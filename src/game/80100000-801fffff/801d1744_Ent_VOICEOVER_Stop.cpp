@@ -15,10 +15,10 @@ struct Entity {    /* vtable 0x80316CF0; its other virtual functions are left ou
         x8 = 0;
         parent = 0;
     }
-    u16 id, x6;
+    u16 id, uid;
     void *x8;
     Entity *parent;
-    u16 x10;
+    u16 set_control_id;
     Bits flags12;
 };
 struct UpdateListEntity : Entity {    /* vtable 0x8031B858 */
@@ -49,5 +49,5 @@ extern "C" void Ent_VOICEOVER_Stop(VoiceOver *v) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, target_id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
-    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AT(Entity, flags12, Shared_Entity, ent_flags));
+SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, target_id) && AT(Entity, uid, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
+    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, set_control_id, Shared_Entity, set_control_id) && AT(Entity, flags12, Shared_Entity, ent_flags));

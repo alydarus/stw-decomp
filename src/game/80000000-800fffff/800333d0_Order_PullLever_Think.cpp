@@ -1,4 +1,5 @@
 /* 800333d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_PullLever_Think */
+/* Field names: the lever as 80231288 tests it: lock_kind 1 wants a key, 2 a character of type 0xe; locked; use_once: only one use */
 /* squad_filter: 8002eb34 compares both. */
 //CPP
 #include "match/ctx.h"
@@ -52,12 +53,12 @@ struct CharacterCalls {
     virtual void v41();
     virtual void v42();
     virtual void v43();
-    virtual u8 xb8();
+    virtual u8 IsPlayer();
 };
-typedef struct P { char p[0x20]; char x20[0x38]; int x58; char p5c[4]; int x60; char p64[0x88 - 0x64]; u8 x88; } P;
+typedef struct P { char p[0x20]; char position[0x38]; int lock_kind; char p5c[4]; int use_once; char p64[0x88 - 0x64]; u8 locked; } P;
 struct Order {
     char p[0x1c]; u8 b1c_0 : 1, b1c_1 : 1, b1c_2 : 6; char p1d[3]; Character *owner; char p24[0x50 - 0x24];
-    unsigned int squad_filter; char x54[0x10]; char place[0x20]; float x84; P *x88; u8 started;
+    unsigned int squad_filter; char from[0x10]; char place[0x20]; float yaw; P *lever; u8 started;
 };
 extern "C" {
 extern float sda2_m7c40;
@@ -77,15 +78,15 @@ static inline void inl(Order *a) {
 }
 static inline int getId(P *p) {
     int id = 0x144;
-    if (p->x60 == 1) id = 0x143;
-    switch (p->x58) {
+    if (p->use_once == 1) id = 0x143;
+    switch (p->lock_kind) {
     case 0:
         break;
     case 1:
-        if (p->x88) return 0x145;
+        if (p->locked) return 0x145;
         break;
     case 2:
-        if (p->x88) return 0x146;
+        if (p->locked) return 0x146;
         break;
     }
     return id;
@@ -109,15 +110,15 @@ extern "C" void Order_PullLever_Think(Order *a) {
             a->started = 0;
         }
         if (!a->owner->activity.data.flags.byte.hi.b1) return;
-        if (!((CharacterCalls *)a->owner)->xb8()) {
+        if (!((CharacterCalls *)a->owner)->IsPlayer()) {
             if (!StepToPoint__4WalkFP2V3fbii(&a->owner->walk_activity, a->place, sda2_m7c40, 1, 1, 0)) return;
         }
-        p = a->x88;
+        p = a->lever;
         id = 0x144;
-        if (p->x60 == 1) id = 0x143;
+        if (p->use_once == 1) id = 0x143;
         s = id;
-        f = p->x88;
-        switch (p->x58) {
+        f = p->locked;
+        switch (p->lock_kind) {
         case 0:
             break;
         case 1:
@@ -129,10 +130,10 @@ extern "C" void Order_PullLever_Think(Order *a) {
             s = id;
             break;
         }
-        if (p) p = (P *)p->x20;
-        Activities_StartPullLever(&a->owner->activity, s, a->x54, (char *)p, a->x84);
+        if (p) p = (P *)p->position;
+        Activities_StartPullLever(&a->owner->activity, s, a->from, (char *)p, a->yaw);
         a->started = 1;
-        if (!f) fn_80230ec4(a->x88);
+        if (!f) fn_80230ec4(a->lever);
     } else if (o->flags23a.b5) {
         inl(a);
     }

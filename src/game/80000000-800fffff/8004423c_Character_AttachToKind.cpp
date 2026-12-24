@@ -53,7 +53,7 @@ struct O {
     F8 f236;
     u8 p237[0x450 - 0x237];
     u8 path[0x5a0 - 0x450];
-    f32 x5a0;
+    f32 hit_radius;
     u8 p5a4[0x5d1 - 0x5a4];
     F8 f5d1;
     u8 p5d2[0x5f4 - 0x5d2];
@@ -108,7 +108,7 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     }
     o->reach_sq = o->radius * o->radius + 0.35f * (p->y * p->y);
     WeaponVolume_SetForType(o->weapon_kind, o->char_type);
-    o->x5a0 = 0.35f + p->z;
+    o->hit_radius = 0.35f + p->z;
     Path_SetOwner(o->path, o);
     AttackTable_FillFromSkeleton(&D_803a314c[o->anim.skeleton->battle_table], &o->anim);
 }
@@ -120,5 +120,5 @@ SAME_LAYOUT(ActorAnimView, AT(ActorAnimView, m40, Shared_AnimPlayer, matrix) && 
 SAME_LAYOUT(O, AT(O, scale, Shared_Character, scale) && AT(O, radius, Shared_Character, radius) && AT(O, height, Shared_Character, height) &&
     AT(O, reach_sq, Shared_Character, reach_sq) && AT(O, progress, Shared_Character, progress) && AT(O, char_type, Shared_Character, char_type) &&
     AT(O, anim, Shared_Character, anim) && AT(O, weapon_anims, Shared_Character, weapon_anims) && AT(O, f233, Shared_Character, flags233) &&
-    AT(O, f236, Shared_Character, flags236) && AT(O, path, Shared_Character, path) && AT(O, x5a0, Shared_Character, x5a0) &&
+    AT(O, f236, Shared_Character, flags236) && AT(O, path, Shared_Character, path) && AT(O, hit_radius, Shared_Character, hit_radius) &&
     AT(O, f5d1, Shared_Character, flags5d1) && AT(O, weapon_kind, Shared_Character, weapon_kind));

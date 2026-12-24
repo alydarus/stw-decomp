@@ -20,10 +20,10 @@ struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by
     virtual void f94(); virtual void f98(); virtual void f9C(); virtual void fA0(); virtual void fA4();
     virtual void fA8(); virtual void fAC();
     virtual Character *GetCharacter();    /* table offset 0xb0 */
-    u16 x4, x6;
+    u16 x4, uid;
     int x8;
     Entity *parent;
-    u16 x10;
+    u16 set_control_id;
     u8 enabled : 1, x12 : 7;
 };
 struct Missile {
@@ -55,5 +55,5 @@ extern "C" void Fireballs_LaunchStationary(MissileSystem *s, const Vec4 *at, Ent
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Character, x4) && AT(Entity, x6, Shared_Character, uid) && AT(Entity, x8, Shared_Character, x8) &&
-    AT(Entity, parent, Shared_Character, parent) && AT(Entity, x10, Shared_Character, set_control_id) && AFTER(Entity, x10, Shared_Character, ent_flags));
+SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Character, x4) && AT(Entity, uid, Shared_Character, uid) && AT(Entity, x8, Shared_Character, x8) &&
+    AT(Entity, parent, Shared_Character, parent) && AT(Entity, set_control_id, Shared_Character, set_control_id) && AFTER(Entity, set_control_id, Shared_Character, ent_flags));

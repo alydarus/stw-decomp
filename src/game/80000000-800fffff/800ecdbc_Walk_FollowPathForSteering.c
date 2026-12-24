@@ -19,7 +19,7 @@ int Walk_FollowPathForSteering(float f, void *a, Character *e, void *b, int c, v
         if (!flag) {
             PathSlots_Release(D_8038f4f4, &e->path);
             e->path.has_goal = 0;
-            e->path.xaa = 0;
+            e->path.last_point = 0;
             SetActive__4PathFb(&e->path, 0);
             e->path.flags76.b3 = 0;
             e->path.flags76.b6 = 0;
@@ -31,7 +31,7 @@ int Walk_FollowPathForSteering(float f, void *a, Character *e, void *b, int c, v
         } else if (Path_Update(&e->path, &buf, 0.1f)) {
             float g;
             int k = e->activity.data.id;
-            if (e->path.xaa) {
+            if (e->path.last_point) {
                 e->path.has_goal = 0;
                 g = f;
             } else {

@@ -1,5 +1,5 @@
 /* 80047100 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_ClearVipMode */
-/* Field names: vip_ending, vip_time: the last of the timers of 80055ac8, set to one second when the player leaves the mode */
+/* last_timer, counting: timers[6] and the byte behind it, which lets it count down (80055858) */
 /* Field names: default_battle_mode (battlestats_generated.h); character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -9,12 +9,12 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-struct PlayerProgress { char p0[0x20]; f32 vip_time; u8 vip_ending; };
+struct PlayerProgress { char p0[0x20]; f32 last_timer; u8 counting; };
 extern "C" void Character_ClearVipMode(Character *c, u8 always) {
     if (c->char_type == 0 && !always) {
         PlayerProgress *p = c->progress;
-        p->vip_ending = 1;
-        p->vip_time = 1.0f;
+        p->counting = 1;
+        p->last_timer = 1.0f;
     } else {
         c->health.flags42.b1 = 1;
         c->health.mode = (s8)c->health.stats->default_battle_mode;

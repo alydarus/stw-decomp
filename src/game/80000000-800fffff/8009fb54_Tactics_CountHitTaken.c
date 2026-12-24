@@ -12,7 +12,7 @@ void Tactics_CountHitTaken(struct Health *t, int amount, struct Character *by) {
         t->muller_count_a = t->muller_count_a - amount;
         if (t->muller_count_a < -amount) t->muller_count_a = -amount;
     }
-    t->muller_time_left = t->x28;
+    t->muller_time_left = t->muller_time;
     t->muller_count_b = t->muller_count_b + 1;
     Tactics_PostNote40000(t, 0, 1);
     if (t->owner->combat_mgr) CombatManager_OnAttackedBy(t->owner->combat_mgr, by);

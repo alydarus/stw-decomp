@@ -39,23 +39,23 @@ struct V4 {
 
 struct Character {
     char p0[0x14];
-    V4 x14;
+    V4 pos;
     char p24[0xc4 - 0x24];
-    int xc4;
+    int char_type;
     char pc8[0x224 - 0xc8];
-    float x224;
+    float ground_y;
     char p228[0xc];
     u8 x234_80 : 1;
     u8 x234_7f : 7;
-    u8 x235;
+    u8 flags235;
     u8 x236_80 : 1;
     u8 x236_40 : 1;
     u8 x236_3f : 6;
     char p237[0x310 - 0x237];
-    char x310[0x60c - 0x310];
-    O *x60c;
+    char health[0x60c - 0x310];
+    O *prev_cell;
     char p610[4];
-    O *x614;
+    O *cell;
     void PostUpdate();
 };
 
@@ -63,27 +63,27 @@ void Character::PostUpdate()
 {
     Character_UpdateFalling(this);
     if (!x234_80) {
-        V4 p = x14;
-        p.y = x224 + 0.05f;
-        x14 = p;
+        V4 p = pos;
+        p.y = ground_y + 0.05f;
+        pos = p;
     }
     x236_40 = 0;
     Character_DrawHeldMissile(this);
-    Tactics_Update(x310);
-    if (xc4 == 0) {
+    Tactics_Update(health);
+    if (char_type == 0) {
         Character_UpdatePlayer(this);
-        GridElement_exit_triggers_player(x60c, this);
-        GridElement_exit_triggers(x60c, this);
-        GridElement_enter_triggers_player(x614, this);
-        GridElement_enter_triggers(x614, this);
+        GridElement_exit_triggers_player(prev_cell, this);
+        GridElement_exit_triggers(prev_cell, this);
+        GridElement_enter_triggers_player(cell, this);
+        GridElement_enter_triggers(cell, this);
     } else {
-        GridElement_exit_triggers(x60c, this);
-        GridElement_enter_triggers(x614, this);
+        GridElement_exit_triggers(prev_cell, this);
+        GridElement_enter_triggers(cell, this);
     }
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Character, AT(Character, x14, Shared_Character, pos) && AT(Character, xc4, Shared_Character, char_type) && AT(Character, x224, Shared_Character, ground_y) &&
-    AFTER(Character, p228, Shared_Character, flags234) && AT(Character, x235, Shared_Character, flags235) && AFTER(Character, x235, Shared_Character, flags236) &&
-    AT(Character, x310, Shared_Character, health) && AT(Character, x60c, Shared_Character, x60c) && AT(Character, x614, Shared_Character, link.cell));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, ground_y, Shared_Character, ground_y) &&
+    AFTER(Character, p228, Shared_Character, flags234) && AT(Character, flags235, Shared_Character, flags235) && AFTER(Character, flags235, Shared_Character, flags236) &&
+    AT(Character, health, Shared_Character, health) && AT(Character, prev_cell, Shared_Character, prev_cell) && AT(Character, cell, Shared_Character, link.cell));

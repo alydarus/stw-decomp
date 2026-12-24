@@ -6,7 +6,7 @@ typedef unsigned char u8;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Character;
 struct Activity {    /* destructor 0x80022bbc */
-    Bits flags; u8 x1[3];
+    Bits flags; u8 flags_lo[3];
     Character *owner;
     int id;
     virtual ~Activity();
@@ -22,5 +22,5 @@ PowerAttackCenteredBase::~PowerAttackCenteredBase() {}
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, owner, Shared_ActivityData, owner) &&
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, flags_lo, Shared_ActivityData, flags.byte.lo) && AT(Activity, owner, Shared_ActivityData, owner) &&
     AT(Activity, id, Shared_ActivityData, id));

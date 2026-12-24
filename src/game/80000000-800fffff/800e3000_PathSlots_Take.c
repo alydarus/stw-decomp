@@ -5,14 +5,14 @@ typedef signed char s8;
 typedef struct { char p[0x15ec]; } A;
 typedef struct { char p[0x960]; } B;
 typedef struct { s8 slot[10]; char pa[2]; A a[10]; B b[10]; } Pool;
-typedef struct { A *a; char x4[0x94 - 4]; s8 slot; } Walker;
+typedef struct { A *a; char links[0x94 - 4]; s8 slot; } Walker;
 extern void PathPoints_SetBuffer(void *, B *, int, int);
 s8 PathSlots_Take(Pool *pool, Walker *walker) {
     s8 i;
     for (i = 0; i < 10; i++) {
         if (pool->slot[i] == -1) {
             walker->a = &pool->a[i];
-            PathPoints_SetBuffer(walker->x4, &pool->b[i], 0x12c, 0);
+            PathPoints_SetBuffer(walker->links, &pool->b[i], 0x12c, 0);
             pool->slot[i] = i;
             walker->slot = i;
             return i;
@@ -23,4 +23,4 @@ s8 PathSlots_Take(Pool *pool, Walker *walker) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Walker, AT(Walker, a, Shared_PathBody, x0) && AT(Walker, x4, Shared_PathBody, x4) && AT(Walker, slot, Shared_PathBody, x94));
+SAME_LAYOUT(Walker, AT(Walker, a, Shared_PathBody, x0) && AT(Walker, links, Shared_PathBody, links) && AT(Walker, slot, Shared_PathBody, slot));

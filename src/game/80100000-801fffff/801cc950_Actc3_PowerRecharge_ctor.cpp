@@ -17,9 +17,9 @@ struct Character;
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 struct Character {
-    char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char xe0[0x188 - 0xe0];
+    char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x188 - 0xe0];
     M188 *skeleton; char p18c[0x194 - 0x18c];
-    int anim_frame; f32 x198; f32 anim_rate; f32 x1a0; f32 anim_frame_err; int x1a8; int anim_id;
+    int anim_frame; f32 time; f32 anim_rate; f32 loop_start; f32 anim_frame_err; int loop_end_frame; int anim_id;
     u8 k0 : 1; u8 k1 : 1; u8 k2 : 1; u8 k3 : 1; u8 k4 : 1; u8 k5 : 1; u8 k6 : 1; u8 k7 : 1;
     char p1b1[0x233 - 0x1b1];
     u8 m0 : 1; u8 m1 : 1; u8 m2 : 1; u8 m3 : 1; u8 m4 : 1; u8 m5 : 1; u8 m6 : 1; u8 m7 : 1;
@@ -28,17 +28,17 @@ struct Character {
     char p237[0x30c - 0x237];
     u8 q0 : 1; u8 q1 : 1; u8 q2 : 1; u8 q3 : 1; u8 q4 : 1; u8 q5 : 1; u8 q6 : 1; u8 q7 : 1;
     void start(f32 d) {
-        if (k0) ActorAnimView_CaptureBlendPose(xe0);
+        if (k0) ActorAnimView_CaptureBlendPose(anim);
         anim_id = 0xcc;
-        x198 = d;
+        time = d;
         anim_rate = 1.0f;
-        anim_frame = (int)(x198 / 0.05f);
+        anim_frame = (int)(time / 0.05f);
         k0 = 1;
-        x1a0 = x198;
-        x1a8 = anim_frame + 2;
-        f32 tt = 0.05f * (f32)x1a8;
-        anim_frame_err = tt - x1a0;
-        MatrixBlock_StartClip(xe0, xe0);
+        loop_start = time;
+        loop_end_frame = anim_frame + 2;
+        f32 tt = 0.05f * (f32)loop_end_frame;
+        anim_frame_err = tt - loop_start;
+        MatrixBlock_StartClip(anim, anim);
     }
 };
 struct Base_80311958 {
@@ -78,9 +78,9 @@ Actc3_PowerRecharge::Actc3_PowerRecharge(Character *o, Q *q, u8 c) : Base_803119
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Q, AT(Q, uid, Shared_Character, uid));
-SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, xe0, Shared_Character, anim) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
-    AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, x198, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
-    AT(Character, x1a0, Shared_Character, anim.loop_start) && AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, x1a8, Shared_Character, anim.loop_end_frame) &&
+SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
+    AT(Character, loop_start, Shared_Character, anim.loop_start) && AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, loop_end_frame, Shared_Character, anim.loop_end_frame) &&
     AT(Character, anim_id, Shared_Character, anim.clip_id) && AFTER(Character, anim_id, Shared_Character, anim.flags) && AFTER(Character, p1b1, Shared_Character, flags233) &&
     AFTER(Character, p234, Shared_Character, flags236) && AFTER(Character, p237, Shared_Character, state30c));
 SAME_LAYOUT(Base_80311958, AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, id, Shared_ActivityData, id));

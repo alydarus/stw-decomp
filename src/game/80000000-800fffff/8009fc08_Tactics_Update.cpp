@@ -1,9 +1,10 @@
 /* 8009fc08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Tactics_Update */
+/* Field names: o is the Health of include/shared/health.h; the names are those of its members */
 //CPP
 #include "match/ctx.h"
 
 #include "match/ctx.h"
-// Update of the ring of eight places around a unit (o->x4): timers, then one place a frame (o->x44) is checked: a point
+// Update of the ring of eight places around a unit (o->x4): timers, then one place a frame (o->next_group) is checked: a point
 // in its direction, 1.5 further out than the place, must be in free sight of the unit, else the place moves out by 1.
 // The position of the unit goes through pos(), as in 801e93f8: 8009fed4 is worked out before the argument in front of it.
 // The w of the point is never set: the original stores f27 at 8009febc, before anything in the function loads it.
@@ -38,38 +39,38 @@ struct A {
 };
 struct Sl {
   char p[8];
-  float x8;
-  float xc;
+  float distance;
+  float time;
   int x10;
 };
 struct O {
   char p0[4];
   A *x4;
   char p8[0x18 - 8];
-  float x18;
-  float x1c;
-  float x20;
-  float x24;
+  float impact_eta;
+  float block_held_time;
+  float attack_timer;
+  float time_since_clash;
   char p28[4];
-  float x2c;
-  u8 x30;
-  s8 x31;
+  float muller_time_left;
+  u8 muller_count_a;
+  s8 muller_count_b;
   char p32[0x40 - 0x32];
-  u8 x40;
+  u8 retaliate_level;
   char p41[3];
-  u8 x44;
+  u8 next_group;
   char p45[0x64 - 0x45];
-  Sl sl[8];
-  float x104;
-  float x108;
-  float x10c;
+  Sl groups[8];
+  float last_x;
+  float last_y;
+  float last_z;
   float x110;
-  float x114;
+  float block_time_left;
   char p118[4];
-  void *x11c;
-  BF x120;
+  void *member_count;
+  BF flags120;
   char p121[0x128 - 0x121];
-  void *x128;
+  void *rival;
 };
 extern "C" {
 extern float D_80360434[3];
@@ -97,77 +98,77 @@ void Tactics_Update(O *o)
   float dt;
   float w; /* never set, see above */
   dt = D_80360434[1];
-  o->x18 = o->x18 - dt;
-  if (o->x11c) {
-    float v = o->x20;
+  o->impact_eta = o->impact_eta - dt;
+  if (o->member_count) {
+    float v = o->attack_timer;
     float lim;
     if (o->x4->state30c.b0 || o->x4->state30c.b1) {
-      o->x20 = 0.0f;
-      o->x24 = 0.0f;
+      o->attack_timer = 0.0f;
+      o->time_since_clash = 0.0f;
     } else {
-      o->x20 = v + dt;
-      o->x24 = o->x24 + dt;
+      o->attack_timer = v + dt;
+      o->time_since_clash = o->time_since_clash + dt;
     }
-    lim = 0.1f * (float)o->x40;
-    if (o->x20 >= lim && (o->x20 > 1.75f * lim || v < lim))
+    lim = 0.1f * (float)o->retaliate_level;
+    if (o->attack_timer >= lim && (o->attack_timer > 1.75f * lim || v < lim))
       Tactics_PostNote40000(o, 0, 0);
   } else {
-    o->x20 = 0.0f;
+    o->attack_timer = 0.0f;
   }
-  if (o->x31 && !o->x4->state30c.b0) {
-    o->x2c = o->x2c - dt;
-    if (o->x2c <= 0.0f) {
-      o->x30 = 0;
-      if (o->x2c <= -1.0f) o->x31 = 0;
+  if (o->muller_count_b && !o->x4->state30c.b0) {
+    o->muller_time_left = o->muller_time_left - dt;
+    if (o->muller_time_left <= 0.0f) {
+      o->muller_count_a = 0;
+      if (o->muller_time_left <= -1.0f) o->muller_count_b = 0;
     }
   }
   if (o->x4->state30c.b3) {
-    o->x1c = o->x1c + dt;
-    if (o->x1c > 3.0f) {
-      o->x1c = 2.0f;
+    o->block_held_time = o->block_held_time + dt;
+    if (o->block_held_time > 3.0f) {
+      o->block_held_time = 2.0f;
       Tactics_NotifyLongBlock(o);
     }
   } else {
-    o->x1c = 0.0f;
+    o->block_held_time = 0.0f;
   }
-  if (o->x114 > 0.0f) {
+  if (o->block_time_left > 0.0f) {
     A *a = o->x4;
-    dz = a->at.z - o->x10c;
-    dy = a->at.y - o->x108;
-    dx = a->at.x - o->x104;
+    dz = a->at.z - o->last_z;
+    dy = a->at.y - o->last_y;
+    dx = a->at.x - o->last_x;
     if (a->char_type == 0) {
-      u8 k = o->x44;
-      if (o->sl[k].xc > 0.0f) {
+      u8 k = o->next_group;
+      if (o->groups[k].time > 0.0f) {
         V4 off, p;
         V4 out;
-        ring(&off, k, 1.5f + o->sl[k].x8);
+        ring(&off, k, 1.5f + o->groups[k].distance);
         { V4 *ap = &a->at; set3(&p, ap->x + off.x, ap->y + off.y, ap->z + off.z); }
         p.w = w;
         if (Path_ClipMove(o->x4->path, o->x4->pos(), &p, &out.x) == 0) {
-          k = o->x44;
-          float r = 1.0f + o->sl[k].x8;
+          k = o->next_group;
+          float r = 1.0f + o->groups[k].distance;
           if (r > 10.0f) OpenPlace__7TacticsFUcf(o, k, 2000.0f);
-          else o->sl[k].x8 = r;
+          else o->groups[k].distance = r;
         }
       }
     }
     if (dx * dx + dy * dy + dz * dz > sda_m7ea4) {
       u8 i;
-      o->x114 = o->x114 - dt;
+      o->block_time_left = o->block_time_left - dt;
       for (i = 0; (int)i < 8; i++) {
-        if (o->sl[i].xc > 0.0f) {
-          o->sl[i].xc = o->sl[i].xc - dt;
-          if (o->sl[i].xc <= 0.0f) OpenPlace__7TacticsFUcf(o, i, 2000.0f);
+        if (o->groups[i].time > 0.0f) {
+          o->groups[i].time = o->groups[i].time - dt;
+          if (o->groups[i].time <= 0.0f) OpenPlace__7TacticsFUcf(o, i, 2000.0f);
         }
       }
     }
   }
-  if (o->x11c) {
-    if (!o->x128 || o->x120.b1) Tactics_RefreshAllGroups(o);
-    else Tactics_RefreshGroup(o, (s8)o->x44, 0);
+  if (o->member_count) {
+    if (!o->rival || o->flags120.b1) Tactics_RefreshAllGroups(o);
+    else Tactics_RefreshGroup(o, (s8)o->next_group, 0);
   }
-  o->x44++;
-  if ((int)o->x44 >= 8) o->x44 = 0;
+  o->next_group++;
+  if ((int)o->next_group >= 8) o->next_group = 0;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

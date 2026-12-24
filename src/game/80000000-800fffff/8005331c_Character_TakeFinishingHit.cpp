@@ -14,10 +14,10 @@ struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
 /* as wide as the int field it is read from, and signed: the DOL tests it with cmpwi (0x8004c2ec, 0x80053408) */
 enum ActivityId { ACT_NONE = -1, ACT_RAGE_STRIKE = 0xce };
 struct Activity {
-    Bits x0, x1;
+    Bits flags, flags_lo;
     char p2[6];
     ActivityId id;
-    void End() { x0.b1 = 1; x0.b4 = 1; x1.b3 = 1; }
+    void End() { flags.b1 = 1; flags.b4 = 1; flags_lo.b3 = 1; }
 };
 /* Same kind of helper as IsPlayer(CharType) in the matched 80026a18: a test that takes an enum by value. That unrelated
    function needs it too (97.9 % with the test in place or with an int parameter). Here the test in place swaps r0 and r3
@@ -126,7 +126,7 @@ u8 Character_TakeFinishingHit(Character *victim, Character *attacker) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, id, Shared_ActivityData, id));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, flags_lo, Shared_ActivityData, flags.byte.lo) && AT(Activity, id, Shared_ActivityData, id));
 SAME_LAYOUT(HealthStats, AT(HealthStats, remap, Shared_BattleStats, impact_level_remap) && AT(HealthStats, max_health, Shared_BattleStats, max_health) && AT(HealthStats, flags_77, Shared_BattleStats, flags77) &&
     AT(HealthStats, p78, Shared_BattleStats, flags78) && AT(HealthStats, flags_79, Shared_BattleStats, flags79));
 SAME_LAYOUT(CombatManager, AT(CombatManager, battle_mode, Shared_CombatManager, battle_mode_b));

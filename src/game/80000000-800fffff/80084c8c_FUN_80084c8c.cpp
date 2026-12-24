@@ -10,10 +10,10 @@ struct Path : PathBody {
 };
 extern "C" void Path_ClearSearch(PathBody *);
 void Path::Reset() {
-    x64 = -1;
-    x66 = -1;
+    start_node = -1;
+    goal_node = -1;
     x68 = -1;
-    x6a = 0;
-    x62 = 0;
+    waypoint_count = 0;
+    waypoint_index = 0;
     Path_ClearSearch(this);
 }

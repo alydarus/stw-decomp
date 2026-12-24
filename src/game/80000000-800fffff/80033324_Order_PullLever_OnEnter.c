@@ -15,7 +15,7 @@ typedef struct {
     int reaction_codes[6];
     u16 reaction_params[6];
     char p50[0x8c - 0x50];
-    u8 x8c;
+    u8 started;
 } Order;
 
 void Order_PullLever_OnEnter(Order *o, Order *from) {
@@ -31,5 +31,5 @@ void Order_PullLever_OnEnter(Order *o, Order *from) {
     c = o->owner;
     c->walk_activity = 0xd3;
     c->walk_state = 0;
-    o->x8c = 0;
+    o->started = 0;
 }

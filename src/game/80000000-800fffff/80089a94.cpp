@@ -18,11 +18,11 @@ struct Pad : PathBody {
 extern "C" void fn_80089a94(PathBody *p);
 void fn_80089a94(PathBody *p) {
     if (((const Pad *)p)->IsOn() && ((const Pad *)p)->IsLeftHeld()) {
-        p->flags76.b6 = !p->x62;
+        p->flags76.b6 = !p->waypoint_index;
         p->flags76.b5 = !((const Pad *)p)->IsLeftDown();
     }
     if (((const Pad *)p)->IsOn() && ((const Pad *)p)->IsRightHeld()) {
-        p->flags77.b0 = !p->x6a;
+        p->flags77.b0 = !p->waypoint_count;
         p->flags76.b7 = !((const Pad *)p)->IsRightDown();
     }
 }

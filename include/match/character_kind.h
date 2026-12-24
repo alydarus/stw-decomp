@@ -83,7 +83,7 @@ typedef struct {    /* CT_THE_SPARTAN, vtable 0x8031b098, constructor 800910f0 *
 typedef struct {    /* CT_NEMESIS, vtable 0x8031b6b0 */
     CharacterKind base;
     TextureFile textures;
-    SkinMesh standard, shiney, x490;    /* 800920dc constructs a third mesh but does not load it */
+    SkinMesh standard, shiney, third_mesh;    /* 800920dc constructs a third mesh but does not load it */
     void *character;
     int type;
     ModelSet spear;
@@ -107,7 +107,7 @@ typedef struct {    /* CT_BEOWULF, vtable 0x8031b5e0 */
 
 typedef struct {    /* every type without a class of its own, vtable 0x8031b578 */
     CharacterKind base;
-    int x54;
+    int shared_textures;    /* SharedTextures_ctor (80093b04) */
     CharacterList list;
     int type, group;
 } DefaultKind;
@@ -175,10 +175,10 @@ typedef struct {    /* CT_TALOS, vtable 0x8031b1d0 */
     void *character;
     int type;
     SkinMesh mesh[2];
-    SkinMesh x48c;
+    SkinMesh third_mesh;
     TextureFile textures[2];
     int group;
-    char x6c0[4];
+    char display_attributes[4];    /* filled by DisplayAttributes_Load (80097504) */
     char path[0x40];
 } TalosKind;
 

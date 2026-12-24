@@ -26,8 +26,8 @@ extern "C" void ActiveCharacters_PostUpdate(A *a) {
         if (!e->flags233.b0 && !e->flags233.b3) {
             PostUpdate__9CharacterFv(e);
             e = &a->characters[i];
-            if (e->x238 != 0) {
-                e->x238 = 0;
+            if (e->death_trigger_pending != 0) {
+                e->death_trigger_pending = 0;
                 Entity_trigger_self(&a->characters[i]);
             }
         }

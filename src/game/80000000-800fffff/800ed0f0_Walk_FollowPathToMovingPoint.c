@@ -22,7 +22,7 @@ int Walk_FollowPathToMovingPoint(void *self, Character *e, void *a, int b, float
         int h;
         if (Path_Update((char *)&e->path, t, 0.10000000149011612f)) {
         h = e->activity.data.id;
-        if (e->path.xaa) {
+        if (e->path.last_point) {
             e->path.has_goal = 0;
             g = f;
         } else {
@@ -35,7 +35,7 @@ int Walk_FollowPathToMovingPoint(void *self, Character *e, void *a, int b, float
             Character_UpdateOrStartMove(e, h, t, b, g);
         }
         }
-    } else if (!e->path.xaa) {
+    } else if (!e->path.last_point) {
         Path_SetGoal((char *)&e->path, a, 0);
     } else if (e->state30c.b4) {
         if (e->activity.data.flags.half.f2) res = 1;

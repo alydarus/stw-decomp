@@ -22,10 +22,10 @@ struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are 
         x8 = 0;
         parent = 0;
     }
-    u16 id, x6;
+    u16 id, uid;
     void *x8;
     EntityInterface *parent;
-    u16 x10;
+    u16 set_control_id;
     Bits flags12;
 };
 struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
@@ -63,5 +63,5 @@ Ent_RADAR_PULSE::~Ent_RADAR_PULSE() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
-    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AT(EntityInterface, flags12, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AT(EntityInterface, flags12, Shared_Entity, ent_flags));

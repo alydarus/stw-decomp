@@ -1,4 +1,5 @@
 /* 800574e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ScoreCounters_AddEvent */
+/* Field names: state, clock, ratio, hits, chain as in 80057c50; level0 to level3: the points of the four grades, which 80058a28 lets run down */
 /* Field names: progress (character_generated.h); score (800585ec). */
 //CPP
 #include "match/ctx.h"
@@ -7,16 +8,16 @@
 struct TF { float v; TF(float x) : v(x) {} };
 struct TI { int n; TI() : n(0) {} };
 struct PlayerProgress { char p0[0xd0]; char score[4]; };     /* 800585ec */
-struct O { int x0; char p4[0x16c - 4]; float x16c; char p170[4]; float x174; char p178[0x188 - 0x178]; float x188; char p18c[0x19c - 0x18c]; float x19c;
-    char p1a0[0x1b0 - 0x1a0]; float x1b0; char p1b4[0x1c0 - 0x1b4]; float x1c0; char p1c4[0x1cc - 0x1c4]; float x1cc; int x1d0; int x1d4; };
+struct O { int state; char p4[0x16c - 4]; float x16c; char p170[4]; float level0; char p178[0x188 - 0x178]; float level1; char p18c[0x19c - 0x18c]; float level2;
+    char p1a0[0x1b0 - 0x1a0]; float level3; char p1b4[0x1c0 - 0x1b4]; float clock; char p1c4[0x1cc - 0x1c4]; float ratio; int hits; int chain; };
 extern "C" Character *sda_m7708;
 extern "C" void fn_800588c8(void *);
 static inline void add(O *o, float v) {
     o->x16c += v;
-    o->x174 += v;
-    o->x188 += v;
-    o->x19c += v;
-    o->x1b0 += v;
+    o->level0 += v;
+    o->level1 += v;
+    o->level2 += v;
+    o->level3 += v;
 }
 extern "C" void ScoreCounters_AddEvent(O *o, unsigned int e) {
     static TF s0(1.0f);
@@ -75,21 +76,21 @@ extern "C" void ScoreCounters_AddEvent(O *o, unsigned int e) {
     case 0:
         add(o, s0.v);
         c7.n++;
-        o->x1d0++;
+        o->hits++;
         break;
     case 1:
         add(o, s1.v);
         c1.n++;
-        o->x1d4++;
+        o->chain++;
         break;
     case 6:
-        o->x1cc = 0.0f;
+        o->ratio = 0.0f;
         break;
     case 2:
-        if (o->x0 == 2 || (unsigned)(o->x0 - 6) <= 2 || o->x0 == 9) {
+        if (o->state == 2 || (unsigned)(o->state - 6) <= 2 || o->state == 9) {
             add(o, s9.v);
             c9.n++;
-            o->x1d0++;
+            o->hits++;
         } else {
             add(o, s10.v);
             c10.n++;
@@ -97,7 +98,7 @@ extern "C" void ScoreCounters_AddEvent(O *o, unsigned int e) {
         break;
     case 5: {
         static TF lim(0.3f);
-        if (o->x1c0 < lim.v) {
+        if (o->clock < lim.v) {
             add(o, s12.v);
             c12.n++;
         } else {

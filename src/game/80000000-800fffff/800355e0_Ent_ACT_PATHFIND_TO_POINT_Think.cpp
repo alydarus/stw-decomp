@@ -12,11 +12,11 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Anim { Bits x0; char p1[7]; int x8; };
+struct Anim { Bits flags; char p1[7]; int id; };
 struct O;
 struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x80]; char walk[0x264]; O *order_cur; char p540[0x14]; void *order_default; bool Moving() {
         bool moving = false;
-        if (activity.x0.b5 || activity.x0.b6) moving = true;
+        if (activity.flags.b5 || activity.flags.b6) moving = true;
         return moving;
     } };
 struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int x54; void *destination; int move_style; int end_activity; };
@@ -37,6 +37,6 @@ extern "C" void Ent_ACT_PATHFIND_TO_POINT_Think(O *o) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Anim, AT(Anim, x0, Shared_ActivityData, flags) && AT(Anim, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Anim, AT(Anim, flags, Shared_ActivityData, flags) && AT(Anim, id, Shared_ActivityData, id));
 SAME_LAYOUT(Unit, AT(Unit, flags239, Shared_Character, flags239) && AT(Unit, activity, Shared_Character, activity) && AT(Unit, walk, Shared_Character, walk_activity) &&
     AT(Unit, order_cur, Shared_Character, order_cur) && AT(Unit, order_default, Shared_Character, order_default));

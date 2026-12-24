@@ -37,7 +37,7 @@ struct S450 {
     Flags8 f77;
     char p78[0x8c - 0x78];
     Character *owner;
-    int x90;
+    int target;
     s8 slot;
     char p95[0xa8 - 0x95];
 };
@@ -71,7 +71,7 @@ struct Character : EntityInterface {
     CharacterOrderState **queue;
     char p538[4];
     CharacterOrderState *order_cur;
-    CharacterOrder *x540;
+    CharacterOrder *order_idle;
     CharacterOrder *order_next;
     CombatManager *combat_mgr;
     CharacterOrder *player_input;
@@ -142,9 +142,9 @@ inline void Character::clear_queue() {
 }
 
 inline void Character::delete_orders() {
-    if (x540) {
-        delete x540;
-        x540 = 0;
+    if (order_idle) {
+        delete order_idle;
+        order_idle = 0;
     }
     if (order_next) {
         delete order_next;
@@ -194,7 +194,7 @@ extern "C" void Character_Deactivate(Character *c) {
     c->path.f77.f80 = 0;
     c->path.f76.f01 = 1;
     c->path.f77.f40 = 0;
-    c->path.x90 = 0;
+    c->path.target = 0;
     if (c->alliance_group < 0x13) {
         D_80358f58.per_type[c->char_type]--;
         Character_SetAllianceGroup(c, 0x13);
@@ -233,13 +233,13 @@ extern "C" void Character_Deactivate(Character *c) {
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(ActorAnimView, sizeof(ActorAnimView) == sizeof(Shared_AnimPlayer));
 SAME_LAYOUT(S450, AT(S450, f76, Shared_PathBody, flags76) && AT(S450, f77, Shared_PathBody, flags77) && AT(S450, owner, Shared_PathBody, owner) &&
-    AT(S450, x90, Shared_PathBody, target) && AT(S450, slot, Shared_PathBody, x94));
+    AT(S450, target, Shared_PathBody, target) && AT(S450, slot, Shared_PathBody, slot));
 SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
     AT(Character, alliance_group, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) && AT(Character, f234, Shared_Character, flags234) &&
     AT(Character, f23b, Shared_Character, flags23b) && AT(Character, activity, Shared_Character, activity) && AT(Character, health, Shared_Character, health) &&
-    AT(Character, path, Shared_Character, path) && AT(Character, path_last_point, Shared_Character, path.xaa) && AT(Character, path_active, Shared_Character, path.has_goal) &&
+    AT(Character, path, Shared_Character, path) && AT(Character, path_last_point, Shared_Character, path.last_point) && AT(Character, path_active, Shared_Character, path.has_goal) &&
     AT(Character, squad, Shared_Character, crowd) && AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) &&
-    AT(Character, order_cur, Shared_Character, order_cur) && AT(Character, x540, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) &&
+    AT(Character, order_cur, Shared_Character, order_cur) && AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) &&
     AT(Character, combat_mgr, Shared_Character, combat_mgr) && AT(Character, player_input, Shared_Character, input_order) && AT(Character, x550, Shared_Character, x550) &&
-    AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, prev_cell, Shared_Character, x60c) &&
+    AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, prev_cell, Shared_Character, prev_cell) &&
     AT(Character, cell_link, Shared_Character, link));

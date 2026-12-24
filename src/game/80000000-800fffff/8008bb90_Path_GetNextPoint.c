@@ -5,13 +5,13 @@
 typedef struct Waypoint { V4 pos; char p10[8]; s16 area; char p1a[2]; int entity; } Waypoint;
 extern Waypoint *sda13_m733c;
 V4 *Path_GetNextPoint(PathBody *path, s16 *area, int *entity) {
-    s16 count = path->x6a;
-    s16 current = path->x62;
+    s16 count = path->waypoint_count;
+    s16 current = path->waypoint_index;
     s16 idx;
     int j;
     Waypoint *e;
     if (current >= count - 1) {
-        *area = path->x74;
+        *area = path->goal_area;
         if (entity) *entity = -1;
         return &path->goal;
     }

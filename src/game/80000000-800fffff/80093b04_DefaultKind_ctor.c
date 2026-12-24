@@ -59,9 +59,9 @@ DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a) {
     char buf[0x100];
     void *p;
     __ct__13CharacterKindFv(&o->base);
-    SharedTextures_ctor(&o->x54);
+    SharedTextures_ctor(&o->shared_textures);
     SetVtable(&o->base, D_8031b578);
-    o->x54 = 0;
+    o->shared_textures = 0;
     o->list.last = 0;
     o->list.first = 0;
     o->list.count = 0;

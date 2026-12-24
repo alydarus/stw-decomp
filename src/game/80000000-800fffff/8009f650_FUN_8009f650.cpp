@@ -28,7 +28,7 @@ void Tactics::CountAttack(Character *by) {
     }
     muller_count_a++;
     muller_count_b++;
-    muller_time_left = x28;
+    muller_time_left = muller_time;
     counterstrike_hits = 0;
     if (owner->combat_mgr) CombatManager_OnAttackedBy(owner->combat_mgr, by);
 }

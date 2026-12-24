@@ -82,7 +82,7 @@ void Order_DeathZombie_Think(Knockdown *k);
 static inline void StopCombo(Character *f) {
     PathSlots_Release(D_8038f4f4, &f->path);
     f->path.has_goal = 0;
-    f->path.xaa = 0;
+    f->path.last_point = 0;
     SetActive__4PathFb(&f->path, 0);
     f->path.flags76.b3 = 0;
     f->path.flags76.b6 = 0;

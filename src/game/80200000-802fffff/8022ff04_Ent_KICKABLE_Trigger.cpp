@@ -27,11 +27,11 @@ struct Entity {
     virtual void ve4(); virtual void ve8(); virtual void vec(); virtual void vf0(); virtual void vf4(); virtual void vf8();
     virtual void vfc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110();
     virtual void v114(); virtual void v118(); virtual void v11c();
-    u16 x4, x6;
+    u16 target_id, uid;
     void *x8;
     Entity *parent;
-    u16 x10;
-    u8 x12;
+    u16 set_control_id;
+    u8 ent_flags;
 };
 /* vtable 0x8031b858 */
 struct UpdateListEntity : Entity {
@@ -97,6 +97,6 @@ void Ent_KICKABLE::Trigger(Entity *by) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Entity, target_id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
-    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AT(Entity, x12, Shared_Entity, ent_flags));
+SAME_LAYOUT(Entity, AT(Entity, target_id, Shared_Entity, target_id) && AT(Entity, uid, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
+    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, set_control_id, Shared_Entity, set_control_id) && AT(Entity, ent_flags, Shared_Entity, ent_flags));
 SAME_LAYOUT(Character, AT(Character, carried_object, Shared_Character, carried_object));

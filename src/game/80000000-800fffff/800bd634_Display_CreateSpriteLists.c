@@ -119,7 +119,7 @@ void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, voi
 
     }
 
-    OverlaySprites_Create(o->xcbc, a);
+    OverlaySprites_Create(o->overlay_sprites, a);
 
 }
 

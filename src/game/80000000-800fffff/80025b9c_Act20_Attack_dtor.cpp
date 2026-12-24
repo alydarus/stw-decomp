@@ -13,9 +13,9 @@ struct Character {
     Bits flags5d0;
 };
 struct Activity {
-    int x0;
+    int flags;
     Character *owner;
-    int x8;
+    int id;
     virtual ~Activity();
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
@@ -36,4 +36,4 @@ Act20_Attack::~Act20_Attack() {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Character, AT(Character, attack_state, Shared_Character, health.attack_state) && AT(Character, flags5d0, Shared_Character, flags5d0));
-SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

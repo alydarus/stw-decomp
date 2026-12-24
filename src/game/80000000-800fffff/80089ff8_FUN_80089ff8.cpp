@@ -17,6 +17,6 @@ void Path::Stop() {
     SetActive(false);
     flags76.b3 = 0;
     flags76.b2 = 0;
-    x74 = -2;
+    goal_area = -2;
     Reset();
 }

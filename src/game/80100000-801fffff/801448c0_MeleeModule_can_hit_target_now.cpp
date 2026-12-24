@@ -34,7 +34,7 @@ extern "C" f32 fabsf_ptr(f32 *);
 
 static inline f32 range_scale(Character *t)
 {
-    if (t && t->health.x24 > 0.1f * t->health.retaliate_level)
+    if (t && t->health.time_since_clash > 0.1f * t->health.retaliate_level)
         return 0.25f;
     return 1.0f;
 }

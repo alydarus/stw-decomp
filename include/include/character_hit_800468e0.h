@@ -19,9 +19,11 @@ struct CharacterOrderState : CharacterOrder {
 };
 struct StatCounters { char storage[0x1d8]; };
 struct PlayerProgress {
-    char p0[0xc];
+    char p0[8];
+    f32 flaming_arrows_time;  /* the three times are restored by 80055720 */
     f32 rage_time;            /* 80055720: time left of the "Rage pickup" (80055cd4); 8004b050: a positive time forces the hit through a block */
-    char p10[0x60 - 0x10];
+    f32 invisible_time;
+    char p14[0x60 - 0x14];
     f32 damage[6][3];
     char pa8[8];
     int level[6];
@@ -120,7 +122,7 @@ struct Ch : EntityInterface {
     PlayerProgress *progress;
     PowerState *power;
     int char_type;
-    int xc8;
+    int spawner;
     char pcc[0x188 - 0xcc];
     Skeleton *skeleton;
     Mtx44 *bones;
@@ -148,7 +150,7 @@ struct Ch : EntityInterface {
     char p540[4];
     CharacterOrderState *order_next;
     char p548[0x564 - 0x548];
-    void *x564;
+    void *ladder;
     char p568[4];
     Flags8 f56c;
     char p56d[0x580 - 0x56d];

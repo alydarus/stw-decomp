@@ -35,7 +35,7 @@ void Ent_ACT_GUARD_OnLeave(Ent_ACT_GUARD *order) {
     q = order->owner;
     PathSlots_Release(D_8038f4f4, &q->path);
     q->path.has_goal = 0;
-    q->path.xaa = 0;
+    q->path.last_point = 0;
     SetActive__4PathFb(&q->path, 0);
     q->path.flags76.b3 = 0;
     q->path.flags76.b6 = 0;

@@ -16,17 +16,17 @@ extern Waypoint *sda_m733c;
 void Path_GetCurrentPoint(const PathBody *path, V4 *out, u8 *flag, s16 *area, int *entity) {
     const Waypoint *e;
     u8 r;
-    if (path->x62 == path->x6a) {
+    if (path->waypoint_index == path->waypoint_count) {
         out->x = path->goal.x;
         out->y = path->goal.y;
         out->z = path->goal.z;
         out->w = path->goal.w;
-        if (area) *area = path->x74;
+        if (area) *area = path->goal_area;
         if (entity) *entity = -1;
         *flag = 1;
         return;
     }
-    e = &sda_m733c[path->waypoints[path->x62]];
+    e = &sda_m733c[path->waypoints[path->waypoint_index]];
     out->x = e->pos.x;
     out->y = e->pos.y;
     out->z = e->pos.z;

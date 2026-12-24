@@ -4,7 +4,7 @@
 void update__1OFv(void *);
 
 void Display_DrawModels(UserInterface *ui) {
-    if (ui->x1c5c != 0) {
-        update__1OFv(ui->x1f8);
+    if (ui->shown != 0) {
+        update__1OFv(ui->radar);
     }
 }

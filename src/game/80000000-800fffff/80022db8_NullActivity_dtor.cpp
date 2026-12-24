@@ -8,9 +8,9 @@ struct Character {
 };
 /* class table 0x80311958 */
 struct Activity {
-    int x0;
+    int flags;
     Character *owner;
-    int x8;
+    int id;
     virtual ~Activity() {
         if (owner) owner->state30c = 0;
     }
@@ -26,4 +26,4 @@ NullActivity::~NullActivity() {}
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Character, AT(Character, state30c, Shared_Character, state30c));
-SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

@@ -213,7 +213,7 @@ struct Character : EntityInterface {
     Flags8 f235;
     Flags8 f236;
     u8 kill_flag;
-    u8 x238;
+    u8 death_trigger_pending;
     Flags8 f239;
     Flags8 f23a;
     Flags8 f23b;
@@ -239,10 +239,10 @@ struct Character : EntityInterface {
     char p550[4];
     CharacterOrderState *order_default;
     CharacterOrderState *x558;
-    CharacterOrderState *x55c;
+    CharacterOrderState *order_default_start;
     CharacterOrderState *reaction_table;
     char p564[0x5a4 - 0x564];
-    V3 x5a4;
+    V3 push;
     char p5b0[4];
     int attack_target;
     u8 drop_types[4];
@@ -255,13 +255,13 @@ struct Character : EntityInterface {
     char p5d2[0x5e4 - 0x5d2];
     Character *last_attacker;
     char p5e8[0x5f0 - 0x5e8];
-    int x5f0;
+    int aimed_entity;
     char p5f4[0x5fc - 0x5f4];
     u8 missile_hits;
     u8 incoming;
     u8 failed_count;
     char p5ff[0x60c - 0x5ff];
-    int x60c;
+    int prev_cell;
     CellLink cell;
     ModulePool modules;
     char pe40[0xea0 - 0xe40];
@@ -409,7 +409,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     Character_SnapToGround(this, &at, CharacterType_SpawnsAtOwnPosition(this, char_type) == 0);
     pos = at;
     ResetClip__13ActorAnimViewFv(anim);
-    x60c = 0;
+    prev_cell = 0;
     modules.reset();
     gravity.set(0.0f, -30.0f, 0.0f);
     f234.f10 = 0;
@@ -422,7 +422,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     f239.f40 = 0;
     f236.f80 = 0;
     kill_flag = 0;
-    x238 = 0;
+    death_trigger_pending = 0;
     f234.f08 = 0;
     f5d1.f40 = 0;
     f235.f08 = 0;
@@ -459,7 +459,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     for (u8 i = 0; i < 4; i++) drop_types[i] = 0;
     drop_count = 0;
     attack_target = 0;
-    x5a4.set(0.0f, 0.0f, 0.0f);
+    push.set(0.0f, 0.0f, 0.0f);
     f236.f10 = 0;
     Tactics_Reset(&health);
     Character_SetInvincible(this, data->x5e);
@@ -468,7 +468,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     f233.f01 = 0;
     f5d0.f80 = 0;
     aim_target = 0;
-    x5f0 = 0;
+    aimed_entity = 0;
     ground_y = pos.y;
     post_set = 0;
     carried_object = 0;
@@ -566,7 +566,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         order_default = input_order;
     else
         order_default = order_idle;
-    x55c = order_default;
+    order_default_start = order_default;
     f233.f02 = 1;
     f233.f01 = 0;
     f234.f40 = 0;
@@ -667,17 +667,17 @@ SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character
     AT(Character, char_type, Shared_Character, char_type) && AT(Character, spawner, Shared_Character, spawner) && AT(Character, anim, Shared_Character, anim) &&
     AT(Character, spawn_pos, Shared_Character, spawn_pos) && AT(Character, move_goal, Shared_Character, move_goal) && AT(Character, ground_y, Shared_Character, ground_y) &&
     AT(Character, f233, Shared_Character, flags233) && AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) &&
-    AT(Character, f236, Shared_Character, flags236) && AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, x238, Shared_Character, x238) &&
+    AT(Character, f236, Shared_Character, flags236) && AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, death_trigger_pending, Shared_Character, death_trigger_pending) &&
     AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) && AT(Character, f23b, Shared_Character, flags23b) &&
     AT(Character, x23c, Shared_Character, x23c) && AT(Character, activity, Shared_Character, activity) && AT(Character, carried_object, Shared_Character, carried_object) &&
     AT(Character, text, Shared_Character, text) && AT(Character, health, Shared_Character, health) && AT(Character, post_set, Shared_Character, path.post_set) &&
     AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) && AT(Character, order_cur, Shared_Character, order_cur) &&
     AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
     AT(Character, input_order, Shared_Character, input_order) && AT(Character, order_default, Shared_Character, order_default) && AT(Character, x558, Shared_Character, x558) &&
-    AT(Character, x55c, Shared_Character, x55c) && AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, x5a4, Shared_Character, x5a4) &&
+    AT(Character, order_default_start, Shared_Character, order_default_start) && AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, push, Shared_Character, push) &&
     AT(Character, attack_target, Shared_Character, attack_target) && AT(Character, drop_types, Shared_Character, drop_types) && AT(Character, drop_count, Shared_Character, drop_count) &&
     AT(Character, aim_target, Shared_Character, aim_target) && AT(Character, loaded, Shared_Character, loaded) && AT(Character, f5d0, Shared_Character, flags5d0) &&
-    AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, last_attacker, Shared_Character, last_attacker) && AT(Character, x5f0, Shared_Character, x5f0) &&
+    AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, last_attacker, Shared_Character, last_attacker) && AT(Character, aimed_entity, Shared_Character, aimed_entity) &&
     AT(Character, missile_hits, Shared_Character, missile_hits) && AT(Character, incoming, Shared_Character, incoming) && AT(Character, failed_count, Shared_Character, failed_count) &&
-    AT(Character, x60c, Shared_Character, x60c) && AT(Character, cell, Shared_Character, link) && AT(Character, modules, Shared_Character, pool) &&
+    AT(Character, prev_cell, Shared_Character, prev_cell) && AT(Character, cell, Shared_Character, link) && AT(Character, modules, Shared_Character, pool) &&
     sizeof(Character) == sizeof(Shared_Character));

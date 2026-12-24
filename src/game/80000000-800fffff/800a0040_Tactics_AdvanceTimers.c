@@ -8,5 +8,5 @@ extern Clock D_80360434;
 
 void Tactics_AdvanceTimers(Health *health) {
     health->attack_timer -= D_80360434.step;
-    health->x24 -= D_80360434.step;
+    health->time_since_clash -= D_80360434.step;
 }

@@ -6,10 +6,10 @@ typedef struct { s8 slot[10]; } Pool;
 
 void PathSlots_Release(Pool *pool, PathBody *walker)
 {
-    s8 i = walker->x94;
+    s8 i = walker->slot;
     if (i == -1)
         return;
 
     pool->slot[i] = -1;
-    walker->x94 = -1;
+    walker->slot = -1;
 }

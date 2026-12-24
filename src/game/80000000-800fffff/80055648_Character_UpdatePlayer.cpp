@@ -17,6 +17,6 @@ extern "C" void Character_UpdatePlayer(Character *o) {
     Character_AlertIdleEnemies(o);
     Score_update(o->progress->sub);
     PowerState_update(o->power);
-    if (((Pp *)o->x5f0)) { Q *q = ((Pp *)o->x5f0)->q(); if (q) { Ent_DESTRUCTABLE_UpdateAimPulse(q->q160()); } }
+    if (((Pp *)o->aimed_entity)) { Q *q = ((Pp *)o->aimed_entity)->q(); if (q) { Ent_DESTRUCTABLE_UpdateAimPulse(q->q160()); } }
     Character_UpdateUsePrompt(o);
 }

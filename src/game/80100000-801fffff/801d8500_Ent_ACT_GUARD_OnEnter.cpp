@@ -51,7 +51,7 @@ extern "C" void Ent_ACT_GUARD_OnEnter(Ent_ACT_GUARD *order) {
         Character *e = order->owner;
         PathSlots_Release(D_8038f4f4, (char *)&e->path);
         e->path.has_goal = 0;
-        e->path.xaa = 0;
+        e->path.last_point = 0;
         SetActive__4PathFb((char *)&e->path, 0);
         e->path.flags76.b3 = 0;
         e->path.flags76.b6 = 0;

@@ -13,7 +13,7 @@ struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are 
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
-    unsigned short id, x6;
+    unsigned short id, uid;
     void *x8;
     EntityInterface *parent;
     virtual ~EntityInterface() { x8 = 0; parent = 0; }
@@ -26,5 +26,5 @@ ActLadon::~ActLadon() {}
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
     AT(EntityInterface, parent, Shared_Entity, parent));

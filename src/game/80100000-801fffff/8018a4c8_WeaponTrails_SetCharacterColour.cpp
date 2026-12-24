@@ -21,5 +21,5 @@ extern "C" void WeaponTrails_SetCharacterColour(void *t, Character *o, unsigned 
   case 4: c[0] = 0xc8; c[1] = 0x64; c[2] = 0xff; c[3] = 0; break;
   case 0: return;
   }
-  { C4 t = *(C4 *)c; o->flags5d1.b0 = 1; (*(C4 *)&o->x5ec) = t; }
+  { C4 t = *(C4 *)c; o->flags5d1.b0 = 1; (*(C4 *)&o->trail_colour) = t; }
 }

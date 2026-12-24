@@ -6,5 +6,5 @@
 typedef struct Holder Holder;
 
 Holder *Character_GetAimTarget(Character *actor) {
-    return ((Holder *)actor->x5f0);
+    return ((Holder *)actor->aimed_entity);
 }

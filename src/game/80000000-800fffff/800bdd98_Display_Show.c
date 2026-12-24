@@ -5,8 +5,8 @@ void Start__8MessagesFv(void *);
 void Start__6BannerFv(void *);
 
 void Display_Show(UserInterface *ui) {
-    ui->x1c5c = 1;
+    ui->shown = 1;
     ui->alpha = 0.0f;
-    Start__8MessagesFv(ui->x1ac8);
-    Start__6BannerFv(ui->x1c34);
+    Start__8MessagesFv(ui->messages);
+    Start__6BannerFv(ui->banner);
 }

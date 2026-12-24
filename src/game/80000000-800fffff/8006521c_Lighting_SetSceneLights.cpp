@@ -1,6 +1,5 @@
 /* 8006521c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Lighting_SetSceneLights */
-/* Field names: sun: the light with the direction and colour of the scene; ambient, ambient_only: slots of HwLights ambient colours, the second
-   with a fourth value of 0; black_light, unlit: two lights without colour */
+/* Field names: sun: the light with the direction and colour of the scene; ambient: the slot with the ambient colour */
 //CPP
 #include "match/ctx.h"
 
@@ -49,7 +48,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct A { V4 p0; V4 p1; u8 sun_r, sun_g, sun_b, ambient_r, ambient_g, ambient_b, r26, g27, b28, a29; };
 struct O {
-    void *sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; void *ambient; V4 ambient_colour; void *black_light; void *ambient_only; void *unlit; u8 r48, g49, b4a, a4b;
+    void *sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; void *ambient; V4 ambient_colour; void *x3c; void *x40; void *x44; u8 r48, g49, b4a, a4b;
 };
 static inline void SetC(O *o, int r, int g, int b, int al) { o->r48 = r; o->g49 = g; o->b4a = b; o->a4b = al; }
 extern "C" f32 sda_m7f28;
@@ -76,21 +75,21 @@ extern "C" void Lighting_SetSceneLights(O *o, const A *a) {
     AmbientSlots_SetColour(o->ambient, &o->ambient_colour);
     {
         V4 t(o->ambient_colour.x, o->ambient_colour.y, o->ambient_colour.z, 0.0f);
-        AmbientSlots_SetColour(o->ambient_only, &t);
+        AmbientSlots_SetColour(o->x40, &t);
     }
     {
         V4 z(0.0f, 0.0f, 0.0f, 1e10f);
-        HwLights_SetMode(o->black_light, 0);
-        HwLights_SetDirection(o->black_light, &d);
-        HwLights_SetColour(o->black_light, &z);
-        HwLights_SetPosition(o->black_light, &o->sun_vector);
+        HwLights_SetMode(o->x3c, 0);
+        HwLights_SetDirection(o->x3c, &d);
+        HwLights_SetColour(o->x3c, &z);
+        HwLights_SetPosition(o->x3c, &o->sun_vector);
     }
     {
         V4 u(1.0f, 0.0f, 0.0f);
         V4 w(0.0f, 0.0f, 0.0f, 0.0f);
-        HwLights_SetMode(o->unlit, 0);
-        HwLights_SetDirection(o->unlit, &u);
-        HwLights_SetColour(o->unlit, &w);
-        HwLights_SetPosition(o->unlit, &o->sun_vector);
+        HwLights_SetMode(o->x44, 0);
+        HwLights_SetDirection(o->x44, &u);
+        HwLights_SetColour(o->x44, &w);
+        HwLights_SetPosition(o->x44, &o->sun_vector);
     }
 }

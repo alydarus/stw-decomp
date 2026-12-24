@@ -82,7 +82,7 @@ NemesisKind *NemesisKind_ctor(NemesisKind *o) {
     o->textures.buffer = 0;
     __ct__13CharacterMeshFv(&o->standard);
     __ct__13CharacterMeshFv(&o->shiney);
-    __ct__13CharacterMeshFv(&o->x490);
+    __ct__13CharacterMeshFv(&o->third_mesh);
     o->spear.on = 0;
     __ct__13CharacterMeshFv(&o->spear.standard);
     __ct__13CharacterMeshFv(&o->spear.shiney);

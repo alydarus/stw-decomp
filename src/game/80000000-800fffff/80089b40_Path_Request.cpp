@@ -48,12 +48,12 @@ u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, void *speed, const
         o->goal.w = goal->w;
         return 1;
     }
-    if (o->x94 == -1) {
+    if (o->slot == -1) {
         if (PathSlots_Take(D_8038f4f4, o) == -1)
             return 0;
         o->flags76.b0 = 1;
     }
-    sda_m7ec8 = o->x94;
+    sda_m7ec8 = o->slot;
     o->target = (struct Character *)(speed);
     static f32 margin = 0.01f;
     put3(&to, goal->x, goal->y + o->height, goal->z);

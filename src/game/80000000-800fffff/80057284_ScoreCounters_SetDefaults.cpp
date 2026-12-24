@@ -1,48 +1,49 @@
 /* 80057284 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ScoreCounters_SetDefaults */
+/* Field names: entry, clock, ratio, hits and chain as in 80057c50; the four grades, best_grade and grade_time as in 80058a28 */
 //CPP
 #include "match/ctx.h"
 
 /* Fills a table with its default values: 15 entries of { id, 0, int, 0.0f, float, 0 } and 4 entries of { id, 0.0f, three floats }.
    The order of the assignments is the store order of the DOL (0x800572bc ff.); both helpers run over every entry in id order. */
 typedef unsigned char u8;
-struct Entry { int id, x4, x8; float xc, x10; u8 x14; };
-struct Group { int id; float x4, x8, xc, x10; };
+struct Entry { int id, runs, limit; float last, window; u8 over; };
+struct Group { int id; float level, decay, threshold, maximum; };
 struct Table {
     int count;
     Entry entry[15];
     float x16c;
     Group group[4];
-    float x1c0;
-    int x1c4;
-    float x1c8, x1cc;
-    int x1d0, x1d4;
+    float clock;
+    int best_grade;
+    float grade_time, ratio;
+    int hits, chain;
 };
-inline void setEntry(Table *t, int id, int x8, float x10) {
+inline void setEntry(Table *t, int id, int limit, float window) {
     Entry *e = &t->entry[id];
-    e->xc = 0.0f;
-    e->x4 = 0;
-    e->x14 = 0;
+    e->last = 0.0f;
+    e->runs = 0;
+    e->over = 0;
     e->id = id;
-    e->x10 = x10;
-    e->x8 = x8;
+    e->window = window;
+    e->limit = limit;
 }
-inline void setGroup(Table *t, int id, float x8, float xc, float x10) {
+inline void setGroup(Table *t, int id, float decay, float threshold, float maximum) {
     Group *g = &t->group[id];
     g->id = id;
-    g->x4 = 0.0f;
-    g->x8 = x8;
-    g->xc = xc;
-    g->x10 = x10;
+    g->level = 0.0f;
+    g->decay = decay;
+    g->threshold = threshold;
+    g->maximum = maximum;
 }
 extern "C" void ScoreCounters_SetDefaults(Table *t) {
-    t->x1c4 = 0;
+    t->best_grade = 0;
     t->x16c = 0.0f;
     t->count = 15;
-    t->x1c0 = 0.0f;
-    t->x1d0 = 0;
-    t->x1c8 = 0.0f;
-    t->x1cc = 0.0f;
-    t->x1d4 = 0;
+    t->clock = 0.0f;
+    t->hits = 0;
+    t->grade_time = 0.0f;
+    t->ratio = 0.0f;
+    t->chain = 0;
     setEntry(t, 0, 5, 0.3f);
     setEntry(t, 1, 3, 3.0f);
     setEntry(t, 2, 2, 5.0f);

@@ -21,7 +21,7 @@ Activity_ImpactAnim::Activity_ImpactAnim(Character *a, Character *b, unsigned sh
     x30 = 0;
     if (b) {
         V4 v;
-        if (b->flags5d1.b3) v = b->x5d4;
+        if (b->flags5d1.b3) v = b->blast_pos;
         else v = b->pos;
         Start(&v, b, c, 0, d, e);
     } else {

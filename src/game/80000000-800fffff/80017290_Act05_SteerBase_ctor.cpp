@@ -11,7 +11,7 @@ struct Base_80311958 {
     u16 h0;
     char p2[2];
     Character *owner;
-    int x8;
+    int id;
     virtual ~Base_80311958();    /* first slot of every class table of this family */
     Base_80311958(Character *a) {
         h0 = __rlwimi(h0, 0, 13, 18, 18);
@@ -20,7 +20,7 @@ struct Base_80311958 {
         h0 = __rlwimi(h0, 0, 10, 21, 21);
         h0 = __rlwimi(h0, 0, 4, 27, 27);
         owner = a;
-        x8 = 5;
+        id = 5;
     }
 };
 struct Act05_SteerBase : Base_80311958 {
@@ -40,4 +40,4 @@ Act05_SteerBase::Act05_SteerBase(Character *a, int anim, float f) : Base_8031195
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Base_80311958, AT(Base_80311958, h0, Shared_ActivityData, flags.all) && AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, h0, Shared_ActivityData, flags.all) && AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, id, Shared_ActivityData, id));

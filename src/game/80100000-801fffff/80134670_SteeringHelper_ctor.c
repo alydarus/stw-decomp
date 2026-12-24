@@ -1,6 +1,6 @@
 /* SteeringHelper_ctor @ 80134670  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Constructor of the SteeringHelper (steering_helper.h): the Module base with its handlers, then its own vtable. The position
-   of the owner is copied three times. x74 is the first word of the battle stats, OUTER_MELEE_DIST, shortened by 1 down to 3. */
+   of the owner is copied three times. goal_area is the first word of the battle stats, OUTER_MELEE_DIST, shortened by 1 down to 3. */
 #include "match/ctx.h"
 #include "match/steering_helper.h"
 extern const void *const D_8031CD00[];    /* vtable of the Module base */

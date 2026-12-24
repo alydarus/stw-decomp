@@ -8,12 +8,12 @@ typedef struct {
     struct Character *character;
     void *object;
     char p64[0x2c];
-    u8 destroyed;
+    u8 x90;
 } Object_80035cec;
 
 void Ent_ACT_DETECT_DAMAGE_ResetState(Object_80035cec *p) {
     p->entity = 0;
     p->character = 0;
     p->object = 0;
-    p->destroyed = 0;
+    p->x90 = 0;
 }

@@ -30,7 +30,7 @@ static inline M44 *getm(Character *q, int c) {
 static inline void set3(V3 *t, float x, float y, float z) { t->x = x; t->y = y; t->z = z; }
 void Order_DeathGigantes_Think(O *o) {
     Character *e = o->owner;
-    if (e->x238 == 0 && e->flags233.b3 && !o->b58) {
+    if (e->death_trigger_pending == 0 && e->flags233.b3 && !o->b58) {
         M44 *m;
         V3 p;
         SoundSystem_PlayCharacterSound(e, 0x2f, -1);

@@ -11,12 +11,12 @@ extern void death_drop_pickups(Character *);
 extern void Order_Death_UpdateGrounded(O *);
 extern void Order_Death_StartDeathActivity(O *);
 void Order_Death_Think(O *o) {
-    if (o->f5 && o->owner->x238 == 0) {
+    if (o->f5 && o->owner->death_trigger_pending == 0) {
         Order_Death_Finish(o);
         return;
     }
     o->owner->corpse_time += D_80360434[1];
-    if (!o->f2 && !o->f3 && o->owner->x238 == 0 && !o->owner->flags233.b7) {
+    if (!o->f2 && !o->f3 && o->owner->death_trigger_pending == 0 && !o->owner->flags233.b7) {
         o->f2 = 1;
         death_drop_pickups(o->owner);
     }

@@ -1,7 +1,7 @@
 /* Path_Update @ 8008cd7c  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; starting draft: upstream context best clean draft)
  * World coordinates select one of 40 by 40 cells. The collision output is 0x20 bytes, with a signed halfword at +0x1a. The two nested helpers also appear as calls on Xbox. The low byte of Path_Follow is tested. */
 /* Navigator (character +0x450): goal, goal_region and busy as in 800350ec; owner is the character; height: added to y before the floor
- * search. 8008cbc8 starts a walk (active set); last_point ends it (800ecdbc). tests: calls counted by 8008ae50. waypoint_index, waypoint_count (8008bbfc); under_way (8008a274);
+ * search. 8008cbc8 starts a walk (active set); last_point ends it (800ecdbc). tests: calls counted by 8008ae50. waypoint_index, waypoint_count (8008bbfc);
  * the hit record: platform, area, surface_type (80042258). */
 #include "match/ctx.h"
 
@@ -66,7 +66,7 @@ struct O_8008cd7c {
     s16 goal_region;
     bool last_point;
     u8 active;
-    bool under_way;
+    bool xac;
     char pad[3];
     f32 xb0;
 };
@@ -112,7 +112,7 @@ static inline void xff5e0(O_8008cd7c *o, V4_800b74b4 *p, u8 f) {
     o->last_point = 0;
     o->goal_region = xfeb50(o, V4_800b74b4(p->x, p->y + o->height, p->z));
     o->xb0 = 0.0f;
-    o->under_way = !f;
+    o->xac = !f;
     o->busy = 0;
     o->f76.b6 = 0;
     o->f77.b0 = 0;
@@ -156,8 +156,8 @@ extern "C" u8 Path_Update(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {
 SAME_LAYOUT(Ob_8008cd7c, AT(Ob_8008cd7c, push_x, Shared_Character, wall_time) && AT(Ob_8008cd7c, push_z, Shared_Character, slope_time) && AT(Ob_8008cd7c, f234, Shared_Character, flags234) &&
     AT(Ob_8008cd7c, f235, Shared_Character, flags235) && AT(Ob_8008cd7c, f236, Shared_Character, flags236) && AT(Ob_8008cd7c, ladder, Shared_Character, ladder) &&
     AT(Ob_8008cd7c, f56c, Shared_Character, flags56c));
-SAME_LAYOUT(O_8008cd7c, AT(O_8008cd7c, waypoint_index, Shared_PathBody, x62) && AT(O_8008cd7c, waypoint_count, Shared_PathBody, x6a) && AT(O_8008cd7c, busy, Shared_PathBody, busy) &&
+SAME_LAYOUT(O_8008cd7c, AT(O_8008cd7c, waypoint_index, Shared_PathBody, waypoint_index) && AT(O_8008cd7c, waypoint_count, Shared_PathBody, waypoint_count) && AT(O_8008cd7c, busy, Shared_PathBody, busy) &&
     AT(O_8008cd7c, f76, Shared_PathBody, flags76) && AT(O_8008cd7c, f77, Shared_PathBody, flags77) && AT(O_8008cd7c, height, Shared_PathBody, height) &&
     AT(O_8008cd7c, owner, Shared_PathBody, owner) && AT(O_8008cd7c, target, Shared_PathBody, target) && AT(O_8008cd7c, goal, Shared_PathBody, goal_position) &&
-    AT(O_8008cd7c, goal_region, Shared_PathBody, xa8) && AT(O_8008cd7c, last_point, Shared_PathBody, xaa) && AT(O_8008cd7c, active, Shared_PathBody, has_goal) &&
-    AT(O_8008cd7c, under_way, Shared_PathBody, xac) && AT(O_8008cd7c, xb0, Shared_PathBody, xb0));
+    AT(O_8008cd7c, goal_region, Shared_PathBody, goal_region) && AT(O_8008cd7c, last_point, Shared_PathBody, last_point) && AT(O_8008cd7c, active, Shared_PathBody, has_goal) &&
+    AT(O_8008cd7c, xac, Shared_PathBody, xac) && AT(O_8008cd7c, xb0, Shared_PathBody, xb0));

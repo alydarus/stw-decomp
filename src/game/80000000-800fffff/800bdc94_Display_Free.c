@@ -4,11 +4,11 @@ extern char D_8038b774[];
 extern void OverlaySprites_Free(void *), Start__5ScoreFv(void *), ClearAll__8MessagesFv(void *), Hide__8TextPairFv(void *), Hide__6BannerFv(void *), SpriteManager_Free(void *, int), Free__9PageArrayFv(void *);
 void Display_Free(UserInterface *ui) {
     unsigned i;
-    OverlaySprites_Free(ui->xcbc);
+    OverlaySprites_Free(ui->overlay_sprites);
     Start__5ScoreFv(ui);
-    ClearAll__8MessagesFv(ui->x1ac8);
-    Hide__8TextPairFv(ui->x1c20);
-    Hide__6BannerFv(ui->x1c34);
+    ClearAll__8MessagesFv(ui->messages);
+    Hide__8TextPairFv(ui->text_pair);
+    Hide__6BannerFv(ui->banner);
     for (i = 0; i < ui->sprite_count; i++) {
         SpriteManager_Free(D_8038b774, ui->sprites[i].x4);
     }

@@ -180,4 +180,4 @@ extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInter
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Unit, AT(Unit, pos, Shared_Character, pos) && AT(Unit, team, Shared_Character, alliance_group) && AT(Unit, f239, Shared_Character, flags239) &&
     AT(Unit, next_in_cell, Shared_Character, link.next));
-SAME_LAYOUT(Viewer, AT(Viewer, heading, Shared_Character, yaw) && AT(Viewer, team, Shared_Character, alliance_group) && AT(Viewer, focus, Shared_Character, x5f0));
+SAME_LAYOUT(Viewer, AT(Viewer, heading, Shared_Character, yaw) && AT(Viewer, team, Shared_Character, alliance_group) && AT(Viewer, focus, Shared_Character, aimed_entity));

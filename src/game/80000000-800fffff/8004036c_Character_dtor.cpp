@@ -44,21 +44,21 @@ struct EntityInterface {
 /* vtable 0x803164dc; constructor 8003fa74, size 0xea0 */
 struct Character : EntityInterface {
     char p14[0xa8];
-    Progress *xbc;
-    void *xc0;
+    Progress *progress;
+    void *power;
     char pc4[0x1c];
-    AnimPlayer xe0;
+    AnimPlayer anim;
     char p188[0x2c8];
-    TargetSet x450;
-    VecA x534;
+    TargetSet path;
+    VecA queue;
     char p53c[0x34];
-    VecC x570;
-    VecD x578;
+    VecC nearby;
+    VecD nearby_dist2;
     char p580[8];
-    VecC x588;
-    VecD x590;
+    VecC enemies;
+    VecD enemy_dist2;
     char p598[0x8a8];
-    Highlights xe40;
+    Highlights highlights;
     virtual void f10();    /* 0x80049d14 */
     virtual void f14();    /* 0x80049d18 */
     virtual void Trigger(EntityInterface *who);    /* 0x80043c64 */
@@ -69,13 +69,13 @@ struct Character : EntityInterface {
 Character::~Character() {
     ReleaseOrderQueue__9CharacterFv(this);
     Character_DeleteOrders(this);
-    if (xbc) delete xbc;
-    if (xc0) xc0 = 0;
+    if (progress) delete progress;
+    if (power) power = 0;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Character, AT(Character, xbc, Shared_Character, progress) && AT(Character, xc0, Shared_Character, power) && AT(Character, xe0, Shared_Character, anim) &&
-    AT(Character, x450, Shared_Character, path) && AT(Character, x534, Shared_Character, queue) && AT(Character, x570, Shared_Character, nearby) &&
-    AT(Character, x578, Shared_Character, nearby_dist2) && AT(Character, x588, Shared_Character, enemies) && AT(Character, x590, Shared_Character, enemy_dist2) &&
-    AT(Character, xe40, Shared_Character, highlights));
+SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT(Character, power, Shared_Character, power) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, path, Shared_Character, path) && AT(Character, queue, Shared_Character, queue) && AT(Character, nearby, Shared_Character, nearby) &&
+    AT(Character, nearby_dist2, Shared_Character, nearby_dist2) && AT(Character, enemies, Shared_Character, enemies) && AT(Character, enemy_dist2, Shared_Character, enemy_dist2) &&
+    AT(Character, highlights, Shared_Character, highlights));

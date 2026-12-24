@@ -11,15 +11,15 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct Act4f_CircleTarget : Activity {
     char p10[0x10];
-    int x20;
+    int target;
     float x24;
-    float x28;
+    float near_distance;
     char p2c[4];
-    float x30;
+    float distance_sq;
     char p34[0x44 - 0x34];
     u8 b44;
     char p45[3];
-    int x48;
+    int ticks;
     float x4c;
     Act4f_CircleTarget(Character *e, int x, const V4 *v, float x24Value, float x28Value);
     virtual void d0();
@@ -34,9 +34,9 @@ static inline void setup(Act4f_CircleTarget *o, Character *e, int x, const V4 *v
     e->state30c.b7 = one;
     o->f1 = one;
     o->f2 = z;
-    o->x20 = x;
-    o->x28 = x28Value;
-    o->x30 = 10000.0f;
+    o->target = x;
+    o->near_distance = x28Value;
+    o->distance_sq = 10000.0f;
     e->steer.x = v->x;
     e->steer.y = v->y;
     e->steer.z = v->z;
@@ -48,7 +48,7 @@ static inline void setup(Act4f_CircleTarget *o, Character *e, int x, const V4 *v
         if (!isK(e)) b = z;
         o->b44 = b;
     }
-    s48(&o->x48);
+    s48(&o->ticks);
 }
 Act4f_CircleTarget::Act4f_CircleTarget(Character *e, int x, const V4 *v, float x24Value, float x28Value) : Activity(e, 0x4f) {
     setup(this, e, x, v, x24Value, x28Value, 0, 1);

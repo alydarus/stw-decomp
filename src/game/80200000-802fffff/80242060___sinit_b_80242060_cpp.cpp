@@ -137,6 +137,6 @@ extern "C" O *__ct__21MinotaurSpecialModuleFP13CombatManagerP9CharacterP12Target
     D_8038f4f4.x1390e = 0x1e;
     D_8038f4f4.x13912 = 0x12c;
     D_8038f4f4.x13910 = 0x64;
-    o->owner->health.x28 = 4.0f;
+    o->owner->health.muller_time = 4.0f;
     return o;
 }

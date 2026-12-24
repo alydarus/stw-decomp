@@ -72,7 +72,7 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     SharedTextures_ctor(&o->character);
     SetVtable(&o->base, D_8031b1d0);
     __construct_array(o->mesh, __ct__13CharacterMeshFv, __dt__13CharacterMeshFv, 0x218, 2);
-    __ct__13CharacterMeshFv(&o->x48c);
+    __ct__13CharacterMeshFv(&o->third_mesh);
     __construct_array(o->textures, CharacterTexture_ctor, __dt__16CharacterTextureFv, 0xc, 2);
     o->character = 0;
     o->type = k;
@@ -100,7 +100,7 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     CharacterTexture_Load(&o->textures[1], buf);
     __ct__8FileNameFiPCc(buf2, k, D_80318280[k]);
     strcpy(o->path, D_80318280[k]);
-    DisplayAttributes_Load(buf2, o->x6c0);
+    DisplayAttributes_Load(buf2, o->display_attributes);
     o->group = a;
     return o;
 }

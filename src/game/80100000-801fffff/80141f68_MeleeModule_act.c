@@ -104,7 +104,7 @@ void MeleeModule_act(Melee *m)
     MeleeModule_set_state(m, 3);
     scale = 0.1f * (f32)m->self->health.retaliate_level;
     delay = m->delay;
-    if (m->target && m->target->health.x24 > 0.1f * (f32)m->target->health.retaliate_level) scale = 1.0f;
+    if (m->target && m->target->health.time_since_clash > 0.1f * (f32)m->target->health.retaliate_level) scale = 1.0f;
     m->attack_timer = 0.5f * (scale * Rng_float(&sda_m6630)) + delay;
     m->attack_timer = 0.5f * scale + m->attack_timer;
     if (m->select_state) {

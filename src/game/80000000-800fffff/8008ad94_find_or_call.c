@@ -11,7 +11,7 @@ int fn_8008ad94(struct PathBody *a, void *b, void *c, void *d, float x) {
     int k;
     if (Path_GetLadderGoalNode(a, b, c, &out)) return out;
     k = a->flags76.b5 && a->flags76.b7;
-    Path_CollectNearNodes(b, c, a->x74, 0, &g1_80478934, &g2_8047892c, k);
+    Path_CollectNearNodes(b, c, a->goal_area, 0, &g1_80478934, &g2_8047892c, k);
     if (g1_80478934 == 0) return -1;
     return Path_FindReachableGoalNode(a, b, c, d, x);
 }

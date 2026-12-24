@@ -14,10 +14,10 @@ struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
 /* as wide as the int field it is read from, and signed: the DOL tests it with cmpwi (0x8004c2ec, 0x8004e63c) */
 enum ActivityId { ACT_NONE = -1, ACT_RAGE_STRIKE = 0xce };
 struct Activity {
-    Bits x0, x1;
+    Bits flags, flags_lo;
     char p2[6];
     ActivityId id;
-    void End() { x0.b1 = 1; x0.b4 = 1; x1.b3 = 1; }
+    void End() { flags.b1 = 1; flags.b4 = 1; flags_lo.b3 = 1; }
 };
 /* Same kind of helper as IsPlayer(CharType) in the matched 80026a18: a test that takes an enum by value. That unrelated
    function needs it too (97.9 % with the test in place or with an int parameter). Here the test in place swaps r0 and r3
@@ -25,7 +25,7 @@ struct Activity {
 static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 rage_mode; };
-struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 x77; char p78; Bits x79; };
+struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags77; char p78; Bits flags79; };
 struct CombatManager { char p0[0x138]; int battle_mode; };
 struct Skeleton { char p0[0x61c]; int damage_table; };
 struct Character {
@@ -134,9 +134,9 @@ void Character_TakeChargeWallDamage(Character *c) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, id, Shared_ActivityData, id));
-SAME_LAYOUT(HealthStats, AT(HealthStats, remap, Shared_BattleStats, impact_level_remap) && AT(HealthStats, max_health, Shared_BattleStats, max_health) && AT(HealthStats, x77, Shared_BattleStats, flags77) &&
-    AT(HealthStats, p78, Shared_BattleStats, flags78) && AT(HealthStats, x79, Shared_BattleStats, flags79));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, flags_lo, Shared_ActivityData, flags.byte.lo) && AT(Activity, id, Shared_ActivityData, id));
+SAME_LAYOUT(HealthStats, AT(HealthStats, remap, Shared_BattleStats, impact_level_remap) && AT(HealthStats, max_health, Shared_BattleStats, max_health) && AT(HealthStats, flags77, Shared_BattleStats, flags77) &&
+    AT(HealthStats, p78, Shared_BattleStats, flags78) && AT(HealthStats, flags79, Shared_BattleStats, flags79));
 SAME_LAYOUT(CombatManager, AT(CombatManager, battle_mode, Shared_CombatManager, battle_mode_b));
 SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, x, Shared_Character, pos.x) && AT(Character, y, Shared_Character, pos.y) &&
     AT(Character, z, Shared_Character, pos.z) && AT(Character, yaw, Shared_Character, yaw) && AT(Character, progress, Shared_Character, progress) &&

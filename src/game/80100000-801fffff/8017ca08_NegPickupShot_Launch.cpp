@@ -4,7 +4,7 @@
    m = t->pos - t->x70 (GC x58), m *= k (0x1ad2e0), b += m (0x1ad260), o->vel = b - o->pos (0x1ad760 + 0x1ad6f0),
    o->vel.normalize() (0x1ad8b0: 1/sqrt(x*x+y*y+z*z) times each), o->vel *= G (0x1ad2e0).
    The only caller (Ent_NEG_PICKUP_launch_shot) passes two integer arguments: the old draft's leading float parameter did not
-   exist; the f1 stored to o->x1c is the never-set w of the b - o->pos temporary. operator*= takes the factor by
+   exist; the f1 stored to o->block_held_time is the never-set w of the b - o->pos temporary. operator*= takes the factor by
    const reference: the DOL reloads sda_m7de4 after each component store (aliasing through the reference); the
    Xbox build passes it by value (same question as 80040bec/801530ec; the upstream clean match Actb7_Throw_PredictTarget
    declares V3 operator*(const f32 &k) const). Fields and bits are named by offset.

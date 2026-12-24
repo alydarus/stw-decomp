@@ -103,7 +103,7 @@ static inline Ev *evq_next(EvQ *q) {
 
 /* flag byte, first field = bit 0x80 */
 
-/* block at +0x450 of the object at o->x24 (PathSlots_Release reads +0x94, FUN_8008ad54 +0x76 and +0x8c) */
+/* block at +0x450 of the object at o->time_since_clash (PathSlots_Release reads +0x94, FUN_8008ad54 +0x76 and +0x8c) */
 
 
 typedef struct {
@@ -127,7 +127,7 @@ extern void SetActive__4PathFb(PathBody *, u8);
 static inline void c_clear(Character *c) {
     PathSlots_Release(D_8038f4f4, &c->path);
     c->path.has_goal = 0;
-    c->path.xaa = 0;
+    c->path.last_point = 0;
     SetActive__4PathFb(&c->path, 0);
     c->path.flags76.b3 = 0;
     c->path.flags76.b6 = 0;

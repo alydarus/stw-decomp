@@ -115,10 +115,10 @@ extern "C" void AreaAttack_HitCharacters(Area *area)
                             Character *owner = area->owner;
                             if (owner) {
                                 owner->flags5d1.b3 = 1;
-                                owner->x5d4.x = area->position.x;
-                                owner->x5d4.y = area->position.y;
-                                owner->x5d4.z = area->position.z;
-                                owner->x5d4.w = area->position.w;
+                                owner->blast_pos.x = area->position.x;
+                                owner->blast_pos.y = area->position.y;
+                                owner->blast_pos.z = area->position.z;
+                                owner->blast_pos.w = area->position.w;
                             }
                             if (area->owner)
                                 Character_TakeHit2(body, area->owner, 0, (&area->owner->pos.x), 1, area->f3c.b4 != 0);

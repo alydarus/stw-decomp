@@ -120,7 +120,7 @@ extern "C" void PositionalModule_update(T *t) {
     case 7:
         if (!t->target->state30c.b3 || t->navigator->octantDistance >= 2) PositionalModule_choose_state(t);
     case 3:
-        if (!(t->target->health.x24 >= 0.1f * t->target->health.retaliate_level)) {
+        if (!(t->target->health.time_since_clash >= 0.1f * t->target->health.retaliate_level)) {
             if (t->flags48.b6) {
                 t->flags48.b6 = 0;
                 if (!t->flags48.b7) ((P *)t->manager)->SetMode(0);

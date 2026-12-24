@@ -14,7 +14,7 @@ static inline u8 on_ladder(Character *character) {
 u8 Path_GetCurrentAndNext(PathBody *path, short *area, int *entity, V4 *point, short *next_area, int *next_entity, V4 *next) {
     u8 flag;
     V4 *v;
-    if (path->x62 == path->x6a) return 0;
+    if (path->waypoint_index == path->waypoint_count) return 0;
     if (on_ladder(path->owner)) return 0;
     flag = 0;
     Path_GetCurrentPoint(path, point, &flag, area, entity);

@@ -100,7 +100,7 @@ u8 Character_HitTestShield(Character *f, const PointRow &points, int *hit) {
     V4 limb[4];
     if (f->char_type == 0x3f || f->char_type == 0x48) {
         reach.squared[2] = 0.0f;
-        reach.squared[3] = f->x5a0;
+        reach.squared[3] = f->hit_radius;
         reach.squared[1] = 0.0f;
         reach.squared[0] = 0.0f;
         reach.squared[3] = reach.squared[3] * reach.squared[3];

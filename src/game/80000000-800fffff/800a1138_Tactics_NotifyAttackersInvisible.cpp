@@ -99,7 +99,7 @@ struct NoteRing {
 };
 
 struct CombatManager {
-    u8 x0;
+    u8 active;
     char p1[7];
     NoteRing ring;
 
@@ -119,7 +119,7 @@ struct CombatManager {
 
     void post(Character *from, int value)
     {
-        if (x0 == 0)
+        if (active == 0)
             drop(NOTE_800000);
         Note *n = send(NOTE_800000);
         n->from = from;
@@ -165,7 +165,7 @@ SAME_LAYOUT(Note, AT(Note, from, Shared_MsgSlot, arg.sender) && AT(Note, value, 
     sizeof(Note) == sizeof(Shared_MsgSlot));
 SAME_LAYOUT(NoteRing, AT(NoteRing, note, Shared_MsgRing, slot) && AT(NoteRing, posted, Shared_MsgRing, posted_types) && AT(NoteRing, live, Shared_MsgRing, live) &&
     AT(NoteRing, write, Shared_MsgRing, write) && sizeof(NoteRing) == sizeof(Shared_MsgRing));
-SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring));
+SAME_LAYOUT(CombatManager, AT(CombatManager, active, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring));
 SAME_LAYOUT(Character, AT(Character, next, Shared_Character, health.group_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr));
 SAME_LAYOUT(List, AT(List, first, Shared_AttackGroup, leader) && sizeof(List) == sizeof(Shared_AttackGroup));
 SAME_LAYOUT(Health, AT(Health, owner, Shared_Health, owner) && AT(Health, lists, Shared_Health, groups));
