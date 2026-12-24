@@ -12,7 +12,7 @@ typedef struct {
     u16 *indices;
 } O801921fc;
 
-void PointCloud_GetPoint(V3 *dst, const O801921fc *src, s32 i) {
+void PointCloud_GetPoint(V3 *dst, const O801921fc *src, unsigned short i) {
     const V3 *v = &src->vertices[src->indices[(u16)i]];
     dst->x = v->x;
     dst->y = v->y;

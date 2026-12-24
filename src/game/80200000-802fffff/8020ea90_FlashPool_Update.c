@@ -8,7 +8,7 @@ typedef struct S8020ea90 {
 } S8020ea90;
 u8 FlashEffect_Update(void *);
 void FlashEffect_ReleaseSprite_b(void *);
-void FlashPool_Update(S8020ea90 *p, int r4) {
+void FlashPool_Update(S8020ea90 *p, unsigned char r4) {
     int i;
     if ((u8)r4 != 0) {
         for (i = 0; i < p->x5; i++) {
