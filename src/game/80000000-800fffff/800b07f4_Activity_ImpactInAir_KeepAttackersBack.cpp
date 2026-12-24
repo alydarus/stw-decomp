@@ -48,7 +48,7 @@ extern "C" u8 Activity_ImpactInAir_KeepAttackersBack(Act_800b07f4 *a)
         Character *target = *owner->nearby.items;
         if (target != 0 && target->flags236.b2) {
             V4 d = owner->pos - target->pos;
-            f32 r = (owner->x5a0 + target->x5a0) * 0.15f;
+            f32 r = (owner->hit_radius + target->hit_radius) * 0.15f;
             if (r * r > d.mag2()) {
                 if (a->x28) {
                     Tactics_KeepAttackersBack(&owner->health, 1, 2.0f);

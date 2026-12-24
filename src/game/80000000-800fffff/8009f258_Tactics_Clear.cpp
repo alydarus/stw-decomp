@@ -129,8 +129,8 @@ SAME_LAYOUT(Slot_8009f258, AT(Slot_8009f258, leader, Shared_AttackGroup, leader)
     AT(Slot_8009f258, time, Shared_AttackGroup, time) && AT(Slot_8009f258, taken, Shared_AttackGroup, taken) && AT(Slot_8009f258, count, Shared_AttackGroup, count) &&
     AT(Slot_8009f258, f13, Shared_AttackGroup, flags) && sizeof(Slot_8009f258) == sizeof(Shared_AttackGroup));
 SAME_LAYOUT(Health_8009f258, AT(Health_8009f258, char_type, Shared_Health, char_type) && AT(Health_8009f258, dist_sq, Shared_Health, dist_sq) && AT(Health_8009f258, impact_eta, Shared_Health, impact_eta) &&
-    AT(Health_8009f258, x1c, Shared_Health, x1c) && AT(Health_8009f258, attack_timer, Shared_Health, attack_timer) && AT(Health_8009f258, x24, Shared_Health, x24) &&
-    AT(Health_8009f258, x28, Shared_Health, x28) && AT(Health_8009f258, muller_time_left, Shared_Health, muller_time_left) && AT(Health_8009f258, muller_count_a, Shared_Health, muller_count_a) &&
+    AT(Health_8009f258, x1c, Shared_Health, block_held_time) && AT(Health_8009f258, attack_timer, Shared_Health, attack_timer) && AT(Health_8009f258, x24, Shared_Health, time_since_clash) &&
+    AT(Health_8009f258, x28, Shared_Health, muller_time) && AT(Health_8009f258, muller_time_left, Shared_Health, muller_time_left) && AT(Health_8009f258, muller_count_a, Shared_Health, muller_count_a) &&
     AT(Health_8009f258, muller_count_b, Shared_Health, muller_count_b) && AT(Health_8009f258, muller_count_c, Shared_Health, muller_count_c) && AT(Health_8009f258, hit_count, Shared_Health, hit_count) &&
     AT(Health_8009f258, counterstrike_hits, Shared_Health, counterstrike_hits) && AT(Health_8009f258, blocked_count, Shared_Health, blocked_count) && AT(Health_8009f258, near_count, Shared_Health, near_count) &&
     AT(Health_8009f258, f42, Shared_Health, flags42) && AT(Health_8009f258, melee_limit, Shared_Health, melee_limit) && AT(Health_8009f258, next_group, Shared_Health, next_group) &&

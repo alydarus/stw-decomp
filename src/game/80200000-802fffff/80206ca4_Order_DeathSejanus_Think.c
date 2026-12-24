@@ -15,7 +15,7 @@ void EffectSet_stop_bomb(void *);
 void Order_Death_Think(Order_DeathSejanus *);
 void Order_DeathSejanus_Think(Order_DeathSejanus *order) {
     Character *owner = order->owner;
-    if (owner->x238 == 0 && owner->flags233.b3 && order->stopped == 0) {
+    if (owner->death_trigger_pending == 0 && owner->flags233.b3 && order->stopped == 0) {
         EffectSet_stop_bomb(D_803D5988);
         Projectiles_Reset(D_803C76EC);
         order->stopped = 1;

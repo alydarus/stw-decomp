@@ -22,7 +22,7 @@ int Walk_FollowPath(void *a, Character *e, void *b, int c, float f) {
         if (Path_Update(&e->path, &buf, 0.1f)) {
             float g;
             int k = e->activity.data.id;
-            if (e->path.xaa) {
+            if (e->path.last_point) {
                 e->path.has_goal = 0;
                 g = f;
             } else {

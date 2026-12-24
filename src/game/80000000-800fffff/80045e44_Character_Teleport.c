@@ -28,7 +28,7 @@ static inline void save(Character *o) {
     o->prev_pos.y = o->pos.y;
     o->prev_pos.z = o->pos.z;
     o->prev_pos.w = o->pos.w;
-    o->x60c = (struct Cell *)(o->link.cell);
+    o->prev_cell = (struct Cell *)(o->link.cell);
 }
 static inline void reset2(Character *o, int z) {
     o->attack_target = 0;
@@ -46,16 +46,16 @@ static inline void reset2(Character *o, int z) {
     o->flags56d.b1 = z;
     o->flags56c.b6 = z;
     o->flags56d.b2 = z;
-    o->x5a4.x = 0.0f;
-    o->x5a4.y = 0.0f;
-    o->x5a4.z = 0.0f;
+    o->push.x = 0.0f;
+    o->push.y = 0.0f;
+    o->push.z = 0.0f;
     o->flags236.b3 = z;
 }
 static inline void reset1(Character *o, u8 k, int z, int one) {
-    o->xe6c = z;
-    o->xe70.x = 0.0f;
-    o->xe70.y = 0.0f;
-    o->xe70.z = 0.0f;
+    o->sliding = z;
+    o->slide_velocity.x = 0.0f;
+    o->slide_velocity.y = 0.0f;
+    o->slide_velocity.z = 0.0f;
     o->flags308.b0 = z;
     o->flags308.b1 = z;
     o->flags308.b4 = z;
@@ -85,8 +85,8 @@ void Character_Teleport(Character *o, const V4 *p, u8 k) {
         o->pos.w = t.w;
         if (!D_803a64dc.x61) {
             void *g;
-            if (o->char_type == 0) GridElement_exit_triggers_player_at(o->x60c, o, &o->prev_pos, p);
-            GridElement_exit_triggers_at(o->x60c, o, &o->prev_pos, p);
+            if (o->char_type == 0) GridElement_exit_triggers_player_at(o->prev_cell, o, &o->prev_pos, p);
+            GridElement_exit_triggers_at(o->prev_cell, o, &o->prev_pos, p);
             g = o->link.cell;
             if (o->char_type == 0) GridElement_enter_triggers_player_at(g, o, &o->prev_pos, p);
             GridElement_enter_triggers_at(g, o, &o->prev_pos, p);

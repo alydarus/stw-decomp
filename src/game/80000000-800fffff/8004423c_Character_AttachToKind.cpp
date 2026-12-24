@@ -120,5 +120,5 @@ SAME_LAYOUT(ActorAnimView, AT(ActorAnimView, m40, Shared_AnimPlayer, matrix) && 
 SAME_LAYOUT(O, AT(O, scale, Shared_Character, scale) && AT(O, radius, Shared_Character, radius) && AT(O, height, Shared_Character, height) &&
     AT(O, reach_sq, Shared_Character, reach_sq) && AT(O, progress, Shared_Character, progress) && AT(O, char_type, Shared_Character, char_type) &&
     AT(O, anim, Shared_Character, anim) && AT(O, weapon_anims, Shared_Character, weapon_anims) && AT(O, f233, Shared_Character, flags233) &&
-    AT(O, f236, Shared_Character, flags236) && AT(O, path, Shared_Character, path) && AT(O, x5a0, Shared_Character, x5a0) &&
+    AT(O, f236, Shared_Character, flags236) && AT(O, path, Shared_Character, path) && AT(O, x5a0, Shared_Character, hit_radius) &&
     AT(O, f5d1, Shared_Character, flags5d1) && AT(O, weapon_kind, Shared_Character, weapon_kind));

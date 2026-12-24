@@ -39,7 +39,7 @@ void Ent_ACT_HYDRA_HEAD_UpdateDetector(A *a, Character *b, u8 ev) {
     hi = 0.05f * e->end_pain;
     if (x->anim.time < lo || x->anim.time > hi) return;
     {
-    r = b->x5a0;
+    r = b->hit_radius;
     n = b->nearby_count;
     for (i = 0; i < n; i++) {
         f32 d;
@@ -48,7 +48,7 @@ void Ent_ACT_HYDRA_HEAD_UpdateDetector(A *a, Character *b, u8 ev) {
         Character *x2;
         y = b->nearby.items[i];
         d = b->nearby_dist2.items[i];
-        sr = r + y->x5a0;
+        sr = r + y->hit_radius;
         sr *= sr;
         if (d <= sr) {
         if (skip(y)) continue;

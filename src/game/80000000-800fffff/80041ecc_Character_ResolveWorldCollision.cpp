@@ -37,7 +37,7 @@ extern "C" void Character_ResolveWorldCollision(Character *o) {
     f32 dz, dx, dy;
     f32 w;
     ok = 1;
-    if (o->flags236.b5 && !o->xe85 && (o->activity.data.id == 0 || o->activity.data.id == 2)) {
+    if (o->flags236.b5 && !o->pushed_by_slope && (o->activity.data.id == 0 || o->activity.data.id == 2)) {
         ok = 0;
     }
     p.x = o->pos.x;
@@ -73,7 +73,7 @@ extern "C" void Character_ResolveWorldCollision(Character *o) {
     }
     if (r) {
         Character_OnWallContact(o, (V3 *)&n);
-    } else if (o->xe6c == 1 && o->ground_normal.x * o->ground_normal.x + o->ground_normal.z * o->ground_normal.z > 0.5f) {
+    } else if (o->sliding == 1 && o->ground_normal.x * o->ground_normal.x + o->ground_normal.z * o->ground_normal.z > 0.5f) {
         if (o->char_type != 0) {
             o->slope_time += D_80360434.dt;
         }
@@ -106,6 +106,6 @@ extern "C" void Character_ResolveWorldCollision(Character *o) {
     o->pos.y = p.y;
     o->pos.z = p.z;
     o->pos.w = p.w;
-    o->x60c = (struct Cell *)(o->link.cell);
+    o->prev_cell = (struct Cell *)(o->link.cell);
     Character_UpdateGround(o);
 }

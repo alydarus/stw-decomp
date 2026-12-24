@@ -15,7 +15,7 @@ void Path_MoveTo(PathBody *path, void *position, Character *target) {
         Character *owner = path->owner;
         PathSlots_Release(D_8038f4f4, &owner->path);
         owner->path.has_goal = 0;
-        owner->path.xaa = 0;
+        owner->path.last_point = 0;
         owner->path.flags76.b4 = 0;
         owner->path.flags76.b3 = 0;
         owner->path.flags76.b6 = 0;

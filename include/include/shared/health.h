@@ -23,10 +23,10 @@ typedef struct Health {
     f32 dist_sq;                    /* 0x010 squared distance to its own target (80129ac0) */
     f32 agression_dist;             /* 0x014 MIN_AGRESSION_DIST plus a random part (8009f4a0) */
     f32 impact_eta;                 /* 0x018 time to the latest announced blow (8012a564) */
-    f32 x1c;                        /* 0x01c time state30c.b3 has been set (8009fc08) */
+    f32 block_held_time;            /* 0x01c time state30c.b3 has been set (8009fc08) */
     f32 attack_timer;               /* 0x020 compared with 0.1 * retaliate_level (8009fc08) */
-    f32 x24;                        /* 0x024 */
-    f32 x28;                        /* 0x028 copied to muller_time_left by every hit (8009f650) */
+    f32 time_since_clash;           /* 0x024 0 while the owner attacks or is attacked, state30c.b0 / b1 (8009fc08) */
+    f32 muller_time;                /* 0x028 copied to muller_time_left by every hit (8009f650) */
     f32 muller_time_left;           /* 0x02c counts down (8009fc08) */
     s8 muller_count_a;              /* 0x030 consecutive hits; the counters are signed: extsb 8009fb90 */
     s8 muller_count_b;              /* 0x031 extsb 8009fd14 */

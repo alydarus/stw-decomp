@@ -3,4 +3,4 @@
 #include "match/A/ctx_A.h"
 #include "include/shared/path_body.h"
 void fn_80089a94(struct PathBody *);
-void fn_80089a44(struct PathBody *p, const f32 *v) { p->flags77.b1 = 1; p->x7c = v[0]; p->x80 = v[1]; p->x84 = v[2]; p->x88 = v[3]; fn_80089a94(p); }
+void fn_80089a44(struct PathBody *p, const f32 *v) { p->flags77.b1 = 1; p->search_dir_x = v[0]; p->search_dir_y = v[1]; p->search_dir_z = v[2]; p->search_dir_w = v[3]; fn_80089a94(p); }

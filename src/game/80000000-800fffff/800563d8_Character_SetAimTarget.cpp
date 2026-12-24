@@ -11,20 +11,20 @@ extern "C" void Highlight_StopPulse(char *);
 extern "C" void fn_800e26b4(char *);
 extern "C" void SoundSystem_PlayAt(int, const V3 *, int);
 extern "C" void Character_SetAimTarget(Character *o, W *n) {
-    if (((W *)o->x5f0) != 0) {
-        X *x = ((W *)o->x5f0)->v42();
+    if (((W *)o->aimed_entity) != 0) {
+        X *x = ((W *)o->aimed_entity)->v42();
         if (x != 0) Highlight_StopPulse(x->aim_highlight);
         else {
-            W *w = ((W *)o->x5f0)->v43();
+            W *w = ((W *)o->aimed_entity)->v43();
             if (w != 0) w->v86()->v78();
         }
     }
-    o->x5f0 = n;
+    o->aimed_entity = n;
     {
-        X *x = ((W *)o->x5f0)->v42();
+        X *x = ((W *)o->aimed_entity)->v42();
         if (x != 0) fn_800e26b4(x->aim_highlight);
         else {
-            W *w = ((W *)o->x5f0)->v43();
+            W *w = ((W *)o->aimed_entity)->v43();
             if (w != 0) {
                 w->v86()->v77();
                 if (D_804575a0.v == 0) SoundSystem_PlayAt(0x40, w->GetPosition(), 0);

@@ -25,7 +25,7 @@ void Order_DeathExplosive_Think(Y *y) {
     Character *x;
     if (!((Z *)y->x)->sub->mode) { Order_Death_Think(y); return; }
     y->f84 += G434[1];
-    if (y->f5 && !y->x->x238) {
+    if (y->f5 && !y->x->death_trigger_pending) {
         if (y->r58) EntityManager_trigger(D_8035B330, y->r58->target_id, y->x);
         else { Entity *r = y->v74(); if (r) EntityManager_trigger(D_8035B330, r->target_id, y->x); }
     }

@@ -22,20 +22,20 @@ void Character_UpdateCollisions(Character *o, float dt) {
         if (*((float *)o->nearby_dist2.items) < s * s) Character_CollideWithNeighbour(o, dt, s);
     }
     if (o->flags236.b3) {
-        float len2 = o->x5a4.x * o->x5a4.x + o->x5a4.z * o->x5a4.z;
+        float len2 = o->push.x * o->push.x + o->push.z * o->push.z;
         if (len2 > sda2_m7a90) {
             float k;
             SQRTF_IP(len2)
             k = sda2_m7a5c / len2;
-            o->x5a4.x *= k;
-            o->x5a4.y *= k;
-            o->x5a4.z *= k;
+            o->push.x *= k;
+            o->push.y *= k;
+            o->push.z *= k;
         }
         {
             float dz, dy, dx, z, y, x;
-            dx = o->x5a4.x * dt;
-            dy = o->x5a4.y * dt;
-            dz = o->x5a4.z * dt;
+            dx = o->push.x * dt;
+            dy = o->push.y * dt;
+            dz = o->push.z * dt;
             z = o->pos.z + dz;
             y = o->pos.y + dy;
             x = o->pos.x + dx;
@@ -44,9 +44,9 @@ void Character_UpdateCollisions(Character *o, float dt) {
             o->pos.z = z;
         }
         o->pos.w = w;
-        o->x5a4.x = 0.0f;
-        o->x5a4.y = 0.0f;
-        o->x5a4.z = 0.0f;
+        o->push.x = 0.0f;
+        o->push.y = 0.0f;
+        o->push.z = 0.0f;
         o->flags236.b3 = 0;
     }
 }

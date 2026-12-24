@@ -62,8 +62,8 @@ struct T_5c {
     u8 gap5c[0xb0];
     f32 pitch;
     f32 yaw;
-    f32 stick_pitch;    /* where the stick wants it; +0x10c follows by the look point */
-    f32 stick_yaw;
+    f32 aim_pitch;    /* the angles that 80190a3c takes for the aim point */
+    f32 aim_yaw;
     u8 gap11c[0x2c];
     f32 fov;
 };
@@ -74,8 +74,8 @@ struct O_80037ec8 {
     u8 gap24[0x38];
     T_5c *ballista;
     u8 gap60[0x30];
-    f32 turn_yaw;
-    f32 turn_pitch;
+    f32 x90;
+    f32 x94;
     u8 gap98[0x24];
     u8 push_counter[0x34];
     S_f0 turn_sound;
@@ -156,8 +156,8 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
     }
     tx = st->main_y;
     ty = st->main_x;
-    pitch = act->ballista->stick_pitch;
-    yaw = act->ballista->stick_yaw;
+    pitch = act->ballista->aim_pitch;
+    yaw = act->ballista->aim_yaw;
     if (D_803a7ed0.x2b != 0)
         tx = -tx;
     {
@@ -207,10 +207,10 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
         turned = 1;
     }
 
-    act->turn_yaw = ty;
-    act->turn_pitch = tx;
-    act->ballista->stick_pitch = pitch;
-    act->ballista->stick_yaw = yaw;
+    act->x90 = ty;
+    act->x94 = tx;
+    act->ballista->aim_pitch = pitch;
+    act->ballista->aim_yaw = yaw;
     if (act->ballista->kind == 2 && turned == 0 && act->turn_sound.def != 0 && playing(&act->turn_sound))
         FxHandle_stop(&act->turn_sound);
 

@@ -5,7 +5,7 @@ struct Skeleton {
     int file_count; /* 0x008 [D] number of skeleton files merged so far */
     void * anim_data[0x184]; /* 0x00c [D] per-animation-id pointers (Character.anim_id indexes this); anim_data[id]+0x30 &0x7f == 1 => keyframe format; +0x3c/+0x3d = weapon bone ids */
     int battle_table; /* 0x61c [D] BATTLE.TXT character index (ctor param; 0x55 = DEFAULTS); used by battle_damage_table_* */
-    int field_620; /* 0x620 [I] cleared by ctor */
+    int streamed_clip; /* 0x620 clip of a streamed cutscene, 0 = none: set by 801da984, cleared by 801da75c and the constructor */
     uchar bone_map[0x23]; /* 0x624 [D] 35 bone remap/attach bytes (identity at load, overridden by the optional name map) */
     uchar _pad_647[0x1];
     int cfg_648; /* 0x648 [I] 5 */

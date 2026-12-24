@@ -24,8 +24,8 @@ void EntityManager_trigger(EntityManager *, int entity, Character *);
 }
 extern "C" void Path_TriggerWaypointEntity(PathBody *path) {
     path->flags76.b2 = 0;
-    s16 current = path->x62;
-    if (current == 0 || current == path->x6a) return;
+    s16 current = path->waypoint_index;
+    if (current == 0 || current == path->waypoint_count) return;
     int entity = sda13_m733c[path->waypoints[current]].entity;
     if (entity > -1) {
         int before = current - 1;

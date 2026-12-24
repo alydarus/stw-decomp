@@ -73,11 +73,11 @@ static inline u8 IsPushing(const Character *o) {
 }
 /* push of a character: the slope of the ground sets it (+0x1c8 is the normal that 80042258 stores), it then dies down */
 extern "C" void Character_UpdatePush(Character *o) {
-    o->xe85 = 0;
+    o->pushed_by_slope = 0;
     o->can_jump = 1;
     if (o->flags234.b0) {
-        o->xe70 = -o->vel;
-        o->xe70.y = 0.0f;
+        o->slide_velocity = -o->vel;
+        o->slide_velocity.y = 0.0f;
         o->can_jump = IsFree(o);
         return;
     }
@@ -86,32 +86,32 @@ extern "C" void Character_UpdatePush(Character *o) {
     if (o->flags234.b2 || IsPushing(o)) {
         f32 len = GroundSq(o->ground_normal);
         if (len > 0.5f) {
-            o->xe6c = 1;
+            o->sliding = 1;
             SqrtIn(len);
             f32 speed = 150.0f * len;
             moving = 1;
             push.Set(speed * o->ground_normal.x, 0.0f, speed * o->ground_normal.z);
         }
     }
-    if (o->xe6c) {
+    if (o->sliding) {
         f32 k = 0.2459445f;
         if (moving) {
             V4 moved = (o->pos - o->prev_pos) / FrameTime();
             f32 sp = moved.LengthSq();
             k = 0.163963005f;
             if (sp > 100.0f) k = 0.0327926017f;
-            if (sp < 1.0f) o->xe6c = 0;
-            o->xe85 = 1;
+            if (sp < 1.0f) o->sliding = 0;
+            o->pushed_by_slope = 1;
         }
         push = push * FrameTime();
-        o->xe70 = o->xe70 * (1.0f - k) + push;
-        o->pos = o->pos + o->xe70 * FrameTime();
+        o->slide_velocity = o->slide_velocity * (1.0f - k) + push;
+        o->pos = o->pos + o->slide_velocity * FrameTime();
         static f32 slow = 20.0f;
-        f32 sp = o->xe70.LengthSq();
+        f32 sp = o->slide_velocity.LengthSq();
         o->can_jump = sp < slow;
         if (sp < 1.0f && !moving) {
-            o->xe70.Set(0.0f, 0.0f, 0.0f);
-            o->xe6c = 0;
+            o->slide_velocity.Set(0.0f, 0.0f, 0.0f);
+            o->sliding = 0;
         }
         o->xe80 += FrameTime();
     } else {

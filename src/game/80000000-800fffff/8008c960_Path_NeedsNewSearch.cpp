@@ -50,7 +50,7 @@ extern "C" void Path_ShiftGoal(PathBody *, float *);
 extern "C" int Path_NeedsNewSearch(PathBody *path, float *p);
 int Path_NeedsNewSearch(PathBody *path, float *p)
 {
-    s16 i = path->x66;
+    s16 i = path->goal_node;
     if (i < 0 || (u32)i >= sda_m733c.count) return 1;
     Waypoint *t = &sda_m733c.data[i];
     if (V3(t->x - p[0], t->y - p[1], t->z - p[2]).LengthSq() > 100.0f) return 1;

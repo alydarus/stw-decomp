@@ -38,7 +38,7 @@ void Order_DeathGigantes_OnEnter(struct Obj *obj)
     actor = obj->actor;
     PathSlots_Release(D_8038F4F4, &actor->path);
     actor->path.has_goal = 0;
-    actor->path.xaa = 0;
+    actor->path.last_point = 0;
     SetActive__4PathFb(&actor->path, 0);
     actor->path.flags76.b3 = 0;
     actor->path.flags76.b6 = 0;

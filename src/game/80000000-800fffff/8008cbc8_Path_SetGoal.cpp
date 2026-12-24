@@ -1,6 +1,6 @@
 /* 8008cbc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Path_SetGoal */
 /* Navigator (character +0x450): goal, goal_region and busy as in 800350ec; owner is the character; height is added to y before the
- * floor search; last_point ends the walk (800ecdbc). waypoint_index, waypoint_count (8008bbfc); under_way (8008a274);
+ * floor search; last_point ends the walk (800ecdbc). waypoint_index, waypoint_count (8008bbfc);
  * the hit record: platform, area, surface_type (80042258). */
 //CPP
 #include "match/ctx.h"
@@ -74,7 +74,7 @@ struct O {
     s16 goal_region;
     bool last_point;
     u8 active;
-    bool under_way;
+    bool xac;
     char pad[3];
     f32 xb0;
 };
@@ -112,7 +112,7 @@ extern "C" void Path_SetGoal(O *o, const V4 *p, u8 f) {
     o->last_point = 0;
     o->goal_region = xfeb50(o, Above((V4 *)p, o->height));
     o->xb0 = 0.0f;
-    o->under_way = !f;
+    o->xac = !f;
     o->busy = 0;
     o->f76.b6 = 0;
     o->f77.b0 = 0;
@@ -126,8 +126,8 @@ extern "C" void Path_SetGoal(O *o, const V4 *p, u8 f) {
 SAME_LAYOUT(Ob, AT(Ob, wall_time, Shared_Character, wall_time) && AT(Ob, slope_time, Shared_Character, slope_time) && AT(Ob, f234, Shared_Character, flags234) &&
     AT(Ob, f235, Shared_Character, flags235) && AT(Ob, f236, Shared_Character, flags236) && AT(Ob, ladder, Shared_Character, ladder) &&
     AT(Ob, f56c, Shared_Character, flags56c));
-SAME_LAYOUT(O, AT(O, waypoint_index, Shared_PathBody, x62) && AT(O, waypoint_count, Shared_PathBody, x6a) && AT(O, busy, Shared_PathBody, busy) &&
+SAME_LAYOUT(O, AT(O, waypoint_index, Shared_PathBody, waypoint_index) && AT(O, waypoint_count, Shared_PathBody, waypoint_count) && AT(O, busy, Shared_PathBody, busy) &&
     AT(O, f76, Shared_PathBody, flags76) && AT(O, f77, Shared_PathBody, flags77) && AT(O, height, Shared_PathBody, height) &&
     AT(O, owner, Shared_PathBody, owner) && AT(O, target, Shared_PathBody, target) && AT(O, goal, Shared_PathBody, goal_position) &&
-    AT(O, goal_region, Shared_PathBody, xa8) && AT(O, last_point, Shared_PathBody, xaa) && AT(O, active, Shared_PathBody, has_goal) &&
-    AT(O, under_way, Shared_PathBody, xac) && AT(O, xb0, Shared_PathBody, xb0));
+    AT(O, goal_region, Shared_PathBody, goal_region) && AT(O, last_point, Shared_PathBody, last_point) && AT(O, active, Shared_PathBody, has_goal) &&
+    AT(O, xac, Shared_PathBody, xac) && AT(O, xb0, Shared_PathBody, xb0));

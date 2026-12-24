@@ -53,7 +53,7 @@ extern "C" int MeleeModule_validateLaunch(Mod *m) {
             Character *t = m->tgt;
             f32 k = 0.100000001f;
             v = k * (f32)m->host->health.retaliate_level;
-            if (t != 0 && t->health.x24 > k * (f32)t->health.retaliate_level) {
+            if (t != 0 && t->health.time_since_clash > k * (f32)t->health.retaliate_level) {
                 v = 1.0f;
             }
         }

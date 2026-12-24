@@ -19,9 +19,11 @@ struct CharacterOrderState : CharacterOrder {
 };
 struct StatCounters { char storage[0x1d8]; };
 struct PlayerProgress {
-    char p0[0xc];
+    char p0[8];
+    f32 flaming_arrows_time;  /* the three times are restored by 80055720 */
     f32 rage_time;            /* 80055720: time left of the "Rage pickup" (80055cd4); 8004b050: a positive time forces the hit through a block */
-    char p10[0x60 - 0x10];
+    f32 invisible_time;
+    char p14[0x60 - 0x14];
     f32 damage[6][3];
     char pa8[8];
     int level[6];

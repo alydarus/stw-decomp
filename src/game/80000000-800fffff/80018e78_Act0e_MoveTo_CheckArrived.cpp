@@ -48,7 +48,7 @@ void Act0e_MoveTo::CheckArrived(float dt, unsigned char *out) {
         if (r <= 0.010000001f || r <= m) {
             done = 1;
         } else {
-            unsigned char ok = (!o->path.xaa && o->path.has_goal) || o->flags308.b4;
+            unsigned char ok = (!o->path.last_point && o->path.has_goal) || o->flags308.b4;
             if (ok) Character_FaceSteerPoint(o);
             else *out = 1;
             if (x24 != 4 && x24 != 5) {

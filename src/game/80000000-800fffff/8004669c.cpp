@@ -68,7 +68,7 @@ void Character::Kill(Character *killer) {
 SAME_LAYOUT(Kind, AT(Kind, score, Shared_BattleStats, max_health) && AT(Kind, scoreType, Shared_BattleStats, experience));
 SAME_LAYOUT(Character, AT(Character, player, Shared_Character, progress) && AT(Character, team, Shared_Character, char_type) && AT(Character, lastState, Shared_Character, group_at_death) &&
     AT(Character, p231, Shared_Character, previous_group) && AT(Character, state, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
-    AT(Character, byTeamZero, Shared_Character, kill_flag) && AT(Character, killed, Shared_Character, x238) && AT(Character, f239, Shared_Character, flags239) &&
+    AT(Character, byTeamZero, Shared_Character, kill_flag) && AT(Character, killed, Shared_Character, death_trigger_pending) && AT(Character, f239, Shared_Character, flags239) &&
     AT(Character, f23a, Shared_Character, flags23a) && AT(Character, kind, Shared_Character, health.stats) && AT(Character, effect, Shared_Character, combat_mgr) &&
     AT(Character, health, Shared_Character, nearby_count) && AT(Character, target, Shared_Character, last_attacker) && AT(Character, targetId, Shared_Character, last_attacker_uid) &&
     AT(Character, body, Shared_Character, link.cell));

@@ -27,7 +27,7 @@ void PathSlots_Release(void *, PathBody *);
 static inline void RemoveBody(Character *c) {
     PathSlots_Release(D_8038f4f4, &c->path);
     c->path.has_goal = 0;
-    c->path.xaa = 0;
+    c->path.last_point = 0;
     SetActive__4PathFb(&c->path, 0);
     c->path.flags76.b3 = 0;
     c->path.flags76.b6 = 0;

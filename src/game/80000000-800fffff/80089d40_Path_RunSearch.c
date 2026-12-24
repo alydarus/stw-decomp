@@ -31,7 +31,7 @@ void Path_RunSearch(PathBody *o, int n, void *a, V3 *p, int s, int id, float f)
             id = Path_FindArea(o, p);
             n--;
         }
-        o->x74 = id;
+        o->goal_area = id;
     }
     if (!Path_FindEndNodes(o, &n, a, s, f) || o->busy != 0 || n < 1) return;
     if (sda13_m732e == 0) {
@@ -39,7 +39,7 @@ void Path_RunSearch(PathBody *o, int n, void *a, V3 *p, int s, int id, float f)
         sda13_m732e = 1;
     }
     r = 3;
-    if (sda13_m732f == 0 || !PathCache_Load(o->x64, o->x66, o))
+    if (sda13_m732f == 0 || !PathCache_Load(o->start_node, o->goal_node, o))
         r = Path_StepSearch(o, &n);
     else
         n = 1;
@@ -47,7 +47,7 @@ void Path_RunSearch(PathBody *o, int n, void *a, V3 *p, int s, int id, float f)
         if (r == 2)
             o->flags76.b3 = 1;
         else if (sda13_m732f && r == 3)
-            PathCache_Store(o->x64, o->x66, o);
+            PathCache_Store(o->start_node, o->goal_node, o);
         if (!o->flags76.b1) {
             while (Path_SkipReachablePoint(o, &n) && n > 0)
                 ;

@@ -76,7 +76,7 @@ typedef struct Character {
     Bits8 flags235;                 /* 0x235 b2 against a wall, b4 blocking, b5 hit while blocking */
     Bits8 flags236;                 /* 0x236 b6 move_goal is set */
     u8 kill_flag;                   /* 0x237 the player made the last hit (8004669c) */
-    u8 x238;
+    u8 death_trigger_pending;       /* 0x238 set by the kill (8004669c); 8005ce28 and 80046ad0 clear it and trigger its entity */
     Bits8 flags239;                 /* 0x239 */
     Bits8 flags23a;                 /* 0x23a b6 simple damage path (8004adf0) */
     Bits8 flags23b;                 /* 0x23b */
@@ -120,7 +120,7 @@ typedef struct Character {
     struct Order *x550;
     struct Order *order_default;    /* 0x554 input_order for the Spartan, else order_idle (80044474) */
     struct Order *x558;
-    struct Order *x55c;             /* 0x55c order_default from the start (80043d1c) */
+    struct Order *order_default_start;  /* 0x55c order_default from the start (80043d1c) */
     struct Order *reaction_table;   /* 0x560 (801d8e9c) */
     struct Ladder *ladder;          /* 0x564 (801d6424) */
     int ladder_state;               /* 0x568 */
@@ -135,8 +135,8 @@ typedef struct Character {
     FloatList enemy_dist2;          /* 0x590 */
     int enemy_count;                /* 0x598 */
     int enemy_max;                  /* 0x59c */
-    f32 x5a0;                       /* 0x5a0 0.35 + z of the size (8004423c) */
-    V3 x5a4;                        /* 0x5a4 movement added once (80041c88) */
+    f32 hit_radius;                 /* 0x5a0 0.35 + z of the size (8004423c); two of them are compared with a distance (8014e118) */
+    V3 push;                        /* 0x5a4 movement added once (80041c88) */
     u8 x5b0[4];
     struct Character *attack_target;    /* 0x5b4 (80022df4); not pushed away from it (80041c88) */
     u8 drop_types[4];               /* 0x5b8 (80046d04) */
@@ -149,11 +149,11 @@ typedef struct Character {
     Bits8 flags5d0;                 /* 0x5d0 b1 blocking, b3 invulnerable */
     Bits8 flags5d1;                 /* 0x5d1 */
     u8 x5d2[2];
-    V4 x5d4;                        /* 0x5d4 (800ddb6c) */
+    V4 blast_pos;                   /* 0x5d4 place of the blast that hit it, while flags5d1.b3 is set (800ddb6c, 800ac150) */
     struct Character *last_attacker;    /* 0x5e4 valid while its uid is last_attacker_uid */
     unsigned int last_attacker_uid; /* 0x5e8 */
-    u8 x5ec[4];                     /* 0x5ec colour (8018a674) */
-    void *x5f0;                     /* 0x5f0 */
+    u8 trail_colour[4];             /* 0x5ec of its weapon trail, while flags5d1.b0 is set (8018a4c8) */
+    void *aimed_entity;             /* 0x5f0 what the player points at, any entity (800563d8, 8005650c) */
     int weapon_kind;                /* 0x5f4 0 sword, 1 spear, 2 axe, 3 twin swords */
     int second_volume_index;        /* 0x5f8 */
     u8 missile_hits;                /* 0x5fc */
@@ -163,16 +163,16 @@ typedef struct Character {
     f32 x600;                       /* 0x600 (80040aac) */
     struct Character *prev_free;    /* 0x604 lists of 8005bf10, 8005c168, 80093f24 */
     struct Character *next_free;    /* 0x608 */
-    struct Cell *x60c;              /* 0x60c */
+    struct Cell *prev_cell;         /* 0x60c cell before the move (80045e44) */
     CellLink link;                  /* 0x610 */
     ModulePool pool;                /* 0x620 */
     u8 highlights[0x2c];            /* 0xe40 object of 800e2484 */
-    u8 xe6c;
+    u8 sliding;                     /* 0xe6c on ground that is too steep (80041050) */
     u8 xe6d[3];
-    V4 xe70;                        /* 0xe70 a velocity (80041050) */
+    V4 slide_velocity;              /* 0xe70 (80041050) */
     f32 xe80;
     u8 can_jump;                    /* 0xe84 */
-    u8 xe85;
+    u8 pushed_by_slope;             /* 0xe85 in this step (80041050) */
     u8 xe86[0xea0 - 0xe86];
 } Character;
 #endif

@@ -16,7 +16,7 @@ static inline void rate(MeleeModule *t, float s) {
     float a;
     ScaleAttackInterval__7TacticsFf(&t->host->health, s);
     a = 0.1f * (float)t->host->health.retaliate_level;
-    if (t->target && t->target->health.x24 > 0.1f * (float)t->target->health.retaliate_level) a = 1.0f;
+    if (t->target && t->target->health.time_since_clash > 0.1f * (float)t->target->health.retaliate_level) a = 1.0f;
     t->attack_timer = 0.5f * (a * Rng_float(&sda_m6630)) + z0;
     t->attack_timer = 0.5f * a + t->attack_timer;
 }

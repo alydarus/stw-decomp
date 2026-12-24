@@ -339,12 +339,12 @@ Character::Character() : char_type(0x55) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Elem_8009f1dc, sizeof(Elem_8009f1dc) == sizeof(Shared_Health));
-SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, x4, Shared_PathBody, x4) && AT(S450b, x8, Shared_PathBody, x8) &&
+SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, x4, Shared_PathBody, links) && AT(S450b, x8, Shared_PathBody, x8) &&
     AT(S450b, x, Shared_PathBody, goal.x) && AT(S450b, y, Shared_PathBody, goal.y) && AT(S450b, z, Shared_PathBody, goal.z) &&
     AT(S450b, self, Shared_PathBody, x70));
-SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, x74) && AT(S450, f76, Shared_PathBody, flags76) && AT(S450, owner, Shared_PathBody, owner) &&
-    AT(S450, target, Shared_PathBody, target) && AT(S450, x94, Shared_PathBody, x94) && AT(S450, xa8, Shared_PathBody, xa8) &&
-    AT(S450, xaa, Shared_PathBody, xaa) && AT(S450, has_goal, Shared_PathBody, has_goal) && AT(S450, xac, Shared_PathBody, xac) &&
+SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, goal_area) && AT(S450, f76, Shared_PathBody, flags76) && AT(S450, owner, Shared_PathBody, owner) &&
+    AT(S450, target, Shared_PathBody, target) && AT(S450, x94, Shared_PathBody, slot) && AT(S450, xa8, Shared_PathBody, goal_region) &&
+    AT(S450, xaa, Shared_PathBody, last_point) && AT(S450, has_goal, Shared_PathBody, has_goal) && AT(S450, xac, Shared_PathBody, xac) &&
     AT(S450, pad, Shared_PathBody, xad) && AT(S450, xb0, Shared_PathBody, xb0) && AT(S450, post_set, Shared_PathBody, post_set) &&
     sizeof(S450) == sizeof(Shared_PathBody));
 SAME_LAYOUT(Own, AT(Own, o, Shared_CellLink, self) && AT(Own, a, Shared_CellLink, cell) && AT(Own, b, Shared_CellLink, prev) &&
@@ -365,12 +365,12 @@ SAME_LAYOUT(Character, AT(Character, sin_yaw, Shared_Character, sin_yaw) && AT(C
     AT(Character, m564, Shared_Character, ladder) && AT(Character, m570, Shared_Character, nearby) && AT(Character, m578, Shared_Character, nearby_dist2) &&
     AT(Character, nearby_count, Shared_Character, nearby_count) && AT(Character, nearby_max, Shared_Character, nearby_max) && AT(Character, m588, Shared_Character, enemies) &&
     AT(Character, m590, Shared_Character, enemy_dist2) && AT(Character, enemy_count, Shared_Character, enemy_count) && AT(Character, enemy_max, Shared_Character, enemy_max) &&
-    AT(Character, x5a4, Shared_Character, x5a4) && AT(Character, attack_target, Shared_Character, attack_target) && AT(Character, drop_types, Shared_Character, drop_types) &&
+    AT(Character, x5a4, Shared_Character, push) && AT(Character, attack_target, Shared_Character, attack_target) && AT(Character, drop_types, Shared_Character, drop_types) &&
     AT(Character, drop_count, Shared_Character, drop_count) && AT(Character, aim_target, Shared_Character, aim_target) && AT(Character, loaded, Shared_Character, loaded) &&
     AT(Character, f5d0, Shared_Character, flags5d0) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, last_attacker, Shared_Character, last_attacker) &&
-    AT(Character, x5f0, Shared_Character, x5f0) && AT(Character, m5f4, Shared_Character, weapon_kind) && AT(Character, missile_hits, Shared_Character, missile_hits) &&
+    AT(Character, x5f0, Shared_Character, aimed_entity) && AT(Character, m5f4, Shared_Character, weapon_kind) && AT(Character, missile_hits, Shared_Character, missile_hits) &&
     AT(Character, incoming, Shared_Character, incoming) && AT(Character, failed_count, Shared_Character, failed_count) && AT(Character, prev_free, Shared_Character, prev_free) &&
-    AT(Character, next_free, Shared_Character, next_free) && AT(Character, x60c, Shared_Character, x60c) && AT(Character, m610, Shared_Character, link) &&
+    AT(Character, next_free, Shared_Character, next_free) && AT(Character, x60c, Shared_Character, prev_cell) && AT(Character, m610, Shared_Character, link) &&
     AT(Character, pool, Shared_Character, pool) && AT(Character, used, Shared_Character, pool.used) && AT(Character, me40, Shared_Character, highlights) &&
-    AT(Character, xe6c, Shared_Character, xe6c) && AT(Character, xe70, Shared_Character, xe70) && AT(Character, xe80, Shared_Character, xe80) &&
-    AT(Character, can_jump, Shared_Character, can_jump) && AT(Character, xe85, Shared_Character, xe85));
+    AT(Character, xe6c, Shared_Character, sliding) && AT(Character, xe70, Shared_Character, slide_velocity) && AT(Character, xe80, Shared_Character, xe80) &&
+    AT(Character, can_jump, Shared_Character, can_jump) && AT(Character, xe85, Shared_Character, pushed_by_slope));

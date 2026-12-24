@@ -8,7 +8,7 @@
    (TargetModule_ctor, 0xd0 bytes); grid entries from Grid_GetCellsInRadius = S_80071c04 (list head +0x100, next +0x61c; at most 3x3 cells for r = 12).
    The navigator target test T_80125414::x2c_x98 (order_flags +0x3c bit 0x08 ? handle +0x98 looked up with EntityManager_get_entity_mapped and
    virtual slot 42 at vtable +0xb0, VO::s42 from the shared include/match/N1/vt.h : +0x2c) is the inline the ring posts 8002a10c etc. use;
-   its result is only compared with self->x80, so it is void *. Other names are offsets/addresses. */
+   its result is only compared with self->search_dir_y, so it is void *. Other names are offsets/addresses. */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
 

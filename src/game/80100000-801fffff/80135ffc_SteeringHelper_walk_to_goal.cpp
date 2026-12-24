@@ -68,7 +68,7 @@ static inline u8 released(Seek *o)
 {
     if (o->b66.b3)
         return 0;
-    return o->body->path.xaa;
+    return o->body->path.last_point;
 }
 
 bool SteeringHelper_walk_to_goal(Seek *o, u8 quiet)

@@ -25,12 +25,12 @@ u8 Path_SkipReachablePoint(PathBody *path, int *test_count) {
         set(&vv.v, path->owner->pos.x, path->height + path->owner->pos.y, path->owner->pos.z);
         if (owner_area == next_area) {
             if (!Path_SweepWalk(radius, path, &vv.v, &next, current_area, next_area, &tests, 0)) {
-                path->x62++;
+                path->waypoint_index++;
                 r = 1;
             }
         } else {
             if (Path_CanCutCorner(path, &vv.v, &current, &next, &current_area, &next_area, &tests, radius)) {
-                path->x62++;
+                path->waypoint_index++;
                 r = 1;
             }
         }

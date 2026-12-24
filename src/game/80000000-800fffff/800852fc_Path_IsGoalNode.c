@@ -5,5 +5,5 @@
 
 
 s32 Path_IsGoalNode(PathBody *path, s16 node) {
-    return path->x66 == node;
+    return path->goal_node == node;
 }

@@ -403,6 +403,6 @@ SAME_LAYOUT(Stats, AT(Stats, mullered_block_count, Shared_BattleStats, mullered_
     AT(Stats, flags_79, Shared_BattleStats, flags79) && AT(Stats, flags_7a, Shared_BattleStats, flags7a));
 SAME_LAYOUT(Fighter, AT(Fighter, type, Shared_Character, char_type) && AT(Fighter, skeleton, Shared_Character, anim.skeleton) && AT(Fighter, activity, Shared_Character, activity) &&
     AT(Fighter, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Fighter, activityId, Shared_Character, activity.data.id) && AT(Fighter, stats, Shared_Character, health.stats) &&
-    AT(Fighter, time_since_clash, Shared_Character, health.x24) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
+    AT(Fighter, time_since_clash, Shared_Character, health.time_since_clash) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
     AT(Fighter, muller_count_c, Shared_Character, health.muller_count_c) && AT(Fighter, mode, Shared_Character, health.mode) && AT(Fighter, retaliate_level, Shared_Character, health.retaliate_level));
 SAME_LAYOUT(Squad, AT(Squad, power, Shared_Character, power));

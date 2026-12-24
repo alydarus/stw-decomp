@@ -10,7 +10,7 @@ struct Order { char p0[0xc0]; u8 locked; };
 extern "C" void Character_SetOrder(Character *, Order *, u8);
 extern "C" void Character_Unfreeze(Character *c) {
     c->flags234.b6 = 0;
-    c->order_default = c->x55c;
+    c->order_default = c->order_default_start;
     Character_SetOrder(c, c->order_default, 1);
     if (c->input_order) c->input_order->locked = 0;
 }

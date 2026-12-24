@@ -85,7 +85,7 @@ struct HealthTests : Health {
     {
         u8 ok = 1;
         if (!skip) {
-            if (!(x24 > 2.0f * (0.1f * retaliate_level))) ok = 0;
+            if (!(time_since_clash > 2.0f * (0.1f * retaliate_level))) ok = 0;
         }
         return ok;
     }

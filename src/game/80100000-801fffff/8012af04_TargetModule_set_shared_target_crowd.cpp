@@ -3,7 +3,7 @@
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 
-/* Changes the target number v of o->x24, letting go of the current opponent (o->x2c) first: release() is 80126404. Rival() and its use are those of the exact siblings 801271a0 and 80128000. */
+/* Changes the target number v of o->time_since_clash, letting go of the current opponent (o->x2c) first: release() is 80126404. Rival() and its use are those of the exact siblings 801271a0 and 80128000. */
 typedef struct 
 {
   u8 b0 : 1;
