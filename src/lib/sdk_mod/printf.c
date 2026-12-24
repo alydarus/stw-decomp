@@ -1,8 +1,6 @@
 /* worker CH: compiled with mwcc GC/2.7 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off ; byte-exact per function in match_db_CH.json */
-typedef unsigned int size_t;
-typedef struct { char gpr; char fpr; char reserved[2]; char* input_arg_area; char* reg_save_area; } __va_list[1];
-typedef __va_list va_list;
-#define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
+typedef unsigned long size_t;
+#include "include/shared/va_list.h"
 typedef struct { char* CharStr; size_t MaxCharCount; size_t CharsWritten; } __OutStrCtrl;
 extern void* memcpy(void*, const void*, size_t);
 extern int __pformatter(void* (*)(void*, const char*, size_t), void*, const char*, va_list);

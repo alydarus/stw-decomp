@@ -882,7 +882,7 @@ DSError TRKPPCAccessSpecialReg(void* value, u32* access_func, BOOL read)
 #if defined(__MWERKS__)
 #pragma unused(read)
 #elif defined(__GNUC__)
-	UNUSED(read);
+	(void)read;
 #endif
 
 	typedef void (*asm_access_type)(void*, void*);

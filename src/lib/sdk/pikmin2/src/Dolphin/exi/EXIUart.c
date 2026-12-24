@@ -165,7 +165,7 @@ u32 WriteUARTN(const void* buf, u32 len)
 		return 0;
 	}
 
-	for (ptr = (char*)buf; ptr - buf < len; ptr++) {
+	for (ptr = (char*)buf; ptr - (char*)buf < len; ptr++) {
 		if (*ptr == '\n')
 			*ptr = '\r';
 	}
@@ -195,7 +195,7 @@ u32 WriteUARTN(const void* buf, u32 len)
 				break;
 			xLen = (len < 4) ? (s32)len : 4;
 			EXIImm(Chan, (void*)buf, xLen, EXI_WRITE, NULL);
-			(u8*)buf += xLen;
+			buf = (u8*)buf + xLen;
 			len -= xLen;
 			qLen -= xLen;
 			EXISync(Chan);

@@ -1,7 +1,7 @@
 /* 802a22c0 EXACT GC/1.2.5n -align powerpc -enum int -Cpp_exceptions off -w off -nosyspath -RTTI off -multibyte -DVERSION_GPVE01 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off -i rebuild/src/match/FP/gx1t/sdkinc -i refs/pikmin2/include -i refs/pikmin2/src/Dolphin -i refs/pikmin2/src -i refs/pikmin2/src/Dolphin/vi - worker FP func VIInit */
 #include "match/FP/gx1t/sdkinc/ctx.h"
-#include "refs/pikmin2/include/Dolphin/vi.h"
 #include "refs/pikmin2/include/Dolphin/gx.h"
+#include "refs/pikmin2/include/Dolphin/vi.h"
 #include "refs/pikmin2/include/Dolphin/os.h"
 #include "refs/pikmin2/include/Dolphin/hw_regs.h"
 

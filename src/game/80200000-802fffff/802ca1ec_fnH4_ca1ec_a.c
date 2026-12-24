@@ -2,7 +2,7 @@
 /* MSL printf.c __StringWrite (TP PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Src/printf.c 1481): the output callback of the
    string printers; copies at most MaxCharCount - CharsWritten bytes (memcpy) and returns 1. It sits between printf
    802ca104 and __FileWrite 802ca258. */
-typedef unsigned int size_t;
+typedef unsigned long size_t;
 typedef struct { char *CharStr; size_t MaxCharCount; size_t CharsWritten; } __OutStrCtrl;
 extern void *memcpy(void *, const void *, size_t);
 
