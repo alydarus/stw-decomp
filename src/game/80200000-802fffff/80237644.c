@@ -10,10 +10,10 @@ void fn_80237644(ActivityData *o, int a, int b, float f) {
     float k = 1.0f;
     Character *e;
     if (fn_80239728(o, a)) {
-        if (((Character *)((void *)o->owner))->char_type == 0) k = 1.2f;
+        if (o->owner->char_type == 0) k = 1.2f;
         else k = 0.8f;
     }
-    e = (Character *)((void *)o->owner);
+    e = o->owner;
     if (e->anim.flags.b0) ActorAnimView_CaptureBlendPose(&e->anim);
     e->anim.clip_id = a;
     e->anim.time = f;
