@@ -20,15 +20,15 @@
    is 16 bytes (8004942c reads +4/+8/+0xc and clears all three).
    Call name: 80045a88 and 80045ab4 call 801ed9a8, whose catalogue symbol f__1TFv is a file-local type name shared
    by seven rows, so it is called by its address name, like every other caller of those seven (e.g. 801ed858,
-   the function just before it, declares fn_801ed9a8). */
+   the function just before it, declares PowerState_reset). */
 /* Field names: player_input (80044474); cell_link, prev_cell (80044474, 80049390: cell of the 40 x 40 grid);
    path_active, path_last_point (800ecdbc); path (Path::SetActive 8008ad54). */
 #include "include/character_hit_800468e0.h"
 
 struct Anim;
-struct Tm {
+struct ActorAnimView {
     char p0[0xe0];
-    void set(Anim *a);
+    void SetSkeleton(Anim *a);
 };
 struct Character;
 struct S450 {
@@ -47,7 +47,7 @@ struct Character : Class_v80316cf0 {
     PowerState *power;
     int char_type;
     char pc8[0xe0 - 0xc8];
-    Tm anim;
+    ActorAnimView anim;
     char p1c0[0x232 - 0x1c0];
     u8 alliance_group;
     Flags8 f233;
@@ -114,7 +114,7 @@ void OrderArray_Clear(CharacterOrderState ***v);
 CombatManager *CombatManager_dtor(CombatManager *m, int flag);
 void WeaponTrails_StopTemporary(void *o, Character *c);
 void WeaponTrails_Stop(void *o, Character *c);
-void f__10T_801ed9a8Fv(PowerState *p);
+void reset__10PowerStateFv(PowerState *p);
 void fn_801465ec(void *o, Character *c);
 void EntityManager_forget_pickup_owner(void *o, Character *c);
 void Character_MarkInactive(Character *c);
@@ -124,7 +124,7 @@ static inline void release_power(PowerState *p) {
     s8 i;
     for (i = 0; i < 5; i++) {
         if (&D_803500b0[i] == p) {
-            f__10T_801ed9a8Fv(&D_803500b0[i]);
+            reset__10PowerStateFv(&D_803500b0[i]);
             sda_m7f80[i] = 0;
             return;
         }
@@ -214,12 +214,12 @@ extern "C" void Character_Deactivate(Character *c) {
         else
             WeaponTrails_Stop(D_803c6124, c);
     }
-    c->anim.set(0);
+    c->anim.SetSkeleton(0);
     if (c->power) {
         if (c->char_type != 0)
             release_power(c->power);
         else
-            f__10T_801ed9a8Fv(c->power);
+            reset__10PowerStateFv(c->power);
     }
     c->power = 0;
     if (c->squad)

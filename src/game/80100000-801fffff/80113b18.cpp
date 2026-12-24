@@ -37,6 +37,6 @@ template <class T> struct Pool {
 struct U8 { int a, b; };
 struct B0 { char pad[0xec]; B0(); ~B0(); };
 
-struct E_80323198 : B0 { virtual void f(); Pool<U8> p; int x104, x108; E_80323198() { x104 = 0; x108 = 0; } };
+struct FlipbookWidget : B0 { virtual void f(); Pool<U8> p; int x104, x108; FlipbookWidget() { x104 = 0; x108 = 0; } };
 /* one caller, so that the compiler writes the member function out */
-E_80323198 *Use(Pool<E_80323198> *p) { return p->alloc(); }
+FlipbookWidget *Use(Pool<FlipbookWidget> *p) { return p->alloc(); }

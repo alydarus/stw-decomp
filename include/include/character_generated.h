@@ -31,7 +31,7 @@ struct Character {
     struct PowerState * power; /* 0x0c0 [D] +0x1c = rage/"sword glows" mode byte, +0x1d */
     int char_type; /* 0x0c4 [D] CharacterType enum (0 = THE_SPARTAN) */
     uchar _pad_0c8[0x18];
-    AnimPlayer anim; /* 0x0e0 [D] embedded animation player (FUN_8003be44 ctor), runs to 0x188 */
+    AnimPlayer anim; /* 0x0e0 [D] embedded animation player (ActorAnimView_Init ctor), runs to 0x188 */
     struct Skeleton * skeleton; /* 0x188 [D] 0x67c bytes (Skeleton_ctor); +0x61c = battle-table handle, +0x330 = bone table */
     void * bone_matrices; /* 0x18c [D] array of 0x40-byte matrices, indexed by bone */
     uchar _pad_190[0x4];

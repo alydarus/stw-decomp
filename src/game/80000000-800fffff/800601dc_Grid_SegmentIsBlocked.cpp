@@ -5,7 +5,7 @@
 /* does the segment from p along d hit anything? Walks the cells of the 40 x 40 grid (16 units each, origin at -320) that it
    crosses, like 8005ffbc and 8005fb0c, and stops at the first hit; *steps gets the number of cells looked at.
    For steep segments (y part larger than the x/z part, squared length above 255) the part inside each cell is cut out first
-   (fn_80079114) and tested against the bounds of the cell.
+   (GridWalk_ClipToCell) and tested against the bounds of the cell.
    SegmentMayHit(): the r == 0 half of the box test of the same name in 80087250. The Xbox build calls that test here (0xd8b30, from
    0xda902 and 0xda987) with r = 0; nothing of r is left in the DOL, so it is written without r.
    Search(): the loop is in an inline function, as in 8005f108, 8005f818 and 8005fb0c, which keep the same dead branch to the loop
@@ -33,7 +33,7 @@ struct Cell {
 extern "C" {
 u8 GridWalk_Start(Walk *w, u32 *ix, u32 *iz);
 u8 GridWalk_Next(Walk *w, u32 *ix, u32 *iz);
-void fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(Walk *w, const V4 *p, const V4 *d, V4 *from, V4 *delta);
+void ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(Walk *w, const V4 *p, const V4 *d, V4 *from, V4 *delta);
 u8 HullSet_SweepTestSkip2000(const Cell *c, const V4 *p, const V4 *d, int list, float r);
 }
 static inline void Clamp(float &v) {
@@ -77,7 +77,7 @@ struct Grid {
             n++;
             done = GridWalk_Next(&w, &ix, &iz);
             if (steep) {
-                fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
+                ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
                 ok = SegmentMayHit(&cells[ix][iz], &from, &delta);
             }
             if (ok && HullSet_SweepTestSkip2000(&cells[ix][iz], p, d, list, r)) {
@@ -105,7 +105,7 @@ extern "C" u8 Grid_SegmentIsBlocked(Grid *__restrict g, const V4 *p, const V4 *d
     if (xz < yy && yy + xz > 255.0f) steep = 1;
     u8 done = GridWalk_Start(&w, &ix, &iz);
     if (steep) {
-        fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
+        ClipToCell__8GridWalkFPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
         ok = SegmentMayHit(&g->cells[ix][iz], &from, &delta);
     }
     return g->Search(p, d, list, steps, r, w, from, delta, ix, iz, n, ok, done, steep);

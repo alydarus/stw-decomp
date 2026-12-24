@@ -14,7 +14,7 @@ extern char *sda13_m7d80;
 extern char D_8032ea10[0x40];
 extern char D_80300d30[0x200];
 extern int stricmp(int, char *);
-extern void fn_801a31d0(char *, int, u8 *);
+extern void PriestessPagePool_Init(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
@@ -49,7 +49,7 @@ void PriestessBallPool_Init(O *o, int key, const Cfg *cfg) {
             break;
         }
     }
-    fn_801a31d0(o->x14, key, &o->x30);
+    PriestessPagePool_Init(o->x14, key, &o->x30);
     o->x8 = 0;
     o->x4 = (u16)key;
     n = o->x4;

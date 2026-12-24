@@ -7,7 +7,7 @@
    as; the call target is the game's own function. */
 typedef unsigned char u8;
 struct B;
-struct A { void check(B *b, u8 f); };
-extern "C" void Ent_PURSUE_AREA_OnAllianceChanged(A *a, B *b) {
-    a->check(b, 1);
+struct Entity_803301E8 { void check_crossing(B *b, u8 f); };
+extern "C" void Ent_PURSUE_AREA_OnAllianceChanged(Entity_803301E8 *a, B *b) {
+    a->check_crossing(b, 1);
 }

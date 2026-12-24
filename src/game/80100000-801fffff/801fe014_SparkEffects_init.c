@@ -18,7 +18,7 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void add__1VFRC1E(M *, L *);
+extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void Spark_init_sprites(void *, int, void *, Rec *);
 static const char *const pre_[] = {
@@ -66,7 +66,7 @@ void SparkEffects_init(O *o, u16 key, const Cfg *cfg) {
     for (k = 0; k < 2; k++) {
         l.a = o->slot[k].a14;
         l.b = kv * D_80303e80[k].x4;
-        add__1VFRC1E(&m, &l);
+        Add__8NeedListFRC1E(&m, &l);
     }
     Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x6 = 0;

@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { char p[0xbc]; void *progress; char pc0[0x20]; char anim[0xe0]; void **weapon_anims; char p1c4[0x5f4 - 0x1c4]; int weapon_kind; int second_volume_index; } Character;
 extern u8 PlayerProgress_HasWeapon(void *, u8);
-extern void set__2TmFP4Anim(void *, void *);
+extern void SetSkeleton__13ActorAnimViewFP4Anim(void *, void *);
 void Character_NextWeapon(Character *o) {
     int kk;
     s8 k;
@@ -20,7 +20,7 @@ void Character_NextWeapon(Character *o) {
         if (PlayerProgress_HasWeapon(o->progress, k)) {
             kk = k;
             found = 1;
-            set__2TmFP4Anim(o->anim, o->weapon_anims[(u8)kk]);
+            SetSkeleton__13ActorAnimViewFP4Anim(o->anim, o->weapon_anims[(u8)kk]);
             o->weapon_kind = kk;
             if (kk == 1) {
                 o->second_volume_index = 1;

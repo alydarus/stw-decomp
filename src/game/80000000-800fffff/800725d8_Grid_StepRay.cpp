@@ -2,7 +2,7 @@
 /* Steps a point along a direction through the 40 x 40 grid of 0x110-byte cells (Xbox partner 0xd8090):
    d = *dir normalised in place (0x1ad8b0), p = *start, then p += d (0x1ad260) until p leaves
    y in [-1000, 1000] or x, z in (-320, 320) (returns 4), drops under the height of its cell (returns 3) or the cell's
-   collision test fn_80085eb8 hits (returns 2); *out gets p or the hit point (0x1ad6f0). The cell kept in px/pz
+   collision test HullSet_Sweep hits (returns 2); *out gets p or the hit point (0x1ad6f0). The cell kept in px/pz
    starts at 40 and is compared and updated but never read, in the DOL (r30/r29) and on the Xbox (edi and [ebp-0x24]:
    set at 0xd80e1-0xd80ed, compared and updated at 0xd81ea-0xd81f5, no other use), so both compilers kept the same
    block of the original. The Xbox calls a helper (0xd8970) for the cell, sub-cell and fraction;
@@ -42,7 +42,7 @@ static inline void grid_coords(const V4 *p, u32 *cx, u32 *cz, u32 *sx, u32 *sz, 
 extern "C" {
 extern Grid *D_80478748;
 f32 HeightMap_Sample(Row *, int, int, f32, f32);
-u8 fn_80085eb8(void *, const V4 *, const V4 *, Hit *, int, f32);
+u8 HullSet_Sweep(void *, const V4 *, const V4 *, Hit *, int, f32);
 int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out);
 }
 int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out) {
@@ -75,7 +75,7 @@ int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out) {
         }
         u32 hx = (int)(320.0f + p.x);
         u32 hz = (int)(320.0f + p.z);
-        if (fn_80085eb8(&D_80478748->c[hx >> 4][hz >> 4], &p, &d, &hit, 1, 0.0f)) {
+        if (HullSet_Sweep(&D_80478748->c[hx >> 4][hz >> 4], &p, &d, &hit, 1, 0.0f)) {
             *out = hit.x0;
             return 2;
         }

@@ -2,7 +2,7 @@
 typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct Vec4 { float x, y, z, w; } Vec4;
-typedef struct AnimPlayer { uchar data[0xa8]; } AnimPlayer;   /* embedded in Character at +0xe0, ctor FUN_8003be44, start MatrixBlock_StartClip, stop ActorAnimView_CaptureBlendPose */
+typedef struct AnimPlayer { uchar data[0xa8]; } AnimPlayer;   /* embedded in Character at +0xe0, ctor ActorAnimView_Init, start MatrixBlock_StartClip, stop ActorAnimView_CaptureBlendPose */
 typedef struct Character Character;
 /* Activity: polymorphic in-place state object.  Character+0x24c holds one at a time (0x80 bytes of storage);
    starting a new activity = vtbl[2](this,1) [destroy] then placement-construct the new class (FUN_80010508 etc.). */
@@ -191,7 +191,7 @@ struct Character {
     struct PowerState * power; /* 0x0c0 [D] +0x1c = rage/"sword glows" mode byte, +0x1d */
     int char_type; /* 0x0c4 [D] CharacterType enum (0 = THE_SPARTAN) */
     uchar _pad_0c8[0x18];
-    AnimPlayer anim; /* 0x0e0 [D] embedded animation player (FUN_8003be44 ctor), runs to 0x188 */
+    AnimPlayer anim; /* 0x0e0 [D] embedded animation player (ActorAnimView_Init ctor), runs to 0x188 */
     Skeleton * skeleton; /* 0x188 [D] 0x67c bytes (Skeleton_ctor); +0x61c = battle-table handle, +0x330 = bone table */
     void * bone_matrices; /* 0x18c [D] array of 0x40-byte matrices, indexed by bone */
     uchar _pad_190[0x4];

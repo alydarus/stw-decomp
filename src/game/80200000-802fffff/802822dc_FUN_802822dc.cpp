@@ -12,10 +12,10 @@ struct Activity {    /* destructor 0x80022bbc */
     virtual ~Activity();
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-struct Activity_80311bc0 : Activity {    /* vtable 0x80311bc0 */
-    virtual ~Activity_80311bc0();    /* 0x80023018 */
+struct CombatActivity : Activity {    /* vtable 0x80311bc0 */
+    virtual ~CombatActivity();    /* 0x80023018 */
 };
-struct Activity_8033FAD4 : Activity_80311bc0 {    /* vtable 0x8033FAD4, powerdust.cpp */
+struct Activity_8033FAD4 : CombatActivity {    /* vtable 0x8033FAD4, powerdust.cpp */
     virtual ~Activity_8033FAD4();
 };
 Activity_8033FAD4::~Activity_8033FAD4() {}

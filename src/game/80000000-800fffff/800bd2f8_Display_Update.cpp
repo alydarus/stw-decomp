@@ -69,34 +69,34 @@ void Banner_Update(Banner *);
 void Hide__8TextListFv(Unit *);
 void Hide__5ScoreFv(Scene *);
 void Hide__17TextLine_800c6568Fv(Unit *);
-void fn_800c7c9c__1OFv(Unit *);
+void Update__5RadarFv(Unit *);
 void LifeBar_Update(Unit *, int);
 u8 PlayerProgress_HasWeaponUpgrade(void *);
 void PowerBars_Update(Unit *, int);
-void fn_800c3b40__1OFUi(Unit *, int);
+void Update__10PowerGaugeFUi(Unit *, int);
 void HealthBars_Update(Unit *);
 void ScoreDisplay_Update(Scene *);
 void HitDirections_Update(Unit *);
 void Crosshair_Update(Unit *);
 void RoundTimer_Update(Unit *);
-void fn_800c52c4__1OFv(Unit *);
+void Update__9RingTimerFv(Unit *);
 void StopwatchDisplay_Update(Unit *);
 void Display_Update(Scene *s, int a, int b, int c, u8 skip);
 }
 
 static inline void step_all(Scene *s, int a, int b, int c)
 {
-    fn_800c7c9c__1OFv(&s->actors);
+    Update__5RadarFv(&s->actors);
     LifeBar_Update(&s->camera, a);
     if (PlayerProgress_HasWeaponUpgrade(sda_m7708->pad))
         PowerBars_Update(&s->hud, b);
-    fn_800c3b40__1OFUi(&s->menu, c);
+    Update__10PowerGaugeFUi(&s->menu, c);
     HealthBars_Update(&s->world);
     ScoreDisplay_Update(s);
     HitDirections_Update(&s->shadows);
     Crosshair_Update(&s->lights);
     RoundTimer_Update(&s->props);
-    fn_800c52c4__1OFv(&s->mixer);
+    Update__9RingTimerFv(&s->mixer);
     StopwatchDisplay_Update(&s->fx);
 }
 

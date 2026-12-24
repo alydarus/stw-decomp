@@ -15,9 +15,9 @@ struct Activity {
 struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Leap : Activity { Leap(Character *, Character *target, u8 dir, f32 angle); virtual ~Leap(); };    /* constructor 0x80011410 */
+struct Act1e_RollAround : Activity { Act1e_RollAround(Character *, Character *target, u8 dir, f32 angle); virtual ~Act1e_RollAround(); };    /* constructor 0x80011410 */
 extern "C" void Activities_StartRollAround(ActivitySlot *slot, Character *target, u8 dir, f32 angle) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Leap(slot->owner, target, dir, angle);
+    new (slot->storage) Act1e_RollAround(slot->owner, target, dir, angle);
     fn_80022bb8(slot->storage, 0);
 }

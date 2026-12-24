@@ -40,14 +40,14 @@ struct Layout { int x0; Place top; };
 extern "C" {
 extern Layout D_8038d1b4[];
 u8 fn_80066434(Actor *);     /* 1 while the actor and all that belongs to it are alive */
-void fn_800c9c1c__1OFv(Bar *);     /* builds the bar again at its place */
+void Layout__9HealthBarFv(Bar *);     /* builds the bar again at its place */
 void HealthBar_Show(Bar *, const char *name, int colour, int letter, int high, int low, int value);
 void HealthBars_Add(BarScreen *s, Actor *a, int colour, const char *name, int letter);
 }
 inline void Bar::MoveTo(Place p) {
     place.x = p.x;
     place.y = p.y;
-    fn_800c9c1c__1OFv(this);
+    Layout__9HealthBarFv(this);
 }
 /* gives the actor the first free bar and moves the ones below it down */
 void HealthBars_Add(BarScreen *s, Actor *a, int colour, const char *name, int letter) {

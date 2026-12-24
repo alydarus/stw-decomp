@@ -29,7 +29,7 @@ struct Ent {
     int x54;
 };
 struct Sub { char p[0x2c]; };
-struct O {
+struct Ent_VOICEOVER {
     Ent **x0;
     int x4;
     int x8;
@@ -54,12 +54,12 @@ struct G2 { int x0, x4, x8; };
 extern "C" char D_80316e10[];
 extern "C" char D_802edc2c[];
 extern "C" char D_80359ce0[];
-extern O D_8035b330;
+extern Ent_VOICEOVER D_8035b330;
 extern G2 D_80358f58;
 extern int sda13_m6ac8;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" Ent *EntityManager_get_entity_mapped(O *, u32);
+extern "C" Ent *EntityManager_get_entity_mapped(Ent_VOICEOVER *, u32);
 extern "C" void fn_8017a878(int, int, Ent *);
 extern "C" void Ent_ACT_CIVILIAN_PANIC_ResolveEntity(int);
 extern "C" void fn_80176854(Ent *);
@@ -85,7 +85,7 @@ extern "C" void Ent_USE_PACKAGE_ResolveLinks(Ent *);
 extern "C" void Ent_FORMATION_AREA_resolve(Ent *);
 extern "C" void Ent_TARGET_ACQUIRE_AREA_resolve(Ent *);
 extern "C" void Ent_PURSUE_AREA_resolve(Ent *);
-extern "C" void f__1OFv(Ent *);
+extern "C" void resolve__13Ent_VOICEOVERFv(Ent *);
 extern "C" void fn_801d2910(Ent *);
 extern "C" void Ent_LADDER_POSITION_MARKER_resolve(Ent *);
 extern "C" void Ent_ACT_GUARD_resolve(Ent *);
@@ -176,7 +176,7 @@ static inline void push(Vec *v, Ent *const &x) {
     new (&v->data[v->n++]) Ent *(x);
 }
 
-extern "C" void EntityManager_LoadPassTwo(O *o) {
+extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
     Vec v;
     int nlad = 0, npf = 0, nchk = 0, nbal = 0, nm1 = 0, nm2 = 0, npick = 0;
     u32 i;
@@ -439,7 +439,7 @@ extern "C" void EntityManager_LoadPassTwo(O *o) {
             break;
         case 0xad:
             name = "ET_VOICEOVER";
-            f__1OFv(EntityManager_get_entity_mapped(o, i));
+            resolve__13Ent_VOICEOVERFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xbf:
             name = "ET_SHRINE";

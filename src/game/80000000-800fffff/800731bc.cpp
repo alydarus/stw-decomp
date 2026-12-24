@@ -69,33 +69,33 @@ struct Hud {                        /* 0x800bdf20 */
     char p0[0xd0];
     Hud();
 };
-struct Part0d0 { char p0[0x44]; Part0d0(); };       /* 0x800c4ce8 */
-struct Part188 { char p0[0x3c]; Part188(); };       /* 0x800c248c */
+struct RingTimer { char p0[0x44]; RingTimer(); };       /* 0x800c4ce8 */
+struct PowerBars { char p0[0x3c]; PowerBars(); };       /* 0x800c248c */
 struct Part1c4 { char p0[0x34]; Part1c4(); };       /* 0x800c3190 */
 struct Part1f8 { char p0[0xab8]; Part1f8(); };      /* 0x800c65b4 */
-struct Partcbc { char p0[0x18]; Partcbc(); };       /* 0x800d1624 */
+struct OverlaySprites { char p0[0x18]; OverlaySprites(); };       /* 0x800d1624 */
 struct Partcd4 { char p0[0xdf4]; Partcd4(); };      /* 0x800caca8 */
 struct Messages { char p0[0x158]; Messages(); };    /* 0x800cd2f8 */
-struct Part1c20 { char p0[0x14]; Part1c20(); };     /* 0x800d0e98 */
-struct Part1c34 { char p0[0x10]; Part1c34(); };     /* 0x800d1324 */
-struct Part1c44 { char p0[0x10]; Part1c44(); };     /* 0x800c6084 */
+struct TextPair { char p0[0x14]; TextPair(); };     /* 0x800d0e98 */
+struct Banner { char p0[0x10]; Banner(); };     /* 0x800d1324 */
+struct RoundTimer { char p0[0x10]; RoundTimer(); };     /* 0x800c6084 */
 /* the screen shown over the game */
 struct UserInterface : Hud {
-    Part0d0 x0d0;
+    RingTimer x0d0;
     Gauge gauge[4];
     char p154[0x188 - 0x154];
-    Part188 x188;
+    PowerBars x188;
     Part1c4 x1c4;
     Part1f8 x1f8;
     u8 xcb0;
     char pcb1[7];
     int xcb8;
-    Partcbc xcbc;
+    OverlaySprites xcbc;
     Partcd4 xcd4;
     Messages x1ac8;
-    Part1c20 x1c20;
-    Part1c34 x1c34;
-    Part1c44 x1c44;
+    TextPair x1c20;
+    Banner x1c34;
+    RoundTimer x1c44;
     int x1c54;
     int x1c58;
     char p1c5c[8];

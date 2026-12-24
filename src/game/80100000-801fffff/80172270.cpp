@@ -62,7 +62,7 @@ void Entity_set_enabled(Entity *, int);
 Actor *ActiveCharacters_Activate(char *, int, Vec4 *);
 int strcmp(const char *, const char *);
 void Character_SetOrderQueue(Actor *, s8, Item **);
-void fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(Actor *, Entity *, Vec4 *, ActorState *);
+void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Actor *, Entity *, Vec4 *, ActorState *);
 void EntityManager_trigger(char *, int, Entity *);
 void fn_80172270(Entity *e, const Vec4 *p, f32 angle);
 }
@@ -117,6 +117,6 @@ void fn_80172270(Entity *e, const Vec4 *p, f32 angle)
     if (e->itemCount) Character_SetOrderQueue(e->actor, e->itemCount, e->items);
     e->actor->item = item;
     e->actor->id = e->id;
-    fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(e->actor, e, &e->pos, hasState ? &state : 0);
+    Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(e->actor, e, &e->pos, hasState ? &state : 0);
     if (e->x78) EntityManager_trigger(D_8035b330, e->x78, e);
 }

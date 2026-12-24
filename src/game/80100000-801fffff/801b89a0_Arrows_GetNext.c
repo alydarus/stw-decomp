@@ -17,14 +17,14 @@ typedef struct Emitter {
     Projectile *list;
 } Emitter;
 
-typedef struct Part_801bc860 {
+typedef struct Arrows {
     char p0[0x20];
     Emitter emitter;
-} Part_801bc860;
+} Arrows;
 
 extern double atan2(double, double);
 
-Projectile *Arrows_GetNext(Part_801bc860 *part, int *index, float *yaw, u8 *b1, u8 *b2)
+Projectile *Arrows_GetNext(Arrows *part, int *index, float *yaw, u8 *b1, u8 *b2)
 {
     int i = 0;
     Projectile *shot;

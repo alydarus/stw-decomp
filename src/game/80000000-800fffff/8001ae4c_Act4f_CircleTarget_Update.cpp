@@ -70,14 +70,14 @@ struct S {
 extern f32 D_80360434[];
 extern const f32 sda2_m7e78, sda2_m7ea0, sda2_m7e3c;
 extern "C" double atan2(double, double);
-extern "C" void PlayIdle__17Activity_80311818Fv(S *);
+extern "C" void PlayIdle__18Act4f_CircleTargetFv(S *);
 extern "C" u8 Act4f_CircleTarget_TurnTo(S *, f32);
 extern "C" void TryNext__17Activity_80311818FUc(S *, int);
 extern "C" void Act4f_CircleTarget_Update(S *s)
 {
     s->x48++;
     if (s->x20 == 0) {
-        PlayIdle__17Activity_80311818Fv(s);
+        PlayIdle__18Act4f_CircleTargetFv(s);
         return;
     }
     s->x40 = s->x30;
@@ -88,7 +88,7 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
         s->x30 = dx * dx + dz * dz;
     }
     if (s->x30 < sda2_m7e78) {
-        PlayIdle__17Activity_80311818Fv(s);
+        PlayIdle__18Act4f_CircleTargetFv(s);
         return;
     }
     {
@@ -131,7 +131,7 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
             if (s->x3c < 0.0f) st = 0x1e;
             if (s->x40 <= s->x30) {
                 if (s->x4c > sda2_m7e3c)
-                    PlayIdle__17Activity_80311818Fv(s);
+                    PlayIdle__18Act4f_CircleTargetFv(s);
                 else
                     s->x4c += D_80360434[1];
             } else if (s->x4c > 0.0f) {

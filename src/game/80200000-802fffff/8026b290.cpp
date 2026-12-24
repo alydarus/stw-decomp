@@ -28,23 +28,23 @@ struct Data {
 };
 struct Ref { Data *data; char p4[0x40 - 4]; int count; };
 struct Loader { char p0[0x38]; int x38, x3c; };
-struct D_80330f20 {
+struct Ent_LADDER {
     char p0[0xe8];
-    D_80330f20();
+    Ent_LADDER();
 };
 extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 int TextManager_FindText(void *, int, int);
-void Ent_LADDER_init(D_80330f20 *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, int);
-void Entity_803301E8_set_x3c_x40(D_80330f20 *, int, int);
-D_80330f20 *fn_8026b290(Loader *o, Ref *ref);
+void Ent_LADDER_init(Ent_LADDER *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, int);
+void Entity_803301E8_set_x3c_x40(Ent_LADDER *, int, int);
+Ent_LADDER *fn_8026b290(Loader *o, Ref *ref);
 }
 inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
-D_80330f20 *fn_8026b290(Loader *o, Ref *ref) {
+Ent_LADDER *fn_8026b290(Loader *o, Ref *ref) {
     Data *d = ref->data;
-    D_80330f20 *x = new D_80330f20;
+    Ent_LADDER *x = new Ent_LADDER;
     Vec4 a(d->xc);
     Vec4 b(d->x48);
     Vec4 c(d->x54);

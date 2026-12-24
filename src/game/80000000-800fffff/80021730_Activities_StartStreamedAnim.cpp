@@ -13,11 +13,11 @@ struct Activity {
 };
 struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_801da3a0 : Activity {
-    Activity_801da3a0(Character *, int, int);
-    virtual ~Activity_801da3a0();
+struct Activity_80331608 : Activity {
+    Activity_80331608(Character *, int, int);
+    virtual ~Activity_80331608();
 };
 extern "C" void Activities_StartStreamedAnim(ActivitySlot *slot, int a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_801da3a0(slot->owner, a, b);
+    new (slot->storage) Activity_80331608(slot->owner, a, b);
 }

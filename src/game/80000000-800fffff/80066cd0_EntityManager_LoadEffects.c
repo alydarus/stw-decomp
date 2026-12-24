@@ -51,7 +51,7 @@ extern void *sda_m6a54;
 extern E *Sections_GetCurrent(char *);
 extern void strcat(char *, const char *);
 extern int Parser_LoadTextureList(void *, char *);
-extern void fn__1OFPvPCc(void *, u16 *, char *);
+extern void LoadEffectRequirements__6ParserFPvPCc(void *, u16 *, char *);
 extern void LoadEffectList__6ParserFPCc(void *, char *);
 extern u32 Parser_GetEffectCount(void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
@@ -92,7 +92,7 @@ void EntityManager_LoadEffects(T *t) {
     r = Parser_LoadTextureList(t->particle_parser, buf);
     if (r != 0xffff) sda_m7290 = r;
     fill(arr);
-    fn__1OFPvPCc(t->particle_parser, arr, buf);
+    LoadEffectRequirements__6ParserFPvPCc(t->particle_parser, arr, buf);
     LoadEffectList__6ParserFPCc(t->particle_parser, buf);
     list = fn_80268b30((Parser_GetEffectCount(t->particle_parser) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     cnt = 0;

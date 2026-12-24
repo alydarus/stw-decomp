@@ -26,10 +26,10 @@ struct Activity {    /* destructor 0x80022bbc */
     virtual void AnimEnded() = 0;
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-struct Reaction_80311b84 : Activity {    /* destructor 0x80025c84 */
-    virtual ~Reaction_80311b84();
+struct AttackBase : Activity {    /* destructor 0x80025c84 */
+    virtual ~AttackBase();
 };
-struct Activity_803316D4 : Reaction_80311b84 {    /* vtable 0x803316D4 */
+struct Activity_803316D4 : AttackBase {    /* vtable 0x803316D4 */
     virtual void Update();    /* 0x801df3cc */
     virtual void AnimEnded();    /* 0x801df990 */
     virtual ~Activity_803316D4();

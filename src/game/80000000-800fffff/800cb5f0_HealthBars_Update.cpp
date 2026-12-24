@@ -130,7 +130,7 @@ void HealthBar_SetHealth(Sl *, unsigned);
 void HealthBars_Remove(T *, X *);
 void HealthBar_Update(Sl *);
 void HealthBar_Show(Sl *, XC *, u8, u8, int, int, int);
-void fn_800c9c1c__1OFv(Sl *);
+void Layout__9HealthBarFv(Sl *);
 void TextManager_RemoveText(char *, int, int);
 void HealthBars_HideGauge(T *, X *);
 void Gauge_Update(T *);
@@ -224,7 +224,7 @@ extern "C" void HealthBars_Update(T *t) {
             }
             { char *e = (char *)t + t->first * 0x118; HealthBar_Show(&t->sl[5], (XC *)(e + 0x88c), *(int *)(e + 0x98c), *(u8 *)(e + 0x990), *(int *)(e + 0x880), *(int *)(e + 0x884), *(int *)(e + 0x888)); }
             setp(&t->sl[5], p);
-            fn_800c9c1c__1OFv(&t->sl[5]);
+            Layout__9HealthBarFv(&t->sl[5]);
         } else {
             Sl *s;
             Blk *b;

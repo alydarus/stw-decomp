@@ -10,10 +10,10 @@ struct ActivitySlot { char activity[0x80]; Character *owner; };
 extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void *Activities_placement_new(int size, ActivitySlot *);    /* returns the slot */
 extern "C" void fn_80022bb8(ActivitySlot *, int);
-extern "C" void *__ct__11Act90_CowerFP9Character(void *, Character *);
+extern "C" void *__ct__19Act90_KilledToStoneFP9Character(void *, Character *);
 extern "C" void Activities_StartKilledToStone(ActivitySlot *slot) {
     Activities_Destroy(slot);
     void *state = Activities_placement_new(36, slot);
-    if (state) __ct__11Act90_CowerFP9Character(state, slot->owner);
+    if (state) __ct__19Act90_KilledToStoneFP9Character(state, slot->owner);
     fn_80022bb8(slot, 1);
 }

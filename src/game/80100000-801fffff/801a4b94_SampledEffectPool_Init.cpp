@@ -81,7 +81,7 @@ struct Rope {
     }
 };
 extern "C" {
-void init__1OFi(NameList *, int);
+void Init__15SampledPagePoolFi(NameList *, int);
 void ParticleEmitter_Init(Emitter_801a5b70 *, int, NameList *);
 void SampledEffectPool_Init(Rope *rope, u16 count, int library, int level);
 }
@@ -92,7 +92,7 @@ void SampledEffectPool_Init(Rope *rope, u16 count, int library, int level) {
     rope->library = library;
     rope->used = 0;
     rope->count = count;
-    init__1OFi(&rope->names, rope->count);
+    Init__15SampledPagePoolFi(&rope->names, rope->count);
     rope->MakeStrands(rope->count);
     rope->MakeOrder(rope->count);
     for (i = 0; i < rope->count; i++) {

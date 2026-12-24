@@ -10,10 +10,10 @@ extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 extern "C" void Restore__17Activity_8031C08CFv(void *);
 struct Activity : B0 { virtual ~Activity(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
-struct Der_8031c08c : Activity {
+struct Activity_8031C08C : Activity {
     virtual void v1();    /* 0x800b5b24 */
     virtual void v2();    /* 0x800b6964 */
-    ~Der_8031c08c() {
+    ~Activity_8031C08C() {
         if (e->flag) {
             Restore__17Activity_8031C08CFv(this);
             E *c = e;
@@ -28,4 +28,4 @@ struct Der_8031c08c : Activity {
         }
     }
 };
-extern "C" Der_8031c08c *Activity_8031C08C_dtor(Der_8031c08c *p) { p->Der_8031c08c::~Der_8031c08c(); return p; }
+extern "C" Activity_8031C08C *Activity_8031C08C_dtor(Activity_8031C08C *p) { p->Activity_8031C08C::~Activity_8031C08C(); return p; }

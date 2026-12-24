@@ -24,7 +24,7 @@ void FireEffects_stop_all(void *s);
 void FireballPool_StopAll(void *s);
 void PriestessBallPool_StopAll(void *s);
 void fn_80293424(void *s);
-void clear__13Pool_801c2748Fv(void *s);
+void stop_all__18FlamethrowerEffectFv(void *s);
 void LadonEffects_Reset(void *s);
 void BloodgushEffect_stop_all(void *s);
 void fn_80244250(void *s);
@@ -91,7 +91,7 @@ void SpriteEffectsManager_StopAll(World *w)
         fn_80293424(w->sys[13]);
     }
     if (w->sys[14]) {
-        clear__13Pool_801c2748Fv(w->sys[14]);
+        stop_all__18FlamethrowerEffectFv(w->sys[14]);
     }
     if (w->sys[15]) {
         LadonEffects_Reset(w->sys[15]);

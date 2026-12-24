@@ -117,7 +117,7 @@ extern f32 sda_m7b28;       /* bounce damping */
 extern char sda_m6630[8];   /* random generator (small-data object: r13-relative) */
 extern char *sda_m69c0;     /* world */
 extern "C" {
-u8 fn_80085eb8(char *cell, V4 *from, V4 *delta, Hit *hit, int mode, f32 r);
+u8 HullSet_Sweep(char *cell, V4 *from, V4 *delta, Hit *hit, int mode, f32 r);
 int fn_80213198(char *w, V4 *pos, int n, int f, f32 a, f32 b);
 f32 Rng_float(char *rng);       /* random 0..1 */
 u32 Rng_range(char *rng, int lo, int hi);
@@ -180,7 +180,7 @@ extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
             moveBy(v, vel * dt);
             if (!(vel.z > 0.0f)) {
                 now = *(V4 *)v; d.x = now.x - old.x; d.y = now.y - old.y; d.z = now.z - old.z;
-                if (fn_80085eb8(sda_m7538 + ((u32)(int)(320.0f + old.x) >> 4) * 0x2a80 +
+                if (HullSet_Sweep(sda_m7538 + ((u32)(int)(320.0f + old.x) >> 4) * 0x2a80 +
                                     ((u32)(int)(320.0f + old.z) >> 4) * 0x110,
                                 &old, &d, &hit, 2, 0.0f)) {
                     if (hit.type == 10) {

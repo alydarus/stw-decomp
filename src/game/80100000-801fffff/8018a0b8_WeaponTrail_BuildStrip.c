@@ -17,7 +17,7 @@ typedef struct {
     char firstPath[0x51c];
     char secondPath[0x51c];
 } O;
-extern void fn_8018aeb4__1PFP2V4Pf(char *, V4 *, float *);
+extern void Evaluate__15WeaponTrailPathFP2V4Pf(char *, V4 *, float *);
 extern void WeaponTrail_Draw(O *);
 void WeaponTrail_BuildStrip(O *o) {
     if (o->keyCount > 2) {
@@ -34,8 +34,8 @@ void WeaponTrail_BuildStrip(O *o) {
         }
         s = 0.004000000189989805f * o->sampleIndex + 0.004000000189989805f;
         while (o->sampleIndex < lim) {
-            fn_8018aeb4__1PFP2V4Pf(o->firstPath, &o->first[o->writeIndex], &s);
-            fn_8018aeb4__1PFP2V4Pf(o->secondPath, &o->second[o->writeIndex], &s);
+            Evaluate__15WeaponTrailPathFP2V4Pf(o->firstPath, &o->first[o->writeIndex], &s);
+            Evaluate__15WeaponTrailPathFP2V4Pf(o->secondPath, &o->second[o->writeIndex], &s);
             s += 0.004000000189989805f;
             o->writeIndex++;
             o->count++;

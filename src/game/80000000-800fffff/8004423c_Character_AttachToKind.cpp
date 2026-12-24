@@ -1,7 +1,7 @@
 /* Character_AttachToKind @ 8004423c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
  * Written from the binary. Starts an activity on a character: registers it when the target height is above the
  * limit at 0x80358f58 + 0x4b0, stores the animation table (+0x1c0) and plays its entries 0..count on the animation
- * player (+0xe0, Tm::set / Tm::setX, catalogue set__2TmFP4Anim 8003c23c and setX__2TmFf 8003bb6c), then sets the
+ * player (+0xe0, Tm::set / Tm::setX, catalogue SetSkeleton__13ActorAnimViewFP4Anim 8003c23c and SetScale__13ActorAnimViewFf 8003bb6c), then sets the
  * speed (+0x54), the type (+0xc4), the flag cleared for the hydra types and Ladon's fixed 8.0, and the derived
  * values at +0xa8..+0xb0 and +0x5a0.
  * The hydra test is the six equality tests of the Xbox build in its order (0xa55a0..0xa55c4: 1, 0x43, 0x45, 0x44,
@@ -18,15 +18,15 @@
 #include "include/game_enums.h"
 
 struct Anim { u8 prefix[0x61c]; int battle_table; };
-struct Tm {
+struct ActorAnimView {
     u8 p0[0x40];
     f32 m40[16];
     u8 p80[0xa4 - 0x80];
     f32 xa4;
     Anim *xa8;
     u8 pac[0xe0 - 0xac];
-    void set(Anim *a);
-    void setX(float f);
+    void SetSkeleton(Anim *a);
+    void SetScale(float f);
 };
 
 struct V3 { f32 x, y, z; };
@@ -45,7 +45,7 @@ struct O {
     u8 pc0[4];
     int char_type;
     u8 pc8[0xe0 - 0xc8];
-    Tm anim;
+    ActorAnimView anim;
     Tb *x1c0;
     u8 p1c4[0x233 - 0x1c4];
     F8 f233;
@@ -65,7 +65,7 @@ extern G D_80358f58;
 extern u8 D_803c1b50[];
 extern T98 D_803a314c[];
 void reg_char_add(void *list, O *o);
-void fn_800e8bf0(T98 *t, Tm *tm);
+void fn_800e8bf0(T98 *t, ActorAnimView *tm);
 void WeaponVolume_SetForType(int *k, unsigned int st);
 void Path_SetOwner(void *arg0, void *arg1);
 void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s);
@@ -82,13 +82,13 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     if (n > 1) {
         for (u8 i = 0; i <= n; i++) {
             if (o->x1c0->e[i]) {
-                o->anim.set(o->x1c0->e[i]);
+                o->anim.SetSkeleton(o->x1c0->e[i]);
                 fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
             }
         }
     }
-    o->anim.set(o->x1c0->e[0]);
-    o->anim.setX(s);
+    o->anim.SetSkeleton(o->x1c0->e[0]);
+    o->anim.SetScale(s);
     o->scale = s;
     o->char_type = st;
     if (st != 0) {

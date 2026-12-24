@@ -19,16 +19,16 @@ struct Character {
     int weapon_kind;
     int second_volume_index;
 };
-extern "C" void set__2TmFP4Anim(AnimPlayer *, Anim *);
+extern "C" void SetSkeleton__13ActorAnimViewFP4Anim(AnimPlayer *, Anim *);
 extern "C" u8 PlayerProgress_HasWeapon(Progress *, int);
 /* takes weapon_kind 0 if 80056a38 allows it, else weapon_kind 1; exact 80056090 does the same for a given weapon_kind */
 extern "C" void Character_SetDefaultWeapon(Character *c) {
     if (PlayerProgress_HasWeapon(c->progress, 0)) {
-        set__2TmFP4Anim(&c->anim, c->weapon_anims[0]);
+        SetSkeleton__13ActorAnimViewFP4Anim(&c->anim, c->weapon_anims[0]);
         c->weapon_kind = 0;
         c->second_volume_index = 0;
     } else {
-        set__2TmFP4Anim(&c->anim, c->weapon_anims[1]);
+        SetSkeleton__13ActorAnimViewFP4Anim(&c->anim, c->weapon_anims[1]);
         c->weapon_kind = 1;
         c->second_volume_index = 1;
     }

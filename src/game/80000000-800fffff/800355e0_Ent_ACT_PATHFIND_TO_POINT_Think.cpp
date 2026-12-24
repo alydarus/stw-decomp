@@ -22,7 +22,7 @@ struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; cha
 struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int x54; int destination; int move_style; int end_activity; };
 extern "C" void Character_SetOrder(Unit *, int, int);
 extern "C" void Entity_trigger_self(O *);
-extern "C" u8 StepTo__4WalkFP6Entitybii(void *, int, int, int, int);
+extern "C" u8 StepToMovingPoint__4WalkFP6Entitybii(void *, int, int, int, int);
 static inline void Finish(O *o) {
     o->order_flags.b6 = 0;
     Unit *u = o->owner;
@@ -32,5 +32,5 @@ static inline void Finish(O *o) {
 }
 extern "C" void Ent_ACT_PATHFIND_TO_POINT_Think(O *o) {
     Unit *u = o->owner;
-    if (u->Moving() && StepTo__4WalkFP6Entitybii(u->walk, o->destination, 0, o->move_style, o->end_activity)) Finish(o);
+    if (u->Moving() && StepToMovingPoint__4WalkFP6Entitybii(u->walk, o->destination, 0, o->move_style, o->end_activity)) Finish(o);
 }

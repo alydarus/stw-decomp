@@ -33,7 +33,7 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct C_801f5344 { char pad0[0x1c]; C_801f5344(int); };
+struct Ent_CHARACTER_NAME_OVERRIDE { char pad0[0x1c]; Ent_CHARACTER_NAME_OVERRIDE(int); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
@@ -46,9 +46,9 @@ typedef struct S802720f8 {
     char p40[0x4];
     int  x44;
 } S802720f8;
-extern "C" C_801f5344 *fn_802720f8(char *self, S802720f8 **argp) {
+extern "C" Ent_CHARACTER_NAME_OVERRIDE *fn_802720f8(char *self, S802720f8 **argp) {
     S802720f8 *s = *argp;
     int v = EntityManager_find_text_database(self, s->x3c);
-    C_801f5344 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_801f5344(TextManager_FindText(D_80361bf8, *(int *)(self + 0x3c) + s->x44, v));
+    Ent_CHARACTER_NAME_OVERRIDE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CHARACTER_NAME_OVERRIDE(TextManager_FindText(D_80361bf8, *(int *)(self + 0x3c) + s->x44, v));
     return o;
 }

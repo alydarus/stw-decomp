@@ -19,7 +19,7 @@ extern char D_8033FAD4[];
 extern char D_8038D9E0[];
 void PowerState_leave_rage_mode(PowerState *);
 void SceneLighting_RestoreColour(char *);
-void __dt__17Activity_80311bc0Fv(Act *, int);
+void __dt__14CombatActivityFv(Act *, int);
 
 Act *fn_80287138(Act *p) {
     if (p != 0) {
@@ -31,7 +31,7 @@ Act *fn_80287138(Act *p) {
         PowerState_leave_rage_mode(p->owner->power);
         if (p != 0) {
             p->vtbl = D_8033FAD4;
-            __dt__17Activity_80311bc0Fv(p, 0);
+            __dt__14CombatActivityFv(p, 0);
         }
     }
     return p;

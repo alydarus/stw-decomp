@@ -43,7 +43,7 @@ extern void DustEffects_Update(void *, u8, f32);
 extern void fn_80288c1c(void *, u8, f32);
 extern void fn_802202d8(void *, u8, f32);
 extern void fn_80208bdc(void *, f32);
-extern void f__10T_801a1d1cFi(void *, u8);
+extern void Update__10PickupPoolFi(void *, u8);
 extern void TorchEffects_Update(void *, u8);
 extern void ImpactPool_Update(void *, u8, f32);
 extern void SparkEffects_update(void *, u8, f32);
@@ -82,7 +82,7 @@ void SpriteEffectsManager_Update(O *o, u8 paused) {
         if (o->x1f58) fn_80288c1c(o->x1f58, tick, dt);
         if (o->x1f5c) fn_802202d8(o->x1f5c, tick, dt);
         if (o->x1f60) fn_80208bdc(o->x1f60, dt);
-        if (o->x1f64) f__10T_801a1d1cFi(o->x1f64, tick);
+        if (o->x1f64) Update__10PickupPoolFi(o->x1f64, tick);
         if (o->x1f68) TorchEffects_Update(o->x1f68, tick);
         if (o->x1f6c) ImpactPool_Update(o->x1f6c, tick, dt);
         if (o->x1f98) SparkEffects_update(o->x1f98, tick, dt);

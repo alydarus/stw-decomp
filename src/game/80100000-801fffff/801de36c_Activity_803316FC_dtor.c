@@ -6,7 +6,7 @@ typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; int id; const void *vtb
 extern char D_803316FC[];
 void PowerMeter_unlock(void *);
 void SlowMotion_dtor(u8 *, int);
-void __dt__17Reaction_80311b84Fv(Act *, int);
+void __dt__10AttackBaseFv(Act *, int);
 Act *Activity_803316FC_dtor(Act *p) {
     if (p != 0) {
         p->vtbl = D_803316FC;
@@ -18,7 +18,7 @@ Act *Activity_803316FC_dtor(Act *p) {
         PowerMeter_unlock(p->owner->power);
         p->owner->flags23b.b3 = 0;
         SlowMotion_dtor(p->x70, 0);
-        __dt__17Reaction_80311b84Fv(p, 0);
+        __dt__10AttackBaseFv(p, 0);
     }
     return p;
 }

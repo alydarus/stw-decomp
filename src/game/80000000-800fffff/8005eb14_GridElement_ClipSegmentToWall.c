@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p0[0x10]; V4 *n; char p14[0xc]; } H;
-extern u8 fn_80085eb8(void *, V4 *, V4 *, H *, int, float);
+extern u8 HullSet_Sweep(void *, V4 *, V4 *, H *, int, float);
 extern void Plane_PushPointOutFlat(V4 *n, V4 *out, V4 *p, float r);
 extern u8 HullSet_ContainsPoint(void *, V4 *, int, float);
 
@@ -13,7 +13,7 @@ static inline u8 probe(void *o, V4 *s, V4 *c, V4 *out, float a) {
     d.x = c->x - s->x;
     d.y = 0.0f;
     d.z = c->z - s->z;
-    if (fn_80085eb8(o, s, &d, &h, 2, a)) {
+    if (HullSet_Sweep(o, s, &d, &h, 2, a)) {
         V4 t;
         V4 *n = h.n;
         out->x = n->x;

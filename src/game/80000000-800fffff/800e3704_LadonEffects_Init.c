@@ -17,7 +17,7 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn__10O_800e3b88Fiii(void *, int, char *, u8 *);
+extern void Init__12LadonEmitterFiii(void *, int, char *, u8 *);
 extern void __ct__7EmitterFv(void);
 extern void __dt__7EmitterFv(void);
 void LadonEffects_Init(O *o, int key, const Cfg *cfg) {
@@ -72,7 +72,7 @@ void LadonEffects_Init(O *o, int key, const Cfg *cfg) {
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r28, r26, 0x18 at 0x800e389c) */
         sz = j * 0x5fb0;
-        fn__10O_800e3b88Fiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
+        Init__12LadonEmitterFiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
         ((void **)o->xc)[j] = (char *)o->x8 + sz;
     }
 }

@@ -47,7 +47,7 @@ extern char *sda_m69c0;
 extern void BloodgushParams_copy(E **);
 extern "C" int Rng_range(char *, int, int);
 extern "C" char *Grid_GetHeightAndNormal(char *, V4 *, V4 *, float *);
-extern "C" u8 fn_80085eb8(char *, V4 *, V4 *, HT *, int, float);
+extern "C" u8 HullSet_Sweep(char *, V4 *, V4 *, HT *, int, float);
 extern "C" void fn_8021fbc4(char *, void *, void *, C4 *);
 extern "C" int fn_801c1b38(Sl *);
 extern "C" s16 fn_801c1acc(Sl *, s16);
@@ -167,7 +167,7 @@ extern "C" int Bloodgush_update(O *o, u8 flag, float dt) {
                             killt(o, i);
                         } else {
                             dv.set(s->vx * dt, s->vy * dt, s->vz * dt);
-                            if (fn_80085eb8(r, p, &dv, &out, 1, 0.0f)) {
+                            if (HullSet_Sweep(r, p, &dv, &out, 1, 0.0f)) {
                                 fn_8021fbc4(sda_m69c0 + 0x198, &out, (void *)out.x10, c1p(hh));
                                 s->life = 0;
                                 killt(o, i);

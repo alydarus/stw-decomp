@@ -89,7 +89,7 @@ struct Track {
     char p0[0x7c];
     short boxes;
 };
-struct Clip { char p[0x44]; };
+struct SampledClip { char p[0x44]; };
 struct SampledEffect {
     char p0[2];
     u16 indices;
@@ -97,7 +97,7 @@ struct SampledEffect {
     u16 boxes;
     u16 clips;
     char pa[2];
-    Clip *clip;
+    SampledClip *clip;
     u16 *index;
     Sample *sample;
     void MakeIndices(u32 n) {
@@ -115,7 +115,7 @@ struct SampledEffect {
         if (n) sample = new Sample[n];
     }
 };
-extern "C" void fn_801a9f4c__4ClipFUsUsRC5Space(Clip *, u16, u16, Box *);
+extern "C" void AddBox__11SampledClipFUsUsRC5Space(SampledClip *, u16, u16, Box *);
 struct Boxes {
     Box *item;
     Boxes(u32 n) : item(0) {
@@ -170,7 +170,7 @@ extern "C" int SampledEffectData_LoadFile(SampledEffect *e, Stream *s, Track **t
     int next = 0;
     for (u16 c = 0; c < e->clips; c++) {
         for (int j = 0; j < track[c]->boxes; j++) {
-            fn_801a9f4c__4ClipFUsUsRC5Space(&e->clip[c], box[next].first, box[next].last, &box[next]);
+            AddBox__11SampledClipFUsUsRC5Space(&e->clip[c], box[next].first, box[next].last, &box[next]);
             next++;
         }
     }

@@ -30,7 +30,7 @@ struct Activity {
     virtual ~Activity();                 /* 0x80022bbc */
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-struct Act3a_PowerAttack : Activity {    /* vtable 0x8031820c */
+struct Act3a_Teeter : Activity {    /* vtable 0x8031820c */
     int x10;
 };
 extern "C" {
@@ -53,7 +53,7 @@ static inline void Play(Actor *a, int motion, int loop) {
     }
     MatrixBlock_StartClip(a->timer, a->timer);
 }
-extern "C" void Act3a_Teeter_Update(Act3a_PowerAttack *p) {
+extern "C" void Act3a_Teeter_Update(Act3a_Teeter *p) {
     if (p->x10 == 0) {
         Actor *a = p->owner;
         if (a->time > 0.3f && a->progress->b7) {

@@ -8,7 +8,7 @@
    declared e then d (inline locals sit below in reverse order, d at 0x18(r1), e at 8(r1)).
    Constant checked in .sdata2: -1.0f (r2-0x4fe0).
    ORIGINAL READS UNSET VALUES: 801b8918 reads the unwritten d.w at sp+0x24; 801b896c copies it to sp+0x14.
- * GC 801e3560 passes 803c76ec. 801bb320 places Part_801bc860 there.
+ * GC 801e3560 passes 803c76ec. 801bb320 places Arrows there.
  * The emitter at +0x20 has its list at +0x18 (801b8050). */
 #include "include/node_distance_801b8ed8.h"
 
@@ -17,12 +17,12 @@ struct Emitter {
     N *list;
 };
 
-struct Part_801bc860 {
+struct Arrows {
     char p0[0x20];
     Emitter emitter;
 };
 
-extern "C" f32 Arrows_FarthestDistanceSq(Part_801bc860 *part, void *key, T *t, u8 *out)
+extern "C" f32 Arrows_FarthestDistanceSq(Arrows *part, void *key, T *t, u8 *out)
 {
     return max_distance_xz_squared(part->emitter.list, key, t, out);
 }

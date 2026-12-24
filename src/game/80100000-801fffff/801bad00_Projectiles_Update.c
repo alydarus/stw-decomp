@@ -14,24 +14,24 @@ typedef struct ProjectileGroups {
     char xde8[1];
 } ProjectileGroups;
 
-void fn_801bad6c__FP12EmitterGroup(char *);
-void fn_801baed8__FP17ProjectileEmitter(char *);
+void HomingFireballs_Update__FP12EmitterGroup(char *);
+void MagicBullets_Update__FP17ProjectileEmitter(char *);
 void CatapultShots_Update(char *);
-void fn_801baf88__FP17ProjectileEmitter(char *);
+void BallistaBolts_Update__FP17ProjectileEmitter(char *);
 void SejanusFireballs_Update(char *);
 void Fireballs_Update(char *);
 void Knives_Update(char *);
-void fn_801bb0fc__FP12EmitterGroup(char *);
+void Axes_Update__FP12EmitterGroup(char *);
 void Arrows_Update(char *);
 
 void Projectiles_Update(ProjectileGroups *groups) {
     Arrows_Update(groups->x0);
-    fn_801bb0fc__FP12EmitterGroup(groups->x350);
+    Axes_Update__FP12EmitterGroup(groups->x350);
     Knives_Update(groups->x68c);
     Fireballs_Update(groups->x9c8);
     SejanusFireballs_Update(groups->xde8);
-    fn_801baf88__FP17ProjectileEmitter(groups->xa08);
+    BallistaBolts_Update__FP17ProjectileEmitter(groups->xa08);
     CatapultShots_Update(groups->xa50);
-    fn_801baed8__FP17ProjectileEmitter(groups->xa80);
-    fn_801bad6c__FP12EmitterGroup(groups->xac4);
+    MagicBullets_Update__FP17ProjectileEmitter(groups->xa80);
+    HomingFireballs_Update__FP12EmitterGroup(groups->xac4);
 }

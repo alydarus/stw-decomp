@@ -1,5 +1,5 @@
 /* fn_8028f3f0 @ 8028f3f0  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * Rewritten from its structural twin 8008393c (src/game/80000000-800fffff/8008393c.cpp), in the earlier public revision e42a817.
+ * Rewritten from its structural twin 8008393c (src/game/80000000-800fffff/8008393c_Act46_WallImpact_AnimEnded.cpp), in the earlier public revision e42a817.
  * character_generated.h gives anim (+0xe0) and weapon_kind (+0x5f4). GC 8028f2d4 saves the latter at +4. See anim_play.h. */
 //CPP
 #include "match/ctx.h"

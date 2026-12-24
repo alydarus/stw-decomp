@@ -18,12 +18,12 @@ struct Character {
     char p25c[0x2cc - 0x25c];
 };
 /* vtable 80314470 */
-struct Order_80314470 {
+struct Order_Default {
     char p0[0x20 - 0x0];
     Character *owner;
 };
 extern "C" void fn_8001e79c(Activity *, int);
-extern "C" void Order_Default_Think(Order_80314470 *o) {
+extern "C" void Order_Default_Think(Order_Default *o) {
     Activity *a = &o->owner->activity;
     if ((a->x0.b5 || a->x0.b6) && a->id) fn_8001e79c(a, -1);
 }

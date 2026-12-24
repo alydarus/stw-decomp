@@ -10,7 +10,7 @@ typedef struct ActivitySlot {
 
 void Activities_Destroy(ActivitySlot *);
 void *Activities_placement_new(u32, ActivitySlot *);
-void __ct__10D_8033187cFP5OwnerfPv(void *, Character *, f32, void *);
+void __ct__17Activity_8033187CFP5OwnerfPv(void *, Character *, f32, void *);
 
 void Activities_StartActivity_8033187C(ActivitySlot *slot, void *arg, f32 yaw) {
     void *state;
@@ -18,6 +18,6 @@ void Activities_StartActivity_8033187C(ActivitySlot *slot, void *arg, f32 yaw) {
     Activities_Destroy(slot);
     state = Activities_placement_new(0x10, slot);
     if (state) {
-        __ct__10D_8033187cFP5OwnerfPv(state, slot->owner, yaw, arg);
+        __ct__17Activity_8033187CFP5OwnerfPv(state, slot->owner, yaw, arg);
     }
 }

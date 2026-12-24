@@ -219,14 +219,14 @@ extern "C" unsigned char fn_80106a5c(Script *, const String *);    /* is this na
 extern "C" void fn_80111e20(Items *, Widget *);
 
 /* the classes the pools make, by their tables or constructors; alloc is written out once per class (8011f1ec .. 801124ac) */
-struct E_8011200c; struct E_80322db0; struct E_80322dbc; struct E_80323198; struct E_803232b0; struct Elem_800f0b24;
-struct Elem_80111e88; struct Elem_80111fd4; struct Elem_80323110; struct Elem_80323154; struct Elem_803231dc; struct Elem_80323390;
+struct E_8011200c; struct E_80322db0; struct E_80322dbc; struct FlipbookWidget; struct E_803232b0; struct NumberWidget;
+struct Elem_80111e88; struct Elem_80111fd4; struct Elem_80323110; struct SliderWidget; struct SpriteWidget; struct Elem_80323390;
 struct Label;
 template <class T> struct Pool { T *alloc(); };
 template <class T> struct Pool_8011342c { T *alloc(); };
 template <class T> struct Pool_80114e08 { T *alloc(); };
-extern "C" FakeBool *alloc__13Pool_800f6300Fv(PoolData *);
-extern "C" FakeInt *alloc__13Pool_800f5dccFv(PoolData *);
+extern "C" FakeBool *NewItem__12FakeBoolListFv(PoolData *);
+extern "C" FakeInt *NewItem__11FakeIntListFv(PoolData *);
 
 extern "C" Widget **fn_8011fab4(NameTable *, const String *);
 extern "C" Items **fn_8011f94c(NameTable *, const String *);
@@ -384,7 +384,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
             WString_dtor(&number, -1);
             if ((int)value != -1) {
                 if (fn_80122ef8(&script->ints, chunkidx(words, count)) == 0) {
-                    numberInt = alloc__13Pool_800f5dccFv(&script->pools->ints);
+                    numberInt = NewItem__11FakeIntListFv(&script->pools->ints);
                     __as__7WStringFRC7WString(&numberInt->name, chunkidx(words, count));
                     insert__11HT_80100ce4FRC3StrRCi(&script->ints, chunkidx(words, count), &numberInt);
                     numberInt->Set(value & 0xff);
@@ -431,7 +431,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     WString_dtor(&text, -1);
                     return 0;
                 }
-                newBool = alloc__13Pool_800f6300Fv(&script->pools->bools);
+                newBool = NewItem__12FakeBoolListFv(&script->pools->bools);
                 __as__7WStringFRC7WString(&newBool->name, chunkidx(words, 1));
                 insert__11HT_80100c0cFRC3StrRCi(&script->bools, chunkidx(words, 1), &newBool);
             } else if (eq(chunkidx(words, 0), (const signed char *)"TPAGE")) {
@@ -464,7 +464,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     WString_dtor(&text, -1);
                     return 0;
                 }
-                newSprite = (Widget *)((Pool<Elem_803231dc> *)&script->pools->sprites)->alloc();
+                newSprite = (Widget *)((Pool<SpriteWidget> *)&script->pools->sprites)->alloc();
                 __as__7WStringFRC7WString(&newSprite->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newSprite);
             } else if (eq(chunkidx(words, 0), (const signed char *)"FLIPBOOK")) {
@@ -475,7 +475,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     WString_dtor(&text, -1);
                     return 0;
                 }
-                newFlipbook = (Widget *)((Pool<E_80323198> *)&script->pools->flipbooks)->alloc();
+                newFlipbook = (Widget *)((Pool<FlipbookWidget> *)&script->pools->flipbooks)->alloc();
                 __as__7WStringFRC7WString(&newFlipbook->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newFlipbook);
             } else if (eq(chunkidx(words, 0), (const signed char *)"BUTTON")) {
@@ -486,7 +486,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     WString_dtor(&text, -1);
                     return 0;
                 }
-                newButton = (Widget *)((Pool<Elem_803231dc> *)&script->pools->sprites)->alloc();
+                newButton = (Widget *)((Pool<SpriteWidget> *)&script->pools->sprites)->alloc();
                 __as__7WStringFRC7WString(&newButton->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newButton);
             } else if (eq(chunkidx(words, 0), (const signed char *)"SLIDER")) {
@@ -497,7 +497,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     WString_dtor(&text, -1);
                     return 0;
                 }
-                newSlider = (Widget *)((Pool<Elem_80323154> *)&script->pools->sliders)->alloc();
+                newSlider = (Widget *)((Pool<SliderWidget> *)&script->pools->sliders)->alloc();
                 __as__7WStringFRC7WString(&newSlider->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newSlider);
             } else if (eq(chunkidx(words, 0), (const signed char *)"MENU")) {
@@ -543,7 +543,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     WString_dtor(&text, -1);
                     return 0;
                 }
-                newNum = (Widget *)((Pool<Elem_800f0b24> *)&script->pools->nums)->alloc();
+                newNum = (Widget *)((Pool<NumberWidget> *)&script->pools->nums)->alloc();
                 __as__7WStringFRC7WString(&newNum->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newNum);
             } else if (eq(chunkidx(words, 0), (const signed char *)"TEXT")) {
@@ -585,7 +585,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                 } else if (eq(chunkidx(words, 1), (const signed char *)"int_y_offset")) {
                     newInt = &script->pools->yOffset;
                 } else {
-                    newInt = alloc__13Pool_800f5dccFv(&script->pools->ints);
+                    newInt = NewItem__11FakeIntListFv(&script->pools->ints);
                 }
                 __as__7WStringFRC7WString(&newInt->name, chunkidx(words, 1));
                 insert__11HT_80100ce4FRC3StrRCi(&script->ints, chunkidx(words, 1), &newInt);
@@ -634,7 +634,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
     known = fn_8011fdc0(&script->bools, &trueKey);
     WString_dtor(&trueKey, -1);
     if (known == 0) {
-        trueFlag = alloc__13Pool_800f6300Fv(&script->pools->bools);
+        trueFlag = NewItem__12FakeBoolListFv(&script->pools->bools);
         fn_80007d68(&trueName, "true");
         insert__11HT_80100c0cFRC3StrRCi(&script->bools, &trueName, &trueFlag);
         WString_dtor(&trueName, -1);
@@ -644,7 +644,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
     known = fn_8011fdc0(&script->bools, &falseKey);
     WString_dtor(&falseKey, -1);
     if (known == 0) {
-        falseFlag = alloc__13Pool_800f6300Fv(&script->pools->bools);
+        falseFlag = NewItem__12FakeBoolListFv(&script->pools->bools);
         fn_80007d68(&falseName, "false");
         insert__11HT_80100c0cFRC3StrRCi(&script->bools, &falseName, &falseFlag);
         WString_dtor(&falseName, -1);

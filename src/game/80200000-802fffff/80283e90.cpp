@@ -10,8 +10,8 @@ struct H {
 };
 extern "C" void PowerState_leave_rage_mode(void *);
 struct B0 { int a; O *o; int b; };
-struct Activity_80311bc0 : B0 { virtual ~Activity_80311bc0(); };
-struct Mid_8033fad4 : Activity_80311bc0 { ~Mid_8033fad4() {} };
+struct CombatActivity : B0 { virtual ~CombatActivity(); };
+struct Mid_8033fad4 : CombatActivity { ~Mid_8033fad4() {} };
 struct Der : Mid_8033fad4 {
     int x10, x14;
     H h;

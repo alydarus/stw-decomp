@@ -47,18 +47,18 @@ struct Cfg { struct Res *res; };
 struct Prof { char p0[0x24]; char dir[1]; };
 extern "C" Prof *Sections_GetCurrent(void *);
 /* particle library (0x1c bytes) */
-struct X {
+struct SampledEffectData {
     char p0[6];
     u16 x6;
     char p8[4];
     int xc, x10, x14;
     char p18[4];
-    X() { xc = 0; x10 = 0; x14 = 0; x6 = 0; }
-    ~X();
+    SampledEffectData() { xc = 0; x10 = 0; x14 = 0; x6 = 0; }
+    ~SampledEffectData();
     void Init(Ent **ents, Res *res, const char *dir);
 };
-extern "C" void SampledEffectData_Free(X *);
-inline X::~X() { SampledEffectData_Free(this); }
+extern "C" void SampledEffectData_Free(SampledEffectData *);
+inline SampledEffectData::~SampledEffectData() { SampledEffectData_Free(this); }
 
 /* member blocks shared by the effect classes */
 struct MA { int a, b; u8 f; char p9[7]; int c, d, e, g, h;
@@ -102,7 +102,7 @@ struct E30 : Fx { int x4; int x8; MA m; char p30[0x5c]; E30() { } virtual void U
 struct E31 : Fx { int x4; MC m; char p2c[0x1c]; E31() { } virtual void Update(); };
 struct E32 : Fx { int x4; MA m; char p2c[0x20]; int x4c; E32() { x4c = 0;} virtual void Update(); };
 extern "C" {
-void SampledEffectPool_Init(E00 *o, u16 key, X *lib, struct D44 *d);
+void SampledEffectPool_Init(E00 *o, u16 key, SampledEffectData *lib, struct D44 *d);
 void SpriteEffectsManager_ResetDebugTexts(struct EffectTable *o);
 void DustEffects_Init(E01 *o, u16 key, const Cfg *cfg);
 void fn_802887c8(E02 *o, u16 key, const Cfg *cfg);
@@ -115,7 +115,7 @@ void SparkEffects_init(E08 *o, u16 key, const Cfg *cfg);
 void fn_8020e748(E09 *o, u16 key, const Cfg *cfg);
 void fn_80249718(E10 *o, u16 key, const Cfg *cfg);
 void fn_8027c6e0(E11 *o, u16 key, const Cfg *cfg);
-void Init__4SelfFUsPC4List(E12 *o, u16 key, const Cfg *cfg);
+void init__11FireEffectsFUsPC4List(E12 *o, u16 key, const Cfg *cfg);
 void FireballPool_Init(E14 *o, u32 key, const Cfg *cfg);
 void PriestessBallPool_Init(E16 *o, int key, const Cfg *cfg);
 void fn_80293170(E17 *o, u16 key, const Cfg *cfg);
@@ -141,7 +141,7 @@ struct EffectTable {
     int count;
     int slot[500];
     char effect[0x1f4c - 0x7dc];    /* 500 of 0xc bytes */
-    X *sampledData;
+    SampledEffectData *sampledData;
     E00 *sample;
     E01 *dust; E02 *powerdust; E03 *magicDust; E04 *deathfog; E05 *pickup; E06 *torch; E07 *impact;
     E10 *gassed; E11 *vaporised; E12 *fire; E14 *fireball; E16 *priestessBall; E17 *priestessSteam; E19 *flamethrower; E20 *ladon;
@@ -182,12 +182,12 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
                 if (Sections_GetCurrent(D_80361984)) scpy(dir, Sections_GetCurrent(D_80361984)->dir);
                 else scpy(dir, "");
                 strcat(dir, "particles\\");
-                o->sampledData = new X;
+                o->sampledData = new SampledEffectData;
                 o->sampledData->Init(ents, res, dir);
                 o->memoryForSamples = 0;
                 SampledEffectData_Free(o->sampledData);
                 delete o->sampledData;
-                o->sampledData = new X;
+                o->sampledData = new SampledEffectData;
                 o->sampledData->Init(ents, res, dir);
             }
             o->sample = new E00;
@@ -244,7 +244,7 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
             break;
         case 12:
             o->fire = new E12;
-            Init__4SelfFUsPC4List(o->fire, key, cfg);
+            init__11FireEffectsFUsPC4List(o->fire, key, cfg);
             break;
         case 29:
             o->aresFire = new E29;

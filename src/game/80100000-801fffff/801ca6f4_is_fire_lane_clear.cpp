@@ -6,7 +6,7 @@
    Target ray: d.normalize() then d *= range (0x1ad8b0, then operator*=(float) 0x1ad2e0) instead of hand-written products.
    The ray hit result is typed as a struct (the distance at +0x14, which the Xbox reads from the hit buffer). The query
    position is a V4 passed as is. Without pointer casts.
-   The hit result spans 0x20 bytes. Both Grid_RayNearestHit and its callee fn_80085eb8 access the final word at +0x1c.
+   The hit result spans 0x20 bytes. Both Grid_RayNearestHit and its callee HullSet_Sweep access the final word at +0x1c.
    ORIGINAL READS UNSET VALUE: constructing xyz and copying four lanes stores the unset w in p and d.
    The predicate combines a team mask and three further conditions. Its labels preserve the retail block order. */
 /* Names: the skeleton as in skeleton_generated.h; the character fields are named as in character_generated.h and

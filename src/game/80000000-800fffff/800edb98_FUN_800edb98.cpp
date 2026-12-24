@@ -1,4 +1,4 @@
-/* 800edb98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func StepTo__4WalkFP6Entitybii */
+/* 800edb98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func StepToMovingPoint__4WalkFP6Entitybii */
 //CPP
 #include "match/ctx.h"
 
@@ -49,10 +49,10 @@ struct Entity {
     virtual f32 Radius();      /* slot +0xa8 */
 };
 struct Walk {
-    u8 StepTo(V3 *pos, bool stop, int kind, int arg, f32 distance);    /* 0x800edc18 */
-    u8 StepTo(Entity *target, bool stop, int kind, int arg);
+    u8 StepToMovingPoint(V3 *pos, bool stop, int kind, int arg, f32 distance);    /* 0x800edc18 */
+    u8 StepToMovingPoint(Entity *target, bool stop, int kind, int arg);
 };
-u8 Walk::StepTo(Entity *target, bool stop, int kind, int arg) {
+u8 Walk::StepToMovingPoint(Entity *target, bool stop, int kind, int arg) {
     V3 *pos = target->Position();
-    return StepTo(pos, stop, kind, arg, target->Radius());
+    return StepToMovingPoint(pos, stop, kind, arg, target->Radius());
 }

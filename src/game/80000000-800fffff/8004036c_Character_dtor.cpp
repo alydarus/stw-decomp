@@ -10,7 +10,7 @@ struct AnimPlayer { char p0[0xa8]; ~AnimPlayer(); };
 struct Highlights { char p0[0x60]; ~Highlights(); };
 struct Combo { char p0[0x1f0]; ~Combo(); };
 extern "C" void Character_DeleteOrders(Character *);
-extern "C" void f__10T_80043f54Fv(Character *);
+extern "C" void ReleaseOrderQueue__9CharacterFv(Character *);
 extern "C" void OrderArray_Clear(Vec *);
 extern "C" void fn_80049b70(Vec *);
 extern "C" void PtrArray_Free_character(Vec *);
@@ -67,7 +67,7 @@ struct Character : Entity {
     virtual ~Character();
 };
 Character::~Character() {
-    f__10T_80043f54Fv(this);
+    ReleaseOrderQueue__9CharacterFv(this);
     Character_DeleteOrders(this);
     if (xbc) delete xbc;
     if (xc0) xc0 = 0;

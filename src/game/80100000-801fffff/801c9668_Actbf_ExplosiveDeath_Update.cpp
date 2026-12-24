@@ -1,5 +1,5 @@
 /* Actbf_ExplosiveDeath_Update @ 801c9668  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   Update of a boss AI state machine (class O: the catalogue names its method 801c8a80 Turn__1OFv). Xbox partner
+   Update of a boss AI state machine (class O: the catalogue names its method 801c8a80 run_to_target__20Actbf_ExplosiveDeathFv). Xbox partner
    0x6a4f0 has the same switch: the target handle (+0x10, uid +0x14) is validated first, states below 3 go to 3 when
    the character's next order answers +0x158 (Xbox +0x150 on the same order), states 0..2 check the hit and run their
    step, 3 sets the wait (0.25 when the explosive field of the battle stats is 2: GC mask 0x30, Xbox mirrors it as `and 0xc; cmp 8`), 4 plays
@@ -72,15 +72,15 @@ struct Character : Class_v80316cf0 {
 struct V4 { f32 x, y, z, w; };
 struct FrameTime { f32 x0, dt; char p8[8]; };
 struct Rnd { u32 seed; };
-struct O;
+struct Actbf_ExplosiveDeath;
 extern FrameTime D_80360434;
 extern Rnd D_80479650;
 extern char *sda_m69c0;
 extern void *sda_m7538;
 extern "C" {
 void Character_SetAllianceGroupIfAlive(Character *c, int id);
-void Actbf_ExplosiveDeath_run_path_to_target(O *o);
-void Actbf_ExplosiveDeath_run_wild(O *o);
+void Actbf_ExplosiveDeath_run_path_to_target(Actbf_ExplosiveDeath *o);
+void Actbf_ExplosiveDeath_run_wild(Actbf_ExplosiveDeath *o);
 f32 Rng_float(Rnd *rng);
 int Rng_int(Rnd *rng, int n);
 int Character_ApplyDamage(Character *c, int amount, Character *from, bool force);
@@ -90,7 +90,7 @@ void fn_80046ad0(Character *c);
 void fn_80206810(Order *o);
 void Grid_Blast(void *o, V3 *at, f32 t, int id, V4 *v, int n, Character *from, int m);
 }
-struct O {
+struct Actbf_ExplosiveDeath {
     char p0[4];
     Character *actor;
     char p8[0x10 - 8];
@@ -109,10 +109,10 @@ struct O {
         if (actor->hit_pending())
             Character_SetAllianceGroupIfAlive(actor, 0x15);
     }
-    void Turn();
+    void run_to_target();
 };
 
-extern "C" void Actbf_ExplosiveDeath_Update(O *s) {
+extern "C" void Actbf_ExplosiveDeath_Update(Actbf_ExplosiveDeath *s) {
     s16 hp;
 
     s->get_target();
@@ -121,7 +121,7 @@ extern "C" void Actbf_ExplosiveDeath_Update(O *s) {
     switch (s->state) {
     case 1:
         s->check_hit();
-        s->Turn();
+        s->run_to_target();
         break;
     case 2:
         s->check_hit();

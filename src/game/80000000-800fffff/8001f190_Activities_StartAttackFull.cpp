@@ -15,9 +15,9 @@ struct Activity {
 struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Activity_8002488c : Activity { Activity_8002488c(Character *, int, int, int, int, int); virtual ~Activity_8002488c(); };    /* constructor 0x8002488c */
+struct Act20_Attack : Activity { Act20_Attack(Character *, int, int, int, int, int); virtual ~Act20_Attack(); };    /* constructor 0x8002488c */
 extern "C" void Activities_StartAttackFull(ActivitySlot *slot, int p1, int p2, int p3, int p4, int p5) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_8002488c(slot->owner, p2, p1, p3, p5, p4);
+    new (slot->storage) Act20_Attack(slot->owner, p2, p1, p3, p5, p4);
     fn_80022bb8(slot->storage, 0);
 }

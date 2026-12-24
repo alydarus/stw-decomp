@@ -7,9 +7,9 @@ typedef float f32;
 struct Item { int key; f32 value; };
 typedef u8 (*Compare)(Item *, Item *);
 struct Sorter;
-extern "C" void fn_8008d9cc(Sorter *, Item *, int low, int high, Compare, const int &cutoff);    /* quick sort down to short runs */
+extern "C" void QuickSortItems(Sorter *, Item *, int low, int high, Compare, const int &cutoff);    /* quick sort down to short runs */
 extern "C" void InsertionSortItems(Sorter *, Item *, int count, Compare);    /* insertion sort */
 extern "C" void SortItems(Sorter *sorter, Item *item, int low, int high, Compare compare, int cutoff) {
-    fn_8008d9cc(sorter, item, low, high, compare, cutoff);
+    QuickSortItems(sorter, item, low, high, compare, cutoff);
     InsertionSortItems(sorter, item, high + 1, compare);
 }

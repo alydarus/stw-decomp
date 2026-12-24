@@ -845,23 +845,23 @@ extern "C" void Projectile_CheckWorld(Projectile *o, int w) {
 }
 /* 801bb1cc, the initialiser of this file, builds the one object; its constructor 801bb320 is made by the compiler from the
    members and comes after all class tables, which is why it reaches them from one register (801bb32c / 801bb338) */
-struct Part_801bc860 { char p[0x350]; Part_801bc860(); };
-struct Part_801bc480 { char p[0x33c]; Part_801bc480(); };
-struct Part_801bc0a0 { char p[0x33c]; Part_801bc0a0(); };
-struct Part_801bbe20 { char p[0x48]; Part_801bbe20(); };
-struct Part_801bbbdc { char p[0x44]; Part_801bbbdc(); };
-struct Part_801bb8e8 { char p[0x324]; Part_801bb8e8(); };
+struct Arrows { char p[0x350]; Arrows(); };
+struct Axes { char p[0x33c]; Axes(); };
+struct Knives { char p[0x33c]; Knives(); };
+struct BallistaBolts { char p[0x48]; BallistaBolts(); };
+struct MagicBullets { char p[0x44]; MagicBullets(); };
+struct HomingFireballs { char p[0x324]; HomingFireballs(); };
 struct Set9c8 { SpritePool pool; Emitter_801aff4c emitter; Set9c8() : pool(5, 0x1f) {} };
 struct Setde8 { SpritePool pool; Emitter_801b017c emitter; Setde8() : pool(1, 0x1f) {} };
 struct Projectiles_fn_801bb320 {
-    Part_801bc860 x0;
-    Part_801bc480 x350;
-    Part_801bc0a0 x68c;
+    Arrows x0;
+    Axes x350;
+    Knives x68c;
     Set9c8 x9c8;
-    Part_801bbe20 xa08;
+    BallistaBolts xa08;
     Emitter_801b075c xa50;
-    Part_801bbbdc xa80;
-    Part_801bb8e8 xac4;
+    MagicBullets xa80;
+    HomingFireballs xac4;
     Setde8 xde8;
 };
 Projectiles_fn_801bb320 D_803c76ec;

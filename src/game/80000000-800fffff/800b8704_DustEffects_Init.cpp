@@ -32,7 +32,7 @@ void __destroy_new_array(void *, void *);
 void *fn_80268b30(u32, char *, char *, int, int);
 void *__construct_new_array(void *, void *, void *, int, u32);
 void fn_80268d78(void *);
-void add__1VFRC1E(M *, L *);
+void Add__8NeedListFRC1E(M *, L *);
 void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 void fn_800b9c28(void *, void *, void *);
 void __construct_array(void *, void (*)(void *), int, int, int);
@@ -95,7 +95,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     m.p = 0;
     l.a = o->x40;
     l.b = key * sda2_m6a28.x4;
-    add__1VFRC1E(&m, &l);
+    Add__8NeedListFRC1E(&m, &l);
     Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x6 = 0;
     o->x4 = key;

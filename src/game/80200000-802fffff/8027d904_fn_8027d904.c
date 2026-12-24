@@ -3,7 +3,7 @@
  * (src/game/80200000-802fffff/802887c8.c), in the earlier public revision e42a817.
  * Evidence: every fn_80268b30 call here passes the prefix-header name at D_8030e940 + 0x17a and line 0x38, i.e. one
  * allocation helper expanded at each site (alloc_8027d904); the release-and-clear sequence for x4c and xc is the same
- * expression twice, and recurs in the ~30 sibling initialisers that call fn_80199d18. */
+ * expression twice, and recurs in the ~30 sibling initialisers that call NeedList_Add. */
 #include "match/ctx.h"
 
 typedef struct { u8 x0; char pad1[3]; char *x4; u16 x8; u16 xa; float xc; float x10; u16 x14; u16 x16; u16 x18; char pad1a[2]; } R8027d904;
@@ -28,7 +28,7 @@ extern void __destroy_new_array(void *, void *(*)(void *, s16));
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *(*)(void *, s16), void *(*)(void *, s16), u32, u32);
 extern void fn_80268d78(void *);
-extern void add__1VFRC1E(M8027d904 *, const L8027d904 *);
+extern void Add__8NeedListFRC1E(M8027d904 *, const L8027d904 *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, const M8027d904 *);
 extern void fn_8027dde0(E8027d904 *, int, char *, const R8027d904 *);
 
@@ -80,7 +80,7 @@ void fn_8027d904(S8027d904 *o, u16 key, const C8027d904 *cfg) {
     m.x0 = 0;
     entry.x0 = o->x2c.x14;
     entry.x4 = key * D_8047f668.x4;
-    add__1VFRC1E(&m, &entry);
+    Add__8NeedListFRC1E(&m, &entry);
     Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
     o->x6 = 0;
     o->x4 = key;

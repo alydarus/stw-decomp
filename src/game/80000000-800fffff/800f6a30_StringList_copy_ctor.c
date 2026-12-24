@@ -7,7 +7,7 @@ extern void *Alloc__10StringListFUi(O *, int);
 extern It *StringList_Begin(It *, void *);
 extern It *StringIterator_Assign(It *, It *);
 extern void *StringIterator_Get(It *);
-extern void alloc__13Pool_800f6d48Fi(O *, void *);
+extern void NewItem__10StringListFi(O *, void *);
 extern void __pp__14StringIteratorFv(It *);
 extern It *StringList_End(It *, void *);
 extern u8 StringIterator_NotEqual(It *, It *);
@@ -23,7 +23,7 @@ O *StringList_copy_ctor(O *o, void *x) {
     StringList_Begin(&it1, x);
     StringIterator_Assign(&it2, &it1);
     while (StringList_End(&tmp, x), StringIterator_NotEqual(&it2, &tmp)) {
-        alloc__13Pool_800f6d48Fi(o, StringIterator_Get(&it2));
+        NewItem__10StringListFi(o, StringIterator_Get(&it2));
         __pp__14StringIteratorFv(&it2);
     }
     return o;

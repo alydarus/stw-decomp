@@ -17,13 +17,13 @@ struct Mid_8031bc48 : Activity {
         }
     }
 };
-struct Der_8031bc20 : Mid_8031bc48 {
+struct Act52_BowPutAway : Mid_8031bc48 {
     virtual void v1();    /* 0x800a3b40 */
     virtual void v2();    /* 0x800a3c04 */
-    ~Der_8031bc20() {
+    ~Act52_BowPutAway() {
         Character_PutAwayBow(o);
         o->mode = 0;
         o->x->f6 = 0;
     }
 };
-extern "C" Der_8031bc20 *Act52_BowPutAway_dtor(Der_8031bc20 *p) { p->Der_8031bc20::~Der_8031bc20(); return p; }
+extern "C" Act52_BowPutAway *Act52_BowPutAway_dtor(Act52_BowPutAway *p) { p->Act52_BowPutAway::~Act52_BowPutAway(); return p; }

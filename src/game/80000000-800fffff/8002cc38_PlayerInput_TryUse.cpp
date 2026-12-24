@@ -45,9 +45,9 @@ struct PlayerInput {
 };
 struct Battle { u32 x0; char p4[0xc]; };
 extern Battle D_804575a0;
-extern "C" int f__1AFi(Character *, int);
+extern "C" int TryUseObject__9CharacterFi(Character *, int);
 extern "C" int PlayerInput_TryUse(PlayerInput *in) {
     Character *c = in->owner;
-    if (c->activity.x0.b6 && PressedB2(in->pad) && c->carried_object && !D_804575a0.x0) return f__1AFi(c, 0);
+    if (c->activity.x0.b6 && PressedB2(in->pad) && c->carried_object && !D_804575a0.x0) return TryUseObject__9CharacterFi(c, 0);
     return 0;
 }

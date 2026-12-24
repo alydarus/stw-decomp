@@ -4,7 +4,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Destructor body in C form: vtable 0x803316e8, then the base destructor fn_80023018(o, 0). x18 is a checked reference
+/* Destructor body in C form: vtable 0x803316e8, then the base destructor CombatActivity_dtor(o, 0). x18 is a checked reference
    (pointer plus id): it is dropped when the target's id no longer matches. */
 typedef unsigned char u8; typedef unsigned short u16;
 struct B5d0 { u8 p0 : 3, f4 : 1, p3 : 1, f2 : 1, f1 : 1, f0 : 1; };
@@ -17,7 +17,7 @@ extern "C" char D_803316e8[];
 extern "C" void PowerMeter_unlock(void *);
 extern "C" void SlowMotion_dtor(void *, int);
 struct O { u16 p0 : 6, k : 4, p1 : 6; char p2[2]; A *owner; char p8[4]; void *vt; char p10[8]; Ref x18; char p20[0x1c]; char x3c[4]; };
-extern "C" void __dt__17Activity_80311bc0Fv(O *, int);
+extern "C" void __dt__14CombatActivityFv(O *, int);
 extern "C" O *Activity_803316E8_dtor(O *o) {
     if (o) {
         o->vt = D_803316e8;
@@ -34,7 +34,7 @@ extern "C" O *Activity_803316E8_dtor(O *o) {
         }
         PowerMeter_unlock(o->owner->power);
         SlowMotion_dtor(o->x3c, 0);
-        __dt__17Activity_80311bc0Fv(o, 0);
+        __dt__14CombatActivityFv(o, 0);
     }
     return o;
 }

@@ -3,7 +3,7 @@
 /* O::fn(a, t, 1) (801f353c). Nine-word wrapper of the shape of the SDK's TRKReadBuffer1_ui8, which the match first recorded
    it as; the call target is the game's own function. */
 typedef unsigned char u8;
-struct O { u8 fn(float a, void *t, u8 f); };
-extern "C" u8 fn_801f3204(O *o, float a, void *t) {
-    return o->fn(a, t, 1);
+struct LeashEye { u8 turn_to_heading(float a, void *t, u8 f); };
+extern "C" u8 fn_801f3204(LeashEye *o, float a, void *t) {
+    return o->turn_to_heading(a, t, 1);
 }

@@ -37,8 +37,8 @@ struct CombatModule : Module {
     virtual ~CombatModule() {}
 };
 /* vtable 0x80331744 */
-struct Module_80331744 : CombatModule {
+struct SapperSpecialModule : CombatModule {
     RangeTask task;
-    virtual ~Module_80331744();
+    virtual ~SapperSpecialModule();
 };
-Module_80331744::~Module_80331744() {}
+SapperSpecialModule::~SapperSpecialModule() {}

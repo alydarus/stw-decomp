@@ -71,7 +71,7 @@ void CombatActivity_DropTargetKeepGoal(Attack *);
 void CombatActivity_CheckBlocked(Attack *);
 void CombatActivity_StartWeaponTrail(Attack *);
 void CombatActivity_FollowTarget(Attack *);
-void f__10A_80023cccFv(Attack *);
+void SetState6_Recoil__14CombatActivityFv(Attack *);
 void CombatActivity_PlaySwingSound(Attack *);
 void Act20_Attack_HitGroundSlamArea(Attack *);
 u8 Test__4BlowFUc(Attack *, u8);
@@ -99,11 +99,11 @@ extern "C" void Act20_Attack_Update(Attack *a)
             Owner *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
                 if (a->x3b > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
-                    f__10A_80023cccFv(a);
+                    SetState6_Recoil__14CombatActivityFv(a);
                     return;
                 }
                 if (!o->isBusy() && tooFar(a->tgt, a->owner->stats->reach)) {
-                    f__10A_80023cccFv(a);
+                    SetState6_Recoil__14CombatActivityFv(a);
                     return;
                 }
             }

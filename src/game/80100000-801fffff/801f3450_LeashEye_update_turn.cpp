@@ -16,7 +16,7 @@ struct Obj801f3450 {
     char x24[2];
     unsigned char x26;
 };
-extern "C" void *fn__1OFfPvUc(Obj801f3450 *, float, int, int);
+extern "C" void *turn_to_heading__8LeashEyeFfPvUc(Obj801f3450 *, float, int, int);
 extern "C" unsigned char LeashEye_apply_stick(Obj801f3450 *, int, Vec801f3450 *);
 extern "C" void LeashEye_update_turn(Obj801f3450 *obj, int arg, Vec801f3450 *v) {
     int turns;
@@ -33,5 +33,5 @@ extern "C" void LeashEye_update_turn(Obj801f3450 *obj, int arg, Vec801f3450 *v) 
     } else {
         turns = (int)(a / 6.2831855f - 0.5f);
     }
-    fn__1OFfPvUc(obj, -(6.2831855f * (float)turns - a), arg, 0);
+    turn_to_heading__8LeashEyeFfPvUc(obj, -(6.2831855f * (float)turns - a), arg, 0);
 }

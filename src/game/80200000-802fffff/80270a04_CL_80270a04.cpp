@@ -33,9 +33,9 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct C_803306d8 { char pad0[0x20]; C_803306d8(); };
+struct Ent_CONVERSATION { char pad0[0x20]; Ent_CONVERSATION(); };
 struct V { int a, b; };
-extern "C" void Ent_CONVERSATION_init(C_803306d8 *, V *);
+extern "C" void Ent_CONVERSATION_init(Ent_CONVERSATION *, V *);
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
@@ -44,9 +44,9 @@ typedef struct S80270a04 {
     int  x38;
     int  x3c;
 } S80270a04;
-extern "C" C_803306d8 *fn_80270a04(char *self, S80270a04 **argp) {
+extern "C" Ent_CONVERSATION *fn_80270a04(char *self, S80270a04 **argp) {
     S80270a04 *s = *argp;
-    C_803306d8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_803306d8;
+    Ent_CONVERSATION *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CONVERSATION;
     V v;
     v.a = s->x38;
     v.b = s->x3c;

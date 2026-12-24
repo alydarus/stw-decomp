@@ -29,7 +29,7 @@ struct Pool {
 
 extern "C" void Character_UpdatePhysics(O *o);
 extern "C" void Character_ResolveWorldCollision(O *o);
-extern "C" void f__10T_800430e8Fv(O *o);
+extern "C" void PostUpdate__9CharacterFv(O *o);
 
 extern "C" void ActiveCharacters_UpdateSpawnedThisFrame(Pool *p) {
     int i, j, n;
@@ -39,5 +39,5 @@ extern "C" void ActiveCharacters_UpdateSpawnedThisFrame(Pool *p) {
         Character_UpdatePhysics(&p->ents[k]);
     }
     for (j = 0; j < p->order.count; j++) Character_ResolveWorldCollision(&p->ents[p->order[j]]);
-    for (n = 0; n < p->order.count; n++) f__10T_800430e8Fv(&p->ents[p->order[n]]);
+    for (n = 0; n < p->order.count; n++) PostUpdate__9CharacterFv(&p->ents[p->order[n]]);
 }

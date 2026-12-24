@@ -5,7 +5,7 @@
    method Phys::integrate(float dt), inlined here. Grey-area call (CONTRIBUTING "Rulings"): its local h = 0.5 * dt * dt is
    the value 0xac960 computes first and stores to the stack (0xac97b..0xac991) before both products.
    Field names pos/vel/grav/phys_enabled from include/include/character_generated.h; the rest are offsets.
-   Callees: cos/sin are the MSL 802d17a8/802d1d10; fn_80041c88 is the C++ fn_80041c88__FP1Of, hence the struct name O. */
+   Callees: cos/sin are the MSL 802d17a8/802d1d10; Character_UpdateCollisions is the C++ Character_UpdateCollisions__FP1Of, hence the struct name O. */
 /* Field names: activity, yaw (character_generated.h); yaw_cos, yaw_sin (80040bec: sine and cosine of the yaw);
    moveGoal (80041ecc). */
 /* Review (GPT-6.2 Astra): 8003bcdc reads anim+0xcc; 800abe34 reads +0xd0. 8004105c writes owner+0xe85.
@@ -101,7 +101,7 @@ static inline void xa4940(O *o) {
     if (o->anim.f1b0.m80 && o->anim.x198 > o->anim.x1a0 + o->anim.x1a4) o->anim.f1b0.m80 = 0;
     MatrixBlock_UpdateStream(&o->anim, &o->anim);
 }
-void fn_80041c88(O *, float);
+void Character_UpdateCollisions(O *, float);
 extern "C" void Character_UpdatePhysics(O *o) {
     V4 tot;
     V4 d;
@@ -168,6 +168,6 @@ extern "C" void Character_UpdatePhysics(O *o) {
             o->ph.integrate(dt);
         }
         Character_UpdatePush(o);
-        fn_80041c88(o, D_80360434.x4);
+        Character_UpdateCollisions(o, D_80360434.x4);
     }
 }

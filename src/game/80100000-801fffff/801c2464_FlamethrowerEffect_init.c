@@ -16,7 +16,7 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn__10O_801c29e4Fiii(void *, int, char *, u8 *);
+extern void ctor_fields__12FlamethrowerFiii(void *, int, char *, u8 *);
 extern void Flamethrower_ctor(void);
 extern void Flamethrower_dtor(void);
 void FlamethrowerEffect_init(O *o, int key, const Cfg *cfg) {
@@ -71,7 +71,7 @@ void FlamethrowerEffect_init(O *o, int key, const Cfg *cfg) {
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x18 at 0x801c25f8) */
         sz = j * 0xbb0;
-        fn__10O_801c29e4Fiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
+        ctor_fields__12FlamethrowerFiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
         ((void **)o->xc)[j] = (char *)o->x8 + sz;
     }
 }

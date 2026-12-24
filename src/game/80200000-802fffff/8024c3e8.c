@@ -21,7 +21,7 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void add__1VFRC1E(NeedList *, Need *);
+extern void Add__8NeedListFRC1E(NeedList *, Need *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, NeedList *);
 extern void fn_8024c8f8(void *, void *, Sprite *);
 static const char *const pre_[] = {
@@ -68,7 +68,7 @@ void fn_8024c3e8(O *o, u16 key, const SpriteArray *sprites) {
     for (k = 0; k < 2; k++) {
         need.key = o->sprite[k].texture;
         need.sprites = kv * D_8030c388[k].sprites;
-        add__1VFRC1E(&list, &need);
+        Add__8NeedListFRC1E(&list, &need);
     }
     Fill__11SpriteStoreFRC8NeedList(o->store, &list);
     o->count = 0;

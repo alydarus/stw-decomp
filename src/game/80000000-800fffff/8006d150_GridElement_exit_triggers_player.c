@@ -9,7 +9,7 @@ typedef struct { void *owner; V3 min, max; } B;
 typedef struct { void *owner; float lo, hi; } H;
 typedef struct { char p[0x68]; B *boxes; u32 box_count; H *bands; u32 band_count; } O;
 typedef struct { char p[0x14]; V3 now; char p20[0x58 - 0x20]; V3 prev; } W;
-extern void check__1AFP1BUc(void *, void *, int);
+extern void check_crossing__15Entity_803301E8FP1BUc(void *, void *, int);
 extern u8 Entity_803301E8_enabled_this_frame(void *);
 static inline u8 inBoxP(B *b, V3 *p) {
     u8 r = 0;
@@ -22,7 +22,7 @@ static inline u8 inSpan(H *h, float y) {
     return r;
 }
 static inline B *boxes(O *o) { return o->boxes; }
-static inline void test(O *o, u32 i, V3 *p, V3 *n, W *w) { B *b = boxes(o); b += i; if (inBoxP(b, p) && !inBoxP(b, n)) check__1AFP1BUc(b->owner, w, 0); }
+static inline void test(O *o, u32 i, V3 *p, V3 *n, W *w) { B *b = boxes(o); b += i; if (inBoxP(b, p) && !inBoxP(b, n)) check_crossing__15Entity_803301E8FP1BUc(b->owner, w, 0); }
 void GridElement_exit_triggers_player(O *o, W *w) {
     u32 i;
     u32 j;
@@ -34,7 +34,7 @@ void GridElement_exit_triggers_player(O *o, W *w) {
     }
     for (j = 0; j < o->band_count; j++) {
         H *h = &o->bands[j];
-        if (inSpan(h, p.y) && !inSpan(h, n.y)) check__1AFP1BUc(h->owner, w, 0);
+        if (inSpan(h, p.y) && !inSpan(h, n.y)) check_crossing__15Entity_803301E8FP1BUc(h->owner, w, 0);
     }
 }
 

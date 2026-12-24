@@ -4,8 +4,8 @@
 
 #include "match/FP/bitf1t/act1a.h"
 extern "C" void Start__15Act05_SteerBaseFif(void *, void *, float);
-struct D_803118b8 : Activity { char p10[0x1c - 0x10]; unsigned char x1c; D_803118b8(Owner *o, const V4 *p, void *a, float f); virtual void d0(); };
-D_803118b8::D_803118b8(Owner *o, const V4 *p, void *a, float f) : Activity(o, 5) {
+struct Act05_SteerBase : Activity { char p10[0x1c - 0x10]; unsigned char x1c; Act05_SteerBase(Owner *o, const V4 *p, void *a, float f); virtual void d0(); };
+Act05_SteerBase::Act05_SteerBase(Owner *o, const V4 *p, void *a, float f) : Activity(o, 5) {
     o->v2e4.x = p->x;
     o->v2e4.y = p->y;
     o->v2e4.z = p->z;
@@ -14,4 +14,4 @@ D_803118b8::D_803118b8(Owner *o, const V4 *p, void *a, float f) : Activity(o, 5)
     x1c = 0;
     Start__15Act05_SteerBaseFif(this, a, f);
 }
-void use_d(Owner *o, const V4 *p, void *a, float f) { new D_803118b8(o, p, a, f); }
+void use_d(Owner *o, const V4 *p, void *a, float f) { new Act05_SteerBase(o, p, a, f); }

@@ -9,7 +9,7 @@ typedef struct O { struct F8 x0; char p1[0xb]; void *xc; char p10[0x8]; Q *x18; 
 extern char D_80331710[];
 extern char D_803af484[];
 extern P *sda_m7708;
-extern void __ct__8ReactionFP9CharacteriP3HitPC5Place(O *, P *, int, int, int);
+extern void __ct__10AttackBaseFP9CharacteriP3HitPC5Place(O *, P *, int, int, int);
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void CombatActivity_SetState2(O *);
@@ -17,7 +17,7 @@ extern void CombatManager_post_note8(void *, P *);
 extern void fn_80204340(void *, int, P *);
 O *Activity_80331710_ctor(O *o, P *p, int a, int b, int c) {
     float u;
-    __ct__8ReactionFP9CharacteriP3HitPC5Place(o, p, 0x24, a, b);
+    __ct__10AttackBaseFP9CharacteriP3HitPC5Place(o, p, 0x24, a, b);
     o->xc = D_80331710;
     p->state30c.a1 = 1;
     o->x0.a1 = 0;

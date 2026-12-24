@@ -129,7 +129,7 @@ struct Group {
     Group() : x0(0), x24(0) {}
 };
 
-struct Obj_80064470 {
+struct ModelDatabase {
     int x0;
     void *x4;
     Array<int> x8, x10;
@@ -137,8 +137,8 @@ struct Obj_80064470 {
     PairA x170;
     PairB x180;
     Group x198;
-    Obj_80064470() : x0(0), x4(0) {}
-    ~Obj_80064470();    /* 80064470 */
+    ModelDatabase() : x0(0), x4(0) {}
+    ~ModelDatabase();    /* 80064470 */
 };
 
 struct Timer {
@@ -155,5 +155,5 @@ static H16 sda_m75b0(0x7fff);
 static H16 sda_m75ac(0x4000);
 static RGB5A1 D_80359c88[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_80359c94(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-static Obj_80064470 D_80359ce0;
+static ModelDatabase D_80359ce0;
 static Timer D_80359ea8("flipbook think()");

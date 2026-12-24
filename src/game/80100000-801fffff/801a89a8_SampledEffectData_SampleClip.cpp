@@ -54,7 +54,7 @@ struct Sample {
     char p1a[6];
 };
 struct Texture { char p0[0x14]; u16 x14; char p16[6]; };
-struct Clip {
+struct SampledClip {
     char p0[0x32];
     u16 x32;
     char p34[0x10];
@@ -64,7 +64,7 @@ struct SampledEffect {
     u16 indices;
     u16 samples;
     char p6[6];
-    Clip *clip;
+    SampledClip *clip;
     u16 *index;
     Sample *sample;
     Texture *texture;
@@ -106,7 +106,7 @@ double floor(double);
 int Rng_range(int *, int, int);
 void SpriteSheet_GetFrameRect(Texture *, int, u32 *);
 PickTable SampledEffectData_MakePicks(SampledEffect *, const Recipe &, u16);
-void fn_801a9f4c__4ClipFUsUsRC5Space(Clip *, u16, u16, const Space &);
+void AddBox__11SampledClipFUsUsRC5Space(SampledClip *, u16, u16, const Space &);
 float Lerp_clamped_u8(u8, u8, float, float, float);
 float Lerp_clamped_u16(u16, u16, float, float, float);
 float Lerp_clamped_float(float, float, float, float, float);
@@ -288,10 +288,10 @@ void SampledEffectData_SampleClip(SampledEffect *e, int n, const Recipe &p, u16 
         maxZ += 0.005f * (0.5f * maxWidth);
         Space space(Vec4(minX, minY, minZ),
                     Vec4(maxX + fabsf_ptr(minX), maxY + fabsf_ptr(minY), maxZ + fabsf_ptr(minZ)));
-        fn_801a9f4c__4ClipFUsUsRC5Space(&e->clip[n], first, frames, space);
+        AddBox__11SampledClipFUsUsRC5Space(&e->clip[n], first, frames, space);
         e->clips++;
     }
-    Clip &clip = e->clip[n];
+    SampledClip &clip = e->clip[n];
     clip.x32 = texture->x14;
     table.set(0);
 }

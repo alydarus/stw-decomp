@@ -33,7 +33,7 @@ extern void fn_800de200(void *);
 extern void Reset__8RendererFv(void *);
 extern void Begin__8RendererFv(void *);
 extern void SpriteEffectsManager_QueueSprites(void *);
-extern void f__1WFv(void *);
+extern void DrawSprites__7DisplayFv(void *);
 extern void PauseMenus_DrawSprites(void *);
 extern void TextManager_Draw(void *);
 extern void fn_800a949c(void *);
@@ -59,7 +59,7 @@ void fn_80124b18(void *o) {
     Begin__8RendererFv(D_8038b774);
     SpriteEffectsManager_QueueSprites(sda_m6a54);
     Reset__8RendererFv(D_8038b774);
-    f__1WFv(sda_m7504);
+    DrawSprites__7DisplayFv(sda_m7504);
     PauseMenus_DrawSprites(sda_m7500);
     TextManager_Draw(D_80361bf8);
     fn_800a949c(D_8038b774);

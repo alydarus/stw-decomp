@@ -15,11 +15,11 @@ struct Activity {
 };
 struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Thrown : Activity {
-    Thrown(Character *, Character *, Vec3 *, const Vec4 *, u8, u8);
-    virtual ~Thrown();
+struct Activity_8032FF3C : Activity {
+    Activity_8032FF3C(Character *, Character *, Vec3 *, const Vec4 *, u8, u8);
+    virtual ~Activity_8032FF3C();
 };
 extern "C" void Activities_StartLevitate_v2(ActivitySlot *slot, Character *a, Vec3 *b, const Vec4 *c, u8 d) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Thrown(slot->owner, a, b, c, 0, d);
+    new (slot->storage) Activity_8032FF3C(slot->owner, a, b, c, 0, d);
 }

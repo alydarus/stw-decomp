@@ -30,7 +30,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect alloc__13Pool_801c2938Fi(void *, const Settings *);
+extern "C" Effect spawn__18FlamethrowerEffectFi(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -58,7 +58,7 @@ extern "C" int SpriteEffectsManager_StartFlamethrower(EffectTable *o, int owner)
     if (o->flamethrower && 500 - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;
-        const Effect &e = alloc__13Pool_801c2938Fi(o->flamethrower, &s);
+        const Effect &e = spawn__18FlamethrowerEffectFi(o->flamethrower, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;
