@@ -209,6 +209,14 @@ The older files that read constants by name stay counted and are fixed gradually
 **Converter-written files (2026-12-19).** Matches produced by a converter stay counted as exact while they are being
 rewritten as readable source.
 
+**Shared classes (2026-12-23).** `include/include/shared/` holds the layout of Character, Activity, Health, CombatManager,
+AnimPlayer, PathBody, Entity and BattleStats. A source uses these headers (`#include "include/shared/character.h"`) and does not
+describe the class again. Where a struct of its own has to stay (a constructor of the class, code that matches only that way),
+it ends with `#include "include/shared/as_shared.h"` and a `SAME_LAYOUT(...)` line that compares every member with the shared
+class. `python tools/layoutcheck.py` fails for a new private copy; `data/layout_copies.csv` lists the old ones, which are being
+replaced. Flag bytes are declared as bits with `b0` = 0x80; `WHOLE_BYTE(x)` reads one as a whole. A cast at the place of use
+is fine where the DOL shows another sign or type than the shared member.
+
 **Who is credited (2026-12-19).** By proportion of the work on the function. When it is about even between a contributor
 and the maintainer, the contributor gets the credit.
 
