@@ -47,7 +47,7 @@ extern "C" double sin(double);
 extern "C" double atan2(double, double);
 extern "C" void Character_SetBowPitch(void *, Character *, V4 *);
 extern "C" void Arrows_LaunchWithVelocity(void *, V4 *, Character *, OwnV3 *, u8, void *);
-extern "C" void Arrows_LaunchAtBone(void *, V4 *, Character *, void *, u32, u8, void *, float);
+extern "C" void Arrows_LaunchAtBone(void *, V4 *, Character *, void *, int, u8, void *, float);
 extern "C" void Arrows_LaunchAtEntity(void *, V4 *, Character *, void *, u8, void *, float);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);

@@ -51,7 +51,7 @@ typedef struct O {
     char pf4[8];
     int kind;
 } O;
-void Light_InitFixed(O *o, const V4 *v, const C3 *c, int unused, int mode, float f1, float f2) {
+void Light_InitFixed(O *o, const V4 *v, const C3 *c, const V4 *unused, int mode, float f1, float f2) {
     o->position.x = v->x;
     o->position.y = v->y;
     o->position.z = v->z;

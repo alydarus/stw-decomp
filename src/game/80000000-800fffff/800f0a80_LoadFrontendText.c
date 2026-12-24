@@ -4,12 +4,12 @@
 extern char D_80361bf8[];
 extern char D_802fa2b8[];
 char *__nw__FUl(s32 n);
-char *TextManager_GetLanguage(char *s);
-char *__ct__12TextDatabaseFPvPci(char *o, char *a, char *b, s32 c);
+s32 TextManager_GetLanguage(char *s);
+char *__ct__12TextDatabaseFPvPci(char *o, s32 a, char *b, s32 c);
 char *LoadFrontendText(void *unused) {
     char *r = __nw__FUl(0x28);
     if (r != 0) {
-        char *s = TextManager_GetLanguage(D_80361bf8);
+        s32 s = TextManager_GetLanguage(D_80361bf8);
         r = __ct__12TextDatabaseFPvPci(r, s, D_802fa2b8 + 0x239, 1);
     }
     return r;

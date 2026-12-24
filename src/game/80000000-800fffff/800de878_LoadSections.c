@@ -45,7 +45,7 @@ extern LevelList levels_80361984;
 extern Options options_803a7ed0;
 extern char heap_8031cbf0[];
 void Debug_Printf(const char *, ...);
-int fn_80007678(int);
+char *fn_80007678(int);
 int WString_TrimHandles(int);
 int WString_CompactHeap(void);
 void LevelPak_Init(void);

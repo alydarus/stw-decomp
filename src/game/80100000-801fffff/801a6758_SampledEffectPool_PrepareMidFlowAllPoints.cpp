@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct E { int a, b; };
-struct MidFlowList { int n; E *d; void Push(const E &v); };
+struct MidFlowList { int n; E *d; int Push(const E &v); };
 struct Node { char p0[0xc]; short xc; char p1[0xe4 - 0xe]; Node *next; Node *prev; };
 struct Rec { char p0[4]; float max_start_rel_rate; char p1[0x34 - 8]; int last_sample; char p2[0x44 - 0x38]; };
 struct Tab { char p0[0xc]; Rec *xc; Rec *get(u16 i) { return &xc[i]; } };
@@ -57,7 +57,7 @@ static inline void walk(O *o, int k) {
         e = nx;
     }
 }
-extern "C" void SampledEffectPool_PrepareMidFlowAllPoints(O *o, void *p2, u16 p3, Cnt *c) {
+extern "C" int SampledEffectPool_PrepareMidFlowAllPoints(O *o, void *p2, u16 p3, Cnt *c) {
     Box *g;
     float inv;
     float y;
@@ -116,6 +116,6 @@ extern "C" void SampledEffectPool_PrepareMidFlowAllPoints(O *o, void *p2, u16 p3
     if (first != -1) walk(o, first);
     {
         E cp = acc;
-        o->mid_flow.Push(cp);
+        return o->mid_flow.Push(cp);
     }
 }

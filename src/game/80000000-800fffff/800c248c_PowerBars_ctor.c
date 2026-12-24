@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 typedef struct PowerBars { char p0[0x34]; int segment_glow, segment_count; } PowerBars;
-void CharArray_Allocate(int *, int, int);
+void CharArray_Allocate(int *, int, const char *);
 
 PowerBars *__ct__9PowerBarsFv(PowerBars *part) {
     part->segment_glow = 0;

@@ -11,17 +11,17 @@ extern volatile u8 sda_m726a; // VOLATILE-OK: set to 1 by the ARAM queue interru
 struct Request { char p0[40]; };
 extern "C" {
 void Aram_StoreDone(u32);
-void *Aram_AllocAnim(u32 size);
+u32 Aram_AllocAnim(u32 size);
 void DCFlushRange(void *from, u32 size);
 void Profiler_AramTransferStarted();
-void ARQPostRequest(Request *, u32 owner, u32 type, u32 priority, void *source, void *dest, u32 length, void (*done)(u32));
-void *Aram_Store(void *data, int size);
+void ARQPostRequest(Request *, u32 owner, u32 type, u32 priority, void *source, u32 dest, u32 length, void (*done)(u32));
+int Aram_Store(void *data, int size);
 }
 /* copies a block through the ARAM queue and waits for it; returns the copy */
-void *Aram_Store(void *data, int size) {
+int Aram_Store(void *data, int size) {
     Request request;
     size = (size + 31) & ~31;
-    void *copy = Aram_AllocAnim(size);
+    u32 copy = Aram_AllocAnim(size);
     DCFlushRange(data, size);
     sda_m726a = 0;
     Profiler_AramTransferStarted();

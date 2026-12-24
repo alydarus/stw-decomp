@@ -63,7 +63,7 @@ struct Act65_PowerDrain {
 extern "C" char D_8035b330[];
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-extern "C" u8 EntityManager_has_pickup_from(char *, Character *, int);
+extern "C" u8 EntityManager_has_pickup_from(char *, Character *, void *);
 extern "C" void SoundSystem_PlayAt(int, const V4 *, int);
 extern "C" void SoundSystem_Play2D(int);
 extern "C" f32 hover_height__9HoverBaseFiPvii(Act65_PowerDrain *, u8, const V4 *, u8, u8);

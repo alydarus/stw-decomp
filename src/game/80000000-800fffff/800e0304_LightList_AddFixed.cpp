@@ -15,9 +15,9 @@ struct LightList {
     Lights lights;
     Ambient ambient;
 };
-extern "C" void Lights_SetFixed(Lights *, void *, void *, void *, void *, u8 id, float, float);
+extern "C" void Lights_SetFixed(Lights *, void *, void *, void *, int, u8 id, float, float);
 /* takes the next light */
-extern "C" int LightList_AddFixed(LightList *l, void *a, float p, float q, void *b, void *c, void *d) {
+extern "C" int LightList_AddFixed(LightList *l, void *a, float p, float q, void *b, void *c, int d) {
     u8 id = l->id[l->next];
     Lights_SetFixed(&l->lights, a, b, c, d, id, p, q);
     l->next++;

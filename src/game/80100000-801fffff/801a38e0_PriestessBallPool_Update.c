@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { char p[4]; u8 b4; char p5[3]; int index; char pc[0x1a98 - 0xc]; } E;
 typedef struct { char p[8]; int used; E *pool; E **item; } O;
-extern u8 PriestessBall_Update(E *, void *);
+extern u8 PriestessBall_Update(E *, u8);
 extern void PriestessBall_Release(E *);
 static inline void rem(O *o, E *e, int z) {
     int j = z;
@@ -19,7 +19,7 @@ static inline void rem(O *o, E *e, int z) {
         }
     }
 }
-void PriestessBallPool_Update(O *o, void *p) {
+void PriestessBallPool_Update(O *o, u8 p) {
     int i;
     E *e;
     for (i = 0; i < o->used; i++) {

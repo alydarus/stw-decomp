@@ -18,8 +18,8 @@ struct Light { char p[0x2c]; V4 ambient; };
 extern "C" {
 extern Clock D_80360434;
 extern Light D_8035a138;
-extern void *sda_m7e64;
-void AmbientSlots_SetColour(void *, V4 *);
+extern int sda_m7e64;
+void AmbientSlots_SetColour(int, V4 *);
 void Highlight_UpdateFlash(Fade *o);
 }
 static inline void set4(V4 *p, f32 x, f32 y, f32 z, f32 w) { p->x = x; p->y = y; p->z = z; p->w = w; }

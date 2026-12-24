@@ -5,10 +5,10 @@ typedef struct { char p[0x10]; float f10; u8 a : 1, b : 1, c : 1, d : 1, e : 1, 
 typedef struct { char p[0x10]; } T;
 extern float D_80360434[];
 extern char D_8035a138[];
-extern void *sda_m7e64;
+extern int sda_m7e64;
 
 extern void V4_Lerp(O *, T *, void *, O *, float);
-extern void AmbientSlots_SetColour(void *, T *);
+extern void AmbientSlots_SetColour(int, T *);
 void Highlight_UpdatePulse(O *o) {
     T t;
     if (o->b) {

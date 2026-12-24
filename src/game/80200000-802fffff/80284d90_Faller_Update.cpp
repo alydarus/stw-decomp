@@ -38,11 +38,11 @@ extern Clock D_80360434;
 extern char D_8038d9e0[];
 void LightList_StartPowerHitFlash(void *, V4 *, float);
 void SoundSystem_PlayAt(int sound, V4 *, int);
-void Character_TurnToStone(Character *, int, int);
+void Character_TurnToStone(Character *, Character *, int);
 void fn_80284c68(void *, V4 *);
-void Faller_Update(Faller *f, int harm);
+void Faller_Update(Faller *f, Character *harm);
 }
-void Faller_Update(Faller *f, int harm) {
+void Faller_Update(Faller *f, Character *harm) {
     if (f->victim.Get()) {
         if (!f->landed) {
             if (f->gentle) f->height += -50.0f * D_80360434.step;

@@ -5,13 +5,13 @@ typedef struct { float x, y, z; } V3;
 typedef struct { float x0, y0, z0, w0, x1, y1, z1, w1; char st[0x30]; } Box;
 extern u8 GridWalk_Start(Box *, int *, int *);
 extern u8 GridWalk_Next(Box *, int *, int *);
-extern u8 HullSet_SweepTestSkip8000(char *, V3 *, V3 *, void *, float);
+extern u8 HullSet_SweepTestSkip8000(char *, V3 *, V3 *, u8, float);
 static inline float clampc(float v) {
     if (v < 0.0f) return 0.0f;
     if (v >= 640.0f) return 639.999f;
     return v;
 }
-u8 Grid_RayHits_v2(char *g, V3 *a, const V3 *d, void *e, int *out, float r) {
+u8 Grid_RayHits_v2(char *g, V3 *a, const V3 *d, u8 e, int *out, float r) {
     Box b;
     int ix, iz;
     int i;

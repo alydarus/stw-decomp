@@ -4,12 +4,12 @@
 #include "include/shared/character.h"
 typedef float f32;
 typedef unsigned char u8;
-typedef struct Skeleton { char p[0x61c]; void *damageTable; } Skeleton;
+typedef struct Skeleton { char p[0x61c]; int damageTable; } Skeleton;
 typedef struct { char p[4]; Character *attacker; } O;
 extern float sda_m8000;
 extern u8 Character_HitTestPoints(Character *e, V3 *p, int k, int *out, int z, float);
-extern void battle_damage_table_damage(void *t, int id);
-extern void Character_TakeMeleeHit(Character *e, Character *c, int z);
+extern void battle_damage_table_damage(int t, int id);
+extern void Character_TakeMeleeHit(Character *e, Character *c, void *z);
 double __frsqrte(double);
 extern f32 D_804782E0[16];
 inline static f32 My_sqrtf(f32 x)

@@ -51,7 +51,7 @@ void Activities_StartSSCenteredVictim(Activity *, Character *);
 void Character_RumbleShort(Character *);
 void Character_SpawnHitEffects(Character *, Character *, u8, float);
 void SoundSystem_PlayMeleeHitSounds(Character *, Character *);
-int Character_TakeMeleeHit(Character *, Character *, int);
+int Character_TakeMeleeHit(Character *, Character *, void *);
 u8 Character_TakeFinishingHit(Character *victim, Character *attacker);
 }
 /* inlined copy of 0x8004c1e0; this text is exact there too, but so is a plain compare, so 8004c1e0 does not prove the test */

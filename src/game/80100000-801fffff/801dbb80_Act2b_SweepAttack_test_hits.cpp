@@ -78,7 +78,7 @@ void HitList_Add(HitList *, Character *);
 float fabsf_ptr(float *);
 u8 Character_IsInHalfCircle(Character *, V4 *, V4 *, float);
 void SoundEvents_PlayOnCharacter(void *, int, Character *);
-int Character_TakeMeleeHit(Character *, Character *, int);
+int Character_TakeMeleeHit(Character *, Character *, void *);
 u8 Act2b_SweepAttack_test_hits(Act2b_SweepAttack *s, int unused);
 }
 /* where joint id of the fighter is */

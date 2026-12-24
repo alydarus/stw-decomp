@@ -13,7 +13,7 @@ typedef struct Effect_80234d68 {
     void *x2c;
     s32 handle;
     void *sound;
-    s32 x38;
+    void *x38;
 } Effect_80234d68;
 
 #endif

@@ -22,7 +22,7 @@ struct Stopwatch {
     Fx *countdown[6];
     float *times;
     char p48[4];
-    void **targets;
+    int *targets;
     u32 count;
     u8 countingDown;
 };
@@ -30,7 +30,7 @@ struct G { float x0; float x4; char p[8]; };
 extern "C" {
 extern G D_80360434;
 extern char D_8035b330[];
-void EntityManager_trigger(char *, void *, Stopwatch *);
+void EntityManager_trigger(char *, int, Stopwatch *);
 void Entity_trigger_self(Stopwatch *);
 void Entity_remove_from_update_list(Stopwatch *);
 void Entity_set_enabled(Stopwatch *, int);

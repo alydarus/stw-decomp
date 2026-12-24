@@ -52,12 +52,12 @@ struct X {
     virtual void t43();
     virtual void t44();
     virtual void t45();
-    virtual void *f46();
+    virtual int f46();
 };
 struct F { u8 a : 1, b : 1, c : 1, d : 1, e : 4; };
-extern "C" u32 Character_TakeMissileHit(Character *, void *, void *, X *, int, void *, int, int, F *, float);
+extern "C" u32 Character_TakeMissileHit(Character *, void *, void *, X *, int, int, int, int, F *, float);
 extern "C" u32 Character_TakeMissileHitObject(Character *o, float f, X *x, int a, int b, int c) {
-    void *r = o->char_type == 0 ? x->f46() : 0;
+    int r = o->char_type == 0 ? x->f46() : 0;
     F fl;
     fl.a = 0;
     fl.b = 0;

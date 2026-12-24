@@ -140,7 +140,7 @@ void Character_notify_ai_of_hit(Character *, Character *, int);
 void Character_TakeImpact(Character *, int, Character *, int, int);
 void fn_80020ddc(Activity *, char *);
 void Light__5BurnsFP9CharactersfPv(char *, Character *, int, float, void *);
-void Burns_StartGassed(char *, Character *, int, float, void *);
+void Burns_StartGassed(char *, Character *, int, float, int);
 void Activities_StartTurnToStone(Activity *, int, int, u8, u8, float);
 void Character_ApplyDamage(Character *, int, Character *, int);
 void Character_RumbleShort(Character *);

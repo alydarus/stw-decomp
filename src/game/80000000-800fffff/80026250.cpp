@@ -77,7 +77,7 @@ void Character_PlayWeaponClashSound(Character *by, Character *);
 void fn_80020d5c(Activity *, Character *by, int, int);
 void fn_80021268(Activity *);
 void Character_SpawnWeaponClashFlash(Character *, Character *by);
-int Character_TakeMeleeHit(Character *, Character *by, int);    /* takes the blow */
+int Character_TakeMeleeHit(Character *, Character *by, void *);    /* takes the blow */
 }
 /* one blow of a fighter */
 struct Blow {

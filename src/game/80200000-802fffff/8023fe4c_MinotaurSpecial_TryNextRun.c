@@ -4,8 +4,8 @@ extern V4 D_804482d4;
 extern V4 D_804482e4;
 extern double atan2(double, double);
 extern float fabsf_ptr(float *);
-extern void *MinotaurSpecial_OppositeSide(MinotaurSpecial *, u8);
-extern void MinotaurSpecial_StartCharge(MinotaurSpecial *, V4 *, V4 *, void *);
+extern u8 MinotaurSpecial_OppositeSide(MinotaurSpecial *, u8);
+extern void MinotaurSpecial_StartCharge(MinotaurSpecial *, V4 *, V4 *, u8);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 void MinotaurSpecial_TryNextRun(MinotaurSpecial *o, void *box) {
     float dx;

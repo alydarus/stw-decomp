@@ -28,14 +28,14 @@ struct ItemList {
     char pool[4];
 };
 extern "C" void PageTable_RemoveUse(void *pool, Block *);
-extern "C" u8 DustParticle_Update(Item *, void *, f32);
+extern "C" u8 DustParticle_Update(Item *, u8, f32);
 inline void Item::Release(void *pool) {
     if (block->Live()) {
         block->Free();
         PageTable_RemoveUse(pool, block);
     }
 }
-extern "C" void DustEffects_Update(ItemList *o, void *arg, f32 dt) {
+extern "C" void DustEffects_Update(ItemList *o, u8 arg, f32 dt) {
     for (int i = 0; i < o->count; i++) {
         if (!DustParticle_Update(o->item[i], arg, dt)) {
             o->count--;

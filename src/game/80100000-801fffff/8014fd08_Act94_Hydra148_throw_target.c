@@ -4,8 +4,8 @@
 typedef unsigned char u8;
 typedef struct { ActivityData base; char p10[0x20 - 0x10]; Character *target; } O;
 extern void *sda_m7708;
-extern void *ScaleDamageForDifficulty(Character *, Character *, int);
-extern void Character_ApplyDamage(void *, void *, Character *, int);
+extern int ScaleDamageForDifficulty(Character *, Character *, int);
+extern void Character_ApplyDamage(void *, int, Character *, int);
 extern void fn_80020e54(Bits8 *, Character *, V3 *, int);
 void Act94_Hydra148_throw_target(O *o) {
     Character *e = o->target;

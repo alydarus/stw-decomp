@@ -26,8 +26,8 @@ struct G { char p0[0xcc]; V4 goal[8]; V4 head_pos[7]; V4 mother_pos; float goal_
 struct O { ActivityData base; char p10[0x20 - 0x10]; Character *target; u32 target_uid; int step; char p2c[0x38 - 0x2c]; s8 head_index; char p39[3]; H h; };
 extern "C" G *HydraHeads_Get(void);
 extern "C" void FxHandle_stop(H *);
-extern "C" void *ScaleDamageForDifficulty(Character *, Character *, int);
-extern "C" void Character_ApplyDamage(void *, void *, Character *, int);
+extern "C" int ScaleDamageForDifficulty(Character *, Character *, int);
+extern "C" void Character_ApplyDamage(void *, int, Character *, int);
 extern "C" void fn_80020e54(void *, Character *, V3 *, int);
 extern "C" void HydraHeads_RaiseAllHeads(G *);
 extern "C" void __dt__8ActivityFv(O *, int);

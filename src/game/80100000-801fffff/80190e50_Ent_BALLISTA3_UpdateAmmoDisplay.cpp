@@ -8,8 +8,8 @@ struct Y { char p[0x20]; V *v; };
 struct O { char p[0x1c]; u8 b1c; char p1d[0x194 - 0x1d]; Y *y; char p198[0x18]; u8 b1b0; };
 extern "C" char D_80361bf8[];
 extern "C" char *sda_m7504;
-extern "C" void *Ent_BALLISTA3_GetAmmoText(O *);
-extern "C" void *TextManager_GetText(void *, void *, int);
+extern "C" int Ent_BALLISTA3_GetAmmoText(O *);
+extern "C" void *TextManager_GetText(void *, int, int);
 extern "C" void HealthBars_Add(void *, O *, int, void *, int);
 extern "C" void HealthBars_Remove(void *, O *);
 extern "C" void Ent_BALLISTA3_UpdateAmmoDisplay(O *o) {

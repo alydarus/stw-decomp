@@ -14,27 +14,27 @@ typedef unsigned char u8;
 typedef unsigned int U;
 struct Listener
 {
-  virtual void notify(U target, void *time, float weight);
+  virtual void notify(Character *target, void *time, float weight);
 };
 struct Ent_SHOOTER;
 typedef struct KillzoneLink
 {
   Character *owner;
-  U target;
+  Character *target;
   Listener *listener;
   Ent_SHOOTER *shooter;
   char p10[8];
-  U last_target;
+  Character *last_target;
   char p1c;
   u8 users_at_assignment;
 } KillzoneLink;
 typedef struct KillzoneTarget
 {
-  U character;
+  Character *character;
   char p4[6];
   u8 users;
   char pb;
-  int Is(U id) const { return character == id; }
+  int Is(Character *id) const { return character == id; }
 } KillzoneTarget;
 typedef struct Ent_KILLZONE
 {
@@ -49,14 +49,14 @@ typedef struct Ent_KILLZONE
   unsigned int target_count;
 } Ent_KILLZONE;
 extern "C" void Ent_KILLZONE_release_link_target(Ent_KILLZONE *, KillzoneLink *, int);
-extern "C" void Ent_SHOOTER_set_target(Ent_SHOOTER *, U, void *, float);
+extern "C" void Ent_SHOOTER_set_target(Ent_SHOOTER *, Character *, void *, float);
 inline static void assign(Ent_KILLZONE *killzone, KillzoneLink *link, unsigned int bi, void *arg)
 {
   float f = 0.0f;
   KillzoneTarget *e = &killzone->At(bi);
   u8 h = killzone->user_threshold;
   u8 n = e->users;
-  U k = e->character;
+  Character *k = e->character;
   link->target = k;
   link->users_at_assignment = n;
   if (n > h)

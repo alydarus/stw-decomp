@@ -28,7 +28,7 @@ typedef struct O {
     E e[32];
 } O;
 extern void GassedParticle_Start(E *, V3 *);
-extern u8 GassedParticle_Step(E *, void *, V3 *, float);
+extern u8 GassedParticle_Step(E *, u8, V3 *, float);
 static inline E *slot(O *o, int i) {
     E *first = o->e;
     return &first[i];
@@ -38,7 +38,7 @@ static inline void setv(V3 *d, float x, float y, float z) {
     d->y = y;
     d->z = z;
 }
-u8 GassedEffect_Update(O *o, void *arg, float f) {
+u8 GassedEffect_Update(O *o, u8 arg, float f) {
     V3 v;
     V4 z;
     int left;

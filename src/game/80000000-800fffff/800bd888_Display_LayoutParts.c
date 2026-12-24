@@ -15,7 +15,7 @@ extern Character *sda_m7708;    /* the player */
 extern Pt D_8038d1b4[];
 void Crosshair_Init(void *a, void *b, u8 r, u32 c);
 void HitDirections_Init(void *a, void *b, u8 r, u32 c);
-void LifeBar_Init(void *a, void *b, u8 r, u32 c, int z, short v);
+void LifeBar_Init(void *a, void *b, u8 r, u32 c, int z, int v);
 void Radar_Init(void *a, void *b, u8 r, u32 c);
 void StopwatchDisplay_Init(void *a, void *b, u8 r, u32 c);
 void HealthBars_Init(void *a, void *b, u8 r, u32 c);
