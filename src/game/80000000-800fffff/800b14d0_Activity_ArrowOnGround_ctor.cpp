@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef float f32;
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 struct M18c { char p[8]; f32 zx; char pc[0xc]; f32 zy; char p1c[0xc]; f32 zz; };
-struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int char_type; };
+struct Q { char p[6]; u16 uid; char p8[0xc4 - 8]; int char_type; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 struct Character; extern "C" void Character_RumbleLong(Character *);
@@ -60,7 +60,7 @@ struct Activity_ArrowOnGround : ImpactBase { virtual ~Activity_ArrowOnGround();
 };
 Activity_ArrowOnGround::Activity_ArrowOnGround(Character *o, Q *q) : ImpactBase(o), x10(0) {
     x10 = q;
-    if (q) x14 = q->x6;
+    if (q) x14 = q->uid;
     f1 = 0;
     c0 = 0;
     M18c *m = o->bone_matrices;
@@ -78,7 +78,7 @@ Activity_ArrowOnGround::Activity_ArrowOnGround(Character *o, Q *q) : ImpactBase(
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Q, AT(Q, x6, Shared_Character, uid) && AT(Q, char_type, Shared_Character, char_type));
+SAME_LAYOUT(Q, AT(Q, uid, Shared_Character, uid) && AT(Q, char_type, Shared_Character, char_type));
 SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) &&
     AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
     AT(Character, anim_loop_start, Shared_Character, anim.loop_start) && AT(Character, anim_loop_duration, Shared_Character, anim.loop_length) && AT(Character, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) &&

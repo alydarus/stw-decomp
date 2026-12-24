@@ -43,9 +43,9 @@ struct Owner : OV {
     Grab *grab;
     int Type() const { return char_type; }
 };
-struct Target { char p0[6]; u16 id; char p8[0x234 - 8]; B8 f234; char p235[0x340 - 0x235]; s8 x340; s8 x341; };
+struct Target { char p0[6]; u16 id; char p8[0x234 - 8]; B8 f234; char p235[0x340 - 0x235]; s8 muller_count_a; s8 muller_count_b; };
 struct Anim { char p0[0x30]; u8 hi : 1, kind : 7; char p31; u8 start; u8 end; char p34[4]; f32 hitEnd; };
-inline bool tooFar(Target *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->x340 >= r || t->x341 >= r2) return true; return false; }
+inline bool tooFar(Target *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->muller_count_a >= r || t->muller_count_b >= r2) return true; return false; }
 struct Attack {
     H16 fl;
     char p2[2];
@@ -157,6 +157,6 @@ SAME_LAYOUT(Grab, AT(Grab, held, Shared_CombatManager, script_override));
 SAME_LAYOUT(Owner, AT(Owner, char_type, Shared_Character, char_type) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, t1, Shared_Character, anim.time) &&
     AT(Owner, state, Shared_Character, anim.clip_id) && AT(Owner, f235, Shared_Character, flags235) && AT(Owner, stats, Shared_Character, health.stats) &&
     AT(Owner, attack_state, Shared_Character, health.attack_state) && AT(Owner, grab, Shared_Character, combat_mgr));
-SAME_LAYOUT(Target, AT(Target, id, Shared_Character, uid) && AT(Target, f234, Shared_Character, flags234) && AT(Target, x340, Shared_Character, health.muller_count_a) &&
-    AT(Target, x341, Shared_Character, health.muller_count_b));
+SAME_LAYOUT(Target, AT(Target, id, Shared_Character, uid) && AT(Target, f234, Shared_Character, flags234) && AT(Target, muller_count_a, Shared_Character, health.muller_count_a) &&
+    AT(Target, muller_count_b, Shared_Character, health.muller_count_b));
 SAME_LAYOUT(Attack, AT(Attack, fl, Shared_ActivityData, flags) && AT(Attack, owner, Shared_ActivityData, owner));

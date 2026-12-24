@@ -26,41 +26,41 @@ struct Bits8 {
 };
 
 struct Slot_8009f258 {
-    s32 x0;
-    f32 x4;
-    f32 x8;
-    f32 xc;
-    s16 x10;
-    u8 x12;
+    s32 leader;
+    f32 weight;
+    f32 distance;
+    f32 time;
+    s16 taken;
+    u8 count;
     Bits8 f13;
 };
 
 struct Health_8009f258 {
     char pad0[8];
-    s16 x8;
+    s16 char_type;
     char padA[0x10 - 0xa];
-    f32 x10;
+    f32 dist_sq;
     char pad14[4];
-    f32 x18, x1c, x20, x24, x28, x2c;
-    u8 x30, x31, x32, x33, x34, x35, x36;
+    f32 impact_eta, x1c, attack_timer, x24, x28, muller_time_left;
+    u8 muller_count_a, muller_count_b, muller_count_c, hit_count, counterstrike_hits, blocked_count, near_count;
     char pad37[0x42 - 0x37];
     Bits8 f42;
-    u8 x43, x44, x45;
+    u8 melee_limit, next_group, shooter_count;
     char pad46[2];
-    s32 x48[6];
-    s32 x60;
+    s32 melee[6];
+    s32 last_hitter;
     Slot_8009f258 slot[8];
-    V3 x104;
+    V3 last_pos;
     char pad110[4];
-    f32 x114;
-    u8 x118, x119;
+    f32 block_time_left;
+    u8 token_count, flagged_groups;
     char pad11a[2];
-    s32 x11c;
+    s32 member_count;
     char pad120[4];
-    s32 x124, x128, x12c, x130;
-    u8 x134, x135;
+    s32 attacker_num_sum, rival, group_next, group_prev;
+    u8 group, x135;
     char pad136[2];
-    s32 x138;
+    s32 group_owner;
     Bits8 f13c;
 };
 
@@ -71,72 +71,72 @@ void Tactics_Clear(Health_8009f258 *h);
 
 void Tactics_Clear(Health_8009f258 *h) {
     for (s8 i = 0; i < 8; i++) {
-        h->slot[i].x10 = 0;
-        h->slot[i].x4 = -1.0f;
-        h->slot[i].x0 = 0;
-        h->slot[i].x12 = 0;
+        h->slot[i].taken = 0;
+        h->slot[i].weight = -1.0f;
+        h->slot[i].leader = 0;
+        h->slot[i].count = 0;
         h->slot[i].f13.m80 = 0;
-        h->slot[i].xc = 0.0f;
-        h->slot[i].x8 = 4000000.0f;
+        h->slot[i].time = 0.0f;
+        h->slot[i].distance = 4000000.0f;
     }
-    h->x12c = 0;
-    h->x130 = 0;
-    h->x11c = 0;
-    h->x124 = 0;
-    h->x118 = 0;
-    h->x119 = 0;
+    h->group_next = 0;
+    h->group_prev = 0;
+    h->member_count = 0;
+    h->attacker_num_sum = 0;
+    h->token_count = 0;
+    h->flagged_groups = 0;
     SetLimit__5CrowdFv(h);
-    h->x43 = 3;
+    h->melee_limit = 3;
     h->f42.m40 = 1;
     h->f42.m20 = 1;
     h->f42.m80 = 0;
     h->f42.m10 = 0;
-    h->x18 = -20.0f;
+    h->impact_eta = -20.0f;
     h->x28 = 0.75f;
-    h->x2c = 0.0f;
-    h->x30 = 0;
-    h->x31 = 0;
-    h->x20 = 0.0f;
+    h->muller_time_left = 0.0f;
+    h->muller_count_a = 0;
+    h->muller_count_b = 0;
+    h->attack_timer = 0.0f;
     h->x24 = 0.0f;
-    h->x33 = 0;
-    h->x34 = 0;
+    h->hit_count = 0;
+    h->counterstrike_hits = 0;
     h->x1c = 0.0f;
     for (int j = 0; j < 6; j++) {
-        h->x48[j] = 0;
+        h->melee[j] = 0;
     }
-    h->x138 = 0;
-    h->x134 = 8;
+    h->group_owner = 0;
+    h->group = 8;
     h->x135 = 0;
     h->f13c.m80 = 0;
     h->f13c.m40 = 0;
     h->f42.m08 = 0;
-    h->x10 = 10000.0f;
-    h->x44 = 0;
-    h->x35 = 0;
-    h->x36 = 0;
-    h->x32 = 0;
-    h->x60 = 0;
-    h->x128 = 0;
-    h->x8 = 0x57;
-    h->x104 = V3(0.0f, 0.0f, 0.0f);
-    h->x114 = 0.0f;
-    h->x45 = 0;
+    h->dist_sq = 10000.0f;
+    h->next_group = 0;
+    h->blocked_count = 0;
+    h->near_count = 0;
+    h->muller_count_c = 0;
+    h->last_hitter = 0;
+    h->rival = 0;
+    h->char_type = 0x57;
+    h->last_pos = V3(0.0f, 0.0f, 0.0f);
+    h->block_time_left = 0.0f;
+    h->shooter_count = 0;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Slot_8009f258, AT(Slot_8009f258, x0, Shared_AttackGroup, leader) && AT(Slot_8009f258, x4, Shared_AttackGroup, weight) && AT(Slot_8009f258, x8, Shared_AttackGroup, distance) &&
-    AT(Slot_8009f258, xc, Shared_AttackGroup, time) && AT(Slot_8009f258, x10, Shared_AttackGroup, taken) && AT(Slot_8009f258, x12, Shared_AttackGroup, count) &&
+SAME_LAYOUT(Slot_8009f258, AT(Slot_8009f258, leader, Shared_AttackGroup, leader) && AT(Slot_8009f258, weight, Shared_AttackGroup, weight) && AT(Slot_8009f258, distance, Shared_AttackGroup, distance) &&
+    AT(Slot_8009f258, time, Shared_AttackGroup, time) && AT(Slot_8009f258, taken, Shared_AttackGroup, taken) && AT(Slot_8009f258, count, Shared_AttackGroup, count) &&
     AT(Slot_8009f258, f13, Shared_AttackGroup, flags) && sizeof(Slot_8009f258) == sizeof(Shared_AttackGroup));
-SAME_LAYOUT(Health_8009f258, AT(Health_8009f258, x8, Shared_Health, char_type) && AT(Health_8009f258, x10, Shared_Health, dist_sq) && AT(Health_8009f258, x18, Shared_Health, impact_eta) &&
-    AT(Health_8009f258, x1c, Shared_Health, x1c) && AT(Health_8009f258, x20, Shared_Health, attack_timer) && AT(Health_8009f258, x24, Shared_Health, x24) &&
-    AT(Health_8009f258, x28, Shared_Health, x28) && AT(Health_8009f258, x2c, Shared_Health, muller_time_left) && AT(Health_8009f258, x30, Shared_Health, muller_count_a) &&
-    AT(Health_8009f258, x31, Shared_Health, muller_count_b) && AT(Health_8009f258, x32, Shared_Health, muller_count_c) && AT(Health_8009f258, x33, Shared_Health, hit_count) &&
-    AT(Health_8009f258, x34, Shared_Health, counterstrike_hits) && AT(Health_8009f258, x35, Shared_Health, blocked_count) && AT(Health_8009f258, x36, Shared_Health, near_count) &&
-    AT(Health_8009f258, f42, Shared_Health, flags42) && AT(Health_8009f258, x43, Shared_Health, melee_limit) && AT(Health_8009f258, x44, Shared_Health, next_group) &&
-    AT(Health_8009f258, x45, Shared_Health, shooter_count) && AT(Health_8009f258, x48, Shared_Health, melee) && AT(Health_8009f258, x60, Shared_Health, last_hitter) &&
-    AT(Health_8009f258, slot, Shared_Health, groups) && AT(Health_8009f258, x104, Shared_Health, last_pos) && AT(Health_8009f258, x114, Shared_Health, block_time_left) &&
-    AT(Health_8009f258, x118, Shared_Health, token_count) && AT(Health_8009f258, x119, Shared_Health, flagged_groups) && AT(Health_8009f258, x11c, Shared_Health, member_count) &&
-    AT(Health_8009f258, x124, Shared_Health, attacker_num_sum) && AT(Health_8009f258, x128, Shared_Health, rival) && AT(Health_8009f258, x12c, Shared_Health, group_next) &&
-    AT(Health_8009f258, x130, Shared_Health, group_prev) && AT(Health_8009f258, x134, Shared_Health, group) && AT(Health_8009f258, x135, Shared_Health, slot) &&
-    AT(Health_8009f258, x138, Shared_Health, group_owner) && AT(Health_8009f258, f13c, Shared_Health, flags13c) && sizeof(Health_8009f258) == sizeof(Shared_Health));
+SAME_LAYOUT(Health_8009f258, AT(Health_8009f258, char_type, Shared_Health, char_type) && AT(Health_8009f258, dist_sq, Shared_Health, dist_sq) && AT(Health_8009f258, impact_eta, Shared_Health, impact_eta) &&
+    AT(Health_8009f258, x1c, Shared_Health, x1c) && AT(Health_8009f258, attack_timer, Shared_Health, attack_timer) && AT(Health_8009f258, x24, Shared_Health, x24) &&
+    AT(Health_8009f258, x28, Shared_Health, x28) && AT(Health_8009f258, muller_time_left, Shared_Health, muller_time_left) && AT(Health_8009f258, muller_count_a, Shared_Health, muller_count_a) &&
+    AT(Health_8009f258, muller_count_b, Shared_Health, muller_count_b) && AT(Health_8009f258, muller_count_c, Shared_Health, muller_count_c) && AT(Health_8009f258, hit_count, Shared_Health, hit_count) &&
+    AT(Health_8009f258, counterstrike_hits, Shared_Health, counterstrike_hits) && AT(Health_8009f258, blocked_count, Shared_Health, blocked_count) && AT(Health_8009f258, near_count, Shared_Health, near_count) &&
+    AT(Health_8009f258, f42, Shared_Health, flags42) && AT(Health_8009f258, melee_limit, Shared_Health, melee_limit) && AT(Health_8009f258, next_group, Shared_Health, next_group) &&
+    AT(Health_8009f258, shooter_count, Shared_Health, shooter_count) && AT(Health_8009f258, melee, Shared_Health, melee) && AT(Health_8009f258, last_hitter, Shared_Health, last_hitter) &&
+    AT(Health_8009f258, slot, Shared_Health, groups) && AT(Health_8009f258, last_pos, Shared_Health, last_pos) && AT(Health_8009f258, block_time_left, Shared_Health, block_time_left) &&
+    AT(Health_8009f258, token_count, Shared_Health, token_count) && AT(Health_8009f258, flagged_groups, Shared_Health, flagged_groups) && AT(Health_8009f258, member_count, Shared_Health, member_count) &&
+    AT(Health_8009f258, attacker_num_sum, Shared_Health, attacker_num_sum) && AT(Health_8009f258, rival, Shared_Health, rival) && AT(Health_8009f258, group_next, Shared_Health, group_next) &&
+    AT(Health_8009f258, group_prev, Shared_Health, group_prev) && AT(Health_8009f258, group, Shared_Health, group) && AT(Health_8009f258, x135, Shared_Health, slot) &&
+    AT(Health_8009f258, group_owner, Shared_Health, group_owner) && AT(Health_8009f258, f13c, Shared_Health, flags13c) && sizeof(Health_8009f258) == sizeof(Shared_Health));

@@ -22,8 +22,8 @@ struct ActorAnimView {
     u8 p0[0x40];
     f32 m40[16];
     u8 p80[0xa4 - 0x80];
-    f32 xa4;
-    Skeleton *xa8;
+    f32 scale;
+    Skeleton *skeleton;
     u8 pac[0xe0 - 0xac];
     void SetSkeleton(Skeleton *a);
     void SetScale(float f);
@@ -39,14 +39,14 @@ struct O {
     u8 p0[0x54];
     f32 scale;
     u8 p58[0xa8 - 0x58];
-    f32 radius, height, xb0;
+    f32 radius, height, reach_sq;
     u8 pb4[0xbc - 0xb4];
     void *progress;
     u8 pc0[4];
     int char_type;
     u8 pc8[0xe0 - 0xc8];
     ActorAnimView anim;
-    Tb *x1c0;
+    Tb *weapon_anims;
     u8 p1c4[0x233 - 0x1c4];
     F8 f233;
     u8 p234[2];
@@ -77,17 +77,17 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     if (p->z > D_80358f58.x4b0) {
         KindCharacterList_Add(D_803c1b50, o);
     }
-    o->x1c0 = t;
-    n = o->x1c0->x28;
+    o->weapon_anims = t;
+    n = o->weapon_anims->x28;
     if (n > 1) {
         for (u8 i = 0; i <= n; i++) {
-            if (o->x1c0->e[i]) {
-                o->anim.SetSkeleton(o->x1c0->e[i]);
-                AttackTable_FillFromSkeleton(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
+            if (o->weapon_anims->e[i]) {
+                o->anim.SetSkeleton(o->weapon_anims->e[i]);
+                AttackTable_FillFromSkeleton(&D_803a314c[o->anim.skeleton->battle_table], &o->anim);
             }
         }
     }
-    o->anim.SetSkeleton(o->x1c0->e[0]);
+    o->anim.SetSkeleton(o->weapon_anims->e[0]);
     o->anim.SetScale(s);
     o->scale = s;
     o->char_type = st;
@@ -106,19 +106,19 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     if (o->char_type == CT_LADON) {
         o->radius = 8.0f;
     }
-    o->xb0 = o->radius * o->radius + 0.35f * (p->y * p->y);
+    o->reach_sq = o->radius * o->radius + 0.35f * (p->y * p->y);
     WeaponVolume_SetForType(o->weapon_kind, o->char_type);
     o->x5a0 = 0.35f + p->z;
     Path_SetOwner(o->path, o);
-    AttackTable_FillFromSkeleton(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
+    AttackTable_FillFromSkeleton(&D_803a314c[o->anim.skeleton->battle_table], &o->anim);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(ActorAnimView, AT(ActorAnimView, m40, Shared_AnimPlayer, matrix) && AT(ActorAnimView, xa4, Shared_AnimPlayer, scale) && AT(ActorAnimView, xa8, Shared_AnimPlayer, skeleton) &&
+SAME_LAYOUT(ActorAnimView, AT(ActorAnimView, m40, Shared_AnimPlayer, matrix) && AT(ActorAnimView, scale, Shared_AnimPlayer, scale) && AT(ActorAnimView, skeleton, Shared_AnimPlayer, skeleton) &&
     sizeof(ActorAnimView) == sizeof(Shared_AnimPlayer));
 SAME_LAYOUT(O, AT(O, scale, Shared_Character, scale) && AT(O, radius, Shared_Character, radius) && AT(O, height, Shared_Character, height) &&
-    AT(O, xb0, Shared_Character, reach_sq) && AT(O, progress, Shared_Character, progress) && AT(O, char_type, Shared_Character, char_type) &&
-    AT(O, anim, Shared_Character, anim) && AT(O, x1c0, Shared_Character, weapon_anims) && AT(O, f233, Shared_Character, flags233) &&
+    AT(O, reach_sq, Shared_Character, reach_sq) && AT(O, progress, Shared_Character, progress) && AT(O, char_type, Shared_Character, char_type) &&
+    AT(O, anim, Shared_Character, anim) && AT(O, weapon_anims, Shared_Character, weapon_anims) && AT(O, f233, Shared_Character, flags233) &&
     AT(O, f236, Shared_Character, flags236) && AT(O, path, Shared_Character, path) && AT(O, x5a0, Shared_Character, x5a0) &&
     AT(O, f5d1, Shared_Character, flags5d1) && AT(O, weapon_kind, Shared_Character, weapon_kind));

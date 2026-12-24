@@ -29,11 +29,11 @@ struct A {
   char p0[0x14];
   V4 at;
   char p24[0xc4 - 0x24];
-  int xc4;
+  int char_type;
   char pc8[0x30c - 0xc8];
-  BF x30c;
+  BF state30c;
   char p30d[0x450 - 0x30d];
-  char x450[4];
+  char path[4];
   float *pos() { return &at.x; }
 };
 struct Sl {
@@ -101,7 +101,7 @@ void Tactics_Update(O *o)
   if (o->x11c) {
     float v = o->x20;
     float lim;
-    if (o->x4->x30c.b0 || o->x4->x30c.b1) {
+    if (o->x4->state30c.b0 || o->x4->state30c.b1) {
       o->x20 = 0.0f;
       o->x24 = 0.0f;
     } else {
@@ -114,14 +114,14 @@ void Tactics_Update(O *o)
   } else {
     o->x20 = 0.0f;
   }
-  if (o->x31 && !o->x4->x30c.b0) {
+  if (o->x31 && !o->x4->state30c.b0) {
     o->x2c = o->x2c - dt;
     if (o->x2c <= 0.0f) {
       o->x30 = 0;
       if (o->x2c <= -1.0f) o->x31 = 0;
     }
   }
-  if (o->x4->x30c.b3) {
+  if (o->x4->state30c.b3) {
     o->x1c = o->x1c + dt;
     if (o->x1c > 3.0f) {
       o->x1c = 2.0f;
@@ -135,7 +135,7 @@ void Tactics_Update(O *o)
     dz = a->at.z - o->x10c;
     dy = a->at.y - o->x108;
     dx = a->at.x - o->x104;
-    if (a->xc4 == 0) {
+    if (a->char_type == 0) {
       u8 k = o->x44;
       if (o->sl[k].xc > 0.0f) {
         V4 off, p;
@@ -143,7 +143,7 @@ void Tactics_Update(O *o)
         ring(&off, k, 1.5f + o->sl[k].x8);
         { V4 *ap = &a->at; set3(&p, ap->x + off.x, ap->y + off.y, ap->z + off.z); }
         p.w = w;
-        if (Path_ClipMove(o->x4->x450, o->x4->pos(), &p, &out.x) == 0) {
+        if (Path_ClipMove(o->x4->path, o->x4->pos(), &p, &out.x) == 0) {
           k = o->x44;
           float r = 1.0f + o->sl[k].x8;
           if (r > 10.0f) OpenPlace__7TacticsFUcf(o, k, 2000.0f);
@@ -172,5 +172,5 @@ void Tactics_Update(O *o)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(A, AT(A, at, Shared_Character, pos) && AT(A, xc4, Shared_Character, char_type) && AT(A, x30c, Shared_Character, state30c) &&
-    AT(A, x450, Shared_Character, path));
+SAME_LAYOUT(A, AT(A, at, Shared_Character, pos) && AT(A, char_type, Shared_Character, char_type) && AT(A, state30c, Shared_Character, state30c) &&
+    AT(A, path, Shared_Character, path));

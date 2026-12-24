@@ -55,10 +55,10 @@ struct M44 { f32 m[4][4];
 #define V8(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7)
 struct Key { V8(0) V8(1) V8(2) V8(3) V(40) V(41) V(42) V(43) virtual V3 *v98(); V8(5) V8(6) V(70) V(71) virtual u8 ve4(); u16 p4; u16 x6; };
 struct Anim { int x0; int x4; char p8[0x624 - 8]; u8 x624; char p625[5]; u8 x62a; };
-struct Obj { char p0[6]; u16 x6; char p8[0x188 - 8]; Anim *x188; M44 *x18c; char p190[0x31a - 0x190]; s16 x31a; };
+struct Obj { char p0[6]; u16 uid; char p8[0x188 - 8]; Anim *skeleton; M44 *bone_matrices; char p190[0x31a - 0x190]; s16 hp; };
 struct E { f32 t; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; Key *key; Obj *obj; char p10[0x28 - 0x10]; M44 m; };
 struct Cam { f32 ang; char p4[0x18]; Vec pos; };
-struct PL { char p0[0x14]; V3 pos; char p20[0x30]; f32 x50; };
+struct PL { char p0[0x14]; V3 pos; char p20[0x30]; f32 yaw; };
 extern "C" Cam D_803849c8;
 extern "C" M44 D_8038d168;
 extern "C" f32 D_80360434[];
@@ -103,10 +103,10 @@ else cls = 3;
 static inline int rnd(f32 x) { if (x >= 0.0f) return (int)(0.5f + x); return (int)(x - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
 static inline M44 *mat(const Obj *o) {
-    if (o->x188 == 0) return &D_8038d168;
-    u8 i = o->x188->x62a;
-    if (i >= o->x188->x4) i = o->x188->x624;
-    return &o->x18c[i];
+    if (o->skeleton == 0) return &D_8038d168;
+    u8 i = o->skeleton->x62a;
+    if (i >= o->skeleton->x4) i = o->skeleton->x624;
+    return &o->bone_matrices[i];
 }
 #define NEXT if (++k == 16) { k = 0; h++; }
 struct Radar {
@@ -141,7 +141,7 @@ void Radar::Update()
     h->pos(k, (f32)(xa9c + p), (f32)(xa9e + r)); h->mtx(k, m + 0x80); h->alpha(k, 0x80);
     NEXT
     h->pos(k, (f32)(xa9c - r), (f32)(xa9e + p)); h->mtx(k, m + 0xc0); h->alpha(k, 0x80);
-    f32 d = sda13_m7708->x50 - a;
+    f32 d = sda13_m7708->yaw - a;
     while (d < 0.0f) d += 6.2831855f;
     while (d >= 6.2831855f) d -= 6.2831855f;
     NEXT
@@ -152,8 +152,8 @@ void Radar::Update()
         if (!e[i].key) continue;
         if (!fn_80066434(e[i].key)) { clear(i); continue; }
         if (e[i].obj) {
-            if (e[i].obj->x31a == 0) { clear(i); continue; }
-            if (e[i].obj->x6 != e[i].key->x6) { clear(i); continue; }
+            if (e[i].obj->hp == 0) { clear(i); continue; }
+            if (e[i].obj->uid != e[i].key->x6) { clear(i); continue; }
             M44 *b = mat(e[i].obj);
             f32 k = My_sqrtf((b->getPos() - D_803849c8.pos).len2()) / 10.0f;
             if (k > 1.0f) k = 1.0f;
@@ -223,6 +223,6 @@ void Radar::Update()
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Obj, AT(Obj, x6, Shared_Character, uid) && AT(Obj, x188, Shared_Character, anim.skeleton) && AT(Obj, x18c, Shared_Character, anim.bone_matrices) &&
-    AT(Obj, x31a, Shared_Character, health.hp));
-SAME_LAYOUT(PL, AT(PL, pos, Shared_Character, pos) && AT(PL, x50, Shared_Character, yaw));
+SAME_LAYOUT(Obj, AT(Obj, uid, Shared_Character, uid) && AT(Obj, skeleton, Shared_Character, anim.skeleton) && AT(Obj, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(Obj, hp, Shared_Character, health.hp));
+SAME_LAYOUT(PL, AT(PL, pos, Shared_Character, pos) && AT(PL, yaw, Shared_Character, yaw));

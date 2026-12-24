@@ -94,10 +94,10 @@ u8 s1 : 1;
 enum Id { ID_A = 0x1b, ID_B = 0x1c };
 struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Character *x4;
-    Id x8;
+    Character *owner;
+    Id id;
     virtual ~Base_80311958();
-    Base_80311958(Character *o, int m) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(m == 2 ? ID_B : ID_A) {}
+    Base_80311958(Character *o, int m) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(m == 2 ? ID_B : ID_A) {}
 };
 struct Mid_8031bc48 : Base_80311958 {
     virtual void v0();
@@ -168,4 +168,4 @@ SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT
     AT(Character, anim_time_prev, Shared_Character, anim.loop_start) && AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) &&
     AT(Character, anim_id, Shared_Character, anim.clip_id) && AFTER(Character, anim_id, Shared_Character, anim.flags) && AFTER(Character, p1b1, Shared_Character, flags236) &&
     AFTER(Character, p237, Shared_Character, state30c) && AFTER(Character, p30d, Shared_Character, flags5d0));
-SAME_LAYOUT(Base_80311958, AT(Base_80311958, x4, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, id, Shared_ActivityData, id));

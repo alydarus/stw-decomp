@@ -36,7 +36,7 @@ struct N {
     char p0[0xa8]; K *skeleton; M44 *bone_matrices; char pb0[4];
     int frame; f32 time; f32 speed; f32 loop_start; f32 loop_duration; int loop_end_frame; int clip_id; B8 flags; char pd1[3];
 };
-struct S24c { B8 x0; B8 x1; char p2[0x84 - 2]; };
+struct S24c { B8 x0; B8 lo; char p2[0x84 - 2]; };
 struct O {
     char p0[0x14]; V3 pos; char p24[0x50 - 0x24]; f32 yaw; char p54[0xc0 - 0x54];
     char *power; int char_type; char pc8[0xe0 - 0xc8];
@@ -164,7 +164,7 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
                         O *q = s->victim;
                         q->activity.x0.b1 = 1;
                         q->activity.x0.b4 = 1;
-                        q->activity.x1.b3 = 1;
+                        q->activity.lo.b3 = 1;
                     }
                     switch (s->owner->char_type) {
                     case 0x2f:
@@ -221,7 +221,7 @@ SAME_LAYOUT(N, AT(N, skeleton, Shared_AnimPlayer, skeleton) && AT(N, bone_matric
     AT(N, time, Shared_AnimPlayer, time) && AT(N, speed, Shared_AnimPlayer, speed) && AT(N, loop_start, Shared_AnimPlayer, loop_start) &&
     AT(N, loop_duration, Shared_AnimPlayer, loop_length) && AT(N, loop_end_frame, Shared_AnimPlayer, loop_end_frame) && AT(N, clip_id, Shared_AnimPlayer, clip_id) &&
     AT(N, flags, Shared_AnimPlayer, flags));
-SAME_LAYOUT(S24c, AT(S24c, x1, Shared_ActivitySlot, data.flags.byte.lo) && sizeof(S24c) == sizeof(Shared_ActivitySlot));
+SAME_LAYOUT(S24c, AT(S24c, lo, Shared_ActivitySlot, data.flags.byte.lo) && sizeof(S24c) == sizeof(Shared_ActivitySlot));
 SAME_LAYOUT(O, AT(O, pos, Shared_Character, pos) && AT(O, yaw, Shared_Character, yaw) && AT(O, power, Shared_Character, power) &&
     AT(O, char_type, Shared_Character, char_type) && AT(O, anim, Shared_Character, anim) && AT(O, yawChanged, Shared_Character, yaw_changed) &&
     AT(O, flags233, Shared_Character, flags233) && AT(O, activity, Shared_Character, activity) && AT(O, state30c, Shared_Character, state30c) &&

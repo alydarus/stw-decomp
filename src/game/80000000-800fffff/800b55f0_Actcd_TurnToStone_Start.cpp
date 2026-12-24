@@ -48,7 +48,7 @@ char p237[0x240 - 0x237];
 u8 hang_time;
 };
 struct S {
-BF x0;
+BF flags;
 char p1[3];
 B *owner;
 char p8[8];
@@ -142,4 +142,4 @@ SAME_LAYOUT(B, AT(B, vel, Shared_Character, vel) && AT(B, phys_enabled, Shared_C
     AT(B, anim_loop_duration, Shared_Character, anim.loop_length) && AT(B, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) && AT(B, anim_id, Shared_Character, anim.clip_id) &&
     AT(B, anim_flags, Shared_Character, anim.flags) && AT(B, flags233, Shared_Character, flags233) && AT(B, flags234, Shared_Character, flags234) &&
     AT(B, p235, Shared_Character, flags235) && AT(B, flags236, Shared_Character, flags236) && AT(B, hang_time, Shared_Character, hang_time));
-SAME_LAYOUT(S, AT(S, x0, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));
+SAME_LAYOUT(S, AT(S, flags, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));

@@ -45,7 +45,7 @@ struct Health {
     char p4[6];
     short hp;
     char pc[0x33 - 0xc];
-    s8 x33;
+    s8 hit_count;
     char p34[0x44 - 0x34];
     void reset_hp() { hp = stats->max_health; }
 };
@@ -151,7 +151,7 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
         }
     } else if (o->object) {
         Character_SetAllianceGroup(o->owner, 9);
-        o->hit_count = o->owner->health.x33;
+        o->hit_count = o->owner->health.hit_count;
         if (o->owner->activity.id != 0x8f) {
             o->owner->activity.set_0812();
             Activities_StartFollowEntity(&o->owner->activity, o->object, o->place);
@@ -162,7 +162,7 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(BattleStats, AT(BattleStats, max_health, Shared_BattleStats, max_health));
-SAME_LAYOUT(Health, AT(Health, stats, Shared_Health, stats) && AT(Health, hp, Shared_Health, hp) && AT(Health, x33, Shared_Health, hit_count));
+SAME_LAYOUT(Health, AT(Health, stats, Shared_Health, stats) && AT(Health, hp, Shared_Health, hp) && AT(Health, hit_count, Shared_Health, hit_count));
 SAME_LAYOUT(Activity, AT(Activity, id, Shared_ActivityData, id));
 SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, alliance, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
     AT(Character, f236, Shared_Character, flags236) && AT(Character, activity, Shared_Character, activity) && AT(Character, health, Shared_Character, health) &&

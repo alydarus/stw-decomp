@@ -37,7 +37,7 @@ typedef struct
 {
   F8 f0;
   char p1[7];
-  int x8;
+  int id;
 } S;
 struct T;
 typedef struct A
@@ -232,28 +232,28 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       break;
     case 2:
       s = &t->owner->s;
-      if (s->x8 != 5)
+      if (s->id != 5)
         Activities_StartSteerBase_v2(s, t->chat_heading, 0);
       else if (s->f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState4(t);
       break;
     case 5:
       s = &t->owner->s;
-      if (s->x8 != 5)
+      if (s->id != 5)
         Activities_StartSteerBase_v2(s, t->chat_heading, 0);
       else if (s->f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState6(t);
       break;
     case 6:
       a = t->owner;
-      if (a->s.x8 != 0x6d)
+      if (a->s.id != 0x6d)
         fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0x7a, 0x7b), 1);
       else if (a->s.f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState0(t);
       break;
     case 4:
       a = t->owner;
-      if (!a->s.f0.a2 && (a->s.x8 == 0x6d))
+      if (!a->s.f0.a2 && (a->s.id == 0x6d))
         break;
       if (t->chatting || t->gestures_left)
       {
@@ -268,7 +268,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       break;
     case 1:
       a = t->owner;
-      if (a->s.x8 != 0x6d)
+      if (a->s.id != 0x6d)
       {
         fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
         say(t);
@@ -322,7 +322,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       break;
     case 7:
       a = t->owner;
-      if (!a->s.f0.a2 && (a->s.x8 == 0xcc))
+      if (!a->s.f0.a2 && (a->s.id == 0xcc))
         break;
       t->stand_time = 0.0f;
       Ent_ACT_CIVILIAN_PATROL_SetState1(t);
@@ -332,7 +332,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(S, AT(S, f0, Shared_ActivityData, flags) && AT(S, x8, Shared_ActivityData, id));
+SAME_LAYOUT(S, AT(S, f0, Shared_ActivityData, flags) && AT(S, id, Shared_ActivityData, id));
 SAME_LAYOUT(A, AT(A, pos, Shared_Character, pos) && AT(A, flags234, Shared_Character, flags234) && AT(A, p235, Shared_Character, flags235) &&
     AT(A, flags236, Shared_Character, flags236) && AT(A, s, Shared_Character, activity) && AT(A, walk, Shared_Character, walk_activity) &&
     AT(A, state30c, Shared_Character, state30c) && AT(A, order_cur, Shared_Character, order_cur) && AT(A, neighbours, Shared_Character, nearby.items) &&

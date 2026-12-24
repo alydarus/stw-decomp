@@ -81,7 +81,7 @@ struct Character {
     int char_type;
     char pc8[0xe0 - 0xc8];
     char anim[0x184 - 0xe0];
-    f32 x184;
+    f32 scale;
     PT *skeleton;
     char p18c[0x194 - 0x18c];
     int anim_frame;
@@ -124,10 +124,10 @@ struct Obj {
 };
 struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Character *x4;
-    int x8;
+    Character *owner;
+    int id;
     virtual ~Base_80311958();
-    Base_80311958(Character *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+    Base_80311958(Character *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(id) {}
 };
 static inline int rndi(f32 q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -166,7 +166,7 @@ Act68_PullLever::Act68_PullLever(Character *o, int st, const V4 &pos, Obj *cb, f
         AnimClip_SumRootMotion(p, &t, 0, (int)(p->impact_time / 0.05f));
         x24.set(0.0f, 0.0f, -(t.z + p->offset_z), w);
     }
-    x24.scale(o->x184);
+    x24.scale(o->scale);
     if (st == 0x145) x24.sub(0.0f, 0.0f, 0.5f);
     {
         x = x24.x;
@@ -212,10 +212,10 @@ Act68_PullLever::Act68_PullLever(Character *o, int st, const V4 &pos, Obj *cb, f
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Character, AT(Character, yaw, Shared_Character, yaw) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
-    AT(Character, x184, Shared_Character, anim.scale) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_frame, Shared_Character, anim.frame) &&
+    AT(Character, scale, Shared_Character, anim.scale) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_frame, Shared_Character, anim.frame) &&
     AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) &&
     AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Character, anim_id, Shared_Character, anim.clip_id) &&
     AFTER(Character, anim_id, Shared_Character, anim.flags) && AT(Character, yawChanged, Shared_Character, yaw_changed) && AFTER(Character, p1c5, Shared_Character, flags236) &&
     AFTER(Character, p237, Shared_Character, flags23a) && AT(Character, steer, Shared_Character, steer) && AFTER(Character, p2f4, Shared_Character, flags308) &&
     AFTER(Character, p309, Shared_Character, state30c) && AT(Character, health_mode, Shared_Character, health.mode));
-SAME_LAYOUT(Base_80311958, AT(Base_80311958, x4, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, id, Shared_ActivityData, id));
