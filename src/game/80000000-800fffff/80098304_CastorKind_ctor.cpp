@@ -22,7 +22,7 @@ extern void idx_8020e104(void *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *fn_8003b85c(void *, int, char *);
+extern void *Skeleton_ctor(void *, int, char *);
 extern void fn_8020daf8(void *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void fn_802731e8(void *, char *);
@@ -134,7 +134,7 @@ inline O::O(int k, int a) {
     strcat(buf, D_803197c0[k]);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = fn_8003b85c(p, k, buf);
+    if (p) p = Skeleton_ctor(p, k, buf);
     x0 = p;
     strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);

@@ -34,7 +34,7 @@ void VIInit(void);
 void PADInit(void);
 void PADRead(PS *);
 int VIGetTvFormat(void);
-void fn_80072fc8(void *, int);
+void Video_SetFrameRate(void *, int);
 u32 VIGetDTVStatus(void);
 u32 OSGetProgressiveMode(void);
 u32 OSGetEuRgb60Mode(void);
@@ -124,27 +124,27 @@ void fn_80005e04(void) {
     switch (VIGetTvFormat()) {
     case 0:
         sda_m78f8 = 0;
-        fn_80072fc8(D_80360434, 1);
+        Video_SetFrameRate(D_80360434, 1);
         sda_m78f4 = 1;
         prog = pr0(&pads);
         v = 0; if (prog) v = 3; sda_m78f3 = v;
         break;
     case 1:
         sda_m78f8 = 4;
-        fn_80072fc8(D_80360434, 0);
+        Video_SetFrameRate(D_80360434, 0);
         prog = pr1(&pads);
         v = 0; if (prog) v = 3; sda_m78f4 = v;
         sda_m78f3 = 0;
         break;
     case 5:
         sda_m78f8 = 0x14;
-        fn_80072fc8(D_80360434, 1);
+        Video_SetFrameRate(D_80360434, 1);
         sda_m78f4 = 1;
         sda_m78f3 = 0;
         break;
     case 2:
         sda_m78f8 = 8;
-        fn_80072fc8(D_80360434, 1);
+        Video_SetFrameRate(D_80360434, 1);
         sda_m78f4 = 1;
         sda_m78f3 = 0;
         break;

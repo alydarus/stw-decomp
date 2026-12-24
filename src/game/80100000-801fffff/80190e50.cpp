@@ -9,16 +9,16 @@ struct O { char p[0x1c]; u8 b1c; char p1d[0x194 - 0x1d]; Y *y; char p198[0x18]; 
 extern "C" char D_80361bf8[];
 extern "C" char *sda_m7504;
 extern "C" void *fn_80191c0c(O *);
-extern "C" void *fn_80076740(void *, void *, int);
-extern "C" void fn_800cbc7c(void *, O *, int, void *, int);
-extern "C" void fn_800cc378(void *, O *);
+extern "C" void *TextManager_GetText(void *, void *, int);
+extern "C" void HealthBars_Add(void *, O *, int, void *, int);
+extern "C" void HealthBars_Remove(void *, O *);
 extern "C" void fn_80190e50(O *o) {
     if (o->y->v && o->y->v->v44() && !o->b1b0) {
-        fn_800cbc7c(sda_m7504 + 0xcd4, o, 3, fn_80076740(D_80361bf8, fn_80191c0c(o), 0), 0x14);
+        HealthBars_Add(sda_m7504 + 0xcd4, o, 3, TextManager_GetText(D_80361bf8, fn_80191c0c(o), 0), 0x14);
         o->b1b0 = 1;
     }
     if (!o->b1c || (o->b1b0 && !o->y->v)) {
-        fn_800cc378(sda_m7504 + 0xcd4, o);
+        HealthBars_Remove(sda_m7504 + 0xcd4, o);
         o->b1b0 = 0;
     }
 }

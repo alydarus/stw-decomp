@@ -48,8 +48,8 @@ extern char D_803849c8[];
 void fn_80088c8c(const void *, int);
 void GXSetFog(int, f32, f32, f32, f32, u32 *);    /* GXSetFog */
 void GXSetCopyClear(u32 *, u32);    /* GXSetCopyClear */
-void fn_8007d4b0(int);
-void fn_8007df54(int);
+void RenderState_SetTevMode(int);
+void RenderState_SetTextureStages(int);
 void fn_8008154c(void *);
 void PSMTXIdentity(Mtx *);    /* PSMTXIdentity */
 void GXLoadPosMtxImm(Mtx *, int);    /* GXLoadPosMtxImm */
@@ -179,10 +179,10 @@ extern "C" void fn_8024ff10() {
     }
     if (sda_m744c != 0x17) {
         if (sda_m744c != 0) {
-            fn_8007d4b0(sda_m744c);
+            RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
-        fn_8007df54(0x17);
+        RenderState_SetTextureStages(0x17);
         sda_m744c = 0x17;
     }
     fn_8008154c(D_803849c8);

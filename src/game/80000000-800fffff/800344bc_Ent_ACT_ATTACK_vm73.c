@@ -26,9 +26,9 @@ extern char D_8035b330[];
 extern H *sda_m7708;
 extern char D_802dfbd0[];
 extern R *EntityManager_get_entity_mapped(char *, int);
-extern void fn_8007bad8(char *, ...);
+extern void Debug_Printf(char *, ...);
 extern void fn_8007bb7c(void);
-extern void fn_800e786c(C *, int, int, int);
+extern void CombatManager_SetTarget(C *, int, int, int);
 extern void fn_800e7890(C *, u32, int, int);
 extern void f__10X_800e7c18Fii(C *, int, int);
 
@@ -49,7 +49,7 @@ static inline E *alloc(Q *q) {
         }
         if (++c == 10) c = 0;
     } while (c != orig);
-    fn_8007bad8(&D_802dfbd0[0x198]);    /* "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Faile..." */
+    Debug_Printf(&D_802dfbd0[0x198]);    /* "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Faile..." */
     fn_8007bb7c();
     return 0;
 }
@@ -103,7 +103,7 @@ void Ent_ACT_ATTACK_vm73(O *o) {
     else p->owner->flags352.b4 = 1;
     if (o->kind != 2) {
         if (o->kind != 4) {
-            fn_800e786c(ch, o->target, 0, 1);
+            CombatManager_SetTarget(ch, o->target, 0, 1);
         } else if (o->target_squad) {
             fn_800e7890(ch, o->target_squad, 0, 1);
         }

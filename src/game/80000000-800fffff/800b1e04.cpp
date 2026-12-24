@@ -36,10 +36,10 @@ typedef struct Character {
 } Character;
 typedef struct V3 { float x, y, z; } V3;
 struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
-    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
     a->anim_time = t;
     a->anim_rate = r;

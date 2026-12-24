@@ -19,7 +19,7 @@ struct GG { char p[0x54]; float f; unsigned char c; };
 extern GG D_804550c8;
 extern Set D_8038d9e0;
 extern "C" void fn_801edb64(void *);
-extern "C" void fn_800e0794(void *, unsigned char);
+extern "C" void Lights_TurnOff(void *, unsigned char);
 
 struct B0 { int a; O *o; int b; };
 struct Activity : B0 { virtual ~Activity(); virtual void v1(); };
@@ -35,7 +35,7 @@ struct Mid_8033fa98 : Activity {
         o->a5 = 0;
         D_804550c8.f = z;
         D_804550c8.c = 0;
-        if (slot != -1) fn_800e0794(D_8038d9e0.entries, slot);
+        if (slot != -1) Lights_TurnOff(D_8038d9e0.entries, slot);
     }
 };
 

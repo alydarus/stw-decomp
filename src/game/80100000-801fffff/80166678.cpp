@@ -44,7 +44,7 @@ extern "C" s8 sda_m6c2b;
 extern "C" u8 sda_m7ffc;
 extern "C" u16 sda_m7ff4;
 extern "C" f32 sda_m7e08;
-extern "C" void fn_800ec86c(Pan *, const char *, ...);
+extern "C" void DebugLine_Print(Pan *, const char *, ...);
 extern "C" void __register_global_object(Pan *, void *, char *);
 extern "C" void __dt__4LineFv(void);
 extern "C" double acos(double);
@@ -122,7 +122,7 @@ void fn_80166678(void) {
                 }
             }
             v = clamp(v, 1.0f, 90.0f);
-            fn_800ec86c(&t4_, "%2.1f", v);
+            DebugLine_Print(&t4_, "%2.1f", v);
             sda_m7e08 = cos(0.017453292f * v);
         }
     }

@@ -43,10 +43,10 @@ extern int Rng_int(int *, int);
 extern void fn_80204340(char *, int, A *);
 extern X *AttackTable_get(void *);
 extern void fn_8012a564(C *, int, int);
-extern void fn_8003d900(G *, f32 *, int, int);
+extern void AnimClip_SumRootMotion(G *, f32 *, int, int);
 extern f32 fabsf_ptr(void *);
 extern void fn_80139e10(T *, int, int);
-extern void fn_8007bad8(const char *, ...);
+extern void Debug_Printf(const char *, ...);
 extern void fn_8007bb7c(void);
 static inline void rel(S *o, int st) {
     int i;
@@ -76,7 +76,7 @@ static inline E *push2(S *s, int st) {
         h++;
         if (h == 10) h = 0;
     } while (h != h0);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
@@ -169,13 +169,13 @@ void fn_80139788(T *t) {
         if (t->flags94.a2) {
             if (t->flags94.a7) g = t->host->skeleton->roll_forward;
             else g = t->host->skeleton->leap_forward;
-            fn_8003d900(g, v, 0, g->frame_count - 1);
+            AnimClip_SumRootMotion(g, v, 0, g->frame_count - 1);
             t->forward_travel = v[2];
         }
         if (t->flags94.a3) {
             if (t->flags94.a7) g = t->host->skeleton->roll_back;
             else g = t->host->skeleton->leap_back;
-            fn_8003d900(g, v, 0, g->frame_count - 1);
+            AnimClip_SumRootMotion(g, v, 0, g->frame_count - 1);
             t->back_travel = v[2];
         }
         t->flags95.a0 = 1;

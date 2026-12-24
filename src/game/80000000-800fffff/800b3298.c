@@ -7,10 +7,10 @@ typedef struct { char p[8]; float x8; } P28;
 typedef struct { char p[0x28c]; P28 *x28c; } P;
 typedef struct { char p[0xe0]; char anim[0x188 - 0xe0]; P *skeleton; char p18c[0x194 - 0x18c]; int anim_frame; float anim_time, anim_rate, anim_loop_start, anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags; char p1b1[0x234 - 0x1b1]; F8 flags234; char p235[0x30c - 0x235]; F8 state30c; } A;
 typedef struct { F8 f0; char p1[3]; A *owner; } O;
-extern void fn_8007b3ec(char *);
+extern void ActorAnimView_CaptureBlendPose(char *);
 extern void FUN_800abb38(char *, char *);
 static inline void setA(A *a, int id, float len, float sp, u8 loop) {
-    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = id;
     a->anim_time = len;
     a->anim_rate = sp;

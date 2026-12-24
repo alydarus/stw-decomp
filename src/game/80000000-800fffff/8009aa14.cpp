@@ -7,7 +7,7 @@ struct Str { Str(const char *); ~Str(); char *get(); };
 struct PackedFile { char p[0x1c]; PackedFile(); ~PackedFile(); void Close(); virtual void s0(); virtual u8 open(char *, int); };
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f48f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -43,7 +43,7 @@ void O::fn(void *a, const char *name) {
         ok = op(&f, s.get());
     }
     if (!ok) {
-        fn_8007bad8(0, "Unable to open effect_requirements file! No effects will be available! - Should be located in your level particles dir\n");
+        Debug_Printf(0, "Unable to open effect_requirements file! No effects will be available! - Should be located in your level particles dir\n");
         return;
     }
     load(&f, a);

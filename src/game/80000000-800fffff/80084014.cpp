@@ -20,10 +20,10 @@ struct Character {
     char p23b[0x544 - 0x23b];
     void *order_next;
 };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 static inline void play(Character *o, int st) {
-    if (o->anim_flags.b0) fn_8007b3ec(&o->anim);
+    if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
     o->anim_id = st;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;

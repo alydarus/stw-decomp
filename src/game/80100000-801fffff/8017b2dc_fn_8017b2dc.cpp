@@ -4,7 +4,7 @@
  * and Rng_int(100) does not exceed +0x14: if the entity at +0x28 is set and its slot +0xd8 (u8, clrlwi. at 8017b364)
  * is clear, it is moved to the other's position (slot +0x98) and enabled; otherwise, with +0x1c set, the character's
  * position (or the slot +0x98 one) goes to fn_8006a8f0 unless the character has bit 0x40 of +0x233 and (+0x20 is
- * clear or +0x237 is set), in which case fn_80046d04 gets +0x1c/+0x18. It always ends in 800666e8 (this, other),
+ * clear or +0x237 is set), in which case Character_AddDeathDrop gets +0x1c/+0x18. It always ends in 800666e8 (this, other),
  * which fires the trigger id at +4.
  * - Shape from the Xbox partner 0x12c540: the same two calls of the character slot (0xa8 on Xbox).
  * - The position copies go float by float through f0 (sequential, a non-const source): V has its own operator=
@@ -61,7 +61,7 @@ extern char D_8035b330[];
 extern "C" {
 u32 Rng_int(int *rng, int n);
 void Entity_set_enabled(Class_v80316cf0 *e, int en);
-void fn_80046d04(Char_8017b2dc *c, int a, int b);
+void Character_AddDeathDrop(Char_8017b2dc *c, int a, int b);
 int fn_8006a8f0(char *mgr, Class_v80316cf0 *e, const V *v, int k, int c, int f, u8 d, int g, const V *w);
 void fn_800666e8(Class_v80316cf0 *self, Class_v80316cf0 *other);
 }
@@ -80,7 +80,7 @@ extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
             if (c != 0) {
                 at = c->pos;
                 if (c->flags233.b6 && (t->x20 == 0 || c->kill_flag != 0)) {
-                    fn_80046d04(c, t->x1c, t->x18);
+                    Character_AddDeathDrop(c, t->x1c, t->x18);
                     go = 0;
                 }
             } else {

@@ -17,7 +17,7 @@ struct Activity {
     Character *owner;
 };
 
-extern "C" void fn_8007b3ec(ActorAnimView *);
+extern "C" void ActorAnimView_CaptureBlendPose(ActorAnimView *);
 extern "C" void FUN_800abb38(ActorAnimView *, ActorAnimView *);
 #include "include/anim_play.h"
 

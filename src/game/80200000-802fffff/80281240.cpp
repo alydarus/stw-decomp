@@ -15,7 +15,7 @@ extern "C" {
 extern void *sda13_m6a54;
 extern f32 sda13_m7528;
 extern void *sda13_m7538;
-void fn_80071118(void *, V4 *, V4 *);
+void Grid_PutPointOnGround(void *, V4 *, V4 *);
 void fn_80197280(void *, V4 *, V4 *);
 void fn_801972ac(void *, V4 *, V4 *);
 void fn_801972d8(void *, V4 *, V4 *);
@@ -71,7 +71,7 @@ u8 fn_80281240(Ring *p, int id, f32 dt) {
                 V3 *q = &p->def->pts[first + i];
                 V4 pos = p->pos + V4(q->x, 2.0f, q->z);
                 V4 col;
-                fn_80071118(sda13_m7538, &pos, &col);
+                Grid_PutPointOnGround(sda13_m7538, &pos, &col);
                 switch (p->type) {
                 case 2:
                     vel.y *= 2.0f;

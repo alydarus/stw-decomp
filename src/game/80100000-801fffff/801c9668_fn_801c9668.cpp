@@ -34,7 +34,7 @@ struct AnimPlayer {
     u8 looping : 1, : 7;
     char pd1[0xe0 - 0xd1];
 };
-extern "C" void fn_8007b3ec(AnimPlayer *a);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
 extern "C" void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
 #include "include/anim_play.h"
 
@@ -78,17 +78,17 @@ extern Rnd D_80479650;
 extern char *sda_m69c0;
 extern void *sda_m7538;
 extern "C" {
-void fn_8004965c(Character *c, int id);
+void Character_SetAllianceGroupIfAlive(Character *c, int id);
 void fn_801c8d60(O *o);
 void fn_801c91f0(O *o);
 f32 Rng_float(Rnd *rng);
 int Rng_int(Rnd *rng, int n);
-int fn_800468e0(Character *c, int amount, Character *from, bool force);
+int Character_ApplyDamage(Character *c, int amount, Character *from, bool force);
 void fn_80223d24(char *o, Character *c, f32 t);
 void fn_8015a14c(int id, V3 *at, int c);
 void fn_80046ad0(Character *c);
 void fn_80206810(Order *o);
-void fn_800714f0(void *o, V3 *at, f32 t, int id, V4 *v, int n, Character *from, int m);
+void Grid_Blast(void *o, V3 *at, f32 t, int id, V4 *v, int n, Character *from, int m);
 }
 struct O {
     char p0[4];
@@ -107,7 +107,7 @@ struct O {
     }
     void check_hit() {
         if (actor->hit_pending())
-            fn_8004965c(actor, 0x15);
+            Character_SetAllianceGroupIfAlive(actor, 0x15);
     }
     void Turn();
 };
@@ -143,7 +143,7 @@ extern "C" void fn_801c9668(O *s) {
             play(s->actor, 2, 0.0f, 1.0f, 1);
     case 5:
         hp = s->actor->hp;
-        fn_800468e0(s->actor, hp, s->actor->attacker(), 0);
+        Character_ApplyDamage(s->actor, hp, s->actor->attacker(), 0);
         s->state = 6;
     case 6:
         s->wait -= D_80360434.dt;
@@ -152,7 +152,7 @@ extern "C" void fn_801c9668(O *s) {
         break;
     case 7:
         hp = s->actor->hp;
-        fn_800468e0(s->actor, hp, s->actor->attacker(), 0);
+        Character_ApplyDamage(s->actor, hp, s->actor->attacker(), 0);
     case 8:
         Rng_float(&D_80479650);
         Rng_int(&D_80479650, 2);
@@ -172,7 +172,7 @@ extern "C" void fn_801c9668(O *s) {
         v.x = 0.0f;
         v.y = 4.0f;
         v.z = 2.0f;
-        fn_800714f0(sda_m7538, at, 10.0f, 0x12c, &v, 1, s->actor->attacker(), 0);
+        Grid_Blast(sda_m7538, at, 10.0f, 0x12c, &v, 1, s->actor->attacker(), 0);
         break;
     }
     }

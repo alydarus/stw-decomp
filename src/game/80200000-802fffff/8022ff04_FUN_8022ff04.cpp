@@ -60,8 +60,8 @@ extern EntityManager D_8035b330;
 u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
 void fn_80066840(Entity *);     /* adds it to the list of active ones */
 void EntityManager_trigger(EntityManager *, int id, Entity *by);     /* triggers an entity */
-void fn_800440ec(Character *, Order *, u8);     /* gives it the order */
-void fn_800498e8(Character *);      /* clears carried_object */
+void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
+void Character_ClearUseObject(Character *);      /* clears carried_object */
 }
 /* vtable 0x8033ba5c */
 struct InanimateObject : Entity_8031B858 {
@@ -85,10 +85,10 @@ void InanimateObject::Trigger(Entity *by) {
         fn_80066840(this);
         EntityManager_trigger(&D_8035b330, x5c, this);
         if (by && (c = by->AsCharacter()) != 0 && c->carried_object) {
-            fn_800498e8(c);
+            Character_ClearUseObject(c);
             order->Reset();
             order->owner = c;
-            fn_800440ec(c, order, 1);
+            Character_SetOrder(c, order, 1);
         } else {
             v150();
         }

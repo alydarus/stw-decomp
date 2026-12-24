@@ -11,7 +11,7 @@ extern void Allocate__9Vec4ArrayFUii(A4 *, unsigned, int);
 extern void entity_classes_torch_new_80235768(AX *, unsigned, int);
 extern void init_if_ready_b(X *, int, int);
 extern void fn_800706f4(void *, int, char *);
-extern void fn_8005dd10(void *, unsigned, char *);
+extern void PtrArray_Alloc_active_characters(void *, unsigned, char *);
 static inline void cp(V4 *d, V4 s) { d->x = s.x; d->y = s.y; d->z = s.z; d->w = s.w; }
 void fn_802351a4(O *o, const V4 *src, E *x, unsigned n) {
     unsigned i;
@@ -28,5 +28,5 @@ void fn_802351a4(O *o, const V4 *src, E *x, unsigned n) {
         if (o->x20[i].f8 > 0.1f) k++;
     }
     fn_800706f4(o->x3c, k, D_8030a650 + 0x172);
-    fn_8005dd10(o->x34, n, D_8030a650 + 0x186);
+    PtrArray_Alloc_active_characters(o->x34, n, D_8030a650 + 0x186);
 }

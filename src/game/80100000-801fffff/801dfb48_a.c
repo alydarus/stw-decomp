@@ -28,7 +28,7 @@ typedef struct Clock {
 
 extern Clock D_80360434;
 
-void fn_800df73c(SceneLighting *);
+void SceneLighting_RestoreColour(SceneLighting *);
 void fn_80268d78(void *);
 
 void *fn_801dfb48(void *object, short release)
@@ -37,7 +37,7 @@ void *fn_801dfb48(void *object, short release)
         if (!D_8038D9E0.glow.active) {
             D_80360434.flag = 0;
             D_80360434.scale = 1.0f;
-            fn_800df73c(&D_8038D9E0);
+            SceneLighting_RestoreColour(&D_8038D9E0);
         }
         if (release > 0) {
             fn_80268d78(object);

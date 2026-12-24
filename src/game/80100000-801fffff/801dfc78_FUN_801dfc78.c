@@ -24,14 +24,14 @@ typedef struct {
     u8 alpha;
 } Effect;
 
-void fn_800df73c(SceneLighting *);
+void SceneLighting_RestoreColour(SceneLighting *);
 
 void fn_801dfc78(Effect *effect)
 {
     if (!D_8038D9E0.glow.active) {
         effect->alpha += 4;
         if (effect->alpha >= 0x80) {
-            fn_800df73c(&D_8038D9E0);
+            SceneLighting_RestoreColour(&D_8038D9E0);
         }
     }
 }

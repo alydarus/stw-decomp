@@ -30,10 +30,10 @@ extern Clock D_80360434;
 extern Flags sda13_m7068;
 extern Mode D_8038d3c8;
 extern void *D_804575a0[];
-void fn_800765fc(TextPrinter *, int text, int font);    /* takes a text away */
-void fn_8007772c(float top, float bottom);              /* texts are cut off outside these lines */
-int FUN_80077eb8(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
-void fn_80077738();
+void TextManager_RemoveText(TextPrinter *, int text, int font);    /* takes a text away */
+void Font_SetVerticalClip(float top, float bottom);              /* texts are cut off outside these lines */
+int Font_PrintText(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
+void Font_ResetVerticalClip();
 }
 /* a text that rolls up through its box: waits for `wait` lines, rolls `lines` lines, waits `wait` lines again */
 struct Roller {
@@ -52,7 +52,7 @@ struct Roller {
     char p35[3];
     void Remove() {
         if (printed != -1) {
-            fn_800765fc(&D_80361bf8, printed, 0);
+            TextManager_RemoveText(&D_80361bf8, printed, 0);
             printed = -1;
         }
     }
@@ -76,13 +76,13 @@ struct Roller {
                 if (text && on && !D_803a64dc.paused) {
                     Vector place = at;
                     float half = size / 2.0f;
-                    fn_8007772c(1.0f + (place.y - half), place.y + (float)box.height - half - 2.0f);
+                    Font_SetVerticalClip(1.0f + (place.y - half), place.y + (float)box.height - half - 2.0f);
                     Colour colour = D_8035b330[0x3ee0 / 4];
                     Extent all = box;
                     place.y -= rolled;
                     all.height = 480;
-                    printed = FUN_80077eb8(D_80361bf8.font[0], text, &place, &all, &colour, 0, 2, size, 0.0f);
-                    fn_80077738();
+                    printed = Font_PrintText(D_80361bf8.font[0], text, &place, &all, &colour, 0, 2, size, 0.0f);
+                    Font_ResetVerticalClip();
                 }
                 rolled = roll;
             }

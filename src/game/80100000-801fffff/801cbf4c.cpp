@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct Q { char p[6]; u16 x6; };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 struct Own {
     char p0[0xe0]; char xe0[0x194 - 0xe0];
@@ -15,7 +15,7 @@ struct Own {
     char p1b1[0x30c - 0x1b1];
     u8 q0 : 1; u8 q1 : 1; u8 q2 : 1; u8 q3 : 1; u8 q4 : 1; u8 q5 : 1; u8 q6 : 1; u8 q7 : 1;
     void start(int s, f32 d, bool one) {
-        if (k0) fn_8007b3ec(xe0);
+        if (k0) ActorAnimView_CaptureBlendPose(xe0);
         x1ac = s;
         x198 = d;
         x19c = 1.0f;

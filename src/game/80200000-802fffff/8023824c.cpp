@@ -10,7 +10,7 @@ double atan2(double, double);
 double cos(double);
 double sin(double);
 float fabsf_ptr(float *);
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 }
 static inline int RoundToInt(float q) {
@@ -78,7 +78,7 @@ struct Fighter {
     char p241[0x310 - 0x241];
     Stats *stats;
     void Play(int motion_, float speed_) {
-        if (playing) fn_8007b3ec(joints);
+        if (playing) ActorAnimView_CaptureBlendPose(joints);
         motion = motion_;
         time = 0.0f;
         speed = speed_;

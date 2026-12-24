@@ -51,13 +51,13 @@ void fn_801dd9dc(Attack *a);
 void fn_801dfc78(Effect *fx);
 void fn_801dfbfc(Effect *fx);
 void fn_801dfbbc(Effect *fx, f32 t);
-void fn_80025504(Attack *a);
-void fn_8002312c(Attack *a);
-void fn_80023bec(Attack *a);
-void fn_80025044(Attack *a);
+void CombatActivity_StartWeaponTrail(Attack *a);
+void CombatActivity_FollowTarget(Attack *a);
+void CombatActivity_SetState3(Attack *a);
+void CombatActivity_PlaySwingSound(Attack *a);
 int fn_801dda74(Attack *a, int k);
-void fn_80023c28(Attack *a);
-void fn_80023c68(Attack *a);
+void CombatActivity_SetState4(Attack *a);
+void CombatActivity_SetState5(Attack *a);
 
 static inline Move *cur_move(Attack *a)
 {
@@ -74,21 +74,21 @@ void FUN_801dd75c(Attack *a)
         fn_801dd9dc(a);
         break;
     case 2:
-        fn_80025504(a);
-        if (a->swing) fn_8002312c(a);
+        CombatActivity_StartWeaponTrail(a);
+        if (a->swing) CombatActivity_FollowTarget(a);
         if (a->body->time >= 0.05f * (f32)m->wind) {
-            fn_80023bec(a);
-            fn_80025044(a);
+            CombatActivity_SetState3(a);
+            CombatActivity_PlaySwingSound(a);
         }
         break;
     case 3: {
         f32 len, t;
-        if (a->swing && a->state == 3) fn_8002312c(a);
+        if (a->swing && a->state == 3) CombatActivity_FollowTarget(a);
         fn_801dda74(a, 0);
         len = m->length;
         t = a->body->time;
         if (a->body->time >= len) {
-            fn_80023c28(a);
+            CombatActivity_SetState4(a);
             fn_801dfbfc(&a->fx);
         } else {
             fn_801dfbbc(&a->fx, t / len);
@@ -100,7 +100,7 @@ void FUN_801dd75c(Attack *a)
         if (a->body->time >= 0.05f * (f32)m->hold) {
             Body *b = a->body;
             b->b01 = b->b04 = b->b02 = 0;
-            fn_80023c68(a);
+            CombatActivity_SetState5(a);
         }
         break;
     case 5:

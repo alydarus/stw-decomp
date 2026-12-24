@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Crowd hit: every live actor of the list D_80358f58 is thrown by fn_800529e0, depending on t->mode.
+/* Crowd hit: every live actor of the list D_80358f58 is thrown by Character_StartImpactReactionFrom, depending on t->mode.
  * Clean rewrite [S1219HH]: no pragma, no volatile, no identity helper (the former version had all three).
  * Evidence / grey areas:
  *  - The list is indexed through operator[] (as the containers of 80008d30, 80009df4, 8005cf8c, 80069bd4); with
@@ -114,8 +114,8 @@ extern int sda_m6630;
 u8 fn_80066998(Smash *);
 int Rng_int(int *, int);
 void fn_80146df4(char *);
-void fn_800529e0(Actor *, int, Vec4 *, Vec4 *, int);
-void fn_8005cf58(ActorList *);
+void Character_StartImpactReactionFrom(Actor *, int, Vec4 *, Vec4 *, int);
+void ActiveCharacters_RumbleLong(ActorList *);
 void fn_801472a8(char *, int);
 }
 static inline bool Shielded(const Actor *a) { return a->x564 != 0 && !a->x56c.b2; }
@@ -170,9 +170,9 @@ extern "C" void fn_8022b9d4(Smash *t) {
                 blow = 0x14;
                 force.Set(0.0f, 8.0f, 10.0f);
             }
-            fn_800529e0(a, blow, &at, &force, 0x23);
+            Character_StartImpactReactionFrom(a, blow, &at, &force, 0x23);
         }
     }
-    fn_8005cf58(&D_80358f58);
+    ActiveCharacters_RumbleLong(&D_80358f58);
     fn_801472a8(D_803a871c, 0);
 }

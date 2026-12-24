@@ -30,12 +30,12 @@ extern char D_80358f58[];
 extern R D_8038b59c;
 extern int sda_m6630;
 extern "C" void fn_8015a14c(int, void *, int);
-extern "C" void fn_800470c0(Character *);
+extern "C" void Character_SetVipMode(Character *);
 extern "C" void fn_800a1324(void *);
-extern "C" void fn_8004965c(Character *, int);
-extern "C" void fn_8005c4a4(void *, Character *);
+extern "C" void Character_SetAllianceGroupIfAlive(Character *, int);
+extern "C" void ActiveCharacters_TurnToStone(void *, Character *);
 extern "C" float fabsf_ptr(float *);
-extern "C" void fn_80048be4(Character *, int);
+extern "C" void Character_SetInvincible(Character *, int);
 extern "C" float Rng_float(int *);
 /* the original reads the byte again for the later clear (second lbz 0x234 at 0x80099fac): const-pointer accessor */
 static inline u8 flag234(const Character *p) { return p->flags234.a0; }
@@ -71,13 +71,13 @@ Act90_Cower::Act90_Cower(Character *p) : Root(p, 0x90) {
     }
     x1c = p->char_type;
     if (p->char_type == 0) {
-        fn_800470c0(p);
+        Character_SetVipMode(p);
         fn_800a1324(p->x310);
     } else if (p->flags233.a1) {
-        fn_8004965c(p, 0x15);
+        Character_SetAllianceGroupIfAlive(p, 0x15);
     }
     p->flags23a.a6 = 1;
-    fn_8005c4a4(D_80358f58, p);
+    ActiveCharacters_TurnToStone(D_80358f58, p);
     x21 = 0;
     r = cur(p);
     {
@@ -85,7 +85,7 @@ Act90_Cower::Act90_Cower(Character *p) : Root(p, 0x90) {
         if (fabsf_ptr(&d) < 0.6f) {
             x20 = 1;
             p->flags234.a1 = 1;
-            fn_80048be4(p, 1);
+            Character_SetInvincible(p, 1);
         } else {
             x20 = 0;
             p->flags234.a1 = 0;

@@ -36,7 +36,7 @@ typedef struct {
 } Effect;
 
 extern char D_803A871C[];
-void fn_800df710(SceneLighting *, u8);
+void SceneLighting_SetAlpha(SceneLighting *, u8);
 void fn_801472a8(void *, int);
 
 void fn_801dfbfc(Effect *effect)
@@ -46,6 +46,6 @@ void fn_801dfbfc(Effect *effect)
         D_80360434.scale = 1.0f;
         effect->alpha = 0x3c;
         fn_801472a8(D_803A871C, 1);
-        fn_800df710(&D_8038D9E0, effect->alpha);
+        SceneLighting_SetAlpha(&D_8038D9E0, effect->alpha);
     }
 }

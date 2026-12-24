@@ -76,10 +76,10 @@ extern "C" {
 extern int D_80351b98[];    /* the place of a body that holds a weapon, for each kind */
 void WeaponVolume_world_points_single(Weapon *, HitPoints *, const Matrix *);
 void WeaponVolume_world_points(Weapon *, int volume, HitPoints *, const Matrix *);
-u8 fn_800266b0(void *, Fighter *, HitPoints *);
-u8 fn_80047eac(Fighter *, HitPoints *, int *where, Fighter *by);
-u8 fn_80047c3c(Fighter *, Fighter *by);
-void fn_8004ac08(Fighter *by, Fighter *);
+u8 CombatActivity_HitObjects(void *, Fighter *, HitPoints *);
+u8 Character_HitTestWeapon(Fighter *, HitPoints *, int *where, Fighter *by);
+u8 Character_IsWeaponClash(Fighter *, Fighter *by);
+void Character_PlayWeaponClashSound(Fighter *by, Fighter *);
 void fn_80020d5c(Activity *, Fighter *by, int, int);
 void fn_80021268(Activity *);
 void fn_80051ea0(Fighter *, Fighter *by);
@@ -147,7 +147,7 @@ u8 Blow::Test(u8 flags) {
     int volume = f->model->move[f->move]->HitVolume();
     if (volume == Move::OWN_WEAPON) WeaponVolume_world_points_single(&f->weapon, &points, f->Bone(D_80351b98[f->weapon.kind]));
     else WeaponVolume_world_points(&f->weapon, volume, &points, f->Bone(D_80351b98[volume]));
-    if (fighter->type == 0 || !target) touched = fn_800266b0(trail, fighter, &points);
+    if (fighter->type == 0 || !target) touched = CombatActivity_HitObjects(trail, fighter, &points);
     Fighter *other;
     for (int i = 0; i < count; i++) {
         if (count == 1 && target && x3a.b4) other = target;
@@ -158,13 +158,13 @@ u8 Blow::Test(u8 flags) {
         if (HasHit(other)) continue;
         if (other->flags234.b1 && fighter->move != 0x40 && fighter->move != 0x4b) continue;
         int where;
-        if (other->model && hitCount < MOST && fn_80047eac(other, &points, &where, fighter)) {
+        if (other->model && hitCount < MOST && Character_HitTestWeapon(other, &points, &where, fighter)) {
             touched = 1;
             hit[hitCount] = other;
             hitCount++;
-            if (fn_80047c3c(other, fighter)) {
+            if (Character_IsWeaponClash(other, fighter)) {
                 landed++;
-                fn_8004ac08(fighter, other);
+                Character_PlayWeaponClashSound(fighter, other);
                 Activity *activity = &other->activity;
                 activity->End();
                 if (other->flags234.b0) fn_80020d5c(activity, fighter, 0xf, 0);

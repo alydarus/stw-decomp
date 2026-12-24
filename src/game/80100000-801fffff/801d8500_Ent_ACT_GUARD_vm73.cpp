@@ -22,7 +22,7 @@ extern "C" void fn_80066840(Ent_TARGET_ACQUIRE_AREA *);
 extern "C" float Rng_float(void *);
 extern "C" void fn_801e7be0(char *, Character *);
 extern "C" void fn_801efdc0(char *, Character *);
-extern "C" void fn_800e309c(char *, char *);
+extern "C" void PathSlots_Release(char *, char *);
 extern "C" void SetActive__4PathFb(char *, int);
 extern "C" void Ent_ACT_GUARD_vm73(Ent_ACT_GUARD *order) {
     fn_80066840(order->area);
@@ -47,7 +47,7 @@ extern "C" void Ent_ACT_GUARD_vm73(Ent_ACT_GUARD *order) {
     }
     {
         Character *e = order->owner;
-        fn_800e309c(D_8038f4f4, e->path);
+        PathSlots_Release(D_8038f4f4, e->path);
         e->x4fb = 0;
         e->x4fa = 0;
         SetActive__4PathFb(e->path, 0);

@@ -72,10 +72,10 @@ extern Character *sda_m6838;
 extern signed char sda_m72c4;
 extern f32 sda_m72c8;
 void fn_8020468c(void *, int, Vec4 *at);
-void fn_80098fdc(Entity_8031B72C *, int mode, f32 range);
-void fn_8005cf58(void *);
+void Ent_MEDUSA_BLAST_HitBodies(Entity_8031B72C *, int mode, f32 range);
+void ActiveCharacters_RumbleLong(void *);
 void Entity_remove_from_update_list(Entity_8031B72C *);    /* takes it out of the update list */
-void fn_8005008c(Character *, Entity_8031B72C *, f32, f32);
+void Character_KillToStone(Character *, Entity_8031B72C *, f32, f32);
 }
 /* the character of the tactical module 0x80331764: set at 0x801e0234, cleared by the destructor 0x801e03c4 */
 static inline Character *ModuleCharacter() { return sda_m6838; }
@@ -91,7 +91,7 @@ void Entity_8031B72C::Update() {
     if (!flags4c.b7 && D_80360434[0] > tick_time) {
         fn_8020468c(D_803af484, 0x81, &position);
         tick_time = 1.0f + D_80360434[0];
-        fn_80098fdc(this, 0, radius);
+        Ent_MEDUSA_BLAST_HitBodies(this, 0, radius);
     }
     if (!flags4c.b3) {
         if (D_80360434[0] > effect_time) {
@@ -113,12 +113,12 @@ void Entity_8031B72C::Update() {
                 v->y = camera->position.y - position.y;
                 v->z = camera->position.z - position.z;
                 v->x = camera->position.x - position.x;
-                if (v->x * v->x + v->y * v->y + v->z * v->z < radius * radius) fn_8005cf58(D_80358f58);
+                if (v->x * v->x + v->y * v->y + v->z * v->z < radius * radius) ActiveCharacters_RumbleLong(D_80358f58);
             }
             flags4c.b5 = 1;
             wave = 60.0f * D_80360434[1] + wave;
             if (wave > radius) {
-                fn_80098fdc(this, 1, radius);
+                Ent_MEDUSA_BLAST_HitBodies(this, 1, radius);
                 target = 0;
                 Entity_remove_from_update_list(this);
                 Character *c = ModuleCharacter();
@@ -128,13 +128,13 @@ void Entity_8031B72C::Update() {
                     v->z = c->position.z - position.z;
                     v->y = c->position.y - position.y;
                     v->x = c->position.x - position.x;
-                    fn_8005008c(c, this, 0.0f, radius);
+                    Character_KillToStone(c, this, 0.0f, radius);
                 }
             } else {
-                fn_80098fdc(this, 1, wave);
+                Ent_MEDUSA_BLAST_HitBodies(this, 1, wave);
             }
         } else if (!flags4c.b7 && D_80360434[0] > blast_time) {
-            fn_80098fdc(this, 2, 0.5f * radius);
+            Ent_MEDUSA_BLAST_HitBodies(this, 2, 0.5f * radius);
             flags4c.b7 = 1;
         }
     }

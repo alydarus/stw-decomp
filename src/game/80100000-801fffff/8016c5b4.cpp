@@ -12,7 +12,7 @@ struct KT { int x0; };
 extern "C" char D_803c5b88[];
 extern "C" bool sda_m6b88;
 extern "C" KT sda_m6ba8;
-extern "C" u16 fn_800e8a78(KT *, char *);
+extern "C" u16 NameHashTable_Find(KT *, char *);
 static inline char get(S *s) {
     if (s->x14 == s->x8 && !s->fill()) return -1;
     return *s->x14++;
@@ -62,5 +62,5 @@ extern "C" int fn_8016c5b4(void *a, S *s, u8 cm, u8 *ok) {
     } while (*w == 0 && s->x14 != s->x10);
     if (!cm && !*ok) return -1;
     if (*w == 0) return -1;
-    return (u16)fn_800e8a78(&sda_m6ba8, w);
+    return (u16)NameHashTable_Find(&sda_m6ba8, w);
 }

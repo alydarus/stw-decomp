@@ -13,8 +13,8 @@ extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
 extern char D_802f6288[];
 extern const S2 sda2_m6804;
-extern void fn_800765fc(D2 *, int, int);
-extern int FUN_80077eb8(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
+extern void TextManager_RemoveText(D2 *, int, int);
+extern int Font_PrintText(void *, char *, V3 *, S2 *, C4 *, int, int, float, float);
 void Hide__13Part_800c97a4Fv(O *o) {
     if (o->text_handle != -1) {
         C4 col;
@@ -29,7 +29,7 @@ void Hide__13Part_800c97a4Fv(O *o) {
         col.g = 0;
         col.b = 0;
         col.a = 0;
-        fn_800765fc(&D_80361bf8, o->text_handle, 0);
-        o->text_handle = FUN_80077eb8(D_80361bf8.xc, D_802f6288 + 0x1e6, pp, &sz, &col, 0, 2, 16.0f, 0.0f);
+        TextManager_RemoveText(&D_80361bf8, o->text_handle, 0);
+        o->text_handle = Font_PrintText(D_80361bf8.xc, D_802f6288 + 0x1e6, pp, &sz, &col, 0, 2, 16.0f, 0.0f);
     }
 }

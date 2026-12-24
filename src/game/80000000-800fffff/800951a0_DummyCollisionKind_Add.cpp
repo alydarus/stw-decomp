@@ -42,7 +42,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void fn_8004423c(Character *, ModelTable *, int type, const f32 *size, f32 scale);
+extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
 struct DummyCollisionKind : CharacterKind {
     char p54[0x21c];
     CharacterList list;
@@ -51,6 +51,6 @@ struct DummyCollisionKind : CharacterKind {
 };
 void DummyCollisionKind::Add(Character *c) {
     list.Add(c);
-    fn_8004423c(c, this, type, size, 1.0f);
+    Character_AttachToKind(c, this, type, size, 1.0f);
     c->flags5d1.b7 = 0;
 }

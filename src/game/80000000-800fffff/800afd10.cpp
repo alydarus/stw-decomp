@@ -24,7 +24,7 @@ struct Stream {
     u32 id;
 };
 extern "C" {
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 u8 fn_80264810(Stream *);
 void fn_8018109c(u32 *);
@@ -84,7 +84,7 @@ struct Actor {
     int last_attacker;
     static float FrameTime(int f) { return 0.05f * (float)f; }
     void Play(int m, float from, float r, u8 loop) {
-        if (anim_flags.b0) fn_8007b3ec(timer);
+        if (anim_flags.b0) ActorAnimView_CaptureBlendPose(timer);
         motion = m;
         time = from;
         rate = r;
@@ -170,8 +170,8 @@ extern "C" {
 extern char entities_8035b330[];
 void fn_80046ad0(Actor *);
 u8 FUN_800b07f4(Knockdown *);
-void fn_800b0604(Knockdown *, u8);
-void fn_8009fbf0(char *);
+void Activity_ImpactInAir_GetUp(Knockdown *, u8);
+void Tactics_ClearNegativeMullerCount(char *);
 Entity *EntityManager_get_entity_mapped(char *, u32 id);
 void fn_800afd10(Knockdown *k);
 }
@@ -205,7 +205,7 @@ void fn_800afd10(Knockdown *k) {
     case 0xa7:
         k->sound.Stop();
         if (FUN_800b07f4(k)) k->owner->Rewind();
-        else fn_800b0604(k, 0);
+        else Activity_ImpactInAir_GetUp(k, 0);
         break;
     case 0xa1:
     case 0xa3:
@@ -215,7 +215,7 @@ void fn_800afd10(Knockdown *k) {
         k->owner->last_attacker = 0;
         k->x0.b2 = 1;
         k->x0.b1 = 1;
-        fn_8009fbf0(k->owner->body);
+        Tactics_ClearNegativeMullerCount(k->owner->body);
         {
             Brain *brain = k->owner->brain;
             if (brain && brain->awake) {

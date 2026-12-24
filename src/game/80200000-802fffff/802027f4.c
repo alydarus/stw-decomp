@@ -127,7 +127,7 @@ extern float Rng_float(int *);
 extern int fn_802060c0(int *);
 extern double cos(double);
 extern double sin(double);
-extern u8 fn_8005f108(void *g, V4 *p, V4 *d, float r, Hit *h, void *k, int *out);
+extern u8 Grid_RayNearestHit(void *g, V4 *p, V4 *d, float r, Hit *h, void *k, int *out);
 extern int fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 extern double __frsqrte(double);
 extern float D_804782E0[16];
@@ -190,7 +190,7 @@ inline static float mag2(const V4 *v)
 }
 
 extern void fn_80221a70(char *, V4 *, V4 *, int);
-extern void fn_800e288c(char *);
+extern void Highlight_StartFlash(char *);
 extern void fn_800dfe78(char *, M44 *, float);
 extern char D_8038d9e0[];
 inline static M44 *getm2(E *q)
@@ -272,7 +272,7 @@ void fn_802027f4(O *o, float sp, void *q, A *arr)
         d.y = dy;
         d.w = w;
       }
-      if (fn_8005f108(sda_m7538, (V4 *) (&a->x28), &d, sda2_m43ac, &hit, (void *) 1, 0))
+      if (Grid_RayNearestHit(sda_m7538, (V4 *) (&a->x28), &d, sda2_m43ac, &hit, (void *) 1, 0))
       {
         a->x38 = hit.x0;
         a->x3c = hit.x4;
@@ -308,7 +308,7 @@ void fn_802027f4(O *o, float sp, void *q, A *arr)
       }
     }
   }
-  fn_800e288c(o->x4->xe50);
+  Highlight_StartFlash(o->x4->xe50);
   if ((fn_802060c0(&sda_m6630) % 8) == 0)
   {
     M44 mm;

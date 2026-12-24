@@ -4,7 +4,7 @@
    +0x10 and compared from the same value (fst, no reload). The DOL stores f31 into p.w: the never-set w of the by-value
    temporary (unset read, as in the original).
    Grey-area calls (CONTRIBUTING "Rulings"):
-   - fn_80071450 returns an entity whose slot +0x14c takes four arguments (the Character, 0, 0, &p): of the DOL classes
+   - Grid_FindThingNear returns an entity whose slot +0x14c takes four arguments (the Character, 0, 0, &p): of the DOL classes
      only the family of vtable 0x8033aa88 (entity base 0x80316cf0 -> 0x8031b858 -> 0x8033aa88; Xbox 0x29eb28, whose six
      overrides of that slot end in ret 0x10) has such a slot. Class_v80316cf0 / Class_v8033aa88 are read from those DOL
      vtables up to +0x14c; each slot carries the body the DOL installs (pure slots are 0), argument counts from the Xbox
@@ -65,8 +65,8 @@ void fn_8018109c(H *);
 void fn_8018e504(O *);
 void fn_8018072c(H *, const V4 *);
 void fn_8018ed98(O *);
-Class_v8033aa88 *fn_80071450(char *, const V4 *, u32, f32);
-void fn_8004e4f4(E *);
+Class_v8033aa88 *Grid_FindThingNear(char *, const V4 *, u32, f32);
+void Character_TakeChargeWallDamage(E *);
 void fn_8018e368(O *);
 }
 static inline u8 t0(Q *q, H *h, u32 id) {
@@ -136,9 +136,9 @@ extern "C" void fn_8018df58(O *o) {
         if (o->x4->x1ac == 60 && o->x4->f235.b2) {
             V4 p = o->x4->x14 - o->x4->x1e8 * sda_m7da0;
             p.y += 0.5f;
-            Class_v8033aa88 *x = fn_80071450(sda_m7538, &p, 10, 1.0f);
+            Class_v8033aa88 *x = Grid_FindThingNear(sda_m7538, &p, 10, 1.0f);
             if (x) x->vf14c(o->x4, 0, 0, &p);
-            else fn_8004e4f4(o->x4);
+            else Character_TakeChargeWallDamage(o->x4);
         } else {
             f32 m = d.magXZ2();
             o->x10 = m;

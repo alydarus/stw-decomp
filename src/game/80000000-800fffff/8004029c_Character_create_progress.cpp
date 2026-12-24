@@ -11,11 +11,11 @@ struct Progress;
 struct Meter { int x0; int x4; };
 struct O { char p0[0xbc]; Progress *progress; char pc0[0x4b0]; Meter neighbours; Meter neighbour_dist2; char p580[4]; int neighbour_max; Meter enemies; Meter enemy_dist2; char p598[4]; int enemy_max; };
 extern "C" char D_80315fc8[];
-extern "C" void fn_80049b80(Meter *, int, const char *);
-extern "C" void fn_80049bd8(Meter *);
-extern "C" void fn_80049c1c(Meter *, int, const char *);
-extern "C" void fn_80049c74(Meter *);
-extern "C" Progress *fn_800565a8(Progress *, O *);
+extern "C" void PtrArray_Alloc_character(Meter *, int, const char *);
+extern "C" void PtrArray_Free_character(Meter *);
+extern "C" void PtrArray_Alloc_character_b(Meter *, int, const char *);
+extern "C" void PtrArray_Free_character_b(Meter *);
+extern "C" Progress *PlayerProgress_ctor(Progress *, O *);
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ebbf0
    (a pointer table that survived: 0x80325728) */
@@ -30,19 +30,19 @@ static const char *pixelFormatName[18] = {
 static const char *keyText = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 static inline Progress *NewProgress(O *o) {
     Progress *p = (Progress *)fn_80268b30(760, D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
-    if (p) p = fn_800565a8(p, o);
+    if (p) p = PlayerProgress_ctor(p, o);
     return p;
 }
 extern "C" void fn_8004029c(O *o) {
-    fn_80049c74(&o->enemies);
-    fn_80049bd8(&o->enemy_dist2);
-    fn_80049c74(&o->neighbours);
-    fn_80049bd8(&o->neighbour_dist2);
+    PtrArray_Free_character_b(&o->enemies);
+    PtrArray_Free_character(&o->enemy_dist2);
+    PtrArray_Free_character_b(&o->neighbours);
+    PtrArray_Free_character(&o->neighbour_dist2);
     o->enemy_max = 50;
     o->neighbour_max = 50;
-    fn_80049c1c(&o->enemies, o->enemy_max, 0);
-    fn_80049b80(&o->enemy_dist2, o->enemy_max, 0);
-    fn_80049c1c(&o->neighbours, o->neighbour_max, 0);
-    fn_80049b80(&o->neighbour_dist2, o->neighbour_max, 0);
+    PtrArray_Alloc_character_b(&o->enemies, o->enemy_max, 0);
+    PtrArray_Alloc_character(&o->enemy_dist2, o->enemy_max, 0);
+    PtrArray_Alloc_character_b(&o->neighbours, o->neighbour_max, 0);
+    PtrArray_Alloc_character(&o->neighbour_dist2, o->neighbour_max, 0);
     o->progress = NewProgress(o);
 }

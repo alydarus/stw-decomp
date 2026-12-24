@@ -61,7 +61,7 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-extern void fn_8007bad8(char *, ...);
+extern void Debug_Printf(char *, ...);
 extern void fn_8007bb7c(void);
 static inline void rel(Ring *t) {
     int k;
@@ -94,7 +94,7 @@ static inline Ent *alloc(Ring *t) {
         k++;
         if (k == 10) k = 0;
     } while (k != start);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }

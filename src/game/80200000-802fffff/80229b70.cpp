@@ -50,13 +50,13 @@ extern "C" void fn_80061198(E0 *);
 extern "C" void fn_800611d4(E0 *);
 extern "C" void fn_8006120c(E0 *, int);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" void fn_800d9660(O *);
+extern "C" void RigidBody_Reset(O *);
 extern "C" void fn_8015f5b0(Obj **);
 extern "C" u8 fn_80066434(A *);
-extern "C" void fn_800dc820(int *, int, int);
-extern "C" void fn_800dc870(int *, int, int);
+extern "C" void CollisionGroups_DisableRange(int *, int, int);
+extern "C" void CollisionGroups_EnableRange(int *, int, int);
 static inline void kick(O *o) {
-    fn_800d9660(o);
+    RigidBody_Reset(o);
     o->x54 = 1;
     o->x55 = 1;
     fn_8015f5b0(&o->x8);
@@ -105,6 +105,6 @@ extern "C" void fn_80229b70(A *a) {
         if (a->xb0 == 8) Entity_set_enabled(a->xf0, 0);
         break;
     }
-    if (a->xfc == 6 || !fn_80066434(a)) fn_800dc820(&sda_m70d8, a->xd8, a->xdc);
-    else fn_800dc870(&sda_m70d8, a->xd8, a->xdc);
+    if (a->xfc == 6 || !fn_80066434(a)) CollisionGroups_DisableRange(&sda_m70d8, a->xd8, a->xdc);
+    else CollisionGroups_EnableRange(&sda_m70d8, a->xd8, a->xdc);
 }

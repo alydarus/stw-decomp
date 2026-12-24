@@ -35,7 +35,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" {
 void fn_800845c0(TextureSet *, int index);
-void fn_800e1fa8(Fade *, int);
+void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 }
 static inline void Bind(TextureRef *t) { if (t) fn_800845c0(t->set, t->index); }
@@ -49,7 +49,7 @@ struct CyclopsKind : CharacterKind {
 void CyclopsKind::Draw() {
     if (character && character->flags233.b2) {
         Bind(textures.texture);
-        fn_800e1fa8(&character->fade, 0);
+        CharacterLighting_Apply(&character->fade, 0);
         fn_8020a9b8(&mesh, character->bone_matrices, 1, 0);
     }
 }

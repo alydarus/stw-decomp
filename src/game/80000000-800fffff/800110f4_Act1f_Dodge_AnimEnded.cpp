@@ -11,7 +11,7 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 static inline void playS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = sp;

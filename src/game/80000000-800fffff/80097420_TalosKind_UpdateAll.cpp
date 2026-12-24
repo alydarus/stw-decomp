@@ -19,11 +19,11 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void fn_800471f0(Character *);
+extern "C" void Character_UpdatePose(Character *);
 struct TalosKind : CharacterKind {    /* vtable 0x8031B1D0 */
     Character *character;    /* only one at a time */
     void UpdateAll();    /* vtable slot +0x60 */
 };
 void TalosKind::UpdateAll() {
-    if (character) fn_800471f0(character);
+    if (character) Character_UpdatePose(character);
 }

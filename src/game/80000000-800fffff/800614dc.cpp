@@ -39,7 +39,7 @@ extern G D_80359ce0;
 extern const u32 sda2_m7258;
 extern u32 sda_m7f48;
 extern u32 sda_m7f44;
-char *fn_80075154(char *);
+char *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 void CopyBytes(void *, void *, u32);
@@ -48,7 +48,7 @@ void fn_80268d78(void *);
 void FlipbookArray_Alloc(Set *, u32, char *);
 void ByteSwapMatrix(Mesh *);
 void fn_80061074(Obj *, Mesh *, char *);
-void fn_8007bad8(char *, ...);
+void Debug_Printf(char *, ...);
 void FlipbookPointerArray_Alloc(Obj ***, u32, char *);
 }
 static inline void scpy(char *d, const char *s) {
@@ -99,7 +99,7 @@ extern "C" void fn_800614dc(Set *t) {
     char *mem;
     u32 size;
     u8 ok;
-    if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
+    if (Sections_GetCurrent(D_80361984)) scpy(path, Sections_GetCurrent(D_80361984) + 0x24);
     else scpy(path, &D_802ec9e0[0x1ab]);    /* "" */
     strcat(path, &D_802ec9e0[0x1ac]);    /* "WORLD" */
     ext = D_802ec980;
@@ -137,7 +137,7 @@ extern "C" void fn_800614dc(Set *t) {
         fn_80061074(&t->objs[k], e, D_80359ce0.x18 + e->tex * 0xc);
         if (e->big) cnt++;
     }
-    fn_8007bad8(&D_802ec9e0[0x1cf], n, cnt);    /* "Flipbooks: %d Thinkers: %d\n" */
+    Debug_Printf(&D_802ec9e0[0x1cf], n, cnt);    /* "Flipbooks: %d Thinkers: %d\n" */
     FlipbookPointerArray_Alloc(&t->big, cnt, &D_802ec9e0[0x1eb]);    /* "thinking flipbooks" */
     u32 j = 0;
     e = (Mesh *)((char *)p + roundup(sda_m7f44));

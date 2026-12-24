@@ -36,10 +36,10 @@ static const char *const pre_pool[] = {
 "\nReplay system: allocating replay buffer of %d bytes and validation buffer of %d bytes\n\n",
 "\nReplay system: starting to save replay, checkpoint %d\n\n"
 };
-void fn_8007bad8(const char *, ...);
+void Debug_Printf(const char *, ...);
 int fn_8023ee14(ReplayController *);
 void fn_8023ec8c(ReplayController *r) {
-    fn_8007bad8("\nReplay system: saving replay to file\n\n");
+    Debug_Printf("\nReplay system: saving replay to file\n\n");
     r->header->length = r->pos;
     fn_8023ee14(r);
     r->saving = 0;

@@ -92,8 +92,8 @@ extern const float sda2_m4920;
 extern const float sda2_m4928;
 extern const float sda2_m4978;
 void SetMoveGoal__8ActivityFRC4Vec4(E *, void *);
-void fn_80047150(O *);
-int fn_800495f0(O *, int);
+void Character_MarkInactive(O *);
+int Character_SetHeldMissile(O *, int);
 void Matrix_multiply(M44 *, M44 *, M44 *);
 void fn_801b8fc8(void *, V4 *, O *, int);
 void fn_80204340(void *, int, O *);
@@ -142,7 +142,7 @@ extern "C" void fn_801eccd4(E *e)
   V4 *pp = &p;   /* p and q are accessed only through these pointers */
   V4 *pq = &q;
   if (e->x14->flags233.b1) {
-    fn_80047150(e->owner);
+    Character_MarkInactive(e->owner);
     return;
   }
   if (e->x14->flags239.b5) {
@@ -197,7 +197,7 @@ extern "C" void fn_801eccd4(E *e)
     Pos(&v, Bone(e->owner, 9));
     v.w = uw;
     if (e->x20) return;
-    if (fn_800495f0(e->owner, 0x20) != -1) {
+    if (Character_SetHeldMissile(e->owner, 0x20) != -1) {
       fn_80204340(D_803af484, 0x8b, e->owner);
       fn_801b8fc8(D_803c76ec + 0xac4, &v, e->owner, sda13_m7708);
       e->x24--;

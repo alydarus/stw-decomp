@@ -18,7 +18,7 @@ struct Character {
     char p1b1[0x30c - 0x1b1];
     B8 state30c;
 };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
@@ -27,7 +27,7 @@ struct Activity {
     Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 static inline void loop(Character *o, int id) {
-    if (o->anim_flags.b0) fn_8007b3ec(&o->tm);
+    if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->anim_id = id;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;

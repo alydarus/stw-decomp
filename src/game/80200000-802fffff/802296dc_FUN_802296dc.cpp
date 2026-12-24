@@ -46,8 +46,8 @@ struct Order : Entity {
 };
 extern "C" {
 u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
-void fn_800440ec(Character *, Order *, u8);     /* gives it the order */
-void fn_800498e8(Character *);
+void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
+void Character_ClearUseObject(Character *);
 }
 /* vtable 0x8033a7a4 */
 struct Chest : Entity_8031B858 {
@@ -68,10 +68,10 @@ void Chest::Trigger(Entity *by) {
     if (state == 1) {
         Character *c;
         if (by && (c = by->AsCharacter()) != 0) {
-            if (!fn_80229ae0(this)) fn_800498e8(c);
+            if (!fn_80229ae0(this)) Character_ClearUseObject(c);
             order->Reset();
             order->owner = c;
-            fn_800440ec(c, order, 1);
+            Character_SetOrder(c, order, 1);
         } else {
             v18c();
         }

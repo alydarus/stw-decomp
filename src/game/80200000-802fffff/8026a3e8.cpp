@@ -56,7 +56,7 @@ struct S { int x0, x4, x8; V3 pos; float x18; char q[0x38 - 0x1c]; int x38; int 
 struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j, k, l, m, n, o, q; };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
-extern "C" int fn_8007675c(char *, int, int);
+extern "C" int TextManager_FindText(char *, int, int);
 extern "C" void fn_801cfc58(void *, int, int);
 struct T { char p[0x38]; int x38; int x3c; };
 extern "C" L3_8032fc7c *fn_8026a3e8(T *self, S **argp) {
@@ -68,7 +68,7 @@ extern "C" L3_8032fc7c *fn_8026a3e8(T *self, S **argp) {
     d.e = s->x44;
     d.f = s->x7c;
     d.g = s->x80;
-    d.k = fn_8007675c(D_80361bf8, self->x3c + s->x78, EntityManager_find_text_database((char *)self, s->x70));
+    d.k = TextManager_FindText(D_80361bf8, self->x3c + s->x78, EntityManager_find_text_database((char *)self, s->x70));
     d.h = s->x4c;
     if (d.h == 1) d.h = 10;
     d.i = s->x60;

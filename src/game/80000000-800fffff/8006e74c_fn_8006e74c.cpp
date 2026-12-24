@@ -2,7 +2,7 @@
    Rewrite of a machine-tuned match. Walks the x94 boxes of 0x1c bytes at x90 (object pointer, then min and max
    corners) and passes the point to fn_801cfb40 with the box object for every box that contains it.
    The containment test is a bool helper on the box (the DOL materialises it: li 0 / li 1 / clrlwi.), testing x, then
-   z, then y. The only caller, FUN_800714f0 (0x80071850), passes the same two arguments it passes to fn_8006f200. The point is const: x is read once
+   z, then y. The only caller, Grid_Blast (0x80071850), passes the same two arguments it passes to fn_8006f200. The point is const: x is read once
    before the loop, as in the DOL; without const it is read again in each pass (55 words). */
 #include "match/ctx.h"
 

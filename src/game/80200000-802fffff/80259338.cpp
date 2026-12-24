@@ -48,7 +48,7 @@ extern char D_8035b330[];
 int fn_8006a8f0(void *, Unit *, const void *, int, int, Unit *, u8, int, const void *);
 u8 fn_802596e8(Ring *, int kind);
 char *fn_80043ff4(void *, u32);
-void fn_800440ec(void *, void *, u8);
+void Character_SetOrder(void *, void *, u8);
 void fn_8001e6c4(void *);
 u32 fn_8001e6fc(int, void *);
 void *__ct__10D_8033dfa4FP5OwnerUc(u32, void *, u8);
@@ -99,7 +99,7 @@ int fn_80259338(Ring *ring, u8 countOnly, float r) {
                         if (item && fn_802596e8(ring, u->kind)) {
                             found++;
                             if (!countOnly) {
-                                fn_800440ec(u, item, 1);
+                                Character_SetOrder(u, item, 1);
                                 F8 *body = u->flags24c;
                                 body->a1 = 1;
                                 body->a4 = 1;

@@ -27,15 +27,15 @@ typedef struct {
     char p24[0x50 - 0x24]; void *squad_filter; void *target; Q *object; u8 b5c; char p5d[3];
     V3 slot_pos; char p6c[4]; V4 stand_pos; float slot_yaw;
 } S;
-extern u8 fn_800362b0(S *);
+extern u8 Ent_ACT_ATTACK_INANIMATE_PickTarget(S *);
 extern void Entity_trigger_self(S *);
-extern void fn_800440ec(E *, int, int);
+extern void Character_SetOrder(E *, int, int);
 extern u8 fn_8022f76c(Q *);
 extern void fn_8001e9c0(S24 *, int, int);
 extern u8 fn_8022f000(Q *, V3 *, float *, void *);
 extern double cos(double);
 extern double sin(double);
-extern u8 fn_800edea0(P2 *, V4 *, int, float);
+extern u8 Walk_StepToWaypoint(P2 *, V4 *, int, float);
 extern void fn_8001f218(S24 *, V3 *, int, int);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); }
@@ -47,7 +47,7 @@ static inline void fin(S *s) {
     Entity_trigger_self(s);
     if (s->b1c_40) return;
     if (e->order_cur != s) return;
-    fn_800440ec(e, e->order_default, 1);
+    Character_SetOrder(e, e->order_default, 1);
 }
 static inline void mk(v, x, y, z) V3 *v; float x, y, z; { v->x = x; v->y = y; v->z = z; }
 static inline float fs(float a) { return cos(a); }
@@ -62,13 +62,13 @@ static inline void rot(V3 *v, float a) {
 void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
     Q *q = s->object;
     if (q == 0) {
-        if (s->target == 0 && fn_800362b0(s)) return;
+        if (s->target == 0 && Ent_ACT_ATTACK_INANIMATE_PickTarget(s)) return;
         fin(s);
         return;
     }
     if (q->x34 == 0) {
         if (fn_8022f76c(q)) {
-            if (s->target == 0 && fn_800362b0(s)) return;
+            if (s->target == 0 && Ent_ACT_ATTACK_INANIMATE_PickTarget(s)) return;
             fin(s);
         } else {
             S24 *p = &s->owner->s24c;
@@ -95,7 +95,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
                 s->slot_yaw += 3.1415927f;
                 { P2 *p = &s->owner->walk; p->a = 0xd3; p->b = 0; }
             } else if (s->target == 0) {
-                fn_800362b0(s);
+                Ent_ACT_ATTACK_INANIMATE_PickTarget(s);
             } else {
                 V4 t; V3 *pt;
                 float a = wrap(s->slot_yaw, 6.2831855f);
@@ -107,10 +107,10 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
             }
         }
         if (s->b5c != 0) {
-            if (fn_800edea0(&s->owner->walk, &s->stand_pos, 0x10, 1.0f)) {
+            if (Walk_StepToWaypoint(&s->owner->walk, &s->stand_pos, 0x10, 1.0f)) {
                 fn_8001f218(&s->owner->s24c, &s->slot_pos, 0x31, 0);
             }
-        } else if (fn_800edea0(&s->owner->walk, &s->stand_pos, 0x10, h)) {
+        } else if (Walk_StepToWaypoint(&s->owner->walk, &s->stand_pos, 0x10, h)) {
             S24 *p = &s->owner->s24c;
             if (p->x8 != 0x6c) fn_8001e9c0(p, 0x1a, 0);
         }

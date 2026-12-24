@@ -17,7 +17,7 @@ struct AnimPlayer {
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
 struct Character;
-extern "C" void fn_8005633c(Character *);
+extern "C" void Character_PutAwayBow(Character *);
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -57,7 +57,7 @@ Activity_80311690::~Activity_80311690() {
     owner->flags5d0.b6 = 0;
     owner->state30c.b0 = 0;
     if (x14 == 2) {
-        fn_8005633c(owner);
+        Character_PutAwayBow(owner);
         owner->x5cc = 0;
         owner->progress->b6 = 0;
     }

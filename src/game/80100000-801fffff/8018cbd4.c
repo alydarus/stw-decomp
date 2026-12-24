@@ -15,7 +15,7 @@ typedef struct E {
 typedef struct { char p[0x2c]; E *x2c; } B;
 typedef struct { char p[0x2c]; E *x2c; B *x30; char p34[0xf8 - 0x34]; void *xf8; char pfc[0x11a - 0xfc]; s8 x11a; } A;
 extern void *sda_m7538;
-extern u8 fn_8005ffbc(void *, V4 *, V4 *, int, f32, int);
+extern u8 Grid_RayBlocked(void *, V4 *, V4 *, int, f32, int);
 extern void fn_8018cee0(A *, E *);
 extern double atan2(double, double);
 extern double cos(double);
@@ -58,7 +58,7 @@ void fn_8018cbd4(A *a, u8 flag) {
                     dir.y = -3.0f;
                     dir.z = 15.0f;
                     roty(&dir, ang);
-                    if (fn_8005ffbc(sda_m7538, &p, &dir, 2, 0.5f, 0)) res = 1;
+                    if (Grid_RayBlocked(sda_m7538, &p, &dir, 2, 0.5f, 0)) res = 1;
                 }
             }
         }

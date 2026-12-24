@@ -12,7 +12,7 @@ template<class ActorType>
 static inline void play(ActorType *e, int id, f32 start, f32 spd, u8 loop)
 {
     if (e->anim.looping)
-        fn_8007b3ec(&e->anim);
+        ActorAnimView_CaptureBlendPose(&e->anim);
     e->anim.clip_id = id;
     e->anim.time = start;
     e->anim.speed = spd;

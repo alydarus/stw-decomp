@@ -24,11 +24,11 @@ struct Gd {
 char p[0x2a];
 u8 x2a;
 };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
-extern "C" void *fn_8005650c(struct Character *);
-extern "C" void fn_80056324(struct Character *);
-extern "C" G8 *fn_8005cf7c(void *);
+extern "C" void *Character_GetAimTarget(struct Character *);
+extern "C" void Character_TakeOutBow(struct Character *);
+extern "C" G8 *ActiveCharacters_GetPlayerStick(void *);
 extern "C" int Rng_int(int *, int);
 extern char D_80358f58[];
 extern Gd D_803a7ed0;
@@ -77,7 +77,7 @@ u8 q7 : 1;
     u8 s0 : 1;
 u8 s1 : 1;
     void start(int id, f32 d) {
-        if (k0) fn_8007b3ec(anim);
+        if (k0) ActorAnimView_CaptureBlendPose(anim);
         anim_id = id;
         anim_time = d;
         anim_rate = 1.0f;
@@ -124,8 +124,8 @@ Der_803116a4::Der_803116a4(Character *o, int m) : Mid_8031bc48(o, m) {
         o->s1 = 1;
         a = 0x20;
     } else if (x10 == 2) {
-        if (fn_8005650c(o) == 0) {
-            f32 v = fn_8005cf7c(D_80358f58)->x8;
+        if (Character_GetAimTarget(o) == 0) {
+            f32 v = ActiveCharacters_GetPlayerStick(D_80358f58)->x8;
             f32 w = v;
             if (D_803a7ed0.x2a & 1) {
                 w = -v;
@@ -142,7 +142,7 @@ Der_803116a4::Der_803116a4(Character *o, int m) : Mid_8031bc48(o, m) {
         } else {
             a = 0x6c;
         }
-        fn_80056324(o);
+        Character_TakeOutBow(o);
         o->progress->b1 = 1;
     } else if (x10 == 0) {
         if (o->skeleton->x78 && Rng_int(&sda_m6630, 1) == 0) {

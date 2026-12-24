@@ -71,11 +71,11 @@ extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 extern int sda_m662c;             /* random seed */
 extern f32 D_8031b068[];          /* face weights */
 void fn_800845c0(void *, int);
-void fn_80090cfc(TheSpartanKind *, int, ModelSet **, ModelSet **);
+void TheSpartanKind_SelectHeldModels(TheSpartanKind *, int, ModelSet **, ModelSet **);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, u32, int, int);
-f32 *fn_8003f468(FaceAnim *, f32);
-int fn_8007c128(int *);
+f32 *AnimClip_SampleByteTracks(FaceAnim *, f32);
+int Random_next(int *);
 f32 Random_float(int *);
 void fn_802733ec(FaceSet *, Mtx44 *, f32 *, int);
 
@@ -107,7 +107,7 @@ void TheSpartanKind_Draw(TheSpartanKind *kind) {
     weapon = kind->character->weapon_kind;
     side = 0;
     main = 0;
-    fn_80090cfc(kind, weapon, &main, &side);
+    TheSpartanKind_SelectHeldModels(kind, weapon, &main, &side);
     texture = sda_m72d4;
     if (texture) fn_800845c0(texture->set, texture->index);
     face = kind->character->skeleton->face_anim;
@@ -122,12 +122,12 @@ void TheSpartanKind_Draw(TheSpartanKind *kind) {
         if (texture) fn_800845c0(texture->set, texture->index);
     }
     if (has_face) {
-        src = fn_8003f468(kind->character->skeleton->face_anim, kind->character->anim_time);
+        src = AnimClip_SampleByteTracks(kind->character->skeleton->face_anim, kind->character->anim_time);
         cnt = kind->faces.count;
         lim = ((Skeleton *)kind->base.skeletons[(u8)weapon])->face_anim->count;
         for (i = 0; i < cnt; i++) {
             if (i < lim) D_8031b068[i] = src[i];
-            else if (fn_8007c128(&sda_m662c) % 50 == 0) D_8031b068[i] = Random_float(&sda_m662c);
+            else if (Random_next(&sda_m662c) % 50 == 0) D_8031b068[i] = Random_float(&sda_m662c);
         }
         fn_802733ec(&kind->faces, Bones(kind->character), D_8031b068, 0);
     }

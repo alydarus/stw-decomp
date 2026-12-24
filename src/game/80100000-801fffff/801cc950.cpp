@@ -14,7 +14,7 @@ struct M33c { char p[0x30]; u8 x30h : 1; u8 x30 : 7; u8 x31; };
 struct M188 { char p[0x33c]; M33c *x33c; };
 struct Q { char p[6]; u16 uid; };
 struct Own;
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 struct Own {
     char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char xe0[0x188 - 0xe0];
@@ -28,7 +28,7 @@ struct Own {
     char p237[0x30c - 0x237];
     u8 q0 : 1; u8 q1 : 1; u8 q2 : 1; u8 q3 : 1; u8 q4 : 1; u8 q5 : 1; u8 q6 : 1; u8 q7 : 1;
     void start(f32 d) {
-        if (k0) fn_8007b3ec(xe0);
+        if (k0) ActorAnimView_CaptureBlendPose(xe0);
         anim_id = 0xcc;
         x198 = d;
         anim_rate = 1.0f;

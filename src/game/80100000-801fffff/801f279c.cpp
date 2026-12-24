@@ -78,7 +78,7 @@ extern "C" s8 sda_m66fa;
 extern "C" u8 sda_m7ffc;
 extern "C" u16 sda_m7ff4;
 extern "C" f32 sda_m7ce0;
-extern "C" void fn_800ec86c(Pan *, const char *, ...);
+extern "C" void DebugLine_Print(Pan *, const char *, ...);
 extern "C" void __register_global_object(Pan *, void *, char *);
 extern "C" void __dt__4LineFv(void);
 extern "C" void fn_801f48d4(f32 *, f32, f32, f32);
@@ -115,14 +115,14 @@ void fn_801f279c(O *o) {
     if (D_803a64dc.x66) {
         int trans = o->camera->x5c->f34() ? 1 : 0;
         u8 clip = o->camera->x60->f14();
-        fn_800ec86c(&clipPanel, "clip:%d  trans:%d", clip ? 1 : 0, trans);
+        DebugLine_Print(&clipPanel, "clip:%d  trans:%d", clip ? 1 : 0, trans);
         {
             f32 y = o->x3c, x = o->x38;
-            fn_800ec86c(&aPanel, "A y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->x28, o->x2c, o->x30);
+            DebugLine_Print(&aPanel, "A y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->x28, o->x2c, o->x30);
         }
         {
             f32 y = o->x54, x = o->x50;
-            fn_800ec86c(&dPanel, "D y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->x40, o->x44, o->x48);
+            DebugLine_Print(&dPanel, "D y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->x40, o->x44, o->x48);
         }
     }
     if (D_803a64dc.x6f) {
@@ -145,7 +145,7 @@ void fn_801f279c(O *o) {
             if (hold < 0) sda_m7ce0 -= 2.0f * step;
         }
         sda_m7ce0 = clamp(sda_m7ce0, -2.0f, 2.0f);
-        fn_800ec86c(&valuePanel, "%1.2f", sda_m7ce0);
+        DebugLine_Print(&valuePanel, "%1.2f", sda_m7ce0);
         fn_801f48d4(&o->pivot_x, 6.05f, sda_m7ce0, 14.0f);
     }
 }

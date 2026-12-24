@@ -15,15 +15,15 @@ extern void *sda13_m7504;
    passes here. */
 typedef struct { char pad[0x20]; int x20; char pad2[8]; int x2c; char pad3[4]; s32 kind; } P;
 typedef struct { P *p; } S;
-void fn_8005b298(G *, int);
-void fn_80043c9c(void *, int);
+void ActiveCharacters_SetVipMode(G *, int);
+void Character_Freeze(void *, int);
 void fn_8028f2d4(S *, int);
 void fn_801f7000(void *);
 void fn_801b9844(void *);
-void fn_80055dfc(void *);
+void Character_ClearRageAndInvisible(void *);
 void fn_8006a8c4(void *);
 void fn_80217314(void *);
-void fn_8005b4f4(G *, int);
+void ActiveCharacters_ForceFrameWait(G *, int);
 void fn_802001dc(void *);
 void Stop__9ParticlesFv(void *);
 void fn_801bd9a4(void *);
@@ -31,18 +31,18 @@ void fn_800dfb0c(void *);
 void Hide__7DisplayFv(void *);
 void fn_8028f0ac(S *s, P *p) {
     s->p = p;
-    fn_8005b298(&D_80358f58, p->x20);
-    fn_80043c9c(D_80358f58.o, p->kind == 2);
+    ActiveCharacters_SetVipMode(&D_80358f58, p->x20);
+    Character_Freeze(D_80358f58.o, p->kind == 2);
     fn_8028f2d4(s, p->x2c);
     fn_801f7000(D_803d5988);
     fn_801b9844(D_803c76ec);
     switch (p->kind) {
     case 1: case 0: break;
     case 2:
-        fn_80055dfc(D_80358f58.o);
+        Character_ClearRageAndInvisible(D_80358f58.o);
         fn_8006a8c4(D_8035b330);
         fn_80217314(g_world->x74);
-        fn_8005b4f4(&D_80358f58, 1);
+        ActiveCharacters_ForceFrameWait(&D_80358f58, 1);
         fn_802001dc(&D_803d6c24[0]);
         fn_802001dc(&D_803d6c24[1]);
         fn_802001dc(&D_803d6c24[2]);

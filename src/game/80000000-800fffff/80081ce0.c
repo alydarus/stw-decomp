@@ -30,8 +30,8 @@ extern void RenderState_apply(int);
 extern void GXSetZCompLoc(int);
 extern void GXSetZMode(int, int, int);
 extern void GXSetBlendMode(int, int, int, int);
-extern void fn_8007d4b0(unsigned int mode);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(unsigned int mode);
+extern void RenderState_SetTextureStages(int);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXSetVtxDesc(int, int);
@@ -70,10 +70,10 @@ void fn_80081ce0(u8 r, u8 g, u8 b, u8 a) {
     sda_m7458 = 0;
     if (sda_m744c != 2) {
         if (sda_m744c != 0) {
-            fn_8007d4b0(sda_m744c);
+            RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
-        fn_8007df54(2);
+        RenderState_SetTextureStages(2);
         sda_m744c = 2;
     }
     GXClearVtxDesc();

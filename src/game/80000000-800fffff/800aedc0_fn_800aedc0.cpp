@@ -154,13 +154,13 @@ double atan2(double, double);
 f32 fabsf_ptr(f32 *);
 void fn_800af584(int *first_anim, int back);
 void SetMoveGoal__8ActivityFRC4Vec4(Act_800aedc0 *a, const V4 *goal);
-void fn_8007b3ec(void *anim);
+void ActorAnimView_CaptureBlendPose(void *anim);
 void FUN_800abb38(void *anim, void *anim2);
 void *fn_8015e8dc(Character *c, u32 kind);
 void fn_801806ac(H *h, void *item);
 void fn_80180b20(H *h, const V4 *pos);
-void fn_80040524(Character *c);
-void fn_800404ac(Character *c);
+void Character_RumbleLong(Character *c);
+void Character_RumbleShort(Character *c);
 }
 
 #define TWO_PI 6.2831855f
@@ -199,7 +199,7 @@ static inline u8 mostly_up(const V4 *up)
 static inline void play_frames(Character *c, AnimId id, f32 start, f32 rate, int frames)
 {
     if (c->anim_flags.b80)
-        fn_8007b3ec(c->anim);
+        ActorAnimView_CaptureBlendPose(c->anim);
     c->anim_id = id;
     c->anim_time = start;
     c->anim_rate = rate;
@@ -336,7 +336,7 @@ extern "C" void fn_800aedc0(Act_800aedc0 *a, const V4 *from, Character *attacker
     c->flags234.b80 = 1;
     c->byte240 = 0;
     if (a->owner->char_type == CT_THE_SPARTAN)
-        fn_80040524(a->owner);
+        Character_RumbleLong(a->owner);
     if (attacker && attacker->char_type == CT_THE_SPARTAN)
-        fn_800404ac(attacker);
+        Character_RumbleShort(attacker);
 }

@@ -18,7 +18,7 @@ typedef struct Order {
     void *target;
 } Order;
 
-void fn_800e786c(struct CombatManager *, int, int, int);
+void CombatManager_SetTarget(struct CombatManager *, int, int, int);
 
 void fn_801d8b34(Order *order, void *target, u8 first)
 {
@@ -32,6 +32,6 @@ void fn_801d8b34(Order *order, void *target, u8 first)
         match = 1;
     }
     if (match) {
-        fn_800e786c(order->owner->combat_mgr, 0, 1, 0);
+        CombatManager_SetTarget(order->owner->combat_mgr, 0, 1, 0);
     }
 }

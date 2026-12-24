@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef float f32;
 struct Character;
 struct CombatManager;
-extern "C" void fn_800e6fec(CombatManager *, Character *);
+extern "C" void CombatManager_OnAttackedBy(CombatManager *, Character *);
 struct Character {
     char p0[0x548];
     CombatManager *combat_mgr;
@@ -23,5 +23,5 @@ struct Tactics {
 };
 void Tactics::CountX34(Character *by) {
     x34++;
-    if (owner->combat_mgr) fn_800e6fec(owner->combat_mgr, by);
+    if (owner->combat_mgr) CombatManager_OnAttackedBy(owner->combat_mgr, by);
 }

@@ -11,7 +11,7 @@ extern char D_8031ccf0[];
 extern char D_8031cd00[];
 extern u8 sda_m627a;
 extern TT *sda_m62a8;
-extern void fn_8004bd64(E *, int, int, int, int);
+extern void Character_TakeImpact(E *, int, int, int, int);
 static inline O *body(O *o, int z) {
     if (o != 0) {
         int off;
@@ -27,7 +27,7 @@ static inline O *body(O *o, int z) {
             zero = i;
             for (; i < 0x32; i++, off += 4) {
                 E *e = t->e[i];
-                if (e != 0 && !e->f233.b3) fn_8004bd64(e, 8, ((TT *)t)->xc8, e->h31a, 0);
+                if (e != 0 && !e->f233.b3) Character_TakeImpact(e, 8, ((TT *)t)->xc8, e->h31a, 0);
                 t->e[i] = (E *)zero;
             }
         }

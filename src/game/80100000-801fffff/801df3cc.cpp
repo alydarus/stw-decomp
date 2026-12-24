@@ -47,12 +47,12 @@ typedef struct Attack {
 } Attack;
 
 extern "C" {
-void fn_80023c68(Attack *);
-void fn_8002312c(Attack *);
-void fn_80023bec(Attack *);
-void fn_80023c28(Attack *);
-void fn_80025044(Attack *);
-void fn_80025504(Attack *);
+void CombatActivity_SetState5(Attack *);
+void CombatActivity_FollowTarget(Attack *);
+void CombatActivity_SetState3(Attack *);
+void CombatActivity_SetState4(Attack *);
+void CombatActivity_PlaySwingSound(Attack *);
+void CombatActivity_StartWeaponTrail(Attack *);
 void fn_801df59c(Attack *);
 }
 
@@ -74,30 +74,30 @@ extern "C" void fn_801df3cc(Attack *attack)
 
     switch (attack->state) {
     case 2:
-        fn_80025504(attack);
+        CombatActivity_StartWeaponTrail(attack);
         if (attack->swing) {
-            fn_8002312c(attack);
+            CombatActivity_FollowTarget(attack);
         }
         if (move->format == 1 && attack->owner->anim_time >= 0.05f * (f32)move->wind) {
-            fn_80023bec(attack);
-            fn_80025044(attack);
+            CombatActivity_SetState3(attack);
+            CombatActivity_PlaySwingSound(attack);
         }
         break;
     case 3:
         if (move->format == 1) {
             if (attack->swing && attack->state == 3) {
-                fn_8002312c(attack);
+                CombatActivity_FollowTarget(attack);
             }
             fn_801df59c(attack);
             if (attack->owner->anim_time >= move->length) {
-                fn_80023c28(attack);
+                CombatActivity_SetState4(attack);
             }
         }
         break;
     case 4:
         if (move->format == 1) {
             if (owner->anim_time >= 0.05f * (f32)move->hold) {
-                fn_80023c68(attack);
+                CombatActivity_SetState5(attack);
             }
             fn_801df59c(attack);
         }

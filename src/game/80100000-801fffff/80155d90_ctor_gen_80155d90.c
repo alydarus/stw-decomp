@@ -14,7 +14,7 @@ typedef struct Act14 {
     f32 x14;
 } Act14;
 typedef struct Owner54 { u8 x0[0x54]; f32 x54; } Owner54;
-void fn_80048ac4(AIChar *, int);
+void Character_SetAllianceGroup(AIChar *, int);
 void __dt__8ActivityFv(Act14 *, int);
 Act14 *fn_80155d90(Act14 *p) {
     if (p != 0) {
@@ -22,7 +22,7 @@ Act14 *fn_80155d90(Act14 *p) {
         p->owner->flags233.b6 = 1;
         p->owner->flags236.b5 = 0;
         ((Owner54 *)p->owner)->x54 = p->x14;
-        fn_80048ac4(p->owner, 9);
+        Character_SetAllianceGroup(p->owner, 9);
         __dt__8ActivityFv(p, 0);
     }
     return p;

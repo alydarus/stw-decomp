@@ -15,7 +15,7 @@ extern "C" int sda_m7f08;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" int stricmp(const char *, const char *);
-extern "C" int fn_800766cc(void **, void *);
+extern "C" int TextManager_AddDatabase(void **, void *);
 extern "C" char D_802edc2c[];    /* "globals" at +0x929 */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -73,7 +73,7 @@ extern "C" int EntityManager_find_text_database(EntityManager *m, u32 id) {
     m->text_names.push(id);
     {
         TextDatabase *q = new TextDatabase(D_80361bf8[0], m->names + id, 1);
-        m->text_database_indices.push(fn_800766cc(D_80361bf8, q));
+        m->text_database_indices.push(TextManager_AddDatabase(D_80361bf8, q));
     }
     { u32 k = m->text_names.n - 1; return m->text_database_indices.data[k]; }
 }

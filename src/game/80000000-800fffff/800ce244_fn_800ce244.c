@@ -28,15 +28,15 @@ typedef struct EntityManager { char p0[0x3ee0]; int x3ee0; char p3ee4[0x3f50 - 0
 extern D800ce244 D_80361bf8;
 extern EntityManager D_8035b330;
 extern G800ce244 D_803a64dc;
-extern void fn_800765fc(D800ce244 *, int, int);
-extern void fn_8007772c(f32, f32);
-extern int FUN_80077eb8(T800ce244 *, char *, V4 *, P800ce244 *, int *, int, int, f32, f32);
-extern void fn_80077738(void);
+extern void TextManager_RemoveText(D800ce244 *, int, int);
+extern void Font_SetVerticalClip(f32, f32);
+extern int Font_PrintText(T800ce244 *, char *, V4 *, P800ce244 *, int *, int, int, f32, f32);
+extern void Font_ResetVerticalClip(void);
 
 static inline void sub_800ce244(E800ce244 *e, u8 v) {
     e->x34 = v;
     if (e->x4 != -1) {
-        fn_800765fc(&D_80361bf8, e->x4, 0);
+        TextManager_RemoveText(&D_80361bf8, e->x4, 0);
         e->x4 = -1;
     }
     if (e->x0 && e->x34 && !D_803a64dc.x65) {
@@ -49,13 +49,13 @@ static inline void sub_800ce244(E800ce244 *e, u8 v) {
         c.z = e->x10.z;
         c.w = e->x10.w;
         a = e->x28 / 2.0f;
-        fn_8007772c(1.0f + (c.y - a), c.y + (f32)e->x20.x4 - a - 2.0f);
+        Font_SetVerticalClip(1.0f + (c.y - a), c.y + (f32)e->x20.x4 - a - 2.0f);
         col = D_8035b330.x3ee0;
         r = e->x20;
         c.y = c.y - e->x30;
         r.x4 = 0x1e0;
-        e->x4 = FUN_80077eb8(D_80361bf8.xc[0], e->x0, &c, &r, &col, 0, 2, e->x28, 0.0f);
-        fn_80077738();
+        e->x4 = Font_PrintText(D_80361bf8.xc[0], e->x0, &c, &r, &col, 0, 2, e->x28, 0.0f);
+        Font_ResetVerticalClip();
     }
 }
 

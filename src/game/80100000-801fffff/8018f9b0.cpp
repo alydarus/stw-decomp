@@ -17,11 +17,11 @@ extern char D_8038d280[];
 extern char D_80359ce0[];
 extern char D_8035b330[];
 extern char *sda_m7504;
-void fn_800d9660(Q *);
+void RigidBody_Reset(Q *);
 void fn_8015f5b0(Lis **);
 double cos(double);
 double sin(double);
-void fn_800cc378(void *, void *);
+void HealthBars_Remove(void *, void *);
 void fn_80061198(Q2 *);
 void fn_800611d4(Q2 *);
 void *EntityManager_get_entity_mapped(void *, int);
@@ -29,7 +29,7 @@ void Entity_set_enabled(void *, u8);
 }
 static inline void B(unsigned int i) {
     Q *q = &(*(Q **)D_8038d280)[i];
-    fn_800d9660(q);
+    RigidBody_Reset(q);
     q->x54 = 1;
     q->x55 = 1;
     fn_8015f5b0(&q->x8);
@@ -93,7 +93,7 @@ void O::Reset() {
     x1a0 = xc4;
     if (xc4 == 0) x1a0 = 10;
     if (x1b0) {
-        fn_800cc378(sda_m7504 + 0xcd4, this);
+        HealthBars_Remove(sda_m7504 + 0xcd4, this);
         x1b0 = 0;
     }
     if (xe8) {

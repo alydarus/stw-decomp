@@ -8,8 +8,8 @@ typedef struct Entity_8033FF08 {
     int x14;
 } Entity_8033FF08;
 extern char D_8038D3C8[];
-void fn_800dc40c(void *, int);
+void GameState_SwitchLevel(void *, int);
 
 void fn_8028dac0(Entity_8033FF08 *e) {
-    fn_800dc40c(D_8038D3C8, e->x14);
+    GameState_SwitchLevel(D_8038D3C8, e->x14);
 }

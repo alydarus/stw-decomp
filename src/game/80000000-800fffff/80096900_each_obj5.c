@@ -2,14 +2,14 @@
 /* AresKind: updates every character of the kind (as UpdateAll of the other kinds, 80096444). */
 #include "match/character_kind.h"
 
-void FUN_800473c8(void *);
+void Character_UpdatePoseVariant2(void *);
 
 void fn_80096900(AresKind *kind) {
     int i;
     if (kind->count != 0) {
         for (i = 0; i < 5; i++) {
             void *character = kind->characters[i];
-            if (character != 0) FUN_800473c8(character);
+            if (character != 0) Character_UpdatePoseVariant2(character);
         }
     }
 }

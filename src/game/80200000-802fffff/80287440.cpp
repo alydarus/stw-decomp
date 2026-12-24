@@ -26,7 +26,7 @@ struct Owner : OwnerV {
     struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; } *stats; char pad7[0x4fa - 0x314]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
     void *order_next; void *combat_mgr; char pad7c[0x5d0 - 0x54c]; B8 f5d0; B8 f5d1;
 };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
@@ -39,7 +39,7 @@ extern void *sda13_m7708;
 extern "C" {
 void fn_801edaac(void *, int);
 void fn_801472a8(void *, int);
-void fn_800404ac(void *);
+void Character_RumbleShort(void *);
 double atan2(double, double);
 u8 Rage_is_active(void *);
 void fn_801ee260(void *);
@@ -48,7 +48,7 @@ struct D_8033fa34;
 extern "C" void fn_80287a78(D_8033fa34 *);
 extern "C" void fn_80287b88(D_8033fa34 *);
 static inline void Play(Owner *o, int anim, float start_t) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->anim_id = anim;
     o->anim_time = start_t;
     o->anim_rate = 0.0f;
@@ -83,7 +83,7 @@ D_8033fa34::D_8033fa34(Owner *o, float f, Owner *t) : Activity(o, 0x2a) {
     x18 = 0.0f;
     x1c = f;
     fn_801472a8(D_803a871c, 7);
-    if (t->v44() || o->v44()) fn_800404ac(sda13_m7708);
+    if (t->v44() || o->v44()) Character_RumbleShort(sda13_m7708);
     Face(o, target);
     if (Rage_is_active(o->power)) fn_801ee260(o->power);
     fn_80287a78(this);

@@ -17,12 +17,12 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 extern "C" int Rng_int(void *, int);
 extern int sda_m6630;
 extern float sda_m8000;
 struct Pool { char buf[0x81c]; int used;
-    void *Alloc(int n) { int o = used; used += n; if (used >= 0x81c) { fn_8007bad8("Fatal Error - out of character memory pool data: this character type needs at least %d\n", used); return 0; } return buf + o; } };
+    void *Alloc(int n) { int o = used; used += n; if (used >= 0x81c) { Debug_Printf("Fatal Error - out of character memory pool data: this character type needs at least %d\n", used); return 0; } return buf + o; } };
 inline void *operator new(size_t n, Pool *p) { return p->Alloc(n); }
 struct T6 { char p[0x6a]; signed char missile_rof; };
 struct Character { char p[0x310]; T6 *stats; char q[0x620 - 0x314]; Pool pool; };

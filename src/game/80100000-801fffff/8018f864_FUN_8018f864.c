@@ -15,11 +15,11 @@ typedef struct {
 } Ballista3;
 
 extern char D_8038D280[];
-int fn_800d9fe0(void *, int, const char *, int, int, void *, int);
+int RigidBodies_Create(void *, int, const char *, int, int, void *, int);
 
 void fn_8018f864(Ballista3 *ballista) {
     if (ballista->hasRigidBody) {
-        ballista->bodyIndex = fn_800d9fe0(D_8038D280, ballista->worldIndex,
+        ballista->bodyIndex = RigidBodies_Create(D_8038D280, ballista->worldIndex,
                                           ballista->bodyName, 4, 0, ballista->parent, 0);
     }
 }

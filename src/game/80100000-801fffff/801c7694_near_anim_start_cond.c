@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 typedef struct Act65 { AIBits x0; u8 x1[3]; AIChar *owner; u8 x8[0x29 - 8]; u8 x29; } Act65;
-void fn_8007b3ec(u8 *);
+void ActorAnimView_CaptureBlendPose(u8 *);
 void FUN_800abb38(u8 *, u8 *);
 void fn_801c7694(Act65 *p) {
     AIChar *q;
@@ -12,7 +12,7 @@ void fn_801c7694(Act65 *p) {
         p->x0.b1 = 1;
     }
     q = p->owner;
-    if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+    if (q->anim_flags.b0 != 0) ActorAnimView_CaptureBlendPose(q->anim);
     q->anim_id = 0x1A;
     q->anim_time = 0.0f;
     q->anim_rate = 1.0f;

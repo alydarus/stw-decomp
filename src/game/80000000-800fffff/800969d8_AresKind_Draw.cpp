@@ -38,7 +38,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" {
 void fn_800845c0(TextureSet *, int index);
-void fn_800e1fa8(Fade *, int);
+void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void fn_8020b398(SkinnedMesh *, Matrix44 *bones, int, u8, u8);
 }
@@ -66,7 +66,7 @@ void AresKind::Draw() {
                 } else {
                     Bind(textures.texture);
                 }
-                fn_800e1fa8(&c->fade, 0);
+                CharacterLighting_Apply(&c->fade, 0);
                 fn_8020a9b8(&bodyStandard, c->bone_matrices, 1, 0);
                 fn_8020a9b8(&bodyShiney, c->bone_matrices, 1, 0);
                 if (!drawAsStone) Bind(extraTextures.texture);

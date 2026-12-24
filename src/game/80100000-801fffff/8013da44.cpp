@@ -65,7 +65,7 @@ typedef struct O {
 extern "C" {
 extern f32 D_804782E0[16];
 extern u8 attacker_in_front_of(Y *, void *, float);
-extern u8 fn_8003af04(A *, float *, float);
+extern u8 Character_IsFacingPoint(A *, float *, float);
 extern void fn_8008cd7c(void *, float *, float);
 extern u8 fn_80066434(W *);
 extern float fabsf_ptr(float *);
@@ -171,7 +171,7 @@ extern "C" u8 fn_8013da44(O *o) {
         Sq(&l1);
         diff = l1 - My_sqrtf(e2.x * e2.x + e2.y * e2.y + e2.z * e2.z);
     }
-    if (fn_8003af04(o->host, &o->goal_pos_x, 0.9f) && diff > -1.0f) return 0;
+    if (Character_IsFacingPoint(o->host, &o->goal_pos_x, 0.9f) && diff > -1.0f) return 0;
     {
         B *b = o->navigator;
         A *a = o->host;

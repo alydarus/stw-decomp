@@ -11,7 +11,7 @@ struct E { char pad0[8]; Q *obj; u8 vc; char padd[7]; float *matrix; char pad18[
 struct T { E *tab; int pad[4]; };
 struct O { char pad0[0xb4]; int index; };
 extern "C" T D_8038d280;
-extern "C" void fn_800d9660(E *);
+extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(Q **);
 extern "C" void fn_80230484(O *, int);
 extern "C" void fn_8023019c__12Ent_KICKABLEFv(O *o) {
@@ -19,7 +19,7 @@ extern "C" void fn_8023019c__12Ent_KICKABLEFv(O *o) {
     fn_80230484(o, 1);
     e = &D_8038d280.tab[o->index];
     float w;
-    fn_800d9660(e);
+    RigidBody_Reset(e);
     e->v54 = 1;
     e->v55 = 1;
     fn_8015f5b0(&e->obj);

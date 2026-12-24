@@ -30,7 +30,7 @@ extern char D_803d5988[];
 u8 fn_801f71c4(void *);
 int fn_801f71b8(void *);
 void fn_801f7104(void *, Unit *, Unit *, int);
-void fn_8007b3ec(Anim *);
+void ActorAnimView_CaptureBlendPose(Anim *);
 void FUN_800abb38(Anim *, Anim *);
 void fn_801cc26c(Charge *c);
 double atan2(double, double);
@@ -64,7 +64,7 @@ void fn_801cc26c(Charge *c)
                     t = 0.05f * (f32)s->hold;
                     k = u->anim_id;
                     if (u->f1b0.b0)
-                        fn_8007b3ec(&u->anim);
+                        ActorAnimView_CaptureBlendPose(&u->anim);
                     u->anim_id = k;
                     u->time = t;
                     u->rate = 1.0f;

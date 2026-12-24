@@ -138,7 +138,7 @@ static inline struct Slot *Post(struct Ring *r, int type) {
         }
         i += 1; if (i == 10) i = 0;
     } while (i != st);
-    { const char *msg = "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"; fn_8007bad8(msg); fn_8007bb7c(); }
+    { const char *msg = "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"; Debug_Printf(msg); fn_8007bb7c(); }
     return 0;
 }
 static inline struct Slot *Send(struct Ring *r, int type) {

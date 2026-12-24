@@ -49,7 +49,7 @@ extern f32 sda_m7528;
 extern void fn_80237fa4(T *, V4 *);
 extern u8 fn_80237ef8(T *, int *);
 extern u8 fn_80239728(T *, int);
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 void fn_8023788c(T *t, V3 *pos) {
     f32 az, ax;
@@ -95,7 +95,7 @@ void fn_8023788c(T *t, V3 *pos) {
                 else sp = 0.800000011920929f;
             }
             p = t->x4;
-            if (p->anim_flags.b0) fn_8007b3ec(p->xe0);
+            if (p->anim_flags.b0) ActorAnimView_CaptureBlendPose(p->xe0);
             p->anim_id = o;
             p->anim_time = st;
             p->anim_rate = sp;

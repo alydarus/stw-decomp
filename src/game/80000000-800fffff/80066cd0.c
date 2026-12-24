@@ -48,15 +48,15 @@ extern int sda_m7290;
 extern u16 sda_m7f20;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
-extern E *fn_80075154(char *);
+extern E *Sections_GetCurrent(char *);
 extern void strcat(char *, const char *);
-extern int fn_8009be6c(void *, char *);
+extern int Parser_LoadTextureList(void *, char *);
 extern void fn__1OFPvPCc(void *, u16 *, char *);
 extern void LoadEffectList__6ParserFPCc(void *, char *);
-extern u32 fn_8009cb7c(void *);
+extern u32 Parser_GetEffectCount(void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern int Get__6ParserFi(void *, u32);
-extern void *fn_8009cc08(void *, int, char *, int *);
+extern void *Parser_LoadEffect(void *, int, char *, int *);
 extern void fn_80199a60(S18 *, SC *);
 extern void *fn_8006ba4c(void *);
 extern void fn_801ab1a0(void *, SC *);
@@ -83,22 +83,22 @@ void fn_80066cd0(T *t) {
     u32 k;
     u32 i;
     void *p;
-    if (fn_80075154(D_80361984)) {
-        scpy(buf, fn_80075154(D_80361984)->name);
+    if (Sections_GetCurrent(D_80361984)) {
+        scpy(buf, Sections_GetCurrent(D_80361984)->name);
     } else {
         scpy(buf, "");
     }
     strcat(buf, "PARTICLES\\");
-    r = fn_8009be6c(t->particle_parser, buf);
+    r = Parser_LoadTextureList(t->particle_parser, buf);
     if (r != 0xffff) sda_m7290 = r;
     fill(arr);
     fn__1OFPvPCc(t->particle_parser, arr, buf);
     LoadEffectList__6ParserFPCc(t->particle_parser, buf);
-    list = fn_80268b30((fn_8009cb7c(t->particle_parser) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    list = fn_80268b30((Parser_GetEffectCount(t->particle_parser) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     cnt = 0;
-    for (k = 0; k < fn_8009cb7c(t->particle_parser); k++) {
+    for (k = 0; k < Parser_GetEffectCount(t->particle_parser); k++) {
         int id = Get__6ParserFi(t->particle_parser, k);
-        list[cnt] = fn_8009cc08(t->particle_parser, id, buf, &tmp);
+        list[cnt] = Parser_LoadEffect(t->particle_parser, id, buf, &tmp);
         cnt++;
     }
     list[cnt] = 0;

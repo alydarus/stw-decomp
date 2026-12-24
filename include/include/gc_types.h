@@ -2,7 +2,7 @@
 typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct Vec4 { float x, y, z, w; } Vec4;
-typedef struct AnimPlayer { uchar data[0xa8]; } AnimPlayer;   /* embedded in Character at +0xe0, ctor FUN_8003be44, start FUN_800abb38, stop FUN_8007b3ec */
+typedef struct AnimPlayer { uchar data[0xa8]; } AnimPlayer;   /* embedded in Character at +0xe0, ctor FUN_8003be44, start FUN_800abb38, stop ActorAnimView_CaptureBlendPose */
 typedef struct Character Character;
 /* Activity: polymorphic in-place state object.  Character+0x24c holds one at a time (0x80 bytes of storage);
    starting a new activity = vtbl[2](this,1) [destroy] then placement-construct the new class (FUN_80010508 etc.). */

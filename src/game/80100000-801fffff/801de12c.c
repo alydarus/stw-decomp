@@ -7,12 +7,12 @@ typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0x44]; u8 phys_enabled; char p45[0xe0 - 0x45]; char anim[0x194 - 0xe0]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id; struct F8 f1b0; } A;
 typedef struct { u16 b0 : 1, b1 : 1, b2 : 1, b3 : 3, f6 : 4, r : 6; char p2[2]; A *owner; } O;
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
-extern void fn_80023f44(O *);
+extern void CombatActivity_SetState8(O *);
 static inline void setanim(A *a, int id) {
     int k;
-    if (a->f1b0.a0) fn_8007b3ec(a->anim);
+    if (a->f1b0.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = id;
     a->anim_time = 0.0f;
     a->anim_rate = 1.0f;
@@ -52,7 +52,7 @@ void fn_801de12c(O *o) {
         setanim(a, 0x1a);
         o->b2 = 1;
         o->b1 = 1;
-        fn_80023f44(o);
+        CombatActivity_SetState8(o);
         break;
     }
 }

@@ -125,7 +125,7 @@ static inline E *take(Q *q)
         j++;
         if (j == 10) j = 0;
     } while (j != st);
-    fn_8007bad8(D_802fbac8 + 0x172);
+    Debug_Printf(D_802fbac8 + 0x172);
     fn_8007bb7c();
     return 0;
 }

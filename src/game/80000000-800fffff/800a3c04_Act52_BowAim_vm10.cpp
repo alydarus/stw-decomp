@@ -11,8 +11,8 @@ struct AnimPlayer {
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
 extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
-extern "C" void fn_8007b3ec(AnimPlayer *);
-extern "C" void fn_8005633c(Character *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void Character_PutAwayBow(Character *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 struct Character {
     char p0[0xbc];
@@ -22,7 +22,7 @@ struct Character {
     char p1b4[0x418];
     int loaded_missile;
     void Play(int id, f32 speed, bool loop) {
-        if (anim.flags.b7) fn_8007b3ec(&anim);
+        if (anim.flags.b7) ActorAnimView_CaptureBlendPose(&anim);
         anim.id = id;
         anim.time = 0.0f;
         anim.speed = speed;
@@ -59,7 +59,7 @@ void Act52_BowAim::AnimEnded() {
     switch (c->anim.id) {
     case 110:
         c->Play(0, 1.0f, true);
-        fn_8005633c(owner);
+        Character_PutAwayBow(owner);
         owner->loaded_missile = 0;
         owner->progress->b6 = 0;
         flags.b6 = 1;

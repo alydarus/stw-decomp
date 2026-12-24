@@ -2,7 +2,7 @@
    AI-generated. Pick-up activity tick by phase: 0 waits until the owner's clip is within 0.2 of its end, then
    moves to phase 1 and posts the owner position raised by one unit; 1 posts the item position once near the end
    (0.1) unless another item is held; 2 counts the wait down by the frame time, then restarts anim 0, hands the
-   item to fn_80045e44, sets phase 3 and the activity flag bits, or posts the item when within 0.1.
+   item to Character_Teleport, sets phase 3 and the activity flag bits, or posts the item when within 0.1.
    Evidence: two r13 guard bytes (-0x68cc/-0x68c4) with lfs 0.2/0.1 = function-local statics; the
    +0.0 additions are kept in the DOL, i.e. read from a local up vector (a 0.0f literal folds them away: 187
    words); slot +0x98 is the 37th virtual after the two-word vtable header; anim restart = the play inline shape
@@ -70,9 +70,9 @@ struct Pickup : Activity {
 extern "C" {
 extern char *sda_m69c0;
 extern f32 D_80360434[];
-void fn_8007b3ec(AnimState *);
+void ActorAnimView_CaptureBlendPose(AnimState *);
 void FUN_800abb38(Tm *, AnimState *);
-void fn_80045e44(Owner *, const V4 *, u8);
+void Character_Teleport(Owner *, const V4 *, u8);
 int fn_8023c474(char *, const V4 *);
 void fn_801cba40(Pickup *a);
 }
@@ -80,7 +80,7 @@ void fn_801cba40(Pickup *a);
 static inline void play(Owner *o, int anim)
 {
     if (o->state.ab.playing)
-        fn_8007b3ec(&o->state);
+        ActorAnimView_CaptureBlendPose(&o->state);
     o->state.anim = anim;
     o->state.time = 0.0f;
     o->state.rate = 1.0f;
@@ -134,7 +134,7 @@ void fn_801cba40(Pickup *a)
         a->wait -= D_80360434[1];
         if (a->wait <= 0.0f) {
             play(a->owner, 0);
-            fn_80045e44(a->owner, a->item->where(), 1);
+            Character_Teleport(a->owner, a->item->where(), 1);
             a->phase = 3;
             a->owner->hold.holding = 0;
             a->flags.f5 = 1;

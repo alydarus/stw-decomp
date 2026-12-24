@@ -44,9 +44,9 @@ void Entity_set_enabled(Ent_VOICEOVER *, int);
 void fn_80066840(Ent_VOICEOVER *);
 void Entity_remove_from_update_list(Ent_VOICEOVER *);
 void Show__8MessagesFPCciUif(char *, int, int, u32, float);
-void fn_800c6d2c(char *, Entity *);
+void Radar_MarkSpeaker(char *, Entity *);
 void Remove__8MessagesFPCci(char *, int, int);
-void fn_800c6fdc(char *, Entity *);
+void Radar_UnmarkSpeaker(char *, Entity *);
 }
 extern "C" void fn_801d1bf0(Ent_VOICEOVER *voiceover) {
     if (fn_80066434(voiceover) && !voiceover->active) {
@@ -73,7 +73,7 @@ extern "C" void fn_801d1bf0(Ent_VOICEOVER *voiceover) {
         }
         if (sda_m6888 == voiceover) {
             if (near) Show__8MessagesFPCciUif(sda_m7504 + 0x1ac8, voiceover->text, 1, voiceover->priority, (float)voiceover->frames * sda_m7528);
-            if (voiceover->show_speaker && voiceover->speaker) fn_800c6d2c(sda_m7504 + 0x1f8, voiceover->speaker);
+            if (voiceover->show_speaker && voiceover->speaker) Radar_MarkSpeaker(sda_m7504 + 0x1f8, voiceover->speaker);
         }
     } else if (!fn_80066434(voiceover) && voiceover->active) {
         voiceover->start_sound = 0;
@@ -83,7 +83,7 @@ extern "C" void fn_801d1bf0(Ent_VOICEOVER *voiceover) {
         if (sda_m6888 == voiceover) {
             sda_m6888 = 0;
             Remove__8MessagesFPCci(sda_m7504 + 0x1ac8, voiceover->text, 1);
-            if (voiceover->show_speaker && voiceover->speaker) fn_800c6fdc(sda_m7504 + 0x1f8, voiceover->speaker);
+            if (voiceover->show_speaker && voiceover->speaker) Radar_UnmarkSpeaker(sda_m7504 + 0x1f8, voiceover->speaker);
         }
     }
 }

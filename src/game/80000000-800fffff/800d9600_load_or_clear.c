@@ -14,13 +14,13 @@ typedef struct RigidBody {    /* 0xa4 bytes, 800d92b8 */
     u8 x99;
     char p9a[0xa4 - 0x9a];
 } RigidBody;
-void fn_800d906c(RigidBody *);
+void RigidBody_Pose(RigidBody *);
 
 void fn_800d9600(RigidBody *body, Matrix *matrix) {
     if (matrix != 0) {
         body->matrix = *matrix;
         body->has_matrix = 1;
-        fn_800d906c(body);
+        RigidBody_Pose(body);
     } else {
         body->has_matrix = 0;
     }

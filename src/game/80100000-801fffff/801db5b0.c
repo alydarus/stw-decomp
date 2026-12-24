@@ -52,16 +52,16 @@ typedef struct Attack {
     u8 ticks;
 } Attack;
 
-void fn_80025f8c(Attack *);
+void CombatActivity_CheckBlocked(Attack *);
 void fn_801db824(Attack *);
 void fn_801db8bc(Attack *);
-void fn_80025504(Attack *);
-void fn_8002312c(Attack *);
-void fn_80023bec(Attack *);
-void fn_80025044(Attack *);
+void CombatActivity_StartWeaponTrail(Attack *);
+void CombatActivity_FollowTarget(Attack *);
+void CombatActivity_SetState3(Attack *);
+void CombatActivity_PlaySwingSound(Attack *);
 u8 fn_801dbb80(Attack *, int);
-void fn_80023c28(Attack *);
-void fn_80023c68(Attack *);
+void CombatActivity_SetState4(Attack *);
+void CombatActivity_SetState5(Attack *);
 
 void fn_801db5b0(Attack *attack)
 {
@@ -71,7 +71,7 @@ void fn_801db5b0(Attack *attack)
         attack->target = NULL;
     }
     move = attack->owner->skeleton->anim_data[attack->owner->anim_id];
-    fn_80025f8c(attack);
+    CombatActivity_CheckBlocked(attack);
     switch (attack->state) {
     case 0:
         fn_801db824(attack);
@@ -80,29 +80,29 @@ void fn_801db5b0(Attack *attack)
         fn_801db8bc(attack);
         break;
     case 2:
-        fn_80025504(attack);
+        CombatActivity_StartWeaponTrail(attack);
         if (attack->swing) {
-            fn_8002312c(attack);
+            CombatActivity_FollowTarget(attack);
         }
         if (attack->owner->anim_time >= 0.05f * (f32)move->wind) {
-            fn_80023bec(attack);
-            fn_80025044(attack);
+            CombatActivity_SetState3(attack);
+            CombatActivity_PlaySwingSound(attack);
         }
         break;
     case 3:
         if (attack->swing && attack->state == 3) {
-            fn_8002312c(attack);
+            CombatActivity_FollowTarget(attack);
         }
         fn_801dbb80(attack, 0);
         if (attack->owner->anim_time >= move->length) {
-            fn_80023c28(attack);
+            CombatActivity_SetState4(attack);
         }
         break;
     case 4:
         if (attack->owner->anim_time >= 0.05f * (f32)move->hold) {
             Character *owner = attack->owner;
             owner->b01 = owner->b04 = owner->b02 = 0;
-            fn_80023c68(attack);
+            CombatActivity_SetState5(attack);
         }
         break;
     case 5:

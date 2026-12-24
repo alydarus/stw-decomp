@@ -192,23 +192,23 @@ struct Grab : Activity {
 };
 
 extern "C" {
-void fn_8002312c(Grab *t);
-void fn_80023bec(Grab *t);
-void fn_80023c28(Grab *t);
-void fn_80023c68(Grab *t);
+void CombatActivity_FollowTarget(Grab *t);
+void CombatActivity_SetState3(Grab *t);
+void CombatActivity_SetState4(Grab *t);
+void CombatActivity_SetState5(Grab *t);
 void fn_801dee5c(Grab *t);
 void fn_801dfc78(Progress *p);
 void fn_801dfbfc(Progress *p);
 void fn_801dfbbc(Progress *p, f32 part);
-void FUN_8005363c(Character *c, Character *by);
-void fn_8007b3ec(AnimPlayer *p);
+void Character_DieFromFinisher(Character *c, Character *by);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
 void FUN_800abb38(AnimPlayer *p, AnimPlayer *from);
 }
 
 static inline void loop_anim(Character *c, int id, f32 rate)
 {
     if (c->anim.flags.b0)
-        fn_8007b3ec(&c->anim);
+        ActorAnimView_CaptureBlendPose(&c->anim);
     c->anim.clip_id = id;
     c->anim.time = 0.0f;
     c->anim.rate = rate;
@@ -238,13 +238,13 @@ extern "C" void fn_801de6e0(Grab *t)
         break;
     case 2:
         if (t->track.b0)
-            fn_8002312c(t);
+            CombatActivity_FollowTarget(t);
         if (t->owner->anim.time >= 0.05f * (f32)clip->full)
-            fn_80023bec(t);
+            CombatActivity_SetState3(t);
         break;
     case 3: {
         if (t->track.b0)
-            fn_8002312c(t);
+            CombatActivity_FollowTarget(t);
         f32 time = t->owner->anim.time;
         f32 last = clip->last;
         if (time >= last) {
@@ -255,11 +255,11 @@ extern "C" void fn_801de6e0(Grab *t)
                 if (dist2(t->target->anim.bone_matrices->pos(), points[1]) < 2.25f) {
                     fn_801dee5c(t);
                 } else {
-                    fn_80023c28(t);
+                    CombatActivity_SetState4(t);
                     t->missed = 1;
                 }
             } else {
-                fn_80023c28(t);
+                CombatActivity_SetState4(t);
                 t->missed = 1;
             }
         } else {
@@ -269,7 +269,7 @@ extern "C" void fn_801de6e0(Grab *t)
     }
     case 4:
         if (t->owner->anim.time >= 0.05f * (f32)clip->end)
-            fn_80023c68(t);
+            CombatActivity_SetState5(t);
         break;
     case 1:
         if (t->owner->anim.time >= clip->last) {
@@ -285,13 +285,13 @@ extern "C" void fn_801de6e0(Grab *t)
                 t->target = 0;
         }
         if (!t->target) {
-            fn_80023c68(t);
+            CombatActivity_SetState5(t);
             t->missed = 1;
             t->flags.b2 = 1;
             t->flags.b1 = 1;
             loop_anim(t->owner, 0x1a, 1.0f);
         } else if (t->owner->anim.time >= clip->last) {
-            FUN_8005363c(t->target, t->owner);
+            Character_DieFromFinisher(t->target, t->owner);
             t->flags.state = 8;
             t->owner->flags5d0.b3 = 0;
         }

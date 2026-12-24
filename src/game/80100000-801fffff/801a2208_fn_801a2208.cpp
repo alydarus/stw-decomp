@@ -1,6 +1,6 @@
 /* fn_801a2208 @ 801a2208  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (no byte-offset pointer arithmetic, no float-array
-   pun). Three-handle twin of fn_800dd26c: stores the pool and the id, then for each of three channels
+   pun). Three-handle twin of TorchEffect_Init: stores the pool and the id, then for each of three channels
    computes the UV rectangle (tile 1 first, then tile 3) through fn_8019a8f8, allocates a handle (8019a390),
    keeps its low half and the decoded item, and copies the rectangle into the item's slot of the UV block
    at +0x100. Keeps +4 of the first and the last item, sets the range vector at +0x50 to

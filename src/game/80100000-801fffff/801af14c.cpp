@@ -74,7 +74,7 @@ extern "C" void fn_8018072c(char *, P *);
 extern "C" void fn_801b1948(O *, int);
 extern "C" int fn_80214f50(char *, P *, int, float, float);
 extern "C" void fn_801b84e0(O *, V4 *, P *, V4 *, float);
-extern "C" void fn_80040aac(Ob *, int, float);
+extern "C" void Character_NotifyIncomingMissile(Ob *, int, float);
 extern "C" int fn_80194e68(void *, P *, int);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
@@ -172,7 +172,7 @@ extern "C" void fn_801af14c(O *o) {
             p->x18 = r.z;
             p->x1c = r.w;
             p->x38 = (float)atan2(p->x10, p->x18);
-            fn_80040aac(p->x44, p->x40->vb0(), p->x38);
+            Character_NotifyIncomingMissile(p->x44, p->x40->vb0(), p->x38);
             if (p->x68 == 2) {
                 p->b64.b0 = 1;
                 if (p->x70 == -1) {

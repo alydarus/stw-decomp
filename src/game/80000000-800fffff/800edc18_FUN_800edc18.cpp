@@ -40,11 +40,11 @@ struct Actor {
 };
 extern "C" {
 extern int sda_m7030;
-void fn_80049058(Actor *, int, V3 *, f32);
+void Character_StartMoveByGait(Actor *, int, V3 *, f32);
 int fn_800ed0f0(int *, Actor *, V3 *, bool, f32);
 void fn_8001e79c(Anim *, int);
 void fn_8001fe58(Anim *, f32, int);
-void fn_80048e18(Actor *, int);
+void Character_StartIdle(Actor *, int);
 }
 struct Walk {
     int x0;
@@ -69,7 +69,7 @@ u8 Walk::StepTo(V3 *pos, bool stop, int kind, int arg, f32 f)
     if (state == 0) {
         Actor *a = actor;
         if (a->walking && !a->goal.InBox(*pos, 0.1f)) a->walking = 0;
-        fn_80049058(a, kind, pos, 0.1f);
+        Character_StartMoveByGait(a, kind, pos, 0.1f);
         state = 1;
     }
     if (state == 1) {
@@ -89,7 +89,7 @@ u8 Walk::StepTo(V3 *pos, bool stop, int kind, int arg, f32 f)
     }
     if (state == 3) {
         if (actor->activity.x0_20) {
-            fn_80048e18(actor, arg);
+            Character_StartIdle(actor, arg);
             state = 4;
         }
     }

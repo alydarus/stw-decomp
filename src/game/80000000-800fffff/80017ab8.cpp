@@ -42,7 +42,7 @@ extern "C" double atan2(double, double);
 extern "C" float sda_m8000;
 extern "C" float D_80360434[];
 /* returns whether the owner now has the wanted direction (the DOL tests the low byte, 0x80017d78) */
-extern "C" u8 fn_80043b9c(Character *, float, float);
+extern "C" u8 Character_TurnBy(Character *, float, float);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -89,7 +89,7 @@ void Activity_turn::fn_80017ab8() {
         }
     }
     if (lim > 0.0f) {
-        if (fn_80043b9c(owner, ang, lim)) {
+        if (Character_TurnBy(owner, ang, lim)) {
             flags.b2 = 1;
             flags.b1 = 1;
         }

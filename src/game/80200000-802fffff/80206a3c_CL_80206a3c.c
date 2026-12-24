@@ -41,11 +41,11 @@ extern char D_803AF484[];
 extern int sda13_m69c0;
 extern struct Actor *sda13_m7708;
 void fn_80046ad0(int);
-void fn_80053c74(int);
+void Character_SpawnGibs(int);
 void SetActive__4PathFb(void *, int);
 void fn_800a0f10(int);
-void fn_800e309c(void *, void *);
-void fn_800e7584(int);
+void PathSlots_Release(void *, void *);
+void CombatManager_StopModules(int);
 void fn_801465ec(int, void *);
 void fn_80204340(int, int, int);
 int fn_8027ff3c(int, int, f32, int);
@@ -55,7 +55,7 @@ void fn_80206a3c(struct Obj *obj)
     struct Actor *actor;
     fn_800a0f10((int)obj->actor->v310);
     actor = obj->actor;
-    fn_800e309c(D_8038F4F4, actor->v450);
+    PathSlots_Release(D_8038F4F4, actor->v450);
     actor->v4fb = 0;
     actor->v4fa = 0;
     SetActive__4PathFb(actor->v450, 0);
@@ -67,7 +67,7 @@ void fn_80206a3c(struct Obj *obj)
     actor->v4c7.b6 = 0;
     actor->v4e0 = 0;
     if (obj->actor->v548 != 0)
-        fn_800e7584((int)obj->actor->v548);
+        CombatManager_StopModules((int)obj->actor->v548);
     actor = obj->actor;
     if (actor->v520 != 0 && actor != sda13_m7708)
         fn_801465ec((int)actor->v520, actor);
@@ -77,7 +77,7 @@ void fn_80206a3c(struct Obj *obj)
     if (obj->flags54.b2 && !obj->flags54.b1) {
         actor = obj->actor;
         if (actor->vc4 != 52) {
-            fn_80053c74((int)actor);
+            Character_SpawnGibs((int)actor);
         } else {
             fn_80204340((int)D_803AF484, 141, (int)actor);
             fn_8027ff3c(sda13_m69c0 + 212, 0, 1.0f, (int)obj->actor);

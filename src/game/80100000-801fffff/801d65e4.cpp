@@ -15,7 +15,7 @@ extern "C" u8 fn_801d820c(void *, Tgt *);
 extern "C" void fn_80066840(T *);
 struct T;
 extern "C" u8 fn_80066434(T *);
-extern "C" void fn_800498e8(Tgt *);
+extern "C" void Character_ClearUseObject(Tgt *);
 struct T {
     char p[0x48]; float split_y; char p4c[0xa4 - 0x4c]; char list[0x10]; B8 fb4;
     void f(Arg *a);
@@ -44,7 +44,7 @@ void T::f(Arg *a) {
             if (o->pos_y > split_y) o->f56c.b0 = 0; else o->f56c.b0 = 1;
             fn_80066840(this);
         }
-        fn_800498e8(o);
+        Character_ClearUseObject(o);
     }
 }
 

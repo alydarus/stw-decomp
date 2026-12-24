@@ -22,7 +22,7 @@ extern Pl *sda_m7708;
 extern G1 D_8035b330;
 extern G2 D_803c2e54;
 int Character_GetAttackDamage(Ent *, short *, short *, int);
-void fn_800404ac(Ent *);
+void Character_RumbleShort(Ent *);
 unsigned int fn_802060e0(void *);
 void fn_8006a9e4(void *, void *, void *, int, int, int, int);
 }
@@ -66,7 +66,7 @@ u8 Obj::Do(Src *s, u8 b, u8 a) {
     }
     setHit(n, e);
     if (n && e) {
-        if (e->char_type == 0) fn_800404ac(e);
+        if (e->char_type == 0) Character_RumbleShort(e);
         if (x38) x38->notify(x24, 0);
     }
     if (x34 == 0) {

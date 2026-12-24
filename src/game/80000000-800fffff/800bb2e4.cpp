@@ -77,13 +77,13 @@ extern "C" f32 sda_m7e98;
 struct Cf0 { u8 a; u16 b; u16 c; f32 d; int e; f32 f; u8 g; Cf0() {} Cf0(const Cf0 &s) : a(s.a), b(s.b), c(s.c), d(s.d), e(s.e), f(s.f), g(s.g) {} };
 struct Src { Cf0 cfg; H *pos; H *dir; Src(const Cf0 &c, H *a, H *b) : cfg(c), pos(a), dir(b) {} };
 extern "C" Cf0 D_8038d084;
-extern "C" void fn_800bc058(void *, V4 *, V4 *, const Src *, void *);
+extern "C" void DustParticle_Init(void *, V4 *, V4 *, const Src *, void *);
 inline void E::emit(const V4 &base, const Src &s) {
     for (int i = 0, n = s.dir->n; n != 0 && cnt < max; n--, i++) {
         V4 p = base;
         if (s.pos) { V3 v = s.pos->p[i]; p.x += v.x; p.y += v.y; p.z += v.z; }   /* offset copied first: DOL loads all three parts (0x800bb5ac-b4) before the adds */
         V4 dir = s.dir->p[i];
-        fn_800bc058(xc[cnt], &p, &dir, &s, x10);
+        DustParticle_Init(xc[cnt], &p, &dir, &s, x10);
         cnt++;
     }
 }

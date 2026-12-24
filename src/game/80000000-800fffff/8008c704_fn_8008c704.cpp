@@ -48,7 +48,7 @@ struct Path {
 extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern void *D_80478748;
-u8 fn_800b74b4(Cell *, const V3 *, Hit_8008c704 *, int, f32);
+u8 HullSet_FindContaining(Cell *, const V3 *, Hit_8008c704 *, int, f32);
 }
 
 static inline void x19080(f32 x, f32 z, u32 *ix, u32 *iz) {
@@ -63,7 +63,7 @@ extern "C" s16 fn_8008c704(const Path *o, const V3 *p) {
     u32 iz;
     x19080(v.x, v.z, &ix, &iz);
     Hit_8008c704 h;
-    if (fn_800b74b4(&static_cast<Grid *>(D_80478748)->cells[ix][iz], &v, &h, 3, 0.0f)) {
+    if (HullSet_FindContaining(&static_cast<Grid *>(D_80478748)->cells[ix][iz], &v, &h, 3, 0.0f)) {
         return h.x1a;
     }
     return -1;

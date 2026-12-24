@@ -22,7 +22,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" void FUN_8008e874(ModelTable *, int type, f32 *scale);
-extern "C" void fn_8004423c(Character *, ModelTable *, int type, const f32 *size, f32 scale);
+extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
 struct Kind_8031B3D8 : CharacterKind {
     char p54[0x654];
     Character *character;    /* only one at a time */
@@ -32,6 +32,6 @@ void Kind_8031B3D8::Add(Character *c) {
     f32 scale;
     FUN_8008e874(this, 9, &scale);
     character = c;
-    fn_8004423c(character, this, 9, size, scale);
+    Character_AttachToKind(character, this, 9, size, scale);
     character->flags5d1.b7 = 0;
 }

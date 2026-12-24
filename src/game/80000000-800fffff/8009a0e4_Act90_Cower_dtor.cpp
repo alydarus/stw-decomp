@@ -33,8 +33,8 @@ struct Activity {
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
 extern "C" char D_80358F58[];
-extern "C" u8 fn_8004adf0(Character *, int, void *);
-extern "C" void fn_8005c524(void *, Character *, int);
+extern "C" u8 Character_TakeSimpleDamage(Character *, int, void *);
+extern "C" void ActiveCharacters_RestoreFromStone(void *, Character *, int);
 struct Act90_Cower : Activity {    /* vtable 0x8031B718 */
     char p10[0xc];
     int char_type;    /* of the owner, saved by the constructor */
@@ -46,7 +46,7 @@ Act90_Cower::~Act90_Cower() {
     owner->EndLock();
     owner->flags234.b7 = 0;
     owner->flags236.b2 = 0;
-    if (!owner->order_next->flags54.b2) fn_8004adf0(owner, 0, 0);
+    if (!owner->order_next->flags54.b2) Character_TakeSimpleDamage(owner, 0, 0);
     owner->flags23a.b1 = 0;
-    fn_8005c524(D_80358F58, owner, char_type);
+    ActiveCharacters_RestoreFromStone(D_80358F58, owner, char_type);
 }

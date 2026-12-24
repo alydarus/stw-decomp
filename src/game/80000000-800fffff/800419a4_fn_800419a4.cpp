@@ -60,7 +60,7 @@ struct O {
     }
 };
 extern "C" f32 sda_m8000;
-extern "C" int fn_80041418(O *o, f32 dt, V4 *v, u8 flag, O *t);
+extern "C" int Character_ReactToCollision(O *o, f32 dt, V4 *v, u8 flag, O *t);
 
 void fn_800419a4(O *o, f32 dt, f32 s) {
     int kind = o->char_type;
@@ -93,10 +93,10 @@ void fn_800419a4(O *o, f32 dt, f32 s) {
             w += q * s03;
         }
         V4 u = w * o->stats->x8;
-        hit |= fn_80041418(o, dt, &u, 0, t);
+        hit |= Character_ReactToCollision(o, dt, &u, 0, t);
     }
     if (hit) {
         V4 c(0.0f, 4.0f, 6.0f);
-        fn_80041418(t, dt, &c, 1, o);
+        Character_ReactToCollision(t, dt, &c, 1, o);
     }
 }

@@ -35,7 +35,7 @@ extern "C" {
 extern f32 D_80360434[];
 extern char D_8035b330[];
 extern World D_803cc540;
-int fn_8007bad8(const char *, ...);
+int Debug_Printf(const char *, ...);
 void fn_8007bb7c(void);
 void fn_8006ae48(void *, Unit *, char *, int, int, f32);
 void fn_8025fd10(Boss *);
@@ -124,7 +124,7 @@ static inline Msg *allocMsg(MsgQueue *q, int type) {
         i++;
         if (i == 10) i = 0;
     } while (i != start);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }

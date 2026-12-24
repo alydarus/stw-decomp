@@ -62,11 +62,11 @@ void fn_80204340(char *fx, int id, Ch *c);
 void fn_802585cc(void *fx, int id);
 void fn_8015a14c(int sound, const Vec3 *pos, int a);
 void fn_8020100c(char *fx, Ch *c, Ch *by);
-u8 fn_8005331c(Ch *c, Ch *by);
+u8 Character_TakeFinishingHit(Ch *c, Ch *by);
 void fn_8015a470(Ch *c);
-void fn_8007b3ec(AnimState *t);
+void ActorAnimView_CaptureBlendPose(AnimState *t);
 void FUN_800abb38(AnimState *t, AnimState *from);
-void fn_80023c68(Grab *g);
+void CombatActivity_SetState5(Grab *g);
 
 static inline void set_anim(Ch *c, int id, int loop)
 {
@@ -120,17 +120,17 @@ void fn_801dee5c(Grab *g)
         }
     } else {
         g->target->f5d0.b3 = 0;
-        if (fn_8005331c(g->target, g->owner)) {
+        if (Character_TakeFinishingHit(g->target, g->owner)) {
             Ch *o;
             t = g->target;
             if (!t->f23a.b6) fn_8015a470(g->owner);
             else if (!t->f233.b1) fn_8015a14c(0x42, &t->pos, 0);
             o = g->owner;
-            if (o->anim.f1b0.b0) fn_8007b3ec(&o->anim);
+            if (o->anim.f1b0.b0) ActorAnimView_CaptureBlendPose(&o->anim);
             set_anim(o, 0x47, 1);
             g->phase = 7;
         } else {
-            fn_80023c68(g);
+            CombatActivity_SetState5(g);
         }
     }
 }

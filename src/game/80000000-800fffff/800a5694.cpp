@@ -3,14 +3,14 @@
 #include "match/ctx.h"
 
 #include "match/FP/bitf1t/act1a.h"
-extern "C" int fn_800495f0(Owner *, int);
+extern "C" int Character_SetHeldMissile(Owner *, int);
 struct D_8031bbe4 : Activity { float x10; D_8031bbe4(Owner *o); virtual void d0(); };
 D_8031bbe4::D_8031bbe4(Owner *o) : Activity(o, 91) {
     x10 = 0.0f;
     o->f30c.b5 = 1;
     f2 = 0;
     f1 = 0;
-    fn_800495f0(o, 8);
+    Character_SetHeldMissile(o, 8);
     loop(o, 0xdc);
 }
 void use_d(Owner *o) { new D_8031bbe4(o); }

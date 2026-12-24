@@ -11,8 +11,8 @@ typedef struct {
     Character *character;
 } TheSpartanKind;
 
-void fn_800471f0(Character *);
+void Character_UpdatePose(Character *);
 
 void TheSpartanKind_UpdateAll(TheSpartanKind *kind) {
-    fn_800471f0(kind->character);
+    Character_UpdatePose(kind->character);
 }

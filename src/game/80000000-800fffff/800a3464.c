@@ -6,9 +6,9 @@ typedef unsigned char u8;
 typedef struct X { char p[8]; float flaming_arrows; } X;
 typedef struct O { char p[0xbc]; X *progress; char pc0[4]; int char_type; char pc8[0x5cc - 0xc8]; int loaded_missile; } O;
 typedef struct P { int x0; O *owner; } P;
-extern u8 fn_8005670c(X *);
-extern void fn_80056694(X *, O *);
-extern void fn_80056720(X *);
+extern u8 PlayerProgress_HasArrowEffect(X *);
+extern void PlayerProgress_StartArrowEffect(X *, O *);
+extern void PlayerProgress_StopArrowEffect(X *);
 static inline void body(P *p, u8 f) {
     u8 r;
     if (p->owner->loaded_missile == 8) {
@@ -18,9 +18,9 @@ static inline void body(P *p, u8 f) {
         }
         if (t) f = 1;
     }
-    r = fn_8005670c(p->owner->progress);
-    if (f && !r) fn_80056694(p->owner->progress, p->owner);
-    else if (!f && r) fn_80056720(p->owner->progress);
+    r = PlayerProgress_HasArrowEffect(p->owner->progress);
+    if (f && !r) PlayerProgress_StartArrowEffect(p->owner->progress, p->owner);
+    else if (!f && r) PlayerProgress_StopArrowEffect(p->owner->progress);
 }
 void fn_800a3464(P *p) {
     if (p->owner != 0 && p->owner->char_type == 0) {

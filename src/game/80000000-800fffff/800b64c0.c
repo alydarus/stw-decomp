@@ -8,9 +8,9 @@ typedef struct { char p0[4]; E *x4; char p8[0xc]; float x14; float x18; int x1c;
 typedef struct { float t; float dt; float pad[2]; } TM;
 extern TM D_80360434;
 extern void fn_800a0798(void *, int, int);
-extern void fn_8004adf0(E *, int, int);
+extern void Character_TakeSimpleDamage(E *, int, int);
 extern void Restore__17Activity_8031C08CFv(O *);
-extern void fn_800b6650(O *);
+extern void Activity_8031C08C_Resume(O *);
 static inline u8 chk(E *e) {
     u8 r = 0;
     if (e->x233.b && !e->x233.d) r = 1;
@@ -35,12 +35,12 @@ void Track__17Activity_8031C08CFv(O *o) {
     e = o->x4;
     ok = chk(e);
     if (ok && !e->x233.d && !e->x544->x54.f) {
-        fn_8004adf0(e, 0, 0);
+        Character_TakeSimpleDamage(e, 0, 0);
     } else {
         o->x14 = o->x14 - D_80360434.dt;
         if (o->x4->x31a <= o->x20 - o->x1c || o->x14 <= 0.0f) {
             Restore__17Activity_8031C08CFv(o);
-            fn_800b6650(o);
+            Activity_8031C08C_Resume(o);
         }
     }
 }

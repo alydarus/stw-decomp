@@ -68,7 +68,7 @@ extern f32 sda_m8000;
 extern double cos(double);
 extern double sin(double);
 extern void fn_8008246c(O *);
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 extern void fn_800825c4(O *);
 }
@@ -109,7 +109,7 @@ Activity_80082114::Activity_80082114(Character *a) : Base_80311958(a, 0x39) {
     } else {
         fn_8008246c(this);
     }
-    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = 0x112;
     a->anim_time = 0.0f;
     a->anim_rate = 1.0f;

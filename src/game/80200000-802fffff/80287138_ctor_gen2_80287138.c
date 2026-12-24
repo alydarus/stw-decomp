@@ -18,7 +18,7 @@ extern char D_8033FA5C[];
 extern char D_8033FAD4[];
 extern char D_8038D9E0[];
 void fn_801edb64(PowerState *);
-void fn_800df73c(char *);
+void SceneLighting_RestoreColour(char *);
 void __dt__17Activity_80311bc0Fv(Act *, int);
 
 Act *fn_80287138(Act *p) {
@@ -26,7 +26,7 @@ Act *fn_80287138(Act *p) {
         p->vtbl = D_8033FA5C;
         p->owner->invulnerable = 0;
         fn_801edb64(p->owner->power);
-        fn_800df73c(D_8038D9E0);
+        SceneLighting_RestoreColour(D_8038D9E0);
         p->owner->f236_04 = 0;
         fn_801edb64(p->owner->power);
         if (p != 0) {

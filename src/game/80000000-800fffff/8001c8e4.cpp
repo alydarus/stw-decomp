@@ -36,9 +36,9 @@ struct Obj {
     virtual void o0(); virtual void o1(); virtual void o2(); virtual void kick();
 };
 extern "C" {
-void fn_8007b3ec(Tm *);
+void ActorAnimView_CaptureBlendPose(Tm *);
 void FUN_800abb38(Tm *, Tm *);
-void fn_8003d900(Anim *, V3 *, int, int);
+void AnimClip_SumRootMotion(Anim *, V3 *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(void *, V3 *);
 void fn_8015e46c(Owner *, int, int);
 double cos(double);
@@ -97,7 +97,7 @@ static inline void rotY(V3 *v, f32 a) {
 }
 static inline void scaleRatio(V3 *v, f32 a, f32 b) { v->x *= a / b; v->y *= a / b; v->z *= a / b; }
 static inline void loop(Owner *o, int st) {
-    if (o->anim_flags.b0) fn_8007b3ec(&o->tm);
+    if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;
@@ -131,7 +131,7 @@ void Mv::update() {
         f32 w;   /* ORIGINAL READS UNSET VALUE: p.w = never-set w (DOL stfs x31 0x28(r1) at 8001ca48, x31 never written) (fix for PC port) */
         Anim *an = owner->skeleton->anim[owner->state];
         if (owner->n > 0) {
-            fn_8003d900(an, &t, 0, owner->n);
+            AnimClip_SumRootMotion(an, &t, 0, owner->n);
             rotY(&t, x34);
             scaleRatio(&t, 0.05f * (f32)owner->n, owner->anim_time);
         } else {

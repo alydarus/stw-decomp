@@ -42,7 +42,7 @@ extern const u32 sda2_m7254;
 extern const u32 sda2_m7258;
 extern u32 sda_m7f38;
 extern u32 sda_m7508;
-extern Level *fn_80075154(char *);
+extern Level *Sections_GetCurrent(char *);
 extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);
 extern int sprintf(char *, const char *, ...);
@@ -113,7 +113,7 @@ void fn_80062420(Models *m, int lang)
     char path[0x100];
     char name[0x100];
     char full[0x100];
-    if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984)->name);
+    if (Sections_GetCurrent(D_80361984)) scpy(name, Sections_GetCurrent(D_80361984)->name);
     else scpy(name, "");
     strcat(name, "WORLD");
     char binFile[] = "\\MODELS.BIN";

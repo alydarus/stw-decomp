@@ -62,12 +62,12 @@ void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
-void fn_800718a0(Grid *);
-Disc *fn_80075154(char *);
+void Environment_free_waypoint_indices(Grid *);
+Disc *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(char *);
-int fn_80070064(Cell *, char **);
+int GridElement_read_waypoint_indices(Cell *, char **);
 void PathfinderSortPad_alloc(void *, int, char *);
 }
 extern char D_803115f0[];
@@ -87,8 +87,8 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
     char *buf;
     int max;
     u32 i, j;
-    fn_800718a0(o);
-    if (fn_80075154(D_80361984)) StrCopy(path, fn_80075154(D_80361984)->name);
+    Environment_free_waypoint_indices(o);
+    if (Sections_GetCurrent(D_80361984)) StrCopy(path, Sections_GetCurrent(D_80361984)->name);
     else StrCopy(path, &D_802ee728[0x172]);    /* "" */
     strcat(path, &D_802ee728[0x173]);    /* "OLFS\WAYPT_INDICES.IND" */
     PackedFile file;
@@ -110,7 +110,7 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
     max = -1;
     for (i = 0; i < 0x28; i++) {
         for (j = 0; j < 0x28; j++) {
-            int v = fn_80070064(&o->cell[i][j], &p);
+            int v = GridElement_read_waypoint_indices(&o->cell[i][j], &p);
             if (v > max) max = v;
         }
     }

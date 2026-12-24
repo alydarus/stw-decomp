@@ -87,7 +87,7 @@ struct Pair {
 };
 
 extern "C" {
-void fn_8007b3ec(AnimCtl *);
+void ActorAnimView_CaptureBlendPose(AnimCtl *);
 void FUN_800abb38(AnimCtl *, AnimCtl *);
 f64 atan2(f64, f64);
 f64 cos(f64);
@@ -96,8 +96,8 @@ f32 fabsf_ptr(f32 *);
 int fn_800ace90(Pair *, u8);
 int fn_800acd9c(Pair *, u8);
 int fn_800acd0c(Pair *, u8);
-void fn_80040524(Actor *);
-void fn_800404ac(Actor *);
+void Character_RumbleLong(Actor *);
+void Character_RumbleShort(Actor *);
 void fn_800acbe4(Pair *, f32);
 }
 
@@ -109,7 +109,7 @@ static inline f32 frame_time(int n)
 static inline void play(Actor *a, int id, f32 spd, u8 loop)
 {
     if (a->anim.looping)
-        fn_8007b3ec(&a->anim);
+        ActorAnimView_CaptureBlendPose(&a->anim);
     a->anim.anim_id = id;
     a->anim.time = 0.0f;
     a->anim.speed = spd;
@@ -163,40 +163,40 @@ extern "C" void fn_800ac5b0(Pair *p, const V3 *pos, Actor *tgt, u8 flags, const 
     case 3:
         id = fn_800ace90(p, p->front);
         if (p->actor->kind == 0)
-            fn_80040524(p->actor);
+            Character_RumbleLong(p->actor);
         if (tgt && tgt->kind == 0)
-            fn_80040524(tgt);
+            Character_RumbleLong(tgt);
         break;
     case 2:
         id = fn_800acd9c(p, p->front);
         if (p->actor->kind == 0)
-            fn_80040524(p->actor);
+            Character_RumbleLong(p->actor);
         if (tgt && tgt->kind == 0)
-            fn_800404ac(tgt);
+            Character_RumbleShort(tgt);
         break;
     case 1:
         turn = 0;
         id = fn_800acd0c(p, p->front);
         if (p->actor->kind == 0)
-            fn_80040524(p->actor);
+            Character_RumbleLong(p->actor);
         if (tgt && tgt->kind == 0)
-            fn_800404ac(tgt);
+            Character_RumbleShort(tgt);
         break;
     case 0:
         turn = 0;
         spd = 2.0f;
         id = 0x7f;
         if (p->actor->kind == 0)
-            fn_80040524(p->actor);
+            Character_RumbleLong(p->actor);
         if (tgt && tgt->kind == 0)
-            fn_800404ac(tgt);
+            Character_RumbleShort(tgt);
         break;
     case 6:
         id = 0xad;
         if (p->actor->kind == 0)
-            fn_80040524(p->actor);
+            Character_RumbleLong(p->actor);
         if (tgt && tgt->kind == 0)
-            fn_800404ac(tgt);
+            Character_RumbleShort(tgt);
         break;
     }
     if (p->front)

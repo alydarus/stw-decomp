@@ -42,7 +42,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" void FUN_8008e874(ModelTable *, int type, f32 *scale);
-extern "C" void fn_8004423c(Character *, ModelTable *, int type, const f32 *size, f32 scale);
+extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
 struct Kind_8031B4A8 : CharacterKind {
     CharacterList list;
     char p60[0x218];
@@ -53,6 +53,6 @@ void Kind_8031B4A8::Add(Character *c) {
     f32 scale;
     list.Add(c);
     FUN_8008e874(this, type, &scale);
-    fn_8004423c(c, this, type, size, scale);
+    Character_AttachToKind(c, this, type, size, scale);
     c->flags5d1.b7 = 0;
 }

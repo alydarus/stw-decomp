@@ -39,7 +39,7 @@ extern "C" void fn_80007d68(String *, char *);
 extern "C" char *fn_80008ab0(String *);
 extern "C" void fn_80007fb4(String *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
-extern "C" Disc *fn_80075154(char *);
+extern "C" Disc *Sections_GetCurrent(char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void fn_800a9b5c(Text *, char *);
@@ -90,7 +90,7 @@ extern "C" Text *__ct__12TextDatabaseFPvPci(Text *o, int sel, char *ext, u8 flag
     o->x18 = 0;
     char sfx[] = ".txt";
     if (flag) {
-        if (fn_80075154(D_80361984)) StrCopy(path, fn_80075154(D_80361984)->name);
+        if (Sections_GetCurrent(D_80361984)) StrCopy(path, Sections_GetCurrent(D_80361984)->name);
         else StrCopy(path, "");
         strcat(path, "TEXT\\");
     } else {

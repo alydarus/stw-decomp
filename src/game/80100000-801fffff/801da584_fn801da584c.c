@@ -4,11 +4,11 @@
 /* file callback of 801da5ec */
 typedef struct Actbc { u8 x0[0x20]; u8 load_done; u8 finish; u8 loaded; } Actbc;
 extern char D_80302750[];
-void fn_8007bad8(char *p, ...);
+void Debug_Printf(char *p, ...);
 s32 fn_801da584(u32 a, s32 x, s32 last, Actbc *p) {
     p->loaded = 1;
     if ((u8)last) {
-        if (a) fn_8007bad8(&D_80302750[0x172], a);
+        if (a) Debug_Printf(&D_80302750[0x172], a);
         p->load_done = 1;
     }
     return 0;

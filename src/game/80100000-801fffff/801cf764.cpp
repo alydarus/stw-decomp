@@ -17,9 +17,9 @@ extern "C" {
 u8 fn_80066998(void *);
 u8 FUN_800669d8(void *);
 u8 fn_80040be4(B *);
-u8 fn_80040bb0(B *);
-u8 fn_800570d0(void *);
-void fn_800570c0(void *);
+u8 Character_IsFriendOfPlayer(B *);
+u8 PlayerProgress_GetKeys(void *);
+void PlayerProgress_UseKey(void *);
 }
 static inline u8 isUp(char c) {
     u8 r = 0;
@@ -61,17 +61,17 @@ void A::check(B *b, u8 f) {
         }
         break;
     case 10:
-        if (!fn_800570d0(b->progress)) {
+        if (!PlayerProgress_GetKeys(b->progress)) {
             return;
         }
         break;
     case 11:
-        if (fn_800570d0(b->progress)) {
+        if (PlayerProgress_GetKeys(b->progress)) {
             return;
         }
         break;
     case 3:
-        if (!fn_80040bb0(b)) {
+        if (!Character_IsFriendOfPlayer(b)) {
             return;
         }
         break;
@@ -79,12 +79,12 @@ void A::check(B *b, u8 f) {
         if (b->char_type == 0) {
             return;
         }
-        if (!fn_80040bb0(b)) {
+        if (!Character_IsFriendOfPlayer(b)) {
             return;
         }
         break;
     case 2:
-        if (fn_80040bb0(b)) {
+        if (Character_IsFriendOfPlayer(b)) {
             return;
         }
         break;
@@ -123,7 +123,7 @@ void A::check(B *b, u8 f) {
         return;
     }
     if ((int)x30 == 10) {
-        fn_800570c0(b->progress);
+        PlayerProgress_UseKey(b->progress);
     }
     if (x2c == 1 && x20 != 0) {
         return;

@@ -31,7 +31,7 @@ typedef struct {
 } FighterControl;
 
 extern Band *sda_m62a8;
-void fn_8004bd64(Fighter *, u16, Fighter *, u32, u8);
+void Character_TakeImpact(Fighter *, u16, Fighter *, u32, u8);
 void fn_80258cfc(void *, Fighter *);
 
 static inline void clearFighters(Band *band, int first)
@@ -40,7 +40,7 @@ static inline void clearFighters(Band *band, int first)
     for (i = first; i < 50; i++) {
         Fighter *fighter = band->fighter[i];
         if (fighter && !fighter->b4)
-            fn_8004bd64(fighter, 8, band->leader, fighter->hp, 0);
+            Character_TakeImpact(fighter, 8, band->leader, fighter->hp, 0);
         band->fighter[i] = NULL;
     }
 }

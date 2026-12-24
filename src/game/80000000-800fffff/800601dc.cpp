@@ -16,7 +16,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct V4 { float x, y, z, w; };
-/* state of the cell walk: fn_80078e34 starts it, fn_80078ef0 goes to the next cell; both return 1 at the last one */
+/* state of the cell walk: GridWalk_Start starts it, GridWalk_Next goes to the next cell; both return 1 at the last one */
 struct Walk {
     V4 from, to;
     u32 x20, x24, x28, x2c;
@@ -31,8 +31,8 @@ struct Cell {
     char p28[0xe8];
 };
 extern "C" {
-u8 fn_80078e34(Walk *w, u32 *ix, u32 *iz);
-u8 fn_80078ef0(Walk *w, u32 *ix, u32 *iz);
+u8 GridWalk_Start(Walk *w, u32 *ix, u32 *iz);
+u8 GridWalk_Next(Walk *w, u32 *ix, u32 *iz);
 void fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(Walk *w, const V4 *p, const V4 *d, V4 *from, V4 *delta);
 u8 fn_80087250(const Cell *c, const V4 *p, const V4 *d, int list, float r);
 }
@@ -75,7 +75,7 @@ struct Grid {
         }
         while (!done) {
             n++;
-            done = fn_80078ef0(&w, &ix, &iz);
+            done = GridWalk_Next(&w, &ix, &iz);
             if (steep) {
                 fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
                 ok = SegmentMayHit(&cells[ix][iz], &from, &delta);
@@ -103,7 +103,7 @@ extern "C" u8 fn_800601dc(Grid *__restrict g, const V4 *p, const V4 *d, int list
     float xz = d->x * d->x + d->z * d->z;
     float yy = d->y * d->y;
     if (xz < yy && yy + xz > 255.0f) steep = 1;
-    u8 done = fn_80078e34(&w, &ix, &iz);
+    u8 done = GridWalk_Start(&w, &ix, &iz);
     if (steep) {
         fn_80079114__10T_80079114FPC2V4PC2V4P2V4P2V4(&w, p, d, &from, &delta);
         ok = SegmentMayHit(&g->cells[ix][iz], &from, &delta);

@@ -30,11 +30,11 @@ struct Base {
 };
 struct Mid_8033fad4 : Base { Mid_8033fad4(Character *e, int c) : Base(e, 0x28, c, 0) {} virtual ~Mid_8033fad4(); };
 struct D_8033fa5c : Mid_8033fad4 { D_8033fa5c(Character *e, int c); virtual ~D_8033fa5c(); };
-extern "C" void fn_8007b3ec(ActorAnimView *);
+extern "C" void ActorAnimView_CaptureBlendPose(ActorAnimView *);
 extern "C" void FUN_800abb38(ActorAnimView *, ActorAnimView *);
 #include "include/anim_play.h"
 extern "C" void fn_80159b1c(int, float *);
-extern "C" void fn_8002a10c(void *, Character *);
+extern "C" void CombatManager_PostAttacked(void *, Character *);
 extern "C" void fn_801edb58(void *);
 D_8033fa5c::D_8033fa5c(Character *e, int c) : Mid_8033fad4(e, c) {
     e->f30c.a1 = 1;
@@ -47,6 +47,6 @@ D_8033fa5c::D_8033fa5c(Character *e, int c) : Mid_8033fad4(e, c) {
     fn_80159b1c(0x75, e->pos);
     x44 = 0x80;
     x45 = 0;
-    if (victim && victim->combat_mgr) fn_8002a10c(victim->combat_mgr, e);
+    if (victim && victim->combat_mgr) CombatManager_PostAttacked(victim->combat_mgr, e);
     fn_801edb58(e->power);
 }

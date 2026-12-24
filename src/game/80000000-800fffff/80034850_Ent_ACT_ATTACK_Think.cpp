@@ -26,10 +26,10 @@ extern T *sda_m7708;
 extern char D_8035b330[];
 extern "C" G *EntityManager_get_entity_mapped(char *, unsigned int);
 extern "C" {
-void fn_800e786c(A *, int, int, int);
+void CombatManager_SetTarget(A *, int, int, int);
 void fn_8001edc4(F8 *);
 void Entity_trigger_self(O *);
-void fn_800440ec(C *, int, int);
+void Character_SetOrder(C *, int, int);
 }
 static inline u8 isDead(T *t) {
     u8 r = 0;
@@ -66,11 +66,11 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
         if (!t) {
             T *t2 = EntityManager_get_entity_mapped(D_8035b330, o->target)->get();
             if (t2 && !t2->f233.a1 && !isDead(t2)) {
-                fn_800e786c(a, o->target, 0, 1);
+                CombatManager_SetTarget(a, o->target, 0, 1);
             } else if (t2 != sda_m7708) {
                 if (o->owner->f24c.a2 || o->owner->f24c.a1) flag = 1;
             } else {
-                fn_800e786c(a, o->target, 0, 1);
+                CombatManager_SetTarget(a, o->target, 0, 1);
             }
         }
     }
@@ -81,6 +81,6 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
         c = o->owner;
         if (o->squad_filter) c->f239.a3 = 1;
         Entity_trigger_self(o);
-        if (!o->f1c.a1 && c->order_cur == o) fn_800440ec(c, c->order_default, 1);
+        if (!o->f1c.a1 && c->order_cur == o) Character_SetOrder(c, c->order_default, 1);
     }
 }

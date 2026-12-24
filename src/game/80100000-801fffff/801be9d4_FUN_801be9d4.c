@@ -3,16 +3,16 @@
 #include "match/ctx.h"
 /* slot +0x12c of the set-use-target class (vtable 8032fc7c): 801bebd4 calls it with the user and an enable flag */
 typedef struct { char p0[0x84]; s32 text; char p88[0x9c - 0x88]; struct Character *user; u32 state; } Ent_SET_USE_TARGET;
-void fn_800498c0(struct Character *, Ent_SET_USE_TARGET *, s32);
-void fn_800498e8(struct Character *);
+void Character_SetUseObject(struct Character *, Ent_SET_USE_TARGET *, s32);
+void Character_ClearUseObject(struct Character *);
 
 void fn_801be9d4(Ent_SET_USE_TARGET *e, struct Character *c, u8 enabled) {
     if (c != NULL) {
         if (enabled != 0) {
-            fn_800498c0(c, e, e->text);
+            Character_SetUseObject(c, e, e->text);
             return;
         }
-        fn_800498e8(c);
+        Character_ClearUseObject(c);
         if (e->user == c && e->state == 0) {
             e->user = NULL;
         }

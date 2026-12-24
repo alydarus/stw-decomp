@@ -34,7 +34,7 @@ extern float sda2_m2ba8;
 extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 extern void Stop__9ParticlesFv(char *);
-extern void fn_800e0794(char *, u8);
+extern void Lights_TurnOff(char *, u8);
 extern void fn_802755d0(char *, int *);
 extern void fn_80222f54(char *, M44 *, int, int, float);
 extern void fn_801472a8(char *, int);
@@ -69,7 +69,7 @@ void fn_8028396c(O *o) {
     case 0x19:
         Stop__9ParticlesFv(D_80455eec);
         if ((s8)o->x48 != -1) {
-            fn_800e0794(D_8038d9e0 + 0x14, o->x48);
+            Lights_TurnOff(D_8038d9e0 + 0x14, o->x48);
             *(s8 *)&o->x48 = -1;
         }
         break;

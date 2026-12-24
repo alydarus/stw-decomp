@@ -20,7 +20,7 @@ struct Owner {
     union { Sp *x310, *stats; }; char p314[0x31a - 0x314]; union { short x31a, health_hp; }; char pad7[0x34c - 0x31c]; union { int x34c, health_mode; }; char pad7z[0x4fa - 0x350]; union { unsigned char x4fa, path_last_point; }; union { unsigned char x4fb, path_active; }; unsigned char x4fc; char pad7b[0x544 - 0x4fd];
     union { void *x544, *order_next; }; union { void *x548, *combat_mgr; }; char pad7c[0x5b4 - 0x54c]; union { void *x5b4, *attack_target; }; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 /* As in 801517d8 and 801c5c08, initialisers update the 16-bit flag word.
    Assignments in the derived constructor bodies access individual bytes. */
@@ -35,7 +35,7 @@ struct Activity {
         : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 static inline void play(Owner *o, int st) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;
@@ -49,7 +49,7 @@ static inline void rewind(Owner *o) {
     FUN_800abb38(&o->tm, &o->tm);
 }
 static inline void loopS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = sp;
@@ -69,7 +69,7 @@ extern "C" float Rng_float(Rnd *);
 /* anim table entry present */
 #define HASANIM(o, st) (*(void **)((o)->x188 + (st) * 4 + 0xc))
 static inline void loop(Owner *o, int st) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;

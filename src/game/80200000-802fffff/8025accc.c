@@ -28,7 +28,7 @@ typedef struct {
     Character *owner;
 } Activity;
 
-void fn_8007b3ec(ActorAnimView *);
+void ActorAnimView_CaptureBlendPose(ActorAnimView *);
 void FUN_800abb38(ActorAnimView *, ActorAnimView *);
 
 void fn_8025accc(Activity *activity)
@@ -39,7 +39,7 @@ void fn_8025accc(Activity *activity)
         f32 loop_end;
 
         if (owner->anim.looping)
-            fn_8007b3ec(&owner->anim);
+            ActorAnimView_CaptureBlendPose(&owner->anim);
         owner->anim.clip_id = 0x1a;
         owner->anim.time = 0.0f;
         owner->anim.speed = 1.0f;

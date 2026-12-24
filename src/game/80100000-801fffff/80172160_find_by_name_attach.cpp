@@ -24,9 +24,9 @@ extern "C" {
 extern char D_802FE2B0[];
 extern char D_80358F58[];
 extern char D_8035B330[];
-void fn_80044034(SpawnChar *, int, O **);
+void Character_SetOrderQueue(SpawnChar *, int, O **);
 void fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(SpawnChar *, Spawner *, char *, int);
-SpawnChar *fn_8005bf10(char *, int, char *);
+SpawnChar *ActiveCharacters_Activate(char *, int, char *);
 void Entity_set_enabled(Spawner *, int);
 void EntityManager_trigger(char *, u32, Spawner *);
 int strcmp(int, char *);
@@ -35,14 +35,14 @@ extern "C" void fn_80172160(Spawner *p, int a, int b) {
 char *name; O *found; u32 i; O *obj;
     Entity_set_enabled(p, 1);
     p->x7c = a;
-    p->x84 = fn_8005bf10(D_80358F58, p->x80->x1c, p->x14);
+    p->x84 = ActiveCharacters_Activate(D_80358F58, p->x80->x1c, p->x14);
     name = D_802FE2B0;
     found = 0;
     for (i = 0; i < (u32)p->x90; i++) {
         obj = p->x88[i];
         if (strcmp(obj->v0(), name + 0x172) == 0) found = obj;
     }
-    if (p->x90 != 0) fn_80044034(p->x84, (u8)p->x90, p->x88);
+    if (p->x90 != 0) Character_SetOrderQueue(p->x84, (u8)p->x90, p->x88);
     p->x84->x558 = found;
     p->x84->x4 = p->x4;
     fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(p->x84, p, p->x14, b);

@@ -50,7 +50,7 @@ extern "C" {
 extern void *sda_m7538;
 extern int sda_m6630;
 extern u32 sda2_m3648;
-void fn_80071118(void *, V4 *, V4 *);
+void Grid_PutPointOnGround(void *, V4 *, V4 *);
 void fn_80243634(Part *);
 int fn_802435e4(Part *);
 int fn_80243598(Part *);
@@ -132,7 +132,7 @@ u8 O::update(f32 dt, u8 spawn)
             g.y = py;
             g.z = pz;
             g.w = pv->w;
-            fn_80071118(sda_m7538, &g, &out);
+            Grid_PutPointOnGround(sda_m7538, &g, &out);
             gy = g.y;
             half = 0.0025f * (f32)(*(u32 *)&pv->w >> 16);
             if (py - gy < half) {

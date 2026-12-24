@@ -11,7 +11,7 @@ struct Character {
     float anim_time, anim_rate, loop_start, loop_duration;
     int anim_frame_end, anim_id;
     unsigned char looping : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity {
@@ -35,7 +35,7 @@ D_8031bba8::D_8031bba8(Character *o) : Activity(o, 0x5e) {
     o->c5 = 1;
     ((BF *)this)->f6 = 1;
     ((BF *)this)->f5 = 1;
-    if (o->looping) fn_8007b3ec(&o->tm);
+    if (o->looping) ActorAnimView_CaptureBlendPose(&o->tm);
     o->anim_id = 0x1a;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;

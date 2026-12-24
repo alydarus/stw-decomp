@@ -8,7 +8,7 @@ typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20];
 typedef struct { int x0; E *x4; } O;
 extern float D_80360434[];
 extern double atan2(double, double);
-extern void fn_80043b9c(E *, float, float);
+extern void Character_TurnBy(E *, float, float);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -33,5 +33,5 @@ void fn_8001aa1c(O *o) {
     e->steer_yaw = atan2(pv->x, pv->z);
     d = wrap(e->steer_yaw - e->yaw, 6.2831855f);
     e->steer_turn = d;
-    fn_80043b9c(o->x4, d, r);
+    Character_TurnBy(o->x4, d, r);
 }

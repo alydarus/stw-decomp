@@ -11,7 +11,7 @@ extern Groups *sda_m69c0;
 extern struct { f32 now; f32 step; char pad[0x10]; } D_80360434;
 extern char D_803af484[];
 extern void fn_80204340(void *, int, AIChar *);
-extern void fn_8004bd64(AIChar *, int, AIChar *, int, int);
+extern void Character_TakeImpact(AIChar *, int, AIChar *, int, int);
 /* the way from the owner to the target against the way the target has gone since the frame before */
 static inline f32 Dot(AIChar *t, AIChar *owner) {
     f32 x = t->pos_x, y = t->pos_y, z = t->pos_z;
@@ -38,7 +38,7 @@ u8 fn_801e59d0(Charge *charge, AIChar *t, AIChar *wanted, f32 dist2) {
             if (t->char_type == CT_THE_SPARTAN) charge->next_hit_time = 1.5f + D_80360434.now;
             fn_80204340(D_803af484, 6, t);
             fn_80204340(D_803af484, 0x8c, t);
-            fn_8004bd64(t, 4, charge->owner, 0x14, 1);
+            Character_TakeImpact(t, 4, charge->owner, 0x14, 1);
             charge->owner->flags235.b5 = 0;
             charge->owner->flags239.b4 = 0;
             switch (charge->owner->char_type) {

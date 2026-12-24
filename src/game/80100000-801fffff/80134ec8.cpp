@@ -24,7 +24,7 @@ extern char *sda_m7538;
 extern "C" {
 void Navigator_set_flag3c(Ai *, int);
 void fn_8001f190(void *, void *, void *, int, int, int);
-En *fn_80071450(char *, V4 *, int, f32);
+En *Grid_FindThingNear(char *, V4 *, int, f32);
 u8 fn_8012a358(Ai *);
 void fn_8001f218(void *, V4 *, int, int);
 }
@@ -67,7 +67,7 @@ extern "C" u8 fn_80134ec8(O *o) {
             p.x = px;
             p.z = pz;
             p.y += 0.5f;
-            e = fn_80071450(sda_m7538, &p, 10, 0.5f);
+            e = Grid_FindThingNear(sda_m7538, &p, 10, 0.5f);
             if (e && o->owner->skeleton->attack_destructable) {
                 V4 q;
                 if (!inl(o)) {

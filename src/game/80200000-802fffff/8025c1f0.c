@@ -8,7 +8,7 @@ typedef struct { char p[0x14]; float x14; float x18; float x1c; char p20[0x50 - 
 typedef struct { int x0; E *x4; } O;
 extern G *sda_m62a8;
 extern double atan2(double, double);
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 void fn_8025c1f0(O *o) {
     float a;
@@ -26,7 +26,7 @@ void fn_8025c1f0(O *o) {
     p = o->x4;
     if (p->anim_id == 0xcc) {
         if (sda_m62a8->xd0->x3c != 0 || sda_m62a8->xd0->x1c == 0) {
-            if (p->anim_flags.a0) fn_8007b3ec(p->xe0);
+            if (p->anim_flags.a0) ActorAnimView_CaptureBlendPose(p->xe0);
             p->anim_id = 0xcd;
             p->anim_time = 0.0f;
             p->anim_rate = 1.0f;

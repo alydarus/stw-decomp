@@ -53,8 +53,8 @@ extern char *sda_m69c0;
 extern void fn_801bd6ac(O *, T *);
 extern void fn_801bd728(O *, int *);
 extern int fn_8024a568(char *, A *);
-extern void fn_8004f294(A *, int, int, int);
-extern void fn_800228d0(struct F8 *);
+extern void Character_TakeBurnDamage(A *, int, int, int);
+extern void Activities_StartGassedCower(struct F8 *);
 extern void fn_8018072c(char *, char *);
 inline static int busy(A *p)
 {
@@ -92,7 +92,7 @@ int fn_801bd460(O *o, T *t, int a)
     if (t->flags.a4 && (t->lit <= D_80360434[0]))
     {
       t->lit = 1.0f + D_80360434[0];
-      fn_8004f294(t->who, (short) t->screamIn, t->by, 0);
+      Character_TakeBurnDamage(t->who, (short) t->screamIn, t->by, 0);
       t->flags.a5 = 1;
       if (((f32) t->screamIn) > 21.0f)
         t->screamIn = 0x15;
@@ -107,7 +107,7 @@ int fn_801bd460(O *o, T *t, int a)
         p->activity.a1 = 1;
         p->activity.a4 = 1;
         p->activity_flags2.a3 = 1;
-        fn_800228d0(&t->who->activity);
+        Activities_StartGassedCower(&t->who->activity);
       }
     }
   }

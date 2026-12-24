@@ -4,7 +4,7 @@
  * - aims at the mover (+0x10, position from its virtual at +0x98) or else at the target, turning the owner's angle
  *   (+0x50) towards it by at most cfg(+0x310)->x10 * D_80360434.x4 per call; both angles are wrapped as in
  *   fn_800837fc, and +0x1c4 is set on change;
- * - phase 0: once the clip has run 0.05 * its +0x31 frames, calls fn_800495f0(owner, 0x40) and goes to phase 1;
+ * - phase 0: once the clip has run 0.05 * its +0x31 frames, calls Character_SetHeldMissile(owner, 0x40) and goes to phase 1;
  * - phase 2: the same check calls fn_800a8520.
  * Evidence:
  * - The delta inline taking (from, to) gives target r4 / owner r3 as in fn_801ccc68.
@@ -32,7 +32,7 @@ extern T0 D_80360434;
 extern "C" {
 double atan2(double y, double x);
 f32 fabsf_ptr(f32 *p);
-int fn_800495f0(Chr *o, int f);
+int Character_SetHeldMissile(Chr *o, int f);
 void fn_800a8520(Ac *a);
 }
 static inline int round_i(f32 x) {
@@ -83,7 +83,7 @@ extern "C" void fn_800a88e0(Ac *a) {
         set_angle(a->owner, wrap(n));
     }
     if (a->at01c == 0) {
-        if (clip_done(a->owner)) { fn_800495f0(a->owner, 0x40); a->at01c = 1; }
+        if (clip_done(a->owner)) { Character_SetHeldMissile(a->owner, 0x40); a->at01c = 1; }
     } else if (a->at01c == 2) {
         if (clip_done(a->owner)) fn_800a8520(a);
     }

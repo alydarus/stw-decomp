@@ -81,7 +81,7 @@ struct O {
 extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern char *sda_m7538;
-u8 fn_800b74b4(Cell *, V4 *, Hit *, int, f32);
+u8 HullSet_FindContaining(Cell *, V4 *, Hit *, int, f32);
 int fn_80049a7c(Ob *);
 }
 
@@ -99,7 +99,7 @@ static inline s16 xfeb50(O *o, const V4 &p) {
     u32 iz;
     x19080(v.x, v.z, &ix, &iz);
     Hit h;
-    if (fn_800b74b4(&((Grid *)sda_m7538)->cells[ix][iz], &v, &h, 3, 0.0f)) {
+    if (HullSet_FindContaining(&((Grid *)sda_m7538)->cells[ix][iz], &v, &h, 3, 0.0f)) {
         return h.x1a;
     }
     return -1;

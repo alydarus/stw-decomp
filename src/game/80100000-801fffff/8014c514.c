@@ -14,7 +14,7 @@ extern char D_80358f58[], D_803a871c[], D_8035b330[];
 extern u8 FUN_800669d8(O *);
 extern Q *fn_80155e18(void);
 extern u8 fn_8014caf4(void *);
-extern void fn_8005cf58(void *);
+extern void ActiveCharacters_RumbleLong(void *);
 extern void fn_801472a8(void *, int);
 extern void EntityManager_trigger(void *, int, int);
 static inline u8 isk(int k) {
@@ -59,7 +59,7 @@ void fn_8014c514(O *o, A *a) {
             else {
                 s8 i = find(q, c);
                 if (fn_8014caf4(((WP *)q->x30c)[i].p)) {
-                    fn_8005cf58(D_80358f58);
+                    ActiveCharacters_RumbleLong(D_80358f58);
                     fn_801472a8(D_803a871c, 3);
                     r = 1;
                 } else r = 0;

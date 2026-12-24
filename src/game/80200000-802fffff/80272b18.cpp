@@ -14,7 +14,7 @@ struct C3_803301e8 : C2_8031b858 { int x20; int x24; int x28; int x2c; int x30; 
     C3_803301e8() { x20 = 0; x24 = 0; x3c = 0; x40 = 0; x34 = 0; x38 = 0; x28 = -1; x2c = -1; x30 = -1; } virtual ~C3_803301e8(); };
 struct P { int *a; u32 an; int *b; u32 bn; int c; };
 extern "C" int sda_m7b48;
-extern "C" void fn_80049c1c(void *, void *, const char *);
+extern "C" void PtrArray_Alloc_character_b(void *, void *, const char *);
 extern "C" void fn_8006b7dc(void *, void *, int);
 static inline void clr(P *p) { u32 i; p->c = 0; for (i = 0; i < p->an; i++) p->a[i] = 0; for (i = 0; i < p->bn; i++) p->b[i] = sda_m7b48; }
 static inline void pinit(P *p) { p->a = 0; p->an = 0; p->b = 0; p->bn = 0; clr(p); }
@@ -32,10 +32,10 @@ D_80330458::D_80330458(void *k, u8 a, u8 b, int c, int d, int e) {
     pinit(&p5c);
     pinit(&p70);
     x8c = 0;
-    fn_80049c1c(&p5c.a, k, 0);
+    PtrArray_Alloc_character_b(&p5c.a, k, 0);
     fn_8006b7dc(&p5c.b, k, 0);
     clr(&p5c);
-    fn_80049c1c(&p70.a, k, 0);
+    PtrArray_Alloc_character_b(&p70.a, k, 0);
     fn_8006b7dc(&p70.b, k, 0);
     clr(&p70);
     x84 = a;

@@ -79,10 +79,10 @@ extern int sda_m7300;             /* gloss of the shiney layer, set to 200 once 
 extern signed char sda_m72fc, sda_m72fa;
 extern u8 sda_m72fb;
 void fn_800845c0(void *, int);
-void fn_800e1fa8(void *, int);
+void CharacterLighting_Apply(void *, int);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
-u8 fn_80056a38(PlayerProgress *, int);
+u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
 
 void NemesisKind_Draw(NemesisKind *kind) {
     u8 rage;
@@ -97,13 +97,13 @@ void NemesisKind_Draw(NemesisKind *kind) {
             texture = kind->textures.ref;
             if (texture) fn_800845c0(texture->set, texture->index);
         }
-        fn_800e1fa8(kind->character->lighting, 0);
+        CharacterLighting_Apply(kind->character->lighting, 0);
         fn_8020a9b8(&kind->standard, kind->character->bone_matrices, 1, 0);
         fn_8020a9b8(&kind->shiney, kind->character->bone_matrices, 1, 0);
         rage = 0;
         if (kind->base.stone == 0 && kind->character->power->rage_mode) rage = 1;
         guard = kind->character->power->guard;
-        if (sda_m7010 == 3 || !fn_80056a38(sda_m7708->progress, 1)) {
+        if (sda_m7010 == 3 || !PlayerProgress_HasWeapon(sda_m7708->progress, 1)) {
             u8 show = 1;
             u8 powered = 0;
             if (rage || guard) powered = 1;
@@ -123,7 +123,7 @@ void NemesisKind_Draw(NemesisKind *kind) {
             kind->item.colour.g = c.g;
             kind->item.colour.b = c.b;
             kind->item.colour.a = c.a;
-        } else if (sda_m7010 == 3 || !fn_80056a38(sda_m7708->progress, 1)) {
+        } else if (sda_m7010 == 3 || !PlayerProgress_HasWeapon(sda_m7708->progress, 1)) {
             if (kind->base.stone == 0) {
                 texture = sda_m7310->ref;
                 if (texture) fn_800845c0(texture->set, texture->index);

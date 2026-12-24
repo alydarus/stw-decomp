@@ -54,9 +54,9 @@ extern Game D_803c2e54;
 extern char D_8035b330[];
 extern f32 D_80360434[];
 extern double atan2(double, double);
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
-void fn_80040524(Actor *);
+void Character_RumbleLong(Actor *);
 int fn_8006a8f0(char *, Actor *, const Position *, int, int, Target *, u8, int, const Position *);
 void fn_801eda98(PowerState *, s16);
 
@@ -76,7 +76,7 @@ static inline u8 target_valid(Task *t)
 
 static inline void play_at(Actor *act, int id, f32 time)
 {
-    if (act->state.b0) fn_8007b3ec(act->anim);
+    if (act->state.b0) ActorAnimView_CaptureBlendPose(act->anim);
     act->id = id;
     act->time = time;
     act->speed = 1.0f;
@@ -112,7 +112,7 @@ void fn_801c7a3c(Task *o)
             play_at(a, 0x7e, k * info->start_frame);
             n = o->actor->power->power;
             if (n > 0) {
-                if (o->actor->char_type == 0) fn_80040524(o->actor);
+                if (o->actor->char_type == 0) Character_RumbleLong(o->actor);
                 n -= D_803c2e54.drain;
                 if (n <= 0) {
                     o->draining = 0;

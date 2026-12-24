@@ -1,0 +1,114 @@
+/* Character_AttachToKind @ 8004423c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
+ * Written from the binary. Starts an activity on a character: registers it when the target height is above the
+ * limit at 0x80358f58 + 0x4b0, stores the animation table (+0x1c0) and plays its entries 0..count on the animation
+ * player (+0xe0, Tm::set / Tm::setX, catalogue set__2TmFP4Anim 8003c23c and setX__2TmFf 8003bb6c), then sets the
+ * speed (+0x54), the type (+0xc4), the flag cleared for the hydra types and Ladon's fixed 8.0, and the derived
+ * values at +0xa8..+0xb0 and +0x5a0.
+ * The hydra test is the six equality tests of the Xbox build in its order (0xa55a0..0xa55c4: 1, 0x43, 0x45, 0x44,
+ * 0x26, 0x27), with the CharacterType names of include/game_enums.h; MWCC folds the middle three into the single
+ * unsigned compare of the DOL (80044358..60).
+ * Callees as in data/signatures_800.csv (WeaponVolume_SetForType takes an unsigned second argument; fn_8008c868 two pointers);
+ * reg_char_add (80161df4) receives the list at 803c1b50 and the character.
+ * GC 800e8c04 and 8003c254 read Tm+0xa8, the pointer at Character+0x188; 8005a940/44 write both words at +0x5f4. Tm::set stores its handle at +0xdc in 8003c278 and loads Anim+0x61c in 8003c298.
+ * GC 8008e904..18 clears ten animation slots then sets the byte at +0x28; 80091310/1c stores 4 in that byte. */
+/* Field names: character_generated.h; battle_table (skeleton_generated.h); radius (80041ecc: twice this is kept from
+   the map edge; 80041c88 adds two of them); scale (800473c8 scales the matrix by it); height (800489fc takes half of
+   it); path (Path::SetActive 8008ad54). */
+#include "match/ctx.h"
+#include "include/game_enums.h"
+
+struct Anim { u8 prefix[0x61c]; int battle_table; };
+struct Tm {
+    u8 p0[0x40];
+    f32 m40[16];
+    u8 p80[0xa4 - 0x80];
+    f32 xa4;
+    Anim *xa8;
+    u8 pac[0xe0 - 0xac];
+    void set(Anim *a);
+    void setX(float f);
+};
+
+struct V3 { f32 x, y, z; };
+struct Tb { Anim *e[10]; u8 x28; };
+struct T98 { u8 p0[0x98]; };
+struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+struct G { u8 p0[0x4b0]; f32 x4b0; };
+
+struct O {
+    u8 p0[0x54];
+    f32 scale;
+    u8 p58[0xa8 - 0x58];
+    f32 radius, height, xb0;
+    u8 pb4[0xbc - 0xb4];
+    void *progress;
+    u8 pc0[4];
+    int char_type;
+    u8 pc8[0xe0 - 0xc8];
+    Tm anim;
+    Tb *x1c0;
+    u8 p1c4[0x233 - 0x1c4];
+    F8 f233;
+    u8 p234[2];
+    F8 f236;
+    u8 p237[0x450 - 0x237];
+    u8 path[0x5a0 - 0x450];
+    f32 x5a0;
+    u8 p5a4[0x5d1 - 0x5a4];
+    F8 f5d1;
+    u8 p5d2[0x5f4 - 0x5d2];
+    int weapon_kind[2];
+};
+
+extern "C" {
+extern G D_80358f58;
+extern u8 D_803c1b50[];
+extern T98 D_803a314c[];
+void reg_char_add(void *list, O *o);
+void fn_800e8bf0(T98 *t, Tm *tm);
+void WeaponVolume_SetForType(int *k, unsigned int st);
+void fn_8008c868(void *arg0, void *arg1);
+void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s);
+}
+
+void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
+    u8 n;
+    o->f5d1.b0 = 0;
+    if (p->z > D_80358f58.x4b0) {
+        reg_char_add(D_803c1b50, o);
+    }
+    o->x1c0 = t;
+    n = o->x1c0->x28;
+    if (n > 1) {
+        for (u8 i = 0; i <= n; i++) {
+            if (o->x1c0->e[i]) {
+                o->anim.set(o->x1c0->e[i]);
+                fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
+            }
+        }
+    }
+    o->anim.set(o->x1c0->e[0]);
+    o->anim.setX(s);
+    o->scale = s;
+    o->char_type = st;
+    if (st != 0) {
+        o->progress = 0;
+    }
+    o->f236.b2 = 1;
+    if (o->char_type == CT_HYDRA || o->char_type == CT_HYDRA_MOTHERHEAD ||
+        o->char_type == CT_HYDRA_DECAPITATED_HEAD || o->char_type == CT_HYDRA_HEADLESS_NECK ||
+        o->char_type == CT_HYDRA_MOTHERHEAD_DECAPITATED_HEAD || o->char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) {
+        o->f236.b2 = 0;
+    }
+    o->f233.b6 = 0;
+    o->radius = p->x;
+    o->height = s * p->y;
+    if (o->char_type == CT_LADON) {
+        o->radius = 8.0f;
+    }
+    o->xb0 = o->radius * o->radius + 0.35f * (p->y * p->y);
+    WeaponVolume_SetForType(o->weapon_kind, o->char_type);
+    o->x5a0 = 0.35f + p->z;
+    fn_8008c868(o->path, o);
+    fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
+}

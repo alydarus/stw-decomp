@@ -26,7 +26,7 @@ static const char *const pre_pool[] = {
 };
 struct Slot { f32 arg; s32 sender; u8 isfree; u8 flag; u8 p[2]; s32 type; s32 listeners; };
 struct Ring { struct Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; };
-int fn_8007bad8(const char *, ...);
+int Debug_Printf(const char *, ...);
 void fn_8007bb7c(void);
 struct CombatManager {
     u8 on;
@@ -107,7 +107,7 @@ void fn_802823d8(T *t) {
             if (index == 10) index = 0;
         } while (index != start);
 
-        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+        Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
         fn_8007bb7c();
         slot = NULL;
     posted:

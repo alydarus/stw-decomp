@@ -30,11 +30,11 @@ struct Ent_ACT_PATHFIND_TO_POINT {
 extern char D_8038f4f4[];
 extern "C" {
 void SetActive__4PathFb(CharacterBody *, int);
-void fn_800e309c(void *, CharacterBody *);
+void PathSlots_Release(void *, CharacterBody *);
 }
 /* same block in exact 800456fc */
 static inline void RemoveBody(Character *c) {
-    fn_800e309c(D_8038f4f4, &c->body);
+    PathSlots_Release(D_8038f4f4, &c->body);
     c->path_active = 0;
     c->path_last_point = 0;
     SetActive__4PathFb(&c->body, 0);

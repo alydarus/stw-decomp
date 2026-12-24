@@ -61,9 +61,9 @@ extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" Ent *EntityManager_get_entity_mapped(O *, u32);
 extern "C" void fn_8017a878(int, int, Ent *);
-extern "C" void fn_800310f4(int);
+extern "C" void Ent_ACT_CIVILIAN_PANIC_ResolveEntity(int);
 extern "C" void fn_80176854(Ent *);
-extern "C" int fn_8009cb94(Sub *, int);
+extern "C" int Parser_FindEffect(Sub *, int);
 extern "C" void fn_80234ac0(Ent *, u16);
 extern "C" void fn_8022e830(Ent *);
 extern "C" void fn_80233e38(Ent *, u32);
@@ -74,7 +74,7 @@ extern "C" void fn_80234abc(Ent *);
 extern "C" void fn_800637a8(void *);
 extern "C" void fn_801bf15c(void);
 extern "C" void EntityTypes_free(u32 **);
-extern "C" void fn_80032e78(Ent *);
+extern "C" void Ent_ACT_USE_ResolveEntity(Ent *);
 extern "C" void Register__11SquadEntityFv(Ent *);
 extern "C" void Init__12CameraEntityFv(Ent *);
 extern "C" void fn_80174dc4(Ent *);
@@ -212,7 +212,7 @@ extern "C" void fn_8006901c(O *o) {
             break;
         case 0xa5:
             name = "ET_ACT_CIVILIAN_PANIC";
-            fn_800310f4(o->xc[i]);
+            Ent_ACT_CIVILIAN_PANIC_ResolveEntity(o->xc[i]);
             break;
         case 0xf:
             name = "ET_RELAY";
@@ -228,7 +228,7 @@ extern "C" void fn_8006901c(O *o) {
             break;
         case 0x16:
             name = "ET_ACT_USE";
-            fn_80032e78(EntityManager_get_entity_mapped(o, i));
+            Ent_ACT_USE_ResolveEntity(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x23:
             name = "ET_MASTER";
@@ -268,7 +268,7 @@ extern "C" void fn_8006901c(O *o) {
             name = "ET_SAMPLED_EFFECT";
             e = EntityManager_get_entity_mapped(o, i);
             push(&v, e);
-            fn_80234ac0(e, fn_8009cb94(&o->particle_parser, e->x14));
+            fn_80234ac0(e, Parser_FindEffect(&o->particle_parser, e->x14));
             break;
         case 0x3f:
             name = "ET_TORCH";

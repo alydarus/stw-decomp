@@ -65,7 +65,7 @@ double cos(double);
 double sin(double);
 f32 Rng_float(Rng *);
 int Rng_range(Rng *, int, int);
-void fn_80071118(void *, V4 *, V4 *);
+void Grid_PutPointOnGround(void *, V4 *, V4 *);
 u8 neg_minus_one(void *, int);
 void fn_80194014(void *, int *, int);
 }
@@ -117,7 +117,7 @@ extern "C" bool fn_80212bbc(O *o, int unused, f32 dt)
                         static MI ident;
                         m = ident;
                         pos->y += 1.0f;
-                        fn_80071118(sda13_m7538, pos, &out);
+                        Grid_PutPointOnGround(sda13_m7538, pos, &out);
                         pos->y += 0.1f;
                         RotY(&m, -3.1415927f + 2.0f * (3.1415927f * Rng_float(&sda13_m6630)));
                         Scale(&m, 2.0f + Rng_float(&sda13_m6630), 0.0f, 2.0f + Rng_float(&sda13_m6630));

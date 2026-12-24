@@ -318,7 +318,7 @@ void *fn_80268b30(u32, void *, const char *, int, int);
 void fn_801ceaac(void);
 void fn_802041d0(void *);
 void fn_80182ed8(void);
-void fn_8007bad8(const char *, ...);
+void Debug_Printf(const char *, ...);
 
 static inline void *nw8(void) { C08 *e = fn_80268b30(8, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4); if (e) { e->x0 = 0; e->x4 = 0.0f; } return e; }
 void fn_801580e0(void)
@@ -448,7 +448,7 @@ void fn_801580e0(void)
     fn_802041d0(D_803af484);
     fn_80182ed8();
     if (!sda13_m6cbd && !sda13_m6d80) {
-        fn_8007bad8("Allocated memory for sound.\n");
+        Debug_Printf("Allocated memory for sound.\n");
         sda13_m6d80 = fn_80268b30(0x2bf20, D_80324220, "game_sound_system.cpp", 0x5c2, 4);
     }
     sda13_m6c94 = 0;

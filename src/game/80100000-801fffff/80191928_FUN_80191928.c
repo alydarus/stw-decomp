@@ -7,8 +7,8 @@ typedef struct {
     void *child;
 } Ballista3;
 
-void fn_80038f24(void *, void *, int, int, int);
+void Order_UseBallista_SetTarget(void *, void *, int, int, int);
 
 void fn_80191928(Ballista3 *ballista, void *unit, int id, int arg3, int arg4) {
-    fn_80038f24(ballista->child, unit, id, arg3, arg4);
+    Order_UseBallista_SetTarget(ballista->child, unit, id, arg3, arg4);
 }

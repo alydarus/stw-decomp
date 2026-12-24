@@ -19,15 +19,15 @@ typedef struct { char p[0x20]; Character *owner; char p24[0x74 - 0x24]; Ent_TARG
 extern char D_8038f4f4[];
 extern int fn_801e7c14(void *, Character *);
 extern void fn_801efe40(void *, Character *);
-extern void fn_800e786c(S *, int, int, int);
-extern void fn_800e309c(char *, void *);
+extern void CombatManager_SetTarget(S *, int, int, int);
+extern void PathSlots_Release(char *, void *);
 extern void SetActive__4PathFb(void *, int);
 extern void Entity_remove_from_update_list(Ent_TARGET_ACQUIRE_AREA *);
 static inline void flag(Ent_ACT_GUARD *order, Character *q, int on, int off, int a, int b, int c) {
     P *p = q->combat_mgr->x104;
     p->x74.a1 = on;
     p->x74.a2 = off;
-    fn_800e786c(order->owner->combat_mgr, a, b, c);
+    CombatManager_SetTarget(order->owner->combat_mgr, a, b, c);
 }
 void Ent_ACT_GUARD_vm74(Ent_ACT_GUARD *order) {
     Character *q;
@@ -35,7 +35,7 @@ void Ent_ACT_GUARD_vm74(Ent_ACT_GUARD *order) {
     fn_801efe40(order->area->formation_area->orbit, order->owner);
     flag(order, order->owner, 1, 0, 0, 1, 0);
     q = order->owner;
-    fn_800e309c(D_8038f4f4, q->path);
+    PathSlots_Release(D_8038f4f4, q->path);
     q->x4fb = 0;
     q->x4fa = 0;
     SetActive__4PathFb(q->path, 0);

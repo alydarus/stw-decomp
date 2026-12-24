@@ -11,10 +11,10 @@ typedef float f32;
 struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 struct M18c { char p[8]; f32 zx; char pc[0xc]; f32 zy; char p1c[0xc]; f32 zz; };
 struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
-struct Own; extern "C" void fn_80040524(Own *);
-extern "C" void fn_800404ac(void *);
+struct Own; extern "C" void Character_RumbleLong(Own *);
+extern "C" void Character_RumbleShort(void *);
 struct Own {
     char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x18c - 0xe0];
     M18c *bone_matrices; char p190[0x194 - 0x190];
@@ -29,7 +29,7 @@ struct Own {
     char p309[3];
     u8 q0 : 1; u8 q1 : 1; u8 q2 : 1; u8 q3 : 1; u8 q4 : 1; u8 q5 : 1; u8 q6 : 1; u8 q7 : 1;
     void start(int id, f32 d) {
-        if (k0) fn_8007b3ec(anim);
+        if (k0) ActorAnimView_CaptureBlendPose(anim);
         anim_id = id;
         anim_time = d;
         anim_rate = 1.0f;
@@ -72,6 +72,6 @@ Der_8031c12c::Der_8031c12c(Own *o, Q *q) : Mid(o), x10(0) {
     }
     o->n2 = 0;
     o->m1 = 1;
-    if (o->char_type == 0) fn_80040524(o);
-    if (x10 && x10->xc4 == 0) fn_800404ac(x10);
+    if (o->char_type == 0) Character_RumbleLong(o);
+    if (x10 && x10->xc4 == 0) Character_RumbleShort(x10);
 }

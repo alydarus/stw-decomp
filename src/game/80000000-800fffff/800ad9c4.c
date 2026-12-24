@@ -12,14 +12,14 @@ typedef struct {
 typedef struct { u8 b80 : 1; u8 r : 7; } B1;
 typedef struct { u8 x0; B1 x1; } Q;
 typedef struct { u8 z0 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 z1 : 4; char p1[3]; A *a; char p8[0x10 - 8]; Q x10; } P;
-extern void fn_8007b3ec(Sub *);
+extern void ActorAnimView_CaptureBlendPose(Sub *);
 extern void FUN_800abb38(Sub *, Sub *);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); }
 static inline float f2t(int f) { return 0.05f * (float)f; }
 static inline void setanim(
 A *a, int id, int loop) {
-    if (a->playing) fn_8007b3ec(&a->anim);
+    if (a->playing) ActorAnimView_CaptureBlendPose(&a->anim);
     a->id = id;
     a->t = 0.0f;
     a->speed = 1.0f;
@@ -46,7 +46,7 @@ extern int fn_800ade24(Q *);
 extern int fn_800addac(P *);
 extern int fn_800addd4(P *);
 extern void fn_8015e46c(A *, int, int);
-extern void fn_80040524(void *);
+extern void Character_RumbleLong(void *);
 static inline u8 isb(A *a) { return a->b233 != 0; }
 void fn_800ad9c4(P *p, V3 *pos, T *other, int *idp) {
     A *a;
@@ -98,7 +98,7 @@ void fn_800ad9c4(P *p, V3 *pos, T *other, int *idp) {
         a->ang = n;
     }
     setanim(p->a, id, 1);
-    if (p->a->char_type == 0) fn_80040524(p->a);
-    if (other && other->xc4 == 0 && id != 0x73) fn_80040524(other);
+    if (p->a->char_type == 0) Character_RumbleLong(p->a);
+    if (other && other->xc4 == 0 && id != 0x73) Character_RumbleLong(other);
     p->a->f236 = 0;
 }

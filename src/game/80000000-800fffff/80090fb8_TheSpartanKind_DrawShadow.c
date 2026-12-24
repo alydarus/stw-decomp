@@ -35,7 +35,7 @@ typedef struct {
     Character *character;
 } TheSpartanKind;
 
-extern int fn_800479a0(Character *, f32 *plane, u8 *near);
+extern int Character_GetShadowMatrix(Character *, f32 *plane, u8 *near);
 extern void fn_8020b12c(SkinMesh *, Mtx44 *, f32 *plane);
 
 void TheSpartanKind_DrawShadow(TheSpartanKind *kind) {
@@ -45,7 +45,7 @@ void TheSpartanKind_DrawShadow(TheSpartanKind *kind) {
     if (c) {
         if (!(c->progress->timers[2] > 0.0f)) {
             if (c->visible) {
-                if (fn_800479a0(c, plane, &near) & 0xff) {
+                if (Character_GetShadowMatrix(c, plane, &near) & 0xff) {
                     Character *owner = kind->character;
                     int weapon = owner->weapon_kind;
                     ModelSet *set;

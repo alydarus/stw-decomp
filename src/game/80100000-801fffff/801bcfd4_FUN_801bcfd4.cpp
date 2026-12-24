@@ -113,8 +113,8 @@ void fn_801bd728(T *, int *);
 int fn_80275374(S_134 *, int, float, C *, void *);
 void Activities_StartDodge(S_24c *, int, int, int, int);
 void Activities_StartExplosiveDeath(S_24c *, int, int, int);
-void fn_80021794(S_24c *, int);
-void fn_8004f294(C *, short, T_801bcfd4_4 *, unsigned char);
+void Activities_StartBurningRun(S_24c *, int);
+void Character_TakeBurnDamage(C *, short, T_801bcfd4_4 *, unsigned char);
 void fn_8018072c(H *, const Vec4 *);
 }
 
@@ -172,7 +172,7 @@ extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
                         a->activity.b1 = 1;
                         a->activity.b4 = 1;
                         a->activity.b11 = 1;
-                        fn_80021794(&e->a->activity, 0);
+                        Activities_StartBurningRun(&e->a->activity, 0);
                     }
                 }
             }
@@ -189,7 +189,7 @@ extern "C" unsigned char FUN_801bcfd4(T *t, E *e, int idx)
                     call = false;
                 }
                 if (call) {
-                    fn_8004f294(e->a, v18, e->b, 1);
+                    Character_TakeBurnDamage(e->a, v18, e->b, 1);
                 }
             }
         }

@@ -17,8 +17,8 @@ extern void GXSetAlphaCompare(int, u8, int, int, u8);                 /* GXSetAl
 extern void GXSetZCompLoc(u8);                                    /* GXSetZCompLoc */
 extern void GXSetZMode(u8, int, u8);                           /* GXSetZMode */
 extern void GXSetZScaleOffset(float, float);                          /* GXSetZScaleOffset */
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void PSMTXConcat(Mtx, Mtx, Mtx);
 extern void GXLoadPosMtxImm(Mtx, u32);                              /* GXLoadPosMtxImm */
 extern void fn_80080474(void);
@@ -38,15 +38,15 @@ static inline void sendState(void) {
         sda_m7458 = s;
     }
 }
-/* Leaves the current mode (fn_8007d4b0 gets it in r3: 0x80080cd0 - 0x80080ce4) and enters the next one. */
+/* Leaves the current mode (RenderState_SetTevMode gets it in r3: 0x80080cd0 - 0x80080ce4) and enters the next one. */
 static inline void setMode(int next) {
     int cur = sda_m744c;
     if (cur != next) {
         if (cur != 0) {
-            fn_8007d4b0(cur);
+            RenderState_SetTevMode(cur);
             sda_m744c = 0;
         }
-        fn_8007df54(next);
+        RenderState_SetTextureStages(next);
         sda_m744c = next;
     }
 }

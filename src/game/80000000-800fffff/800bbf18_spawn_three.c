@@ -8,7 +8,7 @@ struct Sub { int w[4]; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };
 extern char gRng[8];
 extern int Rng_range(void *, int, int);
-extern void fn_800bc058(void *, int, int, struct Params *, struct Sub *);
+extern void DustParticle_Init(void *, int, int, struct Params *, struct Sub *);
 void fn_800bbf18(struct Obj *o, int a1, int a2) {
     struct Params p;
     u16 w = Rng_range(gRng, 0x32, 0x96);
@@ -18,7 +18,7 @@ void fn_800bbf18(struct Obj *o, int a1, int a2) {
     p.f = 0.0f; p.g = 0;
     p.col.r = c1; p.col.g = c1; p.col.b = c1; p.col.a = c2;
     if (o->idx < o->cap) {
-        fn_800bc058(o->objs[o->idx], a1, a2, &p, &o->sub);
+        DustParticle_Init(o->objs[o->idx], a1, a2, &p, &o->sub);
         o->idx++;
     }
 }

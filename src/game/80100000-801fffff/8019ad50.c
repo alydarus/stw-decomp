@@ -17,8 +17,8 @@ typedef struct G { char p[0x795]; u8 x795; u8 x796; } G;
 typedef struct O { char p0[8]; int x8; char pc[0x1f50 - 0xc]; P0 *x1f50; P1 *x1f54; P1 *x1f58; P2 *x1f5c; P2 *x1f60; P3 *x1f64; P2 *x1f68; P2 *x1f6c; P4 *x1f70; P1 *x1f74; P4 *x1f78; P4 *x1f7c; P4 *x1f80; P1 *x1f84; P2 *x1f88; P2 *x1f8c; P2 *x1f90; P5 *x1f94; P1 *x1f98; P2 *x1f9c; P2 *x1fa0; P2 *x1fa4; P2 *x1fa8; P1 *x1fac; P4 *x1fb0; P4 *x1fb4; P2 *x1fb8; P1 *x1fbc; int x1fc0, x1fc4, x1fc8, x1fcc, x1fd0, x1fd4, x1fd8, x1fdc, x1fe0, x1fe4, x1fe8, x1fec, x1ff0, x1ff4, x1ff8, x1ffc, x2000, x2004, x2008, x200c, x2010, x2014, x2018, x201c, x2020, x2024, x2028, x202c, x2030; u8 x2034; char p2035[3]; int h[0x22]; } O;
 extern F D_80361bf8;
 extern G D_803a64dc;
-extern void fn_800765fc(void *, int, int);
-extern int FUN_80077eb8(void *, char *, void *, void *, void *, int, int, float, float);
+extern void TextManager_RemoveText(void *, int, int);
+extern int Font_PrintText(void *, char *, void *, void *, void *, int, int, float, float);
 extern int sprintf(char *, const char *, ...);
 static const Col kYellow = { 0x80, 0x80, 0x40, 0x80 };
 static const Col kGrey = { 0x80, 0x80, 0x80, 0x80 };
@@ -49,7 +49,7 @@ void fn_8019ad50(O *o) {
     Col c14, c10, c0c, c08;
     for (k = 0; k < 0x22; k++) {
         if (o->h[k] != -1) {
-            fn_800765fc(&D_80361bf8, o->h[k], 0);
+            TextManager_RemoveText(&D_80361bf8, o->h[k], 0);
             o->h[k] = -1;
         }
     }
@@ -69,7 +69,7 @@ void fn_8019ad50(O *o) {
             int updating = p->xc;
             k = p->x8;
             sprintf(buf, "Samples : %d of %d, %d updating\n Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x8, p == 0 ? 0 : p->x4, updating, k, o->x1fc4 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 42.0f);
         }
@@ -79,7 +79,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x6;
             sprintf(buf, "Dust : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x6, p == 0 ? 0 : p->x4, k, o->x1fc8 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -89,7 +89,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x6;
             sprintf(buf, "powerdust : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x6, p == 0 ? 0 : p->x4, k, o->x1fcc >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -99,7 +99,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Magic dust : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x1fd0 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             pos.y += 28.0f;
         }
@@ -109,7 +109,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Sejanus deathfog : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x1fd4 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -119,7 +119,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->xc;
             sprintf(buf, "Pickups : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->xc, p == 0 ? 0 : p->x4, k, o->x1fd8 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -129,7 +129,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Torches : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x1fdc >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -139,7 +139,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Impacts : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x1fe0 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -149,7 +149,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x6;
             sprintf(buf, "Sparks : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x6, p == 0 ? 0 : p->x4, k, o->x1fe4 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -159,7 +159,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Flashes : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x1fe8 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -169,7 +169,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x8;
             sprintf(buf, "Gassings : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x8, p == 0 ? 0 : p->x4, k, o->x1ff0 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -179,7 +179,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x6;
             sprintf(buf, "Gassings : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x6, p == 0 ? 0 : p->x4, k, o->x1ff4 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -189,7 +189,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x8;
             sprintf(buf, "Fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x8, p == 0 ? 0 : p->x4, k, o->x1ff8 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -199,7 +199,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x8;
             sprintf(buf, "Fireballs : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x8, p == 0 ? 0 : p->x4, k, o->x1ffc >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -209,7 +209,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x8;
             sprintf(buf, "Fireballs : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x8, p == 0 ? 0 : p->x4, k, o->x2000 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -219,7 +219,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x6;
             sprintf(buf, "Priestess steam : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x6, p == 0 ? 0 : p->x4, k, o->x2004 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -229,7 +229,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Flamethrowers : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x2008 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -239,7 +239,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Flamethrowers : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x2028 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -249,7 +249,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Ladon_breaths : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x200c >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -259,7 +259,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Bloodgushes : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x2010 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -269,7 +269,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->xc;
             sprintf(buf, "Dirt plumes : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->xc, p == 0 ? 0 : p->x8, k, o->x2014 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -279,7 +279,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Shrines : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x1fec >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -289,7 +289,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Character breaths : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x2018 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -299,7 +299,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x5;
             sprintf(buf, "Minataur snorts : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x5, p == 0 ? 0 : p->x4, k, o->x201c >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -309,7 +309,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x6;
             sprintf(buf, "Bangs : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x6, p == 0 ? 0 : p->x4, k, o->x2020 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -319,7 +319,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x8;
             sprintf(buf, "Ares fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x8, p == 0 ? 0 : p->x4, k, o->x2024 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -329,7 +329,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x8;
             sprintf(buf, "character fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x8, p == 0 ? 0 : p->x4, k, o->x2030 >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -339,7 +339,7 @@ void fn_8019ad50(O *o) {
         if (p) {
             k = p->x6;
             sprintf(buf, "character fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->x6, p == 0 ? 0 : p->x4, k, o->x202c >> 10);
-            o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -349,6 +349,6 @@ void fn_8019ad50(O *o) {
         c0c.b = c10.b;
         c0c.a = c10.a;
         { int t = (o->x1fc4 + o->x1fc8 + o->x1fcc + o->x1fd0 + o->x1fd4 + o->x1fd8 + o->x1fdc + o->x1fe0 + o->x1fe4 + o->x1fe8 + o->x1ff0 + o->x1ff4 + o->x1ff8 + o->x1ffc + o->x2000 + o->x2004 + o->x2008 + o->x2028 + o->x200c + o->x2010 + o->x2014 + o->x1fec + o->x2018 + o->x201c + o->x2020 + o->x2024 + o->x2030 + o->x202c) >> 10; sprintf(buf, "Total handles in use : %d of %d\nMemory for all systems : %dk\nMemory for samples : %dk\nTotal memory usage : %dk\n", o->x8, 500, t, o->x1fc0 >> 10, t + (o->x1fc0 >> 10)); }
-        o->h[n] = FUN_80077eb8(D_80361bf8.xc, buf, &pos, &sz, &c14, 1, 2, 12.0f, 0.0f);
+        o->h[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c14, 1, 2, 12.0f, 0.0f);
     }
 }

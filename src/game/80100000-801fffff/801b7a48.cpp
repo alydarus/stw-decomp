@@ -23,7 +23,7 @@ X *fn_801b8050(void *);
 void fn_801b84e0(void *, void *, const V4 *, V4 *, float);
 double atan2(double, double);
 void fn_801b7ddc(X *);
-void fn_80040aac(void *, void *, float);
+void Character_NotifyIncomingMissile(void *, void *, float);
 void fn_800c0b98(char *, const V4 *);
 }
 extern "C" X *fn_801b7a48(void *a, const V4 &p, G *obj, G *sg, u8 bit, F8 *fl, float f) {
@@ -55,8 +55,8 @@ extern "C" X *fn_801b7a48(void *a, const V4 &p, G *obj, G *sg, u8 bit, F8 *fl, f
     x->unit = sg->get();
     fn_801b7ddc(x);
     if (x->unit) {
-        if (obj->get()) fn_80040aac(x->unit, obj->get(), x->yaw);
-        else fn_80040aac(x->unit, 0, x->yaw);
+        if (obj->get()) Character_NotifyIncomingMissile(x->unit, obj->get(), x->yaw);
+        else Character_NotifyIncomingMissile(x->unit, 0, x->yaw);
         if (x->unit == sda_m7708) fn_800c0b98(sda_m7504 + 0x104, &p);
         if (x->unit == sda_m7708) fn_800c0b98(sda_m7504 + 0x104, &p);
     }

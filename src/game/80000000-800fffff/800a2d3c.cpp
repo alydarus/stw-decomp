@@ -7,7 +7,7 @@
 #include "match/FP/n17t/ring17.h"
 
 /* GC 800a2f58..5c keeps the null slot store if 8007bb7c returns on a full ring. */
-extern "C" int fn_8007bad8(const char *, ...);
+extern "C" int Debug_Printf(const char *, ...);
 extern "C" void fn_8007bb7c(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -55,7 +55,7 @@ struct K { V10(0) V10(1) V10(2) V10(3) V(40) V(41) virtual void *get(); };
 extern "C" char D_8035b330[];
 extern "C" unsigned int D_8038ca98[];
 extern "C" K *EntityManager_get_entity_mapped(char *, u32);
-extern "C" void fn_800e786c(CombatManager *, u16, int, int);
+extern "C" void CombatManager_SetTarget(CombatManager *, u16, int, int);
 extern "C" void fn_800a2d3c(CombatManager *o, Character *p) {
     Navigator *r;
     void *x;
@@ -77,7 +77,7 @@ extern "C" void fn_800a2d3c(CombatManager *o, Character *p) {
     } else {
         x = r->target;
     }
-    if (!x && p && ((1 << p->alliance_group) & D_8038ca98[o->owner->alliance_group])) fn_800e786c(o, p->uid, 1, 0);
+    if (!x && p && ((1 << p->alliance_group) & D_8038ca98[o->owner->alliance_group])) CombatManager_SetTarget(o, p->uid, 1, 0);
     {
         struct Ring *r_;
         struct Slot *s;

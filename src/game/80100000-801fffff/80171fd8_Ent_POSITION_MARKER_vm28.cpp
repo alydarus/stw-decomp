@@ -16,7 +16,7 @@ struct Entity_8032C0F4 {    /* a place where characters come into the world; con
     Actor *actor;
     void v70();
 };
-extern "C" void fn_80048be4(Actor *, int);
+extern "C" void Character_SetInvincible(Actor *, int);
 void Entity_8032C0F4::v70() {
-    if (actor) fn_80048be4(actor, 0);
+    if (actor) Character_SetInvincible(actor, 0);
 }

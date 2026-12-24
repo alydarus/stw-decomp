@@ -26,10 +26,10 @@ void __ct__10HighlightsFPv(void *, void *);
 void SetActive__4PathFb(void *, int);
 void Stop__4PathFv(void *);
 void fn_8001e67c(void *, void *);
-void fn_8009f1e0(void *, void *);
-void fn_800494a0(void *, void *);
-void fn_80049c1c(void *, int, const char *);
-void fn_80049b80(void *, int, const char *);
+void Tactics_Init(void *, void *);
+void CellLink_Insert(void *, void *);
+void PtrArray_Alloc_character_b(void *, int, const char *);
+void PtrArray_Alloc_character(void *, int, const char *);
 }
 
 struct F12 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; F12() : a0(1), a1(1) {} };
@@ -282,9 +282,9 @@ Character::Character() : xc4(0x55) {
     f236.a3 = 0;
     for (u8 k = 0; k < 4; k++) x5b8[k] = 0;
     x5bc = 0;
-    fn_8009f1e0(&m310, this);
+    Tactics_Init(&m310, this);
     t = sda_m7538;
-    fn_800494a0(&m610, t);
+    CellLink_Insert(&m610, t);
     x60c = t;
     x540 = 0;
     x544 = 0;
@@ -328,10 +328,10 @@ Character::Character() : xc4(0x55) {
     x68 = D_8034c0fc;
     x59c = 5;
     x584 = 0xf;
-    fn_80049c1c(&m588, x59c, 0);
-    fn_80049b80(&m590, x59c, 0);
-    fn_80049c1c(&m570, x584, 0);
-    fn_80049b80(&m578, x584, 0);
+    PtrArray_Alloc_character_b(&m588, x59c, 0);
+    PtrArray_Alloc_character(&m590, x59c, 0);
+    PtrArray_Alloc_character_b(&m570, x584, 0);
+    PtrArray_Alloc_character(&m578, x584, 0);
     m0e0.x144 = 0.0f;
     m0e0.x148 = 3.4028235e+38f;
 }

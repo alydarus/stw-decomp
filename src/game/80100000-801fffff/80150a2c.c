@@ -37,7 +37,7 @@ typedef struct { struct F8 b; } OB;
 extern char D_803af484[];
 extern int sda_m6630;
 extern const f32 sda2_m5dc0, sda2_m5db8, sda2_m5d38;
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 u8 fn_8014f584(O *);
 u8 fn_80150f00(O *);
@@ -47,7 +47,7 @@ void fn_8018109c(int *);
 void fn_80180b20(int *, void *);
 int Rng_int(int *, int);
 static inline void setState(A *p, int s, int n) {
-    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
+    if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->xe0);
     p->anim_id = s;
     p->anim_time = sda2_m5dc0;
     p->anim_rate = sda2_m5db8;

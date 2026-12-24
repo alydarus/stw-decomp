@@ -25,7 +25,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void fn_800471f0(Character *);
+extern "C" void Character_UpdatePose(Character *);
 struct Kind_8031B578 : CharacterKind {
     char p54[0x4];
     CharacterList list;
@@ -33,6 +33,6 @@ struct Kind_8031B578 : CharacterKind {
 };
 void Kind_8031B578::UpdateAll() {
     if (list.count) {
-        for (Character *c = list.first; c; c = c->next) fn_800471f0(c);
+        for (Character *c = list.first; c; c = c->next) Character_UpdatePose(c);
     }
 }

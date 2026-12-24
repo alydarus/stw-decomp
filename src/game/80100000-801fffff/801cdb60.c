@@ -9,12 +9,12 @@ typedef struct E { char p[0x50]; float yaw; char p54[0xc4 - 0x54]; int char_type
     char p1c5[0x236 - 0x1c5]; F8 f236; } E;
 typedef struct { F8 f0; char p1[3]; E *owner; char p8[0x38 - 8]; int x38; char p3c[0x44 - 0x3c]; int x44; F8 f48; } S;
 extern char D_803af484[];
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 extern void fn_80204340(void *, int, E *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, u8 loop) {
-    if (e->f1b0.a0) fn_8007b3ec(e->anim);
+    if (e->f1b0.a0) ActorAnimView_CaptureBlendPose(e->anim);
     e->anim_id = id;
     e->anim_time = 0.0f;
     e->anim_rate = 1.0f;

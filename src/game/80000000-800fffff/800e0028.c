@@ -37,14 +37,14 @@ struct G_8035a138 {
 
 extern const C3 sda2_m6574;
 extern struct G_8035a138 D_8035a138;
-extern void fn_800e06e0(Lights *, int, C3 *, int, int, int, float, float, float);
+extern void Lights_StartAt(Lights *, int, C3 *, int, int, int, float, float, float);
 extern void fn_80065f54(S21 *, int, V4 *, int, float, float);
 
 void fn_800e0028(LightList *list, int a, float t) {
     C3 c = sda2_m6574;
     V4 v;
     float x;
-    fn_800e06e0(&list->lights, a, &c, 0, list->xb[list->xe], 0, 2.0f, 6.0f * t + 2.0f, 0.03f * t + 0.03f);
+    Lights_StartAt(&list->lights, a, &c, 0, list->xb[list->xe], 0, 2.0f, 6.0f * t + 2.0f, 0.03f * t + 0.03f);
     list->xe++;
     if (list->xe >= 3) list->xe = 0;
     x = 30.0f * t;

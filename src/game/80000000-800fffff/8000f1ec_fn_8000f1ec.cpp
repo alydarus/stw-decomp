@@ -98,7 +98,7 @@ struct Actor {
     Holder *held;
 };
 
-extern "C" void fn_8007b3ec(Player *);
+extern "C" void ActorAnimView_CaptureBlendPose(Player *);
 extern "C" void FUN_800abb38(Player *, Player *);
 
 static inline f32 frame_time(int n)
@@ -109,7 +109,7 @@ static inline f32 frame_time(int n)
 static inline void play(Actor *e, int id, f32 start, f32 spd, u8 loop)
 {
     if (e->anim.looping)
-        fn_8007b3ec(&e->anim);
+        ActorAnimView_CaptureBlendPose(&e->anim);
     e->anim.clip_id = id;
     e->anim.time = start;
     e->anim.speed = spd;
@@ -142,9 +142,9 @@ struct Pad {
 
 extern "C" char D_80358f58[];
 extern "C" Pad D_803a7ed0;
-extern "C" void fn_800495f0(Actor *, int);
-extern "C" Holder *fn_8005650c(Actor *);
-extern "C" Stick *fn_8005cf7c(char *);
+extern "C" void Character_SetHeldMissile(Actor *, int);
+extern "C" Holder *Character_GetAimTarget(Actor *);
+extern "C" Stick *ActiveCharacters_GetPlayerStick(char *);
 extern "C" void fn_8000f6a4(f32 *, Actor *, const V4 *);
 
 extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
@@ -153,17 +153,17 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
     Actor *a;
     int id;
     if (c->actor->cfg->guard)
-        fn_800495f0(c->actor, 0x100);
+        Character_SetHeldMissile(c->actor, 0x100);
     else
-        fn_800495f0(c->actor, 8);
-    h = fn_8005650c(c->actor);
+        Character_SetHeldMissile(c->actor, 8);
+    h = Character_GetAimTarget(c->actor);
     if (h) {
         *out = *h->grip() - c->actor->pos;
         *ok = 1;
         fn_8000f6a4(&c->x14, c->actor, out);
         id = 0x6c;
     } else {
-        f32 turn = fn_8005cf7c(D_80358f58)->x;
+        f32 turn = ActiveCharacters_GetPlayerStick(D_80358f58)->x;
         if (D_803a7ed0.x2a & 1)
             turn = -turn;
         if (turn) {

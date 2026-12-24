@@ -58,7 +58,7 @@ extern "C" char *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" char *strcpy(char *, const char *);
-extern "C" void fn_8007bad8(const void *, ...);
+extern "C" void Debug_Printf(const void *, ...);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void *memcpy(void *, const void *, u32);
@@ -135,7 +135,7 @@ inline char *fn_800aa14c::Convert(u16 *text, u32 n, int len, int language) {
 fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
     char full[0x100];
     char *buf;
-    fn_8007bad8("Loading text database %s\n", ext);
+    Debug_Printf("Loading text database %s\n", ext);
     u8 i;
     this->xc = 0;
     this->x10 = 0;

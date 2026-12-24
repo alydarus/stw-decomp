@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "include/ladder.h"
 extern f32 sda13_m7d1c;     /* climbing speed */
-void fn_80021b34(LadderBits *, Ladder *);
+void Activities_StartLadderClimb(LadderBits *, Ladder *);
 void fn_801d7bdc(Ladder *ladder, Climber *c) {
     f32 speed;
     s32 zero;
@@ -13,7 +13,7 @@ void fn_801d7bdc(Ladder *ladder, Climber *c) {
     c->vel_y = speed;
     c->vel_z = 0.0f;
     c->vel_w = vel_w;
-    fn_80021b34(c->activity, ladder);
+    Activities_StartLadderClimb(c->activity, ladder);
     c->mount.b40 = 1;
     zero = 0;
     c->climb_dir = zero;

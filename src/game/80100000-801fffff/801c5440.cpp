@@ -33,7 +33,7 @@ struct Skeleton {
 };
 extern "C" {
 extern Matrix D_803ca968;    /* the identity */
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 }
 struct Model {
@@ -59,7 +59,7 @@ struct Model {
     }
     Animation *Playing() { return skeleton->animation[animation]; }
     void Play(int which, float from, float rate, int loop) {
-        if (looping) fn_8007b3ec(player);
+        if (looping) ActorAnimView_CaptureBlendPose(player);
         animation = which;
         time = from;
         speed = rate;

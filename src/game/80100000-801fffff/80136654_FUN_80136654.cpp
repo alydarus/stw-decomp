@@ -34,10 +34,10 @@ struct MoveModule {
     void Stop();
 };
 extern "C" char D_8038f4f4[];
-extern "C" void fn_800e309c(char *, Path *);
+extern "C" void PathSlots_Release(char *, Path *);
 void MoveModule::Stop() {
     Character *c = owner;
-    fn_800e309c(D_8038f4f4, &c->path);
+    PathSlots_Release(D_8038f4f4, &c->path);
     c->path.xab = 0;
     c->path.xaa = 0;
     c->path.SetActive(false);

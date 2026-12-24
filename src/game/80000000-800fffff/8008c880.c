@@ -21,14 +21,14 @@ struct Character {
 };
 extern char D_8038f4f4[];
 extern u8 fn_8008c960(Path *, int);
-extern void fn_800e309c(void *, void *);
+extern void PathSlots_Release(void *, void *);
 extern void fn_8008cbc8(Path *, int, int);
 void fn_8008c880(Path *path, int position, Character *target) {
     u8 ok = 1;
     if (path->bab) ok = fn_8008c960(path, position);
     if (ok) {
         Character *owner = path->owner;
-        fn_800e309c(D_8038f4f4, &owner->path);
+        PathSlots_Release(D_8038f4f4, &owner->path);
         owner->path.bab = 0;
         owner->path.baa = 0;
         owner->path.flags76.e = 0;

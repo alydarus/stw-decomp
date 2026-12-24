@@ -5,7 +5,7 @@
    Names from include/include: Character pos (+0x14..+0x20, pos_w lane), yaw (+0x50), flags233 (+0x233, 0x40 = DEAD), Health at +0x310
    (stats +0x0, hp +0xa), combat_mgr (+0x548); CombatManager navigator (+0x104), melee_flag (+0x11c); BattleStats max_health (+0x52,
    read with lha here and movsx on Xbox, so s16); EntityManager (only its address is used here). Navigator object = T_80125414
-   (fn_80125414, 0xd0 bytes); grid entries from fn_80071c04 = S_80071c04 (list head +0x100, next +0x61c; at most 3x3 cells for r = 12).
+   (fn_80125414, 0xd0 bytes); grid entries from Grid_GetCellsInRadius = S_80071c04 (list head +0x100, next +0x61c; at most 3x3 cells for r = 12).
    The navigator target test T_80125414::x2c_x98 (order_flags +0x3c bit 0x08 ? handle +0x98 looked up with EntityManager_get_entity_mapped and
    virtual slot 42 at vtable +0xb0, VO::s42 from the shared include/match/N1/vt.h : +0x2c) is the inline the ring posts 8002a10c etc. use;
    its result is only compared with self->x80, so it is void *. Other names are offsets/addresses. */
@@ -124,7 +124,7 @@ VO *EntityManager_get_entity_mapped(EntityManager *, u32);
 bool fn_8012b0ac(T_801283a0 *, Character_801283a0 *, f32);
 void fn_80125968(T_801283a0 *, Character_801283a0 *, s32, f32);
 void fn_801cf0d0(Character_801283a0 *);
-void fn_80071c04(void *, const P_80071c04 *, f32, S_80071c04 **, s32, u8 *);
+void Grid_GetCellsInRadius(void *, const P_80071c04 *, f32, S_80071c04 **, s32, u8 *);
 bool fn_8012b22c(T_801283a0 *, Character_801283a0 *, s32, s32, f32);
 }
 
@@ -198,7 +198,7 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
 
     u8 k;
     S_80071c04 *g[9];
-    fn_80071c04(D_80478748, &self->named_target->pos, 12.0f, g, 9, &k);
+    Grid_GetCellsInRadius(D_80478748, &self->named_target->pos, 12.0f, g, 9, &k);
     Character_801283a0 *b2, *b1;
     b1 = 0;
     b2 = 0;

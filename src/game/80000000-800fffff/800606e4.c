@@ -3,8 +3,8 @@
 typedef unsigned char u8;
 typedef struct { float x, y, z; } V3;
 typedef struct { float x0, y0, z0, w0, x1, y1, z1, w1; char st[0x30]; } Box;
-extern u8 fn_80078e34(Box *, int *, int *);
-extern u8 fn_80078ef0(Box *, int *, int *);
+extern u8 GridWalk_Start(Box *, int *, int *);
+extern u8 GridWalk_Next(Box *, int *, int *);
 extern u8 fn_800882b4(char *, V3 *, V3 *, void *, float);
 static inline float clampc(float v) {
     if (v < 0.0f) return 0.0f;
@@ -32,14 +32,14 @@ u8 fn_800606e4(char *g, V3 *a, const V3 *d, void *e, int *out, float r) {
     if (b.z1 < 0.0f) b.z1 = 0.0f;
     else if (b.z1 >= 640.0f) b.z1 = 639.999f;
     i = 1;
-    done = fn_80078e34(&b, &ix, &iz);
+    done = GridWalk_Start(&b, &ix, &iz);
     if (fn_800882b4(g + ix * 0x2a80 + iz * 0x110, a, ((V3 *)d), e, r)) {
         if (out) *out = 1;
         return 1;
     }
     while (!done) {
         i++;
-        done = fn_80078ef0(&b, &ix, &iz);
+        done = GridWalk_Next(&b, &ix, &iz);
         if (fn_800882b4(g + ix * 0x2a80 + iz * 0x110, a, ((V3 *)d), e, r)) {
             if (out) *out = i;
             return 1;

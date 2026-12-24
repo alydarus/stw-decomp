@@ -37,7 +37,7 @@ static const char *earlierText[9] = {
 extern u8 fn_8015b128(int);
 extern u8 fn_8015b440(int);
 extern void fn_801d2fc4(Ent_GENERIC_CHAT_MANAGER *chat);
-extern void fn_8007bad8(const char *, ...);
+extern void Debug_Printf(const char *, ...);
 
 void Ent_GENERIC_CHAT_MANAGER_vm72(Ent_GENERIC_CHAT_MANAGER *chat) {
     if (fn_8015b128(3)) return;
@@ -51,7 +51,7 @@ void Ent_GENERIC_CHAT_MANAGER_vm72(Ent_GENERIC_CHAT_MANAGER *chat) {
             chat->start_pending = 0;
         }
     } else if (chat->state == 4) {
-        fn_8007bad8("SIMON: End of conversation.\n");
+        Debug_Printf("SIMON: End of conversation.\n");
         chat->state = 0;
     }
 }

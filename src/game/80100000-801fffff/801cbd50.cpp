@@ -18,7 +18,7 @@ struct Prop {
     virtual int v98();
 };
 
-extern "C" void fn_80045e44(Owner *, int, int);
+extern "C" void Character_Teleport(Owner *, int, int);
 
 struct A1 : Activity {
     Prop *item;
@@ -34,14 +34,14 @@ extern "C" void fn_801cbd50(A1 *a) {
     switch (o->state) {
     case 0xcf:
         if (a->other && a->wait > 0.0f) {
-            fn_80045e44(a->owner, a->other->v98(), 1);
+            Character_Teleport(a->owner, a->other->v98(), 1);
             a->owner->f236.b5 = 1;
             a->owner->f236.b2 = 0;
             play(a->owner, 0);
             a->phase = 2;
         } else {
             play(o, 0);
-            fn_80045e44(a->owner, a->item->v98(), 1);
+            Character_Teleport(a->owner, a->item->v98(), 1);
             a->phase = 3;
             a->owner->f5d0.b3 = 0;
             ((BF *)a)->f5 = 1;

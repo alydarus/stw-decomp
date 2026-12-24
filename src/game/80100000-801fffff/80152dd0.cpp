@@ -34,14 +34,14 @@ typedef struct {
 typedef struct { char p[0x54]; F8 x54; } C;
 typedef struct { char p[0x24]; A *x24; char p28[0x2cc - 0x28]; u8 x2cc[8]; u8 x2d4[8]; char p2dc[0x30c - 0x2dc]; C *x30c[8]; } G;
 extern "C" int sda_m6630;
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" G *fn_80155e18(void);
 extern "C" int Rng_int(int *, int);
 static inline C *getC(signed char i) { G *g = fn_80155e18(); int k = i; return g->x30c[k]; }
 static inline void clr(signed char i) { G *g = fn_80155e18(); g->x2cc[i] = 0; g->x2d4[i] = 0; }
 static inline void setState(A *a, int s, int k) {
-    if (a->anim_flags.a0) fn_8007b3ec(a->xe0);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->xe0);
     a->anim_id = s;
     a->anim_time = 0.0f;
     a->anim_rate = 1.0f;

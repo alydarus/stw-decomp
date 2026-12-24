@@ -13,7 +13,7 @@ extern int D_80361bf8[];
 extern const char *D_8031bc8c[];
 extern char D_80365d8c[];
 extern char D_80317560[];
-char *fn_80075154(void *);
+char *Sections_GetCurrent(void *);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 char *fn_800a9740(char *, const char *);
@@ -59,7 +59,7 @@ int TextManager::LoadFont(const char *name, u32 idx, bool localised)
     int slot;
     bool replace;
     if (localised) {
-        if (fn_80075154(D_80361984)) copy(path, fn_80075154(D_80361984) + 0x24);
+        if (Sections_GetCurrent(D_80361984)) copy(path, Sections_GetCurrent(D_80361984) + 0x24);
         else copy(path, "");
         const char *lang = D_8031bc8c[D_80361bf8[0]];
         strcat(strcat(strcat(path, "text\\"), lang), "\\");

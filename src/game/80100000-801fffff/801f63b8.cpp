@@ -26,7 +26,7 @@ struct Labels {
     char targets[sizeof("radar pulse targets")];
 };
 extern "C" Labels D_80303490;
-extern "C" void fn_80049b80(void *, int, char *);
+extern "C" void PtrArray_Alloc_character(void *, int, char *);
 extern "C" void fn_8006b7dc(void *, int, char *);
 extern "C" void fn_801f63b8(O *o, unsigned *targets, const float *times) {
     int n = 0;
@@ -34,8 +34,8 @@ extern "C" void fn_801f63b8(O *o, unsigned *targets, const float *times) {
     for (i = 0; i < 0x1a; i++) {
         if (targets[i]) n++;
     }
-    fn_80049b80(&o->times, n, D_80303490.times);
-    fn_80049b80(&o->timers, n, D_80303490.timers);
+    PtrArray_Alloc_character(&o->times, n, D_80303490.times);
+    PtrArray_Alloc_character(&o->timers, n, D_80303490.timers);
     fn_8006b7dc(&o->targets, n, D_80303490.targets);
     for (j = 0, i = 0; i < 0x1a; i++) {
         if (targets[i]) {

@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 }
 struct Vec4 {
@@ -42,7 +42,7 @@ struct Fighter {
     char p1b1[0x5d0 - 0x1b1];
     Bits x5d0;
     void Play(int m, float from, float r, u8 loop) {
-        if (x1b0.b0) fn_8007b3ec(timer);
+        if (x1b0.b0) ActorAnimView_CaptureBlendPose(timer);
         motion = m;
         time = from;
         rate = r;
@@ -141,19 +141,19 @@ struct Strike {
 struct Clock { float now, step; char p8[8]; };
 extern Clock D_80360434;
 extern "C" {
-void fn_80023c68(Strike *);
-void fn_8002312c(Strike *);
-void fn_80023bec(Strike *);
-void fn_80023c28(Strike *);
+void CombatActivity_SetState5(Strike *);
+void CombatActivity_FollowTarget(Strike *);
+void CombatActivity_SetState3(Strike *);
+void CombatActivity_SetState4(Strike *);
 u8 fn_80282f1c(Strike *);
 u8 fn_801edb18(Power *);
-u8 fn_80056a70(void *, int);
+u8 PlayerProgress_IsWeaponEnabled(void *, int);
 u8 fn_80282320(Strike *, float *, u8 *);
-void fn_80021464(Bits *, Fighter *, float);
+void Activities_StartFrazzedByPower(Bits *, Fighter *, float);
 void fn_8001f654(Bits *, Fighter *, float);
 void fn_802830ec(Strike *);
 void fn_801edaac(Power *, int);
-void fn_80052efc(Victim *, Fighter *);
+void Character_TakePowerAttackHit(Victim *, Fighter *);
 void fn_8028396c(Strike *);
 void fn_80283760(Strike *);
 void fn_80282988(Strike *s);
@@ -171,7 +171,7 @@ static inline u8 HasVictim(Strike *s) {
 /* works out whether the strike reaches its victim */
 struct HitTest {
     u8 hits;
-    /* with its power running the victim is only hit when fn_80056a70 allows it */
+    /* with its power running the victim is only hit when PlayerProgress_IsWeaponEnabled allows it */
     void WithPower(Strike *s) {
         u8 guards;
         Victim *v;
@@ -182,7 +182,7 @@ struct HitTest {
         guards = hits;
         if (v->x5d0.b1 && v->power) guards = 1;
         if (guards && fn_801edb18(v->power)) open = 1;
-        if (open && fn_80056a70(s->victim->brain, s->victim->x5f4)) hits = 1;
+        if (open && PlayerProgress_IsWeaponEnabled(s->victim->brain, s->victim->x5f4)) hits = 1;
     }
     void Plain(Strike *s) {
         hits = 1;
@@ -217,7 +217,7 @@ void fn_80282988(Strike *s) {
         if (Squared(w->x) + Squared(w->y) + Squared(w->z) > 25.0f) {
             v->x5d0.b3 = 0;
             s->x3a.b0 = 0;
-            fn_80023c68(s);
+            CombatActivity_SetState5(s);
         }
     }
     if (s->x3a.b0) {
@@ -232,14 +232,14 @@ void fn_80282988(Strike *s) {
     motion = f->Current();
     switch (s->phase) {
     case 2:
-        if (s->x3a.b0) fn_8002312c(s);
-        if (s->owner->time >= (float)motion->strikeFrame * 0.05f) fn_80023bec(s);
+        if (s->x3a.b0) CombatActivity_FollowTarget(s);
+        if (s->owner->time >= (float)motion->strikeFrame * 0.05f) CombatActivity_SetState3(s);
         break;
     case 3:
-        if (s->x3a.b0 && s->phase == 3) fn_8002312c(s);
+        if (s->x3a.b0 && s->phase == 3) CombatActivity_FollowTarget(s);
         if (s->owner->time >= motion->length) {
             if (fn_80282f1c(s)) {
-                fn_80023c28(s);
+                CombatActivity_SetState4(s);
                 if (s->victim) {
                     HitTest test;
                     u8 holds;
@@ -250,7 +250,7 @@ void fn_80282988(Strike *s) {
                     if (test.hits) s->thrown = fn_80282320(s, &s->timeLeft, &holds);
                     if (holds) {
                         EndActivity(s->victim);
-                        if (!s->thrown) fn_80021464(&s->victim->activity, s->owner, s->timeLeft);
+                        if (!s->thrown) Activities_StartFrazzedByPower(&s->victim->activity, s->owner, s->timeLeft);
                         else fn_8001f654(&s->victim->activity, s->owner, s->timeLeft);
                         {
                             Fighter *me = s->owner;
@@ -264,14 +264,14 @@ void fn_80282988(Strike *s) {
                     }
                 }
             } else {
-                fn_80023c68(s);
+                CombatActivity_SetState5(s);
             }
         }
         break;
     case 4:
         if (f->time >= 0.05f * (float)motion->endFrame) {
             f->x5d0.b7 = f->x5d0.b5 = f->x5d0.b6 = 0;
-            fn_80023c68(s);
+            CombatActivity_SetState5(s);
         }
         break;
     case 6:
@@ -286,7 +286,7 @@ void fn_80282988(Strike *s) {
             s->owner->rate = 1.0f;
             if (s->victim) {
                 s->victim->x5d0.b3 = 0;
-                if (!s->thrown) fn_80052efc(s->victim, s->owner);
+                if (!s->thrown) Character_TakePowerAttackHit(s->victim, s->owner);
             }
             fn_8028396c(s);
         } else {

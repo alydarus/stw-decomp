@@ -14,21 +14,21 @@ extern int sda_m7010;
 extern void *sda_m74e0;
 extern Menus *sda_m7500;
 extern "C" GameState D_8038d3c8;
-extern "C" void fn_800d8450(Menus *);
-extern "C" void fn_800dc2c8(GameState *, u8);
-extern "C" void fn_800dc3f4(GameState *);
+extern "C" void PauseMenus_Close(Menus *);
+extern "C" void GameState_Restart(GameState *, u8);
+extern "C" void GameState_RequestQuit(GameState *);
 extern "C" void fn_800f1cf8(int);
 extern "C" void fn_800d5fc0() {
     if (sda_m74e0) {
-        fn_800d8450(sda_m7500);
+        PauseMenus_Close(sda_m7500);
         if (sda_m7010 == 1) {
             if (D_803a7b14.x1c == 999 && sda_m602c) D_803a7b14.x1c = sda_m602c->x18;
             sda_m7010 = 2;
         } else if (sda_m7010 == 3) {
             fn_800f1cf8(0);
         }
-        fn_800dc3f4(&D_8038d3c8);
+        GameState_RequestQuit(&D_8038d3c8);
     } else {
-        fn_800dc2c8(&D_8038d3c8, 1);
+        GameState_Restart(&D_8038d3c8, 1);
     }
 }

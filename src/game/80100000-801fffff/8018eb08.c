@@ -9,7 +9,7 @@ typedef struct { char p[0x61c]; void *damageTable; } C2;
 typedef struct { char p[0x188]; C2 *skeleton; } C1;
 typedef struct { char p[4]; C1 *attacker; } O;
 extern float sda_m8000;
-extern u8 fn_80048858(E *e, V3 *p, int k, int *out, int z, float);
+extern u8 Character_HitTestPoints(E *e, V3 *p, int k, int *out, int z, float);
 extern void battle_damage_table_damage(void *t, int id);
 extern void Character_TakeMeleeHit(E *e, C1 *c, int z);
 double __frsqrte(double);
@@ -71,7 +71,7 @@ u8 fn_8018eb08(O *o, E *e, V3 *p, V3 *dir, float farg0) {
     float dz;
     float inv;
     float d;
-    if (fn_80048858(e, p, 1, &tmp, 0, farg0)) {
+    if (Character_HitTestPoints(e, p, 1, &tmp, 0, farg0)) {
         dy = e->pos.y - p->y;
         dx = e->pos.x - p->x;
         dz = e->pos.z - p->z;

@@ -94,14 +94,14 @@ void fn_8014ebb8(Bits *);
 void fn_8014ec48(Bits *, u8);
 void fn_8014eb60(Bits *, u8, int);
 void fn_800e26b4(void *);
-void fn_800e286c(void *);
+void Highlight_StopPulse(void *);
 void fn_8014ccc4(Guide *, int);
 void fn_8014dc20(Guide *);
 u8 fn_8014db4c(Guide *);
 void fn_8014dbf0(Guide *);
 void fn_8014dbc4(Guide *);
 void fn_8014e474(Guide *, int, int, int);
-void fn_8005cf58(void *);
+void ActiveCharacters_RumbleLong(void *);
 void fn_8014e690(int);
 void fn_8014e520(int);
 f32 Rng_float(int *);
@@ -179,7 +179,7 @@ void fn_8014cdb8(Guide *guide) {
             fn_800e26b4(guide->actor->xe50);
             guide->x54.b1 = 1;
         } else if (!on && guide->x54.b1) {
-            fn_800e286c(guide->actor->xe50);
+            Highlight_StopPulse(guide->actor->xe50);
             guide->x54.b1 = 0;
         }
     }
@@ -234,7 +234,7 @@ void fn_8014cdb8(Guide *guide) {
         if (Ending(a) || a->activityId != 0x94) fn_8014ccc4(guide, 1);
         break;
     case 10:
-        fn_8005cf58(D_80358f58);
+        ActiveCharacters_RumbleLong(D_80358f58);
         fn_8014e474(guide, 0, 0, guide->x60);
         break;
     case 3:

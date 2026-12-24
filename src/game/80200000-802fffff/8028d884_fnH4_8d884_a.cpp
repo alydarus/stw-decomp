@@ -13,12 +13,12 @@ struct Entity_80340148 {
 };
 extern char D_8038d3c8[];
 extern f32 sda2_m2a08;
-extern "C" void fn_800dc3d8(void *a, int b);
+extern "C" void GameState_MissionFailed(void *a, int b);
 extern "C" void fn_8015f5b8(Effect **e);
 void fn_8028d884(Entity_80340148 *o) {
     f32 v[3];
     Effect *effect;
-    fn_800dc3d8(D_8038d3c8, o->x18);
+    GameState_MissionFailed(D_8038d3c8, o->x18);
     effect = o->effect;
     if (effect != 0) {
         v[0] = sda2_m2a08;

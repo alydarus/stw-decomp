@@ -16,13 +16,13 @@ typedef struct Tm {
 typedef struct Chr { char p0[6]; u16 at006; char p8[0x14 - 8]; f32 at014; char p18[0x1c - 0x18]; f32 at01c;
     char p20[0x50 - 0x20]; f32 at050; char p54[0xe0 - 0x54]; Tm tm; char p1c0[4]; u8 at1c4; } Chr;
 typedef struct Ac { char p0[4]; Chr *owner; char p8[0x10 - 8]; Chr *at010; u32 at014; u8 at018; } Ac;
-extern "C" void fn_8007b3ec(Tm *tm); extern "C" void FUN_800abb38(Tm *tm, Tm *from);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *tm); extern "C" void FUN_800abb38(Tm *tm, Tm *from);
 extern "C" double atan2(double y, double x);
 static inline Anim *current_clip(const Chr *o) {
     return static_cast<Anim *>(o->tm.at188->anim_data[o->tm.state]);
 }
 static inline void play_from(Chr *o, int st, f32 t) {
-    if (o->tm.x1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->tm.x1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->tm.state = st; o->tm.time = t; o->tm.speed = 1.0f;
     o->tm.n = (int)(o->tm.time / 0.05f); o->tm.x1b0.b0 = 0;
     FUN_800abb38(&o->tm, &o->tm);

@@ -1,5 +1,5 @@
 /* fn_80259e2c @ 80259e2c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
-   AI-generated. Arms the timer, calls fn_801bda40 and fn_80046d04, sets two flags, then picks one of four anim ids by
+   AI-generated. Arms the timer, calls fn_801bda40 and Character_AddDeathDrop, sets two flags, then picks one of four anim ids by
    the actor's type (0x15) and by whether the matrix's z column points up (y > 0), and starts that anim.
    Evidence: play() keeps 0.05f * (f32)n as its own inline return (frames_to_time), so the product is fmuls +
    fsubs instead of fmsubs; the old source needed #pragma fp_contract off for that. The z column is stored to
@@ -50,10 +50,10 @@ typedef struct Task {
 extern "C" {
 extern f32 D_80360434[];
 extern char D_803c8678[];
-void fn_8007b3ec(Animation *);
+void ActorAnimView_CaptureBlendPose(Animation *);
 void FUN_800abb38(Animation *, Animation *);
 void Light__5BurnsFP9Charactersfi(void *, Actor *, s16, f32, Actor *);
-void fn_80046d04(Actor *, int, u32);
+void Character_AddDeathDrop(Actor *, int, u32);
 }
 
 static inline void vset(Vec3 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
@@ -64,7 +64,7 @@ static inline f32 frames_to_time(int n) { return 0.05f * (f32)n; }
 static inline void play(Actor *act, int id)
 {
     if (act->anim.state.b0)
-        fn_8007b3ec(&act->anim);
+        ActorAnimView_CaptureBlendPose(&act->anim);
     act->anim.id = id;
     act->anim.time = 0.0f;
     act->anim.speed = 1.0f;
@@ -89,7 +89,7 @@ extern "C" void fn_80259e2c(Task *task)
     Light__5BurnsFP9Charactersfi(D_803c8678, task->actor, -1, 10.0f, 0);
     task->actor->flags.b2 = 1;
     task->actor->flags.b5 = 1;
-    fn_80046d04(task->actor, 0x22, 10);
+    Character_AddDeathDrop(task->actor, 0x22, 10);
 
     act = task->actor;
     vset(dir, act->anim.world->r[0][2], act->anim.world->r[1][2], act->anim.world->r[2][2]);

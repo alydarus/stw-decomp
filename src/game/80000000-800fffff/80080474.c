@@ -108,8 +108,8 @@ extern void GXSetVtxDesc(int, int);
 extern void GXSetArray(int, int, int);
 extern void PSMTXConcat(void *, void *, void *);
 extern void GXLoadPosMtxImm(void *, int);
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void GXSetTevKColorSel(int, int);
 extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetTevKColor(int, GXColor);
@@ -120,12 +120,12 @@ inline static void setMode(int m)
   {
     if (sda_m744c != 0)
     {
-      fn_8007d4b0((int) sda_m744c);
+      RenderState_SetTevMode((int) sda_m744c);
       sda_m744c = 0;
     }
     if (0 != m)
     {
-      fn_8007df54(m);
+      RenderState_SetTextureStages(m);
       sda_m744c = m;
     }
   }

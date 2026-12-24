@@ -8,7 +8,7 @@ struct Tab { int p[3]; Anim *a[1]; };
 struct A1 : Activity { A1(); };
 extern "C" void fn_80046ad0(Owner *);
 static inline void playAt(Owner *o, int st, float t) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = t;
     o->t2 = 0.0f;

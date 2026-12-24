@@ -45,7 +45,7 @@ extern int sda_m6030;
 extern u8 sda_m6ffc;
 extern int sda_m7f1c;
 void fn_8006b3d8(void);
-char *fn_80075154(char *);
+char *Sections_GetCurrent(char *);
 void strcat(char *, const char *);
 void *fn_80268b30(int, char *, const char *, int, int);
 void fn_80268d78(void *);
@@ -56,7 +56,7 @@ void fn_80205df0(char *, const char *);
 void fn_80162370(char *);
 void fn_8006901c(O *);
 void fn_800dae90(char *);
-void fn_800daf24(char *);
+void GameState_Reset(char *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -118,7 +118,7 @@ extern "C" void fn_80067368(O *o) {
     o->globals_name = 0;
     fn_8006b3d8();
     PackedFile f;
-    if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
+    if (Sections_GetCurrent(D_80361984)) scpy(name, Sections_GetCurrent(D_80361984) + 0x24);
     else scpy(name, "");
     strcat(name, "ENTITIES\\TEST.ENT");
     {
@@ -168,6 +168,6 @@ extern "C" void fn_80067368(O *o) {
     fn_80268d78(h);
     o->x9 = 1;
     fn_800dae90(D_8038d3c8);
-    fn_800daf24(D_8038d3c8);
+    GameState_Reset(D_8038d3c8);
     o->state = fn_80268b30(0x640, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }

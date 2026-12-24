@@ -103,9 +103,9 @@ void fn_800ffb58(int red, int green, int blue);    /* colour of the time bar */
 void fn_80006b18();
 void Update_pads(Game *, int);
 void Camera_update_view_matrix(Game *);
-f32 fn_8007d20c(Game *, int);
+f32 Time_GetFrameLength(Game *, int);
 void fn_800f32c4();
-void fn_80076634(void *);
+void TextManager_Draw(void *);
 u8 fn_801fdfec();
 void fn_801ad848();
 void fn_800f3534();
@@ -216,7 +216,7 @@ bool Frontend::Update() {
                 }
             }
         }
-        fn_80076634(D_80361bf8);
+        TextManager_Draw(D_80361bf8);
         D_8038b774.End();
     }
     if (!fn_801fdfec()) {
@@ -238,6 +238,6 @@ bool Frontend::Update() {
     fn_800ffb58(0xff, 0xff, 0xff);
     fn_800ffa00(D_80365d8c.x2);
     fn_800ffb58(0xff, 0, 0);
-    fn_8007d20c(&D_80365d8c, 1);
+    Time_GetFrameLength(&D_80365d8c, 1);
     return leaving == 0;
 }

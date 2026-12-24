@@ -24,11 +24,11 @@ typedef struct O {
 } O;
 extern const f32 sda2_m4978, sda2_m4928, sda2_m4908;
 extern int sda_m6630;
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 int Rng_int(int *, int);
 static inline void setState(P *p, int s) {
-    if (p->a) fn_8007b3ec(p->anim);
+    if (p->a) ActorAnimView_CaptureBlendPose(p->anim);
     p->anim_id = s;
     p->anim_time = sda2_m4978;
     p->anim_rate = sda2_m4928;

@@ -73,10 +73,10 @@ struct O_8008cd7c {
 extern "C" {
 extern G_8038f4f4 D_8038f4f4;
 extern void *D_80478748;
-u8 fn_800b74b4(Cell *, V4_800b74b4 *, Hit_800b74b4 *, int, f32);
+u8 HullSet_FindContaining(Cell *, V4_800b74b4 *, Hit_800b74b4 *, int, f32);
 int fn_80049a7c(Ob_8008cd7c *);
 void FUN_80089b40(O_8008cd7c *, int, V4_800b74b4 *, int, int, int);
-void fn_80042248(Ob_8008cd7c *);
+void Character_ClearStuckTimers(Ob_8008cd7c *);
 u8 fn_8008b4f4(O_8008cd7c *, int *);
 int fn_8008a274(O_8008cd7c *, V4_800b74b4 *, f32);
 }
@@ -99,7 +99,7 @@ static inline s16 xfeb50(O_8008cd7c *o, const V4_800b74b4 &p) {
     u32 iz;
     x19080(v.x, v.z, &ix, &iz);
     Hit_800b74b4 h;
-    if (fn_800b74b4(&static_cast<Grid *>(D_80478748)->cells[ix][iz], &v, &h, 3, 0.0f)) {
+    if (HullSet_FindContaining(&static_cast<Grid *>(D_80478748)->cells[ix][iz], &v, &h, 3, 0.0f)) {
         return h.x1a;
     }
     return -1;
@@ -136,7 +136,7 @@ extern "C" u8 fn_8008cd7c(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {
     } else {
         Ob_8008cd7c *e = o->owner;
         if (e->f235.b3 || e->push_x > 0.5f || e->push_z > 0.5f) {
-            fn_80042248(e);
+            Character_ClearStuckTimers(e);
             xff5e0(o, &o->goal, 1);
             return 0;
         }

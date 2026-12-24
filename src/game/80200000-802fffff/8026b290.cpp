@@ -36,7 +36,7 @@ extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
-int fn_8007675c(void *, int, int);
+int TextManager_FindText(void *, int, int);
 void fn_801d5c54(D_80330f20 *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, int);
 void fn_801cfc58(D_80330f20 *, int, int);
 D_80330f20 *fn_8026b290(Loader *o, Ref *ref);
@@ -49,7 +49,7 @@ D_80330f20 *fn_8026b290(Loader *o, Ref *ref) {
     Vec4 b(d->x48);
     Vec4 c(d->x54);
     int id = EntityManager_find_text_database(o, d->x74);
-    int u = fn_8007675c(D_80361bf8, o->x3c + d->x7c, id);
+    int u = TextManager_FindText(D_80361bf8, o->x3c + d->x7c, id);
     float f = d->x80;
     float g = d->x84;
     fn_801d5c54(x, a, d->x60, b, c, d->x18, f, g, d->x44, ref->count, d->x6c, u);

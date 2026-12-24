@@ -26,7 +26,7 @@ typedef struct Activity {
     u8 state;
 } Activity;
 
-void fn_80023978(Activity *, f32);
+void CombatActivity_TurnTo(Activity *, f32);
 double atan2(double, double);
 
 void fn_801dd9dc(Activity *activity)
@@ -39,12 +39,12 @@ void fn_801dd9dc(Activity *activity)
         if (link && ((state >> 3) & 1)) {
             Character *owner = activity->owner;
             f32 x = link->pos_x;
-            fn_80023978(activity, (f32)atan2(x - owner->pos_x, link->pos_z - owner->pos_z));
+            CombatActivity_TurnTo(activity, (f32)atan2(x - owner->pos_x, link->pos_z - owner->pos_z));
             return;
         }
     }
     aim = activity->owner->aim;
     if ((aim->on >> 7) & 1) {
-        fn_80023978(activity, aim->yaw);
+        CombatActivity_TurnTo(activity, aim->yaw);
     }
 }

@@ -97,15 +97,15 @@ extern float sda_m6dec;
 extern float sda_m7778;
 extern "C" {
 void fn_801974e8(void *, Vec4 *);
-void fn_8004f4b8(Actor *, float);
+void Character_TakeFallDamage(Actor *, float);
 void fn_8015e46c(Actor *, int, int);
 void fn_8018109c(Sound *);
 void fn_8018072c(Sound *, Vec3 *);
 void fn_80180b20(Sound *, Vec3 *);
 u8 fn_80264810(Stream *);
-void fn_800468e0(Actor *, int, int, int);
+void Character_ApplyDamage(Actor *, int, int, int);
 void fn_80206810(void *);
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 float fabsf_ptr(float *);
 double atan2(double, double);
@@ -118,7 +118,7 @@ static inline int RoundToInt(float q) {
 static inline float WrapAngle(float v, float period) { return v - period * (float)RoundToInt(v / period); }
 static inline float FrameTime(int frame) { return 0.05f * (float)frame; }
 static inline void Play(Actor *a, int motion, int loop) {
-    if (a->anim_flags.b0) fn_8007b3ec(a->timer);
+    if (a->anim_flags.b0) ActorAnimView_CaptureBlendPose(a->timer);
     a->motion = motion;
     a->time = 0.0f;
     a->rate = 1.0f;
@@ -180,7 +180,7 @@ void fn_80082658(Thrown *t) {
         }
         r = 0;
         if (t->owner->flags233.b1 && !t->owner->flags233.b3) r = 1;
-        if (!r) fn_8004f4b8(t->owner, 0.0f);
+        if (!r) Character_TakeFallDamage(t->owner, 0.0f);
         scream = 0x27;
         if (t->cause != 0x46) {
             switch (t->owner->blow) {
@@ -233,7 +233,7 @@ void fn_80082658(Thrown *t) {
         if (t->owner->speed.y < 2.0f * sda_m7778) {
             a = t->owner;
             if (!IsHeld(a)) {
-                if (!a->flags233.b1) fn_800468e0(a, a->hp, 0, 1);
+                if (!a->flags233.b1) Character_ApplyDamage(a, a->hp, 0, 1);
                 fn_80206810(t->owner->order_next);
             }
         }

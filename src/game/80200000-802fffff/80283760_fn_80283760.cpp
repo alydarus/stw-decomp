@@ -47,7 +47,7 @@ extern "C" {
 extern f32 D_80360434[];
 extern Voice D_8038d9e0[];
 extern char D_80455130[];
-void fn_8007b3ec(N *p);
+void ActorAnimView_CaptureBlendPose(N *p);
 void FUN_800abb38(N *p, N *q);
 void fn_8028509c(char *arg0, s32 arg1);
 void DropGently__7FallersFP5Actor(int r3, int r4);
@@ -55,7 +55,7 @@ int Update__7FallersFv(int r3);
 }
 
 static inline void restart(Ent *e, int st, f32 t, f32 speed, int k) {
-    if (e->xe0.xd0.b0) fn_8007b3ec(&e->xe0);
+    if (e->xe0.xd0.b0) ActorAnimView_CaptureBlendPose(&e->xe0);
     e->xe0.xcc = st;
     e->xe0.xb8 = t;
     e->xe0.xbc = speed;

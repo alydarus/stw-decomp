@@ -406,20 +406,20 @@ static Name attackName[63] = {
 };
 extern "C" NameTable sda_m6ba8, sda_m6ba0, sda_m6b98, sda_m6b90;
 struct Battle { char p0[0x80]; u16 x80; char p82[2]; };    /* 0x84 bytes each */
-extern "C" void fn_800e890c(NameTable *, Name *);
+extern "C" void NameHashTable_Init(NameTable *, Name *);
 extern "C" void fn_8016c8c0(Battle *, const char *);
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 extern "C" void fn_8016d204(Battle *battle) {
     static bool registered = false;
     if (!registered) {
-        fn_800e890c(&sda_m6ba8, valueName);
-        fn_800e890c(&sda_m6ba0, flankingTypeName);
-        fn_800e890c(&sda_m6b98, characterName);
-        fn_800e890c(&sda_m6b90, attackName);
+        NameHashTable_Init(&sda_m6ba8, valueName);
+        NameHashTable_Init(&sda_m6ba0, flankingTypeName);
+        NameHashTable_Init(&sda_m6b98, characterName);
+        NameHashTable_Init(&sda_m6b90, attackName);
         registered = true;
     }
     for (signed char i = 0; i < 0x57; i++)
         battle[(u16)i].x80 = 0;    /* the index is taken as u16: clrlwi at 0x8016d294 */
     fn_8016c8c0(battle, "battle.txt");
-    fn_8007bad8("Time taken to load battle_data: %d\n", 0);
+    Debug_Printf("Time taken to load battle_data: %d\n", 0);
 }

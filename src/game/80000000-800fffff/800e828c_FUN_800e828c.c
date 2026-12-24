@@ -3,12 +3,12 @@
 extern s32 sda13_m7500;
 extern char D_8038D3C8[];
 extern char D_803A64DC[];
-M2C_UNK fn_800d8450(s32);
+M2C_UNK PauseMenus_Close(s32);
 void fn_800db564(M2C_UNK);
-M2C_UNK fn_800ec1a8(M2C_UNK);
+M2C_UNK DebugMenu_ReleaseText(M2C_UNK);
 
 void fn_800e828c(void *unused) {
     fn_800db564(((s32)D_8038D3C8));
-    fn_800ec1a8(((s32)D_803A64DC));
-    fn_800d8450(sda13_m7500);
+    DebugMenu_ReleaseText(((s32)D_803A64DC));
+    PauseMenus_Close(sda13_m7500);
 }

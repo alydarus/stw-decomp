@@ -119,7 +119,7 @@ extern "C" f32 sda_m7fd8;
 extern "C" void fn_800a0798(void *, int, int);
 extern "C" void fn_801be0c4(void *, Ch *, f32);
 extern "C" void fn_8015e46c(Ch *, int, int);
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_800a040c(void *, V4 *);
 extern "C" double cos(double);
@@ -132,7 +132,7 @@ static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 
 static inline Anim *anim(Ch *c) { return c->skeleton->a[c->anim_id]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
 static inline void setanim(Ch *c, int id, int loop) {
-    if (c->anim_flags.b7) fn_8007b3ec(c->anim);
+    if (c->anim_flags.b7) ActorAnimView_CaptureBlendPose(c->anim);
     c->anim_id = id;
     c->anim_time = 0.0f;
     c->anim_rate = 1.0f;

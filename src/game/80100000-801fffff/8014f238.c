@@ -69,7 +69,7 @@ extern char D_80311958[], D_80323a74[], D_803af484[];
 extern G *sda_m7708;
 extern const f32 sda2_m5dc0, sda2_m5db8, sda2_m5d38, sda2_m5d74, sda2_m5d0c, sda2_m5d08;
 R *fn_80155e18(void);
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 void *fn_802049ac(char *, int);
 void fn_801806ac(int *, void *);
@@ -93,7 +93,7 @@ static inline void init(O *o, A *a, int z, int one) {
     ((OB *)o)->b.a1 = z;
 }
 static inline void setState(A *p, int s) {
-    if (p->f1b0.a0) fn_8007b3ec(p->xe0);
+    if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->xe0);
     p->anim_id = s;
     p->anim_time = sda2_m5dc0;
     p->anim_rate = sda2_m5db8;

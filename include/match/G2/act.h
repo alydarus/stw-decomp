@@ -2,12 +2,12 @@
 struct Tm { char d[0x10]; };
 struct Owner { char pad[0xe0]; struct Tm tm; char pad2[0x194 - 0xf0]; int n; float t1; float t2; float t3; float t4; int n2; int state;
     unsigned char b7 : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
-extern void fn_8007b3ec(struct Tm *);
+extern void ActorAnimView_CaptureBlendPose(struct Tm *);
 extern void FUN_800abb38(struct Tm *, struct Tm *);
 struct Act { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; char pad[3]; struct Owner *o; int id; };
 /* play anim st once */
 static inline void play(struct Owner *o, int st) {
-    if (o->b7) fn_8007b3ec(&o->tm);
+    if (o->b7) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;
@@ -17,7 +17,7 @@ static inline void play(struct Owner *o, int st) {
 }
 /* play anim st looping */
 static inline void loop(struct Owner *o, int st) {
-    if (o->b7) fn_8007b3ec(&o->tm);
+    if (o->b7) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;

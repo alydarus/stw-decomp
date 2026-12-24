@@ -40,13 +40,13 @@ struct Table {
 };
 extern "C" {
 extern u32 D_8038ca98[];
-u8 fn_80049ac4(Unit *, void *, void *, u8);
+u8 Character_BoundsContain(Unit *, void *, void *, u8);
 }
 extern "C" int fn_801d71ac(Table *o, Unit *other, void *point, u8 up, u8 team, u32 skip) {
     for (u32 i = 0; i < o->count; i++) {
         if (i == skip) continue;
         Unit *u;
-        if (o->Get(i, &u) && ((1 << u->alliance_group) & D_8038ca98[team]) && fn_80049ac4(u, point, &u->pos, up)) {
+        if (o->Get(i, &u) && ((1 << u->alliance_group) & D_8038ca98[team]) && Character_BoundsContain(u, point, &u->pos, up)) {
             o->rows[i].Set(other, up);
             return 1;
         }

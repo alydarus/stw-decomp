@@ -3,14 +3,14 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void fn_800495f0(Owner *, int);
+extern "C" void Character_SetHeldMissile(Owner *, int);
 struct A_800a8bec : Activity {
     char p10[0xc]; int x1c;
     void f();
 };
 void A_800a8bec::f() {
     if (x1c == 0) {
-        fn_800495f0(owner, 0x40);
+        Character_SetHeldMissile(owner, 0x40);
         x1c = 1;
     }
     if (x1c == 1) {

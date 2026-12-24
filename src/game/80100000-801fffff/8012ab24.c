@@ -59,7 +59,7 @@ extern P *sda_m7708;
 extern f32 sda_m8000;
 extern const f32 sda2_m6298, sda2_m6290;
 void fn_800a1580(R **, P *);
-u8 fn_8004a5fc(P *, P *);
+u8 Character_IsBystanderNear(P *, P *);
 u8 fn_8012b22c(O *, P *, int, int, f32);
 void fn_80125968(O *, P *, int, f32);
 static inline void set(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
@@ -114,7 +114,7 @@ u8 fn_8012ab24(O *o, P *t, int a5, u8 a6, int a7) {
         o->target_pos_z = z;
         o->target_pos_w = w; /* ORIGINAL READS UNSET VALUE: w is never set, stfs f3 at 0x8012accc (fix for PC port) */
         if (o->target == t) goto fail;
-        if (o->target && t == sda_m7708 && fn_8004a5fc(o->target, o->owner)) {
+        if (o->target && t == sda_m7708 && Character_IsBystanderNear(o->target, o->owner)) {
             P *p;
             p = o->target;
             o->oldTarget = p;

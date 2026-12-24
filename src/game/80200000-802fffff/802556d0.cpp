@@ -66,15 +66,15 @@ extern u32 D_80449338[];
 extern G434 D_80360434;
 extern char D_8038d9e0[];
 extern char D_8030c6c0[];
-void fn_800d3bd0(void *);
-void fn_800d3bb0(void *, E20 *);
+void MenuScrollBox_Clear(void *);
+void MenuScrollBox_AddItem(void *, E20 *);
 void fn_802553f4(O *);
 u8 fn_80255efc(O *);
-void fn_80047100(Pl *, int);
-void fn_800470c0(Pl *);
+void Character_ClearVipMode(Pl *, int);
+void Character_SetVipMode(Pl *);
 void fn_800dfb2c(void *);
 void fn_800dfb0c(void *);
-void fn_800bdd98(void *);
+void Display_Show(void *);
 void Hide__7DisplayFv(void *);
 void fn_8015b354(int);
 void fn_80159da8(int);
@@ -83,9 +83,9 @@ void EntityManager_trigger(void *, u16, int);
 }
 static inline void quit(O *o) {
     if (o->xd0) {
-        fn_80047100(sda_m7708, 0);
+        Character_ClearVipMode(sda_m7708, 0);
         fn_800dfb2c(D_8038d9e0);
-        fn_800bdd98(sda_m7504);
+        Display_Show(sda_m7504);
         o->xd0->stop();
         o->xdc = 0.0f;
         o->xf0 = 0;
@@ -151,8 +151,8 @@ extern "C" void fn_802556d0(O *o) {
     u8 i;
     Tr *best;
     if (sda_m7500) {
-        fn_800d3bd0(sda_m7500->x28);
-        for (i = 0; i < o->x73c; i++) fn_800d3bb0(sda_m7500->x28, &o->x738[i]);
+        MenuScrollBox_Clear(sda_m7500->x28);
+        for (i = 0; i < o->x73c; i++) MenuScrollBox_AddItem(sda_m7500->x28, &o->x738[i]);
     }
     if (o->xcc == 0) return;
     fn_802553f4(o);
@@ -233,7 +233,7 @@ extern "C" void fn_802556d0(O *o) {
                 o->xd0 = best;
                 o->xf6 = 1;
             } else {
-                fn_800470c0(sda_m7708);
+                Character_SetVipMode(sda_m7708);
                 fn_800dfb0c(D_8038d9e0);
                 Hide__7DisplayFv(sda_m7504);
                 o->xd0 = best;

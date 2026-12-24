@@ -65,7 +65,7 @@ void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
 void fn_80007fb4(Str *, int);
-void fn_8007190c(Grid *);
+void Environment_free_collision_planes(Grid *);
 void fn_8006c684(Grid *);
 void fn_8006b7dc(void *, u32, char *);
 void fn_8006c740(void *, int, char *);
@@ -73,11 +73,11 @@ void fn_8006c6e8(void *, int, char *);
 void fn_800dc7c0(void *, u32);
 void fn_800dc7fc(void *);
 void fn_8006c844(void *, u32, char *);
-Disc *fn_80075154(char *);
+Disc *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(char *);
-int fn_800701d4(Cell *, char **);
+int HullSet_Read(Cell *, char **);
 }
 extern char D_803115f0[];
 extern char D_80361984[];
@@ -95,7 +95,7 @@ struct Node { Array inst; Array3 deps; Array3 grid; };
 struct NodeList { Node *e; };
 extern NodeList sda_m70d8;
 /* little-endian words. The four-mask swap and Read32 (by reference) are those of the matched neighbours 80070064 and
-   800701d4, which read the same stream (fn_800701d4 takes the same &p below); ReadU32 returns the value, the kind of
+   800701d4, which read the same stream (HullSet_Read takes the same &p below); ReadU32 returns the value, the kind of
    reader Read32(St *) is in the matched 800614dc and 80062b00 (those swap at the call, here the swap is inside). The two counts in front of the records go through Read32, the values of a
    record through ReadU32. GREY AREA: that split is read off the register numbers (buf r30, count r31 at 8006c398 and
    8006c474), the instructions are the same with one reader for all. */
@@ -124,8 +124,8 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     int max;
     u32 i, j;
     u32 cnt, k, m;
-    fn_8007190c(o);
-    if (fn_80075154(D_80361984)) StrCopy(path, fn_80075154(D_80361984)->name);
+    Environment_free_collision_planes(o);
+    if (Sections_GetCurrent(D_80361984)) StrCopy(path, Sections_GetCurrent(D_80361984)->name);
     else StrCopy(path, "");
     strcat(path, "OLFS\\PLANES.COL");
     PackedFile file;
@@ -151,7 +151,7 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     for (i = 0; i < 0x28; i++) {
         row = o->cell[i];
         for (j = 0; j < 0x28; j++) {
-            int v = fn_800701d4(&row[j], &p);
+            int v = HullSet_Read(&row[j], &p);
             if (v > max) max = v;
         }
     }

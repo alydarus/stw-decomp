@@ -1,7 +1,7 @@
 /* fn_8008ab1c @ 8008ab1c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (uninitialised float read, raw u16 store into a char
    array, empty if). Walks from `from` towards `to` up to tries+1 times: while the horizontal step is longer than
-   1.0f it sweeps through fn_8005f5f8 (grid at sda_m7538, step count added to the u16 probe counter at
+   1.0f it sweeps through Grid_RayHits_v1 (grid at sda_m7538, step count added to the u16 probe counter at
    D_8038f4f4 + 0x13906), stopping on a miss or a steep contact normal (x^2 + z^2 >= 0.5f), else it restarts from
    the contact raised by +0x78; a short step tests the single grid cell (40 cells of 0x110 bytes per row, index
    (int)(p + 320.0f) >> 4) with fn_80086818 and stops. The step vector is `Pt d; d = Pt(..)` (w stored unset). Grey call: the owner radius is read through an inline getter; a plain field read gives the
@@ -54,7 +54,7 @@ struct Stats {
 extern "C" {
 extern Stats D_8038f4f4;
 extern Cell (*sda_m7538)[40];
-u8 fn_8005f5f8(Cell (*grid)[40], const Pt *from, const Pt *dir, Contact *out, f32 r, int *steps);
+u8 Grid_RayHits_v1(Cell (*grid)[40], const Pt *from, const Pt *dir, Contact *out, f32 r, int *steps);
 u8 fn_80086818(Cell *cell, const Pt *from, const Pt *dir, Contact *out, f32 r);
 }
 
@@ -70,7 +70,7 @@ extern "C" u8 fn_8008ab1c(const Walker *w, const Pt *from, const Pt *to, int tri
         d = Pt(to->x - at.x, to->y - at.y, to->z - at.z);
         steps = 1;
         if (d.x * d.x + d.z * d.z > 1.0f) {
-            hit = fn_8005f5f8(sda_m7538, &at, &d, out, r, &steps);
+            hit = Grid_RayHits_v1(sda_m7538, &at, &d, out, r, &steps);
         } else {
             hit = fn_80086818(&sda_m7538[(u32)(s32)(at.x + 320.0f) >> 4][(u32)(s32)(at.z + 320.0f) >> 4], &at, &d, out, r);
             break;

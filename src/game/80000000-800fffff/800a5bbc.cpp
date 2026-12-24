@@ -68,7 +68,7 @@ extern "C" f32 sda_m8000;
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 extern "C" f32 Rng_float(int *);
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_8000f84c(f32 *, Owner *, V4 *);
 extern "C" u8 fn_80066434(T *);
@@ -122,7 +122,7 @@ static inline M44 *bone(Owner *o, int id) {
     return (M44 *)(o->bone_matrices + (b * 0x40));
 }
 static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop) {
-    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->state = s;
     a->anim_time = t;
     a->anim_rate = r;

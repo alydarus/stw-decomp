@@ -5,10 +5,10 @@
 typedef unsigned short u16;
 struct O { char p0[4]; u16 count; u16 next; char p8[4]; int *items; char x10[4]; };
 extern "C" char D_8038ce20[];
-extern "C" void fn_800bc058(int, int, int, char *, char *);
+extern "C" void DustParticle_Init(int, int, int, char *, char *);
 extern "C" void fn_800bbff8(O *o, int a, int b) {
     if (o->next < o->count) {
-        fn_800bc058(o->items[o->next], a, b, D_8038ce20, o->x10);
+        DustParticle_Init(o->items[o->next], a, b, D_8038ce20, o->x10);
         o->next++;
     }
 }

@@ -35,7 +35,7 @@ extern "C" char *sda_m69c0;
 extern "C" void *sda_m7538;
 extern "C" void fn_8015a14c(int, V3 *, int);
 extern "C" void fn_80224024(char *, V3 *, float);
-extern "C" void fn_800714f0(void *, V3 *, float, int, V3 *, int, int, int);
+extern "C" void Grid_Blast(void *, V3 *, float, int, V3 *, int, int, int);
 extern "C" void Entity_remove_from_update_list(Ent_BALLISTA3 *);
 extern "C" void *EntityManager_get_entity_mapped(D *, int);
 extern "C" void Entity_set_enabled(void *, int);
@@ -48,7 +48,7 @@ void Ent_BALLISTA3::Trigger(Entity *) {
     t.x = 0.0f;
     t.y = 2.0f;
     t.z = 2.0f;
-    fn_800714f0(sda_m7538, &pos, 5.0f, 0x64, &t, 1, 0, 0);
+    Grid_Blast(sda_m7538, &pos, 5.0f, 0x64, &t, 1, 0, 0);
     hidden = 1;
     Entity_remove_from_update_list(this);
     Entity_set_enabled(EntityManager_get_entity_mapped(&D_8035b330, xe4), 1);

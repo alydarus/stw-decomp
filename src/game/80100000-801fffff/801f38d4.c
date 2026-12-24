@@ -6,12 +6,12 @@ typedef struct { Cnt *x0; float x4; float x8; } R;
 typedef struct { char p[0x2a]; u8 f; } G;
 extern char D_80358f58[];
 extern G D_803a7ed0;
-extern R *fn_8005cf7c(void *);
+extern R *ActiveCharacters_GetPlayerStick(void *);
 extern u8 fn_801f39c0(void *, void *, void *, float, float);
 extern u8 fn_801f3ab0(void *, void *, void *, float, float);
 static inline u8 ok(Cnt *c) { return ((unsigned)c->x4 >> 31) ^ 1; }
 int fn_801f38d4(void *a, void *b, void *c) {
-    R *r = fn_8005cf7c(D_80358f58);
+    R *r = ActiveCharacters_GetPlayerStick(D_80358f58);
     float x, y, a0, b0;
     u8 r1, r2;
     if (!ok(r->x0)) r->x0->x4++;

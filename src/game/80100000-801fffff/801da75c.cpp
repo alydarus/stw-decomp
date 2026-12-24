@@ -23,7 +23,7 @@ void Activity_80331608::Stop() {
     ((Skel *)owner->x188)->x620 = 0;
     {
         Owner *o = owner;
-        if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+        if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
         o->state = 0;
         o->t1 = 0.0f;
         o->t2 = 1.0f;

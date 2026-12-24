@@ -11,7 +11,7 @@ typedef struct { char p[0x320]; float dist_sq; char p324[0x548 - 0x324]; CombatM
 typedef struct { Character *t; float a; float b; char pc[8]; } Group;
 typedef struct { char p0[0x2c]; float reserved2c; u8 muller_count_a; u8 muller_count_b; char p32[0x64 - 0x32]; Group s[8]; } Health;
 extern char D_802f54d8[];
-extern void fn_8007bad8(char *, ...);
+extern void Debug_Printf(char *, ...);
 extern void fn_8007bb7c(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -58,7 +58,7 @@ static inline Slot *post(CombatManager *x, int type) {
         h++;
         if (h == 10) h = 0;
     } while (h != st);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }

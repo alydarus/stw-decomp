@@ -5,7 +5,7 @@
  * r13-0x7530/-0x752c (only touched here, so static), the 0x14-byte object at 80360434 (byte +8, floats +0xc, +0,
  * +4, +0x10 written in that order by its constructor, 80073078..88; destructor 800730dc registered with 802c2f24
  * and 80360428), then five floats derived from the rate at r13-0x8000, read by other units (e.g. 80011710).
- * The setter fn_80072fc8 recomputes the same five values in the same order (80072ff4..8007302c). They are
+ * The setter Video_SetFrameRate recomputes the same five values in the same order (80072ff4..8007302c). They are
  * initialised in layout order (+0, +4 = square of the first, +8, +0xc, +0x10); the scheduler stores the square last.
  * Constants are the DOL's .sdata2 values (ruling #6): 1.0, 0.0, 1/60, 15, 20, 7. */
 #include "match/ctx.h"

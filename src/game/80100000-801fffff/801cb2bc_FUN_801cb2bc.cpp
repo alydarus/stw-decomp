@@ -47,8 +47,8 @@ extern s8 sda_m68d4;
 extern f32 sda_m68d8;
 extern u8 sda_m7068[2];
 extern void *sda_m7538;
-extern "C" void fn_8004f044(E *, E *);
-extern "C" void fn_80071c04(void *, const Vec4 *, f32, Cell **, int, u8 *);
+extern "C" void Character_TakeFireDamage(E *, E *);
+extern "C" void Grid_GetCellsInRadius(void *, const Vec4 *, f32, Cell **, int, u8 *);
 extern "C" void fn_80127128(State *);
 extern "C" void fn_80134e9c(Control *, E *, f32);
 extern "C" double cos(double);
@@ -125,7 +125,7 @@ extern "C" u8 FUN_801cb2bc(O *o) {
         q.y = py + z;
         q.z = pz + oz;
     }
-    fn_80071c04(sda_m7538, &q, 5.5f, list, 9, &cnt);
+    Grid_GetCellsInRadius(sda_m7538, &q, 5.5f, list, 9, &cnt);
     for (i = 0; i < cnt; i++) {
         E *e;
         for (e = list[i]->x100; e != 0; e = e->x61c) {
@@ -146,7 +146,7 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                 dd.normalize();
                 dot = dd.x * fx + dd.z * fz;
                 if (d2 < 81.0f && dot > lim) {
-                    fn_8004f044(e, o->owner);
+                    Character_TakeFireDamage(e, o->owner);
                     if (!friendly(e, o->owner)) {
                         if (e->char_type == 0x2a) n = -1;
                         else n--;

@@ -12,17 +12,17 @@ typedef struct { char p0[0x3ee0]; int x3ee0; char p3ee4[0x1c]; } GT;
 extern SM D_80361bf8;
 extern GS D_803a64dc;
 extern GT D_8035b330;
-void fn_800765fc(SM *, int, int);
-void fn_8007772c(float, float);
-int FUN_80077eb8(void *, void *, V4 *, Pr *, int *, int, int, float, float);
-void fn_80077738(void);
+void TextManager_RemoveText(SM *, int, int);
+void Font_SetVerticalClip(float, float);
+int Font_PrintText(void *, void *, V4 *, Pr *, int *, int, int, float, float);
+void Font_ResetVerticalClip(void);
 static inline void play(Snd *e) {
     V4 v;
     Pr p;
     int w;
     e->x34 = 1;
     if (e->x4 != -1) {
-        fn_800765fc(&D_80361bf8, e->x4, 0);
+        TextManager_RemoveText(&D_80361bf8, e->x4, 0);
         e->x4 = -1;
     }
     if (e->x0 && e->x34 && !D_803a64dc.x65) {
@@ -33,13 +33,13 @@ static inline void play(Snd *e) {
         v.z = e->x10.z;
         v.w = e->x10.w;
         h = e->x28 * hk;
-        fn_8007772c(1.0f + (v.y - h), v.y + (float)e->x20.b - h - 2.0f);
+        Font_SetVerticalClip(1.0f + (v.y - h), v.y + (float)e->x20.b - h - 2.0f);
         w = D_8035b330.x3ee0;
         p = e->x20;
         v.y -= e->x30;
         p.b = 0x1e0;
-        e->x4 = FUN_80077eb8(D_80361bf8.xc, e->x0, &v, &p, &w, 0, 2, e->x28, 0.0f);
-        fn_80077738();
+        e->x4 = Font_PrintText(D_80361bf8.xc, e->x0, &v, &p, &w, 0, 2, e->x28, 0.0f);
+        Font_ResetVerticalClip();
     }
 }
 void Start__8MessagesFv(O *o) {

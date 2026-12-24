@@ -707,7 +707,7 @@ void fn_80221bcc(World *, Projectile *);
 void fn_80221b38(World *, Projectile *);
 void fn_80221cac(World *, Projectile *);
 int fn_80194e68(int, Projectile *, int);
-void fn_80071978(int, Projectile *, float *);
+void Grid_GetHeight(int, Projectile *, float *);
 Target *fn_8006ea44(int, Projectile *, int);
 void fn_801ee68c(void *, V4 *, int, V4 *);
 void fn_801edaac(GX *, int);
@@ -798,7 +798,7 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
         }
     }
     if (o->state == 0) {
-        fn_80071978(sda13_m7538, o, &f);
+        Grid_GetHeight(sda13_m7538, o, &f);
         if (o->pos.y < f) {
             o->state = 3;
             o->pos.y = f;

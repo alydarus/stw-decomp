@@ -10,15 +10,15 @@ typedef struct {
     u8 q0 : 5; u8 f236 : 1; u8 q1 : 2; char p237[0x310 - 0x237]; char x310[0x5e4 - 0x310]; int last_attacker;
 } A;
 typedef struct { u8 z0 : 1; u8 b40 : 1; u8 b20 : 1; u8 z1 : 5; char p1[3]; A *a; char p8[0x2c - 8]; u8 b2c; } P;
-extern void fn_8007b3ec(Sub *);
+extern void ActorAnimView_CaptureBlendPose(Sub *);
 extern void FUN_800abb38(Sub *, Sub *);
-extern void fn_8009fbf0(char *);
+extern void Tactics_ClearNegativeMullerCount(char *);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); }
 static inline float f2t(int f) { return 0.05f * (float)f; }
 static inline void setanim(
 A *a, int id, int loop) {
-    if (a->playing) fn_8007b3ec(&a->anim);
+    if (a->playing) ActorAnimView_CaptureBlendPose(&a->anim);
     a->id = id;
     a->t = 0.0f;
     a->speed = 1.0f;
@@ -66,7 +66,7 @@ void fn_800ad180(P *p) {
         setanim(a, 0x1a, 1);
     }
     p->a->last_attacker = 0;
-    fn_8009fbf0(p->a->x310);
+    Tactics_ClearNegativeMullerCount(p->a->x310);
     p->b20 = 1;
     p->b40 = 1;
     } else {

@@ -8,7 +8,7 @@ extern void *sda_m7538;
 extern char D_8030daf8[];
 extern char D_8033e328[];
 extern float sda2_m2f38;
-extern void fn_8005fe0c(void *, V3 *);
+extern void Grid_DropPointToFloor(void *, V3 *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern R *fn_80272e48(void *, V3 *, float, float, int, int, int, int, float, int, u8);
 R *fn_802701b8(int a, S **pp) {
@@ -18,7 +18,7 @@ R *fn_802701b8(int a, S **pp) {
     p.x = s->pos.x;
     p.y = s->pos.y;
     p.z = s->pos.z;
-    fn_8005fe0c(sda_m7538, &p);
+    Grid_DropPointToFloor(sda_m7538, &p);
     p.y = p.y + sda2_m2f38;
     o = (R *)fn_80268b30(0xa8, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (o) o = fn_80272e48(o, &p, s->x38, s->x3c, s->x44, s->x48, s->x58, s->x4c, s->x50, s->x54, s->x40 != 0);

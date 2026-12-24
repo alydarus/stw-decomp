@@ -107,15 +107,15 @@ void fn_8019740c(void *, V3 *);
 void fn_80197bb0(void *, V3 *);
 void FUN_80281a38(void *, V3 *, int, int);
 void fn_801472a8(void *, int);
-void fn_80071ecc(void *, V4 *, O **, u8 *, int, f32);
+void Grid_FindCharactersInRadius(void *, V4 *, O **, u8 *, int, f32);
 f32 fabsf_ptr(const f32 &);
 void Character_notify_ai_of_hit(O *, O *, int);
-void fn_8004e974(f32, f32, f32, O *, V4 *, V3 *, int, O *, int);
+void Character_TakeBlast(f32, f32, f32, O *, V4 *, V3 *, int, O *, int);
 void fn_80020ed4(F8 *, V4 *, V3 *, int);
 void fn_80159b1c(int, V3 *);
 void fn_801edaac(C0 *, int);
-void fn_800df710(void *, u8);
-void fn_800df73c(void *);
+void SceneLighting_SetAlpha(void *, u8);
+void SceneLighting_RestoreColour(void *);
 }
 static inline Mtx *getm(O *o, int j) {
     Mtx *m;
@@ -144,8 +144,8 @@ static inline u8 held(O *q) {
     return c;
 }
 static inline void alpha(u8 v) {
-    if (v >= 0x80) fn_800df73c(D_8038d9e0);
-    else fn_800df710(D_8038d9e0, v);
+    if (v >= 0x80) SceneLighting_RestoreColour(D_8038d9e0);
+    else SceneLighting_SetAlpha(D_8038d9e0, v);
 }
 extern "C" void fn_80285af4(T *t) {
     O *o = t->o;
@@ -190,7 +190,7 @@ extern "C" void fn_80285af4(T *t) {
             }
             fn_801472a8(D_803a871c, 6);
             t->b10 = 0;
-            fn_80071ecc(sda13_m7538, &pos, list, &t->b10, 0x32, 10.0f);
+            Grid_FindCharactersInRadius(sda13_m7538, &pos, list, &t->b10, 0x32, 10.0f);
             {
                 O *p = t->o;
                 f32 k = 1.0f;
@@ -231,7 +231,7 @@ extern "C" void fn_80285af4(T *t) {
                         } else {
                             f32 len = My_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
                             Character_notify_ai_of_hit(q, t->o, 0);
-                            fn_8004e974(12.0f, len, mk, q, &pos, &v, 0, t->o, 0);
+                            Character_TakeBlast(12.0f, len, mk, q, &pos, &v, 0, t->o, 0);
                         }
                     }
                 }

@@ -16,7 +16,7 @@ struct V4 {
 extern "C" {
 extern int sda_m6630;
 f32 Rng_float(int *);
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
@@ -37,7 +37,7 @@ struct Actor {
     Flags state30c;
     void SetAnim(int id, f32 start, f32 speed, u8 loop)
     {
-        if (anim_flags.b7) fn_8007b3ec(stream);
+        if (anim_flags.b7) ActorAnimView_CaptureBlendPose(stream);
         anim = id;
         anim_time = start;
         anim_rate = speed;

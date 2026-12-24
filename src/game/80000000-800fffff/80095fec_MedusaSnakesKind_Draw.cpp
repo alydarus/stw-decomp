@@ -42,7 +42,7 @@ struct LodMeshes { char p0[0xee4]; };    /* 0x80093cb4 allocates one with this s
 struct TextureSet;
 struct TextureRef { TextureSet *set; int index; };
 extern "C" void fn_800845c0(TextureSet *, int index);
-extern "C" void fn_800e1fa8(Fade *, int);
+extern "C" void CharacterLighting_Apply(Fade *, int);
 extern "C" int fn_8020e020(LodMeshes *, Matrix44 *bones, const Vec4 *to_eye, int, bool);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
 struct MedusaSnakesKind : CharacterKind {
     char p54[0x8];
@@ -57,7 +57,7 @@ void MedusaSnakesKind::Draw() {
         if (texture) fn_800845c0(texture->set, texture->index);
         for (Character *c = list.first; c; c = c->next) {
             if (c->flags233.b2) {
-                fn_800e1fa8(&c->fade, 0);
+                CharacterLighting_Apply(&c->fade, 0);
                 fn_8020e020(&meshes, c->bone_matrices, &c->to_eye, 0, 1);
             }
         }

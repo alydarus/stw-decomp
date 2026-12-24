@@ -2,7 +2,7 @@
 typedef unsigned char uchar; typedef unsigned short ushort; typedef unsigned int uint;
 typedef struct Vec3 { float x, y, z; } Vec3;
 typedef struct Vec4 { float x, y, z, w; } Vec4;
-typedef struct AnimPlayer { uchar data[0xa8]; } AnimPlayer;   /* embedded in Character at +0xe0, ctor FUN_8003be44, start FUN_800abb38, stop FUN_8007b3ec */
+typedef struct AnimPlayer { uchar data[0xa8]; } AnimPlayer;   /* embedded in Character at +0xe0, ctor FUN_8003be44, start FUN_800abb38, stop ActorAnimView_CaptureBlendPose */
 typedef struct Character Character;
 /* Activity: polymorphic in-place state object.  Character+0x24c holds one at a time (0x80 bytes of storage);
    starting a new activity = vtbl[2](this,1) [destroy] then placement-construct the new class (FUN_80010508 etc.). */
@@ -170,7 +170,7 @@ struct Character {
     float pos_y; /* 0x018 [D]  */
     float pos_z; /* 0x01c [D]  */
     float pos_w; /* 0x020 [I] 4th lane copied together with pos (activity ctors copy 0x14..0x20) */
-    float vel_x; /* 0x024 [I] physics integrates p += v dt + 0.5 g dt^2 (FUN_80040bec) */
+    float vel_x; /* 0x024 [I] physics integrates p += v dt + 0.5 g dt^2 (Character_UpdatePhysics) */
     float vel_y; /* 0x028 [I]  */
     float vel_z; /* 0x02c [I]  */
     uchar _pad_030[0x4];
@@ -182,7 +182,7 @@ struct Character {
     uchar _pad_045[0x3];
     float basis_xx; /* 0x048 [I] ctor sets (1,0,0,1) */
     float basis_xz; /* 0x04c [I]  */
-    float yaw; /* 0x050 [D] heading used by sin/cos in point_in_front_of_entity; snapped by FUN_80043a44 */
+    float yaw; /* 0x050 [D] heading used by sin/cos in point_in_front_of_entity; snapped by Character_FaceSteerPoint */
     float basis_zz; /* 0x054 [I]  */
     uchar _pad_058[0xc];
     float xform[16]; /* 0x064 [D] 4x4 matrix, initialised from identity DAT_8034c0f8 */
@@ -192,7 +192,7 @@ struct Character {
     int char_type; /* 0x0c4 [D] CharacterType enum (0 = THE_SPARTAN) */
     uchar _pad_0c8[0x18];
     AnimPlayer anim; /* 0x0e0 [D] embedded animation player (FUN_8003be44 ctor), runs to 0x188 */
-    Skeleton * skeleton; /* 0x188 [D] 0x67c bytes (FUN_8003b85c); +0x61c = battle-table handle, +0x330 = bone table */
+    Skeleton * skeleton; /* 0x188 [D] 0x67c bytes (Skeleton_ctor); +0x61c = battle-table handle, +0x330 = bone table */
     void * bone_matrices; /* 0x18c [D] array of 0x40-byte matrices, indexed by bone */
     uchar _pad_190[0x4];
     int anim_frame; /* 0x194 [D] anim_time / 0.05 (20 Hz animation frames) */
@@ -212,7 +212,7 @@ struct Character {
     uchar kill_flag; /* 0x237 [I] set to 1 on player kill */
     uchar _pad_238[0x1];
     uchar flags239; /* 0x239 [I] 0x08 set on attacker after a connected hit, 0x10, 0x40 */
-    uchar flags23a; /* 0x23a [D] 0x02 = simple damage path (dummy / destructible: FUN_8004adf0) */
+    uchar flags23a; /* 0x23a [D] 0x02 = simple damage path (dummy / destructible: Character_TakeSimpleDamage) */
     uchar _pad_23b[0x11];
     Activity activity; /* 0x24c [D] POLYMORPHIC in-place slot, 0x80 bytes: current activity object (see activity.h) */
     struct Character * activity_owner; /* 0x2cc [D] written by FUN_8001e67c */

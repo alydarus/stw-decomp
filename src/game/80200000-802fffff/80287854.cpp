@@ -5,7 +5,7 @@
 
 /* Update of a group leader's target: with the target gone it sets two flags and stops. Otherwise it hurries every other member
    of the group by a random 0.4..0.8, counts the two timers down, and every 0.33 s picks one of two sounds/states
-   (fn_800404ac / fn_80040524) while the target or the leader is busy. */
+   (Character_RumbleShort / Character_RumbleLong) while the target or the leader is busy. */
 #define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Unit;
@@ -43,8 +43,8 @@ extern f32 D_80360434[];
 extern int sda_m6630;
 extern Pause sda_m7068;
 extern void *sda_m7708;
-void fn_800404ac(void *);
-void fn_80040524(void *);
+void Character_RumbleShort(void *);
+void Character_RumbleLong(void *);
 void fn_80127128(char *);
 void fn_80134e9c(char *, Unit *, f32);
 f32 Rng_float(int *);
@@ -74,8 +74,8 @@ extern "C" void fn_80287854(S *s) {
     if (s->timer <= 0.0f) {
         s->timer = 0.33f;
         if (s->target.unit->busy() || s->owner->busy()) {
-            if (s->timeLeft > 1.5f) fn_800404ac(sda_m7708);
-            else fn_80040524(sda_m7708);
+            if (s->timeLeft > 1.5f) Character_RumbleShort(sda_m7708);
+            else Character_RumbleLong(sda_m7708);
         }
     }
     fn_8028801c(s);

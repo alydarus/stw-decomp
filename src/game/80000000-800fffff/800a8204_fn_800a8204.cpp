@@ -29,7 +29,7 @@ struct Act_800a8204 {
 };
 
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Act_800a8204 *a, Goal_800a8204 *goal);
-extern "C" void fn_8007b3ec(Player_800a8204 *);
+extern "C" void ActorAnimView_CaptureBlendPose(Player_800a8204 *);
 extern "C" void FUN_800abb38(Player_800a8204 *, Player_800a8204 *);
 
 #include "include/anim_play.h"

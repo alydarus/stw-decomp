@@ -2,7 +2,7 @@
  * For each of the five entries of the table passed (pointers at +0x0, in-use bytes at +0x14) that is in use and
  * whose +0x518 is the object passed: clears the in-use byte, clears bit 0x08 of the entry's +0x50c and sets its
  * +0x508 to 60, then clears bit 0x04 of +0x50c.
- * Written from the binary (no twin with this shape); the only caller, FUN_80091c14, passes the table at 0x803c6124
+ * Written from the binary (no twin with this shape); the only caller, TheSpartanKind_Remove, passes the table at 0x803c6124
  * and its own second argument. The first two entry stores are one inline (the DOL reads the entry pointer once for
  * them and again for the last bit). The object is compared as a pointer, which gives the DOL's operand order
  * (cmplw field, key). Bits: GameCube bit-fields start at the top bit, so 0x08 is b3 and 0x04 is b2.

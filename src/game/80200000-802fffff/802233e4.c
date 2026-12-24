@@ -97,7 +97,7 @@ extern f32 Rng_float(void *);
 extern void fn_80196c1c(void *, V4 *, f32, f32);
 extern void fn_80196d2c(void *, V4 *, f32, f32);
 extern void fn_8021d4f4(char *, V4 *, int, int, int, V3 *);
-extern void fn_80071118(void *, V4 *, V4 *);
+extern void Grid_PutPointOnGround(void *, V4 *, V4 *);
 extern f32 fabsf_ptr(f32 *);
 extern int fn_80213198(char *, V4 *, int, int, f32, f32);
 inline static void Set3(V3 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
@@ -185,7 +185,7 @@ void fn_802233e4(void *unused, const V4 *p, u8 flag, f32 a) {
             w.x = p->x; w.y = p->y; w.z = p->z; w.w = p->w;
             w.y += 0.10000000149011612f;
         }
-            fn_80071118(sda_m7538, &w, &o);
+            Grid_PutPointOnGround(sda_m7538, &w, &o);
             f = w.y - p->y;
             if (fabsf_ptr(&f) < 0.5f)
         {

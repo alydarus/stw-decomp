@@ -31,14 +31,14 @@ typedef struct Mg { char p[0x124]; char x124[0x12c - 0x124]; Bk *x12c; } Mg;
 extern "C" Gm *sda_m62a8;
 extern "C" Mg *sda_m69c0;
 extern "C" void *sda_m6a54;
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" int fn_802638ac(void *, int, f32, Owner *);
 extern "C" u8 neg_minus_one(void *, void *);
 extern "C" void fn_80193f64(void *, void *, int, f32);
 static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop)
 {
-    if (a->f1b0.a0) fn_8007b3ec(a->xe0);
+    if (a->f1b0.a0) ActorAnimView_CaptureBlendPose(a->xe0);
     a->state = s;
     a->anim_time = t;
     a->anim_rate = r;

@@ -29,8 +29,8 @@ typedef struct Q
 } Q;
 extern M *fn_80155e18(void);
 extern void fn_8014e474(void *, int, int, int);
-extern void fn_8005cf34(void *);
-extern void fn_8005cf58(void *);
+extern void ActiveCharacters_RumbleShort(void *);
+extern void ActiveCharacters_RumbleLong(void *);
 extern void fn_801472a8(void *, int);
 extern void idx_8014ae48(M *, O *, int);
 extern char D_80358f58[];
@@ -49,9 +49,9 @@ inline static void act(A *a, int u, int v, int x)
   M *m = fn_80155e18();
   fn_8014e474(m->x30c[i], u, v, x);
   m->x34 = i;
-  fn_8005cf34(D_80358f58);
+  ActiveCharacters_RumbleShort(D_80358f58);
   fn_801472a8(D_803a871c, 3);
-  fn_8005cf58(D_80358f58);
+  ActiveCharacters_RumbleLong(D_80358f58);
 }
 
 inline static O *geto(A *a) { O *o = a->x20; return o; }

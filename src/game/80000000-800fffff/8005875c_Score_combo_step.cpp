@@ -12,7 +12,7 @@ struct Hud;
 struct Score { char p0[0x18]; u32 combo_hits; int combo_score; f32 combo_time; char p24[0x1f1]; u8 combo_shown; };
 extern Hud *sda_m7504;
 extern "C" int Score_scale(Score *, int);
-extern "C" void fn_800bf40c(Hud *, int, int, int, int, int, int, int);
+extern "C" void ScoreDisplay_Show(Hud *, int, int, int, int, int, int, int);
 extern "C" void Set__5ScoreFiUi(Hud *, int, int);
 extern "C" void fn_8005875c(Score *s, int hits) {
     s->combo_hits += hits;
@@ -26,7 +26,7 @@ extern "C" void fn_8005875c(Score *s, int hits) {
         if (s->combo_shown) {
             Set__5ScoreFiUi(sda_m7504, s->combo_score, s->combo_hits);
         } else {
-            fn_800bf40c(sda_m7504, 1, s->combo_score, 0, 20, s->combo_hits, 70, 0);
+            ScoreDisplay_Show(sda_m7504, 1, s->combo_score, 0, 20, s->combo_hits, 70, 0);
             s->combo_shown = 1;
         }
     }

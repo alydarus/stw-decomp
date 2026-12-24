@@ -106,11 +106,11 @@ void fn_802237a8(void *, O *, int);
 extern "C" {
 u8 neg_minus_one(int, int);
 void fn_80194014(int, int *, int);
-void fn_800e0794(void *, s8);
+void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void fn_8018109c(H *);
 void fn_8015a14c(int, O *, int);
-void fn_800714f0(int, O *, float, int, V3 *, int, int, int);
+void Grid_Blast(int, O *, float, int, V3 *, int, int, int);
 }
 static inline u8 Valid(H *h) {
     u8 ok;
@@ -164,7 +164,7 @@ void fn_80221bcc(char *, O *);
 void fn_80221b38(char *, O *);
 void fn_80221cac(char *, O *);
 int fn_80194e68(int, O *, int);
-void fn_80071978(int, O *, float *);
+void Grid_GetHeight(int, O *, float *);
 Q *fn_8006ea44(int, O *, int);
 void fn_801ee68c(void *, float *, int, V4 *);
 void fn_801edaac(GX *, int);
@@ -255,7 +255,7 @@ extern "C" void fn_801b2500(O *o, int w) {
         }
     }
     if (o->state == 0) {
-        fn_80071978(sda13_m7538, o, &f);
+        Grid_GetHeight(sda13_m7538, o, &f);
         if (o->y < f) {
             o->state = 3;
             o->y = f;

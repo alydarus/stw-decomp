@@ -86,7 +86,7 @@ static inline struct Slot *Post(struct Ring *r, int type) {
         }
         i += 1; if (i == 10) i = 0;
     } while (i != st);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); fn_8007bb7c();
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); fn_8007bb7c();
     return 0;
 }
 static inline void SetMode(Mg *m, int v) {

@@ -30,7 +30,7 @@ typedef struct Effects_188 {
     char m_steams[0x10];
     char m_priestess_steams[0x10];
 } Effects_188;
-extern void fn_8007bad8(const char *, ...);
+extern void Debug_Printf(const char *, ...);
 extern void fn_80212870(char *, u16);
 extern void fn_8021ede0(char *, u16);
 extern void fn_8021f974(char *, u16);
@@ -78,24 +78,24 @@ static const char *earlierText[22] = {
 };
 static inline void body(EffectCounts *a, Effects_188 *o) {
     fn_80212870(o->m_fires, a->groundfires);
-    fn_8007bad8("\nm_fires %fK\n", sda2_m5084);
+    Debug_Printf("\nm_fires %fK\n", sda2_m5084);
     fn_8021ede0(o->m_zombies_rising, a->zombierise);
-    fn_8007bad8("\nm_zombies_rising %fK\n", sda2_m5084);
+    Debug_Printf("\nm_zombies_rising %fK\n", sda2_m5084);
     fn_8021f974(o->m_blood_pools, a->bloodpools);
-    fn_8007bad8("\nm_blood_pools %fK\n", sda2_m5084);
+    Debug_Printf("\nm_blood_pools %fK\n", sda2_m5084);
     fn_80211d54(o->m_explosion_rings, a->explosionrings);
-    fn_8007bad8("\nm_explosion_rings %fK\n", sda2_m5084);
+    Debug_Printf("\nm_explosion_rings %fK\n", sda2_m5084);
     fn_80214aa4(o->m_magic_dusts, a->magicdust);
-    fn_8007bad8("\nm_magic_dusts %fK\n", sda2_m5084);
+    Debug_Printf("\nm_magic_dusts %fK\n", sda2_m5084);
     Init__1OFi(o->m_highlights, a->objhighlights);
-    fn_8007bad8("\nm_highlights %fK\n", sda2_m5084);
+    Debug_Printf("\nm_highlights %fK\n", sda2_m5084);
     fn_8021c4c0(o->m_shrines, a->shrines);
-    fn_8007bad8("\nm_shrines %fK\n", sda2_m5084);
+    Debug_Printf("\nm_shrines %fK\n", sda2_m5084);
     fn_8021d030(o->m_sparks, a->sparks);
-    fn_8007bad8("\nm_sparks %fK\n", sda2_m5084);
+    Debug_Printf("\nm_sparks %fK\n", sda2_m5084);
     fn_80280b08(o->m_steams, a->steam);
-    fn_8007bad8("\nm_steams %fK\n", sda2_m5084);
+    Debug_Printf("\nm_steams %fK\n", sda2_m5084);
     fn_80291524(o->m_priestess_steams, a->priestesssteam);
-    fn_8007bad8("\nm_priestess_steams %fK\n", sda2_m5084);
+    Debug_Printf("\nm_priestess_steams %fK\n", sda2_m5084);
 }
 void fn_801ab554(Effects_188 *o, const EffectCounts *a) { body((EffectCounts *)a, o); }

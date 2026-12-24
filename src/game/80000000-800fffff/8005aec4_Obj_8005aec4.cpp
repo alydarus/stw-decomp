@@ -9,25 +9,25 @@ struct Buf_80049c74;
 struct Buf_8005de24;
 struct Buf_8005dd68;
 extern "C" {
-void fn_8005b090(Obj_8005aec4 *);
-void fn_80049c74(Buf_80049c74 *);
-void fn_8005de24(Buf_8005de24 *);
-void fn_8005dd68(Buf_8005dd68 *);
+void ActiveCharacters_Free(Obj_8005aec4 *);
+void PtrArray_Free_character_b(Buf_80049c74 *);
+void CharacterArray_Free(Buf_8005de24 *);
+void PtrArray_Free_active_characters(Buf_8005dd68 *);
 }
 struct Buf_80049c74 {
     void *p;
     int n;
-    ~Buf_80049c74() { fn_80049c74(this); }
+    ~Buf_80049c74() { PtrArray_Free_character_b(this); }
 };
 struct Buf_8005de24 {
     void *p;
     int n;
-    ~Buf_8005de24() { fn_8005de24(this); }
+    ~Buf_8005de24() { CharacterArray_Free(this); }
 };
 struct Buf_8005dd68 {
     void *p;
     int n;
-    ~Buf_8005dd68() { fn_8005dd68(this); }
+    ~Buf_8005dd68() { PtrArray_Free_active_characters(this); }
 };
 struct Obj_8005aec4 {
     Buf_80049c74 x0;
@@ -37,5 +37,5 @@ struct Obj_8005aec4 {
     ~Obj_8005aec4();
 };
 Obj_8005aec4::~Obj_8005aec4() {
-    fn_8005b090(this);
+    ActiveCharacters_Free(this);
 }

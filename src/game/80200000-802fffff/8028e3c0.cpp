@@ -118,7 +118,7 @@ void fn_8015ea40(void);
 void stricmp(int, int);
 unsigned char fn_8015b440(int);
 A *EntityManager_get_entity_mapped(char *, unsigned);
-void fn_80021730(F *, int, unsigned);
+void Activities_StartStreamedAnim(F *, int, unsigned);
 void fn_8017e784(S *);
 }
 extern "C" void fn_8028e3c0(T *t) {
@@ -162,7 +162,7 @@ extern "C" void fn_8028e3c0(T *t) {
                 f->a6 = 1;
                 f->a3 = 1;
                 f->b4 = 1;
-                fn_80021730(f, t->x34[i], i);
+                Activities_StartStreamedAnim(f, t->x34[i], i);
             }
         }
     }

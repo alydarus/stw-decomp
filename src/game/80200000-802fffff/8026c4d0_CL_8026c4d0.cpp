@@ -39,7 +39,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
-extern "C" int fn_8007675c(char *, int, int);
+extern "C" int TextManager_FindText(char *, int, int);
 extern "C" void fn_8028d7f4(C_80340148 *, int, int);
 typedef struct S8026c4d0 {
     char p0[0x3c];
@@ -52,6 +52,6 @@ extern "C" C_80340148 *fn_8026c4d0(char *self, S8026c4d0 **argp) {
     C_80340148 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_80340148;
     int a = EntityManager_find_text_database(self, s->x3c);
     int off = *(int *)(self + 0x3c) + s->x44;
-    fn_8028d7f4(o, fn_8007675c(D_80361bf8, off, a), off);
+    fn_8028d7f4(o, TextManager_FindText(D_80361bf8, off, a), off);
     return o;
 }

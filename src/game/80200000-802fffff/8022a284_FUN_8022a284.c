@@ -12,15 +12,15 @@ typedef struct Entity_8033A968 {
 } Entity_8033A968;
 
 extern char sda13_m70d8;
-void fn_800dc8c0(void *, int);
-void fn_800dc984(void *, int);
+void CollisionGroups_Disable(void *, int);
+void CollisionGroups_Enable(void *, int);
 void Entity_set_enabled(Entity_8033A968 *, int);
 
 void fn_8022a284(Entity_8033A968 *entity) {
     if (entity->enabled) {
-        fn_800dc984(&sda13_m70d8, entity->tableIndex);
+        CollisionGroups_Enable(&sda13_m70d8, entity->tableIndex);
     } else {
-        fn_800dc8c0(&sda13_m70d8, entity->tableIndex);
+        CollisionGroups_Disable(&sda13_m70d8, entity->tableIndex);
     }
     Entity_set_enabled(entity, entity->enabled);
 }

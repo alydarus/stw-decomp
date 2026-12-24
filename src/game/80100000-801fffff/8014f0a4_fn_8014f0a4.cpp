@@ -39,7 +39,7 @@ struct Act {
 extern Rng sda_m6630;
 extern "C" {
 f32 Rng_float(Rng *r);
-void fn_8007b3ec(AnimPlayer *a);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
 void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
 int fn_8014f0a4(Act *a, int unused);
 }
@@ -49,7 +49,7 @@ static inline f32 frames_to_time(int n) { return 0.05f * (f32)n; }
 static inline void loop_clip(Character *c, AnimId id, int hold)
 {
     if (c->anim.looping)
-        fn_8007b3ec(&c->anim);
+        ActorAnimView_CaptureBlendPose(&c->anim);
     c->anim.clip_id = id;
     c->anim.time = 0.0f;
     c->anim.speed = 1.0f;

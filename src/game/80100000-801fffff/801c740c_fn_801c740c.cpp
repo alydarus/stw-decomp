@@ -88,7 +88,7 @@ struct Climb {
 };
 
 extern "C" char D_8035b330[];
-extern "C" void fn_8007b3ec(AnimPlayer *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 extern "C" u8 fn_8006ae6c(char *, Actor *, int);
 extern "C" void fn_8015a14c(int, const Vec4 *, int);

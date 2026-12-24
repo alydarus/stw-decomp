@@ -41,7 +41,7 @@ extern "C" char *strcpy(char *, const char *);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" C *fn_80075154(char *);
+extern "C" C *Sections_GetCurrent(char *);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void fn_80205df0(void *, const char *);
 static inline void scpy(char *d, const char *s) {
@@ -60,7 +60,7 @@ Environment::Environment() {
     char path[0x100];
     T tmp;
     int i, j;
-    if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
+    if (Sections_GetCurrent(D_80361984)) scpy(path, Sections_GetCurrent(D_80361984)->name);
     else scpy(path, "");
     strcat(path, "WORLD");
     strcpy(full, path);

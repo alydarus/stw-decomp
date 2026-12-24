@@ -9,12 +9,12 @@ struct Key;
 struct E { f32 t; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; Key *key; char pad[0x5c]; };
 struct L { E a[26]; E &operator[](int i) { return a[i]; } };
 struct O { void *x0; u32 x4; L e; void unmark(Key *key); };
-extern "C" void fn_800c7188(O *, int);
+extern "C" void Radar_RemoveEntry(O *, int);
 void O::unmark(Key *key) {
     for (int i = 0; i < 26; i++) {
         if (e[i].key == key) {
             e[i].b5 = 0;
-            if (!e[i].b7 && !e[i].b6) fn_800c7188(this, i);
+            if (!e[i].b7 && !e[i].b6) Radar_RemoveEntry(this, i);
             return;
         }
     }

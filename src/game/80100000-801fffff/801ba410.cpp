@@ -27,7 +27,7 @@ struct N { char p0[0x30]; N *next; char p1[0x18]; H h; H *hp; char p3[4]; u8 g0:
 struct T { char p0[0x10]; N *ent; N *free; N *head; int used; u32 cnt; };
 #define Z(t, o) (*(int *)((char *)(t) + (o)) = 0)
 extern void *sda13_m6a54; extern char D_8038d9e0[]; extern int sda13_m6948;
-extern "C" u8 neg_minus_one(void *, int); extern "C" void fn_80193e28(void *, int *); extern "C" void fn_800e0794(void *, u8);
+extern "C" u8 neg_minus_one(void *, int); extern "C" void fn_80193e28(void *, int *); extern "C" void Lights_TurnOff(void *, u8);
 static inline void lnk(T *t, int z) { u32 i; for (i = z; i < t->cnt - 1; i++) t->ent[i].next = &t->ent[i + 1]; }
 extern "C" void fn_801ba410(T *t) {
     N *n;
@@ -35,7 +35,7 @@ extern "C" void fn_801ba410(T *t) {
     for (n = t->head; n; n = n->next) {
         int *w = &n->w70;
         if (neg_minus_one(sda13_m6a54, *w)) fn_80193e28(sda13_m6a54, w);
-        if (n->c74 != -1) { fn_800e0794(g, n->c74); n->c74 = -1; }
+        if (n->c74 != -1) { Lights_TurnOff(g, n->c74); n->c74 = -1; }
         if (n->h.obj && n->h.valid()) fn_8018109c(&n->h);
         if (n->hp && n->hp->obj && n->hp->valid()) fn_8018109c(n->hp);
         n->g5 = 0;

@@ -124,7 +124,7 @@ extern "C" {
 extern Game D_80365d8c;
 extern TextManager D_80361bf8;
 void TextManager_Init(TextManager *, int language);
-int fn_800766cc(TextManager *, TextDatabase *);
+int TextManager_AddDatabase(TextManager *, TextDatabase *);
 extern SlotTable D_803a314c;
 extern LoadLog D_803d843c;
 extern char D_80447ecc[], D_8038b774[], D_803a8210[], D_803c2e54[], D_803c6124[], D_803c1b50[], D_8038d280[], D_80358f58[],
@@ -153,12 +153,12 @@ void fn_80187d0c();
 void fn_801efbec();
 void fn_8018a2b8(void *);
 void fn_80161de8(void *);
-void fn_800da324(void *);
+void RigidBodies_Load(void *);
 void Environment_load_waypoint_indices(Environment *);
-void fn_80075524();
+void Waypoints_Load();
 void fn_80006ed4(int);
-void fn_8005b004(void *);
-void fn_80075b58();
+void ActiveCharacters_StartLevel(void *);
+void Waypoints_LoadLinks();
 void fn_802550a4(void *);
 void fn_801bcf2c(void *);
 void fn_801b9844(void *);
@@ -166,16 +166,16 @@ void fn_801f6fc4(void *);
 void fn_8015abc0();
 void fn_8015ac98();
 void fn_80146854(void *);
-void fn_800df2d4(void *);
+void SceneLighting_Init(void *);
 void EntityManager_start(void *);
 void EntityManager_send_queued_triggers(void *, void *);
-void idx_800ebffc(void *);
+void DebugMenu_Init(void *);
 void fn_8024ebfc();
 void fn_80268f30();
 void fn_8018c32c();
 void fn_8018c33c();
 void fn_801aefdc();
-void fn_800737e0(Level *);
+void Level_FinishLoad(Level *);
 }
 void Level::Load() {
     fn_80006e64();
@@ -215,19 +215,19 @@ void Level::Load() {
     fn_8018a2b8(D_803c6124);
     fn_80161de8(D_803c1b50);
     D_803d843c.Mark("After setting up weapon trails");
-    fn_800da324(D_8038d280);
+    RigidBodies_Load(D_8038d280);
     D_803d843c.Mark("After initialising big anims");
-    fn_800766cc(&D_80361bf8, new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
+    TextManager_AddDatabase(&D_80361bf8, new TextDatabase(&sda_m7ef0, D_80361bf8.language, "Globals"));
     D_803d843c.Mark("After installing global text database");
     Environment_load_waypoint_indices(sda_m7538);
     D_803d843c.Mark("After initialising waypoint indices");
-    fn_80075524();
+    Waypoints_Load();
     D_803d843c.Mark("After initialising waypoints");
     fn_80006ed4(0x2222);
-    fn_8005b004(D_80358f58);
+    ActiveCharacters_StartLevel(D_80358f58);
     fn_80006ed4(0x8000);
     D_803d843c.Mark("After active characters initialised");
-    fn_80075b58();
+    Waypoints_LoadLinks();
     D_803d843c.Mark("After initialising entity-related waypoints");
     fn_802550a4(D_80448bc0);
     D_803d843c.Mark("After loading tutorial manager");
@@ -237,7 +237,7 @@ void Level::Load() {
     fn_8015abc0();
     fn_8015ac98();
     fn_80146854(D_803a871c);
-    fn_800df2d4(D_8038d9e0);
+    SceneLighting_Init(D_8038d9e0);
     EntityManager_start(D_8035b330);
     sda_m7504->Start();
     D_803d843c.Mark("After initialising UI");
@@ -245,7 +245,7 @@ void Level::Load() {
     D_803d843c.Mark("After initialising in-game menu");
     if (sda_m602c) EntityManager_send_queued_triggers(D_8035b330, sda_m602c);
     D_80365d8c.counter->loads++;
-    idx_800ebffc(D_803a64dc);
+    DebugMenu_Init(D_803a64dc);
     fn_8024ebfc();
     fn_80268f30();
     D_803d843c.Mark("After entire level loaded");
@@ -253,5 +253,5 @@ void Level::Load() {
     fn_8018c32c();
     fn_8018c33c();
     fn_801aefdc();
-    fn_800737e0(this);
+    Level_FinishLoad(this);
 }

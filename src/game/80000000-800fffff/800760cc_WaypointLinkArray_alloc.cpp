@@ -1,5 +1,5 @@
 /* 800760cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WaypointLinkArray_alloc; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
-/* Allocator for Waypoint::links (Array<Link>, 0xc-byte elements) in a_star_load.cpp (DOL 0x80317550), called by Waypoint::Alloc in 80075524.cpp. */
+/* Allocator for Waypoint::links (Array<Link>, 0xc-byte elements) in a_star_load.cpp (DOL 0x80317550), called by Waypoint::Alloc in 80075524_Waypoints_Load.cpp. */
 //CPP
 #include "match/ctx.h"
 

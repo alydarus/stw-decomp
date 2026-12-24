@@ -58,8 +58,8 @@ struct V {
 struct Activity { char p0[8]; int id; };
 struct Character { char p[0x24c]; Activity activity; char q[0x5c0 - 0x258]; TargetCharacter *aim_target; int aim_target_uid; char r[0x5d0 - 0x5c8]; u8 z0 : 1, z1 : 7; };
 struct Ent_ACT_FIRE_ONE_ARROW { char p[0x20]; Character *owner; char q[0x58 - 0x24]; V *target; };
-extern "C" void fn_80022344(void *, V *, float);
-extern "C" void fn_80022284(void *);
+extern "C" void Activities_StartAxeThrowRelease(void *, V *, float);
+extern "C" void Activities_StartAxeThrowReady(void *);
 extern "C" void fn_8002ebcc(Ent_ACT_FIRE_ONE_ARROW *);
 extern "C" void fn_800222e4(void *);
 static inline u8 chk(TargetCharacter *r) {
@@ -82,10 +82,10 @@ extern "C" void fn_801d9f38(Ent_ACT_FIRE_ONE_ARROW *order) {
             if (r->hp == 0) break;
             if (!chk(r)) break;
         }
-        fn_80022344(activity, order->target, 0.0f);
+        Activities_StartAxeThrowRelease(activity, order->target, 0.0f);
         break;
     case 0x5f:
-        fn_80022284(activity);
+        Activities_StartAxeThrowReady(activity);
         fn_8002ebcc(order);
         break;
     default:

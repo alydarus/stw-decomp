@@ -99,11 +99,11 @@ double cos(double);
 double sin(double);
 void WeaponVolume_world_points_single(int *, Matrix *, Matrix *);
 void WeaponVolume_world_points(int *, int, Matrix *, Matrix *);
-u8 fn_800266b0(void *, Fighter *, Matrix *);
+u8 CombatActivity_HitObjects(void *, Fighter *, Matrix *);
 u8 fn_80023f6c(HitList *, Fighter *);
-void fn_80023fa4(HitList *, Fighter *);
+void HitList_Add(HitList *, Fighter *);
 float fabsf_ptr(float *);
-u8 fn_80048a60(Fighter *, Vec4 *, Vec4 *, float);
+u8 Character_IsInHalfCircle(Fighter *, Vec4 *, Vec4 *, float);
 void fn_80204340(void *, int, Fighter *);
 int Character_TakeMeleeHit(Fighter *, Fighter *, int);
 u8 fn_801dbb80(Swing *s, int unused);
@@ -153,7 +153,7 @@ u8 fn_801dbb80(Swing *s, int unused) {
         if (weapon == 60) WeaponVolume_world_points_single(&me->weapon, &tip, JointOf(me, k, D_80351b98[me->weapon]));
         else WeaponVolume_world_points(&me->weapon, weapon, &tip, JointOf(me, k, D_80351b98[weapon]));
     }
-    fn_800266b0(s->sweep, s->owner, &tip);
+    CombatActivity_HitObjects(s->sweep, s->owner, &tip);
     {
         float dz = tip.row[0].z - s->owner->z;
         float dx = tip.row[0].x - s->owner->x;
@@ -172,8 +172,8 @@ u8 fn_801dbb80(Swing *s, int unused) {
             if (fabsf_ptr(&drop) > 3.5f) continue;
         }
         if (s->struck.count >= 5) continue;
-        if (!fn_80048a60(other, &from, &facing, reach)) continue;
-        fn_80023fa4(&s->struck, other);
+        if (!Character_IsInHalfCircle(other, &from, &facing, reach)) continue;
+        HitList_Add(&s->struck, other);
         if (s->owner->type == 0) fn_80204340(D_803af484, 0x67, s->owner);
         result = Character_TakeMeleeHit(other, s->owner, 0);
         if (result == 0) s->hits++;

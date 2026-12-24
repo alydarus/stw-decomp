@@ -12,8 +12,8 @@ extern char D_80338aa0[];
 extern char D_803848a8[];
 extern void DCFlushRange(void *, u32);
 extern void RenderState_apply(int);
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void fn_8020c2c0(void);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
@@ -50,10 +50,10 @@ void fn_802733ec(M **a, char *mt, float *w, int unused) {
     RenderState_apply(sda_m743c);
     if (sda_m744c != 0x11) {
         if (sda_m744c != 0) {
-            fn_8007d4b0(sda_m744c);
+            RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
-        fn_8007df54(0x11);
+        RenderState_SetTextureStages(0x11);
         sda_m744c = 0x11;
     }
     fn_8020c2c0();

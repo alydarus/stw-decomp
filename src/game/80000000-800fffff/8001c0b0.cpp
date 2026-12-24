@@ -22,12 +22,12 @@ struct V4 {
 };
 struct P { char p[0x28]; f32 offset_z; char p2c[0x38 - 0x2c]; f32 impact_time; };
 struct PT { char p[0xc]; P *xc[3]; void *x18; void *x1c; };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
-extern "C" void fn_8003d900(P *, V4 *, int, int);
+extern "C" void AnimClip_SumRootMotion(P *, V4 *, int, int);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" void fn_8005fe0c(void *, V4 *);
+extern "C" void Grid_DropPointToFloor(void *, V4 *);
 extern "C" void *sda_m7538;
 struct Own {
     virtual void s0();
@@ -103,7 +103,7 @@ struct Own {
     char p30d[0x34c - 0x30d];
     int health_mode;
     void start(int id, f32 d) {
-        if (k0) fn_8007b3ec(anim);
+        if (k0) ActorAnimView_CaptureBlendPose(anim);
         anim_id = id;
         anim_time = d;
         anim_rate = 1.0f;
@@ -163,7 +163,7 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
     {
         V4 t;
         P *p = o->skeleton->xc[st];
-        fn_8003d900(p, &t, 0, (int)(p->impact_time / 0.05f));
+        AnimClip_SumRootMotion(p, &t, 0, (int)(p->impact_time / 0.05f));
         x24.set(0.0f, 0.0f, -(t.z + p->offset_z), w);
     }
     x24.scale(o->x184);
@@ -177,7 +177,7 @@ Mv::Mv(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68)
     }
     x24.add(x14);
     x24.add(0.0f, 0.5f, 0.0f);
-    fn_8005fe0c(sda_m7538, &x24);
+    Grid_DropPointToFloor(sda_m7538, &x24);
     o->steer = x24;
     o->r2 = 1;
     if (o->vb8()) {

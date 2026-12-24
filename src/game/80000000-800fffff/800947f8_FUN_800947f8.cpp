@@ -27,8 +27,8 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void FUN_800473c8(Character *);
-extern "C" void fn_80047550(Character *);
+extern "C" void Character_UpdatePoseVariant2(Character *);
+extern "C" void Character_UpdatePoseFull(Character *);
 struct Kind_8031B4A8 : CharacterKind {
     CharacterList list;
     void UpdateAll();    /* vtable slot +0x60 */
@@ -37,9 +37,9 @@ void Kind_8031B4A8::UpdateAll() {
     if (list.count) {
         for (Character *c = list.first; c; c = c->next) {
             if (c->type != 69 && c->type != 38) {
-                fn_80047550(c);
+                Character_UpdatePoseFull(c);
             } else {
-                FUN_800473c8(c);
+                Character_UpdatePoseVariant2(c);
             }
         }
     }

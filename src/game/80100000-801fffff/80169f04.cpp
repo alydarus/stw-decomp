@@ -24,7 +24,7 @@ struct Camera {
     f32 minDist, maxDist, maxPitch, minPitch, pitch, yaw;
 };
 extern "C" char D_80358f58[];
-extern "C" Pad *fn_8005cf7c(char *);
+extern "C" Pad *ActiveCharacters_GetPlayerStick(char *);
 extern "C" f32 fn_80147d30(f32, f32);
 extern "C" f32 fn_80147d70(f32, f32);
 inline int Round(f32 t) { return t >= 0.0f ? (int)(0.5f + t) : (int)(t - 0.5f); }
@@ -33,7 +33,7 @@ inline f32 Deadzone(f32 t, f32 k) { if (t > 0.0f) t += k; else t -= k; return t;
 
 // Orbit camera update from pad input: zoom, yaw and pitch, then place the camera around its target.
 extern "C" void fn_80169f04(Camera *c) {
-    Pad *in = fn_8005cf7c(D_80358f58);
+    Pad *in = ActiveCharacters_GetPlayerStick(D_80358f58);
     if (in->zoom > 0.005f || in->zoom < -0.005f) {
         c->dist -= fn_80147d30(in->zoom, 8.0f);
         if (c->dist > c->maxDist) c->dist = c->maxDist;

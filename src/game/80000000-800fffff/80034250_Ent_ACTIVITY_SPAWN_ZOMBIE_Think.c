@@ -36,7 +36,7 @@ struct Character80034250 {
     int order_default;
 };
 void fn_800227f0(Activity80034250 *, int);
-void fn_800440ec(Character80034250 *, int, int);
+void Character_SetOrder(Character80034250 *, int, int);
 void Entity_trigger_self(Entity80034250 *, int);
 void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Entity80034250 *ent, int arg) {
     Character80034250 *chr;
@@ -56,6 +56,6 @@ void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Entity80034250 *ent, int arg) {
     }
     Entity_trigger_self(ent, arg);
     if (!ent->bit6 && chr->order_cur == ent) {
-        fn_800440ec(chr, chr->order_default, 1);
+        Character_SetOrder(chr, chr->order_default, 1);
     }
 }

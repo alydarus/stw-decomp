@@ -22,11 +22,11 @@ extern u32 sda_m7e88;
 
 extern u32 sda_m7e80;
 
-void fn_80078854(void *, u32, const char *);
+void PageArray_Alloc(void *, u32, const char *);
 
 void fn_800a93c0(void *, SpriteSlot *, void *);
 
-void fn_800d16a0(void *, void *);
+void OverlaySprites_Create(void *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f6288
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -93,7 +93,7 @@ void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, voi
 
     D_8038d1b4[8].y = 0xe0;
 
-    fn_80078854(&o->sprites, sda_m7e80 + (sda_m7e88 + sda_m7e84), "UI spritelists");
+    PageArray_Alloc(&o->sprites, sda_m7e80 + (sda_m7e88 + sda_m7e84), "UI spritelists");
 
     for (i = 0; i < sda_m7e88; i++) {
 
@@ -119,7 +119,7 @@ void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, voi
 
     }
 
-    fn_800d16a0(o->xcbc, a);
+    OverlaySprites_Create(o->xcbc, a);
 
 }
 

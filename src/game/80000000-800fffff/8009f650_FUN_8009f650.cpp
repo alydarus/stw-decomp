@@ -20,7 +20,7 @@ struct Character {
     char p18c[0x3bc];
     CombatManager *combat_mgr;
 };
-extern "C" void fn_800e6fec(CombatManager *, Character *);
+extern "C" void CombatManager_OnAttackedBy(CombatManager *, Character *);
 struct Tactics {
     char p0[0x4];
     Character *owner;
@@ -29,10 +29,10 @@ struct Tactics {
     u8 muller_count_a, muller_count_b, muller_count_c, x33, x34;    /* counters */
     void CountAttack(Character *by);
 };
-extern "C" void fn_8009f9ac(Tactics *);
+extern "C" void Tactics_CheckTotallyMullered(Tactics *);
 void Tactics::CountAttack(Character *by) {
     muller_count_c++;
-    fn_8009f9ac(this);
+    Tactics_CheckTotallyMullered(this);
     if (by && by->type == 0 && by->skeleton->battle_table == 83) {
         muller_count_a++;
         muller_count_b++;
@@ -41,5 +41,5 @@ void Tactics::CountAttack(Character *by) {
     muller_count_b++;
     x2c = x28;
     x34 = 0;
-    if (owner->combat_mgr) fn_800e6fec(owner->combat_mgr, by);
+    if (owner->combat_mgr) CombatManager_OnAttackedBy(owner->combat_mgr, by);
 }

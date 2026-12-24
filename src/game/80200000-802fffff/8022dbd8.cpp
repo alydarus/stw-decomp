@@ -15,12 +15,12 @@ extern char D_803c8678[];
 extern "C" {
 void Light__5BurnsFP9Charactersfi(void *, X *, int, float, int);
 void fn_801be180(void *, X *, int, float, int);
-void fn_800468e0(X *, int, int, int);
+void Character_ApplyDamage(X *, int, int, int);
 void fn_801bde3c(void *, X *);
-void fn_800404ac(X *);
-void fn_8004b000(X *, X *);
+void Character_RumbleShort(X *);
+void Character_Gib(X *, X *);
 void fn_8015e46c(X *, int, int);
-void fn_80021b9c(B *);
+void Activities_StartFallLoop(B *);
 void Activities_StartDeathStanding_v1(B *, X *, int);
 }
 static inline void setb(B *b) {
@@ -55,24 +55,24 @@ extern "C" void fn_8022dbd8(O *o, X *k) {
     switch (o->x4c) {
     case 0:
     case 1:
-        fn_800468e0(x, o->x44, 0, 1);
+        Character_ApplyDamage(x, o->x44, 0, 1);
         fn_801bde3c(D_803c8678, o->x60[idx]);
         break;
     case 2:
-        fn_800468e0(x, o->x44, 0, 1);
+        Character_ApplyDamage(x, o->x44, 0, 1);
         fn_801bde3c(D_803c8678, o->x60[idx]);
         break;
     }
-    if (x->fb8()) fn_800404ac(x);
+    if (x->fb8()) Character_RumbleShort(x);
     if (x->hp <= 0) {
         if (x->char_type == 0x15) {
-            fn_8004b000(x, 0);
+            Character_Gib(x, 0);
         } else {
             B *b;
             fn_8015e46c(x, 0x11, -1);
             b = &x->activity_flags;
             setb(b);
-            if (x->flags234.b7) fn_80021b9c(b);
+            if (x->flags234.b7) Activities_StartFallLoop(b);
             else Activities_StartDeathStanding_v1(b, x, 0);
         }
     }

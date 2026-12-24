@@ -9,7 +9,7 @@ extern S802525dc *sda13_m7708;
 extern f32 sda13_m8000;
 extern char D_80448BC0[];
 extern char D_80449338[];
-u8 fn_80056a70(s32, s32);
+u8 PlayerProgress_IsWeaponEnabled(s32, s32);
 u8 fn_801edb18(s32);
 s32 fn_802562fc(s32, u16);
 s32 fn_802525dc(s32 arg0) {
@@ -32,7 +32,7 @@ s32 fn_802525dc(s32 arg0) {
     if ((u32) (*(u32 *)(D_80449338 + 68)) < 3U) {
         return 0;
     }
-    if (fn_80056a70(sda13_m7708->xbc, 4) == 0) {
+    if (PlayerProgress_IsWeaponEnabled(sda13_m7708->xbc, 4) == 0) {
         return 0;
     }
     if (fn_801edb18(sda13_m7708->xc0) == 0) {

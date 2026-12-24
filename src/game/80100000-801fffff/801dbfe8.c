@@ -9,16 +9,16 @@ typedef struct E { char p[0x44]; u8 phys_enabled; char p45[0xbc - 0x45]; F8 *pro
     int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id; F8 f1b0; } E;
 typedef struct { void *p0[0x548 / 4]; void *x548; } T;
 typedef struct S { u16 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, n : 4, rest : 6; char p2[2]; E *owner; char p8[0x18 - 8]; T *x18; } S;
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
-extern void fn_80023b3c(S *);
-extern void fn_80023b50(S *);
-extern void fn_80023f44(S *);
-extern void fn_8002a10c(void *, E *);
+extern void CombatActivity_SetState1(S *);
+extern void CombatActivity_SetState2(S *);
+extern void CombatActivity_SetState8(S *);
+extern void CombatManager_PostAttacked(void *, E *);
 extern void fn_801db9e8(S *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, u8 loop) {
-    if (e->f1b0.a0) fn_8007b3ec(e->anim);
+    if (e->f1b0.a0) ActorAnimView_CaptureBlendPose(e->anim);
     e->anim_id = id;
     e->anim_time = 0.0f;
     e->anim_rate = 1.0f;
@@ -52,12 +52,12 @@ void fn_801dbfe8(S *s) {
         break;
     case 0x42:
         if (e->progress->a6) {
-            fn_80023b3c(s);
+            CombatActivity_SetState1(s);
             setanim(s->owner, 0x43, 1);
         } else {
-            if (s->x18 && s->x18->x548) fn_8002a10c(s->x18->x548, e);
+            if (s->x18 && s->x18->x548) CombatManager_PostAttacked(s->x18->x548, e);
             fn_801db9e8(s);
-            fn_80023b50(s);
+            CombatActivity_SetState2(s);
             setanim(s->owner, 0x45, 1);
         }
         break;
@@ -71,7 +71,7 @@ void fn_801dbfe8(S *s) {
         setanim(e, 0x1a, 0);
         s->a2 = 1;
         s->a1 = 1;
-        fn_80023f44(s);
+        CombatActivity_SetState8(s);
         break;
     }
 }

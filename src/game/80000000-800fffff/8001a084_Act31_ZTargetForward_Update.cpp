@@ -9,8 +9,8 @@
 extern "C" double atan2(double, double);
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
-extern "C" void fn_80043b9c(Owner *, float, float);
-extern "C" void fn_80043a44(Owner *);
+extern "C" void Character_TurnBy(Owner *, float, float);
+extern "C" void Character_FaceSteerPoint(Owner *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -40,7 +40,7 @@ void Act31_ZTargetForward::Update() {
         {
             float v = wrap(o->steer_yaw - o->yaw, 6.2831855f);
             o->steer_turn = v;
-            fn_80043b9c(owner, v, rate);
+            Character_TurnBy(owner, v, rate);
         }
     }
     {
@@ -54,7 +54,7 @@ void Act31_ZTargetForward::Update() {
             bf().b2 = 1;
             bf().b1 = 1;
         } else if (l < 0.09f) {
-            fn_80043a44(p);
+            Character_FaceSteerPoint(p);
         }
     }
 }

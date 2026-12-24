@@ -20,7 +20,7 @@ struct Character {
     struct Sp { char p[0x10]; float x10; char p14[0x28 - 0x14]; float speed; char p2c[0x77 - 0x2c]; unsigned char hi : 2, mid : 2, rank : 2, lo : 2; B8 x78; } *stats; char p314[0x31a - 0x314]; short hp; char pad7[0x4fa - 0x31c]; unsigned char x4fa, x4fb, x4fc; char pad7b[0x544 - 0x4fd];
     void *order_next; void *combat_mgr; char pad7c[0x5b4 - 0x54c]; void *x5b4; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
@@ -29,7 +29,7 @@ struct Activity {
     Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 static inline void Play(Character *o, int anim, float start_t, int ahead) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = anim;
     o->anim_time = start_t;
     o->anim_rate = 1.0f;

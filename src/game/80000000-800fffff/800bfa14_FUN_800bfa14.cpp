@@ -7,18 +7,18 @@ typedef unsigned int u32;
 typedef float f32;
 struct Texts { char p0[0x3c]; };    /* fonts and text databases, see 0x800765fc */
 extern "C" Texts D_80361BF8;
-extern "C" void fn_800765fc(Texts *, int handle, u32 font);    /* gives a text sprite back */
+extern "C" void TextManager_RemoveText(Texts *, int handle, u32 font);    /* gives a text sprite back */
 /* a text sprite, -1: none */
 struct TextHandle {
     int id;
     void Release() {
         if (id != -1) {
-            fn_800765fc(&D_80361BF8, id, 0);
+            TextManager_RemoveText(&D_80361BF8, id, 0);
             id = -1;
         }
     }
 };
-extern "C" u32 fn_800bffb4(u32 number, f32 size);    /* width of a number on the screen */
+extern "C" u32 GetNumberWidth(u32 number, f32 size);    /* width of a number on the screen */
 struct Counter { int x0, x4, x8; };
 /* field names: include/match/score_display.h */
 struct Score {
@@ -61,7 +61,7 @@ void Score::Set(int t, u32 n) {
             if (count > 999) count = 999;
             count_state = 1;
             count_size = 3.0f;
-            count_x = fn_800bffb4(count, 16.5f);
+            count_x = GetNumberWidth(count, 16.5f);
             label_text.Release();
         }
     }

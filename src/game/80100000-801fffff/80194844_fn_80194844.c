@@ -16,7 +16,7 @@ void fn_80288b84(void *s);
 void fn_80220244(void *s);
 void fn_80208b48(void *s);
 void fn_801a1c1c(void *s);
-void fn_800dcfb8(void *s);
+void TorchEffects_Reset(void *s);
 void fn_8019d500(void *s);
 void fn_80249678(void *s);
 void fn_8027ca44(void *s);
@@ -25,7 +25,7 @@ void fn_8019f774(void *s);
 void fn_801a375c(void *s);
 void fn_80293424(void *s);
 void clear__13Pool_801c2748Fv(void *s);
-void fn_800e39ec(void *s);
+void LadonEffects_Reset(void *s);
 void fn_801c04ec(void *s);
 void fn_80244250(void *s);
 void fn_801fe380(void *s);
@@ -61,7 +61,7 @@ void fn_80194844(World *w)
         fn_801a1c1c(w->sys[5]);
     }
     if (w->sys[6]) {
-        fn_800dcfb8(w->sys[6]);
+        TorchEffects_Reset(w->sys[6]);
     }
     if (w->sys[7]) {
         fn_8019d500(w->sys[7]);
@@ -94,7 +94,7 @@ void fn_80194844(World *w)
         clear__13Pool_801c2748Fv(w->sys[14]);
     }
     if (w->sys[15]) {
-        fn_800e39ec(w->sys[15]);
+        LadonEffects_Reset(w->sys[15]);
     }
     if (w->sys[16]) {
         fn_801c04ec(w->sys[16]);

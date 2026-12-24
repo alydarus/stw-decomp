@@ -17,10 +17,10 @@ struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1
 struct Anim { void *joints; int bone_count, file_count; void *anim_data[0x184]; int battle_table; };
 struct Res { int a[8]; };
 extern Res gRes;
-extern "C" void fn_8003c73c(Res *, int);
-extern "C" int fn_8003c658(Res *, int);
-extern "C" void *fn_8003c758(Res *, int);
-extern "C" void *fn_8003c798(Res *, int);
+extern "C" void PoseCache_ReleaseSlot(Res *, int);
+extern "C" int PoseCache_TakeSlot(Res *, int);
+extern "C" void *PoseCache_GetMatrices(Res *, int);
+extern "C" void *PoseCache_GetVectors(Res *, int);
 struct Tm {
     char p0[0x10]; int x10; char p14[0x40 - 0x14]; M44 m3c; char p7c[0xa0 - 0x80]; float xa0; char pa4[4];
     Anim *xa8; char *xac; void *xb0; int n; float x198; float x19c; float x1a0; float x1a4; int n2; int state; B8 fd0; char pd1[3]; float xd4; int xd8; int xdc;
@@ -30,15 +30,15 @@ struct Tm {
 extern "C" void FUN_800abb38(Tm *, Tm *);
 void Tm::set(Anim *a) {
     if (xa8 == a) return;
-    fn_8003c73c(&gRes, xdc);
+    PoseCache_ReleaseSlot(&gRes, xdc);
     xdc = -1;
     xac = 0;
     xb0 = 0;
     xa8 = a;
     if (xa8) {
-        xdc = fn_8003c658(&gRes, a->battle_table);
-        xac = (char *)fn_8003c758(&gRes, xdc);
-        xb0 = fn_8003c798(&gRes, xdc);
+        xdc = PoseCache_TakeSlot(&gRes, a->battle_table);
+        xac = (char *)PoseCache_GetMatrices(&gRes, xdc);
+        xb0 = PoseCache_GetVectors(&gRes, xdc);
         prep(this);
         if (xa8->anim_data[state] == 0) state = 0;
         {

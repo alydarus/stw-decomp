@@ -21,10 +21,10 @@ typedef struct {
     u8 count;
 } O;
 extern char D_80361bf8[];
-extern void fn_800765fc(char *, int, int);
+extern void TextManager_RemoveText(char *, int, int);
 static inline void freeh(int *p) {
     if (*p != -1) {
-        fn_800765fc(D_80361bf8, *p, 0);
+        TextManager_RemoveText(D_80361bf8, *p, 0);
         *p = -1;
     }
 }

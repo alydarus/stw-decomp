@@ -21,7 +21,7 @@ extern float D_80360434[];
 extern char *sda_m7538;
 typedef struct CL { char d[0x110]; } CL;
 extern u8 fn_80085eb8(void *, const V4 *, V4 *, R *, int, float);
-extern void fn_80071978(void *, V4 *, float *);
+extern void Grid_GetHeight(void *, V4 *, float *);
 extern u8 fn_80086d28(void *, V4 *, V4 *, R *, int, float);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 void fn_80148be4(T *t, const V4 *p, float dt)
@@ -70,7 +70,7 @@ void fn_80148be4(T *t, const V4 *p, float dt)
         if (t->xb4.z < -lim) t->xb4.z = -lim;
         else if (t->xb4.z > lim) t->xb4.z = lim;
     }
-    fn_80071978(sda_m7538, &t->xb4, &h);
+    Grid_GetHeight(sda_m7538, &t->xb4, &h);
     w = t->x38->x58->x28;
     if (h + w > t->xb4.y) t->xb4.y = h + w;
     v2.x = 0.0f;

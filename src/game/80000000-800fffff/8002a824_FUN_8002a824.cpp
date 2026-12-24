@@ -65,8 +65,8 @@ struct Order_803145bc : Order {
     virtual ~Order_803145bc() {}
 };
 extern "C" {
-void *fn_8005650c(Character *);
-void fn_80056514(Character *);
+void *Character_GetAimTarget(Character *);
+void Character_ClearAimTarget(Character *);
 }
 /* vtable 80311bd8 */
 struct PlayerInput : Order_803145bc {
@@ -85,5 +85,5 @@ PlayerInput::~PlayerInput() {
     if (x88.IsAlive()) fn_8018109c(&x88);
     if (aura.IsAlive()) fn_8018109c(&aura);
     xb8.b6 = 0;
-    if (fn_8005650c(owner)) fn_80056514(owner);
+    if (Character_GetAimTarget(owner)) Character_ClearAimTarget(owner);
 }

@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef signed char s8;
 struct Blender { char p0[16]; };
 extern "C" {
-void fn_8007b3ec(Blender *);
+void ActorAnimView_CaptureBlendPose(Blender *);
 void FUN_800abb38(Blender *, Blender *);
 }
 /* animation player of an actor */
@@ -20,7 +20,7 @@ struct Animation {
     int id;
     u8 looping : 1;
     void Loop(int animation) {
-        if (looping) fn_8007b3ec(&blender);
+        if (looping) ActorAnimView_CaptureBlendPose(&blender);
         id = animation;
         time = 0.0f;
         speed = 1.0f;

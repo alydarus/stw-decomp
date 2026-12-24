@@ -1,0 +1,163 @@
+/* 800de878 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LoadSections */
+#include "match/ctx.h"
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef struct Parser {
+    char p0[0x18c];
+    u8 open;
+    char p18d[0x1b0 - 0x18d];
+} Parser;
+typedef struct Level {
+    char p0[4];
+    char name[0x20];
+    char path[0x80];
+    char pa4[0x231 - 0xa4];
+    u8 spartan;
+} Level;
+typedef struct Game { char p0[0x1c]; int checkpoint; } Game;
+typedef struct LevelList { char p0[0x44]; int current; } LevelList;
+typedef struct Options { char p0[0x20]; u8 r, g, b, a; } Options;
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9458
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
+/* text of the functions that come before this one in the file, in pool order from 0x802f9603 */
+static const char *earlierText[10] = {
+    "<",
+    ">",
+    "=",
+    "<=",
+    ">=",
+    "!=",
+    "+",
+    "-",
+    "*",
+    "/",
+};
+extern Game game_803a7b14;
+extern LevelList levels_80361984;
+extern Options options_803a7ed0;
+extern char heap_8031cbf0[];
+void Debug_Printf(const char *, ...);
+int fn_80007678(int);
+int fn_80008d10(int);
+int fn_800071d0(void);
+void fn_8018c228(void);
+void __ct__1TFi(Parser *, const char *);
+char *fn_800aafe8(Parser *);
+char *fn_800aafec(Parser *);
+char *fn_800aaff4(Parser *);
+int strcmp(const char *, const char *);
+char *strcpy(char *, const char *);
+int String_to_int(const char *);
+u8 fn_800aadc8(Parser *);
+u8 fn_800aad0c(Parser *);
+Level *fn_80268b30(int, char *, const char *, int, int);
+Level *Level_ctor(Level *);
+Level *Frontend_ctor(Level *);
+void Sections_Add(LevelList *, Level *);
+void *Sections_Find(LevelList *, char *);
+void Sections_Queue(LevelList *, void *);
+void fn_800aac44(Parser *);
+void fn_801f6c10(void);
+void fn_801580e0(void);
+float fn_80159650(int);
+void fn_801ad3a8(const char *);
+void fn_801efa70(void);
+void fn_8018c234(void);
+void __dt__10T_800aac94Fv(Parser *, int);
+static inline void CopyName(char *to, u32 size, const char *from) {
+    while (size-- != 0 && (*to++ = *from++) != 0) ;
+}
+static inline void SetName(Level *l, const char *name) { CopyName(l->name, 0x20, name); }
+static inline void SetPath(Level *l, const char *path) { CopyName(l->path, 0x80, path); }
+static inline int Round(float v) { return v >= 0.0f ? (int)(v + 0.5f) : (int)(v - 0.5f); }
+/* starts the game: packs the text table, then reads the list of levels from data\\sections.txt */
+void LoadSections(void) {
+    char start[0x100];
+    Parser p;
+    Level *current;
+    Level *level;
+    u8 packed;
+    u32 handles;
+    Debug_Printf("LEGEND BUILD %d\n", 209);
+    packed = fn_80007678(0x4000) != 0;
+    handles = fn_80008d10(1);
+    if (!packed) {
+        Debug_Printf("Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n");
+        for (;;) ;
+    }
+    if (handles != 1) {
+        Debug_Printf("Couldn't compress UNI_STRING handle table to minimum size of 1 - Gil\n");
+        for (;;) ;
+    }
+    Debug_Printf("UNI_STRING::gc() returns %d\n", fn_800071d0());
+    fn_8018c228();
+    __ct__1TFi(&p, "data\\sections.txt");
+    if (p.open) {
+        while (fn_800aad0c(&p)) {
+            Game *game = &game_803a7b14;
+            if (strcmp(fn_800aafe8(&p), "init") == 0) {
+                while (fn_800aadc8(&p)) {
+                    if (strcmp(fn_800aafec(&p), "start_section") == 0) {
+                        strcpy(start, fn_800aaff4(&p));
+                    } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
+                        game->checkpoint = String_to_int(fn_800aaff4(&p));
+                    }
+                }
+            } else {
+                current = level = 0;
+                while (fn_800aadc8(&p)) {
+                    if (strcmp(fn_800aafec(&p), "TYPE") == 0) {
+                        current = 0;
+                        if (strcmp(fn_800aaff4(&p), "STD_LEVEL") == 0) {
+                            level = fn_80268b30(0x244, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                            if (level) level = Level_ctor(level);
+                            current = level;
+                            SetName(level, fn_800aafe8(&p));
+                            Sections_Add(&levels_80361984, level);
+                        } else {
+                            const char *type = fn_800aaff4(&p);
+                            const char *end = "FNT_END";
+                            if (strcmp(type, end) == 0) {
+                                level = fn_80268b30(0xd8, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                                if (level) level = Frontend_ctor(level);
+                                SetName(level, fn_800aafe8(&p));
+                                Sections_Add(&levels_80361984, level);
+                            }
+                        }
+                    } else if (strcmp(fn_800aafec(&p), "PATH") == 0) {
+                        if (level) SetPath(level, fn_800aaff4(&p));
+                    } else if (strcmp(fn_800aafec(&p), "SPARTAN") == 0) {
+                        char *value = fn_800aaff4(&p);
+                        if (current) current->spartan = String_to_int(value);
+                    } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
+                        int value = String_to_int(fn_800aaff4(&p));
+                        if (current) game_803a7b14.checkpoint = value;
+                    }
+                }
+            }
+        }
+        if (levels_80361984.current == -1) {
+            void *first = Sections_Find(&levels_80361984, start);
+            if (first) Sections_Queue(&levels_80361984, first);
+        }
+        fn_800aac44(&p);
+    }
+    fn_801f6c10();
+    fn_801580e0();
+    options_803a7ed0.r = (u8)Round(15.0f * fn_80159650(3)) * 0x11;
+    options_803a7ed0.g = (u8)Round(15.0f * fn_80159650(1)) * 0x11;
+    options_803a7ed0.b = (u8)Round(15.0f * fn_80159650(2)) * 0x11;
+    options_803a7ed0.a = (u8)Round(15.0f * fn_80159650(4)) * 0x11;
+    fn_801ad3a8("DATA\\GENERIC_GRAPHICS\\MemCard\\");
+    fn_801efa70();
+    fn_8018c234();
+    __dt__10T_800aac94Fv(&p, -1);
+}

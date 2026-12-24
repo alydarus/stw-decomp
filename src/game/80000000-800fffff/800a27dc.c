@@ -24,7 +24,7 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
     do { (SLOT) = &r_->slot[i_]; \
         if ((SLOT)->isfree != 0) { (SLOT)->isfree = 0; (SLOT)->flag = 0; (SLOT)->listeners = 0; (SLOT)->type = (TYPE); r_->live += 1; r_->write = i_ + 1; if (r_->write == 10) r_->write = 0; goto done_##SLOT; } \
         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
-    fn_8007bad8(MSG); fn_8007bb7c(); (SLOT) = NULL; \
+    Debug_Printf(MSG); fn_8007bb7c(); (SLOT) = NULL; \
     done_##SLOT:
 typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 typedef struct BattleStats { char p0[0x71]; u8 preferred_pos_ref; } BattleStats;

@@ -6,7 +6,7 @@
    Target ray: d.normalize() then d *= range (0x1ad8b0, then operator*=(float) 0x1ad2e0) instead of hand-written products.
    The ray hit result is typed as a struct (the distance at +0x14, which the Xbox reads from the hit buffer). The query
    position is a V4 passed as is. Without pointer casts.
-   The hit result spans 0x20 bytes. Both fn_8005f108 and its callee fn_80085eb8 access the final word at +0x1c.
+   The hit result spans 0x20 bytes. Both Grid_RayNearestHit and its callee fn_80085eb8 access the final word at +0x1c.
    ORIGINAL READS UNSET VALUE: constructing xyz and copying four lanes stores the unset w in p and d.
    The predicate combines a team mask and three further conditions. Its labels preserve the retail block order. */
 /* Names: the skeleton as in skeleton_generated.h; the character fields are named as in character_generated.h and
@@ -93,8 +93,8 @@ extern void *D_80478748;
 extern u32 D_8038ca98[];
 double cos(double);
 double sin(double);
-void fn_80071c04(void *, const P_80071c04 *, f32, S_80071c04 **, int, u8 *);
-u8 fn_8005f108(void *, V4_801ca6f4 *, V4_801ca6f4 *, f32, Hit_801ca6f4 *, int, int);
+void Grid_GetCellsInRadius(void *, const P_80071c04 *, f32, S_80071c04 **, int, u8 *);
+u8 Grid_RayNearestHit(void *, V4_801ca6f4 *, V4_801ca6f4 *, f32, Hit_801ca6f4 *, int, int);
 }
 static inline void rotY(V3_801ca6f4 *o, V3_801ca6f4 *v, f32 a) {
     f32 c = (f32)cos(a);
@@ -191,7 +191,7 @@ extern "C" u8 FUN_801ca6f4(E_801ca6f4 *self, f32 th, f32 ang, E_801ca6f4 *target
         d = V4_801ca6f4(dv.x, dv.y, dv.z);
         d.normalize();
         d *= range;
-        if (fn_8005f108(D_80478748, &p, &d, 0.5f, &hit, 1, 0)) {
+        if (Grid_RayNearestHit(D_80478748, &p, &d, 0.5f, &hit, 1, 0)) {
             f32 hd;
             hd = hit.x14 * range;
             if (hd * hd < dv.x * dv.x + dv.y * dv.y + dv.z * dv.z) {
@@ -204,7 +204,7 @@ extern "C" u8 FUN_801ca6f4(E_801ca6f4 *self, f32 th, f32 ang, E_801ca6f4 *target
     q.x = p.x + fwd.x;
     q.y = p.y + sda2_m4e30;
     q.z = p.z + fwd.z;
-    fn_80071c04(D_80478748, &q, 5.5f, list, 9, &cnt);
+    Grid_GetCellsInRadius(D_80478748, &q, 5.5f, list, 9, &cnt);
     for (i = 0; i < cnt; i++) {
         for (e = static_cast<E_801ca6f4 *>(list[i]->x100); e; e = e->next) {
             if (e == self) {

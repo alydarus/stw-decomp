@@ -62,13 +62,13 @@ extern ClipState D_804575a0;
 extern Ch *sda_m7708;
 void fn_8001eb28(Activity *act, const V4 *at, f32 k);
 void fn_800666e8(BloodGush *o, Ch *c);
-void fn_800df55c(void *a, f32 k);
+void SceneLighting_FadeOut(void *a, f32 k);
 void fn_800a1324(CombatState *combat);
 void fn_801bf27c(Gush *g);
 void fn_8028d178(Clip *c, int id);
 void EntityManager_trigger(Game *g, int id, int a);
 u8 fn_801bf380(Gush *g);
-void fn_800df578(void *a, f32 k);
+void SceneLighting_FadeIn(void *a, f32 k);
 void fn_801bf2bc(Gush *g);
 u8 fn_801bf310(Gush *g);
 void arr_801bf348(Gush *g, Ch *c);
@@ -93,7 +93,7 @@ extern "C" void fn_801bebd4(BloodGush *o)
                     o->state = 5;
                     again = 1;
                 } else {
-                    fn_800df55c(D_8038d9e0, 0.0f);
+                    SceneLighting_FadeOut(D_8038d9e0, 0.0f);
                     fn_800a1324(&o->victim->combat);
                     fn_8001eb28(&o->victim->activity, &o->gush->pos, o->gush->x40);
                     fn_801bf27c(o->gush);
@@ -111,7 +111,7 @@ extern "C" void fn_801bebd4(BloodGush *o)
             }
             if (!g->clip->playing) {
                 Gush *a;
-                fn_800df578(D_8038d9e0, 0.25f);
+                SceneLighting_FadeIn(D_8038d9e0, 0.25f);
                 a = o->gush;
                 if (a->use_animation) {
                     a->remaining = 0.15f;
@@ -137,7 +137,7 @@ extern "C" void fn_801bebd4(BloodGush *o)
                     arr_801bf348(a, o->victim);
                 } else {
                     EntityManager_trigger(&D_8035b330, g->clip->id, 0);
-                    fn_800df55c(D_8038d9e0, 0.0f);
+                    SceneLighting_FadeOut(D_8038d9e0, 0.0f);
                     o->state = 4;
                 }
             }
@@ -147,7 +147,7 @@ extern "C" void fn_801bebd4(BloodGush *o)
                 o->state = 5;
                 break;
             }
-            fn_800df578(D_8038d9e0, 0.25f);
+            SceneLighting_FadeIn(D_8038d9e0, 0.25f);
             fn_80147070(D_803a871c);
             o->state = 5;
             break;

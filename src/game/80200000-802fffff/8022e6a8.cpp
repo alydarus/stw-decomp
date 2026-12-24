@@ -27,7 +27,7 @@ extern "C" extern void fn_8018383c(char *, char *, int);
 extern "C" extern u32 strlen(const char *);
 extern "C" extern int sprintf(char *, const char *, ...);
 extern "C" extern void fn_8015f5ac(char *);
-extern "C" extern void fn_8005fe0c(void *, V4 *);
+extern "C" extern void Grid_DropPointToFloor(void *, V4 *);
 extern "C" extern void fn_8022a3cc(Thing *, V4 *, int);
 extern "C" extern void fn_8006b7dc(u32 **, int, char *);
 extern "C" void fn_8022e6a8(Thing *o, V4 *pos, int kind, u32 strength, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name);
@@ -43,7 +43,7 @@ void fn_8022e6a8(Thing *o, V4 *pos, int kind, u32 strength, int c, int d, u32 *_
         fn_8018383c(buf, o->destroyText, 0);
     }
     fn_8015f5ac(name);
-    fn_8005fe0c(sda_m7538, pos);
+    Grid_DropPointToFloor(sda_m7538, pos);
     fn_8022a3cc(o, pos, d);
     o->x3c = c;
     o->kind = kind;

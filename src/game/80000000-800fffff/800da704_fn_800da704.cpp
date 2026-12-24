@@ -1,5 +1,5 @@
 /* fn_800da704 @ 800da704  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
-   Its address is taken at 0x800d95b8, in fn_800d92b8. */
+   Its address is taken at 0x800d95b8, in RigidBody_Init. */
 #include "match/ctx.h"
 
 #include "include/identity_8034c0fc.h"

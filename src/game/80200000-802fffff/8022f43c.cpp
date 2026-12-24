@@ -150,7 +150,7 @@ extern unsigned int D_804575a0[];
 extern char *sda_m69c0;
 unsigned char fn_80066434(A *);
 unsigned int Character_GetAttackDamage(T *, short *, short *, int);
-void fn_800404ac(T *);
+void Character_RumbleShort(T *);
 void fn_80221ed0(char *, int);
 }
 static inline int ok(A *o, T *t) {
@@ -188,7 +188,7 @@ unsigned char A::f(B *b, unsigned char c, unsigned char d, int e) {
     }
     if (k) v80(k, 0);
     if (k) {
-        if (t && t->xc4 == 0) fn_800404ac(t);
+        if (t && t->xc4 == 0) Character_RumbleShort(t);
         fn_80221ed0(sda_m69c0, e);
     }
     return 1;

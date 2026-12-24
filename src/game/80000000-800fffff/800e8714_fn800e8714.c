@@ -9,13 +9,13 @@ typedef struct {
 } T_803a3028;
 
 extern char D_80361BF8[];
-void fn_800765fc(char *, int, u32);
+void TextManager_RemoveText(char *, int, u32);
 
 void fn_800e8714(T_803a3028 *text)
 {
     if (text->active) {
-        fn_800765fc(D_80361BF8, text->first, 0);
-        fn_800765fc(D_80361BF8, text->second, 0);
+        TextManager_RemoveText(D_80361BF8, text->first, 0);
+        TextManager_RemoveText(D_80361BF8, text->second, 0);
         text->active = 0;
     }
 }

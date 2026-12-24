@@ -225,7 +225,7 @@ Ent *fn_80271e24(O *, Ctx *);
 Ent *fn_80271ec0(O *, Ctx *);
 Ent *fn_802720f8(O *, Ctx *);
 Ent *fn_80272190(O *, Ctx *);
-void fn_8007bad8(const char *, ...);
+void Debug_Printf(const char *, ...);
 void Entity_set_name(Ent *, int);
 void fn_80268d78(int *);
 void Checkpoints_alloc(O *, int, const char *);
@@ -234,9 +234,9 @@ void fn_80063d8c(void *, int, const char *);
 void fn_802050f0(char *, float *);
 void PointLights_alloc(char *, int, int);
 void fn_80205df0(char *, const char *);
-void fn_8005b5ac(char *, u32, int);
+void ActiveCharacters_AddKind(char *, u32, int);
 int sprintf(char *, const char *, ...);
-void fn_8005af3c(char *, int, int);
+void ActiveCharacters_Alloc(char *, int, int);
 void fn_8017a848(int, int);
 void fn_800ab43c(char *);
 void fn_800ab460(char *);
@@ -497,7 +497,7 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         case 218: o = fn_802720f8(p, &ctx); break;
         case 219: o = fn_80272190(p, &ctx); break;
         default:
-            fn_8007bad8("Unrecognised entity type '%d'.,.. skipping\n", e[1]);
+            Debug_Printf("Unrecognised entity type '%d'.,.. skipping\n", e[1]);
             o = 0;
             break;
         }
@@ -538,16 +538,16 @@ extern "C" void fn_80067ad0(O *p, Src *s)
         for (u32 i = 0; i < 0x55; i++) {
             int n = ctx.v0.data[i] + ctx.v1.data[i];
             if (n != 0) {
-                fn_8005b5ac(D_80358f58, i, n);
+                ActiveCharacters_AddKind(D_80358f58, i, n);
                 k++;
                 sprintf(buf1, "after loading models & anims for %d of %d - type %s", k, cnt, D_8031ca1c[i]);
                 fn_80205df0(D_803d843c, buf1);
             }
         }
-        fn_8005b5ac(D_80358f58, 0x16, 0xaa);
+        ActiveCharacters_AddKind(D_80358f58, 0x16, 0xaa);
         sprintf(buf2, "after loading models & anims for STONE_CHARACTER");
         fn_80205df0(D_803d843c, buf2);
-        fn_8005af3c(D_80358f58, total, x);
+        ActiveCharacters_Alloc(D_80358f58, total, x);
     }
     fn_80205df0(D_803d843c, "after initialising ACTIVE_CHARACTERS");
     fn_8017a848(p->pickup_manager, ctx.x250);

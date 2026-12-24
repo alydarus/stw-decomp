@@ -55,13 +55,13 @@ extern "C" {
 extern int sda_m7538;
 extern char D_80358f58[];
 extern char D_8035b330[];
-void fn_80045b0c(Actor *, ActorState *);
+void Character_SaveSnapshot(Actor *, ActorState *);
 void RemoveActor__15Entity_8032C0F4FUc(Entity *, int);
-void fn_8005fe0c(int, Vec4 *);
+void Grid_DropPointToFloor(int, Vec4 *);
 void Entity_set_enabled(Entity *, int);
-Actor *fn_8005bf10(char *, int, Vec4 *);
+Actor *ActiveCharacters_Activate(char *, int, Vec4 *);
 int strcmp(const char *, const char *);
-void fn_80044034(Actor *, s8, Item **);
+void Character_SetOrderQueue(Actor *, s8, Item **);
 void fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(Actor *, Entity *, Vec4 *, ActorState *);
 void EntityManager_trigger(char *, int, Entity *);
 void fn_80172270(Entity *e, const Vec4 *p, f32 angle);
@@ -96,7 +96,7 @@ void fn_80172270(Entity *e, const Vec4 *p, f32 angle)
     ActorState state;
     state.valid = 0;
     if (e->actor) {
-        fn_80045b0c(e->actor, &state);
+        Character_SaveSnapshot(e->actor, &state);
         hasState = true;
     }
     RemoveActor__15Entity_8032C0F4FUc(e, 1);
@@ -108,13 +108,13 @@ void fn_80172270(Entity *e, const Vec4 *p, f32 angle)
     v.z = p->z;
     v.w = p->w;
     v.y += 0.25f;
-    fn_8005fe0c(sda_m7538, &v);
+    Grid_DropPointToFloor(sda_m7538, &v);
     e->pos = v;
     Entity_set_enabled(e, 1);
     e->x7c = 0;
-    e->actor = fn_8005bf10(D_80358f58, e->info->type, &e->pos);
+    e->actor = ActiveCharacters_Activate(D_80358f58, e->info->type, &e->pos);
     Item *item = FindUnnamed(e);
-    if (e->itemCount) fn_80044034(e->actor, e->itemCount, e->items);
+    if (e->itemCount) Character_SetOrderQueue(e->actor, e->itemCount, e->items);
     e->actor->item = item;
     e->actor->id = e->id;
     fn_80044474__9CharacterFP15Class_v8032c0f4PC4InitPCv(e->actor, e, &e->pos, hasState ? &state : 0);

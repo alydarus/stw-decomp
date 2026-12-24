@@ -14,10 +14,10 @@ struct Unit { char p0[0x24c]; Bits x24c; bool Moving() {
     } };
 struct Brain { char p0[0xfc]; Unit *xfc; };
 struct O { char p0[0x28]; Brain *x28; Unit *x2c; char p30[8]; s16 x38; char p3a[0xbe]; int xf8; char pfc[0x20]; int x11c; };
-extern "C" void fn_80020228(Bits *, int);
+extern "C" void Activities_StartCharge_v1(Bits *, int);
 extern "C" void fn_8018dc54(O *o) {
     if (o->x28->xfc->Moving()) {
-        fn_80020228(&o->x2c->x24c, o->xf8);
+        Activities_StartCharge_v1(&o->x2c->x24c, o->xf8);
         o->x11c = 3;
         o->xf8 = 0;
         o->x38 = 100;

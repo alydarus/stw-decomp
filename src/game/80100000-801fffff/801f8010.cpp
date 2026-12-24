@@ -6,7 +6,7 @@
    the three points go to fn_802014dc the first time and to fn_802015dc afterwards.
    Unset read: V4(x, y, z) leaves w unset, so d.w stores an unset value both times (DOL 0x801f8094 stfs f5 and 0x801f83bc
    stfs f28) and B(A) copies the unset A.w (DOL 0x801f81f4 lfs f0 0x48(r1), never stored).
-   Hit is the 0x20 byte result fn_8005f108 fills; its frame room is in the DOL (0x5c..0x7b, stwu -0x140). */
+   Hit is the 0x20 byte result Grid_RayNearestHit fills; its frame room is in the DOL (0x5c..0x7b, stwu -0x140). */
 struct V4 {
     float x, y, z, w;
     V4() {}
@@ -17,7 +17,7 @@ struct V4 {
     V4 operator+(const V4 &o) const { return V4(x + o.x, y + o.y, z + o.z); }
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
 };
-/* layout of 8005f108.cpp */
+/* layout of 8005f108_Grid_RayNearestHit.cpp */
 struct Hit {
     V4 pos;
     int x10;
@@ -54,11 +54,11 @@ extern Grid *sda_m7538;
 double atan2(double, double);
 double cos(double);
 double sin(double);
-unsigned char fn_8005f108(Grid *, V4 *, V4 *, float, Hit *, int, int);
+unsigned char Grid_RayNearestHit(Grid *, V4 *, V4 *, float, Hit *, int, int);
 void fn_801f8534(V4 *out, S *, V4 *p, V4 *q, Unit **hit);
 void fn_802014dc(void *, V4 *, V4 *, V4 *);
 void fn_802015dc(void *, V4 *, V4 *, V4 *);
-void fn_800531f4(Unit *, int);
+void Character_TakeBeamHit(Unit *, int);
 void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to);
 }
 
@@ -101,7 +101,7 @@ void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to) {
     V4 end(*to);
     D_803c76ec.Hit(eye, &end);
     d = *to - *eye;
-    if (fn_8005f108(sda_m7538, eye, &d, 0.0f, &hit, 1, 0)) end = hit.pos;
+    if (Grid_RayNearestHit(sda_m7538, eye, &d, 0.0f, &hit, 1, 0)) end = hit.pos;
     V4 stop;
     fn_801f8534(&stop, s, from, &end, &unit);
     end = stop;
@@ -114,7 +114,7 @@ void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to) {
         fn_802015dc(D_803d6c24, &p0, &p1, &end);
     }
     if (s->x4 <= 0.0f) {
-        if (unit != 0) fn_800531f4(unit, a);
+        if (unit != 0) Character_TakeBeamHit(unit, a);
     } else {
         s->x4 -= D_80360434.x4;
     }

@@ -67,7 +67,7 @@ extern "C" u8 fn_80191a08(O *);
 extern "C" int fn_80191bcc(O *);
 extern "C" void Remove__8MessagesFiUii(void *, int, int, int);
 extern "C" void Show__8MessagesFiUiiUif(void *, int, int, int, int, float);
-extern "C" void fn_800cc378(void *, O *);
+extern "C" void HealthBars_Remove(void *, O *);
 extern "C" void Entity_remove_from_update_list(O *);
 extern "C" void fn_801911f4(O *o, P *p) {
     if (o->active) {
@@ -76,7 +76,7 @@ extern "C" void fn_801911f4(O *o, P *p) {
             Remove__8MessagesFiUii(sda_m7504 + 0x1ac8, fn_80191bec(o), 0, 2);
             Show__8MessagesFiUiiUif(sda_m7504 + 0x1ac8, fn_80191a08(o) ? 0x120 : fn_80191bcc(o), 0, 2, 0, 0.0f);
             if (o->b1b0) {
-                fn_800cc378(sda_m7504 + 0xcd4, o);
+                HealthBars_Remove(sda_m7504 + 0xcd4, o);
                 o->b1b0 = 0;
             }
         }

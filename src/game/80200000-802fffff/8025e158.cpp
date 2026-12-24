@@ -150,11 +150,11 @@ extern Crowd *sda_m62a8;
 extern float sda_m7b68;
 extern u8 sda_m627a;
 extern void *sda_m69c0;
-int fn_8007bad8(const char *, ...);
+int Debug_Printf(const char *, ...);
 void fn_8007bb7c();
 void fn_802229f4(void *, Fighter *);
 void fn_80258c44(Activity *, int);
-void fn_8004adf0(Fighter *, int, Fighter *);
+void Character_TakeSimpleDamage(Fighter *, int, Fighter *);
 u8 fn_8025f43c(FighterControl *);
 void fn_8025cf28(Scene *);
 float fn_8025f3dc(FighterControl *);
@@ -202,7 +202,7 @@ static inline Message *Send(Mailbox *box, MessageRing *ring, u32 type) {
         i++;
         if (i == 10) i = 0;
     } while (i != first);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
@@ -267,7 +267,7 @@ void fn_8025e158(FighterControl *h) {
                     h->fighter->activity.Release();
                     fn_80258c44(&h->fighter->activity, 0);
                 } else {
-                    fn_8004adf0(h->fighter, h->fighter->target.health, h->enemy);
+                    Character_TakeSimpleDamage(h->fighter, h->fighter->target.health, h->enemy);
                 }
             }
         } else {

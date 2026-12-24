@@ -65,7 +65,7 @@ extern int D_80351b98[];
 extern void WeaponVolume_world_points_single(Ani *, M44 *, M44 *);
 extern void WeaponVolume_world_points(Ani *, int, M44 *, M44 *);
 extern void SetMoveGoal__8ActivityFRC4Vec4(A *, V4 *);
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 inline static void init0(A *s, Owner *o, int z, int one)
 {
@@ -105,7 +105,7 @@ inline static M44 *bone(Owner *o, int id)
 }
 inline static void play(Owner *a, int s, f32 t, f32 r, u8 loop)
 {
-    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->state = s;
     a->anim_time = t;
     a->anim_rate = r;

@@ -8,7 +8,7 @@ typedef struct { char p[0x44]; u8 phys_enabled; char p45[0x50 - 0x45]; float yaw
 typedef struct { int x0; E *x4; int x8; char *xc; } O;
 extern char D_8031c1a4[];
 extern char D_8031c1b8[];
-extern void fn_8007b3ec(char *);
+extern void ActorAnimView_CaptureBlendPose(char *);
 extern void FUN_800abb38(char *, char *);
 extern void __dt__8ActivityFv(O *, int);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
@@ -39,7 +39,7 @@ O *fn_800ad67c(O *o) {
             e->yaw = r;
             {
                 E *q = o->x4;
-                if (q->anim_flags.a0) fn_8007b3ec(q->anim);
+                if (q->anim_flags.a0) ActorAnimView_CaptureBlendPose(q->anim);
                 q->anim_id = 0x1a;
                 q->anim_time = 0.0f;
                 q->anim_rate = 1.0f;

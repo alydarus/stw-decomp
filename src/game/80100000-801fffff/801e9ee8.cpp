@@ -83,7 +83,7 @@ struct LadonManager {
 extern "C" Character *sda_m7708;
 extern "C" LadonManager *sda_m6800;
 extern "C" char D_803af484[];
-extern "C" int fn_800468e0(Character *, int, int, int);
+extern "C" int Character_ApplyDamage(Character *, int, int, int);
 extern "C" void fn_801ea590(char *);
 extern "C" void fn_801ea624(char *);
 extern "C" void fn_8020468c(char *, int, V4 *);
@@ -93,7 +93,7 @@ extern "C" void fn_801e9ee8(ActLadon *o, W *p) {
     if (o->f68.d) return;
     if (o->f68.e) return;
     if (o->owner->f239.g) return;
-    o->f68.e = !fn_800468e0(o->owner, o->damage, p ? p->get() : 0, 0);
+    o->f68.e = !Character_ApplyDamage(o->owner, o->damage, p ? p->get() : 0, 0);
     fn_801ea590(o->owner->activity);
     if (o->f68.e) {
         LadonManager *g = sda_m6800;

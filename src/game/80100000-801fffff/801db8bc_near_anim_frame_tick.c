@@ -6,11 +6,11 @@
 typedef struct SweepAct { AIBits x0; u8 x1[3]; AIChar *owner; u8 x8[0x70 - 8]; f32 held_time; } SweepAct;
 typedef struct Clock { f32 now, step; } Clock;
 extern Clock D_80360434[];
-void fn_8007b3ec(u8 *);
+void ActorAnimView_CaptureBlendPose(u8 *);
 void FUN_800abb38(u8 *, u8 *);
 void fn_801db9e8(SweepAct *);
 void fn_800a0af8(AIHealth *, AIChar *);
-void fn_80023b50(SweepAct *);
+void CombatActivity_SetState2(SweepAct *);
 void fn_801db8bc(SweepAct *p) {
     AIChar *q;
     s32 base;
@@ -20,9 +20,9 @@ void fn_801db8bc(SweepAct *p) {
         fn_801db9e8(p);
         q = p->owner;
         fn_800a0af8(&q->health, q);
-        fn_80023b50(p);
+        CombatActivity_SetState2(p);
         q = p->owner;
-        if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+        if (q->anim_flags.b0 != 0) ActorAnimView_CaptureBlendPose(q->anim);
         q->anim_id = 0x45;
         q->anim_time = 0.0f;
         q->anim_rate = 1.0f;

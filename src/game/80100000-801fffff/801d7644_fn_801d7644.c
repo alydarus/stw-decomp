@@ -9,7 +9,7 @@
 #include "include/dismount_801d7644.h"
 
 extern char D_8038f4f4[];
-void fn_800e309c(void *q, void *ctl);
+void PathSlots_Release(void *q, void *ctl);
 void SetActive__4PathFb(void *ctl, int on);
 u8 fn_801d7e9c(Stable *s, Rider *r);
 u8 fn_801d7b84(Stable *s, Rider *r);
@@ -19,7 +19,7 @@ u8 fn_801d7644(Stable *s, Rider *r)
     u8 done = 0;
     if (r->mount.b40 && r->move.anim != 0x3b) {
         if (!r->mount2.b20) {
-            fn_800e309c(D_8038f4f4, &r->ctl);
+            PathSlots_Release(D_8038f4f4, &r->ctl);
             r->x4fb = 0;
             r->x4fa = 0;
             SetActive__4PathFb(&r->ctl, 0);

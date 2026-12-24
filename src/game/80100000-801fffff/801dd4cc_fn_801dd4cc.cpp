@@ -60,10 +60,10 @@ extern "C" char D_803316fc[];
 extern "C" Act *__ct__8ReactionFP9CharacteriP3HitPC5Place(Act *, Fighter *, int, int, int);
 extern "C" void fn_801dfb10(f32 *);
 extern "C" void fn_801edfd4(FighterState *);
-extern "C" void fn_8007b3ec(AnimPlayer *a);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
 extern "C" void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
-extern "C" void fn_80023b50(Act *);
-extern "C" void fn_8002a10c(void *, Fighter *);
+extern "C" void CombatActivity_SetState2(Act *);
+extern "C" void CombatManager_PostAttacked(void *, Fighter *);
 #include "include/anim_play.h"
 
 extern "C" Act *__ct__17Activity_801dd4ccFP9Characterf(Act *o, Fighter *e, f32 unused)
@@ -96,8 +96,8 @@ extern "C" Act *__ct__17Activity_801dd4ccFP9Characterf(Act *o, Fighter *e, f32 u
     o->flags.b1 = 0;
     o->flags.b2 = 0;
     play(e, 0x48, 0.0f, 1.0f, 1);
-    fn_80023b50(o);
+    CombatActivity_SetState2(o);
     if (o->link && o->link->rider)
-        fn_8002a10c(o->link->rider, e);
+        CombatManager_PostAttacked(o->link->rider, e);
     return o;
 }

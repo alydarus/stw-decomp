@@ -60,15 +60,15 @@ typedef struct Clock { float now, step, rate; } Clock;
 extern Clock clock_80360434;
 extern float sda_m7518;
 double atan2(double, double);
-float fn_8003b134(const float *);
-void fn_80043b9c(Actor *, float, float);
+float fabsf_ref(const float *);
+void Character_TurnBy(Actor *, float, float);
 void fn_8001ec7c(Motion *, int);
 void fn_8001ece4(Motion *, int);
 void fn_8001edc4(Motion *);
 void fn_8001ee28(Motion *);
 void fn_8001e874(Motion *, int, int);
 void Entity_trigger_self(FaceActor *);
-void fn_800440ec(Actor *, int, int);
+void Character_SetOrder(Actor *, int, int);
 void fn_8001fdd8(Motion *, Vec4 *, int, float);
 static inline void Set(Vec4 *v, float x, float y, float z) {
     v->x = x;
@@ -86,7 +86,7 @@ static inline int Round(float v) {
     return (int)(v - 0.5f);
 }
 static inline float Wrap(float v, float turn) { return v - turn * (float)Round(v / turn); }
-static inline float Abs(float v) { return fn_8003b134(&v); }
+static inline float Abs(float v) { return fabsf_ref(&v); }
 /* how far the actor still has to turn */
 static inline float TurnLeft(Actor *a) {
     Vec4 v;
@@ -140,7 +140,7 @@ void Ent_ACT_IDLE_Think(FaceActor *t) {
         if (t->turnFirst) {
             if (Abs(TurnLeft(t->actor)) > 0.017453292f) {
                 float turn = TurnLeft(t->actor);
-                fn_80043b9c(t->actor, turn, sda_m7518);
+                Character_TurnBy(t->actor, turn, sda_m7518);
             }
         }
         if (t->forever || t->time < t->length) {
@@ -178,7 +178,7 @@ void Ent_ACT_IDLE_Think(FaceActor *t) {
             a = t->actor;
             if (t->target) a->arrived = 1;
             Entity_trigger_self(t);
-            if (!t->active && a->task == t) fn_800440ec(a, a->idle, 1);
+            if (!t->active && a->task == t) Character_SetOrder(a, a->idle, 1);
         }
     } else {
         /* the same test twice in a row, as in the game: 0x80032c88 and 0x80032d14 */

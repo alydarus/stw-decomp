@@ -33,7 +33,7 @@ typedef struct S { char p[4]; E *owner; char p8[0x28 - 8]; u8 x28; char p29[3]; 
 extern "C" char D_8038f4f4[];
 extern "C" u8 fn_80264810(Q *);
 extern "C" void fn_8018072c(unsigned int *, float *);
-extern "C" void fn_800e309c(char *, char *);
+extern "C" void PathSlots_Release(char *, char *);
 extern "C" void SetActive__4PathFb(char *, int);
 extern "C" u8 fn_8008cd7c(char *, V4 *, float);
 extern "C" void fn_801c90f8(S *);
@@ -75,7 +75,7 @@ extern "C" void fn_801c8d60(S *s) {
         dx = p->x - e->pos[0];
         if (dx * dx + dz * dz < 9.0f) {
             e = s->owner;
-            fn_800e309c(D_8038f4f4, e->path);
+            PathSlots_Release(D_8038f4f4, e->path);
             e->x4fb = 0;
             e->x4fa = 0;
             SetActive__4PathFb(e->path, 0);

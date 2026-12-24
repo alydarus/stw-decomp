@@ -10,9 +10,9 @@ extern char D_80331710[];
 extern char D_803af484[];
 extern P *sda_m7708;
 extern void __ct__8ReactionFP9CharacteriP3HitPC5Place(O *, P *, int, int, int);
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
-extern void fn_80023b50(O *);
+extern void CombatActivity_SetState2(O *);
 extern void fn_801dfcc8(void *, P *);
 extern void fn_80204340(void *, int, P *);
 O *fn_801dc50c(O *o, P *p, int a, int b, int c) {
@@ -22,7 +22,7 @@ O *fn_801dc50c(O *o, P *p, int a, int b, int c) {
     p->state30c.a1 = 1;
     o->x0.a1 = 0;
     o->x0.a2 = 0;
-    if (p->anim_flags.a0) fn_8007b3ec(p->anim);
+    if (p->anim_flags.a0) ActorAnimView_CaptureBlendPose(p->anim);
     p->anim_id = c;
     p->anim_time = 0.0f;
     p->anim_rate = 1.6f;
@@ -32,7 +32,7 @@ O *fn_801dc50c(O *o, P *p, int a, int b, int c) {
     p->anim_frame_end = p->anim_frame + 2;
     { float e = 0.05f * (float)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
     FUN_800abb38(p->anim, p->anim);
-    fn_80023b50(o);
+    CombatActivity_SetState2(o);
     o->x70 = p->vel_y;
     o->x74 = p->pos_y;
     o->x0.a4 = 0;

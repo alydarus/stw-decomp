@@ -9,9 +9,9 @@ struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual vo
 struct O { char p0[0x14]; int x14; u8 x18; u32 x1c; };
 extern "C" char D_8035b330[];
 extern "C" char D_8038ca98[];
-extern "C" void fn_80045dd4(Unit *, int, int);
-extern "C" void fn_80045e0c(Unit *, int, int);
-extern "C" void fn_80048ac4(Unit *, int);
+extern "C" void Character_NotifyAllianceChanging(Unit *, int, int);
+extern "C" void Character_NotifyAllianceChanged(Unit *, int, int);
+extern "C" void Character_SetAllianceGroup(Unit *, int);
 extern "C" void Entity_trigger_self(O *);
 extern "C" Obj *EntityManager_get_entity_mapped(void *, int);
 extern "C" int fn_800ab310(void *, int, int);
@@ -24,8 +24,8 @@ extern "C" void fn_802289e0(O *o) {
     if (o->x1c && o->x1c != u->x51c) return;
     int old = u->alliance_group;
     int now = fn_800ab310(D_8038ca98, o->x18, u->xc4);
-    fn_80045dd4(u, old, now);
-    fn_80048ac4(u, now);
-    fn_80045e0c(u, old, now);
+    Character_NotifyAllianceChanging(u, old, now);
+    Character_SetAllianceGroup(u, now);
+    Character_NotifyAllianceChanged(u, old, now);
     Entity_trigger_self(o);
 }

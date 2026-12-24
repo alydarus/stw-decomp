@@ -8,7 +8,7 @@ typedef struct D { float now; float step; char p[8]; } D;
 extern PowerTask D_803cc540;
 extern D D_80360434;
 extern char sda_m6630[8];
-extern void fn_8002a10c(CombatManager *, AIChar *);
+extern void CombatManager_PostAttacked(CombatManager *, AIChar *);
 extern void fn_8012d4b4(PowerBlockModule *);
 extern float Rng_float(void *);
 extern void Stop__11BlockModuleFv(PowerBlockModule *);
@@ -17,7 +17,7 @@ void fn_801e3ab8(PowerBlockModule *m) {
     u8 near;
     if (target != 0 && target->activity.id == 0xce) {
         if (!m->activity_ce_seen) {
-            fn_8002a10c(m->block.base.manager, target);
+            CombatManager_PostAttacked(m->block.base.manager, target);
             m->activity_ce_seen = 1;
         }
     } else {

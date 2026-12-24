@@ -7,8 +7,8 @@ typedef struct G_8038d9e0 {
     u8 x114c[1];
 } G_8038d9e0;
 extern G_8038d9e0 D_8038d9e0;
-void fn_800e17a0(u8 *p);
+void Zoom_Start(u8 *p);
 
 void fn_802912e0(void) {
-    fn_800e17a0(D_8038d9e0.x114c);
+    Zoom_Start(D_8038d9e0.x114c);
 }

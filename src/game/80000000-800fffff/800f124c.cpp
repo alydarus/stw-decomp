@@ -26,15 +26,15 @@ extern TextPrinter D_80361bf8;
 extern Screen *sda_m74e0;
 extern const char D_802fa2b8[];    /* the strings of this file; at 0x23f "No such label" with colour codes */
 int sprintf(char *, const char *, ...);
-void fn_800765fc(TextPrinter *, int text, int font);    /* takes a text away */
+void TextManager_RemoveText(TextPrinter *, int text, int font);    /* takes a text away */
 Font *fn_80100574(TextPrinter *, int font);
-int FUN_80077eb8(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
-char *fn_800784e8(Font *, char *, u32 width, u32 *, float size);    /* where the next line starts */
+int Font_PrintText(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
+char *Font_FindLineEnd(Font *, char *, u32 width, u32 *, float size);    /* where the next line starts */
 void fn_800ff4b8(Vector *, float x, float y, float z);
 String *fn_800f4c6c(void *, int number);
 void fn_800f4438(Screen *, int, int);
-void fn_8007772c(float top, float bottom);    /* texts are cut off outside these lines */
-void fn_80077738();
+void Font_SetVerticalClip(float top, float bottom);    /* texts are cut off outside these lines */
+void Font_ResetVerticalClip();
 }
 enum { ALIGN_MIDDLE, ALIGN_LEFT, ALIGN_RIGHT };
 /* a text in a box of the menu */
@@ -63,7 +63,7 @@ struct Label {
 
     void Remove() {
         if (printed != -1) {
-            fn_800765fc(&D_80361bf8, printed, font);
+            TextManager_RemoveText(&D_80361bf8, printed, font);
             printed = -1;
         }
     }
@@ -79,13 +79,13 @@ struct Label {
     void Print(char *const &s, Vector &at, Extent &box, Colour &colour, float size) {
         switch (anchor) {
         case 1: case 4: case 7:
-            printed = FUN_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_LEFT, 2, size, 0.0f);
+            printed = Font_PrintText(GetFont(), s, &at, &box, &colour, ALIGN_LEFT, 2, size, 0.0f);
             break;
         case 2: case 5: case 8:
-            printed = FUN_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_MIDDLE, 2, size, 0.0f);
+            printed = Font_PrintText(GetFont(), s, &at, &box, &colour, ALIGN_MIDDLE, 2, size, 0.0f);
             break;
         case 3: case 6: case 9:
-            printed = FUN_80077eb8(GetFont(), s, &at, &box, &colour, ALIGN_RIGHT, 2, size, 0.0f);
+            printed = Font_PrintText(GetFont(), s, &at, &box, &colour, ALIGN_RIGHT, 2, size, 0.0f);
             break;
         }
     }
@@ -141,14 +141,14 @@ void Label::Draw(Label *chosen) {
             u32 lineWidth;
             char *line;
             u32 lines = 0;
-            for (line = text; *line; lines++) line = fn_800784e8(GetFont(), line, box.width, &lineWidth, size);
+            for (line = text; *line; lines++) line = Font_FindLineEnd(GetFont(), line, box.width, &lineWidth, size);
             u32 tall = lines * size + (lines - 1) * 2;
             if (tall > box.height) {
                 /* too long for the box: scrolls */
                 Remove();
                 fn_800f4438(sda_m74e0, 6, 1);
                 char *all = text;
-                fn_8007772c(1.0f + (at.y - half), at.y + box.height - half - 2.0f);
+                Font_SetVerticalClip(1.0f + (at.y - half), at.y + box.height - half - 2.0f);
                 scrolled += sda_m74e0->scroll;
                 if (scrolled < 0.0f) {
                     scrolled = 0.0f;
@@ -161,7 +161,7 @@ void Label::Draw(Label *chosen) {
                 Extent whole = box;
                 whole.height = tall + 2;
                 Print(all, at, whole, colour, size);
-                fn_80077738();
+                Font_ResetVerticalClip();
             } else if (printed == -1) {
                 switch (anchor) {
                 case 4: case 5: case 6:

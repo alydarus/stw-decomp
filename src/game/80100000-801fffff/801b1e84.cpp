@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 
 /* Catch or throw step of the actor o on target e: picks the throw point, plays the sounds, then sets the next state
-   from the result of fn_8004d500 / fn_8004d584. rival() raises the counter +0x5fe of the holder of +0x40 when it is
+   from the result of Character_TakeMissileHitFrom / Character_TakeMissileHitObject. rival() raises the counter +0x5fe of the holder of +0x40 when it is
    nearer to o than to the old target at +0x44. */
 #include "match/ctx.h"
 typedef struct H H;
@@ -38,13 +38,13 @@ extern "C" {
 u8 fn_80264810(R *);
 void fn_8018109c(H *);
 void fn_8015a14c(int, O *, int);
-u8 fn_800487dc(P40 *, V4 *);
+u8 Character_IsPointInSphere(P40 *, V4 *);
 u8 fn_801b24c0(O *, P40 *);
-u8 fn_800489fc(P40 *, Sg *, int, u8, int *);
-u8 fn_80048858(P40 *, Sg *, int, int *, u8, float);
+u8 Character_IsPointNearRomanPriest(P40 *, Sg *, int, u8, int *);
+u8 Character_HitTestPoints(P40 *, Sg *, int, int *, u8, float);
 void fn_80159fc0(int, P40 *);
-int fn_8004d500(P40 *, P44 *, int, u8, bool, float, F8 *);
-int fn_8004d584(P40 *, float, P40 *, int, u8, bool);
+int Character_TakeMissileHitFrom(P40 *, P44 *, int, u8, bool, float, F8 *);
+int Character_TakeMissileHitObject(P40 *, float, P40 *, int, u8, bool);
 void init_if_ready_b(H *, int, int);
 void fn_80180b20(H *, O *);
 }
@@ -87,12 +87,12 @@ extern "C" u8 fn_801b1e84(O *o, P40 *e, Sg *s, u8 first, u8 c) {
     u8 hit;
     int k;
     int res;
-    if (fn_800487dc(e, &s->p1)) {
+    if (Character_IsPointInSphere(e, &s->p1)) {
     hit = fn_801b24c0(o, e);
     u8 okv;
     /* & and not &&: the call is made whatever first is (bl at 0x801b1ee8, and. at 0x801b1ef4) */
-    if (first & fn_800489fc(e, s, 2, hit, &k)) okv = 1;
-    else okv = fn_80048858(e, s, 2, &k, hit, 0.0f);
+    if (first & Character_IsPointNearRomanPriest(e, s, 2, hit, &k)) okv = 1;
+    else okv = Character_HitTestPoints(e, s, 2, &k, hit, 0.0f);
     if (okv) {
     if (o->kind == 1 || (o->kind == 2 || o->kind == 3) || o->kind == 4) fn_80159fc0(0, e);
     if (c) {
@@ -104,9 +104,9 @@ extern "C" u8 fn_801b1e84(O *o, P40 *e, Sg *s, u8 first, u8 c) {
             fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
             fl.a = 0; fl.b = 0; fl.c = 0; fl.d = 0;
             fl.a = o->s0; fl.b = o->s1; fl.c = o->s2; fl.d = o->s3;
-            res = fn_8004d500(e, g, k, o->alt, o->kind == 4, o->yaw, &fl);
+            res = Character_TakeMissileHitFrom(e, g, k, o->alt, o->kind == 4, o->yaw, &fl);
         } else {
-            res = fn_8004d584(e, o->yaw, o->owner, k, o->alt, o->kind == 4);
+            res = Character_TakeMissileHitObject(e, o->yaw, o->owner, k, o->alt, o->kind == 4);
         }
     } else {
         res = 2;

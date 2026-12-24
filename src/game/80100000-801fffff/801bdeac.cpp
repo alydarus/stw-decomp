@@ -28,7 +28,7 @@ struct Character {
 };
 struct VoicePool { char p0[0x14]; };
 struct EffectManager { char p0[0x134]; VoicePool voices; };
-extern "C" void fn_8004f294(Character *, short, int, unsigned char);
+extern "C" void Character_TakeBurnDamage(Character *, short, int, unsigned char);
 extern "C" int fn_8027571c(void *, Character *);
 extern "C" void fn_802755d0(void *, int *);
 extern EffectManager *sda13_m69c0;
@@ -53,7 +53,7 @@ extern "C" void fn_801bdeac(Burns *t, Character *key) {
     for (i = 0; i < t->count; i++) {
         Burn *e = &t->burn[i];
         if (e->over == 0 && e->who == key) {
-            if (!key->f233.b1 && key->stats->f78.b2) fn_8004f294(key, (short)(key->hp), e->by, (unsigned char)(0));
+            if (!key->f233.b1 && key->stats->f78.b2) Character_TakeBurnDamage(key, (short)(key->hp), e->by, (unsigned char)(0));
 
             if (e->sound == -1) t->silent--;
             else {

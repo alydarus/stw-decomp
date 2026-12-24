@@ -60,7 +60,7 @@ extern "C" {
 extern P *sda_m7708;
 extern float sda_m7de8;
 extern char *sda_m7538;
-extern u8 fn_800b77f4(void *, const V4 *, float, int);
+extern u8 HullSet_ContainsPointSkip2000(void *, const V4 *, float, int);
 extern u8 fn_8017abe0(PickupManager *, QueuedPickup *, P *, u8);
 }
 static inline V4 Scale(const V4 &a, f32 k) { V4 r; r.x = a.x * k; r.y = a.y * k; r.z = a.z * k; r.w = a.w; return r; }
@@ -81,7 +81,7 @@ extern "C" void fn_8017a974(PickupManager *o) {
     q.w = s.w; /* ORIGINAL READS UNSET VALUE: s.w never set; DOL stfs f0 0x28(r1) with f0 never written (fix for PC port) */
     int ix = q.x + 320.0f;
     int iz = q.z + 320.0f;
-    if (fn_800b77f4(sda_m7538 + ((u32)ix >> 4) * 0x2a80 + ((u32)iz >> 4) * 0x110, &q, off.y, 1)) ok = 0;
+    if (HullSet_ContainsPointSkip2000(sda_m7538 + ((u32)ix >> 4) * 0x2a80 + ((u32)iz >> 4) * 0x110, &q, off.y, 1)) ok = 0;
     if (fn_8017abe0(o, e, sda_m7708, ok)) {
         if (--o->queuedCount) {
             QueuedPickup *t = o->queuedPtrs[o->queuedCount];

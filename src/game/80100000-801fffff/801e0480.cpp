@@ -73,7 +73,7 @@ extern V D_8038b5dc;
 extern f32 sda_m7d10;
 extern "C" void fn_801e0da8(CrassusTacticalModule *);
 extern "C" void fn_802556a0(void *, int);
-extern "C" void fn_800468e0(AIChar *, int, int, int);
+extern "C" void Character_ApplyDamage(AIChar *, int, int, int);
 extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 fn_801edb18(PowerState *);
 extern "C" void upd__1OFv(CrassusTacticalModule *);
@@ -91,7 +91,7 @@ extern "C" void fn_801e0480(CrassusTacticalModule *m) {
             AIChar *ch = m->medusa;
             int n = (int)((f32)ch->health.stats->max_health * (q->left / q->total));
             int d = ch->health.hp - n;
-            if (d >= 1) fn_800468e0(ch, d, 0, 0);
+            if (d >= 1) Character_ApplyDamage(ch, d, 0, 0);
             else if (d < 0) ch->health.hp = n;
         }
     }

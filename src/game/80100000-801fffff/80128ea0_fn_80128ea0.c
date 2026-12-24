@@ -23,7 +23,7 @@ void fn_80127bf0(Scan *, int);
 u8 fn_8012b22c(Scan *, Target *, int, int, float);
 u8 fn_8012b0ac(Scan *, Target *, float);
 void fn_80125968(Scan *, Target *, int, float);
-Target *fn_8005d634(void *, Actor *);
+Target *ActiveCharacters_FindNearestTarget(void *, Actor *);
 
 static inline Target *held_slot(ScanState *s) {
     s8 i;
@@ -101,7 +101,7 @@ void fn_80128ea0(Scan *o) {
         }
         if (best) fn_80125968(o, best, 1, bd);
     } else {
-        Target *t = fn_8005d634(D_80358f58, o->owner);
+        Target *t = ActiveCharacters_FindNearestTarget(D_80358f58, o->owner);
         if (t) {
             Actor *a = o->owner;
             float dz = a->pz - t->pz;

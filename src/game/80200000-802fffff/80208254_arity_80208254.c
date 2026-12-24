@@ -15,7 +15,7 @@ struct Character {
     int activity;
 };
 struct Obj { char pad0[0x20]; struct Character *character; };
-void fn_80021560(int);
+void Activities_StartGetUp(int);
 void fn_8002ebcc();
 
 void fn_80208254(struct Obj *obj)
@@ -26,7 +26,7 @@ void fn_80208254(struct Obj *obj)
         character->v24c.b6 = 1;
         character->v24c.b3 = 1;
         character->v24d.b4 = 1;
-        fn_80021560((int)obj->character + 588);
+        Activities_StartGetUp((int)obj->character + 588);
     } else if (character->v24c.b5) {
         character->v23a.b6 = 0;
         fn_8002ebcc(obj);

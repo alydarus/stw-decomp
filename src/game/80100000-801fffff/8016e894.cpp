@@ -181,7 +181,7 @@ float fn_8016bdd8(void *, File *, u8, u8 *);
 int fn_8016c074(void *, File *, u8, u8 *);
 char *fn_8016c2f4(void *, File *, u8, u8 *);
 int fn_8016c5b4(void *, File *, u8, u8 *);
-int fn_800e8a78(NameTable *, char *);
+int NameHashTable_Find(NameTable *, char *);
 Character *fn_80170074(Character *, const Character *);
 void fn_8005adbc(int, int, u16, int, int);
 u16 battle_damage_table_damage(int, int);
@@ -192,7 +192,7 @@ void fn_8016e894(Character *c, short kind, File *file);
 static inline float ReadFloat(File *file) { return fn_8016bdd8(D_803c2e54, file, 1, 0); }
 static inline int ReadInt(File *file) { return fn_8016c074(D_803c2e54, file, 1, 0); }
 static inline char *ReadWord(File *file) { return fn_8016c2f4(D_803c2e54, file, 1, 0); }
-static inline int ReadConstant(File *file) { return fn_800e8a78(&sda_m6b98, ReadWord(file)); }
+static inline int ReadConstant(File *file) { return NameHashTable_Find(&sda_m6b98, ReadWord(file)); }
 static inline Attacks *AttacksOf(int kind) { return &D_803a314c[kind]; }
 static const int FirstAttack = 0x31, AttackCount = 57, KindsWithAttacks = 0x55;
 /* reads the values of one character up to the end of its part of the file */
@@ -234,13 +234,13 @@ void fn_8016e894(Character *c, short kind, File *file) {
         }
         case WEAPON_DAMAGE: {
             if (kind < KindsWithAttacks) {
-                u16 attack = fn_800e8a78(&sda_m6b90, ReadWord(file));
+                u16 attack = NameHashTable_Find(&sda_m6b90, ReadWord(file));
                 int damage = ReadInt(file);
                 u8 found;
                 int impact;
                 int denied;
                 found = 0;
-                impact = fn_800e8a78(&sda_m6b98, fn_8016c2f4(D_803c2e54, file, 0, &found));
+                impact = NameHashTable_Find(&sda_m6b98, fn_8016c2f4(D_803c2e54, file, 0, &found));
                 if (found) {
                     denied = (u8)((u16)ReadConstant(file) != 0);
                 } else {
@@ -258,7 +258,7 @@ void fn_8016e894(Character *c, short kind, File *file) {
         }
         case ATTACK_PROBABILITY: {
             if (kind < KindsWithAttacks) {
-                u16 attack = fn_800e8a78(&sda_m6b90, ReadWord(file));
+                u16 attack = NameHashTable_Find(&sda_m6b90, ReadWord(file));
                 u8 v = ReadInt(file);
                 Attacks *d = &D_803a314c[kind];
                 d->probability[(s8)(attack - FirstAttack)] = v;
@@ -269,7 +269,7 @@ void fn_8016e894(Character *c, short kind, File *file) {
         }
         case ATTACK_INFO: {
             if (kind < KindsWithAttacks) {
-                u16 attack = fn_800e8a78(&sda_m6b90, ReadWord(file));
+                u16 attack = NameHashTable_Find(&sda_m6b90, ReadWord(file));
                 int flags = ReadConstant(file);
                 D_803a314c[kind].info[(s8)(attack - FirstAttack)] |= flags;
             }
@@ -438,12 +438,12 @@ void fn_8016e894(Character *c, short kind, File *file) {
             break;
         }
         case FLANKING_TYPE: {
-            c->flankingType = fn_800e8a78(&sda_m6ba0, ReadWord(file));
+            c->flankingType = NameHashTable_Find(&sda_m6ba0, ReadWord(file));
             c->valuesRead++;
             break;
         }
         case SECONDARY_FLANKING_TYPE: {
-            c->secondaryFlankingType = fn_800e8a78(&sda_m6ba0, ReadWord(file));
+            c->secondaryFlankingType = NameHashTable_Find(&sda_m6ba0, ReadWord(file));
             c->secondaryFlankingType = c->secondaryFlankingType | 0x80;
             c->valuesRead++;
             break;

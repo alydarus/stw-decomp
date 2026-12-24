@@ -17,8 +17,8 @@ extern "C" {
 extern PowerTask D_803cc540;
 extern char D_80448bc0[];
 extern float sda2_m4b34, sda2_m4ae8, sda2_m4ae4, sda2_m4ae0, sda2_m4b28, sda2_m4b1c, sda2_m4b2c, sda2_m4b30;
-extern float fn_80099900(BlastEntity *);
-extern void Activities_StartImpactInAirFrontOnGround(AIActivity *, AIChar *, int);
+extern float Ent_MEDUSA_BLAST_GetTimeLeft(BlastEntity *);
+extern void Activities_StartPowerRecharge(AIActivity *, AIChar *, int);
 extern void fn_80136414(SteeringHelper *, V *, V *, int);
 extern void fn_8001f5ec(AIActivity *, AIChar *);
 extern void fn_802556a0(char *, int);
@@ -33,7 +33,7 @@ void fn_801e148c(CrassusTacticalModule *m) {
         bool ok;
         bool hit;
         m->base.tactical.base.steering->move_mode = 1;
-        left = fn_80099900(m->blast);
+        left = Ent_MEDUSA_BLAST_GetTimeLeft(m->blast);
         ok = 0;
         if (left < sda2_m4b34 || (m->base.tactical.base.host->health.dist_sq > sda2_m4ae8 && left < sda2_m4ae4)) ok = 1;
         hit = ok;
@@ -42,7 +42,7 @@ void fn_801e148c(CrassusTacticalModule *m) {
             AIChar *p = m->base.tactical.base.host;
             float l2 = V(p->pos_x - v->x, p->pos_y - v->y, p->pos_z - v->z).LenSq();
             float r = sda2_m4ae0;
-            if (fn_80099900(m->blast) < sda2_m4b28) r = sda2_m4b1c + m->blast->radius;
+            if (Ent_MEDUSA_BLAST_GetTimeLeft(m->blast) < sda2_m4b28) r = sda2_m4b1c + m->blast->radius;
             hit = l2 <= r * r;
         }
         if (hit) {
@@ -54,10 +54,10 @@ void fn_801e148c(CrassusTacticalModule *m) {
             p->activity.flags.b1 = 1;
             p->activity.flags.b4 = 1;
             p->activity.flags2.b3 = 1;
-            Activities_StartImpactInAirFrontOnGround(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 1);
+            Activities_StartPowerRecharge(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 1);
         } else {
             AIChar *p = m->base.tactical.base.host;
-            if (p->activity.id == 0xc3 && p->health.dist_sq < sda2_m4ae8 && fn_80099900(m->blast) > sda2_m4b2c) {
+            if (p->activity.id == 0xc3 && p->health.dist_sq < sda2_m4ae8 && Ent_MEDUSA_BLAST_GetTimeLeft(m->blast) > sda2_m4b2c) {
                 AIChar *q = m->base.tactical.base.host;
                 q->activity.flags.b1 = 1;
                 q->activity.flags.b4 = 1;

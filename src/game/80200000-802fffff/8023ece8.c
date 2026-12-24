@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/replay.h"
 extern char D_8030af08[];
-extern void fn_8007bad8(char *, ...);
+extern void Debug_Printf(char *, ...);
 static inline void body(ReplayController *o, unsigned z) {
     u8 *q;
     ReplayFrame *h;
@@ -19,7 +19,7 @@ static inline void body(ReplayController *o, unsigned z) {
     for (i = z; i < h->size; i++) h->data[i] = q[i + 4];
     o->pos += o->frame->size + 4;
     o->x220 = 0;
-    fn_8007bad8(D_8030af08 + 0x282);    /* "starting replay" */
+    Debug_Printf(D_8030af08 + 0x282);    /* "starting replay" */
 }
 void fn_8023ece8(ReplayController *o) {
     body(o, 0);

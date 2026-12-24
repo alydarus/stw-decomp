@@ -67,8 +67,8 @@ typedef struct
 extern Mtx D_803d67d8;
 extern int D_80351c88[];
 extern int D_8033768c[];
-void fn_8005ac38(int *, f32 *, Mtx *);
-void fn_8005ac68(int *, int, f32 *, Mtx *);
+void ShieldVolume_world_points_single(int *, f32 *, Mtx *);
+void ShieldVolume_world_points(int *, int, f32 *, Mtx *);
 static inline u8 bidx(Q *t, int c) {
     u8 idx = (s8)c;
     if ((s8)c < 0x23) idx = t->map[(s8)c];
@@ -89,9 +89,9 @@ inline static void bone(O *o, f32 *mm)
   e = o->q->a[o->anim];
   k = (e->lo == 1) ? (e->b3d) : (8);
   if (k == 8)
-    fn_8005ac38(&o->s5f4, mm, getm(o, D_80351c88[o->s5f8]));
+    ShieldVolume_world_points_single(&o->s5f4, mm, getm(o, D_80351c88[o->s5f8]));
   else
-    fn_8005ac68(&o->s5f4, k, mm, getm(o, D_80351c88[k]));
+    ShieldVolume_world_points(&o->s5f4, k, mm, getm(o, D_80351c88[k]));
 }
 
 void fn_802022dc(G *g, f32 *out, E *arr, u8 n)

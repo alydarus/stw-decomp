@@ -1,6 +1,6 @@
 /* 80071d2c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80071d2c; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
 /* Character fields pos_x/y/z (+0x14..+0x1c) and char_type (+0xc4) from include/include/character_generated.h;
-   Cell::first (+0x100) and next_in_cell (+0x61c) from sibling 8007204c_fn_8007204c.cpp. */
+   Cell::first (+0x100) and next_in_cell (+0x61c) from sibling 8007204c_Grid_FindEnemiesInCone.cpp. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
@@ -10,9 +10,9 @@ typedef struct { char p[0x100]; Character *first; } Cell;
 typedef struct N { struct N *x0; Character *x4; } N;
 typedef struct { char p[0x7fc]; N *head; char pad[0x10]; } L;
 /* Radius in f1 as at 80071c04 and caller 801283a0. */
-extern void fn_80071c04(void *, const V3 *, float, Cell **, int, u8 *);
-extern void fn_800724c8(L *, u8);
-extern u8 fn_8007252c(L *, Character *, float);
+extern void Grid_GetCellsInRadius(void *, const V3 *, float, Cell **, int, u8 *);
+extern void HitList170_Init(L *, u8);
+extern u8 HitList170_Insert(L *, Character *, float);
 void fn_80071d2c(void *w, V3 *p, Character **out, u8 *cnt, int max, float r) {
     u8 n;
     Cell *buf[0x19];
@@ -23,8 +23,8 @@ void fn_80071d2c(void *w, V3 *p, Character **out, u8 *cnt, int max, float r) {
     u8 i;
     N *nd;
     n = 0;
-    fn_80071c04(w, p, r, buf, 0x19, &n);
-    fn_800724c8(&lst, max);
+    Grid_GetCellsInRadius(w, p, r, buf, 0x19, &n);
+    HitList170_Init(&lst, max);
     for (i = 0; i < n; i++) {
         for (e = buf[i]->first; e; e = e->next_in_cell) {
             u8 ok = 0;
@@ -39,7 +39,7 @@ void fn_80071d2c(void *w, V3 *p, Character **out, u8 *cnt, int max, float r) {
             dz = e->pos_z - p->z;
             d2 = dz * dz + (dx * dx + dy * dy);
             if (d2 < r2) {
-                if (!fn_8007252c(&lst, e, d2)) r2 = d2;
+                if (!HitList170_Insert(&lst, e, d2)) r2 = d2;
             }
         }
     }

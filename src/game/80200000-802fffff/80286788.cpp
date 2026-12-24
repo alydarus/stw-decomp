@@ -44,7 +44,7 @@ struct Msgs {
             k++;
             if (k == 10) k = 0;
         } while (k != start);
-        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+        Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
         fn_8007bb7c();
         return 0;
     }
@@ -190,9 +190,9 @@ extern void *g_effects;
 extern void *sda13_m62a8;
 extern char D_803af484[], D_803a871c[], D_8038d9e0[];
 extern "C" {
-    void fn_8002312c(T *);
+    void CombatActivity_FollowTarget(T *);
     u8 fn_801edb18(C0 *);
-    u8 fn_80056a70(void *, int);
+    u8 PlayerProgress_IsWeaponEnabled(void *, int);
     u8 fn_80282320(T *, f32 *, u8 *);
     void fn_8001f654(Act *, O *, f32);
     void fn_8001f8b4(Act *);
@@ -201,8 +201,8 @@ extern "C" {
     void fn_801472a8(void *, int);
     void fn_80159b1c(int, V3 *);
     void FUN_80281a38(void *, V3 *, int, int);
-    void fn_800df710(void *, u8);
-    void fn_800df73c(void *);
+    void SceneLighting_SetAlpha(void *, u8);
+    void SceneLighting_RestoreColour(void *);
     void fn_8019740c(void *, V3 *);
     void fn_80197bb0(void *, V3 *);
     void fn_800dfe78(void *, V3 *, f32);
@@ -239,7 +239,7 @@ static inline u8 canA(T *t) {
         if (fn_801edb18(p->power)) b = 1;
     }
     if (b) {
-        if (fn_80056a70(t->victim->progress, t->victim->weapon_kind)) a = 1;
+        if (PlayerProgress_IsWeaponEnabled(t->victim->progress, t->victim->weapon_kind)) a = 1;
     }
     return a;
 }
@@ -263,8 +263,8 @@ static inline u8 grab(T *t) {
     return a;
 }
 static inline void alpha(u8 v) {
-    if (v >= 0x80) fn_800df73c(D_8038d9e0);
-    else fn_800df710(D_8038d9e0, v);
+    if (v >= 0x80) SceneLighting_RestoreColour(D_8038d9e0);
+    else SceneLighting_SetAlpha(D_8038d9e0, v);
 }
 static inline void msg(T *t) {
     Mgr *c;
@@ -288,7 +288,7 @@ extern "C" void fn_80286788(T *t) {
     if (!HasVictim(t)) t->f3a.a0 = 0;
     switch (t->f) {
     case 0: {
-        if (t->f3a.a0) fn_8002312c(t);
+        if (t->f3a.a0) CombatActivity_FollowTarget(t);
         f32 lim;
         lim = 0.0f;
         if (t->victim) {
@@ -369,7 +369,7 @@ extern "C" void fn_80286788(T *t) {
             t->v40 = 0.25f;
             t->f = 2;
         }
-        fn_800df710(D_8038d9e0, t->b44);
+        SceneLighting_SetAlpha(D_8038d9e0, t->b44);
         break;
     }
 }

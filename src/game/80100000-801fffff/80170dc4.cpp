@@ -76,7 +76,7 @@ struct CameraEntity {
     u8 b5c, b5d;
 };
 extern "C" void fn_80146978(void *, CameraInfo *);
-extern "C" void fn_800df578(void *, float);
+extern "C" void SceneLighting_FadeIn(void *, float);
 extern "C" void EntityManager_trigger(void *, unsigned, void *);
 extern "C" void Start__12CameraEntityFv(CameraEntity *);
 extern "C" void fn_80170dc4(CameraEntity *o) {
@@ -87,7 +87,7 @@ extern "C" void fn_80170dc4(CameraEntity *o) {
     if (o->target->g()) {
         G *z = (G *)D_803a871c;
         if (z->b3c) {
-            fn_800df578(D_8038d9e0, sda2_m5860);
+            SceneLighting_FadeIn(D_8038d9e0, sda2_m5860);
             z->b3c = 0;
         }
     }

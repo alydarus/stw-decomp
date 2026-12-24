@@ -36,7 +36,7 @@ struct TextureRef { TextureSet *set; int index; };
 struct Texture { int x0, x4; TextureRef *ref; };    /* filled by 0x8020e388 */
 struct Mesh { char p0[0x218]; };    /* 0x8020c844 loads one from a .sam file */
 extern "C" void fn_800845c0(TextureSet *, int index);
-extern "C" void fn_800e1fa8(Lighting *, int);
+extern "C" void CharacterLighting_Apply(Lighting *, int);
 extern "C" void fn_8020a9b8(Mesh *, void *bone_matrices, int, int);
 static inline void Bind(TextureRef *t) { if (t) fn_800845c0(t->set, t->index); }
 struct TalosKind : CharacterKind {    /* vtable 0x8031B1D0 */
@@ -50,7 +50,7 @@ struct TalosKind : CharacterKind {    /* vtable 0x8031B1D0 */
 void TalosKind::Draw() {
     if (character && character->flags233.b2) {
         Bind(texture[0].ref);
-        fn_800e1fa8(&character->lighting, 0);
+        CharacterLighting_Apply(&character->lighting, 0);
         fn_8020a9b8(&mesh[0], character->bone_matrices, 1, 0);
         Bind(texture[1].ref);
         fn_8020a9b8(&mesh[1], character->bone_matrices, 1, 0);

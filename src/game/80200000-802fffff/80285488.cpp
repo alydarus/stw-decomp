@@ -48,11 +48,11 @@ extern "C" {
 void fn_80159b1c(int, void *);
 void fn_8020468c(void *, int, void *);
 void fn_802856d4(T *, V4 *);
-s8 FUN_800e0354(void *, V4 *, C3 *, int, int, f32, f32);
+s8 LightList_AddTemporary(void *, V4 *, C3 *, int, int, f32, f32);
 void fn_801edaac(void *, int);
-void fn_800e11c0(void *, V4 *, C3 *, f32, f32);
+void Light_SetParameters(void *, V4 *, C3 *, f32, f32);
 void fn_802849ec(B *, V4 *, V4 *);
-void fn_800e0794(void *, int);
+void Lights_TurnOff(void *, int);
 void fn_801edb70(void *);
 }
 extern "C" void fn_80285488(T *t) {
@@ -67,7 +67,7 @@ extern "C" void fn_80285488(T *t) {
             fn_8020468c(D_803af484, 0x1d, t->o->pos);
             t->v10 = 0.0f;
             fn_802856d4(t, &v);
-            t->slot = FUN_800e0354(&D_8038d9e0, &v, &c, 0, 0, 2.0f, 8.0f * t->v10);
+            t->slot = LightList_AddTemporary(&D_8038d9e0, &v, &c, 0, 0, 2.0f, 8.0f * t->v10);
             fn_801edaac(t->o->power, 100);
             t->f = 1;
         }
@@ -87,7 +87,7 @@ extern "C" void fn_80285488(T *t) {
         if (t->o->anim_time >= 0.05f * e->b33) {
             t->f = 3;
             if (t->slot != -1) {
-                fn_800e0794(D_8038d9e0.entries.m, (u8)t->slot);
+                Lights_TurnOff(D_8038d9e0.entries.m, (u8)t->slot);
                 t->slot = -1;
             }
             D_804550c8.v54 = 0.0f;

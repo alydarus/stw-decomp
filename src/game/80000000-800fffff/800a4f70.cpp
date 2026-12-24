@@ -5,7 +5,7 @@
 #include "match/G2/act3.h"
 struct H16 { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 extern "C" void Release__8AnimHoldFP9Character(void *, Owner *);
-extern "C" void fn_80055d8c(B8 *);
+extern "C" void PlayerProgress_EndSlowMotion(B8 *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -33,7 +33,7 @@ void A_800a4f70::f() {
         } else {
             Release__8AnimHoldFP9Character(&x10, owner);
             ((H16 *)this)->h6 = 3;
-            fn_80055d8c(owner->xbc);
+            PlayerProgress_EndSlowMotion(owner->xbc);
         }
         break;
     case 0x6d: {

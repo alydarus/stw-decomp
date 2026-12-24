@@ -52,13 +52,13 @@ struct OB { F8 b; };
 extern "C" {
 
 extern f32 sda13_m8000;
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 double cos(double);
 double sin(double);
 double atan2(double, double);
-int fn_8004f874(Character *, Vec4 *);
-void fn_8004f4b8(Character *, f32);
+int Character_TakeWallImpactDamage(Character *, Vec4 *);
+void Character_TakeFallDamage(Character *, f32);
 }
 static inline double dsqrt(double x) {
     const double _half = .5;
@@ -89,7 +89,7 @@ struct D_80318220 : Mid_80318234 {
     virtual ~D_80318220();
 };
 static inline void setState(Character *p, int s) {
-    if (p->anim_flags.a0) fn_8007b3ec(p->anim);
+    if (p->anim_flags.a0) ActorAnimView_CaptureBlendPose(p->anim);
     p->anim_id = s;
     p->anim_time = 0.0f;
     p->anim_rate = 1.0f;
@@ -130,9 +130,9 @@ D_80318220::D_80318220(Character *a, Vec4 *p) : Mid_80318234(a) {
     {
         Vec4 dk = (a->pos - a->old) * sda13_m8000;
         Vec4 r = scl(p, pdot(&dk, p));
-        fn_8004f874(a, &r);
+        Character_TakeWallImpactDamage(a, &r);
     }
-    if (a->pos.y > 3.0f + a->ground || a->vel.y < 0.5f * lim) fn_8004f4b8(a, 3.5f);
+    if (a->pos.y > 3.0f + a->ground || a->vel.y < 0.5f * lim) Character_TakeFallDamage(a, 3.5f);
     { f32 vy = 3.0f + a->vel.y; a->vel.x = 0.0f; a->vel.y = vy; a->vel.z = 0.0f; a->vel.w = w; }
     if (a->vel.y >= 0.0f) {
         a->flags233.a7 = 0;

@@ -8,7 +8,7 @@ typedef struct {
 } Pool;
 
 extern char D_802F9958[];
-int fn_8007bad8(char *, ...);
+int Debug_Printf(char *, ...);
 
 char *fn_800e7eac(u32 size, Pool *pool)
 {
@@ -17,7 +17,7 @@ char *fn_800e7eac(u32 size, Pool *pool)
     old = pool->used;
     pool->used = old + size;
     if (pool->used >= (int)sizeof(pool->data)) {
-        fn_8007bad8(D_802F9958 + 0x172, pool->used);
+        Debug_Printf(D_802F9958 + 0x172, pool->used);
         return 0;
     }
     return pool->data + old;

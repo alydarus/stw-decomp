@@ -13,18 +13,18 @@ extern HUD *sda13_m7504;
 u8 fn_80066434(Ent_STOPWATCH *);
 void fn_80066840(Ent_STOPWATCH *);
 void Entity_remove_from_update_list(Ent_STOPWATCH *);
-void fn_800c9114(void *, Ent_STOPWATCH *);
-void fn_800c9608(void *);
-void fn_800c9710(void *);
+void StopwatchDisplay_SetStopwatch(void *, Ent_STOPWATCH *);
+void StopwatchDisplay_ShowZero(void *);
+void StopwatchDisplay_Hide(void *);
 
 void fn_801f5ba8(Ent_STOPWATCH *watch) {
     if (fn_80066434(watch)) {
-        fn_800c9710(sda13_m7504->clock);
-        fn_800c9114(sda13_m7504->clock, watch);
-        fn_800c9608(sda13_m7504->clock);
+        StopwatchDisplay_Hide(sda13_m7504->clock);
+        StopwatchDisplay_SetStopwatch(sda13_m7504->clock, watch);
+        StopwatchDisplay_ShowZero(sda13_m7504->clock);
         fn_80066840(watch);
         return;
     }
-    fn_800c9710(sda13_m7504->clock);
+    StopwatchDisplay_Hide(sda13_m7504->clock);
     Entity_remove_from_update_list(watch);
 }

@@ -6,12 +6,12 @@ typedef unsigned char u8;
 typedef struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; } B8;
 typedef struct A { char p0[0xe0]; char anim[0x194 - 0xe0]; int anim_frame; float anim_time, anim_rate, anim_time_prev, anim_frame_err; int anim_frame_end; int anim_id; B8 anim_flags; char p1b1[0x234 - 0x1b1]; B8 flags234; char p235[0x30c - 0x235]; B8 state30c; } A;
 typedef struct O { B8 x0; char p1[3]; A *owner; char p8[0x30 - 8]; float x30; char p34[4]; int x38; } O;
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 
 static inline void play(A *a, int id) {
     float t;
-    if (a->anim_flags.b0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.b0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = id;
     a->anim_time = 0.0f;
     a->anim_rate = 1.0f;

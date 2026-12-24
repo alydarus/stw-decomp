@@ -1,0 +1,106 @@
+/* 80093b04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Kind_8031B578_ctor */
+#include "match/character_kind.h"
+typedef unsigned char u8;
+typedef struct { char p[0x4c]; u8 cnt[0x55]; char pa1[3]; void *a[0x55]; void *b[0x55]; } G;
+typedef struct { int x0, x4; } Z;
+extern char D_8031b578[];
+extern char D_8038b178[];
+extern char D_80318280[][64];
+extern char D_803197c0[][64];
+extern char D_8031af98[];
+extern u8 sda_m72f3;
+extern void fn_8008e79c(CharacterKind *);
+extern void SharedTextures_ctor(void *);
+extern char *strcpy(char *, const char *);
+extern char *strcat(char *, const char *);
+extern void *fn_80268b30(int, char *, const char *, int, int);
+extern void *Skeleton_ctor(void *, int, char *);
+extern void *idx_8020e104(void *);
+extern void fn_8020daf8(void *, char *, int);
+extern void fn_8020e388(void *, char *);
+/* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
+   (pointer tables that survived: 0x80325728 and 0x80323264) */
+static const char *pixelFormatName[18] = {
+    "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
+    "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2",
+    "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT",
+    "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
+    "COMPRESSED_PIXEL_FORMAT_COUNT",
+};
+static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
+static const char *operatorName[4] = { "+", "-", "*", "/" };
+/* text of the functions that come before this one in the file, in pool order from 0x802f44a9 */
+static const char *earlierText[17] = {
+    "standard",
+    "shiney",
+    "metallic",
+    "shadow",
+    "body\\",
+    "BONES.CAS",
+    "GC_HW2_Release_Prefix.h",
+    "TEXTURE",
+    "TEXTURE_EXTRAS",
+    "face",
+    "SHA",
+    ".cas",
+    "spear\\variation_2\\",
+    "shield\\variation_2\\",
+    "sword\\variation_2\\",
+    "axe\\variation_1\\",
+    "2.CAS",
+};
+
+static char spad[0x4c];
+static u8 CNT[0x55];
+static void *ARA[0x55];
+static void *ARB[0x55];
+void *use_spad(int i) { if (i == 0) return spad; if (i == 1) return CNT; if (i == 2) return ARA; return ARB; }
+Kind_8031B578 *Kind_8031B578_ctor(Kind_8031B578 *o, int k, int a) {
+    char buf[0x100];
+    void *p;
+    fn_8008e79c(&o->base);
+    SharedTextures_ctor(&o->x54);
+    SetVtable(&o->base, D_8031b578);
+    o->x54 = 0;
+    o->list.last = 0;
+    o->list.first = 0;
+    o->list.count = 0;
+    if (!sda_m72f3) {
+        int i;
+        for (i = 0; i < 0x55; i++) CNT[i] = 0;
+        sda_m72f3 = 1;
+    }
+    o->type = k;
+    if ((unsigned)(k - 0x2e) <= 1 || k == 0x30) {
+        o->base.size[0] = 1.0f;
+        o->base.size[1] = 3.3f;
+        o->base.size[2] = 1.5f;
+    }
+    o->base.x4c = 1;
+    strcpy(buf, D_80318280[k]);
+    strcat(buf, D_803197c0[k]);
+    strcat(buf, "2.CAS");
+    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (p) p = Skeleton_ctor(p, k, buf);
+    o->base.skeletons[0] = p;
+    if (!CNT[o->type]) {
+        strcpy(buf, D_80318280[k]);
+        strcat(buf, D_803197c0[k]);
+        p = fn_80268b30(0xee4, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        if (p) p = idx_8020e104(p);
+        ARB[o->type] = p;
+        fn_8020daf8(ARB[o->type], buf, 0);
+        strcpy(buf, D_80318280[k]);
+        strcat(buf, D_803197c0[k]);
+        p = fn_80268b30(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        if (p) {
+            ((Z *)p)->x0 = 0;
+            ((Z *)p)->x4 = 0;
+        }
+        ARA[o->type] = p;
+        fn_8020e388(ARA[o->type], buf);
+    }
+    CNT[o->type]++;
+    o->group = a;
+    return o;
+}

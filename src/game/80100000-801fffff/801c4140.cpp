@@ -29,7 +29,7 @@ struct T {
 };
 struct O { char p0[4]; A *owner; char p8[0x10 - 8]; T *target; };
 extern "C" double atan2(double, double);
-extern "C" void fn_800495f0(A *, int);
+extern "C" void Character_SetHeldMissile(A *, int);
 extern "C" double fabsf_ptr(f32 *);
 extern float D_80360434[];
 static inline int rnd(float x) {
@@ -44,7 +44,7 @@ extern "C" void fn_801c4140(O *o) {
     a = o->owner;
     if (!a->b236.b5 && !a->b236.b3) a->b236.b5 = 1;
     a = o->owner;
-    if (a->held_projectile == 0 && a->anim_time >= 0.05f * (float)a->skeleton->e[a->anim_id]->release_frame) fn_800495f0(a, 0x20);
+    if (a->held_projectile == 0 && a->anim_time >= 0.05f * (float)a->skeleton->e[a->anim_id]->release_frame) Character_SetHeldMissile(a, 0x20);
     {
         T *t = o->target;
         a = o->owner;

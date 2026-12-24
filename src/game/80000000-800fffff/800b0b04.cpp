@@ -19,7 +19,7 @@ struct Mid : Base_80311958 {
     virtual ~Mid(); virtual void v0();
 };
 struct E { char p[6]; u16 h6; char q[0xc]; char x14[4]; char p18[0xc4 - 0x18]; int xc4; };
-extern "C" void fn_800404ac(void *);
+extern "C" void Character_RumbleShort(void *);
 struct D_8031c140 : Mid {
     E *x10; int x14;
     D_8031c140(Ow *a, E *b, int c);
@@ -30,5 +30,5 @@ D_8031c140::D_8031c140(Ow *a, E *b, int c) : Mid(a, 0x43), x10(0) {
     x10 = b;
     if (b) x14 = b->h6;
     if (x10) init(x10->x14, c); else init(0, c);
-    if (x10->xc4 == 0) fn_800404ac(x10);
+    if (x10->xc4 == 0) Character_RumbleShort(x10);
 }

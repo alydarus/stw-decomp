@@ -12,7 +12,7 @@ static inline void sub(V3 *r, const V3 *a, const V3 *b) { r->x = a->x - b->x; r-
 static inline float sq(float a) { return a * a; }
 static inline float mag2(const V3 *a) { return sq(a->x) + sq(a->y) + sq(a->z); }
 extern "C" float fabsf_ptr(float *);
-extern "C" void fn_80043a44(Owner *);
+extern "C" void Character_FaceSteerPoint(Owner *);
 struct A_800183d4 : Activity {
     int x10; int x14; int x18; int x1c; unsigned char x20; int x24; float x28;
     void upd() {
@@ -50,7 +50,7 @@ void A_800183d4::f(float dt, unsigned char *out) {
             done = 1;
         } else {
             unsigned char ok = (!o->path_last_point && o->path_active) || o->f308.b4;
-            if (ok) fn_80043a44(o);
+            if (ok) Character_FaceSteerPoint(o);
             else *out = 1;
             if (x24 != 4 && x24 != 5) {
                 if (x28 <= owner->steer_radius_sq) {

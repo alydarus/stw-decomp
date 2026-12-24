@@ -76,7 +76,7 @@ extern Screen *sda_m62a8;
 extern World *sda_m69c0;
 extern void *sda_m6a54;
 extern FrameTime D_80360434[];
-void fn_8007b3ec(Anim *a);
+void ActorAnimView_CaptureBlendPose(Anim *a);
 void FUN_800abb38(Anim *a, Anim *b);
 double atan2(double y, double x);
 int fn_802638ac(Lights *lights, int a, f32 t, int layer);
@@ -112,7 +112,7 @@ extern "C" void Actc5_VictimThrownGog_update(Throw *t)
     Screen *s;
     Ch *c = t->victim;
     if (t->victim->f235.b04) {
-        if (t->victim->anim.anim_flags.b80) fn_8007b3ec(&c->anim);
+        if (t->victim->anim.anim_flags.b80) ActorAnimView_CaptureBlendPose(&c->anim);
         c->anim.anim_id = 0x9a;
         c->anim.time = 0.0f;
         c->anim.speed = 1.0f;

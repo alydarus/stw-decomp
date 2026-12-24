@@ -43,7 +43,7 @@ extern "C" char sda_m6630;
 extern "C" u8 fn_8015b128(int);
 extern "C" u8 fn_8015b440(int);
 extern "C" int Rng_int(void *, int);
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 static inline u8 valid(Ent_GENERIC_CHAT_MANAGER *chat, int z) {
     u8 r = z;
     chat->state = z;
@@ -80,7 +80,7 @@ extern "C" void fn_801d2fc4(Ent_GENERIC_CHAT_MANAGER *chat) {
             break;
         }
         if (t) {
-            fn_8007bad8("SIMON: Playing end of conversation.\n");
+            Debug_Printf("SIMON: Playing end of conversation.\n");
             chat->state = 4;
             { Character *h = chat->responder; t->start(h->pos, h); }
             ok = 1;

@@ -17,7 +17,7 @@ struct Owner {
     int anim_id;
     B8 anim_flags;
 };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 static inline void rewind(Owner *o) {
     o->anim_time = 0.0f;
@@ -25,7 +25,7 @@ static inline void rewind(Owner *o) {
     FUN_800abb38(&o->anim, &o->anim);
 }
 static inline void loop(Owner *o, int st) {
-    if (o->anim_flags.b0) fn_8007b3ec(&o->anim);
+    if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
     o->anim_id = st;
     o->anim_time = 0.0f;
     o->anim_rate = 1.0f;

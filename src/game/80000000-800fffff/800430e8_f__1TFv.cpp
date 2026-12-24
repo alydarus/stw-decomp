@@ -8,16 +8,16 @@
    - The definition keeps the catalogue symbol of this row (f__1TFv: class T, method f).
    - 800433fc is catalogued under the symbol fn, which 86 rows share, so it is called by its address name, as the
      published 801488dc calls fn_80163be0 (catalogue symbol b). Its reference body takes the same object (+0x233, +0x5cc).
-   - 80055648 is called by its unique catalogue symbol fn_80055648; the other callees are named fn_<addr> in the catalogue. */
+   - 80055648 is called by its unique catalogue symbol Character_UpdatePlayer; the other callees are named fn_<addr> in the catalogue. */
 typedef unsigned char u8;
 
 struct O;
 struct T_800430e8;
 extern "C" {
-void fn_800431b0(T_800430e8 *t);
-void fn_800433fc(T_800430e8 *t);
-void fn_8009fc08(void *p);
-void fn_80055648(T_800430e8 *t);
+void Character_UpdateFalling(T_800430e8 *t);
+void Character_DrawHeldMissile(T_800430e8 *t);
+void Tactics_Update(void *p);
+void Character_UpdatePlayer(T_800430e8 *t);
 void fn_8006d150(O *o, T_800430e8 *t);
 void fn_8006d39c(O *o, T_800430e8 *t);
 void fn_8006dbcc(O *o, T_800430e8 *t);
@@ -61,17 +61,17 @@ struct T_800430e8 {
 
 void T_800430e8::f()
 {
-    fn_800431b0(this);
+    Character_UpdateFalling(this);
     if (!x234_80) {
         V4 p = x14;
         p.y = x224 + 0.05f;
         x14 = p;
     }
     x236_40 = 0;
-    fn_800433fc(this);
-    fn_8009fc08(x310);
+    Character_DrawHeldMissile(this);
+    Tactics_Update(x310);
     if (xc4 == 0) {
-        fn_80055648(this);
+        Character_UpdatePlayer(this);
         fn_8006d150(x60c, this);
         fn_8006dbcc(x60c, this);
         fn_8006d39c(x614, this);

@@ -25,11 +25,11 @@ extern "C" char *sda_m69c0;
 extern "C" void *sda_m6a54;
 extern "C" int sda_m6630;
 extern "C" V *EntityManager_get_entity_mapped(void *, void *);
-extern "C" void fn_800468e0(O *, int, int, int);
+extern "C" void Character_ApplyDamage(O *, int, int, int);
 extern "C" void fn_80020ddc(Sub *, void *);
 extern "C" void Activities_StartDeathStanding_v1(Sub *, int, int);
 extern "C" void fn_80206810(void *);
-extern "C" void fn_80053c74(O *);
+extern "C" void Character_SpawnGibs(O *);
 extern "C" void fn_80223d24(void *, O *, float);
 extern "C" float Rng_float(void *);
 extern "C" u8 fn_801ab124(void *, void *);
@@ -38,7 +38,7 @@ extern "C" void fn_8018a8d4(void *, O *, int);
 extern "C" void fn_8018a804(void *, O *, int);
 extern "C" void fn_8018a99c(void *, O *);
 extern "C" void fn_8018a870(void *, O *);
-extern "C" void fn_80054124(void *, O *);
+extern "C" void Character_SpawnBloodCloud(void *, O *);
 extern "C" void Entity_trigger_self(T *);
 static inline void setBits(Sub *s) { s->a.b1 = 1; s->a.b4 = 1; s->b.b3 = 1; }
 static inline float rs(float k) { return k * Rng_float(&sda_m6630); }
@@ -60,7 +60,7 @@ extern "C" void fn_80239b0c(T *t) {
         default:
             break;
         case 0: case 1: case 2:
-            if (!o->flags233.b1) fn_800468e0(o, o->hp, 0, 0);
+            if (!o->flags233.b1) Character_ApplyDamage(o, o->hp, 0, 0);
             if (o->flags234.b0) {
                 Sub *s = &o->activity;
                 setBits(s);
@@ -77,7 +77,7 @@ extern "C" void fn_80239b0c(T *t) {
     }
         switch (t->x18) {
         case 0:
-            fn_80053c74(o);
+            Character_SpawnGibs(o);
             break;
         case 1:
             break;
@@ -105,7 +105,7 @@ extern "C" void fn_80239b0c(T *t) {
             }
             break;
         case 6:
-            fn_80054124(sda_m69c0, o);
+            Character_SpawnBloodCloud(sda_m69c0, o);
             break;
         }
     }

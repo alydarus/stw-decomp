@@ -10,12 +10,12 @@ struct V3 {
     f32 x, y, z;
     V3(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
 };
-extern "C" u8 fn_80090834(Obj803848e8 *f, V3 *p);
+extern "C" u8 Frustum_IsPointOutside(Obj803848e8 *f, V3 *p);
 
 extern "C" int near2_80081bb4(void *self, const V3 *p)
 {
     V3 v(p->x, p->y, p->z);
-    u8 inside = fn_80090834(&D_803848e8, &v);
+    u8 inside = Frustum_IsPointOutside(&D_803848e8, &v);
     int r = 4;
     if (inside) {
         r = 3;

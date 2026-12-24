@@ -51,7 +51,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" {
 void fn_800845c0(TextureSet *, int index);
-void fn_800e1fa8(Fade *, int);
+void CharacterLighting_Apply(Fade *, int);
 int fn_8020e020(LodMeshes *, Matrix44 *bones, const Vec4 *to_eye, int, bool);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
 extern LodMeshes *D_8038b370[];
 extern TextureFile *sda_m72d8;
@@ -71,7 +71,7 @@ void StoneKind::Draw() {
                     if (t) fn_800845c0(t->set, t->index);
                     bound = 1;
                 }
-                fn_800e1fa8(&c->fade, 0);
+                CharacterLighting_Apply(&c->fade, 0);
                 fn_8020e020(D_8038b370[c->skeleton->battle_table], c->bone_matrices, &c->to_eye, (u8)(c->flags352.b7 != 0), 1);
             }
         }

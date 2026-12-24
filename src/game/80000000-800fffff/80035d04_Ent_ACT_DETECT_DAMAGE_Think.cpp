@@ -8,22 +8,22 @@
      (0xa09e0 does it on ecx = Health); written as a Health inline, the owner pointer is reloaded once as in the DOL.
    - +0x233: 0x40 = DEAD (character_generated.h); is_dead() is the only accessor of that bit. The 0x20 bit is copied as
      bool (both sides converted with addic/subfe at 0x80035da8..0x80035db8, src compared with dst).
-   - +0x232 alliance: compared signed (cmpw at 0x80035de8) with the owner's value loaded first; fn_80048ac4 takes an int.
+   - +0x232 alliance: compared signed (cmpw at 0x80035de8) with the owner's value loaded first; Character_SetAllianceGroup takes an int.
    - Activity at Character+0x24c (gc_types.h): u16 flags, id at +8 (0x47/0x48/0x8f); Xbox ORs 0x812 into the flag word
      (bits 1, 4, 11) in one statement; GC sets them byte by byte through one Activity method (set_0812), which also
      keeps the owner pointer in one register as the DOL does (0x80035eec..0x80035f14).
    - copy_alliance: the owner value is read before the source value (0x80035dd8..0x80035de4); the Xbox compares the
-     same two bytes before calling 0xa6040 (= fn_80048ac4, int argument: movzx/push).
+     same two bytes before calling 0xa6040 (= Character_SetAllianceGroup, int argument: movzx/push).
    - The DOL tests char_type != 1 twice (0x80035f70..0x80035f78); the Xbox build folds it into one compare.
    Grey-area calls (CONTRIBUTING "Rulings"):
    - Class_v80316cf0 / Class_v803145bc: the entity interface read from the DOL vtables 0x80316cf0 and 0x803145bc (Xbox
      0x281d80 / 0x293d00), each slot with the body the DOL installs; same list as fn_801c8300. Called here on
      Character+0x53c: +0x138, +0x13c, +0x144 (virtual calls through r12, which a function-pointer table does not give).
    - Callee shapes (#14): fn_80036020 returns a byte (only caller tests clrlwi. at 0x80035d28; Xbox test al,al);
-     fn_8005650c returns a pointer (compared unsigned with the owner at 0x80035f38); fn_8001eba0/fn_8001ec10 receive
+     Character_GetAimTarget returns a pointer (compared unsigned with the owner at 0x80035f38); fn_8001eba0/fn_8001ec10 receive
      the Activity, an entity and the address of this+0x68 and forward them to fn_80014214; they read the owner word
      at Activity+0x80 (Character+0x2cc). 
-   Review evidence: Slot +0x138 forwards r5 to fn_800468e0 (s16) at 8002ec94..9c. The caller loads the last argument from the Character field at 80035e5c. */
+   Review evidence: Slot +0x138 forwards r5 to Character_ApplyDamage (s16) at 8002ec94..9c. The caller loads the last argument from the Character field at 80035e5c. */
 /* Class: the loader switch of 80067ad0 sends entity type 95 to 8026d174, which builds this class (vtable
    803127e8); the Xbox build names type 95 ET_ACT_DETECT_DAMAGE; its think refills the health and reads the last
    hitter. Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has
@@ -93,18 +93,18 @@ struct O {
 extern Character *sda_m7708;
 extern "C" {
 u8 fn_80036020(O *o);
-void fn_80048ac4(Character *c, int t);
-void fn_80047150(Character *c);
+void Character_SetAllianceGroup(Character *c, int t);
+void Character_MarkInactive(Character *c);
 void fn_8001eba0(Activity *t, Character *p1, int p2, char *p3);
 void fn_8001ec10(Activity *t, void *p1, char *p2);
-Character *fn_8005650c(Character *c);
+Character *Character_GetAimTarget(Character *c);
 }
 
 static inline void copy_alliance(Character *dst, Character *src) {
     int cur = dst->alliance;
     int g = src->alliance;
     if (g != cur) {
-        fn_80048ac4(dst, g);
+        Character_SetAllianceGroup(dst, g);
     }
 }
 
@@ -125,7 +125,7 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
         }
         copy_alliance(o->owner, o->character);
         if (o->character->is_dead() || o->character->f233.f80) {
-            fn_80047150(o->owner);
+            Character_MarkInactive(o->owner);
         } else if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x47) {
             o->owner->last_hitter = sda_m7708;
             o->character->order_cur->vf138(sda_m7708, 0, 6, o->owner);
@@ -142,14 +142,14 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
                 fn_8001eba0(&o->owner->activity, o->character, o->x64, o->place);
             }
         }
-        if (fn_8005650c(sda_m7708) == o->owner) {
+        if (Character_GetAimTarget(sda_m7708) == o->owner) {
             o->character->order_cur->vf144();
         }
         if (o->owner->f236.f10 && o->character->char_type != 1 && o->character->char_type != 1) {
             o->character->order_cur->vf13c(o->owner, o->x64);
         }
     } else if (o->object) {
-        fn_80048ac4(o->owner, 9);
+        Character_SetAllianceGroup(o->owner, 9);
         o->x8c = o->owner->health.x33;
         if (o->owner->activity.id != 0x8f) {
             o->owner->activity.set_0812();

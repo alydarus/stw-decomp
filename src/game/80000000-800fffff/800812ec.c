@@ -30,8 +30,8 @@ extern void fn_800817c0(S *);
 extern void fn_8008154c(S *);
 extern void fn_80081620(S *);
 extern void RenderState_apply(int);
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXSetVtxDesc(int, int);
@@ -43,10 +43,10 @@ static inline u16 opaque(const GXColor *c) { return ((c->r & 0xf0) << 8) | ((c->
 static inline void mode(int c, int m) {
     if (c != m) {
         if (c != 0) {
-            fn_8007d4b0(c);
+            RenderState_SetTevMode(c);
             sda_m744c = 0;
         }
-        fn_8007df54(m);
+        RenderState_SetTextureStages(m);
         sda_m744c = m;
     }
 }

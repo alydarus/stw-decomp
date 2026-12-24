@@ -27,15 +27,15 @@ typedef struct Activity_803181f8 {
     char p11[3];
     Vec4 pos;
 } Activity_803181f8;
-extern void fn_80048be4(Character *, int);
-extern void fn_80045e44(Character *, Vec4 *, int);
+extern void Character_SetInvincible(Character *, int);
+extern void Character_Teleport(Character *, Vec4 *, int);
 static inline void blk(Activity_803181f8 *o, int z, int one, float w) {
     o->owner->flags236.c = z;
     o->owner->flags233.h = z;
     o->owner->flags233.g = z;
     set4(&o->owner->vel, 0.0f, 0.0f, 0.0f, w);
     o->owner->state30c.g = one;
-    fn_80045e44(o->owner, &o->pos, 1);
+    Character_Teleport(o->owner, &o->pos, 1);
 }
 void fn_8008420c(Activity_803181f8 *o) {
     float w;
@@ -49,12 +49,12 @@ void fn_8008420c(Activity_803181f8 *o) {
         e->flags234.a = 1;
         e->hang_time = 0;
     }
-    fn_80048be4(o->owner, 1);
+    Character_SetInvincible(o->owner, 1);
     blk(o, 0, 1, w);
     o->owner->flags236.h = 1;
     o->owner->flags233.g = 1;
     o->owner->flags236.c = 1;
-    fn_80048be4(o->owner, 0);
+    Character_SetInvincible(o->owner, 0);
     o->owner->flags234.a = 0;
     o->flags.c = 1;
     o->flags.b = 1;

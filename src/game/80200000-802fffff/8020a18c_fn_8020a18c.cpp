@@ -108,8 +108,8 @@ extern V3 D_80338aa0[];
 extern int sda_m744c;
 extern RenderState *sda_m743c;
 void RenderState_apply(RenderState *);
-void fn_8007d4b0(u32);
-void fn_8007df54(u32);
+void RenderState_SetTevMode(u32);
+void RenderState_SetTextureStages(u32);
 void fn_8020c2c0(void);
 void GXClearVtxDesc(void);
 void GXSetVtxDesc(int, int);
@@ -125,11 +125,11 @@ void GXBegin(int, int, u16);
 static inline void settex(int t) {
     if (sda_m744c != t) {
         if (sda_m744c) {
-            fn_8007d4b0(sda_m744c);
+            RenderState_SetTevMode(sda_m744c);
             sda_m744c = 0;
         }
         if (t) {
-            fn_8007df54(t);
+            RenderState_SetTextureStages(t);
             sda_m744c = t;
         }
     }

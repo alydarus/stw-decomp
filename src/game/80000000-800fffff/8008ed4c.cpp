@@ -55,7 +55,7 @@ extern "C" int sscanf(const char *, const char *, ...);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
 extern "C" void fn_80007fb4(T *, int);
-extern "C" C *fn_80075154(char *);
+extern "C" C *Sections_GetCurrent(char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
@@ -69,7 +69,7 @@ extern "C" void fn_8008ed4c(FileName *fileName) {
     char key[0x1000];
     int i;
     for (i = 0; i < 9; i++) fileName->variation[i] = 0;
-    if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984)->name);
+    if (Sections_GetCurrent(D_80361984)) scpy(path, Sections_GetCurrent(D_80361984)->name);
     else scpy(path, "");
     strcat(path, "ENTITIES\\character_progression.txt");
     PackedFile f;

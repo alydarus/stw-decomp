@@ -9,13 +9,13 @@ extern "C" int sda_m6630;
 extern "C" float sda_m7e94;
 extern "C" char D_8038d03c[];
 extern "C" float Rng_float(void *);
-extern "C" void fn_800bc058(void *, const void *, V3 *, void *, void *);
+extern "C" void DustParticle_Init(void *, const void *, V3 *, void *, void *);
 static inline float rnd() { return Rng_float(&sda_m6630); }
 extern "C" void fn_800bb678(O *o, const void *a0) {
     V3 v(rnd(), rnd(), rnd());
     v *= sda_m7e94;
     if (o->h6 < o->h4) {
-        fn_800bc058(o->tab[o->h6], a0, &v, D_8038d03c, o->x10);
+        DustParticle_Init(o->tab[o->h6], a0, &v, D_8038d03c, o->x10);
         o->h6++;
     }
 }

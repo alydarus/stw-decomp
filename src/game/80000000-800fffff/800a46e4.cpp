@@ -81,12 +81,12 @@ extern "C" void fn_8000f84c(void *, E *, V4 *);
 extern "C" void fn_801b8a50(void *, V4 *, E *, V3 *, u8, void *);
 extern "C" void fn_801b86f8(void *, V4 *, E *, void *, u32, u8, void *, float);
 extern "C" void fn_801b87d4(void *, V4 *, E *, void *, u8, void *, float);
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
-extern "C" void fn_800495f0(E *, int);
-extern "C" u8 fn_8005670c(B *);
-extern "C" void fn_80056694(B *, E *);
-extern "C" void fn_80056720(B *);
+extern "C" void Character_SetHeldMissile(E *, int);
+extern "C" u8 PlayerProgress_HasArrowEffect(B *);
+extern "C" void PlayerProgress_StartArrowEffect(B *, E *);
+extern "C" void PlayerProgress_StopArrowEffect(B *);
 struct IT {
     virtual void v0();
     virtual void v1();
@@ -296,7 +296,7 @@ void fn_800a46e4(O *o)
             else fire(o);
         }
         e = o->owner;
-        if (e->anim_flags.a0) fn_8007b3ec(e->anim);
+        if (e->anim_flags.a0) ActorAnimView_CaptureBlendPose(e->anim);
         e->anim_id = 0x6a;
         e->anim_time = sda2_m6b80;
         e->anim_rate = 1.5f;
@@ -324,7 +324,7 @@ void fn_800a46e4(O *o)
     e = o->owner;
     if (e->anim_id == 0x6d) {
         AN *a = e->skeleton->anim[e->anim_id];
-        if (e->anim_time > 0.02f) fn_800495f0(e, 8);
+        if (e->anim_time > 0.02f) Character_SetHeldMissile(e, 8);
         if (o->owner->anim_time > a->duration - 0.15f) o->owner->progress->f0.a1 = 1;
     }
     D_803a871c.xa9 = 1;
@@ -333,8 +333,8 @@ void fn_800a46e4(O *o)
         u8 r;
         e = o->owner;
         f = run8(e);
-        r = fn_8005670c(e->progress);
-        if (f && !r) fn_80056694(o->owner->progress, o->owner);
-        else if (!f && r) fn_80056720(o->owner->progress);
+        r = PlayerProgress_HasArrowEffect(e->progress);
+        if (f && !r) PlayerProgress_StartArrowEffect(o->owner->progress, o->owner);
+        else if (!f && r) PlayerProgress_StopArrowEffect(o->owner->progress);
     }
 }

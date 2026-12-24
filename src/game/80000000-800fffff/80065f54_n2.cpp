@@ -5,14 +5,14 @@
 struct V4 { float a, b, c, d; };
 struct S21 { V4 v; float range_sq; char p[0x24 - 0x14]; unsigned char active; char q[3]; int id; float cells; char r[0x50 - 0x30]; int cell_count; float time_left; unsigned char priority; };
 extern "C" void *sda13_m7538;
-extern "C" void fn_80071c04(void *, const V4 *, float, float *, int, int *);
+extern "C" void Grid_GetCellsInRadius(void *, const V4 *, float, float *, int, int *);
 extern "C" void fn_8020bc78(int, const V4 *);
 extern "C" void fn_8020c104(int, int, float);
 extern "C" void fn_80065f54(S21 *s, const V4 &v, int a, unsigned char c, float f, float g) {
     if (s->active == 0 || c > s->priority) {
         s->priority = c;
         s->time_left = g;
-        fn_80071c04(sda13_m7538, &v, f, &s->cells, 9, &s->cell_count);
+        Grid_GetCellsInRadius(sda13_m7538, &v, f, &s->cells, 9, &s->cell_count);
         s->v = v;
         s->range_sq = f * f;
         fn_8020bc78(s->id, &v);

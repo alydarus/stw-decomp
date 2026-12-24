@@ -49,9 +49,9 @@ struct Game { char p0[0x750]; u16 hits; char p752; u8 hit : 1; };
 extern "C" {
 extern Game D_80448bc0;
 extern Character *sda13_m7708;        /* the player */
-void fn_8002a328(Character *, Character *);
-void fn_800574e4(char *, int);
-void fn_8007b3ec(Pose *);
+void CombatManager_PostShieldBashed(Character *, Character *);
+void ScoreCounters_AddEvent(char *, int);
+void ActorAnimView_CaptureBlendPose(Pose *);
 void fn_800a0bc4(Walk **);
 void FUN_800abb38(Pose *, Pose *);
 void fn_8015a14c(int, char *, int);
@@ -74,7 +74,7 @@ struct HitBase : Activity {
 /* 0.05 is the length of one animation frame */
 static inline float seconds(int frames) { return 0.05f * (float)frames; }
 static inline void loop(Character *o, int animation, float rate) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->pose);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->pose);
     o->animation = animation;
     o->time = 0.0f;
     o->rate = rate;
@@ -97,7 +97,7 @@ struct HitReaction : HitBase {
         if (Victim() == sda13_m7708) {
             D_80448bc0.hit = 1;
             D_80448bc0.hits++;
-            fn_800574e4(victim->effects + 0x108, 6);
+            ScoreCounters_AddEvent(victim->effects + 0x108, 6);
         }
     }
 };
@@ -111,7 +111,7 @@ HitReaction::HitReaction(Character *o, Hit *h, const V4 *v, int animation, u8 fl
     if (animation == 0x62 || animation == 0x64) isHard = 1;
     else isHard = 0;
     if (victim) {
-        if (victim->combat_mgr) fn_8002a328(victim->combat_mgr, o);
+        if (victim->combat_mgr) CombatManager_PostShieldBashed(victim->combat_mgr, o);
     } else if (isHard == 1) {
         fn_800a0bc4(&o->walk);
     }

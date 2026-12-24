@@ -52,7 +52,7 @@ float x68;
 };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(Own *, int);
-extern "C" int fn_8007675c(char *, int, int);
+extern "C" int TextManager_FindText(char *, int, int);
 extern int sda_m6888;
 struct D_803307f8 : L1 {
     int o20, o24, o28, o2c;
@@ -75,7 +75,7 @@ D_803307f8::D_803307f8(Own *a, const S *s) {
     o2c = 0;
     int t = EntityManager_find_text_database(a, s->x3c);
     o24 = s->x50;
-    o28 = fn_8007675c(D_80361bf8, a->x3c + s->x44, t);
+    o28 = TextManager_FindText(D_80361bf8, a->x3c + s->x44, t);
     o30 = s->x54 != 0;
     o2c = a->x3c + s->x4c;
     o34 = s->x58;

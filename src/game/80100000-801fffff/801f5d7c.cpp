@@ -30,7 +30,7 @@ struct Arr { int *p; int n; Arr() { p = 0; n = 0; } };
 /* the allocators are C functions in their own sources: 8006b7dc for x28 and x30, 80049b80 for x38 (bl at +0xdc..+0x160);
    the label goes in r5 here, their sources do not read it */
 extern "C" void fn_8006b7dc(Arr *, int, const char *);
-extern "C" void fn_80049b80(Arr *, int, const char *);
+extern "C" void PtrArray_Alloc_character(Arr *, int, const char *);
 struct D_80331f98 : L1 {
     u8 b20, b21, b22; void *x24; Arr x28, x30; Arr x38; bool b40;
     D_80331f98(int *src, u8 a, u8 n, bool flag, void *h);
@@ -41,13 +41,13 @@ D_80331f98::D_80331f98(int *src, u8 a, u8 n, bool flag, void *h) : b20(a), b21(n
         fn_8006b7dc(&x28, 0x1a, "radar dot targets");
         if (flag) {
             fn_8006b7dc(&x30, 0x1a, "radar dot hp counters");
-            fn_80049b80(&x38, 0x1a, "radar dot pulse timers");
+            PtrArray_Alloc_character(&x38, 0x1a, "radar dot pulse timers");
         }
     } else {
         fn_8006b7dc(&x28, b21, 0);
         if (flag) {
             fn_8006b7dc(&x30, b21, "radar dot hp counters");
-            fn_80049b80(&x38, b21, "radar dot pulse timers");
+            PtrArray_Alloc_character(&x38, b21, "radar dot pulse timers");
         }
     }
     for (u8 i = 0; i < b21; i++) x28.p[i] = src[i];

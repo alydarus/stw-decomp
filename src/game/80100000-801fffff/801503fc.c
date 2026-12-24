@@ -12,10 +12,10 @@ extern void *sda_m7708;
 extern char D_803af484[];
 extern struct G *fn_80155e18(void);
 extern int ScaleDamageForDifficulty(struct P *, struct X *, int);
-extern void fn_800468e0(void *, int, struct X *, int);
+extern void Character_ApplyDamage(void *, int, struct X *, int);
 extern void fn_8020468c(char *, int, char *);
 extern void fn_80020d5c(struct F8 *, struct X *, int, int);
-extern void fn_80050680(struct P *, struct X *, int, float);
+extern void Character_SpawnHitEffects(struct P *, struct X *, int, float);
 extern void fn_80150518(struct O *);
 void fn_801503fc(struct O *o) {
     s8 idx = o->b38;
@@ -31,10 +31,10 @@ void fn_801503fc(struct O *o) {
     p->f24c.a4 = 1;
     p->f24d.a3 = 1;
     x = o->x4;
-    fn_800468e0(sda_m7708, ScaleDamageForDifficulty(o->x20, x, 0x14), x, 0);
+    Character_ApplyDamage(sda_m7708, ScaleDamageForDifficulty(o->x20, x, 0x14), x, 0);
     fn_8020468c(D_803af484, 0x6d, o->x4->items[1]);
     o->x20->f235.a7 = 1;
     fn_80020d5c(&o->x20->f24c, o->x4, 0xf, 0);
-    fn_80050680(o->x20, o->x4, 0, 20.0f);
+    Character_SpawnHitEffects(o->x20, o->x4, 0, 20.0f);
     fn_80150518(o);
 }

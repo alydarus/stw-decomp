@@ -39,10 +39,10 @@ extern Game D_80365d8c;
 extern GameState D_8038d3c8;
 extern DebugMenu D_803a64dc;
 extern Menus *sda_m7500;
-u8 fn_8007944c(int pad);    /* a pad is connected */
+u8 Pad_IsConnected(int pad);    /* a pad is connected */
 void Build__9DebugMenuFv(DebugMenu *);    /* Build */
 void Update__9DebugMenuFv(DebugMenu *);    /* Update */
-void fn_800d8368(Menus *);
+void PauseMenus_Update(Menus *);
 }
 /* stops the game for the debug menu */
 struct DebugPause {
@@ -57,7 +57,7 @@ struct DebugPause {
 void DebugPause::Update() {
     Game *game = &D_80365d8c;    /* the DOL loads the address before the first test (0x800e80f0) */
     if (!paused && D_803a64dc.singleStep) paused = 1;
-    if (!fn_8007944c(*game->pads->first) && !D_8038d3c8.IsOver()) {
+    if (!Pad_IsConnected(*game->pads->first) && !D_8038d3c8.IsOver()) {
         if (delay) {
             delay--;
         } else {
@@ -72,7 +72,7 @@ void DebugPause::Update() {
     }
     if (paused) {
         Update__9DebugMenuFv(&D_803a64dc);
-        fn_800d8368(sda_m7500);
+        PauseMenus_Update(sda_m7500);
         if (D_8038d3c8.IsOver()) Toggle();
     }
 }

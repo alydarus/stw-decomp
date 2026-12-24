@@ -10,7 +10,7 @@ struct GC { char p[0x7c]; int x7c; };
 extern "C" GC D_8038d3c8;
 extern "C" char D_80358f58[];
 struct SS { char p[0x1d]; u8 x1d; };
-extern "C" SS *fn_8005cf7c(void *);
+extern "C" SS *ActiveCharacters_GetPlayerStick(void *);
 extern "C" double sin(double);
 extern "C" double cos(double);
 struct P { char p[0x10]; f32 x10; };
@@ -38,7 +38,7 @@ struct O {
         return false;
     }
     bool turn(P *p) {
-        if (fn_8005cf7c(D_80358f58)->x1d || x25) {
+        if (ActiveCharacters_GetPlayerStick(D_80358f58)->x1d || x25) {
             f32 t, a;
             V4 d;
             V4 out;

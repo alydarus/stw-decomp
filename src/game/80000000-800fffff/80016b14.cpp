@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 #include "match/FP/bitf1t/act1a.h"
-extern "C" void fn_80043a44(Owner *);
+extern "C" void Character_FaceSteerPoint(Owner *);
 struct D_803118e0 : Activity { D_803118e0(Owner *o, const V4 *p); virtual void d0(); };
 D_803118e0::D_803118e0(Owner *o, const V4 *p) : Activity(o, 7) {
     o->f30c.b4 = 1;
@@ -16,7 +16,7 @@ D_803118e0::D_803118e0(Owner *o, const V4 *p) : Activity(o, 7) {
     o->v2e4.w = p->w;
     o->f308.b2 = 1;
     if (o->state != 0xb) {
-        fn_80043a44(o);
+        Character_FaceSteerPoint(o);
         loopS(o, 0xb, o->stats->speed);
     }
 }

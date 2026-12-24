@@ -6,7 +6,7 @@
  * No Xbox pair in the correspondence table. fn_x64980 is the animation start (state, time, speed, frames) of Xbox
  * 0x64980 (state, time, speed, frame count, bit 0 of the flags byte, end frame and remaining time in the same order)
  * and the loopS body of include/match/G2/act3.h. That header is not included: its callees are named stop/start and
- * its Tm is 16 bytes, while the catalogue callees fn_8007b3ec and FUN_800abb38 take the 0xd4-byte anim object at
+ * its Tm is 16 bytes, while the catalogue callees ActorAnimView_CaptureBlendPose and FUN_800abb38 take the 0xd4-byte anim object at
  * owner+0xe0. Here it runs with 0.0, 1.0 and 10 frames (the Xbox clears bit 0 when the count is 0; not reached). The two thresholds are guarded static
  * locals in the DOL (guard bytes in r13), so their initialisers were named constants, not literals (CodeWarrior does
  * not treat a const float as a constant expression for static initialisation); same shape as 800d0ec8, whose Xbox
@@ -15,7 +15,7 @@
  * GC 8007b3ec..8007b400 read the animation object through r3; 800abb48/800abb4c take two animation pointers. The helper also occurs at Xbox 0x64980.
  * The MSL sqrtf inline loads __float_nan at GC 0x804782e0.
  * GC 801ec0e4 lis r5, -0x7fb8 references __float_nan.
- * GC 801ec1f0 calls fn_8007b3ec at 8007b3ec.
+ * GC 801ec1f0 calls ActorAnimView_CaptureBlendPose at 8007b3ec.
  * GC 801ec284 calls FUN_800abb38 at 800abb38.
  */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
@@ -43,7 +43,7 @@ struct A {
 };
 
 extern "C" {
-void fn_8007b3ec(N *p);
+void ActorAnimView_CaptureBlendPose(N *p);
 void FUN_800abb38(N *p, N *q);
 void fn_801ec04c(A *a, u8 f);
 }
@@ -52,7 +52,7 @@ const f32 c_20 = 20.0f;
 const f32 c_40 = 40.0f;
 
 static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
-    if (o->anim.xd0.b0) fn_8007b3ec(&o->anim);
+    if (o->anim.xd0.b0) ActorAnimView_CaptureBlendPose(&o->anim);
     o->anim.xcc = st;
     o->anim.xb8 = t;
     o->anim.xbc = speed;

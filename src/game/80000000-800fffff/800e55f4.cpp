@@ -35,13 +35,13 @@ struct CharacterType {
 struct Pool { char p0[4]; };
 extern "C" {
 void *fn_800e7eac(u32 size, Pool *);    /* takes a block from the pool */
-u32 fn_800e7e98(u32 size);             /* what a block of this size takes from a pool */
-void fn_8007bad8(const char *, ...);
+u32 AlignUp16(u32 size);             /* what a block of this size takes from a pool */
+void Debug_Printf(const char *, ...);
 void OSPanic(const char *file, int line, const char *, ...);
 int fflush(void *);
 }
 inline void *operator new(size_t size, Pool &pool) { return fn_800e7eac(size, &pool); }
-static inline u32 PoolSize(u32 size) { return fn_800e7e98(size); }
+static inline u32 PoolSize(u32 size) { return AlignUp16(size); }
 struct Character {
     char p0[0xc4];
     int model;
@@ -475,22 +475,22 @@ void CombatManager::Build() {
                 sum += PoolSize(0x54);
                 sum += PoolSize(0x68);
             }
-            fn_8007bad8("Size of combat module: %s = %d\n", name, sum);
+            Debug_Printf("Size of combat module: %s = %d\n", name, sum);
             if (sum > max) max = sum;
         }
-        fn_8007bad8("Information: biggest combat module set is: %d bytes (this is not an assert)\n", max);
+        Debug_Printf("Information: biggest combat module set is: %d bytes (this is not an assert)\n", max);
         if (max >= 0x81c) {
-            fn_8007bad8("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
-            fn_8007bad8("ERROR: memory that will be requested of the mem pool is bigger than the pool\n");
-            fn_8007bad8("ERROR: - tell ANDY the memory pool should be THIS big: %d in PROFILE mode\n", max);
-            fn_8007bad8("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
-            fn_8007bad8("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
-            fn_8007bad8("Aborting now - even in no-debug!\n");
+            Debug_Printf("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+            Debug_Printf("ERROR: memory that will be requested of the mem pool is bigger than the pool\n");
+            Debug_Printf("ERROR: - tell ANDY the memory pool should be THIS big: %d in PROFILE mode\n", max);
+            Debug_Printf("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+            Debug_Printf("!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n");
+            Debug_Printf("Aborting now - even in no-debug!\n");
             OSPanic("combat_manager.cpp", 0x754, "Combat mem pool isn't big enough.");
         }
-        fn_8007bad8("This means that if this is the last message printed on your screen before a\ncrash, then this is NOT why the game broke, as this isn't an assert\n");
-        fn_8007bad8("So, just to clarify: this message means that your game has SUCCESSFULLY\ndecided that the amount of memory available for the 'character memory pool'\n");
-        fn_8007bad8("is enough, and so has NOT ASSERTED.  I'm glad that's cleared up\n\n");
+        Debug_Printf("This means that if this is the last message printed on your screen before a\ncrash, then this is NOT why the game broke, as this isn't an assert\n");
+        Debug_Printf("So, just to clarify: this message means that your game has SUCCESSFULLY\ndecided that the amount of memory available for the 'character memory pool'\n");
+        Debug_Printf("is enough, and so has NOT ASSERTED.  I'm glad that's cleared up\n\n");
         fflush(D_8034b3c0.x50);
     }
 }

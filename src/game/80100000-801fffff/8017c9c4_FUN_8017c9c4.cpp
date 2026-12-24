@@ -17,10 +17,10 @@ struct Shot {    /* 0x4c bytes; moved by 0x8017ba2c */
     char p3c[0x10];
 };
 extern "C" {
-void fn_800501d0(struct Character *, int, Shot *, int, int);    /* hits a character */
+void Character_TakeArrowHit(struct Character *, int, Shot *, int, int);    /* hits a character */
 void near2_8017cd40(Shot *);                                      /* ends the shot */
 }
 extern "C" void fn_8017c9c4(Shot *s, int a, struct Character *who) {
-    fn_800501d0(who, a, s, 20, 0);
+    Character_TakeArrowHit(who, a, s, 20, 0);
     near2_8017cd40(s);
 }

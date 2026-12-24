@@ -67,11 +67,11 @@ void fn_80006d58(int);
 void fn_80081278(void *);
 void fn_8020b89c(void);
 void fn_80088c8c(const char *, int);
-void fn_8007d4b0(int);
-void fn_8007df54(int);
+void RenderState_SetTevMode(int);
+void RenderState_SetTextureStages(int);
 void PSMTXConcat(char *, char *, char *);
 void GXLoadPosMtxImm(char *, int);
-void fn_8007fc88(void);
+void Renderer_DrawSortedMaterials(void);
 void GXClearVtxDesc(void);
 void GXSetVtxAttrFmt(int, int, int, int, int);
 void GXSetVtxDesc(int, int);
@@ -93,10 +93,10 @@ inline static void setMode(int m)
   {
     if (cur != 0)
     {
-      fn_8007d4b0(cur);
+      RenderState_SetTevMode(cur);
       sda_m744c = 0;
     }
-    fn_8007df54(m);
+    RenderState_SetTextureStages(m);
     sda_m744c = m;
   }
 }
@@ -137,7 +137,7 @@ void fn_80080908(void *unused1, int unused2)
     setMode(5);
     PSMTXConcat(D_803848a8, D_803180a4, buf);
     GXLoadPosMtxImm(buf, 0);
-    fn_8007fc88();
+    Renderer_DrawSortedMaterials();
     fn_80088c8c(sda2_m6f2c, 0);
   }
   if (D_803a64dc.x113 == 0)

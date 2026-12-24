@@ -96,7 +96,7 @@ void fn_8028d47c(Cutscene *t);
 void fn_8015a890(void);
 void Entity_remove_from_update_list(Cutscene *t);
 Entity *fn_80066610(Cutscene *t); /* returns what 8006a218 finds; used here at 8028d400 and 8028d420 */
-void fn_800dc268(GameState *g, Entity *e, u8 reset);
+void GameState_GoToScene(GameState *g, Entity *e, u8 reset);
 void fn_8015a880(Effect *e);
 void Entity_trigger_self(Cutscene *t);
 }
@@ -143,7 +143,7 @@ extern "C" void fn_8028d224(Cutscene *t)
     if (t->can_skip && D_80360434[0] > t->skip_time && pressed_b7(D_80365d8c.input)) {
         if (fn_80066610(t)->vf0e0()) {
             Entity *e = fn_80066610(t);
-            fn_800dc268(&D_8038d3c8, e, 0);
+            GameState_GoToScene(&D_8038d3c8, e, 0);
             if (t->end_effect)
                 fn_8015a880(t->end_effect);
             else

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char D_80361984[];
-int fn_80075044(char *, int);
+int Sections_Get(char *, int);
 void fn_8006b350(char *, int);
-void fn_8006b310(char *p, int a) { fn_8006b350(p, fn_80075044(D_80361984, a)); }
+void fn_8006b310(char *p, int a) { fn_8006b350(p, Sections_Get(D_80361984, a)); }

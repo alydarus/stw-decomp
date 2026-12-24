@@ -13,13 +13,13 @@ typedef struct A {
 typedef struct S { char p0[4]; A *owner; char p8[0x58 - 8]; BF x58; } S;
 extern const f32 sda2_m4e30, sda2_m4e2c, sda2_m4e28, sda2_m4dc4;
 extern int sda_m6630;
-void fn_8007b3ec(int *);
+void ActorAnimView_CaptureBlendPose(int *);
 void FUN_800abb38(int *, int *);
 f32 Rng_float(int *);
 void fn_8015e46c(A *, int, int);
 static inline f32 FrameT(int n) { f32 t = sda2_m4e28 * (f32)n; return t; }
 static inline void Play(A *a, int id) {
-    if (a->anim_flags.a) fn_8007b3ec(&a->anim);
+    if (a->anim_flags.a) ActorAnimView_CaptureBlendPose(&a->anim);
     a->anim_id = id;
     a->anim_time = sda2_m4e30;
     a->anim_rate = sda2_m4e2c;

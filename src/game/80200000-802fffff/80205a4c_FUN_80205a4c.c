@@ -1,5 +1,5 @@
 /* FUN_80205a4c @ 80205a4c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini 4 Neon, GPT-6.3 Astra) */
-/* Calls 80205a88 and forwards +0x34 (Color base) to 800df6a8 (SceneLighting::base/current in 800df6a8_FUN_800df6a8.cpp). */
+/* Calls 80205a88 and forwards +0x34 (Color base) to 800df6a8 (SceneLighting::base/current in 800df6a8_SceneLighting_SetBaseColour.cpp). */
 /* GC 80205194..9c passes the same base in r3 and r4. GC 80205a60 forwards both and 80205aa0 saves r4 for the fog reads. */
 #include "match/ctx.h"
 
@@ -13,11 +13,11 @@ typedef struct SceneLightingState {
 } SceneLightingState;
 
 extern char D_8038D9E0[];
-void fn_800df6a8(void *, Color *);
+void SceneLighting_SetBaseColour(void *, Color *);
 typedef struct LightingParams LightingParams;
 void fn_80205a88(SceneLightingState *, LightingParams *);
 
 void fn_80205a4c(SceneLightingState *o, LightingParams *params) {
     fn_80205a88(o, params);
-    fn_800df6a8(D_8038D9E0, &o->base);
+    SceneLighting_SetBaseColour(D_8038D9E0, &o->base);
 }

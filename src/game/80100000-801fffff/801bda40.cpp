@@ -46,7 +46,7 @@ int Rng_int(Random *, int top);
 void *fn_8015e8dc(Character *, int);
 void fn_801806ac(Link *, void *);
 void fn_80180b20(Link *, const void *);
-void fn_800e2d24(void *);
+void Highlight_StartDarken(void *);
 }
 struct Burn {
     Character *who;
@@ -155,5 +155,5 @@ void Burns::Light(Character *who, short time, float length, int by) {
     burn[count].Place(who->at);
     count++;
     who->burning = 1;
-    if (who->big) fn_800e2d24(who->burn_slot);
+    if (who->big) Highlight_StartDarken(who->burn_slot);
 }

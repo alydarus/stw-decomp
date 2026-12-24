@@ -10,19 +10,19 @@ struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void
 struct D { char p[0x40]; };
 struct O { char p[0x44]; int x44; char p48[4]; int x4c; char p50[0x60 - 0x50]; R *x60[4]; };
 extern "C" D D_803c8678;
-extern "C" void fn_800468e0(R *, int, int, int);
+extern "C" void Character_ApplyDamage(R *, int, int, int);
 extern "C" void fn_801bde3c(D *, R *);
-extern "C" void fn_800404ac(R *);
-extern "C" void fn_8004b000(E *, E *);
+extern "C" void Character_RumbleShort(R *);
+extern "C" void Character_Gib(E *, E *);
 extern "C" void fn_8015e46c(E *, int, int);
-extern "C" void fn_80021b9c(F8 *);
+extern "C" void Activities_StartFallLoop(F8 *);
 extern "C" void Activities_StartDeathStanding_v1(F8 *, E *, int);
 extern "C" void fn_8022dba8(O *, int);
 extern "C" void fn_8022da54(O *o, int i);
 static inline void kill(E *e) {
     if (e->x31a > 0) return;
     if (e->xc4 == 0x15) {
-        fn_8004b000(e, 0);
+        Character_Gib(e, 0);
         return;
     }
     fn_8015e46c(e, 0x11, -1);
@@ -31,7 +31,7 @@ static inline void kill(E *e) {
         f->a1 = 1;
         f->a4 = 1;
         f[1].a3 = 1;
-        if (e->f234.a0) fn_80021b9c(f);
+        if (e->f234.a0) Activities_StartFallLoop(f);
         else Activities_StartDeathStanding_v1(f, e, 0);
     }
 }
@@ -40,15 +40,15 @@ void fn_8022da54(O *o, int i) {
     switch (o->x4c) {
     case 0:
     case 1:
-        fn_800468e0(e, o->x44, 0, 1);
+        Character_ApplyDamage(e, o->x44, 0, 1);
         fn_801bde3c(&D_803c8678, o->x60[i]);
         break;
     case 2:
-        fn_800468e0(e, o->x44, 0, 1);
+        Character_ApplyDamage(e, o->x44, 0, 1);
         fn_801bde3c(&D_803c8678, o->x60[i]);
         break;
     }
-    if (e->v44()) fn_800404ac(e);
+    if (e->v44()) Character_RumbleShort(e);
     kill((E *)e);
     fn_8022dba8(o, i);
 }

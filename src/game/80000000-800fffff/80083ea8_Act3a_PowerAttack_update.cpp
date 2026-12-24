@@ -34,13 +34,13 @@ struct Act3a_PowerAttack : Activity {    /* vtable 0x8031820c */
     int x10;
 };
 extern "C" {
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 }
 /* same inline as in 80082658 */
 static inline f32 FrameTime(int frame) { return 0.05f * (f32)frame; }
 static inline void Play(Actor *a, int motion, int loop) {
-    if (a->anim_flags.b7) fn_8007b3ec(a->timer);
+    if (a->anim_flags.b7) ActorAnimView_CaptureBlendPose(a->timer);
     a->motion = motion;
     a->time = 0.0f;
     a->rate = 1.0f;

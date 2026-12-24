@@ -99,11 +99,11 @@ void fn_8014a9ec(R *, int);
 void fn_8014adc0(R *);
 void fn_8014ad6c(R *, u8);
 void fn_8014aef8(R *);
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 void fn_802556a0(char *, int);
 void fn_8020468c(char *, int, f32 *);
-void fn_800494d0(A *, int, int);
+void Character_ChangeType(A *, int, int);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
 f32 fabsf_ptr(f32 *);
@@ -117,7 +117,7 @@ int fn_80247450(void *, A *, int, f32);
 }
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(A *e, int id, u8 loop) {
-    if (e->f1b0.a0) fn_8007b3ec(e->xe0);
+    if (e->f1b0.a0) ActorAnimView_CaptureBlendPose(e->xe0);
     e->anim_id = id;
     e->anim_time = 0.0f;
     e->anim_rate = 1.0f;
@@ -256,9 +256,9 @@ D_80323a4c::D_80323a4c(A *a, u8 p3, u8 p4, s8 p5, int p6) : Activity(a, 0x97) {
             fn_802556a0(D_80448bc0, 1);
             if (a->char_type == CT_HYDRA) {
                 fn_8020468c(D_803af484, 0x6b, &a->x14);
-                fn_800494d0(a, 0x44, 0);
+                Character_ChangeType(a, 0x44, 0);
             } else if (a->char_type == CT_HYDRA_MOTHERHEAD) {
-                fn_800494d0(a, 0x27, 0);
+                Character_ChangeType(a, 0x27, 0);
                 fn_8020468c(D_803af484, 0x6c, &a->x14);
             }
         }

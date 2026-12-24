@@ -13,14 +13,14 @@ typedef struct { char p[0xc]; int font; } TextManager;    /* 800731bc */
 extern TextManager D_80361bf8;
 extern int D_8035b330[];
 extern G D_803a64dc;
-extern void fn_800765fc(void *, int, int);
-extern void fn_8007772c(f32, f32);
-extern int FUN_80077eb8(int, char *, V4 *, R *, int *, int, int, f32, f32);
-extern void fn_80077738(void);
+extern void TextManager_RemoveText(void *, int, int);
+extern void Font_SetVerticalClip(f32, f32);
+extern int Font_PrintText(int, char *, V4 *, R *, int *, int, int, f32, f32);
+extern void Font_ResetVerticalClip(void);
 static inline void show(Item *e, u8 v) {
     e->shown = v;
     if (e->handle != -1) {
-        fn_800765fc(&D_80361bf8, e->handle, 0);
+        TextManager_RemoveText(&D_80361bf8, e->handle, 0);
         e->handle = -1;
     }
     if (e->text && e->shown && !D_803a64dc.x65) {
@@ -33,13 +33,13 @@ static inline void show(Item *e, u8 v) {
         c.z = e->c.z;
         c.w = e->c.w;
         a = (e->size) / 2.0f;
-        fn_8007772c(1.0f + (c.y - a), c.y + (f32)e->r.h - a - 2.0f);
+        Font_SetVerticalClip(1.0f + (c.y - a), c.y + (f32)e->r.h - a - 2.0f);
         col = D_8035b330[0x3ee0 / 4];
         r = e->r;
         c.y = c.y - e->scroll;
         r.h = 0x1e0;
-        e->handle = FUN_80077eb8(D_80361bf8.font, e->text, &c, &r, &col, 0, 2, e->size, 0.0f);
-        fn_80077738();
+        e->handle = Font_PrintText(D_80361bf8.font, e->text, &c, &r, &col, 0, 2, e->size, 0.0f);
+        Font_ResetVerticalClip();
     }
 }
 void Stop__8MessagesFv(Menu *m) {

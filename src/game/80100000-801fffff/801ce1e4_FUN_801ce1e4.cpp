@@ -81,7 +81,7 @@ f32 fabsf_ptr(f32 *p);
 void SetMoveGoal__8ActivityFRC4Vec4(D *a, const V4 &v);
 /* Xbox 0x133e50 is called on the manager with the index and the owner entity (ret 8, 0x6bd12) */
 void EntityManager_trigger(char *m, int idx, Owner *o);
-void fn_800494d0(Owner *o, int a, int b);
+void Character_ChangeType(Owner *o, int a, int b);
 /* Xbox 0xa07e0 is a method of owner+0x3a0 with one argument (ret 4) and the caller passes 1 (0x6bd36); GC passes 1 in r4 */
 void Health_break_shield(Health *h, int a);
 /* Xbox 0xa0d80 is a method of the same owner+0x3a0 field */
@@ -118,7 +118,7 @@ extern "C" void FUN_801ce1e4(D *a) {
             a->x20 = 2;
             turn = 0;
             EntityManager_trigger(D_8035b330, a->x18, a->owner);
-            fn_800494d0(a->owner, a->x1c, 1);
+            Character_ChangeType(a->owner, a->x1c, 1);
             Health_break_shield(&a->owner->health, 1);
             SetTypeFromOwner__7TacticsFv(&a->owner->health);
             a->owner->flags5d0.b3 = 0;

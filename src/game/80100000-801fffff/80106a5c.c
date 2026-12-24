@@ -8,7 +8,7 @@ extern void fn_80007fb4(Str *, int);
 extern u16 *fn_80008ab0(Str *);
 extern u8 fn_80106654(Str *);
 extern u8 fn_80107490(void *, Str *);
-extern void fn_8007bc74(int, const char *, ...);
+extern void Debug_PrintFileMessage(int, const char *, ...);
 extern char D_802fa548[];
 int fn_80106a5c(void *o, Str *name) {
     Str t1;
@@ -31,7 +31,7 @@ int fn_80106a5c(void *o, Str *name) {
             d++;
             s++;
         }
-        fn_8007bc74(1, D_802fa548 + 0x211, buf);
+        Debug_PrintFileMessage(1, D_802fa548 + 0x211, buf);
         return 0;
     }
     return 1;

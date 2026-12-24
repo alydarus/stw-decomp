@@ -15,7 +15,7 @@ struct AnimPlayer {
     char p0[0xa8]; AnimSet *set; char pac[8];
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
-extern "C" void fn_8007b3ec(AnimPlayer *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 struct Character {
@@ -29,7 +29,7 @@ struct Character {
     Bits flags308; char p309[3]; Bits state30c; char p30d[0xd]; s16 health_hp; char p31c[0x30];
     int health_mode; char p350[0x27c]; int x5cc; Bits flags5d0;
     void Play(int id, f32 speed, bool loop) {
-        if (anim.flags.b7) fn_8007b3ec(&anim);
+        if (anim.flags.b7) ActorAnimView_CaptureBlendPose(&anim);
         anim.id = id;
         anim.time = 0.0f;
         anim.speed = speed;

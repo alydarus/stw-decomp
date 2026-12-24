@@ -6,7 +6,7 @@
    8019ad50 prints its counts as "Torches", and its loader 800dcd00 is in "torch_effects.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
    The float goes on to 800dd374, which reads it at 800dd3b0.
-   The effect comes back by value: fn_800dd128 builds it on its own stack and copies it to the address in r3.
+   The effect comes back by value: TorchEffects_Add builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
    Array has operator[]: the original adds the index to the table first and keeps 0xc and 0x7dc apart, as in 80194014.
    name has the size used in 801956f0, which ends the same way. */
@@ -30,7 +30,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect fn_800dd128(void *, const Vec4 *, float);
+extern "C" Effect TorchEffects_Add(void *, const Vec4 *, float);
 /* writes the name of the effect type into the buffer */
 extern "C" void fn_80193aec(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -55,7 +55,7 @@ inline int EffectTable::Add(const Effect *e) {
 }
 extern "C" int fn_80194d78(EffectTable *o, const Vec4 *at, float size) {
     if (o->torch && 500 - o->count >= 1) {
-        const Effect &e = fn_800dd128(o->torch, at, size);
+        const Effect &e = TorchEffects_Add(o->torch, at, size);
         if (e.system) return o->Add(&e);
     }
     return -1;

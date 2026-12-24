@@ -10,7 +10,7 @@ struct E { char p[8]; W *x8; u8 bc; char pd[7]; M *x14; char p18[0x54 - 0x18]; u
 struct O { char p[0x80]; int x80; u8 b84; };
 extern "C" E *D_8038d280[];
 extern "C" void fn_801cfc08(O *);
-extern "C" void fn_800d9660(E *);
+extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(W **);
 static inline void set(V4 *p, float x, float y, float z, float w) { p->x = x; p->y = y; p->z = z; p->w = w; }
 extern "C" void fn_8022d080(O *o) {
@@ -18,7 +18,7 @@ extern "C" void fn_8022d080(O *o) {
     fn_801cfc08(o);
     if (o->b84) {
         E *e = (E *)((char *)D_8038d280[0] + o->x80 * 0xa4);
-        fn_800d9660(e);
+        RigidBody_Reset(e);
         e->b54 = 1;
         e->b55 = 1;
         fn_8015f5b0(&e->x8);

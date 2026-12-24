@@ -25,7 +25,7 @@ struct MI {
 extern "C" char *sda_m7538;
 extern "C" char *sda_m69c0;
 extern "C" float sda_m7528;
-extern "C" char *fn_80071b28(char *, V4 *, V4 *, float *);
+extern "C" char *Grid_GetHeightAndNormal(char *, V4 *, V4 *, float *);
 extern "C" u8 fn_80085eb8(char *, V4 *, V4 *, HT *, int, float);
 extern "C" void fn_8021fbc4(char *, void *, void *, C4 *);
 extern "C" double cos(double);
@@ -101,7 +101,7 @@ extern "C" bool fn_80247fb4(O *o, int unused, float dt) {
                         pos.y = p->pos.y;
                         pos.z = p->pos.z;
                         pos.w = p->pos.w;
-                        r = fn_80071b28(sda_m7538, &pos, &tmp, &h);
+                        r = Grid_GetHeightAndNormal(sda_m7538, &pos, &tmp, &h);
                         if (pos.y < h) {
                             hit.x = pos.x;
                             hit.y = h + 0.1f;

@@ -108,11 +108,11 @@ double cos(double);
 double sin(double);
 void WeaponVolume_world_points_single(int *, Matrix *, Matrix *);
 void WeaponVolume_world_points(int *, int, Matrix *, Matrix *);
-u8 fn_800266b0(void *, Fighter *, Matrix *);
+u8 CombatActivity_HitObjects(void *, Fighter *, Matrix *);
 u8 fn_80023f6c(HitList *, Fighter *);
-void fn_80023fa4(HitList *, Fighter *);
+void HitList_Add(HitList *, Fighter *);
 float fabsf_ptr(float *);
-u8 fn_80048a60(Fighter *, Vec4 *, Vec4 *, float);
+u8 Character_IsInHalfCircle(Fighter *, Vec4 *, Vec4 *, float);
 int Character_TakeMeleeHit(Fighter *, Fighter *, int);
 void fn_801dded4(Swing *, Fighter *);
 int fn_801dda74(Swing *s, int unused);
@@ -164,7 +164,7 @@ int fn_801dda74(Swing *s, int unused) {
         if (weapon == 60) WeaponVolume_world_points_single(&me->weapon, &tip, JointOf(me, k, D_80351b98[me->weapon]));
         else WeaponVolume_world_points(&me->weapon, weapon, &tip, JointOf(me, k, D_80351b98[weapon]));
     }
-    fn_800266b0(s->sweep, s->owner, &tip);
+    CombatActivity_HitObjects(s->sweep, s->owner, &tip);
     {
         reach = Sqrt(GroundDistSq(tip.row[0], s->owner));
     }
@@ -178,8 +178,8 @@ int fn_801dda74(Swing *s, int unused) {
         drop = s->owner->y - other->y;
         if (fabsf_ptr(&drop) > 1.5f) continue;
         if (s->struck.count >= 5) continue;
-        if (!fn_80048a60(other, &from, &facing, reach)) continue;
-        fn_80023fa4(&s->struck, other);
+        if (!Character_IsInHalfCircle(other, &from, &facing, reach)) continue;
+        HitList_Add(&s->struck, other);
         if (other->flags5d0.b2 || (other->power != 0 && other->flags5d0.b1 && other->power->guard != 0)) {
             fn_801dded4(s, other);
             result = 0;

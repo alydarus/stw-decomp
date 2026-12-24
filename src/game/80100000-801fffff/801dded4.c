@@ -65,7 +65,7 @@ static inline S *qalloc(Q *q, int k) {
         i++;
         if (i == 10) i = 0;
     } while (i != st);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }

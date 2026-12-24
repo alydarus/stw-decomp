@@ -28,7 +28,7 @@ static float D_fc[4];
 #define outTarget (*(V4 *)D_fc)
 extern "C" {
 void MoveOff__5ChaseFP4Vec3Ucf(O *, V4 *, u8, float);
-void fn_80020294(Ctl *, V4 *);
+void Activities_StartCharge_v2(Ctl *, V4 *);
 void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c);
 }
 static inline void flags(Ctl &k) { k.x0.b1 = 1; k.x0.b4 = 1; k.x1.b3 = 1; }
@@ -47,5 +47,5 @@ void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c) {
     V4 v;
     Copy(&v, (V4 *)b);
     MoveOff__5ChaseFP4Vec3Ucf(o, &v, c, -8.0f);
-    fn_80020294(&o->x2c->activity, &v);
+    Activities_StartCharge_v2(&o->x2c->activity, &v);
 }

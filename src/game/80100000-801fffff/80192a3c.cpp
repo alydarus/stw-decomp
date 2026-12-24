@@ -45,7 +45,7 @@ static inline void scpy(char *d, const char *s) { while ((*d++ = *s++) != 0) ; }
 struct Ent;
 struct Cfg { struct Res *res; };
 struct Prof { char p0[0x24]; char dir[1]; };
-extern "C" Prof *fn_80075154(void *);
+extern "C" Prof *Sections_GetCurrent(void *);
 /* particle library (0x1c bytes) */
 struct X {
     char p0[6];
@@ -104,12 +104,12 @@ struct E32 : Fx { int x4; MA m; char p2c[0x20]; int x4c; E32() { x4c = 0;} virtu
 extern "C" {
 void fn_801a4b94(E00 *o, u16 key, X *lib, struct D44 *d);
 void fn_8019ad28(struct EffectTable *o);
-void fn_800b8704(E01 *o, u16 key, const Cfg *cfg);
+void DustEffects_Init(E01 *o, u16 key, const Cfg *cfg);
 void fn_802887c8(E02 *o, u16 key, const Cfg *cfg);
 void fn_8021ff90(E03 *o, u16 key, const Cfg *cfg);
 void fn_802086cc(E04 *o, u16 key, const Cfg *cfg);
 void fn_801a181c(E05 *o, u16 key, const Cfg *cfg);
-void fn_800dcd00(E06 *o, u16 key, const Cfg *cfg);
+void TorchEffects_Init(E06 *o, u16 key, const Cfg *cfg);
 void fn_8019d244(E07 *o, u16 key, const Cfg *cfg);
 void fn_801fe014(E08 *o, u16 key, const Cfg *cfg);
 void fn_8020e748(E09 *o, u16 key, const Cfg *cfg);
@@ -120,7 +120,7 @@ void fn_8019f480(E14 *o, u32 key, const Cfg *cfg);
 void fn_801a3474(E16 *o, int key, const Cfg *cfg);
 void fn_80293170(E17 *o, u16 key, const Cfg *cfg);
 void fn_801c2464(E19 *o, int key, const Cfg *cfg);
-void fn_800e3704(E20 *o, int key, const Cfg *cfg);
+void LadonEffects_Init(E20 *o, int key, const Cfg *cfg);
 void fn_801c0208(E22 *o, int key, const Cfg *cfg);
 void fn_80243b78(E24 *o, u16 key, const Cfg *cfg);
 void fn_80225420(E25 *o, u16 key, const Cfg *cfg);
@@ -179,7 +179,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
             Res *res = d->cfg.res;
             if (o->sampledData == 0) {
                 char dir[0x100];
-                if (fn_80075154(D_80361984)) scpy(dir, fn_80075154(D_80361984)->dir);
+                if (Sections_GetCurrent(D_80361984)) scpy(dir, Sections_GetCurrent(D_80361984)->dir);
                 else scpy(dir, "");
                 strcat(dir, "particles\\");
                 o->sampledData = new X;
@@ -196,7 +196,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
         }
         case 1:
             o->dust = new E01;
-            fn_800b8704(o->dust, key, cfg);
+            DustEffects_Init(o->dust, key, cfg);
             break;
         case 2:
             o->powerdust = new E02;
@@ -216,7 +216,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
             break;
         case 6:
             o->torch = new E06;
-            fn_800dcd00(o->torch, key, cfg);
+            TorchEffects_Init(o->torch, key, cfg);
             break;
         case 7:
             o->impact = new E07;
@@ -268,7 +268,7 @@ extern "C" void fn_80192a3c(EffectTable *o, const S18 *p) {
             break;
         case 20:
             o->ladon = new E20;
-            fn_800e3704(o->ladon, key, cfg);
+            LadonEffects_Init(o->ladon, key, cfg);
             break;
         case 22:
             o->bloodgush = new E22;

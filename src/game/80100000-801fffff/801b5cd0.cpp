@@ -213,7 +213,7 @@ u8 neg_minus_one(int, int);
 
 void fn_80194014(int, int *, int);
 
-void fn_800e0794(void *, s8);
+void Lights_TurnOff(void *, s8);
 
 u8 fn_80264810(R *);
 
@@ -221,7 +221,7 @@ void fn_8018109c(H *);
 
 void fn_8015a14c(int, O *, int);
 
-void fn_800714f0(int, O *, float, int, V3 *, int, int, int);
+void Grid_Blast(int, O *, float, int, V3 *, int, int, int);
 
 }
 
@@ -275,7 +275,7 @@ static inline void Rel(M *m, O *o, void *pool) {
 
     if (o->slot != -1) {
 
-        fn_800e0794(pool, o->slot);
+        Lights_TurnOff(pool, o->slot);
 
         o->slot = -1;
 
@@ -363,7 +363,7 @@ extern "C" void fn_801b5cd0(M *m) {
 
                 v.z = 2.0f;
 
-                fn_800714f0(sda13_m7538, o, 10.0f, 500, &v, 1, o->owner->g(), 1);
+                Grid_Blast(sda13_m7538, o, 10.0f, 500, &v, 1, o->owner->g(), 1);
 
             }
 

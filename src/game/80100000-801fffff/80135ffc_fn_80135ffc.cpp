@@ -58,7 +58,7 @@ struct Seek {
 
 extern "C" {
 extern int sda_m7030;
-void fn_80020a5c(Activity *anim, int clip, const V4 *slot, f32 speed, f32 blend);
+void Activities_StartCircleTarget(Activity *anim, int clip, const V4 *slot, f32 speed, f32 blend);
 void Face__4WalkFP5ActorPC2V3if(void *mgr, Body *b, V4 *at, int mode, f32 radius);
 bool fn_80135ffc(Seek *o, u8 quiet);
 }
@@ -111,7 +111,7 @@ bool fn_80135ffc(Seek *o, u8 quiet)
             fire = 0;
             if (st != 0x4f || o->last != o->speed) {
                 if (o->busy == 0) {
-                    fn_80020a5c(&o->body->activity, o->clip, &o->brain->target_pos, o->speed, 0.5f * o->radius);
+                    Activities_StartCircleTarget(&o->body->activity, o->clip, &o->brain->target_pos, o->speed, 0.5f * o->radius);
                     o->last = o->speed;
                     o->b66.b1 = 1;
                 } else {

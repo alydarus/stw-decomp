@@ -11,8 +11,8 @@ struct Character { char p[0x14]; V4 pos; char p24[0xc4 - 0x24]; int char_type; c
 struct Activity { int x0; struct Character *owner; int id; char *vt; int x10; int saved_mode; };
 extern char D_8031bb44[];
 extern void *sda_m7538;
-extern void fn_800563b8(struct Character *);
-extern void fn_8005fe0c(void *, V4 *);
+extern void Character_ShowWeapon(struct Character *);
+extern void Grid_DropPointToFloor(void *, V4 *);
 extern void ClearFlag42__7TacticsFv(struct Health *);
 extern void __dt__8ActivityFv(struct Activity *, int);
 struct Activity *fn_800a80fc(struct Activity *p) {
@@ -24,12 +24,12 @@ struct Activity *fn_800a80fc(struct Activity *p) {
         p->owner->f236.a2 = 1;
         p->owner->f236.a6 = 0;
         p->owner->f5d1.a2 = 0;
-        if (p->owner->char_type == 0) fn_800563b8(p->owner);
+        if (p->owner->char_type == 0) Character_ShowWeapon(p->owner);
         t.x = p->owner->pos.x;
         t.y = p->owner->pos.y;
         t.z = p->owner->pos.z;
         t.w = p->owner->pos.w;
-        fn_8005fe0c(sda_m7538, &t);
+        Grid_DropPointToFloor(sda_m7538, &t);
         p->owner->health.mode = p->saved_mode;
         if (p->owner->health.stats->f79.a4) ClearFlag42__7TacticsFv(&p->owner->health);
         __dt__8ActivityFv(p, 0);

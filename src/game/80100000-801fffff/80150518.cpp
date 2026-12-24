@@ -5,7 +5,7 @@
 #include "match/G2/act3.h"
 #include "match/G3/hnd.h"
 static inline void loopN(Owner *o, int st, int k) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f;

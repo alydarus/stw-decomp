@@ -24,16 +24,16 @@ struct Fall : Activity {
     Fall(Character *a);
     virtual void Update();
 };
-extern "C" void fn_80046410(Character *);
-extern "C" void fn_800b2230(Fall *);      /* picks the fall animation */
+extern "C" void Character_Revive(Character *);
+extern "C" void Activity_GetUp_PlayGetUp(Fall *);      /* picks the fall animation */
 Fall::Fall(Character *a) : Activity(a, 0x49) {
     a->f30c.b6 = 1;
     f1 = 0;
     f2 = 0;
-    fn_80046410(a);
+    Character_Revive(a);
     a->f234.b1 = 1;
     a->f234.b0 = 0;
     a->f236.b2 = 1;
     a->f236.b5 = 1;
-    fn_800b2230(this);
+    Activity_GetUp_PlayGetUp(this);
 }

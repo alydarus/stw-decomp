@@ -11,10 +11,10 @@ struct A { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 struct O { u16 h; char p2[2]; A *owner; int id; void *xc; };
 struct OB { F8 b; };
 extern "C" char D_80311958[], D_8031c0a0[];
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_8015e46c(A *, int, int);
-extern "C" void fn_800404ac(A *);
+extern "C" void Character_RumbleShort(A *);
 static inline void init(O *o, A *a, int z, int one, int n, char *vt) {
     o->xc = D_80311958;
     o->h = __rlwimi(o->h, z, 13, 18, 18);
@@ -34,7 +34,7 @@ static inline void init(O *o, A *a, int z, int one, int n, char *vt) {
 extern "C" O *__ct__17Activity_800b51c4FP9Character(O *o, A *a) {
     int k;
     init(o, a, 0, 1, 0xc4, D_8031c0a0);
-    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = 1;
     a->anim_time = 0.0f;
     a->anim_rate = 1.0f;
@@ -49,6 +49,6 @@ extern "C" O *__ct__17Activity_800b51c4FP9Character(O *o, A *a) {
     }
     FUN_800abb38(a->anim, a->anim);
     fn_8015e46c(a, 0xf, -1);
-    if (a->test()) fn_800404ac(a);
+    if (a->test()) Character_RumbleShort(a);
     return o;
 }

@@ -17,7 +17,7 @@ typedef struct Actbc {
     u8 finish;
     u8 loaded;
 } Actbc;
-void fn_8007b3ec(u8 *);
+void ActorAnimView_CaptureBlendPose(u8 *);
 void FUN_800abb38(u8 *, u8 *);
 void fn_801da584(void);
 void fn_801aeeac(void);
@@ -41,7 +41,7 @@ void fn_801da5ec(Actbc *p) {
             fn_801da984(p);
             q = p->owner;
             clip = p->slot + 0x180;
-            if (q->anim_flags.b0 != 0) fn_8007b3ec(q->anim);
+            if (q->anim_flags.b0 != 0) ActorAnimView_CaptureBlendPose(q->anim);
             q->anim_id = clip;
             q->anim_time = 0.0f;
             q->anim_rate = 1.0f;

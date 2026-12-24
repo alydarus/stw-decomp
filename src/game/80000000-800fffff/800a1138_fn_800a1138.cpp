@@ -13,7 +13,7 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
 extern "C" {
-void fn_8007bad8(const char *fmt, ...);
+void Debug_Printf(const char *fmt, ...);
 s32 fn_8007bb7c(void);
 }
 
@@ -92,7 +92,7 @@ struct NoteRing {
             if (at == 10)
                 at = 0;
         } while (at != first);
-        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+        Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
         fn_8007bb7c();
         return 0;
     }

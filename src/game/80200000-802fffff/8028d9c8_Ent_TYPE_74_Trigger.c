@@ -8,8 +8,8 @@ typedef struct Entity_80340028 {
     int x14;
 } Entity_80340028;
 extern char D_8038D3C8[];
-void fn_800dc3bc(void *, int);
+void GameState_MissionSuccess(void *, int);
 
 void fn_8028d9c8(Entity_80340028 *e) {
-    fn_800dc3bc(D_8038D3C8, e->x14);
+    GameState_MissionSuccess(D_8038D3C8, e->x14);
 }

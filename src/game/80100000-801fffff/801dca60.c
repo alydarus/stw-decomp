@@ -25,7 +25,7 @@ extern void fn_801dcd14(Walk *, V4 *, Anim *, V3 *);
 extern double cos(double);
 extern double sin(double);
 extern void SetMoveGoal__8ActivityFRC4Vec4(Walk *, V3 *);
-extern void fn_80023978(Walk *, float);
+extern void CombatActivity_TurnTo(Walk *, float);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
 static inline void sub(V4 *d, const V4 *a, const V4 *b, float w) { set4(d, a->x - b->x, a->y - b->y, a->z - b->z, w); }
@@ -93,6 +93,6 @@ void fn_801dca60(Walk *o) {
     }
     {
         Unit *g = o->target;
-        if (g && o->x3a.a4) fn_80023978(o, atan2(g->pos.x - o->unit->pos.x, g->pos.z - o->unit->pos.z));
+        if (g && o->x3a.a4) CombatActivity_TurnTo(o, atan2(g->pos.x - o->unit->pos.x, g->pos.z - o->unit->pos.z));
     }
 }

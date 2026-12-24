@@ -52,7 +52,7 @@ extern E12 D_8033dd4c[];
 extern E24 D_8033dd94[];
 extern Gm *sda_m62a8;
 extern Mg *sda_m69c0;
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 extern int fn_802638ac(void *, int, f32, Owner *);
 extern int fn_80259338(A *, int, f32);
@@ -69,7 +69,7 @@ inline static void init0(A *s, Owner *o, int z, int one)
 }
 inline static void play(Owner *a, int s, f32 t, f32 r, u8 loop)
 {
-    if (a->f1b0.a0) fn_8007b3ec(a->xe0);
+    if (a->f1b0.a0) ActorAnimView_CaptureBlendPose(a->xe0);
     a->state = s;
     a->anim_time = t;
     a->anim_rate = r;

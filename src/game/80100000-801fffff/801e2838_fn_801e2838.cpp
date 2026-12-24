@@ -26,7 +26,7 @@
 
 extern "C" {
 extern u32 D_8038ca98[];
-void fn_8007bad8(const char *fmt, ...);
+void Debug_Printf(const char *fmt, ...);
 s32 fn_8007bb7c(void);
 void fn_800a0798(char *health, u8 a, u8 b);
 }
@@ -97,7 +97,7 @@ struct NoteRing {
             if (at == 10)
                 at = 0;
         } while (at != first);
-        fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
+        Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++"
                     "Failed to find a message??????\n");
         fn_8007bb7c();
         return 0;

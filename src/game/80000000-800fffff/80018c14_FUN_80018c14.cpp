@@ -14,10 +14,10 @@ struct Activity {
     char p8[0x21 - 0x8];
     u8 x21;
 };
-extern "C" void fn_800434c0(Character *, u8, f32);
-extern "C" void fn_800436a0(Character *, u8, f32);
+extern "C" void Character_TurnStep(Character *, u8, f32);
+extern "C" void Character_TurnStepSmooth(Character *, u8, f32);
 /* turns the owner by one step; caller 800183d4 passes the angle */
 extern "C" void fn_80018c14(Activity *a, f32 turn) {
-    if (a->x21) fn_800436a0(a->owner, 1, turn);
-    else fn_800434c0(a->owner, 1, turn);
+    if (a->x21) Character_TurnStepSmooth(a->owner, 1, turn);
+    else Character_TurnStep(a->owner, 1, turn);
 }

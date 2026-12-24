@@ -7,13 +7,13 @@ typedef unsigned int u32;
 typedef float f32;
 struct Texts { char p0[0x3c]; };    /* fonts and text databases, see 0x800765fc */
 extern "C" Texts D_80361BF8;
-extern "C" void fn_800765fc(Texts *, int handle, u32 font);    /* gives a text sprite back */
+extern "C" void TextManager_RemoveText(Texts *, int handle, u32 font);    /* gives a text sprite back */
 /* a text sprite, -1: none */
 struct TextHandle {
     int id;
     void Release() {
         if (id != -1) {
-            fn_800765fc(&D_80361BF8, id, 0);
+            TextManager_RemoveText(&D_80361BF8, id, 0);
             id = -1;
         }
     }

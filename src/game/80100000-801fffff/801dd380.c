@@ -37,12 +37,12 @@ static inline f32 My_sqrtf(f32 x) {
 }
 typedef struct { char p[0x18]; float pos_y; char p1c[0x24 - 0x1c]; V4 v; } E;
 typedef struct { int x0; E *owner; char p8[0x70 - 8]; float x70; float x74; } O;
-extern void fn_8004f4b8(E *, float);
+extern void Character_TakeFallDamage(E *, float);
 static inline void set3(V4 *d, float x, float y, float z) {
     float w;    /* ORIGINAL READS UNSET VALUE: the only caller 801dc768 loads no float; the DOL stores a never-written f4 */
     d->x = x; d->y = y; d->z = z; d->w = w; }
 void fn_801dd380(O *o) {
     float v = o->x70;
     set3(&o->owner->v, 0.0f, -30.0f * ((-v - My_sqrtf(v * v - -60.0f * (o->x74 - o->owner->pos_y))) / -30.0f) + o->x70, 0.0f);
-    fn_8004f4b8(o->owner, 0.0f);
+    Character_TakeFallDamage(o->owner, 0.0f);
 }

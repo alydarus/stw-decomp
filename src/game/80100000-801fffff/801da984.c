@@ -28,8 +28,8 @@ extern Pth **sda13_m7790;
 extern const float sda2_m4bf0;
 void memset(void *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(Self *, V3 *);
-int fn_8003b3a8(u32, int);
-void fn_800461a8(Obj *, V3 *, int);
+int BattleTable_FindAnimFile(u32, int);
+void Character_SnapToGround(Obj *, V3 *, int);
 void __construct_array(void *, void *, int, int, int);
 int strncmp(char *, char *, int);
 int strlen(char *);
@@ -153,7 +153,7 @@ void fn_801da984(Self *self)
                 p++; k++;
                 do { k++; p++; } while (k < len);
             }
-            fn_800461a8(self->obj, (V3 *)&v, 0);
+            Character_SnapToGround(self->obj, (V3 *)&v, 0);
             {
                 Obj *o = self->obj;
                 o->b234.b7 = 1;
@@ -188,7 +188,7 @@ void fn_801da984(Self *self)
             }
         }
         {
-            short id = fn_8003b3a8(self->obj->char_type, CUTSCENE_CLIP + self->idx);
+            short id = BattleTable_FindAnimFile(self->obj->char_type, CUTSCENE_CLIP + self->idx);
             b = sda13_m7790[id];
         }
         b->xe = flag & 1;

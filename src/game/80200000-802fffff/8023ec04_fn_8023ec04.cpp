@@ -9,7 +9,7 @@
 struct G_803a7b14 { char p0[0x1c]; int x1c; };
 extern G_803a7b14 D_803a7b14;
 extern char D_8030af08[];
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 
 extern "C" void fn_8023ec04(ReplayController *r) {
     r->header = (ReplayHeader *)r->buffer;    /* the header is at the start of the buffer */
@@ -22,5 +22,5 @@ extern "C" void fn_8023ec04(ReplayController *r) {
     r->pos = 0x10;
     r->x220 = 0;
     D_803a7b14.x1c = r->header->checkpoint;
-    fn_8007bad8(D_8030af08 + 0x221, r->header->checkpoint);
+    Debug_Printf(D_8030af08 + 0x221, r->header->checkpoint);
 }

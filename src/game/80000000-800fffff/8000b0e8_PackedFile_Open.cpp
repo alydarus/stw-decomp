@@ -64,7 +64,7 @@ extern "C" E *fn_8000d31c(void *, K *);
 extern "C" char *fn_8000e8bc(char **, char **);
 extern "C" u32 fn_8000a61c(char *, int, FR *);
 extern "C" void CopyBytes(void *, const void *, int);
-extern "C" char *fn_80075154(void *);
+extern "C" char *Sections_GetCurrent(void *);
 extern "C" int DVDConvertPathToEntrynum(char *);
 extern "C" int DVDFastOpen(int, FR *);
 extern "C" void DVDClose(FR *);
@@ -157,8 +157,8 @@ u8 PackedFile::Open(const u16 *wname) {
     char *n5 = name + 5;
     if (!fn_802cd05c(n5, "CUTSCENE") && !fn_802cd05c(n5, ".PSS") && !fn_802cd05c(n5, ".PAK")) {
         char *lst = path + 9;
-        if (fn_80075154(D_80361984)) {
-            scpy(path, fn_80075154(D_80361984) + 0x24);
+        if (Sections_GetCurrent(D_80361984)) {
+            scpy(path, Sections_GetCurrent(D_80361984) + 0x24);
         } else {
             scpy(path, "");
         }

@@ -9,8 +9,8 @@ typedef struct PlayerProgress { char p0[8]; f32 timers[6]; } PlayerProgress;
 typedef struct Character { char p0[0xbc]; PlayerProgress *progress; } Character;
 struct SceneLighting;
 extern "C" SceneLighting D_8038d9e0;
-extern "C" void fn_800df784(SceneLighting *);
+extern "C" void SceneLighting_StartRage(SceneLighting *);
 extern "C" void Character_RagePickup(Character *c) {
     c->progress->timers[1] = 30.0f;
-    fn_800df784(&D_8038d9e0);
+    SceneLighting_StartRage(&D_8038d9e0);
 }

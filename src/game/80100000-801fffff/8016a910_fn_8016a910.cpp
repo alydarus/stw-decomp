@@ -102,11 +102,11 @@ struct T_8016a910 {
 extern "C" {
 extern S_80358f58 D_80358f58;
 extern S_80365d8c D_80365d8c;
-S_ret_8005cf7c *fn_8005cf7c(S_80358f58 *);
+S_ret_8005cf7c *ActiveCharacters_GetPlayerStick(S_80358f58 *);
 }
 
 extern "C" void fn_8016a910(T_8016a910 *self) {
-    S_ret_8005cf7c *st = fn_8005cf7c(&D_80358f58);
+    S_ret_8005cf7c *st = ActiveCharacters_GetPlayerStick(&D_80358f58);
     S_80365d8c *p65d8c = &D_80365d8c;
     f32 v8 = st->x8;
     f32 v4 = st->x4;

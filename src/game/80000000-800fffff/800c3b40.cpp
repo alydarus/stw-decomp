@@ -48,7 +48,7 @@ extern "C" PL *sda_m7708;
 extern "C" f32 sda_m7528;
 extern "C" f32 D_80360434[];
 extern "C" const C4 D_802f60a8[];
-extern "C" u8 fn_80056a70(void *, int);
+extern "C" u8 PlayerProgress_IsWeaponEnabled(void *, int);
 extern "C" double sin(double);
 extern "C" double cos(double);
 struct O {
@@ -145,7 +145,7 @@ void O::fn_800c3b40(u32 n) {
     }
     switch (sda_m7708->x5f4) {
     case 0:
-        r = fn_80056a70(sda_m7708->xbc, sda_m7708->x5f4) ? &D_802f60a8[91] : &D_802f60a8[89];
+        r = PlayerProgress_IsWeaponEnabled(sda_m7708->xbc, sda_m7708->x5f4) ? &D_802f60a8[91] : &D_802f60a8[89];
         rw = r->b - r->r + 1;
         rh = r->a - r->g + 1;
         break;
@@ -160,7 +160,7 @@ void O::fn_800c3b40(u32 n) {
         rh = r->a - r->g + 1;
         break;
     case 4:
-        r = fn_80056a70(sda_m7708->xbc, sda_m7708->x5f4) ? &D_802f60a8[94] : &D_802f60a8[92];
+        r = PlayerProgress_IsWeaponEnabled(sda_m7708->xbc, sda_m7708->x5f4) ? &D_802f60a8[94] : &D_802f60a8[92];
         rw = r->b - r->r + 1;
         rh = r->a - r->g + 1;
         break;

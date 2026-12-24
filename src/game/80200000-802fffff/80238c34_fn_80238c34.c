@@ -2,7 +2,7 @@
    AI-generated. Clean rewrite of the catalogued source (no volatile re-read). Updates a probe's
    height ratio for rig node idx: scale = body scale * node height. When grounded, the node position is
    rotated by the body yaw (cos/sin), moved to the body position and lifted by 6 + base, snapped against
-   the ground grid at r13-0x7538 by fn_8005fe0c, and the probe height (+0x24) becomes the snapped y;
+   the ground grid at r13-0x7538 by Grid_DropPointToFloor, and the probe height (+0x24) becomes the snapped y;
    otherwise the reference level (+0x58 of +0x10) is used. ratio (+0x20) = (height - base) / scale.
    - The node height is read twice (80238ca0 for the scale, 80238cbc in the copy): the copy reads the
      node through a const pointer parameter of the inline.
@@ -36,7 +36,7 @@ typedef struct {
 extern void *sda_m7538;
 extern double cos(double);
 extern double sin(double);
-extern void fn_8005fe0c(void *grid, V3 *at);
+extern void Grid_DropPointToFloor(void *grid, V3 *at);
 
 static inline float ground_offset(Probe *o, Body *b, const Node *n, float base)
 {
@@ -56,7 +56,7 @@ static inline float ground_offset(Probe *o, Body *b, const Node *n, float base)
     at.x += px;
     at.y += 6.0f + base;
     at.z += pz;
-    fn_8005fe0c(sda_m7538, &at);
+    Grid_DropPointToFloor(sda_m7538, &at);
     o->height = at.y;
     return o->height - base;
 }

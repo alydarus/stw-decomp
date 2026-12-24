@@ -25,7 +25,7 @@ struct Owner {
     char p1c5[0x308 - 0x1c5]; Bits f308;
 };
 struct Act32_ZTargetBack { Bits flags; char p1[3]; Owner *owner; char p8[8]; Vec4 at; void Update(); };
-extern "C" void fn_8007b3ec(Anim *tm);
+extern "C" void ActorAnimView_CaptureBlendPose(Anim *tm);
 extern "C" void FUN_800abb38(Anim *tm, Anim *from);
 extern "C" double atan2(double y, double x);
 extern f32 D_80478768;
@@ -36,7 +36,7 @@ static inline void set_angle(Owner *o, f32 v) {
 }
 static inline void loop_from(Owner *o, int st, float start, int extra)
 {
-    if (o->tm.flags.b0) fn_8007b3ec(&o->tm);
+    if (o->tm.flags.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->tm.state = st;
     o->tm.t1 = start;
     o->tm.t2 = 1.0f;

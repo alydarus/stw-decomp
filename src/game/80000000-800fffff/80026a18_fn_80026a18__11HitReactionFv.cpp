@@ -83,17 +83,17 @@ extern char D_803c6124[];
 void fn_8018a99c(void *o, Character *c);
 void fn_8018a870(void *o, Character *c);
 void fn_800a03f4(Health *h);
-void fn_800404ac(Character *c);
-void fn_8002312c(HitReaction *a);
-void fn_800273e0(HitReaction *a);
-void fn_80027154(HitReaction *a);
-void fn_8007b3ec(AnimPlayer *p);
+void Character_RumbleShort(Character *c);
+void CombatActivity_FollowTarget(HitReaction *a);
+void Act21_ShieldBash_SpawnEffect(HitReaction *a);
+void Act21_ShieldBash_HitTargets(HitReaction *a);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
 void FUN_800abb38(AnimPlayer *s, AnimPlayer *a);
 }
 
 inline void AnimPlayer::start(int id, f32 time, f32 rate, int frames)
 {
-    if (anim_flags.f80) fn_8007b3ec(this);
+    if (anim_flags.f80) ActorAnimView_CaptureBlendPose(this);
     anim_id = id;
     anim_time = time;
     anim_rate = rate;
@@ -161,25 +161,25 @@ void HitReaction::fn_80026a18()
         Character *q = owner;
         if (q->char_type == CT_THE_SPARTAN) {
             q->anim.start(0x75, 0.0f, 2.0f, 2);
-            fn_800404ac(owner);
+            Character_RumbleShort(owner);
         } else {
             q->anim.start(0x75, 0.0f, 1.0f, 2);
         }
     }
     switch (state) {
     case 2:
-        if (f3a.f80) fn_8002312c(this);
+        if (f3a.f80) CombatActivity_FollowTarget(this);
         if (owner->anim.anim_time >= 0.05f * e->frame_threshold) {
-            if (x3c == 1) fn_800273e0(this);
+            if (x3c == 1) Act21_ShieldBash_SpawnEffect(this);
             set_state_3();
         }
         break;
     case 3:
-        if (x3c == 0) fn_80027154(this);
+        if (x3c == 0) Act21_ShieldBash_HitTargets(this);
         if (owner->anim.anim_time >= e->time_threshold)
             set_state_4();
         else if (f3a.f80)
-            fn_8002312c(this);
+            CombatActivity_FollowTarget(this);
         break;
     case 4:
         set_state_5();

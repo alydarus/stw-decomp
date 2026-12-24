@@ -45,7 +45,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" {
 void fn_800845c0(TextureSet *, int index);
-void fn_800e1fa8(Fade *, int);
+void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void *fn_80268b30(int size, const char *file, const char *prefix, int line, int);
 void *__ct__10D_8014904cFv(void *);
@@ -106,7 +106,7 @@ void HydraKind::Draw() {
                                 if (t) fn_800845c0(t->set, t->index);
                                 bound[k] = 1;
                             }
-                            fn_800e1fa8(&c->fade, 0);
+                            CharacterLighting_Apply(&c->fade, 0);
                             fn_8020a9b8(&mesh, c->bone_matrices, 1, 0);
                         }
                     } else {
@@ -120,7 +120,7 @@ void HydraKind::Draw() {
             if (t) fn_800845c0(t->set, t->index);
             for (c = list.first; c; c = c->next) {
                 if (c->flags233.b2 && c->flags23a.b1) {
-                    fn_800e1fa8(&c->fade, 0);
+                    CharacterLighting_Apply(&c->fade, 0);
                     fn_8020a9b8(&mesh, c->bone_matrices, 1, 0);
                 }
             }

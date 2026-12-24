@@ -15,8 +15,8 @@ struct Activity { char p0[8]; int id; };
 struct Character { char p[0x24c]; Activity activity; char p258[0x5c0 - 0x258]; TargetCharacter *aim_target; unsigned aim_target_uid; char p5c8[8]; struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } flags5d0; };
 struct Ent_ACT_FIRE_ONE_ARROW { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; S *target; };
 extern "C" float sda2_m4c00;
-extern "C" void fn_8002220c(Activity *, S *, float);
-extern "C" void Activities_StartArcherDraw(Activity *);
+extern "C" void Activities_StartArcherFire(Activity *, S *, float);
+extern "C" void Activities_StartArcherStand(Activity *);
 extern "C" void Activities_StartArcherAim(Activity *);
 extern "C" void fn_8002ebcc(Ent_ACT_FIRE_ONE_ARROW *);
 extern "C" void fn_801da028(Ent_ACT_FIRE_ONE_ARROW *order) {
@@ -39,10 +39,10 @@ extern "C" void fn_801da028(Ent_ACT_FIRE_ONE_ARROW *order) {
                 if (p->flags352.b && p->flags352.c) ok = 1;
                 if (!ok) break;
             }
-            fn_8002220c(activity, order->target, sda2_m4c00);
+            Activities_StartArcherFire(activity, order->target, sda2_m4c00);
             break;
         case 0x5c:
-            Activities_StartArcherDraw(activity);
+            Activities_StartArcherStand(activity);
             fn_8002ebcc(order);
             break;
         default:

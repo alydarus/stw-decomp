@@ -9,7 +9,7 @@ extern void fn_8018383c(void *, void *, int);
 extern void fn_8015f5c4(void *, void *);
 extern unsigned strlen(void *);
 extern unsigned __cvt_fp2unsigned(float);
-extern unsigned fn_8003c95c(void *, unsigned *);
+extern unsigned max_u32(void *, unsigned *);
 void fn_801d108c(O *o, void *a, unsigned b, void *c, u8 d) {
     o->x20 = a;
     fn_8018383c(c, o->x30, 0);
@@ -19,7 +19,7 @@ void fn_801d108c(O *o, void *a, unsigned b, void *c, u8 d) {
     o->b2c = d;
     if (o->x28 == 0) {
         unsigned t = __cvt_fp2unsigned(sda2_m4cd8 * (float)strlen(o->x20));
-        o->x28 = fn_8003c95c(&sda_m7d28, &t);
+        o->x28 = max_u32(&sda_m7d28, &t);
     }
     o->x28 = __cvt_fp2unsigned((float)o->x28 * sda_m8000);
 }

@@ -26,7 +26,7 @@ struct Box {    /* 0x20 bytes */
 extern "C" {
 extern char D_803848e8[];
 extern float sda_m7ecc;
-int fn_80090140(void *, Vec3 *, const Vec3 *);
+int Frustum_ClassifyBox(void *, Vec3 *, const Vec3 *);
 }
 extern "C" void fn_80081c08(void *, Box *table, unsigned count) {
     Box *e;
@@ -35,6 +35,6 @@ extern "C" void fn_80081c08(void *, Box *table, unsigned count) {
         e = &table[i];
         Vec3 step = e->size * (1.0f / sda_m7ecc);
         Vec3 to = Sum(e->corner, step).Xyz();
-        e->view = fn_80090140(D_803848e8, &to, &step);
+        e->view = Frustum_ClassifyBox(D_803848e8, &to, &step);
     }
 }

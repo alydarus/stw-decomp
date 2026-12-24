@@ -80,8 +80,8 @@ struct O_80311690 : M_8031bc48 {
 extern "C" {
 u8 fn_8001001c(O_80311690 *, f32);
 int fn_800102f4(O_80311690 *, f32);
-void fn_80056324(Character *);
-void fn_8007b3ec(void *);
+void Character_TakeOutBow(Character *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 }
 static inline int rndi(f32 q) {
@@ -90,7 +90,7 @@ static inline int rndi(f32 q) {
 }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline void setState(Character *p, int s, f32 k) {
-    if (p->f1b0.a0) fn_8007b3ec(p->anim);
+    if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->anim);
     p->anim_id = s;
     p->anim_time = 0.0f;
     p->anim_rate = k;
@@ -117,7 +117,7 @@ O_80311690::O_80311690(Character *a, int type, u8 c, f32 ang) : M_8031bc48(a, ty
         a->f5d0.a1 = 1;
         if (a->char_type == 0 && a->aim_target == 0) fn_8001001c(this, ang);
     } else if (x14 == 2) {
-        fn_80056324(a);
+        Character_TakeOutBow(a);
         a->progress->a1 = 1;
     }
     st = fn_800102f4(this, wrap(ang - a->yaw, 6.2831855f));

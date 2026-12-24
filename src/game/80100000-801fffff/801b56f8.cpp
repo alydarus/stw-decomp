@@ -106,11 +106,11 @@ extern "C" void fn_80223a84(void *, O *, float, int);
 extern "C" {
 u8 neg_minus_one(int, int);
 void fn_80194014(int, int *, int);
-void fn_800e0794(void *, s8);
+void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void fn_8018109c(H *);
 void fn_8015a14c(int, O *, int);
-void fn_800714f0(int, O *, float, int, V3 *, int, int, int);
+void Grid_Blast(int, O *, float, int, V3 *, int, int, int);
 }
 static inline u8 Valid(H *h) {
     u8 ok;
@@ -137,7 +137,7 @@ static inline void Rel(M *m, O *o, void *pool) {
     P44 *q;
     if (neg_minus_one(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
     if (o->slot != -1) {
-        fn_800e0794(pool, o->slot);
+        Lights_TurnOff(pool, o->slot);
         o->slot = -1;
     }
     q = o->unit;
@@ -176,7 +176,7 @@ extern "C" void fn_801b56f8(M *m) {
             v.x = 2.0f;
             v.y = 2.0f;
             v.z = 2.0f;
-            fn_800714f0(sda13_m7538, o, 5.0f, 100, &v, 1, 0, 0);
+            Grid_Blast(sda13_m7538, o, 5.0f, 100, &v, 1, 0, 0);
         } else if (st == 8) {
             if (o->unit && o->owner->g()) {
                 P44 *q = o->unit;

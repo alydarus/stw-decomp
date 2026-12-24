@@ -1,7 +1,7 @@
 /* FUN_800acfc8 @ 800acfc8  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5) */
-/* Shape from the Xbox partner 0x84a40 (found as the only Xbox function calling both partners of fn_8004bd64, 0xd09b0,
+/* Shape from the Xbox partner 0x84a40 (found as the only Xbox function calling both partners of Character_TakeImpact, 0xd09b0,
  * and fn_800a040c, 0xa0f00):
- * - drop the target when its id at 6 no longer matches; one call to fn_8004bd64 (target, type, owner, amount, 1),
+ * - drop the target when its id at 6 no longer matches; one call to Character_TakeImpact (target, type, owner, amount, 1),
  *   then type = 0xf;
  * - countdown at 0x24 by 10 * frame time; below zero clears two flags and returns;
  * - otherwise a V4 (0, 0, +-countdown) built with the 3-float constructor 0x1ad160 (w left unset), turned about Y by
@@ -12,7 +12,7 @@
  *   included as in the published 8014bad4.
  * The original reads unset values: v.w is never set and the DOL stores it (stfs f27, 0x30; f27 is saved and never
  *   written), as the Xbox copies all 16 bytes.
- * fn_8004bd64 takes the target and the owner as the same type (its exact source, Ch); Ch here is as large as that
+ * Character_TakeImpact takes the target and the owner as the same type (its exact source, Ch); Ch here is as large as that
  *   function reads (a byte at 0x5d0). fn_800a040c reads eight list heads at 0x64 + 0x14 * j of its first argument,
  *   hence the block at 0x310 is declared with those eight 0x14-byte entries (0x104 bytes).
  * D_80360434 has the type it has in 8017bed0_fn_8017bed0.cpp.
@@ -74,7 +74,7 @@ struct T0 { f32 x0; f32 x4; f32 x8; };
 extern T0 D_80360434;
 
 extern "C" {
-void fn_8004bd64(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx);
+void Character_TakeImpact(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx);
 void fn_800a040c(char *o, void *b);
 void FUN_800acfc8(O *o);
 }
@@ -83,7 +83,7 @@ void FUN_800acfc8(O *o)
 {
     if (o->x30 && o->x34 != o->x30->x6) o->x30 = 0;
     if (o->x30 && o->x2a != 0xf) {
-        fn_8004bd64(o->x30, o->x2a, o->x4, o->x38, 1);
+        Character_TakeImpact(o->x30, o->x2a, o->x4, o->x38, 1);
         o->x2a = 0xf;
     }
     if (o->x20_40) {

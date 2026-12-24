@@ -117,7 +117,7 @@ struct O {
     Replay *replay;
 };
 struct D { char p0[0x1c]; int x1c; };
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 extern D D_803a7b14;
 
 extern "C" u8 fn_8023ee1c(O *o) {
@@ -129,7 +129,7 @@ extern "C" u8 fn_8023ee1c(O *o) {
         int size;
         ReadHeader(&f, &version, &size);
         if (version != 1) {
-            fn_8007bad8("\nReplay system: current version is %d, file '%s' version is %d\n\n", 1, o->path, version);
+            Debug_Printf("\nReplay system: current version is %d, file '%s' version is %d\n\n", 1, o->path, version);
             return 0;
         }
         f.Rewind();
@@ -137,7 +137,7 @@ extern "C" u8 fn_8023ee1c(O *o) {
         o->size = size;
         o->replay = (Replay *)o->buf;
         D_803a7b14.x1c = o->replay->checkpoint;
-        fn_8007bad8("\nReplay system: loaded replay from '%s' - checkpoint %d\n\n", o->path, D_803a7b14.x1c);
+        Debug_Printf("\nReplay system: loaded replay from '%s' - checkpoint %d\n\n", o->path, D_803a7b14.x1c);
     }
     {
         PackedFile f;
@@ -146,9 +146,9 @@ extern "C" u8 fn_8023ee1c(O *o) {
             int size = Read32(&f);
             f.Read(o->checkBuf, size);
             o->checkSize = size;
-            fn_8007bad8("Replay system: loaded replay validation data from '%s'\n", o->checkPath);
+            Debug_Printf("Replay system: loaded replay validation data from '%s'\n", o->checkPath);
         } else {
-            fn_8007bad8("Replay system: couldn't load replay validation data from '%s' - turning off replay checks\n", o->checkPath);
+            Debug_Printf("Replay system: couldn't load replay validation data from '%s' - turning off replay checks\n", o->checkPath);
             o->checking = 0;
         }
     }

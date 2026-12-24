@@ -26,19 +26,19 @@ struct Act {
     u16 a : 6, st : 4, r : 6; char p2[2]; Unit *who; char p8[0x10]; Ref *ref; u32 ref_id; char p20[0x1a]; Bits8 f3a;
 };
 extern "C" {
-void fn_80025130(Act *);
-void fn_80025f8c(Act *);
+void CombatActivity_DropTargetKeepGoal(Act *);
+void CombatActivity_CheckBlocked(Act *);
 void fn_801dd380(Act *);
-void fn_8007b3ec(Anim *);
+void ActorAnimView_CaptureBlendPose(Anim *);
 void FUN_800abb38(Anim *, Anim *);
-void fn_80023f44(Act *);
-void fn_80025504(Act *);
+void CombatActivity_SetState8(Act *);
+void CombatActivity_StartWeaponTrail(Act *);
 void fn_801dca60(Act *);
-void fn_80023bec(Act *);
-void fn_80025044(Act *);
+void CombatActivity_SetState3(Act *);
+void CombatActivity_PlaySwingSound(Act *);
 void fn_801dcdb4(Act *);
-void fn_80023c28(Act *);
-void fn_80023c68(Act *);
+void CombatActivity_SetState4(Act *);
+void CombatActivity_SetState5(Act *);
 void fn_801dc768(Act *a);
 }
 void fn_801dc768(Act *a)
@@ -49,8 +49,8 @@ void fn_801dc768(Act *a)
     CharacterType type = u->char_type;
     Stage *s = u->cur_stage();
     if (type == CT_THE_SPARTAN)
-        fn_80025130(a);
-    fn_80025f8c(a);
+        CombatActivity_DropTargetKeepGoal(a);
+    CombatActivity_CheckBlocked(a);
     u = a->who;
     if (u->hp - u->dmg <= 0.0f) {
         u->f233.b6 = 1;
@@ -63,7 +63,7 @@ void fn_801dc768(Act *a)
             down = 1;
         if (down) {
             if (o->anim.f1b0.b0)
-                fn_8007b3ec(&o->anim);
+                ActorAnimView_CaptureBlendPose(&o->anim);
             o->anim.stage = 0x115;
             o->anim.time = 0.0f;
             o->anim.rate = 1.0f;
@@ -74,19 +74,19 @@ void fn_801dc768(Act *a)
             f32 span = 0.05f * (f32)o->anim.last_frame;
             o->anim.span = span - o->anim.start;
             FUN_800abb38(&o->anim, &o->anim);
-            fn_80023f44(a);
+            CombatActivity_SetState8(a);
         }
     }
     switch (a->st) {
     case 0:
         break;
     case 2:
-        fn_80025504(a);
+        CombatActivity_StartWeaponTrail(a);
         if (a->f3a.b0)
             fn_801dca60(a);
         if (a->who->anim.time >= 0.05f * (f32)s->full) {
-            fn_80023bec(a);
-            fn_80025044(a);
+            CombatActivity_SetState3(a);
+            CombatActivity_PlaySwingSound(a);
         }
         break;
     case 3:
@@ -94,13 +94,13 @@ void fn_801dc768(Act *a)
             fn_801dca60(a);
         fn_801dcdb4(a);
         if (a->who->anim.time >= s->last)
-            fn_80023c28(a);
+            CombatActivity_SetState4(a);
         break;
     case 4: {
         Unit *w = a->who;
         if (w->anim.time >= 0.05f * (f32)s->end) {
             w->f5d0.b7 = w->f5d0.b5 = w->f5d0.b6 = 0;
-            fn_80023c68(a);
+            CombatActivity_SetState5(a);
         }
         fn_801dcdb4(a);
         break;

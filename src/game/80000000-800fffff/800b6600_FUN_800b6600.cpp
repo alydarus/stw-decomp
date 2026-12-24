@@ -17,7 +17,7 @@ struct AnimPlayer {
 };
 struct Character;
 extern "C" char D_80358F58[];
-extern "C" void fn_8005c524(void *, Character *, int);
+extern "C" void ActiveCharacters_RestoreFromStone(void *, Character *, int);
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -46,6 +46,6 @@ struct Activity_8031C08C : Activity {    /* vtable 0x8031C08C */
     void Restore();
 };
 void Activity_8031C08C::Restore() {
-    fn_8005c524(D_80358F58, owner, type);
+    ActiveCharacters_RestoreFromStone(D_80358F58, owner, type);
     owner->flags23a.b1 = 0;
 }

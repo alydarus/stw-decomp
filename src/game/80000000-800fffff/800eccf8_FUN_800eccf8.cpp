@@ -20,11 +20,11 @@ struct Actor {
     char p4f4[0x4fb - 0x4f4];
     u8 hasTarget;
 };
-extern "C" void fn_80048c18(Actor *, int kind, const V3 *to, f32);
+extern "C" void Character_StartMoveByAct(Actor *, int kind, const V3 *to, f32);
 struct Walk {
     void Face(Actor *actor, const V3 *pos, int kind, f32 angle);
 };
 void Walk::Face(Actor *actor, const V3 *pos, int kind, f32 angle) {
     if (actor->hasTarget && !actor->target.InBox(*pos, 0.1f)) actor->hasTarget = 0;
-    fn_80048c18(actor, kind, pos, angle);
+    Character_StartMoveByAct(actor, kind, pos, angle);
 }

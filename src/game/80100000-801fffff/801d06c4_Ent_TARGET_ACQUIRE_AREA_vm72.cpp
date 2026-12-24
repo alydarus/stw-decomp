@@ -5,7 +5,7 @@
    AI-generated. Budgeted scan: once per frame (tick() on the stats block at D_8038f4f4 + 0x13914..0x13918)
    and while tests < budget, walks up to five entities from the iterator; the first awake AI of kind 0x1b
    checks whether the player (sda_m7708) is within 50 units in x/z (2500 squared, .sdata2 value checked) and
-   visible (fn_800491e8), switching its state 3 <-> 4 and starting animation 0xd3 when it loses sight.
+   visible (Character_CanSee), switching its state 3 <-> 4 and starting animation 0xd3 when it loses sight.
    GC 801d07ec/f4/f8 writes xyz to sp+0xc/10/14. Xbox 11f3f2..401 passes a local destination to 1ad760 and measures that result. */
 #include "match/ctx.h"
 
@@ -67,7 +67,7 @@ struct Stats {
 extern "C" Stats D_8038f4f4;
 extern "C" Ent *sda_m7708;
 extern "C" int fn_801e7cfc(Iterator *, Ent **);
-extern "C" int fn_800491e8(const Ent *, const Ent *, u8);
+extern "C" int Character_CanSee(const Ent *, const Ent *, u8);
 
 static inline u8 tick(Stats *g)
 {
@@ -106,7 +106,7 @@ extern "C" void Ent_TARGET_ACQUIRE_AREA_vm72(Ent_TARGET_ACQUIRE_AREA *o)
             V3 *d = &displacement;
             d->set(pl->x - e->x, pl->y - e->y, pl->z - e->z);
             if (d->x * d->x + d->z * d->z < 2500.0f)
-                seen = fn_800491e8(e, pl, 0);
+                seen = Character_CanSee(e, pl, 0);
             if ((u8)seen && a->state == 3) {
                 a->state = 4;
             } else if (!(u8)seen && a->state == 4) {

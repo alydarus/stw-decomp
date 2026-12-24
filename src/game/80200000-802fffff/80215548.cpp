@@ -17,7 +17,7 @@ struct V4 { float x, y, z, w; };
 struct C4 { u8 r, g, b, a; };
 struct T { char p0[0x40]; V4 x40; char p50[0x104 - 0x50]; C4 x104; char x108[4]; M44 x10c; u8 x14c; char p14d[3]; float x150; };
 extern "C" void *sda_m7538;
-extern "C" void fn_80071118(void *, V4 *, V4 *);
+extern "C" void Grid_PutPointOnGround(void *, V4 *, V4 *);
 static inline int rnd(float v) {
     if (v >= 0.0f) return (int)(v + 0.5f);
     return (int)(v - 0.5f);
@@ -54,7 +54,7 @@ extern "C" u8 fn_80215548(T *t, float dt) {
             m.m[3] = 0.0f;
             p = t->x40;
             p.y += 1.0f;
-            fn_80071118(sda_m7538, &p, &q);
+            Grid_PutPointOnGround(sda_m7538, &p, &q);
             p.y += 1.0f;
             if (a <= 0.25f) al = rnd(128.0f * (t->x150 / 0.05f));
             else al = 0x80;

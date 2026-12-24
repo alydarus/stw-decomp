@@ -13,8 +13,8 @@ struct V3 {
 };
 struct Cell { char p0[0x110]; };
 struct Walk { f32 x0, y0, z0, w0; f32 x1, y1, z1, w1; char p20[0x44 - 0x20]; };
-extern "C" u8 fn_80078e34(Walk *w, u32 *row, u32 *col);
-extern "C" u8 fn_80078ef0(Walk *w, u32 *row, u32 *col);
+extern "C" u8 GridWalk_Start(Walk *w, u32 *row, u32 *col);
+extern "C" u8 GridWalk_Next(Walk *w, u32 *row, u32 *col);
 extern "C" u8 fn_800863cc(Cell *c, const V3 *p, const V3 *d, f32 r);
 
 static inline void clampc(f32 &v) {
@@ -40,14 +40,14 @@ extern "C" u8 fn_80060904(Cell (*grid)[40], const V3 *p, const V3 *d, f32 r, int
     clampc(w.x1);
     clampc(w.z1);
     n = 1;
-    last = fn_80078e34(&w, &row, &col);
+    last = GridWalk_Start(&w, &row, &col);
     if (fn_800863cc(&grid[row][col], p, d, r)) {
         if (out) *out = n;
         return 1;
     }
     while (!last) {
         n++;
-        last = fn_80078ef0(&w, &row, &col);
+        last = GridWalk_Next(&w, &row, &col);
         if (fn_800863cc(&grid[row][col], p, d, r)) {
             if (out) *out = n;
             return 1;

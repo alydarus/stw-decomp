@@ -20,16 +20,16 @@ typedef struct Entity_803402A0 {
     u8 x1d;
 } Entity_803402A0;
 extern Character *sda13_m7708;
-void fn_800570d8(Player *);
-void fn_80058058(void *, int, int, int, int, int, int);
+void PlayerProgress_AddSecret(Player *);
+void Score_AddXp(void *, int, int, int, int, int, int);
 void fn_801cf47c(int);
 
 void fn_8028de18(Entity_803402A0 *e) {
     if (e->x1c != 0) {
-        fn_800570d8(sda13_m7708->player);
+        PlayerProgress_AddSecret(sda13_m7708->player);
         fn_801cf47c(0x16);
     } else if (e->x1d != 0) {
         fn_801cf47c(0x15);
     }
-    fn_80058058(sda13_m7708->player->xd0, 0, e->x14, e->x18, 0, 0, 0);
+    Score_AddXp(sda13_m7708->player->xd0, 0, e->x14, e->x18, 0, 0, 0);
 }

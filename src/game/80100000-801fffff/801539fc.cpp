@@ -5,7 +5,7 @@
 #include "match/G2/act3.h"
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 static inline void playS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) fn_8007b3ec(&o->tm);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
     o->t2 = 1.0f + sp;
@@ -14,7 +14,7 @@ static inline void playS(Owner *o, int st, float sp) {
     FUN_800abb38(&o->tm, &o->tm);
 }
 struct OwnerX { char p[0x34c]; int x34c; };
-extern "C" void fn_80048ac4(Owner *, int);
+extern "C" void Character_SetAllianceGroup(Owner *, int);
 struct Der_80323a10 : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
     virtual ~Der_80323a10() {
         {
@@ -31,7 +31,7 @@ struct Der_80323a10 : Activity {    /* base destructor called at 801539fc+0x12c:
         int st = Rng_int(&gRnd, 2) + 0x7a;
         Owner *o = owner;
         playS(o, st, s);
-        fn_80048ac4(owner, 9);
+        Character_SetAllianceGroup(owner, 9);
     }
 };
 extern "C" Der_80323a10 *fn_801539fc(Der_80323a10 *p) { p->Der_80323a10::~Der_80323a10(); return p; }

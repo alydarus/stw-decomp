@@ -3,7 +3,7 @@
 /* second pattern of the plasma effect (Plasma +0x2c4, include/match/plasma.h); 8020100c passes it with the bolts and their count */
 typedef struct Pattern_2c4 { void *vtbl; int x4; int x8; u8 xc; } Pattern_2c4;
 struct Bolt { char pad[0x54]; };
-void fn_800e288c(int);
+void Highlight_StartFlash(int);
 void fn_80202508(Pattern_2c4 *, struct Bolt *);
 void fn_802021d4(Pattern_2c4 *t, int a, int b, struct Bolt *bolt, u8 n) {
     int i;
@@ -13,5 +13,5 @@ void fn_802021d4(Pattern_2c4 *t, int a, int b, struct Bolt *bolt, u8 n) {
     for (i = 0; i < n; i++) {
         fn_80202508(t, &bolt[i]);
     }
-    fn_800e288c(t->x8 + 3664);
+    Highlight_StartFlash(t->x8 + 3664);
 }

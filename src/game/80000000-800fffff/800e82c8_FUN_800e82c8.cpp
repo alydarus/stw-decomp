@@ -18,8 +18,8 @@ extern Mission D_8038d9e0;
 extern Menus *sda_m7500;
 extern Display *sda_m7504;
 void Hide__7DisplayFv(Display *);
-void fn_800db324(GameState *);
-void fn_800d8290(Menus *);
+void Objectives_FillMenu(GameState *);
+void PauseMenus_Open(Menus *);
 void fn_800dfb8c(Mission *);
 }
 /* stops the game for the debug menu */
@@ -33,8 +33,8 @@ struct DebugPause {
 void DebugPause::Pause() {
     if (!paused) {
         Hide__7DisplayFv(sda_m7504);
-        fn_800db324(&D_8038d3c8);
-        fn_800d8290(sda_m7500);
+        Objectives_FillMenu(&D_8038d3c8);
+        PauseMenus_Open(sda_m7500);
         fn_800dfb8c(&D_8038d9e0);
         paused = 1;
     }

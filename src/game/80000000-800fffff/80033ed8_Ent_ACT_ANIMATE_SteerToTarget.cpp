@@ -1,0 +1,35 @@
+/* 80033ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_ANIMATE_SteerToTarget */
+/* Field names: activity (character_generated.h); heading (8002add4); facing_entity_id (8006a218 finds the entity by
+   this number). */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef unsigned int u32;
+typedef float f32;
+struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+struct Anim { Bits x0; char p1[7]; int x8; };
+struct Entity { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual int v36(); };
+struct Unit { char p0[0x24c]; Anim activity; bool Moving() {
+        bool moving = false;
+        if (activity.x0.b5 || activity.x0.b6) moving = true;
+        return moving;
+    } };
+struct O { char p0[0x20]; Unit *owner; char p24[0x40]; f32 heading; char p68[0xc]; u32 facing_entity_id; };
+extern "C" char D_8035b330[];
+extern "C" void fn_8001fdd8(Anim *, int, int, f32);
+extern "C" void fn_8001fe58(Anim *, f32, int);
+extern "C" u8 fn_80066434(Entity *);
+extern "C" Entity *EntityManager_get_entity_mapped(void *, u32);
+extern "C" void Ent_ACT_ANIMATE_SteerToTarget(O *o) {
+    Unit *u = o->owner;
+    Anim *anim = &u->activity;
+    if (anim->x8 != 5 && u->Moving()) {
+        if (o->facing_entity_id) {
+            Entity *e = EntityManager_get_entity_mapped(D_8035b330, o->facing_entity_id);
+            if (e && fn_80066434(e)) fn_8001fdd8(&o->owner->activity, e->v36(), 388, 0.0f);
+        } else {
+            fn_8001fe58(anim, o->heading, 388);
+        }
+    }
+}

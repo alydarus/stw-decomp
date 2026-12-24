@@ -29,16 +29,16 @@ extern Ent *sda13_m7708;
 extern const f32 sda2_m7c70;
 extern const f32 sda2_m7c0c;
 void fn_8001ec7c(Sub *, int);
-void fn_80031944(Act *);
-void fn_80031a14(Act *);
-void fn_80031b34(Act *);
-void FUN_80031c20(Act *);
-void fn_80031d20(Act *);
-void fn_80031f08(Act *);
-void fn_800324d8(Act *);
+void Ent_ACT_CIVILIAN_PANIC_SetState0(Act *);
+void Ent_ACT_CIVILIAN_PANIC_SetState1(Act *);
+void Ent_ACT_CIVILIAN_PANIC_SetState2(Act *);
+void Ent_ACT_CIVILIAN_PANIC_SetState3(Act *);
+void Ent_ACT_CIVILIAN_PANIC_StartWander(Act *);
+void Ent_ACT_CIVILIAN_PANIC_StartStumble(Act *);
+void Ent_ACT_CIVILIAN_PANIC_SetState6(Act *);
 bool attacker_in_front_of(Ent *, Ent *, f32);
-bool fn_8003af04(Ent *, V3 *, f32);
-bool fn_800edea0(int *, V3 *, int, f32);
+bool Character_IsFacingPoint(Ent *, V3 *, f32);
+bool Walk_StepToWaypoint(int *, V3 *, int, f32);
 f32 Rng_float(int *);
 int Rng_int(int *, int);
 void fn_8018072c(char *, V3 *);
@@ -84,29 +84,29 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         }
         break;
     case 1:
-        if (fn_800edea0(&o->ent->walk_activity, o->flee_point->v98(), 0x14, 0.3f)) {
-            fn_80031944(o);
+        if (Walk_StepToWaypoint(&o->ent->walk_activity, o->flee_point->v98(), 0x14, 0.3f)) {
+            Ent_ACT_CIVILIAN_PANIC_SetState0(o);
         } else if (o->ent->x2f4 > 16.0f && o->timer <= sda2_m7c70) {
-            fn_800324d8(o);
+            Ent_ACT_CIVILIAN_PANIC_SetState6(o);
         }
         break;
     case 2:
-        if (fn_800edea0(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
-            fn_800324d8(o);
+        if (Walk_StepToWaypoint(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
+            Ent_ACT_CIVILIAN_PANIC_SetState6(o);
         } else {
             u8 b = o->ent->flags235;
             if ((b >> 5) & 1) {
                 switch (Rng_int(&sda13_m6630, 1)) {
                 case 0:
-                    FUN_80031c20(o);
+                    Ent_ACT_CIVILIAN_PANIC_SetState3(o);
                     break;
                 case 1:
-                    fn_80031f08(o);
+                    Ent_ACT_CIVILIAN_PANIC_StartStumble(o);
                     o->timer = 3.0f + (f32)Rng_int(&sda13_m6630, 3);
                     break;
                 }
             } else if ((b >> 4) & 1) {
-                FUN_80031c20(o);
+                Ent_ACT_CIVILIAN_PANIC_SetState3(o);
             }
         }
         break;
@@ -125,7 +125,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
                     V4 v;
                     V4 *pv = &v;
                     f32 a, h, z0;
-                    fn_80031b34(o);
+                    Ent_ACT_CIVILIAN_PANIC_SetState2(o);
                     a = RandAng(o->ent->heading);
                     z0 = sda2_m7c70;
                     pv->x = z0;
@@ -140,13 +140,13 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
                     e = o->ent;
                     set4(&o->tgt, e->pos.x + pv->x, e->pos.y + pv->y, e->pos.z + pv->z, w);
                 } else {
-                    fn_800324d8(o);
+                    Ent_ACT_CIVILIAN_PANIC_SetState6(o);
                 }
             }
         }
         break;
     case 4:
-        if (fn_800edea0(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
+        if (Walk_StepToWaypoint(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
             V4 v;
             V4 *pv = &v;
             f32 a, h, z0;
@@ -167,19 +167,19 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
             f = 0;
             b = o->ent->flags235;
             if ((b >> 5) & 1 || (b >> 4) & 1) f = 1;
-            if (f) fn_80031f08(o);
-            else if (o->timer <= sda2_m7c70) fn_800324d8(o);
+            if (f) Ent_ACT_CIVILIAN_PANIC_StartStumble(o);
+            else if (o->timer <= sda2_m7c70) Ent_ACT_CIVILIAN_PANIC_SetState6(o);
         }
         break;
     case 5:
-        if (!fn_800edea0(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
+        if (!Walk_StepToWaypoint(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
             u8 b;
             f = 0;
             b = o->ent->flags235;
             if ((b >> 5) & 1 || (b >> 4) & 1) f = 1;
             if (f) break;
         }
-        fn_80031d20(o);
+        Ent_ACT_CIVILIAN_PANIC_StartWander(o);
         break;
     case 6:
         {
@@ -194,18 +194,18 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
                         Ent *e;
                         V4 d;
                         V4 *pd = &d;
-                        fn_80031b34(o);
+                        Ent_ACT_CIVILIAN_PANIC_SetState2(o);
                         e = o->ent;
                         { V3 *p = &e->pos; set3(pd, p->x - t->pos.x, p->y - t->pos.y, p->z - t->pos.z); }
                         set4(&o->tgt, pd->x + e->pos.x, pd->y + e->pos.y, pd->z + e->pos.z, w6);
                     } else {
-                        fn_80031d20(o);
+                        Ent_ACT_CIVILIAN_PANIC_StartWander(o);
                     }
                     return;
                 }
             }
-            if (fn_8003af04(o->ent, o->flee_point->v98(), 0.5f) || o->prev_state == 3) fn_80031a14(o);
-            else FUN_80031c20(o);
+            if (Character_IsFacingPoint(o->ent, o->flee_point->v98(), 0.5f) || o->prev_state == 3) Ent_ACT_CIVILIAN_PANIC_SetState1(o);
+            else Ent_ACT_CIVILIAN_PANIC_SetState3(o);
         }
         break;
     }

@@ -41,12 +41,12 @@ struct O {
     f32 x1c, x20, x24;
     F8 f28;
 };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" double atan2(double, double);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->f1b0.a0)
-        fn_8007b3ec(a->anim);
+        ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
     a->anim_time = t;
     a->anim_rate = r;

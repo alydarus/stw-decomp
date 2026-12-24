@@ -32,7 +32,7 @@ struct Mover {
 extern "C" {
 void fn_8001fdd8(Mover *m, V *to, int how, f32 t);
 void fn_800209f4(Mover *m, V *to);
-void fn_80020a5c(Mover *m, Chr *other, FollowPoint *at, f32 a, f32 b);
+void Activities_StartCircleTarget(Mover *m, Chr *other, FollowPoint *at, f32 a, f32 b);
 void fn_8001edc4(Mover *m);
 }
 
@@ -119,7 +119,7 @@ extern "C" void fn_8013622c(Follow *f) {
             c->mover.f0.b08 = 1;
             c->mover.f1.b10 = 1;
             if (f->other) {
-                fn_80020a5c(&f->chr->mover, f->other, &f->navigator->targetPos, f->stepLength, f->radius);
+                Activities_StartCircleTarget(&f->chr->mover, f->other, &f->navigator->targetPos, f->stepLength, f->radius);
                 f->lastLength = f->stepLength;
             } else {
                 fn_8001edc4(&f->chr->mover);

@@ -41,7 +41,7 @@
 #include "include/game_enums.h"
 #include "include/identity_8034c0fc.h"
 
-extern "C" void fn_8007bad8(const char *fmt, ...);
+extern "C" void Debug_Printf(const char *fmt, ...);
 
 struct Character;
 
@@ -287,38 +287,38 @@ extern u8 sda_m7f80[5];
 extern T_804799d8 *sda_m62a8;
 
 void fn_80146284(void *o, Character *c, bool first, u32 arg);
-u8 fn_800456b0(Character *c, int type);
-void fn_8004942c(CellLink *link);
-void fn_800494a0(CellLink *link, Cell *cell);
-void fn_800461a8(Character *c, V4 *p, bool f);
-void fn_8003bc5c(void *anim);
-void fn_8009f224(Health *h);
-void fn_80048be4(Character *c, int on);
+u8 CharacterType_SpawnsAtOwnPosition(Character *c, int type);
+void CellLink_Remove(CellLink *link);
+void CellLink_Insert(CellLink *link, Cell *cell);
+void Character_SnapToGround(Character *c, V4 *p, bool f);
+void ActorAnimView_ResetClip(void *anim);
+void Tactics_Reset(Health *h);
+void Character_SetInvincible(Character *c, int on);
 void fn_801ed924(PowerState *p, Character *c);
 void f__10T_801ed9a8Fv(PowerState *p);
 void fn_801edaa0(PowerState *p);
 void fn_802039d0(void *o, Character *c);
 CharacterOrderState *__ct__10D_80314470Fv(void *p);
-CombatManager *fn_800e51bc(void *p);
-void fn_800e53c8(CombatManager *m, Character *c);
+CombatManager *CombatManager_ctor(void *p);
+void CombatManager_Init(CombatManager *m, Character *c);
 Order_8002a6b0 *__ct__3ObjFv(void *p);
 CharacterOrderState *__ct__10D_803311fcFi(void *p, Character *c);
-void fn_800405b0(Character *c);
+void Character_CreateDefaultOrder(Character *c);
 void fn_8001e79c(Activity *a, int frames);
-void fn_8003c168(void *anim);
+void ActorAnimView_RestartClip0(void *anim);
 void fn_801b77f0(void *o, Character *c);
-void fn_8004639c(Character *c, u32 type);
-void fn_8004632c(Character *c, u32 type);
-void fn_8005686c(PlayerProgress *p, Character *c);
-void fn_80056118(Character *c);
-void FUN_80045c2c(Character *c, const void *saved);
+void Character_SetTypeFlags(Character *c, u32 type);
+void Character_SetTypeClass(Character *c, u32 type);
+void PlayerProgress_Reset(PlayerProgress *p, Character *c);
+void Character_SetDefaultWeapon(Character *c);
+void Character_RestoreSnapshot(Character *c, const void *saved);
 int fn_8028d568(u32 id);
-void fn_80056358(Character *c);
-void fn_80056090(Character *c, int weapon);
-void fn_80048ac4(Character *c, int group);
+void Character_HideWeapon(Character *c);
+void Character_SetWeapon(Character *c, int weapon);
+void Character_SetAllianceGroup(Character *c, int group);
 void arr_801d8fa4(CharacterOrderState *o, int i, int kind, int value);
-void fn_80045e44(Character *c, const V4 *p, bool f);
-void fn_800470c0(Character *c);
+void Character_Teleport(Character *c, const V4 *p, bool f);
+void Character_SetVipMode(Character *c);
 }
 
 static inline int round_to_int(f32 t)
@@ -354,7 +354,7 @@ inline void *ModulePool::alloc(int size)
     void *p;
     used = at + size;
     if (used >= (int)sizeof(data)) {
-        fn_8007bad8(D_802ebbf0 + 0x1da, used);
+        Debug_Printf(D_802ebbf0 + 0x1da, used);
         p = 0;
     } else {
         p = data + at;
@@ -402,13 +402,13 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         D_80358f58.per_type[type]++;
     }
     // ORIGINAL READS UNSET VALUE at 80044648 (w, first arm)
-    at = fn_800456b0(this, char_type) ? V4(data->x10) : V4(data->pos);
+    at = CharacterType_SpawnsAtOwnPosition(this, char_type) ? V4(data->x10) : V4(data->pos);
     Cell *where = &sda_m7538[(u32)(int)(320.0f + at.x) >> 4][(u32)(int)(320.0f + at.z) >> 4];
-    fn_8004942c(&cell);
-    fn_800494a0(&cell, where);
-    fn_800461a8(this, &at, fn_800456b0(this, char_type) == 0);
+    CellLink_Remove(&cell);
+    CellLink_Insert(&cell, where);
+    Character_SnapToGround(this, &at, CharacterType_SpawnsAtOwnPosition(this, char_type) == 0);
     pos = at;
-    fn_8003bc5c(anim);
+    ActorAnimView_ResetClip(anim);
     x60c = 0;
     modules.reset();
     gravity.set(0.0f, -30.0f, 0.0f);
@@ -461,8 +461,8 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     x5b4 = 0;
     x5a4.set(0.0f, 0.0f, 0.0f);
     f236.f10 = 0;
-    fn_8009f224(&health);
-    fn_80048be4(this, data->x5e);
+    Tactics_Reset(&health);
+    Character_SetInvincible(this, data->x5e);
     f233.f02 = 1;
     full_power = 0;
     f233.f01 = 0;
@@ -528,12 +528,12 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     }
     x540->owner = this;
     x540->vf094();
-    fn_800405b0(this);
+    Character_CreateDefaultOrder(this);
     if (health.stats->combat_module_set) {
         CombatManager *m = (CombatManager *)modules.alloc(0x140);
-        if (m) m = fn_800e51bc(m);
+        if (m) m = CombatManager_ctor(m);
         combat_mgr = m;
-        fn_800e53c8(combat_mgr, this);
+        CombatManager_Init(combat_mgr, this);
     }
     if (char_type == CT_THE_SPARTAN) {
         if (!x54c) {
@@ -561,7 +561,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     Activity *act = &activity;
     act->set_0812();
     fn_8001e79c(act, -1);
-    fn_8003c168(anim);
+    ActorAnimView_RestartClip0(anim);
     if (char_type == CT_THE_SPARTAN)
         x554 = x54c;
     else
@@ -575,7 +575,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     // ORIGINAL READS UNSET VALUE at 800450b0 (w)
     x208 = V4(0.0f, 0.0f, 0.0f);
     if (!x558) x558 = x554;
-    if (fn_800456b0(this, char_type)) {
+    if (CharacterType_SpawnsAtOwnPosition(this, char_type)) {
         f236.f20 = 0;
         f234.f80 = 1;
     } else {
@@ -590,17 +590,17 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     f5d0.f10 = 0;
     last_attacker = 0;
     f5d1.f10 = 0;
-    fn_8004639c(this, char_type);
-    fn_8004632c(this, char_type);
+    Character_SetTypeFlags(this, char_type);
+    Character_SetTypeClass(this, char_type);
     if (progress) {
-        fn_8005686c(progress, this);
-        fn_80056118(this);
+        PlayerProgress_Reset(progress, this);
+        Character_SetDefaultWeapon(this);
     }
     if (power) {
         f__10T_801ed9a8Fv(power);
         if (!full_power) fn_801edaa0(power);
     }
-    if (saved) FUN_80045c2c(this, saved);
+    if (saved) Character_RestoreSnapshot(this, saved);
     if (char_type == CT_THE_SPARTAN) {
         if (D_804575a0.cur) {
             f234.f02 = 1;
@@ -615,13 +615,13 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         if (id) {
             int weapon = fn_8028d568(id);
             if (weapon == 0x3c)
-                fn_80056358(this);
+                Character_HideWeapon(this);
             else
-                fn_80056090(this, weapon);
+                Character_SetWeapon(this, weapon);
         }
     }
     xform = identity_matrix();
-    fn_80048ac4(this, data->alliance_group);
+    Character_SetAllianceGroup(this, data->alliance_group);
     switch (data->x60) {
     case 1:
         health.mode = BM_VIP;
@@ -634,16 +634,16 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         for (s8 i = 0; i < 6; i++) arr_801d8fa4(reaction_table, i, data->reaction_kind[i], data->reaction_value[i]);
     }
     set_order(x558, 1);
-    if (!f234.f10) fn_80045e44(this, &at, !f234.f80);
+    if (!f234.f10) Character_Teleport(this, &at, !f234.f80);
     switch (D_804575a0.get_x20()) {
     case 0:
-        if (char_type == CT_THE_SPARTAN) fn_800470c0(this);
+        if (char_type == CT_THE_SPARTAN) Character_SetVipMode(this);
         break;
     case 1:
-        if (!f233.f80 && !is_dead() && vf0bc()) fn_800470c0(this);
+        if (!f233.f80 && !is_dead() && vf0bc()) Character_SetVipMode(this);
         break;
     case 2:
-        if (!f233.f80 && !is_dead()) fn_800470c0(this);
+        if (!f233.f80 && !is_dead()) Character_SetVipMode(this);
         break;
     }
     if (D_80358f58.in_update) {

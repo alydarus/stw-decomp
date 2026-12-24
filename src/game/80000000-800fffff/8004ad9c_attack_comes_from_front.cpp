@@ -9,8 +9,8 @@ typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct BattleStats { char p0[0x7a]; u8 can_kick : 1, block_when_attack_from_behind : 1, : 6; };
 struct Character { char p0[0x30c]; Bits state30c; char p30d[0x3]; BattleStats *stats; char p314[0x2bc]; Bits flags5d0; };
-extern "C" int fn_8003af04(Character *, Character *, f32);
+extern "C" int Character_IsFacingPoint(Character *, Character *, f32);
 extern "C" int attack_comes_from_front(Character *c, Character *from) {
     if (c->stats->block_when_attack_from_behind && c->flags5d0.b6 && !c->state30c.b6) return 1;
-    return fn_8003af04(c, from, 0.0f);
+    return Character_IsFacingPoint(c, from, 0.0f);
 }

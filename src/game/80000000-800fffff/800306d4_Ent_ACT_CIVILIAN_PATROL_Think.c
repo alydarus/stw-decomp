@@ -88,18 +88,18 @@ extern u8 fn_801d3184(void *);
 extern u8 fn_801d29f4(void *, void *);
 extern u8 fn_801d2b98(void *, A *, A *);
 extern void EntityManager_trigger(char *, unsigned, A *);
-extern void fn_80030ecc(T *, A *);
-extern u8 fn_800edea0(char *, char *, int, f32);
-extern void fn_80030f30(T *);
-extern void FUN_80030f3c(T *);
-extern void fn_80030f24(T *);
+extern void Ent_ACT_CIVILIAN_PATROL_SetState5(T *, A *);
+extern u8 Walk_StepToWaypoint(char *, char *, int, f32);
+extern void Ent_ACT_CIVILIAN_PATROL_SetState2(T *);
+extern void Ent_ACT_CIVILIAN_PATROL_SetState4(T *);
+extern void Ent_ACT_CIVILIAN_PATROL_SetState6(T *);
 extern void fn_8001fe58(S *, f32, int);
 extern int Rng_range(int *, int, int);
 extern void fn_8001e9c0(S *, int, int);
-extern void fn_80030d28(T *);
-extern void fn_80030da4(T *, A *);
-extern void fn_8002ff3c(T *);
-extern void fn_80030d44(T *);
+extern void Ent_ACT_CIVILIAN_PATROL_SetState0(T *);
+extern void Ent_ACT_CIVILIAN_PATROL_WalkToTarget(T *, A *);
+extern void Ent_ACT_PATROL_Think(T *);
+extern void Ent_ACT_CIVILIAN_PATROL_SetState1(T *);
 inline static V4 *set3(V4 *d, f32 x, f32 y, f32 z)
 {
   d->x = x;
@@ -160,7 +160,7 @@ inline static u8 tryo(T *o, T *t, A *a)
   }
   else
   {
-    fn_80030da4(o, a);
+    Ent_ACT_CIVILIAN_PATROL_WalkToTarget(o, a);
     if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(o))
     {
       t->chatting = (o->chatting = fn_801d2b98(o->chat_manager, o->owner, a));
@@ -196,7 +196,7 @@ static inline void check(T *t, A *b)
           if (near(t))
             EntityManager_trigger(D_8035b330, t->panic_order_id, t->owner);
           else
-            fn_80030ecc(t, b);
+            Ent_ACT_CIVILIAN_PATROL_SetState5(t, b);
         }
       }
 }
@@ -226,29 +226,29 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
   switch (t->state)
   {
     case 3:
-      if (fn_800edea0(t->owner->walk, t->chat_pos, 0xe, 1.0f))
-        fn_80030f30(t);
+      if (Walk_StepToWaypoint(t->owner->walk, t->chat_pos, 0xe, 1.0f))
+        Ent_ACT_CIVILIAN_PATROL_SetState2(t);
       break;
     case 2:
       s = &t->owner->s;
       if (s->x8 != 5)
         fn_8001fe58(s, t->chat_heading, 0);
       else if (s->f0.a2)
-        FUN_80030f3c(t);
+        Ent_ACT_CIVILIAN_PATROL_SetState4(t);
       break;
     case 5:
       s = &t->owner->s;
       if (s->x8 != 5)
         fn_8001fe58(s, t->chat_heading, 0);
       else if (s->f0.a2)
-        fn_80030f24(t);
+        Ent_ACT_CIVILIAN_PATROL_SetState6(t);
       break;
     case 6:
       a = t->owner;
       if (a->s.x8 != 0x6d)
         fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0x7a, 0x7b), 1);
       else if (a->s.f0.a2)
-        fn_80030d28(t);
+        Ent_ACT_CIVILIAN_PATROL_SetState0(t);
       break;
     case 4:
       a = t->owner;
@@ -262,7 +262,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       }
       else
       {
-        fn_80030d28(t);
+        Ent_ACT_CIVILIAN_PATROL_SetState0(t);
       }
       break;
     case 1:
@@ -277,7 +277,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
         if (t->chatting)
           fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
         else
-          fn_80030d28(t);
+          Ent_ACT_CIVILIAN_PATROL_SetState0(t);
       }
       break;
     case 0:
@@ -298,7 +298,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
             {
               if (tryo(o, t, t->owner))
               {
-                fn_80030da4(t, b);
+                Ent_ACT_CIVILIAN_PATROL_WalkToTarget(t, b);
                 return;
               }
             }
@@ -308,15 +308,15 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       if (t->x94 > D_80360434[1])
       {
         t->x94 -= D_80360434[1];
-        fn_8002ff3c(t);
+        Ent_ACT_PATROL_Think(t);
       }
       else
       {
         t->x94 = 0.0f;
         if (t->owner->flags236.a3)
-          fn_8002ff3c(t);
+          Ent_ACT_PATROL_Think(t);
         else
-          fn_80030d44(t);
+          Ent_ACT_CIVILIAN_PATROL_SetState1(t);
       }
       break;
     case 7:
@@ -324,7 +324,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       if (!a->s.f0.a2 && (a->s.x8 == 0xcc))
         break;
       t->x94 = 0.0f;
-      fn_80030d44(t);
+      Ent_ACT_CIVILIAN_PATROL_SetState1(t);
       break;
   }
 }

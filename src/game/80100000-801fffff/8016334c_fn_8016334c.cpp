@@ -1,5 +1,5 @@
 /* fn_8016334c @ 8016334c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * Structural twin: 80163434 (clean): the same test of a moved point against the world (fn_8005fb0c with the world at
+ * Structural twin: 80163434 (clean): the same test of a moved point against the world (Grid_RayNearestHitFiltered with the world at
  * r13-0x7538, flags 1 and 0, and the radius at +0x14 of the first argument). The start point is the second argument
  * plus the offset vector at +0x4 of the first; the move is towards the third argument. Where the twin passes a stack
  * vector for the hit point and copies it out, this one passes the output hit record itself. On a miss the first vector of the output is the
@@ -9,7 +9,7 @@
  * GC 8005fb58 takes the radius in f1; 80088750/80088a0c test the byte flag passed on in r7; 8005fd78/8005fd80 optionally store through r8.
  * Xbox 0xda43c..0xda464 passes flag then radius to 0xe2d10 (byte at 0xe2e06, float at 0xe2da5); 0xda4c4..0xda4cf treats the final argument as an optional count pointer.
  * GC 801633bc lwz r3, -0x7538(r13) references sda_m7538.
- * GC 801633e8 calls fn_8005fb0c at 8005fb0c.
+ * GC 801633e8 calls Grid_RayNearestHitFiltered at 8005fb0c.
  * GC 8016334c/80163434 add the vector at +4 to the start position. GC 8005fb58 takes the radius at +0x14 in f1. */
 #include "match/ctx.h"
 
@@ -44,14 +44,14 @@ struct Hit_8005fb0c {
 
 extern "C" {
 extern void *sda_m7538;
-u8 fn_8005fb0c(void *w, const V4 *a, const V4 *d, Hit_8005fb0c *out, u8 k, int *count, f32 r);
+u8 Grid_RayNearestHitFiltered(void *w, const V4 *a, const V4 *d, Hit_8005fb0c *out, u8 k, int *count, f32 r);
 }
 
 extern "C" int fn_8016334c(const O_8016334c *o, const V4 *p, const V4 *t, Hit_8005fb0c *out) {
     V4 a = *p;
     a += o->offset;
     V4 d(t->x - a.x, t->y - a.y, t->z - a.z);
-    if (fn_8005fb0c(sda_m7538, &a, &d, out, 1, 0, o->radius)) return 1;
+    if (Grid_RayNearestHitFiltered(sda_m7538, &a, &d, out, 1, 0, o->radius)) return 1;
     out->position = *t;
     return 0;
 }

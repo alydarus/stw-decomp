@@ -55,8 +55,8 @@ struct VO {
     virtual TT *g();
 };
 extern "C" u8 fn_80066434(void *);
-extern "C" u8 fn_800570d0(void *);
-extern "C" void fn_800570c0(void *);
+extern "C" u8 PlayerProgress_GetKeys(void *);
+extern "C" void PlayerProgress_UseKey(void *);
 extern "C" void EntityManager_trigger(void *, int, void *);
 extern "C" void fn_80066840(void *);
 struct O {
@@ -67,10 +67,10 @@ extern "C" void fn_801bea48(O *o, VO *a, u8 b) {
     if (o->state != 0 || !fn_80066434(o)) return;
     t = a->g();
     if (t->char_type == 0) {
-        int k = fn_800570d0(t->progress) ? (o->x78 == 11) : (o->x78 == 10);
+        int k = PlayerProgress_GetKeys(t->progress) ? (o->x78 == 11) : (o->x78 == 10);
         if (k) { EntityManager_trigger(&D_8035b330, o->x80, t); return; }
     }
-    if (o->x78 == 10) fn_800570c0(t->progress);
+    if (o->x78 == 10) PlayerProgress_UseKey(t->progress);
     o->user = t;
     o->xac = b;
     o->start = D_8035b330.x40;

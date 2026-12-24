@@ -16,7 +16,7 @@ extern "C" char D_803af484[];
 extern "C" int sda_m6630;
 extern "C" int Rng_int(int *, int);
 extern "C" float Rng_float(int *);
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" M *fn_80155e18(void);
 struct Activity {
@@ -59,7 +59,7 @@ D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
     st = Rng_int(&sda_m6630, 2) + 0x7a;
     a = 0.2f * Rng_float(&sda_m6630);
     s = 0.2f * Rng_float(&sda_m6630) - a;
-    if (p->anim_flags.a0) fn_8007b3ec(p->xe0);
+    if (p->anim_flags.a0) ActorAnimView_CaptureBlendPose(p->xe0);
     p->anim_id = st;
     p->anim_time = 0.0f;
     p->anim_rate = 1.0f + s;

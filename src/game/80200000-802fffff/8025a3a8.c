@@ -23,11 +23,11 @@ typedef struct S {
 } S;
 extern const f32 sda2_m31d8, sda2_m31c0, sda2_m31b4;
 extern char D_803c8678[];
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 void fn_801bdeac(char *, P *);
 static inline void setState(P *p, int s) {
-    if (p->anim_flags.a) fn_8007b3ec(p->xe0);
+    if (p->anim_flags.a) ActorAnimView_CaptureBlendPose(p->xe0);
     p->anim_id = s;
     p->anim_time = sda2_m31d8;
     p->anim_rate = sda2_m31c0;

@@ -7,7 +7,7 @@ typedef struct { char p[0x64]; u8 b64; char p65[3]; int x68; u8 b6c; char p6d[3]
 extern T D_8038d280;
 extern char D_8035b330[];
 extern void Entity_trigger_self(O *);
-extern void fn_800d9660(E *);
+extern void RigidBody_Reset(E *);
 extern void EntityManager_trigger(void *, void *, O *);
 extern void fn_80232044(O *);
 extern void fn_80232220(O *);
@@ -16,12 +16,12 @@ void fn_80231f60__9BreakableFv(O *o) {
     case 1:
         o->b98 = o->b98 + 1;
         Entity_trigger_self(o);
-        if (o->b6c) fn_800d9660(&D_8038d280.tab[o->x70]);
+        if (o->b6c) RigidBody_Reset(&D_8038d280.tab[o->x70]);
         break;
     case 3:
         o->b98 = 0;
         if (o->x8c) EntityManager_trigger(D_8035b330, o->x8c, o);
-        if (o->b64) fn_800d9660(&D_8038d280.tab[o->x68]);
+        if (o->b64) RigidBody_Reset(&D_8038d280.tab[o->x68]);
 
 
         break;

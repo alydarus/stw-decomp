@@ -4,7 +4,7 @@
 #include "match/boss_modules.h"
 
 extern char sda_m6630;
-extern void fn_80021868(AIActivity *, AIChar *);
+extern void Activities_StartFlameAttack(AIActivity *, AIChar *);
 extern void fn_801e2230(InfernusMeleeModule *, int);
 extern float Rng_float(char *);
 static inline u8 IsEnding(AIChar *c) {
@@ -25,7 +25,7 @@ void fn_801e2098(InfernusMeleeModule *m) {
         case 3:
             if (IsOpen(m->base.target)) {
                 m->state = 4;
-                fn_80021868(&m->base.host->activity, m->base.target);
+                Activities_StartFlameAttack(&m->base.host->activity, m->base.target);
             } else {
                 float t;
                 float r;
@@ -37,11 +37,11 @@ void fn_801e2098(InfernusMeleeModule *m) {
             break;
         case 6:
             m->state = 4;
-            if (m->base.target && IsOpen(m->base.target)) fn_80021868(&m->base.host->activity, m->base.target);
-            else fn_80021868(&m->base.host->activity, 0);
+            if (m->base.target && IsOpen(m->base.target)) Activities_StartFlameAttack(&m->base.host->activity, m->base.target);
+            else Activities_StartFlameAttack(&m->base.host->activity, 0);
             break;
         case 5:
-            fn_80021868(&m->base.host->activity, 0);
+            Activities_StartFlameAttack(&m->base.host->activity, 0);
             m->state = 4;
             break;
         }

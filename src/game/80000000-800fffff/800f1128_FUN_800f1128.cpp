@@ -6,7 +6,7 @@ typedef unsigned char u8;
 /* prints texts that stay until they are taken away */
 struct Texts;
 extern "C" Texts D_80361bf8;
-extern "C" void fn_800765fc(Texts *, int text, int font);    /* takes a text away */
+extern "C" void TextManager_RemoveText(Texts *, int text, int font);    /* takes a text away */
 struct Widget {
     int x0[0x3b];
     virtual ~Widget();
@@ -26,7 +26,7 @@ struct Label : Widget {
 };
 void Label::Run() {
     if (printed != -1 && (x0c() || x1c())) {
-        fn_800765fc(&D_80361bf8, printed, font);
+        TextManager_RemoveText(&D_80361bf8, printed, font);
         printed = -1;
     }
     Widget::Run();

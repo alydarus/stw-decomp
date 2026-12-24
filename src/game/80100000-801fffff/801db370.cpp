@@ -18,12 +18,12 @@ struct Activity;
 struct Anim;
 struct Stats;
 extern "C" {
-void fn_8007b3ec(Anim *);
+void ActorAnimView_CaptureBlendPose(Anim *);
 void FUN_800abb38(Anim *, Anim *);
 void fn_800a0b60(Stats **);
-void fn_80023b1c(Activity *);
-void fn_80023b50(Activity *);
-void fn_8002a10c(void *, Character *);
+void CombatActivity_SetState0(Activity *);
+void CombatActivity_SetState2(Activity *);
+void CombatManager_PostAttacked(void *, Character *);
 }
 static inline float FrameTime(int n) { return 0.05f * (float)n; }
 /* animation player inside the character */
@@ -39,7 +39,7 @@ struct Anim {
     Bits flags;
     /* Xbox member 0x64980 */
     void Play(int id, float start, float rate, int loop) {
-        if (flags.b0) fn_8007b3ec(this);
+        if (flags.b0) ActorAnimView_CaptureBlendPose(this);
         clip = id;
         time = start;
         speed = rate;
@@ -104,10 +104,10 @@ Reaction2b::Reaction2b(Character *o, Hit *hit, const Place *place, int motion, i
     a2 = 0;
     o->anim.Play(clip, 0.0f, 1.0f, 2);
     if (turned) {
-        fn_80023b1c(this);
+        CombatActivity_SetState0(this);
         fn_800a0b60(&o->stats);
     } else {
-        fn_80023b50(this);
-        if (target && target->hand) fn_8002a10c(target->hand, o);
+        CombatActivity_SetState2(this);
+        if (target && target->hand) CombatManager_PostAttacked(target->hand, o);
     }
 }

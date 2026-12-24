@@ -9,9 +9,9 @@ typedef struct { char p[0xbc]; Q *progress; char pc0[4]; int char_type; char pc8
 typedef struct { int a; O *owner; } T;
 typedef struct { char p[0xa9]; u8 xa9; } G871c;
 extern G871c D_803a871c;
-void fn_80056694(Q *, O *);
-u8 fn_8005670c(Q *);
-void fn_80056720(Q *);
+void PlayerProgress_StartArrowEffect(Q *, O *);
+u8 PlayerProgress_HasArrowEffect(Q *);
+void PlayerProgress_StopArrowEffect(Q *);
 static inline void body(T *p, u8 f) {
     u8 r;
     if (p->owner->loaded_missile == 8) {
@@ -21,9 +21,9 @@ static inline void body(T *p, u8 f) {
         }
         if (t) f = 1;
     }
-    r = fn_8005670c(p->owner->progress);
-    if (f && !r) fn_80056694(p->owner->progress, p->owner);
-    else if (!f && r) fn_80056720(p->owner->progress);
+    r = PlayerProgress_HasArrowEffect(p->owner->progress);
+    if (f && !r) PlayerProgress_StartArrowEffect(p->owner->progress, p->owner);
+    else if (!f && r) PlayerProgress_StopArrowEffect(p->owner->progress);
 }
 void fn_800a36a0(T *p) {
     D_803a871c.xa9 = 1;

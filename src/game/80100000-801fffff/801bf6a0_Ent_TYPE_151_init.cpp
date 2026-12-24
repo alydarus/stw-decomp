@@ -16,7 +16,7 @@ struct Owner { char pad[0x18]; Tab tab; };
 
 extern Owner D_80359ce0;
 extern char *sda_m7538;
-extern "C" float fn_8005fe0c(char *o, V3 *p);
+extern "C" float Grid_DropPointToFloor(char *o, V3 *p);
 extern "C" Pair *Table_get_word(Tab *t, int i);
 
 struct T {
@@ -47,7 +47,7 @@ extern "C" void Ent_TYPE_151_init(T *t, const V4 *v, float w)
     t->x98.w = v->w;
     t->xac = w;
     t->x98.y += 0.5f;
-    fn_8005fe0c(sda_m7538, &t->x98);
+    Grid_DropPointToFloor(sda_m7538, &t->x98);
     t->x98.y += 0.1f;
     t->x44 = *Table_get_word(&D_80359ce0.tab, 0x14);
     t->x54 = 1;

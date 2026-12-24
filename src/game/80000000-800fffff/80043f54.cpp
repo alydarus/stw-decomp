@@ -16,8 +16,8 @@ struct Obj {
     char p[0x20 - 4]; T_80043f54 *owner;
 };
 struct Array { Obj **data; int n; };
-extern "C" void fn_80049b60(Array *);
-extern "C" CombatManager *fn_800e52e8(CombatManager *, int);
+extern "C" void OrderArray_Clear(Array *);
+extern "C" CombatManager *CombatManager_dtor(CombatManager *, int);
 struct T_80043f54 {
     char p[0x530]; s8 queue_n; char p531[3]; Array queue; char p53c[0xc]; CombatManager *combat_mgr;
     void f();
@@ -28,10 +28,10 @@ void T_80043f54::f() {
         queue.data[i]->owner = 0;
         queue.data[i]->vkill();
     }
-    fn_80049b60(&queue);
+    OrderArray_Clear(&queue);
     queue_n = 0;
     if (combat_mgr) {
-        fn_800e52e8(combat_mgr, 1);
+        CombatManager_dtor(combat_mgr, 1);
         combat_mgr = 0;
     }
 }

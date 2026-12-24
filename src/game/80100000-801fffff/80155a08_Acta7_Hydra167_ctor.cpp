@@ -6,7 +6,7 @@
 
 #include "match/G3/act.h"
 struct OwX { char p[0x54]; float x54; };
-extern "C" void fn_80048ac4(Owner *, int);
+extern "C" void Character_SetAllianceGroup(Owner *, int);
 struct Acta7_Hydra167 : Activity {
     int x10; float x14, x18; u8 x1c;
     virtual void d0();
@@ -23,5 +23,5 @@ Acta7_Hydra167::Acta7_Hydra167(Owner *o, u8 x) : Activity(o, 0xa7) {
     loopN(o, 0x8c, 2);
     x14 = ((OwX *)o)->x54;
     x18 = 0.0f;
-    fn_80048ac4(o, 0x12);
+    Character_SetAllianceGroup(o, 0x12);
 }

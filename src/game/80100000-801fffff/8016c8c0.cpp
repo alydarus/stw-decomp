@@ -30,8 +30,8 @@ extern "C" KT sda_m6ba8, sda_m6b98;
 extern "C" char D_80311618[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" void strcat(char *, const char *);
-extern "C" void fn_800591c0(void);
-extern "C" u16 fn_800e8a78(KT *, char *);
+extern "C" void WeaponVolume_InitTables(void);
+extern "C" u16 NameHashTable_Find(KT *, char *);
 extern "C" void fn_8016e894(void *, s16, PackedFile *);
 extern "C" void fn_8016e88c(void *, s16);
 extern "C" void fn_8016d2f0(void *, PackedFile *);
@@ -106,7 +106,7 @@ extern "C" void fn_8016c8c0(void *self, char *name) {
     u16 id;
     strcpy(path, "data\\");
     strcat(path, name);
-    fn_800591c0();
+    WeaponVolume_InitTables();
     FS f;
     openPath(&f, path);
     while (!f.eof()) {
@@ -114,7 +114,7 @@ extern "C" void fn_8016c8c0(void *self, char *name) {
             do {
                 t = tokid(&f, 1, 0);
             } while (!*t && !f.eof());
-            id = !*t ? -1 : fn_800e8a78(&sda_m6ba8, t);
+            id = !*t ? -1 : NameHashTable_Find(&sda_m6ba8, t);
         } while (!f.eof() && id < 0xb9);
         if (f.eof()) {
             break;
@@ -123,7 +123,7 @@ extern "C" void fn_8016c8c0(void *self, char *name) {
             void *e;
             int k;
             t = tokid(&f, 1, 0);
-            k = fn_800e8a78(&sda_m6b98, t);
+            k = NameHashTable_Find(&sda_m6b98, t);
             if (!f.eof()) {
                 e = (char *)self + k * 0x84;
                 fn_8016e894(e, k, &f);
@@ -138,7 +138,7 @@ extern "C" void fn_8016c8c0(void *self, char *name) {
                 do {
                     t = tokid(&f, 1, 0);
                 } while (!*t && !f.eof());
-                id = !*t ? -1 : fn_800e8a78(&sda_m6ba8, t);
+                id = !*t ? -1 : NameHashTable_Find(&sda_m6ba8, t);
             } while (!f.eof() && id != 0xbf);
             sda_m6ba8.x4 = 1;
         }

@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
-void fn_8007b3ec(void *);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 }
 struct Stats { char p0[0x2c]; float speed; };
@@ -38,7 +38,7 @@ struct Character {
     char p54c[0x5d0 - 0x54c];
     Bits flags5d0;
     void Loop(int m, float r) {
-        if (anim_flags.b0) fn_8007b3ec(timer);
+        if (anim_flags.b0) ActorAnimView_CaptureBlendPose(timer);
         motion = m;
         time = 0.0f;
         rate = r;
@@ -94,8 +94,8 @@ extern char noise_8038d9e0[];
 extern Character *sda_m7708;
 extern "C" {
 void fn_800dfe1c(void *, Character *);
-void fn_800574e4(void *, int);
-void fn_8002a10c(void *, Character *);
+void ScoreCounters_AddEvent(void *, int);
+void CombatManager_PostAttacked(void *, Character *);
 }
 /* starts an attack with this motion */
 Activity_8002488c::Activity_8002488c(Character *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
@@ -125,7 +125,7 @@ Activity_8002488c::Activity_8002488c(Character *o, int a, int b, int motion, int
     if (target == sda_m7708) {
         score_80448bc0.x753.b0 = 1;
         score_80448bc0.attacks++;
-        fn_800574e4(Target()->mesh->effects, 6);
+        ScoreCounters_AddEvent(Target()->mesh->effects, 6);
     }
-    if (target && target->hand) fn_8002a10c(target->hand, o);
+    if (target && target->hand) CombatManager_PostAttacked(target->hand, o);
 }

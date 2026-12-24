@@ -15,8 +15,8 @@ extern void __ct__10D_80311bc0FP5OwneriP1HPC2V4(O *, void *, int, B *, int);
 extern void fn_801dfb10(void *);
 extern void fn_801de530(O *);
 extern void fn_801de648(O *);
-extern void fn_8002a10c(void *, void *);
-extern void fn_80023b50(O *);
+extern void CombatManager_PostAttacked(void *, void *);
+extern void CombatActivity_SetState2(O *);
 O *fn_801de44c(O *o, void *a, B *b) {
     __ct__10D_80311bc0FP5OwneriP1HPC2V4(o, a, 0x2e, b, 0);
     fn_801dfb10(o->x3c);
@@ -31,7 +31,7 @@ O *fn_801de44c(O *o, void *a, B *b) {
     o->x45 = 0;
     fn_801de530(o);
     fn_801de648(o);
-    if (o->x18 && ((Q *)o->x18)->x548) fn_8002a10c(((Q *)o->x18)->x548, a);
-    fn_80023b50(o);
+    if (o->x18 && ((Q *)o->x18)->x548) CombatManager_PostAttacked(((Q *)o->x18)->x548, a);
+    CombatActivity_SetState2(o);
     return o;
 }

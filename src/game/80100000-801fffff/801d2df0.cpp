@@ -22,7 +22,7 @@ extern "C" char sda_m6630;
 extern "C" u8 fn_8015b128(int);
 extern "C" u8 fn_8015b440(int);
 extern "C" int Rng_int(char *, int);
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -74,7 +74,7 @@ void fn_801d2df0(Ent_GENERIC_CHAT_MANAGER *chat) {
             break;
         }
         if (w) {
-            fn_8007bad8("SIMON: Playing start of conversation.\n");
+            Debug_Printf("SIMON: Playing start of conversation.\n");
             chat->state = 3;
             chat->start_pending = 1;
             w->start(chat->starter->pos, chat->starter);

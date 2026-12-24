@@ -26,12 +26,12 @@ struct PriorityQueue {
     Arr<Link, 701> entries;
     bool full() const { return count == 700; }
 };
-extern "C" void fn_8007bad8(const char *, ...);
+extern "C" void Debug_Printf(const char *, ...);
 extern "C" bool fn_80085800(PriorityQueue *q, const Link *e);
 bool fn_80085800(PriorityQueue *q, const Link *e)
 {
     if (q->full()) {
-        fn_8007bad8("\nPRIORITY_QUEUE is full.\n\n");
+        Debug_Printf("\nPRIORITY_QUEUE is full.\n\n");
         return false;
     }
     q->count++;

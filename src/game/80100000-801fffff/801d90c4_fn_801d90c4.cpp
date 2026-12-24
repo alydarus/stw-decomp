@@ -5,7 +5,7 @@
    Events 3 and 4 need b within 30 units and not mostly above or below. Reactions 0..2 and 4 only call 801d9530,
    5 refuses, 10 calls 800e78bc for a living character, 3 sets +0x54, 6 and 7/9 set the timer +0x64; unless refused
    the order then takes over:
-   previous order saved, order switched with fn_800440ec (notify 0, bl at 801d9384) and message 0x800000 posted on
+   previous order saved, order switched with Character_SetOrder (notify 0, bl at 801d9384) and message 0x800000 posted on
    the target's combat manager ring with the target as sender, value 2.
    Evidence and grey choices:
    - Every order has int[6] at +0x2c and u16[6] at +0x44: the order constructor 8002ed34 fills them in a loop of
@@ -95,8 +95,8 @@ void fn_801d9530(Reaction *r, u16 arg);
 void fn_801d9564(Reaction *r);
 u8 fn_800e78bc(CombatManager *m, Character *c, bool f);
 f32 Rng_float(Rnd *rng);
-void fn_800440ec(Character *c, Order *next, u8 notify);
-void fn_8007bad8(const char *, ...);
+void Character_SetOrder(Character *c, Order *next, u8 notify);
+void Debug_Printf(const char *, ...);
 void fn_8007bb7c(void);
 }
 
@@ -119,7 +119,7 @@ static inline Slot *ring_alloc(Ring *r, int type) {
         if (++i == 10)
             i = 0;
     } while (i != start);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
@@ -231,7 +231,7 @@ extern "C" void fn_801d90c4(Reaction *a, Character *b, int k) {
     }
     if (a->owner->order_cur != a) {
         a->prev = (Order *)a->owner->order_cur->vf130();
-        fn_800440ec(a->owner, a, 0);
+        Character_SetOrder(a->owner, a, 0);
         n = m->navigator;
         if (n->target != 0 && n->xa4 != 7) {
             Ring *r = &n->x28->ring;

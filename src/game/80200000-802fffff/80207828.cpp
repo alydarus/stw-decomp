@@ -104,19 +104,19 @@ extern "C" {
 void Kill__9CharacterFP9Character(Fighter *, Attacker *);
 void fn_80046ad0(Fighter *);
 void fn_800a0f10(char *);
-void fn_800e309c(char *, Combo *);
+void PathSlots_Release(char *, Combo *);
 void SetActive__4PathFb(Combo *, int);
-void fn_800e7584(void *);
+void CombatManager_StopModules(void *);
 void fn_801465ec(void *, Fighter *);
-int fn_80053c74(Fighter *);
+int Character_SpawnGibs(Fighter *);
 void fn_80204340(char *, int, Fighter *);
 int fn_8027ff3c(char *, int, f32, Fighter *);
 void fn_80206254(Knockdown *);
-void fn_8004b000(Fighter *, Fighter *);
-void fn_80046410(Fighter *);
+void Character_Gib(Fighter *, Fighter *);
+void Character_Revive(Fighter *);
 void fn_800215c0(Activity *);
-void fn_80021560(Activity *);
-void fn_800440ec(Fighter *, void *, u8);
+void Activities_StartGetUp(Activity *);
+void Character_SetOrder(Fighter *, void *, u8);
 void fn_8002ebcc(Knockdown *);
 void fn_8001e79c(Activity *, int);
 void fn_80020ddc(Activity *, const Vec3 *);
@@ -126,7 +126,7 @@ void fn_80207828(Knockdown *k);
 }
 /* forgets the fighter's combo that was running */
 static inline void StopCombo(Fighter *f) {
-    fn_800e309c(D_8038f4f4, &f->combo);
+    PathSlots_Release(D_8038f4f4, &f->combo);
     f->combo.step = 0;
     f->combo.length = 0;
     SetActive__4PathFb(&f->combo, 0);
@@ -144,7 +144,7 @@ static inline void LeaveSquad(Fighter *f) {
 /* starts what comes after the knockdown */
 static inline void StartNext(Knockdown *k) {
     if (k->next) {
-        fn_800440ec(k->fighter, k->next, 1);
+        Character_SetOrder(k->fighter, k->next, 1);
         k->next = 0;
     } else {
         fn_8002ebcc(k);
@@ -164,14 +164,14 @@ void fn_80207828(Knockdown *k) {
             if (k->x54.b5) fn_80046ad0(k->fighter);
             fn_800a0f10(k->fighter->target);
             StopCombo(k->fighter);
-            if (k->fighter->brain) fn_800e7584(k->fighter->brain);
+            if (k->fighter->brain) CombatManager_StopModules(k->fighter->brain);
             LeaveSquad(k->fighter);
             k->x54.b0 = 0;
             k->x54.b1 = 1;
             k->fighter->x22c = 0.0f;
             if (k->x54.b5 && !k->x54.b6) {
                 if (k->fighter->type != 0x34) {
-                    fn_80053c74(k->fighter);
+                    Character_SpawnGibs(k->fighter);
                 } else {
                     fn_80204340(D_803af484, 0x8d, k->fighter);
                     fn_8027ff3c(sda_m69c0 + 0xd4, 0, 1.0f, k->fighter);
@@ -184,7 +184,7 @@ void fn_80207828(Knockdown *k) {
     } else {
         fn_80206254(k);
         f = k->fighter;
-        if (f->flags233.b3 && f->grabbed && !k->x54.b6) fn_8004b000(f, 0);
+        if (f->flags233.b3 && f->grabbed && !k->x54.b6) Character_Gib(f, 0);
         return;
     }
     if (f->flags23a.b6) {
@@ -219,7 +219,7 @@ void fn_80207828(Knockdown *k) {
         k->time += D_80360434[1];
         if (k->fighter->flags234.b0) break;
         k->state = Landed;
-        fn_80046410(k->fighter);
+        Character_Revive(k->fighter);
         k->fighter->flags234.b1 = 1;
     case Landed:
         k->fighter->flags236.b2 = 0;
@@ -252,7 +252,7 @@ void fn_80207828(Knockdown *k) {
         }
         if (k->time > 5.0f) {
             f->activity.Release();
-            fn_80021560(&k->fighter->activity);
+            Activities_StartGetUp(&k->fighter->activity);
             k->state = Finish;
         }
         break;

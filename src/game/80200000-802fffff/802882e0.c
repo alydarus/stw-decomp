@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x5f4]; int s5f4; } O;
 typedef struct { int pad0; O *o; u8 pad8[0x2c - 8]; int w2c; s8 b30; } T;
 extern char D_8038d9e0[];
 extern char *sda13_m69c0;
-void fn_800e0794(void *, u8);
+void Lights_TurnOff(void *, u8);
 void fn_802755d0(void *, void *);
 void fn_802882e0(T *t) {
     switch (t->o->s5f4) {
@@ -13,7 +13,7 @@ void fn_802882e0(T *t) {
         {
             u8 b = t->b30;
             if ((s8)b != -1) {
-            fn_800e0794(D_8038d9e0 + 0x14, b);
+            Lights_TurnOff(D_8038d9e0 + 0x14, b);
             t->b30 = -1;
             }
         }

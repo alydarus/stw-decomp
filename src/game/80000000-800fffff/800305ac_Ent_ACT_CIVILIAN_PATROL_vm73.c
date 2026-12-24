@@ -10,7 +10,7 @@ typedef struct { char p[0x20]; E *e; char p24[0x70]; float x94; float x98; char 
 extern int sda_m6630;
 extern char D_8035b330[];
 extern int Rng_int(void *, int);
-extern void fn_80030d28(O *);
+extern void Ent_ACT_CIVILIAN_PATROL_SetState0(O *);
 extern void *EntityManager_get_entity_mapped(void *, void *);
 void Ent_ACT_CIVILIAN_PATROL_vm73(O *o) {
     int a, b;
@@ -24,7 +24,7 @@ void Ent_ACT_CIVILIAN_PATROL_vm73(O *o) {
     b = Rng_int(&sda_m6630, 0x5a);
     o->x94 = (float)(b + a);
     o->state = 0;
-    fn_80030d28(o);
+    Ent_ACT_CIVILIAN_PATROL_SetState0(o);
     o->bbc = 0;
     o->bbd = 0;
     o->chat_manager = EntityManager_get_entity_mapped(D_8035b330, o->chat_manager_id);

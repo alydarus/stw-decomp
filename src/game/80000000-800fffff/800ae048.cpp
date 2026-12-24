@@ -65,10 +65,10 @@ struct Base_8031c1b8 : Root {
     virtual ~Base_8031c1b8();
 };
 struct D_8031c17c : Base_8031c1b8 { D_8031c17c(Character *a, Character *other, u8 flag); virtual ~D_8031c17c(); };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
-    if (a->anim_flags.a0) fn_8007b3ec(a->anim);
+    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
     a->anim_time = t;
     a->anim_rate = r;
@@ -84,9 +84,9 @@ static inline void play(Character *a, int s, float t, float r, u8 loop) {
     }
     FUN_800abb38(a->anim, a->anim);
 }
-extern "C" void fn_8004b000(Character *, Character *);
+extern "C" void Character_Gib(Character *, Character *);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(O *, V3 *);
-extern "C" void fn_800404ac(Character *);
+extern "C" void Character_RumbleShort(Character *);
 extern "C" float Rng_float(void *);
 extern int sda_m6630;
 extern float sda_m7528;
@@ -104,7 +104,7 @@ static inline u8 up(Mx *m) {
 D_8031c17c::D_8031c17c(Character *a, Character *other, u8 flag) : Base_8031c1b8(a) {
     u8 c;
     int s;
-    if (a->char_type == 0x15) fn_8004b000(a, other);
+    if (a->char_type == 0x15) Character_Gib(a, other);
     f1 = 0;
     if (flag) {
         if (a->stats->f) c = 0;
@@ -126,7 +126,7 @@ D_8031c17c::D_8031c17c(Character *a, Character *other, u8 flag) : Base_8031c1b8(
     } else {
         play(a, s, 0.0f, 1.0f, 1);
     }
-    if (other && other->char_type == 0) fn_800404ac(other);
+    if (other && other->char_type == 0) Character_RumbleShort(other);
     a->flags236.a2 = 0;
     a->flags236.a0 = 1;
 }

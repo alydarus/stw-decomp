@@ -16,7 +16,7 @@ static const char *pixelFormatName[18] = {
 };
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
-void fn_8007bad8(const char *, ...);
+void Debug_Printf(const char *, ...);
 void fn_8007bb7c();
 }
 struct Message {
@@ -114,7 +114,7 @@ void fn_8013a504(Brain *b);
         i++; \
         if (i == 10) i = 0; \
     } while (i != first); \
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); \
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"); \
     fn_8007bb7c(); \
     MESSAGE = 0; \
     sent_##MESSAGE:

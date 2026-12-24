@@ -32,7 +32,7 @@ struct Owner {
     Gait *gait;
 };
 
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *from, Tm *to);
 extern "C" float fabsf_ptr(float *);
 extern "C" float sda_m7520;
@@ -40,7 +40,7 @@ extern "C" float sda_m7520;
 static inline void play_loop(Owner *o, int anim, f32 rate)
 {
     if (o->tm.ab.b0)
-        fn_8007b3ec(&o->tm);
+        ActorAnimView_CaptureBlendPose(&o->tm);
     o->tm.anim = anim;
     o->tm.time = 0.0f;
     o->tm.rate = rate;

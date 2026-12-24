@@ -4,8 +4,8 @@
 
 struct Ladder;
 struct Character;
-extern "C" void fn_8005390c(Character *, Character *, Ladder *, int, int);
+extern "C" void Character_TakeLadderHit(Character *, Character *, Ladder *, int, int);
 extern "C" int fn_801d729c(Ladder *l, Character *a, Character *b, int up) {
-    fn_8005390c(b, a, l, up, 1);
+    Character_TakeLadderHit(b, a, l, up, 1);
     return 1;
 }

@@ -71,8 +71,8 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern "C" {
 extern char D_8035b330[];
 extern VO *EntityManager_get_entity_mapped(void *, u32);
-extern void fn_800e786c(CombatManager *, int, int, int);
-extern void fn_8007bad8(char *, ...);
+extern void CombatManager_SetTarget(CombatManager *, int, int, int);
+extern void Debug_Printf(char *, ...);
 extern void fn_8007bb7c(void);
 }
 static inline void rel(Ring *t) {
@@ -106,7 +106,7 @@ static inline Ent *alloc(Ring *t) {
         k++;
         if (k == 10) k = 0;
     } while (k != start);
-    fn_8007bad8("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
+    Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
     fn_8007bb7c();
     return 0;
 }
@@ -131,7 +131,7 @@ extern "C" void fn_800a05a8(Health *o) {
         s = e->combat_mgr;
         v = o->owner;
         if (s->x0 == 0) continue;
-        if (getp(s->navigator) == 0 && v != 0) fn_800e786c(s, v->uid, 1, 0);
+        if (getp(s->navigator) == 0 && v != 0) CombatManager_SetTarget(s, v->uid, 1, 0);
         t = &s->ring;
         if (s->ring.pending & 0x4000) rel(t);
         t->pending |= 0x4000;

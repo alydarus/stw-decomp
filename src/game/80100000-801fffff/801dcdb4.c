@@ -86,12 +86,12 @@ extern int D_80351b98[];
 extern Mtx D_803cc428;
 void WeaponVolume_world_points_single(int *, V4 *, Mtx *);
 void WeaponVolume_world_points(int *, int, V4 *, Mtx *);
-void fn_800266b0(int *, O *, V4 *);
+void CombatActivity_HitObjects(int *, O *, V4 *);
 unsigned char fn_80023f6c(int *, T *);
-u8 fn_80047eac(T *, V4 *, int *, O *);
-void fn_80023fa4(int *, T *);
-u8 fn_80047c3c(T *, O *);
-void fn_8004ac08(O *, T *);
+u8 Character_HitTestWeapon(T *, V4 *, int *, O *);
+void HitList_Add(int *, T *);
+u8 Character_IsWeaponClash(T *, O *);
+void Character_PlayWeaponClashSound(O *, T *);
 void fn_800210a4(BF *, O *, int, int);
 void fn_80051ea0(T *, int);
 int Character_TakeMeleeHit(T *, O *, int);
@@ -136,7 +136,7 @@ void fn_801dcdb4(S *s)
   {
     WeaponVolume_world_points(&s->owner->weapon_kind, bone, &v, GetBone(s->owner, bone));
   }
-  fn_800266b0(&s->x4c, s->owner, &v);
+  CombatActivity_HitObjects(&s->x4c, s->owner, &v);
   t = 0;
   if (s->target && s->x3a.e)
   {
@@ -170,15 +170,15 @@ void fn_801dcdb4(S *s)
   {
     return;
   }
-  if (!fn_80047eac(t, &v, &w, s->owner))
+  if (!Character_HitTestWeapon(t, &v, &w, s->owner))
   {
     return;
   }
-  fn_80023fa4(&s->x20, t);
-  if (fn_80047c3c(t, s->owner) != 0)
+  HitList_Add(&s->x20, t);
+  if (Character_IsWeaponClash(t, s->owner) != 0)
   {
     s->x38++;
-    fn_8004ac08(s->owner, t);
+    Character_PlayWeaponClashSound(s->owner, t);
     {
       BF *f = &t->activity;
       f->b = 1;

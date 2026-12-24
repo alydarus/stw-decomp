@@ -17,7 +17,7 @@ struct Sound {
 };
 struct RigidBody;
 extern "C" {
-void fn_800d9660(RigidBody *);      /* back to the start */
+void RigidBody_Reset(RigidBody *);      /* back to the start */
 }
 /* 164 bytes, constructor 0x800dad1c; one of the "rigid body animations" of 0x800da324 */
 struct RigidBody {
@@ -74,12 +74,12 @@ void Door::fn_8023d09c() {
     if (!open) {
         open = 1;
         D_8038d280.body[openBody].Halt();
-        fn_800d9660(&D_8038d280.body[closeBody]);
+        RigidBody_Reset(&D_8038d280.body[closeBody]);
         EntityManager_trigger(&D_8035b330, openedTrigger, this);
     } else {
         open = 0;
         D_8038d280.body[closeBody].Halt();
-        fn_800d9660(&D_8038d280.body[openBody]);
+        RigidBody_Reset(&D_8038d280.body[openBody]);
         EntityManager_trigger(&D_8035b330, closedTrigger, this);
         if (!inside) Entity_remove_from_update_list(this);
     }

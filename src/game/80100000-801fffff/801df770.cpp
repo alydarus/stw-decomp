@@ -33,11 +33,11 @@ struct Attacker {
     char p1b1[0x588 - 0x1b1];
     TargetList target;
 };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" u8 fn_80023f6c(void *, Target *);
-extern "C" void fn_80023b50(void *);
-extern "C" void fn_80023c68(void *);
+extern "C" void CombatActivity_SetState2(void *);
+extern "C" void CombatActivity_SetState5(void *);
 struct Attack {
     int x0;
     Attacker *owner;
@@ -50,7 +50,7 @@ struct Attack {
 };
 static inline f32 seconds(int frames) { return 0.05f * (f32)frames; }
 static inline void setAnim(Attacker *o, int id, f32 from, u8 loop) {
-    if (o->f1b0.b0) fn_8007b3ec(o->anim);
+    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(o->anim);
     o->state = id;
     o->time = from;
     o->speed = 1.0f;
@@ -101,10 +101,10 @@ extern "C" void fn_801df770(Attack *a) {
         a->f3a.b0 = 1;
         a->f3a.b4 = 1;
         a->f3a.b2 = 1;
-        fn_80023b50(a);
+        CombatActivity_SetState2(a);
         a->x3b = 0;
         a->f3a.b3 = 0;
     } else {
-        fn_80023c68(a);
+        CombatActivity_SetState5(a);
     }
 }

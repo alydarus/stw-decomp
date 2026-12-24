@@ -41,8 +41,8 @@ struct VoiceOver : Entity_8031B858 {
 extern VoiceOver *sda_m6888;    /* the one that speaks */
 struct Display { char p0[0x1f8]; int speaker_slots; };
 extern Display *sda_m7504;
-extern "C" void fn_800c6fdc(int *, Entity *);
+extern "C" void Radar_UnmarkSpeaker(int *, Entity *);
 /* vtable 0x803307F8, slot +0x14 */
 extern "C" void fn_801d1744(VoiceOver *v) {
-    if (sda_m6888 == v && v->show_speaker && v->speaker) fn_800c6fdc(&sda_m7504->speaker_slots, v->speaker);
+    if (sda_m6888 == v && v->show_speaker && v->speaker) Radar_UnmarkSpeaker(&sda_m7504->speaker_slots, v->speaker);
 }

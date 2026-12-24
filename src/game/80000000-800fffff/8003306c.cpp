@@ -15,14 +15,14 @@ struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c, float d) : x
 struct R { float x, y, z, w; int x10; float x14; short x18, x1a; int x1c; };
 static inline void Above(V4 *d, V4 *p, float h) { d->x = p->x; d->y = p->y; d->z = p->z; d->w = p->w; d->y += h; }
 extern char *sda_m7538;
-extern "C" u8 fn_800b74b4(char *, V4 *, R *, int, float);
+extern "C" u8 HullSet_FindContaining(char *, V4 *, R *, int, float);
 struct Cell { char p[0x110]; };
 struct Grid { Cell cells[40][40]; };
 static inline void CellOf(float x, float z, u32 *ix, u32 *iz) {
     *ix = (u32)(int)(320.0f + x) >> 4;
     *iz = (u32)(int)(320.0f + z) >> 4;
 }
-extern "C" void fn_8005f028(int, V4 *, const V4 *, float);
+extern "C" void Plane_PushPointOutFlat(int, V4 *, const V4 *, float);
 struct A {
     A() {}
     D10(a) D10(b) D10(c)
@@ -63,8 +63,8 @@ E_8003306c::E_8003306c(const V4 *p, float f, int k) {
     u32 iz;
     CellOf(v.x, v.z, &ix, &iz);
     R r;
-    if (fn_800b74b4((char *)&((Grid *)sda_m7538)->cells[ix][iz], &v, &r, 2, 0.6f))
-        fn_8005f028(r.x10, &x64, p, 0.7f);
+    if (HullSet_FindContaining((char *)&((Grid *)sda_m7538)->cells[ix][iz], &v, &r, 2, 0.6f))
+        Plane_PushPointOutFlat(r.x10, &x64, p, 0.7f);
     else
         x64 = *p;
     f94();

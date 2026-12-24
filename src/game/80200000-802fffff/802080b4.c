@@ -7,7 +7,7 @@ typedef struct T { char p[4]; int x4; char p8[0x61c]; u8 b624s[16]; } T;
 typedef struct E { char p[0x188]; T *skeleton; El *bone_matrices; char p190[0x224 - 0x190]; float x224; char p228[0x234 - 0x228]; B8 f234; char p235[0x24c - 0x235]; B8 f24c; B8 f24d; } E;
 typedef struct O { char p[0x20]; E *x20; char p24[0x39]; u8 b5d; } O;
 extern char D_803d8450[];
-extern void fn_80021560(void *);
+extern void Activities_StartGetUp(void *);
 extern float sda2_m42a8;
 static inline El *getm(E *q, int c) {
     u8 idx;
@@ -26,7 +26,7 @@ void fn_802080b4(O *o) {
             e->f24c.b1 = 1;
             e->f24c.b4 = 1;
             e->f24d.b3 = 1;
-            fn_80021560((char *)o->x20 + 0x24c);
+            Activities_StartGetUp((char *)o->x20 + 0x24c);
         }
         o->b5d = 6;
     }

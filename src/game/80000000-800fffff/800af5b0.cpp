@@ -106,21 +106,21 @@ extern float sda_m7778;
 extern const float sda2_m6ab4;
 extern "C" {
 void fn_8018072c(Sound *, Vec3 *);
-void fn_8004bd64(Striker *, u16, Actor *, int, int);
-void fn_8004965c(Actor *, int);
+void Character_TakeImpact(Striker *, u16, Actor *, int, int);
+void Character_SetAllianceGroupIfAlive(Actor *, int);
 u8 fn_80264810(Stream *);
 void fn_8018109c(Sound *);
 void fn_8004f7a8(Actor *, Striker *);
-void fn_8004f4b8(Actor *, float);
+void Character_TakeFallDamage(Actor *, float);
 u8 fn_800b0448(Knockdown *);
-void fn_800b0604(Knockdown *, int);
-void fn_8007b3ec(void *);
+void Activity_ImpactInAir_GetUp(Knockdown *, int);
+void ActorAnimView_CaptureBlendPose(void *);
 void FUN_800abb38(void *, void *);
 void fn_8004ab74(Actor *, Actor *);
 void *fn_8015e8dc(Actor *, int);
 void fn_801806ac(Sound *, void *);
 void fn_80180b20(Sound *, Vec3 *);
-void fn_800468e0(Actor *, int, int, int);
+void Character_ApplyDamage(Actor *, int, int, int);
 void fn_80206810(void *);
 void fn_80197648(void *, Vec4 *);
 void fn_800af5b0(Knockdown *k);
@@ -178,7 +178,7 @@ static inline int MostlyUpright(Vec4 *v) {
 }
 static inline float FrameTime(int frame) { return 0.05f * (float)frame; }
 static inline void Play(Actor *a, int motion, float from, float rate, u8 loop) {
-    if (a->anim_flags.b0) fn_8007b3ec(a->timer);
+    if (a->anim_flags.b0) ActorAnimView_CaptureBlendPose(a->timer);
     a->motion = motion;
     a->time = from;
     a->rate = rate;
@@ -204,7 +204,7 @@ static inline void Land(Knockdown *k, u8 hurt) {
             if (!k->striker) a->x23b.b2 = 0;
             else fn_8004f7a8(a, k->striker);
         } else {
-            fn_8004f4b8(a, 0.0f);
+            Character_TakeFallDamage(a, 0.0f);
         }
     }
 }
@@ -216,11 +216,11 @@ void fn_800af5b0(Knockdown *k) {
     if (k->striker && k->strikerId != k->striker->id) k->striker = 0;
     if (k->sound.started) fn_8018072c(&k->sound, &k->owner->pos);
     if (k->striker && k->blow != 0xf) {
-        fn_8004bd64(k->striker, k->blow, k->owner, k->blowArg, 1);
+        Character_TakeImpact(k->striker, k->blow, k->owner, k->blowArg, 1);
         k->blow = 0xf;
     }
     if (k->x29.b2) {
-        fn_8004965c(k->owner, 0x14);
+        Character_SetAllianceGroupIfAlive(k->owner, 0x14);
         k->x29.b1 = 1;
         k->x29.b2 = 0;
     }
@@ -229,7 +229,7 @@ void fn_800af5b0(Knockdown *k) {
             if (k->sound.started && Playing(&k->sound)) fn_8018109c(&k->sound);
             Land(k, 0);
             if (fn_800b0448(k)) {
-                fn_800b0604(k, 1);
+                Activity_ImpactInAir_GetUp(k, 1);
             } else {
                 int lying = k->firstMotion + 2;
                 Play(k->owner, lying, 0.0f, 1.0f, 1);
@@ -245,7 +245,7 @@ void fn_800af5b0(Knockdown *k) {
             if (k->owner->speed.y < 2.0f * sda_m7778) {
                 Actor *a = k->owner;
                 if (!IsHeld(a)) {
-                    if (!a->flags233.b1) fn_800468e0(a, a->hp, 0, 1);
+                    if (!a->flags233.b1) Character_ApplyDamage(a, a->hp, 0, 1);
                     fn_80206810(k->owner->order_next);
                 }
             }

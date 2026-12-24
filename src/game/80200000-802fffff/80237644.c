@@ -7,7 +7,7 @@ typedef struct { char p0[0xc4]; int char_type; } A;
 typedef struct { char p0[0xe0]; char xe0[0xb4]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id; F8 anim_flags; } E;
 typedef struct { char p0[4]; void *x4; } O;
 extern u8 fn_80239728(O *, int);
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 void fn_80237644(O *o, int a, int b, float f) {
     float k = 1.0f;
@@ -17,7 +17,7 @@ void fn_80237644(O *o, int a, int b, float f) {
         else k = 0.8f;
     }
     e = (E *)o->x4;
-    if (e->anim_flags.a) fn_8007b3ec(e->xe0);
+    if (e->anim_flags.a) ActorAnimView_CaptureBlendPose(e->xe0);
     e->anim_id = a;
     e->anim_time = f;
     e->anim_rate = k;

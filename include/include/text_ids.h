@@ -1,4 +1,4 @@
-/* text_ids.h - the numbers of the texts of the game's text database, as fn_80076740(texts, id, database) takes them.
+/* text_ids.h - the numbers of the texts of the game's text database, as TextManager_GetText(texts, id, database) takes them.
  * Every name is a string of the DOL: the keyword table at 803175f0 holds pairs (number, name), 321 in all, read with 80076740's
  * callers (800d6060 asks for PAUSED, RESUME_GAME, OPTION_YES ...). Spelling as in the DOL (OPTION_OBJECTIIVE, LIGHTING_GUN). */
 #ifndef STW_TEXT_IDS_H

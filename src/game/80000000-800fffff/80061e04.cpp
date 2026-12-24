@@ -40,7 +40,7 @@ extern Ext D_802ec998;
 extern char D_80316cb0[];
 extern G D_80359ce0;
 extern const u32 sda2_m7258;
-extern char *fn_80075154(char *);
+extern char *Sections_GetCurrent(char *);
 extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);
 extern void CopyBytes(void *, void *, u32);
@@ -83,7 +83,7 @@ extern "C" void fn_80061e04(T *t) {
     char *mem;
     u32 size;
     u8 ok;
-    if (fn_80075154(D_80361984)) scpy(path, fn_80075154(D_80361984) + 0x24);
+    if (Sections_GetCurrent(D_80361984)) scpy(path, Sections_GetCurrent(D_80361984) + 0x24);
     else scpy(path, &D_802ec9e0[0x1ab]);    /* "" */
     strcat(path, &D_802ec9e0[0x1ac]);    /* "WORLD" */
     ext = D_802ec998;

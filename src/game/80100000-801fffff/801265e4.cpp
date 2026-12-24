@@ -5,7 +5,7 @@
 
 
 extern "C" {
-int fn_8007bad8(const char *, ...);
+int Debug_Printf(const char *, ...);
 void fn_8007bb7c(void);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fab8c
@@ -84,7 +84,7 @@ struct Ring {
             if (i == 10) i = 0;
         } while (i != start);
         const char *msg = "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n";
-        fn_8007bad8(msg);
+        Debug_Printf(msg);
         fn_8007bb7c();
         return 0;
     }

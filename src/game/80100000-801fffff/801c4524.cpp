@@ -7,7 +7,7 @@
 struct Tm { char d[0x10]; };
 struct Character { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int anim_frame; float anim_time; float anim_rate; float anim_time_prev; float anim_frame_err; int anim_frame_end; int anim_id;
     unsigned char b7 : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 1, c1 : 1, c2 : 6; };
-extern "C" void fn_8007b3ec(Tm *);
+extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void FUN_800abb38(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity {
@@ -34,7 +34,7 @@ D_8032ff78::D_8032ff78(Character *o, int x) : Activity(o, 0x62) {
     ((BF *)this)->f6 = 0;
     ((BF *)this)->f5 = 0;
     if (o->anim_id != 0xdd) {
-        if (o->b7) fn_8007b3ec(&o->tm);
+        if (o->b7) ActorAnimView_CaptureBlendPose(&o->tm);
         o->anim_id = 0xdd;
         o->anim_time = 0.0f;
         o->anim_rate = 1.0f;

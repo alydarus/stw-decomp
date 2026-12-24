@@ -33,7 +33,7 @@ extern int sda_m6630;
 extern float sda_m8000;
 extern u8 fn_8012bb0c(O *, W *);
 extern void fn_800222e4(Sub *);
-extern void fn_80022344(Sub *, W *, float);
+extern void Activities_StartAxeThrowRelease(Sub *, W *, float);
 extern float Rng_float(void *);
 extern int Rng_int(void *, int);
 static inline u8 st(T *t, u8 flag, Sub *s0) {
@@ -76,7 +76,7 @@ static inline u8 st(T *t, u8 flag, Sub *s0) {
                                     t->shotParam = 0.0f;
                                 }
                             }
-                            fn_80022344(&t->owner->activity, t->target, t->shotParam);
+                            Activities_StartAxeThrowRelease(&t->owner->activity, t->target, t->shotParam);
                             q = 0.1f * (float)t->owner->stats->missile_rof;
                             if (q > 0.0f) {
                                 t->shotCountdown = Rng_int(&sda_m6630, (int)(sda_m8000 * q)) + 1;

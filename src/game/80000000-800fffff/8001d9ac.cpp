@@ -20,13 +20,13 @@ struct Vec4 {
 struct LV { f32 x, y, z; };
 struct R { char p0[0x28]; f32 offset_z; char p2c[0xc]; f32 impact_time; };
 struct RT { char p0[0xc]; R *e[1]; };
-extern "C" void fn_8007b3ec(void *);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
-extern "C" void fn_8003bccc(void *, LV *, f32);
+extern "C" void ActorAnimView_GetRootMotion(void *, LV *, f32);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" void fn_8005fe0c(int, Vec4 *);
+extern "C" void Grid_DropPointToFloor(int, Vec4 *);
 extern int sda_m7538;
 struct Character {
     char p0[0x14];
@@ -55,7 +55,7 @@ struct Character {
     char p309[3];
     u8 q0 : 1, q1 : 1, q2 : 1, q3 : 1, q4 : 1, q5 : 1, q6 : 1, q7 : 1;
     void start(int id, f32 d) {
-        if (k0) fn_8007b3ec(anim);
+        if (k0) ActorAnimView_CaptureBlendPose(anim);
         anim_id = id;
         anim_time = d;
         anim_rate = 1.0f;
@@ -104,7 +104,7 @@ Der_8031191c::Der_8031191c(Character *o, int k, int m, const Vec4 *v) : Base_803
     {
         LV l;
         R *r = o->skeleton->e[o->anim_id];
-        fn_8003bccc(o->anim, &l, r->impact_time);
+        ActorAnimView_GetRootMotion(o->anim, &l, r->impact_time);
         x24.set(0.0f, 0.0f, -(l.z + r->offset_z), ang);
     }
     {
@@ -123,7 +123,7 @@ Der_8031191c::Der_8031191c(Character *o, int k, int m, const Vec4 *v) : Base_803
     }
     x24.add(x14);
     x24.add(0.0f, 0.2f, 0.0f);
-    fn_8005fe0c(sda_m7538, &x24);
+    Grid_DropPointToFloor(sda_m7538, &x24);
     o->steer = x24;
     o->r2 = 1;
     if (o->yaw != ang) o->yawChanged = 1;

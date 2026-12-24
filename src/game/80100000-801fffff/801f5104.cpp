@@ -10,27 +10,27 @@ struct O { char p[0x14]; u8 x14; char p15[3]; int x18; u8 x1c; u8 x1d; };
 extern "C" G *sda_m7504;
 extern "C" u8 fn_80066434(O *);
 extern "C" R *fn_80066610(O *);
-extern "C" void fn_800ccb24(M *, R *, u8);
+extern "C" void HealthBars_ShowGauge(M *, R *, u8);
 extern "C" int fn_80049518(R *);
-extern "C" void fn_800cbc7c(M *, R *, u8, int, int);
-extern "C" void fn_800ccbec(M *, R *);
-extern "C" void fn_800cc378(M *, R *);
+extern "C" void HealthBars_Add(M *, R *, u8, int, int);
+extern "C" void HealthBars_HideGauge(M *, R *);
+extern "C" void HealthBars_Remove(M *, R *);
 extern "C" void fn_801f5104(O *o);
 void fn_801f5104(O *o) {
     if (fn_80066434(o)) {
         if (o->x1d) {
-            fn_800ccb24(&sda_m7504->m, fn_80066610(o), o->x1c);
+            HealthBars_ShowGauge(&sda_m7504->m, fn_80066610(o), o->x1c);
         } else {
             R *r = fn_80066610(o)->v42();
             if (r) {
                 if (o->x14 == 0) o->x14 = r->v45() ? 1 : 2;
-                fn_800cbc7c(&sda_m7504->m, fn_80066610(o), o->x14, o->x18, fn_80049518(r));
+                HealthBars_Add(&sda_m7504->m, fn_80066610(o), o->x14, o->x18, fn_80049518(r));
             } else {
-                fn_800cbc7c(&sda_m7504->m, fn_80066610(o), o->x14, o->x18, 0x14);
+                HealthBars_Add(&sda_m7504->m, fn_80066610(o), o->x14, o->x18, 0x14);
             }
         }
     } else {
-        if (o->x1d) fn_800ccbec(&sda_m7504->m, fn_80066610(o));
-        else fn_800cc378(&sda_m7504->m, fn_80066610(o));
+        if (o->x1d) HealthBars_HideGauge(&sda_m7504->m, fn_80066610(o));
+        else HealthBars_Remove(&sda_m7504->m, fn_80066610(o));
     }
 }

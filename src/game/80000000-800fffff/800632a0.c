@@ -37,11 +37,11 @@ extern void RigidBodyEntryArray_Free(Array *);
 extern void fn_80268d78(void *);
 extern void fn_80063e80(Array *);
 extern void fn_80063de4(Array *);
-extern void fn_8003c878(Array *);
+extern void Array_Free_skeleton(Array *);
 extern void BoxArray_Free(Array *);
 extern void InstancedGeometryArray_Free(Array *);
 extern void StaticModelArray_Free(Array *);
-extern void fn_8005dd68(Array *);
+extern void PtrArray_Free_active_characters(Array *);
 void fn_800632a0(ModelDatabase *db) {
     MaterialDatabase_free(D_80365d8c.xcc);
     FlipbookArray_Free(&db->flipbooks);
@@ -56,19 +56,19 @@ void fn_800632a0(ModelDatabase *db) {
     }
     fn_80063e80(&db->masterNames);
     fn_80063de4(&db->masterEntities);
-    fn_8003c878(&db->masterSettings);
+    Array_Free_skeleton(&db->masterSettings);
     BoxArray_Free(&db->boxes);
     InstancedGeometryArray_Free(&db->instances);
     db->instanceCount = 0;
     StaticModelArray_Free(&db->staticModels);
     db->specialModel = 0;
     db->staticGeometry = 0;
-    fn_8003c878(&sda_m75a0);
+    Array_Free_skeleton(&sda_m75a0);
     fn_80063e80(&sda_m7598);
     fn_80063de4(&sda_m7590);
     if (db->levelFile) {
         fn_80268d78(db->levelFile);
         db->levelFile = 0;
     }
-    fn_8005dd68(&db->spriteMaterialIndices);
+    PtrArray_Free_active_characters(&db->spriteMaterialIndices);
 }

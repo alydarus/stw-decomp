@@ -1,7 +1,7 @@
 /* fn800f4354 @ 800f4354  EXACT GC/2.7 -O4,s -str pool (worker H3) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-void *fn_80075154(char *p);
+void *Sections_GetCurrent(char *p);
 void *fn_800f43bc(void *a);
 void fn_800ff2e0(char *q, void *v);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
@@ -27,8 +27,8 @@ static const char *earlierText[6] = {
 };
 
 void fn_800f4354(char *p, char *q) {
-    if (fn_80075154(p) != 0) {
-        fn_800ff2e0(q, fn_800f43bc(fn_80075154(p)));
+    if (Sections_GetCurrent(p) != 0) {
+        fn_800ff2e0(q, fn_800f43bc(Sections_GetCurrent(p)));
     } else {
         fn_800ff2e0(q, "");
     }

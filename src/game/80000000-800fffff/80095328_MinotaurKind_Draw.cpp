@@ -45,7 +45,7 @@ extern "C" TextureFile *sda13_m72d8;
 extern "C" TextureRef *sda13_m72d4;
 extern "C" {
 void fn_800845c0(TextureSet *, int index);
-void fn_800e1fa8(Fade *, int);
+void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void fn_8020b398(SkinnedMesh *, Matrix44 *bones, int, u8, u8);
 }
@@ -63,7 +63,7 @@ void MinotaurKind::Draw() {
         } else {
             Bind(textures.texture);
         }
-        fn_800e1fa8(&character->fade, 0);
+        CharacterLighting_Apply(&character->fade, 0);
         if (!sda13_m72eb) {
             sda13_m72ec = 1;
             sda13_m72eb = 1;

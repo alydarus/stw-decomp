@@ -4,7 +4,7 @@ extern void * sda13_m7708;
 extern f32 sda13_m8000;
 extern char D_80448BC0[];
 extern char D_80449338[];
-u8 fn_80056a70(s32, s32);
+u8 PlayerProgress_IsWeaponEnabled(s32, s32);
 u8 fn_801edb18(s32);
 s32 fn_802562fc(s32, u16);
 s32 fn_8025197c(s32 arg0) {
@@ -24,7 +24,7 @@ s32 fn_8025197c(s32 arg0) {
         return 0;
     }
     temp_r4 = sda13_m7708;
-    if (fn_80056a70(M2C_FIELD(temp_r4, s32 *, 0xBC), M2C_FIELD(temp_r4, s32 *, 0x5F4)) == 0) {
+    if (PlayerProgress_IsWeaponEnabled(M2C_FIELD(temp_r4, s32 *, 0xBC), M2C_FIELD(temp_r4, s32 *, 0x5F4)) == 0) {
         return 0;
     }
     if (fn_801edb18(M2C_FIELD(sda13_m7708, s32 *, 0xC0)) == 0) {

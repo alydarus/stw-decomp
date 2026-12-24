@@ -42,8 +42,8 @@ extern void GXLoadPosMtxImm(Mtx, int);
 extern void GXLoadNrmMtxImm(Mtx, int);
 extern void PSMTXIdentity(Mtx);
 extern void RenderState_apply(int);
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXSetVtxDesc(int, int);
@@ -82,10 +82,10 @@ void fn_80089018(void)
   {
     if (sda_m744c != 0)
     {
-      fn_8007d4b0(sda_m744c);
+      RenderState_SetTevMode(sda_m744c);
       sda_m744c = 0;
     }
-    fn_8007df54(0x18);
+    RenderState_SetTextureStages(0x18);
     sda_m744c = 0x18;
   }
   RenderState_apply(sda_m7444);

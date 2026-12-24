@@ -4,14 +4,14 @@
 
 /* 800b5be8: start of the landing activity (class of 800b5b24 / 800b640c): once the actor is below the ground height, pick the
  * landing animation from the one that is playing. Xbox twin 0x88460. Names are guesses.
- * - fn_8004f4b8(Actor *, f32): the second argument 0.0f is real. Exact 8004f4b8 has that parameter, and the Xbox twin pushes 0 for it
+ * - Character_TakeFallDamage(Actor *, f32): the second argument 0.0f is real. Exact 8004f4b8 has that parameter, and the Xbox twin pushes 0 for it
  *   at 0x884a6. The GC build loads it into f1 before the height test (0x800b5c04) and keeps it there up to the call.
  * - Player::Play is the Xbox function 0x64980 (called at 0x886d8); exact 800b640c has the same body as a method of the character.
  * - The owner is read again before the last Play (lwz r31,4(r30) after the store to sda_m7246), as in exact 800b640c. */
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct Player;
 extern "C" {
-void fn_8007b3ec(Player *);
+void ActorAnimView_CaptureBlendPose(Player *);
 void FUN_800abb38(Player *, Player *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
@@ -24,7 +24,7 @@ struct Player {
     u8 blending : 1;
     void Play(int n, f32 from, f32 v, bool blend)
     {
-        if (blending) fn_8007b3ec(this);
+        if (blending) ActorAnimView_CaptureBlendPose(this);
         id = n;
         start = from;
         speed = v;
@@ -65,8 +65,8 @@ struct Act {
 extern "C" {
 extern s8 sda_m7246;
 extern s8 sda_m7247;
-void fn_8004f4b8(Actor *, f32);
-void fn_8004adf0(Actor *, int, int);
+void Character_TakeFallDamage(Actor *, f32);
+void Character_TakeSimpleDamage(Actor *, int, int);
 void Enter__17Activity_8031C08CFv(Act *o);
 }
 void Enter__17Activity_8031C08CFv(Act *o)
@@ -76,10 +76,10 @@ void Enter__17Activity_8031C08CFv(Act *o)
         a->f233.a6 = 1;
         a->f233.a7 = 0;
         o->owner->f234.a0 = 0;
-        fn_8004f4b8(o->owner, 0.0f);
+        Character_TakeFallDamage(o->owner, 0.0f);
         a = o->owner;
         if (a->f233.a1 && !a->held->f54.a5) {
-            fn_8004adf0(a, 0, 0);
+            Character_TakeSimpleDamage(a, 0, 0);
             return;
         }
         if (a->player.id == 0x9d || a->player.id == 0x9e) {

@@ -59,7 +59,7 @@ typedef struct T { char p[8]; f32 x8; u16 xc; } T;
 typedef struct Q { char p[0xfc]; T *xfc; } Q;
 typedef struct R { char p[0x188]; Q *skeleton; } R;
 typedef struct O { char p[4]; R *owner; char p8[0x40 - 8]; f32 x40; char p44[4]; F8 f48; } O;
-extern void fn_8003d900(T *, V3 *, int, int);
+extern void AnimClip_SumRootMotion(T *, V3 *, int, int);
 static inline f32 mag2(const V3 *v) {
     f32 xx = v->x * v->x;
     f32 yy = v->y * v->y;
@@ -71,7 +71,7 @@ void fn_801cd37c(O *o) {
     V3 v;
     V3 *pv = &v;
     f32 len;
-    fn_8003d900(t, pv, 0, t->xc - 1);
+    AnimClip_SumRootMotion(t, pv, 0, t->xc - 1);
     pv->y = 0.0f;
     len = My_sqrtf(mag2(pv));
     o->x40 = len / t->x8 / 6.0f;

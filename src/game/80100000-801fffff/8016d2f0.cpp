@@ -15,7 +15,7 @@ extern "C" KT sda_m6ba8;
 extern "C" KT sda_m6b98;
 extern "C" int atoi(char *);
 extern "C" void OSPanic(const char *, int, const char *, ...);
-extern "C" u16 fn_800e8a78(KT *, char *);
+extern "C" u16 NameHashTable_Find(KT *, char *);
 static inline char get(S *s) {
     if (s->x14 == s->x8 && !s->fill()) return -1;
     return *s->x14++;
@@ -98,7 +98,7 @@ static inline int kw(void *a, S *s, u8 cm, u8 *ok) {
     } while (*w == 0 && s->x14 != s->x10);
     if (!cm && !*ok) return -1;
     if (*w == 0) return -1;
-    return (u16)fn_800e8a78(&sda_m6ba8, w);
+    return (u16)NameHashTable_Find(&sda_m6ba8, w);
 }
 extern void sink(const char *);
 void strpad_fn(void) {
@@ -140,15 +140,15 @@ static inline void setk(O *o, u16 k, S *s) {
     d[0x2cdc] = num(o, s, 1, 0);
 }
 static inline void setk2(O *o, S *s) {
-    u16 k = fn_800e8a78(&sda_m6b98, word(o, s, 1, 0));
+    u16 k = NameHashTable_Find(&sda_m6b98, word(o, s, 1, 0));
     u8 *d = (u8 *)o + k;
     d[0x2cdc] = num(o, s, 1, 0);
 }
 static inline void setk3(O *o, S *s) {
-    setk(o, fn_800e8a78(&sda_m6b98, word(o, s, 1, 0)), s);
+    setk(o, NameHashTable_Find(&sda_m6b98, word(o, s, 1, 0)), s);
 }
 static inline int rnum(O *o, S *s) { return num(o, s, 1, 0); }
-static inline u16 rkey(O *o, S *s) { return fn_800e8a78(&sda_m6b98, word(o, s, 1, 0)); }
+static inline u16 rkey(O *o, S *s) { return NameHashTable_Find(&sda_m6b98, word(o, s, 1, 0)); }
 static inline int kw2(O *o, S *s) { return kw(o, s, 1, 0); }
 extern "C" void fn_8016d2f0(O *o, S *s) {
     int ver = -1;
@@ -158,7 +158,7 @@ extern "C" void fn_8016d2f0(O *o, S *s) {
             return;
         case 0xb3:
             {
-                setk(o, fn_800e8a78(&sda_m6b98, word(o, s, 1, 0)), s);
+                setk(o, NameHashTable_Find(&sda_m6b98, word(o, s, 1, 0)), s);
                 break;
             }
         case 0xb4:

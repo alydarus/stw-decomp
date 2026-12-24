@@ -13,14 +13,14 @@ typedef struct E { char p[6]; u16 uid; char p8[0x14 - 8]; float pos_x; float pos
     int anim_frame; float anim_time; float anim_rate; float anim_loop_start; float anim_loop_duration; int anim_loop_end_frame; int anim_id; F8 anim_flags; char p1b1[0x1c4 - 0x1b1]; u8 yaw_changed;
     char p1c5[0x30c - 0x1c5]; F8 state30c; char p30d[0x5d0 - 0x30d]; F8 flags5d0; } E;
 typedef struct S { F8 f0; char p1[3]; E *owner; char p8[0x10 - 8]; E *target; unsigned int target_uid; u16 x18; char p1a[2]; int x1c; } S;
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
-extern void fn_800404ac(E *);
+extern void Character_RumbleShort(E *);
 extern void fn_8015a14c(int, float *, int);
 extern double atan2(double, double);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
-    if (e->anim_flags.a0) fn_8007b3ec(e->anim);
+    if (e->anim_flags.a0) ActorAnimView_CaptureBlendPose(e->anim);
     e->anim_id = id;
     e->anim_time = start;
     e->anim_rate = spd;
@@ -60,6 +60,6 @@ void fn_800ae6fc(S *s, V3 *pos, E *t, u8 c, u16 k, int m) {
     if (pos) setang(s->owner, atan2(pos->x - s->owner->pos_x, pos->z - s->owner->pos_z));
     setanim(s->owner, id, 0.0f, 1.0f, 1);
     s->owner->flags5d0.a1 = 1;
-    if (s->owner->char_type == 0) fn_800404ac(s->owner);
-    if (t && t->char_type == 0) fn_800404ac(t);
+    if (s->owner->char_type == 0) Character_RumbleShort(s->owner);
+    if (t && t->char_type == 0) Character_RumbleShort(t);
 }

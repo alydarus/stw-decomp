@@ -26,14 +26,14 @@ typedef struct Activity {
     Bits mode;
 } Activity;
 
-void fn_80057c50(void *, int);
+void ScoreCounters_SetAction(void *, int);
 
 int fn_801db518(Activity *activity, int event, u8 *out)
 {
     if (!activity->mode.b08 && !activity->owner->progress->on.b04) {
         activity->mode.b20 = 0;
     }
-    fn_80057c50(activity->owner->progress->counters, 0xf);
+    ScoreCounters_SetAction(activity->owner->progress->counters, 0xf);
     if (event == 0x42) {
         *out = 1;
         activity->owner->progress->on.b02 = 1;

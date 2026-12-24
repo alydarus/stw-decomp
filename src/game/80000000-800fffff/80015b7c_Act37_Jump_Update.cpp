@@ -30,12 +30,12 @@ extern GP gGP;
 extern void *gSnd;
 extern float gSd, gSe;
 extern "C" void fn_801974e8(void *, V4 *);
-extern "C" void fn_8004f4b8(Owner *, float);
+extern "C" void Character_TakeFallDamage(Owner *, float);
 extern "C" void fn_8004aae0(Owner *, Owner *);
 extern "C" void fn_8018109c(H *);
 extern "C" void fn_80180b20(H *, V4 *);
 extern "C" void fn_8018072c(H *, V4 *);
-extern "C" void fn_800468e0(Owner *, int, int, int);
+extern "C" void Character_ApplyDamage(Owner *, int, int, int);
 extern "C" void fn_80206810(void *);
 extern "C" double atan2(double, double);
 static inline float sqf(float a) { return a * a; }
@@ -72,7 +72,7 @@ void Act37_Jump::Update() {
                 d.x = tx; d.y = ty; d.z = tz;
                 if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) fn_801974e8(gSnd, &p);
             }
-            fn_8004f4b8(owner, 0.0f);
+            Character_TakeFallDamage(owner, 0.0f);
             fn_8004aae0(owner, owner);
             if (h.obj) fn_8018109c(&h);
             {
@@ -104,7 +104,7 @@ void Act37_Jump::Update() {
                 if (q->v24.y < 2.0f * gSe) {
                     unsigned char c = X34C(q) == 2 || X34C(q) == 3;
                     if (!c) {
-                        if (!q->f233.b1) fn_800468e0(q, X31A(q), 0, 1);
+                        if (!q->f233.b1) Character_ApplyDamage(q, X31A(q), 0, 1);
                         fn_80206810(owner->order_next);
                     }
                 }

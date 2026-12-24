@@ -45,7 +45,7 @@ extern M D_8034c0fc;
 extern signed char sda_m7939;
 extern void *sda_m7538;
 extern const C4 sda2_m3f40;
-extern void fn_80071118(void *, V4 *, void *);
+extern void Grid_PutPointOnGround(void *, V4 *, void *);
 inline static int rnd(f32 t)
 {
   return (t >= 0.0f) ? ((int) (t + 0.5f)) : ((int) (t - 0.5f));
@@ -131,7 +131,7 @@ void fn_802165a0(T *t, f32 dt)
       p.z = t->x40.z;
       p.w = t->x40.w;
       p.y += 1.0f;
-      fn_80071118(sda_m7538, &p, out);
+      Grid_PutPointOnGround(sda_m7538, &p, out);
       p.y += 1.0f;
       loc.m[0][3] += p.x;
       loc.m[1][3] += p.y;

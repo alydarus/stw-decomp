@@ -61,8 +61,8 @@ extern "C" f32 sda_m8000;
 extern "C" char D_80311958[];
 extern "C" char D_8031bb94[];
 extern "C" float Rng_float(R *);
-extern "C" void fn_800495f0(E *, int);
-extern "C" void fn_8007b3ec(void *);
+extern "C" void Character_SetHeldMissile(E *, int);
+extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void FUN_800abb38(void *, void *);
 typedef struct { BA b; } OB;
 static inline void init(O *o, E *a, int z, int one) {
@@ -90,7 +90,7 @@ extern "C" O *__ct__17Activity_800a6bd4FP9CharacterPvf(O *o, E *e, Y *y, f32 f) 
         o->x18 = 0;
     }
     o->x10 = f;
-    if (e->loaded_missile == 0) fn_800495f0(e, 2);
+    if (e->loaded_missile == 0) Character_SetHeldMissile(e, 2);
     if (o->x18->xc4 == 0) {
         f32 add = 0.0f;
         f32 r;
@@ -116,7 +116,7 @@ extern "C" O *__ct__17Activity_800a6bd4FP9CharacterPvf(O *o, E *e, Y *y, f32 f) 
     }
     ((OB *)o)->b.b1 = 0;
     ((OB *)o)->b.b2 = 0;
-    if (e->anim_flags.b0) fn_8007b3ec(e->anim);
+    if (e->anim_flags.b0) ActorAnimView_CaptureBlendPose(e->anim);
     e->anim_id = 0xdd;
     e->anim_time = 0.0f;
     e->anim_rate = 1.0f;

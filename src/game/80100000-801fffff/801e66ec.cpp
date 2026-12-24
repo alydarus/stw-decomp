@@ -8,13 +8,13 @@ extern int sda_m6630;
 extern "C" {
 float Rng_float(int *);
 void fn_801e6434(PriestessIdleModule *);
-void fn_800225d4(AIActivity *, AIChar *, float *, float *, int);
-void fn_800226bc(AIActivity *, void *);
-void fn_80022718(AIActivity *, AIChar *);
-void fn_80022560(AIActivity *, AIChar *, float *, int);
+void Activities_StartLevitate_v2(AIActivity *, AIChar *, float *, float *, int);
+void Activities_StartPowerDrain(AIActivity *, void *);
+void Activities_StartSuckPower(AIActivity *, AIChar *);
+void Activities_StartLevitate_v1(AIActivity *, AIChar *, float *, int);
 u8 fn_801e6ba0(PriestessIdleModule *, u8);
-void fn_8002264c(AIActivity *, AIChar *, float *);
-void fn_800224fc(AIActivity *, AIChar *, int);
+void Activities_StartLevitate_v3(AIActivity *, AIChar *, float *);
+void Activities_StartPowerballVolley(AIActivity *, AIChar *, int);
 void fn_80136414(SteeringHelper *, float *, float *, int);
 void fn_801e66ec(PriestessIdleModule *m);
 }
@@ -58,7 +58,7 @@ void fn_801e66ec(PriestessIdleModule *m) {
     if (me->pos_y < me->spawn_pos[1] - 6.0f) {
         if (me->activity.id != 100) {
             Interrupt(&me->activity);
-            fn_800225d4(&m->base.host->activity, m->base.target, m->home_pos, m->hit_pos, 1);
+            Activities_StartLevitate_v2(&m->base.host->activity, m->base.target, m->home_pos, m->hit_pos, 1);
             m->flags.b1 = 1;
             m->charge.gauge += 100.0f;
             if (m->charge.gauge > m->charge.gauge_time) m->charge.gauge = m->charge.gauge_time;
@@ -66,9 +66,9 @@ void fn_801e66ec(PriestessIdleModule *m) {
     } else if (IsEnding(m->base.manager->owner) && m->charge.gauge >= m->charge.full) {
         PowerState *power = target->power;
         if (power != 0 && dx * dx + dy * dy + dz * dz < 400.0f && power->power > 0 && (target->activity.flags.b1 || target->activity.flags.b2)) {
-            fn_800226bc(&me->activity, target);
+            Activities_StartPowerDrain(&me->activity, target);
             Interrupt(&m->base.target->activity);
-            fn_80022718(&m->base.target->activity, m->base.host);
+            Activities_StartSuckPower(&m->base.target->activity, m->base.host);
             m->flags.b1 = 1;
             return;
         }
@@ -77,7 +77,7 @@ void fn_801e66ec(PriestessIdleModule *m) {
         } else {
             AIActivity *mine = &me->activity;
             if (mine->id != 100) {
-                fn_80022560(mine, target, m->home_pos, 1);
+                Activities_StartLevitate_v1(mine, target, m->home_pos, 1);
             } else if (IsTimeUp(m) && IsOpen(target)) {
                 u8 grab;
                 float dx, dz;
@@ -96,12 +96,12 @@ void fn_801e66ec(PriestessIdleModule *m) {
                         m->grab_timer = m->grab_timer * more + m->grab_timer;
                     }
                     if (grab) {
-                        fn_8002264c(&m->base.host->activity, m->base.target, m->home_pos);
+                        Activities_StartLevitate_v3(&m->base.host->activity, m->base.target, m->home_pos);
                         m->grab_chance = 0.333f;
                         m->flags.b1 = 1;
                     } else {
                         m->attack_timer = 3.0f * (0.1f * (float)m->base.host->health.retaliate_level);
-                        fn_800224fc(&m->base.host->activity, m->base.target, 3);
+                        Activities_StartPowerballVolley(&m->base.host->activity, m->base.target, 3);
                         m->grab_chance += 0.1f;
                         m->flags.b1 = 0;
                         if (1.0f > m->base.target->health.x18) m->base.target->health.x18 = 1.0f;

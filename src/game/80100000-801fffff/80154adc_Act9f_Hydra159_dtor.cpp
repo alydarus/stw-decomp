@@ -21,8 +21,8 @@ extern "C" G D_80448bc0;
 extern "C" V4 D_803a8a1c;
 extern "C" float sda_m7e24, sda_m7e28;
 extern "C" void fn_802556a0(G *, int);
-extern "C" void fn_800494d0(Character *, int, int);
-extern "C" void fn_80048ac4(Character *, int);
+extern "C" void Character_ChangeType(Character *, int, int);
+extern "C" void Character_SetAllianceGroup(Character *, int);
 extern "C" T *fn_80155e18(void);
 extern "C" void __dt__8ActivityFv(Activity *, int);
 static inline u8 chk(int k) {
@@ -42,10 +42,10 @@ Activity *Act9f_Hydra159_dtor(Activity *o) {
         e = o->owner;
         if (chk(e->char_type)) {
             fn_802556a0(&D_80448bc0, 0);
-            if (e->char_type == 0x44) fn_800494d0(e, 1, 0);
-            else if (e->char_type == 0x27) fn_800494d0(e, 0x43, 0);
+            if (e->char_type == 0x44) Character_ChangeType(e, 1, 0);
+            else if (e->char_type == 0x27) Character_ChangeType(e, 0x43, 0);
         }
-        fn_80048ac4(o->owner, 9);
+        Character_SetAllianceGroup(o->owner, 9);
         i = o->head;
         t = fn_80155e18();
         if (i < 7) {

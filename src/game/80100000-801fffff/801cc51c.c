@@ -17,11 +17,11 @@ extern char D_803d5988[];
 extern void fn_801cc26c(O *);
 extern float fn_801f70f8(char *);
 extern void fn_801f70a0(char *, A *, T *);
-extern void fn_8007b3ec(char *);
+extern void ActorAnimView_CaptureBlendPose(char *);
 extern void FUN_800abb38(char *, char *);
 static inline void setA(A *a, int id, u32 n, float sp, u8 loop) {
     float len = 0.05f * (float)n;
-    if (a->f1b0.a0) fn_8007b3ec(a->anim);
+    if (a->f1b0.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = id;
     a->anim_time = len;
     a->anim_rate = sp;

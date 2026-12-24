@@ -43,7 +43,7 @@ void fn_801ab838(void *hud, Ch *c, int level);
 Squad *fn_80155e18(void);
 void child_list_update(Squad *s, u8 a);
 void fn_802556a0(void *snd, int a);
-void fn_800494d0(Ch *c, int type, int a);
+void Character_ChangeType(Ch *c, int type, int a);
 void fn_8014ed78(Flags8 *a, u8 mode);
 static inline u8 is_type_a(Ch *c)
 {
@@ -94,8 +94,8 @@ void fn_8014dc64(Fade *f)
         c = f->ch;
         if (is_type_b(c)) {
             fn_802556a0(D_80448bc0, 0);
-            if (c->char_type == 0x44) fn_800494d0(c, 1, 0);
-            else if (c->char_type == 0x27) fn_800494d0(c, 0x43, 0);
+            if (c->char_type == 0x44) Character_ChangeType(c, 1, 0);
+            else if (c->char_type == 0x27) Character_ChangeType(c, 0x43, 0);
         }
         c = f->ch;
         c->f24c.b40 = 1;

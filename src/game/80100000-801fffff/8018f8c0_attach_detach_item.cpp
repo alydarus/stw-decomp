@@ -55,9 +55,9 @@ u8 FUN_800669d8(char *);
 u8 fn_80191a08(char *);
 int fn_80191bc4(char *);
 int fn_80191bcc(char *);
-int fn_80076740(char *, int, int);
-void fn_800498c0(O *, char *, int);
-void fn_800498e8(O *);
+int TextManager_GetText(char *, int, int);
+void Character_SetUseObject(O *, char *, int);
+void Character_ClearUseObject(O *);
 }
 extern "C" void fn_8018f8c0(char *p, O *o, u8 on) {
     if (FUN_800669d8(p) != 0) {
@@ -66,11 +66,11 @@ extern "C" void fn_8018f8c0(char *p, O *o, u8 on) {
                 if (*(u8 *)(p + 0x1b1) == 0) {
                     int r;
                     if (fn_80191a08(p) != 0) r = fn_80191bc4(p); else r = fn_80191bcc(p);
-                    fn_800498c0(o, p, fn_80076740(D_80361BF8, r, 0));
+                    Character_SetUseObject(o, p, TextManager_GetText(D_80361BF8, r, 0));
                     if ((u8)o->v44() != 0) *(O **)(p + 0x198) = o;
                 }
             } else {
-                fn_800498e8(o);
+                Character_ClearUseObject(o);
                 if ((u8)o->v44() != 0) *(int *)(p + 0x198) = 0;
             }
         }

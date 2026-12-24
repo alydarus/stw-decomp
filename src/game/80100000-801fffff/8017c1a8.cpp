@@ -27,8 +27,8 @@ extern "C" double atan2(double, double);
 extern "C" u8 attack_comes_from_front(E *, O *);
 extern "C" float fabsf_ptr(float *);
 extern "C" void fn_8017c4ac(O *, int);
-extern "C" u8 fn_8003af04(E *, O *, float);
-extern "C" u8 fn_80048858(E *, V4 *, int, void *, int, float);
+extern "C" u8 Character_IsFacingPoint(E *, O *, float);
+extern "C" u8 Character_HitTestPoints(E *, V4 *, int, void *, int, float);
 extern "C" void fn_8017c9c4(O *, int, E *);
 static inline int Rnd(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
 /* 8017c1a8: projectile/hit test against the owner entity */
@@ -59,7 +59,7 @@ extern "C" void fn_8017c1a8(O *p, V3 *v) {
             (p->x24->attack_state > 1 || D_803a7b14.x28 == 0)) {
             if (p->x24->anim_id == 0x62) {
                 fn_8017c4ac(p, 1);
-            } else if (fn_8003af04(p->x24, p, 0.5f)) {
+            } else if (Character_IsFacingPoint(p->x24, p, 0.5f)) {
                 fn_8017c4ac(p, 0);
             }
             return;
@@ -79,5 +79,5 @@ extern "C" void fn_8017c1a8(O *p, V3 *v) {
         /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written f31 to pts[i].w (fix for PC port) */
         pts[i].w = w;
     }
-    if (fn_80048858(p->x24, pts, 4, &tmp, 0, 0.5f)) fn_8017c9c4(p, p->x20, p->x24);
+    if (Character_HitTestPoints(p->x24, pts, 4, &tmp, 0, 0.5f)) fn_8017c9c4(p, p->x20, p->x24);
 }

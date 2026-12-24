@@ -8,7 +8,7 @@ struct Action {
     void operator delete(void *);
 };
 
-extern "C" void fn_8007cfe0();
+extern "C" void System_RebootToMenu();
 
 struct RebootToOsAction : Action {
     virtual ~RebootToOsAction();
@@ -16,5 +16,5 @@ struct RebootToOsAction : Action {
 };
 
 void RebootToOsAction::Run(int a, int b) {
-    fn_8007cfe0();
+    System_RebootToMenu();
 }

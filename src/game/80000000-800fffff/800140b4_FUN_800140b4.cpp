@@ -18,7 +18,7 @@ struct AnimPlayer {
 struct Character;
 extern "C" char D_803A871C[];
 extern "C" void fn_80146df4(char *);
-extern "C" void fn_80045e44(Character *, const Vec4 *, u8);
+extern "C" void Character_Teleport(Character *, const Vec4 *, u8);
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -51,7 +51,7 @@ struct Activity_8031177C : Activity {
 };
 void Activity_8031177C::Update() {
     if (owner->char_type == 0) fn_80146df4(D_803A871C);
-    fn_80045e44(owner, &targetPos, 0);
+    Character_Teleport(owner, &targetPos, 0);
     owner->flags234.b7 = 0;
     owner->flags236.b2 = 1;
     owner->SetYaw(targetYaw);

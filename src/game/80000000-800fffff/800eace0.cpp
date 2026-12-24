@@ -130,34 +130,34 @@ extern float sda13_m7e08;
 extern u8 sda13_m65fa;
 extern u8 sda13_m7068;
 extern "C" {
-int fn_800eabb8(DebugMenu *, int, int);
+int DebugMenu_SyncLinkedItems(DebugMenu *, int, int);
 void Take__11CameraStateFP11ModeRequest(CameraControl *, char *);
 void fn_801470b0(CameraControl *);
-void fn_80043d1c(void *);
+void Character_Unfreeze(void *);
 void fn_80163904(int, Fighter *);
 double cos(double);
 void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
-void fn_8004bd64(Fighter *, int, Fighter *, int, int);
+void Character_TakeImpact(Fighter *, int, Fighter *, int, int);
 void fn_80020ddc(Activity *, char *);
 void Light__5BurnsFP9Charactersfi(char *, Fighter *, int, float, int);
 void fn_801be180(char *, Fighter *, int, float, int);
-void fn_800214dc(Activity *, int, int, u8, u8, float);
-void fn_800468e0(Fighter *, int, Fighter *, int);
-void fn_800404ac(Fighter *);
-void fn_80053c74(Fighter *);
+void Activities_StartTurnToStone(Activity *, int, int, u8, u8, float);
+void Character_ApplyDamage(Fighter *, int, Fighter *, int);
+void Character_RumbleShort(Fighter *);
+void Character_SpawnGibs(Fighter *);
 void fn_80206810(int);
 void fn_80223a84(int, Vec4 *, float, int);
-void fn_800714f0(int, Vec4 *, float, int, Vec4 *, int, int, int);
+void Grid_Blast(int, Vec4 *, float, int, Vec4 *, int, int, int);
 void fn_801eda30(int, int);
 void fn_801480b8(CameraControl *, Vec4 *, Vec4 *);
 void fn_80147e50(CameraControl *);
 void fn_80147db8(CameraControl *);
 void fn_8016d204(char *);
-void fn_8005c908(char *);
+void ActiveCharacters_UpdateTactics(char *);
 void fn_800a2310(Health *);
-u8 fn_800570d0(Keys *);
+u8 PlayerProgress_GetKeys(Keys *);
 void fn_8006cfc0(int);
-void fn_800570b0(Keys *);
+void PlayerProgress_AddKey(Keys *);
 void fn_8007d26c(int, int);
 int sprintf(char *, char *, ...);
 void Character_FlamingArrows(Fighter *);
@@ -165,10 +165,10 @@ void Character_Invisible(Fighter *);
 void Character_RagePickup(Fighter *);
 void fn_800ec41c(DebugMenu *);
 void Load__9DebugMenuFv(DebugMenu *);
-u8 fn_800ebe0c(DebugMenu *, int);
-void fn_800bdd98(int);
+u8 DebugMenu_IsItemOnPage(DebugMenu *, int);
+void Display_Show(int);
 void Stop__7DisplayFv(int);
-void fn_80048be4(Fighter *, int);
+void Character_SetInvincible(Fighter *, int);
 void fn_80254ff8(char *);
 void fn_8023f360(char *);
 void fn_8023f298(char *, char *, int);
@@ -203,7 +203,7 @@ inline void ListSpawners(DebugMenu *menu) {
 }
 /* carries out what belongs to an item of the menu that was just switched */
 extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
-    int item = fn_800eabb8(menu, id, 1);
+    int item = DebugMenu_SyncLinkedItems(menu, id, 1);
     if (item == Invincible) {
         if (menu->on[item]) GM->damage = 3;
         else GM->damage = 0;
@@ -227,11 +227,11 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(&D_803a871c);
-                if (GM->x234.b6) fn_80043d1c(GM);
+                if (GM->x234.b6) Character_Unfreeze(GM);
             }
         }
         menu->on[FreeCamera] = 0;
-        fn_800eabb8(menu, FreeCamera, 1);
+        DebugMenu_SyncLinkedItems(menu, FreeCamera, 1);
         if (menu->on[CameraFollow] && menu->target) fn_80163904(D_803a871c.x58, ((DebugMenu *)D_803a64dc)->target);
         else fn_80163904(D_803a871c.x58, sda13_m7708);
     }
@@ -270,8 +270,8 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     if (item == KillTarget && menu->on[KillTarget]) {
         if (menu->target && menu->target->brain && !menu->target->flags233.b1) {
             menu->target->flags236.b0 = 1;
-            if (menu->target->flags234.b0) fn_8004bd64(menu->target, 4, sda13_m7708, menu->target->health.hp, 0);
-            else fn_8004bd64(menu->target, 2, sda13_m7708, menu->target->health.hp, 0);
+            if (menu->target->flags234.b0) Character_TakeImpact(menu->target, 4, sda13_m7708, menu->target->health.hp, 0);
+            else Character_TakeImpact(menu->target, 2, sda13_m7708, menu->target->health.hp, 0);
         }
         menu->wait = 10;
     }
@@ -304,16 +304,16 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             u8 hi = c->flags234.b0 != 0;
             u8 lo = c->flags233.b7 != 0;
             c->activity.Release();
-            fn_800214dc(&menu->target->activity, 0, 3, hi, lo, 5.0f);
+            Activities_StartTurnToStone(&menu->target->activity, 0, 3, hi, lo, 5.0f);
         }
     }
     if (item == GibTarget && menu->on[GibTarget]) {
         if (menu->target && menu->target->brain && !menu->target->flags233.b1) {
             menu->target->flags236.b0 = 1;
-            fn_800468e0(menu->target, menu->target->health.hp, sda13_m7708, 0);
+            Character_ApplyDamage(menu->target, menu->target->health.hp, sda13_m7708, 0);
             if (menu->target->flags233.b1) {
-                fn_800404ac(sda13_m7708);
-                fn_80053c74(menu->target);
+                Character_RumbleShort(sda13_m7708);
+                Character_SpawnGibs(menu->target);
                 fn_80206810(menu->target->loot);
             }
         }
@@ -330,7 +330,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         s.x = 2.0f;
         s.y = s.x;
         s.z = s.x;
-        fn_800714f0(sda13_m7538, &v, 10.0f, 500, &s, 1, 0, 0);
+        Grid_Blast(sda13_m7538, &v, 10.0f, 500, &s, 1, 0, 0);
         menu->wait = 10;
     }
     if (item == RefillNpcPower && menu->on[RefillNpcPower]) {
@@ -339,7 +339,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == FixedCamera) {
         menu->on[FreeCamera] = 0;
-        fn_800eabb8(menu, FreeCamera, 1);
+        DebugMenu_SyncLinkedItems(menu, FreeCamera, 1);
         if (menu->on[FixedCamera]) {
             Vec4 t;
             Vec4 *a = &D_803849c8.eye;
@@ -355,14 +355,14 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     if (item == DebugLines) menu->x799 = menu->on[DebugLines];
     if (item == FreeCamera) {
         menu->on[CameraFollow] = 0;
-        fn_800eabb8(menu, FreeCamera, 1);
+        DebugMenu_SyncLinkedItems(menu, FreeCamera, 1);
         if (menu->on[FreeCamera]) {
             fn_80147db8(&D_803a871c);
         } else {
             Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
                 fn_801470b0(&D_803a871c);
-                if (GM->x234.b6) fn_80043d1c(GM);
+                if (GM->x234.b6) Character_Unfreeze(GM);
             }
         }
     }
@@ -371,12 +371,12 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             fn_800a2310(&sda13_m7708->health);
         } else {
             fn_8016d204(D_803c2e54);
-            fn_8005c908(D_80358f58);
+            ActiveCharacters_UpdateTactics(D_80358f58);
         }
     }
     if (item == LoadBattleData) {
         fn_8016d204(D_803c2e54);
-        fn_8005c908(D_80358f58);
+        ActiveCharacters_UpdateTactics(D_80358f58);
         menu->wait = 10;
     }
     if (item == RefillPower) fn_801eda30(sda13_m7708->power, 1000);
@@ -384,8 +384,8 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         Fighter *c;
         menu->wait = 10;
         c = sda13_m7708;
-        if (!fn_800570d0(c->keys)) fn_8006cfc0(c->level);
-        fn_800570b0(c->keys);
+        if (!PlayerProgress_GetKeys(c->keys)) fn_8006cfc0(c->level);
+        PlayerProgress_AddKey(c->keys);
     }
     if (item == MoreArrows) {
         Keys *s = sda13_m7708->keys;
@@ -474,7 +474,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Normal] = 0;
         menu->on[Hard] = 0;
         fn_8016d204(D_803c2e54);
-        fn_8005c908(D_80358f58);
+        ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == Moderate) {
         D_803a7b14[0x28] = 1;
@@ -483,7 +483,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Normal] = 0;
         menu->on[Hard] = 0;
         fn_8016d204(D_803c2e54);
-        fn_8005c908(D_80358f58);
+        ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == Normal) {
         D_803a7b14[0x28] = 2;
@@ -492,7 +492,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Normal] = 1;
         menu->on[Hard] = 0;
         fn_8016d204(D_803c2e54);
-        fn_8005c908(D_80358f58);
+        ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == Hard) {
         D_803a7b14[0x28] = 3;
@@ -501,7 +501,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Normal] = 0;
         menu->on[Hard] = 1;
         fn_8016d204(D_803c2e54);
-        fn_8005c908(D_80358f58);
+        ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == SaveSelections) {
         menu->on[item] = 0;
@@ -511,20 +511,20 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[item] = 0;
         Load__9DebugMenuFv(menu);
     }
-    if (fn_800ebe0c(menu, WorldSpawn) || fn_800ebe0c(menu, DebugLines) || item == LevelReset
+    if (DebugMenu_IsItemOnPage(menu, WorldSpawn) || DebugMenu_IsItemOnPage(menu, DebugLines) || item == LevelReset
         || item == LevelReset2 || item == LevelSoftReload || item == LevelHardReload)
         ((bool *)&sda13_m7068)[2] = !((bool *)&sda13_m7068)[2];
     if (item == ToggleUi) {
         if (menu->on[item]) Stop__7DisplayFv(sda13_m7504);
-        else fn_800bdd98(sda13_m7504);
+        else Display_Show(sda13_m7504);
     }
     if (item == SetUnreachable) {
         menu->on[item] = 0;
-        if (menu->target && menu->hasTarget) fn_80048be4(menu->target, 1);
+        if (menu->target && menu->hasTarget) Character_SetInvincible(menu->target, 1);
     }
     if (item == SetReachable) {
         menu->on[item] = 0;
-        if (menu->target && menu->hasTarget) fn_80048be4(menu->target, 0);
+        if (menu->target && menu->hasTarget) Character_SetInvincible(menu->target, 0);
     }
     if (item == TutorialReset) {
         menu->on[item] = 0;

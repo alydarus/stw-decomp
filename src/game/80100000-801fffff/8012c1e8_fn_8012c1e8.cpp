@@ -83,9 +83,9 @@ extern f32 sda_m8000;
 f32 Rng_float(int *rng);
 int Rng_int(int *rng, int max);
 u8 fn_8012bb0c(Character *self, const Character *target);
-void Activities_StartArcherDraw(struct Activity *a);
+void Activities_StartArcherStand(struct Activity *a);
 void Activities_StartArcherAim(Activity *a);
-void fn_8002220c(Activity *a, Character *target, f32 t);
+void Activities_StartArcherFire(Activity *a, Character *target, f32 t);
 }
 
 struct T_8012c1e8 {
@@ -135,9 +135,9 @@ extern "C" u8 fn_8012c1e8(T_8012c1e8 *t, u8 flag)
         case 0x5b:
             if (t->owner->m20_or_m40() && ((t->timer != 0 && *t->timer <= 1.0f) || (t->timer == 0 && t->shots == 0))) {
                 if (!t->target->health.m40_and_m20()) {
-                    Activities_StartArcherDraw(&t->owner->activity);
+                    Activities_StartArcherStand(&t->owner->activity);
                 } else if (fn_8012bb0c(t->owner, t->target)) {
-                    fn_8002220c(&t->owner->activity, t->target, t->update_shot_time());
+                    Activities_StartArcherFire(&t->owner->activity, t->target, t->update_shot_time());
                     t->update_shots();
                 } else {
                     t->shots = 10;
@@ -146,14 +146,14 @@ extern "C" u8 fn_8012c1e8(T_8012c1e8 *t, u8 flag)
             }
             break;
         case 0x5c:
-            Activities_StartArcherDraw(&t->owner->activity);
+            Activities_StartArcherStand(&t->owner->activity);
             break;
         default:
-            Activities_StartArcherDraw(&t->owner->activity);
+            Activities_StartArcherStand(&t->owner->activity);
             break;
         }
     } else {
-        Activities_StartArcherDraw(&t->owner->activity);
+        Activities_StartArcherStand(&t->owner->activity);
     }
     return 1;
 }

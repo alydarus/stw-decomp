@@ -37,7 +37,7 @@ void fn_8026498c(void *);
 void fn_80266ae0(void *);
 void fn_802653b0(void);
 void VIWaitForRetrace(void);
-void fn_8007d4b0(int);
+void RenderState_SetTevMode(int);
 void fn_801fd340(void);
 void fn_802899e8(int);
 void GXSetDispCopyGamma(int);
@@ -90,7 +90,7 @@ static const char *pixelFormatName[18] = {
 static inline void FreeCur(void) {
     if (sda13_m744c) {
         if (sda13_m744c) {
-            fn_8007d4b0(sda13_m744c);
+            RenderState_SetTevMode(sda13_m744c);
             sda13_m744c = 0;
         }
     }

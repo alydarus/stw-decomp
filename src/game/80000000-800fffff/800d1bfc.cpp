@@ -22,7 +22,7 @@ extern "C" {
 extern Particles D_8035b330;
 extern TextManager D_80361bf8;
 extern int __cvt_fp2unsigned(float);
-extern void *FUN_80077eb8(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
+extern void *Font_PrintText(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
 }
 struct X {
     virtual void v0();
@@ -53,13 +53,13 @@ void X::f(V3 *p) {
     w = D_8035b330.colour;
     {
         V4 q(pos);
-        x1c = FUN_80077eb8(D_80361bf8.font, x18, &q, &s, &w, 1, 0, 16.0f, 0.0f);
+        x1c = Font_PrintText(D_80361bf8.font, x18, &q, &s, &w, 1, 0, 16.0f, 0.0f);
     }
     pos.x += 0.8f * (float)v8();
     pos.y += (float)((v9() - 0x10) >> 1);
     s.a = __cvt_fp2unsigned(0.2f * (float)v8());
     {
         V4 q(pos);
-        x24 = FUN_80077eb8(D_80361bf8.font, x20, &q, &s, &w, 0, 0, 16.0f, 0.0f);
+        x24 = Font_PrintText(D_80361bf8.font, x20, &q, &s, &w, 0, 0, 16.0f, 0.0f);
     }
 }

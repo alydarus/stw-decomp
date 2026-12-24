@@ -21,7 +21,7 @@ struct Block {
 };
 struct Pool { char p[0xc]; char xc[4]; };
 extern "C" void fn_8019a768(void *list, Block *);
-extern "C" f32 sda_m7528;    // time of one frame: 1 / frames per second (fn_80072fc8 stores it at 0x80073010)
+extern "C" f32 sda_m7528;    // time of one frame: 1 / frames per second (Video_SetFrameRate stores it at 0x80073010)
 
 struct Trail {
     f32 vx, vy, vz;

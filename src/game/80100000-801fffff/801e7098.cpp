@@ -8,7 +8,7 @@
 extern "C" void fn_8018072c(H *, void *);
 extern "C" void fn_80180b20(H *, void *);
 extern "C" u8 Update__6ChargeFi(Charge *, AIChar *);
-extern "C" void fn_80022560(AIActivity *, AIChar *, float *, int);
+extern "C" void Activities_StartLevitate_v1(AIActivity *, AIChar *, float *, int);
 
 extern "C" void fn_801e7098(PriestessIdleModule *m) {
     if (m->base.host->flags23a.b6) m->flags.b1 = 0;
@@ -18,7 +18,7 @@ extern "C" void fn_801e7098(PriestessIdleModule *m) {
         o->activity.flags.b1 = 1;
         o->activity.flags.b4 = 1;
         o->activity.flags2.b3 = 1;
-        fn_80022560(&m->base.host->activity, m->base.target, m->home_pos, 0);
+        Activities_StartLevitate_v1(&m->base.host->activity, m->base.target, m->home_pos, 0);
     }
     if (m->charge.time > m->charge.delay) {
         if (m->charge_sound.obj && !m->charge_sound.valid()) fn_80180b20(&m->charge_sound, &m->base.host->pos_x);

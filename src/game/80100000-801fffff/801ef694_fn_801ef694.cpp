@@ -56,7 +56,7 @@ extern char D_8038d9e0[];
 extern M44 D_803cc888;
 f32 Random_float(u32 *seed);
 void fn_800e0028(void *, Vec4 *, float);
-void fn_80021464(S24c *, A *, float);
+void Activities_StartFrazzedByPower(S24c *, A *, float);
 }
 
 inline static M44 *bone(A *a)
@@ -87,7 +87,7 @@ extern "C" void fn_801ef694(O *o, A *a, A *p)
         o->entity_uid = a->uid;
     o->entity->flags23b.b4 = 1;
     o->entity->activity.set_bits();
-    fn_80021464(&o->entity->activity, p, 1.0f);
+    Activities_StartFrazzedByPower(&o->entity->activity, p, 1.0f);
     if (o->entity->flags233.b5) {
         f32 t = Random_float(&sda_m662c);
         Vec4 v;

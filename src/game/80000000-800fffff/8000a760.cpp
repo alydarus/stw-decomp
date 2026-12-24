@@ -8,7 +8,7 @@ typedef unsigned int u32;
 extern "C" void fn_80268d78(void *);
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void CopyBytes(void *, void *, u32);
-extern "C" u32 fn_8007c128(u32 *);
+extern "C" u32 Random_next(u32 *);
 extern char D_803115d0[];
 extern "C" int sda_m61a0;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
@@ -136,9 +136,9 @@ extern "C" Pak *fn_8000a760(const char *name, u16 key) {
             cnt = Swap(cnt);
             u32 c = Swap(r);
             if (key) {
-                n ^= fn_8007c128(&seed);
-                cnt ^= fn_8007c128(&seed);
-                c ^= fn_8007c128(&seed);
+                n ^= Random_next(&seed);
+                cnt ^= Random_next(&seed);
+                c ^= Random_next(&seed);
             }
             s->map.resize(cnt * 2);
             int old = sda_m61a0;
@@ -156,7 +156,7 @@ extern "C" Pak *fn_8000a760(const char *name, u16 key) {
             if (key) {
                 for (u32 i = 0; i < n; i++) {
                     t = tmp[i].c;
-                    tmp[i].c = t ^ fn_8007c128(&seed);
+                    tmp[i].c = t ^ Random_next(&seed);
                 }
             }
             for (u32 i = 0; i < n; i++) s->names[i] = tmp[i].c;
@@ -166,7 +166,7 @@ extern "C" Pak *fn_8000a760(const char *name, u16 key) {
             for (; cnt != 0; cnt--) {
                 off = (off + c - 1) & ~(c - 1);
                 u32 v = Swap(s->st.Read32());
-                if (key) v ^= fn_8007c128(&seed);
+                if (key) v ^= Random_next(&seed);
                 s->map.insert(Key(p), Where(off, v));
                 while (*p++) ;
                 off = v;

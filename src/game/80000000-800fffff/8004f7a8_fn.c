@@ -22,8 +22,8 @@ typedef struct Victim {
     char *reaction;
 } Victim;
 
-int fn_800468e0(Victim *v, int amount, Attacker *from, int flags);
-int fn_80053c74(Victim *v);
+int Character_ApplyDamage(Victim *v, int amount, Attacker *from, int flags);
+int Character_SpawnGibs(Victim *v);
 void fn_80206810(char *reaction);
 
 static inline f32 damage_for_slot(const HitTable *h, s32 slot)
@@ -41,9 +41,9 @@ void fn_8004f7a8(Victim *v, Attacker *from)
 {
     int amount = (int)(300.0f * damage_for_slot(from->hits, 2));
     u8 survived;
-    survived = fn_800468e0(v, amount, from, 0) == 0;
+    survived = Character_ApplyDamage(v, amount, from, 0) == 0;
     if (survived && v->pad->f7a.b6) {
-        fn_80053c74(v);
+        Character_SpawnGibs(v);
         fn_80206810(v->reaction);
     }
     v->f23b.b2 = 0;

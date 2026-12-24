@@ -13,8 +13,8 @@ struct Sound {
 };
 struct RigidBody;
 extern "C" {
-void fn_800d8e54(RigidBody *, u8 notify);
-void fn_800d906c(RigidBody *);
+void RigidBody_Finish(RigidBody *, u8 notify);
+void RigidBody_Pose(RigidBody *);
 }
 /* 164 bytes, constructor 0x800dad1c; one of the "rigid body animations" of 0x800da324 */
 struct RigidBody {
@@ -29,9 +29,9 @@ struct RigidBody {
     char p56[0xa4 - 0x56];
     /* to the end of the motion */
     void Finish() {
-        fn_800d8e54(this, 0);
+        RigidBody_Finish(this, 0);
         frame = time / 0.1f;
-        fn_800d906c(this);
+        RigidBody_Pose(this);
     }
 };
 /* 0x28 bytes, set up by 0x800daa08 */

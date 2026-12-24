@@ -31,7 +31,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" {
-int fn_800479a0(Character *, f32 *matrix, u8 *nearby);
+int Character_GetShadowMatrix(Character *, f32 *matrix, u8 *nearby);
 void fn_8020b12c(SkinnedMesh *, Matrix44 *bones, f32 *matrix);
 }
 struct MinotaurKind : CharacterKind {
@@ -45,7 +45,7 @@ void MinotaurKind::DrawShadow() {
     f32 matrix[16];
     if (character) {
         if (character->flags233.b2) {
-            if (fn_800479a0(character, matrix, &nearby) & 0xff) {
+            if (Character_GetShadowMatrix(character, matrix, &nearby) & 0xff) {
                 fn_8020b12c(&shadowMesh, character->bone_matrices, matrix);
             }
         }

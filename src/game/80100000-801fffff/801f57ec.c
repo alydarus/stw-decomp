@@ -25,7 +25,7 @@ typedef struct {
 } StopwatchStrings;
 
 extern StopwatchStrings D_80303490;
-extern void fn_80049b80(float **, int, char *);
+extern void PtrArray_Alloc_character(float **, int, char *);
 extern void fn_8006b7dc(void ***, int, char *);
 extern void fn_8018383c(char *, Effect **, u32 *);
 
@@ -39,7 +39,7 @@ void fn_801f57ec(Ent_STOPWATCH *watch, float *times, void **targets, u8 countDow
     for (i = 0; i < 26; i++) {
         if (targets[i]) count++;
     }
-    fn_80049b80(&watch->times, count, D_80303490.times);
+    PtrArray_Alloc_character(&watch->times, count, D_80303490.times);
     fn_8006b7dc(&watch->targets, count, D_80303490.targets);
     for (j = 0, i = 0; i < 26; i++) {
         if (targets[i]) {

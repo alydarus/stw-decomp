@@ -54,7 +54,7 @@ struct Ent_REPOSITION_CHARACTER {
     f32 x5c;
 };
 extern "C" {
-void fn_800440ec(Character *, int, int);
+void Character_SetOrder(Character *, int, int);
 void Entity_trigger_self(Ent_REPOSITION_CHARACTER *);
 }
 /* the order ends: its owner goes on to the next one */
@@ -63,7 +63,7 @@ static inline void Finish(Ent_REPOSITION_CHARACTER *o) {
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b4 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && c->order == o) fn_800440ec(c, c->order_default, 1);
+    if (!o->order_flags.b6 && c->order == o) Character_SetOrder(c, c->order_default, 1);
 }
 extern char D_8035b330[];
 extern "C" {

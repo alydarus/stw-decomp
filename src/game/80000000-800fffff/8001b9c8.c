@@ -20,13 +20,13 @@ typedef struct A {
 } A;
 typedef struct O { char p0[4]; A *x4; } O;
 extern FrameTime D_80360434;
-extern void fn_8007b3ec(void *);
+extern void ActorAnimView_CaptureBlendPose(void *);
 extern void FUN_800abb38(void *, void *);
 /* 0.05 is the length of one animation frame */
 static inline f32 seconds(int frames) { return 0.05f * frames; }
 static inline void play(A *a, int s, f32 t, f32 r, u8 loop)
 {
-    if (a->b80) fn_8007b3ec(a->anim);
+    if (a->b80) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
     a->anim_time = t;
     a->anim_rate = r;

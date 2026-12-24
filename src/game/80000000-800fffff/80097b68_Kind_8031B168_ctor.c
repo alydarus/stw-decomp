@@ -17,7 +17,7 @@ extern void idx_8020e104(LodMeshes *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *fn_8003b85c(void *, int, char *);
+extern void *Skeleton_ctor(void *, int, char *);
 extern void fn_8020daf8(LodMeshes *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void fn_802731e8(void *, char *);
@@ -111,7 +111,7 @@ Kind_8031B168 *__ct__13Kind_8031B168Fiii(Kind_8031B168 *o, int k, int a, int unu
     strcat(buf, D_803197c0[k]);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = fn_8003b85c(p, k, buf);
+    if (p) p = Skeleton_ctor(p, k, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, nm);
     strcat(buf, D_803197c0[k]);

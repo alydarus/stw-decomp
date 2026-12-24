@@ -49,7 +49,7 @@ extern u32 sda_m7f30;
 extern char sda_m75a0[8];
 extern SA sda_m7598;
 extern char sda_m7590[8];
-extern char *fn_80075154(char *);
+extern char *Sections_GetCurrent(char *);
 extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);
 extern u32 strlen(const char *);
@@ -57,9 +57,9 @@ extern int sprintf(char *, const char *, ...);
 extern void CopyBytes(void *, void *, u32);
 extern char *fn_80268b30(u32, char *, char *, int, int);
 extern void fn_80205df0(char *, char *);
-extern s8 fn_8007fba0(char *, char *, char *, char *, int);
+extern s8 Renderer_LoadMaterials(char *, char *, char *, char *, int);
 extern void fn_80062420(void *, int);
-extern void fn_8005dd10(u32 **, u32, char *);
+extern void PtrArray_Alloc_active_characters(u32 **, u32, char *);
 extern void idx_800a90cc(char *);
 extern void fn_800614dc(void *);
 extern void fn_8006199c(void *);
@@ -124,7 +124,7 @@ extern "C" void fn_80062b00(M *m) {
     u32 n;
     int lang;
     u8 ok;
-    if (fn_80075154(D_80361984)) scpy(name, fn_80075154(D_80361984) + 0x24);
+    if (Sections_GetCurrent(D_80361984)) scpy(name, Sections_GetCurrent(D_80361984) + 0x24);
     else scpy(name, &D_802ec9e0[0x1ab]);    /* "" */
     strcat(name, &D_802ec9e0[0x1ac]);    /* "WORLD" */
     {
@@ -157,7 +157,7 @@ extern "C" void fn_80062b00(M *m) {
         strcat(path, e2);
     }
     sprintf(txt, &D_802ec9e0[0x2c6], D_8031bc8c[D_80361bf8[0]]);    /* "DATA\TEXT\%s" */
-    lang = fn_8007fba0(D_80365d8c, path, name, txt, 0);
+    lang = Renderer_LoadMaterials(D_80365d8c, path, name, txt, 0);
     fn_80205df0(D_803d843c, &D_802ec9e0[0x2d3]);    /* "after loading MODELS.MTL" */
     fn_80062420(m->x18, lang);
     fn_80205df0(D_803d843c, &D_802ec9e0[0x2ec]);    /* "after loading MODELS.BIN" */
@@ -175,7 +175,7 @@ extern "C" void fn_80062b00(M *m) {
     Read32(&f2);
     u32 n2 = Read32(&f2);
     n2 = ((n2 & 0xff) << 24) | ((n2 & 0xff00) << 8) | ((n2 & 0xff0000) >> 8) | ((n2 & 0xff000000) >> 24);
-    fn_8005dd10(&m->x8, n2, &D_802ec9e0[0x305]);    /* "sprite material indices" */
+    PtrArray_Alloc_active_characters(&m->x8, n2, &D_802ec9e0[0x305]);    /* "sprite material indices" */
     for (u32 i = 0; i < n2; i++) {
         u32 &x = m->x8[i];
         x = Read32(&f2);

@@ -1,7 +1,7 @@
 /* f__1TFv @ 801d9850  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a volatile-steered match); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Class and method names come from the catalogue symbol f__1TFv. When the object at +0x20 exists and neither of the
- * two top flags of its byte +0x233 is set, it calls fn_800440ec with the pending item at +0x5c and then virtual slot 70
- * (vtable +0x120) of the object's +0x53c member, or, with no pending item, fn_800440ec with the object's own +0x554.
+ * two top flags of its byte +0x233 is set, it calls Character_SetOrder with the pending item at +0x5c and then virtual slot 70
+ * (vtable +0x120) of the object's +0x53c member, or, with no pending item, Character_SetOrder with the object's own +0x554.
  * Grey decision: the second flag test goes through a const reader. Evidence: the DOL loads +0x233 for each bit test
  * (0x801d9870, 0x801d987c) with no store in between; a plain bit-field read reuses the first load. */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
@@ -19,7 +19,7 @@ struct O {
     Q *x554;
 };
 
-extern "C" void fn_800440ec(O *o, Q *p, u8 f);
+extern "C" void Character_SetOrder(O *o, Q *p, u8 f);
 
 static inline u32 top_flag(const O *o) { return o->f233.b0; }
 
@@ -37,10 +37,10 @@ void T_801d9850::f()
 
     if (o != 0 && !o->f233.b1 && !top_flag(o)) {
         if (x5c != 0) {
-            fn_800440ec(o, x5c, 1);
+            Character_SetOrder(o, x5c, 1);
             owner->order_cur->s70();
         } else {
-            fn_800440ec(o, o->x554, 1);
+            Character_SetOrder(o, o->x554, 1);
         }
     }
 }

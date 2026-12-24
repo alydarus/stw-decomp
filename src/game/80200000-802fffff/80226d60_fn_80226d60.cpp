@@ -25,7 +25,7 @@ struct MessageText_80308878 {
 
 extern "C" {
 extern const MessageText_80308878 D_80308878;
-void fn_8007bad8(const char *fmt, ...);
+void Debug_Printf(const char *fmt, ...);
 s32 fn_8007bb7c(void);
 }
 
@@ -78,7 +78,7 @@ struct NoteRing {
             if (at == 10)
                 at = 0;
         } while (at != first);
-        fn_8007bad8(D_80308878.diagnostic);
+        Debug_Printf(D_80308878.diagnostic);
         fn_8007bb7c();
         return 0;
     }

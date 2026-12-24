@@ -7,7 +7,7 @@
  * (8019fe4c) is at least 0x370 bytes.
  * The result is returned by value: the only caller, 80194f60, passes a stack buffer in r3 and then
  * reads its three words (type 0xe, index, pool) into the handle table entry at 0x7dc + 0xc * n, the
- * same entry 80194d78 builds from fn_800dd128's result. */
+ * same entry 80194d78 builds from TorchEffects_Add's result. */
 /* capacity and used: the debug overlay 8019ad50 prints them for the fireball pool (+0x1f7c of the effect table) as
    "Fireballs : %d of %d". type, id and system are the names of the table entry in 80194014; 0xe is the type that
    80193aec names "fireball". index is the element's place in the array, set by 8019fa44. */

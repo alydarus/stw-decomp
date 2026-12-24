@@ -5,7 +5,7 @@
 /* Draws a skinned mesh: sets up lighting and vertex streams, then for every batch loads the environment-map matrix (the first
    bone without its translation) and the bone palette.
    M44 is a class over Matrix: rot is the base-class pointer. The DOL keeps that pointer in its own register through the matrix
-   copy (addi r21, r1, 0xd8 at 0x8020b5a8, used at 0x8020b628); fn_8007df54 does the same (0x8007e840 / 0x8007e888).
+   copy (addi r21, r1, 0xd8 at 0x8020b5a8, used at 0x8020b628); RenderState_SetTextureStages does the same (0x8007e840 / 0x8007e888).
    Dolphin SDK calls from data/functions.csv (GXSetTevColor @ 802ba6fc, GXClearVtxDesc @ 802b6c48, GXSetVtxDesc @ 802b67fc,
    GXSetVtxAttrFmt @ 802b6c80, GXSetArray @ 802b71e4, PSMTXConcat @ 8029cff0, PSMTXScale @ 8029d0f0, PSMTXTrans @ 8029d0bc,
    GXLoadTexMtxImm @ 802bb674, GXLoadPosMtxImm @ 802bb5a0, GXLoadNrmMtxImm @ 802bb5f0, GXSetZScaleOffset @ 802bb858,
@@ -26,8 +26,8 @@ extern M44 D_803848a8;
 extern Mtx D_803d88ec;
 extern u8 D_803a64dc[];
 extern void GXSetTevColor(int, GXColor);
-extern void fn_8007d4b0(int);
-extern void fn_8007df54(int);
+extern void RenderState_SetTevMode(int);
+extern void RenderState_SetTextureStages(int);
 extern void fn_8020c2c0(void);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);
@@ -56,19 +56,19 @@ void fn_8020b398(O *o, M44 *mats, int unused, u8 lit, u8 alt) {
         GXSetTevColor(2, c);
         if (sda_m744c != 0x15) {
             if (sda_m744c != 0) {
-                fn_8007d4b0(sda_m744c);
+                RenderState_SetTevMode(sda_m744c);
                 sda_m744c = 0;
             }
-            fn_8007df54(0x15);
+            RenderState_SetTextureStages(0x15);
             sda_m744c = 0x15;
         }
     } else {
         if (sda_m744c != 0x12) {
             if (sda_m744c != 0) {
-                fn_8007d4b0(sda_m744c);
+                RenderState_SetTevMode(sda_m744c);
                 sda_m744c = 0;
             }
-            fn_8007df54(0x12);
+            RenderState_SetTextureStages(0x12);
             sda_m744c = 0x12;
         }
     }

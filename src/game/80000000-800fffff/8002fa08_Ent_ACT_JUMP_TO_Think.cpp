@@ -125,9 +125,9 @@ extern "C" int sda_m7030;
 extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
 extern "C" u8 fn_800ed2d4(int *, A *);
 extern "C" void Turn__4WalkFP5Actorif(int *, A *, int, f32);
-extern "C" void fn_80048e18(A *, int);
+extern "C" void Character_StartIdle(A *, int);
 extern "C" void Entity_trigger_self(S *);
-extern "C" void fn_800440ec(A *, int, int);
+extern "C" void Character_SetOrder(A *, int, int);
 extern "C" double atan2(double, double);
 extern "C" void fn_80021bfc(Bt *, V3 *);
 extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
@@ -139,14 +139,14 @@ extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
         if (a->activity_id == 5) {
             s->entity->fa8();
             if (!fn_800ed2d4(&sda_m7030, s->owner)) return;
-            fn_80048e18(s->owner, s->end_activity);
+            Character_StartIdle(s->owner, s->end_activity);
             s->order_flags.b = 0;
             a = s->owner;
             if (s->squad_filter) a->flags239.d = 1;
             Entity_trigger_self(s);
             if (s->order_flags.b) return;
             if (a->order_cur != s) return;
-            fn_800440ec(a, a->order_default, 1);
+            Character_SetOrder(a, a->order_default, 1);
         } else {
             Turn__4WalkFP5Actorif(&sda_m7030, s->owner, 0, s->entity->fa8());
         }

@@ -11,17 +11,17 @@ typedef struct Level {
     int sound[34];
 } Level;
 extern char D_80361bf8[];         /* the sound player */
-extern void fn_800765fc(char *, int, int);
+extern void TextManager_RemoveText(char *, int, int);
 extern void fn_80268d78(void *);
 /* free what a manager holds */
 extern void fn_801aa160(Part *),
             fn_801a4dbc(Part *),
-            fn_800b9530(Part *),
+            DustEffects_Free(Part *),
             fn_80288a80(Part *),
             fn_802201dc(Part *),
             fn_80208ac8(Part *),
             fn_801a1b7c(Part *),
-            fn_800dcf50(Part *),
+            TorchEffects_Free(Part *),
             fn_8019d498(Part *),
             fn_801fe300(Part *),
             fn_8020e994(Part *),
@@ -32,7 +32,7 @@ extern void fn_801aa160(Part *),
             fn_801a3668(Part *),
             fn_802933bc(Part *),
             fn_801c2654(Part *),
-            fn_800e38f8(Part *),
+            LadonEffects_Free(Part *),
             fn_801c03f8(Part *),
             fn_8024415c(Part *),
             fn_80225674(Part *),
@@ -78,12 +78,12 @@ void fn_80194a3c(Level *level) {
     int i;
     if (level->part[0]) fn_801aa160(level->part[0]);
     if (level->part[1]) fn_801a4dbc(level->part[1]);
-    if (level->part[2]) fn_800b9530(level->part[2]);
+    if (level->part[2]) DustEffects_Free(level->part[2]);
     if (level->part[3]) fn_80288a80(level->part[3]);
     if (level->part[4]) fn_802201dc(level->part[4]);
     if (level->part[5]) fn_80208ac8(level->part[5]);
     if (level->part[6]) fn_801a1b7c(level->part[6]);
-    if (level->part[7]) fn_800dcf50(level->part[7]);
+    if (level->part[7]) TorchEffects_Free(level->part[7]);
     if (level->part[8]) fn_8019d498(level->part[8]);
     if (level->part[19]) fn_801fe300(level->part[19]);
     if (level->part[20]) fn_8020e994(level->part[20]);
@@ -94,7 +94,7 @@ void fn_80194a3c(Level *level) {
     if (level->part[13]) fn_801a3668(level->part[13]);
     if (level->part[14]) fn_802933bc(level->part[14]);
     if (level->part[15]) fn_801c2654(level->part[15]);
-    if (level->part[16]) fn_800e38f8(level->part[16]);
+    if (level->part[16]) LadonEffects_Free(level->part[16]);
     if (level->part[17]) fn_801c03f8(level->part[17]);
     if (level->part[18]) fn_8024415c(level->part[18]);
     if (level->part[21]) fn_80225674(level->part[21]);
@@ -140,7 +140,7 @@ void fn_80194a3c(Level *level) {
     fn_80197fac(&level->part[28]);
     for (i = 0; i < 34; i++) {
         if (level->sound[i] != -1) {
-            fn_800765fc(D_80361bf8, level->sound[i], 0);
+            TextManager_RemoveText(D_80361bf8, level->sound[i], 0);
             level->sound[i] = -1;
         }
     }

@@ -99,7 +99,7 @@ typedef struct {
     u8 b3 : 1, b2 : 1, b1 : 1, b0 : 1;
 } F8;
 
-/* as far as fn_8004bd64 reads it (+0x5d0) */
+/* as far as Character_TakeImpact reads it (+0x5d0) */
 typedef struct {
     char p0[0x233];
     F8 flags233;
@@ -108,7 +108,7 @@ typedef struct {
     char p31c[0x5d4 - 0x31c];
 } C8025fd10;
 
-/* fifty slots, then the object passed as third argument to fn_8004bd64 */
+/* fifty slots, then the object passed as third argument to Character_TakeImpact */
 typedef struct {
     C8025fd10 *x0[50];
     C8025fd10 *xc8;
@@ -126,15 +126,15 @@ typedef struct {
 } O8025fd10;
 
 extern G8025fd10 *D_804799d8;
-extern void fn_8004bd64(C8025fd10 *, u16, C8025fd10 *, u32, u8);
+extern void Character_TakeImpact(C8025fd10 *, u16, C8025fd10 *, u32, u8);
 
-/* empty every slot, passing the ones without bit 0x10 of +0x233 to fn_8004bd64 first */
+/* empty every slot, passing the ones without bit 0x10 of +0x233 to Character_TakeImpact first */
 static inline void g_clear(G8025fd10 *g) {
     int i;
 
     for (i = 0; i < 50; i++) {
         if (g->x0[i] != 0 && !g->x0[i]->flags233.b4) {
-            fn_8004bd64(g->x0[i], 8, g->xc8, g->x0[i]->hp, 0);
+            Character_TakeImpact(g->x0[i], 8, g->xc8, g->x0[i]->hp, 0);
         }
         g->x0[i] = 0;
     }

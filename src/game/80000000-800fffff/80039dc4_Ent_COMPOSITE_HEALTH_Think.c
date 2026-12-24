@@ -19,7 +19,7 @@ typedef struct { char p[6]; u16 uid; char p8[0x233 - 8]; F8 f233; char p234[0x24
 typedef struct { char p[0x68]; H *character; u32 uid; } P;
 typedef struct { char p[0x20]; H *owner; char p24[0x68 - 0x24]; char members[0x28]; s8 count; char p91[3]; float max_health; } O;
 extern void fn_8001e79c(S *, int);
-extern void fn_800468e0(H *, int, int, int);
+extern void Character_ApplyDamage(H *, int, int, int);
 extern void Activities_StartDeathStanding_v1(S *, int, int);
 static inline u8 valid(P *p) {
     u8 r;
@@ -52,7 +52,7 @@ void Ent_COMPOSITE_HEALTH_Think(O *o) {
     { float a = (float)sum / o->max_health; u = a * (float)h->stats->max_health; }
     if (sum != 0 && u == 0) u = 1;
     if (u < h->hp) {
-        fn_800468e0(h, h->hp - u, 0, 1);
+        Character_ApplyDamage(h, h->hp - u, 0, 1);
         if (o->owner->f233.a1) Activities_StartDeathStanding_v1(&o->owner->activity, 0, 0);
     } else if (u > h->hp) {
         h->hp = u;

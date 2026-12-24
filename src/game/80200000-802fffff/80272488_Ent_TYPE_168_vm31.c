@@ -22,14 +22,14 @@ typedef struct Entity {
 
 extern char D_8033E5E0[];
 extern char D_80316CF0[];
-void fn_80049c74(Array_80049c74 *);
+void PtrArray_Free_character_b(Array_80049c74 *);
 void fn_80268d78(void *ptr);
 
 Entity *fn_80272488(Entity *entity, s16 deleting) {
     if (entity != NULL) {
         entity->vtbl = D_8033E5E0;
         if (&entity->array != NULL && &entity->array != NULL && &entity->array != NULL) {
-            fn_80049c74(&entity->array);
+            PtrArray_Free_character_b(&entity->array);
         }
         if (entity != NULL) {
             entity->vtbl = D_80316CF0;

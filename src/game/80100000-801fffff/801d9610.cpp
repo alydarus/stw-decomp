@@ -69,7 +69,7 @@ extern "C" {
 extern f32 D_80360434[];
 extern CombatManager *sda_m6c50;
 extern int D_80479650;
-void fn_800e786c(CombatManager *, int, int, int);
+void CombatManager_SetTarget(CombatManager *, int, int, int);
 void fn_8001edc4(Bits *);
 f32 Rng_float(int *);
 void f__10T_801d9850Fv(Reaction *);
@@ -107,7 +107,7 @@ extern "C" void fn_801d9610(Reaction *reaction)
     case 6: {
         CombatManager *manager = reaction->owner->combat_mgr;
         if (!reaction->target || reaction->timer <= 0.0f) {
-            fn_800e786c(manager, 0, 1, 0);
+            CombatManager_SetTarget(manager, 0, 1, 0);
             reaction->target = 0;
             f__10T_801d9850Fv(reaction);
             break;
