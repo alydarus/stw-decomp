@@ -6,23 +6,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct A10 { void *vt; int x4; int x8; u8 xc; } A10;
 typedef struct AC { void *vt; int x4; int x8; } AC;
-typedef struct B28 {
-    int x0;
-    u8 b80 : 1;
-    u8 b40 : 1;
-    u8 b20 : 1;
-    u8 b10 : 1;
-    u8 r : 4;
-    u16 x6;
-    int x8;
-    int xc;
-    int group;
-    float volume;
-    float fade_out;
-    float priority;
-    float falloff;
-    float range_squared;
-} B28;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fc290
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -297,9 +280,9 @@ extern struct MusicStream D_8044e3c8;
 extern float D_803a92a4[];
 extern char D_803af484[];
 extern A10 *sda13_m6d78;
-extern B28 *sda13_m6d7c;
+extern SoundRequest *sda13_m6d7c;
 extern AC *sda13_m6d70;
-extern B28 *sda13_m6d74;
+extern SoundRequest *sda13_m6d74;
 extern SoundChannel3D **sda13_m6db4;
 extern SoundChannel **sda13_m6dac;
 extern SoundStreamChannel **sda13_m6db0;
@@ -322,7 +305,7 @@ void SoundSystem_Init(void)
 {
     u32 i;
     A10 *a;
-    B28 *b;
+    SoundRequest *b;
     AC *c;
     SoundChannel3D *d;
     SoundChannel *e;
@@ -338,16 +321,16 @@ void SoundSystem_Init(void)
         a->xc = 0;
     }
     sda13_m6d78 = a;
-    b = Memory_Alloc(sizeof(B28), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    b = Memory_Alloc(sizeof(SoundRequest), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (b) {
-        b->x0 = 0;
-        b->b80 = 0;
-        b->b40 = 0;
-        b->b20 = 0;
-        b->b10 = 0;
-        b->x6 = 0;
-        b->x8 = 0;
-        b->xc = 0;
+        b->index = 0;
+        b->starts = 0;
+        b->force = 0;
+        b->b2 = 0;
+        b->no_fade = 0;
+        b->name = 0;
+        b->flags = 0;
+        b->sound = 0;
         b->group = 0;
         b->volume = 0.0f;
         b->fade_out = 0.0f;
@@ -364,16 +347,16 @@ void SoundSystem_Init(void)
         c->x8 = 0;
     }
     sda13_m6d70 = c;
-    b = Memory_Alloc(sizeof(B28), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    b = Memory_Alloc(sizeof(SoundRequest), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (b) {
-        b->x0 = 0;
-        b->b80 = 0;
-        b->b40 = 0;
-        b->b20 = 0;
-        b->b10 = 0;
-        b->x6 = 0;
-        b->x8 = 0;
-        b->xc = 0;
+        b->index = 0;
+        b->starts = 0;
+        b->force = 0;
+        b->b2 = 0;
+        b->no_fade = 0;
+        b->name = 0;
+        b->flags = 0;
+        b->sound = 0;
         b->group = 0;
         b->volume = 0.0f;
         b->fade_out = 0.0f;
