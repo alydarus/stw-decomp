@@ -30,7 +30,7 @@ Exit code 1 when anything is wrong or duplicate. --selftest checks the searches 
   --undef: also list every reference to a code address whose symbol NO compiled source defines as a global (it was
   resolved only through functions.csv, the address in its name, or because all references agree). verify.py and the checks above accept these, but a
   real link (the PC port) fails on them. Typical case: a C file calls fn_8014904c while the callee's source is C++ and
-  defines it as __ct__4NameFv. Each line says what the target's own source defines instead (C++ name, other C name,
+  defines it as __ct__4NameFv. A label that an assembly function exports (`entry name`) counts as defined. Each line says what the target's own source defines instead (C++ name, other C name,
   a file-local static, or nothing because the address is inside another function). "static" lines come from SDK
   files (OSContext, DVD, Pad, CARD, GXFifo, THPDec, MSL ...) that are recorded as several rows, each with its own copy
   of the file: the original function is static, so the reference is right and resolves once the file is linked as one
@@ -111,6 +111,9 @@ def scan(dol, idx, mwcc, wine, src, ver, flags, rows):
             syms_bind = {s.name: s['st_info']['bind'] for s in syms if s['st_info']['type'] == 'STT_FUNC'}
             fsyms = [(s.name, s['st_shndx'], s['st_value'], s['st_size']) for s in syms
                      if s['st_info']['type'] == 'STT_FUNC' and s['st_shndx'] in textidx and s['st_size']]
+            # labels an assembly function exports with `entry` (_savefpr_25, __RAS_OSDisableInterrupts_begin): a link finds them
+            labels = [(s.name, s['st_shndx'], s['st_value']) for s in syms if s.name and s['st_info']['type'] == 'STT_NOTYPE'
+                      and s['st_info']['bind'] == 'STB_GLOBAL' and s['st_shndx'] in textidx]
             rels = collections.defaultdict(list)
             for s in secs:
                 if s['sh_type'] in ('SHT_RELA', 'SHT_REL') and s['sh_info'] in textidx:
@@ -133,6 +136,8 @@ def scan(dol, idx, mwcc, wine, src, ver, flags, rows):
         fs = [x for x in fsyms if x[0] == n]
         if not fs: continue
         _, shn, v, sz = fs[0]
+        for ln, lshn, lv in labels:
+            if lshn == shn and v <= lv < v + sz: out.append((row['addr'], lv - v, 'label', ln, start + lv - v, 'def', 'STB_GLOBAL', None, n))
         mine = sorted((o, t, si, ad) for o, t, si, ad in rels[shn] if v <= o < v + sz)
         ha = {}
         for o, t, si, ad in mine:
@@ -198,7 +203,8 @@ def selftest():
             ('a.c', '80005000', 0, 'func', 'own', 0x80005000, 'def', 'STB_LOCAL', None, 'own'),
             ('b.c', '80006000', 0, 'func', 'own', 0x80006000, 'def', 'STB_LOCAL', None, 'own'),
             ('a.c', '80007000', 0, 'func', 'once', 0x80007000, 'def', 'STB_GLOBAL', None, 'once'),
-            ('b.c', '80007000', 0, 'func', 'once', 0x80007000, 'def', 'STB_GLOBAL', None, 'once')]
+            ('b.c', '80007000', 0, 'func', 'once', 0x80007000, 'def', 'STB_GLOBAL', None, 'once'),
+            ('a.c', '80008000', 4, 'label', 'entry_1', 0x80008004, 'def', 'STB_GLOBAL', None, 'outer')]   # label inside a function
     data = lambda src, name, ad, how, d: (src, '80001000', 0, 'lo', name, ad, how, None, d, 0, 'f')
     recs = [data('a.c', 'g1', 0, 'gdata', 0x80400000), data('b.c', 'g1', 0, 'consensus', 0x80400010),     # defined / extern
             data('a.cpp', '__vt__2D1', 0, 'consensus', 0x80300000), data('b.cpp', '__vt__2D1', 0, 'consensus', 0x80301000),
@@ -216,7 +222,8 @@ def selftest():
              ('call', 'defined by a source', 0x80007fb4, False), ('call', 'this object', 0x80007fb4, False), ('sda21', 'linker', 0x80400000, False)]
     bad = [c for c in cases if undefined_ref(c[0], c[1], c[2], text) != c[3]]
     if undefined_ref('call', 'consensus', 0x80007fb4, text, own=True): bad.append('own weak copy')
-    print('selftest %s: undefined code names, %d cases' % ('FAIL %s' % bad if bad else 'PASS', len(cases) + 1))
+    if collect(refs)[0].get('entry_1') != {0x80008004}: bad.append('exported label')
+    print('selftest %s: undefined code names, %d cases' % ('FAIL %s' % bad if bad else 'PASS', len(cases) + 2))
     return 0 if got == want and not bad else 1
 
 
