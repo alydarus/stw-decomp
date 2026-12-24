@@ -44,11 +44,11 @@ extern "C" u8 SoundStreams_IsPlaying(int);
 extern "C" u8 SoundStreams_IsStarting(int);
 extern "C" int Rng_int(void *, int);
 extern "C" void Debug_Printf(const char *, ...);
-static inline u8 valid(Ent_GENERIC_CHAT_MANAGER *chat, int z) {
-    u8 r = z;
-    chat->state = z;
-    if (z || !chat->responder) return r;
-    if (chat->responder_uid != chat->responder->uid) chat->responder = (Character *)z;
+static inline u8 valid(Ent_GENERIC_CHAT_MANAGER *chat) {
+    u8 r = 0;
+    chat->state = 0;
+    if ( !chat->responder) return r;
+    if (chat->responder_uid != chat->responder->uid) chat->responder = 0;
     else r = 1;
     return r;
 }
@@ -61,7 +61,7 @@ static inline u8 busy() {
 extern "C" void Ent_GENERIC_CHAT_MANAGER_play_end(Ent_GENERIC_CHAT_MANAGER *chat) {
     Sound *t = 0;
     u8 ok = 0;
-    if (valid(chat, 0) && busy()) {
+    if (valid(chat) && busy()) {
         switch (chat->pair_kind) {
         case 0:
             if (chat->male_male_count) {

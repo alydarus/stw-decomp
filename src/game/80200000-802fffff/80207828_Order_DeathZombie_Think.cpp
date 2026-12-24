@@ -41,7 +41,7 @@ struct Knockdown {
     char p0[0x20];
     Character *fighter;
     char p24[0x54 - 0x24];
-    Bits8 x54;
+    Bits8 flags54;
     char p55[3];
     float time;
     char p5c;
@@ -109,28 +109,28 @@ void Order_DeathZombie_Think(Knockdown *k) {
     s8 state = k->state;
     if (state != Dead) {
         f = k->fighter;
-        if (f->flags236.b0 || f->flags239.b6 || k->x54.b5) {
-            if (state == Rising && f->activity.data.id != 0x4a && !k->x54.b5) f->flags233.b3 = 0;
+        if (f->flags236.b0 || f->flags239.b6 || k->flags54.b5) {
+            if (state == Rising && f->activity.data.id != 0x4a && !k->flags54.b5) f->flags233.b3 = 0;
             k->state = Dead;
             k->fighter->health.hp = 0;
             k->fighter->flags23a.b0 = 0;
             Kill__9CharacterFP9Character(k->fighter, ((Fighter *)k->fighter)->LastAttacker());
-            if (k->x54.b5) fn_80046ad0(k->fighter);
+            if (k->flags54.b5) fn_80046ad0(k->fighter);
             Tactics_PostNote800000((char *)&k->fighter->health);
             StopCombo(k->fighter);
             if (((void *)k->fighter->combat_mgr)) CombatManager_StopModules(((void *)k->fighter->combat_mgr));
             LeaveSquad(k->fighter);
-            k->x54.b0 = 0;
-            k->x54.b1 = 1;
+            k->flags54.b0 = 0;
+            k->flags54.b1 = 1;
             k->fighter->corpse_time = 0.0f;
-            if (k->x54.b5 && !k->x54.b6) {
+            if (k->flags54.b5 && !k->flags54.b6) {
                 if (k->fighter->char_type != 0x34) {
                     Character_SpawnGibs(k->fighter);
                 } else {
                     SoundEvents_PlayOnCharacter(D_803af484, 0x8d, k->fighter);
                     CharactersVaporised_Start(sda_m69c0 + 0xd4, 0, 1.0f, k->fighter);
                 }
-                k->x54.b6 = 1;
+                k->flags54.b6 = 1;
             }
             Order_Death_Think(k);
             return;
@@ -138,7 +138,7 @@ void Order_DeathZombie_Think(Knockdown *k) {
     } else {
         Order_Death_Think(k);
         f = k->fighter;
-        if (f->flags233.b3 && ((void *)f->order_cur) && !k->x54.b6) Character_Gib(f, 0);
+        if (f->flags233.b3 && ((void *)f->order_cur) && !k->flags54.b6) Character_Gib(f, 0);
         return;
     }
     if (f->flags23a.b6) {

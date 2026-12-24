@@ -60,6 +60,7 @@ struct V4 {
         z = old * -c + z * s;
     }
 };
+struct Character;
 struct Thrower { char p0[0x14]; char at[0x20]; f32 wait, every, nearest, farthest, x44, life, left; };
 struct Random { char p[8]; };
 extern "C" {
@@ -70,8 +71,8 @@ extern Random sda_m6630;
 extern f32 sda_m7c88;
 u8 fn_80066434(Thrower *);
 void Entity_set_enabled(Thrower *, int);
-void Grid_FindTargetsInRadius(void *, void *, int *, u8 *, int, f32);
-void SejanusFireballs_LaunchAtBone(void *, void *, Thrower *, int, int, int, f32);
+void Grid_FindTargetsInRadius(void *, void *, Character **, u8 *, int, f32);
+void SejanusFireballs_LaunchAtBone(void *, void *, Thrower *, Character *, int, int, f32);
 void SejanusFireballs_LaunchWithVelocity(void *, void *, Thrower *, V4 *, int);
 void SoundEvents_PlayAt(void *, int, void *);
 f32 Rng_float(void *);
@@ -85,7 +86,7 @@ u8 DeathfogBomb_Update(Thrower *p, f32 dt) {
     if (fn_80066434(p)) {
         if ((p->wait -= dt) <= 0.0f) {
             u8 found;
-            int target;
+            Character *target;
             f32 reach = (1.0f - p->left / p->life) * (p->farthest - p->nearest) + p->nearest;
             found = 0;
             Grid_FindTargetsInRadius(sda_m7538, p->at, &target, &found, 1, reach);

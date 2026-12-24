@@ -35,13 +35,13 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef struct { ActivityData base; char p10[0x70 - 0x10]; float x70; float x74; } O;
+typedef struct { ActivityData base; char p10[0x70 - 0x10]; float start_vel_y; float start_y; } O;
 extern void Character_TakeFallDamage(Character *, float);
 static inline void set3(V4 *d, float x, float y, float z) {
     float w;    /* ORIGINAL READS UNSET VALUE: the only caller 801dc768 loads no float; the DOL stores a never-written f4 */
     d->x = x; d->y = y; d->z = z; d->w = w; }
 void Act24_JumpAttack_calc_fall(O *o) {
-    float v = o->x70;
-    set3(&o->base.owner->vel, 0.0f, -30.0f * ((-v - My_sqrtf(v * v - -60.0f * (o->x74 - o->base.owner->pos.y))) / -30.0f) + o->x70, 0.0f);
+    float v = o->start_vel_y;
+    set3(&o->base.owner->vel, 0.0f, -30.0f * ((-v - My_sqrtf(v * v - -60.0f * (o->start_y - o->base.owner->pos.y))) / -30.0f) + o->start_vel_y, 0.0f);
     Character_TakeFallDamage(o->base.owner, 0.0f);
 }

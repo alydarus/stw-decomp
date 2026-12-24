@@ -10,7 +10,7 @@ typedef struct A {
     char pe4[0x194 - 0xe4]; int anim_frame; f32 anim_time, anim_rate, anim_time_prev, anim_frame_err; int anim_frame_end, anim_id; BF anim_flags;
     char p1b1[0x234 - 0x1b1]; BF flags234; char p235[0x240 - 0x235]; u8 hang_time;
 } A;
-typedef struct S { char p0[4]; A *owner; char p8[0x58 - 8]; BF x58; } S;
+typedef struct S { char p0[4]; A *owner; char p8[0x58 - 8]; BF flags; } S;
 extern const f32 sda2_m4e30, sda2_m4e2c, sda2_m4e28, sda2_m4dc4;
 extern int sda_m6630;
 void ActorAnimView_CaptureBlendPose(int *);
@@ -45,7 +45,7 @@ static inline u8 TryF5(S *s) {
 }
 void Act64_Levitate_AnimEnded(S *s) {
     A *a;
-    if (s->x58.b) {
+    if (s->flags.b) {
         a = s->owner;
         if (a->anim_id != 0x35) {
             a->flags234.a = 1;

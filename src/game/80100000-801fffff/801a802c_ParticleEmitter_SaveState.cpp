@@ -44,9 +44,9 @@ struct P {
     char pc[0x26 - 0xc];
     s16 live;
     char p28[0x3c - 0x28];
-    f32 x3c;
+    f32 pause_left;    /* names as in 801a75e8 */
     char p40[4];
-    s16 x44;
+    s16 emitted;
     char p46[0x52 - 0x46];
     Arr<Slot, 16> slot;
     char p92[2];
@@ -78,8 +78,8 @@ S34 ParticleEmitter_SaveState(P *p)
 
     n = p->live;
     b = p->cur;
-    h = p->x3c;
-    c = p->x44;
+    h = p->pause_left;
+    c = p->emitted;
     time = (Slot *)__construct_new_array(Alloc(n * 4 + 0x10), (void *)ParticleTime_ctor, (void *)ParticleTime_dtor, 4, n);
     m = p->live;
     pos = (V4 *)__construct_new_array(Alloc(m * 16 + 0x10), (void *)__ct__4Vec4Fv, 0, 0x10, m);

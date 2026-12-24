@@ -19,7 +19,7 @@ struct V4 {
     V4() {}
     V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
 };
-struct Fader { char p0[0x14]; int state; f32 level; char p1c[0x40 - 0x1c]; V4 x40; };
+struct Fader { char p0[0x14]; int state; f32 level; char p1c[0x40 - 0x1c]; V4 pos; };
 extern "C" {
 extern char *sda13_m69c0;
 extern void *sda13_m6a54;
@@ -71,10 +71,10 @@ u8 MedusaBeamEffect_Update(Fader *f, u8 arg, f32 dt)
             f->level = 0.0f;
             int i;
             char *sys = sda13_m69c0;
-            SpriteEffectsManager_StartDustMedusaBeam(sda13_m6a54, &f->x40);
+            SpriteEffectsManager_StartDustMedusaBeam(sda13_m6a54, &f->pos);
             for (i = 0; i < 2; i++)
-                SpriteEffectsManager_StartImpactMedusaBeam(sda13_m6a54, &f->x40);
-            PowerDusts_Start(sys + 0x178, &f->x40, 2, 1);
+                SpriteEffectsManager_StartImpactMedusaBeam(sda13_m6a54, &f->pos);
+            PowerDusts_Start(sys + 0x178, &f->pos, 2, 1);
             MedusaBeamEffect_StartBlastRing(f);
             f->state = 5;
         }

@@ -6,7 +6,7 @@ typedef struct { int x0, x4, x8; u32 xc; } R;
 typedef struct { R *x0; short x4; u16 x6; } H;
 typedef struct { H *h; int x4; } A;
 typedef struct { char p[4]; char *x4; char p8[0x28 - 8]; A a[32]; A b[64]; char p328[0x374 - 0x328]; } S;
-typedef struct { char p[8]; u32 x8; S *xc; S **x10; } O;
+typedef struct { char p[8]; u32 used; S *pool; S **item; } O;
 extern void PageTable_RemoveUse(void *, H *);
 extern void FireballEffect_ReleaseSprites(S *);
 static inline void rel(S *s, A *e, int m) {
@@ -29,18 +29,18 @@ void FireballPool_StopElement(O *o, int idx) {
     u32 i;
     u32 off;
     u32 k;
-    s = (S *)((char *)o->xc + idx * 0x374);
+    s = (S *)((char *)o->pool + idx * 0x374);
     rng0(s, 0x20, 0);
     rng(s, 0, 0x40);
     FireballEffect_ReleaseSprites(s);
-    for (k = 0; k < o->x8; k++) {
-        if (o->x10[k] == s) {
-            o->x8--;
-            if (k != o->x8) {
+    for (k = 0; k < o->used; k++) {
+        if (o->item[k] == s) {
+            o->used--;
+            if (k != o->used) {
                 S *t;
-                t = o->x10[o->x8];
-                o->x10[o->x8] = o->x10[k];
-                o->x10[k] = t;
+                t = o->item[o->used];
+                o->item[o->used] = o->item[k];
+                o->item[k] = t;
             }
             break;
         }

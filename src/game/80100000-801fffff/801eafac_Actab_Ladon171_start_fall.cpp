@@ -24,7 +24,7 @@ struct O {
     char p1[3];
     Character *owner;
     char p8[0x1c - 8];
-    f32 x1c, x20, x24;
+    f32 pitch, roll, yaw;
     Bits8 f28;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
@@ -66,8 +66,8 @@ extern "C" void Actab_Ladon171_start_fall(O *o) {
         o->owner->gravity = V4(0.0f, -30.0f, 0.0f);
         o->owner->flags233.b6 = 0;
         o->owner->flags233.b7 = 1;
-        o->x1c = 0.0f;
-        o->x24 = atan2(p.x, p.z);
-        o->x20 = 0.0f;
+        o->pitch = 0.0f;
+        o->yaw = atan2(p.x, p.z);
+        o->roll = 0.0f;
     }
 }

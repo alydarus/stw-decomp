@@ -12,9 +12,9 @@ typedef struct { char p0[4]; s8 x4; char p5[3]; } Em;
 typedef struct { f32 a, b; } R;
 typedef struct {
     char p0[0x14];
-    int x14;
+    int state;
     char p18[0x40 - 0x18];
-    f32 x40, x44, x48;
+    f32 x, y, z;
     char p4c[0x1b0 - 0x4c];
     Em em[4];
 } T;
@@ -38,17 +38,17 @@ void MedusaBeamEffect_UpdateLights(T *t, V4 b) {
     f32 x = b.x;
     f32 hi;
     hi = pick(&b);
-    switch (t->x14) {
+    switch (t->state) {
     case 1:
     case 2:
         for (i = 0; i < 4; i++) {
-            y = t->x44 + D_80307240[i];
+            y = t->y + D_80307240[i];
             e = emitters(t) + i;
             if (e->x4 == -1) {
                 if (x >= y && hi <= y) {
                     V4 p;
-                    f32 z = t->x48 + sda2_m3f80;
-                    f32 px = t->x40 + sda2_m3f80;
+                    f32 z = t->z + sda2_m3f80;
+                    f32 px = t->x + sda2_m3f80;
                     p.y = y;
                     p.z = z;
                     p.x = px;
@@ -64,8 +64,8 @@ void MedusaBeamEffect_UpdateLights(T *t, V4 b) {
                 lo = r->a;
                 s = Rng_float(&sda_m6630);
                 d = r->b - lo;
-                z = t->x48;
-                q.x = t->x40;
+                z = t->z;
+                q.x = t->x;
                 q.y = y;
                 q.z = z;
                 MedusaBeamLight_Update(e, (V3 *)&q, d * s + lo);
@@ -83,7 +83,7 @@ void MedusaBeamEffect_UpdateLights(T *t, V4 b) {
             if (e2->x4 == -1) {
                 if (*pf != sda2_m3f80) {
                     V4 p;
-                    set3(&p, t->x40, *pf, t->x48);
+                    set3(&p, t->x, *pf, t->z);
                     MedusaBeamLight_Start(e2, (V3 *)&p, 1.5f);
                 }
             } else if (x < *pf) {
@@ -96,8 +96,8 @@ void MedusaBeamEffect_UpdateLights(T *t, V4 b) {
                 l3 = r->a;
                 s = Rng_float(&sda_m6630);
                 d = r->b - l3;
-                z = t->x48;
-                xx = t->x40;
+                z = t->z;
+                xx = t->x;
                 yy = *pf;
                 q.x = xx;
                 q.y = yy;

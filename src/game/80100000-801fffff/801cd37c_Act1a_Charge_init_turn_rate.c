@@ -55,8 +55,8 @@ inline static f32 My_sqrtf(f32 x)
   }
 }
 typedef struct T { char p[8]; f32 x8; u16 xc; } T;
-typedef struct Skeleton { char p[0xfc]; T *xfc; } Skeleton;
-typedef struct O { ActivityData base; char p10[0x40 - 0x10]; f32 x40; char p44[4]; Bits8 f48; } O;
+typedef struct Skeleton { char p[0xfc]; T *clip_3c; } Skeleton;
+typedef struct O { ActivityData base; char p10[0x40 - 0x10]; f32 turn_rate; char p44[4]; Bits8 f48; } O;
 extern void AnimClip_SumRootMotion(T *, V4 *, int, int);
 static inline f32 mag2(const V4 *v) {
     f32 xx = v->x * v->x;
@@ -65,13 +65,13 @@ static inline f32 mag2(const V4 *v) {
     return xx + yy + zz;
 }
 void init_turn_rate__12Act1a_ChargeFv(O *o) {
-    T *t = o->base.owner->anim.skeleton->xfc;
+    T *t = o->base.owner->anim.skeleton->clip_3c;
     V4 v;
     V4 *pv = &v;
     f32 len;
     AnimClip_SumRootMotion(t, pv, 0, t->xc - 1);
     pv->y = 0.0f;
     len = My_sqrtf(mag2(pv));
-    o->x40 = len / t->x8 / 6.0f;
+    o->turn_rate = len / t->x8 / 6.0f;
     o->f48.b3 = 1;
 }

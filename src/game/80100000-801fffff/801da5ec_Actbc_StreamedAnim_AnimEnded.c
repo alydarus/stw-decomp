@@ -10,7 +10,7 @@ typedef struct Actbc {
     Character *owner;
     u8 x8[8];
     s32 slot;
-    s32 x14;
+    s32 file_offset;
     u8 *data;
     void *file;
     u8 load_done;
@@ -53,11 +53,11 @@ void Actbc_StreamedAnim_AnimEnded(Actbc *p) {
             q->anim.loop_length = (f32)(0.05f * (f32)q->anim.loop_end_frame) - q->anim.loop_start;
             MatrixBlock_StartClip((u8 *)&q->anim, (u8 *)&q->anim);
             if (p->load_done == 0) {
-                FileStream_ReadNext(p->file, p->data, 0x8000, Actbc_StreamedAnim_on_read_done, p, 0, p->x14);
+                FileStream_ReadNext(p->file, p->data, 0x8000, Actbc_StreamedAnim_on_read_done, p, 0, p->file_offset);
             } else {
                 p->finish = 1;
             }
-            p->x14 = 0;
+            p->file_offset = 0;
         }
     } else {
         Finish__18Actbc_StreamedAnimFv(p);

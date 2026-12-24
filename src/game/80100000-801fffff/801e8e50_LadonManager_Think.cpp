@@ -17,14 +17,14 @@ struct Flags { bool f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 
 struct Chr { char p0[0xc4]; int char_type; char pc8[0x233 - 0xc8]; Bits flags233; char p234[0xea0 - 0x234]; };
 struct Tab { char p0[8]; Chr *x8; char pc[4]; u32 x10; };
 struct Game {
-    char p0[0x254]; int x254;
+    char p0[0x254]; int activity_id;
     char p258[0x352 - 0x258]; Bits x352;
     u8 x352_both() const { return x352.f40 && x352.f20; }
 };
 struct G_80448bc0 { char p0[0x753]; Bits x753; };
 struct Snd { char p0[0x10]; };
-struct Mgr { char p0[0x168]; Snd x168; };
-struct Obj { char p0[0x24]; int x24; char p28[0x34 - 0x28]; Flags flags; char p35[0xb98-0x35]; int xb98; f32 xb9c, xba0; };
+struct Mgr { char p0[0x168]; Snd ladon_decays; };
+struct Obj { char p0[0x24]; int decay; char p28[0x34 - 0x28]; Flags flags; char p35[0xb98-0x35]; int xb98; f32 xb9c, xba0; };
 
 extern Tab D_80358f58;
 extern G_80448bc0 D_80448bc0;
@@ -36,7 +36,7 @@ extern "C" int LadonDecays_Start(Snd *s, int n, Chr *c, f32 vol);
 
 extern "C" void LadonManager_Think(Obj *o) {
     if (Entity_parent_allows(o) && !o->flags.f80) {
-        o->flags.f04 = sda_m7708->x254 == 0xbb;
+        o->flags.f04 = sda_m7708->activity_id == 0xbb;
         D_80448bc0.x753.f40 = o->flags.f04;
         LadonManager_update_phase(o);
         u8 both = sda_m7708->x352_both();
@@ -48,11 +48,11 @@ extern "C" void LadonManager_Think(Obj *o) {
                 break;
             }
         }
-        if (c && o->x24 == -1) o->x24 = LadonDecays_Start(&D_804792c0->x168, 1, c, -1.0f);
+        if (c && o->decay == -1) o->decay = LadonDecays_Start(&D_804792c0->ladon_decays, 1, c, -1.0f);
     }
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Chr, AT(Chr, char_type, Shared_Character, char_type) && AT(Chr, flags233, Shared_Character, flags233) && sizeof(Chr) == sizeof(Shared_Character));
-SAME_LAYOUT(Game, AT(Game, x254, Shared_Character, activity.data.id) && AT(Game, x352, Shared_Character, health.flags42));
+SAME_LAYOUT(Game, AT(Game, activity_id, Shared_Character, activity.data.id) && AT(Game, x352, Shared_Character, health.flags42));

@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct El { char p[0x1c]; float x1c; char pad[0x20]; } El;
 typedef struct Skeleton { char p[4]; int x4; char p8[0x61c]; u8 b624s[16]; } Skeleton;
-typedef struct O { char p[0x20]; Character *x20; char p24[0x39]; u8 b5d; } O;
+typedef struct O { char p[0x20]; Character *owner; char p24[0x39]; u8 b5d; } O;
 extern char D_803d8450[];
 extern void Activities_StartGetUp(void *);
 extern float sda2_m42a8;
@@ -16,7 +16,7 @@ static inline El *getm(Character *q, int c) {
     return &((El *)q->anim.bone_matrices)[idx];
 }
 void Order_DeathZombie_GetUp(O *o) {
-    Character *e = o->x20;
+    Character *e = o->owner;
     if (e->flags234.b0) {
         o->b5d = 6;
     } else {
@@ -25,7 +25,7 @@ void Order_DeathZombie_GetUp(O *o) {
             e->activity.data.flags.half.f1 = 1;
             e->activity.data.flags.half.f4 = 1;
             e->activity.data.flags.half.f11 = 1;
-            Activities_StartGetUp((char *)o->x20 + 0x24c);
+            Activities_StartGetUp((char *)o->owner + 0x24c);
         }
         o->b5d = 6;
     }

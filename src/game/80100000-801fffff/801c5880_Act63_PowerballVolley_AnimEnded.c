@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct O { ActivityData base; char p10[0x30 - 0x10]; float x30; char p34[4]; int x38; } O;
+typedef struct O { ActivityData base; char p10[0x30 - 0x10]; float interval; char p34[4]; int state; } O;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 
@@ -24,7 +24,7 @@ static inline void play(Character *a, int id) {
 }
 
 void Act63_PowerballVolley_AnimEnded(O *o) {
-    switch (o->x38) {
+    switch (o->state) {
     case 0:
         o->base.flags.byte.hi.b2 = 1;
         o->base.flags.byte.hi.b1 = 1;
@@ -32,15 +32,15 @@ void Act63_PowerballVolley_AnimEnded(O *o) {
         break;
     case 1:
         play(o->base.owner, 0x3c);
-        o->x38 = 2;
-        o->x30 = 0.3333f;
+        o->state = 2;
+        o->interval = 0.3333f;
         break;
     case 2:
     case 3:
     case 4:
         o->base.owner->state30c.b0 = 1;
         play(o->base.owner, 0xca);
-        o->x38 = 5;
+        o->state = 5;
         break;
     case 5:
         play(o->base.owner, 0xcc);

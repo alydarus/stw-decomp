@@ -7,7 +7,7 @@
    pixel format names, so it is addressed from the pool base. Field names from include/include/character_generated.h,
    health_generated.h and battlestats_generated.h; max_health is read signed here (lha), the header declares it ushort.
    My_sqrtf comes from include/game/inl_shared.h.
-   x28 and x30 point to entities whose vtable slot 35 (offset 0x94; empty body in the base vtable 0x80316cf0, no argument
+   ladon and roof_gun point to entities whose vtable slot 35 (offset 0x94; empty body in the base vtable 0x80316cf0, no argument
    read) is called with the result unused: VO::s35 from the shared include/match/N1/vt.h, as the published 8002a10c uses
    VO::s42. D_80360434 has the published type T0 of 8017bed0 (only x4, the frame delta, is read). The six thresholds are
    guarded function statics: guard bytes at r13-0x67f8, -0x67f0, ... set before the first use (801e84e4..801e8580).
@@ -38,9 +38,9 @@ struct B8 {
     u8 : 1;
 };
 struct Character;
-struct Gun : VO { char p4[2]; u16 uid; char p8[0x1c - 8]; u8 x1c; };
+struct Gun : VO { char p4[2]; u16 uid; char p8[0x1c - 8]; u8 active; };
 struct Tgt : VO { char p4[0x20 - 4]; Character *owner; };
-struct O { char p[0x28]; Tgt *x28; void *x2c; Gun *x30; B8 flags; char p35[0xb98 - 0x35]; int xb98; f32 xb9c; f32 xba0; };
+struct O { char p[0x28]; Tgt *ladon; void *ride; Gun *roof_gun; B8 flags; char p35[0xb98 - 0x35]; int phase; f32 phase_time; f32 attack_time; };
 struct T0 { f32 now; f32 step; f32 x8; };
 struct EntityManager;
 extern "C" T0 D_80360434;
@@ -60,66 +60,66 @@ void LadonManager_update_phase(O *o) {
     static f32 l20 = 20.0f;
     static f32 l30 = 30.0f;
     static f32 l12 = 12.0f;
-    if (o->flags.b5 && o->x28) {
+    if (o->flags.b5 && o->ladon) {
         Character *t;
         bool ok = false;
         int k = 1;
         f32 len;
-        o->xb9c += D_80360434.step;
-        o->xba0 += D_80360434.step;
-        t = o->x28->owner;
+        o->phase_time += D_80360434.step;
+        o->attack_time += D_80360434.step;
+        t = o->ladon->owner;
         V4 pp = sda_m7708->pos;
         V4 d = t->pos - pp;
         len = My_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
-        if (o->xb98 == 0) {
-            if (o->xba0 > l6) {
+        if (o->phase == 0) {
+            if (o->attack_time > l6) {
                 ok = t->flags239.b6 == 0;
                 if (d.y < 0.0f || fabsf_ptr(&d.y) > 0.5f * len || len < 40.0f) ok = false;
                 k = 4 - (t->health.hp * 4) / t->health.stats->max_health;
                 if (k == 0) k++;
             }
-            if (ok && !o->flags.b4 && o->x2c) {
-                ActRideLadon_set_action(o->x2c, 0, k);
-                o->xba0 = 0.0f;
+            if (ok && !o->flags.b4 && o->ride) {
+                ActRideLadon_set_action(o->ride, 0, k);
+                o->attack_time = 0.0f;
             }
-            if (o->xb9c > l20) {
+            if (o->phase_time > l20) {
                 o->flags.b6 = 0;
                 o->flags.b3 = 1;
-                if (!o->x30) o->x30 = EntityManager_find_by_name(&D_8035b330, D_80302e90 + 0x172, 0);
-                if (o->x30) {
-                    o->x30->s35();
-                    if (!o->x30->x1c) EntityManager_trigger(&D_8035b330, o->x30->uid, o);
+                if (!o->roof_gun) o->roof_gun = EntityManager_find_by_name(&D_8035b330, D_80302e90 + 0x172, 0);
+                if (o->roof_gun) {
+                    o->roof_gun->s35();
+                    if (!o->roof_gun->active) EntityManager_trigger(&D_8035b330, o->roof_gun->uid, o);
                 }
-                o->x28->s35();
-                o->xb98 = 1;
-                o->xb9c = 0.0f;
+                o->ladon->s35();
+                o->phase = 1;
+                o->phase_time = 0.0f;
             }
-        } else if (o->xb98 == 1) {
-            if (o->xba0 > l10) {
+        } else if (o->phase == 1) {
+            if (o->attack_time > l10) {
                 ok = t->flags239.b6 == 0;
                 if (d.y < 0.0f || fabsf_ptr(&d.y) > 0.5f * len || len < 40.0f) ok = false;
             }
-            if (ok && !o->flags.b4 && o->x2c) o->xba0 = 0.0f;
-            if (o->xb9c > l30) {
+            if (ok && !o->flags.b4 && o->ride) o->attack_time = 0.0f;
+            if (o->phase_time > l30) {
                 o->flags.b6 = 0;
                 o->flags.b3 = 0;
-                o->x28->s35();
-                o->xb98 = 2;
-                o->xb9c = 0.0f;
+                o->ladon->s35();
+                o->phase = 2;
+                o->phase_time = 0.0f;
             }
-        } else if (o->xb98 == 2) {
-            if (o->xba0 > l15) {
+        } else if (o->phase == 2) {
+            if (o->attack_time > l15) {
                 ok = o->flags.b6 && !o->flags.b3;
                 if (d.y < 0.0f || fabsf_ptr(&d.y) > 0.5f * len || len < 40.0f) ok = false;
             }
-            if (ok && !o->flags.b4 && o->x2c) {
-                ActRideLadon_set_action(o->x2c, 0, 1);
-                o->xba0 = 0.0f;
+            if (ok && !o->flags.b4 && o->ride) {
+                ActRideLadon_set_action(o->ride, 0, 1);
+                o->attack_time = 0.0f;
             }
-            if (o->xb9c > l12) {
-                o->x28->s35();
-                o->xb98 = 0;
-                o->xb9c = 0.0f;
+            if (o->phase_time > l12) {
+                o->ladon->s35();
+                o->phase = 0;
+                o->phase_time = 0.0f;
             }
         }
     }

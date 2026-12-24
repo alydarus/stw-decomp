@@ -7,7 +7,7 @@ inline void operator delete[](void *p) { Memory_Free(p); }
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct P8 { int a, b; };
-struct X { P8 p; char p8[8]; u8 flag; char p11[0x94 - 0x11]; int x94; };
+struct X { P8 p; char p8[8]; u8 flag; char p11[0x94 - 0x11]; int active; };
 struct Y { P8 p; char p8[8]; u8 flag; char p11[0x60 - 0x11]; };
 struct Deathfog {
     char p0[4];
@@ -50,7 +50,7 @@ inline void Deathfog::setup(int i) {
     int j;
         x1b44 = i;
         x4 = 0;
-        for (j = 0; j < 20; j++) ((X *)((char *)b + j * sizeof(X)))->x94 = 0;
+        for (j = 0; j < 20; j++) ((X *)((char *)b + j * sizeof(X)))->active = 0;
         for (j = 0; j < 4; j++) {
             ((*(X *)((char *)a + (j) * (int)sizeof(X))).p = *Table_get_word(D_80359ce0 + 0x18, 0x1d));
             (*(X *)((char *)a + (j) * (int)sizeof(X))).flag = 1;

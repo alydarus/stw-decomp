@@ -13,14 +13,14 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-struct Rec { u32 key; int x4, x8; };
+struct Rec { Character *key; int x4, x8; };
 struct List { Rec *rec; u32 capacity, count; };
 struct O { char p0[0x48]; f32 split_y; char p4c[0xa4 - 0x4c]; List list; char pb0[4]; Bits8 fb4; char pb5[0xd0 - 0xb5]; f32 x_in, z_in, x_out, z_out; };
 extern "C" {
 void Character_set_ladder(O *o, Character *a, u8 flag);
 int Ent_LADDER_is_at_exit_end(O *o, Character *a);
 int Ent_LADDER_is_at_entry_end(O *o, Character *a);
-u8 LadderUserArray_Remove(List *l, u32 key);
+u8 LadderUserArray_Remove(List *l, Character *key);
 bool Ent_LADDER_dismount(O *o, Character *a);
 }
 bool Ent_LADDER_dismount(O *o, Character *a)
@@ -35,5 +35,5 @@ bool Ent_LADDER_dismount(O *o, Character *a)
             Ent_LADDER_is_at_entry_end(o, a);
         }
     }
-    return LadderUserArray_Remove(&o->list, reinterpret_cast<u32>(a));
+    return LadderUserArray_Remove(&o->list, a);
 }

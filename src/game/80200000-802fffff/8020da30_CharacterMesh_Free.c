@@ -1,35 +1,35 @@
 /* CharacterMesh_Free @ 8020da30  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
 typedef struct S8020da30 {
-    u16 count;    /* blocks in use in xc4 */
+    u16 count;    /* blocks in use in displayList */
     char p2[0xc4 - 0x2];
-    void *xc4[(0x164 - 0xc4) / 4];
-    void *x164;
-    void *x168;
-    u16 x16c;     /* set: the five blocks below are allocated */
+    void *displayList[(0x164 - 0xc4) / 4];
+    void *positions;
+    void *texCoords;
+    u16 groupCount;     /* set: the five blocks below are allocated */
     char p16e[2];
-    void *x170;
-    void *x174;
-    void *x178;
+    void *blendPositions;
+    void *blendPositionsFloat;
+    void *blendTexCoords;
     char p17c[0x18c - 0x17c];
-    void *x18c;
+    void *vertices;
     char p190[0x1a4 - 0x190];
-    void *x1a4;
+    void *stripLengths;
 } S8020da30;
 void Memory_Free(void *);    /* heap free */
 /* frees every block this object holds */
 void Free__13CharacterMeshFv(S8020da30 *t) {
     int i;
-    if (t->x164) { Memory_Free(t->x164); t->x164 = 0; }
-    if (t->x168) { Memory_Free(t->x168); t->x168 = 0; }
-    for (i = 0; i < t->count; i++) Memory_Free(t->xc4[i]);
+    if (t->positions) { Memory_Free(t->positions); t->positions = 0; }
+    if (t->texCoords) { Memory_Free(t->texCoords); t->texCoords = 0; }
+    for (i = 0; i < t->count; i++) Memory_Free(t->displayList[i]);
     t->count = 0;
-    if (t->x16c) {
-        Memory_Free(t->x170);
-        Memory_Free(t->x178);
-        Memory_Free(t->x18c);
-        Memory_Free(t->x1a4);
-        Memory_Free(t->x174);
+    if (t->groupCount) {
+        Memory_Free(t->blendPositions);
+        Memory_Free(t->blendTexCoords);
+        Memory_Free(t->vertices);
+        Memory_Free(t->stripLengths);
+        Memory_Free(t->blendPositionsFloat);
     }
-    t->x16c = 0;
+    t->groupCount = 0;
 }

@@ -8,7 +8,7 @@ typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
-typedef struct { char p0[4]; u32 x4; int x8; char *xc; void **x10; char x14[0x1c]; Rec slot[2]; } O;
+typedef struct { char p0[4]; u32 x4; int x8; char *xc; void **item; char sprites[0x1c]; Rec slot[2]; } O;
 extern const K D_80300978[2];
 extern char D_8032e970[];
 extern void FireballEffect_ctor(void);
@@ -68,7 +68,7 @@ void FireballPool_Init(O *o, u32 key, const Cfg *cfg) {
         l.b = kv * D_80300978[k].x4;
         Add__8NeedListFRC1E(&m, &l);
     }
-    Fill__11SpriteStoreFRC8NeedList(o->x14, &m);
+    Fill__11SpriteStoreFRC8NeedList(o->sprites, &m);
     o->x8 = 0;
     o->x4 = kv;
     n = o->x4;
@@ -80,20 +80,20 @@ void FireballPool_Init(O *o, u32 key, const Cfg *cfg) {
         o->xc = __construct_new_array(Memory_Alloc(n * 0x374 + 0x10, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4), FireballEffect_ctor, FireballEffect_dtor, 0x374, n);
     }
     n2 = o->x4;
-    if (o->x10) {
-        Memory_Free(o->x10);
-        o->x10 = 0;
+    if (o->item) {
+        Memory_Free(o->item);
+        o->item = 0;
     }
     if (n2) {
-        o->x10 = Memory_Alloc(n2 * 4, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (q = 0; (kk = q) < o->x4; q++) {
         int sz;
         int jj;
         jj = (u8)q;
         sz = jj * 0x374;
-        FireballEffect_Init(o->xc + sz, kk, o->x14, o->slot);
-        o->x10[jj] = o->xc + sz;
+        FireballEffect_Init(o->xc + sz, kk, o->sprites, o->slot);
+        o->item[jj] = o->xc + sz;
     }
     if (m.q) {
         del(m.q);

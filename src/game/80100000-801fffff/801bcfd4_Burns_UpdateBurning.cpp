@@ -62,7 +62,7 @@ struct S_134 {
 
 struct S_m69c0 {
     char x0[0x134];
-    S_134 x134;
+    S_134 fires;
 };
 
 struct T0 { float x0; float x4; float x8; };
@@ -97,7 +97,7 @@ extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
         buf[5] = 0;
         buf[6] = 0;
         buf[7] = 0;
-        e->sound = CharacterFires_Start(&sda_m69c0->x134, 0, -1.0f, e->a, buf);
+        e->sound = CharacterFires_Start(&sda_m69c0->fires, 0, -1.0f, e->a, buf);
         if (e->sound == -1) {
             if (e->start < D_80360434.x0 - 0.5f) {
                 Burns_StopBurningEffects(t, e);

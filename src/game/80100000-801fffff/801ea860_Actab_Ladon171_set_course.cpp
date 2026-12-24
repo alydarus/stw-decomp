@@ -56,20 +56,20 @@ static inline f32 Distance(const V4 &a, const V4 &b) { V4 d; Sub((V3 *)&d, a, b)
 struct Path {
     char p0[0x20];
     u8 dirty;
-    f32 x24;
-    f32 time;
+    f32 start_time;    /* the curve of HermiteSegment_Evaluate 8018af80 */
+    f32 end_time;
     V4 start, end, startVel, endVel;
-    void SetX24(f32 v) { x24 = v; dirty = 1; }
+    void SetStartTime(f32 v) { start_time = v; dirty = 1; }
     void SetStart(const V4 &v) { start = v; dirty = 1; }
     void SetStartVel(const V4 &v) { startVel = v; dirty = 1; }
     void SetEnd(const V4 &v) { end = v; dirty = 1; }
     void SetEndVel(const V4 &v) { endVel = v; dirty = 1; }
-    void SetTime(f32 t) { time = t; dirty = 1; }
+    void SetEndTime(f32 t) { end_time = t; dirty = 1; }
 };
 struct O {
     ActivityData base;
-    void *x10;
-    f32 x14, x18, x1c, x20, x24;
+    void *look_at;
+    f32 time, distance, pitch, roll, yaw;    /* as in 801eb470 */
     Bits8 f28;
 };
 extern "C" Path D_803cc81c;
@@ -80,8 +80,8 @@ extern "C" void Actab_Ladon171_set_course(O *o, int kind, const V4 *target, void
     o->base.flags.byte.hi.b1 = 1;
     o->base.flags.byte.hi.b2 = 0;
     o->base.id = kind;
-    o->x10 = look;
-    o->x14 = 0.0f;
+    o->look_at = look;
+    o->time = 0.0f;
     o->base.owner->gravity = V4(0.0f, 0.0f, 0.0f);
     V4 vel(0.0f, 0.0f, 0.0f);
     o->base.owner->flags233.b6 = 0;
@@ -126,11 +126,11 @@ extern "C" void Actab_Ladon171_set_course(O *o, int kind, const V4 *target, void
         time = slow * time;
     }
     sda_m6794 = 0.0f;
-    D_803cc81c.SetX24(sda_m7cf4);
+    D_803cc81c.SetStartTime(sda_m7cf4);
     D_803cc81c.SetStart(o->base.owner->pos);
     D_803cc81c.SetStartVel(o->base.owner->vel);
     D_803cc81c.SetEnd(*target);
     D_803cc81c.SetEndVel(vel);
-    D_803cc81c.SetTime(time);
-    o->x18 = Distance(*target, o->base.owner->pos);
+    D_803cc81c.SetEndTime(time);
+    o->distance = Distance(*target, o->base.owner->pos);
 }

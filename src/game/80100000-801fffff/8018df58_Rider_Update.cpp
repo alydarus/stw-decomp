@@ -29,7 +29,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Q { char *x0; char p4[0x74]; void *x78; char p7c[6]; u16 x82; u32 x84; };
+struct Q { char *x0; char p4[0x74]; void *owner; char p7c[6]; u16 delay; u32 sample; };
 struct P { Q *x0; f32 x4, x8; };
 struct H { u32 x0; void *x4; Bits8 f8; char p9[3]; P *xc; };
 struct Character;
@@ -48,7 +48,7 @@ struct Class_v8033aa88 : EntityInterface {
     virtual void vf148(u32, Character *);                   /* +148 8006fdb0: empty; Xbox ret 8; override 8022f29c compares the first unsigned and reads +0xc4 of the second */
     virtual u8 vf14c(Character *, u8, u8, V4 *) = 0;        /* +14c 00000000: pure; Xbox overrides ret 0x10 returning al; override 802294cc tests the 2nd/3rd as bytes */
 };
-struct O { char p0[4]; Character *x4; char p8[8]; f32 x10; char p14[0xc]; H x20; char p30[0x80]; Bits8 fb0; };
+struct O { char p0[4]; Character *x4; char p8[8]; f32 x10; char p14[0xc]; H sound; char p30[0x80]; Bits8 fb0; };
 extern f32 sda_m7528;
 extern f32 sda_m7da0;
 extern char *sda_m7538;
@@ -66,7 +66,7 @@ void Rider_HitCharactersInFront(O *);
 }
 static inline u8 t0(Q *q, H *h, u32 id) {
     u8 r = 0;
-    if (h == q->x78 && id == q->x84 && (q->x82 != 0 || (q->x0 != 0 && static_cast<u8>(fn_80264810(&q->x0))))) r = 1;
+    if (h == q->owner && id == q->sample && (q->delay != 0 || (q->x0 != 0 && static_cast<u8>(fn_80264810(&q->x0))))) r = 1;
     return r;
 }
 static inline u8 t1(H *h) {
@@ -103,7 +103,7 @@ extern "C" void Rider_Update(O *o) {
     }
     if (o->x4->char_type != 9) {
         if (o->x4->anim.clip_id >= 19 && o->x4->anim.clip_id <= 24) {
-            if (o->x20.x4 && !t1(&o->x20)) FxHandle_play(&o->x20, &o->x4->pos);
+            if (o->sound.x4 && !t1(&o->sound)) FxHandle_play(&o->sound, &o->x4->pos);
             {
                 u8 changed = 0;
                 if (!o->fb0.b0 && o->x4->anim.time > 0.1f) {
@@ -117,11 +117,11 @@ extern "C" void Rider_Update(O *o) {
                 if (changed) SoundSystem_PlayFootstep(o->x4, 0);
             }
         } else {
-            if (o->x20.x4) FxHandle_stop(&o->x20);
+            if (o->sound.x4) FxHandle_stop(&o->sound);
         }
         Rider_SweepHands(o);
     }
-    if (o->x20.x4) FxHandle_update(&o->x20, &o->x4->pos);
+    if (o->sound.x4) FxHandle_update(&o->sound, &o->x4->pos);
     Rider_UpdateThrowCamera(o);
     o->x4->flags236.b4 = 0;
     if (!o->x4->state30c.b0) {

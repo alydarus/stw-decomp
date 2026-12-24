@@ -7,7 +7,7 @@ typedef unsigned char u8;
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
 struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual u8 v3(); };
-struct Camera { char p[0x60]; W *x60; };
+struct Camera { char p[0x60]; W *probe; };
 #include "match/camera_orbit.h"
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -37,7 +37,7 @@ float LeashEye_calc_turn_angle(const CameraOrbit *o, const V3 *p, float f) {
     set3(pa, x * c, y * c, z * c);
     set4(&b, pa->x + p->x, pa->y + p->y, pa->z + p->z, w);
     b.y = k3c + p->y;
-    if (o->camera->x60->v3()) {
+    if (o->camera->probe->v3()) {
         t = LeashEye_limit_turn_by_collision(((CameraOrbit *)o), ((V3 *)p), &b, t);
     }
     return t;

@@ -1,27 +1,45 @@
 /* PriestessesDefending_Start @ 8021be10  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 PriestessesDefending_Start(char *arg0, char *arg1) {
-    s32 temp_r5;
-    s32 temp_r5_2;
-    char *temp_r4;
-    char *temp_r6;
-
-    temp_r5_2 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r5_2 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        temp_r6 = (*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5_2 * 4))));
-        M2C_FIELD(temp_r6, char **, 0x3D8) = arg1;
-        temp_r4 = M2C_FIELD(temp_r6, char **, 0x3D8);
-        M2C_FIELD(temp_r6, f32 *, 0x3E8) = (f32) M2C_FIELD(temp_r4, f32 *, 0x14);
-        M2C_FIELD(temp_r6, f32 *, 0x3EC) = (f32) M2C_FIELD(temp_r4, f32 *, 0x18);
-        M2C_FIELD(temp_r6, f32 *, 0x3F0) = (f32) M2C_FIELD(temp_r4, f32 *, 0x1C);
-        M2C_FIELD(temp_r6, f32 *, 0x3F4) = (f32) M2C_FIELD(temp_r4, f32 *, 0x20);
-        M2C_FIELD(temp_r6, f32 *, 0x3F8) = (f32) (0.0f);
-        M2C_FIELD(temp_r6, f32 *, 0x3FC) = (f32) (0.5f);
-        M2C_FIELD(temp_r6, s32 *, 0x404) = 0;
-        M2C_FIELD(temp_r6, s32 *, 0x408) = 4;
-        temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r5 + 1);
-        return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5 * 4)))), s32 *, 0x3D4);
+/* Names: pos, time, step and count as in PriestessShield_Update 8021a5dc */
+typedef struct {
+    char p0[0x14];
+    f32 pos_x, pos_y, pos_z, pos_w;
+} Priestess;
+typedef struct {
+    char p0[0x3d4];
+    s32 index;
+    Priestess *priestess;
+    char p3dc[0x3e8 - 0x3dc];
+    f32 pos_x, pos_y, pos_z, pos_w;
+    f32 time, step;
+    char p400[4];
+    s32 count;
+    s32 x408;
+} PriestessShield;
+typedef struct {
+    s32 capacity;
+    s32 used;
+    PriestessShield *pool;
+    PriestessShield **item;
+} PriestessesDefending;
+s32 PriestessesDefending_Start(PriestessesDefending *self, Priestess *priestess) {
+    if (self->used < self->capacity) {
+        PriestessShield *shield = self->item[self->used];
+        Priestess *who;
+        s32 index;
+        shield->priestess = priestess;
+        who = shield->priestess;
+        shield->pos_x = who->pos_x;
+        shield->pos_y = who->pos_y;
+        shield->pos_z = who->pos_z;
+        shield->pos_w = who->pos_w;
+        shield->time = 0.0f;
+        shield->step = 0.5f;
+        shield->count = 0;
+        shield->x408 = 4;
+        index = self->used;
+        self->used = index + 1;
+        return self->item[index]->index;
     }
     return -1;
 }

@@ -16,7 +16,7 @@ struct Bits {   /* bitmap of used blocks */
     u8 &operator[](int i) { return p[i >> 3]; }
 };
 typedef struct { char p0[4]; int inUse; u16 nextFree; char pa[2]; int size; E *blocks; Bits usedMap; E *handles; } Pool;
-typedef struct { char p0[0x14]; u16 x14; } Q;
+typedef struct { char p0[0x14]; u16 key; } Q;
 typedef struct T {
     char p0[0x50]; int index; int lastParticle; char p58[0x9c - 0x58]; u8 emissionStopped; char p9d; u16 blockIndices[4]; char pa6[2];
     E *particles[0x40]; char p1a8[0x9a8 - 0x1a8]; Pool *sprites; char p9ac[0x9cc - 0x9ac]; Q *config;
@@ -59,7 +59,7 @@ extern "C" void Bloodgush_init_sprites(T *t, int a, Pool *p0, Q *q0) {
     t->config = q0;
     t->sprites = p0;
     q = t->config;
-    qx = q->x14;
+    qx = q->key;
     n = 0;
     for (m = 0; m < 4; m ++) {
         char *hp = (char *)t + m * 2;

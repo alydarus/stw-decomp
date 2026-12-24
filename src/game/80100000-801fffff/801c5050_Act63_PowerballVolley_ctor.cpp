@@ -5,7 +5,7 @@
 struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };
 #define SHARED_OWN_V3
 #include "match/FP/fam11/act1f.h"
-struct G { char p[0x218]; char x218[4]; };
+struct G { char p[0x218]; char steams[4]; };
 extern "C" G *sda_m69c0;
 extern "C" void *PriestessSteams_Start(void *, V4 *, int, Character *, V3 *, float);
 struct Base_8032ff64 : Root {
@@ -17,7 +17,7 @@ struct Base_8032ff64 : Root {
         x20 = 0.0f;
         {
             V3 t(0.0f, 0.0f, 0.0f);
-            x24 = PriestessSteams_Start(sda_m69c0->x218, &o->pos, 0, o, &t, -1.0f);
+            x24 = PriestessSteams_Start(sda_m69c0->steams, &o->pos, 0, o, &t, -1.0f);
         }
     }
     virtual ~Base_8032ff64();

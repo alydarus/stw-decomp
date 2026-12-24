@@ -4,7 +4,7 @@
 #include "match/G3/act.h"
 extern void *D_803cc944[];
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(void *, V4 *);
-struct Skel { char p0[0x620]; int x620; };    /* 801da984 keeps the cutscene track table there */
+struct Skel { char p0[0x620]; int streamed; };    /* 801da984 keeps the cutscene track table there */
 struct Actbc_StreamedAnim : Activity {
     u32 slot; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
     virtual void d0();
@@ -18,7 +18,7 @@ void Actbc_StreamedAnim::Finish() {
     }
     x23 = 1;
     ((BF *)this)->f6 = 1;
-    ((Skel *)((char *)owner->anim.skeleton))->x620 = 0;
+    ((Skel *)((char *)owner->anim.skeleton))->streamed = 0;
     {
         Character *o = owner;
         if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);

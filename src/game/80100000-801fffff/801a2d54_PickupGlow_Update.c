@@ -9,7 +9,7 @@ typedef struct { f32 x, y, z; } V3;
 typedef union Word { u32 u; f32 f; } Word;
 typedef struct { V3 p; Word w; } Slot;
 typedef struct { u8 m[16]; } Bytes16;
-typedef struct { Slot pos[16]; int x100[16]; u8 col[16][4]; Bytes16 x180; } PBuf;
+typedef struct { Slot pos[16]; int x100[16]; u8 col[16][4]; Bytes16 angle; } PBuf;
 typedef struct { PBuf *buf; u16 x4; u16 idx; } Handle;
 typedef struct { char p0[0xc]; int id; char p10[4]; void *drv; V3 *at; char p1c[0x24 - 0x1c]; Handle *h[3]; } Owner;
 
@@ -47,9 +47,9 @@ u8 PickupGlow_Update(Owner *o, u8 f)
             continue;
         if (i) {
             if (i & 1)
-                (*byte_at(&c->buf->x180, c->idx))++;
+                (*byte_at(&c->buf->angle, c->idx))++;
             else
-                (*byte_at(&c->buf->x180, c->idx))--;
+                (*byte_at(&c->buf->angle, c->idx))--;
         }
         v3_copy(&c->buf->pos[c->idx].p, o->at);
         if (o->id == -1)

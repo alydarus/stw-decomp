@@ -19,9 +19,9 @@ extern u8 SoundStreams_IsPlaying(int);
 extern u8 SoundStreams_IsStarting(int);
 extern void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern void Announcer_play_line0(void);
-static inline void clr(Character **c, int z) {
+static inline void clr(Character **c) {
     int i;
-    for (i = z; i < 6; i++) c[i] = (Character *)z;
+    for (i = 0; i < 6; i++) c[i] = 0;
 }
 static inline Character *pick(Character **c) {
     int k;
@@ -53,7 +53,7 @@ void Speech_react_to_kill(Character *o) {
         if (!sda_m68a8) {
             Character *c[6];
             int i;
-            clr(c, 0);
+            clr(c);
             for (i = 0; i < sda_m7708->nearby_count; i++) {
                 Character *x;
                 x = sda_m7708->nearby.items[i];

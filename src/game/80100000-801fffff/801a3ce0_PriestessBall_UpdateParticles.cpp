@@ -46,13 +46,15 @@ struct V4 { f32 x, y, z, w; };
 static inline f32 sq(f32 v) { return v * v; }
 static inline f32 mag(const V4 *v) { return My_sqrtf(sq(v->x) + sq(v->y) + sq(v->z)); }
 struct V3d { f32 x, y, z; V3d(double a, double b, double c) : x(a), y(b), z(c) {} };
-typedef struct { f32 x, y, z; UF xc; } T;
-typedef struct { T ent[16]; u32 x100[16]; u8 col[16][4]; u8 cnt[16]; } B;
-typedef struct { B *x0; u16 h4; u16 h6; } E;
-typedef struct { u8 x0; char p1[3]; int x4; int x8; char pc[4]; u8 x10; char p11[3]; f32 x14, x18, x1c, x20, x24, x28; } S;
+typedef struct { f32 x, y, z; UF size; } T;    /* width and height in one word, 0xffffffff = not in use */
+typedef struct { T ent[16]; u32 frame[16]; u8 col[16][4]; u8 angle[16]; } B;
+typedef struct { B *buf; u16 h4; u16 slot; } E;
+/* Names: PriestessSprite_StepAlpha, _StepSize and _StepAngle (801a4620, 801a4580, 801a45d0) add a step and carry what is
+   left of it to the next frame; key and sheet as in SpriteStore_AllocSprite and SpriteSheet_GetFrameRect. */
+typedef struct { u8 fading; char p1[3]; int left; int life; char pc[4]; u8 alpha; char p11[3]; f32 alphaStep, alphaRest, sizeStep, sizeRest, angleStep, angleRest; } S;
 typedef struct {
-    char p0[4]; u8 x4; char p5[0x1c - 5]; f32 x1c; char p20[4]; f32 x24; char p28[4]; int x2c; char p30[0x10];
-    S s[0x80]; E *tab[0x80]; int idx[0x80]; char p1a40[0x24]; f32 x1a64; char p1a68[8]; V4 pos; V4 x1a80; u32 x1a90; void *x1a94;
+    char p0[4]; u8 stopped; char p5[0x1c - 5]; f32 spacing; char p20[4]; f32 size; char p28[4]; int alive; char p30[0x10];
+    S s[0x80]; E *tab[0x80]; int idx[0x80]; char p1a40[0x24]; f32 fade; char p1a68[8]; V4 pos; V4 start; u32 next; void *sheet;
 } O;
 typedef struct { u8 r, g, b, a; } C4;
 extern int sda_m6630;
@@ -79,21 +81,21 @@ extern "C" bool PriestessBall_UpdateParticles(O *o) {
     V4 *p = PriestessBall_GetPosition(o);
     D3 d(p->x - o->pos.x, p->y - o->pos.y, p->z - o->pos.z);
     len = My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
-    if (o->x4) {
+    if (o->stopped) {
         n = 0;
     } else {
-        n = (int)(len / o->x1c);
+        n = (int)(len / o->spacing);
     }
     cnt = n;
     p = PriestessBall_GetPosition(o);
     {
         f32 ex, ey, ez;
-        ey = p->y - o->x1a80.y;
-        ex = p->x - o->x1a80.x;
-        ez = p->z - o->x1a80.z;
+        ey = p->y - o->start.y;
+        ex = p->x - o->start.x;
+        ez = p->z - o->start.z;
         My_sqrtf(ez * ez + (ex * ex + ey * ey));
     }
-    u8 held = o->x4;
+    u8 held = o->stopped;
     if (n == 0 && !held) {
         cnt = 1;
     }
@@ -128,7 +130,7 @@ extern "C" bool PriestessBall_UpdateParticles(O *o) {
         C4 col = { 0x2d, 0x19, 0x2d, 0x80 };
         int life = Rng_range(&sda_m6630, 2, 4);
         f32 inv = 1.0f / (f32)life;
-        int sz = (o->x24 * (f32)Rng_range(&sda_m6630, 0x1e, 0x32));
+        int sz = (o->size * (f32)Rng_range(&sda_m6630, 0x1e, 0x32));
         f32 vy = inv * -128.0f;
         UF pk;
         u8 b;
@@ -144,57 +146,57 @@ extern "C" bool PriestessBall_UpdateParticles(O *o) {
         pos.y += st.y;
         pos.z += st.z;
         tries = 0;
-        e = *(E **)((char *)o->tab + o->idx[o->x1a90] * (int)sizeof(E *));
+        e = *(E **)((char *)o->tab + o->idx[o->next] * (int)sizeof(E *));
         {
             T *t;
-            while ((t = &e->x0->ent[e->h6])->xc.u != 0xffffffff) {
+            while ((t = &e->buf->ent[e->slot])->size.u != 0xffffffff) {
                 if (10 <= ++tries) {
                     break;
                 }
-                if (++o->x1a90 >= 0x79) {
-                    o->x1a90 = 0;
+                if (++o->next >= 0x79) {
+                    o->next = 0;
                 }
-                e = *(E **)((char *)o->tab + o->idx[o->x1a90] * (int)sizeof(E *));
+                e = *(E **)((char *)o->tab + o->idx[o->next] * (int)sizeof(E *));
             }
-            if (t->xc.u == 0xffffffff) {
-                o->x2c++;
+            if (t->size.u == 0xffffffff) {
+                o->alive++;
             }
         }
         {
-            T *t = &e->x0->ent[e->h6];
+            T *t = &e->buf->ent[e->slot];
             t->x = pos.x;
             t->y = pos.y;
             t->z = pos.z;
         }
-        e->x0->ent[e->h6].xc.f = pk.f;
-        *(u8 *)((char *)e->x0->cnt + e->h6 * (int)sizeof(u8)) = b;
+        e->buf->ent[e->slot].size.f = pk.f;
+        *(u8 *)((char *)e->buf->angle + e->slot * (int)sizeof(u8)) = b;
         {
-            C4 *c = (C4 *)((char *)e->x0->col + e->h6 * (int)sizeof(C4));
+            C4 *c = (C4 *)((char *)e->buf->col + e->slot * (int)sizeof(C4));
             c->r = col.r;
             c->g = col.g;
             c->b = col.b;
             c->a = col.a;
         }
         {
-            void *h = o->x1a94;
+            void *h = o->sheet;
             int k = Rng_range(&sda_m6630, 0, 2);
-            SpriteSheet_GetFrameRect(h, k, (u32 *)((char *)e->x0->x100 + e->h6 * (int)sizeof(u32)));
+            SpriteSheet_GetFrameRect(h, k, (u32 *)((char *)e->buf->frame + e->slot * (int)sizeof(u32)));
         }
         {
-            S *s = (S *)((char *)o->s + o->x1a90 * (int)sizeof(S));
-            s->x0 = 0;
-            s->x10 = col.a;
-            s->x14 = vy;
-            s->x18 = 0.0f;
-            s->x1c = vz;
-            s->x20 = 0.0f;
-            s->x24 = (b & 1) ? r : -r;
-            s->x28 = 0.0f;
-            s->x4 = life;
-            s->x8 = life;
+            S *s = (S *)((char *)o->s + o->next * (int)sizeof(S));
+            s->fading = 0;
+            s->alpha = col.a;
+            s->alphaStep = vy;
+            s->alphaRest = 0.0f;
+            s->sizeStep = vz;
+            s->sizeRest = 0.0f;
+            s->angleStep = (b & 1) ? r : -r;
+            s->angleRest = 0.0f;
+            s->left = life;
+            s->life = life;
         }
-        if (0x79 <= ++o->x1a90) {
-            o->x1a90 = 0;
+        if (0x79 <= ++o->next) {
+            o->next = 0;
         }
         o->pos.x = pos.x;
         o->pos.y = pos.y;
@@ -202,46 +204,46 @@ extern "C" bool PriestessBall_UpdateParticles(O *o) {
         o->pos.w = pos.w;
     }
     {
-        int left = o->x2c;
+        int left = o->alive;
         u32 j;
         for (j = 0; j < 0x7f && left != 0; j++) {
             e = *(E **)((char *)o->tab + o->idx[j] * (int)sizeof(E *));
-            if (e->x0->ent[e->h6].xc.u != 0xffffffff) {
+            if (e->buf->ent[e->slot].size.u != 0xffffffff) {
                 s = (S *)((char *)o->s + j * (int)sizeof(S));
                 int dv;
                 left--;
-                dv = --s->x4;
+                dv = --s->left;
                 if (dv <= 0) {
-                    e->x0->ent[e->h6].xc.u = 0xffffffff;
-                    o->x2c--;
+                    e->buf->ent[e->slot].size.u = 0xffffffff;
+                    o->alive--;
                 } else {
                     int dd = PriestessSprite_StepSize(s);
-                    UF *q = &e->x0->ent[e->h6].xc;
+                    UF *q = &e->buf->ent[e->slot].size;
                     UF v;
                     u32 w = (s16)(dd + (q->u >> 16));
                     C4 *c;
                     v.u = w | w << 16;
                     q->f = v.f;
-                    c = (C4 *)((char *)e->x0->col + e->h6 * (int)sizeof(C4));
-                    if (s->x0) {
-                        fade = o->x1a64;
+                    c = (C4 *)((char *)e->buf->col + e->slot * (int)sizeof(C4));
+                    if (s->fading) {
+                        fade = o->fade;
                         f32 a = PriestessSprite_FadeAlpha(s);
                         c->a = (int)(a * fade);
                     } else {
-                        fade = o->x1a64;
+                        fade = o->fade;
                         f32 a = PriestessSprite_StepAlpha(s);
                         int add = (int)(a * fade);
                         c->a += (u8)add;
                     }
                     {
-                        u8 old = *(u8 *)((char *)e->x0->cnt + e->h6 * (int)sizeof(u8));
-                        *(u8 *)((char *)e->x0->cnt + e->h6 * (int)sizeof(u8)) = PriestessSprite_StepAngle(s) + old;
+                        u8 old = *(u8 *)((char *)e->buf->angle + e->slot * (int)sizeof(u8));
+                        *(u8 *)((char *)e->buf->angle + e->slot * (int)sizeof(u8)) = PriestessSprite_StepAngle(s) + old;
                     }
                 }
             }
         }
     }
-    return o->x2c != 0;
+    return o->alive != 0;
 }
 
 

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { char p[0x28]; float reach; char p2c[4]; u8 x30h : 1, kind : 7; char p31[0x3e - 0x31]; Bits8 x3e; } Anim;
 typedef struct Skeleton { char p[0xc]; Anim *anim[0x40]; } Skeleton;
-typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x3a - 0x1c]; Bits8 x3a; } Walk;
+typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x3a - 0x1c]; Bits8 flags3a; } Walk;
 extern double atan2(double, double);
 extern void Act24_JumpAttack_step_to_point(Walk *, V4 *, Anim *, V3 *);
 extern double cos(double);
@@ -29,7 +29,7 @@ void Act24_JumpAttack_update_leap(Walk *o) {
     Character *e = o->base.owner;
     Skeleton *table = e->anim.skeleton;
     Anim *t = table->anim[e->anim.clip_id];
-    if (o->target && o->x3a.b4) {
+    if (o->target && o->flags3a.b4) {
         if (o->target->activity.data.id == 0x39) {
             float w;
             {
@@ -39,8 +39,8 @@ void Act24_JumpAttack_update_leap(Walk *o) {
                 copy4(&e->steer, &p);
             }
             e->flags308.b2 = 1;
-            o->x3a.b1 = 1;
-            o->x3a.b4 = 0;
+            o->flags3a.b1 = 1;
+            o->flags3a.b4 = 0;
             sub(&d, &o->base.owner->steer, &o->base.owner->pos, w);
         } else {
             float w;
@@ -84,6 +84,6 @@ void Act24_JumpAttack_update_leap(Walk *o) {
     }
     {
         Character *g = o->target;
-        if (g && o->x3a.b4) CombatActivity_TurnTo(o, atan2(g->pos.x - o->base.owner->pos.x, g->pos.z - o->base.owner->pos.z));
+        if (g && o->flags3a.b4) CombatActivity_TurnTo(o, atan2(g->pos.x - o->base.owner->pos.x, g->pos.z - o->base.owner->pos.z));
     }
 }

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x164];
-    int x164;
+    struct { f32 x, y, z, w; } usePoint;    /* 80190204 */
 } Object_80191918;
 
 void *Ent_BALLISTA3_GetPosition(Object_80191918 *p) {
-    return &p->x164;
+    return &p->usePoint;
 }

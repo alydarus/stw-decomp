@@ -63,8 +63,8 @@ struct V4 : V3 { f32 w; };
 inline V3 operator-(const V3 &a, const V3 &b) { return V3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline V3 operator*(const V3 &a, f32 s) { return V3(a.x * s, a.y * s, a.z * s); }
 inline f32 Len(const V3 &a) { return My_sqrtf(a.x * a.x + a.y * a.y + a.z * a.z); }
-struct P { char p[0x128]; V4 v128; V4 v138; };
-struct O { char p[0x24]; P *x24; };
+struct Ballista3 { char p[0x128]; V4 eye; V4 focus; };
+struct O { char p[0x24]; Ballista3 *ballista; };
 extern "C" {
 extern u8 sda_m6aaa;
 extern f32 sda_m6aa8;
@@ -73,9 +73,9 @@ void BallistaEye_Update(O *o, int u, V4 *out);
 void BallistaEye_Update(O *o, int u, V4 *out)
 {
     if (sda_m6aaa != 0) {
-        P *p = o->x24;
+        Ballista3 *p = o->ballista;
         f32 w;   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f0, 0xc(r5), f0 never written; fix for PC port) */
-        V3 d = p->v138 - p->v128;
+        V3 d = p->focus - p->eye;
         f32 inv = 1.0f / Len(d);
         f32 nx, ny, nz;
         nx = d.x;
@@ -86,14 +86,14 @@ void BallistaEye_Update(O *o, int u, V4 *out)
         nz *= inv;
         d = V3(nx, ny, nz);
         V3 *dst = out;
-        *dst = o->x24->v128 - d * sda_m6aa8;
+        *dst = o->ballista->eye - d * sda_m6aa8;
         out->w = w;
         sda_m6aaa = 0;
     } else {
-        P *p = o->x24;
-        out->x = p->v128.x;
-        out->y = p->v128.y;
-        out->z = p->v128.z;
-        out->w = p->v128.w;
+        Ballista3 *p = o->ballista;
+        out->x = p->eye.x;
+        out->y = p->eye.y;
+        out->z = p->eye.z;
+        out->w = p->eye.w;
     }
 }

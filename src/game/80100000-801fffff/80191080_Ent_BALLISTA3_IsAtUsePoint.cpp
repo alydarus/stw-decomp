@@ -17,14 +17,14 @@ struct V80191080 {
 
 struct A80191080 {
     char p0[0x164];
-    V80191080 x164;
+    V80191080 usePoint;    /* 80190204 */
 };
 
 struct B80191080 {
     char p0[0x14];
-    V80191080 x14;
+    V80191080 pos;
 };
 
 extern "C" u8 Ent_BALLISTA3_IsAtUsePoint(A80191080 *a, B80191080 *b) {
-    return (b->x14 - a->x164).mag2() < 2.25f;
+    return (b->pos - a->usePoint).mag2() < 2.25f;
 }

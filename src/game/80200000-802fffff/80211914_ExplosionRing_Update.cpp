@@ -55,30 +55,30 @@ struct M44 {
 struct O {
     f32 x0, x4, x8;
     char pc[0x14 - 0xc];
-    f32 x14, x18, x1c;
+    f32 time_left, end_size, size;
     char p20[0x2c - 0x20];
-    Col x2c;
+    Col colour;
     char p30[4];
-    M44 x34;
+    M44 matrix;
     void set_col(Col c) {
-        x2c.r = c.r;
-        x2c.g = c.g;
-        x2c.b = c.b;
-        x2c.a = c.a;
+        colour.r = c.r;
+        colour.g = c.g;
+        colour.b = c.b;
+        colour.a = c.a;
     }
 };
 
 extern "C" u8 ExplosionRing_Update(O *o, int unused, f32 dt) {
-    if ((o->x14 -= dt) <= 0.0f) return 0;
-    f32 t = o->x14 / 0.33f;
-    o->x1c = o->x18 * (1.0f - t);
-    M44 m(o->x1c);
+    if ((o->time_left -= dt) <= 0.0f) return 0;
+    f32 t = o->time_left / 0.33f;
+    o->size = o->end_size * (1.0f - t);
+    M44 m(o->size);
     m.rotx(1.5707964f);
     u8 alpha = 0x40;
     if (t <= 0.75f) alpha = rndi(64.0f * (1.3333334f * t));
     Col c = {0x80, 0x80, 0x80, alpha};
     o->set_col(c);
     m.set_trans(o->x0, o->x4, o->x8);
-    o->x34 = m;
+    o->matrix = m;
     return 1;
 }

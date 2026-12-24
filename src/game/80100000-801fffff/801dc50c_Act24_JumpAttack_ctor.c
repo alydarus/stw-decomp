@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct Q { char p0[0x548]; void *x548; } Q;
-typedef struct O { ActivityData base; char p10[0x8]; Q *x18; char p1c[0x54]; float x70; float x74; } O;
+typedef struct Q { char p0[0x548]; void *combat_mgr; } Q;
+typedef struct O { ActivityData base; char p10[0x8]; Q *target; char p1c[0x54]; float start_vel_y; float start_y; } O;
 extern char D_80331710[];
 extern char D_803af484[];
 extern Character *sda_m7708;
@@ -32,8 +32,8 @@ O *Act24_JumpAttack_ctor(O *o, Character *p, void *a, void *b, int c) {
     { float e = 0.05f * (float)p->anim.loop_end_frame; p->anim.loop_length = e - p->anim.loop_start; }
     MatrixBlock_StartClip(&p->anim, &p->anim);
     CombatActivity_SetState2(o);
-    o->x70 = p->vel.y;
-    o->x74 = p->pos.y;
+    o->start_vel_y = p->vel.y;
+    o->start_y = p->pos.y;
     o->base.flags.byte.hi.b4 = 0;
     p->flags234.b0 = 1;
     p->hang_time = 0;
@@ -43,7 +43,7 @@ O *Act24_JumpAttack_ctor(O *o, Character *p, void *a, void *b, int c) {
     p->vel.w = u;
     p->flags233.b6 = 0;
     p->flags233.b7 = 1;
-    if (o->x18 && o->x18->x548) CombatManager_post_note8(o->x18->x548, p);
+    if (o->target && o->target->combat_mgr) CombatManager_post_note8(o->target->combat_mgr, p);
     if (p == sda_m7708) {
         switch (p->weapon_kind) {
         case 0: SoundEvents_PlayOnCharacter(D_803af484, 0x5a, p); break;

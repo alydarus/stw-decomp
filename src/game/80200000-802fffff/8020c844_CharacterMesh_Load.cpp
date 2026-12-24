@@ -7,7 +7,7 @@
  *   plus 3 header bytes per strip and 3 for the triangle list, rounded up to 32. The compiler takes the vertex size out of both
  *   products; this gives the DOL's sum nidx + (2 * nstrip + 2 * ntri) at 0x8020cc28..0x8020cc30. No Xbox twin (file text gc_character_display).
  * - IsOpen(): the DOL calls it through the vtable of the local reader (0x8020c8ac..), so the call is made through a pointer.
- * - &o->x182[m] / &o->x19c[m] are kept as references: the DOL holds both addresses in r23/r22 across the reads (0x8020d6f4, 0x8020d708).
+ * - &o->groupWord[m] / &o->stripCount[m] are kept as references: the DOL holds both addresses in r23/r22 across the reads (0x8020d6f4, 0x8020d708).
  * - The 0x8164c8c0 check with x++ / x-- is in the DOL (0x8020cccc). */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -52,37 +52,38 @@ static const char *pixelFormatName[18] = {
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 struct S3 { s16 x, y, z; };
 struct S2 { s16 u, v; };
-struct B8 { u16 a; u8 b, c; u16 d, e; };
+struct BlendVertex { u16 position; u8 bone0, bone1; u16 d, texCoord; };    /* d holds the weight and the normal */
 struct V4 { f32 x, y, z, w; };
+/* Names: what CharacterMesh_Draw 8020a9b8 and CharacterMesh_DrawBlended 8020a18c do with each member */
 struct Mesh {
     u16 n;
     u16 x2;
-    u8 x4[16][10];
-    u16 xa4[16];
-    u8 *xc4[16];
-    u32 x104[16];
-    u16 x144[16];
-    s16 *x164;
-    s16 *x168;
-    u16 x16c;
-    S3 *x170;
-    V4 *x174;
-    S2 *x178;
-    u32 x17c;
+    u8 bones[16][10];            /* for each part: the matrices it is drawn with */
+    u16 boneCount[16];
+    u8 *displayList[16];
+    u32 displayListSize[16];
+    u16 partId[16];
+    s16 *positions;
+    s16 *texCoords;
+    u16 groupCount;              /* the groups of 8020a18c, whose vertices belong to two bones */
+    S3 *blendPositions;
+    V4 *blendPositionsFloat;
+    S2 *blendTexCoords;
+    u32 matrixCount;             /* highest bone of a blended vertex + 1 */
     char p180[2];
-    u16 x182[5];
-    B8 *x18c[4];
-    u16 x19c[4];
-    u16 *x1a4[4];
-    u8 x1b4;
-    u8 x1b5;
-    u8 x1b6[1][3];
+    u16 groupWord[5];            /* first word of each group in the file; the drawing code does not read it */
+    BlendVertex *vertices[4];
+    u16 stripCount[4];
+    u16 *stripLengths[4];
+    u8 baseMatrices;
+    u8 blendedMatrices;
+    u8 blends[1][3];             /* bone, bone and weight of each matrix that 8020a9b8 mixes */
 };
 extern "C" {
 int Debug_PrintFileMessage(bool, const char *, ...);
 void ZeroBytes(void *, u32);
 void read__1SFPvi(PackedFile *, void *, u32);
-void SwapBlendedVertex(B8 *);
+void SwapBlendedVertex(BlendVertex *);
 void SwapBytes16_x2(s16 *);
 void SwapBytes16_x3(s16 *);
 PackedFile *PackedFile_ReadU16(PackedFile *, u16 *);
@@ -126,9 +127,9 @@ static inline void Read(PackedFile &s, u8 &mi, u8 &ni, u16 &vi, u16 &ti) {
         u8 mi, ni; \
         Read(s, mi, ni, vi, ti); \
         *dl++ = mi * 3; \
-        EMIT(vfmt, o->x164, vi, 3) \
+        EMIT(vfmt, o->positions, vi, 3) \
         *dl++ = ni; \
-        EMIT(tfmt, o->x168, ti, 2) \
+        EMIT(tfmt, o->texCoords, ti, 2) \
     }
 
 
@@ -158,19 +159,19 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
         nb &= 1;
         o->x2 = nm - half;
     }
-    o->x164 = nv != 0 ? (s16 *)Memory_Alloc(nv * sizeof(S3), D_80339688, FILE_, 0x51, 4) : 0;
-    o->x168 = nt != 0 ? (s16 *)Memory_Alloc(nt * sizeof(S2), D_80339688, FILE_, 0x52, 4) : 0;
-    read__1SFPvi(&s, o->x164, nv * 6);
-    read__1SFPvi(&s, o->x168, nt * 4);
-    for (int i = 0; i < nv; i++) SwapBytes16_x3(&o->x164[i * 3]);
-    for (int i = 0; i < nt; i++) SwapBytes16_x2(&o->x168[i * 2]);
+    o->positions = nv != 0 ? (s16 *)Memory_Alloc(nv * sizeof(S3), D_80339688, FILE_, 0x51, 4) : 0;
+    o->texCoords = nt != 0 ? (s16 *)Memory_Alloc(nt * sizeof(S2), D_80339688, FILE_, 0x52, 4) : 0;
+    read__1SFPvi(&s, o->positions, nv * 6);
+    read__1SFPvi(&s, o->texCoords, nt * 4);
+    for (int i = 0; i < nv; i++) SwapBytes16_x3(&o->positions[i * 3]);
+    for (int i = 0; i < nt; i++) SwapBytes16_x2(&o->texCoords[i * 2]);
     for (int m = 0; m < nm; m++) {
         s >> id;
         swp(id);
         for (int k = 0; k < 10; k++) {
             u8 c = get8(s);
             if (c != 0xff) {
-                o->x4[o->n][o->xa4[o->n]++] = c;
+                o->bones[o->n][o->boneCount[o->n]++] = c;
             }
         }
         s >> nstrip;
@@ -182,17 +183,17 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
         if (nstrip != 0 || ntri != 0) {
             int ts, vs;
             u8 *dl;
-            o->x144[o->n] = id;
+            o->partId[o->n] = id;
             ts = tfmt != 0 ? tfmt >> 3 : 4;
             vs = vfmt != 0 ? vfmt >> 3 : 6;
-            o->x104[o->n] = ((nidx + nstrip * 2) * (2 + vs + ts) + ntri * 2 * (2 + vs + ts) + nstrip * 3 + (ntri != 0 ? 3 : 0) + 0x1f) & ~0x1f;
-            o->xc4[o->n] = (u8 *)Memory_Alloc(o->x104[o->n], D_80339688, FILE_, 0x78, 0x20);
-            ZeroBytes(o->xc4[o->n], o->x104[o->n]);
-            if (o->xc4[o->n] == (u8 *)0x8164c8c0) {
+            o->displayListSize[o->n] = ((nidx + nstrip * 2) * (2 + vs + ts) + ntri * 2 * (2 + vs + ts) + nstrip * 3 + (ntri != 0 ? 3 : 0) + 0x1f) & ~0x1f;
+            o->displayList[o->n] = (u8 *)Memory_Alloc(o->displayListSize[o->n], D_80339688, FILE_, 0x78, 0x20);
+            ZeroBytes(o->displayList[o->n], o->displayListSize[o->n]);
+            if (o->displayList[o->n] == (u8 *)0x8164c8c0) {
                 o->n++;
                 o->n--;
             }
-            dl = o->xc4[o->n];
+            dl = o->displayList[o->n];
             if (nstrip != 0) {
                 for (u32 j = 0; j < nstrip; j++) {
                     s >> cnt;
@@ -212,14 +213,14 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
                 for (int q = 0; q < ntri * 3; q++) VERT(vi2, ti2)
             }
             while ((u32)dl & 0x1f) *dl++ = 0;
-            DCFlushRange(o->xc4[o->n], o->x104[o->n]);
+            DCFlushRange(o->displayList[o->n], o->displayListSize[o->n]);
             o->n++;
         }
     }
     if (nb != 0) {
-        B8 *pb;
+        BlendVertex *pb;
         u16 *pi;
-        o->x16c = nb;
+        o->groupCount = nb;
         s >> bv >> bt >> bb >> be >> bc >> ba;
         SWAP16(bv);
         SWAP16(bt);
@@ -227,57 +228,57 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
         SWAP16(be);
         SWAP16(bc);
         SWAP16(ba);
-        o->x170 = (S3 *)Memory_Alloc(bv * 6, D_80339688, FILE_, 0x17c, 0x20);
-        o->x178 = (S2 *)Memory_Alloc(bt * 4, D_80339688, FILE_, 0x17d, 0x20);
-        o->x18c[0] = (B8 *)Memory_Alloc(bb * 8, D_80339688, FILE_, 0x17e, 0x20);
-        o->x1a4[0] = (u16 *)Memory_Alloc(ba * 2, D_80339688, FILE_, 0x17f, 0x20);
-        read__1SFPvi(&s, o->x170, bv * 6);
-        o->x174 = (V4 *)Memory_Alloc(bv * 16, D_80339688, FILE_, 0x184, 0x20);
-        read__1SFPvi(&s, o->x178, bt * 4);
-        read__1SFPvi(&s, o->x18c[0], bb * 8);
-        o->x17c = 0;
+        o->blendPositions = (S3 *)Memory_Alloc(bv * 6, D_80339688, FILE_, 0x17c, 0x20);
+        o->blendTexCoords = (S2 *)Memory_Alloc(bt * 4, D_80339688, FILE_, 0x17d, 0x20);
+        o->vertices[0] = (BlendVertex *)Memory_Alloc(bb * 8, D_80339688, FILE_, 0x17e, 0x20);
+        o->stripLengths[0] = (u16 *)Memory_Alloc(ba * 2, D_80339688, FILE_, 0x17f, 0x20);
+        read__1SFPvi(&s, o->blendPositions, bv * 6);
+        o->blendPositionsFloat = (V4 *)Memory_Alloc(bv * 16, D_80339688, FILE_, 0x184, 0x20);
+        read__1SFPvi(&s, o->blendTexCoords, bt * 4);
+        read__1SFPvi(&s, o->vertices[0], bb * 8);
+        o->matrixCount = 0;
         for (u32 j = 0; j < bb; j++) {
-            if (o->x18c[0][j].b >= o->x17c) o->x17c = o->x18c[0][j].b + 1;
-            if (o->x18c[0][j].c >= o->x17c) o->x17c = o->x18c[0][j].c + 1;
+            if (o->vertices[0][j].bone0 >= o->matrixCount) o->matrixCount = o->vertices[0][j].bone0 + 1;
+            if (o->vertices[0][j].bone1 >= o->matrixCount) o->matrixCount = o->vertices[0][j].bone1 + 1;
         }
-        for (int i = 0; i < bv; i++) SwapBytes16_x3((s16 *)&o->x170[i]);
-        for (int i = 0; i < bt; i++) SwapBytes16_x2((s16 *)&o->x178[i]);
-        for (int i = 0; i < bb; i++) SwapBlendedVertex(&o->x18c[0][i]);
+        for (int i = 0; i < bv; i++) SwapBytes16_x3((s16 *)&o->blendPositions[i]);
+        for (int i = 0; i < bt; i++) SwapBytes16_x2((s16 *)&o->blendTexCoords[i]);
+        for (int i = 0; i < bb; i++) SwapBlendedVertex(&o->vertices[0][i]);
         for (u32 j = 0; j < bv; j++) {
-            o->x174[j].x = (f32)o->x170[j].x / 1024.0f;
-            o->x174[j].y = (f32)o->x170[j].y / 1024.0f;
-            o->x174[j].z = (f32)o->x170[j].z / 1024.0f;
+            o->blendPositionsFloat[j].x = (f32)o->blendPositions[j].x / 1024.0f;
+            o->blendPositionsFloat[j].y = (f32)o->blendPositions[j].y / 1024.0f;
+            o->blendPositionsFloat[j].z = (f32)o->blendPositions[j].z / 1024.0f;
         }
-        pb = o->x18c[0];
-        pi = o->x1a4[0];
-        for (int m = 0; m < o->x16c; m++) {
-            o->x18c[m] = pb;
-            o->x1a4[m] = pi;
-            s >> o->x182[m] >> o->x19c[m] >> bx;
-            { u16 &ra = o->x182[m]; ra = Sw(o->x182[m]); }
-            { u16 &rb = o->x19c[m]; rb = Sw(o->x19c[m]); }
+        pb = o->vertices[0];
+        pi = o->stripLengths[0];
+        for (int m = 0; m < o->groupCount; m++) {
+            o->vertices[m] = pb;
+            o->stripLengths[m] = pi;
+            s >> o->groupWord[m] >> o->stripCount[m] >> bx;
+            { u16 &ra = o->groupWord[m]; ra = Sw(o->groupWord[m]); }
+            { u16 &rb = o->stripCount[m]; rb = Sw(o->stripCount[m]); }
             SWAP16(bx);
-            read__1SFPvi(&s, o->x1a4[m], o->x19c[m] * 2);
-            for (int q = 0; q < o->x19c[m]; q++) o->x1a4[m][q] = Sw(o->x1a4[m][q]);
-            pb += bx + o->x19c[m] * 2;
-            pi += o->x19c[m];
+            read__1SFPvi(&s, o->stripLengths[m], o->stripCount[m] * 2);
+            for (int q = 0; q < o->stripCount[m]; q++) o->stripLengths[m][q] = Sw(o->stripLengths[m][q]);
+            pb += bx + o->stripCount[m] * 2;
+            pi += o->stripCount[m];
         }
     }
-    { u8 c; if (atEnd(&s)) c = 0; else c = get8(s); o->x1b5 = c; }
-    { u8 c; if (atEnd(&s)) c = 0; else c = get8(s); o->x1b4 = c; }
-    for (int i = 0; i < o->x1b5; i++) {
-        s >> o->x1b6[i][0] >> o->x1b6[i][1] >> o->x1b6[i][2];
+    { u8 c; if (atEnd(&s)) c = 0; else c = get8(s); o->blendedMatrices = c; }
+    { u8 c; if (atEnd(&s)) c = 0; else c = get8(s); o->baseMatrices = c; }
+    for (int i = 0; i < o->blendedMatrices; i++) {
+        s >> o->blends[i][0] >> o->blends[i][1] >> o->blends[i][2];
     }
     if (vfmt == 0) {
-        Memory_Free(o->x164);
-        o->x164 = 0;
+        Memory_Free(o->positions);
+        o->positions = 0;
     } else {
-        DCFlushRange(o->x164, nv * 6);
+        DCFlushRange(o->positions, nv * 6);
     }
     if (tfmt == 0) {
-        Memory_Free(o->x168);
-        o->x168 = 0;
+        Memory_Free(o->texCoords);
+        o->texCoords = 0;
     } else {
-        DCFlushRange(o->x168, nt * 4);
+        DCFlushRange(o->texCoords, nt * 4);
     }
 }

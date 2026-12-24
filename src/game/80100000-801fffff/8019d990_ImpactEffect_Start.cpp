@@ -65,7 +65,7 @@ struct Emitter {
     Pool *pool;
     V4 corner;
     f32 ex, ey, ez, ew;
-    f32 x3cc[3];
+    f32 distanceFade[3];    /* DistanceFade_Update; 8019d778 sets it to 1, 220 * 220 and 200 * 200 */
     Texture *texture;
     /* links the sprite of slot k into the texture pool's draw chain */
     Sprite *Link(int k) {
@@ -123,7 +123,7 @@ void ImpactEffect_Start(Emitter *o, const V4 &pos, const Config *c) {
     o->pos = pos;
     ImpactConfig_copy(o, c);
     o->count = c->n[1] + c->n[0] + c->n[4] + c->n[5] + c->n[6] + c->n[7] + c->n[2];
-    DistanceFade_Update(o->x3cc, &o->pos, &D_803849c8.x1c);
+    DistanceFade_Update(o->distanceFade, &o->pos, &D_803849c8.x1c);
     k = 0;
     o->corner = V4(o->pos.x - 8.0f, o->pos.y - 8.0f, o->pos.z - 8.0f);
     o->ex = 16.0f;

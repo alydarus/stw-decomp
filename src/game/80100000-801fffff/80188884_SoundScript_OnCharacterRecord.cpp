@@ -25,7 +25,7 @@ void SoundDef3D_AddSample(void *, char *, int, u8);
 void SoundDef3D_Init(float, float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int, float, float);
 void SoundDef2D_AddSample(void *, char *, int, u8);
 void SoundDef2D_Init(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
-struct E *SoundRecordList_Add(void *);
+struct SoundRecord *SoundRecordList_Add(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];
 extern int sda13_m61a0;
@@ -173,31 +173,74 @@ template <class T> struct BList {
     }
 };
 struct Tbl { u16 a; u16 n; BList<void *> *l; };
-struct DA { u16 id; u8 b7 : 1, r : 7; DA() { b7 = 0; } };
-struct DB { u16 id; u8 x2; DB() : x2(0xff) {} };
-struct DC { u16 id; u8 b7 : 1, b6 : 1, b5 : 1, r : 5; u8 x3; int x4; DC() : id(0xffff) { b7 = 0; b6 = 0; x3 = 0xff; } };
-struct DD { u16 id; int x4; u8 x8; DD() : id(0xffff), x8(0) {} };
-struct DE { u16 id; int x4; int x8; DE() : id(0xffff), x4(0xffff), x8(0) {} };
+/* script entries, one list per kind; 8018383c reads them */
+struct EnableEntry { u16 name; u8 on : 1, r : 7; EnableEntry() { on = 0; } };
+struct BankEntry { u16 name; u8 bank; BankEntry() : bank(0xff) {} };
+struct ReverbEntry { u16 name; u8 b7 : 1, b6 : 1, timed : 1, r : 5; u8 reverb; int time; ReverbEntry() : name(0xffff) { b7 = 0; b6 = 0; reverb = 0xff; } };
+struct InstanceEntry { u16 name; int instance; u8 on; InstanceEntry() : name(0xffff), on(0) {} };
+struct SampleEntry { u16 name; int kind; int index; SampleEntry() : name(0xffff), kind(0xffff), index(0) {} };
 struct SN { char *name; u16 x4; char p6[6]; SN *next; };
-struct E {
-    int x0; u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, r : 4; u8 p5; u16 x6; int x8; int xc; int x10;
-    float x14; float x18; float x1c; float x20; float x24;
+/* one use of a stream by a name (SoundRecordList_Add, 80189890); 8015c424 plays them and names the four bits */
+struct SoundRecord {
+    int index; u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, r : 4; u8 p5; u16 name; int flags; int sample; int group;
+    float volume; float fade_out; float priority; float falloff; float range_sq;
 };
-struct P {
-    u8 x0; u8 x1; u8 x2; u8 x3; u8 p4[3]; u8 x7; char p8[4]; int xc; u32 x10; float x14; float x18; float x1c; float x20; float x24;
-    int x28; int x2c; char x30[0x94 - 0x30]; char x94[0xf8 - 0x94]; char xf8[0x1c0 - 0xf8];
-    float x1c0; float x1c4; float x1c8; float x1cc; float p1d0; float x1d4; float x1d8; float x1dc; char p1e0[4]; u32 x1e4;
-    int x1e8[8]; u8 x208[8]; u8 x210[8]; u8 x218; u8 x219; u8 x21a; u8 x21b; u8 x21c; u8 x21d; char p21e[0x228 - 0x21e];
-    u8 x228; char p229[3]; u32 x22c; u32 x230; char p234[4]; u8 x238; u8 x239; char x23a[0x2a0 - 0x23a];
-    int x2a0; u32 x2a4; u32 x2a8; u8 x2ac; char p2ad[3]; int x2b0; u8 x2b4; u8 x2b5; u8 x2b6; u8 x2b7; u8 x2b8; char p2b9[3]; u32 x2bc;
+/* What the parser 801841fc has read so far of a sound script (DATA\SOUND\SCRIPTS); every operation sets one member.
+   section_count is 28 in Archimedes.BIN, which has 28 names, and so on in all 91 scripts. sfx_bank and stream_bank hold
+   names such as "...\SFX_ARCHIMEDES" and "...\STM_ARCHIMEDES"; reverb is OUTDOORS, DUNGEONS and the like in the script
+   and 0xff here. priority decides which voice is given up (8015f37c), volume is the level (802647ec), delay and the fades
+   are frames (802643a0, 80264de8). */
+struct ScriptState {
+    u8 x0, x1, x2, done, x4, x5, x6, x7;
+    int x8;
+    int section;
+    u32 section_count;
+    float min_distance, max_distance;
+    float priority;
+    float falloff;            /* of the priority, for each unit away from the camera */
+    float doppler;
+    int chance;               /* percent */
+    u32 flags;                /* 0x100 loops, 0x1000 doppler, 0x2000 moves along */
+    char name[100];
+    char file[100];
+    char sfx_bank[100];
+    char stream_bank[100];
+    float pitch_low, pitch_high, volume_low, volume;
+    float unused1d0;          /* set to 1, never read */
+    float fade_out, fade_in, delay;
+    u32 moves;
+    u32 op11;                 /* value of operation 11; not known what it means */
+    int last_index[8];        /* for each kind: the entry made last */
+    u8 has_index[8];
+    u8 stop_group[8];         /* stops what plays in this group */
+    u8 new_section, new_sfx_bank, new_stream_bank, new_entry, new_kind, new_settings;
+    char p21e[2];
+    int sfx_banks, stream_banks;
+    u8 bank;
+    char p229[3];
+    u32 kind;                 /* 0 and 1 music, 2 stream, 3 and 4 stream at a place, 6 sample, 7 sample at a place */
+    u32 enabled;
+    u32 loop;
+    u8 has_instance, instance_on;
+    char instance[0x2a0 - 0x23a];   /* name of a SOUND_INSTANCE entity */
+    int op42;                 /* value of operation 42, 0 for music and menu sounds; not known what it means */
+    u32 has_reverb;
+    u32 op43;                 /* value of operation 43, which no script uses */
+    u8 reverb;
+    char p2ad[3];
+    int reverb_time;
+    u8 reverb_timed;
+    u8 load_bank, load_bank_index, unload_bank, unload_bank_index;
+    char p2b9[3];
+    u32 no_fade;
 };
 extern int sda13_m6db8;
-extern List<DC> sda13_m6d54;
-extern List<DD> sda13_m6d2c;
-extern List<DB> sda13_m6d4c;
-extern List<DB> sda13_m6d3c;
-extern List<DA> sda13_m6d44;
-extern List<DE> sda13_m6d64;
+extern List<ReverbEntry> sda13_m6d54;
+extern List<InstanceEntry> sda13_m6d2c;
+extern List<BankEntry> sda13_m6d4c;
+extern List<BankEntry> sda13_m6d3c;
+extern List<EnableEntry> sda13_m6d44;
+extern List<SampleEntry> sda13_m6d64;
 extern SN *sda13_m6d6c;
 extern SN *sda13_m6cb0;
 struct Q { int a, b; };
@@ -279,26 +322,26 @@ inline void link38(BList<void *> *l, int i)
     *l->add() = &D_803afe68[i];
     l->n++;
 }
-extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
+extern "C" int SoundScript_OnCharacterRecord(ScriptState *p, int arg)
 {
     static u8 s22 = 0;
     static u8 s20 = 0;
     static u8 s1e = 1;
     static u8 s1c = 0;
     static int s14 = -1;
-    if (p->x10) {
-        p->x10 = 0;
+    if (p->section_count) {
+        p->section_count = 0;
         return arg;
     }
-    if (p->x219) {
-        p->x219 = 0;
+    if (p->new_sfx_bank) {
+        p->new_sfx_bank = 0;
         return arg;
     }
-    if (p->x21a) {
-        p->x21a = 0;
+    if (p->new_stream_bank) {
+        p->new_stream_bank = 0;
         return arg;
     }
-    if (p->x218 || p->x3) {
+    if (p->new_section || p->done) {
         if (s20 && !s1e) {
             if (!s22) {
                 u32 n = sda13_m6d04;
@@ -342,22 +385,22 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
                 }
             }
         }
-        if (p->x3) {
+        if (p->done) {
             s1e = 1;
             return arg;
         }
     }
-    if (p->x218) {
+    if (p->new_section) {
         u8 found;
         char *d;
         char *s;
         NE *te;
         s1e = 0;
         found = 0;
-        s = p->x30;
+        s = p->name;
         d = s;
         sda13_m6b18 = -1;
-        p->x218 = 0;
+        p->new_section = 0;
         s1c = 0;
         do {
             char c = *s;
@@ -365,7 +408,7 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
             *d++ = c;
         } while (*s++);
         for (te = D_80337770; te->id != -1; te++) {
-            if (strcmp(te->name, p->x30) == 0) {
+            if (strcmp(te->name, p->name) == 0) {
                 s20 = 1;
                 found = 1;
                 s1c = 0;
@@ -381,7 +424,7 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
         }
         if (!found) {
             for (te = D_80337be0; te->id != -1; te++) {
-                if (strcmp(te->name, p->x30) == 0) {
+                if (strcmp(te->name, p->name) == 0) {
                     sda13_m6b18 = te->id;
                     s20 = 0;
                     s1c = 1;
@@ -391,19 +434,19 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
         }
         s14 = sda13_m6b18;
     }
-    if (p->x21c) {
-        p->x21c = 0;
+    if (p->new_kind) {
+        p->new_kind = 0;
         return arg;
     }
-    switch ((int)p->x22c) {
+    switch ((int)p->kind) {
     case 7: {
         u8 k = 0;
         u8 found = 0;
         SN2 *n;
         int b;
         for (n = sda13_m6cb0l.head; n; n = n->next) {
-            if (stricmp(n->name, p->xf8) == 0) {
-                p->x228 = k;
+            if (stricmp(n->name, p->sfx_bank) == 0) {
+                p->bank = k;
                 found = 1;
                 break;
             }
@@ -412,55 +455,55 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
         if (!found) {
             SN2 *t;
             t = sda13_m6cb0l.push();
-            t->name = (char *)Memory_Alloc(strlen(p->xf8) + 1, D_8032e2c8, "game_sound_loading.cpp", 0xc9a, 4);
-            strcpy(t->name, p->xf8);
+            t->name = (char *)Memory_Alloc(strlen(p->sfx_bank) + 1, D_8032e2c8, "game_sound_loading.cpp", 0xc9a, 4);
+            strcpy(t->name, p->sfx_bank);
             t->x4 = k;
-            p->x228 = k;
+            p->bank = k;
         }
         b = 1;
         if (!p->x0) b = 0;
         if (p->x1) b = 1;
-        if (p->x21d) {
-            p->x21d = 0;
+        if (p->new_settings) {
+            p->new_settings = 0;
             D_803afe68[sda13_m6d0c].l.clear();
-            strlen(p->x94);
-            SoundDef3D_Init(p->x14, p->x18, p->x24, p->x1c, p->x20, p->x1c0, p->x1c4, p->x1c8, &D_803afe68[sda13_m6d0c], p->x94, p->x28, p->x2a0, p->x228, b, p->x2c, p->x1cc, p->x1dc);
+            strlen(p->file);
+            SoundDef3D_Init(p->min_distance, p->max_distance, p->doppler, p->priority, p->falloff, p->pitch_low, p->pitch_high, p->volume_low, &D_803afe68[sda13_m6d0c], p->file, p->chance, p->op42, p->bank, b, p->flags, p->volume, p->delay);
             if (s1c) {
                 D_803af484.c910++;
                 D_803af484.t0.l[D_803af484.c910 * D_803af484.t0.n].push(&D_803afe68[sda13_m6d0c]);
                 D_803af484.e[sda13_m6b18].used = 1;
                 D_803af484.e[sda13_m6b18].id = D_803af484.c910;
-                D_803af484.e[sda13_m6b18].type = p->x22c;
+                D_803af484.e[sda13_m6b18].type = p->kind;
                 D_803af484.e[sda13_m6b18].arg = arg;
             }
             sda13_m6d0c++;
         } else {
-            strlen(p->x94);
-            SoundDef3D_AddSample(&D_803afe68[sda13_m6d0c - 1], p->x94, b, p->x228);
+            strlen(p->file);
+            SoundDef3D_AddSample(&D_803afe68[sda13_m6d0c - 1], p->file, b, p->bank);
         }
         break;
     }
     case 3:
-        if (p->x21d) {
-            p->x21d = 0;
-            strlen(p->x94);
+        if (p->new_settings) {
+            p->new_settings = 0;
+            strlen(p->file);
             D_803b5e98[sda13_m6d04].reset();
-            SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->x94, p->x28, p->x14, p->x18, p->x1c, p->x20, p->x1dc, p->x2a0, p->x1cc, p->x1d8, p->x1d4, p->x2c, p->x7);
+            SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->file, p->chance, p->min_distance, p->max_distance, p->priority, p->falloff, p->delay, p->op42, p->volume, p->fade_in, p->fade_out, p->flags, p->x7);
             if (s1c) {
-                if (!p->x208[p->x22c]) {
+                if (!p->has_index[p->kind]) {
                     D_803af484.c914++;
-                    p->x208[p->x22c] = 1;
+                    p->has_index[p->kind] = 1;
                 }
                 D_803af484.t1.l[D_803af484.c914 * D_803af484.t1.n].push(&D_803b5e98[sda13_m6d04]);
                 D_803af484.e[sda13_m6b18].used = 1;
                 D_803af484.e[sda13_m6b18].id = D_803af484.c914;
-                D_803af484.e[sda13_m6b18].type = p->x22c;
+                D_803af484.e[sda13_m6b18].type = p->kind;
                 D_803af484.e[sda13_m6b18].arg = arg;
             }
             sda13_m6d04++;
         } else {
-            strlen(p->x94);
-            SoundTrigger_AddSample(&D_803b5e98[sda13_m6d04 - 1], p->x94, p->x7);
+            strlen(p->file);
+            SoundTrigger_AddSample(&D_803b5e98[sda13_m6d04 - 1], p->file, p->x7);
         }
         break;
     }

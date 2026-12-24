@@ -50,16 +50,16 @@ struct V4 {
 
 struct O_80190c80 {
     u8 x0[0x48];
-    V4 x48;
+    V4 pos;
     u8 x58[0x30];
-    V4 x88;
+    V4 pivot;       /* pos and pivot as in 801912f0 */
 };
 
 extern "C" void Ent_BALLISTA3_GetAngles(O_80190c80 *o, const V4 *p, f32 *pitch, f32 *yaw) {
     V4 v = *p;
-    v -= o->x48;
+    v -= o->pos;
     *yaw = atan2(v.x, v.z);
     v.rotY(-*yaw);
-    v -= o->x88 + V4(0.0f, 1.25f, 0.0f);
+    v -= o->pivot + V4(0.0f, 1.25f, 0.0f);
     *pitch = atan2(-v.y, v.z);
 }

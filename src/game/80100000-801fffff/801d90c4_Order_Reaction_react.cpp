@@ -30,15 +30,15 @@ struct Ring { Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; };
 struct CombatManager;
 struct Navigator {
     char p0[0x24];
-    Character *x24;
-    CombatManager *x28;
+    Character *owner;            /* names as in match/target_module.h */
+    CombatManager *manager;
     Character *target;
     char p30[0x74 - 0x30];
-    Flags8 f74;
+    Flags8 flags74;
     char p75[0x80 - 0x75];
-    int x80;
+    int named_target;
     char p84[0xa4 - 0x84];
-    int xa4;
+    int mode;
 };
 struct CombatManager {
     u8 x0;
@@ -47,8 +47,8 @@ struct CombatManager {
     char pe0[0x104 - 0xe0];
     Navigator *navigator;
 };
-struct Progress { char p0[0x10]; f32 x10; };
-struct Stats { char p0[0x63]; s8 x63; };
+struct Progress { char p0[0x10]; f32 invisible_time; };    /* 80055720 */
+struct Stats { char p0[0x63]; s8 arrow_block_skill; };
 struct Order;
 struct Character : EntityInterface {
     V3 pos;
@@ -78,7 +78,7 @@ struct Reaction : Order {
     int kind;
     Order *prev;
     Character *target;
-    f32 x64;
+    f32 timer;
 };
 struct Rnd { u32 seed; };
 extern Rnd D_80479650;
@@ -147,7 +147,7 @@ extern "C" void Order_Reaction_react(Reaction *a, Character *b, int k) {
     u8 proceed;
     u8 keep;
 
-    if (k == 1 && b->char_type == 0 && b->progress->x10 > 0.0f)
+    if (k == 1 && b->char_type == 0 && b->progress->invisible_time > 0.0f)
         return;
     if (a->prev != 0 && a == w->order_cur) {
         t = a->prev->reaction[k];
@@ -198,14 +198,14 @@ extern "C" void Order_Reaction_react(Reaction *a, Character *b, int k) {
         proceed = 0;
         break;
     case 10:
-        if (w->stats->x63 > 0)
+        if (w->stats->arrow_block_skill > 0)
             CombatManager_DecideMissileReaction(m, b, 1);
         return;
     case 3:
         a->mode = 3;
         break;
     case 6:
-        a->x64 = 2.5f * Rng_float(&D_80479650) + 2.5f;
+        a->timer = 2.5f * Rng_float(&D_80479650) + 2.5f;
         if (a->mode != 3 || a->owner->order_cur != a)
             a->mode = t;
         break;
@@ -213,7 +213,7 @@ extern "C" void Order_Reaction_react(Reaction *a, Character *b, int k) {
     case 9:
         if (!CombatManager_DecideMissileReaction(m, b, t == 9))
             proceed = 0;
-        a->x64 = 1e-4f;
+        a->timer = 1e-4f;
         keep = 0;
         if (a->mode != 3 || a->owner->order_cur != a)
             a->mode = t;
@@ -233,8 +233,8 @@ extern "C" void Order_Reaction_react(Reaction *a, Character *b, int k) {
         a->prev = (Order *)a->owner->order_cur->GetOrderToResume();
         Character_SetOrder(a->owner, a, 0);
         n = m->navigator;
-        if (n->target != 0 && n->xa4 != 7) {
-            Ring *r = &n->x28->ring;
+        if (n->target != 0 && n->mode != 7) {
+            Ring *r = &n->manager->ring;
             Slot *s;
             if (r->pending & 0x800000)
                 ring_release(r, 0x800000);
@@ -244,12 +244,12 @@ extern "C" void Order_Reaction_react(Reaction *a, Character *b, int k) {
             s->arg = 2;
             s->flag = 1;
         }
-        n->xa4 = 7;
-        n->x80 = 0;
-        n->x24->f352.f08 = 1;
+        n->mode = 7;
+        n->named_target = 0;
+        n->owner->f352.f08 = 1;
         n = m->navigator;
-        n->f74.f40 = 0;
-        n->f74.f20 = 0;
+        n->flags74.f40 = 0;
+        n->flags74.f20 = 0;
     }
     Order_trigger_target(a, arg);
 }
@@ -262,7 +262,7 @@ SAME_LAYOUT(Slot, AT(Slot, sender, Shared_MsgSlot, arg.sender) && AT(Slot, arg, 
 SAME_LAYOUT(Ring, AT(Ring, slot, Shared_MsgRing, slot) && AT(Ring, pending, Shared_MsgRing, posted_types) && AT(Ring, live, Shared_MsgRing, live) &&
     AT(Ring, write, Shared_MsgRing, write) && sizeof(Ring) == sizeof(Shared_MsgRing));
 SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, navigator, Shared_CombatManager, navigator));
-SAME_LAYOUT(Stats, AT(Stats, x63, Shared_BattleStats, arrow_block_skill));
+SAME_LAYOUT(Stats, AT(Stats, arrow_block_skill, Shared_BattleStats, arrow_block_skill));
 SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) &&
     AT(Character, stats, Shared_Character, health.stats) && AT(Character, f352, Shared_Character, health.flags42) && AT(Character, order_cur, Shared_Character, order_cur) &&
     AT(Character, combat_mgr, Shared_Character, combat_mgr));

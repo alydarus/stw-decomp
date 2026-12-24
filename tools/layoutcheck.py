@@ -40,7 +40,7 @@ SHAPE = {
     'CombatManager': {0xd0: 4, 0xdd: 1, 0xde: 1, 0xfc: 4, 0x104: 4, 0x108: 4, 0x118: 4, 0x11c: 4, 0x124: 4, 0x12c: 4, 0x138: 4},
 }
 # other classes that look like one of these: file address and struct
-OTHER = {('80191a08', 'Ballista3'), ('80191a80', 'O'), ('8024bbb4', 'Move')}
+OTHER = {('80190d94', 'Ballista3'), ('80191a08', 'Ballista3'), ('80191a80', 'O'), ('8024bbb4', 'Move')}
 
 
 def plausible(k, mem):

@@ -4,5 +4,5 @@
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 /* the shared GameCube sqrtf, as in 8021a120 */
 struct Vec2 { f32 x, y; };
-struct Obj_80331db0 { char p0[0x38]; Vec2 x38; };
-extern "C" f32 LeashEye_GetArmLength(const Obj_80331db0 *self) { return sqrtf(self->x38.x * self->x38.x + self->x38.y * self->x38.y); }
+struct Obj_80331db0 { char p0[0x38]; Vec2 arm; };
+extern "C" f32 LeashEye_GetArmLength(const Obj_80331db0 *self) { return sqrtf(self->arm.x * self->arm.x + self->arm.y * self->arm.y); }

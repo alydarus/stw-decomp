@@ -9,16 +9,16 @@ struct PursueArea { char p[0x48]; TargetAcquireArea *target_acquire_area; };
 extern "C" int CharacterList_Remove(void *, void *);
 extern "C" int RefMap_Remove(void *, void *);
 extern "C" void Ent_ACT_GUARD_drop_target(Order *, void *, int);
-static inline void body(PursueArea *area, void *a, u32 z) {
+static inline void body(PursueArea *area, void *a) {
     u32 i;
     TargetAcquireArea *acquire;
     CharacterList_Remove(&area->target_acquire_area->guards, a);
     acquire = area->target_acquire_area;
     if ((u8)RefMap_Remove(acquire->targets, a)) {
-        for (i = z; i < acquire->guard_count; i++) {
+        for (i = 0; i < acquire->guard_count; i++) {
             Order *order = acquire->guards[i]->order_cur;
             if (order->type == 0x1b) Ent_ACT_GUARD_drop_target(order, a, 0);
         }
     }
 }
-extern "C" void Ent_PURSUE_AREA_OnCharacterKilled(PursueArea *area, void *a) { body(area, a, 0); }
+extern "C" void Ent_PURSUE_AREA_OnCharacterKilled(PursueArea *area, void *a) { body(area, a); }

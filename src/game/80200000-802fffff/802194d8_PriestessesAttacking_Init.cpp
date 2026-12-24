@@ -8,24 +8,25 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 struct P8 { int a, b; };
+/* Names: as in PriestessAttack_Update 80218444 */
 struct I { P8 p; char p8[8]; u8 flag; char p11[0x98 - 0x11]; };
-struct J { P8 p; char p8[8]; u8 flag; char p11[0x94 - 0x11]; int x94; };
+struct J { P8 p; char p8[8]; u8 flag; char p11[0x94 - 0x11]; int life; };
 struct B { P8 p; char p8[8]; u8 flag; char p11[0x54 - 0x11]; };
 struct PriestessAttack {
-    int x0;
-    f32 x4, x8, xc, x10, x14, x18, x1c, x20, x24;
-    B x28;
-    B x7c;
-    I xd0[10];
-    J x6c0[10];
-    I xcb0[4];
-    int xf10;
-    int xf14;
+    int dustTimer;
+    f32 angle[3], speed[3], targetSpeed[3];
+    B core;
+    B shell;
+    I glow[10];
+    J beam[10];
+    I charm[4];
+    int index;
+    void *place;
     PriestessAttack();
     ~PriestessAttack();
     void setup(int i);
 };
-struct PriestessesAttacking { int x0; int x4; PriestessAttack *x8; PriestessAttack **xc; void Init(int n); };
+struct PriestessesAttacking { int capacity; int count; PriestessAttack *pool; PriestessAttack **item; void Init(int n); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_80359ce0[];
@@ -47,40 +48,40 @@ template <class T> static inline void rs(T *&p, u32 n) {
 }
 inline void PriestessAttack::setup(int i) {
     int j;
-    xf10 = i;
-    xc = 0.0f;
-    x8 = 0.0f;
-    x4 = 0.0f;
-    x18 = 0.0f;
-    x14 = 0.0f;
-    x10 = 0.0f;
-    x24 = 0.0f;
-    x20 = 0.0f;
-    x1c = 0.0f;
-    for (j = 0; j < 10; j++) ((J *)((char *)x6c0 + j * sizeof(J)))->x94 = 0;
-    setp(&x28.p, D_80359ce0 + 0x18, 0x38);
-    x28.flag = 1;
-    setp(&x7c.p, D_80359ce0 + 0x18, 0x37);
-    x7c.flag = 1;
+    index = i;
+    angle[2] = 0.0f;
+    angle[1] = 0.0f;
+    angle[0] = 0.0f;
+    speed[2] = 0.0f;
+    speed[1] = 0.0f;
+    speed[0] = 0.0f;
+    targetSpeed[2] = 0.0f;
+    targetSpeed[1] = 0.0f;
+    targetSpeed[0] = 0.0f;
+    for (j = 0; j < 10; j++) ((J *)((char *)beam + j * sizeof(J)))->life = 0;
+    setp(&core.p, D_80359ce0 + 0x18, 0x38);
+    core.flag = 1;
+    setp(&shell.p, D_80359ce0 + 0x18, 0x37);
+    shell.flag = 1;
     for (j = 0; j < 4; j++) {
-        ((*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x39));
-        (*(I *)((char *)xcb0 + (j) * (int)sizeof(I))).flag = 1;
+        ((*(I *)((char *)charm + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x39));
+        (*(I *)((char *)charm + (j) * (int)sizeof(I))).flag = 1;
     }
     for (j = 0; j < 10; j++) {
-        ((*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
-        (*(J *)((char *)x6c0 + (j) * (int)sizeof(J))).flag = 1;
-        ((*(I *)((char *)xd0 + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
-        (*(I *)((char *)xd0 + (j) * (int)sizeof(I))).flag = 1;
+        ((*(J *)((char *)beam + (j) * (int)sizeof(J))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
+        (*(J *)((char *)beam + (j) * (int)sizeof(J))).flag = 1;
+        ((*(I *)((char *)glow + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
+        (*(I *)((char *)glow + (j) * (int)sizeof(I))).flag = 1;
     }
 }
 void PriestessesAttacking::Init(int n) {
     int i;
-    x0 = n;
-    x4 = 0;
-    rs(x8, x0);
-    rs(xc, x0);
-    for (i = 0; i < x0; i++) {
-        x8[i].setup(i);
-        xc[i] = &x8[i];
+    capacity = n;
+    count = 0;
+    rs(pool, capacity);
+    rs(item, capacity);
+    for (i = 0; i < capacity; i++) {
+        pool[i].setup(i);
+        item[i] = &pool[i];
     }
 }

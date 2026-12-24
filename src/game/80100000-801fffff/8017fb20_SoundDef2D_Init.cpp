@@ -1,7 +1,6 @@
 /* 8017fb20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundDef2D_Init */
 //CPP
-#include "match/ctx.h"
-
+/* Names: as in SoundDef3D_Init 8018027c; the values come from the script parser 801841fc by way of 80185384. */
 #include "match/ctx.h"
 
 typedef unsigned long size_t;
@@ -17,40 +16,48 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
-struct N {
-    void *id; N *prev; N *next;
-    N(void *i, N *p) : id(i), prev(p), next(0) {}
-    N(void *i) : id(i), prev(0), next(0) {}
+struct SampleNode {
+    void *sample; SampleNode *prev; SampleNode *next;
+    SampleNode(void *s, SampleNode *p) : sample(s), prev(p), next(0) {}
+    SampleNode(void *s) : sample(s), prev(0), next(0) {}
 };
-struct B9 { bool a : 1; };
-struct O { N *head; N *tail; u8 n; B9 f9; u8 xa; char pb; float xc; int x10; float x14, x18, x1c, x20, x24, x28; };
+struct SoundDef2D {
+    SampleNode *head; SampleNode *tail;
+    u8 count;
+    bool b9 : 1;    /* value of script operation 42 */
+    u8 chance;
+    char pb;
+    float doppler;
+    int flags;
+    float priority, pitch_low, pitch_high, volume_low, volume, delay;
+};
 extern "C" u8 sda_m6cbd;
 extern "C" void *SoundSample_Load(const char *, int);
-extern "C" void SoundDef2D_Init(float xcValue, float x14Value, float x18Value, float x1cValue, float x20Value, float x24Value, float x28Value, O *o, const char *name, u8 a, int b, int u1, int u2, int c) {
+extern "C" void SoundDef2D_Init(float doppler, float priority, float pitch_low, float pitch_high, float volume_low, float volume, float delay,
+                                SoundDef2D *def, const char *name, u8 chance, int op42, int unused1, int unused2, int flags) {
     if (sda_m6cbd) {
-        void *id;
-        o->n = 0;
-        id = SoundSample_Load(name, 0);
-        if (o->tail) {
-            N *n = new N(id, o->tail);
-            o->tail->next = n;
-            o->tail = n;
+        void *sample;
+        def->count = 0;
+        sample = SoundSample_Load(name, 0);
+        if (def->tail) {
+            SampleNode *n = new SampleNode(sample, def->tail);
+            def->tail->next = n;
+            def->tail = n;
         } else {
-            N *n = new N(id);
-            o->head = n;
-            o->tail = n;
+            SampleNode *n = new SampleNode(sample);
+            def->head = n;
+            def->tail = n;
         }
-        o->n++;
-        o->xc = xcValue;
-        o->x14 = x14Value;
-        o->xa = a;
-        o->x10 = c;
-        o->x18 = x18Value;
-        o->x1c = x1cValue;
-        o->x20 = x20Value;
-        o->x24 = x24Value;
-        o->x28 = x28Value;
-        o->f9.a = b != 0;
+        def->count++;
+        def->doppler = doppler;
+        def->priority = priority;
+        def->chance = chance;
+        def->flags = flags;
+        def->pitch_low = pitch_low;
+        def->pitch_high = pitch_high;
+        def->volume_low = volume_low;
+        def->volume = volume;
+        def->delay = delay;
+        def->b9 = op42 != 0;
     }
 }

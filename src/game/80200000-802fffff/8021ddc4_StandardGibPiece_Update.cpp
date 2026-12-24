@@ -34,32 +34,32 @@ struct M44 {
 
 struct O {
     char p0[0xf];
-    u8 xf;
+    u8 alpha;
     char p10[4];
-    M44 x14;
-    V3 x54;
+    M44 mtx;
+    V3 pos;
     char p60[4];
-    V3 x64;
+    V3 vel;
     char p70[0x74 - 0x70];
-    f32 x74, x78;
+    f32 scale, angle;
 };
 
 extern "C" f32 sda_m7528;
 extern "C" M44 *Matrix_from_euler(M44 *m, f32 a, f32 b, f32 c); /* catalogue name "fn", shared across entries */
 
 extern "C" void StandardGibPiece_Update(O *o, u8 flag, f32 dt) {
-    V3 v = o->x64;
+    V3 v = o->vel;
     v.x *= 0.97f;
     v.y -= 9.82f * sda_m7528;
     v.z *= 0.97f;
-    o->x64 = v;
-    o->x54 += v * dt;
+    o->vel = v;
+    o->pos += v * dt;
     M44 m;
-    Matrix_from_euler(&m, o->x78, o->x78, o->x78);
-    m.scale3(o->x74);
-    m.m[0][3] += o->x54.x;
-    m.m[1][3] += o->x54.y;
-    m.m[2][3] += o->x54.z;
-    o->x14 = m;
-    o->xf = flag;
+    Matrix_from_euler(&m, o->angle, o->angle, o->angle);
+    m.scale3(o->scale);
+    m.m[0][3] += o->pos.x;
+    m.m[1][3] += o->pos.y;
+    m.m[2][3] += o->pos.z;
+    o->mtx = m;
+    o->alpha = flag;
 }

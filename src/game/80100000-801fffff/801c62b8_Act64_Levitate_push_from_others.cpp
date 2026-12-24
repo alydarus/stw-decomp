@@ -54,7 +54,7 @@ struct V3 {
 };
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
-struct Walker { ActivityData base; char p10[0x54 - 0x10]; float x54; };
+struct Walker { ActivityData base; char p10[0x54 - 0x10]; float max_speed; };
 extern "C" {
 extern float D_80360434[4];
 extern u32 D_8038ca98[];
@@ -72,7 +72,7 @@ void Act64_Levitate_push_from_others(Walker *o, V3 *out) {
         sqrtInPlace(len);
         if (len < 4.5f) {
             sum += d * (strength * (4.5f - len)) / len;
-            if (o->x54 < 1.0f) o->x54 = 1.0f;
+            if (o->max_speed < 1.0f) o->max_speed = 1.0f;
         }
     }
     *out += sum * D_80360434[1];

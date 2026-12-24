@@ -31,11 +31,11 @@ struct Ctl {
         if (RefMap_Remove(&x70, e)) x11f4e0(e, 0);
     }
 };
-struct Obj { char p0[0x38]; u32 x38; char p3c[0x48 - 0x3c]; Ctl *x48; };
+struct Obj { char p0[0x38]; u32 alliance_group; char p3c[0x48 - 0x3c]; Ctl *target_acquire_area; };
 extern u32 D_8038ca98[];
 static inline u32 ally(u8 a, u8 b) { return (1u << a) & D_8038ca98[b]; }
 
 extern "C" void Ent_PURSUE_AREA_OnAllianceChanging(Obj *self, Ent *e, int, unsigned grp) {
-    if (ally(self->x38, grp)) return;
-    self->x48->remove_x70(e);
+    if (ally(self->alliance_group, grp)) return;
+    self->target_acquire_area->remove_x70(e);
 }

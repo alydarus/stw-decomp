@@ -22,13 +22,15 @@ static const char *const pre_802ff5b0[] = {
 "ballistas"
 };
 typedef unsigned int u32;
-typedef struct { int *arr; u32 cnt; } O;
-void BallistaArray_Allocate(O *, int, const char *);
-static inline void body(O *o, u32 z) {
+/* GC 8006901c puts ET_BALLISTA3 pointers into this array via 8018f2b4. */
+typedef struct Ballista3 Ballista3;
+typedef struct { Ballista3 **items; u32 count; } BallistaArray;
+void BallistaArray_Allocate(BallistaArray *, int, const char *);
+static inline void Clear(BallistaArray *array) {
     u32 i;
-    for (i = z; i < o->cnt; i++) o->arr[i] = z;
+    for (i = 0; i < array->count; i++) array->items[i] = 0;
 }
-void BallistaArray_Init(O *o, int a) {
-    BallistaArray_Allocate(o, a, "ballistas");
-    body(o, 0);
+void BallistaArray_Init(BallistaArray *array, int capacity) {
+    BallistaArray_Allocate(array, capacity, "ballistas");
+    Clear(array);
 }

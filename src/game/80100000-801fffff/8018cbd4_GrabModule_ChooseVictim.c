@@ -5,8 +5,8 @@
 typedef float f32;
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct { char p[0x2c]; Character *x2c; } B;
-typedef struct { char p[0x2c]; Character *x2c; B *x30; char p34[0xf8 - 0x34]; void *xf8; char pfc[0x11a - 0xfc]; s8 x11a; } A;
+typedef struct { char p[0x2c]; Character *target; } B;
+typedef struct { char p[0x2c]; Character *owner; B *navigator; char p34[0xf8 - 0x34]; void *victim; char pfc[0x11a - 0xfc]; s8 x11a; } A;
 extern void *sda_m7538;
 extern u8 Grid_RayBlocked(void *, V4 *, V4 *, int, f32, void *);
 extern void GrabModule_TryVictim(A *, Character *);
@@ -23,13 +23,13 @@ static inline void roty(V4 *v, f32 a) {
 static inline u8 chk(Character *e) { u8 r; if (e->health.muller_count_a >= e->health.stats->mullered_block_count || e->health.muller_count_b >= e->health.stats->totally_mullered_block_count) r = 1; else r = 0; return r; }
 void GrabModule_ChooseVictim(A *a, u8 flag) {
     u8 res = 0;
-    Character *e = a->x2c;
+    Character *e = a->owner;
     if (e->char_type == 9 && e->enemy_count != 0) {
         if (a->x11a > 4 || chk(e)) {
             if (e->health.dist_sq <= 25.0f) {
                 res = 1;
             } else {
-                Character *t = a->x30->x2c;
+                Character *t = a->navigator->target;
                 if (t) {
                     V4 off;
                     V4 p;
@@ -39,7 +39,7 @@ void GrabModule_ChooseVictim(A *a, u8 flag) {
                     p.y = e->pos.y;
                     p.z = e->pos.z;
                     p.w = e->pos.w;
-                    ang = atan2(t->pos.x - a->x2c->pos.x, t->pos.z - a->x2c->pos.z);
+                    ang = atan2(t->pos.x - a->owner->pos.x, t->pos.z - a->owner->pos.z);
                     off.x = 0.0f;
                     off.y = 4.0f;
                     off.z = 0.5f;
@@ -57,22 +57,22 @@ void GrabModule_ChooseVictim(A *a, u8 flag) {
         }
     }
     if (!res) {
-        if (a->xf8 == 0) {
-            int n = a->x2c->enemy_count;
+        if (a->victim == 0) {
+            int n = a->owner->enemy_count;
             int i;
             for (i = 0; i < n; i++) {
-                Character *q = a->x2c->enemies.items[i];
-                if (q != a->x30->x2c && q->activity.data.id == 0x20) GrabModule_TryVictim(a, q);
+                Character *q = a->owner->enemies.items[i];
+                if (q != a->navigator->target && q->activity.data.id == 0x20) GrabModule_TryVictim(a, q);
             }
         }
-        if (a->xf8 == 0) {
+        if (a->victim == 0) {
             int i;
-            int n = a->x2c->enemy_count;
+            int n = a->owner->enemy_count;
             for (i = 0; i < n; i++) {
-                Character *q = a->x2c->enemies.items[i];
-                if (q != a->x30->x2c && q->activity.data.id != 0x20) GrabModule_TryVictim(a, q);
+                Character *q = a->owner->enemies.items[i];
+                if (q != a->navigator->target && q->activity.data.id != 0x20) GrabModule_TryVictim(a, q);
             }
         }
     }
-    if (a->xf8 == 0 && flag && a->x30->x2c) GrabModule_TryVictim(a, a->x30->x2c);
+    if (a->victim == 0 && flag && a->navigator->target) GrabModule_TryVictim(a, a->navigator->target);
 }

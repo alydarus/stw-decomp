@@ -70,7 +70,7 @@ struct Leash {
 char pad0[0x27];
 u8 f27;
 char pad28[0x40 - 0x28];
-V4 off;
+V4 offset;
 f32 dist;
 f32 hy;
 };
@@ -110,12 +110,12 @@ else cls = 3;
 }
 extern "C" void LeashEye_hold_offset(Leash *t, const V4 *P, V4 *E) {
     if (t->f27 == 1) {
-        t->off = *E - *P;
-        t->off.y = 0.0f;
-        t->off *= 1.0f / My_sqrtf(t->off.z * t->off.z + (t->off.x * t->off.x + t->off.y * t->off.y));
+        t->offset = *E - *P;
+        t->offset.y = 0.0f;
+        t->offset *= 1.0f / My_sqrtf(t->offset.z * t->offset.z + (t->offset.x * t->offset.x + t->offset.y * t->offset.y));
         float dd[4];
         V3 *sc = (V3 *)dd;
-        *sc = t->off * t->dist;
+        *sc = t->offset * t->dist;
         *E = *P + *sc;
         E->y = t->hy + P->y;
     }

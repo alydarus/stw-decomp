@@ -45,20 +45,20 @@ struct In { f32 x, y, z, w, a; };
 struct S;
 struct O;
 struct O { virtual void o0(); virtual void o1(); virtual void o2(); virtual u8 f14(); };
-struct G { char p[0x60]; O *x60; char p64[0xa8 - 0x64]; u8 ba8; };
+struct G { char p[0x60]; O *wall_probe; char p64[0xa8 - 0x64]; u8 ba8; };
 struct S {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual u8 f34();
     char p4[4];
     u8 b8, b9, ba, bb;
     char pc[4];
     V4 pos;
-    G *x20;
+    G *camera;
     char p24[2];
     bool b26; u8 b27;
     V4 dir;
-    f32 x38, x3c;
+    f32 arm_dist, arm_height;
     char p40[0xec - 0x40];
-    char xec[0x170 - 0xec];
+    char probe[0x170 - 0xec];
     In last;
     u8 b184;
 };
@@ -106,24 +106,24 @@ extern "C" void LeashEye_Update(S *s, const In *in, V4 *out) {
     s->dir.z = d.z;
     s->dir.w = d.w;
     s->dir.y = sda2_m47d8;
-    s->x38 = My_sqrtf(s->dir.x * s->dir.x + s->dir.z * s->dir.z);
-    if (sda2_m47d8 == s->x38) {
+    s->arm_dist = My_sqrtf(s->dir.x * s->dir.x + s->dir.z * s->dir.z);
+    if (sda2_m47d8 == s->arm_dist) {
         s->dir.x = (f32)sin(in->a);
         s->dir.z = (f32)cos(in->a);
-        s->x38 = sda2_m47a0;
-        s->x3c = s->pos.y - in->y;
+        s->arm_dist = sda2_m47a0;
+        s->arm_height = s->pos.y - in->y;
     } else {
-        f32 inv = sda2_m47a0 / s->x38;
+        f32 inv = sda2_m47a0 / s->arm_dist;
         s->dir.x = s->dir.x * inv;
         s->dir.z = s->dir.z * inv;
-        s->x3c = s->pos.y - in->y;
+        s->arm_height = s->pos.y - in->y;
     }
     s->b8 = s->b9 = s->ba = s->bb = 0;
-    if (!s->f34() && !s->x20->ba8) fn_801f1b04(s, (In *)in, out);
-    if (s->x20->ba8) LeashEye_update_turn(s, (In *)in, out);
+    if (!s->f34() && !s->camera->ba8) fn_801f1b04(s, (In *)in, out);
+    if (s->camera->ba8) LeashEye_update_turn(s, (In *)in, out);
     if (s->f34()) fn_801f1b64(s, (In *)in, out);
-    Probe_Update(s->xec, (In *)in, out);
-    if (!s->b26 && s->x20->x60->f14()) s->b27 = 0;
+    Probe_Update(s->probe, (In *)in, out);
+    if (!s->b26 && s->camera->wall_probe->f14()) s->b27 = 0;
     else if (s->b26) s->b27 = 1;
     LeashEye_hold_offset(s, (In *)in, out);
     if (D_803a64dc.b69 || s->b184) LeashEye_update_debug_edit(s);

@@ -29,16 +29,16 @@ extern char D_8035B330[];
 extern void PtrArray_Alloc_character_b(CharacterList *list, int capacity, const char *);
 extern FormationArea *EntityManager_get_entity_mapped(void *manager, int id);
 
-static inline void clear(Ent_TARGET_ACQUIRE_AREA *area, int zero) {
+static inline void clear(Ent_TARGET_ACQUIRE_AREA *area) {
     u32 i;
     area->characters.reset = 1;
-    area->characters.count = zero;
-    for (i = zero; i < area->characters.capacity; i++) area->characters.items[i] = (Character *)zero;
+    area->characters.count = 0;
+    for (i = 0; i < area->characters.capacity; i++) area->characters.items[i] = 0;
 }
 
 void Ent_TARGET_ACQUIRE_AREA_resolve(Ent_TARGET_ACQUIRE_AREA *area) {
     FormationArea *formation = EntityManager_get_entity_mapped(D_8035B330, area->formation_area_id);
     area->formation_area = formation;
     PtrArray_Alloc_character_b(&area->characters, formation->capacity, 0);
-    clear(area, 0);
+    clear(area);
 }

@@ -16,9 +16,9 @@ typedef struct P {
     char p48[8];
     u8 clo[4];      /* 0x50 */
     u8 chi[4];      /* 0x54 */
-    u8 x58, x59;
+    u8 life_low, life_high;
     char p5a[2];
-    u16 x5c, x5e;
+    u16 size_low, size_high;
 } P;
 typedef struct O {
     V3 pos;         /* 0x0 */
@@ -27,8 +27,8 @@ typedef struct O {
     char p2c[4];
     float x30;
     u8 col[4];      /* 0x34 */
-    u16 x38;
-    u8 x3a, x3b;
+    u16 size;
+    u8 life, life0;
 } O;
 typedef struct C { char p0[3]; u8 x3; } C;
 extern char sda_m6630;
@@ -41,8 +41,8 @@ static inline int rnd(float x) {
     return (int)(x - 0.5f);
 }
 void SpriteStyle_Randomise(O *o, const P *p, const V3 *q, const C *c) {
-    o->x3a = o->x3b = Rng_range(&sda_m6630, p->x58, p->x59);
-    o->x38 = Rng_range(&sda_m6630, p->x5c, p->x5e);
+    o->life = o->life0 = Rng_range(&sda_m6630, p->life_low, p->life_high);
+    o->size = Rng_range(&sda_m6630, p->size_low, p->size_high);
     {
         o->x30 = p->x40 + (p->x44 - p->x40) * Rng_float(&sda_m6630);
     }

@@ -6,7 +6,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x30c - 0x20]; Bits8 state30c; } T;
-typedef struct { ActivityData base; V4 x10; T *x20; char p24[0x18]; float x3c; char p40[8]; Bits8 x48; } O;
+typedef struct { ActivityData base; V4 goal; T *target; char p24[0x18]; float distance; char p40[8]; Bits8 flags48; } O;
 extern double cos(double);
 extern double sin(double);
 static inline void set4(V4 *d, float x, float y, float z, float w) {
@@ -16,24 +16,24 @@ static inline void set4(V4 *d, float x, float y, float z, float w) {
     d->w = w;
 }
 static inline void calc(O *o, T *t, float r, float k, float s, float c, float w) {
-    set4(&o->x10, t->pos_x + (r * s + k * c), t->pos_y + k, t->pos_z + (r * -c + k * s), w);
+    set4(&o->goal, t->pos_x + (r * s + k * c), t->pos_y + k, t->pos_z + (r * -c + k * s), w);
 }
 static inline void cp(V4 *d, O *o) {
-    d->x = o->x10.x;
-    d->y = o->x10.y;
-    d->z = o->x10.z;
-    d->w = o->x10.w;
+    d->x = o->goal.x;
+    d->y = o->goal.y;
+    d->z = o->goal.z;
+    d->w = o->goal.w;
 }
 void Act1a_Charge_get_goal(O *o, V4 *out) {
-    if (o->x48.b0) {
-        T *t = o->x20;
+    if (o->flags48.b0) {
+        T *t = o->target;
         if (t != 0 && !t->state30c.b2) {
-            float r = o->x3c;
+            float r = o->distance;
             float a = o->base.owner->yaw;
             float s = cos(a);
             float c = sin(a);
             float w;
-            calc(o, o->x20, r, 0.0f, s, c, w);
+            calc(o, o->target, r, 0.0f, s, c, w);
         }
         cp(out, o);
         return;

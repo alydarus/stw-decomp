@@ -43,14 +43,14 @@ typedef struct
 typedef struct 
 {
   ActivityData base; char p10[0x20 - 0x10];
-  H *x20;
-  u32 x24;
-  char x28[4];
-  void *x2c;
+  H *target;
+  u32 target_uid;
+  char sound[4];
+  void *sound_def;
   char p30[0x38 - 0x30];
-  int x38;
+  int step;
   char p3c[0x44 - 0x3c];
-  u32 x44;
+  u32 event;
   u8 f80 : 1;
   u8 f40 : 1;
 } O;
@@ -63,12 +63,12 @@ void SoundSystem_PlayFootstep(Character *, int);
 void MinataurSnorts_Add(char *, Character *);
 inline static u8 chk(O *o)
 {
-  H *h = o->x20;
+  H *h = o->target;
   if (h == 0)
     return 0;
-  if (o->x24 != h->uid)
+  if (o->target_uid != h->uid)
   {
-    o->x20 = 0;
+    o->target = 0;
     return 0;
   }
   return 1;
@@ -78,15 +78,15 @@ void Act1a_Charge_Update(O *o)
 {
   f32 w;
   Character *x;
-  if (o->x2c)
+  if (o->sound_def)
   {
-    FxHandle_update(o->x28, (char *) &o->base.owner->pos);
+    FxHandle_update(o->sound, (char *) &o->base.owner->pos);
   }
   if ((!chk(o)) && o->f80)
   {
-    o->x38 = 2;
+    o->step = 2;
   }
-  switch (o->x38)
+  switch (o->step)
   {
     case 2:
       break;
@@ -110,9 +110,9 @@ void Act1a_Charge_Update(O *o)
     q = x->anim.skeleton;
     e = q->a[x->anim.clip_id];
     k = &e->k;
-    if ((k->lo == 5) && (o->x44 < k->n))
+    if ((k->lo == 5) && (o->event < k->n))
     {
-      u32 i = o->x44;
+      u32 i = o->event;
       if (x->anim.time >= (0.05f * k->ent[i].t))
       {
         switch (k->ent[i].type)
@@ -195,7 +195,7 @@ void Act1a_Charge_Update(O *o)
 
         }
 
-        o->x44++;
+        o->event++;
       }
     }
   }

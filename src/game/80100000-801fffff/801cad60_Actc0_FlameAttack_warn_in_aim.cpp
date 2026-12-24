@@ -25,16 +25,16 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 struct N { char p[0xc]; f32 x; char p10[0xc]; f32 y; char p20[0xc]; f32 z; char p30[0x10]; };
-struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map; char p625[8]; u8 x62d; };
+struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map; char p625[8]; u8 bone_map9; };
 struct Cell { char p0[0x100]; Character *first; };    /* cell of the collision grid, as in 80071d2c */
 struct B65 { u8 a : 6, f : 1, g : 1; };
-struct SteeringHelper { char p[0x65]; B65 x65; };
+struct SteeringHelper { char p[0x65]; B65 flags65; };    /* match/steering_helper.h */
 struct F233 { u8 a : 1, f : 1, r : 6; };
 /* functions of this file on the shared Character */
 struct E : Character {
     int Team() const { return alliance_group; }
 };
-struct O { ActivityData base; Character *target; char p14[0x28 - 0x14]; f32 x28; };
+struct O { ActivityData base; Character *target; char p14[0x28 - 0x14]; f32 reach; };    /* out of is_fire_lane_clear 801ca6f4: where the wall is, -1 none */
 extern "C" {
 extern f32 D_804782E0[];
 
@@ -83,7 +83,7 @@ static inline N *curn(Character *e) {
     u8 i;
     if (!y) i = 0;
     else {
-        i = y->x62d;
+        i = y->bone_map9;
         if (i >= y->bone_count) i = y->bone_map;
     }
     return &b[(signed char)i];
@@ -134,7 +134,7 @@ void Actc0_FlameAttack_warn_in_aim(O *o) {
             for (e = list[i]->first; e != 0; e = e->link.next) {
                 if (e != o->base.owner && !e->flags233.b1) {
                     V4 v(e->pos.x - p.x, e->pos.y - p.y, e->pos.z - p.z);
-                    f32 r = o->x28;
+                    f32 r = o->reach;
                     f32 d2 = v.len2();
                     if ((!(r > 0.0f) || !(d2 > r * r)) && d2 < 81.0f) {
                         f32 l = My_sqrtf(d2);
@@ -152,7 +152,7 @@ void Actc0_FlameAttack_warn_in_aim(O *o) {
                                     }
                                 }
                             } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {
-                                cc->steering->x65.f = 1;
+                                cc->steering->flags65.f = 1;
                             }
                         }
                     }

@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct S { ActivityData base; char p10[0x18 - 0x10]; Character *x18; } S;
+typedef struct S { ActivityData base; char p10[0x18 - 0x10]; Character *target; } S;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void CombatActivity_SetState1(S *);
@@ -52,7 +52,7 @@ void Act2b_SweepAttack_AnimEnded(S *s) {
             CombatActivity_SetState1(s);
             setanim(s->base.owner, 0x43, 1);
         } else {
-            if (s->x18 && ((void *)s->x18->combat_mgr)) CombatManager_PostAttacked(((void *)s->x18->combat_mgr), e);
+            if (s->target && ((void *)s->target->combat_mgr)) CombatManager_PostAttacked(((void *)s->target->combat_mgr), e);
             Act2b_SweepAttack_set_goal_ahead(s);
             CombatActivity_SetState2(s);
             setanim(s->base.owner, 0x45, 1);

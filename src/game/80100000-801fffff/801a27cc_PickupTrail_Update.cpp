@@ -35,17 +35,17 @@ struct E {
     void SetColor(u8 r, u8 g, u8 b, u8 a) { C4 *c = (C4 *)((char *)buf->c + h * (int)sizeof(C4)); c->r = r; c->g = g; c->b = b; c->a = a; }
 };
 
-typedef struct T { char p0[0x18]; V4 *x18; } T;
-typedef struct P { char p0[0xc]; char xc[4]; } P;
+typedef struct T { char p0[0x18]; V4 *pos; } T;
+typedef struct P { char p0[0xc]; char pages[4]; } P;
 typedef struct O {
-    P *x0;
+    P *sprites;
     char p4[4];
-    int x8;
+    int alive;
     char pc[0x8c - 0xc];
     s8 life[64];
     E *tab[64];
     V4 pos;
-    T *x1dc;
+    T *followed;
     E *Get(u32 i) const { return tab[i]; }
 } O;
 extern double __frsqrte(double);
@@ -90,7 +90,7 @@ inline void V4::Normalize() { float k = 1.0f / Len(); Scale(k); }
 inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline float Per(float a, int n) { float r = a / (float)n; return r; }
 extern "C" void PickupTrail_Update(O *o, u8 flag) {
-    V4 *tp = o->x1dc->x18;
+    V4 *tp = o->followed->pos;
     u32 raw;
     int n;
     V4 d = *tp - o->pos;
@@ -128,11 +128,11 @@ extern "C" void PickupTrail_Update(O *o, u8 flag) {
             for (; slot < 64; slot++) {
                 E *e = o->Get(slot);
                 if (e->Free()) {
-                    PageTable_AddUse(o->x0->xc, e);
+                    PageTable_AddUse(o->sprites->pages, e);
                     px += sx;
                     py += sy;
                     pz += sz;
-                    o->x8++;
+                    o->alive++;
                     e->SetPos(px, py, pz);
                     e->SetW(wv);
                     e->SetKind(0);
@@ -149,7 +149,7 @@ extern "C" void PickupTrail_Update(O *o, u8 flag) {
         o->pos.w = pw;
     }
     if (flag) {
-        int left = o->x8;
+        int left = o->alive;
         u32 slot;
         for (slot = 0; slot < 64 && left != 0; slot++) {
             E *e = o->Get(slot);
@@ -158,8 +158,8 @@ extern "C" void PickupTrail_Update(O *o, u8 flag) {
                 left--;
                 if (--*(s8 *)((char *)o->life + slot * (int)sizeof(s8)) <= 0) {
                     v->w.i = 0xffffffff;
-                    PageTable_RemoveUse(o->x0->xc, e);
-                    o->x8--;
+                    PageTable_RemoveUse(o->sprites->pages, e);
+                    o->alive--;
                 } else {
                     union { int i; float f; } packed;
                     int *n = &packed.i;

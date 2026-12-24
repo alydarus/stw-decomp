@@ -33,7 +33,7 @@ struct T80205df0 {
     u8 x1;
     int x4;
     A80205df0 x8;
-    u32 x10;
+    u32 count;
     void xf8030(u32 i);
 };
 
@@ -59,14 +59,14 @@ extern "C" void Mark__7LoadLogFPCc(T80205df0 *o, char *name) {
         o->x8[0].x0 = D_80305e70 + 0x1a3;
         o->x8[0].x8 = 0;
         o->xf8030(0);
-        o->x10++;
+        o->count++;
     }
-    if (o->x10 >= 50) {
+    if (o->count >= 50) {
         return;
     }
-    o->x8[o->x10].x0 = name;
-    o->x8[o->x10].x4 = 0;
-    o->x8[o->x10].x8 = o->x8[o->x10].x4 - o->x8[o->x10 - 1].x4;
-    o->xf8030(o->x10);
-    o->x10++;
+    o->x8[o->count].x0 = name;
+    o->x8[o->count].x4 = 0;
+    o->x8[o->count].x8 = o->x8[o->count].x4 - o->x8[o->count - 1].x4;
+    o->xf8030(o->count);
+    o->count++;
 }

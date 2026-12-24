@@ -1,5 +1,5 @@
 /* 801f279c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LeashEye_draw_debug; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* Names: the camera orbit as in 801f3bb0. */
+/* Names: the camera orbit as in match/camera_orbit.h; transition after the text below. */
 //CPP
 #include "match/ctx.h"
 
@@ -54,16 +54,17 @@ typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 :
 typedef struct { u8 x0; F8 f1; char p2[10]; } Pad;
 typedef struct { char p[0xa4]; int **xa4; } Cfg;
 typedef struct { u8 f80 : 1; u8 f40 : 1; u8 f20 : 1; u8 rest : 5; } BF;
-typedef struct { char p0[0x84]; int x84; float x88; u8 x8c, x8d, x8e, x8f; float x90; float x94; float x98; char p9c[4]; int xa0; int xa4; BF xa8; } Pan;
+/* a line of text on the screen, the class of 80074950; width is that of the frame buffer */
+typedef struct { char p0[0x84]; int text_id; float size; u8 r, g, b, a; float x; float y; float z; char p9c[4]; int width; int time; BF flags; } Pan;
 typedef struct { char p[0x66]; u8 x66; char p67[0x6f - 0x67]; u8 x6f; } Fl;
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual u8 f14(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual u8 f34();
 };
-typedef struct { char p[0x5c]; Obj *x5c; Obj *x60; } Sub;
+typedef struct { char p[0x5c]; Obj *transition; Obj *probe; } Sub;
 typedef struct {
-    char p[0x20]; Sub *camera; char p24[0x28 - 0x24]; f32 x28, x2c, x30; char p34[4]; f32 x38, x3c; f32 x40, x44, x48; char p4c[4];
-    f32 x50, x54; char p58[0xbc - 0x58]; f32 pivot_x;
+    char p[0x20]; Sub *camera; char p24[0x28 - 0x24]; f32 arm_x, arm_y, arm_z; char p34[4]; f32 arm_dist, arm_height; f32 pos_arm_x, pos_arm_y, pos_arm_z; char p4c[4];
+    f32 pos_arm_dist, pos_arm_height; char p58[0xbc - 0x58]; f32 pivot_x;
 } O;
 extern "C" Fl D_803a64dc;
 /* each panel follows the 0xc bytes of its destructor record; 801f3258 sets up the first three (803cc9b4, 803cca6c, 803ccb24), init() the last */
@@ -83,23 +84,23 @@ extern "C" void __register_global_object(Pan *, void *, char *);
 extern "C" void __dt__4LineFv(void);
 extern "C" void Ramp_set_by_x(f32 *, f32, f32, f32);
 static inline void init(Pan *p, char *chain) {
-    p->xa8.f80 = 0;
-    p->x90 = 10.0f;
-    p->x94 = 10.0f;
-    p->x84 = -1;
-    p->x8c = 0x7f;
-    p->x8d = 0x7f;
-    p->x8e = 0x7f;
-    p->x8f = 0x80;
-    p->xa4 = 0x1e;
-    p->x98 = 0.0f;
-    p->x88 = 15.0f;
-    p->xa0 = sda_m7ff4;
-    p->xa8.f20 = 0;
-    p->xa8.f40 = 1;
-    p->x90 = 10.0f;
-    p->x94 = 430.0f;
-    p->xa4 = 0x1e;
+    p->flags.f80 = 0;
+    p->x = 10.0f;
+    p->y = 10.0f;
+    p->text_id = -1;
+    p->r = 0x7f;
+    p->g = 0x7f;
+    p->b = 0x7f;
+    p->a = 0x80;
+    p->time = 0x1e;
+    p->z = 0.0f;
+    p->size = 15.0f;
+    p->width = sda_m7ff4;
+    p->flags.f20 = 0;
+    p->flags.f40 = 1;
+    p->x = 10.0f;
+    p->y = 430.0f;
+    p->time = 0x1e;
     __register_global_object(p, __dt__4LineFv, chain);
 }
 static inline float clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
@@ -113,16 +114,16 @@ static inline bool Held5(int pad) { return D_80385970[pad].f1.b5 && D_80385940[p
 extern "C" void LeashEye_draw_debug(O *o);
 void LeashEye_draw_debug(O *o) {
     if (D_803a64dc.x66) {
-        int trans = o->camera->x5c->f34() ? 1 : 0;
-        u8 clip = o->camera->x60->f14();
+        int trans = o->camera->transition->f34() ? 1 : 0;
+        u8 clip = o->camera->probe->f14();
         DebugLine_Print(&clipPanel, "clip:%d  trans:%d", clip ? 1 : 0, trans);
         {
-            f32 y = o->x3c, x = o->x38;
-            DebugLine_Print(&aPanel, "A y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->x28, o->x2c, o->x30);
+            f32 y = o->arm_height, x = o->arm_dist;
+            DebugLine_Print(&aPanel, "A y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->arm_x, o->arm_y, o->arm_z);
         }
         {
-            f32 y = o->x54, x = o->x50;
-            DebugLine_Print(&dPanel, "D y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->x40, o->x44, o->x48);
+            f32 y = o->pos_arm_height, x = o->pos_arm_dist;
+            DebugLine_Print(&dPanel, "D y:%3.3f xz:%3.3f d:%3.3f vec:%3.3f %1.1f %3.3f", y, x, My_sqrtf(x * x + y * y), o->pos_arm_x, o->pos_arm_y, o->pos_arm_z);
         }
     }
     if (D_803a64dc.x6f) {

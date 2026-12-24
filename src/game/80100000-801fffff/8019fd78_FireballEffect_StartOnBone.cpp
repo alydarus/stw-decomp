@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Starts an effect at the place of its owner; same class as the clean 8019fe6c, here with x14 / x18 given and no settings.
+/* Starts an effect at the place of its owner; same class as the clean 8019fe6c, here with owner / bone given and no settings.
  * ORIGINAL READS UNSET VALUE: the w of the box corner is never set, the DOL stores f31 there (8019fe20), as 8019fe6c
  * does at 801a0094. Fix for a PC port: set it to 0.
  */
@@ -21,8 +21,8 @@ struct Effect {
     int mode;
     char pc[4];
     void *settings;
-    void *x14;
-    int x18;
+    void *owner;
+    int bone;
     char p1c[0x324 - 0x1c];
     V4 corner;
     f32 sizeX, sizeY, sizeZ;
@@ -56,8 +56,8 @@ void FireballEffect_StartOnBone(Effect *o, void *a, int b, int mode)
     V4 p;
     V4 t;
     o->mode = mode;
-    o->x14 = a;
-    o->x18 = b;
+    o->owner = a;
+    o->bone = b;
     o->settings = 0;
     o->x0 = 0;
     FireballEffect_ClearFireCount(o);

@@ -4,11 +4,13 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+
+/* a sprite sheet: SpriteSheet_GetFrameRect 8019a8f8 divides by columns, SpriteStore_AllocSprite 8019a390 looks for the key */
+typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 x16; u16 x18; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct {
-    char p0[4]; int x4; int x8; char *xc; void **x10; char x14[0x1c];
-    u8 x30; char p31[3]; void *x34; u16 x38; u16 x3a; float x3c; float x40; u16 x44; u16 x46; u16 x48;
+    char p0[4]; int capacity; int used; char *pool; void **item; char sprites[0x1c];
+    Rec sheet;
 } O;
 extern char *sda13_m7d80;
 extern char D_8032ea10[0x40];
@@ -35,42 +37,42 @@ void PriestessBallPool_Init(O *o, int key, const Cfg *cfg) {
     i = 0;
     pn = &sda13_m7d80;
     for (; i < cnt; i++) {
-        if (stricmp(recs[i].a4, *pn) == 0) {
+        if (stricmp(recs[i].name, *pn) == 0) {
             Rec *r = &cfg->recs[i];
-            o->x30 = r->a0;
-            o->x34 = r->a4;
-            o->x38 = r->a8;
-            o->x3a = r->aa;
-            o->x3c = r->ac;
-            o->x40 = r->a10;
-            o->x44 = r->a14;
-            o->x46 = r->a16;
-            o->x48 = r->a18;
+            o->sheet.x0 = r->x0;
+            o->sheet.name = r->name;
+            o->sheet.columns = r->columns;
+            o->sheet.rows = r->rows;
+            o->sheet.cell_u = r->cell_u;
+            o->sheet.cell_v = r->cell_v;
+            o->sheet.key = r->key;
+            o->sheet.x16 = r->x16;
+            o->sheet.x18 = r->x18;
             break;
         }
     }
-    PriestessPagePool_Init(o->x14, key, &o->x30);
-    o->x8 = 0;
-    o->x4 = (u16)key;
-    n = o->x4;
-    if (o->xc) {
-        __destroy_new_array(o->xc, PriestessBall_dtor);
-        o->xc = 0;
+    PriestessPagePool_Init(o->sprites, key, &o->sheet);
+    o->used = 0;
+    o->capacity = (u16)key;
+    n = o->capacity;
+    if (o->pool) {
+        __destroy_new_array(o->pool, PriestessBall_dtor);
+        o->pool = 0;
     }
     if (n) {
         void *m = Memory_Alloc(n * 0x1a98 + 0x10, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
-        o->xc = __construct_new_array(m, (char *)PriestessBall_ctor, PriestessBall_dtor, 0x1a98, n);
+        o->pool = __construct_new_array(m, (char *)PriestessBall_ctor, PriestessBall_dtor, 0x1a98, n);
     }
-    n2 = o->x4;
-    if (o->x10) {
-        Memory_Free(o->x10);
-        o->x10 = 0;
+    n2 = o->capacity;
+    if (o->item) {
+        Memory_Free(o->item);
+        o->item = 0;
     }
     if (n2) {
-        o->x10 = Memory_Alloc(n2 * 4, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
     }
-    for (k = 0; k < o->x4; k++) {
-        PriestessBall_Init(o->xc + k * 0x1a98, k, o->x14, &o->x30);
-        o->x10[k] = o->xc + k * 0x1a98;
+    for (k = 0; k < o->capacity; k++) {
+        PriestessBall_Init(o->pool + k * 0x1a98, k, o->sprites, &o->sheet);
+        o->item[k] = o->pool + k * 0x1a98;
     }
 }

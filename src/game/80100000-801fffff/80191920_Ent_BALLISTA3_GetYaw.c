@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x110];
-    f32 x110;
+    f32 yaw;
 } Object_80191920;
 
 f32 Ent_BALLISTA3_GetYaw(Object_80191920 *p) {
-    return p->x110;
+    return p->yaw;
 }

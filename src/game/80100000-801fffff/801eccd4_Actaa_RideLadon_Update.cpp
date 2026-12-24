@@ -21,21 +21,21 @@ static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y 
 typedef struct Skeleton 
 {
   int x0;
-  int x4;
+  int bone_count;
   char p8[0x624 - 8];
-  u8 b[0x10];
+  u8 bone_map[0x10];
 } Skeleton;
 typedef struct 
 {
   ActivityData activity; char p10[0x14 - 0x10];
-  Character *x14;
+  Character *ladon;
   char p18[4];
-  u8 x1c;
+  u8 shooting;
   char p1d[3];
-  unsigned int x20;
-  int x24;
-  int x28;
-  V4 x2c;
+  unsigned int action;
+  int shots;
+  int wait;          /* frames to the next shot */
+  V4 seat;           /* bone 6 of the Ladon */
 } E;
 extern "C" {
 extern M44 D_803cc7d0;
@@ -61,9 +61,9 @@ inline static M44 *Bone(Character *o, int k)
   u8 i;
   if (o->anim.skeleton == 0)
     return &D_803cc7d0;
-  i = o->anim.skeleton->b[k];
-  if (i >= o->anim.skeleton->x4)
-    i = o->anim.skeleton->b[0];
+  i = o->anim.skeleton->bone_map[k];
+  if (i >= o->anim.skeleton->bone_count)
+    i = o->anim.skeleton->bone_map[0];
   return &o->anim.bone_matrices[i];
 }
 
@@ -96,18 +96,18 @@ extern "C" void Actaa_RideLadon_Update(E *e)
   V4 p;
   V4 q;
   V4 s;
-  float uw;   /* ORIGINAL READS UNSET VALUE: never written, stored to e->x2c.w and v.w below (fix for PC port) */
+  float uw;   /* ORIGINAL READS UNSET VALUE: never written, stored to e->seat.w and v.w below (fix for PC port) */
   V4 *pp = &p;   /* p and q are accessed only through these pointers */
   V4 *pq = &q;
-  if (e->x14->flags233.b1) {
+  if (e->ladon->flags233.b1) {
     Character_MarkInactive(e->activity.owner);
     return;
   }
-  if (e->x14->flags239.b5) {
+  if (e->ladon->flags239.b5) {
     V4 r;
     Character *o;
     e->activity.owner->flags239.b5 = 1;
-    c = *Bone(e->x14, 6);
+    c = *Bone(e->ladon, 6);
     c.m[0][3] = sda2_m4978;
     c.m[1][3] = sda2_m4978;
     c.m[2][3] = sda2_m4978;
@@ -131,39 +131,39 @@ extern "C" void Actaa_RideLadon_Update(E *e)
     Matrix_multiply(&b, &c, &a);
     a = b;
     Pos(&r, &a);
-    Pos(pq, Bone(e->x14, 6));
+    Pos(pq, Bone(e->ladon, 6));
     d = *pq - r;   /* ORIGINAL READS UNSET VALUE: V4(x,y,z) ctor leaves .w unset, copied to d.w (DOL stfs f31 0x54(r1), f31 never written) */
     SetMoveGoal__8ActivityFRC4Vec4(e, &d);
   } else {
     Character *o;
     float f;
     e->activity.owner->flags239.b5 = 0;
-    f = e->x14->yaw;
+    f = e->ladon->yaw;
     o = e->activity.owner;
     if (o->yaw != f) o->yaw_changed = 1;
     o->yaw = f;
-    Pos(&s, Bone(e->x14, 6));
+    Pos(&s, Bone(e->ladon, 6));
     SetMoveGoal__8ActivityFRC4Vec4(e, &s);
   }
-  Pos(&e->x2c, Bone(e->x14, 6));
-  e->x2c.w = uw;
-  if (e->x1c && e->x28 <= 0) {
+  Pos(&e->seat, Bone(e->ladon, 6));
+  e->seat.w = uw;
+  if (e->shooting && e->wait <= 0) {
     if (!sda13_m673c) {
       sda13_m6740 = 10;
       sda13_m673c = 1;
     }
     Pos(&v, Bone(e->activity.owner, 9));
     v.w = uw;
-    if (e->x20) return;
+    if (e->action) return;
     if (Character_SetHeldMissile(e->activity.owner, 0x20) != -1) {
       SoundEvents_PlayOnCharacter(D_803af484, 0x8b, e->activity.owner);
       HomingFireballs_Launch(D_803c76ec + 0xac4, &v, e->activity.owner, sda13_m7708);
-      e->x24--;
+      e->shots--;
     }
-    e->x1c = e->x24 != 0;
-    e->x28 = sda13_m6740;
+    e->shooting = e->shots != 0;
+    e->wait = sda13_m6740;
     e->activity.owner->loaded = 0;
   } else {
-    e->x28--;
+    e->wait--;
   }
 }
