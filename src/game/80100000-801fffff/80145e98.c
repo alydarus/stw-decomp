@@ -4,8 +4,8 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
-typedef struct { char p[0x2a]; u16 x2a[10]; u8 x3e[10]; float x48[10]; float x70[10]; } T;
-typedef struct { char p[0x2c]; Character *x2c; void *x30; char p34[0x64 - 0x34]; Bits8 f64; char p65[0x78 - 0x65]; u8 x78; Bits8 f79; u8 x7a; u8 x7b; char p7c[4]; float x80; float x84; float x88; s8 x8c; } O;
+typedef struct { char p[0x2a]; u16 flags[10]; u8 order[10]; float range[10]; float impact_time[10]; } T;    /* attack table, 800e8bf0 */
+typedef struct { char p[0x2c]; Character *host; void *targets; char p34[0x64 - 0x34]; Bits8 flags64; char p65[0x78 - 0x65]; u8 select_state; Bits8 flags79; u8 walk_pos; u8 chosen_attack; char p7c[4]; float best_score; float attack_range; float attack_impact_time; s8 rolled_attack; } O;    /* melee_module.h */
 extern char sda_m6630;
 extern float Rng_float(char *);
 extern void MeleeModule_set_state(O *, int);
@@ -22,34 +22,34 @@ u8 fn_80145e98(O *o, T *t) {
     u8 k;
     float v;
     u8 neg;
-    if (o->x78 == 1) {
-        if (o->x2c->health.dist_sq < 25.0f && Rng_float(&sda_m6630) < 0.20000000298023224f) {
+    if (o->select_state == 1) {
+        if (o->host->health.dist_sq < 25.0f && Rng_float(&sda_m6630) < 0.20000000298023224f) {
             MeleeModule_set_state(o, 0x12);
         }
         return 2;
     }
-    o->f79.b2 = 1;
-    if (o->x78 == 1) {
-        c = o->x8c;
+    o->flags79.b2 = 1;
+    if (o->select_state == 1) {
+        c = o->rolled_attack;
     } else {
-        c = t->x3e[o->x7a];
-        if (c == o->x8c) c = t->x3e[0];
+        c = t->order[o->walk_pos];
+        if (c == o->rolled_attack) c = t->order[0];
     }
     k = c;
-    if (chk(t->x2a[k])) {
-        if (!o->f64.b5) goto fail;
+    if (chk(t->flags[k])) {
+        if (!o->flags64.b5) goto fail;
         if (c != 9) goto fail;
     }
-    v = TargetModule_score_attack(o->x30, c, t);
+    v = TargetModule_score_attack(o->targets, c, t);
     neg = v < 0.0f;
     if (neg) v = -v;
-    if (!(v < o->x80) && o->x78 != 1) goto fail;
-    o->x80 = v;
-    o->x7b = c;
-    o->f79.b3 = neg;
-    o->f79.b4 = r = 1;
-    o->x84 = t->x48[k];
-    o->x88 = t->x70[k];
+    if (!(v < o->best_score) && o->select_state != 1) goto fail;
+    o->best_score = v;
+    o->chosen_attack = c;
+    o->flags79.b3 = neg;
+    o->flags79.b4 = r = 1;
+    o->attack_range = t->range[k];
+    o->attack_impact_time = t->impact_time[k];
     if (v < 1.0000100135803223f) {
 ret:
         return r;

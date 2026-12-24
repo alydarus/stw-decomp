@@ -35,7 +35,7 @@ struct Slot {
 struct Vol { char p0[0x40]; };
 struct Hit { char p0[0x1c]; Vol vol; };
 struct Pickup {
-    Bank *bank; V3 pos; void *x10; Slot *slot; u32 x18; f32 frame; V4 lo; V3 size; char p3c[4]; f32 x40;
+    Bank *bank; V3 pos; void *index; Slot *slot; u32 handle; f32 frame; V4 lo; V3 size; char p3c[4]; f32 fade;
 };
 extern "C" {
 extern Hit D_803849c8;
@@ -50,7 +50,7 @@ static inline f32 bits(const u32 &v) { return *(const f32 *)&v; }
 void *TorchEffect_Start(Pickup *o, const V3 *p, f32 scale)
 {
     o->pos = *p;
-    DistanceFade_Update(&o->x40, &o->pos, &D_803849c8.vol);
+    DistanceFade_Update(&o->fade, &o->pos, &D_803849c8.vol);
     o->lo = V4(o->pos.x - 4.0f, o->pos.y - 4.0f, o->pos.z - 4.0f);
     o->size.x = 8.0f;
     o->size.y = 8.0f;
@@ -67,5 +67,5 @@ void *TorchEffect_Start(Pickup *o, const V3 *p, f32 scale)
         s->angle(i).a = 0;
         o->frame = (f32)(u32)Rng_range(&sda_m6630, 0, 15);
     }
-    return o->x10;
+    return o->index;
 }

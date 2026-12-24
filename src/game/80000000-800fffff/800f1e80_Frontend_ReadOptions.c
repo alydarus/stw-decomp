@@ -1,7 +1,7 @@
 /* 800f1e80 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Frontend_ReadOptions */
 #include "match/ctx.h"
-/* Reads the controller set-up of profile o into the global table: option bytes by id, then the 7 button rows
-   (three columns at 0x53, the last one at 0x4c). The table is stored through setters with an unsigned index: the DOL keeps
+/* Reads the controller set-up of profile o into the global table: option bytes by id, then the 7 high scores
+   (three letters of the name at 0x53, the level at 0x4c; 800f21b8 shows them). The table is stored through setters with an unsigned index: the DOL keeps
    the row apart from the option number (mr r26, r27 at 0x800f2034). */
 #include "match/ctx.h"
 typedef unsigned char u8;
@@ -33,8 +33,8 @@ typedef struct {
     u16 xOffset, yOffset;
     u8 subtitles, tutorial, camera_axes, aim_inverted, vibration;    /* 800d6060 */
     char p2d[0x1f];
-    u8 x4c[7];
-    u8 x53[0x15];
+    u8 high_score_levels[7];
+    u8 high_score_names[0x15];
     u8 x68;
     u8 master_options[0x19];    /* 8006b3f4 */
     u8 level_secrets[0x2a];     /* 8017896c */
@@ -52,8 +52,8 @@ u8 *HighScoreLevels_At(u8 *a, int i);
 u8 *fn_800f6f70(u8 *a, int i);
 u8 *fn_800f6f68(u8 *a, int i);
 u8 *fn_800f6f60(u8 *a, int i);
-static inline void setPad(unsigned int row, int n, u8 v) { HighScoreNames_At(D_803a7ed0.x53, row)[n] = v; }
-static inline void setPad4(unsigned int row, u8 v) { HighScoreLevels_At(D_803a7ed0.x4c, row)[0] = v; }
+static inline void setName(unsigned int row, int n, u8 v) { HighScoreNames_At(D_803a7ed0.high_score_names, row)[n] = v; }
+static inline void setLevel(unsigned int row, u8 v) { HighScoreLevels_At(D_803a7ed0.high_score_levels, row)[0] = v; }
 static inline void setA(unsigned int i, u8 v) { *fn_800f6f70(D_803a7ed0.master_options, i) = v; }
 static inline void setB(unsigned int i, u8 v) { *fn_800f6f68(D_803a7ed0.level_secrets, i) = v; }
 static inline void setC(unsigned int i, u8 v) { *fn_800f6f60(D_803a7ed0.xac, i) = v; }
@@ -89,10 +89,10 @@ void Frontend_ReadOptions(O *o) {
     D_803a7ed0.aim_inverted = Frontend_GetFakeInt(o, 0x55);
     D_803a7ed0.vibration = Frontend_GetFakeInt(o, 0x56);
     for (i = 0; i < 7; i++) {
-        setPad(i, 0, Frontend_GetFakeInt(o, i + 0x33));
-        setPad(i, 1, Frontend_GetFakeInt(o, i + 0x3a));
-        setPad(i, 2, Frontend_GetFakeInt(o, i + 0x41));
-        setPad4(i, Frontend_GetFakeInt(o, i + 0x48));
+        setName(i, 0, Frontend_GetFakeInt(o, i + 0x33));
+        setName(i, 1, Frontend_GetFakeInt(o, i + 0x3a));
+        setName(i, 2, Frontend_GetFakeInt(o, i + 0x41));
+        setLevel(i, Frontend_GetFakeInt(o, i + 0x48));
     }
     sda_m6ff3 = Frontend_GetFakeBool(o, 5);
     for (j = 0; j < 0x19; j++) setA(j, Frontend_GetFakeInt(o, j + 0x1a));

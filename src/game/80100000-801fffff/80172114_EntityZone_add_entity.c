@@ -4,17 +4,17 @@
 typedef struct S80172114 S80172114;
 typedef struct {
     char pad0[0x14];
-    S80172114 *x14;
+    S80172114 *zone;
 } E80172114;
 struct S80172114 {
     char pad0[0x88];
-    E80172114 **x88;
+    E80172114 **entities;
     char pad8c[4];
-    s8 x90;
+    s8 count;
 };
 
 void EntityZone_add_entity(S80172114 *z, E80172114 *e) {
-    int i = z->x90++;
-    z->x88[i] = e;
-    e->x14 = z;
+    int i = z->count++;
+    z->entities[i] = e;
+    e->zone = z;
 }

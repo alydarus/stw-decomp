@@ -15,29 +15,29 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-typedef struct O { char p0[0x28]; char *x28; Character *x2c; char p30[0x3c - 0x30]; Character *x3c; char p40[8]; Bits8 b48; Bits8 b49; char p4a[6]; u8 x50; u8 x51; char p52[0x5c - 0x52]; float x5c; } O;
+typedef struct O { char p0[0x28]; char *manager; Character *host; char p30[0x3c - 0x30]; Character *target; char p40[8]; Bits8 flags48; Bits8 flags49; char p4a[6]; u8 sent_flanking; u8 flanking; char p52[0x5c - 0x52]; float flank_timer; } O;    /* combat_module.h */
 void PositionalModule_choose_flanking(O *o) {
-    if (o->x5c <= 0.0f) {
-        if (o->b49.b0) {
-            if (o->x50 == 0x10) o->x51 = 0x90;
-            else o->x51 = 0x10;
-        } else if (o->x3c->health.member_count < 7 || o->x2c->health.slot > 3) {
-            o->x51 = 0;
+    if (o->flank_timer <= 0.0f) {
+        if (o->flags49.b0) {
+            if (o->sent_flanking == 0x10) o->flanking = 0x90;
+            else o->flanking = 0x10;
+        } else if (o->target->health.member_count < 7 || o->host->health.slot > 3) {
+            o->flanking = 0;
         }
     } else {
-        if (o->x51) return;
+        if (o->flanking) return;
     }
-    if (o->x51 == 0) {
-        if (o->b48.b4) {
-            o->x51 = (o->x2c->health.mode == 5) ? 1 : (s8)o->x2c->health.stats->secondary_flanking_type;
+    if (o->flanking == 0) {
+        if (o->flags48.b4) {
+            o->flanking = (o->host->health.mode == 5) ? 1 : (s8)o->host->health.stats->secondary_flanking_type;
         } else {
-            o->x51 = (o->x2c->health.mode == 5) ? 1 : (s8)o->x2c->health.stats->flanking_type;
+            o->flanking = (o->host->health.mode == 5) ? 1 : (s8)o->host->health.stats->flanking_type;
         }
-        o->b48.b4 = !o->b48.b4;
-        if (!o->x2c->health.stats->flags78.b1 && o->x3c->health.member_count > 0x10) o->x51 = 4;
+        o->flags48.b4 = !o->flags48.b4;
+        if (!o->host->health.stats->flags78.b1 && o->target->health.member_count > 0x10) o->flanking = 4;
     }
-    if (o->x50 != o->x51) {
-        char *m = o->x28;
+    if (o->sent_flanking != o->flanking) {
+        char *m = o->manager;
         struct Ring *r_;
         struct Slot *s;
         s8 i_;
@@ -45,9 +45,9 @@ void PositionalModule_choose_flanking(O *o) {
         s32 k_;
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 0x10, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
-        *(u32 *)s = o->x51;
+        *(u32 *)s = o->flanking;
         s->flag = 1;
-        o->x5c = 2.0f * (float)o->x2c->health.stats->surrounding_skill + 4.0f;
-        o->x50 = o->x51;
+        o->flank_timer = 2.0f * (float)o->host->health.stats->surrounding_skill + 4.0f;
+        o->sent_flanking = o->flanking;
     }
 }

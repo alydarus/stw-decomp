@@ -1,7 +1,6 @@
 /* MenuSlider_Left @ 800d2bbc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; no Xbox partner)
-   AI-generated. HUD counter step: lowers the shared counter *x24 by x29 (calling FxHandle2D_play on x3c while x40 is
-   set) or clears it, then places the label entry of slot x18 + 5: position (x4 + (n / 2 + x38), x8, xc) and the
-   packed word (n << 16) | x2c, with n = counter * x30 / x28.
+   AI-generated. HUD counter step: lowers the shared counter *value by step (calling FxHandle2D_play on sound while it has a definition) or clears it, then places the label entry of slot first + 5: position (x4 + (n / 2 + bar_offset), x8, xc) and the
+   packed word (n << 16) | bar_height, with n = counter * bar_width / max_value.
    Slot addressing as in the HUD siblings 800ca670 / 800c1c0c / 800d17bc (slot q-form): q = k >> 4 is the
    block number, k -= q * 16, the block header comes from O::blk(q) and the entry from Hd::at(k) over the header's
    table and base index h6; the DOL forms q*8 before the k & ~15 mask (800d2c34) and subtracts at 800d2c58, after
@@ -17,27 +16,27 @@ struct Hd {
     Ent *at(u32 i) { return tab + h6 + i; }
 };
 struct O {
-    char p[4]; f32 x4; f32 x8; f32 xc; char p10[4]; Hd *x14; u32 x18; char p1c[8];
-    u8 *x24; u8 x28; u8 x29; char p2a[2]; u32 x2c; u32 x30; char p34[4]; u32 x38; char x3c[4]; u32 x40;
-    Hd *blk(u32 b) { return &x14[b]; }
+    char p[4]; f32 x4; f32 x8; f32 xc; char p10[4]; Hd *slots; u32 first; char p1c[8];
+    u8 *value; u8 max_value; u8 step; char p2a[2]; u32 bar_height; u32 bar_width; char p34[4]; u32 bar_offset; char sound[4]; u32 sound_def;
+    Hd *blk(u32 b) { return &slots[b]; }
 };
 extern "C" void FxHandle2D_play(void *);
 extern "C" void MenuSlider_Left(O *o);
 void MenuSlider_Left(O *o)
 {
-    if (*o->x24 > o->x29) {
-        if (o->x40) FxHandle2D_play(o->x3c);
-        *o->x24 -= o->x29;
+    if (*o->value > o->step) {
+        if (o->sound_def) FxHandle2D_play(o->sound);
+        *o->value -= o->step;
     } else {
-        *o->x24 = 0;
+        *o->value = 0;
     }
-    u32 k = o->x18 + 5;
+    u32 k = o->first + 5;
     u32 b = k >> 4;
     k -= b * 16;
     Hd *h = o->blk(b);
-    u32 v = *o->x24 * o->x30 / o->x28;
+    u32 v = *o->value * o->bar_width / o->max_value;
     f32 x = o->x4, y = o->x8, z = o->xc;
-    x += (f32)(v / 2 + o->x38);
+    x += (f32)(v / 2 + o->bar_offset);
     h->at(k)->set(x, y, z);
-    h->at(k)->xc = (v << 16) | o->x2c;
+    h->at(k)->xc = (v << 16) | o->bar_height;
 }

@@ -111,7 +111,7 @@ extern "C" O *Act94_Hydra148_dtor(O *o) {
             if (o->base.owner->char_type == 0x43) v.z = 25.0f;
             if (!o->base.owner->flags233.b1) o->target->flags235.b7 = 0;
             else o->target->flags235.b7 = 1;
-            fn_80020e54((char *)o->target + 0x24c, o->base.owner, &v, 0);
+            fn_80020e54(&o->target->activity, o->base.owner, &v, 0);
         }
         o->base.owner->health.attack_state = 0;
         if (special(o->base.owner)) HydraHeads_RaiseAllHeads(HydraHeads_Get());
