@@ -8,21 +8,22 @@ struct V { virtual void d(int); };
 struct B_8031c3d0 { virtual ~B_8031c3d0() = 0; char p[0x1c]; };
 inline B_8031c3d0::~B_8031c3d0() {}
 struct D_8031c328 : B_8031c3d0 { virtual ~D_8031c328() {} };
-struct O { char p[0xc8]; V **xc8; unsigned xcc; char pd0[0x738 - 0xd0]; D_8031c328 *x738; unsigned x73c; };
-extern "C" void Hints_Clear(O *o) {
+/* Hints of match/hints.h with the classes of its two lists */
+struct Hints { char p[0xc8]; V **tips; unsigned tip_count; char pd0[0x738 - 0xd0]; D_8031c328 *commands; unsigned command_count; };
+extern "C" void Hints_Clear(Hints *o) {
     u8 i;
-    for (i = 0; i < o->xcc; i++) {
-        V *x = o->xc8[i];
+    for (i = 0; i < o->tip_count; i++) {
+        V *x = o->tips[i];
         if (x) {
             if (x) x->d(1);
-            o->xc8[i] = 0;
+            o->tips[i] = 0;
         }
     }
-    while (o->xcc != 0) o->xcc--;
-    while (o->x73c != 0) {
+    while (o->tip_count != 0) o->tip_count--;
+    while (o->command_count != 0) {
         D_8031c328 *e;
-        o->x73c--;
-        e = &o->x738[o->x73c];
+        o->command_count--;
+        e = &o->commands[o->command_count];
         e->D_8031c328::~D_8031c328();
     }
 }

@@ -1,38 +1,37 @@
 /* Tip_Stab_CanShow @ 80251c00  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "include/shared/character.h"
-extern Character *sda13_m7708;
-extern char D_80448BC0[];
-extern char D_80449338[];
-s32 Tip_RaiseUseCount(void *, u16);
-s32 Tip_Stab_CanShow(char *arg0) {
-    Tip_RaiseUseCount(arg0, (*(u16 *)(D_80448BC0 + 1894)));
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+#include "match/hints.h"
+extern Character *sda13_m7708;    /* the player */
+extern Hints D_80448BC0;
+extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
+void Tip_RaiseUseCount(Tip *tip, u32 count);
+s32 Tip_Stab_CanShow(Tip *tip) {
+    Tip_RaiseUseCount(tip, D_80448BC0.stabs);
+    if (tip->shown != 0) {
         return 0;
     }
-    if ((u32) (u32)sda13_m7708->carried_object != 0U) {
+    if (sda13_m7708->carried_object != 0) {
         return 0;
     }
-    if ((u32) (*(u32 *)(((M2C_FIELD(arg0, s32 *, 0x10) * 4) + ((s32)D_80449338)))) >= 3U) {
+    if (D_80449338[tip->number] >= 3) {
         return 0;
     }
-    if (!(((u8) (*(u8 *)(D_80448BC0 + 1875)) >> 3U) & 1)) {
+    if (!D_80448BC0.flags753.b4) {
         return 0;
     }
-    if ((u16) (*(u16 *)(D_80448BC0 + 1856)) < 0xFU) {
+    if (D_80448BC0.hits_landed < 15) {
         return 0;
     }
-    if ((u32) (*(u32 *)(D_80449338 + 0)) < 3U) {
+    if (D_80449338[0] < 3) {
         return 0;
     }
-    if ((u32) (*(u32 *)(D_80449338 + 4)) < 3U) {
+    if (D_80449338[1] < 3) {
         return 0;
     }
-    if ((u32) (*(u32 *)(D_80449338 + 20)) < 3U) {
+    if (D_80449338[5] < 3) {
         return 0;
     }
-    if ((u32) (*(u32 *)(D_80449338 + 24)) >= 3U) {
-        return ((u8) (*(u8 *)(D_80448BC0 + 242)) >> 2U) & 1;
+    if (D_80449338[6] >= 3) {
+        return (D_80448BC0.situation >> 2) & 1;
     }
     return 0;
 }
