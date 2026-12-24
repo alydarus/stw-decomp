@@ -3,7 +3,7 @@
    For each neighbour of the entity (+0x570 list, +0x578 squared distances, +0x580 count) that is inside
    (1 + both radii)^2, is not a type-0x3e entity owned by this one, lies in front after rotating the offset
    by -yaw (z >= -0.5) and has a absolute lateral offset (fn_80012ad0) of at most 3, calls Character_TakeChargeHit(neighbour,
-   entity, o->x14).
+   entity, o->charge_flags).
    - The entity is read again from o for the loop test (8018e4c0) and for the call (8018e4a4).
    - 802d17a8 / 802d1d10 are cos / sin in the catalogue; the y of the offset is 0 through a 3-float setter.
    - .sdata2 (checked by hand): 1.0f r2-0x55f0, 0.0f r2-0x5634, 3.0f r2-0x5630, -0.5f r2-0x55b8.
@@ -30,7 +30,7 @@ typedef struct E {
     char p57c[4];
     int near_n;
 } E;
-typedef struct { char p0[4]; E *e; char p8[0x14 - 8]; u16 x14; } O;
+typedef struct { char p0[4]; E *e; char p8[0x14 - 8]; u16 charge_flags; } O;
 extern double cos(double);
 extern double sin(double);
 extern f32 fabsf_ptr(f32 *);
@@ -67,7 +67,7 @@ void Rider_HitCharactersInFront(O *o)
                         ok = 0;
                 }
                 if (ok)
-                    Character_TakeChargeHit(o->e->near[i], o->e, o->x14);
+                    Character_TakeChargeHit(o->e->near[i], o->e, o->charge_flags);
             }
         }
     }

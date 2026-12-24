@@ -9,9 +9,9 @@ struct Effect { virtual void e0(); virtual void e1(); virtual void stop(); };
 struct Slot { Effect *fx; };
 struct Count { int total, left; };
 struct Scene { u8 pad0[0x98]; Count *lights; };
-struct Snd1c20 { u8 pad0[0xc]; int sound_a, sound_b; void release_all(); };
-struct Snd1c40 { int sound; void release_all(); };
-struct Hud { u8 pad0[0x1ac8]; u8 panel[0x152]; u8 p1c1a[0x1c20 - 0x1c1a]; Snd1c20 x1c20; u8 pad1c34[0x1c40 - 0x1c34]; Snd1c40 x1c40; };
+struct TextPair { u8 pad0[0xc]; int text_a, text_b; void release_all(); };
+struct BannerText { int text; void release_all(); };
+struct Hud { u8 pad0[0x1ac8]; u8 panel[0x152]; u8 p1c1a[0x1c20 - 0x1c1a]; TextPair text_pair; u8 pad1c34[0x1c40 - 0x1c34]; BannerText banner_text; };
 extern "C" {
 extern Tint D_803a7ed0;
 extern Scene D_80365d8c;
@@ -31,12 +31,12 @@ static inline void release(int *h) {
         *h = -1;
     }
 }
-inline void Snd1c20::release_all() {
-    release(&sound_a);
-    release(&sound_b);
+inline void TextPair::release_all() {
+    release(&text_a);
+    release(&text_b);
 }
-inline void Snd1c40::release_all() {
-    release(&sound);
+inline void BannerText::release_all() {
+    release(&text);
 }
 extern "C" void PauseMenus_Close(Slot *s) {
     if (s->fx == 0) return;
@@ -62,6 +62,6 @@ extern "C" void PauseMenus_Close(Slot *s) {
     s->fx->stop();
     s->fx = 0;
     Messages_EndPause(sda_m7504->panel);
-    sda_m7504->x1c20.release_all();
-    sda_m7504->x1c40.release_all();
+    sda_m7504->text_pair.release_all();
+    sda_m7504->banner_text.release_all();
 }

@@ -32,7 +32,7 @@ struct Request {
         }
     }
 };
-struct Bank { char p0[0x38]; int x38; u32 sample[4]; int x4c; struct { int name, x4; } set[4]; int name; };
+struct Bank { char p0[0x38]; int trigger_target; u32 sample[4]; int x4c; struct { int name, x4; } set[4]; int name; };
 struct BankRef { Bank *bank; };
 struct Strings { char p0[0x3c]; char *text; const char *At(int i) const { return text + i; } };
 extern "C" {
@@ -45,7 +45,7 @@ void *EntLoad_MOCAP_ENTITY(Strings *s, BankRef *ref) {
     Bank *bank = ref->bank;
     Request r;
     Ent_MOCAP_ENTITY *made = new Ent_MOCAP_ENTITY;
-    r.x0 = bank->x38;
+    r.x0 = bank->trigger_target;
     for (u32 i = 0; i < 4; i++) {
         r.sample[i] = bank->sample[i];
         if (r.sample[i] != 0) r.file[i].Set(s->At(bank->set[i].name));

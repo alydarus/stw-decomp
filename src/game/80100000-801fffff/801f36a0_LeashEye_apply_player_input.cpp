@@ -13,7 +13,7 @@ struct SS { char p[0x1d]; u8 x1d; };
 extern "C" SS *ActiveCharacters_GetPlayerStick(void *);
 extern "C" double sin(double);
 extern "C" double cos(double);
-struct P { char p[0x10]; f32 x10; };
+struct P { char p[0x10]; f32 heading; };
 struct St { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual u8 busy(); virtual void a5(); virtual u8 hit(P *, V4 *, f32); };
 struct A { char p0[0x60]; St *probe; };
 static inline bool gbusy(GC *g) { return g->end_mode != 0 && g->end_mode != 6; }
@@ -42,7 +42,7 @@ struct LeashEye {
             f32 t, a;
             V4 d;
             V4 out;
-            t = 3.1415927f + p->x10;
+            t = 3.1415927f + p->heading;
             turn_behind_requested = 0;
             a = Wrap(t, 6.2831855f);
             d.x = sin(a);
