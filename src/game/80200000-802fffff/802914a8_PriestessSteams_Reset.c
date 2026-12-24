@@ -15,7 +15,7 @@ typedef struct Pool {
 } Pool;
 extern void *sda13_m6a54;
 u8 SpriteEffectsManager_IsValidHandle(void *a, s32 b);
-void SpriteEffectsManager_StopEffect(void *a, void **b, s32 c);
+void SpriteEffectsManager_StopEffect(void *a, s32 *b, s32 c);
 
 void PriestessSteams_Reset(Pool *s) {
     Item *o;
