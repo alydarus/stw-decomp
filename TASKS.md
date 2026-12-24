@@ -34,7 +34,7 @@ Claim a range or a task before you start (`CONTRIBUTING.md`).
 
 ## 1. Names
 
-About **7,500** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`.
+About **4,700** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`.
 About **230** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
 About **1,800** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
 
@@ -77,6 +77,7 @@ still "match". Look for calls whose target name does not fit the callee's addres
 globals declared at the wrong address. `python tools/linkcheck.py ADDR...` checks this for
 the functions you changed. After you rename a function, update every caller and run it with `--undef`: a caller that still
 uses the old name passes `verify.py`, but a real link fails on it.
+Known gap: about 570 names that are used but that no source defines, and that carry no address, are not reported yet.
 
 ## 6. PC port
 
