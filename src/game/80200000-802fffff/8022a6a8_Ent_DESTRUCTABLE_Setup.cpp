@@ -34,16 +34,17 @@ struct V4 {
     V4 operator+(const V4 &rhs) const { return V4(x + rhs.x, y + rhs.y, z + rhs.z); }
 };
 
-struct G { char p0[0x58]; u32 x58; char p5c[0xa]; u8 x66; };
+struct Flipbook { char p0[0x58]; u32 play_mode; char p5c[0xa]; u8 x66; };
 
+/* DestructableSetup and Ent_DESTRUCTABLE of match/ent_destructable.h with the vector class of this file */
 struct S {
-    G *x0;
-    int x4;
-    V4 x8;
-    f32 x18, x1c, x20;
-    u32 x24;
-    u8 x28;
-    u32 x2c, x30, x34, x38;
+    Flipbook *model;
+    int kind;
+    V4 pos;
+    f32 radius, x1c, height;
+    u32 break_target;
+    u8 play_mode;
+    u32 x2c, first_group, group_count, pickup;
 };
 
 struct R {
@@ -57,20 +58,20 @@ struct T_38;
 
 struct T {
     char p0[0x38];
-    T_38 *x38;
-    int x3c;
-    S x40;
-    V4 x7c;
-    G *x8c;
+    T_38 *sound;
+    int sparks;
+    S setup;
+    V4 aim_point;
+    Flipbook *model;
     char p90[0x10];
-    R *xa0;
+    R *fuse_sound;
 };
 
 extern char D_80308d80[];
 extern char D_8033abf0[];
 extern "C" void HittableObject_SetPlace(T *t, V4 *v, int n);
-extern "C" void Flipbook_Restart(G *g);
-extern "C" void Flipbook_Pause(G *g);
+extern "C" void Flipbook_Restart(Flipbook *g);
+extern "C" void Flipbook_Pause(Flipbook *g);
 extern "C" void Sound_BuildEffectList(char *name, T_38 **head, u32 *out);
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void FxHandle_attach_by_id(R *r, int a, int b);
@@ -80,35 +81,35 @@ inline void *operator new(unsigned long size, char *file, const char *name, int 
 }
 
 extern "C" void Ent_DESTRUCTABLE_Setup(T *t, const S *s) {
-    t->x40 = *s;
-    HittableObject_SetPlace(t, &t->x40.x8, 1);
-    t->x7c = t->x40.x8 + V4(0.0f, t->x40.x20 / 2.0f, 0.0f);
-    t->x8c = t->x40.x0;
-    Flipbook_Restart(t->x8c);
-    Flipbook_Pause(t->x8c);
-    t->x8c->x66 = 0;
-    t->x8c->x58 = 1;
-    t->x3c = -1;
-    switch (t->x40.x4) {
+    t->setup = *s;
+    HittableObject_SetPlace(t, &t->setup.pos, 1);
+    t->aim_point = t->setup.pos + V4(0.0f, t->setup.height / 2.0f, 0.0f);
+    t->model = t->setup.model;
+    Flipbook_Restart(t->model);
+    Flipbook_Pause(t->model);
+    t->model->x66 = 0;
+    t->model->play_mode = 1;
+    t->sparks = -1;
+    switch (t->setup.kind) {
     case 0:
-        Sound_BuildEffectList(D_80308d80 + 0x172, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x172, &t->sound, 0);
         break;
     case 1:
-        Sound_BuildEffectList(D_80308d80 + 0x187, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x187, &t->sound, 0);
         break;
     case 2:
-        t->xa0 = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
-        Sound_BuildEffectList(D_80308d80 + 0x1b2, &t->x38, 0);
+        t->fuse_sound = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
+        Sound_BuildEffectList(D_80308d80 + 0x1b2, &t->sound, 0);
         break;
     case 3:
-        Sound_BuildEffectList(D_80308d80 + 0x1d0, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x1d0, &t->sound, 0);
         break;
     case 4:
-        t->xa0 = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
-        Sound_BuildEffectList(D_80308d80 + 0x1ea, &t->x38, 0);
+        t->fuse_sound = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
+        Sound_BuildEffectList(D_80308d80 + 0x1ea, &t->sound, 0);
         break;
     }
-    if (t->xa0) {
-        FxHandle_attach_by_id(t->xa0, 0x3b, 0);
+    if (t->fuse_sound) {
+        FxHandle_attach_by_id(t->fuse_sound, 0x3b, 0);
     }
 }
