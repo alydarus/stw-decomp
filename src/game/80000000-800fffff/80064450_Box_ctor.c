@@ -3,20 +3,20 @@
 #include "match/ctx.h"
 
 typedef struct {
-    f32 x0;
-    f32 x4;
-    f32 x8;
+    f32 corner_x;
+    f32 corner_y;
+    f32 corner_z;
     char pc[0x4];
-    f32 x10;
-    f32 x14;
-    f32 x18;
+    f32 size_x;
+    f32 size_y;
+    f32 size_z;
 } Object_80064450;
 
 void __ct__3BoxFv(Object_80064450 *p) {
-    p->x0 = 0.0f;
-    p->x4 = 0.0f;
-    p->x8 = 0.0f;
-    p->x10 = 0.0f;
-    p->x14 = 0.0f;
-    p->x18 = 0.0f;
+    p->corner_x = 0.0f;
+    p->corner_y = 0.0f;
+    p->corner_z = 0.0f;
+    p->size_x = 0.0f;
+    p->size_y = 0.0f;
+    p->size_z = 0.0f;
 }

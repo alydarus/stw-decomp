@@ -3,20 +3,20 @@
 #include "match/ctx.h"
 
 typedef struct {
-    f32 x0;
-    f32 x4;
-    f32 x8;
+    f32 min_x;
+    f32 min_y;
+    f32 min_z;
     char pc[0x4];
-    f32 x10;
-    f32 x14;
-    f32 x18;
+    f32 max_x;
+    f32 max_y;
+    f32 max_z;
 } Object_801aa13c;
 
 void SampledClipBox_ctor(Object_801aa13c *p) {
-    p->x0 = 1e+07f;
-    p->x4 = 1e+07f;
-    p->x8 = 1e+07f;
-    p->x10 = -1e+07f;
-    p->x14 = -1e+07f;
-    p->x18 = -1e+07f;
+    p->min_x = 1e+07f;
+    p->min_y = 1e+07f;
+    p->min_z = 1e+07f;
+    p->max_x = -1e+07f;
+    p->max_y = -1e+07f;
+    p->max_z = -1e+07f;
 }

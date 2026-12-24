@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct S80270fcc {
     char p0[0xc];
-    void *xc;
+    void *entities;
 } S80270fcc;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
@@ -51,21 +51,21 @@ typedef struct S80270fccb {
     char p3c[0x4];
     char reaction_codes[0x18];
     char reaction_params[0x18];
-    int  x70;
-    int  x74;
-    f32  x78;
+    int  destination_id;
+    int  other_id;
+    f32  wait;
 } S80270fccb;
 extern "C" C_80312278 *EntLoad_ACT_TELEPORT(S80270fcc *self, S80270fccb **argp) {
     const S80270fccb *s = *argp;
     void *p = operator new(104, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     C_80312278 *o = new (p) C_80312278;
-    float f = s->x78;
-    int b = s->x74;
-    int a = s->x70;
+    float f = s->wait;
+    int b = s->other_id;
+    int a = s->destination_id;
     o->m54 = a;
     o->m58 = b;
     o->f64 = f;
     fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
-    EntityZone_add_entity(((void **)self->xc)[s->zone], o);
+    EntityZone_add_entity(((void **)self->entities)[s->zone], o);
     return o;
 }

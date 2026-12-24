@@ -35,14 +35,14 @@ struct Order {
     char pad1d[3];
     Character *owner;
     char pad24[0x50 - 0x24];
-    u32 x50;
-    s32 x54, x58, x5c;
+    u32 squad_filter;
+    s32 place_id, trigger_id, new_type;
 
     void finish()
     {
         flags.b1 = 0;
         Character *c = owner;
-        if (x50 != 0)
+        if (squad_filter != 0)
             c->flags239.b3 = 1;
         Entity_trigger_self(this);
         if (!flags.b1 && c->order_cur == this)
@@ -57,9 +57,9 @@ void Order::Think()
     if (((const CurActivity &)c->activity.data).done()) {
         ActivityData *cur = &c->activity.data;
         if (cur->id != 0xd2) {
-            s32 kind = x5c;
+            s32 kind = new_type;
             if (c->char_type != kind) {
-                Activities_StartPlantBomb(cur, x54, x58, kind);
+                Activities_StartPlantBomb(cur, place_id, trigger_id, kind);
                 return;
             }
         }
