@@ -10,7 +10,7 @@ typedef float f32;
 extern f32 D_803d6824[256];
 extern int sda_m6630;
 f32 Rng_float(int *rng);
-void f1__6PlasmaFv(void)
+void f1__6PlasmaFv(struct Plasma *self)
 {
     u32 i;
     u32 p;
