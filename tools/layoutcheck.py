@@ -45,6 +45,12 @@ VEC = {'V3': 12, 'V4': 16, 'Vec3': 12, 'Vec4': 16, 'M44': 64, 'Bits8': 1, 'AIBit
 PAD = re.compile(r'^_*(p|pad|unk|gap|fill|un|q|pp|junk|skip|r)_?[0-9a-f]*[a-z]?_*$|^_?pad', re.I)
 
 
+def file_key(path):
+    """address in front of a source name (names change, addresses do not), else the path"""
+    m = re.match(r'([0-9a-f]{8})(?=[_.])', os.path.basename(path))
+    return m.group(1) if m else path
+
+
 def blank(text):
     """comments and strings replaced by spaces, same length"""
     return re.sub(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', lambda m: re.sub(r'[^\n]', ' ', m.group()), text, flags=re.S)
@@ -178,7 +184,7 @@ def check(path, listed):
     for s in L:
         if not s.data or not s.name and not s.mem: continue
         c = why = None
-        if (path, s.name) in listed and not s.base: c, why = listed[(path, s.name)], 'listed'
+        if (file_key(path), s.name) in listed and not s.base: c, why = listed[(file_key(path), s.name)], 'listed'
         if s.name in SHARED and s.data and not s.base and not (s.name == 'Entity' and not any(4 <= o < 0x14 for o in s.mem)): c, why = s.name, 'name'
         elif not s.base and activity_shape(s): c, why = 'Activity', 'shape'
         else:
@@ -209,23 +215,24 @@ def main():
     ap.add_argument('--update', action='store_true')
     a = ap.parse_args()
     old = list(csv.DictReader(open(LIST, encoding='utf-8'))) if os.path.exists(LIST) else []
-    listed = {(r['source'], r['struct']): r['class'] for r in old}
+    listed = {(r['file'], r['struct']): r['class'] for r in old}
     todo = [os.path.relpath(os.path.abspath(f), REPO).replace('\\', '/') for f in a.files] if a.files else sorted(files())
     found = []
     for p in todo: found += [(p,) + x for x in check(p, listed)]
-    keys = {(p, s) for p, s, c, w, n in found}
-    new = [x for x in found if (x[0], x[1]) not in listed]; kn = [x for x in found if (x[0], x[1]) in listed]
+    keys = {(file_key(p), s) for p, s, c, w, n in found}
+    new = [x for x in found if (file_key(x[0]), x[1]) not in listed]; kn = [x for x in found if (file_key(x[0]), x[1]) in listed]
     if a.update:
         if a.files: sys.exit('--update needs a run over all files')
-        rows = sorted({(p, s, c, w) for p, s, c, w, n in found})
+        rows = sorted({(file_key(p), s, c, w) for p, s, c, w, n in found})
         with open(LIST, 'w', newline='', encoding='utf-8') as f:
-            w = csv.writer(f, lineterminator='\n'); w.writerow(['source', 'struct', 'class', 'reason']); w.writerows(rows)
+            w = csv.writer(f, lineterminator='\n'); w.writerow(['file', 'struct', 'class', 'reason']); w.writerows(rows)
         print('wrote data/layout_copies.csv: %d copies' % len(rows)); return
     if a.list:
-        for p, s, c, w, n in found: print('%s:%d: %s is a copy of %s (%s)%s' % (p, n, s, c, w, '' if (p, s) in listed else ' NEW'))
+        for p, s, c, w, n in found: print('%s:%d: %s is a copy of %s (%s)%s' % (p, n, s, c, w, '' if (file_key(p), s) in listed else ' NEW'))
     else:
         for p, s, c, w, n in new: print('%s:%d: %s is a copy of %s (%s); use include/shared/, or SAME_SIZE / SAME_OFFSET' % (p, n, s, c, w))
-    gone = [k for k in listed if k not in keys and k[0] in set(todo)]
+    keyset = {file_key(p) for p in todo}
+    gone = [k for k in listed if k not in keys and k[0] in keyset]
     if gone: print('%d entries of data/layout_copies.csv are done and can be removed (--update)' % len(gone))
     by = {}
     for p, s, c, w, n in found: by[c] = by.get(c, 0) + 1
