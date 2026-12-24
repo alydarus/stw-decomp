@@ -56,3 +56,8 @@ void TheSpartanKind_DrawShadow(TheSpartanKind *kind) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) && AFTER(Character, p190, Shared_Character, flags233) &&
+    AT(Character, weapon_kind, Shared_Character, weapon_kind));

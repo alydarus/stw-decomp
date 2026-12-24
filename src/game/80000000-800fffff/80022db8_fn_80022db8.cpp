@@ -22,3 +22,8 @@ struct Activity_8031196c : Activity {
     virtual void v2();    /* 0x80022db4, empty */
 };
 Activity_8031196c::~Activity_8031196c() {}
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, state30c, Shared_Character, state30c));
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));

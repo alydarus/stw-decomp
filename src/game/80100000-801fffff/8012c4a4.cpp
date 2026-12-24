@@ -44,3 +44,11 @@ RangedModule::RangedModule(CombatManager *a, Character *b, int c, int d) : B_803
     manager->shooting = new (&host->pool) Q(host);
     manager->c6 = 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Pool, AT(Pool, buf, Shared_ModulePool, data) && AT(Pool, used, Shared_ModulePool, used) && sizeof(Pool) == sizeof(Shared_ModulePool));
+SAME_LAYOUT(T6, AT(T6, missile_rof, Shared_BattleStats, missile_rof));
+SAME_LAYOUT(Character, AT(Character, stats, Shared_Character, health.stats) && AT(Character, pool, Shared_Character, pool));
+SAME_LAYOUT(CombatManager, AT(CombatManager, shooting, Shared_CombatManager, ranged_helper) && AFTER(CombatManager, q, Shared_CombatManager, flags128));
+SAME_LAYOUT(Q, AT(Q, target, Shared_ActivityData, flags.all) && AT(Q, owner, Shared_ActivityData, owner) && AT(Q, shotCountdown, Shared_ActivityData, id));

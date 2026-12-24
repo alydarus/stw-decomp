@@ -23,3 +23,7 @@ extern "C" void fn_8005ddac(Array *a, int n, const char *name) {    /* name: eve
     a->p = new Character[n];
     a->n = n;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, x0, Shared_Character, vtbl) && sizeof(Character) == sizeof(Shared_Character));

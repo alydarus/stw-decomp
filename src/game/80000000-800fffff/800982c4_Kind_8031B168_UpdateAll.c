@@ -19,3 +19,7 @@ void Kind_8031B168_UpdateAll(Kind_8031B168 *kind) {
         Character_UpdatePose(character);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AFTER(Character, p0, Shared_Character, flags239));

@@ -7,3 +7,7 @@ typedef struct { char p0[0x20]; Character *owner; } Order_803380b8;
 void fn_80208204(Order_803380b8 *self) {
     if (self->owner && self->owner->order) self->owner->order->x54_4 = 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, order, Shared_Character, order_next));

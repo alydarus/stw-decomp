@@ -92,3 +92,7 @@ extern "C" void fn_80245ac4(T *t, const Settings &d, Sprite *q0) {
     for (int k = 0; k < 16; k++) {
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos));

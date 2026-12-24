@@ -581,3 +581,10 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
     }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ctl, AT(Ctl, x104, Shared_CombatManager, navigator) && AT(Ctl, x11c, Shared_CombatManager, melee_flag));
+SAME_LAYOUT(Ent, AT(Ent, x14, Shared_Character, pos.x) && AT(Ent, x18, Shared_Character, pos.y) && AT(Ent, x1c, Shared_Character, pos.z) &&
+    AT(Ent, xc4, Shared_Character, char_type) && AT(Ent, x1ac, Shared_Character, anim.clip_id) && AT(Ent, x233, Shared_Character, flags233) &&
+    AT(Ent, x548, Shared_Character, combat_mgr) && AT(Ent, x61c, Shared_Character, link.next));

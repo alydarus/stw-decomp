@@ -60,3 +60,9 @@ O *__ct__17Activity_80331608FP9Characterii(O *o, A *a, int c, int d) {
     ((OV *)o)->s2();
     return o;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(A, AT(A, yaw, Shared_Character, yaw) && AT(A, f234, Shared_Character, flags234) && AT(A, p235, Shared_Character, flags235) &&
+    AT(A, f236, Shared_Character, flags236) && AT(A, hang_time, Shared_Character, hang_time) && AT(A, f5d0, Shared_Character, flags5d0));
+SAME_LAYOUT(OV, AT(OV, h, Shared_ActivityData, flags.all) && AT(OV, x4, Shared_ActivityData, owner) && AT(OV, x8, Shared_ActivityData, id));

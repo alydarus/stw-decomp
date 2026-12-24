@@ -16,3 +16,7 @@ void fn_80095c44(CyclopsKind *kind, Character *character) {
     Character_AttachToKind(kind->character, kind, kind->type, kind->base.size, scale);
     ((Character *)kind->character)->b0 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AFTER(Character, p0, Shared_Character, flags5d1));

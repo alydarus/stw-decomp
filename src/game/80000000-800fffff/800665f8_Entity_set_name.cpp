@@ -19,3 +19,7 @@ void Entity_set_name(Entity *e, int offset);
 void Entity_set_name(Entity *e, int offset) {
     e->name = D_8035b330.names + offset;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, name, Shared_Entity, x8));

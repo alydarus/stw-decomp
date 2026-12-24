@@ -103,3 +103,8 @@ void Start__13UserInterfaceFv(UserInterface *ui)
     c += 0x15;
     for (; c >= 16; c -= 16) r++;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(BattleStats, AT(BattleStats, max_health, Shared_BattleStats, max_health));
+SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Character, stats, Shared_Character, health.stats));

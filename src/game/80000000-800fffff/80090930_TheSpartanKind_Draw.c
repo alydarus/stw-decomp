@@ -152,3 +152,8 @@ void TheSpartanKind_Draw(TheSpartanKind *kind) {
         if (set->shiney.count) fn_8020b398(&set->shiney, side_bones, (u32)(set->gloss * 0xff) >> 7, 1, 0);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(Character, anim_time, Shared_Character, anim.time) && AFTER(Character, p19c, Shared_Character, flags233) && AT(Character, weapon_kind, Shared_Character, weapon_kind));

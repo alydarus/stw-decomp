@@ -45,3 +45,9 @@ extern "C" void CellLink_MoveTo(CellLink *link, Cell *cell) {
         link->prev = 0;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(CellLink, AT(CellLink, self, Shared_CellLink, self) && AT(CellLink, cell, Shared_CellLink, cell) && AT(CellLink, prev, Shared_CellLink, prev) &&
+    AT(CellLink, next, Shared_CellLink, next) && sizeof(CellLink) == sizeof(Shared_CellLink));
+SAME_LAYOUT(Character, AT(Character, link, Shared_Character, link));
