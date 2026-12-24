@@ -4,7 +4,7 @@
 #ifndef MATCH_ANIM_CLIP_H
 #define MATCH_ANIM_CLIP_H
 
-#include "match/ctx.h"
+#include "include/shared/types.h"
 #ifndef SKELETON_UCHAR
 #define SKELETON_UCHAR
 typedef unsigned char uchar;

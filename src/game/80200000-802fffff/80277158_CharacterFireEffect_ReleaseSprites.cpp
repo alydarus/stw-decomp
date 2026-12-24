@@ -9,10 +9,7 @@
      offset's 0 first (li r29), the counter separately (li r25) and copies the stored 0 from the offset (mr r27,r29).
      The sibling form of 802610f4/8026125c (loops in an inline stop(e, first) with the start index as a parameter) gives li r26 + two mr copies here (10/88). Xbox partner 0x145e50: channel pointer += 0x20 with count 2.
    - 8019a780 reads bank+4; its nested lookup at 8019a7c0 reads the count at bank+0xc and the handle ID at +4. */
-typedef float f32;
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
+#include "match/ctx.h"
 
 template <class T, int N> struct Arr {
     T m[N];
@@ -30,9 +27,9 @@ struct Chan { char p0[0x10]; Handle *h; char p14[6]; u8 on; char p1b[5]; };
 struct Bits { u16 f : 2, e : 2, d : 2, c : 3, b : 3, a : 3, z : 1; };
 struct Unit {
     char p0[0x10];
-    int x10;
+    f32 *source;
     char p14[0xa];
-    Bits x1e;
+    Bits bits;
     Arr<Chan, 4> ch;
 };
 struct Bank { char p0[4]; void *entries; char p8[4]; int count; };
@@ -64,8 +61,8 @@ void CharacterFireEffect_ReleaseSprites(Unit *u, Host *q)
         release(q, u, i, 0, -1);
     for (i = 3; i < 4; i++)
         release(q, u, i, 0, -1);
-    u->x10 = 0;
-    u->x1e.c = u->x1e.b = u->x1e.a = 0;
-    u->x1e.f = u->x1e.e = u->x1e.d = 0;
+    u->source = 0;
+    u->bits.c = u->bits.b = u->bits.a = 0;
+    u->bits.f = u->bits.e = u->bits.d = 0;
 }
 
