@@ -3,9 +3,9 @@
    (80281a38 returns it as the handle of a new item), float +0x18 cleared. */
 #include "match/ctx.h"
 
-typedef struct E { int x0; int index; f32 x8[4]; f32 x18; int x1c; int x20; void *x24; } E;
+typedef struct E { int x0; int index; f32 x8[4]; f32 time_left; int x1c; int x20; void *x24; } E;
 
 void PowerDust_Init(E *e, int index) {
     e->index = index;
-    e->x18 = 0.0f;
+    e->time_left = 0.0f;
 }

@@ -4,10 +4,10 @@
 
 typedef struct Sys {
     u8 pad0[0x10];
-    u8 x10[1];
+    u8 store[1];    /* SpriteStore */
 } Sys;
 void SpriteStore_QueuePages(u8 *);
 
 void PriestessSteamPool_QueueSprites(Sys *s) {
-    SpriteStore_QueuePages(s->x10);
+    SpriteStore_QueuePages(s->store);
 }

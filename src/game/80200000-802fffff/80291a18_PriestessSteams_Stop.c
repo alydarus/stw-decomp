@@ -2,7 +2,7 @@
 /* Adapted from structural twin 8027a14c (src/game/80200000-802fffff/8027a14c_Flamethrowers_Stop.c). */
 #include "match/ctx.h"
 
-typedef struct { u8 pad[0x24]; int x24; u8 pad28[0x10]; } E80291a18;
+typedef struct { u8 pad[0x24]; int handle; u8 pad28[0x10]; } E80291a18;
 typedef struct { int x0; int x4; E80291a18 *x8; E80291a18 **xc; } S80291a18;
 
 extern void *D_8047922c;
@@ -14,8 +14,8 @@ void PriestessSteams_Stop(S80291a18 *l, int *ip) {
     int i;
     E80291a18 **a;
     E80291a18 *t;
-    if (SpriteEffectsManager_IsValidHandle(D_8047922c, e->x24)) {
-        SpriteEffectsManager_StopEffect(D_8047922c, &e->x24, 1);
+    if (SpriteEffectsManager_IsValidHandle(D_8047922c, e->handle)) {
+        SpriteEffectsManager_StopEffect(D_8047922c, &e->handle, 1);
     }
     for (i = 0; i < l->x4; i++) {
         if (l->xc[i] == e) {

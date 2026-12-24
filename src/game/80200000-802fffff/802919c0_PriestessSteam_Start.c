@@ -8,26 +8,26 @@ typedef struct V4 {
 } V4;
 typedef struct Item {
     V4 pos;
-    V4 x10;
+    V4 dir;
     int x20;
     int x24;
-    f32 x28;
-    f32 x2c;
-    void *x30;
-    int x34;
+    f32 wait;
+    f32 time_left;
+    void *owner;
+    int kind;
 } Item;
 
 void PriestessSteam_Start(Item *it, const V4 *a, int c, void *d, const V4 *b, f32 f) {
-    it->x10.x = b->x;
-    it->x10.y = b->y;
-    it->x10.z = b->z;
-    it->x10.w = b->w;
+    it->dir.x = b->x;
+    it->dir.y = b->y;
+    it->dir.z = b->z;
+    it->dir.w = b->w;
     it->pos.x = a->x;
     it->pos.y = a->y;
     it->pos.z = a->z;
     it->pos.w = a->w;
-    it->x2c = f;
-    it->x28 = 0.0f;
-    it->x30 = d;
-    it->x34 = c;
+    it->time_left = f;
+    it->wait = 0.0f;
+    it->owner = d;
+    it->kind = c;
 }

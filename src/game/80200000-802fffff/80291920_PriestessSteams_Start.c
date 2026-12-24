@@ -9,7 +9,7 @@ typedef struct V4 {
 typedef struct Item {
     V4 pos;
     V4 x10;
-    int x20;
+    int index;
 } Item;
 typedef struct Pool {
     int cap;
@@ -27,7 +27,7 @@ int PriestessSteams_Start(Pool *pool, const V4 *a, int c, void *d, const V4 *b, 
         if (f < 0.0f) {
             i = pool->n;
             pool->n = i + 1;
-            return pool->arr[i]->x20;
+            return pool->arr[i]->index;
         }
         pool->n = pool->n + 1;
         return -1;

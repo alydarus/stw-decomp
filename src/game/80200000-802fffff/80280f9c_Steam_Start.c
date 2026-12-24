@@ -6,20 +6,20 @@
 typedef struct V4 { f32 x, y, z, w; } V4;
 /* 0x38-byte item: 80280f9c fills it, 80280d0c runs it (x28 counted down, x2c the lifetime, x30 the owner, x34 the kind),
    80280ff4 releases its handle x24 */
-typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
+typedef struct E { V4 pos; V4 dir; int index; int handle; f32 wait; f32 time_left; void *owner; int kind; } E;
 typedef struct S { int cap; int n; E *items; E **arr; } S;
 
 void Steam_Start(E *e, const V4 *a, int kind, void *owner, const V4 *b, f32 f) {
-    e->x10.x = b->x;
-    e->x10.y = b->y;
-    e->x10.z = b->z;
-    e->x10.w = b->w;
-    e->x0.x = a->x;
-    e->x0.y = a->y;
-    e->x0.z = a->z;
-    e->x0.w = a->w;
-    e->x2c = f;
-    e->x28 = 0.0f;
-    e->x30 = owner;
-    e->x34 = kind;
+    e->dir.x = b->x;
+    e->dir.y = b->y;
+    e->dir.z = b->z;
+    e->dir.w = b->w;
+    e->pos.x = a->x;
+    e->pos.y = a->y;
+    e->pos.z = a->z;
+    e->pos.w = a->w;
+    e->time_left = f;
+    e->wait = 0.0f;
+    e->owner = owner;
+    e->kind = kind;
 }

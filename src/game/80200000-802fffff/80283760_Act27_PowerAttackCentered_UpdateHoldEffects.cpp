@@ -14,20 +14,20 @@
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 
-struct Clip { char p0[0x38]; f32 x38; };
+struct Clip { char p0[0x38]; f32 impact_time; };
 struct T {
     ActivityData activity; char p10[0x18 - 0x10];
-    void *x18;
+    void *victim;
     char p1c[0x3c - 0x1c];
-    f32 x3c;
+    f32 time_left;
     char p40[0x48 - 0x40];
-    s8 x48;
+    s8 light;
     char p49[3];
-    f32 x4c;
-    u8 x50;
-    u8 x51;
+    f32 hold_time;
+    u8 dropped;
+    u8 thrown;
 };
-struct Voice { char p0[0xe0]; f32 xe0; char pe4[0x100 - 0xe4]; };
+struct Voice { char p0[0xe0]; f32 level; char pe4[0x100 - 0xe4]; };
 
 extern "C" {
 extern f32 D_80360434[];
@@ -62,21 +62,21 @@ extern "C" void Act27_PowerAttackCentered_UpdateHoldEffects(T *t) {
     switch (t->activity.owner->weapon_kind) {
     case 0:
     case 0x19:
-        t->x4c += D_80360434[1];
-        if (t->x48 != -1)
-            D_8038d9e0[t->x48].xe0 = 6.0f * t->x4c;
-        if (t->x3c < 1.05f && !t->x50 && !t->x51) {
+        t->hold_time += D_80360434[1];
+        if (t->light != -1)
+            D_8038d9e0[t->light].level = 6.0f * t->hold_time;
+        if (t->time_left < 1.05f && !t->dropped && !t->thrown) {
             Fallers_SetOwner(D_80455130, t->activity.owner);
-            DropGently__7FallersFP9Character(D_80455130, t->x18);
-            t->x50 = 1;
+            DropGently__7FallersFP9Character(D_80455130, t->victim);
+            t->dropped = 1;
         }
-        if (t->x50)
+        if (t->dropped)
             Update__7FallersFv(D_80455130);
         break;
     case 2: {
         t->activity.owner->flags233.b6 = 0;
         Character *e = t->activity.owner;
-        if (e->anim.time >= static_cast<const Clip *>(e->anim.skeleton->anim_data[e->anim.clip_id])->x38)
+        if (e->anim.time >= static_cast<const Clip *>(e->anim.skeleton->anim_data[e->anim.clip_id])->impact_time)
             restart(e, state_of(e), e->anim.time - 0.1f, 1.0f, 1);
         break;
     }

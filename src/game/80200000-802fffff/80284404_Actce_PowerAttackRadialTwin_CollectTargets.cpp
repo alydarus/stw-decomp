@@ -36,11 +36,11 @@ struct V3 {
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
 typedef struct { f32 m[16]; } M80284404;
-typedef struct { u8 pad0[0x30]; u8 x30_7 : 1; u8 x30 : 7; u8 pad31[0x3c - 0x31]; s8 x3c; } Anim80284404;
+typedef struct { u8 pad0[0x30]; u8 x30_7 : 1; u8 type : 7; u8 pad31[0x3c - 0x31]; s8 weapon_bone; } Anim80284404;
 typedef u8 uchar;
 #include "include/skeleton_generated.h"
-typedef struct { u8 pad0[0x100]; Character *x100; } S_80071c04;
-typedef struct { u8 pad0[4]; Character *x4; u8 pad8[8]; u8 x10; } O80284404;
+typedef struct { u8 pad0[0x100]; Character *first; } S_80071c04;
+typedef struct { u8 pad0[4]; Character *owner; u8 pad8[8]; u8 count; } O80284404;
 typedef struct { Character *x0; f32 x4; u8 x8; } T80284404;
 
 extern "C" {
@@ -98,27 +98,27 @@ extern "C" void Actce_PowerAttackRadialTwin_CollectTargets(O80284404 *o) {
     u8 swapped;
     int group;
 
-    o->x10 = 0;
-    a = static_cast<Anim80284404 *>(o->x4->anim.skeleton->anim_data[o->x4->anim.clip_id]);
-    weapon_points_80284404(o->x4, pts, a->x30 == 1 ? a->x3c : 0x3c);
+    o->count = 0;
+    a = static_cast<Anim80284404 *>(o->owner->anim.skeleton->anim_data[o->owner->anim.clip_id]);
+    weapon_points_80284404(o->owner, pts, a->type == 1 ? a->weapon_bone : 0x3c);
     Grid_GetCellsInRadius(D_80478748, pts, 8.0f, cells, 9, &n);
-    group = o->x4->alliance_group;
+    group = o->owner->alliance_group;
     for (i = 0; i < n; i++) {
-        c = cells[i]->x100;
+        c = cells[i]->first;
         while (c != 0) {
             if (!ally(c->alliance_group, group)) {
                 c = c->link.next;
             } else if ((WHOLE_BYTE(c->flags233) >> 7 & 1) || (WHOLE_BYTE(c->flags233) >> 4 & 1)) {
                 c = c->link.next;
             } else {
-                V3 v = (*(V3 *)&c->pos) - (*(V3 *)&o->x4->pos);
+                V3 v = (*(V3 *)&c->pos) - (*(V3 *)&o->owner->pos);
                 f32 d = v.mag2();
                 if (d < 144.0f) {
-                    if (o->x10 >= 100) break;
-                    D_80454c0c[o->x10].x0 = c;
-                    D_80454c0c[o->x10].x4 = d;
-                    D_80454c0c[o->x10].x8 = 0;
-                    o->x10++;
+                    if (o->count >= 100) break;
+                    D_80454c0c[o->count].x0 = c;
+                    D_80454c0c[o->count].x4 = d;
+                    D_80454c0c[o->count].x8 = 0;
+                    o->count++;
                 }
                 c = c->link.next;
             }
@@ -126,7 +126,7 @@ extern "C" void Actce_PowerAttackRadialTwin_CollectTargets(O80284404 *o) {
     }
     do {
         swapped = 0;
-        for (j = o->x10 - 1; j > 0; j--) {
+        for (j = o->count - 1; j > 0; j--) {
             if (D_80454c0c[j].x4 < D_80454c0c[j - 1].x4) {
                 swap_80284404(&D_80454c0c[j], &D_80454c0c[j - 1]);
                 swapped = 1;
@@ -134,7 +134,7 @@ extern "C" void Actce_PowerAttackRadialTwin_CollectTargets(O80284404 *o) {
         }
         if (swapped) {
             swapped = 0;
-            for (j = 1; j < o->x10; j++) {
+            for (j = 1; j < o->count; j++) {
                 if (D_80454c0c[j].x4 < D_80454c0c[j - 1].x4) {
                     swap_80284404(&D_80454c0c[j], &D_80454c0c[j - 1]);
                     swapped = 1;

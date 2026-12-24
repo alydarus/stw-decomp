@@ -10,7 +10,7 @@ typedef struct V4 {
 typedef struct Particles {
     u8 p0[0x10];
     V4 pos;
-    f32 x20;
+    f32 time_left;
     u8 active : 1;
     u8 spawning : 1;
 } Particles;
@@ -23,7 +23,7 @@ void Particles_Start(Particles *p, const V4 *v, f32 f) {
     p->pos.y = v->y;
     p->pos.z = v->z;
     p->pos.w = v->w;
-    p->x20 = f;
+    p->time_left = f;
     p->active = 1;
     p->spawning = 1;
     for (i = 0; i < 100; i++) {

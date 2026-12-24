@@ -6,7 +6,7 @@
 typedef struct V4 { f32 x, y, z, w; } V4;
 /* 0x38-byte item: 80280f9c fills it, 80280d0c runs it (x28 counted down, x2c the lifetime, x30 the owner, x34 the kind),
    80280ff4 releases its handle x24 */
-typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
+typedef struct E { V4 pos; V4 dir; int index; int handle; f32 wait; f32 time_left; void *owner; int kind; } E;
 typedef struct S { int cap; int n; E *items; E **arr; } S;
 extern void *sda13_m6a54;
 u8 SpriteEffectsManager_IsValidHandle(void *, int);
@@ -16,8 +16,8 @@ void Steams_Reset(S *p) {
     E *e; int i;
     for (i = 0; i < p->n; i++) {
         e = p->arr[i];
-        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->x24) != 0) {
-            SpriteEffectsManager_StopEffect(sda13_m6a54, &e->x24, 1);
+        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->handle) != 0) {
+            SpriteEffectsManager_StopEffect(sda13_m6a54, &e->handle, 1);
         }
     }
     p->n = 0;

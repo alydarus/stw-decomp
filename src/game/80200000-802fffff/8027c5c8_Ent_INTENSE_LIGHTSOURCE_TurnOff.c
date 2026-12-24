@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 typedef struct S8027c5c8 {
     char p0[0x44];
-    u8 x44;
+    u8 light;
 } S8027c5c8;
 void Lights_TurnOff(void *, int);
 extern struct G { char pad[0x14]; int x; } D_8038D9E0;
 void Ent_INTENSE_LIGHTSOURCE_TurnOff(S8027c5c8 *r3) {
-    Lights_TurnOff(&D_8038D9E0.x, r3->x44);
+    Lights_TurnOff(&D_8038D9E0.x, r3->light);
 }

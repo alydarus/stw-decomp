@@ -33,9 +33,9 @@ extern "C" void SoundLevel_Apply(Level *level) {
     D_8033e250[k] = (3.0f * (f * f) + f) / 4.0f;
     if (k == (first->bus & 7)) SoundVoice_ApplyLevel(first);
     for (i = 0; i < 2; i++)
-        if (k == (D_80449b2c[i].x58 & 7)) SoundVoice_ApplyLevel(&D_80449b2c[i]);
+        if (k == (D_80449b2c[i].bus & 7)) SoundVoice_ApplyLevel(&D_80449b2c[i]);
     for (i = 0; i < 4; i++)
-        if (k == (D_80449c44[i].x58 & 7)) SoundVoice_ApplyLevel(&D_80449c44[i]);
+        if (k == (D_80449c44[i].bus & 7)) SoundVoice_ApplyLevel(&D_80449c44[i]);
     for (i = 0; i < 0x18; i++)
-        if (k == (D_80449e64[i].x58 & 7)) SoundVoice_ApplyLevel(&D_80449e64[i]);
+        if (k == (D_80449e64[i].bus & 7)) SoundVoice_ApplyLevel(&D_80449e64[i]);
 }
