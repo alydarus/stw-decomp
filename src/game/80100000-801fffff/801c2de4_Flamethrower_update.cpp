@@ -72,7 +72,7 @@ typedef struct
   u8 x30h : 1;
   u8 format : 7;
   char p31[0xb];
-  s8 volume;
+  s8 weapon;
 } Ent;
 typedef struct Skeleton 
 {
@@ -300,7 +300,7 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
     if (!(e->format == 1))
       bone = 0x3c;
     else
-      bone = e->volume;
+      bone = e->weapon;
     if (bone == 0x3c)
       WeaponVolume_world_points_single(&own->weapon_kind, &pos[0], GetBone(own, own->weapon_kind));
     else

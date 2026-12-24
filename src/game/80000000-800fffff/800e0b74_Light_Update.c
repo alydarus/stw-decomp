@@ -8,7 +8,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct C { char p[0x30]; u8 h : 1; u8 lo : 7; char p31[0xb]; s8 weapon_bone; } C;
+typedef struct C { char p[0x30]; u8 h : 1; u8 lo : 7; char p31[0xb]; s8 weapon; } C;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; C *arr[1]; char p10[0x614]; u8 b[0x30]; } Skeleton;
 typedef struct R { char p[0x10]; float v[4]; char p20[0x20]; } R;
 typedef struct T {
@@ -55,7 +55,7 @@ void Light_Update(T *t) {
             Character *o = t->owner;
             R r;
             C *c = o->anim.skeleton->arr[o->anim.clip_id];
-            int v = c->lo == 1 ? c->weapon_bone : 0x3c;
+            int v = c->lo == 1 ? c->weapon : 0x3c;
             if (v == 0x3c) {
                 WeaponVolume_world_points_single(&o->weapon_kind, &r, bone(o, D_80351b98[o->weapon_kind]));
             } else {

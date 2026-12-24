@@ -21,7 +21,7 @@ struct AnimData {
     char gap0[0x30];
     u8 hi : 1, format : 7;
     char gap31[0x3c - 0x31];
-    s8 weapon_bone;
+    s8 weapon;
 };
 
 extern "C" {
@@ -49,7 +49,7 @@ static inline M44 *bone_mtx(Character *u, int v)
 static inline void weapon_points(Character *u, V4 *out)
 {
     AnimData *ad = static_cast<AnimData *>(u->anim.skeleton->anim_data[u->anim.clip_id]);
-    int anim = ad->format == 1 ? ad->weapon_bone : 0x3c;
+    int anim = ad->format == 1 ? ad->weapon : 0x3c;
     if (anim == 0x3c)
         WeaponVolume_world_points_single(&u->weapon_kind, out, bone_mtx(u, D_80351b98[u->weapon_kind]));
     else

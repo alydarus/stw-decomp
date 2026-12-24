@@ -38,7 +38,7 @@ void Actc8_FireTrail_Update(Actc8_FireTrail *o) {
     if (!o->launched) {
         Character *e = o->base.owner;
         AnimClip *t = PLAYING_CLIP(e);
-        if (!o->flared && e->anim.frame >= t->event_frame[1]) {
+        if (!o->flared && e->anim.frame >= t->start_pain) {
             Ares *g = sda_m62a8;
             if (g->effect2.fire == -1) {
                 g->effect2.fire = AresFires_Start(&sda_m69c0->fires, 2, -1.0f, g->leader);
@@ -52,7 +52,7 @@ void Actc8_FireTrail_Update(Actc8_FireTrail *o) {
             sda_m62a8->effect1.on = 0;
             o->flared = 1;
         }
-        if (o->base.owner->anim.frame >= t->event_frame[0]) {
+        if (o->base.owner->anim.frame >= t->frames_to_impact) {
             Ent_ARES_FIREBALL_Launch(sda_m62a8->fireball, o->target);
             o->launched = 1;
         }

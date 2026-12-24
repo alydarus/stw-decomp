@@ -19,7 +19,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x3c - 0x31]; s8 weapon_bone; s8 weapon_points; };
+struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x3c - 0x31]; s8 weapon; s8 shield; };
 struct WeaponKinds { int primary; int secondary; };
 struct Trail { char p0[0x28]; V4 base; V4 tip; char p48[4]; int id; char p50[4]; };
 struct Weapon { char p0[4]; Character *owner; Character *targets[8]; };
@@ -66,7 +66,7 @@ extern "C" void PlasmaPattern7_PlaceBolts(Weapon *o, f32 *radius, Trail *tr, u8 
     if (mode == 3) {
         struct Skeleton *sk = p->anim.skeleton;
         AnimData *ad = (AnimData *)sk->anim_data[p->anim.clip_id];
-        int id = ad->format == 1 ? ad->weapon_bone : 0x3c;
+        int id = ad->format == 1 ? ad->weapon : 0x3c;
         if (id == 0x3c) WeaponVolume_world_points_single(&p->weapon_kind, volume, bone_mtx(sk, p, D_80351b98[weapon_kind(p)]));
         else WeaponVolume_world_points(&p->weapon_kind, id, volume, bone_mtx(sk, p, D_80351b98[id]));
         fixed_base = 1;
@@ -74,7 +74,7 @@ extern "C" void PlasmaPattern7_PlaceBolts(Weapon *o, f32 *radius, Trail *tr, u8 
     } else {
         struct Skeleton *sk = p->anim.skeleton;
         AnimData *ad = (AnimData *)sk->anim_data[p->anim.clip_id];
-        int id = ad->format == 1 ? ad->weapon_points : 8;
+        int id = ad->format == 1 ? ad->shield : 8;
         if (id == 8) ShieldVolume_world_points_single(&(*(WeaponKinds *)&p->weapon_kind), pts, bone_mtx(sk, p, D_80351c88[p->second_volume_index]));
         else ShieldVolume_world_points(&(*(WeaponKinds *)&p->weapon_kind), id, pts, bone_mtx(sk, p, D_80351c88[id]));
         if (mode == 0) {

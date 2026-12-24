@@ -28,12 +28,12 @@ typedef struct LadderClip {
     char pc[0x18 - 0xc];
     f32 rise;                       /* 0x18 height that the clip climbs, for a character of scale 1 */
     char p1c[0x32 - 0x1c];
-    u8 hit_start, hit_end;          /* 0x32 frames in which an attack hits (80236b1c) */
-    char p34[4];
-    f32 off_time;                   /* 0x38 when the character stands on the floor above (80237e0c) */
-    f32 off_rise;                   /* 0x3c height climbed by then */
-    f32 start_distance;             /* 0x40 from the ladder to the place where the clip starts (8023803c) */
-    int weapon_frame;               /* 0x44 when the weapon is put away or drawn (80237474) */
+    u8 start_pain, end_pain;        /* 0x32 frames in which an attack hits (80236b1c, 8003def8) */
+    f32 clear_ladder_time;          /* 0x34 from here on the keywords of ANIM_METADATA_GET_OFF_LADDER (8003f520) */
+    f32 land_time;                  /* 0x38 */
+    f32 offset_to_land;             /* 0x3c how far below the floor above he still is at land_time (80237e0c) */
+    f32 offset_to_get_on;           /* 0x40 from the ladder to the place where the clip starts (8023803c) */
+    int weapon_change_frame;        /* 0x44 when the weapon is put away or drawn (80237474) */
 } LadderClip;
 #define LADDER_CLIP(c, id) ((LadderClip *)(c)->anim.skeleton->anim_data[id])
 

@@ -72,10 +72,10 @@ extern "C" void Actc7_AresPowerJump_Update(Actc7_AresPowerJump *s) {
     static f32 lim = 30.0f;
     switch (s->state) {
     case 0:
-        if (s->base.owner->anim.time >= 0.05f * q->event_frame[1]) {
+        if (s->base.owner->anim.time >= 0.05f * q->start_pain) {
             s->state = 1;
             s->moving = 1;
-            f32 k = 0.05f * q->event_frame[2] - s->base.owner->anim.time;
+            f32 k = 0.05f * q->end_pain - s->base.owner->anim.time;
             s->jump_speed = lim;
             f32 m = k * lim;
             if (m < d.Len()) s->jump_speed = d.Len() / k;
@@ -83,8 +83,8 @@ extern "C" void Actc7_AresPowerJump_Update(Actc7_AresPowerJump *s) {
         break;
     case 1: {
         f32 h = s->base.owner->anim.time;
-        if (h >= 0.05f * q->event_frame[0]) {
-            f32 k = 0.05f * q->event_frame[2] - h;
+        if (h >= 0.05f * q->frames_to_impact) {
+            f32 k = 0.05f * q->end_pain - h;
             f32 m = k * s->jump_speed;
             if (m >= d.Len()) s->state = 4;
             else s->state = 3;
@@ -92,13 +92,13 @@ extern "C" void Actc7_AresPowerJump_Update(Actc7_AresPowerJump *s) {
         break;
     }
     case 3: {
-        f32 k = 0.05f * q->event_frame[2] - s->base.owner->anim.time;
+        f32 k = 0.05f * q->end_pain - s->base.owner->anim.time;
         f32 m = k * s->jump_speed;
         if (m >= d.Len()) s->state = 4;
         break;
     }
     case 4:
-        if (s->base.owner->anim.time > 0.05f * q->event_frame[2]) {
+        if (s->base.owner->anim.time > 0.05f * q->end_pain) {
             s->state = 5;
             s->moving = 0;
         }

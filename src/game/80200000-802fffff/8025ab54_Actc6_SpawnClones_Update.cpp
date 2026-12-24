@@ -37,7 +37,7 @@ void Actc6_SpawnClones_Update(Actc6_SpawnClones *o) {
             u32 lim;
             int i;
             if (n->type == 1) {
-                lim = n->event_frame[0];
+                lim = n->frames_to_impact;
                 if (lim <= 1 || lim >= n->frame_count) lim = n->frame_count >> 1;
             } else {
                 lim = n->frame_count >> 1;

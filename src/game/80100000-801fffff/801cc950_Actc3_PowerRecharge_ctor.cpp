@@ -10,7 +10,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct M33c { char p[0x30]; u8 x30h : 1; u8 format : 7; u8 event_frame; };
+struct M33c { char p[0x30]; u8 x30h : 1; u8 format : 7; u8 loop_start; };
 struct M188 { char p[0x33c]; M33c *clip_cc; };
 struct Q { char p[6]; u16 uid; };
 struct Character;
@@ -67,7 +67,7 @@ Actc3_PowerRecharge::Actc3_PowerRecharge(Character *o, Q *q, u8 c) : Base_803119
     if (o->anim_id != 0xcc) {
         M33c *m = o->skeleton->clip_cc;
         if (m->format == 3 && o->char_type == 0x10) {
-            o->start(0.05f * (f32)m->event_frame);
+            o->start(0.05f * (f32)m->loop_start);
         } else {
             o->start(0.0f);
         }

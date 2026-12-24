@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct { char p[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 weapon_bone_id; } T;
+typedef struct { char p[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 weapon; } T;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; T *anim_data[0x184]; char p61c[8]; u8 bone_map[0x23]; } Skeleton;
 typedef struct { ActivityData base; char p10[0x3a - 0x10]; Bits8 f3a; } O;
 typedef struct { int x; char p[0x40]; } G;
@@ -32,7 +32,7 @@ static inline void body(O *o, Character *e) {
         if (e->anim.clip_id == 0x38) {
             int v;
             T *t = e->anim.skeleton->anim_data[e->anim.clip_id];
-            if (t->lo == 1) v = t->weapon_bone_id;
+            if (t->lo == 1) v = t->weapon;
             else v = 0x3c;
             if (v == 0x3c) {
                 WeaponVolume_world_points_single(&e->weapon_kind, &m, getm(e, D_80351b98[e->weapon_kind]));

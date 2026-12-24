@@ -36,7 +36,7 @@ struct V3 {
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
 typedef struct { f32 m[16]; } M80284404;
-typedef struct { u8 pad0[0x30]; u8 x30_7 : 1; u8 type : 7; u8 pad31[0x3c - 0x31]; s8 weapon_bone; } Anim80284404;
+typedef struct { u8 pad0[0x30]; u8 x30_7 : 1; u8 type : 7; u8 pad31[0x3c - 0x31]; s8 weapon; } Anim80284404;
 typedef u8 uchar;
 #include "include/skeleton_generated.h"
 typedef struct { u8 pad0[0x100]; Character *first; } S_80071c04;
@@ -100,7 +100,7 @@ extern "C" void Actce_PowerAttackRadialTwin_CollectTargets(O80284404 *o) {
 
     o->count = 0;
     a = static_cast<Anim80284404 *>(o->owner->anim.skeleton->anim_data[o->owner->anim.clip_id]);
-    weapon_points_80284404(o->owner, pts, a->type == 1 ? a->weapon_bone : 0x3c);
+    weapon_points_80284404(o->owner, pts, a->type == 1 ? a->weapon : 0x3c);
     Grid_GetCellsInRadius(D_80478748, pts, 8.0f, cells, 9, &n);
     group = o->owner->alliance_group;
     for (i = 0; i < n; i++) {

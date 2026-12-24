@@ -46,7 +46,7 @@ static inline M44 *getm(Character *q, int v) {
 static inline void body(Character *e, M44 *m) {
     int v;
     T *t = (T *)e->anim.skeleton->anim_data[e->anim.clip_id];
-    if (t->type == 1) v = t->weapon_bone;
+    if (t->type == 1) v = t->weapon;
     else v = 0x3c;
     if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
     else WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));

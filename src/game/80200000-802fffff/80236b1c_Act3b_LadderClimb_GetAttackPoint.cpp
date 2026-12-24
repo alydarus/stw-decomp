@@ -8,7 +8,7 @@ typedef unsigned char u8;
 struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct C { char p[0x32]; u8 hit_start; u8 hit_end; };
+struct C { char p[0x32]; u8 start_pain; u8 end_pain; };
 struct Skeleton { char p[4]; int x4; char p8[4]; C *arr[1]; char p10[0x614]; u8 b[0x10]; };
 extern "C" {
 extern M44 D_803e3af8;
@@ -36,8 +36,8 @@ extern "C" u8 Act3b_LadderClimb_GetAttackPoint(ActivityData *t, V4 *out, u8 *fla
     if (!Act3b_LadderClimb_IsAttacking(t)) return 0;
     o = t->owner;
     c = o->anim.skeleton->arr[o->anim.clip_id];
-    lo = 0.05f * (float)c->hit_start;
-    hi = 0.05f * (float)c->hit_end;
+    lo = 0.05f * (float)c->start_pain;
+    hi = 0.05f * (float)c->end_pain;
     if (o->anim.time < lo || o->anim.time > hi) return 0;
     if (Act3b_LadderClimb_IsAttackingUp(t)) {
         if (Act3b_LadderClimb_IsAttackingUpRightLeg(t)) *out = bonePos(t, 9);
