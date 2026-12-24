@@ -27,14 +27,14 @@ struct Blk { u32 head[0x40]; Arr<u32, 16> data; };
 struct TE { Blk *p; u16 x4, x6; };
 struct H { char p[0x18]; TE *tab; char p1c[4]; };
 struct M { char p[8]; H *x8; };
-struct N { char p[0x14]; u16 x14; char p16[6]; };
+struct N { char p[0x14]; u16 texture; char p16[6]; };
 struct S8 {
     u8 x24, x25; char p26[2]; TE *x28;
     void bind(TE *e) { x28 = e; x25 = 0; x24 = 0; }
 };
 struct O0 {
-    u8 state; char p1[3]; M *mgr; char p8[4]; u32 index; char p10[0xc]; int x1c; int x20; S8 a[0x20]; S8 b[0x40];
-    V4 sum; V3 rate; f32 x340; V3 lim; char p350[0x370 - 0x350]; N *x370;
+    u8 state; char p1[3]; M *mgr; char p8[4]; u32 index; char p10[0xc]; int fires; int smokes; S8 a[0x20]; S8 b[0x40];
+    V4 sum; V3 rate; f32 x340; V3 lim; char p350[0x370 - 0x350]; N *sheet;
 };
 extern "C" {
 u32 SpriteStore_AllocSprite(M *, u16);
@@ -54,7 +54,7 @@ void FireballEffect_Init(O0 *o, u32 index, M *m, N *n)
     o->state = 0;
     o->mgr = m;
     o->index = index;
-    o->x370 = n;
+    o->sheet = n;
     o->lim.x = pl->x;
     o->lim.y = pl->y;
     o->lim.z = pl->z;
@@ -62,14 +62,14 @@ void FireballEffect_Init(O0 *o, u32 index, M *m, N *n)
     o->rate.x = 0.0f;
     o->rate.y = 0.0f;
     o->rate.z = 0.0f;
-    k = o->x370->x14;
+    k = o->sheet->texture;
     for (i = 0; i < 0x20; i++) {
         TE *e;
         ia[i] = SpriteStore_AllocSprite(m, k);
         e = ent(m, ia[i]);
         SpriteSheet_GetFrameRect(n, i & 3, &e->p->data[e->x6]);
     }
-    k = o->x370[1].x14;
+    k = o->sheet[1].texture;
     for (j = 0; j < 0x40; j++) {
         TE *e;
         ib[j] = SpriteStore_AllocSprite(m, k);
@@ -80,6 +80,6 @@ void FireballEffect_Init(O0 *o, u32 index, M *m, N *n)
         o->a[i].bind(ent(m, ia[i]));
     for (i = 0; i < 0x40; i++)
         o->b[i].bind(ent(m, ib[i]));
-    o->x20 = 0;
-    o->x1c = 0;
+    o->smokes = 0;
+    o->fires = 0;
 }

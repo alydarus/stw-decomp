@@ -21,7 +21,7 @@ struct V4 {
     void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
     void scale(f32 s) { x *= s; y *= s; z *= s; }
 };
-struct PT { char p[0xc]; AnimClip *anim_data[3]; void *clip3; void *x1c; };
+struct PT { char p[0xc]; AnimClip *anim_data[3]; void *clip3; void *clip4; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void AnimClip_SumRootMotion(AnimClip *, V4 *, int, int);
@@ -195,7 +195,7 @@ Act68_PullLever::Act68_PullLever(Character *o, int st, const V4 &pos, Obj *cb, f
             if (o->skeleton->clip3 != 0) o->start(3, 0.0f);
             else o->start(0, 0.0f);
         } else if (d > 0.7853982f) {
-            if (o->skeleton->x1c != 0) o->start(4, 0.0f);
+            if (o->skeleton->clip4 != 0) o->start(4, 0.0f);
             else o->start(0, 0.0f);
         } else {
             o->start(0, 0.0f);

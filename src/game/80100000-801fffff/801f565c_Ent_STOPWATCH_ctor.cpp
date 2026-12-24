@@ -19,15 +19,15 @@ struct Child_801f565c;
 
 struct Ent_STOPWATCH {
     void *vtbl;
-    s16 x4;
-    u16 x6;
+    s16 target_id;
+    u16 uid;
     int x8;
-    int xc;
-    s16 x10;
-    Flags_801f565c x12;
-    int x14;
-    int x18;
-    u8 x1c;
+    int parent;
+    s16 set_control_id;
+    Flags_801f565c ent_flags;
+    int prev;
+    int next;
+    u8 in_update_list;
     u8 pad1d[0x2c - 0x1d];
     Child_801f565c *countdown[6];
     void *times;
@@ -35,7 +35,7 @@ struct Ent_STOPWATCH {
     void *targets;
     int targetCount;
     u8 pad54;
-    u8 x55;
+    u8 blinking;
 };
 
 extern "C" {
@@ -52,21 +52,21 @@ static inline void base0_ctor_801f565c(Ent_STOPWATCH *t) {
 static inline void entity_ctor_801f565c(Ent_STOPWATCH *t) {
     base0_ctor_801f565c(t);
     t->vtbl = D_80316cf0;
-    t->x4 = 0;
-    t->x6 = 0;
+    t->target_id = 0;
+    t->uid = 0;
     t->x8 = 0;
-    t->xc = 0;
-    t->x10 = 0;
-    t->x12.m80 = 1;
-    t->x12.m40 = 1;
+    t->parent = 0;
+    t->set_control_id = 0;
+    t->ent_flags.m80 = 1;
+    t->ent_flags.m40 = 1;
 }
 
 static inline void base2_ctor_801f565c(Ent_STOPWATCH *t) {
     entity_ctor_801f565c(t);
     t->vtbl = D_8031b858;
-    t->x1c = 0;
-    t->x18 = 0;
-    t->x14 = 0;
+    t->in_update_list = 0;
+    t->next = 0;
+    t->prev = 0;
 }
 
 extern "C" Ent_STOPWATCH *__ct__13Ent_STOPWATCHFv(Ent_STOPWATCH *t) {
@@ -79,6 +79,6 @@ extern "C" Ent_STOPWATCH *__ct__13Ent_STOPWATCHFv(Ent_STOPWATCH *t) {
     for (int i = 0; i < 6; i++) {
         t->countdown[i] = 0;
     }
-    t->x55 = 0;
+    t->blinking = 0;
     return t;
 }

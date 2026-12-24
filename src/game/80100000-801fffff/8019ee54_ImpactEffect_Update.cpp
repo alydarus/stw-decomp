@@ -16,12 +16,12 @@ struct V3 {
     V3 operator*(f32 k) const { return V3(x * k, y * k, z * k); }
 };
 struct Vtx { V3 pos; u32 w; };
-struct Blk { Vtx pos[16]; char p100[0x40]; GXColor col[16]; u8 x180[16]; };
+struct Blk { Vtx pos[16]; char p100[0x40]; GXColor col[16]; u8 spin[16]; };
 struct Spr { Blk *b; u16 x4; u16 idx; };
 struct Part { u8 x0; char p1[3]; V3 vel; f32 x10; s16 life; char p16[0x30 - 0x16]; };
 struct E {
     char p0[0x17];
-    u8 x17;
+    u8 hits_floor;              /* its particles stay above floor and lose speed there */
     char p18[0x38 - 0x18];
     f32 floor;
     char p3c[0x44 - 0x3c];
@@ -29,7 +29,7 @@ struct E {
     char p48[0x68 - 0x48];
     Part part[16];
     Spr *spr[16];
-    char *x3a8;
+    char *pool;
 };
 extern "C" {
 extern f32 sda13_m7d90;
@@ -57,16 +57,16 @@ extern "C" u8 ImpactEffect_Update(E *e, u8 spawn, f32 dt) {
                 if (--pp->life <= 0) {
                     pv->w = 0xffffffff;
                     e->count--;
-                    PageTable_RemoveUse(e->x3a8 + 0xc, s);
+                    PageTable_RemoveUse(e->pool + 0xc, s);
                 } else {
                     ImpactParticle_ApplyGravityAndDrag(pp);
                     GXColor *col = s->b->col;
                     GXColor &c = col[s->idx];
                     c.a += ImpactParticle_StepAlpha((char *)pp);
-                    u8 *flags = s->b->x180;
+                    u8 *flags = s->b->spin;
                     u8 &flag = flags[s->idx];
                     flag += ImpactParticle_StepSpin((char *)pp);
-                    if (e->x17) {
+                    if (e->hits_floor) {
                         if (pv->pos.y < e->floor) {
                             pv->pos = V3(pv->pos.x, e->floor, pv->pos.z);
                             pp->vel = pp->vel * sda13_m7d90;

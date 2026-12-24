@@ -13,15 +13,15 @@ typedef struct {
     int id;
     void *vtable;
     f32 time;
-    int x14;
-    void *x18;
+    int plays;
+    void *mode;
 } OwnActivity;
 extern f32 D_80360434[];
 
 void Act0d_Celebrate_Update(OwnActivity *a) {
     Character *c = a->owner;
     if (!c->flags236.b5 && !c->flags236.b3) c->flags236.b5 = 1;
-    if (a->x18) return;
+    if (a->mode) return;
     if (a->time > 0.0f) {
         a->time -= D_80360434[1];
     } else {

@@ -15,16 +15,14 @@ struct Skeleton {
     char p8[0x624 - 8];
     u8 jointOf[0x10];
 };
-struct Figure {
-    char p0[0x188];
-    Skeleton *skeleton;
-    Joint *joint;
-};
 /* the fighter that is led along */
 struct Character {
     char p0[0xc4];
     int type;
-    char pc8[0x1b8 - 0xc8];
+    char pc8[0x188 - 0xc8];
+    Skeleton *skeleton;
+    Joint *joint;
+    char p190[0x1b8 - 0x190];
     Vec4 *trail;
     char p1bc[0x239 - 0x1bc];
     Bits flags239;
@@ -67,7 +65,7 @@ struct HydraHead {
     Vec4 point[40];
     f32 weight[40];
     u8 pointUsed[40];
-    Figure *leader;
+    Character *leader;
     Character *other;
 };
 /* one-time values with a start value of their own: the DOL keeps a guard byte for each */
@@ -82,7 +80,7 @@ struct Switch {
 struct Clock { f32 now, step, x8; };
 extern "C" {
 extern Clock D_80360434;
-extern Figure *sda_m7708;
+extern Character *sda_m7708;
 extern int sda_m6630;
 extern char D_80448bc0[];
 extern char D_80358f58[];
@@ -147,7 +145,7 @@ static inline void ClearPoint(HydraHead *guide, s8 i, f32 weight) {
 static inline void ClearPoints(HydraHead *guide, s8 i) {
     for (; i < 40; i++) ClearPoint(guide, i, 1.0f);
 }
-static inline Joint *JointOf(Figure *f, int part) {
+static inline Joint *JointOf(Character *f, int part) {
     u8 n;
     if (f->skeleton == 0) return &D_803a89d0;
     n = f->skeleton->jointOf[part];
@@ -383,6 +381,6 @@ void Ent_ACT_HYDRA_HEAD_Think(HydraHead *guide) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Figure, AT(Figure, skeleton, Shared_Character, anim.skeleton) && AT(Figure, joint, Shared_Character, anim.bone_matrices));
-SAME_LAYOUT(Character, AT(Character, type, Shared_Character, char_type) && AT(Character, trail, Shared_Character, anim.xd8) && AT(Character, flags239, Shared_Character, flags239) &&
+SAME_LAYOUT(Character, AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, joint, Shared_Character, anim.bone_matrices) &&
+    AT(Character, type, Shared_Character, char_type) && AT(Character, trail, Shared_Character, anim.xd8) && AT(Character, flags239, Shared_Character, flags239) &&
     AT(Character, activity, Shared_Character, activity) && AT(Character, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Character, activityId, Shared_Character, activity.data.id));

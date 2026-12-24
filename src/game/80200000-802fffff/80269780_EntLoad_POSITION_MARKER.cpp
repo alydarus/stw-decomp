@@ -6,7 +6,7 @@
 
 typedef unsigned long size_t;
 struct V3 { float x, y, z; };
-struct Q { char p[0xc]; V3 pos; float yaw; char p1c[0x38 - 0x1c]; int x38; int node_id; int next_id; int x44; };
+struct Q { char p[0xc]; V3 pos; float yaw; char p1c[0x38 - 0x1c]; int wait_time; int node_id; int next_id; int x44; };
 extern char D_8033e328[], D_8030daf8[];
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
@@ -22,6 +22,6 @@ extern "C" Ent_POSITION_MARKER *fn_80269780(void *u, Q **pa) {
     v.x = a->pos.x;
     v.y = a->pos.y;
     v.z = a->pos.z;
-    o->init(a->node_id, a->next_id, &v, a->yaw, a->x38);
+    o->init(a->node_id, a->next_id, &v, a->yaw, a->wait_time);
     return o;
 }

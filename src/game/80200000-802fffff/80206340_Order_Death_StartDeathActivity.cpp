@@ -36,7 +36,7 @@ struct ActivitySlotFns : ActivitySlot {
 };
 
 /* functions of this file on the shared Character */
-struct Actor : Character {
+struct CharacterFns : Character {
     const Vec3 *GetPosition() const { return &(*(Vec3 *)&prev_pos); }
 };
 
@@ -82,7 +82,7 @@ extern "C" void Order_Death_StartDeathActivity(O *o) {
     if (o->excluded()) return;
     if (o->actor->flags234.b0) {
         ((ActivitySlotFns &)o->actor->activity).start();
-        fn_80020ddc(&o->actor->activity, ((const Actor *)o->actor)->GetPosition());
+        fn_80020ddc(&o->actor->activity, ((const CharacterFns *)o->actor)->GetPosition());
     } else {
         ((ActivitySlotFns &)o->actor->activity).start();
         Activities_StartDeathStanding_v1(&o->actor->activity, 0, 0);
@@ -91,4 +91,4 @@ extern "C" void Order_Death_StartDeathActivity(O *o) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Actor, sizeof(Actor) == sizeof(Shared_Character));
+SAME_LAYOUT(CharacterFns, sizeof(CharacterFns) == sizeof(Shared_Character));

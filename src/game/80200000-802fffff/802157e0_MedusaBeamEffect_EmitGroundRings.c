@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p[0x5bc]; u8 b; char p1[3]; float f; char q[0x5c - 8]; } E0;
-typedef struct { char p[0x30]; float f30; int x34; int x38; int x3c; } O;
+typedef struct { char p[0x30]; float f30; int next_glow; int glow_interval; int glows; } O;
 extern float sda2_m3f80, sda2_m3f70;
 int MedusaBeamEffect_EmitGroundRings(O *o, float dt, u8 flag) {
     o->f30 = o->f30 - dt;
@@ -11,8 +11,8 @@ int MedusaBeamEffect_EmitGroundRings(O *o, float dt, u8 flag) {
         return 0;
     }
     if (flag) {
-        if (--o->x34 <= 0) {
-            if (o->x3c < 10) {
+        if (--o->next_glow <= 0) {
+            if (o->glows < 10) {
                 int i;
                 E0 *e;
                 for (i = 0; i < 10; i++) {
@@ -21,13 +21,13 @@ int MedusaBeamEffect_EmitGroundRings(O *o, float dt, u8 flag) {
                 e = (E0 *)((char *)o + i * 0x5c);
                 e->f = sda2_m3f70;
                 e->b = 1;
-                o->x3c++;
-                if (o->x38 <= 0x1e) o->x38 -= 1;
-                else o->x38 -= 5;
-                o->x34 = o->x38;
-                o->x38 = 0x14;
+                o->glows++;
+                if (o->glow_interval <= 0x1e) o->glow_interval -= 1;
+                else o->glow_interval -= 5;
+                o->next_glow = o->glow_interval;
+                o->glow_interval = 0x14;
             } else {
-                o->x34 = 0;
+                o->next_glow = 0;
             }
         }
     }

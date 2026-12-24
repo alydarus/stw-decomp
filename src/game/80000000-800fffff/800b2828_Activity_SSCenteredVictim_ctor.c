@@ -19,8 +19,8 @@ typedef struct A {
     Character *owner;
     int id;
     void *vt;
-    u8 x10;
-    u8 x11;
+    u8 attacker_done;
+    u8 free_yaw;
     char p12[2];
     Character *attacker;
     int attacker_uid;
@@ -105,8 +105,8 @@ A *__ct__25Activity_SSCenteredVictimFP9CharacterP9Character(A *s, Character *o, 
     s->attacker = t;
     if (t)
         s->attacker_uid = ((T6 *)t)->x6;
-    s->x10 = 0;
-    s->x11 = 0;
+    s->attacker_done = 0;
+    s->free_yaw = 0;
     o->flags236.b0 = 1;
     pi = 3.1415927f;
     {

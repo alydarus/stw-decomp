@@ -119,7 +119,7 @@ typedef struct Character {
     struct Order *input_order;      /* 0x54c player only (80044474) */
     struct Order *x550;
     struct Order *order_default;    /* 0x554 input_order for the Spartan, else order_idle (80044474) */
-    struct Order *x558;
+    struct Order *first_order;      /* 0x558 the attached order without a name (80172160); 80044474 starts it */
     struct Order *order_default_start;  /* 0x55c order_default from the start (80043d1c) */
     struct Order *reaction_table;   /* 0x560 (801d8e9c) */
     struct Ladder *ladder;          /* 0x564 (801d6424) */

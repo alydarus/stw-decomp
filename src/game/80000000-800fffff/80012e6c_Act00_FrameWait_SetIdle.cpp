@@ -5,7 +5,7 @@
 
 /* Starts action k (7 when f is set) of an actor: remembers its position, picks the first animation idle_clip for the action
  * and starts it unless the running one is already in the range lo..hi given by 80012d64. SetAnim is the method of the
- * exact 800ad180, inlined. x20 is stored twice, as in the DOL (80012ec0, 80012ec4). */
+ * exact 800ad180, inlined. frames is stored twice, as in the DOL (80012ec0, 80012ec4). */
 struct V4 {
     f32 x, y, z, w;
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
@@ -40,16 +40,16 @@ struct Actor : Character {
 struct O {
     ActivityData base;
     V4 pos;
-    int x20;
-    int x24;
+    int frames;
+    int frames_done;
     u8 clip_offset;
     char p29[3];
     int idle_kind;
-    u8 x30;
+    u8 repeats;
     char p31[3];
     int idle_clip;
-    u8 x38;
-    u8 x39;
+    u8 always_varies;
+    u8 usual_set;
 };
 extern "C" {
 void Act00_FrameWait_GetIdleAnimRange(O *, s8, int *, int *);
@@ -64,9 +64,9 @@ void Init__8ActivityFiiUc(O *o, int a, int k, u8 f)
     o->base.owner->state30c.b5 = 1;
     o->base.flags.byte.hi.b2 = 1;
     o->base.flags.byte.hi.b1 = 1;
-    o->x24 = 0;
-    o->x20 = 0;
-    o->x20 = a;
+    o->frames_done = 0;
+    o->frames = 0;
+    o->frames = a;
     o->pos = o->base.owner->pos;
     int id = k;
     if (f) id = 7;
@@ -88,12 +88,12 @@ void Init__8ActivityFiiUc(O *o, int a, int k, u8 f)
     }
     in = 0;
     if (o->idle_clip == lo && o->idle_kind != 4) in = 1;
-    o->x38 = in;
+    o->always_varies = in;
     f32 r = Spread(0.1f);
     in = 0;
-    o->x30 = 0;
+    o->repeats = 0;
     if (o->base.owner->anim.clip_id >= 0xee && o->base.owner->anim.clip_id <= 0xf1) in = 1;
-    o->x39 = in;
+    o->usual_set = in;
     if (o->base.owner->anim.clip_id >= lo && o->base.owner->anim.clip_id <= hi) {
         o->clip_offset = o->base.owner->anim.clip_id - lo;
     } else {

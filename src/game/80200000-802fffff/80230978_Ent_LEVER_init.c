@@ -7,7 +7,7 @@ typedef struct LeverSetup {
     f32 offset_x, offset_y, offset_z;    /* 0x18 where he stands who pulls it, from pos (80230a0c) */
     f32 yaw;                /* 0x24 */
     int user_kind;          /* 0x28 1 the player, 2 a character of type 14, with the key if it is locked (80231288) */
-    int x2c;
+    int trigger_id;
     int once;               /* 0x30 1: can be used only once */
     int x34;
     u8 has_lock;            /* 0x38 */
@@ -31,7 +31,7 @@ void setup__9Ent_LEVERFRC5Setup(Ent_LEVER *self, const LeverSetup *setup) {
     self->setup.offset_z = setup->offset_z;
     self->setup.yaw = setup->yaw;
     self->setup.user_kind = setup->user_kind;
-    self->setup.x2c = setup->x2c;
+    self->setup.trigger_id = setup->trigger_id;
     self->setup.once = setup->once;
     self->setup.x34 = setup->x34;
     self->setup.has_lock = setup->has_lock;

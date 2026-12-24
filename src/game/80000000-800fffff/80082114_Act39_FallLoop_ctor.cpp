@@ -49,7 +49,7 @@ typedef unsigned short u16;
 typedef struct PlayerProgress { Bits8 b; char p1[3]; f32 x4; } PlayerProgress;
 struct Act39_FallLoop;
 typedef Act39_FallLoop O;
-struct Act39_FallLoop : Activity { int x10; f32 x14; int x18; int x1c; Bits8 f20; char p21[3]; int x24;
+struct Act39_FallLoop : Activity { int x10; f32 shieldTime; int sound_sample; int sound_def; Bits8 f20; char p21[3]; int sound_channel;
   Act39_FallLoop(Character *a);
   virtual void v0();
 };
@@ -67,11 +67,11 @@ Act39_FallLoop::Act39_FallLoop(Character *a) : Activity(a, 0x39) {
     f32 ang;
     f32 w; /* ORIGINAL READS UNSET VALUE: never written, stored to x24.w (fix for PC port) */
     n = 8;
-    this->x14 = 0.2f;
-    this->x18 = 0;
-    this->x1c = 0;
+    this->shieldTime = 0.2f;
+    this->sound_sample = 0;
+    this->sound_def = 0;
     this->f20.b0 = 0;
-    this->x24 = 0;
+    this->sound_channel = 0;
     if (a->char_type == 0) {
         PlayerProgress *b = a->progress;
         f32 dx, dy, dz;

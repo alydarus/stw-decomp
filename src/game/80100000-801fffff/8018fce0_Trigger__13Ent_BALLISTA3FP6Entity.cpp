@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 struct V3 { float x, y, z; };
 struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void v5(); virtual u8 v6(); };
-struct E { char p[8]; R *x8; char pc[0x54 - 0xc]; u8 x54; u8 x55; char p56[0xa4 - 0x56]; };
+struct E { char p[8]; R *x8; char pc[0x54 - 0xc]; u8 visible; u8 moving; char p56[0xa4 - 0x56]; };
 struct F { char p[0x65]; u8 x65; char p66[0x68 - 0x66]; };
 struct G { char p[0x170]; F *x170; };
 struct Entity;
@@ -54,8 +54,8 @@ void Ent_BALLISTA3::Trigger(Entity *) {
     Entity_set_enabled(EntityManager_get_entity_mapped(&D_8035b330, xe4), 1);
     if (xe8) {
         E *e = &D_8038d280[0][x1b4];
-        e->x54 = 0;
-        e->x55 = 0;
+        e->visible = 0;
+        e->moving = 0;
         if (e->x8 && e->x8->v6()) e->x8->v5();
     }
     /* GC 8018fe10-14 indexes the byte from the table base. */

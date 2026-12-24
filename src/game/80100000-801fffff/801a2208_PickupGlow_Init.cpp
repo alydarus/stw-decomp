@@ -11,7 +11,7 @@
    - One reference for the UV coordinates (Arr<TileRect, 16>): one add, four byte stores (801a22d8..f4).
    - Handle passed on as the value of the u16 store, as in 800dd26c (clrlwi + unfolded shift at 801a228c).
    - Range vector through a pointer to a stack V3, x, z, y with the outer term declared first (FPR
-     colours f3/f4 at 801a233c..801a2348); unset w copied by `x30 = V4(0, 0, 0)` (f31 at 801a2364).
+     colours f3/f4 at 801a233c..801a2348); unset w copied by `corner = V4(0, 0, 0)` (f31 at 801a2364).
    - .sdata2 (checked by hand): 0.0f r2-0x51b0, 1.0f r2-0x51ac, 20.0f r2-0x51a8.
    8019a8f8 divides the tile number by the column count and writes UV bounds. 80276ab4 uses the distinct colour block at +0x140. */
 /* ORIGINAL READS UNSET VALUE: f31 at 801a2364: nothing in the function sets it before the read (a fourth component left out). */
@@ -47,15 +47,15 @@ struct O {
     Q *q;
     int first, last;
     int xc;
-    int x10;
+    int index;
     char p14[0x1c - 0x14];
     u16 key[3];
     char p22[2];
     Arr<Cell *, 3> item;
-    V4 x30;
-    f32 x40, x44, x48;
+    V4 corner;
+    f32 size_x, size_y, size_z;
     char p4c[4];
-    V3 x50;
+    V3 falloff;
 };
 
 extern G D_803849c8;
@@ -69,7 +69,7 @@ void PickupGlow_Init(O *o, int a, Q *q, const Desc *d)
     TileRect c;
     o->q = q;
     o->xc = -1;
-    o->x10 = a;
+    o->index = a;
     u16 key = d->key;
     c.x0 = 0;
     c.y0 = 0;
@@ -94,9 +94,9 @@ void PickupGlow_Init(O *o, int a, Q *q, const Desc *d)
     v->x = 1.0f;
     v->z = g * g;
     v->y = outer * outer;
-    o->x50 = *v;
-    o->x30 = V4(0.0f, 0.0f, 0.0f);
-    o->x40 = 0.0f;
-    o->x44 = 0.0f;
-    o->x48 = 0.0f;
+    o->falloff = *v;
+    o->corner = V4(0.0f, 0.0f, 0.0f);
+    o->size_x = 0.0f;
+    o->size_y = 0.0f;
+    o->size_z = 0.0f;
 }

@@ -4,8 +4,8 @@ typedef struct S80208ac8 {
     char p0[0x8];
     void *x8;
     void *xc;
-    char x10[0x58];
-    void *x68;
+    char store[0x58];
+    void *pages;
 } S80208ac8;
 extern char DeathfogField_dtor[];
 s32 Memory_Free(void *);
@@ -27,10 +27,10 @@ void DeathfogPool_Free(S80208ac8 *arg0) {
         Memory_Free(temp_r3_2);
         arg0->xc = 0U;
     }
-    temp_r3_3 = arg0->x68;
+    temp_r3_3 = arg0->pages;
     if (temp_r3_3 != 0U) {
         Memory_Free(temp_r3_3);
-        arg0->x68 = 0U;
+        arg0->pages = 0U;
     }
-    SpriteStore_Free(arg0->x10);
+    SpriteStore_Free(arg0->store);
 }

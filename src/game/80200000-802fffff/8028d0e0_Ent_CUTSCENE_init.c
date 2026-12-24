@@ -13,7 +13,7 @@ typedef struct Cutscene {
     u8 p25[3];
     u32 start_target;
     u32 player_weapon;
-    u8 x30;
+    u8 changes_player_weapon;
     u8 p31[3];
     s32 kind;
     u8 start_waiting;
@@ -30,7 +30,7 @@ typedef struct CutsceneRecord {
     u8 p5[3];
     u32 start_target;
     u32 player_weapon;
-    u8 x10;
+    u8 changes_player_weapon;
     u8 p11[3];
     s32 kind;
 } CutsceneRecord;
@@ -42,7 +42,7 @@ void Ent_CUTSCENE_init(Cutscene *o, const CutsceneRecord *src, const char *start
     o->can_skip = src->can_skip;
     o->start_target = src->start_target;
     o->player_weapon = src->player_weapon;
-    o->x30 = src->x10;
+    o->changes_player_weapon = src->changes_player_weapon;
     o->kind = src->kind;
     Sound_BuildEffectList(start, &o->start_effect, 0);
     Sound_BuildEffectList(end, &o->end_effect, 0);

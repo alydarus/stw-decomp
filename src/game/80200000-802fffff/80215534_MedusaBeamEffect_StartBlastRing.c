@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 typedef struct S80215534 {
     char p0[0x14c];
-    s8 x14c;
+    s8 blast_ring_on;
     char p14d[0x3];
-    f32 x150;
+    f32 ring_time;
 } S80215534;
 void MedusaBeamEffect_StartBlastRing(S80215534 *arg0) {
-    arg0->x150 = (f32) (0.200000003f);
-    arg0->x14c = 1;
+    arg0->ring_time = (f32) (0.200000003f);
+    arg0->blast_ring_on = 1;
 }

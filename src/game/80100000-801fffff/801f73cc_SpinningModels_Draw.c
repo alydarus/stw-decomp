@@ -5,15 +5,15 @@ typedef struct M { float m[4][4]; } M;
 typedef struct E {
     char p[0xc];
     char xc[8];
-    M x10;
-    float x54, x58, x5c;
+    M matrix;
+    float offset_x, offset_y, offset_z;
     u8 x60, x61, x62, x63;
-    u8 x64;
+    u8 alpha;
     char p65[3];
-    float x68;
-    u8 x6c;
+    float scale;
+    u8 active;
     char p6d[3];
-    struct E *x70;
+    struct E *next;
 } E;
 extern float sda_m66bc;
 extern E *sda_m66c0;
@@ -34,21 +34,21 @@ void SpinningModels_Draw(void) {
         C4 c0 = {0x80, 0x80, 0x80, 0};
         c = c0;
     }
-    for (e = sda_m66c0; e != 0; e = e->x70) {
-        if (e->x6c && e->x64 > c.a) c.a = e->x64;
+    for (e = sda_m66c0; e != 0; e = e->next) {
+        if (e->active && e->alpha > c.a) c.a = e->alpha;
     }
     q = sda_m66c0;
     row3 = m.m[3];
     row2 = m.m[2];
     row1 = m.m[1];
-    for (; q != 0; q = q->x70) {
-        if (q->x6c) {
+    for (; q != 0; q = q->next) {
+        if (q->active) {
             float x, s, a, co;
             int k;
             a = sda_m66bc;
-            m.m[0][0] = q->x68;
+            m.m[0][0] = q->scale;
             row1[1] = 1.0f;
-            row2[2] = q->x68;
+            row2[2] = q->scale;
             row3[3] = 1.0f;
             row3[0] = 0.0f;
             row2[0] = 0.0f;
@@ -70,11 +70,11 @@ void SpinningModels_Draw(void) {
                 row2[k] = s * row2[k] - x * co;
             }
             for (k = 0; k < 4; k++) {
-                m.m[0][k] += q->x54 * row3[k];
-                row1[k] += q->x58 * row3[k];
-                row2[k] += q->x5c * row3[k];
+                m.m[0][k] += q->offset_x * row3[k];
+                row1[k] += q->offset_y * row3[k];
+                row2[k] += q->offset_z * row3[k];
             }
-            q->x10 = m;
+            q->matrix = m;
             DrawList_AddTransformed(q, q->xc);
         }
     }

@@ -40,7 +40,7 @@ typedef struct P { f32 x0, x4, x8, xc, x10; } P;
 extern void LeashEye_place_at_distance(CameraOrbit *, f32, void *, const P *);
 extern double sin(double);
 extern double cos(double);
-extern void Spring_SetLevel(u8 *, int);
+extern void Spring_SetLevel(S90 *, s32);
 extern void Reset__5ProbeFv(void *);
 
 static inline void set4(V4 *d, f32 x, f32 y, f32 z, f32 w) { d->x = x; d->y = y; d->z = z; d->w = w; }
@@ -70,20 +70,20 @@ void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t) {
     o->pos_arm.dir_w = o->arm.dir_w;
     o->pos_arm.dist = o->arm.dist;
     o->pos_arm.height = o->arm.height;
-    o->x98 = 1;
-    o->x99 = 0;
-    o->x9c[0] = o->pos_x;
-    o->x9c[1] = o->pos_y;
-    o->x9c[2] = o->pos_z;
-    o->x9c[3] = o->pos_w;
-    Spring_SetLevel(&o->x98, 2);
-    o->x58 = 0;
-    o->x5c = 1000.0f;
-    o->x60 = 0.0f;
-    o->x64 = 0.0f;
-    o->x6d = 1;
-    o->x91 = 0;
-    Reset__5ProbeFv(o->xec);
+    o->spring.initialised = 1;
+    o->spring.last_moved = 0;
+    o->spring.prev_target[0] = o->pos_x;
+    o->spring.prev_target[1] = o->pos_y;
+    o->spring.prev_target[2] = o->pos_z;
+    o->spring.prev_target[3] = o->pos_w;
+    Spring_SetLevel(&o->spring, 2);
+    o->turn_dir = 0;
+    o->turn_step = 1000.0f;
+    o->turn_left = 0.0f;
+    o->turned = 0.0f;
+    o->turn_move_started = 1;
+    o->turn_slowing = 0;
+    Reset__5ProbeFv(o->probe);
     o->stopped[3] = 0;
     o->stopped[2] = 0;
     o->stopped[1] = 0;
@@ -94,7 +94,7 @@ void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t) {
     o->moved[0] = 0;
     o->x4 = 1.0f;
     o->x24 = 0;
-    o->x25 = 0;
-    o->x26 = 0;
-    o->x27 = 1;
+    o->turn_behind_requested = 0;
+    o->disturbed = 0;
+    o->hold_offset = 1;
 }

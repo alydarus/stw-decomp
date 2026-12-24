@@ -4,11 +4,11 @@
 typedef struct Record {
     LevelRecord head;
     char p38[0x10];
-    int x48;
+    int name;
 } Record;
 typedef struct Ent_ACTIVITY_FORWARDER {
     char p0[0x14];
-    int x14;
+    int name;
 } Ent_ACTIVITY_FORWARDER;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
@@ -24,6 +24,6 @@ Ent_ACTIVITY_FORWARDER *EntLoad_ACTIVITY_FORWARDER(EntLoader *manager, LoadConte
     if (forwarder != 0) {
         forwarder = __ct__22Ent_ACTIVITY_FORWARDERFv(forwarder);
     }
-    forwarder->x14 = record->x48;
+    forwarder->name = record->name;
     return forwarder;
 }

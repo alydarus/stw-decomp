@@ -6,49 +6,49 @@
 #include "match/G2/act3.h"
 struct Act00_FrameWait : Activity {
     virtual ~Act00_FrameWait();
-    char p10[0x28 - 0x10]; signed char x28; char p29[3]; int x2c; signed char x30; char p31[3]; int x34; unsigned char x38, x39;
+    char p10[0x28 - 0x10]; signed char clip_offset; char p29[3]; int idle_kind; signed char repeats; char p31[3]; int idle_clip; unsigned char always_varies, usual_set;
     void AnimEnded();
 };
 extern "C" void Act00_FrameWait_GetIdleAnimRange(Act00_FrameWait *, signed char k, int *a, int *b);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Activity *, void *);    /* 8001e704 */
 void Act00_FrameWait::AnimEnded() {
-    int st = x34;
-    if (x38 || (x34 == owner->anim.clip_id && Rng_int(&gRnd, 4 - x30) == 0)) {
+    int st = idle_clip;
+    if (always_varies || (idle_clip == owner->anim.clip_id && Rng_int(&gRnd, 4 - repeats) == 0)) {
         int a, b;
         signed char n;
         signed char m;
-        x30 = 0;
-        if (x2c == 0) {
+        repeats = 0;
+        if (idle_kind == 0) {
             unsigned char fl = 1;
-            if (x39 && Rng_float(&gRnd) < 0.25f) {
+            if (usual_set && Rng_float(&gRnd) < 0.25f) {
                 Act00_FrameWait_GetIdleAnimRange(this, 0xc, &a, &b);
                 fl = 0;
             } else {
                 Act00_FrameWait_GetIdleAnimRange(this, 9, &a, &b);
             }
             n = b - a;
-            if (x39 != fl) {
-                x28 = 0;
-                x39 = fl;
+            if (usual_set != fl) {
+                clip_offset = 0;
+                usual_set = fl;
                 m = n;
             } else {
                 m = n - 1;
             }
         } else {
-            Act00_FrameWait_GetIdleAnimRange(this, x2c, &a, &b);
+            Act00_FrameWait_GetIdleAnimRange(this, idle_kind, &a, &b);
             n = b - a;
             m = n - 1;
         }
         {
-            int v = x28 + Rng_int(&gRnd, m - 1);
+            int v = clip_offset + Rng_int(&gRnd, m - 1);
             if (v > n) v -= n;
             if (v > n) v = 0;
-            x28 = v;
+            clip_offset = v;
             st = a + v;
         }
     } else {
-        x30++;
-        if (x30 > 3) x30 = 3;
+        repeats++;
+        if (repeats > 3) repeats = 3;
     }
     {
         float s = 0.1f - 0.2f * Rng_float(&gRnd);

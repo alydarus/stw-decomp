@@ -44,16 +44,16 @@ extern char D_8033E328[];
 extern "C" void Ent_TIMER_init(Ent_TIMER *, V *);
 struct Record {
     char p0[0x3c];
-    float x3c;
-    float x40;
+    float min_seconds;
+    float max_seconds;
     int once;
 };
 extern "C" Ent_TIMER *fn_8026aeb4(char *self, Record **argp) {
     Record *s = *argp;
     Ent_TIMER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_TIMER;
     V v;
-    v.a = s->x3c;
-    v.b = s->x40;
+    v.a = s->min_seconds;
+    v.b = s->max_seconds;
     v.c = s->once;
     Ent_TIMER_init(o, &v);
     return o;

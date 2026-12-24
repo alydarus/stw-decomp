@@ -4,13 +4,13 @@
 
 typedef struct {
     char p0[0x38];
-    int x38;
-    int x3c;
-    int x40;
+    int lastBox;
+    int boxes;
+    int box;
 } Object_801aae94;
 
 void __ct__11SampledClipFv(Object_801aae94 *p) {
-    p->x40 = 0;
-    p->x3c = 0;
-    p->x38 = 0;
+    p->box = 0;
+    p->boxes = 0;
+    p->lastBox = 0;
 }

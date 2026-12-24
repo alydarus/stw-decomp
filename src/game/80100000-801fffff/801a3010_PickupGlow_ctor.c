@@ -4,27 +4,27 @@
 
 typedef struct {
     char p0[0x30];
-    f32 x30;
-    f32 x34;
-    f32 x38;
+    f32 corner_x;
+    f32 corner_y;
+    f32 corner_z;
     char p3c[0x4];
-    f32 x40;
-    f32 x44;
-    f32 x48;
+    f32 size_x;
+    f32 size_y;
+    f32 size_z;
     char p4c[0x4];
-    f32 x50;
+    f32 falloff;
     f32 x54;
     f32 x58;
 } Object_801a3010;
 
 void PickupGlow_ctor(Object_801a3010 *p) {
-    p->x30 = 0.0f;
-    p->x34 = 0.0f;
-    p->x38 = 0.0f;
-    p->x40 = 0.0f;
-    p->x44 = 0.0f;
-    p->x48 = 0.0f;
+    p->corner_x = 0.0f;
+    p->corner_y = 0.0f;
+    p->corner_z = 0.0f;
+    p->size_x = 0.0f;
+    p->size_y = 0.0f;
+    p->size_z = 0.0f;
     p->x58 = 0.0f;
     p->x54 = 0.0f;
-    p->x50 = 1.0f;
+    p->falloff = 1.0f;
 }

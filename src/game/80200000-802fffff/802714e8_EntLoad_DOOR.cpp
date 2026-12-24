@@ -54,13 +54,13 @@ typedef struct S802714e8b {
     char p3c[0x4];
     int  open_clip;
     int  open_model;
-    int  x48;
-    int  x4c;
+    int  openingTrigger;
+    int  openedTrigger;
     char p50[0x8];
     int  close_clip;
     int  close_model;
-    int  x60;
-    int  x64;
+    int  closingTrigger;
+    int  closedTrigger;
 } S802714e8b;
 extern "C" Ent_DOOR *EntLoad_DOOR(S802714e8 *self, S802714e8b **argp) {
     S802714e8b *s = *argp;
@@ -74,10 +74,10 @@ extern "C" Ent_DOOR *EntLoad_DOOR(S802714e8 *self, S802714e8b **argp) {
     v.f = s->open_model;
     v.g = self->names + s->close_clip;
     v.h = s->close_model;
-    v.i = s->x48;
-    v.j = s->x4c;
-    v.k = s->x60;
-    v.l = s->x64;
+    v.i = s->openingTrigger;
+    v.j = s->openedTrigger;
+    v.k = s->closingTrigger;
+    v.l = s->closedTrigger;
     v.m = s->group;
     Ent_DOOR_Setup(o, &v);
     return o;

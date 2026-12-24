@@ -6,8 +6,8 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 
-/* 8017896c item pickup (CL178). D_803a7ed0 rows are x69[25] (kinds 35..59) and x82[] (kinds 60..62, three per level):
- * exact siblings read the same bases (8006b3f4 D_803a7ed0[i + 0x69], 800f21b8 / 800f1e80 members x69 / x82). */
+/* 8017896c item pickup (CL178). D_803a7ed0: master_options (+0x69, kinds 35..59) and gallery_pages (+0x82, kinds 60..62, three per level):
+ * exact siblings read the same bases (8006b3f4 D_803a7ed0[i + 0x69], 800f21b8 / 800f1e80). */
 static inline void set3__(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -70,7 +70,7 @@ struct Ent {
 };
 typedef struct { char p[4]; u16 target_id; char q[0x18 - 6]; unsigned int type; char r[0xb0 - 0x1c]; u8 is_orb; char s[3]; float part_x, part_y, part_z; } S;    /* Pickup */
 typedef struct { char p[0x2cdc]; u8 a[1]; } T1;
-typedef struct { char p[0x69]; u8 master_options[0x19]; u8 level_secrets[0x2a]; } T2;
+typedef struct { char p[0x69]; u8 master_options[0x19]; u8 gallery_pages[0x2a]; } T2;
 extern T1 D_803c2e54;
 #define T(i) ((u8 *)&D_803c2e54)[(i) + 0x2cdc]
 extern T2 D_803a7ed0;
@@ -224,8 +224,8 @@ extern "C" void Pickup_Trigger(S *s, Ent *e) {
             SoundSystem_PlayStreamAt(0x71, &pos);
             PlayerProgress_AddSecret(sda_m7708->progress);
             k = (sda_m7508 - 1) * 3 + s->type - 60;
-            if (D_803a7ed0.level_secrets[k] == 0) {
-                D_803a7ed0.level_secrets[k] = 3;
+            if (D_803a7ed0.gallery_pages[k] == 0) {
+                D_803a7ed0.gallery_pages[k] = 3;
                 Score_AddXp(sda_m7708->progress->score, 3, 0x1f4, 0x57, 0, 0, 0);
             } else {
                 Score_AddXp(sda_m7708->progress->score, 3, 0x64, 0x57, 0, 0, 0);

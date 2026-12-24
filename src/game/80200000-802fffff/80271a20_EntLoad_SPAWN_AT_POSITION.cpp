@@ -30,16 +30,16 @@ struct Vector4 {
     Vector4(const Vector3 &v) : x(v.x), y(v.y), z(v.z) {}
 };
 struct Setup {
-    int x0;
+    int point_id;
     Vector4 pos;
-    float x14;
+    float angle;
 };
 struct Record {
     char p0[0xc];
     Vector3 pos;
     float yaw;
     char p1c[0x38 - 0x1c];
-    int x38;
+    int point_id;
 };
 class Ent_SPAWN_AT_POSITION {
 public:
@@ -51,9 +51,9 @@ extern "C" Ent_SPAWN_AT_POSITION *fn_80271a20(void *, Record **record) {
     Ent_SPAWN_AT_POSITION *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SPAWN_AT_POSITION;
     Record *r = *record;
     Setup s;
-    s.x0 = r->x38;
+    s.point_id = r->point_id;
     s.pos = r->pos;
-    s.x14 = r->yaw;
+    s.angle = r->yaw;
     o->init(s);
     return o;
 }

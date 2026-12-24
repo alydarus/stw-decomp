@@ -2,23 +2,23 @@
 /* Field names: battle_table, bone_map, hitbox_cfg (skeleton_generated.h). */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { int x0, x4, x8; int xc[0x184]; int battle_table; int x620; u8 bone_map[0x23]; char p647; int x648, x64c, x650, x654; float hitbox_cfg[8]; u8 x678; } O;
+typedef struct { int joints, bone_count, file_count; int anim_data[0x184]; int battle_table; int streamed_clip; u8 bone_map[0x23]; char p647; int hit_bone[4]; float hitbox_cfg[8]; u8 hit_bone_count; } O;
 extern void Skeleton_Load(O *, int, void *);
 O *__ct__8SkeletonFiPc(O *o, int k, void *z) {
     int i;
     u8 j;
-    o->x0 = 0;
-    o->x4 = 0;
-    o->x8 = 0;
+    o->joints = 0;
+    o->bone_count = 0;
+    o->file_count = 0;
     o->battle_table = 0x55;
-    for (i = 0; i < 0x184; i++) o->xc[i] = 0;
+    for (i = 0; i < 0x184; i++) o->anim_data[i] = 0;
     for (j = 0; j < 0x23; j++) o->bone_map[j] = 0;
-    o->x620 = 0;
-    o->x648 = 5;
-    o->x64c = 6;
-    o->x650 = 4;
-    o->x654 = 0;
-    o->x678 = 4;
+    o->streamed_clip = 0;
+    o->hit_bone[0] = 5;
+    o->hit_bone[1] = 6;
+    o->hit_bone[2] = 4;
+    o->hit_bone[3] = 0;
+    o->hit_bone_count = 4;
     switch (k) {
     case 0x2e: case 0x2f: case 0x30:
         o->hitbox_cfg[0] = 1.0f; o->hitbox_cfg[1] = 1.0f; o->hitbox_cfg[2] = 1.0f; o->hitbox_cfg[3] = 1.0f;

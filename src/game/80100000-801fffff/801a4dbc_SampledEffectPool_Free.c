@@ -2,21 +2,21 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[0x2c]; char *x2c; void *x30; } E;
+typedef struct { char p[0x2c]; char *pos; void *pairs; } E;
 typedef struct { int n; E *e; } G;
 typedef struct {
   char p0[0x10];
-  void *x10;
-  char *x14;
-  void *x18;
+  void *emitters;
+  char *boxes;
+  void *order;
   char p1c[0x28 - 0x1c];
-  int x28;
-  char *x2c;
-  void *x30;
-  void *x34;
+  int page_count;
+  char *pages;
+  void *used_bits;
+  void *quads;
   char p38[0x40 - 0x38];
-  int x40;
-  G *x44;
+  int mid_flow_count;
+  G *mid_flow;
 } O;
 extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
@@ -32,53 +32,53 @@ inline static void body(O *o, int z)
   E *e;
   int j;
   int i;
-  if (o->x10)
+  if (o->emitters)
   {
-    __destroy_new_array(o->x10, __dt__15ParticleEmitterFv);
-    o->x10 = 0;
+    __destroy_new_array(o->emitters, __dt__15ParticleEmitterFv);
+    o->emitters = 0;
   }
-  if (o->x14)
+  if (o->boxes)
   {
-    del(o->x14);
-    o->x14 = 0;
+    del(o->boxes);
+    o->boxes = 0;
   }
-  if (o->x18)
+  if (o->order)
   {
-    Memory_Free(o->x18);
-    o->x18 = 0;
+    Memory_Free(o->order);
+    o->order = 0;
   }
-  for (i = z; i < o->x28; i++)
-    SpriteManager_Free(D_8038b774, *((u16 *) ((o->x2c + (i * 8)) + 4)));
-  if (o->x2c)
+  for (i = z; i < o->page_count; i++)
+    SpriteManager_Free(D_8038b774, *((u16 *) ((o->pages + (i * 8)) + 4)));
+  if (o->pages)
   {
-    __destroy_new_array(o->x2c, __dt__10SpritePageFv);
-    o->x2c = 0;
+    __destroy_new_array(o->pages, __dt__10SpritePageFv);
+    o->pages = 0;
   }
-  if (o->x30)
+  if (o->used_bits)
   {
-    Memory_Free(o->x30);
-    o->x30 = 0;
+    Memory_Free(o->used_bits);
+    o->used_bits = 0;
   }
-  if (o->x34)
+  if (o->quads)
   {
-    __destroy_new_array(o->x34, __dt__10SpritePageFv);
-    o->x34 = 0;
+    __destroy_new_array(o->quads, __dt__10SpritePageFv);
+    o->quads = 0;
   }
-  for (i = 0; i < o->x40; i++)
+  for (i = 0; i < o->mid_flow_count; i++)
   {
-    for (j = 0; j < o->x44[i].n; j++)
+    for (j = 0; j < o->mid_flow[i].n; j++)
     {
-      e = &o->x44[i].e[j];
-      del(e->x2c);
-      __destroy_new_array(e->x30, ParticleTime_dtor);
+      e = &o->mid_flow[i].e[j];
+      del(e->pos);
+      __destroy_new_array(e->pairs, ParticleTime_dtor);
     }
-    o->x44[i].n = 0;
-    del(o->x44[i].e);
-    o->x44[i].e = 0;
+    o->mid_flow[i].n = 0;
+    del(o->mid_flow[i].e);
+    o->mid_flow[i].e = 0;
   }
-  __destroy_new_array(o->x44, ParticleEmitterStateList_dtor);
-  o->x44 = 0;
-  o->x40 = 0;
+  __destroy_new_array(o->mid_flow, ParticleEmitterStateList_dtor);
+  o->mid_flow = 0;
+  o->mid_flow_count = 0;
 }
 
 void SampledEffectPool_Free(O *o)

@@ -14,14 +14,14 @@ struct Obj801f3450 {
     Vec801f3450 pos;
     Target801f3450 *camera;
     char x24[2];
-    unsigned char x26;
+    unsigned char disturbed;
 };
 extern "C" void *turn_to_heading__8LeashEyeFfPvUc(Obj801f3450 *, float, void *, int);
 extern "C" unsigned char near__8LeashEyeFP1PPv(Obj801f3450 *, void *, Vec801f3450 *);
 extern "C" void LeashEye_update_turn(Obj801f3450 *obj, void *arg, Vec801f3450 *v) {
     int turns;
     if (near__8LeashEyeFP1PPv(obj, arg, v) != 0) {
-        obj->x26 = 1;
+        obj->disturbed = 1;
         obj->pos.x = v->x;
         obj->pos.y = v->y;
         obj->pos.z = v->z;

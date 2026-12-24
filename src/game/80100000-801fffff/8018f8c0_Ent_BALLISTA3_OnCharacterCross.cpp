@@ -53,7 +53,7 @@ struct Ent_BALLISTA3 {
     char p0[0x198];
     O *player;          /* 0x198 who stands at it */
     char p19c[0x1b1 - 0x19c];
-    u8 x1b1;
+    u8 hidden;
 };
 extern char D_80361BF8[];
 extern "C" {
@@ -69,7 +69,7 @@ extern "C" void Ent_BALLISTA3_OnCharacterCross(Ent_BALLISTA3 *p, O *o, u8 on) {
     if (Entity_is_enabled(p) != 0) {
         if (o != 0) {
             if (on != 0) {
-                if (p->x1b1 == 0) {
+                if (p->hidden == 0) {
                     int r;
                     if (Ent_BALLISTA3_IsEmpty(p) != 0) r = Ent_BALLISTA3_GetEmptyText(p); else r = Ent_BALLISTA3_GetMountText(p);
                     Character_SetUseObject(o, p, TextManager_GetText(D_80361BF8, r, 0));

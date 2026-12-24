@@ -32,7 +32,7 @@ typedef struct Rider {
     char p2d0[0x450 - 0x2d0];
     Controller ctl;
     char p4e8[0x4fa - 0x4e8];
-    u8 x4fa, x4fb;
+    u8 path_last_point, path_has_goal;    /* PathBody +0xaa, +0xab */
     char p4fc[0x564 - 0x4fc];
     int x564, x568;
     Bits mount, mount2;

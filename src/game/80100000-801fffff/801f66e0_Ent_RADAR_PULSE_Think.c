@@ -34,11 +34,11 @@ typedef struct Holder {
 
 typedef struct O_801f66e0 {
     char pad0[0x20];
-    f32 *x20;
-    u32 x24;
-    f32 *x28;
+    f32 *times;
+    u32 count;
+    f32 *timers;
     char pad2c[4];
-    s32 *x30;
+    s32 *targets;
 } O_801f66e0;
 
 extern T0 D_80360434;
@@ -52,10 +52,10 @@ void Ent_RADAR_PULSE_Think(O_801f66e0 *o) {
     u8 done = 1;
     u32 i;
 
-    for (i = 0; i < o->x24; i++) {
-        if (o->x20[i]) {
-            if (o->x28[i] < D_80360434.now) {
-                fn_800c8f38(sda_m7504->tab, EntityManager_get_entity_mapped(&D_8035b330, o->x30[i]));
+    for (i = 0; i < o->count; i++) {
+        if (o->times[i]) {
+            if (o->timers[i] < D_80360434.now) {
+                fn_800c8f38(sda_m7504->tab, EntityManager_get_entity_mapped(&D_8035b330, o->targets[i]));
             } else {
                 done = 0;
             }

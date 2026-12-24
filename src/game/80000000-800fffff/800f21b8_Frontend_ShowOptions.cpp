@@ -27,9 +27,9 @@ struct Frontend {
     f32 scaleY;
 };
 struct G {
-    char p0[0x18]; u8 x18; char p19[0x20 - 0x19]; u8 sfxVolume, musicVolume, speechVolume, cutsceneVolume; s16 xOffset, yOffset; u8 x28, x29, x2a, x2b, x2c;
-    char p2d[0x30 - 0x2d]; char x30[0x4c - 0x30]; char x4c[0x53 - 0x4c]; char x53[0x68 - 0x53]; u8 x68; char x69[0x82 - 0x69];
-    char x82[0xac - 0x82]; char xac[0x10];
+    char p0[0x18]; u8 max_level; char p19[0x20 - 0x19]; u8 sfxVolume, musicVolume, speechVolume, cutsceneVolume; s16 xOffset, yOffset; u8 subtitles, tutorial, camera_axes, aim_inverted, vibration;
+    char p2d[0x30 - 0x2d]; char high_scores[0x4c - 0x30]; char high_score_levels[0x53 - 0x4c]; char high_score_names[0x68 - 0x53]; u8 max_arena; char master_options[0x82 - 0x69];
+    char gallery_pages[0xac - 0x82]; char level_secrets[0x10];
 };
 extern "C" {
 extern G D_803a7ed0;
@@ -46,8 +46,8 @@ int *HighScoreValues_At(void *, int);
 u8 *HighScoreNames_At(void *, int);
 u8 *HighScoreLevels_At(void *, int);
 u8 *MasterOptions_At(void *, u8);
+u8 *GalleryPages_At(void *, u8);
 u8 *LevelSecrets_At(void *, u8);
-u8 *fn_800f6f60(void *, u8);
 int sprintf(char *, const char *, ...);
 }
 static const char *pixelFormatName[18] = {
@@ -66,13 +66,13 @@ static const char *earlierText[11] = {
     "Loading level %s\n", "EXIT", "fake_bool", "UI",
 };
 static inline void sendRow(Frontend *o, int base, unsigned int row, u8 v) { Frontend_SetFakeInt(o, row + base, v); }
-static inline u8 *pad(int row) { return HighScoreNames_At(D_803a7ed0.x53, row); }
-static inline u8 *pad4(int row) { return HighScoreLevels_At(D_803a7ed0.x4c, row); }
+static inline u8 *pad(int row) { return HighScoreNames_At(D_803a7ed0.high_score_names, row); }
+static inline u8 *pad4(int row) { return HighScoreLevels_At(D_803a7ed0.high_score_levels, row); }
 extern "C" void Frontend_ShowOptions(Frontend *o) {
     u8 i;
     char buf[0x20];
-    Frontend_SetFakeInt(o, 0x15, D_803a7ed0.x18);
-    Frontend_SetFakeInt(o, 0x16, D_803a7ed0.x68);
+    Frontend_SetFakeInt(o, 0x15, D_803a7ed0.max_level);
+    Frontend_SetFakeInt(o, 0x16, D_803a7ed0.max_arena);
     o->screen->sfxVolume.Set(D_803a7ed0.sfxVolume);
     o->screen->musicVolume.Set(D_803a7ed0.musicVolume);
     o->screen->speechVolume.Set(D_803a7ed0.speechVolume);
@@ -83,13 +83,13 @@ extern "C" void Frontend_ShowOptions(Frontend *o) {
     o->scaleY = 1.0f;
     o->screen->progressive.value = sda_m78f3;
     Frontend_SetFakeInt(o, 0x50, sda_m6ff8);
-    Frontend_SetFakeInt(o, 0x52, D_803a7ed0.x28);
-    Frontend_SetFakeInt(o, 0x53, D_803a7ed0.x29);
-    Frontend_SetFakeInt(o, 0x54, D_803a7ed0.x2a);
-    Frontend_SetFakeInt(o, 0x55, D_803a7ed0.x2b);
-    Frontend_SetFakeInt(o, 0x56, D_803a7ed0.x2c);
+    Frontend_SetFakeInt(o, 0x52, D_803a7ed0.subtitles);
+    Frontend_SetFakeInt(o, 0x53, D_803a7ed0.tutorial);
+    Frontend_SetFakeInt(o, 0x54, D_803a7ed0.camera_axes);
+    Frontend_SetFakeInt(o, 0x55, D_803a7ed0.aim_inverted);
+    Frontend_SetFakeInt(o, 0x56, D_803a7ed0.vibration);
     for (i = 0; i < 7; i++) {
-        sprintf(buf, "%d", *HighScoreValues_At(D_803a7ed0.x30, i));
+        sprintf(buf, "%d", *HighScoreValues_At(D_803a7ed0.high_scores, i));
         Frontend_SetScoreText(o, i, buf);
         sendRow(o, 0x33, i, pad(i)[0]);
         sendRow(o, 0x3a, i, pad(i)[1]);
@@ -100,7 +100,7 @@ extern "C" void Frontend_ShowOptions(Frontend *o) {
     Frontend_SetScoreText(o, 7, buf);
     Frontend_SetFakeInt(o, 0x4f, sda_m7008);
     Frontend_SetFakeBool(o, 5, sda_m6ff3);
-    for (u8 j = 0; j < 0x19; j++) Frontend_SetFakeInt(o, j + 0x1a, *MasterOptions_At(D_803a7ed0.x69, (u8)j));
-    for (u8 j = 0; j < 0x2a; j++) Frontend_SetFakeInt(o, j + 0x58, *LevelSecrets_At(D_803a7ed0.x82, (u8)j));
-    for (u8 j = 0; j < 0xe; j++) Frontend_SetFakeInt(o, j + 0x82, *fn_800f6f60(D_803a7ed0.xac, (u8)j));
+    for (u8 j = 0; j < 0x19; j++) Frontend_SetFakeInt(o, j + 0x1a, *MasterOptions_At(D_803a7ed0.master_options, (u8)j));
+    for (u8 j = 0; j < 0x2a; j++) Frontend_SetFakeInt(o, j + 0x58, *GalleryPages_At(D_803a7ed0.gallery_pages, (u8)j));
+    for (u8 j = 0; j < 0xe; j++) Frontend_SetFakeInt(o, j + 0x82, *LevelSecrets_At(D_803a7ed0.level_secrets, (u8)j));
 }

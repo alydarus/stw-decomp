@@ -31,11 +31,11 @@ public:
 };
 struct Record {
     char p0[0x38];
-    int x38, x3c;
+    int camera, mode;
 };
 extern "C" Ent_EARTHQUAKE *fn_8026eb54(void *, Record **record) {
     Record *r = *record;
     Ent_EARTHQUAKE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_EARTHQUAKE;
-    o->setup(r->x38, r->x3c);
+    o->setup(r->camera, r->mode);
     return o;
 }

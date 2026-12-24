@@ -35,28 +35,28 @@ struct Launch {
     f32 x2c, x30;
     int x34, x38, x3c;
     char *text;
-    int x44, x48, x4c, x50, x54;
+    int x44, condition, name, alliance_group, x54;
 };
 struct Launcher {
     char p0[0x28];
-    int x28, x2c, x30, x34, x38;
+    int direction, once, condition, name, alliance_group;
     char p3c[8];
     Launch launch;
-    int x9c, xa0;
+    int user, state;
     char pa4[8];
-    u8 xac;
+    u8 without_shot;
 };
 extern "C" void set__11L3_8032fc7cFP1P(Launcher *o, const Launch *p) {
     Launch *q = (Launch *)p;
     o->launch = *p;
-    o->x30 = q->x48;
-    o->x34 = q->x4c;
-    o->x38 = q->x50;
-    o->x28 = 2;
-    o->x2c = 2;
-    o->x9c = 0;
-    o->xa0 = 0;
-    o->xac = 0;
+    o->condition = q->condition;
+    o->name = q->name;
+    o->alliance_group = q->alliance_group;
+    o->direction = 2;
+    o->once = 2;
+    o->user = 0;
+    o->state = 0;
+    o->without_shot = 0;
     if (p->turned) {
         V4 move;
         move.x = q->offset.x;

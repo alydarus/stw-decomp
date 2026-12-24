@@ -2,12 +2,12 @@
    In the class table at 0x80330140. Slot +0x90 of the entity interface: stores one byte. */
 #include "match/ctx.h"
 
-typedef struct { char p0[0x20]; int x20; char p24[0x30]; int x54; } Object;
+typedef struct { char p0[0x20]; int count; char p24[0x30]; int once; } Object;
 
 u8 *Ent_SPATIAL_TRIGGER_Save(Object *o, u8 *out, int *left) {
-    if (o->x54 == 1) {
+    if (o->once == 1) {
         (*left)--;
-        *out++ = o->x20;
+        *out++ = o->count;
     }
     return out;
 }

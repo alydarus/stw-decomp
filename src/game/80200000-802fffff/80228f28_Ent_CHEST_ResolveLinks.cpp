@@ -119,16 +119,16 @@ struct Ent_CHEST : B0, B1 {
     f32 rot_y;
     char pac[0xb8 - 0xac];
     int slot;
-    const char *xbc;
-    int xc0;
-    const char *xc4;
-    int xc8;
-    int xcc, xd0;
-    u32 xd4;
+    const char *open_clip;
+    int open_model;
+    const char *close_clip;
+    int close_model;
+    int opening_entity_id, closing_entity_id;
+    u32 contents_id;
     char pd8[0xe0 - 0xd8];
-    Slot *xe0;
-    int xe4, xe8;
-    void *xec, *xf0, *xf4;
+    Slot *closed_model;
+    int opening_body, closing_body;
+    void *opening_entity, *closing_entity, *contents;
     char pf8[0x104 - 0xf8];
     Helper *helper;
     void ResolveLinks();
@@ -139,8 +139,8 @@ extern "C" u8 Ent_CHEST_CanCloseAgain(Ent_CHEST *);
 
 void Ent_CHEST::ResolveLinks()
 {
-    xe0 = &D_80359ce0.slots[slot];
-    xec = EntityManager_get_entity_mapped(D_8035b330, xcc);
+    closed_model = &D_80359ce0.slots[slot];
+    opening_entity = EntityManager_get_entity_mapped(D_8035b330, opening_entity_id);
     if (Ent_CHEST_IsTrapped(this)) {
         helper = new (&D_8033a788, D_80308b20 + 0x172, 0x33, 4) Helper;
         FxHandle_attach_by_id(helper, 0x3b, 0);
@@ -148,13 +148,13 @@ void Ent_CHEST::ResolveLinks()
     Ident(&m);
     m.SetRotY(rot_y);
     m.Translate(&pos);
-    xe4 = RigidBodies_Create(D_8038d280, xc0, xbc, 4, this, xec, &m);
+    opening_body = RigidBodies_Create(D_8038d280, open_model, open_clip, 4, this, opening_entity, &m);
     if (Ent_CHEST_CanCloseAgain(this)) {
-        xf0 = EntityManager_get_entity_mapped(D_8035b330, xd0);
-        xe8 = RigidBodies_Create(D_8038d280, xc8, xc4, 4, this, xf0, &m);
+        closing_entity = EntityManager_get_entity_mapped(D_8035b330, closing_entity_id);
+        closing_body = RigidBodies_Create(D_8038d280, close_model, close_clip, 4, this, closing_entity, &m);
     }
-    if (xd4)
-        xf4 = EntityManager_get_entity_mapped(D_8035b330, xd4);
+    if (contents_id)
+        contents = EntityManager_get_entity_mapped(D_8035b330, contents_id);
     else
-        xf4 = 0;
+        contents = 0;
 }

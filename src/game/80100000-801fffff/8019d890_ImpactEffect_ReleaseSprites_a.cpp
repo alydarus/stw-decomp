@@ -18,8 +18,8 @@ struct H {
 
 struct O {
     char p[0x368];
-    H *x368[16];
-    char *x3a8;
+    H *sprites[16];
+    char *pool;
 };
 
 extern "C" void PageTable_RemoveUse(char *, H *);
@@ -28,10 +28,10 @@ extern "C" void ImpactEffect_ReleaseSprites_a(void *object) {
     O *o = static_cast<O *>(object);
     u32 i;
     for (i = 0; i < 16; i++) {
-        Q *q = o->x368[i]->cur();
+        Q *q = o->sprites[i]->cur();
         if (q->xc != 0xffffffff) {
             q->xc = 0xffffffff;
-            PageTable_RemoveUse(o->x3a8 + 0xc, o->x368[i]);
+            PageTable_RemoveUse(o->pool + 0xc, o->sprites[i]);
         }
     }
 }

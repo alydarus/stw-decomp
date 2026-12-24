@@ -73,7 +73,7 @@ static inline u8 spawn(A *a) {
         if (strcmp(q->name(), "") == 0) found = q;
     }
     if (p->order_count) Character_SetOrderQueue(p->actor, p->order_count, p->orders);
-    p->actor->x558 = found;
+    p->actor->first_order = found;
     p->actor->x4 = p->x4;
     Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(p->actor, p, p->pos, 0);
     if (p->spawn_trigger) EntityManager_trigger(D_8035b330, p->spawn_trigger, p);

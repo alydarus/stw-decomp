@@ -8,7 +8,7 @@ typedef signed char s8;
 typedef unsigned int u32;
 struct Settings {
     char p0[0x28];
-    u8 x28;
+    u8 difficulty;
 };
 extern "C" Settings D_803A7B14;
 /* functions of this file on the shared Health */
@@ -25,9 +25,9 @@ void Crowd::SetLimit() {
     case 11: case 12: melee_limit = 4; break;
     default: melee_limit = 4; break;
     }
-    if (D_803A7B14.x28 == 0) {
+    if (D_803A7B14.difficulty == 0) {
         if (melee_limit > 1) melee_limit--;
-    } else if (D_803A7B14.x28 == 3) {
+    } else if (D_803A7B14.difficulty == 3) {
         melee_limit += 2;
         if (melee_limit > member_count) melee_limit = member_count;
     }

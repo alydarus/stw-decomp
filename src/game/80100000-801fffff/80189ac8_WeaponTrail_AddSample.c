@@ -17,22 +17,22 @@ typedef struct Skeleton {
     char p8[4];
     AnimClip *anim_data[0x40];
     char p10c[0x624 - 0x10c];
-    u8 x624[0x24];
+    u8 bone_map[0x24];
 } Skeleton;
 typedef struct { char p[0x51c]; } S;
 typedef struct {
     char p[0x500];
-    short x500;
-    short x502;
-    short x504;
+    short writeIndex;
+    short sampleCount;
+    short sampleIndex;
     char p506[0x50c - 0x506];
-    Bits8 x50c;
+    Bits8 trail_flags;
     char p50d[3];
-    u32 x510;
+    u32 keyCount;
     char p514[4];
-    Character *x518;
-    char x51c[0xa38 - 0x51c];
-    char xa38[4];
+    Character *character;
+    char firstPath[0xa38 - 0x51c];
+    char secondPath[4];
 } O;
 extern int D_80351b98[];
 extern M44 D_803c60d8;
@@ -45,40 +45,40 @@ static inline M44 *getm(Character *q, Skeleton *t, int c) {
     u8 idx;
     if (t == 0) return &D_803c60d8;
     idx = (s8)c;
-    if ((s8)c < 0x23) idx = t->x624[(s8)c];
-    if (idx >= t->x4) idx = t->x624[0];
+    if ((s8)c < 0x23) idx = t->bone_map[(s8)c];
+    if (idx >= t->x4) idx = t->bone_map[0];
     return &q->anim.bone_matrices[idx];
 }
 void WeaponTrail_AddSample(O *o) {
-    Character *a = o->x518;
+    Character *a = o->character;
     float f;
     float v[16];
-    if (o->x50c.b3) {
-        o->x50c.b3 = 0;
-        WeaponTrailPath_Reset(o->x51c);
-        WeaponTrailPath_Reset(o->xa38);
-        o->x500 = 0;
-        o->x502 = 0;
-        o->x510 = 0;
-        o->x504 = 0;
+    if (o->trail_flags.b3) {
+        o->trail_flags.b3 = 0;
+        WeaponTrailPath_Reset(o->firstPath);
+        WeaponTrailPath_Reset(o->secondPath);
+        o->writeIndex = 0;
+        o->sampleCount = 0;
+        o->keyCount = 0;
+        o->sampleIndex = 0;
     }
-    if (o->x50c.b4) {
+    if (o->trail_flags.b4) {
         Skeleton *t;
         AnimClip *e;
         int k;
-        f = sda2_m56d0 * (float)o->x510;
+        f = sda2_m56d0 * (float)o->keyCount;
         t = a->anim.skeleton;
         e = t->anim_data[a->anim.clip_id];
         if (e->meta.impact.type == 1) k = e->meta.impact.weapon;
         else k = 0x3c;
         if (k == 0x3c) WeaponVolume_world_points_single(&a->weapon_kind, v, getm(a, t, D_80351b98[a->weapon_kind]));
         else WeaponVolume_world_points(&a->weapon_kind, k, v, getm(a, t, D_80351b98[k]));
-        WeaponTrailPath_AddKey(o->x51c, &v[0], &f, o->x510);
-        WeaponTrailPath_AddKey(o->xa38, &v[8], &f, o->x510);
-        o->x510++;
-    } else if (o->x510) {
-        o->x510 = 0;
-        WeaponTrailPath_Reset(o->x51c);
-        WeaponTrailPath_Reset(o->xa38);
+        WeaponTrailPath_AddKey(o->firstPath, &v[0], &f, o->keyCount);
+        WeaponTrailPath_AddKey(o->secondPath, &v[8], &f, o->keyCount);
+        o->keyCount++;
+    } else if (o->keyCount) {
+        o->keyCount = 0;
+        WeaponTrailPath_Reset(o->firstPath);
+        WeaponTrailPath_Reset(o->secondPath);
     }
 }

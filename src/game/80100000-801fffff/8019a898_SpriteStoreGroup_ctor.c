@@ -4,13 +4,13 @@
 
 typedef struct {
     char p0[0x14];
-    int x14;
-    int x18;
-    int x1c;
+    int page_numbers;
+    int slots;
+    int used_bits;
 } Object_8019a898;
 
 void __ct__16SpriteStoreGroupFv(Object_8019a898 *p) {
-    p->x14 = 0;
-    p->x18 = 0;
-    p->x1c = 0;
+    p->page_numbers = 0;
+    p->slots = 0;
+    p->used_bits = 0;
 }

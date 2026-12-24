@@ -11,8 +11,8 @@ typedef struct SejanusShield {
     V4 centre;                  /* 0x88c */
     f32 t, dt;                  /* 0x89c */
     int x8a4;
-    int x8a8;
-    int x8ac;
+    int rings;
+    int state;
 } SejanusShield;
 typedef struct SejanusShields {
     int capacity;
@@ -34,8 +34,8 @@ int SejanusShields_Start(SejanusShields *pool, Character *owner) {
         shield->centre.w = character->pos.w;
         shield->t = 0.0f;
         shield->dt = D_803E3BE4.x40;
-        shield->x8a8 = 0;
-        shield->x8ac = 4;
+        shield->rings = 0;
+        shield->state = 4;
         n = pool->count++;
         return pool->active[n]->index;
     }

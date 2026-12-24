@@ -18,9 +18,9 @@ extern "C" {
 
 typedef struct G_803a7ed0 {
     char p0[0x30];
-    u32 x30[7];
-    u8 x4c[7];
-    u8 x53[7 * 3];
+    u32 high_scores[7];
+    u8 high_score_levels[7];
+    u8 high_score_names[7 * 3];
 } G_803a7ed0;
 
 extern G_803a7ed0 D_803a7ed0;
@@ -38,17 +38,17 @@ u8 HighScores_Insert(u32 score) {
 
     D_80478c74 = score;
     for (D_80478c78 = 0; D_80478c78 < 7; D_80478c78++) {
-        if (D_80478c74 > *HighScoreValues_At(D_803a7ed0.x30, D_80478c78)) {
+        if (D_80478c74 > *HighScoreValues_At(D_803a7ed0.high_scores, D_80478c78)) {
             D_80478c8d = 1;
             for (j = 6; j > D_80478c78; j--) {
-                HighScoreNames_At(D_803a7ed0.x53, j)[0] = HighScoreNames_At(D_803a7ed0.x53, j - 1)[0];
-                HighScoreNames_At(D_803a7ed0.x53, j)[1] = HighScoreNames_At(D_803a7ed0.x53, j - 1)[1];
-                HighScoreNames_At(D_803a7ed0.x53, j)[2] = HighScoreNames_At(D_803a7ed0.x53, j - 1)[2];
-                *HighScoreLevels_At(D_803a7ed0.x4c, j) = *HighScoreLevels_At(D_803a7ed0.x4c, j - 1);
-                *HighScoreValues_At(D_803a7ed0.x30, j) = *HighScoreValues_At(D_803a7ed0.x30, j - 1);
+                HighScoreNames_At(D_803a7ed0.high_score_names, j)[0] = HighScoreNames_At(D_803a7ed0.high_score_names, j - 1)[0];
+                HighScoreNames_At(D_803a7ed0.high_score_names, j)[1] = HighScoreNames_At(D_803a7ed0.high_score_names, j - 1)[1];
+                HighScoreNames_At(D_803a7ed0.high_score_names, j)[2] = HighScoreNames_At(D_803a7ed0.high_score_names, j - 1)[2];
+                *HighScoreLevels_At(D_803a7ed0.high_score_levels, j) = *HighScoreLevels_At(D_803a7ed0.high_score_levels, j - 1);
+                *HighScoreValues_At(D_803a7ed0.high_scores, j) = *HighScoreValues_At(D_803a7ed0.high_scores, j - 1);
             }
-            *HighScoreLevels_At(D_803a7ed0.x4c, D_80478c78) = Level_GetNumber();
-            *HighScoreValues_At(D_803a7ed0.x30, D_80478c78) = D_80478c74;
+            *HighScoreLevels_At(D_803a7ed0.high_score_levels, D_80478c78) = Level_GetNumber();
+            *HighScoreValues_At(D_803a7ed0.high_scores, D_80478c78) = D_80478c74;
             return 1;
         }
     }

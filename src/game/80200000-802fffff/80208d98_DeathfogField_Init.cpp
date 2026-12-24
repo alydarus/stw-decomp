@@ -1,7 +1,7 @@
 /* DeathfogField_Init @ 80208d98  EXACT GC/2.7 -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5; from the DOL)
    Clean rewrite of the opt_propagation-off match: no pragmas, no char * arithmetic.
    Fills a 0x78-slot handle table: 0x50 handles keyed by r->texture (8019a8f8 mode 0 on r), then 0x28 keyed by r->second_texture
-     (mode 3 on r->second_sheet); each handle is decoded to its element and &x100[idx] of its buffer is passed on. Then
+     (mode 3 on r->second_sheet); each handle is decoded to its element and &uv[idx] of its buffer is passed on. Then
      clears x12e4 (x, y, z) and x12f4..x12fc, sets xc = 1, x8 = a, x1304 = b.
    Unset read the original made: f31 is saved (80208da4) and stored into x12e4.w (80208ec4) without ever being
      written; `x12e4 = V4(0, 0, 0)` copies the temporary's unset w (same idiom as 8020ec04 and 8024cb14).
@@ -22,7 +22,7 @@ struct V4 {
     V4(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
-struct Buf { char p0[0x100]; Arr<int, 16> x100; };
+struct Buf { char p0[0x100]; Arr<int, 16> uv; };
 struct Em { Buf *buf; u16 x4; u16 idx; };
 struct Blk { char p0[0x18]; Em *x18; char p1c[4]; Em *at(u32 k) { return &x18[k]; } };
 struct Q { char p0[8]; Blk *x8; Em *get(u32 h) { return x8[h >> 16].at(h & 0xffff); } };
@@ -52,13 +52,13 @@ extern "C" void DeathfogField_Init(O *o, int a, Q *q, const R *r, f32 *sine_tabl
     for (i = 0; i < 0x50; i++) {
         o->sprite_id[i] = SpriteStore_AllocSprite(q, k);
         o->sprite[i] = q->get(o->sprite_id[i]);
-        SpriteSheet_GetFrameRect(r, 0, &o->sprite[i]->buf->x100[o->sprite[i]->idx]);
+        SpriteSheet_GetFrameRect(r, 0, &o->sprite[i]->buf->uv[o->sprite[i]->idx]);
     }
     k = r->second_texture;
     for (; i < 0x78; i++) {
         o->sprite_id[i] = SpriteStore_AllocSprite(q, k);
         o->sprite[i] = q->get(o->sprite_id[i]);
-        SpriteSheet_GetFrameRect(r->second_sheet, 3, &o->sprite[i]->buf->x100[o->sprite[i]->idx]);
+        SpriteSheet_GetFrameRect(r->second_sheet, 3, &o->sprite[i]->buf->uv[o->sprite[i]->idx]);
     }
     o->bounds_min = V4(0.0f, 0.0f, 0.0f);
     o->bounds_size.x = 0.0f;

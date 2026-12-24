@@ -3,7 +3,7 @@
 #include "match/ent_load.h"
 typedef struct Record {
     ActivityRecord base;
-    int x70;                        /* 0x70 */
+    int killzone_id;                        /* 0x70 */
     int target_mode;
     int target_uid;
     int marker_id;
@@ -22,7 +22,7 @@ char *EntLoad_ACT_KILLZONE_BALLISTA3(EntLoader *manager, LoadContext *context) {
     record = context->record;
     entity = Memory_Alloc(0x78, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
-        entity = Ent_ACT_KILLZONE_BALLISTA3_ctor(entity, record->marker_id, record->x70, record->target_mode, record->target_uid);
+        entity = Ent_ACT_KILLZONE_BALLISTA3_ctor(entity, record->marker_id, record->killzone_id, record->target_mode, record->target_uid);
     }
     ((LoadedOrder *)entity)->squad_filter = record->base.squad_filter;
     EntityZone_add_entity(manager->entities[record->base.zone], entity);

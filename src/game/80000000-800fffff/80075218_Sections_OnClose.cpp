@@ -8,7 +8,7 @@
 /* Independent review (GPT-6.2 Astra): The published diagnostic at 8007bad8 returns void; its callers here discard the result. */
 #include "match/ctx.h"
 
-struct Sys { char p0[0xd8]; u32 xd8; };
+struct Sys { char p0[0xd8]; u32 allocated; };
 extern char D_802ef4d8[];
 extern "C" int WString_CompactHeap(void);
 extern "C" char *fn_80007678(int a);
@@ -35,8 +35,8 @@ extern "C" void Sections_OnClose(Sys *sys, u8 quiet) {
     Memory_PrintReport();
     if (!quiet) {
         Memory_CheckFragmentation();
-        if (sys->xd8 != 0) {
-            Debug_Printf(&D_802ef4d8[0x2d4], Memory_FormatNumber(sys->xd8), Memory_FormatNumber(0));    /* "Memory leak! Some memory has not been freed during closedown. Mem ..." */
+        if (sys->allocated != 0) {
+            Debug_Printf(&D_802ef4d8[0x2d4], Memory_FormatNumber(sys->allocated), Memory_FormatNumber(0));    /* "Memory leak! Some memory has not been freed during closedown. Mem ..." */
             Debug_Printf(&D_802ef4d8[0x344]);    /* "ps2malloc detailed report follows:\n" */
             Memory_PrintDetailedReport();
             Debug_Printf(&D_802ef4d8[0x368]);    /* "The game is now in an infinite loop waiting for you to break into ..." */

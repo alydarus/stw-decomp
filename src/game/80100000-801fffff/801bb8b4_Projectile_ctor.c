@@ -4,25 +4,25 @@
 
 typedef struct {
     char p0[0x30];
-    int x30;
+    int next;
     char p34[0x18];
-    int x4c;
-    int x50;
+    int sound_sample;
+    int sound_def;
     u8 x54_0 : 1;
     char p55[0x3];
-    int x58;
-    int x5c;
+    int sound_channel;
+    int sound2;
     char p60[0x4];
     u8 : 5;
     u8 x64_5 : 1;
 } Object_801bb8b4;
 
 void __ct__10ProjectileFv(Object_801bb8b4 *p) {
-    p->x30 = 0;
-    p->x4c = 0;
-    p->x50 = 0;
+    p->next = 0;
+    p->sound_sample = 0;
+    p->sound_def = 0;
     p->x54_0 = 0;
-    p->x58 = 0;
-    p->x5c = 0;
+    p->sound_channel = 0;
+    p->sound2 = 0;
     p->x64_5 = 0;
 }

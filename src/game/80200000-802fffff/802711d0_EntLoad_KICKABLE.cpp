@@ -56,7 +56,7 @@ struct Record {
     int p48;
     int kind;
     int p50;
-    int x54, rest_first, rest_count, kicked_first, kicked_count;
+    int effect, rest_first, rest_count, kicked_first, kicked_count;
 };
 class Ent_KICKABLE {
 public:
@@ -74,7 +74,7 @@ extern "C" Ent_KICKABLE *fn_802711d0(Loader *loader, Record **record) {
     s.clip = loader->strings + r->clip;
     s.model = r->model;
     s.x20 = 0;
-    s.x20 = r->x54;
+    s.x20 = r->effect;
     s.rest_first = r->rest_first;
     s.rest_count = r->rest_count;
     s.kicked_first = r->kicked_first;

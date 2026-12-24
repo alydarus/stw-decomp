@@ -22,9 +22,9 @@ struct O_801d0418 {
     u8 p0[0x38];
     int group;
     u8 p3c[0x90 - 0x3c];
-    u8 x90;
+    u8 triggered;
     u8 p91[3];
-    int x94;
+    int target_id;
 };
 
 extern EntityManager D_8035b330;
@@ -40,9 +40,9 @@ extern "C" void Ent_TARGET_ACQUIRE_AREA_OnCharacterCross(O_801d0418 *o, Characte
     if (includes_group(k->alliance_group, o->group)) {
         if (flag) {
             Ent_TARGET_ACQUIRE_AREA_add_target(o, k);
-            if (!o->x90) {
-                EntityManager_trigger(&D_8035b330, o->x94, o);
-                o->x90 = 1;
+            if (!o->triggered) {
+                EntityManager_trigger(&D_8035b330, o->target_id, o);
+                o->triggered = 1;
             }
         } else {
             Ent_TARGET_ACQUIRE_AREA_release_target(o, k);

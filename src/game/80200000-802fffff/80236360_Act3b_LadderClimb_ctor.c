@@ -32,7 +32,7 @@ Act3b_LadderClimb *__ct__17Act3b_LadderClimbFP9CharacterPv(Act3b_LadderClimb *o,
     o->flags.b0 = 0;
     o->ladder = p;
     o->on_side = 0;
-    o->x44 = 0;
+    o->dir = 0;
     o->step_ratio = 1.0f;
     a->flags236.b5 = 1;
     a->flags236.b2 = 0;

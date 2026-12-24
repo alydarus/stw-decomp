@@ -20,9 +20,9 @@ struct Tg {
 /* CombatActivity (80022df4) */
 struct CombatActivity : Activity {
     virtual ~CombatActivity();
-    float x10; float x14; Character *victim; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; Bits8 x3a; unsigned char x3b;
+    float x10; float extra; Character *victim; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; Bits8 x3a; unsigned char x3b;
     char p3c[0x44 - 0x3c]; int clip; Bits8 flags48;
-    Tg *throw_target; char p50[0x58 - 0x50]; u8 x58; char p59[0x60 - 0x59]; Bits8 flags60;
+    Tg *throw_target; char p50[0x58 - 0x50]; u8 reached; char p59[0x60 - 0x59]; Bits8 flags60;
     CombatActivity(Character *o, int n, Character *h, const V4 *z);
 };
 struct CombatActivity2 : CombatActivity {
@@ -68,7 +68,7 @@ Actb7_Throw::Actb7_Throw(Character *o, Character *h, Tg *t) : CombatActivity2(o,
     x->byte().hi.b2 = 0;
     x->byte().hi.b1 = 0;
     x->flags48.b0 = 0;
-    x->x14 = 0.0f;
+    x->extra = 0.0f;
     x->clip = 0x42;
     if (o->char_type == 9 && h) {
         float ang = (float)atan2(h->pos.x - x->owner->pos.x, h->pos.z - x->owner->pos.z);
@@ -77,7 +77,7 @@ Actb7_Throw::Actb7_Throw(Character *o, Character *h, Tg *t) : CombatActivity2(o,
     }
     loop(x->owner, x->clip);
     x->f6 = 0;
-    x->x58 = 0;
+    x->reached = 0;
     x->owner->flags5d0.b5 = 1;
     x->owner->flags5d0.b6 = 1;
     if (x->owner->char_type == 0x2f || x->owner->char_type == 9) x->owner->flags5d0.b7 = 1;

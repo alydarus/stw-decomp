@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x1c];
-    int x1c;
+    int current;
 } Object_801d21d0;
 
 void Ent_CONVERSATION_ResetState(Object_801d21d0 *p) {
-    p->x1c = -1;
+    p->current = -1;
 }

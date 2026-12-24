@@ -10,7 +10,7 @@ void Ent_LADDER_OnCharacterCross(Ladder *ladder, Climber *c, u8 enter) {
     if ((Entity_is_enabled(ladder) != 0) && (c != NULL)) {
         if (c->char_type == 0) {
             Character_ClearUseObject(c);
-            ladder->xcc = 0;
+            ladder->side = 0;
             if (enter != 0) {
                 Character_SetUseObject(c, ladder, ladder->text);
             }

@@ -14,7 +14,7 @@
 struct S3 { s16 x, y, z; };
 struct S2 { s16 u, v; };
 struct C565 { u16 r : 5; u16 g : 6; u16 b : 5; };
-struct VtxSet { S3 *x0; u16 *x4; C565 *x8; u16 *xc; S2 *x10; u16 *x14; u8 x18[4]; };
+struct VtxSet { S3 *positions; u16 *positionIndex; C565 *colours; u16 *colourIndex; S2 *uv; u16 *uvIndex; u8 x18[4]; };
 struct Mat { void *x0; GXTexObj *x4; char p8[0xc]; };
 struct ListDesc { void *list; u32 size; };
 struct Mesh { union { void *raw; ListDesc *desc; }; int x4; void *x8; };
@@ -75,12 +75,12 @@ void StaticModel_BuildDisplayList(Mesh *m, const char *data, int materialBase, R
         VtxSet *v;
         if (t == 0) v = &sda_m7428[sda_m7424 - 1];
         else v = &sda_m7428[(t - D_803669c4) - 4];
-        S3 *pos = v->x0;
-        u16 *posIdx = v->x4;
-        C565 *col = v->x8;
-        u16 *colIdx = v->xc;
-        S2 *uv = v->x10;
-        u16 *uvIdx = v->x14;
+        S3 *pos = v->positions;
+        u16 *posIdx = v->positionIndex;
+        C565 *col = v->colours;
+        u16 *colIdx = v->colourIndex;
+        S2 *uv = v->uv;
+        u16 *uvIdx = v->uvIndex;
         swap16(&p[0]);
         u16 strips = p[0];
         swap16(&p[1]);

@@ -5,7 +5,7 @@
  * operator delete when its short flag is > 0). 80268d78 is that operator delete: every deleting destructor calls it
  * after the same flag test (e.g. 801580c4).
  * Sizes from the allocating function 8019d244: x8 = new[] of 0x3dc-byte elements (802c3214 with 0x3dc), xc = n * 4
- * bytes from Memory_Alloc. SpriteStore_Free reads +4 and +8 of x10 and hands +0xc to PageTable_Free, which reads 0x10 bytes. */
+ * bytes from Memory_Alloc. SpriteStore_Free reads +4 and +8 of store and hands +0xc to PageTable_Free, which reads 0x10 bytes. */
 //CPP
 #include "match/ctx.h"
 extern "C" void Memory_Free(void *);
@@ -31,7 +31,7 @@ struct S8019d498 {
     char pad0[8];
     ImpactEffect *x8;
     u32 *xc;
-    T80199f24 x10;
+    T80199f24 store;
 };
 
 extern "C" void SpriteStore_Free(void *);
@@ -45,5 +45,5 @@ extern "C" void ImpactPool_Free(S8019d498 *o) {
         ::operator delete(o->xc);
         o->xc = 0;
     }
-    SpriteStore_Free(&o->x10);
+    SpriteStore_Free(&o->store);
 }

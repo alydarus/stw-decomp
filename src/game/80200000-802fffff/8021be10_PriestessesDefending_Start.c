@@ -14,7 +14,7 @@ typedef struct {
     f32 until_next, between_rings;
     char p400[4];
     s32 rings;
-    s32 x408;
+    s32 state;
 } PriestessShield;
 typedef struct {
     s32 capacity;
@@ -36,7 +36,7 @@ s32 PriestessesDefending_Start(PriestessesDefending *self, Priestess *priestess)
         shield->until_next = 0.0f;
         shield->between_rings = 0.5f;
         shield->rings = 0;
-        shield->x408 = 4;
+        shield->state = 4;
         index = self->used;
         self->used = index + 1;
         return self->item[index]->index;

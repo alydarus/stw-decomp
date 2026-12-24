@@ -22,8 +22,8 @@ struct Position801ab838 : V3 { f32 w; };
 
 struct O801ab838 {
     char pad0[0x44];
-    char x44[0x188 - 0x44];
-    char x188[4];
+    char hydra_gibs[0x188 - 0x44];
+    char world_effects[4];
 };
 
 extern "C" void WorldEffects_StartExplosion(void *unused, const V3 *p, long t, int mode, f32 f);
@@ -35,6 +35,6 @@ extern "C" void EffectsManager_ExplodeAtBone(O801ab838 *o, const Character *q, i
     pos.x = m.m[0][3];
     pos.y = m.m[1][3];
     pos.z = m.m[2][3];
-    WorldEffects_StartExplosion(o->x188, &pos, 8, 0, 1.0f);
-    HydraGibs_Start(o->x44, q, idx, 4.0f);
+    WorldEffects_StartExplosion(o->world_effects, &pos, 8, 0, 1.0f);
+    HydraGibs_Start(o->hydra_gibs, q, idx, 4.0f);
 }

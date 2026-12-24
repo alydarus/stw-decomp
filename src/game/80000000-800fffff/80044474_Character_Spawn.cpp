@@ -128,18 +128,18 @@ struct Class_v8032c0f4 : EntityInterface {
 /* The block at +0x14 of that class (80172224, 80173338), filled by the published 80171e4c */
 struct Init {
     V4 pos;
-    V3 x10;
+    V3 start_pos;
     f32 yaw;
-    u32 x20;
+    u32 squad_id;
     int x24;
     int x28;
     int reaction_kind[6];
     int reaction_value[6];
     u8 alliance_group;
     u8 x5d;
-    u8 x5e;
+    u8 invincible;
     char p5f;
-    int x60;
+    int battle_mode;
 };
 
 struct Cell { char p0[0x110]; };
@@ -157,28 +157,28 @@ struct ActiveCharacters {
     int per_type[0x57];
 };
 
-struct T_804575a0 {
+struct Cutscene {
     char p0[0x20];
-    int x20;
+    int vip_mode;
     char p24[8];
-    int x2c;
+    int player_weapon;
 };
-struct S_804575a0 {
-    T_804575a0 *cur;
+struct CutsceneManager {
+    Cutscene *cur;
     char p4[8];
-    int get_x20() const
+    int get_vip_mode() const
     {
-        if (cur) return cur->x20;
+        if (cur) return cur->vip_mode;
         return 3;
     }
-    int get_x2c() const
+    int get_player_weapon() const
     {
-        if (cur) return cur->x2c;
+        if (cur) return cur->player_weapon;
         return 0;
     }
 };
 
-struct T_804799d8 { char p0[0xc8]; Character *xc8; };
+struct T_804799d8 { char p0[0xc8]; Character *leader; };
 
 struct ModulePool {
     char data[0x81c];
@@ -238,7 +238,7 @@ struct Character : EntityInterface {
     Order_8002a6b0 *input_order;
     char p550[4];
     CharacterOrderState *order_default;
-    CharacterOrderState *x558;
+    CharacterOrderState *first_order;
     CharacterOrderState *order_default_start;
     CharacterOrderState *reaction_table;
     char p564[0x5a4 - 0x564];
@@ -281,7 +281,7 @@ extern PowerState D_803500b0[5];
 extern PowerState D_8034ff18;
 extern char D_803d6c24[];
 extern char D_803c76ec[];
-extern S_804575a0 D_804575a0;
+extern CutsceneManager D_804575a0;
 extern Cell (*sda_m7538)[40];
 extern u8 sda_m7f80[5];
 extern T_804799d8 *sda_m62a8;
@@ -393,16 +393,16 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     uid = spawner->uid;
     x8 = spawner->vm2();
     // ORIGINAL READS UNSET VALUE at 800444f0 (w)
-    spawn_pos = V4(data->x10);
+    spawn_pos = V4(data->start_pos);
     yaw = wrap_angle(data->yaw);
     f234.f04 = data->x5d;
-    if (data->x20) SquadList_AddCharacter(D_803a8674, this, data->x24 == 1, data->x20);
+    if (data->squad_id) SquadList_AddCharacter(D_803a8674, this, data->x24 == 1, data->squad_id);
     {
         CharacterType type = (CharacterType)from->info->char_type;
         D_80358f58.per_type[type]++;
     }
     // ORIGINAL READS UNSET VALUE at 80044648 (w, first arm)
-    at = CharacterType_SpawnsAtOwnPosition(this, char_type) ? V4(data->x10) : V4(data->pos);
+    at = CharacterType_SpawnsAtOwnPosition(this, char_type) ? V4(data->start_pos) : V4(data->pos);
     Cell *where = &sda_m7538[(u32)(int)(320.0f + at.x) >> 4][(u32)(int)(320.0f + at.z) >> 4];
     CellLink_Remove(&cell);
     CellLink_Insert(&cell, where);
@@ -462,7 +462,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     push.set(0.0f, 0.0f, 0.0f);
     f236.f10 = 0;
     Tactics_Reset(&health);
-    Character_SetInvincible(this, data->x5e);
+    Character_SetInvincible(this, data->invincible);
     f233.f02 = 1;
     full_power = 0;
     f233.f01 = 0;
@@ -485,7 +485,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         power->max_power = 100;
         break;
     case CT_ARES:
-        if (this == sda_m62a8->xc8) {
+        if (this == sda_m62a8->leader) {
             power = take_power(this);
             full_power = 1;
             power->max_power = 300;
@@ -574,7 +574,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     f236.f40 = 0;
     // ORIGINAL READS UNSET VALUE at 800450b0 (w)
     move_goal = V4(0.0f, 0.0f, 0.0f);
-    if (!x558) x558 = order_default;
+    if (!first_order) first_order = order_default;
     if (CharacterType_SpawnsAtOwnPosition(this, char_type)) {
         f236.f20 = 0;
         f234.f80 = 1;
@@ -611,7 +611,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
                 input_order->locked = 1;
             }
         }
-        int id = D_804575a0.get_x2c();
+        int id = D_804575a0.get_player_weapon();
         if (id) {
             int weapon = WeaponKind_FromSetting(id);
             if (weapon == 0x3c)
@@ -622,7 +622,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     }
     xform = identity_matrix();
     Character_SetAllianceGroup(this, data->alliance_group);
-    switch (data->x60) {
+    switch (data->battle_mode) {
     case 1:
         health.mode = BM_VIP;
         break;
@@ -633,9 +633,9 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     if (reaction_table) {
         for (s8 i = 0; i < 6; i++) Order_set_reaction(reaction_table, i, data->reaction_kind[i], data->reaction_value[i]);
     }
-    set_order(x558, 1);
+    set_order(first_order, 1);
     if (!f234.f10) Character_Teleport(this, &at, !f234.f80);
-    switch (D_804575a0.get_x20()) {
+    switch (D_804575a0.get_vip_mode()) {
     case 0:
         if (char_type == CT_THE_SPARTAN) Character_SetVipMode(this);
         break;
@@ -673,7 +673,7 @@ SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character
     AT(Character, text, Shared_Character, text) && AT(Character, health, Shared_Character, health) && AT(Character, post_set, Shared_Character, path.post_set) &&
     AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) && AT(Character, order_cur, Shared_Character, order_cur) &&
     AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
-    AT(Character, input_order, Shared_Character, input_order) && AT(Character, order_default, Shared_Character, order_default) && AT(Character, x558, Shared_Character, x558) &&
+    AT(Character, input_order, Shared_Character, input_order) && AT(Character, order_default, Shared_Character, order_default) && AT(Character, first_order, Shared_Character, first_order) &&
     AT(Character, order_default_start, Shared_Character, order_default_start) && AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, push, Shared_Character, push) &&
     AT(Character, attack_target, Shared_Character, attack_target) && AT(Character, drop_types, Shared_Character, drop_types) && AT(Character, drop_count, Shared_Character, drop_count) &&
     AT(Character, aim_target, Shared_Character, aim_target) && AT(Character, loaded, Shared_Character, loaded) && AT(Character, f5d0, Shared_Character, flags5d0) &&

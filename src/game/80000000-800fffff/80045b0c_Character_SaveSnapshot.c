@@ -8,8 +8,8 @@ typedef short s16;
 typedef struct PlayerProgress { char p[0x2c]; int arrows; int previous_weapon; char p34[0xd0 - 0x34]; char score[4]; } PlayerProgress;
 typedef struct PowerState { char p[0x1a]; s16 power; } PowerState;
 typedef struct { int x0; int x4; int x8; char score[0x44 - 0xc]; float power_ups[6]; int weapon_kind; int keys; u8 secrets; u8 flag234_b6; u8 weapon_owned[6]; } S;
-typedef struct { char p[0x30]; u8 x30; } P;
-typedef struct { P *p; int x4; char pad[8]; } GG;
+typedef struct { char p[0x30]; u8 changes_player_weapon; } P;
+typedef struct { P *p; int previous_weapon; char pad[8]; } GG;
 extern GG D_804575a0;
 extern void Score_Save(char *, void *);
 extern void Character_SavePowerupTimers(Character *, void *);
@@ -19,14 +19,14 @@ extern u8 PlayerProgress_GetSecrets(PlayerProgress *);
 static inline u8 ok(P *p) {
     u8 r = 0;
     if (p) {
-        if (p->x30) r = 1;
+        if (p->changes_player_weapon) r = 1;
     }
     return r;
 }
 static inline int get(void) {
     int r = 6;
     if (D_804575a0.p != 0) {
-        r = ok(D_804575a0.p) ? D_804575a0.x4 : 6;
+        r = ok(D_804575a0.p) ? D_804575a0.previous_weapon : 6;
     }
     return r;
 }

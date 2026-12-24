@@ -32,7 +32,7 @@ struct V4 {
 struct Skeleton { char p0[4]; int bones; char p8[0x624 - 8]; u8 map[0x23]; };
 extern "C" M44 D_803d593c;
 /* functions of this file on the shared Character */
-struct Unit : Character {
+struct CharacterFns : Character {
     const M44 &BoneMatrix(int id) const {
         if (anim.skeleton == 0) return D_803d593c;
         u8 k = anim.skeleton->map[id];
@@ -78,7 +78,7 @@ void Beam_find_hit(V4 *out, void *a, V4 *p, V4 *q, Character **hit) {
             for (Character *o = sda_m7538->c[(u32)(int)(320.0f + at.x) >> 4][(u32)(int)(320.0f + at.z) >> 4].head; o; o = o->link.next) {
                 if (Beam_hits_unit(a, o, p, q)) {
                     *hit = o;
-                    const M44 &m = ((const Unit *)o)->BoneMatrix(0);
+                    const M44 &m = ((const CharacterFns *)o)->BoneMatrix(0);
                     out->Set(m.m[0][3], m.m[1][3], m.m[2][3]);
                     return;
                 }
@@ -92,4 +92,4 @@ void Beam_find_hit(V4 *out, void *a, V4 *p, V4 *q, Character **hit) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Unit, sizeof(Unit) == sizeof(Shared_Character));
+SAME_LAYOUT(CharacterFns, sizeof(CharacterFns) == sizeof(Shared_Character));

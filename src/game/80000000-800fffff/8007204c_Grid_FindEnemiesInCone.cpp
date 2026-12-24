@@ -80,11 +80,15 @@ struct EntityPositionInterface {
 struct Character : EntityPositionInterface {
     char p04[0x14 - 4];
     V3 pos;
-    char p20[0x232 - 0x20];
+    char p20[0x50 - 0x20];
+    f32 heading;
+    char p54[0x232 - 0x54];
     u8 team;
     char p233[0x239 - 0x233];
     Bits f239;
-    char p23a[0x61c - 0x23a];
+    char p23a[0x5f0 - 0x23a];
+    EntityPositionInterface *focus;
+    char p5f4[0x61c - 0x5f4];
     Character *next_in_cell;
 };
 
@@ -108,24 +112,15 @@ struct HitList {
     char p808[8];
 };
 
-struct Viewer {
-    char p0[0x50];
-    f32 heading;
-    char p54[0x232 - 0x54];
-    u8 team;
-    char p233[0x5f0 - 0x233];
-    EntityPositionInterface *focus;
-};
-
 extern "C" {
 extern u32 D_8038ca98[];
 void Grid_GetCellsInRadius(void *, V3 *, f32, Cell **, int, u8 *);
 void HitList170_Init(HitList *, u8);
 u8 HitList170_Insert(HitList *, Character *, f32);
-EntityPositionInterface *Character_GetAimTarget(Viewer *);    /* any entity, not only a character (80054e20) */
+EntityPositionInterface *Character_GetAimTarget(Character *);    /* any entity, not only a character (80054e20) */
 }
 
-extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInterface **out, u8 *count, int max, Viewer *vw, f32 range) {
+extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInterface **out, u8 *count, int max, Character *vw, f32 range) {
     u8 ncells;
     Cell *cells[0x19];
     HitList hits;
@@ -178,6 +173,5 @@ extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInter
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, team, Shared_Character, alliance_group) && AT(Character, f239, Shared_Character, flags239) &&
+SAME_LAYOUT(Character, AT(Character, heading, Shared_Character, yaw) && AT(Character, focus, Shared_Character, aimed_entity) && AT(Character, pos, Shared_Character, pos) && AT(Character, team, Shared_Character, alliance_group) && AT(Character, f239, Shared_Character, flags239) &&
     AT(Character, next_in_cell, Shared_Character, link.next));
-SAME_LAYOUT(Viewer, AT(Viewer, heading, Shared_Character, yaw) && AT(Viewer, team, Shared_Character, alliance_group) && AT(Viewer, focus, Shared_Character, aimed_entity));

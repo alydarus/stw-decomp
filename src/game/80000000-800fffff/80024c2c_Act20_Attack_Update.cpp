@@ -25,7 +25,9 @@ struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };     /* skeleton_genera
 struct Stats { char p0[0x5b]; u8 reach; char p5c[0x79 - 0x5c]; B8 f79; };
 struct CombatManager { char p0[0x12c]; int held; };
 struct Character : OV {
-    char p4[0xc4 - 4];
+    char p4[2];
+    u16 uid;
+    char p8[0xc4 - 8];
     int char_type;
     char pc8[0x188 - 0xc8];
     Rig *skeleton;
@@ -33,28 +35,31 @@ struct Character : OV {
     f32 t1;
     char p19c[0x1ac - 0x19c];
     int state;
-    char p1b0[0x235 - 0x1b0];
+    char p1b0[0x234 - 0x1b0];
+    B8 f234;
     B8 f235;
     char p236[0x310 - 0x236];
     Stats *stats;
-    char p314[0x348 - 0x314];
+    char p314[0x340 - 0x314];
+    s8 muller_count_a;
+    s8 muller_count_b;
+    char p342[0x348 - 0x342];
     int attack_state;
     char p34c[0x548 - 0x34c];
     CombatManager *grab;
     int Type() const { return char_type; }
 };
-struct Target { char p0[6]; u16 id; char p8[0x234 - 8]; B8 f234; char p235[0x340 - 0x235]; s8 muller_count_a; s8 muller_count_b; };
-inline bool tooFar(Target *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->muller_count_a >= r || t->muller_count_b >= r2) return true; return false; }
+inline bool tooFar(Character *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->muller_count_a >= r || t->muller_count_b >= r2) return true; return false; }
 struct Attack {
     H16 fl;
     char p2[2];
     Character *owner;
     char p8[0x18 - 8];
-    Target *tgt;
+    Character *tgt;
     u32 tgtId;
     char p20[0x3a - 0x20];
     B8 f3a;
-    u8 x3b;
+    u8 ticks;
     char p3c[0x70 - 0x3c];
     B8 f70;
     char p71[3];
@@ -80,7 +85,7 @@ void Tactics_ClearMullerCounts(Stats **);
 
 extern "C" void Act20_Attack_Update(Attack *a)
 {
-    if (a->tgt && a->tgtId != a->tgt->id) a->tgt = 0;
+    if (a->tgt && a->tgtId != a->tgt->uid) a->tgt = 0;
     if (a->knock) UpdateCharge__11Actb7_ThrowFv(a);
     int type = a->owner->Type();
     AnimClip *w = a->owner->skeleton->anim_data[a->owner->state];
@@ -97,7 +102,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
         if (!(a->blow_flags & 0x100) && a->f3a.b0 && a->tgt) {
             Character *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
-                if (a->x3b > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
+                if (a->ticks > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
                     SetState6_Recoil__14CombatActivityFv(a);
                     return;
                 }
@@ -141,7 +146,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     case 8:
         break;
     case 6:
-        if (++a->x3b > 3) {
+        if (++a->ticks > 3) {
             ((B8 *)a)->b2 = 1;
             ((B8 *)a)->b1 = 1;
         }
@@ -153,9 +158,9 @@ extern "C" void Act20_Attack_Update(Attack *a)
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Stats, AT(Stats, reach, Shared_BattleStats, max_muller_count) && AT(Stats, f79, Shared_BattleStats, flags79));
 SAME_LAYOUT(CombatManager, AT(CombatManager, held, Shared_CombatManager, script_override));
-SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, t1, Shared_Character, anim.time) &&
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, f234, Shared_Character, flags234) &&
+    AT(Character, muller_count_a, Shared_Character, health.muller_count_a) && AT(Character, muller_count_b, Shared_Character, health.muller_count_b) &&
+    AT(Character, char_type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, t1, Shared_Character, anim.time) &&
     AT(Character, state, Shared_Character, anim.clip_id) && AT(Character, f235, Shared_Character, flags235) && AT(Character, stats, Shared_Character, health.stats) &&
     AT(Character, attack_state, Shared_Character, health.attack_state) && AT(Character, grab, Shared_Character, combat_mgr));
-SAME_LAYOUT(Target, AT(Target, id, Shared_Character, uid) && AT(Target, f234, Shared_Character, flags234) && AT(Target, muller_count_a, Shared_Character, health.muller_count_a) &&
-    AT(Target, muller_count_b, Shared_Character, health.muller_count_b));
 SAME_LAYOUT(Attack, AT(Attack, fl, Shared_ActivityData, flags) && AT(Attack, owner, Shared_ActivityData, owner));

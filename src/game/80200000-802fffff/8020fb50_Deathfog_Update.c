@@ -3,8 +3,8 @@
 typedef unsigned char u8;
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct V3 { float x, y, z; } V3;
-typedef struct M { char p0[0x48]; float x48, x4c; } M;
-typedef struct O { u8 x0; char p1[3]; int x4; float x8; int xc; int x10; char x14[0x28 - 0x14]; V4 x28; char p38[0x48 - 0x38]; float x48, x4c, x50, x54, x58, x5c, x60; char p64[0x1b48 - 0x64]; V4 x1b48; } O;
+typedef struct M { char p0[0x48]; float interval_min, interval_max; } M;
+typedef struct O { u8 x0; char p1[3]; int x4; float x8; int xc; int dust_timer; char bomb[0x28 - 0x14]; V4 bomb_at; char p38[0x48 - 0x38]; float bomb_wait, bomb_every, bomb_nearest, bomb_farthest, x58, bomb_life, bomb_left; char p64[0x1b48 - 0x64]; V4 position; } O;
 typedef struct Fl { u8 b[8]; } Fl;
 extern M D_803df854;
 extern void *sda_m6a54;
@@ -44,25 +44,25 @@ int Deathfog_Update(O *o, int unused, float dt) {
         Deathfog_StartRays(o, 0.8f);
         o->x8 -= dt;
         if (o->x8 <= 0.0f) {
-            o->x28.x = o->x1b48.x;
-            o->x28.y = o->x1b48.y;
-            o->x28.z = o->x1b48.z;
-            o->x28.w = o->x1b48.w;
-            o->x54 = 15.0f;
-            o->x50 = 1.0f;
-            o->x54 = 15.0f;
-            o->x60 = 6.0f;
-            o->x5c = 6.0f;
-            o->x4c = 0.25f;
-            o->x48 = 0.25f;
-            Entity_set_enabled(o->x14, 1);
+            o->bomb_at.x = o->position.x;
+            o->bomb_at.y = o->position.y;
+            o->bomb_at.z = o->position.z;
+            o->bomb_at.w = o->position.w;
+            o->bomb_farthest = 15.0f;
+            o->bomb_nearest = 1.0f;
+            o->bomb_farthest = 15.0f;
+            o->bomb_left = 6.0f;
+            o->bomb_life = 6.0f;
+            o->bomb_every = 0.25f;
+            o->bomb_wait = 0.25f;
+            Entity_set_enabled(o->bomb, 1);
             o->x4 = 3;
         }
         break;
     case 3:
         Deathfog_UpdateRays(1.0f, 1.0f, o);
         Deathfog_StartRays(o, 0.8f);
-        if (!DeathfogBomb_Update(o->x14, dt)) {
+        if (!DeathfogBomb_Update(o->bomb, dt)) {
             o->x8 = 0.5f;
             o->x4 = 4;
             if (SpriteEffectsManager_IsValidHandle(sda_m6a54, o->xc)) SpriteEffectsManager_StopEffect(sda_m6a54, &o->xc, 1);
@@ -81,11 +81,11 @@ int Deathfog_Update(O *o, int unused, float dt) {
     }
     if (o->x4 >= 2 && o->x4 < 5) {
         M *m = &D_803df854;
-        if ((float)o->x10 <= 0.0f) {
-            float a = m->x48;
+        if ((float)o->dust_timer <= 0.0f) {
+            float a = m->interval_min;
             Fl fl;
             V3 sc;
-            o->x10 = (m->x4c - a) * Rng_float(&sda_m6630) + a;
+            o->dust_timer = (m->interval_max - a) * Rng_float(&sda_m6630) + a;
             fl.b[0] = 0;
             fl.b[1] = 0;
             fl.b[2] = 0;
@@ -97,9 +97,9 @@ int Deathfog_Update(O *o, int unused, float dt) {
             sc.x = 1.0f;
             sc.y = 1.0f;
             sc.z = 1.0f;
-            SpriteEffectsManager_StartMagicDust(sda_m6a54, &o->x1b48, &sc, m, &fl);
+            SpriteEffectsManager_StartMagicDust(sda_m6a54, &o->position, &sc, m, &fl);
         }
-        o->x10 = (float)o->x10 - dt;
+        o->dust_timer = (float)o->dust_timer - dt;
     }
     return 1;
 }

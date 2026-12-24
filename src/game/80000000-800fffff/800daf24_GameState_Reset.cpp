@@ -24,7 +24,7 @@ struct O {
     int title_text, message_text, button_text, kills_text, time_text, score_text, secrets_text;    /* as in 800db568 */
     char pa4[4];
     VO *killed_effect;
-    u8 killed_effect_played, xad;
+    u8 killed_effect_played, no_end_screen;
 };
 
 extern Snd D_80361bf8;
@@ -65,5 +65,5 @@ extern "C" void GameState_Reset(O *o) {
         o->killed_effect_played = 0;
     }
     o->x0 = 0;
-    o->xad = 0;
+    o->no_end_screen = 0;
 }

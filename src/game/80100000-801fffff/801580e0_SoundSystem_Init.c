@@ -15,12 +15,12 @@ typedef struct B28 {
     u16 x6;
     int x8;
     int xc;
-    int x10;
-    float x14;
-    float x18;
-    float x1c;
-    float x20;
-    float x24;
+    int group;
+    float volume;
+    float fade_out;
+    float priority;
+    float falloff;
+    float range_squared;
 } B28;
 typedef struct E88 { char p[0x88]; } E88;
 typedef struct E8C { char p[0x8c]; } E8C;
@@ -349,12 +349,12 @@ void SoundSystem_Init(void)
         b->x6 = 0;
         b->x8 = 0;
         b->xc = 0;
-        b->x10 = 0;
-        b->x14 = 0.0f;
-        b->x18 = 0.0f;
-        b->x1c = 0.0f;
-        b->x20 = 0.0f;
-        b->x24 = 0.0f;
+        b->group = 0;
+        b->volume = 0.0f;
+        b->fade_out = 0.0f;
+        b->priority = 0.0f;
+        b->falloff = 0.0f;
+        b->range_squared = 0.0f;
     }
     sda13_m6d7c = b;
     c = Memory_Alloc(0xc, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
@@ -375,12 +375,12 @@ void SoundSystem_Init(void)
         b->x6 = 0;
         b->x8 = 0;
         b->xc = 0;
-        b->x10 = 0;
-        b->x14 = 0.0f;
-        b->x18 = 0.0f;
-        b->x1c = 0.0f;
-        b->x20 = 0.0f;
-        b->x24 = 0.0f;
+        b->group = 0;
+        b->volume = 0.0f;
+        b->fade_out = 0.0f;
+        b->priority = 0.0f;
+        b->falloff = 0.0f;
+        b->range_squared = 0.0f;
     }
     sda13_m6d74 = b;
     sda13_m6db4 = Memory_Alloc(0x60, D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);

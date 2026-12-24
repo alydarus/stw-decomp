@@ -43,7 +43,7 @@ char *name; Order *found; u32 i; Order *obj;
         if (strcmp(obj->v0(), name + 0x172) == 0) found = obj;
     }
     if (p->order_count != 0) Character_SetOrderQueue(p->actor, (u8)p->order_count, p->orders);
-    p->actor->x558 = found;
+    p->actor->first_order = found;
     p->actor->x4 = p->x4;
     Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(p->actor, p, p->pos, b);
     if (p->spawn_trigger != 0) EntityManager_trigger(D_8035B330, p->spawn_trigger, p);

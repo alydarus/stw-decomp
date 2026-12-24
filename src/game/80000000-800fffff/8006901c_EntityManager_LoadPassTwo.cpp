@@ -19,15 +19,13 @@ struct Ent {
     V10() V10(1) V10(2) V10(3) V(40) V(41) V(42) virtual Ent2 *vb4();
     V10(5) V10(6) V(70) V(71) V(72) V(73) V(74) V(75) V(76) V(77) V(78) virtual void v12c(); virtual void v130();
     V(79) V10(8) V(90) virtual void v164(int, int, float);
-    char p4[0x10];
-    void *x14;
-    u8 x18;
-    char p19[0xf];
-    u32 x28;
-    void *x2c;
-    char p30[0x24];
-    int x54;
 };
+/* the members that the second pass touches, one struct for each kind of entity */
+struct PickupEnt { char p0[0x54]; int taker; };                                  /* match/pickup.h */
+struct MasterEnt { char p0[0x18]; u8 scripted; };
+struct SampledEffectEnt { char p0[0x14]; void *name; };
+struct DropMarkerEnt { char p0[0x14]; int pickup_type; char p18[0x28 - 0x18]; u32 generator_id; };    /* 8017cf14 */
+struct PickupGeneratorEnt { char p0[0x2c]; int pickup_type; };                   /* 8017cf60 */
 struct Sub { char p[0x2c]; };
 struct Ent_VOICEOVER {
     Ent **x0;
@@ -192,7 +190,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
         case 0x11:
             name = "ET_PICKUP";
             e = EntityManager_get_entity_mapped(o, i);
-            e->x54 = D_80358f58.x8;
+            ((PickupEnt *)e)->taker = D_80358f58.x8;
             PickupManager_set_placed(o->pickup_manager, npick++, e);
             break;
         case 0x5:
@@ -234,7 +232,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             name = "ET_MASTER";
             e = EntityManager_get_entity_mapped(o, i);
             Ent_MASTER_resolve(e);
-            if (e->x18) o->scripted_masters[nm1++] = e;
+            if (((MasterEnt *)e)->scripted) o->scripted_masters[nm1++] = e;
             o->masters[nm2++] = e;
             break;
         case 0x29:
@@ -268,7 +266,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             name = "ET_SAMPLED_EFFECT";
             e = EntityManager_get_entity_mapped(o, i);
             push(&v, e);
-            Ent_SAMPLED_EFFECT_Prepare(e, Parser_FindEffect(&o->particle_parser, e->x14));
+            Ent_SAMPLED_EFFECT_Prepare(e, Parser_FindEffect(&o->particle_parser, ((SampledEffectEnt *)e)->name));
             break;
         case 0x3f:
             name = "ET_TORCH";
@@ -433,9 +431,9 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
         case 0xac:
             name = "ET_AUTO_PICKUP_DROP_MARKER";
             e = EntityManager_get_entity_mapped(o, i);
-            f = EntityManager_get_entity_mapped(&D_8035b330, e->x28);
+            f = EntityManager_get_entity_mapped(&D_8035b330, ((DropMarkerEnt *)e)->generator_id);
             Ent_AUTO_PICKUP_GENERATOR_add_marker(f, e);
-            e->x14 = f->x2c;
+            ((DropMarkerEnt *)e)->pickup_type = ((PickupGeneratorEnt *)f)->pickup_type;
             break;
         case 0xad:
             name = "ET_VOICEOVER";

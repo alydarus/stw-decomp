@@ -3,13 +3,13 @@
 typedef unsigned char u8;
 typedef struct V3 { float x, y, z; } V3;
 typedef struct B8 { u8 b[8]; } B8;
-typedef struct C { char p[0x48]; float x48; float x4c; char p50[0x10]; } C;
+typedef struct C { char p[0x48]; float interval_min; float interval_max; char p50[0x10]; } C;
 typedef struct Tab { char p[0x4c]; C t[4]; } Tab;
 typedef struct E {
     char p[0x18];
-    int x18;
-    float x1c;
-    u8 x20;
+    int kind;
+    float dust_timer;
+    u8 alt_dust_time;
 } E;
 typedef struct L { char p[4]; int x4; char p8[4]; E **xc; } L;
 char D_803e00c0[0x4c] = {0};
@@ -22,11 +22,11 @@ extern void *sda_m6a54;
 extern float Rng_float(void *);
 extern void SpriteEffectsManager_StartMagicDust(void *, E *, V3 *, C *, B8 *);
 static inline C *pick(E *e) {
-    if (e->x18 == 0) {
-        if ((float)e->x20 > 0.0f) return &g1;
+    if (e->kind == 0) {
+        if ((float)e->alt_dust_time > 0.0f) return &g1;
         return &g0;
     }
-    if ((float)e->x20 > 0.0f) return &g3;
+    if ((float)e->alt_dust_time > 0.0f) return &g3;
     return &g2;
 }
 void ShrineEffects_Update(L *l, int unused, float dt) {
@@ -37,18 +37,18 @@ void ShrineEffects_Update(L *l, int unused, float dt) {
     float lo;
     for (i = 0; i < l->x4; i++) {
         e = l->xc[i];
-        if (e->x18 == 0) {
-            if ((float)e->x20 > 0.0f) c = &g1;
+        if (e->kind == 0) {
+            if ((float)e->alt_dust_time > 0.0f) c = &g1;
             else c = &g0;
         } else {
-            if ((float)e->x20 > 0.0f) c = &g3;
+            if ((float)e->alt_dust_time > 0.0f) c = &g3;
             else c = &g2;
         }
-        if (e->x1c <= 0.0f) {
+        if (e->dust_timer <= 0.0f) {
             B8 z;
             V3 v;
-            lo = c->x48;
-            e->x1c = (c->x4c - lo) * Rng_float(sda_m6630) + lo;
+            lo = c->interval_min;
+            e->dust_timer = (c->interval_max - lo) * Rng_float(sda_m6630) + lo;
             z.b[0] = 0;
             z.b[1] = 0;
             z.b[2] = 0;
@@ -62,11 +62,11 @@ void ShrineEffects_Update(L *l, int unused, float dt) {
             v.z = 1.0f;
             SpriteEffectsManager_StartMagicDust(sda_m6a54, e, &v, c, &z);
         }
-        e->x1c -= dt;
+        e->dust_timer -= dt;
         {
-            n = (float)e->x20 - dt;
-            e->x20 = n;
-            if ((float)(u8)n < 0.0f) e->x20 = 0;
+            n = (float)e->alt_dust_time - dt;
+            e->alt_dust_time = n;
+            if ((float)(u8)n < 0.0f) e->alt_dust_time = 0;
         }
     }
 }

@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3 operator*(float k) const { return V3(x * k, y * k, z * k); } V3 operator+(const V3 &b) const { return V3(x + b.x, y + b.y, z + b.z); } };
-typedef struct { char p[0x40]; V3 off; float x4c; float scl; float yoff; } Q;
+typedef struct { char p[0x40]; V3 offset; float x4c; float scl; float yoff; } Q;
 typedef struct {
     char p[0x20]; float r; char p24[0xc]; Q *q; char p34[0x18];
     unsigned char a : 1; unsigned char b : 1; unsigned char c : 1; unsigned char d : 1; unsigned char r4c : 4;
@@ -28,7 +28,7 @@ void Probe_UpdateCeiling(O *o, const V3 *p, const V3 *s) {
         o->height_clear_at = 0.0f;
         o->e = 0;
         q = o->q;
-        V3 c = q->off * q->scl + *p;
+        V3 c = q->offset * q->scl + *p;
         c.y = q->yoff + p->y;
         if (inside(s, &c, o->r)) o->d = 1;
     } }

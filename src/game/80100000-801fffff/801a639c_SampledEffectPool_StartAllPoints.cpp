@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 
-// Emits c->n quads in batches of 16 into the node ring at o->x18 (sibling of 801a6758, exact).
+// Emits c->n quads in batches of 16 into the node ring at o->order (sibling of 801a6758, exact).
 // Node::Index() is the node's number; it is used at both places that read it, and 801a54cc and 801a6758 are exact with it too.
 // Table is a pointer with an element operator.
 struct V4 { f32 x, y, z, w; };
@@ -13,17 +13,17 @@ struct Xform {
     Xform &operator=(const Xform &o) { f0 = o.f0; f4 = o.f4; f8 = o.f8; fc = o.fc; f10 = o.f10; f14 = o.f14; f18 = o.f18; f1c = o.f1c; return *this; }
 };
 struct Page { V4 *base; u16 x4; u16 x6; };
-struct Node { char p0[0xa]; short xa; short xc; int Index() const { return xc; } char p1[0x26 - 0xe]; short x26; char p28[0x3c - 0x28]; f32 x3c; char p40[4]; short x44; char p46[0x52 - 0x46]; UV uv[16]; char p92[2]; Page *pages[16]; char pd4[0xe4 - 0xd4]; Node *xe4; Node *xe8; };
-struct Rec { char p0[4]; float x4; char p1[0x28 - 8]; int x28; char p2c[4]; u8 x30; char p31[3]; int x34; char p2[0x44 - 0x38]; };
+struct Node { char p0[0xa]; short xa; short xc; int Index() const { return xc; } char p1[0x26 - 0xe]; short count; char p28[0x3c - 0x28]; f32 pause_left; char p40[4]; short emitted; char p46[0x52 - 0x46]; UV uv[16]; char p92[2]; Page *pages[16]; char pd4[0xe4 - 0xd4]; Node *xe4; Node *xe8; };
+struct Rec { char p0[4]; float x4; char p1[0x28 - 8]; int emissions; char p2c[4]; u8 start_mid_flow; char p31[3]; int last_sample; char p2[0x44 - 0x38]; };
 struct Tab { char p0[0xc]; Rec *xc; Rec *get(u16 i) { return &xc[i]; } };
 struct Cnt { u16 n; };
 struct Tmp { int a[3]; };
-struct Src { short x0, x2, x4; char p6[2]; Xform x8; f32 x28; V4 *x2c; UV *x30; };
+struct Src { short x0, x2, x4; char p6[2]; Xform box; f32 pause; V4 *pos; UV *pairs; };
 struct Set { int n; Src *p; };
 template <class T> struct Table { T *item; T &operator[](int i) { return item[i]; } };
 struct O {
-    char p0[4]; int x4; int x8; char pc[0x10 - 0xc]; Node *x10; Table<Xform> x14; Node **x18; char p1c[0x38 - 0x1c];
-    Tab *x38; char p3c[8]; Set *x44;
+    char p0[4]; int x4; int x8; char pc[0x10 - 0xc]; Node *emitters; Table<Xform> box; Node **order; char p1c[0x38 - 0x1c];
+    Tab *library; char p3c[8]; Set *mid_flow;
 };
 struct Ret { int a, b; O *c; };
 extern float sda_m7528;
@@ -37,18 +37,18 @@ static inline int rnd(float f) {
 }
 static inline void Fill(Node *e, Xform *g, const Src *src)
 {
-                    e->x26 = src->x0;
+                    e->count = src->x0;
                     e->xa = src->x2;
-                    e->x3c = src->x28;
-                    e->x44 = src->x4;
-                    *g = src->x8;
+                    e->pause_left = src->pause;
+                    e->emitted = src->x4;
+                    *g = src->box;
                     for (int j = 0; j < 16; j++) {
-                        if (j < e->x26) {
-                            UV *u = &src->x30[j];
+                        if (j < e->count) {
+                            UV *u = &src->pairs[j];
                             e->uv[j].a = u->a;
                             e->uv[j].b = u->b;
                             Page *pg = e->pages[j];
-                            V4 *v = &src->x2c[j];
+                            V4 *v = &src->pos[j];
                             V4 *d = &pg->base[pg->x6];
                             d->x = v->x;
                             d->y = v->y;
@@ -84,11 +84,11 @@ Ret SampledEffectPool_StartAllPoints(O *o, void *p2, u16 p3, int k, Cnt *c, u8 f
         Tmp t;
         float kk;
         float s;
-        Rec *rec = o->x38->get(p3);
+        Rec *rec = o->library->get(p3);
         kk = sda_m7528;
         inv = 1.0f / rec->x4;
         if (inv < kk) inv = kk;
-        n = c->n * rnd((float)rec->x34 * kk / inv);
+        n = c->n * rnd((float)rec->last_sample * kk / inv);
         if (n == 0) n = 1;
         per = (u32)(c->n + 15) >> 4;
         y = 0.0f;
@@ -98,23 +98,23 @@ Ret SampledEffectPool_StartAllPoints(O *o, void *p2, u16 p3, int k, Cnt *c, u8 f
         tot = per;
         tot *= n;
         if ((short)(o->x8 + tot) < o->x4) {
-            s = (float)rec->x34 * kk;
-            first = o->x18[o->x8]->Index();
+            s = (float)rec->last_sample * kk;
+            first = o->order[o->x8]->Index();
             for (i = 0; (short)i < tot; i++) {
                 ii = i;
-                e = o->x18[o->x8];
+                e = o->order[o->x8];
                 last = 0;
                 if ((ii + 1) % per == 0 && w != 0) last = 1;  // last batch of a pass holds the remainder
                 m = last ? w : 16;
                 PointRange_SetAll(&t, c);
-                g = &o->x14[e->Index()];
+                g = &o->box[e->Index()];
                 ParticleEmitter_Start(y, s, e, p2, flag, off, m, p3, rec, &t, g, prev);
                 off = (off + m) % c->n;
                 prev = e;
                 if (ii % per == 0) y += inv;
                 o->x8++;
-                if (rec->x30) {
-                    Fill(e, g, &o->x44[k].p[ii]);
+                if (rec->start_mid_flow) {
+                    Fill(e, g, &o->mid_flow[k].p[ii]);
                 }
             }
             r.b = first;

@@ -60,7 +60,7 @@ struct EntityManager {
     u8 in_tick;
     u8 started;
     u8 flushing;
-    u32 x3ed4;
+    u32 destructable_count;
     char p3ed8[0x3ee8 - 0x3ed8];
     u16 pickup_health;
 
@@ -108,7 +108,7 @@ extern "C" void EntityManager_start(EntityManager *m) {
     m->defer();
     m->in_tick = 0;
     m->flushing = 1;
-    m->x3ed4 = 0;
+    m->destructable_count = 0;
     m->pickup_health = 0;
     Reset__12RestartPointFv(&D_804575a0);
     for (u32 i = 0; i < m->count; i++) {

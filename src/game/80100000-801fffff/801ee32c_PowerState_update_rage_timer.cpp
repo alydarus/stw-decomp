@@ -13,18 +13,18 @@ typedef unsigned int u32;
 template <class T, int N> struct Arr { T s[N]; T &operator[](int i) { return s[i]; } };
 /* the six skills of a hero; the names are guesses */
 enum Kind { Health, Power, Speed, Armour, Range, Luck, KindCount };
-struct Unit { char p0[6]; u16 serial; };
-struct Ref {
-    Unit *unit; u32 serial;
-    Unit *Raw() const { return unit; }
-    void Clear() { unit = 0; }
-    Unit *Get() { if (unit && serial != unit->serial) unit = 0; return unit; }
-};
 struct Stats {
     char p0[0x60]; float value[6][3]; char pa8[8]; int rank[6];
 };
-struct Character { char p0[0xbc]; Stats *stats; char pc0[4]; int kind;
+struct Character { char p0[6]; u16 uid; char p8[0xbc - 8]; Stats *stats; char pc0[4]; int kind;
     float Value(Kind kind) const { const Stats *s = stats; if (kind >= KindCount) kind = Health; u8 r = s->rank[kind]; if (r >= 3) r = 0; return s->value[kind][r]; }
+};
+/* remembers the number, so that a character that is gone reads as none */
+struct Ref {
+    Character *unit; u32 serial;
+    Character *Raw() const { return unit; }
+    void Clear() { unit = 0; }
+    Character *Get() { if (unit && serial != unit->uid) unit = 0; return unit; }
 };
 struct Group { char p0[0x218]; Arr<int, 32> part; char p298[0x2c0 - 0x298];
 };
@@ -44,7 +44,7 @@ extern "C" void *sda13_m6a54;
 extern "C" float sda13_m8000;
 extern "C" void SpriteEffectsManager_PulseEffect(void *, int, int, int);
 extern "C" bool SpriteEffectsManager_IsValidHandle(void *, int);
-extern "C" void Light__5BurnsFP9CharactersfPv(void *, Unit *, int, float, Character *);
+extern "C" void Light__5BurnsFP9CharactersfPv(void *, Character *, int, float, Character *);
 extern "C" void CharacterFires_Remove(void *, int *);
 static inline void Show(int which, u8 bright) {
     Group &g = sda13_m69c0->At(which);
@@ -86,5 +86,4 @@ extern "C" void PowerState_update_rage_timer(Beam *o) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Unit, AT(Unit, serial, Shared_Character, uid));
-SAME_LAYOUT(Character, AT(Character, stats, Shared_Character, progress) && AT(Character, kind, Shared_Character, char_type));
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, stats, Shared_Character, progress) && AT(Character, kind, Shared_Character, char_type));

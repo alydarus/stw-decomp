@@ -6,7 +6,7 @@ typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct V3 { float x, y, z; } V3;
 typedef struct B { char p[6]; u16 uid; char p8[0xc4 - 8]; int char_type; } B;
-typedef struct C { char p[0x58]; float x58; char p5c[0x84 - 0x5c]; float x84; } C;
+typedef struct C { char p[0x58]; float y_in; char p5c[0x84 - 0x5c]; float heading; } C;
 typedef struct A {
     char p[0x18];
     float pos_y;
@@ -26,7 +26,7 @@ typedef struct A {
     B *last_attacker;
     int last_attacker_uid;
     char p5ec[0xe50 - 0x5ec];
-    char xe50[4];
+    char highlight[4];
 } A;
 extern B *sda_m7708;
 extern void SoundSystem_PlayMeleeHitSounds(B *, A *);
@@ -57,7 +57,7 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
     CountAttack__7TacticsFP9Character(a->health, b);
     Character_notify_ai_of_hit(a, b, 0);
     if (a->char_type == 0 || b->char_type == 0) {
-        Highlight_StartFlash(a->xe50);
+        Highlight_StartFlash(a->highlight);
         Character_RumbleShort(sda_m7708);
     }
     if (f7) {
@@ -65,7 +65,7 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
         p[0].a1 = 1;
         p[0].a4 = 1;
         p[1].a3 = 1;
-        if (!f6 && a->pos_y < 2.0f + c->x58) {
+        if (!f6 && a->pos_y < 2.0f + c->y_in) {
             Activities_StartFallLoop(p);
         } else {
             V3 v;
@@ -74,7 +74,7 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
             v.y = 0.0f;
             v.z = 1.5f;
             if (f6) v.y = 1.5f;
-            ang = 3.1415927f + c->x84;
+            ang = 3.1415927f + c->heading;
             vx = v.x;
             s = cos(ang);
             co = sin(ang);

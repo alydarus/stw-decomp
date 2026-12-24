@@ -17,7 +17,7 @@ struct M : MP {
 struct W { int v; };
 struct D { int x0; int x4; void *vt; u8 c[4]; u8 x10; MP m; };
 struct O {
-    void *vt; u16 x4, x6; int x8, xc; u16 x10; F8 flags12; char p13; u8 parts; char p15[0x54 - 0x15]; int taker; char p58[4];
+    void *vt; u16 target_id, uid; int x8, parent; u16 set_control_id; F8 flags12; char p13; u8 parts; char p15[0x54 - 0x15]; int taker; char p58[4];
     D d; char pb0[4]; char part_pos[0x30]; char part_vel[0x120 - 0xe4]; int effect[3]; int sound_id; int sound_def; F8 sound_flags; char p135[3]; int sound_stream;    /* match/pickup.h */
 };
 extern "C" char D_80314708[], D_80316cf0[], D_8032e05c[], D_80316cc4[], D_80316cd0[];
@@ -27,11 +27,11 @@ extern "C" O *__ct__6PickupFv(O *o) {
     int i;
     o->vt = D_80314708;
     o->vt = D_80316cf0;
-    o->x4 = 0;
-    o->x6 = 0;
+    o->target_id = 0;
+    o->uid = 0;
     o->x8 = 0;
-    o->xc = 0;
-    o->x10 = 0;
+    o->parent = 0;
+    o->set_control_id = 0;
     o->flags12.a0 = 1;
     o->flags12.a1 = 1;
     o->vt = D_8032e05c;

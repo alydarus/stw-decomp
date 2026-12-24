@@ -35,7 +35,7 @@ struct Flags236 {
 
 struct Act_800b07f4 {
     ActivityData activity; char p10[0x28 - 0x10];
-    u8 x28;
+    u8 touched_before;
 };
 
 extern "C" void Tactics_KeepAttackersBack(Health *h, u8 on, f32 f);
@@ -50,10 +50,10 @@ extern "C" u8 Activity_ImpactInAir_KeepAttackersBack(Act_800b07f4 *a)
             V4 d = owner->pos - target->pos;
             f32 r = (owner->hit_radius + target->hit_radius) * 0.15f;
             if (r * r > d.mag2()) {
-                if (a->x28) {
+                if (a->touched_before) {
                     Tactics_KeepAttackersBack(&owner->health, 1, 2.0f);
                 }
-                a->x28 = 1;
+                a->touched_before = 1;
             }
         }
     }

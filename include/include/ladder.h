@@ -26,7 +26,7 @@ typedef struct Ladder {
     char *text;                 /* message 800498c0 shows at the foot of the ladder */
     LadderBits fb4;
     char pb5[0xcc - 0xb5];
-    s32 xcc;
+    s32 side;                   /* 0xcc end the player may use: 1 the upper, -1 the lower, 0 either (801d60e4, 801d7a80) */
     f32 x_in, z_in, x_out, z_out;
 } Ladder;
 

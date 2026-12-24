@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x30];
-    f32 x30;
+    f32 yaw;
 } Object_801bfde4;
 
 f32 Ent_POSITION_MARKER_GetYaw(Object_801bfde4 *p) {
-    return p->x30;
+    return p->yaw;
 }

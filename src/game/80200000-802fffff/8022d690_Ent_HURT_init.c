@@ -11,8 +11,8 @@ typedef struct HurtSetup {
 /* a trigger area (801cf764) */
 typedef struct Ent_HURT {
     char p0[0x28];
-    int x28;
-    int x2c;
+    int direction;
+    int once;
     int who;                    /* 0x30 */
     const char *name;
     u32 alliance;
@@ -26,8 +26,8 @@ void Ent_HURT_init(Ent_HURT *self, const HurtSetup *setup, int unused) {
     self->setup.who = setup->who;
     self->setup.name = setup->name;
     self->setup.alliance = setup->alliance;
-    self->x28 = 2;
-    self->x2c = 2;
+    self->direction = 2;
+    self->once = 2;
     self->who = self->setup.who;
     self->name = self->setup.name;
     self->alliance = self->setup.alliance;

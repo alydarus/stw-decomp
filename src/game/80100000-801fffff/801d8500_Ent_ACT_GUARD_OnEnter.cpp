@@ -17,7 +17,7 @@ struct CharacterCalls {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual u8 test();
 };
 struct Ent_TARGET_ACQUIRE_AREA { char p0[0x44]; char characters[0x48]; char *formation_area; };
-struct Ent_ACT_GUARD { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; u8 engaged; u8 at_first; char p56[2]; u8 awake; char p59[3]; float x5c; float x60; char p64[8]; int target; char p70[4]; Ent_TARGET_ACQUIRE_AREA *area; int state; };
+struct Ent_ACT_GUARD { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; u8 engaged; u8 at_first; char p56[2]; u8 awake; char p59[3]; float timer; float delay; char p64[8]; int target; char p70[4]; Ent_TARGET_ACQUIRE_AREA *area; int state; };
 extern "C" char sda_m6630;
 extern "C" char D_8038f4f4[];
 extern "C" void fn_80066840(Ent_TARGET_ACQUIRE_AREA *);
@@ -28,8 +28,8 @@ extern "C" void PathSlots_Release(char *, char *);
 extern "C" void SetActive__4PathFb(char *, int);
 extern "C" void Ent_ACT_GUARD_OnEnter(Ent_ACT_GUARD *order) {
     fn_80066840(order->area);
-    order->x5c = 2.0f + Rng_float(&sda_m6630);
-    order->x60 = 0.0f;
+    order->timer = 2.0f + Rng_float(&sda_m6630);
+    order->delay = 0.0f;
     order->state = 0;
     order->engaged = 0;
     order->at_first = 1;

@@ -44,13 +44,13 @@ typedef struct GameState {
     char pa4[4];
     Effect *killed_effect;    /* "GENERIC_PLAYER_KILLED" (800dae90) */
     u8 killed_effect_played;
-    u8 xad;
+    u8 no_end_screen;
 } GameState;
 typedef struct { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; } SlowDown;    /* 800e18a4 */
 typedef struct { char p[0x112c]; SlowDown slow_down; } Mission;
 typedef struct { char p[0xc]; void *font; } Texts;
 typedef struct { char p[0x3ee0]; Colour text_colour; } EntityManager;
-typedef struct { char p[0x18]; u8 last_level; } GameOptions;
+typedef struct { char p[0x18]; u8 max_level; } GameOptions;
 typedef struct { char p[0x1c]; int checkpoint; } SaveGame;    /* 999: none (800d5fc0) */
 typedef struct { char p[0x109]; u8 x109; } DebugMenu;
 typedef struct { char p[0x10]; f32 real; } Clock;             /* seconds since the last frame */
@@ -174,7 +174,7 @@ extern "C" void GameState_Update(GameState *game) {
         }
         sda_m7068[1] = 1;
         g = &D_80365d8c;
-        if (game->xad == 0 && game->title_text == -1) {
+        if (game->no_end_screen == 0 && game->title_text == -1) {
             EntityManager *entities;
             if (sda_m7508 == 0x1f) {
                 PadList *pads;
@@ -204,7 +204,7 @@ extern "C" void GameState_Update(GameState *game) {
                         else sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_RETRY_NGC, 0));
                     } else {
                         u8 level;
-                        u8 *last = &D_803a7ed0.last_level;
+                        u8 *last = &D_803a7ed0.max_level;
                         level = sda_m7508;
                         *last = MaxByteRef(&level, last);
                         sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_CONTINUE_NGC, 0));

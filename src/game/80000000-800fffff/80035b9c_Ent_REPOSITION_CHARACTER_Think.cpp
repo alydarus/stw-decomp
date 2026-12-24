@@ -36,7 +36,7 @@ struct Order {
     u32 squad_filter;
     int target;
     Actor *entity;
-    f32 x5c;
+    f32 heading;
 };
 extern "C" {
 void Character_SetOrder(Character *, void *, int);
@@ -58,6 +58,6 @@ Actor *EntityManager_get_entity_mapped(void *, int);
 extern "C" void Ent_REPOSITION_CHARACTER_Think(Order *o) {
     if (!o->entity) o->entity = EntityManager_get_entity_mapped(D_8035b330, o->target);
     ((ActivityDataFns &)o->owner->activity.data).Restart();
-    Activities_StartMoveIntoPlace(&o->owner->activity.data, o->entity->v36(), o->x5c);
+    Activities_StartMoveIntoPlace(&o->owner->activity.data, o->entity->v36(), o->heading);
     Finish(o);
 }

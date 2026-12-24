@@ -25,15 +25,15 @@ typedef struct S
   ActivityData base; char p10[0x18 - 0x10];
   Character *target;
   char p1c[4];
-  int x20;
+  int hit_list;
   char p24[0x34 - 0x24];
-  u8 x34;
+  u8 hit_count;
   char p35[3];
-  u8 x38;
-  u8 x39;
-  Bits8 x3a;
+  u8 landed;
+  u8 blocked;
+  Bits8 flags3a;
   char p3b[0x4c - 0x3b];
-  int x4c;
+  int object_ids;
 } S;
 extern int D_80351b98[];
 extern Mtx D_803cc428;
@@ -89,9 +89,9 @@ void Act24_JumpAttack_test_hits(S *s)
   {
     WeaponVolume_world_points(&s->base.owner->weapon_kind, bone, &v, GetBone(s->base.owner, bone));
   }
-  CombatActivity_HitObjects(&s->x4c, s->base.owner, &v);
+  CombatActivity_HitObjects(&s->object_ids, s->base.owner, &v);
   t = 0;
-  if (s->target && s->x3a.b4)
+  if (s->target && s->flags3a.b4)
   {
     t = s->target;
   }
@@ -104,7 +104,7 @@ void Act24_JumpAttack_test_hits(S *s)
   {
     return;
   }
-  if (fn_80023f6c(&s->x20, t))
+  if (fn_80023f6c(&s->hit_list, t))
   {
     return;
   }
@@ -119,7 +119,7 @@ void Act24_JumpAttack_test_hits(S *s)
       return;
     }
   }
-  if (s->x34 >= 5)
+  if (s->hit_count >= 5)
   {
     return;
   }
@@ -127,10 +127,10 @@ void Act24_JumpAttack_test_hits(S *s)
   {
     return;
   }
-  HitList_Add(&s->x20, t);
+  HitList_Add(&s->hit_list, t);
   if (Character_IsWeaponClash(t, s->base.owner) != 0)
   {
-    s->x38++;
+    s->landed++;
     Character_PlayWeaponClashSound(s->base.owner, t);
     {
       Bits8 *f = &t->activity.data.flags.byte.hi;
@@ -149,12 +149,12 @@ void Act24_JumpAttack_test_hits(S *s)
     int r = Character_TakeMeleeHit(t, s->base.owner, 0);
     if (0 == r)
     {
-      s->x38++;
+      s->landed++;
     }
     else
       if (r == 2)
     {
-      s->x39++;
+      s->blocked++;
     }
   }
 }

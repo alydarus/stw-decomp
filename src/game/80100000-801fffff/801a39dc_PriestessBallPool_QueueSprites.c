@@ -5,8 +5,8 @@
 typedef struct { f32 x, y, z; } V_801a39dc;
 /* DistanceFade_Update reads +4 and +8 of its first argument and writes +0 */
 typedef struct { f32 x0, x4, x8; } T_801a39dc;
-typedef struct { char p0[0x10]; V_801a39dc *x10; char p14[0x1a64 - 0x14]; T_801a39dc x1a64; } P_801a39dc;
-typedef struct { char p0[8]; int x8; char pc[4]; P_801a39dc **x10; } O_801a39dc;
+typedef struct { char p0[0x10]; V_801a39dc *position; char p14[0x1a64 - 0x14]; T_801a39dc distance_fade; } P_801a39dc;
+typedef struct { char p0[8]; int used; char pc[4]; P_801a39dc **items; } O_801a39dc;
 typedef struct { char p0[0x1c]; V_801a39dc x1c; } G_801a39dc;
 
 extern G_801a39dc D_803849c8;
@@ -15,14 +15,14 @@ u8 DistanceFade_Update(T_801a39dc *, V_801a39dc *, V_801a39dc *);
 void PriestessBall_QueuePages(P_801a39dc *);
 
 static inline u8 test_801a39dc(P_801a39dc *p) {
-    return DistanceFade_Update(&p->x1a64, PriestessBall_GetPosition(p), &D_803849c8.x1c);
+    return DistanceFade_Update(&p->distance_fade, PriestessBall_GetPosition(p), &D_803849c8.x1c);
 }
 
 void PriestessBallPool_QueueSprites(O_801a39dc *o) {
     int i;
-    for (i = 0; i < o->x8; i++) {
-        if (test_801a39dc(o->x10[i])) {
-            PriestessBall_QueuePages(o->x10[i]);
+    for (i = 0; i < o->used; i++) {
+        if (test_801a39dc(o->items[i])) {
+            PriestessBall_QueuePages(o->items[i]);
         }
     }
 }

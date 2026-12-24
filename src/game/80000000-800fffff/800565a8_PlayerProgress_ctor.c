@@ -31,7 +31,7 @@ typedef struct PlayerProgress {
     char p2e8[0x2f4 - 0x2e8];
     int arrow_effect;
 } PlayerProgress;
-typedef struct Settings { char p0[0x20]; u8 x20; u8 x21; } Settings;
+typedef struct Settings { char p0[0x20]; u8 health_points; u8 power_points; } Settings;
 extern Settings D_803a7b14;
 extern f32 sda_m7704;    /* factor on the damage the player takes (8004dedc) */
 extern void ScoreCounters_ctor(StatCounters *);
@@ -49,8 +49,8 @@ PlayerProgress *PlayerProgress_ctor(PlayerProgress *p, struct Character *owner)
     Score_Reset(score);
     PlayerProgress_InitScaleTables(p);
     ProgressionTable_Load(&p->level);
-    p->level.max_health += D_803a7b14.x20 * 133 / 10;
-    if (D_803a7b14.x21 == 10) p->level.max_power += 100;
+    p->level.max_health += D_803a7b14.health_points * 133 / 10;
+    if (D_803a7b14.power_points == 10) p->level.max_power += 100;
     sda_m7704 = 1.0f;
     p->timers[0] = 0.0f;
     p->timers[1] = 0.0f;

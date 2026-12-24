@@ -54,7 +54,7 @@ struct S {
     V4 pos;
     G *camera;
     char p24[2];
-    bool b26; u8 b27;
+    bool disturbed; u8 hold_offset;
     V4 dir;
     f32 arm_dist, arm_height;
     char p40[0xec - 0x40];
@@ -91,7 +91,7 @@ extern "C" void LeashEye_Update(S *s, const In *in, V4 *out) {
     out->y = s->pos.y;
     out->z = s->pos.z;
     out->w = s->pos.w;
-    s->b26 = same == 0;
+    s->disturbed = same == 0;
     {
         /* [CP1a] the difference re-reads in->x/y/z through a NON-const pointer (the copies above read through the const one and
            stay available); results as locals, z computed before y (FPR colours) */
@@ -123,8 +123,8 @@ extern "C" void LeashEye_Update(S *s, const In *in, V4 *out) {
     if (s->camera->ba8) LeashEye_update_turn(s, (In *)in, out);
     if (s->f34()) fn_801f1b64(s, (In *)in, out);
     Probe_Update(s->probe, (In *)in, out);
-    if (!s->b26 && s->camera->wall_probe->f14()) s->b27 = 0;
-    else if (s->b26) s->b27 = 1;
+    if (!s->disturbed && s->camera->wall_probe->f14()) s->hold_offset = 0;
+    else if (s->disturbed) s->hold_offset = 1;
     LeashEye_hold_offset(s, (In *)in, out);
     if (D_803a64dc.b69 || s->b184) LeashEye_update_debug_edit(s);
 }

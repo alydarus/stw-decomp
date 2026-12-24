@@ -9,7 +9,7 @@ typedef struct {
     char pd[0x13];
     int frame;
     f32 time;
-    f32 x28;
+    f32 speed;
     char p2c[0x8];
     f32 box_min_x;
     f32 box_min_y;
@@ -30,7 +30,7 @@ void __ct__9RigidBodyFv(Object_800dad1c *p) {
     p->sound_on = 0;
     p->frame = 0;
     p->time = 0.0f;
-    p->x28 = 1.0f;
+    p->speed = 1.0f;
     p->box_min_x = 1e+07f;
     p->box_min_y = 1e+07f;
     p->box_min_z = 1e+07f;

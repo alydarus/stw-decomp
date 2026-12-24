@@ -47,7 +47,7 @@ struct Record {
     char p18[0x10];
     int target;
     char p2c[0x18];
-    int x44;
+    int kind;
 };
 extern "C" Ent_HYDRA_BATTLEMENT *fn_8026d788(char *self, Record **argp) {
     Record *s = *argp;
@@ -55,5 +55,5 @@ extern "C" Ent_HYDRA_BATTLEMENT *fn_8026d788(char *self, Record **argp) {
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_HYDRA_BATTLEMENT(s->x44, loc, s->target);
+    return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_HYDRA_BATTLEMENT(s->kind, loc, s->target);
 }

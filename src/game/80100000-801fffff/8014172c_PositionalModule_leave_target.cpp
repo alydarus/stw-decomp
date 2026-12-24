@@ -8,7 +8,7 @@
      801413c0 and 8013ee14 (include/game/combat_note_ring.h, Xbox 0xc4e50).
    - GC forms manager+8 for the cancel (80141800) and again for the post (8014185c); the posted-types test reads
      +0xd0 from the manager (80141858).
-   - the list at Health+0x48 is an Arr<Fighter *, 6>: base + index with +0x48 kept as displacement (80141784/88).
+   - the list at Health+0x48 is an Arr<Character *, 6>: base + index with +0x48 kept as displacement (80141784/88).
    - Rng_float takes the generator at r13-0x6630 and returns f1 (801417b4..c4). 8020610c forwards r3 to 8007c188,
      which reads and updates one 32-bit word (8007c198/b4) and produces f1 at 8007c1d0.
    - Character +0x310 is Health (character_generated.h). 80141748 skips only the target-dependent part.
@@ -28,11 +28,11 @@ template <class T, int N> struct Arr {
 
 struct HealthView {
     char p0[0x48];
-    Arr<Fighter *, 6> entries;
+    Arr<Character *, 6> entries;
     char p60[0x118 - 0x60];
     u8 count;
 
-    void remove(Fighter *who)
+    void remove(Character *who)
     {
         for (int i = 0; i < 6; i++) {
             if (who == entries[i]) {
@@ -44,7 +44,7 @@ struct HealthView {
     }
 };
 
-struct Fighter {
+struct Character {
     char p0[0x310];
     HealthView health;
 };
@@ -52,9 +52,9 @@ struct Fighter {
 struct PositionalModule {
     char p0[0x28];
     CombatManager *mgr;
-    Fighter *self;
+    Character *self;
     char p30[0xc];
-    Fighter *foe;
+    Character *foe;
     char p40[8];
     u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
     char p49[7];
@@ -84,3 +84,8 @@ extern "C" void PositionalModule_leave_target(PositionalModule *w)
     w->mgr->set_melee_flag(0, 0);
     w->think_timer = 0.0f;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(HealthView, AT(HealthView, entries, Shared_Health, melee) && AT(HealthView, count, Shared_Health, token_count));
+SAME_LAYOUT(Character, AT(Character, health, Shared_Character, health));

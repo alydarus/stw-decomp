@@ -7,13 +7,13 @@
 
 typedef struct Slot16 { char p0[0xc]; int xc; } Slot16;
 typedef struct Handle { Slot16 *x0; char p4[2]; u16 x6; } Handle;
-typedef struct IdPool { char p0[8]; int x8; u16 xc; char pe[0x14 - 0xe]; u8 *x14; } IdPool;
+typedef struct IdPool { char p0[8]; int x8; u16 xc; char pe[0x14 - 0xe]; u8 *used_bits; } IdPool;
 typedef struct O {
-    char p0[0x10]; void *x10;
+    char p0[0x10]; void *position;
     char p14[4]; u8 x18;
-    char p19[0x30 - 0x19]; u16 x30[8];
-    char p40[0x1640 - 0x40]; Handle *x1640[128];
-    char p1840[0x1a40 - 0x1840]; IdPool *x1a40; char tail[0x1a98 - 0x1a44];
+    char p19[0x30 - 0x19]; u16 block[8];
+    char p40[0x1640 - 0x40]; Handle *refs[128];
+    char p1840[0x1a40 - 0x1840]; IdPool *pool; char tail[0x1a98 - 0x1a44];
 } O;
 
 static inline void release(Handle *h)
@@ -23,7 +23,7 @@ static inline void release(Handle *h)
 
 static inline void free_id(IdPool *p, u16 id)
 {
-    p->x14[id >> 3] &= ~(1 << (id & 7));
+    p->used_bits[id >> 3] &= ~(1 << (id & 7));
     p->xc = id;
     p->x8--;
 }
@@ -32,11 +32,11 @@ extern "C" void PriestessBall_Release(O *o)
 {
     int i;
     for (i = 0; i < 128; i++) {
-        release(o->x1640[i]);
+        release(o->refs[i]);
     }
     for (i = 0; i < 8; i++) {
-        free_id(o->x1a40, o->x30[i]);
+        free_id(o->pool, o->block[i]);
     }
-    o->x10 = 0;
+    o->position = 0;
     o->x18 = 0;
 }

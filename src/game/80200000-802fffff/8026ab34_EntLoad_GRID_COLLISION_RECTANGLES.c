@@ -4,8 +4,8 @@
  * named in both builds have the same numbers (GC names: 8006901c). */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x4c]; char x4c[0x1c]; char x68[8]; char x70[8]; char x78[8]; char x80[8]; char x88[8]; char x90[0x110 - 0x90]; } Cell;
-typedef struct { char p[0x38]; int x38; int x3c; char p40[4]; int x44; int x48; int x4c; unsigned int x50; int x54; } R;
+typedef struct { char p[0x4c]; char boxes[0x1c]; char kind0_boxes[8]; char kind0_bands[8]; char kind1_boxes[8]; char kind1_bands[8]; char kind8_boxes[8]; char kind15_boxes[0x110 - 0x90]; } Cell;
+typedef struct { char p[0x38]; int cell_x; int cell_z; char p40[4]; int boxes; int count; int kind; unsigned int has_kind; int is_band; } R;
 typedef struct { char p[0x38]; char *data; } G;
 extern Cell (*sda_m7538)[40];
 extern void fn_80272338(char *, char *, int, int);
@@ -13,26 +13,26 @@ extern void fn_80272344(char *, char *, int, int);
 extern void fn_80272350(char *, char *, int, int);
 void *fn_8026ab34(G *g, R **pr) {
     R *r = *pr;
-    if (r->x50) {
-        int one = r->x54 == 1;
-        switch (r->x4c) {
+    if (r->has_kind) {
+        int one = r->is_band == 1;
+        switch (r->kind) {
         case 0:
-            if ((u8)one) fn_80272338(sda_m7538[r->x38][r->x3c].x70, g->data + r->x44, r->x48, 0);
-            else fn_80272344(sda_m7538[r->x38][r->x3c].x68, g->data + r->x44, r->x48, 0);
+            if ((u8)one) fn_80272338(sda_m7538[r->cell_x][r->cell_z].kind0_bands, g->data + r->boxes, r->count, 0);
+            else fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind0_boxes, g->data + r->boxes, r->count, 0);
             break;
         case 1:
-            if ((u8)one) fn_80272338(sda_m7538[r->x38][r->x3c].x80, g->data + r->x44, r->x48, 0);
-            else fn_80272344(sda_m7538[r->x38][r->x3c].x78, g->data + r->x44, r->x48, 0);
+            if ((u8)one) fn_80272338(sda_m7538[r->cell_x][r->cell_z].kind1_bands, g->data + r->boxes, r->count, 0);
+            else fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind1_boxes, g->data + r->boxes, r->count, 0);
             break;
         case 8:
-            fn_80272344(sda_m7538[r->x38][r->x3c].x88, g->data + r->x44, r->x48, 0);
+            fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind8_boxes, g->data + r->boxes, r->count, 0);
             break;
         case 0xf:
-            fn_80272344(sda_m7538[r->x38][r->x3c].x90, g->data + r->x44, r->x48, 0);
+            fn_80272344(sda_m7538[r->cell_x][r->cell_z].kind15_boxes, g->data + r->boxes, r->count, 0);
             break;
         }
     } else {
-        fn_80272350(sda_m7538[r->x38][r->x3c].x4c, g->data + r->x44, r->x48, 0);
+        fn_80272350(sda_m7538[r->cell_x][r->cell_z].boxes, g->data + r->boxes, r->count, 0);
     }
     return 0;
 }

@@ -20,7 +20,7 @@ struct RangeEntry;
 /* r13-0x70d8: 800dc984 reads only its first word, the base of 0x20-byte range entries */
 struct Ranges { RangeEntry *x0; };
 struct Handles { char p0[8]; void *x8; };
-struct Mgr { char p0[0x188]; Handles x188; };
+struct Mgr { char p0[0x188]; Handles world_fires; };
 struct Entry {
     char p0[0x20];
     int frame;
@@ -83,7 +83,7 @@ extern "C" u8 *Ent_KICKABLE_Load(O *o, u8 *p) {
     if (o->state == 1) {
         if (o->fire != -1) switch (o->kind) {
         case 0:
-            WorldFires_Stop(&D_804792c0->x188, o->fire);
+            WorldFires_Stop(&D_804792c0->world_fires, o->fire);
             o->fire = -1;
             break;
         }

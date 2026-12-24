@@ -1,8 +1,8 @@
 /* StopwatchDisplay_Update @ 800c911c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; shape of the Xbox function 0x189790)
  * Clock display of the HUD: unless the text handle x18 is -1, rotates b = (7, -17) by x10 * 2 * pi / 256 (wrapped to
  * 2 pi), writes p + r and p - r (p from the screen origin D_8038d1b4 +0x14/+0x16, +60) into the next two pool slots
- * (life word x8 << 16 | xc, flag x10 and x10 + 0x80), steps x10, formats minutes:seconds of x14->x24 (minutes capped
- * at 99), picks the colour (red flash, x55 orange, else grey; alpha 128 * the global fade +0x1c60), frees the old text
+ * (life word x8 << 16 | xc, flag x10 and x10 + 0x80), steps x10, formats minutes:seconds of x14->left (minutes capped
+ * at 99), picks the colour (red flash, blinking orange, else grey; alpha 128 * the global fade +0x1c60), frees the old text
  * (TextManager_RemoveText) and draws the new one (Font_PrintText).
  * Evidence:
  *  - Strip {x0 block table, x4 first vertex} is the 8-byte vertex range every HUD component starts with: the init
@@ -38,7 +38,7 @@ struct S2 { int w, h; };
 struct Ent { f32 x, y, z; u32 size; };
 struct Blk { Ent e[16]; C4 uv[16]; C4 colour[16]; u8 angle[16]; };
 struct Hd { Blk *block; u16 pad; u16 first; Ent *at(u32 i) { return &(&block->e[first])[i]; } };
-struct Tm { char p0[0x24]; f32 x24; f32 x28; char p2c[0x55 - 0x2c]; u8 x55; };
+struct Tm { char p0[0x24]; f32 left; f32 flash_threshold; char p2c[0x55 - 0x2c]; u8 blinking; };
 struct Strip { Hd *x0; u32 x4; };
 static inline Hd *blk(Strip *s) { return &s->x0[s->x4 >> 4]; }
 static inline u32 blk_first(Strip *s) { return (s->x4 >> 4) * 16; }
@@ -79,7 +79,7 @@ void StopwatchDisplay_Update(O *o) {
     h->at(i)->size = o->x8 << 16 | o->xc;
     (&h->block->angle[h->first])[i] = o->hand_angle + 0x80;
     o->hand_angle++;
-    u32 t = o->stopwatch->x24;
+    u32 t = o->stopwatch->left;
     u32 mn = t / 60;
     u32 sc = t - mn * 60;
     if (mn > 99) mn = 99;
@@ -89,13 +89,13 @@ void StopwatchDisplay_Update(O *o) {
     S2 sz = { 100, 20 };
     Tm *tm = o->stopwatch;
     bool flash;
-    if (tm->x24 < tm->x28) flash = true;
-    else if (tm->x55) flash = (int)(tm->x24 * 2.0f) & 1;
+    if (tm->left < tm->flash_threshold) flash = true;
+    else if (tm->blinking) flash = (int)(tm->left * 2.0f) & 1;
     else flash = false;
     C4 col;
     if (flash) {
         col.set(0x80, 0, 0, D_8047877c->alpha);
-    } else if (tm->x55) {
+    } else if (tm->blinking) {
         col.set(0xff, 0x30, 0x30, D_8047877c->alpha);
     } else {
         col.set(0x80, 0x80, 0x80, D_8047877c->alpha);

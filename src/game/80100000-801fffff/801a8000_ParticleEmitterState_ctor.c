@@ -4,25 +4,25 @@
 
 typedef struct {
     char p0[0x8];
-    f32 x8;
-    f32 xc;
-    f32 x10;
+    f32 corner_x;
+    f32 corner_y;
+    f32 corner_z;
     char p14[0x4];
-    f32 x18;
-    f32 x1c;
-    f32 x20;
+    f32 size_x;
+    f32 size_y;
+    f32 size_z;
     char p24[0x8];
-    int x2c;
-    int x30;
+    int pos;
+    int pairs;
 } Object_801a8000;
 
 void ParticleEmitterState_ctor(Object_801a8000 *p) {
-    p->x8 = 0.0f;
-    p->xc = 0.0f;
-    p->x10 = 0.0f;
-    p->x18 = 0.0f;
-    p->x1c = 0.0f;
-    p->x20 = 0.0f;
-    p->x2c = 0;
-    p->x30 = 0;
+    p->corner_x = 0.0f;
+    p->corner_y = 0.0f;
+    p->corner_z = 0.0f;
+    p->size_x = 0.0f;
+    p->size_y = 0.0f;
+    p->size_z = 0.0f;
+    p->pos = 0;
+    p->pairs = 0;
 }

@@ -27,7 +27,7 @@ typedef struct {
 typedef struct { char p0[0xa8]; S *screen; } O;
 typedef struct {
     char p0[0x18];
-    u8 x18;
+    u8 max_level;
     char p19[7];
     u8 sfxVolume, musicVolume, speechVolume, cutsceneVolume;
     u16 xOffset, yOffset;
@@ -35,10 +35,10 @@ typedef struct {
     char p2d[0x1f];
     u8 high_score_levels[7];
     u8 high_score_names[0x15];
-    u8 x68;
+    u8 max_arena;
     u8 master_options[0x19];    /* 8006b3f4 */
-    u8 level_secrets[0x2a];     /* 8017896c */
-    u8 xac[0xe];
+    u8 gallery_pages[0x2a];     /* pages of the gallery, three secrets a level (8017896c); the menu script calls 88.. gallery_page_01.. */
+    u8 level_secrets[0xe];      /* all secrets of a level found; 130.. are level_secrets_01.. there */
 } G;
 extern G D_803a7ed0;
 extern u8 sda_m78f4;
@@ -50,20 +50,20 @@ u8 Frontend_GetFakeBool(O *o, int k);
 u8 *HighScoreNames_At(u8 *a, int i);
 u8 *HighScoreLevels_At(u8 *a, int i);
 u8 *MasterOptions_At(u8 *a, int i);
+u8 *GalleryPages_At(u8 *a, int i);
 u8 *LevelSecrets_At(u8 *a, int i);
-u8 *fn_800f6f60(u8 *a, int i);
 static inline void setName(unsigned int row, int n, u8 v) { HighScoreNames_At(D_803a7ed0.high_score_names, row)[n] = v; }
 static inline void setLevel(unsigned int row, u8 v) { HighScoreLevels_At(D_803a7ed0.high_score_levels, row)[0] = v; }
 static inline void setA(unsigned int i, u8 v) { *MasterOptions_At(D_803a7ed0.master_options, i) = v; }
-static inline void setB(unsigned int i, u8 v) { *LevelSecrets_At(D_803a7ed0.level_secrets, i) = v; }
-static inline void setC(unsigned int i, u8 v) { *fn_800f6f60(D_803a7ed0.xac, i) = v; }
+static inline void setB(unsigned int i, u8 v) { *GalleryPages_At(D_803a7ed0.gallery_pages, i) = v; }
+static inline void setC(unsigned int i, u8 v) { *LevelSecrets_At(D_803a7ed0.level_secrets, i) = v; }
 void Frontend_ReadOptions(O *o) {
     u8 i;
     u8 j;
     u8 k;
     u8 m;
-    D_803a7ed0.x18 = Frontend_GetFakeInt(o, 0x15);
-    D_803a7ed0.x68 = Frontend_GetFakeInt(o, 0x16);
+    D_803a7ed0.max_level = Frontend_GetFakeInt(o, 0x15);
+    D_803a7ed0.max_arena = Frontend_GetFakeInt(o, 0x16);
     D_803a7ed0.sfxVolume = o->screen->sfxVolume;
     D_803a7ed0.musicVolume = o->screen->musicVolume;
     D_803a7ed0.speechVolume = o->screen->speechVolume;

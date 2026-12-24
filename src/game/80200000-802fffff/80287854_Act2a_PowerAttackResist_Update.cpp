@@ -9,11 +9,10 @@
 #define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Character;
-struct Body { char p0[0xc0]; void *power; };
 struct CombatManager {
     u8 x0;
     char p1[0xfc - 1];
-    Body *owner;
+    Character *owner;
     char p100[4];
     char *navigator;
     char *steering;
@@ -25,7 +24,7 @@ struct UnitBase {
     virtual u8 busy();
 };
 struct Character : UnitBase {
-    u16 x4; u16 uid; char p8[0x548 - 8]; CombatManager *combat_mgr; char p54c[0x570 - 0x54c]; Character **group; char p574[0x580 - 0x574]; int count;
+    u16 x4; u16 uid; char p8[0xc0 - 8]; void *power; char pc4[0x548 - 0xc4]; CombatManager *combat_mgr; char p54c[0x570 - 0x54c]; Character **group; char p574[0x580 - 0x574]; int count;
     Character *member(int i) { return group[i]; }
 };
 struct UnitRef {   /* remembers the id, so a recycled unit reads as gone */
@@ -83,9 +82,8 @@ extern "C" void Act2a_PowerAttackResist_Update(S *s) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Body, AT(Body, power, Shared_Character, power));
 SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, owner, Shared_CombatManager, owner) && AT(CombatManager, navigator, Shared_CombatManager, navigator) &&
     AT(CombatManager, steering, Shared_CombatManager, steering));
-SAME_LAYOUT(Character, AT(Character, x4, Shared_Character, x4) && AT(Character, uid, Shared_Character, uid) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
+SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Character, x4, Shared_Character, x4) && AT(Character, uid, Shared_Character, uid) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
     AT(Character, group, Shared_Character, nearby.items) && AT(Character, count, Shared_Character, nearby_count));
 SAME_LAYOUT(S, AT(S, x0, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));

@@ -57,13 +57,13 @@ extern char D_8033E328[];
 extern "C" void Ent_REMOVER_init(void *, int);
 struct Record {
     char p0[0x38];
-    int x38;
+    int delay;
 };
 extern "C" Ent_REMOVER *fn_8026bf10(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_REMOVER *o = new (p) Ent_REMOVER;
-    Ent_REMOVER_init(o, s->x38);
+    Ent_REMOVER_init(o, s->delay);
     return o;
 }

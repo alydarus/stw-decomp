@@ -53,12 +53,12 @@ typedef struct S8027007cb {
     char p3c[0x4];
     int  x40;
     int  x44;
-    int  x48;
+    int  target_acquire_area_id;
 } S8027007cb;
 extern "C" L3_80330320 *EntLoad_PURSUE_AREA(S8027007c *self, S8027007cb **argp) {
     S8027007cb *s = *argp;
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3_80330320 *o = new (p) L3_80330320(s->x48, s->x44);
+    L3_80330320 *o = new (p) L3_80330320(s->target_acquire_area_id, s->x44);
     TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }

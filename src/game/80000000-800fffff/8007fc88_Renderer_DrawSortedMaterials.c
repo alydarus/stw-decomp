@@ -15,9 +15,9 @@ typedef struct { Col c; u8 x4; char p5[3]; M44 m; } Obj;
 typedef struct { int x0; int x4; } Pr;
 typedef struct Node { struct Node *x0; Obj *x4; Pr *x8; } Node;
 typedef struct { Node *x0; char p4[8]; } NL;
-typedef struct { void *x0; char p4[0xc]; void *x10; char p14[4]; u8 x18; char p19; u8 x1a; char p1b; } TE;
+typedef struct { void *positions; char p4[0xc]; void *uv; char p14[4]; u8 has_positions; char p19; u8 has_uv; char p1b; } TE;
 typedef struct { u8 f80 : 1; u8 f40 : 1; u8 f20 : 1; u8 rest : 5; } BF;
-typedef struct { char p0[0x84]; int x84; float x88; u8 x8c, x8d, x8e, x8f; float x90; float x94; float x98; char p9c[4]; int xa0; int xa4; BF xa8; } Pan;
+typedef struct { char p0[0x84]; int text_id; float size; u8 r, g, b, a; float x; float y; float z; char p9c[4]; int width; int time; BF flags; } Pan;
 typedef struct { char p0[0x116]; u8 x116; u8 x117; u8 x118; u8 x119; } Fl;
 extern Lay D_803662e4[];
 extern NL D_80367224[];
@@ -164,9 +164,9 @@ void Renderer_DrawSortedMaterials(void) {
         }
         if (*pv == 0) e = &sda_m7428[sda_m7424 - 1];
         else e = &sda_m7428[(((char *)*pv - D_803669c4) / 32) - 4];
-        if (e->x1a) t1 = e->x10;
+        if (e->has_uv) t1 = e->uv;
         else t1 = 0;
-        if (e->x18) t0 = e->x0;
+        if (e->has_positions) t0 = e->positions;
         else t0 = 0;
         GXClearVtxDesc();
         GXSetVtxAttrFmt(0, 9, 1, 3, 0);
@@ -225,23 +225,23 @@ void Renderer_DrawSortedMaterials(void) {
     if (D_803a64dc.x117) {
         if (!sda_m7400) {
             Pan *p = &D_803846f0;
-            p->xa8.f80 = 0;
-            p->x90 = 10.0f;
-            p->x94 = 10.0f;
-            p->x84 = -1;
-            p->x8c = 0x7f;
-            p->x8d = 0x7f;
-            p->x8e = 0x7f;
-            p->x8f = 0x80;
-            p->xa4 = 0x1e;
-            p->x98 = 0.0f;
-            p->x88 = 15.0f;
-            p->xa0 = sda_m7ff4;
-            p->xa8.f20 = 0;
-            p->xa8.f40 = 1;
-            p->x90 = 10.0f;
-            p->x94 = 410.0f;
-            p->xa4 = 0x3c;
+            p->flags.f80 = 0;
+            p->x = 10.0f;
+            p->y = 10.0f;
+            p->text_id = -1;
+            p->r = 0x7f;
+            p->g = 0x7f;
+            p->b = 0x7f;
+            p->a = 0x80;
+            p->time = 0x1e;
+            p->z = 0.0f;
+            p->size = 15.0f;
+            p->width = sda_m7ff4;
+            p->flags.f20 = 0;
+            p->flags.f40 = 1;
+            p->x = 10.0f;
+            p->y = 410.0f;
+            p->time = 0x3c;
             __register_global_object(p, __dt__4LineFv, D_803846e4);
             sda_m7400 = 1;
         }

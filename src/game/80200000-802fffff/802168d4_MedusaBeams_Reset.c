@@ -2,15 +2,15 @@
 #include "match/ctx.h"
 typedef struct S802168d4 {
     char p0[0x14];
-    int x14;
+    int used;
     char p18[0x4];
-    void *x1c;
+    void *items;
 } S802168d4;
 void MedusaBeamEffect_Reset(void *);
 void MedusaBeams_Reset(S802168d4 *p) {
     int i;
-    for (i = 0; i < p->x14; i++) {
-        MedusaBeamEffect_Reset(((void **)p->x1c)[i]);
+    for (i = 0; i < p->used; i++) {
+        MedusaBeamEffect_Reset(((void **)p->items)[i]);
     }
-    p->x14 = 0;
+    p->used = 0;
 }

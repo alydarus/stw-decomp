@@ -11,10 +11,10 @@ typedef struct {
     char p6[0x1c - 6];
     u8 active;
     char p1d[0x48 - 0x1d];
-    u32 x48;
-    u32 x4c;
+    u32 triggerDelay;
+    u32 removeDelay;
     char p50[0x64 - 0x50];
-    void *x64;
+    void *pendingArg;
     f32 start_time;
 } Ent_SPATIAL_TRIGGER;
 
@@ -29,12 +29,12 @@ extern void EntityManager_trigger(EntityManager *manager, u16 id, Ent_SPATIAL_TR
 
 void Ent_SPATIAL_TRIGGER_OnExplosion(Ent_SPATIAL_TRIGGER *trigger) {
     if (trigger->active == 0) {
-        if (trigger->x48 != 0) {
-            trigger->x64 = trigger;
+        if (trigger->triggerDelay != 0) {
+            trigger->pendingArg = trigger;
         } else {
             EntityManager_trigger(&D_8035b330, trigger->id, trigger);
         }
-        if (trigger->x48 != 0 || trigger->x4c != 0) {
+        if (trigger->triggerDelay != 0 || trigger->removeDelay != 0) {
             fn_80066840(trigger);
             trigger->start_time = D_8035b330.time;
         }

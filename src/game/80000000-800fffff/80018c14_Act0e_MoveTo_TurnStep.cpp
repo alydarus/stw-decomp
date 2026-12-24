@@ -9,12 +9,12 @@ typedef float f32;
 struct Character;
 struct OwnActivity {
     ActivityData base; char p10[0x21 - 0x10];
-    u8 x21;
+    u8 smooth_turn;
 };
 extern "C" void Character_TurnStep(Character *, u8, f32);
 extern "C" void Character_TurnStepSmooth(Character *, u8, f32);
 /* turns the owner by one step; caller 800183d4 passes the angle */
 extern "C" void TurnStep__12Act0e_MoveToFf(OwnActivity *a, f32 turn) {
-    if (a->x21) Character_TurnStepSmooth(a->base.owner, 1, turn);
+    if (a->smooth_turn) Character_TurnStepSmooth(a->base.owner, 1, turn);
     else Character_TurnStep(a->base.owner, 1, turn);
 }

@@ -20,11 +20,11 @@ struct Operator {
     char p0[0x28];
     Brain *brain;
     char p2c[0xc];
-    s16 x38;
+    s16 priority;
     char p3a[0x22];
     int x5c;
     char p60[0x98];
-    int xf8;
+    int victim;
     char pfc[0x20];
     int state;
 };
@@ -47,8 +47,8 @@ extern "C" void GrabModule_RunState(Operator *o) {
     case 3:
         if (((Unit *)o->brain->unit)->Moving()) {
             o->state = 0;
-            o->xf8 = 0;
-            o->x38 = 0;
+            o->victim = 0;
+            o->priority = 0;
             o->x5c = 0;
         }
         break;

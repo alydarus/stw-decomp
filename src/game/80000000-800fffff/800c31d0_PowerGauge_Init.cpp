@@ -83,7 +83,7 @@ static inline f32 My_sqrtf(f32 x) {
     return x;
 }
 struct Row {
-    Slot *slot; u32 idx; char p8[8]; Pos pos; u32 piece_width; f32 radius; u32 full_level, threshold, level; f32 x28; u32 glow_width; u8 x30, x31, x32;
+    Slot *slot; u32 idx; char p8[8]; Pos pos; u32 piece_width; f32 radius; u32 full_level, threshold, level; f32 step_time; u32 glow_width; u8 glow, glow_size, flash;
     /* block of vertex k of this row; k becomes the index in that block */
     Slot *at(u32 &k) { k += idx; u32 q = k >> 4; k -= q * 16; return &slot[q]; }
 };
@@ -166,11 +166,11 @@ void PowerGauge_Init(Row *o, Slot **tab, int first, u32 idx)
     s->pos(j).set(x, y, 0.0f);
     s->angle(j).a = 0;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
-    o->x28 = sda_m7528;
+    o->step_time = sda_m7528;
     o->radius = My_sqrtf((f32)(o->piece_width * o->piece_width) / 2.0f);
     o->threshold = PowerState_get_meter_threshold(((void *)sda_m7708->power));
     o->full_level = o->threshold * 4 / 3;
     o->level = PowerState_get_meter(((void *)sda_m7708->power));
-    if (o->level >= o->threshold) { o->x30 = 0x20; o->x31 = 0x40; } else { o->x30 = 0; o->x31 = 0; }
-    o->x32 = 0;
+    if (o->level >= o->threshold) { o->glow = 0x20; o->glow_size = 0x40; } else { o->glow = 0; o->glow_size = 0; }
+    o->flash = 0;
 }

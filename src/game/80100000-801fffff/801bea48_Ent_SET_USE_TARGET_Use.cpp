@@ -60,19 +60,19 @@ extern "C" void PlayerProgress_UseKey(void *);
 extern "C" void EntityManager_trigger(void *, int, void *);
 extern "C" void fn_80066840(void *);
 struct O {
-    char p[0x78]; int x78; char q[4]; int x80; char r[0x9c - 0x84]; TT *user; unsigned state; float start; char s[4]; u8 xac; 
+    char p[0x78]; int key_rule; char q[4]; int refused_target; char r[0x9c - 0x84]; TT *user; unsigned state; float start; char s[4]; u8 without_shot; 
 };
 extern "C" void Ent_SET_USE_TARGET_Use(O *o, VO *a, u8 b) {
     TT *t;
     if (o->state != 0 || !fn_80066434(o)) return;
     t = a->g();
     if (t->char_type == 0) {
-        int k = PlayerProgress_GetKeys(t->progress) ? (o->x78 == 11) : (o->x78 == 10);
-        if (k) { EntityManager_trigger(&D_8035b330, o->x80, t); return; }
+        int k = PlayerProgress_GetKeys(t->progress) ? (o->key_rule == 11) : (o->key_rule == 10);
+        if (k) { EntityManager_trigger(&D_8035b330, o->refused_target, t); return; }
     }
-    if (o->x78 == 10) PlayerProgress_UseKey(t->progress);
+    if (o->key_rule == 10) PlayerProgress_UseKey(t->progress);
     o->user = t;
-    o->xac = b;
+    o->without_shot = b;
     o->start = D_8035b330.x40;
     o->state = 1;
     fn_80066840(o);

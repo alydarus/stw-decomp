@@ -81,7 +81,7 @@ struct Q {
     virtual void d72();
     virtual void f73(S *);
 };
-struct P { char p[0x38]; int x38, x3c, x40, x44, x48; char p4c[4]; int x50; int kind; float x58; };
+struct P { char p[0x38]; int max_alive, total_limit, batch, first_mode, trigger; char p4c[4]; int ids; int kind; float delay_seconds; };
 struct O { char p[0x38]; int data; };
 extern "C" {
 extern float sda_m8000;
@@ -109,13 +109,13 @@ extern "C" Q *fn_80269904(O *o, P **pp) {
     int t = p->kind;
     Q *q;
     S s;
-    s.a = p->x38;
-    s.b = p->x3c;
-    s.c = p->x40;
-    s.d = __cvt_fp2unsigned(p->x58 * sda_m8000);
-    s.e = p->x44;
-    s.f = o->data + p->x50;
-    s.g = p->x48;
+    s.a = p->max_alive;
+    s.b = p->total_limit;
+    s.c = p->batch;
+    s.d = __cvt_fp2unsigned(p->delay_seconds * sda_m8000);
+    s.e = p->first_mode;
+    s.f = o->data + p->ids;
+    s.g = p->trigger;
     q = 0;
     switch (t) {
     case 0: {

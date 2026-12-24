@@ -24,14 +24,14 @@ struct Activity {
     Character *owner; int id;
     virtual void d0();
     Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
-    char p10[4]; float x14; char p18[4]; int x1c; u8 x20, x21; char p22[2]; int x24;
+    char p10[4]; float arrive_distance_sq; char p18[4]; int move_clip; u8 x20, smooth_turn; char p22[2]; int move_state;
 };
 extern "C" int sda_m6630;
 extern "C" int Rng_int(void *, int);
 extern "C" float Rng_float(void *);
 extern "C" void Arrive__12Act0e_MoveToFv(Activity *);
 struct Act0e_MoveTo : Activity {
-    float x28; char p2c[8]; float x34, x38;
+    float distance_sq; char p2c[8]; float start_delay, x38;
     Act0e_MoveTo(Character *o, int id, int st, u8 a, u8 b, float r, float r2);
     virtual void d0();
 };
@@ -43,9 +43,9 @@ Act0e_MoveTo::Act0e_MoveTo(Character *o, int id, int st, unsigned char a, unsign
     if (r > 0.1f) o->steer_radius_sq = r * r;
     else o->steer_radius_sq = 0.1f * 0.1f;
     if (r2 < 0.1f) r2 = 0.1f;
-    x14 = r2 * r2;
+    arrive_distance_sq = r2 * r2;
     x20 = a;
-    x21 = b;
+    smooth_turn = b;
     x38 = 0.0f;
     alt = 0x184;
     if (st == 0x14) alt = 0x15;
@@ -59,17 +59,17 @@ Act0e_MoveTo::Act0e_MoveTo(Character *o, int id, int st, unsigned char a, unsign
     {
         float dz = o->v2e4.z - o->v.z;
         float dx = o->v2e4.x - o->v.x;
-        x28 = dx * dx + dz * dz;
+        distance_sq = dx * dx + dz * dz;
     }
-    if (x28 <= r * r || x28 <= x14) Arrive__12Act0e_MoveToFv(base);
+    if (distance_sq <= r * r || distance_sq <= arrive_distance_sq) Arrive__12Act0e_MoveToFv(base);
     else if (cur != s && cur != alt) {
-        x34 = o->stats->walk_start_delay;
-        if (x34 > 0.0f) {
-            x34 = x34 * Rng_float(&sda_m6630);
-            x24 = 0;
-        } else x24 = 1;
-    } else base->x24 = 4;
-    x1c = s;
+        start_delay = o->stats->walk_start_delay;
+        if (start_delay > 0.0f) {
+            start_delay = start_delay * Rng_float(&sda_m6630);
+            move_state = 0;
+        } else move_state = 1;
+    } else base->move_state = 4;
+    move_clip = s;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

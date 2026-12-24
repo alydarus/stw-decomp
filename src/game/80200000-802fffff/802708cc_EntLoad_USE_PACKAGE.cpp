@@ -37,53 +37,53 @@ static const char *const pre_8030daf8[] = {
 };
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
-struct S { char p0[0x38]; void *x38; float x3c, x40, x44; void *x48; int x4c; float x50; };
+struct S { char p0[0x38]; void *trigger_id; float x, y, z; void *entity_id; int place_id; float duration; };
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_USE_PACKAGE : EntityInterface {
-    V4 x14;
-    u8 x24;
-    void *x28;
-    int x2c;
+    V4 position;
+    u8 triggerEntity;
+    void *entityId;
+    int placeId;
     char p30[0x14];
-    float x44;
-    float x48;
-    u8 x4c;
-    u8 x4d;
+    float duration;
+    float remaining;
+    u8 use_animation;
+    u8 duration_set;
     char p4e[6];
     Ent_USE_PACKAGE() {}
     void init(S *s) {
         void *p;
         bool f;
         V4 t;
-        p = s->x48;
+        p = s->entity_id;
         f = false;
         if (p == 0) {
             t.x = 0.0f;
             t.y = t.x;
             t.z = t.x;
             f = true;
-            p = s->x38;
+            p = s->trigger_id;
         } else {
-            t.x = s->x3c;
-            t.y = s->x40;
-            t.z = s->x44;
+            t.x = s->x;
+            t.y = s->y;
+            t.z = s->z;
         }
         int k;
         float r;
-        k = s->x4c;
-        r = s->x50;
-        x14.x = t.x;
-        x14.y = t.y;
-        x14.z = t.z;
-        x14.w = t.w;
-        x28 = p;
-        x24 = f;
-        x44 = r;
-        x4c = (r == 0.0f);
-        x4d = 0;
-        x48 = 0.0f;
-        x2c = k;
+        k = s->place_id;
+        r = s->duration;
+        position.x = t.x;
+        position.y = t.y;
+        position.z = t.z;
+        position.w = t.w;
+        entityId = p;
+        triggerEntity = f;
+        duration = r;
+        use_animation = (r == 0.0f);
+        duration_set = 0;
+        remaining = 0.0f;
+        placeId = k;
     }
     virtual ~Ent_USE_PACKAGE();
 };

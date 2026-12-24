@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V4;
 typedef struct { V4 pos; int t; int a, b, c, d, e; } S;
-typedef struct { char p[0xc]; float px, py, pz; char p18[0x20]; void *x38; char p3c[4]; int x40; float f44; char p48[4]; int x4c; int x50; int x54; int x58; int x5c; } P;
+typedef struct { char p[0xc]; float px, py, pz; char p18[0x20]; void *x38; char p3c[4]; int x40; float f44; char p48[4]; int clip; int model; int flame_part_a; int flame_part_c; int flame_part_b; } P;
 typedef struct { char p[0x38]; int x38; int x3c; } O;
 extern char D_8033e328[], D_8030daf8[];
 extern void *Memory_Alloc(int, char *, char *, int, int);
@@ -25,11 +25,11 @@ void *EntLoad_FLAMMABLE_AREA(O *o, const P **pp) {
     }
     s.pos.w = w;
     s.t = __cvt_fp2unsigned(p->f44);
-    s.a = p->x54;
-    s.b = p->x5c;
-    s.c = p->x58;
-    s.d = p->x50;
-    s.e = o->x3c + p->x4c;
+    s.a = p->flame_part_a;
+    s.b = p->flame_part_b;
+    s.c = p->flame_part_c;
+    s.d = p->model;
+    s.e = o->x3c + p->clip;
     Ent_FLAMMABLE_AREA_Setup(x, &s);
     TriggerArea_set_x3c_x40(x, p->x38, o->x38 + p->x40);
     return x;

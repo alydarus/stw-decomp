@@ -8,7 +8,7 @@ void Ent_LADDER_start_climb(Ladder *ladder, Climber *c) {
     s32 zero;
     f32 vel_w;    /* ORIGINAL READS UNSET VALUE: the only caller 801d7838 loads no float; the DOL stores a never-written f2 */
     if (c->mount.b80) speed = sda13_m7d1c; else speed = -sda13_m7d1c;
-    if (c->char_type == 0) ladder->xcc = 0;
+    if (c->char_type == 0) ladder->side = 0;
     c->vel_x = 0.0f;
     c->vel_y = speed;
     c->vel_z = 0.0f;

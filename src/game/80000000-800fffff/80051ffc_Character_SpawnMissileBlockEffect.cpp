@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 #include "match/anim_clip.h"
 /* Computes five world points; when the body (or its partner) has kind 0 it sends either the first point of a second
-   sample or a point `xA8` behind the body, turned by `ang` about y and moved to joint j, to EffectsManager_StartMissileBlockSparks.
+   sample or a point `radius` behind the body, turned by `ang` about y and moved to joint j, to EffectsManager_StartMissileBlockSparks.
    Evidence:
    - character_generated.h and skeleton_generated.h identify +0x5f4, +0x188, +0x18c and the 0x184 animation entries.
    - 8005ac40..54 forwards output and matrix pointers to 8005ac68. It reads r6 (8005ac98..d0) and writes
      five 16-byte rows via r5 (8005ac94, 8005acdc..ad30). 80221d98..b0 reads x/y/z via r4.
    - 80052060..64, 800520f0..f8, 800521a0..a4 and 80052230..38 use signed k without a range check.
      The alternative index comes from +0x5f8 (80052078..8c, 800521b8..cc).
-   - Xbox pair 0xce230: V4(0, 0, -xA8) through the 3-float ctor (0x1ad190), member rot_y(ang) (0x1ada20),
+   - Xbox pair 0xce230: V4(0, 0, -radius) through the 3-float ctor (0x1ad190), member rot_y(ang) (0x1ada20),
      `rel + joint translation` through member operator+ (0x1ad720, writes x/y/z only), operator= (0x1ad6f0).
    - the joint lookup is a method of the body on the Xbox (0x22cf0, called with the body in ECX).
    - 802d17a8 = cos, 802d1d10 = sin; 0.0f checked in the DOL .sdata2.
@@ -53,7 +53,7 @@ struct Rig {
 
 struct Character {
     char p0[0xa8];
-    f32 xA8;
+    f32 radius;
     char pac[0xc4 - 0xac];
     int kind;
     char pc8[0x188 - 0xc8];
@@ -134,7 +134,7 @@ void Character_SpawnMissileBlockEffect(Character *o, f32 ang, Character *p, s8 j
             at.z = again[2];
             at.w = again[3];
         } else {
-            V4 rel(0.0f, 0.0f, -o->xA8);
+            V4 rel(0.0f, 0.0f, -o->radius);
             rel.rot_y(ang);
             Mtx34 *m = o->joint(j);
             at = rel + V4((*m)[0][3], (*m)[1][3], (*m)[2][3]);
@@ -145,6 +145,6 @@ void Character_SpawnMissileBlockEffect(Character *o, f32 ang, Character *p, s8 j
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Character, AT(Character, xA8, Shared_Character, radius) && AT(Character, kind, Shared_Character, char_type) && AT(Character, rig, Shared_Character, anim.skeleton) &&
+SAME_LAYOUT(Character, AT(Character, radius, Shared_Character, radius) && AT(Character, kind, Shared_Character, char_type) && AT(Character, rig, Shared_Character, anim.skeleton) &&
     AT(Character, joints, Shared_Character, anim.bone_matrices) && AT(Character, anim, Shared_Character, anim.clip_id) && AT(Character, b5d0, Shared_Character, flags5d0) &&
     AT(Character, weapon_kind, Shared_Character, weapon_kind) && AT(Character, second_volume_index, Shared_Character, second_volume_index));

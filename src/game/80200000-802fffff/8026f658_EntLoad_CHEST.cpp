@@ -38,11 +38,11 @@ extern "C" u8 Pickup_IsSecretKind(int);    /* returns x >= 0x23; the caller test
 struct Setup {
     Vector4 pos;
     float yaw, use_radius;
-    int kind, pickup, x20;
-    char *x24;
-    int x28;
-    char *x2c;
-    int x30, x34, x38, x3c, first_group, group_count;
+    int kind, pickup, closed_model;
+    char *open_clip;
+    int open_model;
+    char *close_clip;
+    int close_model, opening_entity_id, closing_entity_id, contents_id, first_group, group_count;
 };
 struct Record {
     char p0[0xc];
@@ -50,13 +50,13 @@ struct Record {
     float yaw;
     char p1c[0x44 - 0x1c];
     float use_radius;
-    int x48;
+    int closed_model;
     int p4c;
-    int x50, x54, x58, kind;
+    int open_clip, open_model, opening_entity_id, kind;
     int p60;
-    int pickup, x68, first_group, group_count;
+    int pickup, contents_id, first_group, group_count;
     int p74;
-    int x78, x7c, x80;
+    int close_clip, close_model, closing_entity_id;
 };
 class Ent_CHEST {
 public:
@@ -74,17 +74,17 @@ extern "C" Ent_CHEST *fn_8026f658(Loader *loader, Record **record) {
     s.kind = r->kind;
     s.pickup = r->pickup;
     if (Pickup_IsSecretKind(s.pickup)) sda13_m6ffc++;
-    s.x20 = r->x48;
-    s.x24 = loader->strings + r->x50;
-    s.x28 = r->x54;
-    s.x34 = r->x58;
-    s.x3c = r->x68;
+    s.closed_model = r->closed_model;
+    s.open_clip = loader->strings + r->open_clip;
+    s.open_model = r->open_model;
+    s.opening_entity_id = r->opening_entity_id;
+    s.contents_id = r->contents_id;
     s.group_count = 0;
     s.first_group = r->first_group;
     s.group_count = r->group_count;
-    s.x2c = loader->strings + r->x78;
-    s.x30 = r->x7c;
-    s.x38 = r->x80;
+    s.close_clip = loader->strings + r->close_clip;
+    s.close_model = r->close_model;
+    s.closing_entity_id = r->closing_entity_id;
     o->setup(s);
     return o;
 }

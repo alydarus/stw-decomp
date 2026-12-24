@@ -63,7 +63,7 @@ struct EB {
     virtual void v35();
     virtual V4 *pos();
 };
-struct E : EB { char p4[0x30]; void *health; char p38[0x14]; u8 x4c; char p4d[0x18c - 0x4d]; E *next; };
+struct E : EB { char p4[0x30]; void *health; char p38[0x14]; u8 free_points; char p4d[0x18c - 0x4d]; E *next; };
 struct D0 { char p0[0x28]; float offset_z; char p2c[8]; float travel; };
 struct Skeleton { char p0[0xd0]; D0 *attack1_anim; };
 struct O { char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
@@ -101,7 +101,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
     best = 0;
     bd = 10000.0f;
     for (; e; e = e->next) {
-        if (e->health && e->x4c) {
+        if (e->health && e->free_points) {
             V4 d = *e->pos() - o->owner->pos; V4 *pd = &d;
             float l = d.len2();
             if (l < bd) { bd = l; best = e; }

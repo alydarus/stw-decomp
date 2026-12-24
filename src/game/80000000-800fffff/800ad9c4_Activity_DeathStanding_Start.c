@@ -4,7 +4,7 @@
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef struct { u8 x0; Bits8 x1; } Q;
-typedef struct { ActivityData base; Q x10; } P;
+typedef struct { ActivityData base; Q head_chop; } P;
 extern void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
@@ -43,7 +43,7 @@ void Start__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, Characte
     Character *a;
     int f;
     int id;
-    p->x10.x1.b0 = 0;
+    p->head_chop.x1.b0 = 0;
     p->base.flags.byte.hi.b1 = 0;
     p->base.flags.byte.hi.b3 = 1;
     a = p->base.owner;
@@ -69,7 +69,7 @@ void Start__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, Characte
         }
         if (go) {
             if ((u8)f) {
-                id = NextHeadChopDeathAnimFront(&p->x10);
+                id = NextHeadChopDeathAnimFront(&p->head_chop);
                 SoundSystem_PlayCharacterSound(p->base.owner, 0x21, -1);
             } else {
                 id = NextDeathAnimFront(p);
@@ -77,7 +77,7 @@ void Start__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, Characte
             n = wrap(ang, 6.2831855f);
         } else {
             if ((u8)f) {
-                id = NextHeadChopDeathAnimBack(&p->x10);
+                id = NextHeadChopDeathAnimBack(&p->head_chop);
                 SoundSystem_PlayCharacterSound(p->base.owner, 0x21, -1);
             } else {
                 id = NextDeathAnimBack(p);

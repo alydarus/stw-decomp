@@ -8,6 +8,8 @@
 #ifndef MATCH_CAMERA_ORBIT_H
 #define MATCH_CAMERA_ORBIT_H
 
+#include "match/s90_block.h"
+
 typedef struct OrbitArm {
     f32 dir_x, dir_y, dir_z, dir_w;
     f32 dist;
@@ -21,34 +23,43 @@ typedef struct CameraOrbit {
     u8 stopped[4];              /* 0x0c */
     f32 pos_x, pos_y, pos_z, pos_w;     /* 0x10 */
     struct Camera *camera;      /* 0x20 */
-    u8 x24, x25, x26, x27;
+    u8 x24;                     /* 0 at the start, no reader found */
+    u8 turn_behind_requested;   /* 0x25 801f3228 asks, 801f36a0 turns */
+    u8 disturbed;               /* 0x26 the target or the player has moved the eye in this frame (801f172c, 801f1b04) */
+    u8 hold_offset;             /* 0x27 801f1c34 */
     OrbitArm arm;               /* 0x28 */
     OrbitArm pos_arm;           /* 0x40 */
-    s32 x58;
-    f32 x5c, x60, x64;
-    u8 x68[5];
-    u8 x6d;
-    u8 x6e[0x88 - 0x6e];
-    s32 x88;
-    struct CameraOrbit *x8c;
-    u8 x90, x91;
-    u8 x92[6];
-    u8 x98, x99;
-    u8 x9a[2];
-    f32 x9c[4];
-    u8 xac[0xb4 - 0xac];
-    f32 xb4;
-    u8 xb8[4];
+    /* 0x58 .. 0x98: the LeashTurn of match/camera_state.h */
+    s32 turn_dir;               /* 0x58 1, -1, 0: no turn */
+    f32 turn_step;              /* 0x5c */
+    f32 turn_left;              /* 0x60 */
+    f32 turned;                 /* 0x64 */
+    f32 turn_angle;             /* 0x68 */
+    u8 turn_done;               /* 0x6c */
+    u8 turn_move_started;       /* 0x6d */
+    u8 x6e[2];
+    f32 turn_rate;              /* 0x70 */
+    f32 turn_to_target[4];      /* 0x74 */
+    u8 turn_started;            /* 0x84 */
+    u8 x85[3];
+    s32 turn_target;            /* 0x88 */
+    struct CameraOrbit *turn_owner;     /* 0x8c */
+    u8 turn_quick;              /* 0x90 */
+    s8 turn_slowing;            /* 0x91 */
+    u8 x92[2];
+    f32 turn_slow_factor;       /* 0x94 */
+    S90 spring;                 /* 0x98 801f1e7c */
     f32 pivot_x, pivot_max_x;   /* 0xbc */
     f32 pivot_z, pivot_max_z;
     u8 xcc[0xec - 0xcc];
-    u8 xec[0xf8 - 0xec];
-    f32 xf8;
+    /* 0xec .. 0x170: the Probe of match/camera_probe.h */
+    u8 probe[0xf8 - 0xec];
+    f32 probe_look_height;      /* 0xf8 */
     u8 xfc[0x110 - 0xfc];
     f32 auto_turn;              /* 0x110 */
     f32 auto_distance;          /* 0x114 */
     u8 x118[4];
-    struct CameraOrbit *x11c;
+    struct CameraOrbit *probe_orbit;    /* 0x11c */
     u8 x120[0x138 - 0x120];
     u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;    /* 0x138 */
     u8 x139[0x184 - 0x139];

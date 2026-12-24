@@ -20,8 +20,8 @@ u8 Ent_LADDER_move_user(Stable *s, Rider *r)
     if (r->mount.b40 && r->move.anim != 0x3b) {
         if (!r->mount2.b20) {
             PathSlots_Release(D_8038f4f4, &r->ctl);
-            r->x4fb = 0;
-            r->x4fa = 0;
+            r->path_has_goal = 0;
+            r->path_last_point = 0;
             SetActive__4PathFb(&r->ctl, 0);
             r->ctl.f76.b10 = 0;
             r->ctl.f76.b02 = 0;
