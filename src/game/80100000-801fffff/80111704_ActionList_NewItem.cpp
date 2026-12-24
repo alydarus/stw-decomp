@@ -8,7 +8,7 @@
 
 #pragma exceptions off
 typedef unsigned long size_t;
-void *operator new(size_t, const char *, const char *, int, int);
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -22,8 +22,8 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern char D_80323258[];
 extern char D_8030d4b0[];
-inline void *operator new(size_t s) { return operator new(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-inline void *operator new[](size_t s) { return operator new(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 struct ActionList {
     void **data;

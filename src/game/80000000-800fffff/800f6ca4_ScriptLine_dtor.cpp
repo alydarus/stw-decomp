@@ -4,12 +4,10 @@
    list at +4 is destroyed through 800f6e64; the deleting form frees through 800f43c4. */
 struct ScriptLine;
 extern "C" void __dt__10StringListFv(void *list, short f);
-extern "C" void fn_800f43c4(void *p);
 struct ScriptLine {
     int x0;
     char x4[0x18 - 4];
     ~ScriptLine();
-    static void operator delete(void *p) { fn_800f43c4(p); }
 };
 ScriptLine::~ScriptLine() {
     __dt__10StringListFv(x4, -1);

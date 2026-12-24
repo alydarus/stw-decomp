@@ -3,14 +3,13 @@
 struct V { void *data; struct V *p; };
 extern "C" void SaveQActionList_DestroyItems(V *);
 extern "C" void SaveQActionList_FreeData(V *, void *);
-extern "C" void fn_800f43c4(V *);
 extern "C" V *SaveQActionList_dtor(V *t, short f);
 extern "C" V *SaveQActionList_dtor(V *t, short f) {
     if (t) {
         SaveQActionList_DestroyItems(t);
         if (t->p) SaveQActionList_dtor(t->p, 1);
         SaveQActionList_FreeData(t, t->data);
-        if (f > 0) fn_800f43c4(t);
+        if (f > 0) operator delete(t);
     }
     return t;
 }

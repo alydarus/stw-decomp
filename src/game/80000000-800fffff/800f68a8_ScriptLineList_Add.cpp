@@ -4,8 +4,7 @@
 #include "match/A/ctx_A.h"
 
 typedef unsigned long size_t;
-extern "C" void *gc_core_strings_placement_new(unsigned long, void *);
-inline void *operator new(unsigned long n, void *place) { return gc_core_strings_placement_new(n, place); }
+void *operator new(unsigned long, void *);
 void *operator new(size_t);
 struct ScriptLine { ScriptLine(const ScriptLine &); char d[24]; };
 struct ScriptLineList { ScriptLine *base; ScriptLineList *next; ScriptLineList *owner; unsigned cap; unsigned cnt; ScriptLineList(int); ScriptLine *Add(const ScriptLine &); };

@@ -1,7 +1,6 @@
 /* 800f3ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__6ScriptFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_800f43c4(void *);
 
 /* eleven kinds of list; each has its own destructor function (0x801008bc .. 0x80101054, 0x800f7768) */
 struct List_801008bc { int x0[5]; ~List_801008bc(); };
@@ -30,6 +29,5 @@ struct Script {
     List_80101054 xc8;
     ScriptLineList xdc;
     ~Script();
-    void operator delete(void *p) { fn_800f43c4(p); }
 };
 Script::~Script() {}

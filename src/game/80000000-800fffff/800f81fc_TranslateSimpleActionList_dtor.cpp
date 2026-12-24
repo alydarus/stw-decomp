@@ -13,7 +13,6 @@ struct C {
 
 void TranslateSimpleActionList_DestroyItems(C *);
 extern "C" void TranslateSimpleActionList_FreeData(C *, void *);
-extern "C" void fn_800f43c4(C *);
 
 extern "C" C *TranslateSimpleActionList_dtor(C *block, short releaseBlock) {
     if (block) {
@@ -23,7 +22,7 @@ extern "C" C *TranslateSimpleActionList_dtor(C *block, short releaseBlock) {
         }
         TranslateSimpleActionList_FreeData(block, block->e);
         if (releaseBlock > 0) {
-            fn_800f43c4(block);
+            operator delete(block);
         }
     }
     return block;

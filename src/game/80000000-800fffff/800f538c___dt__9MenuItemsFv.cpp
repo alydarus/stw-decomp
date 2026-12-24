@@ -3,7 +3,6 @@
 //CPP
 #include "match/ctx.h"
 
-extern "C" void fn_800f43c4(void *);
 struct UNI_STRING {
     char *text;
     ~UNI_STRING();    /* 0x80007fb4 */
@@ -16,6 +15,5 @@ struct MenuItems {
     UNI_STRING name;
     WidgetList items;
     virtual ~MenuItems();
-    void operator delete(void *p) { fn_800f43c4(p); }
 };
 MenuItems::~MenuItems() {}

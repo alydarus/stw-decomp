@@ -3,14 +3,13 @@
 struct V { void *data; struct V *p; };
 extern "C" void fn_80100018(V *);
 extern "C" void WidgetList_FreeData(V *, void *);
-extern "C" void fn_800f43c4(V *);
 extern "C" V *__dt__10WidgetListFv(V *t, short f);
 extern "C" V *__dt__10WidgetListFv(V *t, short f) {
     if (t) {
         fn_80100018(t);
         if (t->p) __dt__10WidgetListFv(t->p, 1);
         WidgetList_FreeData(t, t->data);
-        if (f > 0) fn_800f43c4(t);
+        if (f > 0) operator delete(t);
     }
     return t;
 }

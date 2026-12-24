@@ -11,7 +11,6 @@ struct C {
 
 extern "C" void LineWidgetList_DestroyItems(C *);
 extern "C" void LineWidgetList_FreeData(C *, void *);
-extern "C" void fn_800f43c4(C *);
 
 extern "C" C *LineWidgetList_dtor(C *block, short releaseBlock) {
     if (block) {
@@ -21,7 +20,7 @@ extern "C" C *LineWidgetList_dtor(C *block, short releaseBlock) {
         }
         LineWidgetList_FreeData(block, block->e);
         if (releaseBlock > 0) {
-            fn_800f43c4(block);
+            operator delete(block);
         }
     }
     return block;

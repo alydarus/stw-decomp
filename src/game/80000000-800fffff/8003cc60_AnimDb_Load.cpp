@@ -107,7 +107,7 @@ struct Anim {
     }
 };
 struct Db { Anim **anims; u8 *refs; };
-void *operator new(size_t, const char *, const char *, int, int);
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 extern "C" {
 void Memory_Free(void *);
 char *strcpy(char *, const char *);
@@ -1695,8 +1695,8 @@ static inline u32 ReadHeader(PackedFile *f, u32 *nb, u32 *nf) {
     p->Read(&fl, 4);
     return fl;
 }
-inline void *operator new(size_t s) { return operator new(s, D_803147e0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-inline void *operator new[](size_t s) { return operator new(s, D_803147e0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_803147e0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_803147e0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
     if (db->refs[idx] == 0) {
         Anim *a = new Anim;
@@ -1748,7 +1748,7 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
                 sda_m61a0 = 0x20;
                 a->keys = new Quat[bones * 2];
                 sda_m61a0 = align;
-                buf = (Quat *)operator new(bytes, D_803147e0, "anim_db.cpp", 0x1ba, 0x40);
+                buf = (Quat *)Memory_Alloc(bytes, D_803147e0, "anim_db.cpp", 0x1ba, 0x40);
                 file.Read(buf, bytes);
                 for (k = buf; k < buf + bones * frames; k++) {
                     SwapIn(&k->x);

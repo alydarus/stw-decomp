@@ -11,7 +11,6 @@ struct C {
 
 extern "C" void MenuPageList_DestroyItems(C *);
 extern "C" void MenuPageList_FreeData(C *, void *);
-extern "C" void fn_800f43c4(C *);
 
 extern "C" C *MenuPageList_dtor(C *block, short releaseBlock) {
     if (block) {
@@ -21,7 +20,7 @@ extern "C" C *MenuPageList_dtor(C *block, short releaseBlock) {
         }
         MenuPageList_FreeData(block, block->e);
         if (releaseBlock > 0) {
-            fn_800f43c4(block);
+            operator delete(block);
         }
     }
     return block;

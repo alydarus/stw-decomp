@@ -7,7 +7,7 @@
 #pragma exceptions off
 typedef unsigned long size_t;
 typedef unsigned int u32;
-void *operator new(size_t, const char *, const char *, int, int);
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030d4b0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -24,8 +24,8 @@ static const char *emuStreamStateName[5] = {
 };
 extern char D_8033e2e8[];
 extern char D_8030d4b0[];
-inline void *operator new(size_t s) { return operator new(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-inline void *operator new[](size_t s) { return operator new(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 struct SoundStreamList {
     void **data;

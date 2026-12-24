@@ -3,14 +3,13 @@
 struct V { void *data; struct V *p; };
 extern "C" void FormatCardActionList_DestroyItems(V *);
 extern "C" void FormatCardActionList_FreeData(V *, void *);
-extern "C" void fn_800f43c4(V *);
 extern "C" V *FormatCardActionList_dtor(V *t, short f);
 extern "C" V *FormatCardActionList_dtor(V *t, short f) {
     if (t) {
         FormatCardActionList_DestroyItems(t);
         if (t->p) FormatCardActionList_dtor(t->p, 1);
         FormatCardActionList_FreeData(t, t->data);
-        if (f > 0) fn_800f43c4(t);
+        if (f > 0) operator delete(t);
     }
     return t;
 }

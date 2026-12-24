@@ -11,8 +11,7 @@ extern "C" u16 *c_str__10UNI_STRINGFv(const UNI_STRING *);
 extern "C" u16 len__10UNI_STRINGCFv(const UNI_STRING *);
 extern "C" u8 WString_Equals(const UNI_STRING *, const void *);
 extern "C" bool WString_NotEquals(const UNI_STRING &, const UNI_STRING &);    /* a != b */
-extern "C" void *gc_core_strings_placement_new(unsigned long, void *);
-inline void *operator new(unsigned long n, void *place) { return gc_core_strings_placement_new(n, place); }
+void *operator new(unsigned long, void *);
 inline void *operator new(size_t, void *p, int) { return p; }
 extern "C" void *gc_core_strings_new(u32);
 struct Ent { UNI_STRING k; int v; };

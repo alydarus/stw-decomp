@@ -1,7 +1,6 @@
 /* 800fe770 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__8FakeBoolFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_800f43c4(void *);
 
 typedef unsigned char u8;
 struct UNI_STRING {
@@ -15,6 +14,5 @@ struct FakeBool {
     int key;
     ~FakeBool();
     virtual void Set(u8 v);    /* 0x800f5dc4 */
-    void operator delete(void *p) { fn_800f43c4(p); }
 };
 FakeBool::~FakeBool() {}

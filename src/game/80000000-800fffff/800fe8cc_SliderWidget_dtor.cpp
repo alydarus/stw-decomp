@@ -1,7 +1,6 @@
 /* 800fe8cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__12SliderWidgetFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_800f43c4(void *);
 
 struct String {
     char *text;
@@ -13,7 +12,6 @@ struct Widget {
     String name;
     int x84[0x1a];
     virtual ~Widget();    /* 0x800f4778 */
-    void operator delete(void *p) { fn_800f43c4(p); }
 };
 struct SliderWidget : Widget {
     virtual ~SliderWidget();

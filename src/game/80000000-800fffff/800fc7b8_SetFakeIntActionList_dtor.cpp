@@ -11,7 +11,6 @@ struct C {
 
 extern "C" void SetFakeIntActionList_DestroyItems(C *);
 extern "C" void SetFakeIntActionList_FreeData(C *, void *);
-extern "C" void fn_800f43c4(C *);
 
 extern "C" C *SetFakeIntActionList_dtor(C *block, short releaseBlock) {
     if (block) {
@@ -21,7 +20,7 @@ extern "C" C *SetFakeIntActionList_dtor(C *block, short releaseBlock) {
         }
         SetFakeIntActionList_FreeData(block, block->e);
         if (releaseBlock > 0) {
-            fn_800f43c4(block);
+            operator delete(block);
         }
     }
     return block;

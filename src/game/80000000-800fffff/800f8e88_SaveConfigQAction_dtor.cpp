@@ -3,12 +3,11 @@
 struct V { int a[3]; void *vtbl; };
 extern "C" char D_80322F44[];
 extern "C" void __dt__6ActionFv(V *, int);
-extern "C" void fn_800f43c4(V *);
 extern "C" V *SaveConfigQAction_dtor(V *t, short f) {
     if (t) {
         t->vtbl = D_80322F44;
         __dt__6ActionFv(t, 0);
-        if (f > 0) fn_800f43c4(t);
+        if (f > 0) operator delete(t);
     }
     return t;
 }

@@ -3,7 +3,6 @@
    800f335c passes +0x90 to 8018383c as the Effect list head for STREAM (+0x548), SPEAK (+0x534) and PLAY (+0x520). */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_800f43c4(void *);
 
 /* something a menu item does; next runs after it. Vtable 0x80322e58 */
 struct Action {
@@ -11,7 +10,6 @@ struct Action {
     Action *next;
     virtual ~Action();                /* 0x800f5024 */
     virtual void Run(int a, int b);    /* 0x800f4614 */
-    void operator delete(void *p) { fn_800f43c4(p); }
 };
 struct Effect {
     virtual ~Effect();

@@ -3,14 +3,13 @@
 struct V { void *data; struct V *p; };
 extern "C" void fn_800fd3a0(V *);
 extern "C" void fn_800fd37c(V *, void *);
-extern "C" void fn_800f43c4(V *);
 extern "C" V *fn_800fd314(V *t, short f);
 extern "C" V *fn_800fd314(V *t, short f) {
     if (t) {
         fn_800fd3a0(t);
         if (t->p) fn_800fd314(t->p, 1);
         fn_800fd37c(t, t->data);
-        if (f > 0) fn_800f43c4(t);
+        if (f > 0) operator delete(t);
     }
     return t;
 }
