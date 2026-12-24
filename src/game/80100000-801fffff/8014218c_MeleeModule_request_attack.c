@@ -7,7 +7,7 @@ typedef float f32;
 /* a clip: offset and way of its root up to the hit (AnimMeta_parse 8003def8) */
 typedef struct Clip { char p[8]; f32 length; char pc[0x28 - 0xc]; f32 offset_z; char p2c[8]; f32 travel_length; } Clip;
 typedef struct Tb { char p[0xc]; Clip *anim_data[0x60]; } Tb;
-typedef struct CombatManager { char p[0x138]; int battle_mode_b; } CombatManager;
+#include "include/shared/combat_manager.h"
 typedef struct Ch { char p[0x188]; Tb *skeleton; } Ch;
 typedef struct Hb { u16 pad : 10; u16 b5 : 1; u16 r : 5; } Hb;
 typedef struct D { char p[0x2a]; u16 h[15]; f32 range[10]; f32 impact_time[10]; } D;    /* match/ai_character.h */

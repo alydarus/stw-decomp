@@ -2,8 +2,7 @@
    In the class table at 0x80323a1c. */
 #include "match/ctx.h"
 
-typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x24]; Vec4 vel; } Character;
+#include "include/shared/character.h"
 typedef struct { int x0; Character *target; } Object;
 
 void Act9b_HydraPitDive_Update(Object *o, f32 w) {
