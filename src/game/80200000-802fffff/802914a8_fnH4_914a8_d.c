@@ -5,7 +5,7 @@
 
 typedef struct Item {
     u8 p0[0x24];
-    void *x24;
+    void *handle;
 } Item;
 typedef struct Pool {
     int cap;
@@ -22,8 +22,8 @@ void fn_802914a8(Pool *s) {
     s32 i;
     for (i = 0; i < s->n; i++) {
         o = s->arr[i];
-        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->x24)) {
-            SpriteEffectsManager_StopEffect(sda13_m6a54, &o->x24, 1);
+        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->handle)) {
+            SpriteEffectsManager_StopEffect(sda13_m6a54, &o->handle, 1);
         }
     }
     s->n = 0;

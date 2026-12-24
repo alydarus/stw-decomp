@@ -7,15 +7,15 @@
 
 typedef unsigned char u8;
 typedef struct { u8 r, g, b; } C3;
-typedef struct { char p[0x38]; float x38; int x3c; int x40; int x44; } Q;
+typedef struct { char p[0x38]; float seconds; int red; int green; int blue; } Q;
 extern char D_8033e328[];
 extern char D_8030daf8[];
 extern "C" void *Memory_Alloc(int, void *, void *, int, int);
 extern "C" void *__ct__12Ent_FADE_OUTFPCUcf(void *, C3, float);
 extern "C" void *fn_8026cd90(void *unused, Q **pp) {
     Q *q = *pp;
-    C3 c = { (u8)q->x3c, (u8)q->x40, (u8)q->x44 };
+    C3 c = { (u8)q->red, (u8)q->green, (u8)q->blue };
     void *m = Memory_Alloc(0x1c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (m) m = __ct__12Ent_FADE_OUTFPCUcf(m, c, q->x38);
+    if (m) m = __ct__12Ent_FADE_OUTFPCUcf(m, c, q->seconds);
     return m;
 }

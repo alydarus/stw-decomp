@@ -39,22 +39,22 @@ struct Rgba {
     void set(u8 red, u8 green, u8 blue, u8 alpha) { r = red; g = green; b = blue; a = alpha; }
 };
 struct Setup {
-    Vector4 x0, x10;
-    Rgb x20, x23;
-    Rgba x26;
-    int x2c;
-    Rgba x30;
-    float x34;
+    Vector4 sun_pos, sun_target;
+    Rgb sun, ambient;
+    Rgba shadow;
+    int fog;
+    Rgba fog_colour;
+    float time;
 };
 struct Record {
     char p0[0x38];
-    Vector3 x38, x44;
-    int x50, x54, x58;
-    int x5c, x60, x64;
-    int x68, x6c, x70, x74;
-    int x78;
-    int x7c, x80, x84;
-    float x88;
+    Vector3 sun_pos, sun_target;
+    int sun_r, sun_g, sun_b;
+    int ambient_r, ambient_g, ambient_b;
+    int shadow_r, shadow_g, shadow_b, shadow_a;
+    int fog;
+    int fog_r, fog_g, fog_b;
+    float time;
 };
 class Ent_WORLDSPAWN_ANIM {
 public:
@@ -66,14 +66,14 @@ extern "C" Ent_WORLDSPAWN_ANIM *fn_8027109c(void *, Record **record) {
     Record *r = *record;
     Ent_WORLDSPAWN_ANIM *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_WORLDSPAWN_ANIM;
     Setup s;
-    s.x0 = r->x38;
-    s.x10 = r->x44;
-    s.x20.set(r->x50, r->x54, r->x58);
-    s.x23.set(r->x5c, r->x60, r->x64);
-    s.x26.set(r->x68, r->x6c, r->x70, r->x74);
-    s.x2c = r->x78;
-    s.x30.set(r->x7c, r->x80, r->x84, 128);
-    s.x34 = r->x88;
+    s.sun_pos = r->sun_pos;
+    s.sun_target = r->sun_target;
+    s.sun.set(r->sun_r, r->sun_g, r->sun_b);
+    s.ambient.set(r->ambient_r, r->ambient_g, r->ambient_b);
+    s.shadow.set(r->shadow_r, r->shadow_g, r->shadow_b, r->shadow_a);
+    s.fog = r->fog;
+    s.fog_colour.set(r->fog_r, r->fog_g, r->fog_b, 128);
+    s.time = r->time;
     o->init(s);
     return o;
 }

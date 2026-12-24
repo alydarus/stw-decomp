@@ -1,19 +1,13 @@
 /* 8025ab54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actc6_SpawnClones_Update */
 //CPP
-#include "match/ctx.h"
-#include "include/shared/character.h"
+#include "match/ares.h"
+#include "match/anim_clip.h"
 
-
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-struct N { char p[0xc]; u16 xc; char pe[0x30 - 0xe]; u8 x30; u8 x31; };
-struct Skeleton { char p[0xc]; N *n[0x100]; };
-struct W { virtual int v8(); int x4; char p8[0x50 - 8]; float x50; };
-struct G { char p[0xc8]; W *xc8; Entity *xcc; };
+struct Named { virtual const char *name(); };    /* first virtual function of Character */
 struct D { char p[0x40]; };
-struct O { ActivityData base; char p10[0x14 - 0x10]; u8 x14; u8 x15; u8 x16; };
-extern "C" G *sda_m62a8;
+/* fields as in the constructor 8025a6e0 */
+struct Actc6_SpawnClones { ActivityData base; int effect; u8 spawned, is_clone, spawns; };
+extern "C" Ares *sda_m62a8;
 extern "C" D D_8035b330;
 extern "C" char D_8030c8d0[];
 extern "C" int sprintf(char *, const char *, ...);
@@ -32,39 +26,39 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "GC_HW2_Release_Prefix.h",
 };
-extern "C" void Actc6_SpawnClones_Update(O *o);
-void Actc6_SpawnClones_Update(O *o) {
-    if (!o->x15) {
-        if (o->x14) return;
-        if (!o->x16) return;
+extern "C" void Actc6_SpawnClones_Update(Actc6_SpawnClones *o);
+void Actc6_SpawnClones_Update(Actc6_SpawnClones *o) {
+    if (!o->is_clone) {
+        if (o->spawned) return;
+        if (!o->spawns) return;
         {
             Character *e = o->base.owner;
-            N *n = e->anim.skeleton->n[e->anim.clip_id];
+            AnimClip *n = PLAYING_CLIP(e);
             u32 lim;
             int i;
-            if ((u32)(n->x30 & 0x7f) == 1) {
-                lim = n->x31;
-                if (lim <= 1 || lim >= n->xc) lim = n->xc >> 1;
+            if (n->type == 1) {
+                lim = n->event_frame[0];
+                if (lim <= 1 || lim >= n->frame_count) lim = n->frame_count >> 1;
             } else {
-                lim = n->xc >> 1;
+                lim = n->frame_count >> 1;
             }
             if (e->anim.frame < lim) return;
-            o->x14 = 1;
+            o->spawned = 1;
             for (i = 0; i < 2; i++) {
-                G *g = sda_m62a8;
-                if (g->xcc == 0) {
+                Ares *g = sda_m62a8;
+                if (g->cloner_spawner == 0) {
                     char buf[0x48];
-                    sprintf(buf, "_Spawner_%s_Cloners", g->xc8->v8());
-                    g->xcc = EntityManager_find_by_name(&D_8035b330, buf, 1);
+                    sprintf(buf, "_Spawner_%s_Cloners", ((Named *)g->leader)->name());
+                    g->cloner_spawner = EntityManager_find_by_name(&D_8035b330, buf, 1);
                 }
-                EntityManager_trigger(&D_8035b330, g->xcc->uid, o->base.owner);
+                EntityManager_trigger(&D_8035b330, g->cloner_spawner->uid, o->base.owner);
             }
             o->base.owner->flags236.b2 = 1;
         }
     } else {
-            G *g = sda_m62a8;
+            Ares *g = sda_m62a8;
             Character *e = o->base.owner;
-            float f = g->xc8->x50;
+            float f = g->leader->yaw;
             if (e->yaw != f) e->yaw_changed = 1;
             e->yaw = f;
     }

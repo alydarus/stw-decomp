@@ -17,37 +17,37 @@ typedef struct
 typedef struct O
 {
   char p0[0xc];
-  void *xc;
+  void *parent;
   char p10[0x24 - 0x10];
   char base[4];
-  void *x28;
+  void *order;
   int x2c;
-  int x30;
-  void *x34;
-  f32 x38;
-  f32 x3c;
-  f32 x40;
+  int model;
+  void *clip;
+  f32 pos_x;
+  f32 pos_y;
+  f32 pos_z;
   char p44[4];
-  f32 x48;
-  f32 x4c;
-  f32 x50;
-  f32 x54;
+  f32 offset_x;
+  f32 offset_y;
+  f32 offset_z;
+  f32 yaw;
   char p58[0x68 - 0x58];
-  u8 x68;
+  u8 has_lock;
   char p69[3];
-  int x6c;
-  void *x70;
-  void *x74;
-  int x78;
+  int lock_model;
+  void *lock_clip;
+  void *sound_name;
+  int body;
   char p7c[0x84 - 0x7c];
-  int x84;
+  int lock_body;
   char p88[8];
-  char x90[4];
+  char sound[4];
 } O;
 typedef struct 
 {
   char p[0x14];
-  O *x14;
+  O *lever;
 } N;
 extern double sin(double);
 extern double cos(double);
@@ -67,7 +67,7 @@ void Ent_LEVER_CreateBody(O *o)
   f32 s, c, a;
   int i;
 
-  a = o->x54;
+  a = o->yaw;
   s = cos(a);
   c = sin(a);
   m.a[0] = s;
@@ -93,36 +93,36 @@ void Ent_LEVER_CreateBody(O *o)
     pb = m.a + 4;
     pa = m.a;
     for (i = 0; i < 4; i++) {
-      pa[i] += o->x38 * pd[i];
-      pb[i] += o->x3c * pd[i];
-      pc[i] += o->x40 * pd[i];
+      pa[i] += o->pos_x * pd[i];
+      pb[i] += o->pos_y * pd[i];
+      pc[i] += o->pos_z * pd[i];
     }
   }
-  Sound_BuildEffectList(o->x74, o->x90, 0);
-  fn_8015f5c4(o->x90, o->x74);
+  Sound_BuildEffectList(o->sound_name, o->sound, 0);
+  fn_8015f5c4(o->sound, o->sound_name);
   {
-    void *k = o->xc;
+    void *k = o->parent;
     void *b = o;
     if (o) b = o->base;
-    o->x78 = RigidBodies_Create(D_8038d280, o->x30, o->x34, 4, b, k, &m);
+    o->body = RigidBodies_Create(D_8038d280, o->model, o->clip, 4, b, k, &m);
   }
-  if (o->x68)
-    o->x84 = RigidBodies_Create(D_8038d280, o->x6c, o->x70, 4, 0, o->xc, &m);
+  if (o->has_lock)
+    o->lock_body = RigidBodies_Create(D_8038d280, o->lock_model, o->lock_clip, 4, 0, o->parent, &m);
   {
-    f32 x = o->x48;
-    f32 y = o->x4c;
-    f32 z = o->x50;
+    f32 x = o->offset_x;
+    f32 y = o->offset_y;
+    f32 z = o->offset_z;
     f32 nc, qy, qz, qx;
-    a = o->x54;
+    a = o->yaw;
     s = cos(a);
     c = sin(a);
     qx = x * s + z * c;
     qy = y;
     nc = -c;
     qz = x * nc + z * s;
-    qz = o->x40 + qz;
-    qy = o->x3c + qy;
-    qx = o->x38 + qx;
+    qz = o->pos_z + qz;
+    qy = o->pos_y + qy;
+    qx = o->pos_x + qx;
     p.w = w;
     p.y = qy;
     p.z = qz;
@@ -130,8 +130,8 @@ void Ent_LEVER_CreateBody(O *o)
   }
   {
     void *r = Memory_Alloc(0x90, D_8033bbc0, D_80309a18 + 0x172, 0x33, 4);
-    if (r) r = __ct__15Order_PullLeverFPC2V4fPv(r, &p, o->x54, o);
-    o->x28 = r;
+    if (r) r = __ct__15Order_PullLeverFPC2V4fPv(r, &p, o->yaw, o);
+    o->order = r;
   }
-  ((N *)o->x28)->x14 = o;
+  ((N *)o->order)->lever = o;
 }

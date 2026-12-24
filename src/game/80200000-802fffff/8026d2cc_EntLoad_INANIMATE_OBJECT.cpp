@@ -47,27 +47,27 @@ struct Record {
     char p0[0xc];
     Vec3 pos;
     char p18[0xc];
-    int x24;
+    int name;
     char p28[0x10];
-    u32 x38;
-    int x3c;
-    int x40;
-    float x44;
+    u32 round;
+    int health;
+    int delay;
+    float width;
     char p48[0x4];
-    float x4c;
-    int x50;
-    float x54;
-    float x58;
+    float length;
+    int sides;
+    float from_angle;
+    float to_angle;
     int x5c;
     int x60;
-    char x64[0x28];
-    char x8c[0x28];
+    char breaking[0x28];
+    char targets[0x28];
     int xb4;
     int xb8;
 };
 struct EntityManager {
     char p0[0x3c];
-    char *x3c;
+    char *names;
 };
 extern "C" Ent_INANIMATE_OBJECT *fn_8026d2cc(EntityManager *self, Record **argp) {
     Ent_INANIMATE_OBJECT *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_INANIMATE_OBJECT;
@@ -76,8 +76,8 @@ extern "C" Ent_INANIMATE_OBJECT *fn_8026d2cc(EntityManager *self, Record **argp)
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    Ent_INANIMATE_OBJECT_Setup(o, loc, s->x3c, s->x40, s->xb8, s->x5c, s->x8c, s->x64, s->xb4, s->x60, self->x3c + s->x24);
-    if (s->x38 != 0) Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(o, s->x44, s->x54, s->x58);
-    else Ent_INANIMATE_OBJECT_MakeBoxAttackPoints(o, s->x44, s->x4c, s->x50);
+    Ent_INANIMATE_OBJECT_Setup(o, loc, s->health, s->delay, s->xb8, s->x5c, s->targets, s->breaking, s->xb4, s->x60, self->names + s->name);
+    if (s->round != 0) Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(o, s->width, s->from_angle, s->to_angle);
+    else Ent_INANIMATE_OBJECT_MakeBoxAttackPoints(o, s->width, s->length, s->sides);
     return o;
 }

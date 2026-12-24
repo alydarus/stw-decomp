@@ -44,18 +44,18 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Ent_SOUND_INSTANCE_init(void *, float *, char *name, int);
-extern "C" void SoundInstanceList_Add(char *name, int);
+extern "C" void Ent_SOUND_INSTANCE_init(void *, float *, char *name, u32 spread);
+extern "C" void SoundInstanceList_Add(char *name, int index);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
     Vec3 pos;
     char p18[0x24];
-    int name;    /* offset in the text of the level */
+    int name;    /* offset into the names of the entity file */
 };
 struct EntityManager {
     char p0[0x3c];
-    char *text;
+    char *names;
 };
 struct LoadContext {
     Record *record;
@@ -67,11 +67,11 @@ extern "C" Ent_SOUND_INSTANCE *fn_8026bb88(EntityManager *self, LoadContext *con
     void *p = operator new(80, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_SOUND_INSTANCE *o = new (p) Ent_SOUND_INSTANCE;
     float loc[3];
-    char *name = self->text + s->name;
+    char *name = self->names + s->name;
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
     Ent_SOUND_INSTANCE_init(o, loc, name, 0);
-    SoundInstanceList_Add(self->text + s->name, context->index);
+    SoundInstanceList_Add(self->names + s->name, context->index);
     return o;
 }

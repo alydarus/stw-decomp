@@ -1,24 +1,30 @@
 /* Ent_SET_CONTROL_dtor @ 80272250  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-extern char D_8033F3DC[];
+#include "include/shared/entity.h"
+typedef struct EntityIdSpan { int *ids; int count; } EntityIdSpan;
+typedef struct Ent_SET_CONTROL {
+    Entity entity;
+    int mode;                   /* 0x14 */
+    EntityIdSpan targets;       /* 0x18 */
+} Ent_SET_CONTROL;
+extern char D_8033F3DC[];       /* its class table, and that of the base */
 extern char D_80316CF0[];
-M2C_UNK EntityIdSpan_Clear(char *);
-M2C_UNK Memory_Free(char *);
+void EntityIdSpan_Clear(EntityIdSpan *);
+void Memory_Free(void *);
 
-char *Ent_SET_CONTROL_dtor(char *arg0, s16 arg1) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8033F3DC);
-        if ((arg0 + 0x18) != 0) {
-            EntityIdSpan_Clear(arg0 + 0x18);
+Ent_SET_CONTROL *Ent_SET_CONTROL_dtor(Ent_SET_CONTROL *self, s16 free_it) {
+    if (self != NULL) {
+        self->entity.vtbl = D_8033F3DC;
+        if (&self->targets != 0) {
+            EntityIdSpan_Clear(&self->targets);
         }
-        if (arg0 != NULL) {
-            M2C_FIELD(arg0, s32 *, 0) = ((s32)D_80316CF0);
-            M2C_FIELD(arg0, s32 *, 8) = 0;
-            M2C_FIELD(arg0, s32 *, 0xC) = 0;
+        if (self != NULL) {
+            self->entity.vtbl = D_80316CF0;
+            self->entity.x8 = 0;
+            self->entity.parent = 0;
         }
-        if (arg1 > 0) {
-            Memory_Free(arg0);
+        if (free_it > 0) {
+            Memory_Free(self);
         }
     }
-    return arg0;
+    return self;
 }

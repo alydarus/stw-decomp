@@ -24,14 +24,13 @@ void __destroy_new_array(void *, void (*)(void));
 void CharacterBreathEntry_dtor(void);
 void CharacterBreaths_Free(List *list) {
     Entry *e;
-    int zero = 0;
     int i;
-    for (i = zero; i < list->count; i++) {
+    for (i = 0; i < list->count; i++) {
         e = list->active[i];
         if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->effect) != 0) {
             SpriteEffectsManager_StopEffect(sda13_m6a54, &e->effect, 1);
         }
-        e->character = (void *)zero;
+        e->character = 0;
     }
     list->count = 0;
     if (list->items != 0) {

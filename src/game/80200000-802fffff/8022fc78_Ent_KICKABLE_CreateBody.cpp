@@ -50,15 +50,15 @@ static inline const M44 &identity() {
     return D_8034c0fc;
 }
 struct Node { char p0[0xc]; void *xc; char p10[0x24 - 0x10]; void *owner() const { return xc; } };
-struct Placed { char p24[0x3c - 0x24]; V3 pos; char p48[4]; f32 x4c; char p50[4]; void *x54; void *x58; char p5c[0x74 - 0x5c]; M44 m; int xb4; };
+struct Placed { char p24[0x3c - 0x24]; V3 pos; char p48[4]; f32 yaw; char p50[4]; void *clip; void *model; char p5c[0x74 - 0x5c]; M44 m; int body; };
 struct O : Node, Placed {};
 extern "C" char D_8038d280[];
 extern "C" int RigidBodies_Create(char *, void *, void *, int, Placed *, void *, M44 *);
 extern "C" void Ent_KICKABLE_CreateBody(O *o) {
     o->m = identity();
-    o->m.setRotY(o->x4c);
+    o->m.setRotY(o->yaw);
     o->m.translate(&o->pos);
-    o->xb4 = RigidBodies_Create(D_8038d280, o->x58, o->x54, 4, o, o->owner(), &o->m);
+    o->body = RigidBodies_Create(D_8038d280, o->model, o->clip, 4, o, o->owner(), &o->m);
 }
 
 

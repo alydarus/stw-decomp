@@ -3,13 +3,13 @@
 #include "match/ctx.h"
 
 struct P { float a, b, c, d, e; int i[8]; };
-struct X { char p[0x14]; void *x14; };
+struct Order { char p[0x14]; void *target; };
 struct A { char p[0x20]; };
 struct B { char p[0x1c]; };
-struct O : A, B { P prm; X *x70; void f(const P *p); };
+struct O : A, B { P prm; Order *order; void f(const P *p); };
 extern "C" char D_8033ba40[], D_803097b8[];
 extern "C" void *Memory_Alloc(int, char *, char *, int, int);
-extern "C" X *__ct__10Order_KickFRC2V4fiPv(void *, P *, float, int, B *);
+extern "C" Order *__ct__10Order_KickFRC2V4fiPv(void *, P *, float, int, B *);
 extern "C" void setup__12Ent_KICKABLEFRC5Setup(O *o, const P *p) {
     void *x;
     o->prm.a = p->a;
@@ -27,6 +27,6 @@ extern "C" void setup__12Ent_KICKABLEFRC5Setup(O *o, const P *p) {
     o->prm.i[7] = p->i[7];
     x = Memory_Alloc(0x74, D_8033ba40, D_803097b8 + 0x172, 0x33, 4);
     if (x) x = __ct__10Order_KickFRC2V4fiPv(x, &o->prm, o->prm.e, 0x11a, o);
-    o->x70 = (X *)x;
-    o->x70->x14 = o;
+    o->order = (Order *)x;
+    o->order->target = o;
 }

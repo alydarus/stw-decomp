@@ -33,25 +33,29 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
+struct EntityManager {
+    char p0[0x3c];
+    char *names;    /* names block of the entity file (80067368) */
+};
 struct Ent_MISSION_FAILED { char pad[28]; Ent_MISSION_FAILED(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern char D_80361bf8[];
-extern "C" int EntityManager_find_text_database(char *, int);
-extern "C" char *TextManager_FindText(char *, const char *, int);
-extern "C" void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *, char *, const char *);
-typedef struct S8026c4d0 {
+extern "C" int EntityManager_find_text_database(EntityManager *, int);
+extern "C" char *TextManager_FindText(char *, const char *name, int database);
+extern "C" void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *, char *text, const char *name);
+struct Record {
     char p0[0x3c];
-    int  x3c;
+    int  database;    /* offsets into the names block */
     char p40[0x4];
-    int  x44;
-} S8026c4d0;
-extern "C" Ent_MISSION_FAILED *EntLoad_MISSION_FAILED(char *self, S8026c4d0 **argp) {
-    S8026c4d0 *s = *argp;
+    int  name;
+};
+extern "C" Ent_MISSION_FAILED *EntLoad_MISSION_FAILED(EntityManager *self, Record **argp) {
+    Record *s = *argp;
     Ent_MISSION_FAILED *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MISSION_FAILED;
-    int a = EntityManager_find_text_database(self, s->x3c);
-    const char *name = *(char **)(self + 0x3c) + s->x44;
-    Ent_MISSION_FAILED_init(o, TextManager_FindText(D_80361bf8, name, a), name);
+    int database = EntityManager_find_text_database(self, s->database);
+    const char *name = self->names + s->name;
+    Ent_MISSION_FAILED_init(o, TextManager_FindText(D_80361bf8, name, database), name);
     return o;
 }

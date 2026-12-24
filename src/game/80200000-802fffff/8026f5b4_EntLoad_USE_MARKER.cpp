@@ -54,7 +54,7 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x38];
-    int x38;
+    int data;
 };
 extern "C" Ent_USE_MARKER *fn_8026f5b4(EntityManager *self, Record **argp) {
     Record *s = *argp;
@@ -64,6 +64,6 @@ extern "C" Ent_USE_MARKER *fn_8026f5b4(EntityManager *self, Record **argp) {
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
     Ent_USE_MARKER_init(o, loc, s->x44);
-    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }

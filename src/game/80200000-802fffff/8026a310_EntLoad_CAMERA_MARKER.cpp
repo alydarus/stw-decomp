@@ -41,16 +41,16 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 typedef struct S8026a310 {
     char p0[0xc];
-    f32  xc;
-    f32  x10;
-    f32  x14;
+    f32  x;
+    f32  y;
+    f32  z;
 } S8026a310;
 extern "C" Ent_CAMERA_MARKER *EntLoad_CAMERA_MARKER(char *self, S8026a310 **argp) {
     const S8026a310 *s = *argp;
     float u;
     float x; float y; float z;
     Ent_CAMERA_MARKER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CAMERA_MARKER;
-    y = s->x10; z = s->x14; x = s->xc;
+    y = s->y; z = s->z; x = s->x;
     o->a = x; o->b = y; o->c = z;
     o->d = u;
     return o;

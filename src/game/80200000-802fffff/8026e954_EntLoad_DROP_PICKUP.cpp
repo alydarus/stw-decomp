@@ -37,7 +37,7 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 typedef unsigned char u8;
-struct Q { char p[0x38]; int x38; int x3c; int x40; int x44; int x48; };
+struct Q { char p[0x38]; int chance; int pickup; int x40; int x44; int pickup_id; };
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_DROP_PICKUP : EntityInterface { int x14; int x18; int x1c; bool b20; int x24; int x28;
@@ -51,7 +51,7 @@ extern "C" u8 fn_80177ee4(int);
 extern "C" Ent_DROP_PICKUP *fn_8026e954(void *u, Q **pa) {
     Q *a = *pa;
     void *p = operator new(0x2c, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    Ent_DROP_PICKUP *c = new (p) Ent_DROP_PICKUP(a->x3c, a->x38, a->x40, a->x44, a->x48);
-    if (fn_80177ee4(a->x3c)) sda_m6ffc++;
+    Ent_DROP_PICKUP *c = new (p) Ent_DROP_PICKUP(a->pickup, a->chance, a->x40, a->x44, a->pickup_id);
+    if (fn_80177ee4(a->pickup)) sda_m6ffc++;
     return c;
 }

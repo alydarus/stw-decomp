@@ -6,7 +6,7 @@
 /* Entity type 51 loader factory (called by EntityManager_LoadPassOne case 51; Xbox partner 0x13e060).
    Reads the spawn record *pp, allocates 0x54 bytes through the prefix-header allocator Memory_Alloc
    (D_8033e328 = "entity_manager_load_pass_one.cpp", D_8030daf8 + 0x1c2 = "GC_HW2_Release_Prefix.h", line 0x33, align 4),
-   runs the inlined four-level constructor chain when non-null, then calls Ent_MEDUSA_BLAST_init(o, s->x38, b) and returns o.
+   runs the inlined four-level constructor chain when non-null, then calls Ent_MEDUSA_BLAST_init(o, s->target_id, b) and returns o.
    DOL vtables written at 0x8026b698..0x8026b6f4:
    - 0x80314708 (Class_v80314708, 30 slots +0x08..+0x7c, +0x08 and destructor +0x7c pure 0)
    - 0x80316cf0 (EntityInterface, overrides +0x08 = 800666a4 and +0x7c = 8003ae8c, adds +0x80..+0x11c)
@@ -34,7 +34,7 @@ struct S {
     char p0[0xc];
     V3 xc;
     char p18[0x38 - 0x18];
-    int x38;
+    int target_id;
     char p3c[4];
     f32 x40;
     int x44;
@@ -88,6 +88,6 @@ extern "C" Ent_MEDUSA_BLAST *fn_8026b5ec(void *, S **pp) {
     bool b = s->x48;
     f32 r = s->x40;
     Ent_MEDUSA_BLAST *o = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_MEDUSA_BLAST(t, r, a);
-    Ent_MEDUSA_BLAST_init(o, s->x38, b);
+    Ent_MEDUSA_BLAST_init(o, s->target_id, b);
     return o;
 }

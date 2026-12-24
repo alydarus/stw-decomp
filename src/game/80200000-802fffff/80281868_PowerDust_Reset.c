@@ -3,8 +3,8 @@
    float when it hands an item out, 80281b08 when it takes one back). */
 #include "match/ctx.h"
 
-typedef struct E { int x0; int x4; f32 x8[4]; f32 x18; int x1c; int x20; void *x24; } E;
+typedef struct E { int x0; int x4; f32 x8[4]; f32 time_left; int x1c; int x20; void *x24; } E;
 
 void PowerDust_Reset(E *e) {
-    e->x18 = 0.0f;
+    e->time_left = 0.0f;
 }

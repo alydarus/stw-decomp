@@ -51,12 +51,12 @@ typedef struct O
   EN *xc;
   V3 origin; /* x10 */
   char p1c[0x24 - 0x1c];
-  BF x24;
+  BF flags;
   char p25[3];
   V4 vel[100];   /* x28 */
   V4 dir[100];   /* x668 */
-  f32 xca8[100];
-  f32 xe38[100];
+  f32 duration[100];
+  f32 life[100];
   u8 live[100];  /* xfc8 */
 } O;
 extern "C" double __frsqrte(double);
@@ -118,7 +118,7 @@ static inline f32 Len(f32 x, f32 y, f32 z) { return My_sqrtf((x * x + y * y) + z
 extern "C" void Particles_Draw(O *o)
 {
   unsigned long i;
-  if (!o->x24.b0) return;
+  if (!o->flags.b0) return;
   o->x8 = 0;
   for (i = 0; i < 100; ++i)
   {
@@ -129,7 +129,7 @@ extern "C" void Particles_Draw(O *o)
     if (o->live[i] == 0) continue;
     static M44 ident(1.0f);
     m = ident;
-    s = o->xe38[i] / o->xca8[i];
+    s = o->life[i] / o->duration[i];
     dir.x = o->dir[i].x;
     dir.y = o->dir[i].y;
     dir.z = o->dir[i].z;

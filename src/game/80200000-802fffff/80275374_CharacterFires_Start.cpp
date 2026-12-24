@@ -5,43 +5,31 @@
  * The same guarded read occurs in 8004adf0, 8004c5d8 and 801334f0. Here the inline
  * takes a const pointer. The caller tests only the low byte returned by CharacterFire_Start.
  */
-#include "match/ctx.h"
-#include "include/shared/character.h"
+#include "match/character_fire.h"
 
-struct T_210 { char pad0[0x210]; int x210; };
+extern "C" u8 CharacterFire_Start(CharacterFire *b, int type, Character *t, void *at, bool zero_kind, bool type10, f32 value);
 
-struct O_80275374 {
-    int x0;
-    int x4;
-    u8 x8;
-    u8 x9;
-    char pada[0x10 - 0xa];
-    T_210 **x10;
-};
-
-extern "C" u8 CharacterFire_Start(T_210 *b, int type, Character *t, void *at, bool zero_kind, bool type10, f32 value);
-
-static inline bool has_zero_xc4(const Character *t) {
+static inline bool is_player(const Character *t) {
     return t != 0 && t->char_type == 0;
 }
 
-extern "C" int CharacterFires_Start(O_80275374 *pool, int type, f32 value, Character *t, void *at) {
-    if (t->char_type != 0x3f && t->char_type != 0x48 && pool->x4 < pool->x0) {
-        bool zero_kind = has_zero_xc4(t);
+extern "C" int CharacterFires_Start(CharacterFires *pool, int type, f32 value, Character *t, void *at) {
+    if (t->char_type != 0x3f && t->char_type != 0x48 && pool->count < pool->capacity) {
+        bool zero_kind = is_player(t);
         bool type10 = type == 10;
         int spare = 2;
-        if (pool->x8)
+        if (pool->player_burns)
             spare = 1;
-        if (pool->x9)
+        if (pool->mode_10_burns)
             spare--;
-        if (pool->x4 < pool->x0 - spare || zero_kind || type10) {
+        if (pool->count < pool->capacity - spare || zero_kind || type10) {
             if (zero_kind)
-                pool->x8 = 1;
+                pool->player_burns = 1;
             if (type10)
-                pool->x9 = 1;
-            if (CharacterFire_Start(pool->x10[pool->x4], type, t, at, zero_kind, type10, value)) {
-                int slot = pool->x4++;
-                return pool->x10[slot]->x210;
+                pool->mode_10_burns = 1;
+            if (CharacterFire_Start(pool->active[pool->count], type, t, at, zero_kind, type10, value)) {
+                int slot = pool->count++;
+                return pool->active[slot]->index;
             }
         }
     }

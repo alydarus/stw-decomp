@@ -65,18 +65,18 @@ extern char D_8033E328[];
 extern "C" void Init__5RelayFPii(void *, int, int);
 struct Record {
     char p0[0x3c];
-    int x3c;
-    int x40;
+    int targets;
+    int target_count;
 };
 struct EntityManager {
     char p0[0x38];
-    int x38;
+    int data;
 };
 extern "C" Ent_RELAY *fn_80269f30(EntityManager *self, Record **argp) {
 
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_RELAY *o = new (p) Ent_RELAY;
     Record *s = *argp;
-    Init__5RelayFPii(o, self->x38 + s->x3c, s->x40);
+    Init__5RelayFPii(o, self->data + s->targets, s->target_count);
     return o;
 }

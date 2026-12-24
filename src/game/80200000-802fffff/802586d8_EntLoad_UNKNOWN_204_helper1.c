@@ -1,10 +1,16 @@
 /* EntLoad_UNKNOWN_204_helper1 @ 802586d8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-extern char D_8033DFCC[];
-s32 __ct__14CharacterOrderFii(void *, M2C_UNK, s32);
-void *fn_802586d8(char *arg0) {
-    __ct__14CharacterOrderFii(arg0, 0x46, 0);
-    M2C_FIELD(arg0, s32 *, 0) = ((s32)D_8033DFCC);
-    M2C_FIELD(arg0, s8 *, 0x5C) = 0;
-    return arg0;
+#include "include/shared/types.h"
+/* the order that spawns the clones of Ares (80271908), type 0x46 */
+typedef struct CloneOrder {
+    const void *vtbl;
+    char p4[0x5c - 4];
+    u8 x5c;
+} CloneOrder;
+extern char D_8033DFCC[];    /* its class table */
+void *__ct__14CharacterOrderFii(CloneOrder *, int type, int);
+CloneOrder *fn_802586d8(CloneOrder *order) {
+    __ct__14CharacterOrderFii(order, 0x46, 0);
+    order->vtbl = D_8033DFCC;
+    order->x5c = 0;
+    return order;
 }

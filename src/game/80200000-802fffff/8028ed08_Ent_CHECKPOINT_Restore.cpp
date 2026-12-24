@@ -6,13 +6,13 @@
 struct V3 { f32 x, y, z; };
 struct P { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(V3 *, int); };
 struct S30 { P *p; };
-struct T { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int); char pad[0x14]; int x18; u32 x1c; int x20; int x24; int x28; int x2c; S30 s30; };
+struct T { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int); char pad[0x14]; int x18; u32 character_limit; int x20; int x24; int x28; int x2c; S30 s30; };
 struct G { char pad[0x4a8]; u16 h4a8; u16 h4aa; u16 h4ac; char pad2[0x10]; };
 extern G D_80358f58;
 struct H { char pad[0x1390e]; u16 a; u16 b; u16 c; char pad2[0x10]; };
 extern H D_8038f4f4;
 struct W4 { void *w; int pad[3]; };
-struct K { char pad[0x1c]; int x1c; char pad1[0x34c - 0x20]; W4 x34c; char pad2[0x10]; };
+struct K { char pad[0x1c]; int checkpoint; char pad1[0x34c - 0x20]; W4 snapshot; char pad2[0x10]; };
 extern W4 D_80457414;
 struct SB { int w; u8 b; };
 extern SB sda13_m6c50;
@@ -44,12 +44,12 @@ extern "C" void Ent_CHECKPOINT_Restore(T *t) {
         Character_RestoreSnapshot(sda13_m7708, &D_80457414);
         sda13_m6c50.b = 1;
         sda13_m6c50.w = 0;
-    } else if (D_803a7b14.x34c.w) {
+    } else if (D_803a7b14.snapshot.w) {
         EntityManager_restore_state(D_8035b330, 0);
-        Character_RestoreSnapshot(sda13_m7708, &D_803a7b14.x34c);
+        Character_RestoreSnapshot(sda13_m7708, &D_803a7b14.snapshot);
     }
     {
-        u32 a = t->x1c;
+        u32 a = t->character_limit;
         int b = t->x20;
         if (a) D_80358f58.h4aa = a;
         else D_80358f58.h4aa = D_80358f58.h4a8;

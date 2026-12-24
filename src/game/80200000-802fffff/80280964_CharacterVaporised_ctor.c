@@ -4,12 +4,12 @@
 #include "match/ctx.h"
 
 typedef struct Q { u8 b[0x10]; } Q;
-typedef struct E { Q x0[32]; int x200; int x204; } E;
+typedef struct E { Q x0[32]; int x200; int state; } E;
 extern char __ct__4Vec4Fv[];
 void __construct_array(void *, void *, void *, int, int);
 
 E *__ct__18CharacterVaporisedFv(E *e) {
     __construct_array(e->x0, __ct__4Vec4Fv, 0, sizeof(Q), 32);
-    e->x204 = 0;
+    e->state = 0;
     return e;
 }

@@ -29,14 +29,14 @@ template <class T, int N> struct Arr { T m[N]; T &operator[](unsigned int i) { r
 
 struct O {
     char p0[0x24];
-    V4 x24;
+    V4 pos;
     char p34[0x4c - 0x34];
-    u8 x4c;
-    u8 x4d;
+    u8 free_points;
+    u8 point_count;
     char p4e[0x68 - 0x4e];
-    Arr<V4, 12> x68;
-    Arr<f32, 12> x128;
-    Arr<Character *, 12> x158;
+    Arr<V4, 12> point;
+    Arr<f32, 12> point_yaw;
+    Arr<Character *, 12> point_user;
 };
 
 extern "C" u8 Ent_INANIMATE_OBJECT_ReserveAttackPoint(O *o, V4 *out, f32 *f, Character *t);
@@ -47,36 +47,36 @@ u8 Ent_INANIMATE_OBJECT_ReserveAttackPoint(O *o, V4 *out, f32 *f, Character *t)
     u8 bi;
 
     u8 ok;
-    if (o->x4c != 0) ok = (o->x24 - t->pos).LengthSq() < 100.0f;
+    if (o->free_points != 0) ok = (o->pos - t->pos).LengthSq() < 100.0f;
     else ok = 0;
     if (ok) {
         f32 best = 0.0f;
         bi = 12;
-        for (i = 0; i < o->x4d; i++) {
-            if (o->x158[i] == 0) {
-                f32 d = (o->x68[i] - t->pos).LengthSq();
+        for (i = 0; i < o->point_count; i++) {
+            if (o->point_user[i] == 0) {
+                f32 d = (o->point[i] - t->pos).LengthSq();
                 if (0.0f == best || d < best) {
                     best = d;
                     bi = i;
                 }
             }
         }
-        o->x4c--;
-        *out = o->x68[bi];
-        *f = o->x128[bi];
-        o->x158[bi] = t;
+        o->free_points--;
+        *out = o->point[bi];
+        *f = o->point_yaw[bi];
+        o->point_user[bi] = t;
         return bi + 1;
     }
-    f32 best = (o->x68[0] - t->pos).LengthSq();
+    f32 best = (o->point[0] - t->pos).LengthSq();
     bi = 0;
-    for (i = 1; i < o->x4d; i++) {
-        f32 d = (o->x68[i] - t->pos).LengthSq();
+    for (i = 1; i < o->point_count; i++) {
+        f32 d = (o->point[i] - t->pos).LengthSq();
         if (d < best) {
             best = d;
             bi = i;
         }
     }
-    *out = o->x68[bi];
-    *f = o->x128[bi];
+    *out = o->point[bi];
+    *f = o->point_yaw[bi];
     return 0;
 }

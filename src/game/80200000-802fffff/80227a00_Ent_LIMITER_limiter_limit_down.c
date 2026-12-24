@@ -2,17 +2,17 @@
 #include "match/ctx.h"
 typedef struct S80227a00 {
     char p0[0x14];
-    u8 x14;
+    u8 group;
     char p15[0x7];
-    s32 x1c;
-    u8 x20;
+    s32 limit;
+    u8 active;
 } S80227a00;
 extern char D_8038CA98[];
 void *AllianceGroups_SetLimit(void *, u8, s32);
 
 void Ent_LIMITER_limiter_limit_down(S80227a00 *arg0) {
-    arg0->x1c = (s32) (arg0->x1c - 1);
-    if ((u8) arg0->x20 != 0) {
-        AllianceGroups_SetLimit((D_8038CA98), arg0->x14, arg0->x1c);
+    arg0->limit = (s32) (arg0->limit - 1);
+    if ((u8) arg0->active != 0) {
+        AllianceGroups_SetLimit((D_8038CA98), arg0->group, arg0->limit);
     }
 }

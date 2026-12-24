@@ -12,19 +12,19 @@
 
 struct Part_8033a7a4 : EntityInterface {
     char pad14[0x20 - 0x14];
-    int x20;
+    int order_state;
 };
 
 struct Ent_8033a7a4 : EntityInterface {
     char pad14[0x34 - 0x14];
-    int x34;
+    int health;
     char pad38[0x94 - 0x38];
-    int x94;
+    int sparks;
     char pad98[0xb0 - 0x98];
-    int xb0;
-    int xb4;
+    int kind;
+    int contents;
     char padb8[0xf8 - 0xb8];
-    Part_8033a7a4 *xf8;
+    Part_8033a7a4 *order;
 };
 
 extern "C" {
@@ -37,18 +37,18 @@ void Entity_remove_from_update_list(Ent_8033a7a4 *o);
 
 extern "C" void Ent_CHEST_Start(Ent_8033a7a4 *o)
 {
-    sda_m64c0 += (o->xb4 == 0x18);
-    o->xf8->ResetState();
-    o->xf8->x20 = 0;
-    o->x94 = -1;
-    switch (o->xb0) {
+    sda_m64c0 += (o->contents == 0x18);
+    o->order->ResetState();
+    o->order->order_state = 0;
+    o->sparks = -1;
+    switch (o->kind) {
     case 2:
         Ent_CHEST_SetState(o, &sda_m7c4c);
-        o->x34 = 1;
+        o->health = 1;
         break;
     default:
         Ent_CHEST_SetState(o, &sda_m7c48);
-        o->x34 = 0;
+        o->health = 0;
         break;
     }
     Entity_remove_from_update_list(o);

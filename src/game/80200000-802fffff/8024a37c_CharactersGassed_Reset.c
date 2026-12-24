@@ -1,19 +1,26 @@
 /* CharactersGassed_Reset @ 8024a37c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (fam-q) - worker B */
 #include "match/ctx.h"
-typedef struct S8024a37c {
-    char p0[0x4];
-    int x4;
-    char p8[0x4];
-    void *xc;
-} S8024a37c;
-extern void *sda13_m6a54;
-void SpriteEffectsManager_RemoveEffect(void *, void *);
-void CharactersGassed_Reset(S8024a37c *p) {
-    char *e; int z = 0; int i;
-    for (i = z; i < p->x4; i++) {
-        e = ((char **)p->xc)[i];
-        SpriteEffectsManager_RemoveEffect(sda13_m6a54, (e + 4));
-        *(int *)(e + 8) = z;
+/* the list the level object keeps (m_characters_gassed); an entry as in CharactersGassed_Free 8024a2d8 */
+typedef struct Entry {
+    int index;
+    int effect;                 /* handle of its sprite effect */
+    void *character;
+} Entry;
+typedef struct List {
+    int capacity;
+    int count;
+    Entry *items;
+    Entry **active;
+} List;
+extern void *sda13_m6a54;    /* sprite effects */
+void SpriteEffectsManager_RemoveEffect(void *, int *);
+void CharactersGassed_Reset(List *list) {
+    Entry *e;
+    int i;
+    for (i = 0; i < list->count; i++) {
+        e = list->active[i];
+        SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->effect);
+        e->character = 0;
     }
-    p->x4 = 0;
+    list->count = 0;
 }

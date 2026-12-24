@@ -3,11 +3,11 @@
  * "ET_CHECKPOINT". checkpoints: 80067ad0 passes this counter with the text "checkpoints". */
 #include "match/ctx.h"
 typedef unsigned int u32;
-typedef struct { char p[0x24]; int x24; char p28[0x10]; u32 x38; int x3c; int x40; int x44; int x48; int x4c; } Q;
-typedef struct { Q *x0; char p4[0x38]; u32 x3c; char p40[0xc]; int checkpoints; } Y;
-typedef struct { char p[0x3c]; int x3c; } X;
-typedef struct { int a0; u32 a4; int a8; int ac; int b0; int b4; int b8; } T;
-typedef struct { char p[0x1c]; u32 x1c; } G;
+typedef struct { char p[0x24]; int name; char p28[0x10]; u32 number; int character_limit; int x40; int x44; int x48; int x4c; } Q;
+typedef struct { Q *record; char p4[0x38]; u32 first_checkpoint; char p40[0xc]; int checkpoints; } Y;
+typedef struct { char p[0x3c]; int names; } X;
+typedef struct { int name; u32 number; int character_limit; int ac; int b0; int b4; int b8; } T;
+typedef struct { char p[0x1c]; u32 checkpoint; } G;
 typedef struct C C;
 extern char D_8033e328[], D_8030daf8[];
 extern G D_803a7b14;
@@ -17,24 +17,24 @@ extern C *__ct__14Ent_CHECKPOINTFv(C *);
 extern void set__1XFRC4Info(C *, T *);
 C *fn_8026ea54(X *o, Y *y) {
     C *c;
-    Q *a = y->x0;
+    Q *a = y->record;
     T t;
     c = Memory_Alloc(0x34, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (c) c = __ct__14Ent_CHECKPOINTFv(c);
-    t.a0 = o->x3c + a->x24;
-    t.a4 = a->x38;
-    t.a8 = a->x3c;
+    t.name = o->names + a->name;
+    t.number = a->number;
+    t.character_limit = a->character_limit;
     t.ac = a->x40;
     t.b0 = a->x44;
     t.b4 = a->x48;
     t.b8 = a->x4c;
     set__1XFRC4Info(c, &t);
-    if (a->x38 == D_803a7b14.x1c) {
-        y->x3c = 0;
+    if (a->number == D_803a7b14.checkpoint) {
+        y->first_checkpoint = 0;
         sda_m602c = c;
         sda_m6030 = c;
-    } else if (a->x38 < y->x3c) {
-        y->x3c = a->x38;
+    } else if (a->number < y->first_checkpoint) {
+        y->first_checkpoint = a->number;
         sda_m602c = c;
     }
     y->checkpoints++;

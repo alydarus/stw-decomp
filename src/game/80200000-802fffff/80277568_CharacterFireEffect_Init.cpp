@@ -50,30 +50,30 @@ static inline void bind(Chan *c, Pool *p, u16 id)
     c->active = 0;
     c->item->tag() = -1;
 }
-struct Def { char p0[0x14]; u16 x14; char p16[0x30 - 0x16]; u16 x30; char p32[0x4c - 0x32]; u16 x4c; };
+struct Def { char p0[0x14]; u16 flame_texture; char p16[0x30 - 0x16]; u16 torch_texture; char p32[0x4c - 0x32]; u16 smoke_texture; };
 struct Fx {
     char p0[0xe];
     u16 id;
-    int x10;
+    f32 *source;
     char p14[0x1e - 0x14];
     u16 f : 2, e : 2, d : 2, c : 3, b : 3, a : 3, x1f : 1;
     Chan chan[2];
-    Chan chan60;
-    Chan chan80;
+    Chan torch;
+    Chan smoke;
 };
 
 extern "C" void CharacterFireEffect_Init(Fx *o, u16 id, Pool *p, const Def *d);
 
 void CharacterFireEffect_Init(Fx *o, u16 id, Pool *p, const Def *d)
 {
-    u16 key = d->x14;
+    u16 key = d->flame_texture;
     o->id = id;
-    o->x10 = 0;
+    o->source = 0;
     o->c = o->b = o->a = 0;
     o->f = o->e = o->d = 0;
     for (int i = 0; i < 2; i++) {
         bind(&o->chan[i], p, key);
     }
-    bind(&o->chan60, p, d->x30);
-    bind(&o->chan80, p, d->x4c);
+    bind(&o->torch, p, d->torch_texture);
+    bind(&o->smoke, p, d->smoke_texture);
 }

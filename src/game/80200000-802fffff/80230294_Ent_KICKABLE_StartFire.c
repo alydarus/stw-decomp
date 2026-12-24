@@ -2,18 +2,18 @@
 #include "match/ctx.h"
 typedef struct S80230294 {
     char p0[0x28];
-    char x28[0x10];
-    int x38;
+    char pos[0x10];
+    int fire;
     char p3c[0x14];
-    int x50;
+    int kind;
 } S80230294;
 extern char *sda13_m69c0;
 int WorldFires_Start(char *, char *, int, char *, float, float);
 void Ent_KICKABLE_StartFire(S80230294 *t) {
-    if (t->x38 == -1) {
-        switch (t->x50) {
+    if (t->fire == -1) {
+        switch (t->kind) {
         case 0:
-            t->x38 = WorldFires_Start(sda13_m69c0 + 0x188, t->x28, 1, t->x28, -1.0f, 0.0f);
+            t->fire = WorldFires_Start(sda13_m69c0 + 0x188, t->pos, 1, t->pos, -1.0f, 0.0f);
             break;
         }
     }

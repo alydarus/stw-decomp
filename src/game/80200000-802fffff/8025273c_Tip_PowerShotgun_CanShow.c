@@ -1,46 +1,45 @@
 /* Tip_PowerShotgun_CanShow @ 8025273c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "include/shared/character.h"
-extern Character *sda13_m7708;
-extern f32 sda13_m8000;
-extern char D_80448BC0[];
-extern char D_80449338[];
-u8 PlayerProgress_IsWeaponEnabled(void *, s32);
-u8 PowerState_is_rage_full(void *);
-s32 Tip_RaiseUseCount(void *, u16);
-s32 Tip_PowerShotgun_CanShow(char *arg0) {
-    Tip_RaiseUseCount(arg0, (*(u16 *)(D_80448BC0 + 1906)));
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+#include "match/hints.h"
+extern Character *sda13_m7708;    /* the player */
+extern f32 sda13_m8000;    /* frames per second */
+u8 PlayerProgress_IsWeaponEnabled(struct PlayerProgress *, int);
+u8 PowerState_is_rage_full(struct PowerState *);
+extern Hints D_80448BC0;
+extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
+void Tip_RaiseUseCount(Tip *tip, u32 count);
+s32 Tip_PowerShotgun_CanShow(Tip *tip) {
+    Tip_RaiseUseCount(tip, D_80448BC0.power_shotgun_shots);
+    if (tip->shown != 0) {
         return 0;
     }
-    if ((u32) (*(u32 *)(((M2C_FIELD(arg0, s32 *, 0x10) * 4) + ((s32)D_80449338)))) >= 3U) {
+    if (D_80449338[tip->number] >= 3) {
         return 0;
     }
-    if (!(((u8) (*(u8 *)(D_80448BC0 + 1875)) >> 3U) & 1)) {
+    if (!D_80448BC0.flags753.b4) {
         return 0;
     }
-    if ((u16) (*(u16 *)(D_80448BC0 + 1856)) < 0xFU) {
+    if (D_80448BC0.hits_landed < 15) {
         return 0;
     }
-    if ((u32) (*(u32 *)(D_80449338 + 64)) < 3U) {
+    if (D_80449338[16] < 3) {
         return 0;
     }
-    if ((u32) (*(u32 *)(D_80449338 + 68)) < 3U) {
+    if (D_80449338[17] < 3) {
         return 0;
     }
-    if ((u32) (*(u32 *)(D_80449338 + 72)) < 3U) {
+    if (D_80449338[18] < 3) {
         return 0;
     }
     if (PlayerProgress_IsWeaponEnabled(sda13_m7708->progress, 4) == 0) {
         return 0;
     }
     if (PowerState_is_rage_full(sda13_m7708->power) == 0) {
-        M2C_FIELD(arg0, u32 *, 0x14) = 0U;
+        tip->frames = 0;
         return 0;
     }
-    M2C_FIELD(arg0, u32 *, 0x14) = (u32) (M2C_FIELD(arg0, u32 *, 0x14) + 1);
-    if ((f32) M2C_FIELD(arg0, u32 *, 0x14) < ((10.0f) * sda13_m8000)) {
+    tip->frames++;
+    if ((f32) tip->frames < 10.0f * sda13_m8000) {
         return 0;
     }
-    return ((u8) (*(u8 *)(D_80448BC0 + 242)) >> 3U) & 1;
+    return (D_80448BC0.situation >> 3) & 1;
 }

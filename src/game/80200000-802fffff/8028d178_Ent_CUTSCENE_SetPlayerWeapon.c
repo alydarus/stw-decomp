@@ -11,7 +11,7 @@ typedef struct Cutscene {
     u8 can_skip;
     u8 p25[3];
     u32 x28;
-    u32 x2c;
+    u32 player_weapon;
     u8 x30;
     u8 p31[3];
     s32 kind;
@@ -25,5 +25,5 @@ typedef struct Cutscene {
 } Cutscene;
 
 void Ent_CUTSCENE_SetPlayerWeapon(Cutscene *o, u32 v) {
-    o->x2c = v;
+    o->player_weapon = v;
 }

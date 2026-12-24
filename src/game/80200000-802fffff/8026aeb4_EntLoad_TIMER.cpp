@@ -46,7 +46,7 @@ struct Record {
     char p0[0x3c];
     float x3c;
     float x40;
-    int x44;
+    int once;
 };
 extern "C" Ent_TIMER *fn_8026aeb4(char *self, Record **argp) {
     Record *s = *argp;
@@ -54,7 +54,7 @@ extern "C" Ent_TIMER *fn_8026aeb4(char *self, Record **argp) {
     V v;
     v.a = s->x3c;
     v.b = s->x40;
-    v.c = s->x44;
+    v.c = s->once;
     Ent_TIMER_init(o, &v);
     return o;
 }

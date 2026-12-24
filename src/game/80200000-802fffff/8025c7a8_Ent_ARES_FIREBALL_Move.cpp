@@ -20,7 +20,7 @@ struct V4 {
     void operator+=(const V4 &v) { x += v.x; y += v.y; z += v.z; }
 };
 #define SHARED_OWN_V4
-#include "include/shared/character.h"
+#include "match/ares.h"
 
 static inline V4 rot_y(const V4 &v, f32 c, f32 s)
 {
@@ -28,33 +28,16 @@ static inline V4 rot_y(const V4 &v, f32 c, f32 s)
 }
 
 
-struct Trail {
-    char p0[0x20];
-    V4 pos;
-    f32 yaw;
-    f32 x34;
-    Character *owner;
-    u8 x3c;
-    char p3d[3];
-    V4 point[50];
-    f32 time[50];
-    u16 head;
-    char p42a[2];
-    u8 tick;
-    u8 wrapped;
-    u8 started;
-};
-
 extern "C" char *sda_m69c0;
 extern "C" f32 D_80360434[];
-extern "C" void Ent_ARES_FIREBALL_Explode(Trail *);
-extern "C" void Ent_ARES_FIREBALL_GetGoal(Trail *, V4 *, f32);
+extern "C" void Ent_ARES_FIREBALL_Explode(AresFireball *);
+extern "C" void Ent_ARES_FIREBALL_GetGoal(AresFireball *, V4 *, f32);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" int WorldFires_Start(void *, V4 *, int, void *, f32, f32);
 
-static inline void record(Trail *t)
+static inline void record(AresFireball *t)
 {
     u16 i;
     u8 add = 0;
@@ -92,7 +75,7 @@ static inline void record(Trail *t)
     }
 }
 
-extern "C" void Ent_ARES_FIREBALL_Move(Trail *t)
+extern "C" void Ent_ARES_FIREBALL_Move(AresFireball *t)
 {
     f32 dx, dy, dz;
     dy = t->owner->pos.y - t->pos.y;

@@ -27,7 +27,7 @@ struct Voice {
     u16 delay;          /* frames until the start */
     void *next;
 };
-struct Stream : Voice { void *x88; };
+struct Stream : Voice { void *samples;    /* pointer to the sample, for SoundStream_Play 80267e38 */ };
 extern "C" {
 extern float sda_m7b58;
 void SoundStream_Play(Stream *, void *, int);
@@ -57,7 +57,7 @@ static inline void stop(Voice *v) {
 }
 static inline void countdown(Stream *s, int positional) {
     if (s->delay) {
-        if (--s->delay == 0) SoundStream_Play(s, s->x88, positional);
+        if (--s->delay == 0) SoundStream_Play(s, s->samples, positional);
     }
 }
 static inline void countdown(Voice *v) {

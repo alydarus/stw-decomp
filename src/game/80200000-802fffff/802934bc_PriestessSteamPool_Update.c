@@ -9,7 +9,7 @@
 typedef struct { int x0; int x4; int x8; u32 xc; } R80288e44;
 typedef struct { R80288e44 *x0; u16 x4; u16 x6; } H80288e44;
 typedef struct { char x0[0x10]; } U8019a768;
-typedef struct { u8 pad0[0x14]; H80288e44 *x14; } E802934bc;
+typedef struct { u8 pad0[0x14]; H80288e44 *slot; } E802934bc;
 typedef struct {
     int x0;
     u16 x4;
@@ -18,7 +18,7 @@ typedef struct {
     E802934bc **xc;
     u8 pad10[0xc];
     /* PageTable_RemoveUse and its callees read +0, +4, +8 and +0xc of this object */
-    U8019a768 x1c;
+    U8019a768 pages;
 } S802934bc;
 extern u8 PriestessSteamParticle_Update__FP1PUcf(E802934bc *, u8, f32);
 extern void PageTable_RemoveUse(U8019a768 *, H80288e44 *);
@@ -33,9 +33,9 @@ void PriestessSteamPool_Update(S802934bc *p, u8 a, f32 b) {
             E802934bc *e;
             p->x6 = p->x6 - 1;
             e = p->xc[i];
-            if (*H80288e44_xc(e->x14) != 0xffffffffu) {
-                *H80288e44_xc(e->x14) = 0xffffffffu;
-                PageTable_RemoveUse(&p->x1c, e->x14);
+            if (*H80288e44_xc(e->slot) != 0xffffffffu) {
+                *H80288e44_xc(e->slot) = 0xffffffffu;
+                PageTable_RemoveUse(&p->pages, e->slot);
             }
             if (p->x6 != i) {
                 E802934bc *t = p->xc[p->x6];

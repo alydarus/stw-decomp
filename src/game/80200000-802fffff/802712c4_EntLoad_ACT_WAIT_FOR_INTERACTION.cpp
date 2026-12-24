@@ -8,10 +8,10 @@
    "GC_HW2_Release_Prefix.h" with line 51 (and 548 pass line 56, new[]), which only a function inside that header gives.
    Grey area: the members are still raw offsets; the file string of operator new is an offset into the pool D_8030daf8. */
 typedef unsigned int u32;
-struct Spec { char p0[0x38]; int x38; char p3c[4]; char x40[0x18]; char x58[0x18]; u32 x70; char p74[4]; int x78; char p7c[4]; int x80; };
+struct Spec { char p0[0x38]; int zone; char p3c[4]; char reaction_codes[0x18]; char reaction_params[0x18]; u32 x70; char p74[4]; int text_database; char p7c[4]; int text_name; };
 struct D_80314324 { char p0[0x60]; D_80314324(int, int); };
 struct Group;
-struct Loader { char p0[0xc]; Group **x0c; char p10[0x3c - 0x10]; char *x3c; };
+struct Loader { char p0[0xc]; Group **entities; char p10[0x3c - 0x10]; char *names; };
 extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *Memory_Alloc(u32, char *, const char *, int, int);
@@ -24,11 +24,11 @@ D_80314324 *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp);
 inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
 D_80314324 *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp) {
     Spec *s = *pp;
-    int id = EntityManager_find_text_database(o, s->x78);
-    int sound = TextManager_FindText(D_80361bf8, o->x3c + s->x80, id);
+    int id = EntityManager_find_text_database(o, s->text_database);
+    int sound = TextManager_FindText(D_80361bf8, o->names + s->text_name, id);
     D_80314324 *x = new D_80314324(s->x70, sound);
-    Group *g = o->x0c[s->x38];
+    Group *g = o->entities[s->zone];
     EntityZone_add_entity(g, x);
-    fn_8002ecd4(x, s->x40, s->x58);
+    fn_8002ecd4(x, s->reaction_codes, s->reaction_params);
     return x;
 }

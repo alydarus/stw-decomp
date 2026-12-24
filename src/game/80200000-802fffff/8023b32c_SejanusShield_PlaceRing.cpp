@@ -15,7 +15,7 @@ struct MI : M {
     }
 };
 struct E { char p0[0xc]; Col c; int x10; M m; f32 x54, x58, x5c, x60; int x64, st; };
-struct O { E e[20]; f32 x870; char p874[0x88c - 0x874]; f32 x88c, x890, x894, x898, t, dt; int x8a4, n; };
+struct O { E e[20]; f32 rise; char p874[0x88c - 0x874]; f32 centre_x, centre_y, centre_z, centre_w, t, dt; int x8a4, n; };
 struct Kt { f32 v0, v4, v8, vc, v10; int x14, x18; u8 b1c, b1d; char p1e[2]; f32 v20, v24, v28, v2c, v30, v34, v38, v3c, v40, v44, v48, v4c, v50, v54, v58, v5c, v60; };
 extern "C" Kt D_803e3be4;
 extern "C" double sin(double);
@@ -41,7 +41,7 @@ extern "C" void SejanusShield_PlaceRing(O *o, int i, Col cin, f32 f)
     M m;
     Col c;
     f32 r = (f - D_803e3be4.v20) / (D_803e3be4.v24 - D_803e3be4.v20);
-    f32 ph = D_803e3be4.v58 * (f32)i + o->x870;
+    f32 ph = D_803e3be4.v58 * (f32)i + o->rise;
     f32 a = 3.1415927f * (ph / D_803e3be4.v10);
     c = cin;
     if (ph < D_803e3be4.v60) {
@@ -56,11 +56,11 @@ extern "C" void SejanusShield_PlaceRing(O *o, int i, Col cin, f32 f)
         m = id;
     }
     f32 w = f * (f32)sin(a) - D_803e3be4.v20;
-    f32 b = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->x870 / D_803e3be4.v58));
+    f32 b = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->rise / D_803e3be4.v58));
     f32 lo = D_803e3be4.v28;
     f32 sy = b * (D_803e3be4.v2c - lo) + lo;
     f32 sx = (w * r + D_803e3be4.v20) * (1.0f - D_803e3be4.v30 * b);
     Scale(&m, sx, sy, sx);
-    TransV(&m, *(V3 *)&o->x88c + V3(0.0f, ph, 0.0f));
+    TransV(&m, *(V3 *)&o->centre_x + V3(0.0f, ph, 0.0f));
     SetSlice(o, i, c, m);
 }

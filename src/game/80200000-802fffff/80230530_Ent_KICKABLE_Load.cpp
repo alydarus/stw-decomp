@@ -23,8 +23,8 @@ struct Handles { char p0[8]; void *x8; };
 struct Mgr { char p0[0x188]; Handles x188; };
 struct Entry {
     char p0[0x20];
-    int x20;
-    f32 x24;
+    int frame;
+    f32 time;
     char p28[0xa4 - 0x28];
 };
 struct Table {
@@ -34,14 +34,14 @@ struct Table {
 };
 struct O {
     char p0[0x38];
-    int x38;
+    int fire;
     char p3c[0x50 - 0x3c];
-    int x50;
+    int kind;
     char p54[0x60 - 0x54];
     int x60, x64, x68, x6c;
     char p70[0xb4 - 0x70];
-    int xb4;
-    int xb8;
+    int body;
+    int state;
     inline void update_ranges();
 };
 
@@ -58,13 +58,13 @@ extern "C" void RigidBody_Pose(Entry *e);
 inline void Table::start(int i, int arg) {
     Entry *e = &x0[i];
     RigidBody_Finish(e, arg);
-    e->x20 = (int)(e->x24 / 0.1f);
+    e->frame = (int)(e->time / 0.1f);
     RigidBody_Pose(e);
 }
 
 inline void O::update_ranges() {
     if (Entity_is_parent_enabled(this)) {
-        if (xb8 == 0) {
+        if (state == 0) {
             CollisionGroups_EnableRange(&sda_m70d8, x60, x64);
             CollisionGroups_DisableRange(&sda_m70d8, x68, x6c);
         } else {
@@ -78,16 +78,16 @@ inline void O::update_ranges() {
 }
 
 extern "C" u8 *Ent_KICKABLE_Load(O *o, u8 *p) {
-    o->xb8 = *p++;
+    o->state = *p++;
     o->update_ranges();
-    if (o->xb8 == 1) {
-        if (o->x38 != -1) switch (o->x50) {
+    if (o->state == 1) {
+        if (o->fire != -1) switch (o->kind) {
         case 0:
-            WorldFires_Stop(&D_804792c0->x188, o->x38);
-            o->x38 = -1;
+            WorldFires_Stop(&D_804792c0->x188, o->fire);
+            o->fire = -1;
             break;
         }
-        D_8038d280.start(o->xb4, 0);
+        D_8038d280.start(o->body, 0);
     }
     return p;
 }

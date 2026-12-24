@@ -1,9 +1,8 @@
 /* 80252170 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Tip_Fire_CanShow */
 //CPP
-#include "match/ctx.h"
+#include "match/hints.h"
 
 typedef unsigned char u8;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct G {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
@@ -14,21 +13,19 @@ struct G {
     virtual void s60();
     virtual unsigned count();
 };
-struct GD { char p[0x239]; F8 f239; };
-struct O { char p[0x14]; unsigned x14; int x18; u8 b1c; };
 extern "C" G *sda_m7708;
 extern "C" float sda_m8000;
-extern "C" bool Tip_Fire_CanShow(O *o) {
-    if (o->b1c) return false;
+extern "C" bool Tip_Fire_CanShow(Tip *o) {
+    if (o->shown) return false;
     {
-        bool b = ((GD *)sda_m7708)->f239.a6;
-        if ((bool)o->x18 != b) {
-            o->x18 = b;
-            if ((bool)o->x18 == true) o->x14 = 0;
+        bool b = ((Character *)sda_m7708)->flags239.b6;
+        if ((bool)o->last_value != b) {
+            o->last_value = b;
+            if ((bool)o->last_value == true) o->frames = 0;
         }
     }
-    if (o->x18 == 0) return false;
-    o->x14++;
+    if (o->last_value == 0) return false;
+    o->frames++;
     if (sda_m7708->count() < 50) return true;
-    return (float)o->x14 > 3.0f * sda_m8000;
+    return (float)o->frames > 3.0f * sda_m8000;
 }

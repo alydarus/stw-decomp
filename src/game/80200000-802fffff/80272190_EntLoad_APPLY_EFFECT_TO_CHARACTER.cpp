@@ -47,14 +47,14 @@ extern char D_8033E328[];
 extern "C" void Ent_APPLY_EFFECT_TO_CHARACTER_init(void *, int, int);
 typedef struct S80272190 {
     char p0[0x38];
-    int  x38;
-    int  x3c;
+    int  character_id;
+    int  effect;
 } S80272190;
 extern "C" L1_8033d11c *EntLoad_APPLY_EFFECT_TO_CHARACTER(char *self, S80272190 **argp) {
 
     S80272190 *s = *argp;
     void *p = operator new(28, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L1_8033d11c *o = new (p) L1_8033d11c;
-    Ent_APPLY_EFFECT_TO_CHARACTER_init(o, s->x38, s->x3c);
+    Ent_APPLY_EFFECT_TO_CHARACTER_init(o, s->character_id, s->effect);
     return o;
 }

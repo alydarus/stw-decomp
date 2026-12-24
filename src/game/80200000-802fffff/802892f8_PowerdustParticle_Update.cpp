@@ -36,17 +36,17 @@ struct H {
 struct P {
     Vec3 vel;
     f32 xc;
-    H *x10;
-    f32 x14;
-    f32 x18;
-    u8 x1c, x1d, x1e, x1f;
-    u16 x20, x22;
+    H *slot;
+    f32 gravity;
+    f32 floor;
+    u8 alpha, life, start_life, fade;
+    u16 start_size, end_size;
 };
 
 extern "C" void PageTable_RemoveUse(char *, H *);
 
 extern "C" u8 PowerdustParticle_Update(P *p, u8 flag, char *o, f32 dt) {
-    PV *pos = &p->x10->x0->pos[p->x10->x6];
+    PV *pos = &p->slot->x0->pos[p->slot->x6];
     f32 d;
     f32 x;
     f32 y;
@@ -65,16 +65,16 @@ extern "C" u8 PowerdustParticle_Update(P *p, u8 flag, char *o, f32 dt) {
         pos->y += dy;
         pos->z += dz;
     }
-    if (flag && --p->x1d != 0) {
+    if (flag && --p->life != 0) {
         d = p->xc;
-        p->vel.y -= p->x14;
+        p->vel.y -= p->gravity;
         if (p->vel.y >= 0.0f) {
             p->vel.y *= d;
         }
         {
             f32 lim;
             y = pos->y;
-            lim = p->x18;
+            lim = p->floor;
             x = pos->x;
             z = pos->z;
             if (y < lim) {
@@ -86,27 +86,27 @@ extern "C" u8 PowerdustParticle_Update(P *p, u8 flag, char *o, f32 dt) {
         }
         p->vel.x *= d;
         p->vel.z *= d;
-        left = p->x1d;
-        total = p->x1e;
+        left = p->life;
+        total = p->start_life;
         a = (f32)left / (f32)total;
-        GXColor &c = p->x10->colour();
+        GXColor &c = p->slot->colour();
         el = total - left;
-        fade = p->x1f;
+        fade = p->fade;
         if (el < fade) {
-            c.a = rnd((f32)el * ((f32)p->x1c / (f32)fade));
+            c.a = rnd((f32)el * ((f32)p->alpha / (f32)fade));
         } else {
-            c.a = p->x1c - (u8)rnd((f32)p->x1c / (f32)(u8)(total - fade) * (f32)(el - fade));
+            c.a = p->alpha - (u8)rnd((f32)p->alpha / (f32)(u8)(total - fade) * (f32)(el - fade));
         }
         s = 1.0f;
-        if (y - p->x18 > 0.0f) {
-            s = 0.1f * (y - p->x18) + s;
+        if (y - p->floor > 0.0f) {
+            s = 0.1f * (y - p->floor) + s;
         }
-        u32 q = p->x20 + rnd((1.0f - a) * (f32)(p->x22 - p->x20));
+        u32 q = p->start_size + rnd((1.0f - a) * (f32)(p->end_size - p->start_size));
         int r = rnd((f32)q * s);
         pos->w = r | (q << 16);
-    } else if (p->x1d == 0) {
+    } else if (p->life == 0) {
         pos->w = -1;
-        PageTable_RemoveUse(o + 0xc, p->x10);
+        PageTable_RemoveUse(o + 0xc, p->slot);
         return 0;
     }
     return 1;

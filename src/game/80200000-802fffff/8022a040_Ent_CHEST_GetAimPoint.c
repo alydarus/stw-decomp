@@ -1,6 +1,4 @@
 /* Ent_CHEST_GetAimPoint @ 8022a040  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
 /* Virtual function: +0xa0 of the class table 8033a7a4. */
-#include "match/ctx.h"
-typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x98]; Vec4 x98; } Obj_8033a7a4;
-Vec4 *Ent_CHEST_GetAimPoint(Obj_8033a7a4 *self) { return &self->x98; }
+#include "match/ent_chest.h"
+V4 *Ent_CHEST_GetAimPoint(Ent_CHEST *self) { return &self->setup.pos; }

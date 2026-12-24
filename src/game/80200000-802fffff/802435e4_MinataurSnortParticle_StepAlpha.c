@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 typedef struct S802435e4 {
     char p0[0x20];
-    f32  x20;
-    f32  x24;
+    f32  alpha_step;
+    f32  alpha_rest;
 } S802435e4;
 int MinataurSnortParticle_StepAlpha(S802435e4 *p) {
-    float s = p->x20 + p->x24;
+    float s = p->alpha_step + p->alpha_rest;
     s8 i = (int)s;
-    p->x24 = s - i;
+    p->alpha_rest = s - i;
     return i;
 }

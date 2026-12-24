@@ -1,14 +1,17 @@
 /* Ent_ARTILLERY_init @ 80228514  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "match/C/ctx_C.h"
-typedef struct S80228514 {
-    char p0[0x14];
-    s32 x14;
-    s32 x18;
-    s32 x1c;
-} S80228514;
-void Ent_ARTILLERY_init(S80228514 *arg0, const char *arg1) {
-    arg0->x14 = (s32) M2C_CFIELD(arg1, s32 *, 0);
-    arg0->x18 = (s32) M2C_CFIELD(arg1, s32 *, 4);
-    arg0->x1c = (s32) M2C_CFIELD(arg1, s32 *, 8);
+#include "include/shared/entity.h"
+/* fields as in 80228548 */
+typedef struct ArtillerySetup {
+    int origin_id;
+    int target_id;
+    int blast_type;
+} ArtillerySetup;
+typedef struct Ent_ARTILLERY {
+    Entity entity;
+    ArtillerySetup setup;
+} Ent_ARTILLERY;
+void Ent_ARTILLERY_init(Ent_ARTILLERY *self, const ArtillerySetup *setup) {
+    self->setup.origin_id = setup->origin_id;
+    self->setup.target_id = setup->target_id;
+    self->setup.blast_type = setup->blast_type;
 }

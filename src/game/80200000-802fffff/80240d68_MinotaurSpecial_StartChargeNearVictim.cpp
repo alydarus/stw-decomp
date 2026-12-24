@@ -21,26 +21,20 @@ struct V4 {
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
 };
 #define SHARED_OWN_V4
-#include "include/shared/character.h"
-struct PowerState { char p0[0x1d]; u8 x1d; };
-struct O28 { char p0[0xfc]; Character *xfc; };
-struct O34 { char p0[0x78]; int x78; };
-struct O {
-    char p0[0x28]; O28 *x28; Character *x2c; char p30[4]; O34 *x34; char p38[4]; Character *x3c;
-    char p40[0x120 - 0x40]; f32 x120; f32 x124; int x128; char p12c[3]; u8 x12f;
-};
+#include "match/minotaur_special.h"
+#include "include/power_state.h"
 struct T0 { float x0; float x4; float x8; };
 extern "C" T0 D_80360434;
 extern V4 D_804482f4;
 extern V4 D_804482a4;
 extern f32 sda13_m7c28;
 extern "C" {
-void MinotaurSpecial_GetBoxNearVictim(O *, V4 *, V4 *);
-void MinotaurSpecial_WallLineFromSide(O *, V4 *, V4 *, const V4 *, u8, const V4 *);
-u8 MinotaurSpecial_IsLinedUp(O *, V4 *, V4 *, u8);
-void MinotaurSpecial_StartCharge(O *, V4 *, V4 *, u8);
-void GrabModule_SetState(O *, u32);
-void SteeringHelper_set_goals(O34 *, V4 *, V4 *, u8);
+void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *, V4 *, V4 *);
+void MinotaurSpecial_WallLineFromSide(MinotaurSpecial *, V4 *, V4 *, const V4 *, u8, const V4 *);
+u8 MinotaurSpecial_IsLinedUp(MinotaurSpecial *, V4 *, V4 *, u8);
+void MinotaurSpecial_StartCharge(MinotaurSpecial *, V4 *, V4 *, u8);
+void GrabModule_SetState(MinotaurSpecial *, u32);
+void SteeringHelper_set_goals(SteeringHelper *, V4 *, V4 *, u8);
 }
 extern "C" double atan2(double, double);
 
@@ -64,8 +58,8 @@ static inline u8 xb9f00(const V4 *to, const V4 *from) {
     return 2;
 }
 
-extern "C" void MinotaurSpecial_StartChargeNearVictim(O *o);
-void MinotaurSpecial_StartChargeNearVictim(O *o)
+extern "C" void MinotaurSpecial_StartChargeNearVictim(MinotaurSpecial *o);
+void MinotaurSpecial_StartChargeNearVictim(MinotaurSpecial *o)
 {
     V4 v;
     V4 b;
@@ -74,49 +68,49 @@ void MinotaurSpecial_StartChargeNearVictim(O *o)
     u8 d;
     u8 k;
     u8 f;
-    r = sda13_m7c28 * o->x124;
-    D_804482f4 = xb9c30(o->x3c->pos);
+    r = sda13_m7c28 * o->reach;
+    D_804482f4 = xb9c30(o->target->pos);
     MinotaurSpecial_GetBoxNearVictim(o, t, &D_804482f4);
-    if ((o->x12f >> 5) & 1) {
-        V4 g = xb9c30(o->x2c->pos);
-        d = xb9f00(&g, &o->x2c->pos);
+    if (o->flags.b2) {
+        V4 g = xb9c30(o->owner->pos);
+        d = xb9f00(&g, &o->owner->pos);
     } else {
-        d = xb9f00(&o->x3c->pos, &o->x2c->pos);
+        d = xb9f00(&o->target->pos, &o->owner->pos);
     }
     MinotaurSpecial_WallLineFromSide(o, &v, &b, &D_804482f4, d, t);
     k = 0;
     f = 1;
     {
-        if (!((WHOLE_BYTE(o->x28->xfc->activity.data.flags.byte.hi) >> 5) & 1)) { if (!((WHOLE_BYTE(o->x28->xfc->activity.data.flags.byte.hi) >> 6) & 1)) f = 0; }
+        if (!((WHOLE_BYTE(o->manager->owner->activity.data.flags.byte.hi) >> 5) & 1)) { if (!((WHOLE_BYTE(o->manager->owner->activity.data.flags.byte.hi) >> 6) & 1)) f = 0; }
     }
-    if (f || ((o->x12f >> 5) & 1 && (WHOLE_BYTE(o->x2c->state30c) >> 7) & 1)) {
-        if ((o->x12f >> 5) & 1) {
+    if (f || (o->flags.b2 && (WHOLE_BYTE(o->owner->state30c) >> 7) & 1)) {
+        if (o->flags.b2) {
             k = 1;
         } else {
-            PowerState *p = o->x3c->power;
-            if (p && p->x1d) k = 1;
+            PowerState *p = o->target->power;
+            if (p && p->guard) k = 1;
         }
-        if (o->x2c->health.dist_sq < 49.0f) {
+        if (o->owner->health.dist_sq < 49.0f) {
             GrabModule_SetState(o, 0);
         } else {
             GrabModule_SetState(o, 0);
-            if (o->x2c->health.dist_sq < 225.0f || o->x2c->health.dist_sq > r * r) k = 1;
-            else if (o->x120 <= D_80360434.x0) k = 1;
+            if (o->owner->health.dist_sq < 225.0f || o->owner->health.dist_sq > r * r) k = 1;
+            else if (o->next_charge <= D_80360434.x0) k = 1;
         }
     }
     static u8 s = 1;
     f = 0;
     if (k && s) f = 1;
-    if (f && MinotaurSpecial_IsLinedUp(o, &b, &o->x2c->pos, d)) {
+    if (f && MinotaurSpecial_IsLinedUp(o, &b, &o->owner->pos, d)) {
         MinotaurSpecial_StartCharge(o, &v, &b, d);
-        if ((o->x12f >> 5) & 1) o->x128 = 9;
-        else o->x128 = 7;
+        if (o->flags.b2) o->step = 9;
+        else o->step = 7;
     } else {
         f = 0;
-        if (o->x2c->health.dist_sq > r * r || 10.0f + o->x120 < D_80360434.x0) f = 1;
-        if (f) o->x34->x78 = 1;
-        else o->x34->x78 = 0;
-        SteeringHelper_set_goals(o->x34, &v, &v, 0);
+        if (o->owner->health.dist_sq > r * r || 10.0f + o->next_charge < D_80360434.x0) f = 1;
+        if (f) o->steering->move_mode = 1;
+        else o->steering->move_mode = 0;
+        SteeringHelper_set_goals(o->steering, &v, &v, 0);
         D_804482a4 = v;
     }
 }

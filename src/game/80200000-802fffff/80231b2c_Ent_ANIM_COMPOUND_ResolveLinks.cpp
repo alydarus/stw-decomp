@@ -37,11 +37,12 @@ struct I2 { I *x0; };
 struct R { I2 *x0; char p4[0x1c]; };
 struct SA { char p0[0x14]; };
 struct SB { char b14[4]; };
+/* Ent_ANIM_COMPOUND of match/ent_anim_compound.h with its second base class */
 struct S : SA, SB {
-    f32 x18, x1c, x20; char p24[4]; f32 x28; int x2c; char *x30; int x34; char *x38;
-    int x3c; u32 x40; int x44, x48, x4c, x50, x54; u8 x58; char p59[3]; int x5c; char p60[4];
-    u8 x64; char p65[3]; int x68; u8 x6c; char p6d[3]; int x70; int x74; u32 x78; void *x7c; void *x80; void *x84; void *x88; int x8c;
-    u8 x90; char p91[3]; int x94; char p98[4]; u8 *x9c; char pa0[4]; u8 *xa4;
+    f32 x, y, z; char p24[4]; f32 yaw; int forward_model; char *forward_clip; int back_model; char *back_clip;
+    int setup_first_group; u32 setup_group_count; int start_id, end_id, forward_id, back_id, setup_back_target; u8 setup_placed; char p59[3]; int setup_part_mode; char p60[4];
+    u8 has_forward; char p65[3]; int forward_body; u8 has_back; char p6d[3]; int back_body; int first_group; u32 group_count; void *start_part; void *end_part; void *forward_part; void *back_part; int back_target;
+    u8 placed; char p91[3]; int part_mode; char p98[4]; u8 *start_on; char pa0[4]; u8 *now_on;
 };
 extern "C" {
 extern char D_8038d280[];
@@ -58,17 +59,17 @@ static inline void tr(S *o, M44 *m) {
     f32 *a = m->m[0], *d = m->m[3], *b = m->m[1], *c = m->m[2];
     int i;
     for (i = 0; i < 4; i++) {
-        a[i] += o->x18 * d[i];
-        b[i] += o->x1c * d[i];
-        c[i] += o->x20 * d[i];
+        a[i] += o->x * d[i];
+        b[i] += o->y * d[i];
+        c[i] += o->z * d[i];
     }
 }
 extern "C" void Ent_ANIM_COMPOUND_ResolveLinks(S *o) {
     M44 m;
     f32 a, s, c;
-    o->x90 = o->x58;
-    o->x94 = o->x5c;
-    a = o->x28;
+    o->placed = o->setup_placed;
+    o->part_mode = o->setup_part_mode;
+    a = o->yaw;
     s = (f32)cos(a);
     c = (f32)sin(a);
     m.m[0][0] = s;
@@ -88,34 +89,34 @@ extern "C" void Ent_ANIM_COMPOUND_ResolveLinks(S *o) {
     m.m[1][3] = 0.0f;
     m.m[0][3] = 0.0f;
     tr(o, &m);
-    if (strcmp(o->x30, "") != 0) {
-        o->x68 = RigidBodies_Create(D_8038d280, o->x2c, o->x30, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x4c), o->x58 ? &m : 0);
-        o->x64 = 1;
+    if (strcmp(o->forward_clip, "") != 0) {
+        o->forward_body = RigidBodies_Create(D_8038d280, o->forward_model, o->forward_clip, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->forward_id), o->setup_placed ? &m : 0);
+        o->has_forward = 1;
     } else {
-        o->x64 = 0;
+        o->has_forward = 0;
     }
-    if (strcmp(o->x38, "") != 0) {
-        o->x70 = RigidBodies_Create(D_8038d280, o->x34, o->x38, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->x50), o->x58 ? &m : 0);
-        o->x6c = 1;
+    if (strcmp(o->back_clip, "") != 0) {
+        o->back_body = RigidBodies_Create(D_8038d280, o->back_model, o->back_clip, 4, o, EntityManager_get_entity_mapped(D_8035b330, o->back_id), o->setup_placed ? &m : 0);
+        o->has_back = 1;
     } else {
-        o->x6c = 0;
+        o->has_back = 0;
     }
-    o->x74 = o->x3c;
-    o->x78 = o->x40;
-    o->x7c = EntityManager_get_entity_mapped(D_8035b330, o->x44);
-    o->x80 = EntityManager_get_entity_mapped(D_8035b330, o->x48);
-    o->x84 = EntityManager_get_entity_mapped(D_8035b330, o->x4c);
-    o->x88 = EntityManager_get_entity_mapped(D_8035b330, o->x50);
-    o->x8c = o->x54;
-    if (o->x78) {
+    o->first_group = o->setup_first_group;
+    o->group_count = o->setup_group_count;
+    o->start_part = EntityManager_get_entity_mapped(D_8035b330, o->start_id);
+    o->end_part = EntityManager_get_entity_mapped(D_8035b330, o->end_id);
+    o->forward_part = EntityManager_get_entity_mapped(D_8035b330, o->forward_id);
+    o->back_part = EntityManager_get_entity_mapped(D_8035b330, o->back_id);
+    o->back_target = o->setup_back_target;
+    if (o->group_count) {
         u8 *ix;
         u32 j;
-        fn_8003c820(&o->x9c, o->x78, "anim compound collision indexes");
-        fn_8003c820(&o->xa4, o->x78, "anim compound collision state");
-        for (j = 0; j < o->x78; j++) {
-            ix = o->x9c;
-            u8 *st = o->xa4;
-            u8 v = sda_m70d8[o->x74 + j].x0->x0->xc & 1;
+        fn_8003c820(&o->start_on, o->group_count, "anim compound collision indexes");
+        fn_8003c820(&o->now_on, o->group_count, "anim compound collision state");
+        for (j = 0; j < o->group_count; j++) {
+            ix = o->start_on;
+            u8 *st = o->now_on;
+            u8 v = sda_m70d8[o->first_group + j].x0->x0->xc & 1;
             st[j] = v;
             ix[j] = v;
         }

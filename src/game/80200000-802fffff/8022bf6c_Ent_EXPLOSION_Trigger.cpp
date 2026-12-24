@@ -12,7 +12,7 @@ struct W {
     virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
     virtual V4 *pos();
 };
-struct O { char p[0x14]; V4 v; int x24; float x28; void *x2c; unsigned x30; };
+struct O { char p[0x14]; V4 pos; int damage; float radius; void *type; unsigned at_entity; };
 extern "C" char D_8035b330[];
 extern "C" char D_803a871c[];
 extern "C" char *sda_m69c0;
@@ -26,23 +26,23 @@ extern "C" void Ent_EXPLOSION_Trigger(O *o) {
     if (Entity_is_enabled(o)) {
         V4 v;
         V4 s;
-        v.x = o->v.x;
-        v.y = o->v.y;
-        v.z = o->v.z;
-        v.w = o->v.w;
-        if (o->x30 != 0) {
-            V4 *r = EntityManager_get_entity_mapped(D_8035b330, o->x30)->pos();
+        v.x = o->pos.x;
+        v.y = o->pos.y;
+        v.z = o->pos.z;
+        v.w = o->pos.w;
+        if (o->at_entity != 0) {
+            V4 *r = EntityManager_get_entity_mapped(D_8035b330, o->at_entity)->pos();
             v.x = r->x;
             v.y = r->y;
             v.z = r->z;
             v.w = r->w;
         }
-        EffectsManager_StartExplosion(sda_m69c0 + 0x188, &v, o->x2c, o->x28);
+        EffectsManager_StartExplosion(sda_m69c0 + 0x188, &v, o->type, o->radius);
         CameraState_ShakeAt(D_803a871c, 3, &v);
-        bool k = o->x2c != 0;
+        bool k = o->type != 0;
         s.x = 0.0f;
         s.y = 2.0f;
         s.z = 2.0f;
-        Grid_Blast(sda_m7538, &v, o->x28, o->x24, &s, k, 0, 0);
+        Grid_Blast(sda_m7538, &v, o->radius, o->damage, &s, k, 0, 0);
     }
 }

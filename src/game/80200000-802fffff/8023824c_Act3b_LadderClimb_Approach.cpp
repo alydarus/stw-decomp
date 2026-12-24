@@ -90,7 +90,7 @@ struct Approach {
     char p14[0x28 - 0x14];
     V4 goal;
     int motionAtGoal;
-    Bits8 x3c;
+    Bits8 flags;
 };
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Approach *, V4 *);
 static const float CloseEnough = 0.1f;
@@ -134,7 +134,7 @@ static inline int ChooseWalk(float turn) {
 extern "C" u8 Act3b_LadderClimb_Approach(Approach *a) {
     float turn;
     float dx, dz, square;
-    if (a->x3c.b0) return 1;
+    if (a->flags.b0) return 1;
     {
         V4 *to = a->lookAt->Place();
         float angle = (float)atan2(to->x - a->goal.x, to->z - a->goal.z);
@@ -159,7 +159,7 @@ extern "C" u8 Act3b_LadderClimb_Approach(Approach *a) {
             f->flags233.b7 = 0;
         }
         if (fabsf_ptr(&turn) < 0.017453292f) {
-            a->x3c.b0 = 1;
+            a->flags.b0 = 1;
             ((Fighter *)a->base.owner)->Play(a->motionAtGoal, 1.0f);
             a->base.owner->flags236.b6 = 1;
             {
@@ -169,7 +169,7 @@ extern "C" u8 Act3b_LadderClimb_Approach(Approach *a) {
             }
             a->base.flags.byte.hi.b4 = 0;
         }
-        return a->x3c.b0 != 0;
+        return a->flags.b0 != 0;
     }
     float way = AngleOf(dx, dz);
     float off = Wrap(way - a->base.owner->yaw, 6.2831855f);
@@ -219,5 +219,5 @@ extern "C" u8 Act3b_LadderClimb_Approach(Approach *a) {
         rate = 1.0f;
     }
     if (motion != a->base.owner->anim.clip_id) ((Fighter *)a->base.owner)->Play(motion, rate);
-    return a->x3c.b0 != 0;
+    return a->flags.b0 != 0;
 }

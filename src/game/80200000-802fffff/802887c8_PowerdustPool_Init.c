@@ -1,19 +1,10 @@
 /* 802887c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PowerdustPool_Init */
-#include "match/ctx.h"
-/* Changed from the earlier exact source only in the record search: the table is indexed as recs[i] / &cfg->recs[i]
+#include "match/sprite_store.h"
+/* Changed from the earlier exact source only in the record search: the table is indexed as recs[i] / &cfg->sheets[i]
    instead of byte offsets, and the unused off counter is gone; the widened k is cited at the loop. Same 174 words. */
 #include "match/ctx.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
-typedef struct { Rec *recs; u32 n; } Cfg;
-typedef struct { char *name; int x4; } K;
-typedef struct { int a; int b; } L;
-typedef struct { int p; char *q; } M;
 typedef struct { float x, y, z, w; } V3;
-typedef struct { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char x10[0x1c]; u8 x2c; char q2d[3]; void *x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; char p46[2]; u32 x48; } O;
-extern const K sda2_m2ae8;
+extern const SheetUse sda2_m2ae8;
 extern float sda2_m2ad4;
 extern float sda2_m2ad0;
 typedef struct { int a, b; } S8;
@@ -24,77 +15,77 @@ extern char D_8033fae8[];
 extern char D_8030f350[];
 extern void fn_80289690(void);
 extern void PowerdustParticle_dtor(void);
-extern int stricmp(void *, char *);
+extern int stricmp(const char *, const char *);
 extern void __destroy_new_array(void *, void *);
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void Memory_Free(void *);
-extern void Add__8NeedListFRC1E(M *, L *);
-extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
-extern void PowerdustParticle_Init(void *, void *, u8 *);
+extern void Add__8NeedListFRC1E(NeedList *, SpriteNeed *);
+extern void Fill__11SpriteStoreFRC8NeedList(SpriteStore *, NeedList *);
+extern void PowerdustParticle_Init(void *, void *, SpriteSheet *);
 extern void PointCloud_Init(void *, int, V3 *);
 static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
-void PowerdustPool_Init(O *o, u16 key, const Cfg *cfg) {
+void PowerdustPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg) {
     u32 cnt;
-    Rec *recs;
+    SpriteSheet *recs;
     u32 n2;
     u32 n;
-    const K *kp;
+    const SheetUse *kp;
     u32 i;
     u16 k;
-    M m;
-    L l;
-    recs = cfg->recs;
-    cnt = cfg->n;
+    NeedList m;
+    SpriteNeed l;
+    recs = cfg->sheets;
+    cnt = cfg->count;
     i = 0;
     kp = &sda2_m2ae8;
     for (; i < cnt; i++) {
-        if (stricmp(recs[i].a4, kp->name) == 0) {
-            Rec *r = &cfg->recs[i];
-            o->x2c = r->a0;
-            o->x30 = r->a4;
-            o->x34 = r->a8;
-            o->x36 = r->aa;
-            o->x38 = r->ac;
-            o->x3c = r->a10;
-            o->x40 = r->a14;
-            o->x42 = r->a16;
-            o->x44 = r->a18;
+        if (stricmp(recs[i].name, kp->name) == 0) {
+            SpriteSheet *r = &cfg->sheets[i];
+            o->sheet.x0 = r->x0;
+            o->sheet.name = r->name;
+            o->sheet.columns = r->columns;
+            o->sheet.rows = r->rows;
+            o->sheet.cell_u = r->cell_u;
+            o->sheet.cell_v = r->cell_v;
+            o->sheet.texture = r->texture;
+            o->sheet.cell_width = r->cell_width;
+            o->sheet.cell_height = r->cell_height;
             break;
         }
     }
-    m.q = 0;
-    m.p = 0;
-    l.a = o->x40;
-    l.b = key * sda2_m2ae8.x4;
+    m.need = 0;
+    m.count = 0;
+    l.texture = o->sheet.texture;
+    l.sprites = key * sda2_m2ae8.sprites;
     Add__8NeedListFRC1E(&m, &l);
-    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
-    o->x6 = 0;
-    o->x4 = key;
-    o->x48 = (u32)(o->x4 + 15) >> 4;
-    n = o->x4;
-    if (o->x8) {
-        __destroy_new_array(o->x8, PowerdustParticle_dtor);
-        o->x8 = 0;
+    Fill__11SpriteStoreFRC8NeedList(&o->store, &m);
+    o->count = 0;
+    o->capacity = key;
+    o->pages = (u32)(o->capacity + 15) >> 4;
+    n = o->capacity;
+    if (o->items) {
+        __destroy_new_array(o->items, PowerdustParticle_dtor);
+        o->items = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(Memory_Alloc(n * 0x24 + 0x10, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4), fn_80289690, PowerdustParticle_dtor, 0x24, n);
+        o->items = __construct_new_array(Memory_Alloc(n * 0x24 + 0x10, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4), fn_80289690, PowerdustParticle_dtor, 0x24, n);
     }
-    n2 = o->x4;
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    n2 = o->capacity;
+    if (o->active) {
+        Memory_Free(o->active);
+        o->active = 0;
     }
     if (n2) {
-        o->xc = Memory_Alloc(n2 * 4, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4);
+        o->active = Memory_Alloc(n2 * 4, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4);
     }
-    for (k = 0; k < o->x4; k++) {
+    for (k = 0; k < o->capacity; k++) {
         int sz;
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x10 at 0x8028899c) */
         sz = j * 0x24;
-        PowerdustParticle_Init(o->x8 + sz, o->x10, &o->x2c);
-        o->xc[j] = o->x8 + sz;
+        PowerdustParticle_Init(o->items + sz, &o->store, &o->sheet);
+        o->active[j] = o->items + sz;
     }
     {
         V3 c;
@@ -117,8 +108,8 @@ void PowerdustPool_Init(O *o, u16 key, const Cfg *cfg) {
         b.z = sda2_m2ad0;
         PointCloud_Init(&sda_m60b0, 1, &b);
     }
-    if (m.q) {
-        del(m.q);
-        m.q = 0;
+    if (m.need) {
+        del(m.need);
+        m.need = 0;
     }
 }

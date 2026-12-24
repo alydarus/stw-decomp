@@ -4,14 +4,14 @@
 
 typedef float f32;
 struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(void *, int); };
-struct O { char p0[0x24]; char x24[0x10]; int x34; char p38[0xc]; f32 x44; char p48[0x140]; Obj *x188; };
+struct O { char p0[0x24]; char pos[0x10]; int health; char p38[0xc]; f32 destroy_time; char p48[0x140]; Obj *destroy_sound; };
 extern "C" f32 D_80360434[];
 extern "C" void Entity_trigger_target(O *, O *);
 extern "C" void Entity_set_enabled(O *, int);
 extern "C" void Ent_INANIMATE_OBJECT_Destroy(O *o) {
-    if (o->x188) o->x188->v3(o->x24, 0);
-    o->x44 = D_80360434[0];
+    if (o->destroy_sound) o->destroy_sound->v3(o->pos, 0);
+    o->destroy_time = D_80360434[0];
     Entity_trigger_target(o, o);
-    o->x34 = 0;
+    o->health = 0;
     Entity_set_enabled(o, 0);
 }

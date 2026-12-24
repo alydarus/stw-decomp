@@ -77,7 +77,7 @@ AresSpecialModule::AresSpecialModule(CombatManager *a, Character *b, TargetModul
     } else {
         v7c.b0 = z;
         m58 = 18;
-        for (char i = 0; i < 5; i++) arr68[i] = (void *)z;
+        for (char i = 0; i < 5; i++) arr68[i] = 0;
     }
     int v58local = m58; m60 = v58local; m5c = v58local;
     m80 = z;

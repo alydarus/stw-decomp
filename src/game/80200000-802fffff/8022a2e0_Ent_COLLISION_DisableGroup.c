@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 typedef struct S8022a2e0 {
     char p0[0x18];
-    s32 x18;
+    s32 group;
 } S8022a2e0;
 extern char sda13_m70d8;
 
 M2C_UNK CollisionGroups_Disable(void *, s32);
 
 void Ent_COLLISION_DisableGroup(S8022a2e0 *arg0) {
-    CollisionGroups_Disable((&sda13_m70d8), arg0->x18);
+    CollisionGroups_Disable((&sda13_m70d8), arg0->group);
 }

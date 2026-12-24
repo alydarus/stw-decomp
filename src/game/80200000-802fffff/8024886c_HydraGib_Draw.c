@@ -1,25 +1,34 @@
-/* HydraGib_Draw @ 8024886c  EXACT with GC/2.7 -O4,s (variant ints-noproto+revdecl) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* HydraGib_Draw @ 8024886c  EXACT with GC/2.7 -O4,s (variant ints-noproto+revdecl) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Draws the 25 pieces of one hydra gib that still have life left. Piece as in HydraGib_Update (80247fb4): the model comes first,
+   life at +0x5c. DrawList_AddTransformed (800808b8) takes the model and the part from +0xc on (colour and matrix). */
 #include "match/ctx.h"
-typedef struct S8024886c {
-    char p0[0x8];
-    char *x8;
-} S8024886c;
-void DrawList_AddTransformed(void *, void *);
-void HydraGib_Draw(S8024886c *arg0) {
-    char *temp_r3;
-    s32 var_r31;
-    s32 var_r30;
-    f32 temp_f31;
-
-    temp_f31 = (0.0f);
-    var_r30 = 0;
-    var_r31 = 0;
-    do {
-        temp_r3 = arg0->x8 + var_r31;
-        if (M2C_FIELD(temp_r3, f32 *, 0x5C) > temp_f31) {
-            DrawList_AddTransformed(temp_r3, temp_r3 + 0xC);
+typedef struct Colour { u8 r, g, b, a; } Colour;
+typedef struct Instance {
+    Colour colour;
+    char p4[4];
+    f32 matrix[4][4];
+} Instance;
+typedef struct Piece {
+    int model[2];
+    char p8[4];
+    Instance instance;
+    u8 landed;
+    Colour start_colour;
+    char p59[3];
+    f32 life;
+    char p60[0x90 - 0x60];
+} Piece;
+typedef struct HydraGib {
+    char p0[8];
+    Piece *pieces;
+} HydraGib;
+void DrawList_AddTransformed(const void *model, void *instance);
+void HydraGib_Draw(HydraGib *gib) {
+    int i;
+    for (i = 0; i < 25; i++) {
+        Piece *piece = &gib->pieces[i];
+        if (piece->life > 0.0f) {
+            DrawList_AddTransformed(piece->model, &piece->instance);
         }
-        var_r30 += 1;
-        var_r31 += 0x90;
-    } while (var_r30 < 0x19);
+    }
 }

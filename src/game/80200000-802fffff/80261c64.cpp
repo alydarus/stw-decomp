@@ -3,21 +3,18 @@
 #include "match/ctx.h"
 
 /* Static initialiser: two sda shorts, then 16 effect presets (4 groups x 4) and the 4 group tables that point at them.
-   Each preset: two bytes, a u16, an RGBA colour (copied byte-wise from its own const) and five floats (x14 = xc). */
+   Each preset is a FireStyle; its colour is copied byte-wise from its own const. */
 #pragma exceptions off
 typedef unsigned short u16; typedef unsigned char u8;
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct GC { u8 r, g, b, a; };
-struct Fx { u8 a, b; u16 c; GC col; float x8, xc, x10, x14, x18;
-    Fx(u8 a_, u8 b_, u16 c_, GC col_, float x8_, float xc_, float x10_, float x18_) {
-        a = a_; b = b_; col.r = col_.r; col.g = col_.g; col.b = col_.b; col.a = col_.a; c = c_;
-        xc = xc_; x10 = x10_; x14 = xc_; x18 = x18_; x8 = x8_; }
+/* FireStyle of match/character_fire.h with a constructor (the same words as 80278c6c writes); vel.z is the same number as vel.x */
+struct Fx { u8 life, fade; u16 size; GC colour; float shrink, velX, velY, velZ, drag;
+    Fx(u8 life_, u8 fade_, u16 size_, GC colour_, float shrink_, float velX_, float velY_, float drag_) {
+        life = life_; fade = fade_; colour.r = colour_.r; colour.g = colour_.g; colour.b = colour_.b; colour.a = colour_.a; size = size_;
+        velX = velX_; velY = velY_; velZ = velX_; drag = drag_; shrink = shrink_; }
 };
 struct G4 { Fx *p[4]; G4(Fx *a, Fx *b, Fx *c, Fx *d) { p[0] = a; p[1] = b; p[2] = c; p[3] = d; } };
-inline void mk(Fx *f, u8 a, u8 b, u16 c, GC col, float x8, float xc, float x10, float x18) {
-    f->a = a; f->b = b; f->col.r = col.r; f->col.g = col.g; f->col.b = col.b; f->col.a = col.a; f->c = c;
-    f->xc = xc; f->x10 = x10; f->x14 = xc; f->x18 = x18; f->x8 = x8;
-}
 static H g1(0x7fff);
 static H g2(0x4000);
 static const GC c0 = { 0x80, 0x64, 0x64, 0x40 };
