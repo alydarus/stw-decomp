@@ -4,12 +4,12 @@
 
 typedef struct {
     char p0[0x14];
-    int x14;
-    int x18;
-    int x1c;
+    int start_limit;
+    int limit;
+    int count;
 } Object_80175d0c;
 
 void Ent_CAPACITOR_Start(Object_80175d0c *p) {
-    p->x1c = 0;
-    p->x18 = p->x14;
+    p->count = 0;
+    p->limit = p->start_limit;
 }

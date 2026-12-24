@@ -2,8 +2,8 @@
    In the class table at 0x80323050 and 7 other tables. */
 #include "match/ctx.h"
 
-typedef struct { char p0[0x14]; u32 x14, x18, x1c; char p20[0x18]; u32 x38, x3c, x40; } Object;
+typedef struct { char p0[0x14]; u32 step_x, step_y, step_z; char p20[0x18]; u32 step_width, step_height, step_turn;    /* added each frame, 800f47d4 */ } Object;
 
 extern "C" bool Widget_IsAnimating(Object *o) {
-    return (o->x38 | o->x3c | o->x40 | o->x14 | o->x18 | o->x1c) != 0;
+    return (o->step_width | o->step_height | o->step_turn | o->step_x | o->step_y | o->step_z) != 0;
 }

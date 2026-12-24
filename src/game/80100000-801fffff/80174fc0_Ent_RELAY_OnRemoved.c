@@ -2,12 +2,12 @@
    In the class table at 0x8032d4d0. */
 #include "match/ctx.h"
 
-typedef struct { char p0[0x24]; u32 count; char p28[0x10]; u8 *flags; char p3c[4]; int x40, x44, x48; } Object;
+typedef struct { char p0[0x24]; u32 count; char p28[0x10]; u8 *flags; char p3c[4]; int x40, x44, who; } Object;
 
 void Ent_RELAY_OnRemoved(Object *o) {
     u32 i;
     o->x44 = 0;
     o->x40 = 0;
-    o->x48 = 0;
+    o->who = 0;
     for (i = 0; i < o->count; i++) o->flags[i] = 0;
 }

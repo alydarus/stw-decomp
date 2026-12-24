@@ -2,8 +2,8 @@
    In the class table at 0x8032305c and 7 other tables. */
 #include "match/ctx.h"
 
-typedef struct { char p0[0x40]; u32 x40; } Object;
+typedef struct { char p0[0x40]; u32 step_turn; } Object;
 
 extern "C" bool Widget_IsRotating(Object *o) {
-    return o->x40 != 0;
+    return o->step_turn != 0;
 }

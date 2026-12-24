@@ -2,10 +2,10 @@
    In the class table at 0x8032c580. Slot +0x90 of the entity interface: stores one byte. */
 #include "match/ctx.h"
 
-typedef struct { char p0[0x18]; u8 x18; } Object;
+typedef struct { char p0[0x18]; u8 given; } Object;
 
 u8 *Ent_ACQUIRE_WEAPON_Save(Object *o, u8 *out, int *left) {
     (*left)--;
-    *out = o->x18;
+    *out = o->given;
     return out + 1;
 }

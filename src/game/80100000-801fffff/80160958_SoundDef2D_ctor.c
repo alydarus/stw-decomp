@@ -3,36 +3,36 @@
 #include "match/ctx.h"
 
 typedef struct {
-    int x0;
-    int x4;
-    u8 x8;
+    int first;    /* names: 8017fb20, 8017fec0 */
+    int last;
+    u8 sample_count;
     u8 x9_0 : 1;
     u8 x9_1 : 1;
-    u8 xa;
+    u8 chance;
     char pb[0x1];
     f32 xc;
-    int x10;
-    f32 x14;
-    f32 x18;
-    f32 x1c;
-    f32 x20;
-    f32 x24;
-    f32 x28;
+    int flags;
+    f32 priority;
+    f32 pitch_low;
+    f32 pitch_high;
+    f32 volume_low;
+    f32 volume_high;
+    f32 delay;
 } Object_80160958;
 
 void __ct__10SoundDef2DFv(Object_80160958 *p) {
-    p->x0 = 0;
-    p->x4 = 0;
-    p->x8 = 0;
+    p->first = 0;
+    p->last = 0;
+    p->sample_count = 0;
     p->x9_0 = 0;
     p->x9_1 = 0;
-    p->xa = 0;
+    p->chance = 0;
     p->xc = 0.0f;
-    p->x10 = 0;
-    p->x14 = 0.0f;
-    p->x18 = 0.0f;
-    p->x1c = 0.0f;
-    p->x20 = 0.0f;
-    p->x24 = 0.0f;
-    p->x28 = 0.0f;
+    p->flags = 0;
+    p->priority = 0.0f;
+    p->pitch_low = 0.0f;
+    p->pitch_high = 0.0f;
+    p->volume_low = 0.0f;
+    p->volume_high = 0.0f;
+    p->delay = 0.0f;
 }

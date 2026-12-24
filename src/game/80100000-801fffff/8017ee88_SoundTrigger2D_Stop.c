@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 /* releases the voice handle at +0: when the voice still plays our id (+0xc against +0x88) and is busy (+0x82 or
  * 80264810), it is stopped (8026498c) */
-typedef struct Voice { u32 x0; u8 x4[0x82 - 4]; u16 x82; u8 x84[4]; u32 x88; } Voice;
+typedef struct Voice { u32 x0; u8 x4[0x82 - 4]; u16 delay; u8 x84[4]; u32 sample; } Voice;
 typedef struct VoiceHandle { Voice *voice; f32 x4; } VoiceHandle;
 typedef struct VoiceSlot {
     VoiceHandle *h;
@@ -24,12 +24,12 @@ u8 r;
     if (o != 0) {
         t = o->voice;
         a = p->xc;
-        b = t->x88;
+        b = t->sample;
         if (a == b && p->a0) {
             if (o != 0) {
                 r = 0;
                 if (a == b) {
-                    if (t->x82 != 0 || (t->x0 != 0 && (fn_80264810(t) & 0xff) != 0)) r = 1;
+                    if (t->delay != 0 || (t->x0 != 0 && (fn_80264810(t) & 0xff) != 0)) r = 1;
                 }
             } else {
                 r = 0;

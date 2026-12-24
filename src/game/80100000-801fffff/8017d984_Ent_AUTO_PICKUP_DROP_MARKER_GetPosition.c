@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x18];
-    int x18;
+    int pos;
 } Object_8017d984;
 
 void *Ent_AUTO_PICKUP_DROP_MARKER_GetPosition(Object_8017d984 *p) {
-    return &p->x18;
+    return &p->pos;
 }

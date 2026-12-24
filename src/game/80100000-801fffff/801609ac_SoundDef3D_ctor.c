@@ -5,38 +5,38 @@
 typedef struct {
     int x0;
     int x4;
-    u8 x8;
-    u8 x9_0 : 1;
-    u8 xa;
+    u8 sample_count;    /* names: 8018027c, 80180b20 */
+    u8 enabled : 1;
+    u8 chance;
     char pb[0x1];
-    f32 xc;
-    f32 x10;
-    f32 x14;
+    f32 range_squared;
+    f32 range;
+    f32 priority;
     f32 x18;
-    int x1c;
-    f32 x20;
-    f32 x24;
-    f32 x28;
-    f32 x2c;
-    f32 x30;
-    f32 x34;
+    int bus;
+    f32 volume;
+    f32 falloff;
+    f32 pitch_low;
+    f32 pitch_high;
+    f32 reverb_low;
+    f32 reverb_high;
 } Object_801609ac;
 
 void __ct__10SoundDef3DFv(Object_801609ac *p) {
     p->x0 = 0;
     p->x4 = 0;
-    p->x8 = 0;
-    p->x9_0 = 0;
-    p->xa = 0;
-    p->xc = 0.0f;
-    p->x10 = 0.0f;
-    p->x14 = 0.0f;
+    p->sample_count = 0;
+    p->enabled = 0;
+    p->chance = 0;
+    p->range_squared = 0.0f;
+    p->range = 0.0f;
+    p->priority = 0.0f;
     p->x18 = 0.0f;
-    p->x1c = 0;
-    p->x20 = 0.0f;
-    p->x24 = 0.0f;
-    p->x28 = 0.0f;
-    p->x2c = 0.0f;
-    p->x30 = 0.0f;
-    p->x34 = 0.0f;
+    p->bus = 0;
+    p->volume = 0.0f;
+    p->falloff = 0.0f;
+    p->pitch_low = 0.0f;
+    p->pitch_high = 0.0f;
+    p->reverb_low = 0.0f;
+    p->reverb_high = 0.0f;
 }

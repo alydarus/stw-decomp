@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x3c];
-    int x3c;
+    int position;
 } Object_8017ddb4;
 
 void *Ent_SOUND_INSTANCE_GetPosition(Object_8017ddb4 *p) {
-    return &p->x3c;
+    return &p->position;
 }

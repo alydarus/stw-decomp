@@ -11,7 +11,7 @@ typedef struct RigidBody {    /* 0xa4 bytes, 800d92b8 */
     char p56[2];
     Matrix matrix;
     u8 has_matrix;
-    u8 x99;
+    u8 forward;
     char p9a[0xa4 - 0x9a];
 } RigidBody;
 
@@ -21,5 +21,5 @@ u8 fn_800d9018(RigidBody *body) {
         if (body->playing) both = 1;
     }
     if ((u8)both == 0) return body->frame != 0;
-    return body->x99 ? 2 : 3;
+    return body->forward ? 2 : 3;
 }

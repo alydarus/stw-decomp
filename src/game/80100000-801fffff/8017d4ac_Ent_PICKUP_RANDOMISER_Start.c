@@ -4,11 +4,11 @@
 
 typedef struct {
     char p0[0x44];
-    int x44;
-    int x48;
+    int uses;
+    int drops;
 } Object_8017d4ac;
 
 void Ent_PICKUP_RANDOMISER_Start(Object_8017d4ac *p) {
-    p->x44 = 0;
-    p->x48 = 0;
+    p->uses = 0;
+    p->drops = 0;
 }

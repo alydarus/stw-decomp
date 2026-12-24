@@ -6,11 +6,11 @@ typedef unsigned char u8;
 typedef float f32;
 typedef struct Col { u8 r, g, b, a; } Col;
 typedef struct V4 { f32 x, y, z, w; } V4;
-typedef struct Gfx { char p0[8]; char x8[0xcc - 8]; char xcc[4]; } Gfx;
-typedef struct Sub { void *x0; } Sub;
+typedef struct Gfx { char p0[8]; char input[0xcc - 8]; char materials[4]; } Gfx;
+typedef struct Sub { void *menu; } Sub;    /* MenuScreen */
 typedef struct Fe {
-    char p0[0xa4]; int xa4; Sub *xa8; u8 xac; char pad[3]; int xb0; char pb4[4]; int xb8, xbc, xc0; char pc4[8];
-    f32 xcc, xd0; char pd4; u8 xd5;
+    char p0[0xa4]; int leaving; Sub *screen; u8 materials_loaded; char pad[3]; int xb0; char pb4[4]; int answer, choice, choice2; char pc4[8];    /* 800ee928 */
+    f32 stickX, stickY; char pd4; u8 repeated;
 } Fe;
 extern u8 sda_m6ff4;
 extern Fe *sda_m74e0;
@@ -82,10 +82,10 @@ void Frontend_open_section(Fe *fe) {
     c.a = 0;
     SetScreen__4GameFii5Color(&D_80365d8c, 0xee, 300, c);
     sda_m74e0 = fe;
-    fe->xa4 = 0;
-    fe->xd5 = 0;
-    fe->xcc = StickX__9PadReaderFv(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
-    fe->xd0 = StickY__9PadReaderFv(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
+    fe->leaving = 0;
+    fe->repeated = 0;
+    fe->stickX = StickX__9PadReaderFv(GetPadReader__11InputDeviceFv(D_80365d8c.input));
+    fe->stickY = StickY__9PadReaderFv(GetPadReader__11InputDeviceFv(D_80365d8c.input));
     MainCamera_SetEye(&D_80365d8c, V3_Set(&v1, 0.0f, 0.0f, 0.0f));
     MainCamera_SetTarget(&D_80365d8c, V3_Set(&v2, 0.0f, 0.0f, 1.0f));
     LevelPak_LoadForPath(Level_GetPath(fe));
@@ -98,7 +98,7 @@ void Frontend_open_section(Fe *fe) {
     InternalMovie_Init();
     MemoryCard_AllocateBuffers();
     SpriteManager_Init(D_8038b774);
-    fn_800ff334(MaterialDatabase_GetMaterialCount(D_80365d8c.xcc));
+    fn_800ff334(MaterialDatabase_GetMaterialCount(D_80365d8c.materials));
     GetCurrentLevelPath(D_80361984, b1);
     strcat(b1, "WORLD\\fe.mtl");
     GetCurrentLevelPath(D_80361984, b2);
@@ -106,23 +106,23 @@ void Frontend_open_section(Fe *fe) {
     TextManager_Init(D_80361bf8, sda_m6ff8);
     GetCurrentLevelPath(D_80361984, b3);
     strcat(strcat(b3, "text\\"), LanguageName__5TextsFv(D_80361bf8));
-    fe->xac = Renderer_LoadMaterials(&D_80365d8c, b1, b2, b3, 1);
-    fn_8007fc34(D_80365d8c.xcc);
+    fe->materials_loaded = Renderer_LoadMaterials(&D_80365d8c, b1, b2, b3, 1);
+    fn_8007fc34(D_80365d8c.materials);
     SceneLighting_ResetLetterbox(D_8038d9e0);
-    PadReader_Enable(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
+    PadReader_Enable(GetPadReader__11InputDeviceFv(D_80365d8c.input));
     p = __nw__FUl(0x778);
     if (p) p = __ct__1OFPc(p, GamePart_GetName(fe));
-    fe->xa8 = p;
-    if (fe->xa8->x0) {
-        fe->xb8 = 0;
-        fe->xbc = 0;
-        fe->xc0 = 0;
+    fe->screen = p;
+    if (fe->screen->menu) {
+        fe->answer = 0;
+        fe->choice = 0;
+        fe->choice2 = 0;
         fe->xb0 = -1;
         Frontend_ShowGameValues(fe);
         Frontend_ShowOptions(fe);
         Frontend_SetFakeInt(fe, 0x51, 2);
         sda_m6ff4 = 0;
-        MenuPage_Enter(fe->xa8->x0, 0);
+        MenuPage_Enter(fe->screen->menu, 0);
     } else {
         sda_m6ff4 = 0;
     }

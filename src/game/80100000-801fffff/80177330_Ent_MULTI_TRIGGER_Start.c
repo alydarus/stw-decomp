@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x24];
-    int x24;
+    int next;
 } Object_80177330;
 
 void Ent_MULTI_TRIGGER_Start(Object_80177330 *p) {
-    p->x24 = 0;
+    p->next = 0;
 }
