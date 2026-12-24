@@ -8,7 +8,7 @@ typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
-typedef struct { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char x10[0x1c]; Rec slot[2]; u32 x64; void **x68; } O;
+typedef struct { char p0[4]; u16 capacity; u16 used; char *pool; void **item; char sprites[0x1c]; Rec slot[2]; u32 page_count; void **pages; } O;
 extern const K D_80303e80[2];
 extern char D_803375d8[];
 extern void Spark_ctor(void);
@@ -68,37 +68,37 @@ void SparkEffects_init(O *o, u16 key, const Cfg *cfg) {
         l.b = kv * D_80303e80[k].x4;
         Add__8NeedListFRC1E(&m, &l);
     }
-    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
-    o->x6 = 0;
-    o->x4 = key;
-    o->x64 = o->x4 * 4;
-    n3 = o->x64;
-    if (o->x68) {
-        Memory_Free(o->x68);
-        o->x68 = 0;
+    Fill__11SpriteStoreFRC8NeedList(o->sprites, &m);
+    o->used = 0;
+    o->capacity = key;
+    o->page_count = o->capacity * 4;
+    n3 = o->page_count;
+    if (o->pages) {
+        Memory_Free(o->pages);
+        o->pages = 0;
     }
     if (n3) {
-        o->x68 = Memory_Alloc(n3 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->pages = Memory_Alloc(n3 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    n = o->x4;
-    if (o->x8) {
-        __destroy_new_array(o->x8, Spark_dtor);
-        o->x8 = 0;
+    n = o->capacity;
+    if (o->pool) {
+        __destroy_new_array(o->pool, Spark_dtor);
+        o->pool = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(Memory_Alloc(n * 0x538 + 0x10, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4), Spark_ctor, Spark_dtor, 0x538, n);
+        o->pool = __construct_new_array(Memory_Alloc(n * 0x538 + 0x10, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4), Spark_ctor, Spark_dtor, 0x538, n);
     }
-    n2 = o->x4;
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    n2 = o->capacity;
+    if (o->item) {
+        Memory_Free(o->item);
+        o->item = 0;
     }
     if (n2) {
-        o->xc = Memory_Alloc(n2 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    for (q = 0; q < (int)o->x4; q++) {
-        Spark_init_sprites(o->x8 + q * 0x538, q, o->x10, o->slot);
-        o->xc[q] = o->x8 + q * 0x538;
+    for (q = 0; q < (int)o->capacity; q++) {
+        Spark_init_sprites(o->pool + q * 0x538, q, o->sprites, o->slot);
+        o->item[q] = o->pool + q * 0x538;
     }
     if (m.q) {
         del(m.q);

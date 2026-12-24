@@ -8,7 +8,7 @@ typedef struct
 {
   char p[0x30];
   u8 hi : 1;
-  u8 volumes : 7;
+  u8 format : 7;
   char p31[0xb];
   s8 volume;
 } T;
@@ -83,7 +83,7 @@ inline static void body(E *e, M44 *m)
 {
   int v;
   T *t = e->skeleton->anim_data[e->anim_id];
-  if (t->volumes == 1)
+  if (t->format == 1)
     v = t->volume;
   else
     v = 0x3c;

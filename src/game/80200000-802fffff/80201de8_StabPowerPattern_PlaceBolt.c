@@ -8,7 +8,7 @@ typedef struct
   u8 hi : 1;
   u8 lo : 7;
   char p31[0xb];
-  s8 x3c;
+  s8 volume;
 } T;
 typedef struct Skeleton 
 {
@@ -17,7 +17,7 @@ typedef struct Skeleton
   char p8[4];
   T *arr[0x40];
   char p10c[0x624 - 0x10c];
-  u8 x624[0x24];
+  u8 bone_map[0x24];
 } Skeleton;
 typedef struct 
 {
@@ -27,17 +27,17 @@ typedef struct
 typedef struct 
 {
   char p[0x28];
-  float x28;
-  float x2c;
-  float x30;
-  float x34;
-  float x38;
-  float x3c;
-  float x40;
-  float x44;
-  float x48;
-  int x4c;
-  Bits8 x50;
+  float from_x;
+  float from_y;
+  float from_z;
+  float from_w;
+  float to_x;
+  float to_y;
+  float to_z;
+  float to_w;
+  float size;
+  int frames;
+  Bits8 flags;
 } A;
 extern M44 D_803d67d8;
 extern int D_80351b98[];
@@ -52,9 +52,9 @@ inline static M44 *getm(Character *q, int v)
   c = v;
   idx = c;
   if (c < 0x23)
-    idx = q->anim.skeleton->x624[c];
+    idx = q->anim.skeleton->bone_map[c];
   if (idx >= q->anim.skeleton->x4)
-    idx = q->anim.skeleton->x624[0];
+    idx = q->anim.skeleton->bone_map[0];
   return &q->anim.bone_matrices[idx];
 }
 
@@ -63,7 +63,7 @@ inline static void body(Character *e, M44 *m)
   int v;
   T *t = e->anim.skeleton->arr[e->anim.clip_id];
   if (t->lo == 1)
-    v = t->x3c;
+    v = t->volume;
   else
     v = 0x3c;
   if (v == 0x3c)
@@ -113,7 +113,7 @@ void StabPowerPattern_PlaceBolt(O *o, A *a)
   float nz;
   float c2;
   float pw;
-  float w; /* ORIGINAL READS UNSET VALUE: w is never set; stored to a->x44 / d.w (fix for PC port) */
+  float w; /* ORIGINAL READS UNSET VALUE: w is never set; stored to a->to_w / d.w (fix for PC port) */
   Hit hit;
   V4 d;
   V4 z;
@@ -128,7 +128,7 @@ void StabPowerPattern_PlaceBolt(O *o, A *a)
   pw = m.m[0][3];
   rnd = Rng_float(&sda_m6630);
   sp = 4.0f + (rnd * sda2_m4358);
-  a->x4c = Rng_next(&sda_m6630) % 16;
+  a->frames = Rng_next(&sda_m6630) % 16;
   s1 = (float) cos(a1);
   c1 = (float) sin(a1);
   h = (sda2_m43ac * c1) + (sp * s1);
@@ -136,34 +136,34 @@ void StabPowerPattern_PlaceBolt(O *o, A *a)
   c2 = (float) sin(a2);
   {
     nx = (sda2_m43ac * s2) + (h * c2);
-    a->x28 = px;
-    a->x2c = py;
-    a->x30 = pz;
-    a->x34 = pw;
+    a->from_x = px;
+    a->from_y = py;
+    a->from_z = pz;
+    a->from_w = pw;
     nz = (sda2_m43ac * (-c2)) + (h * s2);
     y2 = (sda2_m43ac * s1) - (sp * c1);
-    a->x38 = px + nx;
-    a->x3c = py + y2;
-    a->x40 = pz + nz;
-    a->x44 = w;
-    a->x48 = 1.5f + rnd;
-    a->x50.b0 = 1;
+    a->to_x = px + nx;
+    a->to_y = py + y2;
+    a->to_z = pz + nz;
+    a->to_w = w;
+    a->size = 1.5f + rnd;
+    a->flags.b0 = 1;
     {
-      float dz = a->x40 - a->x30;
-      float dy = a->x3c - a->x2c;
-      float dx = a->x38 - a->x28;
+      float dz = a->to_z - a->from_z;
+      float dy = a->to_y - a->from_y;
+      float dx = a->to_x - a->from_x;
       d.x = dx;
       d.z = dz;
       d.y = dy;
       d.w = w;
     }
   }
-  if (Grid_RayNearestHit(sda_m7538, (V4 *) (&a->x28), &d, sda2_m43ac, &hit, (void *) 1, 0))
+  if (Grid_RayNearestHit(sda_m7538, (V4 *) (&a->from_x), &d, sda2_m43ac, &hit, (void *) 1, 0))
   {
-    a->x38 = hit.x0;
-    a->x3c = hit.x4;
-    a->x40 = hit.x8;
-    a->x44 = hit.xc;
+    a->to_x = hit.x0;
+    a->to_y = hit.x4;
+    a->to_z = hit.x8;
+    a->to_w = hit.xc;
     ok = 1;
   }
   else
@@ -175,6 +175,6 @@ void StabPowerPattern_PlaceBolt(O *o, A *a)
     z.x = 0.0f;
     z.y = 0.0f;
     z.z = 0.0f;
-    WorldSparks_Start(sda_m69c0 + 0x1f8, (V4 *) (&a->x38), 0xd, 1, 0, &z);
+    WorldSparks_Start(sda_m69c0 + 0x1f8, (V4 *) (&a->to_x), 0xd, 1, 0, &z);
   }
 }

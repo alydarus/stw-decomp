@@ -8,7 +8,7 @@ typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
-typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; char *x8; void **xc; char x10[0x1c]; Rec slot[2]; u32 x64; void **x68; } O;
+typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; char *pool; void **item; char sprites[0x1c]; Rec slot[2]; u32 page_count; void **pages; } O;
 extern const K D_80306288[2];
 extern char D_80338a48[];
 extern void DeathfogField_ctor(void);
@@ -72,41 +72,41 @@ void DeathfogPool_Init(O *o, u16 key, const Cfg *cfg) {
         l.b = kv * D_80306288[k].x4;
         Add__8NeedListFRC1E(&m, &l);
     }
-    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
-    o->x5 = 0;
-    o->x4 = key;
-    o->x64 = (u32)(o->x4 * 0x78 + 15) >> 4;
-    n3 = o->x64;
-    if (o->x68) {
-        Memory_Free(o->x68);
-        o->x68 = 0;
+    Fill__11SpriteStoreFRC8NeedList(o->sprites, &m);
+    o->used = 0;
+    o->capacity = key;
+    o->page_count = (u32)(o->capacity * 0x78 + 15) >> 4;
+    n3 = o->page_count;
+    if (o->pages) {
+        Memory_Free(o->pages);
+        o->pages = 0;
     }
     if (n3) {
-        o->x68 = Memory_Alloc(n3 * 4, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->pages = Memory_Alloc(n3 * 4, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    n = o->x4;
-    if (o->x8) {
-        __destroy_new_array(o->x8, DeathfogField_dtor);
-        o->x8 = 0;
+    n = o->capacity;
+    if (o->pool) {
+        __destroy_new_array(o->pool, DeathfogField_dtor);
+        o->pool = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(Memory_Alloc(n * 0x1308 + 0x10, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4), DeathfogField_ctor, DeathfogField_dtor, 0x1308, n);
+        o->pool = __construct_new_array(Memory_Alloc(n * 0x1308 + 0x10, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4), DeathfogField_ctor, DeathfogField_dtor, 0x1308, n);
     }
-    n2 = o->x4;
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    n2 = o->capacity;
+    if (o->item) {
+        Memory_Free(o->item);
+        o->item = 0;
     }
     if (n2) {
-        o->xc = Memory_Alloc(n2 * 4, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_80338a48, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    for (kk = 0; kk < o->x4; kk++) {
+    for (kk = 0; kk < o->capacity; kk++) {
         int sz;
         int jj;
         jj = kk;
         sz = jj * 0x1308;
-        DeathfogField_Init(o->x8 + sz, jj, o->x10, o->slot, D_803d84a0);
-        o->xc[jj] = o->x8 + sz;
+        DeathfogField_Init(o->pool + sz, jj, o->sprites, o->slot, D_803d84a0);
+        o->item[jj] = o->pool + sz;
     }
     for (q = 0; q < 0x100; q++) {
         float a, t;

@@ -6,7 +6,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct { char p[0x30c]; Bits8 state30c; } B;
-typedef struct { ActivityData base; char p10[0x20 - 0x10]; B *x20; char p24[0x38 - 0x24]; int x38; char p3c[4]; float x40; char p44[4]; Bits8 x48; } O;
+typedef struct { ActivityData base; char p10[0x20 - 0x10]; B *target; char p24[0x38 - 0x24]; int step; char p3c[4]; float turn_rate; char p44[4]; Bits8 flags48; } O;
 extern float D_80360434[];
 extern void Act1a_Charge_get_goal(O *, V4 *);
 extern double atan2(double, double);
@@ -23,29 +23,29 @@ void Act1a_Charge_turn_to_goal(O *o) {
     V4 t;
     float d;
     B *b;
-    maxr = o->x40 * D_80360434[1];
+    maxr = o->turn_rate * D_80360434[1];
     Act1a_Charge_get_goal(o, &t);
     dz = t.z - o->base.owner->pos.z;
     dy = t.y - o->base.owner->pos.y;
     dx = t.x - o->base.owner->pos.x;
     d = wrap((float)atan2(dx, dz) - o->base.owner->yaw);
-    if (o->x48.b0) {
+    if (o->flags48.b0) {
         float xx = dx * dx;
         float zz = dz * dz;
         if (xx + zz < 9.0f) maxr *= 0.5f;
-        b = o->x20;
-        if ((b && b->state30c.b0) || (fabsf_ptr(&d) > 0.7853982f && zz + (xx + dy * dy) < 36.0f)) o->x38 = 2;
+        b = o->target;
+        if ((b && b->state30c.b0) || (fabsf_ptr(&d) > 0.7853982f && zz + (xx + dy * dy) < 36.0f)) o->step = 2;
     } else {
-        if (dx * dx + dz * dz < 4.0f) o->x38 = 2;
+        if (dx * dx + dz * dz < 4.0f) o->step = 2;
     }
     if (d < -maxr) {
         d = -maxr;
     } else if (d > maxr) {
         d = maxr;
-    } else if (o->x48.b3) {
-        o->x48.b3 = 0;
-        if (o->base.owner->char_type == 9) o->x40 = 25.132742f;
-        else o->x40 = 6.2831855f;
+    } else if (o->flags48.b3) {
+        o->flags48.b3 = 0;
+        if (o->base.owner->char_type == 9) o->turn_rate = 25.132742f;
+        else o->turn_rate = 6.2831855f;
     }
     setAng(o->base.owner, wrap(d + ang(o->base.owner)));
 }

@@ -19,7 +19,7 @@ typedef struct { u8 r, g, b, a; } C4;
 typedef struct { float x, y, z, w; float s, t; C4 c; } Vt;
 typedef struct { Vt a, b; } P;
 typedef struct { V3 p; char pc[4]; V3 v; int x1c; } E;
-typedef struct { V4 h1[40]; V4 h2[40]; s16 x500, x502, x504; char p506[0x514 - 0x506]; C4 x514; } O;
+typedef struct { V4 h1[40]; V4 h2[40]; s16 first, count, x504; char p506[0x514 - 0x506]; C4 colour; } O;
 typedef struct { void *x0; int x4; } Q;
 extern P D_80361d40[];
 extern char D_803849c8[];
@@ -66,12 +66,12 @@ void WeaponTrail_Draw(O *o) {
     V3 mn, mx;
     E e;
     d = D_80361d40;
-    h = o->x500;
-    c1 = o->x514;
-    c2 = o->x514;
+    h = o->first;
+    c1 = o->colour;
+    c2 = o->colour;
     c1.a = 0x54;
     c2.a = 0;
-    for (i = 0; i < (n = o->x502); i++) {
+    for (i = 0; i < (n = o->count); i++) {
         V4 *s;
         if (--h < 0) h = 0x27;
         s = &o->h1[h];
@@ -118,7 +118,7 @@ void WeaponTrail_Draw(O *o) {
     mn.z = mn.x;
     mx.y = mx.x;
     mx.z = mx.x;
-    for (i = 0; i < o->x502; i += 4) {
+    for (i = 0; i < o->count; i += 4) {
         float v = d[i].a.x;
         if (v > mx.x) mx.x = v;
         if (v < mn.x) mn.x = v;
@@ -143,7 +143,7 @@ void WeaponTrail_Draw(O *o) {
     e.v.z = mx.z - mn.z;
     View_ClassifyBoxes(D_803849c8, &e, 1);
     if (e.x1c < 3) return;
-    cnt = o->x502 * 2;
+    cnt = o->count * 2;
     if (sda_m6afc) TextureSet_Bind(sda_m6afc->x0, sda_m6afc->x4);
     GXLoadPosMtxImm(D_803848a8, 0);
     GXLoadNrmMtxImm(D_803848a8, 0);

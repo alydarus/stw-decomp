@@ -17,10 +17,10 @@ typedef struct V4
 typedef struct P
 {
   char p[0x14];
-  float x14;
-  float x18;
-  float x1c;
-  float x20;
+  float pos_x;
+  float pos_y;
+  float pos_z;
+  float pos_w;
 } P;
 typedef struct S
 {
@@ -29,14 +29,14 @@ typedef struct S
   char p3d4[4];
   P *p;
   char p3dc[0xc];
-  float x3e8;
-  float x3ec;
-  float x3f0;
-  float x3f4;
-  float x3f8;
-  float x3fc;
+  float pos_x;
+  float pos_y;
+  float pos_z;
+  float pos_w;
+  float time;
+  float step;
   char p400[4];
-  int x404;
+  int count;
   unsigned int st;
 } S;
 typedef struct T
@@ -69,11 +69,11 @@ u8 PriestessShield_Update(S *s, u8 en, f32 unused)
     C4 c;
     float f;
     P *p = s->p;
-    s->x3e8 = p->x14;
-    s->x3ec = p->x18;
-    s->x3f0 = p->x1c;
+    s->pos_x = p->pos_x;
+    s->pos_y = p->pos_y;
+    s->pos_z = p->pos_z;
     c = sda2_m3e88;
-    s->x3f4 = p->x20;
+    s->pos_w = p->pos_w;
     switch (s->st)
     {
       case 0:
@@ -119,9 +119,9 @@ u8 PriestessShield_Update(S *s, u8 en, f32 unused)
       case 4:
         if (PriestessShield_UpdateBuildUp(s))
         {
-          s->x3f8 = sda2_m3e84;
-          s->x3fc = sda2_m3e80;
-          s->x404 = 0;
+          s->time = sda2_m3e84;
+          s->step = sda2_m3e80;
+          s->count = 0;
           s->st = 0;
         }
         break;

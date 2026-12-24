@@ -70,7 +70,7 @@ typedef struct
 {
   char p[0x30];
   u8 x30h : 1;
-  u8 volumes : 7;
+  u8 format : 7;
   char p31[0xb];
   s8 volume;
 } Ent;
@@ -297,7 +297,7 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
     int cnt;
     Mesh *m;
     int j;
-    if (!(e->volumes == 1))
+    if (!(e->format == 1))
       bone = 0x3c;
     else
       bone = e->volume;
