@@ -1,6 +1,7 @@
 /* ent_classes.h - layout of the entity classes that the level loader makes (EntLoad_*, 80269478 .. 80272190), so that their allocations can say
  * sizeof. Data only, for C and C++: the virtual functions stay with the constructors, whose sources compare their own class with
- * these (as_ent_classes.h). A new member goes into both.
+ * these (as_ent_classes.h). A new member goes into both, and at the END of the class: most other functions of these classes still have a
+ * private struct with fixed offsets, which nothing compares with this file.
  * The size of every class is the number the loader allocates in the DOL. Members: from the constructor, the set-up function and the functions
  * of the class; the address stands behind those that come from elsewhere. xNN: no evidence for a name.
  * Classes with a header of their own: ent_objective.h, ent_destructable.h, ent_anim_compound.h, hydra_heads.h, pickup.h, hints.h (Tip). */
@@ -354,7 +355,8 @@ typedef struct Ent_ACTIVITY_SPAWN_ZOMBIE {
 
 typedef struct Ent_ACTIVITY_SPAWN_ARES_CLONE {
     OrderEntity order;
-    int x54, x58;                   /* 802587b8 */
+    int x54;                        /* set by 802587b8 */
+    int x58;
     u8 x5c;
 } Ent_ACTIVITY_SPAWN_ARES_CLONE;    /* 0x60 bytes */
 
@@ -829,13 +831,13 @@ typedef struct Ent_GENERIC_CHAT_MANAGER {
 
 typedef struct Ent_FADE_OUT {
     Entity entity;
-    u8 r, g, b;                     /* 0x14 */
-    f32 seconds;
+    u8 r, g, b;                     /* 0x14 red, green, blue of the level record (8026cd90) */
+    f32 seconds;                    /* 0x18 (8026cd90, 8022c28c) */
 } Ent_FADE_OUT;                     /* 0x1c bytes */
 
 typedef struct Ent_FADE_IN {
     Entity entity;
-    f32 seconds;                    /* 0x14 */
+    f32 seconds;                    /* 0x14 (8022c384) */
 } Ent_FADE_IN;                      /* 0x18 bytes */
 
 typedef struct Ent_FLASH { Entity entity; } Ent_FLASH;                      /* 0x14 bytes */
