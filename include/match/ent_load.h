@@ -40,8 +40,8 @@ typedef struct LoadContext {
     u32 ladders, linkers, pickups;  /* 0x40 */
     u32 checkpoints, ballistas;     /* 0x4c */
     u32 squads, scripted_masters, masters;    /* 0x54 */
-    u32 x60;
-    u32 torch_lights;               /* 0x64 */
+    u32 fixed_lights;               /* 0x60 (8026f3d4) */
+    u32 flaming_lights;             /* 0x64 those of the torches too (8026bff0) */
 } LoadContext;
 
 /* start of every record */

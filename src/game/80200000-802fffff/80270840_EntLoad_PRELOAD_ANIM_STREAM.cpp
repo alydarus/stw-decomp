@@ -38,10 +38,14 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_PRELOAD_ANIM_STREAM_AddPath(Ent_PRELOAD_ANIM_STREAM *, char *, u32);
-extern "C" Ent_PRELOAD_ANIM_STREAM *EntLoad_PRELOAD_ANIM_STREAM(char *self, char **argp) {
-    char *s = *argp;
+struct Record {
+    char p0[0x38];
+    char file[4][0x32];
+};
+extern "C" Ent_PRELOAD_ANIM_STREAM *EntLoad_PRELOAD_ANIM_STREAM(char *self, Record **argp) {
+    Record *s = *argp;
     Ent_PRELOAD_ANIM_STREAM *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PRELOAD_ANIM_STREAM;
     u32 i;
-    for (i = 0; i < 4; i++) Ent_PRELOAD_ANIM_STREAM_AddPath(o, &((char *)s + 0x38)[i * 0x32], i);
+    for (i = 0; i < 4; i++) Ent_PRELOAD_ANIM_STREAM_AddPath(o, s->file[i], i);
     return o;
 }
