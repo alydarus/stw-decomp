@@ -6,10 +6,10 @@ typedef unsigned char u8;
 typedef float f32;
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
 struct Lis { virtual void l0(); virtual void l1(); virtual void l2(); virtual void notify(V4 *, int); };
-struct M { char p[0xc]; f32 xc; char p10[0xc]; f32 x1c; char p20[0xc]; f32 x2c; };
+struct M { char p[0xc]; f32 pos_x; char p10[0xc]; f32 pos_y; char p20[0xc]; f32 pos_z; };
 struct Q {
-    char p0[8]; Lis *x8; u8 xc; char pd[0x14 - 0xd]; M *x14; char p18[0x54 - 0x18]; u8 x54, x55; char p56[0x64 - 0x56];
-    f32 x64; char p68[0xc]; f32 x74; char p78[0xc]; f32 x84; char p88[0x98 - 0x88]; u8 x98; char p99[0xa4 - 0x99];
+    char p0[8]; Lis *sound; u8 sound_wanted; char pd[0x14 - 0xd]; M *matrices; char p18[0x54 - 0x18]; u8 visible, playing; char p56[0x64 - 0x56];
+    f32 pos_x; char p68[0xc]; f32 pos_y; char p78[0xc]; f32 pos_z; char p88[0x98 - 0x88]; u8 has_matrix; char p99[0xa4 - 0x99];
 };
 struct D { f32 x0, x4; };
 extern "C" {
@@ -25,60 +25,60 @@ void CollisionGroups_Disable(void *, int);
 void CollisionGroups_Enable(void *, int);
 }
 struct T {
-    char p0[0x44]; int x44; char p48[4]; int x4c; char p50[4]; int x54; char p58[0x98 - 0x58]; int x98; int x9c;
-    u8 xa0, xa1, xa2; char pa3; f32 xa4; void *xa8;
+    char p0[0x44]; int x44; char p48[4]; int x4c; char p50[4]; int group; char p58[0x98 - 0x58]; int open_body; int close_body;
+    u8 open, busy, close_now; char pa3; f32 open_time; void *occupants;
     void FireA() {
         EntityManager_trigger(D_8035b330, x44, this);
-        Q *q = &(*(Q **)D_8038d280)[x98];
+        Q *q = &(*(Q **)D_8038d280)[open_body];
         RigidBody_Reset(q);
-        q->x54 = 1;
-        q->x55 = 1;
-        fn_8015f5b0(&q->x8);
-        q->xc = 1;
-        if (q->x8) {
+        q->visible = 1;
+        q->playing = 1;
+        fn_8015f5b0(&q->sound);
+        q->sound_wanted = 1;
+        if (q->sound) {
             V4 v;
             f32 w;
-            if (!q->x98) {
-                v = V4(q->x14->xc, q->x14->x1c, q->x14->x2c, w);
+            if (!q->has_matrix) {
+                v = V4(q->matrices->pos_x, q->matrices->pos_y, q->matrices->pos_z, w);
             } else {
-                v = V4(q->x64, q->x74, q->x84, w);
+                v = V4(q->pos_x, q->pos_y, q->pos_z, w);
             }
-            q->x8->notify(&v, 0);
+            q->sound->notify(&v, 0);
         }
-        xa1 = 1;
-        if (xa0) CollisionGroups_Disable(&sda_m70d8, x54);
-        else CollisionGroups_Enable(&sda_m70d8, x54);
+        busy = 1;
+        if (open) CollisionGroups_Disable(&sda_m70d8, group);
+        else CollisionGroups_Enable(&sda_m70d8, group);
     }
     void FireB() {
         EntityManager_trigger(D_8035b330, x4c, this);
-        Q *q = &(*(Q **)D_8038d280)[x9c];
+        Q *q = &(*(Q **)D_8038d280)[close_body];
         RigidBody_Reset(q);
-        q->x54 = 1;
-        q->x55 = 1;
-        fn_8015f5b0(&q->x8);
-        q->xc = 1;
-        if (q->x8) {
+        q->visible = 1;
+        q->playing = 1;
+        fn_8015f5b0(&q->sound);
+        q->sound_wanted = 1;
+        if (q->sound) {
             V4 v;
             f32 w;
-            if (!q->x98) {
-                v = V4(q->x14->xc, q->x14->x1c, q->x14->x2c, w);
+            if (!q->has_matrix) {
+                v = V4(q->matrices->pos_x, q->matrices->pos_y, q->matrices->pos_z, w);
             } else {
-                v = V4(q->x64, q->x74, q->x84, w);
+                v = V4(q->pos_x, q->pos_y, q->pos_z, w);
             }
-            q->x8->notify(&v, 0);
+            q->sound->notify(&v, 0);
         }
-        xa1 = 1;
-        if (xa0) CollisionGroups_Disable(&sda_m70d8, x54);
-        else CollisionGroups_Enable(&sda_m70d8, x54);
+        busy = 1;
+        if (open) CollisionGroups_Disable(&sda_m70d8, group);
+        else CollisionGroups_Enable(&sda_m70d8, group);
     }
 };
 extern "C" void Entity_remove_from_update_list(T *);
 extern "C" void Ent_DOOR_Think(T *t) {
-    if (t->xa1) return;
-    if (t->xa8 && !t->xa0) t->FireA();
-    if ((!t->xa8 && t->xa0) || t->xa2) {
-        t->xa4 = t->xa4 + D_80360434[0].x4;
-        if (t->xa4 >= sda_m7c30) t->FireB();
+    if (t->busy) return;
+    if (t->occupants && !t->open) t->FireA();
+    if ((!t->occupants && t->open) || t->close_now) {
+        t->open_time = t->open_time + D_80360434[0].x4;
+        if (t->open_time >= sda_m7c30) t->FireB();
     }
-    if (!t->xa8 && !t->xa0) Entity_remove_from_update_list(t);
+    if (!t->occupants && !t->open) Entity_remove_from_update_list(t);
 }

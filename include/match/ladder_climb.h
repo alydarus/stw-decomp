@@ -48,7 +48,7 @@ typedef struct Act3b_LadderClimb {
     int goal_clip;                  /* 0x38 played there */
     Bits8 flags;                    /* 0x3c b0 arrived */
     char p3d[3];
-    int on_side;                    /* 0x40 not 0: the clips for hanging at the side are used (80237ef8) */
+    int on_side;                    /* 0x40 0 in the middle, 1 and -1 at the two sides: other clips (80237ef8, 80238db0) */
     int x44;
     Bits8 flags48;
 } Act3b_LadderClimb;                /* 0x4c bytes */

@@ -14,8 +14,7 @@ struct V4 {
     V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}   /* as in exact 8023ffd0 (same file) */
 };
 #define SHARED_OWN_V4
-#include "include/shared/character.h"
-struct O { char p0[0x2c]; Character *x2c; char p30[0x118 - 0x30]; u8 x118; char p119[0x12d - 0x119]; u8 x12d; u8 x12e; Bits8 x12f; };
+#include "match/minotaur_special.h"
 static char D_804481e8[0xcc];
 static float D_cc[4];
 static float D_dc[4];
@@ -26,25 +25,25 @@ static float D_fc[4];
 #define outPos (*(V4 *)D_ec)
 #define outTarget (*(V4 *)D_fc)
 extern "C" {
-void MoveOff__5ChaseFP4Vec3Ucf(O *, V4 *, u8, float);
+void MoveOff__5ChaseFP4Vec3Ucf(MinotaurSpecial *, V4 *, u8, float);
 void Activities_StartCharge_v2(ActivityData *, V4 *);
-void MinotaurSpecial_StartCharge(O *o, const V4 *a, const V4 *b, u8 c);
+void MinotaurSpecial_StartCharge(MinotaurSpecial *o, const V4 *a, const V4 *b, u8 c);
 }
 static inline void flags(ActivityData &k) { k.flags.half.f1 = 1; k.flags.half.f4 = 1; k.flags.half.f11 = 1; }
 static inline void Copy(V4 *d, V4 *p) { d->x = p->x; d->y = p->y; d->z = p->z; d->w = p->w; }
-void MinotaurSpecial_StartCharge(O *o, const V4 *a, const V4 *b, u8 c) {
-    flags(o->x2c->activity.data);
+void MinotaurSpecial_StartCharge(MinotaurSpecial *o, const V4 *a, const V4 *b, u8 c) {
+    flags(o->owner->activity.data);
     centre = *a;
     outPos = *b;
     outTarget = outPos;
     other = outTarget;
-    o->x12f.b2 = 0;
-    o->x118 = 1;
-    o->x12e = c;
-    o->x12d = c;
-    o->x12f.b0 = 0;
+    o->flags.b2 = 0;
+    o->edge_count = 1;
+    o->next_side = c;
+    o->side = c;
+    o->flags.b0 = 0;
     V4 v;
     Copy(&v, (V4 *)b);
     MoveOff__5ChaseFP4Vec3Ucf(o, &v, c, -8.0f);
-    Activities_StartCharge_v2(&o->x2c->activity.data, &v);
+    Activities_StartCharge_v2(&o->owner->activity.data, &v);
 }

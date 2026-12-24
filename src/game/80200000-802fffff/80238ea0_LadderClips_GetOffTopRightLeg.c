@@ -3,8 +3,8 @@
 #include "include/shared/character.h"
 typedef struct S80238ea0 {
     ActivityData base; char p10[0x40 - 0x10];
-    int x40;
+    int on_side;    /* 0x40 of Act3b_LadderClimb: 0 in the middle, 1 and -1 at the two sides */
 } S80238ea0;
 int LadderClips_GetOffTopRightLeg(S80238ea0 *p) {
-int r = 293; switch (p->x40) { case 0: break; case 1: case -1: r = 295; break; } return r;
+int r = 293; switch (p->on_side) { case 0: break; case 1: case -1: r = 295; break; } return r;
 }
