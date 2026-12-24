@@ -8,7 +8,7 @@
  */
 struct Sound {
     char p0[0x14];
-    f32 x14;
+    f32 priority;
 };
 struct Node {
     Sound *sound;
@@ -123,7 +123,7 @@ void SoundSystem_PlayStream2D(int k)
             if (m->Paused() || m->Playing()) SoundTrigger2D_Stop(sda_m6d98);
         }
         sda_m6d98 = (Music *)s;
-        D_803a9268.x8.f = s->x14;
+        D_803a9268.x8.f = s->priority;
         D_803a9240.x8.i = 0;
         D_803a9254.x8.i = 0;
         SoundTrigger2D_Play(s);

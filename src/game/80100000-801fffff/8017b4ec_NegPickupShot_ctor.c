@@ -4,18 +4,18 @@
 
 typedef struct {
     char p0[0x38];
-    int x38;
-    int x3c;
-    int x40;
-    u8 x44_0 : 1;
+    int effect;
+    int sound_id;
+    int sound_def;
+    u8 sound_active : 1;
     char p45[0x3];
-    int x48;
+    int sound_stream;
 } Object_8017b4ec;
 
 void __ct__13NegPickupShotFv(Object_8017b4ec *p) {
-    p->x3c = 0;
-    p->x40 = 0;
-    p->x44_0 = 0;
-    p->x48 = 0;
-    p->x38 = -1;
+    p->sound_id = 0;
+    p->sound_def = 0;
+    p->sound_active = 0;
+    p->sound_stream = 0;
+    p->effect = -1;
 }

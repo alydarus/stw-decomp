@@ -2,9 +2,9 @@
 /* handler of subsystem 6 of the world (8019465c) */
 #include "match/ctx.h"
 
-typedef struct System { char p0[0x10]; char x10[4]; } System;
+typedef struct System { char p0[0x10]; char sprites[4]; } System;
 void SpriteStore_QueuePages(void *);
 
 void TorchEffects_QueueSprites(System *system) {
-    SpriteStore_QueuePages(system->x10);
+    SpriteStore_QueuePages(system->sprites);
 }

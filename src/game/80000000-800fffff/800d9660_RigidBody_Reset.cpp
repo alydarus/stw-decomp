@@ -7,14 +7,14 @@
 typedef unsigned char u8;
 typedef float f32;
 struct Obj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual u8 v6(); };
-struct O { char p0[8]; Obj *body; char pc[0x14]; int frame; f32 time; char p28[8]; int mode; char p34[0x20]; u8 visible; u8 playing; char p56[0x43]; u8 x99; };
+struct O { char p0[8]; Obj *body; char pc[0x14]; int frame; f32 time; char p28[8]; int mode; char p34[0x20]; u8 visible; u8 playing; char p56[0x43]; u8 forward; };
 extern "C" void RigidBody_Pose(O *);
 extern "C" void RigidBody_Reset(O *o) {
     o->frame = 0;
     o->time = 0.0f;
     o->playing = 0;
     o->visible = 0;
-    o->x99 = 1;
+    o->forward = 1;
     if (o->body && o->body->v6()) o->body->v5();
     if (o->mode == 1 || o->mode == 2 || o->mode == 4) {
         o->visible = 1;

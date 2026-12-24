@@ -4,40 +4,40 @@
 
 typedef struct {
     char p0[0x8];
-    int x8;
-    u8 xc;
+    int sound;
+    u8 sound_on;
     char pd[0x13];
-    int x20;
-    f32 x24;
+    int frame;
+    f32 time;
     f32 x28;
     char p2c[0x8];
-    f32 x34;
-    f32 x38;
-    f32 x3c;
+    f32 box_min_x;
+    f32 box_min_y;
+    f32 box_min_z;
     char p40[0x4];
-    f32 x44;
-    f32 x48;
-    f32 x4c;
+    f32 box_max_x;
+    f32 box_max_y;
+    f32 box_max_z;
     char p50[0x4];
-    u8 x54;
+    u8 visible;
     char p55[0x43];
-    u8 x98;
-    u8 x99;
+    u8 has_matrix;
+    u8 forward;
 } Object_800dad1c;
 
 void __ct__9RigidBodyFv(Object_800dad1c *p) {
-    p->x8 = 0;
-    p->xc = 0;
-    p->x20 = 0;
-    p->x24 = 0.0f;
+    p->sound = 0;
+    p->sound_on = 0;
+    p->frame = 0;
+    p->time = 0.0f;
     p->x28 = 1.0f;
-    p->x34 = 1e+07f;
-    p->x38 = 1e+07f;
-    p->x3c = 1e+07f;
-    p->x44 = -1e+07f;
-    p->x48 = -1e+07f;
-    p->x4c = -1e+07f;
-    p->x54 = 0;
-    p->x98 = 0;
-    p->x99 = 1;
+    p->box_min_x = 1e+07f;
+    p->box_min_y = 1e+07f;
+    p->box_min_z = 1e+07f;
+    p->box_max_x = -1e+07f;
+    p->box_max_y = -1e+07f;
+    p->box_max_z = -1e+07f;
+    p->visible = 0;
+    p->has_matrix = 0;
+    p->forward = 1;
 }

@@ -4,45 +4,45 @@
 #include "match/ctx.h"
 
 typedef struct N N;
-struct N { void *x0; N *x4; N *x8; };
+struct N { void *sample; N *prev; N *next; };
 struct F8 { u8 a0 : 1, a1 : 1; bool a2 : 1; u8 a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { int x0; u8 x4; F8 x2cValue; u8 x6; u8 x7; N *x8; N *xc; int x10; float x14; int x18; float x1c; float x20; float x24; float x28; float x2c; } L;
+typedef struct { int channel; u8 samples; F8 flags5; u8 chance; u8 x7; N *first; N *last; int sample; float priority; int flags; float volume; float full_volume; float fade_out; float fade_in; float delay; } L;    /* used by 8017e784 and 8015c424 */
 extern "C" u8 sda_m6cbd;
 extern "C" char D_8032e2b0[];
 extern "C" char D_802feb78[];
 extern "C" void *MusicTrackList_GetOrAdd(void *);
 extern "C" void *Memory_Alloc(int, char *, char *, int, int);
 static inline void ct(N *e, void *n, N *prev) {
-    e->x0 = n;
-    e->x4 = prev;
-    e->x8 = 0;
+    e->sample = n;
+    e->prev = prev;
+    e->next = 0;
 }
-extern "C" void MusicTrack_Init(float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue, L *l, void *key, u8 b, int c, int d);
-void MusicTrack_Init(float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue, L *l, void *key, u8 b, int c, int d) {
+extern "C" void MusicTrack_Init(float priority, float volume, float fadeIn, float fadeOut, float delay, L *l, void *key, u8 chance, int c, int flags);
+void MusicTrack_Init(float priority, float volume, float fadeIn, float fadeOut, float delay, L *l, void *key, u8 chance, int c, int flags) {
     void *n;
     N *e;
     if (sda_m6cbd == 0) return;
-    l->x4 = 0;
+    l->samples = 0;
     n = MusicTrackList_GetOrAdd(key);
-    if (l->xc != 0) {
+    if (l->last != 0) {
         e = (N *)Memory_Alloc(0xc, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
-        if (e) ct(e, n, l->xc);
-        l->xc->x8 = e;
-        l->xc = e;
+        if (e) ct(e, n, l->last);
+        l->last->next = e;
+        l->last = e;
     } else {
         e = (N *)Memory_Alloc(0xc, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
         if (e) ct(e, n, 0);
-        l->x8 = e;
-        l->xc = e;
+        l->first = e;
+        l->last = e;
     }
-    l->x4++;
-    l->x14 = x14Value;
-    l->x6 = b;
-    l->x18 = d;
-    l->x1c = x1cValue;
-    l->x20 = x1cValue;
-    l->x28 = x28Value;
-    l->x24 = x24Value;
-    l->x2c = x2cValue;
-    l->x2cValue.a2 = c != 0;
+    l->samples++;
+    l->priority = priority;
+    l->chance = chance;
+    l->flags = flags;
+    l->volume = volume;
+    l->full_volume = volume;
+    l->fade_in = fadeIn;
+    l->fade_out = fadeOut;
+    l->delay = delay;
+    l->flags5.a2 = c != 0;
 }

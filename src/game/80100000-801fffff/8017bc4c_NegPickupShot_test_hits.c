@@ -3,7 +3,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char p[0x20]; Character *x20; Character *x24; } O;
+typedef struct { char p[0x20]; Character *shooter; Character *target; } O;
 extern void *sda_m7538;
 extern u32 D_8038ca98[];
 typedef struct Cell { char p[0x100]; Character *first; } Cell;    /* cell of the collision grid, as in 80071d2c */
@@ -20,8 +20,8 @@ void NegPickupShot_test_hits(O *o, float *unused) {
     Grid_GetCellsInRadius(sda_m7538, o, 2.0f, list, 9, &n);
     for (i = 0; i < n; i++) {
         for (p = list[i]->first; p != 0; p = p->link.next) {
-            if (p != o->x24) {
-                if ((1 << (u8)p->alliance_group) & D_8038ca98[(u8)o->x20->alliance_group]) NegPickupShot_test_enemy(o, p);
+            if (p != o->target) {
+                if ((1 << (u8)p->alliance_group) & D_8038ca98[(u8)o->shooter->alliance_group]) NegPickupShot_test_enemy(o, p);
                 else NegPickupShot_test_bystander(o, p);
             }
         }

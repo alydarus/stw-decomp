@@ -4,11 +4,11 @@
 
 typedef unsigned char u8;
 struct Obj { virtual ~Obj(); };
-struct O { char p0[0xa8]; Obj *xa8; u8 xac; };
+struct O { char p0[0xa8]; Obj *killed_effect; u8 killed_effect_played; };
 extern "C" void GameState_Unload(O *o) {
-    if (o->xa8) {
-        delete o->xa8;
-        o->xa8 = 0;
+    if (o->killed_effect) {
+        delete o->killed_effect;
+        o->killed_effect = 0;
     }
-    o->xac = 0;
+    o->killed_effect_played = 0;
 }

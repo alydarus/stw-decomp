@@ -35,11 +35,11 @@ struct Track {
     Link *head;
     Link *tail;
     char p10[8];
-    f32 x18;
+    f32 volume;
     char p1c[4];
-    f32 x20, x24, x28, x2c;
-    int x30;
-    f32 x34, x38, x3c, x40;
+    f32 range_squared, near_range, delay, falloff;
+    int flags;
+    f32 stream_volume, stream_full_volume, fade_out, fade_in;    /* delay and fades in frames (801841fc) */
 
     void push(int *sample) {
         if (tail) {
@@ -60,17 +60,17 @@ extern "C" void SoundTrigger_Init(Track *t, const char *name, u8 slot, f32 a, f3
     if (sda_m6cbd) {
         t->count = 0;
         t->push(SoundStream_Load(name));
-        t->x20 = b * b;
-        t->x24 = a;
-        t->x2c = d;
-        t->x18 = c;
+        t->range_squared = b * b;
+        t->near_range = a;
+        t->falloff = d;
+        t->volume = c;
         t->slot = slot;
-        t->x34 = f;
-        t->x38 = f;
-        t->x30 = w;
-        t->x40 = g;
-        t->x3c = h;
-        t->x28 = e;
+        t->stream_volume = f;
+        t->stream_full_volume = f;
+        t->flags = w;
+        t->fade_in = g;
+        t->fade_out = h;
+        t->delay = e;
         t->active = on != 0;
     }
 }

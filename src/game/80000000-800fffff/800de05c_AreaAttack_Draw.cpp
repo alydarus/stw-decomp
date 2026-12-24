@@ -16,11 +16,9 @@ struct M_800de05c {
 };
 
 struct O_800de05c {
-    f32 x0;
-    f32 x4;
-    f32 x8;
+    f32 x, y, z;
     u8 xc[0x14];
-    f32 x20;
+    f32 radius;
     u8 x24[0x18];
     u8 b3c_80 : 1;
     u8 b3c_40 : 1;
@@ -29,18 +27,18 @@ struct O_800de05c {
     u8 b3c_08 : 1;
     u8 b3c_04 : 1;
     u8 x3d[3];
-    u8 x40[0xc];
-    u8 x4c[8];
-    M_800de05c x54;
-    u8 x94[0xc];
-    u8 xa0[8];
-    M_800de05c xa8;
+    u8 model1[0xc];    /* 800ddff0 */
+    u8 colour1[8];
+    M_800de05c matrix1;
+    u8 model2[0xc];
+    u8 colour2[8];
+    M_800de05c matrix2;
 };
 
 /* angle at r13-0x70c0, built on first use (guard r13-0x70bc) */
 struct S_sda_m70c0 {
-    f32 x0;
-    S_sda_m70c0() { x0 = 0.0f; }
+    f32 value;
+    S_sda_m70c0() { value = 0.0f; }
 };
 
 extern "C" void DrawList_AddTransformed(const void *a, void *b);
@@ -51,11 +49,11 @@ extern "C" void AreaAttack_Draw(O_800de05c *o) {
         M_800de05c mt;
         f32 y;
         f32 s;
-        ang.x0 -= 0.2f;
-        ang.x0 = wrap(ang.x0, 6.2831855f);
-        y = o->x4;
+        ang.value -= 0.2f;
+        ang.value = wrap(ang.value, 6.2831855f);
+        y = o->y;
         y += 1.0f;
-        s = o->x20;
+        s = o->radius;
         mt.e[0][0] = s;
         mt.e[1][1] = 1.0f;
         mt.e[2][2] = s;
@@ -64,12 +62,12 @@ extern "C" void AreaAttack_Draw(O_800de05c *o) {
         mt.e[0][1] = mt.e[2][1] = mt.e[3][1] = 0.0f;
         mt.e[0][2] = mt.e[1][2] = mt.e[3][2] = 0.0f;
         mt.e[0][3] = mt.e[1][3] = mt.e[2][3] = 0.0f;
-        mt.e[0][3] += o->x0;
+        mt.e[0][3] += o->x;
         mt.e[1][3] += y;
-        mt.e[2][3] += o->x8;
-        o->x54 = mt;
-        DrawList_AddTransformed(o->x40, o->x4c);
-        o->xa8 = mt;
-        DrawList_AddTransformed(o->x94, o->xa0);
+        mt.e[2][3] += o->z;
+        o->matrix1 = mt;
+        DrawList_AddTransformed(o->model1, o->colour1);
+        o->matrix2 = mt;
+        DrawList_AddTransformed(o->model2, o->colour2);
     }
 }

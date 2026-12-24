@@ -4,12 +4,12 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 texture; u16 cell_width; u16 cell_height; char p1a[2]; } Rec;    /* as in 80243b78 */
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
-typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; char *x8; void **xc; char x10[0x1c]; u8 x2c; char q2d[3]; void *x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; char p46[2]; u32 x48; } O;
+typedef struct { char p0[4]; u8 count; u8 x5; char p6[2]; char *effects; void **slots; char sprites[0x1c]; Rec sprite; u32 page_count; } O;
 extern const K sda2_m6688;
 extern char D_8031cba0[];
 extern void __ct__4PathFv(void);
@@ -51,52 +51,52 @@ void TorchEffects_Init(O *o, u16 key, const Cfg *cfg) {
     i = 0;
     kp = &sda2_m6688;
     for (; i < cnt; i++) {
-        if (stricmp(recs[i].a4, kp->name) == 0) {
+        if (stricmp(recs[i].name, kp->name) == 0) {
             Rec *r = &cfg->recs[i];
-            o->x2c = r->a0;
-            o->x30 = r->a4;
-            o->x34 = r->a8;
-            o->x36 = r->aa;
-            o->x38 = r->ac;
-            o->x3c = r->a10;
-            o->x40 = r->a14;
-            o->x42 = r->a16;
-            o->x44 = r->a18;
+            o->sprite.x0 = r->x0;
+            o->sprite.name = r->name;
+            o->sprite.columns = r->columns;
+            o->sprite.rows = r->rows;
+            o->sprite.cell_u = r->cell_u;
+            o->sprite.cell_v = r->cell_v;
+            o->sprite.texture = r->texture;
+            o->sprite.cell_width = r->cell_width;
+            o->sprite.cell_height = r->cell_height;
             break;
         }
     }
     m.q = 0;
     m.p = 0;
-    l.a = o->x40;
+    l.a = o->sprite.texture;
     l.b = key * sda2_m6688.x4;
     Add__8NeedListFRC1E(&m, &l);
-    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
+    Fill__11SpriteStoreFRC8NeedList(o->sprites, &m);
     o->x5 = 0;
-    o->x4 = key;
-    o->x48 = (u32)(o->x4 + 15) >> 4;
-    n = o->x4;
-    if (o->x8) {
-        __destroy_new_array(o->x8, __dt__4PathFv);
-        o->x8 = 0;
+    o->count = key;
+    o->page_count = (u32)(o->count + 15) >> 4;
+    n = o->count;
+    if (o->effects) {
+        __destroy_new_array(o->effects, __dt__4PathFv);
+        o->effects = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(Memory_Alloc(n * 0x4c + 0x10, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4PathFv, __dt__4PathFv, 0x4c, n);
+        o->effects = __construct_new_array(Memory_Alloc(n * 0x4c + 0x10, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4PathFv, __dt__4PathFv, 0x4c, n);
     }
-    n2 = o->x4;
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    n2 = o->count;
+    if (o->slots) {
+        Memory_Free(o->slots);
+        o->slots = 0;
     }
     if (n2) {
-        o->xc = Memory_Alloc(n2 * 4, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->slots = Memory_Alloc(n2 * 4, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    for (k = 0; k < o->x4; k++) {
+    for (k = 0; k < o->count; k++) {
         int sz;
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x18 at 0x800dced4) */
         sz = j * 0x4c;
-        TorchEffect_Init(o->x8 + sz, j, o->x10, o->x40);
-        o->xc[j] = o->x8 + sz;
+        TorchEffect_Init(o->effects + sz, j, o->sprites, o->sprite.texture);
+        o->slots[j] = o->effects + sz;
     }
     if (m.q) {
         del(m.q);

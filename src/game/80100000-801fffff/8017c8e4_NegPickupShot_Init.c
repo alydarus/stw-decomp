@@ -1,35 +1,49 @@
 /* NegPickupShot_Init @ 8017c8e4  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), (0, 0), (0, 0), 'bitf']) - worker B */
+/* Fields as in 8017ba2c, 8017c1a8 and 8017cd40. hit_time: the shot cannot hit while it is below 0. */
 #include "match/ctx.h"
-struct BF30 { char pad[48]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
+typedef struct Vec4 { f32 x, y, z, w; } Vec4;
+typedef struct Sound { u32 id; void *def; u8 flags; void *stream; } Sound;    /* 8018072c */
+typedef struct Shot {
+    Vec4 pos;
+    Vec4 vel;
+    struct Character *shooter;
+    struct Character *target;
+    f32 age;
+    f32 hit_time;
+    u8 ready : 1, flying : 1, b2 : 1, b3 : 1, deflected : 1, b5 : 3;
+    char p31[0x38 - 0x31];
+    s32 effect;
+    Sound sound;
+} Shot;
 extern char *sda13_m69c0;
 extern char D_803AF484[];
-void fn_801806ac(char *, void *);
-void FxHandle_play(char *, char *);
-void *SoundEvents_PickSound();
-s32 PriestessesAttacking_Start();
+void fn_801806ac(Sound *, void *);
+void FxHandle_play(Sound *, const Vec4 *);
+void *SoundEvents_PickSound(char *, int);
+s32 PriestessesAttacking_Start(void *, Shot *);
 
-void NegPickupShot_Init(char *arg0, void *arg1, void *arg2, char *arg3) {
-    f32 temp_f0;
-    void *temp_r3;
+void NegPickupShot_Init(Shot *shot, struct Character *shooter, struct Character *target, Vec4 *at) {
+    f32 zero;
+    void *def;
 
-    M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg3, f32 *, 0);
-    M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg3, f32 *, 4);
-    M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg3, f32 *, 8);
-    M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg3, f32 *, 0xC);
-    temp_r3 = SoundEvents_PickSound((D_803AF484), 0xF);
-    if (temp_r3 != 0U) {
-        fn_801806ac(arg0 + 0x3C, temp_r3);
-        FxHandle_play(arg0 + 0x3C, arg0);
+    shot->pos.x = at->x;
+    shot->pos.y = at->y;
+    shot->pos.z = at->z;
+    shot->pos.w = at->w;
+    def = SoundEvents_PickSound(D_803AF484, 0xF);
+    if (def != 0) {
+        fn_801806ac(&shot->sound, def);
+        FxHandle_play(&shot->sound, &shot->pos);
     }
-    temp_f0 = (0.0f);
-    M2C_FIELD(arg0, f32 *, 0x28) = temp_f0;
-    ((struct BF30 *)arg0)->b1 = 1;
-    ((struct BF30 *)arg0)->b0 = 0;
-    M2C_FIELD(arg0, void **, 0x20) = arg1;
-    M2C_FIELD(arg0, void **, 0x24) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x2C) = temp_f0;
-    ((struct BF30 *)arg0)->b4 = 0;
-    if ((s32) M2C_FIELD(arg0, s32 *, 0x38) == -1) {
-        M2C_FIELD(arg0, s32 *, 0x38) = PriestessesAttacking_Start(sda13_m69c0 + 0x104, arg0);
+    zero = 0.0f;
+    shot->age = zero;
+    shot->flying = 1;
+    shot->ready = 0;
+    shot->shooter = shooter;
+    shot->target = target;
+    shot->hit_time = zero;
+    shot->deflected = 0;
+    if (shot->effect == -1) {
+        shot->effect = PriestessesAttacking_Start(sda13_m69c0 + 0x104, shot);
     }
 }

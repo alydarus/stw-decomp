@@ -66,7 +66,7 @@ struct Quat { f32 x, y, z, w; Quat(); };
 struct SkeletonBone { f32 x, y, z, w; int x10; u8 x14; SkeletonBone(); };
 struct Set { SkeletonBone *bodies; int count; };
 struct Rec { V3 p; f32 w; V4 q; };
-struct Anim { Quat *keys; Vec3 *pos; f32 x8; u16 frames; u16 bodies; f32 travel_length; V3 travel; char p20[0x60 - 0x20]; int x60; };
+struct Anim { Quat *keys; Vec3 *pos; f32 x8; u16 frames; u16 bodies; f32 travel_length; V3 travel; char p20[0x60 - 0x20]; int aram_address; };
 struct Mgr { char p0[8]; char **names; char pc[4]; Set *sets; char p14[4]; Anim *anims; char p1c[8]; u32 count; };
 struct Level { char p[0x24]; char name[1]; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -206,7 +206,7 @@ extern "C" void RigidBodies_LoadAnim(Mgr *o, char *path) {
         b->frames = frames;
         b->keys = new Quat[b->frames * a->count];
         b->pos = new Vec3[b->frames * a->count];
-        b->x60 = 0;
+        b->aram_address = 0;
         int n = 0;
         int k;
         for (int f = 0; f < b->frames; f++) {

@@ -32,11 +32,11 @@ struct Area {
     V4 position, direction;
     float radius, limit, speed;
     Character *owner;
-    u32 x30, x34;
+    u32 owner_uid, alliance_group;
     char p38[4];
     Bits8 f3c;
     char p3d[0x1b1 - 0x3d];
-    u8 x1b1;
+    u8 landed_count;
 };
 
 extern "C" {
@@ -59,7 +59,7 @@ extern "C" void AreaAttack_HitCharacters(Area *area)
         area->f3c.b1 = 0;
         return;
     }
-    if (area->owner && area->x30 != area->owner->uid)
+    if (area->owner && area->owner_uid != area->owner->uid)
         area->owner = 0;
 
     float r2 = area->radius * area->radius;
@@ -77,7 +77,7 @@ extern "C" void AreaAttack_HitCharacters(Area *area)
         for (u32 z = minZ; z <= maxZ; ++z) {
             Character *body = *(Character **)(sda_m7538 + x * 0x2a80 + z * 0x110 + 0x100);
             while (body) {
-                if (area->f3c.b0 && !((1u << body->alliance_group) & D_8038ca98[(u8)area->x34])) {
+                if (area->f3c.b0 && !((1u << body->alliance_group) & D_8038ca98[(u8)area->alliance_group])) {
                     body = body->link.next;
                     continue;
                 }
@@ -110,7 +110,7 @@ extern "C" void AreaAttack_HitCharacters(Area *area)
                                 Character_TakeImpact(body, 4, 0, 0x32, 0);
                                 result = 2;
                             }
-                            if (result == 2) ++area->x1b1;
+                            if (result == 2) ++area->landed_count;
                         } else {
                             Character *owner = area->owner;
                             if (owner) {

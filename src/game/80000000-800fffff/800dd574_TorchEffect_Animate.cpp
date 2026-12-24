@@ -10,11 +10,11 @@ struct C4 { u8 bytes[4]; };
 struct Vtx { f32 x, y, z; union { u32 i; f32 f; } w; };
 struct Blk { Vtx pos[16]; C4 uv[16]; GXColor col[16]; };
 struct H {
-    Blk *x0; u16 x4; u16 x6;
-    u32 *wp() { return &x0->pos[x6].w.i; }
-    GXColor *colp() { GXColor *cols = x0->col; return cols + x6; }
+    Blk *block; u16 x4; u16 first;
+    u32 *wp() { return &block->pos[first].w.i; }
+    GXColor *colp() { GXColor *cols = block->col; return cols + first; }
 };
-struct P { char p0[0x14]; H *x14; char p18[4]; f32 x1c; char p20[0x40 - 0x20]; f32 x40; };
+struct P { char p0[0x14]; H *slot; char p18[4]; f32 frame; char p20[0x40 - 0x20]; f32 fade; };
 struct Tex { u8 p0[8]; u16 x8; f32 xc, x10; };
 
 extern "C" void SpriteSheet_GetFrameRect(const Tex *, u16, C4 *);
@@ -22,13 +22,13 @@ extern "C" void SpriteSheet_GetFrameRect(const Tex *, u16, C4 *);
 extern "C" void TorchEffect_Animate(P *o, u8 a, const Tex *tex)
 {
     f32 step = 0.5f * a;
-    u8 alpha = rndi(128.0f * o->x40);
-    H *h = o->x14;
+    u8 alpha = rndi(128.0f * o->fade);
+    H *h = o->slot;
     if (*h->wp() != 0xffffffff) {
-        o->x1c += step;
-        int frame = rndi(o->x1c) & 15;
-        C4 *uv = h->x0->uv;
-        SpriteSheet_GetFrameRect(tex, frame, uv + h->x6);
+        o->frame += step;
+        int frame = rndi(o->frame) & 15;
+        C4 *uv = h->block->uv;
+        SpriteSheet_GetFrameRect(tex, frame, uv + h->first);
         h->colp()->a = alpha;
     }
 }

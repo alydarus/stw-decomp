@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { float x0, x4, x8, xc, x10, x14, x18; char p1c[8]; Character *x24; float x28, x2c; Bits8 f30; char p31[0xb]; char x3c[4]; } O;
-typedef struct { float x0, x4; char p8[8]; } DT;
+typedef struct { float x, y, z, w, vel_x, vel_y, vel_z; char p1c[8]; Character *target; float age, hit_time; Bits8 flags30; char p31[0xb]; char sound[4]; } O;
+typedef struct { float now, step; char p8[8]; } DT;
 extern DT D_80360434;
 extern float sda2_m5814;
 extern float sda2_m57a8;
@@ -17,19 +17,19 @@ extern double atan2(double, double);
 extern void NegPickupShot_test_hits(O *, float *);
 extern void NegPickupShot_pass_deflection(O *);
 static inline void step(O *o, float dt) {
-    float dx = o->x10 * dt;
-    float dz = o->x18 * dt;
-    float dy = o->x14 * dt;
-    o->x0 += dx;
-    o->x4 += dy;
-    o->x8 += dz;
+    float dx = o->vel_x * dt;
+    float dz = o->vel_z * dt;
+    float dy = o->vel_y * dt;
+    o->x += dx;
+    o->y += dy;
+    o->z += dz;
 }
 void NegPickupShot_Update(O *o) {
     V4 v;
     float ang;
-    if (!o->f30.b0) return;
+    if (!o->flags30.b0) return;
     {
-        Character *t = o->x24;
+        Character *t = o->target;
         float w;
         V3 off;
         float tz, tx, ty;
@@ -38,21 +38,21 @@ void NegPickupShot_Update(O *o) {
         tz = t->pos.z + off.z;
         tx = t->pos.x + off.x;
         ty = t->pos.y + off.y;
-        vz = tz - o->x8;
-        vx = tx - o->x0;
-        vy = ty - o->x4;
+        vz = tz - o->z;
+        vx = tx - o->x;
+        vy = ty - o->y;
         v.x = vx;
         v.w = w;
         v.y = vy;
         v.z = vz;
     }
-    FxHandle_update(o->x3c, o);
-    o->x2c = o->x2c + D_80360434.x4;
-    if (fabsf_ptr(&o->x0) >= 320.0f || fabsf_ptr(&o->x8) >= 320.0f) {
+    FxHandle_update(o->sound, o);
+    o->hit_time = o->hit_time + D_80360434.step;
+    if (fabsf_ptr(&o->x) >= 320.0f || fabsf_ptr(&o->z) >= 320.0f) {
         NegPickupShot_Stop(o);
         return;
     }
-    if (o->x28 > 3.0f) {
+    if (o->age > 3.0f) {
         NegPickupShot_Stop(o);
         return;
     }
@@ -62,16 +62,16 @@ void NegPickupShot_Update(O *o) {
         float zz = v.z * v.z;
         if (zz + (xx + yy) < 3.0625f) NegPickupShot_test_target(o, &v);
     }
-    if (!o->f30.b1) return;
-    o->x28 = o->x28 + D_80360434.x4;
+    if (!o->flags30.b1) return;
+    o->age = o->age + D_80360434.step;
     if (!sda_m6b48) {
         sda_m6b48 = 1;
         sda_m6b4c = 0.3f;
     }
-    ang = (float)atan2(o->x10, o->x18);
-    step(o, D_80360434.x4);
-    if (!o->f30.b1) return;
+    ang = (float)atan2(o->vel_x, o->vel_z);
+    step(o, D_80360434.step);
+    if (!o->flags30.b1) return;
     NegPickupShot_test_hits(o, &ang);
     NegPickupShot_pass_deflection(o);
-    step(o, D_80360434.x4);
+    step(o, D_80360434.step);
 }
