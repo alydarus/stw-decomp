@@ -3,13 +3,13 @@
 #include "match/ctx.h"
 
 /* Reads a collision hull from the big data stream (little-endian words): plane count, model count, the box corners
-   lo / hi, the planes in groups, five type starts and the model starts. Without planes the box is +-10000.
+   max / min (80085a68 compares with them), the planes in groups, five type starts and the model starts. Without planes the box is turned inside out (max -10000, min 10000), so that nothing is in it.
    - The byte swap with the four masks is the one of the matched neighbour 80075524 (800614dc uses it too).
    - 80070680 and 800706f4 are the array allocators (matched); strings "planes" (DOL 0x802eeadb = 0x802ee958 + 0x183),
      "model indices" (DOL 0x802eeae2 = +0x18a), "collision type indices" (DOL 0x802eeaf0 = +0x198) in
      grid_element_load.cpp's string pool (as in 80070680_PlaneArray_alloc.cpp).
    - (n * 2 + 2) / 2 - 1 is computed in the DOL at 8007020c..80070218 and kept as it is.
-   ORIGINAL READS UNSET VALUE: V4(a, b, c) leaves w alone, so lo.w / hi.w get an unset value (DOL stfs f2, 0x14(r31) at
+   ORIGINAL READS UNSET VALUE: V4(a, b, c) leaves w alone, so max.w / min.w get an unset value (DOL stfs f2, 0x14(r31) at
    80070238 and 0x24(r31) at 80070248, f2 is never written). Names are guesses from use. */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -35,7 +35,7 @@ struct V4 {
 };
 struct U16Array { u16 *p; int n; u16 &operator[](int i) { return p[i]; } };
 struct PlaneArray { V4 *p; int n; V4 &operator[](int i) { return p[i]; } };
-struct Hull { char p0[8]; V4 lo; V4 hi; U16Array types; U16Array models; PlaneArray planes; };
+struct Hull { char p0[8]; V4 max; V4 min; U16Array types; U16Array models; PlaneArray planes; };
 extern "C" {
 void fn_80070680(PlaneArray *a, u32 n, const char *name);
 void fn_800706f4(U16Array *a, u32 n, const char *name);
@@ -68,16 +68,16 @@ u32 HullSet_Read(Hull *o, char **pp) {
     V3 t;
     Read32(pp, n);
     if ((n * 2 + 2) / 2 - 1 == 0) {
-        o->lo = V4(-10000.0f, -10000.0f, -10000.0f);
-        o->hi = V4(10000.0f, 10000.0f, 10000.0f);
+        o->max = V4(-10000.0f, -10000.0f, -10000.0f);
+        o->min = V4(10000.0f, 10000.0f, 10000.0f);
         return 0;
     }
     Read32(pp, m);
     ReadV3(pp, t);
-    o->lo = V4(t.x, t.y, t.z);
+    o->max = V4(t.x, t.y, t.z);
     *pp += 0x10;
     ReadV3(pp, t);
-    o->hi = V4(t.x, t.y, t.z);
+    o->min = V4(t.x, t.y, t.z);
     *pp += 0x10;
     fn_80070680(&o->planes, n, "planes");
     fn_800706f4(&o->models, m + 1, "model indices");

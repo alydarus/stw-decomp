@@ -23,7 +23,7 @@ typedef struct AnimData {
     u8 x30_80 : 1;
     u8 format : 7;
     u8 pad31[0x3c - 0x31];
-    s8 weapon_bone;
+    s8 weapon;
 } AnimData;
 
 typedef struct Skeleton {
@@ -105,7 +105,7 @@ static inline void WeaponPoints(Character *c, V4 *out)
     s32 kind;
 
     if (a->format == 1)
-        kind = a->weapon_bone;
+        kind = a->weapon;
     else
         kind = 0x3c;
     if (kind == 0x3c)

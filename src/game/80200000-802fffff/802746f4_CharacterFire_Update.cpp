@@ -140,7 +140,7 @@ extern "C" int CharacterFire_Update(Fire *s, int unused, f32 dt) {
         V4 o;
         f32 step, old, k, dx, dy, dz;
         V4 *pd = &dir, *pe = &d;
-        if (t->type == 1) v = t->weapon_bone; else v = 0x3c;
+        if (t->type == 1) v = t->weapon; else v = 0x3c;
         if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, &m, bonem(x, e, D_80351b98[e->weapon_kind]));
         else WeaponVolume_world_points(&e->weapon_kind, v, &m, bonem(x, e, D_80351b98[v]));
         o.x = m.m[2][0];

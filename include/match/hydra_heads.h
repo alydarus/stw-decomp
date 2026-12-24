@@ -36,7 +36,7 @@ typedef struct HydraHead {
     f32 lower_yaw_step;
     f32 time_left;              /* 0x78 of a dodge (8014cbe8) */
     f32 step_time;              /* 0x7c */
-    s32 waited;                 /* 0x80 */
+    f32 waited;                 /* 0x80 seconds (8014cdb8) */
     s32 strain_kind;            /* 0x84 8014c924 */
     u8 x88[0x3d4 - 0x88];
     AIChar *look_target;        /* 0x3d4 the head turns to it (8014d7ec) */
@@ -90,7 +90,7 @@ typedef struct HydraHeads {
     HydraSeveredHead *severed_head[7];      /* 0x32c filled by 8014e598 */
     HydraSeveredHead *mother_severed_head;  /* 0x348 */
     HydraHead *mother_entity;   /* 0x34c */
-    AIChar *owner;              /* 0x350 the character of the mother head; its health runs the fight (8014a218) */
+    AIChar *mother;             /* 0x350 the character of the mother head; its health runs the fight (8014a218) */
     s32 railcam;                /* 0x354 8014a0e0 */
 } HydraHeads;
 

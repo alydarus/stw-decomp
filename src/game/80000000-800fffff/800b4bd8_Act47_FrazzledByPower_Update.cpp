@@ -71,7 +71,7 @@ struct Character {
     Bits flags233, flags234, flags235, flags236; char p237[2]; Bits flags239, flags23a; char p23b[0xcd];
     Bits flags308; char p309[3]; Bits state30c; char p30d[0xd]; s16 health_hp; char p31c[0x30];
     int health_mode; char p350[0x27c]; int loaded_missile; Bits flags5d0;
-    char p5d1[0x87f]; int aim_highlight;
+    char p5d1[0x87f]; int highlight;
     void Play(int id, f32 speed, bool loop) {
         if (anim.flags.b7) ActorAnimView_CaptureBlendPose(&anim);
         anim.id = id;
@@ -112,7 +112,7 @@ void Act47_FrazzledByPower::Update() {
     if (flags.phase == 0) {
         x18 -= D_80360434.step;
         if (x18 < 0.0f) {
-            Highlight_StartFlash(&owner->aim_highlight);
+            Highlight_StartFlash(&owner->highlight);
             x18 = 0.1f * Rng_float(&sda_m6630);
         }
         x1c -= D_80360434.step;

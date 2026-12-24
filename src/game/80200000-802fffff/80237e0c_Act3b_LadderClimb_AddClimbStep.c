@@ -11,8 +11,8 @@ void Act3b_LadderClimb_AddClimbStep(Act3b_LadderClimb *o, V3 *out) {
     float h = e->rise * p->anim.scale;
     float w = e->length;
     u8 ok = 1;
-    if (Act3b_LadderClimb_IsGettingOffTop(o) && o->base.owner->anim.time >= e->off_time) {
-        h = o->base.owner->anim.scale * e->off_rise;
+    if (Act3b_LadderClimb_IsGettingOffTop(o) && o->base.owner->anim.time >= e->land_time) {
+        h = o->base.owner->anim.scale * e->offset_to_land;
         ok = 0;
         out->y = o->off_y - h;
     }

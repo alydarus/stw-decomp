@@ -34,7 +34,7 @@ void Act3b_LadderClimb_SetStartPoint(Act3b_LadderClimb *o) {
     }
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = LADDER_CLIP(o->base.owner, o->goal_clip)->start_distance;
+    v.z = LADDER_CLIP(o->base.owner, o->goal_clip)->offset_to_get_on;
     c = (float)cos(a);
     s = (float)sin(a);
     addrot(&o->goal, &v, c, s);

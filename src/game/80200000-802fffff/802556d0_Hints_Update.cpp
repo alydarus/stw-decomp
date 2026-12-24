@@ -21,13 +21,13 @@ struct G7ed { char p[0x29]; u8 x29; };
 struct G3c8 { char p[0x7c]; int x7c; };
 struct G330 { char p[0x3ed4]; u32 x3ed4; };
 struct G434 { f32 x0; f32 x4; f32 x8; };
-struct TipState { u8 off; u8 showing; };
+struct DebugPause { u8 paused; u8 x1; };    /* 800e80c8; x1 stops the game as well: a tip sets it here */
 extern "C" {
 extern Sm *sda_m7500;
 extern Character *sda_m7708;
 extern void *sda_m7504;
 extern int sda_m7010;
-extern TipState sda_m7068;
+extern DebugPause sda_m7068;
 extern G7ed D_803a7ed0;
 extern G3c8 D_8038d3c8;
 extern G330 D_8035b330;
@@ -63,7 +63,7 @@ static inline void quit(Hints *o) {
         o->shown_time = 0.0f;
         o->presses = 0;
         o->current = 0;
-        sda_m7068.showing = 0;
+        sda_m7068.x1 = 0;
     }
 }
 static inline u8 any4() {
@@ -145,7 +145,7 @@ extern "C" void Hints_Update(Hints *o) {
         o->death_counted = 1;
         return;
     }
-    if (sda_m7068.off) {
+    if (sda_m7068.paused) {
         if (o->current) {
             quit(o);
             Hide__7DisplayFv(sda_m7504);
@@ -213,7 +213,7 @@ extern "C" void Hints_Update(Hints *o) {
                 ((TipCalls *)o->current)->Show();
                 o->shown_time = 0.0f;
                 o->presses = 0;
-                sda_m7068.showing = 1;
+                sda_m7068.x1 = 1;
                 o->start_waits = 0;
             }
             if (!sp) o->since_last = 0.0f;

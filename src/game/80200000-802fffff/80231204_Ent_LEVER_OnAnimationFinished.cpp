@@ -64,7 +64,7 @@ struct Lever : UpdateListEntity {
     u8 pulled, busy;
     u32 uses;
     int body2;
-    u8 on;
+    u8 locked;
     f32 x8c;
     Sound *sound;
 };
@@ -72,8 +72,8 @@ extern "C" void Entity_trigger_target(Entity *, Entity *);
 /* called through the thunk 0x80231618 (r3 - 0x24): a virtual function of the base class at +0x24, left out above */
 extern "C" void OnAnimationFinished__9Ent_LEVERFv(Lever *l) {
     l->busy = 0;
-    if (l->on) {
-        l->on = 0;
+    if (l->locked) {
+        l->locked = 0;
         if (l->user && l->kind == 1) l->user->AsCharacter();
     } else if (l->pulled) {
         l->uses++;

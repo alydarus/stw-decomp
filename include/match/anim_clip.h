@@ -1,6 +1,7 @@
 /* anim_clip.h - the head of an animation clip, as Skeleton.anim_data points to it (include/skeleton_generated.h), for C and C++.
- * type 1 is the key-frame format; the event frames mean something else in every clip (frame of the hit, of the release, start and end
- * of a jump) and are 0.05 s apart like all frames. weapon_bone: 0x3c none (8026238c, 80262f28). */
+ * type says which parser of the .ANM metadata filled it (8003cc60); the names here are the keywords of type 1 (8003def8: FRAMES_TO_IMPACT,
+ * START_PAIN, END_PAIN, WEAPON_..). Frames are 0.05 s apart. weapon: which weapon or limb strikes (8003d9d0), 0x3c the one that is held;
+ * D_80351b98 gives its bone. */
 #ifndef MATCH_ANIM_CLIP_H
 #define MATCH_ANIM_CLIP_H
 
@@ -18,9 +19,10 @@ typedef struct AnimClip {
     char pe[0x30 - 0xe];
     u8 x30_0 : 1;
     u8 type : 7;                    /* 0x30 */
-    u8 event_frame[3];              /* 0x31 */
+    u8 frames_to_impact;            /* 0x31 */
+    u8 start_pain, end_pain;
     char p34[0x3c - 0x34];
-    s8 weapon_bone;                 /* 0x3c */
+    s8 weapon;                      /* 0x3c */
 } AnimClip;
 
 /* the clip that a character plays */

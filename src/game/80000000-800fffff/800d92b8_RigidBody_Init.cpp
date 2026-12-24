@@ -27,7 +27,7 @@ struct ModelTint {
 struct RigidBody {
     Desc *skeleton;
     void *clip;
-    char body[8];
+    char sound[8];         /* list of its sounds, then sound_wanted (match/rigid_body.h) */
     char *matrix_block;    /* as allocated; matrices is the first 64-byte boundary in it */
     M44 *matrices;
     ModelTint *models;
@@ -105,8 +105,8 @@ void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x3
     if (Sections_GetCurrent(D_80361984)) Copy(dir, Sections_GetCurrent(D_80361984)->name);
     else Copy(dir, "");
     sprintf(path, "%sWORLD\\%s", dir, name);
-    Sound_BuildEffectList(path, o->body, 0);
-    fn_8015f5c4(o->body, name);
+    Sound_BuildEffectList(path, o->sound, 0);
+    fn_8015f5c4(o->sound, name);
     if (mat) {
         o->matrix = *mat;
         o->has_matrix = 1;

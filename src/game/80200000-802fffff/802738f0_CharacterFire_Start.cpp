@@ -177,7 +177,7 @@ static inline void weaponPoints(Character *e, V4 *pts) {
     AnimClip *t = PLAYING_CLIP(e);
     int v;
     if (t->type == 1)
-        v = t->weapon_bone;
+        v = t->weapon;
     else
         v = 0x3c;
     if (v == 0x3c)

@@ -21,10 +21,10 @@ typedef struct Glow {
 } Glow;
 typedef struct { Glow m[120]; } Glows;
 typedef struct Field {
-    u8 fading;
+    u8 stopping;
     f32 fade;
     char p8[4];
-    f32 bright;
+    f32 strength;
     char p10[0x10];
     char *sys;
     char p24[0x204 - 0x24];
@@ -61,7 +61,7 @@ int DeathfogField_Update(Field *s, f32 dt)
 {
     u32 i;
     Handle *e;
-    if (s->fading) {
+    if (s->stopping) {
         f32 t = s->fade - D_80360434[1];
         s->fade = t;
         if (t <= 0.0f) {
@@ -80,7 +80,7 @@ int DeathfogField_Update(Field *s, f32 dt)
     for (i = 0; i < 80; i++) {
         if (word_of(s->h[i])->u == 0xffffffff) {
             Glow *g = glow_at(&s->glow, i);
-            if (s->fading == 0 && glow_tick(g, dt)) {
+            if (s->stopping == 0 && glow_tick(g, dt)) {
                 int r;
                 Word packed;
 
@@ -100,7 +100,7 @@ int DeathfogField_Update(Field *s, f32 dt)
     for (; i < 120; i++) {
         if (word_of(s->h[i])->u == 0xffffffff) {
             Glow *g = glow_at(&s->glow, i);
-            if (s->fading == 0 && glow_tick(g, dt)) {
+            if (s->stopping == 0 && glow_tick(g, dt)) {
                 int r;
                 Word packed;
 
@@ -117,8 +117,8 @@ int DeathfogField_Update(Field *s, f32 dt)
             DeathfogField_UpdateOuterParticle(s, i, dt);
         }
     }
-    s->bright = s->bright + 0.01f * sda_m7528;
-    if (s->bright > 1.0f)
-        s->bright = 1.0f;
+    s->strength = s->strength + 0.01f * sda_m7528;
+    if (s->strength > 1.0f)
+        s->strength = 1.0f;
     return 1;
 }

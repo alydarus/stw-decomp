@@ -18,7 +18,7 @@ struct Character {
     D10(a) D10(b) D10(c) D10(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual u8 IsHostile();
     char p4[0xbc - 4]; Player *player; char pc0[4]; int team; char pc8[0x230 - 0xc8]; u8 lastState; char p231; u8 state; Bt f233; char p234[3]; u8 byTeamZero; u8 killed; Bt f239; Bt f23a;
     char p23b[0x310 - 0x23b]; Kind *kind; char p314[0x548 - 0x314]; void *effect; char p54c[0x580 - 0x54c]; int health; char p584[0x5e4 - 0x584];
-    Character *target; u32 targetId; char p5ec[0x614 - 0x5ec]; void *body; char p618[0xe50 - 0x618]; char sound[4];
+    Character *target; u32 targetId; char p5ec[0x614 - 0x5ec]; void *body; char p618[0xe50 - 0x618]; char highlight[4];
     void Kill(Character *killer);
 };
 struct Handle { char p[6]; u16 id; };
@@ -60,7 +60,7 @@ void Character::Kill(Character *killer) {
     Character_ClearUseObject(this);
     if (killer && killer->team == 0) byTeamZero = 1;
     else if (Target(this) && Target(this)->team == 0) byTeamZero = 1;
-    if (f239.b6) Highlight_StartDarken(sound);
+    if (f239.b6) Highlight_StartDarken(highlight);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

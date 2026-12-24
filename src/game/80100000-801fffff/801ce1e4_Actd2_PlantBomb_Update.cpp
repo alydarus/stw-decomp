@@ -32,7 +32,7 @@ struct V4 {
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
-struct Anim { char p0[0x28]; f32 move_z; char p2c[5]; u8 event_frame; };    /* the distance to stand off, and the frame the bomb is planted */
+struct Anim { char p0[0x28]; f32 offset_z; char p2c[5]; u8 frames_to_impact; };    /* the distance to stand off, and the frame the bomb is planted */
 struct Skeleton { char p0[0xc]; Anim *anim_data[0x184]; };
 /* Character field names from include/include/character_generated.h */
 /* functions of this file on the shared Character */
@@ -79,7 +79,7 @@ extern "C" void Actd2_PlantBomb_Update(D *a) {
         V4 d = a->base.owner->pos - p;
         d.y = 0.0f;
         d.normalize();
-        d *= fabsf_ptr(&an->move_z);
+        d *= fabsf_ptr(&an->offset_z);
         V4 q = p + d;
         V4 e = q - a->base.owner->pos;
         e.y = 0.0f;
@@ -95,7 +95,7 @@ extern "C" void Actd2_PlantBomb_Update(D *a) {
     case 1:
         o = a->base.owner;
         an = ((Owner *)o)->clip();
-        if (o->anim.time >= 0.05f * (f32)an->event_frame) {
+        if (o->anim.time >= 0.05f * (f32)an->frames_to_impact) {
             a->step = 2;
             turn = 0;
             EntityManager_trigger(D_8035b330, a->trigger, a->base.owner);

@@ -28,8 +28,8 @@ struct C2 { char p[0x60]; Vo *probe; };
 struct C1 { char p[0x20]; C2 *state; };
 struct Turn {
     int dir;    /* 1: left, -1: right */
-    f32 speed, angle, time, heading;
-    u8 done, camera;
+    f32 step, left, turned, angle;    /* names as in 8016906c */
+    u8 done, move_started;
     char p16[2];
     f32 rate;
     V4 toTarget;
@@ -59,32 +59,32 @@ extern "C" void LeashTurn_Start(Turn *t, const V3 *a, const V3 *b, const V3 *c, 
     t->done = 0;
     t->started = 0;
     t->slowing = 0;
-    t->time = 0.0f;
+    t->turned = 0.0f;
     t->quick = f;
     V3 toTarget = *b - *c;
     t->toTarget = V4(toTarget);
     V3 facing = *a - *c;
-    t->heading = atan2(facing.x, facing.z);
-    d = (f32)atan2(t->toTarget.x, t->toTarget.z) - t->heading;
-    t->angle = d - 6.2831855f * Round(d / 6.2831855f);
-    if (t->angle > 0.0f) t->dir = 1;
+    t->angle = atan2(facing.x, facing.z);
+    d = (f32)atan2(t->toTarget.x, t->toTarget.z) - t->angle;
+    t->left = d - 6.2831855f * Round(d / 6.2831855f);
+    if (t->left > 0.0f) t->dir = 1;
     else t->dir = -1;
-    t->angle = fabsf_ptr(&t->angle);
+    t->left = fabsf_ptr(&t->left);
     t->rate = s;
     if (t->quick) {
-        if (t->angle >= 0.7853982f) {
+        if (t->left >= 0.7853982f) {
             D_80365d8c.Move(0.70710677f);
         }
         D_803c2c18[0] = 8.0f;
         return;
     }
-    t->camera = 1;
+    t->move_started = 1;
     if (!D_803a64dc.keep_target_off) {
-        if (D_803a64dc.keep_target_by_los && t->owner->state->probe->Busy()) t->camera = 0;
-        if (t->camera) D_80365d8c.Move(sda_m7e08);
+        if (D_803a64dc.keep_target_by_los && t->owner->state->probe->Busy()) t->move_started = 0;
+        if (t->move_started) D_80365d8c.Move(sda_m7e08);
     }
-    t->speed = t->angle * sda_m7528;
-    t->speed *= 3.0f;
-    if (t->speed < 0.01f) t->speed = 0.0f;
-    else { f32 lo = 2.5f * sda_m7528; f32 hi = 4.5f * sda_m7528; t->speed = Clamp(t->speed, lo, hi); }
+    t->step = t->left * sda_m7528;
+    t->step *= 3.0f;
+    if (t->step < 0.01f) t->step = 0.0f;
+    else { f32 lo = 2.5f * sda_m7528; f32 hi = 4.5f * sda_m7528; t->step = Clamp(t->step, lo, hi); }
 }

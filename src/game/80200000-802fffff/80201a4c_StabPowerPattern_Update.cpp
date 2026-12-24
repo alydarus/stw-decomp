@@ -5,7 +5,7 @@
 // Counts down n timers, then, when the shared timer runs out, places an effect at a bone of the unit. Names are descriptive guesses.
 // The bone lookup has the steps of MapBone() / BoneMatrix() in exact 801f7644, here in one helper.
 #include "include/shared/character.h"
-struct Entry { char p0[0x30]; u8 x30_hi : 1; u8 format : 7; char p31[0x3c - 0x31]; s8 volume; };
+struct Entry { char p0[0x30]; u8 x30_hi : 1; u8 format : 7; char p31[0x3c - 0x31]; s8 weapon; };
 struct Skeleton { char p0[4]; int count; char p8[4]; Entry *entry[(0x624 - 0xc) / 4]; u8 map[0x23]; };
 struct Voice { char p0[0x4c]; int frames; char p50[4]; };
 struct O { char p0[4]; Character *unit; u8 x8; };
@@ -31,7 +31,7 @@ static inline M44 *BoneMatrix(Character *u, Skeleton *s, int id) {
     return &u->anim.bone_matrices[k];
 }
 static inline int EntryBone(const Entry *e) {
-    if (e->format == 1) return e->volume;
+    if (e->format == 1) return e->weapon;
     return 0x3c;
 }
 u8 StabPowerPattern_Update(O *o, Voice *v, u8 n) {

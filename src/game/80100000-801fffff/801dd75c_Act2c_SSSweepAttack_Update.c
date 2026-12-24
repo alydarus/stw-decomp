@@ -20,7 +20,7 @@ typedef struct Move {
     f32 length;
 } Move;
 typedef struct Skeleton { char p0[0xc]; Move *move[]; } Skeleton;
-typedef struct Effect { f32 peak; u8 level; } Effect;
+typedef struct SlowMotion { f32 peak; u8 level; } SlowMotion;
 typedef struct Attack {
     ActivityData base; char p10[0x18 - 0x10];
     Character *target;
@@ -29,13 +29,13 @@ typedef struct Attack {
     u8 swing : 1, a40 : 1, a20 : 1, a10 : 1, a08 : 1, a04 : 1, a02 : 1, a01 : 1;
     u8 ticks;
     char p3c[0x34];
-    Effect fx;
+    SlowMotion slow_motion;
 } Attack;
 
 void Act2c_SSSweepAttack_turn_to_target(Attack *a);
-void SlowMotion_update_fade(Effect *fx);
-void SlowMotion_end_with_fade(Effect *fx);
-void SlowMotion_raise_scale(Effect *fx, f32 t);
+void SlowMotion_update_fade(SlowMotion *slow_motion);
+void SlowMotion_end_with_fade(SlowMotion *slow_motion);
+void SlowMotion_raise_scale(SlowMotion *slow_motion, f32 t);
 void CombatActivity_StartWeaponTrail(Attack *a);
 void CombatActivity_FollowTarget(Attack *a);
 void CombatActivity_SetState3(Attack *a);
@@ -53,7 +53,7 @@ void Act2c_SSSweepAttack_Update(Attack *a)
 {
     Move *m = cur_move(a);
     if (a->target && a->target_id != a->target->uid) a->target = 0;
-    if (a->base.flags.half.f6 >= 4) SlowMotion_update_fade(&a->fx);
+    if (a->base.flags.half.f6 >= 4) SlowMotion_update_fade(&a->slow_motion);
     switch (a->base.flags.half.f6) {
     case 0:
         Act2c_SSSweepAttack_turn_to_target(a);
@@ -74,9 +74,9 @@ void Act2c_SSSweepAttack_Update(Attack *a)
         t = a->base.owner->anim.time;
         if (a->base.owner->anim.time >= len) {
             CombatActivity_SetState4(a);
-            SlowMotion_end_with_fade(&a->fx);
+            SlowMotion_end_with_fade(&a->slow_motion);
         } else {
-            SlowMotion_raise_scale(&a->fx, t / len);
+            SlowMotion_raise_scale(&a->slow_motion, t / len);
         }
         break;
     }

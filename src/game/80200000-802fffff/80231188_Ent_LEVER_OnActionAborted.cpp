@@ -100,7 +100,7 @@ struct Lever : UpdateListEntity {
     u8 pulled, busy;
     u32 uses;
     int body2;
-    u8 on;
+    u8 locked;
     f32 x8c;
     Sound *sound;
 };

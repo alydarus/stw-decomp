@@ -11,7 +11,7 @@
      Skeleton and the weapon bone byte: skeleton_generated.h.
    - Activity id at Character+0x254 as in 8014b0d8, vtable at Activity+0xc as in 801dee5c.
    - GC 801de6f4..801de728 tests the target uid and forms a boolean before clearing the tracking bit.
-   - progress: 801dfbbc keeps the largest part passed to it, 801dfc78 adds 4 to the byte.
+   - slow_motion: 801dfbbc keeps the largest part passed to it, 801dfc78 adds 4 to the byte.
    - missed: set with each way out of the reach that has no target in range, and when the held target is gone.
    - target_dist2 groups the owner and target loads with the two vector operations (Xbox 0x74a1e..0x74a39).
      The boundary is inferred. See 80191080 for a distance predicate and 800b07f4 for the same owner/target math.
@@ -75,7 +75,7 @@ struct Clip {
     u8 end;
     char p34[4];
     f32 last;
-    s8 weapon_bone;
+    s8 weapon;
 };
 
 struct Skeleton {
@@ -130,14 +130,14 @@ struct CharacterFns : Character {
         const Clip *c = anim.skeleton->anim_data[anim.clip_id];
         int bone;
         if (c->format == 1)
-            bone = c->weapon_bone;
+            bone = c->weapon;
         else
             bone = 0x3c;
         weapon_points(out, bone);
     }
 };
 
-struct Progress { f32 most; u8 steps; };
+struct SlowMotion { f32 most; u8 steps; };
 
 struct Grab : ActivityData {
     char p10[8];
@@ -146,7 +146,7 @@ struct Grab : ActivityData {
     char p20[0x3a - 0x20];
     Bits8 track;
     char p3b;
-    Progress progress;
+    SlowMotion slow_motion;
     char p44;
     u8 missed;
 
@@ -169,9 +169,9 @@ void CombatActivity_SetState3(Grab *t);
 void CombatActivity_SetState4(Grab *t);
 void CombatActivity_SetState5(Grab *t);
 void Act2e_SSCenteredAttack_apply_hit(Grab *t);
-void SlowMotion_update_fade(Progress *p);
-void SlowMotion_end_with_fade(Progress *p);
-void SlowMotion_raise_scale(Progress *p, f32 part);
+void SlowMotion_update_fade(SlowMotion *p);
+void SlowMotion_end_with_fade(SlowMotion *p);
+void SlowMotion_raise_scale(SlowMotion *p, f32 part);
 void Character_DieFromFinisher(Character *c, Character *by);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
 void MatrixBlock_StartClip(AnimPlayer *p, AnimPlayer *from);
@@ -204,7 +204,7 @@ extern "C" void Act2e_SSCenteredAttack_Update(Grab *t)
     }
     clip = t->owner->anim.skeleton->anim_data[t->owner->anim.clip_id];
     if (t->flags.half.f6 >= 4)
-        SlowMotion_update_fade(&t->progress);
+        SlowMotion_update_fade(&t->slow_motion);
     switch (t->flags.half.f6) {
     case 0:
         break;
@@ -220,7 +220,7 @@ extern "C" void Act2e_SSCenteredAttack_Update(Grab *t)
         f32 time = t->owner->anim.time;
         f32 last = clip->last;
         if (time >= last) {
-            SlowMotion_end_with_fade(&t->progress);
+            SlowMotion_end_with_fade(&t->slow_motion);
             if (t->target) {
                 V4 points[4];
                 ((const CharacterFns *)t->owner)->clip_weapon_points(points);
@@ -235,7 +235,7 @@ extern "C" void Act2e_SSCenteredAttack_Update(Grab *t)
                 t->missed = 1;
             }
         } else {
-            SlowMotion_raise_scale(&t->progress, time / last);
+            SlowMotion_raise_scale(&t->slow_motion, time / last);
         }
         break;
     }

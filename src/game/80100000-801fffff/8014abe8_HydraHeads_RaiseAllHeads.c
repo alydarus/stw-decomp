@@ -8,7 +8,7 @@ void HydraHeads_RaiseAllHeads(HydraHeads *o) {
     Character *t;
     o->state = 2;
     o->attack_count = 0;
-    t = o->owner;
+    t = o->mother;
     if (t->health.hp > 0xf) {
         for (i = 0; i < o->head_count; i++) {
             if (o->raised[i]) Ent_ACT_HYDRA_HEAD_raise(o->head_entity[i]);

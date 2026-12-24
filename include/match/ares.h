@@ -5,7 +5,7 @@
  * choice: 8025f860. phase 0..4 follows his health (8025f860): 25, 30, 0, 20, 15 seconds between attacks (8025f3dc).
  * Group: the fighters he has called up (80258a8c, 802587c0) and the fires that burn on him: effect0, effect1 and effect2 are started by
  * 8025866c, 8025a6e0 and 8025ba00 with the shapes 1, 0 and 2 of AresFire.
- * The event frames of the jump clip (8025b008): 0 landing, 1 take-off, 2 end of the flight.
+ * The frames of the jump clip (8025b008): start_pain take-off, end_pain end of the flight.
  * A source with its own V3 / V4 defines SHARED_OWN_V3 / SHARED_OWN_V4 first (shared/types.h). */
 #ifndef MATCH_ARES_H
 #define MATCH_ARES_H

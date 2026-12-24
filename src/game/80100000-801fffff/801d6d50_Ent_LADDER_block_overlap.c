@@ -8,7 +8,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef float f32;
-typedef struct Pt { char p0[0x28]; f32 move_z; } Pt;
+typedef struct Pt { char p0[0x28]; f32 offset_z; } Pt;
 typedef struct Skeleton { char p0[0x4d4]; Pt *clip_132; char p4d8[0x4ec - 0x4d8]; Pt *clip_138; } Skeleton;
 int Ent_LADDER_block_overlap(void *t, Character *a, Character *b)
 {
@@ -19,8 +19,8 @@ int Ent_LADDER_block_overlap(void *t, Character *a, Character *b)
         hit_b = 1;
         hit_a = 1;
     } else {
-        f32 da = a->anim.skeleton->clip_132->move_z - 0.05f;
-        f32 db = b->anim.skeleton->clip_138->move_z - 0.05f;
+        f32 da = a->anim.skeleton->clip_132->offset_z - 0.05f;
+        f32 db = b->anim.skeleton->clip_138->offset_z - 0.05f;
         if (a->anim.bounds_lo.y - da < b->anim.bounds_hi.y) {
             hit_a = 1;
         }

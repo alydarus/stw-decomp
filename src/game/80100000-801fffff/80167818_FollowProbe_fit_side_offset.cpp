@@ -1,7 +1,7 @@
 /* FollowProbe_fit_side_offset @ 80167818  EXACT GC/2.7 - AI-generated (Claude Opus 5.5)
  * Ground-follow step: unless the horizontal step is (almost) zero, probes the ground under from + rise, sets the step
  * height so it climbs at most 20 degrees over the flat distance, clamps it at 0, then turns the step by the wrapped
- * difference between the body heading and the step's own direction.
+ * difference between the aim aim_heading of the camera state and the step's own direction.
  * Evidence:
  * - MSL cmath inlines: sqrtf, tanf, cosf/sinf ((f32)cos/sin and (f32)tan swap FPRs), atan2 is called as double.
  * - `slope` is a float local: the DOL loads the f32 constant 0.34906584 with lfs before tan (a literal folds to lfd).
@@ -37,17 +37,17 @@ struct V3 {
     V4 operator+(const V4 &v) const { return V4(x + v.x, y + v.y, z + v.z); }
 };
 
-struct Body {
+struct CameraState {
     char p0[0xac];
-    f32 heading;
+    f32 aim_heading;
 };
 
-struct Walker {
+struct FollowProbe {
     char p0[0x1c];
-    Body *body;
+    CameraState *state;
 };
 
-extern "C" V4 CameraProbe_MoveOneUnit(Walker *, V4 *, const V3 *, int);
+extern "C" V4 CameraProbe_MoveOneUnit(FollowProbe *, V4 *, const V3 *, int);
 
 static inline bool near_zero(f32 v) {
     bool r = false;
@@ -62,7 +62,7 @@ static inline f32 wrap_angle(f32 a) {
     return a - turn * (f32)round_i(a / turn);
 }
 
-extern "C" void FollowProbe_fit_side_offset(Walker *w, f32 rise, const V4 *from, const V3 *base, V4 *step) {
+extern "C" void FollowProbe_fit_side_offset(FollowProbe *w, f32 rise, const V4 *from, const V3 *base, V4 *step) {
     if (near_zero(step->x) && near_zero(step->z)) return;
     V4 probe = *from;
     probe.y += rise;
@@ -73,5 +73,5 @@ extern "C" void FollowProbe_fit_side_offset(Walker *w, f32 rise, const V4 *from,
     f32 drop = len * tanf(slope);
     step->y = probe.y - drop - base->y;
     if (step->y < 0.0f) step->y = 0.0f;
-    step->rot_y(wrap_angle(w->body->heading - (f32)atan2(step->x, step->z)));
+    step->rot_y(wrap_angle(w->state->aim_heading - (f32)atan2(step->x, step->z)));
 }
