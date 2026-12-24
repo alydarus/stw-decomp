@@ -1,4 +1,5 @@
 /* 8000ec30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Act1b_ReadyStanceFP9Characteri */
+/* Field names: clip1b: entry 0x1b of the list of clips at +0xc of the skeleton */
 /* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -10,7 +11,7 @@ typedef float f32;
 struct Character;
 struct M188 {
 char p[0x78];
-void *x78;
+void *clip1b;
 };
 struct Bc {
 u8 b0 : 1;
@@ -145,7 +146,7 @@ Act1b_ReadyStance::Act1b_ReadyStance(Character *o, int m) : Mid_8031bc48(o, m) {
         Character_TakeOutBow(o);
         o->progress->b1 = 1;
     } else if (x10 == 0) {
-        if (o->skeleton->x78 && Rng_int(&sda_m6630, 1) == 0) {
+        if (o->skeleton->clip1b && Rng_int(&sda_m6630, 1) == 0) {
             a = 0x1b;
             b2 = 0x1a;
         } else {

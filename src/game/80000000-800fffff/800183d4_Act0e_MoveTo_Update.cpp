@@ -1,4 +1,5 @@
 /* 800183d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__12Act0e_MoveToFv */
+/* Field names: start_frame, end_frame: the two marks of a clip (8003def8) */
 /* Field names: target_angular_velocity (battlestats_generated.h); skeleton, stats, yaw (character_generated.h);
    steer_radius_sq (80017e34: squared arrival distance). */
 //CPP
@@ -64,8 +65,8 @@ f32 x8;
 char pc[0x30 - 0xc];
 unsigned char hi : 1, t : 7;
 char x31;
-unsigned char x32;
-unsigned char x33;
+unsigned char start_frame;
+unsigned char end_frame;
 };
 #define OX(o, off, T) (*(T *)((char *)(o) + (off)))
 struct Act0e_MoveTo : Activity {
@@ -76,7 +77,7 @@ f32 x18;
 int x1c;
 unsigned char x20;
 int x24;
-f32 x28;
+f32 distance_sq;
 f32 x2c;
 f32 x30;
 f32 x34;
@@ -98,7 +99,7 @@ static inline f32 angto(Act0e_MoveTo *a) {
     f32 dx = o->steer.x - o->pos.x;
     f32 v = (f32)atan2(dx, dz) - a->owner->yaw;
     f32 r = wrap(v, 6.2831855f);
-    a->x28 = dx * dx + dz * dz;
+    a->distance_sq = dx * dx + dz * dz;
     return r;
 }
 void Act0e_MoveTo::Update() {
@@ -113,7 +114,7 @@ void Act0e_MoveTo::Update() {
     out = 1;
     dt = angto(this);
     x30 = x2c;
-    x2c = My_sqrtf(x28);
+    x2c = My_sqrtf(distance_sq);
     lim = turnRate(owner);
     do {
         again = 0;
@@ -126,7 +127,7 @@ void Act0e_MoveTo::Update() {
         case 6:
         case 7: {
             unsigned char r;
-            if ((owner->flags308.b2 && x28 > owner->steer_radius_sq) || x28 > 100.0f * owner->steer_radius_sq) {
+            if ((owner->flags308.b2 && distance_sq > owner->steer_radius_sq) || distance_sq > 100.0f * owner->steer_radius_sq) {
                 if (x24 == 7) {
                     if (*( int *)&x1c != owner->anim.clip_id || owner->anim.speed != owner->health.stats->locomotion_speed) loopS(owner, x1c, owner->health.stats->locomotion_speed);
                     x24 = 4;
@@ -150,12 +151,12 @@ void Act0e_MoveTo::Update() {
                 Character *o = owner;
                 Ent *e = ((Rig *)((char *)o->anim.skeleton))->anims[o->anim.clip_id];
                 if (e->t == 1) {
-                    f32 a = 0.05f * (f32)e->x32;
+                    f32 a = 0.05f * (f32)e->start_frame;
                     lim = -1.0f;
                     if (o->anim.time >= a) {
                         o->flags233.b6 = 0;
                         {
-                            f32 b = 0.05f * (f32)e->x33;
+                            f32 b = 0.05f * (f32)e->end_frame;
                             if (owner->anim.time < b) lim = 3.1415927f / (sda_m8000 * (b - a));
                         }
                     }
@@ -179,7 +180,7 @@ void Act0e_MoveTo::Update() {
             unsigned char done;
             f32 t = dt;
             if (x24 == 3 || x3d) lim = sda_m7520;
-            if (x3d && x28 > 0.010000001f && fabsf_ptr(&t) < lim) {
+            if (x3d && distance_sq > 0.010000001f && fabsf_ptr(&t) < lim) {
                 Character *o = owner;
                 if (*( int *)&x1c != o->anim.clip_id || o->anim.speed != o->health.stats->locomotion_speed) loopS(o, x1c, o->health.stats->locomotion_speed);
                 done = 0;
@@ -203,7 +204,7 @@ void Act0e_MoveTo::Update() {
                     x24 = 5;
                 }
             }
-            if (x28 < x14) CheckArrived(dt, &out);
+            if (distance_sq < x14) CheckArrived(dt, &out);
             break;
         case 5: {
             Character *o = owner;
@@ -211,7 +212,7 @@ void Act0e_MoveTo::Update() {
                 o->flags236.b2 = 1;
                 x24 = 4;
             }
-            if (x28 < x14) CheckArrived(dt, &out);
+            if (distance_sq < x14) CheckArrived(dt, &out);
             break;
         }
         }

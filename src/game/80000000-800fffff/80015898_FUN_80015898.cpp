@@ -1,4 +1,5 @@
 /* 80015898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4JumpFP9CharacterRC2V4 */
+/* Field names: clip10f: entry 0x10f of the list of clips at +0xc of the skeleton */
 /* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -22,7 +23,7 @@ struct Target {
 };
 struct Skeleton {
     char p0[0x448];
-    void *x448;
+    void *clip10f;
 };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
@@ -102,7 +103,7 @@ Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
     f1 = 0;
     a->vel = V4(p.x * 2.0f, 9.5f, p.z * 2.0f); /* ORIGINAL READS UNSET VALUE: w */
     SoundSystem_PlayCharacterSound(a, 0x22, -1);
-    if (a->skeleton->x448) {
+    if (a->skeleton->clip10f) {
         a->SetAnim(0x10f, 0.0f, 1.0f, 1);
         x10 = 0;
     } else {

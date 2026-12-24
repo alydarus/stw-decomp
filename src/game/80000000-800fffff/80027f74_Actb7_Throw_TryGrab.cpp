@@ -18,6 +18,8 @@
  * clr_set: GC 0x800287a4 passes the activity; 0x800288f0 reads its target at +0x18.
  * GC 0x80028484..0x800284a8 holds one target pointer for three flag stores; Xbox 0x725d3/0x725da holds the owner across the flag and angle stores.
  */
+/* Field names: victim, victim_uid: the character that is held (checked in the destructor 80027898); throw_target: what it is thrown at (80029318);
+   saved_health_mode: 80027f74 keeps the mode of the victim, 80028d90 puts it back; clip: the hold animation that plays */
 /* Field names: anim_player.h; character_generated.h; bone_map (skeleton_generated.h); offset_x, weapon
    (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
@@ -45,13 +47,13 @@ struct O {
 };
 struct A {
     u16 x0_0 : 6, x0_6 : 4, x0_10 : 6;
-    O *x4;
+    O *owner;
     char p8[0x18 - 8];
-    O *x18;
+    O *victim;
     char p1c[0x44 - 0x1c];
-    int x44;
+    int clip;
     char p48[0x5c - 0x48];
-    int x5c;
+    int saved_health_mode;
 };
 
 extern "C" {
@@ -99,7 +101,7 @@ static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
 
 extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
 {
-    E *e = s->x4->anim.skeleton->xc[s->x4->anim.clip_id];
+    E *e = s->owner->anim.skeleton->xc[s->owner->anim.clip_id];
     V3 v[4];
     if (fabsf_ptr(&e->offset_x) > 0.1f) {
         Actb7_Throw_TurnSideways(s, e->offset_x < 0.0f);
@@ -111,27 +113,27 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
     }
     {
         int k = e->weapon;
-        WeaponVolume_world_points(&s->x4->weapon_kind, k, v, fn_x22cf0(s->x4, D_80351b98[k])->m);
+        WeaponVolume_world_points(&s->owner->weapon_kind, k, v, fn_x22cf0(s->owner, D_80351b98[k])->m);
     }
-    if (s->x18->power && Rage_is_active(s->x18->power)) {
+    if (s->victim->power && Rage_is_active(s->victim->power)) {
         f32 a;
-        s->x4->state30c.b0 = 1;
-        s->x4->state30c.b1 = 0;
+        s->owner->state30c.b0 = 1;
+        s->owner->state30c.b1 = 0;
         {
-            V3 d = s->x18->pos - s->x4->pos;
+            V3 d = s->victim->pos - s->owner->pos;
             a = atan2(d.x, d.z);
         }
         {
-            f32 d = wrap(s->x4->yaw - a, 6.2831855f);
+            f32 d = wrap(s->owner->yaw - a, 6.2831855f);
             if (fabsf_ptr(&d) > 1.5707964f) {
                 a = wrap(3.1415927f + a, 6.2831855f);
-                fn_x64980(s->x4, Rng_int(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
+                fn_x64980(s->owner, Rng_int(&D_80479650, 2) + 0x8c, 0.0f, 1.0f, 2);
             } else {
-                fn_x64980(s->x4, Rng_int(&D_80479650, 2) + 0x88, 0.0f, 1.0f, 2);
+                fn_x64980(s->owner, Rng_int(&D_80479650, 2) + 0x88, 0.0f, 1.0f, 2);
             }
         }
         {
-            O *q = s->x4;
+            O *q = s->owner;
             if (q->yaw != a) {
                 q->yawChanged = 1;
             }
@@ -139,32 +141,32 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
         }
         s->x0_6 = 5;
         {
-            O *o = s->x4;
+            O *o = s->owner;
             o->flags5d0.b7 = o->flags5d0.b5 = o->flags5d0.b6 = 0;
         }
         return;
     }
     {
-        if (!s->x18->state30c.b2) {
+        if (!s->victim->state30c.b2) {
             u8 f = 0;
-            if (s->x18->flags5d0.b3 || s->x18->health_mode == 2 || s->x18->health_mode == 4 || s->x18->flags233.b0) {
+            if (s->victim->flags5d0.b3 || s->victim->health_mode == 2 || s->victim->health_mode == 4 || s->victim->flags233.b0) {
                 f = 1;
             }
             if (!f) {
-                V3 a = s->x18->pos - v[0];
-                V3 b = s->x18->pos - s->x4->pos;
-                V3 c = v[0] - s->x4->pos;
+                V3 a = s->victim->pos - v[0];
+                V3 b = s->victim->pos - s->owner->pos;
+                V3 c = v[0] - s->owner->pos;
                 if (magXZ2(a) < 0.64000005f || magXZ2(b) <= 1.21f * magXZ2(c)) {
                     int u;
-                    SoundSystem_PlayCharacterSound(s->x4, 0x2e, -1);
+                    SoundSystem_PlayCharacterSound(s->owner, 0x2e, -1);
                     s->x0_6 = 2;
                     {
-                        O *q = s->x18;
+                        O *q = s->victim;
                         q->activity.x0.b1 = 1;
                         q->activity.x0.b4 = 1;
                         q->activity.x1.b3 = 1;
                     }
-                    switch (s->x4->char_type) {
+                    switch (s->owner->char_type) {
                     case 0x2f:
                         u = 0xe0;
                         break;
@@ -173,9 +175,9 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
                         u = 0xdf;
                         break;
                     case 9:
-                        if (s->x4->anim.clip_id == 0x45 || s->x4->anim.clip_id == 0x44) {
+                        if (s->owner->anim.clip_id == 0x45 || s->owner->anim.clip_id == 0x44) {
                             u = 0xe2;
-                        } else if (s->x4->anim.clip_id == 0x47 || s->x4->anim.clip_id == 0x46) {
+                        } else if (s->owner->anim.clip_id == 0x47 || s->owner->anim.clip_id == 0x46) {
                             u = 0xe3;
                         } else {
                             u = 0xe1;
@@ -188,21 +190,21 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
                         u = 0;
                         break;
                     }
-                    Activities_StartThrown(&s->x18->activity, s->x4, 1, u);
-                    s->x5c = s->x18->health_mode;
+                    Activities_StartThrown(&s->victim->activity, s->owner, 1, u);
+                    s->saved_health_mode = s->victim->health_mode;
                     {
-                        if (s->x4->anim.clip_id == 0x44) {
-                            fn_x64980(s->x4, 0x45, 0.0f, 1.0f, 2);
-                            s->x44 = 0x45;
-                        } else if (s->x4->anim.clip_id == 0x46) {
-                            fn_x64980(s->x4, 0x47, 0.0f, 1.0f, 2);
-                            s->x44 = 0x47;
+                        if (s->owner->anim.clip_id == 0x44) {
+                            fn_x64980(s->owner, 0x45, 0.0f, 1.0f, 2);
+                            s->clip = 0x45;
+                        } else if (s->owner->anim.clip_id == 0x46) {
+                            fn_x64980(s->owner, 0x47, 0.0f, 1.0f, 2);
+                            s->clip = 0x47;
                         } else {
-                            fn_x64980(s->x4, 0x43, 0.0f, 1.0f, 2);
-                            s->x44 = 0x43;
+                            fn_x64980(s->owner, 0x43, 0.0f, 1.0f, 2);
+                            s->clip = 0x43;
                         }
                     }
-                    if (s->x4->char_type == 9) {
+                    if (s->owner->char_type == 9) {
                         Actb7_Throw_HurtVictim(s);
                     }
                 }
@@ -224,4 +226,4 @@ SAME_LAYOUT(O, AT(O, pos, Shared_Character, pos) && AT(O, yaw, Shared_Character,
     AT(O, char_type, Shared_Character, char_type) && AT(O, anim, Shared_Character, anim) && AT(O, yawChanged, Shared_Character, yaw_changed) &&
     AT(O, flags233, Shared_Character, flags233) && AT(O, activity, Shared_Character, activity) && AT(O, state30c, Shared_Character, state30c) &&
     AT(O, health_mode, Shared_Character, health.mode) && AT(O, flags5d0, Shared_Character, flags5d0) && AT(O, weapon_kind, Shared_Character, weapon_kind));
-SAME_LAYOUT(A, AT(A, x4, Shared_ActivityData, owner));
+SAME_LAYOUT(A, AT(A, owner, Shared_ActivityData, owner));

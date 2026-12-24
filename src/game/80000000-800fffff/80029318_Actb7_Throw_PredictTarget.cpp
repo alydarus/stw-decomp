@@ -1,4 +1,6 @@
 /* 80029318 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actb7_Throw_PredictTarget */
+/* Field names: victim, victim_uid: the character that is held (checked in the destructor 80027898); throw_target: what it is thrown at (80029318);
+   saved_health_mode: 80027f74 keeps the mode of the victim, 80028d90 puts it back; clip: the hold animation that plays */
 /* Field names: bone_matrices, skeleton (character_generated.h); bone_map (skeleton_generated.h). */
 //CPP
 #include "match/ctx.h"
@@ -95,7 +97,7 @@ struct Cam {
     virtual void w41();
     virtual Sk *skel();
 };
-struct T { ActivityData base; char p10[0x18 - 0x10]; Character *victim; char p1c[0x4c - 0x1c]; Cam *camera; };
+struct T { ActivityData base; char p10[0x18 - 0x10]; Character *victim; char p1c[0x4c - 0x1c]; Cam *throw_target; };
 extern "C" Mt D_8034de30;
 extern "C" f32 sda_m8000;
 static inline Mt *getm(Sk *q, Bn *t, int c) {
@@ -108,16 +110,16 @@ static inline Mt *getm(Sk *q, Bn *t, int c) {
 }
 extern "C" void Actb7_Throw_PredictTarget(T *t, V4 *out, V3 *p) {
     V3 pos;
-    if (t->camera->skel()) {
-        Sk *k = t->camera->skel();
+    if (t->throw_target->skel()) {
+        Sk *k = t->throw_target->skel();
         Mt *m = getm(k, k->skeleton, 0);
         pos = V3(m->m[0][3], m->m[1][3], m->m[2][3]);
     } else {
-        V3 *q = t->camera->pos();
+        V3 *q = t->throw_target->pos();
         pos = V3(q->x, q->y, q->z);
     }
-    V3 dir = (*t->camera->pos() - *t->camera->tgt()) * sda_m8000;
-    V3 e = (*(V3 *)&t->victim->pos) - *t->camera->pos();
+    V3 dir = (*t->throw_target->pos() - *t->throw_target->tgt()) * sda_m8000;
+    V3 e = (*(V3 *)&t->victim->pos) - *t->throw_target->pos();
     f32 s = My_sqrtf(e.x * e.x + e.y * e.y + e.z * e.z) / p->z;
     dir.x *= s;
     dir.y *= s;

@@ -13,6 +13,9 @@
      fn_80020ed4 (80020ed4) reads +0x80 from its first argument, i.e. that owner word.
    - Callee shapes (#14): 80020ed4 receives two addresses (&v, b) where the catalogue lists ints; 80029318 matches. 
    Review evidence: ORIGINAL READS UNSET VALUE: 80029120 stores incoming f31 as v.w (sp+0x30); 80029238 passes &v to 80020ed4. The published caller 80027898 uses Actb7_Throw_Release. */
+/* Field names: victim, victim_uid: the character that is held (checked in the destructor 80027898); throw_target: what it is thrown at (80029318);
+   saved_health_mode: 80027f74 keeps the mode of the victim, 80028d90 puts it back; clip: the hold animation that plays;
+   start_x, start_z: with the height of the victim, the place it leaves the hand */
 /* Field names: activity, activity_owner, health_mode (character_generated.h). */
 #include "match/CH/sdk/tpshim/global.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
@@ -35,19 +38,19 @@ struct V4 {
 struct A {
     ActivityData activity; char p10[0x18 - 0x10];
     Character *p;
-    unsigned int x1c;
+    unsigned int victim_uid;
     char p20[0x4c - 0x20];
     EntityInterface *obj;
-    f32 x50, x54;
+    f32 start_x, start_z;
     int x58;
-    int x5c;
+    int saved_health_mode;
 };
 struct B { char p0[4]; f32 x4, x8; };
 extern "C" void Actb7_Throw_PredictTarget(A *a, V4 *t, B *b);
 extern "C" void fn_80020ed4(ActivityData *s, V4 *v, B *b, int z);
 static inline u8 valid(A *a) {
     if (a->p == 0) return 0;
-    if (a->x1c != a->p->uid) {
+    if (a->victim_uid != a->p->uid) {
         a->p = 0;
         return 0;
     }
@@ -55,7 +58,7 @@ static inline u8 valid(A *a) {
 }
 extern "C" void Release__11Actb7_ThrowFP2V4(A *a, B *b) {
     if (!valid(a)) return;
-    a->p->health.mode = a->x5c;
+    a->p->health.mode = a->saved_health_mode;
     if (a->p->activity.data.id != 0xb8) return;
     {
         Character *q = a->p;
@@ -63,7 +66,7 @@ extern "C" void Release__11Actb7_ThrowFP2V4(A *a, B *b) {
         q->activity.data.flags.half.f4 = 1;
         q->activity.data.flags.half.f11 = 1;
     }
-    V4 v(a->x50, a->p->prev_pos.y, a->x54);
+    V4 v(a->start_x, a->p->prev_pos.y, a->start_z);
     if (a->obj != 0 && a->obj->IsCharacter()) {
         if (a->obj->GetCharacter() == 0) a->obj = 0;
     }

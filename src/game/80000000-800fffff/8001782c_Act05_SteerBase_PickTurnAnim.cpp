@@ -1,4 +1,5 @@
 /* 8001782c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act05_SteerBase_PickTurnAnim */
+/* Field names: to_heading: turn to heading (80017290 sets both) instead of to the point steer; anim: 80017338 */
 /* Field names: character_generated.h; steer_turn, steer_x, steer_y, steer_yaw, steer_z (800436a0: heading to steer
    and the wrapped turn). */
 //CPP
@@ -15,9 +16,9 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Q { char p[0xc]; int a[4]; int x1c; };
+struct Q { char p[0xc]; int a[4]; int to_heading; };
 struct Skeleton { char p[0xc]; unsigned a[16]; };
-struct O { ActivityData base; f32 x10; char p14[4]; int x18; u8 x1c; };
+struct O { ActivityData base; f32 heading; char p14[4]; int anim; u8 to_heading; };
 extern "C" double atan2(double, double);
 extern "C" f32 fabsf_ptr(f32 *);
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
@@ -30,8 +31,8 @@ extern "C" int PickTurnAnim__15Act05_SteerBaseFv(O *o) {
     int r;
     st = r = o->base.owner->anim.clip_id;
     f32 d = 0.0f;
-    if (o->x1c) {
-        d = wrap(o->x10 - o->base.owner->yaw);
+    if (o->to_heading) {
+        d = wrap(o->heading - o->base.owner->yaw);
     } else {
         y = o->base.owner;
         V4 t(y->steer.x - y->pos.x, y->steer.y - y->pos.y, y->steer.z - y->pos.z);
@@ -44,11 +45,11 @@ extern "C" int PickTurnAnim__15Act05_SteerBaseFv(O *o) {
     if (fabsf_ptr(&d) < 0.08726646f) {
         o->base.flags.byte.hi.b2 = 1;
         o->base.flags.byte.hi.b1 = 1;
-        r = o->x18;
+        r = o->anim;
     } else {
         Skeleton *q = o->base.owner->anim.skeleton;
         if (q->a[3] == 0 || q->a[4] == 0) {
-            r = o->x18;
+            r = o->anim;
         } else if (st < 3 || st > 10) {
             if (d > 1.9198622f) r = 6;
             else if (d > 0.0f) r = 4;

@@ -28,7 +28,7 @@ struct V3 {
 struct PowerState { char p0[0x1d]; u8 guard; };
 struct O {
     ActivityData base; char p10[0x14 - 0x10];
-    int x14;
+    int state;
     char p18[1];
     u8 x19;
     u8 x1a;
@@ -50,7 +50,7 @@ extern "C" void Act1c_ReadyMove_Update(O *o) {
     V3 d;
     u8 r = 0;
     u8 has = 0;
-    if (o->x14 == 2 && o->base.owner->char_type == 0) {
+    if (o->state == 2 && o->base.owner->char_type == 0) {
         if (o->base.owner->power->guard) {
             Character_SetHeldMissile(o->base.owner, 0x100);
         } else {
@@ -92,7 +92,7 @@ extern "C" void Act1c_ReadyMove_Update(O *o) {
     if (has) {
         r = Act1c_ReadyMove_TurnTo(o, (f32)atan2(d.x, d.z));
     }
-    if (o->x14 == 2 && o->base.owner->char_type == 0) {
+    if (o->state == 2 && o->base.owner->char_type == 0) {
         if (r) {
             CameraState_SetAimHeading(&D_803a871c, o->base.owner->yaw);
         }

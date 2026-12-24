@@ -1,18 +1,19 @@
 /* 800119d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act1e_RollAround_Update */
+/* Field names: around: the roll goes round a point (centre_x, centre_z) at the distance radius; to_left picks the quarter turn */
 /* Field names: pos_x, pos_z, yaw (character_generated.h). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct O {
     ActivityData base;
-    float x10;
+    float centre_x;
     char p14[4];
-    float x18;
+    float centre_z;
     char p1c[0x30 - 0x1c];
-    u8 x30;
-    u8 x31;
+    u8 around;
+    u8 to_left;
     char p32[2];
-    float x34;
+    float radius;
 } O;
 extern double atan2(double, double);
 extern double cos(double);
@@ -26,13 +27,13 @@ void Act1e_RollAround_Update(O *o) {
     float ang, c, z0;
     float r, w, s, t;
     Character *a;
-    if (!o->x30) return;
-    ang = atan2(o->x10 - o->base.owner->pos.x, o->x18 - o->base.owner->pos.z);
+    if (!o->around) return;
+    ang = atan2(o->centre_x - o->base.owner->pos.x, o->centre_z - o->base.owner->pos.z);
     a = o->base.owner;
     if (a->yaw != ang) a->yaw_changed = 1;
     a->yaw = ang;
-    r = o->x34;
-    if (o->x31) {
+    r = o->radius;
+    if (o->to_left) {
         t = WRAP(ang - 1.5707964f);
     } else {
         t = WRAP(1.5707964f + ang);
