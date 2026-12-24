@@ -13,13 +13,13 @@ extern "C" void Character_DeleteOrders(Character *);
 extern "C" void ReleaseOrderQueue__9CharacterFv(Character *);
 extern "C" void OrderArray_Clear(Vec *);
 extern "C" void fn_80049b70(Vec *);
-extern "C" void PtrArray_Free_character(Vec *);
+extern "C" void Free__10FloatArrayFv(Vec *);
 extern "C" void PtrArray_Free_character_b(Vec *);
 /* four kinds of owned array, each with its own release function */
 struct VecA : Vec { ~VecA() { OrderArray_Clear(this); } };
 struct VecB : Vec { ~VecB() { fn_80049b70(this); } };
 struct VecC : Vec { ~VecC() { PtrArray_Free_character_b(this); } };
-struct VecD : Vec { ~VecD() { PtrArray_Free_character(this); } };
+struct VecD : Vec { ~VecD() { Free__10FloatArrayFv(this); } };
 struct Targets { int x0; VecB x4; };
 struct TargetSet : Targets { char pc[0xd8]; ~TargetSet() {} };
 struct Score { char p0[0x38]; Combo x38; };

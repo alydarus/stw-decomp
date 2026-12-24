@@ -44,7 +44,7 @@ struct Launcher {
     char pa4[8];
     u8 xac;
 };
-extern "C" void Ent_SET_USE_TARGET_init(Launcher *o, const Launch *p) {
+extern "C" void set__11L3_8032fc7cFP1P(Launcher *o, const Launch *p) {
     Launch *q = (Launch *)p;
     o->launch = *p;
     o->x30 = q->x48;

@@ -23,7 +23,7 @@ struct PackedFile {
     virtual void v20();
     virtual void refill();
 };
-struct Str { Str(char *); ~Str(); char *c_str(); int x0; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 struct Ext { int a, b, c; };
 struct Mx { f32 m[4][4]; };
 struct Mesh { f32 m[4][4]; u32 x40, tex, x48, big; };
@@ -82,7 +82,7 @@ static inline char *align(char *x) {
     return x;
    
 }
-static inline u8 OpenFile(PackedFile *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
+static inline u8 OpenFile(PackedFile *s, char *name) { UNI_STRING nm(name); return s->open(nm.c_str(), 0); }
 static inline u32 Read32(PackedFile *s) {
     u32 v;
     rd(s, &v, 4);

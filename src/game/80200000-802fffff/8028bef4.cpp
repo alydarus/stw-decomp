@@ -29,7 +29,7 @@ extern "C" void *fn_80268b30(unsigned long n, void *heap, const char *file, int 
 extern "C" void *__construct_new_array(void *block, void *ctor, void *dtor, unsigned long sz, unsigned long n);   /* __construct_new_array */
 extern "C" void __construct_array(void *a, void *ctor, void *dtor, unsigned long sz, unsigned long n);
 extern "C" void __ct__13Tint_800da704Fv(void);   /* element constructors */
-extern "C" void fn_8005aec0(void);
+extern "C" void __ct__4Vec4Fv(void);
 extern "C" char D_8033fc30[];
 static const char *pre = "PIXEL_FORMAT_555 \0PIXEL_FORMAT_565 \0PIXEL_FORMAT_1555\0PIXEL_FORMAT_4444\0PIXEL_FORMAT_888 \0PIXEL_FORMAT_8888\0PIXEL_FORMAT_X888\0PIXEL_FORMAT_GREY\0PIXEL_FORMAT_DXT1\0PIXEL_FORMAT_DXT2\0PIXEL_FORMAT_DXT3\0PIXEL_FORMAT_DXT4\0PIXEL_FORMAT_DXT5\0PIXEL_FORMAT_COUNT\0COMPRESSED_PIXEL_FORMAT_DXT1\0COMPRESSED_PIXEL_FORMAT_DXT3\0COMPRESSED_PIXEL_FORMAT_DXT5\0COMPRESSED_PIXEL_FORMAT_COUNT";   /* TU string pool head */
 struct BF { u8 f:1; };
@@ -39,8 +39,8 @@ struct Reg { Reg() {
     gpool.n = 0x64; gpool.x4 = 0x3f; gpool.x8 = 0; gpool.xc = 0;
     gpool.xc = __construct_new_array(fn_80268b30(gpool.n * 0x48 + 0x10, D_8033fc30, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__13Tint_800da704Fv, 0, 0x48, 0x64);
     for (unsigned int i = 0; i < gpool.n; i++) {}
-    __construct_array(gpool.a28, (void *)fn_8005aec0, 0, 0x10, 0x64);
-    __construct_array(gpool.a668, (void *)fn_8005aec0, 0, 0x10, 0x64);
+    __construct_array(gpool.a28, (void *)__ct__4Vec4Fv, 0, 0x10, 0x64);
+    __construct_array(gpool.a668, (void *)__ct__4Vec4Fv, 0, 0x10, 0x64);
     gpool.b24.f = 0;
 } };
 static Reg greg;

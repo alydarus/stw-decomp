@@ -62,13 +62,13 @@ struct ListC {
     ~ListC() { WaypointArray_Free(this); }
 };
 
-struct Elem_8008d920 {
+struct Element {
     u8 x0[8];
-    Elem_8008d920();
+    Element();
 };
 
 struct Pool {
-    Elem_8008d920 x0[0x400];
+    Element x0[0x400];
     u8 x2000[0xaac];
 };
 

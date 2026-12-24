@@ -2,4 +2,4 @@
 #include "match/ctx.h"
 struct S { void *data; int a; int b; int c; unsigned n; };
 extern "C" void SpriteBatchIterator_ctor(void *, S *, void *);
-extern "C" void SpriteBatchList_Begin(void *d, S *s) { SpriteBatchIterator_ctor(d, s, s->n ? s->data : 0); }
+extern "C" void Begin__15SpriteBatchListFv(void *d, S *s) { SpriteBatchIterator_ctor(d, s, s->n ? s->data : 0); }

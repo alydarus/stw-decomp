@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 extern "C" void fn_800f43c4(void *);
 
-struct String {
+struct UNI_STRING {
     char *text;
-    ~String();    /* 0x80007fb4 */
+    ~UNI_STRING();    /* 0x80007fb4 */
 };
 struct ActionList {
     int x0[5];
@@ -20,7 +20,7 @@ struct Action {
     void operator delete(void *p) { fn_800f43c4(p); }
 };
 struct Action_803232b0 : Action {
-    String name;
+    UNI_STRING name;
     ActionList actions;
     virtual ~Action_803232b0();
     virtual void Run(int a, int b);    /* 0x80105ff8 */

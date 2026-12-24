@@ -6,7 +6,7 @@ extern char D_803115F0[];
 void fn_801005f4(TextFile *, s32, s32);
 void fn_8010069c(TextFile *, s32);
 
-TextFile *fn_8010059c(TextFile *f, s32 name, s32 mode) {
+TextFile *__ct__10PackedFileFPCci(TextFile *f, s32 name, s32 mode) {
     fn_8010069c(f, 0);
     f->vtbl = D_803115F0;
     fn_801005f4(f, name, mode);

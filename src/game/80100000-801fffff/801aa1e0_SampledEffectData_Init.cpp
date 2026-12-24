@@ -43,15 +43,15 @@ struct Name { int x0; };
 struct Ent { char p0[0x7c]; s16 samples; u16 texture; };
 struct Res { char p0[0x14]; u16 texture_slot; char p16[6]; };
 struct Samples { char p0[0x32]; u16 texture_slot; char p34[0x10]; Samples(); ~Samples(); };
-struct User { char p0[0x20]; User(); ~User(); };
+struct Sample { char p0[0x20]; Sample(); ~Sample(); };
 extern "C" {
 extern char D_8032eab8[];
 extern char *sda_m7d78;
 void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
-void fn_80007d68(Name *, char *);
-char *fn_80008ab0(Name *);
-void WString_dtor(Name *, int);
+void __ct__10UNI_STRINGFPCc(Name *, char *);
+char *c_str__10UNI_STRINGFv(Name *);
+void __dt__10UNI_STRINGFv(Name *, int);
 void Close__10PackedFileFv(PackedFile *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
@@ -73,7 +73,7 @@ struct SampledEffectData {
     u16 x0, x2, x4, x6, x8, xa;
     Array<Samples> part;
     Array<u16> order;
-    Array<User> user;
+    Array<Sample> user;
     Res *res;
     u16 count(Ent **list, u8 ok);
     u8 load(PackedFile *f, Ent **list, u16 n);
@@ -92,9 +92,9 @@ struct SampledEffectData {
         char path[0x100];
         strcpy(path, name);
         strcat(path, sda_m7d78);
-        fn_80007d68(&tmp, path);
-        f.open(fn_80008ab0(&tmp), 0);
-        WString_dtor(&tmp, -1);
+        __ct__10UNI_STRINGFPCc(&tmp, path);
+        f.open(c_str__10UNI_STRINGFv(&tmp), 0);
+        __dt__10UNI_STRINGFv(&tmp, -1);
         return countIn(&f, list, ok);
     }
     void makeParts(u16 n) {

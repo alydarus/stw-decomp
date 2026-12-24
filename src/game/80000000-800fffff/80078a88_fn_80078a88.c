@@ -8,7 +8,7 @@ typedef struct {
     s16 x6;
 } Object_80078a88;
 
-void fn_80078a88(Object_80078a88 *p) {
+void __ct__13Page_80074914Fv(Object_80078a88 *p) {
     p->x0 = 0;
     p->x6 = 0;
 }

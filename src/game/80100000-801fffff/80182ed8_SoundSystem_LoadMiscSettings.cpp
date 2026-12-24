@@ -50,10 +50,10 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-class T_800aac94 {
+class IniReader {
 public:
-    T_800aac94(const char *name);
-    ~T_800aac94();
+    IniReader(const char *name);
+    ~IniReader();
     u8 sect();
     u8 line();
     char *key();
@@ -109,7 +109,7 @@ static inline void cpyup(char *d, char *s) {
     } while (*s++);
 }
 extern "C" void SoundSystem_LoadMiscSettings(void) {
-    T_800aac94 r("DATA\\SOUND\\SCRIPTS\\MISC.TXT");
+    IniReader r("DATA\\SOUND\\SCRIPTS\\MISC.TXT");
     char buf[0x64];
     int w, h;
     sda_m6da4 = 0;

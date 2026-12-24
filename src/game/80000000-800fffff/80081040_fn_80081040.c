@@ -7,6 +7,6 @@ typedef struct {
     u8 x25;
 } Object_80081040;
 
-void fn_80081040(Object_80081040 *p) {
+void __ct__5BatchFv(Object_80081040 *p) {
     p->x25 = 0;
 }

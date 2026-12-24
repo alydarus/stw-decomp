@@ -8,7 +8,8 @@ typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Act05_SteerBase : Activity { Act05_SteerBase(Character *, void *, f32); virtual ~Act05_SteerBase(); };    /* constructor 0x80017290 */
+struct Owner;
+struct Act05_SteerBase : Activity { Act05_SteerBase(Character *, void *, float); virtual ~Act05_SteerBase(); };    /* constructor 0x80017290 */
 extern "C" void Activities_StartSteerBase_v2(ActivitySlot *slot, f32 x, void *a) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act05_SteerBase(slot->character, a, x);

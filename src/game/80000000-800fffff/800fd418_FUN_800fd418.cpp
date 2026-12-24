@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 struct V { void *data; int n; int m; int cap; int d; };
 extern "C" void *fn_800fd47c(V *, unsigned);
-extern "C" V *fn_800fd418(V *t, unsigned c) {
+extern "C" V *__ct__13Elem_800fd418Fi(V *t, unsigned c) {
     t->n = 0; t->m = 0;
     t->cap = c ? c : 8;
     t->d = 0;

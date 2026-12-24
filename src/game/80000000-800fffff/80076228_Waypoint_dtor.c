@@ -16,7 +16,7 @@ typedef struct Waypoint {
 M2C_UNK WaypointLinkArray_Free(LinkArray *);
 M2C_UNK fn_80268d78(Waypoint *);
 
-Waypoint *Waypoint_dtor(Waypoint *arg0, s16 arg1) {
+Waypoint *__dt__8WaypointFv(Waypoint *arg0, s16 arg1) {
     if (arg0 != 0) {
         if (&arg0->links != 0) {
             WaypointLinkArray_Free(&arg0->links);

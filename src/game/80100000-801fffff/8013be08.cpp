@@ -1,4 +1,6 @@
 #include "include/shared/character.h"
+struct TargetModule;
+struct SteeringHelper;
 extern "C" { void fn_8013e900(); void fn_8013e920(); void fn_8013e940(); void fn_8013e960(); void fn_8013e980(); void fn_8013e9a0();
 float Rng_float(char *);
 extern char sda13_m6630;
@@ -10,10 +12,10 @@ struct Node { Node *next; int b; FP fn; char *vt; };
 extern Node *sda13_m7078;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = fn_8013e9a0; z = fn_8013e980; f1 = fn_8013e960; f2 = fn_8013e940; f3 = fn_8013e920; n = 13; } };
-struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
-    B_8031ccf0(CombatManager *a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
+struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
+    B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; float m68, m6c, m70, m74; int m78; Bits8 f7c; unsigned char m7d, m7e; char pad7f[1]; unsigned char m80;
-    C_803236c8(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+    C_803236c8(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
         a28->flags114.b0 = 1;
         f7c.b5 = 0; m7d = 0; m80 = 0; m64 = 0; m74 = -1.0f;
         f7c.b0 = 0; f7c.b1 = 1; f7c.b3 = 0; f7c.b6 = 0; f7c.b7 = 0;
@@ -27,8 +29,8 @@ struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad
     }
     virtual ~C_803236c8(); };
 struct ZombieTacticalModule : C_803236c8 { float m84; char pad88[4]; float m8c, m90; Node n94;
-    ZombieTacticalModule(CombatManager *a, Character *b, int c, int d); virtual ~ZombieTacticalModule(); };
-ZombieTacticalModule::ZombieTacticalModule(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
+    ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~ZombieTacticalModule(); };
+ZombieTacticalModule::ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : C_803236c8(a, b, c, d) {
     Node *p = &n94;
     p->vt = D_8032369C; p->b = (int)b; p->fn = fn_8013e900;
     p->next = sda13_m7078; sda13_m7078 = p;

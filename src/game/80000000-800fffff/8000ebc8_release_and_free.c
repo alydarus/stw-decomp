@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 struct Array { void *data; u32 capacity; u32 count; };
 void fn_80268d78(void *);
-struct Array *fn_8000ebc8(struct Array *p, s16 f) {
+struct Array *__dt__12Vec_8000ebc8Fv(struct Array *p, s16 f) {
     if (p != 0) {
         while (p->count != 0) { p->count--; }
         fn_80268d78(p->data);

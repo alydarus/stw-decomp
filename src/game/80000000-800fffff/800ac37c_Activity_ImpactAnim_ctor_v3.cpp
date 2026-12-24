@@ -1,4 +1,4 @@
-/* 800ac37c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19Activity_ImpactAnimFP9CharacterP9Characterifii */
+/* 800ac37c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19Activity_ImpactAnimFP9CharacterP9CharacterUsfii */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -13,11 +13,11 @@ struct Mid : Activity {
 };
 struct Activity_ImpactAnim : Mid {
     char p10[0x20]; int x30;
-    Activity_ImpactAnim(Character *a, Character *b, int c, float f, int d, int e);
+    Activity_ImpactAnim(Character *a, Character *b, unsigned short c, float f, int d, int e);
     virtual ~Activity_ImpactAnim(); virtual void Update();
-    void init(V4 *, Character *, int, float *, int, int);
+    void init(V4 *, Character *, unsigned short, float *, int, int);
 };
-Activity_ImpactAnim::Activity_ImpactAnim(Character *a, Character *b, int c, float f, int d, int e) : Mid(a, 0x3d) {
+Activity_ImpactAnim::Activity_ImpactAnim(Character *a, Character *b, unsigned short c, float f, int d, int e) : Mid(a, 0x3d) {
     x30 = 0;
     if (b) {
         V4 v;

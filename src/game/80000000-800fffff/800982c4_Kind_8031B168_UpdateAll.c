@@ -9,7 +9,7 @@ typedef struct {
 void Character_UpdatePose(Character *);
 void Character_UpdatePoseVariant2(Character *);
 
-void Kind_8031B168_UpdateAll(Kind_8031B168 *kind) {
+void UpdateAll__13Kind_8031B168Fv(Kind_8031B168 *kind) {
     Character *character = kind->character;
     if (character != 0) {
         if (character->b2) {

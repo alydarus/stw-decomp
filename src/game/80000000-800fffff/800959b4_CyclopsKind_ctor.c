@@ -4,12 +4,12 @@ extern char D_8031b370[];
 extern char D_80318280[];
 extern char D_803197c0[];
 extern char D_8031af98[];
-extern void CharacterKind_ctor(CharacterKind *);
-extern void idx_8020c7f8(SkinMesh *);
+extern void __ct__13CharacterKindFv(CharacterKind *);
+extern void __ct__7TextureFv(SkinMesh *);
 extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
-extern void *Skeleton_ctor(void *, int, char *);
+extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern void fn_8020c844(SkinMesh *, char *, int);
 extern void fn_8020e388(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
@@ -47,9 +47,9 @@ static const char *earlierText[18] = {
 CyclopsKind *CyclopsKind_ctor(CyclopsKind *o) {
     char buf[0xf8];
     void *p;
-    CharacterKind_ctor(&o->base);
+    __ct__13CharacterKindFv(&o->base);
     SetVtable(&o->base, D_8031b370);
-    idx_8020c7f8(&o->mesh);
+    __ct__7TextureFv(&o->mesh);
     o->textures.file = 0;
     o->textures.buffer = 0;
     o->character = 0;
@@ -58,7 +58,7 @@ CyclopsKind *CyclopsKind_ctor(CyclopsKind *o) {
     strcat(buf, D_803197c0 + o->type * 64);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = Skeleton_ctor(p, o->type, buf);
+    if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280 + o->type * 64);
     strcat(buf, D_803197c0 + o->type * 64);

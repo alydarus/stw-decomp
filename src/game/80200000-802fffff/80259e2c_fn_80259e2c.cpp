@@ -52,7 +52,7 @@ static inline void play(Character *act, int id)
     MatrixBlock_StartClip(&act->anim, &act->anim);
 }
 
-extern "C" void fn_80259e2c(Task *task)
+extern "C" void go__10D_8033dfa4Fv(Task *task)
 {
     Character *act;
     V3 fwd;

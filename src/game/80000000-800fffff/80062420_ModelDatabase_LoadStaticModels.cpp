@@ -28,7 +28,7 @@ struct PackedFile {
         if (pos < lo || end <= pos) refill();
     }
 };
-struct Str { Str(char *); ~Str(); char *c_str(); int x0; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 struct Level { char p0[0x24]; char name[1]; };
 struct Mesh { char p[0xc]; };
 struct Header { u32 size, x4, count, special, x10; };
@@ -52,7 +52,7 @@ extern void fn_80268d78(void *);
 extern void fn_8023dedc(char *);
 extern void StaticModelArray_Alloc(Models *, u32, const char *);
 extern void fn_8023e3e8(Mesh *, char *, int, Record *);
-extern void fn_80205df0(char *, const char *);
+extern void Mark__7LoadLogFPCc(char *, const char *);
 void ModelDatabase_LoadStaticModels(Models *m, int lang);
 }
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
@@ -106,7 +106,7 @@ static inline char *align(char *x, u32 a) {
     x += a - r;
     return x;
 }
-static inline u8 OpenFile(PackedFile *s, char *name) { Str nm(name); return s->open(nm.c_str(), 0); }
+static inline u8 OpenFile(PackedFile *s, char *name) { UNI_STRING nm(name); return s->open(nm.c_str(), 0); }
 
 void ModelDatabase_LoadStaticModels(Models *m, int lang)
 {
@@ -167,5 +167,5 @@ void ModelDatabase_LoadStaticModels(Models *m, int lang)
     fn_80268d78(headerMem);
     fn_80268d78(recordMem);
     fn_80268d78(text);
-    fn_80205df0(D_803d843c, "after initialising all models");
+    Mark__7LoadLogFPCc(D_803d843c, "after initialising all models");
 }

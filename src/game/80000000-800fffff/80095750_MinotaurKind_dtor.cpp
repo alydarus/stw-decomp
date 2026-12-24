@@ -6,7 +6,7 @@
 extern "C" {
 void fn_80268d78(void *);
 void Release__10X_8020e424Fv(void *);
-void fn_8020da30(void *);
+void f__13Grid_8020d9e8Fv(void *);
 }
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct Interface1 { virtual void a() = 0; };
@@ -33,7 +33,7 @@ struct TextureFile {
 };
 struct Grid_8020d9e8 {
     char p0[0x218];
-    void Release() { fn_8020da30(this); }
+    void Release() { f__13Grid_8020d9e8Fv(this); }
     ~Grid_8020d9e8();
 };
 typedef Grid_8020d9e8 SkinnedMesh;    /* a .sam file; the class name is the one 8020d9e8 is defined with */

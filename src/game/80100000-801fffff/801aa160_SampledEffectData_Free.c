@@ -11,7 +11,7 @@ typedef struct {
 } S801aa160;
 
 extern void *__dt__7SamplesFv(void *, s16);
-extern void *fn_801ab0d4(void *, s16);
+extern void *__dt__6SampleFv(void *, s16);
 extern void __destroy_new_array(void *, void *(*)(void *, s16));
 extern void fn_80268d78(void *);
 
@@ -25,7 +25,7 @@ void SampledEffectData_Free(S801aa160 *o) {
         o->index = 0;
     }
     if (o->sample) {
-        __destroy_new_array(o->sample, fn_801ab0d4);
+        __destroy_new_array(o->sample, __dt__6SampleFv);
         o->sample = 0;
     }
 }

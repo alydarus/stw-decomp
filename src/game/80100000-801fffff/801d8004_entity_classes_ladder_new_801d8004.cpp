@@ -1,4 +1,4 @@
-/* 801d8004 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__9UserArrayFUi */
+/* 801d8004 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__9UserArrayFUii */
 //CPP
 #include "match/ctx.h"
 
@@ -10,7 +10,7 @@ struct LadderUser { Character *character; int x4; Bits flags; LadderUser(); };  
 struct UserArray {
     LadderUser *data;
     u32 size;
-    void Allocate(u32 n);
+    void Allocate(u32 n, int);
 };
 extern "C" char D_80330de0[];    /* "entity_classes_ladder.cpp" */
 extern "C" void *fn_80268b30(u32, const char *, const char *, int, int);
@@ -30,7 +30,7 @@ static const char *earlierText[20] = {
     ".open", ".close",
 };
 inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_80330de0, "GC_HW2_Release_Prefix.h", 56, 4); }
-void UserArray::Allocate(u32 n) {
+void UserArray::Allocate(u32 n, int) {
     data = new LadderUser[n];
     size = n;
 }

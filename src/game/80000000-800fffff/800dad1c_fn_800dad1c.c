@@ -25,7 +25,7 @@ typedef struct {
     u8 x99;
 } Object_800dad1c;
 
-void fn_800dad1c(Object_800dad1c *p) {
+void __ct__9RigidBodyFv(Object_800dad1c *p) {
     p->x8 = 0;
     p->xc = 0;
     p->x20 = 0;

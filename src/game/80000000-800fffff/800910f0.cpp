@@ -19,7 +19,7 @@ struct Choice { u8 x0, standard, shiney, metallic; char path[0x100]; u8 shadow, 
 struct Texture;
 struct Outfit { char p[0x110]; };
 struct TextureFile { int x0, x4, x8; TextureFile() : x0(0), x4(0) {} };
-struct Anim { char p0[0x67c]; Anim(int id, char *file); };    /* 0x8003b85c */
+struct Skeleton { char p0[0x67c]; Skeleton(int id, char *file); };    /* 0x8003b85c */
 extern "C" {
 extern char D_8031b098[];
 extern char D_80318280[][64];
@@ -28,7 +28,7 @@ extern u8 sda_m7304;
 extern int sda_m730c;
 extern int sda_m7308;
 extern TextureFile *sda_m7310;
-void CharacterKind_ctor(void *);
+void __ct__13CharacterKindFv(void *);
 void SharedTextures_ctor(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
@@ -127,7 +127,7 @@ struct Skin {
     }
 };
 struct BodyBase {
-    Anim *anim[4];
+    Skeleton *anim[4];
     char p10[0x28 - 0x10];
     u8 x28;
     char p29[3];
@@ -136,7 +136,7 @@ struct BodyBase {
     char p4c[4];
     char *x50;
     BodyBase() {
-        CharacterKind_ctor(this);
+        __ct__13CharacterKindFv(this);
         SharedTextures_ctor(this + 1);
         x50 = D_8031b098;
         x2c = D_8031b098 + 8;
@@ -178,10 +178,10 @@ Body::Body() {
     strcpy(name, row);
     strcat(name, "body\\");
     strcat(name, "BONES.CAS");
-    anim[0] = new Anim(0x50, name);
-    anim[1] = new Anim(0x52, name);
-    anim[2] = new Anim(0x53, name);
-    anim[3] = new Anim(0x54, name);
+    anim[0] = new Skeleton(0x50, name);
+    anim[1] = new Skeleton(0x52, name);
+    anim[2] = new Skeleton(0x53, name);
+    anim[3] = new Skeleton(0x54, name);
     x28 = 4;
     __ct__8FileNameFiPCc(&outfit, 0, row);
     fn_8008e920(&outfit, 0, 8, &choice);

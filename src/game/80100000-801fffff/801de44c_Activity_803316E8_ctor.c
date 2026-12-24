@@ -10,14 +10,14 @@ typedef struct {
     char p4; char x3c[8]; u8 x44; u8 x45;
 } O;
 extern char D_803316e8[];
-extern void __ct__14CombatActivityFP5OwneriP1HPC2V4(O *, void *, int, Character *, int);
+extern void __ct__14CombatActivityFP9CharacteriP9CharacterPC2V4(O *, void *, int, Character *, int);
 extern void SlowMotion_begin(void *);
 extern void Activity_803316E8_start_anim(O *);
 extern void Activity_803316E8_init_target(O *);
 extern void CombatManager_PostAttacked(void *, void *);
 extern void CombatActivity_SetState2(O *);
 O *Activity_803316E8_ctor(O *o, void *a, Character *b) {
-    __ct__14CombatActivityFP5OwneriP1HPC2V4(o, a, 0x2e, b, 0);
+    __ct__14CombatActivityFP9CharacteriP9CharacterPC2V4(o, a, 0x2e, b, 0);
     SlowMotion_begin(o->x3c);
     o->base.vtbl = D_803316e8;
     o->x18 = b;

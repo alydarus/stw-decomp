@@ -196,7 +196,7 @@ static inline u8 facing(Act_800aedc0 *a, const V4 *from, f32 *ang)
 
 } // namespace
 
-extern "C" void Activity_ImpactInAir_Start(Act_800aedc0 *a, const V4 *from, Character *attacker, const V4 *vel, u8 by_mass, u16 half20, int word24)
+extern "C" void init__20Activity_ImpactInAirFPC2V4P9CharacterPC2V4iii(Act_800aedc0 *a, const V4 *from, Character *attacker, const V4 *vel, u8 by_mass, u16 half20, int word24)
 {
     V4 goal;
     V4 ground;

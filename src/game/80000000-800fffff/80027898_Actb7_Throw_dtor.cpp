@@ -18,8 +18,8 @@ extern char D_80311bac[];
 extern char D_80311bc0[];
 extern char D_803c6124[];
 extern Character *sda_m7708;
-void Actb7_Throw_GetVelocity(T *, void *, int);
-void Actb7_Throw_Release(T *, void *);
+void h__11Actb7_ThrowFP2V4i(T *, void *, int);
+void g2__11Actb7_ThrowFP2V4(T *, void *);
 void Score_AddXp(void *, int, int, int, int, int, int);
 void WeaponTrails_StopTemporary(void *, int);
 void WeaponTrails_Stop(void *, int);
@@ -44,8 +44,8 @@ extern "C" T *Actb7_Throw_dtor(T *t) {
         t->base.owner->flags5d0.b4 = 0;
         if (valid(t) && t->base.flags.half.f6 == 2) {
             u32 v[2];
-            Actb7_Throw_GetVelocity(t, v, 0);
-            Actb7_Throw_Release(t, v);
+            h__11Actb7_ThrowFP2V4i(t, v, 0);
+            g2__11Actb7_ThrowFP2V4(t, v);
             if (get(t->base.owner)) {
                 if (((CharacterCalls *)get(t->base.owner))->v44()) Score_AddXp(((char *)sda_m7708->progress) + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
             }

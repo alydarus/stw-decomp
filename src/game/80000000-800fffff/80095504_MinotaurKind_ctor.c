@@ -6,13 +6,13 @@ extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern float sda2_m6c94;
 extern float sda2_m6c90;
-extern void CharacterKind_ctor(CharacterKind *);
+extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);
-extern void idx_8020c7f8(SkinMesh *);
+extern void __ct__7TextureFv(SkinMesh *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *Skeleton_ctor(void *, int, char *);
+extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern void fn_8020c844(SkinMesh *, char *, int);
 extern void fn_8020e388(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
@@ -50,14 +50,14 @@ static const char *earlierText[18] = {
 MinotaurKind *MinotaurKind_ctor(MinotaurKind *o) {
     char buf[0x100];
     void *p;
-    CharacterKind_ctor(&o->base);
+    __ct__13CharacterKindFv(&o->base);
     SharedTextures_ctor(&o->textures);
     SetVtable(&o->base, D_8031b3d8);
     o->textures.file = 0;
     o->textures.buffer = 0;
-    idx_8020c7f8(&o->standard);
-    idx_8020c7f8(&o->shiney);
-    idx_8020c7f8(&o->shadow);
+    __ct__7TextureFv(&o->standard);
+    __ct__7TextureFv(&o->shiney);
+    __ct__7TextureFv(&o->shadow);
     o->character = 0;
     o->type = 9;
     o->base.size[0] = 0.5f;
@@ -67,7 +67,7 @@ MinotaurKind *MinotaurKind_ctor(MinotaurKind *o) {
     strcat(buf, D_803197c0[o->type]);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = Skeleton_ctor(p, o->type, buf);
+    if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);

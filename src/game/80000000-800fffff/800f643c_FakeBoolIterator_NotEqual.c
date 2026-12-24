@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 u8 FakeBoolIterator_Equal(s32, s32);
 
-s32 FakeBoolIterator_NotEqual(s32 arg0, s32 arg1) {
+s32 ne__16FakeBoolIteratorFRC16FakeBoolIterator(s32 arg0, s32 arg1) {
     return FakeBoolIterator_Equal(arg1, arg0) == 0;
 }

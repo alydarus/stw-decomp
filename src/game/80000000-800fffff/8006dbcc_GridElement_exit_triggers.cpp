@@ -8,8 +8,8 @@
 #include "include/trigger_volumes_8006dbcc.h"
 using namespace trigger_volumes;
 
-extern "C" void GridElement_exit_triggers(Volumes *v, B *m);
-void GridElement_exit_triggers(Volumes *v, B *m)
+extern "C" void GridElement_exit_triggers(Volumes *v, Character *m);
+void GridElement_exit_triggers(Volumes *v, Character *m)
 {
     u32 i;
     u32 j;

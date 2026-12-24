@@ -17,20 +17,20 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 
-struct Anim { u8 prefix[0x61c]; int battle_table; };
+struct Skeleton { u8 prefix[0x61c]; int battle_table; };
 struct ActorAnimView {
     u8 p0[0x40];
     f32 m40[16];
     u8 p80[0xa4 - 0x80];
     f32 xa4;
-    Anim *xa8;
+    Skeleton *xa8;
     u8 pac[0xe0 - 0xac];
-    void SetSkeleton(Anim *a);
+    void SetSkeleton(Skeleton *a);
     void SetScale(float f);
 };
 
 struct V3 { f32 x, y, z; };
-struct Tb { Anim *e[10]; u8 x28; };
+struct Tb { Skeleton *e[10]; u8 x28; };
 struct T98 { u8 p0[0x98]; };
 struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct G { u8 p0[0x4b0]; f32 x4b0; };

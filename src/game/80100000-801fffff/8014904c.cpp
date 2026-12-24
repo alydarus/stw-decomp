@@ -6,11 +6,11 @@ typedef unsigned char u8;
 struct A { virtual void v0(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
 struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
-struct E { char p[0x10]; E(); };
+struct Vec4 { char p[0x10]; Vec4(); };
 struct Hd { u8 c0:1, c1:1; int x24, x28; float x2c, x30; int x34, x38; Hd() { c0 = 0; x24 = 0; x28 = 0; x2c = 0.0f; x30 = 0.0f; x34 = 0; x38 = 0; } };
 struct Z6 { u8 a, b, c, d, e, f; Z6() { a = 0; b = 0; c = 0; d = 0; e = 0; f = 0; } };
 struct D_8014904c : L1 {
-    Hd h; char p3c[0x5c - 0x3c]; E a5c[7]; E acc[8]; E a14c[8]; char p1cc[0x20c - 0x1cc]; Z6 z; char p212[0x24c - 0x212]; E a24c[8];
+    Hd h; char p3c[0x5c - 0x3c]; Vec4 a5c[7]; Vec4 acc[8]; Vec4 a14c[8]; char p1cc[0x20c - 0x1cc]; Z6 z; char p212[0x24c - 0x212]; Vec4 a24c[8];
     D_8014904c(); virtual ~D_8014904c();
 };
 D_8014904c::D_8014904c() {

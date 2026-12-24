@@ -20,7 +20,7 @@ extern LodMeshes *D_8038b370[];
 extern int Character_GetShadowMatrix(Character *, float *matrix, u8 *nearby);
 extern void fn_8020e0b4(LodMeshes *, Matrix44 *bones, float *matrix, u8 nearby);
 
-void Kind_8031B578_DrawShadow(Kind_8031B578 *kind) {
+void DrawShadow__13Kind_8031B578Fv(Kind_8031B578 *kind) {
     u8 nearby;
     float matrix[16];
     Character *c;

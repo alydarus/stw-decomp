@@ -14,7 +14,7 @@ typedef struct S_800081a0 {
 
 extern u16 D_804783f8;
 
-u8 WString_ToInt(S_800081a0 ***s, int *out) {
+u8 toInt__10UNI_STRINGCFPi(S_800081a0 ***s, int *out) {
     u16 *p = (**s)->chars;
     int n = 0;
     u16 i = 0;

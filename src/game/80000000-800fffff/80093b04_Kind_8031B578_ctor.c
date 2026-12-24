@@ -9,12 +9,12 @@ extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern u8 sda_m72f3;
-extern void CharacterKind_ctor(CharacterKind *);
+extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *Skeleton_ctor(void *, int, char *);
+extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern void *idx_8020e104(void *);
 extern void fn_8020daf8(void *, char *, int);
 extern void fn_8020e388(void *, char *);
@@ -58,7 +58,7 @@ void *use_spad(int i) { if (i == 0) return spad; if (i == 1) return CNT; if (i =
 Kind_8031B578 *Kind_8031B578_ctor(Kind_8031B578 *o, int k, int a) {
     char buf[0x100];
     void *p;
-    CharacterKind_ctor(&o->base);
+    __ct__13CharacterKindFv(&o->base);
     SharedTextures_ctor(&o->x54);
     SetVtable(&o->base, D_8031b578);
     o->x54 = 0;
@@ -81,7 +81,7 @@ Kind_8031B578 *Kind_8031B578_ctor(Kind_8031B578 *o, int k, int a) {
     strcat(buf, D_803197c0[k]);
     strcat(buf, "2.CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = Skeleton_ctor(p, k, buf);
+    if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
     if (!CNT[o->type]) {
         strcpy(buf, D_80318280[k]);

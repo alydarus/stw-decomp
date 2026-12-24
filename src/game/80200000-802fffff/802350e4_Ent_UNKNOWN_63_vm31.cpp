@@ -33,14 +33,14 @@ struct Entity_8031B858 : Entity {
     u8 active;
 };
 /* four owned arrays, each with its own release function */
-struct PointArray { void *point; int count; void Free(); ~PointArray() { Free(); } };       /* 0x801fceb0 */
+struct Vec4Array { void *point; int count; void Free(); ~Vec4Array() { Free(); } };       /* 0x801fceb0 */
 struct LinkArray { void *link; int count; void Free(); ~LinkArray() { Free(); } };          /* 0x802357dc */
 struct EffectArray { int *effect; int count; void Free(); ~EffectArray() { Free(); } };     /* 0x8005dd68 */
 struct SoundArray { u16 *sound; int count; void Free(); ~SoundArray() { Free(); } };        /* 0x8006fd20 */
 /* vtable 0x8033cb74 */
 struct Torch : Entity_8031B858 {
     char p20[4];
-    PointArray points;
+    Vec4Array points;
     LinkArray links;
     EffectArray effects;
     SoundArray sounds;

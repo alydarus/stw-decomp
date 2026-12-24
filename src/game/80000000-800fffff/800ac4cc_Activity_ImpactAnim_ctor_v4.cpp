@@ -16,9 +16,9 @@ struct Activity_ImpactAnim : Mid {
     int x30;
     Activity_ImpactAnim(Character *a, void *b, u16 c, float f);
      virtual void Update();
-    void init(void *, int, u16, float *, int, int);
+    void init(V4 *, Character *, unsigned short, float *, int, int);
 };
 Activity_ImpactAnim::Activity_ImpactAnim(Character *a, void *b, u16 c, float f) : Mid(a) {
     x30 = 0;
-    init(b, 0, c, &f, 0xf, 0);
+    init((V4 *)b, 0, c, &f, 0xf, 0);
 }

@@ -76,7 +76,7 @@ struct O {
 };
 
 extern "C" void fn_80020ddc(ActivitySlot *, const Vec3 *);
-extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *, int, int);
+extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *, int, const int *);
 
 extern "C" void fn_80206340(O *o) {
     if (o->excluded()) return;

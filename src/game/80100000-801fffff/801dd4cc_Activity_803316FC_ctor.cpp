@@ -57,7 +57,7 @@ struct Act {
     f32 timer;
 };
 extern "C" char D_803316fc[];
-extern "C" Act *__ct__10AttackBaseFP9CharacteriP3HitPC5Place(Act *, Fighter *, int, int, int);
+extern "C" Act *__ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(Act *, Fighter *, int, int, int);
 extern "C" void SlowMotion_begin(f32 *);
 extern "C" void PowerMeter_lock_and_clear(FighterState *);
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
@@ -68,7 +68,7 @@ extern "C" void CombatManager_PostAttacked(void *, Fighter *);
 
 extern "C" Act *__ct__17Activity_803316FCFP9Characterf(Act *o, Fighter *e, f32 unused)
 {
-    __ct__10AttackBaseFP9CharacteriP3HitPC5Place(o, e, 0x2c, 0, 0);
+    __ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(o, e, 0x2c, 0, 0);
     SlowMotion_begin(&o->timer);
     o->vtbl = D_803316fc;
     e->state30c.b1 = 1;

@@ -9,20 +9,20 @@ struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3
 struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
 struct L2 : L1 { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; L2() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~L2(); };
 struct El { int a, b, c; };
-struct Arr {
+struct UserArray {
     El *p; unsigned n; int cnt;
-    Arr() : p(0), n(0) { Reset(); }
+    UserArray() : p(0), n(0) { Reset(); }
     void Reset() { El e; cnt = 0; e.a = 0; e.b = 0; for (unsigned i = 0; i < n; i++) p[i] = e; }
-    void Init(int, int);
+    void Allocate(unsigned int, int);
 };
 extern int sda_m7d20;
 struct Ent_LADDER : L2 {
-    char p44[0x9c - 0x44]; int x9c, xa0; Arr arr;
+    char p44[0x9c - 0x44]; int x9c, xa0; UserArray arr;
     Ent_LADDER(); virtual ~Ent_LADDER();
 };
 Ent_LADDER::Ent_LADDER() {
     x9c = 0;
     xa0 = 0;
-    arr.Init(sda_m7d20, 0);
+    arr.Allocate(sda_m7d20, 0);
     arr.Reset();
 }

@@ -19,7 +19,7 @@ struct Table {
 };
 extern u8 sda13_m7f96;         /* the mark of an empty place */
 extern "C" {
-void Array_Free_skeleton(void *);
+void Clear__9ByteArrayFv(void *);
 void fn_80268d78(void *);
 }
 static inline void Free(Array *a) {
@@ -35,6 +35,6 @@ extern "C" void PoseCache_Free(Table *t) {
     t->x0 = 0;
     t->x8 = 0;
     t->xc = 0;
-    Array_Free_skeleton(t->x10);
+    Clear__9ByteArrayFv(t->x10);
     for (u32 i = 0; i < t->count; i++) t->marks[i] = sda13_m7f96;
 }

@@ -3,11 +3,14 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
+struct Entity;
+extern "C" {
+u8 fn_80066434(Entity *);
+void Entity_set_enabled(Entity *, int on);
+void Entity_trigger_target(Entity *, Entity *from);
+}
 struct Entity {
     char p0[0x14];
-    u8 IsEnabled();               /* 0x80066434 */
-    void SetEnabled(int on);      /* 0x80066724 */
-    void Forward(Entity *from);   /* 0x800666e8 */
 };
 struct Player { char p0[0x2e9]; u8 x2e9; };
 struct Character { char p0[0xbc]; Player *player; };
@@ -25,15 +28,15 @@ struct Entity_8033FC90 : Entity {    /* vtable 0x8033FC90, entity type 66 */
     void Stop();    /* 0x8028cc0c */
 };
 void Entity_8033FC90::Trigger() {
-    if (!IsEnabled()) {
-        SetEnabled(1);
+    if (!fn_80066434(this)) {
+        Entity_set_enabled(this, 1);
     } else if (state == 0) {
         if (x34 == 1) PlayerProgress_AddSecret(sda_m7708->player);
         if (triggersNeeded && ++triggers != triggersNeeded) return;
         fn_80159cc4(0x5e);
         state = 1;
         Stop();
-        Forward(this);
+        Entity_trigger_target(this, this);
     }
 }
 

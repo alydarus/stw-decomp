@@ -8,13 +8,13 @@ typedef unsigned long size_t;
 extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void *Activities_placement_new(unsigned long, void *);
 inline void *operator new(unsigned long n, void *place) { return Activities_placement_new(n, place); }
-struct T { char p[0x2c]; T(void *); };
+struct Actab_Ladon171 { char p[0x2c]; Actab_Ladon171(Character *); };
 extern "C" void Actab_Ladon171_set_course_v2(ActivitySlot *, int, int, int, float, float);
 extern "C" void Activities_StartLadon171_v2(void *p, int a, float x, float y) {
     ActivitySlot *e = (ActivitySlot *)(int)p;
     if (e->data.id != 0xab) {
         Activities_Destroy(e);
-        new (e) T(((void *)e->character));
+        new (e) Actab_Ladon171(e->character);
     }
     Actab_Ladon171_set_course_v2(e, 0xab, a, 0, x, y);
 }

@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 /* eof() of the text-file reader F used by 800f1ac4 load__1XFPCc (f.eof() in its read loop) */
 #include "match/textfile.h"
-s32 fn_80100584(TextFile *f) {
+s32 eof__10PackedFileFv(TextFile *f) {
     return f->cur == f->limit;
 }

@@ -117,12 +117,12 @@ extern f32 sda_m7c1c;
 void fn_80242000(void);
 void fn_80242020(void);
 void fn_80242040(void);
-void __ct__10GrabModuleFiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(O *o, int a, int b, int c, int d, int id, void (*f0)(void), void (*f1)(void), void (*f2)(void), int e,
+void __ct__10GrabModuleFiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(O *o, struct CombatManager *a, struct Character *b, struct TargetModule *c, struct SteeringHelper *d, int id, void (*f0)(void), void (*f1)(void), void (*f2)(void), int e,
                  int f);
 void GrabModule_SetState(O *o, u32 mode);
 }
 
-extern "C" O *__ct__21MinotaurSpecialModuleFP13CombatManagerP9Characterii(O *o, int a, int b, int c, int d) {
+extern "C" O *__ct__21MinotaurSpecialModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper(O *o, struct CombatManager *a, struct Character *b, struct TargetModule *c, struct SteeringHelper *d) {
     __ct__10GrabModuleFiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(o, a, b, c, d, 0x17, fn_80242040, fn_80242020, fn_80242000, 0, 0);
     o->vt = D_8033d5b8;
     o->next_time = 0.0f;

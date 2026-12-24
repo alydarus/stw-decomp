@@ -12,7 +12,7 @@ typedef struct {
     int x48;
 } Object_8017b4ec;
 
-void fn_8017b4ec(Object_8017b4ec *p) {
+void __ct__13Elem_8017b4ecFv(Object_8017b4ec *p) {
     p->x3c = 0;
     p->x40 = 0;
     p->x44_0 = 0;

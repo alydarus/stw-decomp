@@ -35,7 +35,7 @@ struct Zone {
     u32 nbands;
 };
 
-extern "C" void GridElement_enter_triggers_player(Zone *z, B *m)
+extern "C" void GridElement_enter_triggers_player(Zone *z, Character *m)
 {
     Box *b;
     Band *n;

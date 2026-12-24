@@ -4,14 +4,14 @@ typedef signed char s8;
 typedef unsigned short u16;
 extern s8 *D_80323264[];
 extern u16 sda_m78b8;
-extern u16 *fn_80008ab0(void *);
+extern u16 *c_str__10UNI_STRINGFv(void *);
 int fn_80112164(void *o) {
     s8 *s;
     int i;
     u16 *p;
     for (i = 0; i < 6; i++) {
         s = D_80323264[i];
-        p = fn_80008ab0(o);
+        p = c_str__10UNI_STRINGFv(o);
         while (sda_m78b8 != *p && (u16)*s == *p) {
             p++;
             s++;

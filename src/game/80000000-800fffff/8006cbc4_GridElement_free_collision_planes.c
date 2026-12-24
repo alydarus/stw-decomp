@@ -19,10 +19,10 @@ typedef struct GridElement {
     char p40[0x110 - 0x40];
 } GridElement;
 void PlaneArray_free(PlaneArray *);
-void U16Array_free(U16Array *);
+void Free__10SoundArrayFv(U16Array *);
 
 void GridElement_free_collision_planes(GridElement *e) {
     PlaneArray_free(&e->planes);
-    U16Array_free(&e->model_indices);
-    U16Array_free(&e->collision_type_indices);
+    Free__10SoundArrayFv(&e->model_indices);
+    Free__10SoundArrayFv(&e->collision_type_indices);
 }

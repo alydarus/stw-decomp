@@ -1,5 +1,5 @@
-/* LevelEntry1Iterator_Get @ 800f76cc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* __ml__19LevelEntry1IteratorFv @ 800f76cc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 LevelEntry1Iterator_Get(s32 *arg0) {
+s32 __ml__19LevelEntry1IteratorFv(s32 *arg0) {
     return *arg0;
 }

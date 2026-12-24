@@ -19,7 +19,7 @@ struct PackedFile {
     virtual void v20();
     virtual void refill();
 };
-struct Str { Str(char *); ~Str(); char *c_str(); int x0; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 typedef struct Ext { int a, b, c; } Ext;
 typedef struct P2 { int a, b; } P2;
 typedef struct A54 { P2 p; char pad[0x54 - 8]; } A54;
@@ -94,7 +94,7 @@ extern "C" void ModelDatabase_LoadRigidBodies(T *t) {
     strcat(full, (char *)&ext);
     PackedFile st;
     {
-        Str nm(full);
+        UNI_STRING nm(full);
         ok = vopen(&st, nm.c_str());
     }
     if (!ok) return;

@@ -4,12 +4,12 @@
 extern char D_8031b098[], D_80316c4c[];
 extern void *sda_m7310;
 extern void __dt__8SkeletonFv(void *, int);
-extern void fn_8020da30(void *);
+extern void f__13Grid_8020d9e8Fv(void *);
 extern void Release__10X_8020e424Fv(void *);
 extern void __dt__13Grid_8020d9e8Fv(void *, int);
 extern void __dt__14SharedTexturesFv(void *, int);
 extern void fn_80268d78(void *);
-extern void fn_8027339c(void *);
+extern void g__15Buffer_80273660Fv(void *);
 extern void __dt__15Buffer_80273660Fv(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
 extern void __dt__14Entry_800640a4Fv(void);
@@ -37,18 +37,18 @@ TheSpartanKind *TheSpartanKind_dtor(TheSpartanKind *o, short f) {
             o->environment = 0;
         }
         for (i = 0; i < 8; i++) {
-            fn_8020da30(&o->parts[i].standard);
-            fn_8020da30(&o->parts[i].shiney);
-            fn_8020da30(&o->parts[i].metallic);
-            fn_8020da30(&o->parts[i].shadow);
-            fn_8020da30(&o->parts[i].second);
+            f__13Grid_8020d9e8Fv(&o->parts[i].standard);
+            f__13Grid_8020d9e8Fv(&o->parts[i].shiney);
+            f__13Grid_8020d9e8Fv(&o->parts[i].metallic);
+            f__13Grid_8020d9e8Fv(&o->parts[i].shadow);
+            f__13Grid_8020d9e8Fv(&o->parts[i].second);
         }
-        fn_8020da30(&o->standard);
-        fn_8020da30(&o->shiney);
+        f__13Grid_8020d9e8Fv(&o->standard);
+        f__13Grid_8020d9e8Fv(&o->shiney);
         for (j = 0; j < 10; j++) {
             if (o->base.skeletons[j] != 0) __dt__8SkeletonFv(o->base.skeletons[j], 1);
         }
-        fn_8027339c(&o->face);
+        g__15Buffer_80273660Fv(&o->face);
         if (o->x58a8 != 0) __destroy_arr(o->items, __dt__14Entry_800640a4Fv, 0x54, 8);
         __dt__15Buffer_80273660Fv(&o->face, -1);
         if (&o->standard != 0) {

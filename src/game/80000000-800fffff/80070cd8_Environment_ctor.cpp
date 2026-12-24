@@ -38,12 +38,12 @@ extern char D_80361984[];
 extern "C" char D_803d843c[];
 extern "C" char *strcat(char *, const char *);
 extern "C" char *strcpy(char *, const char *);
-extern "C" void fn_80007d68(T *, char *);
-extern "C" void *fn_80008ab0(T *);
-extern "C" void WString_dtor(T *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
+extern "C" void *c_str__10UNI_STRINGFv(T *);
+extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" C *Sections_GetCurrent(char *);
 extern "C" void Close__10PackedFileFv(PackedFile *);
-extern "C" void fn_80205df0(void *, const char *);
+extern "C" void Mark__7LoadLogFPCc(void *, const char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
@@ -67,13 +67,13 @@ Environment::Environment() {
     strcat(full, ext);
     {
     PackedFile f;
-    fn_80007d68(&tmp, full);
-    f.Open(fn_80008ab0(&tmp));
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, full);
+    f.Open(c_str__10UNI_STRINGFv(&tmp));
+    __dt__10UNI_STRINGFv(&tmp, -1);
     all(f);
     Close__10PackedFileFv(&f);
     }
-    fn_80205df0(D_803d843c, "after loading terrain patches");
+    Mark__7LoadLogFPCc(D_803d843c, "after loading terrain patches");
     Environment_load_collision(this);
-    fn_80205df0(D_803d843c, "after loading 3D collision data");
+    Mark__7LoadLogFPCc(D_803d843c, "after loading 3D collision data");
 }

@@ -12,13 +12,13 @@ void fn_8006fca4(void *);
 void fn_8006fcb4(void *);
 void fn_8006fcc4(void *);
 void PlaneArray_free(void *);
-void U16Array_free(void *);
+void Free__10SoundArrayFv(void *);
 void WaypointIndices_free(void *);
 }
 inline void operator delete(void *p) { fn_80268d78(p); }
 #define ARRAY(name, Free) struct name { void *data; u32 count; ~name() { Free(this); } }
 ARRAY(ArrayA, WaypointIndices_free);
-ARRAY(ArrayB, U16Array_free);
+ARRAY(ArrayB, Free__10SoundArrayFv);
 ARRAY(ArrayC, PlaneArray_free);
 ARRAY(ArrayD, fn_8006fcc4);
 ARRAY(ArrayE, fn_8006fcb4);

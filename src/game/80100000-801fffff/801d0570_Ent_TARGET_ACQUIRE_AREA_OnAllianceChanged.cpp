@@ -6,8 +6,8 @@
 /* A::check(b, 1) (801cf764). Nine-word wrapper of the shape of the SDK's TRKReadBuffer1_ui8, which the match first recorded it
    as; the call target is the game's own function. */
 typedef unsigned char u8;
-struct B;
-struct Entity_803301E8 { void check_crossing(B *b, u8 f); };
-extern "C" void Ent_TARGET_ACQUIRE_AREA_OnAllianceChanged(Entity_803301E8 *a, B *b) {
+struct Character;
+struct Entity_803301E8 { void check_crossing(Character *b, unsigned char f); };
+extern "C" void Ent_TARGET_ACQUIRE_AREA_OnAllianceChanged(Entity_803301E8 *a, Character *b) {
     a->check_crossing(b, 1);
 }

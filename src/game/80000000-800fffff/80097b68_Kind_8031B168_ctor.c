@@ -11,13 +11,13 @@ extern char D_8031af98[];
 extern u8 sda_m72db;
 extern H *sda_m72d4;
 extern Z *sda_m72d8;
-extern void CharacterKind_ctor(CharacterKind *);
+extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void TextureSet_Load(char *, int **);
 extern void idx_8020e104(LodMeshes *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *Skeleton_ctor(void *, int, char *);
+extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern void fn_8020daf8(LodMeshes *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void fn_802731e8(void *, char *);
@@ -74,7 +74,7 @@ Kind_8031B168 *__ct__13Kind_8031B168Fiii(Kind_8031B168 *o, int k, int a, int unu
     char path[0x100];
     int *h;
     void *p;
-    CharacterKind_ctor(&o->base);
+    __ct__13CharacterKindFv(&o->base);
     if (!sda_m72db) {
         strcpy(path, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
         strcat(path, "ENV.TM2");
@@ -111,7 +111,7 @@ Kind_8031B168 *__ct__13Kind_8031B168Fiii(Kind_8031B168 *o, int k, int a, int unu
     strcat(buf, D_803197c0[k]);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = Skeleton_ctor(p, k, buf);
+    if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, nm);
     strcat(buf, D_803197c0[k]);

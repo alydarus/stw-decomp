@@ -40,7 +40,7 @@ template <class T> struct Array {
 /* sixteen of these lie in one picture */
 struct SpriteId { int picture; u16 page; u16 cell; };
 struct Page_80074914 : SpriteId { Page_80074914(); ~Page_80074914(); };
-struct Group {
+struct SpriteStoreGroup {
     u32 key;
     int sprites;
     int pages;
@@ -49,8 +49,8 @@ struct Group {
     Array<u32> pageNumber;
     Array<Page_80074914> sprite;
     Array<u8> flags;
-    Group();
-    ~Group();
+    SpriteStoreGroup();
+    ~SpriteStoreGroup();
 };
 struct Need { u32 key; int sprites; };
 struct NeedList {
@@ -66,7 +66,7 @@ void Set__8ItemListFii(void *, u16, u32);
 struct SpriteStore {
     u8 ready;
     int groups;
-    Array<Group> group;
+    Array<SpriteStoreGroup> group;
     SpriteList all;
     void LoadPage(int i, int j, u32 key, int &n, const NeedList &list);
     void Fill(const NeedList &list);

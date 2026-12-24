@@ -51,13 +51,13 @@ struct Triple {
     Triple() : x(0), y(0), z(0) {}
 };
 /* The pool constructs records with an empty buffer at +0x40. */
-struct Instance {
+struct Entry {
     Placement place;
     void *buffer;
     int bufferSize, streamOffset;
     Triple last;
-    Instance() : buffer(0) { place.owner = 0; }
-    ~Instance() { if (buffer) fn_80268d78(buffer); }
+    Entry() : buffer(0) { place.owner = 0; }
+    ~Entry() { if (buffer) fn_80268d78(buffer); }
 };
 struct FileRecord { char p0[0x48]; int streamOffset; };
 struct ItemPool {
@@ -66,10 +66,8 @@ struct ItemPool {
     ItemPool *owner;
     u32 room;
     u32 count;
-    FileRecord *alloc(const Instance &model);
     FileRecord *last() const;
 };
-struct Entry;
 /* the same pool under the name its two counting members are written out with: Capacity 8000dc38, Count 8000dd60 */
 template <class T> struct Pool {
     T *base;
@@ -77,6 +75,7 @@ template <class T> struct Pool {
     Pool *owner;
     u32 room;
     u32 count;
+    T *alloc(const T &model);
     u32 Capacity() const;
     u32 Count() const;
 };
@@ -89,7 +88,7 @@ FileRecord *FileRecord_Alloc();
 FileRecord *FileRecord_Alloc() {
     if (D_8034da9c.count == 0) {
         do {
-            D_8034da7c.alloc(Instance());
+            ((Pool<Entry> &)D_8034da7c).alloc(Entry());
             D_8034da9c.PushBack(D_8034da7c.last());
         } while (((Pool<Entry> &)D_8034da7c).Count() < ((Pool<Entry> &)D_8034da7c).Capacity());
     }

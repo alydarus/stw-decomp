@@ -16,8 +16,8 @@ struct E8019f194 {
     char pad0[0x30];
 };
 
-struct E8019f1d4 {
-    ~E8019f1d4();
+struct ImpactEffect {
+    ~ImpactEffect();
     char pad0[0x68];
     E8019f194 x68[16];
     char pad368[0x3dc - 0x368];
@@ -29,7 +29,7 @@ struct T80199f24 {
 
 struct S8019d498 {
     char pad0[8];
-    E8019f1d4 *x8;
+    ImpactEffect *x8;
     u32 *xc;
     T80199f24 x10;
 };

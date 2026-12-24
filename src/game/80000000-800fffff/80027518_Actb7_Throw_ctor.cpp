@@ -1,4 +1,4 @@
-/* 80027518 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Actb7_ThrowFP5OwnerP5OwnerP2Tg */
+/* 80027518 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Actb7_ThrowFP9CharacterP9CharacterP2Tg */
 /* Field names: character_generated.h; activity_flags, activity_flags2 (8003fa74 +0x24c..0x2cc). */
 //CPP
 #include "match/ctx.h"
@@ -18,31 +18,31 @@ struct Tg {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual V4 *pos(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
-    virtual Owner *owner();
+    virtual Character *owner();
 };
-struct Base {
-    unsigned short flags; Owner *owner; int id;
-    virtual ~Base();
+struct CombatActivity {
+    unsigned short flags; Character *owner; int id;
+    virtual ~CombatActivity();
     float x10; float x14; H *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; B8 x3a; unsigned char x3b;
     char p3c[0x44 - 0x3c]; int x44; B8 x48;
     Tg *x4c; char p50[0x58 - 0x50]; u8 x58; char p59[0x60 - 0x59]; B8 x60;
     B8 &bf() { return *(B8 *)this; }
-    Base(Owner *o, int n, Owner *h, const V4 *z);
+    CombatActivity(Character *o, int n, Character *h, const V4 *z);
 };
-struct CombatActivity2 : Base {
-    CombatActivity2(Owner *o, Owner *h) : Base(o, 0xb7, h, 0) { x48.b0 = 0; o->f235.b5 = 0; }
+struct CombatActivity2 : CombatActivity {
+    CombatActivity2(Character *o, Character *h) : CombatActivity(o, 0xb7, h, 0) { x48.b0 = 0; o->f235.b5 = 0; }
     virtual ~CombatActivity2();
 };
-struct Actb7_Throw : CombatActivity2 { Actb7_Throw(Owner *o, Owner *h, Tg *t); virtual ~Actb7_Throw(); };
+struct Actb7_Throw : CombatActivity2 { Actb7_Throw(Character *o, Character *h, Tg *t); virtual ~Actb7_Throw(); };
 extern "C" double atan2(double, double);
 extern "C" float fabsf_ptr(float *);
-extern "C" void Activities_StartThrown(B8 *, Owner *, int, int);
+extern "C" void Activities_StartThrown(B8 *, Character *, int, int);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-Actb7_Throw::Actb7_Throw(Owner *o, Owner *h, Tg *t) : CombatActivity2(o, h) {
+Actb7_Throw::Actb7_Throw(Character *o, Character *h, Tg *t) : CombatActivity2(o, h) {
     Actb7_Throw *x = this;
     x->x60.b0 = 0;
     x->owner->f30c.b1 = 1;

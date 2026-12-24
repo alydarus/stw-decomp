@@ -9,8 +9,8 @@ struct Character;
 struct V4;
 struct X;
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_80014214 : Activity { Activity_80014214(Character *, int, X *, int, V4 *); virtual ~Activity_80014214(); };    /* constructor 0x80014214 */
-extern "C" void Activities_StartFollowHostBone(ActivitySlot *slot, X *p1, int p2, V4 *p3) {
+struct Act8f_FollowHost : Activity { Act8f_FollowHost(Character *, int, Character *, int, V4 *); virtual ~Act8f_FollowHost(); };    /* constructor 0x80014214 */
+extern "C" void Activities_StartFollowHostBone(ActivitySlot *slot, Character *p1, int p2, V4 *p3) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_80014214(slot->character, 0, p1, p2, p3);
+    new (slot->storage) Act8f_FollowHost(slot->character, 0, p1, p2, p3);
 }

@@ -20,7 +20,7 @@ typedef struct OwnActivity {
 
 void ScoreCounters_SetAction(void *, int);
 
-int fn_801db518(OwnActivity *activity, int event, u8 *out)
+int Pick__17Activity_80331724FiPUc(OwnActivity *activity, int event, u8 *out)
 {
     if (!activity->mode.b4 && !activity->base.owner->progress->on.b5) {
         activity->mode.b2 = 0;

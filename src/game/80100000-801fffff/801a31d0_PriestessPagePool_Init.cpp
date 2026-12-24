@@ -11,7 +11,7 @@
 extern "C" const char D_8032ea10[];
 extern "C" const char D_80300d30[];
 extern "C" char D_8038b774[];
-extern "C" void fn_80078a88(void *, int);
+extern "C" void __ct__13Page_80074914Fv(void *, int);
 extern "C" void *__dt__13Page_80074914Fv(void *, s16);
 extern "C" void *fn_80268b30(u32 size, const char *file, const char *name, int line, u32 align);
 extern "C" void fn_80268d78(void *p);
@@ -29,7 +29,7 @@ struct EntryArray {
     Entry *p;
     void set(u32 n) {
         if (p) { __destroy_new_array(p, (void *)__dt__13Page_80074914Fv); p = 0; }
-        if (n) p = (Entry *)__construct_new_array(Alloc(n * 8 + 0x10), (void *)fn_80078a88, (void *)__dt__13Page_80074914Fv, 8, n);
+        if (n) p = (Entry *)__construct_new_array(Alloc(n * 8 + 0x10), (void *)__ct__13Page_80074914Fv, (void *)__dt__13Page_80074914Fv, 8, n);
     }
 };
 struct ByteArray {

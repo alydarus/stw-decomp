@@ -22,7 +22,7 @@ struct PackedFile {
     virtual void v20();
     virtual void refill();
 };
-struct Str { Str(char *); ~Str(); char *c_str(); int x0; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 struct SA { char **p; };
 struct M {
     char *x0;
@@ -56,7 +56,7 @@ extern u32 strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern void CopyBytes(void *, void *, u32);
 extern char *fn_80268b30(u32, char *, char *, int, int);
-extern void fn_80205df0(char *, char *);
+extern void Mark__7LoadLogFPCc(char *, char *);
 extern s8 Renderer_LoadMaterials(char *, char *, char *, char *, int);
 extern void ModelDatabase_LoadStaticModels(void *, int);
 extern void PtrArray_Alloc_active_characters(u32 **, u32, char *);
@@ -134,7 +134,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     }
     PackedFile f1;
     {
-        Str s(path);
+        UNI_STRING s(path);
         ok = vopen(&f1, s.c_str());
     }
     if (!ok) return;
@@ -150,7 +150,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     }
     for (u32 *w = (u32 *)p; w < (u32 *)(p + n); w++) *w = Sw(*w);
     f1.Close();
-    fn_80205df0(D_803d843c, &D_802ec9e0[0x2ad]);    /* "after loading MODELS.AAB" */
+    Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x2ad]);    /* "after loading MODELS.AAB" */
     {
         char e2[12] = "\\MODELS.MTL";
         strcpy(path, name);
@@ -158,9 +158,9 @@ extern "C" void ModelDatabase_Load(M *m) {
     }
     sprintf(txt, &D_802ec9e0[0x2c6], D_8031bc8c[D_80361bf8[0]]);    /* "DATA\TEXT\%s" */
     lang = Renderer_LoadMaterials(D_80365d8c, path, name, txt, 0);
-    fn_80205df0(D_803d843c, &D_802ec9e0[0x2d3]);    /* "after loading MODELS.MTL" */
+    Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x2d3]);    /* "after loading MODELS.MTL" */
     ModelDatabase_LoadStaticModels(m->x18, lang);
-    fn_80205df0(D_803d843c, &D_802ec9e0[0x2ec]);    /* "after loading MODELS.BIN" */
+    Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x2ec]);    /* "after loading MODELS.BIN" */
     {
         char e3[12] = "\\MODELS.STL";
         strcpy(path, name);
@@ -168,7 +168,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     }
     PackedFile f2;
     {
-        Str s(path);
+        UNI_STRING s(path);
         ok = vopen(&f2, s.c_str());
     }
     if (!ok) return;
@@ -182,7 +182,7 @@ extern "C" void ModelDatabase_Load(M *m) {
         m->x8[i] = Sw(m->x8[i]);
     }
     f2.Close();
-    fn_80205df0(D_803d843c, &D_802ec9e0[0x31d]);    /* "after loading MODELS.STL" */
+    Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x31d]);    /* "after loading MODELS.STL" */
     SpriteManager_Init(D_8038b774);
     ModelDatabase_LoadFlipbooks(m->x170);
     ModelDatabase_LoadRigidBodies(m->x180);

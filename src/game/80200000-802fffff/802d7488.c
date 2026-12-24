@@ -6,9 +6,9 @@ typedef struct { char p[0x692]; u16 h692; u16 h694; char p696[2]; u16 h698; char
 extern G *sda_m5990;
 extern u32 sda_m599c, sda_m5998;
 extern void __THPPrepBitStream(void);
-extern void fn_802d7594(void);
-extern void fn_802d901c(void);
-extern void fn_802daaa8(void);
+extern void __THPDecompressiMCURow512x448(void);
+extern void __THPDecompressiMCURow640x480(void);
+extern void __THPDecompressiMCURowNxN(void);
 void fn_802d7488(u32 a, u32 b, u32 c) {
     u16 y, h;
     register u32 g6, g5;
@@ -33,11 +33,11 @@ void fn_802d7488(u32 a, u32 b, u32 c) {
     }
     __THPPrepBitStream();
     if (sda_m5990->h692 == 0x200 && h == 0x1c0) {
-        for (; y < h; y += 16) fn_802d7594();
+        for (; y < h; y += 16) __THPDecompressiMCURow512x448();
     } else if (sda_m5990->h692 == 0x280 && h == 0x1e0) {
-        for (; y < h; y += 16) fn_802d901c();
+        for (; y < h; y += 16) __THPDecompressiMCURow640x480();
     } else {
-        for (; y < h; y += 16) fn_802daaa8();
+        for (; y < h; y += 16) __THPDecompressiMCURowNxN();
     }
     g5 = sda_m599c;
     g6 = sda_m5998;

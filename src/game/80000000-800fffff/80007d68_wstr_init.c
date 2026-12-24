@@ -4,7 +4,7 @@
 struct D { unsigned short a; unsigned short b; unsigned short c; unsigned short s[1]; };
 struct N { struct D *d; };
 extern struct N *WString_AllocBuffer(unsigned short);
-struct N **fn_80007d68(struct N **h, const char *str) {
+struct N **__ct__10UNI_STRINGFPCc(struct N **h, const char *str) {
     const char *e = str;
     unsigned short *w;
     while (*e++) ;

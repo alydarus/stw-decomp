@@ -33,7 +33,7 @@ static inline void push(Vec *v, A *const &x) {
 struct S { A *x0; };
 extern "C" void __ct__10UNI_STRINGFUs(S *, u16);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(S *, S *);
-extern "C" void WString_Substring(S *d, S *src, u16 start, u16 len) {
+extern "C" void __ct__10UNI_STRINGFRC10UNI_STRINGiUs(S *d, S *src, u16 start, u16 len) {
     S t;
     __ct__10UNI_STRINGFUs(&t, len);
     {

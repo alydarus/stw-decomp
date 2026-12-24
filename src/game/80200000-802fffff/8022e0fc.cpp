@@ -22,14 +22,14 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 enum EffectKind { EFFECT_147 = 0x147, EFFECT_148 = 0x148 };
-struct Vector4 {
+struct V4 {
     float x, y, z, w;
-    Vector4() {}
-    Vector4(const Vector4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
-    Vector4 &operator=(const Vector4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    V4() {}
+    V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
 struct Setup {
-    Vector4 pos;
+    V4 pos;
     bool small;
 };
 struct Listener { virtual void notify(); };
@@ -40,20 +40,20 @@ struct Entity {
     short x10;
     u8 flags12;
 };
-struct Effect {
+struct Order_Ignite {
     char p0[0x14];
     Entity *owner;
     char p18[0x70 - 0x18];
-    Effect(const Vector4 &pos, EffectKind kind, Listener *listener);    /* 0x80033618 */
+    Order_Ignite(const V4 &pos, int kind, Listener *listener);    /* 0x80033618 */
 };
 struct Object_8022dfe4 : Entity, Listener {
     Setup setup;
-    Effect *effect;
+    Order_Ignite *effect;
     void fn_8022e0fc(const Setup &s);
 };
 void Object_8022dfe4::fn_8022e0fc(const Setup &s) {
     setup = s;
     effect = new (D_8033b778, "GC_HW2_Release_Prefix.h", 0x33, 4)
-        Effect(setup.pos, s.small ? EFFECT_147 : EFFECT_148, this);
+        Order_Ignite(setup.pos, s.small ? EFFECT_147 : EFFECT_148, this);
     effect->owner = this;
 }

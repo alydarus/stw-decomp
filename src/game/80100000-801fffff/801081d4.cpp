@@ -193,14 +193,14 @@ struct Script {
     LineList lines;
 };
 
-extern "C" void fn_80007d68(String *, const char *);
-extern "C" void __as__7WStringFRC7WString(String *, const String *);
+extern "C" void __ct__10UNI_STRINGFPCc(String *, const char *);
+extern "C" void __as__10UNI_STRINGFRC10UNI_STRING(String *, const String *);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(String *, const String *);
-extern "C" void WString_dtor(String *, int);
+extern "C" void __dt__10UNI_STRINGFv(String *, int);
 extern "C" void WString_Append(String *, const String *);
 extern "C" void cat(String *, const String *, const String *);
-extern "C" unsigned short *fn_80008ab0(const String *);
-extern "C" unsigned int StringList_Count(const StringList *);    /* number of words */
+extern "C" unsigned short *c_str__10UNI_STRINGFv(const String *);
+extern "C" unsigned int cnt__10StringListCFv(const StringList *);    /* number of words */
 extern "C" unsigned char fn_801067fc(const StringList *, int);    /* at least so many words? */
 extern "C" const String *chunkidx(const StringList *, int);    /* one word */
 
@@ -209,8 +209,8 @@ extern "C" void fn_80123060(LineIterator *, const LineIterator *);
 extern "C" void fn_801123e8(LineIterator *, LineList *);
 extern "C" void fn_80112424(LineIterator *);
 extern "C" void begin__4ListCFv(WidgetIterator *, WidgetList *);
-extern "C" void ActionIterator_Copy(WidgetIterator *, const WidgetIterator *);
-extern "C" void ActionList_End(WidgetIterator *, WidgetList *);
+extern "C" void __ct__14ActionIteratorFRC14ActionIterator(WidgetIterator *, const WidgetIterator *);
+extern "C" void end__10ActionListCFv(WidgetIterator *, WidgetList *);
 extern "C" void __pp__14ActionIteratorFv(WidgetIterator *);
 
 extern "C" unsigned char fn_8010622c(const String *);
@@ -248,7 +248,7 @@ extern "C" void insert__11HT_80101044FRC3StrRCi(NameTable *, const String *, Lab
 
 extern unsigned short sda_m78b8;
 static inline int eq(const String *word, const signed char *s) {
-    unsigned short *p = fn_80008ab0(word);
+    unsigned short *p = c_str__10UNI_STRINGFv(word);
     unsigned short end = sda_m78b8;
     while (end != *p && (unsigned short)*s == *p) {
         p++;
@@ -379,138 +379,138 @@ extern "C" unsigned char FUN_801081d4(Script *script)
         script->lineBefore = script->line;
         script->line = it.line->number;
         words = &it.line->words;
-        for (count = 0; value = StringList_Count(words), count < value; count = count + 1) {
+        for (count = 0; value = cnt__10StringListCFv(words), count < value; count = count + 1) {
             __ct__10UNI_STRINGFRC10UNI_STRING(&number, chunkidx(words, count));
             value = fn_80106488(&number);
-            WString_dtor(&number, -1);
+            __dt__10UNI_STRINGFv(&number, -1);
             if ((int)value != -1) {
                 if (fn_80122ef8(&script->ints, chunkidx(words, count)) == 0) {
                     numberInt = NewItem__11FakeIntListFv(&script->pools->ints);
-                    __as__7WStringFRC7WString(&numberInt->name, chunkidx(words, count));
+                    __as__10UNI_STRINGFRC10UNI_STRING(&numberInt->name, chunkidx(words, count));
                     insert__11HT_80100ce4FRC3StrRCi(&script->ints, chunkidx(words, count), &numberInt);
                     numberInt->Set(value & 0xff);
                 }
             }
         }
-        count = StringList_Count(words);
+        count = cnt__10StringListCFv(words);
         if (count >= 2) {
-            fn_80007d68(&text, "\r\n");
-            for (i = 0; count = StringList_Count(words), (unsigned short) i < count; i = i + 1) {
-                fn_80007d68(&space, " ");
+            __ct__10UNI_STRINGFPCc(&text, "\r\n");
+            for (i = 0; count = cnt__10StringListCFv(words), (unsigned short) i < count; i = i + 1) {
+                __ct__10UNI_STRINGFPCc(&space, " ");
                 cat(&spaced, chunkidx(words, i & 0xffff), &space);
                 WString_Append(&text, &spaced);
-                WString_dtor(&spaced, -1);
-                WString_dtor(&space, -1);
+                __dt__10UNI_STRINGFv(&spaced, -1);
+                __dt__10UNI_STRINGFv(&space, -1);
             }
             if (eq(chunkidx(words, 0), (const signed char *)"ITEMS")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&itemsName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &itemsName);
-                WString_dtor(&itemsName, -1);
+                __dt__10UNI_STRINGFv(&itemsName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newItems = (Items *)((Pool_80114e08<E_80322db0> *)&script->pools->items)->alloc();
-                __as__7WStringFRC7WString(&newItems->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newItems->name, chunkidx(words, 1));
                 insert__11HT_80100a5cFRC3StrRCi(&script->items, chunkidx(words, 1), &newItems);
             } else if (eq(chunkidx(words, 0), (const signed char *)"ACTIONS")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&actionsName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &actionsName);
-                WString_dtor(&actionsName, -1);
+                __dt__10UNI_STRINGFv(&actionsName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newActions = (Actions *)((Pool<E_803232b0> *)&script->pools->actions)->alloc();
-                __as__7WStringFRC7WString(&newActions->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newActions->name, chunkidx(words, 1));
                 insert__11HT_80100b34FRC3StrRCi(&script->actions, chunkidx(words, 1), &newActions);
             } else if (eq(chunkidx(words, 0), (const signed char *)"BOOL")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&boolName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &boolName);
-                WString_dtor(&boolName, -1);
+                __dt__10UNI_STRINGFv(&boolName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newBool = NewItem__12FakeBoolListFv(&script->pools->bools);
-                __as__7WStringFRC7WString(&newBool->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newBool->name, chunkidx(words, 1));
                 insert__11HT_80100c0cFRC3StrRCi(&script->bools, chunkidx(words, 1), &newBool);
             } else if (eq(chunkidx(words, 0), (const signed char *)"TPAGE")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&tpageName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &tpageName);
-                WString_dtor(&tpageName, -1);
+                __dt__10UNI_STRINGFv(&tpageName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newTpage = (Page *)((Pool<E_8011200c> *)&script->pools->pages)->alloc();
-                __as__7WStringFRC7WString(&newTpage->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newTpage->name, chunkidx(words, 1));
                 insert__11HT_80100e94FRC3StrRCi(&script->pages, chunkidx(words, 1), &newTpage);
             } else if (eq(chunkidx(words, 0), (const signed char *)"TEXTURE")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&textureName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &textureName);
-                WString_dtor(&textureName, -1);
+                __dt__10UNI_STRINGFv(&textureName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newTexture = (Texture *)((Pool<Elem_80111fd4> *)&script->pools->textures)->alloc();
-                __as__7WStringFRC7WString(&newTexture->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newTexture->name, chunkidx(words, 1));
                 insert__11HT_80100f6cFRC3StrRCi(&script->textures, chunkidx(words, 1), &newTexture);
             } else if (eq(chunkidx(words, 0), (const signed char *)"SPRITE")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&spriteName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &spriteName);
-                WString_dtor(&spriteName, -1);
+                __dt__10UNI_STRINGFv(&spriteName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newSprite = (Widget *)((Pool<SpriteWidget> *)&script->pools->sprites)->alloc();
-                __as__7WStringFRC7WString(&newSprite->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newSprite->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newSprite);
             } else if (eq(chunkidx(words, 0), (const signed char *)"FLIPBOOK")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&flipbookName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &flipbookName);
-                WString_dtor(&flipbookName, -1);
+                __dt__10UNI_STRINGFv(&flipbookName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newFlipbook = (Widget *)((Pool<FlipbookWidget> *)&script->pools->flipbooks)->alloc();
-                __as__7WStringFRC7WString(&newFlipbook->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newFlipbook->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newFlipbook);
             } else if (eq(chunkidx(words, 0), (const signed char *)"BUTTON")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&buttonName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &buttonName);
-                WString_dtor(&buttonName, -1);
+                __dt__10UNI_STRINGFv(&buttonName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newButton = (Widget *)((Pool<SpriteWidget> *)&script->pools->sprites)->alloc();
-                __as__7WStringFRC7WString(&newButton->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newButton->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newButton);
             } else if (eq(chunkidx(words, 0), (const signed char *)"SLIDER")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&sliderName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &sliderName);
-                WString_dtor(&sliderName, -1);
+                __dt__10UNI_STRINGFv(&sliderName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newSlider = (Widget *)((Pool<SliderWidget> *)&script->pools->sliders)->alloc();
-                __as__7WStringFRC7WString(&newSlider->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newSlider->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newSlider);
             } else if (eq(chunkidx(words, 0), (const signed char *)"MENU")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&menuName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &menuName);
-                WString_dtor(&menuName, -1);
+                __dt__10UNI_STRINGFv(&menuName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newMenu = (Menu *)((Pool_8011342c<E_80322dbc> *)&script->pools->menus)->alloc();
-                __as__7WStringFRC7WString(&newMenu->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newMenu->name, chunkidx(words, 1));
                 insert__11HT_80100dbcFRC3StrRCi(&script->menus, chunkidx(words, 1), &newMenu);
                 if (eq(chunkidx(words, 1), (const signed char *)"main_menu")) {
                     script->mainMenu = newMenu;
@@ -520,50 +520,50 @@ extern "C" unsigned char FUN_801081d4(Script *script)
             } else if (eq(chunkidx(words, 0), (const signed char *)"LABEL")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&labelName, chunkidx(words, 1));
                 wordNumber = fn_80106488(&labelName);
-                WString_dtor(&labelName, -1);
+                __dt__10UNI_STRINGFv(&labelName, -1);
                 if (wordNumber == -1) {
                     __ct__10UNI_STRINGFRC10UNI_STRING(&labelName2, chunkidx(words, 1));
                     valid = fn_80106a5c(script, &labelName2);
-                    WString_dtor(&labelName2, -1);
+                    __dt__10UNI_STRINGFv(&labelName2, -1);
                     if (valid == 0) {
-                        WString_dtor(&text, -1);
+                        __dt__10UNI_STRINGFv(&text, -1);
                         return 0;
                     }
                 } else if (fn_80120450(&script->labels, chunkidx(words, 1)) != 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newLabel = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-                __as__7WStringFRC7WString(&newLabel->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newLabel->name, chunkidx(words, 1));
                 insert__11HT_80101044FRC3StrRCi(&script->labels, chunkidx(words, 1), &newLabel);
             } else if (eq(chunkidx(words, 0), (const signed char *)"NUM")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&numName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &numName);
-                WString_dtor(&numName, -1);
-                if ((valid == 0) || (count = StringList_Count(words), count < 6)) {
-                    WString_dtor(&text, -1);
+                __dt__10UNI_STRINGFv(&numName, -1);
+                if ((valid == 0) || (count = cnt__10StringListCFv(words), count < 6)) {
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newNum = (Widget *)((Pool<NumberWidget> *)&script->pools->nums)->alloc();
-                __as__7WStringFRC7WString(&newNum->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newNum->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newNum);
             } else if (eq(chunkidx(words, 0), (const signed char *)"TEXT")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&textName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &textName);
-                WString_dtor(&textName, -1);
-                if ((valid == 0) || (count = StringList_Count(words), count < 8)) {
-                    WString_dtor(&text, -1);
+                __dt__10UNI_STRINGFv(&textName, -1);
+                if ((valid == 0) || (count = cnt__10StringListCFv(words), count < 8)) {
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newText = (Widget *)((Pool<TextWidget> *)&script->pools->texts)->alloc();
-                __as__7WStringFRC7WString(&newText->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newText->name, chunkidx(words, 1));
                 insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newText);
             } else if (eq(chunkidx(words, 0), (const signed char *)"INT")) {
                 __ct__10UNI_STRINGFRC10UNI_STRING(&intName, chunkidx(words, 1));
                 valid = fn_80106a5c(script, &intName);
-                WString_dtor(&intName, -1);
+                __dt__10UNI_STRINGFv(&intName, -1);
                 if (valid == 0) {
-                    WString_dtor(&text, -1);
+                    __dt__10UNI_STRINGFv(&text, -1);
                     return 0;
                 }
                 newInt = 0;
@@ -588,14 +588,14 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                 } else {
                     newInt = NewItem__11FakeIntListFv(&script->pools->ints);
                 }
-                __as__7WStringFRC7WString(&newInt->name, chunkidx(words, 1));
+                __as__10UNI_STRINGFRC10UNI_STRING(&newInt->name, chunkidx(words, 1));
                 insert__11HT_80100ce4FRC3StrRCi(&script->ints, chunkidx(words, 1), &newInt);
             } else {
-                if (!(eq(chunkidx(words, 0), (const signed char *)"IF") && (count = StringList_Count(words), count >= 4) &&
+                if (!(eq(chunkidx(words, 0), (const signed char *)"IF") && (count = cnt__10StringListCFv(words), count >= 4) &&
                       (__ct__10UNI_STRINGFRC10UNI_STRING(&ifWord2, chunkidx(words, 2)), valid = fn_8010622c(&ifWord2),
-                       WString_dtor(&ifWord2, -1), valid != 0))) {
-                    if (eq(chunkidx(words, 0), (const signed char *)"SET") && (count = StringList_Count(words), count >= 3)) {
-                        if (StringList_Count(words) >= 5) {
+                       __dt__10UNI_STRINGFv(&ifWord2, -1), valid != 0))) {
+                    if (eq(chunkidx(words, 0), (const signed char *)"SET") && (count = cnt__10StringListCFv(words), count >= 3)) {
+                        if (cnt__10StringListCFv(words) >= 5) {
                             if (!eq(chunkidx(words, 3), (const signed char *)D_8032327c[0]) &&
                                 !eq(chunkidx(words, 3), (const signed char *)D_8032327c[1]) &&
                                 !eq(chunkidx(words, 3), (const signed char *)D_8032327c[2])) {
@@ -605,200 +605,200 @@ extern "C" unsigned char FUN_801081d4(Script *script)
                     } else if (eq(chunkidx(words, 0), (const signed char *)"EMITTER")) {
                         __ct__10UNI_STRINGFRC10UNI_STRING(&emitterName, chunkidx(words, 1));
                         valid = fn_80106a5c(script, &emitterName);
-                        WString_dtor(&emitterName, -1);
+                        __dt__10UNI_STRINGFv(&emitterName, -1);
                         if (valid == 0) {
-                            WString_dtor(&text, -1);
+                            __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
                         newEmitter = (Widget *)((Pool<Elem_80323390> *)&script->pools->emitters)->alloc();
-                        __as__7WStringFRC7WString(&newEmitter->name, chunkidx(words, 1));
+                        __as__10UNI_STRINGFRC10UNI_STRING(&newEmitter->name, chunkidx(words, 1));
                         insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newEmitter);
                     } else if (eq(chunkidx(words, 0), (const signed char *)"LINE")) {
                         __ct__10UNI_STRINGFRC10UNI_STRING(&lineName, chunkidx(words, 1));
                         valid = fn_80106a5c(script, &lineName);
-                        WString_dtor(&lineName, -1);
+                        __dt__10UNI_STRINGFv(&lineName, -1);
                         if (valid == 0) {
-                            WString_dtor(&text, -1);
+                            __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
                         newLine = (Widget *)((Pool<Elem_80323110> *)&script->pools->lines)->alloc();
-                        __as__7WStringFRC7WString(&newLine->name, chunkidx(words, 1));
+                        __as__10UNI_STRINGFRC10UNI_STRING(&newLine->name, chunkidx(words, 1));
                         insert__11HT_80100984FRC3StrRCi(&script->widgets, chunkidx(words, 1), &newLine);
                     }
                 }
             }
-            WString_dtor(&text, -1);
+            __dt__10UNI_STRINGFv(&text, -1);
         }
         fn_80112424(&it);
     }
-    fn_80007d68(&trueKey, "true");
+    __ct__10UNI_STRINGFPCc(&trueKey, "true");
     known = fn_8011fdc0(&script->bools, &trueKey);
-    WString_dtor(&trueKey, -1);
+    __dt__10UNI_STRINGFv(&trueKey, -1);
     if (known == 0) {
         trueFlag = NewItem__12FakeBoolListFv(&script->pools->bools);
-        fn_80007d68(&trueName, "true");
+        __ct__10UNI_STRINGFPCc(&trueName, "true");
         insert__11HT_80100c0cFRC3StrRCi(&script->bools, &trueName, &trueFlag);
-        WString_dtor(&trueName, -1);
+        __dt__10UNI_STRINGFv(&trueName, -1);
         trueFlag->value = 1;
     }
-    fn_80007d68(&falseKey, "false");
+    __ct__10UNI_STRINGFPCc(&falseKey, "false");
     known = fn_8011fdc0(&script->bools, &falseKey);
-    WString_dtor(&falseKey, -1);
+    __dt__10UNI_STRINGFv(&falseKey, -1);
     if (known == 0) {
         falseFlag = NewItem__12FakeBoolListFv(&script->pools->bools);
-        fn_80007d68(&falseName, "false");
+        __ct__10UNI_STRINGFPCc(&falseName, "false");
         insert__11HT_80100c0cFRC3StrRCi(&script->bools, &falseName, &falseFlag);
-        WString_dtor(&falseName, -1);
+        __dt__10UNI_STRINGFv(&falseName, -1);
         falseFlag->value = 0;
     }
-    fn_80007d68(&slot1DateKey, "la_slot_1_date");
+    __ct__10UNI_STRINGFPCc(&slot1DateKey, "la_slot_1_date");
     known = fn_80120450(&script->labels, &slot1DateKey);
-    WString_dtor(&slot1DateKey, -1);
+    __dt__10UNI_STRINGFv(&slot1DateKey, -1);
     if (known == 0) {
         slotDate1Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot1DateName, "la_slot_1_date");
+        __ct__10UNI_STRINGFPCc(&slot1DateName, "la_slot_1_date");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot1DateName, &slotDate1Label);
-        WString_dtor(&slot1DateName, -1);
+        __dt__10UNI_STRINGFv(&slot1DateName, -1);
         slotDate1Label->text = script->pools->slotDate[0];
     }
-    fn_80007d68(&slot2DateKey, "la_slot_2_date");
+    __ct__10UNI_STRINGFPCc(&slot2DateKey, "la_slot_2_date");
     known = fn_80120450(&script->labels, &slot2DateKey);
-    WString_dtor(&slot2DateKey, -1);
+    __dt__10UNI_STRINGFv(&slot2DateKey, -1);
     if (known == 0) {
         slotDate2Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot2DateName, "la_slot_2_date");
+        __ct__10UNI_STRINGFPCc(&slot2DateName, "la_slot_2_date");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot2DateName, &slotDate2Label);
-        WString_dtor(&slot2DateName, -1);
+        __dt__10UNI_STRINGFv(&slot2DateName, -1);
         slotDate2Label->text = script->pools->slotDate[1];
     }
-    fn_80007d68(&slot3DateKey, "la_slot_3_date");
+    __ct__10UNI_STRINGFPCc(&slot3DateKey, "la_slot_3_date");
     known = fn_80120450(&script->labels, &slot3DateKey);
-    WString_dtor(&slot3DateKey, -1);
+    __dt__10UNI_STRINGFv(&slot3DateKey, -1);
     if (known == 0) {
         slotDate3Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot3DateName, "la_slot_3_date");
+        __ct__10UNI_STRINGFPCc(&slot3DateName, "la_slot_3_date");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot3DateName, &slotDate3Label);
-        WString_dtor(&slot3DateName, -1);
+        __dt__10UNI_STRINGFv(&slot3DateName, -1);
         slotDate3Label->text = script->pools->slotDate[2];
     }
-    fn_80007d68(&slot4DateKey, "la_slot_4_date");
+    __ct__10UNI_STRINGFPCc(&slot4DateKey, "la_slot_4_date");
     known = fn_80120450(&script->labels, &slot4DateKey);
-    WString_dtor(&slot4DateKey, -1);
+    __dt__10UNI_STRINGFv(&slot4DateKey, -1);
     if (known == 0) {
         slotDate4Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot4DateName, "la_slot_4_date");
+        __ct__10UNI_STRINGFPCc(&slot4DateName, "la_slot_4_date");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot4DateName, &slotDate4Label);
-        WString_dtor(&slot4DateName, -1);
+        __dt__10UNI_STRINGFv(&slot4DateName, -1);
         slotDate4Label->text = script->pools->slotDate[3];
     }
-    fn_80007d68(&slot5DateKey, "la_slot_5_date");
+    __ct__10UNI_STRINGFPCc(&slot5DateKey, "la_slot_5_date");
     known = fn_80120450(&script->labels, &slot5DateKey);
-    WString_dtor(&slot5DateKey, -1);
+    __dt__10UNI_STRINGFv(&slot5DateKey, -1);
     if (known == 0) {
         slotDate5Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot5DateName, "la_slot_5_date");
+        __ct__10UNI_STRINGFPCc(&slot5DateName, "la_slot_5_date");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot5DateName, &slotDate5Label);
-        WString_dtor(&slot5DateName, -1);
+        __dt__10UNI_STRINGFv(&slot5DateName, -1);
         slotDate5Label->text = script->pools->slotDate[4];
     }
-    fn_80007d68(&slot1HighscoreKey, "la_slot_1_highscore");
+    __ct__10UNI_STRINGFPCc(&slot1HighscoreKey, "la_slot_1_highscore");
     known = fn_80120450(&script->labels, &slot1HighscoreKey);
-    WString_dtor(&slot1HighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&slot1HighscoreKey, -1);
     if (known == 0) {
         slotHighscore1Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot1HighscoreName, "la_slot_1_highscore");
+        __ct__10UNI_STRINGFPCc(&slot1HighscoreName, "la_slot_1_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot1HighscoreName, &slotHighscore1Label);
-        WString_dtor(&slot1HighscoreName, -1);
+        __dt__10UNI_STRINGFv(&slot1HighscoreName, -1);
         slotHighscore1Label->text = script->pools->slotHighscore[0];
     }
-    fn_80007d68(&slot2HighscoreKey, "la_slot_2_highscore");
+    __ct__10UNI_STRINGFPCc(&slot2HighscoreKey, "la_slot_2_highscore");
     known = fn_80120450(&script->labels, &slot2HighscoreKey);
-    WString_dtor(&slot2HighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&slot2HighscoreKey, -1);
     if (known == 0) {
         slotHighscore2Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot2HighscoreName, "la_slot_2_highscore");
+        __ct__10UNI_STRINGFPCc(&slot2HighscoreName, "la_slot_2_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot2HighscoreName, &slotHighscore2Label);
-        WString_dtor(&slot2HighscoreName, -1);
+        __dt__10UNI_STRINGFv(&slot2HighscoreName, -1);
         slotHighscore2Label->text = script->pools->slotHighscore[1];
     }
-    fn_80007d68(&slot3HighscoreKey, "la_slot_3_highscore");
+    __ct__10UNI_STRINGFPCc(&slot3HighscoreKey, "la_slot_3_highscore");
     known = fn_80120450(&script->labels, &slot3HighscoreKey);
-    WString_dtor(&slot3HighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&slot3HighscoreKey, -1);
     if (known == 0) {
         slotHighscore3Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot3HighscoreName, "la_slot_3_highscore");
+        __ct__10UNI_STRINGFPCc(&slot3HighscoreName, "la_slot_3_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot3HighscoreName, &slotHighscore3Label);
-        WString_dtor(&slot3HighscoreName, -1);
+        __dt__10UNI_STRINGFv(&slot3HighscoreName, -1);
         slotHighscore3Label->text = script->pools->slotHighscore[2];
     }
-    fn_80007d68(&slot4HighscoreKey, "la_slot_4_highscore");
+    __ct__10UNI_STRINGFPCc(&slot4HighscoreKey, "la_slot_4_highscore");
     known = fn_80120450(&script->labels, &slot4HighscoreKey);
-    WString_dtor(&slot4HighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&slot4HighscoreKey, -1);
     if (known == 0) {
         slotHighscore4Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot4HighscoreName, "la_slot_4_highscore");
+        __ct__10UNI_STRINGFPCc(&slot4HighscoreName, "la_slot_4_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot4HighscoreName, &slotHighscore4Label);
-        WString_dtor(&slot4HighscoreName, -1);
+        __dt__10UNI_STRINGFv(&slot4HighscoreName, -1);
         slotHighscore4Label->text = script->pools->slotHighscore[3];
     }
-    fn_80007d68(&slot5HighscoreKey, "la_slot_5_highscore");
+    __ct__10UNI_STRINGFPCc(&slot5HighscoreKey, "la_slot_5_highscore");
     known = fn_80120450(&script->labels, &slot5HighscoreKey);
-    WString_dtor(&slot5HighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&slot5HighscoreKey, -1);
     if (known == 0) {
         slotHighscore5Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot5HighscoreName, "la_slot_5_highscore");
+        __ct__10UNI_STRINGFPCc(&slot5HighscoreName, "la_slot_5_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot5HighscoreName, &slotHighscore5Label);
-        WString_dtor(&slot5HighscoreName, -1);
+        __dt__10UNI_STRINGFv(&slot5HighscoreName, -1);
         slotHighscore5Label->text = script->pools->slotHighscore[4];
     }
-    fn_80007d68(&slot6HighscoreKey, "la_slot_6_highscore");
+    __ct__10UNI_STRINGFPCc(&slot6HighscoreKey, "la_slot_6_highscore");
     known = fn_80120450(&script->labels, &slot6HighscoreKey);
-    WString_dtor(&slot6HighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&slot6HighscoreKey, -1);
     if (known == 0) {
         slotHighscore6Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot6HighscoreName, "la_slot_6_highscore");
+        __ct__10UNI_STRINGFPCc(&slot6HighscoreName, "la_slot_6_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot6HighscoreName, &slotHighscore6Label);
-        WString_dtor(&slot6HighscoreName, -1);
+        __dt__10UNI_STRINGFv(&slot6HighscoreName, -1);
         slotHighscore6Label->text = script->pools->slotHighscore[5];
     }
-    fn_80007d68(&slot7HighscoreKey, "la_slot_7_highscore");
+    __ct__10UNI_STRINGFPCc(&slot7HighscoreKey, "la_slot_7_highscore");
     known = fn_80120450(&script->labels, &slot7HighscoreKey);
-    WString_dtor(&slot7HighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&slot7HighscoreKey, -1);
     if (known == 0) {
         slotHighscore7Label = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&slot7HighscoreName, "la_slot_7_highscore");
+        __ct__10UNI_STRINGFPCc(&slot7HighscoreName, "la_slot_7_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &slot7HighscoreName, &slotHighscore7Label);
-        WString_dtor(&slot7HighscoreName, -1);
+        __dt__10UNI_STRINGFv(&slot7HighscoreName, -1);
         slotHighscore7Label->text = script->pools->slotHighscore[6];
     }
-    fn_80007d68(&playerHighscoreKey, "la_player_highscore");
+    __ct__10UNI_STRINGFPCc(&playerHighscoreKey, "la_player_highscore");
     known = fn_80120450(&script->labels, &playerHighscoreKey);
-    WString_dtor(&playerHighscoreKey, -1);
+    __dt__10UNI_STRINGFv(&playerHighscoreKey, -1);
     if (known == 0) {
         playerHighscoreLabel = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&playerHighscoreName, "la_player_highscore");
+        __ct__10UNI_STRINGFPCc(&playerHighscoreName, "la_player_highscore");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &playerHighscoreName, &playerHighscoreLabel);
-        WString_dtor(&playerHighscoreName, -1);
+        __dt__10UNI_STRINGFv(&playerHighscoreName, -1);
         playerHighscoreLabel->text = script->pools->playerHighscore;
     }
-    fn_80007d68(&totaltimeKey, "la_totaltime");
+    __ct__10UNI_STRINGFPCc(&totaltimeKey, "la_totaltime");
     known = fn_80120450(&script->labels, &totaltimeKey);
-    WString_dtor(&totaltimeKey, -1);
+    __dt__10UNI_STRINGFv(&totaltimeKey, -1);
     if (known == 0) {
         totalTimeLabel = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&totaltimeName, "la_totaltime");
+        __ct__10UNI_STRINGFPCc(&totaltimeName, "la_totaltime");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &totaltimeName, &totalTimeLabel);
-        WString_dtor(&totaltimeName, -1);
+        __dt__10UNI_STRINGFv(&totaltimeName, -1);
         totalTimeLabel->text = script->pools->totalTime;
     }
-    fn_80007d68(&totalkillsKey, "la_totalkills");
+    __ct__10UNI_STRINGFPCc(&totalkillsKey, "la_totalkills");
     known = fn_80120450(&script->labels, &totalkillsKey);
-    WString_dtor(&totalkillsKey, -1);
+    __dt__10UNI_STRINGFv(&totalkillsKey, -1);
     if (known == 0) {
         totalKillsLabel = (Label *)((Pool<Elem_80111e88> *)&script->pools->labels)->alloc();
-        fn_80007d68(&totalkillsName, "la_totalkills");
+        __ct__10UNI_STRINGFPCc(&totalkillsName, "la_totalkills");
         insert__11HT_80101044FRC3StrRCi(&script->labels, &totalkillsName, &totalKillsLabel);
-        WString_dtor(&totalkillsName, -1);
+        __dt__10UNI_STRINGFv(&totalkillsName, -1);
         totalKillsLabel->text = script->pools->totalKills;
     }
     script->lineBefore = 0;
@@ -809,52 +809,52 @@ extern "C" unsigned char FUN_801081d4(Script *script)
         script->lineBefore = script->line;
         script->line = it2.line->number;
         words = &it2.line->words;
-        fn_80007d68(&text2, "\r\n");
-        for (i = 0; count = StringList_Count(words), (unsigned short) i < count; i = i + 1) {
-            fn_80007d68(&space2, " ");
+        __ct__10UNI_STRINGFPCc(&text2, "\r\n");
+        for (i = 0; count = cnt__10StringListCFv(words), (unsigned short) i < count; i = i + 1) {
+            __ct__10UNI_STRINGFPCc(&space2, " ");
             cat(&spaced2, chunkidx(words, i & 0xffff), &space2);
             WString_Append(&text2, &spaced2);
-            WString_dtor(&spaced2, -1);
-            WString_dtor(&space2, -1);
+            __dt__10UNI_STRINGFv(&spaced2, -1);
+            __dt__10UNI_STRINGFv(&space2, -1);
         }
-        if (StringList_Count(words) != 0) {
+        if (cnt__10StringListCFv(words) != 0) {
             if (!eq(chunkidx(words, 0), (const signed char *)"/" "/")) {
                 if (eq(chunkidx(words, 0), (const signed char *)"ITEMS")) {
                     mk_8011fd88__FiRC3Str(&found, &script->items, chunkidx(words, 1));
                     items = fn_8011fc1c(&found);
-                    WString_dtor(&found.key, -1);
+                    __dt__10UNI_STRINGFv(&found.key, -1);
                     if (fn_801067fc(words, 3) && (fn_8011fab4(&script->widgets, chunkidx(words, 2)) != 0 ||
                                                    fn_8011f94c(&script->items, chunkidx(words, 2)) != 0)) {
-                        __as__7WStringFRC7WString(&items->name, chunkidx(words, 1));
-                        for (j = 2; count = StringList_Count(words), (unsigned short)j < count; j = j + 1) {
+                        __as__10UNI_STRINGFRC10UNI_STRING(&items->name, chunkidx(words, 1));
+                        for (j = 2; count = cnt__10StringListCFv(words), (unsigned short)j < count; j = j + 1) {
                             Items **list = 0;
                             widget = fn_8011fab4(&script->widgets, chunkidx(words, i = j & 0xffff));
                             if (widget == 0) {
                                 list = fn_8011f94c(&script->items, chunkidx(words, i));
                             }
                             if (widget == 0 && list == 0) {
-                                WString_dtor(&text2, -1);
+                                __dt__10UNI_STRINGFv(&text2, -1);
                                 return 0;
                             }
                             if (widget) {
                                 fn_80111e20(items, *widget);
                             } else {
                                 begin__4ListCFv(&firstMember, &(*list)->widgets);
-                                ActionIterator_Copy(&member, &firstMember);
-                                while (ActionList_End(&endMember, &(*list)->widgets), member.widget != endMember.widget) {
+                                __ct__14ActionIteratorFRC14ActionIterator(&member, &firstMember);
+                                while (end__10ActionListCFv(&endMember, &(*list)->widgets), member.widget != endMember.widget) {
                                     fn_80111e20(items, *member.widget);
                                     __pp__14ActionIteratorFv(&member);
                                 }
                             }
                         }
                     } else {
-                        WString_dtor(&text2, -1);
+                        __dt__10UNI_STRINGFv(&text2, -1);
                         return 0;
                     }
                 }
             }
         }
-        WString_dtor(&text2, -1);
+        __dt__10UNI_STRINGFv(&text2, -1);
         fn_80112424(&it2);
     }
     return script->mainMenu != 0;

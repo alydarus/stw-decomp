@@ -2,6 +2,6 @@
 //CPP
 #include "match/ctx.h"
 
-struct Str { void *p; Str(const Str &); ~Str(); };
-struct P { int a; Str s; P(int x, const Str &t) : a(x), s(t) {} };
-P mk_80124314(int x, const Str &t) { return P(x, t); }
+struct UNI_STRING { void *p; UNI_STRING(const UNI_STRING &); ~UNI_STRING(); };
+struct P { int a; UNI_STRING s; P(int x, const UNI_STRING &t) : a(x), s(t) {} };
+P mk_80124314(int x, const UNI_STRING &t) { return P(x, t); }

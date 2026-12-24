@@ -110,7 +110,7 @@ void AddBox__11SampledClipFUsUsRC5Space(SampledClip *, u16, u16, const Space &);
 float Lerp_clamped_u8(u8, u8, float, float, float);
 float Lerp_clamped_u16(u16, u16, float, float, float);
 float Lerp_clamped_float(float, float, float, float, float);
-void SampledEffectData_SampleClip(SampledEffect *e, int n, const Recipe &p, u16 count);
+void mark__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Recipe &p, u16 count);
 }
 /* the game's own float-to-integer function, the To<T> of the exact 80260574: Xbox 0x55350 has its hand-written fnstcw /
    or 0xc00 / fistp block at every conversion below (0x555f5 .. 0x56ad2); Round() has only fistp there (0x55472, 0x55489) */
@@ -133,7 +133,7 @@ static inline u16 SizeAt(u16 from, u16 to, float t, float start, float end) {
     return To<u16>(Lerp_clamped_u16(from, to, t, start, end));
 }
 static inline int Floor(float v) { return To<int>(floor(v)); }
-void SampledEffectData_SampleClip(SampledEffect *e, int n, const Recipe &p, u16 count) {
+void mark__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Recipe &p, u16 count) {
     PickTable table = SampledEffectData_MakePicks(e, p, count);
     float lifeLow = p.lifeLow;
     float lifeHigh = p.lifeHigh;

@@ -73,9 +73,9 @@ extern "C" char fn_800789c8[];
 extern "C" char __ct__5TableFv[];
 extern "C" char FontTable_dtor[];
 extern "C" char *strcpy(char *, const char *);
-extern "C" void fn_80007d68(T *, char *);
-extern "C" char *fn_80008ab0(T *);
-extern "C" void WString_dtor(T *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
+extern "C" char *c_str__10UNI_STRINGFv(T *);
+extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void __construct_array(void *, char *, char *, int, int);
 extern "C" void PageArray_Alloc(void *, int, int);
@@ -108,9 +108,9 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     S *pt = &empty;    /* an empty slot */
     T tmp;
     strcpy(buf, name);
-    fn_80007d68(&tmp, name);
-    f.OpenRead(fn_80008ab0(&tmp));
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, name);
+    f.OpenRead(c_str__10UNI_STRINGFv(&tmp));
+    __dt__10UNI_STRINGFv(&tmp, -1);
     f.Read(o->widths, 0x200);
     Close__10PackedFileFv(&f);
     PageArray_Alloc(&o->pages, 0x39, 0);

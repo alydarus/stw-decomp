@@ -7,5 +7,5 @@ typedef struct PoolElemBase {
     u8 body[0xec];
     const void *vtbl;
 } PoolElemBase;
-PoolElemBase *fn_80101548(PoolElemBase *);
+PoolElemBase *__ct__6WidgetFv(PoolElemBase *);
 #endif

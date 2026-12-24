@@ -20,9 +20,9 @@ struct Desc {
     int x0;
     int count;
 };
-struct Body_800da704 {
+struct Tint_800da704 {
     char p0[0x48];
-    Body_800da704();
+    Tint_800da704();
 };
 struct RigidBody {
     Desc *skeleton;
@@ -30,7 +30,7 @@ struct RigidBody {
     char body[8];
     char *x10;
     M44 *matrices;
-    Body_800da704 *models;
+    Tint_800da704 *models;
     char *x1c;
     char p20[0x2c - 0x20];
     int x2c;
@@ -121,7 +121,7 @@ void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, int x4, int x30,
         M44 &m = o->matrices[i];
         m = Identity();
     }
-    o->models = new Body_800da704[o->skeleton->count];
+    o->models = new Tint_800da704[o->skeleton->count];
     for (int j = 0; j < o->skeleton->count; j++) { /* empty in the DOL, 800d95d4-800d95e0 */
     }
     RigidBody_Reset(o);

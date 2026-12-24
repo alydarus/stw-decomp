@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 M2C_UNK fn_80268d78(s32);
 
-s32 fn_801ab0d4(s32 arg0, s16 arg1) {
+s32 __dt__6SampleFv(s32 arg0, s16 arg1) {
     if ((arg0 != 0) && (arg1 > 0)) {
         fn_80268d78(arg0);
     }

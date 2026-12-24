@@ -97,7 +97,7 @@ static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 
-extern "C" void Actb7_Throw_TryGrab(A *s)
+extern "C" void g1__11Actb7_ThrowFv(A *s)
 {
     E *e = s->x4->anim.skeleton->xc[s->x4->anim.clip_id];
     V3 v[4];

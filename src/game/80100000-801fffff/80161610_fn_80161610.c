@@ -10,7 +10,7 @@ typedef struct {
     f32 xc;
 } Object_80161610;
 
-void fn_80161610(Object_80161610 *p) {
+void __ct__4FadeFv(Object_80161610 *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x8 = 1;

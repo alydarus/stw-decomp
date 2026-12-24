@@ -5,13 +5,13 @@
 #include "match/ctx.h"
 struct V4 { f32 x, y, z, w; };
 struct C3 { u8 r, g, b; };
-struct Sub { void upd(V4 *, C3 *, f32, f32); char d[0xec]; };
-struct SE { char pad[0x14]; Sub x14; };
+struct Light { void upd(V4 *, C3 *, f32, f32); char d[0xec]; };
+struct SE { char pad[0x14]; Light x14; };
 extern SE D_8038d9e0[];
 struct T { f32 x0; s8 b4; };
 extern "C" void fn_802176a8(T *t, V4 *v, f32 f) {
     if (t->b4 != -1) {
         C3 c = {0x80, 0x80, 0x80};
-        ((Sub *)((int)&D_8038d9e0[0].x14 + (t->b4 << 8)))->upd(v, &c, t->x0, f);
+        ((Light *)((int)&D_8038d9e0[0].x14 + (t->b4 << 8)))->upd(v, &c, t->x0, f);
     }
 }

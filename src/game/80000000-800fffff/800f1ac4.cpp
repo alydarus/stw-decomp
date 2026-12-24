@@ -4,28 +4,28 @@
 
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct WString {
+struct UNI_STRING {
     void *b;
-    WString();
-    ~WString();
+    UNI_STRING();
+    ~UNI_STRING();
     u16 len() const;
-    WString &operator=(const WString &o);
-    WString &operator+=(const char &c);
+    UNI_STRING &operator=(const UNI_STRING &o);
+    UNI_STRING &operator+=(const char &c);
 };
 struct StringList {
     char p[0x14];
     StringList();
     ~StringList();
-    void add(const WString &s);
+    void NewItem(const UNI_STRING &s);
     u32 cnt() const;
     void clear();
 };
-struct T_800f6ca4 {
+struct Elem_801002e4 {
     char p[0x18];
-    T_800f6ca4(const WString &k, StringList &l);
-    ~T_800f6ca4();
+    Elem_801002e4(const UNI_STRING &k, StringList &l);
+    ~Elem_801002e4();
 };
-struct TL { void add(const T_800f6ca4 &t); };
+struct Pool_800f68a8 { void alloc(const Elem_801002e4 &t); };
 struct PackedFile {
     char p[0x1c];
     PackedFile(const char *name, int m);
@@ -36,34 +36,34 @@ struct PackedFile {
     bool good() { return ok(); }
     ~PackedFile();
     bool eof();
-    void read(char *c);
+    void get(char &c);
 };
-extern WString sda_m7e48, sda_m7e44;
+extern UNI_STRING sda_m7e48, sda_m7e44;
 struct X {
     char p[0xdc];
-    TL xdc;
+    Pool_800f68a8 xdc;
     bool load(const char *name);
 };
 bool X::load(const char *name) {
     PackedFile f(name, 0);
     if (!f.good()) return false;
     char c = 0;
-    WString s;
+    UNI_STRING s;
     StringList l;
     while (!f.eof()) {
-        f.read(&c);
+        f.get(c);
         if (c == ' ' || c == '\t') {
             if (s.len()) {
-                l.add(s);
-                s = WString();
+                l.NewItem(s);
+                s = UNI_STRING();
             }
         } else if (c == '\r' || c == '\n') {
             if (s.len()) {
-                l.add(s);
-                s = WString();
+                l.NewItem(s);
+                s = UNI_STRING();
             }
             if (l.cnt()) {
-                xdc.add(T_800f6ca4(sda_m7e48, l));
+                xdc.alloc(Elem_801002e4(sda_m7e48, l));
                 l.clear();
             }
         } else {
@@ -71,11 +71,11 @@ bool X::load(const char *name) {
         }
     }
     if (s.len()) {
-        l.add(s);
-        s = WString();
+        l.NewItem(s);
+        s = UNI_STRING();
     }
     if (l.cnt()) {
-        xdc.add(T_800f6ca4(sda_m7e44, l));
+        xdc.alloc(Elem_801002e4(sda_m7e44, l));
         l.clear();
     }
     return true;

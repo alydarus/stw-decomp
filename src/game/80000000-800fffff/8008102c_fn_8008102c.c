@@ -8,7 +8,7 @@ typedef struct {
     int x8;
 } Object_8008102c;
 
-void fn_8008102c(Object_8008102c *p) {
+void __ct__13Elem_8008102cFv(Object_8008102c *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x8 = 0;

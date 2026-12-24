@@ -1,4 +1,4 @@
-/* 800b3178 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19Activity_ZombieRiseFP5OwnerPvPvPv */
+/* 800b3178 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19Activity_ZombieRiseFP9CharacterP9CharacterUcUc */
 //CPP
 #include "match/ctx.h"
 
@@ -6,11 +6,11 @@
 struct L { int a; unsigned int b; B8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
 struct Activity_ZombieRise : Activity {
     int x10; L l;
-    Activity_ZombieRise(Owner *o, void *a, void *b, void *c);
-    void f1(void *c); void f2(void *a, void *b);
+    Activity_ZombieRise(Character *o, Character *a, unsigned char b, unsigned char c);
+    void f1(unsigned char c); void f2(Character *a, unsigned char b);
     virtual void d0();
 };
-Activity_ZombieRise::Activity_ZombieRise(Owner *o, void *a, void *b, void *c) : Activity(o, 0xbd) {
+Activity_ZombieRise::Activity_ZombieRise(Character *o, Character *a, unsigned char b, unsigned char c) : Activity(o, 0xbd) {
     bf().b3 = 0;
     bf().b4 = 0;
     bf().b2 = 0;
@@ -20,4 +20,4 @@ Activity_ZombieRise::Activity_ZombieRise(Owner *o, void *a, void *b, void *c) : 
     if (o->xc4 == 0x14 || o->xc4 == 0x28) f1(c);
     else f2(a, b);
 }
-void use_d(Owner *o, void *a, void *b, void *c) { new Activity_ZombieRise(o, a, b, c); }
+void use_d(Character *o, Character *a, unsigned char b, unsigned char c) { new Activity_ZombieRise(o, a, b, c); }

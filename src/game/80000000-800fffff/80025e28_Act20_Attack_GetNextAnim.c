@@ -4,7 +4,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct O { ActivityData base; } O;
-int Act20_Attack_GetNextAnim(O *o, u8 flag) {
+int pick__12Act20_AttackFi(O *o, u8 flag) {
     int r = 0x184;
     int c = o->base.owner->char_type;
     int s = o->base.owner->anim.clip_id;

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 struct E { char pad[8]; s32 n; char pad2[8]; int *tab; char pad3[8]; };
 extern char D_8038B774[];
-void SpriteStoreGroup_dtor();
+void __dt__16SpriteStoreGroupFv();
 void PageTable_Free(char *);
 void SpriteManager_Free(char *, int);
 void __destroy_new_array(char *, char *);
@@ -16,7 +16,7 @@ void SpriteStore_Free(char *p) {
         }
     }
     if (*(u32 *)(p + 8) != 0) {
-        __destroy_new_array(*(char **)(p + 8), (char *)SpriteStoreGroup_dtor);
+        __destroy_new_array(*(char **)(p + 8), (char *)__dt__16SpriteStoreGroupFv);
         *(s32 *)(p + 8) = 0;
     }
 }

@@ -4,12 +4,12 @@
 #include "match/A/ctx_A.h"
 
 struct Node { int a; unsigned char v; int key; };
-struct FakeBoolIterator { int p[5]; FakeBoolIterator(); FakeBoolIterator(const FakeBoolIterator &); Node *get(); void next(); bool ne(const FakeBoolIterator &); };
-struct List_800f6600 { FakeBoolIterator begin() const; FakeBoolIterator end() const; };
-struct O { char pad[0x2b4]; List_800f6600 list; };
+struct FakeBoolIterator { int p[5]; FakeBoolIterator(); FakeBoolIterator(const FakeBoolIterator &); Node *get(); void __pp(); bool ne(const FakeBoolIterator &); };
+struct FakeBoolList { FakeBoolIterator begin() const; FakeBoolIterator end() const; };
+struct O { char pad[0x2b4]; FakeBoolList list; };
 extern "C" unsigned char MenuScreen_GetFakeBool(O *o, int key) {
     FakeBoolIterator c = o->list.begin();
-    for (; c.ne(o->list.end()); c.next()) {
+    for (; c.ne(o->list.end()); c.__pp()) {
         if (c.get()->key == key) return c.get()->v;
     }
     return 0;

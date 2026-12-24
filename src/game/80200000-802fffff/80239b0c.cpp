@@ -22,7 +22,7 @@ extern "C" int sda_m6630;
 extern "C" V *EntityManager_get_entity_mapped(void *, void *);
 extern "C" void Character_ApplyDamage(Character *, int, int, int);
 extern "C" void fn_80020ddc(ActivityData *, void *);
-extern "C" void Activities_StartDeathStanding_v1(ActivityData *, int, int);
+extern "C" void Activities_StartDeathStanding_v1(ActivityData *, int, const int *);
 extern "C" void fn_80206810(void *);
 extern "C" void Character_SpawnGibs(Character *);
 extern "C" void fn_80223d24(void *, Character *, float);

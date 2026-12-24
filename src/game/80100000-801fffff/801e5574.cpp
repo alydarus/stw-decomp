@@ -35,15 +35,15 @@ struct Handler {
     Handler(void (*fn)(void)) : x4(0), run(fn) {}
     virtual ~Handler();
 };
-struct Screen : Handler {
+struct PowerTask : Handler {
     char x10[0x30];   /* object is 0x40 bytes: the next static starts at +0x98 */
-    Screen() : Handler(Rage_update_handler) {}
-    virtual ~Screen();
+    PowerTask() : Handler(Rage_update_handler) {}
+    virtual ~PowerTask();
 };
 /* shared header statics */
 static Half g1(0x7fff);
 static Half g2(0x4000);
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
-static Screen gobj;
+static PowerTask gobj;
 static Vec4 gv(0.0f, 1.5f, 0.0f);

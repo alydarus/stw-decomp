@@ -1,4 +1,4 @@
-/* 800ae620 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_BlockImpactFP9CharacterPvi */
+/* 800ae620 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_BlockImpactFP9CharacterPC2V4i */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -13,11 +13,11 @@ struct Mid : Activity {
 };
 struct Activity_BlockImpact : Mid {
     int x10;
-    Activity_BlockImpact(Character *a, void *b, int c);
+    Activity_BlockImpact(Character *a, const V4 *b, int c);
     virtual ~Activity_BlockImpact(); virtual void Update();
-    void init(void *, int, int, int, int);
+    void init(const V4 *, Character *, int, int, int);
 };
-Activity_BlockImpact::Activity_BlockImpact(Character *a, void *b, int c) : Mid(a, 0x42) {
+Activity_BlockImpact::Activity_BlockImpact(Character *a, const V4 *b, int c) : Mid(a, 0x42) {
 
     x10 = 0;
     init(b, 0, c, 0xf, 0);

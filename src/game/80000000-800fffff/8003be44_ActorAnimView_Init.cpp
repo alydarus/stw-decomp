@@ -14,12 +14,12 @@ struct OwnM44 {
 };
 inline const OwnM44 &ident() { static OwnM44 id(1); return id; }
 /* functions of this file on the shared AnimPlayer */
-struct ActorAnimView : AnimPlayer {
+struct MatrixBlock : AnimPlayer {
     void base();
     AnimPlayer *Init();
 };
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-AnimPlayer *ActorAnimView::Init() {
+AnimPlayer *MatrixBlock::Init() {
     base();
     skeleton = 0;
     bone_matrices = 0;

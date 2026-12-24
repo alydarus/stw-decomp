@@ -11,7 +11,7 @@ extern "C" void StringList_copy_ctor(void *, const int *);
 
 struct O { int x0; char x4[4]; };
 
-extern "C" O *__ct__13Elem_800f69f0Fi(O *o, const int *p) {
+extern "C" O *__ct__13Elem_801002e4FRC13Elem_801002e4(O *o, const int *p) {
 
     o->x0 = p[0];
 

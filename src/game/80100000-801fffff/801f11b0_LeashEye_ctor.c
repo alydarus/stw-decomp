@@ -10,7 +10,7 @@ extern void Ramp_ctor(void *);
 extern void fn_8025712c(void *);
 extern void Ramp_set_angle(void *, float);
 extern void Ramp_set_by_x(void *, float, float, float);
-CameraOrbit *LeashEye_ctor(CameraOrbit *o) {
+CameraOrbit *__ct__8LeashEyeFv(CameraOrbit *o) {
     o->vtbl = D_80325220;
     o->pos_z = 0.0f;
     o->pos_y = 0.0f;

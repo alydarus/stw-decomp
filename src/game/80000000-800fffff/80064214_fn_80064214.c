@@ -9,7 +9,7 @@ typedef struct {
 } Object_80064214;
 extern char D_80316cc4[];
 
-void fn_80064214(Object_80064214 *p) {
+void __ct__13Item_800641ccFv(Object_80064214 *p) {
     p->x8 = D_80316cc4;
     p->x0 = 0;
 }

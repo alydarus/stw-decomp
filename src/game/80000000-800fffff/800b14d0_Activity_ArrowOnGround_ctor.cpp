@@ -1,4 +1,4 @@
-/* 800b14d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__22Activity_ArrowOnGroundFP3OwnP1Q */
+/* 800b14d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__22Activity_ArrowOnGroundFP9CharacterP1Q */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 //CPP
 #include "match/ctx.h"
@@ -13,9 +13,9 @@ struct M18c { char p[8]; f32 zx; char pc[0xc]; f32 zy; char p1c[0xc]; f32 zz; };
 struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-struct Own; extern "C" void Character_RumbleLong(Own *);
+struct Character; extern "C" void Character_RumbleLong(Character *);
 extern "C" void Character_RumbleShort(void *);
-struct Own {
+struct Character {
     char p0[0xc4]; int char_type; char pc8[0xe0 - 0xc8]; char anim[0x18c - 0xe0];
     M18c *bone_matrices; char p190[0x194 - 0x190];
     int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_loop_start; f32 anim_loop_duration; int anim_loop_end_frame; int anim_id;
@@ -44,21 +44,21 @@ struct Own {
 };
 struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Own *owner; int id;
+    Character *owner; int id;
     virtual ~Base_80311958(); virtual void v0();
-    Base_80311958(Own *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(k) {}
+    Base_80311958(Character *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(k) {}
 };
 struct Mid : Base_80311958 { virtual ~Mid();
     virtual void v0();
-    Mid(Own *o) : Base_80311958(o, 0x44) { o->q0 = 1; o->r2 = 0; }
+    Mid(Character *o) : Base_80311958(o, 0x44) { o->q0 = 1; o->r2 = 0; }
 };
 struct Activity_ArrowOnGround : Mid { virtual ~Activity_ArrowOnGround();
     Q *x10; int x14;
     u8 c0 : 1; u8 c1 : 1;
     virtual void v0();
-    Activity_ArrowOnGround(Own *o, Q *q);
+    Activity_ArrowOnGround(Character *o, Q *q);
 };
-Activity_ArrowOnGround::Activity_ArrowOnGround(Own *o, Q *q) : Mid(o), x10(0) {
+Activity_ArrowOnGround::Activity_ArrowOnGround(Character *o, Q *q) : Mid(o), x10(0) {
     x10 = q;
     if (q) x14 = q->x6;
     f1 = 0;
@@ -79,10 +79,10 @@ Activity_ArrowOnGround::Activity_ArrowOnGround(Own *o, Q *q) : Mid(o), x10(0) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Q, AT(Q, x6, Shared_Character, uid) && AT(Q, xc4, Shared_Character, char_type));
-SAME_LAYOUT(Own, AT(Own, char_type, Shared_Character, char_type) && AT(Own, anim, Shared_Character, anim) && AT(Own, bone_matrices, Shared_Character, anim.bone_matrices) &&
-    AT(Own, anim_frame, Shared_Character, anim.frame) && AT(Own, anim_time, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) &&
-    AT(Own, anim_loop_start, Shared_Character, anim.loop_start) && AT(Own, anim_loop_duration, Shared_Character, anim.loop_length) && AT(Own, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) &&
-    AT(Own, anim_id, Shared_Character, anim.clip_id) && AFTER(Own, anim_id, Shared_Character, anim.flags) && AFTER(Own, p1b1, Shared_Character, flags234) &&
-    AT(Own, p235, Shared_Character, flags235) && AFTER(Own, p235, Shared_Character, flags236) && AFTER(Own, p237, Shared_Character, flags308) &&
-    AFTER(Own, p309, Shared_Character, state30c));
+SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
+    AT(Character, anim_loop_start, Shared_Character, anim.loop_start) && AT(Character, anim_loop_duration, Shared_Character, anim.loop_length) && AT(Character, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) &&
+    AT(Character, anim_id, Shared_Character, anim.clip_id) && AFTER(Character, anim_id, Shared_Character, anim.flags) && AFTER(Character, p1b1, Shared_Character, flags234) &&
+    AT(Character, p235, Shared_Character, flags235) && AFTER(Character, p235, Shared_Character, flags236) && AFTER(Character, p237, Shared_Character, flags308) &&
+    AFTER(Character, p309, Shared_Character, state30c));
 SAME_LAYOUT(Base_80311958, AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, id, Shared_ActivityData, id));

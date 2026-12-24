@@ -7,10 +7,10 @@ struct Character;
 struct Vec4;
 inline void *operator new(unsigned long, void *place) { return place; }
 struct Act46_WallImpact : Activity {
-    Act46_WallImpact(Character *, Vec4 *);
+    Act46_WallImpact(Character *, V4 *);
     virtual ~Act46_WallImpact();
 };
-extern "C" void Activities_StartWallImpact(ActivitySlot *slot, Vec4 *a) {
+extern "C" void Activities_StartWallImpact(ActivitySlot *slot, V4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Act46_WallImpact(slot->character, a);
 }

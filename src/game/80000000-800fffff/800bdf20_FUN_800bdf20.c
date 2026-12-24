@@ -16,7 +16,7 @@ typedef struct Hud {    /* 800731bc */
     char pc9[0xd0 - 0xc9];
 } Hud;
 
-void fn_800bdf20(Hud *hud) {
+void __ct__3HudFv(Hud *hud) {
     hud->x84 = 3;
     hud->x90 = 3;
     hud->xb0 = 5;

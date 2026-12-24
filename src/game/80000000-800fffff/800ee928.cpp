@@ -32,7 +32,7 @@ struct Vertex {
     void Hide();             /* 0x800ffa7c */
     u8 IsShown();            /* 0x800ffa68 */
 };
-struct VertexBlock {
+struct SpriteBlock {
     Vertex *vertex;
     u16 count;
     u16 first;
@@ -43,28 +43,29 @@ struct SpriteBatch {
     char p0[8];
     u16 vertexCount;
     char pa[2];
-    VertexBlock *block;
+    SpriteBlock *block;
     u32 BlockCount() const { return (vertexCount + 15u) >> 4; }
 };
-struct BatchMap {
-    struct Iterator {
-        SpriteBatch *batch;
-        int x4, x8, xc, x10;
-        Iterator(const Iterator &);              /* 0x800f626c */
-        SpriteBatch *operator->();               /* 0x800f6264 */
-        void operator++();                       /* 0x800f61dc */
-        u8 operator!=(const Iterator &);         /* 0x800f6104 */
-    };
-    Iterator Begin();                            /* 0x800f62c8 */
-    Iterator End();                              /* 0x800f6154 */
+struct SpriteBatchIterator {
+    SpriteBatch *batch;
+    int x4, x8, xc, x10;
+    SpriteBatchIterator(const SpriteBatchIterator &);              /* 0x800f626c */
+    SpriteBatch *operator->();               /* 0x800f6264 */
+    void operator++();                       /* 0x800f61dc */
+    u8 operator!=(const SpriteBatchIterator &);         /* 0x800f6104 */
+};
+struct SpriteBatchList {
+    SpriteBatchIterator Begin();                            /* 0x800f62c8 */
+    SpriteBatchIterator End();                              /* 0x800f6154 */
     char p0[4];
 };
-struct Renderer {
+struct Message;
+struct ItemList {
     char p0[0xc];
     void *list[1];                               /* one for each texture, number not known */
     void Reset();                                /* 0x80220b98 */
     void Begin();                                /* 0x800a9484 */
-    void Add(VertexBlock *);                     /* 0x800a94a8 */
+    void Handle(const Message *);                     /* 0x800a94a8 */
     void End();                                  /* 0x800a949c */
 };
 struct Menu {
@@ -76,7 +77,7 @@ struct MenuScreen {
     char p0[0xc];
     Menu *menu;
     char p10[0x318 - 0x10];
-    BatchMap batches;
+    SpriteBatchList batches;
 };
 struct Input {
     char p0[0xc4];
@@ -96,7 +97,7 @@ struct Answer {
 };
 extern "C" {
 extern Game D_80365d8c;
-extern Renderer D_8038b774;
+extern ItemList D_8038b774;
 extern char D_80361bf8[];    /* the texts */
 extern struct Frontend *sda_m74e0;
 void Profiler_MarkRgb(int red, int green, int blue);    /* colour of the time bar */
@@ -197,7 +198,7 @@ bool Frontend::Update() {
             stickX = pad->StickX();
             stickY = pad->StickY();
         }
-        for (BatchMap::Iterator it = screen->batches.Begin(); it != screen->batches.End(); ++it) {
+        for (SpriteBatchIterator it = screen->batches.Begin(); it != screen->batches.End(); ++it) {
             for (u32 i = 0; i < it->BlockCount(); i++) {
                 for (u32 k = 0; k < 16; k++) it->block[i].First()[k].Hide();
             }
@@ -206,11 +207,11 @@ bool Frontend::Update() {
         D_8038b774.Begin();
         screen->menu->Update();
         screen->menu->Place();
-        for (BatchMap::Iterator it = screen->batches.Begin(); it != screen->batches.End(); ++it) {
+        for (SpriteBatchIterator it = screen->batches.Begin(); it != screen->batches.End(); ++it) {
             for (u32 i = 0; i < it->BlockCount(); i++) {
                 for (u32 k = 0; k < 16; k++) {
                     if (it->block[i].First()[k].IsShown()) {
-                        D_8038b774.Add(&it->block[i]);
+                        D_8038b774.Handle((const Message *)&it->block[i]);
                         break;
                     }
                 }

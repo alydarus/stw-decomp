@@ -16,17 +16,17 @@ extern char D_8031af98[];
 extern u8 sda_m72db;
 extern H *sda_m72d4;
 extern Z *sda_m72d8;
-extern void CharacterKind_ctor(void *);
+extern void __ct__13CharacterKindFv(void *);
 extern void TextureSet_Load(char *, int **);
 extern void idx_8020e104(void *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
-extern void *Skeleton_ctor(void *, int, char *);
+extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern void fn_8020daf8(void *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void fn_802731e8(void *, char *);
-extern void idx_8020c7f8(void *);
+extern void __ct__7TextureFv(void *);
 extern void __dt__13Grid_8020d9e8Fv(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_8020c844(void *, char *, int);
@@ -81,8 +81,8 @@ static const char *earlierText[36] = {
     "spear1",
     "spear2",
 };
-struct B0_8008e79c { void *x0; char p4[0x28]; void *x2c, *x30, *x34, *x38, *x3c; char p40[0x10]; B0_8008e79c(); };
-struct M : B0_8008e79c { M(); ~M(); };
+struct CharacterKind { void *x0; char p4[0x28]; void *x2c, *x30, *x34, *x38, *x3c; char p40[0x10]; CharacterKind(); };
+struct M : CharacterKind { M(); ~M(); };
 struct O : M { void *x50; char x54[0xf38 - 0x54]; int xf38, xf3c; char pf40[4]; int xf44; int xf48; int xf4c, xf50, xf54, xf58;
     O(int k, int a); };
 struct CastorKind : O { char xf5c[3][0x218]; CastorKind(int k, int a, int); };
@@ -134,7 +134,7 @@ inline O::O(int k, int a) {
     strcat(buf, D_803197c0[k]);
     strcat(buf, ".CAS");
     p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (p) p = Skeleton_ctor(p, k, buf);
+    if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     x0 = p;
     strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
@@ -156,7 +156,7 @@ CastorKind::CastorKind(int k, int a, int) : O(k, a) {
     x34 = D_8031b100 + 0x20;
     x38 = D_8031b100 + 0x2c;
     x3c = D_8031b100 + 0x38;
-    __construct_array(xf5c, (void *)idx_8020c7f8, (void *)__dt__13Grid_8020d9e8Fv, 0x218, 3);
+    __construct_array(xf5c, (void *)__ct__7TextureFv, (void *)__dt__13Grid_8020d9e8Fv, 0x218, 3);
     nm = D_80318280[14];
     strcpy(buf3, nm);
     strcat(buf3, "spear0");

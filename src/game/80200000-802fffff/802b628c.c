@@ -9,7 +9,7 @@ extern R *sda13_m5bac;
 extern u8 sda13_m5b7c;
 extern Q *const sda2_m27a0;
 int OSDisableInterrupts(void);
-void fn_b_802b662c(void);
+void __GXFifoReadDisable(void);
 void __GXWriteFifoIntEnable(int, int);
 void PPCSync(void);
 void __GXWriteFifoIntReset(int, int);
@@ -18,7 +18,7 @@ void __GXFifoReadEnable(void);
 void OSRestoreInterrupts(int);
 void GXSetGPFifo(C *c) {
     int ie = OSDisableInterrupts();
-    fn_b_802b662c();
+    __GXFifoReadDisable();
     __GXWriteFifoIntEnable(0, 0);
     sda13_m5b84 = c;
     sda13_m5bac->h20 = c->w0;

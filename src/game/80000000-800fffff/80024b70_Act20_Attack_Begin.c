@@ -9,7 +9,7 @@ typedef struct PlayerProgress { Bits8 f0; Bits8 f1; char p2[0x108 - 2]; Track tr
 typedef struct { ActivityData base; char p10[0x3a - 0x10]; Bits8 f3a; } O;
 extern void ScoreCounters_SetAction(Track *, int);
 extern void Tactics_PostNote40000(void *, int, int);
-int Act20_Attack_Begin(O *o, int k) {
+int Pick__12Act20_AttackFi(O *o, int k) {
     if (!o->f3a.b4) {
         if (!o->base.owner->progress->f0.b5) {
             o->f3a.b2 = 0;

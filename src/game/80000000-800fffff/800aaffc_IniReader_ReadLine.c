@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { char p[0x10]; unsigned size; unsigned position; } St;
 typedef struct { char p[0x184]; int line; char p188[8]; St s; } O;
-extern void fn_8000a1c8(St *, char *);
+extern void get__10PackedFileFRc(St *, char *);
 void IniReader_ReadLine(O *o, char *buf, int n) {
     char *end;
     u8 got;
@@ -13,12 +13,12 @@ void IniReader_ReadLine(O *o, char *buf, int n) {
     end = buf + n;
     c = 0;
     while (o->s.position != o->s.size) {
-        fn_8000a1c8(&o->s, &c);
+        get__10PackedFileFRc(&o->s, &c);
         if (c == 0x3b) {
             o->line++;
             *buf = 0;
             while (o->s.position != o->s.size) {
-                fn_8000a1c8(&o->s, &c);
+                get__10PackedFileFRc(&o->s, &c);
                 if (c == 0xd || c == 0xa) break;
             }
         } else if (c == 0xd) {
@@ -27,7 +27,7 @@ void IniReader_ReadLine(O *o, char *buf, int n) {
                 *buf = 0;
                 return;
             }
-            fn_8000a1c8(&o->s, &c);
+            get__10PackedFileFRc(&o->s, &c);
             if (got) {
                 *buf = 0;
                 return;

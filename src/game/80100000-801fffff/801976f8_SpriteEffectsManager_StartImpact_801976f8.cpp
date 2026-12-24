@@ -11,9 +11,9 @@ struct Vec4 {
 /* seven bytes that the constructor spreads over the light (read at 0x8019d1dc..0x8019d1f4) */
 struct Shape { u8 byte[8]; };
 /* one light of an effect (constructor 0x8019d1c0, 0x2c bytes on the caller's stack) */
-class Light {
+class ImpactConfig {
 public:
-    Light(const Color &color, const Shape &shape, int kind, const Vec4 &place, float a, float b, float c);
+    ImpactConfig(const Color &color, const Shape &shape, int kind, const Vec4 &place, float a, float b, float c);
 private:
     float a, b, c;
     u8 shape[8];
@@ -23,19 +23,19 @@ private:
     int x28;
 };
 /* keeps the lights of one object */
-class LightList {
+class ImpactPool {
 public:
-    void Add(int slot, const Light &light);    /* 0x8019d66c */
+    void Add(int slot, const ImpactConfig &light);    /* 0x8019d66c */
 };
 struct Actor {
     char p0[0x1f6c];
-    LightList *lights;
+    ImpactPool *lights;
 };
 static const Color lightColor = { 0x35, 0x2c, 0x1a };
 static const Shape lightShape = { { 0, 8, 0, 8, 0, 0, 0, 0 } };
 extern "C" void SpriteEffectsManager_StartImpact_801976f8(Actor *actor, int slot, const Vec4 *place) {
-    LightList *lights = actor->lights;
+    ImpactPool *lights = actor->lights;
     if (lights) {
-        lights->Add(slot, Light(Color(lightColor), lightShape, 1, *place, 0.1f, 0.5f, 1.0f));
+        lights->Add(slot, ImpactConfig(Color(lightColor), lightShape, 1, *place, 0.1f, 0.5f, 1.0f));
     }
 }

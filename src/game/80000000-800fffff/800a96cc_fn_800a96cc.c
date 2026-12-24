@@ -9,7 +9,7 @@ typedef struct {
     u8 x3;
 } Object_800a96cc;
 
-void fn_800a96cc(Object_800a96cc *p) {
+void __ct__13Elem_800a96ccFv(Object_800a96cc *p) {
     p->x0 = 0;
     p->x1 = 0;
     p->x2 = 255;

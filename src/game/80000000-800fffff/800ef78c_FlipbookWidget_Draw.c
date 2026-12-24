@@ -76,7 +76,7 @@ extern G *sda_m74e0;
 extern f32 sda2_m6330;
 extern f32 sda2_m635c;
 extern void *V3_Set(L *, f32, f32, f32);
-extern E16 *SpriteBlock_GetVertices(E8 *);
+extern E16 *First__11SpriteBlockFv(E8 *);
 extern void fn_800ffb3c(E16 *, void *);
 extern void SpriteVertex_SetWidth(E16 *, u16);
 extern void SpriteVertex_SetHeight(E16 *, int);
@@ -98,10 +98,10 @@ void FlipbookWidget_Draw(O *o, O *other)
     return;
   p = (o == other) ? (o->alternate ? o->selected_alternate_image : o->selected_image) : (o->alternate ? o->alternate_image : o->image);
   s = (o == other) ? (o->alternate ? o->selected_alternate_sprite : o->selected_sprite) : (o->alternate ? o->alternate_sprite : o->sprite);
-  fn_800ffb3c(&SpriteBlock_GetVertices(&p->sheet->slots[s >> 4])[s & 0xf], V3_Set(&loc, (f32) (o->x + o->width / 2) / 65536.0f,
+  fn_800ffb3c(&First__11SpriteBlockFv(&p->sheet->slots[s >> 4])[s & 0xf], V3_Set(&loc, (f32) (o->x + o->width / 2) / 65536.0f,
                   sda_m74e0->y_scale * ((f32) (o->y + o->height / 2) / 65536.0f), sda2_m635c));
-  SpriteVertex_SetWidth(&SpriteBlock_GetVertices(&p->sheet->slots[s >> 4])[s & 0xf], o->width / 0x10000);
-  SpriteVertex_SetHeight(&SpriteBlock_GetVertices(&p->sheet->slots[s >> 4])[s & 0xf], ((f32) (o->height / 0x10000)) * sda_m74e0->y_scale);
+  SpriteVertex_SetWidth(&First__11SpriteBlockFv(&p->sheet->slots[s >> 4])[s & 0xf], o->width / 0x10000);
+  SpriteVertex_SetHeight(&First__11SpriteBlockFv(&p->sheet->slots[s >> 4])[s & 0xf], ((f32) (o->height / 0x10000)) * sda_m74e0->y_scale);
   y = p->v;
   x = p->u;
   SpriteUv_Set(&SpriteBlock_GetUvs(&p->sheet->slots[s >> 4])[s & 0xf], x, y, x + p->width - 1, y + p->height - 1);

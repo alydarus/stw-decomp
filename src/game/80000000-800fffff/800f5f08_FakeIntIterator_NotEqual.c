@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 u8 FakeIntIterator_Equal(s32, s32);
 
-s32 FakeIntIterator_NotEqual(s32 arg0, s32 arg1) {
+s32 ne__15FakeIntIteratorFRC15FakeIntIterator(s32 arg0, s32 arg1) {
     return FakeIntIterator_Equal(arg1, arg0) == 0;
 }

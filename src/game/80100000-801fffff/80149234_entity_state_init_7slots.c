@@ -8,7 +8,7 @@ struct Sy {
     s32 a30c[8]; s32 a32c[8]; s32 i34c; s32 i350; s32 i354;
 };
 void fn_80066840(void *);
-void fn_80149234(struct Sy *p) {
+void init__10D_8014904cFv(struct Sy *p) {
     s32 i;
     f32 z;
     p->i28 = 0; p->i34 = 0; p->i38 = 0;

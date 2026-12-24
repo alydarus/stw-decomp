@@ -12,7 +12,7 @@ typedef struct Kind_8031B168 {
 } Kind_8031B168;
 extern int Character_GetShadowMatrix(Character *, float *matrix, unsigned char *near);
 extern void fn_8020e0b4(Display *, void *bone_matrices, float *matrix, int near);
-void Kind_8031B168_DrawShadow(Kind_8031B168 *kind) {
+void DrawShadow__13Kind_8031B168Fv(Kind_8031B168 *kind) {
     unsigned char near;
     float matrix[19];
     if (kind->character && kind->character->flags233.b5) {

@@ -28,12 +28,12 @@ void fn_8015a14c(int, char *, int);
 }
 /* activity numbers of the two reactions */
 enum ReactionId { LIGHT = 0x22, HARD = 0x21 };
-struct HitBase : Activity {
-    virtual ~HitBase();
+struct CombatActivity : Activity {
+    virtual ~CombatActivity();
     char p10[8];
     Character *victim;
     char p1c[0x3c - 0x1c];
-    HitBase(Character *o, ReactionId id, Hit *h, const V4 *v);
+    CombatActivity(Character *o, int id, Character *h, const V4 *v);
     Character *Victim() const { return victim; }
 };
 /* 0.05 is the length of one animation frame */
@@ -51,7 +51,7 @@ static inline void loop(Character *o, int animation, float rate) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 static inline bool hard(int animation) { return (animation == 0x62 || animation == 0x64) ? true : false; }
-struct Act21_ShieldBash : HitBase {
+struct Act21_ShieldBash : CombatActivity {
     virtual ~Act21_ShieldBash();
     int isHard;
     Act21_ShieldBash(Character *o, Hit *h, const V4 *v, int animation, u8 flag);
@@ -68,7 +68,7 @@ struct Act21_ShieldBash : HitBase {
     }
 };
 Act21_ShieldBash::Act21_ShieldBash(Character *o, Hit *h, const V4 *v, int animation, u8 flag)
-    : HitBase(o, hard(animation) ? HARD : LIGHT, h, v) {
+    : CombatActivity(o, hard(animation) ? HARD : LIGHT, (Character *)h, v) {
     o->state30c.b1 = 1;
     o->state30c.b3 = 1;
     o->flags239.b4 = 0;

@@ -66,7 +66,7 @@ static inline void SetVtable(CharacterKind *kind, char *vtable) {
 
 extern char D_8031b6b0[], D_80316c4c[];    /* class tables: NemesisKind, CharacterKind */
 extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
-extern void fn_8020da30(SkinMesh *);       /* frees a mesh */
+extern void f__13Grid_8020d9e8Fv(SkinMesh *);       /* frees a mesh */
 extern void __dt__13Grid_8020d9e8Fv(SkinMesh *, int);  /* its destructor */
 extern void fn_80268d78(void *);           /* operator delete */
 extern void __dt__8SkeletonFv(void *, int);      /* ~Skeleton */
@@ -78,14 +78,14 @@ NemesisKind *NemesisKind_dtor(NemesisKind *kind, short release) {
     if (kind != 0) {
         SetVtable(&kind->base, D_8031b6b0);
         __dt__8SkeletonFv(kind->base.skeletons[0], 1);
-        fn_8020da30(&kind->standard);
+        f__13Grid_8020d9e8Fv(&kind->standard);
         Release__10X_8020e424Fv(&kind->textures);
-        fn_8020da30(&kind->shiney);
-        fn_8020da30(&kind->spear.standard);
-        fn_8020da30(&kind->spear.shiney);
-        fn_8020da30(&kind->spear.metallic);
-        fn_8020da30(shadow = &kind->spear.shadow);
-        fn_8020da30(second = &kind->spear.second);
+        f__13Grid_8020d9e8Fv(&kind->shiney);
+        f__13Grid_8020d9e8Fv(&kind->spear.standard);
+        f__13Grid_8020d9e8Fv(&kind->spear.shiney);
+        f__13Grid_8020d9e8Fv(&kind->spear.metallic);
+        f__13Grid_8020d9e8Fv(shadow = &kind->spear.shadow);
+        f__13Grid_8020d9e8Fv(second = &kind->spear.second);
         if (&kind->item != 0) {
             kind->item.vtable = D_80316cd0;
             if (&kind->item != 0) kind->item.vtable = D_80316cc4;

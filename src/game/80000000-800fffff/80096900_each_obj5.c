@@ -4,7 +4,7 @@
 
 void Character_UpdatePoseVariant2(void *);
 
-void fn_80096900(AresKind *kind) {
+void UpdateAll__8AresKindFv(AresKind *kind) {
     int i;
     if (kind->count != 0) {
         for (i = 0; i < 5; i++) {

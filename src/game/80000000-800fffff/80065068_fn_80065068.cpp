@@ -39,14 +39,14 @@ struct M44 {
     }
 };
 
-extern "C" void Array_Free_skeleton(struct T_804786e0 *);
+extern "C" void Clear__9ByteArrayFv(struct T_804786e0 *);
 extern "C" void fn_80268d78(void *);
 
 struct T_804786e0 {
     void *x0;
     int x4;
     T_804786e0() : x0(0), x4(0) {}
-    ~T_804786e0() { Array_Free_skeleton(this); }
+    ~T_804786e0() { Clear__9ByteArrayFv(this); }
 };
 
 struct T_804786e8 {

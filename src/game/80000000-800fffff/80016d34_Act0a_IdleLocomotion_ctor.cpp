@@ -1,4 +1,4 @@
-/* 80016d34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Act0a_IdleLocomotionFP5Owner; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* 80016d34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Act0a_IdleLocomotionFP9Character; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x803118cc of Act0a_IdleLocomotion (80017038, 8001715c), id 0xa. */
 /* Field names: character_generated.h; steer_radius_sq (80017e34: squared arrival distance); steer_turn, steer_yaw
    (800436a0: heading to steer and the wrapped turn); player_input (80044474); prev_pos_x (80045e44 keeps the place
@@ -12,7 +12,7 @@
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Tm { char d[0x10]; };
 struct V4 { float x, y, z, w; };
-struct Owner {
+struct Character {
     char p0[0x14]; V4 v; V4 v24; char pad[0x44 - 0x34]; unsigned char phys_enabled; char pad45[0x50 - 0x45]; float yaw; char scale[0x58 - 0x54]; float prev_pos_x, x5c, x60; char pad64[0xbc - 0x64];
     B8 *progress; struct C0 { char p[0x1d]; unsigned char b1d; } *power; char char_type[0xe0 - 0xc4];
     Tm tm; char pad2[0x188 - 0xf0]; char *skeleton; char *bone_matrices; char pad2b[0x194 - 0x190];
@@ -27,11 +27,11 @@ extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0();
-    Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
-static inline void Play(Owner *o, int anim, float start_t, int ahead) {
+static inline void Play(Character *o, int anim, float start_t, int ahead) {
     if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = anim;
     o->anim_time = start_t;
@@ -45,9 +45,9 @@ static inline void Play(Owner *o, int anim, float start_t, int ahead) {
     MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 /* the state is read again here in the original (lwz 0x1ac at 0x80016f68): a const-pointer accessor */
-static inline bool moving(const Owner *o) { return o->state != 0; }
-struct Act0a_IdleLocomotion : Activity { Act0a_IdleLocomotion(Owner *o); virtual void d0(); };
-Act0a_IdleLocomotion::Act0a_IdleLocomotion(Owner *o) : Activity(o, 10) {
+static inline bool moving(const Character *o) { return o->state != 0; }
+struct Act0a_IdleLocomotion : Activity { Act0a_IdleLocomotion(Character *o); virtual void d0(); };
+Act0a_IdleLocomotion::Act0a_IdleLocomotion(Character *o) : Activity(o, 10) {
     o->f30c.b5 = 1;
     f1 = 1;
     f2 = 1;
@@ -62,4 +62,4 @@ Act0a_IdleLocomotion::Act0a_IdleLocomotion(Owner *o) : Activity(o, 10) {
         }
     }
 }
-void use_d(Owner *o) { new Act0a_IdleLocomotion(o); }
+void use_d(Character *o) { new Act0a_IdleLocomotion(o); }

@@ -16,7 +16,7 @@ extern "C" void Light__5BurnsFP9Charactersfi(D *, Character *, s16, float, int);
 extern "C" void Burns_StartGassed(D *, Character *, s16, float, int);
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void Activities_StartFallLoop(Bits8 *);
-extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, int);
+extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
 extern "C" void Entity_trigger_target(O *, int);
 extern "C" void fn_802512b4(O *o, int a);
 static inline void kill(Character *e) {

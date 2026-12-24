@@ -38,7 +38,7 @@ struct O;
 struct Ctx;
 extern "C" {
 void fn_8006b7dc(void *, u32, const char *);
-void IndexArray_Free(void *);
+void Free__10IndexArrayFv(void *);
 void PfLinkers_alloc(void *, u32, const char *);
 Ent *fn_80269470(O *, Ctx *);
 Ent *fn_80269478(O *, Ctx *);
@@ -233,7 +233,7 @@ void BallistaArray_Init(void *, int);
 void EntityPointerArray_Alloc(void *, int, const char *);
 void fn_802050f0(char *, float *);
 void PointLights_alloc(char *, int, int);
-void fn_80205df0(char *, const char *);
+void Mark__7LoadLogFPCc(char *, const char *);
 void ActiveCharacters_AddKind(char *, u32, int);
 int sprintf(char *, const char *, ...);
 void ActiveCharacters_Alloc(char *, int, int);
@@ -261,7 +261,7 @@ struct O { char p0[8]; u8 x8; char p9[3]; Ent **xc; char p10[8]; int *types; cha
 struct Vec {
     int *data; u32 n;
     Vec() : data(0), n(0) {}
-    ~Vec() { IndexArray_Free(this); }
+    ~Vec() { Free__10IndexArrayFv(this); }
     void fill(const int &x) { for (u32 i = 0; i < n; i++) data[i] = x; }
 };
 struct Box {
@@ -525,7 +525,7 @@ extern "C" void EntityManager_LoadPassOne(O *p, Src *s)
         Ent *t = p->xc[i];
         if (t && t->xc) t->xc = (int)p->xc[t->xc];
     }
-    fn_80205df0(D_803d843c, "after creating all entities");
+    Mark__7LoadLogFPCc(D_803d843c, "after creating all entities");
     {
         int total = 0; int x; int cnt = 0; int k;
         int *d3 = ctx.v3.data; int *d2 = ctx.v2.data; int *d1 = ctx.v1.data; int *d0 = ctx.v0.data;
@@ -541,20 +541,20 @@ extern "C" void EntityManager_LoadPassOne(O *p, Src *s)
                 ActiveCharacters_AddKind(D_80358f58, i, n);
                 k++;
                 sprintf(buf1, "after loading models & anims for %d of %d - type %s", k, cnt, D_8031ca1c[i]);
-                fn_80205df0(D_803d843c, buf1);
+                Mark__7LoadLogFPCc(D_803d843c, buf1);
             }
         }
         ActiveCharacters_AddKind(D_80358f58, 0x16, 0xaa);
         sprintf(buf2, "after loading models & anims for STONE_CHARACTER");
-        fn_80205df0(D_803d843c, buf2);
+        Mark__7LoadLogFPCc(D_803d843c, buf2);
         ActiveCharacters_Alloc(D_80358f58, total, x);
     }
-    fn_80205df0(D_803d843c, "after initialising ACTIVE_CHARACTERS");
+    Mark__7LoadLogFPCc(D_803d843c, "after initialising ACTIVE_CHARACTERS");
     fn_8017a848(p->pickup_manager, ctx.x250);
     fn_800ab43c(D_8038ca98);
     AllianceGroups_ResetLimits(D_8038ca98);
     SquadList_alloc(D_803a8674, ctx.squads, "squad list");
-    fn_80205df0(D_803d843c, "after creating squads");
+    Mark__7LoadLogFPCc(D_803d843c, "after creating squads");
     {
         u32 b; u32 a; Cell (*g)[40] = sda13_m7538;
         for (a = 0; a < 40; a++) {
@@ -562,9 +562,9 @@ extern "C" void EntityManager_LoadPassOne(O *p, Src *s)
             for (b = 0; b < 40; b++) GridElement_resolve_entities(&r[b]);
         }
     }
-    fn_80205df0(D_803d843c, "before initialising particle manager");
+    Mark__7LoadLogFPCc(D_803d843c, "before initialising particle manager");
     EntityManager_LoadEffects(p);
-    fn_80205df0(D_803d843c, "after initialising particle manager");
+    Mark__7LoadLogFPCc(D_803d843c, "after initialising particle manager");
     if (ctx.ladders) fn_8006b7dc(p->ladder_handles, ctx.ladders, "ladder handles");
     if (ctx.linkers) PfLinkers_alloc(p->pf_linkers, ctx.linkers, "pf linkers");
     if (sda13_m6030) fn_8028ecd4();

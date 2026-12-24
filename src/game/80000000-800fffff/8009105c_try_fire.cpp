@@ -35,7 +35,7 @@ static inline void fire(O8009105c *o, int kind) {
     TheSpartanKind_SelectHeldModels(o, kind, &a, &b);
 }
 
-void try_fire(O8009105c *o) {
+void vf5c__14TheSpartanKindFv(O8009105c *o) {
     Character *c = o->x5454;
 
     if (c && c->progress->x10 > 0.0f && c->flags233.b5) {

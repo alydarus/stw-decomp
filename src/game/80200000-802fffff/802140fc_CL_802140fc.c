@@ -5,7 +5,7 @@ extern struct DD D_80359ce0;
 struct R { int a, b; };
 struct R *Table_get_word(void *, int);
 struct E { int p0; int a; int b; char p0c[8]; u8 f14; char pad[0x3f]; };
-void fn_802140fc(struct E *t, int a) {
+void init__13Elem_802140fcFi(struct E *t, int a) {
     int i;
     struct R *r;
     t->p0 = a;

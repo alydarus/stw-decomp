@@ -496,13 +496,13 @@ struct Emitter54 {
     char p50[4];
     Emitter54();
 };
-struct Emitter2c {
+struct Elem_80161d00 {
     int x0;
     f32 x4, x8, xc;
     char p10[4];
     f32 x14, x18;
     char p1c[0x10];
-    Emitter2c();
+    Elem_80161d00();
 };
 struct EmitterAc {
     char p0[0x20];
@@ -522,23 +522,23 @@ struct Emitters {
     V2 x34[4];
     char p54[0xe8 - 0x54];
     Emitter54 xe8[100];
-    Emitter2c x21b8[30];
+    Elem_80161d00 x21b8[30];
     EmitterAc x26e0[81];
     Link x5d4c[30];
     Link x5f2c[30];
     char p610c[0x6184 - 0x610c];
 };
 
-struct Slot10 {
+struct Elem_80161c44 {
     u8 x0;
     int x4, x8;
     u16 xc;
-    Slot10();
+    Elem_80161c44();
 };
 struct Music {
     Table<SoundA> a;
     Table<SoundC> c;
-    Slot10 x10[0x90];
+    Elem_80161c44 x10[0x90];
     int x910, x914;
     Music() : a(0x90, 1), c(0x90, 1)
     {
@@ -560,33 +560,33 @@ struct ItemK;
 struct ItemL;
 struct ItemM;
 struct ItemN;
-struct Sound38 {
+struct Elem_801609ac {
     List< Node<ItemJ> > x0;
     char p8[0x30];
-    Sound38();
+    Elem_801609ac();
 };
-struct Sound2c {
+struct Elem_80160958 {
     List< Node<ItemK> > x0;
     char p8[0x24];
-    Sound2c();
+    Elem_80160958();
 };
-struct Sound44 {
+struct Elem_80160830 {
     char p0[8];
     List< Node<ItemL> > x8;
     char p10[0x34];
-    Sound44();
+    Elem_80160830();
 };
-struct Sound34 {
+struct Elem_801607d8 {
     int x0;
     List< Node<ItemM> > x4;
     char pc[0x28];
-    Sound34();
+    Elem_801607d8();
 };
-struct Sound30 {
+struct Elem_80160778 {
     char p0[8];
     List< Node<ItemN> > x8;
     char p10[0x20];
-    Sound30();
+    Elem_80160778();
 };
 
 static H16 sda_m6e80(0x7fff);
@@ -643,8 +643,8 @@ char D_803afdf4[0x14];
 char D_803afe08[0x28];
 Fade D_803afe30[2];
 List< Node<ItemI> > sda_m6c90;
-Sound38 D_803afe68[400];
-Sound2c D_803b55f4[50];
-Sound44 D_803b5e98[580];
-Sound34 D_803bf8b4[100];
-Sound30 D_803c0d10[70];
+Elem_801609ac D_803afe68[400];
+Elem_80160958 D_803b55f4[50];
+Elem_80160830 D_803b5e98[580];
+Elem_801607d8 D_803bf8b4[100];
+Elem_80160778 D_803c0d10[70];

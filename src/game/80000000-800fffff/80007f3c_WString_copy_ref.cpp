@@ -5,11 +5,11 @@
 typedef unsigned short u16;
 struct StringData { u16 refs; };
 struct StringNode { StringData *data; };
-struct WString { StringNode *node; WString(); };
-extern "C" WString *sda13_m7860;    /* the shared empty string */
+struct UNI_STRING { StringNode *node; UNI_STRING(); };
+extern "C" UNI_STRING *sda13_m7860;    /* the shared empty string */
 extern "C" StringNode *WString_AllocHandle();
-extern "C" void WString_MakeUnique(WString *);
-WString::WString() {
+extern "C" void WString_MakeUnique(UNI_STRING *);
+UNI_STRING::UNI_STRING() {
     node = WString_AllocHandle();
     node->data = sda13_m7860->node->data;
     node->data->refs++;

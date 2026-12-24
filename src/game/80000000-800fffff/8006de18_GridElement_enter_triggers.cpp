@@ -11,8 +11,8 @@
 using namespace trigger_volumes;
 
 
-extern "C" void GridElement_enter_triggers(Volumes *v, B *m);
-void GridElement_enter_triggers(Volumes *v, B *m)
+extern "C" void GridElement_enter_triggers(Volumes *v, Character *m);
+void GridElement_enter_triggers(Volumes *v, Character *m)
 {
     Box *b;
     u32 box_index;

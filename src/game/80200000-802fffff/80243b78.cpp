@@ -62,9 +62,9 @@ struct E { char p[0x1a4]; Falloff falloff; char vectors[0x240 - 0x1b0]; char dir
 struct O { char p0[4]; u8 x4; char p5[3]; int capacity; int count; E *items; E **active; char blocks[0x34 - 0x18]; Blk startups[15]; Blk *startup[15]; Ent sprite; };
 extern "C" {
 void Close__10PackedFileFv(PackedFile *);
-void fn_80007d68(Str *, const char *);
-char *fn_80008ab0(Str *);
-void WString_dtor(Str *, int);
+void __ct__10UNI_STRINGFPCc(Str *, const char *);
+char *c_str__10UNI_STRINGFv(Str *);
+void __dt__10UNI_STRINGFv(Str *, int);
 char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void *);
@@ -142,9 +142,9 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
             strcpy(path, sda_m7c10);
             strcat(path, names[k]);
             PackedFile file;
-            fn_80007d68(&tmp, path);
-            file.OpenRead(fn_80008ab0(&tmp));
-            WString_dtor(&tmp, -1);
+            __ct__10UNI_STRINGFPCc(&tmp, path);
+            file.OpenRead(c_str__10UNI_STRINGFv(&tmp));
+            __dt__10UNI_STRINGFv(&tmp, -1);
             if (file.Ok()) {
                 Blk *b;
                 int j;

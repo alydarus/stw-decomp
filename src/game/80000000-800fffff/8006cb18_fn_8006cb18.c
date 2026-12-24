@@ -37,7 +37,7 @@ typedef struct {
     u8 x10c;
 } Object_8006cb18;
 
-void fn_8006cb18(Object_8006cb18 *p) {
+void __ct__5WorldFv(Object_8006cb18 *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x28 = 0;

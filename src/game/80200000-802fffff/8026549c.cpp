@@ -30,11 +30,11 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = { "s_cache/" };
 extern "C" void *CopyBytes(void *, const void *, u32);
 /* a text; the characters live elsewhere */
-struct String {
+struct UNI_STRING {
     char *text;
-    String(const char *);
-    ~String();
-    char *Text();
+    UNI_STRING(const char *);
+    ~UNI_STRING();
+    char *c_str();
 };
 /* the block of memory through which a file is read */
 struct FileBlock {
@@ -55,7 +55,7 @@ struct PackedFile : FileBlock {
     virtual u8 IsOpen();
     virtual void v4();
     virtual u32 Fetch(void *to, u32 bytes);
-    u8 Use(const char *name) { return Open(String(name).Text(), 0); }
+    u8 Use(const char *name) { return Open(UNI_STRING(name).c_str(), 0); }
     u8 IsReady() { return IsOpen(); }
     u32 Length() const { return end - begin; }
     u32 Read(void *to, u32 bytes) {

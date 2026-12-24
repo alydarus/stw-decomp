@@ -23,9 +23,9 @@ extern "C" void strcat(char *, const char *);
 extern "C" void __ct__10PackedFileFv(F *);
 extern "C" void Close__10PackedFileFv(F *);
 extern "C" void __dt__10PackedFileFv(F *, int);
-extern "C" void fn_80007d68(Str *, char *);
-extern "C" char *fn_80008ab0(Str *);
-extern "C" void WString_dtor(Str *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(Str *, char *);
+extern "C" char *c_str__10UNI_STRINGFv(Str *);
+extern "C" void __dt__10UNI_STRINGFv(Str *, int);
 extern "C" int sscanf(char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f48f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -115,9 +115,9 @@ extern "C" u8 Parser_ReadTextureInfo(void *self, char *name, S *out) {
     ok = 0;
     __ct__10PackedFileFv((F *)fb);
     *(char **)&fb[7] = D_80311618;
-    fn_80007d68(&s, path);
-    r = ((F *)fb)->open(fn_80008ab0(&s), 0);
-    WString_dtor(&s, -1);
+    __ct__10UNI_STRINGFPCc(&s, path);
+    r = ((F *)fb)->open(c_str__10UNI_STRINGFv(&s), 0);
+    __dt__10UNI_STRINGFv(&s, -1);
     if (r) {
         q = line;
         while ((*q = c = getc_((F *)fb)) != '\n') q++;

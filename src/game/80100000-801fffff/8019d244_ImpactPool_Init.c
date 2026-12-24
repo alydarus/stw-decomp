@@ -13,7 +13,7 @@ typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; char *x8; void **xc; char
 extern const K sda2_m5340;
 extern char D_8032e920[];
 extern void ImpactEffect_ctor(void);
-extern void ImpactEffect_dtor(void);
+extern void __dt__12ImpactEffectFv(void);
 extern int stricmp(int, char *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
@@ -76,11 +76,11 @@ void ImpactPool_Init(O *o, u16 key, const Cfg *cfg) {
     o->x48 = (u32)(o->x4 * 16 + 15) >> 4;
     n = o->x4;
     if (o->x8) {
-        __destroy_new_array(o->x8, ImpactEffect_dtor);
+        __destroy_new_array(o->x8, __dt__12ImpactEffectFv);
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(fn_80268b30(n * 0x3dc + 0x10, D_8032e920, "GC_HW2_Release_Prefix.h", 0x38, 4), ImpactEffect_ctor, ImpactEffect_dtor, 0x3dc, n);
+        o->x8 = __construct_new_array(fn_80268b30(n * 0x3dc + 0x10, D_8032e920, "GC_HW2_Release_Prefix.h", 0x38, 4), ImpactEffect_ctor, __dt__12ImpactEffectFv, 0x3dc, n);
     }
     n2 = o->x4;
     if (o->xc) {

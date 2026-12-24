@@ -8,10 +8,10 @@ typedef struct StringList {
     unsigned int count;
 } StringList;
 
-unsigned int StringList_Count(const StringList *list) {
+unsigned int cnt__10StringListCFv(const StringList *list) {
     const StringList *next = list->next;
     if (next && next->count) {
-        unsigned int rest = StringList_Count(next);
+        unsigned int rest = cnt__10StringListCFv(next);
         return list->count + rest;
     }
     return list->count;

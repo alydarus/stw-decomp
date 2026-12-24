@@ -4,16 +4,16 @@
 #include "match/ctx.h"
 
 extern "C" void fn_800f43c4(void *);
-struct String {
+struct UNI_STRING {
     char *text;
-    ~String();    /* 0x80007fb4 */
+    ~UNI_STRING();    /* 0x80007fb4 */
 };
 struct MenuItemList {
     int x0[5];
     ~MenuItemList();    /* 0x800fff8c */
 };
 struct MenuItems {
-    String name;
+    UNI_STRING name;
     MenuItemList items;
     virtual ~MenuItems();
     void operator delete(void *p) { fn_800f43c4(p); }

@@ -10,7 +10,7 @@ typedef struct Skeleton { char p[0xc]; C *anim_data[1]; } Skeleton;
 typedef struct { char p[0x2c]; Character *host; char p30[0x60 - 0x30]; float until; } O;
 typedef struct { float now; float step; char p[8]; } DT;
 extern DT D_80360434;
-void fn_8012f01c(O *o, Character *b) {
+void Face__11BlockModuleFP9Character(O *o, Character *b) {
     C *c, *c2;
     Character *a = o->host;
     float d1, d2;

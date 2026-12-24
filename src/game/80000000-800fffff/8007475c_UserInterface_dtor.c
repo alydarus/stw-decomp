@@ -17,7 +17,7 @@ typedef struct UserInterface {
     char x1c54[4];
 } UserInterface;
 extern char __dt__13Slot_800d874cFv[];
-void PageArray_Free(char *);
+void Free__9PageArrayFv(char *);
 void __dt__5ScoreFv(char *, s32);
 void __dt__4PageFv(char *, s32);
 void fn_800c3194(char *, s32);
@@ -34,7 +34,7 @@ UserInterface *UserInterface_dtor(UserInterface *ui, s16 del) {
 
     if (ui != 0) {
         if (ui->x1c54 != 0) {
-            PageArray_Free(ui->x1c54);
+            Free__9PageArrayFv(ui->x1c54);
         }
         RoundTimer_dtor(ui->x1c44, -1);
         __dt__8TextListFv(ui->xcd4, -1);

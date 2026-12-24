@@ -4,13 +4,13 @@
 extern "C" void fn_800f43c4(void *);
 
 typedef unsigned char u8;
-struct String {
+struct UNI_STRING {
     char *text;
-    ~String();    /* 0x80007fb4 */
+    ~UNI_STRING();    /* 0x80007fb4 */
 };
 /* a switch of the menu, vtable 0x80323220 */
 struct FakeBool {
-    String name;
+    UNI_STRING name;
     u8 value;
     int key;
     ~FakeBool();

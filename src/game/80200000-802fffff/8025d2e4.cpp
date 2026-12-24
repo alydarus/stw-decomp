@@ -39,13 +39,14 @@ struct CharacterCalls {
 struct Pl { char pad[0xc8]; Character *c8; };
 extern Pl *sda13_m62a8;
 extern unsigned char sda13_m627a;
+struct TargetModule; struct SteeringHelper;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP v0; FP z; FP v1; FP v2; FP v3; int n;
     A_8031cd00() { v0 = fn_8026041c; z = fn_802603fc; v1 = fn_802603dc; v2 = fn_802603bc; v3 = fn_8026039c; n = 16; } };
-struct B_8031ccf0 : A_8031cd00 { int p20; int a24; int a28; Character *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
-    B_8031ccf0(int a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
-struct C_8033e1b0 : B_8031ccf0 { float m44; char pad48[4]; float m4c; int m50; char pad54[4]; int m58, m5c, m60, m64; void *arr68[5]; Bits8 v7c; char pad7d[3]; int m80;
-    C_8033e1b0(int a, Character *b, int c, int d); virtual ~C_8033e1b0(); };
-C_8033e1b0::C_8033e1b0(int a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
+    B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
+struct AresSpecialModule : B_8031ccf0 { float m44; char pad48[4]; float m4c; int m50; char pad54[4]; int m58, m5c, m60, m64; void *arr68[5]; Bits8 v7c; char pad7d[3]; int m80;
+    AresSpecialModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~AresSpecialModule(); };
+AresSpecialModule::AresSpecialModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
     sda13_m627a++;
     m4c = -1.0f;
     static float s0 = 0.15f;

@@ -22,7 +22,7 @@ extern void LoadingBar_Init(void);
 extern void fn_80007678(int);
 extern void WString_TrimHandles(int);
 extern void SetScreen__4GameFii5Color(Gfx *, int, int, Col);
-extern void *fn_800ff5f0(void *);
+extern void *Pad__5InputFv(void *);
 extern f32 StickX__9PadReaderFv(void *);
 extern f32 StickY__9PadReaderFv(void *);
 extern V4 *V3_Set(V4 *, f32, f32, f32);
@@ -84,8 +84,8 @@ void Frontend_open_section(Fe *fe) {
     sda_m74e0 = fe;
     fe->xa4 = 0;
     fe->xd5 = 0;
-    fe->xcc = StickX__9PadReaderFv(fn_800ff5f0(D_80365d8c.x8));
-    fe->xd0 = StickY__9PadReaderFv(fn_800ff5f0(D_80365d8c.x8));
+    fe->xcc = StickX__9PadReaderFv(Pad__5InputFv(D_80365d8c.x8));
+    fe->xd0 = StickY__9PadReaderFv(Pad__5InputFv(D_80365d8c.x8));
     MainCamera_SetEye(&D_80365d8c, V3_Set(&v1, 0.0f, 0.0f, 0.0f));
     MainCamera_SetTarget(&D_80365d8c, V3_Set(&v2, 0.0f, 0.0f, 1.0f));
     LevelPak_LoadForPath(Level_GetPath(fe));
@@ -109,7 +109,7 @@ void Frontend_open_section(Fe *fe) {
     fe->xac = Renderer_LoadMaterials(&D_80365d8c, b1, b2, b3, 1);
     fn_8007fc34(D_80365d8c.xcc);
     fn_800dfb4c(D_8038d9e0);
-    fn_800ff250(fn_800ff5f0(D_80365d8c.x8));
+    fn_800ff250(Pad__5InputFv(D_80365d8c.x8));
     p = __nw__FUl(0x778);
     if (p) p = __ct__1OFPc(p, fn_800f434c(fe));
     fe->xa8 = p;

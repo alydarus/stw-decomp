@@ -30,7 +30,7 @@ extern "C" int *Table_get_word(void *, int);
 extern "C" void Entity_set_enabled(O *, int);
 extern "C" void fn_8017940c(O *, u32, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
-extern "C" void fn_8017826c(O *o, Def d) {
+extern "C" void init__6PickupFP4Desc(O *o, Def d) {
     o->type = d.type;
     o->f[0] = d.f[0];
     o->f[1] = d.f[1];

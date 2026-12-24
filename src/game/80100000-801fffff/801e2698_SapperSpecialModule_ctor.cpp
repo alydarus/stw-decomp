@@ -14,6 +14,6 @@ struct B_8031ccf0 : A_8031cd00, M {
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
     virtual ~B_8031ccf0();
 };
-struct S { S(Character *, Character *, TargetModule *, SteeringHelper *); };
-struct SapperSpecialModule : B_8031ccf0 { S s; SapperSpecialModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~SapperSpecialModule(); };
-SapperSpecialModule::SapperSpecialModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d), s(b, b, c, d) { priority = 0; }
+struct RangeTask { RangeTask(void *); };
+struct SapperSpecialModule : B_8031ccf0 { RangeTask s; SapperSpecialModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~SapperSpecialModule(); };
+SapperSpecialModule::SapperSpecialModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d), s(b) { priority = 0; }

@@ -5,20 +5,20 @@
 #pragma exceptions off
 typedef unsigned short u16;
 struct Ch { u16 c; Ch(u16 x) : c(x) {} };
-struct Str {
+struct UNI_STRING {
     void *b;
-    Str();
+    UNI_STRING();
+    UNI_STRING(const UNI_STRING &o, int s, u16 n);
     u16 len() const;
-    Ch at(int i) const;
-    Str sub(int s, u16 n) const;
+    Ch at(u16 i) const;
     bool toInt(int *v) const;
-    ~Str();
+    ~UNI_STRING();
 };
 static inline bool isdig(const Ch &c) { return c.c >= '0' && c.c <= '9'; }
-static inline bool parse(const Str *s, int *out) {
+static inline bool parse(const UNI_STRING *s, int *out) {
     if ((unsigned)s->at(0).c == '-') {
         int n;
-        bool ok = s->sub(1, s->len() - 1).toInt(&n);
+        bool ok = UNI_STRING(*s, 1, s->len() - 1).toInt(&n);
         if (ok) { *out = -n; return true; }
     } else {
         int n;
@@ -26,7 +26,7 @@ static inline bool parse(const Str *s, int *out) {
     }
     return false;
 }
-extern "C" int fn_80106488(const Str *s) {
+extern "C" int fn_80106488(const UNI_STRING *s) {
     int v = -1;
     if (s->len() >= 1 && s->len() <= 3 && isdig(s->at(0)) && (s->len() < 2 || isdig(s->at(1))) && (s->len() < 3 || isdig(s->at(2)))
         && parse(s, &v) && v >= 0 && v <= 0xff) return v;

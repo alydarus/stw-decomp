@@ -42,7 +42,7 @@ extern double atan2(double, double);
 extern float fabsf_ptr(float *);
 extern void Character_RumbleLong(void *);
 extern u8 sda_m724a;
-void Activity_ArrowDeath_Start(P *p, V3 *pos, int mode) {
+void init__19Activity_ArrowDeathFPvi(P *p, V3 *pos, int mode) {
     float ang;
     u8 go;
     float n;

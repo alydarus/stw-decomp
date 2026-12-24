@@ -10,7 +10,7 @@ extern char D_80331764[];
 typedef void (*FP)();
 void fn_8013c7f8(CrassusTacticalModule *, CombatManager *, Character *, TargetModule *, SteeringHelper *, int, FP, FP, FP, FP, FP);
 void CrassusTacticalModule_init(CrassusTacticalModule *);
-CrassusTacticalModule *__ct__21CrassusTacticalModuleFP13CombatManagerP9Characterii(CrassusTacticalModule *m, CombatManager *manager, Character *host, TargetModule *navigator, SteeringHelper *steering) {
+CrassusTacticalModule *__ct__21CrassusTacticalModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper(CrassusTacticalModule *m, CombatManager *manager, Character *host, TargetModule *navigator, SteeringHelper *steering) {
     fn_8013c7f8(m, manager, host, navigator, steering, 20, fn_801e2c64, CrassusTacticalModule_act_handler, CrassusTacticalModule_update_handler, fn_801e2c04, CrassusTacticalModule_stop_handler);
     m->base.tactical.base.vtbl = D_80331764;
     CrassusTacticalModule_init(m);

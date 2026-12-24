@@ -11,12 +11,14 @@ struct Character;
 /* the running activity is built in the slot itself, its owner stands behind it */
 extern "C" void fn_80022bb8(ActivitySlot *, int);
 /* constructor: 8001c0b0 */
-struct Activity_8001c0b0 : Activity {
-    Activity_8001c0b0(Character *owner, int a, int b, int c, f32 t);
-    virtual ~Activity_8001c0b0();
+struct Own;
+struct Obj;
+struct Act68_PullLever : Activity {
+    Act68_PullLever(Character *owner, int a, const V4 &b, Obj *c, float t);
+    virtual ~Act68_PullLever();
 };
-extern "C" void Activities_StartPullLever(ActivitySlot *slot, int a, int b, int c, f32 t) {
+extern "C" void Activities_StartPullLever(ActivitySlot *slot, int a, const V4 *b, Obj *c, f32 t) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_8001c0b0(slot->character, a, b, c, t);
+    new (slot->storage) Act68_PullLever(slot->character, a, *b, c, t);
     fn_80022bb8(slot, 0);
 }

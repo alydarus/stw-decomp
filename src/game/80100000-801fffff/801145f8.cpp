@@ -34,8 +34,8 @@ template <class T> struct Pool {
         return next->alloc();
     }
 };
-struct WString { int x; WString(); ~WString(); };
+struct UNI_STRING { int x; UNI_STRING(); ~UNI_STRING(); };
 
-struct E_8011200c { WString s; WString t; unsigned short x8; signed char xa; int xc; E_8011200c() : x8(0), xa(-1), xc(0) {} };
+struct E_8011200c { UNI_STRING s; UNI_STRING t; unsigned short x8; signed char xa; int xc; E_8011200c() : x8(0), xa(-1), xc(0) {} };
 /* one caller, so that the compiler writes the member function out */
 E_8011200c *Use(Pool<E_8011200c> *p) { return p->alloc(); }

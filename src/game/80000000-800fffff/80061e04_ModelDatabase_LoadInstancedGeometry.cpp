@@ -23,7 +23,7 @@ struct PackedFile {
     virtual void v20();
     virtual void refill();
 };
-struct Str { Str(char *); ~Str(); char *c_str(); int x0; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 typedef struct Ext { int a, b, c; } Ext;
 typedef struct V3 { f32 x, y, z; } V3;
 struct V4 : V3 { f32 w; };
@@ -91,7 +91,7 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
     strcat(full, (char *)&ext);
     PackedFile st;
     {
-        Str nm(full);
+        UNI_STRING nm(full);
         ok = vopen(&st, nm.c_str());
     }
     if (!ok) return;

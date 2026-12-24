@@ -21,11 +21,11 @@ struct Arr {
 extern char D_8033cb58[];
 extern char D_8030a650[];
 extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
-extern "C" void fn_80160a00(void *, int);
+extern "C" void __ct__4LinkFv(void *, int);
 
 extern "C" void entity_classes_torch_new_80235768(Arr *a, u32 n, const char *)
 {
     a->x0 = (Element_80235768 *)__construct_new_array(fn_80268b30(n * sizeof(Element_80235768) + 0x10, D_8033cb58, D_8030a650 + 0x26f, 0x38, 4),
-                                           reinterpret_cast<ConstructorDestructor>(fn_80160a00), 0, sizeof(Element_80235768), n);
+                                           reinterpret_cast<ConstructorDestructor>(__ct__4LinkFv), 0, sizeof(Element_80235768), n);
     a->x4 = n;
 }

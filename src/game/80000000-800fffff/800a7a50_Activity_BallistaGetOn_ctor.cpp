@@ -7,8 +7,9 @@ struct Activity_BallistaGetOn : Activity {
     Character *x10;
     virtual void d0();
     Activity_BallistaGetOn(Character *o, Character *x);
-    void set(V4 *);
 };
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Activity_BallistaGetOn *, const V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Activity_BallistaGetOn *, const V4 *);
 Activity_BallistaGetOn::Activity_BallistaGetOn(Character *o, Character *x) : Activity(o, 0xb9) {
     o->state30c.b6 = 1;
     byte().hi.b2 = 0;
@@ -20,7 +21,7 @@ Activity_BallistaGetOn::Activity_BallistaGetOn(Character *o, Character *x) : Act
     o->flags236.b6 = 1;
     {
         V4 t; t.x = x10->anim.bounds_lo.y; t.y = x10->anim.bounds_lo.z; t.z = x10->anim.bounds_lo.w; t.w = x10->anim.bounds_hi.x;
-        set(&t);
+        SetMoveGoal__8ActivityFRC4Vec4(this, &t);
     }
     {
         float a = x10->anim.matrix.m[3][3];

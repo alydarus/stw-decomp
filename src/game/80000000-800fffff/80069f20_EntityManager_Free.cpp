@@ -24,7 +24,7 @@ void Entity_remove_from_update_list(N *);
 void fn_8028f0a0(char *);
 void Checkpoints_free(O *);
 void EntityPointerArray_Free(void *);
-void IndexArray_Free(void *);
+void Free__10IndexArrayFv(void *);
 void PfLinkers_free(void *);
 void fn_80146250(void *);
 void EntityArray_free(void *);
@@ -56,7 +56,7 @@ extern "C" void EntityManager_Free(O *o) {
     Checkpoints_free(o);
     EntityPointerArray_Free(o->scripted_masters);
     EntityPointerArray_Free(o->masters);
-    IndexArray_Free(o->ladder_handles);
+    Free__10IndexArrayFv(o->ladder_handles);
     PfLinkers_free(o->pf_linkers);
     fn_80146250(D_803a8674);
     {

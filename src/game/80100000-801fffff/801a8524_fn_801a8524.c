@@ -15,7 +15,7 @@ typedef struct {
     u8 x18;
 } Object_801a8524;
 
-void fn_801a8524(Object_801a8524 *p) {
+void __ct__6SampleFv(Object_801a8524 *p) {
     p->x0 = 0.0f;
     p->x4 = 0.0f;
     p->x8 = 0.0f;

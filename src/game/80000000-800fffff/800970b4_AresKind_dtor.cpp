@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef float f32;
 extern "C" void fn_80268d78(void *);
 extern "C" void Release__10X_8020e424Fv(void *);
-extern "C" void fn_8020da30(void *);
+extern "C" void f__13Grid_8020d9e8Fv(void *);
 extern "C" void fn_80258328(void);    /* frees the band that 802582cc makes */
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct Character;
@@ -33,7 +33,7 @@ struct Texture {
 };
 struct Grid_8020d9e8 {
     char p0[0x218];
-    void Free() { fn_8020da30(this); }
+    void Free() { f__13Grid_8020d9e8Fv(this); }
     ~Grid_8020d9e8();
 };
 typedef Grid_8020d9e8 Mesh;    /* the class name is the one 8020d9e8 is defined with */

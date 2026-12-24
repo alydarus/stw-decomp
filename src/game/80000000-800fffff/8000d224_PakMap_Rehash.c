@@ -9,9 +9,9 @@ typedef struct { E *p; } H;
 extern char D_803115d0[];
 extern char D_802df550[];
 extern E *fn_80268b30(u32, void *, char *, int, int);
-extern void PakMap_Insert(O *, E *, u32 *);
+extern void insert__6PakMapFRC3KeyRC5Where(O *, E *, u32 *);
 extern void OwnedBuffer_dtor(H *);
-void PakMap_Rehash(O *o, u32 n) {
+void resize__6PakMapFUi(O *o, u32 n) {
     H h;
     E *end;
     E *p;
@@ -29,7 +29,7 @@ void PakMap_Rehash(O *o, u32 n) {
         if (e) e->x0 = o->empty;
     }
     for (; p != end; p++) {
-        if (p->x0 != o->empty && p->x0 != o->deleted) PakMap_Insert(o, p, &p->x4);
+        if (p->x0 != o->empty && p->x0 != o->deleted) insert__6PakMapFRC3KeyRC5Where(o, p, &p->x4);
     }
     OwnedBuffer_dtor(&h);
 }

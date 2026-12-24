@@ -1,4 +1,4 @@
-/* 8001c0b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15Act68_PullLeverFP3OwniRC2V4P3Objf */
+/* 8001c0b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15Act68_PullLeverFP9CharacteriRC2V4P3Objf */
 /* Field names: character_generated.h; impact_time, offset_z (AnimMeta_parse 8003def8). */
 //CPP
 #include "match/ctx.h"
@@ -29,7 +29,7 @@ extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void Grid_DropPointToFloor(void *, V4 *);
 extern "C" void *sda_m7538;
-struct Own {
+struct Character {
     virtual void s0();
     virtual void s1();
     virtual void s2();
@@ -124,10 +124,10 @@ struct Obj {
 };
 struct Base_80311958 {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Own *x4;
+    Character *x4;
     int x8;
     virtual ~Base_80311958();
-    Base_80311958(Own *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
+    Base_80311958(Character *o, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(o), x8(id) {}
 };
 static inline int rndi(f32 q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -143,10 +143,10 @@ struct Act68_PullLever : Base_80311958 {
     Obj *x3c;
     u8 x40, x41, x42, x43;
     virtual ~Act68_PullLever();
-    Act68_PullLever(Own *o, int st, const V4 &pos, Obj *cb, f32 ang);
+    Act68_PullLever(Character *o, int st, const V4 &pos, Obj *cb, f32 ang);
 };
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Act68_PullLever *, V4 *);
-Act68_PullLever::Act68_PullLever(Own *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68) {
+Act68_PullLever::Act68_PullLever(Character *o, int st, const V4 &pos, Obj *cb, f32 ang) : Base_80311958(o, 0x68) {
     f32 x, c, s, w;
     o->q5 = 1;
     f2 = 0;
@@ -211,11 +211,11 @@ Act68_PullLever::Act68_PullLever(Own *o, int st, const V4 &pos, Obj *cb, f32 ang
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Own, AT(Own, yaw, Shared_Character, yaw) && AT(Own, char_type, Shared_Character, char_type) && AT(Own, anim, Shared_Character, anim) &&
-    AT(Own, x184, Shared_Character, anim.scale) && AT(Own, skeleton, Shared_Character, anim.skeleton) && AT(Own, anim_frame, Shared_Character, anim.frame) &&
-    AT(Own, anim_time, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) && AT(Own, anim_time_prev, Shared_Character, anim.loop_start) &&
-    AT(Own, anim_frame_err, Shared_Character, anim.loop_length) && AT(Own, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Own, anim_id, Shared_Character, anim.clip_id) &&
-    AFTER(Own, anim_id, Shared_Character, anim.flags) && AT(Own, yawChanged, Shared_Character, yaw_changed) && AFTER(Own, p1c5, Shared_Character, flags236) &&
-    AFTER(Own, p237, Shared_Character, flags23a) && AT(Own, steer, Shared_Character, steer) && AFTER(Own, p2f4, Shared_Character, flags308) &&
-    AFTER(Own, p309, Shared_Character, state30c) && AT(Own, health_mode, Shared_Character, health.mode));
+SAME_LAYOUT(Character, AT(Character, yaw, Shared_Character, yaw) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, x184, Shared_Character, anim.scale) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_frame, Shared_Character, anim.frame) &&
+    AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Character, anim_id, Shared_Character, anim.clip_id) &&
+    AFTER(Character, anim_id, Shared_Character, anim.flags) && AT(Character, yawChanged, Shared_Character, yaw_changed) && AFTER(Character, p1c5, Shared_Character, flags236) &&
+    AFTER(Character, p237, Shared_Character, flags23a) && AT(Character, steer, Shared_Character, steer) && AFTER(Character, p2f4, Shared_Character, flags308) &&
+    AFTER(Character, p309, Shared_Character, state30c) && AT(Character, health_mode, Shared_Character, health.mode));
 SAME_LAYOUT(Base_80311958, AT(Base_80311958, x4, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));

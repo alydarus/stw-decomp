@@ -5,11 +5,11 @@
 
 typedef struct Q { u8 b[0x10]; } Q;
 typedef struct E { Q x0[32]; int x200; int x204; } E;
-extern char fn_8005aec0[];
+extern char __ct__4Vec4Fv[];
 void __construct_array(void *, void *, void *, int, int);
 
 E *__ct__10E_80280964Fv(E *e) {
-    __construct_array(e->x0, fn_8005aec0, 0, sizeof(Q), 32);
+    __construct_array(e->x0, __ct__4Vec4Fv, 0, sizeof(Q), 32);
     e->x204 = 0;
     return e;
 }

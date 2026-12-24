@@ -26,7 +26,7 @@ typedef struct {
     f32 x3c;
 } Object_80160830;
 
-void fn_80160830(Object_80160830 *p) {
+void __ct__13Elem_80160830Fv(Object_80160830 *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x5_0 = 0;

@@ -21,7 +21,7 @@ extern "C" {
 int Character_ApplyDamage(Ch *victim, int amount, Ch *from, bool force);
 void fn_8015e46c(Ch *c, u32 snd, int type);
 void Character_SpawnBloodCloud(void *e, const Ch *c);
-void Activities_StartDeathStanding_v1(HitActivity *t, Ch *from, int b);
+void Activities_StartDeathStanding_v1(HitActivity *t, Ch *from, const int *b);
 }
 
 extern "C" int fn_80053b04(Ch *victim, Ch *from) {

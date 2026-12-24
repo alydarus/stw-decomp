@@ -1,4 +1,4 @@
-/* 80022df4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__14CombatActivityFP5OwneriP1HPC2V4 */
+/* 80022df4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__14CombatActivityFP9CharacteriP9CharacterPC2V4 */
 /* Field names: char_type, skeleton (character_generated.h); hitbox_radius0 (skeleton_generated.h); attack_target
    (80022df4 sets it when an attack starts). */
 //CPP
@@ -10,9 +10,10 @@ struct HX { char p[0x658]; float hitbox_radius0; };
 struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *skeleton; };
 struct CombatActivity : Activity {
     float x10; float x14; H *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; B8 x3a; unsigned char x3b;
-    CombatActivity(Owner *o, int id, H *h, const V4 *v); virtual void d0();
+    CombatActivity(Character *o, int id, Character *target, const V4 *v); virtual void d0();
 };
-CombatActivity::CombatActivity(Owner *o, int id, H *h, const V4 *v) : Activity(o, id), x18(0), x34(0), x38(0), x39(0) {
+CombatActivity::CombatActivity(Character *o, int id, Character *target, const V4 *v) : Activity(o, id), x18(0), x34(0), x38(0), x39(0) {
+    H *h = (H *)target;
     x3a.b0 = 1;
     x3a.b2 = 1;
     if (h) {
@@ -51,7 +52,7 @@ CombatActivity::CombatActivity(Owner *o, int id, H *h, const V4 *v) : Activity(o
     x3a.b3 = 1;
     x3a.b5 = 0;
 }
-void use_d(Owner *o, int id, H *h, const V4 *v) { new CombatActivity(o, id, h, v); }
+void use_d(Character *o, int id, Character *h, const V4 *v) { new CombatActivity(o, id, h, v); }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

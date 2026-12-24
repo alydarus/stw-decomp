@@ -10,7 +10,7 @@ typedef struct {
     int xc;
 } Object_80160a00;
 
-void fn_80160a00(Object_80160a00 *p) {
+void __ct__4LinkFv(Object_80160a00 *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x8_0 = 0;

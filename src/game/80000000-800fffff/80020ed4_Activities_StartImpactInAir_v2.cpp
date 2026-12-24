@@ -7,10 +7,10 @@ struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
 struct Activity_ImpactInAir : Activity {
-    Activity_ImpactInAir(Character *, void *, int, int, int, int);
+    Activity_ImpactInAir(Character *, const V4 *, const V4 *, int, int, int);
     virtual ~Activity_ImpactInAir();
 };
-extern "C" void fn_80020ed4(ActivitySlot *slot, void *a, int b, int c) {
+extern "C" void fn_80020ed4(ActivitySlot *slot, const V4 *a, const V4 *b, int c) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_ImpactInAir(slot->character, a, b, c, 15, 0);
     fn_80022bb8(slot->storage, 1);

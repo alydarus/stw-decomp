@@ -47,7 +47,7 @@ extern "C" void *gc_core_strings_placement_new(u32, void *);
 extern "C" void fn_8000d758(void *, const K *);
 extern "C" const char *fn_8000d750(const K *);
 extern "C" void OwnedBuffer_dtor(H *);
-extern "C" int PakMap_Insert(O *o, const K &key, const V &v);
+extern "C" int insert__6PakMapFRC3KeyRC5Where(O *o, const K &key, const V &v);
 static inline int put(O *o, u32 i, const K &key, const V &v) {
     o->tab[i].k = key;
     V *d = &o->tab[i].v;
@@ -69,11 +69,11 @@ static inline void grow(O *o, u32 n) {
     }
     for (; p != end; p++) {
         if (fn_8000d750(&p->k) != fn_8000d750(&o->empty) && fn_8000d750(&p->k) != fn_8000d750(&o->del))
-            PakMap_Insert(o, p->k, p->v);
+            insert__6PakMapFRC3KeyRC5Where(o, p->k, p->v);
     }
     OwnedBuffer_dtor(&hh);
 }
-int PakMap_Insert(O *o, const K &key, const V &v) {
+int insert__6PakMapFRC3KeyRC5Where(O *o, const K &key, const V &v) {
     u32 n, hv, i, j;
     hv = khash(key) % o->n;
     n = o->n;
@@ -115,6 +115,6 @@ int PakMap_Insert(O *o, const K &key, const V &v) {
         }
     }
     grow(o, n);
-    return PakMap_Insert(o, key, v);
+    return insert__6PakMapFRC3KeyRC5Where(o, key, v);
 }
 

@@ -62,9 +62,9 @@ struct Grid { Cell cell[0x28][0x28]; };
 extern "C" {
 void fn_8000ba74(PackedFile *, int);
 void Close__10PackedFileFv(PackedFile *);
-void fn_80007d68(Str *, const char *);
-char *fn_80008ab0(Str *);
-void WString_dtor(Str *, int);
+void __ct__10UNI_STRINGFPCc(Str *, const char *);
+char *c_str__10UNI_STRINGFv(Str *);
+void __dt__10UNI_STRINGFv(Str *, int);
 void Environment_free_collision_planes(Grid *);
 void Environment_link_hulls(Grid *);
 void fn_8006b7dc(void *, u32, char *);
@@ -129,9 +129,9 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     else StrCopy(path, "");
     strcat(path, "OLFS\\PLANES.COL");
     PackedFile file;
-    fn_80007d68(&tmp, path);
-    file.OpenRead(fn_80008ab0(&tmp));
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, path);
+    file.OpenRead(c_str__10UNI_STRINGFv(&tmp));
+    __dt__10UNI_STRINGFv(&tmp, -1);
     file.Read(&ver, 4);
     ver = Swap(ver);
     if (ver != 2) {

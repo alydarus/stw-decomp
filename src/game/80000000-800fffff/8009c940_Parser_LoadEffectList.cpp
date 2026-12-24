@@ -109,14 +109,14 @@ struct PackedFile : FileState {
     }
 };
 struct Str;
-extern "C" void fn_80007d68(Str *, const char *);
-extern "C" void WString_dtor(Str *, int);
-extern "C" char *fn_80008ab0(Str *);
+extern "C" void __ct__10UNI_STRINGFPCc(Str *, const char *);
+extern "C" void __dt__10UNI_STRINGFv(Str *, int);
+extern "C" char *c_str__10UNI_STRINGFv(Str *);
 struct Str {
     char *p;
-    Str(const char *text) { fn_80007d68(this, text); }
-    ~Str() { WString_dtor(this, -1); }
-    char *get() { return fn_80008ab0(this); }
+    Str(const char *text) { __ct__10UNI_STRINGFPCc(this, text); }
+    ~Str() { __dt__10UNI_STRINGFv(this, -1); }
+    char *get() { return c_str__10UNI_STRINGFv(this); }
 };
 extern "C" {
 char *fn_80268b30(u32, char *, const char *, int, int);

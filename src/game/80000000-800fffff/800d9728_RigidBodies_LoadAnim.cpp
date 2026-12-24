@@ -53,9 +53,9 @@ struct PackedFile : FileBase {
 /* wide string: 80007d68 = construct from char string, 80008ab0 = data, 80007fb4 = destroy */
 struct WStr { char *p; };
 extern "C" {
-void fn_80007d68(WStr *, const char *);
-char *fn_80008ab0(WStr *);
-void WString_dtor(WStr *, int);
+void __ct__10UNI_STRINGFPCc(WStr *, const char *);
+char *c_str__10UNI_STRINGFv(WStr *);
+void __dt__10UNI_STRINGFv(WStr *, int);
 }
 struct V3 { f32 x, y, z; };
 /* track point (constructor 8003f838) and key (constructor 8003f81c), as in 8003cc60 */
@@ -142,9 +142,9 @@ static inline f32 My_sqrtf(f32 x) {
 /* open a file by its narrow path; the engine's Open takes the wide-string object's data */
 static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
-    fn_80007d68(&s, path);
-    f->Open(fn_80008ab0(&s), 0);
-    WString_dtor(&s, -1);
+    __ct__10UNI_STRINGFPCc(&s, path);
+    f->Open(c_str__10UNI_STRINGFv(&s), 0);
+    __dt__10UNI_STRINGFv(&s, -1);
 }
 static inline u32 Swap(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
 static inline void SwapIn(u32 *p) { *p = ((*p & 0xff000000) >> 24) | ((*p & 0xff0000) >> 8) | ((*p & 0xff00) << 8) | ((*p & 0xff) << 24); }

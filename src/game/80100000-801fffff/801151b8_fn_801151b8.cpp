@@ -4,7 +4,7 @@
 
 extern char D_80323258[];
 extern char D_80322db0[];
-extern "C" void __ct__7WStringFv(void *);
+extern "C" void __ct__10UNI_STRINGFv(void *);
 extern "C" void *fn_80268b30(int, const char *, const char *, int, int);
 struct X { char pad0[4]; void *buf; int a, b, cap, d; void *vt; };
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
@@ -20,7 +20,7 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern "C" X *fn_801151b8(X *self) {
     self->vt = D_80322db0;
-    __ct__7WStringFv(self);
+    __ct__10UNI_STRINGFv(self);
     self->a = 0;
     self->b = 0;
     self->cap = 8;

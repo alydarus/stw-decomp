@@ -48,7 +48,7 @@ extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void fn_80227924(void *, unsigned char, unsigned char);
+void init__11L1_8033a1d8FUcUc(void *, unsigned char, unsigned char);
 struct S { char p[0x38]; int a, b; };
 extern "C" L1_8033a1d8 *fn_8026b77c(char *self, S **argp) {
     S *s = *argp;

@@ -35,14 +35,14 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on an
     virtual void Activated() = 0;    /* table offset 0x120 */
 };
 extern "C" {
-void Array_Free_skeleton(struct ByteArray *);
-void IndexArray_Free(struct IntArray *);
+void Clear__9ByteArrayFv(struct ByteArray *);
+void Free__10IndexArrayFv(struct IntArray *);
 void fn_80177bb8(struct IdArray *);
 }
 /* arrays of this class; each is emptied by a function of its own */
 struct IdArray { int *item; u32 count; ~IdArray() { fn_80177bb8(this); } };
-struct ByteArray { u8 *item; u32 count; ~ByteArray() { Array_Free_skeleton(this); } };
-struct IntArray { int *item; u32 count; ~IntArray() { IndexArray_Free(this); } };
+struct ByteArray { u8 *item; u32 count; ~ByteArray() { Clear__9ByteArrayFv(this); } };
+struct IntArray { int *item; u32 count; ~IntArray() { Free__10IndexArrayFv(this); } };
 struct Entity_8032D3A8 : Entity_8031B858 {    /* vtable 0x8032D3A8 */
     IdArray target;
     ByteArray x28;

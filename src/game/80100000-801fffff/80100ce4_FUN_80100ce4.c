@@ -3,6 +3,6 @@
 /* address of element i of a container's 8-byte elements (data at +4; used by its destructor) */
 typedef struct Elem8 { u8 x0[8]; } Elem8;
 typedef struct Cont8 { u8 x0[4]; Elem8 *data; } Cont8;
-Elem8 *fn_80100ce4(Cont8 *c, s32 i) {
+Elem8 *at__11HT_80100ce4FUi(Cont8 *c, s32 i) {
     return &c->data[i];
 }

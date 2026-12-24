@@ -1,4 +1,6 @@
 #include "include/shared/character.h"
+struct TargetModule;
+struct SteeringHelper;
 extern "C" { void fn_8013e860(); void fn_8013e880(); void fn_8013e8a0(); void fn_8013e8c0(); void fn_8013e8e0();
 int sprintf(char *, const char *, ...);
 void *EntityManager_find_by_name(void *, char *, int);
@@ -31,10 +33,10 @@ struct Gb { char pad[0x753]; Bits8 f; };
 extern Gb D_80448BC0;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = fn_8013e8e0; z = fn_8013e8c0; f1 = fn_8013e8a0; f2 = fn_8013e880; f3 = fn_8013e860; n = 14; } };
-struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; int a30, a34; short s38; unsigned char c3a; int a3c, a40;
-    B_8031ccf0(CombatManager *a, Character *b, int c, int d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
+struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
+    B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; float m68, m6c, m70, m74; int m78; Bits8 f7c; unsigned char m7d, m7e; char pad7f[1]; unsigned char m80;
-    C_803236c8(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
+    C_803236c8(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
         a28->flags114.b0 = 1;
         f7c.b5 = 0; m7d = 0; m80 = 0; m64 = 0; m74 = -1.0f;
         f7c.b0 = 0; f7c.b1 = 1; f7c.b3 = 0; f7c.b6 = 0; f7c.b7 = 0;
@@ -48,8 +50,8 @@ struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad
     }
     virtual ~C_803236c8(); };
 struct BeowulfTacticalModule : C_803236c8 { float m84; char pad88[4]; int m8c; float m90; void *arr94[5]; void *arra8[5]; unsigned char mbc, mbd; char padbe; Bits8 fbf;
-    BeowulfTacticalModule(CombatManager *a, Character *b, int c, int d); virtual ~BeowulfTacticalModule(); };
-BeowulfTacticalModule::BeowulfTacticalModule(CombatManager *a, Character *b, int c, int d) : C_803236c8(a, b, c, d) {
+    BeowulfTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~BeowulfTacticalModule(); };
+BeowulfTacticalModule::BeowulfTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : C_803236c8(a, b, c, d) {
     m90 = 20.0f;
     m8c = 0;
     m84 = m90 - 5.0f;

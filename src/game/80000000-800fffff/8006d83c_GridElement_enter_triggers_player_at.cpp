@@ -1,7 +1,7 @@
 /* GridElement_enter_triggers_player_at @ 8006d83c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5) */
 /* Trigger volumes, the same scheme as trigger_boxes5 (8006d630, its sole caller 80045e44 calls both): for each box
  * (0x1c bytes at +0x68, count +0x6c) and each height band (0xc bytes at +0x70, count +0x74) that held the previous
- * position (r6), the owner's check (catalogue check_crossing__15Entity_803301E8FP9CharacterUc = A::check(B *, unsigned char)) runs with 1 when the
+ * position (r6), the owner's check (catalogue check_crossing__15Entity_803301E8FP9CharacterUc = A::check(Character *, unsigned char)) runs with 1 when the
  * new position (r5) has left it, or, for boxes, when Entity_803301E8_enabled_this_frame says so. The containment tests are bool inlines
  * (the DOL materialises li 0 / li 1 and tests with clrlwi.), in the order x, z, y as compared in the DOL.
  * Entity_803301E8_enabled_this_frame is declared returning u8: 8006d988 tests only the low byte of its result (published as s32).
@@ -13,11 +13,11 @@ struct V3 {
     f32 x, y, z;
 };
 
-struct B;
+struct Character;
 
 struct Entity_803301E8 {
     u8 x0[0x3c];
-    void check_crossing(B *who, u8 on);
+    void check_crossing(Character *who, u8 on);
 };
 
 extern "C" u8 Entity_803301E8_enabled_this_frame(Entity_803301E8 *a);
@@ -46,7 +46,7 @@ struct O {
     u32 x74;
 };
 
-extern "C" void GridElement_enter_triggers_player_at(O *o, B *who, const V3 *now, const V3 *prev)
+extern "C" void GridElement_enter_triggers_player_at(O *o, Character *who, const V3 *now, const V3 *prev)
 {
     Box *box;
     Band *band;

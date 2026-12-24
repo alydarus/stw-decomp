@@ -11,7 +11,7 @@ struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct
 struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct X_8020e424 { void Release(); ~X_8020e424() { Release(); } char d[0xc]; };
-struct LodMeshes { void stop(); ~LodMeshes(); char d[8]; };
+struct LodMeshes { void f(); ~LodMeshes(); char d[8]; };
 extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b308 : P, X_8020e424 { LodMeshes m; virtual void a(); virtual ~Dd_8031b308(); };
-Dd_8031b308::~Dd_8031b308() { m.stop(); __dt__8SkeletonFv(q, 1); }
+Dd_8031b308::~Dd_8031b308() { m.f(); __dt__8SkeletonFv(q, 1); }

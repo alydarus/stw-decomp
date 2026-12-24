@@ -1,6 +1,6 @@
 /* 801e4590 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFiP4Unitii; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Constructor of the special module of POWER (vtable 0x80331780, bases 0x8031ccf0 and 0x8031cd00), Xbox twin 0xc2810; the
-   fields are those of PowerSpecialModule in match/boss_modules.h.
+   fields are those of PowerSpecialModule_80331780 in match/boss_modules.h.
    - last_hp is an unsigned short: 801e4a54 reads it with lhz (0x801e4a6c). The source field +0x52 is signed (lha here at
      0x801e46d4, and at 0x801e4854 in 801e47bc).
    - The handler block at +8 (four handlers, two numbers) and the bases are those of 801e2698 (id 0x18 there, 0x13 here).
@@ -39,17 +39,17 @@ struct B_8031ccf0 : A_8031cd00, M {
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
     virtual ~B_8031ccf0();
 };
-struct D_80331780 : B_8031ccf0 {
+struct PowerSpecialModule_80331780 : B_8031ccf0 {
     float last_use_time;
     float answer_time;
     u16 last_hp;
     u8 answer_chance;
     Bits8 flags;
     u8 uses_left;
-    D_80331780(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d);
-    virtual ~D_80331780();
+    PowerSpecialModule_80331780(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d);
+    virtual ~PowerSpecialModule_80331780();
 };
-D_80331780::D_80331780(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
+PowerSpecialModule_80331780::PowerSpecialModule_80331780(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
     priority = 0;
     host->power->guard = 0;
     flags.b3 = 0;

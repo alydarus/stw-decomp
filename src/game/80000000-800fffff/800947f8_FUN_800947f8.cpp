@@ -24,11 +24,11 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" void Character_UpdatePoseVariant2(Character *);
 extern "C" void Character_UpdatePoseFull(Character *);
-struct Kind_8031B4A8 : CharacterKind {
+struct HydraKind : CharacterKind {
     OwnCharacterList list;
     void UpdateAll();    /* vtable slot +0x60 */
 };
-void Kind_8031B4A8::UpdateAll() {
+void HydraKind::UpdateAll() {
     if (list.count) {
         for (Character *c = list.first; c; c = c->next_free) {
             if (c->char_type != 69 && c->char_type != 38) {

@@ -9,7 +9,7 @@ typedef struct {
     int xc;
 } Object_800a96e8;
 
-void fn_800a96e8(Object_800a96e8 *p) {
+void __ct__8KeyPointFv(Object_800a96e8 *p) {
     p->x0 = 0.0f;
     p->x4 = 0.0f;
     p->x8 = 0.0f;

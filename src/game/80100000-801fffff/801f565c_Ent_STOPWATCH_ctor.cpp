@@ -69,7 +69,7 @@ static inline void base2_ctor_801f565c(Ent_STOPWATCH *t) {
     t->x14 = 0;
 }
 
-extern "C" Ent_STOPWATCH *Ent_STOPWATCH_ctor(Ent_STOPWATCH *t) {
+extern "C" Ent_STOPWATCH *__ct__13Ent_STOPWATCHFv(Ent_STOPWATCH *t) {
     base2_ctor_801f565c(t);
     t->vtbl = D_803320c8;
     t->times = 0;

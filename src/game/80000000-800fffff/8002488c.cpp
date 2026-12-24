@@ -29,8 +29,8 @@ struct CharacterFns : Character {
     }
 };
 /* fighting with a weapon in the hand */
-struct Combat : Activity {
-    virtual ~Combat();
+struct AttackBase : Activity {
+    virtual ~AttackBase();
     char p10[8];
     Character *target;
     char p1c[0x3a - 0x1c];
@@ -39,16 +39,16 @@ struct Combat : Activity {
     int first;
     Bits8 x48;
     char p49[0x70 - 0x49];
-    Combat(Character *o, int id, int a, int b);
+    AttackBase(Character *o, int id, Character *a, const V4 *b);
     Character *Target() const { return target; }
 };
-struct Act20_Attack : Combat {
+struct Act20_Attack : AttackBase {
     Bits8 x70;
     int kind;
     u16 x78;
     virtual ~Act20_Attack();
     int Pick(int motion);
-    Act20_Attack(Character *o, int a, int b, int motion, int k, int c);
+    Act20_Attack(Character *o, Character *a, const V4 *b, int motion, int k, int c);
 };
 struct Score {
     char p0[0x750];
@@ -65,7 +65,7 @@ void ScoreCounters_AddEvent(void *, int);
 void CombatManager_PostAttacked(void *, Character *);
 }
 /* starts an attack with this motion */
-Act20_Attack::Act20_Attack(Character *o, int a, int b, int motion, int k, int c) : Combat(o, 0x20, a, b) {
+Act20_Attack::Act20_Attack(Character *o, Character *a, const V4 *b, int motion, int k, int c) : AttackBase(o, 0x20, a, b) {
     o->state30c.b1 = 1;
     first = motion;
     x70.b0 = 0;

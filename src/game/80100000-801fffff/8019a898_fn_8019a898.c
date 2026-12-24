@@ -9,7 +9,7 @@ typedef struct {
     int x1c;
 } Object_8019a898;
 
-void fn_8019a898(Object_8019a898 *p) {
+void __ct__16SpriteStoreGroupFv(Object_8019a898 *p) {
     p->x14 = 0;
     p->x18 = 0;
     p->x1c = 0;

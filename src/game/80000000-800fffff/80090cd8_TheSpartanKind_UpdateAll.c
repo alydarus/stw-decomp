@@ -13,6 +13,6 @@ typedef struct {
 
 void Character_UpdatePose(Character *);
 
-void TheSpartanKind_UpdateAll(TheSpartanKind *kind) {
+void UpdateAll__14TheSpartanKindFv(TheSpartanKind *kind) {
     Character_UpdatePose(kind->character);
 }

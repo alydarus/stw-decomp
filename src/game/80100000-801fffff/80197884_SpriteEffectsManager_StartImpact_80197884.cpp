@@ -6,25 +6,25 @@ typedef unsigned char u8;
 struct Color { u8 r, g, b; };
 struct Vec4 { float x, y, z, w; };
 struct Shape { u8 byte[8]; };
-class Light {
+class ImpactConfig {
 public:
-    Light() {}
-    Light *Init(const Color &color, const Shape &shape, int kind, const Vec4 &place, float a, float b, float c);
+    ImpactConfig() {}
+    ImpactConfig *Init(const Color &color, const Shape &shape, int kind, const Vec4 &place, float a, float b, float c);
 private:
     float a, b, c; u8 shape[8]; Color color; u8 kind; Vec4 place; int x28;
 };
-class LightList { public: void Add(int slot, const Light &light); };
-struct Actor { char p0[0x1f6c]; LightList *lights; };
+class ImpactPool { public: void Add(int slot, const ImpactConfig &light); };
+struct Actor { char p0[0x1f6c]; ImpactPool *lights; };
 static const Shape lightShape = { { 0, 0, 0, 4, 8, 0, 0, 0 } };
 /* standard placement new. Building the Light over the existing local is allowed by the ruling of 2026-12-19; without it the closest source is 88 to 94 % */
 inline void *operator new(unsigned long, void *p) { return p; }
 extern "C" void SpriteEffectsManager_StartImpact_80197884(Actor *actor, int slot, const Color *color) {
-    LightList *lights = actor->lights;
+    ImpactPool *lights = actor->lights;
     if (lights) {
-        Light l;
+        ImpactConfig l;
         Color c = *color;
         Vec4 v;
         v.x = 1.0f; v.y = 1.0f; v.z = 1.0f;
-        lights->Add(slot, *(new (&l) Light)->Init(c, lightShape, 0, v, 0.25f, 0.5f, 1.0f));
+        lights->Add(slot, *(new (&l) ImpactConfig)->Init(c, lightShape, 0, v, 0.25f, 0.5f, 1.0f));
     }
 }

@@ -5,11 +5,12 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_801c7ef0 : Activity {
-    Activity_801c7ef0(Character *, void *, u8, u8);
-    virtual ~Activity_801c7ef0();
+struct G;
+struct Actbf_ExplosiveDeath : Activity {
+    Actbf_ExplosiveDeath(Character *, G *, unsigned char, unsigned char);
+    virtual ~Actbf_ExplosiveDeath();
 };
-extern "C" void Activities_StartExplosiveDeath(ActivitySlot *slot, void *a, u8 b, u8 c) {
+extern "C" void Activities_StartExplosiveDeath(ActivitySlot *slot, G *a, u8 b, u8 c) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_801c7ef0(slot->character, a, b, c);
+    new (slot->storage) Actbf_ExplosiveDeath(slot->character, a, b, c);
 }

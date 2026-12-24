@@ -8,7 +8,8 @@ typedef unsigned char u8;
 typedef float f32;
 struct Skeleton { char p0[0xc]; void *entries[388]; };
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_80017e34 : Activity { Activity_80017e34(Character *, int id, int animId, u8, u8, f32, f32); virtual ~Activity_80017e34(); };    /* constructor 0x80017e34 */
+struct Owner;
+struct Act0e_MoveTo : Activity { Act0e_MoveTo(Character *, int id, int animId, unsigned char, unsigned char, float, float); virtual ~Act0e_MoveTo(); };    /* constructor 0x80017e34 */
 extern "C" int sda_m6630;
 extern "C" int Rng_int(void *, int);
 extern "C" void fn_80022bb8(void *, int);
@@ -26,6 +27,6 @@ extern "C" void Activities_StartMove0f_Walk(ActivitySlot *slot, const V4 *target
     do {
         animId = Rng_int(&sda_m6630, 5) + 0xb;    /* one of the walk animations 0xb..0x10 */
     } while (!slot->character->anim.skeleton->entries[animId]);
-    new (slot->storage) Activity_80017e34(slot->character, 0xf, animId, 1, 0, radius, 0.3f);
+    new (slot->storage) Act0e_MoveTo(slot->character, 0xf, animId, 1, 0, radius, 0.3f);
     fn_80022bb8(slot->storage, 0);
 }

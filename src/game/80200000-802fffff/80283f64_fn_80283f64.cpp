@@ -12,7 +12,7 @@ extern "C" void Stop__9ParticlesFv(void *);
 extern "C" void Lights_TurnOff(void *, int);
 extern "C" void fn_802755d0(void *, void *);
 extern "C" void fn_80200fe8(void *);
-extern "C" void fn_80283f64(O *o) {
+extern "C" void f__13Elem_80283f64Fv(O *o) {
     switch (o->base.owner->weapon_kind) {
     case 0:
     case 0x19:

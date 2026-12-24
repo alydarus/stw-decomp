@@ -14,7 +14,7 @@ struct CharacterKind {
     char p4e[2];
     char *vtable;
 };
-extern "C" CharacterKind *CharacterKind_ctor(CharacterKind *kind) {
+extern "C" CharacterKind *__ct__13CharacterKindFv(CharacterKind *kind) {
     f32 width;
     f32 height;
     __ct__10ModelTableFv(kind);

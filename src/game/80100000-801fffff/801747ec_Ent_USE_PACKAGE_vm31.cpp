@@ -32,14 +32,14 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
 struct FloatArray {
     f32 *data;
     int count;
-    void Clear();    /* 0x80049bd8 */
-    ~FloatArray() { Clear(); }
+    void Free();    /* 0x80049bd8 */
+    ~FloatArray() { Free(); }
 };
-struct IntArray {
+struct IndexArray {
     int *data;
     int count;
-    void Clear();    /* 0x8006b834 */
-    ~IntArray() { Clear(); }
+    void Free();    /* 0x8006b834 */
+    ~IndexArray() { Free(); }
 };
 struct ByteArray {
     u8 *data;
@@ -50,7 +50,7 @@ struct ByteArray {
 struct MultiManager : Entity_8031B858 {    /* vtable 0x8032D4D4 */
     int count;
     FloatArray times;
-    IntArray targets;
+    IndexArray targets;
     char p34[0x40 - 0x34];
     ByteArray flags;
     virtual void f10();    /* 0x8017494c */

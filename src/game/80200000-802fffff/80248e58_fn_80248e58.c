@@ -2,4 +2,4 @@
 /* Element constructor or destructor passed to __construct_new_array in CL_802488dc. */
 #include "match/ctx.h"
 typedef struct { char p0[8]; int x8; } Elem_80248e58;
-void fn_80248e58(Elem_80248e58 *self) { self->x8 = 0; }
+void __ct__13Elem_80248e58Fv(Elem_80248e58 *self) { self->x8 = 0; }

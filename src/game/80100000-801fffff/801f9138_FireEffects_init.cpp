@@ -21,36 +21,36 @@ struct V4 {
     V4(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
     V4(const V4 &o);
 };
-struct T { u8 a; char *name; u16 c, d; f32 e, f; u16 g, h, i; T &operator=(const T &o); };
-struct List { T *items; u32 n; };
+struct Elem_800bc6a8 { u8 a; char *name; u16 c, d; f32 e, f; u16 g, h, i; Elem_800bc6a8 &operator=(const Elem_800bc6a8 &o); };
+struct List { Elem_800bc6a8 *items; u32 n; };
 struct NameMult { const char *name; int mult; };
 static NameMult sEffects[3] = { { "app_projectile", 8 }, { "app_torch", 8 }, { "app_smoke", 8 } };
 extern "C" int stricmp(const char *, const char *);
-struct E8 { u32 key; int val; E8(u32 k, int v) { key = k; val = v; } };
-struct ElementArray {
+struct E { u32 key; int val; E(u32 k, int v) { key = k; val = v; } };
+struct NeedList {
     int x0, x4;
-    ElementArray() { x4 = 0; x0 = 0; }
-    ~ElementArray();
-    void add(const E8 &e);
+    NeedList() { x4 = 0; x0 = 0; }
+    ~NeedList();
+    void Add(const E &e);
 };
-struct Sub { void set(const ElementArray &l); char pad[0x1c - 0]; };
-struct Buf {
+struct SpriteStore { void Fill(const NeedList &l); char pad[0x1c - 0]; };
+struct Vec4Array {
     V4 *data;
     int n;
-    Buf(int cnt) { data = 0; n = 0; Init(cnt, 0); }
-    ~Buf() { Free(); }
-    void Init(int cnt, int f);
+    Vec4Array(int cnt) { data = 0; n = 0; Allocate(cnt, 0); }
+    ~Vec4Array() { Free(); }
+    void Allocate(unsigned int cnt, int f);
     void Free();
 };
-struct O {
+struct FireShape {
     char pad[0x10];
-    O(u16 n, const V4 *src, u8 f);
+    FireShape(u16 n, const V4 *src, u8 f);
 };
-struct Cell { char pad[0x434]; void Init(int i, Sub *s, T *t); };
+struct Cell { char pad[0x434]; void Init(int i, SpriteStore *s, Elem_800bc6a8 *t); };
 struct CellArr { Cell *p; void Alloc(int n); };
 struct PtrArr { Cell **p; void Alloc(int n); };
 struct V4Tmp { V4 Set(V4 *o, const V4 &v); };
-extern "C" V4 FUN_800bc4e4(V4 *o, const V4 &v);
+extern "C" V4 __as__4Vec4FRC4Vec4(V4 *o, const V4 &v);
 
 struct FireEffects {
     int x0;
@@ -58,14 +58,14 @@ struct FireEffects {
     int x8;
     CellArr xc;
     PtrArr x10;
-    Sub x14;
+    SpriteStore x14;
     int x30;
-    T t[3];
-    O *x88[10];
+    Elem_800bc6a8 t[3];
+    FireShape *x88[10];
     void init(u16 count, const List *list);
 };
 
-#define NEWO(n, p) new (D_80337530, "GC_HW2_Release_Prefix.h", 0x33, 4) O(n, p, 1)
+#define NEWO(n, p) new (D_80337530, "GC_HW2_Release_Prefix.h", 0x33, 4) FireShape(n, p, 1)
 
 void FireEffects::init(u16 count, const List *list)
 {
@@ -80,12 +80,12 @@ void FireEffects::init(u16 count, const List *list)
         }
     }
     u16 c = count;
-    ElementArray loc;
+    NeedList loc;
     int k;
     for (k = 0; k < 3; k++) {
-        loc.add(E8(t[k].g, c * sEffects[k].mult));
+        loc.Add(E(t[k].g, c * sEffects[k].mult));
     }
-    x14.set(loc);
+    x14.Fill(loc);
     x8 = 0;
     x4 = c;
     u32 q = (u32)(x4 * 8 + 15) >> 4;
@@ -201,7 +201,7 @@ void FireEffects::init(u16 count, const List *list)
     int total = 0;
     int m;
     for (m = 0; m < 10; m++) total += cnt[m] * 4;
-    Buf buf(total);
+    Vec4Array buf(total);
     int off = 0;
     f32 sp = 0.35f;
     int side;
@@ -215,16 +215,16 @@ void FireEffects::init(u16 count, const List *list)
             for (k = 0; k < rn; k++) {
                 switch (side) {
                 case 0:
-                    FUN_800bc4e4(&buf.data[off++], V4(negX, 0.0f, (f32)(-k) * sp));
+                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(negX, 0.0f, (f32)(-k) * sp));
                     break;
                 case 1:
-                    FUN_800bc4e4(&buf.data[off++], V4(posX, 0.0f, (f32)(-k) * sp));
+                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(posX, 0.0f, (f32)(-k) * sp));
                     break;
                 case 2:
-                    FUN_800bc4e4(&buf.data[off++], V4(negX, 0.0f, (f32)k * sp));
+                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(negX, 0.0f, (f32)k * sp));
                     break;
                 case 3:
-                    FUN_800bc4e4(&buf.data[off++], V4(posX, 0.0f, (f32)k * sp));
+                    __as__4Vec4FRC4Vec4(&buf.data[off++], V4(posX, 0.0f, (f32)k * sp));
                     break;
                 }
             }

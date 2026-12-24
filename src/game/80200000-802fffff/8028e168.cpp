@@ -23,7 +23,7 @@ static const char *const pre_pool[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5",
 "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
-struct WStr { u16 *p; WStr(const char *s); ~WStr(); u16 *get(); };
+struct UNI_STRING { u16 *p; UNI_STRING(const char *s); ~UNI_STRING(); u16 *c_str(); };
 struct OB { int a0; int a4, a8, ac; int a10; int a14; u8 b18; OB() { a0 = 0; a10 = 0; b18 = 0; } };
 struct PackedFile : OB { virtual void v0(); virtual void v1(u16 *, int); PackedFile() {} void load(u16 *s) { v1(s, 0); } virtual ~PackedFile(); void Close(); };
 struct P { int x0; void *x4[4]; char names[4][0x32]; char xdc[4]; };
@@ -41,7 +41,7 @@ void *fn_80268b30(int, const char *, const char *, int, int);
 char *strcpy(char *, const char *);
 int fn_801aecac(char *);
 }
-static inline void run(char *s) { PackedFile o; o.load(WStr(s).get()); o.Close(); fn_801aecac(s); }
+static inline void run(char *s) { PackedFile o; o.load(UNI_STRING(s).c_str()); o.Close(); fn_801aecac(s); }
 struct M {
     char pad[0x20]; int x20; void *x24[4]; char *x34[4]; Str x44;
     void load(P *p);
@@ -65,7 +65,7 @@ void M::load(P *p) {
             {
                 char *s = x34[i];
                 PackedFile o;
-                o.load(WStr(s).get());
+                o.load(UNI_STRING(s).c_str());
                 o.Close();
                 fn_801aecac(x34[i]);
             } 

@@ -24,7 +24,7 @@ struct Stream {
         }
     }
 };
-extern "C" Stream *fn_8000a1c8(Stream *s, void *to) {
+extern "C" Stream *get__10PackedFileFRc(Stream *s, void *to) {
     s->Read(to, 1);
     return s;
 }

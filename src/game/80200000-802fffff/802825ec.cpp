@@ -9,16 +9,17 @@
 #include "include/shared/battle_stats.h"
 
 
-struct Base {
+struct Owner;
+struct CombatActivity {
     Bits8 b0;
     char p1[0xb];
-    virtual ~Base();
+    virtual ~CombatActivity();
     char p10[8]; Character *victim; char p1c[0x3a - 0x1c]; Bits8 b3a; char p3b;
     float f3c; int victimSlot; int ownerSlot; char p48[4]; float f4c; u8 b50; u8 b51; u8 b52;
-    Base(Character *o, int n, void *a, int z);
+    CombatActivity(Character *o, int n, Character *a, const V4 *z);
 };
-struct Mid_8033fad4 : Base { Mid_8033fad4(Character *o, void *a) : Base(o, 0x27, a, 0) {} virtual ~Mid_8033fad4(); };
-struct D_8033fac0 : Mid_8033fad4 { D_8033fac0(Character *o, void *a); virtual ~D_8033fac0(); };
+struct Mid_8033fad4 : CombatActivity { Mid_8033fad4(Character *o, Character *a) : CombatActivity(o, 0x27, a, 0) {} virtual ~Mid_8033fad4(); };
+struct D_8033fac0 : Mid_8033fad4 { D_8033fac0(Character *o, Character *a); virtual ~D_8033fac0(); };
 extern "C" void PowerState_enter_rage_mode(void *);
 extern "C" void fn_802827e0(D_8033fac0 *);
 extern "C" void CombatActivity_SetState2(D_8033fac0 *);
@@ -27,7 +28,7 @@ extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
 
-D_8033fac0::D_8033fac0(Character *o, void *a) : Mid_8033fad4(o, a) {
+D_8033fac0::D_8033fac0(Character *o, Character *a) : Mid_8033fad4(o, a) {
     PowerState_enter_rage_mode(((void *)o->power));
     o->state30c.b1 = 1;
     o->flags5d0.b3 = 1;

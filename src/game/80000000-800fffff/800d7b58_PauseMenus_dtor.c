@@ -18,7 +18,7 @@ extern char D_8038b774[];
 extern void fn_80268d78(void *);                      /* operator delete */
 extern void fn_800d8934(MenuLines *);
 extern void SpriteManager_Free(void *, unsigned short);      /* gives a sprite block back */
-extern void PageArray_Free(SpriteSlot **);
+extern void Free__9PageArrayFv(SpriteSlot **);
 static inline void DeleteItem(MenuItem *item, char *vtable) {
     if (item != 0) {
         item->vtable = vtable;
@@ -97,8 +97,8 @@ InGameMenu *PauseMenus_dtor(InGameMenu *menu, short free_it) {
         DeletePositionMenu(menu->position_menu);
         DeleteMenu(menu->x1c);
         for (i = 0; i < menu->sprite_count; i++) SpriteManager_Free(D_8038b774, menu->sprites[i].x4);
-        PageArray_Free(&menu->sprites);
-        if (&menu->sprites != 0) PageArray_Free(&menu->sprites);
+        Free__9PageArrayFv(&menu->sprites);
+        if (&menu->sprites != 0) Free__9PageArrayFv(&menu->sprites);
         if (&menu->options_lines != 0) fn_800d8934(&menu->options_lines);
         if (&menu->exit_lines != 0) fn_800d8934(&menu->exit_lines);
         if (&menu->restart_lines != 0) fn_800d8934(&menu->restart_lines);

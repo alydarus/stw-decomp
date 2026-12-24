@@ -19,7 +19,7 @@ struct O801002e4 {
 
 extern "C" M801002e4 *StringList_copy_ctor(M801002e4 *, const void *);
 
-extern "C" O801002e4 *near2_801002e4(O801002e4 *o, const int *p, const void *q) {
+extern "C" O801002e4 *__ct__13Elem_801002e4FRC7WStringR10StringList(O801002e4 *o, const int *p, const void *q) {
     o->x0 = *p;
     StringList_copy_ctor(&o->x4, q);
     return o;

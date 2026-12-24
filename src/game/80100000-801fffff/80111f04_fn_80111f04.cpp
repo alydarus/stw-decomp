@@ -4,7 +4,7 @@
 
 extern char D_80323258[];
 extern char D_80323198[];
-extern "C" void fn_80101548(void *);
+extern "C" void __ct__6WidgetFv(void *);
 extern "C" void *fn_80268b30(int, const char *, const char *, int, int);
 struct X {
     char pad[0xec];
@@ -24,7 +24,7 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern "C" X *fn_80111f04(X *self) {
-    fn_80101548(self);
+    __ct__6WidgetFv(self);
     self->vt = D_80323198;
     self->a = 0;
     self->b = 0;

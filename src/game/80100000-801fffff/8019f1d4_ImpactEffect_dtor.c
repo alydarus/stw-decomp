@@ -4,7 +4,7 @@ extern char fn_8019f194[];
 M2C_UNK fn_80268d78(s32);
 M2C_UNK __destroy_arr(s32, M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 ImpactEffect_dtor(s32 arg0, s16 arg1) {
+s32 __dt__12ImpactEffectFv(s32 arg0, s16 arg1) {
     if (arg0 != 0) {
         if ((arg0 + 0x68) != 0) {
             __destroy_arr(arg0 + 0x68, ((s32)fn_8019f194), 0x30, 0x10);

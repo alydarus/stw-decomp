@@ -1,4 +1,4 @@
-/* 8001d064 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10Act69_KickFP9CharacteriP1S2V4f */
+/* 8001d064 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10Act69_KickFP9CharacteriP1SRC2V4f */
 /* Field names: character_generated.h; impact_time, offset_z (AnimMeta_parse 8003def8). */
 //CPP
 #include "match/ctx.h"
@@ -63,10 +63,10 @@ struct Act69_Kick : Activity {
     S *x3c;
     u8 g0 : 1, g1 : 1, g2 : 1, g3 : 1, g4 : 1, g5 : 1, g6 : 1, g7 : 1;
     virtual ~Act69_Kick();
-    Act69_Kick(Character *o, int st, S *s, V4 v, f32 ang);
+    Act69_Kick(Character *o, int st, S *s, const V4 &v, f32 ang);
 };
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Act69_Kick *, V4 *);
-Act69_Kick::Act69_Kick(Character *o, int st, S *s, V4 v, f32 ang) : Activity(o, 0x69) {
+Act69_Kick::Act69_Kick(Character *o, int st, S *s, const V4 &v, f32 ang) : Activity(o, 0x69) {
     f32 w;
     o->state30c.b5 = 1;
     f2 = 0;

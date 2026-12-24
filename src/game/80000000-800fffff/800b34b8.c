@@ -63,7 +63,7 @@ static inline u8 playing(S *s) {
     else r = 0;
     return r;
 }
-void fn_800b34b8(S *s, Character *t, u8 flag) {
+void f2__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 flag) {
     Character *e;
     Character *g;
     float v;

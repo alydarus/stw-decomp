@@ -35,18 +35,18 @@ struct D_80316cd0 : B_80316cc4 {
     }
     virtual void v0();
 };
-struct X {
+struct Model_80339948 {
     char d[0x98];
-    X();
-    ~X();
+    Model_80339948();
+    ~Model_80339948();
 };
 struct O_80219d00 {
     char p[0x28];
     D_80316cd0 a;
     D_80316cd0 b;
-    X x1[10];
-    X x2[10];
-    X x3[4];
+    Model_80339948 x1[10];
+    Model_80339948 x2[10];
+    Model_80339948 x3[4];
     O_80219d00();
 };
 O_80219d00::O_80219d00() {}

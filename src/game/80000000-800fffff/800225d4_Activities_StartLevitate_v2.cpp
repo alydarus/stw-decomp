@@ -8,10 +8,10 @@ struct Vec4;
 struct Vec3;
 inline void *operator new(unsigned long, void *place) { return place; }
 struct Activity_8032FF3C : Activity {
-    Activity_8032FF3C(Character *, Character *, Vec3 *, const Vec4 *, u8, u8);
+    Activity_8032FF3C(Character *, Character *, V3 *, const V4 *, unsigned char, unsigned char);
     virtual ~Activity_8032FF3C();
 };
-extern "C" void Activities_StartLevitate_v2(ActivitySlot *slot, Character *a, Vec3 *b, const Vec4 *c, u8 d) {
+extern "C" void Activities_StartLevitate_v2(ActivitySlot *slot, Character *a, V3 *b, const V4 *c, u8 d) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_8032FF3C(slot->character, a, b, c, 0, d);
 }

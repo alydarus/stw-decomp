@@ -22,8 +22,8 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base2 { char p[0xec]; Base2(); };
-struct SliderWidget : Base2 { virtual void f(); char p2[0xf8 - 0xf0]; int f120; SliderWidget() { f120 = 0; } };
+struct Widget { char p[0xec]; Widget(); };
+struct SliderWidget : Widget { virtual void f(); char p2[0xf8 - 0xf0]; int f120; SliderWidget() { f120 = 0; } };
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }

@@ -54,11 +54,11 @@ open(p, 0);
 return ok();
 }
 };
-struct Str {
+struct UNI_STRING {
     int a;
-    Str(char *);
-    ~Str();
-    void *c();
+    UNI_STRING(const char *);
+    ~UNI_STRING();
+    void *c_str();
 };
 struct V;
 extern "C" void Clear__12PointerArrayFv(V *);
@@ -130,7 +130,7 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
     V v1;
     n1 = 0;
     PackedFile s1;
-    s1.Open(Str(p1).c());
+    s1.Open(UNI_STRING(p1).c_str());
     if (s1.Ok()) {
         char *end, *q;
         u8 first;
@@ -170,7 +170,7 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
     strcpy(p2, name);
     strcat(p2, "texture_requirements.txt");
     PackedFile s2;
-    s2.Open(Str(p2).c());
+    s2.Open(UNI_STRING(p2).c_str());
     V v2;
     int n2 = 0;
     if (s2.Ok()) {
@@ -228,7 +228,7 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
     V v3;
     int n3 = 0;
     PackedFile s3;
-    s3.Open(Str(p3).c());
+    s3.Open(UNI_STRING(p3).c_str());
     if (s3.Ok()) {
         char *end;
         u8 first;

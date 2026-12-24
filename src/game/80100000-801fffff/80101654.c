@@ -5,7 +5,7 @@ typedef struct { int *data; int next; int prev; int room; int count; } Arr;    /
 /* struct Menu of 8010e688: name, the lists of its widgets and actions and a third list, one action per button, the pools */
 typedef struct { int name; Arr lists[3]; int buttons[10]; int pools; char *vtbl; } Menu;
 extern char D_80322dbc[], D_80323258[], D_802fa548[];
-extern void __ct__7WStringFv(Menu *);
+extern void __ct__10UNI_STRINGFv(Menu *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -32,7 +32,7 @@ static inline void tail(Menu *o, int z) {
 }
 Menu *fn_80101654(Menu *o) {
     o->vtbl = D_80322dbc;
-    __ct__7WStringFv(o);
+    __ct__10UNI_STRINGFv(o);
     ini(&o->lists[0]);
     ini(&o->lists[1]);
     ini(&o->lists[2]);

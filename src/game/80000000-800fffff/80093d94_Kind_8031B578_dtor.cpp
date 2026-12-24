@@ -8,7 +8,7 @@
 extern "C" {
 void fn_80268d78(void *);
 void Release__10X_8020e424Fv(void *);
-void fn_8020dd04(void *);
+void f__9LodMeshesFv(void *);
 }
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct Interface1 { virtual void a() = 0; };
@@ -55,7 +55,7 @@ Kind_8031B578::~Kind_8031B578() {
     if (type != CT_STONE_CHARACTER) {
         useCount[type]--;
         if (useCount[type] == 0) {
-            fn_8020dd04(meshes[type]);
+            f__9LodMeshesFv(meshes[type]);
             textures[type]->Release();
             delete meshes[type];
             if (textures[type]) delete textures[type];

@@ -59,9 +59,9 @@ struct PackedFile : FileBase {
 /* wide string: 80007d68 = construct from char string, 80008ab0 = data, 80007fb4 = destroy */
 struct WStr { char *p; };
 extern "C" {
-void fn_80007d68(WStr *, const char *);
-char *fn_80008ab0(WStr *);
-void WString_dtor(WStr *, int);
+void __ct__10UNI_STRINGFPCc(WStr *, const char *);
+char *c_str__10UNI_STRINGFv(WStr *);
+void __dt__10UNI_STRINGFv(WStr *, int);
 }
 static inline void operator+=(V3 &a, const V3 &b) {
     a.x += b.x;
@@ -1670,9 +1670,9 @@ static inline f32 My_sqrtf(f32 x) {
 /* open a file by its narrow path; the engine's Open takes the wide-string object's data */
 static inline u8 OpenFile(PackedFile *f, const char *path) {
     WStr s;
-    fn_80007d68(&s, path);
-    f->Open(fn_80008ab0(&s), 0);
-    WString_dtor(&s, -1);
+    __ct__10UNI_STRINGFPCc(&s, path);
+    f->Open(c_str__10UNI_STRINGFv(&s), 0);
+    __dt__10UNI_STRINGFv(&s, -1);
     return f->IsOpen();
 }
 static inline u32 Swap(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }

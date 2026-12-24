@@ -3,9 +3,10 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
+struct Entity;
+extern "C" u8 fn_80066434(Entity *);
 struct Entity {
     char p0[0x14];
-    u8 IsEnabled();               /* 0x80066434 */
 };
 struct Entity_8033FC90 : Entity {    /* vtable 0x8033FC90, entity type 66 */
     char p14[0x1c];
@@ -20,6 +21,6 @@ u8 *Entity_8033FC90::Save(u8 *to, int *left) {
     *left -= 3;
     to[0] = state;
     to[1] = triggers;
-    to[2] = IsEnabled();
+    to[2] = fn_80066434(this);
     return to + 3;
 }

@@ -22,9 +22,9 @@ struct Sys {
 };
 extern "C" {
 extern Sys *sda_m69c0;
-void Charge_release_effect(Charge *t);
+void Release__6ChargeFv(Charge *t);
 }
-void Charge_release_effect(Charge *t)
+void Release__6ChargeFv(Charge *t)
 {
     switch (t->owner->char_type) {
     case CT_SEJANUS:

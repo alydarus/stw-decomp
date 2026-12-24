@@ -4,8 +4,8 @@
 
 // variant 0: u32 start = hash(key) % t->siz / 
 struct Str { int p; };
-extern "C" u16 *fn_80008ab0(Str *);
-extern "C" u16 WString_Length(Str *);
+extern "C" u16 *c_str__10UNI_STRINGFv(Str *);
+extern "C" u16 len__10UNI_STRINGCFv(Str *);
 extern "C" u8 WString_Equals(Str *, void *);
 struct Ent { int k; int v; };
 struct HT {
@@ -13,8 +13,8 @@ struct HT {
 };
 static inline u32 hash(Str *key) {
     u32 h = 0;
-    const u16 *c = fn_80008ab0(key);
-    int n = WString_Length(key);
+    const u16 *c = c_str__10UNI_STRINGFv(key);
+    int n = len__10UNI_STRINGCFv(key);
     u16 *p = (u16 *)&h;
     for (int i = n - 1; i >= 0; i--) p[i & 1] += c[i];
     return h;

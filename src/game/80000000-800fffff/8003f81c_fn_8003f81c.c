@@ -9,7 +9,7 @@ typedef struct {
     f32 xc;
 } Object_8003f81c;
 
-void fn_8003f81c(Object_8003f81c *p) {
+void __ct__3KeyFv(Object_8003f81c *p) {
     p->x0 = 0.0f;
     p->x4 = 0.0f;
     p->x8 = 0.0f;

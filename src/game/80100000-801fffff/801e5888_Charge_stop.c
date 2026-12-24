@@ -6,11 +6,11 @@ typedef struct Charge {     /* 801e5bd8, 801e58d0 */
     char p20[8];
     u8 on : 1, b1 : 1, nearList : 1, b3 : 1, started : 1, grows : 1, shows : 1, b7 : 1;
 } Charge;
-void Charge_release_effect(void *);
+void Release__6ChargeFv(void *);
 
 void Charge_stop(Charge *charge) {
     if (charge->group != -1) {
-        Charge_release_effect(charge);
+        Release__6ChargeFv(charge);
     }
     charge->b3 = 0;
 }
