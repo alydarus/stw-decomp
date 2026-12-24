@@ -42,12 +42,18 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern "C" void Ent_MULTI_TRIGGER_init(Ent_MULTI_TRIGGER *, int, u32);
 extern "C" void Ent_MULTI_TRIGGER_add_target(Ent_MULTI_TRIGGER *, int);
-extern "C" Ent_MULTI_TRIGGER *fn_8026f334(char *self, char **argp) {
-    char *s = *argp;
+struct Record {
+    char p0[0x38];
+    int random;
+    u32 count;
+    int targets[1];
+};
+extern "C" Ent_MULTI_TRIGGER *fn_8026f334(char *self, Record **argp) {
+    Record *s = *argp;
     Ent_MULTI_TRIGGER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MULTI_TRIGGER;
     u32 i;
-    Ent_MULTI_TRIGGER_init(o, *(int *)(s + 0x38), *(u32 *)(s + 0x3c));
-    for (i = 0; i < *(u32 *)(s + 0x3c); i++)
-        Ent_MULTI_TRIGGER_add_target(o, *(int *)((int)s + i * 4 + 0x40));
+    Ent_MULTI_TRIGGER_init(o, s->random, s->count);
+    for (i = 0; i < s->count; i++)
+        Ent_MULTI_TRIGGER_add_target(o, s->targets[i]);
     return o;
 }

@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct S8026ba40 {
     char p0[0x3c];
-    int x3c;
+    int names;
 } S8026ba40;
 
 static const char *const pre_8030daf8[] = {
@@ -55,24 +55,24 @@ struct Sx { virtual void s0(); Sx() {} };
 struct Ent_ANIMATION : EntityInterface, Sx { char pad[0x40 - 0x18]; Ent_ANIMATION() {} virtual ~Ent_ANIMATION(); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
-struct S { char p[0xc]; V3 pos; float x18; char q[0x2c - 0x1c]; int x2c; char r[0x38 - 0x30]; int x38; int x3c; int x40; int x44; int x48; };
+struct S { char p[0xc]; V3 pos; float yaw; char q[0x2c - 0x1c]; int parent; char r[0x38 - 0x30]; int model; int back_and_forth; int x40; int clip; int placed; };
 struct Desc { V4 p; float a; int b; int c; unsigned char d; unsigned char e; int f; };
 extern "C" void fn_80227ac8(void *, Desc *);
 extern "C" Ent_ANIMATION *EntLoad_ANIMATION(S8026ba40 *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0x40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_ANIMATION *o = new (p) Ent_ANIMATION;
-    bool b48 = s->x48 != 0;
+    bool b48 = s->placed != 0;
     Desc d;
     struct { V4 p; float a; } t;
-    t.p.x = s->pos.x; t.p.y = s->pos.y; t.p.z = s->pos.z; t.a = s->x18;
+    t.p.x = s->pos.x; t.p.y = s->pos.y; t.p.z = s->pos.z; t.a = s->yaw;
     d.p.x = t.p.x; d.p.y = t.p.y; d.p.z = t.p.z; d.p.w = t.p.w;
     d.a = t.a;
-    d.b = s->x38;
-    d.c = self->x3c + s->x44;
-    d.d = s->x3c != 0;
+    d.b = s->model;
+    d.c = self->names + s->clip;
+    d.d = s->back_and_forth != 0;
     d.e = b48;
-    d.f = s->x2c;
+    d.f = s->parent;
     fn_80227ac8(o, &d);
     return o;
 }

@@ -12,7 +12,7 @@ typedef struct Ent_SHRINE {
     char p1d[3];
     V4 pos;                         /* 0x20 */
     int kind;                       /* 0x30 0 or 1 (80232d0c) */
-    int x34;
+    int flipbook;                   /* 0x34 number of its model (80232c6c) */
     GroupRange full_groups;         /* 0x38 collision while there is something left (80233568) */
     GroupRange empty_groups;        /* 0x40 */
     struct Flipbook *model;         /* 0x48 */

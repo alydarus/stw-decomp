@@ -40,23 +40,23 @@ struct Loader {
 };
 struct Setup {
     Vector4 pos;
-    float x10;
-    int x14;
-    char *x18;
-    int x1c, x20, x24, x28, x2c, x30;
+    float yaw;
+    int kind;
+    char *clip;
+    int model, x20, rest_first, rest_count, kicked_first, kicked_count;
 };
 struct Record {
     char p0[0xc];
     Vector3 pos;
     float yaw;
     char p1c[0x38 - 0x1c];
-    int x38;
+    int model;
     char p3c[8];
     int clip;
     int p48;
-    int x4c;
+    int kind;
     int p50;
-    int x54, x58, x5c, x60, x64;
+    int x54, rest_first, rest_count, kicked_first, kicked_count;
 };
 class Ent_KICKABLE {
 public:
@@ -69,16 +69,16 @@ extern "C" Ent_KICKABLE *fn_802711d0(Loader *loader, Record **record) {
     Ent_KICKABLE *o = new Ent_KICKABLE;
     Setup s;
     s.pos = r->pos;
-    s.x10 = r->yaw;
-    s.x14 = r->x4c;
-    s.x18 = loader->strings + r->clip;
-    s.x1c = r->x38;
+    s.yaw = r->yaw;
+    s.kind = r->kind;
+    s.clip = loader->strings + r->clip;
+    s.model = r->model;
     s.x20 = 0;
     s.x20 = r->x54;
-    s.x24 = r->x58;
-    s.x28 = r->x5c;
-    s.x2c = r->x60;
-    s.x30 = r->x64;
+    s.rest_first = r->rest_first;
+    s.rest_count = r->rest_count;
+    s.kicked_first = r->kicked_first;
+    s.kicked_count = r->kicked_count;
     o->setup(s);
     return o;
 }

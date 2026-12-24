@@ -1,29 +1,27 @@
 /* EntLoad_NULL @ 80269e90  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool+bf) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-#include "match/C/ctx_C.h"
+#include "include/shared/entity.h"
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
+extern char D_80314708[], D_80316CF0[], D_8033F500[];    /* class tables: the two bases and its own */
+void *Memory_Alloc(int, void *, void *, int, int);
 
-extern char D_80314708[];
-extern char D_80316CF0[];
-extern char D_8033F500[];
-char *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+/* an entity with nothing of its own */
+Entity *EntLoad_NULL(void *manager, void *context) {
+    Entity *entity;
 
-char *EntLoad_NULL(void *loader, void *context) {
-    char *temp_r3;
-
-    temp_r3 = Memory_Alloc(0x14, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
-    if (temp_r3 != NULL) {
-        M2C_FIELD(temp_r3, s32 *, 0) = ((s32)D_80314708);
-        M2C_FIELD(temp_r3, s32 *, 0) = ((s32)D_80316CF0);
-        M2C_FIELD(temp_r3, s16 *, 4) = 0;
-        M2C_FIELD(temp_r3, s16 *, 6) = 0;
-        M2C_FIELD(temp_r3, s32 *, 8) = 0;
-        M2C_FIELD(temp_r3, s32 *, 0xC) = 0;
-        M2C_FIELD(temp_r3, s16 *, 0x10) = 0;
-        ((BF8 *)((char *)(temp_r3) + 0x12))->b0 = 1;
-        ((BF8 *)((char *)(temp_r3) + 0x12))->b1 = 1;
-        M2C_FIELD(temp_r3, s32 *, 0) = ((s32)D_8033F500);
+    entity = Memory_Alloc(0x14, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (entity != NULL) {
+        entity->vtbl = D_80314708;
+        entity->vtbl = D_80316CF0;
+        entity->target_id = 0;
+        entity->uid = 0;
+        entity->x8 = 0;
+        entity->parent = 0;
+        entity->set_control_id = 0;
+        entity->ent_flags.b0 = 1;
+        entity->ent_flags.b1 = 1;
+        entity->vtbl = D_8033F500;
     }
-    return temp_r3;
+    return entity;
 }

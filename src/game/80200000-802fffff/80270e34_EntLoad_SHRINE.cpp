@@ -31,15 +31,15 @@ struct Vector4 {
 };
 struct Setup {
     Vector4 pos;
-    int x10, x14, x18, x1c, x20, x24;
+    int kind, flipbook, first_full, full_count, first_empty, empty_count;
 };
 struct Record {
     char p0[0xc];
     Vector3 pos;
     char p18[0x38 - 0x18];
-    int x38;
+    int kind;
     int p3c;
-    int x40, x44, x48, x4c, x50;
+    int flipbook, first_full, full_count, first_empty, empty_count;
 };
 class Ent_SHRINE {
 public:
@@ -52,12 +52,12 @@ extern "C" Ent_SHRINE *fn_80270e34(void *, Record **record) {
     Ent_SHRINE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SHRINE;
     Setup s;
     s.pos = r->pos;
-    s.x10 = r->x38;
-    s.x14 = r->x40;
-    s.x18 = r->x44;
-    s.x1c = r->x48;
-    s.x20 = r->x4c;
-    s.x24 = r->x50;
+    s.kind = r->kind;
+    s.flipbook = r->flipbook;
+    s.first_full = r->first_full;
+    s.full_count = r->full_count;
+    s.first_empty = r->first_empty;
+    s.empty_count = r->empty_count;
     o->init(s);
     return o;
 }

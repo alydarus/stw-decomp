@@ -58,12 +58,17 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Ent_RADAR_PULSE_init(void *, char *, char *);
-extern "C" L2_80331e68 *fn_8026e0c0(char *self, char **argp) {
+extern "C" void Ent_RADAR_PULSE_init(void *, u32 *, float *);
+struct Record {
+    char p0[0x38];
+    float times[26];
+    u32 targets[26];
+};
+extern "C" L2_80331e68 *fn_8026e0c0(char *self, Record **argp) {
 
     void *p = operator new(60, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_80331e68 *o = new (p) L2_80331e68;
-    char *s = *argp;
-    Ent_RADAR_PULSE_init(o, s + 0xa0, s + 0x38);
+    Record *s = *argp;
+    Ent_RADAR_PULSE_init(o, s->targets, s->times);
     return o;
 }

@@ -42,12 +42,18 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern "C" void Alloc__12MultiManagerFi(Ent_MULTIMANAGER *, u32);
 extern "C" void Add__12MultiManagerFfi(Ent_MULTIMANAGER *, float, int);
-extern "C" Ent_MULTIMANAGER *fn_80269a2c(char *self, char **argp) {
-    char *s = *argp;
+struct Record {
+    char p0[0x38];
+    u32 count;
+    float times[26];
+    int targets[26];
+};
+extern "C" Ent_MULTIMANAGER *fn_80269a2c(char *self, Record **argp) {
+    Record *s = *argp;
     Ent_MULTIMANAGER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MULTIMANAGER;
     u32 i;
-    Alloc__12MultiManagerFi(o, *(u32 *)(s + 0x38));
-    for (i = 0; i < *(u32 *)(s + 0x38); i++)
-        Add__12MultiManagerFfi(o, ((float *)(s + 0x3c))[i], ((int *)(s + 0xa4))[i]);
+    Alloc__12MultiManagerFi(o, s->count);
+    for (i = 0; i < s->count; i++)
+        Add__12MultiManagerFfi(o, s->times[i], s->targets[i]);
     return o;
 }
