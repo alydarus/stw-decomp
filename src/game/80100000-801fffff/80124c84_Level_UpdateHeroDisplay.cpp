@@ -10,47 +10,26 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
-struct Cue_80124c84;
+#include "include/sound.h"
 
-struct Stream_80124c84 {
-    u32 data;
-    char p4[0x78 - 0x4];
-    Cue_80124c84 *cue;
-    char p7c[0x82 - 0x7c];
-    u16 pending;
-    u32 serial;
+extern "C" bool fn_80264810(SoundVoice *s);
 
-    bool live();
-    bool heldBy(Cue_80124c84 *c, u32 n)
-    {
-        bool yes = false;
-        if (c == cue && n == serial)
-            yes = live();
-        return yes;
-    }
-};
-
-extern "C" bool fn_80264810(Stream_80124c84 *s);
-
-inline bool Stream_80124c84::live()
+static inline bool Live(SoundVoice *v)
 {
-    return pending || (data && fn_80264810(this));
+    return v->delay || (v->ax && fn_80264810(v));
 }
-
-struct Slot_80124c84 {
-    Stream_80124c84 *stream;
-};
-
-struct Cue_80124c84 {
-    u32 serial;
-    void *voice;
-    u32 x8;
-    Slot_80124c84 *slot;
-
+static inline bool HeldBy(SoundVoice *v, FxHandle2D *h, void *sample)
+{
+    bool yes = false;
+    if (h == v->owner && sample == v->sample)
+        yes = Live(v);
+    return yes;
+}
+struct Cue_80124c84 : FxHandle2D {
     bool playing()
     {
-        if (slot)
-            return slot->stream->heldBy(this, serial);
+        if (channel)
+            return HeldBy(channel->voice, this, sample);
         return false;
     }
 };
@@ -59,7 +38,6 @@ struct PowerState {
     char p0[0x1a];
     s16 stance;
 };
-
 
 struct World_80124c84 {
     char p0[8];
@@ -119,7 +97,7 @@ extern "C" void Level_UpdateHeroDisplay(Owner_80124c84 *o, u8 skip)
     s32 lv = PowerState_get_meter(h->power);
     Display_Update(sda_m7504, hp, stance, lv, skip);
     if (D_804575a0.owner || menuOpen()) {
-        if (o->cue.voice && o->cue.playing())
+        if (o->cue.def && o->cue.playing())
             FxHandle2D_stop(&o->cue);
     }
     BattleStats *st = sda_m7708->health.stats;
@@ -128,22 +106,22 @@ extern "C" void Level_UpdateHeroDisplay(Owner_80124c84 *o, u8 skip)
     low /= 5;
     if (now <= low) {
         if (hp == 0) {
-            if (o->cue.voice && o->cue.playing())
+            if (o->cue.def && o->cue.playing())
                 FxHandle2D_stop(&o->cue);
         } else if (!D_804575a0.owner && !menuOpen() && !locked()) {
-            if (o->cue.voice) {
+            if (o->cue.def) {
                 if (!o->cue.playing())
                     FxHandle2D_play(&o->cue);
                 else
                     FxHandle2D_update(&o->cue);
             } else {
                 FxHandle2D_attach_by_id(&o->cue, 0x62, 0);
-                if (o->cue.voice)
+                if (o->cue.def)
                     FxHandle2D_play(&o->cue);
             }
         }
     } else {
-        if (o->cue.voice && o->cue.playing())
+        if (o->cue.def && o->cue.playing())
             FxHandle2D_stop(&o->cue);
     }
 }

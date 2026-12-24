@@ -7,47 +7,32 @@
    the first compare (lwz r5 at 80031cac), so it is a local.
    8018109c takes the entire 16-byte link, compares its identifier with node+0x84, clears link+0xc and changes its flag at +8.
    80206120 forwards the seed and upper bound to 8007c1dc, which overwrites r5 before reading it. */
-/* Field names: active (8005bf10 / 8005c168); sound_link (8018109c stops the sound of the link). */
+/* Field names: sound_link (8018109c stops the sound of the link). */
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 typedef struct B8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } B8;
-typedef struct Record { struct Node *node; float x4, x8; } Record;
-typedef struct Link {
-    unsigned id;
-    void *x4;
-    B8 flags;
-    char p9[3];
-    Record *record;
-} Link;
-typedef struct Node {
-    void *x0;
-    char p4[0x78 - 4];
-    Link *link;
-    char p7c[0x82 - 0x7c];
-    u16 active;
-    unsigned id;
-} Node;
+#include "include/sound.h"
 typedef struct O {
     char p0[0x6c];
     int state;
     int prev_state;
     f32 timer;
-    Link sound_link;
+    FxHandle sound_link;
 } O;
 extern int sda_m6630;
 int Rng_int(int *state, int maximum);
-u8 fn_80264810(Node *n);
-void FxHandle_stop(Link *l);
+u8 fn_80264810(SoundVoice *n);
+void FxHandle_stop(FxHandle *l);
 static inline u8 is_linked(O *o)
 {
     int r;
-    if (!o->sound_link.flags.b80) {
+    if (!o->sound_link.active) {
         r = 0;
-    } else if (o->sound_link.record) {
-        Node *n = o->sound_link.record->node;
-        unsigned id = o->sound_link.id;
-        r = &o->sound_link == n->link && id == n->id && (n->active != 0 || (n->x0 && fn_80264810(n)));
+    } else if (o->sound_link.channel) {
+        SoundVoice *n = o->sound_link.channel->voice;
+        void *id = o->sound_link.sample;
+        r = &o->sound_link == n->owner && id == n->sample && (n->delay != 0 || (n->ax && fn_80264810(n)));
     } else {
         r = 0;
     }
@@ -59,7 +44,7 @@ void Ent_ACT_CIVILIAN_PANIC_SetState3(O *o)
     o->prev_state = prev;
     o->state = 3;
     o->timer = 1.0f + (f32)Rng_int(&sda_m6630, 3);
-    if (o->sound_link.x4) {
+    if (o->sound_link.def) {
         if (is_linked(o)) {
             FxHandle_stop(&o->sound_link);
         }

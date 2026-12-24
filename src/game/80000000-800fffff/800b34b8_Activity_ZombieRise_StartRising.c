@@ -10,9 +10,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { char p[0x31]; u8 frame_not_laying; } AN;
 typedef struct Skeleton { char p[0xc]; AN *a[1]; } Skeleton;
-typedef struct Q { unsigned int x0; char p4[0x78 - 4]; unsigned int *link; char p7c[0x82 - 0x7c]; u16 active; unsigned int id; } Q;
-typedef struct S { ActivityData base; int rising; unsigned int sample; unsigned int def; Bits8 sound_flags; char p1d[3];
-    Q **channel; } S;
+#include "include/sound.h"
+typedef struct S { ActivityData base; int rising; FxHandle sound; } S;
 typedef struct Effects { char p0[0x1a8]; char rising_zombies[4]; } Effects;    /* 800b3954 */
 extern Effects *sda_m69c0;
 extern Character *sda_m7708;
@@ -23,9 +22,9 @@ extern void Character_RumbleLong(Character *);
 extern void Order_Death_RequestGibs(void *);
 extern int ZombiesRising_Start(char *, float *);
 extern void *SoundTables_Pick(int, int);
-extern void fn_801806ac(unsigned int *, void *);
-extern u8 fn_80264810(Q *);
-extern void FxHandle_play(unsigned int *, float *);
+extern void fn_801806ac(FxHandle *, void *);
+extern u8 fn_80264810(SoundVoice *);
+extern void FxHandle_play(FxHandle *, float *);
 extern double atan2(double, double);
 extern float Rng_float(int *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
@@ -51,18 +50,18 @@ static inline void setang(Character *e, float v) {
     if (e->yaw != v) e->yaw_changed = 1;
     e->yaw = v;
 }
-static inline u8 qplay(Q *q, unsigned int *id) {
-    unsigned int v = *id;
+static inline u8 qplay(SoundVoice *q, FxHandle *id) {
+    void *v = id->sample;
     u8 r = 0;
-    if (id == q->link && v == q->id) {
-        if (q->active != 0 || (q->x0 != 0 && fn_80264810(q))) r = 1;
+    if (id == q->owner && v == q->sample) {
+        if (q->delay != 0 || (q->ax != 0 && fn_80264810(q))) r = 1;
     }
     return r;
 }
 static inline u8 playing(S *s) {
     u8 r;
-    if (!s->sound_flags.b0) r = 0;
-    else if (s->channel) r = qplay(*s->channel, &s->sample);
+    if (!s->sound.active) r = 0;
+    else if (s->sound.channel) r = qplay(s->sound.channel->voice, &s->sound);
     else r = 0;
     return r;
 }
@@ -93,10 +92,10 @@ void StartRising__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 fla
         return;
     }
     s->rising = ZombiesRising_Start(sda_m69c0->rising_zombies, &s->base.owner->pos.x);
-    if (s->def == 0) {
-        fn_801806ac(&s->sample, SoundTables_Pick(0x45, 0));
-        if (s->def != 0) {
-            if (!playing(s)) FxHandle_play(&s->sample, &s->base.owner->pos.x);
+    if (s->sound.def == 0) {
+        fn_801806ac(&s->sound, SoundTables_Pick(0x45, 0));
+        if (s->sound.def != 0) {
+            if (!playing(s)) FxHandle_play(&s->sound, &s->base.owner->pos.x);
         }
     }
     s->base.owner->state30c.b5 = 1;

@@ -28,50 +28,26 @@ struct Range {
     f32 radius;
 };
 
-struct Emitter;
+#include "include/sound.h"
 
-struct Voice {
-    void *stream;
-    char p4[0x78 - 4];
-    Emitter *owner;
-    char p7c[6];
-    u16 busy;
-    u32 handle;
+extern "C" int fn_80264810(SoundVoice *);
 
-    u8 plays(Emitter *e, u32 h);
-};
-
-extern "C" int fn_80264810(Voice *);
-
-struct Emitter {
-    u32 id;
-    Range *range;
-    u8 on : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
-    char p9[3];
-    Voice **voice;
-
-    u8 playing() {
-        u8 r;
-        if (!on) {
-            r = 0;
-        } else if (voice) {
-            r = (*voice)->plays(this, id);
-        } else {
-            r = 0;
-        }
-        return r;
-    }
-};
-
-inline u8 Voice::plays(Emitter *e, u32 h)
-{
+static inline u8 Plays(SoundVoice *v, FxHandle *h, void *sample) {
     u8 r = 0;
-    if (e == owner && h == handle) {
-        if (busy || (stream && (u8)fn_80264810(this)))
-            r = 1;
+    if (h == v->owner && sample == v->sample) {
+        if (v->delay || (v->ax && (u8)fn_80264810(v))) r = 1;
     }
     return r;
 }
+struct Emitter : FxHandle {
+    u8 playing() {
+        u8 r;
+        if (!active) r = 0;
+        else if (channel) r = Plays(channel->voice, this, sample);
+        else r = 0;
+        return r;
+    }
+};
 
 struct Shard {
     V4 pos;
@@ -130,7 +106,7 @@ extern "C" void CatapultShots_Move(Debris *d)
         d->inst[d->count].m = m;
         d->count++;
         if (!s->landed) {
-            if (!s->snd.range)
+            if (!s->snd.def)
                 continue;
             V4 cameraPosition;
             V4 *cam = &cameraPosition;
@@ -138,11 +114,11 @@ extern "C" void CatapultShots_Move(Debris *d)
             V4 displacement;
             V4 *to = &displacement;
             to->set(cam->x - s->pos.x, cam->y - s->pos.y, cam->z - s->pos.z);
-            if (!(to->mag2() < s->snd.range->radius))
+            if (!(to->mag2() < s->snd.def->range_squared))
                 continue;
-            if (s->snd.range && s->snd.playing())
+            if (s->snd.def && s->snd.playing())
                 FxHandle_stop(&s->snd);
-            if (s->snd2 && s->snd2->range && s->snd2->playing())
+            if (s->snd2 && s->snd2->def && s->snd2->playing())
                 FxHandle_stop(s->snd2);
             s->landed = 0;
             s->landed = 1;
@@ -156,9 +132,9 @@ extern "C" void CatapultShots_Move(Debris *d)
             if (s->snd2)
                 FxHandle_play(s->snd2, &s->pos);
         } else {
-            if (s->snd.range)
+            if (s->snd.def)
                 FxHandle_update(&s->snd, &s->pos);
-            if (s->snd2 && s->snd2->range)
+            if (s->snd2 && s->snd2->def)
                 FxHandle_update(s->snd2, &s->pos);
         }
     }
