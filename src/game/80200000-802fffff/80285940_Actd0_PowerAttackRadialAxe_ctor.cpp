@@ -1,0 +1,51 @@
+/* 80285940 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__26Actd0_PowerAttackRadialAxeFP9Character */
+//CPP
+#include "match/ctx.h"
+#include "include/shared/character.h"
+
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef signed char s8;
+extern "C" {
+void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
+void fn_80159b1c(int sound, float *at);
+void fn_8020468c(void *, int kind, float *at);
+extern char D_803af484[];
+}
+/* animation player of an actor */
+/* functions of this file on the shared AnimPlayer */
+struct Animation : AnimPlayer {
+    void Loop(int animation) {
+        if (flags.b0) ActorAnimView_CaptureBlendPose(&(*(AnimPlayer *)&rows));
+        clip_id = animation;
+        time = 0.0f;
+        speed = 1.0f;
+        frame = (int)(time / 0.05f);
+        flags.b0 = 1;
+        loop_start = time;
+        loop_end_frame = frame + 2;
+        float end = 0.05f * (float)loop_end_frame;
+        loop_length = end - loop_start;
+        MatrixBlock_StartClip(&(*(AnimPlayer *)&rows), &(*(AnimPlayer *)&rows));
+    }
+};
+/* what an actor is doing; vtable 0x80311958 */
+struct Actd0_PowerAttackRadialAxe : Activity {
+    u8 x10;
+    u8 x11;
+    Actd0_PowerAttackRadialAxe(Character *a);
+    virtual ~Actd0_PowerAttackRadialAxe();
+};
+Actd0_PowerAttackRadialAxe::Actd0_PowerAttackRadialAxe(Character *a) : Activity(a, 0xd0) {
+    a->state30c.b1 = 1;
+    a->flags5d0.b3 = 1;
+    a->flags236.b5 = 1;
+    f1 = 0;
+    f2 = 0;
+    ((Animation &)a->anim).Loop(0x67);
+    f6 = 0;
+    fn_80159b1c(0x75, (&a->pos.x));
+    fn_8020468c(D_803af484, 0x1d, (&a->pos.x));
+    x11 = 0x80;
+}

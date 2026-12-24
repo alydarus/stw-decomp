@@ -5,7 +5,7 @@ extern char D_80318280[];
 extern char D_803197c0[];
 extern char D_8031af98[];
 extern void __ct__13CharacterKindFv(CharacterKind *);
-extern void __ct__7TextureFv(SkinMesh *);
+extern void __ct__13CharacterMeshFv(SkinMesh *);
 extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
@@ -41,7 +41,7 @@ DummyCollisionKind *DummyCollisionKind_ctor(DummyCollisionKind *o, int k, int a)
     void *p;
     __ct__13CharacterKindFv(&o->base);
     SetVtable(&o->base, D_8031b440);
-    __ct__7TextureFv(&o->mesh);
+    __ct__13CharacterMeshFv(&o->mesh);
     o->group = a;
     o->list.last = 0;
     o->list.first = 0;

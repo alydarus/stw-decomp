@@ -32,11 +32,11 @@ struct Entity {
     u8 x12;
 };
 /* vtable 0x8031b858 */
-struct Entity_8031B858 : Entity {
+struct UpdateListEntity : Entity {
     virtual void Update();                  /* +0x120 */
     virtual void Added();                   /* +0x124 */
     virtual void Removed();                 /* +0x128 */
-    Entity_8031B858 *prev, *next;
+    UpdateListEntity *prev, *next;
     u8 active;
 };
 extern "C" {
@@ -46,9 +46,9 @@ void Entity_trigger_self(Entity *);      /* Entity_trigger_self */
 u8 fn_801466ec(Character **);
 }
 /* vtable 0x8033c7c4 */
-struct SquadManager : Entity_8031B858 {
+struct SquadManager : UpdateListEntity {
     char p20[4];
-    Entity_8031B858 *current;
+    UpdateListEntity *current;
     char p28[0x30 - 0x28];
     Character **squad;
     virtual void Update();

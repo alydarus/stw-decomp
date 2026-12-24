@@ -24,10 +24,10 @@ struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by
     u16 x10;
     u8 enabled : 1, x12 : 7;
 };
-struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on and off */
+struct UpdateListEntity : Entity {    /* vtable 0x8031B858; can be switched on and off */
     Entity *prev, *next;    /* list of the active ones, 0x80066840 */
     u8 active;
-    virtual ~Entity_8031B858();    /* 0x8009a544 */
+    virtual ~UpdateListEntity();    /* 0x8009a544 */
 };
 struct Pickup : Entity {    /* vtable 0x8032E05C, 0x13c bytes, constructor 0x80177efc */
     u8 parts;    /* one bit for each of the three parts */
@@ -60,7 +60,7 @@ struct PickupPtrs { Pickup **item; u32 count; ~PickupPtrs() { fn_8017d938(this);
 struct Pickups { Pickup *item; u32 count; ~Pickups() { fn_8017d894(this); } };
 struct QueuedPickups { QueuedPickup *item; u32 count; ~QueuedPickups() { fn_8017d7d0(this); } };
 struct QueuedPickupPtrs { QueuedPickup **item; u32 count; ~QueuedPickupPtrs() { fn_8017d718(this); } };
-struct PickupManager : Entity_8031B858 {    /* vtable 0x8032DF30 */
+struct PickupManager : UpdateListEntity {    /* vtable 0x8032DF30 */
     PickupPtrs placed;
     Pickups dynamic;
     QueuedPickups queued;

@@ -40,7 +40,7 @@ float Fireballs_FarthestDistanceSq(void *, Character *, W *, void *);
 void Tactics_NotifyNearbyLeaders(void *, Character *, float);
 void Activities_StartPowerAttackRadialAxe(void *);
 void fn_80136414(Y *, V4 *, V4 *, int);
-void Stop__10MoveModuleFv(Y *);
+void stop_moving__14SteeringHelperFv(Y *);
 void fn_802556a0(void *, int);
 void Activities_StartFireThrowTwoPart(void *, int);
 void Navigator_set_flag3c(X *, int);
@@ -75,7 +75,7 @@ static inline void Steer(O *o) {
     o->x34->x70 = 0.15f;
 }
 static inline void Hold(O *o) {
-    Stop__10MoveModuleFv(o->x34);
+    stop_moving__14SteeringHelperFv(o->x34);
     o->x34->x65.b6 = 1;
 }
 static inline M44 *Bone(Character *e, int k) {

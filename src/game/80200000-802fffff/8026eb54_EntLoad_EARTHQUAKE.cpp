@@ -22,20 +22,20 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-class Object_8022b910 {
+class Ent_EARTHQUAKE {
 public:
     char p0[0x14];
     int x14, x18;
-    Object_8022b910();    /* 0x8022b910 */
+    Ent_EARTHQUAKE();    /* 0x8022b910 */
     void setup(int a, int b) { x14 = a; x18 = b; }
 };
 struct Record {
     char p0[0x38];
     int x38, x3c;
 };
-extern "C" Object_8022b910 *fn_8026eb54(void *, Record **record) {
+extern "C" Ent_EARTHQUAKE *fn_8026eb54(void *, Record **record) {
     Record *r = *record;
-    Object_8022b910 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_8022b910;
+    Ent_EARTHQUAKE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_EARTHQUAKE;
     o->setup(r->x38, r->x3c);
     return o;
 }

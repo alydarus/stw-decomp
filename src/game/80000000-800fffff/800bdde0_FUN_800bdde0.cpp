@@ -7,21 +7,21 @@ typedef float f32;
 /* the parts of the display; the number of a class is the address of its Hide() */
 struct Score { int x0[0x328]; void Hide(); };
 struct StopwatchDisplay { int x0[7]; void HideZero(); };
-struct Part_800d1a58 { int x0[6]; void Start(); };    /* Start = 0x800d1a58 */
+struct OverlaySprites { int x0[6]; void Start(); };    /* Start = 0x800d1a58 */
 struct TextList { int x0[0x37d]; void Clear(); void Hide(); };    /* Clear = 0x800caf18, Hide = 0x800cd1f8 */
 struct Messages { int x0[0x56]; void Reset(); void Stop(); };    /* Reset = 0x800ce244, Stop = 0x800cf0ec */
 struct TextPair { int x0[5]; void Hide(); };    /* 0x800d12b4 */
-struct TextLine_800d15d8 { int x0[4]; void Hide(); };
-struct TextLine_800c6568 { int x0[6]; void Hide(); };
+struct Banner { int x0[4]; void Hide(); };
+struct RoundTimer { int x0[6]; void Hide(); };
 struct Display {
     Score score;
     StopwatchDisplay xca0;
-    Part_800d1a58 xcbc;
+    OverlaySprites xcbc;
     TextList list;
     Messages messages;
     TextPair pair;
-    TextLine_800d15d8 line;
-    TextLine_800c6568 line2;
+    Banner line;
+    RoundTimer line2;
     u8 active;
     f32 time;
     void Hide() {    /* also out of line at 0x800bdd28 */

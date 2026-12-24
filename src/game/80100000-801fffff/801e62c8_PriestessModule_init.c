@@ -7,8 +7,8 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-/* Stop__10MoveModuleFv; issue #14: receives the steering module (GC 0x801e62f0; Xbox 0xc3116 passes it as this to 0xbc280) */
-void Stop__10MoveModuleFv(SteeringHelper *p);
+/* stop_moving__14SteeringHelperFv; issue #14: receives the steering module (GC 0x801e62f0; Xbox 0xc3116 passes it as this to 0xbc280) */
+void stop_moving__14SteeringHelperFv(SteeringHelper *p);
 
 static inline void CopyPosition(f32 *to, const f32 *from)
 {
@@ -21,7 +21,7 @@ static inline void CopyPosition(f32 *to, const f32 *from)
 void PriestessModule_init(PriestessIdleModule *m)
 {
     m->base.host->flags235.b5 = 0;
-    Stop__10MoveModuleFv(m->base.steering);
+    stop_moving__14SteeringHelperFv(m->base.steering);
     CopyPosition(m->home_pos, (&m->base.host->spawn_pos.x));
     m->grab_timer = 0.1f * m->base.host->health.retaliate_level;
     m->attack_timer = 3.0f * (0.1f * m->base.host->health.retaliate_level);

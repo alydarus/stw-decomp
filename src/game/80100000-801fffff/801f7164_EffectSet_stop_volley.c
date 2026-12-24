@@ -3,11 +3,11 @@
  * 801f76e0 clears the Throw state initialised by 801f7644. */
 #include "match/ctx.h"
 
-typedef struct Effect_801F7218 Effect_801F7218;
+typedef struct SejanusBomb SejanusBomb;
 typedef struct Throw Throw;
 typedef struct Beam Beam;
 typedef struct EffectSet {
-    Effect_801F7218 *x0;
+    SejanusBomb *x0;
     Throw *x4;
     Beam *x8;
 } EffectSet;

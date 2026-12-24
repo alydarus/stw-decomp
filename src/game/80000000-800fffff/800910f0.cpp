@@ -16,7 +16,7 @@ typedef unsigned int u32;
 enum BodyKind { BODY_FIRST };
 /* the files chosen for one part of the outfit */
 struct Choice { u8 x0, standard, shiney, metallic; char path[0x100]; u8 shadow, second; };
-struct Texture;
+struct CharacterMesh;
 struct Outfit { char p[0x110]; };
 struct TextureFile { int x0, x4, x8; TextureFile() : x0(0), x4(0) {} };
 struct Skeleton { char p0[0x67c]; Skeleton(int id, char *file); };    /* 0x8003b85c */
@@ -33,7 +33,7 @@ void SharedTextures_ctor(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 void *fn_80268b30(int, char *, const char *, int, int);
-void fn_8020c844(Texture *, char *, int);
+void fn_8020c844(CharacterMesh *, char *, int);
 void fn_8020e388(void *, char *);
 void __ct__8FileNameFiPCc(Outfit *, int, char *);
 u8 fn_8008e920(Outfit *, int, int, Choice *);
@@ -41,10 +41,10 @@ void ItemList_Init(void *, Outfit *);
 void fn_802731e8(void *, char *);
 void fn_8009196c(void *, char *);
 }
-struct Texture {
+struct CharacterMesh {
     char p[0x218];
-    Texture();     /* 0x8020c7f8 */
-    ~Texture();    /* 0x8020d9e8 */
+    CharacterMesh();     /* 0x8020c7f8 */
+    ~CharacterMesh();    /* 0x8020d9e8 */
 };
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -68,10 +68,10 @@ struct ModelSet {
     ~ModelSet();    /* 0x80098908 */
     u8 on;
     char p1[3];
-    Texture standard, shiney, metallic, second;
+    CharacterMesh standard, shiney, metallic, second;
     u8 gloss;
     char p865[3];
-    Texture shadow;
+    CharacterMesh shadow;
     void Load(const Choice &c) {
         char name[0x80];
         if (c.standard) {
@@ -108,7 +108,7 @@ struct ModelSet {
 };
 /* the textures of the whole body */
 struct Skin {
-    Texture standard, shiney;
+    CharacterMesh standard, shiney;
     u8 gloss;
     char p431[3];
     void Load(const Choice &c) {

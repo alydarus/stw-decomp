@@ -4,7 +4,7 @@
 void idx_8020fadc(void *);
 void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_80268d78(void *);           /* heap free */
-void __dt__15Effect_802111b0Fv(void);
+void __dt__8DeathfogFv(void);
 void fn_8020f9ec(PtrPool *p) {
     int i;
     for (i = 0; i < p->count; i++) {
@@ -12,7 +12,7 @@ void fn_8020f9ec(PtrPool *p) {
     }
     p->count = 0;
     if (p->blocks != NULL) {
-        __destroy_new_array(p->blocks, __dt__15Effect_802111b0Fv);
+        __destroy_new_array(p->blocks, __dt__8DeathfogFv);
         p->blocks = NULL;
     }
     if (p->items != NULL) {

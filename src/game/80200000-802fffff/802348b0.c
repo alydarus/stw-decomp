@@ -34,7 +34,7 @@ static const char *const pre_[] = {
 
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void __ct__3PosFv(void);
+extern void __ct__4Vec3Fv(void);
 extern void PointCloud_CentreAndGetOrigin(V4 *, M *, int, int);
 extern int stricmp(const char *, const char *);
 extern void *fn_801596c4(int, int);
@@ -47,7 +47,7 @@ static inline void setv(V3 *d, float x, float y, float z) {
 static inline M *mctor(M *m, V4 *pts, u16 n) {
     u16 i;
     m->n = n;
-    m->x4 = __construct_new_array(fn_80268b30(m->n * 0xc + 0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__3PosFv, 0, 0xc, m->n);
+    m->x4 = __construct_new_array(fn_80268b30(m->n * 0xc + 0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4Vec3Fv, 0, 0xc, m->n);
     m->x8 = fn_80268b30(m->n * 2, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < m->n; i++) {
         V3 *d = &m->x4[i];

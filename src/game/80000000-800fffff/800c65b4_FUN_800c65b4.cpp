@@ -4,10 +4,10 @@
 
 typedef unsigned char u8;
 typedef float f32;
-struct Object_800d874c { int x0[0x1a]; Object_800d874c(); ~Object_800d874c(); };    /* constructor 0x800d874c, destructor 0x800746f4 */
+struct RadarSlot { int x0[0x1a]; RadarSlot(); ~RadarSlot(); };    /* constructor 0x800d874c, destructor 0x800746f4 */
 struct SlotTable {
     int x0, x4;
-    Object_800d874c slot[26];
+    RadarSlot slot[26];
     int xa98, xa9c;
     u8 xaa0;
     f32 xaa4;

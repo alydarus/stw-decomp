@@ -11,8 +11,8 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern void *sda13_m6ee8;
 extern char D_8033E328[];
 
-void *__ct__10D_8014904cFv(void *);
-M2C_UNK init__10D_8014904cFv(void *);
+void *__ct__10HydraHeadsFv(void *);
+M2C_UNK Reset__10HydraHeadsFv(void *);
 void fn_80149a50(void *, s32, s32, s32, s32);
 void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
@@ -24,10 +24,10 @@ void *fn_8027171c(char *arg0, S8027171c **arg1) {
     if ((u32) sda13_m6ee8 == 0) {
      var_r0 = fn_80268b30(0x358, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
      if (var_r0 != 0) {
-     var_r0 = __ct__10D_8014904cFv(var_r0);
+     var_r0 = __ct__10HydraHeadsFv(var_r0);
         }
      sda13_m6ee8 = var_r0;
-     init__10D_8014904cFv(var_r0);
+     Reset__10HydraHeadsFv(var_r0);
     }
     fn_80149a50(sda13_m6ee8, temp_r31->x44, temp_r31->x48, temp_r31->x4c, temp_r31->x50);
     return 0;

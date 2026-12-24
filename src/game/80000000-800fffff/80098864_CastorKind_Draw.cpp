@@ -3,7 +3,7 @@
    (CT_CASTOR in game_enums.h; its model folder in the table at 0x80318280 is "DATA\CHR_MDLS\CASTOR\"). The mesh it adds
    is the first of the three files "spear0", "spear1", "spear2" that the constructor loads. */
 //CPP
-/* Also the entry 80098d78 of its first interface table (this - 0x2c, then Draw); the other four are those of Kind_8031B168. */
+/* Also the entry 80098d78 of its first interface table (this - 0x2c, then Draw); the other four are those of SingleCharacterKind. */
 #include "match/character_kind_classes.h"
 
 struct Mesh { char p0[0x218]; };    /* 0x8020c844 loads one from a .sam file */
@@ -15,11 +15,11 @@ struct CharacterView {
     char p190[0xa3];
     Bits flags233;
 };
-struct Kind_8031B168 : CharacterKind {    /* vtable 0x8031B168 */
+struct SingleCharacterKind : CharacterKind {    /* vtable 0x8031B168 */
     char p54[0xf04];
     CharacterView *character;    /* only one at a time */
     virtual void vf5c();                 /* +5c 0x80098a04 */
-    virtual ~Kind_8031B168();            /* +44 0x80097df8 */
+    virtual ~SingleCharacterKind();            /* +44 0x80097df8 */
     virtual void Add(Character *);       /* +48 0x80097f64 */
     virtual void Remove(Character *);    /* +4c 0x80098028 */
     virtual void vf50(Character *);      /* +50 0x80098088 */
@@ -28,7 +28,7 @@ struct Kind_8031B168 : CharacterKind {    /* vtable 0x8031B168 */
     virtual void UpdateAll();            /* +60 0x800982c4 */
     virtual void vf64();                 /* +64 0x80098a08 */
 };
-struct CastorKind : Kind_8031B168 {    /* vtable 0x8031B100 */
+struct CastorKind : SingleCharacterKind {    /* vtable 0x8031B100 */
     Mesh spear[3];
     virtual void Draw();                 /* +54 */
     virtual ~CastorKind();               /* +44 0x8009868c */
@@ -36,7 +36,7 @@ struct CastorKind : Kind_8031B168 {    /* vtable 0x8031B100 */
 extern "C" void fn_8020a9b8(Mesh *, void *bone_matrices, int, int);
 void CastorKind::Draw() {
     if (character) {
-        Kind_8031B168::Draw();
+        SingleCharacterKind::Draw();
         if (character->flags233.b2) fn_8020a9b8(&spear[0], character->bone_matrices, 1, 0);
     }
 }

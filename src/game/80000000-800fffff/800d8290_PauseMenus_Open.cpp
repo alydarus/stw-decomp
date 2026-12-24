@@ -28,7 +28,7 @@ struct TextPair {
         second.Release();
     }
 };
-struct TextLine_800d15d8 {
+struct Banner {
     int x0, x4, x8;
     TextHandle text;
     void Hide() { text.Release(); } /* also out of line at 0x800d15d8 */
@@ -37,7 +37,7 @@ struct Display {
     char p0[0x1ac8];
     Messages messages;
     TextPair pair;
-    TextLine_800d15d8 line;
+    Banner line;
 };
 struct Counter { int x0, x4; };
 struct Game { char p0[0x98]; Counter *x98; };

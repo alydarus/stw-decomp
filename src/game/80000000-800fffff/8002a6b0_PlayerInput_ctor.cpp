@@ -1,11 +1,11 @@
 extern "C" {
-void __ct__14Order_803145bcFii(void *, int, int); void FxHandle_attach_by_id(void *, int, int); void init_if_ready_a(void *, int, int);
+void __ct__14CharacterOrderFii(void *, int, int); void FxHandle_attach_by_id(void *, int, int); void init_if_ready_a(void *, int, int);
 void *fn_802049ac(void *, int); void fn_801806ac(void *, void *); void *fn_801596c4(int, int);
 extern char D_80311BD8[]; extern char D_803AF484[];
 }
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Link { int m0; void *m4; Bits f8; char pad9[3]; int mc; Link() { m0 = 0; m4 = 0; f8.b0 = 0; mc = 0; } };
-struct Base0 { char pad[0x54]; Base0() { __ct__14Order_803145bcFii(this, 3, 0); *(char **)this = D_80311BD8; } };
+struct Base0 { char pad[0x54]; Base0() { __ct__14CharacterOrderFii(this, 3, 0); *(char **)this = D_80311BD8; } };
 struct PlayerInput : Base0 {
     int m54; char pad58[4]; Bits f5c; char pad5d[0x17]; unsigned char m74, m75, m76; char pad77;
     Link l78, l88, l98, la8;

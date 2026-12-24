@@ -10,7 +10,7 @@ typedef struct { float dt; char p[0xc]; } DT;
 extern DT D_80360434;
 extern char sda_m6630;
 extern float Rng_float(void *);
-extern void Stop__11BlockModuleFv(O *);
+extern void choose_state__11BlockModuleFv(O *);
 static inline s8 lvl(Character *r) {
     if (r->health.mode == 5) return 5;
     return r->health.stats->block_skill;
@@ -37,6 +37,6 @@ void fn_8012f274(O *o) {
             float t = D_80360434.dt;
             o->next_time = 0.5f + (0.5f * Rng_float(&sda_m6630) + t);
         }
-        Stop__11BlockModuleFv(o);
+        choose_state__11BlockModuleFv(o);
     }
 }

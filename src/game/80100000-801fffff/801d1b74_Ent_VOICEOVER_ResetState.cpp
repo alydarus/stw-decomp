@@ -9,12 +9,12 @@
 
 struct Sound {    /* slots of 803250ac */
     virtual ~Sound();
-    virtual int vf00c();
-    virtual void vf010();
+    virtual int vm3();
+    virtual void Start();
     virtual void start(f32 *pos, void *character);
-    virtual void vf018();
+    virtual void Trigger();
     virtual void stop();
-    virtual int vf020();
+    virtual int OnMasterDisable();
     virtual u8 busy();
 };
 struct Ent_VOICEOVER {

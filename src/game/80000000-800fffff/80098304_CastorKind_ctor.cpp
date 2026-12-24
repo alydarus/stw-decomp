@@ -26,8 +26,8 @@ extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern void fn_8020daf8(void *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void fn_802731e8(void *, char *);
-extern void __ct__7TextureFv(void *);
-extern void __dt__13Grid_8020d9e8Fv(void *);
+extern void __ct__13CharacterMeshFv(void *);
+extern void __dt__13CharacterMeshFv(void *);
 extern void __construct_array(void *, void *, void *, int, int);
 extern void fn_8020c844(void *, char *, int);
 }
@@ -156,7 +156,7 @@ CastorKind::CastorKind(int k, int a, int) : O(k, a) {
     x34 = D_8031b100 + 0x20;
     x38 = D_8031b100 + 0x2c;
     x3c = D_8031b100 + 0x38;
-    __construct_array(xf5c, (void *)__ct__7TextureFv, (void *)__dt__13Grid_8020d9e8Fv, 0x218, 3);
+    __construct_array(xf5c, (void *)__ct__13CharacterMeshFv, (void *)__dt__13CharacterMeshFv, 0x218, 3);
     nm = D_80318280[14];
     strcpy(buf3, nm);
     strcat(buf3, "spear0");

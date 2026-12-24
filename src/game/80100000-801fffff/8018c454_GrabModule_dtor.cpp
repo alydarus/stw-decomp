@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef short s16;
 typedef float f32;
-struct Vec4_8005aebc { f32 x, y, z, w; Vec4_8005aebc(); };    /* empty constructor 0x8005aebc */
+struct WeaponVolumePoint { f32 x, y, z, w; WeaponVolumePoint(); };    /* empty constructor 0x8005aebc */
 struct Character;
 struct FrameTask {    /* vtable 0x8032369C; all of them hang in one list */
     FrameTask *next;
@@ -19,7 +19,7 @@ struct Rider : FrameTask {    /* vtable 0x8032E478 */
     s16 x14;
     char p16[10];
     Handle handle;
-    Vec4_8005aebc point[8];
+    WeaponVolumePoint point[8];
     u8 xb0a : 1, xb0b : 1, xb0c : 1, xb0d : 1, xb0e : 4;
     virtual ~Rider();    /* 0x8018dec0 */
 };

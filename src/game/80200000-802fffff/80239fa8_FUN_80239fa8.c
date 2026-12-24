@@ -6,7 +6,7 @@ typedef struct S80239fa8 {
     void *x8;
     void *xc;
 } S80239fa8;
-extern char __dt__10E_8023bd68Fv[];
+extern char __dt__13SejanusShieldFv[];
 s32 fn_80268d78(void *);
 s32 __destroy_new_array(void *, void *);
 void fn_80239fa8(S80239fa8 *arg0) {
@@ -22,7 +22,7 @@ void fn_80239fa8(S80239fa8 *arg0) {
     arg0->x4 = 0;
     temp_r3 = arg0->x8;
     if (temp_r3 != 0U) {
-        __destroy_new_array(temp_r3, (__dt__10E_8023bd68Fv));
+        __destroy_new_array(temp_r3, (__dt__13SejanusShieldFv));
         arg0->x8 = 0U;
     }
     temp_r3_2 = arg0->xc;

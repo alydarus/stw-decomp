@@ -4,16 +4,16 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 /* Entity type 73 (vtable 80340148, the mission-failed entity): effect +0x14 as in its destructor 8028d758; the word
    +0x18 is handed to 800dc3d8 when triggered (8028d884). The effect is looked up by name, as in 8002f6f4. */
 typedef struct Effect Effect;
-typedef struct Entity_80340148 {
+typedef struct Ent_MISSION_FAILED {
     u8 p0[0x14];
     Effect *effect;
     int x18;
-} Entity_80340148;
+} Ent_MISSION_FAILED;
 
 void fn_8015f5c4(Effect **, const char *);
 void Sound_BuildEffectList(const char *, Effect **, void *);
 
-void fn_8028d7f4(Entity_80340148 *e, int v, void *unused) {
+void fn_8028d7f4(Ent_MISSION_FAILED *e, int v, void *unused) {
     e->x18 = v;
     Sound_BuildEffectList("MISSION_FAILED", &e->effect, 0);
     fn_8015f5c4(&e->effect, "MISSION_FAILED");

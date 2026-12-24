@@ -61,7 +61,7 @@ inline void TextIterator::Next() {
         }
     }
 }
-struct Letter { u16 code; Letter(); };
+struct WideChar { u16 code; WideChar(); };
 extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
 inline void *operator new[](unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern "C" {
@@ -81,7 +81,7 @@ int WString_ResizeLetterHeap(u32 letters, int slack) {
     if (letters == sda_m7fe8) return 1;
     sda_m7fe8 = letters;
     u16 *old = sda_m786c;
-    sda_m786c = (u16 *)new (D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4) Letter[letters];
+    sda_m786c = (u16 *)new (D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4) WideChar[letters];
     CopyBytes(sda_m786c, old, (sda_m7868 - old) * 2);
     int moved = (char *)sda_m786c - (char *)old;
     for (TextIterator it = D_8034c18c.Begin(); !it.AtEnd(D_8034c18c); it.Next()) {

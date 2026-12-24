@@ -24,11 +24,11 @@ extern "C" void Lights_TurnOff(void *, unsigned char);
 struct B0 { int a; O *o; int b; };
 struct Activity : B0 { virtual ~Activity(); virtual void v1(); };
 
-struct Mid_8033fa98 : Activity {
+struct Actcf_PowerAttackRadialSword : Activity {
     char pad[0x18 - 0x10];
     s8 slot;
     virtual void key();
-    ~Mid_8033fa98() {
+    ~Actcf_PowerAttackRadialSword() {
         o->invulnerable = 0;
         PowerState_leave_rage_mode(o->power);
         float z = 0.0f;
@@ -39,7 +39,7 @@ struct Mid_8033fa98 : Activity {
     }
 };
 
-extern "C" Mid_8033fa98 *fn_80285890(Mid_8033fa98 *p) { p->Mid_8033fa98::~Mid_8033fa98(); return p; }
+extern "C" Actcf_PowerAttackRadialSword *fn_80285890(Actcf_PowerAttackRadialSword *p) { p->Actcf_PowerAttackRadialSword::~Actcf_PowerAttackRadialSword(); return p; }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

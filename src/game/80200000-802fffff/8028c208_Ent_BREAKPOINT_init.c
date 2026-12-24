@@ -4,7 +4,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 /* Entity type 66 (vtable 8033fc90): field names as in its Trigger 8028c3ac and Save 8028cdf8 (state, triggersNeeded,
    triggers); script +0x38 as in 8002f6f4 (Sound_BuildEffectList fills it from a name); ten entity ids +0x3c..+0x60. */
 typedef struct Script Script;
-typedef struct Entity_8033FC90 {
+typedef struct Ent_OBJECTIVE {
     u8 p0[0x20];
     void *x20;
     int x24;
@@ -19,7 +19,7 @@ typedef struct Entity_8033FC90 {
     u8 p36[2];
     Script *script;
     u32 targets[10];
-} Entity_8033FC90;
+} Ent_OBJECTIVE;
 extern u8 sda13_m6ffc;
 extern char D_8033FC48[];
 
@@ -29,7 +29,7 @@ void *fn_80268b30(int size, const char *pool, const char *file, int line, int al
 
 /* Set-up of entity type 66 from its level record; with x34 == 1 it adds its trigger count (at least 1) to the byte
    sda13_m6ffc. 6 bytes are allocated for x20 when triggers are counted. */
-void fn_8028c208(Entity_8033FC90 *e, int a1, int a2, const char *name, u32 a4, u8 a5, u8 needed, u32 target0,
+void fn_8028c208(Ent_OBJECTIVE *e, int a1, int a2, const char *name, u32 a4, u8 a5, u8 needed, u32 target0,
                  u32 target1, u32 target2, u32 target3, u32 target4, u32 target5, u32 target6, u32 target7, u32 target8,
                  u32 target9) {
     e->x2c = a1;

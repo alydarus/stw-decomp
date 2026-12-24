@@ -17,13 +17,13 @@ extern void fn_801aefe0(void);
 extern void MemoryCard_FreeBuffers(void);
 extern void Frontend_ReadGameValues(O *);
 extern void Frontend_ReadOptions(O *);
-extern void *Pad__5InputFv(void *);
+extern void *GetPadReader__11InputDeviceFv(void *);
 extern void fn_800ff274(void *);
 extern void Begin__15SpriteBatchListFv(It *, void *);
 extern void __ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
 extern Item *__rf__19SpriteBatchIteratorFv(It *);
 extern void __destroy_new_array(void *, void *);
-extern void __dt__13Page_80074914Fv(void);
+extern void __dt__10SpritePageFv(void);
 extern void __pp__19SpriteBatchIteratorFv(It *);
 extern void End__15SpriteBatchListFv(It *, void *);
 extern u8 __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
@@ -72,11 +72,11 @@ void Frontend_Close(O *o) {
     MemoryCard_FreeBuffers();
     Frontend_ReadGameValues(o);
     Frontend_ReadOptions(o);
-    fn_800ff274(Pad__5InputFv(D_80365d8c.x8));
+    fn_800ff274(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
     if (o->level) {
         Begin__15SpriteBatchListFv(&b, o->level->items);
         for (__ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &b); End__15SpriteBatchListFv(&e, o->level->items), __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {
-            __destroy_new_array(__rf__19SpriteBatchIteratorFv(&it)->data, __dt__13Page_80074914Fv);
+            __destroy_new_array(__rf__19SpriteBatchIteratorFv(&it)->data, __dt__10SpritePageFv);
         }
         MenuScreen_dtor(o->level, 1);
         o->level = 0;

@@ -13,7 +13,7 @@ inline int c5(int x) { return x >> 3; }
 struct M44 { float m[16]; };
 struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };   /* w left unset */
 struct SL { int id; float v[4]; };
-extern "C" void __ct__3MtxFffffffffffffffff(M44 *self, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
+extern "C" void __ct__3M44Fffffffffffffffff(M44 *self, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
 extern "C" SL *fn_802809b0(SL *self, int id, const V4 &v);   /* SL ctor (this TU): copies v.x, v.y, v.z AND v.w */
 extern "C" void fn_802808fc(SL *self, const SL *src);   /* SL copy (this TU) */
 static H g1(0x7fff);
@@ -36,7 +36,7 @@ static SL ga5[4] = { 0 };
 static SL ga6[7] = { 0 };
 static SL ga7[4] = { 0 };
 #pragma explicit_zero_data reset
-struct RM { RM() { __ct__3MtxFffffffffffffffff(&gm, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f); } }; static RM grm;
+struct RM { RM() { __ct__3M44Fffffffffffffffff(&gm, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f); } }; static RM grm;
 inline void st(SL *a, int i, int id) { SL t; fn_802808fc(&a[i], fn_802809b0(&t, id, V4(0.0f, 0.0f, 0.0f))); }   /* ORIGINAL READS UNSET VALUE: V4 temp .w copied into the slot (fix for PC port: set w) */
 struct R0 { R0() { st(ga0, 0, 12); st(ga0, 1, 11); st(ga0, 2, 10); st(ga0, 3, -1); } }; static R0 gr0;
 struct R1 { R1() { st(ga1, 0, 7); st(ga1, 1, 8); st(ga1, 2, 9); st(ga1, 3, -1); } }; static R1 gr1;

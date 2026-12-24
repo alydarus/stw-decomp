@@ -1,5 +1,5 @@
 /* idx_8020e104 @ 8020e104  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra, clean rewrite of an idx_trick match)
- * GC 8020e118..134 supplies callbacks idx_8020c7f8 and FUN_8020d9e8, stride 0x218 and count 5 to __construct_array.
+ * GC 8020e118..134 supplies callbacks idx_8020c7f8 and CharacterMesh_dtor, stride 0x218 and count 5 to __construct_array.
  * 80093ca8..cc4 allocates 0xee4 bytes and consumes the returned pointer; 802c30b4..bc passes 1 to the entry constructor.
  * The two following initialisations repeat the stores of idx_8020c7f8, at bases +0xa90 and +0xcac; 8020e1a8 returns the receiver.
  */
@@ -56,12 +56,12 @@ struct Display {
 };
 
 extern "C" {
-void __ct__7TextureFv(Entry *, int);
-Entry *__dt__13Grid_8020d9e8Fv(Entry *, s16);
+void __ct__13CharacterMeshFv(Entry *, int);
+Entry *__dt__13CharacterMeshFv(Entry *, s16);
 
 Display *idx_8020e104(Display *self)
 {
-    __construct_array(self->entries, (void *)__ct__7TextureFv, (void *)__dt__13Grid_8020d9e8Fv, sizeof(Entry), 5);
+    __construct_array(self->entries, (void *)__ct__13CharacterMeshFv, (void *)__dt__13CharacterMeshFv, sizeof(Entry), 5);
     self->first.init();
     self->second.init();
     return self;

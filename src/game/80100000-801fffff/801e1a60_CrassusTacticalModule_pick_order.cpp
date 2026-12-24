@@ -7,10 +7,10 @@
 
 struct V { float x, y, z, w; };
 extern char sda13_m6630;
-extern Class_v80316cf0 *D_803cc4c4[];
+extern EntityInterface *D_803cc4c4[];
 extern V D_8038b5dc;
 extern "C" int Rng_int(void *, int);
-extern "C" Class_v80316cf0 *CrassusTacticalModule_pick_order(CrassusTacticalModule *m) {
+extern "C" EntityInterface *CrassusTacticalModule_pick_order(CrassusTacticalModule *m) {
     s8 i;
     if (!m->base.tactical.base.target) return 0;
     if (m->blast) return m->blast;
@@ -18,7 +18,7 @@ extern "C" Class_v80316cf0 *CrassusTacticalModule_pick_order(CrassusTacticalModu
     for (i = 0; i < 5; i++) {
         m->place = D_803cc4c4[Rng_int(&sda13_m6630, m->place_count - 1)];
         if (m->place) {
-            V *v = m->place->vf098();
+            V *v = m->place->GetPosition();
             D_8038b5dc.x = v->x; D_8038b5dc.y = v->y; D_8038b5dc.z = v->z; D_8038b5dc.w = v->w;
             return m->place;
         }

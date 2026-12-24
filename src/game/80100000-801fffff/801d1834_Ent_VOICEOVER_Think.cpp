@@ -1,6 +1,6 @@
 // Ent_VOICEOVER_Think @ 801d1834  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
 // AI-generated. Clean rewrite of the catalogued machine-tuned source: the source entity is the shared
-// Class_v80316cf0 (+0x98 position, +0xb0 its Character), named fields.
+// EntityInterface (+0x98 position, +0xb0 its Character), named fields.
 // Positional music cue: the first cue to run claims sda_m6888, starts its track (and ducks the source); it ends
 // after `frames` frames, rebinds the follower to the source on request, stops when the source's Character dies
 // (+0x233 & 0x40) or is gone (+0x23a & 0x02), and releases the track when the player leaves the radius.
@@ -15,12 +15,12 @@
 struct V { f32 x, y, z; };
 struct Follower {
     virtual ~Follower();
-    virtual int vf00c();
-    virtual void vf010();
+    virtual int vm3();
+    virtual void Start();
     virtual void set(V *pos, Character *who);
-    virtual void vf018();
+    virtual void Trigger();
     virtual void stop();
-    virtual int vf020();
+    virtual int OnMasterDisable();
     virtual u8 busy();
 };
 struct Cue {
@@ -33,7 +33,7 @@ struct Cue {
     char p40[4];
     f32 radius;
     Follower *follower;
-    Class_v80316cf0 *source;
+    EntityInterface *source;
     u32 frame;
     u32 frames;
     u8 rebind;
@@ -46,11 +46,11 @@ extern f32 sda_m7528;
 extern Character *sda_m7708;
 extern "C" void Show__8MessagesFPCciUif(char *mixer, const char *track, int a, int volume, f32 t);
 extern "C" void Remove__8MessagesFPCci(char *mixer, const char *track, int a);
-extern "C" void Radar_MarkSpeaker(char *list, Class_v80316cf0 *e);
-extern "C" void Radar_UnmarkSpeaker(char *list, Class_v80316cf0 *e);
+extern "C" void Radar_MarkSpeaker(char *list, EntityInterface *e);
+extern "C" void Radar_UnmarkSpeaker(char *list, EntityInterface *e);
 extern "C" void Entity_set_enabled(Cue *c, int a);
 extern "C" void Entity_trigger_self(Cue *c);
-extern "C" u8 fn_80066434(Class_v80316cf0 *e);
+extern "C" u8 fn_80066434(EntityInterface *e);
 
 static inline f32 dist2(const V *a, const V *b)
 {
@@ -77,11 +77,11 @@ extern "C" void Ent_VOICEOVER_Think(Cue *c)
     }
     if (c->rebind) {
         if (fn_80066434(c->source) && c->follower)
-            c->follower->set(c->source->vf098(), (Character *)c->source->vf0b0());
+            c->follower->set(c->source->GetPosition(), (Character *)c->source->GetCharacter());
         c->rebind = 0;
     }
     if (c->source) {
-        who = (Character *)c->source->vf0b0();
+        who = (Character *)c->source->GetCharacter();
         if (!fn_80066434(c->source)) Entity_set_enabled(c, 0);
         if (who) {
             if (who->flags233.b1 || who->flags23a.b6) {
@@ -93,7 +93,7 @@ extern "C" void Ent_VOICEOVER_Think(Cue *c)
     if (c->in_range) {
         f32 r2 = c->radius * c->radius;
         Character *p = sda_m7708;
-        V *at = c->source->vf098();
+        V *at = c->source->GetPosition();
         if (dist2(at, &(*(V *)&p->pos)) > r2) {
             c->in_range = 0;
             if (c->follower) c->follower->stop();

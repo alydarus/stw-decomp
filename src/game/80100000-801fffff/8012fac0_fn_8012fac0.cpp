@@ -118,7 +118,7 @@ typedef struct BlockModule {
 extern "C" f32 D_80360434[3];
 extern "C" int sda_m6630;
 extern "C" f32 Rng_float(int *seed);
-extern "C" void Stop__11BlockModuleFv(BlockModule *b);
+extern "C" void choose_state__11BlockModuleFv(BlockModule *b);
 extern "C" void fn_8012f824(BlockModule *b);
 extern "C" Swing *AttackTable_get(void *table);
 extern "C" void fn_8012a564(Mover *m, u32 ev, u8 on);
@@ -216,7 +216,7 @@ extern "C" void fn_8012fac0(BlockModule *b)
             b->delay = (0.5f * roll) * (f32)block_up_time + (0.5f * (f32)block_up_time + base);
         }
         stand_down(b);
-        Stop__11BlockModuleFv(b);
+        choose_state__11BlockModuleFv(b);
         break;
     }
     case 3: {

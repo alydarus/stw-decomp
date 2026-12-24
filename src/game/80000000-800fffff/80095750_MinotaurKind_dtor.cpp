@@ -5,8 +5,8 @@
 #include "match/ctx.h"
 extern "C" {
 void fn_80268d78(void *);
-void Release__10X_8020e424Fv(void *);
-void f__13Grid_8020d9e8Fv(void *);
+void Release__11TextureFileFv(void *);
+void Free__13CharacterMeshFv(void *);
 }
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct Interface1 { virtual void a() = 0; };
@@ -28,15 +28,15 @@ struct SharedTextures { ~SharedTextures(); };
 /* filled by 8020e388 */
 struct TextureFile {
     void *file, *buffer, *texture;
-    void Release() { Release__10X_8020e424Fv(this); }
+    void Release() { Release__11TextureFileFv(this); }
     ~TextureFile() { Release(); }
 };
-struct Grid_8020d9e8 {
+struct CharacterMesh {
     char p0[0x218];
-    void Release() { f__13Grid_8020d9e8Fv(this); }
-    ~Grid_8020d9e8();
+    void Release() { Free__13CharacterMeshFv(this); }
+    ~CharacterMesh();
 };
-typedef Grid_8020d9e8 SkinnedMesh;    /* a .sam file; the class name is the one 8020d9e8 is defined with */
+typedef CharacterMesh SkinnedMesh;    /* a .sam file; the class name is the one 8020d9e8 is defined with */
 /* a class of its own: only the shadow is tested against null (0x800957cc here, 0x80097168 in the Ares destructor) */
 /* Only the shadow at +0x490 gets a separate null check (800957d0) before 8020d9e8. */
 struct ShadowMesh {

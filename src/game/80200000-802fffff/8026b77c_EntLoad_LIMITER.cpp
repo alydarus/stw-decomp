@@ -36,24 +36,24 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct A { virtual ~A(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1_8033a1d8 : B {
-    L1_8033a1d8() { }
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct Ent_LIMITER : EntityInterface {
+    Ent_LIMITER() { }
     char padz[16];
-    virtual ~L1_8033a1d8();
+    virtual ~Ent_LIMITER();
     void init(unsigned char, unsigned char);
 };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-void init__11L1_8033a1d8FUcUc(void *, unsigned char, unsigned char);
+void init__11Ent_LIMITERFUcUc(void *, unsigned char, unsigned char);
 struct S { char p[0x38]; int a, b; };
-extern "C" L1_8033a1d8 *fn_8026b77c(char *self, S **argp) {
+extern "C" Ent_LIMITER *fn_8026b77c(char *self, S **argp) {
     S *s = *argp;
     void *p = operator new(36, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L1_8033a1d8 *o = new (p) L1_8033a1d8;
+    Ent_LIMITER *o = new (p) Ent_LIMITER;
     o->init(s->a, s->b & 0xff);
     return o;
 }

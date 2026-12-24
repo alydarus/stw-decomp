@@ -1,5 +1,5 @@
 /* fn_8017b2dc @ 8017b2dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Rewrite of a tricked match. Slot +0x18 (Class_v80316cf0::vf018, include/entity_iface_803145bc.h) of the vtable
+ * Rewrite of a tricked match. Slot +0x18 (EntityInterface::Trigger, include/entity_iface_803145bc.h) of the vtable
  * 0x8032de10 (8032de28 holds 8017b2dc). When the other entity has a character (slot +0xb0, called twice as in the DOL)
  * and Rng_int(100) does not exceed +0x14: if the entity at +0x28 is set and its slot +0xd8 (u8, clrlwi. at 8017b364)
  * is clear, it is moved to the other's position (slot +0x98) and enabled; otherwise, with +0x1c set, the character's
@@ -21,7 +21,7 @@ struct V {
 };
 
 
-struct Ent_8017b2dc : Class_v80316cf0 {
+struct Ent_8017b2dc : EntityInterface {
     char pad14[0x1c - 0x14];
     V x1c;
     char pad2c[0xb4 - 0x2c];
@@ -38,7 +38,7 @@ struct Ent_8017b2dc : Class_v80316cf0 {
     }
 };
 
-struct Ent_8032de10 : Class_v80316cf0 {
+struct Ent_8032de10 : EntityInterface {
     u32 x14;
     int x18;
     int x1c;
@@ -51,19 +51,19 @@ extern int sda_m6630;
 extern char D_8035b330[];
 extern "C" {
 u32 Rng_int(int *rng, int n);
-void Entity_set_enabled(Class_v80316cf0 *e, int en);
+void Entity_set_enabled(EntityInterface *e, int en);
 void Character_AddDeathDrop(Character *c, int a, int b);
-int EntityManager_spawn_pickup(char *mgr, Class_v80316cf0 *e, const V *v, int k, int c, void *f, u8 d, int g, const V *w);
-void Entity_trigger_target(Class_v80316cf0 *self, Class_v80316cf0 *other);
+int EntityManager_spawn_pickup(char *mgr, EntityInterface *e, const V *v, int k, int c, void *f, u8 d, int g, const V *w);
+void Entity_trigger_target(EntityInterface *self, EntityInterface *other);
 }
 
-extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
+extern "C" void fn_8017b2dc(Ent_8032de10 *t, EntityInterface *e)
 {
-    if (e != 0 && e->vf0b0() != 0) {
-    Character *c = (Character *)e->vf0b0();
+    if (e != 0 && e->GetCharacter() != 0) {
+    Character *c = (Character *)e->GetCharacter();
     if (Rng_int(&sda_m6630, 100) <= t->x14) {
-        if (t->x28 != 0 && !t->x28->vf0d8()) {
-            t->x28->place_at(e->vf098());
+        if (t->x28 != 0 && !t->x28->IsNull()) {
+            t->x28->place_at(e->GetPosition());
             Entity_set_enabled(t->x28, 1);
         } else if (t->x1c != 0) {
             u8 go = 1;
@@ -75,7 +75,7 @@ extern "C" void fn_8017b2dc(Ent_8032de10 *t, Class_v80316cf0 *e)
                     go = 0;
                 }
             } else {
-                at = *e->vf098();
+                at = *e->GetPosition();
             }
             if (go) {
                 EntityManager_spawn_pickup(D_8035b330, e, &at, t->x1c, t->x18, 0, 0, 0, 0);

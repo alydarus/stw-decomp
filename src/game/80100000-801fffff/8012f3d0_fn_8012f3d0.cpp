@@ -100,7 +100,7 @@ static inline u8 owner_engaged(const Block *b)
 
 extern "C" f32 D_80360434[3];
 extern "C" u8 fn_8012f6c8(Block *b);
-extern "C" void Stop__10MoveModuleFv(MoveModule *m);
+extern "C" void stop_moving__14SteeringHelperFv(MoveModule *m);
 extern "C" void update_anim_state_machine(Block *b);
 extern "C" void fn_8012fac0(Block *b);
 extern "C" void fn_8012f824(Block *b);
@@ -113,7 +113,7 @@ extern "C" void fn_8012f3d0(Block *b)
     if (!owner_engaged(b) && !fn_8012f6c8(b))
         return;
     b->f74.b0 = 1;
-    Stop__10MoveModuleFv(b->move);
+    stop_moving__14SteeringHelperFv(b->move);
     foe = b->foe;
     if (foe) {
         if (foe->flags233.b1) {

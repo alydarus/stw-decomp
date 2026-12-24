@@ -2,20 +2,20 @@
 /* Xbox ET_LADON_MANAGER (183). GC 80067ad0 case 183 -> 80270a80 constructs the 0xbac-byte
    singleton at r13-0x6800. Case 176 (ET_LADON_MARKER) adds records via 8027059c -> 801e9290.
    801e81f4 installs 80331c60, with 801e8314 at +0x7c.
-   Entity fields follow 801e8314. Marker fields follow 801e93f8. GC 801e81f4 calls 801e8390 after clearing them. */
+   EntityInterface fields follow 801e8314. Marker fields follow 801e93f8. GC 801e81f4 calls 801e8390 after clearing them. */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct A { virtual ~A(); A() {} };
-struct Entity : A {
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase {
     unsigned short id, x6;
     void *x8;
-    Entity *parent;
+    EntityInterface *parent;
     unsigned short x10;
     u8 f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
 
-    Entity() {
+    EntityInterface() {
         id = 0;
         x6 = 0;
         x8 = 0;
@@ -24,18 +24,18 @@ struct Entity : A {
         f0 = 1;
         f1 = 1;
     }
-    virtual ~Entity();
+    virtual ~EntityInterface();
 };
-struct Entity_8031B858 : Entity {
+struct UpdateListEntity : EntityInterface {
     int x14, x18;
     u8 x1c;
-    Entity_8031B858() { x1c = 0; x18 = 0; x14 = 0; }
-    virtual ~Entity_8031B858();
+    UpdateListEntity() { x1c = 0; x18 = 0; x14 = 0; }
+    virtual ~UpdateListEntity();
 };
 struct LadonManager;
 extern "C" void LadonManager_init(LadonManager *);
 extern LadonManager *sda_m6800;
-struct LadonManager : Entity_8031B858 {
+struct LadonManager : UpdateListEntity {
     int x20, x24, x28, x2c, x30; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1;
     struct LadonMarker { int key, next, targetId, triggerId; } markers[180];
     int markerCount;
@@ -71,5 +71,5 @@ LadonManager::LadonManager() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, target_id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
-    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AFTER(Entity, x10, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AFTER(EntityInterface, x10, Shared_Entity, ent_flags));

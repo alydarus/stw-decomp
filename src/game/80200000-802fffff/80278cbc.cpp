@@ -15,7 +15,7 @@ struct V3 { float x, y, z, w; V3(float a, float b, float c) : x(a), y(b), z(c) {
 struct Fx { u8 a, b; u16 c; GC col; float x8, xc, x10, x14, x18; };
 struct M44 { float m[16]; };
 extern "C" void fn_80278c6c(Fx *self, u8 a, u8 b, GC col, u16 c, const V3 &v, float x18, float x8);   /* Fx ctor (this TU) */
-extern "C" void __ct__3MtxFffffffffffffffff(M44 *self, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
+extern "C" void __ct__3M44Fffffffffffffffff(M44 *self, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
 static H g1(0x7fff);
 static H g2(0x4000);
 static const GC kc0 = { 0x80, 0x64, 0x64, 0x40 };
@@ -147,7 +147,7 @@ struct RS { RS() { gs[0] = &e26; gs[1] = &e27; gs[2] = &e28; gs[3] = &e29; gs[4]
 #pragma explicit_zero_data on
 static M44 gm = { 0 };
 #pragma explicit_zero_data reset
-struct RM { RM() { __ct__3MtxFffffffffffffffff(&gm, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f); } }; static RM grm;
+struct RM { RM() { __ct__3M44Fffffffffffffffff(&gm, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f); } }; static RM grm;
 static C5 gc[5] = {
     { c5(0), c5(255), c5(0) },
     { c5(0), c5(0), c5(255) },

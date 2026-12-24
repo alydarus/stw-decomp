@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-void fn_8013c854(TacticalModule_80323664 *m) {
+void fn_8013c854(GoalTacticalModule *m) {
     f32 zero;
 
     m->goal = 0;

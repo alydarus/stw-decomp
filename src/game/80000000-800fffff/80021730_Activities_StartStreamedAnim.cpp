@@ -5,11 +5,11 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_80331608 : Activity {
-    Activity_80331608(Character *, void *, int);
-    virtual ~Activity_80331608();
+struct Actbc_StreamedAnim : Activity {
+    Actbc_StreamedAnim(Character *, void *, int);
+    virtual ~Actbc_StreamedAnim();
 };
 extern "C" void Activities_StartStreamedAnim(ActivitySlot *slot, void *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_80331608(slot->character, a, b);
+    new (slot->storage) Actbc_StreamedAnim(slot->character, a, b);
 }

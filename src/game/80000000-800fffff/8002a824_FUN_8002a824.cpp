@@ -40,15 +40,15 @@ struct Link {
 };
 extern "C" void FxHandle_stop(Link *);     /* stops it */
 /* vtable 80316cf0 */
-struct Entity {
+struct EntityInterface {
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
     virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
     virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
-    virtual ~Entity() {
+    virtual ~EntityInterface() {
         x8 = 0;
         xc = 0;
     }
@@ -56,20 +56,20 @@ struct Entity {
     int x8, xc;
 };
 /* vtable 80311d24 */
-struct Order : Entity {
+struct Order : EntityInterface {
     virtual ~Order() {}
 };
 /* vtable 803145bc */
-struct Order_803145bc : Order {
-    virtual void Trigger(Entity *who);    /* 0x8002eb34 */
-    virtual ~Order_803145bc() {}
+struct CharacterOrder : Order {
+    virtual void Trigger(EntityInterface *who);    /* 0x8002eb34 */
+    virtual ~CharacterOrder() {}
 };
 extern "C" {
 void *Character_GetAimTarget(Character *);
 void Character_ClearAimTarget(Character *);
 }
 /* vtable 80311bd8 */
-struct PlayerInput : Order_803145bc {
+struct PlayerInput : CharacterOrder {
     char p10[0x20 - 0x10];
     Character *owner;
     char p24[0x78 - 0x24];
@@ -78,7 +78,7 @@ struct PlayerInput : Order_803145bc {
     Link aura;
     Bits xb8;
     virtual ~PlayerInput();
-    static void operator delete(void *) {}      /* no delete test in the DOL (0x8002aa48), unlike Entity (8003ae8c) and Order (8002e3e8) */
+    static void operator delete(void *) {}      /* no delete test in the DOL (0x8002aa48), unlike EntityInterface (8003ae8c) and Order (8002e3e8) */
 };
 PlayerInput::~PlayerInput() {
     if (x78.IsAlive()) FxHandle_stop(&x78);

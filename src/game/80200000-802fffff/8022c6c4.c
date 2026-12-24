@@ -22,7 +22,7 @@ static const char *pixelFormatName[18] = {
 };
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void __ct__3PosFv(void);
+extern void __ct__4Vec3Fv(void);
 extern void PointCloud_CentreAndGetOrigin(V4 *, Hl *, int, int);
 void fn_8022c6c4(O *o, const In *s) {
     Hl *h;
@@ -34,7 +34,7 @@ void fn_8022c6c4(O *o, const In *s) {
         h->n = 1;
         {
             u16 n = h->n;
-            h->x4 = __construct_new_array(fn_80268b30(n * 0xc + 0x10, D_8033b2a0, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__3PosFv, 0, 0xc, n);
+            h->x4 = __construct_new_array(fn_80268b30(n * 0xc + 0x10, D_8033b2a0, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4Vec3Fv, 0, 0xc, n);
         }
         h->x8 = fn_80268b30(h->n * 2, D_8033b2a0, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (i = 0; i < h->n; i++) {

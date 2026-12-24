@@ -39,8 +39,8 @@ void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void *fn_80268b30(int size, const char *file, const char *prefix, int line, int);
-void *__ct__10D_8014904cFv(void *);
-void init__10D_8014904cFv(void *);
+void *__ct__10HydraHeadsFv(void *);
+void Reset__10HydraHeadsFv(void *);
 u8 fn_8014af84(void *, Character *);    /* 80094918 passes c, 8009491c sign-extends the result */
 extern TextureFile *sda_m72d8;
 extern TextureFile *sda_m72f0;
@@ -87,9 +87,9 @@ void HydraKind::Draw() {
                     if (!c->flags23a.b6) {
                         if (!sda_m6ee8) {
                             void *p = fn_80268b30(0x358, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-                            if (p) p = __ct__10D_8014904cFv(p);
+                            if (p) p = __ct__10HydraHeadsFv(p);
                             sda_m6ee8 = p;
-                            init__10D_8014904cFv(p);
+                            Reset__10HydraHeadsFv(p);
                         }
                         if (k == (s8)fn_8014af84(sda_m6ee8, c)) {
                             if (!bound[k]) {

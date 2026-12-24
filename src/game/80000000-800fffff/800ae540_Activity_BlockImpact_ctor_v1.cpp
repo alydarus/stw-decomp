@@ -7,18 +7,18 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 
 
-struct Mid : Activity {
-    Mid(Character *a, int n) : Activity(a, n)
+struct ImpactBase : Activity {
+    ImpactBase(Character *a, int n) : Activity(a, n)
     {
         a->state30c.b0 = 1;
         a->flags308.b2 = 0;
     }
-    virtual ~Mid();
+    virtual ~ImpactBase();
     virtual void Update();
 };
 
 
-struct Activity_BlockImpact : Mid {
+struct Activity_BlockImpact : ImpactBase {
     int state;
 
     Activity_BlockImpact(Character *owner, Character *target, int c, int d, int e);
@@ -27,7 +27,7 @@ struct Activity_BlockImpact : Mid {
     void Start(const V4 *at, Character *target, int c, int d, int e);
 };
 
-Activity_BlockImpact::Activity_BlockImpact(Character *owner, Character *target, int c, int d, int e) : Mid(owner, 0x42), state(0)
+Activity_BlockImpact::Activity_BlockImpact(Character *owner, Character *target, int c, int d, int e) : ImpactBase(owner, 0x42), state(0)
 {
     if (target)
         Start(&target->pos, target, c, d, e);

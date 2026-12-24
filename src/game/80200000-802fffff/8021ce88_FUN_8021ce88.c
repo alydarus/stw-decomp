@@ -10,7 +10,7 @@ u8 SpriteEffectsManager_IsValidHandle(void *, int);
 void SpriteEffectsManager_RemoveEffect(void *, int *);
 void fn_80268d78(void *);           /* heap free */
 void __destroy_new_array(void *, void *);   /* __destroy_new_array */
-void __dt__13Elem_8021d9f4Fv(void);
+void __dt__10WorldSparkFv(void);
 void fn_8021ce88(PtrPool *p) {
     Item_8021ce88 *e; int i;
     for (i = 0; i < p->count; i++) {
@@ -20,6 +20,6 @@ void fn_8021ce88(PtrPool *p) {
         if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->handle[2]) != 0) SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->handle[2]);
     }
     p->count = 0;
-    if (p->blocks != NULL) { __destroy_new_array(p->blocks, __dt__13Elem_8021d9f4Fv); p->blocks = NULL; }
+    if (p->blocks != NULL) { __destroy_new_array(p->blocks, __dt__10WorldSparkFv); p->blocks = NULL; }
     if (p->items != NULL) { fn_80268d78(p->items); p->items = NULL; }
 }

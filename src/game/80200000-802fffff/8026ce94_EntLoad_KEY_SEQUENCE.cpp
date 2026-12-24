@@ -36,12 +36,12 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_80176d90 { char pad[0x30]; T_80176d90(); };
+struct Ent_KEY_SEQUENCE { char pad[0x30]; Ent_KEY_SEQUENCE(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_80176e74(T_80176d90 *, int, int, bool);
-extern "C" void fn_80176ec0(T_80176d90 *, u32, int);
+extern "C" void fn_80176e74(Ent_KEY_SEQUENCE *, int, int, bool);
+extern "C" void fn_80176ec0(Ent_KEY_SEQUENCE *, u32, int);
 struct Pair { int x0, x4; };
 struct Record {
     char p0[0x38];
@@ -54,9 +54,9 @@ struct EntityManager {
     char p0[0x3c];
     int x3c;
 };
-extern "C" T_80176d90 *fn_8026ce94(EntityManager *self, Record **argp) {
+extern "C" Ent_KEY_SEQUENCE *fn_8026ce94(EntityManager *self, Record **argp) {
     Record *s = *argp;
-    T_80176d90 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80176d90;
+    Ent_KEY_SEQUENCE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_KEY_SEQUENCE;
     u32 i;
     fn_80176e74(o, s->x38, s->x8c, s->x90 == 1);
     for (i = 0; i < s->x38; i++)

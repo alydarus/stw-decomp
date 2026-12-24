@@ -9,7 +9,7 @@ typedef unsigned short u16;
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void *__construct_new_array(void *, void (*)(), void *, int, int);
-extern "C" void __ct__6LetterFv();
+extern "C" void __ct__8WideCharFv();
 extern "C" char D_80311570[];
 /* header table, in this file's data dropped by the linker; its strings open this file's pool at 0x802df2c0 */
 static const char *pixelFormatName[18] = {
@@ -92,7 +92,7 @@ H gca(0x61);
 H gcz(0x7a);
 H ghexU[16] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46 };
 H ghexL[16] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66 };
-void *gheap = __construct_new_array(Alloc(0x4010), __ct__6LetterFv, 0, 2, 0x2000);
+void *gheap = __construct_new_array(Alloc(0x4010), __ct__8WideCharFv, 0, 2, 0x2000);
 void *gh2 = gheap;
 void *gh3 = gheap;
 struct Block_80009fbc : Pool<void *> { Block_80009fbc(int n, void *const &v) : Pool<void *>(n, v) {} ~Block_80009fbc(); };    /* 0x80009f58 */

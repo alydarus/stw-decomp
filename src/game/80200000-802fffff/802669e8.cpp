@@ -3,7 +3,7 @@
 typedef struct { char p[8]; char *x8; } S1;
 typedef struct { unsigned int x0; char p4[0xc]; unsigned int x10; } Q;
 /* Add is written out at 802674b4 */
-template <class T> struct Pool_802674b4 { T *Add(const T &item); };
+template <class T> struct MusicQueue { T *Add(const T &item); };
 extern "C" {
 extern S1 D_8033e298;
 extern Q D_8044e3b4;
@@ -28,9 +28,9 @@ void fn_802669e8(void *a, char *s) {
     }
     if (D_8044e3b4.x10 == 0 || CL_80267350(&D_8044e3b4, 0)->x0 != 0) {
         int z = 0;
-        ((Pool_802674b4<int> *)&D_8044e3b4)->Add(z);
+        ((MusicQueue<int> *)&D_8044e3b4)->Add(z);
     }
-    ((Pool_802674b4<int> *)&D_8044e3b4)->Add((const int &)s);
+    ((MusicQueue<int> *)&D_8044e3b4)->Add((const int &)s);
     D_8044e3c8.x8 = s;
 }
 }

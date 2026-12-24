@@ -32,18 +32,18 @@ struct Entity {
     u8 x12;
 };
 /* vtable 0x8031b858 */
-struct Entity_8031B858 : Entity {
+struct UpdateListEntity : Entity {
     virtual void Update();                  /* +0x120 */
     virtual void Added();                   /* +0x124 */
     virtual void Removed();                 /* +0x128 */
-    Entity_8031B858 *prev, *next;
+    UpdateListEntity *prev, *next;
     u8 active;
 };
 extern "C" {
 void Entity_remove_from_update_list(Entity *);     /* takes it out of the list of active ones */
 }
 /* vtable 0x8033b2c4 */
-struct FlammableArea : Entity_8031B858 {
+struct FlammableArea : UpdateListEntity {
     char p20[0x7c - 0x20];
     u8 x7c;
     void v130(int, Entity *by);     /* +0x130 */

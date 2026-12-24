@@ -10,9 +10,9 @@ typedef struct {
     int entity_id;
 } Ent_LADDER_POSITION_MARKER;
 
-extern void init__10C_8033a0b0FiiP2V3fi(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, f32 angle, int c);
+extern void init__19Ent_POSITION_MARKERFiiP2V3fi(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, f32 angle, int c);
 
 void init__10D_80330dfcFiiP2V3fii(Ent_LADDER_POSITION_MARKER *marker, int a, int b, f32 *pos, f32 angle, int c, int entity_id) {
-    init__10C_8033a0b0FiiP2V3fi(marker, a, b, pos, angle, c);
+    init__19Ent_POSITION_MARKERFiiP2V3fi(marker, a, b, pos, angle, c);
     marker->entity_id = entity_id;
 }

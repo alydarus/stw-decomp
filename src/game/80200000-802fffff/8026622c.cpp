@@ -17,15 +17,15 @@ struct Mtx {
         m[12] = 0.0f; m[13] = -2000.0f; m[14] = 0.0f; m[15] = 1.0f;
     }
 };
-struct Blk_80266040 {
+struct SoundSampleList {
     void *x0; int x4; int x8; int xc; int x10;
-    Blk_80266040(int n) {
+    SoundSampleList(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
         x0 = fn_80268b30(al4w(xc * 0x50), D_8033e268, D_8030d168 + 0x19b, 0x38, 4);
     }
-    ~Blk_80266040();
+    ~SoundSampleList();
 };
 static H g1(0x7fff);
 static H g2(0x4000);
 static Mtx gm;
-Blk_80266040 gp(8);
+SoundSampleList gp(8);

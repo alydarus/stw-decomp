@@ -20,8 +20,8 @@ struct Ob { char p0[0x14]; u16 tex; };
 struct T { u8 ready; int pos; s16 cursor; int count; Handle *entries; u8 *used; Handle *subs; };
 
 extern "C" void *fn_80268b30(u32, const char *, const char *, int, u32);
-extern "C" void *__dt__13Page_80074914Fv(void *, s16);
-extern "C" void __ct__13Page_80074914Fv(void *, int);
+extern "C" void *__dt__10SpritePageFv(void *, s16);
+extern "C" void __ct__10SpritePageFv(void *, int);
 extern const char D_8031cc00[];
 extern const char D_802f97c0[];
 extern char D_8038b774[];
@@ -47,15 +47,15 @@ extern "C" void LadonEffects_InitSprites(T *t, int n, const Ob *o)
         t->pos = 0;
         t->cursor = 0;
         c = t->count;
-        if (t->entries) { __destroy_new_array(t->entries, (ConstructorDestructor)__dt__13Page_80074914Fv); t->entries = 0; }
+        if (t->entries) { __destroy_new_array(t->entries, (ConstructorDestructor)__dt__10SpritePageFv); t->entries = 0; }
         if (c) t->entries = (Handle *)__construct_new_array(
             fn_80268b30(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
-            (ConstructorDestructor)__ct__13Page_80074914Fv, (ConstructorDestructor)__dt__13Page_80074914Fv, sizeof(Handle), c);
+            (ConstructorDestructor)__ct__10SpritePageFv, (ConstructorDestructor)__dt__10SpritePageFv, sizeof(Handle), c);
         c = t->count << 4;
-        if (t->subs) { __destroy_new_array(t->subs, (ConstructorDestructor)__dt__13Page_80074914Fv); t->subs = 0; }
+        if (t->subs) { __destroy_new_array(t->subs, (ConstructorDestructor)__dt__10SpritePageFv); t->subs = 0; }
         if (c) t->subs = (Handle *)__construct_new_array(
             fn_80268b30(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
-            (ConstructorDestructor)__ct__13Page_80074914Fv, (ConstructorDestructor)__dt__13Page_80074914Fv, sizeof(Handle), c);
+            (ConstructorDestructor)__ct__10SpritePageFv, (ConstructorDestructor)__dt__10SpritePageFv, sizeof(Handle), c);
         c = (int)(t->count + 7) >> 3;
         if (t->used) { fn_80268d78(t->used); t->used = 0; }
         if (c) t->used = (u8 *)fn_80268b30(c, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);

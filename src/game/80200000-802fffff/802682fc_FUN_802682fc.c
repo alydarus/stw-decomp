@@ -40,18 +40,18 @@ typedef struct Block_80268420 {
     u32 used;
 } Block;
 
-Block *__dt__12Blk_802683bcFv(Block *, int);
-void Clear__12Blk_802683bcFv(Block *);
+Block *__dt__15SoundStreamListFv(Block *, int);
+void Clear__15SoundStreamListFv(Block *);
 void *fn_80268b30(u32, char *, const char *, int, u32);
 
 void fn_802682fc(Block *block, u32 capacity)
 {
     if (capacity == block->capacity) {
-        Clear__12Blk_802683bcFv(block);
-        __dt__12Blk_802683bcFv(block->next, 1);
+        Clear__15SoundStreamListFv(block);
+        __dt__15SoundStreamListFv(block->next, 1);
         block->next = NULL;
     } else {
-        __dt__12Blk_802683bcFv(block, -1);
+        __dt__15SoundStreamListFv(block, -1);
         if (block != NULL) {
             block->next = NULL;
             block->previous = NULL;

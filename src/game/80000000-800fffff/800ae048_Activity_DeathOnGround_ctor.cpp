@@ -17,14 +17,14 @@ struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} }
 #include "include/shared/battle_stats.h"
 typedef struct OB { struct Bits8 b; } OB;
 extern char D_80311958[], D_8031c1b8[], D_8031c17c[];
-struct Base_8031c1b8 : Activity {
-    Base_8031c1b8(Character *a) : Activity(a, 0x40) {
+struct ImpactBase : Activity {
+    ImpactBase(Character *a) : Activity(a, 0x40) {
         a->state30c.b0 = 1;
         a->flags308.b2 = 0;
     }
-    virtual ~Base_8031c1b8();
+    virtual ~ImpactBase();
 };
-struct Activity_DeathOnGround : Base_8031c1b8 { Activity_DeathOnGround(Character *a, Character *other, u8 flag); virtual ~Activity_DeathOnGround(); };
+struct Activity_DeathOnGround : ImpactBase { Activity_DeathOnGround(Character *a, Character *other, u8 flag); virtual ~Activity_DeathOnGround(); };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
@@ -61,7 +61,7 @@ static inline u8 up(Mx *m) {
     else c = 0;
     return c;
 }
-Activity_DeathOnGround::Activity_DeathOnGround(Character *a, Character *other, u8 flag) : Base_8031c1b8(a) {
+Activity_DeathOnGround::Activity_DeathOnGround(Character *a, Character *other, u8 flag) : ImpactBase(a) {
     u8 c;
     int s;
     if (a->char_type == 0x15) Character_Gib(a, other);

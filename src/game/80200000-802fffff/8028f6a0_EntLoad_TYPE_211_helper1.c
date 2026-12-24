@@ -7,13 +7,13 @@ typedef struct Record211 {
     f32 f[6];
     u8 x18;
 } Record211;
-typedef struct Entity_80340628 {
+typedef struct Ent_PLAYER_BLOCK {
     u8 p0[0x3c];
     f32 f[6];
     u8 x54;
-} Entity_80340628;
+} Ent_PLAYER_BLOCK;
 
-void fn_8028f6a0(Entity_80340628 *e, const Record211 *src) {
+void fn_8028f6a0(Ent_PLAYER_BLOCK *e, const Record211 *src) {
     e->f[0] = src->f[0];
     e->f[1] = src->f[1];
     e->f[2] = src->f[2];

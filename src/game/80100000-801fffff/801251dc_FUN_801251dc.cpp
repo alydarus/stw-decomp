@@ -4,22 +4,22 @@
 extern "C" void fn_80268d78(void *);
 
 /* vtables 0x80316cc4 (base) and 0x80316cd0; destructor 800640a4 */
-struct ModelBase {
+struct StaticModel {
     int x0, x4;
-    virtual ~ModelBase() {}
+    virtual ~StaticModel() {}
 };
-struct Model : ModelBase {
+struct StaticModelInstance : StaticModel {
     int xc[18];
-    ~Model() {}
+    ~StaticModelInstance() {}
 };
 struct ModelSlot {
-    Model model;
+    StaticModelInstance model;
     int x54[2];
 };
 /* static object of this unit, built in 80125078 */
 struct ModelPair {
     ModelSlot x0;
-    Model x5c;
+    StaticModelInstance x5c;
     ~ModelPair();
     void operator delete(void *p) { fn_80268d78(p); }
 };

@@ -8,9 +8,9 @@ typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Activity_803316D4 : Activity { Activity_803316D4(Character *, f32 f); virtual ~Activity_803316D4(); };    /* constructor 0x801df288 */
+struct Act2d_SSSweepSequence : Activity { Act2d_SSSweepSequence(Character *, f32 f); virtual ~Act2d_SSSweepSequence(); };    /* constructor 0x801df288 */
 extern "C" void Activities_StartSSSweepSequence(ActivitySlot *slot, f32 f) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_803316D4(slot->character, f);
+    new (slot->storage) Act2d_SSSweepSequence(slot->character, f);
     fn_80022bb8(slot->storage, 0);
 }

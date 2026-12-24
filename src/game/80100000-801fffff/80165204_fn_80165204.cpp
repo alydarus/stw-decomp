@@ -3,7 +3,7 @@
  * GC 80165388 increments it and 801654a8 handles mode 0xf separately. */
 /* GC 801652a4 stores the unset fourth lane from f31; 80164dc8..de4 repeats the same six reset stores as 801652a8..bc. */
 /* GC 80165784..8c/cc..e0 forwards the receiver and both vector addresses to the virtual bone query. */
-/* Probe: in mode 0x10 (+0x64) FUN_80165774 fills the hit point and the probe always succeeds (and clears *flag);
+/* Probe: in mode 0x10 (+0x64) FollowProbe_fallback_candidate fills the hit point and the probe always succeeds (and clears *flag);
  * otherwise fn_801652e4 says whether there was a hit. On a hit, *out = hit - a built with the 3-argument V4
  * constructor (w left unset: the DOL stores the never-written f31), the state words +0x20..+0x30 and the mode
  * are reset and 1 is returned; 0 otherwise. No Xbox pair. */
@@ -39,7 +39,7 @@ struct O {
     }
 };
 
-extern "C" void Restart__8UnitWalkFPvPv(O *o, const V3 *a, V4 *hit);
+extern "C" void fallback_candidate__11FollowProbeFPvPv(O *o, const V3 *a, V4 *hit);
 extern "C" u8 fn_801652e4(O *o, const V3 *a, V4 *hit);
 
 extern "C" int fn_80165204(O *o, const V3 *a, V4 *out, u8 *flag)
@@ -48,7 +48,7 @@ extern "C" int fn_80165204(O *o, const V3 *a, V4 *out, u8 *flag)
     u8 ok;
     *flag = 1;
     if (o->mode == 0x10) {
-        Restart__8UnitWalkFPvPv(o, a, &hit);
+        fallback_candidate__11FollowProbeFPvPv(o, a, &hit);
         *flag = 0;
         ok = 1;
     } else {

@@ -23,23 +23,23 @@ struct Order : Entity {    /* vtable 0x80311D24 */
     Bits x1c;
     virtual ~Order();
 };
-struct Order_803145bc : Order {
+struct CharacterOrder : Order {
     Character *owner;
     int x24, x28;
     int x2c[6];
     s16 x44[6];
     int x50;
-    Order_803145bc(int kind, int owner);    /* 0x8002ea68 */
-    virtual ~Order_803145bc();
+    CharacterOrder(int kind, int owner);    /* 0x8002ea68 */
+    virtual ~CharacterOrder();
 };
-struct ActRideLadon : Order_803145bc {    /* vtable 0x803318A4 */
+struct ActRideLadon : CharacterOrder {    /* vtable 0x803318A4 */
     int x54;
     Character *x58;
     Bits x5c;
     ActRideLadon(int x);
     virtual ~ActRideLadon();
 };
-ActRideLadon::ActRideLadon(int x) : Order_803145bc(61, 0), x54(x) {
+ActRideLadon::ActRideLadon(int x) : CharacterOrder(61, 0), x54(x) {
     x5c.b7 = 0;
     x2c[0] = 2;
     x2c[1] = 2;

@@ -6,7 +6,7 @@
 typedef unsigned short u16;
 typedef unsigned char u8;
 struct Owner;
-struct Activity_8031196c : Activity { Activity_8031196c() : Activity(0, 0xd3) {} virtual ~Activity_8031196c(); };
+struct NullActivity : Activity { NullActivity() : Activity(0, 0xd3) {} virtual ~NullActivity(); };
 struct Half { u16 v; Half(u16 x) : v(x) {} };
 struct Mtx { float m[16]; Mtx(float a, float b, float c, float d, float e, float f, float g, float h, float i, float j, float k, float l, float p, float q, float r, float s) {
     m[0] = a; m[1] = b; m[2] = c; m[3] = d; m[4] = e; m[5] = f; m[6] = g; m[7] = h; m[8] = i; m[9] = j; m[10] = k; m[11] = l; m[12] = p; m[13] = q; m[14] = r; m[15] = s; } };
@@ -17,4 +17,4 @@ static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 /* shared header statics: the colours are built in place (lhz/rlwimi/sth on the object), so they have constructors */
 struct Pal { C5 a, b, c, d, e; Pal() : a(0, 255, 0), b(0, 0, 255), c(255, 0, 0), d(0, 255, 255), e(255, 255, 255) {} };
 static Pal gc;
-static Activity_8031196c gobj;
+static NullActivity gobj;

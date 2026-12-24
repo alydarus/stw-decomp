@@ -17,18 +17,18 @@ inline void *operator new(size_t, void *p, int) { return p; }
 extern "C" void *gc_core_strings_new(u32);
 struct Ent { UNI_STRING k; int v; };
 extern "C" void OwnedBuffer_dtor(Ent **);
-struct HT_80101044 {
+struct LabelTable {
     u32 size; Ent *ents; int pad; UNI_STRING empty; UNI_STRING deleted;
-    Ent *at(u32 i);
+    Ent *At(u32 i);
     int insert(const UNI_STRING &key, const int &val);
     void grow() {
     u32 n = size * 2 + 1;
     Ent *old = ents;
-    Ent *b = at(0);
-    Ent *e = at(size);
+    Ent *b = At(0);
+    Ent *e = At(size);
     size = n;
     ents = (Ent *)gc_core_strings_new((size * sizeof(Ent) + 3) & ~3);
-    for (u32 k = 0; k < size; k++) new (at(k)) UNI_STRING(empty);
+    for (u32 k = 0; k < size; k++) new (At(k)) UNI_STRING(empty);
     for (; b != e; b++) {
         if (fn_8010112c(b->k, empty) && fn_8010112c(b->k, deleted)) insert(b->k, b->v);
         b->k.~UNI_STRING();
@@ -46,7 +46,7 @@ static inline u32 hash(const UNI_STRING *key) {
     for (int i = n - 1; i >= 0; i--) p[i & 1] += c[i];
     return h;
 }
-int HT_80101044::insert(const UNI_STRING &key, const int &val) {
+int LabelTable::insert(const UNI_STRING &key, const int &val) {
     u32 start = hash(&key) % size;
     u32 i;
     u32 tomb;

@@ -2,10 +2,10 @@
    Vtable slot +0x50 of 0x8031B168: keeps a character that is already set up, if there is none yet (callers 8005c328 and
    8005c524, when a character changes its kind). character: the field that 80098028 clears. */
 typedef struct Character Character;
-typedef struct Kind_8031B168 {
+typedef struct SingleCharacterKind {
     char p0[0xf58];
     Character *character;    /* only one at a time */
-} Kind_8031B168;
-void Kind_8031B168_AddExisting(Kind_8031B168 *kind, Character *c) {
+} SingleCharacterKind;
+void Kind_8031B168_AddExisting(SingleCharacterKind *kind, Character *c) {
     if (kind->character == 0) kind->character = c;
 }

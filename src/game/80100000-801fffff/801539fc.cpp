@@ -14,9 +14,9 @@ static inline void playS(Character *o, int st, float sp) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 extern "C" void Character_SetAllianceGroup(Character *, int);
-struct Der_80323a10 : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
+struct Act9b_HydraPitDive : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
     virtual void Update(); virtual void AnimEnded();
-    virtual ~Der_80323a10() {
+    virtual ~Act9b_HydraPitDive() {
         {
             Character *o = owner;
             o->flags233.b6 = 1;
@@ -34,5 +34,5 @@ struct Der_80323a10 : Activity {    /* base destructor called at 801539fc+0x12c:
         Character_SetAllianceGroup(owner, 9);
     }
 };
-extern "C" Der_80323a10 *fn_801539fc(Der_80323a10 *p) { p->Der_80323a10::~Der_80323a10(); return p; }
+extern "C" Act9b_HydraPitDive *fn_801539fc(Act9b_HydraPitDive *p) { p->Act9b_HydraPitDive::~Act9b_HydraPitDive(); return p; }
 

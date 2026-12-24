@@ -9,12 +9,12 @@ typedef unsigned char u8;
 struct Element { virtual void v08(); ~Element() {} };
 struct Image : Element { virtual void v08(); int x4[9]; ~Image() {} };
 struct Label_8031c220 : Element { virtual void v08(); int x4[4]; ~Label_8031c220() {} };
-struct Buffer_800dc4d0 { void *p; int n; void Free(); ~Buffer_800dc4d0() { Free(); } };    /* Free: 800dc4d0 */
+struct ObjectiveArray { void *p; int n; void Free(); ~ObjectiveArray() { Free(); } };    /* Free: 800dc4d0 */
 struct Images { Image *p; int n; void Free(); ~Images() { Free(); } };   /* Free: 800dc484 */
 struct Screen { virtual ~Screen(); };
 struct Panel {
     int x0;
-    Buffer_800dc4d0 x4;
+    ObjectiveArray x4;
     Images xc;
     Label_8031c220 x14;
     Image x28;

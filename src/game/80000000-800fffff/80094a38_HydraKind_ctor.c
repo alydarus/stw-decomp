@@ -8,7 +8,7 @@ extern char D_8031af98[];
 extern char *sda_m72f0;
 extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);
-extern void __ct__7TextureFv(SkinMesh *);
+extern void __ct__13CharacterMeshFv(SkinMesh *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void *fn_80268b30(int, char *, const char *, int, int);
@@ -17,7 +17,7 @@ extern void fn_8020c844(SkinMesh *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80098998(void);
-extern void __dt__10N_800988c0Fv(void);
+extern void __dt__16CharacterTextureFv(void);
 extern int sprintf(char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -62,7 +62,7 @@ HydraKind *HydraKind_ctor(HydraKind *o, int k) {
     o->list.last = 0;
     o->list.first = 0;
     o->list.count = 0;
-    __ct__7TextureFv(&o->mesh);
+    __ct__13CharacterMeshFv(&o->mesh);
     o->type = k;
     o->base.size[0] = 0.01f;
     o->base.size[1] = 0.01f;
@@ -77,7 +77,7 @@ HydraKind *HydraKind_ctor(HydraKind *o, int k) {
     strcat(buf, D_803197c0[o->type]);
     fn_8020c844(&o->mesh, buf, 0);
     if (sda_m72f0 == 0) {
-        sda_m72f0 = __construct_new_array(fn_80268b30(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)fn_80098998, __dt__10N_800988c0Fv, 0xc, 5);
+        sda_m72f0 = __construct_new_array(fn_80268b30(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)fn_80098998, __dt__16CharacterTextureFv, 0xc, 5);
         for (i = 0; i < 4; i++) {
             sprintf(buf, "%sTYPE%d", D_80318280[1], i + 1);
             fn_8020e388(sda_m72f0 + i * 0xc, buf);

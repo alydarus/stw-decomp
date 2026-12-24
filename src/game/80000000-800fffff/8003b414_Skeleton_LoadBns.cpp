@@ -56,8 +56,8 @@ void __dt__10UNI_STRINGFv(WStr *, int);
 }
 struct V4 { f32 x, y, z, w; };
 /* one body: rest position, parent, flag (constructor 8003b7d4) */
-struct Body_8003b7d4 { f32 x, y, z, w; int x10; u8 x14; Body_8003b7d4(); void SetPos(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
-struct Skeleton { Body_8003b7d4 *bodies; int count; int refs; char pc[0x624 - 0xc]; u8 map[0x23]; };
+struct SkeletonBone { f32 x, y, z, w; int x10; u8 x14; SkeletonBone(); void SetPos(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
+struct Skeleton { SkeletonBone *bodies; int count; int refs; char pc[0x624 - 0xc]; u8 map[0x23]; };
 struct Rec { f32 x, y, z; u32 parent; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
@@ -118,7 +118,7 @@ extern "C" void Skeleton_LoadBns(Skeleton *o, char *name) {
     PackedFile file;
     OpenFile(&file, path);
     u32 ver = ReadHeader(&file, &o->count);
-    o->bodies = new Body_8003b7d4[o->count];
+    o->bodies = new SkeletonBone[o->count];
     int j;
     for (j = 0; j < o->count; j++) {
         Rec r;

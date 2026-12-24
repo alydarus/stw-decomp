@@ -8,14 +8,14 @@ struct E { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int anim_frame; float
 struct B0 { int a; E *e; int b; };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
 extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
-extern "C" void Restore__17Activity_8031C08CFv(void *);
+extern "C" void Restore__17Actcd_TurnToStoneFv(void *);
 struct Activity : B0 { virtual ~Activity(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
-struct Activity_8031C08C : Activity {
+struct Actcd_TurnToStone : Activity {
     virtual void v1();    /* 0x800b5b24 */
     virtual void v2();    /* 0x800b6964 */
-    ~Activity_8031C08C() {
+    ~Actcd_TurnToStone() {
         if (e->flag) {
-            Restore__17Activity_8031C08CFv(this);
+            Restore__17Actcd_TurnToStoneFv(this);
             E *c = e;
             float time = c->anim_time;
             int id = c->anim_id;
@@ -28,7 +28,7 @@ struct Activity_8031C08C : Activity {
         }
     }
 };
-extern "C" Activity_8031C08C *Activity_8031C08C_dtor(Activity_8031C08C *p) { p->Activity_8031C08C::~Activity_8031C08C(); return p; }
+extern "C" Actcd_TurnToStone *Activity_8031C08C_dtor(Actcd_TurnToStone *p) { p->Actcd_TurnToStone::~Actcd_TurnToStone(); return p; }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"

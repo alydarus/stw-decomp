@@ -43,7 +43,7 @@ typedef struct {
     Colour colour;
     u8 x10;
     M44 matrix;
-} Entry_800640a4;
+} StaticModelInstance;
 
 /* base class of the kinds with one character, constructor 80097b68, vtable 0x8031b168 */
 typedef struct {
@@ -52,13 +52,13 @@ typedef struct {
     int type, xf48;
     char pf4c[0xf58 - 0xf4c];
     Character *character;
-} Kind_8031B168;
+} SingleCharacterKind;
 
 /* vtable 0x8031b5e0, 0x1a34 bytes */
 typedef struct {
-    Kind_8031B168 single;
+    SingleCharacterKind single;
     ModelSet axe;    /* "axe\variation_1\" */
-    Entry_800640a4 item;
+    StaticModelInstance item;
     u8 show_item;
 } BeowulfKind;
 
@@ -66,7 +66,7 @@ extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" of the Spartan */
 extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 extern int sda_m7010;
 extern Character *sda_m7708;      /* the player */
-void Draw__13Kind_8031B168Fv(BeowulfKind *);
+void Draw__19SingleCharacterKindFv(BeowulfKind *);
 void TextureSet_Bind(void *, int);
 u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
 void fn_8020a9b8(SkinMesh *, M44 *, int, int);
@@ -84,7 +84,7 @@ static inline void SetColour(Colour *to, Colour c) { to->r = c.r; to->g = c.g; t
 
 void Draw__11BeowulfKindFv(BeowulfKind *kind) {
     if (!kind->single.character) return;
-    Draw__13Kind_8031B168Fv(kind);
+    Draw__19SingleCharacterKindFv(kind);
     if (!kind->single.character->flags233.b5) return;
     if (!kind->single.base.stone) Bind(sda_m7310->ref);
     if (sda_m7010 == 3 || !PlayerProgress_HasWeapon(sda_m7708->progress, 2)) {

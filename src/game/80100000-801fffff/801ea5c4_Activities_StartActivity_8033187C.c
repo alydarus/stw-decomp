@@ -7,7 +7,7 @@
 
 void Activities_Destroy(ActivitySlot *);
 void *Activities_placement_new(u32, ActivitySlot *);
-void __ct__17Activity_8033187CFP9CharacterfPv(void *, Character *, f32, void *);
+void __ct__19Actaf_LadonFlappingFP9CharacterfPv(void *, Character *, f32, void *);
 
 void Activities_StartActivity_8033187C(ActivitySlot *slot, void *arg, f32 yaw) {
     void *state;
@@ -15,6 +15,6 @@ void Activities_StartActivity_8033187C(ActivitySlot *slot, void *arg, f32 yaw) {
     Activities_Destroy(slot);
     state = Activities_placement_new(0x10, slot);
     if (state) {
-        __ct__17Activity_8033187CFP9CharacterfPv(state, slot->character, yaw, arg);
+        __ct__19Actaf_LadonFlappingFP9CharacterfPv(state, slot->character, yaw, arg);
     }
 }

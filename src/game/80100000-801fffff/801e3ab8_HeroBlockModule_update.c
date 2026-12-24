@@ -11,7 +11,7 @@ extern char sda_m6630[8];
 extern void CombatManager_PostAttacked(CombatManager *, Character *);
 extern void fn_8012d4b4(PowerBlockModule *);
 extern float Rng_float(void *);
-extern void Stop__11BlockModuleFv(PowerBlockModule *);
+extern void choose_state__11BlockModuleFv(PowerBlockModule *);
 void HeroBlockModule_update(PowerBlockModule *m) {
     Character *target = m->block.base.navigator->target;
     u8 near;
@@ -45,7 +45,7 @@ void HeroBlockModule_update(PowerBlockModule *m) {
                 float r = Rng_float(sda_m6630);
                 m->block.block_time_left = r * (float)m->block.base.host->health.stats->block_up_time + 1.5f;
             }
-            Stop__11BlockModuleFv(m);
+            choose_state__11BlockModuleFv(m);
             m->block.base.priority = 0x50;
         }
     }

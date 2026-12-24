@@ -32,11 +32,11 @@ struct Entity {
     u8 x12;
 };
 /* vtable 0x8031b858 */
-struct Entity_8031B858 : Entity {
+struct UpdateListEntity : Entity {
     virtual void Update();                  /* +0x120 */
     virtual void Added();                   /* +0x124 */
     virtual void Removed();                 /* +0x128 */
-    Entity_8031B858 *prev, *next;
+    UpdateListEntity *prev, *next;
     u8 active;
 };
 /* what a character is doing; vtable 0x80311d24 */
@@ -48,7 +48,7 @@ extern "C" {
 void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
 }
 /* vtable 0x8033bfac */
-struct Shrine : Entity_8031B858 {
+struct Shrine : UpdateListEntity {
     char p20[0x4c - 0x20];
     Order *order;
     virtual void Trigger(Entity *by);

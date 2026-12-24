@@ -3,16 +3,16 @@
  * 801f7340 checks the handle and 801f7618 tests the Throw flag. */
 #include "match/ctx.h"
 
-typedef struct Effect_801F7218 Effect_801F7218;
+typedef struct SejanusBomb SejanusBomb;
 typedef struct Throw Throw;
 typedef struct Beam Beam;
 typedef struct EffectSet {
-    Effect_801F7218 *x0;
+    SejanusBomb *x0;
     Throw *x4;
     Beam *x8;
 } EffectSet;
 
-void Effect_801F7218_update(Effect_801F7218 *);
+void Effect_801F7218_update(SejanusBomb *);
 void MissileVolley_update(Throw *);
 
 void EffectSet_update(EffectSet *set) {

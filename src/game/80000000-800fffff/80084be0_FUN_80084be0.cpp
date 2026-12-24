@@ -14,9 +14,9 @@ struct Matrix {
         m[12] = a12; m[13] = a13; m[14] = a14; m[15] = a15;
     }
 };
-struct Element_80084c80 { int x[4]; Element_80084c80(); };    /* constructor 0x80084c80 */
+struct TextureSet { int x[4]; TextureSet(); };    /* constructor 0x80084c80 */
 /* the same first three objects open the initialiser 0x800a2c04 */
 static Half g1(0x7fff);
 static Half g2(0x4000);
 Matrix below_80384b88(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-Element_80084c80 element_80384bc8[100];
+TextureSet element_80384bc8[100];

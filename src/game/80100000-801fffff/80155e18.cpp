@@ -47,20 +47,20 @@ inline void *operator new(unsigned long n, char *pool, const char *file, int lin
 inline void *operator new(size_t, void *p) {
 return p;
 }
-struct Object { virtual void Update(); Object() {} };
-struct Task : Object {
+struct EntityBase { virtual void Update(); EntityBase() {} };
+struct EntityInterface : EntityBase {
     short x4, x6;
     int x8, xc;
     short x10;
     u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1;
-    Task() : x4(0), x6(0), x8(0), xc(0), x10(0), f0(1), f1(1) {}
-    virtual ~Task();
+    EntityInterface() : x4(0), x6(0), x8(0), xc(0), x10(0), f0(1), f1(1) {}
+    virtual ~EntityInterface();
 };
-struct TimedTask : Task {
+struct UpdateListEntity : EntityInterface {
     int x14, x18;
     u8 x1c;
-    TimedTask() { x1c = 0; x18 = 0; x14 = 0; }
-    virtual ~TimedTask();
+    UpdateListEntity() { x1c = 0; x18 = 0; x14 = 0; }
+    virtual ~UpdateListEntity();
 };
 struct Vec4 { float x, y, z, w; Vec4(); };
 struct Timer {
@@ -73,7 +73,7 @@ struct Timer {
 struct Modes { u8 a, b, c, d, e, f; Modes() : a(0), b(0), c(0), d(0), e(0), f(0) {} };
 enum { HEADS = 7 };
 /* keeps the order in which the heads of the hydra hide, come up and attack; the only object of its kind, made at first use */
-struct HydraHeads : TimedTask {
+struct HydraHeads : UpdateListEntity {
     Timer timer;
     u8 x3c;
     char x3d[0x5c - 0x3d];

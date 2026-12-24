@@ -17,6 +17,6 @@ typedef struct Cell {
 
 void HeightMap_Read(HeightMap *, PackedFile *);
 
-void load__5WorldFP10PackedFile(Cell *cell, PackedFile *file) {
+void load__11GridElementFP10PackedFile(Cell *cell, PackedFile *file) {
     HeightMap_Read(&cell->heights, file);
 }

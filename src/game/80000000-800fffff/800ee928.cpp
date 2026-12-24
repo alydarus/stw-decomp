@@ -69,26 +69,26 @@ struct Renderer {
     void Begin();                                /* 0x800a9484 */
     void End();                                  /* 0x800a949c */
 };
-struct Menu {
-    void Tell(int event);                        /* 0x80101c00 */
+struct MenuPage {
+    void HandleButton(int event);                        /* 0x80101c00 */
     void Update();                               /* 0x80101a40 */
-    void Place();                                /* 0x80101b1c */
+    void Draw();                                /* 0x80101b1c */
 };
 struct MenuScreen {
     char p0[0xc];
-    Menu *menu;
+    MenuPage *menu;
     char p10[0x318 - 0x10];
     SpriteBatchList batches;
 };
-struct Input {
+struct InputDevice {
     char p0[0xc4];
-    PadReader *Pad();                            /* 0x800ff5f0 */
+    PadReader *GetPadReader();                            /* 0x800ff5f0 */
 };
 struct Picture { char p0[4]; };
 struct Game {
     char p0[2];
     char x2[6];
-    Input input;
+    InputDevice input;
     Picture picture;
 };
 struct Answer {
@@ -135,7 +135,7 @@ struct Frontend {
     float stickX, stickY;     /* one frame ago */
     u8 repeatDelay;
     u8 repeated;              /* the direction held, plus 1; 0: none */
-    void Tell(int event) { screen->menu->Tell(event); }
+    void Tell(int event) { screen->menu->HandleButton(event); }
     /* a direction held: again after 50 frames, then every 10 */
     void Repeat(u32 event) {
         if (repeated != event + 1) {
@@ -157,7 +157,7 @@ bool Frontend::Update() {
     Camera_update_view_matrix(&D_80365d8c);
     MovieAction_Update();
     if (screen->menu) {
-        PadReader *pad = D_80365d8c.input.Pad();
+        PadReader *pad = D_80365d8c.input.GetPadReader();
         if (xb0 == -1) {
             if (pad->SquarePressed()) Tell(SQUARE);
             if (pad->CrossPressed()) Tell(CROSS);
@@ -207,7 +207,7 @@ bool Frontend::Update() {
         D_8038b774.Reset();
         D_8038b774.Begin();
         screen->menu->Update();
-        screen->menu->Place();
+        screen->menu->Draw();
         for (SpriteBatchIterator it = screen->batches.Begin(); it != screen->batches.End(); ++it) {
             for (u32 i = 0; i < it->BlockCount(); i++) {
                 for (u32 k = 0; k < 16; k++) {

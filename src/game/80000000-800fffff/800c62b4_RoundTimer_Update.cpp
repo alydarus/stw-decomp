@@ -48,7 +48,7 @@ extern Point D_8038d1b4[];
 extern struct { char p[0xc]; void *font; } D_80361bf8;
 extern Character *sda_m7708;
 extern Hud *sda_m7504;
-void Hide__17TextLine_800c6568Fv(Timer *);
+void Hide__10RoundTimerFv(Timer *);
 u8 PlayerProgress_GetKeys(void *);
 int sprintf(char *, const char *, ...);
 int Font_PrintText(void *, char *, V4 *, Size *, Color *, int, int, float, float);
@@ -59,7 +59,7 @@ static inline SpriteList *listOf(Timer *t, u32 slot) { return &t->list[slot >> 4
 static inline void setYellow(Color &c, float alpha) { c.r = 128; c.g = 128; c.b = 0; c.a = 128.0f * alpha; }
 static inline void setWhite(Color &c, float alpha) { c.r = 128; c.g = 128; c.b = 128; c.a = 128.0f * alpha; }
 void RoundTimer_Update(Timer *t) {
-    Hide__17TextLine_800c6568Fv(t);
+    Hide__10RoundTimerFv(t);
     u32 n = t->slot;
     int k = n - (n & ~15);
     SpriteList *list = listOf(t, n);

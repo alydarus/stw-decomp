@@ -5,7 +5,7 @@
 struct Spark {
     int x0, x4;
     char p8[0xc];
-    Base_80316cd0 x14;
+    StaticModelInstance x14;
     Spark();
 };
 Spark::Spark() : x4(0) {}

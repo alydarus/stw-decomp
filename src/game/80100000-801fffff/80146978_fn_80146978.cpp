@@ -1,5 +1,5 @@
 /* fn_80146978 @ 80146978  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * The catalogued fn_80146bd4(O *, const T *, const V4 *, int, int) receives the same shot pointer in r4.
+ * The catalogued CameraState_SetUpShot(O *, const T *, const V4 *, int, int) receives the same shot pointer in r4.
  * GC 801469a0..c4 and Xbox 2a1cf (constructor 1ad1f0) copy xyz. GC 80146c0c reads the unset fourth float of at.
  * The rig returns the FOV in f1 through slot +0x30 (80146a70..88). Xbox 2a264/2a26d dispatches and stores the float.
  * GC 80146b04 forms a boolean in r9 and 80165fd0 tests its low byte. State 7 sets mode to zero before the eye copy is skipped. */
@@ -87,7 +87,7 @@ extern "C" u8 D_803a87cc[];
 extern "C" View D_803849c8;
 extern "C" Blend D_80365d8c;
 extern "C" V4 *fn_80163bd8(Rig *);
-void fn_80146bd4(O *, const T *, const V4 *, int, int);
+void CameraState_SetUpShot(O *, const T *, const V4 *, int, int);
 extern "C" void fn_80165d10(u8 *, const V4 *, const V4 *, const V4 *, const V4 *, int, f32, f32, bool);
 
 extern "C" void fn_80146978(O *c, const T *s)
@@ -116,7 +116,7 @@ extern "C" void fn_80146978(O *c, const T *s)
     } else {
         eye = *fn_80163bd8(c->rig);
     }
-    fn_80146bd4(c, s, &at, kind, mode);
+    CameraState_SetUpShot(c, s, &at, kind, mode);
     D_803849c8.fov = c->rig->fov();
     if (mode == 1) {
         D_80365d8c.on = 1;

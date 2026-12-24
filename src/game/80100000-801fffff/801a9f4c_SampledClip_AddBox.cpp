@@ -42,7 +42,7 @@ struct Space {
     Vec4 low;
     Vec4 high;
 };
-struct Box {
+struct SampledClipBox {
     Space space;
     u16 first;
     u16 last;
@@ -55,7 +55,7 @@ struct SampledClip {
     int lastSample;
     int lastBox;
     int boxes;
-    Box *box;
+    SampledClipBox *box;
     void MakeBoxes(u32 n)
     {
         boxes = n;
@@ -63,15 +63,15 @@ struct SampledClip {
             delete[] box;
             box = 0;
         }
-        if (n) box = new Box[n];
+        if (n) box = new SampledClipBox[n];
     }
     void AddBox(u16 first, u16 last, const Space &space);
 };
 void SampledClip::AddBox(u16 first, u16 last, const Space &space)
 {
-    Box *old = box;
-    Box *from;
-    Box *to;
+    SampledClipBox *old = box;
+    SampledClipBox *from;
+    SampledClipBox *to;
     int i;
     box = 0;
     MakeBoxes(boxes + 1);

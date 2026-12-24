@@ -10,7 +10,7 @@
 struct Ch;
 struct V3 { f32 x, y, z; };
 struct Flags8 { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
-struct CharacterOrderState : Class_v803145bc {
+struct CharacterOrderState : CharacterOrder {
     char p14[0x18 - 0x14];
     int type;
     Flags8 f1c;
@@ -114,7 +114,7 @@ struct Health {
     Flags8 f42;
     char p43;
 };
-struct Ch : Class_v80316cf0 {
+struct Ch : EntityInterface {
     V3 pos;
     char p20[0xbc - 0x20];
     PlayerProgress *progress;
@@ -170,15 +170,15 @@ struct Ch : Class_v80316cf0 {
         CharacterOrderState *prev;
         if ((!f233.f80 && !is_dead() && !is_dying()) || next->type == 8 || next->type == 0x14) {
             if (order_cur)
-                order_cur->vf128(this, next);
+                order_cur->OnLeave(this, next);
             prev = order_cur;
             order_cur = next;
             if (order_cur->owner != this)
                 order_cur->owner = this;
             order_cur->f1c.f40 = 1;
             if (notify && prev)
-                prev->vf12c();
-            order_cur->vf124(prev);
+                prev->OnReplaced();
+            order_cur->OnEnter(prev);
         }
     }
 };

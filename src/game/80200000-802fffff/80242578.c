@@ -31,7 +31,7 @@ extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void fn__10O_80242af8FiPvPv(void *, int, char *, Sprite *);
+extern void Init__19MinataurSnortEffectFiPvPv(void *, int, char *, Sprite *);
 extern void fn_802436c4(void);
 extern void fn_8024377c(void);
 void fn_80242578(Pool *pool, int amount, const SpriteArray *sprites) {
@@ -86,7 +86,7 @@ void fn_80242578(Pool *pool, int amount, const SpriteArray *sprites) {
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x18 at 0x8024270c) */
         offset = j * 0x1a78;
-        fn__10O_80242af8FiPvPv((char *)pool->items + offset, j, pool->blocks, &pool->sprite);
+        Init__19MinataurSnortEffectFiPvPv((char *)pool->items + offset, j, pool->blocks, &pool->sprite);
         pool->active[j] = (char *)pool->items + offset;
     }
 }

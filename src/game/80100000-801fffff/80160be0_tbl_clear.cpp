@@ -7,7 +7,7 @@ typedef unsigned short u16;
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 extern "C" void __destroy_new_array(void *array, void (*destroy)(void *, int));      /* __destroy_new_array */
-extern "C" void __dt__13Cell_801619e0Fv(void *list, int);                                /* destructor of List */
+extern "C" void __dt__16SoundTriggerCellFv(void *list, int);                                /* destructor of List */
 struct Node { void *x0; void *x4; Node *next; };
 struct List {
     Node *head;
@@ -34,7 +34,7 @@ extern "C" Table *fn_80160be0(Table *table, short del) {
         for (u16 i = 0; i < table->width; i++) {
             for (u16 j = 0; j < table->height; j++) table->lists[j + i * table->height].Clear();
         }
-        __destroy_new_array(table->lists, __dt__13Cell_801619e0Fv);
+        __destroy_new_array(table->lists, __dt__16SoundTriggerCellFv);
         if (del > 0) fn_80268d78(table);
     }
     return table;

@@ -8,9 +8,9 @@ struct Item { int x0; int state; char p8[0x1b50]; };
 struct ItemPool { int size, used; Item *item; };
 struct World_m69c0 { char p0[0x94]; ItemPool pool; };
 extern World_m69c0 *sda_m69c0;
-struct Effect_801F7218 { char p0[0x40]; int handle; };    /* -1 = none, set in 801f72c0 */
+struct SejanusBomb { char p0[0x40]; int handle; };    /* -1 = none, set in 801f72c0 */
 extern "C" void fn_80210da0(ItemPool *, int *handle);
-extern "C" void Effect_801F7218_update(Effect_801F7218 *e) {
+extern "C" void Effect_801F7218_update(SejanusBomb *e) {
     if (e->handle != -1 && sda_m69c0->pool.item[e->handle].state == 5) {
         fn_80210da0(&sda_m69c0->pool, &e->handle);
     }

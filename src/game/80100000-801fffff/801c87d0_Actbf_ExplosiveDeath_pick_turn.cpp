@@ -1,6 +1,6 @@
 // Actbf_ExplosiveDeath_pick_turn @ 801c87d0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
 // AI-generated. Clean rewrite of the catalogued machine-tuned source: no padding virtuals (the focus is the
-// shared Class_v80316cf0 entity; slot +0x98 returns its position, struct V completed here), named fields.
+// shared EntityInterface entity; slot +0x98 returns its position, struct V completed here), named fields.
 // Picks a wander time (6 * rnd, at least 0.6; at least 1.0 with a focus) and a turn: towards the focus
 // (wrapped yaw error, zeroed under 0.05), random +-[0.5, 1.0] with no target, or the wrapped error to the
 // target pushed away by up to 0.5 more (at least 0.25, else 0.3 more).
@@ -18,7 +18,7 @@ struct Wander {
     f32 turn;
     f32 heading;
     char p28[4];
-    Class_v80316cf0 *focus;
+    EntityInterface *focus;
 };
 
 extern "C" f32 Rng_float(int *rng);
@@ -42,7 +42,7 @@ extern "C" void Actbf_ExplosiveDeath_pick_turn(Wander *w)
         f32 d;
         if (w->time < 1.0f) w->time += 1.0f;
         o = w->base.owner;
-        p = w->focus->vf098();
+        p = w->focus->GetPosition();
         w->heading = atan2(p->x - o->pos.x, p->z - o->pos.z);
         d = w->heading - w->base.owner->yaw;
         w->turn = d - 6.2831855f * (f32)round_f(d / 6.2831855f);

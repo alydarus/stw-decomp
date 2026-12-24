@@ -4,15 +4,15 @@
    8022aa94 identifies the +fc getter and the +148 subtraction method. */
 #include "match/ctx.h"
 
-struct Entity_8033ACB8 {
+struct Ent_DESTRUCTABLE {
     char base[0x34];
     u32 counter;
 };
 
-u8 fn_80066434(struct Entity_8033ACB8 *);
-void fn_8022b634(struct Entity_8033ACB8 *);
+u8 fn_80066434(struct Ent_DESTRUCTABLE *);
+void fn_8022b634(struct Ent_DESTRUCTABLE *);
 
-void fn_8022b568(struct Entity_8033ACB8 *entity) {
+void fn_8022b568(struct Ent_DESTRUCTABLE *entity) {
     if (fn_80066434(entity) && entity->counter) {
         fn_8022b634(entity);
     }

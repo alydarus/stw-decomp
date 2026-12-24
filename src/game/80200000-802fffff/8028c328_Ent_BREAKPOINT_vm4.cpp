@@ -12,7 +12,7 @@ struct Script {
     virtual void v4();
     virtual void v5();
 };
-struct Entity_8033FC90 {
+struct Ent_OBJECTIVE {
     char p0[0x30];
     u8 state;
     u8 x31;
@@ -24,7 +24,7 @@ struct Entity_8033FC90 {
     Script *script;
 };
 extern "C" {
-void fn_8028c328(Entity_8033FC90 *e) {
+void fn_8028c328(Ent_OBJECTIVE *e) {
     e->state = 0;
     e->triggers = 0;
     e->x35 = 1;

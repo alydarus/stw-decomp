@@ -2,10 +2,10 @@
    Names are offsets. Evidence for the others:
    - the stats object behind C+0x310: +0x77 mask 0x30 is BS_EXPLOSIVE in include/include/battle_stats_bits.h;
    - the only virtual call loads the vtable into r12 and calls the word at +0xb8 (DOL 801bd178..801bd184); the Xbox
-     pair (0xa40b0) compares its result with zero and the DOL tests it with clrlwi. That slot is vf0b8 (u8, base body
+     pair (0xa40b0) compares its result with zero and the DOL tests it with clrlwi. That slot is IsPlayer (u8, base body
      8002e4b8 returns 0, Xbox xor al; the Character vtable 0x803164dc overrides it with 8001bd58, which returns the
      word at +0xc4 == 0 as 0/1) of the shared entity interface in include/include/entity_iface_803145bc.h, so C
-     derives from Class_v80316cf0 instead of declaring its own slot list. */
+     derives from EntityInterface instead of declaring its own slot list. */
 /* E is the Burn and T the Burns of 801bda40 / 801bde3c (170 entries, then count). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -118,7 +118,7 @@ extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
             a->activity.data.flags.half.f11 = 1;
             Activities_StartDodge(&e->a->activity.data, 2, 0, 0, 1);
         } else {
-            if (!((Class_v80316cf0 *)a)->vf0b8()) {
+            if (!((EntityInterface *)a)->IsPlayer()) {
                 a = e->a;
                 const bool skip = a->flags5d0.b3 || a->health.mode == 2 || a->health.mode == 3;
                 if (!skip && !a->health.stats->flags7a.b2 && !a->state30c.b0 && !a->flags234.b0) {

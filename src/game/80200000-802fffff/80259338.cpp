@@ -51,7 +51,7 @@ char *fn_80043ff4(void *, u32);
 void Character_SetOrder(void *, void *, u8);
 void Activities_Destroy(void *);
 void *Activities_placement_new(int, void *);
-void *__ct__10D_8033dfa4FP9CharacterUc(void *, void *, u8);
+void *__ct__16Actc6_ReviveBodyFP9CharacterUc(void *, void *, u8);
 void fn_80022bb8(void *, int);
 int fn_80259338(Ring *ring, u8 countOnly, float r);
 }
@@ -106,7 +106,7 @@ int fn_80259338(Ring *ring, u8 countOnly, float r) {
                                 body[1].a3 = 1;
                                 Activities_Destroy(body);
                                 void *q = Activities_placement_new(0x18, u->flags24c);
-                                if (q) __ct__10D_8033dfa4FP9CharacterUc(q, u->activity_owner, 1);
+                                if (q) __ct__16Actc6_ReviveBodyFP9CharacterUc(q, u->activity_owner, 1);
                                 fn_80022bb8(u->flags24c, 0);
                                 Bone *bone = WeaponBone(ring->owner);
                                 from = bone->Column(3);

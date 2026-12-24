@@ -36,21 +36,21 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_80176458 { char pad0[48]; T_80176458(); };
+struct Ent_TIMER { char pad0[48]; Ent_TIMER(); };
 struct V { float a, b; int c; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_80176544(T_80176458 *, V *);
+extern "C" void fn_80176544(Ent_TIMER *, V *);
 struct Record {
     char p0[0x3c];
     float x3c;
     float x40;
     int x44;
 };
-extern "C" T_80176458 *fn_8026aeb4(char *self, Record **argp) {
+extern "C" Ent_TIMER *fn_8026aeb4(char *self, Record **argp) {
     Record *s = *argp;
-    T_80176458 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80176458;
+    Ent_TIMER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_TIMER;
     V v;
     v.a = s->x3c;
     v.b = s->x40;

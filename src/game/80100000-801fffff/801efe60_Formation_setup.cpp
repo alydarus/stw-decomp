@@ -22,7 +22,7 @@ struct Orbit {
     char p24[0x28 - 0x24];
     f32 reach_a, reach_b;
     f32 heading;
-    Class_v80316cf0 *focus;
+    EntityInterface *focus;
     u8 armed;
     char p39[0x3c - 0x39];
     Vec4 offset, file_step, rank_step;
@@ -78,7 +78,7 @@ void Formation_setup(Orbit *o, u8 armed)
     }
     switch (o->aim_mode) {
     case 2: {
-        V *p = o->focus->vf098();
+        V *p = o->focus->GetPosition();
         o->heading = atan2(p->x - o->x, p->z - o->z);
         break;
     }

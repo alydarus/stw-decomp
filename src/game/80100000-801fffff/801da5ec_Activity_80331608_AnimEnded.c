@@ -23,7 +23,7 @@ void Activity_80331608_on_read_done(void);
 void FileStream_RetryFailed(void);
 void fn_8015ea40(void);
 void Activity_80331608_start_chunk(Actbc *);
-void Stop__17Activity_80331608Fv(Actbc *);
+void Finish__18Actbc_StreamedAnimFv(Actbc *);
 int FileStream_ReadNext(void *, u8 *, s32, void (*)(void), Actbc *, s32, s32);
 void Activity_80331608_AnimEnded(Actbc *p) {
     Character *q;
@@ -60,6 +60,6 @@ void Activity_80331608_AnimEnded(Actbc *p) {
             p->x14 = 0;
         }
     } else {
-        Stop__17Activity_80331608Fv(p);
+        Finish__18Actbc_StreamedAnimFv(p);
     }
 }

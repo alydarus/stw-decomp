@@ -55,7 +55,7 @@ struct Sound { u32 id; char name[0x80]; };
 extern Pool<Sound> D_8044e394;
 /* the class of the same pool in 80266c50 and 80266fe0 */
 struct E;
-struct Blk_80266fe0 { E *fn_80266c50(); };
+struct MusicTrackList { E *Add(); };
 static inline void StrCopy(char *d, const char *s) { while ((*d++ = *s++) != 0) {} }
 static inline int StrSame(const char *a, const char *b) { while (*a && *a == *b) { a++; b++; } return *b == *a; }
 extern "C" Sound *fn_80266318(const char *s) {
@@ -68,7 +68,7 @@ extern "C" Sound *fn_80266318(const char *s) {
     for (Iterator<Sound> i = D_8044e394.Begin(); !i.AtEnd(D_8044e394); i.Next()) {
         if (StrSame(i.at->name, buf)) return i.at;
     }
-    Sound *n = (Sound *)((Blk_80266fe0 &)D_8044e394).fn_80266c50();
+    Sound *n = (Sound *)((MusicTrackList &)D_8044e394).Add();
     StrCopy(n->name, buf);
     return n;
 }

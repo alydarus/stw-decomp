@@ -26,7 +26,7 @@ extern void Debug_Printf(char *, ...);
 extern void fn_8007bb7c(void);
 extern void CombatManager_SetTarget(CombatManager *, int, int, int);
 extern void fn_800e7890(CombatManager *, u32, int, int);
-extern void f__10X_800e7c18Fii(CombatManager *, int, int);
+extern void SetBattleMode__20CombatManagerMethodsFii(CombatManager *, int, int);
 
 static inline E *alloc(Q *q) {
     s8 c = q->start;
@@ -108,7 +108,7 @@ void Ent_ACT_ATTACK_vm73(O *o) {
         p2->named_target_uid = o->target;
         p2->x80 = 0;
     }
-    f__10X_800e7c18Fii(ch, o->battle_mode_a, o->battle_mode_b);
+    SetBattleMode__20CombatManagerMethodsFii(ch, o->battle_mode_a, o->battle_mode_b);
     if (o->kind == 3) {
         TargetModule *p3 = ch->navigator;
         p3->flags74.b1 = 0;

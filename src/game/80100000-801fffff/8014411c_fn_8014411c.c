@@ -4,7 +4,7 @@
    stage 0 starts from the first event, stage 1 copies its time into the target when flag b3 is set, each
    event counts towards its `needed` total; a full count either ends (b4, stage 3) or resets the run, and
    the last event can also end it early when the distance and range tests pass. Stage 3 continues in
-   MeleeModule_validateLaunch; FUN_80144bcc returning 2 aborts with 2.
+   MeleeModule_validateLaunch; MeleeModule_try_next_attack returning 2 aborts with 2.
    - Grey: the result of MeleeModule_walk_ascending goes through a loop-scope local before flags_init; the DOL copies it
      through r0 (80144170); a nested call passes it straight in r4 (115 words).
    - .sdata2 (checked by hand): 1e30f r2-0x5f30, 1.1f r2-0x5f08.
@@ -17,7 +17,7 @@ typedef struct { char p[0x2c]; Character *feed; Target *target; char p34[0x4c - 
 extern Ev *AttackTable_get(Character *);
 extern int MeleeModule_walk_ascending(Combo *, Ev *);
 extern void flags_init(Combo *, int);
-extern int Choose__12AttackModuleFP7Attacks(Combo *, Ev *);
+extern int try_next_attack__11MeleeModuleFP7Attacks(Combo *, Ev *);
 extern int MeleeModule_validateLaunch(Combo *);
 int fn_8014411c(Combo *o) {
     u8 left = o->feed->health.attack_selection_frames;
@@ -33,7 +33,7 @@ int fn_8014411c(Combo *o) {
                 flags_init(o, v);
                 o->stage = 1;
             }
-            res = Choose__12AttackModuleFP7Attacks(o, ev);
+            res = try_next_attack__11MeleeModuleFP7Attacks(o, ev);
             if (res == 2)
                 return 2;
             if (o->stage == 1) {

@@ -7,15 +7,15 @@
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct Mid : Activity {
-    Mid(Character *a) : Activity(a, 0x3f) { a->state30c.b0 = 1; a->flags308.b2 = 0; }
+struct ImpactBase : Activity {
+    ImpactBase(Character *a) : Activity(a, 0x3f) { a->state30c.b0 = 1; a->flags308.b2 = 0; }
      virtual void Update();
 };
-struct Activity_DeathStanding : Mid {
+struct Activity_DeathStanding : ImpactBase {
     Activity_DeathStanding(Character *a, const V4 *b, const int *c);
      virtual void Update();
     void Start(const V4 *, Character *, const int *);
 };
-Activity_DeathStanding::Activity_DeathStanding(Character *a, const V4 *b, const int *c) : Mid(a) {
+Activity_DeathStanding::Activity_DeathStanding(Character *a, const V4 *b, const int *c) : ImpactBase(a) {
     Start(b, 0, c);
 }

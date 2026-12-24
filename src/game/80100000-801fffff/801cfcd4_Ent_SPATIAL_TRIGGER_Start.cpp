@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 /* names from 801cfd90, 801cfe68 (count, enabledFrame, pendingArg, startTime) and 801cf764 (once) */
-struct Trigger : Class_v80316cf0 {
+struct Trigger : EntityInterface {
     char p14[0x20 - 0x14];
     s32 count;
     s32 enabledFrame;

@@ -16,7 +16,7 @@ void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void SpriteManager_Free(void *, int);
 void Bloodgush_dtor(void);
-void __dt__13Page_80074914Fv(void);
+void __dt__10SpritePageFv(void);
 inline static void fn_801c03f8_h(O *o, int z)
 {
   int i;
@@ -35,12 +35,12 @@ inline static void fn_801c03f8_h(O *o, int z)
 
   if (o->x20)
   {
-    __destroy_new_array(o->x20, __dt__13Page_80074914Fv);
+    __destroy_new_array(o->x20, __dt__10SpritePageFv);
     o->x20 = 0;
   }
   if (o->x28)
   {
-    __destroy_new_array(o->x28, __dt__13Page_80074914Fv);
+    __destroy_new_array(o->x28, __dt__10SpritePageFv);
     o->x28 = 0;
   }
   if (o->x24)

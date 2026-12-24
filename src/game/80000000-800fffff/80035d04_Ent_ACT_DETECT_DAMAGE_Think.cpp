@@ -16,7 +16,7 @@
      same two bytes before calling 0xa6040 (= Character_SetAllianceGroup, int argument: movzx/push).
    - The DOL tests char_type != 1 twice (0x80035f70..0x80035f78); the Xbox build folds it into one compare.
    Grey-area calls (CONTRIBUTING "Rulings"):
-   - Class_v80316cf0 / Class_v803145bc: the entity interface read from the DOL vtables 0x80316cf0 and 0x803145bc (Xbox
+   - EntityInterface / CharacterOrder: the entity interface read from the DOL vtables 0x80316cf0 and 0x803145bc (Xbox
      0x281d80 / 0x293d00), each slot with the body the DOL installs; same list as Actbf_ExplosiveDeath_find_target. Called here on
      Character+0x53c: +0x138, +0x13c, +0x144 (virtual calls through r12, which a function-pointer table does not give).
    - Callee shapes (#14): fn_80036020 returns a byte (only caller tests clrlwi. at 0x80035d28; Xbox test al,al);
@@ -57,7 +57,7 @@ struct Activity {
 };
 struct F233 { u8 f80 : 1, dead : 1, f20 : 1, : 5; };
 struct F236 { u8 : 2, f20 : 1, f10 : 1, : 2, f02 : 1, : 1; };
-struct Character : Class_v80316cf0 {
+struct Character : EntityInterface {
     char p14[0xc4 - 0x14];
     int char_type;
     char pc8[0x232 - 0xc8];
@@ -72,7 +72,7 @@ struct Character : Class_v80316cf0 {
     char p354[0x370 - 0x354];
     Character *last_hitter;
     char p374[0x53c - 0x374];
-    Class_v803145bc *order_cur;
+    CharacterOrder *order_cur;
     bool is_dead() const { return f233.dead; }
     bool f233_20() const { return f233.f20; }
 };
@@ -128,13 +128,13 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
             Character_MarkInactive(o->owner);
         } else if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x47) {
             o->owner->last_hitter = sda_m7708;
-            o->character->order_cur->vf138(sda_m7708, 0, 6, o->owner);
+            o->character->order_cur->OnDamage(sda_m7708, 0, 6, o->owner);
             o->owner->health.hp = 1;
             o->x90 = 1;
         } else {
             if ((o->character->char_type == 1 || o->character->char_type == 0x43) && o->owner->activity.id == 0x48) {
                 o->owner->last_hitter = sda_m7708;
-                o->character->order_cur->vf138(sda_m7708, 0, 5, o->owner);
+                o->character->order_cur->OnDamage(sda_m7708, 0, 5, o->owner);
                 o->x90 = 1;
             }
             if (o->owner->activity.id != 0x8f) {
@@ -143,10 +143,10 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
             }
         }
         if (Character_GetAimTarget(sda_m7708) == o->owner) {
-            o->character->order_cur->vf144();
+            o->character->order_cur->OnDetectorAimedAt();
         }
         if (o->owner->f236.f10 && o->character->char_type != 1 && o->character->char_type != 1) {
-            o->character->order_cur->vf13c(o->owner, o->x64);
+            o->character->order_cur->UpdateDetector(o->owner, o->x64);
         }
     } else if (o->object) {
         Character_SetAllianceGroup(o->owner, 9);

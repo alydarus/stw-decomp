@@ -37,7 +37,7 @@ typedef struct {
     Colour colour;
     u8 x10;
     Mtx44 matrix;
-} Entry_800640a4;
+} StaticModelInstance;
 
 /* base class of the kinds with one character, constructor 80097b68, vtable 0x8031b168 */
 typedef struct {
@@ -46,15 +46,15 @@ typedef struct {
     int type, xf48;
     char pf4c[0xf58 - 0xf4c];
     Character *character;
-} Kind_8031B168;
+} SingleCharacterKind;
 
 /* vtable 0x8031b648, 0x24b4 bytes */
 typedef struct {
-    Kind_8031B168 single;
+    SingleCharacterKind single;
     ModelSet shield;    /* "shield\variation_2\" */
     ModelSet sword;     /* "sword\variation_2\" */
     u8 show_item;
-    Entry_800640a4 item;
+    StaticModelInstance item;
 } CrassusKind;
 
 /* the class table and the five interface tables behind it */
@@ -69,42 +69,42 @@ static inline void SetVtable(CharacterKind *kind, char *vtable) {
 
 extern char D_8031b648[];                  /* class table of CrassusKind */
 extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
-extern void f__13Grid_8020d9e8Fv(SkinMesh *);       /* frees a mesh */
-extern void __dt__13Grid_8020d9e8Fv(SkinMesh *, int);  /* its destructor */
+extern void Free__13CharacterMeshFv(SkinMesh *);       /* frees a mesh */
+extern void __dt__13CharacterMeshFv(SkinMesh *, int);  /* its destructor */
 extern void fn_80268d78(void *);           /* operator delete */
-extern void __dt__11Dd_8031b168Fv(Kind_8031B168 *, int);    /* ~Kind_8031B168 */
+extern void __dt__11Dd_8031b168Fv(SingleCharacterKind *, int);    /* ~SingleCharacterKind */
 
 CrassusKind *CrassusKind_dtor(CrassusKind *kind, short release) {
     SkinMesh *sword_shadow, *sword_second, *shield_shadow, *shield_second;
     if (kind != 0) {
         SetVtable(&kind->single.base, D_8031b648);
-        f__13Grid_8020d9e8Fv(&kind->shield.standard);
-        f__13Grid_8020d9e8Fv(&kind->shield.shiney);
-        f__13Grid_8020d9e8Fv(&kind->shield.metallic);
-        f__13Grid_8020d9e8Fv(shield_shadow = &kind->shield.shadow);
-        f__13Grid_8020d9e8Fv(shield_second = &kind->shield.second);
-        f__13Grid_8020d9e8Fv(&kind->sword.standard);
-        f__13Grid_8020d9e8Fv(&kind->sword.shiney);
-        f__13Grid_8020d9e8Fv(&kind->sword.metallic);
-        f__13Grid_8020d9e8Fv(sword_shadow = &kind->sword.shadow);
-        f__13Grid_8020d9e8Fv(sword_second = &kind->sword.second);
+        Free__13CharacterMeshFv(&kind->shield.standard);
+        Free__13CharacterMeshFv(&kind->shield.shiney);
+        Free__13CharacterMeshFv(&kind->shield.metallic);
+        Free__13CharacterMeshFv(shield_shadow = &kind->shield.shadow);
+        Free__13CharacterMeshFv(shield_second = &kind->shield.second);
+        Free__13CharacterMeshFv(&kind->sword.standard);
+        Free__13CharacterMeshFv(&kind->sword.shiney);
+        Free__13CharacterMeshFv(&kind->sword.metallic);
+        Free__13CharacterMeshFv(sword_shadow = &kind->sword.shadow);
+        Free__13CharacterMeshFv(sword_second = &kind->sword.second);
         if (&kind->item != 0) {
             kind->item.vtable = D_80316cd0;
             if (&kind->item != 0) kind->item.vtable = D_80316cc4;
         }
         if (&kind->sword != 0) {
-            if (sword_shadow != 0) __dt__13Grid_8020d9e8Fv(sword_shadow, -1);
-            if (sword_second != 0) __dt__13Grid_8020d9e8Fv(sword_second, -1);
-            __dt__13Grid_8020d9e8Fv(&kind->sword.metallic, -1);
-            __dt__13Grid_8020d9e8Fv(&kind->sword.shiney, -1);
-            __dt__13Grid_8020d9e8Fv(&kind->sword.standard, -1);
+            if (sword_shadow != 0) __dt__13CharacterMeshFv(sword_shadow, -1);
+            if (sword_second != 0) __dt__13CharacterMeshFv(sword_second, -1);
+            __dt__13CharacterMeshFv(&kind->sword.metallic, -1);
+            __dt__13CharacterMeshFv(&kind->sword.shiney, -1);
+            __dt__13CharacterMeshFv(&kind->sword.standard, -1);
         }
         if (&kind->shield != 0) {
-            if (shield_shadow != 0) __dt__13Grid_8020d9e8Fv(shield_shadow, -1);
-            if (shield_second != 0) __dt__13Grid_8020d9e8Fv(shield_second, -1);
-            __dt__13Grid_8020d9e8Fv(&kind->shield.metallic, -1);
-            __dt__13Grid_8020d9e8Fv(&kind->shield.shiney, -1);
-            __dt__13Grid_8020d9e8Fv(&kind->shield.standard, -1);
+            if (shield_shadow != 0) __dt__13CharacterMeshFv(shield_shadow, -1);
+            if (shield_second != 0) __dt__13CharacterMeshFv(shield_second, -1);
+            __dt__13CharacterMeshFv(&kind->shield.metallic, -1);
+            __dt__13CharacterMeshFv(&kind->shield.shiney, -1);
+            __dt__13CharacterMeshFv(&kind->shield.standard, -1);
         }
         __dt__11Dd_8031b168Fv(&kind->single, 0);
         if (release > 0) fn_80268d78(kind);

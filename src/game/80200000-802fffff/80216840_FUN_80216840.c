@@ -8,7 +8,7 @@ typedef struct S80216840 {
 void fn_80216a70(void *);
 void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_80268d78(void *);           /* heap free */
-void __dt__15Effect_80217a68Fv(void);
+void __dt__16MedusaBeamEffectFv(void);
 void fn_80216840(S80216840 *p) {
     int i;
     for (i = 0; i < p->pool.count; i++) {
@@ -16,7 +16,7 @@ void fn_80216840(S80216840 *p) {
     }
     p->pool.count = 0;
     if (p->pool.blocks != NULL) {
-        __destroy_new_array(p->pool.blocks, __dt__15Effect_80217a68Fv);
+        __destroy_new_array(p->pool.blocks, __dt__16MedusaBeamEffectFv);
         p->pool.blocks = NULL;
     }
     if (p->pool.items != NULL) {

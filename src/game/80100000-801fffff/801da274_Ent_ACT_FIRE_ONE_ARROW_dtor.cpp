@@ -5,16 +5,16 @@
 //CPP
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
-struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
+struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
     virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
     virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
-    short a, b; int c, d; virtual ~Entity() { c = 0; d = 0; } };
-struct Order : Entity { virtual ~Order() {} };    /* vtable 0x80311D24 */
-struct Order_803145bc : Order { virtual void Trigger(Entity *who); /* 0x8002eb34 */ virtual ~Order_803145bc() {} };    /* vtable 0x803145BC */
-struct Ent_ACT_FIRE_ONE_ARROW : Order_803145bc { virtual ~Ent_ACT_FIRE_ONE_ARROW(); };
+    short a, b; int c, d; virtual ~EntityInterface() { c = 0; d = 0; } };
+struct Order : EntityInterface { virtual ~Order() {} };    /* vtable 0x80311D24 */
+struct CharacterOrder : Order { virtual void Trigger(EntityInterface *who); /* 0x8002eb34 */ virtual ~CharacterOrder() {} };    /* vtable 0x803145BC */
+struct Ent_ACT_FIRE_ONE_ARROW : CharacterOrder { virtual ~Ent_ACT_FIRE_ONE_ARROW(); };
 Ent_ACT_FIRE_ONE_ARROW::~Ent_ACT_FIRE_ONE_ARROW() {}

@@ -26,7 +26,7 @@ struct U { Rec *x0; Sq *x4; char p8[0x58 - 8]; int scripted_masters; int masters
 extern char D_8033e328[];
 extern char D_8030daf8[];
 extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
-extern "C" Ent3 *__ct__11C0_80176724Fv(Ent3 *e);
+extern "C" Ent3 *__ct__10Ent_MASTERFv(Ent3 *e);
 extern "C" void EntityManager_apply_master_options(S *s, Rec *r);
 extern "C" void Ent_ACT_JOIN_SQUAD_init(Ent3 *e, s32 arg1, s32 arg2, s32 arg3, bool flag);
 
@@ -37,7 +37,7 @@ static inline void *alloc_8026af38(u32 size) {
 /* new Ent3: operator new, then the constructor on a non-null block (Xbox 0x13a511..0x13a538) */
 static inline Ent3 *new_Ent3() {
     Ent3 *p = (Ent3 *)alloc_8026af38(sizeof(Ent3));
-    if (p) p = __ct__11C0_80176724Fv(p);
+    if (p) p = __ct__10Ent_MASTERFv(p);
     return p;
 }
 

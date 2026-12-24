@@ -20,7 +20,7 @@ typedef struct {
     /* PageTable_RemoveUse and its callees read +0, +4, +8 and +0xc of this object */
     U8019a768 x1c;
 } S802934bc;
-extern u8 fn_80293a18__FP1PUcf(E802934bc *, u8, f32);
+extern u8 PriestessSteamParticle_Update__FP1PUcf(E802934bc *, u8, f32);
 extern void PageTable_RemoveUse(U8019a768 *, H80288e44 *);
 static inline u32 *H80288e44_xc(H80288e44 *h) {
     return &h->x0[h->x6].xc;
@@ -29,7 +29,7 @@ static inline u32 *H80288e44_xc(H80288e44 *h) {
 void fn_802934bc(S802934bc *p, u8 a, f32 b) {
     int i;
     for (i = 0; i < p->x6; i++) {
-        if (!fn_80293a18__FP1PUcf(p->xc[i], a, b)) {
+        if (!PriestessSteamParticle_Update__FP1PUcf(p->xc[i], a, b)) {
             E802934bc *e;
             p->x6 = p->x6 - 1;
             e = p->xc[i];

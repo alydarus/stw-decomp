@@ -31,12 +31,12 @@ void fn_80244250(void *s);
 void SparkEffects_stop_all(void *s);
 void fn_8020e9fc(void *s);
 void fn_802256dc(void *s);
-void clear__13Pool_8024572cFv(void *s);
-void clear__13Pool_8024285cFv(void *s);
+void StopAll__19CharacterBreathPoolFv(void *s);
+void StopAll__17MinataurSnortPoolFv(void *s);
 void fn_8024c6ec(void *s);
 void fn_80260a80(void *s);
 void fn_80276d98(void *s);
-void clear__13Pool_8027a9dcFv(void *s);
+void StopAll__13HydrafirePoolFv(void *s);
 void fn_8027dc18(void *s);
 void SpriteEffectsManager_RemoveDebugTexts(World *w);
 
@@ -106,10 +106,10 @@ void SpriteEffectsManager_StopAll(World *w)
         fn_802256dc(w->sys[20]);
     }
     if (w->sys[21]) {
-        clear__13Pool_8024572cFv(w->sys[21]);
+        StopAll__19CharacterBreathPoolFv(w->sys[21]);
     }
     if (w->sys[22]) {
-        clear__13Pool_8024285cFv(w->sys[22]);
+        StopAll__17MinataurSnortPoolFv(w->sys[22]);
     }
     if (w->sys[23]) {
         fn_8024c6ec(w->sys[23]);
@@ -121,7 +121,7 @@ void SpriteEffectsManager_StopAll(World *w)
         fn_80276d98(w->sys[25]);
     }
     if (w->sys[26]) {
-        clear__13Pool_8027a9dcFv(w->sys[26]);
+        StopAll__13HydrafirePoolFv(w->sys[26]);
     }
     if (w->sys[27]) {
         fn_8027dc18(w->sys[27]);

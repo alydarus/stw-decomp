@@ -7,14 +7,14 @@
 typedef unsigned char u8;
 typedef float f32;
 typedef struct Vec4 { f32 x, y, z, w; } Vec4;
-typedef struct Effect_80217a68 { char p0[0x900]; } Effect_80217a68;
-/* Effect_80217a68: constructor 80217a68, destructor 80217844, stride 0x900 at the call site.
+typedef struct MedusaBeamEffect { char p0[0x900]; } MedusaBeamEffect;
+/* MedusaBeamEffect: constructor 80217a68, destructor 80217844, stride 0x900 at the call site.
    0x80216f88 hands out the next unused one and returns its number, -1 when all are in use; 0x80217314 takes all back */
-typedef struct EffectPool { char p0[0x10]; int size, used; Effect_80217a68 *items; Effect_80217a68 **order; } EffectPool;
+typedef struct EffectPool { char p0[0x10]; int size, used; MedusaBeamEffect *items; MedusaBeamEffect **order; } EffectPool;
 typedef struct World { char p0[0x74]; EffectPool effects; } World;
 extern World *sda_m69c0;
 extern int fn_80216f88(EffectPool *, int);
-extern f32 fn_80216cf4(Effect_80217a68 *, const Vec4 *at, f32 time);
+extern f32 fn_80216cf4(MedusaBeamEffect *, const Vec4 *at, f32 time);
 void fn_80098dc8(void) {
     Vec4 at;
     World *world;

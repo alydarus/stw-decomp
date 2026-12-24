@@ -22,19 +22,19 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-struct Object {    /* vtable 0x80314708 */
-    Object() {}
-    virtual ~Object();
+struct EntityBase {    /* vtable 0x80314708 */
+    EntityBase() {}
+    virtual ~EntityBase();
 };
-struct Entity : Object {    /* vtable 0x80316CF0; its other virtual functions are left out */
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0; its other virtual functions are left out */
     u16 x4, x6;
     void *x8, *xc;
     u16 x10;
     u8 x12a : 1, x12b : 1;
-    Entity() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
-    virtual ~Entity();
+    EntityInterface() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
+    virtual ~EntityInterface();
 };
-struct Entity_80311D24 : Entity {    /* vtable 0x80311D24 */
+struct Entity_80311D24 : EntityInterface {    /* vtable 0x80311D24 */
     int x14;
     int type;
     u8 x1ca : 1, x1cb : 1, x1cc : 1;

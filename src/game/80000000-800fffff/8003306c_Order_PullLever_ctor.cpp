@@ -23,31 +23,31 @@ static inline void CellOf(float x, float z, u32 *ix, u32 *iz) {
     *iz = (u32)(int)(320.0f + z) >> 4;
 }
 extern "C" void Plane_PushPointOutFlat(void *, V4 *, const V4 *, float);
-struct A {
-    A() {}
+struct EntityBase {
+    EntityBase() {}
     D10(a) D10(b) D10(c)
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4();
     virtual void f94();
 };
-struct B : A {
+struct EntityInterface : EntityBase {
     u16 x4, x6; int x8, xc; u16 x10; F8 f12; char p13; int x14;
-    B() { x4 = 0; x6 = 0; x8 = 0; xc = 0; x10 = 0; f12.a0 = 1; f12.a1 = 1; }
-    virtual ~B(); virtual void f94();
+    EntityInterface() { x4 = 0; x6 = 0; x8 = 0; xc = 0; x10 = 0; f12.a0 = 1; f12.a1 = 1; }
+    virtual ~EntityInterface(); virtual void f94();
 };
-struct C : B {
+struct C : EntityInterface {
     int x18; F8 f1c; char p1d[3];
     C() { x18 = 0xd; f1c.a0 = 1; f1c.a2 = 0; }
     virtual ~C(); virtual void f94();
 };
-struct Order_803145bc : C {
+struct CharacterOrder : C {
     int x20, x24, x28; int x2c[6]; u16 x44[6]; int x50;
-    Order_803145bc() {
+    CharacterOrder() {
         x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0;
         for (s8 i = 0; i < 6; i++) { x2c[i] = 1; x44[i] = 0; }
     }
-    virtual ~Order_803145bc(); virtual void f94();
+    virtual ~CharacterOrder(); virtual void f94();
 };
-struct Order_PullLever : Order_803145bc {
+struct Order_PullLever : CharacterOrder {
     V4 x54; V4 x64; char p74[0x84 - 0x74]; float x84; void *x88;
     Order_PullLever(const V4 *p, float f, void *k);
     virtual ~Order_PullLever(); virtual void f94();

@@ -17,16 +17,16 @@ struct Matrix {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct Base_80316cc4 {
+struct StaticModel {
     int x0, x4;
-    Base_80316cc4() { x0 = 0; }
-    virtual ~Base_80316cc4();
+    StaticModel() { x0 = 0; }
+    virtual ~StaticModel();
 };
-struct Base_80316cd0 : Base_80316cc4 {
+struct StaticModelInstance : StaticModel {
     Colour colour;
     u8 x10;
     Matrix matrix;
-    Base_80316cd0() {
+    StaticModelInstance() {
         static Matrix identity(1.0f);
         matrix = identity;
         x10 = 0;
@@ -35,7 +35,7 @@ struct Base_80316cd0 : Base_80316cc4 {
         colour.b = 0xff;
         colour.a = 0xff;
     }
-    virtual ~Base_80316cd0();
+    virtual ~StaticModelInstance();
 };
 
 #endif

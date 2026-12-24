@@ -1,6 +1,6 @@
 /* 8026c1a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8026c1a8; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
-/* creates an object of 0x64 bytes (fn_80268b30 allocates, fn_8028c0c8 constructs) and sets it up from the
+/* creates an object of 0x64 bytes (fn_80268b30 allocates, Ent_OBJECTIVE_ctor constructs) and sets it up from the
    description S; the offsets in S are relative to the base at O+0x3c. Field names are address names. */
 typedef struct S
 {
@@ -27,7 +27,7 @@ extern char D_8033e328[];
 extern char D_8030daf8[];
 extern char D_80361bf8[];
 extern C *fn_80268b30(int, void *, char *, int, int);
-extern C *__ct__10C_8033fc90Fv(C *);
+extern C *__ct__13Ent_OBJECTIVEFv(C *);
 extern int EntityManager_find_text_database(O *, int);
 extern int TextManager_FindText(void *, int, int);
 extern void fn_8028c208(C *, int, int, int, int, int, u8, int, int, int, int, int, int, int, int, int, int);
@@ -43,7 +43,7 @@ C *fn_8026c1a8(O *o, S **pp)
   int p;
   s = *pp;
   c = fn_80268b30(0x64, D_8033e328, &D_8030daf8[0x1c2], 0x33, 4);
-  if (c) c = __ct__10C_8033fc90Fv(c);
+  if (c) c = __ct__13Ent_OBJECTIVEFv(c);
   b = EntityManager_find_text_database(o, s->v3c);
   f = s->v50;
   k = s->v58 ? look(o, s->v58, b) : 0;

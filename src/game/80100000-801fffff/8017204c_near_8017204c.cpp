@@ -9,11 +9,11 @@
 
 #include "match/N1/vt.h"
 
-struct Entity_8032C0F4 {
+struct Ent_CHARACTER {
     char pad0[0x84];
     VO *actor;
 };
 
-extern "C" char *near_8017204c(const Entity_8032C0F4 *o) {
+extern "C" char *near_8017204c(const Ent_CHARACTER *o) {
     return o->actor->s37();
 }

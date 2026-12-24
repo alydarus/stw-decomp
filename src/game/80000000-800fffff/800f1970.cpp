@@ -9,10 +9,10 @@ struct T16 { char p[0x10]; };
 struct E8 { char p[8]; E8(); ~E8(); };
 struct V { char p[8]; u16 x8; char xa; char pb; E8 *xc; };
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
-extern "C" void __ct__13Page_80074914Fv(void);
-extern "C" void __dt__13Page_80074914Fv(void);
+extern "C" void __ct__10SpritePageFv(void);
+extern "C" void __dt__10SpritePageFv(void);
 extern "C" void *gc_core_strings_new(unsigned long);
-static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(gc_core_strings_new(c * 8 + 16), (void *)__ct__13Page_80074914Fv, (void *)__dt__13Page_80074914Fv, 8, c); }
+static inline E8 *newarr(u32 c) { return (E8 *)__construct_new_array(gc_core_strings_new(c * 8 + 16), (void *)__ct__10SpritePageFv, (void *)__dt__10SpritePageFv, 8, c); }
 struct SpriteBatchIterator {
     char p[0x14];
     SpriteBatchIterator(const SpriteBatchIterator &o);

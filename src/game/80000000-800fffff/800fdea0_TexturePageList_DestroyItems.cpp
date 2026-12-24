@@ -6,16 +6,16 @@ struct String {
     char *text;
     ~String();    /* 0x80007fb4 */
 };
-struct Element_800fdf0c {
+struct TexturePage {
     String name;
     String text;
     int x8[2];
-    ~Element_800fdf0c();
+    ~TexturePage();
     void operator delete(void *);    /* 0x800f43c4 */
 };
 
 struct List {
-    Element_800fdf0c *data;
+    TexturePage *data;
     List *next;
     List *prev;
     unsigned room;
@@ -25,7 +25,7 @@ struct List {
 extern "C" void TexturePageList_DestroyItems(List *block) {
     while (block->count) {
         --block->count;
-        block->data[block->count].~Element_800fdf0c();
+        block->data[block->count].~TexturePage();
     }
     if (block->next) {
         TexturePageList_DestroyItems(block->next);

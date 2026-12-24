@@ -27,7 +27,7 @@ void fn_80135e3c(O *, Character *);
 void fn_80127174(void *);
 void Path_MoveTo(void *, V4 *, Character *);
 int fn_800ecdbc(float, void *, Character *, V4 *, bool, Character *, float, bool);
-void Stop__10MoveModuleFv(O *);
+void stop_moving__14SteeringHelperFv(O *);
 u8 fn_80135ffc(O *, u8);
 void fn_80135100(O *o);
 }
@@ -198,7 +198,7 @@ void fn_80135100(O *o) {
         e = o->owner;
         if (Act(e)) {
             if (!o->owner->flags235.b2 || !fn_80134ec8(o)) {
-                Stop__10MoveModuleFv(o);
+                stop_moving__14SteeringHelperFv(o);
                 if (d > 4.0f) Retarget(o);
                 o->flags65.b0 = 1;
             }

@@ -23,7 +23,7 @@ struct Segment {
     u32 count;
 };
 
-struct Menu {
+struct MenuPage {
     char p[4];
     Segment widgets;
     void Update();
@@ -70,7 +70,7 @@ struct Iterator {
     }
 };
 
-void Menu::Update() {
+void MenuPage::Update() {
     for (Iterator it(&widgets); it.cur != End(&widgets).cur; it.advance()) {
         (*it.cur)->f();
     }

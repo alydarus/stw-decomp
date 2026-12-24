@@ -18,9 +18,9 @@ typedef struct O {
 extern f32 D_80360434[];
 extern void fn_8012d744(O *);
 extern void fn_8012db84(O *, int);
-extern void Stop__11BlockModuleFv(O *);
-extern void Reset__11BlockModuleFv(O *);
-extern void Update__11BlockModuleFv(O *);
+extern void choose_state__11BlockModuleFv(O *);
+extern void end_block__11BlockModuleFv(O *);
+extern void update_block__11BlockModuleFv(O *);
 extern u8 attacker_in_front_of(Y *, Y *, f32);
 static inline void chk(O *o) {
     Y *h = o->attacker;
@@ -57,7 +57,7 @@ void fn_8012d4b4(O *o) {
     case 1:
         if (o->host->f20) o->next_time = 0.0f;
         if (o->next_time <= D_80360434[0]) {
-            Stop__11BlockModuleFv(o);
+            choose_state__11BlockModuleFv(o);
             if (o->state == 2) break;
             return;
         }
@@ -80,11 +80,11 @@ void fn_8012d4b4(O *o) {
     }
     if (!(o->last_guard_time > D_80360434[0] - 0.5f) && !ok) {
         if (o->block_time_left <= 0.0f) {
-            Reset__11BlockModuleFv(o);
-            Stop__11BlockModuleFv(o);
+            end_block__11BlockModuleFv(o);
+            choose_state__11BlockModuleFv(o);
             return;
         }
         o->block_time_left = o->block_time_left - o->manager->frame_time;
     }
-    Update__11BlockModuleFv(o);
+    update_block__11BlockModuleFv(o);
 }

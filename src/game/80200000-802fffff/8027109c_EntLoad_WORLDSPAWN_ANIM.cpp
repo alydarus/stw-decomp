@@ -56,15 +56,15 @@ struct Record {
     int x7c, x80, x84;
     float x88;
 };
-class Object_802345c8 {
+class Ent_WORLDSPAWN_ANIM {
 public:
     char p0[0x4c];
-    Object_802345c8();    /* 0x802345c8 */
-    void setup(const Setup &s);    /* 0x8023468c */
+    Ent_WORLDSPAWN_ANIM();    /* 0x802345c8 */
+    void init(const Setup &s);    /* 0x8023468c */
 };
-extern "C" Object_802345c8 *fn_8027109c(void *, Record **record) {
+extern "C" Ent_WORLDSPAWN_ANIM *fn_8027109c(void *, Record **record) {
     Record *r = *record;
-    Object_802345c8 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_802345c8;
+    Ent_WORLDSPAWN_ANIM *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_WORLDSPAWN_ANIM;
     Setup s;
     s.x0 = r->x38;
     s.x10 = r->x44;
@@ -74,6 +74,6 @@ extern "C" Object_802345c8 *fn_8027109c(void *, Record **record) {
     s.x2c = r->x78;
     s.x30.set(r->x7c, r->x80, r->x84, 128);
     s.x34 = r->x88;
-    o->setup(s);
+    o->init(s);
     return o;
 }

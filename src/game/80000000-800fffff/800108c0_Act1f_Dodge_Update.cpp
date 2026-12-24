@@ -107,7 +107,7 @@ struct O_800108c0 {
     int x18;
     int x1c;
     int x20;
-    Class_v80316cf0 *x24;
+    EntityInterface *x24;
     f32 x28;
 };
 
@@ -139,7 +139,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
                 d.z = ox * -sn + d.z * cs;
             }
             probe = (*(V *)&activity->base.owner->pos) + d;
-            if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((Character *)activity->x24->vf0b0())->char_type == 0) {
+            if (activity->x24 != 0 && activity->x24->GetCharacter() != 0 && ((Character *)activity->x24->GetCharacter())->char_type == 0) {
                 if (Path_IsWalkBlocked(&activity->base.owner->path, 0, &probe, -2, 1, activity->base.owner->radius)) {
                     res = 1;
                     repeat = 1;
@@ -241,7 +241,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
                 set_x50(me, turn);
             } else if (activity->x24 != 0) {
                 w = activity->base.owner;
-                V *at = activity->x24->vf098();
+                V *at = activity->x24->GetPosition();
                 f32 ez = at->z - w->pos.z;
                 f32 ex = at->x - w->pos.x;
                 f32 d2 = ex * ex + ez * ez;

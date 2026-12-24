@@ -3,7 +3,7 @@
    dn = d, e = pos - v, e.normalize(); dn.normalize() (0x1ad8b0 x2), e.dot(dn) > 0.70711 (0x1ad4d0), v = pos - d,
    then dy = d.y; d.y = 0; d.len() (0x1ad980) / b->x8. v at its first use and t in the obj block give the DOL frame.
    Grey-area calls (CONTRIBUTING "Rulings"):
-   - Class_v80316cf0: the entity base read from its DOL vtable 0x80316cf0 (Xbox 0x281d80, GC offset = Xbox + 8).
+   - EntityInterface: the entity base read from its DOL vtable 0x80316cf0 (Xbox 0x281d80, GC offset = Xbox + 8).
      The shared header lists the body the DOL installs, argument counts from the Xbox bodies
      (thiscall ret N), return kinds from both builds. Called: +0xdc (Xbox [vt+0xd4], byte) and +0xb0 (Xbox [vt+0xa8],
      tested unsigned on GC). Word arguments are int: the published handlers +0x2c..+0x78 (data/signatures_800.csv:
@@ -37,7 +37,7 @@ struct A {
     Character *p;
     unsigned int x1c;
     char p20[0x4c - 0x20];
-    Class_v80316cf0 *obj;
+    EntityInterface *obj;
     f32 x50, x54;
     int x58;
     int x5c;
@@ -64,8 +64,8 @@ extern "C" void Release__11Actb7_ThrowFP2V4(A *a, B *b) {
         q->activity.data.flags.half.f11 = 1;
     }
     V4 v(a->x50, a->p->prev_pos.y, a->x54);
-    if (a->obj != 0 && a->obj->vf0dc()) {
-        if (a->obj->vf0b0() == 0) a->obj = 0;
+    if (a->obj != 0 && a->obj->IsCharacter()) {
+        if (a->obj->GetCharacter() == 0) a->obj = 0;
     }
     if (a->obj != 0) {
         V4 t;

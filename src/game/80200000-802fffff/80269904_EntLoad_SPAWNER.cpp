@@ -88,8 +88,8 @@ extern float sda_m8000;
 extern char D_8033e328[];
 int __cvt_fp2unsigned(float);
 void *fn_80268b30(int, char *, const char *, int, int);
-Q *__ct__11C2_801727c8Fv(void *);
-Q *__ct__11C2_80172f54Fv(void *);
+Q *__ct__13RefillSpawnerFv(void *);
+Q *__ct__11Ent_SPAWNERFv(void *);
 extern "C" Q *fn_80269904(O *o, P **pp);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
@@ -120,13 +120,13 @@ extern "C" Q *fn_80269904(O *o, P **pp) {
     switch (t) {
     case 0: {
         void *m = fn_80268b30(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        if (m) m = __ct__11C2_801727c8Fv(m);
+        if (m) m = __ct__13RefillSpawnerFv(m);
         q = (Q *)m;
         break;
     }
     case 1: {
         void *m = fn_80268b30(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        if (m) m = __ct__11C2_80172f54Fv(m);
+        if (m) m = __ct__11Ent_SPAWNERFv(m);
         q = (Q *)m;
         break;
     }

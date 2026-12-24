@@ -12,7 +12,7 @@ extern void fn_8025dd8c(O *);
 extern void fn_8025d898(O *);
 extern void fn_8025dc34(O *);
 extern u8 attacker_in_front_of(Character *, Character *, float);
-extern void Stop__10MoveModuleFv(void *);
+extern void stop_moving__14SteeringHelperFv(void *);
 static inline u8 busy(O *o) {
     u8 r = 1;
     Character *b = o->x28->xfc;
@@ -57,7 +57,7 @@ void fn_8025d640(O *o) {
     case 1:
         break;
     default:
-        Stop__10MoveModuleFv(o->x34);
+        stop_moving__14SteeringHelperFv(o->x34);
         break;
     }
 }

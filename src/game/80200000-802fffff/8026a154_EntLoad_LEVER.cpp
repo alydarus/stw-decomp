@@ -61,14 +61,14 @@ struct Record {
     int p70;
     int x74;
 };
-class D_8033bbdc {
+class Ent_LEVER {
 public:
     char p0[0x94];
-    D_8033bbdc();    /* 0x802307ec */
+    Ent_LEVER();    /* 0x802307ec */
     void setup(const Setup &s);    /* 0x80230978 */
 };
-extern "C" D_8033bbdc *fn_8026a154(Loader *loader, Record **records) {
-    D_8033bbdc *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8033bbdc;
+extern "C" Ent_LEVER *fn_8026a154(Loader *loader, Record **records) {
+    Ent_LEVER *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_LEVER;
     Record *r = records[0];
     Setup s;
     s.x44 = loader->strings + records[1]->x24;

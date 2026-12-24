@@ -73,7 +73,7 @@ struct Frame {
     Frame() { x4.alloc(0xc, "replay frame"); }
 };
 
-struct T_80447ecc {
+struct ReplayController {
     u8 x0, x1;
     char p2[0x200];
     u8 x202, x203, x204;
@@ -85,11 +85,11 @@ struct T_80447ecc {
     u8 *x21c;
     char p220[0xc];
     Frame *x22c;
-    T_80447ecc();
-    ~T_80447ecc();
+    ReplayController();
+    ~ReplayController();
 };
 
-T_80447ecc::T_80447ecc() {
+ReplayController::ReplayController() {
     x0 = 0;
     x1 = 0;
     x203 = 0;
@@ -108,4 +108,4 @@ T_80447ecc::T_80447ecc() {
 static U16Obj sda_m6398(0x7fff);
 static U16Obj sda_m6394(0x4000);
 static Mtx44 D_80447e80(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-T_80447ecc D_80447ecc;
+ReplayController D_80447ecc;

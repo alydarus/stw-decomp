@@ -2,7 +2,7 @@
  * Views: the character at +0x2c is the full 0xea0-byte object (callees read +0x34c at 8012ddc8 and +0x352 at
  * 8012ed60), its battle record is 0x84 bytes, D_80360434 is the 0x14-byte {f32, f32, u8, f32, f32} block, and this
  * object's helpers read no further than +0x76 (8012d9a4, 8012dd84, 8012dc4c, 8012e744, 8012ee94).
- * Reads the events for bit 1 << +0x1c and hands each kind to the helpers of this object (fn_8012dd2c,
+ * Reads the events for bit 1 << +0x1c and hands each kind to the helpers of this object (BlockModule_end_block,
  * BlockModule_recompute, fn_8012e6ac, fn_8012e348, fn_8012ed40). Xbox 0x000b42e0 has the same switch.
  * Structural twin 8013081c (same First/Next/Find queue inlines over the ring at +0x8 of the
  * object at +0x28); in the Xbox build the Find step is out of line at 0x000ae180, which shows it is a helper. */
@@ -36,8 +36,8 @@ typedef struct {
 typedef struct { f32 now, step; u8 x8; f32 xc, x10; } Clock;
 extern Clock D_80360434;
 
-extern "C" void Reset__11BlockModuleFv(BlockModule *);
-extern "C" void Stop__11BlockModuleFv(BlockModule *);
+extern "C" void end_block__11BlockModuleFv(BlockModule *);
+extern "C" void choose_state__11BlockModuleFv(BlockModule *);
 extern "C" void fn_8012e6ac(BlockModule *, Character *, int);
 extern "C" void fn_8012e348(BlockModule *, Character *);
 extern "C" void fn_8012ed40(BlockModule *, Character *, int);
@@ -61,8 +61,8 @@ extern "C" void fn_8012d744(BlockModule *o) {
     for (message = MsgRing_First(&o->manager->ring, 1 << o->moduleId); message != 0; message = MsgRing_Next(&o->manager->ring)) {
         switch (message->type) {
         case 0x1000:
-            Reset__11BlockModuleFv(o);
-            Stop__11BlockModuleFv(o);
+            end_block__11BlockModuleFv(o);
+            choose_state__11BlockModuleFv(o);
             break;
         case 8:
             switch (message->arg2.kind) {
@@ -93,14 +93,14 @@ extern "C" void fn_8012d744(BlockModule *o) {
             break;
         case 4:
             if (message->arg.sender != 0 && message->arg2.kind <= 2 && activityId(message->arg.sender) == 0x24) {
-                Reset__11BlockModuleFv(o);
-                Stop__11BlockModuleFv(o);
+                end_block__11BlockModuleFv(o);
+                choose_state__11BlockModuleFv(o);
             }
             if (message->arg2.kind == 5) {
                 o->lastType4Arg5Time = D_80360434.now;
             }
             o->next_time = 0.0f;
-            Stop__11BlockModuleFv(o);
+            choose_state__11BlockModuleFv(o);
             break;
         }
     }

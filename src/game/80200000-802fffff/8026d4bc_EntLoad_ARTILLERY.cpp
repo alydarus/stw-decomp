@@ -35,12 +35,12 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct C_8033a428 { char pad0[56]; C_8033a428(); };
+struct Ent_ARTILLERY { char pad0[56]; Ent_ARTILLERY(); };
 struct V { int a, b, c; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_80228514(C_8033a428 *, V *);
+extern "C" void fn_80228514(Ent_ARTILLERY *, V *);
 struct Record {
     char p0[0x38];
     int x38;
@@ -48,9 +48,9 @@ struct Record {
     char p40[0x4];
     int x44;
 };
-extern "C" C_8033a428 *fn_8026d4bc(char *self, Record **argp) {
+extern "C" Ent_ARTILLERY *fn_8026d4bc(char *self, Record **argp) {
     Record *s = *argp;
-    C_8033a428 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033a428;
+    Ent_ARTILLERY *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARTILLERY;
     V v;
     v.a = s->x38;
     v.b = s->x3c;

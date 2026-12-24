@@ -125,7 +125,7 @@ double cos(double);
 double sin(double);
 void SpriteSheet_GetFrameRect(void *fx, u32 f, u8 *uv);
 }
-void fn_8027bea0(f32 *v);
+void HydrafireParticle_ApplyLiftAndDrag(f32 *v);
 extern "C" u8 fn_8027be34(P *p);
 extern "C" u32 fn_8027bcc0(P *p, u32 i);
 struct Buf { Vt v[16]; u32 uv[16]; u8 col[16][4]; u8 x180[16]; u8 *flags() { return x180; } };
@@ -214,7 +214,7 @@ extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
                     kill(e, v);
                 } else {
                     u8 *c;
-                    fn_8027bea0(&p->vel.x);
+                    HydrafireParticle_ApplyLiftAndDrag(&p->vel.x);
                     c = (u8 *)x->data + (x->h6 << 2);
                     c[0x143] += fn_8027be34(p);
                     wt = fn_8027bcc0(p, i);

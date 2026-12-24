@@ -2,11 +2,11 @@
 /* 801f72c0 stores the pool handle at +0x40. 801f7340 checks it against -1 before release. */
 #include "match/ctx.h"
 
-typedef struct Effect_801F7218 {
+typedef struct SejanusBomb {
     char p0[0x40];
     s32 handle;
-} Effect_801F7218;
+} SejanusBomb;
 
-void Effect_801F7218_clear(Effect_801F7218 *effect) {
+void Effect_801F7218_clear(SejanusBomb *effect) {
     effect->handle = -1;
 }

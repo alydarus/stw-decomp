@@ -1,5 +1,5 @@
 /* Order_803311FC_react @ 801d90c4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   Squad reaction order (vtable 0x803311fc, built by 801d8e9c on the Class_v803145bc constructor 8002ea68; stored
+   Squad reaction order (vtable 0x803311fc, built by 801d8e9c on the CharacterOrder constructor 8002ea68; stored
    at Character +0x560) reacting to event k from character b. The reaction comes from the previous order's table
    when this order is current, else from the current order's, falls back to +0x54 and to this order's own table.
    Events 3 and 4 need b within 30 units and not mostly above or below. Reactions 0..2 and 4 only call 801d9530,
@@ -50,7 +50,7 @@ struct CombatManager {
 struct Progress { char p0[0x10]; f32 x10; };
 struct Stats { char p0[0x63]; s8 x63; };
 struct Order;
-struct Character : Class_v80316cf0 {
+struct Character : EntityInterface {
     V3 pos;
     char p20[0xbc - 0x20];
     Progress *progress;
@@ -65,7 +65,7 @@ struct Character : Class_v80316cf0 {
     char p540[0x548 - 0x540];
     CombatManager *combat_mgr;
 };
-struct Order : Class_v803145bc {
+struct Order : CharacterOrder {
     char p14[0x20 - 0x14];
     Character *owner;
     char p24[0x2c - 0x24];
@@ -230,7 +230,7 @@ extern "C" void Order_803311FC_react(Reaction *a, Character *b, int k) {
         return;
     }
     if (a->owner->order_cur != a) {
-        a->prev = (Order *)a->owner->order_cur->vf130();
+        a->prev = (Order *)a->owner->order_cur->GetOrderToResume();
         Character_SetOrder(a->owner, a, 0);
         n = m->navigator;
         if (n->target != 0 && n->xa4 != 7) {

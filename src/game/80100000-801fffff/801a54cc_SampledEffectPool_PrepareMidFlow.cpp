@@ -15,7 +15,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct E { int a, b; };
-struct V_801a7980 { int n; E *d; int push(const E &v); };
+struct MidFlowList { int n; E *d; int Push(const E &v); };
 struct Node { char p0[0xc]; short xc; int Index() const { return xc; } char p1[0xe4 - 0xe]; Node *next; Node *prev; };
 struct Rec { char p0[4]; float max_start_rel_rate; char p1[0x28 - 8]; int emissions; /* 2: synchronised */ char p2c[4]; u8 start_mid_flow; char p31[3]; int last_sample; char p2[0x44 - 0x38]; };
 struct Tab { char p0[0xc]; Rec *xc; Rec *get(u16 i) { return &xc[i]; } };
@@ -25,7 +25,7 @@ struct Xform { float f[8]; };
 template <class T> struct Table { T *item; T &operator[](int i) { return item[i]; } };
 struct O {
     char p0[4]; int x4; int x8; char pc[0x10 - 0xc]; Node *emitter; Table<Xform> box; Node **order; char p1c[0x38 - 0x1c];
-    Tab *library; char p3c[4]; V_801a7980 mid_flow;
+    Tab *library; char p3c[4]; MidFlowList mid_flow;
 };
 extern float sda_m7528;
 extern "C" void PointRange_SetAll(Tmp *, Cnt *);
@@ -114,7 +114,7 @@ extern "C" int SampledEffectPool_PrepareMidFlow(O *o, void *p2, u16 p3, Cnt *c) 
         walk(o, first);
         {
             E cp = acc;
-            return o->mid_flow.push(cp);
+            return o->mid_flow.Push(cp);
         }
     }
     return -1;

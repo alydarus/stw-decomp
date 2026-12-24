@@ -5,7 +5,7 @@
 /* Constructor of a three-level class: a list of 0x48-byte cells (A), the base with n elements of 0x78 bytes (vtable
    8032f998) and the derived class (vtable 8032fa14) that adds n * 10 positions and a second, 20-cell list.
    The string table is this unit's data at 803019b8 in the GC DOL; the file name is its entry at +0x172.
-   Out-of-line element constructors: Cell 800da704, E_801bb8b4 801bb8b4, Pos_801bc09c 801bc09c. */
+   Out-of-line element constructors: Cell 800da704, E_801bb8b4 801bb8b4, ProjectileTrailPoint 801bc09c. */
 #include "match/ctx.h"
 
 typedef unsigned char u8;
@@ -38,19 +38,19 @@ extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void *fn_802c3214(void *, void *, void *, int, u32);
 inline void *operator new[](unsigned long s) { return fn_80268b30(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline void *operator new(unsigned long s) { return fn_80268b30(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-struct Tint_800da704 { char p[0x48]; Tint_800da704(); };
+struct ModelTint { char p[0x48]; ModelTint(); };
 struct Projectile { char p[0x60]; int x60; char p64[0xc]; int x70; signed char x74; char p75[3]; Projectile(); };
-struct Pos_801bc09c { float x, y, z, w; Pos_801bc09c(); };
+struct ProjectileTrailPoint { float x, y, z, w; ProjectileTrailPoint(); };
 struct A {
-    u32 x0; int x4; int x8; Tint_800da704 *xc;
+    u32 x0; int x4; int x8; ModelTint *xc;
     A(u32 n, int k) : x0(n), x4(k), x8(0), xc(0) {
-        xc = new Tint_800da704[x0];
+        xc = new ModelTint[x0];
         for (u32 i = 0; i < x0; i++) { }
     }
 };
 struct H {
-    Pos_801bc09c *x0;
-    H(u32 n) { x0 = new Pos_801bc09c[n * 10]; }
+    ProjectileTrailPoint *x0;
+    H(u32 n) { x0 = new ProjectileTrailPoint[n * 10]; }
 };
 struct B_8032f998 : A {
     Projectile *x10; int x14; int x18; int x1c; u32 x20; float x24; float x28;

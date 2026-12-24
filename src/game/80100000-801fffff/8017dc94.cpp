@@ -8,7 +8,7 @@
 
 struct V4 { f32 x, y, z, w; };
 struct Class_v803250d4;
-struct Entity_8032E180 {
+struct Ent_SOUND_INSTANCE {
     char pad[0x20];
     Class_v803250d4 *controller;
     bool initiallyEnabled : 1;
@@ -18,7 +18,7 @@ struct Entity_8032E180 {
 
 extern "C" void Sound_BuildEffectList(char *, Class_v803250d4 **, u32 *);
 
-extern "C" void fn_8017dc94(Entity_8032E180 *entity, const V4 *v, char *name, u32 spread) {
+extern "C" void fn_8017dc94(Ent_SOUND_INSTANCE *entity, const V4 *v, char *name, u32 spread) {
     u32 enabled = 0;
     entity->base.x = v->x;
     entity->base.y = v->y;

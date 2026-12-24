@@ -1,21 +1,21 @@
 /* 80097f64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Kind_8031B168_Add */
-/* Kind_8031B168::Add (members as in character_kind.h: scale from 8008e874, group for 8018a4c8). */
+/* SingleCharacterKind::Add (members as in character_kind.h: scale from 8008e874, group for 8018a4c8). */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Kind_8031B168 { char p0[0x40]; f32 size[3]; char p4c[0xf44 - 0x4c]; int type; int group; char pf4c[0xc]; Character *character; };
+struct SingleCharacterKind { char p0[0x40]; f32 size[3]; char p4c[0xf44 - 0x4c]; int type; int group; char pf4c[0xc]; Character *character; };
 extern "C" char D_80358f58[];
 extern "C" char D_803c6124[];
-extern "C" void Character_AttachToKind(Character *, Kind_8031B168 *, int, f32 *, f32);
+extern "C" void Character_AttachToKind(Character *, SingleCharacterKind *, int, f32 *, f32);
 extern "C" void ActiveCharacters_ReleaseCorpse(void *, Character *);
-extern "C" void CharacterKind_GetScale(Kind_8031B168 *, int, f32 *);
+extern "C" void CharacterKind_GetScale(SingleCharacterKind *, int, f32 *);
 extern "C" void WeaponTrails_SetCharacterColour(void *, Character *, int);
 extern "C" char D_803a912c[];
 extern "C" void fn_8015bcbc(void *, Character *);
-extern "C" void Kind_8031B168_Add(Kind_8031B168 *o, Character *c) {
+extern "C" void Kind_8031B168_Add(SingleCharacterKind *o, Character *c) {
     f32 scale[3];
     if (o->character && o->character->flags233.b3) {
         ActiveCharacters_ReleaseCorpse(D_80358f58, o->character);

@@ -30,7 +30,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect alloc__13Pool_8027abccFPv(void *, const Settings *);
+extern "C" Effect Start__13HydrafirePoolFPv(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -59,7 +59,7 @@ extern "C" int SpriteEffectsManager_StartHydrafire(EffectTable *o, void *owner, 
         Settings s = defaults;
         s.kind = kind;
         s.owner = owner;
-        const Effect &e = alloc__13Pool_8027abccFPv(o->hydrafire, &s);
+        const Effect &e = Start__13HydrafirePoolFPv(o->hydrafire, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;

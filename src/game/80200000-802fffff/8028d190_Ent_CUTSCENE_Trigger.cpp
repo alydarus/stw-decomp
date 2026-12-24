@@ -3,7 +3,7 @@
    see sibling 8028d008 and 8028d224); Xbox entity type 101 = ET_CUTSCENE (vtable 0x29ee78).
    Cutscene field names start_waiting (+0x38) and playing (+0x39) match sibling 8028d224_fn_8028d224.cpp;
    GC 8028d1a8 forms the world pointer used at 8028d1ac and 8028d1e0 for both player loads.
-   Slot +0x120 (vf120) is from include/entity_iface_803145bc.h (Class_v803145bc). */
+   Slot +0x120 (Think) is from include/entity_iface_803145bc.h (CharacterOrder). */
 //CPP
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/entity_iface_803145bc.h"
@@ -15,7 +15,7 @@ struct World {
     static Character *Player();
 };
 
-struct Cutscene : Class_v803145bc {
+struct Cutscene : CharacterOrder {
     char p14[0x38 - 0x14];
     u8 start_waiting;
     u8 playing;
@@ -40,7 +40,7 @@ void Ent_CUTSCENE_Trigger(Cutscene *self) {
         self->start_waiting = 1;
         Character_Freeze(World::Player(), 0);
         fn_80066840(self);
-        self->vf120();
+        self->Think();
     } else {
         fn_8028d50c(self);
     }

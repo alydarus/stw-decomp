@@ -33,7 +33,7 @@ extern "C" {
 void BlockModule_retarget(Attack *, Character *, int);
 u8 attacker_in_front_of(Man *, Character *, float);
 void fn_8012ef50(Attack *, float);
-void Stop__11BlockModuleFv(Attack *);
+void choose_state__11BlockModuleFv(Attack *);
 void fn_8012ed40(Attack *o, Character *hit, int force);
 }
 static inline bool Special(const Man *m) { return m->stats->Guarded() && m->Free(); }
@@ -54,7 +54,7 @@ static inline void Start(Attack *o, Character *hit, int force) {
     o->f75.b2 = o->f75.b0 && o->man->f352.b0;
     o->f74.b7 = 1;
     fn_8012ef50(o, 2.0f);
-    Stop__11BlockModuleFv(o);
+    choose_state__11BlockModuleFv(o);
 }
 void fn_8012ed40(Attack *o, Character *hit, int force) {
     if (o->man->f352.b0 && !o->man->stats->f7a.b0) return;

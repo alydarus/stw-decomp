@@ -18,7 +18,7 @@ void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void SpriteManager_Free(void *, int);
 void fn_8024377c(void);
-void __dt__13Page_80074914Fv(void);
+void __dt__10SpritePageFv(void);
 inline static void fn_80242768_h(O *o, int z)
 {
   int i;
@@ -37,12 +37,12 @@ inline static void fn_80242768_h(O *o, int z)
 
   if (o->v20)
   {
-    __destroy_new_array(o->v20, __dt__13Page_80074914Fv);
+    __destroy_new_array(o->v20, __dt__10SpritePageFv);
     o->v20 = 0;
   }
   if (o->v28)
   {
-    __destroy_new_array(o->v28, __dt__13Page_80074914Fv);
+    __destroy_new_array(o->v28, __dt__10SpritePageFv);
     o->v28 = 0;
   }
   if (o->v24)

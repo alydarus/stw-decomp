@@ -32,31 +32,31 @@ struct Vector4 {
     Vector4(const Vector3 &v) : x(v.x), y(v.y), z(v.z) {}
 };
 /* vtable 0x80314708 */
-class Object {
+class EntityBase {
 public:
-    Object() {}
+    EntityBase() {}
     virtual void v0();
 };
 /* vtable 0x80316cf0 */
-class Node : public Object {
+class EntityInterface : public EntityBase {
 public:
     u16 x4, x6;
     int x8, xc;
     u16 x10;
     u8 x12a : 1, x12b : 1, x12c : 6;
-    Node() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
+    EntityInterface() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
     virtual void v0();
 };
 /* vtable 0x8031b858 */
-class Entity_8031b858 : public Node {
+class UpdateListEntity : public EntityInterface {
 public:
     int x14, x18;
     u8 x1c;
-    Entity_8031b858() { x1c = 0; x18 = 0; x14 = 0; }
+    UpdateListEntity() { x1c = 0; x18 = 0; x14 = 0; }
     virtual void v0();
 };
 /* vtable 0x80330b7c */
-class Placed_80330b7c : public Entity_8031b858 {
+class Placed_80330b7c : public UpdateListEntity {
 public:
     int pad20;
     Vector4 pos;

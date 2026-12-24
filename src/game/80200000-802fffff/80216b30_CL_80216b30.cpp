@@ -22,13 +22,13 @@ static const char *const pre_80306be8[] = {
 "COMPRESSED_PIXEL_FORMAT_COUNT",
 "GC_HW2_Release_Prefix.h"
 };
-struct Effect_80217a68 { char pad[0x900]; Effect_80217a68(); ~Effect_80217a68(); };
-struct Pool { char pad[16]; int cap; int cnt; Effect_80217a68 *arr; Effect_80217a68 **ptrs; };
+struct MedusaBeamEffect { char pad[0x900]; MedusaBeamEffect(); ~MedusaBeamEffect(); };
+struct Pool { char pad[16]; int cap; int cnt; MedusaBeamEffect *arr; MedusaBeamEffect **ptrs; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_803398f8[];
-extern "C" void fn_80217090(Effect_80217a68 *, int);
+extern "C" void fn_80217090(MedusaBeamEffect *, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_80216b30(Pool *t, int n) {
     unsigned c; int i;
@@ -36,10 +36,10 @@ extern "C" void fn_80216b30(Pool *t, int n) {
     t->cnt = 0;
     c = t->cap;
     if (t->arr) { delete[] t->arr; t->arr = 0; }
-    if (c) t->arr = new (D_803398f8, "GC_HW2_Release_Prefix.h", 0x38, 4) Effect_80217a68[c];
+    if (c) t->arr = new (D_803398f8, "GC_HW2_Release_Prefix.h", 0x38, 4) MedusaBeamEffect[c];
     c = t->cap;
     if (t->ptrs) { fn_80268d78(t->ptrs); t->ptrs = 0; }
-    if (c) t->ptrs = (Effect_80217a68 **)operator new(c << 2, D_803398f8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    if (c) t->ptrs = (MedusaBeamEffect **)operator new(c << 2, D_803398f8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < t->cap; i++) {
         fn_80217090(&t->arr[i], i);
         t->ptrs[i] = &t->arr[i];

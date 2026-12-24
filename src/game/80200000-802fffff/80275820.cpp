@@ -5,10 +5,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Half { u16 v; Half(u16 x) : v(x) {} };
-struct Mtx {
+struct M44 {
     float m[16];
-    Mtx(float, float, float, float, float, float, float, float,
-        float, float, float, float, float, float, float, float);   /* fn_80101288 */
+    M44(float, float, float, float, float, float, float, float,
+        float, float, float, float, float, float, float, float);   /* M44_Set */
 };
 struct Colour {
     u16 r : 5, g : 5, b : 5, a : 1;
@@ -48,7 +48,7 @@ static char thisFile[] = "se_character_fire.cpp";
 static Half g1(0x7fff);
 static Half g2(0x4000);
 static Palette gc;
-static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
+static M44 gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Vec4 gv = Vec4(-0.687731f, 0.330746f, 0.0f);
 static Slot a0[] = {
     Slot(8, Vec4(0.0f, 0.0f, 0.0f)),

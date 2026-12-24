@@ -22,7 +22,7 @@ extern char D_80358f58[];
 void Character_SetDeadAllianceGroup(Character *);
 void fn_80046ad0(Character *);
 void death_drop_pickups(Character *);
-void Reset__15Entity_8032C0F4FP9CharacterUc(void *, Character *, int);
+void OnActorFinished__13Ent_CHARACTERFP9CharacterUc(void *, Character *, int);
 void ActiveCharacters_MoveCorpseToFront(void *, Character *);
 void fn_80206594(Brain *b);
 }
@@ -46,7 +46,7 @@ void fn_80206594(Brain *b) {
     b->b5 = 0;
     if (!b->joined) {
         b->joined = 1;
-        Reset__15Entity_8032C0F4FP9CharacterUc(((void *)b->actor->spawner), b->actor, 0);
+        OnActorFinished__13Ent_CHARACTERFP9CharacterUc(((void *)b->actor->spawner), b->actor, 0);
     } else {
         b->actor->flags233.b7 = 0;
         b->actor->flags233.b6 = 0;

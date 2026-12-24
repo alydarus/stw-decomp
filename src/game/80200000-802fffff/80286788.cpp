@@ -196,7 +196,7 @@ extern "C" {
     u8 fn_80282320(T *, f32 *, u8 *);
     void fn_8001f654(Act *, O *, f32);
     void Activities_StartPowerAttackVictimHeld(Act *);
-    void Pause__11Act80286788Fv(T *);
+    void Pause__28Act28_PowerAttackCenteredAxeFv(T *);
     void PowerState_spend_rage(C0 *, int);
     void fn_801472a8(void *, int);
     void fn_80159b1c(int, V3 *);
@@ -304,7 +304,7 @@ extern "C" void fn_80286788(T *t) {
                 if (grab(t)) t->b45 = fn_80282320(t, &t->v48, &flag);
                 if (t->b45) {
                     if (flag) fn_8001f654(&t->victim->act, t->o, t->v48);
-                    Pause__11Act80286788Fv(t);
+                    Pause__28Act28_PowerAttackCenteredAxeFv(t);
                 } else {
                     Activities_StartPowerAttackVictimHeld(&t->victim->act);
                 }

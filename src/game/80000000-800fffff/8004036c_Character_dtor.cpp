@@ -25,15 +25,15 @@ struct TargetSet : Targets { char pc[0xd8]; ~TargetSet() {} };
 struct Score { char p0[0x38]; Combo x38; };
 struct Progress { char p0[0xd0]; Score xd0; };
 /* vtable 0x80316cf0 */
-struct Entity {
+struct EntityInterface {
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
     virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
     virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
-    virtual ~Entity() {
+    virtual ~EntityInterface() {
         x8 = 0;
         xc = 0;
     }
@@ -42,7 +42,7 @@ struct Entity {
     int x10;
 };
 /* vtable 0x803164dc; constructor 8003fa74, size 0xea0 */
-struct Character : Entity {
+struct Character : EntityInterface {
     char p14[0xa8];
     Progress *xbc;
     void *xc0;
@@ -61,7 +61,7 @@ struct Character : Entity {
     Highlights xe40;
     virtual void f10();    /* 0x80049d14 */
     virtual void f14();    /* 0x80049d18 */
-    virtual void Trigger(Entity *who);    /* 0x80043c64 */
+    virtual void Trigger(EntityInterface *who);    /* 0x80043c64 */
     virtual void f1C();    /* 0x80049d20 */
     virtual void f20();    /* 0x80049d24 */
     virtual ~Character();

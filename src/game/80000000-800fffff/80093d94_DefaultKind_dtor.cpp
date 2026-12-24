@@ -1,0 +1,67 @@
+/* DefaultKind_dtor @ 80093d94  EXACT GC/2.7 - worker FP; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+   Destructor: slot +0x44 of vtable 0x8031b578, the class 8005b5ac makes for every type without a class of its own (game_enums.h).
+   The stone kind (800943bc) shares the meshes of the other types, so its type is left out. useCount, textures, meshes: one
+   entry for each type, filled by the constructor 80093b04. */
+//CPP
+#include "match/ctx.h"
+#include "include/game_enums.h"
+extern "C" {
+void fn_80268d78(void *);
+void Release__11TextureFileFv(void *);
+void Free__9LodMeshesFv(void *);
+}
+inline void operator delete(void *p) { fn_80268d78(p); }
+struct Interface1 { virtual void a() = 0; };
+struct Interface2 { virtual void a() = 0; };
+struct Interface3 { virtual void a() = 0; };
+struct Interface4 { virtual void a() = 0; };
+struct Interface5 { virtual void a() = 0; };
+struct Skeleton { ~Skeleton(); };    /* 8003ba70 */
+struct ModelTable { Skeleton *skeletons[10]; u8 skeletonCount; };
+/* its own table is 0x80316c4c, stored again when the derived destructor is done */
+struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface4, Interface5 {
+    f32 size[3];
+    u8 x4c;
+    u8 drawAsStone;
+    virtual ~CharacterKind() {}
+};
+/* the textures ENV.TM2 and STONE that all kinds share: loaded by 8009799c, freed by 80097ac0 */
+struct SharedTextures { ~SharedTextures(); };
+/* filled by 8020e388 */
+struct TextureFile {
+    void *file, *buffer, *texture;
+    void Release() { Release__11TextureFileFv(this); }
+    ~TextureFile() { Release(); }
+};
+struct LodMeshes { ~LodMeshes(); };    /* 8020e1dc */
+/* The existing static layout follows the base 8038b178 in r31 at 80093b24, 80093db0 and 800943d8.
+   The counts, texture pointers and mesh pointers start at +0x4c, +0xa4 and +0x1f8. */
+static char spad[0x4c];
+static u8 useCount[CT_DEFAULTS];
+static TextureFile *textures[CT_DEFAULTS];
+static LodMeshes *meshes[CT_DEFAULTS];
+void n2b23_order93(void) { spad[0] = 0; useCount[0] = 0; textures[0] = 0; meshes[0] = 0; }
+struct Character;
+struct DefaultKind : CharacterKind, SharedTextures {
+    int x54;
+    Character *first, *last;
+    int count;
+    int type;
+    int colour;
+    virtual void Add(Character *c);
+    virtual ~DefaultKind();
+};
+DefaultKind::~DefaultKind() {
+    if (type != CT_STONE_CHARACTER) {
+        useCount[type]--;
+        if (useCount[type] == 0) {
+            Free__9LodMeshesFv(meshes[type]);
+            textures[type]->Release();
+            delete meshes[type];
+            if (textures[type]) delete textures[type];
+            for (s8 i = 0; i < 10; i++) {
+                if (skeletons[i]) delete skeletons[i];
+            }
+        }
+    }
+}

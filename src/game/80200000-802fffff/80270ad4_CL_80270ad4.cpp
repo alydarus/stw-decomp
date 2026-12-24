@@ -33,11 +33,11 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct C_8033c0d8 { char pad0[0x3c]; C_8033c0d8(); };
+struct Ent_PROXIMITY_MONITOR { char pad0[0x3c]; Ent_PROXIMITY_MONITOR(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_802339b0(C_8033c0d8 *, int, int, float, float, int, int);
+extern "C" void fn_802339b0(Ent_PROXIMITY_MONITOR *, int, int, float, float, int, int);
 typedef struct S80270ad4 {
     char p0[0x38];
     int  x38;
@@ -47,9 +47,9 @@ typedef struct S80270ad4 {
     int  x48;
     int  x4c;
 } S80270ad4;
-extern "C" C_8033c0d8 *fn_80270ad4(char *self, S80270ad4 **argp) {
+extern "C" Ent_PROXIMITY_MONITOR *fn_80270ad4(char *self, S80270ad4 **argp) {
     S80270ad4 *s = *argp;
-    C_8033c0d8 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c0d8;
+    Ent_PROXIMITY_MONITOR *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PROXIMITY_MONITOR;
     fn_802339b0(o, s->x38, s->x3c, s->x40, s->x44, s->x48, s->x4c);
     return o;
 }

@@ -19,14 +19,14 @@ struct EffectManager {
 extern struct EffectManager *sda13_m69c0;
 void fn_8021d654(struct EffectPool *, int *);
 
-struct Entity_8033ACB8 {
+struct Ent_DESTRUCTABLE {
     char base[0x3c];
     int effectIndex;
 };
 
-void Entity_remove_from_update_list(struct Entity_8033ACB8 *);
+void Entity_remove_from_update_list(struct Ent_DESTRUCTABLE *);
 
-void fn_8022b070(struct Entity_8033ACB8 *entity) {
+void fn_8022b070(struct Ent_DESTRUCTABLE *entity) {
     if (entity->effectIndex != -1) {
         fn_8021d654(&sda13_m69c0->effects, &entity->effectIndex);
     }

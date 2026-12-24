@@ -5,11 +5,11 @@
 #include "include/shared/character.h"
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_8032FF28 : Activity {
-    Activity_8032FF28(Character *, u16 *);
-    virtual ~Activity_8032FF28();
+struct Act65_PowerDrain : Activity {
+    Act65_PowerDrain(Character *, u16 *);
+    virtual ~Act65_PowerDrain();
 };
 extern "C" void Activities_StartPowerDrain(ActivitySlot *slot, u16 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_8032FF28(slot->character, a);
+    new (slot->storage) Act65_PowerDrain(slot->character, a);
 }

@@ -25,13 +25,13 @@ extern char D_802ff9a8[];
 extern int sda_m6a98;
 extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void *__construct_new_array(void *block, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n);
-extern "C" void *__ct__3PosFv(void *, short);
+extern "C" void *__ct__4Vec3Fv(void *, short);
 
 extern "C" void PointCloud_Init(O *o, int n, const V4 *src)
 {
     o->x0 = n;
     o->x4 = (V3 *)__construct_new_array(fn_80268b30(n * sizeof(V3) + 0x10, D_8032e6f0, D_802ff9a8 + 0x172, 0x38, 4),
-                                        __ct__3PosFv, 0, sizeof(V3), n);
+                                        __ct__4Vec3Fv, 0, sizeof(V3), n);
     if (src) {
         for (int i = 0; i < n; i++) {
             o->x4[i] = V3(src[i].x, src[i].y, src[i].z);

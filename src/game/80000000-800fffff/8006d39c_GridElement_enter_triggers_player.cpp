@@ -7,11 +7,11 @@
  *   them (5 registers).
  * - prev/now are copied whole into locals by a user copy constructor: the Xbox pair 0xdd590 copies 16 bytes for each.
  * - Box *b, Band *n, i, j are declared in this order (register order of the two loops in the DOL).
- * - The published Entity_803301E8::check_crossing takes B* and u8; the low byte of the word returned by 801cf734 is tested here. */
+ * - The published TriggerArea::check_crossing takes B* and u8; the low byte of the word returned by 801cf734 is tested here. */
 #include "include/trigger_801cf764.h"
 
 struct Box {
-    Entity_803301E8 *trig;
+    TriggerArea *trig;
     f32 x0, y0, z0;
     f32 x1, y1, z1;
     u8 contains(const TriggerPosition &p) const {
@@ -20,7 +20,7 @@ struct Box {
 };
 
 struct Band {
-    Entity_803301E8 *trig;
+    TriggerArea *trig;
     f32 lo, hi;
     u8 contains(f32 y) const {
         return lo <= y && y <= hi;

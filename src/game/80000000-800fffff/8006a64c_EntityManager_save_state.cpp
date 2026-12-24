@@ -1,6 +1,6 @@
 /* EntityManager_save_state @ 8006a64c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  AI-generated. Clean rewrite of the catalogued source: no padding virtuals (entities are the shared
- Class_v80316cf0, slot +0x90 stores state bytes) and no `#define c`. Collects up to 0x640 state bytes from
+ EntityInterface, slot +0x90 stores state bytes) and no `#define c`. Collects up to 0x640 state bytes from
  every entity (straight into w->state when raw), else packs them into D_803a7b14 + 0x29: runs of six 0/1 values,
  three 0..3, two 0..7 or one 0..0x1f each become one byte with a tag in the top bits; other bytes are copied
  after a length byte (at most 0x1f).
@@ -12,7 +12,7 @@
 
 struct EntityManager {
     char p0[0xc];
-    Class_v80316cf0 **ents;
+    EntityInterface **ents;
     u32 count;
     char p14[0x3f38 - 0x14];
     u8 *state;
@@ -30,8 +30,8 @@ extern "C" void EntityManager_save_state(EntityManager *w, u8 raw)
     else p = buf;
     left = 0x640;
     for (i = 0; i < w->count; i++) {
-        Class_v80316cf0 *e = w->ents[i];
-        if (e) p = e->vf090(p, &left);
+        EntityInterface *e = w->ents[i];
+        if (e) p = e->Save(p, &left);
     }
     if (raw) return;
     q = D_803a7b14 + 0x29;

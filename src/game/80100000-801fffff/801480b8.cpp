@@ -3,19 +3,19 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
-struct A {    /* the slots of vtable 0x80316CF0 before the destructor; unnamed ones are called by their table offset */
+struct EntityBase {    /* the slots of vtable 0x80316CF0 before the destructor; unnamed ones are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(A *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void Trigger(EntityBase *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
     virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
     virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
 };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
-    B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; }
-    virtual ~B() { c = 0; d = 0; } };
-struct L1_8032b650 : B { float x, y, z, w; L1_8032b650() {} virtual ~L1_8032b650() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
+    EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; }
+    virtual ~EntityInterface() { c = 0; d = 0; } };
+struct Ent_CAMERA_MARKER : EntityInterface { float x, y, z, w; Ent_CAMERA_MARKER() {} virtual ~Ent_CAMERA_MARKER() {} };
 struct P;
 inline void set3(float *d, float x, float y, float z) { d[0] = x; d[1] = y; d[2] = z; }
 struct P {
@@ -46,11 +46,11 @@ struct P {
     }
 };
 extern char D_8035b330[];
-extern "C" int EntityManager_add_dynamic(void *, L1_8032b650 *);
+extern "C" int EntityManager_add_dynamic(void *, Ent_CAMERA_MARKER *);
 extern "C" void fn_80146978(void *, P *);
 extern "C" void EntityManager_remove_dynamic(void *, int);
 extern "C" void fn_801480b8(void *o, const float *pos, const float *v) {
-    L1_8032b650 a;
+    Ent_CAMERA_MARKER a;
     P p;
     int h;
     p.x0 = 0x8c;

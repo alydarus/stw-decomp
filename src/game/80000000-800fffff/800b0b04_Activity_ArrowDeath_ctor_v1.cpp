@@ -7,18 +7,18 @@
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct Mid : Activity {
-    Mid(Character *a, int n) : Activity(a, n) { a->state30c.b0 = 1; a->flags308.b2 = 0; }
-    virtual ~Mid(); virtual void Update();
+struct ImpactBase : Activity {
+    ImpactBase(Character *a, int n) : Activity(a, n) { a->state30c.b0 = 1; a->flags308.b2 = 0; }
+    virtual ~ImpactBase(); virtual void Update();
 };
 extern "C" void Character_RumbleShort(void *);
-struct Activity_ArrowDeath : Mid {
+struct Activity_ArrowDeath : ImpactBase {
     Character *x10; int x14;
     Activity_ArrowDeath(Character *a, Character *b, int c);
     virtual ~Activity_ArrowDeath(); virtual void Update();
     void Start(void *, int);
 };
-Activity_ArrowDeath::Activity_ArrowDeath(Character *a, Character *b, int c) : Mid(a, 0x43), x10(0) {
+Activity_ArrowDeath::Activity_ArrowDeath(Character *a, Character *b, int c) : ImpactBase(a, 0x43), x10(0) {
     x10 = b;
     if (b) x14 = b->uid;
     if (x10) Start(&x10->pos, c); else Start(0, c);

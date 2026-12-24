@@ -31,7 +31,7 @@ s8 fn_80206120(void *, int);
 extern "C" float Rng_float(void *);
 void fn_8001ed4c(Bits8 *, Character *, int, int);
 void fn_80131fc8(O *);
-extern "C" void Stop__10MoveModuleFv(S *);
+extern "C" void stop_moving__14SteeringHelperFv(S *);
 extern "C" void fn_801334f0(O *);
 static inline void apply(O *o, int s) {
     if (o->state == s) return;
@@ -106,7 +106,7 @@ extern "C" void fn_80133144(O *o) {
     case 6:
     case 7:
     case 8:
-        Stop__10MoveModuleFv(o->steering);
+        stop_moving__14SteeringHelperFv(o->steering);
         break;
     }
 }

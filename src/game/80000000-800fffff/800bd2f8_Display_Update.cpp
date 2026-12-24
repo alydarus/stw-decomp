@@ -68,7 +68,7 @@ void TextPair_Update(Unit *);
 void Banner_Update(Banner *);
 void Hide__8TextListFv(Unit *);
 void Hide__5ScoreFv(Scene *);
-void Hide__17TextLine_800c6568Fv(Unit *);
+void Hide__10RoundTimerFv(Unit *);
 void Update__5RadarFv(Unit *);
 void LifeBar_Update(Unit *, int);
 u8 PlayerProgress_HasWeaponUpgrade(void *);
@@ -118,7 +118,7 @@ void Display_Update(Scene *s, int a, int b, int c, u8 skip)
                 s->parts[i].colours()[j].a = 0x80;
         Hide__8TextListFv(&s->world);
         Hide__5ScoreFv(s);
-        Hide__17TextLine_800c6568Fv(&s->props);
+        Hide__10RoundTimerFv(&s->props);
         step_all(s, a, b, c);
         if (s->fade < 1.0f) {
             for (u8 i = 0; i < s->part_count; i++)

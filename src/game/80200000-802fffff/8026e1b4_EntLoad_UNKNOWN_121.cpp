@@ -20,19 +20,19 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-struct Object {    /* vtable 0x80314708 */
-    Object() {}
-    virtual ~Object();
+struct EntityBase {    /* vtable 0x80314708 */
+    EntityBase() {}
+    virtual ~EntityBase();
 };
-struct Entity : Object {    /* vtable 0x80316CF0; its other virtual functions are left out */
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0; its other virtual functions are left out */
     u16 x4, x6;
     void *x8, *xc;
     u16 x10;
     u8 x12a : 1, x12b : 1;
-    Entity() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
-    virtual ~Entity();
+    EntityInterface() : x4(0), x6(0), x8(0), xc(0), x10(0) { x12a = 1; x12b = 1; }
+    virtual ~EntityInterface();
 };
-struct Entity_8033C6A4 : Entity {    /* vtable 0x8033C6A4 */
+struct Entity_8033C6A4 : EntityInterface {    /* vtable 0x8033C6A4 */
     int x14;
     float x18;
     Entity_8033C6A4(int a, float b) : x14(a), x18(b) {}
@@ -43,12 +43,12 @@ struct Record {
     int x38;
     float x3c;
 };
-extern "C" Entity *fn_8026e1b4(void *, Record **record) {
+extern "C" EntityInterface *fn_8026e1b4(void *, Record **record) {
     Record *r = *record;
     return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Entity_8033C6A4(r->x38, r->x3c);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Entity, target_id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
-    AT(Entity, xc, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AFTER(Entity, x10, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, x4, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, xc, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AFTER(EntityInterface, x10, Shared_Entity, ent_flags));

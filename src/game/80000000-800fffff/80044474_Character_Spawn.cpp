@@ -102,7 +102,7 @@ struct Activity {
     void set_0812() { f1 = 1; f4 = 1; f11 = 1; }
 };
 
-struct CharacterOrderState : Class_v803145bc {
+struct CharacterOrderState : CharacterOrder {
     char p14[0x18 - 0x14];
     int type;
     Flags8 f1c;
@@ -120,7 +120,7 @@ struct Info {
     int char_type;
 };
 /* Class of vtable 8032c0f4: the constructor 80171d28 clears +0x80 and +0x84 (the Character, 80171f40) */
-struct Class_v8032c0f4 : Class_v80316cf0 {
+struct Class_v8032c0f4 : EntityInterface {
     char p14[0x80 - 0x14];
     Info *info;
 };
@@ -187,7 +187,7 @@ struct ModulePool {
     void *alloc(int size);
 };
 
-struct Character : Class_v80316cf0 {
+struct Character : EntityInterface {
     V4 pos;
     char p24[0x34 - 0x24];
     V3 gravity;
@@ -302,7 +302,7 @@ CharacterOrderState *__ct__13Order_DefaultFv(void *p);
 CombatManager *CombatManager_ctor(void *p);
 void CombatManager_Init(CombatManager *m, Character *c);
 Order_8002a6b0 *__ct__11PlayerInputFv(void *p);
-CharacterOrderState *__ct__14Order_803311FCFPv(void *p, Character *c);
+CharacterOrderState *__ct__14Order_ReactionFPv(void *p, Character *c);
 void Character_CreateDefaultOrder(Character *c);
 void fn_8001e79c(Activity *a, int frames);
 void ActorAnimView_RestartClip0(void *anim);
@@ -366,7 +366,7 @@ inline void Character::start_queue()
 {
     for (u32 i = 0; i < queue_n; i++) {
         queue[i]->owner = this;
-        queue[i]->vf094();
+        queue[i]->ResetState();
     }
 }
 
@@ -374,13 +374,13 @@ inline void Character::set_order(CharacterOrderState *next, u8 notify)
 {
     CharacterOrderState *prev;
     if ((!f233.f80 && !is_dead() && !is_dying()) || next->type == 8 || next->type == 0x14) {
-        if (order_cur) order_cur->vf128(this, next);
+        if (order_cur) order_cur->OnLeave(this, next);
         prev = order_cur;
         order_cur = next;
         if (order_cur->owner != this) order_cur->owner = this;
         order_cur->f1c.f40 = 1;
-        if (notify && prev) prev->vf12c();
-        order_cur->vf124(prev);
+        if (notify && prev) prev->OnReplaced();
+        order_cur->OnEnter(prev);
     }
 }
 
@@ -391,7 +391,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
 
     spawner = from;
     uid = spawner->uid;
-    x8 = spawner->vf008();
+    x8 = spawner->vm2();
     // ORIGINAL READS UNSET VALUE at 800444f0 (w)
     x1f8 = V4(data->x10);
     yaw = wrap_angle(data->yaw);
@@ -527,7 +527,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         x540 = o;
     }
     x540->owner = this;
-    x540->vf094();
+    x540->ResetState();
     Character_CreateDefaultOrder(this);
     if (health.stats->combat_module_set) {
         CombatManager *m = (CombatManager *)modules.alloc(0x140);
@@ -542,15 +542,15 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
             x54c = o;
         }
         x54c->owner = this;
-        x54c->vf094();
+        x54c->ResetState();
     }
     if (health.stats->combat_module_set) {
         if (!reaction_table) {
             CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x70);
-            if (o) o = __ct__14Order_803311FCFPv(o, this);
+            if (o) o = __ct__14Order_ReactionFPv(o, this);
             reaction_table = o;
         }
-        reaction_table->vf094();
+        reaction_table->ResetState();
     }
     start_queue();
     if (char_type == CT_DUMMY_COLLISION_NOT_BOW_TARGETTABLE || char_type == CT_HYDRA ||
@@ -640,7 +640,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         if (char_type == CT_THE_SPARTAN) Character_SetVipMode(this);
         break;
     case 1:
-        if (!f233.f80 && !is_dead() && vf0bc()) Character_SetVipMode(this);
+        if (!f233.f80 && !is_dead() && IsFriendOfPlayer()) Character_SetVipMode(this);
         break;
     case 2:
         if (!f233.f80 && !is_dead()) Character_SetVipMode(this);

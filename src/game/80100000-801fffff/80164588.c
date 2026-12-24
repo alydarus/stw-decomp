@@ -10,7 +10,7 @@ typedef struct { char p[0x13904]; u16 a; char p6[0x1390c - 0x13906]; u16 c; char
 extern N *sda_m7078;
 extern BIG D_8038f4f4;
 extern void fn_80163dac(O *);
-extern void UpdateTargets__8BodyListFv(O *);
+extern void UpdateTargets__14CombatManagersFv(O *);
 extern void fn_801348c0(O *);
 extern void CombatManager_StopTacticalModules(CombatManager *);
 static inline void run(CombatManager *e) {
@@ -58,7 +58,7 @@ void fn_80164588(O *o)
     D_8038f4f4.c = D_8038f4f4.a + D_8038f4f4.b;
     if (o->x0 != 0) {
         fn_80163dac(o);
-        UpdateTargets__8BodyListFv(o);
+        UpdateTargets__14CombatManagersFv(o);
         upd(o);
         fn_801348c0(o);
         fin(o);

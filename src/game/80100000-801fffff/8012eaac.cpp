@@ -21,8 +21,8 @@ struct Attack {
 };
 struct Clock { float now, step; char p8[8]; };
 extern "C" Clock D_80360434;
-extern "C" void Stop__11BlockModuleFv(Attack *);
-extern "C" void Face__11BlockModuleFP9Character(Attack *, Character *);
+extern "C" void choose_state__11BlockModuleFv(Attack *);
+extern "C" void break_off_attack__11BlockModuleFP9Character(Attack *, Character *);
 extern "C" bool fn_8012eaac(Attack *o, Character *hit, int mode, bool again) {
     o->f74.b3 = 1;
     if (again) o->until = D_80360434.now;
@@ -34,8 +34,8 @@ extern "C" bool fn_8012eaac(Attack *o, Character *hit, int mode, bool again) {
     if (mode == 1) o->f75.b0 = ((const Man *)o->man)->Special();
     else o->f75.b0 = 0;
     o->f74.b7 = o->f75.b0;
-    Stop__11BlockModuleFv(o);
-    if (o->man->health.stats->flags79.b5 && !o->man->flags235.b4) Face__11BlockModuleFP9Character(o, hit);
+    choose_state__11BlockModuleFv(o);
+    if (o->man->health.stats->flags79.b5 && !o->man->flags235.b4) break_off_attack__11BlockModuleFP9Character(o, hit);
     bool r = again;
     if (again) r = ((const Man *)o->man)->TotallyMullered();
     o->f75.b3 = r;

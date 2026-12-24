@@ -11,10 +11,10 @@ struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct
 struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct SharedTextures { ~SharedTextures(); char d[8]; };
-struct Grid_8020d9e8 { void f(); ~Grid_8020d9e8(); char d[0x218]; };
-struct X_8020e424 { void Release(); char d[0xc]; };    /* 8020e424 */
-struct N_800988c0 : X_8020e424 { ~N_800988c0(); };    /* 800988c0 */
-struct W { Grid_8020d9e8 m; ~W() {} };
+struct CharacterMesh { void Free(); ~CharacterMesh(); char d[0x218]; };
+struct TextureFile { void Release(); char d[0xc]; };    /* 8020e424 */
+struct CharacterTexture : TextureFile { ~CharacterTexture(); };    /* 800988c0 */
+struct W { CharacterMesh m; ~W() {} };
 extern "C" void __dt__8SkeletonFv(void *, int);
-struct Dd_8031b1d0 : P, SharedTextures { Grid_8020d9e8 m[2]; W w; N_800988c0 b[2]; virtual void a(); virtual ~Dd_8031b1d0(); };
-Dd_8031b1d0::~Dd_8031b1d0() { __dt__8SkeletonFv(q, 1); m[0].f(); b[0].Release(); m[1].f(); b[1].Release(); }
+struct Dd_8031b1d0 : P, SharedTextures { CharacterMesh m[2]; W w; CharacterTexture b[2]; virtual void a(); virtual ~Dd_8031b1d0(); };
+Dd_8031b1d0::~Dd_8031b1d0() { __dt__8SkeletonFv(q, 1); m[0].Free(); b[0].Release(); m[1].Free(); b[1].Release(); }

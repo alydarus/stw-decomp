@@ -6,7 +6,7 @@
 typedef unsigned short u16;
 struct CombatManager;
 extern "C" void CombatManager_SetTarget(CombatManager *, int id, int, int);
-struct Order_803311FC {    /* vtable 0x803311FC */
+struct Order_Reaction {    /* vtable 0x803311FC */
     char p0[0x20];
     Character *owner;
     char p24[0x34];
@@ -14,7 +14,7 @@ struct Order_803311FC {    /* vtable 0x803311FC */
     int x5c;
     Character *target;
 };
-extern "C" void Order_803311FC_set_navigator_target(Order_803311FC *o) {
+extern "C" void Order_803311FC_set_navigator_target(Order_Reaction *o) {
     if (o->target) {
         switch (o->state) {
         case 0:

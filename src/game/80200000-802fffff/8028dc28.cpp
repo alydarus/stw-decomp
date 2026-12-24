@@ -4,13 +4,13 @@
 
 inline void *operator new(unsigned long, void *p) { return p; }
 extern u8 sda13_m6ffc;
-struct C0 { virtual void f0(); C0() {} };
-struct C1 : C0 {
+struct EntityBase { virtual void f0(); EntityBase() {} };
+struct EntityInterface : EntityBase {
     short a4, a6; int a8, ac; short a10; unsigned char b12a : 1, b12b : 1, b12c : 6; char pad13; int x14;
     virtual void f1();
-    C1() { a4 = 0; a6 = 0; a8 = 0; ac = 0; a10 = 0; b12a = 1; b12b = 1; }
+    EntityInterface() { a4 = 0; a6 = 0; a8 = 0; ac = 0; a10 = 0; b12a = 1; b12b = 1; }
 };
-struct D_803402a0 : C1 {
+struct D_803402a0 : EntityInterface {
     int x18; u8 b1c; u8 b1d;
     virtual void f2();
     D_803402a0(unsigned type, signed char n);

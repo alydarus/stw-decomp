@@ -13,14 +13,14 @@ typedef struct {
     u32 id;
     char pad18[4];
     HandleSpan handles;
-} Entity_8032CDFC;
+} Ent_MASTER;
 
 extern char D_8035b330[];
 void *EntityManager_get_entity_mapped(void *manager, u32 id);
 void Entity_set_enabled(void *entity, int enabled);
 void fn_80066814(void *entity);
 
-void fn_801768e4(Entity_8032CDFC *self) {
+void fn_801768e4(Ent_MASTER *self) {
     u32 i;
     if (self->id) {
         Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, self->id), 0);

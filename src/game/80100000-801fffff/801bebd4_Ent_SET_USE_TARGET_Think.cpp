@@ -3,13 +3,13 @@
    Ent_SET_USE_TARGET_Think: blood gush effect tick (slot +0x120 of vtable 0x8032fc7c, file string bloodgush_effect.cpp), exact.
    Evidence: 801bfe30..34 installs 0x8032fc7c; the first function at +8 is 800666a4, and the entity slot layout continues to +0x11c;
    the new slots +0x120..+0x12c are read from that vtable (801bebd4, 80066a40, 80066a44, 801be9d4); +0x12c takes (Character, 0) from the two calls here.
-   Evidence: the victim test calls slot +0xb8 = Class_v80316cf0::vf0b8 (u8); +0x233 bit 0x40 = dead flag. */
+   Evidence: the victim test calls slot +0xb8 = EntityInterface::IsPlayer (u8); +0x233 bit 0x40 = dead flag. */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
 #include "include/shared/character.h"
 
 struct Ch;
-struct Ch : Class_v80316cf0 {
+struct Ch : EntityInterface {
     char p14[0x233 - 0x14];
     Bits8 flags233;
     char p234[0x24c - 0x234];
@@ -25,7 +25,7 @@ struct Gush {
 };
 struct Clip { char p0[6]; u16 id; char p8[0x38 - 8]; u8 playing; };
 struct Game { char p0[0x40]; f32 time; char p44[0x3edc - 0x44]; Clip *clip; };
-struct BloodGush : Class_v80316cf0 {
+struct BloodGush : EntityInterface {
     virtual void vf120();                           /* +120 801bebd4 (this function) */
     virtual void vf124();                           /* +124 80066a40 */
     virtual void vf128();                           /* +128 80066a44 */
@@ -82,7 +82,7 @@ extern "C" void Ent_SET_USE_TARGET_Think(BloodGush *o)
         switch (o->state) {
         case 1:
             if (g->time >= o->start + o->delay) {
-                if (!o->victim->vf0b8() || !o->gush || o->xac) {
+                if (!o->victim->IsPlayer() || !o->gush || o->xac) {
                     if (o->x64) Activities_StartMoveIntoPlace(&o->victim->activity, &o->pos, o->x68);
                     Entity_trigger_target(o, o->victim);
                     o->state = 5;

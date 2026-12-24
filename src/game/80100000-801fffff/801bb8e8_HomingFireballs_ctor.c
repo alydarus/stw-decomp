@@ -12,8 +12,8 @@ extern char D_8032f998[], D_8032f9b0[];
 extern void __ct__10ProjectileFv(void);
 extern char D_8032f950[];
 extern float D_803c8514[16];
-extern void __ct__13Tint_800da704Fv(void);
-extern void __ct__13Elem_801bcf08Fv(void);
+extern void __ct__9ModelTintFv(void);
+extern void __ct__8Matrix44Fv(void);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -34,7 +34,7 @@ O *__ct__15HomingFireballsFv(O *o) {
     o->pool.used = 0;
     o->pool.sprites = 0;
     n = o->pool.count;
-    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
+    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->pool.count; i++) {
     }
     o->emitter.count = 0x28;
@@ -42,7 +42,7 @@ O *__ct__15HomingFireballsFv(O *o) {
     o->emitter.used = 0;
     o->emitter.sprites = 0;
     n = o->emitter.count;
-    o->emitter.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
+    o->emitter.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->emitter.count; i++) {
     }
     o->projectiles.vtbl = D_8032f998;
@@ -68,11 +68,11 @@ O *__ct__15HomingFireballsFv(O *o) {
     o->trail_pool.used = 0;
     o->trail_pool.sprites = 0;
     n = o->trail_pool.count;
-    o->trail_pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
+    o->trail_pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->trail_pool.count; i++) {
     }
     o->trail_next = 0;
-    __construct_array(o->trail_mtx, __ct__13Elem_801bcf08Fv, 0, 0x40, 10);
+    __construct_array(o->trail_mtx, __ct__8Matrix44Fv, 0, 0x40, 10);
     D_803c8514[15] = 1.0f;
     D_803c8514[10] = 1.0f;
     D_803c8514[5] = 1.0f;

@@ -37,9 +37,9 @@ extern char D_8032f9d8[];
 
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void __ct__13Tint_800da704Fv();
+extern void __ct__9ModelTintFv();
 extern void __ct__10ProjectileFv();
-extern void __ct__12Pos_801bc09cFv();
+extern void __ct__20ProjectileTrailPointFv();
 T *__ct__13BallistaBoltsFv(T *t) {
     u32 i;
     u32 n;
@@ -49,7 +49,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     t->used = 0;
     t->sprites = 0;
     n = t->count;
-    t->sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
+    t->sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < t->count; i++) {
     }
     t->vtbl = D_8032f998;
@@ -76,7 +76,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     }
     h = fn_80268b30(4, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (h) {
-        h->x0 = __construct_new_array(fn_80268b30(0x1910, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__12Pos_801bc09cFv, 0, 0x10, 0x190);
+        h->x0 = __construct_new_array(fn_80268b30(0x1910, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__20ProjectileTrailPointFv, 0, 0x10, 0x190);
     }
     t->vectors = h;
     t->count2 = 10;
@@ -84,7 +84,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     t->used2 = 0;
     t->sprites2 = 0;
     n = t->count2;
-    t->sprites2 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
+    t->sprites2 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < t->count2; i++) {
     }
     t->next2 = 0;

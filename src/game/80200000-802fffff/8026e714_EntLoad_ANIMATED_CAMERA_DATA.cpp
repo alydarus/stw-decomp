@@ -36,26 +36,26 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct A { virtual ~A(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1 : B {
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct UpdateListEntity : EntityInterface {
     int m14, m18;
     unsigned char m1c;
-    L1() { m1c = 0; m18 = 0; m14 = 0; }
-    virtual ~L1();
+    UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
+    virtual ~UpdateListEntity();
 };
-struct L2_8032b404 : L1 {
+struct Ent_ANIMATED_CAMERA_DATA : UpdateListEntity {
     int m20;
     int m24;
-    L2_8032b404() { m20 = 0; m24 = 0; }
+    Ent_ANIMATED_CAMERA_DATA() { m20 = 0; m24 = 0; }
     char padz[12];
-    virtual ~L2_8032b404();
+    virtual ~Ent_ANIMATED_CAMERA_DATA();
 };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Init__15Entity_8032B404FPii(void *, int, int);
+extern "C" void init__24Ent_ANIMATED_CAMERA_DATAFPii(void *, int, int);
 struct Record {
     char p0[0x3c];
     int x3c;
@@ -65,11 +65,11 @@ struct EntityManager {
     char p0[0x38];
     int x38;
 };
-extern "C" L2_8032b404 *fn_8026e714(EntityManager *self, Record **argp) {
+extern "C" Ent_ANIMATED_CAMERA_DATA *fn_8026e714(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(52, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L2_8032b404 *o = new (p) L2_8032b404;
-    Init__15Entity_8032B404FPii(o, self->x38 + s->x3c, s->x40);
+    Ent_ANIMATED_CAMERA_DATA *o = new (p) Ent_ANIMATED_CAMERA_DATA;
+    init__24Ent_ANIMATED_CAMERA_DATAFPii(o, self->x38 + s->x3c, s->x40);
     return o;
 }

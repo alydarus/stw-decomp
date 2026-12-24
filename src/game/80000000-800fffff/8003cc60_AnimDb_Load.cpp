@@ -74,8 +74,8 @@ static inline void operator-=(V3 &a, const V3 &b) {
     a.z -= b.z;
 }
 /* root track point (constructor 8003f838) */
-struct Pos : V3 {
-    Pos();
+struct Vec3 : V3 {
+    Vec3();
     void Set(f32 a, f32 b, f32 c) {
         x = a;
         y = b;
@@ -83,12 +83,12 @@ struct Pos : V3 {
     }
 };
 /* bone key (constructor 8003f81c) */
-struct Key { u32 x, y, z, w; Key(); };
+struct Quat { u32 x, y, z, w; Quat(); };
 /* one record of the root track as stored in the file (big-endian) */
 struct Rec { V3 p; f32 w; };
 struct Anim {
-    Key *keys;
-    Pos *root;
+    Quat *keys;
+    Vec3 *root;
     f32 x8;
     u16 frames;
     u16 loop;
@@ -1702,8 +1702,8 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
         Anim *a = new Anim;
         if (idx >= 0x5c7 && idx <= 0x5ca) {
             /* procedural animations: fixed-size buffers, no file */
-            a->root = new Pos[0x78];
-            a->keys = new Key[0x1068];
+            a->root = new Vec3[0x78];
+            a->keys = new Quat[0x1068];
             db->anims[idx] = a;
             db->refs[idx]++;
             return db->anims[idx];
@@ -1723,7 +1723,7 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
             a->loop = Swap(fl) & 1;
             a->frames = frames;
             bones = Swap(nb);
-            a->root = new Pos[a->frames * a->loop];
+            a->root = new Vec3[a->frames * a->loop];
             a->x14.x = 0.0f;
             a->x14.y = 0.0f;
             a->x14.z = 0.0f;
@@ -1743,12 +1743,12 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
             {
                 u32 bytes = bones * (frames << 4);
                 int align;
-                Key *buf, *k;
+                Quat *buf, *k;
                 align = sda_m61a0;
                 sda_m61a0 = 0x20;
-                a->keys = new Key[bones * 2];
+                a->keys = new Quat[bones * 2];
                 sda_m61a0 = align;
-                buf = (Key *)operator new(bytes, D_803147e0, "anim_db.cpp", 0x1ba, 0x40);
+                buf = (Quat *)operator new(bytes, D_803147e0, "anim_db.cpp", 0x1ba, 0x40);
                 file.Read(buf, bytes);
                 for (k = buf; k < buf + bones * frames; k++) {
                     SwapIn(&k->x);

@@ -33,10 +33,10 @@ struct M44 {
     }
 };
 
-struct Obj_800e8080 {
+struct DebugPause {
     u8 x0, x1, x2, x3;
     /* stores of 800e8520 in the DOL's order: x2, x2, x0, x1, x3, x2 */
-    Obj_800e8080() : x2(0)
+    DebugPause() : x2(0)
     {
         x2 = 0;
         x0 = 0;
@@ -44,7 +44,7 @@ struct Obj_800e8080 {
         x3 = 10;
         x2 = 0;
     }
-    ~Obj_800e8080();    /* 800e8080 */
+    ~DebugPause();    /* 800e8080 */
     void Reset();
 };
 
@@ -52,4 +52,4 @@ static H16 sda_m7070(0x7fff);
 static H16 sda_m706c(0x4000);
 static M44 D_803a2eb0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803a2ef0[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj_800e8080 sda_m7068;
+static DebugPause sda_m7068;

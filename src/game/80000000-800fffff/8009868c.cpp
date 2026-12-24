@@ -12,8 +12,8 @@ struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct Ref { int n; };
 struct A { Ref *ref; ~A() { if (ref) ref->n--; } };
-struct X_8020e424 { void Release(); ~X_8020e424() { Release(); } char d[0x14]; };    /* Release 8020e424 */
-extern unsigned char gf; extern A *D_804789ac; extern X_8020e424 *D_804789a8;
+struct TextureFile { void Release(); ~TextureFile() { Release(); } char d[0x14]; };    /* Release 8020e424 */
+extern unsigned char gf; extern A *D_804789ac; extern TextureFile *D_804789a8;
 struct T {
     ~T() {
         if (gf) {
@@ -23,10 +23,10 @@ struct T {
         }
     }
 };
-struct LodMeshes { void f(); ~LodMeshes(); char d[0xee4]; };
-struct Buffer_80273660 { void g(); ~Buffer_80273660(); char d[0x10]; };
+struct LodMeshes { void Free(); ~LodMeshes(); char d[0xee4]; };
+struct MorphTargets { void Free(); ~MorphTargets(); char d[0x10]; };
 extern "C" void __dt__8SkeletonFv(void *, int);
-struct Mid_8031b168 : P, T { LodMeshes m; X_8020e424 x; Buffer_80273660 z; virtual void a(); virtual ~Mid_8031b168() { m.f(); x.Release(); __dt__8SkeletonFv(q, 1); z.g(); } };
-struct Grid_8020d9e8 { void f(); ~Grid_8020d9e8(); char d[0x218]; };
-struct Top : Mid_8031b168 { Grid_8020d9e8 arr[3]; virtual void a(); virtual ~Top(); };
-Top::~Top() { arr[0].f(); arr[1].f(); arr[2].f(); }
+struct Mid_8031b168 : P, T { LodMeshes m; TextureFile x; MorphTargets z; virtual void a(); virtual ~Mid_8031b168() { m.Free(); x.Release(); __dt__8SkeletonFv(q, 1); z.Free(); } };
+struct CharacterMesh { void Free(); ~CharacterMesh(); char d[0x218]; };
+struct Top : Mid_8031b168 { CharacterMesh arr[3]; virtual void a(); virtual ~Top(); };
+Top::~Top() { arr[0].Free(); arr[1].Free(); arr[2].Free(); }

@@ -1,6 +1,6 @@
 /* TextManager_Draw @ 80076634  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5; from the DOL and the Xbox build)
    Rewrite of a machine-tuned match. Opens the batch at D_8038b774 (fn_800a9484 sets its byte +0x1), passes the 57
-   eight-byte entries of each of the four objects at +0xc to FUN_800a94a8, and closes the batch (fn_800a949c).
+   eight-byte entries of each of the four objects at +0xc to FUN_800a94a8, and closes the batch (Renderer_End).
    FUN_800a94a8 reads the u16 at entry+0x4 and calls through the table at batch+0xc with that index; the table length
    is not known, so it is a flexible array here.
    Xbox partner 0x185f10 has the same two loops with the inner one written in line. The inner loop is a helper on the

@@ -11,10 +11,10 @@ typedef struct {
     Character *character;
 } CrassusKind;
 
-void UpdateAll__13Kind_8031B168Fv(CrassusKind *);
+void UpdateAll__19SingleCharacterKindFv(CrassusKind *);
 
 void UpdateAll__11CrassusKindFv(CrassusKind *kind) {
     if (kind->character) {
-        UpdateAll__13Kind_8031B168Fv(kind);
+        UpdateAll__19SingleCharacterKindFv(kind);
     }
 }

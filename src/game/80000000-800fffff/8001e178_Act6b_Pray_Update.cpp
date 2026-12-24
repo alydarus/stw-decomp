@@ -1,7 +1,7 @@
 // Act6b_Pray_Update @ 8001e178  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
 // Name: class table 0x80311908, id 0x6b; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slot 0x7d is GREEK\SPARTAN\Sparky_Pray.
 // AI-generated. Clean rewrite of the catalogued machine-tuned source: no padding virtuals (the target is the
-// shared Class_v80316cf0, slot +0x98 returns its position), Skeleton from the upstream header, no __typeof__
+// shared EntityInterface, slot +0x98 returns its position), Skeleton from the upstream header, no __typeof__
 // copy of the yaw.
 // Advances the timer, replays anim 0x7d from the anim data's hit start once its hit end is
 // passed, and turns the character towards the target by at most turn_speed * dt (wrapped to 2pi).
@@ -47,7 +47,7 @@ struct Ch : Character {
 static inline int round_f(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * round_f(a / 6.2831855f); }
 
-struct Act6b_Pray { ActivityData base; Class_v80316cf0 *target; f32 time; u8 done; };
+struct Act6b_Pray { ActivityData base; EntityInterface *target; f32 time; u8 done; };
 
 extern "C" void Act6b_Pray_Update(Act6b_Pray *t)
 {
@@ -67,7 +67,7 @@ extern "C" void Act6b_Pray_Update(Act6b_Pray *t)
         f32 lim;
         f32 cur;
         o = t->base.owner;
-        p = t->target->vf098();
+        p = t->target->GetPosition();
         ang = atan2(p->x - o->pos.x, p->z - o->pos.z);
         c = t->base.owner;
         cur = c->yaw;

@@ -47,9 +47,9 @@ extern "C" void Mark__7LoadLogFPCc(void *, const char *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
 }
-struct World { char p[0x110]; World(); ~World(); void load(PackedFile *f); };
+struct GridElement { char p[0x110]; GridElement(); ~GridElement(); void load(PackedFile *f); };
 struct Environment {
-    World arr[40][40];
+    GridElement arr[40][40];
     Environment();
     void all(PackedFile &f) { int j, i; for (i = 0; i < 40; i++) for (j = 0; j < 40; j++) arr[i][j].load(&f); }
 };

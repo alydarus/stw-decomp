@@ -9,9 +9,9 @@ struct ModelBase {
     int x0, x4;
     virtual ~ModelBase() {}
 };
-struct Entry_800640a4 : ModelBase {
+struct StaticModelInstance : ModelBase {
     int xc[18];
-    ~Entry_800640a4();
+    ~StaticModelInstance();
 };
-struct Light { Entry_800640a4 model[2]; ~Light(); };
+struct Light { StaticModelInstance model[2]; ~Light(); };
 Light::~Light() {}

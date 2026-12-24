@@ -8,8 +8,8 @@
 typedef unsigned char u8;
 typedef float f32;
 extern "C" void fn_80268d78(void *);
-extern "C" void Release__10X_8020e424Fv(void *);
-extern "C" void f__13Grid_8020d9e8Fv(void *);
+extern "C" void Release__11TextureFileFv(void *);
+extern "C" void Free__13CharacterMeshFv(void *);
 extern "C" void fn_80258328(void);    /* frees the band that 802582cc makes */
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct Character;
@@ -28,15 +28,15 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 struct Skeleton { ~Skeleton(); };    /* 0x8003ba70 */
 struct Texture {
     int x0, x4, x8;
-    void Release() { Release__10X_8020e424Fv(this); }
+    void Release() { Release__11TextureFileFv(this); }
     ~Texture() { Release(); }
 };
-struct Grid_8020d9e8 {
+struct CharacterMesh {
     char p0[0x218];
-    void Free() { f__13Grid_8020d9e8Fv(this); }
-    ~Grid_8020d9e8();
+    void Free() { Free__13CharacterMeshFv(this); }
+    ~CharacterMesh();
 };
-typedef Grid_8020d9e8 Mesh;    /* the class name is the one 8020d9e8 is defined with */
+typedef CharacterMesh Mesh;    /* the class name is the one 8020d9e8 is defined with */
 struct ShadowMesh {    /* a class of its own: 0x80097164 tests its address before the inlined destructor */
     Mesh mesh;
     ~ShadowMesh() {}
@@ -45,11 +45,11 @@ struct ShadowMesh {    /* a class of its own: 0x80097164 tests its address befor
 struct SharedTextures {
     ~SharedTextures();
 };
-struct Node_80316cc4 {
+struct StaticModel {
     int value, list;
-    virtual ~Node_80316cc4() {}
+    virtual ~StaticModel() {}
 };
-struct Glow : Node_80316cc4 {    /* vtable 0x80316cd0 */
+struct Glow : StaticModel {    /* vtable 0x80316cd0 */
     char xc[0x48];
     virtual ~Glow() {}
 };

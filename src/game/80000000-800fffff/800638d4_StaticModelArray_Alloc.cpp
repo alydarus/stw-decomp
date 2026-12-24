@@ -24,9 +24,9 @@ extern "C" char D_80316cb0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 56, 4); }
 /* constructor 80064214, destructor 800641cc */
-struct Item_800641cc { int x0[3]; Item_800641cc(); ~Item_800641cc(); };
-struct Array { Item_800641cc *p; int n; };
+struct StaticModel { int x0[3]; StaticModel(); ~StaticModel(); };
+struct Array { StaticModel *p; int n; };
 extern "C" void StaticModelArray_Alloc(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
-    a->p = new Item_800641cc[n];
+    a->p = new StaticModel[n];
     a->n = n;
 }

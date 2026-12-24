@@ -23,16 +23,16 @@ static const char *effectName = "app_smoke";
 struct Colour { u8 r, g, b, a; };
 struct Block { char corners[0x100]; Colour colour[16]; };
 struct Handle { Block *block; u16 page; u16 slot; };
-struct Page_80074914 : Handle { Page_80074914(); ~Page_80074914(); };
+struct SpritePage : Handle { SpritePage(); ~SpritePage(); };
 struct Owner { char p0[0x14]; u16 texture; };
-struct Sprites { u8 ready; int x4; short x8; int count; Page_80074914 *blocks; u8 *used; Page_80074914 *quads; };
+struct Sprites { u8 ready; int x4; short x8; int count; SpritePage *blocks; u8 *used; SpritePage *quads; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033D5C8[];
 extern char G_8038B774[];
 extern "C" void SpriteSheet_GetFrameRect(Owner *, int, u8 *);
-extern "C" void SpriteManager_NewKeySet(char *, Page_80074914 *);
+extern "C" void SpriteManager_NewKeySet(char *, SpritePage *);
 extern "C" void Set__8ItemListFii(char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void fn_80242250(Sprites *t, int amount, const Owner *owner) {
@@ -49,10 +49,10 @@ extern "C" void fn_80242250(Sprites *t, int amount, const Owner *owner) {
         t->x8 = 0;
         size = t->count;
         if (t->blocks) { delete[] t->blocks; t->blocks = 0; }
-        if (size) t->blocks = new (D_8033D5C8, "GC_HW2_Release_Prefix.h", 0x38, 4) Page_80074914[size];
+        if (size) t->blocks = new (D_8033D5C8, "GC_HW2_Release_Prefix.h", 0x38, 4) SpritePage[size];
         size = t->count << 4;
         if (t->quads) { delete[] t->quads; t->quads = 0; }
-        if (size) t->quads = new (D_8033D5C8, "GC_HW2_Release_Prefix.h", 0x38, 4) Page_80074914[size];
+        if (size) t->quads = new (D_8033D5C8, "GC_HW2_Release_Prefix.h", 0x38, 4) SpritePage[size];
         size = (int)(t->count + 7) >> 3;
         if (t->used) { fn_80268d78(t->used); t->used = 0; }
         if (size) t->used = (u8 *)operator new(size, D_8033D5C8, "GC_HW2_Release_Prefix.h", 0x38, 4);

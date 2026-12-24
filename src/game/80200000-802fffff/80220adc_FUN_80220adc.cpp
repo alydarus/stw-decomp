@@ -6,16 +6,16 @@
 typedef unsigned char u8;
 typedef float f32;
 /* constructor 0x800a96e8 */
-struct KeyPoint { f32 x, y, z; int id; KeyPoint(); };
+struct SpritePlace { f32 x, y, z; int id; SpritePlace(); };
 /* constructor 0x800a96cc, destructor 0x80078a4c */
-struct Color { u8 r, g, b, a; Color(); ~Color(); };
+struct SpriteRect { u8 r, g, b, a; SpriteRect(); ~SpriteRect(); };
 /* constructor 0x800a96c0, destructor 0x800a9684 */
-struct Flag { u8 on; Flag(); ~Flag(); };
+struct SpriteAngle { u8 on; SpriteAngle(); ~SpriteAngle(); };
 struct KeySet {
-    KeyPoint key[16];
-    Color color[16];
+    SpritePlace key[16];
+    SpriteRect color[16];
     char p140[0x180 - 0x140];
-    Flag flag[16];
+    SpriteAngle flag[16];
     int kind;
     KeySet(int newKind);
     void SetKind(int newKind);      /* 0x80220b74 */

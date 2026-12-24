@@ -36,15 +36,15 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_80177008 { char pad[0x28]; T_80177008(); };
+struct Ent_MULTI_TRIGGER { char pad[0x28]; Ent_MULTI_TRIGGER(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_801770f4(T_80177008 *, int, u32);
-extern "C" void fn_80177124(T_80177008 *, int);
-extern "C" T_80177008 *fn_8026f334(char *self, char **argp) {
+extern "C" void fn_801770f4(Ent_MULTI_TRIGGER *, int, u32);
+extern "C" void fn_80177124(Ent_MULTI_TRIGGER *, int);
+extern "C" Ent_MULTI_TRIGGER *fn_8026f334(char *self, char **argp) {
     char *s = *argp;
-    T_80177008 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80177008;
+    Ent_MULTI_TRIGGER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MULTI_TRIGGER;
     u32 i;
     fn_801770f4(o, *(int *)(s + 0x38), *(u32 *)(s + 0x3c));
     for (i = 0; i < *(u32 *)(s + 0x3c); i++)

@@ -17,11 +17,11 @@ struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by
     u16 x10;
     u8 enabled : 1, x12 : 7;
 };
-struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on and off */
+struct UpdateListEntity : Entity {    /* vtable 0x8031B858; can be switched on and off */
     Entity *prev, *next;    /* list of the active ones, 0x80066840 */
     u8 active;
 };
-struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
+struct Ent_SET_USE_TARGET : UpdateListEntity {    /* vtable 0x8032FC7C */
     char p20[0x68];
     u32 markerId;    /* number of an entity, or 0 */
     char p8c[0x14];

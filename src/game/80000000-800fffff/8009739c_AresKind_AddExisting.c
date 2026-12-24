@@ -6,12 +6,12 @@ typedef struct Character Character;
 typedef struct Band { int x0[50]; Character *leader; } Band;
 typedef struct AresKind { char p0[0xae4]; Character *character[5]; int type; u8 count; } AresKind;
 extern Band *sda_m62a8;
-extern void Reset__4BandFv(Band *);    /* 80258354 */
+extern void Reset__4AresFv(Band *);    /* 80258354 */
 void AresKind_AddExisting(AresKind *kind, Character *c) {
     Band *band = sda_m62a8;
     int i;
     if (band->leader == 0) {
-        Reset__4BandFv(band);
+        Reset__4AresFv(band);
         band->leader = c;
     }
     for (i = 0; i < 5; i++) {

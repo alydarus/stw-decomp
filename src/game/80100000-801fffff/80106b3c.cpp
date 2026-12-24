@@ -72,7 +72,7 @@ struct TokenPool {
 };
 struct Script;
 extern "C" {
-u8 load__1XFPCc(Script *, void *);
+u8 Load__6ScriptFPCc(Script *, void *);
 u8 FUN_801081d4(Script *);
 u8 FUN_8010a758(Script *);
 u8 FUN_8010e688(Script *);
@@ -96,7 +96,7 @@ Script::Script(void *a, void *file)
       name3(7, UNI_STRING(), UNI_STRING(" ")), name4(7, UNI_STRING(), UNI_STRING(" ")), name5(7, UNI_STRING(), UNI_STRING(" ")),
       name6(7, UNI_STRING(), UNI_STRING(" ")), name7(31, UNI_STRING(), UNI_STRING(" ")), name8(1000, UNI_STRING(), UNI_STRING(" ")),
       name9(127, UNI_STRING(), UNI_STRING(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
-    if (!load__1XFPCc(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
+    if (!Load__6ScriptFPCc(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
         !Init__1XFv(this) || !MenuScreen_PreloadMedia(this))
         x0 = 0;
 }

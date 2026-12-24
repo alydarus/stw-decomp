@@ -54,7 +54,7 @@ static inline f32 LenSqP(const V *v) { return v->x * v->x + v->y * v->y + v->z *
 static inline f32 LenSqV(V v) { return LenSqP(&v); }
 /* the module with its virtuals (8013c8f0 names them) */
 struct Module {
-    virtual void v0(); virtual void v1(); virtual u8 ready(); virtual Class_v80316cf0 *pick();
+    virtual void v0(); virtual void v1(); virtual u8 ready(); virtual EntityInterface *pick();
 };
 extern struct { char p[0x753]; Bits8 f; } D_80448bc0;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80302ac0 */
@@ -76,7 +76,7 @@ extern "C" void fn_802556a0(void *, int);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 PowerState_is_rage_full(PowerState *);
-extern "C" void upd__1OFv(CrassusTacticalModule *);
+extern "C" void update__18GoalTacticalModuleFv(CrassusTacticalModule *);
 extern "C" void CombatManager_post_note80000(CombatManager *, int, int);
 
 static inline f32 LenSq(const V *v) { return LenSqV(*v); }
@@ -106,7 +106,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
             } else {
                 V *v;
                 m->base.goal = e;
-                v = m->blast->vf098();
+                v = m->blast->GetPosition();
                 m->base.goal_pos[0] = v->x;
                 m->base.goal_pos[1] = v->y;
                 m->base.goal_pos[2] = v->z;
@@ -152,7 +152,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
     }
     if (!m->blast && m->base.tactical.base.host->power && PowerState_is_rage_full(m->base.tactical.base.host->power)) m->power_wait += m->base.tactical.base.manager->frame_time;
     if (m->place_count) {
-        upd__1OFv(m);
+        update__18GoalTacticalModuleFv(m);
         if (m->base.state >= 5) {
             if (m->base.tactical.base.host->health.dist_sq < 16.0f) {
                 if (!m->flags.b0) {
@@ -169,14 +169,14 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
             }
         }
     } else {
-        upd__1OFv(m);
+        update__18GoalTacticalModuleFv(m);
     }
     {
         Character *c = m->base.tactical.base.host;
         if (c->health.muller_count_b >= c->health.stats->totally_mullered_block_count) {
             m->base.tactical.base.priority = m->base.state_priority;
         } else if (m->blast) {
-            if (DistSq(m->base.tactical.base.host, m->blast->vf098()) < 25.0f) m->base.tactical.base.priority = 0x60;
+            if (DistSq(m->base.tactical.base.host, m->blast->GetPosition()) < 25.0f) m->base.tactical.base.priority = 0x60;
             else m->base.tactical.base.priority = m->base.state_priority;
         } else if (m->power_wait >= 1.0f && !D_803cc540.flags.b2 && PowerState_is_rage_full(c->power)) {
             m->base.tactical.base.priority = 0x60;
@@ -193,14 +193,14 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
             D_8038b5dc.w = c->pos.w;
         } else {
             Character *c = m->base.tactical.base.host;
-            V *v = m->place->vf098();
+            V *v = m->place->GetPosition();
             V d;
             f32 len;
             d = V(v->x - c->pos.x, v->y - c->pos.y, v->z - c->pos.z);
             d.y = 0.0f;
             len = My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
             if (len < 5.0f) {
-                V *w = m->place->vf098();
+                V *w = m->place->GetPosition();
                 D_8038b5dc.x = w->x;
                 D_8038b5dc.y = w->y;
                 D_8038b5dc.z = w->z;

@@ -69,12 +69,12 @@ char *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void *);
 void *__construct_new_array(void *, void *, void *, int, u32);
-void __ct__1DFv(void);
-void __dt__7TileSetFv(void);
+void __ct__15DirtPlumeEffectFv(void);
+void __dt__15DirtPlumeEffectFv(void);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 int stricmp(char *, char *);
-void init__1OFUs(void *, int);
+void Init__16DirtPlumeSpritesFUs(void *, int);
 void fn_80244524(E *, void *, Ent *, void *, void *);
 }
 extern char D_8033d618[];
@@ -109,14 +109,14 @@ extern "C" void fn_80243b78(O *o, int cnt, L *l) {
             break;
         }
     }
-    init__1OFUs(o->blocks, cnt);
+    Init__16DirtPlumeSpritesFUs(o->blocks, cnt);
     o->count = 0;
     o->x4 = 0;
     o->capacity = (u16)cnt;
     {
         u32 c = o->capacity;
-        if (o->items) { __destroy_new_array(o->items, __dt__7TileSetFv); o->items = 0; }
-        if (c) o->items = (E *)__construct_new_array(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), __ct__1DFv, __dt__7TileSetFv, 0x2c0, c);
+        if (o->items) { __destroy_new_array(o->items, __dt__15DirtPlumeEffectFv); o->items = 0; }
+        if (c) o->items = (E *)__construct_new_array(fn_80268b30(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), __ct__15DirtPlumeEffectFv, __dt__15DirtPlumeEffectFv, 0x2c0, c);
     }
     {
         u32 c = o->capacity;

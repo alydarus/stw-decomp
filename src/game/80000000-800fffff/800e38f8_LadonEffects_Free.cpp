@@ -29,7 +29,7 @@ extern "C" void __destroy_new_array(void *, void *(*)(void *, s16));
 extern "C" void fn_80268d78(void *);
 extern "C" void SpriteManager_Free(void *, int);
 extern "C" void *__dt__7EmitterFv(void *, s16);
-extern "C" void *__dt__13Page_80074914Fv(void *, s16);
+extern "C" void *__dt__10SpritePageFv(void *, s16);
 
 /* Hands every entry's id at +0x4 to SpriteManager_Free on the table at 0x8038b774. */
 static inline void x20_i1(S800e38f8 *o) {
@@ -51,11 +51,11 @@ extern "C" void LadonEffects_Free(S800e38f8 *o) {
     }
     x20_i1(o);
     if (o->x20) {
-        __destroy_new_array(o->x20, __dt__13Page_80074914Fv);
+        __destroy_new_array(o->x20, __dt__10SpritePageFv);
         o->x20 = 0;
     }
     if (o->x28) {
-        __destroy_new_array(o->x28, __dt__13Page_80074914Fv);
+        __destroy_new_array(o->x28, __dt__10SpritePageFv);
         o->x28 = 0;
     }
     if (o->x24) {

@@ -22,7 +22,7 @@ static const char *pixelFormatName[18] = {
 inline void *operator new(size_t s) { return fn_80268b30(s, D_8032e410, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
 struct Vec4 { char d[0x10]; Vec4(); };
-struct Elem_80189a2c { char d[0x6c]; Elem_80189a2c(); };
+struct WeaponTrailPathPart { char d[0x6c]; WeaponTrailPathPart(); };
 struct E1 { E1() {} };
 struct WeaponTrail {
     Vec4 a[0x28];
@@ -31,10 +31,10 @@ struct WeaponTrail {
     struct FB { F8 f; FB() { f.c = 0; } } f50c;
     int x510;
     char p514[8];
-    Elem_80189a2c c[0xc];
+    WeaponTrailPathPart c[0xc];
     int xa2c;
     char pa30[8];
-    Elem_80189a2c d[0xc];
+    WeaponTrailPathPart d[0xc];
     int xf48;
     char pf4c[8];
     E1 *xf54;

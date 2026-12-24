@@ -8,8 +8,8 @@ typedef struct S802443a0 {
     void *x14;
 } S802443a0;
 #include "match/camera.h"
-void Hit__5FlashFPC4Vec4(char *a, const CameraEye *eye);
+void QueueSprites__15DirtPlumeEffectFPC4Vec4(char *a, const CameraEye *eye);
 void fn_802443a0(S802443a0 *p) {
     s32 i;
-    for (i = 0; i < p->xc; i++) Hit__5FlashFPC4Vec4(((char **)p->x14)[i], &D_803849c8.eye);
+    for (i = 0; i < p->xc; i++) QueueSprites__15DirtPlumeEffectFPC4Vec4(((char **)p->x14)[i], &D_803849c8.eye);
 }

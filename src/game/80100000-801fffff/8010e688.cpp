@@ -272,14 +272,14 @@ extern "C" void fn_80115240(LineIterator *, LineList *);
 extern "C" void fn_80123060(LineIterator *, const LineIterator *);
 extern "C" void fn_801123e8(LineIterator *, LineList *);
 extern "C" void fn_80112424(LineIterator *);
-extern "C" void begin__10ActionListCFv(WidgetIterator *, WidgetList *);
-extern "C" void __ct__14ActionIteratorFRC14ActionIterator(WidgetIterator *, const WidgetIterator *);
-extern "C" void end__10ActionListCFv(WidgetIterator *, WidgetList *);
-extern "C" void __pp__14ActionIteratorFv(WidgetIterator *);
+extern "C" void Begin__10WidgetListCFv(WidgetIterator *, WidgetList *);
+extern "C" void __ct__14WidgetIteratorFRC14WidgetIterator(WidgetIterator *, const WidgetIterator *);
+extern "C" void End__10WidgetListCFv(WidgetIterator *, WidgetList *);
+extern "C" void __pp__14WidgetIteratorFv(WidgetIterator *);
 
 extern "C" unsigned char FUN_8010c1ec(Script *, Action **, const StringList *, int);
-extern "C" Action **fn_80111704__12Blk_80111a94Fv(ActionList *);
-template <class T> struct Pool_80111b1c { T *alloc(const T &v); };    /* written out at 80111b1c */
+extern "C" Action **NewItem__10ActionListFv(ActionList *);
+template <class T> struct ActionPtrList { T *alloc(const T &v); };    /* written out at 80111b1c */
 extern "C" void fn_80112214(Menu *, Widget *);
 extern "C" Frame *fn_80112204(Frame *, Texture *, int, int);
 struct S8;    /* the 8 bytes of a Frame */
@@ -443,11 +443,11 @@ extern "C" int FUN_8010e688(Script *script)
                                 unsigned short k = word;
                                 Items **items = fn_8011f94c(&script->items, chunkidx(words, k));
                                 if (items) {
-                                    begin__10ActionListCFv(&firstMember, &(*items)->widgets);
-                                    __ct__14ActionIteratorFRC14ActionIterator(&member, &firstMember);
-                                    while (end__10ActionListCFv(&endMember, &(*items)->widgets), member.widget != endMember.widget) {
+                                    Begin__10WidgetListCFv(&firstMember, &(*items)->widgets);
+                                    __ct__14WidgetIteratorFRC14WidgetIterator(&member, &firstMember);
+                                    while (End__10WidgetListCFv(&endMember, &(*items)->widgets), member.widget != endMember.widget) {
                                         fn_80112214(menu, *member.widget);
-                                        __pp__14ActionIteratorFv(&member);
+                                        __pp__14WidgetIteratorFv(&member);
                                     }
                                 } else {
                                     Widget **widget = fn_8011fab4(&script->widgets, chunkidx(words, k));
@@ -1070,13 +1070,13 @@ extern "C" int FUN_8010e688(Script *script)
                                     __dt__10UNI_STRINGFv(&text, -1);
                                     return 0;
                                 }
-                                ((Pool_80111b1c<int> *)&actions->list)->alloc(*(const int *)action);
+                                ((ActionPtrList<int> *)&actions->list)->alloc(*(const int *)action);
                             }
                         } else {
                             __dt__10UNI_STRINGFv(&text, -1);
                             return 0;
                         }
-                    } else if (FUN_8010c1ec(script, fn_80111704__12Blk_80111a94Fv(script->actionList), words, 0) == 0) {
+                    } else if (FUN_8010c1ec(script, NewItem__10ActionListFv(script->actionList), words, 0) == 0) {
                         __dt__10UNI_STRINGFv(&text, -1);
                         return 0;
                     }

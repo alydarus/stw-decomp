@@ -39,7 +39,7 @@ template <class T> struct Array {
 };
 /* sixteen of these lie in one picture */
 struct SpriteId { int picture; u16 page; u16 cell; };
-struct Page_80074914 : SpriteId { Page_80074914(); ~Page_80074914(); };
+struct SpritePage : SpriteId { SpritePage(); ~SpritePage(); };
 struct SpriteStoreGroup {
     u32 key;
     int sprites;
@@ -47,7 +47,7 @@ struct SpriteStoreGroup {
     int used;
     int x10;
     Array<u32> pageNumber;
-    Array<Page_80074914> sprite;
+    Array<SpritePage> sprite;
     Array<u8> flags;
     SpriteStoreGroup();
     ~SpriteStoreGroup();
@@ -57,10 +57,10 @@ struct NeedList {
     int count;
     Need *need;
 };
-struct SpriteList { void reserve(int n); void Add(Page_80074914 *s); };
+struct SpriteList { void reserve(int n); void Add(SpritePage *s); };
 extern char pictures_8038b774[];
 extern "C" {
-void SpriteManager_NewKeySet(void *, Page_80074914 *);
+void SpriteManager_NewKeySet(void *, SpritePage *);
 void Set__8ItemListFii(void *, u16, u32);
 }
 struct SpriteStore {
@@ -72,7 +72,7 @@ struct SpriteStore {
     void Fill(const NeedList &list);
 };
 inline void SpriteStore::LoadPage(int i, int j, u32 key, int &n, const NeedList &list) {
-    Page_80074914 *s = &group.item[i].sprite.item[j * 16];
+    SpritePage *s = &group.item[i].sprite.item[j * 16];
     SpriteManager_NewKeySet(pictures_8038b774, s);
     all.Add(s);
     group.item[i].pageNumber.item[j] = s->page;

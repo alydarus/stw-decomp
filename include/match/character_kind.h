@@ -53,7 +53,7 @@ typedef struct {
     Colour colour;
     u8 x10;    /* set once value and list are filled in */
     Mtx44 matrix;
-} Entry_800640a4;
+} StaticModelInstance;
 
 /* the kinds with one character and LOD meshes, constructor 80097b68, vtable 0x8031b168; base part of Crassus and Beowulf */
 typedef struct {
@@ -63,7 +63,7 @@ typedef struct {
     int type, group;
     FaceSet face;
     void *character;
-} Kind_8031B168;
+} SingleCharacterKind;
 
 typedef struct {    /* CT_THE_SPARTAN, vtable 0x8031b098, constructor 800910f0 */
     CharacterKind base;
@@ -75,7 +75,7 @@ typedef struct {    /* CT_THE_SPARTAN, vtable 0x8031b098, constructor 800910f0 *
     u8 gloss, face_animated;
     FaceSet face;
     char x58a8[8];
-    Entry_800640a4 items[8];
+    StaticModelInstance items[8];
     char p5b50[0x10];
     void *colour_entry;   /* 80091bb4 */
 } TheSpartanKind;
@@ -88,20 +88,20 @@ typedef struct {    /* CT_NEMESIS, vtable 0x8031b6b0 */
     int type;
     ModelSet spear;
     u8 show_item;
-    Entry_800640a4 item;
+    StaticModelInstance item;
 } NemesisKind;
 
 typedef struct {    /* CT_CRASSUS, vtable 0x8031b648 */
-    Kind_8031B168 single;
+    SingleCharacterKind single;
     ModelSet shield, sword;
     u8 show_item;
-    Entry_800640a4 item;
+    StaticModelInstance item;
 } CrassusKind;
 
 typedef struct {    /* CT_BEOWULF, vtable 0x8031b5e0 */
-    Kind_8031B168 single;
+    SingleCharacterKind single;
     ModelSet axe;
-    Entry_800640a4 item;
+    StaticModelInstance item;
     u8 show_item;
 } BeowulfKind;
 
@@ -110,7 +110,7 @@ typedef struct {    /* every type without a class of its own, vtable 0x8031b578 
     int x54;
     CharacterList list;
     int type, group;
-} Kind_8031B578;
+} DefaultKind;
 
 typedef struct {    /* CT_HYDRA*, vtable 0x8031b4a8 */
     CharacterKind base;
@@ -167,7 +167,7 @@ typedef struct {    /* CT_ARES, vtable 0x8031b238 */
     int type;
     u8 count;
     u8 glow_on;
-    Entry_800640a4 glow;
+    StaticModelInstance glow;
 } AresKind;
 
 typedef struct {    /* CT_TALOS, vtable 0x8031b1d0 */

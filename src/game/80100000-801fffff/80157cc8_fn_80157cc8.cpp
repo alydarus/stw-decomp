@@ -50,10 +50,10 @@ u8 fn_8015b440(u32 group);
 }
 static inline f32 LeastVolume(u32 group) { return D_803a9268[group]; }
 static inline void SetPlace(u32 group, const Vec4 &pos) { D_803a90bc[group] = pos; }
-struct C_80324f6c : Effect {    /* vtable 0x80324F6C */
+struct EffectF1 : Effect {    /* vtable 0x80324F6C */
     Entry *entry;
 };
-extern "C" void fn_80157cc8(C_80324f6c *o, const Vec4 &pos, void *owner) {
+extern "C" void fn_80157cc8(EffectF1 *o, const Vec4 &pos, void *owner) {
     if (o->entry) {
         u8 set = 0;
         if (!fn_8015b128(o->entry->group) && !fn_8015b440(o->entry->group)) {

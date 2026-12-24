@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 
 struct Sound;
-struct Entity_8033ACB8 {
+struct Ent_DESTRUCTABLE {
     void *vtable;
     char pad[0xa0 - 4];
     struct Sound *sound;
@@ -13,10 +13,10 @@ struct Entity_8033ACB8 {
 
 extern char D_8033ACB8[];
 void FxHandle_stop(struct Sound *);
-void __dt__15Entity_8033AA88Fv(void *, s16);
+void __dt__14HittableObjectFv(void *, s16);
 void fn_80268d78(void *);
 
-struct Entity_8033ACB8 *fn_8022a518(struct Entity_8033ACB8 *entity, s16 release) {
+struct Ent_DESTRUCTABLE *fn_8022a518(struct Ent_DESTRUCTABLE *entity, s16 release) {
     if (entity) {
         entity->vtable = D_8033ACB8;
         if (entity->sound) {
@@ -24,7 +24,7 @@ struct Entity_8033ACB8 *fn_8022a518(struct Entity_8033ACB8 *entity, s16 release)
             fn_80268d78(entity->sound);
             entity->sound = NULL;
         }
-        __dt__15Entity_8033AA88Fv(entity, 0);
+        __dt__14HittableObjectFv(entity, 0);
         if (release > 0) fn_80268d78(entity);
     }
     return entity;

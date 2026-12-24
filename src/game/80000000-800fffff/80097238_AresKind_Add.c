@@ -7,7 +7,7 @@ extern Band *sda_m62a8;
 extern float sda2_m6c88;
 extern char D_803c6124[];
 extern void CharacterKind_GetScale(AresKind *, int, float *);
-extern void Reset__4BandFv(Band *);
+extern void Reset__4AresFv(Band *);
 extern void Character_AttachToKind(void *, AresKind *, int, f32 *, float);
 extern void WeaponTrails_SetCharacterColour(void *, void *, int);
 void AresKind_Add(AresKind *o, void *character) {
@@ -24,7 +24,7 @@ void AresKind_Add(AresKind *o, void *character) {
     CharacterKind_GetScale(o, o->type, &scale);
     band = sda_m62a8;
     if (band->leader == 0) {
-        Reset__4BandFv(band);
+        Reset__4AresFv(band);
         band->leader = character;
     }
     if (character == sda_m62a8->leader) scale = sda2_m6c88;

@@ -3,7 +3,7 @@
 //CPP
 #include "match/ctx.h"
 
-struct Elem_801bcf08 { Elem_801bcf08(); f32 m[16]; };
+struct Matrix44 { Matrix44(); f32 m[16]; };
 typedef struct { f32 m[12]; } M3;
 typedef struct { u8 b, a, w; } Blend;
 typedef struct {
@@ -26,11 +26,11 @@ typedef union { u8 u8; u16 u16; u32 u32; f32 f32; } WG;
 typedef struct { char p0[0x115]; u8 x115; } Opt;
 extern "C" {
 extern Opt D_803a64dc;
-extern Elem_801bcf08 D_803848a8;
+extern Matrix44 D_803848a8;
 extern char D_80338aa0[];
 extern int sda_m744c;
 extern void *sda_m743c;
-extern void __ct__13Elem_801bcf08Fv(void);
+extern void __ct__8Matrix44Fv(void);
 extern int fn_802c3060(void *, void (*)(void), void *, int, int);
 extern void RenderState_apply(void *);
 extern void RenderState_SetTevMode(int);
@@ -45,7 +45,7 @@ extern void GXFlush(void);
 extern void PSMTXConcat(void *, void *, void *);
 extern void GXLoadPosMtxImm(void *, int);
 extern void GXLoadNrmMtxImm(void *, int);
-extern void fn_8020a18c(Mesh *, Elem_801bcf08 *, u8);
+extern void fn_8020a18c(Mesh *, Matrix44 *, u8);
 }
 
 static inline void settex(int t) {
@@ -83,7 +83,7 @@ static inline void setup(Mesh *o, u8 tex) {
     GXFlush();
 }
 static inline void calldl(u32 a, u32 s) { W.u8 = 0x40; W.u32 = a; W.u32 = s; }
-static inline void draw(Mesh *o, Elem_801bcf08 *m, u8 sel, M3 *buf) {
+static inline void draw(Mesh *o, Matrix44 *m, u8 sel, M3 *buf) {
     if (!D_803a64dc.x115) {
         int n = sel ? o->n1 : o->n0;
         int i;
@@ -100,19 +100,19 @@ static inline void draw(Mesh *o, Elem_801bcf08 *m, u8 sel, M3 *buf) {
 }
 
 /* 8020a9b8: draw a skinned mesh: optional blended bone matrices, vertex format setup, per-group matrix loads + display lists */
-extern "C" void fn_8020a9b8(Mesh *o, Elem_801bcf08 *__restrict src, u8 tex, u8 sel)
+extern "C" void fn_8020a9b8(Mesh *o, Matrix44 *__restrict src, u8 tex, u8 sel)
 {
     M3 b2;
     M3 b1;
 
     if (o->nblend) {
         int i;
-        Elem_801bcf08 mats[64];
+        Matrix44 mats[64];
         for (i = 0; i < o->nbase; i++) mats[i] = src[i];
         for (i = 0; i < o->nblend; i++) {
-            Elem_801bcf08 *b = &src[o->bl[i].b];
-            Elem_801bcf08 *d = &mats[o->nbase + i];
-            Elem_801bcf08 *a = &src[o->bl[i].a];
+            Matrix44 *b = &src[o->bl[i].b];
+            Matrix44 *d = &mats[o->nbase + i];
+            Matrix44 *a = &src[o->bl[i].a];
             f32 w = 0.003921569f * (f32)o->bl[i].w;
             f32 v = 1.0f - w;
             d->m[0] = w * b->m[0] + v * a->m[0];

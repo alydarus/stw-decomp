@@ -511,11 +511,11 @@ struct EmitterAc {
     char p98[0x14];
     EmitterAc();
 };
-struct Link {
+struct FxHandle {
     int x0, x4;
     u8 x8 : 1;
     int xc;
-    Link();
+    FxHandle();
 };
 struct Emitters {
     char p0[0x34];
@@ -524,21 +524,21 @@ struct Emitters {
     Emitter54 xe8[100];
     Elem_80161d00 x21b8[30];
     EmitterAc x26e0[81];
-    Link x5d4c[30];
-    Link x5f2c[30];
+    FxHandle x5d4c[30];
+    FxHandle x5f2c[30];
     char p610c[0x6184 - 0x610c];
 };
 
-struct Elem_80161c44 {
+struct SoundEventSlot {
     u8 x0;
     int x4, x8;
     u16 xc;
-    Elem_80161c44();
+    SoundEventSlot();
 };
 struct Music {
     Table<SoundA> a;
     Table<SoundC> c;
-    Elem_80161c44 x10[0x90];
+    SoundEventSlot x10[0x90];
     int x910, x914;
     Music() : a(0x90, 1), c(0x90, 1)
     {
@@ -547,12 +547,12 @@ struct Music {
     }
 };
 
-struct Fade {
+struct VolumeFade {
     u8 on;
     int ch;
     u32 steps;
     f32 target;
-    Fade();
+    VolumeFade();
 };
 
 struct ItemJ;
@@ -560,33 +560,33 @@ struct ItemK;
 struct ItemL;
 struct ItemM;
 struct ItemN;
-struct Elem_801609ac {
+struct SoundDef3D {
     List< Node<ItemJ> > x0;
     char p8[0x30];
-    Elem_801609ac();
+    SoundDef3D();
 };
-struct Elem_80160958 {
+struct SoundDef2D {
     List< Node<ItemK> > x0;
     char p8[0x24];
-    Elem_80160958();
+    SoundDef2D();
 };
-struct Elem_80160830 {
+struct SoundTrigger {
     char p0[8];
     List< Node<ItemL> > x8;
     char p10[0x34];
-    Elem_80160830();
+    SoundTrigger();
 };
-struct Elem_801607d8 {
+struct SoundTrigger2D {
     int x0;
     List< Node<ItemM> > x4;
     char pc[0x28];
-    Elem_801607d8();
+    SoundTrigger2D();
 };
-struct Elem_80160778 {
+struct MusicTrack {
     char p0[8];
     List< Node<ItemN> > x8;
     char p10[0x20];
-    Elem_80160778();
+    MusicTrack();
 };
 
 static H16 sda_m6e80(0x7fff);
@@ -641,10 +641,10 @@ Music D_803af484;
 char D_803afd9c[0x58];
 char D_803afdf4[0x14];
 char D_803afe08[0x28];
-Fade D_803afe30[2];
+VolumeFade D_803afe30[2];
 List< Node<ItemI> > sda_m6c90;
-Elem_801609ac D_803afe68[400];
-Elem_80160958 D_803b55f4[50];
-Elem_80160830 D_803b5e98[580];
-Elem_801607d8 D_803bf8b4[100];
-Elem_80160778 D_803c0d10[70];
+SoundDef3D D_803afe68[400];
+SoundDef2D D_803b55f4[50];
+SoundTrigger D_803b5e98[580];
+SoundTrigger2D D_803bf8b4[100];
+MusicTrack D_803c0d10[70];

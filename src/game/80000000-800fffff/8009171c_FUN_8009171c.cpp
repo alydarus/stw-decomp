@@ -2,10 +2,10 @@
 //CPP
 #include "match/ctx.h"
 
-struct Entry_800640a4 { char p0[0x54]; Entry_800640a4(); ~Entry_800640a4(); };    /* 0x80064100, 0x800640a4 */
+struct StaticModelInstance { char p0[0x54]; StaticModelInstance(); ~StaticModelInstance(); };    /* 0x80064100, 0x800640a4 */
 struct ItemList {
     int x0, x4;
-    Entry_800640a4 item[8];
+    StaticModelInstance item[8];
     ItemList();
 };
 ItemList::ItemList() { x0 = 0; }

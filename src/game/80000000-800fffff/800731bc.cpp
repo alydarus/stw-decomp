@@ -65,9 +65,9 @@ struct Vec4 {
     char p0[0x10];
     Vec4();
 };
-struct Hud {                        /* 0x800bdf20 */
+struct ScoreDisplay {                        /* 0x800bdf20 */
     char p0[0xd0];
-    Hud();
+    ScoreDisplay();
 };
 struct RingTimer { char p0[0x44]; RingTimer(); };       /* 0x800c4ce8 */
 struct PowerBars { char p0[0x3c]; PowerBars(); };       /* 0x800c248c */
@@ -80,7 +80,7 @@ struct TextPair { char p0[0x14]; TextPair(); };     /* 0x800d0e98 */
 struct Banner { char p0[0x10]; Banner(); };     /* 0x800d1324 */
 struct RoundTimer { char p0[0x10]; RoundTimer(); };     /* 0x800c6084 */
 /* the screen shown over the game */
-struct UserInterface : Hud {
+struct UserInterface : ScoreDisplay {
     RingTimer x0d0;
     Vec4 gauge[4];
     char p154[0x188 - 0x154];

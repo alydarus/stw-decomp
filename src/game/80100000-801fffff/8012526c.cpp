@@ -13,17 +13,17 @@ struct M : MP {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
     }
 };
-struct B_80316cc4 {
+struct StaticModel {
     int x0;
     int x4;
-    B_80316cc4() : x0(0) {}
+    StaticModel() : x0(0) {}
     virtual void f();
 };
-struct D_80316cd0 : B_80316cc4 {
+struct StaticModelInstance : StaticModel {
     u8 c[4];
     u8 x10;
     MP m;
-    D_80316cd0() {
+    StaticModelInstance() {
         static M id;
         m = id;
         x10 = 0;
@@ -35,9 +35,9 @@ struct D_80316cd0 : B_80316cc4 {
     virtual void f();
 };
 struct O_8012526c {
-    D_80316cd0 a;
+    StaticModelInstance a;
     char p54[8];
-    D_80316cd0 b;
+    StaticModelInstance b;
     int xb0;
     int xb4;
     F8 fb8;

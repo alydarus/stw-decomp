@@ -36,16 +36,16 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct A { virtual ~A(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1_8032d288 : B {
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct Ent_CAPACITOR : EntityInterface {
     int m14;
     int m18;
     int m1c;
     int m20;
     int m24;
-    L1_8032d288() { m14 = 1; m18 = 1; m1c = 0; m20 = 3; m24 = 0; }
-    virtual ~L1_8032d288();
+    Ent_CAPACITOR() { m14 = 1; m18 = 1; m1c = 0; m20 = 3; m24 = 0; }
+    virtual ~Ent_CAPACITOR();
 };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
@@ -58,11 +58,11 @@ struct Record {
     int x3c;
     int x40;
 };
-extern "C" L1_8032d288 *fn_8026a6b0(char *self, Record **argp) {
+extern "C" Ent_CAPACITOR *fn_8026a6b0(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L1_8032d288 *o = new (p) L1_8032d288;
+    Ent_CAPACITOR *o = new (p) Ent_CAPACITOR;
     fn_80175cf8(o, s->x38, s->x40, s->x3c);
     return o;
 }

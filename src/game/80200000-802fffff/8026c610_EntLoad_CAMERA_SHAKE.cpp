@@ -36,12 +36,12 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct A { virtual ~A(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1_8032b530 : B {
-    L1_8032b530() { }
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct Ent_CAMERA_SHAKE : EntityInterface {
+    Ent_CAMERA_SHAKE() { }
     char padz[8];
-    virtual ~L1_8032b530();
+    virtual ~Ent_CAMERA_SHAKE();
 };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
@@ -53,11 +53,11 @@ struct Record {
     float x38;
     float x3c;
 };
-extern "C" L1_8032b530 *fn_8026c610(char *self, Record **argp) {
+extern "C" Ent_CAMERA_SHAKE *fn_8026c610(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(28, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L1_8032b530 *o = new (p) L1_8032b530;
+    Ent_CAMERA_SHAKE *o = new (p) Ent_CAMERA_SHAKE;
     fn_801711ac(o, s->x38, s->x3c);
     return o;
 }

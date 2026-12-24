@@ -10,12 +10,12 @@ typedef struct ItemPool {
     Item **list;
 } ItemPool;
 typedef struct World_m69c0 { char p0[0x94]; ItemPool pool; } World_m69c0;
-typedef struct Effect_801F7218 { char p0[0x40]; int handle; } Effect_801F7218;
+typedef struct SejanusBomb { char p0[0x40]; int handle; } SejanusBomb;
 
 extern World_m69c0 *sda13_m69c0;
 void fn_80210da0(ItemPool *, int *);
 
-void Effect_801F7218_stop(Effect_801F7218 *effect) {
+void Effect_801F7218_stop(SejanusBomb *effect) {
     if (effect->handle != -1) {
         fn_80210da0(&sda13_m69c0->pool, &effect->handle);
     }

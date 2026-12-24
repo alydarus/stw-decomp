@@ -36,23 +36,23 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct D_8014904c { char pad0[0x358]; D_8014904c(); };
-extern D_8014904c *sda13_g;
+struct HydraHeads { char pad0[0x358]; HydraHeads(); };
+extern HydraHeads *sda13_g;
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void init__10D_8014904cFv(D_8014904c *);
-extern "C" void fn_80149a54(D_8014904c *, int, int);
+extern "C" void Reset__10HydraHeadsFv(HydraHeads *);
+extern "C" void fn_80149a54(HydraHeads *, int, int);
 struct Record {
     char p0[0x38];
     int x38[7];
 };
-extern "C" D_8014904c *fn_8026cf54(char *self, Record **argp) {
-    D_8014904c *g; Record *s; int i;
+extern "C" HydraHeads *fn_8026cf54(char *self, Record **argp) {
+    HydraHeads *g; Record *s; int i;
     s = *argp;
     if (sda13_g == 0) {
-        sda13_g = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8014904c;
-        init__10D_8014904cFv(sda13_g);
+        sda13_g = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) HydraHeads;
+        Reset__10HydraHeadsFv(sda13_g);
     }
     g = sda13_g;
     for (i = 0; i < 7; i++) fn_80149a54(g, i, s->x38[i]);

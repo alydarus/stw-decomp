@@ -10,20 +10,20 @@ inline void operator delete(void *p) { fn_80268d78(p); }
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned short u16;
 /* destructor 80014400 */
-struct Item_80014400 {
+struct CharacterRef {
     int x0, x4;
-    ~Item_80014400();
+    ~CharacterRef();
 };
 /* vtable 80316cf0 */
-struct Entity {
+struct EntityInterface {
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
     virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
     virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
-    virtual ~Entity() {
+    virtual ~EntityInterface() {
         x8 = 0;
         xc = 0;
     }
@@ -31,18 +31,18 @@ struct Entity {
     int x8, xc;
 };
 /* vtable 80311d24 */
-struct Order : Entity {
+struct Order : EntityInterface {
     virtual ~Order() {}
 };
 /* vtable 803145bc */
-struct Order_803145bc : Order {
-    virtual void Trigger(Entity *who);    /* 0x8002eb34 */
-    virtual ~Order_803145bc() {}
+struct CharacterOrder : Order {
+    virtual void Trigger(EntityInterface *who);    /* 0x8002eb34 */
+    virtual ~CharacterOrder() {}
 };
 /* vtable 80311e94 */
-struct Ent_COMPOSITE_HEALTH : Order_803145bc {
+struct Ent_COMPOSITE_HEALTH : CharacterOrder {
     char p10[0x68 - 0x10];
-    Item_80014400 items[5];
+    CharacterRef items[5];
     virtual ~Ent_COMPOSITE_HEALTH();
 };
 Ent_COMPOSITE_HEALTH::~Ent_COMPOSITE_HEALTH() {}

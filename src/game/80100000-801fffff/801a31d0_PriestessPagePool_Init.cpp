@@ -2,7 +2,7 @@
 // AI-generated. Clean rewrite of the catalogued source: no `volatile` struct and no pool padding strings.
 // Builds count = n * 8 entries, a used-bit byte array and 16 sub-entries per entry (id/kind copied, sub = j).
 // GC 801a33b4..dc materialises the temporary at stack +8/+0xc/+0xe and copies its three fields to the next element.
-// 80078a88 clears the first word and sub-index, and FUN_80074914 receives the element and signed deletion flag.
+// 80078a88 clears the first word and sub-index, and SpritePage_dtor receives the element and signed deletion flag.
 // The catalogue also uses init__1OFUs at 80243918. This entry uses its address for external linkage.
 // GC 801a3238/4c supplies the allocation label at D_80300d30 + 0x180, as in 801a3474.
 #include "match/ctx.h"
@@ -11,8 +11,8 @@
 extern "C" const char D_8032ea10[];
 extern "C" const char D_80300d30[];
 extern "C" char D_8038b774[];
-extern "C" void __ct__13Page_80074914Fv(void *, int);
-extern "C" void *__dt__13Page_80074914Fv(void *, s16);
+extern "C" void __ct__10SpritePageFv(void *, int);
+extern "C" void *__dt__10SpritePageFv(void *, s16);
 extern "C" void *fn_80268b30(u32 size, const char *file, const char *name, int line, u32 align);
 extern "C" void fn_80268d78(void *p);
 
@@ -28,8 +28,8 @@ extern "C" void SpriteManager_NewKeySet(void *src, Entry *out);
 struct EntryArray {
     Entry *p;
     void set(u32 n) {
-        if (p) { __destroy_new_array(p, (void *)__dt__13Page_80074914Fv); p = 0; }
-        if (n) p = (Entry *)__construct_new_array(Alloc(n * 8 + 0x10), (void *)__ct__13Page_80074914Fv, (void *)__dt__13Page_80074914Fv, 8, n);
+        if (p) { __destroy_new_array(p, (void *)__dt__10SpritePageFv); p = 0; }
+        if (n) p = (Entry *)__construct_new_array(Alloc(n * 8 + 0x10), (void *)__ct__10SpritePageFv, (void *)__dt__10SpritePageFv, 8, n);
     }
 };
 struct ByteArray {

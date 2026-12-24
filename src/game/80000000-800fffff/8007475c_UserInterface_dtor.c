@@ -16,14 +16,14 @@ typedef struct UserInterface {
     char x1c44[0x1c54 - 0x1c44];
     char x1c54[4];
 } UserInterface;
-extern char __dt__15Object_800d874cFv[];
+extern char __dt__9RadarSlotFv[];
 void Free__9PageArrayFv(char *);
 void __dt__5ScoreFv(char *, s32);
 void __dt__4PageFv(char *, s32);
 void fn_800c3194(char *, s32);
 void fn_800c4cf4(char *, s32);
 void RoundTimer_dtor(char *, s32);
-void __dt__17TextLine_800c8f80Fv(char *, s32);
+void __dt__16StopwatchDisplayFv(char *, s32);
 void __dt__8TextListFv(char *, s32);
 void __dt__5ListsFv(char *, s32);
 void fn_80268d78(UserInterface *);
@@ -39,11 +39,11 @@ UserInterface *UserInterface_dtor(UserInterface *ui, s16 del) {
         RoundTimer_dtor(ui->x1c44, -1);
         __dt__8TextListFv(ui->xcd4, -1);
         __dt__5ListsFv(ui->xcbc, -1);
-        __dt__17TextLine_800c8f80Fv(ui->xca0, -1);
+        __dt__16StopwatchDisplayFv(ui->xca0, -1);
         if (ui->x1f8 != 0) {
             lines = ui->x200[0];
             if (lines != 0) {
-                __destroy_arr(lines, __dt__15Object_800d874cFv, 0x68, 0x1a);
+                __destroy_arr(lines, __dt__9RadarSlotFv, 0x68, 0x1a);
             }
         }
         fn_800c3194(ui->x1c4, -1);

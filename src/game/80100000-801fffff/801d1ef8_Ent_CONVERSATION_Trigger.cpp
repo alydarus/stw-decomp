@@ -28,11 +28,11 @@ struct Entity {
     u16 x10;
     Bits flags12;
 };
-struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
+struct UpdateListEntity : Entity {    /* vtable 0x8031B858 */
     int x14, x18;
     u8 x1c;
 };
-struct VoiceOver : Entity_8031B858 {    /* vtable 0x803307F8; the same class as in 0x801d1590 */
+struct VoiceOver : UpdateListEntity {    /* vtable 0x803307F8; the same class as in 0x801d1590 */
     u32 next;    /* number of the entity that goes on after it, or 0 */
 };
 /* goes through a chain of voice-overs; first starts the chain, current advances and last is triggered at the end */

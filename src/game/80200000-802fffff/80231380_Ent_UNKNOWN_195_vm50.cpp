@@ -34,11 +34,11 @@ struct Entity {
     u8 x12;
 };
 /* vtable 0x8031b858 */
-struct Entity_8031B858 : Entity {
+struct UpdateListEntity : Entity {
     virtual void Update();                  /* +0x120 */
     virtual void Added();                   /* +0x124 */
     virtual void Removed();                 /* +0x128 */
-    Entity_8031B858 *prev, *next;
+    UpdateListEntity *prev, *next;
     u8 active;
 };
 /* what a character is doing; vtable 0x80311d24 */
@@ -85,7 +85,7 @@ struct RigidBodies {
 };
 extern "C" RigidBodies D_8038d280;
 /* vtable 0x8033bbdc */
-struct Lever : Entity_8031B858 {
+struct Lever : UpdateListEntity {
     char p20[0x28 - 0x20];
     Order *order;
     Entity *user;

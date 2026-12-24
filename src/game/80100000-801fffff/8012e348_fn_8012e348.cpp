@@ -47,8 +47,8 @@ struct BlockModule {
 extern "C" {
 extern Clock D_80360434;
 void fn_8012ef50(BlockModule *b, f32 least);
-void Stop__11BlockModuleFv(BlockModule *b);
-void Face__11BlockModuleFP9Character(BlockModule *b, Character *foe);
+void choose_state__11BlockModuleFv(BlockModule *b);
+void break_off_attack__11BlockModuleFP9Character(BlockModule *b, Character *foe);
 }
 
 extern "C" void fn_8012e348(BlockModule *b, Character *foe)
@@ -81,8 +81,8 @@ extern "C" void fn_8012e348(BlockModule *b, Character *foe)
     if (b->block_time_left < 1.0f) {
         b->block_time_left += 1.0f;
     }
-    Stop__11BlockModuleFv(b);
+    choose_state__11BlockModuleFv(b);
     if (b->owner->health.stats->flags79.b5 && !b->owner->flags235.b4) {
-        Face__11BlockModuleFP9Character(b, foe);
+        break_off_attack__11BlockModuleFP9Character(b, foe);
     }
 }

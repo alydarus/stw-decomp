@@ -36,19 +36,19 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct A { virtual ~A(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1 : B {
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct UpdateListEntity : EntityInterface {
     int m14, m18;
     unsigned char m1c;
-    L1() { m1c = 0; m18 = 0; m14 = 0; }
-    virtual ~L1();
+    UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
+    virtual ~UpdateListEntity();
 };
-struct L2_8032cbb0 : L1 {
+struct Ent_REMOVER : UpdateListEntity {
     int m20;
     float m24;
-    L2_8032cbb0() { m20 = 0; m24 = 0.0f; }
-    virtual ~L2_8032cbb0();
+    Ent_REMOVER() { m20 = 0; m24 = 0.0f; }
+    virtual ~Ent_REMOVER();
 };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
@@ -59,11 +59,11 @@ struct Record {
     char p0[0x38];
     int x38;
 };
-extern "C" L2_8032cbb0 *fn_8026bf10(char *self, Record **argp) {
+extern "C" Ent_REMOVER *fn_8026bf10(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L2_8032cbb0 *o = new (p) L2_8032cbb0;
+    Ent_REMOVER *o = new (p) Ent_REMOVER;
     fn_80176c6c(o, s->x38);
     return o;
 }

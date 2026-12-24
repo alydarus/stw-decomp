@@ -78,7 +78,7 @@ f32 fabsf_ptr(f32 *v);
 f32 Rng_float(Rnd *r);
 void Activities_StartSteerBase_v1(ActivitySlot *a, const V4 *pos, s32 n, f32 f);
 void Activities_StartCombatReady(ActivitySlot *a);
-void Stop__10MoveModuleFv(O_80135e3c *o);
+void stop_moving__14SteeringHelperFv(O_80135e3c *o);
 void fn_80135e3c(O_80135e3c *o, Character *other);
 }
 
@@ -111,6 +111,6 @@ void fn_80135e3c(O_80135e3c *o, Character *other) {
         o->f65.b3 = 1;
         break;
     }
-    Stop__10MoveModuleFv(o);
+    stop_moving__14SteeringHelperFv(o);
     o->distanceSq = 0.0f;
 }

@@ -18,9 +18,9 @@ extern "C" char D_8031cb78[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_8031cb78, "GC_HW2_Release_Prefix.h", 56, 4); }
 /* "rigid body animation data" at the call in 800da324; constructor 800da9ec, no destructor */
-struct AnimData { int x0[25]; AnimData(); };
-struct Array { AnimData *p; int n; };
+struct RigidBodyClip { int x0[25]; RigidBodyClip(); };
+struct Array { RigidBodyClip *p; int n; };
 extern "C" void fn_800da978(Array *a, int n, const char *name) {
-    a->p = new AnimData[n];
+    a->p = new RigidBodyClip[n];
     a->n = n;
 }

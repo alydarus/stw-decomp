@@ -7,8 +7,8 @@
 
 typedef struct BeowulfKind BeowulfKind;
 
-void DrawShadow__13Kind_8031B168Fv(BeowulfKind *kind);
+void DrawShadow__19SingleCharacterKindFv(BeowulfKind *kind);
 
 void DrawShadow__11BeowulfKindFv(BeowulfKind *kind) {
-    DrawShadow__13Kind_8031B168Fv(kind);
+    DrawShadow__19SingleCharacterKindFv(kind);
 }

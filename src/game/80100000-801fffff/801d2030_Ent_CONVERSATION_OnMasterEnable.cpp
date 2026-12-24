@@ -4,7 +4,7 @@
 #include "include/entity_iface_803145bc.h"
 /* one of the four enable / update handlers of the conversation class (vtable 803306d8, see 801d1ef8 and 801d1ed0): when the
  * entity is switched off, the line that is playing (current, -1 = none) is stopped and slot +0x94 ends the conversation */
-struct Ent_CONVERSATION : Class_v80316cf0 {
+struct Ent_CONVERSATION : EntityInterface {
     int first;
     u32 last;
     u32 current;
@@ -17,6 +17,6 @@ void Ent_CONVERSATION_OnMasterEnable(Ent_CONVERSATION *p) {
     if (fn_80066434(p) == 0) {
         u32 current = p->current;
         if (current != 0xffffffff) fn_80174bd0(EntityManager_get_entity_mapped(D_8035B330, current));
-        p->vf094();
+        p->ResetState();
     }
 }

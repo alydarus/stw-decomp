@@ -25,7 +25,7 @@ struct V {
         return dx * dx + dy * dy + dz * dz;
     }
 };
-struct Pickup : Class_v80316cf0 {
+struct Pickup : EntityInterface {
     char p14[0x18 - 0x14];
     int kind;
     V position;
@@ -60,7 +60,7 @@ Pickup *PowerTacticalModule_pick_pickup(PowerTacticalModule *m)
         int k = u->kind;
         if ((k >= 7 && k <= 9) || (k >= 1 && k <= 3)) {
             if (u->age >= min_age) {
-                V *p = u->vf098();
+                V *p = u->GetPosition();
                 Character *l = m->base.tactical.base.host;
                 f32 d = p->dist2(l->pos.x, l->pos.y, l->pos.z);
                 if (d < best) {

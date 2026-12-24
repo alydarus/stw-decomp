@@ -3,10 +3,10 @@
 #include "match/ctx.h"
 typedef struct { char p[0x10]; unsigned count; } Playlist;
 /* Add is written out at 802674b4 */
-template <class T> struct Pool_802674b4 { T *Add(const T &item); };
+template <class T> struct MusicQueue { T *Add(const T &item); };
 extern "C" {
 extern char D_8044e3b4[], D_8044e394[];
-extern void Clear__12Blk_80267948Fv(void *);
+extern void Clear__10MusicQueueFv(void *);
 extern void fn_80006b18(void);
 extern unsigned DTKGetState(void);
 extern void DTKSetState(int);
@@ -16,9 +16,9 @@ extern void fn_80267888(void *, int);
 void fn_80266738(void) {
     Playlist *q;
     int z;
-    Clear__12Blk_80267948Fv(D_8044e3b4);
+    Clear__10MusicQueueFv(D_8044e3b4);
     z = 0;
-    ((Pool_802674b4<int> *)D_8044e3b4)->Add(z);
+    ((MusicQueue<int> *)D_8044e3b4)->Add(z);
     q = (Playlist *)D_8044e3b4;
     while (q->count != 0 && DTKGetState() != 0) {
         fn_80006b18();

@@ -5,7 +5,7 @@
      through a free inline taking a const React * (MWCC then keeps both loads). The repeated cleanup also occurs at 8003988c.
    - 80037158..64 calls vtable slot +0x108 of the victim with the fighter in r4; Xbox 00096468 calls the matching slot
      +0x100 (Xbox offsets are the GC ones minus 8). The victim's DOL vtable 0x8032e4c4 equals the entity base
-     0x80316cf0 in every slot it does not override, so the victim is declared as a subclass of Class_v80316cf0.
+     0x80316cf0 in every slot it does not override, so the victim is declared as a subclass of EntityInterface.
      The shared entity interface records the slot evidence: each slot is named by its offset and commented
      with the body the DOL installs there and the Xbox argument count (ret N). Only +0x108 is called here. The other direct calls use the exports of their reference objects.
    - Ent_BALLISTA3_IsEmpty is declared u8: its result is tested with clrlwi. at 80037140 (#14 ruling).
@@ -46,7 +46,7 @@ struct Fighter {
 /* The victim: entity subclass of DOL vtable 0x8032e4c4 (entity base 0x80316cf0 up to +0x11c, own slots from +0x120).
    Its +0x108 override 80190fb8 compares the argument with the entity held at this+0x194 -> +0x20 and passes it on to
    80191080. */
-struct Class_v8032e4c4 : Class_v80316cf0 {
+struct Class_v8032e4c4 : EntityInterface {
     u8 p14[0x138 - 0x14];
     V4 pos;
     char following[0x1a8 - 0x148];
@@ -153,7 +153,7 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
                 Order_UseBallista_UpdatePlayer(g);
             else
                 Order_UseBallista_UpdateAI(g);
-            if (Ent_BALLISTA3_IsEmpty(g->victim) || (g->fighter && !g->victim->vf108(g->fighter))) g->release();
+            if (Ent_BALLISTA3_IsEmpty(g->victim) || (g->fighter && !g->victim->CanUse(g->fighter))) g->release();
         } else {
             g->state = 1;
         }

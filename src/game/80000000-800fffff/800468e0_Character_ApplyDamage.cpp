@@ -38,7 +38,7 @@ extern "C" int Character_ApplyDamage(Ch *c, int amount, Ch *from, bool force) {
         Kill__9CharacterFP9Character(c, from);
         if (c->order_cur != c->order_next) {
             if (c->order_cur)
-                c->order_cur->vf134();
+                c->order_cur->OnOwnerKilled();
             c->set_order(c->order_next, 1);
         }
     } else if (before == 0 && !c->f233.f40) {

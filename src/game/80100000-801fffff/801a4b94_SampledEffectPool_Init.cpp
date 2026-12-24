@@ -32,15 +32,15 @@ struct Vec4 {
 };
 struct NameList { char p0[0x1c]; };
 /* one particle emitter */
-struct Emitter_801a5b70 {
+struct ParticleEmitter {
     char p0[0xec];
-    Emitter_801a5b70();
-    ~Emitter_801a5b70();
+    ParticleEmitter();
+    ~ParticleEmitter();
 };
-struct Item_80064450 {
+struct Box {
     Vec4 place;
     Vec4 speed;
-    Item_80064450();
+    Box();
     void Rest() {
         place = Vec4(0.0f, 0.0f, 0.0f);
         speed.Set(0.0f, 0.0f, 0.0f);
@@ -51,9 +51,9 @@ struct Rope {
     int count;
     int used;
     char pc[4];
-    Emitter_801a5b70 *emitter;
-    Item_80064450 *knot;
-    Emitter_801a5b70 **order;
+    ParticleEmitter *emitter;
+    Box *knot;
+    ParticleEmitter **order;
     NameList names;
     void *library;
     char *resource_config;
@@ -63,26 +63,26 @@ struct Rope {
             delete[] emitter;
             emitter = 0;
         }
-        if (n) emitter = new Emitter_801a5b70[n];
+        if (n) emitter = new ParticleEmitter[n];
     }
     void MakeOrder(u32 n) {
         if (order) {
             delete[] order;
             order = 0;
         }
-        if (n) order = new Emitter_801a5b70 *[n];
+        if (n) order = new ParticleEmitter *[n];
     }
     void MakeKnots(u32 n) {
         if (knot) {
             delete[] knot;
             knot = 0;
         }
-        if (n) knot = new Item_80064450[n];
+        if (n) knot = new Box[n];
     }
 };
 extern "C" {
 void Init__15SampledPagePoolFi(NameList *, int);
-void ParticleEmitter_Init(Emitter_801a5b70 *, int, NameList *);
+void ParticleEmitter_Init(ParticleEmitter *, int, NameList *);
 void SampledEffectPool_Init(Rope *rope, u16 count, void *library, char *level);
 }
 /* makes room for this many emitters and puts every knot at rest */

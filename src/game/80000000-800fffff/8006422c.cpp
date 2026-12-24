@@ -70,28 +70,28 @@ template <class T> struct Array {
     }
 };
 
-struct Entry_800640a4 {
+struct StaticModelInstance {
     u8 x0[4];
-    ~Entry_800640a4();
+    ~StaticModelInstance();
 };
 struct Flipbook {
     u8 x0[4];
     ~Flipbook();
 };
-struct Owner_80061268 {
+struct RigidBodyEntry {
     u8 x0[4];
-    ~Owner_80061268();
+    ~RigidBodyEntry();
 };
-struct Item_800641cc {
+struct StaticModel {
     u8 x0[4];
-    ~Item_800641cc();
+    ~StaticModel();
 };
 struct Plain {
     u8 x0[4];
     Plain();
 };
 
-struct Pool : Array<Item_800641cc> {
+struct Pool : Array<StaticModel> {
     int count;
     u8 xc[0x148];
     int x154;
@@ -113,9 +113,9 @@ struct PairA {
 };
 
 struct PairB {
-    Array<Entry_800640a4> x0;
+    Array<StaticModelInstance> x0;
     int x8;
-    Array<Owner_80061268> xc;
+    Array<RigidBodyEntry> xc;
     int x14;
     PairB() : x8(0), x14(0) {}
 };

@@ -8,7 +8,7 @@
 #include "match/ctx.h"
 
 struct Sound;
-struct Entity_8033ACB8 {
+struct Ent_DESTRUCTABLE {
     char base[0x3c];
     int effectIndex;
     char pad[0xa0 - 0x40];
@@ -37,7 +37,7 @@ extern struct EntityManager D_8035B330;
 void FxHandle_stop(struct Sound *);
 void fn_8021d654(struct EffectPool *, int *);
 
-void fn_8022b500(struct Entity_8033ACB8 *entity) {
+void fn_8022b500(struct Ent_DESTRUCTABLE *entity) {
     if (entity->sound) {
         FxHandle_stop(entity->sound);
     }

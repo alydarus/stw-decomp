@@ -4,9 +4,9 @@
 
 typedef struct Orbit {
     char p0[0x34];
-    struct Class_v80316cf0 *focus;
+    struct EntityInterface *focus;
 } Orbit;
 
-void Formation_set_focus(Orbit *orbit, struct Class_v80316cf0 *focus) {
+void Formation_set_focus(Orbit *orbit, struct EntityInterface *focus) {
     orbit->focus = focus;
 }

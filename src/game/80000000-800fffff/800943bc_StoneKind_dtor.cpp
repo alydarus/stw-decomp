@@ -6,8 +6,8 @@
 #include "include/game_enums.h"
 extern "C" {
 void fn_80268d78(void *);
-void Release__10X_8020e424Fv(void *);
-void f__9LodMeshesFv(void *);
+void Release__11TextureFileFv(void *);
+void Free__9LodMeshesFv(void *);
 }
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct Interface1 { virtual void a() = 0; };
@@ -29,7 +29,7 @@ struct SharedTextures { ~SharedTextures(); };
 /* filled by 8020e388 */
 struct TextureFile {
     void *file, *buffer, *texture;
-    void Release() { Release__10X_8020e424Fv(this); }
+    void Release() { Release__11TextureFileFv(this); }
     ~TextureFile() { Release(); }
 };
 struct LodMeshes { ~LodMeshes(); };    /* 8020e1dc */
@@ -41,20 +41,20 @@ static TextureFile *textures[CT_DEFAULTS];
 static LodMeshes *meshes[CT_DEFAULTS];
 void order_statics(void) { spad[0] = 0; useCount[0] = 0; textures[0] = 0; meshes[0] = 0; }
 struct Character;
-struct Kind_8031B578 : CharacterKind, SharedTextures {
+struct DefaultKind : CharacterKind, SharedTextures {
     int x54;
     Character *first, *last;
     int count;
     int type;
     int colour;
     virtual void Add(Character *c);
-    virtual ~Kind_8031B578();
+    virtual ~DefaultKind();
 };
-inline Kind_8031B578::~Kind_8031B578() {
+inline DefaultKind::~DefaultKind() {
     if (type != CT_STONE_CHARACTER) {
         useCount[type]--;
         if (useCount[type] == 0) {
-            f__9LodMeshesFv(meshes[type]);
+            Free__9LodMeshesFv(meshes[type]);
             textures[type]->Release();
             delete meshes[type];
             if (textures[type]) delete textures[type];
@@ -64,7 +64,7 @@ inline Kind_8031B578::~Kind_8031B578() {
         }
     }
 }
-struct StoneKind : Kind_8031B578 {
+struct StoneKind : DefaultKind {
     virtual void Add(Character *c);
     virtual ~StoneKind();
 };

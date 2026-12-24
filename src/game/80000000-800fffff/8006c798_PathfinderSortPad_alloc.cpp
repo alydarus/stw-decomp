@@ -27,9 +27,9 @@ static const char *earlierText[5] = {
     "OLFS\\PLANES.COL",
 };
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_803174d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Entry_8006c80c {
+struct PathfinderSortEntry {
     char p0[8];
-    Entry_8006c80c();    /* 0x8006c80c */
+    PathfinderSortEntry();    /* 0x8006c80c */
 };
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -41,4 +41,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void PathfinderSortPad_alloc(Array<Entry_8006c80c> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void PathfinderSortPad_alloc(Array<PathfinderSortEntry> *a, u32 n, const char *name) { a->Allocate(n, name); }

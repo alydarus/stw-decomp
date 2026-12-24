@@ -10,13 +10,13 @@ struct Effect {
     virtual void v4();
     virtual void v5();
 };
-struct Entity_80340148 {
+struct Ent_MISSION_FAILED {
     char p0[0x14];
     Effect *effect;
     int x18;
 };
 extern "C" {
-void fn_8028d84c(Entity_80340148 *e) {
+void fn_8028d84c(Ent_MISSION_FAILED *e) {
     if (e->effect != NULL) {
         e->effect->v5();
     }

@@ -11,7 +11,7 @@ extern char D_8030daf8[];
 extern char D_8038ca98[];
 extern char *sda_m7538;
 extern void *fn_80268b30(int, char *, char *, int, int);
-extern void *__ct__15Entity_8032C0F4Fv(void *);
+extern void *__ct__13Ent_CHARACTERFv(void *);
 extern void Grid_DropPointToFloor(void *, V4 *);
 extern int Alliance_GetGroupForType(char *, int, int);
 extern void fn_80171e4c(void *, void *, V4 *, float, int, int, int, int, int, int, int, int, int, int, V4 *, char *, char *);
@@ -22,7 +22,7 @@ void *fn_802695ac(void *self, L *l) {
     V4 b, a;
     d = l->d;
     p = fn_80268b30(0x94, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (p) p = __ct__15Entity_8032C0F4Fv(p);
+    if (p) p = __ct__13Ent_CHARACTERFv(p);
     b.x = d->xc;
     b.y = d->x10;
     b.z = d->x14;

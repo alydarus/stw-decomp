@@ -37,8 +37,8 @@ struct CharacterFns : Character {
         MatrixBlock_StartClip(&anim, &anim);
     }
 };
-struct Activity_8031BC48 : Activity { virtual ~Activity_8031BC48(); };    /* vtable 0x8031BC48, destructor 0x800a33bc (exact) */
-struct Act1b_ReadyStance : Activity_8031BC48 {
+struct BowActivity : Activity { virtual ~BowActivity(); };    /* vtable 0x8031BC48, destructor 0x800a33bc (exact) */
+struct Act1b_ReadyStance : BowActivity {
     int x10;
     virtual ~Act1b_ReadyStance();
     void AnimEnded();

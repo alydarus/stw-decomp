@@ -38,18 +38,18 @@ struct Record {
     char p18[0x3c - 0x18];
     int x3c;
 };
-class Object_8022dfe4 {
+class Ent_IGNITE_AREA {
 public:
     char p0[0x38];
-    Object_8022dfe4();    /* 0x8022dfe4 */
-    void fn_8022e0fc(const Setup &s);    /* 0x8022e0fc */
+    Ent_IGNITE_AREA();    /* 0x8022dfe4 */
+    void SetUp(const Setup &s);    /* 0x8022e0fc */
 };
-extern "C" Object_8022dfe4 *fn_8026f790(void *, Record **record) {
+extern "C" Ent_IGNITE_AREA *fn_8026f790(void *, Record **record) {
     Record *r = *record;
-    Object_8022dfe4 *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Object_8022dfe4;
+    Ent_IGNITE_AREA *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_IGNITE_AREA;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x3c == 1;
-    o->fn_8022e0fc(s);
+    o->SetUp(s);
     return o;
 }

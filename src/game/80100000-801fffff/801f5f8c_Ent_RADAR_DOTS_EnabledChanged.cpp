@@ -39,9 +39,9 @@ extern EntityManager D_8035b330;
 extern Hud *sda_m7504;
 extern "C" {
 u8 fn_80066434(void *e);
-Class_v80316cf0 *EntityManager_get_entity_mapped(EntityManager *m, u32 id);
-void add__1OFP3KeyUc(Score *score, Class_v80316cf0 *e, u8 kind);
-void unmark__1OFP3Key(Score *score, Class_v80316cf0 *e);
+EntityInterface *EntityManager_get_entity_mapped(EntityManager *m, u32 id);
+void add__1OFP3KeyUc(Score *score, EntityInterface *e, u8 kind);
+void unmark__1OFP3Key(Score *score, EntityInterface *e);
 void fn_80066840(Group *g);
 void Entity_remove_from_update_list(Group *g);
 }
@@ -60,15 +60,15 @@ extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
             }
         }
         for (u8 i = 0; i < g->count; i++) {
-            Class_v80316cf0 *e = EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]);
+            EntityInterface *e = EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]);
             if (fn_80066434(e)) {
-                Character *c = (Character *)e->vf0b0();
+                Character *c = (Character *)e->GetCharacter();
                 if (!c || c->health.hp != 0) {
                     add__1OFP3KeyUc(&sda_m7504->score, e, g->kind);
                     if (g->track) {
                         if (fn_80066434(e)) {
                             int &value = g->values[i];
-                            value = e->vf0fc();
+                            value = e->GetHealth();
                         } else
                             g->values[i] = 0;
                         g->timers[i] = 0.0f;

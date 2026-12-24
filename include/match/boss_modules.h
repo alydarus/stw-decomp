@@ -7,7 +7,7 @@
  *   PowerTacticalModule    POWER, tactical, 0xc4 bytes (801e3cec, update 801e3df4, act 801e4320)
  *   PowerSpecialModule     POWER, special, 0x54 bytes (801e4590, update 801e4a54, act 801e47bc)
  *   PriestessIdleModule    PRIESTESS, idle, 0xc8 bytes (801e6138, reset 801e62c8, update 801e6eec, act 801e66ec)
- * TacticalModule_80323664 (named by its vtable; reset 8013c854, act 8013ce10) is the parent of the two tactical ones: it
+ * GoalTacticalModule (named by its vtable; reset 8013c854, act 8013ce10) is the parent of the two tactical ones: it
  * walks to an entity. */
 #ifndef MATCH_BOSS_MODULES_H
 #define MATCH_BOSS_MODULES_H
@@ -23,7 +23,7 @@ typedef unsigned char uchar;
 #include "include/entity_iface_803145bc.h"
 #include "match/G3/hnd.h"
 /* entity type 51, vtable 8031b72c (80099ad0, 80099900): blows up at blast_time and hurts what is within radius */
-struct BlastEntity : Class_v80316cf0 {
+struct BlastEntity : EntityInterface {
     BlastEntity *prev, *next;
     u8 active;
     f32 position[4];
@@ -33,12 +33,12 @@ struct BlastEntity : Class_v80316cf0 {
     f32 radius;                 /* 0x44 */
 };
 #else
-typedef struct Class_v80316cf0 Class_v80316cf0;
+typedef struct EntityInterface EntityInterface;
 typedef struct BlastEntity BlastEntity;
 typedef struct H { u32 id; void *obj; AIBits x8; void *p; } H;    /* looping sound of 8018072c, 801806ac and match/G3/hnd.h */
 #endif
 
-typedef struct TacticalModule_80323664 {
+typedef struct GoalTacticalModule {
     TacticalModule tactical;
     u8 x84[0x8c - 0x84];
     f32 delay;                  /* 0x8c max_delay times a random number (8013ce10) */
@@ -48,12 +48,12 @@ typedef struct TacticalModule_80323664 {
     f32 goal_pos[4];            /* 0x98 where goal stood when the walk began (8013ce10) */
     s32 state;                  /* 0xa8 set by 8013d894 */
     f32 timer;                  /* 0xac counted down with the frame time (8013c8f0) */
-    Class_v80316cf0 *goal;      /* 0xb0 the entity to walk to: picked by a virtual of the module (8013c8f0) */
+    EntityInterface *goal;      /* 0xb0 the entity to walk to: picked by a virtual of the module (8013c8f0) */
     f32 xb4;
     f32 goal_radius;            /* 0xb8 times 0.75 the radius given to the steering (8013ce10) */
     s16 state_priority;         /* 0xbc the priority that goes with state (8013d894), used while there is a target */
     AIBits xbe;
-} TacticalModule_80323664;
+} GoalTacticalModule;
 
 /* 801e0094 looks up the entities "%s_Trigger_Medusa", "%s_m%d" (up to 8, kept at 803cc4c4), "%s_Medusa" and
  * "%s_Stopwatch", %s being the name of the module's character. */
@@ -66,10 +66,10 @@ typedef struct Stopwatch {
 } Stopwatch;
 
 typedef struct CrassusTacticalModule {
-    TacticalModule_80323664 base;
+    GoalTacticalModule base;
     BlastEntity *blast;         /* 0xc0 801e1128 stores it, 801e1190 clears it when it goes off */
-    Class_v80316cf0 *trigger;   /* 0xc4 */
-    Class_v80316cf0 *place;     /* 0xc8 one of the %s_m%d entities, drawn by 801e1a60 */
+    EntityInterface *trigger;   /* 0xc4 */
+    EntityInterface *place;     /* 0xc8 one of the %s_m%d entities, drawn by 801e1a60 */
     Stopwatch *stopwatch;       /* 0xcc */
     AIChar *medusa;             /* 0xd0 */
     f32 power_wait;             /* 0xd4 grows while the power can be used; from 1 on it is used (801e0480) */
@@ -110,7 +110,7 @@ typedef struct PowerBlockModule {
 } PowerBlockModule;
 
 typedef struct PowerTacticalModule {
-    TacticalModule_80323664 base;
+    GoalTacticalModule base;
     struct Pickup *pickup;      /* 0xc0 nearest health or power pickup (801e441c) */
 } PowerTacticalModule;
 

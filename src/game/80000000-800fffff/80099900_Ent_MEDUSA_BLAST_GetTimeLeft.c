@@ -3,14 +3,14 @@
    (caller 801e148c). active: 80066840 sets it when the entity enters the update list; blast_time: set by 80099928, 0.5
    after it 80099ad0 lets the blast grow. D_80360434: the game clock, its first float is the current time. */
 #include "match/ctx.h"
-typedef struct Entity_8031B72C {
+typedef struct Ent_MEDUSA_BLAST {
     char p0[0x1c];
     u8 active;
     char p1d[0x1b];
     f32 blast_time;
-} Entity_8031B72C;
+} Ent_MEDUSA_BLAST;
 extern f32 D_80360434[];
-f32 Ent_MEDUSA_BLAST_GetTimeLeft(Entity_8031B72C *e) {
+f32 Ent_MEDUSA_BLAST_GetTimeLeft(Ent_MEDUSA_BLAST *e) {
     if (e->active) return e->blast_time - D_80360434[0];
     return -1.0f;
 }

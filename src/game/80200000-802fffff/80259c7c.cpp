@@ -5,7 +5,7 @@
 #include "match/FP/bitf1t/act1a.h"
 extern "C" void Character_Revive(Character *);
 struct X544 { char p[0x54]; Bits8 f54; };
-struct D_8033dfa4 : Activity { float x10; unsigned char x14; D_8033dfa4(Character *o, unsigned char f); void go(); virtual void d0(); };
+struct Actc6_ReviveBody : Activity { float x10; unsigned char x14; Actc6_ReviveBody(Character *o, unsigned char f); void BurnAndGetUp(); virtual void d0(); };
 static inline void resume(Character *o) {
     float t1, t2;
     t2 = o->anim.speed;
@@ -19,7 +19,7 @@ static inline void resume(Character *o) {
     o->anim.flags.b0 = 0;
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
-D_8033dfa4::D_8033dfa4(Character *o, unsigned char f) : Activity(o, 0xc6) {
+Actc6_ReviveBody::Actc6_ReviveBody(Character *o, unsigned char f) : Activity(o, 0xc6) {
     o->state30c.b6 = 1;
     f1 = 0;
     f2 = 0;
@@ -31,6 +31,6 @@ D_8033dfa4::D_8033dfa4(Character *o, unsigned char f) : Activity(o, 0xc6) {
     x14 = f;
     x10 = 0.0f;
     resume(o);
-    if (!f) go();
+    if (!f) BurnAndGetUp();
 }
-void use_d(Character *o, unsigned char f) { new D_8033dfa4(o, f); }
+void use_d(Character *o, unsigned char f) { new Actc6_ReviveBody(o, f); }

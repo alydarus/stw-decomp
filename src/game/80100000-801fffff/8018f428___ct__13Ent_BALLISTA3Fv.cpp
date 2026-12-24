@@ -17,14 +17,14 @@ static const char *pixelFormatName[18] = {
 };
 extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
 inline void *operator new(unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
-struct A { virtual void v0(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
-struct L2 : L1 { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; L2() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~L2(); };
+struct EntityBase { virtual void v0(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
+struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
 struct Vec4 { char p[0x10]; Vec4(); };
 struct Ent_BALLISTA3;
 struct Order_UseBallista { char p[0x104]; Order_UseBallista(Ent_BALLISTA3 *); };
-struct Ent_BALLISTA3 : L2 {
+struct Ent_BALLISTA3 : TriggerArea {
     char p44[0xcc - 0x44]; int xcc, xd0; int pd4; int xd8, xdc; int pe0; int xe4; char pe8[0xfc - 0xe8]; int xfc; char p100[0x174 - 0x100];
     Vec4 arr[2]; Order_UseBallista *x194; int x198; char p19c[0x1b0 - 0x19c]; u8 b1b0, b1b1, b1b2;
     Ent_BALLISTA3();

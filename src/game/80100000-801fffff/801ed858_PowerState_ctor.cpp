@@ -14,18 +14,18 @@ struct PowerMeter {
     char p0[0x18];
     PowerMeter();
 };
-struct Item_80014400 {
+struct CharacterRef {
     char p[8];
-    Item_80014400();
-    ~Item_80014400();
+    CharacterRef();
+    ~CharacterRef();
 };
-struct Elem_8004a170 {
+struct SwarmSlot {
     char p[0x1c];
-    Elem_8004a170();
-    ~Elem_8004a170();
+    SwarmSlot();
+    ~SwarmSlot();
 };
 struct Slots {
-    Elem_8004a170 e[8];
+    SwarmSlot e[8];
 };
 struct PowerState : PowerMeter {
     u16 s18, s1a;
@@ -34,7 +34,7 @@ struct PowerState : PowerMeter {
     Cleared f2c;
     int x30;
     char p34[8];
-    Item_80014400 a[5];
+    CharacterRef a[5];
     char p64[4];
     int x68, x6c;
     char p70[0x7c - 0x70];

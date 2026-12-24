@@ -27,7 +27,7 @@ void Activities_StartDeathStanding_v1(HitActivity *t, Ch *from, const int *b);
 extern "C" int fn_80053b04(Ch *victim, Ch *from) {
     int amount = (int)(50.0f * from->progress->hit_damage(4));
     if (victim->char_type == 0x3f || victim->char_type == 0x48) {
-        victim->order_cur->vf138(from, amount, 5, 0);
+        victim->order_cur->OnDamage(from, amount, 5, 0);
         return 0;
     }
     if (Character_ApplyDamage(victim, amount, from, false) == 0) {

@@ -27,9 +27,9 @@ static const char *earlierText[4] = {
     "collision type indices",
 };
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_803174e8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Entry_800707c0 {
+struct WaypointIndex {
     int x0;
-    Entry_800707c0();    /* 0x800707c0 */
+    WaypointIndex();    /* 0x800707c0 */
 };
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -41,4 +41,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void WaypointIndexArray_alloc(Array<Entry_800707c0> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void WaypointIndexArray_alloc(Array<WaypointIndex> *a, u32 n, const char *name) { a->Allocate(n, name); }

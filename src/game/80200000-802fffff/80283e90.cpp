@@ -11,16 +11,16 @@ struct H {
 extern "C" void PowerState_leave_rage_mode(void *);
 struct B0 { int a; O *o; int b; };
 struct CombatActivity : B0 { virtual ~CombatActivity(); };
-struct Mid_8033fad4 : CombatActivity { ~Mid_8033fad4() {} };
-struct Elem_80283f64 : Mid_8033fad4 {
+struct PowerAttackCenteredBase : CombatActivity { ~PowerAttackCenteredBase() {} };
+struct Act27_PowerAttackCentered : PowerAttackCenteredBase {
     int x10, x14;
     H h;
-    void f();
-    ~Elem_80283f64() {
+    void StopEffects();
+    ~Act27_PowerAttackCentered() {
         PowerState_leave_rage_mode(o->c0);
         o->f5d0.a3 = 0;
-        f();
+        StopEffects();
         if (h.ok()) h.p->f5d0.a3 = 0;
     }
 };
-extern "C" Elem_80283f64 *fn_80283e90(Elem_80283f64 *p) { p->Elem_80283f64::~Elem_80283f64(); return p; }
+extern "C" Act27_PowerAttackCentered *fn_80283e90(Act27_PowerAttackCentered *p) { p->Act27_PowerAttackCentered::~Act27_PowerAttackCentered(); return p; }

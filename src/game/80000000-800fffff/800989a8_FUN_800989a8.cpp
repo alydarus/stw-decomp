@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct Texture { int x0[0x86]; Texture(); ~Texture(); };    /* 0x8020c7f8, 0x8020d9e8 */
-struct ModelSlot { Texture model; int x218; };
+struct CharacterMesh { int x0[0x86]; CharacterMesh(); ~CharacterMesh(); };    /* 0x8020c7f8, 0x8020d9e8 */
+struct ModelSlot { CharacterMesh model; int x218; };
 struct ModelSet {
     u8 x0;
-    Texture x4, x21c, x434;
+    CharacterMesh x4, x21c, x434;
     ModelSlot x64c, x868;
     ModelSet();
     ~ModelSet();

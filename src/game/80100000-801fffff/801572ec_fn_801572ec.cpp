@@ -41,10 +41,10 @@ u8 fn_8015b128(u32 group);
 u8 fn_8015b440(u32 group);
 }
 static inline u32 PlayingIndex(u32 group) { return D_803a9240[group]; }
-struct C_80324f94 : Effect {    /* vtable 0x80324F94 */
+struct EffectF2 : Effect {    /* vtable 0x80324F94 */
     Entry *entry;
 };
-extern "C" u8 fn_801572ec(C_80324f94 *o) {
+extern "C" u8 fn_801572ec(EffectF2 *o) {
     if (o->entry) {
         if (fn_8015b128(o->entry->group) || fn_8015b440(o->entry->group)) {
             if (o->entry->index == PlayingIndex(o->entry->group)) return 1;

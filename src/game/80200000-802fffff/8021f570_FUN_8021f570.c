@@ -6,7 +6,7 @@ typedef struct S8021f570 {
     void *x8;
     void *xc;
 } S8021f570;
-extern char __dt__13Elem_8021fec4Fv[];
+extern char __dt__9BloodPoolFv[];
 s32 fn_80268d78(void *);
 s32 __destroy_new_array(void *, void *);
 void fn_8021f570(S8021f570 *arg0) {
@@ -22,7 +22,7 @@ void fn_8021f570(S8021f570 *arg0) {
     arg0->x4 = 0;
     temp_r3 = arg0->x8;
     if (temp_r3 != 0U) {
-        __destroy_new_array(temp_r3, (__dt__13Elem_8021fec4Fv));
+        __destroy_new_array(temp_r3, (__dt__9BloodPoolFv));
         arg0->x8 = 0U;
     }
     temp_r3_2 = arg0->xc;

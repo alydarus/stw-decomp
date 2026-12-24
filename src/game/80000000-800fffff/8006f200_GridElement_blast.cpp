@@ -155,7 +155,7 @@ struct World {
     u32 firstEnd;
 };
 extern "C" {
-void fn_8022aed8__3ObjFP9Characterf(void *, void *, float);
+void SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(void *, void *, float);
 void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, float strength);
 }
 /* a blast: everything within the radius is hit, less so further out */
@@ -174,7 +174,7 @@ void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, flo
                 float nearness = (radius - distance) / radius;
                 thing->TakeHit((u32)(strength * (nearness * nearness) / 2.0f), by);
                 void *shaker;
-                if (thing->x34 == 0 && (shaker = thing->Shaker()) != 0) fn_8022aed8__3ObjFP9Characterf(shaker, by, 0.25f);
+                if (thing->x34 == 0 && (shaker = thing->Shaker()) != 0) SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(shaker, by, 0.25f);
             }
         }
     }
@@ -186,7 +186,7 @@ void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, flo
                 float nearness = (radius - distance) / radius;
                 other->TakeHit((u32)(strength * nearness / 2.0f), by);
                 void *shaker;
-                if (other->x34 == 0 && (shaker = other->Shaker()) != 0) fn_8022aed8__3ObjFP9Characterf(shaker, 0, 0.25f);
+                if (other->x34 == 0 && (shaker = other->Shaker()) != 0) SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(shaker, 0, 0.25f);
             }
         }
     }

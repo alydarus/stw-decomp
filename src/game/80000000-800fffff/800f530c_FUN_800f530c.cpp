@@ -7,9 +7,9 @@ struct UNI_STRING {
     char *text;
     ~UNI_STRING();    /* 0x80007fb4 */
 };
-struct MenuItemList {
+struct WidgetList {
     int x0[5];
-    ~MenuItemList();    /* 0x800fff8c */
+    ~WidgetList();    /* 0x800fff8c */
 };
 struct ActionList {
     int x0[5];
@@ -18,7 +18,7 @@ struct ActionList {
 /* vtable 0x80322dbc */
 struct MenuPage {
     UNI_STRING name;
-    MenuItemList items;
+    WidgetList items;
     ActionList x18;
     ActionList x2c;
     int x40[11];

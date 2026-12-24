@@ -8,12 +8,12 @@ inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
 struct Own;
 struct Q;
-struct Activity_8032FEC4 : Activity {
-    Activity_8032FEC4(Character *, Q *, int);
-    virtual ~Activity_8032FEC4();
+struct Actc2_BombOrRapidFire : Activity {
+    Actc2_BombOrRapidFire(Character *, Q *, int);
+    virtual ~Actc2_BombOrRapidFire();
 };
 extern "C" void Activities_StartBombOrRapidFire(ActivitySlot *slot, Q *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_8032FEC4(slot->character, a, b);
+    new (slot->storage) Actc2_BombOrRapidFire(slot->character, a, b);
     fn_80022bb8(slot->storage, 0);
 }

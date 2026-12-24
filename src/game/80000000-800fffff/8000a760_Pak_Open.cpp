@@ -63,7 +63,7 @@ struct PackedFile {
     virtual void refill(void *d, u32 n);
     ~PackedFile();
     int x20;
-    PackedFile &get(char &c);
+    PackedFile &ReadByte(char &c);
     /* same body as File::Read in 8003b414 */
     void Read(void *d, u32 n) {
         if (pos + n >= end) {
@@ -105,7 +105,7 @@ struct PakList {
 };
 extern "C" PakList sda_m7844;
 extern "C" Pak *PakList_PushBack(PakList *);
-struct Letter { u16 c; Letter(); };
+struct WideChar { u16 c; WideChar(); };
 static inline u32 Swap(u32 x) { return (x << 24) | ((x & 0xff00) << 8) | ((x >> 8) & 0xff00) | (x >> 24); }
 inline void PakList::pop_back() {
     if (last->prev) {
@@ -123,7 +123,7 @@ extern "C" Pak *Pak_Open(const char *name, u16 key) {
     char c0, c1, c2, c3;
     Pak *s = PakList_PushBack(&sda_m7844);
     if (s->st.open(name, 0)) {
-        s->st.get(c0).get(c1).get(c2).get(c3);
+        s->st.ReadByte(c0).ReadByte(c1).ReadByte(c2).ReadByte(c3);
         if (c0 == 'P' && c1 == 'A' && c2 == 'K' && (c3 == '0' || c3 == '1')) {
             u32 seed = key;
             u32 n, cnt;
@@ -145,7 +145,7 @@ extern "C" Pak *Pak_Open(const char *name, u16 key) {
             sda_m61a0 = 0x20;
             s->names = new char[n];
             sda_m61a0 = 0x20;
-            Letter *tmp = new Letter[n];
+            WideChar *tmp = new WideChar[n];
             sda_m61a0 = old;
             s->st.Read(tmp, n * 2);
             u16 t;

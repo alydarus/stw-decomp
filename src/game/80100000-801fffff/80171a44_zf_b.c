@@ -6,7 +6,7 @@
 typedef struct Member Member;
 typedef struct EntGroup { u8 x0[0x1c]; u8 x1c; u8 x1d[3]; Member **members; u32 count; } EntGroup;
 u8 fn_80066434(EntGroup *);
-void SpawnAll__15Entity_8032C214Fv(Member *);
+void SpawnAll__19Ent_CHARACTER_GROUPFv(Member *);
 void fn_80066840(EntGroup *);
-static inline void each(EntGroup *p, int z) { int i; for (i = z; i < p->count; i++) SpawnAll__15Entity_8032C214Fv(p->members[i]); }
+static inline void each(EntGroup *p, int z) { int i; for (i = z; i < p->count; i++) SpawnAll__19Ent_CHARACTER_GROUPFv(p->members[i]); }
 void fn_80171a44(EntGroup *p) { if (fn_80066434(p)) { if (p->x1c == 0) { each(p, 0); fn_80066840(p); } } }

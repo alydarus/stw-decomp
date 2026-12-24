@@ -58,15 +58,15 @@ struct Record {
     int p50;
     int x54, x58, x5c, x60, x64;
 };
-class D_8033ba5c {
+class Ent_KICKABLE {
 public:
     char p0[0xbc];
-    D_8033ba5c();    /* 0x8022fa30 */
+    Ent_KICKABLE();    /* 0x8022fa30 */
     void setup(const Setup &s);    /* 0x8022fb8c */
 };
-extern "C" D_8033ba5c *fn_802711d0(Loader *loader, Record **record) {
+extern "C" Ent_KICKABLE *fn_802711d0(Loader *loader, Record **record) {
     Record *r = *record;
-    D_8033ba5c *o = new D_8033ba5c;
+    Ent_KICKABLE *o = new Ent_KICKABLE;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x18;

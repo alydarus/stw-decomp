@@ -11,15 +11,15 @@
 
 struct Sound {    /* slots of 803250ac */
     virtual ~Sound();
-    virtual int vf00c();
-    virtual void vf010();
+    virtual int vm3();
+    virtual void Start();
     virtual void start(f32 *pos, void *character);
-    virtual void vf018();
+    virtual void Trigger();
     virtual void stop();
-    virtual int vf020();
+    virtual int OnMasterDisable();
     virtual u8 busy();
 };
-struct Ent_INFOTEXT_LABELLED : Class_v80316cf0 {
+struct Ent_INFOTEXT_LABELLED : EntityInterface {
     char p14[0x24 - 0x14];
     u32 frame;
     u32 frames;
@@ -38,7 +38,7 @@ void Ent_INFOTEXT_LABELLED_Think(Ent_INFOTEXT_LABELLED *infotext) {
     infotext->frame = infotext->frame + 1;
     if (infotext->frame >= infotext->frames) {
         Entity_set_enabled(infotext, 0);
-        infotext->vf094();
+        infotext->ResetState();
         Entity_trigger_self(infotext);
     } else if (infotext->start_sound != 0) {
         Sound *sound = infotext->sound;

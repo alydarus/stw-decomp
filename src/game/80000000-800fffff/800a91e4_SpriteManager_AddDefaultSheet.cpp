@@ -6,11 +6,11 @@
 
 typedef unsigned int u32;
 extern "C" char D_8031bc60[];
-extern "C" void __dt__5ColorFv();
-extern "C" void __dt__4FlagFv();
-extern "C" void __ct__4FlagFv();
-extern "C" void __ct__5ColorFv();
-extern "C" void __ct__8KeyPointFv();
+extern "C" void __dt__10SpriteRectFv();
+extern "C" void __dt__11SpriteAngleFv();
+extern "C" void __ct__11SpriteAngleFv();
+extern "C" void __ct__10SpriteRectFv();
+extern "C" void __ct__11SpritePlaceFv();
 struct Sheet { char x0[16][16]; char x100[16][4]; char p140[0x40]; char x180[16]; int x190; char p194[4]; };
 extern "C" void SetKind__6KeySetFi(Sheet *, int);
 extern "C" void fn_80220b94(Sheet *);
@@ -29,9 +29,9 @@ struct O { int x0; u32 count; u32 most; Sheet *sheet[1]; };
 static inline Sheet *NewSheet() {
     Sheet *s = (Sheet *)fn_80268b30(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
     if (s) {
-        __construct_array(s->x0, __ct__8KeyPointFv, 0, 16, 16);
-        __construct_array(s->x100, __ct__5ColorFv, __dt__5ColorFv, 4, 16);
-        __construct_array(s->x180, __ct__4FlagFv, __dt__4FlagFv, 1, 16);
+        __construct_array(s->x0, __ct__11SpritePlaceFv, 0, 16, 16);
+        __construct_array(s->x100, __ct__10SpriteRectFv, __dt__10SpriteRectFv, 4, 16);
+        __construct_array(s->x180, __ct__11SpriteAngleFv, __dt__11SpriteAngleFv, 1, 16);
         s->x190 = 0x7fffffff;
     }
     return s;

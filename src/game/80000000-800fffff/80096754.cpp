@@ -10,9 +10,9 @@ inline void operator delete(void *p) { fn_80268d78(p); }
 struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct S3 { virtual void a() = 0; }; struct S4 { virtual void a() = 0; }; struct S5 { virtual void a() = 0; };    /* 0 in vtable 0x80316C4C */
 struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
-struct X_8020e424 { void Release(); ~X_8020e424() { Release(); } char d[0xc]; };
-struct Grid_8020d9e8 { ~Grid_8020d9e8(); void f(); char d[0x218]; };
-struct W { Grid_8020d9e8 m; ~W() {} };
+struct TextureFile { void Release(); ~TextureFile() { Release(); } char d[0xc]; };
+struct CharacterMesh { ~CharacterMesh(); void Free(); char d[0x218]; };
+struct W { CharacterMesh m; ~W() {} };
 extern "C" void __dt__8SkeletonFv(void *, int);
-struct Dd_8031b2a0 : P { X_8020e424 e1; X_8020e424 e2; W w6c; W w284; virtual void a(); virtual ~Dd_8031b2a0(); };
-Dd_8031b2a0::~Dd_8031b2a0() { __dt__8SkeletonFv(q, 1); w6c.m.f(); w284.m.f(); e1.Release(); e2.Release(); }
+struct Dd_8031b2a0 : P { TextureFile e1; TextureFile e2; W w6c; W w284; virtual void a(); virtual ~Dd_8031b2a0(); };
+Dd_8031b2a0::~Dd_8031b2a0() { __dt__8SkeletonFv(q, 1); w6c.m.Free(); w284.m.Free(); e1.Release(); e2.Release(); }

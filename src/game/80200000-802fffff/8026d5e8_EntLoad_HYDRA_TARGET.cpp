@@ -43,16 +43,16 @@ extern char D_8033E328[];
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(size_t, void *p) { return p; }
-struct A { virtual ~A(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct C_8033a0b0 : B { char p14[0x28 - 0x14]; int x28; C_8033a0b0() { x28 = 0; } virtual ~C_8033a0b0(); };
-struct D_8033f2b8 : C_8033a0b0 { char p2c[0x34 - 0x2c]; D_8033f2b8() {} virtual ~D_8033f2b8(); };
-struct D_8014904c { char p[0x358]; D_8014904c(); void init(); void add(int, int, V3 *); };
-extern D_8014904c *sda_m6ee8;
-static inline D_8014904c *getM() {
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct Ent_POSITION_MARKER : EntityInterface { char p14[0x28 - 0x14]; int x28; Ent_POSITION_MARKER() { x28 = 0; } virtual ~Ent_POSITION_MARKER(); };
+struct D_8033f2b8 : Ent_POSITION_MARKER { char p2c[0x34 - 0x2c]; D_8033f2b8() {} virtual ~D_8033f2b8(); };
+struct HydraHeads { char p[0x358]; HydraHeads(); void Reset(); void SetPlace(int, int, V3 *); };
+extern HydraHeads *sda_m6ee8;
+static inline HydraHeads *getM() {
     if (!sda_m6ee8) {
-        sda_m6ee8 = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) D_8014904c;
-        sda_m6ee8->init();
+        sda_m6ee8 = new (D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4) HydraHeads;
+        sda_m6ee8->Reset();
     }
     return sda_m6ee8;
 }
@@ -65,6 +65,6 @@ extern "C" D_8033f2b8 *fn_8026d5e8(void *u, Q **pa) {
     v.x = a->pos.x;
     v.y = a->pos.y;
     v.z = a->pos.z;
-    sda_m6ee8->add(a->x48, a->x44, &v);
+    sda_m6ee8->SetPlace(a->x48, a->x44, &v);
     return o;
 }

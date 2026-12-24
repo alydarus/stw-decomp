@@ -21,19 +21,19 @@ struct Object {    /* Entity layout (vtables 0x80316CF0, 0x8031B858): 29 functio
     virtual void f78();
     Object() {}
 };
-struct Task : Object {
+struct EntityInterface : Object {
     short x4, x6;
     int x8, xc;
     short x10;
     u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1;
-    virtual ~Task() { x8 = 0; xc = 0; }
+    virtual ~EntityInterface() { x8 = 0; xc = 0; }
 };
-struct TimedTask : Task {
+struct UpdateListEntity : EntityInterface {
     int x14, x18;
     u8 x1c;
-    virtual ~TimedTask() {}
+    virtual ~UpdateListEntity() {}
 };
-struct Ent_GENERIC_CHAT_MANAGER : TimedTask {
+struct Ent_GENERIC_CHAT_MANAGER : UpdateListEntity {
     char x20[8];
     Sound **maleStart, **maleEnd;           /* two men */
     Sound **femaleStart, **femaleEnd;       /* two women */

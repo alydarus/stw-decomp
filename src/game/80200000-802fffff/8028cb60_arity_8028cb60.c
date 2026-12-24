@@ -6,7 +6,7 @@ extern char D_8038D3C8[];
 extern f32 sda13_m6070;
 void Objectives_Add(void *, void *);
 void Objectives_Remove(void *, void *);
-void Stop__15Entity_8033FC90Fv(void *);
+void Deactivate__13Ent_OBJECTIVEFv(void *);
 /* field names are address names */
 struct Obj { char pad0[0x30]; u8 v30; u8 v31; char pad32[3]; u8 v35; };
 int fn_80066434(struct Obj *);
@@ -27,7 +27,7 @@ void fn_8028cb60(struct Obj *obj)
             }
         }
     } else {
-        Stop__15Entity_8033FC90Fv(obj);
+        Deactivate__13Ent_OBJECTIVEFv(obj);
         Objectives_Remove(D_8038D3C8, obj);
     }
 }

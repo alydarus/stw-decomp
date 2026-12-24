@@ -8,16 +8,16 @@
 /* table 0x8033e244 */
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
-struct Model_8033e244 {
+struct AresFireSprite {
     char p0[0x5c];
-    ~Model_8033e244();    /* 0x80263de8 */
+    ~AresFireSprite();    /* 0x80263de8 */
 };
 template <class T, int N> struct Array {
     T item[N];
 };
 struct SpriteEffect {
     char p0[0x298];
-    Array<Model_8033e244, 0x200> sprites;
+    Array<AresFireSprite, 0x200> sprites;
     char pba98[0x48];
     ~SpriteEffect();
 };

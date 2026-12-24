@@ -42,8 +42,8 @@ struct PackedFile {
 struct Name { int x0; };
 struct Ent { char p0[0x7c]; s16 samples; u16 texture; };
 struct Res { char p0[0x14]; u16 texture_slot; char p16[6]; };
-struct Samples { char p0[0x32]; u16 texture_slot; char p34[0x10]; Samples(); ~Samples(); };
-struct Sample { char p0[0x20]; Sample(); ~Sample(); };
+struct SampledClip { char p0[0x32]; u16 texture_slot; char p34[0x10]; SampledClip(); ~SampledClip(); };
+struct EffectSample { char p0[0x20]; EffectSample(); ~EffectSample(); };
 extern "C" {
 extern char D_8032eab8[];
 extern char *sda_m7d78;
@@ -71,9 +71,9 @@ template <class E> struct Array {
 };
 struct SampledEffectData {
     u16 x0, x2, x4, x6, x8, xa;
-    Array<Samples> part;
+    Array<SampledClip> part;
     Array<u16> order;
-    Array<Sample> user;
+    Array<EffectSample> user;
     Res *res;
     u16 AddSystems(Ent **list, u8 ok);
     u8 LoadFile(PackedFile *f, Ent **list, u16 n);

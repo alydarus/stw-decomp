@@ -25,10 +25,10 @@ static const char *earlierText[4] = {
     "DATA\\generic_graphics\\Fonts\\",
 };
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_80317560, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Page_80074914 {
+struct SpritePage {
     char p0[8];
-    Page_80074914();     /* 0x80078a88 */
-    ~Page_80074914();    /* 0x80074914 */
+    SpritePage();     /* 0x80078a88 */
+    ~SpritePage();    /* 0x80074914 */
 };
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -40,4 +40,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void PageArray_Alloc(Array<Page_80074914> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void PageArray_Alloc(Array<SpritePage> *a, u32 n, const char *name) { a->Allocate(n, name); }

@@ -41,15 +41,15 @@ struct Record {
     int p3c;
     int x40, x44, x48, x4c, x50;
 };
-class D_8033bfac {
+class Ent_SHRINE {
 public:
     char p0[0x68];
-    D_8033bfac();    /* 0x80232a6c */
-    void setup(const Setup &s);    /* 0x80232c10 */
+    Ent_SHRINE();    /* 0x80232a6c */
+    void init(const Setup &s);    /* 0x80232c10 */
 };
-extern "C" D_8033bfac *fn_80270e34(void *, Record **record) {
+extern "C" Ent_SHRINE *fn_80270e34(void *, Record **record) {
     Record *r = *record;
-    D_8033bfac *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8033bfac;
+    Ent_SHRINE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SHRINE;
     Setup s;
     s.pos = r->pos;
     s.x10 = r->x38;
@@ -58,6 +58,6 @@ extern "C" D_8033bfac *fn_80270e34(void *, Record **record) {
     s.x1c = r->x48;
     s.x20 = r->x4c;
     s.x24 = r->x50;
-    o->setup(s);
+    o->init(s);
     return o;
 }

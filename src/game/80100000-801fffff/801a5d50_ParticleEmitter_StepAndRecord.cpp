@@ -50,7 +50,7 @@ extern "C" V3 PointCloud_GetPoint(void *, u16);
 extern "C" void Extent_AddBox(Ctx *, Box *);
 extern "C" void IndexArray_SwapRandomPair(void *);
 extern "C" S34 ParticleEmitter_SaveState(P *);
-extern "C" void push__10V_801a7d44FRC1E(void *, S34 *);
+extern "C" void Push__24ParticleEmitterStateListFRC1E(void *, S34 *);
 static inline void SetPos(Buf *b, const V3 &q) { V4 *d = &b->d->pos[b->idx]; d->x = q.x; d->y = q.y; d->z = q.z; }
 static inline void Move(V4 *a, const V3 &q) { a->x += q.x; a->y += q.y; a->z += q.z; }
 static inline void MoveBox(Box *x, const V3 &q) { Move(&x->a, q); Move(&x->b, q); }
@@ -155,6 +155,6 @@ void ParticleEmitter_StepAndRecord(P *p, Src *s, void *out, Ctx *ctx)
     {
         S34 st = ParticleEmitter_SaveState(p);
         st.ctx = *ctx;
-        push__10V_801a7d44FRC1E(out, &st);
+        Push__24ParticleEmitterStateListFRC1E(out, &st);
     }
 }

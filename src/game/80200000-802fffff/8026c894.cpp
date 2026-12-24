@@ -35,9 +35,9 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 typedef unsigned char u8;
-struct A { virtual ~A(); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1 : B {
+struct EntityBase { virtual ~EntityBase(); virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual void v60(); virtual void v61(); virtual void v62(); virtual void v63(); virtual void v64(); virtual void v65(); virtual void v66(); virtual void v67(); virtual void v68(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct L1 : EntityInterface {
     char pad14[8];
     unsigned char m1c;
     L1() { m1c = 0; *(int *)((char *)this + 0x18) = 0; *(int *)((char *)this + 0x14) = 0; }
@@ -48,7 +48,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 struct Sx { virtual void s0(); Sx() {} };
-struct X_8033be60 : B, Sx { char pad[0x9c - 0x18]; int m9c, ma0, ma4, ma8, mac; X_8033be60() { m9c = 0; ma0 = 0; ma4 = 0; ma8 = 0; mac = 0; } virtual ~X_8033be60(); };
+struct Ent_ANIM_COMPOUND : EntityInterface, Sx { char pad[0x9c - 0x18]; int m9c, ma0, ma4, ma8, mac; Ent_ANIM_COMPOUND() { m9c = 0; ma0 = 0; ma4 = 0; ma8 = 0; mac = 0; } virtual ~Ent_ANIM_COMPOUND(); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float x18; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int x70; int x74; int x78; int x7c; };
@@ -56,10 +56,10 @@ struct Desc { V4 p; float a; int x1c; char *x20; int x24; char *x28; int x2c, x3
 struct T { char p[0x3c]; char *x3c; };
 extern "C" void *strlen(void *);
 extern "C" void fn_802319e8(void *, Desc *, void *);
-extern "C" X_8033be60 *fn_8026c894(T *self, S **argp) {
+extern "C" Ent_ANIM_COMPOUND *fn_8026c894(T *self, S **argp) {
     S *s = *argp;
     void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    X_8033be60 *o = new (p) X_8033be60;
+    Ent_ANIM_COMPOUND *o = new (p) Ent_ANIM_COMPOUND;
     bool b = s->x6c != 0;
     int k = s->x70;
     Desc d;

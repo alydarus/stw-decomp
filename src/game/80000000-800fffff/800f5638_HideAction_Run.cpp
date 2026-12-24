@@ -5,19 +5,19 @@
 
 struct B0 { char d[0xec]; };
 struct Ent : B0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void rel(int); };
-struct ActionIterator { int p[5]; ActionIterator(); ActionIterator(const ActionIterator &); Ent **get(); void __pp(); bool ne(const ActionIterator &); };
-struct ActionList { ActionIterator begin() const; ActionIterator end() const; };
-struct Holder { int z; ActionList l; };
+struct WidgetIterator { int p[5]; WidgetIterator(); WidgetIterator(const WidgetIterator &); Ent **Get(); void __pp(); bool NotEqual(const WidgetIterator &); };
+struct WidgetList { WidgetIterator Begin() const; WidgetIterator End() const; };
+struct Holder { int z; WidgetList l; };
 struct O { Ent *first; Holder *h; };
 extern "C" void Run__6ActionFPvPv(O *, Holder *, Holder *);
 void HideAction_Run(O *o, Ent *a, Holder *b) {
     if (o->first) o->first->rel(1);
     else if (o->h) {
-        for (ActionIterator c = o->h->l.begin(); c.ne(o->h->l.end()); c.__pp()) (*c.get())->rel(1);
+        for (WidgetIterator c = o->h->l.Begin(); c.NotEqual(o->h->l.End()); c.__pp()) (*c.Get())->rel(1);
     }
     else if (a) a->rel(1);
     else if (b) {
-        for (ActionIterator c = b->l.begin(); c.ne(b->l.end()); c.__pp()) (*c.get())->rel(1);
+        for (WidgetIterator c = b->l.Begin(); c.NotEqual(b->l.End()); c.__pp()) (*c.Get())->rel(1);
     }
     Run__6ActionFPvPv(o, (Holder *)a, b);
 }

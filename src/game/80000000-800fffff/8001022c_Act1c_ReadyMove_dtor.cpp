@@ -20,8 +20,8 @@ struct CharacterFns : Character {
         flags233.b7 = 0;
     }
 };
-struct Activity_8031BC48 : Activity { virtual ~Activity_8031BC48(); };    /* vtable 0x8031BC48, destructor 0x800a33bc (exact) */
-struct Act1c_ReadyMove : Activity_8031BC48 {    /* vtable 0x80311690 */
+struct BowActivity : Activity { virtual ~BowActivity(); };    /* vtable 0x8031BC48, destructor 0x800a33bc (exact) */
+struct Act1c_ReadyMove : BowActivity {    /* vtable 0x80311690 */
     int x10;
     int x14;
     virtual void Update();    /* 0x8000fe0c */

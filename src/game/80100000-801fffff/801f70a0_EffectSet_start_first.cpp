@@ -4,13 +4,13 @@
 
 struct Character;
 struct CharacterSounds;
-struct Effect_801F7218;
+struct SejanusBomb;
 struct MissileVolley;
 struct Beam;
-struct EffectSet { Effect_801F7218 *x0; MissileVolley *x4; Beam *x8; };
+struct EffectSet { SejanusBomb *x0; MissileVolley *x4; Beam *x8; };
 extern "C" CharacterSounds D_803af484;
 extern "C" void fn_80204340(CharacterSounds *, int sound, Character *);
-extern "C" void Effect_801F7218_start(Effect_801F7218 *, Character *, Character *);
+extern "C" void Effect_801F7218_start(SejanusBomb *, Character *, Character *);
 extern "C" void EffectSet_start_first(EffectSet *e, Character *a, Character *b) {
     fn_80204340(&D_803af484, 136, a);
     Effect_801F7218_start(e->x0, a, b);

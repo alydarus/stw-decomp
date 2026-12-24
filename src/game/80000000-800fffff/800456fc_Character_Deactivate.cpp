@@ -10,9 +10,9 @@
    - release_power = Xbox 0xa4a80 (cdecl): signed-char search of the 5-entry pool D_803500b0, one flag byte each in
      sda_m7f80 (r13-0x7f80 = 0x80477d00).
    Evidence for types: the objects at +0x540/+0x54c/+0x560 are built by 8002ed34/8002a6b0/801d8e9c on the
-   Class_v803145bc constructor 8002ea68 and get the Character at +0x20; vtable 0x803145bc has its own destructor
+   CharacterOrder constructor 8002ea68 and get the Character at +0x20; vtable 0x803145bc has its own destructor
    8002e324 at +0x7c (declared in include/entity_iface_803145bc.h). +0x550 is only ever deleted through +0x7c, the
-   Class_v80316cf0 destructor slot. ActiveCharacters (D_80358f58) keeps an int per CharacterType at +0x350 (index
+   EntityInterface destructor slot. ActiveCharacters (D_80358f58) keeps an int per CharacterType at +0x350 (index
    char_type, 0..0x56; Xbox decrements [type*4+0x30f290]). CombatManager_dtor gets 1 in r4 (80045904). The HitActivity
    pointer is used for the bits and the restart, as in 80053b04. Field names follow character_generated.h; the
    sub-object at +0x450 is passed to 800e309c (slot byte +0x94) and 8008ad54 (bits +0x76, Character at +0x8c).
@@ -42,7 +42,7 @@ struct S450 {
     char p95[0xa8 - 0x95];
 };
 struct CombatManager;
-struct Character : Class_v80316cf0 {
+struct Character : EntityInterface {
     char p14[0xc0 - 0x14];
     PowerState *power;
     int char_type;
@@ -71,13 +71,13 @@ struct Character : Class_v80316cf0 {
     CharacterOrderState **queue;
     char p538[4];
     CharacterOrderState *order_cur;
-    Class_v803145bc *x540;
-    Class_v803145bc *order_next;
+    CharacterOrder *x540;
+    CharacterOrder *order_next;
     CombatManager *combat_mgr;
-    Class_v803145bc *player_input;
-    Class_v80316cf0 *x550;
+    CharacterOrder *player_input;
+    EntityInterface *x550;
     char p554[0x560 - 0x554];
-    Class_v803145bc *reaction_table;
+    CharacterOrder *reaction_table;
     char p564[0x5d1 - 0x564];
     Flags8 f5d1;
     char p5d2[0x60c - 0x5d2];
@@ -135,7 +135,7 @@ inline void Character::clear_queue() {
     u32 i;
     for (i = 0; i < queue_n; i++) {
         queue[i]->owner = 0;
-        queue[i]->vf094();
+        queue[i]->ResetState();
     }
     OrderArray_Clear(&queue);
     queue_n = 0;
@@ -181,8 +181,8 @@ extern "C" void Character_Deactivate(Character *c) {
     fn_8001e808(act, -1);
     fn_8015e9a4(c);
     if (c->order_cur) {
-        c->order_cur->vf128(c, 0);
-        c->order_cur->vf094();
+        c->order_cur->OnLeave(c, 0);
+        c->order_cur->ResetState();
     }
     PathSlots_Release(D_8038f4f4, &c->path);
     c->path_active = 0;

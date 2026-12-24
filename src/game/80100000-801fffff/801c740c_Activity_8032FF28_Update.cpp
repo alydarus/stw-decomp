@@ -70,7 +70,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 extern "C" u8 EntityManager_has_pickup_from(char *, Character *, int);
 extern "C" void fn_8015a14c(int, const V4 *, int);
 extern "C" void fn_80159cc4(int);
-extern "C" f32 hover_height__17Activity_8032FF50FiPvii(Climb *, u8, const V4 *, u8, u8);
+extern "C" f32 hover_height__9HoverBaseFiPvii(Climb *, u8, const V4 *, u8, u8);
 
 #include "include/anim_play.h"
 
@@ -92,7 +92,7 @@ extern "C" void Activity_8032FF28_Update(Climb *c)
         }
     }
     if (!c->done) {
-        hover_height__17Activity_8032FF50FiPvii(c, c->active, &c->base.owner->pos, 0, 0);
+        hover_height__9HoverBaseFiPvii(c, c->active, &c->base.owner->pos, 0, 0);
         if (!c->active && c->base.owner->pos.y < 0.25f + ((const Actor *)c->base.owner)->floor_height()) {
             c->done = 1;
             c->base.owner->flags234.b0 = 0;

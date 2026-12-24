@@ -13,7 +13,7 @@ extern float Rng_float(int *);
 extern void Activities_StartShieldBashFull(Bits8 *, Character *, char *, int, int);
 extern void Tactics_PostNote40000(Health *, int, int);
 extern void Navigator_set_flag3c(char *, int);
-extern void Stop__11BlockModuleFv(T *);
+extern void choose_state__11BlockModuleFv(T *);
 void fn_8012f824(T *t) {
     Character *e;
     Character *p;
@@ -65,6 +65,6 @@ void fn_8012f824(T *t) {
             b = D_80360434[0];
             t->next_time = 0.5f + (0.5f * Rng_float(&sda_m6630) + b);
         }
-        Stop__11BlockModuleFv(t);
+        choose_state__11BlockModuleFv(t);
     }
 }

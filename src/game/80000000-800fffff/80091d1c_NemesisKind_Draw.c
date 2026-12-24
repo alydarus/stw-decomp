@@ -56,7 +56,7 @@ typedef struct {
     Colour colour;
     u8 x10;
     Mtx44 matrix;
-} Entry_800640a4;
+} StaticModelInstance;
 
 /* vtable 0x8031b6b0, 0x1188 bytes */
 typedef struct {
@@ -67,7 +67,7 @@ typedef struct {
     int type;
     ModelSet spear;    /* "spear\variation_2\" */
     u8 show_item;
-    Entry_800640a4 item;
+    StaticModelInstance item;
 } NemesisKind;
 
 extern TextureFile *sda_m72d8;    /* "DATA\CHR_MDLS\STONE\STONE" */

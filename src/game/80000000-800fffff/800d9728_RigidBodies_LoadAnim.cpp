@@ -59,14 +59,14 @@ void __dt__10UNI_STRINGFv(WStr *, int);
 }
 struct V3 { f32 x, y, z; };
 /* track point (constructor 8003f838) and key (constructor 8003f81c), as in 8003cc60 */
-struct Pos : V3 { Pos(); };
+struct Vec3 : V3 { Vec3(); };
 struct V4 { f32 x, y, z, w; };
-struct Key { f32 x, y, z, w; Key(); };
+struct Quat { f32 x, y, z, w; Quat(); };
 /* one body: rest position, parent, flag (constructor 8003b7d4) */
-struct Body_8003b7d4 { f32 x, y, z, w; int x10; u8 x14; Body_8003b7d4(); };
-struct Set { Body_8003b7d4 *bodies; int count; };
+struct SkeletonBone { f32 x, y, z, w; int x10; u8 x14; SkeletonBone(); };
+struct Set { SkeletonBone *bodies; int count; };
 struct Rec { V3 p; f32 w; V4 q; };
-struct Anim { Key *keys; Pos *pos; f32 x8; u16 frames; u16 bodies; f32 travel_length; V3 travel; char p20[0x60 - 0x20]; int x60; };
+struct Anim { Quat *keys; Vec3 *pos; f32 x8; u16 frames; u16 bodies; f32 travel_length; V3 travel; char p20[0x60 - 0x20]; int x60; };
 struct Mgr { char p0[8]; char **names; char pc[4]; Set *sets; char p14[4]; Anim *anims; char p1c[8]; u32 count; };
 struct Level { char p[0x24]; char name[1]; };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
@@ -196,7 +196,7 @@ extern "C" void RigidBodies_LoadAnim(Mgr *o, char *path) {
         u32 bodies = Swap(nb);
         u32 frames = Swap(nf);
         a->count = bodies;
-        a->bodies = new Body_8003b7d4[a->count];
+        a->bodies = new SkeletonBone[a->count];
         int j;
         for (j = 0; j < a->count; j++) {
             a->bodies[j].x10 = -1;
@@ -204,8 +204,8 @@ extern "C" void RigidBodies_LoadAnim(Mgr *o, char *path) {
         }
         b->bodies = bodies;
         b->frames = frames;
-        b->keys = new Key[b->frames * a->count];
-        b->pos = new Pos[b->frames * a->count];
+        b->keys = new Quat[b->frames * a->count];
+        b->pos = new Vec3[b->frames * a->count];
         b->x60 = 0;
         int n = 0;
         int k;

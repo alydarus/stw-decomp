@@ -9,7 +9,7 @@ struct Character;
 
 extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void *Activities_placement_new(int size, ActivitySlot *);
-extern "C" void __ct__10D_803239fcFP9Character(void *, struct Character *);
+extern "C" void __ct__20Act9c_HydraPitEmergeFP9Character(void *, struct Character *);
 
 extern "C" void fn_8014ebb8(ActivitySlot *slot)
 {
@@ -18,5 +18,5 @@ extern "C" void fn_8014ebb8(ActivitySlot *slot)
     Activities_Destroy(slot);
     state = Activities_placement_new(36, slot);
     if (state)
-        __ct__10D_803239fcFP9Character(state, slot->character);
+        __ct__20Act9c_HydraPitEmergeFP9Character(state, slot->character);
 }

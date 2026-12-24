@@ -31,9 +31,9 @@ static const char *earlierText[9] = {
     "ladder indices",
 };
 inline void *operator new[](size_t size) { return fn_80268b30(size, D_80317550, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Element_80076478 {
+struct WaypointLink {
     char p0[0xc];
-    Element_80076478();    /* 0x80076478 */
+    WaypointLink();    /* 0x80076478 */
 };
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -45,4 +45,4 @@ template <class T> struct Array {
         count = n;
     }
 };
-extern "C" void WaypointLinkArray_alloc(Array<Element_80076478> *a, u32 n, const char *name) { a->Allocate(n, name); }
+extern "C" void WaypointLinkArray_alloc(Array<WaypointLink> *a, u32 n, const char *name) { a->Allocate(n, name); }

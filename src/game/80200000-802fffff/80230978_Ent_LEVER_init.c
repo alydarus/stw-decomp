@@ -23,7 +23,7 @@ typedef struct S80230978 {
     s32 x70;
     s32 x74;
 } S80230978;
-void setup__10D_8033bbdcFRC5Setup(S80230978 *arg0, const char *arg1) {
+void setup__9Ent_LEVERFRC5Setup(S80230978 *arg0, const char *arg1) {
     arg0->x30 = (s32) M2C_CFIELD(arg1, s32 *, 0);
     arg0->x34 = (s32) M2C_CFIELD(arg1, s32 *, 4);
     arg0->x38 = (f32) M2C_CFIELD(arg1, f32 *, 8);

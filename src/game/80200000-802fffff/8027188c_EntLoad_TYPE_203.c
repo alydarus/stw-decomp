@@ -13,7 +13,7 @@ typedef struct S8027188c {
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
 
-void *__ct__10D_8032bb00Fv(void *);
+void *__ct__16Ent_BOSS_MONITORFv(void *);
 M2C_UNK fn_80173bb8(void *, s32, void *);
 void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
@@ -24,7 +24,7 @@ void *fn_8027188c(S8027188c *arg0, S8027188cb **arg1) {
     temp_r30 = *arg1;
     var_r31 = fn_80268b30(0x40, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
-     var_r31 = __ct__10D_8032bb00Fv(var_r31);
+     var_r31 = __ct__16Ent_BOSS_MONITORFv(var_r31);
     }
     fn_80173bb8(var_r31, temp_r30->x38, arg0->x3c + temp_r30->x40);
     return var_r31;

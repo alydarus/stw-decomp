@@ -14,7 +14,7 @@ struct List_80100dcc { int x0[5]; ~List_80100dcc(); };
 struct List_80100ea4 { int x0[5]; ~List_80100ea4(); };
 struct List_80100f7c { int x0[5]; ~List_80100f7c(); };
 struct List_80101054 { int x0[5]; ~List_80101054(); };
-struct List_800f7768 { int x0[5]; ~List_800f7768(); };
+struct ScriptLineList { int x0[5]; ~ScriptLineList(); };
 /* the lists of a section, as in 800f335c */
 struct Script {
     int x0[5];
@@ -28,7 +28,7 @@ struct Script {
     List_80100ea4 xa0;
     List_80100f7c xb4;
     List_80101054 xc8;
-    List_800f7768 xdc;
+    ScriptLineList xdc;
     ~Script();
     void operator delete(void *p) { fn_800f43c4(p); }
 };

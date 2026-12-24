@@ -11,10 +11,10 @@ typedef float f32;
 struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
 struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
 /* vtable 0x8031C1B8, destructor 0x800b7034 */
-struct Activity_8031C1B8 : Activity { virtual void Update() = 0; virtual void AnimEnded() = 0;
-    virtual ~Activity_8031C1B8() { WHOLE_BYTE(owner->state30c) = 0; }
+struct ImpactBase : Activity { virtual void Update() = 0; virtual void AnimEnded() = 0;
+    virtual ~ImpactBase() { WHOLE_BYTE(owner->state30c) = 0; }
 };
-struct Activity_DeathStanding : Activity_8031C1B8 {    /* vtable 0x8031C190 */
+struct Activity_DeathStanding : ImpactBase {    /* vtable 0x8031C190 */
     virtual void Update();    /* 0x800ade4c */
     virtual void AnimEnded();    /* 0x800adec8 */
     virtual ~Activity_DeathStanding();

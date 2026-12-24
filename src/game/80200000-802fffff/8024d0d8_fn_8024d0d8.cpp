@@ -52,7 +52,7 @@ int Rng_range(int *seed, int lo, int hi);
 u8 fn_8024d964(O *p, int n, u8 flag, u8 upd, char *out, f32 damp, f32 dt);
 void PageTable_AddUse(char *p, Em *e);
 }
-void fn_8024d7a4(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q);
+void BangSmoke_Start(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q);
 
 extern "C" u8 fn_8024d0d8(S *s, u8 flag, f32 dt) {
     u8 r;
@@ -77,7 +77,7 @@ extern "C" u8 fn_8024d0d8(S *s, u8 flag, f32 dt) {
                     Em *ke = s->pts[j].em();
                     Em *pe = p->em();
                     O *e = &s->e2[j];
-                    fn_8024d7a4(e, &pe->buf->pos[pe->idx].p, &p->v, key(ke), &c, &s->sprites[1]);
+                    BangSmoke_Start(e, &pe->buf->pos[pe->idx].p, &p->v, key(ke), &c, &s->sprites[1]);
                     PageTable_AddUse(s->x8 + 0xc, e->em());
                 }
             }

@@ -11,17 +11,17 @@ struct Probe {
     char p30[0x1d];
     u8 x4da : 1;
     void Reset();
-    void fn_80257208();
-    void fn_80257240();
-    void fn_8025726c();
-    void fn_802572a0();
+    void ResetHeight();
+    void ResetCeiling();
+    void ResetSide();
+    void ResetLookPoint();
 };
 void Probe::Reset() {
     step = 0;
     x4da = 0;
     time = 0.0f;
-    fn_80257208();
-    fn_80257240();
-    fn_8025726c();
-    fn_802572a0();
+    ResetHeight();
+    ResetCeiling();
+    ResetSide();
+    ResetLookPoint();
 }

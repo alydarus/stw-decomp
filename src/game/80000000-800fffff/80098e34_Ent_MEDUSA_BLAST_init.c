@@ -1,9 +1,9 @@
 /* 80098e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_MEDUSA_BLAST_init; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   target_id: 80099928 looks up the entity with the number stored here (8006a218). The layout is that of Entity_8031B72C. */
+   target_id: 80099928 looks up the entity with the number stored here (8006a218). The layout is that of Ent_MEDUSA_BLAST. */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } B8;
-typedef struct { char p[0x3c]; int target_id; char q[0x4c - 0x40]; B8 flags4c; char r[3]; char sound[8]; } Entity_8031B72C;
+typedef struct { char p[0x3c]; int target_id; char q[0x4c - 0x40]; B8 flags4c; char r[3]; char sound[8]; } Ent_MEDUSA_BLAST;
 extern void Sound_BuildEffectList(const char *, void *, void *);
 extern void fn_8015f5c4(void *, const char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4638
@@ -15,7 +15,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-void Ent_MEDUSA_BLAST_init(Entity_8031B72C *e, int target_id, u8 fl) {
+void Ent_MEDUSA_BLAST_init(Ent_MEDUSA_BLAST *e, int target_id, u8 fl) {
     e->target_id = target_id;
     e->flags4c.b2 = fl;
     Sound_BuildEffectList("MEDUSA_BEAM_SOUND", e->sound, 0);

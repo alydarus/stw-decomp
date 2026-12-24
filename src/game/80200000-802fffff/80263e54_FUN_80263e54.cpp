@@ -8,10 +8,10 @@ struct Vec4 {
     Vec4();    /* 0x8005aec0 */
 };
 /* table 0x8033e244 */
-struct Model_8033e244 {
+struct AresFireSprite {
     char p0[0x5c];
-    Model_8033e244();     /* 0x80263eb8 */
-    ~Model_8033e244();    /* 0x80263de8 */
+    AresFireSprite();     /* 0x80263eb8 */
+    ~AresFireSprite();    /* 0x80263de8 */
 };
 /* an effect of 512 sprites (as in 80262ea0): 0xbae0 bytes, the array is made in 80262cc8 */
 struct SpriteEffect {
@@ -22,7 +22,7 @@ struct SpriteEffect {
     int x210;
     char p214[4];
     int handle[32];
-    Model_8033e244 sprites[512];
+    AresFireSprite sprites[512];
     char pba98[0x48];
     SpriteEffect();
     ~SpriteEffect();    /* 0x80263d84 */

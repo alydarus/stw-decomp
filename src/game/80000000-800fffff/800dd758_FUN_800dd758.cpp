@@ -4,8 +4,8 @@
 
 typedef float f32;
 struct V4 { f32 x, y, z, w; };
-struct Handle { int x0; Handle(); ~Handle(); };    /* constructor 800dd80c, destructor 800dd7d0, both empty */
-struct Handles { Handle item[1]; };
+struct TorchHandle { int x0; TorchHandle(); ~TorchHandle(); };    /* constructor 800dd80c, destructor 800dd7d0, both empty */
+struct Handles { TorchHandle item[1]; };
 struct Path {
     char p0[0x1c];
     Handles x1c;

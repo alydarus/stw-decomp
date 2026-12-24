@@ -1,0 +1,27 @@
+/* 80144bcc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func try_next_attack__11MeleeModuleFP7Attacks */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+struct Attacks;
+struct MeleeModule {
+    char p0[0x7c];
+    int choice;
+    u8 try_next_attack(Attacks *);
+};
+extern "C" {
+u8 fn_80144c2c(MeleeModule *, Attacks *);
+u8 fn_80144d90(MeleeModule *, Attacks *);
+u8 fn_80145e98(MeleeModule *, Attacks *);
+}
+u8 MeleeModule::try_next_attack(Attacks *attacks) {
+    switch (choice) {
+    case 1:
+        return fn_80144c2c(this, attacks);
+    case 2:
+        return fn_80144d90(this, attacks);
+    case 3:
+        return fn_80145e98(this, attacks);
+    }
+    return 0;
+}

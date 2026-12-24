@@ -80,7 +80,7 @@ struct Follow {
     char p54[4];
     u8 face;
     char p59[3];
-    Class_v80316cf0 *target;
+    EntityInterface *target;
     char p60[5];
     Bits f65;
     char p66[2];
@@ -96,7 +96,7 @@ extern "C" void fn_8013622c(Follow *f) {
     f->manager->f128.b80 = 0;
     if (f->chr->moving()) {
         if (f->face) {
-            Activities_StartSteerBase_v1(&f->chr->mover, f->target->vf098(), 0x1a, 0.0f);
+            Activities_StartSteerBase_v1(&f->chr->mover, f->target->GetPosition(), 0x1a, 0.0f);
         } else {
             Skel *s = f->chr->skel;
             if (!s->anim_data[ANIM_FIGHT_READY_DEFENSIVE_BCK] &&
@@ -104,7 +104,7 @@ extern "C" void fn_8013622c(Follow *f) {
                 f->time = 0.0f;
                 return;
             }
-            fn_800209f4(&f->chr->mover, f->target->vf098());
+            fn_800209f4(&f->chr->mover, f->target->GetPosition());
         }
     }
     f->time = f->time - f->manager->frame_time;

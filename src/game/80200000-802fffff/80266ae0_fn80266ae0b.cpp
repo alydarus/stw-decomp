@@ -9,18 +9,18 @@ typedef struct {
 } Music;
 
 /* Add is written out at 802674b4 */
-template <class T> struct Pool_802674b4 { T *Add(const T &item); };
+template <class T> struct MusicQueue { T *Add(const T &item); };
 extern "C" {
 extern char D_8044e3b4[];
 extern Music D_8044e3c8;
-void Clear__12Blk_80267948Fv(char *p);
+void Clear__10MusicQueueFv(char *p);
 
 void fn_80266ae0(void *unused) {
     s32 none;
 
-    Clear__12Blk_80267948Fv(D_8044e3b4);
+    Clear__10MusicQueueFv(D_8044e3b4);
     none = 0;
-    ((Pool_802674b4<int> *)D_8044e3b4)->Add(none);
+    ((MusicQueue<int> *)D_8044e3b4)->Add(none);
     D_8044e3c8.current = 0;
 }
 }

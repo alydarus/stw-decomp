@@ -38,15 +38,15 @@ extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 #include "include/anim_play.h"
 
-struct Order : Class_v803145bc {
-    virtual void vf14c(Class_v80316cf0 *);
-    virtual Class_v80316cf0 *vf150();
-    virtual Class_v80316cf0 *vf154();
+struct Order : CharacterOrder {
+    virtual void vf14c(EntityInterface *);
+    virtual EntityInterface *vf150();
+    virtual EntityInterface *vf154();
     virtual u8 vf158();
     char p14[0x54 - 0x14];
     Flags8 f54;
 };
-struct Character : Class_v80316cf0 {
+struct Character : EntityInterface {
     V3 pos;
     char p20[0xe0 - 0x20];
     AnimPlayer anim;

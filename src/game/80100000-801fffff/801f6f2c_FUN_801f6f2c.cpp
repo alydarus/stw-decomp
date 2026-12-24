@@ -5,11 +5,11 @@ extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* three effects made with new; the classes are named after their destructors */
-struct Effect_801F7218 { ~Effect_801F7218(); };
+struct SejanusBomb { ~SejanusBomb(); };
 struct MissileVolley { ~MissileVolley(); };
 struct Beam { ~Beam(); };
 struct EffectSet {
-    Effect_801F7218 *x0;
+    SejanusBomb *x0;
     MissileVolley *x4;
     Beam *x8;
     ~EffectSet();

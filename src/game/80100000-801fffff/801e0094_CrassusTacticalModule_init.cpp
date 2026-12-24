@@ -1,13 +1,13 @@
 /* CrassusTacticalModule_init @ 801e0094  EXACT GC/2.7 -O4,s -str pool -relax_pointers - alydarus (AI-generated); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* reset of the tactical module of Crassus: looks up the entities of the fight with Medusa's head by name. Without the
-   trigger or the places the fight is off (r13-0x6838 stays empty). vf0b0 of a character returns itself (80049d40). */
+   trigger or the places the fight is off (r13-0x6838 stays empty). GetCharacter of a character returns itself (80049d40). */
 //CPP
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
 extern "C" {
 int sprintf(char *, const char *, ...);
-Class_v80316cf0 *EntityManager_find_by_name(void *, char *, int);
+EntityInterface *EntityManager_find_by_name(void *, char *, int);
 void PowerState_clear_rage(PowerState *);
 extern char D_8035B330[];
 }
@@ -35,7 +35,7 @@ struct Gb { char pad[0x753]; Bits8 f; };
 extern Gb D_80448BC0;
 struct V { float x, y, z, w; };
 extern V D_8038B5DC;
-extern Class_v80316cf0 *D_803CC4C4[8];
+extern EntityInterface *D_803CC4C4[8];
 /* the character with its virtuals: the first one gives the name */
 struct Named { virtual const char *name(); char pad4[0x10]; V pos; };
 extern Character *sda13_m6838;
@@ -52,7 +52,7 @@ extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
     m->place_count = 8;
     for (signed char j = 0; j < 8; j++) {
         sprintf(buf, "%s_m%d", ((Named *)m->base.tactical.base.host)->name(), j + 1);
-        Class_v80316cf0 *p = EntityManager_find_by_name(D_8035B330, buf, 1);
+        EntityInterface *p = EntityManager_find_by_name(D_8035B330, buf, 1);
         D_803CC4C4[j] = p;
         if (D_803CC4C4[j] == 0) {
             m->place_count = j;
@@ -67,11 +67,11 @@ extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
         D_80448BC0.f.b1 = 1;
     }
     sprintf(buf, "%s_Medusa", ((Named *)m->base.tactical.base.host)->name());
-    Class_v80316cf0 *p2 = EntityManager_find_by_name(D_8035B330, buf, 1);
+    EntityInterface *p2 = EntityManager_find_by_name(D_8035B330, buf, 1);
     if (p2 == 0) {
         m->medusa = 0;
     } else {
-        m->medusa = (Character *)p2->vf0b0();
+        m->medusa = (Character *)p2->GetCharacter();
         if (m->medusa == 0) {
             m->place_count = 0;
         } else {

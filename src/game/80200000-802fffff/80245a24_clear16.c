@@ -8,7 +8,7 @@
 typedef struct { float x, y, z; int size; } Quad;
 typedef struct { Quad *block; u16 page; u16 slot; } Handle;
 typedef struct { char p0[0x2c]; Handle *quads[0x10]; } Item;
-void Release__5StripFv(Item *);
+void ReleaseBlock__21CharacterBreathEffectFv(Item *);
 void fn_80245a24(Item *item) {
     int i;
     int j;
@@ -17,5 +17,5 @@ void fn_80245a24(Item *item) {
         quad->block[quad->slot].size = -1;
     }
     for (j = 0; j < 0x10; j++) {}
-    Release__5StripFv(item);
+    ReleaseBlock__21CharacterBreathEffectFv(item);
 }

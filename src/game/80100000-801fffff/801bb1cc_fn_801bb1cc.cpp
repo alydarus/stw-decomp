@@ -7,10 +7,10 @@
  * addresses starts at 0x803c8514. The constructor follows this function in the DOL; the class keeps an address name. */
 #include "include/game/startup_800de4b0.h"
 struct S_803c76ec;
-extern "C" S_803c76ec *__ct__23Projectiles_fn_801bb320Fv(S_803c76ec *);
+extern "C" S_803c76ec *__ct__11ProjectilesFv(S_803c76ec *);
 struct S_803c76ec {
     u8 x0[0xe28];
-    S_803c76ec() { __ct__23Projectiles_fn_801bb320Fv(this); }
+    S_803c76ec() { __ct__11ProjectilesFv(this); }
 };
 
 static StartupHalf sda_m6950(0x7fff);

@@ -67,7 +67,7 @@ struct Chase {
 extern "C" {
 extern World D_80358f58;
 extern char D_8035b330[];
-Class_v80316cf0 *EntityManager_get_entity_mapped(char *mgr, int id);
+EntityInterface *EntityManager_get_entity_mapped(char *mgr, int id);
 u8 Ent_ACT_PURSUE_CheckTargetMoved(Chase *c, const V4 *p, int region);
 void fn_8001e79c(ActivitySlot *a, int frames);
 u8 Path_IsWalkBlocked(PathBody *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
@@ -81,7 +81,7 @@ inline void Chase::update_target()
 {
     if (!cached) {
         if (mode == 1)
-            target = (Character *)EntityManager_get_entity_mapped(D_8035b330, id)->vf0b0();
+            target = (Character *)EntityManager_get_entity_mapped(D_8035b330, id)->GetCharacter();
         else if (mode == 0)
             target = D_80358f58.player;
         cached = target;

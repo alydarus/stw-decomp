@@ -5,15 +5,15 @@
 
 
 typedef unsigned char u8;
-struct A {
+struct EntityBase {
 virtual void v00();
-A() {} };
-struct B : A {
+EntityBase() {} };
+struct EntityInterface : EntityBase {
 short a, b;
 int c, d;
 short e;
 unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
-B() {
+EntityInterface() {
 a = 0;
 b = 0;
 c = 0;
@@ -21,16 +21,16 @@ d = 0;
 e = 0;
 f0 = 1;
 f1 = 1;
-} virtual ~B();
+} virtual ~EntityInterface();
 };
-struct L1 : B {
+struct UpdateListEntity : EntityInterface {
 int m14, m18;
 u8 m1c;
-L1() {
+UpdateListEntity() {
 m1c = 0;
 m18 = 0;
 m14 = 0;
-} virtual ~L1();
+} virtual ~UpdateListEntity();
 };
 struct Own {
 char p[0x3c];
@@ -54,7 +54,7 @@ extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(Own *, int);
 extern "C" int TextManager_FindText(char *, void *, int);
 extern void *sda_m6888;
-struct Ent_VOICEOVER : L1 {
+struct Ent_VOICEOVER : UpdateListEntity {
     int o20, o24, o28; char *o2c;
     bool o30;
     int o34;

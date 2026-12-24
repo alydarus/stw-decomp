@@ -28,7 +28,7 @@ static inline float sq(float v) { return v * v; }
 static inline float lenSq(const V *v) { float yy = sq(v->y); float zz = sq(v->z); float xx = sq(v->x); return zz + (xx + yy); }
 void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
     float r = blast->radius;
-    Class_v80316cf0 *goal;
+    EntityInterface *goal;
     Character *host;
     m->blast = 0;
     m->flags.b1 = 0;
@@ -44,7 +44,7 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         host->activity.data.flags.half.f11 = 1;
     }
     {
-        V *q = blast->vf098();
+        V *q = blast->GetPosition();
         V a;
         V b;
         V *pa = &a;
@@ -60,7 +60,7 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         if (d > r * r) return;
     }
     if (host->activity.data.id == 0xc3) {
-        V *q = blast->vf098();
+        V *q = blast->GetPosition();
         V a;
         V b;
         V *pa = &a;
@@ -87,7 +87,7 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         host->activity.data.flags.half.f4 = 1;
         host->activity.data.flags.half.f11 = 1;
         Character_ApplyDamage(m->base.tactical.base.host, 0x32, 0, 1);
-        if (goal) fn_80020ddc(&m->base.tactical.base.host->activity.data, goal->vf098());
+        if (goal) fn_80020ddc(&m->base.tactical.base.host->activity.data, goal->GetPosition());
         else fn_80020d5c(&m->base.tactical.base.host->activity.data, m->base.tactical.base.target, 0xf, 0);
     }
 }

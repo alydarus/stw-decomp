@@ -34,7 +34,7 @@ extern "C" void Character_TurnToStone(Ch *c, Ch *from, u8 heavy) {
         return;
     fn_8015a14c(0x43, &c->pos, 0);
     if (c->char_type == 0x3f || c->char_type == 0x48) {
-        c->order_cur->vf138(from, 0, 7, 0);
+        c->order_cur->OnDamage(from, 0, 7, 0);
         return;
     }
     if (c->char_type == 1 || c->char_type == 0x44 || c->char_type == 0x45 || c->char_type == 0x43 ||

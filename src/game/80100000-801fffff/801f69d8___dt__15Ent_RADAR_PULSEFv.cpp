@@ -10,28 +10,28 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
+struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
     virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
     virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
-    virtual ~Entity() {
+    virtual ~EntityInterface() {
         x8 = 0;
         parent = 0;
     }
     u16 id, x6;
     void *x8;
-    Entity *parent;
+    EntityInterface *parent;
     u16 x10;
     Bits flags12;
 };
-struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
+struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
     int x14, x18;
     u8 x1c;
-    virtual ~Entity_8031B858() {}    /* 0x8009a544 */
+    virtual ~UpdateListEntity() {}    /* 0x8009a544 */
 };
 struct FloatArray {
     f32 *data;
@@ -40,18 +40,18 @@ struct FloatArray {
     ~FloatArray() { Free(); }
 };
 struct IndexArray {
-    Entity **data;
+    EntityInterface **data;
     int size;
     void Free();    /* 0x8006b834 */
     ~IndexArray() { Free(); }
 };
-struct Ent_RADAR_PULSE : Entity_8031B858 {    /* vtable 0x80331E68 */
+struct Ent_RADAR_PULSE : UpdateListEntity {    /* vtable 0x80331E68 */
     FloatArray times;
     FloatArray timers;
     IndexArray targets;
     virtual void f10();    /* 0x801f67a4 */
     virtual void f14();    /* 0x801f67b0 */
-    virtual void Trigger(Entity *who);    /* 0x801f65d8 */
+    virtual void Trigger(EntityInterface *who);    /* 0x801f65d8 */
     virtual void f1C();    /* 0x801f67f0 */
     virtual void f20();    /* 0x801f681c */
     virtual void OnEnable();    /* 0x801f6848 */
@@ -63,5 +63,5 @@ Ent_RADAR_PULSE::~Ent_RADAR_PULSE() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, target_id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
-    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AT(Entity, flags12, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AT(EntityInterface, flags12, Shared_Entity, ent_flags));

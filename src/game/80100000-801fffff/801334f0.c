@@ -19,7 +19,7 @@ s8 Rng_int(void *, int);
 float Rng_float(void *);
 void fn_8001ed4c(Bits8 *, Character *, int, int);
 void fn_80131fc8(O *);
-void Stop__10MoveModuleFv(S *);
+void stop_moving__14SteeringHelperFv(S *);
 static inline void apply(O *o, int s) {
     if (o->state == s) return;
     o->state = s;
@@ -101,7 +101,7 @@ void fn_801334f0(O *o) {
         }
         if (hit) {
             o->taunt_activity = o->host->activity.data.id;
-            Stop__10MoveModuleFv(o->steering);
+            stop_moving__14SteeringHelperFv(o->steering);
             o->steering->flags65.b6 = 1;
         }
     } else {

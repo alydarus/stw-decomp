@@ -49,11 +49,11 @@ struct EntityManager {
     char p0[9];
     u8 enabled;
     char pa[2];
-    Class_v80314708 **entities;
+    EntityBase **entities;
     u32 count;
     char p14[0x48 - 0x14];
     Arr<u32, 2000> ids;
-    Arr<Class_v80316cf0 *, 2000> args;
+    Arr<EntityInterface *, 2000> args;
     u32 head;
     u32 tail;
     u8 deferring;
@@ -72,13 +72,13 @@ struct EntityManager {
         deferring = 1;
         flushing = 0;
     }
-    void push(u32 id, Class_v80316cf0 *arg) {
+    void push(u32 id, EntityInterface *arg) {
         ids[head] = id;
         args[head] = arg;
         u32 n = ++head;
         head = n % 2000;
     }
-    void send(u32 id, Class_v80316cf0 *arg) {
+    void send(u32 id, EntityInterface *arg) {
         if (id == 0) return;
         if (D_80478578->flags233.b1 || fn_800dc374(&D_8038d3c8)) return;
         if (!started) return;
@@ -86,7 +86,7 @@ struct EntityManager {
         if (deferring) {
             push(id, arg);
         } else {
-            entities[id]->vf018(arg);
+            entities[id]->Trigger(arg);
         }
     }
     void flush() {
@@ -113,12 +113,12 @@ extern "C" void EntityManager_start(EntityManager *m) {
     Reset__12RestartPointFv(&D_804575a0);
     for (u32 i = 0; i < m->count; i++) {
         if (m->entities[i]) {
-            m->entities[i]->vf00c();
+            m->entities[i]->vm3();
         }
     }
     for (u32 i = 0; i < m->count; i++) {
         if (m->entities[i]) {
-            m->entities[i]->vf010();
+            m->entities[i]->Start();
         }
     }
     fn_8020599c(&D_803d837c);

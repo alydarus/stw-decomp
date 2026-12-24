@@ -24,9 +24,9 @@ extern "C" char D_80316cb0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 56, 4); }
 /* constructor 8006125c, destructor 80061268 */
-struct Owner_80061268 { int x0[4]; Owner_80061268(); ~Owner_80061268(); };
-struct Array { Owner_80061268 *p; int n; };
+struct RigidBodyEntry { int x0[4]; RigidBodyEntry(); ~RigidBodyEntry(); };
+struct Array { RigidBodyEntry *p; int n; };
 extern "C" void RigidBodyEntryArray_Alloc(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
-    a->p = new Owner_80061268[n];
+    a->p = new RigidBodyEntry[n];
     a->n = n;
 }

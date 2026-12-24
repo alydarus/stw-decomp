@@ -18,10 +18,10 @@ typedef struct {
 } Ent_ACT_GUARD;
 
 extern char D_80331058[];
-extern void __ct__14Order_803145bcFii(Ent_ACT_GUARD *order, int type, int);
+extern void __ct__14CharacterOrderFii(Ent_ACT_GUARD *order, int type, int);
 
 Ent_ACT_GUARD *Ent_ACT_GUARD_ctor(Ent_ACT_GUARD *order) {
-    __ct__14Order_803145bcFii(order, 0x1B, 0);
+    __ct__14CharacterOrderFii(order, 0x1B, 0);
     order->vtbl = D_80331058;
     order->walk_args[0] = 0.2f;
     order->walk_args[1] = 0.7f;

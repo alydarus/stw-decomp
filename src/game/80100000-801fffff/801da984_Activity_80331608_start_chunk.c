@@ -16,7 +16,7 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 enum { CUTSCENE_CLIP = 0x180 };    /* 801da5ec starts clip 0x180 + idx on the owner */
 extern Anim *D_803cc934[];
-extern char __ct__3KeyFv[];
+extern char __ct__4QuatFv[];
 extern Pth **sda13_m7790;
 extern const float sda2_m4bf0;
 void memset(void *, int, int);
@@ -170,7 +170,7 @@ void Activity_80331608_start_chunk(Self *self)
         }
         a->n = n;
         p = (char *)((u32)(p + 3) & ~3);
-        __construct_array(arr, __ct__3KeyFv, 0, 0x10, 0x41);
+        __construct_array(arr, __ct__4QuatFv, 0, 0x10, 0x41);
         {
             u32 i;
             for (i = 0; i < m; i++) {

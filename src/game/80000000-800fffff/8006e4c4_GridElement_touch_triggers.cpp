@@ -4,7 +4,7 @@
 #include "match/A/ctx_A.h"
 
 struct Ent;
-extern "C" void check_crossing__15Entity_803301E8FP9CharacterUc(Ent *, void *, int);
+extern "C" void check_crossing__11TriggerAreaFP9CharacterUc(Ent *, void *, int);
 struct Box3 { Ent *o; float x0, y0, z0, x1, y1, z1; };
 struct Box1 { Ent *o; float a, b; };
 struct M { char pad[0x78]; Box3 *b3; unsigned n3; Box1 *b1; unsigned n1; };
@@ -15,11 +15,11 @@ extern "C" void GridElement_touch_triggers(M *m, void *t, float *v) {
     unsigned i;
     for (i = 0; i < m->n3; i++) {
         Box3 *b = &m->b3[i];
-        if (in3(b, x, v)) check_crossing__15Entity_803301E8FP9CharacterUc(b->o, t, 1);
+        if (in3(b, x, v)) check_crossing__11TriggerAreaFP9CharacterUc(b->o, t, 1);
     }
     float y = v[1];
     for (i = 0; i < m->n1; i++) {
         Box1 *b = &m->b1[i];
-        if (in1(b, y)) check_crossing__15Entity_803301E8FP9CharacterUc(b->o, t, 1);
+        if (in1(b, y)) check_crossing__11TriggerAreaFP9CharacterUc(b->o, t, 1);
     }
 }

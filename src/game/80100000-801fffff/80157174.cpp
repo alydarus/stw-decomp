@@ -39,10 +39,10 @@ u8 fn_8015b128(u32 group);
 u8 fn_8015b440(u32 group);
 }
 static inline f32 LeastVolume(u32 group) { return D_803a9268[group]; }
-struct C_80324f94 : Effect {    /* vtable 0x80324F94 */
+struct EffectF2 : Effect {    /* vtable 0x80324F94 */
     Entry *entry;
 };
-extern "C" void fn_80157174(C_80324f94 *o, const Vec4 &pos, void *owner) {
+extern "C" void fn_80157174(EffectF2 *o, const Vec4 &pos, void *owner) {
     if (o->entry) {
         if (!fn_8015b128(o->entry->group) || (fn_8015b128(o->entry->group) && o->entry->volume >= LeastVolume(o->entry->group)) ||
             o->entry->always) {

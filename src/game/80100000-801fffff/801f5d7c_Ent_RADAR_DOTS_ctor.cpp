@@ -23,15 +23,15 @@ static const char *earlierText[8] = {
     "COUNTDOWN_1",
     "COUNTDOWN_0",
 };
-struct A { virtual ~A(); A() {} };
-struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
-struct L1 : B { int m14, m18; u8 m1c; L1() { m1c = 0; m18 = 0; m14 = 0; } virtual ~L1(); };
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
+struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct Arr { int *p; int n; Arr() { p = 0; n = 0; } };
 /* the allocators are C functions in their own sources: 8006b7dc for x28 and x30, 80049b80 for x38 (bl at +0xdc..+0x160);
    the label goes in r5 here, their sources do not read it */
 extern "C" void fn_8006b7dc(Arr *, int, const char *);
 extern "C" void PtrArray_Alloc_character(Arr *, int, const char *);
-struct Ent_RADAR_DOTS : L1 {
+struct Ent_RADAR_DOTS : UpdateListEntity {
     u8 b20, b21, b22; void *x24; Arr x28, x30; Arr x38; bool b40;
     Ent_RADAR_DOTS(int *src, u8 a, u8 n, bool flag, void *h);
     virtual ~Ent_RADAR_DOTS();

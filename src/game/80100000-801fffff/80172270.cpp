@@ -51,7 +51,7 @@ extern char *sda_m7538;
 extern char D_80358f58[];
 extern char D_8035b330[];
 void Character_SaveSnapshot(Character *, ActorState *);
-void RemoveActor__15Entity_8032C0F4FUc(OwnEntity *, int);
+void RemoveActor__13Ent_CHARACTERFUc(OwnEntity *, int);
 void Grid_DropPointToFloor(void *, V4 *);
 void Entity_set_enabled(OwnEntity *, int);
 Character *ActiveCharacters_Activate(char *, int, V4 *);
@@ -94,7 +94,7 @@ void fn_80172270(OwnEntity *e, const V4 *p, f32 angle)
         Character_SaveSnapshot(e->actor, &state);
         hasState = true;
     }
-    RemoveActor__15Entity_8032C0F4FUc(e, 1);
+    RemoveActor__13Ent_CHARACTERFUc(e, 1);
     e->startPos.Set(p->x, p->y, p->z);
     e->startAngle = angle;
     V4 v;

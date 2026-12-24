@@ -7,11 +7,11 @@ struct Character;
 struct Vec4;
 struct Vec3;
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_8032FF3C : Activity {
-    Activity_8032FF3C(Character *, Character *, V3 *, const V4 *, unsigned char, unsigned char);
-    virtual ~Activity_8032FF3C();
+struct Act64_Levitate : Activity {
+    Act64_Levitate(Character *, Character *, V3 *, const V4 *, unsigned char, unsigned char);
+    virtual ~Act64_Levitate();
 };
 extern "C" void Activities_StartLevitate_v1(ActivitySlot *slot, Character *a, V3 *b, u8 c) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_8032FF3C(slot->character, a, b, 0, 0, c);
+    new (slot->storage) Act64_Levitate(slot->character, a, b, 0, 0, c);
 }

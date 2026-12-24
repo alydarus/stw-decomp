@@ -48,17 +48,17 @@ struct Base_80311958 {
     virtual ~Base_80311958(); virtual void v0();
     Base_80311958(Character *o, int k) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(k) {}
 };
-struct Mid : Base_80311958 { virtual ~Mid();
+struct ImpactBase : Base_80311958 { virtual ~ImpactBase();
     virtual void v0();
-    Mid(Character *o) : Base_80311958(o, 0x44) { o->q0 = 1; o->r2 = 0; }
+    ImpactBase(Character *o) : Base_80311958(o, 0x44) { o->q0 = 1; o->r2 = 0; }
 };
-struct Activity_ArrowOnGround : Mid { virtual ~Activity_ArrowOnGround();
+struct Activity_ArrowOnGround : ImpactBase { virtual ~Activity_ArrowOnGround();
     Q *x10; int x14;
     u8 c0 : 1; u8 c1 : 1;
     virtual void v0();
     Activity_ArrowOnGround(Character *o, Q *q);
 };
-Activity_ArrowOnGround::Activity_ArrowOnGround(Character *o, Q *q) : Mid(o), x10(0) {
+Activity_ArrowOnGround::Activity_ArrowOnGround(Character *o, Q *q) : ImpactBase(o), x10(0) {
     x10 = q;
     if (q) x14 = q->x6;
     f1 = 0;

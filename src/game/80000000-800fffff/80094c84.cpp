@@ -11,19 +11,19 @@ struct S1 { virtual void a() = 0; }; struct S2 { virtual void a() = 0; }; struct
 struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct SharedTextures { ~SharedTextures(); char d[0xc]; };
-struct Grid_8020d9e8 { void f(); ~Grid_8020d9e8(); char d[8]; };
-struct W { Grid_8020d9e8 m; ~W() {} };
-struct X_8020e424 { void Release(); char d[12]; };
-extern X_8020e424 *gArr;
-extern char __dt__10N_800988c0Fv[];
+struct CharacterMesh { void Free(); ~CharacterMesh(); char d[8]; };
+struct W { CharacterMesh m; ~W() {} };
+struct TextureFile { void Release(); char d[12]; };
+extern TextureFile *gArr;
+extern char __dt__16CharacterTextureFv[];
 extern "C" void __destroy_new_array(void *, char *);
 extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b4a8 : P, SharedTextures { W w; virtual void a(); virtual ~Dd_8031b4a8(); };
 Dd_8031b4a8::~Dd_8031b4a8() {
-    w.m.f();
+    w.m.Free();
     if (gArr) {
         for (int i = 0; i < 5; i++) gArr[i].Release();
-        __destroy_new_array(gArr, __dt__10N_800988c0Fv);
+        __destroy_new_array(gArr, __dt__16CharacterTextureFv);
         gArr = 0;
     }
     __dt__8SkeletonFv(q, 1);

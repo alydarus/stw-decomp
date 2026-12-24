@@ -33,7 +33,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect alloc__13Pool_80242a4cFPv(void *, const Settings *);
+extern "C" Effect Start__17MinataurSnortPoolFPv(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -61,7 +61,7 @@ extern "C" int SpriteEffectsManager_StartMinataurSnort(EffectTable *o, int owner
     if (o->characterBreath && 500 - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;
-        const Effect &e = alloc__13Pool_80242a4cFPv(o->minataurSnort, &s);
+        const Effect &e = Start__17MinataurSnortPoolFPv(o->minataurSnort, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;

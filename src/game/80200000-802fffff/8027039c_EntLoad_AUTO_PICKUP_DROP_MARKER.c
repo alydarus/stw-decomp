@@ -38,7 +38,7 @@ static const char *const pre_8030daf8[] = {
 };
 
 extern char D_8033E328[];
-void *__ct__10D_8032dbc4FiRC2V3fff(void *, int, void *);
+void *__ct__27Ent_AUTO_PICKUP_DROP_MARKERFiRC2V3fff(void *, int, void *);
 /* fn_80268b30: allocation with a tag, the source file name, the line and the alignment */
 void *fn_80268b30(int, void *, void *, int, int);
 /* field names are address names; v3c..v44 is a 3-float vector */
@@ -53,7 +53,7 @@ void *fn_8027039c(void *unused, struct Src **srcp)
         v.x = src->v3c;
         v.y = src->v40;
         v.z = src->v44;
-        obj = __ct__10D_8032dbc4FiRC2V3fff(obj, src->v38, &v);
+        obj = __ct__27Ent_AUTO_PICKUP_DROP_MARKERFiRC2V3fff(obj, src->v38, &v);
     }
     return obj;
 }

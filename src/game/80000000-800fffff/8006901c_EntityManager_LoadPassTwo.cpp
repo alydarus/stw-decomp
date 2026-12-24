@@ -96,7 +96,7 @@ extern "C" void fn_80227730(Ent *);
 extern "C" void fn_80227b1c(Ent *);
 extern "C" void fn_80228530(Ent *);
 extern "C" void fn_802289dc(Ent *);
-extern "C" void Init__1OFv(Ent *);
+extern "C" void ResolveLinks__9Ent_CHESTFv(Ent *);
 extern "C" void fn_8022c88c(Ent *);
 extern "C" void fn_8022e1b4(Ent *);
 extern "C" void fn_8022fc78(Ent *);
@@ -422,7 +422,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0x98:
             name = "ET_CHEST";
-            Init__1OFv(EntityManager_get_entity_mapped(o, i));
+            ResolveLinks__9Ent_CHESTFv(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x9c:
             name = "ET_BALLISTA3";

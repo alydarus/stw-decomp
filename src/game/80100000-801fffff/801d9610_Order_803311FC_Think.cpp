@@ -53,7 +53,7 @@ extern int D_80479650;
 void CombatManager_SetTarget(CombatManager *, int, int, int);
 void Activities_StartCombatReady(Bits8 *);
 f32 Rng_float(int *);
-void resume_previous__14Order_803311FCFv(Reaction *);
+void resume_previous__14Order_ReactionFv(Reaction *);
 }
 
 static inline void push(CombatManager *manager)
@@ -76,7 +76,7 @@ extern "C" void Order_803311FC_Think(Reaction *reaction)
         } else if (!bash) {
             if (reaction->timer <= 0.0f) {
                 reaction->target = 0;
-                resume_previous__14Order_803311FCFv(reaction);
+                resume_previous__14Order_ReactionFv(reaction);
                 break;
             }
             reaction->timer -= D_80360434[1];
@@ -90,7 +90,7 @@ extern "C" void Order_803311FC_Think(Reaction *reaction)
         if (!reaction->target || reaction->timer <= 0.0f) {
             CombatManager_SetTarget(manager, 0, 1, 0);
             reaction->target = 0;
-            resume_previous__14Order_803311FCFv(reaction);
+            resume_previous__14Order_ReactionFv(reaction);
             break;
         }
         if (!get_target(manager->navigator)) {
@@ -100,7 +100,7 @@ extern "C" void Order_803311FC_Think(Reaction *reaction)
                 Activities_StartCombatReady(flags);
             }
             reaction->target = 0;
-            resume_previous__14Order_803311FCFv(reaction);
+            resume_previous__14Order_ReactionFv(reaction);
             break;
         }
         push(manager);
@@ -122,7 +122,7 @@ extern "C" void Order_803311FC_Think(Reaction *reaction)
     case 8:
     default:
         reaction->target = 0;
-        resume_previous__14Order_803311FCFv(reaction);
+        resume_previous__14Order_ReactionFv(reaction);
         break;
     }
 }

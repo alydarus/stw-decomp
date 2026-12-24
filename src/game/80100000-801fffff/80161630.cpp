@@ -7,13 +7,13 @@ inline void operator delete(void *p) { fn_80268d78(p); }
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Node { char p[8]; Node *x8; };
-struct Cell_801619e0 { Node *x0; Node *x4; u8 x8; ~Cell_801619e0(); };
-struct Cell_80161b78 { Node *x0; Node *x4; u8 x8; ~Cell_80161b78(); };    /* same cell layout; SubB's array is destroyed with 80161b78 */
+struct SoundTriggerCell { Node *x0; Node *x4; u8 x8; ~SoundTriggerCell(); };
+struct SoundDef3DCell { Node *x0; Node *x4; u8 x8; ~SoundDef3DCell(); };    /* same cell layout; SubB's array is destroyed with 80161b78 */
 struct Sub {
     u16 w, h;
-    Cell_801619e0 *c;
+    SoundTriggerCell *c;
     ~Sub() {
-        Cell_801619e0 *e;
+        SoundTriggerCell *e;
         u16 i, j;
         for (i = 0; i < w; i++) {
             for (j = 0; j < h; j++) {
@@ -33,11 +33,11 @@ struct Sub {
 };
 struct SubB {
     u16 w, h;
-    Cell_80161b78 *c;
+    SoundDef3DCell *c;
     ~SubB() {
         u16 i;
         u16 j;
-        Cell_80161b78 *e;
+        SoundDef3DCell *e;
         for (i = 0; i < w; i++) {
             for (j = 0; j < h; j++) {
                 e = &c[j + i * h];

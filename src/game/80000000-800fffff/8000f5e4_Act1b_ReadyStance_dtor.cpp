@@ -14,8 +14,8 @@ struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
 struct Character;
 extern "C" void Character_PutAwayBow(Character *);
 struct AnimHold { u8 x0; void Release(Character *c); };    /* Release = 0x8000f9b4, names are guesses */
-struct Activity_8031BC48 : Activity { virtual ~Activity_8031BC48(); };    /* vtable 0x8031BC48, destructor 0x800a33bc (exact) */
-struct Act1b_ReadyStance : Activity_8031BC48 {    /* vtable 0x803116A4 */
+struct BowActivity : Activity { virtual ~BowActivity(); };    /* vtable 0x8031BC48, destructor 0x800a33bc (exact) */
+struct Act1b_ReadyStance : BowActivity {    /* vtable 0x803116A4 */
     int x10;
     AnimHold hold;
     virtual void Update();    /* 0x8000eef8 */

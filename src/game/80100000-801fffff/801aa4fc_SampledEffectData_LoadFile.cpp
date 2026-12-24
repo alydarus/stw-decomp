@@ -67,17 +67,17 @@ struct Vec4 {
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 };
 /* the space taken by the samples first..last */
-struct Box {
+struct SampledClipBox {
     Vec4 low;
     Vec4 high;
     u16 first;
     u16 last;
 };
-struct Sample {
+struct EffectSample {
     u32 word[4];
     char p10[0x10];
-    Sample();
-    ~Sample();
+    EffectSample();
+    ~EffectSample();
     void SwapBytes() {
         Swap(word[0]);
         Swap(word[1]);
@@ -99,7 +99,7 @@ struct SampledEffect {
     char pa[2];
     SampledClip *clip;
     u16 *index;
-    Sample *sample;
+    EffectSample *sample;
     void MakeIndices(u32 n) {
         if (index) {
             delete[] index;
@@ -112,17 +112,17 @@ struct SampledEffect {
             delete[] sample;
             sample = 0;
         }
-        if (n) sample = new Sample[n];
+        if (n) sample = new EffectSample[n];
     }
 };
-extern "C" void AddBox__11SampledClipFUsUsRC5Space(SampledClip *, u16, u16, Box *);
+extern "C" void AddBox__11SampledClipFUsUsRC5Space(SampledClip *, u16, u16, SampledClipBox *);
 struct Boxes {
-    Box *item;
+    SampledClipBox *item;
     Boxes(u32 n) : item(0) {
-        if (n) item = new Box[n];
+        if (n) item = new SampledClipBox[n];
     }
     void Free() { if (item) delete[] item; }
-    Box &operator[](int i) { return item[i]; }
+    SampledClipBox &operator[](int i) { return item[i]; }
 };
 /* reads the samples of an effect; 0 when the file was made for another number of them */
 extern "C" int LoadFile__17SampledEffectDataFP10PackedFilePP3EntUs(SampledEffect *e, Stream *s, Track **track, u16 expected) {
@@ -140,13 +140,13 @@ extern "C" int LoadFile__17SampledEffectDataFP10PackedFilePP3EntUs(SampledEffect
     Swap(samples);
     e->samples = samples;
     e->MakeSamples(e->samples);
-    s->Read(e->sample, e->samples * sizeof(Sample));
+    s->Read(e->sample, e->samples * sizeof(EffectSample));
     for (i = 0; i < e->samples; i++) e->sample[i].SwapBytes();
     s->Read(&e->boxes, 2);
     Swap(e->boxes);
     Boxes box(e->boxes);
     for (i = 0; i < e->boxes; i++) {
-        Box b;    /* both w are never set; the DOL copies them all the same (0x801aadb0) */
+        SampledClipBox b;    /* both w are never set; the DOL copies them all the same (0x801aadb0) */
         b.low.Set(10000000.0f, 10000000.0f, 10000000.0f);
         b.high.Set(-10000000.0f, -10000000.0f, -10000000.0f);
         s->Read(&b.first, 2);

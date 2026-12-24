@@ -9,7 +9,7 @@ extern int Rng_int(void *, int);
 extern void fn_8023f990(O *);
 extern void GrabModule_RunState(O *);
 extern void fn_8023f9cc(O *);
-extern void Wait__5ChaseFv(O *);
+extern void WaitForChargeEnd__15MinotaurSpecialFv(O *);
 extern void FUN_80240d68(O *);
 extern void fn_80240c34(O *);
 extern void fn_80241658(O *);
@@ -26,13 +26,13 @@ void fn_8023f830(O *o) {
             break;
         case 2:
             fn_8023f9cc(o);
-            Wait__5ChaseFv(o);
+            WaitForChargeEnd__15MinotaurSpecialFv(o);
             break;
         case 3:
-            Wait__5ChaseFv(o);
+            WaitForChargeEnd__15MinotaurSpecialFv(o);
             break;
         case 4:
-            Wait__5ChaseFv(o);
+            WaitForChargeEnd__15MinotaurSpecialFv(o);
             break;
         case 0:
         case 5:

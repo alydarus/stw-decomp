@@ -6,7 +6,7 @@
    Grey-area calls (CONTRIBUTING "Rulings"):
    - Grid_FindThingNear returns an entity whose slot +0x14c takes four arguments (the Character, 0, 0, &p): of the DOL classes
      only the family of vtable 0x8033aa88 (entity base 0x80316cf0 -> 0x8031b858 -> 0x8033aa88; Xbox 0x29eb28, whose six
-     overrides of that slot end in ret 0x10) has such a slot. Class_v80316cf0 / Class_v8033aa88 are read from those DOL
+     overrides of that slot end in ret 0x10) has such a slot. EntityInterface / Class_v8033aa88 are read from those DOL
      vtables up to +0x14c; each slot carries the body the DOL installs (pure slots are 0), argument counts from the Xbox
      bodies (thiscall ret N), return kinds from both builds. Argument types come from the overrides that read them
      (address at each slot; +0x144 returns the squared distance in f1 at 8022a4a4, +0x14c's override 802294cc tests
@@ -34,7 +34,7 @@ struct P { Q *x0; f32 x4, x8; };
 struct H { u32 x0; void *x4; Bits8 f8; char p9[3]; P *xc; };
 struct Character;
 #include "include/entity_iface_803145bc.h"
-struct Class_v8033aa88 : Class_v80316cf0 {
+struct Class_v8033aa88 : EntityInterface {
     virtual void vf120();                           /* +120 8022a514: empty; Xbox ret */
     virtual void vf124();                           /* +124 80066a40: empty; Xbox ret */
     virtual void vf128();                           /* +128 80066a44: empty; Xbox ret */

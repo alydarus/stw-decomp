@@ -5,22 +5,22 @@
    8022b0bc passes the Character to 8022ae44. 8022aed8 saves it and the delay. */
 #include "match/ctx.h"
 
-struct Entity_8033ACB8 {
+struct Ent_DESTRUCTABLE {
     char base[0x34];
     u32 counter;
 };
 
 struct Character;
-void fn_8022aed8__3ObjFP9Characterf(struct Entity_8033ACB8 *, struct Character *, f32);
-void Take__15Entity_8033ACB8FP9Character(struct Entity_8033ACB8 *, struct Character *);
+void SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(struct Ent_DESTRUCTABLE *, struct Character *, f32);
+void Destroy__16Ent_DESTRUCTABLEFP9Character(struct Ent_DESTRUCTABLE *, struct Character *);
 
-void fn_8022ab4c(struct Entity_8033ACB8 *entity, u32 amount, struct Character *by) {
+void fn_8022ab4c(struct Ent_DESTRUCTABLE *entity, u32 amount, struct Character *by) {
     if (amount && entity->counter) {
         if (amount < entity->counter) {
             entity->counter -= amount;
             return;
         }
-        fn_8022aed8__3ObjFP9Characterf(entity, by, 0.2f);
-        Take__15Entity_8033ACB8FP9Character(entity, by);
+        SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(entity, by, 0.2f);
+        Destroy__16Ent_DESTRUCTABLEFP9Character(entity, by);
     }
 }

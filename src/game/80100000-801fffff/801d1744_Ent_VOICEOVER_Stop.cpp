@@ -21,16 +21,16 @@ struct Entity {    /* vtable 0x80316CF0; its other virtual functions are left ou
     u16 x10;
     Bits flags12;
 };
-struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
+struct UpdateListEntity : Entity {    /* vtable 0x8031B858 */
     int x14, x18;
     u8 x1c;
-    virtual ~Entity_8031B858() {}    /* 0x8009a544 */
+    virtual ~UpdateListEntity() {}    /* 0x8009a544 */
 };
 struct Object {
     virtual ~Object();
 };
 /* vtable 0x803307F8: a voice-over in the level (ET_VOICEOVER, 8006901c) */
-struct VoiceOver : Entity_8031B858 {
+struct VoiceOver : UpdateListEntity {
     char p20[0x10];
     u8 show_speaker;
     char p31[0x17];

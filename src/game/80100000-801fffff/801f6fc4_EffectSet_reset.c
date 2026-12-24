@@ -3,18 +3,18 @@
  * 801f7254 resets the first handle and 801f84f8 clears Beam.on. */
 #include "match/ctx.h"
 
-typedef struct Effect_801F7218 Effect_801F7218;
+typedef struct SejanusBomb SejanusBomb;
 typedef struct Throw Throw;
 typedef struct Beam Beam;
 typedef struct EffectSet {
-    Effect_801F7218 *x0;
+    SejanusBomb *x0;
     Throw *x4;
     Beam *x8;
 } EffectSet;
 
 struct Beam { u8 on; f32 x4; };
 
-void Effect_801F7218_clear(Effect_801F7218 *);
+void Effect_801F7218_clear(SejanusBomb *);
 
 void EffectSet_reset(EffectSet *set) {
     Effect_801F7218_clear(set->x0);

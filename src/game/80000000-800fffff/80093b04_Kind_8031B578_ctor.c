@@ -55,7 +55,7 @@ static u8 CNT[0x55];
 static void *ARA[0x55];
 static void *ARB[0x55];
 void *use_spad(int i) { if (i == 0) return spad; if (i == 1) return CNT; if (i == 2) return ARA; return ARB; }
-Kind_8031B578 *Kind_8031B578_ctor(Kind_8031B578 *o, int k, int a) {
+DefaultKind *Kind_8031B578_ctor(DefaultKind *o, int k, int a) {
     char buf[0x100];
     void *p;
     __ct__13CharacterKindFv(&o->base);

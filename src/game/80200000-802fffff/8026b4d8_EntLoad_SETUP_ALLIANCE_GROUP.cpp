@@ -36,20 +36,20 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct Elem_80236178 { char pad0[0x28]; Elem_80236178(u8); };
+struct Ent_SETUP_ALLIANCE_GROUP { char pad0[0x28]; Ent_SETUP_ALLIANCE_GROUP(u8); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void Set__8KillzoneFUcUc(Elem_80236178 *, u8, u8);
+extern "C" void SetRelation__24Ent_SETUP_ALLIANCE_GROUPFUcUc(Ent_SETUP_ALLIANCE_GROUP *, u8, u8);
 struct Record {
     char p0[0x38];
     int x38;
     int x3c[18];
 };
-extern "C" Elem_80236178 *fn_8026b4d8(char *self, Record **argp) {
+extern "C" Ent_SETUP_ALLIANCE_GROUP *fn_8026b4d8(char *self, Record **argp) {
     Record *s = *argp;
     u32 j;
-    Elem_80236178 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Elem_80236178(s->x38);
-    for (j = 1; j < 18; j++) Set__8KillzoneFUcUc(o, j, s->x3c[j]);
+    Ent_SETUP_ALLIANCE_GROUP *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SETUP_ALLIANCE_GROUP(s->x38);
+    for (j = 1; j < 18; j++) SetRelation__24Ent_SETUP_ALLIANCE_GROUPFUcUc(o, j, s->x3c[j]);
     return o;
 }

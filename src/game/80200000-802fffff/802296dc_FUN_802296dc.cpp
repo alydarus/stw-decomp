@@ -32,11 +32,11 @@ struct Entity {
     u8 x12;
 };
 /* vtable 0x8031b858 */
-struct Entity_8031B858 : Entity {
+struct UpdateListEntity : Entity {
     virtual void Update();                  /* +0x120 */
     virtual void Added();                   /* +0x124 */
     virtual void Removed();                 /* +0x128 */
-    Entity_8031B858 *prev, *next;
+    UpdateListEntity *prev, *next;
     u8 active;
 };
 /* what a character is doing; vtable 0x80311d24 */
@@ -50,7 +50,7 @@ void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
 void Character_ClearUseObject(Character *);
 }
 /* vtable 0x8033a7a4 */
-struct Chest : Entity_8031B858 {
+struct Chest : UpdateListEntity {
     virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140();
     virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158();
     virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170();

@@ -38,7 +38,7 @@ void CrassusTacticalModule_act(CrassusTacticalModule *m) {
         if (left < sda2_m4b34 || (m->base.tactical.base.host->health.dist_sq > sda2_m4ae8 && left < sda2_m4ae4)) ok = 1;
         hit = ok;
         if (ok) {
-            V *v = m->blast->vf098();
+            V *v = m->blast->GetPosition();
             Character *p = m->base.tactical.base.host;
             float l2 = V(p->pos.x - v->x, p->pos.y - v->y, p->pos.z - v->z).LenSq();
             float r = sda2_m4ae0;
@@ -64,7 +64,7 @@ void CrassusTacticalModule_act(CrassusTacticalModule *m) {
                 q->activity.data.flags.half.f11 = 1;
             }
             m->base.goal_radius = sda2_m4b2c;
-            fn_80136414(m->base.tactical.base.steering, m->blast->vf098(), m->blast->vf098(), 0);
+            fn_80136414(m->base.tactical.base.steering, m->blast->GetPosition(), m->blast->GetPosition(), 0);
         }
     } else {
         Character *p;

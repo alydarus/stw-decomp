@@ -4,15 +4,15 @@
 extern char D_8031b098[], D_80316c4c[];
 extern void *sda_m7310;
 extern void __dt__8SkeletonFv(void *, int);
-extern void f__13Grid_8020d9e8Fv(void *);
-extern void Release__10X_8020e424Fv(void *);
-extern void __dt__13Grid_8020d9e8Fv(void *, int);
+extern void Free__13CharacterMeshFv(void *);
+extern void Release__11TextureFileFv(void *);
+extern void __dt__13CharacterMeshFv(void *, int);
 extern void __dt__14SharedTexturesFv(void *, int);
 extern void fn_80268d78(void *);
-extern void g__15Buffer_80273660Fv(void *);
-extern void __dt__15Buffer_80273660Fv(void *, int);
+extern void Free__12MorphTargetsFv(void *);
+extern void __dt__12MorphTargetsFv(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
-extern void __dt__14Entry_800640a4Fv(void);
+extern void __dt__19StaticModelInstanceFv(void);
 extern void __dt__8ModelSetFv(void);
 TheSpartanKind *TheSpartanKind_dtor(TheSpartanKind *o, short f) {
     if (o != 0) {
@@ -21,11 +21,11 @@ TheSpartanKind *TheSpartanKind_dtor(TheSpartanKind *o, short f) {
         unsigned int i;
         signed char j;
         SetVtable(&o->base, D_8031b098);
-        Release__10X_8020e424Fv(&o->textures);
-        Release__10X_8020e424Fv(sda_m7310);
+        Release__11TextureFileFv(&o->textures);
+        Release__11TextureFileFv(sda_m7310);
         if (sda_m7310 != 0) {
             p = sda_m7310;
-            Release__10X_8020e424Fv(p);
+            Release__11TextureFileFv(p);
             fn_80268d78(p);
         }
         if ((q = o->environment) != 0) {
@@ -37,25 +37,25 @@ TheSpartanKind *TheSpartanKind_dtor(TheSpartanKind *o, short f) {
             o->environment = 0;
         }
         for (i = 0; i < 8; i++) {
-            f__13Grid_8020d9e8Fv(&o->parts[i].standard);
-            f__13Grid_8020d9e8Fv(&o->parts[i].shiney);
-            f__13Grid_8020d9e8Fv(&o->parts[i].metallic);
-            f__13Grid_8020d9e8Fv(&o->parts[i].shadow);
-            f__13Grid_8020d9e8Fv(&o->parts[i].second);
+            Free__13CharacterMeshFv(&o->parts[i].standard);
+            Free__13CharacterMeshFv(&o->parts[i].shiney);
+            Free__13CharacterMeshFv(&o->parts[i].metallic);
+            Free__13CharacterMeshFv(&o->parts[i].shadow);
+            Free__13CharacterMeshFv(&o->parts[i].second);
         }
-        f__13Grid_8020d9e8Fv(&o->standard);
-        f__13Grid_8020d9e8Fv(&o->shiney);
+        Free__13CharacterMeshFv(&o->standard);
+        Free__13CharacterMeshFv(&o->shiney);
         for (j = 0; j < 10; j++) {
             if (o->base.skeletons[j] != 0) __dt__8SkeletonFv(o->base.skeletons[j], 1);
         }
-        g__15Buffer_80273660Fv(&o->face);
-        if (o->x58a8 != 0) __destroy_arr(o->items, __dt__14Entry_800640a4Fv, 0x54, 8);
-        __dt__15Buffer_80273660Fv(&o->face, -1);
+        Free__12MorphTargetsFv(&o->face);
+        if (o->x58a8 != 0) __destroy_arr(o->items, __dt__19StaticModelInstanceFv, 0x54, 8);
+        __dt__12MorphTargetsFv(&o->face, -1);
         if (&o->standard != 0) {
-            __dt__13Grid_8020d9e8Fv(&o->shiney, -1);
-            __dt__13Grid_8020d9e8Fv(&o->standard, -1);
+            __dt__13CharacterMeshFv(&o->shiney, -1);
+            __dt__13CharacterMeshFv(&o->standard, -1);
         }
-        if (&o->textures != 0) Release__10X_8020e424Fv(&o->textures);
+        if (&o->textures != 0) Release__11TextureFileFv(&o->textures);
         __destroy_arr(o->parts, __dt__8ModelSetFv, 0xa80, 8);
         __dt__14SharedTexturesFv(o->parts, 0);
         if (o != 0) {

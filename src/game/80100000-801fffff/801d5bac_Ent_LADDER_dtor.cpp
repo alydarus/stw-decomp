@@ -20,30 +20,30 @@ struct UserList : UserArray {
     u32 count;
     ~UserList() {}
 };
-struct Entity {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
+struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(Entity *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
+    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
     virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
     virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
     virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
-    virtual ~Entity() {
+    virtual ~EntityInterface() {
         x8 = 0;
         parent = 0;
     }
     u16 id, x6;
     void *x8;
-    Entity *parent;
+    EntityInterface *parent;
     u16 x10;
     Bits flags12;
 };
-struct Entity_8031B858 : Entity {    /* vtable 0x8031B858 */
+struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
     int x14, x18;
     u8 x1c;
-    virtual ~Entity_8031B858() {}    /* 0x8009a544 */
+    virtual ~UpdateListEntity() {}    /* 0x8009a544 */
 };
-struct Entity_803301E8 : Entity_8031B858 {    /* vtable 0x803301E8 */
+struct TriggerArea : UpdateListEntity {    /* vtable 0x803301E8 */
     u32 count;
     int x24, x28;
     int once;
@@ -52,13 +52,13 @@ struct Entity_803301E8 : Entity_8031B858 {    /* vtable 0x803301E8 */
     virtual void f1C();    /* 0x801cfbc4 */
     virtual void OnEnable();    /* 0x801cfc08 */
     virtual void f30();    /* 0x801cfc4c */
-    virtual ~Entity_803301E8() {}
+    virtual ~TriggerArea() {}
 };
-struct Ent_LADDER : Entity_803301E8 {    /* vtable 0x80330F20, constructor 0x801d5a3c */
+struct Ent_LADDER : TriggerArea {    /* vtable 0x80330F20, constructor 0x801d5a3c */
     char p44[0x60];
     UserList users;
     virtual void f10();    /* 0x801d5e4c */
-    virtual void Trigger(Entity *who);    /* 0x801d5ed0 */
+    virtual void Trigger(EntityInterface *who);    /* 0x801d5ed0 */
     virtual void f48();    /* 0x801d7cd0 */
     virtual void f4C();    /* 0x801d7cf4 */
     virtual void f50();    /* 0x801d7d18 */
@@ -70,5 +70,5 @@ Ent_LADDER::~Ent_LADDER() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, target_id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
-    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AT(Entity, flags12, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AT(EntityInterface, flags12, Shared_Entity, ent_flags));

@@ -22,8 +22,8 @@ static const char *earlierText[1] = {
 };
 extern "C" char D_8032ea68[];
 extern "C" char D_8038b774[];
-extern "C" void __ct__13Page_80074914Fv(void);
-extern "C" void __dt__13Page_80074914Fv(void);
+extern "C" void __ct__10SpritePageFv(void);
+extern "C" void __dt__10SpritePageFv(void);
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
@@ -37,8 +37,8 @@ extern "C" void SpriteManager_NewKeySet(void *, E *);
 struct AE {
     E *p;
     void set(u32 c) {
-        if (p) { __destroy_new_array(p, (void *)__dt__13Page_80074914Fv); p = 0; }
-        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)__ct__13Page_80074914Fv, (void *)__dt__13Page_80074914Fv, 8, c);
+        if (p) { __destroy_new_array(p, (void *)__dt__10SpritePageFv); p = 0; }
+        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)__ct__10SpritePageFv, (void *)__dt__10SpritePageFv, 8, c);
     }
 };
 struct AB {

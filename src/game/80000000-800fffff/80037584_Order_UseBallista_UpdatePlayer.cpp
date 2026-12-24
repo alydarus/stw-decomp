@@ -61,7 +61,7 @@ struct Fighter {
     u8 p540[0x554 - 0x540];
     void *order_default;
 };
-struct Class_v8032e4c4 : Class_v80316cf0 {
+struct Class_v8032e4c4 : EntityInterface {
     u8 p14[0x44 - 0x14];
     int x44;
     u8 p48[0x128 - 0x48];
@@ -264,7 +264,7 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
         g->x84 -= D_80360434[1];
     }
     if (pad_04_new(*pad)) {
-        g->victim->vf104((Class_v80316cf0 *)g->fighter, 0);
+        g->victim->Use((EntityInterface *)g->fighter, 0);
         g->release();
     }
 }

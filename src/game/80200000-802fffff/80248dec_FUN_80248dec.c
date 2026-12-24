@@ -7,7 +7,7 @@
 
 extern const char D_8033D6BC[];
 
-Item_800641cc *fn_80248dec(Item_800641cc *self, s16 flags) {
+StaticModel *fn_80248dec(StaticModel *self, s16 flags) {
     if (self != NULL) {
         self->vtbl = D_8033D6BC;
         Entry_800640a4_dtor(self);

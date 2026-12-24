@@ -51,7 +51,7 @@ struct C_803236c8 : B_8031ccf0 {
 struct AssassinTacticalModule : C_803236c8 {
     float forward_travel, back_travel; char p8c[0x94 - 0x8c];
     u8 d0:1, d1:1, d2:1, d3:1, d4:1, d5:1, d6:1, d7:1; u8 e0:1, e1:1;
-    AssassinTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~AssassinTacticalModule(); void g();
+    AssassinTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~AssassinTacticalModule(); void init();
 };
 AssassinTacticalModule::AssassinTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : C_803236c8(a, b, c, d) {
     forward_travel = -1.0f;
@@ -64,5 +64,5 @@ AssassinTacticalModule::AssassinTacticalModule(CombatManager *a, Character *b, T
     d6 = 1;
     d7 = 1;
     e0 = 0;
-    g();
+    init();
 }

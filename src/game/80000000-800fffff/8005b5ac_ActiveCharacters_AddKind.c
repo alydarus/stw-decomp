@@ -22,7 +22,7 @@ extern void *MedusaSnakesKind_ctor(void *, int);
 extern void *LadonKind_ctor(void *);
 extern void *__ct__8AresKindFv(void *);
 extern void *__ct__9TalosKindFii(void *, int, int);
-extern void *__ct__13Kind_8031B168Fiii(void *, int, int, int);
+extern void *__ct__19SingleCharacterKindFiii(void *, int, int, int);
 extern void *__ct__10CastorKindFiii(void *, int, int, int);
 extern void CharacterKinds_Register(void *);
 extern void PoseCache_AddSkeletonType(char *, void *);
@@ -127,7 +127,7 @@ void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
         break;
     case 15: case 18: case 78:
         p = new_(0xf5c);
-        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 0xb, 1);
+        if (p) p = __ct__19SingleCharacterKindFiii(p, type, 0xb, 1);
         o->arr[o->kind_count] = p;
         break;
     case 14:
@@ -137,17 +137,17 @@ void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
         break;
     case 55:
         p = new_(0xf5c);
-        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 5, 0);
+        if (p) p = __ct__19SingleCharacterKindFiii(p, type, 5, 0);
         o->arr[o->kind_count] = p;
         break;
     case 17: case 51:
         p = new_(0xf5c);
-        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 4, 0);
+        if (p) p = __ct__19SingleCharacterKindFiii(p, type, 4, 0);
         o->arr[o->kind_count] = p;
         break;
     case 25: case 49: case 50:
         p = new_(0xf5c);
-        if (p) p = __ct__13Kind_8031B168Fiii(p, type, 0, 0);
+        if (p) p = __ct__19SingleCharacterKindFiii(p, type, 0, 0);
         o->arr[o->kind_count] = p;
         break;
     case 12: case 13: case 20: case 23: case 24: case 31: case 33: case 34: case 35: case 36: case 37: case 40: case 46: case 48: case 70: case 71: case 74: case 75:

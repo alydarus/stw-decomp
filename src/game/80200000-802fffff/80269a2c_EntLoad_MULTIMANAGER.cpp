@@ -36,15 +36,15 @@ static const char *const pre_8030daf8[] = {
 "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo",
 "GC_HW2_Release_Prefix.h"
 };
-struct T_80174748 { char pad[0x4c]; T_80174748(); };
+struct Ent_MULTIMANAGER { char pad[0x4c]; Ent_MULTIMANAGER(); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void Alloc__12MultiManagerFi(T_80174748 *, u32);
-extern "C" void Add__12MultiManagerFfi(T_80174748 *, float, int);
-extern "C" T_80174748 *fn_80269a2c(char *self, char **argp) {
+extern "C" void Alloc__12MultiManagerFi(Ent_MULTIMANAGER *, u32);
+extern "C" void Add__12MultiManagerFfi(Ent_MULTIMANAGER *, float, int);
+extern "C" Ent_MULTIMANAGER *fn_80269a2c(char *self, char **argp) {
     char *s = *argp;
-    T_80174748 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) T_80174748;
+    Ent_MULTIMANAGER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MULTIMANAGER;
     u32 i;
     Alloc__12MultiManagerFi(o, *(u32 *)(s + 0x38));
     for (i = 0; i < *(u32 *)(s + 0x38); i++)

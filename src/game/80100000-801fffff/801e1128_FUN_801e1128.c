@@ -11,7 +11,7 @@ void fn_801e1128(CrassusTacticalModule *module, BlastEntity *blast) {
         CombatManager_post_note80000(module->base.tactical.base.manager, 8, 0);
         module->flags.b0 = 0;
     }
-    module->base.goal = (Class_v80316cf0 *)blast;
+    module->base.goal = (EntityInterface *)blast;
     module->blast = blast;
     module->elapsed = 0.0f;
 }

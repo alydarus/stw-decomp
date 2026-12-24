@@ -3,11 +3,11 @@
  * 80037584 passes a Fighter and three vectors to 801f8010 via this wrapper. Its first byte is Beam.on in 801f84f8. */
 #include "match/ctx.h"
 
-typedef struct Effect_801F7218 Effect_801F7218;
+typedef struct SejanusBomb SejanusBomb;
 typedef struct Throw Throw;
 typedef struct Beam Beam;
 typedef struct EffectSet {
-    Effect_801F7218 *x0;
+    SejanusBomb *x0;
     Throw *x4;
     Beam *x8;
 } EffectSet;

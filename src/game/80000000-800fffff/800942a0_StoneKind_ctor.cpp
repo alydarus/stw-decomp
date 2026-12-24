@@ -37,13 +37,13 @@ extern KindTable D_8031b578, D_8031b510;
 extern u8 D_8038b1c4[];
 extern u8 sda_m72f3;    /* set once the counts are cleared */
 }
-struct Kind_8031B578 : CharacterKind {
+struct DefaultKind : CharacterKind {
     int x54;
     CharacterList list;
     int type;
     int colour;
 };
-struct StoneKind : Kind_8031B578 { StoneKind(int newType); };
+struct StoneKind : DefaultKind { StoneKind(int newType); };
 StoneKind::StoneKind(int newType) {
     __ct__13CharacterKindFv(this);
     SharedTextures_ctor(&x54);

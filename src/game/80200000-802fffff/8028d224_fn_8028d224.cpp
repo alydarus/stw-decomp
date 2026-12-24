@@ -38,7 +38,7 @@ struct Effect {
     virtual void v3(const Vec4 &pos, int b);
 };
 
-typedef Class_v80316cf0 Entity;
+typedef EntityInterface Entity;
 
 enum CutsceneKind { CUTSCENE_KIND_0, CUTSCENE_KIND_1, CUTSCENE_KIND_2 };
 
@@ -141,7 +141,7 @@ extern "C" void fn_8028d224(Cutscene *t)
         }
     }
     if (t->can_skip && D_80360434[0] > t->skip_time && pressed_b7(D_80365d8c.input)) {
-        if (Entity_get_target(t)->vf0e0()) {
+        if (Entity_get_target(t)->IsCheckpoint()) {
             Entity *e = Entity_get_target(t);
             GameState_GoToScene(&D_8038d3c8, e, 0);
             if (t->end_effect)

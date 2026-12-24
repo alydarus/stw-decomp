@@ -22,8 +22,8 @@ extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void SpriteManager_Free(void *, int);
-void __dt__16Emitter_801a5b70Fv(void);
-void __dt__13Page_80074914Fv(void);
+void __dt__15ParticleEmitterFv(void);
+void __dt__10SpritePageFv(void);
 void fn_801a7cf4(void);
 void fn_801a7cb8(void);
 static inline void del(void *p) { if (p) fn_80268d78((char *)p - 0x10); }
@@ -34,7 +34,7 @@ inline static void body(O *o, int z)
   int i;
   if (o->x10)
   {
-    __destroy_new_array(o->x10, __dt__16Emitter_801a5b70Fv);
+    __destroy_new_array(o->x10, __dt__15ParticleEmitterFv);
     o->x10 = 0;
   }
   if (o->x14)
@@ -51,7 +51,7 @@ inline static void body(O *o, int z)
     SpriteManager_Free(D_8038b774, *((u16 *) ((o->x2c + (i * 8)) + 4)));
   if (o->x2c)
   {
-    __destroy_new_array(o->x2c, __dt__13Page_80074914Fv);
+    __destroy_new_array(o->x2c, __dt__10SpritePageFv);
     o->x2c = 0;
   }
   if (o->x30)
@@ -61,7 +61,7 @@ inline static void body(O *o, int z)
   }
   if (o->x34)
   {
-    __destroy_new_array(o->x34, __dt__13Page_80074914Fv);
+    __destroy_new_array(o->x34, __dt__10SpritePageFv);
     o->x34 = 0;
   }
   for (i = 0; i < o->x40; i++)

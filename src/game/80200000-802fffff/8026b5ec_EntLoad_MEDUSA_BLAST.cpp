@@ -9,9 +9,9 @@
    runs the inlined four-level constructor chain when non-null, then calls Ent_MEDUSA_BLAST_init(o, s->x38, b) and returns o.
    DOL vtables written at 0x8026b698..0x8026b6f4:
    - 0x80314708 (Class_v80314708, 30 slots +0x08..+0x7c, +0x08 and destructor +0x7c pure 0)
-   - 0x80316cf0 (Class_v80316cf0, overrides +0x08 = 800666a4 and +0x7c = 8003ae8c, adds +0x80..+0x11c)
-   - 0x8031b858 (Class_v8031b858, overrides +0x7c = 8009a544, adds +0x120 = 0 pure, +0x124 = 80066a40, +0x128 = 80066a44)
-   - 0x8031b72c (Class_v8031b72c, overrides +0x10/+0x14/+0x18/+0x1c/+0x20/+0x28/+0x30/+0x7c/+0x94/+0x98/+0x120).
+   - 0x80316cf0 (EntityInterface, overrides +0x08 = 800666a4 and +0x7c = 8003ae8c, adds +0x80..+0x11c)
+   - 0x8031b858 (UpdateListEntity, overrides +0x7c = 8009a544, adds +0x120 = 0 pure, +0x124 = 80066a40, +0x128 = 80066a44)
+   - 0x8031b72c (Ent_MEDUSA_BLAST, overrides +0x10/+0x14/+0x18/+0x1c/+0x20/+0x28/+0x30/+0x7c/+0x94/+0x98/+0x120).
    The shared entity constructor writes +4..+0x12. The +0x50 pointer is used for virtual calls at 8009a5d4..8009a60c.
    Grey-area calls (CONTRIBUTING "Rulings"):
    - The flag for Ent_MEDUSA_BLAST_init is modelled as bool here (catalogue u8). GC 8026b654..6c normalises it to 0/1,
@@ -41,53 +41,53 @@ struct S {
     int x48;
 };
 
-struct Class_v8031b858 : Class_v80316cf0 {
+struct UpdateListEntity : EntityInterface {
     int x14, x18;
     u8 x1c;
-    Class_v8031b858() { x1c = 0; x18 = 0; x14 = 0; }
-    virtual ~Class_v8031b858();                     /* +07c 8009a544 */
-    virtual void vf120() = 0;                       /* +120 00000000 */
-    virtual void vf124();                           /* +124 80066a40 */
-    virtual void vf128();                           /* +128 80066a44 */
+    UpdateListEntity() { x1c = 0; x18 = 0; x14 = 0; }
+    virtual ~UpdateListEntity();                     /* +07c 8009a544 */
+    virtual void Think() = 0;                       /* +120 00000000 */
+    virtual void OnAdded();                           /* +124 80066a40 */
+    virtual void OnRemoved();                           /* +128 80066a44 */
 };
 
-struct Class_v8031b72c : Class_v8031b858 {
+struct Ent_MEDUSA_BLAST : UpdateListEntity {
     V4 x20;
     char p30[0x14];
     f32 x44;
     char p48[4];
     u8 b4c_0 : 1, b4c_1 : 1;
     void *x50;
-    Class_v8031b72c(const V4 &p, f32 r, u8 a) { x20 = p; x44 = r; b4c_1 = a; x50 = 0; vf094(); }
-    virtual void vf010();                           /* +010 80098e98 */
-    virtual void vf014();                           /* +014 80098ec4 */
-    virtual void vf018(Class_v80316cf0 *);          /* +018 80099928 */
-    virtual void vf01c();                           /* +01c 8009a670 */
-    virtual void vf020();                           /* +020 8009a674 */
-    virtual void vf028(int);                        /* +028 80098f80 */
-    virtual void vf030(int);                        /* +030 80098f24 */
-    virtual ~Class_v8031b72c();                     /* +07c 8009a5ac */
-    virtual void vf094();                           /* +094 80098ef0 */
-    virtual V *vf098();                             /* +098 8009a678 */
-    virtual void vf120();                           /* +120 80099ad0 */
+    Ent_MEDUSA_BLAST(const V4 &p, f32 r, u8 a) { x20 = p; x44 = r; b4c_1 = a; x50 = 0; ResetState(); }
+    virtual void Start();                           /* +010 80098e98 */
+    virtual void Stop();                           /* +014 80098ec4 */
+    virtual void Trigger(EntityInterface *);          /* +018 80099928 */
+    virtual void OnMasterEnable();                           /* +01c 8009a670 */
+    virtual void OnMasterDisable();                           /* +020 8009a674 */
+    virtual void OnDisable(int);                        /* +028 80098f80 */
+    virtual void reset(int);                        /* +030 80098f24 */
+    virtual ~Ent_MEDUSA_BLAST();                     /* +07c 8009a5ac */
+    virtual void ResetState();                           /* +094 80098ef0 */
+    virtual V *GetPosition();                             /* +098 8009a678 */
+    virtual void Think();                           /* +120 80099ad0 */
 };
 
 extern char D_8033e328[], D_8030daf8[];
 extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
-extern "C" void Ent_MEDUSA_BLAST_init(Class_v8031b72c *o, int v, bool fl);
+extern "C" void Ent_MEDUSA_BLAST_init(Ent_MEDUSA_BLAST *o, int v, bool fl);
 
 inline void *operator new(unsigned long size, char *file, const char *name, int line, u32 align) {
     return fn_80268b30(size, file, name, line, align);
 }
 
-extern "C" Class_v8031b72c *fn_8026b5ec(void *, S **pp) {
+extern "C" Ent_MEDUSA_BLAST *fn_8026b5ec(void *, S **pp) {
     u8 a;
     S *s = *pp;
     V4 t(s->xc);
     a = s->x44 != 0;
     bool b = s->x48;
     f32 r = s->x40;
-    Class_v8031b72c *o = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Class_v8031b72c(t, r, a);
+    Ent_MEDUSA_BLAST *o = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_MEDUSA_BLAST(t, r, a);
     Ent_MEDUSA_BLAST_init(o, s->x38, b);
     return o;
 }
