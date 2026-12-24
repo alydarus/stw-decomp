@@ -45,7 +45,7 @@ struct Strip {
 static inline Seg *blk(Strip *s) { return &s->slot[s->index >> 4]; }
 static inline u32 blk_first(Strip *s) { return (s->index >> 4) * 16; }
 
-struct Frame : Strip {
+struct Gauge : Strip {
     u8 p8[8];
     f32 full;
     u8 p14[8];
@@ -60,7 +60,7 @@ struct Frame : Strip {
     Seg *blk(u32 b) { return &slot[b]; }
 };
 
-extern "C" void Gauge_Layout(Frame *o)
+extern "C" void Gauge_Layout(Gauge *o)
 {
     f32 y;
     Seg *s;

@@ -5,7 +5,7 @@
    - release() is the same block three times in the DOL (clear flag 0x40 at +0x1c; x50 -> holder flag 0x10 at
      +0x239; fn_800666ac(this); Character_SetOrder(f, f->x554, 1) when still held by this): one inline member.
    - engaged() (react flags 0x20 || 0x40 into a u8, li/li/clrlwi.) always reads the byte relative to the fighter
-     (lbz 0x24c(f)), so it is a Fighter member; the state reads go through `React *r = &f->react` (addi first,
+     (lbz 0x24c(f)), so it is a Character member; the state reads go through `React *r = &f->react` (addi first,
      load folded to 0x254 by the peephole) and r is the call argument.
    - 80021bb4/80021bd0 read React +0x0c/+0x80. The second argument to 800440ec is a pointer (lwz +0x18 at 80044140).
    - Xbox 934ea/93562/9356f call the same release routine at 90660.
@@ -36,9 +36,9 @@ struct Stats {
     s16 power;
 };
 
-struct Grab;
+struct Ent_SUCK_POWER;
 
-struct Fighter {
+struct Character {
     u8 p0[0xc0];
     Stats *stats;
     u8 pc4[0x234 - 0xc4];
@@ -48,7 +48,7 @@ struct Fighter {
     u8 p23a[0x24c - 0x23a];
     React react;
     u8 p2d0[0x53c - 0x2d0];
-    Grab *holder;
+    Ent_SUCK_POWER *holder;
     u8 p540[0x554 - 0x540];
     Action *order_default;
     u8 engaged() {
@@ -60,35 +60,35 @@ struct Fighter {
 
 extern "C" {
 extern f32 D_80360434[];
-void Entity_trigger_self(Grab *g);
-void Character_SetOrder(Fighter *f, Action *a, int b);
+void Entity_trigger_self(Ent_SUCK_POWER *g);
+void Character_SetOrder(Character *f, Action *a, int b);
 void Activities_StartFallLoop(React *r);
-void Activities_StartPowerDrain(React *r, Fighter *by);
-void Activities_StartSuckPower(React *r, Fighter *by);
+void Activities_StartPowerDrain(React *r, Character *by);
+void Activities_StartSuckPower(React *r, Character *by);
 }
 
-struct Grab {
+struct Ent_SUCK_POWER {
     u8 p0[0x1c];
     Bits flags;
     u8 p1d[3];
-    Fighter *f;
+    Character *f;
     u8 p24[0x50 - 0x24];
     void *x50;
     u8 p54[4];
-    Fighter *other;
+    Character *other;
     f32 timer;
     u8 x60;
 
     void release() {
         flags.m40 = 0;
-        Fighter *fi = f;
+        Character *fi = f;
         if (x50) fi->f239.m10 = 1;
         Entity_trigger_self(this);
         if (!flags.m40 && fi->holder == this) Character_SetOrder(fi, fi->order_default, 1);
     }
 };
 
-extern "C" void Ent_SUCK_POWER_Think(Grab *g)
+extern "C" void Ent_SUCK_POWER_Think(Ent_SUCK_POWER *g)
 {
     if (g->x60) {
         g->release();
@@ -96,7 +96,7 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
         if (g->other->stats->power <= 0) {
             g->timer += D_80360434[1];
             if (g->timer > 3.0f && g->f->f234.m80) {
-                Fighter *f = g->f;
+                Character *f = g->f;
                 f->react.b0.m40 = 1;
                 f->react.b0.m08 = 1;
                 f->react.b1.m10 = 1;
@@ -110,7 +110,7 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
             if (r->state != 0x65 && g->f->engaged()) Activities_StartPowerDrain(r, g->other);
         }
     }
-    Fighter *o = g->other;
+    Character *o = g->other;
     if (o->stats->power > 0 && g->f->react.state == 0x65) {
         React *r = &o->react;
         if (r->state != 0x66 && o->engaged()) Activities_StartSuckPower(r, g->f);
@@ -120,5 +120,5 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(React, AT(React, b1, Shared_ActivitySlot, data.flags.byte.lo) && AT(React, state, Shared_ActivitySlot, data.id) && sizeof(React) == sizeof(Shared_ActivitySlot));
-SAME_LAYOUT(Fighter, AT(Fighter, stats, Shared_Character, power) && AT(Fighter, f234, Shared_Character, flags234) && AT(Fighter, f239, Shared_Character, flags239) &&
-    AT(Fighter, react, Shared_Character, activity) && AT(Fighter, holder, Shared_Character, order_cur) && AT(Fighter, order_default, Shared_Character, order_default));
+SAME_LAYOUT(Character, AT(Character, stats, Shared_Character, power) && AT(Character, f234, Shared_Character, flags234) && AT(Character, f239, Shared_Character, flags239) &&
+    AT(Character, react, Shared_Character, activity) && AT(Character, holder, Shared_Character, order_cur) && AT(Character, order_default, Shared_Character, order_default));

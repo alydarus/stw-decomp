@@ -75,7 +75,7 @@ inline u8 Voice::plays(Sound *e, u32 h) {
 }
 struct GX { char p0[0x1a]; s16 power; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
 struct Anim { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
-struct Unit {
+struct Character {
     char p0[0x14]; f32 pos_x; char p18[4]; f32 pos_z; char p20[0xc0 - 0x20]; GX *power; char pc4[0x188 - 0xc4];
     Anim *skeleton; M44 *bone_matrices; char p190[0x5fd - 0x190]; u8 incoming; u8 failed_count;
 };
@@ -123,7 +123,7 @@ struct Owner {
     virtual void d39();
     virtual void d40();
     virtual void d41();
-    virtual Unit *g();
+    virtual Character *g();
     virtual void d43();
     virtual void d44();
     virtual void d45();
@@ -159,7 +159,7 @@ struct Projectile {
     char p34[4];
     f32 yaw, pitch;
     Owner *owner;
-    Unit *unit;
+    Character *unit;
     char p48[4];
     Sound sound;
     Sound *sound2;
@@ -787,8 +787,8 @@ extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
         }
         if (Get(&sda13_m70d8, out.x18)) o->state = 7;
         if (o->unit && Is34(o->state) && o->owner->g()) {
-            Unit *q = o->unit;
-            Unit *r = o->owner->g();
+            Character *q = o->unit;
+            Character *r = o->owner->g();
             float dx, dz, dx2, dz2;
             dz = r->pos_x - q->pos_x;
             dz2 = r->pos_x - o->pos.x;
@@ -803,8 +803,8 @@ extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
             o->state = 3;
             o->pos.y = f;
             if (o->unit && o->owner->g()) {
-                Unit *q = o->unit;
-                Unit *r = o->owner->g();
+                Character *q = o->unit;
+                Character *r = o->owner->g();
                 float dx, dz, dx2, dz2;
                 dz = r->pos_x - q->pos_x;
                 dz2 = r->pos_x - o->pos.x;
@@ -819,8 +819,8 @@ extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
         if (p) {
             if (p->h(o->owner, 1, o->alt, o)) o->state = 7;
             if (o->unit && o->owner->g()) {
-                Unit *q = o->unit;
-                Unit *r = o->owner->g();
+                Character *q = o->unit;
+                Character *r = o->owner->g();
                 float dx, dz, dx2, dz2;
                 dz = r->pos_x - q->pos_x;
                 dz2 = r->pos_x - o->pos.x;
@@ -834,7 +834,7 @@ extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
     }
     if (o->state != 0 && o->b40) {
         GX *g;
-        Unit *pp = o->owner->g();
+        Character *pp = o->owner->g();
         t = V4(o->prev.x - o->pos.x, o->prev.y - o->pos.y, o->prev.z - o->pos.z);
         g = pp->power;
         if (g->power >= 100) {
@@ -868,6 +868,6 @@ Projectiles D_803c76ec;
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Unit, AT(Unit, pos_x, Shared_Character, pos.x) && AT(Unit, pos_z, Shared_Character, pos.z) && AT(Unit, power, Shared_Character, power) &&
-    AT(Unit, skeleton, Shared_Character, anim.skeleton) && AT(Unit, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Unit, incoming, Shared_Character, incoming) &&
-    AT(Unit, failed_count, Shared_Character, failed_count));
+SAME_LAYOUT(Character, AT(Character, pos_x, Shared_Character, pos.x) && AT(Character, pos_z, Shared_Character, pos.z) && AT(Character, power, Shared_Character, power) &&
+    AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Character, incoming, Shared_Character, incoming) &&
+    AT(Character, failed_count, Shared_Character, failed_count));

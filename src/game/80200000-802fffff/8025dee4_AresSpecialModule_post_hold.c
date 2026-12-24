@@ -28,9 +28,9 @@ typedef struct {
     Mailbox *mailbox;
     char p2c[0x80 - 0x2c];
     int holds;
-} FighterControl;
+} AresSpecialModule;
 
-void AresSpecialModule_post_hold(FighterControl *control) {
+void AresSpecialModule_post_hold(AresSpecialModule *control) {
     {
         Mailbox *box = control->mailbox;
         struct Ring *r_;

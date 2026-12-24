@@ -14,14 +14,14 @@ struct CharacterFns : Character {
     }
 };
 /* leads one head of the hydra (as in 8014cdb8) */
-struct Guide {
+struct HydraHead {
     char p0[0x20];
     Character *actor;
 };
-extern "C" void Ent_ACT_HYDRA_HEAD_set_state(Guide *, int state);
+extern "C" void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *, int state);
 extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int type);
 extern "C" void Activities_StartHydraDeath(ActivitySlot *);
-extern "C" void Ent_ACT_HYDRA_HEAD_die(Guide *guide) {
+extern "C" void Ent_ACT_HYDRA_HEAD_die(HydraHead *guide) {
     if (guide->actor) {
         Ent_ACT_HYDRA_HEAD_set_state(guide, 20);
         SoundSystem_PlayCharacterSound(guide->actor, 13, guide->actor->char_type);

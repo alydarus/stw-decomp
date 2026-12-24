@@ -37,7 +37,7 @@ extern Menus *sda_m7500;
 void Video_SetScreenOffset(int, int);
 }
 /* the screen that moves the picture on the television */
-struct PositionScreen {
+struct ScreenPositionMenu {
     virtual void v8();
     virtual void vc();
     virtual void Close();
@@ -101,7 +101,7 @@ static inline u8 BPressed(int pad) { return D_80385970[pad].face.down && !D_8038
 static inline u8 APressed(int pad) { return D_80385970[pad].face.right && !D_80385940[pad].face.right; }
 static inline u8 YPressed(int pad) { return D_80385970[pad].face.left && !D_80385940[pad].face.left; }
 static inline int FirstPad() { return **D_80365d8c.first; }
-extern "C" void ScreenPositionMenu_Update(PositionScreen *screen) {
+extern "C" void ScreenPositionMenu_Update(ScreenPositionMenu *screen) {
     int pad = FirstPad();
     u8 up = UpPressed(pad);
     u8 down = DownPressed(pad);

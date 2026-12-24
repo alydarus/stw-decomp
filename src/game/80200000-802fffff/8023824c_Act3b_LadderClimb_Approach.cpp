@@ -78,7 +78,7 @@ struct Thing {
     virtual V4 *Place();
 };
 /* walks a fighter to a place and turns it towards something there */
-struct Approach {
+struct Act3b_LadderClimb {
     ActivityData base;
     Thing *lookAt;
     char p14[0x28 - 0x14];
@@ -86,7 +86,7 @@ struct Approach {
     int motionAtGoal;
     Bits8 flags;
 };
-extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Approach *, V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Act3b_LadderClimb *, V4 *);
 static const float CloseEnough = 0.1f;
 static const int StandStill = 0x1a, WalkLeft = 0x1c, WalkAhead = 0x1d, WalkRight = 0x1e, WalkBack = 0x1f;
 /* does the walk that is playing still fit the direction? */
@@ -125,7 +125,7 @@ static inline int ChooseWalk(float turn) {
     return motion;
 }
 /* one step of the approach; true once the fighter stands at the goal and looks the right way */
-extern "C" u8 Act3b_LadderClimb_Approach(Approach *a) {
+extern "C" u8 Act3b_LadderClimb_Approach(Act3b_LadderClimb *a) {
     float turn;
     float dx, dz, square;
     if (a->flags.b0) return 1;

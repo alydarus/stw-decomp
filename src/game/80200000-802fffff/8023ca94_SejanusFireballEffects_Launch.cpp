@@ -19,7 +19,7 @@ struct Slot {
     void *value;
 };
 
-struct Table {
+struct SejanusFireballEffects {
     char p0[4];
     int count;
     Slot *slots;
@@ -29,7 +29,7 @@ struct Table {
 extern "C" void *sda_m6a54;
 extern "C" void SpriteEffectsManager_SetEffectPosition(void *t, const int *handle, void *value);
 
-static inline int find(Table *tb, void *key)
+static inline int find(SejanusFireballEffects *tb, void *key)
 {
     for (int i = 0; i < tb->count; i++) {
         Slot *s = tb->active[i];
@@ -39,7 +39,7 @@ static inline int find(Table *tb, void *key)
     return -1;
 }
 
-static inline void release(Table *tb, Slot *s)
+static inline void release(SejanusFireballEffects *tb, Slot *s)
 {
     for (int i = 0; i < tb->count; i++) {
         if (tb->active[i] == s) {
@@ -56,7 +56,7 @@ static inline void release(Table *tb, Slot *s)
     }
 }
 
-extern "C" int SejanusFireballEffects_Launch(Table *tb, void *key, void *value)
+extern "C" int SejanusFireballEffects_Launch(SejanusFireballEffects *tb, void *key, void *value)
 {
     int i = find(tb, key);
     if (i != -1) {

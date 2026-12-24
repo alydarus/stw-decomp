@@ -86,7 +86,7 @@ struct Blade {
     char p10[4];
     Matrix at;
 };
-struct Blades {
+struct HighlightMarker {
     char p0[4];
     Blade blade[3];
     char p100[0xc];
@@ -96,9 +96,9 @@ struct Blades {
 extern Vec4 bladeAngle_803dfaac[3];
 extern Color bladeColor_80306f08[3];
 extern Color bladeColor_80306f14[3];
-extern "C" void HighlightMarker_Start(Blades *b, const Vec3 *pos, int kind);
+extern "C" void HighlightMarker_Start(HighlightMarker *b, const Vec3 *pos, int kind);
 /* puts the three blades around a point, each turned its own way */
-void HighlightMarker_Start(Blades *b, const Vec3 *pos, int kind) {
+void HighlightMarker_Start(HighlightMarker *b, const Vec3 *pos, int kind) {
     float z, y, x;
     x = pos->x;
     y = pos->y;

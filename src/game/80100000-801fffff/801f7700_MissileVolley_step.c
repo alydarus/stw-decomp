@@ -16,14 +16,14 @@ typedef struct {
     char p10[0x10];
     Character *source;
     Character *target;
-} Throw;
+} MissileVolley;
 
 extern u8 sda13_m66b0;
 extern u32 sda13_m66b4;
 extern f32 D_80360434[];
-void MissileVolley_fire(Throw *);
+void MissileVolley_fire(MissileVolley *);
 
-void MissileVolley_step(Throw *effect) {
+void MissileVolley_step(MissileVolley *effect) {
     if ((s8)sda13_m66b0 == 0) {
         sda13_m66b4 = 15;
         sda13_m66b0 = 1;

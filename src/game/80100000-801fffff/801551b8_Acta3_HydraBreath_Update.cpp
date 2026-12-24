@@ -77,10 +77,10 @@ extern Mgr *sda_m69c0;
 extern Clock D_80360434;
 extern char D_803af484[];
 extern char D_803c8678[];
-struct Follower;
+struct Acta3_HydraBreath;
 extern "C" {
 f32 fabsf_ptr(f32 *);
-f32 SetMoveGoal__8ActivityFRC4Vec4(Follower *, V4 *);
+f32 SetMoveGoal__8ActivityFRC4Vec4(Acta3_HydraBreath *, V4 *);
 s32 Hydrafires_Start(EffectPool *, Character *, s8);
 void Hydrafires_Stop(EffectPool *, s32 *);
 void SoundEvents_PlayOnCharacter(void *, s32, Character *);
@@ -88,7 +88,7 @@ u8 Hydrafire_IsPointInside(EffectEntry *, V4 *, f32); /* result tested and 0.5f 
 void Light__5BurnsFP9CharactersfPv(void *, Character *, s16, f32, Character *);
 }
 
-struct Follower {
+struct Acta3_HydraBreath {
     ActivityData base;
     f32 delay;
     u8 pad14[4];
@@ -112,7 +112,7 @@ struct Follower {
     }
 };
 
-extern "C" void Acta3_HydraBreath_Update(Follower *o)
+extern "C" void Acta3_HydraBreath_Update(Acta3_HydraBreath *o)
 {
     f32 dz, dx, dy;
     if (!o->done) {

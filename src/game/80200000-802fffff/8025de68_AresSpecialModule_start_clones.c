@@ -1,5 +1,5 @@
 /* AresSpecialModule_start_clones @ 8025de68  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8025e158 uses FighterControl::fighter, time and step, calls 80258c44 with the activity
+/* GC 8025e158 uses AresSpecialModule::fighter, time and step, calls 80258c44 with the activity
    at +0x24c and stores the result of 8025f37c at +0x44. 802583b4 returns the spawner. */
 #include "match/ctx.h"
 
@@ -15,15 +15,15 @@ typedef struct {
     f32 time;
     char p48[0x58 - 0x48];
     int step;
-} FighterControl;
+} AresSpecialModule;
 
 extern u8 sda13_m627a;
 extern struct Band *sda13_m62a8;
 void *Ares_GetClonerSpawner(struct Band *);
 void Activities_StartSpawnClones(void *, u8);
-f32 AresSpecialModule_get_wait_time(FighterControl *);
+f32 AresSpecialModule_get_wait_time(AresSpecialModule *);
 
-void AresSpecialModule_start_clones(FighterControl *control)
+void AresSpecialModule_start_clones(AresSpecialModule *control)
 {
     if (sda13_m627a > 1 || Ares_GetClonerSpawner(sda13_m62a8) == NULL) {
         control->time = 5.0f;

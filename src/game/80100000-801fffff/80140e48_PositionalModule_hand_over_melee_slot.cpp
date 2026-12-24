@@ -144,7 +144,7 @@ inline Character *Fighter::partner(u32 i)
     return l[i].flags.b0 ? peer(this, i) : 0;
 }
 
-struct Watch {
+struct PositionalModule {
     char p0[0x28];
     CombatManager *mgr;
     Character *self;
@@ -156,7 +156,7 @@ struct Watch {
 
 extern "C" u8 attacker_in_front_of(Character *, Character *, f32);
 
-extern "C" void PositionalModule_hand_over_melee_slot(Watch *w, u8 always, int flag)
+extern "C" void PositionalModule_hand_over_melee_slot(PositionalModule *w, u8 always, int flag)
 {
     Character *pick = 0;
     if (w->foe) {

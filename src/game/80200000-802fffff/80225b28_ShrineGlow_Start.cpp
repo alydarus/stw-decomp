@@ -30,7 +30,7 @@ struct Handle {
     void set_col(const C4 &c) { C4 &d = buf->col[idx]; d.r = c.r; d.g = c.g; d.b = c.b; d.a = c.a; }
     void set_pos(const Vec3 *p) { Vec4 &d = buf->pos[idx]; d.x = p->x; d.y = p->y; d.z = p->z; }
 };
-struct Emitter {
+struct ShrineGlow {
     u8 ending; char p1[3]; int kind; int strength; int next_strength; int state; u16 start_size; char p16[2]; f32 duration; f32 time_left; Vec3 at; int index;
     char p30[4]; f32 spin[2]; Handle *h[2]; char *store; BoxCorner box; Vec3 size; char p64[4]; char fade[0xc]; const void *sheet;
 };
@@ -42,9 +42,9 @@ int DistanceFade_Update(void *, const Vec3 *, const void *);
 void PageTable_AddUse(char *, Handle *);
 int Rng_range(int *, int, int);
 void SpriteSheet_GetFrameRect(const void *, u32, u32 *);
-int ShrineGlow_Start(Emitter *o, const Vec3 *p, int kind, int a);
+int ShrineGlow_Start(ShrineGlow *o, const Vec3 *p, int kind, int a);
 }
-int ShrineGlow_Start(Emitter *o, const Vec3 *p, int kind, int a)
+int ShrineGlow_Start(ShrineGlow *o, const Vec3 *p, int kind, int a)
 {
     Handle *e;
     o->at = *p;

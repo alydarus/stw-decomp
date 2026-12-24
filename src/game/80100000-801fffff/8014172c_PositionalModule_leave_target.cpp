@@ -49,7 +49,7 @@ struct Fighter {
     HealthView health;
 };
 
-struct Watch {
+struct PositionalModule {
     char p0[0x28];
     CombatManager *mgr;
     Fighter *self;
@@ -65,11 +65,11 @@ struct Watch {
 
 } // namespace
 
-extern "C" void PositionalModule_hand_over_melee_slot(Watch *, int, int);
+extern "C" void PositionalModule_hand_over_melee_slot(PositionalModule *, int, int);
 extern "C" int sda_m6630;
 extern "C" f32 Rng_float(int *);
 
-extern "C" void PositionalModule_leave_target(Watch *w)
+extern "C" void PositionalModule_leave_target(PositionalModule *w)
 {
     if (w->foe) {
         if (w->mgr->melee_flag == 1) {

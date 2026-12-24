@@ -39,7 +39,7 @@ static inline void set_scale(Matrix44 &matrix, f32 k) {
     matrix.m[3][3] = 1.0f;
 }
 
-struct Spin {
+struct Clouds {
     char p0[0xc];
     int xc;
     char p10[4];
@@ -56,8 +56,8 @@ extern f32 sda_m7e4c;
 extern f32 sda_m701c;
 extern f32 sda_m7020;
 extern Origin D_803849c8;
-void DrawList_AddTransformed(Spin *s, int *k);
-void Clouds_Draw(Spin *s);
+void DrawList_AddTransformed(Clouds *s, int *k);
+void Clouds_Draw(Clouds *s);
 }
 
 static inline void turn_x(Matrix44 &m, f32 ang)
@@ -91,7 +91,7 @@ static inline int round_i(f32 v) { return (v >= 0.0f) ? (int)(v + 0.5f) : (int)(
 extern "C" Matrix44 D_8034c0fc;
 extern "C" s8 sda_m7939;
 
-void Clouds_Draw(Spin *s)
+void Clouds_Draw(Clouds *s)
 {
     if (!s->on)
         return;

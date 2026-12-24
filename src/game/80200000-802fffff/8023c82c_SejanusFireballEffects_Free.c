@@ -14,12 +14,12 @@ typedef struct Slot {
     s32 value;
 } Slot;
 
-typedef struct Table {
+typedef struct SejanusFireballEffects {
     s32 capacity;
     s32 count;
     Slot *slots;
     Slot **active;
-} Table;
+} SejanusFireballEffects;
 
 struct EffectTable;
 extern struct EffectTable *sda13_m6a54;
@@ -28,7 +28,7 @@ void Memory_Free(void *ptr);
 Slot *SejanusFireballEffect_dtor(Slot *slot, s16 flags);
 void __destroy_new_array(void *block, Slot *(*destructor)(Slot *, s16));
 
-void SejanusFireballEffects_Free(Table *table)
+void SejanusFireballEffects_Free(SejanusFireballEffects *table)
 {
     Slot *slot;
     s32 i;

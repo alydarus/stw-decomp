@@ -23,7 +23,7 @@ struct Lim { char p[0x10]; f32 target_angular_velocity; };
 struct VB {
     virtual void v0();
 };
-struct Owner : VB {
+struct Character : VB {
     char p4[0x14 - 4]; V3 pos; char p20[0x50 - 0x20]; f32 yaw; char p54[0xe0 - 0x54];
     Tm tm; char pf0[0x184 - 0xf0]; f32 scale; ATab *skeleton; char p18c[0x194 - 0x18c];
     int n; f32 anim_time; f32 anim_rate; f32 anim_time_prev; f32 anim_frame_err; int n2; int state; B8 anim_flags;
@@ -40,7 +40,7 @@ void ActorAnimView_CaptureBlendPose(Tm *);
 void MatrixBlock_StartClip(Tm *, Tm *);
 void AnimClip_SumRootMotion(AnimClip *, V3 *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(void *, V3 *);
-void SoundSystem_PlayCharacterSound(Owner *, int, int);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
 double cos(double);
 double sin(double);
 double __frsqrte(double);
@@ -83,7 +83,7 @@ static inline void normalize(V3 *v) { f32 l = v->z * v->z + (v->x * v->x + v->y 
 static inline f32 lenXZ(const V3 *v) { return v->x * v->x + v->z * v->z; }
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
-inline void Owner::setAngle(f32 v) { v = wrap(v); if (yaw != v) yawChanged = 1; yaw = v; }
+inline void Character::setAngle(f32 v) { v = wrap(v); if (yaw != v) yawChanged = 1; yaw = v; }
 /* whole turns in an angle, rounded */
 static inline int turns(f32 a) { return rnd(a / 6.2831855f); }
 static inline f32 cosf(f32 a) { return cos(a); }
@@ -96,7 +96,7 @@ static inline void rotY(V3 *v, f32 a) {
     v->z = x * -s + v->z * c;
 }
 static inline void scaleRatio(V3 *v, f32 a, f32 b) { v->x *= a / b; v->y *= a / b; v->z *= a / b; }
-static inline void loop(Owner *o, int st) {
+static inline void loop(Character *o, int st) {
     if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->anim_time = 0.0f;
@@ -110,7 +110,7 @@ static inline void loop(Owner *o, int st) {
 }
 struct Activity {
     unsigned short flags;
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0();
     B8 &bf() { return *(B8 *)this; }
 };
@@ -139,7 +139,7 @@ void Act68_PullLever::Update() {
         }
         V4 p;
         p.set(x24.x + t.x, x24.y + t.y, x24.z + t.z, w);
-        Owner *o = owner;
+        Character *o = owner;
         V3 d(p.x - o->pos.x, p.y - o->pos.y, p.z - o->pos.z);
         if (lenXZ(&d) > 0.1f * 0.1f) {
             normalize(&d);
@@ -182,11 +182,11 @@ void Act68_PullLever::Update() {
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Tm, AT(Tm, d, Shared_AnimPlayer, rows));
 SAME_LAYOUT(Lim, AT(Lim, target_angular_velocity, Shared_BattleStats, target_angular_velocity));
-SAME_LAYOUT(Owner, AT(Owner, pos, Shared_Character, pos) && AT(Owner, yaw, Shared_Character, yaw) && AT(Owner, tm, Shared_Character, anim) &&
-    AT(Owner, scale, Shared_Character, anim.scale) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, n, Shared_Character, anim.frame) &&
-    AT(Owner, anim_time, Shared_Character, anim.time) && AT(Owner, anim_rate, Shared_Character, anim.speed) && AT(Owner, anim_time_prev, Shared_Character, anim.loop_start) &&
-    AT(Owner, anim_frame_err, Shared_Character, anim.loop_length) && AT(Owner, n2, Shared_Character, anim.loop_end_frame) && AT(Owner, state, Shared_Character, anim.clip_id) &&
-    AT(Owner, anim_flags, Shared_Character, anim.flags) && AT(Owner, yawChanged, Shared_Character, yaw_changed) && AT(Owner, flags236, Shared_Character, flags236) &&
-    AT(Owner, flags23a, Shared_Character, flags23a) && AT(Owner, v2e4, Shared_Character, steer) && AT(Owner, flags308, Shared_Character, flags308) &&
-    AT(Owner, state30c, Shared_Character, state30c) && AT(Owner, stats, Shared_Character, health.stats) && AT(Owner, health_mode, Shared_Character, health.mode));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, yaw, Shared_Character, yaw) && AT(Character, tm, Shared_Character, anim) &&
+    AT(Character, scale, Shared_Character, anim.scale) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, n, Shared_Character, anim.frame) &&
+    AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, n2, Shared_Character, anim.loop_end_frame) && AT(Character, state, Shared_Character, anim.clip_id) &&
+    AT(Character, anim_flags, Shared_Character, anim.flags) && AT(Character, yawChanged, Shared_Character, yaw_changed) && AT(Character, flags236, Shared_Character, flags236) &&
+    AT(Character, flags23a, Shared_Character, flags23a) && AT(Character, v2e4, Shared_Character, steer) && AT(Character, flags308, Shared_Character, flags308) &&
+    AT(Character, state30c, Shared_Character, state30c) && AT(Character, stats, Shared_Character, health.stats) && AT(Character, health_mode, Shared_Character, health.mode));
 SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

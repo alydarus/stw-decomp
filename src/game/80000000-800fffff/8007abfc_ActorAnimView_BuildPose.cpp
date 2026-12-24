@@ -74,7 +74,7 @@ struct Track { Quat *pose; V3 *pos; };
 struct Bone { V3 pos; char pc[4]; int parent; char p14[4]; };
 struct Anim { Bone *bones; int count; int stride; Track *track[1]; };
 struct Flags { u8 blend : 1, turn : 1, restart : 1, rest : 5; };
-struct Pose {
+struct ActorAnimView {
     char p0[8];
     Quat *frames;
     char pc[8];
@@ -133,7 +133,7 @@ void ToMatrix__4QuatCFP3M44(const Quat *, Mtx *); // rotation to matrix
 void Matrix_multiply(Mtx *, const Mtx *, const Mtx *); // product
 }
 
-extern "C" void ActorAnimView_BuildPose(Pose *o)
+extern "C" void ActorAnimView_BuildPose(ActorAnimView *o)
 {
     u32 f = o->frame;
     u32 nf = f + 1;

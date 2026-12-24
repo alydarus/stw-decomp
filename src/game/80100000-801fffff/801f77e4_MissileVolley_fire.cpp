@@ -75,7 +75,7 @@ struct OwnM44 {
 };
 struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
 struct Attach { Character *unit; int bone; };
-struct Throw {
+struct MissileVolley {
     u8 x0[4];
     u8 active;
     u8 x5;
@@ -99,7 +99,7 @@ extern f32 sda_m7528, sda_m8000, sda_m7cc8;
 extern int sda_m6630;
 f32 Rng_float(int *);
 void ProjectileEmitter_LaunchWithVelocity(void *, const V4 &pos, void *obj, const V4 &dir, u8 bit, const void *fl);
-void MissileVolley_fire(Throw *o);
+void MissileVolley_fire(MissileVolley *o);
 }
 /* bone lookup in two steps, as in exact 801f7644 */
 static inline u8 MapBone(const Skeleton *s, s8 bone) {
@@ -116,7 +116,7 @@ static inline OwnM44 *BoneMatrix(Character *u, int bone) {
 static inline OwnM44 *BoneMatrix(const Attach &a) { return BoneMatrix(a.unit, a.bone); }
 
 
-void MissileVolley_fire(Throw *o) {
+void MissileVolley_fire(MissileVolley *o) {
     static Tf first(0.1f);
     f32 lo = 0.5f * sda_m7528;
     f32 hi = 15.0f * sda_m7528;

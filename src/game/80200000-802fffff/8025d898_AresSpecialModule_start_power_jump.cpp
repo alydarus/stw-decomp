@@ -1,5 +1,5 @@
 /* 8025d898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AresSpecialModule_start_power_jump; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8025e158 supplies the FighterControl layout and activity at +0x24c. 8025dc34 uses the
+/* GC 8025e158 supplies the AresSpecialModule layout and activity at +0x24c. 8025dc34 uses the
    same position at +0x14 and five part pointers at +0x68. GC 8025d94c reads the unset fourth
    component at stack +0x28 and 8025d9ac copies it. The pointer from v36 goes through 80258ca0
    to 8025adfc, which reads its fourth float at 8025ae40. */
@@ -42,7 +42,7 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *v36(); };
-struct FighterControl {
+struct AresSpecialModule {
     char p0[0x2c];
     Character *fighter;
     char p30[8];
@@ -55,11 +55,11 @@ struct FighterControl {
     R *part[5];
 };
 extern "C" void Activities_StartAresPowerJump(void *, const V4 *);
-extern "C" void AresSpecialModule_start_power_jump(FighterControl *control);
+extern "C" void AresSpecialModule_start_power_jump(AresSpecialModule *control);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline float rlen3(const V4 *v) { return 1.0f / My_sqrtf(v->x * v->x + v->y * v->y + v->z * v->z); }
 
-void AresSpecialModule_start_power_jump(FighterControl *control) {
+void AresSpecialModule_start_power_jump(AresSpecialModule *control) {
     float d;
     float dx, dy, dz;
     float best, best2;

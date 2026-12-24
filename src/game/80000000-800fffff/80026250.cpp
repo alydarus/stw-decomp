@@ -25,7 +25,7 @@ struct Model {
 /* where a weapon can hit: three points (0x8005ab0c, 0x8005ab3c) */
 struct HitPoints { float v[4][4]; };
 struct Weapon { int kind; };
-struct Fighter;
+struct Character;
 struct Activity {
     Bits flags;
     Bits flags_lo;
@@ -35,7 +35,7 @@ struct Activity {
         flags_lo.b3 = 1;
     }
 };
-struct Fighter {
+struct Character {
     char p0[0xc4];
     int type;    /* 0: the player */
     char pc8[0x188 - 0xc8];
@@ -48,11 +48,11 @@ struct Fighter {
     char p235[0x24c - 0x235];
     Activity activity;
     char p24e[0x570 - 0x24e];
-    Fighter **around;
+    Character **around;
     char p574[0x580 - 0x574];
     int aroundCount;
     char p584[0x588 - 0x584];
-    Fighter **near;
+    Character **near;
     char p58c[0x598 - 0x58c];
     int nearCount;
     char p59c[0x5f4 - 0x59c];
@@ -70,24 +70,24 @@ extern "C" {
 extern int D_80351b98[];    /* the place of a body that holds a weapon, for each kind */
 void WeaponVolume_world_points_single(Weapon *, HitPoints *, const Matrix *);
 void WeaponVolume_world_points(Weapon *, int volume, HitPoints *, const Matrix *);
-u8 CombatActivity_HitObjects(void *, Fighter *, HitPoints *);
-u8 Character_HitTestWeapon(Fighter *, HitPoints *, int *where, Fighter *by);
-u8 Character_IsWeaponClash(Fighter *, Fighter *by);
-void Character_PlayWeaponClashSound(Fighter *by, Fighter *);
-void fn_80020d5c(Activity *, Fighter *by, int, int);
+u8 CombatActivity_HitObjects(void *, Character *, HitPoints *);
+u8 Character_HitTestWeapon(Character *, HitPoints *, int *where, Character *by);
+u8 Character_IsWeaponClash(Character *, Character *by);
+void Character_PlayWeaponClashSound(Character *by, Character *);
+void fn_80020d5c(Activity *, Character *by, int, int);
 void fn_80021268(Activity *);
-void fn_80051ea0(Fighter *, Fighter *by);
-int Character_TakeMeleeHit(Fighter *, Fighter *by, int);    /* takes the blow */
+void fn_80051ea0(Character *, Character *by);
+int Character_TakeMeleeHit(Character *, Character *by, int);    /* takes the blow */
 }
 /* one blow of a fighter */
 struct Blow {
     enum { MOST = 5 };
     char p0[4];
-    Fighter *fighter;
+    Character *fighter;
     char p8[0x18 - 8];
-    Fighter *target;
+    Character *target;
     char p1c[4];
-    Fighter *hit[MOST];
+    Character *hit[MOST];
     u8 hitCount;
     char p35[3];
     u8 landed;
@@ -95,7 +95,7 @@ struct Blow {
     Bits x3a;
     char p3b[0x4c - 0x3b];
     char trail[4];
-    u8 HasHit(Fighter *f) const {
+    u8 HasHit(Character *f) const {
         for (int i = 0; i < hitCount; i++) {
             if (hit[i] == f) return 1;
         }
@@ -108,7 +108,7 @@ u8 Blow::Test(u8 flags) {
     u8 touched = 0;
     int count = 1;
     u8 allAround = 0;
-    Fighter *f = fighter;
+    Character *f = fighter;
     if (fighter->type == 0) {
         switch (fighter->move) {
         case 0x40:
@@ -142,7 +142,7 @@ u8 Blow::Test(u8 flags) {
     if (volume == OWN_WEAPON) WeaponVolume_world_points_single(&f->weapon, &points, f->Bone(D_80351b98[f->weapon.kind]));
     else WeaponVolume_world_points(&f->weapon, volume, &points, f->Bone(D_80351b98[volume]));
     if (fighter->type == 0 || !target) touched = CombatActivity_HitObjects(trail, fighter, &points);
-    Fighter *other;
+    Character *other;
     for (int i = 0; i < count; i++) {
         if (count == 1 && target && x3a.b4) other = target;
         else if (allAround) other = fighter->around[i];
@@ -177,8 +177,8 @@ u8 Blow::Test(u8 flags) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, flags_lo, Shared_ActivityData, flags.byte.lo));
-SAME_LAYOUT(Fighter, AT(Fighter, type, Shared_Character, char_type) && AT(Fighter, model, Shared_Character, anim.skeleton) && AT(Fighter, bone, Shared_Character, anim.bone_matrices) &&
-    AT(Fighter, move, Shared_Character, anim.clip_id) && AT(Fighter, flags234, Shared_Character, flags234) && AT(Fighter, activity, Shared_Character, activity) &&
-    AT(Fighter, around, Shared_Character, nearby.items) && AT(Fighter, aroundCount, Shared_Character, nearby_count) && AT(Fighter, near, Shared_Character, enemies.items) &&
-    AT(Fighter, nearCount, Shared_Character, enemy_count) && AT(Fighter, weapon, Shared_Character, weapon_kind));
+SAME_LAYOUT(Character, AT(Character, type, Shared_Character, char_type) && AT(Character, model, Shared_Character, anim.skeleton) && AT(Character, bone, Shared_Character, anim.bone_matrices) &&
+    AT(Character, move, Shared_Character, anim.clip_id) && AT(Character, flags234, Shared_Character, flags234) && AT(Character, activity, Shared_Character, activity) &&
+    AT(Character, around, Shared_Character, nearby.items) && AT(Character, aroundCount, Shared_Character, nearby_count) && AT(Character, near, Shared_Character, enemies.items) &&
+    AT(Character, nearCount, Shared_Character, enemy_count) && AT(Character, weapon, Shared_Character, weapon_kind));
 SAME_LAYOUT(Blow, AT(Blow, fighter, Shared_ActivityData, owner));

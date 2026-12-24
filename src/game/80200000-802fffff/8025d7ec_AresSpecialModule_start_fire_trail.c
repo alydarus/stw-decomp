@@ -20,7 +20,7 @@ typedef struct {
     char p5c[0x20];
     u8 : 5;
     u8 b2 : 1;
-} FighterControl;
+} AresSpecialModule;
 
 extern Band *sda_m62a8;
 void Character_TakeImpact(Character *, u16, Character *, u32, u8);
@@ -37,7 +37,7 @@ static inline void clearFighters(Band *band, int first)
     }
 }
 
-void AresSpecialModule_start_fire_trail(FighterControl *control)
+void AresSpecialModule_start_fire_trail(AresSpecialModule *control)
 {
     if (!control->b2) {
         clearFighters(sda_m62a8, 0);

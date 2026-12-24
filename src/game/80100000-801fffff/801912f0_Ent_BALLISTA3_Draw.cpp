@@ -96,7 +96,7 @@ extern "C" struct Node {
     void refresh() { DrawList_AddTransformed(this, xc); }
 };
 
-struct Part {
+struct Ent_BALLISTA3 {
     char p0[0x48];
     V3 pos;
     char p54[0x88 - 0x54];
@@ -137,7 +137,7 @@ void fn_800d9600(RecA4 *, M44 *);
 void fn_80061234(Rec68 *, M44 *);
 }
 
-extern "C" void Ent_BALLISTA3_Draw(Part *o) {
+extern "C" void Ent_BALLISTA3_Draw(Ent_BALLISTA3 *o) {
     if (o->hidden) return;
     M44 a;
     a.setTrans(o->pos);

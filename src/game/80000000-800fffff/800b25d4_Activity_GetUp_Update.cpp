@@ -24,7 +24,7 @@ struct Body {
     u8 hips;
 };
 extern Matrix noMatrix_8038cc50;
-struct Figure {
+struct Character {
     char p0[0x188];
     Body *body;
     Matrix *matrix;
@@ -52,12 +52,12 @@ struct Figure {
 };
 struct Faller {
     char p0[4];
-    Figure *figure;
+    Character *figure;
 };
 extern "C" void Activity_GetUp_Update(Faller *f);
 /* ends the fall: after a delay for some bodies, else once the hips are high enough above the ground and lie flat */
 void Activity_GetUp_Update(Faller *f) {
-    Figure *figure = f->figure;
+    Character *figure = f->figure;
     if (!figure->Falling()) return;
     AnimClip *bone;
     AnimClip **bones = figure->body->anim_data;
@@ -74,6 +74,6 @@ void Activity_GetUp_Update(Faller *f) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Figure, AT(Figure, body, Shared_Character, anim.skeleton) && AT(Figure, matrix, Shared_Character, anim.bone_matrices) && AT(Figure, time, Shared_Character, anim.time) &&
-    AT(Figure, root, Shared_Character, anim.clip_id) && AT(Figure, ground, Shared_Character, ground_y) && AFTER(Figure, p228, Shared_Character, flags234));
+SAME_LAYOUT(Character, AT(Character, body, Shared_Character, anim.skeleton) && AT(Character, matrix, Shared_Character, anim.bone_matrices) && AT(Character, time, Shared_Character, anim.time) &&
+    AT(Character, root, Shared_Character, anim.clip_id) && AT(Character, ground, Shared_Character, ground_y) && AFTER(Character, p228, Shared_Character, flags234));
 SAME_LAYOUT(Faller, AT(Faller, figure, Shared_ActivityData, owner));

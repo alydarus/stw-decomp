@@ -6,15 +6,15 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
-typedef struct Scan {
+typedef struct TargetModule {
     char p0[0x24]; Character *owner; CombatManager *brain; Character *target; char p30[8]; float timer; char p3c[0x74 - 0x3c]; Bits8 flags74;
     char p75[0x90 - 0x75]; Character **candidates; u32 candidate_count; char p98[0xa4 - 0x98]; int mode;
-} Scan;
+} TargetModule;
 extern char D_80358f58[];
-void TargetModule_reconsider_target(Scan *, int);
-u8 TargetModule_can_attack(Scan *, Character *, int, int, float);
-u8 TargetModule_is_free_target(Scan *, Character *, float);
-void TargetModule_set_target(Scan *, Character *, int, float);
+void TargetModule_reconsider_target(TargetModule *, int);
+u8 TargetModule_can_attack(TargetModule *, Character *, int, int, float);
+u8 TargetModule_is_free_target(TargetModule *, Character *, float);
+void TargetModule_set_target(TargetModule *, Character *, int, float);
 Character *ActiveCharacters_FindNearestTarget(void *, Character *);
 
 static inline Character *held_slot(Health *s) {
@@ -32,7 +32,7 @@ static inline void mark_scan(CombatManager *b) {
     b->flags128.b3 = 0;
 }
 
-void TargetModule_search_target(Scan *o) {
+void TargetModule_search_target(TargetModule *o) {
     if (o->target) {
         TargetModule_reconsider_target(o, 0);
         return;

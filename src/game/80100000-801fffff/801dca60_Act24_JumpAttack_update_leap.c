@@ -10,19 +10,19 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[0x40]; } Skeleton;
-typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x3a - 0x1c]; Bits8 flags3a; } Walk;
+typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x3a - 0x1c]; Bits8 flags3a; } Act24_JumpAttack;
 extern double atan2(double, double);
-extern void Act24_JumpAttack_step_to_point(Walk *, V4 *, AnimClip *, V3 *);
+extern void Act24_JumpAttack_step_to_point(Act24_JumpAttack *, V4 *, AnimClip *, V3 *);
 extern double cos(double);
 extern double sin(double);
-extern void SetMoveGoal__8ActivityFRC4Vec4(Walk *, V3 *);
-extern void CombatActivity_TurnTo(Walk *, float);
+extern void SetMoveGoal__8ActivityFRC4Vec4(Act24_JumpAttack *, V3 *);
+extern void CombatActivity_TurnTo(Act24_JumpAttack *, float);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
 static inline void sub(V4 *d, const V4 *a, const V4 *b, float w) { set4(d, a->x - b->x, a->y - b->y, a->z - b->z, w); }
 static inline void copy4(V4 *d, const V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 static inline void turned(V3 *d, float x, float y, float z, float s, float c) { set3(d, x * s + z * c, y, x * -c + z * s); }
-void Act24_JumpAttack_update_leap(Walk *o) {
+void Act24_JumpAttack_update_leap(Act24_JumpAttack *o) {
     V4 d;
     V4 off;
     V4 np;

@@ -32,7 +32,7 @@ extern Matrix D_803ca968;    /* the identity */
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 }
-struct Model {
+struct Character {
     char p0[0x14];
     char pos[0xe0 - 0x14];
     char player[0x188 - 0xe0];
@@ -76,14 +76,14 @@ extern "C" {
 extern char D_803af484[];    /* the sounds of this character */
 extern Clock D_80360434;
 extern void *sda_m6b50;
-void SoundEvents_PlayOnCharacter(void *sounds, int which, Model *);
-s8 Ent_NEG_PICKUP_new_shot(void *, Model *, Target *, Vector *at);    /* fires; gives the shot */
+void SoundEvents_PlayOnCharacter(void *sounds, int which, Character *);
+s8 Ent_NEG_PICKUP_new_shot(void *, Character *, Target *, Vector *at);    /* fires; gives the shot */
 void Ent_NEG_PICKUP_launch_shot(void *, int shot, int left);            /* lets the shot go */
 }
 enum { AIM, X1, WAIT, VOLLEY, DONE };
 struct HoverBase {
     char p0[4];
-    Model *model;
+    Character *model;
     char p8[8];
     void hover_height(int, void *, int, int);     /* 0x801c4c60 */
 };
@@ -107,7 +107,7 @@ void Act63_PowerballVolley::Update() {
     update_shot_points(shot, k = sda_m6b50);
     switch (state) {
     case AIM: {
-        Model *m = model;
+        Character *m = model;
         if (m->time >= 0.05f * (float)m->Playing()->meta.impact.start_pain) {
             SoundEvents_PlayOnCharacter(D_803af484, 2, model);
             const Matrix *bone = model->Bone(9);
@@ -120,13 +120,13 @@ void Act63_PowerballVolley::Update() {
     }
     case WAIT: {
         update_shot_points(shot, k);
-        Model *m = model;
+        Character *m = model;
         if (!(m->time >= 0.05f * (float)m->Playing()->meta.impact.start_pain)) break;
         state = VOLLEY;
         wait = 0.0f;
     }
     case VOLLEY: {
-        Model *m = model;
+        Character *m = model;
         AnimClip *a = m->Playing();
         wait -= D_80360434.step;
         if (wait <= 0.0f) {
@@ -157,8 +157,8 @@ void Act63_PowerballVolley::Update() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Model, AT(Model, pos, Shared_Character, pos) && AT(Model, player, Shared_Character, anim) && AT(Model, skeleton, Shared_Character, anim.skeleton) &&
-    AT(Model, bones, Shared_Character, anim.bone_matrices) && AT(Model, frame, Shared_Character, anim.frame) && AT(Model, time, Shared_Character, anim.time) &&
-    AT(Model, speed, Shared_Character, anim.speed) && AT(Model, loopStart, Shared_Character, anim.loop_start) && AT(Model, loopLength, Shared_Character, anim.loop_length) &&
-    AT(Model, loopFrame, Shared_Character, anim.loop_end_frame) && AT(Model, animation, Shared_Character, anim.clip_id) && AFTER(Model, animation, Shared_Character, anim.flags));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, player, Shared_Character, anim) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Character, bones, Shared_Character, anim.bone_matrices) && AT(Character, frame, Shared_Character, anim.frame) && AT(Character, time, Shared_Character, anim.time) &&
+    AT(Character, speed, Shared_Character, anim.speed) && AT(Character, loopStart, Shared_Character, anim.loop_start) && AT(Character, loopLength, Shared_Character, anim.loop_length) &&
+    AT(Character, loopFrame, Shared_Character, anim.loop_end_frame) && AT(Character, animation, Shared_Character, anim.clip_id) && AFTER(Character, animation, Shared_Character, anim.flags));
 SAME_LAYOUT(Act63_PowerballVolley, AT(Act63_PowerballVolley, model, Shared_ActivityData, owner));

@@ -22,13 +22,13 @@ struct Cylinder {
     Thing *thing;
     f32 x, z, radius, radius2, bottom, height;
 };
-struct World {
+struct GridElement {
     char p0[0x44];
     List<Cylinder> cylinders;
     List<Box> boxes;
 };
 /* counts through the cylinders, then through the boxes */
-extern "C" Thing *GridElement_get_thing(World *w, u32 i) {
+extern "C" Thing *GridElement_get_thing(GridElement *w, u32 i) {
     if (i < w->cylinders.size()) return w->cylinders[i].thing;
     i -= w->cylinders.size();
     if (i < w->boxes.size()) return w->boxes[i].thing;

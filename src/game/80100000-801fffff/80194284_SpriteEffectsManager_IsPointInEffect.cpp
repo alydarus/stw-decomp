@@ -37,14 +37,14 @@ struct Effect {
 };
 
 /* count = live entries; slot maps a handle to its entry (-1 = free); the pool pointers follow at 0x1f4c. */
-struct EffectTable {
+struct SpriteEffectsManager {
     char pad0[8];
     int count;
     int slot[500];
     Effect effect[500];
 };
 
-extern "C" int SpriteEffectsManager_IsPointInEffect(EffectTable *table, int h, const V4 *point, f32 radius) {
+extern "C" int SpriteEffectsManager_IsPointInEffect(SpriteEffectsManager *table, int h, const V4 *point, f32 radius) {
     if (h != -1) {
         int e = table->slot[h];
         if (e != -1) {

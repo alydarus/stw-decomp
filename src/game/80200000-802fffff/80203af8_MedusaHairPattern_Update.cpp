@@ -36,8 +36,8 @@ static inline Mtx44 *bone_mtx(struct Skeleton *sk, Character *c, int v) {
 }
 struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; char p50[4]; };
 /* the swarm of 80203d30: eight offsets, then where they are now (class table 803376cc) */
-struct Swarm { int x0; Character *owner; V4 offset[8]; char p88[0x80]; V4 place[8]; };
-extern "C" int MedusaHairPattern_Update(Swarm *self, Bolt *bolts, u8 count) {
+struct MedusaHairPattern { int x0; Character *owner; V4 offset[8]; char p88[0x80]; V4 place[8]; };
+extern "C" int MedusaHairPattern_Update(MedusaHairPattern *self, Bolt *bolts, u8 count) {
     Character *owner = self->owner;
     struct Skeleton *skeleton = owner->anim.skeleton;
     Mtx44 *bone = bone_mtx(skeleton, owner, 6);

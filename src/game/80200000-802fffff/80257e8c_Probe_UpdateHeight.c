@@ -16,9 +16,9 @@ typedef struct {
     Bits state2;
     char pad4e[2];
     float v50, center, v58, v5c;
-} Zone;
+} Probe;
 
-void Probe_UpdateHeight(Zone *z, const Vec4 *p, const Vec4 *q)
+void Probe_UpdateHeight(Probe *z, const Vec4 *p, const Vec4 *q)
 {
     u8 blocked = 0;
     Body *b = z->body;

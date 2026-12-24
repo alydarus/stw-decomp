@@ -28,7 +28,7 @@ struct Part {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
     virtual V3 *pos();
 };
-struct Action {
+struct AresSpecialModule {
     char p0[0x2c];
     Character *owner;
     char p30[8];
@@ -40,9 +40,9 @@ struct Action {
     char p5c[0x68 - 0x5c]; Part *part[5];
 };
 extern "C" void Activities_StartThrow(Bits8 *, Character *, Part *);
-extern "C" void AresSpecialModule_start_throw(Action *o);
+extern "C" void AresSpecialModule_start_throw(AresSpecialModule *o);
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
-void AresSpecialModule_start_throw(Action *o) {
+void AresSpecialModule_start_throw(AresSpecialModule *o) {
     f32 best = 0.0f;
     s8 farthest = -1;
     s8 i;

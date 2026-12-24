@@ -104,7 +104,7 @@ static inline void play(Character *e, int id, f32 start, f32 spd, u8 loop)
     MatrixBlock_StartClip(&e->anim, &e->anim);
 }
 
-struct Ctrl {
+struct Act1b_ReadyStance {
     ActivityData activity; char p10[0x14 - 0x10];
     f32 bow_pitch;
 };
@@ -126,7 +126,7 @@ extern "C" Holder *Character_GetAimTarget(Character *);
 extern "C" Stick *ActiveCharacters_GetPlayerStick(char *);
 extern "C" void Character_UpdateBowPitch(f32 *, Character *, const V4 *);
 
-extern "C" void Act1b_ReadyStance_GetBowAim(Ctrl *c, V4 *out, u8 *ok)
+extern "C" void Act1b_ReadyStance_GetBowAim(Act1b_ReadyStance *c, V4 *out, u8 *ok)
 {
     Holder *h;
     Character *a;

@@ -21,17 +21,17 @@ template <class T, int N> struct Array {
         return first[i];
     }
 };
-struct EffectTable {
+struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
     Array<Slot, 500> slot;
     Array<Effect, 500> effect;
 };
-extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, Effect *, char *);
-extern "C" void SpriteEffectsManager_StopEffect(EffectTable *o, int *handle, u8 now);
+extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, Effect *, char *);
+extern "C" void SpriteEffectsManager_StopEffect(SpriteEffectsManager *o, int *handle, u8 now);
 /* takes the effect out of the table: the last one moves to its place */
-static inline void release(EffectTable *o, int *handle) {
+static inline void release(SpriteEffectsManager *o, int *handle) {
     char name[0x108];
     if (*handle == -1) return;
     int k = o->slot[*handle].index;
@@ -56,7 +56,7 @@ static inline void release(EffectTable *o, int *handle) {
     o->slot[*handle].index = -1;
     *handle = -1;
 }
-void SpriteEffectsManager_StopEffect(EffectTable *o, int *handle, u8 now) {
+void SpriteEffectsManager_StopEffect(SpriteEffectsManager *o, int *handle, u8 now) {
     if (*handle == -1) return;
     if (o->slot[*handle].index != -1) {
         o->effect[o->slot[*handle].index].system->stop(o->effect[o->slot[*handle].index].id);

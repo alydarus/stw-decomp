@@ -1,7 +1,7 @@
 /* Ent_ACT_PURSUE_Think @ 800350ec  EXACT GC/2.7 (165/165 words) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
-   Rewrite of the hacked source. Chase update: resolve the target once (cached), test it, steer the pawn's navigator
+   Rewrite of the hacked source. Ent_ACT_PURSUE update: resolve the target once (cached), test it, steer the pawn's navigator
    towards it and refresh the last seen position. Xbox partner 0x95320; the target resolution is the Xbox
-   method 0x951f0 (void, re-read of +0x6c after it), written here as the inline member Chase::update_target().
+   method 0x951f0 (void, re-read of +0x6c after it), written here as the inline member Ent_ACT_PURSUE::update_target().
    Evidence and grey-area calls (CONTRIBUTING "Rulings"):
    - The entity lookup result is called through slot +0xb0 (DOL lwz r12,0xb0(r12) at 80035154; the Xbox calls
      [edx+0xa8] at 0x95214, the same slot without the 8-byte header); the slots before it are the entity base
@@ -42,7 +42,7 @@ struct World {
     Character *player;
 };
 
-struct Chase {
+struct Ent_ACT_PURSUE {
     char p0[0x20];
     Character *pawn;
     char p24[0x60 - 0x24];
@@ -68,7 +68,7 @@ extern "C" {
 extern World D_80358f58;
 extern char D_8035b330[];
 EntityInterface *EntityManager_get_entity_mapped(char *mgr, int id);
-u8 Ent_ACT_PURSUE_CheckTargetMoved(Chase *c, const V4 *p, int region);
+u8 Ent_ACT_PURSUE_CheckTargetMoved(Ent_ACT_PURSUE *c, const V4 *p, int region);
 void fn_8001e79c(ActivitySlot *a, int frames);
 u8 Path_IsWalkBlocked(PathBody *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
 void Path_RequestKeepTarget(PathBody *nav, int a, V4 *goal, s16 region, void *b);
@@ -77,7 +77,7 @@ u8 Path_Follow(PathBody *nav, V4 *seen, f32 r);
 void Activities_StartMove10_Run(ActivitySlot *a, const V4 &v, f32 r);
 }
 
-inline void Chase::update_target()
+inline void Ent_ACT_PURSUE::update_target()
 {
     if (!cached) {
         if (mode == 1)
@@ -88,7 +88,7 @@ inline void Chase::update_target()
     }
 }
 
-extern "C" void Ent_ACT_PURSUE_Think(Chase *c) {
+extern "C" void Ent_ACT_PURSUE_Think(Ent_ACT_PURSUE *c) {
     u8 busy = 0;
     if (c->pawn->activity.data.flags.half.f2 || c->pawn->activity.data.flags.half.f1) busy = 1;
     if (!busy) return;

@@ -11,13 +11,13 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Bt { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 #define D10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
-struct Kind { char p[0x52]; short score; char p54[0x76 - 0x54]; u8 scoreType; };
+struct BattleStats { char p[0x52]; short score; char p54[0x76 - 0x54]; u8 scoreType; };
 struct Player { char p[0xd0]; char scoreBoard[4]; };
 struct Character;
 struct Character {
     D10(a) D10(b) D10(c) D10(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual u8 IsHostile();
     char p4[0xbc - 4]; Player *player; char pc0[4]; int team; char pc8[0x230 - 0xc8]; u8 lastState; char p231; u8 state; Bt f233; char p234[3]; u8 byTeamZero; u8 killed; Bt f239; Bt f23a;
-    char p23b[0x310 - 0x23b]; Kind *kind; char p314[0x548 - 0x314]; void *effect; char p54c[0x580 - 0x54c]; int health; char p584[0x5e4 - 0x584];
+    char p23b[0x310 - 0x23b]; BattleStats *kind; char p314[0x548 - 0x314]; void *effect; char p54c[0x580 - 0x54c]; int health; char p584[0x5e4 - 0x584];
     Character *target; u32 targetId; char p5ec[0x614 - 0x5ec]; void *body; char p618[0xe50 - 0x618]; char highlight[4];
     void Kill(Character *killer);
 };
@@ -65,7 +65,7 @@ void Character::Kill(Character *killer) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Kind, AT(Kind, score, Shared_BattleStats, max_health) && AT(Kind, scoreType, Shared_BattleStats, experience));
+SAME_LAYOUT(BattleStats, AT(BattleStats, score, Shared_BattleStats, max_health) && AT(BattleStats, scoreType, Shared_BattleStats, experience));
 SAME_LAYOUT(Character, AT(Character, player, Shared_Character, progress) && AT(Character, team, Shared_Character, char_type) && AT(Character, lastState, Shared_Character, group_at_death) &&
     AT(Character, p231, Shared_Character, previous_group) && AT(Character, state, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
     AT(Character, byTeamZero, Shared_Character, kill_flag) && AT(Character, killed, Shared_Character, death_trigger_pending) && AT(Character, f239, Shared_Character, flags239) &&

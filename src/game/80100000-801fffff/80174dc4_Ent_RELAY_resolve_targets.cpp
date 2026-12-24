@@ -12,14 +12,14 @@ struct EntityManager;
 extern EntityManager D_8035b330;
 extern "C" VO *EntityManager_get_entity_mapped(EntityManager *mgr, int id);
 
-struct Watch {
+struct Ent_RELAY {
     char p0[0x20];
     int *ids;
     u32 count;
     u8 *state;
 };
 
-extern "C" void Ent_RELAY_resolve_targets(Watch *w)
+extern "C" void Ent_RELAY_resolve_targets(Ent_RELAY *w)
 {
     u32 i;
     VO *e;

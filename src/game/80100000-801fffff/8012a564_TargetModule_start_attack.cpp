@@ -137,7 +137,7 @@ struct Character {
     f32 float328;
 };
 
-struct Navigator {
+struct TargetModule {
     char p0[0x24];
     Character *owner;
     CombatManager *mgr;
@@ -164,12 +164,12 @@ extern "C" {
 AttackTable *AttackTable_get(Character *c);
 void Activities_StartNpcAttack(void *activity, Character *target, AnimId attack);
 void Activities_StartAttackFull(void *activity, const f32 *point, Character *target, AnimId attack, u16 flags, int uninterruptible);
-void TargetModule_mark_attack_started(Navigator *n, u8 flag);
+void TargetModule_mark_attack_started(TargetModule *n, u8 flag);
 }
 
 } // namespace
 
-extern "C" void TargetModule_start_attack(Navigator *n, u32 payload, u8 use_target)
+extern "C" void TargetModule_start_attack(TargetModule *n, u32 payload, u8 use_target)
 {
     AnimId attack;
     u16 flags = 0;

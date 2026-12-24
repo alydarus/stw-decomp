@@ -12,7 +12,7 @@ struct Character {
     char p446[0x548 - 0x446];
     void *id;
 };
-struct Slot {
+struct AttackGroup {
     Character *character;
     char p4[0xf];
     u8 b80 : 1, b40 : 1;
@@ -27,13 +27,13 @@ struct Owner {
     char p8[0x44 - 8];
     u8 next_group;
     char p45[0x64 - 0x45];
-    Arr<Slot, 8> slot;
+    Arr<AttackGroup, 8> slot;
     char p104[0x120 - 0x104];
     u8 c80 : 1, c40 : 1;
     char p121[7];
     Character *rival;
 };
-extern "C" Character *Group_Refresh(Slot *, u8 i, int);
+extern "C" Character *Group_Refresh(AttackGroup *, u8 i, int);
 extern "C" void fn_800a2548(Owner *, s8 i);
 extern "C" void Tactics_FlagGroup(Owner *, s8 i, Character *);
 extern "C" void CombatManager_LeaveMelee(void *, void *, int);
@@ -68,6 +68,6 @@ extern "C" void Tactics_RefreshAllGroups(Owner *o)
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Character, AT(Character, dist_sq, Shared_Character, health.dist_sq) && AT(Character, state, Shared_Character, health.slot) && AT(Character, id, Shared_Character, combat_mgr));
-SAME_LAYOUT(Slot, AT(Slot, character, Shared_AttackGroup, leader) && AFTER(Slot, p4, Shared_AttackGroup, flags) && sizeof(Slot) == sizeof(Shared_AttackGroup));
+SAME_LAYOUT(AttackGroup, AT(AttackGroup, character, Shared_AttackGroup, leader) && AFTER(AttackGroup, p4, Shared_AttackGroup, flags) && sizeof(AttackGroup) == sizeof(Shared_AttackGroup));
 SAME_LAYOUT(Owner, AT(Owner, owner, Shared_Health, owner) && AT(Owner, next_group, Shared_Health, next_group) && AT(Owner, slot, Shared_Health, groups) &&
     AFTER(Owner, p104, Shared_Health, flags120) && AT(Owner, rival, Shared_Health, rival));

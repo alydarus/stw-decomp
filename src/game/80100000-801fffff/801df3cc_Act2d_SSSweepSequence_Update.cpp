@@ -1,5 +1,5 @@
 /* 801df3cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act2d_SSSweepSequence_Update; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 801dd75c uses the same Attack states, target uid check, swing bit and Move
+ * GC 801dd75c uses the same Act2d_SSSweepSequence states, target uid check, swing bit and Move
  * timing (wind +0x32, hold +0x33, length +0x38). See character_generated.h for
  * animation time, id and skeleton. skeleton_generated.h gives 0x184 anim_data entries
  * and identifies the low seven bits at +0x30 as the format.
@@ -21,22 +21,22 @@ typedef struct Tag {
     u16 uid;
 } Tag;
 
-typedef struct Attack {
+typedef struct Act2d_SSSweepSequence {
     ActivityData base; char p10[0x18 - 0x10];
     Tag *target;
     u32 target_id;
     char p20[0x3a - 0x20];
     u8 swing : 1, : 7;
-} Attack;
+} Act2d_SSSweepSequence;
 
 extern "C" {
-void CombatActivity_SetState5(Attack *);
-void CombatActivity_FollowTarget(Attack *);
-void CombatActivity_SetState3(Attack *);
-void CombatActivity_SetState4(Attack *);
-void CombatActivity_PlaySwingSound(Attack *);
-void CombatActivity_StartWeaponTrail(Attack *);
-void Act2d_SSSweepSequence_test_hits(Attack *);
+void CombatActivity_SetState5(Act2d_SSSweepSequence *);
+void CombatActivity_FollowTarget(Act2d_SSSweepSequence *);
+void CombatActivity_SetState3(Act2d_SSSweepSequence *);
+void CombatActivity_SetState4(Act2d_SSSweepSequence *);
+void CombatActivity_PlaySwingSound(Act2d_SSSweepSequence *);
+void CombatActivity_StartWeaponTrail(Act2d_SSSweepSequence *);
+void Act2d_SSSweepSequence_test_hits(Act2d_SSSweepSequence *);
 }
 
 static inline AnimClip *cur_move(Character *owner)
@@ -44,7 +44,7 @@ static inline AnimClip *cur_move(Character *owner)
     return owner->anim.skeleton->anim_data[owner->anim.clip_id];
 }
 
-extern "C" void Act2d_SSSweepSequence_Update(Attack *attack)
+extern "C" void Act2d_SSSweepSequence_Update(Act2d_SSSweepSequence *attack)
 {
     AnimClip *move;
     Character *owner;

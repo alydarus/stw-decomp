@@ -77,7 +77,7 @@ struct EntityPositionInterface {
     virtual V3 *slot_0a0();                            /* +0a0 8002e474: returns slot_098() (Xbox tail jump to the same slot) */
 };
 
-struct Unit : EntityPositionInterface {
+struct Character : EntityPositionInterface {
     char p04[0x14 - 4];
     V3 pos;
     char p20[0x232 - 0x20];
@@ -85,17 +85,17 @@ struct Unit : EntityPositionInterface {
     char p233[0x239 - 0x233];
     Bits f239;
     char p23a[0x61c - 0x23a];
-    Unit *next_in_cell;
+    Character *next_in_cell;
 };
 
 struct Cell {
     char p0[0x100];
-    Unit *first;
+    Character *first;
 };
 
 struct Hit {
     Hit *next;
-    Unit *unit;
+    Character *unit;
     f32 dist2;
 };
 
@@ -121,7 +121,7 @@ extern "C" {
 extern u32 D_8038ca98[];
 void Grid_GetCellsInRadius(void *, V3 *, f32, Cell **, int, u8 *);
 void HitList170_Init(HitList *, u8);
-u8 HitList170_Insert(HitList *, Unit *, f32);
+u8 HitList170_Insert(HitList *, Character *, f32);
 EntityPositionInterface *Character_GetAimTarget(Viewer *);    /* any entity, not only a character (80054e20) */
 }
 
@@ -131,7 +131,7 @@ extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInter
     HitList hits;
     V3 fwd;
     f32 cone;
-    Unit *u;
+    Character *u;
     f32 radius = range;
     range *= range;
     ncells = 0;
@@ -178,6 +178,6 @@ extern "C" void Grid_FindEnemiesInCone(void *grid, V3 *from, EntityPositionInter
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Unit, AT(Unit, pos, Shared_Character, pos) && AT(Unit, team, Shared_Character, alliance_group) && AT(Unit, f239, Shared_Character, flags239) &&
-    AT(Unit, next_in_cell, Shared_Character, link.next));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, team, Shared_Character, alliance_group) && AT(Character, f239, Shared_Character, flags239) &&
+    AT(Character, next_in_cell, Shared_Character, link.next));
 SAME_LAYOUT(Viewer, AT(Viewer, heading, Shared_Character, yaw) && AT(Viewer, team, Shared_Character, alliance_group) && AT(Viewer, focus, Shared_Character, aimed_entity));

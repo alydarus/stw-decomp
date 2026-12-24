@@ -8,14 +8,14 @@ typedef unsigned char u8;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; } X;
-typedef struct { char p[0x1f6c]; void *impact; } EffectTable;
+typedef struct { char p[0x1f6c]; void *impact; } SpriteEffectsManager;
 extern char sda_m6630;
 extern const C3 sda2_m54d0;
 extern const float sda2_m5330;
 extern float Rng_float(void *);
 extern X *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);
 extern void Add__10ImpactPoolFPvRC12ImpactConfig(void *, void *, X *);
-void SpriteEffectsManager_StartImpactExplosionMode2(EffectTable *o, void *a, float f1, float f2) {
+void SpriteEffectsManager_StartImpactExplosionMode2(SpriteEffectsManager *o, void *a, float f1, float f2) {
     if (o->impact != 0) {
         C3 c = sda2_m54d0;
         float y, x, z;

@@ -7,12 +7,12 @@ typedef unsigned short u16;
 typedef struct { u8 a, b, c; } S;
 typedef struct { char p[0x48]; } B;
 typedef struct { char p[0xc]; } R;
-typedef struct { char p[0x1f90]; void *bloodgush; } EffectTable;
+typedef struct { char p[0x1f90]; void *bloodgush; } SpriteEffectsManager;
 extern int sda_m6630;
 extern int Rng_range(void *, int, int);
 extern B *__ct__4PartFP9CharacterissifiRC2V4RC5ColorUcUciiii(B *, void *, int, u16, u16, int, float, short, void *, S *, int, int, int, int, int, int);
 extern void spawn__15BloodgushEffectFPv(R *, void *, B *);
-void SpriteEffectsManager_StartBloodgushColliding(EffectTable *o, void *a1, int a2, void *a3, int a4, S s, int a6, int a7) {
+void SpriteEffectsManager_StartBloodgushColliding(SpriteEffectsManager *o, void *a1, int a2, void *a3, int a4, S s, int a6, int a7) {
     if (o->bloodgush != 0) {
         S t = s;
         R r;

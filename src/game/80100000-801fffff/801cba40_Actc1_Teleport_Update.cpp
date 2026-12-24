@@ -30,7 +30,7 @@ struct Prop {
     virtual V4 *where();
 };
 struct ActFlags { u8 a : 1, f6 : 1, f5 : 1, c : 5; u8 lo; };
-struct Pickup : Activity {
+struct Actc1_Teleport : Activity {
     Prop *item;
     Prop *other;
     f32 wait;
@@ -46,7 +46,7 @@ void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void Character_Teleport(Character *, const V4 *, u8);
 int SejanusTeleports_Start(char *, const V4 *);
-void Actc1_Teleport_Update(Pickup *a);
+void Actc1_Teleport_Update(Actc1_Teleport *a);
 }
 
 static inline void play(Character *o, int anim)
@@ -79,7 +79,7 @@ static inline void notify_at(const V4 *p)
     SejanusTeleports_Start(sda_m69c0 + 0xb4, &at);
 }
 
-void Actc1_Teleport_Update(Pickup *a)
+void Actc1_Teleport_Update(Actc1_Teleport *a)
 {
     static f32 lead_in = 0.2f;
     static f32 lead_out = 0.1f;

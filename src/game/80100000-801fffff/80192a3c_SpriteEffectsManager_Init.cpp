@@ -103,7 +103,7 @@ struct E31 : Fx { int x4; MC m; char p2c[0x1c]; E31() { } virtual void Update();
 struct E32 : Fx { int x4; MA m; char p2c[0x20]; int x4c; E32() { x4c = 0;} virtual void Update(); };
 extern "C" {
 void SampledEffectPool_Init(E00 *o, u16 key, SampledEffectData *lib, struct D44 *d);
-void SpriteEffectsManager_ResetDebugTexts(struct EffectTable *o);
+void SpriteEffectsManager_ResetDebugTexts(struct SpriteEffectsManager *o);
 void DustEffects_Init(E01 *o, u16 key, const Cfg *cfg);
 void PowerdustPool_Init(E02 *o, u16 key, const Cfg *cfg);
 void MagicDustPool_Init(E03 *o, u16 key, const Cfg *cfg);
@@ -135,7 +135,7 @@ void LadonDecayPool_Init(E32 *o, u16 key, const Cfg *cfg);
 
 struct D44 { char p0[0x14]; Cfg cfg; };
 struct S18 { u16 keys[33]; char p42[2]; D44 *owner; Ent **list; };
-struct EffectTable {
+struct SpriteEffectsManager {
     float x0;
     int x4;
     int count;
@@ -152,7 +152,7 @@ struct EffectTable {
     int hydrafireMemory, ladonDecayMemory, characterFireMemory;
 };
 
-extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
+extern "C" void SpriteEffectsManager_Init(SpriteEffectsManager *o, const S18 *p) {
     Ent **ents;
     D44 *d;
     o->count = 0;

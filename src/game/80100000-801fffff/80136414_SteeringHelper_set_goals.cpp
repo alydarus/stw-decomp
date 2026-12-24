@@ -1,5 +1,5 @@
 /* SteeringHelper_set_goals @ 80136414  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
-   AI-generated. Clean rewrite of the catalogued source (raw structs, copy helper). Follow update next to
+   AI-generated. Clean rewrite of the catalogued source (raw structs, copy helper). SteeringHelper update next to
    SteeringHelper_update_look: unless the foe at +0x50 is missing, flagged (bit 0x10 of +0x23a) or stunned (bit 0x80 of +0x234,
    not held - the u8 inline over +0x564/+0x56c, li 0/li 1 + clrlwi. - and bit 0x20 of +0x5d1 clear), it re-aims
    once the goal moved more than 2 units on x/z (squared distance > 4.0f, .sdata2 r2-0x60d8): it calls
@@ -40,7 +40,7 @@ extern "C" {
 void TargetModule_request_no_target(void *cam);
 void Path_MoveTo(Mover *mover, const V4 *to, Character *f);
 }
-struct Follow {
+struct SteeringHelper {
     char p0[0x24];
     Chr *chr;
     char p28[4];
@@ -57,7 +57,7 @@ struct Follow {
 
 }
 
-extern "C" void SteeringHelper_set_goals(Follow *f, const V4 *aim, const V4 *goal, u8 on)
+extern "C" void SteeringHelper_set_goals(SteeringHelper *f, const V4 *aim, const V4 *goal, u8 on)
 {
     Character *e = f->foe;
     if (e && !e->flags23a.b3 && !(e->flags234.b0 && !((Foe *)e)->held() && !e->flags5d1.b2)) {

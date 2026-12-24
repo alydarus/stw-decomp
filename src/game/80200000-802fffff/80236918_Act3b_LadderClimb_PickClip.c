@@ -13,14 +13,14 @@ enum { ANIM_FIGHT_READY = 26, CLIP_COUNT = 0x184 };
 typedef struct {
     ActivityData base; char p10[0x18 - 0x10];
     float startXZ[2];
-} LadderState;
+} Act3b_LadderClimb;
 
-extern int Act3b_LadderClimb_PickIdleClip(LadderState *);
-extern u8 Act3b_LadderClimb_IsGettingOn(LadderState *);
-extern float Act3b_LadderClimb_ApplyClipHeight(LadderState *, u8);
-extern u8 Act3b_LadderClimb_IsGettingOff(LadderState *);
-extern int Act3b_LadderClimb_PickAttackClip(LadderState *, float);
-extern int Act3b_LadderClimb_PickClimbClip(LadderState *, float);
+extern int Act3b_LadderClimb_PickIdleClip(Act3b_LadderClimb *);
+extern u8 Act3b_LadderClimb_IsGettingOn(Act3b_LadderClimb *);
+extern float Act3b_LadderClimb_ApplyClipHeight(Act3b_LadderClimb *, u8);
+extern u8 Act3b_LadderClimb_IsGettingOff(Act3b_LadderClimb *);
+extern int Act3b_LadderClimb_PickAttackClip(Act3b_LadderClimb *, float);
+extern int Act3b_LadderClimb_PickClimbClip(Act3b_LadderClimb *, float);
 
 static inline void set2(float *pos, float x, float z)
 {
@@ -28,7 +28,7 @@ static inline void set2(float *pos, float x, float z)
     pos[1] = z;
 }
 
-int Act3b_LadderClimb_PickClip(LadderState *state)
+int Act3b_LadderClimb_PickClip(Act3b_LadderClimb *state)
 {
     int animation = Act3b_LadderClimb_PickIdleClip(state);
     float height;

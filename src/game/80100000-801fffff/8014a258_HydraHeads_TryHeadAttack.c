@@ -16,7 +16,7 @@ typedef struct {
     char p0[0x2c]; f32 attack_timer; char p30[0xc]; s8 place; char p3d[0x5c - 0x3d]; Place places[(0x20e - 0x5c) / 16];
     char pad[(0x20e - 0x5c) % 16]; u8 head_count; char p20f[0x214 - 0x20f]; void *attacker[7]; char p230[0x2dc - 0x230];
     u8 raised[0x10]; Part *head[8]; void *head_entity[8]; char p32c[0x350 - 0x32c]; Character *mother;
-} Boss;
+} HydraHeads;
 /* the object seen from one of its places on: the original adds cur * 16 to the object itself (8014a3e4) and 0x5c only for the
    call at the end (8014a4f4); a pointer to places[cur] adds 0x5c at once */
 typedef struct { char p0[0x5c]; Place place; } FromPlace;
@@ -24,8 +24,8 @@ typedef struct { f32 now, step; char p8[8]; } Clock;
 extern Clock D_80360434;
 extern Mtx D_803a89d0;
 extern int sda_m6630;
-f32 HydraHeads_GetAttackInterval(Boss *);
-u8 HydraHeads_IsPlaceFree(Boss *, s8);
+f32 HydraHeads_GetAttackInterval(HydraHeads *);
+u8 HydraHeads_IsPlaceFree(HydraHeads *, s8);
 int Rng_int(int *, int);
 u8 Ent_ACT_HYDRA_HEAD_can_act(void *);
 f32 fabsf_ptr(f32 *);
@@ -39,7 +39,7 @@ static inline Mtx *boneMatrix(Part *e) {
     return &e->bone[k];
 }
 static inline void set3(Place *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
-void HydraHeads_TryHeadAttack(Boss *t) {
+void HydraHeads_TryHeadAttack(HydraHeads *t) {
     s8 nearest;
     FromPlace *b;
     u8 any = 0;

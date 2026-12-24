@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct Array { void *data; int x4, x8; };
-struct Table {
+struct PoseCache {
     int x0;
     int x4;
     int x8;
@@ -28,7 +28,7 @@ static inline void Free(Array *a) {
     a->x4 = 0;
     a->x8 = 0;
 }
-extern "C" void PoseCache_Free(Table *t) {
+extern "C" void PoseCache_Free(PoseCache *t) {
     Free(&t->x20);
     Free(&t->x2c);
     t->x4 = 0;

@@ -145,7 +145,7 @@ struct Thing {
     u32 health;
 };
 struct Entry { Thing *thing; char p4[0x18]; };
-struct World {
+struct GridElement {
     char p0[0x44];
     Entry *first;
     char p48[4];
@@ -157,10 +157,10 @@ struct World {
 };
 extern "C" {
 void SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(void *, void *, float);
-void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, float strength);
+void GridElement_blast(GridElement *w, const Vec4 *centre, void *by, float radius, float strength);
 }
 /* a blast: everything within the radius is hit, less so further out */
-void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, float strength) {
+void GridElement_blast(GridElement *w, const Vec4 *centre, void *by, float radius, float strength) {
     u32 end, i;
     Thing *thing;
     u32 j;

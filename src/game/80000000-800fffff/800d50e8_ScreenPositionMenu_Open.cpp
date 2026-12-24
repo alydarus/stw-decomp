@@ -43,7 +43,7 @@ struct Slot {
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
 struct Pos2 { s16 x, y; };
-struct Compass {
+struct ScreenPositionMenu {
     void *vt; Slot *slot; u32 idx; char p0c[0x22]; s16 x, y;
     Slot *block(u32 row) { return &slot[row]; }
     Slot *locate(u32 n, u32 &j) { j = n - (n / 16) * 16; return &slot[n / 16]; }
@@ -52,10 +52,10 @@ extern "C" {
 extern Pos2 D_8038d1b4[];
 extern Pos2 D_803a7ed0[];
 extern const Rc D_802f60a8[];
-void ScreenPositionMenu_Open(Compass *o);
+void ScreenPositionMenu_Open(ScreenPositionMenu *o);
 }
 #define GLYPHS ((Rc *)D_802f60a8)
-void ScreenPositionMenu_Open(Compass *o)
+void ScreenPositionMenu_Open(ScreenPositionMenu *o)
 {
     Slot *s;
     u32 cw, ch;

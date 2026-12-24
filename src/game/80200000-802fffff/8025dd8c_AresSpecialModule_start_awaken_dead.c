@@ -1,5 +1,5 @@
 /* 8025dd8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AresSpecialModule_start_awaken_dead; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8025e158 has the same CountAlive test and FighterControl layout. See health_generated.h
+/* GC 8025e158 has the same CountAlive test and AresSpecialModule layout. See health_generated.h
    for hp. The floats at r2-0x3110 and r2-0x3140 are 30 and 1. */
 #include "match/ctx.h"
 
@@ -15,13 +15,13 @@ typedef struct {
     f32 time;
     char p48[0x10];
     int step;
-} FighterControl;
+} AresSpecialModule;
 
 extern Band *sda_m62a8;
-int AresSpecialModule_get_fighter_limit(FighterControl *);
+int AresSpecialModule_get_fighter_limit(AresSpecialModule *);
 void Activities_StartAwakenDead(ActivitySlot *, Character *, s16, f32);
-f32 AresSpecialModule_get_wait_time(FighterControl *);
-void AresSpecialModule_post_hold(FighterControl *);
+f32 AresSpecialModule_get_wait_time(AresSpecialModule *);
+void AresSpecialModule_post_hold(AresSpecialModule *);
 
 static inline int countAlive(Band *band)
 {
@@ -34,7 +34,7 @@ static inline int countAlive(Band *band)
     return count;
 }
 
-void AresSpecialModule_start_awaken_dead(FighterControl *control)
+void AresSpecialModule_start_awaken_dead(AresSpecialModule *control)
 {
     int limit = AresSpecialModule_get_fighter_limit(control);
     if (countAlive(sda_m62a8) <= limit) {

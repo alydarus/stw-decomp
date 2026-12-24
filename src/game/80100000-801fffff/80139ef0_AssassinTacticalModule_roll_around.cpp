@@ -34,7 +34,7 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 struct Navigator { char p0[0x54]; V4 targetPos; };
-struct Brain {
+struct AssassinTacticalModule {
     char p0[0x2c];
     Character *owner;
     Navigator *navigator;
@@ -48,8 +48,8 @@ extern "C" int sda_m6630;
 extern "C" u8 Path_IsWalkBlocked(void *, V4 *, V4 *, short, int, f32);
 extern "C" void Activities_StartRollAround(void *, void *, u8, f32);
 extern "C" f32 Rng_float(int *);
-extern "C" u8 AssassinTacticalModule_roll_around(Brain *a, u8 flag, f32 lim);
-u8 AssassinTacticalModule_roll_around(Brain *a, u8 flag, f32 lim)
+extern "C" u8 AssassinTacticalModule_roll_around(AssassinTacticalModule *a, u8 flag, f32 lim);
+u8 AssassinTacticalModule_roll_around(AssassinTacticalModule *a, u8 flag, f32 lim)
 {
     V4 d = a->owner->pos - a->navigator->targetPos;
     f32 ang = 0.3926991f;

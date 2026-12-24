@@ -17,7 +17,7 @@
 typedef unsigned char u8;
 typedef float f32;
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; };
-struct Charge { ActivityData base; Character *target; char p14[0x11]; Bits8 f25; };
+struct Actc2_BombOrRapidFire { ActivityData base; Character *target; char p14[0x11]; Bits8 f25; };
 extern "C" {
 extern char D_803d5988[];
 u8 EffectSet_is_volley_active(void *);
@@ -25,7 +25,7 @@ int EffectSet_get_volley_count(void *);
 void EffectSet_start_volley(void *, Character *, Character *, int);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-void Actc2_BombOrRapidFire_update_rapid_fire(Charge *c);
+void Actc2_BombOrRapidFire_update_rapid_fire(Actc2_BombOrRapidFire *c);
 double atan2(double, double);
 }
 static inline f32 yaw_to(const Character *a, const Character *b) { return (f32)atan2(b->pos.x - a->pos.x, b->pos.z - a->pos.z); }
@@ -36,7 +36,7 @@ static inline void set_yaw(Character *u, f32 a)
         u->yaw_changed = 1;
     u->yaw = a;
 }
-void Actc2_BombOrRapidFire_update_rapid_fire(Charge *c)
+void Actc2_BombOrRapidFire_update_rapid_fire(Actc2_BombOrRapidFire *c)
 {
     f32 now;
     if (!c->f25.b1) {

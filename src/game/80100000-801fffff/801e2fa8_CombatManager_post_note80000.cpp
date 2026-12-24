@@ -43,7 +43,7 @@ enum NoteType {
     NOTE_8000000 = 0x8000000
 };
 
-struct Note {
+struct MsgSlot {
     int value;
     u8 on;
     u8 p5[3];
@@ -54,8 +54,8 @@ struct Note {
     int listeners;
 };
 
-struct NoteRing {
-    Note note[10];
+struct MsgRing {
+    MsgSlot note[10];
     u32 posted;
     u8 pcc[9];
     u8 live;
@@ -79,7 +79,7 @@ struct NoteRing {
         }
     }
 
-    Note *send(NoteType type)
+    MsgSlot *send(NoteType type)
     {
         if (posted & type)
             cancel(type);
@@ -87,7 +87,7 @@ struct NoteRing {
         s8 at = write;
         s8 first = at;
         do {
-            Note *n = &note[at];
+            MsgSlot *n = &note[at];
             if (n->is_free != 0) {
                 n->is_free = 0;
                 n->flag = 0;
@@ -112,19 +112,19 @@ struct NoteRing {
 struct CombatManager {
     u8 active;
     char p1[7];
-    NoteRing ring;
+    MsgRing ring;
     char pe0[0xfc - 0xe0];
     Character *owner;
 
     void drop(NoteType type)
     {
-        NoteRing *r = &ring;
+        MsgRing *r = &ring;
         r->cancel(type);
     }
 
-    Note *send(NoteType type)
+    MsgSlot *send(NoteType type)
     {
-        NoteRing *r = &ring;
+        MsgRing *r = &ring;
         return r->send(type);
     }
 };
@@ -142,13 +142,13 @@ extern "C" void CombatManager_post_note80000(CombatManager *m, u8 value, u8 on)
     if (m->active == 0)
         m->drop(NOTE_80000);
     if (!m->owner->flags.b80) {
-        NoteRing *r = &m->ring;
-        Note *n = r->send(NOTE_80000);
+        MsgRing *r = &m->ring;
+        MsgSlot *n = r->send(NOTE_80000);
         n->value = value;
         n->on = on;
         n->flag = 1;
     } else {
-        Note *n = m->send(NOTE_80000);
+        MsgSlot *n = m->send(NOTE_80000);
         n->value = value;
         n->on = 0;
         n->flag = 1;
@@ -157,10 +157,10 @@ extern "C" void CombatManager_post_note80000(CombatManager *m, u8 value, u8 on)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Note, AT(Note, value, Shared_MsgSlot, arg.value) && AT(Note, on, Shared_MsgSlot, arg2.kind) && AT(Note, is_free, Shared_MsgSlot, is_free) &&
-    AT(Note, flag, Shared_MsgSlot, flag) && AT(Note, type, Shared_MsgSlot, type) && AT(Note, listeners, Shared_MsgSlot, listeners) &&
-    sizeof(Note) == sizeof(Shared_MsgSlot));
-SAME_LAYOUT(NoteRing, AT(NoteRing, note, Shared_MsgRing, slot) && AT(NoteRing, posted, Shared_MsgRing, posted_types) && AT(NoteRing, live, Shared_MsgRing, live) &&
-    AT(NoteRing, write, Shared_MsgRing, write) && sizeof(NoteRing) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(MsgSlot, AT(MsgSlot, value, Shared_MsgSlot, arg.value) && AT(MsgSlot, on, Shared_MsgSlot, arg2.kind) && AT(MsgSlot, is_free, Shared_MsgSlot, is_free) &&
+    AT(MsgSlot, flag, Shared_MsgSlot, flag) && AT(MsgSlot, type, Shared_MsgSlot, type) && AT(MsgSlot, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(MsgSlot) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(MsgRing, AT(MsgRing, note, Shared_MsgRing, slot) && AT(MsgRing, posted, Shared_MsgRing, posted_types) && AT(MsgRing, live, Shared_MsgRing, live) &&
+    AT(MsgRing, write, Shared_MsgRing, write) && sizeof(MsgRing) == sizeof(Shared_MsgRing));
 SAME_LAYOUT(CombatManager, AT(CombatManager, active, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner));
 SAME_LAYOUT(Character, AT(Character, flags, Shared_Character, health.flags42));

@@ -1,5 +1,5 @@
 /* Display_Update @ 800bd2f8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
-   AI-generated. Scene update: unless skipped, ticks three sub-systems; if active, either runs the per-frame
+   AI-generated. Display update: unless skipped, ticks three sub-systems; if active, either runs the per-frame
    update chain (step_all) or, while fading in (fade < 1, +0.05 per frame, clamped), first resets the 16 colour
    alphas of every part to 0x80 and runs three extra updates, then scales those alphas by the fade.
    Evidence: the step_all call chain appears twice in the DOL with the same order and arguments; the alpha address
@@ -27,7 +27,7 @@ struct Part {
 };
 struct Banner { void *text; f32 age; u8 shown; u8 pad9[3]; int handle; };
 struct Unit { u8 raw[4]; };
-struct Scene {
+struct Display {
     u8 gap0[0xd0];
     Unit mixer;
     u8 gap1[0x20];
@@ -67,7 +67,7 @@ void Update__7RollersFv(Unit *);
 void TextPair_Update(Unit *);
 void Banner_Update(Banner *);
 void Hide__8TextListFv(Unit *);
-void Hide__5ScoreFv(Scene *);
+void Hide__5ScoreFv(Display *);
 void Hide__10RoundTimerFv(Unit *);
 void Update__5RadarFv(Unit *);
 void LifeBar_Update(Unit *, int);
@@ -75,16 +75,16 @@ u8 PlayerProgress_HasWeaponUpgrade(void *);
 void PowerBars_Update(Unit *, int);
 void Update__10PowerGaugeFUi(Unit *, int);
 void HealthBars_Update(Unit *);
-void ScoreDisplay_Update(Scene *);
+void ScoreDisplay_Update(Display *);
 void HitDirections_Update(Unit *);
 void Crosshair_Update(Unit *);
 void RoundTimer_Update(Unit *);
 void Update__9RingTimerFv(Unit *);
 void StopwatchDisplay_Update(Unit *);
-void Display_Update(Scene *s, int a, int b, int c, u8 skip);
+void Display_Update(Display *s, int a, int b, int c, u8 skip);
 }
 
-static inline void step_all(Scene *s, int a, int b, int c)
+static inline void step_all(Display *s, int a, int b, int c)
 {
     Update__5RadarFv(&s->actors);
     LifeBar_Update(&s->camera, a);
@@ -100,7 +100,7 @@ static inline void step_all(Scene *s, int a, int b, int c)
     StopwatchDisplay_Update(&s->fx);
 }
 
-void Display_Update(Scene *s, int a, int b, int c, u8 skip)
+void Display_Update(Display *s, int a, int b, int c, u8 skip)
 {
     if (skip)
         return;

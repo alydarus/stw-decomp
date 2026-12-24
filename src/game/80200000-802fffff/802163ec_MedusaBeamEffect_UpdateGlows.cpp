@@ -25,7 +25,7 @@ struct Flash {
     f32 age;
     char p50[0x5c - 0x50];
 };
-struct Burst {
+struct MedusaBeamEffect {
     char p0[0x3c];
     int live;
     f32 x, y, z;
@@ -33,9 +33,9 @@ struct Burst {
     Arr<Flash, 10> flash;
 };
 
-extern "C" void MedusaBeamEffect_UpdateGlows(Burst *o, f32 dt);
+extern "C" void MedusaBeamEffect_UpdateGlows(MedusaBeamEffect *o, f32 dt);
 
-void MedusaBeamEffect_UpdateGlows(Burst *o, f32 dt)
+void MedusaBeamEffect_UpdateGlows(MedusaBeamEffect *o, f32 dt)
 {
     f32 rise;
     f32 step;

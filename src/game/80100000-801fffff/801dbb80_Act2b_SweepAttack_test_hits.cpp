@@ -55,7 +55,7 @@ struct Skeleton {
     u8 slot[0x24];
 };
 struct HitList { Character *hit[5]; u8 count; };
-struct Swing {
+struct Act2b_SweepAttack {
     ActivityData base; char p10[0x20 - 0x10];
     HitList struck;
     u8 hits;
@@ -79,7 +79,7 @@ float fabsf_ptr(float *);
 u8 Character_IsInHalfCircle(Character *, V4 *, V4 *, float);
 void SoundEvents_PlayOnCharacter(void *, int, Character *);
 int Character_TakeMeleeHit(Character *, Character *, int);
-u8 Act2b_SweepAttack_test_hits(Swing *s, int unused);
+u8 Act2b_SweepAttack_test_hits(Act2b_SweepAttack *s, int unused);
 }
 /* where joint id of the fighter is */
 static inline Matrix *JointOf(Character *f, Skeleton *k, int id) {
@@ -93,7 +93,7 @@ static inline Matrix *JointOf(Character *f, Skeleton *k, int id) {
     return &((Matrix *)f->anim.bone_matrices)[slot];
 }
 /* hits everybody around the owner that the swing reaches */
-u8 Act2b_SweepAttack_test_hits(Swing *s, int unused) {
+u8 Act2b_SweepAttack_test_hits(Act2b_SweepAttack *s, int unused) {
     u8 any = 0;
     V4 facing;
     V4 from;

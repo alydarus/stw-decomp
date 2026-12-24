@@ -19,24 +19,24 @@ struct V4 {
     V4() {}
     V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
 };
-struct Fader { char p0[0x14]; int state; f32 level; char p1c[0x40 - 0x1c]; V4 pos; };
+struct MedusaBeamEffect { char p0[0x14]; int state; f32 level; char p1c[0x40 - 0x1c]; V4 pos; };
 extern "C" {
 extern char *sda13_m69c0;
 extern void *sda13_m6a54;
 void SpriteEffectsManager_StartDustMedusaBeam(void *, void *);
 void SpriteEffectsManager_StartImpactMedusaBeam(void *, void *);
 int PowerDusts_Start(void *, const V4 *, int, u8);
-void MedusaBeamEffect_StartBlastRing(Fader *);
-u8 MedusaBeamEffect_UpdateBlastRing(Fader *, f32);
-u8 MedusaBeamEffect_EmitGroundRings(Fader *, f32, u8);
-u8 MedusaBeamEffect_EmitGlows(Fader *, f32, u8);
-V4 MedusaBeamEffect_PlaceBeam(Fader *);
-void MedusaBeamEffect_UpdateLights(Fader *, V4);
-void MedusaBeamEffect_UpdateGlows(Fader *, f32);
-void MedusaBeamEffect_UpdateGroundRings(Fader *, f32);
-u8 MedusaBeamEffect_Update(Fader *f, u8 arg, f32 dt);
+void MedusaBeamEffect_StartBlastRing(MedusaBeamEffect *);
+u8 MedusaBeamEffect_UpdateBlastRing(MedusaBeamEffect *, f32);
+u8 MedusaBeamEffect_EmitGroundRings(MedusaBeamEffect *, f32, u8);
+u8 MedusaBeamEffect_EmitGlows(MedusaBeamEffect *, f32, u8);
+V4 MedusaBeamEffect_PlaceBeam(MedusaBeamEffect *);
+void MedusaBeamEffect_UpdateLights(MedusaBeamEffect *, V4);
+void MedusaBeamEffect_UpdateGlows(MedusaBeamEffect *, f32);
+void MedusaBeamEffect_UpdateGroundRings(MedusaBeamEffect *, f32);
+u8 MedusaBeamEffect_Update(MedusaBeamEffect *f, u8 arg, f32 dt);
 }
-static inline void raise(Fader *f, f32 dt)
+static inline void raise(MedusaBeamEffect *f, f32 dt)
 {
     if (f->level < 100.0f) {
         f->level = 300.0f * dt + f->level;
@@ -44,7 +44,7 @@ static inline void raise(Fader *f, f32 dt)
             f->level = 100.0f;
     }
 }
-u8 MedusaBeamEffect_Update(Fader *f, u8 arg, f32 dt)
+u8 MedusaBeamEffect_Update(MedusaBeamEffect *f, u8 arg, f32 dt)
 {
     switch (f->state) {
     case 1:

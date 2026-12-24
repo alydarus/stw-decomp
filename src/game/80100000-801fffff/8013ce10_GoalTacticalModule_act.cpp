@@ -23,7 +23,7 @@ struct Mover {
     u8 Near(V4 *p, float r) const { if (b10) return 0; return Path_Update(&owner->path, p, r); }
     char p0[0x24]; Character *owner; char p28[4]; void *navigator; char p30[0x50 - 0x30]; Character *target; char p54[0x65 - 0x54]; u8 r65 : 6; u8 b02 : 1; u8 r65b : 1; u8 r66 : 2; u8 b20 : 1; u8 b10 : 1; u8 r66b : 4; char p67; float step_length; char p6c[4]; float radius; float near_dist; };
 struct Order { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *get(); };
-struct Brain {
+struct GoalTacticalModule {
     virtual void s0(); virtual void s1(); virtual u8 ready(); virtual void *pick(); virtual u8 alive();
     char p4[0x28 - 4]; Body *manager; Character *host; Place *navigator; Mover *steering; char p38[4]; Character *target; char p40[0x74 - 0x40]; float move_timer; char p78[4];
     u8 r7c : 2; u8 b20 : 1; u8 r7cb : 5; char p7d[0x8c - 0x7d]; float delay; float max_delay; u8 r94 : 7; u8 b01 : 1; char p95[3];
@@ -31,15 +31,15 @@ struct Brain {
     void Update();
 };
 extern "C" {
-void TacticalModule_probe_path(Brain *);
-void GoalTacticalModule_set_state(Brain *, int);
-void AssassinTacticalModule_act(Brain *);
-void AssassinTacticalModule_dodge(Brain *, int, int);
+void TacticalModule_probe_path(GoalTacticalModule *);
+void GoalTacticalModule_set_state(GoalTacticalModule *, int);
+void AssassinTacticalModule_act(GoalTacticalModule *);
+void AssassinTacticalModule_dodge(GoalTacticalModule *, int, int);
 void SteeringHelper_set_goals(Mover *, float *, float *, int);
 double atan2(double, double);
-void AssassinTacticalModule_roll_around_any_side(Brain *, int, float);
+void AssassinTacticalModule_roll_around_any_side(GoalTacticalModule *, int, float);
 float Rng_float(void *);
-void GoalTacticalModule_walk_to_goal(Brain *);
+void GoalTacticalModule_walk_to_goal(GoalTacticalModule *);
 void Path_MoveTo(void *, V4 *, void *);
 void TargetModule_request_no_target(void *);
 u8 Path_Update(void *, V4 *, float);
@@ -88,7 +88,7 @@ static inline void SetGoal(Mover *x, V4 *p) {
     }
 }
 /* one step of a soldier that follows an order: picks, walks, turns and reports through the message ring */
-extern "C" void GoalTacticalModule_act(Brain *o) {
+extern "C" void GoalTacticalModule_act(GoalTacticalModule *o) {
     char *c;
     if (o->target == 0) return;
     TacticalModule_probe_path(o);

@@ -19,7 +19,7 @@ template <class T, int N> struct Array {
         return item[i];
     }
 };
-struct EffectTable {
+struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
@@ -32,13 +32,13 @@ struct EffectTable {
 };
 extern "C" Effect spawn__18FlamethrowerEffectFPv(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
-extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
-inline int EffectTable::FreeSlot() {
+extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, const Effect *, char *);
+inline int SpriteEffectsManager::FreeSlot() {
     int i = 0;
     while (i < 500 && slot[i].index != -1) i++;
     return i;
 }
-inline int EffectTable::Add(const Effect *e) {
+inline int SpriteEffectsManager::Add(const Effect *e) {
     char name[0x100];
     SpriteEffectsManager_GetTypeName(this, e, name);
     int i = FreeSlot();
@@ -54,7 +54,7 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 static const Settings defaults = { 0, 40, 200, 21.0f, 30, 0.97f };
-extern "C" int SpriteEffectsManager_StartFlamethrower(EffectTable *o, void *owner) {
+extern "C" int SpriteEffectsManager_StartFlamethrower(SpriteEffectsManager *o, void *owner) {
     if (o->flamethrower && 500 - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;

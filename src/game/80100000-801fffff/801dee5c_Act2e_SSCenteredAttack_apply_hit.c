@@ -1,7 +1,7 @@
 /* Act2e_SSCenteredAttack_apply_hit @ 801dee5c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
 /* AI-generated. Clean, named rewrite of the machine-tuned catalogued source: literals instead of extern sda2
    constants, one character struct for owner and target, named bit-field flags.
-   Grab update: decides whether the target blocks the grab; if so it plays the block reaction, otherwise the
+   Act2e_SSCenteredAttack update: decides whether the target blocks the grab; if so it plays the block reaction, otherwise the
    owner falls back to animation 0x47 (phase 7) or the grab ends.
    Evidence (grey): the DOL keeps fmuls + fsubs for the frame time (no fmsubs); the time is a named local in
    set_anim (MWCC float idiom: a named product does not fuse), as in the catalogued anim starts. */
@@ -10,12 +10,12 @@
 #include "include/shared/character.h"
 
 typedef struct PowerState { char p0[0x1d]; u8 guard; } PowerState;
-typedef struct Grab {
+typedef struct Act2e_SSCenteredAttack {
     ActivityData base; char p10[0x18 - 0x10];
     Character *target;
     char p1c[0x46 - 0x1c];
     u8 blocked;
-} Grab;
+} Act2e_SSCenteredAttack;
 
 extern void *sda_m62a8;
 extern char D_803af484[], D_803d6c24[];
@@ -29,7 +29,7 @@ u8 Character_TakeFinishingHit(Character *c, Character *by);
 void SoundSystem_PlayWeaponHitSounds(Character *c);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *t);
 void MatrixBlock_StartClip(AnimPlayer *t, AnimPlayer *from);
-void CombatActivity_SetState5(Grab *g);
+void CombatActivity_SetState5(Act2e_SSCenteredAttack *g);
 
 static inline void set_anim(Character *c, int id, int loop)
 {
@@ -46,7 +46,7 @@ static inline void set_anim(Character *c, int id, int loop)
     MatrixBlock_StartClip(&c->anim, &c->anim);
 }
 
-void Act2e_SSCenteredAttack_apply_hit(Grab *g)
+void Act2e_SSCenteredAttack_apply_hit(Act2e_SSCenteredAttack *g)
 {
     Character *t;
     g->target->flags5d0.b3 = 1;

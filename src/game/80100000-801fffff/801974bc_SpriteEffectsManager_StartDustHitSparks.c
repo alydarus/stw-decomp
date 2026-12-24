@@ -7,9 +7,9 @@ struct V3;
 typedef struct {
     char p0[0x1f54];
     void *dust;
-} EffectTable;
+} SpriteEffectsManager;
 void DustEffects_StartHitSparks(void *, const void *a, const struct V3 *b);
-void SpriteEffectsManager_StartDustHitSparks(EffectTable *table, const void *a, const struct V3 *b) {
+void SpriteEffectsManager_StartDustHitSparks(SpriteEffectsManager *table, const void *a, const struct V3 *b) {
     void *pool = table->dust;
     if (pool != 0) DustEffects_StartHitSparks(pool, a, b);
 }

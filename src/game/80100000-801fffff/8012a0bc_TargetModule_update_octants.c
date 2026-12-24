@@ -1,5 +1,5 @@
 /* TargetModule_update_octants @ 8012a0bc  EXACT GC/2.7 (no -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5, GLM-5.3-Flash); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8012b22c gives Navigator.target (+0x2c). GC 801265e4 stores the owner's yaw sector at +0xc6,
+/* GC 8012b22c gives TargetModule.target (+0x2c). GC 801265e4 stores the owner's yaw sector at +0xc6,
    8012f3d0 reads the direction octant at +0xc5, and character_generated.h names yaw (+0x50).
    GC 8012a308..8012a324 tests for a difference of four octants and writes mask 0x08. */
 /* Clean rewrite of a machine-tuned match. Xbox partner 0xc6210. Turns the angle at +0x50 of the object at +0x2c into an
@@ -23,7 +23,7 @@ typedef struct {
     u8 : 4, facingOpposite : 1, : 3;
     char p75[0xc4 - 0x75];
     u8 targetOctant, directionOctant, ownerOctant, octantDistance;
-} Navigator;
+} TargetModule;
 
 #define TAN_22_5 0.41421357f
 #define TAN_67_5 2.4142134f
@@ -82,7 +82,7 @@ static inline int octant(V3 *p)
     return oct;
 }
 
-void TargetModule_update_octants(Navigator *nav, V3 *v)
+void TargetModule_update_octants(TargetModule *nav, V3 *v)
 {
     f32 angle = wrap(nav->target->yaw, 6.2831855f);
     u8 oct;

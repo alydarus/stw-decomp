@@ -16,14 +16,14 @@ struct Man : Character {
     bool Free() const { return health.flags42.b0 || !health.stats->flags79.b7; }
     bool Special() const { return ((const BattleStatsFns *)health.stats)->Guarded() && Free(); }
 };
-struct Attack {
+struct BlockModule {
     char p[0x2c]; Character *man; char p30[0x44 - 0x30]; Character *attacker; int attacker_uid; char p4c[0x60 - 0x4c]; float until; char p64[0x74 - 0x64]; Bits8 f74; Bits8 f75;
 };
 struct Clock { float now, step; char p8[8]; };
 extern "C" Clock D_80360434;
-extern "C" void choose_state__11BlockModuleFv(Attack *);
-extern "C" void break_off_attack__11BlockModuleFP9Character(Attack *, Character *);
-extern "C" bool BlockModule_start_block(Attack *o, Character *hit, int mode, bool again) {
+extern "C" void choose_state__11BlockModuleFv(BlockModule *);
+extern "C" void break_off_attack__11BlockModuleFP9Character(BlockModule *, Character *);
+extern "C" bool BlockModule_start_block(BlockModule *o, Character *hit, int mode, bool again) {
     o->f74.b3 = 1;
     if (again) o->until = D_80360434.now;
     o->f74.b5 = ((const Man *)o->man)->TotallyMullered();

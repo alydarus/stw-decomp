@@ -5,7 +5,7 @@
 /* When o is marked (e), passes its velocity and the mark on to every other live particle of the pool within 1 unit. */
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
-struct Part {
+struct NegPickupShot {
     V4 pos;
     V4 vel;
     char p20[0x10];
@@ -14,7 +14,7 @@ struct Part {
 };
 struct Pool {
     char p0[0x20];
-    Part part[6];
+    NegPickupShot part[6];
 };
 /* Inferred: the DOL does not prove this class, only its effect. Walks the six slots of the pool; a free slot gives 0, which is why the DOL tests the returned pointer again
    (8017be30 li 0, 8017be34 cmplwi). The pool pointer is read once, before the loop (8017be04). */
@@ -24,21 +24,21 @@ struct PartIter {
     PartIter(Pool *p) : pool(p), i(0) { }
     bool more() const { return i < 6; }
     void next() { i++; }
-    Part *get() const
+    NegPickupShot *get() const
     {
-        Part *list = pool->part;
-        Part *p = list + i;
+        NegPickupShot *list = pool->part;
+        NegPickupShot *p = list + i;
         if (p->live) return p;
         return 0;
     }
 };
 extern Pool *sda_m6b50;
 extern float sda2_m5818;
-extern "C" void NegPickupShot_pass_deflection(Part *o)
+extern "C" void NegPickupShot_pass_deflection(NegPickupShot *o)
 {
     if (!o->marked) return;
     for (PartIter it(sda_m6b50); it.more(); it.next()) {
-        Part *q = it.get();
+        NegPickupShot *q = it.get();
         if (q && q != o && !q->marked) {
             float dx, dy, dz;
             dz = o->pos.z - q->pos.z;

@@ -7,9 +7,9 @@ struct V4;
 typedef struct {
     char p0[0x1f74];
     void *vaporised;
-} EffectTable;
+} SpriteEffectsManager;
 void VaporisedPool_Start_b(void *, const struct V4 *pos, void *b);
-void SpriteEffectsManager_StartVaporisedType1(EffectTable *table, const struct V4 *pos, void *b) {
+void SpriteEffectsManager_StartVaporisedType1(SpriteEffectsManager *table, const struct V4 *pos, void *b) {
     void *pool = table->vaporised;
     if (pool != 0) VaporisedPool_Start_b(pool, pos, b);
 }

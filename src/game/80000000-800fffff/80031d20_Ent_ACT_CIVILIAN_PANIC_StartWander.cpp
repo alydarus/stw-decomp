@@ -37,8 +37,8 @@ extern "C" int Rng_int(void *, int);    /* random number up to n */
 extern "C" double cos(double);    /* cos */
 extern "C" double sin(double);    /* sin */
 extern float sda2_m7c70;
-struct Wander { char p[0x20]; Character *who; char q[0x5c - 0x24]; V4 goal; int state, lastState; float wait; H marker; };
-extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Wander *o) {
+struct Ent_ACT_CIVILIAN_PANIC { char p[0x20]; Character *who; char q[0x5c - 0x24]; V4 goal; int state, lastState; float wait; H marker; };
+extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Ent_ACT_CIVILIAN_PANIC *o) {
     float w;
     float add;
     float r;

@@ -23,8 +23,8 @@ struct OV {
 };
 struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };     /* skeleton_generated.h */
 struct Stats { char p0[0x5b]; u8 reach; char p5c[0x79 - 0x5c]; B8 f79; };
-struct Grab { char p0[0x12c]; int held; };
-struct Owner : OV {
+struct CombatManager { char p0[0x12c]; int held; };
+struct Character : OV {
     char p4[0xc4 - 4];
     int char_type;
     char pc8[0x188 - 0xc8];
@@ -40,7 +40,7 @@ struct Owner : OV {
     char p314[0x348 - 0x314];
     int attack_state;
     char p34c[0x548 - 0x34c];
-    Grab *grab;
+    CombatManager *grab;
     int Type() const { return char_type; }
 };
 struct Target { char p0[6]; u16 id; char p8[0x234 - 8]; B8 f234; char p235[0x340 - 0x235]; s8 muller_count_a; s8 muller_count_b; };
@@ -48,7 +48,7 @@ inline bool tooFar(Target *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->muller_count_
 struct Attack {
     H16 fl;
     char p2[2];
-    Owner *owner;
+    Character *owner;
     char p8[0x18 - 8];
     Target *tgt;
     u32 tgtId;
@@ -95,7 +95,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
         CombatActivity_StartWeaponTrail(a);
         if (a->f3a.b0) CombatActivity_FollowTarget(a);
         if (!(a->blow_flags & 0x100) && a->f3a.b0 && a->tgt) {
-            Owner *o = a->owner;
+            Character *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
                 if (a->x3b > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
                     SetState6_Recoil__14CombatActivityFv(a);
@@ -152,10 +152,10 @@ extern "C" void Act20_Attack_Update(Attack *a)
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Stats, AT(Stats, reach, Shared_BattleStats, max_muller_count) && AT(Stats, f79, Shared_BattleStats, flags79));
-SAME_LAYOUT(Grab, AT(Grab, held, Shared_CombatManager, script_override));
-SAME_LAYOUT(Owner, AT(Owner, char_type, Shared_Character, char_type) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, t1, Shared_Character, anim.time) &&
-    AT(Owner, state, Shared_Character, anim.clip_id) && AT(Owner, f235, Shared_Character, flags235) && AT(Owner, stats, Shared_Character, health.stats) &&
-    AT(Owner, attack_state, Shared_Character, health.attack_state) && AT(Owner, grab, Shared_Character, combat_mgr));
+SAME_LAYOUT(CombatManager, AT(CombatManager, held, Shared_CombatManager, script_override));
+SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, t1, Shared_Character, anim.time) &&
+    AT(Character, state, Shared_Character, anim.clip_id) && AT(Character, f235, Shared_Character, flags235) && AT(Character, stats, Shared_Character, health.stats) &&
+    AT(Character, attack_state, Shared_Character, health.attack_state) && AT(Character, grab, Shared_Character, combat_mgr));
 SAME_LAYOUT(Target, AT(Target, id, Shared_Character, uid) && AT(Target, f234, Shared_Character, flags234) && AT(Target, muller_count_a, Shared_Character, health.muller_count_a) &&
     AT(Target, muller_count_b, Shared_Character, health.muller_count_b));
 SAME_LAYOUT(Attack, AT(Attack, fl, Shared_ActivityData, flags) && AT(Attack, owner, Shared_ActivityData, owner));

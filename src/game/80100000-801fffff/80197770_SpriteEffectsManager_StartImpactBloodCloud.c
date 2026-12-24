@@ -6,12 +6,12 @@ typedef unsigned char u8;
 typedef struct { u8 r, g, b; } C3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; } X;
-typedef struct { char p[0x1f6c]; void *impact; } EffectTable;
+typedef struct { char p[0x1f6c]; void *impact; } SpriteEffectsManager;
 extern const C3 sda2_m2100;
 extern const float sda2_m52f8;
 extern X *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);
 extern void Add__10ImpactPoolFPvRC12ImpactConfig(void *, void *, X *);
-void SpriteEffectsManager_StartImpactBloodCloud(EffectTable *o, void *a, const C3 *col) {
+void SpriteEffectsManager_StartImpactBloodCloud(SpriteEffectsManager *o, void *a, const C3 *col) {
     void *q = o->impact;
     if (q != 0) {
         int r = 0.75f * col->r;

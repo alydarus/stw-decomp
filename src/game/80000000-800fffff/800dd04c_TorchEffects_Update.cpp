@@ -25,21 +25,21 @@ typedef struct Ent {
     char p18[0x40 - 0x18];
     Params at040;
 } Ent;
-typedef struct Owner {
+typedef struct TorchEffects {
     char p0[5];
     u8 count;
     char p6[0xc - 6];
     Ent **ents;
     char p10[0x2c - 0x10];
     char at02c[0x14];
-} Owner;
+} TorchEffects;
 typedef struct Cam { char p0[0x1c]; V3 at01c; } Cam;
 
 extern Cam D_803849c8;
 extern "C" int DistanceFade_Update(Params *p, const V3 *u, const V3 *v);
 extern "C" void TorchEffect_Animate(Ent *e, u8 c, void *q);
 
-extern "C" void TorchEffects_Update(Owner *o, u8 c)
+extern "C" void TorchEffects_Update(TorchEffects *o, u8 c)
 {
     V3 *v;
     void *q;

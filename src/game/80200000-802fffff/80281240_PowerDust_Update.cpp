@@ -10,7 +10,7 @@
    - Count() / last(): the float count truncated once per use, as 80281a38 sets idx = (int)def->count - 1.
    - ORIGINAL READS UNSET VALUE: the V4 temporaries built by the three-float constructor leave w unset; copying
      them into vel and pos stores an unset FPR (DOL f24) into vel.w / pos.w (fix for PC port). */
-struct V4; struct Ring;
+struct V4; struct PowerDust;
 extern "C" {
 extern void *sda13_m6a54;
 extern f32 sda13_m7528;
@@ -21,7 +21,7 @@ void SpriteEffectsManager_StartPowerdustType1(void *, V4 *, V4 *);
 void SpriteEffectsManager_StartPowerdustType2(void *, V4 *, V4 *);
 double cos(double);
 double sin(double);
-u8 PowerDust_Update(Ring *p, int id, f32 dt);
+u8 PowerDust_Update(PowerDust *p, int id, f32 dt);
 }
 struct V3 { f32 x, y, z; };
 struct V4 {
@@ -38,8 +38,8 @@ struct RingDef {
     int Count() const { return (int)count; }
     int last() const { return Count() - 1; }
 };
-struct Ring { u8 mode; int id; V4 pos; f32 timer; int idx; int type; RingDef *def; };
-u8 PowerDust_Update(Ring *p, int id, f32 dt) {
+struct PowerDust { u8 mode; int id; V4 pos; f32 timer; int idx; int type; RingDef *def; };
+u8 PowerDust_Update(PowerDust *p, int id, f32 dt) {
     p->timer -= dt;
     if (p->timer <= 0.0f) {
         u8 mode = p->mode;

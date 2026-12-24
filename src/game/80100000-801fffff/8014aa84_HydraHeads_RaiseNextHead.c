@@ -9,12 +9,12 @@ typedef struct { char p[0x254]; int kind; } Part;
 typedef struct {
     char p[0x38]; int state; char p3c[0x20d - 0x3c]; u8 raised_heads; u8 head_count; char p20f[0x2dc - 0x20f]; u8 raised[7]; u8 mother_raised;
     char p2e4[8]; Part *head[8]; void *head_entity[8]; char p32c[0x350 - 0x32c]; Character *mother;
-} Boss;
+} HydraHeads;
 typedef struct { char p[0xc2]; u8 accelerate_hydra_fight; } Game;
 extern Game D_803a64dc;
 extern void Ent_ACT_HYDRA_HEAD_raise(void *);
 static inline short most(Character *t) { return t->health.stats->max_health; }
-void HydraHeads_RaiseNextHead(Boss *o) {
+void HydraHeads_RaiseNextHead(HydraHeads *o) {
     u8 i;
     int n;
     u8 j;

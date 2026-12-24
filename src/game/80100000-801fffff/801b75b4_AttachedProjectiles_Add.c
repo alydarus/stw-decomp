@@ -27,7 +27,7 @@ typedef struct Shot {
     char p4c[0x6c - 0x4c];
     int bone;
 } Shot;
-typedef struct Trail {
+typedef struct AttachedProjectiles {
     char p0[8];
     u32 used;
     char pc[4];
@@ -35,7 +35,7 @@ typedef struct Trail {
     M44 mtx[10];
     M44 *src[10];
     Character *owner[10];
-} Trail;
+} AttachedProjectiles;
 
 extern M44 D_803c76ac[];
 M44 *M44_InvertAffine(M44 *m);
@@ -60,7 +60,7 @@ static inline M44 *shot_bone(const Shot *s)
     return bone_of(b, j);
 }
 
-void AttachedProjectiles_Add(Trail *t, const Shot *s, u8 still)
+void AttachedProjectiles_Add(AttachedProjectiles *t, const Shot *s, u8 still)
 {
     M44 *bm;
     f32 dx, dy, dz;

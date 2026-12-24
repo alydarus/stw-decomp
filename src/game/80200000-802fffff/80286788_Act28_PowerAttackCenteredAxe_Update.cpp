@@ -8,7 +8,7 @@
 #include "match/G1/pool_8030f148.h"
 #include "match/G1/ringm_b.h"
 #include "match/anim_clip.h"
-struct Msgs {
+struct MsgRing {
     struct Slot slot[10];
     u32 pending;
     u8 pad[9];
@@ -55,7 +55,7 @@ struct Msgs {
         return alloc(type);
     }
 };
-struct Mgr { u8 on; char p1[7]; Msgs m; };
+struct Mgr { u8 on; char p1[7]; MsgRing m; };
 struct F8 {
     u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1;
 };
@@ -373,8 +373,8 @@ extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Msgs, AT(Msgs, slot, Shared_MsgRing, slot) && AT(Msgs, pending, Shared_MsgRing, posted_types) && AT(Msgs, live, Shared_MsgRing, live) &&
-    AT(Msgs, write, Shared_MsgRing, write) && sizeof(Msgs) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(MsgRing, AT(MsgRing, slot, Shared_MsgRing, slot) && AT(MsgRing, pending, Shared_MsgRing, posted_types) && AT(MsgRing, live, Shared_MsgRing, live) &&
+    AT(MsgRing, write, Shared_MsgRing, write) && sizeof(MsgRing) == sizeof(Shared_MsgRing));
 SAME_LAYOUT(Mgr, AT(Mgr, on, Shared_CombatManager, active) && AT(Mgr, m, Shared_CombatManager, ring));
 SAME_LAYOUT(Tm, AT(Tm, d, Shared_AnimPlayer, rows));
 SAME_LAYOUT(Act, AT(Act, f0, Shared_ActivityData, flags) && AT(Act, f1, Shared_ActivityData, flags.byte.lo));

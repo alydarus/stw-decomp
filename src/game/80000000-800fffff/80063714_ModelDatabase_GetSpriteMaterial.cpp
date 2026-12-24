@@ -3,5 +3,5 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct Table { char p0[0x8]; int *x8; };
-extern "C" int ModelDatabase_GetSpriteMaterial(Table *t, u8 i) { return t->x8[i]; }
+struct ModelDatabase { char p0[0x8]; int *x8; };
+extern "C" int ModelDatabase_GetSpriteMaterial(ModelDatabase *t, u8 i) { return t->x8[i]; }

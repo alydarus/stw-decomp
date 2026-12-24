@@ -132,7 +132,7 @@ static inline u8 BPressed(int pad) { return D_80385970[pad].face.down && !D_8038
 static inline u8 APressed(int pad) { return D_80385970[pad].face.right && !D_80385940[pad].face.right; }
 static inline u8 YPressed(int pad) { return D_80385970[pad].face.left && !D_80385940[pad].face.left; }
 static inline int FirstPad() { return **D_80365d8c.first; }
-struct ListScreen {
+struct MenuScreen {
     virtual void v8();
     virtual void vc();
     virtual void Close();
@@ -158,7 +158,7 @@ struct ListScreen {
         }
     }
 };
-extern "C" void MenuScreen_Update(ListScreen *screen) {
+extern "C" void MenuScreen_Update(MenuScreen *screen) {
     int pad = FirstPad();
     u8 up = UpPressed(pad);
     u8 down = DownPressed(pad);

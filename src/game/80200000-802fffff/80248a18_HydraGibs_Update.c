@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 int HydraGib_Update(void *, int, f32);
 /* item list: count at +4, item array at +0xc; an item whose update returns 0 is swapped behind the end */
-struct List { int v0; int count; int v8; void **items; };
+struct HydraGibs { int v0; int count; int v8; void **items; };
 
-void HydraGibs_Update(struct List *list, int arg, f32 dt)
+void HydraGibs_Update(struct HydraGibs *list, int arg, f32 dt)
 {
     int i;
     for (i = 0; i < list->count; i++) {

@@ -63,7 +63,7 @@ struct CharacterFns : Character {
     }
 };
 
-struct LookAt {
+struct HydraHead {
     char p0[0x20];
     Character *owner;
     char p24[0x54 - 0x24];
@@ -76,9 +76,9 @@ struct LookAt {
     u8 joint_used[40];
 };
 
-extern "C" void Ent_ACT_HYDRA_HEAD_step_angle(LookAt *o, f32 *angle, f32 *step, f32 target);
+extern "C" void Ent_ACT_HYDRA_HEAD_step_angle(HydraHead *o, f32 *angle, f32 *step, f32 target);
 
-extern "C" void Ent_ACT_HYDRA_HEAD_update_head_turn(LookAt *o, const V4 *target)
+extern "C" void Ent_ACT_HYDRA_HEAD_update_head_turn(HydraHead *o, const V4 *target)
 {
     f32 yaw, lower_yaw;
     if (o->hold) {

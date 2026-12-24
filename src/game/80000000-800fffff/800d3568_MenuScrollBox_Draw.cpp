@@ -47,7 +47,7 @@ struct Pos2 { s16 x, y; };
 struct Item {
     virtual void draw(V4 *p); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual u32 height();
 };
-struct List {
+struct MenuScrollBox {
     char p0[0x14]; Slot *slot; u32 idx; u32 height; u8 count; char p21[3]; Item **items; char p28[4]; u8 first; u8 last; char p2e[2]; V4 pos;
     V4 getPos() { return pos; }
     Slot *block(u32 row) { return &slot[row]; }
@@ -56,10 +56,10 @@ struct List {
 extern "C" {
 extern Pos2 D_8038d1b4[];
 extern const Rc D_802f60a8[];
-void MenuScrollBox_Draw(List *o, V4 *p);
+void MenuScrollBox_Draw(MenuScrollBox *o, V4 *p);
 }
 #define GLYPHS ((Rc *)D_802f60a8)
-void MenuScrollBox_Draw(List *o, V4 *p)
+void MenuScrollBox_Draw(MenuScrollBox *o, V4 *p)
 {
     Slot *s;
     u32 cw, ch;

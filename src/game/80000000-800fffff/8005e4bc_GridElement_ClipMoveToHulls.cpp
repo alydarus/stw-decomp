@@ -16,15 +16,15 @@ struct V4 {
 #include "include/shared/character.h"
 static inline V4 operator*(f32 k, const V4 &v) { return V4(v.x * k, v.y * k, v.z * k); }
 struct Character;
-struct World { u8 pad0[0x3c]; unsigned int count; };
+struct GridElement { u8 pad0[0x3c]; unsigned int count; };
 extern Character *sda_m7708;
 extern "C" {
-u8 GridElement_ClipSegmentToWall(World *, const V4 *, V4 *, V4 *, V4 *, f32, f32);
-u8 GridElement_ProbeWall(World *, const V4 *, V4 *, V4 *, u8 *, u8 *, V4 *, f32, f32);
-u8 HullSet_ContainsPoint(World *, V4 *, int, f32);
+u8 GridElement_ClipSegmentToWall(GridElement *, const V4 *, V4 *, V4 *, V4 *, f32, f32);
+u8 GridElement_ProbeWall(GridElement *, const V4 *, V4 *, V4 *, u8 *, u8 *, V4 *, f32, f32);
+u8 HullSet_ContainsPoint(GridElement *, V4 *, int, f32);
 void Activities_StartStandAirborne(ActivitySlot *, const V4 *);
 }
-extern "C" u8 GridElement_ClipMoveToHulls(World *w, f32 h, Character *f, const V4 *at, V4 *pos, V4 *out) {
+extern "C" u8 GridElement_ClipMoveToHulls(GridElement *w, f32 h, Character *f, const V4 *at, V4 *pos, V4 *out) {
     u8 got;
     f32 lift;
     if (w->count == 0) {

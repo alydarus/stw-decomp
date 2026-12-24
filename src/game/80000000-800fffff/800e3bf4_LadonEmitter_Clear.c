@@ -6,9 +6,9 @@ typedef float f32;
 typedef struct { int a, b, c, d; } S16;
 typedef struct { S16 *base; u16 p4; u16 h6; } Slot;
 typedef struct { f32 x; char pad[0x48]; } R;
-typedef struct { char p[0x68]; Slot *slots[0x130]; char p528[0x550 - 0x528]; R r[0x130]; } Self;
+typedef struct { char p[0x68]; Slot *slots[0x130]; char p528[0x550 - 0x528]; R r[0x130]; } LadonEmitter;
 extern int LadonEmitter_FreeSprites(void *);
-int LadonEmitter_Clear(Self *self) {
+int LadonEmitter_Clear(LadonEmitter *self) {
     int i;
     for (i = 0; i < 0x130; i++) {
         Slot *s = self->slots[i];

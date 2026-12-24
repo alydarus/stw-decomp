@@ -15,10 +15,10 @@ typedef struct {
     void *sampledData;
     void *sample, *dust, *powerdust, *magicDust, *deathfog, *pickup, *torch, *impact, *gassed, *vaporised, *fire, *fireball, *priestessBall, *priestessSteam;
     void *flamethrower, *ladon, *bloodgush, *dirtPlume, *sparks, *flash, *shrine, *characterBreath, *minataurSnort, *bang, *aresFire, *characterFire, *hydrafire, *ladonDecay;
-} EffectTable;
+} SpriteEffectsManager;
 extern char SpriteEffect_ctor[];
 void __construct_array(void *, void *, void *, int, int);
-EffectTable *SpriteEffectsManager_ctor(EffectTable *table) {
+SpriteEffectsManager *SpriteEffectsManager_ctor(SpriteEffectsManager *table) {
     table->x4 = 0;
     __construct_array(table->effect, SpriteEffect_ctor, 0, sizeof(Effect), 500);
     table->sampledData = 0;

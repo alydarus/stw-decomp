@@ -34,7 +34,7 @@ struct Level { char p0[0x24]; char name[1]; };
 struct Mesh { char p[0xc]; };
 struct Header { u32 size, x4, count, special, level; };
 struct Record { u32 x0, x4; s16 slot; u16 xa; u32 xc; };
-struct Models { Mesh *mesh; u32 count; Mesh *special; Mesh *slot[0x52]; char *data; };
+struct ModelDatabase { Mesh *mesh; u32 count; Mesh *special; Mesh *slot[0x52]; char *data; };
 extern "C" {
 extern char D_80361984[];
 extern char D_80316cb0[];
@@ -51,10 +51,10 @@ extern void CopyBytes(void *, void *, u32);
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void Memory_Free(void *);
 extern void TerrainPatches_Init(char *);
-extern void StaticModelArray_Alloc(Models *, u32, const char *);
+extern void StaticModelArray_Alloc(ModelDatabase *, u32, const char *);
 extern void StaticModel_BuildDisplayList(Mesh *, char *, int, Record *);
 extern void Mark__7LoadLogFPCc(char *, const char *);
-void ModelDatabase_LoadStaticModels(Models *m, int lang);
+void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang);
 }
 inline void *operator new[](unsigned long n) { return Memory_Alloc(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec9e0
@@ -109,7 +109,7 @@ static inline char *align(char *x, u32 a) {
 }
 static inline u8 OpenFile(PackedFile *s, char *name) { UNI_STRING nm(name); return s->open(nm.c_str(), 0); }
 
-void ModelDatabase_LoadStaticModels(Models *m, int lang)
+void ModelDatabase_LoadStaticModels(ModelDatabase *m, int lang)
 {
     char path[0x100];
     char name[0x100];

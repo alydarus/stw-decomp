@@ -22,18 +22,18 @@ struct V4 {
     f32 x, y, z, w;
 };
 
-struct Fighter;
+struct Character;
 struct React {
     Flags8 flags;
     u8 p1[7];
     int state;
     char p0c[0x80 - 0xc];
-    Fighter *owner;
+    Character *owner;
 };
 
 struct GrabState;
 
-struct Fighter {
+struct Character {
     u8 p0[0xbc];
     Flags8 *progress;
     u8 pc0[0x239 - 0xc0];
@@ -77,10 +77,10 @@ extern "C" {
 extern char D_803a871c[];
 extern f32 sda_m7528;
 void Entity_trigger_self(GrabState *g);
-void Character_SetOrder(Fighter *f, void *target, u8 flag);
+void Character_SetOrder(Character *f, void *target, u8 flag);
 void Activities_StartBallistaGetOn(React *r, Class_v8032e4c4 *v);
 void Activities_StartBallistaUse(React *r, Class_v8032e4c4 *v);
-void CameraState_StartBallista(char *fx, Fighter *f, Class_v8032e4c4 *v);
+void CameraState_StartBallista(char *fx, Character *f, Class_v8032e4c4 *v);
 void Spring_SetLevel(Shout *s, int n);
 void Order_UseBallista_UpdatePlayer(GrabState *g);
 void Order_UseBallista_UpdateAI(GrabState *g);
@@ -93,7 +93,7 @@ struct GrabState {
     u8 p0[0x1c];
     Flags8 flags;
     u8 p1d[3];
-    Fighter *fighter;
+    Character *fighter;
     u8 p24[0x50 - 0x24];
     void *squad_filter;
     u8 p54[4];
@@ -109,7 +109,7 @@ struct GrabState {
 
     void release() {
         flags.f40 = 0;
-        Fighter *actor = fighter;
+        Character *actor = fighter;
         if (squad_filter) actor->f239.f10 = 1;
         Entity_trigger_self(this);
         if (!flags.f40 && actor->current_order == this) Character_SetOrder(actor, actor->order_default, 1);
@@ -168,5 +168,5 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(React, AT(React, state, Shared_ActivitySlot, data.id) && AT(React, owner, Shared_ActivitySlot, character) && sizeof(React) == sizeof(Shared_ActivitySlot));
-SAME_LAYOUT(Fighter, AT(Fighter, progress, Shared_Character, progress) && AT(Fighter, f239, Shared_Character, flags239) && AT(Fighter, react, Shared_Character, activity) &&
-    AT(Fighter, current_order, Shared_Character, order_cur) && AT(Fighter, order_default, Shared_Character, order_default));
+SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT(Character, f239, Shared_Character, flags239) && AT(Character, react, Shared_Character, activity) &&
+    AT(Character, current_order, Shared_Character, order_cur) && AT(Character, order_default, Shared_Character, order_default));

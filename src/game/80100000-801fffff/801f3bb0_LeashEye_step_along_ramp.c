@@ -9,18 +9,18 @@
 #include "include/game/inl_shared.h"
 
 typedef struct Pivot { f32 x, max_x, z, max_z; char p10[8]; f32 dir_z, dir_x; } Pivot;
-typedef struct Orbit {
+typedef struct LeashEye {
     char p0[0x50];
     f32 x;
     f32 z;
     char p58[0xbc - 0x58];
     Pivot pivot;
-} Orbit;
+} LeashEye;
 
 f32 CameraStick_CubicCurve(f32 p, f32 k);
 f32 Ramp_step(const Pivot *pv, f32 *x, f32 *z, f32 step);
 
-static inline void set_pos(Orbit *o, f32 x, f32 z)
+static inline void set_pos(LeashEye *o, f32 x, f32 z)
 {
     o->x = x;
     o->z = z;
@@ -43,7 +43,7 @@ static inline f32 approach(f32 cur, f32 target, f32 step, f32 *rest)
     return cur + step;
 }
 
-void LeashEye_step_along_ramp(Orbit *o, f32 p)
+void LeashEye_step_along_ramp(LeashEye *o, f32 p)
 {
     f32 step = CameraStick_CubicCurve(p, 7.5f);
     f32 x = o->x;

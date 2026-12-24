@@ -3,12 +3,12 @@
 #include "match/ctx.h"
 
 
-struct List {
+struct Sections {
     char p0[0x50];
     void *item[32];
     int count;
 };
-extern "C" void Sections_Add(List *l, void *v) {
+extern "C" void Sections_Add(Sections *l, void *v) {
     l->item[l->count] = v;
     l->count++;
 }

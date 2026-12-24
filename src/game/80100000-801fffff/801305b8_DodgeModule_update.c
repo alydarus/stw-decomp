@@ -1,5 +1,5 @@
 /* 801305b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DodgeModule_update; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* Update of the Counter module (constructor 801304e8, fields as in 80130bd8, 8013081c and 8013123c): takes its messages
+/* Update of the DodgeModule module (constructor 801304e8, fields as in 80130bd8, 8013081c and 8013123c): takes its messages
    (8013081c), then works by state +0x4e: 3 counts the cooldown down, 1 is 8013123c, 2 ends the counter and posts message
    0x40000 to the ring of the combat manager. The ring is that of match/B/ringm.h. */
 #include "match/ctx.h"
@@ -14,7 +14,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-typedef struct Counter {
+typedef struct DodgeModule {
     char p0[0x28];
     CombatManager *manager;
     Character *owner;
@@ -22,12 +22,12 @@ typedef struct Counter {
     f32 cooldown;
     char p4c[2];
     u8 state;
-} Counter;
+} DodgeModule;
 
-void DodgeModule_read_notes(Counter *);
-void DodgeModule_choose_state(Counter *);
-void DodgeModule_update_priority(Counter *);
-void DodgeModule_end_dodge(Counter *, int);
+void DodgeModule_read_notes(DodgeModule *);
+void DodgeModule_choose_state(DodgeModule *);
+void DodgeModule_update_priority(DodgeModule *);
+void DodgeModule_end_dodge(DodgeModule *, int);
 
 /* number of messages when one of the wanted kinds is there */
 static inline s8 Listen(struct Ring *ring, u32 types) {
@@ -42,7 +42,7 @@ static inline u8 Busy(const Character *c) {
     return busy;
 }
 
-void DodgeModule_update(Counter *m) {
+void DodgeModule_update(DodgeModule *m) {
     if (Listen(&(*(struct Ring *)&m->manager->ring), 0xc)) {
         DodgeModule_read_notes(m);
     }

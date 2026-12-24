@@ -10,7 +10,7 @@ typedef struct Mover {
     u8 octant;
 } Mover;
 
-typedef struct Brain {
+typedef struct TacticalModule {
     char p0[0x30];
     Mover *mover;
     char p34[8];
@@ -18,9 +18,9 @@ typedef struct Brain {
     char p40[0x7c - 0x40];
     u8 : 2, b7c_20 : 1, : 5;
     u8 slot;
-} Brain;
+} TacticalModule;
 
-u8 TacticalModule_choose_flank_group(Brain *brain, u8 start, u8 end) {
+u8 TacticalModule_choose_flank_group(TacticalModule *brain, u8 start, u8 end) {
     float best;
     u8 bestSlot;
     u8 tieBreak;

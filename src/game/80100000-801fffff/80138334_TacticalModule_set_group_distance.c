@@ -5,12 +5,12 @@
 #include "include/shared/character.h"
 
 
-typedef struct Brain {
+typedef struct TacticalModule {
     char p0[0x3c];
     Character *target;
-} Brain;
+} TacticalModule;
 
-void TacticalModule_set_group_distance(Brain *brain, u8 slot, f32 weight) {
+void TacticalModule_set_group_distance(TacticalModule *brain, u8 slot, f32 weight) {
     Character *target = brain->target;
     Health *health;
 

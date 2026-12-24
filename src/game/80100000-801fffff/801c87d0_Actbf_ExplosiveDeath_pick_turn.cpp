@@ -10,7 +10,7 @@
 #include "include/shared/character.h"
 
 struct V { f32 x, y, z, w; };
-struct Wander {
+struct Actbf_ExplosiveDeath {
     ActivityData base;
     Character *target;
     char p14[8];
@@ -31,7 +31,7 @@ static inline int round_f(f32 x)
     return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f);
 }
 
-extern "C" void Actbf_ExplosiveDeath_pick_turn(Wander *w)
+extern "C" void Actbf_ExplosiveDeath_pick_turn(Actbf_ExplosiveDeath *w)
 {
     Character *target;
     w->time = 6.0f * Rng_float(&sda_m6630);

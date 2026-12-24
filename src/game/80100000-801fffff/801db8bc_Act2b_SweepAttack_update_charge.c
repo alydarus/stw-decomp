@@ -3,15 +3,15 @@
 #include "match/ai_character.h"
 /* Sweep wind-up: the strike (clip 0x45, ATTACK_SWEEP_TYPE2_STRIKE) starts when the button bit in the player's progress is
  * let go or after 4 seconds. */
-typedef struct SweepAct { Bits8 x0; u8 x1[3]; Character *owner; u8 x8[0x70 - 8]; f32 held_time; } SweepAct;
+typedef struct Act2b_SweepAttack { Bits8 x0; u8 x1[3]; Character *owner; u8 x8[0x70 - 8]; f32 held_time; } Act2b_SweepAttack;
 typedef struct Clock { f32 now, step; } Clock;
 extern Clock D_80360434[];
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
-void Act2b_SweepAttack_set_goal_ahead(SweepAct *);
+void Act2b_SweepAttack_set_goal_ahead(Act2b_SweepAttack *);
 void Tactics_NotifyAttack(Health *, Character *);
-void CombatActivity_SetState2(SweepAct *);
-void Act2b_SweepAttack_update_charge(SweepAct *p) {
+void CombatActivity_SetState2(Act2b_SweepAttack *);
+void Act2b_SweepAttack_update_charge(Act2b_SweepAttack *p) {
     Character *q;
     s32 base;
     Clock *clock = D_80360434;

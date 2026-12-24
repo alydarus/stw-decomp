@@ -8,13 +8,13 @@
 #include "match/ctx.h"
 
 typedef struct Item { u8 live; char rest[0x374 - 1]; } Item;
-typedef struct List { char p0[8]; u32 count; char pc[4]; Item **items; } List;
+typedef struct FireballPool { char p0[8]; u32 count; char pc[4]; Item **items; } FireballPool;
 
 extern "C" bool FireballEffect_UpdateSmoke(Item *it);
 extern "C" bool FireballEffect_UpdateFire(Item *it);
 extern "C" void FireballEffect_ReleaseSprites(Item *it);
 
-extern "C" void FireballPool_Update(List *l, u8 flag)
+extern "C" void FireballPool_Update(FireballPool *l, u8 flag)
 {
     u8 busy;
     u8 held;

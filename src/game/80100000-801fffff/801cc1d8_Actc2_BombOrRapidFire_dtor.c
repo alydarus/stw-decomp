@@ -10,7 +10,7 @@ typedef struct {
     int phase;
     char pad1c[0x25 - 0x1c];
     u8 b7 : 1;
-} Charge;
+} Actc2_BombOrRapidFire;
 
 extern char D_8032fec4[];
 extern char D_803d5988[];
@@ -18,7 +18,7 @@ extern void EffectSet_stop_volley(void *);
 extern void EffectSet_stop_bomb(void *);
 extern void __dt__8ActivityFv(void *, int);
 
-Charge *Actc2_BombOrRapidFire_dtor(Charge *charge) {
+Actc2_BombOrRapidFire *Actc2_BombOrRapidFire_dtor(Actc2_BombOrRapidFire *charge) {
     if (charge != NULL) {
         charge->base.vtbl = D_8032fec4;
         switch (charge->phase) {

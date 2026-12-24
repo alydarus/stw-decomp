@@ -6,9 +6,9 @@
 typedef struct {
     char p0[0x1f54];
     void *dust;
-} EffectTable;
+} SpriteEffectsManager;
 void DustEffects_StartPlasmaImpact(void *, const void *pos);
-void SpriteEffectsManager_StartDustPlasmaImpact(EffectTable *table, const void *pos) {
+void SpriteEffectsManager_StartDustPlasmaImpact(SpriteEffectsManager *table, const void *pos) {
     void *pool = table->dust;
     if (pool != 0) DustEffects_StartPlasmaImpact(pool, pos);
 }

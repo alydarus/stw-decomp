@@ -21,13 +21,13 @@ typedef struct {
     char p14[0x20 - 0x14];
     float ratio;
     float height;
-} Probe;
+} Act3b_LadderClimb;
 extern void *sda_m7538;
 extern double cos(double);
 extern double sin(double);
 extern void Grid_DropPointToFloor(void *grid, V3 *at);
 
-static inline float ground_offset(Probe *o, Character *b, const AnimClip *n, float base)
+static inline float ground_offset(Act3b_LadderClimb *o, Character *b, const AnimClip *n, float base)
 {
     float pz, px, cs, yaw, x, sn;
     V3 at;
@@ -50,7 +50,7 @@ static inline float ground_offset(Probe *o, Character *b, const AnimClip *n, flo
     return o->height - base;
 }
 
-void Act3b_LadderClimb_SetGetOffRatio(Probe *o, u8 grounded, int idx, float base)
+void Act3b_LadderClimb_SetGetOffRatio(Act3b_LadderClimb *o, u8 grounded, int idx, float base)
 {
     float d;
     Character *b = o->base.owner;

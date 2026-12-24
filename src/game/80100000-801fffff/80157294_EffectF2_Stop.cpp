@@ -10,12 +10,12 @@ struct VT {
     virtual int v5();
 };
 /* forwards to virtual 5 of the object held at +4 */
-struct Holder {
+struct EffectF2 {
     u8 x0[4];
     VT *obj;
 };
 extern "C" {
-void EffectF2_Stop(Holder *arg0) {
+void EffectF2_Stop(EffectF2 *arg0) {
     VT *temp_r3;
 
     temp_r3 = arg0->obj;

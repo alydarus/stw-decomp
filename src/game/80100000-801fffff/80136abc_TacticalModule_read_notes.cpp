@@ -112,7 +112,7 @@ struct Queue {
 struct Mailbox { char p0[8]; Queue queue; char pe0[0x11c - 0xe0]; int melee_flag; };
 struct Place { char p0[0x54]; V4 position; char p64[0xc7 - 0x64]; u8 octantDistance; };
 struct Moves { char p0[0x65]; Bits8 flags65; };
-struct Brain {
+struct TacticalModule {
     char p0[0x1c];
     int reader;
     char p20[0x28 - 0x20];
@@ -136,11 +136,11 @@ struct Brain {
     u8 ally_octant;
 };
 extern "C" {
-void TacticalModule_clear_place(Brain *);
-void TacticalModule_choose_mode(Brain *);
-void TacticalModule_set_group_distance(Brain *, u8, float);
+void TacticalModule_clear_place(TacticalModule *);
+void TacticalModule_choose_mode(TacticalModule *);
+void TacticalModule_set_group_distance(TacticalModule *, u8, float);
 void BlockPlace__7TacticsFUcf(void *, int, float);
-void TacticalModule_read_notes(Brain *b);
+void TacticalModule_read_notes(TacticalModule *b);
 }
 /* which of eight ways a step on the floor goes, 0 along z */
 static inline int EighthOf(float x, float z) {
@@ -177,7 +177,7 @@ static inline int EighthOf(float x, float z) {
     return way;
 }
 /* takes the messages that came for this one */
-void TacticalModule_read_notes(Brain *b) {
+void TacticalModule_read_notes(TacticalModule *b) {
     Message *m;
     for (m = b->mailbox->queue.First(1 << b->reader); m != 0; m = b->mailbox->queue.Next()) {
         switch (m->type) {

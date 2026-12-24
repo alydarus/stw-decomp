@@ -31,7 +31,7 @@ struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x100]; };
 struct CharacterFns : Character {
     f32 Radius() const { return radius; }
 };
-struct Attack {
+struct GoalTacticalModule {
     char p0[0x2c];
     Character *owner;
     char p30[0x94 - 0x30];
@@ -40,7 +40,7 @@ struct Attack {
 extern "C" u8 Path_IsWalkBlocked(void *navigator, void *from, const V4 *to, int region, int d, f32 radius);
 extern "C" void fn_8001f080(void *player, u8 kind, int b, int c, int d, f32 angle);
 
-extern "C" u8 GoalTacticalModule_dodge_to(Attack *o, f32 angle)
+extern "C" u8 GoalTacticalModule_dodge_to(GoalTacticalModule *o, f32 angle)
 {
     int kind, frame;
     if (o->first) {

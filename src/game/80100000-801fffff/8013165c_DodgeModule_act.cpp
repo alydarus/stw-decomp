@@ -6,7 +6,7 @@
  * At 801317ac and 801317d0 the caller narrows r4 and r6 to eight bits before calling
  * Activities_StartDodge with the record embedded at +0x24c.
  */
-/* GC 80130c50 and 80130bd8 give the Counter timer, target, flags, deadline,
+/* GC 80130c50 and 80130bd8 give the DodgeModule timer, target, flags, deadline,
  * cooldown and kind. GC 8012e348 and 8012e49c compare Character +0x343 with
  * BattleStats.max_muller_count. GC 80131018 saves this count at +0x4d for
  * 8013123c. See w6_types.h for activity, state30c and Health.attack_state.
@@ -18,7 +18,7 @@
 #include "include/shared/battle_stats.h"
 
 
-struct Counter {
+struct DodgeModule {
     char pad0[0x28];
     CombatManager *manager;
     Character *owner;
@@ -52,7 +52,7 @@ static inline u8 test_24c_60(Character *f) {
 
 static inline int test_24c_08(const Character *f) { return f->activity.data.flags.half.f4; }
 
-extern "C" void DodgeModule_act(Counter *b) {
+extern "C" void DodgeModule_act(DodgeModule *b) {
     if (!test_24c_60(b->manager->owner)) {
         if (b->until >= D_80360434[0] || b->owner->activity.data.id == 5 || b->owner->state30c.b5) {
             Character *me = b->owner;

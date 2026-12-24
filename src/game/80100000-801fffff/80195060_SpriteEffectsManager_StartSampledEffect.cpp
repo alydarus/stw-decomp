@@ -47,7 +47,7 @@ struct Viewer {
     V3 pos;
 };
 
-struct Emitters {
+struct SpriteEffectsManager {
     char p0[8];
     int count;
     Arr<int, 500> index;
@@ -59,17 +59,17 @@ struct Emitters {
 extern "C" {
 extern Viewer D_803849c8;
 void SampledEffectPool_Start(Handle *, void *, const V4 *, u16, void *, EmitterParams *, u8);
-void SpriteEffectsManager_GetTypeName(Emitters *, Handle *, char *);
+void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, Handle *, char *);
 }
 
-static inline int first_free(Emitters *em) {
+static inline int first_free(SpriteEffectsManager *em) {
     int i;
     for (i = 0; i < 500 && em->index[i] != -1; i++) {
     }
     return i;
 }
 
-static inline int add(Emitters *em, Handle *h, char *scratch) {
+static inline int add(SpriteEffectsManager *em, Handle *h, char *scratch) {
     SpriteEffectsManager_GetTypeName(em, h, scratch);
     int i = first_free(em);
     if (i < 500) {
@@ -84,7 +84,7 @@ static inline int add(Emitters *em, Handle *h, char *scratch) {
     return -1;
 }
 
-extern "C" int SpriteEffectsManager_StartSampledEffect(Emitters *em, const V4 *at, u16 id, void *a, EmitterParams *params, u8 cull) {
+extern "C" int SpriteEffectsManager_StartSampledEffect(SpriteEffectsManager *em, const V4 *at, u16 id, void *a, EmitterParams *params, u8 cull) {
     char scratch[0xf4];
     if (em->pool && 500 - em->count >= 1) {
         int culled = 0;

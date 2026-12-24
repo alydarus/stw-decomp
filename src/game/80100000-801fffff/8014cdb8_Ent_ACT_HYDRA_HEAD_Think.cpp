@@ -21,7 +21,7 @@ struct Figure {
     Joint *joint;
 };
 /* the fighter that is led along */
-struct Actor {
+struct Character {
     char p0[0xc4];
     int type;
     char pc8[0x1b8 - 0xc8];
@@ -39,7 +39,7 @@ struct Actor {
 /* what is shared by all that are led */
 struct Plan {
     char p0[0x24];
-    Actor *strained_head;
+    Character *strained_head;
     char p28[0x38 - 0x28];
     int phase;    /* state of HydraHeads_Think (80149ab4) */
     char p3c[0x2dc - 0x3c];
@@ -49,9 +49,9 @@ struct Plan {
 };
 struct PlaceFlag { char p0[0x2dc]; u8 raised; };
 /* leads one fighter through the level; state says what it is doing now */
-struct Guide {
+struct HydraHead {
     char p0[0x20];
-    Actor *actor;
+    Character *actor;
     char p24[0x54 - 0x24];
     Bits flags54;
     char p55[3];
@@ -68,7 +68,7 @@ struct Guide {
     f32 weight[40];
     u8 pointUsed[40];
     Figure *leader;
-    Actor *other;
+    Character *other;
 };
 /* one-time values with a start value of their own: the DOL keeps a guard byte for each */
 struct Countdown {
@@ -95,56 +95,56 @@ void Activities_StartHydra158(Bits *, u8);
 void Activities_StartHydraPitDive(Bits *, u8, int);
 void fn_800e26b4(void *);
 void Highlight_StopPulse(void *);
-void Ent_ACT_HYDRA_HEAD_set_state(Guide *, int);
-void Ent_ACT_HYDRA_HEAD_start_idle_activity(Guide *);
-u8 Ent_ACT_HYDRA_HEAD_can_act(Guide *);
-void Ent_ACT_HYDRA_HEAD_start_strain_activity(Guide *);
-void Ent_ACT_HYDRA_HEAD_start_flail_activity(Guide *);
-void Ent_ACT_HYDRA_HEAD_start_hit_reaction(Guide *, int, int, int);
+void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *, int);
+void Ent_ACT_HYDRA_HEAD_start_idle_activity(HydraHead *);
+u8 Ent_ACT_HYDRA_HEAD_can_act(HydraHead *);
+void Ent_ACT_HYDRA_HEAD_start_strain_activity(HydraHead *);
+void Ent_ACT_HYDRA_HEAD_start_flail_activity(HydraHead *);
+void Ent_ACT_HYDRA_HEAD_start_hit_reaction(HydraHead *, int, int, int);
 void ActiveCharacters_RumbleLong(void *);
 void HydraSeveredHead_start_regrow(void *);
 void Ent_ACT_HYDRA_HEAD_start_head_regrow(void *);
 f32 Rng_float(int *);
-void Ent_ACT_HYDRA_HEAD_update_destruction(Guide *);
-void Ent_ACT_HYDRA_HEAD_update_head_turn(Guide *, Vec3 *);
-void Ent_ACT_HYDRA_HEAD_Think(Guide *guide);
+void Ent_ACT_HYDRA_HEAD_update_destruction(HydraHead *);
+void Ent_ACT_HYDRA_HEAD_update_head_turn(HydraHead *, Vec3 *);
+void Ent_ACT_HYDRA_HEAD_Think(HydraHead *guide);
 }
 static inline void SetVec(Vec3 *v, f32 x, f32 y, f32 z) {
     v->x = x;
     v->y = y;
     v->z = z;
 }
-static inline int ActivityId(const Actor *a) { return a->activityId; }
-static inline bool Told(const Actor *a) { return a->flags239.b0; }
-static inline bool Ending(const Actor *a) { return a->activity.b1; }
-static inline bool Ended(const Actor *a) { return a->activity.b2; }
-static inline u8 IsFirstKind(Actor *a) {
+static inline int ActivityId(const Character *a) { return a->activityId; }
+static inline bool Told(const Character *a) { return a->flags239.b0; }
+static inline bool Ending(const Character *a) { return a->activity.b1; }
+static inline bool Ended(const Character *a) { return a->activity.b2; }
+static inline u8 IsFirstKind(Character *a) {
     u8 r = 0;
     if (a->type == 0x43 || a->type == 0x27) r = 1;
     return r;
 }
-static inline u8 IsSecondKind(Actor *a) {
+static inline u8 IsSecondKind(Character *a) {
     u8 r = 0;
     if (a->type == 0x44 || a->type == 0x27) r = 1;
     return r;
 }
-static inline int PlaceNumber(Guide *guide) {
+static inline int PlaceNumber(HydraHead *guide) {
     s8 n = *(s8 *)&guide->place;
     return n;
 }
-static inline void EndActivity(Actor *a) {
+static inline void EndActivity(Character *a) {
     a->activity.b1 = 1;
     a->activity.b4 = 1;
     a->activity2.b3 = 1;
 }
-static inline void ClearPoint(Guide *guide, s8 i, f32 weight) {
+static inline void ClearPoint(HydraHead *guide, s8 i, f32 weight) {
     guide->point[i].x = 0.0f;
     guide->point[i].y = 0.0f;
     guide->point[i].z = 0.0f;
     guide->pointUsed[i] = 0;
     guide->weight[i] = weight;
 }
-static inline void ClearPoints(Guide *guide, s8 i) {
+static inline void ClearPoints(HydraHead *guide, s8 i) {
     for (; i < 40; i++) ClearPoint(guide, i, 1.0f);
 }
 static inline Joint *JointOf(Figure *f, int part) {
@@ -155,10 +155,10 @@ static inline Joint *JointOf(Figure *f, int part) {
     return &f->joint[n];
 }
 /* clears b0 and keeps the mark on the other fighter in step */
-static inline void TellOther(Guide *guide, int no) {
+static inline void TellOther(HydraHead *guide, int no) {
     guide->flags54.b0 = no;
     {
-        Actor *other = guide->other;
+        Character *other = guide->other;
         if (other) {
             u8 tell = 1;
             if (guide->actor->type != 0x44 && guide->actor->type != 0x27) tell = no;
@@ -171,8 +171,8 @@ static inline void TellOther(Guide *guide, int no) {
     }
 }
 /* one step of the guide */
-void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
-    Actor *a;
+void Ent_ACT_HYDRA_HEAD_Think(HydraHead *guide) {
+    Character *a;
     {
         u8 on = guide->flags54.b0;
         if (on && !guide->flags54.b1) {
@@ -384,5 +384,5 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Figure, AT(Figure, skeleton, Shared_Character, anim.skeleton) && AT(Figure, joint, Shared_Character, anim.bone_matrices));
-SAME_LAYOUT(Actor, AT(Actor, type, Shared_Character, char_type) && AT(Actor, trail, Shared_Character, anim.xd8) && AT(Actor, flags239, Shared_Character, flags239) &&
-    AT(Actor, activity, Shared_Character, activity) && AT(Actor, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Actor, activityId, Shared_Character, activity.data.id));
+SAME_LAYOUT(Character, AT(Character, type, Shared_Character, char_type) && AT(Character, trail, Shared_Character, anim.xd8) && AT(Character, flags239, Shared_Character, flags239) &&
+    AT(Character, activity, Shared_Character, activity) && AT(Character, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Character, activityId, Shared_Character, activity.data.id));

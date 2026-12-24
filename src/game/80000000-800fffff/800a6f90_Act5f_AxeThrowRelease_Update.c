@@ -17,13 +17,13 @@ typedef struct Skeleton {
     u8 slot[0x24];
 } Skeleton;
 typedef struct PlayerProgress { char p0[8]; float time; } PlayerProgress;
-typedef struct Shot {
+typedef struct Act5f_AxeThrowRelease {
     ActivityData base;
     float power;
     Character *place;
     Character *enemy;
     u32 enemyId;
-} Shot;
+} Act5f_AxeThrowRelease;
 typedef struct Clock { float now, step, rate; } Clock;
 extern s8 sda_m729e;
 extern u8 sda_m729f;
@@ -59,7 +59,7 @@ static inline int Round(float v) {
 }
 static inline float Wrap(float a) { return a - 6.2831855f * (float)Round(a / 6.2831855f); }
 /* turns an archer towards his target and lets the arrow go when the animation gets there */
-void Act5f_AxeThrowRelease_Update(Shot *s) {
+void Act5f_AxeThrowRelease_Update(Act5f_AxeThrowRelease *s) {
     Character *t;
     if (sda_m729e == 0) {
         sda_m729f = 0;

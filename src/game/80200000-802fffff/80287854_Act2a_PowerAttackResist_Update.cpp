@@ -8,7 +8,7 @@
    (Character_RumbleShort / Character_RumbleLong) while the target or the leader is busy. */
 #define V10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct Flags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Unit;
+struct Character;
 struct Body { char p0[0xc0]; void *power; };
 struct CombatManager {
     u8 x0;
@@ -17,26 +17,26 @@ struct CombatManager {
     char p100[4];
     char *navigator;
     char *steering;
-    void hurry(Unit *u, f32 t);
+    void hurry(Character *u, f32 t);
 };
 struct UnitBase {
     V10(a) V10(b) V10(c) V10(d)
     virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3();
     virtual u8 busy();
 };
-struct Unit : UnitBase {
-    u16 x4; u16 uid; char p8[0x548 - 8]; CombatManager *combat_mgr; char p54c[0x570 - 0x54c]; Unit **group; char p574[0x580 - 0x574]; int count;
-    Unit *member(int i) { return group[i]; }
+struct Character : UnitBase {
+    u16 x4; u16 uid; char p8[0x548 - 8]; CombatManager *combat_mgr; char p54c[0x570 - 0x54c]; Character **group; char p574[0x580 - 0x574]; int count;
+    Character *member(int i) { return group[i]; }
 };
 struct UnitRef {   /* remembers the id, so a recycled unit reads as gone */
-    Unit *unit; u32 id;
+    Character *unit; u32 id;
     u8 valid() {
         if (!unit) return 0;
         if (id != unit->uid) { unit = 0; return 0; }
         return 1;
     }
 };
-struct S { Flags x0; char p1[3]; Unit *owner; char p8[8]; UnitRef target; f32 timer; f32 timeLeft; };
+struct S { Flags x0; char p1[3]; Character *owner; char p8[8]; UnitRef target; f32 timer; f32 timeLeft; };
 struct Pause { u8 a, b; };
 extern "C" {
 extern f32 D_80360434[];
@@ -46,12 +46,12 @@ extern void *sda_m7708;
 void Character_RumbleShort(void *);
 void Character_RumbleLong(void *);
 void TargetModule_suspend(char *);
-void SteeringHelper_look_at(char *, Unit *, f32);
+void SteeringHelper_look_at(char *, Character *, f32);
 f32 Rng_float(int *);
 void fn_8028801c(S *);
 }
 static inline u8 paused() { return sda_m7068.b || sda_m7068.a; }
-inline void CombatManager::hurry(Unit *u, f32 t) {
+inline void CombatManager::hurry(Character *u, f32 t) {
     if (x0 && !owner->power && !paused()) {
         SteeringHelper_look_at(steering, u, t);
         TargetModule_suspend(navigator);
@@ -86,6 +86,6 @@ extern "C" void Act2a_PowerAttackResist_Update(S *s) {
 SAME_LAYOUT(Body, AT(Body, power, Shared_Character, power));
 SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, owner, Shared_CombatManager, owner) && AT(CombatManager, navigator, Shared_CombatManager, navigator) &&
     AT(CombatManager, steering, Shared_CombatManager, steering));
-SAME_LAYOUT(Unit, AT(Unit, x4, Shared_Character, x4) && AT(Unit, uid, Shared_Character, uid) && AT(Unit, combat_mgr, Shared_Character, combat_mgr) &&
-    AT(Unit, group, Shared_Character, nearby.items) && AT(Unit, count, Shared_Character, nearby_count));
+SAME_LAYOUT(Character, AT(Character, x4, Shared_Character, x4) && AT(Character, uid, Shared_Character, uid) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
+    AT(Character, group, Shared_Character, nearby.items) && AT(Character, count, Shared_Character, nearby_count));
 SAME_LAYOUT(S, AT(S, x0, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));

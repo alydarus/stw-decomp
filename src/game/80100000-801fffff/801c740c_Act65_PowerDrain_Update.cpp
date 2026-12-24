@@ -39,7 +39,7 @@ struct Ledge {
     Cfg *cfg;
 };
 
-struct Climb {
+struct Act65_PowerDrain {
     ActivityData base;
     Ledge *ledge;
     u32 ledge_id;
@@ -66,11 +66,11 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 extern "C" u8 EntityManager_has_pickup_from(char *, Character *, int);
 extern "C" void SoundSystem_PlayAt(int, const V4 *, int);
 extern "C" void SoundSystem_Play2D(int);
-extern "C" f32 hover_height__9HoverBaseFiPvii(Climb *, u8, const V4 *, u8, u8);
+extern "C" f32 hover_height__9HoverBaseFiPvii(Act65_PowerDrain *, u8, const V4 *, u8, u8);
 
 #include "include/anim_play.h"
 
-extern "C" void Act65_PowerDrain_Update(Climb *c)
+extern "C" void Act65_PowerDrain_Update(Act65_PowerDrain *c)
 {
     if (!c->ledge_ok())
         c->active = 0;

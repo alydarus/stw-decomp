@@ -15,7 +15,7 @@ static inline void Copy(Vec4 *to, float x, float y, float z, float w) {
 /* a corner moved by an offset */
 static inline void Raised(Vec4 *to, float x, float y, float z, float w, float dx, float dy, float dz) { Copy(to, x + dx, y + dy, z + dz, w); }
 struct Box { Vec4 min, max; };
-struct Camera { char p0[0x124]; float reach; };
+struct MinotaurSpecial { char p0[0x124]; float reach; };
 /* this file's data from 0x804481e8 on, in DOL order */
 static char earlier[0x6c];
 static Vec4 roomMin, roomMax, roomMid;
@@ -32,7 +32,7 @@ extern float sda_m7c28;
 extern "C" {
 void MinotaurSpecial_GetArenaBox(Box *);
 double atan2(double, double);
-void MinotaurSpecial_GetBoxNearVictim(Camera *c, Box *box, const Vec4 *pos);
+void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *c, Box *box, const Vec4 *pos);
 }
 static inline int Round(float v) {
     if (v >= 0.0f) return (int)(0.5f + v);
@@ -51,7 +51,7 @@ static inline u8 Side(float angle) {
     return SOUTH;
 }
 /* the part of the room's wall that the camera looks at, seen from a position */
-void MinotaurSpecial_GetBoxNearVictim(Camera *c, Box *box, const Vec4 *pos) {
+void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *c, Box *box, const Vec4 *pos) {
     MinotaurSpecial_GetArenaBox(box);
     float angle = atan2(roomMid.x - pos->x, roomMid.z - pos->z);
     u8 side = Side(Wrap(angle, 6.2831855f));

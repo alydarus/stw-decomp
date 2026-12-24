@@ -58,7 +58,7 @@ struct Ring {
     int state;
 };
 /* a column of 20 rings that rise one after the other */
-struct Column {
+struct SejanusShield {
     Ring ring[20];
     f32 phase;
     char p874[0x88c - 0x874];
@@ -101,8 +101,8 @@ extern Clock D_80360434;
 extern const Colour sda2_m20c0;
 extern const Colour sda2_m37f8;
 double sin(double);
-int SejanusShield_PlaceRing(Column *, int, Colour, f32);
-int SejanusShield_UpdateBuildUp(Column *column);
+int SejanusShield_PlaceRing(SejanusShield *, int, Colour, f32);
+int SejanusShield_UpdateBuildUp(SejanusShield *column);
 }
 static inline f32 Width(const Settings &s) { return s.width; }
 static inline u8 Alpha(const Settings &s) { return s.alpha; }
@@ -114,7 +114,7 @@ static inline void SetColour(Ring *r, Colour c) {
     r->colour.a = c.a;
 }
 /* one step of the column; gives 1 when the last ring has gone */
-int SejanusShield_UpdateBuildUp(Column *column) {
+int SejanusShield_UpdateBuildUp(SejanusShield *column) {
     Colour c = sda2_m20c0;
     Matrix m;
     Ring *r;
