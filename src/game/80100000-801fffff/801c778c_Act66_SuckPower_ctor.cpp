@@ -18,5 +18,5 @@ Act66_SuckPower::Act66_SuckPower(Character *o, Character *r) : Activity(o, 0x66)
     ((BF *)this)->f6 = 0;
     x18 = 1;
     o->flags236.b5 = 1;
-    ((Character *)o)->health.flags42.b1 = 0;
+    o->health.flags42.b1 = 0;
 }

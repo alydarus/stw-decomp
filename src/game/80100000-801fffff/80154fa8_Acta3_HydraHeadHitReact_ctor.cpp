@@ -36,6 +36,6 @@ Acta3_HydraHeadHitReact::Acta3_HydraHeadHitReact(Character *o) : Activity(o, 0xa
     x1d = 0;
     o->flags233.b6 = 1;
     o->flags233.b7 = 0;
-    ((Character *)o)->health.mode = 0;
+    o->health.mode = 0;
     fn_80204340(D_803af484, 0x77, o);
 }

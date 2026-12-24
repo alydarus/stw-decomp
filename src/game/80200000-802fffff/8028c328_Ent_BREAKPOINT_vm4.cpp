@@ -2,7 +2,6 @@
 //CPP
 /* Entity type 66 reset: state and trigger count back to 0, x35 set, then the fifth virtual of its script. */
 #include "match/ctx.h"
-#include "include/shared/health.h"
 
 /* Entity type 66 (vtable 8033fc90): fields as in its Trigger 8028c3ac and Save 8028cdf8; script +0x38 as in 8002f6f4. */
 struct Script {
@@ -13,13 +12,24 @@ struct Script {
     virtual void v4();
     virtual void v5();
 };
+struct Entity_8033FC90 {
+    char p0[0x30];
+    u8 state;
+    u8 x31;
+    u8 triggersNeeded;
+    u8 triggers;
+    u8 x34;
+    u8 x35;
+    char p36[2];
+    Script *script;
+};
 extern "C" {
-void fn_8028c328(Health *e) {
-    e->muller_count_a = 0;
-    e->hit_count = 0;
-    e->blocked_count = 1;
-    if (((Script *)e->attack_state) != NULL) {
-        ((Script *)e->attack_state)->v5();
+void fn_8028c328(Entity_8033FC90 *e) {
+    e->state = 0;
+    e->triggers = 0;
+    e->x35 = 1;
+    if (e->script != NULL) {
+        e->script->v5();
     }
 }
 

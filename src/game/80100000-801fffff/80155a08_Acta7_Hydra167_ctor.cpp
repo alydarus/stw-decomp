@@ -20,7 +20,7 @@ Acta7_Hydra167::Acta7_Hydra167(Character *o, u8 x) : Activity(o, 0xa7) {
     ((BF *)this)->f6 = 0;
     x1c = x;
     loopN(o, 0x8c, 2);
-    x14 = ((Character *)o)->scale;
+    x14 = o->scale;
     x18 = 0.0f;
     Character_SetAllianceGroup(o, 0x12);
 }
