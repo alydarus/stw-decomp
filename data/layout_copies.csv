@@ -43,17 +43,10 @@ file,struct,class,reason
 801385e8,T,Character,listed
 80138b04,A,Character,listed
 80138b04,G,Character,listed
-8013ad08,W,Character,listed
 80141f68,Squad,Character,listed
-80142460,M,Character,listed
-80142804,A,Character,listed
 80142e18,D,Character,listed
-80143060,Soldier,CombatManager,shape
 80143d3c,Actor80143d3c,CombatManager,shape
 80144338,Mgr,Character,listed
-80145570,Q,CombatManager,shape
-80145720,A,CombatManager,shape
-80145b44,Brain,CombatManager,shape
 80174ea0,Entity,Entity,name
 80175e90,Entity,Entity,name
 80175ed8,Entity,Entity,name
@@ -99,11 +92,7 @@ file,struct,class,reason
 801e8e50,0xea0,Character,size
 801ea118,Entity,Entity,name
 801ef2d4,L,Character,listed
-801f7644,Throw,Character,listed
-801f7700,Throw,Character,listed
-801f77e4,Throw,Character,listed
 80203140,Character,Character,name
-80203d30,Swarm,Character,listed
 802081c0,Entity,Entity,name
 8020daf8,Character,Character,name
 802296dc,Entity,Entity,name
@@ -124,7 +113,6 @@ file,struct,class,reason
 80232e48,Entity,Entity,name
 80233ee8,Entity,Entity,name
 8024bbb4,Move,CombatManager,listed
-8025ab54,W,Character,listed
 8025de68,Fighter,Character,listed
 80272488,Entity,Entity,name
 80284404,O80284404,Character,listed

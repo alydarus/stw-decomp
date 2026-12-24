@@ -34,9 +34,9 @@ Claim a range or a task before you start (`CONTRIBUTING.md`).
 
 ## 1. Names
 
-About **680** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`.
-About **230** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
-About **1,800** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
+About **470** functions still have placeholder names (`fn_8001abcd`, one-letter classes) - census flag `unnamed`; 338 of them are static initialisers, which keep it.
+About **50** read memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) - census flag `raw_fields`.
+About **520** use struct fields that only have a position as their name (`->x1c`) - census flag `neutral_fields`.
 
 - Give a real name only with evidence: a string or assert text in the DOL, an existing header (including the notes
   from the Xbox build), what the callers and callees do, `include/include/game_enums.h`. Cite it in the header comment or
