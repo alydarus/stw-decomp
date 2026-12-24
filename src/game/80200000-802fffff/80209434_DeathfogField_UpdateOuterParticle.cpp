@@ -20,27 +20,27 @@ struct V3 {
 
 struct Vtx { V3 pos; u32 xc; };
 struct Buf { Vtx v[16]; char p100[0x40]; GXColor c[16]; u8 x180[16]; };
-struct M { Buf *x0; u16 x4; u16 x6; };
-struct Q { f32 x0, x4, x8, xc, x10, x14; GXColor x18; u8 x1c; char p1d[3]; };
+struct M { Buf *buf; u16 x4; u16 slot; };
+struct Q { f32 angle, tilt, radius, wait, x10, x14; GXColor colour; u8 alpha; char p1d[3]; };    /* as in 802096ac */
 struct O;
 extern "C" void DeathfogField_ResetParticle(O *o, M *m, Q *q, int n, u8 flag);
 extern "C" void PageTable_RemoveUse(char *p, M *m);
 
 struct O {
-    u8 x0; char p1[3]; f32 x4; char p8[4]; f32 xc; V3 x10; char p1c[4]; char *x20;
-    char p24[0x204 - 0x24]; Q x204[120]; M *x1104[120]; char p12e4[0x1304 - 0x12e4]; f32 *x1304;
+    u8 stopping; char p1[3]; f32 time_left; char p8[4]; f32 speed; V3 centre; char p1c[4]; char *sprites;
+    char p24[0x204 - 0x24]; Q particle[120]; M *sprite[120]; char p12e4[0x1304 - 0x12e4]; f32 *sine_table;
     void rotX(f32 a, V4 *v) {
         u8 n = (int)(255.0f * (0.5f * (0.31830987f * a)));
-        f32 c = x1304[(u8)(n + 0x40)];
-        f32 s = x1304[n];
+        f32 c = sine_table[(u8)(n + 0x40)];
+        f32 s = sine_table[n];
         f32 y = v->y;
         v->y = y * c - v->z * s;
         v->z = y * s + v->z * c;
     }
     void rotY(f32 a, V4 *v) {
         u8 n = (int)(255.0f * (0.5f * (0.31830987f * a)));
-        f32 c = x1304[(u8)(n + 0x40)];
-        f32 s = x1304[n];
+        f32 c = sine_table[(u8)(n + 0x40)];
+        f32 s = sine_table[n];
         f32 x = v->x;
         v->x = x * c + v->z * s;
         v->z = x * -s + v->z * c;
@@ -49,35 +49,35 @@ struct O {
 
 extern "C" void DeathfogField_UpdateOuterParticle(O *t, unsigned int i, f32 dt)
 {
-    M *m = t->x1104[i];
-    Q *parts = t->x204;
+    M *m = t->sprite[i];
+    Q *parts = t->particle;
     Q &p = parts[i];
-    f32 k = 1.0f - p.x8 / 10.0f;
-    f32 s = t->xc * (58.0f * k) + 2.0f;
+    f32 k = 1.0f - p.radius / 10.0f;
+    f32 s = t->speed * (58.0f * k) + 2.0f;
     f32 v;
-    if (t->x0) s = -s;
-    v = p.x8 - s * dt;
+    if (t->stopping) s = -s;
+    v = p.radius - s * dt;
     if (v <= 0.0f) {
-        if (t->x0 == 0) {
+        if (t->stopping == 0) {
             DeathfogField_ResetParticle(t, m, &p, i, 1);
         } else {
-            Vtx *e = &m->x0->v[m->x6];
+            Vtx *e = &m->buf->v[m->slot];
             if (e->xc != 0xffffffff) {
                 e->xc = -1;
-                PageTable_RemoveUse(t->x20 + 0xc, m);
+                PageTable_RemoveUse(t->sprites + 0xc, m);
             }
         }
     } else {
-        p.x8 = v;
+        p.radius = v;
         V4 r(0.0f, 0.0f, v);
-        t->rotX(p.x4, &r);
-        t->rotY(p.x0, &r);
-        m->x0->v[m->x6].pos = t->x10 + r;
-        GXColor *cols = m->x0->c;
-        GXColor &c = cols[m->x6];
-        c.a = (u8)rnd(k * (p.x1c - 8)) + 8;
-        if (t->x0) {
-            c.a = rnd(128.0f * (t->x4 / 3.0f));
+        t->rotX(p.tilt, &r);
+        t->rotY(p.angle, &r);
+        m->buf->v[m->slot].pos = t->centre + r;
+        GXColor *cols = m->buf->c;
+        GXColor &c = cols[m->slot];
+        c.a = (u8)rnd(k * (p.alpha - 8)) + 8;
+        if (t->stopping) {
+            c.a = rnd(128.0f * (t->time_left / 3.0f));
         }
     }
 }
