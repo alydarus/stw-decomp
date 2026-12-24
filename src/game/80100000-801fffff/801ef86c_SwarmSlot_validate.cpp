@@ -19,6 +19,8 @@ struct V4 {
     V4(float a, float b, float c) : x(a), y(b), z(c) {}
     V4 operator=(const V4 &r) { x = r.x; y = r.y; z = r.z; w = r.w; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct Mtx {
     float m[4][4];
@@ -29,18 +31,16 @@ extern Mtx D_803cc888; /* used when the entity has no skeleton */
 
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-#include "include/health_generated.h"
-#include "include/character_generated.h"
 
 struct Ent : Character {
     const Mtx &bone() const
     {
-        if (!skeleton)
+        if (!anim.skeleton)
             return D_803cc888;
-        u8 i = skeleton->bone_map[6];
-        if (i >= skeleton->bone_count)
-            i = skeleton->bone_map[0];
-        return static_cast<Mtx *>(bone_matrices)[i];
+        u8 i = anim.skeleton->bone_map[6];
+        if (i >= anim.skeleton->bone_count)
+            i = anim.skeleton->bone_map[0];
+        return static_cast<Mtx *>(((void *const)anim.bone_matrices))[i];
     }
 };
 
@@ -65,7 +65,7 @@ extern "C" void SwarmSlot_validate(Tgt *t)
         t->target = 0;
         return;
     }
-    if (t->target->activity.id == 0x47)
+    if (t->target->activity.data.id == 0x47)
         return;
     t->pos = t->target->bone().trans();
     t->target = 0;

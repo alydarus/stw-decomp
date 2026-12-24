@@ -4,6 +4,7 @@
 /* Position: GC 80049d30 returns actor+0x58; 80206444 passes that address through 80020ddc to X/Z reads in 800aeed8/800aeee0. */
 /* The two catalogue entries named Activities_StartImpactInAir_v2 have different arities; GC 8020644c calls 80020ddc. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 
 enum ActivityId {
@@ -24,40 +25,27 @@ enum ActivityId {
     ExplosiveDeath = 0xbf
 };
 
-struct Flags {
-    u8 b7:1, b6:1, b5:1, b4:1, b3:1, b2:1, b1:1, b0:1;
-};
 
-struct ActivitySlot {
-    Flags x0, x1;
-    char p2[6];
-    int id;
-    char pc[0x80 - 0xc];
-    void *x80;
-
+/* functions of this file on the shared ActivitySlot */
+struct ActivitySlotFns : ActivitySlot {
     void start() {
-        x0.b6 = 1;
-        x0.b3 = 1;
-        x1.b4 = 1;
+        data.flags.half.f1 = 1;
+        data.flags.half.f4 = 1;
+        data.flags.half.f11 = 1;
     }
 };
 
-struct Actor {
-    char p0[0x58];
-    Vec3 pos;
-    char p64[0x234 - 0x64];
-    Flags flags234;
-    char p235[0x24c - 0x235];
-    ActivitySlot activity;
-    const Vec3 *GetPosition() const { return &pos; }
+/* functions of this file on the shared Character */
+struct Actor : Character {
+    const Vec3 *GetPosition() const { return &(*(Vec3 *)&prev_pos); }
 };
 
 struct O {
     char p0[0x20];
-    Actor *actor;
+    Character *actor;
 
     u8 excluded() const {
-        switch (actor->activity.id) {
+        switch (actor->activity.data.id) {
         case DeathStanding:
         case DeathOnGround:
         case ArrowDeath:
@@ -92,11 +80,11 @@ extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *, int, int);
 
 extern "C" void fn_80206340(O *o) {
     if (o->excluded()) return;
-    if (o->actor->flags234.b7) {
-        o->actor->activity.start();
-        fn_80020ddc(&o->actor->activity, o->actor->GetPosition());
+    if (o->actor->flags234.b0) {
+        ((ActivitySlotFns &)o->actor->activity).start();
+        fn_80020ddc(&o->actor->activity, ((const Actor *)o->actor)->GetPosition());
     } else {
-        o->actor->activity.start();
+        ((ActivitySlotFns &)o->actor->activity).start();
         Activities_StartDeathStanding_v1(&o->actor->activity, 0, 0);
     }
 }

@@ -10,7 +10,7 @@
 #include "match/message_ring.h"
 #include "include/game_enums.h"
 
-struct G { char p0[0x753]; AIBits x753; };
+struct G { char p0[0x753]; Bits8 x753; };
 extern "C" {
 extern G D_80448bc0;
 extern PowerTask D_803cc540;
@@ -24,14 +24,14 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern int sda_m6630;
-void Health_Add(AIHealth *, s16);
+void Health_Add(Health *, s16);
 u8 Rage_is_active(PowerState *);
 u8 PowerState_is_rage_full(PowerState *);
 void fn_802556a0(G *, int);
 void PowerSpecialModule_read_notes(PowerSpecialModule *);
 int Rng_int(int *, int);
 }
-static inline bool IsInState(AIChar *c) { bool b = c->state30c.b0; return b; }
+static inline bool IsInState(Character *c) { bool b = c->state30c.b0; return b; }
 static inline bool IsPowerUp(PowerState *p) {
     bool r = 0;
     if (p->guard || p->rage_mode) r = 1;
@@ -47,7 +47,7 @@ static inline bool CanAct(PowerSpecialModule *m) {
 }
 extern "C" void PowerSpecialModule_update(PowerSpecialModule *m) {
     int last = m->last_hp;
-    AIChar *host = m->base.host;
+    Character *host = m->base.host;
     if (last < host->health.hp) Health_Add(&host->health, (s16)((host->health.hp - last) * 2));
     m->last_hp = m->base.host->health.hp;
     if (D_80448bc0.x753.b2 && m->base.host->power->rage_mode == 0 && !Rage_is_active(m->base.host->power)) fn_802556a0(&D_80448bc0, 0);

@@ -4,7 +4,7 @@
 void fn_8012af04(TargetModule *, s32, s32);
 
 void fn_8012aecc(TargetModule *m, s32 a, s32 b) {
-    if (m->owner->crowd == 0) {
+    if (((void *)m->owner->crowd) == 0) {
         m->target_crowd = a;
         return;
     }

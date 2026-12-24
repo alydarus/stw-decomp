@@ -1,6 +1,7 @@
 /* SwarmSlot_init @ 801ef66c  EXACT GC/2.7 -O4,s (hand) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 801ee68c supplies the resource index and position. GC 801ef694 stores target and uid, 801ef86c checks attachment at +0x19. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 
 typedef struct Slot {

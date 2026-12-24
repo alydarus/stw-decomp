@@ -7,15 +7,11 @@
    Names: char_type/skeleton/bone_matrices from include/include/character_generated.h, enum values from
    game_enums.h; other fields keep their offsets. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-#include "include/health_generated.h"
-#include "include/character_generated.h"
 #include "include/game_enums.h"
 
-struct M44 {
-    f32 m[4][4];
-};
 
 extern "C" M44 D_803a89d0;
 
@@ -28,14 +24,14 @@ struct HydraChr : Character {
     }
     M44 *bone6_mtx() const {
         M44 *mtx;
-        if (!skeleton) {
+        if (!anim.skeleton) {
             mtx = &D_803a89d0;
         } else {
-            u8 b = skeleton->bone_map[6];
-            if (b >= skeleton->bone_count) {
-                b = skeleton->bone_map[0];
+            u8 b = anim.skeleton->bone_map[6];
+            if (b >= anim.skeleton->bone_count) {
+                b = anim.skeleton->bone_map[0];
             }
-            mtx = &((M44 *)bone_matrices)[b];
+            mtx = &((M44 *)((void *const)anim.bone_matrices))[b];
         }
         return mtx;
     }

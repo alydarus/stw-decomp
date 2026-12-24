@@ -13,7 +13,7 @@ extern char D_8031cd00[];
 extern char D_80320000[];
 extern char D_80323488[];
 extern "C" void fn_801254f4(TargetModule *);
-extern "C" TargetModule *fn_80125414(TargetModule *m, struct CombatManager *manager, AIChar *owner) {
+extern "C" TargetModule *fn_80125414(TargetModule *m, struct CombatManager *manager, Character *owner) {
     m->vtbl = D_8031cd00;
     m->update_cb = 0;
     m->late_update_cb = 0;

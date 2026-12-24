@@ -22,28 +22,28 @@ struct Params_800a8204 {
 
 struct Act_800a8204 {
     u16 flags;
-    Actor_800a8204 *owner;
+    Character *owner;
     s32 id;
     void *vtbl;
     Params_800a8204 *params;
 };
 
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Act_800a8204 *a, Goal_800a8204 *goal);
-extern "C" void ActorAnimView_CaptureBlendPose(Player_800a8204 *);
-extern "C" void MatrixBlock_StartClip(Player_800a8204 *, Player_800a8204 *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 
 #include "include/anim_play.h"
 
-static inline void launch(Actor_800a8204 *e)
+static inline void launch(Character *e)
 {
-    e->flags234.b80 = 1;
+    e->flags234.b0 = 1;
     e->hang_time = 0;
 }
 
-static inline void face(Actor_800a8204 *e, f32 yaw)
+static inline void face(Character *e, f32 yaw)
 {
     if (e->yaw != yaw)
-        e->turned = 1;
+        e->yaw_changed = 1;
     e->yaw = yaw;
 }
 
@@ -53,14 +53,14 @@ extern "C" void Activity_BallistaUse_Update(Act_800a8204 *a)
     goal = a->params->goal;
     SetMoveGoal__8ActivityFRC4Vec4(a, &goal);
     launch(a->owner);
-    a->owner->flags236.b02 = 1;
+    a->owner->flags236.b6 = 1;
     launch(a->owner);
     face(a->owner, a->params->yaw);
     f32 k = 0.5235988f;
     f32 t = a->params->angle;
     t += k;
-    Actor_800a8204 *e = a->owner;
+    Character *e = a->owner;
     t = 1.0471976f - t;
-    f32 start = e->anim.bank->leap->x8 * (t / 1.0471976f);
+    f32 start = ((Bank_800a8204 *)e->anim.skeleton)->leap->x8 * (t / 1.0471976f);
     play(e, 0x149, start, 0.001f, 0);
 }

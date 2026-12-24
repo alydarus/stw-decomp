@@ -11,25 +11,23 @@
    Xbox 74d82..90 passes owner, an output word and the point array to the hit test; GC 80047eac returns its bone index through r5. */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-typedef struct { f32 x, y, z, w; } Point;
 
-typedef struct { f32 m[4][4]; } M44;
 typedef struct { char p0[0x30]; u8 hi : 1, kind : 7; char p31[0x3c - 0x31]; s8 bone; } En;
 
-typedef struct { char p0[0x188]; struct Skeleton *skeleton; M44 *mats; char p190[0x1ac - 0x190]; int cur; char p1b0[0x5f4 - 0x1b0]; int weapon_kind; } A;
-typedef struct { char p0[4]; A *owner; char p8[0x18 - 8]; A *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
+typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
 extern int D_80351b98[];
 extern M44 D_803cc428;
-extern void WeaponVolume_world_points_single(const int *, Point *, const M44 *);
-extern void WeaponVolume_world_points(const int *, int, Point *, const M44 *);
-extern u8 Character_HitTestWeapon(void *, const Point *, int *, A *);
+extern void WeaponVolume_world_points_single(const int *, V4 *, const M44 *);
+extern void WeaponVolume_world_points(const int *, int, V4 *, const M44 *);
+extern u8 Character_HitTestWeapon(void *, const V4 *, int *, Character *);
 extern void HitList_Add(void *, void *);
-extern int Character_TakeMeleeHit(A *, A *, void *);
+extern int Character_TakeMeleeHit(Character *, Character *, void *);
 extern void Activity_803316D4_choose_target(O *);
 
-static inline M44 *bone_mtx(A *own, struct Skeleton *tab, int bone)
+static inline M44 *bone_mtx(Character *own, struct Skeleton *tab, int bone)
 {
     u8 slot;
     if (!tab)
@@ -39,23 +37,23 @@ static inline M44 *bone_mtx(A *own, struct Skeleton *tab, int bone)
         slot = tab->bone_map[(s8)bone];
     if (slot >= tab->bone_count)
         slot = tab->bone_map[0];
-    return &own->mats[slot];
+    return &own->anim.bone_matrices[slot];
 }
 
 u8 Activity_803316D4_test_hits(O *o)
 {
     u8 hit = 0;
-    A *own;
+    Character *own;
     En *ent;
     struct Skeleton *tab;
     int bone;
-    Point points[4];
+    V4 points[4];
     int hit_bone;
     if (o->fx.hits >= 5)
         return 0;
-    own = o->owner;
-    tab = own->skeleton;
-    ent = tab->anim_data[own->cur];
+    own = o->base.owner;
+    tab = own->anim.skeleton;
+    ent = tab->anim_data[own->anim.clip_id];
     if (ent->kind == 1)
         bone = ent->bone;
     else
@@ -64,11 +62,11 @@ u8 Activity_803316D4_test_hits(O *o)
         WeaponVolume_world_points_single(&own->weapon_kind, points, bone_mtx(own, tab, D_80351b98[own->weapon_kind]));
     else
         WeaponVolume_world_points(&own->weapon_kind, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
-    if (o->target && Character_HitTestWeapon(o->target, points, &hit_bone, o->owner)) {
+    if (o->target && Character_HitTestWeapon(o->target, points, &hit_bone, o->base.owner)) {
         int res;
         HitList_Add(&o->fx, o->target);
         hit = 1;
-        res = Character_TakeMeleeHit(o->target, o->owner, 0);
+        res = Character_TakeMeleeHit(o->target, o->base.owner, 0);
         if (res == 0)
             o->n_ok++;
         else if (res == 2)

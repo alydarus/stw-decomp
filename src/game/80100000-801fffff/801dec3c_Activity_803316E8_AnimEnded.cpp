@@ -10,8 +10,8 @@ extern "C" void Activity_803316E8_AnimEnded(A1 *a) {
         ((BF *)a)->f6 = 1;
         loop(a->owner, 0x1a);
     } else {
-        Owner *o = a->owner;
-        switch (o->state) {
+        Character *o = a->owner;
+        switch (o->anim.clip_id) {
         case 0x46:
         case 0x47:
             ((BF *)a)->f5 = 1;

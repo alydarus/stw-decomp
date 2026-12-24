@@ -12,14 +12,12 @@ struct V4 {
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
     V4 operator*(f32 s) const { return V4(x * s, y * s, z * s); }
 };
-struct Mtx44 {
-    f32 m[4][4];
-};
-struct Character { char p0[0x188]; struct Skeleton *skeleton; Mtx44 *bone_matrices; };
-extern "C" Mtx44 D_803d67d8;
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+extern "C" M44 D_803d67d8;
 /* the matrix of a bone, as in 802035cc */
-static inline Mtx44 *bone_mtx(Character *c, int v) {
-    struct Skeleton *sk = c->skeleton;
+static inline M44 *bone_mtx(Character *c, int v) {
+    struct Skeleton *sk = c->anim.skeleton;
     s8 id;
     u8 k;
     if (sk == NULL) return &D_803d67d8;
@@ -27,7 +25,7 @@ static inline Mtx44 *bone_mtx(Character *c, int v) {
     k = id;
     if (id < 0x23) k = sk->bone_map[id];
     if (k >= sk->bone_count) k = sk->bone_map[0];
-    return &c->bone_matrices[k];
+    return &c->anim.bone_matrices[k];
 }
 struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; u8 flags; u8 bone, otherBone; char p53; };
 /* class table 803376fc: bolts between the bones of one character (80203140); for the first 30 frames the two ends move along the line through the bones, by a share that grows with the frame count */
@@ -38,9 +36,9 @@ extern "C" void fn_80203288(Pattern_32c *self, f32 *width, Bolt *bolts, u8 count
     *width = 0.2f;
     for (int i = 0; i < count; i++) {
         if (bolts[i].frames >= 0) {
-            Mtx44 *a = bone_mtx(self->owner, D_8033768c[bolts[i].bone]);
+            M44 *a = bone_mtx(self->owner, D_8033768c[bolts[i].bone]);
             V4 from(a->m[0][3], a->m[1][3], a->m[2][3]);
-            Mtx44 *b = bone_mtx(self->owner, D_8033768c[bolts[i].otherBone]);
+            M44 *b = bone_mtx(self->owner, D_8033768c[bolts[i].otherBone]);
             V4 to(b->m[0][3], b->m[1][3], b->m[2][3]);
             f32 part = 1.0f;
             if (bolts[i].frames < 30) part = bolts[i].frames * (1.0f / 30.0f);

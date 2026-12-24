@@ -6,28 +6,28 @@
 
 extern float sda2_m4a98, sda2_m4a74;
 void fn_8013d894(PowerTacticalModule *, int);
-u8 attacker_in_front_of(AIChar *, AIChar *, float);
+u8 attacker_in_front_of(Character *, Character *, float);
 
 void PowerTacticalModule_read_notes(PowerTacticalModule *m) {
     MsgSlot *msg;
     for (msg = MsgRing_First(&m->base.tactical.base.manager->ring, 0); msg != 0; msg = MsgRing_Next(&m->base.tactical.base.manager->ring)) {
         switch (msg->type) {
         case 0x20:
-            if (msg->arg2.on == 0 && msg->arg.time > sda2_m4a98) {
-                msg->arg.time = sda2_m4a74;
+            if (msg->arg2.on == 0 && msg->arg.range > sda2_m4a98) {
+                msg->arg.range = sda2_m4a74;
                 if (m->base.state <= 1) fn_8013d894(m, 2);
             }
             break;
         case 8:
             if (msg->arg2.kind <= 2 && m->base.state <= 2) {
-                AIChar *target = m->base.tactical.base.target;
+                Character *target = m->base.tactical.base.target;
                 if (target && target->health.attack_state == 1 && target && attacker_in_front_of(target, m->base.tactical.base.host, sda2_m4a98) && !m->base.tactical.base.host->state30c.b3)
                     fn_8013d894(m, 3);
             }
             break;
         case 0x2000:
             if (m->base.tactical.base.manager->melee_flag != 1) {
-                msg->arg.time = sda2_m4a74;
+                msg->arg.range = sda2_m4a74;
                 if (m->base.state <= 1) fn_8013d894(m, 2);
             }
             break;

@@ -5,11 +5,11 @@
 #include "match/FP/bitf1t/act1a.h"
 extern "C" char D_8035b330[];
 extern "C" int EntityManager_get_entity_mapped(void *, int);
-struct Actd2_PlantBomb : Activity { int x10; int x14; int x18; int x1c; int x20; Actd2_PlantBomb(Owner *o, int a, int b, int c); virtual void d0(); };
-Actd2_PlantBomb::Actd2_PlantBomb(Owner *o, int a, int b, int c) : Activity(o, 210) {
-    o->f30c.b6 = 1;
-    o->f236.b2 = 1;
-    o->f236.b5 = 1;
+struct Actd2_PlantBomb : Activity { int x10; int x14; int x18; int x1c; int x20; Actd2_PlantBomb(Character *o, int a, int b, int c); virtual void d0(); };
+Actd2_PlantBomb::Actd2_PlantBomb(Character *o, int a, int b, int c) : Activity(o, 210) {
+    o->state30c.b6 = 1;
+    o->flags236.b2 = 1;
+    o->flags236.b5 = 1;
     f2 = 0;
     f1 = 0;
     x10 = a;
@@ -18,6 +18,6 @@ Actd2_PlantBomb::Actd2_PlantBomb(Owner *o, int a, int b, int c) : Activity(o, 21
     x1c = c;
     x20 = 0;
     loop(o, 0xcd);
-    o->f5d0.b3 = 1;
+    o->flags5d0.b3 = 1;
 }
-void use_d(Owner *o, int a, int b, int c) { new Actd2_PlantBomb(o, a, b, c); }
+void use_d(Character *o, int a, int b, int c) { new Actd2_PlantBomb(o, a, b, c); }

@@ -4,17 +4,17 @@
 #include "match/boss_modules.h"
 
 extern char sda_m6630;
-extern void Activities_StartFlameAttack(AIActivity *, AIChar *);
+extern void Activities_StartFlameAttack(ActivityData *, Character *);
 extern void InfernusMeleeModule_set_state(InfernusMeleeModule *, int);
 extern float Rng_float(char *);
-static inline u8 IsEnding(AIChar *c) {
+static inline u8 IsEnding(Character *c) {
     u8 r = 1;
-    if (!c->activity.flags.b2) {
-        if (!c->activity.flags.b1) r = 0;
+    if (!c->activity.data.flags.half.f2) {
+        if (!c->activity.data.flags.half.f1) r = 0;
     }
     return r;
 }
-static inline u8 IsOpen(AIChar *c) {
+static inline u8 IsOpen(Character *c) {
     u8 r = 0;
     if (c->health.flags42.b1 && c->health.flags42.b2) r = 1;
     return r;
@@ -25,7 +25,7 @@ void InfernusMeleeModule_act(InfernusMeleeModule *m) {
         case 3:
             if (IsOpen(m->base.target)) {
                 m->state = 4;
-                Activities_StartFlameAttack(&m->base.host->activity, m->base.target);
+                Activities_StartFlameAttack(&m->base.host->activity.data, m->base.target);
             } else {
                 float t;
                 float r;
@@ -37,11 +37,11 @@ void InfernusMeleeModule_act(InfernusMeleeModule *m) {
             break;
         case 6:
             m->state = 4;
-            if (m->base.target && IsOpen(m->base.target)) Activities_StartFlameAttack(&m->base.host->activity, m->base.target);
-            else Activities_StartFlameAttack(&m->base.host->activity, 0);
+            if (m->base.target && IsOpen(m->base.target)) Activities_StartFlameAttack(&m->base.host->activity.data, m->base.target);
+            else Activities_StartFlameAttack(&m->base.host->activity.data, 0);
             break;
         case 5:
-            Activities_StartFlameAttack(&m->base.host->activity, 0);
+            Activities_StartFlameAttack(&m->base.host->activity.data, 0);
             m->state = 4;
             break;
         }

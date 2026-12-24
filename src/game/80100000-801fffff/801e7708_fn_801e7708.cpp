@@ -18,8 +18,8 @@ struct ChargeState {
     f32 time, x8, saved_hitbox, full, gauge, gauge_time;
     int group;
     f32 delay, next_hit_time;
-    AIBits flags;
-    AIChar *owner;
+    Bits8 flags;
+    Character *owner;
     s8 sounded;
     void End() {
         switch (owner->char_type) {
@@ -36,7 +36,7 @@ struct ChargeState {
             group = -1;
             break;
         }
-        if (owner->char_type != CT_SEJANUS) owner->skeleton->hitbox_cfg[4] = saved_hitbox;
+        if (owner->char_type != CT_SEJANUS) owner->anim.skeleton->hitbox_cfg[4] = saved_hitbox;
         owner->flags5d0.b3 = 0;
         time = 0.0f;
         sounded = 0;

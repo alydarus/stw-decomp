@@ -9,7 +9,7 @@
 #include "include/gc_types.h"
 #include "include/game/inl_shared.h"
 struct Bits { u8 b0:1, b1:1, b2:1, other:5; };
-struct Act32_ZTargetBack { ActivityData base; Vec4 at; void Update(); };
+struct Act32_ZTargetBack { ActivityData activity; Vec4 at; void Update(); };
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *tm);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *tm, AnimPlayer *from);
 extern "C" double atan2(double y, double x);
@@ -36,14 +36,14 @@ static inline void loop_from(Character *o, int st, float start, int extra)
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 void Act32_ZTargetBack::Update() {
-    Character *o = base.owner;
+    Character *o = activity.owner;
     if (o->anim.clip_id == 0x1f) {
         f32 dz = o->pos.z - at.z;
         f32 dx = o->pos.x - at.x;
         f32 d2 = dx * dx + dz * dz;
         if (d2 > 0.1f * 0.1f) {
             f32 want = (f32)atan2(dx, dz);
-            Character *w = base.owner;
+            Character *w = activity.owner;
             f32 d = wrap(want - cur_of(w), 6.2831855f);
             f32 n = cur_of(w);
             if (d2 < 0.09f) n += d;
@@ -53,9 +53,9 @@ void Act32_ZTargetBack::Update() {
             set_angle(w, wrap(n, 6.2831855f));
         } else {
             loop_from(o, 0, 0.0f, 2);
-            base.owner->flags308.b1 = 0;
-            base.flags.byte.hi.b2 = 1;
-            base.flags.byte.hi.b1 = 1;
+            activity.owner->flags308.b1 = 0;
+            activity.flags.byte.hi.b2 = 1;
+            activity.flags.byte.hi.b1 = 1;
         }
     }
 }

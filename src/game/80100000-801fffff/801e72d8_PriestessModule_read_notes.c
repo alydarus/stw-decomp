@@ -6,11 +6,11 @@
 #include "match/boss_modules.h"
 #include "match/message_ring.h"
 
-static inline void SetHitPos(PriestessIdleModule *m, AIChar *c) {
-    m->hit_pos[0] = c->pos_x;
-    m->hit_pos[1] = c->pos_y;
-    m->hit_pos[2] = c->pos_z;
-    m->hit_pos[3] = c->pos_w;
+static inline void SetHitPos(PriestessIdleModule *m, Character *c) {
+    m->hit_pos[0] = c->pos.x;
+    m->hit_pos[1] = c->pos.y;
+    m->hit_pos[2] = c->pos.z;
+    m->hit_pos[3] = c->pos.w;
 }
 
 void PriestessModule_read_notes(PriestessIdleModule *m) {
@@ -28,7 +28,7 @@ void PriestessModule_read_notes(PriestessIdleModule *m) {
                 SetHitPos(m, msg->arg.sender);
             } else {
                 m->hit_count++;
-                if (m->base.host->activity.id == 0x3e) {
+                if (m->base.host->activity.data.id == 0x3e) {
                     if (msg->arg2.kind <= 4) {
                         SetHitPos(m, msg->arg.sender);
                     } else {

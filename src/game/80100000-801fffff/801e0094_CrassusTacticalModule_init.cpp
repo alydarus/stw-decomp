@@ -31,14 +31,14 @@ static const char *const pre_[] = {
 "COMPRESSED_PIXEL_FORMAT_DXT5",
 "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
-struct Gb { char pad[0x753]; AIBits f; };
+struct Gb { char pad[0x753]; Bits8 f; };
 extern Gb D_80448BC0;
 struct V { float x, y, z, w; };
 extern V D_8038B5DC;
 extern Class_v80316cf0 *D_803CC4C4[8];
 /* the character with its virtuals: the first one gives the name */
 struct Named { virtual const char *name(); char pad4[0x10]; V pos; };
-extern AIChar *sda13_m6838;
+extern Character *sda13_m6838;
 extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
     char buf[0x100];
     m->base.state = 1;
@@ -71,7 +71,7 @@ extern "C" void CrassusTacticalModule_init(CrassusTacticalModule *m) {
     if (p2 == 0) {
         m->medusa = 0;
     } else {
-        m->medusa = (AIChar *)p2->vf0b0();
+        m->medusa = (Character *)p2->vf0b0();
         if (m->medusa == 0) {
             m->place_count = 0;
         } else {

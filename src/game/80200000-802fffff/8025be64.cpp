@@ -6,8 +6,8 @@
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct A1 : Activity { A1(); };
 extern "C" void fn_8025be64(A1 *a) {
-    Owner *o = a->owner;
-    if (o->state == 0xcb) {
+    Character *o = a->owner;
+    if (o->anim.clip_id == 0xcb) {
         ((BF *)a)->f5 = 1;
         ((BF *)a)->f6 = 1;
         loop(a->owner, 0xcc);

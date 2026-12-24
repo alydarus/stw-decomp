@@ -12,7 +12,7 @@ void FUN_8013ee14(CombatModule5c *);
 void fn_801409d8(CombatModule5c *);
 void fn_8014172c(CombatModule5c *);
 
-void fn_80140970(CombatModule5c *m, AIChar *c) {
+void fn_80140970(CombatModule5c *m, Character *c) {
     f32 zero;
 
     if (m->base.target != c) {

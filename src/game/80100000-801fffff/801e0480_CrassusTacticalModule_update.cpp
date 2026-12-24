@@ -56,7 +56,7 @@ static inline f32 LenSqV(V v) { return LenSqP(&v); }
 struct Module {
     virtual void v0(); virtual void v1(); virtual u8 ready(); virtual Class_v80316cf0 *pick();
 };
-extern struct { char p[0x753]; AIBits f; } D_80448bc0;
+extern struct { char p[0x753]; Bits8 f; } D_80448bc0;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80302ac0 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -73,22 +73,22 @@ extern V D_8038b5dc;
 extern f32 sda_m7d10;
 extern "C" void CrassusTacticalModule_read_notes(CrassusTacticalModule *);
 extern "C" void fn_802556a0(void *, int);
-extern "C" void Character_ApplyDamage(AIChar *, int, int, int);
+extern "C" void Character_ApplyDamage(Character *, int, int, int);
 extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 PowerState_is_rage_full(PowerState *);
 extern "C" void upd__1OFv(CrassusTacticalModule *);
 extern "C" void CombatManager_post_note80000(CombatManager *, int, int);
 
 static inline f32 LenSq(const V *v) { return LenSqV(*v); }
-static inline f32 DistSq(const AIChar *a, const V *b) { V d; V *pd = &d; set3(pd, a->pos_x - b->x, a->pos_y - b->y, a->pos_z - b->z); return LenSq(pd); }
-static inline int MaxHealth(const AIBattleStats *s) { return s->max_health; }
+static inline f32 DistSq(const Character *a, const V *b) { V d; V *pd = &d; set3(pd, a->pos.x - b->x, a->pos.y - b->y, a->pos.z - b->z); return LenSq(pd); }
+static inline int MaxHealth(const BattleStats *s) { return s->max_health; }
 extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
     if (MsgRing_Pump(m->base.tactical.base.manager, 0x108080c)) CrassusTacticalModule_read_notes(m);
     if (D_80448bc0.f.b2 && !m->base.tactical.base.host->power->rage_mode) fn_802556a0(&D_80448bc0, 0);
     {
         Stopwatch *q = m->stopwatch;
         if (q && q->running) {
-            AIChar *ch = m->medusa;
+            Character *ch = m->medusa;
             int n = (int)((f32)ch->health.stats->max_health * (q->left / q->total));
             int d = ch->health.hp - n;
             if (d >= 1) Character_ApplyDamage(ch, d, 0, 0);
@@ -115,7 +115,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
         }
     }
     {
-        AIChar *c = m->base.tactical.base.host;
+        Character *c = m->base.tactical.base.host;
         if (c->health.dist_sq < 25.0f) {
             if (c->health.muller_count_c > c->health.stats->totally_mullered_block_count || c->health.muller_count_b >= m->base.tactical.base.host->health.stats->totally_mullered_block_count) m->power_wait = 1.0f;
             if (m->power_wait >= 1.0f || D_803cc540.flags.b2) {
@@ -127,7 +127,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
         }
     }
     {
-        AIChar *c = m->base.tactical.base.host;
+        Character *c = m->base.tactical.base.host;
         if (c->health.muller_count_b >= c->health.stats->totally_mullered_block_count) m->flags.b2 = 1;
     }
     if (m->trigger) {
@@ -140,7 +140,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
                 m->flags.b1 = 1;
             }
         } else if (!m->blast) {
-            AIChar *c = m->base.tactical.base.host;
+            Character *c = m->base.tactical.base.host;
             f32 f = 4.0f * ((f32)c->health.hp / (f32)MaxHealth(c->health.stats)) + 2.0f;
             if (c->health.muller_count_b >= c->health.stats->totally_mullered_block_count) f *= 0.5f;
             if (m->elapsed > f) {
@@ -172,7 +172,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
         upd__1OFv(m);
     }
     {
-        AIChar *c = m->base.tactical.base.host;
+        Character *c = m->base.tactical.base.host;
         if (c->health.muller_count_b >= c->health.stats->totally_mullered_block_count) {
             m->base.tactical.base.priority = m->base.state_priority;
         } else if (m->blast) {
@@ -186,17 +186,17 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
     }
     if (m->place) {
         if (m->flags.b2) {
-            AIChar *c = m->base.tactical.base.host;
-            D_8038b5dc.x = c->pos_x;
-            D_8038b5dc.y = c->pos_y;
-            D_8038b5dc.z = c->pos_z;
-            D_8038b5dc.w = c->pos_w;
+            Character *c = m->base.tactical.base.host;
+            D_8038b5dc.x = c->pos.x;
+            D_8038b5dc.y = c->pos.y;
+            D_8038b5dc.z = c->pos.z;
+            D_8038b5dc.w = c->pos.w;
         } else {
-            AIChar *c = m->base.tactical.base.host;
+            Character *c = m->base.tactical.base.host;
             V *v = m->place->vf098();
             V d;
             f32 len;
-            d = V(v->x - c->pos_x, v->y - c->pos_y, v->z - c->pos_z);
+            d = V(v->x - c->pos.x, v->y - c->pos.y, v->z - c->pos.z);
             d.y = 0.0f;
             len = My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
             if (len < 5.0f) {
@@ -206,10 +206,10 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
                 D_8038b5dc.z = w->z;
                 D_8038b5dc.w = w->w;
             } else {
-                AIChar *host;
+                Character *host;
                 d = d * sda_m7d10 / len;
                 host = m->base.tactical.base.host;
-                D_8038b5dc = V(host->pos_x + d.x, host->pos_y + d.y, host->pos_z + d.z);
+                D_8038b5dc = V(host->pos.x + d.x, host->pos.y + d.y, host->pos.z + d.z);
             }
         }
     }

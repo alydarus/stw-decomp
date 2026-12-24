@@ -7,10 +7,10 @@ extern char D_803A871C[];
 extern u8 sda13_m6cbd;
 /* clears flags239.b3 (0x10) on every character of the chain (next at +0x52c) */
 //@ 801466c4 clear_chain_flag
-void fn_801466c4(AIChar **first) {
-    AIChar *c = *first;
+void fn_801466c4(Character **first) {
+    Character *c = *first;
     while (c != NULL) {
         c->flags239.b3 = 0;
-        c = c->next52c;
+        c = c->next_in_crowd;
     }
 }

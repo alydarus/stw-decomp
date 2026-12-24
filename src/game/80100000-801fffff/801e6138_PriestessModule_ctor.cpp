@@ -14,11 +14,11 @@ typedef void (*FP)();
 /* Module base (vtable 8031cd00) and combat-module base (8031ccf0) as in match/combat_module.h, with their constructors */
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP update_cb; FP late_update_cb; FP run_cb; FP release_cb; FP reset_cb; int module_index;
     A_8031cd00() { update_cb = PriestessModule_update_handler; late_update_cb = PriestessModule_frame_handler; run_cb = PriestessModule_act_handler; release_cb = PriestessModule_stop_handler; reset_cb = fn_801e7668; module_index = 16; } };
-struct B_8031ccf0 : A_8031cd00 { int alt_id; int a24; CombatManager *manager; AIChar *host; TargetModule *navigator; SteeringHelper *steering; short priority; unsigned char c3a; AIChar *target; int a40;
-    B_8031ccf0(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) { a24 = 0; manager = a; host = b; navigator = c; steering = d; c3a = 1; target = 0; a40 = 0; priority = 0; } virtual ~B_8031ccf0(); };
-struct PriestessModule : B_8031ccf0 { float home_pos[4]; float hit_pos[4]; float grab_timer, attack_timer, grab_chance; Charge charge; signed char hit_count; AIBits flags; H sound; H charge_sound;
-    PriestessModule(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d); virtual ~PriestessModule(); };
-PriestessModule::PriestessModule(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
+struct B_8031ccf0 : A_8031cd00 { int alt_id; int a24; CombatManager *manager; Character *host; TargetModule *navigator; SteeringHelper *steering; short priority; unsigned char c3a; Character *target; int a40;
+    B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; manager = a; host = b; navigator = c; steering = d; c3a = 1; target = 0; a40 = 0; priority = 0; } virtual ~B_8031ccf0(); };
+struct PriestessModule : B_8031ccf0 { float home_pos[4]; float hit_pos[4]; float grab_timer, attack_timer, grab_chance; Charge charge; signed char hit_count; Bits8 flags; H sound; H charge_sound;
+    PriestessModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~PriestessModule(); };
+PriestessModule::PriestessModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
     charge.vtbl = D_803317D8; charge.owner = b; charge.sounded = 0;
     charge.flags.b1 = 0; charge.flags.b2 = 1; charge.flags.b6 = 0;
     charge.next_hit_time = -100.0f;

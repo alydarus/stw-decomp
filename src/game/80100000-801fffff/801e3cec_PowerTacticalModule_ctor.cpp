@@ -8,9 +8,9 @@ extern "C" {
 void fn_801e5470(); void PowerTacticalModule_act_handler(); void PowerTacticalModule_update_handler(); void fn_801e5410(); void PowerTacticalModule_stop_handler();
 extern char D_80331790[];
 typedef void (*FP)();
-void fn_8013c7f8(PowerTacticalModule *, CombatManager *, AIChar *, TargetModule *, SteeringHelper *, int, FP, FP, FP, FP, FP);
+void fn_8013c7f8(PowerTacticalModule *, CombatManager *, Character *, TargetModule *, SteeringHelper *, int, FP, FP, FP, FP, FP);
 void PowerTacticalModule_init(PowerTacticalModule *);
-PowerTacticalModule *__ct__19PowerTacticalModuleFP13CombatManagerP9Characterii(PowerTacticalModule *m, CombatManager *manager, AIChar *host, TargetModule *navigator, SteeringHelper *steering) {
+PowerTacticalModule *__ct__19PowerTacticalModuleFP13CombatManagerP9Characterii(PowerTacticalModule *m, CombatManager *manager, Character *host, TargetModule *navigator, SteeringHelper *steering) {
     fn_8013c7f8(m, manager, host, navigator, steering, 18, fn_801e5470, PowerTacticalModule_act_handler, PowerTacticalModule_update_handler, fn_801e5410, PowerTacticalModule_stop_handler);
     m->base.tactical.base.vtbl = D_80331790;
     PowerTacticalModule_init(m);

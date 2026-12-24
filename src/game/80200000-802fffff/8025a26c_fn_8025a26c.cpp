@@ -20,38 +20,36 @@
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct M { f32 m[4][4]; };
-struct V { f32 x, y, z; V(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
+struct V3 { f32 x, y, z; V3(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 struct Hdr { char p0[4]; f32 at004; };
 struct Anim { char p0[4]; Hdr *at004; char p8[0x30 - 8]; u8 b7 : 1, fmt : 7; u8 at031; };
-struct Chr { char p0[0x188]; Skeleton *skeleton; M *bone_matrices; char p190[0x198 - 0x190]; f32 at198;
-    char p19c[0x1ac - 0x19c]; int state; char p1b0[0x224 - 0x1b0]; f32 at224; char p228[0x234 - 0x228]; B8 f234; char p235[0xea0 - 0x235]; };
-struct O { char p0[4]; Chr *owner; char p8[0x14 - 8]; u8 at014; u8 at015; };
-extern "C" M D_804494e8;
-static inline M *bone_mtx(Chr *c, int n) {
+struct O { ActivityData base; char p10[0x14 - 0x10]; u8 at014; u8 at015; };
+extern "C" M44 D_804494e8;
+static inline M44 *bone_mtx(Character *c, int n) {
     u8 k;
-    if (c->skeleton == NULL) return &D_804494e8;
-    k = c->skeleton->bone_map[n];
-    if (k >= c->skeleton->bone_count) k = c->skeleton->bone_map[0];
-    return &c->bone_matrices[k];
+    if (c->anim.skeleton == NULL) return &D_804494e8;
+    k = c->anim.skeleton->bone_map[n];
+    if (k >= c->anim.skeleton->bone_count) k = c->anim.skeleton->bone_map[0];
+    return &c->anim.bone_matrices[k];
 }
-static inline int b1_of(const Chr *c) { return c->f234.b1; }
-static inline V col2(const M *m) { return V(m->m[0][2], m->m[1][2], m->m[2][2]); }
-static inline bool y_dominant(const V &v) { return v.y * v.y > v.x * v.x + v.z * v.z; }
+static inline int b1_of(const Character *c) { return c->flags234.b1; }
+static inline V3 col2(const M44 *m) { return V3(m->m[0][2], m->m[1][2], m->m[2][2]); }
+static inline bool y_dominant(const V3 &v) { return v.y * v.y > v.x * v.x + v.z * v.z; }
 extern "C" void fn_8025a26c(O *o) {
     if (!o->at014 && !o->at015) {
-        if (b1_of(o->owner)) {
-            Skeleton *sk = o->owner->skeleton;
+        if (b1_of(o->base.owner)) {
+            Skeleton *sk = o->base.owner->anim.skeleton;
             void *const *ad = sk->anim_data;
-            if (static_cast<const Anim *>(ad[o->owner->state])->fmt == 2) {
-                if (o->owner->at198 > 0.05f * static_cast<const Anim *>(ad[o->owner->state])->at031) o->owner->f234.b1 = 0;
+            if (static_cast<const Anim *>(ad[o->base.owner->anim.clip_id])->fmt == 2) {
+                if (o->base.owner->anim.time > 0.05f * static_cast<const Anim *>(ad[o->base.owner->anim.clip_id])->at031) o->base.owner->flags234.b1 = 0;
             } else {
                 f32 len = static_cast<const Anim *>(ad[0])->at004->at004;
-                if (bone_mtx(o->owner, 0)->m[1][3] - o->owner->at224 > len / 2.0f) {
-                    const V &up = col2(o->owner->bone_matrices);
+                if (bone_mtx(o->base.owner, 0)->m[1][3] - o->base.owner->ground_y > len / 2.0f) {
+                    const V3 &up = col2(o->base.owner->anim.bone_matrices);
                     bool u = y_dominant(up);
-                    if (!u) o->owner->f234.b1 = 0;
+                    if (!u) o->base.owner->flags234.b1 = 0;
                 }
             }
         }

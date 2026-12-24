@@ -5,6 +5,7 @@
 
 #include "match/G2/act3.h"
 struct Act0d_Celebrate : Activity {
+    virtual ~Act0d_Celebrate();
     char p10[4]; unsigned int x14; unsigned int x18;
     void AnimEnded();
 };
@@ -12,11 +13,11 @@ void Act0d_Celebrate::AnimEnded() {
     if (x18 == 1) {
         if (x14) x14--;
         else {
-            bf().b2 = 1;
-            bf().b1 = 1;
+            byte().hi.b2 = 1;
+            byte().hi.b1 = 1;
         }
     }
-    if (bf().b2) {
+    if (byte().hi.b2) {
         loop(owner, 0);
     } else {
         int st = 0x101;

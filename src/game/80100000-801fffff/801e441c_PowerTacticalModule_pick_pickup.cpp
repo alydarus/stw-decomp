@@ -61,8 +61,8 @@ Pickup *PowerTacticalModule_pick_pickup(PowerTacticalModule *m)
         if ((k >= 7 && k <= 9) || (k >= 1 && k <= 3)) {
             if (u->age >= min_age) {
                 V *p = u->vf098();
-                AIChar *l = m->base.tactical.base.host;
-                f32 d = p->dist2(l->pos_x, l->pos_y, l->pos_z);
+                Character *l = m->base.tactical.base.host;
+                f32 d = p->dist2(l->pos.x, l->pos.y, l->pos.z);
                 if (d < best) {
                     best = d;
                     found = u;

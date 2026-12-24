@@ -2,16 +2,16 @@
 #include "match/ctx.h"
 #include "match/ent_7slots.h"
 #include "include/game_enums.h"
-void fn_8014e9a8(AIActivity *, u8);
-void fn_8014ece8(AIActivity *);
+void fn_8014e9a8(ActivityData *, u8);
+void fn_8014ece8(ActivityData *);
 
 void fn_8014dc20(Ent7Child *e) {
-    AIChar *h;
+    Character *h;
 
     h = e->host;
     if (h->char_type == CT_HYDRA_MOTHERHEAD) {
-        fn_8014ece8(&h->activity);
+        fn_8014ece8(&h->activity.data);
         return;
     }
-    fn_8014e9a8(&h->activity, e->slot);
+    fn_8014e9a8(&h->activity.data, e->slot);
 }

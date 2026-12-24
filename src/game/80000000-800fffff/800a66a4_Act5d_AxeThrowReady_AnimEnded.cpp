@@ -4,7 +4,7 @@
 
 #include "match/G2/act3.h"
 extern "C" void Act5d_AxeThrowReady_AnimEnded(Activity *a) {
-    Owner *o;
+    Character *o;
     int st;
     do {
         st = Rng_int(&gRnd, 1) + 0x1a;

@@ -18,7 +18,7 @@ struct Prop {
     virtual int v98();
 };
 
-extern "C" void Character_Teleport(Owner *, int, int);
+extern "C" void Character_Teleport(Character *, int, int);
 
 struct A1 : Activity {
     Prop *item;
@@ -30,20 +30,20 @@ struct A1 : Activity {
 };
 
 extern "C" void Actc1_Teleport_AnimEnded(A1 *a) {
-    Owner *o = a->owner;
-    switch (o->state) {
+    Character *o = a->owner;
+    switch (o->anim.clip_id) {
     case 0xcf:
         if (a->other && a->wait > 0.0f) {
             Character_Teleport(a->owner, a->other->v98(), 1);
-            a->owner->f236.b5 = 1;
-            a->owner->f236.b2 = 0;
+            a->owner->flags236.b5 = 1;
+            a->owner->flags236.b2 = 0;
             play(a->owner, 0);
             a->phase = 2;
         } else {
             play(o, 0);
             Character_Teleport(a->owner, a->item->v98(), 1);
             a->phase = 3;
-            a->owner->f5d0.b3 = 0;
+            a->owner->flags5d0.b3 = 0;
             ((BF *)a)->f5 = 1;
             ((BF *)a)->f6 = 1;
             a->phase = 3;

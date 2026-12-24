@@ -121,7 +121,7 @@ static inline unsigned short ImpactFor(StatsX *stats, unsigned short impact) {
 // 8004b050  Character::TakeMeleeHit(attacker, pt): 0 nothing/blocked, 1 hit, 2 killed
 extern "C" int Character_TakeMeleeHit(Character *self, Character *a, void *pt)
 {
-    self->last_hitter = a;
+    self->health.last_hitter = a;
     self->last_attacker = a;
     if (a) self->last_attacker_uid = a->uid;
     if (FB(self->flags233)->b40) return 0;
@@ -142,11 +142,11 @@ ret0:
     bool raging = a->power && ((PowerState *)a->power)->rage_mode;
     if (raging && self->char_type == 0x34 && Rage_is_active(a->power)) raging = false;
     forced = raging;
-    bool front = attack_comes_from_front(self, &a->pos_x);
+    bool front = attack_comes_from_front(self, &a->pos);
     unsigned short impact = 9;
     unsigned char deny;
     int dmg = Character_GetAttackDamage(a, &impact, &deny, self);
-    if (deny && FB(self->health.stats->flags_79)->b20) deny = 0;
+    if (deny && FB(self->health.stats->flags79)->b20) deny = 0;
     StatsX *vst = (StatsX *)self->health.stats;
     float rump = vst->rump;
     if (rump > 1.0f && !front) {
@@ -154,11 +154,11 @@ ret0:
         if (a == g_player && self->char_type != 0x3f && self->char_type != 0x48)
             Score_AddXp(a->progress->score, 0, dmg, 0x2e, 0, 0, -1);
     }
-    if (self->activity.id == 0x20 && front && self->health.attack_state == 2 && a == g_player
+    if (self->activity.data.id == 0x20 && front && self->health.attack_state == 2 && a == g_player
         && self->char_type != 0x3f && self->char_type != 0x48)
         Score_AddXp(a->progress->score, 0, dmg, 0x2d, 0, 0, -1);
     if (a->char_type == 0) {
-        if (a->anim_id == 0x45 && ((PowerState *)a->power)->rage_mode) forced = true;
+        if (a->anim.clip_id == 0x45 && ((PowerState *)a->power)->rage_mode) forced = true;
         if (a->weapon_kind == 2 && self->char_type != 0x34) forced = true;
         if (((PlayerProgress *)a->progress)->rage_time > 0.0f) forced = true;
     }
@@ -198,7 +198,7 @@ ret0:
             fn_8015e46c(self, 0x2b, -1);
             if (a) {
                 Speech_say_line6_if_near(a);
-                if (a->anim_id == 0x66) fn_8015e46c(self, 0x2f, -1);
+                if (a->anim.clip_id == 0x66) fn_8015e46c(self, 0x2f, -1);
                 else fn_8015e46c(self, 0x11, -1);
             } else fn_8015e46c(self, 0x11, -1);
         }
@@ -213,7 +213,7 @@ ret0:
     }
     bool can_react;
     bool immune;
-    if (((SkelX *)a->skeleton)->battle_table == 0x53) can_react = true;
+    if (((SkelX *)a->anim.skeleton)->battle_table == 0x53) can_react = true;
     else can_react = !FB(self->flags5d0)->b04 || (!front && !GuardsAllRound(self));
     if (!killed) {
         bool shielded_state = IsImmune(self);
@@ -234,7 +234,7 @@ ret0:
     if (!killed) goto not_killed;
     if (killed) {
         StatsX *as = (StatsX *)a->health.stats;
-        if ((FB(as->flags_7a)->b08 || a->activity.id == 0x2b || a->activity.id == 0x27 || a->activity.id == 0x2c) && !deny) {
+        if ((FB(as->flags_7a)->b08 || a->activity.data.id == 0x2b || a->activity.data.id == 0x27 || a->activity.data.id == 0x2c) && !deny) {
             deny = 1; impact = 8;
         }
     }
@@ -266,8 +266,8 @@ after_react:
         if (Character_TakeSimpleDamage(self, dmg, a)) return 2;
         return 1;
     }
-    if (self->char_type == 0x15 && self->anim_id == 0xc9
-        && self->anim_time < 0.05f * (float)((AnimEnt *)((int *)((char *)self->skeleton + 0xc))[self->anim_id])->rise_frames) {
+    if (self->char_type == 0x15 && self->anim.clip_id == 0xc9
+        && self->anim.time < 0.05f * (float)((AnimEnt *)((int *)((char *)self->anim.skeleton + 0xc))[self->anim.clip_id])->rise_frames) {
         Character_ApplyDamage(self, dmg, a, 0);
         EndActivity(self);
         fn_80022860(&self->activity, a);
@@ -276,7 +276,7 @@ after_react:
     StatsX *vs = (StatsX *)self->health.stats;
     if (((vs->flags_77 >> 4) & 3) && killed) {
         Character_ApplyDamage(self, dmg, a, 0);
-        if (!FB(self->flags234)->b40 && !FB(self->flags234)->b80 && self->activity.id != 0xbf) {
+        if (!FB(self->flags234)->b40 && !FB(self->flags234)->b80 && self->activity.data.id != 0xbf) {
             EndActivity(self);
             Activities_StartExplosiveDeath(&self->activity, a, 0, 0);
         }

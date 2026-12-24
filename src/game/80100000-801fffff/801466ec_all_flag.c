@@ -7,11 +7,11 @@ extern char D_803A871C[];
 extern u8 sda13_m6cbd;
 /* does every character of the chain (next at +0x52c) have flags239.b3 (0x10)? */
 //@ 801466ec all_flag
-s32 fn_801466ec(AIChar **first) {
-    AIChar *c = *first;
+s32 fn_801466ec(Character **first) {
+    Character *c = *first;
     while (c != NULL) {
         if (!c->flags239.b3) return 0;
-        c = c->next52c;
+        c = c->next_in_crowd;
     }
     return 1;
 }

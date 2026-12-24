@@ -2,7 +2,7 @@
 /* TargetModule (target_module.h): remembers the state at +0xa8, as 8012b900 puts it back, and goes to state 9. */
 #include "match/ctx.h"
 #include "match/target_module.h"
-void fn_800a1a74(AIHealth *, int, f32);
+void fn_800a1a74(Health *, int, f32);
 
 /* plain getter as accepted for this family (ruling 2026-12-19, 8013f270); the DOL reads the word again for xa8 (8012b884) */
 static inline u32 Mode(const TargetModule *m) { return m->mode; }

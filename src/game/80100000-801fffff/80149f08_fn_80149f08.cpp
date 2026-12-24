@@ -7,8 +7,6 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-#include "include/health_generated.h"
-#include "include/character_generated.h"
 
 struct V4 {
     f32 x;
@@ -18,6 +16,8 @@ struct V4 {
     V4() {}
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct T_80149f08 {
     u8 pad0[0x24];
@@ -34,13 +34,13 @@ extern "C" f32 fabsf_ptr(f32 *arg0);
 extern "C" void fn_80149f08(T_80149f08 *o) {
     s8 i;
     for (i = 0; i < 7; i++) {
-        if (o->x214[i] && o->x214[i]->activity.id != 0x94 && o->x214[i] != o->x24) o->x214[i] = 0;
+        if (o->x214[i] && o->x214[i]->activity.data.id != 0x94 && o->x214[i] != o->x24) o->x214[i] = 0;
         if (o->x230[i] && !o->x214[i]) {
-            if (o->x230[i]->activity.id == 0xa5) {
+            if (o->x230[i]->activity.data.id == 0xa5) {
                 o->x230[i] = 0;
             } else {
                 Character *c = o->x230[i];
-                V4 d = V4(c->pos_x - o->x5c[i].x, c->pos_y - o->x5c[i].y, c->pos_z - o->x5c[i].z);
+                V4 d = V4(c->pos.x - o->x5c[i].x, c->pos.y - o->x5c[i].y, c->pos.z - o->x5c[i].z);
                 if (d.z > 7.0f || fabsf_ptr(&d.x) > 7.0f || d.z < -70.0f) o->x230[i] = 0;
             }
         }

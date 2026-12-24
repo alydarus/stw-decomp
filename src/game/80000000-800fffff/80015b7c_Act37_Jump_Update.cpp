@@ -30,12 +30,12 @@ extern GP gGP;
 extern void *gSnd;
 extern float gSd, gSe;
 extern "C" void SpriteEffectsManager_StartDust_801974e8(void *, V4 *);
-extern "C" void Character_TakeFallDamage(Owner *, float);
-extern "C" void fn_8004aae0(Owner *, Owner *);
+extern "C" void Character_TakeFallDamage(Character *, float);
+extern "C" void fn_8004aae0(Character *, Character *);
 extern "C" void FxHandle_stop(H *);
 extern "C" void FxHandle_play(H *, V4 *);
 extern "C" void FxHandle_update(H *, V4 *);
-extern "C" void Character_ApplyDamage(Owner *, int, int, int);
+extern "C" void Character_ApplyDamage(Character *, int, int, int);
 extern "C" void fn_80206810(void *);
 extern "C" double atan2(double, double);
 static inline float sqf(float a) { return a * a; }
@@ -44,24 +44,25 @@ static inline float sqf(float a) { return a * a; }
 #define X34C(o) (*(int *)((char *)(o) + 0x34c))
 #define X31A(o) (*(short *)((char *)(o) + 0x31a))
 struct Act37_Jump : Activity {
+    virtual ~Act37_Jump();
     int x10; H h;
     void Update();
 };
 void Act37_Jump::Update() {
     if (x10 == 1) {
-        Owner *o = owner;
-        if (o->v24.y < 0.0f) {
+        Character *o = owner;
+        if (o->vel.y < 0.0f) {
             loop(o, 0x111);
             x10 = 2;
         }
     }
     if (x10 == 2) {
-        Owner *o = owner;
-        if (o->v.y - X224(o) <= 0.0f) {
+        Character *o = owner;
+        if (o->pos.y - X224(o) <= 0.0f) {
             {
                 V4 p;
                 float dd[4]; V4 &d = *(V4 *)dd;
-                p.x = o->v.x; p.y = o->v.y; p.z = o->v.z; p.w = o->v.w;
+                p.x = o->pos.x; p.y = o->pos.y; p.z = o->pos.z; p.w = o->pos.w;
                 p.y = X224(o);
                 float tx;
     float ty;
@@ -76,53 +77,52 @@ void Act37_Jump::Update() {
             fn_8004aae0(owner, owner);
             if (h.obj) FxHandle_stop(&h);
             {
-                Owner *q = owner;
-                unsigned char ok = q->f233.b1 && !q->f233.b3;
+                Character *q = owner;
+                unsigned char ok = q->flags233.b1 && !q->flags233.b3;
                 if (ok) loop(q, 0x115);
                 else {
-                    if (XC4(q) == 0) bf().b1 = 1;
+                    if (XC4(q) == 0) byte().hi.b1 = 1;
                     loop(owner, 0x113);
                 }
             }
-            owner->f233.b6 = 1;
+            owner->flags233.b6 = 1;
             {
-                Owner *q = owner;
-                q->f233.b6 = 1;
-                q->f233.b7 = 0;
+                Character *q = owner;
+                q->flags233.b6 = 1;
+                q->flags233.b7 = 0;
             }
             x10 = 3;
-            owner->f234.b0 = 0;
-            if (XC4(owner) == 0) owner->progress->b4 = 0;
-        } else if (o->v24.y < gSd) {
+            owner->flags234.b0 = 0;
+            if (XC4(owner) == 0) ((Bits8 *)owner->progress)->b4 = 0;
+        } else if (o->vel.y < gSd) {
             if (!h.valid()) {
-                if (h.obj) FxHandle_play(&h, &owner->v);
+                if (h.obj) FxHandle_play(&h, &owner->pos);
             } else if (h.obj && h.valid()) {
-                FxHandle_update(&h, &owner->v);
+                FxHandle_update(&h, &owner->pos);
             }
             {
-                Owner *q = owner;
-                if (q->v24.y < 2.0f * gSe) {
+                Character *q = owner;
+                if (q->vel.y < 2.0f * gSe) {
                     unsigned char c = X34C(q) == 2 || X34C(q) == 3;
                     if (!c) {
-                        if (!q->f233.b1) Character_ApplyDamage(q, X31A(q), 0, 1);
-                        fn_80206810(owner->order_next);
+                        if (!q->flags233.b1) Character_ApplyDamage(q, X31A(q), 0, 1);
+                        fn_80206810(((void *)owner->order_next));
                     }
                 }
             }
         }
         {
-            Owner *q = owner;
-            if (XC4(q) == 0 && q->v24.y < -3.0f) q->progress->b4 = 0;
+            Character *q = owner;
+            if (XC4(q) == 0 && q->vel.y < -3.0f) ((Bits8 *)q->progress)->b4 = 0;
         }
     }
-    if (owner->f234.b0) {
-        Owner *q = owner;
-        float a = (float)atan2(q->v24.x, q->v24.z);
-        Owner *r = owner;
-        if (r->yaw != a) r->yawChanged = 1;
+    if (owner->flags234.b0) {
+        Character *q = owner;
+        float a = (float)atan2(q->vel.x, q->vel.z);
+        Character *r = owner;
+        if (r->yaw != a) r->yaw_changed = 1;
         r->yaw = a;
     }
 }
-
 
 

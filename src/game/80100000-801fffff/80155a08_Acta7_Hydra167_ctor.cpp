@@ -5,23 +5,22 @@
 #include "match/ctx.h"
 
 #include "match/G3/act.h"
-struct OwX { char p[0x54]; float x54; };
-extern "C" void Character_SetAllianceGroup(Owner *, int);
+extern "C" void Character_SetAllianceGroup(Character *, int);
 struct Acta7_Hydra167 : Activity {
     int x10; float x14, x18; u8 x1c;
     virtual void d0();
-    Acta7_Hydra167(Owner *o, u8 x);
+    Acta7_Hydra167(Character *o, u8 x);
 };
-Acta7_Hydra167::Acta7_Hydra167(Owner *o, u8 x) : Activity(o, 0xa7) {
-    o->f30c.b5 = 1;
-    o->f234.b0 = 1;
+Acta7_Hydra167::Acta7_Hydra167(Character *o, u8 x) : Activity(o, 0xa7) {
+    o->state30c.b5 = 1;
+    o->flags234.b0 = 1;
     o->hang_time = 0;
-    o->f236.b6 = 1;
+    o->flags236.b6 = 1;
     ((BF *)this)->f5 = 0;
     ((BF *)this)->f6 = 0;
     x1c = x;
     loopN(o, 0x8c, 2);
-    x14 = ((OwX *)o)->x54;
+    x14 = ((Character *)o)->scale;
     x18 = 0.0f;
     Character_SetAllianceGroup(o, 0x12);
 }

@@ -5,27 +5,26 @@
 #include "match/ctx.h"
 
 #include "match/G3/act.h"
-struct OwX { char p[0x34c]; int x34c; };
 struct Act9d_Hydra157 : Activity {
     V4 v;
     virtual void d0();
-    Act9d_Hydra157(Owner *o);
+    Act9d_Hydra157(Character *o);
 };
-Act9d_Hydra157::Act9d_Hydra157(Owner *o) : Activity(o, 0x9d) {
-    o->f30c.b0 = 1;
-    o->f308.b2 = 0;
+Act9d_Hydra157::Act9d_Hydra157(Character *o) : Activity(o, 0x9d) {
+    o->state30c.b0 = 1;
+    o->flags308.b2 = 0;
     ((BF *)this)->f5 = 0;
     ((BF *)this)->f6 = 0;
-    o->f234.b0 = 1;
+    o->flags234.b0 = 1;
     o->hang_time = 0;
-    o->f236.b6 = 1;
-    o->f233.b7 = 1;
-    if (o->state != 0xb6) loopN(o, 0xb6, 2);
+    o->flags236.b6 = 1;
+    o->flags233.b7 = 1;
+    if (o->anim.clip_id != 0xb6) loopN(o, 0xb6, 2);
     float d = -40.0f;
-    v.x = o->v.x;
-    v.y = o->v.y;
-    v.z = o->v.z;
-    v.w = o->v.w;
+    v.x = o->pos.x;
+    v.y = o->pos.y;
+    v.z = o->pos.z;
+    v.w = o->pos.w;
     v.y = v.y + d;
-    ((OwX *)o)->x34c = 2;
+    ((Character *)o)->health.mode = 2;
 }

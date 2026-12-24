@@ -22,9 +22,9 @@ struct AnimPlayer {
     ClipTable *table;
     char pac[0xb4 - 0xac];
     int frame;
-    f32 time, speed, loop_start, loop_duration;
+    f32 time, speed, loop_start, loop_length;
     int loop_end_frame, clip_id;
-    u8 looping : 1, : 7;
+    struct { u8 b0 : 1, : 7; } flags;
     char pd1[0xe0 - 0xd1];
 };
 struct Fighter : AimOwner {

@@ -5,7 +5,7 @@
 #include "match/G2/act3.h"
 struct A1 : Activity { A1(); };
 extern "C" void fn_80154124(A1 *a) {
-    Owner *o = a->owner;
-    if (o->state == 0xb6) loop(o, 0xe6);
+    Character *o = a->owner;
+    if (o->anim.clip_id == 0xb6) loop(o, 0xe6);
     else rewind(o);
 }

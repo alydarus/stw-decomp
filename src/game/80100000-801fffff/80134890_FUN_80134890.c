@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/steering_helper.h"
 void fn_80134890(SteeringHelper *s) {
-    AIChar *owner;
+    Character *owner;
 
     owner = s->owner;
     owner->health.flags42.b2 = 1;

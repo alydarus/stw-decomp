@@ -3,19 +3,20 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void Character_TakeOutBow(Owner *);
-extern "C" void Character_SetHeldMissile(Owner *, int);
+struct PowerGuard { char p0[0x1d]; unsigned char guard; };    /* PowerState +0x1d (power_state.h) */
+extern "C" void Character_TakeOutBow(Character *);
+extern "C" void Character_SetHeldMissile(Character *, int);
 extern "C" void Activity_BowStance_AnimEnded(Activity *a) {
-    Owner *o = a->owner;
-    switch (o->state) {
+    Character *o = a->owner;
+    switch (o->anim.clip_id) {
     case 0x6b:
         loop(o, 0x6c);
         Character_TakeOutBow(a->owner);
-        if (a->owner->xc0->b1d) Character_SetHeldMissile(a->owner, 0x100);
+        if (((PowerGuard *)((struct C0 *)a->owner->power))->guard) Character_SetHeldMissile(a->owner, 0x100);
         else Character_SetHeldMissile(a->owner, 8);
-        a->owner->xbc->b1 = 1;
-        a->bf().b1 = 1;
-        a->bf().b2 = 1;
+        ((Bits8 *)a->owner->progress)->b1 = 1;
+        a->byte().hi.b1 = 1;
+        a->byte().hi.b2 = 1;
         break;
     case 0x6c: rewind(o); break;
     }

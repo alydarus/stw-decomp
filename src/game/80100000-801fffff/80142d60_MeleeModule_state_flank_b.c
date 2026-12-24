@@ -11,7 +11,7 @@ s32 fn_80142d60(MeleeModule *m) {
         m->attack_timer = 0.0f;
     }
     if (m->attack_timer <= m->x48) {
-        if (m->base.target->state30c.b3 && !m->base.host->health.stats->flags_79.b3) {
+        if (m->base.target->state30c.b3 && !m->base.host->health.stats->flags79.b3) {
             go = 0;
         } else {
             go = 1;

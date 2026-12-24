@@ -7,8 +7,8 @@ void Charge_init(Charge *charge) {
 
     charge->group = -1;
     two = 2.0f;
-    charge->x8 = charge->owner->xa8;
-    charge->saved_hitbox = charge->owner->skeleton->hitbox_cfg[4];
+    charge->x8 = charge->owner->radius;
+    charge->saved_hitbox = charge->owner->anim.skeleton->hitbox_cfg[4];
     charge->owner->health.hit_count = 0;
     charge->time = 0.0f;
     charge->flags.b1 = 1;

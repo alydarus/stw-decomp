@@ -13,29 +13,23 @@
 #include "match/ctx.h"
 
 #include "include/anim_player.h"
+#include "include/shared/character.h"
 
-struct Actor {
-    char p0[0xe0];
-    ActorAnimView anim;
-};
 
 struct Task {
-    u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1;
-    char p1[3];
-    Actor *actor;
-    char p8[8];
+    ActivityData base;
     int state;
 };
 
 extern "C" {
-void ActorAnimView_CaptureBlendPose(ActorAnimView *);
-void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void Activity_8031C08C_Resume(Task *t);
 }
 
 #include "include/anim_play.h"
 
-static inline int clip_of(const Actor *a)
+static inline int clip_of(const Character *a)
 {
     return a->anim.clip_id;
 }
@@ -43,19 +37,19 @@ static inline int clip_of(const Actor *a)
 void Activity_8031C08C_Resume(Task *t)
 {
     t->state = 3;
-    Actor *a = t->actor;
+    Character *a = t->base.owner;
     if (a->anim.clip_id <= 0x24 && a->anim.clip_id > 0xa) {
         if (a->anim.clip_id >= 0x20)
             play(a, 0x20, 0.0f, 1.0f, 1);
         else
             play(a, 0, 0.0f, 1.0f, 1);
-        t->f2 = 1;
-        t->f1 = 1;
+        t->base.flags.byte.hi.b2 = 1;
+        t->base.flags.byte.hi.b1 = 1;
     } else if (clip_of(a) >= 0x11e && clip_of(a) <= 0x142) {
         play(a, 0, 0.0f, 1.0f, 1);
-        t->f2 = 1;
-        t->f1 = 1;
+        t->base.flags.byte.hi.b2 = 1;
+        t->base.flags.byte.hi.b1 = 1;
     } else {
-        play(a, t->actor->anim.clip_id, t->actor->anim.time, 1.0f, 0);
+        play(a, t->base.owner->anim.clip_id, t->base.owner->anim.time, 1.0f, 0);
     }
 }

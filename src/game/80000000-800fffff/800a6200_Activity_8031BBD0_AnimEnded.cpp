@@ -3,14 +3,15 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void Release__8AnimHoldFP9Character(void *, Owner *);
+extern "C" void Release__8AnimHoldFP9Character(void *, Character *);
 struct Activity_8031BBD0 : Activity {
+    virtual ~Activity_8031BBD0();
     int x10;
     void AnimEnded();
 };
 void Activity_8031BBD0::AnimEnded() {
-    Owner *o = owner;
-    switch (o->state) {
+    Character *o = owner;
+    switch (o->anim.clip_id) {
     case 0xdd:
         loop(o, 0xde);
         Release__8AnimHoldFP9Character(&x10, owner);
@@ -20,8 +21,8 @@ void Activity_8031BBD0::AnimEnded() {
         break;
     case 0xdb:
         loop(o, 0xdc);
-        bf().b1 = 1;
-        bf().b2 = 1;
+        byte().hi.b1 = 1;
+        byte().hi.b2 = 1;
         break;
     case 0xd8: case 0xd9: case 0xda: case 0xdc:
         rewind(o);

@@ -12,6 +12,8 @@ struct V4 {
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
     V4 operator*(f32 s) const { return V4(x * s, y * s, z * s); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Mtx44 {
     f32 m[4][4];
     V4 operator*(const V4 &v) const {
@@ -20,7 +22,6 @@ struct Mtx44 {
                   m[2][3] + (v.x * m[2][0] + v.y * m[2][1] + v.z * m[2][2]));
     }
 };
-struct Character { char p0[0x188]; struct Skeleton *skeleton; Mtx44 *bone_matrices; };
 extern "C" Mtx44 D_803d67d8;
 /* the matrix of a bone, as in 802035cc */
 static inline Mtx44 *bone_mtx(struct Skeleton *sk, Character *c, int v) {
@@ -31,14 +32,14 @@ static inline Mtx44 *bone_mtx(struct Skeleton *sk, Character *c, int v) {
     k = id;
     if (id < 0x23) k = sk->bone_map[id];
     if (k >= sk->bone_count) k = sk->bone_map[0];
-    return &c->bone_matrices[k];
+    return &((Mtx44 *)c->anim.bone_matrices)[k];
 }
 struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; char p50[4]; };
 /* the swarm of 80203d30: eight offsets, then where they are now (class table 803376cc) */
 struct Swarm { int x0; Character *owner; V4 offset[8]; char p88[0x80]; V4 place[8]; };
 extern "C" int fn_80203af8(Swarm *self, Bolt *bolts, u8 count) {
     Character *owner = self->owner;
-    struct Skeleton *skeleton = owner->skeleton;
+    struct Skeleton *skeleton = owner->anim.skeleton;
     Mtx44 *bone = bone_mtx(skeleton, owner, 6);
     for (int i = 0; i < count; i++) {
         bolts[i].frames++;

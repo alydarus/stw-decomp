@@ -4,38 +4,29 @@
  * The result of s36 is a position, with y at +4 (8008b2ac / 8008b358). The callers forward both position pointers to 8008bcd8 (8008ae08 / 8008b060); it reads xyz. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 
-struct Object801d7e2c : VO {
+struct Ladder : VO {
     char pad4[0x9c - 4];
     void *x9c;
     void *xa0;
 };
 
 /* bit fields named by their GC mask */
-struct E8008b24c {
-    char pad0[0x564];
-    Object801d7e2c *x564;
-    char pad568[4];
-    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
-};
 
-struct O8008b24c {
-    char pad0[0x90];
-    E8008b24c *x90;
-};
 
-extern "C" s32 Ent_LADDER_get_there_node(Object801d7e2c *v);
-extern "C" s32 Ent_LADDER_get_back_node(Object801d7e2c *v);
+extern "C" s32 Ent_LADDER_get_there_node(Ladder *v);
+extern "C" s32 Ent_LADDER_get_back_node(Ladder *v);
 
-static inline u8 x564_live(E8008b24c *e) {
-    return e->x564 && !e->m20;
+static inline u8 x564_live(Character *e) {
+    return e->ladder && !e->flags56c.b2;
 }
 
-extern "C" int Path_GetLadderGoalNode(const O8008b24c *o, const Vec3 *pt, const Vec3 *other, u32 *out) {
-    E8008b24c *e = o->x90;
+extern "C" int Path_GetLadderGoalNode(const PathBody *o, const Vec3 *pt, const Vec3 *other, u32 *out) {
+    Character *e = o->target;
     if (e && x564_live(e)) {
-        Object801d7e2c *v = e->x564;
+        Ladder *v = e->ladder;
         if (pt->y < reinterpret_cast<const Vec3 *>(v->s36())->y)
             *out = Ent_LADDER_get_there_node(v);
         else

@@ -4,14 +4,14 @@
 void fn_80137688(TacticalModule *);
 
 void fn_801369f4(TacticalModule *m) {
-    AIChar *host;
+    Character *host;
 
     fn_80137688(m);
     if (m->base.manager->battle_mode_a == 1) {
         host = m->base.host;
-        m->goal_offset[0] = host->pos_x;
-        m->goal_offset[1] = host->pos_y;
-        m->goal_offset[2] = host->pos_z;
-        m->goal_offset[3] = host->pos_w;
+        m->goal_offset[0] = host->pos.x;
+        m->goal_offset[1] = host->pos.y;
+        m->goal_offset[2] = host->pos.z;
+        m->goal_offset[3] = host->pos.w;
     }
 }

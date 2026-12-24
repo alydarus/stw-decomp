@@ -8,14 +8,14 @@ typedef struct D { float now; float step; char p[8]; } D;
 extern PowerTask D_803cc540;
 extern D D_80360434;
 extern char sda_m6630[8];
-extern void CombatManager_PostAttacked(CombatManager *, AIChar *);
+extern void CombatManager_PostAttacked(CombatManager *, Character *);
 extern void fn_8012d4b4(PowerBlockModule *);
 extern float Rng_float(void *);
 extern void Stop__11BlockModuleFv(PowerBlockModule *);
 void HeroBlockModule_update(PowerBlockModule *m) {
-    AIChar *target = m->block.base.navigator->target;
+    Character *target = m->block.base.navigator->target;
     u8 near;
-    if (target != 0 && target->activity.id == 0xce) {
+    if (target != 0 && target->activity.data.id == 0xce) {
         if (!m->activity_ce_seen) {
             CombatManager_PostAttacked(m->block.base.manager, target);
             m->activity_ce_seen = 1;
@@ -26,7 +26,7 @@ void HeroBlockModule_update(PowerBlockModule *m) {
     fn_8012d4b4(m);
     if (!D_803cc540.flags.b4) return;
     if (m->block.attacker == 0) {
-        AIChar *t = m->block.base.navigator->target;
+        Character *t = m->block.base.navigator->target;
         if (t == 0) return;
         m->block.attacker = t;
         if (t) m->block.attacker_uid = t->uid;
@@ -34,7 +34,7 @@ void HeroBlockModule_update(PowerBlockModule *m) {
     if (m->block.attacker->power == 0) return;
     near = D_803cc540.flags.b2;
     if (m->block.base.priority < 0x1e) {
-        AIChar *host = m->block.base.host;
+        Character *host = m->block.base.host;
         u32 many = (u32)(2 - host->incoming) >> 31;
         if ((near || many) && host->health.dist_sq < 16.0f) {
             m->block.flags74.b3 = 1;

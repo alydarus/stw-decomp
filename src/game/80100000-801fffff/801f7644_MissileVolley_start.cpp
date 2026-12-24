@@ -11,8 +11,6 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-#include "include/health_generated.h"
-#include "include/character_generated.h"
 
 struct V4 {
     f32 x;
@@ -22,10 +20,9 @@ struct V4 {
     V4() {}
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct M44 {
-    f32 m[4][4];
-};
 
 extern "C" M44 D_803d593c;
 
@@ -39,8 +36,8 @@ static inline u8 map_bone(const Skeleton *s, s8 i)
 
 static inline M44 *bone_mtx_801f7644(Character *c, int bone)
 {
-    if (!c->skeleton) return &D_803d593c;
-    return &((M44 *)c->bone_matrices)[map_bone(c->skeleton, bone)];
+    if (!c->anim.skeleton) return &D_803d593c;
+    return &((M44 *)((void *)c->anim.bone_matrices))[map_bone(c->anim.skeleton, bone)];
 }
 
 struct Throw {

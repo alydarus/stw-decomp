@@ -26,6 +26,8 @@ struct V4 {
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
     f32 magXZ2() const { return x * x + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct Bits74 {
     u8 : 5;
@@ -34,14 +36,10 @@ struct Bits74 {
     u8 b0 : 1;
 };
 
-struct Char_80144774 {
-    u8 pad0[0x14];
-    V4 pos;
-};
 
 struct T_80144774 {
     u8 pad0[0x24];
-    Char_80144774 *x24;
+    Character *x24;
     u8 pad28[0x2c - 0x28];
     void *x2c;
     u8 pad30[0x54 - 0x30];

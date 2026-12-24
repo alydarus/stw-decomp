@@ -8,61 +8,22 @@
      derives from Class_v80316cf0 instead of declaring its own slot list. */
 /* E is the Burn and T the Burns of 801bda40 / 801bde3c (170 entries, then count). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 #include "include/gc_types.h"
 #include "include/entity_iface_803145bc.h"
 
-struct C;
+struct Character;
 struct T_801bcfd4_4;
 
 /* MSB-first byte flags (bit 0 = 0x80) */
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 
 /* E+0x1a: the high nibble is a counter. */
 struct Bits1a { u8 count : 4, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 
-struct S_310 {
-    char x0[0x77];
-    unsigned char : 2;
-    unsigned char explosive : 2;   /* BS_EXPLOSIVE = +0x77 mask 0x30 */
-    unsigned char : 4;
-    char x78[2];
-    Bits x7a;
-};
 
 /* C+0x24c, 0xa8 bytes; callees 8001f000, 800217fc, 80021794 take its address */
-struct S_24c {
-    unsigned char : 1;
-    unsigned char b1 : 1;
-    unsigned char : 2;
-    unsigned char b4 : 1;
-    unsigned char : 3;
-    unsigned char : 3;
-    unsigned char b11 : 1;
-    unsigned char : 4;
-    char x2[6];
-    int x8;
-    char xc[0xa8 - 0xc];
-};
 
-struct C : Class_v80316cf0 {
-    Vec4 pos;
-    char x24[0x233 - 0x24];
-    Bits flags233, flags234;
-    char x235[4];
-    unsigned char : 6;
-    unsigned char x239b6 : 1;
-    unsigned char : 1;
-    char x23a[0x24c - 0x23a];
-    S_24c activity;
-    char x2f4[0x30c - 0x2f4];
-    Bits state30c;
-    char x30d[3];
-    S_310 *stats;
-    char x314[0x34c - 0x314];
-    int battle_mode;
-    char x350[0x5d0 - 0x350];
-    Bits flags5d0;
-};
 
 /* E+0x20, read by 8018072c at +0, +4, +8, +0xc */
 struct H {
@@ -73,7 +34,7 @@ struct H {
 
 /* 0x30-byte entries copied by 801bd728 */
 struct E {
-    C *a;
+    Character *a;
     T_801bcfd4_4 *b;
     float start, end, lit;
     int sound;
@@ -110,17 +71,17 @@ extern T0 D_80360434;  /* Same time fields as FUN_80240d68. */
 extern S_m69c0 *sda_m69c0;
 void Burns_StopBurningEffects(T *, E *);
 void Burns_RemoveAt(T *, int *);
-int fn_80275374(S_134 *, int, float, C *, void *);
-void Activities_StartDodge(S_24c *, int, int, int, int);
-void Activities_StartExplosiveDeath(S_24c *, int, int, int);
-void Activities_StartBurningRun(S_24c *, int);
-void Character_TakeBurnDamage(C *, short, T_801bcfd4_4 *, unsigned char);
+int fn_80275374(S_134 *, int, float, Character *, void *);
+void Activities_StartDodge(ActivityData *, int, int, int, int);
+void Activities_StartExplosiveDeath(ActivityData *, int, int, int);
+void Activities_StartBurningRun(ActivityData *, int);
+void Character_TakeBurnDamage(Character *, short, T_801bcfd4_4 *, unsigned char);
 void FxHandle_update(H *, const Vec4 *);
 }
 
 extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
 {
-    if (e->end < D_80360434.x0 || !e->a->x239b6) {
+    if (e->end < D_80360434.x0 || !e->a->flags239.b6) {
         Burns_StopBurningEffects(t, e);
         Burns_RemoveAt(t, &idx);
         return 0;
@@ -148,31 +109,31 @@ extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
         --t->silent;
     }
 
-    C *a;
+    Character *a;
     if (e->flags.b5 && !(a = e->a)->flags233.b1) {
-        if (e->flags.b4 && a->stats->x7a.b2
+        if (e->flags.b4 && a->health.stats->flags7a.b2
             && !a->state30c.b0 && !a->flags234.b0 && !a->state30c.b2) {
-            a->activity.b1 = 1;
-            a->activity.b4 = 1;
-            a->activity.b11 = 1;
-            Activities_StartDodge(&e->a->activity, 2, 0, 0, 1);
+            a->activity.data.flags.half.f1 = 1;
+            a->activity.data.flags.half.f4 = 1;
+            a->activity.data.flags.half.f11 = 1;
+            Activities_StartDodge(&e->a->activity.data, 2, 0, 0, 1);
         } else {
-            if (!a->vf0b8()) {
+            if (!((Class_v80316cf0 *)a)->vf0b8()) {
                 a = e->a;
-                const bool skip = a->flags5d0.b3 || a->battle_mode == 2 || a->battle_mode == 3;
-                if (!skip && !a->stats->x7a.b2 && !a->state30c.b0 && !a->flags234.b0) {
-                    if (a->stats->explosive) {
-                        if (a->activity.x8 != 0xbf) {
-                            a->activity.b1 = 1;
-                            a->activity.b4 = 1;
-                            a->activity.b11 = 1;
-                            Activities_StartExplosiveDeath(&e->a->activity, 0, 0, 0);
+                const bool skip = a->flags5d0.b3 || a->health.mode == 2 || a->health.mode == 3;
+                if (!skip && !a->health.stats->flags7a.b2 && !a->state30c.b0 && !a->flags234.b0) {
+                    if ((WHOLE_BYTE(a->health.stats->flags77) >> 4 & 0x3)) {
+                        if (a->activity.data.id != 0xbf) {
+                            a->activity.data.flags.half.f1 = 1;
+                            a->activity.data.flags.half.f4 = 1;
+                            a->activity.data.flags.half.f11 = 1;
+                            Activities_StartExplosiveDeath(&e->a->activity.data, 0, 0, 0);
                         }
-                    } else if (e->flags.b4 && a->activity.x8 != 0xbe) {
-                        a->activity.b1 = 1;
-                        a->activity.b4 = 1;
-                        a->activity.b11 = 1;
-                        Activities_StartBurningRun(&e->a->activity, 0);
+                    } else if (e->flags.b4 && a->activity.data.id != 0xbe) {
+                        a->activity.data.flags.half.f1 = 1;
+                        a->activity.data.flags.half.f4 = 1;
+                        a->activity.data.flags.half.f11 = 1;
+                        Activities_StartBurningRun(&e->a->activity.data, 0);
                     }
                 }
             }
@@ -196,7 +157,7 @@ extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
     }
 
     if (e->flame.x4) {
-        FxHandle_update(&e->flame, &e->a->pos);
+        FxHandle_update(&e->flame, &(*(Vec4 *)&e->a->pos));
     }
     return 1;
 }

@@ -4,32 +4,32 @@
 
 #include "match/G2/act3.h"
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
-static inline void playS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
-    o->state = st;
-    o->t1 = 0.0f;
-    o->t2 = 1.0f + sp;
-    o->n = (int)(o->t1 / 0.05f);
-    o->f1b0.b0 = 0;
-    MatrixBlock_StartClip(&o->tm, &o->tm);
+static inline void playS(Character *o, int st, float sp) {
+    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = 0.0f;
+    o->anim.speed = 1.0f + sp;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
+    o->anim.flags.b0 = 0;
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
-struct OwnerX { char p[0x34c]; int x34c; };
-extern "C" void Character_SetAllianceGroup(Owner *, int);
+extern "C" void Character_SetAllianceGroup(Character *, int);
 struct Der_80323a10 : Activity {    /* base destructor called at 801539fc+0x12c: 80022bbc __dt__8ActivityFv */
+    virtual void Update(); virtual void AnimEnded();
     virtual ~Der_80323a10() {
         {
-            Owner *o = owner;
-            o->f233.b6 = 1;
-            o->f233.b7 = 0;
+            Character *o = owner;
+            o->flags233.b6 = 1;
+            o->flags233.b7 = 0;
         }
         ((BF *)this)->f5 = 1;
         ((BF *)this)->f6 = 1;
-        ((OwnerX *)owner)->x34c = 0;
-        owner->f233.b2 = 0;
+        ((Character *)owner)->health.mode = 0;
+        owner->flags233.b2 = 0;
         float s = 0.2f * Rng_float(&gRnd);
         s = 0.2f * Rng_float(&gRnd) - s;
         int st = Rng_int(&gRnd, 2) + 0x7a;
-        Owner *o = owner;
+        Character *o = owner;
         playS(o, st, s);
         Character_SetAllianceGroup(owner, 9);
     }

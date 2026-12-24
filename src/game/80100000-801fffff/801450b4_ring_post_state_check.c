@@ -10,9 +10,9 @@ s32 fn_80142738(MeleeModule *, s32);
 s32 fn_80143e74(MeleeModule *, s32);
 s32 fn_801450b4(MeleeModule *p) {
     CombatManager *c; struct Ring *r_; struct Slot *s; s8 i_; s8 st_; s32 k_;
-    AIChar *o = p->base.target;
+    Character *o = p->base.target;
     if (o->flags234.b1) {
-        if (o->char_type == CT_ROMAN_ZOMBIE_WARRIOR && ((Skeleton138 *)p->base.host->skeleton)->x138 != 0) {
+        if (o->char_type == CT_ROMAN_ZOMBIE_WARRIOR && ((Skeleton138 *)p->base.host->anim.skeleton)->x138 != 0) {
             c = p->base.manager;
             r_ = (struct Ring *)((char *)c + 8);
             RING_POST((char *)c, 0x40, D_802FBAC8 + 0x172, s)

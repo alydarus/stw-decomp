@@ -11,42 +11,41 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-struct Entity { char p0[6]; unsigned short uid; };
 struct Rig { char p0[0xc]; RA *anims[0x184]; };     /* skeleton_generated.h */
 struct Actb8_Thrown : Activity {
-    char p10[0x10]; Owner *x20; int x24; float x28; int x2c; unsigned char x30, x31;
-    Actb8_Thrown(Owner *o, Owner *t, unsigned char f, int st);
+    char p10[0x10]; Character *x20; int x24; float x28; int x2c; unsigned char x30, x31;
+    Actb8_Thrown(Character *o, Character *t, unsigned char f, int st);
     virtual void d0();
 };
-Actb8_Thrown::Actb8_Thrown(Owner *o, Owner *t, unsigned char f, int st) : Activity(o, 0xb8) {
+Actb8_Thrown::Actb8_Thrown(Character *o, Character *t, unsigned char f, int st) : Activity(o, 0xb8) {
     x20 = 0;
-    owner->f30c.b0 = 1;
-    owner->f308.b2 = 0;
+    owner->state30c.b0 = 1;
+    owner->flags308.b2 = 0;
     f2 = 0;
     f1 = 0;
-    owner->f236.b2 = 0;
-    owner->f236.b5 = 0;
+    owner->flags236.b2 = 0;
+    owner->flags236.b5 = 0;
     x20 = t;
     if (t) x24 = ((Entity *)t)->uid;
     x31 = f;
     if (t->char_type == 0x34) x28 = 3.1415927f;
     else x28 = 0.0f;
     if (f) {
-        RA **anims = ((Rig *)x20->skeleton)->anims;
-        x30 = anims[x20->state]->weapon;
-        owner->f233.b6 = 0;
-        owner->f233.b7 = 0;
+        RA **anims = ((Rig *)((char *)x20->anim.skeleton))->anims;
+        x30 = anims[x20->anim.clip_id]->weapon;
+        owner->flags233.b6 = 0;
+        owner->flags233.b7 = 0;
         f4 = 0;
-        { Owner *w = owner; w->f234.b0 = 1; w->hang_time = 0; }
+        { Character *w = owner; w->flags234.b0 = 1; w->hang_time = 0; }
         loopS(owner, st, 1.0f);
         x2c = 1;
         {
             float a = wrap(x28 + x20->yaw, 6.2831855f);
-            Owner *w = owner;
-            if (w->yaw != a) w->yawChanged = 1;
+            Character *w = owner;
+            if (w->yaw != a) w->yaw_changed = 1;
             w->yaw = a;
         }
-        owner->f5d0.b3 = 1;
+        owner->flags5d0.b3 = 1;
     } else {
         loopS(owner, st, 1.0f);
         x2c = 0;

@@ -5,9 +5,9 @@
  * to 801da984 and starts clip 0x180 + slot;
  * the callback also sets load_done after the last part, and finish then sends the next update to 801da75c. */
 typedef struct Actbc {
-    AIBits x0;
+    Bits8 x0;
     u8 x1[3];
-    AIChar *owner;
+    Character *owner;
     u8 x8[8];
     s32 slot;
     s32 x14;
@@ -26,7 +26,7 @@ void Activity_80331608_start_chunk(Actbc *);
 void Stop__17Activity_80331608Fv(Actbc *);
 int FileStream_ReadNext(s32, u8 *, s32, void (*)(void), Actbc *, s32, s32);
 void Activity_80331608_AnimEnded(Actbc *p) {
-    AIChar *q;
+    Character *q;
     s32 base;
     s32 clip;
     if (p->finish == 0) {
@@ -41,17 +41,17 @@ void Activity_80331608_AnimEnded(Actbc *p) {
             Activity_80331608_start_chunk(p);
             q = p->owner;
             clip = p->slot + 0x180;
-            if (q->anim_flags.b0 != 0) ActorAnimView_CaptureBlendPose(q->anim);
-            q->anim_id = clip;
-            q->anim_time = 0.0f;
-            q->anim_rate = 1.0f;
-            q->anim_frame = (s32)(q->anim_time / 0.05f);
-            q->anim_flags.b0 = 1;
-            q->anim_time_prev = q->anim_time;
-            base = q->anim_frame;
-            q->anim_frame_end = base + 2;
-            q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
-            MatrixBlock_StartClip(q->anim, q->anim);
+            if (q->anim.flags.b0 != 0) ActorAnimView_CaptureBlendPose((u8 *)&q->anim);
+            q->anim.clip_id = clip;
+            q->anim.time = 0.0f;
+            q->anim.speed = 1.0f;
+            q->anim.frame = (s32)(q->anim.time / 0.05f);
+            q->anim.flags.b0 = 1;
+            q->anim.loop_start = q->anim.time;
+            base = q->anim.frame;
+            q->anim.loop_end_frame = base + 2;
+            q->anim.loop_length = (f32)(0.05f * (f32)q->anim.loop_end_frame) - q->anim.loop_start;
+            MatrixBlock_StartClip((u8 *)&q->anim, (u8 *)&q->anim);
             if (p->load_done == 0) {
                 FileStream_ReadNext(p->file, p->data, 0x8000, Activity_80331608_on_read_done, p, 0, p->x14);
             } else {

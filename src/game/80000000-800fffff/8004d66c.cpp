@@ -95,7 +95,7 @@ static inline unsigned short ImpactFor(Character *c, unsigned short impact) {
 }
 extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short p3, int p4, int p5, unsigned char p6) {
     if (FB(self->flags233)->b40) return;
-    self->last_hitter = a;
+    self->health.last_hitter = a;
     self->last_attacker = a;
     if (a) self->last_attacker_uid = a->uid;
     bool immune = FB(self->flags5d0)->b10 || self->health.mode == 2 || self->health.mode == 4 || FB(self->flags233)->b80;
@@ -104,7 +104,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
         FB(a->flags239)->b08 = 1;
         return;
     }
-    bool front = attack_comes_from_front(self, &a->pos_x);
+    bool front = attack_comes_from_front(self, &a->pos);
     if (self->char_type == 0) ScoreCounters_AddEvent(StatsOf(self), 5);
     else if (a->char_type == 0) ScoreCounters_AddEvent(StatsOf(a), 2);
     if (FB(self->flags5d0)->b02 && (front || GuardsAllRound(self))) {
@@ -135,7 +135,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
     p[1] = 0.0f;
     p[2] = 0.0f;
     if (a->char_type == 0 || self->char_type == 0) Character_SpawnShieldSparks(self, a, 0);
-    if (a->char_type == 0 && ((int *)a->skeleton)[0x61c / 4] == 0x54) Character_SpawnHeadSparks(self, a);
+    if (a->char_type == 0 && ((int *)a->anim.skeleton)[0x61c / 4] == 0x54) Character_SpawnHeadSparks(self, a);
     fn_80159fc0(5, self);
     ShowHit(self, a);
     {

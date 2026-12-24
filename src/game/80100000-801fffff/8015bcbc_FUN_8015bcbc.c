@@ -8,13 +8,13 @@ typedef struct BossParts {
     u8 x1c[0x1c];
     u8 x38[0x1c];
     u8 x54[0x70 - 0x54];
-    AIChar *castor;
-    AIChar *pollux;
-    AIChar *elektra;
+    Character *castor;
+    Character *pollux;
+    Character *elektra;
 } BossParts;
-void fn_80204da0(void *, AIChar *);
+void fn_80204da0(void *, Character *);
 
-void fn_8015bcbc(BossParts *b, AIChar *c) {
+void fn_8015bcbc(BossParts *b, Character *c) {
     switch (c->char_type) {
     case CT_CASTOR:
         b->castor = c;

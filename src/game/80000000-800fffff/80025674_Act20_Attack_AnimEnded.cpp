@@ -11,26 +11,26 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline void playS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
-    o->state = st;
-    o->t1 = 0.0f;
-    o->t2 = sp;
-    o->n = (int)(o->t1 / 0.05f);
-    o->f1b0.b0 = 0;
-    MatrixBlock_StartClip(&o->tm, &o->tm);
+static inline void playS(Character *o, int st, float sp) {
+    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = 0.0f;
+    o->anim.speed = sp;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
+    o->anim.flags.b0 = 0;
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
-struct BattleStats { char p0[0x2c]; float attack_speed; };     /* battlestats_generated.h ATTACK_SPEED */
 struct Act20_Attack : Activity {
-    char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; B8 x70; char p71[3]; int x74;
+    virtual ~Act20_Attack();
+    char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; Bits8 x70; char p71[3]; int x74;
     int pick(int b);
     void quit() {
-        bf().b2 = 1;
-        bf().b1 = 1;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
         ((H16 *)this)->h6 = 8;
         {
-            Owner *q = owner;
-            q->f5d0.b7 = q->f5d0.b5 = q->f5d0.b6 = 0;
+            Character *q = owner;
+            q->flags5d0.b7 = q->flags5d0.b5 = q->flags5d0.b6 = 0;
         }
         x74 = 0;
         owner->phys_enabled = 1;
@@ -38,8 +38,8 @@ struct Act20_Attack : Activity {
     void AnimEnded();
 };
 void Act20_Attack::AnimEnded() {
-    Owner *o = owner;
-    switch (o->state) {
+    Character *o = owner;
+    switch (o->anim.clip_id) {
     case 0x31: case 0x32: case 0x33: case 0x34: case 0x35: case 0x36: case 0x37: case 0x38:
     case 0x39: case 0x3a: case 0x3b: case 0x3c: case 0x3d: case 0x3e: case 0x3f: case 0x40: case 0x41:
     case 0x48:
@@ -48,8 +48,8 @@ void Act20_Attack::AnimEnded() {
     case 0x5d: case 0x5e: case 0x5f: case 0x60: case 0x61: {
         int st = pick(x70.b0);
         if (st != 0x184) {
-            Owner *p = owner;
-            playS(p, st, ((BattleStats *)p->stats)->attack_speed);
+            Character *p = owner;
+            playS(p, st, ((BattleStats *)p->health.stats)->attack_speed);
             ((H16 *)this)->h6 = 2;
             x70.b0 = 0;
             x34 = 0;
@@ -63,7 +63,7 @@ void Act20_Attack::AnimEnded() {
     case 0x49:
         if (XC4(o) != 0) {
             float n = wrap(3.1415927f + o->yaw, 6.2831855f);
-            if (o->yaw != n) o->yawChanged = 1;
+            if (o->yaw != n) o->yaw_changed = 1;
             o->yaw = n;
             play(owner, 0x1a);
         }
@@ -71,11 +71,11 @@ void Act20_Attack::AnimEnded() {
         break;
     case 0x75: {
         loop(o, 0x1a);
-        Owner *q = owner;
-        q->f5d0.b7 = q->f5d0.b5 = q->f5d0.b6 = 0;
+        Character *q = owner;
+        q->flags5d0.b7 = q->flags5d0.b5 = q->flags5d0.b6 = 0;
         x74 = 0;
-        bf().b2 = 1;
-        bf().b1 = 1;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
         ((H16 *)this)->h6 = 8;
         owner->phys_enabled = 1;
         rewind(owner);

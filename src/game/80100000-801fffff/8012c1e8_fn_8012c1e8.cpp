@@ -17,63 +17,33 @@
  * Rng_float/Rng_int take the generator's address in r3 (8015e8dc, 80206100/80206120 forward it). */
 /* Review (GPT-6.2 Astra): GC 80022228/58 forward the target pointer. 80022180/800221e0/80022250 read activity+0x80. The signed rate is the shared BattleStats byte +0x6a (extsb at 8012c3f8). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 typedef unsigned char uchar;
 typedef unsigned short ushort;
-#include "include/battlestats_generated.h"
 
-struct Bits {
-    u8 m80 : 1;
-    u8 m40 : 1;
-    u8 m20 : 1;
-    u8 m10 : 1;
-    u8 m08 : 1;
-    u8 m04 : 1;
-    u8 m02 : 1;
-    u8 m01 : 1;
-};
 
 struct Character;
-struct Activity {
-    Bits x0;
-    u8 x1[7];
-    int x8;
-    u8 xc[0x74];
-
-    Character *owner80;
-
-    int state() const { return x8; }
+/* functions of this file on the shared ActivitySlot */
+struct ActivitySlotFns : ActivitySlot {
+    int state() const { return data.id; }
 };
 
-struct Health {
-    BattleStats *stats;
-    u8 x4[0x3e];
-    Bits flags42;
-    u8 x43[2];
-    s8 x45;
-    bool m40_and_m20() const { return flags42.m40 && flags42.m20; }
+/* functions of this file on the shared Health */
+struct HealthFns : Health {
+    bool m40_and_m20() const { return flags42.b1 && flags42.b2; }
 };
 
-struct Character {
-    u8 x0[6];
-    u16 uid;
-    u8 x8[0x244];
-    Activity activity;
-    u8 x2d0[0x40];
-    Health health;
-    u8 x358[0x268];
-    Character *x5c0;
-    int x5c4;
-    u8 x5c8[8];
-    Bits flags5d0;
-    u8 tail[0xea0 - 0x5d1];
-    bool m20_or_m40() const { return activity.x0.m20 || activity.x0.m40; }
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
+    bool m20_or_m40() const { return activity.data.flags.half.f2 || activity.data.flags.half.f1; }
     void set_x5c0(Character *c)
     {
-        flags5d0.m80 = 1;
-        x5c0 = c;
+        flags5d0.b0 = 1;
+        aim_target = c;
         if (c)
-            x5c4 = c->uid;
+            aim_target_uid = c->uid;
     }
 };
 
@@ -83,9 +53,9 @@ extern f32 sda_m8000;
 f32 Rng_float(int *rng);
 int Rng_int(int *rng, int max);
 u8 fn_8012bb0c(Character *self, const Character *target);
-void Activities_StartArcherStand(struct Activity *a);
-void Activities_StartArcherAim(Activity *a);
-void Activities_StartArcherFire(Activity *a, Character *target, f32 t);
+void Activities_StartArcherStand(struct ActivitySlot *a);
+void Activities_StartArcherAim(ActivitySlot *a);
+void Activities_StartArcherFire(ActivitySlot *a, Character *target, f32 t);
 }
 
 struct T_8012c1e8 {
@@ -100,7 +70,7 @@ struct T_8012c1e8 {
     {
         if (!x15) {
             if (target) {
-                f32 v = target->health.x45;
+                f32 v = target->health.shooter_count;
                 if (v > 9.0f)
                     v = 9.0f;
                 shotTime = v * v * Rng_float(&sda_m6630) / 25.0f;
@@ -124,17 +94,17 @@ struct T_8012c1e8 {
 extern "C" u8 fn_8012c1e8(T_8012c1e8 *t, u8 flag)
 {
     if (t->target != 0) {
-        t->owner->set_x5c0(t->target);
-        switch (t->owner->activity.state()) {
+        ((CharacterFns *)t->owner)->set_x5c0(t->target);
+        switch (((const ActivitySlotFns &)t->owner->activity).state()) {
         case 0x5a:
-            if (t->target->health.m40_and_m20() && (!flag || fn_8012bb0c(t->owner, t->target))) {
+            if (((const HealthFns &)t->target->health).m40_and_m20() && (!flag || fn_8012bb0c(t->owner, t->target))) {
                 Activities_StartArcherAim(&t->owner->activity);
                 break;
             }
             return 0;
         case 0x5b:
-            if (t->owner->m20_or_m40() && ((t->timer != 0 && *t->timer <= 1.0f) || (t->timer == 0 && t->shots == 0))) {
-                if (!t->target->health.m40_and_m20()) {
+            if (((const CharacterFns *)t->owner)->m20_or_m40() && ((t->timer != 0 && *t->timer <= 1.0f) || (t->timer == 0 && t->shots == 0))) {
+                if (!((const HealthFns &)t->target->health).m40_and_m20()) {
                     Activities_StartArcherStand(&t->owner->activity);
                 } else if (fn_8012bb0c(t->owner, t->target)) {
                     Activities_StartArcherFire(&t->owner->activity, t->target, t->update_shot_time());

@@ -13,31 +13,31 @@ extern char D_80448bc0[];
 extern char D_80302cc0[];   /* this unit's string table */
 extern int sda_m6630;
 f32 Rng_float(int *);
-void Activities_StartPowerAttackRadialSpear(AIActivity *);
-void Activities_StartPowerAttackCentered(AIActivity *, AIChar *);
+void Activities_StartPowerAttackRadialSpear(ActivityData *);
+void Activities_StartPowerAttackCentered(ActivityData *, Character *);
 void fn_802556a0(void *, int);
 }
 #define MSG_RING_FULL &D_80302cc0[0x172]
 #include "match/message_ring.h"
-static inline u8 IsEnding(AIChar *c) {
+static inline u8 IsEnding(Character *c) {
     u8 r = 1;
-    if (!c->activity.flags.b2) {
-        if (!c->activity.flags.b1) r = 0;
+    if (!c->activity.data.flags.half.f2) {
+        if (!c->activity.data.flags.half.f1) r = 0;
     }
     return r;
 }
-static inline int MaxHealth(const AIChar *c) { return c->health.stats->max_health; }    /* also inline in 801e0480 */
+static inline int MaxHealth(const Character *c) { return c->health.stats->max_health; }    /* also inline in 801e0480 */
 extern "C" void PowerSpecialModule_act(PowerSpecialModule *m) {
     if (!IsEnding(m->base.manager->owner)) return;
     if (!D_803cc540.flags.b0) return;
     if (m->base.target->flags234.b0) return;
     if (!m->uses_left && Rng_float(&sda_m6630) < 0.5f && m->base.host->health.hp < 0.75f * MaxHealth(m->base.host)) {
         m->last_use_time = D_80360434[0];
-        Activities_StartPowerAttackRadialSpear(&m->base.host->activity);
+        Activities_StartPowerAttackRadialSpear(&m->base.host->activity.data);
         fn_802556a0(D_80448bc0, 1);
     } else {
         m->last_use_time = D_80360434[0];
-        Activities_StartPowerAttackCentered(&m->base.host->activity, m->base.target);
+        Activities_StartPowerAttackCentered(&m->base.host->activity.data, m->base.target);
         MsgSlot *msg = CombatManager_Post(m->base.manager, 0x800);
         msg->arg.value = 0x13;
         msg->arg2.on = 0;

@@ -18,9 +18,9 @@ extern PowerTask D_803cc540;
 extern char D_80448bc0[];
 extern float sda2_m4b34, sda2_m4ae8, sda2_m4ae4, sda2_m4ae0, sda2_m4b28, sda2_m4b1c, sda2_m4b2c, sda2_m4b30;
 extern float Ent_MEDUSA_BLAST_GetTimeLeft(BlastEntity *);
-extern void Activities_StartPowerRecharge(AIActivity *, AIChar *, int);
+extern void Activities_StartPowerRecharge(ActivityData *, Character *, int);
 extern void fn_80136414(SteeringHelper *, V *, V *, int);
-extern void Activities_StartPowerAttackCentered(AIActivity *, AIChar *);
+extern void Activities_StartPowerAttackCentered(ActivityData *, Character *);
 extern void fn_802556a0(char *, int);
 extern void fn_8013ce10(CrassusTacticalModule *);
 extern void CombatManager_post_note80000(CombatManager *, int, int);
@@ -39,44 +39,44 @@ void CrassusTacticalModule_act(CrassusTacticalModule *m) {
         hit = ok;
         if (ok) {
             V *v = m->blast->vf098();
-            AIChar *p = m->base.tactical.base.host;
-            float l2 = V(p->pos_x - v->x, p->pos_y - v->y, p->pos_z - v->z).LenSq();
+            Character *p = m->base.tactical.base.host;
+            float l2 = V(p->pos.x - v->x, p->pos.y - v->y, p->pos.z - v->z).LenSq();
             float r = sda2_m4ae0;
             if (Ent_MEDUSA_BLAST_GetTimeLeft(m->blast) < sda2_m4b28) r = sda2_m4b1c + m->blast->radius;
             hit = l2 <= r * r;
         }
         if (hit) {
-            AIChar *p;
+            Character *p;
             m->base.tactical.base.steering->flags65.b6 = 1;
             p = m->base.tactical.base.host;
-            if (p->activity.id == 0xc3) return;
+            if (p->activity.data.id == 0xc3) return;
             if (p->state30c.b0) return;
-            p->activity.flags.b1 = 1;
-            p->activity.flags.b4 = 1;
-            p->activity.flags2.b3 = 1;
-            Activities_StartPowerRecharge(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 1);
+            p->activity.data.flags.half.f1 = 1;
+            p->activity.data.flags.half.f4 = 1;
+            p->activity.data.flags.half.f11 = 1;
+            Activities_StartPowerRecharge(&m->base.tactical.base.host->activity.data, m->base.tactical.base.target, 1);
         } else {
-            AIChar *p = m->base.tactical.base.host;
-            if (p->activity.id == 0xc3 && p->health.dist_sq < sda2_m4ae8 && Ent_MEDUSA_BLAST_GetTimeLeft(m->blast) > sda2_m4b2c) {
-                AIChar *q = m->base.tactical.base.host;
-                q->activity.flags.b1 = 1;
-                q->activity.flags.b4 = 1;
-                q->activity.flags2.b3 = 1;
+            Character *p = m->base.tactical.base.host;
+            if (p->activity.data.id == 0xc3 && p->health.dist_sq < sda2_m4ae8 && Ent_MEDUSA_BLAST_GetTimeLeft(m->blast) > sda2_m4b2c) {
+                Character *q = m->base.tactical.base.host;
+                q->activity.data.flags.half.f1 = 1;
+                q->activity.data.flags.half.f4 = 1;
+                q->activity.data.flags.half.f11 = 1;
             }
             m->base.goal_radius = sda2_m4b2c;
             fn_80136414(m->base.tactical.base.steering, m->blast->vf098(), m->blast->vf098(), 0);
         }
     } else {
-        AIChar *p;
+        Character *p;
         if (m->flags.b1) m->base.tactical.base.steering->move_mode = 1;
         else m->base.tactical.base.steering->move_mode = 0;
         p = m->base.tactical.base.host;
         if (p->health.dist_sq < sda2_m4b30 && m->power_wait >= sda2_m4b2c && !D_803cc540.flags.b2 && D_803cc540.flags.b0) {
             u8 ok = 1;
-            AIActivity *a = &m->base.tactical.base.manager->owner->activity;
-            if (!a->flags.b2 && !a->flags.b1) ok = 0;
+            ActivityData *a = &m->base.tactical.base.manager->owner->activity.data;
+            if (!a->flags.half.f2 && !a->flags.half.f1) ok = 0;
             if (ok) {
-                Activities_StartPowerAttackCentered(&p->activity, m->base.tactical.base.target);
+                Activities_StartPowerAttackCentered(&p->activity.data, m->base.tactical.base.target);
                 fn_802556a0(D_80448bc0, 0);
             }
         }

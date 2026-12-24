@@ -2,9 +2,9 @@
 /* GC 800dd5f0..800dd600: the handle selects the w word at block + (index * 16 + 0xc); 800dd668..800dd678 pass UV[index] after rounding. */
 /* 8019a8f8 reads only descriptor+8/+0xc/+0x10, narrows r4 at 8019a8fc, and writes four UV bytes at 8019a994..8019a9b0. */
 
+#include "refs/tp/libs/dolphin/include/dolphin/gx/GXStruct.h"
 #include "include/gc_types.h"
 #include "include/game/inl_shared.h"
-#include "refs/tp/libs/dolphin/include/dolphin/gx/GXStruct.h"
 
 struct C4 { u8 bytes[4]; };
 struct Vtx { f32 x, y, z; union { u32 i; f32 f; } w; };

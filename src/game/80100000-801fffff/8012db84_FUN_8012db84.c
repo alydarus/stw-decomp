@@ -4,13 +4,13 @@
 /* BlockModule (constructor 8012d2e4): set its mode (+0x6c) and the request (+0x38) for it */
 typedef struct BlockModule {
     CombatModule base;
-    AIChar *attacker;
+    Character *attacker;
     s32 attacker_uid;
     u8 x4c[0x6c - 0x4c];
     s32 state;
     u8 x70[4];
-    AIBits flags74;
-    AIBits flags75;
+    Bits8 flags74;
+    Bits8 flags75;
 } BlockModule;
 void fn_8012db84(BlockModule *m, s32 mode) {
     m->state = mode;

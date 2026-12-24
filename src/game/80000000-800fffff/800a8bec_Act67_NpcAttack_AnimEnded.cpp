@@ -3,8 +3,9 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void Character_SetHeldMissile(Owner *, int);
+extern "C" void Character_SetHeldMissile(Character *, int);
 struct Act67_NpcAttack : Activity {
+    virtual ~Act67_NpcAttack();
     char p10[0xc]; int x1c;
     void AnimEnded();
 };
@@ -15,8 +16,8 @@ void Act67_NpcAttack::AnimEnded() {
     }
     if (x1c == 1) {
         x1c = 2;
-        Owner *o = owner;
-        switch (o->state) {
+        Character *o = owner;
+        switch (o->anim.clip_id) {
         case 0xde:
             loop(o, 0xdd);
             break;
@@ -30,8 +31,8 @@ void Act67_NpcAttack::AnimEnded() {
     } else {
         if (x1c != 4) {
             x1c = 4;
-            bf().b1 = 1;
-            bf().b2 = 1;
+            byte().hi.b1 = 1;
+            byte().hi.b2 = 1;
         }
         loop(owner, 0x1a);
     }

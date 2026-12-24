@@ -1,4 +1,4 @@
-/* 800a835c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__15Act67_NpcAttackFP5OwnerP1Xi */
+/* 800a835c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__15Act67_NpcAttackFP9CharacterP1Xi */
 //CPP
 #include "match/ctx.h"
 
@@ -14,11 +14,11 @@ struct X {
 struct Act67_NpcAttack : Activity {
     X *x10; Y *x14; int x18; int x1c;
     virtual void d0();
-    Act67_NpcAttack(Owner *o, X *p, int st);
+    Act67_NpcAttack(Character *o, X *p, int st);
 };
-Act67_NpcAttack::Act67_NpcAttack(Owner *o, X *p, int st) : Activity(o, 0x67) {
+Act67_NpcAttack::Act67_NpcAttack(Character *o, X *p, int st) : Activity(o, 0x67) {
     x14 = 0;
-    o->f30c.b1 = 1;
+    o->state30c.b1 = 1;
     x14 = 0;
     x10 = p;
     if (x10) {
@@ -29,8 +29,8 @@ Act67_NpcAttack::Act67_NpcAttack(Owner *o, X *p, int st) : Activity(o, 0x67) {
             if (q) x18 = q->h6;
         }
     }
-    bf().b1 = 0;
-    bf().b2 = 0;
-    if (st != o->state) loop(o, st);
+    byte().hi.b1 = 0;
+    byte().hi.b2 = 0;
+    if (st != o->anim.clip_id) loop(o, st);
     x1c = 0;
 }

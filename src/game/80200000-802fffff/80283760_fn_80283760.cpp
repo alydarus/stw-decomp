@@ -10,27 +10,13 @@
  * subtracts, no fused op); pointer arguments are cast to the catalogue's int/s32 parameters. */
 /* Review (GPT-6.2 Astra): 8028387c/38b0 read the state twice from the loaded entity. 8003b870..8003b8a0 initialise Skeleton::anim_data (388 entries). 80283940/44 separately round the multiplication and subtraction. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 
-struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Clip { char p0[0x38]; f32 x38; };
-struct N {
-    char p0[0xa8]; Skeleton *xa8; char pac[0xb4 - 0xac];
-    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[0xe0 - 0xd1];
-};
-struct Ent {
-    char p0[0xe0];
-    N xe0;
-    char p1c0[0x233 - 0x1c0];
-    B8 x233;
-    char p234[0x5f4 - 0x234];
-    int x5f4;
-};
 struct T {
-    char p0[4];
-    Ent *x4;
-    char p8[0x18 - 8];
+    ActivityData base; char p10[0x18 - 0x10];
     int x18;
     char p1c[0x3c - 0x1c];
     f32 x3c;
@@ -47,40 +33,40 @@ extern "C" {
 extern f32 D_80360434[];
 extern Voice D_8038d9e0[];
 extern char D_80455130[];
-void ActorAnimView_CaptureBlendPose(N *p);
-void MatrixBlock_StartClip(N *p, N *q);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
+void MatrixBlock_StartClip(AnimPlayer *p, AnimPlayer *q);
 void fn_8028509c(char *arg0, s32 arg1);
 void DropGently__7FallersFP5Actor(int r3, int r4);
 int Update__7FallersFv(int r3);
 }
 
-static inline void restart(Ent *e, int st, f32 t, f32 speed, int k) {
-    if (e->xe0.xd0.b0) ActorAnimView_CaptureBlendPose(&e->xe0);
-    e->xe0.xcc = st;
-    e->xe0.xb8 = t;
-    e->xe0.xbc = speed;
-    e->xe0.xb4 = (int)(e->xe0.xb8 / 0.05f);
+static inline void restart(Character *e, int st, f32 t, f32 speed, int k) {
+    if (e->anim.flags.b0) ActorAnimView_CaptureBlendPose(&e->anim);
+    e->anim.clip_id = st;
+    e->anim.time = t;
+    e->anim.speed = speed;
+    e->anim.frame = (int)(e->anim.time / 0.05f);
     if (k) {
-        e->xe0.xd0.b0 = 1;
-        e->xe0.xc0 = e->xe0.xb8;
-        e->xe0.xc8 = e->xe0.xb4 + k;
-        f32 v = 0.05f * (f32)e->xe0.xc8;
-        e->xe0.xc4 = v - e->xe0.xc0;
+        e->anim.flags.b0 = 1;
+        e->anim.loop_start = e->anim.time;
+        e->anim.loop_end_frame = e->anim.frame + k;
+        f32 v = 0.05f * (f32)e->anim.loop_end_frame;
+        e->anim.loop_length = v - e->anim.loop_start;
     }
-    MatrixBlock_StartClip(&e->xe0, &e->xe0);
+    MatrixBlock_StartClip(&e->anim, &e->anim);
 }
 
-static inline int state_of(const Ent *e) { return e->xe0.xcc; }
+static inline int state_of(const Character *e) { return e->anim.clip_id; }
 
 extern "C" void fn_80283760(T *t) {
-    switch (t->x4->x5f4) {
+    switch (t->base.owner->weapon_kind) {
     case 0:
     case 0x19:
         t->x4c += D_80360434[1];
         if (t->x48 != -1)
             D_8038d9e0[t->x48].xe0 = 6.0f * t->x4c;
         if (t->x3c < 1.05f && !t->x50 && !t->x51) {
-            fn_8028509c(D_80455130, (s32)t->x4);
+            fn_8028509c(D_80455130, (s32)t->base.owner);
             DropGently__7FallersFP5Actor((int)D_80455130, t->x18);
             t->x50 = 1;
         }
@@ -88,10 +74,10 @@ extern "C" void fn_80283760(T *t) {
             Update__7FallersFv((int)D_80455130);
         break;
     case 2: {
-        t->x4->x233.b6 = 0;
-        Ent *e = t->x4;
-        if (e->xe0.xb8 >= static_cast<const Clip *>(e->xe0.xa8->anim_data[e->xe0.xcc])->x38)
-            restart(e, state_of(e), e->xe0.xb8 - 0.1f, 1.0f, 1);
+        t->base.owner->flags233.b6 = 0;
+        Character *e = t->base.owner;
+        if (e->anim.time >= static_cast<const Clip *>(e->anim.skeleton->anim_data[e->anim.clip_id])->x38)
+            restart(e, state_of(e), e->anim.time - 0.1f, 1.0f, 1);
         break;
     }
     case 1:

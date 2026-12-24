@@ -4,7 +4,7 @@
 
 #include "match/G2/act3.h"
 extern "C" void Act5a_ArcherStand_AnimEnded(Activity *a) {
-    Owner *o;
+    Character *o;
     int st;
     do {
         st = Rng_int(&gRnd, 2) + 0xd8;

@@ -6,13 +6,13 @@
 struct D_8033df7c : Activity {
     V4 v; float x20; int x24; u8 x28;
     virtual void d0();
-    D_8033df7c(Owner *o, const V4 *p);
+    D_8033df7c(Character *o, const V4 *p);
 };
-D_8033df7c::D_8033df7c(Owner *o, const V4 *p) : Activity(o, 0xc7) {
-    o->f30c.b6 = 1;
+D_8033df7c::D_8033df7c(Character *o, const V4 *p) : Activity(o, 0xc7) {
+    o->state30c.b6 = 1;
     ((BF *)this)->f5 = 0;
     ((BF *)this)->f6 = 0;
-    o->f236.b2 = 0;
+    o->flags236.b2 = 0;
     v.x = p->x;
     v.y = p->y;
     v.z = p->z;

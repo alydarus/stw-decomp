@@ -9,7 +9,7 @@ struct BF2 { unsigned char a : 1, f6 : 1, f5 : 1, b3 : 1, f4 : 1, c : 3; };
 struct EffectSlot { int id, countdown; u8 on; };
 struct Band {
     char p0[0xc8];
-    Owner *leader;
+    Character *leader;
     char pcc[0xf4 - 0xcc];
     EffectSlot effect2;
 };
@@ -20,19 +20,19 @@ struct Level {
 extern Band *sda13_m62a8;
 extern Level *sda13_m69c0;
 extern char D_80448bc0[];
-extern "C" int fn_802638ac(void *, int, float, Owner *);
+extern "C" int fn_802638ac(void *, int, float, Character *);
 extern "C" void fn_802556a0(void *, int);
 struct D_8033df54 : Activity {
     virtual void d0();
-    D_8033df54(Owner *o);
+    D_8033df54(Character *o);
 };
-D_8033df54::D_8033df54(Owner *o) : Activity(o, 0xc9) {
+D_8033df54::D_8033df54(Character *o) : Activity(o, 0xc9) {
     ((BF2 *)this)->f5 = 0;
     ((BF2 *)this)->f6 = 0;
-    o->f30c.b6 = 1;
+    o->state30c.b6 = 1;
     ((BF2 *)this)->f4 = 0;
-    if (o->state != 0xcc) loopN(o, 0xcc, 2);
-    o->f5d0.b4 = 1;
+    if (o->anim.clip_id != 0xcc) loopN(o, 0xcc, 2);
+    o->flags5d0.b4 = 1;
     {
         Band *g = sda13_m62a8;
         if (g->effect2.id == -1) {

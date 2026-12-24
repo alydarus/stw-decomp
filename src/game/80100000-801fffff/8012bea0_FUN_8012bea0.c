@@ -3,10 +3,10 @@
 #include "match/combat_module.h"
 /* TargetRef::Release, called by __dt__8ShootingFv 8012bdcc: one shooter less on the target */
 void Release__9TargetRefFv(Shooting *s) {
-    AIChar *target;
+    Character *target;
 
     target = s->target;
     if (target != NULL) {
-        target->shooter_count = target->shooter_count - 1;
+        target->health.shooter_count = target->health.shooter_count - 1;
     }
 }

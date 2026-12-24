@@ -4,8 +4,8 @@
 /* GC 801fb6ac uses f1, 801fb6e0..801fb6f8 read xyz, 801fb740 uses f2 and 801fb75c tests the low byte of r7; 801fb980 returns 0 or 1. */
 /* GC 801fba0c converts the frame to int, 8019a8fc narrows it to 16 bits, and 8019a994..8019a9b0 write the four UV bytes. */
 
-#include "include/gc_types.h"
 #include "refs/tp/libs/dolphin/include/dolphin/gx/GXStruct.h"
+#include "include/gc_types.h"
 struct C4 { u8 bytes[4]; };
 struct Buf { f32 vertices[16][4]; C4 uv[16]; GXColor colours[16]; };
 struct H { Buf *arr; u16 x4, idx; };

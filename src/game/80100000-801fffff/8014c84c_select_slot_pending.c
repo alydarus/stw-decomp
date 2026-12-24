@@ -3,17 +3,17 @@
 #include "match/A/ctx_A.h"
 #include "match/ent_7slots.h"
 u8 fn_8014db4c(Ent7Child *);
-void fn_8014e9f8(AIActivity *, int, int);
+void fn_8014e9f8(ActivityData *, int, int);
 Ent7Slots *fn_80155e18(void);
 void fn_8014ccc4(Ent7Child *, int);
 int fn_8014c84c(Ent7Child *p, int b, s8 c) {
     if (fn_8014db4c(p) != 0) {
-        AIChar *o = p->host;
-        if (o->activity.flags.b1 || o->activity.flags.b2) {
+        Character *o = p->host;
+        if (o->activity.data.flags.half.f1 || o->activity.data.flags.half.f2) {
             Ent7Slots *m;
             u8 k;
             p->x54.bits.b6 = 0;
-            fn_8014e9f8(&p->host->activity, p->slot, b);
+            fn_8014e9f8(&p->host->activity.data, p->slot, b);
             k = p->slot;
             m = fn_80155e18();
             m->x28 = m->x28 + 1;

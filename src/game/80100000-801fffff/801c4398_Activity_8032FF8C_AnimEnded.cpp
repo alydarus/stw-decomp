@@ -6,8 +6,8 @@
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct A1 : Activity { A1(); };
 extern "C" void Activity_8032FF8C_AnimEnded(A1 *a) {
-    Owner *o = a->owner;
-    switch (o->state) {
+    Character *o = a->owner;
+    switch (o->anim.clip_id) {
     case 0xde:
         loop(o, 0xdd);
         ((BF *)a)->f6 = 1;

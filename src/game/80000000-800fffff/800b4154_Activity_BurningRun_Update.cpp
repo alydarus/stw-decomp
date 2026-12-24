@@ -12,31 +12,14 @@
  * fn_802d1ea0: GC 0x800b4748..0x800b4750 passes dx/dz, 0x802cf29c/0x802cf2b4 save the double arguments, and 0x800b4758 rounds the result.
  */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/game/inl_shared.h"
 #include "match/G3/hnd.h"
 struct B8 { u8 b0:1, b1:1, b2:1, b3:1, :2, b6:1, :1; };
-struct Anim {
-    AnimPlayer player;
-    char pa8[0xb4 - 0xa8];
-    int n;
-    f32 t1, t2, t3, t4;
-    int n2, state;
-    B8 flags;
-};
-struct Owner {
-    char p0[0x14]; Vec4 v;
-    char p24[0x50 - 0x24]; f32 x50;
-    char p54[0xe0 - 0x54]; Anim tm;
-    char p1b4[0x1c4 - 0x1b4]; u8 x1c4;
-    char p1c5[0x235 - 0x1c5]; B8 f235;
-    char p236[3]; B8 f239;
-};
 struct Tgt { char p0[6]; u16 x6; char p8[0x14 - 0x8]; Vec4 v; };
 struct O {
-    B8 f0; char p1[3];
-    Owner *owner;
-    char p8[0x10 - 0x8];
+    ActivityData base;
     Tgt *x10;
     u32 x14;
     float x18;
@@ -50,36 +33,36 @@ extern "C" float Rng_float(u32 *);
 extern "C" void FxHandle_play(H *, Vec4 *);
 extern "C" void FxHandle_update(H *, Vec4 *);
 extern "C" double atan2(double, double);
-extern "C" void ActorAnimView_CaptureBlendPose(Anim *);
-extern "C" void MatrixBlock_StartClip(Anim *, Anim *);
-static inline void repeat(Owner *w, int st) {
-    if (w->tm.flags.b0) ActorAnimView_CaptureBlendPose(&w->tm);
-    w->tm.state = st;
-    w->tm.t1 = 0.0f;
-    w->tm.t2 = 1.0f;
-    w->tm.n = (int)(w->tm.t1 / 0.05f);
-    w->tm.flags.b0 = 1;
-    w->tm.t3 = w->tm.t1;
-    w->tm.n2 = w->tm.n + 2;
-    float end = 0.05f * w->tm.n2;
-    w->tm.t4 = end - w->tm.t3;
-    MatrixBlock_StartClip(&w->tm, &w->tm);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
+static inline void repeat(Character *w, int st) {
+    if (w->anim.flags.b0) ActorAnimView_CaptureBlendPose(&w->anim);
+    w->anim.clip_id = st;
+    w->anim.time = 0.0f;
+    w->anim.speed = 1.0f;
+    w->anim.frame = (int)(w->anim.time / 0.05f);
+    w->anim.flags.b0 = 1;
+    w->anim.loop_start = w->anim.time;
+    w->anim.loop_end_frame = w->anim.frame + 2;
+    float end = 0.05f * w->anim.loop_end_frame;
+    w->anim.loop_length = end - w->anim.loop_start;
+    MatrixBlock_StartClip(&w->anim, &w->anim);
 }
 static inline float norm(float a) { return wrap(a, 6.2831855f); }
-static inline void face(Owner *w, float a) {
-    if (w->x50 != a) w->x1c4 = 1;
-    w->x50 = a;
+static inline void face(Character *w, float a) {
+    if (w->yaw != a) w->yaw_changed = 1;
+    w->yaw = a;
 }
-static inline void back(Owner *w, float a, float s) { a -= s * D_80360434[1]; face(w, norm(a)); }
-static inline void ahead(Owner *w, float a, float s) { a += s * D_80360434[1]; face(w, norm(a)); }
-static inline float bearing(Owner *w, const Vec4 &g) { return atan2(g.x - w->v.x, g.z - w->v.z); }
+static inline void back(Character *w, float a, float s) { a -= s * D_80360434[1]; face(w, norm(a)); }
+static inline void ahead(Character *w, float a, float s) { a += s * D_80360434[1]; face(w, norm(a)); }
+static inline float bearing(Character *w, const Vec4 &g) { return atan2(g.x - w->pos.x, g.z - w->pos.z); }
 static inline float draw() { return Rng_float(&D_80479650); }
 /* new signed turn: the body of the standalone function 800b3fa8, inlined here */
 static inline void retarget(O *o) {
     if (!o->x10) {
         o->x1c = 0.5f * draw() + 0.5f;
         if (draw() > 0.5f) o->x1c = -o->x1c;
-    } else if ((o->x1c = norm(bearing(o->owner, o->x10->v) - o->owner->x50)) < 0.0f) {
+    } else if ((o->x1c = norm(bearing(o->base.owner, o->x10->v) - o->base.owner->yaw)) < 0.0f) {
         o->x1c -= 0.5f * draw();
         if (o->x1c > -0.25f) o->x1c -= 0.3f;
     } else {
@@ -87,38 +70,38 @@ static inline void retarget(O *o) {
         if (o->x1c < 0.25f) o->x1c += 0.3f;
     }
 }
-static inline bool turning(Owner *w) { return w->f235.b2 || w->f235.b3; }
+static inline bool turning(Character *w) { return w->flags235.b2 || w->flags235.b3; }
 extern "C" void Activity_BurningRun_Update(O *o) {
     if (o->x10 && o->x14 != o->x10->x6) o->x10 = 0;
     if (o->h.obj && !o->h.valid()) {
         FxHandle_stop(&o->h);
-        FxHandle_play(&o->h, &o->owner->v);
+        FxHandle_play(&o->h, &(*(Vec4 *)&o->base.owner->pos));
     }
     switch (o->x20) {
     case 1:
         return;
     case 0:
-        if (!o->owner->f239.b6) {
+        if (!o->base.owner->flags239.b6) {
             o->x20 = 2;
-            repeat(o->owner, 0);
-            o->f0.b2 = 1;
-            o->f0.b1 = 1;
+            repeat(o->base.owner, 0);
+            o->base.flags.byte.hi.b2 = 1;
+            o->base.flags.byte.hi.b1 = 1;
             break;
         }
-        if (o->h.obj && o->h.valid()) FxHandle_update(&o->h, &o->owner->v);
+        if (o->h.obj && o->h.valid()) FxHandle_update(&o->h, &(*(Vec4 *)&o->base.owner->pos));
         {
             bool done;
-            if (turning(o->owner)) {
-                if (o->x1c < 0.0f) face(o->owner, norm(o->owner->x50 - 20.0f * D_80360434[1]));
-                else face(o->owner, norm(o->owner->x50 + 20.0f * D_80360434[1]));
+            if (turning(o->base.owner)) {
+                if (o->x1c < 0.0f) face(o->base.owner, norm(o->base.owner->yaw - 20.0f * D_80360434[1]));
+                else face(o->base.owner, norm(o->base.owner->yaw + 20.0f * D_80360434[1]));
             }
             if (o->x1c < 0.0f) {
                 o->x1c += o->x18 * D_80360434[1];
-                back(o->owner, o->owner->x50, o->x18);
+                back(o->base.owner, o->base.owner->yaw, o->x18);
                 done = o->x1c >= 0.0f;
             } else {
                 o->x1c -= o->x18 * D_80360434[1];
-                ahead(o->owner, o->owner->x50, o->x18);
+                ahead(o->base.owner, o->base.owner->yaw, o->x18);
                 done = o->x1c < 0.0f;
             }
             if (done) {

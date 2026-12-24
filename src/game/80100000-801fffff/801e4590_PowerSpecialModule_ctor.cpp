@@ -29,14 +29,14 @@ struct B_8031ccf0 : A_8031cd00, M {
     int alt_id;
     int x24;
     CombatManager *manager;
-    AIChar *host;
+    Character *host;
     TargetModule *navigator;
     SteeringHelper *steering;
     short priority;
     u8 x3a;
-    AIChar *target;
+    Character *target;
     int x40;
-    B_8031ccf0(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
+    B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }
     virtual ~B_8031ccf0();
 };
 struct D_80331780 : B_8031ccf0 {
@@ -44,12 +44,12 @@ struct D_80331780 : B_8031ccf0 {
     float answer_time;
     u16 last_hp;
     u8 answer_chance;
-    AIBits flags;
+    Bits8 flags;
     u8 uses_left;
-    D_80331780(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d);
+    D_80331780(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d);
     virtual ~D_80331780();
 };
-D_80331780::D_80331780(CombatManager *a, AIChar *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
+D_80331780::D_80331780(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
     priority = 0;
     host->power->guard = 0;
     flags.b3 = 0;
@@ -62,7 +62,7 @@ D_80331780::D_80331780(CombatManager *a, AIChar *b, TargetModule *c, SteeringHel
     uses_left = 1;
     last_use_time = -10.0f;
     last_hp = host->health.stats->max_health;
-    D_803cc540.guard_max = 0.15f + (D_803cc540.guard_min = 0.05f * ((AnimData *)host->skeleton->anim_data[ANIM_POWER_ATTACK_CENTERED_GENERIC])->full);
+    D_803cc540.guard_max = 0.15f + (D_803cc540.guard_min = 0.05f * ((AnimData *)host->anim.skeleton->anim_data[ANIM_POWER_ATTACK_CENTERED_GENERIC])->full);
     PickGuardLimit(&D_803cc540);
     D_803cc540.chance = 0.75f;
     D_80448bc0.c1 = 1;

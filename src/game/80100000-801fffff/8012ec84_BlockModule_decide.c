@@ -5,15 +5,15 @@
 typedef struct BlockModule {
     CombatModule base;
     u8 x44[0x74 - 0x44];
-    AIBits flags74;
+    Bits8 flags74;
 } BlockModule;
 extern char sda13_m6630;
 s32 Rng_int(s32, s32);
-s32 BlockModule_decide(BlockModule *m, AIChar *attacker, s32 arg2) {
+s32 BlockModule_decide(BlockModule *m, Character *attacker, s32 arg2) {
     s32 skill;
     s8 sk;
     s32 r;
-    AIChar *host = m->base.host;
+    Character *host = m->base.host;
     u8 b;
     if (host->health.mode == 5) {
         b = 5;
@@ -23,7 +23,7 @@ s32 BlockModule_decide(BlockModule *m, AIChar *attacker, s32 arg2) {
     sk = (s8)b;
     skill = sk;
     r = Rng_int((s32)&sda13_m6630, 0x64);
-    if (((attacker->health.stats->flags_77 >> 6) & 3) || (m->base.manager->battle_mode_b == 4)) {
+    if (((WHOLE_BYTE(attacker->health.stats->flags77) >> 6) & 3) || (m->base.manager->battle_mode_b == 4)) {
         r *= 2;
     } else {
         if (m->flags74.b6) {

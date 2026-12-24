@@ -9,53 +9,32 @@
 /* 8005ac4c loads current at +4 of the weapon state; 800273b4 passes owner+0x14 in r6 to 8004d66c. The callee keeps the impact halfword and the final byte. */
 /* The two weapon paths reach 8005ac68. It writes the incoming f30 (unset w) at 8005ad2c for all five points. The hit test at 80048508..24 and 80048784..90 reads only xyz. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 
-typedef struct Flags8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Flags8;
-typedef struct Mtx44 { f32 m[4][4]; } Mtx44;
-typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x3d - 0x31]; s8 weapon2_bone; } AnimData;
-typedef struct Target { char p0[0x234]; Flags8 f234; char p235[0x34c - 0x235]; int state; } Target;
 typedef struct WeaponAnim { int x0; int current; } WeaponAnim;
-typedef struct Ch {
-    char p0[0x14];
-    char pos[0xc4 - 0x14];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    struct Skeleton *skeleton;
-    Mtx44 *bone_matrices;
-    char p190[0x1ac - 0x190];
-    int anim_id;
-    char p1b0[0x588 - 0x1b0];
-    Target **near;
-    char p58c[0x598 - 0x58c];
-    int near_count;
-    char p59c[0x5f4 - 0x59c];
-    WeaponAnim anim;
-} Ch;
 typedef struct Sweep {
-    char p0[4];
-    Ch *owner;
-    char p8[0x18 - 8];
-    Target *focus;
+    ActivityData base; char p10[0x18 - 0x10];
+    Character *focus;
     char p1c[4];
-    Target *hit[5];
+    Character *hit[5];
     u8 hit_count;
     char p35[0x3a - 0x35];
-    Flags8 f3a;
+    Bits8 f3a;
 } Sweep;
 
 extern int D_80351c88[];
-extern Mtx44 D_8034de30;
-void ShieldVolume_world_points_single(WeaponAnim *anim, V4 *out, Mtx44 *bone);
-void ShieldVolume_world_points(WeaponAnim *anim, int bone_id, V4 *out, Mtx44 *bone);
-u8 Character_HitTestShield(Target *t, V4 *pts, int *out);
-void Character_TakeHit2(Target *t, Ch *by, u16 impact, const void *at, int flag, u8 enabled);
+extern M44 D_8034de30;
+void ShieldVolume_world_points_single(WeaponAnim *anim, V4 *out, M44 *bone);
+void ShieldVolume_world_points(WeaponAnim *anim, int bone_id, V4 *out, M44 *bone);
+u8 Character_HitTestShield(Character *t, V4 *pts, int *out);
+void Character_TakeHit2(Character *t, Character *by, u16 impact, const void *at, int flag, u8 enabled);
 
-static inline Mtx44 *bone_mtx(Ch *c, int v)
+static inline M44 *bone_mtx(Character *c, int v)
 {
-    struct Skeleton *sk = c->skeleton;
+    struct Skeleton *sk = c->anim.skeleton;
     s8 id;
     u8 k;
     if (sk == NULL) return &D_8034de30;
@@ -63,10 +42,10 @@ static inline Mtx44 *bone_mtx(Ch *c, int v)
     k = id;
     if (id < 0x23) k = sk->bone_map[id];
     if (k >= sk->bone_count) k = sk->bone_map[0];
-    return &c->bone_matrices[k];
+    return &c->anim.bone_matrices[k];
 }
 
-static inline u8 already_hit(Sweep *s, Target *t)
+static inline u8 already_hit(Sweep *s, Character *t)
 {
     int j;
     for (j = 0; j < s->hit_count; j++) {
@@ -82,10 +61,10 @@ void Act21_ShieldBash_HitTargets(Sweep *s)
     int target_limit = 1;
     AnimData *ad;
     int k;
-    Target *t;
+    Character *t;
     int i;
-    if (s->owner->char_type == 0) {
-        switch (s->owner->anim_id) {
+    if (s->base.owner->char_type == 0) {
+        switch (s->base.owner->anim.clip_id) {
         case 0x62:
             target_limit = 5;
             break;
@@ -93,23 +72,23 @@ void Act21_ShieldBash_HitTargets(Sweep *s)
             break;
         }
     }
-    ad = s->owner->skeleton->anim_data[s->owner->anim_id];
+    ad = s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id];
     if (ad->format == 1) k = ad->weapon2_bone;
     else k = 8;
-    if (k == 8) ShieldVolume_world_points_single(&s->owner->anim, pts, bone_mtx(s->owner, D_80351c88[s->owner->anim.current]));
-    else ShieldVolume_world_points(&s->owner->anim, k, pts, bone_mtx(s->owner, D_80351c88[k]));
+    if (k == 8) ShieldVolume_world_points_single(&(*(WeaponAnim *)&s->base.owner->weapon_kind), pts, bone_mtx(s->base.owner, D_80351c88[s->base.owner->second_volume_index]));
+    else ShieldVolume_world_points(&(*(WeaponAnim *)&s->base.owner->weapon_kind), k, pts, bone_mtx(s->base.owner, D_80351c88[k]));
     for (i = 0; i < target_limit; i++) {
-        if (target_limit == 1 && s->focus && s->f3a.b08) t = s->focus;
-        else if (i < s->owner->near_count) t = s->owner->near[i];
+        if (target_limit == 1 && s->focus && s->f3a.b4) t = s->focus;
+        else if (i < s->base.owner->enemy_count) t = s->base.owner->enemies.items[i];
         else t = 0;
         if (!t) break;
-        if (t->state == 2) continue;
+        if (t->health.mode == 2) continue;
         if (already_hit(s, t)) continue;
-        if (t->f234.b40) continue;
+        if (t->flags234.b1) continue;
         if (s->hit_count >= 5) continue;
         if (!Character_HitTestShield(t, pts, &tmp)) continue;
         s->hit[s->hit_count] = t;
         s->hit_count++;
-        Character_TakeHit2(t, s->owner, 0, s->owner->pos, 1, 1);
+        Character_TakeHit2(t, s->base.owner, 0, &s->base.owner->pos, 1, 1);
     }
 }

@@ -9,17 +9,17 @@ extern char D_80302ac0[];
 void CombatManager_post_note80000(CombatManager *, u8, u8);
 
 s32 CrassusTacticalModule_is_order_ready(CrassusTacticalModule *m) {
-    AIChar *target = m->base.tactical.base.target;
-    AIChar *host;
+    Character *target = m->base.tactical.base.target;
+    Character *host;
     f32 dist2;
     if (target == 0) return 0;
     if (m->place_count == 0) return 0;
     if (m->blast != 0) return 1;
     if (m->blast == 0 && !m->flags.b1) return 0;
-    if (target->activity.id == 0x3E) return 1;
+    if (target->activity.data.id == 0x3E) return 1;
     host = m->base.tactical.base.host;
     dist2 = host->health.dist_sq;
-    if (dist2 > 9.0f && host->slot != 1) return 1;
+    if (dist2 > 9.0f && host->health.slot != 1) return 1;
     if (dist2 > 16.0f) return 1;
     if (!m->flags.b0) {
         MsgSlot *msg;

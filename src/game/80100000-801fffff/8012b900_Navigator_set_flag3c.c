@@ -1,7 +1,7 @@
 /* Navigator_set_flag3c @ 8012b900  EXACT GC/2.7 -O4,s (passthru [(0, 0), 'bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/target_module.h"
-void fn_800a1a74(AIHealth *, int, f32);
+void fn_800a1a74(Health *, int, f32);
 
 void Navigator_set_flag3c(TargetModule *m, s32 on) {
     s32 state;

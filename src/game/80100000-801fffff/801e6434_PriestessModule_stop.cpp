@@ -30,9 +30,9 @@ extern "C" void PriestessModule_stop(PriestessIdleModule *m) {
             m->charge.group = -1;
             break;
         }
-        if (m->charge.owner->char_type != CT_SEJANUS) m->charge.owner->skeleton->hitbox_cfg[4] = m->charge.saved_hitbox;
+        if (m->charge.owner->char_type != CT_SEJANUS) m->charge.owner->anim.skeleton->hitbox_cfg[4] = m->charge.saved_hitbox;
         {
-            AIChar *o = m->charge.owner;
+            Character *o = m->charge.owner;
             o->flags5d0.b3 = 0;
         }
         m->charge.time = 0.0f;
@@ -41,6 +41,6 @@ extern "C" void PriestessModule_stop(PriestessIdleModule *m) {
         m->charge.flags.b4 = 0;
     }
     m->charge.flags.b3 = 0;
-    fn_80136414(m->base.steering, &m->base.host->pos_x, &m->base.host->pos_x, 0);
+    fn_80136414(m->base.steering, &m->base.host->pos.x, &m->base.host->pos.x, 0);
     m->base.steering->flags65.b6 = 1;
 }

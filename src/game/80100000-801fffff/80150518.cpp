@@ -4,36 +4,34 @@
 
 #include "match/G2/act3.h"
 #include "match/G3/hnd.h"
-static inline void loopN(Owner *o, int st, int k) {
-    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
-    o->state = st;
-    o->t1 = 0.0f;
-    o->t2 = 1.0f;
-    o->n = (int)(o->t1 / 0.05f);
-    o->f1b0.b0 = 1;
-    o->t3 = o->t1;
-    o->n2 = o->n + k;
-    { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    MatrixBlock_StartClip(&o->tm, &o->tm);
+static inline void loopN(Character *o, int st, int k) {
+    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = 0.0f;
+    o->anim.speed = 1.0f;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
+    o->anim.flags.b0 = 1;
+    o->anim.loop_start = o->anim.time;
+    o->anim.loop_end_frame = o->anim.frame + k;
+    { float e = 0.05f * (float)o->anim.loop_end_frame; o->anim.loop_length = e - o->anim.loop_start; }
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
-struct X { char p[0x54]; B8 f54; };
-struct V { float x, y, z, w; };
-struct G { char p[0xcc]; V v[15]; V v1bc; float f1cc[8]; float f1ec[8]; char p2[0x30c - 0x20c]; X *x30c[1]; };
+struct X { char p[0x54]; Bits8 f54; };
+struct G { char p[0xcc]; V4 v[15]; V4 v1bc; float f1cc[8]; float f1ec[8]; char p2[0x30c - 0x20c]; X *x30c[1]; };
 extern "C" G *fn_80155e18(void);
-extern V D_803a8a1c;
+extern V4 D_803a8a1c;
 extern float sda13_m7e24;
 extern float sda13_m7e28;
-struct OwnerX { char p[0x348]; int x348; };
 struct A1 : Activity { char p10[0x28 - 0x10]; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; A1(); };
 extern "C" void fn_80150518(A1 *a) {
     if (a->h.valid()) FxHandle_stop(&a->h);
     loopN(a->owner, 0x1f, 5);
-    ((OwnerX *)a->owner)->x348 = 0;
+    ((Character *)a->owner)->health.attack_state = 0;
     {
         s8 k = a->x38;
         G *g = fn_80155e18();
         if (k < 7) {
-            V *s = &D_803a8a1c;
+            V4 *s = &D_803a8a1c;
             g->v[k].x = s->x;
             g->v[k].y = s->y;
             g->v[k].z = s->z;

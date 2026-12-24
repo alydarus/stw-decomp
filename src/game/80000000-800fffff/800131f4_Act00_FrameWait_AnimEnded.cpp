@@ -5,6 +5,7 @@
 
 #include "match/G2/act3.h"
 struct Act00_FrameWait : Activity {
+    virtual ~Act00_FrameWait();
     char p10[0x28 - 0x10]; signed char x28; char p29[3]; int x2c; signed char x30; char p31[3]; int x34; unsigned char x38, x39;
     void AnimEnded();
 };
@@ -12,7 +13,7 @@ extern "C" void Act00_FrameWait_GetIdleAnimRange(Act00_FrameWait *, signed char 
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Activity *, void *);    /* 8001e704 */
 void Act00_FrameWait::AnimEnded() {
     int st = x34;
-    if (x38 || (x34 == owner->state && Rng_int(&gRnd, 4 - x30) == 0)) {
+    if (x38 || (x34 == owner->anim.clip_id && Rng_int(&gRnd, 4 - x30) == 0)) {
         int a, b;
         signed char n;
         signed char m;
@@ -53,5 +54,5 @@ void Act00_FrameWait::AnimEnded() {
         float s = 0.1f - 0.2f * Rng_float(&gRnd);
         loopS(owner, st, 1.0f + s);
     }
-    if (owner->f236.b5) SetMoveGoal__8ActivityFRC4Vec4(this, p10);
+    if (owner->flags236.b5) SetMoveGoal__8ActivityFRC4Vec4(this, p10);
 }

@@ -7,30 +7,29 @@
 // variant 1: sq(a->x) + sq(a->y) + sq(a->z) / d.y = o->x5c - o->v.y; d.x = o
 // variant 1: float r = x28;         float dd[4]; V3 &d = *(V3 *)dd; / d.x = o->x58 - o->v.x; d.y = o
 #include "match/G2/act3.h"
-struct V3 { float x, y, z; };
 static inline void sub(V3 *r, const V3 *a, const V3 *b) { r->x = a->x - b->x; r->y = a->y - b->y; r->z = a->z - b->z; }
 static inline float sq(float a) { return a * a; }
 static inline float mag2(const V3 *a) { return sq(a->x) + sq(a->y) + sq(a->z); }
 extern "C" float fabsf_ptr(float *);
-extern "C" void Character_FaceSteerPoint(Owner *);
+extern "C" void Character_FaceSteerPoint(Character *);
 struct Act0e_MoveTo : Activity {
     int x10; int x14; int x18; int x1c; unsigned char x20; int x24; float x28;
     void upd() {
-        bf().b2 = 1;
-        bf().b1 = 1;
-        owner->f308.b3 = 1;
-        owner->f308.b1 = 0;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
+        owner->flags308.b3 = 1;
+        owner->flags308.b1 = 0;
         if (x20) {
-            Owner *o = owner;
-            unsigned char ok = o->path_active && !o->x4fc;
-            if (!ok && !o->f308.b5) {
+            Character *o = owner;
+            unsigned char ok = o->path.has_goal && !o->path.xac;
+            if (!ok && !o->flags308.b5) {
                 x24 = 7;
                 return;
             }
         }
         {
-            Owner *o = owner;
-            if (o->state == 0xae) loop(o, 0xaf);
+            Character *o = owner;
+            if (o->anim.clip_id == 0xae) loop(o, 0xaf);
             else loop(o, 0);
         }
         x24 = 6;
@@ -41,15 +40,15 @@ void Act0e_MoveTo::CheckArrived(float dt, unsigned char *out) {
     unsigned char done = 0;
     *out = 0;
     {
-        Owner *o = owner;
+        Character *o = owner;
         float dd[4]; V3 &d = *(V3 *)dd;
-        { float dy = o->prev_pos_y - o->v.y; float dx = o->prev_pos_x - o->v.x; float dz = o->prev_pos_z - o->v.z; d.x = dx; d.y = dy; d.z = dz; }
+        { float dy = o->prev_pos.y - o->pos.y; float dx = o->prev_pos.x - o->pos.x; float dz = o->prev_pos.z - o->pos.z; d.x = dx; d.y = dy; d.z = dz; }
         float r = x28;
         float m = mag2(&d);
         if (r <= 0.010000001f || r <= m) {
             done = 1;
         } else {
-            unsigned char ok = (!o->path_last_point && o->path_active) || o->f308.b4;
+            unsigned char ok = (!o->path.xaa && o->path.has_goal) || o->flags308.b4;
             if (ok) Character_FaceSteerPoint(o);
             else *out = 1;
             if (x24 != 4 && x24 != 5) {

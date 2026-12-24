@@ -6,7 +6,7 @@ typedef struct CombatModule4e {
     CombatModule base;
     u8 x44[4];
     f32 cooldown;
-    AIBits flags4c;
+    Bits8 flags4c;
     u8 saved_hit_count;
     s8 state;
 } CombatModule4e;

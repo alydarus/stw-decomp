@@ -1,7 +1,7 @@
 /* FUN_80141ecc @ 80141ecc  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), 'bitf']) - worker B */
 #include "match/ctx.h"
 #include "match/melee_module.h"
-void ResetAttackInterval__7TacticsFv(AIHealth *);
+void ResetAttackInterval__7TacticsFv(Health *);
 void fn_80142738(MeleeModule *, int);
 
 void fn_80141ecc(MeleeModule *m) {

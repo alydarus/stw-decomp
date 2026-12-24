@@ -11,17 +11,17 @@ static inline f32 frame_time(int n)
 template<class ActorType>
 static inline void play(ActorType *e, int id, f32 start, f32 spd, u8 loop)
 {
-    if (e->anim.looping)
+    if (e->anim.flags.b0)
         ActorAnimView_CaptureBlendPose(&e->anim);
     e->anim.clip_id = id;
     e->anim.time = start;
     e->anim.speed = spd;
     e->anim.frame = (int)(e->anim.time / 0.05f);
-    e->anim.looping = loop;
+    e->anim.flags.b0 = loop;
     if (loop) {
         e->anim.loop_start = e->anim.time;
         e->anim.loop_end_frame = e->anim.frame + 2;
-        e->anim.loop_duration = frame_time(e->anim.loop_end_frame) - e->anim.loop_start;
+        e->anim.loop_length = frame_time(e->anim.loop_end_frame) - e->anim.loop_start;
     }
     MatrixBlock_StartClip(&e->anim, &e->anim);
 }

@@ -41,7 +41,7 @@ void Charge_release_effect(Charge *t)
         break;
     }
     if (t->owner->char_type != CT_SEJANUS)
-        t->owner->skeleton->hitbox_cfg[4] = t->saved_hitbox;
+        t->owner->anim.skeleton->hitbox_cfg[4] = t->saved_hitbox;
     t->owner->flags5d0.b3 = 0;
     t->time = 0.0f;
     t->sounded = 0;

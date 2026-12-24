@@ -9,18 +9,18 @@ extern "C" void PriestessModule_read_notes(PriestessIdleModule *);
 extern "C" void fn_801e72cc(PriestessIdleModule *);
 extern "C" void FxHandle_update(H *, void *);
 extern "C" void FxHandle_play(H *, void *);
-extern "C" void EntityManager_give_pickups_near(void *, AIChar *, float *, int, int, float);
+extern "C" void EntityManager_give_pickups_near(void *, Character *, float *, int, int, float);
 extern char D_8035b330[];
 extern "C" void PriestessModule_update(PriestessIdleModule *m) {
     if (MsgRing_Pump(m->base.manager, 6)) PriestessModule_read_notes(m);
     fn_801e72cc(m);
-    if (m->sound.obj) FxHandle_update(&m->sound, &m->base.host->pos_x);
-    AIChar *host = m->base.host;
-    if (host->state30c.b0 || host->activity.id == 0x39) {
+    if (m->sound.obj) FxHandle_update(&m->sound, &m->base.host->pos.x);
+    Character *host = m->base.host;
+    if (host->state30c.b0 || host->activity.data.id == 0x39) {
         if (!m->flags.b0) {
             m->grab_chance = 0.3333f;
             m->flags.b0 = 1;
-            if (m->sound.obj) FxHandle_play(&m->sound, &m->base.host->pos_x);
+            if (m->sound.obj) FxHandle_play(&m->sound, &m->base.host->pos.x);
         } else if (m->hit_count >= host->health.stats->mullered_block_count) {
             m->charge.gauge = m->charge.full;
         }

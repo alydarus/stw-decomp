@@ -13,48 +13,28 @@
    and 800b6314/6380 and 800b6338..3c/63a4..a8 retain the original table and signed bone-map indexing. */
 /* Character fields from character_generated.h; ground as in 800431b0. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 
-struct Mtx44 { f32 m[4][4]; };
 struct AnimData {
     char gap0[0x30];
     u8 hi : 1, format : 7;
     char gap31[0x3c - 0x31];
     s8 weapon_bone;
 };
-struct WeaponPoint { f32 x, y, z, w; };
-struct Unit {
-    char gap0[0x54];
-    f32 x54;
-    char gap58[0xc4 - 0x58];
-    int char_type;
-    char gapc8[0x188 - 0xc8];
-    Skeleton *skeleton;
-    Mtx44 *bone_matrices;
-    char gap190[0x1ac - 0x190];
-    int anim_id;
-    char gap1b0[0x224 - 0x1b0];
-    f32 ground;
-    char gap228[0x5f4 - 0x228];
-    int weapon_kind;
-};
-struct Step {
-    char gap0[4];
-    Unit *owner;
-};
 
 extern "C" {
-extern Mtx44 D_8038cc50;
+extern M44 D_8038cc50;
 extern int D_80351b98[];
-void WeaponVolume_world_points_single(const int *kind, WeaponPoint *out, const Mtx44 *bone);
-void WeaponVolume_world_points(const int *kind, int anim, WeaponPoint *out, const Mtx44 *bone);
-bool HasEnded__17Activity_8031C08CFv(Step *s);
+void WeaponVolume_world_points_single(const int *kind, V4 *out, const M44 *bone);
+void WeaponVolume_world_points(const int *kind, int anim, V4 *out, const M44 *bone);
+bool HasEnded__17Activity_8031C08CFv(ActivityData *s);
 }
 
-static inline Mtx44 *bone_mtx(Unit *u, int v)
+static inline M44 *bone_mtx(Character *u, int v)
 {
-    Skeleton *sk = u->skeleton;
+    Skeleton *sk = u->anim.skeleton;
     if (sk == NULL)
         return &D_8038cc50;
     s8 id = v;
@@ -63,12 +43,12 @@ static inline Mtx44 *bone_mtx(Unit *u, int v)
         k = sk->bone_map[id];
     if (k >= sk->bone_count)
         k = sk->bone_map[0];
-    return &u->bone_matrices[k];
+    return &u->anim.bone_matrices[k];
 }
 
-static inline void weapon_points(Unit *u, WeaponPoint *out)
+static inline void weapon_points(Character *u, V4 *out)
 {
-    AnimData *ad = static_cast<AnimData *>(u->skeleton->anim_data[u->anim_id]);
+    AnimData *ad = static_cast<AnimData *>(u->anim.skeleton->anim_data[u->anim.clip_id]);
     int anim = ad->format == 1 ? ad->weapon_bone : 0x3c;
     if (anim == 0x3c)
         WeaponVolume_world_points_single(&u->weapon_kind, out, bone_mtx(u, D_80351b98[u->weapon_kind]));
@@ -76,13 +56,13 @@ static inline void weapon_points(Unit *u, WeaponPoint *out)
         WeaponVolume_world_points(&u->weapon_kind, anim, out, bone_mtx(u, D_80351b98[anim]));
 }
 
-bool HasEnded__17Activity_8031C08CFv(Step *s)
+bool HasEnded__17Activity_8031C08CFv(ActivityData *s)
 {
-    f32 limit = s->owner->x54;
+    f32 limit = s->owner->scale;
     limit = 0.3f * limit;
     if (s->owner->char_type == 0x2e || s->owner->char_type == 0x2f || s->owner->char_type == 0x30 || s->owner->char_type == 9)
         limit = 0.45f;
-    limit += s->owner->ground;
+    limit += s->owner->ground_y;
     if (bone_mtx(s->owner, 15)->m[1][3] <= limit)
         return false;
     if (bone_mtx(s->owner, 3)->m[1][3] < limit)
@@ -95,9 +75,9 @@ bool HasEnded__17Activity_8031C08CFv(Step *s)
         return false;
     if (bone_mtx(s->owner, 9)->m[1][3] < limit)
         return false;
-    WeaponPoint points[4];
+    V4 points[4];
     weapon_points(s->owner, points);
-    if (points[0].y < s->owner->ground)
+    if (points[0].y < s->owner->ground_y)
         return true;
     return true;
 }

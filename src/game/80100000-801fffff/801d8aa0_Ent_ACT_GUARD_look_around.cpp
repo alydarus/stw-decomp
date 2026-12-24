@@ -8,36 +8,30 @@
  * The caller 801d8a18 returns void; Xbox 0x97e50..58 sets state and exits without a result. GC 8001ed8c loads the activity owner; 800152ec writes owner+0x30c and 80015314 reads target+6. Reviewed by GPT-6.2 Astra. */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct F8 { u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1; };
 struct Rnd { u32 seed; };
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-struct Act { F8 x0; char p1[7]; int id; char pc[0x84 - 0xc]; };
-struct Chr {
-    char p0[0x188]; Skeleton *skeleton;
-    char p18c[0x24c - 0x18c]; Act activity;
-    char p2d0[0x310 - 0x2d0];
-};
 struct Ai {
-    char p0[0x20]; Chr *owner;
+    char p0[0x20]; Character *owner;
     char p24[0x78 - 0x24]; int state;
 };
 
 extern "C" Rnd sda_m6630;
-extern "C" Chr *sda_m7708;
+extern "C" Character *sda_m7708;
 extern "C" int Rng_int(Rnd *rng, int max);
-extern "C" void fn_8001ed4c(Act *a, Chr *target, int anim, int p3);
+extern "C" void fn_8001ed4c(ActivitySlot *a, Character *target, int anim, int p3);
 
 extern "C" void Ent_ACT_GUARD_look_around(Ai *self)
 {
     int anim;
     self->state = 4;
-    if (self->owner->activity.id == 0x36 && !self->owner->activity.x0.m20) {
+    if (self->owner->activity.data.id == 0x36 && !self->owner->activity.data.flags.half.f2) {
         return;
     }
     anim = Rng_int(&sda_m6630, 4) + 0xf5;
-    if (self->owner->skeleton->anim_data[anim]) {
+    if (self->owner->anim.skeleton->anim_data[anim]) {
         fn_8001ed4c(&self->owner->activity, sda_m7708, anim, 0);
     } else {
         self->state = 3;

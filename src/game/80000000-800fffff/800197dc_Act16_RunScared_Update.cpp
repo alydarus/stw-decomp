@@ -13,11 +13,12 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v) { return v - 6.2831855f * rndi(v / 6.2831855f); }
 static inline float sq(double a) { return (float)a * (float)a; }
-static inline void seta(Owner *e, float a) {
-    if (e->yaw != a) e->yawChanged = 1;
+static inline void seta(Character *e, float a) {
+    if (e->yaw != a) e->yaw_changed = 1;
     e->yaw = a;
 }
 struct Act16_RunScared : Activity {
+    virtual ~Act16_RunScared();
     int x10; float x14, x18, x1c, x20; float x24; float x28;
     void Update();
 };
@@ -25,22 +26,22 @@ void Act16_RunScared::Update() {
     x28 = x28 - gG.b;
     if (x28 <= 0.0f) {
         x10 = 3;
-        bf().b2 = 1;
-        bf().b1 = 1;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
     }
     switch (x10) {
     case 0:
         {
-            Owner *o = owner;
-            if (o->f235.b2) {
+            Character *o = owner;
+            if (o->flags235.b2) {
                 x10 = 1;
                 loop(owner, 1);
             } else {
                 {
-                    float a = (float)atan2(o->v.x - x14, o->v.z - x1c);
-                    Owner *p = owner;
+                    float a = (float)atan2(o->pos.x - x14, o->pos.z - x1c);
+                    Character *p = owner;
                     float d = wrap(a - p->yaw);
-                    float rate = 4.0f * (p->stats->target_angular_velocity * gG.b);
+                    float rate = 4.0f * (p->health.stats->target_angular_velocity * gG.b);
                     if (d > rate) d = rate;
                     else if (d < -rate) d = -rate;
                     seta(owner, wrap(d + p->yaw));
@@ -50,11 +51,11 @@ void Act16_RunScared::Update() {
                     V4 *t = &tv;
                     V4 dv;
                     V4 *d = &dv;
-                    Owner *q = owner;
+                    Character *q = owner;
                     {
-                        float dy = q->v.y - x18;
-                        float dx = q->v.x - x14;
-                        float dz = q->v.z - x1c;
+                        float dy = q->pos.y - x18;
+                        float dx = q->pos.x - x14;
+                        float dz = q->pos.z - x1c;
                         t->x = dx;
                         t->y = dy;
                         t->z = dz;
@@ -70,11 +71,11 @@ void Act16_RunScared::Update() {
         }
     case 2:
         {
-            Owner *o = owner;
-            float a = (float)atan2(x14 - o->v.x, x1c - o->v.z);
-            Owner *p = owner;
+            Character *o = owner;
+            float a = (float)atan2(x14 - o->pos.x, x1c - o->pos.z);
+            Character *p = owner;
             float d = wrap(a - p->yaw);
-            float rate = 4.0f * (p->stats->target_angular_velocity * gG.b);
+            float rate = 4.0f * (p->health.stats->target_angular_velocity * gG.b);
             if (d > rate) d = rate;
             else if (d < -rate) d = -rate;
             seta(owner, wrap(d + p->yaw));

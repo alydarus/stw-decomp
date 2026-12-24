@@ -11,22 +11,13 @@
  * Grey area: infer get_rival() for the read and a direct clear from DropTarget in context/801265e4.md:335.
  * GC 80126530..48 repeats at 8012749c, 801276cc and 80128160. The bytes do not establish const qualification. */
 #include "match/ctx.h"
-#include "include/gc_types.h"
-#include "include/battlestats_generated.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 namespace {
 
-struct Flags8 {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-};
-
-struct At310 {
-    BattleStats *stats;
-    char pad4[0x120 - 4];
-    Flags8 f120;
-    char pad121[3];
-    u32 attacker_num_sum;
-
+/* functions of this file on the shared Health */
+struct At310 : Health {
     void lower_attacker_num(s8 n)
     {
         if (attacker_num_sum > n) {
@@ -34,8 +25,8 @@ struct At310 {
         } else {
             attacker_num_sum = 0;
         }
-        f120.b80 = attacker_num_sum >= stats->ideal_min_attackers;
-        f120.b40 = attacker_num_sum >= stats->ideal_min_attackers * 2;
+        flags120.b0 = attacker_num_sum >= stats->ideal_min_attackers;
+        flags120.b1 = attacker_num_sum >= stats->ideal_min_attackers * 2;
     }
 };
 
@@ -46,14 +37,11 @@ struct At520 {
     u16 crowd_attackers;
 };
 
-struct Fighter {
-    char pad0[0x310];
-    At310 health;
-    Fighter *rival;
-    char pad43c[0x520 - 0x43c];
-    At520 *crowd;
-
-    Fighter *get_rival() const { return rival; }
+/* functions of this file on the shared Character */
+struct Fighter : Character {
+    Character *get_rival() const { return health.rival; }
+    At520 *get_crowd() { return (At520 *)crowd; }
+    At310 *get_health() { return (At310 *)&health; }
 };
 
 struct Brain {
@@ -67,13 +55,13 @@ struct Brain {
     char pad3c[4];
     int target_change;
     char pad44[0x74 - 0x44];
-    Flags8 f74;
+    Bits8 f74;
 };
 
 } // namespace
 
 extern "C" {
-void Tactics_LeaveGroup(At310 *o, Fighter *f);
+void Tactics_LeaveGroup(Health *o, Character *f);
 void fn_80126404(Brain *o);
 }
 
@@ -81,25 +69,25 @@ void fn_80126404(Brain *o)
 {
     if (o->target && o->target->crowd) {
         if (o->owner->crowd) {
-            o->target->crowd->crowd_attackers--;
+            o->target->get_crowd()->crowd_attackers--;
         } else {
-            o->target->crowd->lone_attackers--;
+            o->target->get_crowd()->lone_attackers--;
         }
     }
-    if (o->f74.b20) {
-        o->f74.b40 = 1;
-        o->f74.b20 = 0;
+    if (o->f74.b2) {
+        o->f74.b1 = 1;
+        o->f74.b2 = 0;
     }
     if (o->target) {
         Tactics_LeaveGroup(&o->target->health, o->owner);
-        o->target->health.lower_attacker_num(o->owner->health.stats->effective_attacker_num);
-        o->f74.b02 = 1;
+        o->target->get_health()->lower_attacker_num(o->owner->health.stats->effective_attacker_num);
+        o->f74.b6 = 1;
         o->scan_timer = 0.0f;
         if (o->target->get_rival() == o->owner) {
-            o->target->rival = 0;
+            o->target->health.rival = 0;
         }
     }
-    o->f74.b80 = 1;
+    o->f74.b0 = 1;
     o->prev_target = o->target;
     o->target_change = 1;
     o->target = 0;

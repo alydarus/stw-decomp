@@ -3,9 +3,6 @@
 //CPP
 #include "match/ctx.h"
 
-
-#include "match/ctx.h"
-
 /* G2 t42w draft with the post as the ringm.h RING_POST macro */
 #include "match/G2/act3.h"
 extern "C" {
@@ -39,15 +36,15 @@ struct CombatActivity : Activity {
 void CombatActivity::SetState6_Recoil() {
     s32 k_;
     ((H16 *)this)->h6 = 6;
-    owner->f235.b4 = 0;
+    owner->flags235.b4 = 0;
     {
-        Owner *o = owner;
-        if (o->state != 0x49) o->f5d0.b7 = o->f5d0.b5 = o->f5d0.b6 = 0;
+        Character *o = owner;
+        if (o->anim.clip_id != 0x49) o->flags5d0.b7 = o->flags5d0.b5 = o->flags5d0.b6 = 0;
     }
     k_ = 0;
     X348(owner) = k_;
     {
-        char *m = (char *)owner->combat_mgr;
+        char *m = (char *)((void *)owner->combat_mgr);
         if (m && *(u8 *)m) {
             struct Slot *s;
             struct Ring *r_;

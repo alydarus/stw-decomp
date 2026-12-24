@@ -8,7 +8,7 @@
 
 struct O8028f3f0 {
     u8 pad0[0xe0];
-    ActorAnimView anim;
+    AnimPlayer anim;
     u8 pad1c0[0x5f4 - 0x1c0];
     int weapon_kind;
 };
@@ -19,8 +19,8 @@ struct T8028f3f0 {
 };
 
 extern "C" S_80358f58 D_80358f58;
-extern "C" void ActorAnimView_CaptureBlendPose(ActorAnimView *);
-extern "C" void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
 
 extern "C" void fn_8028f4f8(T8028f3f0 *, int);

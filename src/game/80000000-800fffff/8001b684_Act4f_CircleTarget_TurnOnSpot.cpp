@@ -13,25 +13,25 @@ struct G4 { float a, b, c, d, e; };
 extern G4 gG;
 extern float gS;
 extern "C" float fabsf_ptr(float *);
-extern "C" void Character_TurnBy(Owner *, float, float);
+extern "C" void Character_TurnBy(Character *, float, float);
 struct Act4f_CircleTarget : Activity {
     char p10[0x44 - 0x10]; unsigned char x44;
     void TurnOnSpot(float dt);
 };
 void Act4f_CircleTarget::TurnOnSpot(float dt) {
     if (fabsf_ptr(&dt) > 0.7853982f) {
-        Owner *o;
+        Character *o;
         int st;
         if (dt > 2.0734513f) st = 6;
         else if (dt > 0.0f) st = 4;
         else if (dt < -2.0734513f) st = 5;
         else st = 3;
         o = owner;
-        AE **anims = ((Rig *)o->skeleton)->anims;
+        AE **anims = ((Rig *)((char *)o->anim.skeleton))->anims;
         if (anims[st]) {
-            if (st != o->state) loop(o, st);
+            if (st != o->anim.clip_id) loop(o, st);
             x44 = 1;
-        } else if (o->state != 0x1a) {
+        } else if (o->anim.clip_id != 0x1a) {
             x44 = 0;
             loop(owner, 0x1a);
         }
@@ -40,27 +40,27 @@ void Act4f_CircleTarget::TurnOnSpot(float dt) {
         float s = -1.0f;
         if (x44) {
             AE *e;
-            Owner *o = owner;
-            AE **anims = ((Rig *)o->skeleton)->anims;
-            e = anims[o->state];
+            Character *o = owner;
+            AE **anims = ((Rig *)((char *)o->anim.skeleton))->anims;
+            e = anims[o->anim.clip_id];
             if (e->x30lo == 1) {
                 float a = 0.05f * (float)e->x32;
-                if (o->t1 >= a) {
+                if (o->anim.time >= a) {
                     float b = 0.05f * (float)e->x33;
-                    if (o->t1 < b) {
-                        o->f233.b6 = 0;
+                    if (o->anim.time < b) {
+                        o->flags233.b6 = 0;
                         s = 3.1415927f / (gS * (b - a));
                     } else {
-                        o->f233.b6 = 1;
+                        o->flags233.b6 = 1;
                     }
                 } else {
-                    o->f233.b6 = 1;
+                    o->flags233.b6 = 1;
                 }
             } else {
                 s = 3.1415927f / (gS * e->x8);
             }
         } else {
-            s = owner->stats->target_angular_velocity * gG.b;
+            s = owner->health.stats->target_angular_velocity * gG.b;
         }
         if (s > -1.0f) Character_TurnBy(owner, dt, s);
     }

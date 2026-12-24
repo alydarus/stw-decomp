@@ -7,29 +7,21 @@
 #include "include/game_enums.h"
 #include "include/anim_player.h"
 
-struct Character {
-    u8 pad0[0xe0];
-    ActorAnimView anim;
-};
 
-struct Activity {
-    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, state : 4;
-    Character *owner;
-};
-
-extern "C" void ActorAnimView_CaptureBlendPose(ActorAnimView *);
-extern "C" void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
+#include "include/shared/character.h"
 
-extern "C" void fn_80283d80(Activity *activity)
+extern "C" void fn_80283d80(ActivityData *activity)
 {
     Character *owner = activity->owner;
     switch (owner->anim.clip_id) {
     case ANIM_POWER_ATTACK_CENTERED_GENERIC:
         play(owner, 0x1a, 0.0f, 1.0f, 1);
-        activity->f2 = 1;
-        activity->f1 = 1;
-        activity->state = 8;
+        activity->flags.half.f2 = 1;
+        activity->flags.half.f1 = 1;
+        activity->flags.half.f6 = 8;
         break;
     }
 }

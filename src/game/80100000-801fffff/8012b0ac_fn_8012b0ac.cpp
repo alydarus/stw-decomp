@@ -8,61 +8,43 @@
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 /* GC 8012b160 passes the subobject at +0x310; 800a026c reads its pointer at +0x128. GC 8012b150 sign-extends the count byte. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 #include "include/gc_types.h"
-#include "include/battlestats_generated.h"
 #include "include/game_enums.h"
 
-typedef struct F8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } F8;
-struct At310 {
-    BattleStats *stats;
-    char p4[0x42 - 4]; F8 flags42;
-    char p43[0x124 - 0x43]; u32 attacker_num_sum;
-    void *rival;
-};
-typedef struct Ch {
-    char p0[6]; u16 uid;
-    char p8[0xc4 - 8]; int char_type;
-    char pc8[0x233 - 0xc8]; F8 flags233;
-    char p234[0x23a - 0x234]; F8 flags23a;
-    char p23b[0x310 - 0x23b]; At310 health;
-    char p43c[0x564 - 0x43c]; u32 ladder;
-    char p568[0x56c - 0x568]; F8 flags56c;
-} Ch;
-typedef struct Owner {
-    char p0[0x310]; BattleStats *stats;
-} Owner;
 typedef struct Sel {
-    char p0[0x24]; Owner *owner;
-    char p28[0x90 - 0x28]; Ch **list; u32 count;
+    char p0[0x24]; Character *owner;
+    char p28[0x90 - 0x28]; Character **list; u32 count;
     char p98[0xa4 - 0x98]; int mode;
 } Sel;
 
 extern "C" f32 Tactics_GetFarthestDistSq(void *arg0);
 
-static inline int IsDead(const Ch *c)
+static inline int IsDead(const Character *c)
 {
-    return c->flags233.b6;
+    return c->flags233.b1;
 }
 
-static inline u8 engaged(Ch *c)
+static inline u8 engaged(Character *c)
 {
     u8 r = 0;
-    if (c->ladder != 0 && !c->flags56c.b5) {
+    if ((u32)c->ladder != 0 && !c->flags56c.b2) {
         r = 1;
     }
     return r;
 }
 
-static inline u8 ready(Ch *c)
+static inline u8 ready(Character *c)
 {
     u8 r = 0;
-    if (c->health.flags42.b6 && c->health.flags42.b5) {
+    if (c->health.flags42.b1 && c->health.flags42.b2) {
         r = 1;
     }
     return r;
 }
 
-static inline u8 listed(Sel *s, Ch *c)
+static inline u8 listed(Sel *s, Character *c)
 {
     u32 i;
     for (i = 0; i < s->count; i++) {
@@ -73,21 +55,21 @@ static inline u8 listed(Sel *s, Ch *c)
     return 0;
 }
 
-extern "C" u8 fn_8012b0ac(Sel *s, Ch *c, f32 limit)
+extern "C" u8 fn_8012b0ac(Sel *s, Character *c, f32 limit)
 {
-    if (c->uid == 0 || IsDead(c) || c->flags233.b7) {
+    if (c->uid == 0 || IsDead(c) || c->flags233.b0) {
         return 0;
     }
     if (c->char_type != CT_THE_SPARTAN && engaged(c)) {
         return 0;
     }
-    if ((s8)s->owner->stats->effective_attacker_num + c->health.attacker_num_sum >= c->health.stats->ideal_min_attackers * 2 && Tactics_GetFarthestDistSq(&c->health) <= limit) {
+    if ((s8)s->owner->health.stats->effective_attacker_num + c->health.attacker_num_sum >= c->health.stats->ideal_min_attackers * 2 && Tactics_GetFarthestDistSq(&c->health) <= limit) {
         return 0;
     }
     if (!ready(c)) {
         return 0;
     }
-    if (c->flags23a.b4) {
+    if (c->flags23a.b3) {
         return 0;
     }
     if (s->mode == 6 && !listed(s, c)) {

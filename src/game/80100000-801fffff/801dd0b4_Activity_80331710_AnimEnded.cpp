@@ -4,11 +4,11 @@
 
 #include "match/G3/act.h"
 struct AF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-extern "C" void fn_80046ad0(Owner *);
+extern "C" void fn_80046ad0(Character *);
 struct A1 : Activity { A1(); };
 extern "C" void Activity_80331710_AnimEnded(A1 *a) {
-    Owner *o = a->owner;
-    switch (o->state) {
+    Character *o = a->owner;
+    switch (o->anim.clip_id) {
     case 0x41:
         loop(o, 0x1a);
         ((BF *)a)->f5 = 1;

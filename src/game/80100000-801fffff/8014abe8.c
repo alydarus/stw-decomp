@@ -5,7 +5,7 @@
 extern void fn_8014e3a0(Ent7Child *);
 void fn_8014abe8(Ent7Slots *o) {
     unsigned i;
-    AIChar *t;
+    Character *t;
     o->x38 = 2;
     o->x28 = 0;
     t = o->owner;

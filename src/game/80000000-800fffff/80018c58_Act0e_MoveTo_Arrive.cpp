@@ -10,22 +10,22 @@ struct Act0e_MoveTo : Activity {
     void Arrive();
 };
 void Act0e_MoveTo::Arrive() {
-    bf().b2 = 1;
-    bf().b1 = 1;
-    owner->f308.b3 = 1;
-    owner->f308.b1 = 0;
+    byte().hi.b2 = 1;
+    byte().hi.b1 = 1;
+    owner->flags308.b3 = 1;
+    owner->flags308.b1 = 0;
     if (x20) {
-        Owner *o = owner;
-        unsigned char ok = o->path_active && !o->x4fc;
+        Character *o = owner;
+        unsigned char ok = o->path.has_goal && !o->path.xac;
 
-        if (!ok && !o->f308.b5) {
+        if (!ok && !o->flags308.b5) {
             x24 = 7;
             return;
         }
     }
     {
-        Owner *o = owner;
-        if (o->state == 0xae) loop(o, 0xaf);
+        Character *o = owner;
+        if (o->anim.clip_id == 0xae) loop(o, 0xaf);
         else loop(o, 0);
     }
     x24 = 6;

@@ -5,33 +5,33 @@
  * host), then flag 75.b3 when the host's muller count reached its TOTALLY_MULLERED_BLOCK_COUNT */
 typedef struct BlockModule {
     CombatModule base;
-    AIChar *attacker;
+    Character *attacker;
     s32 attacker_uid;
     u8 x4c[0x74 - 0x4c];
-    AIBits flags74;
-    AIBits flags75;
+    Bits8 flags74;
+    Bits8 flags75;
 } BlockModule;
-void BlockModule_retarget(BlockModule *m, AIChar *c, int unused) {
+void BlockModule_retarget(BlockModule *m, Character *c, int unused) {
     f32 hx;
     f32 dx_new;
     f32 hz;
     f32 dx_cur;
     f32 dz_cur;
     f32 dz_new;
-    AIChar *host;
-    AIChar *host2;
-    AIChar *cur;
+    Character *host;
+    Character *host2;
+    Character *cur;
 
     if (m->flags74.b2) {
         cur = m->attacker;
         if (cur != NULL) {
             host = m->base.host;
-            hz = host->pos_z;
-            dz_cur = hz - cur->pos_z;
-            hx = host->pos_x;
-            dz_new = hz - c->pos_z;
-            dx_cur = hx - cur->pos_x;
-            dx_new = hx - c->pos_x;
+            hz = host->pos.z;
+            dz_cur = hz - cur->pos.z;
+            hx = host->pos.x;
+            dz_new = hz - c->pos.z;
+            dx_cur = hx - cur->pos.x;
+            dx_new = hx - c->pos.x;
             if (((dx_cur * dx_cur) + (dz_cur * dz_cur)) > ((dx_new * dx_new) + (dz_new * dz_new))) {
                 m->attacker = c;
                 if (c != NULL) {

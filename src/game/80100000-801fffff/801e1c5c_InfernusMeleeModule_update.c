@@ -23,23 +23,23 @@ extern float sda2_m4acc;
 extern float sda2_m4b1c;
 extern void InfernusMeleeModule_read_notes(InfernusMeleeModule *);
 extern void InfernusMeleeModule_set_state(InfernusMeleeModule *, int);
-extern void fn_800a1d80(AIHealth *, int);
-extern u8 is_fire_lane_clear(AIChar *, float, float, AIChar *, float *);
+extern void fn_800a1d80(Health *, int);
+extern u8 is_fire_lane_clear(Character *, float, float, Character *, float *);
 extern void fn_80127174(void *);
 extern void Path_MoveTo(void *, void *, void *);
 extern float Rng_float(int *);
 /* the character's path (Path of 80136654) at +0x450; its byte +0xab says that the character has arrived */
 typedef struct Walker { char p[0x450]; char path[0xab]; u8 arrived; } Walker;
 static inline u8 HasArrived(Walker *c) { return c->arrived; }
-static inline u8 IsOnLadder(AIChar *c) {
+static inline u8 IsOnLadder(Character *c) {
     u8 r = 0;
-    if (c->ladder != 0 && !c->flags56c.b2) r = 1;
+    if (((void *)c->ladder) != 0 && !c->flags56c.b2) r = 1;
     return r;
 }
 void InfernusMeleeModule_update(InfernusMeleeModule *m) {
     if (MsgRing_Pump(m->base.manager, 6)) InfernusMeleeModule_read_notes(m);
     if (m->base.target != 0 && m->state != 0) {
-        int k = m->base.host->group;
+        int k = m->base.host->health.group;
         if (k < 8) fn_800a1d80(&m->base.target->health, k);
     }
     switch (m->state) {
@@ -69,7 +69,7 @@ void InfernusMeleeModule_update(InfernusMeleeModule *m) {
                     if (v) return;
                 }
                 {
-                    AIChar *c;
+                    Character *c;
                     f32 *goal;
                     s->flags66.b3 = 0;
                     goal = s->path_goal;
@@ -92,9 +92,9 @@ void InfernusMeleeModule_update(InfernusMeleeModule *m) {
         break;
     case 4: {
         u8 ok = 1;
-        AIActivity *a = &m->base.manager->owner->activity;
-        if (!a->flags.b2 && !a->flags.b1) ok = 0;
-        if (ok || m->base.host->activity.id != 0xc0) {
+        ActivityData *a = &m->base.manager->owner->activity.data;
+        if (!a->flags.half.f2 && !a->flags.half.f1) ok = 0;
+        if (ok || m->base.host->activity.data.id != 0xc0) {
             float a, r;
             InfernusMeleeModule_set_state(m, 1);
             a = sda2_m4acc * (float)m->base.host->health.retaliate_level;

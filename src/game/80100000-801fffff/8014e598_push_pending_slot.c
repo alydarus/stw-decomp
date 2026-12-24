@@ -7,7 +7,7 @@
  * seven places at +0x32c */
 Ent7Slots *fn_80155e18(void);
 void fn_8014e598(Ent7Child *p) {
-    AIChar *o = p->host;
+    Character *o = p->host;
     Ent7Slots *m = fn_80155e18();
     s8 v;
     if (o->char_type == CT_HYDRA_MOTHERHEAD_DECAPITATED_HEAD) {

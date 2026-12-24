@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 /* is the health of the owner (+0x350, see 8014a258) at most 0x1E? */
-typedef struct BossOwner { u8 x0[0x350]; AIChar *owner; } BossOwner;
+typedef struct BossOwner { u8 x0[0x350]; Character *owner; } BossOwner;
 s32 fn_8014a218(BossOwner *b) {
     return b->owner->health.hp <= 0x1E;
 }

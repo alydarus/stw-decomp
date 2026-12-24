@@ -10,54 +10,53 @@
    - .sdata2 (checked by hand): 2.0f r2-0x2bd0.
    8005ab6c..8005ac0c produces three four-float weapon points; Skeleton.anim_data has 0x184 entries and bone_map has 0x23 bytes. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-typedef struct { f32 x, y, z, w; } Point;
 
 typedef struct { f32 r[4][4]; } Mat;
 typedef struct { char p0[0x30]; u8 top : 1, type : 7; char p31[0x3c - 0x31]; s8 joint; } Entry;
 
-typedef struct { char p0[0x188]; struct Skeleton *skel; Mat *pose; char p190[0x1ac - 0x190]; int sel; char p1b0[0x5f4 - 0x1b0]; int anim; } Body;
-typedef struct { char p0[4]; Body *self; char p8[0x18 - 8]; Body *other; } O;
+typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *other; } O;
 extern Mat D_80454bc0;
 extern int D_80351b98[];
-extern void WeaponVolume_world_points_single(const int *, Point *, const Mat *);
-extern void WeaponVolume_world_points(const int *, int, Point *, const Mat *);
+extern void WeaponVolume_world_points_single(const int *, V4 *, const Mat *);
+extern void WeaponVolume_world_points(const int *, int, V4 *, const Mat *);
 
-static inline Mat *joint_pose(Body *b, int j)
+static inline Mat *joint_pose(Character *b, int j)
 {
     u8 k;
-    if (!b->skel)
+    if (!b->anim.skeleton)
         return &D_80454bc0;
     k = (s8)j;
     if ((s8)j < 0x23)
-        k = b->skel->bone_map[(s8)j];
-    if (k >= b->skel->bone_count)
-        k = b->skel->bone_map[0];
-    return &b->pose[k];
+        k = b->anim.skeleton->bone_map[(s8)j];
+    if (k >= b->anim.skeleton->bone_count)
+        k = b->anim.skeleton->bone_map[0];
+    return &((Mat *)b->anim.bone_matrices)[k];
 }
 
-static inline void current_points(Body *b, Point *out)
+static inline void current_points(Character *b, V4 *out)
 {
     int j;
-    Entry *en = b->skel->anim_data[b->sel];
+    Entry *en = b->anim.skeleton->anim_data[b->anim.clip_id];
     if (en->type == 1)
         j = en->joint;
     else
         j = 0x3c;
     if (j == 0x3c)
-        WeaponVolume_world_points_single(&b->anim, out, joint_pose(b, D_80351b98[b->anim]));
+        WeaponVolume_world_points_single(&b->weapon_kind, out, joint_pose(b, D_80351b98[b->weapon_kind]));
     else
-        WeaponVolume_world_points(&b->anim, j, out, joint_pose(b, D_80351b98[j]));
+        WeaponVolume_world_points(&b->weapon_kind, j, out, joint_pose(b, D_80351b98[j]));
 }
 
 u8 fn_80282f1c(O *o)
 {
     if (o->other) {
-        Point cur[4];
+        V4 cur[4];
         Mat *ref;
         f32 ex, ey, ez;
-        current_points(o->self, cur);
+        current_points(o->base.owner, cur);
         ref = joint_pose(o->other, 0);
         ey = cur[0].y - ref->r[1][3];
         ex = cur[0].x - ref->r[0][3];

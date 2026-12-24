@@ -4,15 +4,14 @@
 #include "match/ai_character.h"
 extern char D_80323A38[];
 /* activity destructor: restores the owner's state bits and health mode, then 80048ac4(owner, 9) */
-typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; int id; const void *vtbl; } Act;
-void Character_SetAllianceGroup(AIChar *, int);
-void __dt__8ActivityFv(Act *, int);
-Act *fn_80152d34(Act *p) {
+void Character_SetAllianceGroup(Character *, int);
+void __dt__8ActivityFv(ActivityData *, int);
+ActivityData *fn_80152d34(ActivityData *p) {
     if (p != 0) {
         p->vtbl = D_80323A38;
         p->owner->flags233.b6 = 1;
-        p->x0.b2 = 1;
-        p->x0.b1 = 1;
+        p->flags.half.f2 = 1;
+        p->flags.half.f1 = 1;
         p->owner->health.mode = 0;
         p->owner->flags233.b2 = 0;
         Character_SetAllianceGroup(p->owner, 9);

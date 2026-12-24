@@ -6,7 +6,7 @@ void fn_80143e74(MeleeModule *, void *);
 
 s32 fn_80142c18(MeleeModule *m) {
     u8 go;
-    AIChar *t;
+    Character *t;
 
     t = m->base.target;
     if (t->flags234.b1) {
@@ -17,7 +17,7 @@ s32 fn_80142c18(MeleeModule *m) {
         goto done;
     }
     if (m->attack_timer <= m->x48) {
-        if (t->state30c.b3 && !m->base.host->health.stats->flags_79.b3) {
+        if (t->state30c.b3 && !m->base.host->health.stats->flags79.b3) {
             go = 0;
         } else {
             go = 1;

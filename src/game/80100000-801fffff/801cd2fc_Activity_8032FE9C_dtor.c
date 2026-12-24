@@ -3,7 +3,7 @@
 #include "match/ai_character.h"
 /* sound handle at +0x28: id, playing range, as in 801c91f0 */
 typedef struct Sound { u32 id; void *range; } Sound;
-typedef struct Act { AIBits x0; u8 x1[3]; AIChar *owner; s32 id; const void *vtbl; u8 x10[0x28 - 0x10]; Sound sound; } Act;
+typedef struct Act { Bits8 x0; u8 x1[3]; Character *owner; s32 id; const void *vtbl; u8 x10[0x28 - 0x10]; Sound sound; } Act;
 extern char D_8032FE9C[];
 void FxHandle_stop(Sound *);
 void __dt__8ActivityFv(Act *, int);

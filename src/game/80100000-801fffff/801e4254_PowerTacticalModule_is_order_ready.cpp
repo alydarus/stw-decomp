@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-extern "C" bool attacker_in_front_of(AIChar *, AIChar *, float);
+extern "C" bool attacker_in_front_of(Character *, Character *, float);
 
 struct A_801e4254 : PowerTacticalModule {
     bool f();

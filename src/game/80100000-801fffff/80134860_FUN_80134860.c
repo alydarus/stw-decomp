@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/steering_helper.h"
 void fn_80134860(SteeringHelper *s, void *unused) {
-    AIChar *owner;
+    Character *owner;
 
     if (s->manager->active != 0) {
         s->x58 = 1;

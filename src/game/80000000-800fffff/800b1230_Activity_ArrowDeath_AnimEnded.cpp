@@ -9,54 +9,38 @@
  * object at +0xe0 and the two timer calls follow 800b2074 and 80027f74 (ActorAnimView_CaptureBlendPose and MatrixBlock_StartClip take it). */
 /* Review (GPT-6.2 Astra): 800b1290/12a4 read the state twice from the loaded entity. 8003b870..8003b8a0 initialise Skeleton::anim_data (388 entries). fn_80046ad0 writes Character+0x5cc at 80046b1c. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 
-struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Clip { char p0[8]; f32 x8; };
-struct N {
-    char p0[0xa8]; Skeleton *xa8; char pac[0xb4 - 0xac];
-    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[0xe0 - 0xd1];
-};
-struct Ent {
-    char p0[0xe0];
-    N xe0;
-    char p1c0[0x234 - 0x1c0];
-    B8 x234;
-    char p235[0x5cc - 0x235];
-    int x5cc;
-};
-struct O {
-    char p0[4];
-    Ent *x4;
-};
 
 extern "C" {
-void ActorAnimView_CaptureBlendPose(N *p);
-void MatrixBlock_StartClip(N *p, N *q);
-void fn_80046ad0(Ent *p);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
+void MatrixBlock_StartClip(AnimPlayer *p, AnimPlayer *q);
+void fn_80046ad0(Character *p);
 }
 
-static inline void restart(Ent *e, int st, f32 t) {
-    if (e->xe0.xd0.b0) ActorAnimView_CaptureBlendPose(&e->xe0);
-    e->xe0.xcc = st;
-    e->xe0.xb8 = t;
-    e->xe0.xbc = 0.0f;
-    e->xe0.xb4 = (int)(e->xe0.xb8 / 0.05f);
-    e->xe0.xd0.b0 = 0;
-    MatrixBlock_StartClip(&e->xe0, &e->xe0);
+static inline void restart(Character *e, int st, f32 t) {
+    if (e->anim.flags.b0) ActorAnimView_CaptureBlendPose(&e->anim);
+    e->anim.clip_id = st;
+    e->anim.time = t;
+    e->anim.speed = 0.0f;
+    e->anim.frame = (int)(e->anim.time / 0.05f);
+    e->anim.flags.b0 = 0;
+    MatrixBlock_StartClip(&e->anim, &e->anim);
 }
 
-static inline int state_of(const Ent *e) { return e->xe0.xcc; }
+static inline int state_of(const Character *e) { return e->anim.clip_id; }
 
-static inline void replay(O *o) {
-    o->x4->x234.b0 = 0;
-    restart(o->x4, state_of(o->x4), static_cast<const Clip *>(o->x4->xe0.xa8->anim_data[o->x4->xe0.xcc])->x8 - 0.001f);
-    fn_80046ad0(o->x4);
+static inline void replay(ActivityData *o) {
+    o->owner->flags234.b0 = 0;
+    restart(o->owner, state_of(o->owner), static_cast<const Clip *>(o->owner->anim.skeleton->anim_data[o->owner->anim.clip_id])->x8 - 0.001f);
+    fn_80046ad0(o->owner);
 }
 
-extern "C" void Activity_ArrowDeath_AnimEnded(O *o) {
-    switch (o->x4->xe0.xcc) {
+extern "C" void Activity_ArrowDeath_AnimEnded(ActivityData *o) {
+    switch (o->owner->anim.clip_id) {
     case 0xb9:
         replay(o);
         break;

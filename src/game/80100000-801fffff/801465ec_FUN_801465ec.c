@@ -1,9 +1,9 @@
 /* FUN_801465ec @ 801465ec  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
-#include "match/ai_character.h"
+#include "include/shared/character.h"
 /* 0x20-byte slot of the table walked by 801463f0: a character, a use count at +0xc */
 typedef struct CharSlot {
-    AIChar *c;
+    Character *c;
     u8 x4[4];
     s32 x8;
     u16 xc;
@@ -16,15 +16,15 @@ typedef struct CharSlot {
     s32 x18;
     u8 x1c[4];
 } CharSlot;
-void fn_8016bbf8(u8 *, void *);
+void fn_8016bbf8(Character **, Character *);
 
-void fn_801465ec(CharSlot *s, AIChar *c) {
+void fn_801465ec(CharSlot *s, Character *c) {
     if (s->xc == 0) {
         c->crowd = 0;
         c->crowd_key = 0;
         return;
     }
-    fn_8016bbf8(s->c->x524, c);
+    fn_8016bbf8(&s->c->chain_self, c);
     c->crowd = 0;
     c->crowd_key = 0;
     s->xc = s->xc - 1;

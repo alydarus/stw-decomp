@@ -19,13 +19,13 @@ struct Act05_SteerBase : Activity {
     void StartTurn();
 };
 void Act05_SteerBase::StartTurn() {
-    Owner *o2;
+    Character *o2;
     int s;
-    Owner *o;
+    Character *o;
     x1d = 1;
     int st0;
     int st;
-    st0 = owner->state;
+    st0 = owner->anim.clip_id;
     st = st0;
     if (st0 < 3 || st0 > 10) st = pick();
     {
@@ -36,20 +36,20 @@ void Act05_SteerBase::StartTurn() {
             ang = wrap(x10 - owner->yaw, 6.2831855f);
         } else {
             o = owner;
-            t.z = o->v2e4.z - o->v.z;
-    t.y = o->v2e4.y - o->v.y;
-    t.x = o->v2e4.x - o->v.x;
+            t.z = o->steer.z - o->pos.z;
+    t.y = o->steer.y - o->pos.y;
+    t.x = o->steer.x - o->pos.x;
             d = t;
             o->steer_yaw = (float)atan2(d.x, d.z);
             ang = o->steer_turn = wrap(o->steer_yaw - o->yaw, 6.2831855f);
         }
         if (fabsf_ptr(&ang) < 0.08726646f) {
-            bf().b2 = 1;
-            bf().b1 = 1;
+            byte().hi.b2 = 1;
+            byte().hi.b1 = 1;
             if (!x1e) {
                 o = owner;
                 s = x18;
-                if (s != o->state) loop(o, s);
+                if (s != o->anim.clip_id) loop(o, s);
             }
         } else if (st != st0 && (x1e || st != 0)) {
             o2 = owner;

@@ -18,7 +18,6 @@
    Original unchecked shift and row access at GC 8012b264, 8012b274 / Xbox 0xc64ce, 0xc64d8. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
-#include "include/battlestats_generated.h"
 
 extern "C" {
 extern u32 D_8038ca98[];
@@ -32,9 +31,6 @@ enum AllianceGroup {
     GROUP_16, GROUP_17, GROUP_18, GROUP_19, GROUP_20, GROUP_21, GROUP_COUNT
 };
 
-struct Flags8 {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-};
 
 struct V4 {
     f32 x, y, z, w;
@@ -43,51 +39,33 @@ struct V4 {
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
     f32 magXZ2() const { return x * x + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct At310 {
-    BattleStats *stats;
-    char p4[0x42 - 4];
-    Flags8 flags42;
-    char p43[0x124 - 0x43];
-    u32 x124;
-    void *x128;
-
-    bool enough_attackers(s8 extra) const { return extra + x124 >= stats->ideal_min_attackers * 2; }
-    bool ready() const { return flags42.b40 && flags42.b20; }
+/* functions of this file on the shared Health */
+struct At310 : Health {
+    bool enough_attackers(s8 extra) const { return extra + attacker_num_sum >= stats->ideal_min_attackers * 2; }
+    bool ready() const { return flags42.b1 && flags42.b2; }
 };
 
-struct CharacterView {
-    char p0[0x14];
-    V4 pos;
-    char p24[0xc4 - 0x24];
-    int char_type;
-    char pc8[0x232 - 0xc8];
-    u8 alliance_group;
-    Flags8 flags233;
-    char p234[0x23a - 0x234];
-    Flags8 flags23a;
-    char p23b[0x310 - 0x23b];
-    At310 health;
-    char p43c[0x564 - 0x43c];
-    void *x564;
-    char p568[4];
-    Flags8 x56c;
-
-    bool engaged() const { return x564 != 0 && !x56c.b20; }
+/* functions of this file on the shared Character */
+struct CharacterView : Character {
+    bool engaged() const { return ((void *const)ladder) != 0 && !flags56c.b2; }
 };
 
 struct Navigator {
     char p0[0x24];
-    CharacterView *owner;
+    Character *owner;
     char p28[4];
-    CharacterView *target;
+    Character *target;
     char p30[0x90 - 0x30];
-    CharacterView **list;
+    Character **list;
     u32 count;
     char p98[0xa4 - 0x98];
     int mode;
 
-    bool listed(const CharacterView *c) const
+    bool listed(const Character *c) const
     {
         for (u32 i = 0; i < count; i++) {
             if (c == list[i])
@@ -101,22 +79,22 @@ struct Navigator {
 
 static inline u32 hostile_groups(AllianceGroup g) { return D_8038ca98[(u8)g]; }
 
-extern "C" bool fn_8012b22c(Navigator *nav, CharacterView *c, bool check_count, bool check_ready, f32 dist2)
+extern "C" bool fn_8012b22c(Navigator *nav, Character *c, bool check_count, bool check_ready, f32 dist2)
 {
-    CharacterView *self = nav->owner;
+    Character *self = nav->owner;
     if (!((1u << c->alliance_group) & hostile_groups((AllianceGroup)self->alliance_group)))
         return false;
-    if (c->char_type != 0 && c->engaged())
+    if (c->char_type != 0 && ((const CharacterView *)c)->engaged())
         return false;
-    if (check_count && c->health.enough_attackers(self->health.stats->effective_attacker_num)) {
+    if (check_count && ((const At310 &)c->health).enough_attackers(self->health.stats->effective_attacker_num)) {
         if (dist2 < 0.0f)
             dist2 = (self->pos - c->pos).magXZ2();
         if (Tactics_GetFarthestDistSq(&c->health) <= dist2)
             return false;
     }
-    if (check_ready && !c->health.ready())
+    if (check_ready && !((const At310 &)c->health).ready())
         return false;
-    if (c->flags23a.b10)
+    if (c->flags23a.b3)
         return false;
     if (nav->mode == 6 && !nav->listed(c))
         return false;

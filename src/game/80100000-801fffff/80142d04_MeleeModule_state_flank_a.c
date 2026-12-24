@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/melee_module.h"
 typedef struct Melee800e9124 { u8 x0[4]; f32 x4; } Melee800e9124;
-Melee800e9124 *AttackTable_get(AIChar *);
+Melee800e9124 *AttackTable_get(Character *);
 
 void fn_80142d04(MeleeModule *m) {
     Melee800e9124 *r;

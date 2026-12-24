@@ -7,7 +7,6 @@
 /* GC 800a1aac reads Health+0x64 with an additional 8-entry index. Health+0x13c is written at 8009f3a0 and the next subobject starts at Character+0x450 at 8003fb64. Reviewed by GPT-6.2 Astra. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/gc_types.h"
-#include "include/health_generated.h"
 
 struct V4 {
     f32 x, y, z, w;
@@ -21,6 +20,8 @@ struct V4 {
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
     f32 mag2() const { return x * x + y * y + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct Flags236 {
     u8 b7 : 1;
@@ -29,10 +30,6 @@ struct Flags236 {
     u8 rest : 5;
 };
 
-struct Health_800b07f4 {
-    Health prefix;
-    u8 p44[0x140 - sizeof(Health)];
-};
 
 struct Char_800b07f4 {
     u8 pad0[0x14];
@@ -40,7 +37,7 @@ struct Char_800b07f4 {
     u8 pad24[0x236 - 0x24];
     Flags236 x236;
     u8 pad237[0x310 - 0x237];
-    Health_800b07f4 health;
+    Health health;
     u8 pad450[0x570 - 0x450];
     Char_800b07f4 **x570;
     u8 pad574[0x580 - 0x574];
@@ -51,17 +48,15 @@ struct Char_800b07f4 {
 };
 
 struct Act_800b07f4 {
-    u8 pad0[4];
-    Char_800b07f4 *owner;
-    u8 pad8[0x28 - 8];
+    ActivityData base; char p10[0x28 - 0x10];
     u8 x28;
 };
 
-extern "C" void fn_800a1a74(Health_800b07f4 *h, u8 on, f32 f);
+extern "C" void fn_800a1a74(Health *h, u8 on, f32 f);
 
 extern "C" u8 FUN_800b07f4(Act_800b07f4 *a)
 {
-    Char_800b07f4 *owner = a->owner;
+    Char_800b07f4 *owner = ((Char_800b07f4 *)a->base.owner);
 
     if (owner->x580 != 0) {
         Char_800b07f4 *target = *owner->x570;

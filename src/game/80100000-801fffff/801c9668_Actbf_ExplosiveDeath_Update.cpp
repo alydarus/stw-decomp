@@ -28,10 +28,10 @@ struct AnimPlayer {
     f32 time;
     f32 speed;
     f32 loop_start;
-    f32 loop_duration;
+    f32 loop_length;
     int loop_end_frame;
     int clip_id;
-    u8 looping : 1, : 7;
+    struct { u8 b0 : 1, : 7; } flags;
     char pd1[0xe0 - 0xd1];
 };
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *a);

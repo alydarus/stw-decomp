@@ -18,12 +18,12 @@ struct V4 {
     V4() {}
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Colour {
     f32 r, g, b, alpha;
     Colour(f32 intensity, f32 a) : r(intensity), g(intensity), b(intensity), alpha(a) {}
 };
-struct Mtx44 { f32 m[4][4]; };
-struct Player { char p0[0x188]; Skeleton *skeleton; Mtx44 *bone_matrices; };
 struct PowerState { char p0[0x1d]; u8 active; };
 struct Options { u8 : 1; u8 alternate_page : 1; };
 struct Hud { char p0[0xbc]; Options *options; PowerState *power; char pc4[0xe40 - 0xc4]; char xe40[]; };
@@ -36,22 +36,22 @@ struct Screens {
     char menu[];
 };
 
-extern "C" Player *sda_m7708;
+extern "C" Character *sda_m7708;
 extern "C" u8 sda_m7304;
 extern "C" void *sda_m730c;
 extern "C" void *sda_m7308;
-extern "C" Mtx44 D_8038b178;
+extern "C" M44 D_8038b178;
 extern "C" char D_8035a138[];
 extern "C" u8 PowerState_is_meter_over_threshold(PowerState *p);
 extern "C" void FlashLight_Start(void *fx, const V4 &pos, const Colour *colour, u8 priority, f32 size, f32 t);
-extern "C" void ItemList_SetBones(void *menu, Mtx44 *m);
+extern "C" void ItemList_SetBones(void *menu, M44 *m);
 extern "C" void ItemList_HideAll(void *menu);
 extern "C" void CharacterLighting_Apply(void *p, int a);
 extern "C" void ItemList_Show(void *menu, int item, u8 on);
 
-static inline Mtx44 *bone_mtx(Player *c, int v)
+static inline M44 *bone_mtx(Character *c, int v)
 {
-    Skeleton *sk = c->skeleton;
+    Skeleton *sk = c->anim.skeleton;
     s8 id;
     u8 k;
     if (sk == NULL) return &D_8038b178;
@@ -59,7 +59,7 @@ static inline Mtx44 *bone_mtx(Player *c, int v)
     k = id;
     if (id < 0x23) k = sk->bone_map[id];
     if (k >= sk->bone_count) k = sk->bone_map[0];
-    return &c->bone_matrices[k];
+    return &c->anim.bone_matrices[k];
 }
 
 extern "C" void TheSpartanKind_SelectHeldModels(Screens *s, int page, void **main, void **side)
@@ -73,13 +73,13 @@ extern "C" void TheSpartanKind_SelectHeldModels(Screens *s, int page, void **mai
     if (n == 0 && !on) ok = 0;
     if (n) {
         on = 0;
-        Mtx44 *m = bone_mtx(sda_m7708, 9);
+        M44 *m = bone_mtx(sda_m7708, 9);
         V4 pos;
         pos = V4(m->m[0][3], m->m[1][3], m->m[2][3]);
         Colour colour(200.0f, 128.0f);
         FlashLight_Start(D_8035a138 + 0x106c, pos, &colour, 0x14, 7.0f, 0.0f);
     }
-    ItemList_SetBones(s->menu, sda_m7708->bone_matrices);
+    ItemList_SetBones(s->menu, sda_m7708->anim.bone_matrices);
     ItemList_HideAll(s->menu);
     CharacterLighting_Apply(s->hud->xe40, 1);
     *side = 0;

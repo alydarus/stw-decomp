@@ -23,8 +23,6 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-#include "include/health_generated.h"
-#include "include/character_generated.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 #include "include/game_enums.h"
@@ -58,14 +56,13 @@ struct V4 {
         z = tx * -s + z * c;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 static inline V4 operator-(const Vec4 &position, const V4 &origin) {
     return V4(position.x - origin.x, position.y - origin.y, position.z - origin.z);
 }
 
-struct M44 {
-    f32 m[4][4];
-};
 
 extern "C" M44 D_803a89d0;
 
@@ -78,25 +75,25 @@ struct S_chr_8014b0d8 : Character {
         return r;
     }
     u8 bone6_idx() const {
-        if (!skeleton) {
+        if (!anim.skeleton) {
             return 0;
         }
-        u8 b = skeleton->bone_map[6];
-        if (b >= skeleton->bone_count) {
-            b = skeleton->bone_map[0];
+        u8 b = anim.skeleton->bone_map[6];
+        if (b >= anim.skeleton->bone_count) {
+            b = anim.skeleton->bone_map[0];
         }
         return b;
     }
     V4 bone6_pos() const {
         M44 *mtx;
-        if (!skeleton) {
+        if (!anim.skeleton) {
             mtx = &D_803a89d0;
         } else {
-            u8 b = skeleton->bone_map[6];
-            if (b >= skeleton->bone_count) {
-                b = skeleton->bone_map[0];
+            u8 b = anim.skeleton->bone_map[6];
+            if (b >= anim.skeleton->bone_count) {
+                b = anim.skeleton->bone_map[0];
             }
-            mtx = &((M44 *)bone_matrices)[b];
+            mtx = &((M44 *)((void *const)anim.bone_matrices))[b];
         }
         return V4(mtx->m[0][3], mtx->m[1][3], mtx->m[2][3]);
     }
@@ -116,13 +113,9 @@ struct T_8014b0d8 {
     u8 pad354[4];
 };
 
-struct S_ent_8014b7c8 {
-    u8 pad0[0x14];
-    Vec4 pos;
-};
 
 extern "C" {
-extern S_ent_8014b7c8 *sda_m7708;
+extern Character *sda_m7708;
 void fn_8014b424(T_8014b0d8 *o, s8 i, V4 *out, V4 **tab);
 void fn_8014b4b0(T_8014b0d8 *o, s8 i, V4 *d);
 void fn_8014b560(T_8014b0d8 *o, S_chr_8014b0d8 *a, V4 *ra, S_chr_8014b0d8 *b, V4 *rb);
@@ -162,8 +155,8 @@ extern "C" void fn_8014b0d8(T_8014b0d8 *o) {
                 }
             }
             for (s8 j = 0; j < o->x20e; j++) {
-                if (o->x2dc[j] && o->x2ec[j] && j != i && o->x2ec[i]->activity.id == 0x94 &&
-                    o->x2ec[i]->anim_id != 0x1d) {
+                if (o->x2dc[j] && o->x2ec[j] && j != i && o->x2ec[i]->activity.data.id == 0x94 &&
+                    o->x2ec[i]->anim.clip_id != 0x1d) {
                     FUN_8014b7c8(o, o->x2ec[i], o->x2ec[j], res[j]);
                 }
             }
@@ -190,7 +183,7 @@ extern "C" void FUN_8014b7c8(T_8014b0d8 *o, S_chr_8014b0d8 *a, S_chr_8014b0d8 *b
         return;
     }
     V4 from = a->bone6_pos();
-    V4 to = sda_m7708->pos - from;
+    V4 to = (*(Vec4 *)&sda_m7708->pos) - from;
     f32 ang = atan2f(to.x, to.z);
     static bool s6ee2 = c_true;
     if (s6ee2) {
@@ -200,7 +193,7 @@ extern "C" void FUN_8014b7c8(T_8014b0d8 *o, S_chr_8014b0d8 *a, S_chr_8014b0d8 *b
     f32 best = 0.0f;
     bool found = false;
     for (s8 bone = b->bone6_idx(); bone >= 0; bone--) {
-        M44 *m = &((M44 *)b->bone_matrices)[bone];
+        M44 *m = &((M44 *)((void *)b->anim.bone_matrices))[bone];
         V4 d;
         d = V4(m->m[0][3] - from.x, m->m[1][3] - from.y, m->m[2][3] - from.z);
         d.rotY(-ang);

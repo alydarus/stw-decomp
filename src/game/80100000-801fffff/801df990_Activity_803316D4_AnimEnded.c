@@ -3,28 +3,28 @@
 #include "match/ai_character.h"
 void ActorAnimView_CaptureBlendPose(u8 *);
 void MatrixBlock_StartClip(u8 *, u8 *);
-void CombatActivity_SetState8(AIActivity *);
-void Activity_803316D4_AnimEnded(AIActivity *p) {
-    AIChar *q;
+void CombatActivity_SetState8(ActivityData *);
+void Activity_803316D4_AnimEnded(ActivityData *p) {
+    Character *q;
     s32 base;
-    switch (p->owner->anim_id) {
+    switch (p->owner->anim.clip_id) {
     case 0x49:
     case 0x4A:
-        p->flags.b2 = 1;
-        p->flags.b1 = 1;
+        p->flags.half.f2 = 1;
+        p->flags.half.f1 = 1;
         CombatActivity_SetState8(p);
         q = p->owner;
-        if (q->anim_flags.b0 != 0) ActorAnimView_CaptureBlendPose(q->anim);
-        q->anim_id = 0x1A;
-        q->anim_time = 0.0f;
-        q->anim_rate = 1.0f;
-        q->anim_frame = (s32)(q->anim_time / 0.05f);
-        q->anim_flags.b0 = 1;
-        q->anim_time_prev = q->anim_time;
-        base = q->anim_frame;
-        q->anim_frame_end = base + 2;
-        q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
-        MatrixBlock_StartClip(q->anim, q->anim);
+        if (q->anim.flags.b0 != 0) ActorAnimView_CaptureBlendPose((u8 *)&q->anim);
+        q->anim.clip_id = 0x1A;
+        q->anim.time = 0.0f;
+        q->anim.speed = 1.0f;
+        q->anim.frame = (s32)(q->anim.time / 0.05f);
+        q->anim.flags.b0 = 1;
+        q->anim.loop_start = q->anim.time;
+        base = q->anim.frame;
+        q->anim.loop_end_frame = base + 2;
+        q->anim.loop_length = (f32)(0.05f * (f32)q->anim.loop_end_frame) - q->anim.loop_start;
+        MatrixBlock_StartClip((u8 *)&q->anim, (u8 *)&q->anim);
         break;
     }
 }

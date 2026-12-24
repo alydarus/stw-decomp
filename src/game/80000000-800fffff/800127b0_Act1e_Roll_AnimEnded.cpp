@@ -5,16 +5,17 @@
 #include "match/G2/act3.h"
 
 struct Act1e_Roll : Activity {
+    virtual ~Act1e_Roll();
     void AnimEnded();
 };
 void Act1e_Roll::AnimEnded() {
-    Owner *o = owner;
-    switch (o->state) {
+    Character *o = owner;
+    switch (o->anim.clip_id) {
     case 0x26:
     case 0x27:
         play(o, 0x20);
-        bf().b2 = 1;
-        bf().b1 = 1;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
         break;
     }
 }

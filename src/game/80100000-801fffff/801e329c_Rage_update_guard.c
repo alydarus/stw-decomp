@@ -20,7 +20,7 @@ void Rage_roll_limit(PowerTask *task);
 
 static inline MeleeModule *MeleeOf(CombatManager *manager)
 {
-    CombatModule *m = manager->mod_melee;
+    CombatModule *m = manager->modules[5];
     if (m) {
         u8 b = 0;
         if (m->module_index == 5 || m->alt_id == 5) b = 1;

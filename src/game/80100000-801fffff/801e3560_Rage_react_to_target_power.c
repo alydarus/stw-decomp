@@ -10,7 +10,7 @@ extern DT D_80360434;
 extern char D_803c76ec[];
 extern char sda_m6630;
 extern u8 Rage_is_active(PowerState *);
-extern void Arrows_FarthestDistanceSq(void *, int, AIChar *, u8 *);
+extern void Arrows_FarthestDistanceSq(void *, int, Character *, u8 *);
 extern float Rng_float(char *);
 extern void Rage_roll_value(PowerTask *);
 void Rage_react_to_target_power(PowerTask *task) {

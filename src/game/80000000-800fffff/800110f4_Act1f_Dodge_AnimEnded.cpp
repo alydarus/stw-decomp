@@ -10,35 +10,36 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline void playS(Owner *o, int st, float sp) {
-    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
-    o->state = st;
-    o->t1 = 0.0f;
-    o->t2 = sp;
-    o->n = (int)(o->t1 / 0.05f);
-    o->f1b0.b0 = 0;
-    MatrixBlock_StartClip(&o->tm, &o->tm);
+static inline void playS(Character *o, int st, float sp) {
+    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = 0.0f;
+    o->anim.speed = sp;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
+    o->anim.flags.b0 = 0;
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 struct Act1f_Dodge : Activity {
+    virtual ~Act1f_Dodge();
     char p10[5]; unsigned char x15;
     void AnimEnded();
 };
 void Act1f_Dodge::AnimEnded() {
     if (x15) {
-        bf().b2 = 1;
-        bf().b1 = 1;
-        bf().b1 = 1;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
+        byte().hi.b1 = 1;
         x15 = 3;
     }
     if (x15 != 4) {
-        Owner *o = owner;
-        if (o->state == 0xc9) {
+        Character *o = owner;
+        if (o->anim.clip_id == 0xc9) {
             float n = wrap(3.1415927f + o->yaw, 6.2831855f);
-            if (o->yaw != n) o->yawChanged = 1;
+            if (o->yaw != n) o->yaw_changed = 1;
             o->yaw = n;
             {
-                Owner *p = owner;
-                playS(p, 0x14, p->stats->speed);
+                Character *p = owner;
+                playS(p, 0x14, p->health.stats->locomotion_speed);
             }
             x15 = 4;
         } else {

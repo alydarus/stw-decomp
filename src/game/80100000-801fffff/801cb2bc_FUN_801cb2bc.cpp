@@ -11,7 +11,6 @@
 #include "match/ctx.h"
 #include "include/gc_types.h"
 #include "include/game/inl_shared.h"
-typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 
 /* Members in the order of their Xbox bodies: 0x1ad190 constructor, 0x1ad530 mag2, 0x1ad760 difference, 0x1ad8b0 normalize. */
 struct V3 {
@@ -21,41 +20,29 @@ struct V3 {
     V3 operator-(const V3 &o) const { return V3(x - o.x, y - o.y, z - o.z); }
     void normalize() { f32 i = 1.0f / My_sqrtf(x * x + y * y + z * z); x *= i; y *= i; z *= i; }
 };
-typedef struct K { char p0[0xc0]; void *xc0; } K;
-struct E;
-struct Control { char p0[0x5c]; E *x5c; char p60[5]; F8 x65; char p66[0x80 - 0x66]; f32 x80; };
-struct State;
-typedef struct R { u8 x0; char p1[0xfc - 1]; K *character; char p100[4]; State *navigator; Control *steering; } R;
-typedef struct Ai { char p0[4]; int bone_count; char p8[0x624 - 8]; s8 bone_map; char p625[0x62d - 0x625]; u8 x62d; } Ai;
-typedef struct Mx { f32 m[4][4]; } Mx;
-typedef struct E {
-    char p0[0x14]; V3 pos;
-    char p20[0x50 - 0x20]; f32 yaw;
-    char p54[0xc4 - 0x54]; int char_type;
-    char pc8[0x188 - 0xc8]; Ai *skeleton; Mx *bone_matrices;
-    char p190[0x232 - 0x190]; u8 alliance_group; F8 flags233;
-    char p234[0x30c - 0x234]; F8 state30c;
-    char p30d[0x31a - 0x30d]; short hp;
-    char p31c[0x548 - 0x31c]; R *combat_mgr;
-    char p54c[0x61c - 0x54c]; struct E *x61c;
-} E;
-typedef struct Cell { char p0[0x100]; E *x100; } Cell;
-typedef struct O { char p0[4]; E *owner; char p8[0x28 - 8]; f32 x28; } O;
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+struct Character;
+struct SteeringHelper { char p0[0x5c]; Character *x5c; char p60[5]; Bits8 x65; char p66[0x80 - 0x66]; f32 x80; };
+struct TargetModule;
+typedef struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; s8 bone_map; char p625[0x62d - 0x625]; u8 x62d; } Skeleton;
+typedef struct Cell { char p0[0x100]; Character *x100; } Cell;
+typedef struct O { ActivityData base; char p10[0x28 - 0x10]; f32 x28; } O;
 extern u32 D_8038ca98[];
 static inline unsigned ally(int a, int b) { return (1u << a) & D_8038ca98[(u8)b]; }
 extern s8 sda_m68d4;
 extern f32 sda_m68d8;
 extern u8 sda_m7068[2];
 extern void *sda_m7538;
-extern "C" void Character_TakeFireDamage(E *, E *);
+extern "C" void Character_TakeFireDamage(Character *, Character *);
 extern "C" void Grid_GetCellsInRadius(void *, const Vec4 *, f32, Cell **, int, u8 *);
-extern "C" void fn_80127128(State *);
-extern "C" void fn_80134e9c(Control *, E *, f32);
+extern "C" void fn_80127128(TargetModule *);
+extern "C" void fn_80134e9c(SteeringHelper *, Character *, f32);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 rx(f32 x, f32 z, f32 s, f32 c) { return x * s + z * c; }
 static inline f32 rz(f32 x, f32 z, f32 s, f32 c) { return x * -c + z * s; }
-static inline s8 cur(Ai *ai) {
+static inline s8 cur(Skeleton *ai) {
     u8 k;
     if (ai == 0) {
         k = 0;
@@ -65,15 +52,15 @@ static inline s8 cur(Ai *ai) {
     }
     return k;
 }
-static inline u8 friendly(E *e, E *me) {
+static inline u8 friendly(Character *e, Character *me) {
     if (!ally(e->alliance_group, me->alliance_group)) {
         if (e->char_type == 0x2a) return 0;
-        if (!e->state30c.a0 && e->hp > 100) return 0;
+        if (!e->state30c.b0 && e->health.hp > 100) return 0;
     }
     return 1;
 }
 extern "C" u8 FUN_801cb2bc(O *o) {
-    E *a;
+    Character *a;
     f32 ang;
     f32 s;
     f32 c;
@@ -82,24 +69,24 @@ extern "C" u8 FUN_801cb2bc(O *o) {
     f32 px;
     f32 py;
     f32 pz;
-    Mx *mx;
+    M44 *mx;
     Vec4 q;
     Cell *list[9];
     u8 cnt;
     int n;
     u8 i;
     n = 0;
-    a = o->owner;
-    if (a->hp < 100) n = 3;
+    a = o->base.owner;
+    if (a->health.hp < 100) n = 3;
     ang = a->yaw;
     s = cos(ang);
     c = sin(ang);
     fx = rx(0.0f, 1.0f, s, c);
     fz = rz(0.0f, 1.0f, s, c);
-    a = o->owner;
+    a = o->base.owner;
     {
-        Mx *m0 = a->bone_matrices;
-        Ai *ai = a->skeleton;
+        M44 *m0 = a->anim.bone_matrices;
+        Skeleton *ai = a->anim.skeleton;
         mx = &m0[cur(ai)];
     }
     px = mx->m[0][3];
@@ -127,12 +114,12 @@ extern "C" u8 FUN_801cb2bc(O *o) {
     }
     Grid_GetCellsInRadius(sda_m7538, &q, 5.5f, list, 9, &cnt);
     for (i = 0; i < cnt; i++) {
-        E *e;
-        for (e = list[i]->x100; e != 0; e = e->x61c) {
+        Character *e;
+        for (e = list[i]->x100; e != 0; e = e->link.next) {
             f32 lim, dot;
-            if (e == o->owner) continue;
-            if (e->flags233.a1) continue;
-            V3 dd = e->pos - V3(px, py, pz);
+            if (e == o->base.owner) continue;
+            if (e->flags233.b1) continue;
+            V3 dd = (*(V3 *)&e->pos) - V3(px, py, pz);
             f32 d2 = dd.mag2();
             if (o->x28 > 0.0f && d2 > o->x28 * o->x28) continue;
             if (d2 < 81.0f) {
@@ -146,18 +133,18 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                 dd.normalize();
                 dot = dd.x * fx + dd.z * fz;
                 if (d2 < 81.0f && dot > lim) {
-                    Character_TakeFireDamage(e, o->owner);
-                    if (!friendly(e, o->owner)) {
+                    Character_TakeFireDamage(e, o->base.owner);
+                    if (!friendly(e, o->base.owner)) {
                         if (e->char_type == 0x2a) n = -1;
                         else n--;
                     }
                 } else {
-                    R *r = e->combat_mgr;
+                    CombatManager *r = e->combat_mgr;
                     if (r) {
-                        E *w;
+                        Character *w;
                         if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
-                            w = o->owner;
-                            if (r->x0 != 0 && r->character->xc0 == 0) {
+                            w = o->base.owner;
+                            if (r->active != 0 && ((void *)r->owner->power) == 0) {
                                 u8 t = 0;
                                 if (sda_m7068[1] || sda_m7068[0]) t = 1;
                                 if (!t) {
@@ -166,7 +153,7 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                                 }
                             }
                         } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {
-                            r->steering->x65.a6 = 1;
+                            r->steering->x65.b6 = 1;
                         }
                     }
                 }

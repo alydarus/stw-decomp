@@ -5,14 +5,10 @@
 /* GC 8007c198/8007c1b4 read and update the seed through r3, and 8007c1d0 returns f1; Xbox 0x101dd2 calls 0x11270. */
 /* GC 801ef760..801ef770 reads z/y/x, then 801ef778..801ef780 writes x/y/z only; 800e0028 forwards r4 to 800e06e0 and 80065f54, with reads of the unset w at 800e0e20 and 80065fd8. Xbox 0x101e30..0x101e42 supplies four lanes. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 
-struct BA {
-    u8 b0 : 1, b1 : 1, : 1, b3 : 1;
-    u8 b4 : 1, b5 : 1, : 2;
-};
-struct M44 { f32 m[4][4]; };
-struct P {
+struct Skeleton {
     int x0;
     int bone_count;
     char p8[0x624 - 0x8];
@@ -20,34 +16,17 @@ struct P {
     char p625[0x62a - 0x625];
     u8 x62a;
 };
-struct S24c {
-    BA x0;
-    BA x1;
-    char p2[0xc - 2];
-    void *xc;
-    char p10[0x80 - 0x10];
-    void *x80;
-    void set_bits() { x0.b1 = 1; x0.b4 = 1; x1.b3 = 1; }
+/* functions of this file on the shared ActivitySlot */
+struct S24c : ActivitySlot {
+    void set_bits() { data.flags.half.f1 = 1; data.flags.half.f4 = 1; data.flags.half.f11 = 1; }
 };
-struct A {
-    char p0[0x6];
-    u16 uid;
-    char p8[0x188 - 0x8];
-    P *skeleton;
-    M44 *bone_matrices;
-    char p190[0x233 - 0x190];
-    BA flags233;
-    char p234[0x23b - 0x234];
-    BA flags23b;
-    char p23c[0x24c - 0x23c];
-    S24c activity;
-};
+struct SlotBits { u8 b0 : 1, b1 : 1, : 6; };
 struct O {
     char p0[0x10];
-    A *entity;
+    Character *entity;
     u32 entity_uid;
     char p18;
-    BA flags;
+    SlotBits flags;
 };
 
 extern "C" {
@@ -56,18 +35,18 @@ extern char D_8038d9e0[];
 extern M44 D_803cc888;
 f32 Random_float(u32 *seed);
 void fn_800e0028(void *, Vec4 *, float);
-void Activities_StartFrazzedByPower(S24c *, A *, float);
+void Activities_StartFrazzedByPower(ActivitySlot *, Character *, float);
 }
 
-inline static M44 *bone(A *a)
+inline static M44 *bone(Character *a)
 {
     u8 k;
-    if (!a->skeleton)
+    if (!a->anim.skeleton)
         return &D_803cc888;
-    k = a->skeleton->x62a;
-    if (k >= a->skeleton->bone_count)
-        k = a->skeleton->bone_map;
-    return a->bone_matrices + k;
+    k = a->anim.skeleton->x62a;
+    if (k >= a->anim.skeleton->bone_count)
+        k = a->anim.skeleton->bone_map;
+    return a->anim.bone_matrices + k;
 }
 
 inline static void Pos(Vec4 *out, const M44 *mat)
@@ -80,13 +59,13 @@ inline static void Pos(Vec4 *out, const M44 *mat)
     out->z = tz;
 }
 
-extern "C" void SwarmSlot_attach(O *o, A *a, A *p)
+extern "C" void SwarmSlot_attach(O *o, Character *a, Character *p)
 {
     o->entity = a;
     if (a)
         o->entity_uid = a->uid;
     o->entity->flags23b.b4 = 1;
-    o->entity->activity.set_bits();
+    ((S24c &)o->entity->activity).set_bits();
     Activities_StartFrazzedByPower(&o->entity->activity, p, 1.0f);
     if (o->entity->flags233.b5) {
         f32 t = Random_float(&sda_m662c);

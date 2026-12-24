@@ -4,18 +4,18 @@
 #include "include/formation_area.h"
 s32 SlotList_Add(void *, void *);
 
-void Formation_add_member(Formation *formation, AIChar *c) {
+void Formation_add_member(Formation *formation, Character *c) {
     if (formation->mode == 3) {
-        if (c->post_set == 0) {
-            c->post_pos[0] = c->pos_x;
-            c->post_pos[1] = c->pos_y;
-            c->post_pos[2] = c->pos_z;
-            c->post_pos[3] = c->pos_w;
-            c->post_yaw = c->yaw;
-            c->post_set = 1;
+        if (c->path.post_set == 0) {
+            c->path.post_pos.x = c->pos.x;
+            c->path.post_pos.y = c->pos.y;
+            c->path.post_pos.z = c->pos.z;
+            c->path.post_pos.w = c->pos.w;
+            c->path.post_yaw = c->yaw;
+            c->path.post_set = 1;
         }
     } else {
-        c->post_set = 0;
+        c->path.post_set = 0;
         formation->next_place = 0;
         formation->xc = 0;
         formation->arranged = 0;

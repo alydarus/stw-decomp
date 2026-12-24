@@ -6,8 +6,6 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-#include "include/health_generated.h"
-#include "include/character_generated.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 #undef MSL_INLINE
@@ -47,34 +45,33 @@ struct V4 {
         return x * x + y * y + z * z;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct M44 {
-    f32 m[4][4];
-};
 
 extern "C" M44 D_803a89d0;
 
 struct S_chr_8014bad4 : Character {
     u8 bone6_idx() const {
-        if (!skeleton) {
+        if (!anim.skeleton) {
             return 0;
         }
-        u8 b = skeleton->bone_map[6];
-        if (b >= skeleton->bone_count) {
-            b = skeleton->bone_map[0];
+        u8 b = anim.skeleton->bone_map[6];
+        if (b >= anim.skeleton->bone_count) {
+            b = anim.skeleton->bone_map[0];
         }
         return b;
     }
     V4 bone6_pos() const {
         M44 *mtx;
-        if (!skeleton) {
+        if (!anim.skeleton) {
             mtx = &D_803a89d0;
         } else {
-            u8 b = skeleton->bone_map[6];
-            if (b >= skeleton->bone_count) {
-                b = skeleton->bone_map[0];
+            u8 b = anim.skeleton->bone_map[6];
+            if (b >= anim.skeleton->bone_count) {
+                b = anim.skeleton->bone_map[0];
             }
-            mtx = &((M44 *)bone_matrices)[b];
+            mtx = &((M44 *)((void *const)anim.bone_matrices))[b];
         }
         return V4(mtx->m[0][3], mtx->m[1][3], mtx->m[2][3]);
     }
@@ -138,7 +135,7 @@ extern "C" void fn_8014bad4(T_8014bad4 *self, s8 idx, V4 *out) {
                 max_z = 18.0f;
             }
             for (s8 bone = chr->bone6_idx(); bone >= 0; bone--) {
-                M44 *m = &((M44 *)chr->bone_matrices)[bone];
+                M44 *m = &((M44 *)((void *)chr->anim.bone_matrices))[bone];
                 V4 d;
                 d = V4(m->m[0][3] - n->x0.x, m->m[1][3] - n->x0.y, m->m[2][3] - n->x0.z);
                 d.rotY(-ang);

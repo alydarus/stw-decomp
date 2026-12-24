@@ -12,7 +12,7 @@ typedef struct ActivitySlot {
 
 extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void *Activities_placement_new(int size, ActivitySlot *);
-extern "C" void __ct__14Acta0_Hydra160FP5Owner(void *, struct Character *);
+extern "C" void __ct__14Acta0_Hydra160FP9Character(void *, struct Character *);
 
 extern "C" void fn_8014ece8(ActivitySlot *slot)
 {
@@ -21,5 +21,5 @@ extern "C" void fn_8014ece8(ActivitySlot *slot)
     Activities_Destroy(slot);
     state = Activities_placement_new(16, slot);
     if (state)
-        __ct__14Acta0_Hydra160FP5Owner(state, slot->activity_owner);
+        __ct__14Acta0_Hydra160FP9Character(state, slot->activity_owner);
 }

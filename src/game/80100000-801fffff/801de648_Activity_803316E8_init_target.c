@@ -3,10 +3,10 @@
 #include "match/ai_character.h"
 #include "include/power_state.h"
 /* character types that never do this: 0x10 CRASSUS, 0x35 BEOWULF, 0x38 NEMESIS (game_enums.h) */
-typedef struct T_801de648 { char p0[0x18]; AIChar *owner; char p1c[0x46 - 0x1c]; s8 x46; } T_801de648;
+typedef struct T_801de648 { char p0[0x18]; Character *owner; char p1c[0x46 - 0x1c]; s8 x46; } T_801de648;
 void Activity_803316E8_init_target(T_801de648 *t) {
     s32 char_type;
-    AIChar *owner;
+    Character *owner;
     PowerState *power;
 
     t->owner->flags5d0.b3 = 1;

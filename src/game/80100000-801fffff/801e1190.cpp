@@ -16,11 +16,11 @@ extern "C" {
 struct Plasma { char data[0x750]; };
 extern Plasma D_803d6c24[];
 int PowerState_add_rage(PowerState *, int);
-void fn_80201118(Plasma *, AIChar *, int);
-void Activities_StartPowerRecharge(AIActivity *, AIChar *, int);
-int Character_ApplyDamage(AIChar *, int, int, int);
-void fn_80020ddc(AIActivity *, V *);
-void fn_80020d5c(AIActivity *, AIChar *, int, int);
+void fn_80201118(Plasma *, Character *, int);
+void Activities_StartPowerRecharge(ActivityData *, Character *, int);
+int Character_ApplyDamage(Character *, int, int, int);
+void fn_80020ddc(ActivityData *, V *);
+void fn_80020d5c(ActivityData *, Character *, int, int);
 void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast);
 }
 static inline void set3(V *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
@@ -29,7 +29,7 @@ static inline float lenSq(const V *v) { float yy = sq(v->y); float zz = sq(v->z)
 void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
     float r = blast->radius;
     Class_v80316cf0 *goal;
-    AIChar *host;
+    Character *host;
     m->blast = 0;
     m->flags.b1 = 0;
     m->place = 0;
@@ -38,10 +38,10 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
     goal = m->base.goal;
     m->base.goal = 0;
     host = m->base.tactical.base.host;
-    if (host->activity.id == 0xc3) {
-        host->activity.flags.b1 = 1;
-        host->activity.flags.b4 = 1;
-        host->activity.flags2.b3 = 1;
+    if (host->activity.data.id == 0xc3) {
+        host->activity.data.flags.half.f1 = 1;
+        host->activity.data.flags.half.f4 = 1;
+        host->activity.data.flags.half.f11 = 1;
     }
     {
         V *q = blast->vf098();
@@ -51,7 +51,7 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         V *pb = &b;
         float d;
         host = m->base.tactical.base.host;
-        set3(pa, host->pos_x - q->x, host->pos_y - q->y, host->pos_z - q->z);
+        set3(pa, host->pos.x - q->x, host->pos.y - q->y, host->pos.z - q->z);
         pb->x = pa->x;
         pb->y = pa->y;
         pb->z = pa->z;
@@ -59,7 +59,7 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         d = lenSq(pb);
         if (d > r * r) return;
     }
-    if (host->activity.id == 0xc3) {
+    if (host->activity.data.id == 0xc3) {
         V *q = blast->vf098();
         V a;
         V b;
@@ -67,7 +67,7 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         V *pb = &b;
         float d;
         host = m->base.tactical.base.host;
-        set3(pa, host->pos_x - q->x, host->pos_y - q->y, host->pos_z - q->z);
+        set3(pa, host->pos.x - q->x, host->pos.y - q->y, host->pos.z - q->z);
         pb->x = pa->x;
         pb->y = pa->y;
         pb->z = pa->z;
@@ -76,18 +76,18 @@ void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast) {
         if (d < 4.0f) {
             if (host->power) PowerState_add_rage(host->power, 0x32);
             host = m->base.tactical.base.host;
-            host->activity.flags.b1 = 1;
-            host->activity.flags.b4 = 1;
-            host->activity.flags2.b3 = 1;
+            host->activity.data.flags.half.f1 = 1;
+            host->activity.data.flags.half.f4 = 1;
+            host->activity.data.flags.half.f11 = 1;
             fn_80201118(&D_803d6c24[1], m->base.tactical.base.host, 0xb4);
-            Activities_StartPowerRecharge(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 0);
+            Activities_StartPowerRecharge(&m->base.tactical.base.host->activity.data, m->base.tactical.base.target, 0);
         }
     } else {
-        host->activity.flags.b1 = 1;
-        host->activity.flags.b4 = 1;
-        host->activity.flags2.b3 = 1;
+        host->activity.data.flags.half.f1 = 1;
+        host->activity.data.flags.half.f4 = 1;
+        host->activity.data.flags.half.f11 = 1;
         Character_ApplyDamage(m->base.tactical.base.host, 0x32, 0, 1);
-        if (goal) fn_80020ddc(&m->base.tactical.base.host->activity, goal->vf098());
-        else fn_80020d5c(&m->base.tactical.base.host->activity, m->base.tactical.base.target, 0xf, 0);
+        if (goal) fn_80020ddc(&m->base.tactical.base.host->activity.data, goal->vf098());
+        else fn_80020d5c(&m->base.tactical.base.host->activity.data, m->base.tactical.base.target, 0xf, 0);
     }
 }

@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-extern "C" u8 attacker_in_front_of(AIChar *, AIChar *, f32);
+extern "C" u8 attacker_in_front_of(Character *, Character *, f32);
 extern "C" void fn_8013ce10(PowerTacticalModule *);
 extern "C" void fn_8013d894(PowerTacticalModule *, int);
 extern "C" void PowerTacticalModule_act(PowerTacticalModule *m) {

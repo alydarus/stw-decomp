@@ -3,11 +3,10 @@
 #include "match/ai_character.h"
 /* replaces the activity in a character's slot: 8001e6c4 destroys the old one, 8001e6fc is the placement
  * operator new (returns the slot), the constructor gets the word after the slot (AIChar +0x2cc) */
-typedef struct ActivitySlot { AIActivity a; s32 next; } ActivitySlot;
 void Activities_Destroy(ActivitySlot *);
 u32 Activities_placement_new(s32, ActivitySlot *);
 
 void fn_8014e9a8(ActivitySlot *p, s32 a1) {
     Activities_Destroy(p);
-    { u32 r = Activities_placement_new(0x18, p); if (r != 0) fn_8014ee18(r, p->next, a1); }
+    { u32 r = Activities_placement_new(0x18, p); if (r != 0) fn_8014ee18(r, (int)p->character, a1); }
 }

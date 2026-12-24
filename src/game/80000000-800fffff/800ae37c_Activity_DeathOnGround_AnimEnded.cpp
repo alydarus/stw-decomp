@@ -6,30 +6,30 @@
 struct Anim { char p[8]; float x8; };
 struct Tab { int p[3]; Anim *a[1]; };
 struct A1 : Activity { A1(); };
-extern "C" void fn_80046ad0(Owner *);
-static inline void playAt(Owner *o, int st, float t) {
-    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
-    o->state = st;
-    o->t1 = t;
-    o->t2 = 0.0f;
-    o->n = (int)(o->t1 / 0.05f);
-    o->f1b0.b0 = 0;
-    MatrixBlock_StartClip(&o->tm, &o->tm);
+extern "C" void fn_80046ad0(Character *);
+static inline void playAt(Character *o, int st, float t) {
+    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = t;
+    o->anim.speed = 0.0f;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
+    o->anim.flags.b0 = 0;
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 extern "C" void Activity_DeathOnGround_AnimEnded(A1 *a) {
-    Owner *o = a->owner;
-    switch (o->state) {
+    Character *o = a->owner;
+    switch (o->anim.clip_id) {
     case 0xb4: {
-        int state = o->state;
-        Tab *tab = (Tab *)o->x188;
+        int state = o->anim.clip_id;
+        Tab *tab = (Tab *)((char *)o->anim.skeleton);
         Anim *anim = tab->a[state];
         playAt(o, 0xb4, anim->x8 - 0.001f);
         fn_80046ad0(a->owner);
         break;
     }
     case 0xb5: {
-        int state = o->state;
-        Tab *tab = (Tab *)o->x188;
+        int state = o->anim.clip_id;
+        Tab *tab = (Tab *)((char *)o->anim.skeleton);
         Anim *anim = tab->a[state];
         playAt(o, 0xb5, anim->x8 - 0.001f);
         fn_80046ad0(a->owner);

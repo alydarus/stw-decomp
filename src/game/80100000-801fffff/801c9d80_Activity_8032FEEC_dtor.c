@@ -3,9 +3,9 @@
 #include "match/ai_character.h"
 /* the three effect handles (-1 = none) are set by the constructor 801c9b90, which takes the last from the list at +0x1f8 */
 typedef struct Actc0 {
-    AIBits x0;
+    Bits8 x0;
     u8 x1[3];
-    AIChar *owner;
+    Character *owner;
     s32 id;
     const void *vtbl;
     void *x10;

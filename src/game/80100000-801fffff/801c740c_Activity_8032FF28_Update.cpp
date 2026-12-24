@@ -11,8 +11,8 @@
    player at actor+0xe0. 801c4c60 reads all four components and returns a float.
    Xbox 69a5c..62 calls play on the embedded player; Xbox 69a93..aa7 compares this floor plus the margin with the actor height. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Vec4 { f32 x, y, z, w; };
 
 struct Clip {
     char p0[0x32];
@@ -20,35 +20,15 @@ struct Clip {
     u8 length;
 };
 
-struct ClipSet {
+struct Skeleton {
     char p0[0xc];
     Clip *clip[0x184];
 };
 
-struct AnimPlayer {
-    char p0[0xa8];
-    ClipSet *clips;
-    char pac[8];
-    int frame;
-    f32 time, speed;
-    f32 loop_start;
-    f32 loop_duration;
-    int loop_end_frame;
-    int clip_id;
-    u8 looping : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
-    char pd1[0xe0 - 0xd1];
-};
 
-struct Actor {
-    char p0[0x14];
-    Vec4 pos;
-    char p24[0xe0 - 0x24];
-    AnimPlayer anim;
-    char p1c0[0x224 - 0x1c0];
-    f32 ground;
-    f32 floor_height() const { return ground; }
-    char p228[0x234 - 0x228];
-    u8 airborne : 1, c1 : 1, c2 : 1, c3 : 1, c4 : 1, c5 : 1, c6 : 1, c7 : 1;
+/* functions of this file on the shared Character */
+struct Actor : Character {
+    f32 floor_height() const { return ground_y; }
 };
 
 struct Cfg {
@@ -64,10 +44,7 @@ struct Ledge {
 };
 
 struct Climb {
-    u8 f0 : 1, hang : 1, drop : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1;
-    char p1[3];
-    Actor *actor;
-    char p8[0x10 - 8];
+    ActivityData base;
     Ledge *ledge;
     u32 ledge_id;
     char p18[0x28 - 0x18];
@@ -90,10 +67,10 @@ struct Climb {
 extern "C" char D_8035b330[];
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-extern "C" u8 EntityManager_has_pickup_from(char *, Actor *, int);
-extern "C" void fn_8015a14c(int, const Vec4 *, int);
+extern "C" u8 EntityManager_has_pickup_from(char *, Character *, int);
+extern "C" void fn_8015a14c(int, const V4 *, int);
 extern "C" void fn_80159cc4(int);
-extern "C" f32 hover_height__17Activity_8032FF50FiPvii(Climb *, u8, const Vec4 *, u8, u8);
+extern "C" f32 hover_height__17Activity_8032FF50FiPvii(Climb *, u8, const V4 *, u8, u8);
 
 #include "include/anim_play.h"
 
@@ -102,26 +79,26 @@ extern "C" void Activity_8032FF28_Update(Climb *c)
     if (!c->ledge_ok())
         c->active = 0;
     if (c->active) {
-        Actor *e = c->actor;
-        Clip *k = e->anim.clips->clip[e->anim.clip_id];
+        Character *e = c->base.owner;
+        Clip *k = e->anim.skeleton->clip[e->anim.clip_id];
         if (e->anim.time >= 0.05f * (f32)k->length) {
             if (c->ledge->cfg->x1a != 0 || EntityManager_has_pickup_from(D_8035b330, e, 0)) {
-                fn_8015a14c(0x37, &c->actor->pos, 0);
+                fn_8015a14c(0x37, &c->base.owner->pos, 0);
                 fn_80159cc4(0x4b);
-                play(c->actor, 0x3d, 0.05f * (f32)k->loop_start, 1.0f, 1);
+                play(c->base.owner, 0x3d, 0.05f * (f32)k->loop_start, 1.0f, 1);
             } else {
                 c->active = 0;
             }
         }
     }
     if (!c->done) {
-        hover_height__17Activity_8032FF50FiPvii(c, c->active, &c->actor->pos, 0, 0);
-        if (!c->active && c->actor->pos.y < 0.25f + c->actor->floor_height()) {
+        hover_height__17Activity_8032FF50FiPvii(c, c->active, &c->base.owner->pos, 0, 0);
+        if (!c->active && c->base.owner->pos.y < 0.25f + ((const Actor *)c->base.owner)->floor_height()) {
             c->done = 1;
-            c->actor->airborne = 0;
-            if (c->actor->anim.clip_id == 0x1a) {
-                c->drop = 1;
-                c->hang = 1;
+            c->base.owner->flags234.b0 = 0;
+            if (c->base.owner->anim.clip_id == 0x1a) {
+                c->base.flags.byte.hi.b2 = 1;
+                c->base.flags.byte.hi.b1 = 1;
             }
         }
     }

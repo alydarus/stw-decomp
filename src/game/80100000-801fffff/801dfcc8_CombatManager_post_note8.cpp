@@ -19,8 +19,6 @@
 #include "match/FP/n17t/ring17.h"
 
 /* Ring slot (0x14 bytes) as this ring uses it: the posting character and a value at +0, +4. */
-struct Slot { Character *sender; int arg; u8 isfree; u8 flag; u8 p[2]; int type; int listeners; };
-struct Ring { Slot slot[10]; u32 pending; u8 pad[9]; u8 live; s8 write; };
 
 struct EntityManager;
 
@@ -32,7 +30,7 @@ struct Nav_3c {
 
 /* Navigator (CombatManager +0x104, built by fn_80125414, 0xd0 bytes): +0x2c target, +0x3c bit 0x08 = target held
  * by handle, +0x98 that handle (80125ba4 compares it with a character's uid). */
-struct T_80125414 {
+struct TargetModule {
     u8 pad0[0x2c];
     Character *x2c;
     u8 pad30[0x3c - 0x30];
@@ -43,13 +41,6 @@ struct T_80125414 {
     inline void *x2c_x98();
 };
 
-struct CombatManager {
-    u8 x0;
-    u8 pad1[7];
-    Ring ring;
-    u8 pade0[0x24];
-    T_80125414 *navigator;
-};
 
 extern EntityManager D_8035b330;
 extern char D_803028f0[];
@@ -61,13 +52,13 @@ extern "C" void fn_8007bb7c(void);
 /* The release half of RING_REL, as an inline function: with the slot pointer declared inside the loop
  * (as RING_REL does) the slot and ring pointers swap r4/r5 here; RING_POSTR below keeps the macro. */
 static inline void ring_rel(CombatManager *m, int type) {
-    Slot *t;
-    Ring *r = &m->ring;
+    MsgSlot *t;
+    MsgRing *r = &m->ring;
     int k;
     for (k = 0; k < 10; k++) {
         t = &r->slot[k];
-        if (t->isfree == 0 && t->type == type) {
-            t->isfree = 1;
+        if (t->is_free == 0 && t->type == type) {
+            t->is_free = 1;
             t->type = 1;
             t->flag = 0;
             r->live -= 1;
@@ -76,7 +67,7 @@ static inline void ring_rel(CombatManager *m, int type) {
     }
 }
 
-inline void *T_80125414::x2c_x98() {
+inline void *TargetModule::x2c_x98() {
     if (x3c.b4) {
         if (x98 != 0) {
             return EntityManager_get_entity_mapped(&D_8035b330, x98)->s42();
@@ -87,12 +78,12 @@ inline void *T_80125414::x2c_x98() {
 }
 
 extern "C" void CombatManager_post_note8(CombatManager *m, Character *c) {
-    Ring *r_;
-    Slot *s;
+    MsgRing *r_;
+    MsgSlot *s;
     s8 i_;
     s8 st_;
     int k_;
-    if (m->x0 == 0) {
+    if (m->active == 0) {
         ring_rel(m, 8);
     }
     if (m->navigator->x2c_x98() == 0 && c != 0) {
@@ -100,7 +91,7 @@ extern "C" void CombatManager_post_note8(CombatManager *m, Character *c) {
     }
     r_ = &m->ring;
     RING_POSTR(8, D_803028f0 + 0x172, s)
-    s->sender = c;
-    s->arg = 1;
+    s->arg.sender = c;
+    s->arg2.kind = 1;
     s->flag = 1;
 }

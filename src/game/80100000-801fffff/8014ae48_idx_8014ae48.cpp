@@ -6,10 +6,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-#include "include/health_generated.h"
-#include "include/character_generated.h"
 #include "include/game_enums.h"
 
 struct Ent : Character {

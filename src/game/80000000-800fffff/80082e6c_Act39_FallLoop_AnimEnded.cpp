@@ -6,25 +6,26 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct Character : Owner {
-    char pad[0x5e4 - sizeof(Owner)];
-    Character *last_attacker;
+struct OwnCharacter : Character {
+    char pad[0x5e4 - sizeof(Character)];
+    OwnCharacter *last_attacker;
 };
-extern "C" void fn_80046ad0(Owner *);
+extern "C" void fn_80046ad0(Character *);
 struct Act39_FallLoop : Activity {
+    virtual ~Act39_FallLoop();
     void AnimEnded();
 };
 void Act39_FallLoop::AnimEnded() {
-    Owner *o = owner;
-    switch (o->state) {
+    Character *o = owner;
+    switch (o->anim.clip_id) {
     case 0x112:
         rewind(o);
         break;
     case 0x113:
         loop(o, 0);
-        ((Character *)owner)->last_attacker = 0;
-        bf().b2 = 1;
-        bf().b1 = 1;
+        ((OwnCharacter *)owner)->last_attacker = 0;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
         break;
     case 0:
         rewind(o);

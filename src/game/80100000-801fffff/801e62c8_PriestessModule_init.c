@@ -22,12 +22,12 @@ void PriestessModule_init(PriestessIdleModule *m)
 {
     m->base.host->flags235.b5 = 0;
     Stop__10MoveModuleFv(m->base.steering);
-    CopyPosition(m->home_pos, m->base.host->spawn_pos);
+    CopyPosition(m->home_pos, (&m->base.host->spawn_pos.x));
     m->grab_timer = 0.1f * m->base.host->health.retaliate_level;
     m->attack_timer = 3.0f * (0.1f * m->base.host->health.retaliate_level);
     m->charge.group = -1;
-    m->charge.x8 = m->charge.owner->xa8;
-    m->charge.saved_hitbox = m->charge.owner->skeleton->hitbox_cfg[4];
+    m->charge.x8 = m->charge.owner->radius;
+    m->charge.saved_hitbox = m->charge.owner->anim.skeleton->hitbox_cfg[4];
     m->charge.owner->health.hit_count = 0;
     m->charge.time = 0.0f;
     m->charge.flags.b1 = 1;

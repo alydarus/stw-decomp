@@ -12,38 +12,38 @@
 
 struct Act_801ce7e4 {
     u16 flags;
-    Actor_800a8204 *owner;
+    Character *owner;
     s32 id;
     void *vtbl;
     u8 p10[0x20 - 0x10];
     s32 stage;
 };
 
-extern "C" void ActorAnimView_CaptureBlendPose(Player_800a8204 *);
-extern "C" void MatrixBlock_StartClip(Player_800a8204 *, Player_800a8204 *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 
 #include "include/anim_play.h"
 #include "include/game/inl_shared.h"
 
 
-static inline void face(Actor_800a8204 *e, f32 yaw)
+static inline void face(Character *e, f32 yaw)
 {
     if (e->yaw != yaw)
-        e->turned = 1;
+        e->yaw_changed = 1;
     e->yaw = yaw;
 }
 
 extern "C" void Actd2_PlantBomb_AnimEnded(Act_801ce7e4 *a)
 {
     if (a->stage != 3) {
-        Actor_800a8204 *e = a->owner;
+        Character *e = a->owner;
         f32 t = e->yaw;
         t = t + 3.1415927f;
         face(a->owner, wrap(t, 6.2831855f));
         play(a->owner, 0x1a, 0.0f, 1.0f, 0);
         a->stage = 3;
     } else {
-        Actor_800a8204 *e = a->owner;
+        Character *e = a->owner;
         e->anim.time = 0.0f;
         e->anim.frame = 0;
         MatrixBlock_StartClip(&e->anim, &e->anim);

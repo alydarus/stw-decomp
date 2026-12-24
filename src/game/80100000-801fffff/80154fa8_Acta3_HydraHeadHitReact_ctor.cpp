@@ -5,38 +5,37 @@
 #include "match/ctx.h"
 
 #include "match/G3/act.h"
-struct OwX { char p[0x34c]; int x34c; };
-extern Owner *sda13_m7708;
+extern Character *sda13_m7708;
 extern char D_803af484[];
-extern "C" void fn_80204340(void *, int, Owner *);
+extern "C" void fn_80204340(void *, int, Character *);
 struct Acta3_HydraHeadHitReact : Activity {
     float x10; u8 x14; char p15[3]; int x18; u8 x1c, x1d; char p1e[2]; V4 v;
     virtual void d0();
-    Acta3_HydraHeadHitReact(Owner *o);
+    Acta3_HydraHeadHitReact(Character *o);
 };
-Acta3_HydraHeadHitReact::Acta3_HydraHeadHitReact(Owner *o) : Activity(o, 0xa3) {
-    o->f30c.b0 = 1;
-    o->f308.b2 = 0;
+Acta3_HydraHeadHitReact::Acta3_HydraHeadHitReact(Character *o) : Activity(o, 0xa3) {
+    o->state30c.b0 = 1;
+    o->flags308.b2 = 0;
     ((BF *)this)->f5 = 0;
     ((BF *)this)->f6 = 0;
     {
-        Owner *p = sda13_m7708;
-        v.x = p->v.x;
-        v.y = p->v.y;
-        v.z = p->v.z;
-        v.w = p->v.w;
+        Character *p = sda13_m7708;
+        v.x = p->pos.x;
+        v.y = p->pos.y;
+        v.z = p->pos.z;
+        v.w = p->pos.w;
     }
-    o->f234.b0 = 1;
+    o->flags234.b0 = 1;
     o->hang_time = 0;
-    o->f236.b6 = 1;
+    o->flags236.b6 = 1;
     x14 = 0;
-    if (o->state != 0x32) loopN(o, 0x32, 2);
+    if (o->anim.clip_id != 0x32) loopN(o, 0x32, 2);
     x10 = -1.0f;
     x18 = -1;
     x1c = 0;
     x1d = 0;
-    o->f233.b6 = 1;
-    o->f233.b7 = 0;
-    ((OwX *)o)->x34c = 0;
+    o->flags233.b6 = 1;
+    o->flags233.b7 = 0;
+    ((Character *)o)->health.mode = 0;
     fn_80204340(D_803af484, 0x77, o);
 }

@@ -16,12 +16,12 @@ struct X {
     virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52();
     virtual unsigned char alive();
 };
-struct Entity { char p0[6]; unsigned short uid; };
 struct Rig { char p0[0xc]; AE *anims[0x184]; };     /* skeleton_generated.h */
 static const float kS = 0.01f;
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
 struct Actb7_Throw : Activity {
-    char p10[8]; Owner *x18; unsigned int x1c; char p20[0x48 - 0x20]; B8 x48; char p49[3]; X *x4c; float x50, x54;
+    virtual ~Actb7_Throw();
+    char p10[8]; Character *x18; unsigned int x1c; char p20[0x48 - 0x20]; Bits8 x48; char p49[3]; X *x4c; float x50, x54;
     void g0();
     void g1();
     void h(V4 *, int);
@@ -35,23 +35,23 @@ void Actb7_Throw::Update() {
     if (x4c && x4c->alive() && x4c->get() == 0) x4c = 0;
     g0();
     {
-        Owner *o = owner;
-        AE **anims = ((Rig *)o->skeleton)->anims;
-        AE *e = anims[o->state];
-        if (!o->f233.b7 && !x48.b0) {
+        Character *o = owner;
+        AE **anims = ((Rig *)((char *)o->anim.skeleton))->anims;
+        AE *e = anims[o->anim.clip_id];
+        if (!o->flags233.b7 && !x48.b0) {
             H16 *hh = (H16 *)this;
             switch (hh->h6) {
             case 0:
-                if (o->t1 >= 0.05f * (float)e->x32) hh->h6 = 1;
+                if (o->anim.time >= 0.05f * (float)e->x32) hh->h6 = 1;
             case 1:
-                if (x18 && x18->f233.b1) {
+                if (x18 && x18->flags233.b1) {
                     x18 = 0;
                     ((H16 *)this)->h6 = 4;
                     loop(owner, 0x1a);
                 }
                 if (x18) g1();
                 else ((H16 *)this)->h6 = 4;
-                if (owner->t1 >= 0.05f * (float)e->x33) ((H16 *)this)->h6 = 4;
+                if (owner->anim.time >= 0.05f * (float)e->x33) ((H16 *)this)->h6 = 4;
                 break;
             case 4:
                 hh->h6 = 3;
@@ -70,7 +70,7 @@ void Actb7_Throw::Update() {
                 } else if (XC4(owner) == 0x2f) h(&v, 2);
                 else if (XC4(owner) == 9) h(&v, 3);
                 else h(&v, 1);
-                if (owner->t1 >= 0.05f * (float)e->x31 + s) {
+                if (owner->anim.time >= 0.05f * (float)e->x31 + s) {
                     g2(&v);
                     ((H16 *)this)->h6 = 3;
                 }
@@ -85,7 +85,7 @@ void Actb7_Throw::Update() {
         }
     }
     if (x18) {
-        x50 = x18->prev_pos_x;
-        x54 = x18->prev_pos_z;
+        x50 = x18->prev_pos.x;
+        x54 = x18->prev_pos.z;
     }
 }

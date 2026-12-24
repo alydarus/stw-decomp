@@ -16,7 +16,7 @@ static inline void CopyPosition(f32 *to, const f32 *from) {
     to[3] = from[3];
 }
 
-SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, AIChar *owner, struct TargetModule *navigator) {
+SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, Character *owner, struct TargetModule *navigator) {
     s->vtbl = D_8031CD00;
     s->update_cb = 0;
     s->late_update_cb = 0;
@@ -37,8 +37,8 @@ SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, AI
     s->flags66.b1 = 0;
     s->move_mode = 1;
     s->state = 0;
-    CopyPosition(s->goal_pos, &s->owner->pos_x);
-    CopyPosition(s->path_goal, &s->owner->pos_x);
+    CopyPosition(s->goal_pos, &s->owner->pos.x);
+    CopyPosition(s->path_goal, &s->owner->pos.x);
     s->goal_dist_sq = 0.0f;
     s->radius = 0.5f;
     s->step_length = 3.5f;
@@ -49,7 +49,7 @@ SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, AI
     s->look_time = -1.0f;
     s->x84 = -1.0f;
     s->x88 = 0.0f;
-    CopyPosition(s->x8c, &s->owner->pos_x);
+    CopyPosition(s->x8c, &s->owner->pos.x);
     s->x9c = -10001.0f;
     s->xa0 = 0.0f;
     s->xa4 = 0.0f;

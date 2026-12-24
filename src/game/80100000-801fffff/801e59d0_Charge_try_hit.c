@@ -10,17 +10,17 @@ typedef struct { char p[0xac]; Squad *squad; char pb0[0x11c - 0xb0]; Flock *floc
 extern Groups *sda_m69c0;
 extern struct { f32 now; f32 step; char pad[0x10]; } D_80360434;
 extern char D_803af484[];
-extern void fn_80204340(void *, int, AIChar *);
-extern void Character_TakeImpact(AIChar *, int, AIChar *, int, int);
+extern void fn_80204340(void *, int, Character *);
+extern void Character_TakeImpact(Character *, int, Character *, int, int);
 /* the way from the owner to the target against the way the target has gone since the frame before */
-static inline f32 Dot(AIChar *t, AIChar *owner) {
-    f32 x = t->pos_x, y = t->pos_y, z = t->pos_z;
-    f32 dy1 = y - owner->pos_y, dy2 = y - t->prev_pos[1];
-    f32 dx1 = x - owner->pos_x, dx2 = x - t->prev_pos[0];
-    f32 dz1 = z - owner->pos_z, dz2 = z - t->prev_pos[2];
+static inline f32 Dot(Character *t, Character *owner) {
+    f32 x = t->pos.x, y = t->pos.y, z = t->pos.z;
+    f32 dy1 = y - owner->pos.y, dy2 = y - t->prev_pos.y;
+    f32 dx1 = x - owner->pos.x, dx2 = x - t->prev_pos.x;
+    f32 dz1 = z - owner->pos.z, dz2 = z - t->prev_pos.z;
     return dx1 * dx2 + dy1 * dy2 + dz1 * dz2;
 }
-u8 Charge_try_hit(Charge *charge, AIChar *t, AIChar *wanted, f32 dist2) {
+u8 Charge_try_hit(Charge *charge, Character *t, Character *wanted, f32 dist2) {
     u8 r;
     f32 reach2;
     if (t->char_type == CT_THE_SPARTAN && charge->next_hit_time >= D_80360434.now) return 0;
@@ -30,7 +30,7 @@ u8 Charge_try_hit(Charge *charge, AIChar *t, AIChar *wanted, f32 dist2) {
     if (dist2 <= reach2) {
         u8 ok = 1;
         if (t->state30c.b0) {
-            AIChar *owner = charge->owner;
+            Character *owner = charge->owner;
             if (Dot(t, owner) > 0.0f) ok = 0;
         }
         if (ok) {

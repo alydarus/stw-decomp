@@ -15,8 +15,9 @@
    GC 8003fdbc..dc initializes +0x232 to 22 (GROUP_COUNT), outside the 22 mask rows. No guard is added.
    Original unchecked shift and row access at GC 8012b490, 8012b498 / Xbox 0xc65ef, 0xc65f8. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 #include "include/gc_types.h"
-#include "include/battlestats_generated.h"
 
 extern "C" {
 extern u32 D_8038ca98[];
@@ -30,59 +31,31 @@ enum AllianceGroup {
     GROUP_16, GROUP_17, GROUP_18, GROUP_19, GROUP_20, GROUP_21, GROUP_COUNT
 };
 
-struct Flags8 {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
+
+/* functions of this file on the shared Health */
+struct At310 : Health {
+    bool enough_attackers(s8 extra) const { return extra + attacker_num_sum >= stats->ideal_min_attackers * 2; }
+    bool ready() const { return flags42.b1 && flags42.b2; }
 };
 
-struct V3 {
-    f32 x, y, z;
-};
-
-struct At310 {
-    BattleStats *stats;
-    char p4[0x42 - 4];
-    Flags8 flags42;
-    char p43[0x124 - 0x43];
-    u32 x124;
-    void *x128;
-
-    bool enough_attackers(s8 extra) const { return extra + x124 >= stats->ideal_min_attackers * 2; }
-    bool ready() const { return flags42.b40 && flags42.b20; }
-};
-
-struct CharacterView {
-    char p0[0x14];
-    V3 pos;
-    char p20[0xc4 - 0x20];
-    int char_type;
-    char pc8[0x232 - 0xc8];
-    u8 alliance_group;
-    Flags8 flags233;
-    char p234[0x23a - 0x234];
-    Flags8 flags23a;
-    char p23b[0x310 - 0x23b];
-    At310 health;
-    char p43c[0x564 - 0x43c];
-    void *x564;
-    char p568[4];
-    Flags8 x56c;
-
-    bool dead() const { return flags233.b40; }
-    bool engaged() const { return x564 != 0 && !x56c.b20; }
+/* functions of this file on the shared Character */
+struct CharacterView : Character {
+    bool dead() const { return flags233.b1; }
+    bool engaged() const { return ((void *const)ladder) != 0 && !flags56c.b2; }
 };
 
 struct Navigator {
     char p0[0x24];
-    CharacterView *owner;
+    Character *owner;
     char p28[4];
-    CharacterView *target;
+    Character *target;
     char p30[0x90 - 0x30];
-    CharacterView **list;
+    Character **list;
     u32 count;
     char p98[0xa4 - 0x98];
     int mode;
 
-    bool listed(const CharacterView *c) const
+    bool listed(const Character *c) const
     {
         for (u32 i = 0; i < count; i++) {
             if (c == list[i])
@@ -96,27 +69,27 @@ struct Navigator {
 
 static inline u32 hostile_groups(AllianceGroup g) { return D_8038ca98[(u8)g]; }
 
-extern "C" bool fn_8012b418(Navigator *nav, CharacterView *c)
+extern "C" bool fn_8012b418(Navigator *nav, Character *c)
 {
-    if (c == 0 || c->dead() || c->flags233.b80)
+    if (c == 0 || ((const CharacterView *)c)->dead() || c->flags233.b0)
         return false;
     if (c == nav->target)
         return false;
-    CharacterView *self = nav->owner;
+    Character *self = nav->owner;
     if (!((1u << c->alliance_group) & hostile_groups((AllianceGroup)self->alliance_group)))
         return false;
-    if (c->char_type != 0 && c->engaged())
+    if (c->char_type != 0 && ((const CharacterView *)c)->engaged())
         return false;
-    if (c->health.enough_attackers(self->health.stats->effective_attacker_num)) {
+    if (((const At310 &)c->health).enough_attackers(self->health.stats->effective_attacker_num)) {
         f32 dx, dz;
         dz = self->pos.z - c->pos.z;
         dx = self->pos.x - c->pos.x;
         if (Tactics_GetFarthestDistSq(&c->health) <= dx * dx + dz * dz)
             return false;
     }
-    if (!c->health.ready())
+    if (!((const At310 &)c->health).ready())
         return false;
-    if (c->flags23a.b10)
+    if (c->flags23a.b3)
         return false;
     if (nav->mode == 6 && !nav->listed(c))
         return false;

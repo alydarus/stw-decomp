@@ -2,19 +2,19 @@
 #include "match/ctx.h"
 #include "match/combat_module.h"
 /* Shooting: aim at another character and clear the shot parameters */
-void fn_8012bf18(Shooting *s, AIChar *target) {
-    AIChar *old;
-    AIChar *cur;
+void fn_8012bf18(Shooting *s, Character *target) {
+    Character *old;
+    Character *cur;
 
     old = s->target;
     if (old != target) {
         if (old != NULL) {
-            old->shooter_count = old->shooter_count - 1;
+            old->health.shooter_count = old->health.shooter_count - 1;
         }
         s->target = target;
         cur = s->target;
         if (cur != NULL) {
-            cur->shooter_count = cur->shooter_count + 1;
+            cur->health.shooter_count = cur->health.shooter_count + 1;
         }
         s->owner->shots_fired = 0;
     }

@@ -4,21 +4,22 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-extern "C" void fn_80046ad0(Owner *);
+extern "C" void fn_80046ad0(Character *);
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
 struct Act37_Jump : Activity {
+    virtual ~Act37_Jump();
     int x10;
     void AnimEnded();
 };
 void Act37_Jump::AnimEnded() {
-    Owner *o = owner;
-    switch (o->state) {
+    Character *o = owner;
+    switch (o->anim.clip_id) {
     case 0x10f: {
-        o->f234.b0 = 1;
+        o->flags234.b0 = 1;
         o->hang_time = 0;
-        Owner *q = owner;
-        q->f233.b6 = 0;
-        q->f233.b7 = 1;
+        Character *q = owner;
+        q->flags233.b6 = 0;
+        q->flags233.b7 = 1;
         loopS(owner, 0x110, 0.5f);
         x10 = 1;
         break;
@@ -34,8 +35,8 @@ void Act37_Jump::AnimEnded() {
         break;
     case 0x113:
         loop(o, 0);
-        bf().b2 = 1;
-        bf().b1 = 1;
+        byte().hi.b2 = 1;
+        byte().hi.b1 = 1;
         break;
     case 0:
         rewind(o);
