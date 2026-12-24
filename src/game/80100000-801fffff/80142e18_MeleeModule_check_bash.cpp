@@ -30,7 +30,7 @@ struct O {
     char p0[0x28];
     D *manager;
     Character *host;
-    T *targets;
+    T *navigator;
     char p34[0x64 - 0x34];
     u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;    /* flags64 of melee_module.h */
     char p65[0x6c - 0x65];
@@ -49,7 +49,7 @@ extern "C" u8 MeleeModule_check_bash(O *o)
         if (((const A *)o->host)->flag()) {
             if (o->manager->get()) {
                 if (a->health.dist_sq < 9.0f) {
-                    if (o->test(o->targets, o->bash_octant)) {
+                    if (o->test(o->navigator, o->bash_octant)) {
                         MeleeModule_set_state(o, 0xc);
                         return 1;
                     }
