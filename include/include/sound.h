@@ -72,7 +72,7 @@ typedef struct SoundStream { SOUND_VOICE_MEMBERS void *stream; /* 0x88 */ } Soun
 #endif
 
 typedef struct SoundChannel { SoundVoice *voice; f32 priority; } SoundChannel;
-typedef struct SoundChannel3D { SoundVoice *voice; f32 x4; f32 priority; } SoundChannel3D;
+typedef struct SoundChannel3D { SoundVoice *voice; u8 x4; /* its number (801580e0) */ f32 priority; } SoundChannel3D;
 typedef struct SoundStreamChannel { SoundStream *voice; f32 priority; } SoundStreamChannel;
 typedef struct MusicChannel { struct MusicStream *stream; f32 priority; } MusicChannel;
 
@@ -182,22 +182,26 @@ typedef struct FxHandle2D {
 } FxHandle2D;
 
 /* one use of a stream by a name (SoundRecordList_Add 80189890); SoundStreams_Update 8015c424 starts and stops the five groups by it */
-typedef struct SoundRecord {
-    int index;                  /* row of the group's table */
-    u8 starts : 1, force : 1, b2 : 1, no_fade : 1, b4 : 4;  /* force: also ends what plays with more priority; alone it only stops the
-                                   group; b2 operation 11 */
-    u8 x5;
-    u16 name;
-    int flags;
-    void *sound;                /* what it plays: a stream or music file, a SoundTrigger (8015e46c) */
-    unsigned int group;         /* kind of the script: 0 and 1 music, 2 SoundTrigger2D, 3 and 4 SoundTrigger */
-    f32 volume;
-    f32 fade_out;
-    f32 priority;
-    f32 falloff;
+#define SOUND_RECORD_MEMBERS                                                                                                                          \
+    int index;                  /* row of the group's table */                                                                                        \
+    u8 starts : 1, force : 1, b2 : 1, no_fade : 1, b4 : 4;  /* force: also ends what plays with more priority; alone it only stops the                \
+                                   group; b2 operation 11 */                                                                                          \
+    u8 x5;                                                                                                                                            \
+    u16 name;                                                                                                                                         \
+    int flags;                                                                                                                                        \
+    void *sound;                /* what it plays: a stream or music file, a SoundTrigger (8015e46c) */                                                \
+    unsigned int group;         /* kind of the script: 0 and 1 music, 2 SoundTrigger2D, 3 and 4 SoundTrigger */                                       \
+    f32 volume;                                                                                                                                       \
+    f32 fade_out;                                                                                                                                     \
+    f32 priority;                                                                                                                                     \
+    f32 falloff;                                                                                                                                      \
     f32 range_squared;
+typedef struct SoundRecord {
+    SOUND_RECORD_MEMBERS
     struct SoundRecord *prev, *next;
 } SoundRecord;
+/* the same outside a list: the sound asked for at the moment (801580e0 allocates two, for sda_m6d74 and sda_m6d7c) */
+typedef struct SoundRequest { SOUND_RECORD_MEMBERS } SoundRequest;
 
 /* what the parser 801841fc has read so far of a script; every operation sets one member. sfx_bank and stream_bank hold names such as
  * "...\SFX_ARCHIMEDES" and "...\STM_ARCHIMEDES", reverb is OUTDOORS, DUNGEONS and the like in the script and 0xff here */

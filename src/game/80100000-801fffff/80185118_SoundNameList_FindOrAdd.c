@@ -23,7 +23,7 @@ int SoundNameList_FindOrAdd(L *l, const char *s) {
         N *n;
         int sv = sda_m61a0;
         sda_m61a0 = 0x20;
-        n = (N *)Memory_Alloc(0x10, D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
+        n = (N *)Memory_Alloc(sizeof(N), D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
         if (n != 0) ct(n, l->x4);
         sda_m61a0 = sv;
         l->x4->xc = n;
@@ -32,7 +32,7 @@ int SoundNameList_FindOrAdd(L *l, const char *s) {
         N *n;
         int sv = sda_m61a0;
         sda_m61a0 = 0x20;
-        n = (N *)Memory_Alloc(0x10, D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
+        n = (N *)Memory_Alloc(sizeof(N), D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
         if (n != 0) ct(n, 0);
         sda_m61a0 = sv;
         l->x0 = n;

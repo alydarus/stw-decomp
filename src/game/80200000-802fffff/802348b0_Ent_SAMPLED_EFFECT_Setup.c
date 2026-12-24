@@ -1,14 +1,12 @@
 /* 802348b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_SAMPLED_EFFECT_Setup */
 #include "match/ctx.h"
+#include "match/point_cloud.h"
+#include "match/new_array.h"
+#include "include/sound.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct V3 { float x, y, z; } V3;
-typedef struct V4 { float x, y, z, w; } V4;
-typedef struct M { u16 n; char p2[2]; V3 *x4; u16 *x8; u8 xc; } M;
-typedef struct T { int x0; int x4; struct F8 x8; char p9[3]; int xc; } T;
-typedef struct O { char p[0x14]; char *name; V4 pos; char p28[8]; int handle; T *sound; M *cloud; } O;
+typedef struct O { char p[0x14]; char *name; V4 pos; char p28[8]; int handle; FxHandle *sound; PointCloud *cloud; } O;
 extern char D_8033ca10[];
 extern int sda_m6a94;
 static const char *const pre_[] = {
@@ -35,33 +33,33 @@ static const char *const pre_[] = {
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __ct__4Vec3Fv(void);
-extern void PointCloud_CentreAndGetOrigin(V4 *, M *, int, int);
+extern void PointCloud_CentreAndGetOrigin(V4 *, PointCloud *, int, int);
 extern int stricmp(const char *, const char *);
 extern void *SoundTables_Pick(int, int);
-extern void fn_801806ac(T *, void *);
+extern void fn_801806ac(FxHandle *, void *);
 static inline void setv(V3 *d, float x, float y, float z) {
     d->x = x;
     d->y = y;
     d->z = z;
 }
-static inline M *mctor(M *m, V4 *pts, u16 n) {
+static inline PointCloud *mctor(PointCloud *m, V4 *pts, u16 n) {
     u16 i;
-    m->n = n;
-    m->x4 = __construct_new_array(Memory_Alloc(m->n * 0xc + 0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4Vec3Fv, 0, 0xc, m->n);
-    m->x8 = Memory_Alloc(m->n * 2, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4);
-    for (i = 0; i < m->n; i++) {
-        V3 *d = &m->x4[i];
+    m->count = n;
+    m->points = __construct_new_array(Memory_Alloc(m->count * sizeof(V3) + ARRAY_HEADER, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4Vec3Fv, 0, sizeof(V3), m->count);
+    m->indices = Memory_Alloc(m->count * sizeof(u16), D_8033ca10, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    for (i = 0; i < m->count; i++) {
+        V3 *d = &m->points[i];
         setv(d, pts[i].x, pts[i].y, pts[i].z);
-        m->x8[i] = i;
+        m->indices[i] = i;
     }
     sda_m6a94++;
     return m;
 }
 void Ent_SAMPLED_EFFECT_Setup(O *o, char *name, V4 *pts, u16 n) {
-    M *m = Memory_Alloc(0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    PointCloud *m = Memory_Alloc(sizeof(PointCloud), D_8033ca10, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (m) {
         mctor(m, pts, n);
-        m->xc = 0;
+        m->centred = 0;
     }
     o->cloud = m;
     {
@@ -75,12 +73,12 @@ void Ent_SAMPLED_EFFECT_Setup(O *o, char *name, V4 *pts, u16 n) {
     o->name = name;
     o->handle = -1;
     if (stricmp(o->name, "MAINFIRE_POINTLIST") == 0) {
-        T *t = Memory_Alloc(0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        FxHandle *t = Memory_Alloc(sizeof(FxHandle), D_8033ca10, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (t) {
-            t->x0 = 0;
-            t->x4 = 0;
-            t->x8.a0 = 0;
-            t->xc = 0;
+            t->sample = 0;
+            t->def = 0;
+            t->active = 0;
+            t->channel = 0;
         }
         o->sound = t;
         fn_801806ac(o->sound, SoundTables_Pick(0x3d, 0));

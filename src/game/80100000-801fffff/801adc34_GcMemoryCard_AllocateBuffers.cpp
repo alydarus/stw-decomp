@@ -65,11 +65,12 @@ char *Memory_Alloc(u32, char *, const char *, int, int);
 extern char D_803115f0[];
 extern char D_8032ead8[];
 extern char *sda_m6974, *sda_m6988;
+#define CARD_WORKAREA_SIZE (5 * 8 * 1024)    /* dolphin/card.h; 801aded8 hands the buffer to CARDMountAsync */
 static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->x10 = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
 extern "C" void GcMemoryCard_AllocateBuffers(void) {
     Str tmp;
     int fb[8];
-    sda_m6974 = Memory_Alloc(0xa000, D_8032ead8, "gc_memory_card.cpp", 0x57, 0x20);
+    sda_m6974 = Memory_Alloc(CARD_WORKAREA_SIZE, D_8032ead8, "gc_memory_card.cpp", 0x57, 0x20);
     sda_m6988 = Memory_Alloc(0x20000, D_8032ead8, "gc_memory_card.cpp", 0x58, 0x20);
     init(fb);
     __ct__10UNI_STRINGFPCc(&tmp, "save_game.tpl");

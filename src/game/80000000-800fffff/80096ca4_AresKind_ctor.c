@@ -1,6 +1,7 @@
 /* __ct__8AresKindFv @ 80096ca4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__8AresKindFv */
 /* Name (gama20000, PR 180): 8005b868 selects this constructor for CT_ARES (52); it installs the class table 8031b238. */
 #include "match/character_kind.h"
+#include "match/skeleton.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
@@ -117,7 +118,7 @@ AresKind *__ct__8AresKindFv(AresKind *o) {
     o->base.size[2] = 1.5f;
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "body_standard.CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280 + (o->type << 6));

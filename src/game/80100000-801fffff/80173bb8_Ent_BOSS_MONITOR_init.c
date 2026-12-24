@@ -58,7 +58,7 @@ void Ent_BOSS_MONITOR_init(AnimSoundEntity *o, int a, char *name) {
                 int save = sda_m61a0;
                 AnimSound *n;
                 sda_m61a0 = 0x20;
-                n = Memory_Alloc(0x10, D_8032b8a0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                n = Memory_Alloc(sizeof(AnimSound), D_8032b8a0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                 if (n) init(n, o->sounds.tail);
                 sda_m61a0 = save;
                 o->sounds.tail->next = n;
@@ -67,7 +67,7 @@ void Ent_BOSS_MONITOR_init(AnimSoundEntity *o, int a, char *name) {
                 int save = sda_m61a0;
                 AnimSound *n;
                 sda_m61a0 = 0x20;
-                n = Memory_Alloc(0x10, D_8032b8a0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                n = Memory_Alloc(sizeof(AnimSound), D_8032b8a0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                 if (n) init(n, 0);
                 sda_m61a0 = save;
                 o->sounds.head = n;

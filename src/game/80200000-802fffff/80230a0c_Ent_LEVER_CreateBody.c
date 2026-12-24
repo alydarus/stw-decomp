@@ -1,5 +1,6 @@
 /* 80230a0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_LEVER_CreateBody */
 #include "match/ctx.h"
+#include "match/character_orders.h"
 typedef struct 
 {
   f32 x;
@@ -44,18 +45,13 @@ typedef struct O
   char p88[8];
   char sound[4];
 } O;
-typedef struct 
-{
-  char p[0x14];
-  O *lever;
-} N;
 extern double sin(double);
 extern double cos(double);
 extern void Sound_BuildEffectList(void *, char *, void *);
 extern void fn_8015f5c4(char *, void *);
 extern int RigidBodies_Create(char *, int, void *, int, void *, void *, M44 *);
 extern void *Memory_Alloc(unsigned, char *, char *, int, int);
-extern N *__ct__15Order_PullLeverFPC2V4fPv(void *, V4 *, f32, O *);
+extern Order_PullLever *__ct__15Order_PullLeverFPC2V4fPv(void *, V4 *, f32, O *);
 extern char D_8038d280[];
 extern char D_8033bbc0[];
 extern char D_80309a18[];
@@ -129,9 +125,9 @@ void Ent_LEVER_CreateBody(O *o)
     p.x = qx;
   }
   {
-    void *r = Memory_Alloc(0x90, D_8033bbc0, D_80309a18 + 0x172, 0x33, 4);
+    void *r = Memory_Alloc(sizeof(Order_PullLever), D_8033bbc0, D_80309a18 + 0x172, 0x33, 4);
     if (r) r = __ct__15Order_PullLeverFPC2V4fPv(r, &p, o->yaw, o);
     o->order = r;
   }
-  ((N *)o->order)->lever = o;
+  ((Order_PullLever *)o->order)->maker = o;
 }

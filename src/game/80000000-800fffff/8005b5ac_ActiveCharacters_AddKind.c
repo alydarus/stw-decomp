@@ -1,6 +1,7 @@
 /* 8005b5ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ActiveCharacters_AddKind; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* Field names: kind_count, kinds, per_kind (8005b5ac). */
 #include "match/ctx.h"
+#include "match/character_kind.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
 typedef struct { void *a[10]; u8 count; } C;
@@ -39,124 +40,124 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "GC_HW2_Release_Prefix.h",
 };
-#define new_(n) Memory_Alloc(n, D_80316af8, "GC_HW2_Release_Prefix.h", 0x33, 4)
+#define NEW(Kind) Memory_Alloc(sizeof(Kind), D_80316af8, "GC_HW2_Release_Prefix.h", 0x33, 4)
 void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
     void *p;
     u32 k;
     if (!flag) return;
     switch (type) {
     case 0:
-        p = new_(0x5b64);
+        p = NEW(TheSpartanKind);
         if (p) p = __ct__4BodyFv(p);
         o->arr[0] = p;
         break;
     case 1: case 38: case 39: case 67: case 68: case 69:
-        p = new_(0x27c);
+        p = NEW(HydraKind);
         if (p) p = HydraKind_ctor(p, type);
         o->arr[o->kind_count] = p;
         break;
     case 10:
-        p = new_(0x280);
+        p = NEW(CyclopsKind);
         if (p) p = CyclopsKind_ctor(p);
         o->arr[o->kind_count] = p;
         break;
     case 22:
-        p = new_(0x6c);
+        p = NEW(StoneKind);
         if (p) p = __ct__9StoneKindFi(p, 0x16);
         o->arr[o->kind_count] = p;
         break;
     case 32:
-        p = new_(0x6c);
+        p = NEW(DefaultKind);
         if (p) p = DefaultKind_ctor(p, 0x20, 0);
         o->arr[o->kind_count] = p;
         break;
     case 26:
-        p = new_(0xf54);
+        p = NEW(MedusaSnakesKind);
         if (p) p = MedusaSnakesKind_ctor(p, flag);
         o->arr[o->kind_count] = p;
         break;
     case 57:
-        p = new_(0x4a4);
+        p = NEW(LadonKind);
         if (p) p = LadonKind_ctor(p);
         o->arr[o->kind_count] = p;
         break;
     case 63: case 72:
-        p = new_(0x280);
+        p = NEW(DummyCollisionKind);
         if (p) p = DummyCollisionKind_ctor(p, type, flag);
         o->arr[o->kind_count] = p;
         break;
     case 52:
-        p = new_(0xb54);
+        p = NEW(AresKind);
         if (p) p = __ct__8AresKindFv(p);
         o->arr[o->kind_count] = p;
         break;
     case 16:
-        p = new_(0x24b4);
+        p = NEW(CrassusKind);
         if (p) p = CrassusKind_ctor(p);
         o->arr[o->kind_count] = p;
         break;
     case 56:
-        p = new_(0x1188);
+        p = NEW(NemesisKind);
         if (p) p = NemesisKind_ctor(p);
         o->arr[o->kind_count] = p;
         break;
     case 53:
-        p = new_(0x1a34);
+        p = NEW(BeowulfKind);
         if (p) p = BeowulfKind_ctor(p);
         o->arr[o->kind_count] = p;
         break;
     case 76:
-        p = new_(0x7c8);
+        p = NEW(TalosKind);
         if (p) p = __ct__9TalosKindFii(p, type, 0);
         o->arr[o->kind_count] = p;
         break;
     case 9:
-        p = new_(0x6b0);
+        p = NEW(MinotaurKind);
         if (p) p = MinotaurKind_ctor(p);
         o->arr[o->kind_count] = p;
         break;
     case 47:
-        p = new_(0x6c);
+        p = NEW(DefaultKind);
         if (p) p = DefaultKind_ctor(p, type, 0xa);
         o->arr[o->kind_count] = p;
         break;
     case 41:
-        p = new_(0x6c);
+        p = NEW(DefaultKind);
         if (p) p = DefaultKind_ctor(p, type, 4);
         o->arr[o->kind_count] = p;
         break;
     case 15: case 18: case 78:
-        p = new_(0xf5c);
+        p = NEW(SingleCharacterKind);
         if (p) p = __ct__19SingleCharacterKindFiii(p, type, 0xb, 1);
         o->arr[o->kind_count] = p;
         break;
     case 14:
-        p = new_(0x15a4);
+        p = NEW(CastorKind);
         if (p) p = __ct__10CastorKindFiii(p, type, 0xb, 1);
         o->arr[o->kind_count] = p;
         break;
     case 55:
-        p = new_(0xf5c);
+        p = NEW(SingleCharacterKind);
         if (p) p = __ct__19SingleCharacterKindFiii(p, type, 5, 0);
         o->arr[o->kind_count] = p;
         break;
     case 17: case 51:
-        p = new_(0xf5c);
+        p = NEW(SingleCharacterKind);
         if (p) p = __ct__19SingleCharacterKindFiii(p, type, 4, 0);
         o->arr[o->kind_count] = p;
         break;
     case 25: case 49: case 50:
-        p = new_(0xf5c);
+        p = NEW(SingleCharacterKind);
         if (p) p = __ct__19SingleCharacterKindFiii(p, type, 0, 0);
         o->arr[o->kind_count] = p;
         break;
     case 12: case 13: case 20: case 23: case 24: case 31: case 33: case 34: case 35: case 36: case 37: case 40: case 46: case 48: case 70: case 71: case 74: case 75:
-        p = new_(0x6c);
+        p = NEW(DefaultKind);
         if (p) p = DefaultKind_ctor(p, type, 0);
         o->arr[o->kind_count] = p;
         break;
     default:
-        p = new_(0x6c);
+        p = NEW(DefaultKind);
         if (p) p = DefaultKind_ctor(p, type, 0);
         o->arr[o->kind_count] = p;
         break;

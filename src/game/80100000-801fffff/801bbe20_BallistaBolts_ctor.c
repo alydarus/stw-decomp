@@ -1,12 +1,13 @@
 /* 801bbe20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__13BallistaBoltsFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Emitter of projectiles.cpp: sprite pool, projectiles (E) and launch constants, then a second pool, named as in 801bb320. */
 #include "match/ctx.h"
+#include "match/projectile.h"
+#include "match/new_array.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct E { char p[0x60]; int kind; char p64[0xc]; int effect; signed char slot; char p75[3]; } E;
 typedef struct H { void *x0; } H;
 typedef struct T {
-    u32 count; int kind; int used; void *sprites; E *items; int free; int list; int live; int size; float life; float gravity;
+    u32 count; int kind; int used; void *sprites; Projectile *items; int free; int list; int live; int size; float life; float gravity;
     char *vtbl; H *vectors; u32 count2; int kind2; int used2; void *sprites2; int next2;
 } T;
 extern char D_8032f950[];
@@ -49,7 +50,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     t->used = 0;
     t->sprites = 0;
     n = t->count;
-    t->sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    t->sprites = __construct_new_array(Memory_Alloc(n * sizeof(ModelTint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, sizeof(ModelTint), n);
     for (i = 0; i < t->count; i++) {
     }
     t->vtbl = D_8032f998;
@@ -64,7 +65,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     t->life = a;
     t->gravity = b;
     }
-    t->items = __construct_new_array(Memory_Alloc(0x12d0, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, 0x78, 0x28);
+    t->items = __construct_new_array(Memory_Alloc(0x28 * sizeof(Projectile) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, sizeof(Projectile), 0x28);
     for (i = 0; i < 0x28; i++) {
         t->items[i].kind = 0;
         t->items[i].effect = -1;
@@ -74,9 +75,9 @@ T *__ct__13BallistaBoltsFv(T *t) {
     for (i = 0; i < 0x28; i++) {
         t->items[i].kind = 4;
     }
-    h = Memory_Alloc(4, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    h = Memory_Alloc(sizeof(H), D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (h) {
-        h->x0 = __construct_new_array(Memory_Alloc(0x1910, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__20ProjectileTrailPointFv, 0, 0x10, 0x190);
+        h->x0 = __construct_new_array(Memory_Alloc(0x190 * sizeof(ProjectileTrailPoint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__20ProjectileTrailPointFv, 0, sizeof(ProjectileTrailPoint), 0x190);
     }
     t->vectors = h;
     t->count2 = 10;
@@ -84,7 +85,7 @@ T *__ct__13BallistaBoltsFv(T *t) {
     t->used2 = 0;
     t->sprites2 = 0;
     n = t->count2;
-    t->sprites2 = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    t->sprites2 = __construct_new_array(Memory_Alloc(n * sizeof(ModelTint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, sizeof(ModelTint), n);
     for (i = 0; i < t->count2; i++) {
     }
     t->next2 = 0;

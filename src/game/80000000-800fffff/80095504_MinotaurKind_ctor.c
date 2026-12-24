@@ -1,5 +1,6 @@
 /* 80095504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MinotaurKind_ctor */
 #include "match/character_kind.h"
+#include "match/skeleton.h"
 extern char D_8031b3d8[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
@@ -66,7 +67,7 @@ MinotaurKind *MinotaurKind_ctor(MinotaurKind *o) {
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
     strcat(buf, ".CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[o->type]);

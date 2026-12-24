@@ -4,9 +4,9 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 typedef unsigned int u32;
-struct PlayerProgress;
 struct Meter { int x0; int x4; };
 extern "C" char D_80315fc8[];
 extern "C" void PtrArray_Alloc_character(Meter *, int, const char *);
@@ -27,7 +27,7 @@ static const char *pixelFormatName[18] = {
 /* string of an earlier function of this file, in pool order */
 static const char *keyText = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 static inline PlayerProgress *NewProgress(Character *o) {
-    PlayerProgress *p = (PlayerProgress *)Memory_Alloc(760, D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
+    PlayerProgress *p = (PlayerProgress *)Memory_Alloc(sizeof(PlayerProgress), D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
     if (p) p = PlayerProgress_ctor(p, o);
     return p;
 }

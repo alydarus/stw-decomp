@@ -1,10 +1,11 @@
 /* 8003b85c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Skeleton_ctor */
 /* Field names: battle_table, bone_map, hitbox_cfg (skeleton_generated.h). */
 #include "match/ctx.h"
+#include "match/skeleton.h"
 typedef unsigned char u8;
-typedef struct { int joints, bone_count, file_count; int anim_data[0x184]; int battle_table; int streamed_clip; u8 bone_map[0x23]; char p647; int hit_bone[4]; float hitbox_cfg[8]; u8 hit_bone_count; } O;
-extern void Skeleton_Load(O *, int, void *);
-O *__ct__8SkeletonFiPc(O *o, int k, void *z) {
+typedef struct Skeleton Skeleton;
+extern void Skeleton_Load(Skeleton *, int, void *);
+Skeleton *__ct__8SkeletonFiPc(Skeleton *o, int k, void *z) {
     int i;
     u8 j;
     o->joints = 0;

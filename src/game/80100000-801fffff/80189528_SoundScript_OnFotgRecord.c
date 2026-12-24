@@ -13,24 +13,6 @@ typedef struct {
     int id;
 } GroupName;
 
-typedef struct Link {
-    SoundTrigger2D *snd;
-    struct Link *prev;
-    struct Link *next;
-} Link;
-
-typedef struct {
-    Link *head;
-    Link *tail;
-    u8 count;
-} Group;
-
-typedef struct {
-    char p0[2];
-    u16 stride;
-    Group *groups;
-} GroupTable;
-
 extern GroupName D_80324cac[];
 extern SoundTrigger2D D_803bf8b4[];
 extern unsigned char D_8032e2c8[];
@@ -38,7 +20,7 @@ extern const char D_802fed08[];
 extern int sda_m6cfc;
 extern int sda_m6d08;
 extern int sda_m61a0;
-extern GroupTable sda_m6e30;
+extern SoundTable sda_m6e30;
 extern int strcmp(const char *, const char *);
 extern unsigned long strlen(const char *);
 extern void SoundTrigger2D_Init(SoundTrigger2D *, char *, u8, f32, f32, f32, f32, f32, int, int, u8);
@@ -68,17 +50,17 @@ static inline void strup(char *s)
     } while (*s++);
 }
 
-static inline Link *alloc(void)
+static inline SampleNode *alloc(void)
 {
-    return Memory_Alloc(0xc, D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
+    return Memory_Alloc(sizeof(SampleNode), D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
 }
 
 int SoundScript_OnFotgRecord(ScriptState *e, int r)
 {
     SoundTrigger2D *snd;
-    Group *g;
+    SoundTableCell *g;
     GroupName *t;
-    Link *n;
+    SampleNode *n;
     int save;
 
     if (e->section_count) {
@@ -117,18 +99,18 @@ int SoundScript_OnFotgRecord(ScriptState *e, int r)
         SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], e->file, e->chance, e->priority, e->volume, e->fade_in, e->fade_out, e->delay, e->x2a0,
                     e->flags, e->x7);
         snd = &D_803bf8b4[sda_m6d08];
-        g = &sda_m6e30.groups[sda_m6cfc * sda_m6e30.stride];
-        if (g->tail) {
+        g = &sda_m6e30.cells[sda_m6cfc * sda_m6e30.columns];
+        if (g->last) {
             save = sda_m61a0;
             sda_m61a0 = 0x20;
             n = alloc();
             if (n) {
-                n->prev = g->tail;
+                n->prev = g->last;
                 n->next = 0;
             }
             sda_m61a0 = save;
-            g->tail->next = n;
-            g->tail = n;
+            g->last->next = n;
+            g->last = n;
         } else {
             save = sda_m61a0;
             sda_m61a0 = 0x20;
@@ -138,10 +120,10 @@ int SoundScript_OnFotgRecord(ScriptState *e, int r)
                 n->next = 0;
             }
             sda_m61a0 = save;
-            g->head = n;
-            g->tail = n;
+            g->first = n;
+            g->last = n;
         }
-        g->tail->snd = snd;
+        g->last->sample = snd;
         g->count++;
         sda_m6d08++;
     } else {

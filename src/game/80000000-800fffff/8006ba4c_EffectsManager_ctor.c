@@ -2,30 +2,10 @@
    Evidence: 801ab1a0 passes +4 and +0x188 of this object to 801ab1ec and 801ab554; the latter sizes the pools and prints the member names,
    "\nm_fires %fK\n", "\nm_zombies_rising %fK\n" and so on. 80066cd0 allocates 0x228 bytes for it. */
 #include "match/ctx.h"
-/* one pool: capacity, used, the elements and a pointer to each (allocator 80212870 and its siblings) */
-typedef struct Pool {
-    int capacity;
-    int used;
-    void *items;
-    void **pointers;
-} Pool;
+#include "match/effects_managers.h"
 struct Effects;
-typedef struct EffectsManager_8006ba4c {
-    float x0;
-    char effects[0x184];    /* 8006bb10 */
-    Pool fires;
-    Pool blood_pools;
-    Pool zombies_rising;
-    Pool explosion_rings;
-    Pool magic_dusts;
-    Pool highlights;
-    Pool shrines;
-    Pool sparks;
-    Pool steams;
-    Pool priestess_steams;
-} EffectsManager_8006ba4c;
 void EffectsManager_InitPools(struct Effects *);
-EffectsManager_8006ba4c *EffectsManager_ctor(EffectsManager_8006ba4c *o) {
+EffectsManager *EffectsManager_ctor(EffectsManager *o) {
     EffectsManager_InitPools((struct Effects *)o->effects);
     o->fires.items = 0;
     o->fires.pointers = 0;

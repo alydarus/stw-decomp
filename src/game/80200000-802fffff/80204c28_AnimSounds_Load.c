@@ -50,7 +50,7 @@ static inline void init_sound_node(SoundNode *n, SoundNode *prev) {
 #define ALLOC_NODE(PREV) { \
     int s = sda_m61a0; \
     sda_m61a0 = 0x20; \
-    n = (SoundNode *)Memory_Alloc(0x10, D_80338068, "GC_HW2_Release_Prefix.h", 0x33, 4); \
+    n = (SoundNode *)Memory_Alloc(sizeof(SoundNode), D_80338068, "GC_HW2_Release_Prefix.h", 0x33, 4); \
     if (n != 0) init_sound_node(n, PREV); \
     sda_m61a0 = s; \
 }
