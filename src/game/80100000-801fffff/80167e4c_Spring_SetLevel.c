@@ -9,24 +9,24 @@ void Spring_SetLevel(S90 *b, s32 level) {
     switch (level) {
     case 0:
         one = 1.0f;
-        b->x14 = one;
-        b->x18 = one;
+        b->stiffness = one;
+        b->damping = one;
         return;
     case 1:
-        b->x14 = 3.0f;
-        b->x18 = 1.0f;
+        b->stiffness = 3.0f;
+        b->damping = 1.0f;
         return;
     case 2:
-        b->x14 = 4.5f;
-        b->x18 = 1.0f;
+        b->stiffness = 4.5f;
+        b->damping = 1.0f;
         return;
     case 3:
-        b->x14 = 7.5f;
-        b->x18 = 3.0f;
+        b->stiffness = 7.5f;
+        b->damping = 3.0f;
         return;
     case 4:
-        b->x14 = 11.0f;
-        b->x18 = 3.0f;
+        b->stiffness = 11.0f;
+        b->damping = 3.0f;
         return;
     }
 }

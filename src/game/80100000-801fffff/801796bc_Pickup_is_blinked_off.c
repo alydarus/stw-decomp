@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 extern f32 sda13_m8000;
 /* blink pattern: off when no time is set (+0x3c), then faster as the time left (+0x3c scaled, minus +0x50) shrinks */
-typedef struct Blink { u8 x0[0x3c]; u32 life_time; u8 x40[0x50 - 0x40]; u32 age; } Blink;
+#include "match/pickup.h"
 u32 __cvt_fp2unsigned(f32);
-s32 Pickup_is_blinked_off(Blink *b) {
+s32 Pickup_is_blinked_off(Pickup *b) {
     f32 unit;
     u32 left;
     u32 t;

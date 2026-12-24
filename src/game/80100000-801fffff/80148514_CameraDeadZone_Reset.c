@@ -1,16 +1,8 @@
 /* CameraDeadZone_Reset @ 80148514  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B */
 #include "match/ctx.h"
 /* sets +0x18 and the vector at +0x20, clears +0x8 and +0x14 to -1 (called by 801488dc with a V4) */
-typedef struct Obj20 {
-    u8 x0[8];
-    f32 horizontal_timer;
-    u8 xc[8];
-    f32 vertical_timer;
-    f32 last_dist;
-    u8 x1c[4];
-    f32 anchor[4];    /* names: 80148548 */
-} Obj20;
-void CameraDeadZone_Reset(Obj20 *o, const f32 *v, f32 x) {
+#include "match/camera_state.h"
+void CameraDeadZone_Reset(CameraDeadZone *o, const f32 *v, f32 x) {
     f32 m1;
 
     m1 = -1.0f;

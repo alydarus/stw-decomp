@@ -18,7 +18,7 @@ struct W { int v; };
 struct D { int x0; int x4; void *vt; u8 c[4]; u8 x10; MP m; };
 struct O {
     void *vt; u16 x4, x6; int x8, xc; u16 x10; F8 flags12; char p13; u8 parts; char p15[0x54 - 0x15]; int taker; char p58[4];
-    D d; char pb0[4]; char part_pos[0x30]; char part_vel[0x120 - 0xe4]; int effect[3]; int x12c; int x130; F8 flags134; char p135[3]; int x138;
+    D d; char pb0[4]; char part_pos[0x30]; char part_vel[0x120 - 0xe4]; int effect[3]; int sound_id; int sound_def; F8 sound_flags; char p135[3]; int sound_stream;    /* match/pickup.h */
 };
 extern "C" char D_80314708[], D_80316cf0[], D_8032e05c[], D_80316cc4[], D_80316cd0[];
 extern "C" void __ct__4Vec4Fv(void *);
@@ -49,10 +49,10 @@ extern "C" O *__ct__6PickupFv(O *o) {
     o->d.c[3] = 0xff;
     __construct_array(o->part_pos, __ct__4Vec4Fv, 0, 0x10, 3);
     __construct_array(o->part_vel, __ct__4Vec4Fv, 0, 0x10, 3);
-    o->x12c = 0;
-    o->x130 = 0;
-    o->flags134.a0 = 0;
-    o->x138 = 0;
+    o->sound_id = 0;
+    o->sound_def = 0;
+    o->sound_flags.a0 = 0;
+    o->sound_stream = 0;
     for (i = 0; i < 3; i++) ((W *)o->effect)[i].v = -1;
     o->parts = 0;
     o->taker = 0;

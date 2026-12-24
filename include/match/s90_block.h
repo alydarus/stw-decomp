@@ -7,8 +7,8 @@ typedef struct S90 {
     u8 last_moved;
     u8 x2[2];
     f32 prev_target[4];
-    f32 x14;
-    f32 x18;
+    f32 stiffness;              /* 0x14 and damping: 80167fb0 */
+    f32 damping;
     u8 x1c[4];
     s32 level;                  /* 0x20 */
 } S90;
