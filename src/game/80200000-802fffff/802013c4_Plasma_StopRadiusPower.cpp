@@ -2,23 +2,18 @@
 //CPP
 #include "match/ctx.h"
 
-struct H;
-extern "C" u8 fn_80264810(void *);
-struct Q {
-    u32 w0; char p[0x74]; H *owner; char pad[6]; u16 h82; u32 id;
-    bool alive() { return h82 || (w0 && fn_80264810(this)); }
-    bool match(H *h, u32 k) {
-        bool r = false;
-        if (h == owner && k == id) r = alive();
-        return r;
-    }
-};
-struct P { Q *q; };
-struct H {
-    u32 id; void *obj; u8 f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; P *p;
+#include "include/sound.h"
+extern "C" u8 fn_80264810(SoundVoice *);
+static inline bool IsAlive(SoundVoice *v) { return v->delay || (v->ax && fn_80264810(v)); }
+static inline bool Plays(SoundVoice *v, FxHandle *h, void *sample) {
+    bool r = false;
+    if (h == v->owner && sample == v->sample) r = IsAlive(v);
+    return r;
+}
+struct H : FxHandle {
     bool valid() {
-        if (!f0) return false;
-        if (p) return p->q->match(this, id);
+        if (!active) return false;
+        if (channel) return Plays(channel->voice, this, sample);
         return false;
     }
 };
@@ -28,6 +23,6 @@ struct T { char p0[0x10]; int kind; char p14[0x738 - 0x14]; int pattern; H sound
 extern "C" void Plasma_StopRadiusPower(T *t) {
     t->kind = 9;
     t->pattern = 0;
-    if (t->sound.obj && t->sound.valid()) FxHandle_stop(&t->sound);
+    if (t->sound.def && t->sound.valid()) FxHandle_stop(&t->sound);
     t->target = 0;
 }

@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Plays the effect of a trigger entry at p: a sound (type 7) or a camera stream (type 3) picked at random
+/* Plays the effect of a trigger entry at p: a sound (type 7) or a stream at a place (type 3) picked at random
    from the entry's row. Names are descriptive guesses; x.. names are offsets. */
 typedef unsigned char u8;
 typedef unsigned short u16;
