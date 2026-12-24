@@ -14,7 +14,7 @@ static const char *const pre_802ef4d8[] = {
 };
 typedef unsigned char u8;
 typedef struct { char p[0xd8]; int memAtStartup; } O;
-extern void fn_800071d0(void);
+extern int fn_800071d0(void);
 extern int fn_80007678(int);
 extern int fn_80008d10(int);
 extern void fn_8007bad8(const char *, ...);

@@ -16,7 +16,7 @@ void fn_8017e594(void *, char *);
 void fn_8017e3d4(float, float, float, float, float, void *, char *, u8, int, int);
 int fn_8017e52c(void *);
 void fn_8017eb98(void *, char *, u8);
-void fn_8017e9e0(float, float, float, float, float, void *, char *, u8, int, int, u8);
+void fn_8017e9e0(void *, char *, u8, float, float, float, float, float, int, int, u8);
 int fn_8017eb30(void *);
 void fn_8017f1a4(void *, char *, u8);
 void fn_8017ef58(void *, char *, u8, float, float, float, float, float, int, float, float, float, int, u8);
