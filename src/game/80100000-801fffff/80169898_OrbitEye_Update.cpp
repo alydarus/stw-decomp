@@ -17,17 +17,17 @@ struct Vec4 {
     Vec4 operator*(f32 s) const { return Vec4(x * s, y * s, z * s); }
     f32 Length() const { return My_sqrtf(x * x + y * y + z * z); }
 };
-struct Object { char p0[0x24]; Vec4 x24; };
+struct Object { char p0[0x24]; Vec4 orbit_pos; };
 extern u8 D_80479086;
 extern f32 D_80479088;
 
 extern "C" void OrbitEye_Update(Object *o, const Vec4 *from, Vec4 *out) {
     if (D_80479086) {
-        Vec4 difference = *from - o->x24;
+        Vec4 difference = *from - o->orbit_pos;
         difference.Length();
-        *out = o->x24 - difference * D_80479088;
+        *out = o->orbit_pos - difference * D_80479088;
         D_80479086 = 0;
     } else {
-        *out = o->x24;
+        *out = o->orbit_pos;
     }
 }

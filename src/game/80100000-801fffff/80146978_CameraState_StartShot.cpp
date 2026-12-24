@@ -2,7 +2,7 @@
  * The catalogued CameraState_SetUpShot(O *, const T *, const V4 *, int, int) receives the same shot pointer in r4.
  * GC 801469a0..c4 and Xbox 2a1cf (constructor 1ad1f0) copy xyz. GC 80146c0c reads the unset fourth float of at.
  * The rig returns the FOV in f1 through slot +0x30 (80146a70..88). Xbox 2a264/2a26d dispatches and stores the float.
- * GC 80146b04 forms a boolean in r9 and 80165fd0 tests its low byte. State 7 sets mode to zero before the eye copy is skipped. */
+ * GC 80146b04 forms a boolean in r9 and 80165fd0 tests its low byte. State 7 sets mode to zero before the target copy is skipped. */
 #include "match/ctx.h"
 
 struct V3 { f32 x, y, z; };
@@ -48,28 +48,24 @@ struct Rig {
 struct O {
     int state;
     char p4[0x39];
-    u8 x3d;
+    u8 hold_eye;    /* the eye stays where it is (80166504) */
     char p3e[0x1a];
     Rig *rig;
     Node *node;
     char p60[8];
-    V4 target;
     V4 eye;
-    f32 x88;
-    f32 x8c;
-    f32 x90;
+    V4 target;
+    V3 target_offset;    /* added in 80147f50 */
     char p94[4];
-    f32 x98;
-    f32 x9c;
-    f32 xa0;
+    V3 eye_offset;
 };
 
 struct View {
     f32 x0;
     f32 fov;
     char p8[0x14];
-    V4 target;
     V4 eye;
+    V4 target;
 };
 
 struct Blend {
@@ -98,23 +94,23 @@ extern "C" void CameraState_StartShot(O *c, const T *s)
     int kind = s->kind;
     int mode = s->mode;
     int n = s->x4c;
-    V4 eye;
+    V4 target;
 
     if (t >= 0.0f)
         t *= D_80360434[1];
     D_803a87cc[0] = 0;
-    c->x88 = 0.0f;
-    c->x8c = 0.0f;
-    c->x90 = 0.0f;
-    c->x98 = 0.0f;
-    c->x9c = 0.0f;
-    c->xa0 = 0.0f;
-    c->x3d = 0;
+    c->target_offset.x = 0.0f;
+    c->target_offset.y = 0.0f;
+    c->target_offset.z = 0.0f;
+    c->eye_offset.x = 0.0f;
+    c->eye_offset.y = 0.0f;
+    c->eye_offset.z = 0.0f;
+    c->hold_eye = 0;
     if (c->state == 7) {
         mode = 0;
         snap = 1;
     } else {
-        eye = *CameraFocus_GetPosition(c->rig);
+        target = *CameraFocus_GetPosition(c->rig);
     }
     CameraState_SetUpShot(c, s, &at, kind, mode);
     D_803849c8.fov = c->rig->fov();
@@ -122,13 +118,13 @@ extern "C" void CameraState_StartShot(O *c, const T *s)
         D_80365d8c.on = 1;
         D_80365d8c.x50 = 0.70710677f;
         D_80365d8c.from = D_80365d8c.to;
-        CameraBlend_Start(D_803a87cc, &D_803849c8.target, &eye, &at, CameraFocus_GetPosition(c->rig), n, t, 1.0f, kind == 1);
+        CameraBlend_Start(D_803a87cc, &D_803849c8.eye, &target, &at, CameraFocus_GetPosition(c->rig), n, t, 1.0f, kind == 1);
     } else {
-        c->eye = *CameraFocus_GetPosition(c->rig);
-        c->target = c->node->pos;
+        c->target = *CameraFocus_GetPosition(c->rig);
+        c->eye = c->node->pos;
     }
     if (snap) {
-        D_803849c8.eye = *CameraFocus_GetPosition(c->rig);
-        D_803849c8.target = c->node->pos;
+        D_803849c8.target = *CameraFocus_GetPosition(c->rig);
+        D_803849c8.eye = c->node->pos;
     }
 }

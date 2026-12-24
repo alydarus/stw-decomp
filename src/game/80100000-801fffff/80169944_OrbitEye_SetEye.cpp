@@ -6,7 +6,7 @@ struct Vec4 {
     f32 x, y, z, w;
     void Set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; }
 };
-struct Object { char p0[0x10]; Vec4 x10; int x20; Vec4 x24; };
+struct Object { char p0[0x10]; Vec4 eye; int x20; Vec4 orbit_pos; };
 
 extern "C" void OrbitEye_SetEye(Object *o, const Vec4 *v) {
     f32 w, z, y, x;
@@ -14,6 +14,6 @@ extern "C" void OrbitEye_SetEye(Object *o, const Vec4 *v) {
     y = v->y;
     z = v->z;
     w = v->w;
-    o->x10.Set(x, y, z, w);
-    o->x24.Set(x, y, z, w);
+    o->eye.Set(x, y, z, w);
+    o->orbit_pos.Set(x, y, z, w);
 }

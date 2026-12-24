@@ -47,20 +47,20 @@ struct V3 { f32 x, y, z; };
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
 static inline void Add(V4 *d, V4 *p, const V3 *v) { d->x = p->x + v->x; d->y = p->y + v->y; d->z = p->z + v->z; }
 
-struct Q { char p[0x10]; V4 v; };
-struct R { char p[0x5c]; Q *x5c; };
+struct Q { char p[0x10]; V4 pos; };    /* camera eye */
+struct R { char p[0x5c]; Q *eye; };    /* camera state */
 struct OrbitFocus {
     virtual void v0();
     virtual void v1();
     virtual void v2();
     virtual void v3(f32);
-    V4 x4;
+    V4 point;
     char p14[0x38 - 0x14];
-    R *x38;
-    V4 x3c;
-    f32 x4c, x50;
+    R *state;
+    V4 target;
+    f32 min_dist, max_dist;
     char p54[0x5c - 0x54];
-    f32 x5c, x60;
+    f32 pitch, yaw;    /* names: 80169f04 */
     void StartOrbit(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir);
 };
 void OrbitFocus::StartOrbit(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restrict dir) {
@@ -68,25 +68,25 @@ void OrbitFocus::StartOrbit(f32 a, f32 b, f32 c, V4 *__restrict pos, V3 *__restr
     f32 w; /* ORIGINAL READS UNSET VALUE (fix for PC port) */
     V4 t;
     v3(a);
-    x4c = b;
-    x50 = c;
-    x38->x5c->v = *pos;
-    x3c = *pos;
+    min_dist = b;
+    max_dist = c;
+    state->eye->pos = *pos;
+    target = *pos;
     Add(&t, pos, dir);
     t.w = w;
-    x4 = t;
-    x60 = atan2(dir->x, dir->z);
+    point = t;
+    yaw = atan2(dir->x, dir->z);
     if (dir->y != 0.0f) {
         f32 dx, dz;
-        ang = -x60;
+        ang = -yaw;
         dx = dir->x;
         dz = dir->z;
         s = cos(ang);
         f32 co = sin(ang);
         f32 rx = dx * s + dz * co;
         f32 rz = dx * -co + dz * s;
-        x5c = atan2(rx, My_sqrtf(rx * rx + rz * rz));
+        pitch = atan2(rx, My_sqrtf(rx * rx + rz * rz));
     } else {
-        x5c = 0.0f;
+        pitch = 0.0f;
     }
 }

@@ -42,28 +42,28 @@ struct VT {
     virtual void v36(void *, const V3 *, V4 *);
 };
 /* the part at +0x1c holds at +0x5c the object whose virtual 36 handles kind 15 (given +0x54) */
-struct Part1c { char x0[0x5c]; VT *x5c; };
-struct Dispatch { char x0[0x1c]; Part1c *x1c; int x20; int x24; unsigned x28; unsigned x2c; unsigned x30; char x34[0x54 - 0x34]; char x54[0x64 - 0x54]; unsigned x64; };
+struct Part1c { char x0[0x5c]; VT *eye; };
+struct Dispatch { char x0[0x1c]; Part1c *state; int search_state; int side; unsigned minus_turns; unsigned plus_turns; unsigned turn_limit; char x34[0x54 - 0x34]; char direction[0x64 - 0x54]; unsigned tries; };
 extern "C" void FollowProbe_turn_candidate_minus(Dispatch *, const V3 *, V4 *);
 extern "C" void FollowProbe_turn_candidate_plus(Dispatch *, const V3 *, V4 *);
 extern "C" void FollowProbe_later_candidate(Dispatch *p, const V3 *a, V4 *b) {
-    if (p->x64 == 0xF) {
-        p->x1c->x5c->v36(p->x54, a, b);
-    } else if (p->x20 == 3) {
-        if (p->x24 == 0) {
-            if (p->x30 == p->x28) p->x24 = 3;
+    if (p->tries == 0xF) {
+        p->state->eye->v36(p->direction, a, b);
+    } else if (p->search_state == 3) {
+        if (p->side == 0) {
+            if (p->turn_limit == p->minus_turns) p->side = 3;
             else FollowProbe_turn_candidate_minus(p, a, b);
         }
-        if (p->x24 == 2) {
-            if (p->x30 == p->x2c) p->x24 = 3;
+        if (p->side == 2) {
+            if (p->turn_limit == p->plus_turns) p->side = 3;
             else FollowProbe_turn_candidate_plus(p, a, b);
         }
-        if (p->x24 == 3) {
-            if (p->x28 == p->x2c) FollowProbe_turn_candidate_minus(p, a, b);
-            else if (p->x28 > p->x2c) FollowProbe_turn_candidate_plus(p, a, b);
+        if (p->side == 3) {
+            if (p->minus_turns == p->plus_turns) FollowProbe_turn_candidate_minus(p, a, b);
+            else if (p->minus_turns > p->plus_turns) FollowProbe_turn_candidate_plus(p, a, b);
             else FollowProbe_turn_candidate_minus(p, a, b);
         }
-    } else if (p->x20 == 0) {
+    } else if (p->search_state == 0) {
         FollowProbe_turn_candidate_minus(p, a, b);
     } else {
         FollowProbe_turn_candidate_plus(p, a, b);

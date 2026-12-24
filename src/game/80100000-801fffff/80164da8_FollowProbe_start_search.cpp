@@ -37,58 +37,58 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct V3 { f32 x, y, z; };
 struct V4 { f32 x, y, z, w; };
-struct VO { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual V3 *pos(); char p4[0x10]; f32 x14; };
-struct PO { char p[0x10]; f32 x10, x14, x18; };
-struct P { char p[0x58]; VO *x58; PO *x5c; };
+struct VO { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual V3 *pos(); char p4[0x10]; f32 heading; };    /* camera focus */
+struct PO { char p[0x10]; f32 x, y, z; };    /* camera eye */
+struct P { char p[0x58]; VO *focus; PO *eye; };
 struct O {
-    char p0[0x1c]; P *x1c; int x20, x24, x28, x2c, x30; V4 x34; V4 x44; V4 x54; int x64;
+    char p0[0x1c]; P *state; int search_state, side, minus_turns, plus_turns, turn_limit; V4 plus_direction; V4 minus_direction; V4 direction; int tries;
 };
 extern "C" double sin(double);
 extern "C" double cos(double);
 extern "C" void FollowProbe_choose_side(O *);
 extern "C" void FollowProbe_start_search(O *o, int a) {
     f32 w;
-    o->x20 = 1;
-    o->x24 = 1;
-    o->x28 = 0;
-    o->x2c = 0;
-    o->x30 = 0;
-    o->x64 = 0;
-    o->x20 = a;
+    o->search_state = 1;
+    o->side = 1;
+    o->minus_turns = 0;
+    o->plus_turns = 0;
+    o->turn_limit = 0;
+    o->tries = 0;
+    o->search_state = a;
     {
-        V3 *p = o->x1c->x58->pos();
-        PO *q = o->x1c->x5c;
+        V3 *p = o->state->focus->pos();
+        PO *q = o->state->eye;
         V4 d;
-        f32 dz = q->x18 - p->z;
-        f32 dy = q->x14 - p->y;
-        f32 dx = q->x10 - p->x;
+        f32 dz = q->z - p->z;
+        f32 dy = q->y - p->y;
+        f32 dx = q->x - p->x;
         d.x = dx;
         d.y = dy;
         d.z = dz;
         d.w = w;
-        o->x54 = d;
+        o->direction = d;
     }
-    if (o->x54.x == 0.0f && o->x54.z == 0.0f) {
-        f32 an = 3.1415927f + o->x1c->x58->x14;
-        o->x54.x = sin(an);
-        o->x54.y = 0.0f;
-        o->x54.z = cos(an);
+    if (o->direction.x == 0.0f && o->direction.z == 0.0f) {
+        f32 an = 3.1415927f + o->state->focus->heading;
+        o->direction.x = sin(an);
+        o->direction.y = 0.0f;
+        o->direction.z = cos(an);
     } else {
-        o->x54.y = 0.0f;
+        o->direction.y = 0.0f;
         {
-            f32 k = 1.0f / My_sqrtf(o->x54.x * o->x54.x + o->x54.y * o->x54.y + o->x54.z * o->x54.z);
-            o->x54.x *= k;
-            o->x54.y *= k;
-            o->x54.z *= k;
+            f32 k = 1.0f / My_sqrtf(o->direction.x * o->direction.x + o->direction.y * o->direction.y + o->direction.z * o->direction.z);
+            o->direction.x *= k;
+            o->direction.y *= k;
+            o->direction.z *= k;
         }
     }
-    o->x44 = o->x54;
+    o->minus_direction = o->direction;
     {
-        f32 y = o->x44.y, z = o->x44.z, ww = o->x44.w, x = o->x44.x;
-        o->x34.x = x;
-        o->x34.y = y;
-        o->x34.z = z;
-        o->x34.w = ww;
+        f32 y = o->minus_direction.y, z = o->minus_direction.z, ww = o->minus_direction.w, x = o->minus_direction.x;
+        o->plus_direction.x = x;
+        o->plus_direction.y = y;
+        o->plus_direction.z = z;
+        o->plus_direction.w = ww;
     }
     if (a == 3) FollowProbe_choose_side(o);
 }

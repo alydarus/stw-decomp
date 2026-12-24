@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x18];
-    f32 x18;
+    f32 fov;
 } Object_80148300;
 
 f32 CameraFocus_GetFov(Object_80148300 *p) {
-    return p->x18;
+    return p->fov;
 }

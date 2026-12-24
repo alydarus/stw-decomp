@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x6e];
-    u8 x6e;
+    u8 has_clear_view;
 } Object_80167d0c;
 
 u8 FollowProbe_HasClearView(Object_80167d0c *p) {
-    return p->x6e;
+    return p->has_clear_view;
 }

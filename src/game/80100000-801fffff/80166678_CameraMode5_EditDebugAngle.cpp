@@ -31,10 +31,10 @@ void strpad_fn(void) {
 }
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F8;
 typedef struct { u8 x0; F8 f1; char p2[10]; } Pad;
-typedef struct { char p[0xa4]; int **xa4; } Cfg;
+typedef struct { char p[0xa4]; int **first_pad; } Cfg;
 typedef struct { u8 f80 : 1; u8 f40 : 1; u8 f20 : 1; u8 rest : 5; } BF;
-typedef struct { char p0[0x84]; int x84; float x88; u8 x8c, x8d, x8e, x8f; float x90; float x94; float x98; char p9c[4]; int xa0; int xa4; BF xa8; } Pan;
-typedef struct { char p[0x6c]; u8 x6c; } Fl;
+typedef struct { char p0[0x84]; int handle; float size; u8 red, green, blue, alpha; float x, y, z; char p9c[4]; int width; int height; BF flagsa8; } Pan;    /* a line of text of the debug screen */
+typedef struct { char p[0x6c]; u8 keep_target_tolerance; } Fl;    /* item 0x44 of the debug menu */
 extern "C" Fl D_803a64dc;
 static char chain_[0xc]; static Pan t4_;
 extern "C" Cfg D_80365d8c;
@@ -50,29 +50,29 @@ extern "C" void __dt__4LineFv(void);
 extern "C" double acos(double);
 extern "C" double cos(double);
 static inline void init(Pan *p, char *chain) {
-    p->xa8.f80 = 0;
-    p->x90 = 10.0f;
-    p->x94 = 10.0f;
-    p->x84 = -1;
-    p->x8c = 0x7f;
-    p->x8d = 0x7f;
-    p->x8e = 0x7f;
-    p->x8f = 0x80;
-    p->xa4 = 0x1e;
-    p->x98 = 0.0f;
-    p->x88 = 15.0f;
-    p->xa0 = sda_m7ff4;
-    p->xa8.f20 = 0;
-    p->xa8.f40 = 1;
-    p->x90 = 10.0f;
-    p->x94 = 430.0f;
-    p->xa4 = 0x1e;
+    p->flagsa8.f80 = 0;
+    p->x = 10.0f;
+    p->y = 10.0f;
+    p->handle = -1;
+    p->red = 0x7f;
+    p->green = 0x7f;
+    p->blue = 0x7f;
+    p->alpha = 0x80;
+    p->height = 0x1e;
+    p->z = 0.0f;
+    p->size = 15.0f;
+    p->width = sda_m7ff4;
+    p->flagsa8.f20 = 0;
+    p->flagsa8.f40 = 1;
+    p->x = 10.0f;
+    p->y = 430.0f;
+    p->height = 0x1e;
     __register_global_object(p, __dt__4LineFv, chain);
 }
 static inline float clamp(float v, float lo, float hi) { return v < lo ? lo : (v > hi ? hi : v); }
 extern "C" void CameraMode5_EditDebugAngle(void);
 void CameraMode5_EditDebugAngle(void) {
-    if (D_803a64dc.x6c) {
+    if (D_803a64dc.keep_target_tolerance) {
         if (!sda_m6c2b) {
             init(&t4_, chain_);
             sda_m6c2b = 1;
@@ -80,7 +80,7 @@ void CameraMode5_EditDebugAngle(void) {
         {
             f32 v = 57.295776f * (f32)acos(sda_m7e08);
             f32 step = 1.0f;
-            int pad = * *D_80365d8c.xa4;
+            int pad = * *D_80365d8c.first_pad;
             F8 *c = &D_80385970[pad].f1;
             int hold = sda_m7ffc;
             u8 ok = 0;

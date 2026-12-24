@@ -14,7 +14,8 @@ typedef union { int w; S2 s; } U2;
 typedef struct { int a, b, c, d; } El;
 typedef struct { El *el; u16 x4; u16 base; } Blk;
 typedef struct { u8 r, g, b, a; } RGBA;
-typedef struct { char *data; u16 x4; u16 base; } CBlk;
+typedef struct { char p0[0x140]; RGBA colour[16]; } Colours;    /* match/sprite_block.h */
+typedef struct { Colours *data; u16 x4; u16 base; } CBlk;
 struct Y { char p0[0x1a]; short power; };
 struct X {
     virtual void v0();
@@ -161,7 +162,7 @@ static inline void setp(Sl *s, U2 p) {
             else HealthBar_Update(&t->sl[i]); \
         } \
     }
-static inline RGBA *at(CBlk *b, unsigned j) { return &(&((RGBA *)(b->data + 0x140))[b->base])[j]; }
+static inline RGBA *at(CBlk *b, unsigned j) { return &(&b->data->colour[b->base])[j]; }
 static inline RGBA *col(T *t, unsigned k) { return at(&t->slot[k / 16], k - (k / 16) * 16); }
 static inline void bf4o_12(T * t) {
         if (fn_80066434(t->target_object)) {

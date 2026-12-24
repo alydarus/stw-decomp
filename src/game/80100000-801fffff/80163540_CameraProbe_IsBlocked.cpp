@@ -15,7 +15,7 @@ struct V4 : V3 {
     V4(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; }
     V4 &operator+=(const V3 &v) { x += v.x; y += v.y; z += v.z; return *this; }
 };
-struct O { char p0[4]; V3 off; char p10[4]; f32 radius; };
+struct O { char p0[4]; V3 offset; char p10[4]; f32 radius; };
 
 extern "C" void *D_80478748;
 extern "C" u8 Grid_RayHits_v2(void *g, V3 *a, const V3 *d, u8 flag, int *out, f32 r);
@@ -23,7 +23,7 @@ extern "C" u8 Grid_RayHits_v2(void *g, V3 *a, const V3 *d, u8 flag, int *out, f3
 extern "C" u8 CameraProbe_IsBlocked(const O *o, const V4 *p, const V3 *q)
 {
     V4 a(*p);
-    a += o->off;
+    a += o->offset;
     V4 d(q->x - a.x, q->y - a.y, q->z - a.z);
     return Grid_RayHits_v2(D_80478748, &a, &d, 1, 0, o->radius);
 }

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x6d];
-    u8 x6d;
+    u8 is_stuck;
 } Object_80167d04;
 
 u8 FollowProbe_IsStuck(Object_80167d04 *p) {
-    return p->x6d;
+    return p->is_stuck;
 }

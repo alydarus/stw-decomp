@@ -1,12 +1,12 @@
 /* FollowProbe_choose_side @ 80165030  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Xbox pair 0x286b0: when slot +0x28 of the object at x1c->x58 accepts the tolerance 0.01 (GC vtable +0x28 with
+ * Xbox pair 0x286b0: when slot +0x28 of the object at state->focus accepts the tolerance 0.01 (GC vtable +0x28 with
  * f1 = 0.01 at 8016504c, Xbox +0x20 after push 0x3c23d70a; the result is tested as a byte, clrlwi. at 80165068 and
- * test al), set +0x24 to 3; otherwise build the direction (sin a, 0, cos a) of the heading a = wrap(pi + x58->x14, 2pi)
+ * test al), set +0x24 to 3; otherwise build the direction (sin a, 0, cos a) of the heading a = wrap(pi + focus->heading, 2pi)
  * (inl_shared.h wrap; Xbox 0x286ec..0x2871e), compare it with the vector at +0x54 through Vec3_is_left_of_xz, which returns a
  * byte and writes a cosine (Xbox 0xdc9e0); set +0x24 to 0 or 2 from that cosine against -sqrt(1/2), the test reversed
  * by the returned byte; and set +0x30 to 1 + the quarter-turns of |acos| (fabsf_ptr, as in 80144774), clamped to 1..8.
  * The three components are stored one by one, x and y before the cosine call (8016510c/80165110, Xbox 0x28734..0x2875f).
- * The object at x1c->x58 is one of the seven globals that CameraState_SetControllers (80146e44) and 80146f80 store there
+ * The object at state->focus is one of the seven globals that CameraState_SetControllers (80146e44) and 80146f80 store there
  * (0x803c2410, 2718, 2798, 2850, 28e8, 2a30, 2ac0); the initialiser 801685c0 stores the base vtable 0x80325334 in
  * each of them first (e.g. 80168608 then 0x80323820 at 8016864c). Every slot up to +0x28 is fixed by that base
  * table: +0x08 8014830c and +0x10 80148308 are empty; +0x0c is pure (0), and the derived 0x80323820
@@ -38,23 +38,23 @@ struct Class_v80325334 {
     virtual f32 vf24();                            /* 80168cd8 */
     virtual bool vf28(f32 tolerance);              /* 80165844; 80148fcc */
     V4 x4;
-    f32 x14;
+    f32 heading;
 };
 
 struct T_1c {
     char p0[0x58];
-    Class_v80325334 *x58;
+    Class_v80325334 *focus;
 };
 
 struct T80165030 {
     char p0[0x1c];
-    T_1c *x1c;
+    T_1c *state;
     char p20[4];
-    int x24;
+    int side;
     char p28[0x30 - 0x28];
-    u32 x30;
+    u32 turn_limit;
     char p34[0x54 - 0x34];
-    V3 x54;
+    V3 direction;
 };
 
 extern "C" {
@@ -68,24 +68,24 @@ static inline f32 sinf(f32 x) { return sin(x); }
 static inline f32 cosf(f32 x) { return cos(x); }
 
 extern "C" void FollowProbe_choose_side(T80165030 *t) {
-    if (t->x1c->x58->vf28(0.01f)) {
-        t->x24 = 3;
+    if (t->state->focus->vf28(0.01f)) {
+        t->side = 3;
         return;
     }
-    f32 a = wrap(3.1415927f + t->x1c->x58->x14, 6.2831855f);
+    f32 a = wrap(3.1415927f + t->state->focus->heading, 6.2831855f);
     V3 dir;
     dir.x = sinf(a);
     dir.y = 0.0f;
     dir.z = cosf(a);
     f32 c;
-    if (Vec3_is_left_of_xz(&dir, &t->x54, &c)) {
-        if (c >= -0.70710677f) t->x24 = 0;
-        else t->x24 = 2;
+    if (Vec3_is_left_of_xz(&dir, &t->direction, &c)) {
+        if (c >= -0.70710677f) t->side = 0;
+        else t->side = 2;
     } else {
-        if (c >= -0.70710677f) t->x24 = 2;
-        else t->x24 = 0;
+        if (c >= -0.70710677f) t->side = 2;
+        else t->side = 0;
     }
     f32 r = acos(c);
-    t->x30 = (int)(fabsf_ptr(&r) / 0.7853982f) + 1;
-    t->x30 = t->x30 < 1 ? 1 : (t->x30 > 8 ? 8 : t->x30);
+    t->turn_limit = (int)(fabsf_ptr(&r) / 0.7853982f) + 1;
+    t->turn_limit = t->turn_limit < 1 ? 1 : (t->turn_limit > 8 ? 8 : t->turn_limit);
 }

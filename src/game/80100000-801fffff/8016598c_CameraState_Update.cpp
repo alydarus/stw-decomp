@@ -41,31 +41,31 @@ struct S { virtual void v0(); virtual void v1(); virtual void v2(); virtual void
 typedef struct O
 {
   char p0[0x58];
-  S *x58;
-  struct { char p[0x10]; V4 v; } *x5c;
+  S *focus;
+  struct { char p[0x10]; V4 v; } *eye;
   char p60[4];
-  float x64;
+  float fov;
   char p68[0xa8 - 0x68];
-  u8 xa8;
-  u8 xa9;
+  u8 aim_requested;
+  u8 use_side_offset;    /* set each frame by the bow activities; 801675dc then calls FollowProbe_fit_side_offset */
 } O;
 typedef struct Cfg
 {
   char p[0xa4];
-  int **xa4;
+  int **first_pad;
 } Cfg;
 typedef struct G
 {
   char p[0x70];
-  u8 x70;
+  u8 fov_adjust;
 } G;
 typedef struct C
 {
   char p0[4];
-  float x4;
+  float fov;
   char p8[0x1c - 8];
-  V4 a;
-  V4 b;
+  V4 eye;
+  V4 target;
 } C;
 extern "C" u8 D_803a87cc[];
 extern "C" Cfg D_80365d8c;
@@ -107,13 +107,13 @@ extern "C" void CameraState_Update(O *o)
         CameraState_UpdateBlend(o, &a, &b);
     } else {
         fn_80166504(o);
-        set4(&a, &o->x5c->v);
-        set4(&b, CameraFocus_GetPosition(o->x58));
+        set4(&a, &o->eye->v);
+        set4(&b, CameraFocus_GetPosition(o->focus));
     }
-    o->xa8 = 0;
+    o->aim_requested = 0;
     k = 319.95f;
     n = -k;
-    o->xa9 = 0;
+    o->use_side_offset = 0;
     clamp3(&a.x, n, k);
     clampv(&a.z, n);
     clampv(&b.x, n);
@@ -124,8 +124,8 @@ extern "C" void CameraState_Update(O *o)
     clampv(&b.z, n);
     clampv(&a.x, n);
     clampv(&a.z, n);
-    if (D_803a64dc.x70) {
-        int ***pp = &D_80365d8c.xa4;
+    if (D_803a64dc.fov_adjust) {
+        int ***pp = &D_80365d8c.first_pad;
         if (pp) {
             int pad = ***pp;
             float d = 0.1f;
@@ -133,14 +133,14 @@ extern "C" void CameraState_Update(O *o)
             u8 ok;
             if (P1(c, &D_80385940[pad].f1)) d = 1.0f;
             if (P2(c, &D_80385940[pad].f1)) d = 0.01f;
-            if (P3(c, &D_80385940[pad].f1)) o->x64 = o->x64 - d;
-            if (o->x64 > 70.0f) o->x64 = 70.0f;
-            if (o->x64 < 10.0f) o->x64 = 10.0f;
+            if (P3(c, &D_80385940[pad].f1)) o->fov = o->fov - d;
+            if (o->fov > 70.0f) o->fov = 70.0f;
+            if (o->fov < 10.0f) o->fov = 10.0f;
         }
     } else {
-        o->x64 = o->x58->f30();
+        o->fov = o->focus->f30();
     }
-    set4(&D_803849c8.b, &b);
-    set4(&D_803849c8.a, &a);
-    D_803849c8.x4 = o->x64;
+    set4(&D_803849c8.target, &b);
+    set4(&D_803849c8.eye, &a);
+    D_803849c8.fov = o->fov;
 }

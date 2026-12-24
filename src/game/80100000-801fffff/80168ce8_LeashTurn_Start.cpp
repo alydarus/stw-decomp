@@ -22,10 +22,10 @@ struct Camera {
     /* starts a camera move at speed v */
     void Move(f32 v) { moving = 1; speed = v; from = to; }
 };
-struct Flags { char p[0x6b]; u8 paused; char p6c; u8 x6d; };
+struct Flags { char p[0x6b]; u8 keep_target_off; char p6c; u8 keep_target_by_los; };    /* items 0x43, 0x45 of the debug menu */
 struct Vo { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual u8 Busy(); };
-struct C2 { char p[0x60]; Vo *x60; };
-struct C1 { char p[0x20]; C2 *x20; };
+struct C2 { char p[0x60]; Vo *probe; };
+struct C1 { char p[0x20]; C2 *state; };
 struct Turn {
     int dir;    /* 1: left, -1: right */
     f32 speed, angle, time, heading;
@@ -33,11 +33,11 @@ struct Turn {
     char p16[2];
     f32 rate;
     V4 toTarget;
-    u8 x2c;
+    u8 started;
     char p2d[3];
     int target;
     C1 *owner;
-    u8 quick, x39;
+    u8 quick, slowing;
 };
 extern "C" {
 extern f32 sda_m7528;
@@ -57,8 +57,8 @@ extern "C" void LeashTurn_Start(Turn *t, const V3 *a, const V3 *b, const V3 *c, 
     s = 90.0f * sda_m7528;
     t->target = n;
     t->done = 0;
-    t->x2c = 0;
-    t->x39 = 0;
+    t->started = 0;
+    t->slowing = 0;
     t->time = 0.0f;
     t->quick = f;
     V3 toTarget = *b - *c;
@@ -79,8 +79,8 @@ extern "C" void LeashTurn_Start(Turn *t, const V3 *a, const V3 *b, const V3 *c, 
         return;
     }
     t->camera = 1;
-    if (!D_803a64dc.paused) {
-        if (D_803a64dc.x6d && t->owner->x20->x60->Busy()) t->camera = 0;
+    if (!D_803a64dc.keep_target_off) {
+        if (D_803a64dc.keep_target_by_los && t->owner->state->probe->Busy()) t->camera = 0;
         if (t->camera) D_80365d8c.Move(sda_m7e08);
     }
     t->speed = t->angle * sda_m7528;

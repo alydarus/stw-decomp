@@ -3,12 +3,12 @@
 //CPP
 #include "match/ctx.h"
 
-struct G { char p0[0x1c]; float a, b, c; char p1[0x74 - 0x28]; float d, e, f, h; };
+struct G { char p0[0x1c]; float a, b, c; char p1[0x74 - 0x28]; float d, e, f, h; };    /* the camera: eye and direction */
 extern char D_803849c8[];
 extern float sda2_m5904;
 struct X {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(float);
-    float x4, x8, fc, x10; char p14[0x24 - 0x14]; float x24, x28, x2c, x30; char p34[0x3c - 0x34]; float x3c, x40, x44, x48;
+    float x, y, z, w; char p14[0x24 - 0x14]; float offset_x, offset_y, offset_z, offset_w; char p34[0x3c - 0x34]; float dir_x, dir_y, dir_z, dir_w;
 };
 extern "C" void FreeFocus_Start(X *p, float t) {
     G *g = (G *)D_803849c8;
@@ -20,18 +20,18 @@ extern "C" void FreeFocus_Start(X *p, float t) {
     s0 = g->a + g->d;
     s2 = g->c + g->f;
     s1 = g->b + g->e;
-    p->x4 = s0;
-    p->x8 = s1;
-    p->fc = s2;
-    p->x10 = t;
+    p->x = s0;
+    p->y = s1;
+    p->z = s2;
+    p->w = t;
     p->s3(t);
     z = sda2_m5904;
-    p->x24 = z;
-    p->x28 = z;
-    p->x2c = z;
-    p->x30 = w;
-    p->x3c = g->d;
-    p->x40 = g->e;
-    p->x44 = g->f;
-    p->x48 = ((float *)g)[0x20];
+    p->offset_x = z;
+    p->offset_y = z;
+    p->offset_z = z;
+    p->offset_w = w;
+    p->dir_x = g->d;
+    p->dir_y = g->e;
+    p->dir_z = g->f;
+    p->dir_w = ((float *)g)[0x20];
 }

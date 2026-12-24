@@ -2,15 +2,15 @@
 #include "match/ctx.h"
 /* state of the eye leash used by LeashEye_limit_distance_b (801f1b64); layout as in 8016906c */
 typedef struct Leash {
-    s32 x0;
-    f32 x4, x8, xc, x10;
-    u8 x14, x15;
+    s32 dir;
+    f32 step, left, turned, angle;
+    u8 done, move_started;
     u8 x16[0x2c - 0x16];
-    u8 x2c;
+    u8 started;
     u8 x2d[0x38 - 0x2d];
-    u8 x38, x39;
+    u8 quick, slowing;
     u8 x3a[2];
-    f32 x3c;
+    f32 slow_factor;
 } Leash;
 void LeashTurn_Step(Leash *, const void *, const void *, void *);
 void fn_801697fc(Leash *);
@@ -18,13 +18,13 @@ void LeashTurn_Update(Leash *l, const void *arg1, const void *b, void *out) {
     f32 zero;
     LeashTurn_Step(l, arg1, b, out);
     fn_801697fc(l);
-    if ((l->x2c != 0) && (l->x14 != 0)) {
-        l->x0 = 0;
+    if ((l->started != 0) && (l->done != 0)) {
+        l->dir = 0;
         zero = 0.0f;
-        l->x4 = 1000.0f;
-        l->x8 = zero;
-        l->xc = zero;
-        l->x15 = 1;
-        l->x39 = 0;
+        l->step = 1000.0f;
+        l->left = zero;
+        l->turned = zero;
+        l->move_started = 1;
+        l->slowing = 0;
     }
 }

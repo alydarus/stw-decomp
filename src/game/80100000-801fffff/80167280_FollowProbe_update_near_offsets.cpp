@@ -17,9 +17,9 @@ struct V4 {
     f32 len() const { return My_sqrtf(z * z + (x * x + y * y)); }
     f32 magXZ2() const { return x * x + z * z; }
 };
-struct K { char p0[0x88]; V4 x88; V4 x98; char pa8[4]; f32 xac; };
-struct O { char p0[0x1c]; K *x1c; char p20[0x70 - 0x20]; f32 x70, x74, x78, x7c; };
-struct G { char p0[0x69]; u8 x69; };
+struct K { char p0[0x88]; V4 near_target_offset; V4 near_eye_offset; char pa8[4]; f32 aim_heading; };
+struct O { char p0[0x1c]; K *state; char p20[0x70 - 0x20]; V4 hit_normal; };
+struct G { char p0[0x69]; u8 adjustable; };    /* item 0x41 of the debug menu */
 extern "C" {
 extern G D_803a64dc;
 void FollowProbe_calc_side_offset(O *, f32, const V4 *, const V4 *, V4 *);
@@ -27,9 +27,9 @@ void FollowProbe_smooth_offset(O *, V4 *, V4 *);
 }
 
 extern "C" void FollowProbe_update_near_offsets(O *o, const V4 *a, const V4 *b) {
-    if (D_803a64dc.x69) {
-        o->x1c->x98 = V4(0.0f, 0.0f, 0.0f);
-        o->x1c->x88 = V4(0.0f, 0.0f, 0.0f);
+    if (D_803a64dc.adjustable) {
+        o->state->near_eye_offset = V4(0.0f, 0.0f, 0.0f);
+        o->state->near_target_offset = V4(0.0f, 0.0f, 0.0f);
         return;
     }
     V4 d = *a - *b;
@@ -50,6 +50,6 @@ extern "C" void FollowProbe_update_near_offsets(O *o, const V4 *a, const V4 *b) 
         v10 = V4(0.0f, 0.0f, 0.0f);
     }
     FollowProbe_smooth_offset(o, &v20, &v10);
-    o->x1c->x98 = v20;
-    o->x1c->x88 = v10;
+    o->state->near_eye_offset = v20;
+    o->state->near_target_offset = v10;
 }

@@ -47,7 +47,7 @@ struct Q {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual u8 f1c();
 };
-struct P { char p0[0x60]; Q *x60; };
+struct P { char p0[0x60]; Q *probe; };
 struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -58,12 +58,12 @@ struct T {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27();
     virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void f88(V4 *); virtual void v33(); virtual void f90(V4 *);
-    char p4[0x20 - 4]; P *x20;
+    char p4[0x20 - 4]; P *state;
 };
 struct O {
-    int x0; f32 x4, x8, xc, x10; u8 x14, x15; char p16[0x34 - 0x16]; T *x34; char p38; u8 x39; char p3a[2]; f32 x3c;
+    int dir; f32 step, left, turned, angle; u8 done, move_started; char p16[0x34 - 0x16]; T *owner; char p38; u8 slowing; char p3a[2]; f32 slow_factor;
 };
-struct G { char p0[0x25]; u8 x25; char p26[2]; f32 x28, x2c, x30, x34, x38, x3c, x40, x44; char p48[8]; f32 x50; };
+struct G { char p0[0x25]; u8 moving; char p26[2]; f32 from_x, from_y, from_z, from_w, to_x, to_y, to_z, to_w; char p48[8]; f32 speed; };    /* as in 80168ce8 */
 extern "C" G D_80365d8c;
 extern "C" f32 sda_m7e08;
 /* 8016906c */
@@ -73,10 +73,10 @@ extern "C" void LeashTurn_StepSteady(O *o, const V3 *a, const V3 *b, V4 *out) {
     f32 dd[4];
     V3 *d = (V3 *)dd;
     f32 len;
-    if (o->x14) return;
-    if (o->x39) o->x4 *= o->x3c;
-    if (o->x4 <= 0.001f) {
-        o->x14 = 1;
+    if (o->done) return;
+    if (o->slowing) o->step *= o->slow_factor;
+    if (o->step <= 0.001f) {
+        o->done = 1;
         return;
     }
     f32 dx, dy, dz;
@@ -87,15 +87,15 @@ extern "C" void LeashTurn_StepSteady(O *o, const V3 *a, const V3 *b, V4 *out) {
     d->y = dy;
     d->z = dz;
     len = My_sqrtf(d->x * d->x + d->z * d->z);
-    o->x10 = (f32)o->x0 * o->x4 + o->x10;
-    o->xc = (f32)o->x0 * o->x4 + o->xc;
-    o->x8 = o->x8 - o->x4;
-    if (o->xc >= 6.2831855f) o->x14 = 1;
-    v.x = sin(wrap(o->x10, 6.2831855f));
+    o->angle = (f32)o->dir * o->step + o->angle;
+    o->turned = (f32)o->dir * o->step + o->turned;
+    o->left = o->left - o->step;
+    if (o->turned >= 6.2831855f) o->done = 1;
+    v.x = sin(wrap(o->angle, 6.2831855f));
     v.y = 0.0f;
-    v.z = cos(wrap(o->x10, 6.2831855f));
-    o->x34->f88(&v);
-    o->x34->f90(&v);
+    v.z = cos(wrap(o->angle, 6.2831855f));
+    o->owner->f88(&v);
+    o->owner->f90(&v);
     v.x *= len;
     v.z *= len;
     f32 rx, ry, rz;
@@ -107,13 +107,13 @@ extern "C" void LeashTurn_StepSteady(O *o, const V3 *a, const V3 *b, V4 *out) {
     r.z = rz;
     *out = r;
     out->y = b->y;
-    if (!o->x39 && !o->x15 && !o->x34->x20->x60->f1c()) {
-        D_80365d8c.x25 = 1;
-        D_80365d8c.x50 = sda_m7e08;
-        D_80365d8c.x28 = D_80365d8c.x38;
-        D_80365d8c.x2c = D_80365d8c.x3c;
-        D_80365d8c.x30 = D_80365d8c.x40;
-        D_80365d8c.x34 = D_80365d8c.x44;
-        o->x15 = 1;
+    if (!o->slowing && !o->move_started && !o->owner->state->probe->f1c()) {
+        D_80365d8c.moving = 1;
+        D_80365d8c.speed = sda_m7e08;
+        D_80365d8c.from_x = D_80365d8c.to_x;
+        D_80365d8c.from_y = D_80365d8c.to_y;
+        D_80365d8c.from_z = D_80365d8c.to_z;
+        D_80365d8c.from_w = D_80365d8c.to_w;
+        o->move_started = 1;
     }
 }

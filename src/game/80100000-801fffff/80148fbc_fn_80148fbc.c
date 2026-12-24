@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0xc4];
-    f32 xc4;
+    f32 predicted_time;
 } Object_80148fbc;
 
 f32 fn_80148fbc(Object_80148fbc *p) {
-    return p->xc4;
+    return p->predicted_time;
 }

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x10];
-    int x10;
+    int eye;
 } Object_80165830;
 
 void *EyeControl_GetArmDirection(Object_80165830 *p) {
-    return &p->x10;
+    return &p->eye;
 }

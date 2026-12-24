@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x10];
-    int x10;
+    int eye;
 } Object_80168bc8;
 
 void *fn_80168bc8(Object_80168bc8 *p) {
-    return &p->x10;
+    return &p->eye;
 }

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x6c];
-    u8 x6c;
+    u8 was_blocked;
 } Object_80167cfc;
 
 u8 FollowProbe_WasBlocked(Object_80167cfc *p) {
-    return p->x6c;
+    return p->was_blocked;
 }
