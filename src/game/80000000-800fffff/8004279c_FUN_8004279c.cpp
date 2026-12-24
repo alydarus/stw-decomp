@@ -52,23 +52,8 @@ struct V4 {
         return true;
     }
 };
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct A {
-    char p00[0x14];
-    V4 pos;
-    char p24[0x58 - 0x24];
-    V4 prev_pos;
-    char p68[0x1c8 - 0x68];
-    V4 ground_normal;
-    char p1d8[0x234 - 0x1d8];
-    F8 f234;
-    char p235[0x244 - 0x235];
-    int surface_type;
-    char p248[0x34c - 0x248];
-    int health_mode;
-    char p350[0xe70 - 0x350];
-    V4 slide_vel;
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 /* as written by fn_80086d28 */
 struct H { V4 x0; V4 *x10; f32 x14; u16 x18; s16 x1a; u32 x1c; };
 struct T0 { f32 x0; f32 x4; f32 x8; };
@@ -83,17 +68,17 @@ f32 fabsf_ptr(f32 *p);
 static inline bool in6_11(int s) { return s >= 6 && s <= 11; }
 static inline bool is2_3(int s) { bool r = false; if (s == 2 || s == 3) r = true; return r; }
 
-extern "C" u8 FUN_8004279c(const A *o, f32 *h, V4 *v, f32 lim, f32) {
+extern "C" u8 FUN_8004279c(const Character *o, f32 *h, V4 *v, f32 lim, f32) {
     if (o->pos.near(o->prev_pos, 0.0001f)) return false;
     if ((o->pos.y - *h > lim) == true) return true;
-    if (!(o->f234.a2 || in6_11(o->surface_type))) return false;
-    if (is2_3(o->health_mode) && My_sqrtf(o->ground_normal.magXZ2()) > 0.70710677f) return false;
+    if (!(o->flags234.b2 || in6_11(o->ground_surface))) return false;
+    if (is2_3(o->health.mode) && My_sqrtf(o->ground_normal.magXZ2()) > 0.70710677f) return false;
     f32 m = My_sqrtf(v->magXZ2());
     if ((m > 0.70710677f) == false) return false;
     V4 t(m * v->x * 80.0f, 0.0f, m * v->z * 80.0f);
-    V4 a = -o->slide_vel * 3.0f;
+    V4 a = -(*(V4 *)&o->xe70.x) * 3.0f;
     V4 b = t + a;
-    V4 nv = o->slide_vel + b * D_80360434.x4;
+    V4 nv = (*(V4 *)&o->xe70.x) + b * D_80360434.x4;
     V4 c = nv * D_80360434.x4;
     V4 pos = o->pos + c;
     for (u32 i = 0; i < 100; i++) {

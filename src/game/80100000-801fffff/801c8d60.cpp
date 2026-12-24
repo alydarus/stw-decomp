@@ -3,6 +3,8 @@
    activity as in gc_types.h; the voice as in 801bb320. yaw_changed is set with every new yaw (8001001c). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 /* fn_801c8d60: one step of the boss's approach to its focus: keep the trail effect on him, finish when within 3 units,
    otherwise set the move goal, pick the next state and turn towards the focus by at most 4 * turn rate per frame.
@@ -16,20 +18,15 @@
    get_yaw/set_yaw as in exact 801c7a3c; the effect test as in exact 801c91f0. */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 extern "C" float D_80360434[];
-struct Stats {
-    char p0[0x10];
-    float turnRate;
-    float TurnStep() const { return 4.0f * (turnRate * D_80360434[1]); }
+/* functions of this file on the shared BattleStats */
+struct Stats : BattleStats {
+    float TurnStep() const { return 4.0f * (target_angular_velocity * D_80360434[1]); }
 };
-typedef struct { float x, y, z, w; } V4;
-typedef struct E { char p[0x14]; float pos[3]; char p20[0x50 - 0x20]; float yaw; char p54[0x1c4 - 0x54]; u8 yaw_changed;
-    char p1c5[0x310 - 0x1c5]; Stats *stats; char p314[0x450 - 0x314]; char path[0x4c6 - 0x450]; F8 f4c6; F8 f4c7; char p4c8[0x4e0 - 0x4c8]; int x4e0; char p4e4[0x4fa - 0x4e4]; u8 x4fa; u8 x4fb; } E;
 typedef struct Q { unsigned int stream; char p4[0x78 - 4]; unsigned int *owner; char p7c[0x82 - 0x7c]; u16 busy; unsigned int handle; } Q;
 struct Y { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *pos(); };
-typedef struct S { char p[4]; E *owner; char p8[0x28 - 8]; u8 x28; char p29[3]; Y *target; int state;
-    unsigned int trail_id; unsigned int trail_range; F8 f3c; char p3d[3]; Q **trail_voice; } S;
+typedef struct S { ActivityData base; char p10[0x28 - 0x10]; u8 x28; char p29[3]; Y *target; int state;
+    unsigned int trail_id; unsigned int trail_range; Bits8 f3c; char p3d[3]; Q **trail_voice; } S;
 extern "C" char D_8038f4f4[];
 extern "C" u8 fn_80264810(Q *);
 extern "C" void fn_8018072c(unsigned int *, float *);
@@ -42,8 +39,8 @@ static inline int rnd(float n) {
     return n >= 0.0f ? (int)(n + 0.5f) : (int)(n - 0.5f);
 }
 static inline float wrap(float n) { return n - 6.2831855f * (float)rnd(n / 6.2831855f); }
-static inline float get_yaw(const E *e) { return e->yaw; }
-static inline void set_yaw(E *e, float v) {
+static inline float get_yaw(const Character *e) { return e->yaw; }
+static inline void set_yaw(Character *e, float v) {
     float old = get_yaw(e);
     if (old != v) e->yaw_changed = 1;
     e->yaw = v;
@@ -58,7 +55,7 @@ static inline u8 qplay(Q *q, unsigned int *id) {
 }
 static inline u8 playing(S *s) {
     u8 r;
-    if (!s->f3c.a0) r = 0;
+    if (!s->f3c.b0) r = 0;
     else if (s->trail_voice) r = qplay(*s->trail_voice, &s->trail_id);
     else r = 0;
     return r;
@@ -66,47 +63,47 @@ static inline u8 playing(S *s) {
 extern "C" void fn_801c8d60(S *s) {
     float dx, dz;
     if (s->trail_range != 0 && playing(s)) {
-        fn_8018072c(&s->trail_id, s->owner->pos);
+        fn_8018072c(&s->trail_id, (&s->base.owner->pos.x));
     }
     {
-        E *e = s->owner;
+        Character *e = s->base.owner;
         V4 *p = s->target->pos();
-        dz = p->z - e->pos[2];
-        dx = p->x - e->pos[0];
+        dz = p->z - e->pos.z;
+        dx = p->x - e->pos.x;
         if (dx * dx + dz * dz < 9.0f) {
-            e = s->owner;
-            fn_800e309c(D_8038f4f4, e->path);
-            e->x4fb = 0;
-            e->x4fa = 0;
-            SetActive__4PathFb(e->path, 0);
-            e->f4c6.a3 = 0;
-            e->f4c6.a6 = 0;
-            e->f4c6.a5 = 1;
-            e->f4c7.a0 = 0;
-            e->f4c6.a7 = 1;
-            e->f4c7.a1 = 0;
-            e->x4e0 = 0;
+            e = s->base.owner;
+            fn_800e309c(D_8038f4f4, (char *)&e->path);
+            e->path.has_goal = 0;
+            e->path.xaa = 0;
+            SetActive__4PathFb((char *)&e->path, 0);
+            e->path.flags76.b3 = 0;
+            e->path.flags76.b6 = 0;
+            e->path.flags76.b5 = 1;
+            e->path.flags77.b0 = 0;
+            e->path.flags76.b7 = 1;
+            e->path.flags77.b1 = 0;
+            e->path.target = 0;
             fn_801c90f8(s);
             return;
         }
     }
     {
         V4 q;
-        E *e;
+        Character *e;
         V4 *p = s->target->pos();
         q.x = p->x;
         q.y = p->y;
         q.z = p->z;
         q.w = p->w;
-        fn_8008cd7c(s->owner->path, &q, 0.1f);
-        e = s->owner;
-        dz = q.z - e->pos[2];
-        dx = q.x - e->pos[0];
-        if (e->x4fb == 0) {
+        fn_8008cd7c((char *)&s->base.owner->path, &q, 0.1f);
+        e = s->base.owner;
+        dz = q.z - e->pos.z;
+        dx = q.x - e->pos.x;
+        if (e->path.has_goal == 0) {
             s->state = 1;
         } else {
             u8 f = 0;
-            if (e->f4c6.a4 || e->f4c6.a3) f = 1;
+            if (e->path.flags76.b4 || e->path.flags76.b3) f = 1;
             if (f) {
                 if (s->x28) {
                     s->state = 3;
@@ -119,11 +116,11 @@ extern "C" void fn_801c8d60(S *s) {
     }
     {
         float t = (float)atan2(dx, dz);
-        E *e = s->owner;
+        Character *e = s->base.owner;
         float cur = e->yaw;
         float d = wrap(t - cur);
-        if (d < -e->stats->TurnStep()) d = -e->stats->TurnStep();
-        else if (d > e->stats->TurnStep()) d = e->stats->TurnStep();
+        if (d < -((const Stats *)e->health.stats)->TurnStep()) d = -((const Stats *)e->health.stats)->TurnStep();
+        else if (d > ((const Stats *)e->health.stats)->TurnStep()) d = ((const Stats *)e->health.stats)->TurnStep();
         set_yaw(e, wrap(d + cur));
     }
 }

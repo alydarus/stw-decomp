@@ -10,21 +10,14 @@
  * stores it (GC 0x800ab984 sth +0x14 of the request owner) while this loop polls it for 0xffff. */
 /* 8003b870..8003b8a0 initialise the 0x184 animation entries. 800abc18 forms a biased byte address; 8007ad50..8007ad60 adds back the frame offset. Reviewed by GPT-6.2 Astra. */
 #include "refs/tp/libs/dolphin/include/dolphin/ar.h"
+#include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+/* notes on members, from the copy that stood here:
+ * AnimPlayer +0x14 VOLATILE-OK: ARQ completion callback fn_800ab958 writes this halfword at 0x800ab984
+ */
 
-struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct V4 { f32 x, y, z, w; };
-struct M44 { f32 m[16]; };
-struct E { V4 *x0; char p4[0xc - 4]; u16 xc; char pe[0x60 - 0xe]; u32 x60; };
-struct N {
-    V4 *x0[2]; u32 x8; u16 xc; char pe[2]; E *x10;
-    volatile u16 x14; // VOLATILE-OK: ARQ completion callback fn_800ab958 writes this halfword at 0x800ab984
-    u16 x16; u16 x18; u16 x1a[2]; char p1e[2];
-    ARQRequest x20; char p40[0xa8 - 0x40];
-    Skeleton *xa8; M44 *xac; char pb0[4];
-    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[0xe0 - 0xd1];
-};
+struct Clip { V4 *x0; char p4[0xc - 4]; u16 xc; char pe[0x60 - 0xe]; u32 x60; };
 
 extern "C" {
 s32 EntLoad_TYPE_85_helper1(s32 *a, s32 *b);
@@ -32,61 +25,62 @@ void fn_80088d7c(void);
 void fn_800ab958(u32 req); /* ARQCallback shape; catalogue: (int) */
 }
 
-static inline void post_x20(N *s, int k, int o, int n)
+static inline void post_x20(AnimPlayer *s, int k, int o, int n)
 {
-    if (s->x1a[k] & n & 1) {
-        if (s->x1a[o] == s->x1a[k]) s->x1a[o]--;
-        s->x1a[k]--;
+    if (s->first[k] & n & 1) {
+        if (s->first[o] == s->first[k]) s->first[o]--;
+        s->first[k]--;
     }
-    s32 left = s->x10->xc - s->x1a[k];
-    s32 cap = s->x18 + 1;
+    s32 left = s->source->xc - s->first[k];
+    s32 cap = s->capacity + 1;
     int m = EntLoad_TYPE_85_helper1(&cap, &left);
-    u16 w = s->x16;
+    u16 w = s->stride;
     int size = w * m;
-    u32 src = s->x10->x60 + w * s->x1a[k];
-    u32 dst = (u32)s->x0[k];
+    u32 src = s->source->x60 + w * s->first[k];
+    u32 dst = (u32)s->rows[k];
     if (size > 0) {
         size = (size + 0x3ff) & ~0x3ff;
         fn_80088d7c();
-        ARQPostRequest(&s->x20, (u32)s, 1, 0, src, dst, size, fn_800ab958);
+        ARQPostRequest((ARQRequest *)s->request, (u32)s, 1, 0, src, dst, size, fn_800ab958);
     } else {
-        s->x14 = 0xffff;
+        s->ready = 0xffff;
     }
 }
 
-static inline E *current_entry(const Skeleton *skeleton, const N *player)
+static inline Clip *current_entry(const Skeleton *skeleton, const AnimPlayer *player)
 {
-    return static_cast<E *>(skeleton->anim_data[player->xcc]);
+    return static_cast<Clip *>(skeleton->anim_data[player->clip_id]);
 }
 
-extern "C" void FUN_800abb38(N *s, N *a)
+extern "C" void FUN_800abb38(AnimPlayer *s, AnimPlayer *a)
 {
-    int id = a->xcc;
+    int id = a->clip_id;
     if (id >= 0x180 && id <= 0x183) return;
-    const Skeleton *skeleton = a->xa8;
-    E *e = current_entry(skeleton, a);
-    u16 f = (a->xd0.b0 && !a->xd0.b2) ? a->xc8 : a->xb4;
-    if (s->x10 == e && (f == s->x1a[0] || f == s->x1a[1])) return;
+    const Skeleton *skeleton = a->skeleton;
+    Clip *e = current_entry(skeleton, a);
+    u16 f = (a->flags.b0 && !a->flags.b2) ? a->loop_end_frame : a->frame;
+    if (s->source == e && (f == s->first[0] || f == s->first[1])) return;
     int n = skeleton->bone_count;
-    s->x18 = s->xc / n - 1;
-    s->x16 = n * sizeof(V4);
-    s->x10 = e;
-    while (s->x14 != 0xffff) {
+    s->capacity = s->count / n - 1;
+    s->stride = n * sizeof(V4);
+    s->source = e;
+    // VOLATILE-OK: ARQ completion callback fn_800ab958 writes this halfword at 0x800ab984
+    while (*(volatile u16 *)&s->ready != 0xffff) { // VOLATILE-OK: see above, 0x800ab984
     }
-    s->x1a[0] = s->x1a[1] = f;
-    s->x8 = (u32)s->x0[0] - (u32)s->x1a[0] * n * sizeof(V4);
+    s->first[0] = s->first[1] = f;
+    s->frames = (u32)s->rows[0] - (u32)s->first[0] * n * sizeof(V4);
     if (f == 0) {
         for (int j = 0; j < 2; j++)
             for (int i = 0; i < n; i++)
-                s->x0[0][i + j * n] = s->x10->x0[i];
-        s->x14 = s->x1a[0] + 1;
+                s->rows[0][i + j * n] = s->source->x0[i];
+        s->ready = s->first[0] + 1;
     } else if (f == 2) {
         for (int j = 0; j < 2; j++)
             for (int i = 0; i < n; i++)
-                s->x0[0][i + j * n] = s->x10->x0[n + i];
-        s->x14 = s->x1a[0] + 1;
+                s->rows[0][i + j * n] = s->source->x0[n + i];
+        s->ready = s->first[0] + 1;
     } else {
-        s->x14 = s->x1a[0];
+        s->ready = s->first[0];
     }
     post_x20(s, 0, 1, n);
 }

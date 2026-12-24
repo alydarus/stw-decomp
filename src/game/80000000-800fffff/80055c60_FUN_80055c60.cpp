@@ -6,24 +6,21 @@
  */
 /* Field names: progress (character_generated.h); damage_boost_time (80055858 counts the timed power-ups down). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 extern "C" {
 
 /* as far as fn_80056778 writes it (+0x60..+0xa4) */
-typedef struct {
+typedef struct PlayerProgress {
     char p0[0x14];
     f32 damage_boost_time;
     char p18[0xa8 - 0x18];
-} P80055c60;
+} PlayerProgress;
 
-typedef struct {
-    char p0[0xbc];
-    P80055c60 *progress;
-} O80055c60;
 
-extern void fn_80056778(P80055c60 *);
+extern void fn_80056778(PlayerProgress *);
 
-void FUN_80055c60(O80055c60 *o) {
+void FUN_80055c60(Character *o) {
     fn_80056778(o->progress);
     o->progress->damage_boost_time += 30.0f;
 }

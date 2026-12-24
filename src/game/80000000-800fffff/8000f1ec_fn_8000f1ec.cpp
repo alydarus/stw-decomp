@@ -17,6 +17,8 @@ struct V4 {
     V4 operator-(const V4 &v) const { return V4(x - v.x, y - v.y, z - v.z); }
     void rot_y(f32 a);
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 
 inline void V4::rot_y(f32 a)
@@ -69,64 +71,40 @@ struct Holder {
     virtual const V4 *grip() = 0;
 };
 
-struct Cfg {
+struct PowerState {
     char p0[0x1d];
     u8 guard;
 };
 
-struct Player {
-    char p0[0xb4];
-    int frame;
-    f32 time;
-    f32 speed;
-    f32 loop_start, loop_duration;
-    int loop_end_frame, clip_id;
-    u8 looping : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
-};
 
-struct Actor {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x50 - 0x24];
-    f32 heading;
-    char p54[0xc0 - 0x54];
-    Cfg *cfg;
-    char pc4[0xe0 - 0xc4];
-    Player anim;
-    f32 x1b4;
-    char p1b8[0x5f0 - 0x1b8];
-    Holder *held;
-};
 
-extern "C" void fn_8007b3ec(Player *);
-extern "C" void FUN_800abb38(Player *, Player *);
+extern "C" void fn_8007b3ec(AnimPlayer *);
+extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
 
 static inline f32 frame_time(int n)
 {
     return 0.05f * (f32)n;
 }
 
-static inline void play(Actor *e, int id, f32 start, f32 spd, u8 loop)
+static inline void play(Character *e, int id, f32 start, f32 spd, u8 loop)
 {
-    if (e->anim.looping)
+    if (e->anim.flags.b0)
         fn_8007b3ec(&e->anim);
     e->anim.clip_id = id;
     e->anim.time = start;
     e->anim.speed = spd;
     e->anim.frame = (int)(e->anim.time / 0.05f);
-    e->anim.looping = loop;
+    e->anim.flags.b0 = loop;
     if (loop) {
         e->anim.loop_start = e->anim.time;
         e->anim.loop_end_frame = e->anim.frame + 2;
-        e->anim.loop_duration = frame_time(e->anim.loop_end_frame) - e->anim.loop_start;
+        e->anim.loop_length = frame_time(e->anim.loop_end_frame) - e->anim.loop_start;
     }
     FUN_800abb38(&e->anim, &e->anim);
 }
 
 struct Ctrl {
-    char p0[4];
-    Actor *actor;
-    char p8[0x14 - 8];
+    ActivityData base; char p10[0x14 - 0x10];
     f32 x14;
 };
 
@@ -142,25 +120,25 @@ struct Pad {
 
 extern "C" char D_80358f58[];
 extern "C" Pad D_803a7ed0;
-extern "C" void fn_800495f0(Actor *, int);
-extern "C" Holder *fn_8005650c(Actor *);
+extern "C" void fn_800495f0(Character *, int);
+extern "C" Holder *fn_8005650c(Character *);
 extern "C" Stick *fn_8005cf7c(char *);
-extern "C" void fn_8000f6a4(f32 *, Actor *, const V4 *);
+extern "C" void fn_8000f6a4(f32 *, Character *, const V4 *);
 
 extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
 {
     Holder *h;
-    Actor *a;
+    Character *a;
     int id;
-    if (c->actor->cfg->guard)
-        fn_800495f0(c->actor, 0x100);
+    if (c->base.owner->power->guard)
+        fn_800495f0(c->base.owner, 0x100);
     else
-        fn_800495f0(c->actor, 8);
-    h = fn_8005650c(c->actor);
+        fn_800495f0(c->base.owner, 8);
+    h = fn_8005650c(c->base.owner);
     if (h) {
-        *out = *h->grip() - c->actor->pos;
+        *out = *h->grip() - c->base.owner->pos;
         *ok = 1;
-        fn_8000f6a4(&c->x14, c->actor, out);
+        fn_8000f6a4(&c->x14, c->base.owner, out);
         id = 0x6c;
     } else {
         f32 turn = fn_8005cf7c(D_80358f58)->x;
@@ -171,10 +149,10 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
             out->y = 0.0f;
             out->z = 10.0f;
             if (turn > 0.0f) {
-                out->rot_y(0.05f + c->actor->heading);
+                out->rot_y(0.05f + c->base.owner->yaw);
                 id = 0x6f;
             } else {
-                out->rot_y(c->actor->heading - 0.05f);
+                out->rot_y(c->base.owner->yaw - 0.05f);
                 id = 0x70;
             }
             *ok = 1;
@@ -182,7 +160,7 @@ extern "C" void fn_8000f1ec(Ctrl *c, V4 *out, u8 *ok)
             id = 0x6c;
         }
     }
-    a = c->actor;
+    a = c->base.owner;
     if (id != a->anim.clip_id)
         play(a, id, 0.0f, 1.0f, 1);
 }

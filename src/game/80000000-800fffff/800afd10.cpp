@@ -4,6 +4,7 @@
 #include "match/ctx.h"
 
 #include "match/B/ringm.h"
+#include "include/shared/character.h"
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x802f5d40
    (the table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -14,7 +15,6 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 #define NO_MESSAGE "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Stream {
     u32 open;
     char p4[0x78 - 4];
@@ -42,7 +42,7 @@ static inline u8 Playing(Stream *s, u32 *owner) {
 struct Sound {
     u32 id;
     u32 started;
-    Bits x8;
+    Bits8 x8;
     char p9[3];
     Stream **stream;
     u8 Playing() {
@@ -55,52 +55,29 @@ struct Sound {
     }
 };
 struct Motion { char p0[8]; float length; };
-struct MotionSet { char p0[0xc]; Motion *motion[1]; };
-struct Prop { char p0[0x3c]; Bits x3c; char p3d[0x98 - 0x3d]; u32 entityId; };
-struct Brain { u8 awake; char p1[0x104 - 1]; Prop *prop; };
-struct Actor {
-    char p0[0xe0];
-    char timer[0x188 - 0xe0];
-    MotionSet *motions;
-    char p18c[0x194 - 0x18c];
-    int frame;
-    float time;
-    float rate;
-    float loopFrom;
-    float loopTime;
-    int loopEnd;
-    int motion;
-    Bits anim_flags;
-    char p1b1[0x233 - 0x1b1];
-    Bits flags233;
-    char p234[0x236 - 0x234];
-    Bits flags236;
-    char p237[0x23a - 0x237];
-    Bits flags23a;
-    char p23b[0x310 - 0x23b];
-    char body[0x548 - 0x310];
-    Brain *brain;
-    char p54c[0x5e4 - 0x54c];
-    int last_attacker;
+struct Skeleton { char p0[0xc]; Motion *motion[1]; };
+struct TargetModule { char p0[0x3c]; Bits8 x3c; char p3d[0x98 - 0x3d]; u32 entityId; };
+/* functions of this file on the shared Character */
+struct Actor : Character {
     static float FrameTime(int f) { return 0.05f * (float)f; }
     void Play(int m, float from, float r, u8 loop) {
-        if (anim_flags.b0) fn_8007b3ec(timer);
-        motion = m;
-        time = from;
-        rate = r;
-        frame = (int)(time / 0.05f);
-        anim_flags.b0 = loop;
+        if (anim.flags.b0) fn_8007b3ec(&anim);
+        anim.clip_id = m;
+        anim.time = from;
+        anim.speed = r;
+        anim.frame = (int)(anim.time / 0.05f);
+        anim.flags.b0 = loop;
         if (loop) {
-            loopFrom = time;
-            loopEnd = frame + 2;
-            loopTime = FrameTime(loopEnd) - loopFrom;
+            anim.loop_start = anim.time;
+            anim.loop_end_frame = anim.frame + 2;
+            anim.loop_length = FrameTime(anim.loop_end_frame) - anim.loop_start;
         }
-        FUN_800abb38(timer, timer);
+        FUN_800abb38(&anim, &anim);
     }
     void Rewind() {
-        time = 0.0f;
-        frame = 0;
-        FUN_800abb38(timer, timer);
+        anim.time = 0.0f;
+        anim.frame = 0;
+        FUN_800abb38(&anim, &anim);
     }
     u8 LiesStill() const {
         u8 still = 0;
@@ -108,20 +85,17 @@ struct Actor {
         return still;
     }
 };
-static inline Motion *CurrentMotion(const Actor *a) { return a->motions->motion[a->motion]; }
+static inline Motion *CurrentMotion(const Character *a) { return a->anim.skeleton->motion[a->anim.clip_id]; }
 /* being knocked down: the motions come in two runs of seven, from 0x9d and from 0xa4 */
 struct Knockdown {
-    Bits x0;
-    char p1[3];
-    Actor *owner;
-    char p8[0x10 - 8];
+    ActivityData base;
     int firstMotion;
     int stage;
     char p18[0x2c - 0x18];
     Sound sound;
     void MotionEnded();
 };
-struct Entity {
+struct OwnEntity {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -168,43 +142,43 @@ struct Entity {
 };
 extern "C" {
 extern char entities_8035b330[];
-void fn_80046ad0(Actor *);
+void fn_80046ad0(Character *);
 u8 FUN_800b07f4(Knockdown *);
 void fn_800b0604(Knockdown *, u8);
 void fn_8009fbf0(char *);
-Entity *EntityManager_get_entity_mapped(char *, u32 id);
+OwnEntity *EntityManager_get_entity_mapped(char *, u32 id);
 void fn_800afd10(Knockdown *k);
 }
 /* the motion has played to its end: go on to the next one */
 void fn_800afd10(Knockdown *k) {
-    Actor *a = k->owner;
-    switch (a->motion) {
+    Character *a = k->base.owner;
+    switch (a->anim.clip_id) {
     case 0x9d:
     case 0xa4:
-        a->Play(k->firstMotion + 1, 0.0f, 1.0f, 1);
+        ((Actor *)a)->Play(k->firstMotion + 1, 0.0f, 1.0f, 1);
         k->stage = 1;
         break;
     case 0x9e:
     case 0xa5:
-        a->Rewind();
+        ((Actor *)a)->Rewind();
         break;
     case 0x9f:
     case 0xa6:
         a->flags236.b2 = 0;
         k->sound.Stop();
-        a = k->owner;
-        if (a->LiesStill()) {
+        a = k->base.owner;
+        if (((const Actor *)a)->LiesStill()) {
             float end = CurrentMotion(a)->length - 0.001f;
-            a->Play(a->motion, end, 0.0f, 0);
-            fn_80046ad0(k->owner);
+            ((Actor *)a)->Play(a->anim.clip_id, end, 0.0f, 0);
+            fn_80046ad0(k->base.owner);
         } else {
-            a->Play(k->firstMotion + 3, 0.0f, 1.0f, 1);
+            ((Actor *)a)->Play(k->firstMotion + 3, 0.0f, 1.0f, 1);
         }
         break;
     case 0xa0:
     case 0xa7:
         k->sound.Stop();
-        if (FUN_800b07f4(k)) k->owner->Rewind();
+        if (FUN_800b07f4(k)) ((Actor *)k->base.owner)->Rewind();
         else fn_800b0604(k, 0);
         break;
     case 0xa1:
@@ -212,16 +186,16 @@ void fn_800afd10(Knockdown *k) {
     case 0xa8:
     case 0xaa:
         k->sound.Stop();
-        k->owner->last_attacker = 0;
-        k->x0.b2 = 1;
-        k->x0.b1 = 1;
-        fn_8009fbf0(k->owner->body);
+        k->base.owner->last_attacker = 0;
+        k->base.flags.byte.hi.b2 = 1;
+        k->base.flags.byte.hi.b1 = 1;
+        fn_8009fbf0((char *)&k->base.owner->health);
         {
-            Brain *brain = k->owner->brain;
-            if (brain && brain->awake) {
-                Prop *prop = brain->prop;
+            CombatManager *brain = k->base.owner->combat_mgr;
+            if (brain && brain->active) {
+                TargetModule *prop = brain->navigator;
                 if (prop->x3c.b4 && prop->entityId) {
-                    Entity *e = EntityManager_get_entity_mapped(entities_8035b330, prop->entityId);
+                    OwnEntity *e = EntityManager_get_entity_mapped(entities_8035b330, prop->entityId);
                     e->v42();
                 }
                 {
@@ -239,14 +213,14 @@ void fn_800afd10(Knockdown *k) {
                 }
             }
         }
-        k->owner->Play(0x1a, 0.0f, 1.0f, 1);
+        ((Actor *)k->base.owner)->Play(0x1a, 0.0f, 1.0f, 1);
         break;
     case 0xa2:
     case 0xa9:
-        a->Rewind();
+        ((Actor *)a)->Rewind();
         break;
     default:
-        a->Rewind();
+        ((Actor *)a)->Rewind();
         break;
     }
 }

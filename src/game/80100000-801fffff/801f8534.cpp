@@ -27,36 +27,33 @@ struct V4 {
         z *= k;
     }
 };
-struct M44 { f32 m[4][4]; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Skeleton { char p0[4]; int bones; char p8[0x624 - 8]; u8 map[0x23]; };
 extern "C" M44 D_803d593c;
-struct Unit {
-    char p0[0x188];
-    Skeleton *skeleton;
-    M44 *matrix;
-    char p190[0x61c - 0x190];
-    Unit *next;
+/* functions of this file on the shared Character */
+struct Unit : Character {
     const M44 &BoneMatrix(int id) const {
-        if (skeleton == 0) return D_803d593c;
-        u8 k = skeleton->map[id];
-        if (k >= skeleton->bones) k = skeleton->map[0];
-        return matrix[k];
+        if (anim.skeleton == 0) return D_803d593c;
+        u8 k = anim.skeleton->map[id];
+        if (k >= anim.skeleton->bones) k = anim.skeleton->map[0];
+        return anim.bone_matrices[k];
     }
 };
-struct Cell { char p0[0x100]; Unit *head; char p104[0xc]; };
+struct Cell { char p0[0x100]; Character *head; char p104[0xc]; };
 struct Grid {
     Cell c[40][40];
 };
 extern "C" {
 extern Grid *sda_m7538;
-u8 fn_801f88c8(void *, Unit *, const V4 *, const V4 *);
-void fn_801f8534(V4 *out, void *a, V4 *p, V4 *q, Unit **hit);
+u8 fn_801f88c8(void *, Character *, const V4 *, const V4 *);
+void fn_801f8534(V4 *out, void *a, V4 *p, V4 *q, Character **hit);
 }
 static inline void Clamp(f32 &v, f32 lo, f32 hi) {
     if (v < lo) v = lo;
     else if (v > hi) v = hi;
 }
-void fn_801f8534(V4 *out, void *a, V4 *p, V4 *q, Unit **hit) {
+void fn_801f8534(V4 *out, void *a, V4 *p, V4 *q, Character **hit) {
     *hit = 0;
     V4 d(q->x - p->x, q->y - p->y, q->z - p->z);
     d.Normalize();
@@ -78,10 +75,10 @@ void fn_801f8534(V4 *out, void *a, V4 *p, V4 *q, Unit **hit) {
         cx = (u32)(int)fx >> 4;
         cz = (u32)(int)fz >> 4;
         if (cx != px || cz != pz) {
-            for (Unit *o = sda_m7538->c[(u32)(int)(320.0f + at.x) >> 4][(u32)(int)(320.0f + at.z) >> 4].head; o; o = o->next) {
+            for (Character *o = sda_m7538->c[(u32)(int)(320.0f + at.x) >> 4][(u32)(int)(320.0f + at.z) >> 4].head; o; o = o->link.next) {
                 if (fn_801f88c8(a, o, p, q)) {
                     *hit = o;
-                    const M44 &m = o->BoneMatrix(0);
+                    const M44 &m = ((const Unit *)o)->BoneMatrix(0);
                     out->Set(m.m[0][3], m.m[1][3], m.m[2][3]);
                     return;
                 }

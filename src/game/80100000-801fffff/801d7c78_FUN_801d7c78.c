@@ -2,29 +2,18 @@
  * character_generated.h and gc_types.h put activity at +0x24c and its id at +8.
  * GC 801d7644 checks the same mount bit (+0x56c, 0x40) and id. GC 801d7c78 tests the low byte of 80239188. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Activity {
-    u8 flags;
-    char p1[7];
-    int id;
-} Activity;
 
-typedef struct Character {
-    char p0[0x24c];
-    Activity activity;
-    char p258[0x56c - 0x258];
-    u8 mount;
-} Character;
-
-u8 fn_80239188(const Activity *);
+u8 fn_80239188(const ActivityData *);
 
 s32 fn_801d7c78(void *unused, Character *character)
 {
-    if (!((character->mount >> 6) & 1)) {
+    if (!((WHOLE_BYTE(character->flags56c) >> 6) & 1)) {
         return 0;
     }
-    if (character->activity.id != 0x3b) {
+    if (character->activity.data.id != 0x3b) {
         return 0;
     }
-    return fn_80239188(&character->activity) == 0;
+    return fn_80239188(&character->activity.data) == 0;
 }

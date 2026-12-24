@@ -5,27 +5,6 @@
 //CPP
 #include "match/ctx.h"
 
-typedef struct 
-{
-  u8 b0 : 1;
-  u8 b1 : 1;
-  u8 b2 : 1;
-  u8 b3 : 1;
-  u8 b4 : 1;
-  u8 b5 : 1;
-  u8 b6 : 1;
-  u8 b7 : 1;
-} BA;
-typedef struct 
-{
-  float m[4][4];
-} M44;
-typedef struct 
-{
-  float x;
-  float y;
-  float z;
-} V3;
 struct V4
 {
   float x;
@@ -35,42 +14,20 @@ struct V4
   V4() {}
   V4(float a, float b, float c) : x(a), y(b), z(c) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
-typedef struct 
+typedef struct Skeleton 
 {
   int x0;
   int x4;
   char p8[0x624 - 8];
   u8 b[0x10];
-} P;
+} Skeleton;
 typedef struct 
 {
-  char p0[0x14];
-  float pos_x;
-  float pos_y;
-  float pos_z;
-  char p20[0x50 - 0x20];
-  float yaw;
-  char p54[0x68 - 0x54];
-  M44 x68;
-  char pa8[0x188 - 0xa8];
-  P *skeleton;
-  M44 *bone_matrices;
-  char p190[0x1c4 - 0x190];
-  u8 yaw_changed;
-  char p1c5[0x233 - 0x1c5];
-  BA flags233;
-  char p234[0x239 - 0x234];
-  BA flags239;
-  char p23a[0x5cc - 0x23a];
-  int held_projectile;
-} O;
-typedef struct 
-{
-  int x0;
-  O *owner;
-  char p8[0x14 - 8];
-  O *x14;
+  ActivityData base; char p10[0x14 - 0x10];
+  Character *x14;
   char p18[4];
   u8 x1c;
   char p1d[3];
@@ -92,21 +49,21 @@ extern const float sda2_m4920;
 extern const float sda2_m4928;
 extern const float sda2_m4978;
 void SetMoveGoal__8ActivityFRC4Vec4(E *, void *);
-void fn_80047150(O *);
-int fn_800495f0(O *, int);
+void fn_80047150(Character *);
+int fn_800495f0(Character *, int);
 void Matrix_multiply(M44 *, M44 *, M44 *);
-void fn_801b8fc8(void *, V4 *, O *, int);
-void fn_80204340(void *, int, O *);
+void fn_801b8fc8(void *, V4 *, Character *, int);
+void fn_80204340(void *, int, Character *);
 }
-inline static M44 *Bone(O *o, int k)
+inline static M44 *Bone(Character *o, int k)
 {
   u8 i;
-  if (o->skeleton == 0)
+  if (o->anim.skeleton == 0)
     return &D_803cc7d0;
-  i = o->skeleton->b[k];
-  if (i >= o->skeleton->x4)
-    i = o->skeleton->b[0];
-  return &o->bone_matrices[i];
+  i = o->anim.skeleton->b[k];
+  if (i >= o->anim.skeleton->x4)
+    i = o->anim.skeleton->b[0];
+  return &o->anim.bone_matrices[i];
 }
 
 inline static void Pos(V4 *v, M44 *m)
@@ -142,30 +99,30 @@ extern "C" void fn_801eccd4(E *e)
   V4 *pp = &p;   /* p and q are accessed only through these pointers */
   V4 *pq = &q;
   if (e->x14->flags233.b1) {
-    fn_80047150(e->owner);
+    fn_80047150(e->base.owner);
     return;
   }
   if (e->x14->flags239.b5) {
     V4 r;
-    O *o;
-    e->owner->flags239.b5 = 1;
+    Character *o;
+    e->base.owner->flags239.b5 = 1;
     c = *Bone(e->x14, 6);
     c.m[0][3] = sda2_m4978;
     c.m[1][3] = sda2_m4978;
     c.m[2][3] = sda2_m4978;
-    e->owner->x68 = c;
+    e->base.owner->xform = c;
     if (!sda13_m7939) {
       Ident(&D_8034c0fc);
       sda13_m7939 = 1;
     }
     a = D_8034c0fc;
-    o = e->owner;
+    o = e->base.owner;
     Pos(pp, Bone(o, 0));
     {
       V3 t;
-      t.z = (pp->z - o->pos_z) + sda2_m4928;
-      t.y = sda2_m4920 + (pp->y - o->pos_y);
-      t.x = sda2_m4978 + (pp->x - o->pos_x);
+      t.z = (pp->z - o->pos.z) + sda2_m4928;
+      t.y = sda2_m4920 + (pp->y - o->pos.y);
+      t.x = sda2_m4978 + (pp->x - o->pos.x);
       a.m[0][3] += t.x;
       a.m[1][3] += t.y;
       a.m[2][3] += t.z;
@@ -177,11 +134,11 @@ extern "C" void fn_801eccd4(E *e)
     d = *pq - r;   /* ORIGINAL READS UNSET VALUE: V4(x,y,z) ctor leaves .w unset, copied to d.w (DOL stfs f31 0x54(r1), f31 never written) */
     SetMoveGoal__8ActivityFRC4Vec4(e, &d);
   } else {
-    O *o;
+    Character *o;
     float f;
-    e->owner->flags239.b5 = 0;
+    e->base.owner->flags239.b5 = 0;
     f = e->x14->yaw;
-    o = e->owner;
+    o = e->base.owner;
     if (o->yaw != f) o->yaw_changed = 1;
     o->yaw = f;
     Pos(&s, Bone(e->x14, 6));
@@ -194,17 +151,17 @@ extern "C" void fn_801eccd4(E *e)
       sda13_m6740 = 10;
       sda13_m673c = 1;
     }
-    Pos(&v, Bone(e->owner, 9));
+    Pos(&v, Bone(e->base.owner, 9));
     v.w = uw;
     if (e->x20) return;
-    if (fn_800495f0(e->owner, 0x20) != -1) {
-      fn_80204340(D_803af484, 0x8b, e->owner);
-      fn_801b8fc8(D_803c76ec + 0xac4, &v, e->owner, sda13_m7708);
+    if (fn_800495f0(e->base.owner, 0x20) != -1) {
+      fn_80204340(D_803af484, 0x8b, e->base.owner);
+      fn_801b8fc8(D_803c76ec + 0xac4, &v, e->base.owner, sda13_m7708);
       e->x24--;
     }
     e->x1c = e->x24 != 0;
     e->x28 = sda13_m6740;
-    e->owner->held_projectile = 0;
+    e->base.owner->loaded = 0;
   } else {
     e->x28--;
   }

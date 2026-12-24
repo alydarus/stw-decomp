@@ -11,12 +11,13 @@ struct V4 {
     V4() {}
     V4(float a, float b, float c) : x(a), y(b), z(c) {}
 };
-struct Path { char p0[0x50]; V4 goal; char p60[0x18]; float height; char p7c[0x1c]; V4 goalPosition; };
+#define SHARED_OWN_V4
+#include "include/shared/path_body.h"
 
 /* ORIGINAL READS UNSET VALUE: goal.w = never-set w of the V4 temporary (DOL stfs f4 0x5c(r3) at 8008cbc0, f4 never written) (fix for PC port) */
 static inline void setRaised(V4 *d, V4 *s, float h) { *d = V4(s->x, s->y + h, s->z); }
 
-extern "C" void fn_8008cb80(Path *path, const V4 *pos) {
-    path->goalPosition = *pos;
+extern "C" void fn_8008cb80(PathBody *path, const V4 *pos) {
+    path->goal_position = *pos;
     setRaised(&path->goal, (V4 *)pos, path->height);
 }

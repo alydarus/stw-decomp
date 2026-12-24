@@ -29,6 +29,9 @@ struct V4
   f32 z;
   f32 w;
 };
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 typedef struct 
 {
   f32 x;
@@ -71,34 +74,22 @@ typedef struct
   char p31[0xb];
   s8 x3c;
 } Ent;
-typedef struct 
+typedef struct Skeleton 
 {
   char p0[4];
   int bone_count;
   char p8[4];
   Ent *anim_data[0x186];
   u8 bone_map[0x24];
-} Skel;
+} Skeleton;
 typedef struct 
 {
   f32 m[16];
 } Mtx;
 typedef struct 
 {
-  char p0[0x50];
-  f32 yaw;
-  char p54[0x188 - 0x54];
-  Skel *skeleton;
-  Mtx *bone_matrices;
-  char p190[0x1ac - 0x190];
-  int anim_id;
-  char p1b0[0x5f4 - 0x1b0];
-  int weapon_kind;
-} Own;
-typedef struct 
-{
   int x0;
-  Own *owner;
+  Character *owner;
   u16 x8;
   u16 xa;
   f32 xc;
@@ -187,9 +178,9 @@ inline static int Round(f32 t)
     return (int) (0.5f + t);
   return (int) (t - 0.5f);
 }
-inline static Mtx *GetBone(Own *o, int b)
+inline static Mtx *GetBone(Character *o, int b)
 {
-  Skel *k = o->skeleton;
+  Skeleton *k = o->anim.skeleton;
   int m = D_80351b98[b];
   u8 i;
   s8 j;
@@ -201,7 +192,7 @@ inline static Mtx *GetBone(Own *o, int b)
     i = k->bone_map[j];
   if (i >= k->bone_count)
     i = k->bone_map[0];
-  return &o->bone_matrices[i];
+  return &((Mtx *)o->anim.bone_matrices)[i];
 }
 static inline P *parts(Obj *o) { return o->p; }
 static inline void moveBy(Vtx *v, f32 x, f32 y, f32 z) { v->x += x; v->y += y; v->z += z; }
@@ -271,7 +262,7 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
   P *p;
   int left = o->xba0;
   u32 i;
-  Own *own;
+  Character *own;
   for (i = 0; i < 0x50 && left != 0; i++)
   {
     m = o->particles[i];
@@ -299,7 +290,7 @@ u8 fn_801c2de4(Obj *o, u8 flag, f32 dt)
   if (o->x18 == 0)
   {
     own = o->owner;
-    Ent *e = own->skeleton->anim_data[own->anim_id];
+    Ent *e = own->anim.skeleton->anim_data[own->anim.clip_id];
     int bone;
     V3 cur;
     V3 step;

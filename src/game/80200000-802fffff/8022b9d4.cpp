@@ -24,14 +24,15 @@ extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 cosf(f32 a) { return cos(a); }
 static inline f32 sinf(f32 a) { return sin(a); }
-struct Vec4 {
+struct V4 {
     f32 x, y, z, w;
-    Vec4() {}
-    f32 Dot(const Vec4 &o) const { return x * o.x + y * o.y + z * o.z; }
+    V4() {}
+    f32 Dot(const V4 &o) const { return x * o.x + y * o.y + z * o.z; }
     void Set(f32 x_, f32 y_, f32 z_) { x = x_; y = y_; z = z_; }
-    void Sub(const Vec4 &a, const Vec4 &b) { w = b.w; Set(a.x - b.x, a.y - b.y, a.z - b.z); }
+    void Sub(const V4 &a, const V4 &b) { w = b.w; Set(a.x - b.x, a.y - b.y, a.z - b.z); }
 };
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Cam {
     virtual void v0();
     virtual void v1();
@@ -69,43 +70,26 @@ struct Cam {
     virtual void v33();
     virtual void v34();
     virtual void v35();
-    virtual const Vec4 *pos();
+    virtual const V4 *pos();
     virtual void w0();
     virtual void w1();
     virtual void w2();
     virtual f32 ang();
 };
-struct Actor {
-    char p0[0x14];
-    Vec4 pos;
-    char p24[0xc4 - 0x24];
-    int kind;
-    char pc8[0x232 - 0xc8];
-    u8 state;
-    Bits x233;
-    Bits flags234;
-    char p235[0x24c - 0x235];
-    Bits activity_flags;
-    Bits x24d;
-    char p24e[0x564 - 0x24e];
-    u32 x564;
-    char p568[4];
-    Bits x56c;
-    char p56d[0x5d0 - 0x56d];
-    Bits flags5d0;
-    char p5d1[0xea0 - 0x5d1];
-    int State() const { return state; }
-    bool Dead() const { return x233.b1; }
+/* functions of this file on the shared Character */
+struct Actor : Character {
+    int State() const { return alliance_group; }
+    bool Dead() const { return flags233.b1; }
 };
 struct ActorList {
     char p0[8];
-    Actor *actor;
+    Character *actor;
     char pc[4];
     u32 count;
-    Actor &operator[](u32 i) { return actor[i]; }
+    Character &operator[](u32 i) { return actor[i]; }
 };
 struct Smash { char p0[0x14]; int camera; int mode; };
-extern Actor *sda_m7708;
+extern Character *sda_m7708;
 extern "C" Cam *EntityManager_get_entity_mapped(char *, int);
 extern "C" {
 extern ActorList D_80358f58;
@@ -114,30 +98,30 @@ extern int sda_m6630;
 u8 fn_80066998(Smash *);
 int Rng_int(int *, int);
 void fn_80146df4(char *);
-void fn_800529e0(Actor *, int, Vec4 *, Vec4 *, int);
+void fn_800529e0(Character *, int, V4 *, V4 *, int);
 void fn_8005cf58(ActorList *);
 void fn_801472a8(char *, int);
 }
-static inline bool Shielded(const Actor *a) { return a->x564 != 0 && !a->x56c.b2; }
+static inline bool Shielded(const Character *a) { return (u32)a->ladder != 0 && !a->flags56c.b2; }
 extern "C" void fn_8022b9d4(Smash *t) {
     if (!fn_80066998(t)) return;
     Cam *cam = EntityManager_get_entity_mapped(D_8035b330, t->camera);
-    const Vec4 eye = *cam->pos();
-    Vec4 at = eye;
+    const V4 eye = *cam->pos();
+    V4 at = eye;
     for (u32 i = 0; i < D_80358f58.count; i++) {
-        Actor *a = &D_80358f58[i];
+        Character *a = &D_80358f58[i];
         u32 hit;
-        if (a->Dead()) continue;
-        if (a->x233.b0) continue;
-        if (a->State() == 9) continue;
-        if (a->kind == 0x11) continue;
+        if (((const Actor *)a)->Dead()) continue;
+        if (a->flags233.b0) continue;
+        if (((const Actor *)a)->State() == 9) continue;
+        if (a->char_type == 0x11) continue;
         hit = 0;
         if (t->mode == 3) {
             if (!a->flags5d0.b1) {
                 f32 angle = cam->ang();
-                Vec4 ahead;
+                V4 ahead;
                 ahead.Set(sinf(angle), 0.0f, cosf(angle));
-                Vec4 away;
+                V4 away;
                 away.Sub(a->pos, *cam->pos());
                 if (away.Dot(ahead) > 0.0f) {
                     hit = 2;
@@ -153,17 +137,17 @@ extern "C" void fn_8022b9d4(Smash *t) {
                 at.z = eye.z;
             }
             if (!a->flags234.b0) hit = 1;
-            if (a->kind != 0) {
+            if (a->char_type != 0) {
                 int r = Rng_int(&sda_m6630, 1);
                 if (Shielded(a) || (r != 0 && hit != 0)) hit = 2;
             }
         }
         if (hit) {
             if (a == sda_m7708) fn_80146df4(D_803a871c);
-            a->activity_flags.b1 = 1;
-            a->activity_flags.b4 = 1;
-            a->x24d.b3 = 1;
-            Vec4 force;
+            a->activity.data.flags.half.f1 = 1;
+            a->activity.data.flags.half.f4 = 1;
+            a->activity.data.flags.half.f11 = 1;
+            V4 force;
             int blow = 2;
             force.Set(0.0f, 0.0f, 0.0f);
             if (hit == 2) {
