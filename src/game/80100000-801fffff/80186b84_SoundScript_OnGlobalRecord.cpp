@@ -24,7 +24,7 @@ void *SoundTrigger_PickSample(SoundTrigger *);
 void SoundDef3D_AddSample(void *, char *, int, u8);
 void SoundDef3D_Init(float, float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int, float, float);
 void SoundDef2D_AddSample(void *, char *, int, u8);
-void SoundDef2D_Init(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
+void SoundDef2D_Init(float, float, float, float, float, float, float, void *, char *, u8, int, int, int, int);
 SoundRecord *SoundRecordList_Add(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];

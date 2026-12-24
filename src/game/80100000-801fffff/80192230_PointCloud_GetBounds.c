@@ -7,5 +7,5 @@ extern s32 sda13_m7078;
 extern s32 sda13_m69c0;
 extern s32 sda13_m7010;
 //@ 80192230 PointCloud_GetBounds
-void PointCloud_GetRangeBounds(const u16 *, void *, s32, u16);
+void PointCloud_GetRangeBounds(const u16 *, void *, s32, int);
 void PointCloud_GetBounds(const u16 *p, void *a, s32 b) { PointCloud_GetRangeBounds(p, a, b, *p); }

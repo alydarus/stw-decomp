@@ -7,7 +7,7 @@ struct Guard { char p[0x53c]; Order *order_cur; };
 struct TargetAcquireArea { char p[0x44]; Guard **guards; int x48; u32 guard_count; char p50[0x70 - 0x50]; char targets[1]; };
 struct PursueArea { char p[0x48]; TargetAcquireArea *target_acquire_area; };
 extern "C" int CharacterList_Remove(void *, void *);
-extern "C" int RefMap_Remove(void *, void *);
+extern "C" unsigned char RefMap_Remove(void *, void *);
 extern "C" void Ent_ACT_GUARD_drop_target(Order *, void *, int);
 static inline void body(PursueArea *area, void *a) {
     u32 i;

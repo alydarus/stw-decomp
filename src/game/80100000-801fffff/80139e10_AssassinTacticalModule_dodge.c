@@ -23,7 +23,7 @@ typedef struct {
 
 extern int sda_m6630;
 extern u8 AssassinTacticalModule_roll_around(AssassinTacticalModule *, int, float);
-extern void Activities_StartDodge(void *, u8, Character *, int, u8);
+extern void Activities_StartDodge(void *, u8, Character *, int, int);
 extern float Rng_float(void *);
 
 void AssassinTacticalModule_dodge(AssassinTacticalModule *brain, u8 mode, int arg)

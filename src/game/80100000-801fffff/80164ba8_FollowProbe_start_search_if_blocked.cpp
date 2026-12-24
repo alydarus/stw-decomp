@@ -7,7 +7,7 @@ struct O { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(
 struct Part1c { u8 x0[0x58]; O *focus; };
 struct Grabber { u8 x0[0x1c]; Part1c *state; u8 x20[0x68 - 0x20]; f32 stuck_time; };
 extern "C" {
-int CameraProbe_IsBlocked(Grabber *, f32 *, void *);
+unsigned char CameraProbe_IsBlocked(Grabber *, f32 *, void *);
 void FollowProbe_start_search(Grabber *, int);
 }
 extern "C" void FollowProbe_start_search_if_blocked(Grabber *p, void *a, const void *unused) {

@@ -55,7 +55,7 @@ struct K { V10(0) V10(1) V10(2) V10(3) V(40) V(41) virtual void *get(); };
 extern "C" char D_8035b330[];
 extern "C" unsigned int D_8038ca98[];
 extern "C" K *EntityManager_get_entity_mapped(char *, u32);
-extern "C" void CombatManager_SetTarget(CombatManager *, u16, int, int);
+extern "C" void CombatManager_SetTarget(CombatManager *, int, int, int);
 extern "C" void CombatManager_PostHitBy(CombatManager *o, Character *p) {
     Navigator *r;
     void *x;

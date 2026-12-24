@@ -13,7 +13,7 @@ typedef struct { char p0[0x52]; short max_health; } BattleStats;
 typedef struct { char p0[0xc0]; PowerState *power; char pc4[0x310 - 0xc4]; BattleStats *stats; } Character;
 extern Character *sda_m7708;    /* the player */
 extern Pt D_8038d1b4[];
-void Crosshair_Init(void *a, void *b, u8 r, u32 c);
+void Crosshair_Init(void *a, void *b, int r, u32 c);
 void HitDirections_Init(void *a, void *b, u8 r, u32 c);
 void LifeBar_Init(void *a, void *b, u8 r, u32 c, int z, int v);
 void Radar_Init(void *a, void *b, u8 r, u32 c);
@@ -23,13 +23,13 @@ void ScoreDisplay_Init(void *a, void *b, u8 r, u32 c);
 void PowerGauge_Init(void *a, void *b, u8 r, u32 c);
 void Init__9RingTimerFP4PooliUi(void *a, void *b, u8 r, u32 c);
 void RoundTimer_Init(void *a, void *b, u8 r, u32 c);
-void PowerBars_InitCells(void *a, void *b, u8 r, u32 c, Pt p, float f);
+void PowerBars_InitCells(void *a, void *b, int r, u32 c, Pt p, float f);
 void HealthBars_InitIcons(void *a, void *b, u8 r, u32 c);
 void ScoreDisplay_LayoutNumbers(void *a, void *b, u8 r, u32 c);
 void PowerGauge_InitIcon(void *a, void *b, u8 r, u32 c);
-void fn_800cb5a8(void *a, void *b, u8 r, u32 c);
+void fn_800cb5a8(void *a, void *b, int r, u32 c);
 void PowerBars_InitGlows(void *a, void *b, u8 r, u32 c);
-void PowerBars_SetLevels(void *a, short x, short y);
+void PowerBars_SetLevels(void *a, int x, int y);
 void ScoreDisplay_LayoutBar(void *a, void *b, u8 r, u32 c);
 
 void Start__13UserInterfaceFv(UserInterface *ui)

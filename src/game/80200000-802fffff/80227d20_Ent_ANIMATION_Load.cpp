@@ -17,7 +17,7 @@ extern "C" {
 extern char D_8038d280[];
 extern char D_8035b330[];
 void *EntityManager_get_entity_mapped(void *, int);
-void Entity_set_enabled(void *, u8);
+void Entity_set_enabled(void *, int);
 void RigidBody_Finish(Q *, int);
 void RigidBody_Pose(Q *);
 void RigidBody_Reset(Q *);

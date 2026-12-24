@@ -16,7 +16,7 @@ typedef struct { char p[0x100]; u32 arr[1]; } Big;
 typedef struct {
   B *x0; char p4[0x10]; int x14; float x18, x1c, x20, x24, x28, x2c, x30; char p34[0x438 - 0x34]; E *x438[32];
 } O;
-extern u32 SpriteStore_AllocSprite(B *, u16);
+extern u32 SpriteStore_AllocSprite(B *, int);
 extern void SpriteSheet_GetFrameRect(const void *, int, char *);
 extern const float sda2_m44a8;
 inline static E *ent(B *b, u32 h) { return (E *)(b->x8[h >> 16].x18 + (h & 0xffff) * 8); }

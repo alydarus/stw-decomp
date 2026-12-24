@@ -17,7 +17,7 @@ extern char D_8031c258[];    /* the screen that moves the picture */
 extern char D_8038b774[];
 extern void Memory_Free(void *);                      /* operator delete */
 extern void IntArray_Free(MenuLines *);
-extern void SpriteManager_Free(void *, unsigned short);      /* gives a sprite block back */
+extern void SpriteManager_Free(void *, int);      /* gives a sprite block back */
 extern void Free__9PageArrayFv(SpriteSlot **);
 static inline void DeleteItem(MenuItem *item, char *vtable) {
     if (item != 0) {

@@ -58,7 +58,7 @@ inline static f32 My_sqrtf(f32 x)
   }
   return x;
 }
-u8 Character_IsFacingPoint(Character *o, V3 *p, float lim) {
+int Character_IsFacingPoint(Character *o, V3 *p, float lim) {
     float dx, dz, a, dy, ty, c, s;
     /* [FD1c] the y difference goes through a named local declared between a and c: its callee-saved colour follows the
        declaration rank (DOL a f28, dy f27, c f26); as a bare inline argument it is coloured before a */

@@ -20,7 +20,7 @@ extern "C" {
 u16 Impact_ToDeathImpact(u16);
 int Character_ApplyDamage(Character *, u32, Character *, int);
 u8 Character_TakeSimpleDamage(Character *, u32, Character *);
-void Score_fatality(char *, u8, int);
+void Score_fatality(char *, int, int);
 void SoundSystem_PlayCharacterSound(Character *, int, int);
 void Speech_react_to_hit(Character *);
 void Speech_say_line5_if_near(Character *);

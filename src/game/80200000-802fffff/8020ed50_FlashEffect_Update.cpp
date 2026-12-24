@@ -17,7 +17,7 @@ struct S { s8 c; };
 struct O { char *x0; char p4[4]; S s; char p9[0x24 - 9]; H *sprite; };
 extern "C" {
 void PageTable_RemoveUse(char *, H *);
-int FlashParticle_StepAlpha(S *);
+signed char FlashParticle_StepAlpha(S *);
 int FlashParticle_StepSpin(S *);
 int FlashParticle_StepSize(S *);
 int FlashEffect_Update(O *o);

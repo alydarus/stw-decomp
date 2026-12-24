@@ -5,6 +5,6 @@ typedef unsigned int u32;
 typedef struct { void **data; u32 count; } Vec;
 extern Vec sda13_m7590;
 extern u8 *sda13_m75a0;
-int fn_80066434(void *);
+unsigned char fn_80066434(void *);
 void StaticGeometry_UpdateMasterSwitches(void) { u8 *o; Vec *v; u32 i; for (i = 0, v = &sda13_m7590; i < v->count; i++) { o = sda13_m75a0; o[i] = fn_80066434(sda13_m7590.data[i]); } }
 

@@ -8,7 +8,7 @@ typedef struct S8022a138 {
     s32 group;
 } S8022a138;
 extern char sda13_m70d8;
-M2C_UNK Entity_set_enabled(S8022a138 *, u8);    /* Entity_set_enabled */
+M2C_UNK Entity_set_enabled(S8022a138 *, int);    /* Entity_set_enabled */
 M2C_UNK CollisionGroups_Disable(void *, s32);
 M2C_UNK CollisionGroups_Enable(void *, s32);
 void Ent_COLLISION_Start(S8022a138 *self) {

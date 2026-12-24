@@ -1,6 +1,6 @@
 /* 80225a1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ShrineGlow_Init */
 #include "match/shrine_glow.h"
-extern u32 SpriteStore_AllocSprite(SpriteStore *, u16);
+extern u32 SpriteStore_AllocSprite(SpriteStore *, int);
 void ShrineGlow_Init(ShrineGlow *o, int index, SpriteStore *store, SpriteSheet *sheet) {
     u16 h;
     u32 i;

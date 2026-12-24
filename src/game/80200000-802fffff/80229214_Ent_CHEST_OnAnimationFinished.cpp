@@ -28,7 +28,7 @@ void Ent_CHEST_SetState(Item *, char *);
 void Pickup_SetPosition(void *, char *);
 void Entity_set_enabled(void *, int);
 int Rng_range(char *, int, int);
-void EntityManager_spawn_pickup(World *, Item *, char *, int, int, void *, int, u16, void *);
+void EntityManager_spawn_pickup(World *, Item *, char *, int, int, void *, int, int, void *);
 void Entity_trigger_target(Item *, Item *);
 u8 Ent_CHEST_CanCloseAgain(Item *);
 void fn_80066840(Item *);

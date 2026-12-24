@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char D_803D837C[];
-int Entity_is_enabled(void *);
+unsigned char Entity_is_enabled(void *);
 void SceneLightingState_StartBlend(char *, const char *, f32, s32);
 /* field names are address names */
 struct Obj {

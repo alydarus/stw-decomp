@@ -88,7 +88,7 @@ extern "C" void fn_800e2b00(void *);
 extern "C" void Highlight_StartBlueFlash(void *);
 extern "C" void SoundSystem_PlayStreamAt(int, V4 *);
 extern "C" void SoundEvents_PlayOnCharacter(char *, int, O *);
-extern "C" void PowerState_add_rage(XC *, u8);
+extern "C" void PowerState_add_rage(XC *, int);
 extern "C" void Ares_ReviveBody(O *);
 extern "C" void Character_FlamingArrows(O *);
 extern "C" void Character_RagePickup(O *);
@@ -101,7 +101,7 @@ extern "C" void Character_StartTimer4(O *);
 extern "C" void Character_StartTimer5(O *);
 extern "C" void Score_AddXp(char *, int, int, int, int, int, int);
 extern "C" void PlayerProgress_AddSecret(XB *);
-extern "C" void EntityManager_trigger(char *, u16, Ent *);
+extern "C" void EntityManager_trigger(char *, int, Ent *);
 extern "C" void Entity_set_enabled(S *, int);
 extern "C" void MagicDusts_Start(char *, V4 *, int, float, float);
 extern "C" void Pickup_Trigger(S *s, Ent *e) {

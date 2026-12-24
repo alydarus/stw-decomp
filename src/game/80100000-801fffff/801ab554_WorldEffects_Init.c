@@ -31,16 +31,16 @@ typedef struct Effects_188 {
     char m_priestess_steams[0x10];
 } Effects_188;
 extern void Debug_Printf(const char *, ...);
-extern void WorldFires_Init(char *, u16);
-extern void ZombiesRising_Init(char *, u16);
-extern void BloodPools_Init(char *, u16);
-extern void ExplosionRings_Init(char *, u16);
-extern void MagicDusts_Init(char *, u16);
+extern void WorldFires_Init(char *, int);
+extern void ZombiesRising_Init(char *, int);
+extern void BloodPools_Init(char *, int);
+extern void ExplosionRings_Init(char *, int);
+extern void MagicDusts_Init(char *, int);
 extern void Init__16HighlightMarkersFi(char *, u16);
-extern void ShrineEffects_Init(char *, u16);
-extern void WorldSparks_Init(char *, u16);
-extern void Steams_Init(char *, u16);
-extern void PriestessSteams_Init(char *, u16);
+extern void ShrineEffects_Init(char *, int);
+extern void WorldSparks_Init(char *, int);
+extern void Steams_Init(char *, int);
+extern void PriestessSteams_Init(char *, int);
 extern const float sda2_m5084;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803011f0
    (a pointer table of the same 18 names survived, at 0x80325728) */

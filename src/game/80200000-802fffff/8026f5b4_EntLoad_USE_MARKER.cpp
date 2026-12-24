@@ -41,7 +41,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_USE_MARKER_init(Ent_USE_MARKER *, float *, float);
-extern "C" void TriggerArea_set_x3c_x40(Ent_USE_MARKER *, int, int);
+extern "C" void TriggerArea_set_x3c_x40(Ent_USE_MARKER *, int, void *);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -54,7 +54,7 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x38];
-    int data;
+    char *data;
 };
 extern "C" Ent_USE_MARKER *fn_8026f5b4(EntityManager *self, Record **argp) {
     Record *s = *argp;

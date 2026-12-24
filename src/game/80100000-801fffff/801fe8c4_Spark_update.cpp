@@ -96,7 +96,7 @@ static inline void drop(Ent **d, char *pool)
     }
 }
 
-extern "C" u8 Spark_update(Pack *p, int *cnt, int unused, f32 dt) {
+extern "C" int Spark_update(Pack *p, int *cnt, int unused, f32 dt) {
     u32 n;
     int i;
     n = *cnt = 0;

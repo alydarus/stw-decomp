@@ -9,7 +9,7 @@
 extern "C" {
 extern V4 D_80385ad4;
 extern u8 D_80478926;
-u8 Path_IsDirectWalkBlocked(PathBody *o, const V4 *b, const V4 *c, int s1, s16 s2, int *x, u8 y, f32 f);
+u8 Path_IsDirectWalkBlocked(PathBody *o, const V4 *b, const V4 *c, int s1, s16 s2, int *x, int y, f32 f);
 int fn_8008ad94(PathBody *o, const V4 *b, const V4 *c, int *d, f32 x);
 int fn_8008afe8(PathBody *o, const V4 *b, const V4 *c, int *d, s16 e, f32 x);
 void SetActive__4PathFb(PathBody *o, int f);

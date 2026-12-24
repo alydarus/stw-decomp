@@ -6,7 +6,7 @@ void *__dt__10UNI_STRINGFv(M2C_UNK *, M2C_UNK);
 u8 toInt__10UNI_STRINGCFPi(M2C_UNK *, s32 *);
 M2C_UNK at__10UNI_STRINGCFUs(u16 *, M2C_UNK *, M2C_UNK);
 M2C_UNK __ct__10UNI_STRINGFRC10UNI_STRINGiUs(M2C_UNK *, M2C_UNK *, M2C_UNK, u16);
-s32 len__10UNI_STRINGCFv(M2C_UNK *);
+unsigned short len__10UNI_STRINGCFv(M2C_UNK *);
 
 s32 WString_ToSignedInt(M2C_UNK *str, s32 *out) {
     s32 negValue;

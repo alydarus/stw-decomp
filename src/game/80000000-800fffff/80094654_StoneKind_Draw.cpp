@@ -40,7 +40,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" {
 void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
-int LodMeshes_Draw(LodMeshes *, Matrix44 *bones, const V4 *to_eye, int, bool);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
+int LodMeshes_Draw(LodMeshes *, Matrix44 *bones, const V4 *to_eye, int, int);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
 extern LodMeshes *D_8038b370[];
 extern TextureFile *sda_m72d8;
 }

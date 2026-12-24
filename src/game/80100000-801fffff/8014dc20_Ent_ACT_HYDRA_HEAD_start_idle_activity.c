@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/hydra_heads.h"
 #include "include/game_enums.h"
-void Activities_StartHydraIdle(ActivityData *, u8);
+void Activities_StartHydraIdle(ActivityData *, int);
 void Activities_StartHydra160(ActivityData *);
 
 void Ent_ACT_HYDRA_HEAD_start_idle_activity(HydraHead *e) {

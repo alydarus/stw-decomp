@@ -17,7 +17,7 @@ typedef struct Ladder {
     Link *back;
 } Ladder;
 
-u8 Ent_LADDER_is_open_from(Ladder *ladder, int node)
+int Ent_LADDER_is_open_from(Ladder *ladder, int node)
 {
     Link *there = ladder->there;
 

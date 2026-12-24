@@ -56,7 +56,7 @@ struct B_8038b774 {
 };
 
 extern "C" B_8038b774 D_8038b774;
-extern "C" void SpriteManager_Free(B_8038b774 *b, u16 id);
+extern "C" void SpriteManager_Free(B_8038b774 *b, int id);
 
 extern "C" void Font_Reset(Mgr_80076f84 *m)
 {

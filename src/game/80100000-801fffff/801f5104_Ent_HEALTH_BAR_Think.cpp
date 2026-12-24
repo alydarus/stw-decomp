@@ -10,9 +10,9 @@ struct O { char p[0x14]; u8 colour; char p15[3]; char *text; u8 gauge_kind; u8 i
 extern "C" G *sda_m7504;
 extern "C" u8 fn_80066434(O *);
 extern "C" R *Entity_get_target(O *);
-extern "C" void HealthBars_ShowGauge(M *, R *, u8);
+extern "C" void HealthBars_ShowGauge(M *, R *, int);
 extern "C" int fn_80049518(R *);
-extern "C" void HealthBars_Add(M *, R *, u8, void *, int);
+extern "C" void HealthBars_Add(M *, R *, int, void *, int);
 extern "C" void HealthBars_HideGauge(M *, R *);
 extern "C" void HealthBars_Remove(M *, R *);
 extern "C" void Ent_HEALTH_BAR_Think(O *o);

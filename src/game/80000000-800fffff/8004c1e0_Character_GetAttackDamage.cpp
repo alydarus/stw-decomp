@@ -6,8 +6,8 @@ struct PowerState { uchar pad[0x1c]; uchar rage_mode; };
 struct SkeletonB { uchar pad[0x61c]; int battle_table; };
 struct CombatManagerB { uchar pad[0x138]; int battle_mode_b; };
 extern "C" int battle_damage_table_damage(int table, int id);   // 8000f6xx
-extern "C" int battle_damage_table_impact(int table, int id);
-extern "C" int battle_damage_table_deny(int table, int id);
+extern "C" unsigned short battle_damage_table_impact(int table, int id);
+extern "C" unsigned char battle_damage_table_deny(int table, int id);
 // 8004c1e0  Character::GetAttackDamage(impact_out, deny_remap_out, victim)
 extern "C" unsigned Character_GetAttackDamage(Character *self, unsigned short *impact_out, unsigned char *deny_remap_out, Character *victim)
 {

@@ -18,7 +18,7 @@ extern "C" void Video_SetupRenderMode();
 extern "C" void VIWaitForRetrace();    /* VIWaitForRetrace */
 extern "C" void VIConfigure(const RenderMode *);    /* VIConfigure */
 extern "C" void VIFlush();    /* VIFlush */
-extern "C" void OSSetProgressiveMode(u8);    /* OSSetProgressiveMode */
+extern "C" void OSSetProgressiveMode(int);    /* OSSetProgressiveMode */
 extern "C" void GXSetDither(u8);    /* GXSetDither */
 extern "C" void Video_SetProgressive(int select) {
     if (!sda13_m6ff4 && sda13_m78f3 >= 2 && select <= 1) {

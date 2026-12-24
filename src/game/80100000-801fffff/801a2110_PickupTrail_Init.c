@@ -12,7 +12,7 @@ typedef struct { char p[8]; E *x8; } B;
 typedef struct { char p[0x14]; u16 h14; } Cc;
 typedef struct { B *x0; int x4; int x8; u16 h[64]; char p[0xcc - 0x8c]; T *t[64]; char q[0x1dc - 0x1cc]; void *followed; } O;
 extern void SpriteSheet_GetFrameRect(void *, int, C *);
-extern u32 SpriteStore_AllocSprite(B *, u16);
+extern u32 SpriteStore_AllocSprite(B *, int);
 void PickupTrail_Init(O *o, int a, B *b, Cc *c) {
     C col;
     u16 h;

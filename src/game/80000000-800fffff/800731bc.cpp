@@ -36,7 +36,7 @@ struct LoadLog {
 };
 struct Random { int state; };
 struct Page;
-struct PageSet { Page *Find(const char *name); };    /* 0x8007faf4 */
+struct PageSet { int Find(const char *name); };    /* 0x8007faf4 */
 struct Counter { int x0; int loads; };
 struct Game {
     char p0[0x20];
@@ -100,7 +100,7 @@ struct UserInterface : ScoreDisplay {
     int x1c58;
     char p1c5c[8];
     UserInterface() : xcb0(0), xcb8(-1), x1c54(0), x1c58(0) {}
-    void SetPages(Page *, Page *, Page *);    /* 0x800bd634 */
+    void SetPages(int, int, int);    /* 0x800bd634 */
     void Start();                             /* 0x800bd888 */
 };
 struct InGameMenu {
@@ -241,7 +241,7 @@ void Level::Load() {
     EntityManager_start(D_8035b330);
     sda_m7504->Start();
     D_803d843c.Mark("After initialising UI");
-    sda_m7500 = new InGameMenu(pages.Find("ui_page1"));
+    sda_m7500 = new InGameMenu((Page *)pages.Find("ui_page1"));
     D_803d843c.Mark("After initialising in-game menu");
     if (sda_m602c) EntityManager_send_queued_triggers(D_8035b330, sda_m602c);
     D_80365d8c.counter->loads++;
