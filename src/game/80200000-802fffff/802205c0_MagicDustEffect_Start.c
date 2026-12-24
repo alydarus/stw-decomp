@@ -67,6 +67,6 @@ void MagicDustEffect_Start(Puff *o, const V3 *p, const V3 *scale, const Style *s
         *tag_at(&((TaggedBuffer *)o->h->buf)->tag, o->h->idx) = r;
         node = o->node;
         h = o->h;
-        SpriteSheet_GetFrameRect(node, Rng_range(&sda_m6630, lo, hi), uv_at(&h->buf->x100, h->idx));
+        SpriteSheet_GetFrameRect(node, Rng_range(&sda_m6630, lo, hi), uv_at(&h->buf->uv, h->idx));
     }
 }

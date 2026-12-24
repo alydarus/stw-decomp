@@ -7,12 +7,13 @@ typedef struct { char p[0xd8]; E e; } X;
 extern const float sda2_m4058;
 extern void DrawList_AddTransformed(V3 *, V3 *);
 static inline void upd(E *e) { DrawList_AddTransformed(&e->a, &e->b); }
+static inline float Life(const O *o, int j) { return o->e[j].f; }
 void WorldFire_Draw(O *o) {
     float k = sda2_m4058;
     int i, j;
     for (i = 0; i < o->n; i++) {
         for (j = i * 16; j < i * 16 + 16; j++) {
-            if (*(float *)((char *)o + j * 0x5c + 0x12c) > k) upd((E *)((char *)o->e + j * 0x5c));
+            if (Life(o, j) > k) upd((E *)o->e + j);
         }
     }
 }

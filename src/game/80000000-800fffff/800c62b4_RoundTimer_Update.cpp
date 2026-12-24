@@ -22,7 +22,7 @@ struct SpriteList {
         v->pos[1] = p.y;
         v->pos[2] = p.z;
     }
-    void setTexture(int k, u32 uv) { *(u32 *)(page + row * sizeof(Vertex) + k * sizeof(Vertex) + 0xc) = uv; }
+    void setTexture(int k, u32 uv) { ((Vertex *)(page + row * sizeof(Vertex) + k * sizeof(Vertex)))->color = uv; }
     /* upper half of the size word as u16, like SetWidth(u16) on the same word in the exact 80077174 and 8007774c */
     void setSize(int k, u16 h, u32 w) { setTexture(k, w | h << 16); }
 };

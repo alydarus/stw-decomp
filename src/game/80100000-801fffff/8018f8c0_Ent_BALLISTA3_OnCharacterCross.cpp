@@ -49,29 +49,35 @@ struct O {
     virtual int v43();
     virtual int v44();
 };
+struct Ent_BALLISTA3 {
+    char p0[0x198];
+    O *player;          /* 0x198 who stands at it */
+    char p19c[0x1b1 - 0x19c];
+    u8 x1b1;
+};
 extern char D_80361BF8[];
 extern "C" {
-u8 Entity_is_enabled(char *);
-u8 Ent_BALLISTA3_IsEmpty(char *);
-int Ent_BALLISTA3_GetEmptyText(char *);
-int Ent_BALLISTA3_GetMountText(char *);
+u8 Entity_is_enabled(Ent_BALLISTA3 *);
+u8 Ent_BALLISTA3_IsEmpty(Ent_BALLISTA3 *);
+int Ent_BALLISTA3_GetEmptyText(Ent_BALLISTA3 *);
+int Ent_BALLISTA3_GetMountText(Ent_BALLISTA3 *);
 void *TextManager_GetText(char *, int, int);
-void Character_SetUseObject(O *, char *, void *);
+void Character_SetUseObject(O *, Ent_BALLISTA3 *, void *);
 void Character_ClearUseObject(O *);
 }
-extern "C" void Ent_BALLISTA3_OnCharacterCross(char *p, O *o, u8 on) {
+extern "C" void Ent_BALLISTA3_OnCharacterCross(Ent_BALLISTA3 *p, O *o, u8 on) {
     if (Entity_is_enabled(p) != 0) {
         if (o != 0) {
             if (on != 0) {
-                if (*(u8 *)(p + 0x1b1) == 0) {
+                if (p->x1b1 == 0) {
                     int r;
                     if (Ent_BALLISTA3_IsEmpty(p) != 0) r = Ent_BALLISTA3_GetEmptyText(p); else r = Ent_BALLISTA3_GetMountText(p);
                     Character_SetUseObject(o, p, TextManager_GetText(D_80361BF8, r, 0));
-                    if ((u8)o->v44() != 0) *(O **)(p + 0x198) = o;
+                    if ((u8)o->v44() != 0) p->player = o;
                 }
             } else {
                 Character_ClearUseObject(o);
-                if ((u8)o->v44() != 0) *(int *)(p + 0x198) = 0;
+                if ((u8)o->v44() != 0) p->player = 0;
             }
         }
     }

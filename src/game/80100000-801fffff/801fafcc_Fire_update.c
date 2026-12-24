@@ -9,7 +9,7 @@ typedef struct { f32 x, y, z; } V3;
 typedef struct { f32 x, y, z, w; } V4;
 /* 16 vertices and their first colour, then (+0x140) the second one, as in 801c0bc8; w is written as a float and tested as a word */
 typedef struct { f32 x, y, z; union { f32 f; s32 i; u32 u; } w; } Vertex;
-typedef struct { Vertex v[16]; u32 colour[16]; } Block;
+typedef struct { Vertex v[16]; u32 uv[16]; } Block;
 typedef struct { Block *arr; short h4; u16 idx; } T;
 typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; } G28;
 typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; f32 frame; } G2c;
@@ -44,7 +44,7 @@ static inline void place(T **ph, f32 x, f32 y, f32 z) {
 }
 static inline char *o_emitter(O *o, int n) { return o->sheets + n * 0x38; }
 static inline T *g_h(G28 *g) { return g->h; }
-static inline void emit(char *em, int ix, T *h) { char *c = (char *)h->arr; c += h->idx << 2; SpriteSheet_GetFrameRect(em, ix, c + 0x100); }
+static inline void emit(char *em, int ix, T *h) { SpriteSheet_GetFrameRect(em, ix, &((u32 *)h->arr->uv)[h->idx]); }
 u8 Fire_update(O *o, void *arg, f32 f) {
     V4 d;
     V4 p;

@@ -56,7 +56,7 @@ struct Effect {
     f32 x350, x354, x358; int x35c; f32 x360, x364, x368; int x36c;
 };
 extern "C" {
-extern char D_803849c8[];
+extern struct Camera { char p0[0x1c]; f32 eye[3]; } D_803849c8;
 extern f32 sda_m7d88;
 void FireballEffect_ClearFireCount(Effect *);
 void FireballEffect_ClearSmokeCount(Effect *);
@@ -77,7 +77,7 @@ void FireballEffect_StartAt(Effect *o, Settings *s, int mode) {
     FireballEffect_ClearFireCount(o);
     FireballEffect_ClearSmokeCount(o);
     FireballEffect_GetPosition(&t, o);
-    DistanceFade_Update(o->list, &t, D_803849c8 + 0x1c);
+    DistanceFade_Update(o->list, &t, D_803849c8.eye);
     FireballEffect_GetPosition(&p, o);
     f32 px = p.x;
     f32 py = p.y;

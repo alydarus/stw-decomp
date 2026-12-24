@@ -45,11 +45,21 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Ent_SQUAD_FORMATION_init(void *, char *, char *);
-extern "C" L3_8033ef34 *fn_8026dd94(char *self, char **argp) {
-    char *s = *argp;
+extern "C" void Ent_SQUAD_FORMATION_init(void *, int *, int *);
+struct Record {
+    char p0[0x38];
+    int x38, x3c, x40, x44, x48;
+    float x4c;
+    int x50;
+    float x54;
+    int x58;
+    int reaction_codes[6];      /* 0x5c given to the characters of the squad (8017053c) */
+    int reaction_params[6];
+};
+extern "C" L3_8033ef34 *fn_8026dd94(char *self, Record **argp) {
+    Record *s = *argp;
     void *p = operator new(124, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
-    L3_8033ef34 *o = new (p) L3_8033ef34(*(int *)(s + 0x38), *(int *)(s + 0x3c), *(int *)(s + 0x40), *(int *)(s + 0x44), *(int *)(s + 0x48), *(float *)(s + 0x4c), *(int *)(s + 0x50), *(float *)(s + 0x54), *(int *)(s + 0x58));
-    Ent_SQUAD_FORMATION_init(o, s + 0x5c, s + 0x74);
+    L3_8033ef34 *o = new (p) L3_8033ef34(s->x38, s->x3c, s->x40, s->x44, s->x48, s->x4c, s->x50, s->x54, s->x58);
+    Ent_SQUAD_FORMATION_init(o, s->reaction_codes, s->reaction_params);
     return o;
 }

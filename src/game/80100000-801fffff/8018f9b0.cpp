@@ -14,7 +14,7 @@ struct Q {
 struct Q2 { char p[0x65]; u8 x65; char p66[2]; };
 extern "C" {
 extern char D_8038d280[];
-extern char D_80359ce0[];
+extern struct ModelTables { char p0[0x170]; Q2 *flipbooks; } D_80359ce0;
 extern char D_8035b330[];
 extern char *sda_m7504;
 void RigidBody_Reset(Q *);
@@ -101,7 +101,7 @@ void O::Reset() {
         ((u8 *)*(Q **)D_8038d280)[x1b4 * 0xa4 + 0x55] = 0;
     }
     if (xf4) {
-        Q2 *q = &(*(Q2 **)(D_80359ce0 + 0x170))[xf8];
+        Q2 *q = &D_80359ce0.flipbooks[xf8];
         q->x65 = 1;
         Flipbook_Restart(q);
         Flipbook_Pause(q);

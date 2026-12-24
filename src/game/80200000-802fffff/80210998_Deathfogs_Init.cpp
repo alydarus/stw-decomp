@@ -50,16 +50,16 @@ inline void Deathfog::setup(int i) {
     int j;
         x1b44 = i;
         x4 = 0;
-        for (j = 0; j < 20; j++) ((X *)((char *)b + j * sizeof(X)))->active = 0;
+        for (j = 0; j < 20; j++) ((X *)b)[j].active = 0;
         for (j = 0; j < 4; j++) {
-            ((*(X *)((char *)a + (j) * (int)sizeof(X))).p = *Table_get_word(D_80359ce0 + 0x18, 0x1d));
-            (*(X *)((char *)a + (j) * (int)sizeof(X))).flag = 1;
+            (((X *)a)[j].p = *Table_get_word(D_80359ce0 + 0x18, 0x1d));
+            ((X *)a)[j].flag = 1;
         }
         for (j = 0; j < 20; j++) {
-            ((*(X *)((char *)b + (j) * (int)sizeof(X))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
-            (*(X *)((char *)b + (j) * (int)sizeof(X))).flag = 1;
-            ((*(X *)((char *)c + (j) * (int)sizeof(X))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
-            (*(X *)((char *)c + (j) * (int)sizeof(X))).flag = 1;
+            (((X *)b)[j].p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
+            ((X *)b)[j].flag = 1;
+            (((X *)c)[j].p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
+            ((X *)c)[j].flag = 1;
         }
         setp(&y64.p, D_80359ce0 + 0x18, 0x1d);
         y64.flag = 1;

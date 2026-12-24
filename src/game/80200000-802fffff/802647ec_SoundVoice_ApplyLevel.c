@@ -3,5 +3,5 @@
 #include "include/sound.h"
 extern f32 D_8033E250[8];
 void SoundVoice_ApplyLevel(SoundVoice *voice) {
-    voice->level = voice->volume * *(f32 *)((char *)D_8033E250 + ((voice->flags * 4) & 0x1C));
+    voice->level = voice->volume * D_8033E250[voice->flags & 7];
 }

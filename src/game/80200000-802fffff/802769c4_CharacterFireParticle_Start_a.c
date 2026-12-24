@@ -38,7 +38,7 @@ void CharacterFireParticle_Start_a(Particle *o, const V3 *pos, const void *descr
     o->variant = state.attr[3];
     o->level = state.level;
     o->size = state.size;
-    SpriteSheet_GetFrameRect(descriptor, 0, uv_at(&o->slot->buf->x100, o->slot->idx));
+    SpriteSheet_GetFrameRect(descriptor, 0, uv_at(&o->slot->buf->uv, o->slot->idx));
     dst = colour_at(&o->slot->buf->col, o->slot->idx);
     dst[0] = colour.bytes[0];
     dst[1] = colour.bytes[1];

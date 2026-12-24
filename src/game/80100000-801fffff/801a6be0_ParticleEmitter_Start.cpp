@@ -14,6 +14,8 @@ typedef unsigned int u32;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { int x0; u16 x4; u16 x6; } E;
+/* gives buf + index * size first and the member offset in the access, as in the DOL */
+template <class T, int N> struct Arr { T a[N]; T &operator[](u32 i) { return a[i]; } };
 struct Bits {   /* bitmap of used blocks */
     u8 *p;
     u8 &operator[](int i) { return p[i >> 3]; }
@@ -24,7 +26,7 @@ typedef struct { float rate_low, rate_high; char p8[0x32 - 8]; u16 key; } P9;
 typedef struct { V4 lo; V4 hi; } Box;
 struct O {
     char p0[5]; u8 stopped; u8 x6; char p7[3]; s16 point; char pc[4]; u32 definition; float x, y, z, w; s16 capacity; s16 live;
-    float fade, far_sq, near_sq, next_emission, pause, pause_left; s16 start_point, burst, emitted; char p46[2]; float interval_low, interval_high; u16 block[0x22]; E *sprite[16];
+    float fade, far_sq, near_sq, next_emission, pause, pause_left; s16 start_point, burst, emitted; char p46[2]; float interval_low, interval_high; Arr<u16, 0x22> block; E *sprite[16];
     Pool *pool; u32 first_point; u32 points; u16 *shape; O *next; O *prev;    /* names as in 801a75e8, 801a6fe8 and 801a6a88 */
 };
 struct CD { char p0[0xc]; float c; char p10[0x1c - 0x10]; char t[4]; };
@@ -103,10 +105,10 @@ extern "C" void ParticleEmitter_Start(float v3c, float v38, O *o, const float *p
     n = 0;
     cnt = gc(o);
     for (m = 0; m < cnt; m ++) {
-        char *hp = (char *)o + 2 * m;
+        u16 &block = o->block[m];
         Pool *pl = o->pool;
         f = palloc(pl);
-        *(u16 *)(hp + 0x50) = f;
+        block = f;
         for (j = 0; j < 16 && n < 0x10; j ++) {
             o->sprite[n] = &o->pool->sprites[(u16)(f * 16 + j)];
             n++;

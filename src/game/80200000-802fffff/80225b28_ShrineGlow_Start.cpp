@@ -35,7 +35,7 @@ struct Emitter {
     char p30[4]; f32 spin[2]; Handle *h[2]; char *store; BoxCorner box; Vec3 size; char p64[4]; char fade[0xc]; const void *sheet;
 };
 extern "C" {
-extern char D_803849c8[];
+extern struct Camera { char p0[0x1c]; Vec3 eye; } D_803849c8;
 extern f32 D_80339b84[];
 extern int sda_m6630;
 int DistanceFade_Update(void *, const Vec3 *, const void *);
@@ -55,7 +55,7 @@ int ShrineGlow_Start(Emitter *o, const Vec3 *p, int kind, int a)
     o->start_size = 0;
     o->state = 1;
     o->duration = o->time_left = D_80339b84[o->state];
-    DistanceFade_Update(o->fade, &o->at, D_803849c8 + 0x1c);
+    DistanceFade_Update(o->fade, &o->at, &D_803849c8.eye);
     o->box = BoxCorner(o->at.x - 4.0f, o->at.y - 4.0f, o->at.z - 4.0f);
     o->size.x = 8.0f;
     o->size.y = 8.0f;

@@ -10,7 +10,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { void *x0; u16 page; u16 slot; } E;
+typedef struct { char vertex[16][16]; u32 uv[16]; } SpriteBlock;
+typedef struct { SpriteBlock *block; u16 page; u16 slot; } E;
+/* gives buf + index * size first and the member offset in the access, as in the DOL */
+template <class T, int N> struct Arr { T a[N]; T &operator[](u32 i) { return a[i]; } };
 struct Bits {   /* bitmap of used blocks */
     u8 *p;
     u8 &operator[](int i) { return p[i >> 3]; }
@@ -18,12 +21,12 @@ struct Bits {   /* bitmap of used blocks */
 typedef struct { char p0[4]; int inUse; u16 nextFree; char pa[2]; int size; E *blocks; Bits usedMap; E *handles; } Pool;
 typedef struct { char p0[0x14]; u16 key; } Q;
 typedef struct T {
-    char p0[0x50]; int index; int lastParticle; char p58[0x9c - 0x58]; u8 emissionStopped; char p9d; u16 blockIndices[4]; char pa6[2];
+    char p0[0x50]; int index; int lastParticle; char p58[0x9c - 0x58]; u8 emissionStopped; char p9d; Arr<u16, 4> blockIndices; char pa6[2];
     E *particles[0x40]; char p1a8[0x9a8 - 0x1a8]; Pool *sprites; char p9ac[0x9cc - 0x9ac]; Q *config;
 } T;
 extern "C" char D_8038b774[];
 extern "C" void Set__8ItemListFii(void *, int, int);
-extern "C" void SpriteSheet_GetFrameRect(Q *, int, char *);
+extern "C" void SpriteSheet_GetFrameRect(Q *, int, u32 *);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
     if (pl->nextFree != 0xffff) {
@@ -62,17 +65,15 @@ extern "C" void Bloodgush_init_sprites(T *t, int a, Pool *p0, Q *q0) {
     qx = q->key;
     n = 0;
     for (m = 0; m < 4; m ++) {
-        char *hp = (char *)t + m * 2;
+        u16 &block = t->blockIndices[m];
         Pool *pl = t->sprites;
         f = palloc(pl);
-        *(u16 *)(hp + 0x9e) = f;
+        block = f;
         Set__8ItemListFii(D_8038b774, (int)(t->sprites->blocks[f].page), qx);
         for (j = 0; j < 16 && n < 0x40; j ++) {
             t->particles[n] = &t->sprites->handles[(u16)(f * 16 + j)];
             {
-                char *pp = (char *)t->particles[n]->x0;
-                pp += t->particles[n]->slot * 4;
-                SpriteSheet_GetFrameRect(q, 0, pp + 0x100);
+                SpriteSheet_GetFrameRect(q, 0, &((u32 *)t->particles[n]->block->uv)[t->particles[n]->slot]);
             }
             n++;
         }
