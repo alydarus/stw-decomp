@@ -1,5 +1,6 @@
 /* Character_SpawnMissileBlockEffect @ 80051ffc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 /* Computes five world points; when the body (or its partner) has kind 0 it sends either the first point of a second
    sample or a point `xA8` behind the body, turned by `ang` about y and moved to joint j, to EffectsManager_StartMissileBlockSparks.
    Evidence:
@@ -17,7 +18,7 @@
      function saves in its prologue but never writes (DOL 80052354);
    - in the sample branch, again[3] is read at 8005229c and copied at 800522ac. 8005ad2c stores x30
      to that lane. 8005ac68 saves x30 at 8005ac74 but never defines it before the store.
-   ORIGINAL UNDEFINED BEHAVIOUR (kept on purpose, it is what both binaries do): Body::joint() indexes the bone map
+   ORIGINAL UNDEFINED BEHAVIOUR (kept on purpose, it is what both binaries do): Character::joint() indexes the bone map
    with a signed char and only tests the upper bound 0x23 (DOL 80052304..18: extsb, cmpwi 0x23, bge, then
    add + lbz 0x624 with the sign-extended index; Xbox 0x22d02..0d: cmp al,0x23 / jge / movsx, same signed test).
    A negative index reads before map[0] (still inside the rig object). No lower-bound test exists in either build,
@@ -40,23 +41,17 @@ struct Joint {
     f32 tail[4];
 };
 
-struct Anim {
-    u8 pad[0x30];
-    u8 hi : 1, lo : 7;
-    u8 pad31[0xc];
-    s8 bone;
-};
 
 struct Rig {
     u8 p0[4];
     int count;
     int x8;
-    Anim *anims[0x184];
+    AnimClip *anim_data[0x184];
     int battle_table, x620;
     u8 map[0x23];
 };
 
-struct Body {
+struct Character {
     char p0[0xa8];
     f32 xA8;
     char pac[0xc4 - 0xac];
@@ -85,7 +80,7 @@ f64 cos(f64);
 void ShieldVolume_world_points_single(const int *weapon_kind, f32 *out, const Mtx34 *m);
 void ShieldVolume_world_points(void *weapon_kind, int k, f32 *out, const Mtx34 *m);
 void EffectsManager_StartMissileBlockSparks(char *sys, const V4 *at);
-void Character_SpawnMissileBlockEffect(Body *o, f32 ang, Body *p, s8 j);
+void Character_SpawnMissileBlockEffect(Character *o, f32 ang, Character *p, s8 j);
 }
 
 inline void V4::rot_y(f32 a)
@@ -97,7 +92,7 @@ inline void V4::rot_y(f32 a)
     x = nx;
 }
 
-inline Mtx34 *Body::joint(int n)
+inline Mtx34 *Character::joint(int n)
 {
     Mtx34 *m;
     Rig *r = rig;
@@ -115,17 +110,17 @@ inline Mtx34 *Body::joint(int n)
     return m;
 }
 
-static inline void sample(Body *o, f32 *out)
+static inline void sample(Character *o, f32 *out)
 {
-    Anim *a = o->rig->anims[o->anim];
-    int k = a->lo == 1 ? a->bone : 8;
+    AnimClip *a = o->rig->anim_data[o->anim];
+    int k = a->meta.impact.type == 1 ? a->meta.impact.shield : 8;
     if (k == 8)
         ShieldVolume_world_points_single(&o->weapon_kind, out, o->joint(D_80351c88[o->second_volume_index]));
     else
         ShieldVolume_world_points(&o->weapon_kind, k, out, o->joint(D_80351c88[k]));
 }
 
-void Character_SpawnMissileBlockEffect(Body *o, f32 ang, Body *p, s8 j)
+void Character_SpawnMissileBlockEffect(Character *o, f32 ang, Character *p, s8 j)
 {
     V4 at;
     f32 mine[20];
@@ -150,6 +145,6 @@ void Character_SpawnMissileBlockEffect(Body *o, f32 ang, Body *p, s8 j)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Body, AT(Body, xA8, Shared_Character, radius) && AT(Body, kind, Shared_Character, char_type) && AT(Body, rig, Shared_Character, anim.skeleton) &&
-    AT(Body, joints, Shared_Character, anim.bone_matrices) && AT(Body, anim, Shared_Character, anim.clip_id) && AT(Body, b5d0, Shared_Character, flags5d0) &&
-    AT(Body, weapon_kind, Shared_Character, weapon_kind) && AT(Body, second_volume_index, Shared_Character, second_volume_index));
+SAME_LAYOUT(Character, AT(Character, xA8, Shared_Character, radius) && AT(Character, kind, Shared_Character, char_type) && AT(Character, rig, Shared_Character, anim.skeleton) &&
+    AT(Character, joints, Shared_Character, anim.bone_matrices) && AT(Character, anim, Shared_Character, anim.clip_id) && AT(Character, b5d0, Shared_Character, flags5d0) &&
+    AT(Character, weapon_kind, Shared_Character, weapon_kind) && AT(Character, second_volume_index, Shared_Character, second_volume_index));

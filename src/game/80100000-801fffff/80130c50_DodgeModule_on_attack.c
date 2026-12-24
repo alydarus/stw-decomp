@@ -2,7 +2,7 @@
 /* AI-generated. Clean, named rewrite of the machine-tuned catalogued source: no `int one = 1, zero = 0`
    steering locals in the inline (plain literals give the same li 0 + mr) and no u8 pun on the
    counter chance (the field is a u8; the s8 local gives the late extsb).
-   Counter-attack roll: after the guard/cooldown checks, passes a bound of 100 to the generator and tests its result against the owner's dodge skill,
+   DodgeModule-attack roll: after the guard/cooldown checks, passes a bound of 100 to the generator and tests its result against the owner's dodge skill,
    halving the roll when tired, and starts the counter (start inline) on success. */
 /* 80130d44 passes the seed in r3 and 100 in r4. 8007c1e0/e8 reads the seed word and increments the bound. BattleStats +0x66 is DODGE_SKILL. */
 #include "match/ctx.h"
@@ -12,7 +12,7 @@
 typedef struct PowerState { char p0[0x1d]; u8 guard; } PowerState;
 typedef struct PlayerProgress { char p0[0x10]; f32 armour; } PlayerProgress;
 typedef struct Skeleton { char p0[0x61c]; int id; } Skeleton;
-typedef struct Counter {
+typedef struct DodgeModule {
     char p0[0x2c];
     Character *owner;
     char p30[0x38 - 0x30];
@@ -25,7 +25,7 @@ typedef struct Counter {
     Bits8 f4c;
     u8 x4d;
     u8 kind;
-} Counter;
+} DodgeModule;
 typedef struct Clock { f32 now; f32 dt; char p8[0x10]; } Clock;
 
 extern Clock D_80360434;
@@ -33,9 +33,9 @@ extern int sda_m6630;
 u8 PowerState_is_rage_full(PowerState *p);
 u8 attacker_in_front_of(Character *c, Character *a, f32 t);
 int Rng_int(int *rng, int n);
-void DodgeModule_break_off_attack(Counter *c, Character *a);
+void DodgeModule_break_off_attack(DodgeModule *c, Character *a);
 
-static inline void start(Counter *c, Character *a)
+static inline void start(DodgeModule *c, Character *a)
 {
     c->f4c.b0 = 1;
     c->target = a;
@@ -56,7 +56,7 @@ static inline void start(Counter *c, Character *a)
     DodgeModule_break_off_attack(c, a);
 }
 
-void DodgeModule_on_attack(Counter *c, Character *a, int how)
+void DodgeModule_on_attack(DodgeModule *c, Character *a, int how)
 {
     Character *o;
     s8 chance;

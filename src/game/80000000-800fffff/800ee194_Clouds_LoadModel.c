@@ -5,14 +5,14 @@
 typedef struct Asset { int value, list; } Asset;
 typedef struct Assets { char p0[0x20]; Asset *assets; } Assets;
 extern Assets D_80359CE0;
-typedef struct Spin {
+typedef struct Clouds {
     Asset asset;
     char p8[0x54 - 8];
     s8 on;
     f32 angle;
-} Spin;
+} Clouds;
 
-void Clouds_LoadModel(Spin *spin) {
+void Clouds_LoadModel(Clouds *spin) {
     Asset *asset = D_80359CE0.assets;
     if (asset != 0) {
         spin->asset.value = asset->value;

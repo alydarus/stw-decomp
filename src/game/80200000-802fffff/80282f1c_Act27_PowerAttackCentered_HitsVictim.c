@@ -13,9 +13,9 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
 typedef struct { f32 r[4][4]; } Mat;
-typedef struct { char p0[0x30]; u8 top : 1, type : 7; char p31[0x3c - 0x31]; s8 joint; } Entry;
 
 typedef struct { ActivityData activity; char p10[0x18 - 0x10]; Character *other; } O;
 extern Mat D_80454bc0;
@@ -39,9 +39,9 @@ static inline Mat *joint_pose(Character *b, int j)
 static inline void current_points(Character *b, V4 *out)
 {
     int j;
-    Entry *en = b->anim.skeleton->anim_data[b->anim.clip_id];
-    if (en->type == 1)
-        j = en->joint;
+    AnimClip *en = b->anim.skeleton->anim_data[b->anim.clip_id];
+    if (en->meta.impact.type == 1)
+        j = en->meta.impact.weapon;
     else
         j = 0x3c;
     if (j == 0x3c)

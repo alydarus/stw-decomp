@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef struct Part Part;         /* one of the 29 managers of a level, each of its own type */
-typedef struct Level {
+typedef struct SpriteEffectsManager {
     char p0[4];
     void *buffer;
     char p8[0x1f4c - 8];
     Part *part[29];
     char p1fc0[0x2038 - 0x1fc0];
     int sound[34];
-} Level;
+} SpriteEffectsManager;
 extern char D_80361bf8[];         /* the sound player */
 extern void TextManager_RemoveText(char *, int, int);
 extern void Memory_Free(void *);
@@ -74,7 +74,7 @@ extern void safe_delete_SampledData(Part **),
             safe_delete_HydrafirePool(Part **),
             safe_delete_LadonDecayPool(Part **);
 /* unloads a level: every manager lets go of its things first, only then are they deleted */
-void SpriteEffectsManager_Free(Level *level) {
+void SpriteEffectsManager_Free(SpriteEffectsManager *level) {
     int i;
     if (level->part[0]) SampledEffectData_Free(level->part[0]);
     if (level->part[1]) SampledEffectPool_Free(level->part[1]);

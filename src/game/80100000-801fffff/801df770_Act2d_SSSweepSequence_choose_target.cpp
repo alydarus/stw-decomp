@@ -21,7 +21,7 @@ extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" u8 fn_80023f6c(void *, Character *);
 extern "C" void CombatActivity_SetState2(void *);
 extern "C" void CombatActivity_SetState5(void *);
-struct Attack {
+struct Act2d_SSSweepSequence {
     ActivityData base; char p10[0x18 - 0x10];
     Character *last;
     int serial;
@@ -44,7 +44,7 @@ static inline void setAnim(Character *o, int id, f32 from, u8 loop) {
     }
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
-extern "C" void Act2d_SSSweepSequence_choose_target(Attack *a) {
+extern "C" void Act2d_SSSweepSequence_choose_target(Act2d_SSSweepSequence *a) {
     Character *e = 0;
     u8 found = 0;
     for (u8 i = 0; i < a->base.owner->enemy_count; i++) {

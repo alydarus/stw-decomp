@@ -61,12 +61,12 @@ struct Settings {
     }
 };
 
-struct Holder {
+struct Ent_CAMERA {
     char p0[0x20];
     Settings *settings;
 };
 
-extern "C" void Ent_CAMERA_init(Holder *h, const Settings *from)
+extern "C" void Ent_CAMERA_init(Ent_CAMERA *h, const Settings *from)
 {
     h->settings = new Settings;
     *h->settings = *from;

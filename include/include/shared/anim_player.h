@@ -3,13 +3,13 @@
 #define SHARED_ANIM_PLAYER_H
 #include "include/shared/types.h"
 struct Skeleton;
-struct Clip;
+struct AnimClip;
 typedef struct AnimPlayer {
     V4 *rows[2];                    /* 0x00 two sets of pose rows in one block (800aba84) */
     char *frames;                   /* 0x08 biased address of frame 0 (800abb38), used as V4 * by 8007b3ec */
     u16 count;                      /* 0x0c rows in one set */
     u8 xe[2];
-    struct Clip *source;            /* 0x10 clip being streamed: +0xc frames, +0x60 ARAM address (800abb38) */
+    struct AnimClip *source;        /* 0x10 clip being streamed (match/anim_clip.h; 800abb38) */
     u16 ready;                      /* 0x14 0xffff = transfer finished; written by the ARAM callback 800ab958 */
     u16 stride;                     /* 0x16 bytes of one frame, bones * 16 */
     u16 capacity;                   /* 0x18 frames that fit, minus one */

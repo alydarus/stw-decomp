@@ -13,11 +13,11 @@
      801cc4a4), the read-modify-write also preserves the other flag bits.
    8003b870/8003b890..a0 clear 0x184 four-byte entries at +0xc. Caller 801cc58c (Actc2_BombOrRapidFire_Update) names Actc2_BombOrRapidFire_update_rapid_fire; the catalogue label fn is shared. */
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef float f32;
-struct AnimData { char p0[0x31]; u8 hold; u8 full; };
-struct Skeleton { char p0[0xc]; AnimData *anim_data[0x184]; };
-struct Charge { ActivityData base; Character *target; char p14[0x11]; Bits8 f25; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; };
+struct Actc2_BombOrRapidFire { ActivityData base; Character *target; char p14[0x11]; Bits8 f25; };
 extern "C" {
 extern char D_803d5988[];
 u8 EffectSet_is_volley_active(void *);
@@ -25,7 +25,7 @@ int EffectSet_get_volley_count(void *);
 void EffectSet_start_volley(void *, Character *, Character *, int);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-void Actc2_BombOrRapidFire_update_rapid_fire(Charge *c);
+void Actc2_BombOrRapidFire_update_rapid_fire(Actc2_BombOrRapidFire *c);
 double atan2(double, double);
 }
 static inline f32 yaw_to(const Character *a, const Character *b) { return (f32)atan2(b->pos.x - a->pos.x, b->pos.z - a->pos.z); }
@@ -36,25 +36,25 @@ static inline void set_yaw(Character *u, f32 a)
         u->yaw_changed = 1;
     u->yaw = a;
 }
-void Actc2_BombOrRapidFire_update_rapid_fire(Charge *c)
+void Actc2_BombOrRapidFire_update_rapid_fire(Actc2_BombOrRapidFire *c)
 {
     f32 now;
     if (!c->f25.b1) {
-        AnimData *s = c->base.owner->anim.skeleton->anim_data[c->base.owner->anim.clip_id];
+        AnimClip *s = c->base.owner->anim.skeleton->anim_data[c->base.owner->anim.clip_id];
         static f32 step = 0.1f;
         static int max_count = 20;
-        f32 lim = 0.05f * (f32)s->hold;
+        f32 lim = 0.05f * (f32)s->meta.impact.frames_to_impact;
         now = c->base.owner->anim.time;
         if (now >= lim) {
             c->base.owner->flags233.b6 = 0;
             now = c->base.owner->anim.time;
-            if (now >= 0.05f * (f32)s->full) {
+            if (now >= 0.05f * (f32)s->meta.impact.start_pain) {
                 if (EffectSet_is_volley_active(D_803d5988) && EffectSet_get_volley_count(D_803d5988) < max_count - 1) {
                     int k;
                     Character *u;
                     f32 t;
                     u = c->base.owner;
-                    t = 0.05f * (f32)s->hold;
+                    t = 0.05f * (f32)s->meta.impact.frames_to_impact;
                     k = u->anim.clip_id;
                     if (u->anim.flags.b0)
                         ActorAnimView_CaptureBlendPose(&u->anim);

@@ -7,10 +7,10 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef float f32;
-struct L { char p[0x31]; u8 release_frame; };
-struct Skeleton { char p[0xc]; L *e[1]; };
+struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; };
 struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
     virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
@@ -35,7 +35,7 @@ extern "C" void Act61_FireThrowTwoPart_Update(O *o) {
     a = o->base.owner;
     if (!a->flags236.b5 && !a->flags236.b3) a->flags236.b5 = 1;
     a = o->base.owner;
-    if (a->loaded == 0 && a->anim.time >= 0.05f * (float)a->anim.skeleton->e[a->anim.clip_id]->release_frame) Character_SetHeldMissile(a, 0x20);
+    if (a->loaded == 0 && a->anim.time >= 0.05f * (float)a->anim.skeleton->anim_data[a->anim.clip_id]->meta.impact.frames_to_impact) Character_SetHeldMissile(a, 0x20);
     {
         T *t = o->target;
         a = o->base.owner;

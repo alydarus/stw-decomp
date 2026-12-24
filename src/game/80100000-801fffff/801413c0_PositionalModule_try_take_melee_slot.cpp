@@ -85,7 +85,7 @@ inline Fighter *Fighter::partner(s8 i)
     return l[i].on ? peer(this, i) : 0;
 }
 
-struct Watch {
+struct PositionalModule {
     char p0[0x28];
     CombatManager *mgr;
     Fighter *self;
@@ -101,7 +101,7 @@ struct Watch {
 extern "C" u8 Tactics_IsInFirstPlace(HealthView *g, Fighter *f);
 extern "C" void CombatManager_LeaveMelee(CombatManager *m, Fighter *f, u8 n);
 
-extern "C" void PositionalModule_try_take_melee_slot(Watch *w)
+extern "C" void PositionalModule_try_take_melee_slot(PositionalModule *w)
 {
     Fighter *pick = 0;
     w->ready = 0;

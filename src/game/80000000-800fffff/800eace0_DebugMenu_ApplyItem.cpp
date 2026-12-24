@@ -71,7 +71,7 @@ struct Activity {
     }
 };
 struct Health { char p0[0xa]; short hp; char pc[0x44 - 0xc]; };    /* health_generated.h */
-struct Fighter {
+struct Character {
     char p0[0xbc];
     Keys *keys;
     void *power;
@@ -94,7 +94,7 @@ struct Fighter {
 struct DebugMenu {
     char p0[0x28];
     u8 on[0x768];
-    Fighter *target;
+    Character *target;
     u8 hasTarget;
     char p795[4];
     u8 debugLines;
@@ -123,7 +123,7 @@ extern char D_80448bc0[], D_80447ecc[], D_8035b330[], D_803a7b14[];
 extern MenuText D_8031d160[];
 extern char D_8031cd20[][0x1f];
 extern u32 D_804575a0[];
-extern Fighter *sda13_m7708;
+extern Character *sda13_m7708;
 extern char *sda13_m69c0; extern char *sda13_m7538; extern char *sda13_m7504;
 extern Checkpoint *sda13_m6030;
 extern float sda13_m7e08;
@@ -134,17 +134,17 @@ int DebugMenu_SyncLinkedItems(DebugMenu *, int, int);
 void Take__11CameraStateFP11ModeRequest(CameraControl *, char *);
 void CameraState_TakeRequest(CameraControl *);
 void Character_Unfreeze(void *);
-void CameraFocus_SetTarget(void *, Fighter *);
+void CameraFocus_SetTarget(void *, Character *);
 double cos(double);
-void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
-void Character_TakeImpact(Fighter *, int, Fighter *, int, int);
+void Character_notify_ai_of_hit(Character *, Character *, int);
+void Character_TakeImpact(Character *, int, Character *, int, int);
 void fn_80020ddc(Activity *, char *);
-void Light__5BurnsFP9CharactersfPv(char *, Fighter *, int, float, void *);
-void Burns_StartGassed(char *, Fighter *, int, float, void *);
+void Light__5BurnsFP9CharactersfPv(char *, Character *, int, float, void *);
+void Burns_StartGassed(char *, Character *, int, float, void *);
 void Activities_StartTurnToStone(Activity *, int, int, u8, u8, float);
-void Character_ApplyDamage(Fighter *, int, Fighter *, int);
-void Character_RumbleShort(Fighter *);
-void Character_SpawnGibs(Fighter *);
+void Character_ApplyDamage(Character *, int, Character *, int);
+void Character_RumbleShort(Character *);
+void Character_SpawnGibs(Character *);
 void Order_Death_RequestGibs(void *);
 void WorldEffects_StartScorpionExplosion(void *, Vec4 *, float, int);
 void Grid_Blast(void *, Vec4 *, float, int, Vec4 *, int, void *, int);
@@ -160,15 +160,15 @@ void GridElement_enter_key_triggers(void *);
 void PlayerProgress_AddKey(Keys *);
 void Video_SetScreenOffset(int, int);
 int sprintf(char *, char *, ...);
-void Character_FlamingArrows(Fighter *);
-void Character_Invisible(Fighter *);
-void Character_RagePickup(Fighter *);
+void Character_FlamingArrows(Character *);
+void Character_Invisible(Character *);
+void Character_RagePickup(Character *);
 void fn_800ec41c(DebugMenu *);
 void Load__9DebugMenuFv(DebugMenu *);
 u8 DebugMenu_IsItemOnPage(DebugMenu *, int);
 void Display_Show(void *);
 void Stop__7DisplayFv(void *);
-void Character_SetInvincible(Fighter *, int);
+void Character_SetInvincible(Character *, int);
 void Hints_ForgetAllShown(char *);
 void ReplayController_RequestStop(char *);
 void ReplayController_RequestSave(char *, char *, int);
@@ -183,7 +183,7 @@ u8 fn_80066434(Spawner *);
 void Entity_set_enabled(Spawner *, int);
 }
 /* a getter of its own: the DOL reads the flag byte again for it (0x800eb078) */
-static inline u8 IsBlocked(const Fighter *f) { return f->flags233.b0; }
+static inline u8 IsBlocked(const Character *f) { return f->flags233.b0; }
 #define GM (((World *)D_80358f58)->player)
 /* fills the twenty places of the page with the names of the spawners */
 inline void ListSpawners(DebugMenu *menu) {
@@ -276,7 +276,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->wait = 10;
     }
     if (item == BashTarget && menu->on[BashTarget]) {
-        Fighter *c;
+        Character *c;
         menu->wait = 10;
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) {
@@ -285,19 +285,19 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         }
     }
     if (item == BurnTarget && menu->on[BurnTarget]) {
-        Fighter *c;
+        Character *c;
         menu->wait = 10;
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, 0);
     }
     if (item == GasTarget && menu->on[GasTarget]) {
-        Fighter *c;
+        Character *c;
         menu->wait = 10;
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) Burns_StartGassed(D_803c8678, c, 0, 10.0f, 0);
     }
     if (item == StoneTarget && menu->on[StoneTarget]) {
-        Fighter *c;
+        Character *c;
         menu->wait = 10;
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) {
@@ -381,7 +381,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == RefillPower) PowerState_add_rage(sda13_m7708->power, 1000);
     if (item == GiveKey) {
-        Fighter *c;
+        Character *c;
         menu->wait = 10;
         c = sda13_m7708;
         if (!PlayerProgress_GetKeys(c->keys)) GridElement_enter_key_triggers(c->level);
@@ -575,8 +575,8 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo));
 SAME_LAYOUT(Health, AT(Health, hp, Shared_Health, hp));
-SAME_LAYOUT(Fighter, AT(Fighter, keys, Shared_Character, progress) && AT(Fighter, power, Shared_Character, power) && AT(Fighter, flags233, Shared_Character, flags233) &&
-    AT(Fighter, flags234, Shared_Character, flags234) && AT(Fighter, p235, Shared_Character, flags235) && AT(Fighter, flags236, Shared_Character, flags236) &&
-    AT(Fighter, activity, Shared_Character, activity) && AT(Fighter, health, Shared_Character, health) && AT(Fighter, brain, Shared_Character, order_cur) &&
-    AT(Fighter, loot, Shared_Character, order_next) && AT(Fighter, level, Shared_Character, link.cell));
+SAME_LAYOUT(Character, AT(Character, keys, Shared_Character, progress) && AT(Character, power, Shared_Character, power) && AT(Character, flags233, Shared_Character, flags233) &&
+    AT(Character, flags234, Shared_Character, flags234) && AT(Character, p235, Shared_Character, flags235) && AT(Character, flags236, Shared_Character, flags236) &&
+    AT(Character, activity, Shared_Character, activity) && AT(Character, health, Shared_Character, health) && AT(Character, brain, Shared_Character, order_cur) &&
+    AT(Character, loot, Shared_Character, order_next) && AT(Character, level, Shared_Character, link.cell));
 SAME_LAYOUT(Game, AT(Game, flags234, Shared_Character, flags234) && AT(Game, damage, Shared_Character, health.mode));

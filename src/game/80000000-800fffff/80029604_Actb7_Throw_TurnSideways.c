@@ -8,7 +8,7 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
-typedef struct Turn { ActivityData base; char p10[0x18 - 0x10]; Character *target; } Turn;
+typedef struct Actb7_Throw { ActivityData base; char p10[0x18 - 0x10]; Character *target; } Actb7_Throw;
 
 extern double atan2(double y, double x);
 extern f32 D_80360434[];
@@ -30,7 +30,7 @@ static inline f32 yaw_to(const Character *from, const Character *to)
     return (f32)atan2(to->pos.x - from->pos.x, to->pos.z - from->pos.z);
 }
 
-void Actb7_Throw_TurnSideways(Turn *t, u8 side)
+void Actb7_Throw_TurnSideways(Actb7_Throw *t, u8 side)
 {
     if (t->target) {
         f32 a = yaw_to(t->base.owner, t->target);

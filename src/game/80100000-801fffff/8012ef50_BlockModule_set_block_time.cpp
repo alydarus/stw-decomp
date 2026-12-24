@@ -14,7 +14,7 @@ struct Stats {
     s8 block_up_time;
     float BlockUpTime() const { return block_up_time; }
 };
-struct Unit {
+struct Character {
     char p0[0x310];
     Stats *stats;
 };
@@ -24,7 +24,7 @@ float Rng_float(void *);
 }
 struct Block {
     char p0[0x2c];
-    Unit *unit;
+    Character *unit;
     char p30[0x1c];
     float timer;
     char p50[0x25];
@@ -52,4 +52,4 @@ extern "C" void BlockModule_set_block_time(Block *block, float least) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Stats, AT(Stats, block_up_time, Shared_BattleStats, block_up_time));
-SAME_LAYOUT(Unit, AT(Unit, stats, Shared_Character, health.stats));
+SAME_LAYOUT(Character, AT(Character, stats, Shared_Character, health.stats));

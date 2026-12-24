@@ -40,7 +40,7 @@ static inline M44 *bone_mtx_801f7644(Character *c, int bone)
     return &((M44 *)((void *)c->anim.bone_matrices))[map_bone(c->anim.skeleton, bone)];
 }
 
-struct Throw {
+struct MissileVolley {
     u8 x0[4];
     u8 active;
     int count;
@@ -51,7 +51,7 @@ struct Throw {
     int bone;
 };
 
-extern "C" void MissileVolley_start(Throw *t, Character *a, Character *c, int bone)
+extern "C" void MissileVolley_start(MissileVolley *t, Character *a, Character *c, int bone)
 {
     t->active = 1;
     t->count = 0;

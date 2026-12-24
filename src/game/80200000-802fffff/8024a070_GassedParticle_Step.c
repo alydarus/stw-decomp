@@ -8,9 +8,9 @@ typedef struct {
     u16 life;
     void *quad;
     char particle[0x28];
-} Slot;
+} GassedParticle;
 typedef struct { f32 x, y, z; } V3;
 u8 GassedParticle_Update(char *particle, const V3 *drift, s16 total, void *quad, u8 update, f32 dt);
-u8 GassedParticle_Step(Slot *slot, u8 update, const V3 *drift, f32 dt) {
+u8 GassedParticle_Step(GassedParticle *slot, u8 update, const V3 *drift, f32 dt) {
     return GassedParticle_Update(slot->particle, drift, (s16)slot->life, slot->quad, update, dt);
 }

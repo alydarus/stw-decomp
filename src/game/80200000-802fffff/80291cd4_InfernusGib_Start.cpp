@@ -27,7 +27,7 @@ V4 &operator*=(float k) { x *= k; y *= k; z *= k; return *this; }
 } V4;
 #define SHARED_OWN_V4
 #include "match/gib.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 typedef struct {
 u8 r, g, b;
 } C3;

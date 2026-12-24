@@ -8,8 +8,8 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
+#include "match/anim_clip.h"
 struct H16 { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-struct AE { char p[0x30]; unsigned char x30, frames_to_release, start_grab, end_grab; };
 struct X {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9();
     virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
@@ -19,7 +19,7 @@ struct X {
     virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52();
     virtual unsigned char alive();
 };
-struct Rig { char p0[0xc]; AE *anims[0x184]; };     /* skeleton_generated.h */
+struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };     /* skeleton_generated.h */
 static const float kS = 0.01f;
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
 struct Actb7_Throw : Activity {
@@ -39,13 +39,13 @@ void Actb7_Throw::Update() {
     UpdateCharge();
     {
         Character *o = owner;
-        AE **anims = ((Rig *)((char *)o->anim.skeleton))->anims;
-        AE *e = anims[o->anim.clip_id];
+        AnimClip **anims = ((Rig *)((char *)o->anim.skeleton))->anim_data;
+        AnimClip *e = anims[o->anim.clip_id];
         if (!o->flags233.b7 && !flags48.b0) {
             H16 *hh = (H16 *)this;
             switch (hh->h6) {
             case 0:
-                if (o->anim.time >= 0.05f * (float)e->start_grab) hh->h6 = 1;
+                if (o->anim.time >= 0.05f * (float)e->meta.grab.start_grab) hh->h6 = 1;
             case 1:
                 if (victim && victim->flags233.b1) {
                     victim = 0;
@@ -54,7 +54,7 @@ void Actb7_Throw::Update() {
                 }
                 if (victim) TryGrab();
                 else ((H16 *)this)->h6 = 4;
-                if (owner->anim.time >= 0.05f * (float)e->end_grab) ((H16 *)this)->h6 = 4;
+                if (owner->anim.time >= 0.05f * (float)e->meta.grab.end_grab) ((H16 *)this)->h6 = 4;
                 break;
             case 4:
                 hh->h6 = 3;
@@ -73,7 +73,7 @@ void Actb7_Throw::Update() {
                 } else if (XC4(owner) == 0x2f) GetVelocity(&v, 2);
                 else if (XC4(owner) == 9) GetVelocity(&v, 3);
                 else GetVelocity(&v, 1);
-                if (owner->anim.time >= 0.05f * (float)e->frames_to_release + s) {
+                if (owner->anim.time >= 0.05f * (float)e->meta.release.frames_to_release + s) {
                     Release(&v);
                     ((H16 *)this)->h6 = 3;
                 }

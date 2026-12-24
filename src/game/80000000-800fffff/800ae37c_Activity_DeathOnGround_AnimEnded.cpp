@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct Anim { char p[8]; float x8; };
-struct Tab { int p[3]; Anim *a[1]; };
+#include "match/anim_clip.h"
+struct Tab { int p[3]; AnimClip *anim_data[1]; };
 struct A1 : Activity { A1(); };
 extern "C" void fn_80046ad0(Character *);
 static inline void playAt(Character *o, int st, float t) {
@@ -22,16 +22,16 @@ extern "C" void Activity_DeathOnGround_AnimEnded(A1 *a) {
     case 0xb4: {
         int state = o->anim.clip_id;
         Tab *tab = (Tab *)((char *)o->anim.skeleton);
-        Anim *anim = tab->a[state];
-        playAt(o, 0xb4, anim->x8 - 0.001f);
+        AnimClip *anim = tab->anim_data[state];
+        playAt(o, 0xb4, anim->length - 0.001f);
         fn_80046ad0(a->owner);
         break;
     }
     case 0xb5: {
         int state = o->anim.clip_id;
         Tab *tab = (Tab *)((char *)o->anim.skeleton);
-        Anim *anim = tab->a[state];
-        playAt(o, 0xb5, anim->x8 - 0.001f);
+        AnimClip *anim = tab->anim_data[state];
+        playAt(o, 0xb5, anim->length - 0.001f);
         fn_80046ad0(a->owner);
         break;
     }

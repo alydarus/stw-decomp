@@ -19,14 +19,14 @@ typedef struct {
     char p40[0x8c - 0x40];
     f32 delay, maxDelay;
     Bits8 flags94, flags95;
-} Brain;
+} AssassinTacticalModule;
 
 extern int sda_m6630;
-extern u8 AssassinTacticalModule_roll_around(Brain *, int, float);
+extern u8 AssassinTacticalModule_roll_around(AssassinTacticalModule *, int, float);
 extern void Activities_StartDodge(void *, u8, Character *, int, u8);
 extern float Rng_float(void *);
 
-void AssassinTacticalModule_dodge(Brain *brain, u8 mode, int arg)
+void AssassinTacticalModule_dodge(AssassinTacticalModule *brain, u8 mode, int arg)
 {
     u8 option = arg;
     if (brain->flags94.b1 && brain->owner->health.dist_sq < 16.0f && (mode == 1 || mode == 2)) {

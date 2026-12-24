@@ -12,7 +12,7 @@
 typedef struct PlayerProgress { char p0[0x10]; f32 invisible_time; } PlayerProgress; /* timers[2] of 80055720, set by Character_Invisible 80055c1c */
 typedef struct PowerState { char p0[0x1d]; u8 guard; } PowerState;
 typedef struct Skeleton { char p0[0x61c]; int id; } Skeleton;
-typedef struct Guard {
+typedef struct BlockModule {
     char p0[0x28];
     CombatManager *brain;
     Character *owner;
@@ -34,18 +34,18 @@ typedef struct Guard {
     int mode;
     Bits8 f74;
     Bits8 f75;
-} Guard;
+} BlockModule;
 
 extern f32 D_80360434[3];
 extern int sda_m6630;
 f32 Rng_float(int *rng);
 u8 attacker_in_front_of(Character *c, Character *f, f32 t);
-void BlockModule_retarget(Guard *g, Character *f, int how);
-void BlockModule_start_block(Guard *g, Character *f, int how, int forced);
-u8 BlockModule_decide(Guard *g, Character *f, int how);
-void BlockModule_set_block_time(Guard *g, f32 t);
+void BlockModule_retarget(BlockModule *g, Character *f, int how);
+void BlockModule_start_block(BlockModule *g, Character *f, int how, int forced);
+u8 BlockModule_decide(BlockModule *g, Character *f, int how);
+void BlockModule_set_block_time(BlockModule *g, f32 t);
 
-static inline void reset(Guard *g)
+static inline void reset(BlockModule *g)
 {
     s8 aggr;
     f32 now;
@@ -73,7 +73,7 @@ static inline void reset(Guard *g)
     }
 }
 
-void BlockModule_on_attack(Guard *g, Character *f, int how)
+void BlockModule_on_attack(BlockModule *g, Character *f, int how)
 {
     Character *o;
     BattleStats *st;

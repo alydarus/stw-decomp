@@ -3,13 +3,13 @@
  * battlestats_generated.h; ground as in 800431b0. */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct K { char p[8]; float duration; } K;
-typedef struct Skeleton { char p[0xc]; K *k[1]; } Skeleton;
+typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct Mx { char p[8]; float zx; char pc[0xc]; float zy; char p1c[0xc]; float zz; } Mx;
 struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };
 #define SHARED_OWN_V3
@@ -82,7 +82,7 @@ Activity_DeathOnGround::Activity_DeathOnGround(Character *a, Character *other, u
                 SetMoveGoal__8ActivityFRC4Vec4((ActivityData *)this, (V3 *)&p);
             }
         }
-        play(a, s, a->anim.skeleton->k[s]->duration - sda_m7528 - 0.001f, 1.0f, 0);
+        play(a, s, a->anim.skeleton->anim_data[s]->length - sda_m7528 - 0.001f, 1.0f, 0);
     } else {
         play(a, s, 0.0f, 1.0f, 1);
     }

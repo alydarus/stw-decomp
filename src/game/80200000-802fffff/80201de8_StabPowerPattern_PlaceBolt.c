@@ -1,21 +1,14 @@
 /* 80201de8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func StabPowerPattern_PlaceBolt */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 /* CL133: twin 802027f4 shape (nx/nz/y2 block before the adds); FPR colours set by declaration order (all floats at function level). */
-typedef struct 
-{
-  char p[0x30];
-  u8 hi : 1;
-  u8 lo : 7;
-  char p31[0xb];
-  s8 volume;
-} T;
 typedef struct Skeleton 
 {
   char p[4];
   int x4;
   char p8[4];
-  T *arr[0x40];
+  AnimClip *anim_data[0x40];
   char p10c[0x624 - 0x10c];
   u8 bone_map[0x24];
 } Skeleton;
@@ -61,9 +54,9 @@ inline static M44 *getm(Character *q, int v)
 inline static void body(Character *e, M44 *m)
 {
   int v;
-  T *t = e->anim.skeleton->arr[e->anim.clip_id];
-  if (t->lo == 1)
-    v = t->volume;
+  AnimClip *t = e->anim.skeleton->anim_data[e->anim.clip_id];
+  if (t->meta.impact.type == 1)
+    v = t->meta.impact.weapon;
   else
     v = 0x3c;
   if (v == 0x3c)

@@ -47,9 +47,9 @@ template <class T> struct List {
     T &operator[](unsigned int i) const { return item[i]; }
     unsigned int size() const { return count; }
 };
-struct World { char p0[0x44]; List<Cylinder> cylinders; List<Box> boxes; unsigned int first; char p58[8]; unsigned int end; };
-extern "C" Thing *GridElement_find_thing_near(World *o, Vec *p, f32 r);
-Thing *GridElement_find_thing_near(World *o, Vec *p, f32 r) {
+struct GridElement { char p0[0x44]; List<Cylinder> cylinders; List<Box> boxes; unsigned int first; char p58[8]; unsigned int end; };
+extern "C" Thing *GridElement_find_thing_near(GridElement *o, Vec *p, f32 r);
+Thing *GridElement_find_thing_near(GridElement *o, Vec *p, f32 r) {
     unsigned int n;
     unsigned int i;
     unsigned int j;

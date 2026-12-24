@@ -1,7 +1,7 @@
 /* 8025ab54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actc6_SpawnClones_Update */
 //CPP
 #include "match/ares.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 
 struct Named { virtual const char *name(); };    /* first virtual function of Character */
 struct D { char p[0x40]; };
@@ -36,8 +36,8 @@ void Actc6_SpawnClones_Update(Actc6_SpawnClones *o) {
             AnimClip *n = PLAYING_CLIP(e);
             u32 lim;
             int i;
-            if (n->type == 1) {
-                lim = n->frames_to_impact;
+            if (n->meta.impact.type == 1) {
+                lim = n->meta.impact.frames_to_impact;
                 if (lim <= 1 || lim >= n->frame_count) lim = n->frame_count >> 1;
             } else {
                 lim = n->frame_count >> 1;

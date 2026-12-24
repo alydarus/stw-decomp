@@ -13,9 +13,9 @@
 #include "include/shared/battle_stats.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
 typedef struct PowerState { char p0[0x1c]; u8 active; } PowerState;
-typedef struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x38 - 0x31]; f32 grab_time; } AnimData;
 /* the fields of two bits in BattleStats +0x77 (battle_stats_bits.h) */
 typedef struct Flags77 { u8 unblockable_attacks : 2, explosive : 2, uninterruptible_attacks : 2, quick_retaliate : 1, instant_collision : 1; } Flags77;
 typedef struct PlayerProgress { char p0[0xd0]; char score[]; } PlayerProgress;
@@ -41,7 +41,7 @@ static inline int unblockable(const BattleStats *s)
 
 u8 Character_IsWeaponClash(Character *a, Character *b)
 {
-    AnimData *ad;
+    AnimClip *ad;
     f32 t;
     if (a->activity.data.id != 0x20) return 0;
     if (b->char_type == 0 && b->power->active) return 0;
@@ -50,8 +50,8 @@ u8 Character_IsWeaponClash(Character *a, Character *b)
     if (((Flags77 *)&a->health.stats->flags77)->uninterruptible_attacks || unblockable(a->health.stats) || a->flags235.b4) return 0;
     if (((Flags77 *)&b->health.stats->flags77)->uninterruptible_attacks || unblockable(b->health.stats) || b->flags235.b4) return 0;
     ad = a->anim.skeleton->anim_data[a->anim.clip_id];
-    if (ad->format != 1) return 0;
-    t = ad->grab_time;
+    if (ad->meta.grab.type != 1) return 0;
+    t = ad->meta.grab.grab_time;
     if (a->anim.time >= t - 0.1f && a->anim.time <= 0.2f + t) {
         f32 d = 3.1415927f + (a->yaw - b->yaw);
         f32 v = wrap(d, 6.2831855f);

@@ -13,13 +13,13 @@
 #include "include/shared/character.h"
 typedef struct { char p0[0xb0]; float time; char pb4[0xc8 - 0xb4]; u8 mode; } Target;
 typedef struct { u8 x0; u8 needed; char p2[2]; float time; char rest[0x98 - 8]; } Ev;
-typedef struct { char p[0x2c]; Character *feed; Target *target; char p34[0x4c - 0x34]; float attack_timer; char p50[0x78 - 0x50]; u8 stage; Bits8 flags79; u8 count; u8 chosen_attack; int walk_dir; float best_score; char p84[4]; float attack_impact_time; char p8c[4]; int launched_attack; } Combo;
+typedef struct { char p[0x2c]; Character *feed; Target *target; char p34[0x4c - 0x34]; float attack_timer; char p50[0x78 - 0x50]; u8 stage; Bits8 flags79; u8 count; u8 chosen_attack; int walk_dir; float best_score; char p84[4]; float attack_impact_time; char p8c[4]; int launched_attack; } MeleeModule;
 extern Ev *AttackTable_get(Character *);
-extern int MeleeModule_walk_ascending(Combo *, Ev *);
-extern void flags_init(Combo *, int);
-extern int try_next_attack__11MeleeModuleFP7Attacks(Combo *, Ev *);
-extern int MeleeModule_validateLaunch(Combo *);
-int MeleeModule_select_attack(Combo *o) {
+extern int MeleeModule_walk_ascending(MeleeModule *, Ev *);
+extern void flags_init(MeleeModule *, int);
+extern int try_next_attack__11MeleeModuleFP7Attacks(MeleeModule *, Ev *);
+extern int MeleeModule_validateLaunch(MeleeModule *);
+int MeleeModule_select_attack(MeleeModule *o) {
     u8 left = o->feed->health.attack_selection_frames;
     if (o->stage < 3) {
         while (left != 0) {

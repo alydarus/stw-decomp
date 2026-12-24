@@ -6,9 +6,9 @@ typedef struct {
     char p0[0x20];
     u8 count;
     void **items;
-} List;
+} MenuScrollBox;
 
-void MenuScrollBox_Clear(List *list)
+void MenuScrollBox_Clear(MenuScrollBox *list)
 {
     list->count = 0;
 }

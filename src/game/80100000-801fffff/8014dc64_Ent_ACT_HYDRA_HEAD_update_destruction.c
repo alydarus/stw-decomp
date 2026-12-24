@@ -11,7 +11,7 @@
 #include "include/skeleton_generated.h"
 
 typedef struct Squad { char p0[0x214]; Character *slot[7]; Character *slot_target[7]; } Squad;
-typedef struct Fade {
+typedef struct HydraHead {
     char p0[0x20];
     Character *ch;
     char p24[0x58 - 0x24];
@@ -25,7 +25,7 @@ typedef struct Fade {
     V4 offset[40];
     f32 scale[40];
     u8 lit[40];
-} Fade;
+} HydraHead;
 extern f32 D_80360434[3];
 extern void *sda_m69c0;
 extern char D_80448bc0[];
@@ -49,7 +49,7 @@ static inline u8 is_type_b(Character *c)
     return r;
 }
 
-static inline void reset_bone(Fade *f, s8 i, f32 v)
+static inline void reset_bone(HydraHead *f, s8 i, f32 v)
 {
     f->offset[i].x = 0.0f;
     f->offset[i].y = 0.0f;
@@ -58,11 +58,11 @@ static inline void reset_bone(Fade *f, s8 i, f32 v)
     f->scale[i] = v;
 }
 
-static inline void reset_from(Fade *f, s8 i)
+static inline void reset_from(HydraHead *f, s8 i)
 {
     for (; i < 40; i++) reset_bone(f, i, 1.0f);
 }
-void Ent_ACT_HYDRA_HEAD_update_destruction(Fade *f)
+void Ent_ACT_HYDRA_HEAD_update_destruction(HydraHead *f)
 {
     s8 i;
     s8 level;

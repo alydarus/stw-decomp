@@ -14,29 +14,29 @@ typedef unsigned int u32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Anim { Bits flags; char p1[7]; int id; };
 struct O;
-struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x80]; char walk[0x264]; O *order_cur; char p540[0x14]; void *order_default; bool Moving() {
+struct Character { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x80]; char walk[0x264]; O *order_cur; char p540[0x14]; void *order_default; bool Moving() {
         bool moving = false;
         if (activity.flags.b5 || activity.flags.b6) moving = true;
         return moving;
     } };
-struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int x54; void *destination; int move_style; int end_activity; };
-extern "C" void Character_SetOrder(Unit *, void *, int);
+struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; int x54; void *destination; int move_style; int end_activity; };
+extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" void Entity_trigger_self(O *);
 extern "C" u8 StepToMovingPoint__4WalkFP6Entitybii(void *, void *, int, int, int);
 static inline void Finish(O *o) {
     o->order_flags.b6 = 0;
-    Unit *u = o->owner;
+    Character *u = o->owner;
     if (o->squad_filter) u->flags239.b4 = 1;
     Entity_trigger_self(o);
     if (!o->order_flags.b6 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
 extern "C" void Ent_ACT_PATHFIND_TO_POINT_Think(O *o) {
-    Unit *u = o->owner;
+    Character *u = o->owner;
     if (u->Moving() && StepToMovingPoint__4WalkFP6Entitybii(u->walk, o->destination, 0, o->move_style, o->end_activity)) Finish(o);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Anim, AT(Anim, flags, Shared_ActivityData, flags) && AT(Anim, id, Shared_ActivityData, id));
-SAME_LAYOUT(Unit, AT(Unit, flags239, Shared_Character, flags239) && AT(Unit, activity, Shared_Character, activity) && AT(Unit, walk, Shared_Character, walk_activity) &&
-    AT(Unit, order_cur, Shared_Character, order_cur) && AT(Unit, order_default, Shared_Character, order_default));
+SAME_LAYOUT(Character, AT(Character, flags239, Shared_Character, flags239) && AT(Character, activity, Shared_Character, activity) && AT(Character, walk, Shared_Character, walk_activity) &&
+    AT(Character, order_cur, Shared_Character, order_cur) && AT(Character, order_default, Shared_Character, order_default));

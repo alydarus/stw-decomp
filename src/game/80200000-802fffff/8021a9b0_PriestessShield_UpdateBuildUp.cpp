@@ -58,7 +58,7 @@ struct Ring {
     int state;
 };
 /* a column of 9 rings that rise one after the other */
-struct Column {
+struct PriestessShield {
     Ring ring[9];
     f32 phase;
     char p3d0[0x3e8 - 0x3d0];
@@ -100,8 +100,8 @@ extern Settings D_803dff94;
 extern Clock D_80360434;
 extern const Colour sda2_m20c8;
 double sin(double);
-int PriestessShield_PlaceRing(Column *, int, Colour, f32);
-int PriestessShield_UpdateBuildUp(Column *column);
+int PriestessShield_PlaceRing(PriestessShield *, int, Colour, f32);
+int PriestessShield_UpdateBuildUp(PriestessShield *column);
 }
 static inline f32 Width(const Settings &s) { return s.width; }
 static inline u8 Alpha(const Settings &s) { return s.alpha; }
@@ -113,7 +113,7 @@ static inline void SetColour(Ring *r, Colour c) {
     r->colour.a = c.a;
 }
 /* one step of the column; gives 1 when the last ring has gone */
-int PriestessShield_UpdateBuildUp(Column *column) {
+int PriestessShield_UpdateBuildUp(PriestessShield *column) {
     Matrix m;
     Colour c = { 0x80, 0x00, 0x80, 0x00 };
     Ring *r;

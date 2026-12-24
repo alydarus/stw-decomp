@@ -24,7 +24,7 @@ struct Row {
         f.up = flag;
     }
 };
-struct Table {
+struct Ent_LADDER {
     char p0[0xa4];
     Row *rows;
     char pa8[4];
@@ -39,7 +39,7 @@ extern "C" {
 extern u32 D_8038ca98[];
 u8 Character_BoundsContain(Character *, void *, void *, u8);
 }
-extern "C" int Ent_LADDER_find_hit_user(Table *o, Character *other, void *point, u8 up, u8 team, u32 skip) {
+extern "C" int Ent_LADDER_find_hit_user(Ent_LADDER *o, Character *other, void *point, u8 up, u8 team, u32 skip) {
     for (u32 i = 0; i < o->count; i++) {
         if (i == skip) continue;
         Character *u;

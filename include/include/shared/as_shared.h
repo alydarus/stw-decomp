@@ -30,7 +30,7 @@
 #define ModulePool Shared_ModulePool
 #define Character Shared_Character
 #define Skeleton Shared_Skeleton
-#define Clip Shared_Clip
+#define AnimClip Shared_AnimClip
 #define PlayerProgress Shared_PlayerProgress
 #define PowerState Shared_PowerState
 #define SpawnDef Shared_SpawnDef
@@ -72,7 +72,7 @@
 #undef ModulePool
 #undef Character
 #undef Skeleton
-#undef Clip
+#undef AnimClip
 #undef PlayerProgress
 #undef PowerState
 #undef SpawnDef

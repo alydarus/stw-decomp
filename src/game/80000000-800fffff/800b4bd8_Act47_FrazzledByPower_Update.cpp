@@ -3,6 +3,7 @@
  * hand (cleared after the shot). */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,8 +12,7 @@ typedef unsigned int u32;
 typedef float f32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Vec4 { f32 x, y, z, w; };
-struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
-struct AnimSet { char p0[0xc]; AnimEntry *entries[388]; };
+struct AnimSet { char p0[0xc]; AnimClip *anim_data[388]; };
 struct AnimPlayer {
     char p0[0xa8]; AnimSet *set; char pac[8];
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;

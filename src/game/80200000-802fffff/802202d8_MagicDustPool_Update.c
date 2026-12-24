@@ -4,9 +4,9 @@ u8 MagicDustEffect_Update(void *, int, f32);
 void Free__9BlockUserFv(void *);
 /* item list with an 8-bit count at +5 and the item array at +0xc; finished items are released and
    swapped behind the end */
-struct List { char pad0[5]; u8 count; char pad6[6]; void **items; };
+struct MagicDustPool { char pad0[5]; u8 count; char pad6[6]; void **items; };
 
-void MagicDustPool_Update(struct List *list, int arg, f32 dt)
+void MagicDustPool_Update(struct MagicDustPool *list, int arg, f32 dt)
 {
     int i;
     for (i = 0; i < list->count; i++) {

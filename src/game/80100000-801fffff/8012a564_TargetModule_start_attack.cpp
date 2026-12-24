@@ -20,6 +20,7 @@
    (Xbox 0x6ec1a returns zero, 0xc8007 writes through it). The diagnostic uses pool 802fab8c + 0x172. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/game_enums.h"
+#include "match/anim_clip.h"
 
 namespace {
 enum AnimId {
@@ -110,16 +111,12 @@ struct CombatManager {
     MsgRing ring;
 };
 
-struct AnimData {
-    char p0[0x38];
-    f32 float38;
-};
 
 struct Skeleton {
     char p0[0xc];
-    AnimData *anim_data[ANIM_ID_COUNT];
+    AnimClip *anim_data[ANIM_ID_COUNT];
 
-    AnimData *entry(AnimId id) const { return anim_data[id]; }
+    AnimClip *entry(AnimId id) const { return anim_data[id]; }
 };
 
 struct BattleStats {
@@ -140,7 +137,7 @@ struct Character {
     f32 float328;
 };
 
-struct Navigator {
+struct TargetModule {
     char p0[0x24];
     Character *owner;
     CombatManager *mgr;
@@ -167,12 +164,12 @@ extern "C" {
 AttackTable *AttackTable_get(Character *c);
 void Activities_StartNpcAttack(void *activity, Character *target, AnimId attack);
 void Activities_StartAttackFull(void *activity, const f32 *point, Character *target, AnimId attack, u16 flags, int uninterruptible);
-void TargetModule_mark_attack_started(Navigator *n, u8 flag);
+void TargetModule_mark_attack_started(TargetModule *n, u8 flag);
 }
 
 } // namespace
 
-extern "C" void TargetModule_start_attack(Navigator *n, u32 payload, u8 use_target)
+extern "C" void TargetModule_start_attack(TargetModule *n, u32 payload, u8 use_target)
 {
     AnimId attack;
     u16 flags = 0;
@@ -192,7 +189,7 @@ extern "C" void TargetModule_start_attack(Navigator *n, u32 payload, u8 use_targ
             Activities_StartAttackFull(n->owner->activity, 0, 0, n->attack, flags, n->owner->stats->uninterruptible_attacks);
     }
     if (n->owner->stats->min_impact_time_diff > 0.0f) {
-        f32 t = n->owner->skeleton->entry(n->attack)->float38;
+        f32 t = n->owner->skeleton->entry(n->attack)->meta.impact.impact_time;
         if (flags & AI_HAS_FOLLOW_UP)
             t += 1.5f;
         else if (n->flags74.b01)

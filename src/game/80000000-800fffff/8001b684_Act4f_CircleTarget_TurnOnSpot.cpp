@@ -7,9 +7,9 @@
 // variant 0: ((Tbl *)o->x188)->e[st] / ((Tbl *)o->x188)->e[o->state]
 // variant 3: Owner *o;         int st; / *(void **)((char *)((void **)o
 #include "match/G2/act3.h"
-struct AE { char p[8]; float x8; char p2[0x30 - 0xc]; unsigned char x30hi : 1, x30lo : 7; unsigned char x31, start_frame, end_frame; };
+#include "match/anim_clip.h"
 /* skeleton_generated.h: one word for each animation from +0xc on */
-struct Rig { char p0[0xc]; AE *anims[0x184]; };
+struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };
 struct G4 { float a, b, c, d, e; };
 extern G4 gG;
 extern float gS;
@@ -28,7 +28,7 @@ void Act4f_CircleTarget::TurnOnSpot(float dt) {
         else if (dt < -2.0734513f) st = 5;
         else st = 3;
         o = owner;
-        AE **anims = ((Rig *)((char *)o->anim.skeleton))->anims;
+        AnimClip **anims = ((Rig *)((char *)o->anim.skeleton))->anim_data;
         if (anims[st]) {
             if (st != o->anim.clip_id) loop(o, st);
             x44 = 1;
@@ -40,14 +40,14 @@ void Act4f_CircleTarget::TurnOnSpot(float dt) {
     {
         float s = -1.0f;
         if (x44) {
-            AE *e;
+            AnimClip *e;
             Character *o = owner;
-            AE **anims = ((Rig *)((char *)o->anim.skeleton))->anims;
+            AnimClip **anims = ((Rig *)((char *)o->anim.skeleton))->anim_data;
             e = anims[o->anim.clip_id];
-            if (e->x30lo == 1) {
-                float a = 0.05f * (float)e->start_frame;
+            if (e->meta.impact.type == 1) {
+                float a = 0.05f * (float)e->meta.impact.start_pain;
                 if (o->anim.time >= a) {
-                    float b = 0.05f * (float)e->end_frame;
+                    float b = 0.05f * (float)e->meta.impact.end_pain;
                     if (o->anim.time < b) {
                         o->flags233.b6 = 0;
                         s = 3.1415927f / (gS * (b - a));
@@ -58,7 +58,7 @@ void Act4f_CircleTarget::TurnOnSpot(float dt) {
                     o->flags233.b6 = 1;
                 }
             } else {
-                s = 3.1415927f / (gS * e->x8);
+                s = 3.1415927f / (gS * e->length);
             }
         } else {
             s = owner->health.stats->target_angular_velocity * gG.b;

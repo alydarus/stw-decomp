@@ -6,7 +6,7 @@
 #include "match/ctx.h"
 
 typedef struct Burst { int capacity; int kind; u32 count; char *entries; } Burst;
-typedef struct Shot { Burst emitter; char p10[0x34 - 0x10]; Burst pool2; } Shot;
+typedef struct BallistaBolts { Burst emitter; char p10[0x34 - 0x10]; Burst pool2; } BallistaBolts;
 
 extern char D_80359ce0[];
 extern "C" void *Table_get_word(char *table, int i);
@@ -20,7 +20,7 @@ static inline void burst_play(Burst *b)
     }
 }
 
-extern "C" void BallistaBolts_Draw(Shot *s)
+extern "C" void BallistaBolts_Draw(BallistaBolts *s)
 {
     burst_play(&s->emitter);
     burst_play(&s->pool2);

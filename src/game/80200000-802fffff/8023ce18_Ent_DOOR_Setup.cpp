@@ -15,7 +15,7 @@ extern "C" f64 sin(f64);
 #include "include/identity_8034c0fc.h"
 
 struct Place { f32 x, y, z, yaw; int tag[9]; };
-struct Node {
+struct Ent_DOOR {
     char p0[0x24];
     f32 x, y, z, yaw;
     int tag[9];
@@ -23,9 +23,9 @@ struct Node {
     f32 &top(int k) { return *(f32 *)((u8 *)&m.e[0] + k * sizeof(f32)); }
 };
 
-extern "C" void Ent_DOOR_Setup(Node *o, const Place *p);
+extern "C" void Ent_DOOR_Setup(Ent_DOOR *o, const Place *p);
 
-static inline void turn(Node *o, f32 *back, f32 c, f32 s)
+static inline void turn(Ent_DOOR *o, f32 *back, f32 c, f32 s)
 {
     for (int k = 0; k < 4; k++) {
         f32 x = o->top(k);
@@ -34,7 +34,7 @@ static inline void turn(Node *o, f32 *back, f32 c, f32 s)
     }
 }
 
-void Ent_DOOR_Setup(Node *o, const Place *p)
+void Ent_DOOR_Setup(Ent_DOOR *o, const Place *p)
 {
     f32 yaw, c, s;
     f32 *pos, *up, *back;

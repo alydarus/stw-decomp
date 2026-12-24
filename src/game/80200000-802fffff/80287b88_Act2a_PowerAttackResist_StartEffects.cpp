@@ -44,6 +44,7 @@ inline OwnV3 operator+(const OwnV3 &a, const OwnV3 &b) { return OwnV3(a.x + b.x,
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} V4(const OwnV3 &v, f32 d) : x(v.x), y(v.y), z(v.z), w(d) {} };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 struct RGBA { u8 r, g, b, a; };
 struct LC {
     RGBA c0, c1;
@@ -55,17 +56,15 @@ struct LC {
 };
 typedef f32 Mtx[3][4];
 struct M64 { Mtx m; f32 pad[4]; };
-struct E;
 struct Skeleton {
     u8 pad0[4];
     int bone_count;
     int file_count;
-    E *anim_data[0x184];
+    AnimClip *anim_data[0x184];
     int battle_table;
     int field_620;
     u8 bone_map[0x23];
 };
-struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[0xb]; s8 b3c; };
 struct T {
     ActivityData base;
     Character *target;
@@ -110,8 +109,8 @@ static inline Mtx *getm(Character *o, int j) {
     return m;
 }
 static inline void bone(Character *o, f32 *mm) {
-    E *e = o->anim.skeleton->anim_data[o->anim.clip_id];
-    int k = e->lo == 1 ? e->b3c : 0x3c;
+    AnimClip *e = o->anim.skeleton->anim_data[o->anim.clip_id];
+    int k = e->meta.impact.type == 1 ? e->meta.impact.weapon : 0x3c;
     if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
     else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }

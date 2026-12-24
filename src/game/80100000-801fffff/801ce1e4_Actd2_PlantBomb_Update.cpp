@@ -31,9 +31,9 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 
-struct Anim { char p0[0x28]; f32 offset_z; char p2c[5]; u8 frames_to_impact; };    /* the distance to stand off, and the frame the bomb is planted */
-struct Skeleton { char p0[0xc]; Anim *anim_data[0x184]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; };
 /* Character field names from include/include/character_generated.h */
 /* functions of this file on the shared Character */
 struct Owner : Character {
@@ -43,7 +43,7 @@ struct Owner : Character {
         }
         yaw = a;
     }
-    Anim *clip() { return anim.skeleton->anim_data[anim.clip_id]; }
+    AnimClip *clip() { return anim.skeleton->anim_data[anim.clip_id]; }
 };
 struct D {
     ActivityData base; char p10[0x14 - 0x10];
@@ -71,7 +71,7 @@ void SetTypeFromOwner__7TacticsFv(Health *h);
 
 extern "C" void Actd2_PlantBomb_Update(D *a) {
     Character *o = a->base.owner;
-    Anim *an = ((Owner *)o)->clip();
+    AnimClip *an = ((Owner *)o)->clip();
     u8 turn = 0;
     switch (a->step) {
     case 0: {
@@ -79,7 +79,7 @@ extern "C" void Actd2_PlantBomb_Update(D *a) {
         V4 d = a->base.owner->pos - p;
         d.y = 0.0f;
         d.normalize();
-        d *= fabsf_ptr(&an->offset_z);
+        d *= fabsf_ptr(&an->offset.z);
         V4 q = p + d;
         V4 e = q - a->base.owner->pos;
         e.y = 0.0f;
@@ -95,7 +95,7 @@ extern "C" void Actd2_PlantBomb_Update(D *a) {
     case 1:
         o = a->base.owner;
         an = ((Owner *)o)->clip();
-        if (o->anim.time >= 0.05f * (f32)an->frames_to_impact) {
+        if (o->anim.time >= 0.05f * (f32)an->meta.impact.frames_to_impact) {
             a->step = 2;
             turn = 0;
             EntityManager_trigger(D_8035b330, a->trigger, a->base.owner);

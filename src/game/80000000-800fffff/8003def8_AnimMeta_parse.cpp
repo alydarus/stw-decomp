@@ -5,6 +5,7 @@
    +0x38, "FRAMES_TO_IMPACT " times 0.05 s. Also called for "ANIM_METADATA_NO_CHECKS". */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* .data head of this TU (DOL 80314798): pixel-format name table, the allocator file name, the animation name table */
 static char *D_80314798[18] = {
@@ -1581,14 +1582,11 @@ static const char *const pre_[] = {
 };
 
 struct Vec3 { f32 x, y, z; };
-struct BF30 { u8 f7 : 1; u8 v : 7; };
-struct BF3e { u8 f7 : 1; u8 pad : 7; };
-struct Anim { char pad0[4]; Vec3 *delta; char pad8[6]; u16 stride; char pad10[0x20 - 0x10]; f32 offset_x, offset_y, offset_z, offset_w; BF30 meta; u8 frames_to_impact, start_pain, end_pain; f32 len34; f32 impact_time; s8 weapon; s8 a3d; BF3e flags3e; };
 extern "C" {
 char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
-int fn_8003d9d0(Anim *, char *);
+int fn_8003d9d0(AnimClip *, char *);
 double __frsqrte(double);
 }
 extern f32 D_804782E0[16];
@@ -1636,12 +1634,12 @@ static inline bool Find(const char *text, const char *key, const char *fmt, void
     }
     return false;
 }
-extern "C" void AnimMeta_parse(Anim *a, char *text, int index, int checks) {    /* 8003cc60 passes the animation number in r5 and 0 for ANIM_METADATA_NO_CHECKS, else 1, in r6; not read here */
+extern "C" void AnimMeta_parse(AnimClip *a, char *text, int index, int checks) {    /* 8003cc60 passes the animation number in r5 and 0 for ANIM_METADATA_NO_CHECKS, else 1, in r6; not read here */
     u8 x30 = 0;
     u8 x29 = 0;
-    a->meta.f7 = 1;
-    a->meta.v = 1;
-    a->flags3e.f7 = 0;
+    a->meta.impact.busy = 1;
+    a->meta.impact.type = 1;
+    a->meta.impact.z_was_negative = 0;
     bool uo = fn_802cd05c(text, "USE_OFFSET_ONLY") != 0;
     if (uo) {
         f32 v[4];
@@ -1652,31 +1650,31 @@ extern "C" void AnimMeta_parse(Anim *a, char *text, int index, int checks) {    
         Find(text, sXoff, "%f", &v[0]);
         Find(text, sZoff, "%f", &v[2]);
         if (v[2] < 0.0f) {
-            a->flags3e.f7 = 1;
+            a->meta.impact.z_was_negative = 1;
             v[2] = -v[2];
         }
         Find(text, sYoff, "%f", &v[1]);
-        a->offset_x = v[0];
-        a->offset_y = v[1];
-        a->offset_z = v[2];
+        a->offset.x = v[0];
+        a->offset.y = v[1];
+        a->offset.z = v[2];
         a->offset_w = v[3];
         if (Find(text, sFrames, "%d", &fr)) {
-            a->frames_to_impact = --fr;
+            a->meta.impact.frames_to_impact = --fr;
         }
         if (Find(text, sStart, "%d", &st)) {
-            a->start_pain = --st;
+            a->meta.impact.start_pain = --st;
         } else {
-            a->start_pain = 0;
+            a->meta.impact.start_pain = 0;
         }
         if (Find(text, sEnd, "%d", &en)) {
-            a->end_pain = --en;
+            a->meta.impact.end_pain = --en;
         } else {
-            a->end_pain = 0;
+            a->meta.impact.end_pain = 0;
         }
-        a->impact_time = 0.0f;
-        a->len34 = 0.0f;
-        a->weapon = 0x3C;
-        a->a3d = 8;
+        a->meta.impact.impact_time = 0.0f;
+        a->meta.impact.travel_to_impact = 0.0f;
+        a->meta.impact.weapon = 0x3C;
+        a->meta.impact.shield = 8;
     } else {
         f32 v[4];
         int fr, st, en;
@@ -1691,12 +1689,12 @@ extern "C" void AnimMeta_parse(Anim *a, char *text, int index, int checks) {    
         Find(text, sXoff, "%f", &v[0]);
         Find(text, sZoff, "%f", &v[2]);
         if (v[2] < 0.0f) {
-            a->flags3e.f7 = 1;
+            a->meta.impact.z_was_negative = 1;
             v[2] = -v[2];
         }
-        a->offset_x = v[0];
-        a->offset_y = v[1];
-        a->offset_z = v[2];
+        a->offset.x = v[0];
+        a->offset.y = v[1];
+        a->offset.z = v[2];
         a->offset_w = v[3];
         if (Find(text, sFrames, "%d", &fr)) {
             has_fr = 1;
@@ -1705,28 +1703,28 @@ extern "C" void AnimMeta_parse(Anim *a, char *text, int index, int checks) {    
             has_fr = 0;
             fr = 0;
         }
-        a->frames_to_impact = fr;
+        a->meta.impact.frames_to_impact = fr;
         if (Find(text, sStart, "%d", &st)) {
             x30 = 1;
-            a->start_pain = --st;
+            a->meta.impact.start_pain = --st;
         } else {
-            a->start_pain = 0;
+            a->meta.impact.start_pain = 0;
         }
         if (has_fr != 0) {
-            if (a->start_pain >= a->frames_to_impact) {
-                a->start_pain = a->frames_to_impact - 1;
+            if (a->meta.impact.start_pain >= a->meta.impact.frames_to_impact) {
+                a->meta.impact.start_pain = a->meta.impact.frames_to_impact - 1;
             }
         }
         if (Find(text, sEnd, "%d", &en)) {
             x29 = 1;
-            a->end_pain = --en;
+            a->meta.impact.end_pain = --en;
         } else {
-            a->end_pain = 0;
+            a->meta.impact.end_pain = 0;
         }
         if (has_fr == 0) {
-            a->frames_to_impact = (u32)(a->end_pain + a->start_pain) >> 1;
+            a->meta.impact.frames_to_impact = (u32)(a->meta.impact.end_pain + a->meta.impact.start_pain) >> 1;
         }
-        a->impact_time = 0.05f * (f32)(u32)a->frames_to_impact;
+        a->meta.impact.impact_time = 0.05f * (f32)(u32)a->meta.impact.frames_to_impact;
         w = fn_8003d9d0(a, text);
         if (fn_802cd05c(text, "SHIELD_SPARTAN") != 0) {
             sh = 0;
@@ -1742,16 +1740,16 @@ extern "C" void AnimMeta_parse(Anim *a, char *text, int index, int checks) {    
             sh = 8;
         }
         fz = fy = fx = 0.0f;
-        a->weapon = w;
-        a->a3d = sh;
+        a->meta.impact.weapon = w;
+        a->meta.impact.shield = sh;
         if (x29 != 0 && x30 != 0) {
-            for (i = 1; i <= a->frames_to_impact; i++) {
-                Vec3 *k = &a->delta[i * a->stride];
+            for (i = 1; i <= a->meta.impact.frames_to_impact; i++) {
+                ClipPoint *k = &a->root[i * a->root_stride];
                 fx += k->x;
                 fz += k->z;
             }
         }
-        a->len34 = My_sqrtf(fz * fz + (fx * fx + fy * fy));
+        a->meta.impact.travel_to_impact = My_sqrtf(fz * fz + (fx * fx + fy * fy));
     }
-    a->meta.f7 = 0;
+    a->meta.impact.busy = 0;
 }

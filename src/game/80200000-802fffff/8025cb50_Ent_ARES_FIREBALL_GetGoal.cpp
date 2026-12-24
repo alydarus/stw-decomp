@@ -1,5 +1,5 @@
 /* 8025cb50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ARES_FIREBALL_GetGoal; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 8025cd3c stores the owner at Trail +0x38 and the position at +0x20. 8025c7a8 passes
+/* GC 8025cd3c stores the owner at Ent_ARES_FIREBALL +0x38 and the position at +0x20. 8025c7a8 passes
    the trail here for the goal calculation. GC 8025cd04 stores the incoming f31 as out->w without setting it. */
 //CPP
 #include "match/ctx.h"
@@ -52,15 +52,15 @@ struct V4 {
 struct CharacterCalls {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual V4 *s36();
 };
-struct Trail {
+struct Ent_ARES_FIREBALL {
     char p0[0x20];
     V4 pos;
     char p30[8];
     Character *owner;
 };
 extern "C" f32 sda13_m8000;
-extern "C" void Ent_ARES_FIREBALL_GetGoal(Trail *trail, V4 *out, f32 t);
-void Ent_ARES_FIREBALL_GetGoal(Trail *trail, V4 *out, f32 t)
+extern "C" void Ent_ARES_FIREBALL_GetGoal(Ent_ARES_FIREBALL *trail, V4 *out, f32 t);
+void Ent_ARES_FIREBALL_GetGoal(Ent_ARES_FIREBALL *trail, V4 *out, f32 t)
 {
     f32 w;
     V4 pp = *((CharacterCalls *)trail->owner)->s36();

@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct List { char p0[0x20]; u8 n; void **item; };
+struct MenuScrollBox { char p0[0x20]; u8 n; void **item; };
 /* appends one pointer */
-extern "C" void MenuScrollBox_AddItem(List *l, void *item) {
+extern "C" void MenuScrollBox_AddItem(MenuScrollBox *l, void *item) {
     l->item[l->n] = item;
     l->n++;
 }

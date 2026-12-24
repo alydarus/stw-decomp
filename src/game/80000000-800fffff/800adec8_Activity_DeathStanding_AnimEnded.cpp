@@ -6,8 +6,8 @@
 typedef unsigned char uchar;
 #include "include/skeleton_generated.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-struct Clip { u8 pad0[8]; float length; };
 struct OwnActivity { ActivityData base; int x10; };
 
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
@@ -21,7 +21,7 @@ static inline int current_state(const Character *owner)
 static inline float clip_end(const Character *owner, int index)
 {
     void *const *clips = owner->anim.skeleton->anim_data;
-    return static_cast<const Clip *>(clips[index])->length - 0.001f;
+    return static_cast<const AnimClip *>(clips[index])->length - 0.001f;
 }
 
 static inline void play(Character *owner, int state, float time, float speed, int extra)

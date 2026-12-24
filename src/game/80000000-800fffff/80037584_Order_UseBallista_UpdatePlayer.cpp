@@ -51,7 +51,7 @@ struct FighterInput {
     PadInput **input;
 };
 struct GrabState;
-struct Fighter {
+struct Character {
     u8 p0[0x14];
     V4 pos;
     u8 p24[0xbc - 0x24];
@@ -101,14 +101,14 @@ void FxHandle_stop(FxHandle *s);
 void FxHandle_play(FxHandle *s, const V4 *at);
 int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out);
 void Order_UseBallista_Fire(GrabState *g, const V4 *d);
-void EffectSet_update_beam(char *o, Fighter *f, const V4 *start, const V4 *from, const V4 *to);
+void EffectSet_update_beam(char *o, Character *f, const V4 *start, const V4 *from, const V4 *to);
 void EffectSet_stop_beam(char *o);
-void Character_RumbleShort(Fighter *f);
+void Character_RumbleShort(Character *f);
 void SceneLighting_SetAlpha(SceneLighting *l, u8 alpha);
 void SceneLighting_RestoreColour(SceneLighting *l);
 void BallistaCamera_SetPullBack(f32 t);
 void Entity_trigger_self(GrabState *g);
-void Character_SetOrder(Fighter *f, void *target, u8 flag);
+void Character_SetOrder(Character *f, void *target, u8 flag);
 void Order_UseBallista_UpdatePlayer(GrabState *g);
 }
 
@@ -168,7 +168,7 @@ struct GrabState {
     u8 p0[0x1c];
     Flags8 flags;
     u8 p1d[3];
-    Fighter *fighter;
+    Character *fighter;
     u8 p24[0x50 - 0x24];
     void *squad_filter;
     u8 p54[4];
@@ -183,7 +183,7 @@ struct GrabState {
 
     void release() {
         flags.f40 = 0;
-        Fighter *actor = fighter;
+        Character *actor = fighter;
         if (squad_filter) actor->f239.f10 = 1;
         Entity_trigger_self(this);
         if (!flags.f40 && actor->current_order == this) Character_SetOrder(actor, actor->order_default, 1);
@@ -261,5 +261,5 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Fighter, AT(Fighter, pos, Shared_Character, pos) && AT(Fighter, progress, Shared_Character, progress) && AT(Fighter, f234, Shared_Character, flags234) &&
-    AT(Fighter, f239, Shared_Character, flags239) && AT(Fighter, current_order, Shared_Character, order_cur) && AT(Fighter, order_default, Shared_Character, order_default));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, progress, Shared_Character, progress) && AT(Character, f234, Shared_Character, flags234) &&
+    AT(Character, f239, Shared_Character, flags239) && AT(Character, current_order, Shared_Character, order_cur) && AT(Character, order_default, Shared_Character, order_default));

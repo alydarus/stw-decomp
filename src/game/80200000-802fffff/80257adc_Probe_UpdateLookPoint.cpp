@@ -23,7 +23,7 @@ struct Body {
     char pc8[0xe0 - 0xc8];
     float slope;
 };
-struct Camera {
+struct Probe {
     char p0[0xc];
     float height;
     char p10[0x30 - 0x10];
@@ -32,7 +32,7 @@ struct Camera {
     V4 target;
 };
 /* looks at a point in front of the body, farther ahead the higher the camera stands */
-extern "C" void Probe_UpdateLookPoint(Camera *o, const V4 *p) {
+extern "C" void Probe_UpdateLookPoint(Probe *o, const V4 *p) {
     float height = o->height;
     float reach = o->body->slope * (height - o->body->lowest) + o->body->nearest;
     o->target = V4(o->body->dir, reach) + *p;

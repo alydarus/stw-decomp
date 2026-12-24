@@ -21,7 +21,7 @@ typedef unsigned char uchar;
 #include "include/skeleton_generated.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
-struct Anim { char p0[0x31]; u8 at031; };
+#include "match/anim_clip.h"
 
 struct Ac { ActivityData base; VO *at010; Character *at014; u32 at018; int at01c; };
 struct T0 { f32 x0; f32 x4; u8 x8; f32 xc, dt; };
@@ -38,8 +38,8 @@ static inline int round_i(f32 x) {
 }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)round_i(a / 6.2831855f); }
 static inline bool clip_done(const Character *o) {
-    Anim *an = (Anim *)o->anim.skeleton->anim_data[o->anim.clip_id];
-    return o->anim.time >= 0.05f * an->at031;
+    AnimClip *an = (AnimClip *)o->anim.skeleton->anim_data[o->anim.clip_id];
+    return o->anim.time >= 0.05f * an->meta.impact.frames_to_impact;
 }
 static inline void set_angle(Character *o, f32 v) {
     if (o->yaw != v) o->yaw_changed = 1;

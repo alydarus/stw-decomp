@@ -10,7 +10,7 @@
 
 typedef struct Character Character;
 typedef struct Crowd { Character *first; } Crowd;
-typedef struct Lock {
+typedef struct TargetModule {
     char p0[0x24];
     Character *player;
     CombatManager *pad;
@@ -21,12 +21,12 @@ typedef struct Lock {
     Bits8 f74;
     char p75[0xa0 - 0x75];
     Crowd *list;
-} Lock;
+} TargetModule;
 
-void TargetModule_reconsider_target_in_crowd(Lock *l, int a);
-u8 TargetModule_can_attack(Lock *l, Character *t, int a, int b, f32 d);
-void TargetModule_set_target(Lock *l, Character *t, int a, f32 d);
-u8 TargetModule_is_free_target(Lock *l, Character *t, f32 d);
+void TargetModule_reconsider_target_in_crowd(TargetModule *l, int a);
+u8 TargetModule_can_attack(TargetModule *l, Character *t, int a, int b, f32 d);
+void TargetModule_set_target(TargetModule *l, Character *t, int a, f32 d);
+u8 TargetModule_is_free_target(TargetModule *l, Character *t, f32 d);
 
 static inline Character *held(Health *v)
 {
@@ -38,7 +38,7 @@ static inline Character *held(Health *v)
     return 0;
 }
 
-void TargetModule_search_target_in_crowd(Lock *l)
+void TargetModule_search_target_in_crowd(TargetModule *l)
 {
     if (l->list == 0) return;
     if (l->locked) {

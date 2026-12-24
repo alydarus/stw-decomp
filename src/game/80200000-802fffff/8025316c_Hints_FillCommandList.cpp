@@ -40,12 +40,12 @@ private:
     T *items;
     u32 count;
 };
-struct TextScreen {
+struct Hints {
     char p0[0xf8];
     FixedList<TextItem, 50> lines;
     void AddText(int id) { lines.Add(TextItem(TextManager_GetText(&D_80361bf8, id, 0), 20.0f)); }
 };
-extern "C" void Hints_FillCommandList(TextScreen *list, u32 n) {
+extern "C" void Hints_FillCommandList(Hints *list, u32 n) {
     list->AddText(0x106);
     list->AddText(0x107);
     list->AddText(0x112);

@@ -19,7 +19,7 @@ struct V4 {
 #define SHARED_OWN_V3
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 static inline V4 operator*(const M44 &m, const V3 &v) {
     return V4(v.x * m.m[0][0] + v.y * m.m[0][1] + v.z * m.m[0][2] + m.m[0][3],
               v.x * m.m[1][0] + v.y * m.m[1][1] + v.z * m.m[1][2] + m.m[1][3],

@@ -25,13 +25,13 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Frame { char p0[0x14]; V4 move; };
-struct Skeleton { char p0[0xc]; Frame *frame[0x100]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x100]; };
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
     f32 Radius() const { return radius; }
 };
-struct Attack {
+struct GoalTacticalModule {
     char p0[0x2c];
     Character *owner;
     char p30[0x94 - 0x30];
@@ -40,7 +40,7 @@ struct Attack {
 extern "C" u8 Path_IsWalkBlocked(void *navigator, void *from, const V4 *to, int region, int d, f32 radius);
 extern "C" void fn_8001f080(void *player, u8 kind, int b, int c, int d, f32 angle);
 
-extern "C" u8 GoalTacticalModule_dodge_to(Attack *o, f32 angle)
+extern "C" u8 GoalTacticalModule_dodge_to(GoalTacticalModule *o, f32 angle)
 {
     int kind, frame;
     if (o->first) {
@@ -52,7 +52,7 @@ extern "C" u8 GoalTacticalModule_dodge_to(Attack *o, f32 angle)
     } else {
         return 0;
     }
-    V4 move = o->owner->anim.skeleton->frame[frame]->move;
+    V4 move = *(const V4 *)&o->owner->anim.skeleton->anim_data[frame]->travel;    /* w: the next word of the clip */
     move.y = 0.0f;
     move.rotY(angle);
     V4 place = o->owner->pos + move;

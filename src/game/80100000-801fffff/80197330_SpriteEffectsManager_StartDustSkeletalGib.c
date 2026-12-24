@@ -7,9 +7,9 @@ struct O;
 typedef struct {
     char p0[0x1f54];
     void *dust;
-} EffectTable;
+} SpriteEffectsManager;
 void DustEffects_StartSkeletalGib(void *, const struct O *owner);
-void SpriteEffectsManager_StartDustSkeletalGib(EffectTable *table, const struct O *owner) {
+void SpriteEffectsManager_StartDustSkeletalGib(SpriteEffectsManager *table, const struct O *owner) {
     void *pool = table->dust;
     if (pool != 0) DustEffects_StartSkeletalGib(pool, owner);
 }

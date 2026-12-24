@@ -1,5 +1,4 @@
 /* 8017e3d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MusicTrack_Init */
-/* ORIGINAL READS UNSET VALUE: f2 at 8017e3f4, f3 at 8017e3fc, f4 at 8017e404, f5 at 8017e408: nothing in the function sets them before the read. */
 //CPP
 #include "match/ctx.h"
 #define SOUND_BIT bool    /* the DOL stores the comparison without a mask */

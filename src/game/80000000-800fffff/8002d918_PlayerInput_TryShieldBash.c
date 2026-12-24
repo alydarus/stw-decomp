@@ -5,11 +5,11 @@
 /* clean rewrite: a queued attack press (A or C) starts the matching move */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { Bits8 f; char p[11]; } T;
-typedef struct { char p[8]; float x8; } K8;
-typedef struct Skeleton { char p[0xc]; K8 *xc[1]; } Skeleton;
+typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct Q { int *x0; int x4; } Q;
 typedef struct W { Q *q; u8 x4; char p5[0x18 - 5]; float dir_x, dir_y, dir_z; } W;
 typedef struct S { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; W *pad; } S;
@@ -72,7 +72,7 @@ u8 PlayerInput_TryShieldBash(S *s) {
         if (e->activity.data.flags.half.f1) {
             busy = 1;
         } else if (e->activity.data.id == 0x1e) {
-            if ((e->anim.skeleton->xc[e->anim.clip_id]->x8 - e->anim.time) / e->anim.speed < 0.2f) {
+            if ((e->anim.skeleton->anim_data[e->anim.clip_id]->length - e->anim.time) / e->anim.speed < 0.2f) {
                 if (PressedA(&s->pad->q)) sda_m77d0 = 0;
                 if (PressedC(&s->pad->q)) sda_m77d0 = 1;
             }

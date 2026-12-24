@@ -4,10 +4,10 @@
    visits slots 18 and 19 (+0x1f98, +0x1f9c) right after slot 7, then 8..17 and 20..27; that order is kept. */
 #include "match/ctx.h"
 
-typedef struct World {
+typedef struct SpriteEffectsManager {
     char p0[0x1f50];
     void *sys[28];
-} World;
+} SpriteEffectsManager;
 
 void SampledEffectPool_QueueSprites(void *s);
 void DustEffects_QueueSprites(void *s);
@@ -38,7 +38,7 @@ void CharacterFirePool_QueueSprites(void *s);
 void QueueSprites__13HydrafirePoolFv(void *s);
 void LadonDecayPool_QueueSprites(void *s);
 
-void SpriteEffectsManager_QueueSprites(World *w)
+void SpriteEffectsManager_QueueSprites(SpriteEffectsManager *w)
 {
     if (w->sys[0]) {
         SampledEffectPool_QueueSprites(w->sys[0]);

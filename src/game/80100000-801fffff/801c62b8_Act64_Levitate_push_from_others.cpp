@@ -54,14 +54,14 @@ struct V3 {
 };
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
-struct Walker { ActivityData base; char p10[0x54 - 0x10]; float max_speed; };
+struct Act64_Levitate { ActivityData base; char p10[0x54 - 0x10]; float max_speed; };
 extern "C" {
 extern float D_80360434[4];
 extern u32 D_8038ca98[];
-void Act64_Levitate_push_from_others(Walker *o, V3 *out);
+void Act64_Levitate_push_from_others(Act64_Levitate *o, V3 *out);
 }
 inline u32 hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
-void Act64_Levitate_push_from_others(Walker *o, V3 *out) {
+void Act64_Levitate_push_from_others(Act64_Levitate *o, V3 *out) {
     static float strength = 0.25f;
     V3 sum(0.0f, 0.0f, 0.0f);
     for (int i = 0; i < o->base.owner->nearby_count; i++) {

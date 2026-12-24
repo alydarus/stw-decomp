@@ -19,6 +19,7 @@
 #include "include/entity_iface_803145bc.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 
 struct V {
     f32 x, y, z, w;
@@ -29,17 +30,10 @@ struct V {
 static inline V operator+(const V &l, const V &r) { return V(l.x + r.x, l.y + r.y, l.z + r.z); }
 
 
-struct S_800108c0 {
-    u8 gap0[8];
-    f32 duration;
-    u8 gapc[4];
-    f32 distance;
-    f32 travel_x, travel_y, travel_z;
-};
 
 struct Skeleton {
     u8 gap0[0xc];
-    S_800108c0 *xc[0x184];
+    AnimClip *anim_data[0x184];
 };
 
 
@@ -115,7 +109,7 @@ struct O_800108c0 {
 
 extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
 {
-    S_800108c0 *cur = activity->base.owner->anim.skeleton->xc[activity->anim];
+    AnimClip *cur = activity->base.owner->anim.skeleton->anim_data[activity->anim];
     u8 repeat;
     int next;
     Character *w;
@@ -125,9 +119,9 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
         switch (activity->state) {
         case 0: {
             V d;
-            d.x = cur->travel_x;
-            d.y = cur->travel_y;
-            d.z = cur->travel_z;
+            d.x = cur->travel.x;
+            d.y = cur->travel.y;
+            d.z = cur->travel.z;
             V probe;
             int res;
             d.y = 0.5f + activity->base.owner->radius;
@@ -224,7 +218,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             me = activity->base.owner;
             spd = me->health.stats->z_target_speed;
             if (spd > 0.0f) {
-                rate = spd / (cur->distance / cur->duration);
+                rate = spd / (cur->distance / cur->length);
                 if (rate > 2.0f)
                     rate = 2.0f;
                 else if (rate < 1.0f)

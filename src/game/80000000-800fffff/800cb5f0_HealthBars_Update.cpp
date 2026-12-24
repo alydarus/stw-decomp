@@ -60,7 +60,7 @@ struct X {
     virtual void v39();
     virtual void v40();
     virtual void v41();
-    virtual struct Body *get();    /* the character of the entity, or 0 */
+    virtual struct Character *get();    /* the character of the entity, or 0 */
     virtual void v43();
     virtual void v44();
     virtual void v45();
@@ -82,7 +82,7 @@ struct X {
     virtual unsigned cnt();
 };
 /* the entity seen as a character */
-struct Body : X {
+struct Character : X {
     char p4[0xc0 - 4];
     Y *power;
 };
@@ -166,7 +166,7 @@ static inline RGBA *at(CBlk *b, unsigned j) { return &(&((RGBA *)b->data->colour
 static inline RGBA *col(T *t, unsigned k) { return at(&t->slot[k / 16], k - (k / 16) * 16); }
 static inline void bf4o_12(T * t) {
         if (fn_80066434(t->target_object)) {
-            Body *x;
+            Character *x;
             x = t->target_object->get();
             if (x != 0) {
                 unsigned n = x->cnt();
@@ -269,4 +269,4 @@ extern "C" void HealthBars_Update(T *t) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Body, AT(Body, power, Shared_Character, power));
+SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power));

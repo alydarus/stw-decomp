@@ -25,12 +25,12 @@ typedef struct {
     char pc9[0xd4 - 0xc9];
     f32 level;
     f32 ratio;
-} Fade;
+} Light;
 
 typedef struct { f32 x0, dt; char p8[8]; } DT;
 extern DT D_80360434;
 
-void Light_UpdateFade(Fade *f)
+void Light_UpdateFade(Light *f)
 {
     if (!f->flags.enabled)
         return;

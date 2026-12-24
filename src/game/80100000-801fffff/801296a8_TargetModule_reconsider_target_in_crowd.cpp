@@ -14,9 +14,9 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } BA;
 typedef struct { char p0[0x73]; u8 ideal_min_attackers; } AI;
-typedef struct { E *act; char p4[0xf]; BA f; } Slot;
-typedef struct Mem { AI *ai; char p4[0xc]; f32 dist_sq; char p14[0x64 - 0x14]; Slot s[8]; char p104[0x119 - 0x104]; u8 nslots;
-    const Slot &at(u32 i) const { return s[i]; }
+typedef struct { E *act; char p4[0xf]; BA f; } AttackGroup;
+typedef struct Mem { AI *ai; char p4[0xc]; f32 dist_sq; char p14[0x64 - 0x14]; AttackGroup s[8]; char p104[0x119 - 0x104]; u8 nslots;
+    const AttackGroup &at(u32 i) const { return s[i]; }
 } Mem;
 struct E {
     char p0[0x50];
@@ -157,7 +157,7 @@ extern "C" void TargetModule_reconsider_target_in_crowd(T *t, u8 flag) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(AI, AT(AI, ideal_min_attackers, Shared_BattleStats, ideal_min_attackers));
-SAME_LAYOUT(Slot, AT(Slot, act, Shared_AttackGroup, leader) && AT(Slot, f, Shared_AttackGroup, flags) && sizeof(Slot) == sizeof(Shared_AttackGroup));
+SAME_LAYOUT(AttackGroup, AT(AttackGroup, act, Shared_AttackGroup, leader) && AT(AttackGroup, f, Shared_AttackGroup, flags) && sizeof(AttackGroup) == sizeof(Shared_AttackGroup));
 SAME_LAYOUT(Mem, AT(Mem, ai, Shared_Health, stats) && AT(Mem, dist_sq, Shared_Health, dist_sq) && AT(Mem, s, Shared_Health, groups) &&
     AT(Mem, nslots, Shared_Health, flagged_groups));
 SAME_LAYOUT(E, AT(E, yaw, Shared_Character, yaw) && AT(E, m, Shared_Character, health) && AT(E, flags430, Shared_Character, health.flags120) &&

@@ -3,9 +3,9 @@
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
-typedef struct K { char p[8]; float duration; } K;
-typedef struct Skeleton { char p[0xc]; K *k[1]; } Skeleton;
+typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct O { ActivityData base; int first_motion; int stage; } O;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);

@@ -7,9 +7,9 @@ struct V3;
 typedef struct {
     char p0[0x1f58];
     void *powerdust;
-} EffectTable;
+} SpriteEffectsManager;
 void PowerdustPool_Start_c(void *, const struct V3 *a, const struct V3 *b);
-void SpriteEffectsManager_StartPowerdustType2(EffectTable *table, const struct V3 *a, const struct V3 *b) {
+void SpriteEffectsManager_StartPowerdustType2(SpriteEffectsManager *table, const struct V3 *a, const struct V3 *b) {
     void *pool = table->powerdust;
     if (pool != 0) PowerdustPool_Start_c(pool, a, b);
 }

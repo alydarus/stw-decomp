@@ -15,7 +15,7 @@ typedef struct Sz { int w, h; } Sz;
 typedef struct V3 { float x, y, z, w; } V3;
 typedef struct F { char p[0xc]; void *xc; } F;
 typedef struct G { char p[0x795]; u8 x795; u8 x796; } G;
-typedef struct EffectTable { char p0[8]; int count; char pc[0x1f50 - 0xc]; P0 *sample; P1 *dust; P1 *powerdust; P2 *magicDust; P2 *deathfog; P3 *pickup; P2 *torch; P2 *impact; P4 *gassed; P1 *vaporised; P4 *fire; P4 *fireball; P4 *priestessBall; P1 *priestessSteam; P2 *flamethrower; P2 *ladon; P2 *bloodgush; P5 *dirtPlume; P1 *sparks; P2 *flash; P2 *shrine; P2 *characterBreath; P2 *minataurSnort; P1 *bang; P4 *aresFire; P4 *characterFire; P2 *hydrafire; P1 *ladonDecay; int memoryForSamples, sampleMemory, dustMemory, powerdustMemory, magicDustMemory, deathfogMemory, pickupMemory, torchMemory, impactMemory, sparksMemory, flashMemory, shrineMemory, gassedMemory, vaporisedMemory, fireMemory, fireballMemory, priestessBallMemory, priestessSteamMemory, flamethrowerMemory, ladonMemory, bloodgushMemory, dirtPlumeMemory, characterBreathMemory, minataurSnortMemory, bangMemory, aresFireMemory, hydrafireMemory, ladonDecayMemory, characterFireMemory; u8 show_texts; char p2035[3]; int text[0x22]; } EffectTable;
+typedef struct SpriteEffectsManager { char p0[8]; int count; char pc[0x1f50 - 0xc]; P0 *sample; P1 *dust; P1 *powerdust; P2 *magicDust; P2 *deathfog; P3 *pickup; P2 *torch; P2 *impact; P4 *gassed; P1 *vaporised; P4 *fire; P4 *fireball; P4 *priestessBall; P1 *priestessSteam; P2 *flamethrower; P2 *ladon; P2 *bloodgush; P5 *dirtPlume; P1 *sparks; P2 *flash; P2 *shrine; P2 *characterBreath; P2 *minataurSnort; P1 *bang; P4 *aresFire; P4 *characterFire; P2 *hydrafire; P1 *ladonDecay; int memoryForSamples, sampleMemory, dustMemory, powerdustMemory, magicDustMemory, deathfogMemory, pickupMemory, torchMemory, impactMemory, sparksMemory, flashMemory, shrineMemory, gassedMemory, vaporisedMemory, fireMemory, fireballMemory, priestessBallMemory, priestessSteamMemory, flamethrowerMemory, ladonMemory, bloodgushMemory, dirtPlumeMemory, characterBreathMemory, minataurSnortMemory, bangMemory, aresFireMemory, hydrafireMemory, ladonDecayMemory, characterFireMemory; u8 show_texts; char p2035[3]; int text[0x22]; } SpriteEffectsManager;
 extern F D_80361bf8;
 extern G D_803a64dc;
 extern void TextManager_RemoveText(void *, int, int);
@@ -40,7 +40,7 @@ static const char *const pixelFormatNames[] = {
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT"
 };
-void SpriteEffectsManager_UpdateDebugTexts(EffectTable *o) {
+void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
     int k;
     int n;
     

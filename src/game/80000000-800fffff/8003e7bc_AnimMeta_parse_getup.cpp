@@ -1561,8 +1561,7 @@ static const char *const pre_[] = {
 };
 
 typedef unsigned char u8;
-struct BF30 { u8 f7 : 1; u8 v : 7; };
-struct Anim { char pad[0x30]; BF30 f30; u8 a31; u8 a32; };
+#include "match/anim_clip.h"
 extern "C" {
 char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
@@ -1576,19 +1575,19 @@ static inline bool Find(const char *text, const char *key, int *v) {
     }
     return false;
 }
-extern "C" void fn_8003e7bc(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+extern "C" void fn_8003e7bc(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int x, y;
-    a->f30.f7 = 1;
-    a->f30.v = 2;
+    a->meta.getup.busy = 1;
+    a->meta.getup.type = 2;
     if (!Find(text, "FRAME_NOT_LAYING", &x)) {
         Find(text, "frame_not_laying", &x);
     }
     if ((unsigned)x <= 2) {
         x = 2;
     }
-    a->a31 = x;
+    a->meta.getup.frame_not_laying = x;
     if (Find(text, "FRAME_OUT_OF_HOLE", &y)) {
-        a->a32 = --y;
+        a->meta.getup.frame_out_of_hole = --y;
     }
-    a->f30.f7 = 0;
+    a->meta.getup.busy = 0;
 }

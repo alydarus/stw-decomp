@@ -1,5 +1,5 @@
 /* 800d3948 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MenuScrollBox_Hide; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 800d3568 draws the same List with the same height limit, first index, items and pair of scroll arrow slots. */
+/* GC 800d3568 draws the same MenuScrollBox with the same height limit, first index, items and pair of scroll arrow slots. */
 //CPP
 #include "match/ctx.h"
 
@@ -22,7 +22,7 @@ struct Chunk {
     Slot *At(u32 j) { return &(x0 + x6)[j]; }
 };
 
-struct List {
+struct MenuScrollBox {
     char p[0x14];
     Chunk *slot;
     u32 idx;
@@ -42,9 +42,9 @@ struct List {
     }
 };
 
-extern "C" void MenuScrollBox_Hide(List *list);
+extern "C" void MenuScrollBox_Hide(MenuScrollBox *list);
 
-void MenuScrollBox_Hide(List *list) {
+void MenuScrollBox_Hide(MenuScrollBox *list) {
     int sum = 0;
     for (u8 i = list->first; i < list->count; i++) {
         sum += list->items[i]->height();

@@ -14,9 +14,9 @@
 #include "match/ctx.h"
 
 #include "include/aim_pose.h"
+#include "match/anim_clip.h"
 
-struct Clip { char p0[8]; f32 span; };
-struct ClipTable { char p0[0xc]; Clip *by_id[0x184]; };
+struct ClipTable { char p0[0xc]; AnimClip *anim_data[0x184]; };
 struct AnimPlayer {
     char p0[0xa8];
     ClipTable *table;

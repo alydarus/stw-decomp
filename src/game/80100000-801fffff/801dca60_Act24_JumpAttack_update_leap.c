@@ -2,33 +2,33 @@
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 /* Walks around a target: keeps at the distance of the animation (reach) from it, or goes to the point goal. Types and
    helpers as in 8002312c; the goal is a vector of four, as in 80129ac0, and takes the position with the height changed.
    w is never set in any of the three branches: the original stores f5 (801dcb50, 801dcc28) and f31 (801dcbe0) into d.w
    before anything loads them. */
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char p[0x28]; float reach; char p2c[4]; u8 x30h : 1, kind : 7; char p31[0x3e - 0x31]; Bits8 x3e; } Anim;
-typedef struct Skeleton { char p[0xc]; Anim *anim[0x40]; } Skeleton;
-typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x3a - 0x1c]; Bits8 flags3a; } Walk;
+typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[0x40]; } Skeleton;
+typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x3a - 0x1c]; Bits8 flags3a; } Act24_JumpAttack;
 extern double atan2(double, double);
-extern void Act24_JumpAttack_step_to_point(Walk *, V4 *, Anim *, V3 *);
+extern void Act24_JumpAttack_step_to_point(Act24_JumpAttack *, V4 *, AnimClip *, V3 *);
 extern double cos(double);
 extern double sin(double);
-extern void SetMoveGoal__8ActivityFRC4Vec4(Walk *, V3 *);
-extern void CombatActivity_TurnTo(Walk *, float);
+extern void SetMoveGoal__8ActivityFRC4Vec4(Act24_JumpAttack *, V3 *);
+extern void CombatActivity_TurnTo(Act24_JumpAttack *, float);
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
 static inline void sub(V4 *d, const V4 *a, const V4 *b, float w) { set4(d, a->x - b->x, a->y - b->y, a->z - b->z, w); }
 static inline void copy4(V4 *d, const V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 static inline void turned(V3 *d, float x, float y, float z, float s, float c) { set3(d, x * s + z * c, y, x * -c + z * s); }
-void Act24_JumpAttack_update_leap(Walk *o) {
+void Act24_JumpAttack_update_leap(Act24_JumpAttack *o) {
     V4 d;
     V4 off;
     V4 np;
     Character *e = o->base.owner;
     Skeleton *table = e->anim.skeleton;
-    Anim *t = table->anim[e->anim.clip_id];
+    AnimClip *t = table->anim_data[e->anim.clip_id];
     if (o->target && o->flags3a.b4) {
         if (o->target->activity.data.id == 0x39) {
             float w;
@@ -50,7 +50,7 @@ void Act24_JumpAttack_update_leap(Walk *o) {
             float c;
             V3 at;
             a = atan2(e->pos.x - o->target->pos.x, e->pos.z - o->target->pos.z);
-            reach = t->reach;
+            reach = t->offset.z;
             s = cos(a);
             c = sin(a);
             turned(&at, 0.0f, 0.0f, reach, s, c);

@@ -50,7 +50,7 @@ struct Fighter : Character {
     int MaxHealth() const { return health.stats->max_health; }
 };
 struct Moves { char p0[0x74]; float near_dist; };
-struct Brain {
+struct BeowulfTacticalModule {
     char p0[0x28];
     Mailbox *mailbox;
     Character *fighter;
@@ -66,10 +66,10 @@ struct Brain {
     float limit;
 };
 extern "C" {
-void BeowulfTacticalModule_read_notes(Brain *);
-void TacticalModule_read_notes(Brain *);
+void BeowulfTacticalModule_read_notes(BeowulfTacticalModule *);
+void TacticalModule_read_notes(BeowulfTacticalModule *);
 void PowerState_set_rage(PowerState *, short);
-void BeowulfTacticalModule_update(Brain *b);
+void BeowulfTacticalModule_update(BeowulfTacticalModule *b);
 }
 /* a message replaces an older one of its kind; written as a macro because the DOL keeps the locals of every use
    apart (0x8013a6e8 and 0x8013a824 use other registers) */
@@ -110,7 +110,7 @@ void BeowulfTacticalModule_update(Brain *b);
     MESSAGE = 0; \
     sent_##MESSAGE:
 /* one step of the brain */
-void BeowulfTacticalModule_update(Brain *b) {
+void BeowulfTacticalModule_update(BeowulfTacticalModule *b) {
     PowerState *power;
     if (b->mailbox->ring.Waiting(0x2004)) BeowulfTacticalModule_read_notes(b);
     b->limit = 10.0f * ((float)b->fighter->health.hp / (float)((const Fighter *)b->fighter)->MaxHealth()) + 10.0f;

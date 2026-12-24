@@ -1,5 +1,5 @@
 /* GridElement_enter_triggers_player @ 8006d39c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Zone trigger pass: fire each box / height-band trigger that the mover has just entered
+ * GridElement trigger pass: fire each box / height-band trigger that the mover has just entered
  * (inside now, outside at the previous position) or whose trigger asks to fire again.
  * Evidence for the shapes:
  * - The containment tests return the condition directly (`return a <= p.x && ...;`): the DOL keeps the u8 result in
@@ -27,7 +27,7 @@ struct Band {
     }
 };
 
-struct Zone {
+struct GridElement {
     char p0[0x68];
     Box *boxes;
     u32 nboxes;
@@ -35,7 +35,7 @@ struct Zone {
     u32 nbands;
 };
 
-extern "C" void GridElement_enter_triggers_player(Zone *z, Character *m)
+extern "C" void GridElement_enter_triggers_player(GridElement *z, Character *m)
 {
     Box *b;
     Band *n;

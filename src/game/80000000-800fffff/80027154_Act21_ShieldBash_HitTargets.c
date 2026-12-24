@@ -12,10 +12,10 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-typedef struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x3d - 0x31]; s8 weapon2_bone; } AnimData;
 typedef struct WeaponAnim { int x0; int current; } WeaponAnim;
-typedef struct Sweep {
+typedef struct Act21_ShieldBash {
     ActivityData activity; char p10[0x18 - 0x10];
     Character *focus;
     char p1c[4];
@@ -23,7 +23,7 @@ typedef struct Sweep {
     u8 hit_count;
     char p35[0x3a - 0x35];
     Bits8 f3a;
-} Sweep;
+} Act21_ShieldBash;
 
 extern int D_80351c88[];
 extern M44 D_8034de30;
@@ -45,7 +45,7 @@ static inline M44 *bone_mtx(Character *c, int v)
     return &c->anim.bone_matrices[k];
 }
 
-static inline u8 already_hit(Sweep *s, Character *t)
+static inline u8 already_hit(Act21_ShieldBash *s, Character *t)
 {
     int j;
     for (j = 0; j < s->hit_count; j++) {
@@ -54,12 +54,12 @@ static inline u8 already_hit(Sweep *s, Character *t)
     return 0;
 }
 
-void Act21_ShieldBash_HitTargets(Sweep *s)
+void Act21_ShieldBash_HitTargets(Act21_ShieldBash *s)
 {
     V4 pts[5];
     int tmp;
     int target_limit = 1;
-    AnimData *ad;
+    AnimClip *ad;
     int k;
     Character *t;
     int i;
@@ -73,7 +73,7 @@ void Act21_ShieldBash_HitTargets(Sweep *s)
         }
     }
     ad = s->activity.owner->anim.skeleton->anim_data[s->activity.owner->anim.clip_id];
-    if (ad->format == 1) k = ad->weapon2_bone;
+    if (ad->meta.impact.type == 1) k = ad->meta.impact.shield;
     else k = 8;
     if (k == 8) ShieldVolume_world_points_single(&(*(WeaponAnim *)&s->activity.owner->weapon_kind), pts, bone_mtx(s->activity.owner, D_80351c88[s->activity.owner->second_volume_index]));
     else ShieldVolume_world_points(&(*(WeaponAnim *)&s->activity.owner->weapon_kind), k, pts, bone_mtx(s->activity.owner, D_80351c88[k]));

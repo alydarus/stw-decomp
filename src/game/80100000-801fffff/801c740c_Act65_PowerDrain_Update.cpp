@@ -12,17 +12,13 @@
    Xbox 69a5c..62 calls play on the embedded player; Xbox 69a93..aa7 compares this floor plus the margin with the actor height. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 
-struct Clip {
-    char p0[0x32];
-    u8 loop_start;
-    u8 length;
-};
 
 struct Skeleton {
     char p0[0xc];
-    Clip *clip[0x184];
+    AnimClip *anim_data[0x184];
 };
 
 
@@ -43,7 +39,7 @@ struct Ledge {
     Cfg *cfg;
 };
 
-struct Climb {
+struct Act65_PowerDrain {
     ActivityData base;
     Ledge *ledge;
     u32 ledge_id;
@@ -70,22 +66,22 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 extern "C" u8 EntityManager_has_pickup_from(char *, Character *, int);
 extern "C" void SoundSystem_PlayAt(int, const V4 *, int);
 extern "C" void SoundSystem_Play2D(int);
-extern "C" f32 hover_height__9HoverBaseFiPvii(Climb *, u8, const V4 *, u8, u8);
+extern "C" f32 hover_height__9HoverBaseFiPvii(Act65_PowerDrain *, u8, const V4 *, u8, u8);
 
 #include "include/anim_play.h"
 
-extern "C" void Act65_PowerDrain_Update(Climb *c)
+extern "C" void Act65_PowerDrain_Update(Act65_PowerDrain *c)
 {
     if (!c->ledge_ok())
         c->active = 0;
     if (c->active) {
         Character *e = c->base.owner;
-        Clip *k = e->anim.skeleton->clip[e->anim.clip_id];
-        if (e->anim.time >= 0.05f * (f32)k->length) {
+        AnimClip *k = e->anim.skeleton->anim_data[e->anim.clip_id];
+        if (e->anim.time >= 0.05f * (f32)k->meta.impact.end_pain) {
             if (c->ledge->cfg->x1a != 0 || EntityManager_has_pickup_from(D_8035b330, e, 0)) {
                 SoundSystem_PlayAt(0x37, &c->base.owner->pos, 0);
                 SoundSystem_Play2D(0x4b);
-                play(c->base.owner, 0x3d, 0.05f * (f32)k->loop_start, 1.0f, 1);
+                play(c->base.owner, 0x3d, 0.05f * (f32)k->meta.impact.start_pain, 1.0f, 1);
             } else {
                 c->active = 0;
             }

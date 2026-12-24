@@ -11,8 +11,8 @@ void Act3b_LadderClimb_SetStepRatio(Act3b_LadderClimb *o, u8 flag, f32 target) {
     f32 b = 0.0f;
     f32 diff;
     Character *e;
-    LadderClip *r;
-    LadderClip *l;
+    AnimClip *r;
+    AnimClip *l;
     f32 ratio;
     u32 n;
     f32 total;
@@ -21,25 +21,25 @@ void Act3b_LadderClimb_SetStepRatio(Act3b_LadderClimb *o, u8 flag, f32 target) {
         e = o->base.owner;
         r = LADDER_CLIP(e, 0x129);
         l = LADDER_CLIP(e, 0x12a);
-        a = ((e->anim.scale * (l->rise + r->rise)) / 2.0f);
+        a = ((e->anim.scale * (l->travel.y + r->travel.y)) / 2.0f);
 
         e = o->base.owner;
         r = LADDER_CLIP(e, 0x124);
         l = LADDER_CLIP(e, 0x125);
-        b = ((e->anim.scale * (l->rise + r->rise)) / 2.0f);
+        b = ((e->anim.scale * (l->travel.y + r->travel.y)) / 2.0f);
 
         diff = (o->ladder->top.y - b) - target;
     } else {
         e = o->base.owner;
         r = LADDER_CLIP(e, 0x12e);
         l = LADDER_CLIP(e, 0x12f);
-        a = ((e->anim.scale * (l->rise + r->rise)) / 2.0f);
+        a = ((e->anim.scale * (l->travel.y + r->travel.y)) / 2.0f);
         a = fabsf_ptr(&a);
 
         e = o->base.owner;
         r = LADDER_CLIP(e, 0x120);
         l = LADDER_CLIP(e, 0x121);
-        b = ((e->anim.scale * (l->rise + r->rise)) / 2.0f);
+        b = ((e->anim.scale * (l->travel.y + r->travel.y)) / 2.0f);
         b = fabsf_ptr(&b);
 
         diff = target - (b + o->ladder->bottom.y);

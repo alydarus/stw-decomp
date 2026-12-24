@@ -3,36 +3,19 @@
    character_generated.h; owner and id of the activity as in gc_types.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef f32 Mtx[3][4];
 typedef struct 
 {
   Mtx m;
   f32 pad[4];
 } M64;
-typedef struct 
-{
-  u16 t;
-  u16 type;
-} Ent;
-typedef struct 
-{
-  Ent ent[10];
-  u8 hi : 1;
-  u8 lo : 7;
-  u8 p59[3];
-  u32 n;
-} K;
-typedef struct 
-{
-  u8 pad[0x30];
-  K k;
-} E;
 typedef struct Skeleton 
 {
   u8 pad0[4];
   int w4;
   int w8;
-  E *a[(0x624 - 0xc) / 4];
+  AnimClip *anim_data[(0x624 - 0xc) / 4];
   u8 map[0x23];
 } Skeleton;
 typedef struct 
@@ -104,18 +87,18 @@ void Act1a_Charge_Update(O *o)
   x = o->base.owner;
   if (x->char_type == 9)
   {
-    K *k;
-    E *e;
+    ClipMarks *k;
+    AnimClip *e;
     Skeleton *q;
     q = x->anim.skeleton;
-    e = q->a[x->anim.clip_id];
-    k = &e->k;
-    if ((k->lo == 5) && (o->event < k->n))
+    e = q->anim_data[x->anim.clip_id];
+    k = &e->meta.marks;
+    if ((k->type == 5) && (o->event < k->count))
     {
       u32 i = o->event;
-      if (x->anim.time >= (0.05f * k->ent[i].t))
+      if (x->anim.time >= (0.05f * k->mark[i].frame))
       {
-        switch (k->ent[i].type)
+        switch (k->mark[i].marker)
         {
           case 0:
           {

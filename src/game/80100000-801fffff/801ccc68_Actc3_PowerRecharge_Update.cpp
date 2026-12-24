@@ -5,15 +5,15 @@
  * 801ccd84/90 pass the animation player at +0xe0; 8007b400 reads player+0xcc. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-typedef struct Anim { char p0[0x30]; u8 b7 : 1, fmt : 7; u8 at031; u8 at032; } Anim;
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 typedef struct Ac { ActivityData base; Character *at010; u32 at014; u8 at018; } Ac;
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *tm); extern "C" void MatrixBlock_StartClip(AnimPlayer *tm, AnimPlayer *from);
 extern "C" double atan2(double y, double x);
-static inline Anim *current_clip(const Character *o) {
-    return static_cast<Anim *>(o->anim.skeleton->anim_data[o->anim.clip_id]);
+static inline AnimClip *current_clip(const Character *o) {
+    return static_cast<AnimClip *>(o->anim.skeleton->anim_data[o->anim.clip_id]);
 }
 static inline void play_from(Character *o, int st, f32 t) {
     if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
@@ -34,9 +34,9 @@ extern "C" void Actc3_PowerRecharge_Update(Ac *a) {
     }
     if (a->at018) {
         Character *o = a->base.owner;
-        Anim *an = current_clip(o);
-        if (an->fmt == 3 && o->anim.time >= 0.05f * an->at032) {
-            play_from(o, o->anim.clip_id, 0.05f * an->at031);
+        AnimClip *an = current_clip(o);
+        if (an->meta.loop.type == 3 && o->anim.time >= 0.05f * an->meta.loop.loop_end) {
+            play_from(o, o->anim.clip_id, 0.05f * an->meta.loop.loop_start);
         }
     }
 }

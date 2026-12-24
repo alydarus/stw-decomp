@@ -19,8 +19,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct P { char p[0x28]; f32 offset_z; char p2c[0x38 - 0x2c]; f32 impact_time; };
-struct Skeleton { char p[0xc]; P *xc[1]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void SoundEvents_PlayOnCharacter(void *, int, struct Character *);
@@ -82,9 +82,9 @@ Act69_Kick::Act69_Kick(Character *o, int st, S *s, const V4 &v, f32 ang) : Activ
     if (o->char_type == 0) SoundEvents_PlayOnCharacter(D_803af484, 0x5e, o);
     {
         V4 t;
-        P *p = o->anim.skeleton->xc[o->anim.clip_id];
-        ActorAnimView_GetRootMotion(&o->anim, &t, p->impact_time);
-        x24.set(0.0f, 0.0f, -(t.z + p->offset_z), w);
+        AnimClip *p = o->anim.skeleton->anim_data[o->anim.clip_id];
+        ActorAnimView_GetRootMotion(&o->anim, &t, p->meta.impact.impact_time);
+        x24.set(0.0f, 0.0f, -(t.z + p->offset.z), w);
     }
     x24.z -= x3c->vc();
     {

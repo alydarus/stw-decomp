@@ -2,14 +2,14 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
-struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
-struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; };
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
@@ -46,7 +46,7 @@ struct Act1b_ReadyStance : BowActivity {
 void Act1b_ReadyStance::AnimEnded() {
     if (x10 == 0) {
         int id;
-        if (owner->anim.skeleton->entries[27] && Rng_int(&sda13_m6630, 1) == 0) id = 27;
+        if (owner->anim.skeleton->anim_data[27] && Rng_int(&sda13_m6630, 1) == 0) id = 27;
         else id = 26;
         ((CharacterFns *)owner)->Play(id, 1.0f, true);
     } else {

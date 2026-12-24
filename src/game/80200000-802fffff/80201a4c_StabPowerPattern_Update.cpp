@@ -5,8 +5,8 @@
 // Counts down n timers, then, when the shared timer runs out, places an effect at a bone of the unit. Names are descriptive guesses.
 // The bone lookup has the steps of MapBone() / BoneMatrix() in exact 801f7644, here in one helper.
 #include "include/shared/character.h"
-struct Entry { char p0[0x30]; u8 x30_hi : 1; u8 format : 7; char p31[0x3c - 0x31]; s8 weapon; };
-struct Skeleton { char p0[4]; int count; char p8[4]; Entry *entry[(0x624 - 0xc) / 4]; u8 map[0x23]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p0[4]; int count; char p8[4]; AnimClip *anim_data[(0x624 - 0xc) / 4]; u8 map[0x23]; };
 struct Voice { char p0[0x4c]; int frames; char p50[4]; };
 struct O { char p0[4]; Character *unit; u8 x8; };
 extern "C" {
@@ -30,8 +30,8 @@ static inline M44 *BoneMatrix(Character *u, Skeleton *s, int id) {
     if (k >= s->count) k = s->map[0];
     return &u->anim.bone_matrices[k];
 }
-static inline int EntryBone(const Entry *e) {
-    if (e->format == 1) return e->weapon;
+static inline int EntryBone(const AnimClip *e) {
+    if (e->meta.impact.type == 1) return e->meta.impact.weapon;
     return 0x3c;
 }
 u8 StabPowerPattern_Update(O *o, Voice *v, u8 n) {
@@ -46,7 +46,7 @@ u8 StabPowerPattern_Update(O *o, Voice *v, u8 n) {
         float r = Random_float(&sda_m662c);
         Character *u = o->unit;
         Skeleton *t = u->anim.skeleton;
-        int id = EntryBone(t->entry[u->anim.clip_id]);
+        int id = EntryBone(t->anim_data[u->anim.clip_id]);
         M44 m;
         if (id == 0x3c) {
             WeaponVolume_world_points_single(&u->weapon_kind, &m, BoneMatrix(u, t, D_80351b98[u->weapon_kind]));

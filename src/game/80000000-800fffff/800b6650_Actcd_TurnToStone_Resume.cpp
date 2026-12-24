@@ -1,5 +1,5 @@
 /* Actcd_TurnToStone_Resume @ 800b6650  EXACT GC/2.7 -O4,s -relax_pointers -str pool - gama20000 (AI-generated, Claude Opus 5.5) */
-/* Task step: sets the state +0x10 to 3; when the actor's clip is in 0xb..0x24 it restarts clip 0x20 (from 0x20 up) or
+/* Actcd_TurnToStone step: sets the state +0x10 to 3; when the actor's clip is in 0xb..0x24 it restarts clip 0x20 (from 0x20 up) or
  * clip 0 looping and sets the task bits 0x40 and 0x20 (GC 800b67f0/7fc, 800b68cc/8d8); in 0x11e..0x142 it restarts clip 0 the same way; otherwise it plays
  * the current clip again from its current time without looping. play()/frame_time() come from anim_play.h
  * (merged 801c740c), the animation view at actor+0xe0 (include/anim_player.h); 0.0/1.0/0.05 checked against .sdata2.
@@ -16,7 +16,7 @@
 #include "include/shared/character.h"
 
 
-struct Task {
+struct Actcd_TurnToStone {
     ActivityData activity;
     int state;
 };
@@ -24,7 +24,7 @@ struct Task {
 extern "C" {
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-void Actcd_TurnToStone_Resume(Task *t);
+void Actcd_TurnToStone_Resume(Actcd_TurnToStone *t);
 }
 
 #include "include/anim_play.h"
@@ -34,7 +34,7 @@ static inline int clip_of(const Character *a)
     return a->anim.clip_id;
 }
 
-void Actcd_TurnToStone_Resume(Task *t)
+void Actcd_TurnToStone_Resume(Actcd_TurnToStone *t)
 {
     t->state = 3;
     Character *a = t->activity.owner;

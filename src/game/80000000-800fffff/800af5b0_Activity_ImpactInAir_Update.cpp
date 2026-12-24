@@ -16,23 +16,15 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 #include "include/sound.h"
+#include "match/anim_clip.h"
 /* one sound this activity has started */
 /* a joint of the figure as it stands now: three rows of four */
 struct Joint { float m[3][4]; float x30[4]; };
-struct Bounds { char p0[4]; float height; };
-struct Motion {
-    char p0[4];
-    Bounds *bounds;
-    char p8[0x30 - 8];
-    u8 x30 : 1;
-    u8 kind : 7;
-    u8 landFrame;
-};
 struct Skeleton {
     char p0[4];
     int joints;
     char p8[4];
-    Motion *motion[0x186];
+    AnimClip *anim_data[0x186];
     u8 jointOf[0x24];
 };
 /* what knocked the actor down */
@@ -233,14 +225,14 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
     }
     if (k->stage == 3) {
         Character *a = k->base.owner;
-        Motion *motion = a->anim.skeleton->motion[a->anim.clip_id];
-        if (motion->kind == 2) {
-            if (a->anim.time > 0.05f * motion->landFrame) {
+        AnimClip *motion = a->anim.skeleton->anim_data[a->anim.clip_id];
+        if (motion->meta.getup.type == 2) {
+            if (a->anim.time > 0.05f * motion->meta.getup.frame_not_laying) {
                 a->flags234.b1 = 0;
                 k->stage = 4;
             }
         } else {
-            float height = a->anim.skeleton->motion[0]->bounds->height;
+            float height = a->anim.skeleton->anim_data[0]->root->y;
             Joint *root = JointOf(a, 0);
             if (root->m[1][3] - a->ground_y > height / 2.0f) {
                 V4 *axis = &up;

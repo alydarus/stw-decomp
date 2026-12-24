@@ -13,11 +13,11 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 /* notes on members, from the copy that stood here:
  * AnimPlayer +0x14 VOLATILE-OK: ARQ completion callback MatrixBlock_TransferDone writes this halfword at 0x800ab984
  */
 
-struct Clip { V4 *x0; char p4[0xc - 4]; u16 frame_count; char pe[0x60 - 0xe]; u32 aram_address; };
 
 extern "C" {
 s32 MinIntRef(s32 *a, s32 *b);
@@ -47,9 +47,9 @@ static inline void post_x20(AnimPlayer *s, int k, int o, int n)
     }
 }
 
-static inline Clip *current_entry(const Skeleton *skeleton, const AnimPlayer *player)
+static inline AnimClip *current_entry(const Skeleton *skeleton, const AnimPlayer *player)
 {
-    return static_cast<Clip *>(skeleton->anim_data[player->clip_id]);
+    return static_cast<AnimClip *>(skeleton->anim_data[player->clip_id]);
 }
 
 extern "C" void MatrixBlock_StartClip(AnimPlayer *s, AnimPlayer *a)
@@ -57,7 +57,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *s, AnimPlayer *a)
     int id = a->clip_id;
     if (id >= 0x180 && id <= 0x183) return;
     const Skeleton *skeleton = a->skeleton;
-    Clip *e = current_entry(skeleton, a);
+    AnimClip *e = current_entry(skeleton, a);
     u16 f = (a->flags.b0 && !a->flags.b2) ? a->loop_end_frame : a->frame;
     if (s->source == e && (f == s->first[0] || f == s->first[1])) return;
     int n = skeleton->bone_count;
@@ -72,12 +72,12 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *s, AnimPlayer *a)
     if (f == 0) {
         for (int j = 0; j < 2; j++)
             for (int i = 0; i < n; i++)
-                s->rows[0][i + j * n] = s->source->x0[i];
+                s->rows[0][i + j * n] = ((const V4 *)s->source->keys)[i];
         s->ready = s->first[0] + 1;
     } else if (f == 2) {
         for (int j = 0; j < 2; j++)
             for (int i = 0; i < n; i++)
-                s->rows[0][i + j * n] = s->source->x0[n + i];
+                s->rows[0][i + j * n] = ((const V4 *)s->source->keys)[n + i];
         s->ready = s->first[0] + 1;
     } else {
         s->ready = s->first[0];

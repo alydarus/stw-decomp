@@ -33,13 +33,13 @@ struct Mover {
     char pc[0x40 - 0xc];
     Owner *owner;
 };
-struct World {
+struct GridElement {
     char p0[0x88];
     List<Box> triggers;
 };
 extern "C" void TriggerArea_check_projectile(Thing *, Mover *, void *);
 /* tells every box the mover stands in about its owner */
-extern "C" void GridElement_missile_triggers(World *w, Mover *m) {
+extern "C" void GridElement_missile_triggers(GridElement *w, Mover *m) {
     f32 x = m->pos.x, y = m->pos.y, z = m->pos.z;
     for (u32 i = 0; i < w->triggers.size(); i++) {
         Box *box = &w->triggers[i];

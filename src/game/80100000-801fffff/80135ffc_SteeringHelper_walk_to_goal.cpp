@@ -14,7 +14,7 @@ struct V4 {
 #include "include/shared/character.h"
 struct Character;
 struct Brain { char p0[0x54]; V4 target_pos; };
-struct Seek {
+struct SteeringHelper {
     char p0[0x24];
     Character *body;
     char p28[4];
@@ -40,10 +40,10 @@ extern "C" {
 extern int sda_m7030;
 void Activities_StartCircleTarget(ActivitySlot *anim, int clip, const V4 *slot, f32 speed, f32 blend);
 void Face__4WalkFP9CharacterPC2V3if(void *mgr, Character *b, V4 *at, int mode, f32 radius);
-bool SteeringHelper_walk_to_goal(Seek *o, u8 quiet);
+bool SteeringHelper_walk_to_goal(SteeringHelper *o, u8 quiet);
 }
 
-static inline u8 should_fire(Seek *o, u8 quiet, int st)
+static inline u8 should_fire(SteeringHelper *o, u8 quiet, int st)
 {
     u8 r = 0;
     if (!quiet && st != o->mode)
@@ -57,21 +57,21 @@ static inline void aim(Character *b, const V4 *at)
     b->flags308.b2 = 1;
 }
 
-static inline u8 locked(Seek *o)
+static inline u8 locked(SteeringHelper *o)
 {
     if (o->b66.b3)
         return 1;
     return o->body->path.has_goal;
 }
 
-static inline u8 released(Seek *o)
+static inline u8 released(SteeringHelper *o)
 {
     if (o->b66.b3)
         return 0;
     return o->body->path.last_point;
 }
 
-bool SteeringHelper_walk_to_goal(Seek *o, u8 quiet)
+bool SteeringHelper_walk_to_goal(SteeringHelper *o, u8 quiet)
 {
     int ok = 1;
     int st = o->body->activity.data.id;

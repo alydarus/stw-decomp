@@ -1,5 +1,5 @@
 /* 801df3cc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act2d_SSSweepSequence_Update; polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * GC 801dd75c uses the same Attack states, target uid check, swing bit and Move
+ * GC 801dd75c uses the same Act2d_SSSweepSequence states, target uid check, swing bit and Move
  * timing (wind +0x32, hold +0x33, length +0x38). See character_generated.h for
  * animation time, id and skeleton. skeleton_generated.h gives 0x184 anim_data entries
  * and identifies the low seven bits at +0x30 as the format.
@@ -7,19 +7,12 @@
  * GC 801df40c..24 uses anim_id directly as an unchecked anim_data index. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-typedef struct Move {
-    char p0[0x30];
-    u8 : 1, format : 7;
-    char p31;
-    u8 wind, hold;
-    char p34[4];
-    f32 length;
-} Move;
 
 typedef struct Skeleton {
     char p0[0xc];
-    Move *anim_data[0x184];
+    AnimClip *anim_data[0x184];
 } Skeleton;
 
 
@@ -28,32 +21,32 @@ typedef struct Tag {
     u16 uid;
 } Tag;
 
-typedef struct Attack {
+typedef struct Act2d_SSSweepSequence {
     ActivityData base; char p10[0x18 - 0x10];
     Tag *target;
     u32 target_id;
     char p20[0x3a - 0x20];
     u8 swing : 1, : 7;
-} Attack;
+} Act2d_SSSweepSequence;
 
 extern "C" {
-void CombatActivity_SetState5(Attack *);
-void CombatActivity_FollowTarget(Attack *);
-void CombatActivity_SetState3(Attack *);
-void CombatActivity_SetState4(Attack *);
-void CombatActivity_PlaySwingSound(Attack *);
-void CombatActivity_StartWeaponTrail(Attack *);
-void Act2d_SSSweepSequence_test_hits(Attack *);
+void CombatActivity_SetState5(Act2d_SSSweepSequence *);
+void CombatActivity_FollowTarget(Act2d_SSSweepSequence *);
+void CombatActivity_SetState3(Act2d_SSSweepSequence *);
+void CombatActivity_SetState4(Act2d_SSSweepSequence *);
+void CombatActivity_PlaySwingSound(Act2d_SSSweepSequence *);
+void CombatActivity_StartWeaponTrail(Act2d_SSSweepSequence *);
+void Act2d_SSSweepSequence_test_hits(Act2d_SSSweepSequence *);
 }
 
-static inline Move *cur_move(Character *owner)
+static inline AnimClip *cur_move(Character *owner)
 {
     return owner->anim.skeleton->anim_data[owner->anim.clip_id];
 }
 
-extern "C" void Act2d_SSSweepSequence_Update(Attack *attack)
+extern "C" void Act2d_SSSweepSequence_Update(Act2d_SSSweepSequence *attack)
 {
-    Move *move;
+    AnimClip *move;
     Character *owner;
 
     if (attack->target && attack->target_id != attack->target->uid) {
@@ -68,25 +61,25 @@ extern "C" void Act2d_SSSweepSequence_Update(Attack *attack)
         if (attack->swing) {
             CombatActivity_FollowTarget(attack);
         }
-        if (move->format == 1 && attack->base.owner->anim.time >= 0.05f * (f32)move->wind) {
+        if (move->meta.impact.type == 1 && attack->base.owner->anim.time >= 0.05f * (f32)move->meta.impact.start_pain) {
             CombatActivity_SetState3(attack);
             CombatActivity_PlaySwingSound(attack);
         }
         break;
     case 3:
-        if (move->format == 1) {
+        if (move->meta.impact.type == 1) {
             if (attack->swing && attack->base.flags.half.f6 == 3) {
                 CombatActivity_FollowTarget(attack);
             }
             Act2d_SSSweepSequence_test_hits(attack);
-            if (attack->base.owner->anim.time >= move->length) {
+            if (attack->base.owner->anim.time >= move->meta.impact.impact_time) {
                 CombatActivity_SetState4(attack);
             }
         }
         break;
     case 4:
-        if (move->format == 1) {
-            if (owner->anim.time >= 0.05f * (f32)move->hold) {
+        if (move->meta.impact.type == 1) {
+            if (owner->anim.time >= 0.05f * (f32)move->meta.impact.end_pain) {
                 CombatActivity_SetState5(attack);
             }
             Act2d_SSSweepSequence_test_hits(attack);

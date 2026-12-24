@@ -3,6 +3,7 @@
    resume_wait (80024138). */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* 80024138: chase / attack-chain update of an activity. While the owner's x235.a5 flag is set it runs at the target
    (velocity = flat unit vector to the target * 7), and near the end of the current animation (x194 + 2 < frame count)
@@ -47,8 +48,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct V4 { f32 x, y, z, w; };
-struct An { char p[0xc]; u16 xc; };
-struct Tb { char p[0xc]; An *arr[0x100]; };
+struct Tb { char p[0xc]; AnimClip *anim_data[0x100]; };
 struct S310 { char p[0x2c]; f32 attack_speed; };
 struct K { char p[4]; f32 x4; char p8[8]; };
 extern "C" {
@@ -92,7 +92,7 @@ struct Own {
         MatrixBlock_StartClip(anim, anim);
     }
 };
-static inline An *canim(const Own *o) { return o->skeleton->arr[o->anim_id]; }
+static inline AnimClip *canim(const Own *o) { return o->skeleton->anim_data[o->anim_id]; }
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline void Diff(V4 *d, Own *a, Own *b) { set3(d, a->x - b->x, a->y - b->y, a->z - b->z); }
 struct T { F8 f0; char p1[3]; Own *owner; char p8[0x3c - 8]; f32 resume_time; f32 resume_wait; int resume_anim; F8 resume_flags;
@@ -160,8 +160,8 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
     o = t->owner;
     if (o->flags235.a5) {
         if (!t->resume_flags.a0) {
-            An *a = canim(o);
-            if (o->anim_frame + 2 < a->xc) {
+            AnimClip *a = canim(o);
+            if (o->anim_frame + 2 < a->frame_count) {
                 t->resume_anim = o->anim_id;
                 t->resume_flags.a0 = 1;
                 t->resume_time = t->owner->anim_time;
@@ -175,7 +175,7 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
                     me->Start(st, 0.0f, me->stats->attack_speed, 2);
                 } else {
                     me = t->owner;
-                    if (me->anim_frame < a->xc - 2) {
+                    if (me->anim_frame < a->frame_count - 2) {
                         me->Start(st, t->resume_time - 0.1f, me->stats->attack_speed, 2);
                     } else {
                         f32 time = t->resume_time - 0.1f;

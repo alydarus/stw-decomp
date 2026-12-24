@@ -12,7 +12,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 typedef AnimClip T;
 typedef struct O { ActivityData base; char p10[0x18 - 0x10]; Character *victim; char p1c[0x40 - 0x1c]; int fire; char p44[4]; u8 light; char p49[0x51 - 0x49]; u8 thrown; } O;
 extern M44 D_80454bc0;
@@ -46,7 +46,7 @@ static inline M44 *getm(Character *q, int v) {
 static inline void body(Character *e, M44 *m) {
     int v;
     T *t = (T *)e->anim.skeleton->anim_data[e->anim.clip_id];
-    if (t->type == 1) v = t->weapon;
+    if (t->meta.impact.type == 1) v = t->meta.impact.weapon;
     else v = 0x3c;
     if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
     else WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));

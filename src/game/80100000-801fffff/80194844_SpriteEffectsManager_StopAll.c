@@ -4,11 +4,11 @@
    second handler, then SpriteEffectsManager_RemoveDebugTexts(w) and the float at +0x0 is reset to 0.0f (.sdata2 checked). */
 #include "match/ctx.h"
 
-typedef struct World {
+typedef struct SpriteEffectsManager {
     f32 x0;
     char p4[0x1f50 - 4];
     void *sys[28];
-} World;
+} SpriteEffectsManager;
 
 void SampledEffectPool_StopAll(void *s);
 void FreeAll__10SpritePoolFv(void *s);
@@ -38,9 +38,9 @@ void AresFirePool_StopAll(void *s);
 void CharacterFirePool_StopAll(void *s);
 void StopAll__13HydrafirePoolFv(void *s);
 void LadonDecayPool_StopAll(void *s);
-void SpriteEffectsManager_RemoveDebugTexts(World *w);
+void SpriteEffectsManager_RemoveDebugTexts(SpriteEffectsManager *w);
 
-void SpriteEffectsManager_StopAll(World *w)
+void SpriteEffectsManager_StopAll(SpriteEffectsManager *w)
 {
     if (w->sys[0]) {
         SampledEffectPool_StopAll(w->sys[0]);

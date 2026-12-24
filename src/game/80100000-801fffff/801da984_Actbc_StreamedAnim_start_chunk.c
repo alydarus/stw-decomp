@@ -11,7 +11,7 @@ typedef struct Trk { u8 *buf; u32 cnt; } Trk;
 typedef struct Anim { u32 n; Trk *trk; } Anim;
 typedef struct Pth { V4 *keys; V3 *pos; f32 duration; u16 frames; u16 flag; f32 distance; f32 move_x, move_y, move_z; } Pth;
 typedef struct Skeleton { char pad[0x620]; u32 *streamed; } Skeleton;
-typedef struct Self { ActivityData base; int idx; char p14[4]; u8 *data; } Self;
+typedef struct Actbc_StreamedAnim { ActivityData base; int idx; char p14[4]; u8 *data; } Actbc_StreamedAnim;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 enum { CUTSCENE_CLIP = 0x180 };    /* 801da5ec starts clip 0x180 + idx on the owner */
@@ -20,7 +20,7 @@ extern char __ct__4QuatFv[];
 extern Pth **sda13_m7790;
 extern const float sda2_m4bf0;
 void memset(void *, int, int);
-void SetMoveGoal__8ActivityFRC4Vec4(Self *, V3 *);
+void SetMoveGoal__8ActivityFRC4Vec4(Actbc_StreamedAnim *, V3 *);
 int BattleTable_FindAnimFile(u32, int);
 void Character_SnapToGround(Character *, V3 *, int);
 void __construct_array(void *, void *, void *, int, int);
@@ -88,7 +88,7 @@ static const char *const pre_[] = {
 "File %s at its end.\n"
 };
 
-void Actbc_StreamedAnim_start_chunk(Self *self)
+void Actbc_StreamedAnim_start_chunk(Actbc_StreamedAnim *self)
 {
     Anim *a;
     int n;

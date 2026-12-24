@@ -15,22 +15,16 @@
 /* Independent review (GPT-6.2 Astra): 802029a8..802029b4 indexes eight Character pointers at +8; 80202d28..80202d44 wraps the byte at +0x28 at eight. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 typedef struct BoneMtx { f32 m[3][4]; f32 pad30[4]; } BoneMtx;
 
-typedef struct AnimData {
-    u8 pad0[0x30];
-    u8 x30_80 : 1;
-    u8 format : 7;
-    u8 pad31[0x3c - 0x31];
-    s8 weapon;
-} AnimData;
 
 typedef struct Skeleton {
     u8 pad0[4];
     s32 bone_count;
     u8 pad8[4];
-    AnimData *anim_data[0x184];
+    AnimClip *anim_data[0x184];
     u8 pad61c[0x624 - 0x61c];
     u8 bone_map[0x23];
 } Skeleton;
@@ -101,11 +95,11 @@ static inline BoneMtx *BoneMatrix(Character *c, int bone)
 
 static inline void WeaponPoints(Character *c, V4 *out)
 {
-    AnimData *a = c->anim.skeleton->anim_data[c->anim.clip_id];
+    AnimClip *a = c->anim.skeleton->anim_data[c->anim.clip_id];
     s32 kind;
 
-    if (a->format == 1)
-        kind = a->weapon;
+    if (a->meta.impact.type == 1)
+        kind = a->meta.impact.weapon;
     else
         kind = 0x3c;
     if (kind == 0x3c)

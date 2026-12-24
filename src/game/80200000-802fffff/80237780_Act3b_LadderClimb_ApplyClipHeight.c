@@ -14,13 +14,13 @@ float Act3b_LadderClimb_ApplyClipHeight(ActivityData *o, u8 f) {
     if (o->owner->anim.clip_id == 0 || Act3b_LadderClimb_IsIdle(o)) return v.y;
     {
         struct Skeleton *a;
-        LadderClip *s;
+        AnimClip *s;
         Character *e;
         e = o->owner;
         a = e->anim.skeleton;
-        s = (LadderClip *)a->anim_data[e->anim.clip_id];
+        s = (AnimClip *)a->anim_data[e->anim.clip_id];
         if (f) {
-            v.y += s->rise * e->anim.scale;
+            v.y += s->travel.y * e->anim.scale;
         } else {
             v.y += e->anim.scale * (s->root[a->file_count * (e->anim.frame + 1)].y - s->root[a->file_count].y);
         }

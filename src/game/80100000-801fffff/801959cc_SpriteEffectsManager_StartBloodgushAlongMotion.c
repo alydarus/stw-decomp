@@ -8,11 +8,11 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } RGB;
 typedef struct { char p[0x44]; } S;
 typedef struct { int a, b, c; } R3;
-typedef struct { char p[0x1f90]; void *bloodgush; } EffectTable;
+typedef struct { char p[0x1f90]; void *bloodgush; } SpriteEffectsManager;
 
 extern S *__ct__4PartFP9CharacterissifiRC2V4RC5ColorUcUciiii(S *, void *, int, u16, u16, int, float, int, V4 *, RGB, u8, u8, int, int, int, int);
 extern void spawn__15BloodgushEffectFPv(R3 *, void *, S *);
-void SpriteEffectsManager_StartBloodgushAlongMotion(EffectTable *o, void *a, int b, V4 *c, short d, RGB h, u8 e, u8 f) {
+void SpriteEffectsManager_StartBloodgushAlongMotion(SpriteEffectsManager *o, void *a, int b, V4 *c, short d, RGB h, u8 e, u8 f) {
     S s;
     R3 res;
     if (o->bloodgush == 0) return;

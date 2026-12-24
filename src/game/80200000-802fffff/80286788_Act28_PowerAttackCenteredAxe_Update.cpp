@@ -7,7 +7,8 @@
 #include "include/game_enums.h"
 #include "match/G1/pool_8030f148.h"
 #include "match/G1/ringm_b.h"
-struct Msgs {
+#include "match/anim_clip.h"
+struct MsgRing {
     struct Slot slot[10];
     u32 pending;
     u8 pad[9];
@@ -54,7 +55,7 @@ struct Msgs {
         return alloc(type);
     }
 };
-struct Mgr { u8 on; char p1[7]; Msgs m; };
+struct Mgr { u8 on; char p1[7]; MsgRing m; };
 struct F8 {
     u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1;
 };
@@ -68,13 +69,9 @@ struct C0 {
     char p[0x1d];
     u8 b1d;
 };
-struct E {
-    u8 pad[0x38];
-    f32 v38;
-};
 struct TB {
     char pad[0xc];
-    E *anim_data[0x184];
+    AnimClip *anim_data[0x184];
 };
 struct VV {
     virtual void v0();
@@ -211,8 +208,8 @@ extern "C" {
     void SoundEvents_PlayOnCharacter(void *, int, O *);
     void Ares_FlareEffect0(void *, int);
 }
-static inline E *curAnim(O *o) {
-    E *clip = o->skeleton->anim_data[o->anim_id];
+static inline AnimClip *curAnim(O *o) {
+    AnimClip *clip = o->skeleton->anim_data[o->anim_id];
     return clip;
 }
 static inline V3 *getPos(O *o) {
@@ -281,7 +278,7 @@ static inline void msg(T *t) {
 }
 extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
     O *o;
-    E *e;
+    AnimClip *e;
     o = t->o;
     e = curAnim(o);
     o->f30c.a0 = 1;
@@ -294,7 +291,7 @@ extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
         if (t->victim) {
             if (grab(t)) lim = sda13_m7528;
         }
-        if (t->o->anim_time >= e->v38 - lim) {
+        if (t->o->anim_time >= e->meta.impact.impact_time - lim) {
             t->f = 1;
             PowerState_spend_rage(t->o->power, 100);
             if (t->victim) {
@@ -376,8 +373,8 @@ extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Msgs, AT(Msgs, slot, Shared_MsgRing, slot) && AT(Msgs, pending, Shared_MsgRing, posted_types) && AT(Msgs, live, Shared_MsgRing, live) &&
-    AT(Msgs, write, Shared_MsgRing, write) && sizeof(Msgs) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(MsgRing, AT(MsgRing, slot, Shared_MsgRing, slot) && AT(MsgRing, pending, Shared_MsgRing, posted_types) && AT(MsgRing, live, Shared_MsgRing, live) &&
+    AT(MsgRing, write, Shared_MsgRing, write) && sizeof(MsgRing) == sizeof(Shared_MsgRing));
 SAME_LAYOUT(Mgr, AT(Mgr, on, Shared_CombatManager, active) && AT(Mgr, m, Shared_CombatManager, ring));
 SAME_LAYOUT(Tm, AT(Tm, d, Shared_AnimPlayer, rows));
 SAME_LAYOUT(Act, AT(Act, f0, Shared_ActivityData, flags) && AT(Act, f1, Shared_ActivityData, flags.byte.lo));

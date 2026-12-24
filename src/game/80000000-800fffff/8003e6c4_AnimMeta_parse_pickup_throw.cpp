@@ -1560,9 +1560,7 @@ static const char *const pre_[] = {
 };
 
 typedef unsigned char u8;
-struct BF30 { u8 f7 : 1; u8 v : 7; };
-struct BF3e { u8 f7 : 1; u8 pad : 7; };
-struct Anim { char pad[0x30]; BF30 f30; char p31; u8 a32; u8 a33; char pad34[0x3e - 0x34]; BF3e f3e; };
+#include "match/anim_clip.h"
 extern "C" {
 char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
@@ -1570,16 +1568,16 @@ int sscanf(const char *, const char *, ...);
 }
 static char sPickup[] = "PICKUP ";
 static char sThrow[] = "THROW ";
-extern "C" void fn_8003e6c4(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+extern "C" void fn_8003e6c4(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int v;
-    a->f30.f7 = 1;
-    a->f30.v = 1;
-    a->f3e.f7 = 0;
+    a->meta.pickup.busy = 1;
+    a->meta.pickup.type = 1;
+    a->meta.impact.z_was_negative = 0;
     char *p = fn_802cd05c(text, sPickup);
     sscanf(p + strlen(sPickup), "%d", &v);
-    a->a32 = --v;
+    a->meta.pickup.pickup = --v;
     p = fn_802cd05c(text, sThrow);
     sscanf(p + strlen(sThrow), "%d", &v);
-    a->a33 = --v;
-    a->f30.f7 = 0;
+    a->meta.pickup.throw_frame = --v;
+    a->meta.pickup.busy = 0;
 }

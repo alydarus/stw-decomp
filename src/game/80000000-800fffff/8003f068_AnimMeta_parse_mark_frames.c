@@ -1,6 +1,7 @@
 /* AnimMeta_parse_mark_frames @ 8003f068  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* 8003cc60 (anim_db.cpp) finds "ANIM_METADATA_MARK_FRAMES" in the metadata text of a .ANM file and calls this. */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 /* Reads the MARKER frames of an animation's metadata text, sorts them by frame and stores them.
    UNSET READ, as in the DOL: the sort compares the last mark with the entry after it, found[count], which was never
    written (lwz r4,8(r3) at 0x8003f1ac; the bound at 0x8003f1dc only tests k < count).
@@ -11,13 +12,6 @@ typedef unsigned int u32;
 typedef struct Key { char *name; u32 marker; } Key;
 typedef struct KeyTable { Key key[6]; } KeyTable;
 typedef struct Mark { u32 frame; u32 marker; } Mark;
-typedef struct Metadata {
-    char p0[0x30];
-    struct { u16 frame; u16 marker; } mark[10];
-    u8 busy : 1, type : 7;
-    char p59[3];
-    u32 markCount;
-} Metadata;
 extern const KeyTable D_802e04c0;    /* "FRAME ", "MARKER_1 " .. "MARKER_5 " */
 extern char *fn_802cd05c(const char *, const char *);    /* strstr */
 extern int strlen(const char *);                    /* strlen */
@@ -1596,7 +1590,7 @@ static inline u8 NextNumber(char **text, const char *key, u32 *value) {
     }
     return 0;
 }
-void AnimMeta_parse_mark_frames(Metadata *m, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+void AnimMeta_parse_mark_frames(AnimClip *m, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     Key *key;
     KeyTable keys;
     Mark found[11];
@@ -1604,9 +1598,9 @@ void AnimMeta_parse_mark_frames(Metadata *m, char *text, int index) {    /* inde
     u32 count;
     u32 i;
     u32 k;
-    m->busy = 1;
-    m->type = 5;
-    m->markCount = 0;
+    m->meta.marks.busy = 1;
+    m->meta.marks.type = 5;
+    m->meta.marks.count = 0;
     keys = D_802e04c0;
     count = 0;
     for (i = 0; i < 6; i++) {
@@ -1641,9 +1635,9 @@ void AnimMeta_parse_mark_frames(Metadata *m, char *text, int index) {    /* inde
     for (k = 0; k < count; k++) {
         u32 frame = found[k].frame;
         u32 marker = found[k].marker;
-        m->mark[m->markCount].frame = frame;
-        m->mark[m->markCount].marker = marker;
-        m->markCount++;
+        m->meta.marks.mark[m->meta.marks.count].frame = frame;
+        m->meta.marks.mark[m->meta.marks.count].marker = marker;
+        m->meta.marks.count++;
     }
-    m->busy = 0;
+    m->meta.marks.busy = 0;
 }

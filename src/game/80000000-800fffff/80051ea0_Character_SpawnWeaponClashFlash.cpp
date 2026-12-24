@@ -20,15 +20,15 @@
 /* Field names: character_generated.h; bone_map (skeleton_generated.h); weapon (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 extern "C" {
 
-typedef struct { char p0[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 weapon; } A_40;
 typedef struct Skeleton {
     char p0[4];
     int x4;
     char p8[4];
-    A_40 *xc[0x184];
+    AnimClip *anim_data[0x184];
     char p61c[8];
     u8 bone_map[0x23];
 } Skeleton;
@@ -56,11 +56,11 @@ static inline M44 *mtx_80051ea0(Character *q, int n)
 static inline void w_80051ea0(Character *e)
 {
     V4 pts[4];
-    A_40 *t;
+    AnimClip *t;
     int v;
 
-    t = e->anim.skeleton->xc[e->anim.clip_id];
-    if (t->lo == 1) v = t->weapon;
+    t = e->anim.skeleton->anim_data[e->anim.clip_id];
+    if (t->meta.impact.type == 1) v = t->meta.impact.weapon;
     else v = 0x3c;
     if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, pts, mtx_80051ea0(e, D_80351b98[e->weapon_kind]));
     else WeaponVolume_world_points(&e->weapon_kind, v, pts, mtx_80051ea0(e, D_80351b98[v]));

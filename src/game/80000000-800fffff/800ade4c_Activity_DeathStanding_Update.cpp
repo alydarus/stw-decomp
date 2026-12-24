@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 #include "match/G3/act.h"
-struct Clip { char p[8]; float duration; };
-struct ClipTable { int p0[3]; Clip *clips[1]; };    /* Skeleton anim_data (skeleton_generated.h) */
+#include "match/anim_clip.h"
+struct ClipTable { int p0[3]; AnimClip *anim_data[1]; };    /* Skeleton anim_data (skeleton_generated.h) */
 extern "C" void fn_8004ab74(Character *, Character *);
 struct Activity_DeathStanding : Activity {
     virtual ~Activity_DeathStanding();
@@ -16,8 +16,8 @@ void Activity_DeathStanding::Update() {
         Character *o = owner;
         int state = o->anim.clip_id;
         ClipTable *table = (ClipTable *)((char *)o->anim.skeleton);
-        Clip *clip = table->clips[state];
-        float t = (clip->duration - o->anim.time) / o->anim.speed;
+        AnimClip *clip = table->anim_data[state];
+        float t = (clip->length - o->anim.time) / o->anim.speed;
         if (t <= 1.0f) {
             f11.b0 = 1;
             fn_8004ab74(owner, owner);

@@ -27,13 +27,13 @@ class ImpactPool {
 public:
     void Add(void *slot, const ImpactConfig &light);    /* 0x8019d66c */
 };
-struct Actor {
+struct SpriteEffectsManager {
     char p0[0x1f6c];
     ImpactPool *lights;
 };
 static const Color lightColor = { 0x35, 0x2c, 0x1a };
 static const Shape lightShape = { { 0, 8, 0, 8, 0, 0, 0, 0 } };
-extern "C" void SpriteEffectsManager_StartImpactZombieRise_b(Actor *actor, void *slot, const Vec4 *place) {
+extern "C" void SpriteEffectsManager_StartImpactZombieRise_b(SpriteEffectsManager *actor, void *slot, const Vec4 *place) {
     ImpactPool *lights = actor->lights;
     if (lights) {
         lights->Add(slot, ImpactConfig(Color(lightColor), lightShape, 1, *place, 0.1f, 0.5f, 1.0f));

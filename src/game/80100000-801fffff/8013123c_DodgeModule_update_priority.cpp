@@ -1,5 +1,5 @@
 /* 8013123c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DodgeModule_update_priority; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 80130c50 and 80130bd8 give the Counter timer, target, flags, deadline,
+/* GC 80130c50 and 80130bd8 give the DodgeModule timer, target, flags, deadline,
  * cooldown and kind. GC 8012e348 and 8012e49c compare Character +0x343 with
  * BattleStats.max_muller_count. GC 80131018 saves this count at +0x4d for
  * 8013123c. See w6_types.h for activity, state30c and Health.attack_state. */
@@ -22,7 +22,7 @@ struct CharacterFns : Character {
     }
 };
 /* the module of 801305b8 */
-struct Counter {
+struct DodgeModule {
     char p0[0x28];
     CombatManager *manager;
     Character *owner;
@@ -38,11 +38,11 @@ struct Counter {
 };
 extern "C" {
 extern Clock D_80360434;
-u8 DodgeModule_is_attacker_in_range(Counter *);    /* is the target near enough? */
-void DodgeModule_end_dodge(Counter *, int);
-void DodgeModule_update_priority(Counter *m);
+u8 DodgeModule_is_attacker_in_range(DodgeModule *);    /* is the target near enough? */
+void DodgeModule_end_dodge(DodgeModule *, int);
+void DodgeModule_update_priority(DodgeModule *m);
 }
-void DodgeModule_update_priority(Counter *m) {
+void DodgeModule_update_priority(DodgeModule *m) {
     u8 active = m->flags.b1;
     if (!active && m->savedHitCount < m->owner->health.hit_count) {
         DodgeModule_end_dodge(m, 0);

@@ -14,9 +14,9 @@ typedef struct {
     char p10[0x10];
     Character *source;
     Character *target;
-} Throw;
+} MissileVolley;
 
-void MissileVolley_stop(Throw *effect) {
+void MissileVolley_stop(MissileVolley *effect) {
     effect->count = 0;
     effect->timer = -1.0f;
     effect->source = 0;

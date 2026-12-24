@@ -44,27 +44,20 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 
 
-struct AnimBlock {
-    char p0[4];
-    f32 float04;
-};
 
-struct AnimData {
-    char p0[4];
-    AnimBlock *block04;
-};
 
 struct Skeleton {
     char p0[4];
     int bone_count;
     char p8[4];
-    AnimData *anim_data[ANIM_ID_COUNT];
+    AnimClip *anim_data[ANIM_ID_COUNT];
     char p61c[8];
     u8 bone_map[0x23];
 
-    AnimData *entry(AnimId id) const { return anim_data[id]; }
+    AnimClip *entry(AnimId id) const { return anim_data[id]; }
 };
 
 
@@ -252,7 +245,7 @@ extern "C" void Start__20Activity_ImpactInAirFPC2V4P9CharacterPC2V4iii(Act_800ae
             a->word14 = 1;
             step = 1;
             ground = a->owner->pos;
-            ground.y -= a->owner->anim.skeleton->entry((AnimId)(a->first_anim + step))->block04->float04;
+            ground.y -= a->owner->anim.skeleton->entry((AnimId)(a->first_anim + step))->root->y;
             SetMoveGoal__8ActivityFRC4Vec4(a, &ground);
             frames = 0;
         } else {

@@ -15,14 +15,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Motion {
-    char p0[0x32];
-    u8 strikeFrame;
-    u8 endFrame;
-    char p34[4];
-    float length;
-};
-struct Skeleton { char p0[0xc]; Motion *motion[1]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
 struct PowerState { char p0[0x1d]; u8 guard; };
 /* the one that strikes */
 /* functions of this file on the shared Character */
@@ -36,8 +30,8 @@ struct Fighter : Character {
         anim.flags.b0 = loop;
         MatrixBlock_StartClip(&anim, &anim);
     }
-    Motion *Current() {
-        Motion *m = anim.skeleton->motion[anim.clip_id];
+    AnimClip *Current() {
+        AnimClip *m = anim.skeleton->anim_data[anim.clip_id];
         return m;
     }
 };
@@ -47,7 +41,7 @@ struct CharacterCalls {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual u8 v44();
 };
 /* a strike that holds on to its victim for a while */
-struct Strike {
+struct Act27_PowerAttackCentered {
     ActivityData base; char p10[0x18 - 0x10];
     Character *victim;
     u32 victimId;
@@ -62,26 +56,26 @@ struct Strike {
 struct Clock { float now, step; char p8[8]; };
 extern Clock D_80360434;
 extern "C" {
-void CombatActivity_SetState5(Strike *);
-void CombatActivity_FollowTarget(Strike *);
-void CombatActivity_SetState3(Strike *);
-void CombatActivity_SetState4(Strike *);
-u8 Act27_PowerAttackCentered_HitsVictim(Strike *);
+void CombatActivity_SetState5(Act27_PowerAttackCentered *);
+void CombatActivity_FollowTarget(Act27_PowerAttackCentered *);
+void CombatActivity_SetState3(Act27_PowerAttackCentered *);
+void CombatActivity_SetState4(Act27_PowerAttackCentered *);
+u8 Act27_PowerAttackCentered_HitsVictim(Act27_PowerAttackCentered *);
 u8 PowerState_is_rage_full(PowerState *);
 u8 PlayerProgress_IsWeaponEnabled(void *, int);
-u8 PowerAttackCentered_CheckVictimResists(Strike *, float *, u8 *);
+u8 PowerAttackCentered_CheckVictimResists(Act27_PowerAttackCentered *, float *, u8 *);
 void Activities_StartFrazzledByPower(Bits8 *, Character *, float);
 void Activities_StartPowerAttackResist(Bits8 *, Character *, float);
-void Act27_PowerAttackCentered_StartHoldEffects(Strike *);
+void Act27_PowerAttackCentered_StartHoldEffects(Act27_PowerAttackCentered *);
 void PowerState_spend_rage(PowerState *, int);
 void Character_TakePowerAttackHit(Character *, Character *);
-void Act27_PowerAttackCentered_EndHold(Strike *);
-void Act27_PowerAttackCentered_UpdateHoldEffects(Strike *);
-void Act27_PowerAttackCentered_Update(Strike *s);
+void Act27_PowerAttackCentered_EndHold(Act27_PowerAttackCentered *);
+void Act27_PowerAttackCentered_UpdateHoldEffects(Act27_PowerAttackCentered *);
+void Act27_PowerAttackCentered_Update(Act27_PowerAttackCentered *s);
 }
 static inline float Squared(float v) { return v * v; }
 /* the victim may be gone and its place taken by another */
-static inline u8 HasVictim(Strike *s) {
+static inline u8 HasVictim(Act27_PowerAttackCentered *s) {
     if (!s->victim) return 0;
     if (s->victimId != s->victim->uid) {
         s->victim = 0;
@@ -93,7 +87,7 @@ static inline u8 HasVictim(Strike *s) {
 struct HitTest {
     u8 hits;
     /* with its power running the victim is only hit when PlayerProgress_IsWeaponEnabled allows it */
-    void WithPower(Strike *s) {
+    void WithPower(Act27_PowerAttackCentered *s) {
         u8 guards;
         Character *v;
         u8 open;
@@ -105,7 +99,7 @@ struct HitTest {
         if (guards && PowerState_is_rage_full(v->power)) open = 1;
         if (open && PlayerProgress_IsWeaponEnabled(((void *)s->victim->progress), s->victim->weapon_kind)) hits = 1;
     }
-    void Plain(Strike *s) {
+    void Plain(Act27_PowerAttackCentered *s) {
         hits = 1;
         Character *v = s->victim;
         if (!v->flags5d0.b2) {
@@ -122,8 +116,8 @@ static inline void EndActivity(Character *v) {
     v->activity.data.flags.half.f11 = 1;
 }
 /* one step of the strike */
-void Act27_PowerAttackCentered_Update(Strike *s) {
-    Motion *motion;
+void Act27_PowerAttackCentered_Update(Act27_PowerAttackCentered *s) {
+    AnimClip *motion;
     Character *f;
     if (!HasVictim(s)) s->follow_flags.b0 = 0;
     if (s->follow_flags.b0) {
@@ -154,11 +148,11 @@ void Act27_PowerAttackCentered_Update(Strike *s) {
     switch (s->base.flags.half.f6) {
     case 2:
         if (s->follow_flags.b0) CombatActivity_FollowTarget(s);
-        if (s->base.owner->anim.time >= (float)motion->strikeFrame * 0.05f) CombatActivity_SetState3(s);
+        if (s->base.owner->anim.time >= (float)motion->meta.impact.start_pain * 0.05f) CombatActivity_SetState3(s);
         break;
     case 3:
         if (s->follow_flags.b0 && s->base.flags.half.f6 == 3) CombatActivity_FollowTarget(s);
-        if (s->base.owner->anim.time >= motion->length) {
+        if (s->base.owner->anim.time >= motion->meta.impact.impact_time) {
             if (Act27_PowerAttackCentered_HitsVictim(s)) {
                 CombatActivity_SetState4(s);
                 if (s->victim) {
@@ -190,7 +184,7 @@ void Act27_PowerAttackCentered_Update(Strike *s) {
         }
         break;
     case 4:
-        if (f->anim.time >= 0.05f * (float)motion->endFrame) {
+        if (f->anim.time >= 0.05f * (float)motion->meta.impact.end_pain) {
             f->flags5d0.b7 = f->flags5d0.b5 = f->flags5d0.b6 = 0;
             CombatActivity_SetState5(s);
         }

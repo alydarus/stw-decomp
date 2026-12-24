@@ -1,6 +1,6 @@
 /* SteeringHelper_update_look @ 8013622c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
    AI-generated. Clean rewrite of the catalogued source (36 padding virtuals and raw offsets removed).
-   Follow/turn step: marks +0x65 bit 0x02, clears the manager flag, and while the character's mover (+0x24c) has
+   SteeringHelper/turn step: marks +0x65 bit 0x02, clears the manager flag, and while the character's mover (+0x24c) has
    bit 0x20 or 0x40 set it steers toward the target's position, the entity slot +0x98 (shared header
    entity_iface_803145bc.h, PR #69 block: base returns 0, the Character override returns this + 0x14).
    Then the timer at +0x80 counts down by the manager's frame_time; at zero it drops the target and restarts the mover.
@@ -70,7 +70,7 @@ struct Navigator {
     char p3d[0x54 - 0x3d];
     FollowPoint targetPos;
 };
-struct Follow {
+struct SteeringHelper {
     char p0[0x24];
     Chr *chr;
     CombatManager *manager;
@@ -91,7 +91,7 @@ struct Follow {
 
 }
 
-extern "C" void SteeringHelper_update_look(Follow *f) {
+extern "C" void SteeringHelper_update_look(SteeringHelper *f) {
     f->f65.b02 = 1;
     f->manager->f128.b80 = 0;
     if (f->chr->moving()) {

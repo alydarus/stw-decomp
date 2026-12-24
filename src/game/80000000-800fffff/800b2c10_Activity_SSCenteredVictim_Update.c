@@ -12,8 +12,8 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-typedef struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x3c - 0x31]; s8 weapon; } AnimData;
 typedef struct Hold {
     ActivityData activity;
     u8 done;
@@ -73,8 +73,8 @@ void Activity_SSCenteredVictim_Update(Hold *h)
     case 1: {
         V4 points[4];
         Character *t = h->target;
-        AnimData *ad = h->target->anim.skeleton->anim_data[h->target->anim.clip_id];
-        int anim = ad->format == 1 ? ad->weapon : 0x3c;
+        AnimClip *ad = h->target->anim.skeleton->anim_data[h->target->anim.clip_id];
+        int anim = ad->meta.impact.type == 1 ? ad->meta.impact.weapon : 0x3c;
         if (anim == 0x3c)
             WeaponVolume_world_points_single(&h->target->weapon_kind, points, bone_mtx(h->target, D_80351b98[t->weapon_kind]));
         else

@@ -35,8 +35,8 @@ static inline Mtx44 *bone_mtx(struct Skeleton *sk, Character *c, int v) {
     return &((Mtx44 *)c->anim.bone_matrices)[k];
 }
 struct Bolt { char p0[0x28]; V4 pos; V4 target; char p48[4]; int frames; char p50[4]; };
-struct Swarm { int x0; Character *owner; };
-extern "C" void MedusaHairPattern_PlaceBolts(Swarm *self, f32 *width, Bolt *bolts, u8 count) {
+struct MedusaHairPattern { int x0; Character *owner; };
+extern "C" void MedusaHairPattern_PlaceBolts(MedusaHairPattern *self, f32 *width, Bolt *bolts, u8 count) {
     *width = 0.05f;
     Character *owner = self->owner;
     struct Skeleton *skeleton = owner->anim.skeleton;

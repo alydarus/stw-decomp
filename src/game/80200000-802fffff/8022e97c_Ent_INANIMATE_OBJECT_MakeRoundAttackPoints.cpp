@@ -14,7 +14,7 @@ typedef float f32;
 namespace {
 struct V4 { f32 x, y, z, w; };
 template <class T, int N> struct Arr { T m[N]; T &operator[](unsigned int i) { return m[i]; } };
-struct Ring {
+struct Ent_INANIMATE_OBJECT {
     char p0[0x24];
     f32 cx, cy, cz;
     char p30[0x4c - 0x30];
@@ -28,9 +28,9 @@ struct Ring {
 extern "C" {
 double cos(double);
 double sin(double);
-void Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(Ring *o, f32 r, f32 from, f32 to);
+void Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(Ent_INANIMATE_OBJECT *o, f32 r, f32 from, f32 to);
 }
-void Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(Ring *o, f32 r, f32 from, f32 to)
+void Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(Ent_INANIMATE_OBJECT *o, f32 r, f32 from, f32 to)
 {
     f32 zero;
     f32 step;

@@ -1,8 +1,8 @@
 /* MenuScrollBox_ScrollDown @ 800d3ab8 EXACT GC/2.7 -O4,s -str pool (hand, smA.py); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 800d3568 draws List from first to last using count and pos at +0x20 and +0x30. 800d3a44 scrolls the opposite way. */
+/* GC 800d3568 draws MenuScrollBox from first to last using count and pos at +0x20 and +0x30. 800d3a44 scrolls the opposite way. */
 //CPP
 struct V4 { float x, y, z, w; };
-struct List {
+struct MenuScrollBox {
     virtual void v0(void *);
     virtual void v1();
     char p4[0x20 - 4];
@@ -13,7 +13,7 @@ struct List {
     V4 pos;
 };
 
-extern "C" int MenuScrollBox_ScrollDown(List *list)
+extern "C" int MenuScrollBox_ScrollDown(MenuScrollBox *list)
 {
     if (list->last == list->count)
         return 1;

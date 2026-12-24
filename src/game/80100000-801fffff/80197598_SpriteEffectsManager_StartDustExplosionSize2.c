@@ -7,9 +7,9 @@ struct V4;
 typedef struct {
     char p0[0x1f54];
     void *dust;
-} EffectTable;
+} SpriteEffectsManager;
 void DustEffects_StartExplosionSize2(void *, const struct V4 *pos);
-void SpriteEffectsManager_StartDustExplosionSize2(EffectTable *table, const struct V4 *pos) {
+void SpriteEffectsManager_StartDustExplosionSize2(SpriteEffectsManager *table, const struct V4 *pos) {
     void *pool = table->dust;
     if (pool != 0) DustEffects_StartExplosionSize2(pool, pos);
 }

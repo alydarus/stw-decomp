@@ -14,15 +14,15 @@ struct CharacterFns : Character {
     }
 };
 /* leads one head of the hydra (as in 8014cdb8) */
-struct Guide {
+struct HydraHead {
     char p0[0x20];
     Character *actor;
     char p24[0x5c - 0x24];
     u8 place;
 };
-extern "C" void Ent_ACT_HYDRA_HEAD_set_state(Guide *, int state);
+extern "C" void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *, int state);
 extern "C" void Activities_StartHydraNeckRegrow(ActivitySlot *, u8 place);
-extern "C" void Ent_ACT_HYDRA_HEAD_start_head_regrow(Guide *guide) {
+extern "C" void Ent_ACT_HYDRA_HEAD_start_head_regrow(HydraHead *guide) {
     if (guide->actor) {
         Ent_ACT_HYDRA_HEAD_set_state(guide, 17);
         ((CharacterFns *)guide->actor)->EndActivity();

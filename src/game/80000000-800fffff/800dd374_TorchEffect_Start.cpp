@@ -34,7 +34,7 @@ struct Slot {
 };
 struct Vol { char p0[0x40]; };
 struct Hit { char p0[0x1c]; Vol vol; };
-struct Pickup {
+struct TorchEffect {
     Bank *bank; V3 pos; void *index; Slot *slot; u32 handle; f32 frame; V4 lo; V3 size; char p3c[4]; f32 fade;
 };
 extern "C" {
@@ -43,11 +43,11 @@ extern int sda_m6630;
 int DistanceFade_Update(void *, V3 *, void *);
 void PageTable_AddUse(void *, Slot *);
 int Rng_range(int *, int, int);
-void *TorchEffect_Start(Pickup *o, const V3 *p, f32 scale);
+void *TorchEffect_Start(TorchEffect *o, const V3 *p, f32 scale);
 }
 /* the size word (width << 16 | height) travels in the float w of the vertex row */
 static inline f32 bits(const u32 &v) { return *(const f32 *)&v; }
-void *TorchEffect_Start(Pickup *o, const V3 *p, f32 scale)
+void *TorchEffect_Start(TorchEffect *o, const V3 *p, f32 scale)
 {
     o->pos = *p;
     DistanceFade_Update(&o->fade, &o->pos, &D_803849c8.vol);

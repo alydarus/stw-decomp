@@ -6,22 +6,17 @@
  * reloaded from the vector after every store. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
+#include "match/anim_clip.h"
 
-typedef struct {
-    char p0[4];
-    Vec3 *x4;
-    char p8[0xe - 8];
-    u16 xe;
-} O8003d900;
 
-void AnimClip_SumRootMotion(const O8003d900 *o, Vec3 *out, int from, int to) {
+void AnimClip_SumRootMotion(const AnimClip *o, Vec3 *out, int from, int to) {
     int i;
 
     out->x = 0.0f;
     out->y = 0.0f;
     out->z = 0.0f;
     for (i = from + 1; i <= to; i++) {
-        out->x += o->x4[i * o->xe].x;
-        out->z += o->x4[i * o->xe].z;
+        out->x += o->root[i * o->root_stride].x;
+        out->z += o->root[i * o->root_stride].z;
     }
 }

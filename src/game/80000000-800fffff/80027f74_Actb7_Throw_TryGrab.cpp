@@ -26,12 +26,12 @@
 #include "match/FP/study/fps.h"
 #define INL_NO_SQRT
 #include "include/game/inl_shared.h"
+#include "match/anim_clip.h"
 
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 static inline f32 magXZ2(const V3 &v) { return v.x * v.x + v.z * v.z; }
 struct M44 { f32 m[16]; };
-struct E { char p0[0x20]; f32 offset_x; char p24[0x3c - 0x24]; s8 weapon; };
-struct K { int x0; int x4; int x8; E *xc[0x186]; u8 bone_map[0x23]; };
+struct K { int x0; int x4; int x8; AnimClip *anim_data[0x186]; u8 bone_map[0x23]; };
 struct N {
     char p0[0xa8]; K *skeleton; M44 *bone_matrices; char pb0[4];
     int frame; f32 time; f32 speed; f32 loop_start; f32 loop_duration; int loop_end_frame; int clip_id; B8 flags; char pd1[3];
@@ -101,10 +101,10 @@ static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
 
 extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
 {
-    E *e = s->owner->anim.skeleton->xc[s->owner->anim.clip_id];
+    AnimClip *e = s->owner->anim.skeleton->anim_data[s->owner->anim.clip_id];
     V3 v[4];
-    if (fabsf_ptr(&e->offset_x) > 0.1f) {
-        Actb7_Throw_TurnSideways(s, e->offset_x < 0.0f);
+    if (fabsf_ptr(&e->offset.x) > 0.1f) {
+        Actb7_Throw_TurnSideways(s, e->offset.x < 0.0f);
     } else {
         CombatActivity_FollowTarget(s);
     }
@@ -112,7 +112,7 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
         return;
     }
     {
-        int k = e->weapon;
+        int k = e->meta.impact.weapon;
         WeaponVolume_world_points(&s->owner->weapon_kind, k, v, fn_x22cf0(s->owner, D_80351b98[k])->m);
     }
     if (s->victim->power && Rage_is_active(s->victim->power)) {

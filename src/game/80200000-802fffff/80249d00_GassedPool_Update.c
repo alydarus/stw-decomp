@@ -4,9 +4,9 @@ u8 GassedEffect_Update(void *, int, f32);
 void GassedEffect_ReleaseSprites(void *);
 /* item list with the count at +8 and the item array at +0x10; finished items are released and
    swapped behind the end */
-struct List { char pad0[8]; int count; char padc[4]; void **items; };
+struct GassedPool { char pad0[8]; int count; char padc[4]; void **items; };
 
-void GassedPool_Update(struct List *list, int arg, f32 dt)
+void GassedPool_Update(struct GassedPool *list, int arg, f32 dt)
 {
     int i;
     for (i = 0; i < list->count; i++) {

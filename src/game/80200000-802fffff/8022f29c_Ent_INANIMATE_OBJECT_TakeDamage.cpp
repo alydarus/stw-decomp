@@ -19,47 +19,47 @@ struct Voice {
     virtual void f50(); virtual void f51();
     virtual u8 busy();
 };
-struct Player { char pad[0xc4]; int indoors; };
-struct AmbientSound {
+struct Player { char pad[0xc4]; int char_type; };
+struct Ent_INANIMATE_OBJECT {
     char pad0[0x20];
-    int where;
+    int attackers;
     char pad24[0x34 - 0x24];
-    u32 timeLeft;
+    u32 health;
     char pad38[0x48 - 0x38];
-    u32 length;
+    u32 max_health;
     char pad4c[0x50 - 0x4c];
-    int *cueIds;
-    u32 cueCount;
-    u32 *cueTimes;
+    int *targets;
+    u32 target_count;
+    u32 *breaking;
     char pad5c[0x60 - 0x5c];
-    int loopId;
+    int hit_entity_id;
 };
 
 extern "C" {
 extern char D_8035b330[];
 Voice *EntityManager_get_entity_mapped(void *mixer, int id);
-void EntityManager_trigger(void *mixer, int id, AmbientSound *s);
-void Ent_INANIMATE_OBJECT_Destroy(AmbientSound *s);
+void EntityManager_trigger(void *mixer, int id, Ent_INANIMATE_OBJECT *s);
+void Ent_INANIMATE_OBJECT_Destroy(Ent_INANIMATE_OBJECT *s);
 }
 
-extern "C" void Ent_INANIMATE_OBJECT_TakeDamage(AmbientSound *s, u32 dt, Player *p)
+extern "C" void Ent_INANIMATE_OBJECT_TakeDamage(Ent_INANIMATE_OBJECT *s, u32 damage, Player *p)
 {
     u8 i;
 
-    if (p && ((s->where == 0 && p->indoors != 0) || (s->where == 2 && p->indoors == 0)))
+    if (p && ((s->attackers == 0 && p->char_type != 0) || (s->attackers == 2 && p->char_type == 0)))
         return;
 
-    if (dt < s->timeLeft) {
-        s->timeLeft -= dt;
-        if (!EntityManager_get_entity_mapped(D_8035b330, s->loopId)->busy())
-            EntityManager_trigger(D_8035b330, s->loopId, s);
+    if (damage < s->health) {
+        s->health -= damage;
+        if (!EntityManager_get_entity_mapped(D_8035b330, s->hit_entity_id)->busy())
+            EntityManager_trigger(D_8035b330, s->hit_entity_id, s);
     } else {
         Ent_INANIMATE_OBJECT_Destroy(s);
     }
-    for (i = 0; i < s->cueCount; i++) {
-        if (s->length - s->timeLeft >= s->cueTimes[i]) {
-            EntityManager_trigger(D_8035b330, s->cueIds[i], s);
-            s->cueTimes[i] += s->length;
+    for (i = 0; i < s->target_count; i++) {
+        if (s->max_health - s->health >= s->breaking[i]) {
+            EntityManager_trigger(D_8035b330, s->targets[i], s);
+            s->breaking[i] += s->max_health;
         }
     }
 }

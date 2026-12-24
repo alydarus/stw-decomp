@@ -3,14 +3,14 @@
 /* Character+0x44 is phys_enabled in include/character_generated.h. GC 80040bec tests it before integrating motion. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
-struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
-struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; };
 struct Act1e_Roll : Activity {    /* vtable 0x80311654 */
     virtual void Update();    /* 0x8001254c */
     virtual void AnimEnded();    /* 0x800127b0 */

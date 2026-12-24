@@ -7,6 +7,7 @@
 
 
 #include "match/G2/act3.h"
+#include "match/anim_clip.h"
 typedef float f32;
 extern "C" double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -57,17 +58,7 @@ extern void *g_player;
 extern "C" float fabsf_ptr(float *);
 extern "C" double atan2(double, double);
 extern "C" void clamp_float(f32 *, f32 *, f32 *);
-struct Ent;
-struct Rig { char p0[0xc]; Ent *anims[0x184]; };     /* skeleton_generated.h */
-struct Ent {
-char p[8];
-f32 x8;
-char pc[0x30 - 0xc];
-unsigned char hi : 1, t : 7;
-char x31;
-unsigned char start_frame;
-unsigned char end_frame;
-};
+struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };     /* skeleton_generated.h */
 #define OX(o, off, T) (*(T *)((char *)(o) + (off)))
 struct Act0e_MoveTo : Activity {
     virtual ~Act0e_MoveTo();
@@ -149,19 +140,19 @@ void Act0e_MoveTo::Update() {
             out = 0;
             {
                 Character *o = owner;
-                Ent *e = ((Rig *)((char *)o->anim.skeleton))->anims[o->anim.clip_id];
-                if (e->t == 1) {
-                    f32 a = 0.05f * (f32)e->start_frame;
+                AnimClip *e = ((Rig *)((char *)o->anim.skeleton))->anim_data[o->anim.clip_id];
+                if (e->meta.impact.type == 1) {
+                    f32 a = 0.05f * (f32)e->meta.impact.start_pain;
                     lim = -1.0f;
                     if (o->anim.time >= a) {
                         o->flags233.b6 = 0;
                         {
-                            f32 b = 0.05f * (f32)e->end_frame;
+                            f32 b = 0.05f * (f32)e->meta.impact.end_pain;
                             if (owner->anim.time < b) lim = 3.1415927f / (sda_m8000 * (b - a));
                         }
                     }
                 } else {
-                    lim = 3.1415927f / (sda_m8000 * e->x8);
+                    lim = 3.1415927f / (sda_m8000 * e->length);
                 }
             }
             if (lim > 0.0f) {

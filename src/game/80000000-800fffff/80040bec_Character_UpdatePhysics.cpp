@@ -30,8 +30,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-typedef struct K { char p0[8]; float x8; } K;
-typedef struct Skeleton { char p0[0xc]; K *k[0x184]; } Skeleton;
+#include "match/anim_clip.h"
+typedef struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; } Skeleton;
 struct O;
 /* Activity slot at Character+0x24c (0x80 bytes, include/include/gc_types.h): vptr after the first 0xc bytes.
    Base vtable 0x80311958 = { dtor 80022bbc, 0, 0 }; the Dodge activity 0x8031167c fills slots 1/2 with
@@ -96,8 +96,8 @@ extern "C" void Character_UpdatePhysics(O *o) {
         dt = D_80360434.x4;
         rate = o->anim.speed;
         t = o->anim.time;
-        if (dt * rate + t >= o->anim.skeleton->k[o->anim.clip_id]->x8) {
-            k = D_80360434.x4 - (o->anim.skeleton->k[o->anim.clip_id]->x8 - o->anim.time) / o->anim.speed;
+        if (dt * rate + t >= o->anim.skeleton->anim_data[o->anim.clip_id]->length) {
+            k = D_80360434.x4 - (o->anim.skeleton->anim_data[o->anim.clip_id]->length - o->anim.time) / o->anim.speed;
             if (k < z) {
                 k = z;
             }
@@ -111,7 +111,7 @@ extern "C" void Character_UpdatePhysics(O *o) {
             d.y = 0.0f;
             d.z = 0.0f;
             if (o->f233.b6) {
-                ActorAnimView_GetRootMotion(&o->anim, &d, o->anim.skeleton->k[o->anim.clip_id]->x8);
+                ActorAnimView_GetRootMotion(&o->anim, &d, o->anim.skeleton->anim_data[o->anim.clip_id]->length);
                 tot += d;
             }
             o->activity.AnimEnded();

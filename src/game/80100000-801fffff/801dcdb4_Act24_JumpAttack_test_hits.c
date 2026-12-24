@@ -3,6 +3,7 @@
    skeleton_generated.h; owner and id of the activity as in gc_types.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef struct Mtx
 {
   f32 m[16];
@@ -11,20 +12,12 @@ typedef struct OwnV4
 {
   f32 m[19];
 } OwnV4;
-typedef struct Ent
-{
-  char p[0x30];
-  u8 x30h : 1;
-  u8 x30l : 7;
-  char p31[0xb];
-  s8 x3c;
-} Ent;
 typedef struct Skeleton
 {
   char p0[4];
   int bone_count;
   char p8[4];
-  Ent *anim_data[0x186];
+  AnimClip *anim_data[0x186];
   u8 bone_map[0x24];
 } Skeleton;
 typedef struct S
@@ -78,15 +71,15 @@ void Act24_JumpAttack_test_hits(S *s)
   int w;
   Character *t;
   Character *o = s->base.owner;
-  Ent *e = s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id];
+  AnimClip *e = s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id];
   int bone;
-  if (!(e->x30l == 1))
+  if (!(e->meta.impact.type == 1))
   {
     bone = 0x3c;
   }
   else
   {
-    bone = e->x3c;
+    bone = e->meta.impact.weapon;
   }
   if (bone == 0x3c)
   {

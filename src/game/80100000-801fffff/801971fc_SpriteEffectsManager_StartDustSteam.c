@@ -7,9 +7,9 @@ struct V3;
 typedef struct {
     char p0[0x1f54];
     void *dust;
-} EffectTable;
+} SpriteEffectsManager;
 void fn_800bbf18(void *, const void *a, const struct V3 *b);
-void SpriteEffectsManager_StartDustSteam(EffectTable *table, const void *a, const struct V3 *b) {
+void SpriteEffectsManager_StartDustSteam(SpriteEffectsManager *table, const void *a, const struct V3 *b) {
     void *pool = table->dust;
     if (pool != 0) fn_800bbf18(pool, a, b);
 }

@@ -2,9 +2,9 @@
    In the class table at 0x8031174c. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-typedef struct { char p0[8]; f32 length; } AnimEntry;
-typedef struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; } Skeleton;
+typedef struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; } Skeleton;
 /* fields as in the other activity files (80013e30) */
 typedef struct {
     Bits8 flags;

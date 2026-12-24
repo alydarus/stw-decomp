@@ -6,7 +6,7 @@ typedef float f32;
 struct Character;
 struct HydraPlan { char p0[0x24]; Character *speaker; };
 /* leads one head of the hydra (as in 8014cdb8) */
-struct Guide {
+struct HydraHead {
     char p0[0x20];
     Character *actor;
     char p24[0x58 - 0x24];
@@ -16,8 +16,8 @@ struct Guide {
     int strain_kind;
 };
 extern "C" HydraPlan *HydraHeads_Get();
-extern "C" void Ent_ACT_HYDRA_HEAD_set_state(Guide *, int state);
-extern "C" void Ent_ACT_HYDRA_HEAD_start_strain(Guide *guide, int a) {
+extern "C" void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *, int state);
+extern "C" void Ent_ACT_HYDRA_HEAD_start_strain(HydraHead *guide, int a) {
     if (guide->state == 8 || guide->state == 9 || guide->state == 13 || guide->state == 11) {
         HydraPlan *plan = HydraHeads_Get();
         if (guide->actor != plan->speaker) return;

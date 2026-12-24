@@ -10,12 +10,12 @@ struct VT {
     virtual int v5();
 };
 /* forwards to virtual 4 of the object held at +0x84 */
-struct Holder {
+struct Ent_CHARACTER {
     u8 x0[0x84];
     VT *obj;
 };
 extern "C" {
-void Ent_CHARACTER_Trigger(Holder *arg0) {
+void Ent_CHARACTER_Trigger(Ent_CHARACTER *arg0) {
     VT *temp_r3;
 
     temp_r3 = arg0->obj;

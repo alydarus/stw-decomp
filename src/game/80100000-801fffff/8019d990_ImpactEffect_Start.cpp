@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 
 /* Starts an explosion effect at pos: seven groups of sprite particles (counts in the Config), each with its own
-   sprite range, colour alpha, drag and gravity. The Emitter layout is that of the owner 8019d778, sprite chunks as in
+   sprite range, colour alpha, drag and gravity. The ImpactEffect layout is that of the owner 8019d778, sprite chunks as in
    801a27cc. Class and member names are guesses.
    ORIGINAL READS UNSET VALUE: V4(x, y, z) leaves w unset; the DOL stores the never-written f14 to o->corner.w
    (0x8019db38 stfs f14, 0x3b8(r31)) (fix for PC port: set w = 0 in the constructor). */
@@ -52,7 +52,7 @@ struct Particle {
 extern "C" void PageTable_AddUse(char *, Sprite *);
 struct Texture;
 struct Pool { char p0[0xc]; char chain[4]; };
-struct Emitter {
+struct ImpactEffect {
     f32 spin;
     f32 size;
     f32 life;
@@ -86,7 +86,7 @@ extern "C" {
 extern int sda_m6630;    /* random number generator */
 extern u8 sda_m7ffc;     /* frames per second */
 extern struct { char p[0x1c]; V4 x1c; } D_803849c8;
-void ImpactConfig_copy(Emitter *, const Config *);
+void ImpactConfig_copy(ImpactEffect *, const Config *);
 void DistanceFade_Update(f32 *, V4 *, V4 *);
 void SpriteSheet_GetFrameRect(Texture *, int, Rect *);
 V4 Vec4_normalised(const V4 &v);    /* unit vector of v */
@@ -94,7 +94,7 @@ f32 Rng_float(int *);
 int Rng_range(int *, int, int);
 double cos(double);
 double sin(double);
-void ImpactEffect_Start(Emitter *o, const V4 &pos, const Config *c);
+void ImpactEffect_Start(ImpactEffect *o, const V4 &pos, const Config *c);
 }
 
 inline int Round(f32 x) {
@@ -107,9 +107,9 @@ inline f32 Wrap(f32 a) { return a - 6.2831855f * (f32)Round(a / 6.2831855f); }
 /* random number between -1 and 1 */
 inline f32 Spread() { return -Rng_float(&sda_m6630) + Rng_float(&sda_m6630); }
 inline int RandomInt(int lo, int hi) { return Rng_range(&sda_m6630, lo, hi); }
-inline int RandomSize(const Emitter *o, f32 lo, f32 hi) { return RandomInt(o->Scaled(lo), o->Scaled(hi)); }
+inline int RandomSize(const ImpactEffect *o, f32 lo, f32 hi) { return RandomInt(o->Scaled(lo), o->Scaled(hi)); }
 
-void ImpactEffect_Start(Emitter *o, const V4 &pos, const Config *c) {
+void ImpactEffect_Start(ImpactEffect *o, const V4 &pos, const Config *c) {
     s16 life;
     Texture *texture;
     int k;

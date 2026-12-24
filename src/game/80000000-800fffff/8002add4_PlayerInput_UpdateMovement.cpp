@@ -28,7 +28,7 @@ struct Stick {
     V4 direction;
     float amount;
 };
-struct Control {
+struct PlayerInput {
     char p0[0x20];
     Character *fighter;
     char p24[0x58 - 0x24];
@@ -59,9 +59,9 @@ void Character_AddAirControl(Character *, V4 *);
 void FxHandle_stop(void *);
 void FxHandle_play(void *, V4 *);
 void SoundEvents_PlayOnCharacter(char *, int, Character *);
-void PlayerInput_UpdatePowerCharge(Control *);
-void PlayerInput_SwitchWeapon(Control *);
-void PlayerInput_UpdateMovement(Control *c);
+void PlayerInput_UpdatePowerCharge(PlayerInput *);
+void PlayerInput_SwitchWeapon(PlayerInput *);
+void PlayerInput_UpdateMovement(PlayerInput *c);
 }
 static inline float StickY(Stick *s) {
     Pad *pad = s->pad;
@@ -91,7 +91,7 @@ static inline u8 HeldDown(Stick *s) {
     return is;
 }
 /* one step of the player's control of the fighter */
-void PlayerInput_UpdateMovement(Control *c) {
+void PlayerInput_UpdateMovement(PlayerInput *c) {
     V4 step;      /* w is never set; the DOL stores it all the same (0x8002aff8) */
     V4 push;
     V4 fast;

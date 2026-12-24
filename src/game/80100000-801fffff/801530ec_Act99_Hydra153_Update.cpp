@@ -30,21 +30,15 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 
-struct AnimData {
-    u8 pad0[0x30];
-    u8 bit30_80 : 1;
-    u8 format : 7;
-    u8 pad31[0x3c - 0x31];
-    s8 weapon;
-};
 
 struct Skeleton {
     void *joints;
     s32 bone_count;
     s32 file_count;
-    AnimData *anim_data[0x184];
+    AnimClip *anim_data[0x184];
     s32 battle_table;
     s32 field_620;
     u8 bone_map[0x23];
@@ -91,10 +85,10 @@ extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
     if (t->base.owner != g->strained_head)
         return;
     Character *c = D_80478578;
-    AnimData *ah = c->anim.skeleton->anim_data[c->anim.clip_id];
+    AnimClip *ah = c->anim.skeleton->anim_data[c->anim.clip_id];
     s32 key;
-    if (ah->format == 1)
-        key = ah->weapon;
+    if (ah->meta.impact.type == 1)
+        key = ah->meta.impact.weapon;
     else
         key = 0x3c;
     V4 pts[4];

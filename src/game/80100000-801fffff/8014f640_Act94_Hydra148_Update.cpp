@@ -5,6 +5,7 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -22,8 +23,7 @@ struct R {
     char p230[0x30c - 0x230];
     Q *head_entity[8];
 };
-struct T { char p[0x24]; f32 offset_y; f32 offset_z; char p2c[0x31 - 0x2c]; u8 frames_to_impact; u8 start_pain; };    /* clip, AnimMeta_parse 8003def8 */
-struct Skeleton { char p[0xc]; T *a[0x184]; };
+struct Skeleton { char p[0xc]; AnimClip *anim_data[0x184]; };
 struct O {
     ActivityData base;
     V4 v;
@@ -49,7 +49,7 @@ void Act94_Hydra148_test_hit(O *);
 void Act94_Hydra148_throw_target(O *);
 void SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
 }
-static inline f32 ht(Character *b) { return b->anim.skeleton->a[0x31]->offset_y * b->scale; }
+static inline f32 ht(Character *b) { return b->anim.skeleton->anim_data[0x31]->offset.y * b->scale; }
 static inline void set3(V4 *r, f32 x, f32 y, f32 z) { r->x = x; r->y = y; r->z = z; }
 static inline u8 valid(O *o) {
     Character *g = o->target;
@@ -84,10 +84,10 @@ extern "C" void Act94_Hydra148_Update(O *o) {
         u8 ok = 0;
         f32 h;
         f32 s;
-        T *t;
+        AnimClip *t;
         s = 1.0f;
         h = a->anim.time;
-        t = a->anim.skeleton->a[a->anim.clip_id];
+        t = a->anim.skeleton->anim_data[a->anim.clip_id];
         switch (o->step) {
         case 0:
             ok = 1;
@@ -150,7 +150,7 @@ extern "C" void Act94_Hydra148_Update(O *o) {
             break;
         case 6:
             {
-                f32 f = 0.05f * (f32)t->frames_to_impact;
+                f32 f = 0.05f * (f32)t->meta.impact.frames_to_impact;
                 s = 1.5f / ((0.0166f + f) - h);
                 if (h >= f) {
                     o->step = 7;
@@ -165,8 +165,8 @@ extern "C" void Act94_Hydra148_Update(O *o) {
         case 2:
             {
                 f32 f;
-                o->reach = t->offset_z * a->scale;
-                f = 0.05f * (f32)t->start_pain;
+                o->reach = t->offset.z * a->scale;
+                f = 0.05f * (f32)t->meta.impact.start_pain;
                 if (h >= f) {
                     o->base.owner->health.attack_state = 3;
                     o->step = 3;
@@ -182,7 +182,7 @@ extern "C" void Act94_Hydra148_Update(O *o) {
         case 3:
             {
                 static int n3 = 3; /* unused static: the DOL keeps its guarded init (stores 3, never read) */
-                if (h > 0.05f * (f32)t->start_pain) {
+                if (h > 0.05f * (f32)t->meta.impact.start_pain) {
                     o->base.owner->health.attack_state = 2;
                     o->step = 4;
                 }
@@ -201,7 +201,7 @@ extern "C" void Act94_Hydra148_Update(O *o) {
         case 5:
             {
                 static int n5 = 3;
-                if (h > 0.05f * (f32)t->start_pain) {
+                if (h > 0.05f * (f32)t->meta.impact.start_pain) {
                     o->base.owner->health.attack_state = 3;
                     o->step = 3;
                 }

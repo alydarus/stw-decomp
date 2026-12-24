@@ -18,7 +18,7 @@ template <class T, int N> struct Array {
         return item[i];
     }
 };
-struct EffectTable {
+struct SpriteEffectsManager {
     int x0;
     int x4;
     int count;
@@ -31,13 +31,13 @@ struct EffectTable {
 };
 extern "C" Effect DeathfogPool_Start(void *, const Vec4 *);
 /* writes the name of the effect type into the buffer */
-extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
-inline int EffectTable::FreeSlot() {
+extern "C" void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, const Effect *, char *);
+inline int SpriteEffectsManager::FreeSlot() {
     int i = 0;
     while (i < 500 && slot[i].index != -1) i++;
     return i;
 }
-inline int EffectTable::Add(const Effect *e) {
+inline int SpriteEffectsManager::Add(const Effect *e) {
     char name[0x100];
     SpriteEffectsManager_GetTypeName(this, e, name);
     int i = FreeSlot();
@@ -52,7 +52,7 @@ inline int EffectTable::Add(const Effect *e) {
     }
     return -1;
 }
-extern "C" int SpriteEffectsManager_StartDeathfog(EffectTable *o, const Vec4 *at) {
+extern "C" int SpriteEffectsManager_StartDeathfog(SpriteEffectsManager *o, const Vec4 *at) {
     if (o->deathfog && 500 - o->count >= 1) {
         const Effect &e = DeathfogPool_Start(o->deathfog, at);
         if (e.system) return o->Add(&e);

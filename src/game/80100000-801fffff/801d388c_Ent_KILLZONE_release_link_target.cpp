@@ -22,7 +22,7 @@ struct Voice {
     u8 priority;
 };
 struct Sound { u32 id; char p4[0xa - 4]; u8 users; char pb; };
-struct Mixer {
+struct Ent_KILLZONE {
     char p0[0x46];
     u8 base_priority;
     char p47;
@@ -57,7 +57,7 @@ static inline void promote(Voice *v, u32 id, void *pos, f32 pitch, u8 base)
     }
 }
 
-static inline Sound *find_sound(Mixer *m, u32 id)
+static inline Sound *find_sound(Ent_KILLZONE *m, u32 id)
 {
     u32 i;
     for (i = 0; i < m->sound_count; i++) {
@@ -67,7 +67,7 @@ static inline Sound *find_sound(Mixer *m, u32 id)
     return 0;
 }
 
-extern "C" void Ent_KILLZONE_release_link_target(Mixer *m, Voice *q, u8 keep)
+extern "C" void Ent_KILLZONE_release_link_target(Ent_KILLZONE *m, Voice *q, u8 keep)
 {
     if (q->sound) {
         u32 i;

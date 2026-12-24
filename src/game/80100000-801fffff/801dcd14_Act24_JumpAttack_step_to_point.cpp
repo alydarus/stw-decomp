@@ -24,20 +24,17 @@ struct V4 {
 #define SHARED_OWN_V3
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 inline V3 &V3::Scaled(const V4 &v, f32 k) { x = v.x * k; y = v.y * k; z = v.z * k; return *this; }
 inline V4 operator*(const V3 &v, f32 k) { return V4(v.x * k, v.y * k, v.z * k); }
-struct Animation {
-    char p0[0x38];
-    f32 x38;
-};
 /* functions of this file on the shared Character */
 struct Unit : Character {
     f32 Time() const { return anim.time; }
 };
 extern "C" f32 D_80360434[];    /* [1] is the length of a frame, as in 0x8000eef8 and 0x8001001c */
-extern "C" void Act24_JumpAttack_step_to_point(ActivityData *o, const V4 *way, const Animation *animation, V4 *out)
+extern "C" void Act24_JumpAttack_step_to_point(ActivityData *o, const V4 *way, const AnimClip *animation, V4 *out)
 {
-    f32 left = (animation->x38 - ((const Unit *)o->owner)->Time()) / o->owner->anim.speed;
+    f32 left = (animation->meta.impact.impact_time - ((const Unit *)o->owner)->Time()) / o->owner->anim.speed;
     V4 move = *way;
     move.y -= 0.5f;
     if (left >= D_80360434[1] && move.y < 0.0f) {

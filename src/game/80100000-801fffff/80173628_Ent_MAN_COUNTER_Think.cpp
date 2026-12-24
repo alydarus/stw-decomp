@@ -20,7 +20,7 @@ struct Alliances { u32 mask[0x16]; };
 struct Info { char p0[0xc]; u16 xc; };
 struct Entity { char p0[0x30]; Info *info; };
 struct EntityManager;
-struct Trigger {
+struct Ent_MAN_COUNTER {
     char p0[0x20];
     u32 limit;
     int kind;
@@ -31,20 +31,20 @@ extern "C" {
 extern ActiveCharacters D_80358f58;
 extern Alliances D_8038ca98;
 extern EntityManager D_8035b330;
-void Entity_trigger_self(Trigger *t);
-void Entity_remove_from_update_list(Trigger *t);
+void Entity_trigger_self(Ent_MAN_COUNTER *t);
+void Entity_remove_from_update_list(Ent_MAN_COUNTER *t);
 int AllianceGroups_GetCount(Alliances *a, u8 group);
 Entity *EntityManager_get_entity_mapped(EntityManager *m, int id);
 }
 
 /* the same two calls end all five paths (8017368c, 801736bc, 80173730, 80173768, 8017377c) */
-static inline void fire(Trigger *t)
+static inline void fire(Ent_MAN_COUNTER *t)
 {
     Entity_trigger_self(t);
     Entity_remove_from_update_list(t);
 }
 
-extern "C" void Ent_MAN_COUNTER_Think(Trigger *t)
+extern "C" void Ent_MAN_COUNTER_Think(Ent_MAN_COUNTER *t)
 {
     switch (t->kind) {
     case 0: {

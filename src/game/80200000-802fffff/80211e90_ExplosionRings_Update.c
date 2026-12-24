@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 int ExplosionRing_Update(void *, int, f32);
 /* item list: count at +4, item array at +0xc; an item whose update returns 0 is swapped behind the end */
-struct List { int v0; int count; int v8; void **items; };
+struct ExplosionRings { int v0; int count; int v8; void **items; };
 
-void ExplosionRings_Update(struct List *list, int arg, f32 dt)
+void ExplosionRings_Update(struct ExplosionRings *list, int arg, f32 dt)
 {
     int i;
     for (i = 0; i < list->count; i++) {

@@ -10,11 +10,11 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/game_enums.h"
 #include "include/shared/character.h"
-struct Stage { char p0[0x32]; u8 full; u8 end; char p34[4]; f32 last; };
-struct Skeleton { char p0[0xc]; Stage *list[0x184]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; };
 /* functions of this file on the shared Character */
 struct Unit : Character {
-    Stage *cur_stage() { return anim.skeleton->list[anim.clip_id]; }
+    AnimClip *cur_stage() { return anim.skeleton->anim_data[anim.clip_id]; }
 };
 struct Act {
     ActivityData base; char p10[0x18 - 0x10]; Character *ref; u32 ref_id; char p20[0x1a]; Bits8 f3a;
@@ -41,7 +41,7 @@ void Act24_JumpAttack_Update(Act *a)
         a->ref = 0;
     Character *u = a->base.owner;
     CharacterType type = (CharacterType)u->char_type;
-    Stage *s = ((Unit *)u)->cur_stage();
+    AnimClip *s = ((Unit *)u)->cur_stage();
     if (type == CT_THE_SPARTAN)
         CombatActivity_DropTargetKeepGoal(a);
     CombatActivity_CheckBlocked(a);
@@ -78,7 +78,7 @@ void Act24_JumpAttack_Update(Act *a)
         CombatActivity_StartWeaponTrail(a);
         if (a->f3a.b0)
             Act24_JumpAttack_update_leap(a);
-        if (a->base.owner->anim.time >= 0.05f * (f32)s->full) {
+        if (a->base.owner->anim.time >= 0.05f * (f32)s->meta.impact.start_pain) {
             CombatActivity_SetState3(a);
             CombatActivity_PlaySwingSound(a);
         }
@@ -87,12 +87,12 @@ void Act24_JumpAttack_Update(Act *a)
         if (a->f3a.b0)
             Act24_JumpAttack_update_leap(a);
         Act24_JumpAttack_test_hits(a);
-        if (a->base.owner->anim.time >= s->last)
+        if (a->base.owner->anim.time >= s->meta.impact.impact_time)
             CombatActivity_SetState4(a);
         break;
     case 4: {
         Character *w = a->base.owner;
-        if (w->anim.time >= 0.05f * (f32)s->end) {
+        if (w->anim.time >= 0.05f * (f32)s->meta.impact.end_pain) {
             w->flags5d0.b7 = w->flags5d0.b5 = w->flags5d0.b6 = 0;
             CombatActivity_SetState5(a);
         }

@@ -18,15 +18,8 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-struct Clip { char gap0[4]; f32 length; };
-struct Anim {
-    char gap0[4];
-    Clip *clip;
-    char gap8[0x30 - 8];
-    u8 hi : 1, format : 7;
-    u8 frames;
-};
 struct Hold {
     ActivityData activity;
     Character *grab;
@@ -78,14 +71,14 @@ void Activity_ArrowOnGround_Update(Hold *h)
         if (!rising(u))
             return;
         Skeleton *sk = u->anim.skeleton;
-        Anim *a;
+        AnimClip *a;
         void *const *anims = sk->anim_data;
-        a = static_cast<Anim *>(anims[u->anim.clip_id]);
-        if (a->format == 2) {
-            if (u->anim.time > 0.05f * a->frames)
+        a = static_cast<AnimClip *>(anims[u->anim.clip_id]);
+        if (a->meta.getup.type == 2) {
+            if (u->anim.time > 0.05f * a->meta.getup.frame_not_laying)
                 stop_rising(u);
         } else {
-            f32 len = static_cast<Anim *>(anims[0])->clip->length;
+            f32 len = static_cast<AnimClip *>(anims[0])->root->y;
             if (pick_bone(sk, u, 0)->m[1][3] - u->ground_y > len / 2.0f) {
                 M44 *root = u->anim.bone_matrices;
                 V3 fwd;

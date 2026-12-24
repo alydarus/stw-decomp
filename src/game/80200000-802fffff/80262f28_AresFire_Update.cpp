@@ -61,7 +61,7 @@ static inline f32 mag(V4 *v) { return My_sqrtf(mag2(v)); }
 #define SHARED_OWN_V3
 #define SHARED_OWN_V4
 #include "match/ares.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 /* functions of this file on the fire */
 struct Fire : AresFire {
     const f32 &Phase() const { return phase; }
@@ -131,7 +131,7 @@ extern "C" bool AresFire_Update(Fire *s, int unused, f32 dt) {
             V4 o;
             f32 step, old, k, dx, dy, dz;
             AnimClip *t = (AnimClip *)x->anim_data[e->anim.clip_id];
-            if (t->type == 1) v = t->weapon;
+            if (t->meta.impact.type == 1) v = t->meta.impact.weapon;
             else v = 0x3c;
             if (v == 0x3c) {
                 WeaponVolume_world_points_single(&e->weapon_kind, &m, getm(x, e, D_80351b98[e->weapon_kind]));

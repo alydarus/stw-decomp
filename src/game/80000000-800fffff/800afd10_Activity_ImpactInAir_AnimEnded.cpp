@@ -5,6 +5,7 @@
 
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x802f5d40
    (the table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -42,8 +43,7 @@ struct Sound : FxHandle {
         if (def && Playing()) FxHandle_stop(this);
     }
 };
-struct Motion { char p0[8]; float length; };
-struct Skeleton { char p0[0xc]; Motion *motion[1]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
 struct TargetModule { char p0[0x3c]; Bits8 x3c; char p3d[0x98 - 0x3d]; u32 entityId; };
 /* functions of this file on the shared Character */
 struct Actor : Character {
@@ -73,7 +73,7 @@ struct Actor : Character {
         return still;
     }
 };
-static inline Motion *CurrentMotion(const Character *a) { return a->anim.skeleton->motion[a->anim.clip_id]; }
+static inline AnimClip *CurrentMotion(const Character *a) { return a->anim.skeleton->anim_data[a->anim.clip_id]; }
 /* being knocked down: the motions come in two runs of seven, from 0x9d and from 0xa4 */
 struct Knockdown {
     ActivityData base;

@@ -29,7 +29,7 @@ struct Hold {
     int x4;
     u8 b8, count, ba;
 };
-struct Owner {
+struct Ent_KILLZONE {
     char p0[0x304];
     Binding **bindings;
     u32 nbindings;
@@ -42,7 +42,7 @@ extern "C" void Ent_SHOOTER_clear_target(void *cookie);
 
 static inline Target *target_at(Binding *const *v, u32 i) { return v[i]->target; }
 
-static inline void unbind(Owner *o, Target *t) {
+static inline void unbind(Ent_KILLZONE *o, Target *t) {
     Binding *b;
     for (u32 i = 0; i < o->nbindings; i++) {
         Target *cur = target_at(o->bindings, i);
@@ -55,12 +55,12 @@ static inline void unbind(Owner *o, Target *t) {
     }
 }
 
-static inline void remove_hold(Owner *o, u32 k) {
+static inline void remove_hold(Ent_KILLZONE *o, u32 k) {
     o->nholds--;
     for (u32 j = k; j < o->nholds; j++) o->holds[j] = o->holds[j + 1];
 }
 
-extern "C" void Ent_KILLZONE_remove_target(Owner *o, Target *t, u8 force) {
+extern "C" void Ent_KILLZONE_remove_target(Ent_KILLZONE *o, Target *t, u8 force) {
     for (u32 k = 0; k < o->nholds; k++) {
         Hold *h = &o->holds[k];
         if (h->target == t) {

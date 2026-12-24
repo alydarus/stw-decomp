@@ -7,9 +7,9 @@ struct V4;
 typedef struct {
     char p0[0x1f54];
     void *dust;
-} EffectTable;
+} SpriteEffectsManager;
 void DustEffects_StartRestoreFromStone(void *, const struct V4 *pos);
-void SpriteEffectsManager_StartDustRestoreFromStone(EffectTable *table, const struct V4 *pos) {
+void SpriteEffectsManager_StartDustRestoreFromStone(SpriteEffectsManager *table, const struct V4 *pos) {
     void *pool = table->dust;
     if (pool != 0) DustEffects_StartRestoreFromStone(pool, pos);
 }

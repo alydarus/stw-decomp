@@ -24,20 +24,20 @@ struct Man {
 };
 struct Character { char p[6]; u16 uid; };
 struct Navigator { char p[0x2c]; Character *target; };
-struct Mode { char p[0x11c]; int melee_flag; };
-struct Attack {
-    char p[0x28]; Mode *manager; Man *man; Navigator *navigator; char p34[0x44 - 0x34]; Character *attacker; int attacker_uid; char p4c[0x60 - 0x4c]; float until;
+struct CombatManager { char p[0x11c]; int melee_flag; };
+struct BlockModule {
+    char p[0x28]; CombatManager *manager; Man *man; Navigator *navigator; char p34[0x44 - 0x34]; Character *attacker; int attacker_uid; char p4c[0x60 - 0x4c]; float until;
     char p64[0x70 - 0x64]; int attack_kind; F8 f74; F8 f75;
 };
 extern "C" {
-void BlockModule_retarget(Attack *, Character *, int);
+void BlockModule_retarget(BlockModule *, Character *, int);
 u8 attacker_in_front_of(Man *, Character *, float);
-void BlockModule_set_block_time(Attack *, float);
-void choose_state__11BlockModuleFv(Attack *);
-void BlockModule_start_bash_block(Attack *o, Character *hit, int force);
+void BlockModule_set_block_time(BlockModule *, float);
+void choose_state__11BlockModuleFv(BlockModule *);
+void BlockModule_start_bash_block(BlockModule *o, Character *hit, int force);
 }
 static inline bool Special(const Man *m) { return m->stats->Guarded() && m->Free(); }
-static inline void Start(Attack *o, Character *hit, int force) {
+static inline void Start(BlockModule *o, Character *hit, int force) {
     Man *man = o->man;
     if (!man->Can()) return;
     if (!force) {
@@ -56,7 +56,7 @@ static inline void Start(Attack *o, Character *hit, int force) {
     BlockModule_set_block_time(o, 2.0f);
     choose_state__11BlockModuleFv(o);
 }
-void BlockModule_start_bash_block(Attack *o, Character *hit, int force) {
+void BlockModule_start_bash_block(BlockModule *o, Character *hit, int force) {
     if (o->man->f352.b0 && !o->man->stats->f7a.b0) return;
     if (!hit) hit = o->navigator->target;
     if (!hit) return;
@@ -74,4 +74,4 @@ void BlockModule_start_bash_block(Attack *o, Character *hit, int force) {
 SAME_LAYOUT(BattleStats, AT(BattleStats, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) && AT(BattleStats, f79, Shared_BattleStats, flags79) && AT(BattleStats, f7a, Shared_BattleStats, flags7a));
 SAME_LAYOUT(Man, AT(Man, stats, Shared_Character, health.stats) && AT(Man, dist_sq, Shared_Character, health.dist_sq) && AT(Man, f352, Shared_Character, health.flags42));
 SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid));
-SAME_LAYOUT(Mode, AT(Mode, melee_flag, Shared_CombatManager, melee_flag));
+SAME_LAYOUT(CombatManager, AT(CombatManager, melee_flag, Shared_CombatManager, melee_flag));

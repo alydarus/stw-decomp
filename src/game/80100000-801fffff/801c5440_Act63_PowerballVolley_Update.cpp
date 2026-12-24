@@ -1,6 +1,7 @@
 /* 801c5440 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__21Act63_PowerballVolleyFv */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* A character that fires a volley of shots from its bone 9, one update.
    The w of the shot position is never set: the DOL stores f31 without loading it (0x801c5574 and 0x801c56fc). */
@@ -19,16 +20,11 @@ struct Vector {
     }
 };
 /* one animation: the frames where its parts start */
-struct Animation {
-    char p0[0x32];
-    u8 fire;
-    u8 loopFrom;
-};
 struct Skeleton {
     char p0[4];
     int bones;
     char p8[4];
-    Animation *animation[(0x624 - 0xc) / 4];
+    AnimClip *anim_data[(0x624 - 0xc) / 4];
     u8 bone[0x10];    /* bone number by place; 0 is the root */
 };
 extern "C" {
@@ -36,7 +32,7 @@ extern Matrix D_803ca968;    /* the identity */
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 }
-struct Model {
+struct Character {
     char p0[0x14];
     char pos[0xe0 - 0x14];
     char player[0x188 - 0xe0];
@@ -57,7 +53,7 @@ struct Model {
         if (number >= skeleton->bones) number = skeleton->bone[0];
         return &bones[number];
     }
-    Animation *Playing() { return skeleton->animation[animation]; }
+    AnimClip *Playing() { return skeleton->anim_data[animation]; }
     void Play(int which, float from, float rate, int loop) {
         if (looping) ActorAnimView_CaptureBlendPose(player);
         animation = which;
@@ -80,14 +76,14 @@ extern "C" {
 extern char D_803af484[];    /* the sounds of this character */
 extern Clock D_80360434;
 extern void *sda_m6b50;
-void SoundEvents_PlayOnCharacter(void *sounds, int which, Model *);
-s8 Ent_NEG_PICKUP_new_shot(void *, Model *, Target *, Vector *at);    /* fires; gives the shot */
+void SoundEvents_PlayOnCharacter(void *sounds, int which, Character *);
+s8 Ent_NEG_PICKUP_new_shot(void *, Character *, Target *, Vector *at);    /* fires; gives the shot */
 void Ent_NEG_PICKUP_launch_shot(void *, int shot, int left);            /* lets the shot go */
 }
 enum { AIM, X1, WAIT, VOLLEY, DONE };
 struct HoverBase {
     char p0[4];
-    Model *model;
+    Character *model;
     char p8[8];
     void hover_height(int, void *, int, int);     /* 0x801c4c60 */
 };
@@ -111,8 +107,8 @@ void Act63_PowerballVolley::Update() {
     update_shot_points(shot, k = sda_m6b50);
     switch (state) {
     case AIM: {
-        Model *m = model;
-        if (m->time >= 0.05f * (float)m->Playing()->fire) {
+        Character *m = model;
+        if (m->time >= 0.05f * (float)m->Playing()->meta.impact.start_pain) {
             SoundEvents_PlayOnCharacter(D_803af484, 2, model);
             const Matrix *bone = model->Bone(9);
             Vector at;
@@ -124,14 +120,14 @@ void Act63_PowerballVolley::Update() {
     }
     case WAIT: {
         update_shot_points(shot, k);
-        Model *m = model;
-        if (!(m->time >= 0.05f * (float)m->Playing()->fire)) break;
+        Character *m = model;
+        if (!(m->time >= 0.05f * (float)m->Playing()->meta.impact.start_pain)) break;
         state = VOLLEY;
         wait = 0.0f;
     }
     case VOLLEY: {
-        Model *m = model;
-        Animation *a = m->Playing();
+        Character *m = model;
+        AnimClip *a = m->Playing();
         wait -= D_80360434.step;
         if (wait <= 0.0f) {
             SoundEvents_PlayOnCharacter(D_803af484, 3, model);
@@ -151,7 +147,7 @@ void Act63_PowerballVolley::Update() {
             }
         } else {
             m = model;
-            if (m->time >= 0.05f * (float)a->loopFrom) m->Play(m->animation, 0.05f * (float)a->fire, 1.0f, 1);
+            if (m->time >= 0.05f * (float)a->meta.impact.end_pain) m->Play(m->animation, 0.05f * (float)a->meta.impact.start_pain, 1.0f, 1);
         }
         break;
     }
@@ -161,8 +157,8 @@ void Act63_PowerballVolley::Update() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Model, AT(Model, pos, Shared_Character, pos) && AT(Model, player, Shared_Character, anim) && AT(Model, skeleton, Shared_Character, anim.skeleton) &&
-    AT(Model, bones, Shared_Character, anim.bone_matrices) && AT(Model, frame, Shared_Character, anim.frame) && AT(Model, time, Shared_Character, anim.time) &&
-    AT(Model, speed, Shared_Character, anim.speed) && AT(Model, loopStart, Shared_Character, anim.loop_start) && AT(Model, loopLength, Shared_Character, anim.loop_length) &&
-    AT(Model, loopFrame, Shared_Character, anim.loop_end_frame) && AT(Model, animation, Shared_Character, anim.clip_id) && AFTER(Model, animation, Shared_Character, anim.flags));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, player, Shared_Character, anim) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Character, bones, Shared_Character, anim.bone_matrices) && AT(Character, frame, Shared_Character, anim.frame) && AT(Character, time, Shared_Character, anim.time) &&
+    AT(Character, speed, Shared_Character, anim.speed) && AT(Character, loopStart, Shared_Character, anim.loop_start) && AT(Character, loopLength, Shared_Character, anim.loop_length) &&
+    AT(Character, loopFrame, Shared_Character, anim.loop_end_frame) && AT(Character, animation, Shared_Character, anim.clip_id) && AFTER(Character, animation, Shared_Character, anim.flags));
 SAME_LAYOUT(Act63_PowerballVolley, AT(Act63_PowerballVolley, model, Shared_ActivityData, owner));

@@ -1,5 +1,5 @@
 /* Ent_ARES_FIREBALL_Launch @ 8025cd3c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
-   AI-generated. Trail start: clears +0x3c, calls fn_80066840, takes the leader position and yaw
+   AI-generated. Ent_ARES_FIREBALL start: clears +0x3c, calls fn_80066840, takes the leader position and yaw
    (sda_m62a8->leader, two separate reads of the global as in the DOL), records a trail point and stores the owner.
    GC 8025cda4..cec4 and 8025ca00..cb20 implement the same 73 instructions with different object registers and branch encodings:
    the yaw is read back right after the store, the point is added on the first call or
@@ -21,7 +21,7 @@ struct Band {
     Character *leader;
 };
 
-struct Trail {
+struct Ent_ARES_FIREBALL {
     char p0[0x20];
     V4 pos;
     f32 yaw;
@@ -41,10 +41,10 @@ struct Trail {
 extern "C" Band *sda_m62a8;
 extern "C" char *sda_m69c0;
 extern "C" f32 D_80360434[];
-extern "C" void fn_80066840(Trail *);
+extern "C" void fn_80066840(Ent_ARES_FIREBALL *);
 extern "C" int WorldFires_Start(void *, V4 *, int, void *, f32, f32);
 
-static inline void record(Trail *t)
+static inline void record(Ent_ARES_FIREBALL *t)
 {
     u16 i;
     u8 add = 0;
@@ -82,7 +82,7 @@ static inline void record(Trail *t)
     }
 }
 
-extern "C" void Ent_ARES_FIREBALL_Launch(Trail *t, Character *owner)
+extern "C" void Ent_ARES_FIREBALL_Launch(Ent_ARES_FIREBALL *t, Character *owner)
 {
     t->stopped = 0;
     fn_80066840(t);

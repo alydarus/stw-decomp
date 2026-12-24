@@ -60,18 +60,13 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {
     void set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 static inline V4 operator*(const V4 &a, f32 k) { return V4(a.x * k, a.y * k, a.z * k); }
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
-typedef struct Anim {
-    char p0[8];
-    f32 len;
-    char pc[0x14 - 0xc];
-    f32 ox, oy, oz;
-} Anim;
 typedef struct Skeleton {
     char p0[0xc];
-    Anim *a[1];
+    AnimClip *anim_data[1];
 } Skeleton;
 struct PlayerProgress { Bits8 f; char p1[3]; f32 ang; };
 extern "C" char D_803c8678[];
@@ -90,7 +85,7 @@ static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
     *oz = x * -c + z * s;
 }
 static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
-static inline Anim *anim(Character *c) { return c->anim.skeleton->a[c->anim.clip_id]; }
+static inline AnimClip *anim(Character *c) { return c->anim.skeleton->anim_data[c->anim.clip_id]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
 static inline void setanim(Character *c, int id, int loop) {
     if (c->anim.flags.b0) ActorAnimView_CaptureBlendPose(&c->anim);
@@ -159,7 +154,7 @@ Leap2::Leap2(Character *c, Character *t, f32) : Activity(c, 30) {
     }
     if (has) {
         V4 d = c->pos - tgt;
-        f32 dur = anim(c)->len;
+        f32 dur = anim(c)->length;
         f32 r = 3.1415927f * My_sqrtf(d.x * d.x + d.z * d.z);
         f32 s = r - 2.5f;
         f32 rx, rz;
@@ -183,14 +178,14 @@ Leap2::Leap2(Character *c, Character *t, f32) : Activity(c, 30) {
         dst = tgt + V4(rx, d.y, rz);
     } else {
         f32 a = c->yaw;
-        Anim *an = anim(c);
+        AnimClip *an = anim(c);
         V4 o;
-        o.x = an->ox;
-        o.y = an->oy;
-        o.z = an->oz;
+        o.x = an->travel.x;
+        o.y = an->travel.y;
+        o.z = an->travel.z;
         rot(&o.x, &o.z, a);
         dst = c->pos + o * sda_m7fd0;
-        f32 inv = 1.0f / anim(c)->len;
+        f32 inv = 1.0f / anim(c)->length;
         c->vel = o * inv;
     }
     x32 = 0;

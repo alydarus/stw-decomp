@@ -6,10 +6,10 @@
    Constant checked in .sdata2: 0.05f (r2-0x4c78). */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef float f32;
-typedef struct Pt { char p0[0x28]; f32 offset_z; } Pt;
-typedef struct Skeleton { char p0[0x4d4]; Pt *clip_132; char p4d8[0x4ec - 0x4d8]; Pt *clip_138; } Skeleton;
+typedef struct Skeleton { char p0[0x4d4]; AnimClip *clip_132; char p4d8[0x4ec - 0x4d8]; AnimClip *clip_138; } Skeleton;
 int Ent_LADDER_block_overlap(void *t, Character *a, Character *b)
 {
     u8 hit_a = 0;
@@ -19,8 +19,8 @@ int Ent_LADDER_block_overlap(void *t, Character *a, Character *b)
         hit_b = 1;
         hit_a = 1;
     } else {
-        f32 da = a->anim.skeleton->clip_132->offset_z - 0.05f;
-        f32 db = b->anim.skeleton->clip_138->offset_z - 0.05f;
+        f32 da = a->anim.skeleton->clip_132->offset.z - 0.05f;
+        f32 db = b->anim.skeleton->clip_138->offset.z - 0.05f;
         if (a->anim.bounds_lo.y - da < b->anim.bounds_hi.y) {
             hit_a = 1;
         }

@@ -47,7 +47,7 @@ struct Fighter : Character {
         return held;
     }
 };
-struct Whirl {
+struct Actbf_ExplosiveDeath {
     ActivityData base; char p10[0x18 - 0x10];
     float timeLeft;
     float speed;
@@ -56,9 +56,9 @@ struct Whirl {
     int state;
     Effect trail;
 };
-extern "C" void Actbf_ExplosiveDeath_pick_turn(Whirl *);
+extern "C" void Actbf_ExplosiveDeath_pick_turn(Actbf_ExplosiveDeath *);
 /* turns the owner towards the next target while the whirl lasts */
-extern "C" void Actbf_ExplosiveDeath_run_wild(Whirl *w) {
+extern "C" void Actbf_ExplosiveDeath_run_wild(Actbf_ExplosiveDeath *w) {
     u8 done;
     w->timeLeft -= D_80360434[1];
     if (w->timeLeft < 0.0f) {

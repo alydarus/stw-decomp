@@ -12,8 +12,8 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-struct Clip { char p0[8]; f32 x8; };
 
 extern "C" {
 void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
@@ -35,7 +35,7 @@ static inline int state_of(const Character *e) { return e->anim.clip_id; }
 
 static inline void replay(ActivityData *o) {
     o->owner->flags234.b0 = 0;
-    restart(o->owner, state_of(o->owner), static_cast<const Clip *>(o->owner->anim.skeleton->anim_data[o->owner->anim.clip_id])->x8 - 0.001f);
+    restart(o->owner, state_of(o->owner), static_cast<const AnimClip *>(o->owner->anim.skeleton->anim_data[o->owner->anim.clip_id])->length - 0.001f);
     fn_80046ad0(o->owner);
 }
 

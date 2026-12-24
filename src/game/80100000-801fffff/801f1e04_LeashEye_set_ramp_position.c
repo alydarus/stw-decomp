@@ -1,5 +1,5 @@
 /* LeashEye_set_ramp_position @ 801f1e04  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* 801f3bb0 passes Orbit.pivot (+0xbc) and its x/z coordinates to 801f4e48.
+/* 801f3bb0 passes LeashEye.pivot (+0xbc) and its x/z coordinates to 801f4e48.
  * 801f1e04 passes the same bounds to 801f4df4. */
 #include "match/ctx.h"
 
@@ -9,16 +9,16 @@ typedef struct Pivot {
     f32 dir_z, dir_x;
 } Pivot;
 
-typedef struct Orbit {
+typedef struct LeashEye {
     char p0[0x50];
     f32 x, z;
     char p58[0xbc - 0x58];
     Pivot pivot;
-} Orbit;
+} LeashEye;
 
 void Ramp_clamp(const Pivot *, f32 *, f32 *);
 
-void LeashEye_set_ramp_position(Orbit *orbit, f32 step) {
+void LeashEye_set_ramp_position(LeashEye *orbit, f32 step) {
     f32 x = step * orbit->pivot.dir_x;
     f32 z = step * orbit->pivot.dir_z;
 

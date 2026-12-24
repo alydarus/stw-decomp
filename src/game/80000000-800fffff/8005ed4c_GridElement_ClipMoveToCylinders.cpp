@@ -64,7 +64,7 @@ struct Entry {
     float bottom, height;
 };
 
-struct Table {
+struct GridElement {
     char p0[0x44];
     Entry *entries;
     u32 cylinder_count;
@@ -87,7 +87,7 @@ static inline u8 overlapsHeight(const Entry *entry, float y, const V3 *out)
     return result;
 }
 
-extern "C" u8 GridElement_ClipMoveToCylinders(Table *table, const Character *w, const V3 *p, V3 *out, float r)
+extern "C" u8 GridElement_ClipMoveToCylinders(GridElement *table, const Character *w, const V3 *p, V3 *out, float r)
 {
     Entry *base;
     u32 end, start;

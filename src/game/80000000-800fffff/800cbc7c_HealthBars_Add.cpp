@@ -31,7 +31,7 @@ struct Actor {
     virtual int Health();
 };
 enum { BARS = 6, ROW = 26 };
-struct BarScreen {
+struct HealthBars {
     char p0[0x84];
     Bar bar[BARS];           /* from top to bottom */
     Actor *actor[BARS - 1];
@@ -42,7 +42,7 @@ extern Layout D_8038d1b4[];
 u8 fn_80066434(Actor *);     /* 1 while the actor and all that belongs to it are alive */
 void Layout__9HealthBarFv(Bar *);     /* builds the bar again at its place */
 void HealthBar_Show(Bar *, const char *name, int colour, int letter, int high, int low, int value);
-void HealthBars_Add(BarScreen *s, Actor *a, int colour, const char *name, int letter);
+void HealthBars_Add(HealthBars *s, Actor *a, int colour, const char *name, int letter);
 }
 inline void Bar::MoveTo(Place p) {
     place.x = p.x;
@@ -50,7 +50,7 @@ inline void Bar::MoveTo(Place p) {
     Layout__9HealthBarFv(this);
 }
 /* gives the actor the first free bar and moves the ones below it down */
-void HealthBars_Add(BarScreen *s, Actor *a, int colour, const char *name, int letter) {
+void HealthBars_Add(HealthBars *s, Actor *a, int colour, const char *name, int letter) {
     if (!fn_80066434(a)) return;
     if (a == s->actor[0] || a == s->actor[1] || a == s->actor[2] || a == s->actor[3] || a == s->actor[4]) return;
     int health = a->Health();

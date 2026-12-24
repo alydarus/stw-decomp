@@ -3,9 +3,9 @@
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
-typedef struct { char p[8]; float x8; } P28;
-typedef struct Skeleton { char p[0x28c]; P28 *clip_a0; } Skeleton;
+typedef struct Skeleton { char p[0x28c]; AnimClip *clip_a0; } Skeleton;
 extern void ActorAnimView_CaptureBlendPose(char *);
 extern void MatrixBlock_StartClip(char *, char *);
 static inline void setA(Character *a, int id, float len, float sp, u8 loop) {
@@ -39,7 +39,7 @@ void StartGetUp__19Activity_ZombieRiseFUc(ActivityData *o, u8 flag) {
         float len;
         o->flags.half.f1 = 1;
         a = o->owner;
-        len = a->anim.skeleton->clip_a0->x8 - 0.1f;
+        len = a->anim.skeleton->clip_a0->length - 0.1f;
         setA(a, 0xa0, len, 0.0f, 0);
         o->owner->flags234.b1 = 1;
     }

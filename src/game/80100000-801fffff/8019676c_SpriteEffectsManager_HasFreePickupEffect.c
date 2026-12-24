@@ -12,8 +12,8 @@ typedef struct {
 typedef struct {
     char p0[0x1f64];
     PickupPool *pickup;
-} EffectTable;
-s32 SpriteEffectsManager_HasFreePickupEffect(EffectTable *table) {
+} SpriteEffectsManager;
+s32 SpriteEffectsManager_HasFreePickupEffect(SpriteEffectsManager *table) {
     PickupPool *pool = table->pickup;
     if (pool != 0) return pool->used < pool->capacity;
     return 0;

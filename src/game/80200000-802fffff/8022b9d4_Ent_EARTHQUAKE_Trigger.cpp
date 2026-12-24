@@ -88,14 +88,14 @@ struct ActorList {
     u32 count;
     Character &operator[](u32 i) { return actor[i]; }
 };
-struct Smash { char p0[0x14]; int camera; int mode; };
+struct Ent_EARTHQUAKE { char p0[0x14]; int camera; int mode; };
 extern Character *sda_m7708;
 extern "C" Cam *EntityManager_get_entity_mapped(char *, int);
 extern "C" {
 extern ActorList D_80358f58;
 extern char D_8035b330[], D_803a871c[];
 extern int sda_m6630;
-u8 Entity_parent_allows(Smash *);
+u8 Entity_parent_allows(Ent_EARTHQUAKE *);
 int Rng_int(int *, int);
 void CameraState_DropSpecialMode(char *);
 void Character_StartImpactReactionFrom(Character *, int, V4 *, V4 *, int);
@@ -103,7 +103,7 @@ void ActiveCharacters_RumbleLong(ActorList *);
 void CameraState_Shake(char *, int);
 }
 static inline bool Shielded(const Character *a) { return (u32)a->ladder != 0 && !a->flags56c.b2; }
-extern "C" void Ent_EARTHQUAKE_Trigger(Smash *t) {
+extern "C" void Ent_EARTHQUAKE_Trigger(Ent_EARTHQUAKE *t) {
     if (!Entity_parent_allows(t)) return;
     Cam *cam = EntityManager_get_entity_mapped(D_8035b330, t->camera);
     const V4 eye = *cam->pos();

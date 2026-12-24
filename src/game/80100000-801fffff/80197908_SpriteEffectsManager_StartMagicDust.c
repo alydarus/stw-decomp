@@ -7,9 +7,9 @@ struct V3;
 typedef struct {
     char p0[0x1f5c];
     void *magicDust;
-} EffectTable;
+} SpriteEffectsManager;
 void MagicDustPool_Start(void *, const struct V3 *pos, const struct V3 *b, const void *c, void *d);
-void SpriteEffectsManager_StartMagicDust(EffectTable *table, const struct V3 *pos, const struct V3 *b, const void *c, void *d) {
+void SpriteEffectsManager_StartMagicDust(SpriteEffectsManager *table, const struct V3 *pos, const struct V3 *b, const void *c, void *d) {
     void *pool = table->magicDust;
     if (pool != 0) MagicDustPool_Start(pool, pos, b, c, d);
 }

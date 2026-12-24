@@ -1,5 +1,5 @@
 /* Ent_SHRINE_GivePower @ 802332a4  EXACT GC/2.7 - AI-generated (Claude Opus 5.5)
- * Pickup update: plays the idle sound for its kind, counts the timer down and, when it reaches zero, runs the collect
+ * Shrine update: plays the idle sound for its kind, counts the timer down and, when it reaches zero, runs the collect
  * sequence; then refreshes the marker 2.5/3.0 above the pickup and dims its light by timer/duration.
  * Evidence:
  * - pos + V4(0, 1, 0): the DOL keeps the 0.0 adds (x + 0.0, z + 0.0) and stores only x/y/z of each temporary, so the
@@ -34,7 +34,7 @@ struct Scene {
 };
 
 /* Only slot +0x108 is used here; the earlier slots are placeholders. */
-struct Pickup {
+struct Ent_SHRINE {
     virtual void s08(); virtual void s0c(); virtual void s10(); virtual void s14(); virtual void s18(); virtual void s1c();
     virtual void s20(); virtual void s24(); virtual void s28(); virtual void s2c(); virtual void s30(); virtual void s34();
     virtual void s38(); virtual void s3c(); virtual void s40(); virtual void s44(); virtual void s48(); virtual void s4c();
@@ -63,16 +63,16 @@ extern char D_8035b330[];
 extern void *sda_m6a54;
 extern Scene *sda_m69c0;
 void SoundSystem_PlayAt(int, V4 *, int);
-void Entity_trigger_target(Pickup *, Fighter *);
+void Entity_trigger_target(Ent_SHRINE *, Fighter *);
 void SpriteEffectsManager_StartDustShrinePower(void *, V4 *);
 void SpriteEffectsManager_StartImpactShrinePower(void *, const V4 &);
 void FxHandle_stop(FxHandle *);
-void Ent_SHRINE_SetUsedUp(Pickup *);
-int EntityManager_spawn_pickup(char *, Pickup *, const V4 &, int, int, Fighter *, u8, int, const V4 *);
+void Ent_SHRINE_SetUsedUp(Ent_SHRINE *);
+int EntityManager_spawn_pickup(char *, Ent_SHRINE *, const V4 &, int, int, Fighter *, u8, int, const V4 *);
 void ShrineEffect_SetStrength(Light *, int);
 }
 
-static inline void collect(Pickup *pk, Fighter *who) {
+static inline void collect(Ent_SHRINE *pk, Fighter *who) {
     Entity_trigger_target(pk, who);
     SpriteEffectsManager_StartDustShrinePower(sda_m6a54, &pk->pos);
     V4 up(0.0f, 1.0f, 0.0f);
@@ -82,7 +82,7 @@ static inline void collect(Pickup *pk, Fighter *who) {
     Ent_SHRINE_SetUsedUp(pk);
 }
 
-extern "C" void Ent_SHRINE_GivePower(Pickup *pk, Fighter *who) {
+extern "C" void Ent_SHRINE_GivePower(Ent_SHRINE *pk, Fighter *who) {
     if (!pk->active(who)) return;
     switch (pk->kind) {
     case 0:

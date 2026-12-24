@@ -14,8 +14,8 @@ extern void SoundEvents_PlayOnCharacter(char *, int, Character *);
 int Act3b_LadderClimb_PickDownClip(Act3b_LadderClimb *o, float t) {
     u8 s;
     int r;
-    LadderClip *b;
-    LadderClip *a;
+    AnimClip *b;
+    AnimClip *a;
     s = Act3b_LadderClimb_NeedsRightLegClip(o);
     if (s) {
         b = LADDER_CLIP(o->base.owner, 0x12f);
@@ -30,7 +30,7 @@ int Act3b_LadderClimb_PickDownClip(Act3b_LadderClimb *o, float t) {
     }
     {
         Character *p = o->base.owner;
-        float d = a->rise * p->anim.scale + (o->step_ratio * (b->rise * p->anim.scale) + t);
+        float d = a->travel.y * p->anim.scale + (o->step_ratio * (b->travel.y * p->anim.scale) + t);
         if (d + sda_m7c38 <= o->ladder->bottom.y) {
             if (p->char_type == 0) SoundEvents_PlayOnCharacter(D_803af484, 0x62, p);
             if (s) r = LadderClips_GetOffBottomRightLeg(o);

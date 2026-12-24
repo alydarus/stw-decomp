@@ -10,13 +10,13 @@
    ORIGINAL READS UNSET VALUES: 801cbb28, 801cbbd0 and 801cbd38 pass only xyz initialised; 8023c4a4/b0 copies w. Character+0xe0..187 is AnimPlayer; Skeleton+0xc holds 0x184 animation pointers.
    8007b3ec reads state+0xb8 and 800abb4c/68 read state+0xcc/d0 through r4. The player starts at state+0. */
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef float f32;
 typedef unsigned char u8;
 
 struct AnimBits { u8 playing : 1, rest : 7; };
 struct HoldBits { u8 top : 3, holding : 1, low : 4; };
-struct Clip { char p0[8]; f32 length; };
-struct Skeleton { char p0[0xc]; Clip *clip[0x184]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; };
 struct Prop {
     virtual void slot_00(); virtual void slot_01(); virtual void slot_02(); virtual void slot_03();
     virtual void slot_04(); virtual void slot_05(); virtual void slot_06(); virtual void slot_07();
@@ -30,7 +30,7 @@ struct Prop {
     virtual V4 *where();
 };
 struct ActFlags { u8 a : 1, f6 : 1, f5 : 1, c : 5; u8 lo; };
-struct Pickup : Activity {
+struct Actc1_Teleport : Activity {
     Prop *item;
     Prop *other;
     f32 wait;
@@ -46,7 +46,7 @@ void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void Character_Teleport(Character *, const V4 *, u8);
 int SejanusTeleports_Start(char *, const V4 *);
-void Actc1_Teleport_Update(Pickup *a);
+void Actc1_Teleport_Update(Actc1_Teleport *a);
 }
 
 static inline void play(Character *o, int anim)
@@ -79,14 +79,14 @@ static inline void notify_at(const V4 *p)
     SejanusTeleports_Start(sda_m69c0 + 0xb4, &at);
 }
 
-void Actc1_Teleport_Update(Pickup *a)
+void Actc1_Teleport_Update(Actc1_Teleport *a)
 {
     static f32 lead_in = 0.2f;
     static f32 lead_out = 0.1f;
     switch (a->phase) {
     case 0: {
         Character *o = a->owner;
-        Clip *c = o->anim.skeleton->clip[o->anim.clip_id];
+        AnimClip *c = o->anim.skeleton->anim_data[o->anim.clip_id];
         if (o->anim.time >= c->length - lead_in) {
             a->phase = 1;
             notify_at(&a->owner->pos);
@@ -95,7 +95,7 @@ void Actc1_Teleport_Update(Pickup *a)
     }
     case 1: {
         Character *o = a->owner;
-        Clip *c = o->anim.skeleton->clip[o->anim.clip_id];
+        AnimClip *c = o->anim.skeleton->anim_data[o->anim.clip_id];
         if (!a->other && !a->sent && o->anim.time >= c->length - lead_out) {
             a->sent = 1;
             notify_at(a->item->where());

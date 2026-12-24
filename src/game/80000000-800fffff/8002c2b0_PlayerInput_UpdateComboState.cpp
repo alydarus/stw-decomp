@@ -3,6 +3,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
@@ -23,8 +24,7 @@ static inline u8 PressedB0(Pad **pad) {
     }
     return pressed;
 }
-struct Animation { char p0[8]; f32 length; };
-struct Skeleton { char p0[0xc]; Animation *list[1]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
 struct PlayerInput {
     char p0[0x20 - 0x0];
     Character *owner;
@@ -47,7 +47,7 @@ extern "C" void PlayerInput_UpdateComboState(PlayerInput *in) {
         if (c->activity.data.id == 32) {
             if (PressedB0(in->pad)) in->state = STATE_READY;
         } else if (c->activity.data.id == 30) {
-            if ((c->anim.skeleton->list[c->anim.clip_id]->length - c->anim.time) / c->anim.speed < 0.2f) {
+            if ((c->anim.skeleton->anim_data[c->anim.clip_id]->length - c->anim.time) / c->anim.speed < 0.2f) {
                 if (PressedB0(in->pad)) in->state = STATE_READY;
             }
         } else {

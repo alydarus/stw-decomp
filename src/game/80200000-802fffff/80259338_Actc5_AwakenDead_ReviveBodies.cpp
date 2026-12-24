@@ -31,43 +31,43 @@ struct Bone {
 };
 /* what the unit holds: which bone carries it */
 struct Grip { char p0[4]; int count; char p8[0x624 - 8]; u8 spare; char p625[0x630 - 0x625]; u8 bone; };
-struct Unit {
+struct Character {
     char p0[0x14]; V4 pos; char p24[0xc4 - 0x24]; int kind; char pc8[0x188 - 0xc8]; Grip *grip; Bone *bones;
     char p190[0x22c - 0x190]; float health; char p230[3]; F8 f233; char p234[0x24c - 0x234]; F8 flags24c[2];
     char p24e[0x2cc - 0x24e]; void *activity_owner; char p2d0[0x53c - 0x2d0]; u32 order_cur; char p540[4]; u32 order_next;    /* names: Character in include/include/w6_types.h */
-    char p548[0x61c - 0x548]; Unit *nextInCell;
+    char p548[0x61c - 0x548]; Character *nextInCell;
 };
-struct Ring { char p0[4]; Unit *owner; char p8[0x36 - 8]; s16 maxHits; s16 hits; u8 done; };
-struct Cell { char p0[0x100]; Unit *first; char p104[0xc]; };
-struct Grid { Cell cell[40][40]; Unit *&First(u32 i, u32 j) { return cell[i][j].first; } };
+struct Actc5_AwakenDead { char p0[4]; Character *owner; char p8[0x36 - 8]; s16 maxHits; s16 hits; u8 done; };
+struct Cell { char p0[0x100]; Character *first; char p104[0xc]; };
+struct Grid { Cell cell[40][40]; Character *&First(u32 i, u32 j) { return cell[i][j].first; } };
 extern "C" {
 extern Grid *sda_m7538;
 extern float sda_m7b70;
 extern char D_804494e8[];    /* the bone of a unit that holds nothing */
 extern char D_8035b330[];
-int EntityManager_spawn_pickup(void *, Unit *, const void *, int, int, Unit *, u8, int, const void *);
-u8 Actc5_AwakenDead_TakeKey(Ring *, int kind);
+int EntityManager_spawn_pickup(void *, Character *, const void *, int, int, Character *, u8, int, const void *);
+u8 Actc5_AwakenDead_TakeKey(Actc5_AwakenDead *, int kind);
 char *fn_80043ff4(void *, u32);
 void Character_SetOrder(void *, void *, u8);
 void Activities_Destroy(void *);
 void *Activities_placement_new(int, void *);
 void *__ct__16Actc6_ReviveBodyFP9CharacterUc(void *, void *, u8);
 void fn_80022bb8(void *, int);
-int Actc5_AwakenDead_ReviveBodies(Ring *ring, u8 countOnly, float r);
+int Actc5_AwakenDead_ReviveBodies(Actc5_AwakenDead *ring, u8 countOnly, float r);
 }
 static inline u8 GripBone(Grip *t) {
     u8 k = t->bone;
     if ((int)k >= t->count) k = t->spare;
     return k;
 }
-static inline Bone *WeaponBone(Unit *u) {
+static inline Bone *WeaponBone(Character *u) {
     if (!u->grip) return (Bone *)D_804494e8;
     return &u->bones[GripBone(u->grip)];
 }
 static inline void Set(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
-int Actc5_AwakenDead_ReviveBodies(Ring *ring, u8 countOnly, float r) {
+int Actc5_AwakenDead_ReviveBodies(Actc5_AwakenDead *ring, u8 countOnly, float r) {
     int found = 0;
-    Unit *owner = ring->owner;
+    Character *owner = ring->owner;
     float rr = r * r;
     u32 i0, j0, i1, j1, i, j;
     V4 center = owner->pos;
@@ -83,7 +83,7 @@ int Actc5_AwakenDead_ReviveBodies(Ring *ring, u8 countOnly, float r) {
     j1 = (u32)(int)(320.0f + high.z) >> 4;
     for (i = i0; i <= i1; i++) {
         for (j = j0; j <= j1; j++) {
-            Unit *u;
+            Character *u;
             for (u = sda_m7538->First(i, j); u; u = u->nextInCell) {
                 if (u->f233.a3 && !u->f233.a4 && u->order_cur == u->order_next && u->health > 2.0f) {
                     V4 from;
@@ -129,8 +129,8 @@ int Actc5_AwakenDead_ReviveBodies(Ring *ring, u8 countOnly, float r) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Unit, AT(Unit, pos, Shared_Character, pos) && AT(Unit, kind, Shared_Character, char_type) && AT(Unit, grip, Shared_Character, anim.skeleton) &&
-    AT(Unit, bones, Shared_Character, anim.bone_matrices) && AT(Unit, health, Shared_Character, corpse_time) && AT(Unit, f233, Shared_Character, flags233) &&
-    AT(Unit, flags24c, Shared_Character, activity) && AT(Unit, activity_owner, Shared_Character, activity.character) && AT(Unit, order_cur, Shared_Character, order_cur) &&
-    AT(Unit, order_next, Shared_Character, order_next) && AT(Unit, nextInCell, Shared_Character, link.next));
-SAME_LAYOUT(Ring, AT(Ring, owner, Shared_ActivityData, owner));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, kind, Shared_Character, char_type) && AT(Character, grip, Shared_Character, anim.skeleton) &&
+    AT(Character, bones, Shared_Character, anim.bone_matrices) && AT(Character, health, Shared_Character, corpse_time) && AT(Character, f233, Shared_Character, flags233) &&
+    AT(Character, flags24c, Shared_Character, activity) && AT(Character, activity_owner, Shared_Character, activity.character) && AT(Character, order_cur, Shared_Character, order_cur) &&
+    AT(Character, order_next, Shared_Character, order_next) && AT(Character, nextInCell, Shared_Character, link.next));
+SAME_LAYOUT(Actc5_AwakenDead, AT(Actc5_AwakenDead, owner, Shared_ActivityData, owner));

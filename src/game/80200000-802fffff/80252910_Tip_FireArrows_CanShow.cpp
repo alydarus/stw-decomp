@@ -16,7 +16,7 @@
 struct PlayerProgress { char p0[8]; f32 weight; };
 struct Hud { char p0[0x76c]; u16 x76c, x76e; };
 struct Counts { char p0[0x28]; u32 x28, x2c; };
-struct Hint {
+struct Tip {
     char p0[0x14];
     u32 frames;
     int locked;
@@ -29,7 +29,7 @@ extern Character *sda_m7708;
 extern f32 sda_m8000;
 extern Hud D_80448bc0;
 extern Counts D_80449338;
-bool Tip_FireArrows_CanShow(Hint *h);
+bool Tip_FireArrows_CanShow(Tip *h);
 }
 
 static inline bool has_target(const PlayerProgress *t)
@@ -38,7 +38,7 @@ static inline bool has_target(const PlayerProgress *t)
     return t != 0 && t->weight != none;
 }
 
-bool Tip_FireArrows_CanShow(Hint *h)
+bool Tip_FireArrows_CanShow(Tip *h)
 {
     if (h->is_locked() != has_target(sda_m7708->progress)) {
         h->locked = has_target(sda_m7708->progress);

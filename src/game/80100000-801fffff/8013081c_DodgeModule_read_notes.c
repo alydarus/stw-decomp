@@ -1,6 +1,6 @@
 /* 8013081c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DodgeModule_read_notes; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 801305b8 sets pump_mask to 0xc. See MsgSlot and CombatManager in w6_types.h
- * for the ring, 8012b22c for the navigator target, and 80130c50 for Counter fields.
+ * for the ring, 8012b22c for the navigator target, and 80130c50 for DodgeModule fields.
  * GC 801309c0 and 801309d0 pass the message sender as the attacker. The constants
  * at r2-0x6148 and r2-0x614c are 1.0f and 0.0f. */
 #include "match/ctx.h"
@@ -10,7 +10,7 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef struct Character Character;
 typedef struct Navigator { char p0[0x2c]; Character *target; } Navigator;
-typedef struct Counter {
+typedef struct DodgeModule {
     char p0[0x1c];
     int moduleId;
     char p20[8];
@@ -23,11 +23,11 @@ typedef struct Counter {
     float until;
     float cooldown;
     Bits8 flags;
-} Counter;
+} DodgeModule;
 extern float D_80360434[];
-void DodgeModule_on_attack(Counter *, Character *, int);
-void DodgeModule_on_missile(Counter *, Character *);
-void DodgeModule_choose_state(Counter *);
+void DodgeModule_on_attack(DodgeModule *, Character *, int);
+void DodgeModule_on_missile(DodgeModule *, Character *);
+void DodgeModule_choose_state(DodgeModule *);
 
 static inline int accepts(MsgRing *q, int type)
 {
@@ -74,7 +74,7 @@ static inline MsgSlot *nextMessage(MsgRing *q) {
     return findMessage(q);
 }
 
-void DodgeModule_read_notes(Counter *o) {
+void DodgeModule_read_notes(DodgeModule *o) {
     MsgSlot *e;
     for (e = firstMessage(&o->manager->ring, 1 << o->moduleId); e != 0; e = nextMessage(&o->manager->ring)) {
         switch (e->type) {

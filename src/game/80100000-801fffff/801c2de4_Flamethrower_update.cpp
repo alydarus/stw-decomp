@@ -32,6 +32,7 @@ struct V4
 #define SHARED_OWN_V3
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef struct 
 {
   f32 x;
@@ -66,20 +67,12 @@ typedef struct
   f32 fade;
   f32 remainder;     /* of the fade, 801c3b10 */
 } P;
-typedef struct 
-{
-  char p[0x30];
-  u8 x30h : 1;
-  u8 format : 7;
-  char p31[0xb];
-  s8 volume;
-} Ent;
 typedef struct Skeleton 
 {
   char p0[4];
   int bone_count;
   char p8[4];
-  Ent *anim_data[0x186];
+  AnimClip *anim_data[0x186];
   u8 bone_map[0x24];
 } Skeleton;
 typedef struct 
@@ -290,17 +283,17 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
   if (o->stopped == 0)
   {
     own = o->owner;
-    Ent *e = own->anim.skeleton->anim_data[own->anim.clip_id];
+    AnimClip *e = own->anim.skeleton->anim_data[own->anim.clip_id];
     int bone;
     V3 cur;
     V3 step;
     int cnt;
     Mesh *m;
     int j;
-    if (!(e->format == 1))
+    if (!(e->meta.impact.type == 1))
       bone = 0x3c;
     else
-      bone = e->volume;
+      bone = e->meta.impact.weapon;
     if (bone == 0x3c)
       WeaponVolume_world_points_single(&own->weapon_kind, &pos[0], GetBone(own, own->weapon_kind));
     else

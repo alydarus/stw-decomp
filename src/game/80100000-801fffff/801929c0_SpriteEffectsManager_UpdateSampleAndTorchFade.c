@@ -9,10 +9,10 @@ typedef struct {
     void *sample;
     char p1f54[0x1f68 - 0x1f54];
     void *torch;
-} EffectTable;
+} SpriteEffectsManager;
 void SampledEffectPool_UpdateFade(void *sample);
 void TorchEffects_UpdateFade(void *torch);
-void SpriteEffectsManager_UpdateSampleAndTorchFade(EffectTable *table) {
+void SpriteEffectsManager_UpdateSampleAndTorchFade(SpriteEffectsManager *table) {
     if (table->sample != 0) SampledEffectPool_UpdateFade(table->sample);
     if (table->torch != 0) TorchEffects_UpdateFade(table->torch);
 }

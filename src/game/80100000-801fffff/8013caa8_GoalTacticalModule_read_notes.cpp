@@ -16,11 +16,11 @@ typedef struct {
     CombatManager *manager;
     char p2c[0xa8 - 0x2c];
     int state;
-} Brain;
+} GoalTacticalModule;
 
-extern void GoalTacticalModule_set_state(Brain *, int);
+extern void GoalTacticalModule_set_state(GoalTacticalModule *, int);
 
-void GoalTacticalModule_read_notes(Brain *o) {
+void GoalTacticalModule_read_notes(GoalTacticalModule *o) {
     MsgSlot *message;
 
     for (message = MsgRing_First(&o->manager->ring, 0); message != 0; message = MsgRing_Next(&o->manager->ring)) {

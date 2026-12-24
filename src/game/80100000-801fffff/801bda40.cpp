@@ -7,7 +7,7 @@
    and stores with an indexed address (stwx / stfsx / sthx / stbx from 0x801bdc34 to 0x801bdda4). */
 typedef unsigned char u8;
 typedef signed char s8;
-struct Kind {
+struct BattleStats {
     char p0[0x77];
     u8 x77a : 2, screams : 2, x77b : 4;
     u8 x78a : 2, fireproof : 1, halfFire : 1, x78b : 4;
@@ -23,7 +23,7 @@ struct Character {
     u8 x239a : 6, burning : 1, x239b : 1;
     u8 x23aa : 6, gone : 1, x23ab : 1;
     char p23b[0x310 - 0x23b];
-    Kind *type;
+    BattleStats *type;
     char p314[6];
     short stagger;
     char p31c[0xe50 - 0x31c];
@@ -156,7 +156,7 @@ void Burns::Light(Character *who, short time, float length, void *by) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Kind, AFTER(Kind, p0, Shared_BattleStats, flags77));
+SAME_LAYOUT(BattleStats, AFTER(BattleStats, p0, Shared_BattleStats, flags77));
 SAME_LAYOUT(Character, AT(Character, at, Shared_Character, pos) && AT(Character, rider, Shared_Character, power) && AT(Character, kind, Shared_Character, char_type) &&
     AFTER(Character, pc8, Shared_Character, flags233) && AFTER(Character, p234, Shared_Character, flags239) && AT(Character, type, Shared_Character, health.stats) &&
     AT(Character, stagger, Shared_Character, health.hp));

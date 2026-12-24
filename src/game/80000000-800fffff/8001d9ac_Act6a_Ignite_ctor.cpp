@@ -19,8 +19,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct R { char p0[0x28]; f32 offset_z; char p2c[0xc]; f32 impact_time; };
-struct Skeleton { char p0[0xc]; R *e[1]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void ActorAnimView_GetRootMotion(void *, V3 *, f32);
@@ -73,9 +73,9 @@ Act6a_Ignite::Act6a_Ignite(Character *o, int k, int m, const V4 *v) : Activity(o
     o->flags23a.b5 = 0;
     {
         V3 l;
-        R *r = o->anim.skeleton->e[o->anim.clip_id];
-        ActorAnimView_GetRootMotion(&o->anim, &l, r->impact_time);
-        x24.set(0.0f, 0.0f, -(l.z + r->offset_z), ang);
+        AnimClip *r = o->anim.skeleton->anim_data[o->anim.clip_id];
+        ActorAnimView_GetRootMotion(&o->anim, &l, r->meta.impact.impact_time);
+        x24.set(0.0f, 0.0f, -(l.z + r->offset.z), ang);
     }
     {
         f32 dx, dz;

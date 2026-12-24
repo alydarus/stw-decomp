@@ -1,6 +1,6 @@
 /* 80129238 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TargetModule_find_target_crowd; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 801271a0 identifies the Crowd head and the shared selection at +0x18,
- * copied to Navigator +0xa0. GC 8012b22c filters the head against the current
+ * copied to TargetModule +0xa0. GC 8012b22c filters the head against the current
  * target. Character position is +0x14 in w6_types.h. GC 8012aecc and 8012af04
  * write the same crowd pointers. The registry stride is 0x20. */
 #include "match/ctx.h"
@@ -15,14 +15,14 @@ typedef struct Crowd {
 } Crowd;
 
 
-typedef struct Navigator {
+typedef struct TargetModule {
     char p0[0x24];
     Character *owner;
     CombatManager *manager;
     Character *target;
     char p30[0xa0 - 0x30];
     Crowd *targetCrowd;
-} Navigator;
+} TargetModule;
 
 typedef struct {
     Crowd *crowds;
@@ -30,9 +30,9 @@ typedef struct {
 } Registry;
 
 extern Registry D_803a8674[];
-extern u8 TargetModule_can_attack(Navigator *, Character *, int, int, float);
+extern u8 TargetModule_can_attack(TargetModule *, Character *, int, int, float);
 
-void TargetModule_find_target_crowd(Navigator *nav)
+void TargetModule_find_target_crowd(TargetModule *nav)
 {
     Crowd *crowd;
     Crowd *closest;

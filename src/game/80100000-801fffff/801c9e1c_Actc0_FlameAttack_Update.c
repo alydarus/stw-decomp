@@ -5,8 +5,8 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/sound.h"
-typedef struct { char p0[0x32]; u8 flame_from, flame_to; } R;    /* frames (0.05 s) of the clip between which the flame burns */
-typedef struct Skeleton { char p0[0xc]; R *anim_data[1]; } Skeleton;
+#include "match/anim_clip.h"
+typedef struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct { ActivityData base; Character *target; u32 target_uid; int flamethrower; int steam; int sparks; float time; char reach[4]; int step; FxHandle sound; } O;
 typedef struct { float x0, x4, x8, xc, x10; } DT;
 extern DT D_80360434;
@@ -59,7 +59,7 @@ static inline void stop(O *o) {
 }
 void Actc0_FlameAttack_Update(O *o) {
     float k;
-    R *r;
+    AnimClip *r;
     float tgt;
     float t;
     float delta;
@@ -76,12 +76,12 @@ void Actc0_FlameAttack_Update(O *o) {
     switch (o->step) {
     case 0:
         setang(o->base.owner, k);
-        if (!(o->base.owner->anim.time >= 0.05f * r->flame_from)) break;
+        if (!(o->base.owner->anim.time >= 0.05f * r->meta.impact.start_pain)) break;
         o->time = 1.0f;
         o->step = 1;
     case 1:
         setang(o->base.owner, k);
-        if (o->base.owner->anim.time >= 0.05f * r->flame_to) {
+        if (o->base.owner->anim.time >= 0.05f * r->meta.impact.end_pain) {
             o->step = 3;
             break;
         }
@@ -104,7 +104,7 @@ void Actc0_FlameAttack_Update(O *o) {
         }
         break;
     case 2:
-        if (o->base.owner->anim.time >= 0.05f * r->flame_to) {
+        if (o->base.owner->anim.time >= 0.05f * r->meta.impact.end_pain) {
             stop(o);
             o->step = 3;
             break;

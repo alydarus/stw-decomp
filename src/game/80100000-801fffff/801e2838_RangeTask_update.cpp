@@ -45,7 +45,7 @@ enum Team { TEAM_FIRST, TEAM_COUNT = 22 };
 
 struct Character;
 
-struct Note {
+struct MsgSlot {
     Character *from;
     f32 range2;
     u8 is_free;
@@ -55,8 +55,8 @@ struct Note {
     int listeners;
 };
 
-struct NoteRing {
-    Note note[10];
+struct MsgRing {
+    MsgSlot note[10];
     u32 posted;
     u8 pcc[9];
     u8 live;
@@ -75,13 +75,13 @@ struct NoteRing {
         }
     }
 
-    Note *take(int type)
+    MsgSlot *take(int type)
     {
         posted |= type;
         s8 at = write;
         s8 first = at;
         do {
-            Note *n = &note[at];
+            MsgSlot *n = &note[at];
             if (n->is_free != 0) {
                 n->is_free = 0;
                 n->flag = 0;
@@ -107,11 +107,11 @@ struct NoteRing {
 struct CombatManager {
     u8 on;
     char p1[7];
-    NoteRing ring;
+    MsgRing ring;
 
-    Note *send(int type)
+    MsgSlot *send(int type)
     {
-        NoteRing *r = &ring;
+        MsgRing *r = &ring;
         if (r->posted & type)
             r->cancel(type);
         return r->take(type);
@@ -174,7 +174,7 @@ extern "C" void RangeTask_update(O_801e2838 *o)
         if (mgr) {
             who = o->who;
             if (table_bit(c, (Team)who->team) && mgr->on) {
-                Note *n = mgr->send(0x8000000);
+                MsgSlot *n = mgr->send(0x8000000);
                 n->from = who;
                 n->range2 = range2;
                 n->flag = 1;
@@ -185,11 +185,11 @@ extern "C" void RangeTask_update(O_801e2838 *o)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Note, AT(Note, from, Shared_MsgSlot, arg.sender) && AT(Note, range2, Shared_MsgSlot, arg2.range2) && AT(Note, is_free, Shared_MsgSlot, is_free) &&
-    AT(Note, flag, Shared_MsgSlot, flag) && AT(Note, type, Shared_MsgSlot, type) && AT(Note, listeners, Shared_MsgSlot, listeners) &&
-    sizeof(Note) == sizeof(Shared_MsgSlot));
-SAME_LAYOUT(NoteRing, AT(NoteRing, note, Shared_MsgRing, slot) && AT(NoteRing, posted, Shared_MsgRing, posted_types) && AT(NoteRing, live, Shared_MsgRing, live) &&
-    AT(NoteRing, write, Shared_MsgRing, write) && sizeof(NoteRing) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(MsgSlot, AT(MsgSlot, from, Shared_MsgSlot, arg.sender) && AT(MsgSlot, range2, Shared_MsgSlot, arg2.range2) && AT(MsgSlot, is_free, Shared_MsgSlot, is_free) &&
+    AT(MsgSlot, flag, Shared_MsgSlot, flag) && AT(MsgSlot, type, Shared_MsgSlot, type) && AT(MsgSlot, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(MsgSlot) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(MsgRing, AT(MsgRing, note, Shared_MsgRing, slot) && AT(MsgRing, posted, Shared_MsgRing, posted_types) && AT(MsgRing, live, Shared_MsgRing, live) &&
+    AT(MsgRing, write, Shared_MsgRing, write) && sizeof(MsgRing) == sizeof(Shared_MsgRing));
 SAME_LAYOUT(CombatManager, AT(CombatManager, on, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring));
 SAME_LAYOUT(Character, AT(Character, team, Shared_Character, alliance_group) && AT(Character, health, Shared_Character, health) && AT(Character, mgr, Shared_Character, combat_mgr) &&
     sizeof(Character) == sizeof(Shared_Character));

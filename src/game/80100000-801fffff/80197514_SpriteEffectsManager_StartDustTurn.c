@@ -6,9 +6,9 @@
 typedef struct {
     char p0[0x1f54];
     void *dust;
-} EffectTable;
+} SpriteEffectsManager;
 void fn_800b9e84(void *, const void *pos);
-void SpriteEffectsManager_StartDustTurn(EffectTable *table, const void *pos) {
+void SpriteEffectsManager_StartDustTurn(SpriteEffectsManager *table, const void *pos) {
     void *pool = table->dust;
     if (pool != 0) fn_800b9e84(pool, pos);
 }

@@ -2,6 +2,7 @@
 /* Field names: character_generated.h; aim_target (801d9f38). */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* ORIGINAL READS UNSET VALUE: w of the velocity is never set (DOL stfs f29, 0x30(r31), never written) - give it a value in the PC port */
 
@@ -25,8 +26,7 @@ struct V4 {
 static inline void rot(f32 *x, f32 *z, f32 a) { f32 c, s, t; t = *x; s = cos(a); c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
 /* the second turn goes through this one-level wrapper in the original: x50 is coloured (f25, lfs at 0x8000fc48) between cos #1 (f26) and sin #2 (f24) */
 static inline void rotV(V4 *v, f32 a) { rot(&v->x, &v->z, a); }
-struct P { char p[8]; f32 x8; char pc[4]; f32 x10, x14, x18, x1c; };
-struct PT { char p[0xc]; P *xc[1]; };
+struct PT { char p[0xc]; AnimClip *anim_data[1]; };
 struct S { char p[0xc]; f32 z_target_speed; };
 struct Character {
     char p0[0x24];
@@ -103,7 +103,7 @@ static inline void setState(Character *p, int s, f32 k) {
 }
 Act1c_ReadyMove::Act1c_ReadyMove(Character *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
     int st;
-    P *p;
+    AnimClip *p;
     V4 d, o;
     f32 k;
     if (type == 1) a->f30c.a3 = 1;
@@ -122,18 +122,18 @@ Act1c_ReadyMove::Act1c_ReadyMove(Character *a, int type, u8 c, f32 ang) : M_8031
     }
     st = Act1c_ReadyMove_PickAnim(this, wrap(ang - a->yaw, 6.2831855f));
     d = V4(0.0f, 0.0f, a->stats->z_target_speed);
-    p = a->skeleton->xc[st];
+    p = a->skeleton->anim_data[st];
     k = 1.0f;
     if (d.z > 0.0f) {
-        k = d.z / (p->x10 / p->x8);
+        k = d.z / (p->distance / p->length);
         if (k > 1.2f) k = 1.2f;
         rot(&d.x, &d.z, ang);
-        o.x = p->x14;
-        o.y = p->x18;
-        o.z = p->x1c;
+        o.x = p->travel.x;
+        o.y = p->travel.y;
+        o.z = p->travel.z;
         rotV(&o, a->yaw);
         o *= k;
-        o /= p->x8;
+        o /= p->length;
         a->f233.a7 = 1;
         a->phys_enabled = 0;
         a->vel = d - o;

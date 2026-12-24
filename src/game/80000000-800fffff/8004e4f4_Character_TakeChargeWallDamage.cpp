@@ -25,7 +25,7 @@ struct Activity {
 static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
 struct PowerState { char p0[0x1c]; u8 rage_mode; };
-struct HealthStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags77; char p78; Bits flags79; };
+struct BattleStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags77; char p78; Bits flags79; };
 struct CombatManager { char p0[0x138]; int battle_mode; };
 struct Skeleton { char p0[0x61c]; int damage_table; };
 struct Character {
@@ -33,7 +33,7 @@ struct Character {
     PlayerProgress *progress; PowerState *power; int char_type; char pc8[0x188 - 0xc8]; Skeleton *skeleton;
     char p18c[0x1ac - 0x18c]; int anim_id; char p1b0[0x233 - 0x1b0]; Bits flags233, flags234, flags235;
     char p236[0x239 - 0x236]; Bits flags239, flags23a; char p23b[0x24c - 0x23b]; Activity activity;
-    char p258[0x30c - 0x258]; Bits state30c; char p30d[3]; HealthStats *stats; void *health_owner; char p318[2]; short hp, shield_strength;
+    char p258[0x30c - 0x258]; Bits state30c; char p30d[3]; BattleStats *stats; void *health_owner; char p318[2]; short hp, shield_strength;
     char p31e[0x34c - 0x31e]; int health_mode; char p350[0x370 - 0x350]; Character *last_hitter; char p374[0x548 - 0x374];
     CombatManager *combat_mgr; char p54c[0x5d0 - 0x54c]; Bits flags5d0; char p5d1[0x5e4 - 0x5d1]; Character *last_attacker; int last_attacker_uid;
     char p5ec[0x5f4 - 0x5ec]; int weapon_kind;
@@ -135,8 +135,8 @@ void Character_TakeChargeWallDamage(Character *c) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, flags_lo, Shared_ActivityData, flags.byte.lo) && AT(Activity, id, Shared_ActivityData, id));
-SAME_LAYOUT(HealthStats, AT(HealthStats, remap, Shared_BattleStats, impact_level_remap) && AT(HealthStats, max_health, Shared_BattleStats, max_health) && AT(HealthStats, flags77, Shared_BattleStats, flags77) &&
-    AT(HealthStats, p78, Shared_BattleStats, flags78) && AT(HealthStats, flags79, Shared_BattleStats, flags79));
+SAME_LAYOUT(BattleStats, AT(BattleStats, remap, Shared_BattleStats, impact_level_remap) && AT(BattleStats, max_health, Shared_BattleStats, max_health) && AT(BattleStats, flags77, Shared_BattleStats, flags77) &&
+    AT(BattleStats, p78, Shared_BattleStats, flags78) && AT(BattleStats, flags79, Shared_BattleStats, flags79));
 SAME_LAYOUT(CombatManager, AT(CombatManager, battle_mode, Shared_CombatManager, battle_mode_b));
 SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, x, Shared_Character, pos.x) && AT(Character, y, Shared_Character, pos.y) &&
     AT(Character, z, Shared_Character, pos.z) && AT(Character, yaw, Shared_Character, yaw) && AT(Character, progress, Shared_Character, progress) &&

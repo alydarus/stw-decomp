@@ -4,7 +4,7 @@
    GC 8012b268..70 uses f1 and r6 independently. Xbox 0xc64b0 puts the float between the flags
    (0xc6506, 0xc6534, 0xc6565). Xbox 0xc6546..4d calls vector subtraction and magXZ2 (0x1ad760, 0x1ad550).
    GC 8012b328..38 stores xyz. As in 801283a0, the fourth lane is unused.
-   Character, Health and BattleStats follow the generated headers. Navigator is manager +0x104 in w6_types.h.
+   Character, Health and BattleStats follow the generated headers. TargetModule is manager +0x104 in w6_types.h.
    See 80126404 for the target and count and 8012b0ac for the list, mode and flag tests. The local view
    extends through +0x128 read by 800a026c. GC 8012b2e0 and 8012b4fc sign-extend the +0x74 stats byte.
    Xbox 0xc65b0 calls engaged (0x27860), enough_attackers (0xc5df0), ready (0x675b0) and listed (0xc61e0). */
@@ -54,7 +54,7 @@ struct CharacterView : Character {
     bool engaged() const { return ((void *const)ladder) != 0 && !flags56c.b2; }
 };
 
-struct Navigator {
+struct TargetModule {
     char p0[0x24];
     Character *owner;
     char p28[4];
@@ -79,7 +79,7 @@ struct Navigator {
 
 static inline u32 hostile_groups(AllianceGroup g) { return D_8038ca98[(u8)g]; }
 
-extern "C" bool TargetModule_can_attack(Navigator *nav, Character *c, bool check_count, bool check_ready, f32 dist2)
+extern "C" bool TargetModule_can_attack(TargetModule *nav, Character *c, bool check_count, bool check_ready, f32 dist2)
 {
     Character *self = nav->owner;
     if (!((1u << c->alliance_group) & hostile_groups((AllianceGroup)self->alliance_group)))

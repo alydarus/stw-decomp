@@ -4,9 +4,9 @@ u8 DirtPlumeEffect_Update(void *, int, f32);
 void DirtPlumeEffect_HideQuads(void *);
 /* item list with the count at +0xc and the item array at +0x14; finished items are released and
    swapped behind the end */
-struct List { char pad0[0xc]; int count; char pad10[4]; void **items; };
+struct DirtPlumePool { char pad0[0xc]; int count; char pad10[4]; void **items; };
 
-void DirtPlumePool_Update(struct List *list, int arg, f32 dt)
+void DirtPlumePool_Update(struct DirtPlumePool *list, int arg, f32 dt)
 {
     int i;
     for (i = 0; i < list->count; i++) {

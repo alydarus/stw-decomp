@@ -6,11 +6,9 @@
    impact_time is that frame times 0.05 s. weapon: 8003e968 stores the result of 8003d9d0 (AnimMeta_weapon_id) at
    +0x3c. */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct B30 { u8 a0 : 1, n : 7; };
-struct B3e { u8 a0 : 1, b : 7; };
-typedef struct { char p[0x20]; float offset_to_impact[4]; struct B30 f30; u8 frames_to_impact; char p32[6]; float impact_time; u8 weapon; char p3d; struct B3e f3e; } O;
 extern char D_80315fb0[];
 extern char *fn_802cd05c(const char *, const char *);
 extern int strlen(const char *);
@@ -1613,22 +1611,22 @@ static inline u8 getf(char *s, const char *key, float *v) {
     }
     return 0;
 }
-void AnimMeta_parse_impact_time(O *o, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+void AnimMeta_parse_impact_time(AnimClip *o, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int v;
     float f;
     float z;
     float w;
-    o->f30.a0 = 1;
-    o->f30.n = 1;
-    o->f3e.a0 = 0;
-    if (geti(s, D_80315fb0, &v)) o->frames_to_impact = --v;
-    o->impact_time = 0.05000000074505806f * (u32)v;
+    o->meta.impact.busy = 1;
+    o->meta.impact.type = 1;
+    o->meta.impact.z_was_negative = 0;
+    if (geti(s, D_80315fb0, &v)) o->meta.impact.frames_to_impact = --v;
+    o->meta.impact.impact_time = 0.05000000074505806f * (u32)v;
     z = 0.0f;
     if (getf(s, "Z_OFFSET_TO_IMPACT ", &f)) z = f;
-    o->offset_to_impact[0] = 0.0f;
-    o->offset_to_impact[1] = 0.0f;
-    o->offset_to_impact[2] = z;
-    o->offset_to_impact[3] = w;
-    o->weapon = 0x3c;
-    o->f30.a0 = 0;
+    o->offset.x = 0.0f;
+    o->offset.y = 0.0f;
+    o->offset.z = z;
+    o->offset_w = w;
+    o->meta.impact.weapon = 0x3c;
+    o->meta.impact.busy = 0;
 }

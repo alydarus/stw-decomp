@@ -7,8 +7,8 @@
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
-/* Thrown: 80082658 updates it and lands the character */
-struct Thrown : Activity {
+/* Act39_FallLoop: 80082658 updates it and lands the character */
+struct Act39_FallLoop : Activity {
     int landed;
 };
 /* opposite of EndLock in 8001022c; 80015898 writes the same pair after the same flags234 / hang_time stores */
@@ -16,7 +16,7 @@ static inline void StartLock(Character *a) {
     a->flags233.b6 = 0;
     a->flags233.b7 = 1;
 }
-extern "C" void Act39_FallLoop_Begin(Thrown *t) {
+extern "C" void Act39_FallLoop_Begin(Act39_FallLoop *t) {
     t->owner->state30c.b6 = 1;
     t->byte().hi.b2 = 0;
     t->byte().hi.b1 = 0;

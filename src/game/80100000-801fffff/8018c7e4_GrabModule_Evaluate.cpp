@@ -20,7 +20,7 @@ struct Slot {
     char p4[0x10];
 };
 
-struct Stats {
+struct Health {
     Def *def;
     char p4[0xc];
     f32 dist;
@@ -39,7 +39,7 @@ struct Foe {
     char p235[0x30c - 0x235];
     Bits f30c;
     char p30d[3];
-    Stats st;
+    Health st;
 };
 
 struct Anim {
@@ -47,7 +47,7 @@ struct Anim {
     Bits f24c;
 };
 
-struct Owner {
+struct CombatManager {
     char p0[0xd0];
     u32 posted_types;
     int pump_mask;
@@ -73,7 +73,7 @@ struct Ref {
 
 struct AI {
     char p0[0x28];
-    Owner *x28;
+    CombatManager *x28;
     Foe *x2c;
     Ctl *x30;
     char p34[0xf8 - 0x34];
@@ -111,17 +111,17 @@ static inline u8 ref_ok(AI *a)
     return 1;
 }
 
-static inline s8 pending(Owner *o)
+static inline s8 pending(CombatManager *o)
 {
     return (o->posted_types & 4) ? o->live : 0;
 }
 
-static inline f32 slot_t(const Stats *st, u8 i)
+static inline f32 slot_t(const Health *st, u8 i)
 {
     return st->slot[i].t;
 }
 
-static inline void set_slot_t(Stats *st, u8 i, f32 v)
+static inline void set_slot_t(Health *st, u8 i, f32 v)
 {
     if (v != slot_t(st, i))
         st->slot[i].t = v;
@@ -137,7 +137,7 @@ static inline u8 busy(Anim *an)
     return r;
 }
 
-static inline bool full(Stats *st)
+static inline bool full(Health *st)
 {
     if (st->a >= st->def->mullered_block_count || st->b >= st->def->totally_mullered_block_count)
         return true;
@@ -147,7 +147,7 @@ static inline bool full(Stats *st)
 extern "C" void GrabModule_Evaluate(AI *a)
 {
     u8 i;
-    Owner *o;
+    CombatManager *o;
 
     if (!ref_ok(a) && (a->x11c == 1 || a->x11c == 2))
         GrabModule_SetState(a, 0);
@@ -194,11 +194,11 @@ extern "C" void GrabModule_Evaluate(AI *a)
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Def, AT(Def, mullered_block_count, Shared_BattleStats, mullered_block_count) && AT(Def, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count));
-SAME_LAYOUT(Stats, AT(Stats, def, Shared_Health, stats) && AT(Stats, dist, Shared_Health, dist_sq) && AT(Stats, a, Shared_Health, muller_count_a) &&
-    AT(Stats, b, Shared_Health, muller_count_b));
+SAME_LAYOUT(Health, AT(Health, def, Shared_Health, stats) && AT(Health, dist, Shared_Health, dist_sq) && AT(Health, a, Shared_Health, muller_count_a) &&
+    AT(Health, b, Shared_Health, muller_count_b));
 SAME_LAYOUT(Foe, AT(Foe, char_type, Shared_Character, char_type) && AT(Foe, f234, Shared_Character, flags234) && AT(Foe, f30c, Shared_Character, state30c) &&
     AT(Foe, st, Shared_Character, health));
 SAME_LAYOUT(Anim, AT(Anim, f24c, Shared_Character, activity));
-SAME_LAYOUT(Owner, AT(Owner, posted_types, Shared_CombatManager, ring.posted_types) && AT(Owner, pump_mask, Shared_CombatManager, ring.pump_mask) && AT(Owner, live, Shared_CombatManager, ring.live) &&
-    AT(Owner, owner, Shared_CombatManager, owner) && AT(Owner, frame_time, Shared_CombatManager, frame_time));
+SAME_LAYOUT(CombatManager, AT(CombatManager, posted_types, Shared_CombatManager, ring.posted_types) && AT(CombatManager, pump_mask, Shared_CombatManager, ring.pump_mask) && AT(CombatManager, live, Shared_CombatManager, ring.live) &&
+    AT(CombatManager, owner, Shared_CombatManager, owner) && AT(CombatManager, frame_time, Shared_CombatManager, frame_time));
 SAME_LAYOUT(Ref, AT(Ref, uid, Shared_Character, uid));

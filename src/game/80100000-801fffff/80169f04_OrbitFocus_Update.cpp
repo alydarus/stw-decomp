@@ -14,7 +14,7 @@ struct V4 {
     void RotY(f32 a) { f32 c = cosf(a); f32 s = sinf(a); f32 ox = x; x = ox * c + z * s; z = ox * -s + z * c; }
 };
 struct Pad { char p0[4]; f32 zoom; char p8[4]; f32 pitch, yaw; };
-struct Camera {
+struct OrbitFocus {
     char p0[4];
     V4 pos;
     char p14[4];
@@ -32,7 +32,7 @@ inline f32 WrapAngle(f32 a) { return a - 6.2831855f * (f32)Round(a / 6.2831855f)
 inline f32 Deadzone(f32 t, f32 k) { if (t > 0.0f) t += k; else t -= k; return t; }
 
 // Orbit camera update from pad input: zoom, yaw and pitch, then place the camera around its target.
-extern "C" void OrbitFocus_Update(Camera *c) {
+extern "C" void OrbitFocus_Update(OrbitFocus *c) {
     Pad *in = ActiveCharacters_GetPlayerStick(D_80358f58);
     if (in->zoom > 0.005f || in->zoom < -0.005f) {
         c->dist -= CameraStick_CubicCurve(in->zoom, 8.0f);

@@ -56,7 +56,7 @@ struct Slot {
         SetTint(i, 0x80, 0x80, 0x80, 0x80);
     }
 };
-struct Marker {
+struct Crosshair {
     Slot *slot;
     u32 first;
     int width;
@@ -65,9 +65,9 @@ struct Marker {
 /* read through a pointer that is not const: the DOL reads the bytes again for every vertex
    (0x800c0280 for the size, then 0x800c02a8 and 0x800c03ac); 0x800c0bfc reads the same table the same way */
 extern "C" const Color D_802f60a8[];
-extern "C" void Crosshair_Init(Marker *m, Slot **table, int row, u32 first);
+extern "C" void Crosshair_Init(Crosshair *m, Slot **table, int row, u32 first);
 /* a diamond around the cursor */
-void Crosshair_Init(Marker *m, Slot **table, int row, u32 first) {
+void Crosshair_Init(Crosshair *m, Slot **table, int row, u32 first) {
     Color *uv = (Color *)D_802f60a8;
     Slot *s;
     u32 i, block;

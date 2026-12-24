@@ -28,15 +28,12 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-struct Clip {
-    char p0[0x14];
-    V4 offset;
-};
 
 struct Skeleton {
     char p0[0xc];
-    Clip *clip[0x184];
+    AnimClip *anim_data[0x184];
 };
 
 
@@ -188,11 +185,11 @@ extern "C" void Start__19Activity_ImpactAnimFP2V4P9CharacterUsPfii(Pair *p, cons
     } else if (dir) {
         Activity_ImpactAnim_StartPush(p, *dir);
     } else {
-        Clip *c;
+        AnimClip *c;
         p->c1 = 0;
         p->c2 = 1;
-        c = p->actor->anim.skeleton->clip[p->actor->anim.clip_id];
-        V4 offset(c->offset);
+        c = p->actor->anim.skeleton->anim_data[p->actor->anim.clip_id];
+        V4 offset(*(const V4 *)&c->travel);
         offset.rotY(ang);
         V4 v;
         v = p->actor->pos + offset;

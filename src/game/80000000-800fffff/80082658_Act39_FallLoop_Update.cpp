@@ -21,7 +21,7 @@ struct V4 {
 /* a joint of the figure as it stands now: three rows of four */
 struct Joint { float m[3][4]; float x30[4]; };
 /* an actor that was thrown through the air */
-struct Thrown {
+struct Act39_FallLoop {
     ActivityData base;
     int landed;
     float shieldTime;
@@ -48,7 +48,7 @@ void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 float fabsf_ptr(float *);
 double atan2(double, double);
-void Act39_FallLoop_Update(Thrown *t);
+void Act39_FallLoop_Update(Act39_FallLoop *t);
 }
 static inline int RoundToInt(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -85,7 +85,7 @@ static inline u8 Playing(FxHandle *sound) {
     return OnStream(sound);
 }
 static inline float SidewaysSpeed(const Character *a) { return a->vel.x * a->vel.x + a->vel.z * a->vel.z; }
-static inline bool ShieldOver(const Thrown *t) { return t->shieldTime < 0.0f; }
+static inline bool ShieldOver(const Act39_FallLoop *t) { return t->shieldTime < 0.0f; }
 static inline u8 IsHeld(const Character *a) {
     u8 held = 0;
     if (a->health.mode == 2 || a->health.mode == 3) held = 1;
@@ -96,7 +96,7 @@ static inline void StopFlying(Character *a) {
     a->flags233.b7 = 0;
 }
 /* one step of the flight: lands when the ground is reached, else keeps the scream going */
-void Act39_FallLoop_Update(Thrown *t) {
+void Act39_FallLoop_Update(Act39_FallLoop *t) {
     V4 dust;
     V4 away;
     Character *a;

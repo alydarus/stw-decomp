@@ -2,10 +2,10 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 // variant 0: case 2: case 3: break;
-struct E { char pad[0x38]; f32 v38; };
-struct Skeleton { char pad[0xc]; E *a[1]; };
+struct Skeleton { char pad[0xc]; AnimClip *anim_data[1]; };
 struct T { ActivityData base; char p10[0x11 - 0x10]; s8 b11; char pad12[2]; f32 v14; };
 extern char D_803d6c24[];
 extern "C" {
@@ -28,12 +28,12 @@ static inline void playAt(Character *o, int st, float t) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 extern "C" void Actce_PowerAttackRadialTwin_Update(T *t) {
-    E *e = t->base.owner->anim.skeleton->a[t->base.owner->anim.clip_id];
+    AnimClip *e = t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
     static u8 cnt = 0;
     switch ((int)t->base.flags.half.f6) {
     case 2: case 3: break;
     case 0:
-        if (t->base.owner->anim.time >= e->v38) {
+        if (t->base.owner->anim.time >= e->meta.impact.impact_time) {
             Character *o;
             Actce_PowerAttackRadialTwin_CollectTargets(t);
             o = t->base.owner;

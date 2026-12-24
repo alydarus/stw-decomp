@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 u8 BangEffect_Update(void *, int, f32);
 /* item list with a 16-bit count at +6 and the item array at +0xc; finished items are swapped behind the end */
-struct List { char pad0[6]; u16 count; char pad8[4]; void **items; };
+struct BangPool { char pad0[6]; u16 count; char pad8[4]; void **items; };
 
-void BangPool_Update(struct List *list, int arg, f32 dt)
+void BangPool_Update(struct BangPool *list, int arg, f32 dt)
 {
     int i;
     for (i = 0; i < list->count; i++) {

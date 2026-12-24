@@ -17,7 +17,7 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
-struct Guard {
+struct TargetModule {
     char p0[0x24];
     Character *actor;
     CombatManager *clock;
@@ -34,13 +34,13 @@ struct Guard {
     u32 alarmed;
 };
 extern "C" {
-void TargetModule_update_target_velocity(Guard *);
-void TargetModule_update_target_pos(Guard *);
-void TargetModule_update_octants(Guard *, V4 *);
+void TargetModule_update_target_velocity(TargetModule *);
+void TargetModule_update_target_pos(TargetModule *);
+void TargetModule_update_octants(TargetModule *, V4 *);
 float Tactics_GetFarthestDistSq(void *);
-void TargetModule_update_goal(Guard *g);
+void TargetModule_update_goal(TargetModule *g);
 }
-void TargetModule_update_goal(Guard *g) {
+void TargetModule_update_goal(TargetModule *g) {
     if (g->target != 0) {
         TargetModule_update_target_velocity(g);
         TargetModule_update_target_pos(g);

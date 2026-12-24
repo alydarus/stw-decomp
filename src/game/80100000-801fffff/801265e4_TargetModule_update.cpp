@@ -98,7 +98,7 @@ struct Mailbox : CombatManager {
         }
     }
 };
-struct Brain {
+struct TargetModule {
     char p0[0x24]; Character *owner; Mailbox *manager; Character *target; Character *prev_target; char p34[4]; float scan_timer; Bits8 order_flags; char p3d[3]; int target_change;
     char p44[0x74 - 0x44]; Bits8 flags74; char p75[0x80 - 0x75]; Character *named_target; u32 named_target_uid; Character *oldTarget; u32 oldTargetId; char p90[0x98 - 0x90];
     u32 wantedId; u8 wanted_check_count; u8 wanted_force; Crowd *target_crowd; int mode; int saved_mode; char pac[0xb8 - 0xac]; int target_frames; char pbc[0xc6 - 0xbc]; u8 ownerOctant; char pc7; u8 aim_mode;
@@ -108,16 +108,16 @@ extern char D_8035b330[];
 Thing *EntityManager_get_entity_mapped(char *, u32 id);
 void Tactics_LeaveGroup(Health *, Character *);
 u8 Tactics_IsCrowded(Health *);
-void TargetModule_read_notes(Brain *);
-u8 TargetModule_is_candidate(Brain *, Character *);
-u8 TargetModule_change_target(Brain *, Character *, int, u8, int);
-void TargetModule_search_target(Brain *);
-void TargetModule_update_named_target(Brain *);
-void TargetModule_search_target_in_crowd(Brain *);
-void TargetModule_find_target_crowd(Brain *);
-u8 TargetModule_find_free_target(Brain *);
-void TargetModule_retarget(Brain *);
-void TargetModule_update(Brain *o);
+void TargetModule_read_notes(TargetModule *);
+u8 TargetModule_is_candidate(TargetModule *, Character *);
+u8 TargetModule_change_target(TargetModule *, Character *, int, u8, int);
+void TargetModule_search_target(TargetModule *);
+void TargetModule_update_named_target(TargetModule *);
+void TargetModule_search_target_in_crowd(TargetModule *);
+void TargetModule_find_target_crowd(TargetModule *);
+u8 TargetModule_find_free_target(TargetModule *);
+void TargetModule_retarget(TargetModule *);
+void TargetModule_update(TargetModule *o);
 }
 
 /* as in 8012ab24 */
@@ -144,7 +144,7 @@ static inline u8 Sector(float a) {
     return r;
 }
 /* lets go of the opponent: the body of TargetModule_drop_target, as in 801271a0 */
-static inline void DropTarget(Brain *o) {
+static inline void DropTarget(TargetModule *o) {
     Character *t;
     if (o->target && o->target->crowd) {
         if (o->owner->crowd) o->target->crowd->h12--;
@@ -170,12 +170,12 @@ static inline void DropTarget(Brain *o) {
     o->target_change = 1;
     o->target = 0;
 }
-static inline void UpdateCrowd(Brain *o) {
+static inline void UpdateCrowd(TargetModule *o) {
     if (o->owner->crowd) o->target_crowd = o->owner->crowd->target_crowd;
     if (o->target_crowd && o->target_crowd->count == 0) o->target_crowd = 0;
 }
 /* 80128b64 has the same test */
-static inline u8 Full(Brain *o, Character *c) {
+static inline u8 Full(TargetModule *o, Character *c) {
     u8 cap = o->owner->health.stats->max_muller_count;
     u8 lim = (cap * 5) >> 1;
     u8 r;
@@ -200,7 +200,7 @@ static inline u8 Gone(Character *u) {
 
 /* 801271a0 has the same five steps in its case 4. The search counter is set before the flags are cleared, as in
    801271a0, 80125638, 801257d0 and 8012a358. */
-static inline void ClearOrders(Brain *o) {
+static inline void ClearOrders(TargetModule *o) {
     int k = 0;
     o->order_flags.b3 = k;
     o->order_flags.b0 = k;
@@ -229,7 +229,7 @@ static inline void ClearOrders(Brain *o) {
 /* who the posted_types order (x3c.b4) is meant for; 0 when it names nobody or may not be attacked.
    Same kind of helper as owner() in 801271a0 (an id looked up, 0 without one) and KeepTarget() there (early return 0).
    The DOL also keeps the result apart from the caller's variable: that is what puts o in r31 and the mailbox in r30. */
-static inline Character *OrderTarget(Brain *o) {
+static inline Character *OrderTarget(TargetModule *o) {
     if (!o->wantedId) return 0;
     Character *t = EntityManager_get_entity_mapped(D_8035b330, o->wantedId)->owner();
     if (o->mode == 6) {
@@ -238,7 +238,7 @@ static inline Character *OrderTarget(Brain *o) {
     }
     return t;
 }
-void TargetModule_update(Brain *o) {
+void TargetModule_update(TargetModule *o) {
     if (o->named_target_uid) {
         if (!o->named_target) o->named_target = EntityManager_get_entity_mapped(D_8035b330, o->named_target_uid)->owner();
         if (!o->named_target || o->named_target_uid != o->named_target->uid) {
