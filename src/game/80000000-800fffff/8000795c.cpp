@@ -61,6 +61,12 @@ template <class T> struct Pool {
     Pool *owner;
     u32 room;
     u32 count;
+    /* written out at 80009450, 800099c8, 80009df4, 80009af0, 800095a4 */
+    u32 Count() const;
+    u32 Capacity() const;
+    T &operator[](u32 i);
+    T *Add(const T &item);
+    void push(const T &v, u32 n);
     Iterator<T> Begin() const { return Iterator<T>(count ? &base[0] : 0, *this); }
     Iterator<T> End() const { return Iterator<T>(0, *this); }
 };
@@ -80,27 +86,22 @@ template <class T> struct Stack {
         new (&data[size++]) T(v);
     }
 };
-extern "C" u32 *fn_80009df4(void *, int);
-extern "C" int *fn_80009af0(void *, const int *);
-extern "C" int fn_800099c8(void *);
-extern "C" u32 fn_80009450(void *);
-extern "C" void fn_800095a4(void *, const int *, int);
 extern Pool<int> D_8034c18c;
 extern Stack<int *> D_8034c1ac;
 
 extern "C" int *fn_8000795c(void) {
     if (D_8034c1ac.size == 0) {
-        if (*fn_80009df4(&D_8034c18c, 0) == 0) {
+        if ((u32)D_8034c18c[0] == 0) {
             for (Iterator<int> i = D_8034c18c.Begin(); !i.AtEnd(D_8034c18c); i.Next()) {
                 D_8034c1ac.push(i.at);
             }
         } else {
             int zero = 0;
-            int *first = fn_80009af0(&D_8034c18c, &zero);
+            int *first = D_8034c18c.Add(zero);
             D_8034c1ac.push(first);
-            u32 n = fn_800099c8(&D_8034c18c) - fn_80009450(&D_8034c18c);
+            u32 n = D_8034c18c.Capacity() - D_8034c18c.Count();
             int fill = 0;
-            fn_800095a4(&D_8034c18c, &fill, n);
+            D_8034c18c.push(fill, n);
             int *q = D_8034c1ac.back();
             while (n--) {
                 q++;

@@ -62,8 +62,8 @@ struct GxSetup {
     }
 };
 /* shared header statics */
-Half g1(0x7fff);
-Half g2(0x4000);
+static Half g1(0x7fff);
+static Half g2(0x4000);
 static Palette gc;
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Batch gbatch[0x14];

@@ -1,3 +1,3 @@
-/* fn_802307e8 @ 802307e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
+/* fn_802307e8__12Ent_KICKABLEFv @ 802307e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
 /* Virtual function: +0x158 of the class table 8033ba5c (Ent_KICKABLE); called from 802307cc. */
-void fn_802307e8(void *self) {}
+void fn_802307e8__12Ent_KICKABLEFv(void *self) {}

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { int pad0; int i0; int pad1; int ic; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char fn_80279dec[], D_s_80279e28[], D_b_8033f770[], D_c_8030e2e8[];
+extern char fn_80279dec[], fn_80279e28[], D_b_8033f770[], D_c_8030e2e8[];
 void *fn_80268b30(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -20,7 +20,7 @@ void fn_802798bc(S *p, int cap) {
     }
     if (c) {
         void *m = fn_80268b30(c * 0x10 + 0x10, D_b_8033f770, D_c_8030e2e8 + 0x172, 0x38, 4);
-        p->items = __construct_new_array(m, D_s_80279e28, fn_80279dec, 0x10, c);
+        p->items = __construct_new_array(m, fn_80279e28, fn_80279dec, 0x10, c);
     }
     c = p->cap;
     if (p->arr) {

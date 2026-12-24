@@ -4,7 +4,7 @@ M2C_UNK fn_800666e8(s32, s32);
 M2C_UNK Entity_remove_from_update_list(s32);
 M2C_UNK fn_802302fc(s32);
 
-void fn_80230158(s32 arg0) {
+void fn_80230158__12Ent_KICKABLEFv(s32 arg0) {
     fn_802302fc(arg0);
     fn_800666e8(arg0, arg0);
     Entity_remove_from_update_list(arg0);

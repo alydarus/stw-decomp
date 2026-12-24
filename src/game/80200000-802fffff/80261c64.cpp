@@ -18,8 +18,8 @@ inline void mk(Fx *f, u8 a, u8 b, u16 c, GC col, float x8, float xc, float x10, 
     f->a = a; f->b = b; f->col.r = col.r; f->col.g = col.g; f->col.b = col.b; f->col.a = col.a; f->c = c;
     f->xc = xc; f->x10 = x10; f->x14 = xc; f->x18 = x18; f->x8 = x8;
 }
-H g1(0x7fff);
-H g2(0x4000);
+static H g1(0x7fff);
+static H g2(0x4000);
 static const GC c0 = { 0x80, 0x64, 0x64, 0x40 };
 static const GC c1 = { 0xff, 0xff, 0xff, 0x60 };
 static const GC c2 = { 0x80, 0x78, 0x78, 0x40 };

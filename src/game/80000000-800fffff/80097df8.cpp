@@ -13,12 +13,12 @@ struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct Ref { int n; };
 struct A { Ref *ref; ~A() { if (ref) ref->n--; } };
 struct B { void fin(); ~B() { fin(); } };
-extern unsigned char gf; extern A *ga; extern B *gb;
+extern unsigned char gf; extern A *D_804789ac; extern B *D_804789a8;
 struct T {
     ~T() {
         if (gf) {
-            if (ga) { delete ga; ga = 0; }
-            delete gb;
+            if (D_804789ac) { delete D_804789ac; D_804789ac = 0; }
+            delete D_804789a8;
             gf = 0;
         }
     }

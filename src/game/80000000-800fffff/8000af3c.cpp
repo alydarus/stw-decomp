@@ -69,9 +69,18 @@ struct ItemPool {
     FileRecord *alloc(const Instance &model);
     FileRecord *last() const;
 };
+struct Entry;
+/* the same pool under the name its two counting members are written out with: Capacity 8000dc38, Count 8000dd60 */
+template <class T> struct Pool {
+    T *base;
+    Pool *next;
+    Pool *owner;
+    u32 room;
+    u32 count;
+    u32 Capacity() const;
+    u32 Count() const;
+};
 extern "C" {
-u32 fn_8000dc38(ItemPool *);
-u32 fn_8000dd60(ItemPool *);
 extern ItemPool D_8034da7c;
 extern Array<FileRecord *> D_8034da9c;
 FileRecord *fn_8000af3c();
@@ -82,7 +91,7 @@ FileRecord *fn_8000af3c() {
         do {
             D_8034da7c.alloc(Instance());
             D_8034da9c.PushBack(D_8034da7c.last());
-        } while (fn_8000dd60(&D_8034da7c) < fn_8000dc38(&D_8034da7c));
+        } while (((Pool<Entry> &)D_8034da7c).Count() < ((Pool<Entry> &)D_8034da7c).Capacity());
     }
     FileRecord *item = D_8034da9c.Back();
     D_8034da9c.PopBack();

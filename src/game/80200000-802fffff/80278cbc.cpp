@@ -16,8 +16,8 @@ struct Fx { u8 a, b; u16 c; GC col; float x8, xc, x10, x14, x18; };
 struct M44 { float m[16]; };
 extern "C" void fn_80278c6c(Fx *self, u8 a, u8 b, GC col, u16 c, const V3 &v, float x18, float x8);   /* Fx ctor (this TU) */
 extern "C" void fn_80101288(M44 *self, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
-H g1(0x7fff);
-H g2(0x4000);
+static H g1(0x7fff);
+static H g2(0x4000);
 static const GC kc0 = { 0x80, 0x64, 0x64, 0x40 };
 static const GC kc1 = { 0x80, 0x80, 0x80, 0x40 };
 static const GC kc2 = { 0x80, 0x78, 0x78, 0x3c };

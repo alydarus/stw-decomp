@@ -7,7 +7,7 @@ typedef struct { u32 count; int kind; int used; void *sprites; } P;
 typedef struct { P pool; P pool2; char x20[0x58 - 0x20]; P pool3; int next3; u32 trail_count; int trail_kind; int trail_used; void *trail_sprites; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f950[];
 extern float D_803c8514[16];
-extern void fn_800da704(void);
+extern void __ct__13Tint_800da704Fv(void);
 extern void fn_801bcf08(void);
 extern void __ct__10D_8032fa14FiUi(void *, int, int);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
@@ -30,7 +30,7 @@ O *__ct__13Part_801bc860Fv(O *o) {
     o->pool.used = 0;
     o->pool.sprites = 0;
     n = o->pool.count;
-    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->pool.count; i++) {
     }
     o->pool2.count = 2;
@@ -38,7 +38,7 @@ O *__ct__13Part_801bc860Fv(O *o) {
     o->pool2.used = 0;
     o->pool2.sprites = 0;
     n = o->pool2.count;
-    o->pool2.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->pool2.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->pool2.count; i++) {
     }
     __ct__10D_8032fa14FiUi(o->x20, 0, 0x28);
@@ -47,7 +47,7 @@ O *__ct__13Part_801bc860Fv(O *o) {
     o->pool3.used = 0;
     o->pool3.sprites = 0;
     n = o->pool3.count;
-    o->pool3.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->pool3.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->pool3.count; i++) {
     }
     o->next3 = 0;
@@ -56,7 +56,7 @@ O *__ct__13Part_801bc860Fv(O *o) {
     o->trail_used = 0;
     o->trail_sprites = 0;
     n = o->trail_count;
-    o->trail_sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->trail_sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->trail_count; i++) {
     }
     o->trail_next = 0;

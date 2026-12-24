@@ -1,4 +1,4 @@
-/* 80231204 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80231204 */
+/* 80231204 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80231204__9Ent_LEVERFv */
 //CPP
 #include "match/ctx.h"
 
@@ -70,7 +70,7 @@ struct Lever : Entity_8031B858 {
 };
 extern "C" void fn_800666e8(Entity *, Entity *);
 /* called through the thunk 0x80231618 (r3 - 0x24): a virtual function of the base class at +0x24, left out above */
-extern "C" void fn_80231204(Lever *l) {
+extern "C" void fn_80231204__9Ent_LEVERFv(Lever *l) {
     l->busy = 0;
     if (l->on) {
         l->on = 0;

@@ -29,8 +29,8 @@ struct Rings {
     ~Rings();                                             /* fn_80281d9c */
 };
 /* shared header statics */
-Half g1(0x7fff);
-Half g2(0x4000);
+static Half g1(0x7fff);
+static Half g2(0x4000);
 static Palette gc;
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Rings gw1(1.0f, 1.0f, 8.0f, 1.0f, 5.0f);

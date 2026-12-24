@@ -16,8 +16,8 @@ struct SL { int id; float v[4]; };
 extern "C" void fn_80101288(M44 *self, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
 extern "C" SL *fn_802809b0(SL *self, int id, const V4 &v);   /* SL ctor (this TU): copies v.x, v.y, v.z AND v.w */
 extern "C" void fn_802808fc(SL *self, const SL *src);   /* SL copy (this TU) */
-H g1(0x7fff);
-H g2(0x4000);
+static H g1(0x7fff);
+static H g2(0x4000);
 static C5 gc[5] = {
     { c5(0), c5(255), c5(0) },
     { c5(0), c5(0), c5(255) },

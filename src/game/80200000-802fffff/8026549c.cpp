@@ -89,11 +89,12 @@ char *strncpy(char *, const char *, u32);
 void DCFlushRange(void *, u32);
 void fn_80088d7c();
 void ARQPostRequest(Request *, u32, u32, u32, void *, void *, u32, void (*)(u32));
-int fn_80265b3c(void *, SampleHeader *);
 void SPInitSoundTable(int, void *, int);
 void fn_80265488(u32);
 int fn_8026549c(const char *name, int unused);
 }
+struct S50;    /* one 0x50-byte header */
+template <class T> struct Pool { T *alloc(const T &v); };    /* written out at 80265b3c */
 extern char heap_8033e268[];
 extern Sample sample_8044acc0[];
 extern char sampleBanks_8044acac[];
@@ -157,7 +158,7 @@ int fn_8026549c(const char *name, int unused) {
     }
     fn_80268d78(sound);
     if (read < 0) return 0;
-    int id = fn_80265b3c(sampleBanks_8044acac, &header);
+    int id = (int)((Pool<S50> *)sampleBanks_8044acac)->alloc((const S50 &)header);
     SPInitSoundTable(id, place, sda_m6210);
     strncpy(sample_8044acc0[sda_m6208].name, shortName, 8);
     sample_8044acc0[sda_m6208].id = id;

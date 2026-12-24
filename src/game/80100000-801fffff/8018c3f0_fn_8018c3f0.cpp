@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 struct U16Value { u16 value; U16Value(u16 v) : value(v) {} };
-U16Value a(0x7fff);
-U16Value b(0x4000);
+static U16Value a(0x7fff);
+static U16Value b(0x4000);
 struct Matrix44 {
     f32 m[16];
     Matrix44(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7,
@@ -15,5 +15,5 @@ struct Matrix44 {
         m[12] = a12; m[13] = a13; m[14] = a14; m[15] = a15;
     }
 };
-Matrix44 matrix(1.0f, 0.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f, 0.0f,
+static Matrix44 matrix(1.0f, 0.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f, 0.0f,
                 0.0f, 0.0f, 1.0f, 0.0f,  0.0f, -2000.0f, 0.0f, 1.0f);

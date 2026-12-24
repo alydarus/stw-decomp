@@ -138,6 +138,8 @@ return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f);
 static inline f32 wrap(f32 a) {
 return a - 6.2831855f * rnd(a / 6.2831855f);
 }
+struct O;
+extern "C" void fn_801c90f8(O *);
 struct O {
     char p0[4];
     Y *owner;
@@ -147,7 +149,6 @@ struct O {
     Ctl *target;
     int state;
     Hd trail;
-    void fn_801c90f8();
     void Turn();
 };
 void O::Turn() {
@@ -175,7 +176,7 @@ void O::Turn() {
     a->yaw = d; }
     if (dx * dx + dz * dz < 9.0f) {
         target->stop();
-        fn_801c90f8();
+        fn_801c90f8(this);
     } else {
         u8 b;
         b = 0;

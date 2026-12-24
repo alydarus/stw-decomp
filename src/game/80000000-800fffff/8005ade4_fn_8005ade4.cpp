@@ -1,9 +1,9 @@
 /* fn_8005ade4 @ 8005ade4  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
 struct Mat { float m[16]; };
 struct E { char b[0x10]; };
-Mat gm;
-E ga[0xf0];
-E gb[0x28];
+static Mat gm;
+static E ga[0xf0];
+static E gb[0x28];
 extern short g1_80478670;
 extern short g2_80478674;
 extern "C" void __construct_array(void *, void *, void *, int, int);

@@ -13,10 +13,10 @@ struct Character;
 struct Entity {
     virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14();
     virtual void Trigger(Entity *by);       /* +0x18, called by 0x80066f40 */
-    virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30();
-    virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48();
-    virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60();
-    virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78();
+    virtual void v1c(); virtual void v20(); virtual void f_8002e568(); virtual void f_8002e56c(); virtual void v2c(); virtual void f_8002e5a0();
+    virtual void v34(); virtual void f_8002e600(); virtual void v3c(); virtual void f_8002e660(); virtual void f_8002e690(); virtual void v48();
+    virtual void v4c(); virtual void f_8002e720(); virtual void f_8002e750(); virtual void f_8002e780(); virtual void v5c(); virtual void f_8002e7e0();
+    virtual void f_8002e810(); virtual void f_8002e840(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78();
     virtual ~Entity() {                     /* +0x7c */
         x8 = 0;
         parent = 0;

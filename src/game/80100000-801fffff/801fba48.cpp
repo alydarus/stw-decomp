@@ -12,8 +12,8 @@ struct GC { u8 r, g, b, a; };
 struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };   /* 16-byte offset temp; w gets no value and nothing reads it (the ctor reads x, y, z only) */
 struct Fx { u8 e; u8 p1; u16 a, b; GC col; u16 d; float xc, x10, x14, x18, x1c; };
 extern "C" void fn_801fd258(Fx *self, u16 a, int n5, u16 b, GC col, u16 d, int n9, const V4 &v, float x1c, float f2, float xc, u8 e);   /* Fx ctor (this TU) */
-H g1(0x7fff);
-H g2(0x4000);
+static H g1(0x7fff);
+static H g2(0x4000);
 static const GC kc0 = { 0x80, 0x80, 0x80, 0x80 };
 static const GC kc1 = { 0x37, 0x37, 0x37, 0x08 };
 static const GC kc2 = { 0x4b, 0x4b, 0x4b, 0x10 };

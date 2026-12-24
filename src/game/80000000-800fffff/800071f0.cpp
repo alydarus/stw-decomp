@@ -59,6 +59,7 @@ template <class T> struct Pool {
     Pool *owner;
     u32 room;
     u32 count;
+    u32 Count() const;    /* written out at 80009450, for the element type int */
     Iterator<T> Begin() const { return Iterator<T>(count ? &base[0] : 0, *this); }
     Iterator<T> End() const { return Iterator<T>(0, *this); }
 };
@@ -80,7 +81,6 @@ template <class T> struct Stack {
         new (&data[size++]) T(v);
     }
 };
-extern "C" u32 fn_80009450(void *);
 extern "C" void fn_8000a268(void *, void *);
 extern Pool<u16 *> D_8034c18c;
 extern u16 *sda_m7864;
@@ -147,7 +147,7 @@ static inline int compact(Stack<u16 **> &v) {
 }
 
 extern "C" int fn_800071f0(void) {
-    Stack<u16 **> v(fn_80009450(&D_8034c18c));
+    Stack<u16 **> v(((Pool<int> &)D_8034c18c).Count());
     for (Iterator<u16 *> i = D_8034c18c.Begin(); !i.AtEnd(D_8034c18c); i.Next()) {
         if (*i.at >= sda_m7864) {
             v.push(i.at);

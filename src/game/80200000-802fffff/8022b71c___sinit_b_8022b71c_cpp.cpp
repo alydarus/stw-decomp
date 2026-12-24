@@ -5,18 +5,18 @@
  * vector (0, 1.5, 0) at +0x4c copy-initialised from the three-float V4 constructor, so its w is copied from a value
  * that is never set (the DOL stores f4, never written in the function; same as 80273094).
  * This file also defines the small-data object r13-0x64a0 (0x804792e0): a pointer to the 6-entry table 0x8033ac10 and
- * the count, read by FUN_8022a594, FUN_8022a5f0, fn_8022b198 and others. FUN_8022b8ac (3 words) stores the two; the
+ * the count, read by FUN_8022a594, FUN_8022a5f0, fn_8022b198 and others. fn_8022b8ac (3 words) stores the two; the
  * sinit passes it a third argument 0 that it ignores, and it recomputes &object after the call, so the call is not
  * the constructor itself (an out-of-line constructor returns this, and 80281b90 reuses that result): the inline
  * constructor calls it (declared extern "C" with the object as first argument, so the call binds to the catalogue
- * symbol FUN_8022b8ac). The destructor FUN_8022b8b8 (calls FUN_8022b900, which clears both words) is registered with
+ * symbol fn_8022b8ac). The destructor FUN_8022b8b8 (calls FUN_8022b900, which clears both words) is registered with
  * __register_global_object, chain block at +0x5c.
  * GC .ctors entry 0x802de2e0 points to 0x8022b71c; the catalogue supplies the unit initialiser name.
  * GC 8022b87c stfs f4, 0xc(r8) stores the unset fourth component of the three-float constructor.
  * GC destructor 8022b8b8 calls FUN_8022b900 with this, then conditionally deletes the object.
  * GC 8022b8ac/8022b8b0 store the table pointer and count; the caller explicitly supplies zero in r6.
  * GC 8022b7d4 lis r3, -0x7fcc references D_8033ac10.
- * GC 8022b880 calls FUN_8022b8ac at 8022b8ac.
+ * GC 8022b880 calls fn_8022b8ac at 8022b8ac.
  * GC 8022b884 lis r3, -0x7fdd references __dt__10T_804792e0Fv.
  * GC 8022b894 calls __register_global_object at 802c2f24; the call registers an object, its destructor and its chain link.
  */

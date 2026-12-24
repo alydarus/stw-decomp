@@ -16,7 +16,7 @@ struct Matrix {
 };
 struct Element_80084c80 { int x[4]; Element_80084c80(); };    /* constructor 0x80084c80 */
 /* the same first three objects open the initialiser 0x800a2c04 */
-Half g1(0x7fff);
-Half g2(0x4000);
+static Half g1(0x7fff);
+static Half g2(0x4000);
 Matrix below_80384b88(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 Element_80084c80 element_80384bc8[100];

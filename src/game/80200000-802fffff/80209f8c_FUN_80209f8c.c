@@ -8,12 +8,12 @@ typedef struct S80209f8c {
     char p12f0[4];
     f32 x12f4[3];
 } S80209f8c;
-extern char D_8020A030[];
+extern char fn_8020a030[];
 extern char fn_80209ff4[];
 void __construct_array(void *, s32, s32, s32, s32);
 S80209f8c *fn_80209f8c(S80209f8c *self) {
     f32 zero;
-    __construct_array(self->x204, ((s32)D_8020A030), ((s32)fn_80209ff4), 0x20, 0x78);
+    __construct_array(self->x204, ((s32)fn_8020a030), ((s32)fn_80209ff4), 0x20, 0x78);
     zero = 0.0f;
     self->x12e4[0] = zero;
     self->x12e4[1] = zero;

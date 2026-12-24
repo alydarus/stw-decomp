@@ -71,9 +71,9 @@ void AppendDecimal(WStr *out, u32 n) {
     }
     __ct__10UNI_STRINGFPCUsUs(out, &digit[i], 31 - i);
 }
-H g1(0x7fff);
-H g2(0x4000);
-H gz(0);
+static H g1(0x7fff);
+static H g2(0x4000);
+static H gz(0);
 H gbom(0xfeff);
 H gsp(0x20);
 H gus(0x5f);
@@ -97,7 +97,7 @@ H ghexL[16] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x61
 void *gheap = __construct_new_array(Alloc(0x4010), fn_8000a144, 0, 2, 0x2000);
 void *gh2 = gheap;
 void *gh3 = gheap;
-Pool<void *> gpool(0x40, 0);
-Vec<A *> gvec(0x40);
+static Pool<void *> gpool(0x40, 0);
+static Vec<A *> gvec(0x40);
 A *gempty = new A("");
 G gg;

@@ -29,10 +29,6 @@ inline void *Alloc(u32 size) { return fn_80268b30(size, D_80311570, "GC_HW2_Rele
 extern "C" {
 void fn_8000a290(void *, void *);              /* swaps two pointers */
 void fn_8000a27c(void *, void *);              /* swaps two numbers */
-int *fn_80009af0(void *, const int *);         /* Pool<int>::Add */
-u32 fn_800099c8(void *);                       /* Pool<int>::Capacity */
-u32 fn_80009450(void *);                       /* Pool<int>::Count */
-void fn_800095a4(void *, const int *, u32);    /* Pool<int>::push, n copies */
 void __dt__14Block_80009fbcFv(void *, int);                 /* destructor of a block */
 }
 
@@ -43,6 +39,11 @@ template <class T> struct Pool {
     Pool *owner;
     u32 room;
     u32 count;
+    /* written out at 80009450, 800099c8, 80009af0, 800095a4 */
+    u32 Count() const;
+    u32 Capacity() const;
+    T *Add(const T &item);
+    void push(const T &v, u32 n);
 };
 template <class T> struct Stack {
     T *data;
@@ -91,7 +92,7 @@ extern "C" inline u32 fn_80008d30(u32 want) {
     Pool<int> *head = &D_8034c18c;
     Pool<int> *p = head;
     while (p->next) p = p->next;
-    while (p != head && fn_800099c8(&D_8034c18c) > want) {
+    while (p != head && D_8034c18c.Capacity() > want) {
         /* a block can go when all its slots are on the free list */
         u32 c = 0;
         for (u32 k = 0; k < D_8034c1ac.size; k++) {
@@ -109,13 +110,13 @@ extern "C" inline u32 fn_80008d30(u32 want) {
         o->next = 0;
         p = o;
     }
-    while (fn_80009450(&D_8034c18c) < want) {
+    while (D_8034c18c.Count() < want) {
         int zero = 0;
-        int *first = fn_80009af0(&D_8034c18c, &zero);
+        int *first = D_8034c18c.Add(zero);
         D_8034c1ac.push(first);
-        u32 n = fn_800099c8(&D_8034c18c) - fn_80009450(&D_8034c18c);
+        u32 n = D_8034c18c.Capacity() - D_8034c18c.Count();
         int fill = 0;
-        fn_800095a4(&D_8034c18c, &fill, n);
+        D_8034c18c.push(fill, n);
         int *q = D_8034c1ac.back();
         while (n--) {
             q++;
@@ -124,7 +125,7 @@ extern "C" inline u32 fn_80008d30(u32 want) {
     }
     D_8034c1ac.compact();
     u32 used = D_8034c1ac.size;
-    return fn_80009450(&D_8034c18c) - used;
+    return D_8034c18c.Count() - used;
 }
 /* the wrapper at 80008d10, its only caller: makes the compiler keep a real copy of the inline */
 extern "C" void fn_80008d10(u32 want) { fn_80008d30(want); }

@@ -255,7 +255,7 @@ extern "C" void FUN_800081a0(const String *, unsigned int *);    /* reads a numb
 extern "C" void fn_800081f0(String *, const String *);
 extern "C" void cat(String *, const String *, const String *);
 extern "C" void fn_800088c0(unsigned short *, const String *, int);    /* one character */
-extern const unsigned short *FUN_80008ab0(const String *);
+extern "C" const unsigned short *fn_80008ab0(const String *);
 extern "C" unsigned int fn_800f6cf4(const StringList *);    /* number of words */
 extern "C" unsigned char fn_801067fc(const StringList *, int);    /* at least so many words? */
 extern "C" unsigned char fn_80106834(const StringList *, int);
@@ -279,10 +279,11 @@ extern "C" void __pp__14ActionIteratorFv(WidgetIterator *);
 
 extern "C" unsigned char FUN_8010c1ec(Script *, Action **, const StringList *, int);
 extern "C" Action **fn_80111704__12Blk_80111a94Fv(ActionList *);
-extern void FUN_80111b1c(ActionList *, void *);
+template <class T> struct Pool_80111b1c { T *alloc(const T &v); };    /* written out at 80111b1c */
 extern "C" void fn_80112214(Menu *, Widget *);
 extern "C" Frame *fn_80112204(Frame *, Texture *, int, int);
-extern void FUN_8011f568(FrameList *, const Frame *);
+struct S8;    /* the 8 bytes of a Frame */
+template <class T> struct Pool { T *alloc(const T &v); };    /* written out at 8011f568 */
 extern "C" unsigned int fn_800ff1b8(const FrameList *);
 extern "C" Frame *fn_800ff20c(FrameList *, int);
 extern "C" int Find__7PageSetFPCc(const void *, const char *);
@@ -463,7 +464,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "FONT")) {
-                        fn_80124734(fontName, FUN_80008ab0(chunkidx(words, 1)));
+                        fn_80124734(fontName, fn_80008ab0(chunkidx(words, 1)));
                         int font = script->fonts;
                         script->fonts = font + 1;
                         D_80361bf8.LoadFont(fontName, font, true);
@@ -474,7 +475,7 @@ extern "C" int FUN_8010e688(Script *script)
                         if (fn_801067fc(words, 3)) {
                             __as__7WStringFRC7WString(&page->name, chunkidx(words, 1));
                             __as__7WStringFRC7WString(&page->file, chunkidx(words, 2));
-                            fn_80124734(pageFile, FUN_80008ab0(&page->name));
+                            fn_80124734(pageFile, fn_80008ab0(&page->name));
                             page->id = Find__7PageSetFPCc(D_80365d8c + 0xcc, pageFile);
                         } else {
                             fn_80007fb4(&text, -1);
@@ -596,7 +597,7 @@ extern "C" int FUN_8010e688(Script *script)
                                 Texture *texture = *found;
                                 unsigned short ticks = time;
                                 Page *sheet = texture->page;
-                                FUN_8011f568(&flipbook->frames, fn_80112204(&frame, texture, ticks, sheet->slots++));
+                                ((Pool<S8> *)&flipbook->frames)->alloc(*(const S8 *)fn_80112204(&frame, texture, ticks, sheet->slots++));
                                 next = next + 2;
                             }
                             if (fn_800ff1b8(&flipbook->frames) == 0) {
@@ -762,7 +763,7 @@ extern "C" int FUN_8010e688(Script *script)
                         label = fn_801236b8(&labelKey);
                         fn_80123824(&labelKey, -1);
                         if (fn_801067fc(words, 3)) {
-                            fn_80124734(textName, FUN_80008ab0(chunkidx(words, 2)));
+                            fn_80124734(textName, fn_80008ab0(chunkidx(words, 2)));
                             int line = script->pools->texts->IndexOf(textName);
                             label->text = script->pools->texts->texts[line];
                         } else {
@@ -1069,7 +1070,7 @@ extern "C" int FUN_8010e688(Script *script)
                                     fn_80007fb4(&text, -1);
                                     return 0;
                                 }
-                                FUN_80111b1c(&actions->list, action);
+                                ((Pool_80111b1c<int> *)&actions->list)->alloc(*(const int *)action);
                             }
                         } else {
                             fn_80007fb4(&text, -1);

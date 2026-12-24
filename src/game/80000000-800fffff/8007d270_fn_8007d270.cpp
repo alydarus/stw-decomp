@@ -16,8 +16,8 @@ struct Obj {
     unsigned char bb0, bb1, padb2[2];
     char sub[0x20];
 };
-char gpad[0x4000];
-Mat gm;
+static char gpad[0x4000];
+static Mat gm;
 char greg[12];
 Obj gobj;
 extern short g1_80478810;
