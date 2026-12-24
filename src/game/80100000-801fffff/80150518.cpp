@@ -26,7 +26,7 @@ struct A1 : Activity { char p10[0x28 - 0x10]; int x28; char p2c[0x38 - 0x2c]; s8
 extern "C" void fn_80150518(A1 *a) {
     if (a->h.valid()) FxHandle_stop(&a->h);
     loopN(a->owner, 0x1f, 5);
-    ((Character *)a->owner)->health.attack_state = 0;
+    a->owner->health.attack_state = 0;
     {
         s8 k = a->x38;
         G *g = fn_80155e18();

@@ -5,20 +5,12 @@
 //CPP
 #include "match/ctx.h"
 
-typedef unsigned char u8;
-typedef unsigned int u32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Activity { int x0, x4, x8; virtual void v0(); virtual void v1(); };
-struct Character { char p0[0x233]; Bits flags233; char p234[0x18]; Activity activity; char p25c[0xc44]; };
+#include "include/shared/character.h"
+
 struct ActiveCharacters { char p0[0x8]; Character *characters; char pc[0x4]; u32 count; };
 extern "C" void ActiveCharacters_UpdateActivities(ActiveCharacters *o) {
     for (u32 i = 0; i < o->count; i++) {
         Character *c = &o->characters[i];
-        if (!c->flags233.b7) c->activity.v1();
+        if (!c->flags233.b0) ((Activity *)&c->activity.data)->Update();
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, x4, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));
-SAME_LAYOUT(Character, AT(Character, flags233, Shared_Character, flags233) && AT(Character, activity, Shared_Character, activity) && sizeof(Character) == sizeof(Shared_Character));

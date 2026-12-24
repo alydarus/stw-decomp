@@ -5,8 +5,7 @@
      stride 0x3c, value at +0x30). GC 8004434c..80044370 and Xbox 0xa55a0..0xa55c4 test the six HYDRA codes.
      GC 80228a58 passes +0xc4 to the switch at 800ab310 and 80045864 uses it for the counters. The enum field
      and local for the word tested at 80140110..80140114 are inferred.
-   - Ring: layout and methods as in include/game/combat_note_ring.h, whose local copy here adds the reading side
-     (+0xcc mask, +0xd0 bit, +0xd4 cursor). first() and next() end in the same search, out of line on Xbox (0xae180,
+   - Ring: match/message_ring.h; first and next end in the same search, out of line on Xbox (0xae180,
      called at 0xc558c and 0xc593d). Xbox 0xc4e50 is set_melee_flag, 0x6ebc0 the post, 0x6eb60 the cancel.
    - Health+0x24 and +0x119 tests (80140120..8014017c): two flags set to 1 one after the other (80140120, 80140124), each
      cleared by its own test, consistent with nested tests. Their boundaries are inferred. Xbox 0xc5824..0xc584f.
@@ -29,11 +28,8 @@
    80140380..90, 8014059c..ac, 801407d8..e8; Xbox 0xc56a8..0xc56b9). */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/game_enums.h"
-
-extern "C" {
-void Debug_Printf(const char *fmt, ...);
-s32 fn_8007bb7c(void);
-}
+#include "match/combat_module.h"
+#include "match/message_ring.h"
 
 static const char *const pixel_names[] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -44,145 +40,22 @@ static const char *const pixel_names[] = {
 };
 
 namespace {
-struct Character;
-
-struct Flags8 {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-};
-
-struct Note {
-    union {
-        f32 real;
-        int word;
-        u8 byte;
-        Character *who;
-    } arg;
-    union {
-        int word;
-        u8 byte;
-    } arg2;
-    u8 is_free;
-    u8 flag;
-    u8 pa[2];
-    int type;
-    int listeners;
-};
-
-struct NoteRing {
-    Note note[10];
-    u32 posted;
-    u32 pump_mask;
-    u32 pump_bit;
-    s8 cursor;
-    u8 live;
-    s8 write;
-
-    Note *pump()
-    {
-        u8 again;
-        do {
-            again = 0;
-            while (note[cursor].is_free) {
-                if (++cursor == 10) cursor = 0;
-                if (cursor == write) return 0;
-            }
-            Note *n = &note[cursor];
-            if (n->listeners & pump_bit) {
-                again = 1;
-                n->is_free = 1;
-                n->type = 1;
-                n->flag = 0;
-                live--;
-            } else {
-                n->listeners |= pump_bit;
-                int wanted = note[cursor].type;
-                wanted = pump_mask & wanted;
-                if (!wanted) {
-                    again = 1;
-                    if (++cursor == 10) cursor = 0;
-                    if (cursor == write) return 0;
-                }
-            }
-        } while (again);
-        return &note[cursor];
-    }
-
-    Note *first(u32 bit)
-    {
-        cursor = write;
-        pump_bit = bit;
-        return pump();
-    }
-
-    Note *next()
-    {
-        if (++cursor == 10) cursor = 0;
-        if (cursor == write) return 0;
-        return pump();
-    }
-
-    void cancel(int type)
-    {
-        for (int k = 0; k < 10; k++) {
-            if (!note[k].is_free && note[k].type == type) {
-                note[k].is_free = 1;
-                note[k].type = 1;
-                note[k].flag = 0;
-                live--;
-                break;
-            }
-        }
-    }
-
-    Note *take(int type)
-    {
-        posted |= type;
-        s8 at = write;
-        s8 start = at;
-        do {
-            Note *n = &note[at];
-            if (n->is_free) {
-                n->is_free = 0;
-                n->flag = 0;
-                n->listeners = 0;
-                n->type = type;
-                live++;
-                write = at + 1;
-                if (write == 10) write = 0;
-                return n;
-            }
-            at++;
-            if (at == 10) at = 0;
-        } while (at != start);
-        Debug_Printf("+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n");
-        fn_8007bb7c();
-        return 0;
-    }
-};
-
-struct CombatManager {
-    u8 p0[8];
-    NoteRing ring;
-    u8 pe0[0x11c - 0xe0];
-    int melee_flag;
-    u8 p120[4];
-    f32 time_in_flag;
-    u8 p128[4];
-    int script_override;
-
+/* the methods of the manager, on the shared CombatManager */
+struct Manager : CombatManager {
     int flag() const { return melee_flag; }
 
     void drop(int type)
     {
-        NoteRing *r = &ring;
-        r->cancel(type);
-    }
-
-    Note *send(int type)
-    {
-        NoteRing *r = &ring;
-        if (r->posted & type) r->cancel(type);
-        return r->take(type);
+        MsgRing *r = &ring;
+        for (int k = 0; k < 10; k++) {
+            if (!r->slot[k].is_free && r->slot[k].type == type) {
+                r->slot[k].is_free = 1;
+                r->slot[k].type = 1;
+                r->slot[k].flag = 0;
+                r->live--;
+                break;
+            }
+        }
     }
 
     void set_melee_flag(int f, u8 arg)
@@ -191,46 +64,28 @@ struct CombatManager {
             melee_flag = f;
             time_in_flag = 0.0f;
             drop(0x2000);
-            Note *n = send(0x2000);
-            n->arg.byte = arg;
+            MsgSlot *n = CombatManager_Post(this, 0x2000);
+            n->arg.on = arg;
             n->flag = 1;
         }
     }
 };
 
-struct BattleStats {
-    u8 p0[0x71];
-    u8 preferred_pos_ref;
-    u8 prefered_time_in_melee;
-    u8 p73[4];
-    Flags8 flags_77;
-    Flags8 flags_78;
-};
-
+/* the melee places of Health as an indexed container: the index is added first (801403b4..801403f8) */
 template <class T, int N> struct Arr {
     T e[N];
     T &operator[](u32 i) { return e[i]; }
 };
 
-struct Health {
-    BattleStats *stats;
-    u8 p4[0x24 - 4];
-    f32 float_24;
-    u8 p28[0x40 - 0x28];
-    u8 retaliate_level;
-    u8 p41[7];
-    Arr<Character *, 6> entries;
-    u8 p60[0x118 - 0x60];
-    u8 count;
-    u8 byte_119;
-    u8 p11a[0x135 - 0x11a];
-    u8 byte_135;
+/* the tests of the health part, on the shared Health */
+struct HealthTests : Health {
+    Arr<Character *, 6> &places() { return *reinterpret_cast<Arr<Character *, 6> *>(melee); }
 
     u8 passes_24(u8 skip)
     {
         u8 ok = 1;
         if (!skip) {
-            if (!(float_24 > 2.0f * (0.1f * retaliate_level))) ok = 0;
+            if (!(x24 > 2.0f * (0.1f * retaliate_level))) ok = 0;
         }
         return ok;
     }
@@ -238,63 +93,51 @@ struct Health {
     u8 passes_119(u8 skip)
     {
         u8 ok = 1;
-        if (!passes_24(skip) && byte_119 >= 2) ok = 0;
+        if (!passes_24(skip) && flagged_groups >= 2) ok = 0;
         return ok;
     }
 
     void remove(Character *who)
     {
         for (int i = 0; i < 6; i++) {
-            if (who == entries[i]) {
-                entries[i] = 0;
-                if (count) count--;
+            if (who == places()[i]) {
+                places()[i] = 0;
+                if (token_count) token_count--;
             }
         }
     }
 };
 
-struct Character {
-    u8 p0[0xc4];
-    CharacterType char_type;
-    u8 pc8[0x310 - 0xc8];
-    Health health;
-};
-
-struct Module {
-    u8 p0[0x1c];
-    int index;
-    u8 p20[8];
-    CombatManager *mgr;
-    Character *self;
-    u8 p30[0xc];
-    Character *foe;
-    u8 p40[4];
-    int state;
-    Flags8 flags_48;
-    Flags8 flags_49;
+struct Module : CombatModule {
+    int state;                          /* 0x44 */
+    Bits8 flags_48;
+    Bits8 flags_49;
     u8 p4a[2];
-    int word_4c;
+    int order;                          /* 0x4c id of message 0x100000 */
     u8 p50;
     u8 byte_51;
     u8 p52[2];
-    f32 float_54;
-    f32 float_58;
-    f32 float_5c;
+    f32 melee_time;                     /* 0x54 */
+    f32 think_timer;                    /* 0x58 */
+    f32 flank_timer;                    /* 0x5c */
     f32 float_60;
+
+    Manager *mgr() const { return static_cast<Manager *>(manager); }
 
     void post_20()
     {
-        Note *n = mgr->send(0x20);
-        n->arg.real = float_60;
-        n->arg2.byte = flags_48.b04;
+        MsgSlot *n = CombatManager_Post(manager, 0x20);
+        n->arg.range = float_60;
+        n->arg2.on = flags_48.b5;
         n->flag = 1;
     }
 
     void release_bit_02()
     {
-        if (flags_48.b02) {
-            flags_48.b02 = 0;
-            if (!flags_48.b01) mgr->set_melee_flag(0, 0);
+        if (flags_48.b6) {
+            flags_48.b6 = 0;
+            /* the cast stands here in place of mgr(): one inline step more changes the registers */
+            if (!flags_48.b7) static_cast<Manager *>(manager)->set_melee_flag(0, 0);
         }
     }
 };
@@ -312,70 +155,70 @@ void fn_8013f990(Module *m);
 
 extern "C" void fn_8013f990(Module *m)
 {
-    for (Note *n = m->mgr->ring.first(1u << m->index); n != 0; n = m->mgr->ring.next()) {
+    for (MsgSlot *n = MsgRing_First(&m->manager->ring, 1u << m->module_index); n != 0; n = MsgRing_Next(&m->manager->ring)) {
         switch (n->type) {
         case 0x20000:
-            m->float_58 = 0.0f;
+            m->think_timer = 0.0f;
             break;
         case 0x10000:
-            if (m->foe) {
-                if (m->self->health.byte_135 == 1) {
-                    if (m->mgr->flag() == 0) fn_801413c0(m);
-                } else if (!m->self->health.stats->flags_78.b40 && m->state == 5 && m->mgr->script_override != 1) {
+            if (m->target) {
+                if (m->host->health.slot == 1) {
+                    if (m->mgr()->flag() == 0) fn_801413c0(m);
+                } else if (!m->host->health.stats->flags78.b1 && m->state == 5 && m->mgr()->script_override != 1) {
                     fn_80140e48(m, 1, 0);
                 }
                 FUN_8013ee14(m);
             }
             break;
         case 2:
-            fn_80140970(m, n->arg.word);
+            fn_80140970(m, n->arg.value);
             break;
         case 3:
             break;
         case 4:
-            if (n->arg2.word <= 2) {
-                if (m->word_4c == 1) {
-                    m->word_4c = 0;
-                    if (m->mgr->flag() == 2) m->mgr->set_melee_flag(0, 0);
+            if (n->arg2.kind <= 2) {
+                if (m->order == 1) {
+                    m->order = 0;
+                    if (m->mgr()->flag() == 2) m->mgr()->set_melee_flag(0, 0);
                     FUN_8013ee14(m);
                 }
-                if (m->foe && m->foe == n->arg.who) {
+                if (m->target && m->target == n->arg.sender) {
                     m->byte_51 = 1;
-                    m->float_58 = 0.0f;
-                    if (m->self->health.stats->flags_77.b02) m->flags_48.b40 = 1;
+                    m->think_timer = 0.0f;
+                    if (m->host->health.stats->flags77.b6) m->flags_48.b1 = 1;
                 }
             }
             break;
         case 0x40:
-            if (m->word_4c == 0) {
-                m->float_60 = n->arg.real;
-                m->flags_48.b04 = 1;
+            if (m->order == 0) {
+                m->float_60 = n->arg.range;
+                m->flags_48.b5 = 1;
             }
             m->post_20();
             break;
         case 0x80:
-            if (m->word_4c == 0) {
-                m->float_60 = n->arg.real;
-                m->flags_48.b04 = 0;
+            if (m->order == 0) {
+                m->float_60 = n->arg.range;
+                m->flags_48.b5 = 0;
             }
             m->post_20();
             break;
         case 0x20:
-            m->float_60 = n->arg.real;
-            m->flags_48.b04 = n->arg2.byte;
+            m->float_60 = n->arg.range;
+            m->flags_48.b5 = n->arg2.on;
             break;
         case 0x40000:
-            if (m->word_4c == 0) {
-                Character *foe = m->foe;
-                u8 allowed = n->arg.byte;
+            if (m->order == 0) {
+                Character *foe = m->target;
+                u8 allowed = n->arg.on;
                 if (foe) {
-                    CharacterType type = foe->char_type;
-                    if (type == CT_THE_SPARTAN) allowed = foe->health.passes_119(allowed);
+                    CharacterType type = (CharacterType)foe->char_type;
+                    if (type == CT_THE_SPARTAN) allowed = static_cast<HealthTests &>(foe->health).passes_119(allowed);
                 }
                 if (allowed) {
-                    if (!m->flags_48.b02 && m->self->health.stats->preferred_pos_ref <= 10) {
-                        m->flags_48.b02 = 1;
-                        m->flags_48.b01 = m->mgr->flag() == 1;
+                    if (!m->flags_48.b6 && m->host->health.stats->preferred_pos_ref <= 10) {
+                        m->flags_48.b6 = 1;
+                        m->flags_48.b7 = m->mgr()->flag() == 1;
                     }
                     FUN_8013ee14(m);
                 } else {
@@ -384,28 +227,28 @@ extern "C" void fn_8013f990(Module *m)
             }
             break;
         case 0x2000:
-            if (m->mgr->flag() != 1 && m->foe) {
-                m->foe->health.remove(m->self);
+            if (m->mgr()->flag() != 1 && m->target) {
+                static_cast<HealthTests &>(m->target->health).remove(m->host);
                 m->release_bit_02();
             }
             {
-                u8 time = m->self->health.stats->prefered_time_in_melee;
+                u8 time = m->host->health.stats->prefered_time_in_melee;
                 u32 spread = time;
                 f32 roll = Rng_float(&sda_m6630);
                 roll *= 0.5f * spread;
-                m->float_54 = 0.5f * time + roll;
+                m->melee_time = 0.5f * time + roll;
             }
             FUN_8013ee14(m);
             break;
         case 0x80000:
-            m->float_58 = 0.0f;
-            m->flags_49.b80 = n->arg2.byte;
-            m->float_5c = 0.0f;
+            m->think_timer = 0.0f;
+            m->flags_49.b0 = n->arg2.on;
+            m->flank_timer = 0.0f;
             break;
         case 0x100000:
-            if (n->arg2.word & 1) {
-                m->word_4c = n->arg.word;
-                if (m->word_4c == 0 && m->mgr->flag() == 2) m->mgr->set_melee_flag(0, 0);
+            if (n->arg2.kind & 1) {
+                m->order = n->arg.value;
+                if (m->order == 0 && m->mgr()->flag() == 2) m->mgr()->set_melee_flag(0, 0);
                 FUN_8013ee14(m);
             }
             break;

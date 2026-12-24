@@ -31,7 +31,7 @@ struct Actb7_Throw : Activity {
     void Update();
 };
 void Actb7_Throw::Update() {
-    if (x18 && x1c != ((Entity *)x18)->uid) x18 = 0;
+    if (x18 && x1c != x18->uid) x18 = 0;
     if (x4c && x4c->alive() && x4c->get() == 0) x4c = 0;
     g0();
     {

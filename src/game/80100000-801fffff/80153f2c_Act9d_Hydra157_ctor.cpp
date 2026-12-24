@@ -26,5 +26,5 @@ Act9d_Hydra157::Act9d_Hydra157(Character *o) : Activity(o, 0x9d) {
     v.z = o->pos.z;
     v.w = o->pos.w;
     v.y = v.y + d;
-    ((Character *)o)->health.mode = 2;
+    o->health.mode = 2;
 }

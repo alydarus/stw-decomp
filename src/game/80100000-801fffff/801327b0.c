@@ -109,7 +109,7 @@ void fn_801327b0(O *o) {
         case 2: {
             Character *t = o->target;
             if (t && t->flags233.b1) upd(o);
-            o->target = (Character *)ev->arg.value;
+            o->target = ev->arg.sender;
             fn_80131fc8(o);
             break;
         }
@@ -118,7 +118,7 @@ void fn_801327b0(O *o) {
                 upd(o);
             } else if (ev->arg2.kind == 0) {
                 Character *p;
-                o->target = (Character *)ev->arg.value;
+                o->target = ev->arg.sender;
                 fn_80131fc8(o);
                 p = o->host;
                 if (p->state30c.b4) {

@@ -49,7 +49,7 @@ void Act20_Attack::AnimEnded() {
         int st = pick(x70.b0);
         if (st != 0x184) {
             Character *p = owner;
-            playS(p, st, ((BattleStats *)p->health.stats)->attack_speed);
+            playS(p, st, p->health.stats->attack_speed);
             ((H16 *)this)->h6 = 2;
             x70.b0 = 0;
             x34 = 0;

@@ -6,8 +6,9 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 
-typedef unsigned char u8;
-struct T;
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
+
 struct Order {
     virtual void v0();
     virtual void v1();
@@ -45,13 +46,7 @@ struct Order {
     virtual void v33();
     virtual void v34();
     virtual void f94();
-    char p4[0x1c]; T *owner;
-};
-struct BattleStats { char p[0x77]; u8 unblockable_attacks : 2; u8 explosive : 2; u8 : 4; };
-struct Health { BattleStats *stats; char p4[0x40]; };
-struct T {
-    char p[0xc4]; int char_type; char pc8[0x248]; Health health; char p354[0x1f0]; Order *order_next; char p548[0xd8];
-    struct Pool { char buf[0x81c]; int used; } module_pool;
+    char p4[0x1c]; Character *owner;
 };
 extern "C" {
 extern char D_802ebbf0[];
@@ -63,40 +58,40 @@ Order *__ct__10D_80338624Fv(void *);
 Order *__ct__10D_803384c4Fv(void *);
 Order *__ct__1MFv(void *);
 }
-static inline void *palloc(T::Pool *pl, int sz) {
+static inline void *palloc(ModulePool *pl, int sz) {
     int old = pl->used;
     pl->used = old + sz;
     if (pl->used >= 0x81c) {
         Debug_Printf(D_802ebbf0 + 0x1da, pl->used);
         return 0;
     }
-    return pl->buf + old;
+    return pl->data + old;
 }
-extern "C" void Character_CreateDefaultOrder(T *t) {
+extern "C" void Character_CreateDefaultOrder(Character *t) {
     if (t->order_next == 0) {
         void *p;
         if (t->char_type == CT_ROMAN_ZOMBIE_WARRIOR) {
-            p = palloc(&t->module_pool, 0x70);
+            p = palloc(&t->pool, 0x70);
             if (p) p = __ct__10D_80338204Fv(p);
             t->order_next = (Order *)p;
-        } else if (t->health.stats->explosive) {
-            p = palloc(&t->module_pool, 0x90);
+        } else if ((WHOLE_BYTE(t->health.stats->flags77) >> 4) & 3) {
+            p = palloc(&t->pool, 0x90);
             if (p) p = __ct__10D_80338364Fv(p);
             t->order_next = (Order *)p;
         } else if (t->char_type == CT_GIGANTES_WARRIOR || t->char_type == CT_GIGANTES_BOSS || t->char_type == CT_GIGANTES_PET) {
-            p = palloc(&t->module_pool, 0x60);
+            p = palloc(&t->pool, 0x60);
             if (p) p = __ct__10D_80338784Fv(p);
             t->order_next = (Order *)p;
         } else if (t->char_type == CT_SEJANUS || t->char_type == CT_UNDEAD_SEJANUS) {
-            p = palloc(&t->module_pool, 0x60);
+            p = palloc(&t->pool, 0x60);
             if (p) p = __ct__10D_80338624Fv(p);
             t->order_next = (Order *)p;
         } else if (t->char_type == CT_ROMAN_PRIEST) {
-            p = palloc(&t->module_pool, 0x60);
+            p = palloc(&t->pool, 0x60);
             if (p) p = __ct__10D_803384c4Fv(p);
             t->order_next = (Order *)p;
         } else {
-            p = palloc(&t->module_pool, 0x60);
+            p = palloc(&t->pool, 0x60);
             if (p) p = __ct__1MFv(p);
             t->order_next = (Order *)p;
         }

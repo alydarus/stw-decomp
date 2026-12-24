@@ -18,8 +18,8 @@ extern "C" int fn_80036020(O *o) {
     if (o->y) {
         o->y->order_cur->act(o->t, o->fl);
         if (o->y->char_type == 0x43) {
-            o->t->radius = o->t->radius * ((Character *)o->y)->scale;
-            o->t->scale = ((Character *)o->y)->scale;
+            o->t->radius = o->t->radius * o->y->scale;
+            o->t->scale = o->y->scale;
         }
     }
     return 1;

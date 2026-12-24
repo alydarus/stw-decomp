@@ -1,15 +1,17 @@
-/* 800a7a50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__22Activity_BallistaGetOnFP9CharacterP9Character */
+/* 800a7a50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__22Activity_BallistaGetOnFP9CharacterP8Ballista */
 //CPP
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
+/* the ballista (entity with table 8032e4c4, see 80036f3c), not a Character: these offsets are its own angle and position */
+struct Ballista { char p0[0x15c]; float x15c; char p160[4]; V4 x164; };
 struct Activity_BallistaGetOn : Activity {
-    Character *x10;
+    Ballista *x10;
     virtual void d0();
-    Activity_BallistaGetOn(Character *o, Character *x);
+    Activity_BallistaGetOn(Character *o, Ballista *x);
     void set(V4 *);
 };
-Activity_BallistaGetOn::Activity_BallistaGetOn(Character *o, Character *x) : Activity(o, 0xb9) {
+Activity_BallistaGetOn::Activity_BallistaGetOn(Character *o, Ballista *x) : Activity(o, 0xb9) {
     o->state30c.b6 = 1;
     byte().hi.b2 = 0;
     byte().hi.b1 = 0;
@@ -19,11 +21,11 @@ Activity_BallistaGetOn::Activity_BallistaGetOn(Character *o, Character *x) : Act
     o->flags236.b5 = 1;
     o->flags236.b6 = 1;
     {
-        V4 t; t.x = x10->anim.bounds_lo.y; t.y = x10->anim.bounds_lo.z; t.z = x10->anim.bounds_lo.w; t.w = x10->anim.bounds_hi.x;
+        V4 t; t.x = x10->x164.x; t.y = x10->x164.y; t.z = x10->x164.z; t.w = x10->x164.w;
         set(&t);
     }
     {
-        float a = x10->anim.matrix.m[3][3];
+        float a = x10->x15c;
         if (o->yaw != a) o->yaw_changed = 1;
         o->yaw = a;
     }

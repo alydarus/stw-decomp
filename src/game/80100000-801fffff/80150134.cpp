@@ -58,7 +58,7 @@ extern "C" void *Activities_placement_new(unsigned long, void *);
 inline void *operator new(unsigned long n, void *place) { return Activities_placement_new(n, place); }
 struct NS { char p[0x28]; NS(void *, Character *); };
 extern char D_8035b330[];
-extern "C" Character *EntityManager_find_by_name(void *, const char *, int);
+extern "C" Entity *EntityManager_find_by_name(void *, const char *, int);
 extern "C" void EntityManager_trigger(void *, u16, G *);
 struct A1 : Activity { float v10[4]; Character *x20; char p24[4]; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; A1(); };
 static inline void setx(s8 k) {
@@ -96,10 +96,10 @@ extern "C" void fn_80150134(A1 *a) {
     }
     a->x28 = 6;
     {
-        Character *ow = (Character *)a->owner;
+        Character *ow = a->owner;
         G *g = fn_80155e18();
         g->f20.b2 = 1;
-        Character *r;
+        Entity *r;    /* a camera */
         bool b = ow->char_type == 0x43 || ow->char_type == 0x27;
         if (b) {
             r = EntityManager_find_by_name(D_8035b330, "_MM_HYDRA_FIXCAM-FAR", 1);

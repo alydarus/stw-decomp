@@ -15,7 +15,7 @@ struct W { char p[0x50]; virtual void d0(); virtual void d1(); virtual void d2()
 struct ActiveCharacters { char p[0xa8]; W *kinds[0x55]; };
 extern "C" void Character_DetachFromKind(Character *);
 extern "C" void Character_SetWeaponAnims(Character *, W *, int);
-extern "C" void SetTypeFromOwner__7TacticsFv(BattleStats **);
+extern "C" void SetTypeFromOwner__7TacticsFv(Health *);
 extern "C" void ActiveCharacters_ChangeType(ActiveCharacters *g, Character *e, int k, u8 f);
 void ActiveCharacters_ChangeType(ActiveCharacters *g, Character *e, int k, u8 f) {
     if (f) {
@@ -25,7 +25,7 @@ void ActiveCharacters_ChangeType(ActiveCharacters *g, Character *e, int k, u8 f)
         Character_DetachFromKind(e);
         g->kinds[k]->v18(e);
         Character_SetWeaponAnims(e, g->kinds[k], k);
-        SetTypeFromOwner__7TacticsFv(&e->health.stats);
+        SetTypeFromOwner__7TacticsFv(&e->health);
         v = r * (float)e->health.stats->max_health;
         if (v < 10.0f) v = 10.0f;
         e->health.hp = (int)v;

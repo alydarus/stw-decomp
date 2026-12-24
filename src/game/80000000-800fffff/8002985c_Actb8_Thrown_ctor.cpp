@@ -26,7 +26,7 @@ Actb8_Thrown::Actb8_Thrown(Character *o, Character *t, unsigned char f, int st) 
     owner->flags236.b2 = 0;
     owner->flags236.b5 = 0;
     x20 = t;
-    if (t) x24 = ((Entity *)t)->uid;
+    if (t) x24 = t->uid;
     x31 = f;
     if (t->char_type == 0x34) x28 = 3.1415927f;
     else x28 = 0.0f;

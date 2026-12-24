@@ -6,30 +6,21 @@
 /* Field names: flags233, flags352, health_mode (character_generated.h). */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
+#include "include/shared/character.h"
 
-struct Flags8 { u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1; };
-struct Ch : VO {
-    char p4[0x233 - 4];
-    Flags8 flags233;
-    char p234[0x34c - 0x234];
-    int health_mode;
-    char p350[2];
-    Flags8 flags352;
-    char p353[0xea0 - 0x353];
-};
 struct View_80358f58 {
     char p0[8];
-    Ch *x8;
+    Character *x8;
     char pc[0x4a8 - 0xc];
     u16 size;
 };
 
-extern "C" Ch *sda_m7708;
-extern "C" void Character_SetVipMode(Ch *c);
+extern "C" Character *sda_m7708;
+extern "C" void Character_SetVipMode(Character *c);
 
-static inline int IsDead(const Ch *c)
+static inline int IsDead(const Character *c)
 {
-    return c->flags233.m40;
+    return c->flags233.b1;
 }
 
 extern "C" void ActiveCharacters_SetVipMode(View_80358f58 *w, int mode)
@@ -39,22 +30,22 @@ extern "C" void ActiveCharacters_SetVipMode(View_80358f58 *w, int mode)
         Character_SetVipMode(sda_m7708);
         break;
     case 1: {
-        Ch *c;
+        Character *c;
         int i;
         for (i = 0; i < w->size; i++) {
             c = &w->x8[i];
-            if (!c->flags233.m80 && !IsDead(c) && (u8)(u32)c->s45()) {
+            if (!c->flags233.b0 && !IsDead(c) && (u8)(u32)((VO *)c)->s45()) {
                 Character_SetVipMode(c);
             }
         }
         break;
     }
     case 2: {
-        Ch *c;
+        Character *c;
         int i;
         for (i = 0; i < w->size; i++) {
             c = &w->x8[i];
-            if (!c->flags233.m80 && !IsDead(c)) {
+            if (!c->flags233.b0 && !IsDead(c)) {
                 Character_SetVipMode(c);
             }
         }
@@ -62,8 +53,3 @@ extern "C" void ActiveCharacters_SetVipMode(View_80358f58 *w, int mode)
     }
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Ch, AT(Ch, flags233, Shared_Character, flags233) && AT(Ch, health_mode, Shared_Character, health.mode) && AT(Ch, flags352, Shared_Character, health.flags42) &&
-    sizeof(Ch) == sizeof(Shared_Character));
