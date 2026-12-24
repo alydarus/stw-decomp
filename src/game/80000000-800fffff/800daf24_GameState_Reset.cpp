@@ -19,12 +19,12 @@ struct O {
     int x0;
     u32 *x4;
     char p8[0x7c - 8];
-    int x7c, x80;
-    char p84[4];
-    int x88, x8c, x90, x94, x98, x9c, xa0;
+    int state; char *message;
+    int scene;
+    int title_text, message_text, button_text, kills_text, time_text, score_text, secrets_text;    /* as in 800db568 */
     char pa4[4];
-    VO *xa8;
-    u8 xac, xad;
+    VO *killed_effect;
+    u8 killed_effect_played, xad;
 };
 
 extern Snd D_80361bf8;
@@ -41,28 +41,28 @@ static inline void stop_handle(int &handle) {
 
 extern "C" void GameState_Reset(O *o) {
     for (u32 i = 0; i < 99; i++) o->x4[i] = 0;
-    o->x80 = 0;
-    o->x7c = 0;
-    if (o->x88 != -1) {
-        TextManager_RemoveText(&D_80361bf8, o->x88, 0);
-        TextManager_RemoveText(&D_80361bf8, o->x90, 0);
-        o->x88 = -1;
-        o->x90 = -1;
+    o->message = 0;
+    o->state = 0;
+    if (o->title_text != -1) {
+        TextManager_RemoveText(&D_80361bf8, o->title_text, 0);
+        TextManager_RemoveText(&D_80361bf8, o->button_text, 0);
+        o->title_text = -1;
+        o->button_text = -1;
         D_80365d8c.x20->x4++;
         sda_m7068[1] = 0;
     }
-    stop_handle(o->x8c);
-    if (o->x94 != -1) {
-        TextManager_RemoveText(&D_80361bf8, o->x94, 0);
-        TextManager_RemoveText(&D_80361bf8, o->x98, 0);
-        o->x94 = -1;
-        o->x98 = -1;
+    stop_handle(o->message_text);
+    if (o->kills_text != -1) {
+        TextManager_RemoveText(&D_80361bf8, o->kills_text, 0);
+        TextManager_RemoveText(&D_80361bf8, o->time_text, 0);
+        o->kills_text = -1;
+        o->time_text = -1;
     }
-    stop_handle(o->x9c);
-    stop_handle(o->xa0);
-    if (o->xa8) {
-        o->xa8->s5();
-        o->xac = 0;
+    stop_handle(o->score_text);
+    stop_handle(o->secrets_text);
+    if (o->killed_effect) {
+        o->killed_effect->s5();
+        o->killed_effect_played = 0;
     }
     o->x0 = 0;
     o->xad = 0;

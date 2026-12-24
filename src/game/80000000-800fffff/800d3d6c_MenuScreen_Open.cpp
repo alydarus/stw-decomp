@@ -29,16 +29,16 @@ typedef struct {
     short xc;
     short xe;
     char p10[8];
-    u32 x18;
-    Obj **x1c;
-    u8 x20;
-    u8 x21;
+    u32 marker_x;
+    Obj **items;
+    u8 item_count;
+    u8 selected;
     char p22[7];
-    u8 x29;
+    u8 direction;    /* held on the pad, 800d4224 */
 } S;
 typedef struct { char p0[2]; s8 b2; s8 b3; char p4[8]; } E;
-typedef struct { char p0[0x2c]; float x2c; float x30; } G;
-struct Game { char p0[0x98]; int **x98; };
+typedef struct { char p0[0x2c]; float stick_x; float stick_y; } G;
+struct Game { char p0[0x98]; int **first; };
 extern Game D_80365d8c;
 extern E D_80385970[];
 extern const SpriteUv D_802f60a8[];
@@ -60,16 +60,16 @@ extern "C" void MenuScreen_Open(S *s)
     V3 p;
     u8 i;
     set3(&p, (float)s->xc + 16.0f, 16.0f + (float)s->xe, 0.0f);
-    s->x29 = 0;
-    s->x21 = s->x20;
-    for (i = 0; i < s->x20; i++) {
-        if (s->x1c[i]->f24()) {
-            if (s->x21 == s->x20) s->x21 = i;
+    s->direction = 0;
+    s->selected = s->item_count;
+    for (i = 0; i < s->item_count; i++) {
+        if (s->items[i]->f24()) {
+            if (s->selected == s->item_count) s->selected = i;
         }
-        s->x1c[i]->f8(&p);
-        p.y = (float)s->x1c[i]->f2c() + p.y;
+        s->items[i]->f8(&p);
+        p.y = (float)s->items[i]->f2c() + p.y;
     }
-    if (s->x21 != s->x20) {
+    if (s->selected != s->item_count) {
         u32 k = s->x8 / 16;
         u32 r = s->x8 - k * 16;
         SpriteUv *c;
@@ -80,11 +80,11 @@ extern "C" void MenuScreen_Open(S *s)
         c = (SpriteUv *)&D_802f60a8[0x68];
         uv(b, r, *c);
         w = 1 + (c->v1 - c->v0);
-        set3(&p, (float)s->xc + (float)s->x18, 16.0f + (float)s->xe, 0.0f);
-        for (j = 0; j < s->x21; j++) {
-            p.y = p.y + (float)s->x1c[j]->f2c();
+        set3(&p, (float)s->xc + (float)s->marker_x, 16.0f + (float)s->xe, 0.0f);
+        for (j = 0; j < s->selected; j++) {
+            p.y = p.y + (float)s->items[j]->f2c();
         }
-        v = s->x1c[s->x21]->f30();
+        v = s->items[s->selected]->f30();
         if (v == 0xffffffff) {
             tint(b, r, 0);
         } else {
@@ -95,6 +95,6 @@ extern "C" void MenuScreen_Open(S *s)
         SpriteVertexAt(b, r)->size = (sda_m7118 << 16) | w;
         *SpriteAngleAt(b, r) = 0;
     }
-    sda_m7500->x2c = (float)D_80385970[**D_80365d8c.x98].b2 / 56.0f;
-    sda_m7500->x30 = (float)D_80385970[**D_80365d8c.x98].b3 / -56.0f;
+    sda_m7500->stick_x = (float)D_80385970[**D_80365d8c.first].b2 / 56.0f;
+    sda_m7500->stick_y = (float)D_80385970[**D_80365d8c.first].b3 / -56.0f;
 }

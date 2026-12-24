@@ -20,16 +20,16 @@ struct ActionIterator {
 };
 struct WidgetList { char p[0x14]; WidgetIterator Begin() const; WidgetIterator End() const; };
 struct ActionList { char p[0x14]; ActionIterator Begin() const; ActionIterator End() const; };
-struct M { char p[8]; void *x8; void *xc; };
-struct O { char p[4]; WidgetList l4; ActionList l18; char p2c[0x68 - 0x2c]; M *x68; };
+struct M { char p[8]; void *x8; void *page; };
+struct O { char p[4]; WidgetList widgets; ActionList actions; char p2c[0x68 - 0x2c]; M *screen; };
 extern "C" void MenuPage_Leave(void *, int);
 extern "C" void Frontend_SetFakeBool(void *, int, int);
 extern "C" void *sda_m74e0;
 extern "C" void MenuPage_Enter(O *o, void *a) {
-    if (o->x68->xc != 0) MenuPage_Leave(o->x68->xc, 0);
-    o->x68->xc = o;
-    o->x68->x8 = 0;
-    for (WidgetIterator i = o->l4.Begin(); i.NotEqual(o->l4.End()); ++i) i.Get()->v7();
-    for (ActionIterator j = o->l18.Begin(); j.NotEqual(o->l18.End()); ++j) j.Get()->v1(a, 0);
+    if (o->screen->page != 0) MenuPage_Leave(o->screen->page, 0);
+    o->screen->page = o;
+    o->screen->x8 = 0;
+    for (WidgetIterator i = o->widgets.Begin(); i.NotEqual(o->widgets.End()); ++i) i.Get()->v7();
+    for (ActionIterator j = o->actions.Begin(); j.NotEqual(o->actions.End()); ++j) j.Get()->v1(a, 0);
     Frontend_SetFakeBool(sda_m74e0, 6, 0);
 }

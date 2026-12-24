@@ -23,7 +23,7 @@ struct O {
     int x790;
     u8 x794;
     char x795[2];
-    u8 x797;
+    u8 wanted;
     char x798;
     u8 x799;
     char x79a[0x12];
@@ -53,5 +53,5 @@ extern "C" void DebugMenu_Init(O *o)
     o->on[0x5c - 0x28] = o->x7ad;
     o->on[0x5d - 0x28] = o->x7ad;
     o->x799 = 0;
-    o->x797 = 0;
+    o->wanted = 0;
 }

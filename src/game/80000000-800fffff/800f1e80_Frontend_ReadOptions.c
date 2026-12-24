@@ -8,36 +8,36 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct {
     char p0[0xbc];
-    u8 xbc;
+    u8 sfxVolume;
     char pbd[0xf];
-    u8 xcc;
+    u8 speechVolume;
     char pcd[0xf];
-    u8 xdc;
+    u8 musicVolume;
     char pdd[0xf];
-    u8 xec;
+    u8 cutsceneVolume;
     char ped[0x1f];
-    u8 x10c;
+    u8 tvSystem;
     char p10d[0xf];
-    u8 x11c;
+    u8 progressive;
     char p11d[0xf];
-    u8 x12c;
+    u8 xOffset;
     char p12d[0xf];
-    u8 x13c;
+    u8 yOffset;    /* 800f21b8 */
 } S;
-typedef struct { char p0[0xa8]; S *xa8; } O;
+typedef struct { char p0[0xa8]; S *screen; } O;
 typedef struct {
     char p0[0x18];
     u8 x18;
     char p19[7];
-    u8 x20, x21, x22, x23;
-    u16 x24, x26;
-    u8 x28, x29, x2a, x2b, x2c;
+    u8 sfxVolume, musicVolume, speechVolume, cutsceneVolume;
+    u16 xOffset, yOffset;
+    u8 subtitles, tutorial, camera_axes, aim_inverted, vibration;    /* 800d6060 */
     char p2d[0x1f];
     u8 x4c[7];
     u8 x53[0x15];
     u8 x68;
-    u8 x69[0x19];
-    u8 x82[0x2a];
+    u8 master_options[0x19];    /* 8006b3f4 */
+    u8 level_secrets[0x2a];     /* 8017896c */
     u8 xac[0xe];
 } G;
 extern G D_803a7ed0;
@@ -54,8 +54,8 @@ u8 *fn_800f6f68(u8 *a, int i);
 u8 *fn_800f6f60(u8 *a, int i);
 static inline void setPad(unsigned int row, int n, u8 v) { HighScoreNames_At(D_803a7ed0.x53, row)[n] = v; }
 static inline void setPad4(unsigned int row, u8 v) { HighScoreLevels_At(D_803a7ed0.x4c, row)[0] = v; }
-static inline void setA(unsigned int i, u8 v) { *fn_800f6f70(D_803a7ed0.x69, i) = v; }
-static inline void setB(unsigned int i, u8 v) { *fn_800f6f68(D_803a7ed0.x82, i) = v; }
+static inline void setA(unsigned int i, u8 v) { *fn_800f6f70(D_803a7ed0.master_options, i) = v; }
+static inline void setB(unsigned int i, u8 v) { *fn_800f6f68(D_803a7ed0.level_secrets, i) = v; }
 static inline void setC(unsigned int i, u8 v) { *fn_800f6f60(D_803a7ed0.xac, i) = v; }
 void Frontend_ReadOptions(O *o) {
     u8 i;
@@ -64,14 +64,14 @@ void Frontend_ReadOptions(O *o) {
     u8 m;
     D_803a7ed0.x18 = Frontend_GetFakeInt(o, 0x15);
     D_803a7ed0.x68 = Frontend_GetFakeInt(o, 0x16);
-    D_803a7ed0.x20 = o->xa8->xbc;
-    D_803a7ed0.x21 = o->xa8->xdc;
-    D_803a7ed0.x22 = o->xa8->xcc;
-    D_803a7ed0.x23 = o->xa8->xec;
-    D_803a7ed0.x24 = 10 - o->xa8->x12c;
-    D_803a7ed0.x26 = 10 - o->xa8->x13c;
-    sda_m78f4 = o->xa8->x10c;
-    sda_m78f3 = o->xa8->x11c;
+    D_803a7ed0.sfxVolume = o->screen->sfxVolume;
+    D_803a7ed0.musicVolume = o->screen->musicVolume;
+    D_803a7ed0.speechVolume = o->screen->speechVolume;
+    D_803a7ed0.cutsceneVolume = o->screen->cutsceneVolume;
+    D_803a7ed0.xOffset = 10 - o->screen->xOffset;
+    D_803a7ed0.yOffset = 10 - o->screen->yOffset;
+    sda_m78f4 = o->screen->tvSystem;
+    sda_m78f3 = o->screen->progressive;
     switch (Frontend_GetFakeInt(o, 0x50)) {
     case 1: sda_m6ff8 = 1; break;
     case 2: sda_m6ff8 = 2; break;
@@ -83,11 +83,11 @@ void Frontend_ReadOptions(O *o) {
     case 0:
     default: sda_m6ff8 = 0; break;
     }
-    D_803a7ed0.x28 = Frontend_GetFakeInt(o, 0x52);
-    D_803a7ed0.x29 = Frontend_GetFakeInt(o, 0x53);
-    D_803a7ed0.x2a = Frontend_GetFakeInt(o, 0x54);
-    D_803a7ed0.x2b = Frontend_GetFakeInt(o, 0x55);
-    D_803a7ed0.x2c = Frontend_GetFakeInt(o, 0x56);
+    D_803a7ed0.subtitles = Frontend_GetFakeInt(o, 0x52);
+    D_803a7ed0.tutorial = Frontend_GetFakeInt(o, 0x53);
+    D_803a7ed0.camera_axes = Frontend_GetFakeInt(o, 0x54);
+    D_803a7ed0.aim_inverted = Frontend_GetFakeInt(o, 0x55);
+    D_803a7ed0.vibration = Frontend_GetFakeInt(o, 0x56);
     for (i = 0; i < 7; i++) {
         setPad(i, 0, Frontend_GetFakeInt(o, i + 0x33));
         setPad(i, 1, Frontend_GetFakeInt(o, i + 0x3a));

@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { char p[0x118]; float x118; } A;
-typedef struct { char p[0x3c]; Bits8 f3c; } C;
-typedef struct O { char p[0x28]; A *x28; Character *x2c; C *x30; char p34[0x44 - 0x34]; int x44; char p48[8]; float x50; } O;
+typedef struct { char p[0x118]; float frame_time; } A;
+typedef struct { char p[0x3c]; Bits8 flags3c; } C;
+typedef struct O { char p[0x28]; A *manager; Character *host; C *targets; char p34[0x44 - 0x34]; int state; char p48[8]; float attack_timer; } O;
 extern void MeleeModule_roll_attack(O *, int);
 extern void MeleeModule_choose_state(O *);
 extern void MeleeModule_state_init(O *);
@@ -24,9 +24,9 @@ extern u8 MeleeModule_state_wait_on_ground(O *);
 extern void MeleeModule_set_state(O *, int);
 void MeleeModule_run_state(O *o) {
     u8 r;
-    o->x50 = o->x50 - o->x28->x118;
-    if (o->x44 == 9) {
-        if (!o->x30->f3c.b0) {
+    o->attack_timer = o->attack_timer - o->manager->frame_time;
+    if (o->state == 9) {
+        if (!o->targets->flags3c.b0) {
             MeleeModule_roll_attack(o, 0);
             MeleeModule_choose_state(o);
         } else {
@@ -35,7 +35,7 @@ void MeleeModule_run_state(O *o) {
     }
     do {
         r = 0;
-        switch (o->x44) {
+        switch (o->state) {
         case 0:
             MeleeModule_state_init(o);
             break;
@@ -79,7 +79,7 @@ void MeleeModule_run_state(O *o) {
             r = MeleeModule_state_wait_on_ground(o);
             break;
         case 18:
-            if (o->x2c->health.dist_sq > 25.0f) {
+            if (o->host->health.dist_sq > 25.0f) {
                 MeleeModule_set_state(o, 7);
                 r = 1;
             } else {

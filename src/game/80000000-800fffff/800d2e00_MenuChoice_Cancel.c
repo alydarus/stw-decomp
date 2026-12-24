@@ -7,10 +7,10 @@ typedef struct {
 } Object_x30_800d2e00;
 typedef struct {
     char p0[0x30];
-    Object_x30_800d2e00 *x30;
-    u8 x34;
+    Object_x30_800d2e00 *value;
+    u8 old_value;
 } Object_800d2e00;
 
 void MenuChoice_Cancel(Object_800d2e00 *p) {
-    p->x30->x0 = p->x34;
+    p->value->x0 = p->old_value;
 }

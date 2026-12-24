@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x14];
-    int x14;
+    int height;
 } Object_800d8824;
 
 int MenuTextPair_GetHeight(Object_800d8824 *p) {
-    return p->x14;
+    return p->height;
 }

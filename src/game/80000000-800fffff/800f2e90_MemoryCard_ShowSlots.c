@@ -1,7 +1,7 @@
 /* 800f2e90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MemoryCard_ShowSlots */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x10]; u8 x10, x11, x12, x13, x14, x15, x16, x17, x18; char p19[3]; int x1c; } E;
+typedef struct { char p[0x10]; u8 x10, x11, x12, hour, min, day, month, year, x18; char p19[3]; int x1c; } E;    /* 801ad4c0 */
 typedef struct { E e[5]; char pa0[0x10]; u8 xb0, xb1; } G;
 typedef struct { char p[0xc6]; u8 xc6; } S;
 typedef struct { char b[0x28]; } L;
@@ -51,7 +51,7 @@ static inline void _lz0(u8 i) {
             Frontend_SetFakeInt(sda_m74e0, i + 5, 0);
             Frontend_SetFakeInt(sda_m74e0, i + 0xa, e->x18);
             Frontend_SetFakeBool(sda_m74e0, i, e->x1c != 999);
-            sprintf(buf, "%d:%02d %d/%d/2%.3d", e->x13, e->x14, e->x16, e->x15, e->x17);
+            sprintf(buf, "%d:%02d %d/%d/2%.3d", e->hour, e->min, e->month, e->day, e->year);
             Frontend_SetTextLine(sda_m74e0, i, buf);
         } else if (e->x12) {
             Frontend_SetFakeInt(sda_m74e0, i + 5, 2);

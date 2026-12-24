@@ -21,7 +21,7 @@ struct Objectives {    /* 8038d3c8 */
 
 struct Mgr_800db25c {
     char pad0[0x20];
-    void *x20;
+    void *caption;
 };
 
 extern "C" {
@@ -33,7 +33,7 @@ extern "C" void Objectives_Remove(Objectives *l, Ent_OBJECTIVE *objective)
 {
     if (l->current == objective) {
         l->current = 0;
-        MenuCaption_SetText(sda_m7500->x20, 0);
+        MenuCaption_SetText(sda_m7500->caption, 0);
     }
     for (u32 i = 0; i < l->count; i++) {
         Ent_OBJECTIVE *item = l->at(i);

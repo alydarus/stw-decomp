@@ -25,7 +25,7 @@ struct O {
     char p6[2];
     f32 x8;
     char pc[4];
-    Sub x10;
+    Sub highlight;
 };
 
 extern "C" void *D_80478748;
@@ -46,5 +46,5 @@ extern "C" void CharacterLighting_Reset(O *o)
         o->x5 = 0;
         o->x8 = sda_m7e6c;
     }
-    Highlight_Stop(&o->x10);
+    Highlight_Stop(&o->highlight);
 }
