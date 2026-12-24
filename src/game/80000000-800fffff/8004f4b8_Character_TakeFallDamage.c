@@ -7,11 +7,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct M {
 char p[8];
-f32 x8;
+f32 z_x;
 char pc[0xc];
-f32 x18;
+f32 z_y;
 char p1c[0xc];
-f32 x28;
+f32 z_z;
 } M;
 typedef struct T {
 char p[0x52];
@@ -97,7 +97,7 @@ int Character_TakeFallDamage(O *o, f32 h) {
         V3 *pv = &v;
         unsigned int up;
         int hi;
-        Set(pv, m->x8, m->x18, m->x28);
+        Set(pv, m->z_x, m->z_y, m->z_z);
         up = pv->y * pv->y > pv->x * pv->x + pv->z * pv->z;
         hi = pv->y > sda2_m79b8 ? 1 : 0;
         if (up && (u8)hi) n = o->health_hp;

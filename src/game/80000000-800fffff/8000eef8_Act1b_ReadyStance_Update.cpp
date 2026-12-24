@@ -18,7 +18,7 @@ struct A : Character {
         yaw = y;
     }
 };
-struct S { ActivityData base; int x10; };
+struct S { ActivityData base; int state; };
 struct M { char p0[0xa9]; u8 xa9; };
 extern "C" M D_803a871c;
 extern "C" f32 D_80360434[];
@@ -38,7 +38,7 @@ extern "C" void Act1b_ReadyStance_Update(S *s) {
     }
     V4 d;
     u8 have = 0;
-    if (s->x10 == 2 && s->base.owner->char_type == 0) {
+    if (s->state == 2 && s->base.owner->char_type == 0) {
         Act1b_ReadyStance_GetBowAim(s, &d, &have);
     } else {
         Character *t;
@@ -72,7 +72,7 @@ extern "C" void Act1b_ReadyStance_Update(S *s) {
         s->base.flags.byte.hi.b2 = 1;
         turned = 1;
     }
-    if (s->x10 == 2 && s->base.owner->char_type == 0) {
+    if (s->state == 2 && s->base.owner->char_type == 0) {
         if (turned) {
             CameraState_SetAimHeading(&D_803a871c, s->base.owner->yaw);
         }

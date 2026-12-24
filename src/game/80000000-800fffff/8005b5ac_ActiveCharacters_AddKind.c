@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef unsigned char u8;
-typedef struct { void *a[10]; u8 x28; } C;
+typedef struct { void *a[10]; u8 count; } C;
 typedef struct { char p0[0x24]; void *arr[0x20]; u32 kind_count; C *kinds[0x55]; int per_kind[0x55]; } O;
 extern char D_80316af8[];
 extern char D_8034df78[];
@@ -165,5 +165,5 @@ void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
     o->per_kind[type] = flag;
     CharacterKinds_Register(o->arr[o->kind_count]);
     o->kind_count++;
-    for (k = 0; k < o->kinds[type]->x28; k++) PoseCache_AddSkeletonType(D_8034df78, o->kinds[type]->a[(u8)k]);
+    for (k = 0; k < o->kinds[type]->count; k++) PoseCache_AddSkeletonType(D_8034df78, o->kinds[type]->a[(u8)k]);
 }

@@ -76,9 +76,9 @@ typedef struct TT
   char p4[0xc];
   void *colours;      /* 4 bytes each */
   char p14[4];
-  u8 x18;
+  u8 has_positions;
   char p19;
-  u8 x1a;
+  u8 has_colours;
   char p1b;
 } TT;
 static char D_80365f28[0x3bc] = {0};
@@ -195,8 +195,8 @@ void Renderer_DrawBlendedMaterials(void)
     {
       t = &sda_m7428[((*pt) - D_arr) - 4];
     }
-    colours = (t->x1a) ? (t->colours) : (0);
-    positions = (t->x18) ? (t->positions) : (0);
+    colours = (t->has_colours) ? (t->colours) : (0);
+    positions = (t->has_positions) ? (t->positions) : (0);
     GXClearVtxDesc();
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
     GXSetVtxDesc(9, (positions) ? (3) : (1));

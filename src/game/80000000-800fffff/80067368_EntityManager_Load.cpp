@@ -29,7 +29,7 @@ struct PackedFile {
     int rd4(void *d) { return read(d, 4); }
 };
 struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); char *p; };
-struct H { int x0; int x4; int x8; int xc; int x10; int x14; };
+struct H { int x0; int end_offset; int records_offset; int data_offset; int names_offset; int entity_count; };    /* head of TEST.ENT: where its three parts start */
 struct L { void *a; H *h; };
 struct O { char p0[8]; u8 x8; u8 x9; char pa[2]; int *xc; u32 count; char p14[4]; int *types; u32 type_count; char p20[0x30 - 0x20]; int loaded_count; int first_free; u32 *data; void *names;
     char p40[0x3ec8 - 0x40]; int trigger_head; int trigger_tail; u8 deferring; u8 in_tick; char p3ed2[0x3eec - 0x3ed2]; int globals_name; char p3ef0[0x3f38 - 0x3ef0]; void *state; char p3f3c[0x3f4c - 0x3f3c]; int first_zone; };
@@ -133,29 +133,29 @@ extern "C" void EntityManager_Load(O *o) {
     h = (H *)Memory_Alloc(0x20, D_80316e10, "entity_manager.cpp", 0xccf, 0x40);
     f.read(h, 0x20);
     swap(h, 0x20);
-    n1 = h->xc - h->x8;
-    n2 = h->x10 - h->xc;
-    n3 = h->x4 - h->x10;
+    n1 = h->data_offset - h->records_offset;
+    n2 = h->names_offset - h->data_offset;
+    n3 = h->end_offset - h->names_offset;
     p1 = (u8 *)Memory_Alloc(n1, D_80316e10, "entity_manager.cpp", 0xcdd, 0x40);
-    seek(&f, h->x8);
+    seek(&f, h->records_offset);
     f.read(p1, n1);
     swap(p1, n1);
     o->data = (u32 *)Memory_Alloc(n2, D_80316e10, "entity_manager.cpp", 0xce7, 0x40);
-    seek(&f, h->xc);
+    seek(&f, h->data_offset);
     f.read(o->data, n2);
     for (q = o->data; q < (u32 *)((char *)o->data + n2); q++) *q = (*q >> 24) | ((*q >> 8) & 0xff00) | ((*q << 8) & 0xff0000) | (*q << 24);
     o->names = Memory_Alloc(n3, D_80316e10, "entity_manager.cpp", 0xcef, 0x40);
-    seek(&f, h->x10 + 4);
+    seek(&f, h->names_offset + 4);
     n4 = n3 - 4;
     f.read(o->names, n4);
     f.Close();
-    EntityArray_alloc(&o->xc, h->x14 + 200, "entities");
+    EntityArray_alloc(&o->xc, h->entity_count + 200, "entities");
     for (i = 0; i < o->count; i++) o->xc[i] = 0;
-    o->loaded_count = o->first_free = h->x14;
+    o->loaded_count = o->first_free = h->entity_count;
     sda_m602c = 0;
     sda_m6030 = 0;
     sda_m6ffc = 0;
-    EntityTypes_alloc(&o->types, h->x14, "entity types");
+    EntityTypes_alloc(&o->types, h->entity_count, "entity types");
     for (i = 0; i < o->type_count; i++) o->types[i] = sda_m7f1c;
     l.a = p1;
     l.h = h;

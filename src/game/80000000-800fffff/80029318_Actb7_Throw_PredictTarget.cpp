@@ -95,7 +95,7 @@ struct Cam {
     virtual void w41();
     virtual Sk *skel();
 };
-struct T { ActivityData base; char p10[0x18 - 0x10]; Character *x18; char p1c[0x4c - 0x1c]; Cam *x4c; };
+struct T { ActivityData base; char p10[0x18 - 0x10]; Character *victim; char p1c[0x4c - 0x1c]; Cam *camera; };
 extern "C" Mt D_8034de30;
 extern "C" f32 sda_m8000;
 static inline Mt *getm(Sk *q, Bn *t, int c) {
@@ -108,16 +108,16 @@ static inline Mt *getm(Sk *q, Bn *t, int c) {
 }
 extern "C" void Actb7_Throw_PredictTarget(T *t, V4 *out, V3 *p) {
     V3 pos;
-    if (t->x4c->skel()) {
-        Sk *k = t->x4c->skel();
+    if (t->camera->skel()) {
+        Sk *k = t->camera->skel();
         Mt *m = getm(k, k->skeleton, 0);
         pos = V3(m->m[0][3], m->m[1][3], m->m[2][3]);
     } else {
-        V3 *q = t->x4c->pos();
+        V3 *q = t->camera->pos();
         pos = V3(q->x, q->y, q->z);
     }
-    V3 dir = (*t->x4c->pos() - *t->x4c->tgt()) * sda_m8000;
-    V3 e = (*(V3 *)&t->x18->pos) - *t->x4c->pos();
+    V3 dir = (*t->camera->pos() - *t->camera->tgt()) * sda_m8000;
+    V3 e = (*(V3 *)&t->victim->pos) - *t->camera->pos();
     f32 s = My_sqrtf(e.x * e.x + e.y * e.y + e.z * e.z) / p->z;
     dir.x *= s;
     dir.y *= s;

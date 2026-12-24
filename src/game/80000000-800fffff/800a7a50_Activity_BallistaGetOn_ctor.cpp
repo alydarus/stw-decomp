@@ -1,10 +1,11 @@
 /* 800a7a50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__22Activity_BallistaGetOnFP9CharacterP8Ballista */
+/* Field names: use_point (80191080: a character has to stand there), yaw (80190204 copies +0x110) */
 //CPP
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
 /* the ballista (entity with table 8032e4c4, see 80036f3c), not a Character: these offsets are its own angle and position */
-struct Ballista { char p0[0x15c]; float x15c; char p160[4]; V4 x164; };
+struct Ballista { char p0[0x15c]; float yaw; char p160[4]; V4 use_point; };
 struct Activity_BallistaGetOn : Activity {
     Ballista *x10;
     virtual void d0();
@@ -21,11 +22,11 @@ Activity_BallistaGetOn::Activity_BallistaGetOn(Character *o, Ballista *x) : Acti
     o->flags236.b5 = 1;
     o->flags236.b6 = 1;
     {
-        V4 t; t.x = x10->x164.x; t.y = x10->x164.y; t.z = x10->x164.z; t.w = x10->x164.w;
+        V4 t; t.x = x10->use_point.x; t.y = x10->use_point.y; t.z = x10->use_point.z; t.w = x10->use_point.w;
         SetMoveGoal__8ActivityFRC4Vec4(this, &t);
     }
     {
-        float a = x10->x15c;
+        float a = x10->yaw;
         if (o->yaw != a) o->yaw_changed = 1;
         o->yaw = a;
     }

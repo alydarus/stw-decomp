@@ -89,16 +89,16 @@ struct Rec { V3 p; f32 w; };
 struct Anim {
     Quat *keys;
     Vec3 *root;
-    f32 x8;
+    f32 duration;
     u16 frames;
     u16 loop;
-    f32 x10;
-    V3 x14;
+    f32 distance;    /* length of travel without its y */
+    V3 travel;       /* sum of the root track */
     V3 x20;
     char p2c[4];
     u8 x30;
     char p31[0x60 - 0x31];
-    int x60;
+    int aram_address;
     Anim() {
         x30 = 0;
         x20.x = 0.0f;
@@ -1724,9 +1724,9 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
             a->frames = frames;
             bones = Swap(nb);
             a->root = new Vec3[a->frames * a->loop];
-            a->x14.x = 0.0f;
-            a->x14.y = 0.0f;
-            a->x14.z = 0.0f;
+            a->travel.x = 0.0f;
+            a->travel.y = 0.0f;
+            a->travel.z = 0.0f;
             {
                 u32 i;
                 for (i = 0; i < frames; i++) {
@@ -1736,10 +1736,10 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
                     SwapIn((u32 *)&r.p.z);
                     SwapIn((u32 *)&r.w);
                     a->root[i].Set(r.p.x, r.p.y, r.p.z);
-                    a->x14 += a->root[i];
+                    a->travel += a->root[i];
                 }
             }
-            a->x14 -= a->root[0];
+            a->travel -= a->root[0];
             {
                 u32 bytes = bones * (frames << 4);
                 int align;
@@ -1758,12 +1758,12 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
                 }
                 CopyBytes(a->keys, buf, bones * 16);
                 CopyBytes(a->keys + (int)bones, buf + bones * 2, bones * 16);
-                a->x60 = Aram_Store(buf, bytes);
+                a->aram_address = Aram_Store(buf, bytes);
                 Memory_Free(buf);
             }
-            a->x14.y = a->root[frames - 1].y - a->root[1].y;
-            a->x10 = LengthXZ(a->x14);
-            a->x8 = 0.05f * (f32)(a->frames - 1);
+            a->travel.y = a->root[frames - 1].y - a->root[1].y;
+            a->distance = LengthXZ(a->travel);
+            a->duration = 0.05f * (f32)(a->frames - 1);
             db->anims[idx] = a;
             n = Read32(&file);
             n = (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24);

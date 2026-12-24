@@ -10,6 +10,8 @@
      displacement (80057f2c..80057f34); a plain array adds 4 to the base (1 word more).
    `dt`: the window test uses the delta computed before the time is stored back (80057f5c..80057f70). */
 #include "include/shared/character.h"
+/* score and counters as in PlayerProgress_ctor (800565a8) */
+struct PlayerProgress { char p0[0xd0]; char score[0x38]; char counters[0x1d8]; };
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
@@ -90,9 +92,9 @@ extern "C" void ScoreCounters_SetAction(Track *t, int next) {
     if (n && !keep) {
         if (t->state == 8) t->hits = 3;
         if (t->state == 10) t->hits = 5;
-        fn_8005875c(((char *)sda_m7708->progress) + 0xd0, t->hits);
+        fn_8005875c(sda_m7708->progress->score, t->hits);
     }
-    if (t->chain >= 5) Score_AddXp(((char *)sda_m7708->progress) + 0xd0, 1, t->chain * 0x32, light ? 0x1b : 0x37, 0, 0, -1);
+    if (t->chain >= 5) Score_AddXp(sda_m7708->progress->score, 1, t->chain * 0x32, light ? 0x1b : 0x37, 0, 0, -1);
     if (zero) ScoreCounters_AddEvent(t, 3);
     if (low) ScoreCounters_AddEvent(t, 0xa);
     if (high) ScoreCounters_AddEvent(t, 8);

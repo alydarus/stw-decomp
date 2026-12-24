@@ -9,7 +9,7 @@ typedef struct E {
 typedef struct O {
     char p0[0x50];
     E *arr[0x20];
-    int xd0;
+    int section_count;
 } O;
 extern char D_802ef4d8[];
 extern void printf(const char *, ...);
@@ -29,7 +29,7 @@ static inline int sicmp(const char *a, const char *b) {
 static inline O *at(O *o, int i) { return (O *)((char *)o + i * 4); }
 static inline E *find(O *o, const char *name) {
     int i;
-    for (i = 0; i < o->xd0; i++) {
+    for (i = 0; i < o->section_count; i++) {
         if (sicmp(name, at(o, i)->arr[0]->name) == 0) return at(o, i)->arr[0];
     }
     return 0;

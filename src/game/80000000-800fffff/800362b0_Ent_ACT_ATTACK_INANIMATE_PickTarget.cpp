@@ -1,4 +1,5 @@
 /* 800362b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_ATTACK_INANIMATE_PickTarget */
+/* Field names: health: +0x34 of a hittable object (80072e3c returns it) */
 /* Field names: skeleton (character_generated.h); walk_activity, walk_state (800ed910 / 800edea0: walk to a place,
    last activity id and step); slot, slot_pos, slot_yaw, stand_pos (8022f000 fills them, 8022f274 gives the slot
    back); offset_z, travel (AnimMeta_parse 8003def8); attack1_anim (animation 0x31 = ATTACK1 (game_enums.h)). */
@@ -62,7 +63,7 @@ struct EB {
     virtual void v35();
     virtual V4 *pos();
 };
-struct E : EB { char p4[0x30]; void *x34; char p38[0x14]; u8 x4c; char p4d[0x18c - 0x4d]; E *next; };
+struct E : EB { char p4[0x30]; void *health; char p38[0x14]; u8 x4c; char p4d[0x18c - 0x4d]; E *next; };
 struct D0 { char p0[0x28]; float offset_z; char p2c[8]; float travel; };
 struct Skeleton { char p0[0xd0]; D0 *attack1_anim; };
 struct O { char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
@@ -95,12 +96,12 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
     E *e;
     E *best;
     float bd;
-    if (o->object && o->object->x34) flag = 0;
+    if (o->object && o->object->health) flag = 0;
     e = sda13_m6450;
     best = 0;
     bd = 10000.0f;
     for (; e; e = e->next) {
-        if (e->x34 && e->x4c) {
+        if (e->health && e->x4c) {
             V4 d = *e->pos() - o->owner->pos; V4 *pd = &d;
             float l = d.len2();
             if (l < bd) { bd = l; best = e; }
@@ -139,7 +140,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
         }
     } else if (flag) {
         for (e = sda13_m6450; e; e = e->next) {
-            if (e->x34) {
+            if (e->health) {
                 V4 d = *e->pos() - o->owner->pos; V4 *pd = &d;
                 float l = d.len2();
                 if (l < bd) { bd = l; best = e; }

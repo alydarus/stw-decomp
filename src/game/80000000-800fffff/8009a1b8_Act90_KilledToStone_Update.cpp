@@ -1,4 +1,5 @@
 /* 8009a1b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act90_KilledToStone_Update */
+/* Field names: landed: the pelvis is less than 0.6 above the ground; frozen: the animation was stopped (speed 0) */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h; ground as in
  * 800431b0. */
 //CPP
@@ -71,8 +72,8 @@ struct O {
     ActivityData base; char p10[0x18 - 0x10];
     f32 timer;
     char p1c[4];
-    u8 x20;
-    u8 x21;
+    u8 landed;
+    u8 frozen;
 };
 extern "C" void Act90_KilledToStone_Update(O *o);
 void Act90_KilledToStone_Update(O *o)
@@ -98,11 +99,11 @@ void Act90_KilledToStone_Update(O *o)
             }
         }
     } else {
-        if (o->x21 == 0) {
-            if (o->x20 == 0) {
+        if (o->frozen == 0) {
+            if (o->landed == 0) {
                 f32 d = ((const Actor *)o->base.owner)->BoneMatrix(6).m[1][3] - o->base.owner->ground_y;
                 if (fabsf_ptr(&d) < 0.6f) {
-                    o->x20 = 1;
+                    o->landed = 1;
                     o->base.owner->flags234.b1 = 1;
                 }
             }
@@ -113,12 +114,12 @@ void Act90_KilledToStone_Update(O *o)
             g = 0.3f + g;
             if (h > g && k > g) Character_TakeSimpleDamage(o->base.owner, 0, 0);
         }
-        if (o->x21 == 0) {
-            o->x21 = 1;
+        if (o->frozen == 0) {
+            o->frozen = 1;
             o->base.owner->anim.speed = 0.0f;
             if (o->base.owner->char_type == 0) fn_80046ad0(o->base.owner);
         }
-        if (o->x20) {
+        if (o->landed) {
             Character *p = sda_m7708;
             if (DistSq((*(V3 *)&o->base.owner->pos), (*(V3 *)&p->pos)) < 1.0f) Character_TakeSimpleDamage(o->base.owner, 0, sda_m7708);
         }

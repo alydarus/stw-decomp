@@ -1,4 +1,5 @@
 /* 8006f200 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func GridElement_blast */
+/* Field names: health: +0x34 of a hittable object (80072e3c returns it) */
 //CPP
 #include "match/ctx.h"
 
@@ -141,7 +142,7 @@ struct Thing {
     virtual void v154();
     virtual void *Shaker();
     char p4[0x34 - 4];
-    u32 x34;
+    u32 health;
 };
 struct Entry { Thing *thing; char p4[0x18]; };
 struct World {
@@ -174,7 +175,7 @@ void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, flo
                 float nearness = (radius - distance) / radius;
                 thing->TakeHit((u32)(strength * (nearness * nearness) / 2.0f), by);
                 void *shaker;
-                if (thing->x34 == 0 && (shaker = thing->Shaker()) != 0) SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(shaker, by, 0.25f);
+                if (thing->health == 0 && (shaker = thing->Shaker()) != 0) SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(shaker, by, 0.25f);
             }
         }
     }
@@ -186,7 +187,7 @@ void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, flo
                 float nearness = (radius - distance) / radius;
                 other->TakeHit((u32)(strength * nearness / 2.0f), by);
                 void *shaker;
-                if (other->x34 == 0 && (shaker = other->Shaker()) != 0) SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(shaker, 0, 0.25f);
+                if (other->health == 0 && (shaker = other->Shaker()) != 0) SetBreakDelay__16Ent_DESTRUCTABLEFP9Characterf(shaker, 0, 0.25f);
             }
         }
     }

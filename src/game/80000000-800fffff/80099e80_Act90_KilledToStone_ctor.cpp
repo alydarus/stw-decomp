@@ -1,4 +1,5 @@
 /* Act90_KilledToStone_ctor @ 80099e80  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19Act90_KilledToStoneFP9Character */
+/* Field names: landed, frozen as in 8009a1b8 */
 /* Character fields from character_generated.h, skeleton_generated.h; ground as in 800431b0. */
 /* Name (gama20000, PR 180): stores the id 0x90 and installs the class table 8031b718 of Act90_KilledToStone (destructor 8009a0e4). */
 //CPP
@@ -9,11 +10,11 @@
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct Order { char p[0x54]; struct Bits8 x54; } Order;
-typedef struct R { char p[0x1c]; float x1c; } R;
+typedef struct Order { char p[0x54]; struct Bits8 flags54; } Order;
+typedef struct R { char p[0x1c]; float height; } R;    /* bone matrix: the y of its place */
 typedef struct Skeleton { char p0[0x4]; int bone_count; char p8[0x61c]; u8 bone_map[0x23]; } Skeleton;
 struct Act90_KilledToStone : Activity {
-    float x10; float x14; float x18; int x1c; u8 x20; u8 x21;
+    float x10; float x14; float x18; int char_type; u8 landed; u8 frozen;
     Act90_KilledToStone(Character *p);
     virtual void d0();
 };
@@ -50,7 +51,7 @@ Act90_KilledToStone::Act90_KilledToStone(Character *p) : Activity(p, 0x90) {
     p->flags236.b2 = 1;
     p->flags236.b5 = 1;
     p->state30c.b6 = 1;
-    p->order_next->x54.b3 = 1;
+    p->order_next->flags54.b3 = 1;
     x10 = 0.0f;
     x14 = 0.0f;
     if (flag234(p)) {
@@ -62,7 +63,7 @@ Act90_KilledToStone::Act90_KilledToStone(Character *p) : Activity(p, 0x90) {
     } else {
         p->flags234.b0 = 0;
     }
-    x1c = p->char_type;
+    char_type = p->char_type;
     if (p->char_type == 0) {
         Character_SetVipMode(p);
         Tactics_StopAttackers(&p->health);
@@ -71,16 +72,16 @@ Act90_KilledToStone::Act90_KilledToStone(Character *p) : Activity(p, 0x90) {
     }
     p->flags23a.b6 = 1;
     ActiveCharacters_TurnToStone(D_80358f58, p);
-    x21 = 0;
+    frozen = 0;
     r = cur(p);
     {
-        float d = r->x1c - p->ground_y;
+        float d = r->height - p->ground_y;
         if (fabsf_ptr(&d) < 0.6f) {
-            x20 = 1;
+            landed = 1;
             p->flags234.b1 = 1;
             Character_SetInvincible(p, 1);
         } else {
-            x20 = 0;
+            landed = 0;
             p->flags234.b1 = 0;
         }
     }

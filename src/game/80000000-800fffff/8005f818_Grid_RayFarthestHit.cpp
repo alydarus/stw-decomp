@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 /* walks the cells of the 40 x 40 grid (16 units each, origin at -320) that the ray from p along d crosses and keeps
-   the hit with the largest x14. Part of the body is an inline function in the original: the DOL keeps the dead branch of its
+   the hit with the largest t. Part of the body is an inline function in the original: the DOL keeps the dead branch of its
    "return 0" (0x8005fac4); written straight into this function the two instructions there are missing. Where the inline starts
    is not known; Search() is a guess. x1c is copied through the stack (0x8005f9c8), as a 4-byte struct is and a u32 is not. */
 typedef unsigned char u8;
@@ -14,7 +14,7 @@ struct C4 { u8 c[4]; };
 struct Hit {
     float x0, x4, x8, xc;
     int x10;
-    float x14;
+    float t;
     short x18, x1a;
     C4 x1c;
     Hit() {}
@@ -64,7 +64,7 @@ struct Grid {
             n++;
             done = GridWalk_Next(&w, &ix, &iz);
             if (HullSet_SweepOuterSurface(&cells[ix][iz], p, d, hit, r)) {
-                if (hit->x14 > best.x14) best = *hit;
+                if (hit->t > best.t) best = *hit;
                 found = 1;
             }
         }
@@ -81,7 +81,7 @@ extern "C" u8 Grid_RayFarthestHit(Grid *g, const V3 *p, const V3 *d, Hit *hit, i
     Walk w;
     u32 ix, iz;
     SetRay(w, p, d);
-    best.x14 = -100.0f;
+    best.t = -100.0f;
     int n = 1;
     u8 found = 0;
     u8 done = GridWalk_Start(&w, &ix, &iz);

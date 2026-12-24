@@ -1,4 +1,5 @@
 /* 800a4300 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FireAtTarget__13Act53_BowFireFUi */
+/* Field names: arrow_flags: the flag byte that 801b7c90 takes for a launched projectile */
 /* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
  * within 30 degrees of base_yaw (800a461c, 800a4498). */
 /* Character fields from character_generated.h. */
@@ -34,7 +35,7 @@ struct E : Character {
     }
 };
 struct O {
-    ActivityData base; char p10[0x14 - 0x10]; W **targets; int shots_done; char p1c[0x2d - 0x1c]; u8 x2d;
+    ActivityData base; char p10[0x14 - 0x10]; W **targets; int shots_done; char p1c[0x2d - 0x1c]; u8 arrow_flags;
     M44 *bone() {
         int idx;
         Character *e = base.owner;
@@ -67,10 +68,10 @@ void FireAtTarget__13Act53_BowFireFUi(O *o, int i) {
     q.set(m->m[0][3], m->m[1][3], m->m[2][3], w);
     if (r) {
         float k = sda2_m6b80;
-        Arrows_LaunchAtBone(&D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], ((const E *)o->base.owner)->moving(k), &o->x2d, k);
+        Arrows_LaunchAtBone(&D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], ((const E *)o->base.owner)->moving(k), &o->arrow_flags, k);
     } else {
         float k = sda2_m6b80;
-        Arrows_LaunchAtEntity(&D_803c76ec, &q, o->base.owner, o->targets[i], ((const E *)o->base.owner)->moving(k), &o->x2d, k);
+        Arrows_LaunchAtEntity(&D_803c76ec, &q, o->base.owner, o->targets[i], ((const E *)o->base.owner)->moving(k), &o->arrow_flags, k);
     }
     o->shots_done++;
 }

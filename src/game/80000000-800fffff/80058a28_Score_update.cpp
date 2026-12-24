@@ -24,7 +24,7 @@ struct M_80058a28 {
 };
 struct S_80058a28 {
     char p0[4]; int x4; char p8[4]; int xc; char p10[4]; int fatality_score; u32 combo_hits; int combo_score; f32 combo_time; f32 fast_kill_time; char p28[8];
-    int total; int x34; M_80058a28 m; int grade; char p214; u8 combo_shown;
+    int total; int pending; M_80058a28 m; int grade; char p214; u8 combo_shown;
 };
 extern "C" {
 extern void *D_804575a0[];
@@ -139,8 +139,8 @@ void Score_update(S_80058a28 *s) {
         s->total += amt;
         s->fast_kill_time = 0.0f;
     }
-    s->x34 = s->combo_score;
-    s->x34 += s->xc;
-    s->x34 += s->fatality_score;
-    s->x34 += s->x4;
+    s->pending = s->combo_score;
+    s->pending += s->xc;
+    s->pending += s->fatality_score;
+    s->pending += s->x4;
 }

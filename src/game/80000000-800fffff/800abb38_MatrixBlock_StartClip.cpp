@@ -17,7 +17,7 @@
  * AnimPlayer +0x14 VOLATILE-OK: ARQ completion callback MatrixBlock_TransferDone writes this halfword at 0x800ab984
  */
 
-struct Clip { V4 *x0; char p4[0xc - 4]; u16 xc; char pe[0x60 - 0xe]; u32 x60; };
+struct Clip { V4 *x0; char p4[0xc - 4]; u16 frame_count; char pe[0x60 - 0xe]; u32 aram_address; };
 
 extern "C" {
 s32 MinIntRef(s32 *a, s32 *b);
@@ -31,12 +31,12 @@ static inline void post_x20(AnimPlayer *s, int k, int o, int n)
         if (s->first[o] == s->first[k]) s->first[o]--;
         s->first[k]--;
     }
-    s32 left = s->source->xc - s->first[k];
+    s32 left = s->source->frame_count - s->first[k];
     s32 cap = s->capacity + 1;
     int m = MinIntRef(&cap, &left);
     u16 w = s->stride;
     int size = w * m;
-    u32 src = s->source->x60 + w * s->first[k];
+    u32 src = s->source->aram_address + w * s->first[k];
     V4 *dst = s->rows[k];
     if (size > 0) {
         size = (size + 0x3ff) & ~0x3ff;

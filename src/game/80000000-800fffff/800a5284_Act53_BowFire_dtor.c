@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 typedef struct { u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 5; } B;
 typedef struct PlayerProgress { B b0; B b1; } PlayerProgress;
-typedef struct { ActivityData base; char x10[4]; } O;
+typedef struct { ActivityData base; char anim_hold[4]; } O;
 extern char D_8031bc0c[], D_8031bc48[];
 extern void Character_PutAwayBow(Character *);
 extern void Release__8AnimHoldFP9Character(void *, Character *);
@@ -34,7 +34,7 @@ O *Act53_BowFire_dtor(O *o) {
         Character_PutAwayBow(o->base.owner);
         o->base.owner->loaded = 0;
         o->base.owner->progress->b0.b = 0;
-        Release__8AnimHoldFP9Character(o->x10, o->base.owner);
+        Release__8AnimHoldFP9Character(o->anim_hold, o->base.owner);
         PlayerProgress_EndSlowMotion(o->base.owner->progress);
         base(o);
     }

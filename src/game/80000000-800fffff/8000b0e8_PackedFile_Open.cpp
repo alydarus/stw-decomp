@@ -37,10 +37,10 @@ struct PackedFile {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual int read(void *, int); virtual u8 fill(); virtual u8 seek();
     u8 Open(const u16 *name);
-    inline void setpk(struct PK *pk, int off, int end);
+    inline void setpk(struct PK *pk, int offset, int end);
 };
 struct PK : PackedFile { int open_files; char tab[0x1c]; PK *next; };
-struct E { int off; int end; };
+struct E { int offset; int end; };
 inline void PackedFile::setpk(PK *pk, int off, int end) { FR *f = x0; f->pack = pk; f->pack_start = off; f->pack_end = end; }
 struct K { char *s; };
 struct PV { FR **data; u32 cap; u32 n; };
@@ -181,7 +181,7 @@ u8 PackedFile::Open(const u16 *wname) {
         k.s = up;
         E *e = PakMap_Find(it.at->tab, &k);
         if (e) {
-            setpk(it.at, e->off, e->end);
+            setpk(it.at, e->offset, e->end);
             x0->length = x0->pack_end - x0->pack_start;
             x0->buffered = 0;
             if (x0->buffer == 0 || x0->buffer_size < 0x800) {

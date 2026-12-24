@@ -15,6 +15,7 @@
  *  - The DOL materialises the flash test as a bool (li 1 / li 0, clrlwi.), hence the bool local.
  *  - Font_PrintText has no published source; its third argument is the V4 address on the Xbox (clean callers declare
  *    it as V3 * in 800c97a4 and V4 * in 800cd48c/800ce994/800cf0ec). */
+/* Field names: alpha: the fade of the whole display, as in 800c62b4 */
 /* Review (GPT-6.2 Astra): GC 800c8ff8/800c9004 set the Strip pair; 800c974c/50 use it together. ORIGINAL READS UNSET VALUE: 800c95d0 passes tp at sp+0x14 with w at sp+0x20 unset; 800780bc reads it. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
@@ -44,7 +45,7 @@ static inline u32 blk_first(Strip *s) { return (s->x4 >> 4) * 16; }
 struct O : Strip { u32 x8; u32 xc; u8 x10; Tm *x14; int x18; };
 struct D1 { char p[0x14]; s16 h14; s16 h16; };
 struct D2 { char p[0xc]; void *xc; };
-struct Gm { char p[0x1c60]; f32 x1c60; };
+struct Gm { char p[0x1c60]; f32 alpha; };
 extern "C" {
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
@@ -93,11 +94,11 @@ void StopwatchDisplay_Update(O *o) {
     else flash = false;
     C4 col;
     if (flash) {
-        col.set(0x80, 0, 0, D_8047877c->x1c60);
+        col.set(0x80, 0, 0, D_8047877c->alpha);
     } else if (tm->x55) {
-        col.set(0xff, 0x30, 0x30, D_8047877c->x1c60);
+        col.set(0xff, 0x30, 0x30, D_8047877c->alpha);
     } else {
-        col.set(0x80, 0x80, 0x80, D_8047877c->x1c60);
+        col.set(0x80, 0x80, 0x80, D_8047877c->alpha);
     }
     TextManager_RemoveText(&D_80361bf8, o->x18, 0);
     o->x18 = Font_PrintText(D_80361bf8.xc, buf, &tp, &sz, &col, 0, 2, 16.0f, 0.0f);

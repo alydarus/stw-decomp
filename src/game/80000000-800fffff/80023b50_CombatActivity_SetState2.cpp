@@ -3,6 +3,8 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+/* score and counters as in PlayerProgress_ctor (800565a8) */
+struct PlayerProgress { char p0[0xd0]; char score[0x38]; char counters[0x1d8]; };
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -27,6 +29,6 @@ void CombatActivity_SetState2(OwnActivity *a) {
     if (a->Victim() == sda_m7708) {
         D_80448bc0.hit = 1;
         D_80448bc0.hits++;
-        ScoreCounters_AddEvent(((char *)a->victim->progress) + 0x108, 6);
+        ScoreCounters_AddEvent(a->victim->progress->counters, 6);
     }
 }

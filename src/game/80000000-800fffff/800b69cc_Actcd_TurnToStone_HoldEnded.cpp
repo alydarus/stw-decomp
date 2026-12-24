@@ -8,7 +8,7 @@ typedef unsigned char uchar;
 #include "include/shared/character.h"
 
 struct Clip { u8 pad0[8]; float length; };
-struct OwnActivity { ActivityData base; int x10; };
+struct OwnActivity { ActivityData base; int stage; };
 
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
@@ -52,11 +52,11 @@ extern "C" void HoldEnded__17Actcd_TurnToStoneFv(OwnActivity *a)
             play(owner, 0x59, 0.0f, 1.0f, 2);
         } else {
             play(owner, 0, 0.0f, 0.0f, 0);
-            a->x10 = 2;
+            a->stage = 2;
         }
     } else {
         float end = clip_end(owner, owner->anim.clip_id);
         play(owner, current_state(owner), end, 0.0f, 0);
-        a->x10 = 2;
+        a->stage = 2;
     }
 }

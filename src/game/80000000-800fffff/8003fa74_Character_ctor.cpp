@@ -47,13 +47,13 @@ struct S2d8 : S2d8b { int b; void *c; S2d8() { a = 0xd3; b = 0; c = 0; } };
 struct Elem_8009f1dc { char p[0x140]; Elem_8009f1dc(); };
 struct H76 { u16 h0 : 1, h1 : 1, h2 : 1, h3 : 1, h4 : 1, h5 : 1, h6 : 1, h7 : 1, h8 : 1, h9 : 1, r : 6; H76() : h0(1) {} };
 struct S450b {
-    int x0, x4, x8; char p0c[0x50 - 0xc]; f32 x50, x54, x58; char p5c[0x70 - 0x5c]; S450b *x70;
-    S450b() : x4(0), x8(0), x70(0) { x50 = 2000.0f; x54 = 2000.0f; x58 = 2000.0f; }
+    int x0, x4, x8; char p0c[0x50 - 0xc]; f32 x50, x54, x58; char p5c[0x70 - 0x5c]; S450b *self;
+    S450b() : x4(0), x8(0), self(0) { x50 = 2000.0f; x54 = 2000.0f; x58 = 2000.0f; }
 };
 struct S450 : S450b {
     u16 p74; H76 f76;
-    char p78[0x8c - 0x78]; int x8c, x90; s8 x94; char p95[0xa8 - 0x95]; s16 xa8; u8 xaa, xab, xac; u8 pad; f32 xb0; u8 xb4; char pb5[0xcc - 0xb5];
-    S450() : x8c(0), x90(0), x94(-1), xa8(-2), xaa(0), xab(0), xac(1), xb0(0.0f) {}
+    char p78[0x8c - 0x78]; int x8c, target; s8 x94; char p95[0xa8 - 0x95]; s16 xa8; u8 xaa, xab, xac; u8 pad; f32 xb0; u8 xb4; char pb5[0xcc - 0xb5];
+    S450() : x8c(0), target(0), x94(-1), xa8(-2), xaa(0), xab(0), xac(1), xb0(0.0f) {}
 };
 struct M564 {
     int a, b; F8 f0, f1; u8 p[2];
@@ -169,8 +169,8 @@ Character::Character() : xc4(0x55) {
     s->f76.h8 = 0;
     s->f76.h7 = 1;
     s->f76.h9 = 0;
-    s->x90 = 0;
-    s->x70 = s;
+    s->target = 0;
+    s->self = s;
     Stop__4PathFv(s);
     x524 = 0;
     x528 = 0;
@@ -341,9 +341,9 @@ Character::Character() : xc4(0x55) {
 SAME_LAYOUT(Elem_8009f1dc, sizeof(Elem_8009f1dc) == sizeof(Shared_Health));
 SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, x4, Shared_PathBody, x4) && AT(S450b, x8, Shared_PathBody, x8) &&
     AT(S450b, x50, Shared_PathBody, goal.x) && AT(S450b, x54, Shared_PathBody, goal.y) && AT(S450b, x58, Shared_PathBody, goal.z) &&
-    AT(S450b, x70, Shared_PathBody, x70));
+    AT(S450b, self, Shared_PathBody, x70));
 SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, x74) && AT(S450, f76, Shared_PathBody, flags76) && AT(S450, x8c, Shared_PathBody, owner) &&
-    AT(S450, x90, Shared_PathBody, target) && AT(S450, x94, Shared_PathBody, x94) && AT(S450, xa8, Shared_PathBody, xa8) &&
+    AT(S450, target, Shared_PathBody, target) && AT(S450, x94, Shared_PathBody, x94) && AT(S450, xa8, Shared_PathBody, xa8) &&
     AT(S450, xaa, Shared_PathBody, xaa) && AT(S450, xab, Shared_PathBody, has_goal) && AT(S450, xac, Shared_PathBody, xac) &&
     AT(S450, pad, Shared_PathBody, xad) && AT(S450, xb0, Shared_PathBody, xb0) && AT(S450, xb4, Shared_PathBody, post_set) &&
     sizeof(S450) == sizeof(Shared_PathBody));
