@@ -39,6 +39,22 @@ SHAPE = {
                0x128: 4},
     'CombatManager': {0xd0: 4, 0xdd: 1, 0xde: 1, 0xfc: 4, 0x104: 4, 0x108: 4, 0x118: 4, 0x11c: 4, 0x124: 4, 0x12c: 4, 0x138: 4},
 }
+# other classes that look like one of these: file address and struct
+OTHER = {('80191a08', 'Ballista3'), ('80191a80', 'O'), ('8024bbb4', 'Move')}
+
+
+def plausible(k, mem):
+    """extra conditions against look-alikes: mem = {offset: (size, name, is pointer)}"""
+    ptr = lambda o: o in mem and mem[o][2]
+    if k == 'Health':       # the records of the animation table and the level file also have bytes at +0x30 or words at +0x38
+        return ptr(0) and any(0x40 <= o < 0x140 for o in mem)
+    if k == 'CombatManager':
+        return (0xd0 in mem or ptr(0xfc)) and (0x104 not in mem or ptr(0x104) or mem[0x104][0] > 4)
+    if k == 'Character':    # ballistas have counters at +0x19c .. +0x1ac
+        return any(o < 0x190 and o >= 0xbc or o >= 0x1b0 for o in mem)
+    return True
+
+
 PRIM = {'char': 1, 'bool': 1, 'u8': 1, 's8': 1, 'uchar': 1, 'u16': 2, 's16': 2, 'short': 2, 'ushort': 2, 'int': 4, 'long': 4, 'float': 4, 'f32': 4, 'u32': 4,
         's32': 4, 'uint': 4, 'unsigned': 4, 'double': 8, 'f64': 8, 'u64': 8, 's64': 8}
 VEC = {'V3': 12, 'V4': 16, 'Vec3': 12, 'Vec4': 16, 'M44': 64, 'Bits8': 1, 'AIBits': 1}
@@ -169,7 +185,7 @@ def activity_shape(s):
     if s.base or s.virt != 0xc: return False
     m = s.mem
     # the menu actions (table 80322e58) have the same shape with the pointer at +8: another class
-    return 4 in m and 8 in m and m[4][2] and m[8][0] == 4 and not m[8][2] and 0 in m and m[0][0] in (1, 2, 4)
+    return 4 in m and 8 in m and m[4][2] and m[8][0] == 4 and not m[8][2] and 0 in m and m[0][0] in (1, 2, 4) and not m[0][2]
 
 
 def guarded(t, name):
@@ -192,7 +208,7 @@ def check(path, listed):
                 hit = [o for o, z in sig.items() if o in s.mem and (z is None or s.mem[o][0] == z)]
                 far = [o for o in s.mem if o > 0xe0] if k == 'Character' else [0]
                 rest = [o for o in s.mem if o not in hit]
-                if len(hit) >= 3 and far and len(hit) >= len(rest) * 0.5: c, why = k, 'shape'; break
+                if len(hit) >= 3 and far and len(hit) >= len(rest) * 0.5 and plausible(k, s.mem) and (file_key(path), s.name) not in OTHER: c, why = k, 'shape'; break
         if c and not (s.name and guarded(t, s.name)): out.append((s.name or '(no name)', c, why, s.line))
     for m in re.finditer(r'\b(0x0*ea0|3744)\b', t, re.I):
         n = t.count('\n', 0, m.start()) + 1
