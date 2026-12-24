@@ -1,4 +1,5 @@
 /* 800614dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ModelDatabase_LoadFlipbooks */
+/* Field names: first_frame, frame_count (80061074: frames is an array of static models); thinks: counted as "Thinkers" */
 //CPP
 #include "match/ctx.h"
 
@@ -26,9 +27,9 @@ struct PackedFile {
 struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 struct Ext { int a, b, c; };
 struct Mx { f32 m[4][4]; };
-struct Mesh { f32 m[4][4]; u32 x40, tex, x48, big; };
+struct Mesh { f32 m[4][4]; u32 x40, first_frame, frame_count, thinks; };
 struct Obj { char p[0x68]; };
-struct Set { Obj *objs; char p4[4]; Obj **big; };
+struct Set { Obj *objs; char p4[4]; Obj **thinking; };
 struct G { char p[0x18]; char *x18; };
 extern "C" {
 extern char D_80361984[];
@@ -131,18 +132,18 @@ extern "C" void ModelDatabase_LoadFlipbooks(Set *t) {
         SWF(e->m[1][3], e->m[3][1])
         SWF(e->m[2][3], e->m[3][2])
         e->x40 = Sw(e->x40);
-        e->tex = Sw(e->tex);
-        e->x48 = Sw(e->x48);
-        e->big = Sw(e->big);
-        Flipbook_Init(&t->objs[k], e, D_80359ce0.x18 + e->tex * 0xc);
-        if (e->big) cnt++;
+        e->first_frame = Sw(e->first_frame);
+        e->frame_count = Sw(e->frame_count);
+        e->thinks = Sw(e->thinks);
+        Flipbook_Init(&t->objs[k], e, D_80359ce0.x18 + e->first_frame * 0xc);
+        if (e->thinks) cnt++;
     }
     Debug_Printf(&D_802ec9e0[0x1cf], n, cnt);    /* "Flipbooks: %d Thinkers: %d\n" */
-    FlipbookPointerArray_Alloc(&t->big, cnt, &D_802ec9e0[0x1eb]);    /* "thinking flipbooks" */
+    FlipbookPointerArray_Alloc(&t->thinking, cnt, &D_802ec9e0[0x1eb]);    /* "thinking flipbooks" */
     u32 j = 0;
     e = (Mesh *)((char *)p + roundup(sda_m7f44));
     for (u32 k = 0; k < n; k++, e++) {
-        if (e->big) t->big[j++] = &t->objs[k];
+        if (e->thinks) t->thinking[j++] = &t->objs[k];
     }
     Memory_Free(mem);
 }

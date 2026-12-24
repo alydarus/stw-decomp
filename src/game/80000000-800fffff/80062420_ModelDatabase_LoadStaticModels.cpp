@@ -1,4 +1,5 @@
 /* 80062420 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ModelDatabase_LoadStaticModels */
+/* Field names: level goes to sda_m7508, the number of the level (800db568) */
 //CPP
 #include "match/ctx.h"
 
@@ -31,7 +32,7 @@ struct PackedFile {
 struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 struct Level { char p0[0x24]; char name[1]; };
 struct Mesh { char p[0xc]; };
-struct Header { u32 size, x4, count, special, x10; };
+struct Header { u32 size, x4, count, special, level; };
 struct Record { u32 x0, x4; s16 slot; u16 xa; u32 xc; };
 struct Models { Mesh *mesh; u32 count; Mesh *special; Mesh *slot[0x52]; char *data; };
 extern "C" {
@@ -137,7 +138,7 @@ void ModelDatabase_LoadStaticModels(Models *m, int lang)
     h->size = Sw(h->size);
     h->count = Sw(h->count);
     h->special = Sw(h->special);
-    h->x10 = Sw(h->x10);
+    h->level = Sw(h->level);
     st.Seek(roundup(sda_m7f38, sda2_m7258));
     u32 size = h->count * sizeof(Record);
     char *recordMem = new char[size + 0x40];
@@ -149,7 +150,7 @@ void ModelDatabase_LoadStaticModels(Models *m, int lang)
     char *data = align(m->data, sda2_m7254);
     rd(&st, data, size);
     st.Close();
-    sda_m7508 = h->x10;
+    sda_m7508 = h->level;
     StaticModelArray_Alloc(m, h->count, "static models");
     u32 n = m->count;
     data -= start;

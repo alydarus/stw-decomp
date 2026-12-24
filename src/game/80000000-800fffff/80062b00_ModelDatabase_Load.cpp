@@ -25,14 +25,14 @@ struct PackedFile {
 struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
 struct SA { char **p; };
 struct M {
-    char *x0;
-    char *x4;
-    u32 *x8;
+    char *staticGeometry;    /* root node (80063398) */
+    char *geometryFile;      /* MODELS.AAB in memory */
+    u32 *spriteMaterials;
     char pc[0x18 - 0xc];
-    char x18[0x170 - 0x18];
-    char x170[0x10];
-    char x180[0x18];
-    char x198[4];
+    char staticModels[0x170 - 0x18];
+    char flipbooks[0x10];
+    char rigidBodies[0x18];
+    char instancedGeometry[4];
 };
 extern "C" {
 extern char D_80316cb0[];
@@ -142,9 +142,9 @@ extern "C" void ModelDatabase_Load(M *m) {
     n = ((n & 0xff) << 24) | ((n & 0xff00) << 8) | ((n & 0xff0000) >> 8) | ((n & 0xff000000) >> 24);
     f1.pos = f1.base;
     if (f1.pos < f1.lo || f1.end <= f1.pos) vrefill(&f1);
-    m->x4 = Memory_Alloc(n + 0x10, D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
+    m->geometryFile = Memory_Alloc(n + 0x10, D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     {
-        void *mem = align(m->x4);
+        void *mem = align(m->geometryFile);
         p = (char *)mem;
         rd(&f1, mem, n);
     }
@@ -159,7 +159,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     sprintf(txt, &D_802ec9e0[0x2c6], D_8031bc8c[D_80361bf8[0]]);    /* "DATA\TEXT\%s" */
     lang = Renderer_LoadMaterials(D_80365d8c, path, name, txt, 0);
     Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x2d3]);    /* "after loading MODELS.MTL" */
-    ModelDatabase_LoadStaticModels(m->x18, lang);
+    ModelDatabase_LoadStaticModels(m->staticModels, lang);
     Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x2ec]);    /* "after loading MODELS.BIN" */
     {
         char e3[12] = "\\MODELS.STL";
@@ -175,19 +175,19 @@ extern "C" void ModelDatabase_Load(M *m) {
     Read32(&f2);
     u32 n2 = Read32(&f2);
     n2 = ((n2 & 0xff) << 24) | ((n2 & 0xff00) << 8) | ((n2 & 0xff0000) >> 8) | ((n2 & 0xff000000) >> 24);
-    PtrArray_Alloc_active_characters(&m->x8, n2, &D_802ec9e0[0x305]);    /* "sprite material indices" */
+    PtrArray_Alloc_active_characters(&m->spriteMaterials, n2, &D_802ec9e0[0x305]);    /* "sprite material indices" */
     for (u32 i = 0; i < n2; i++) {
-        u32 &x = m->x8[i];
+        u32 &x = m->spriteMaterials[i];
         x = Read32(&f2);
-        m->x8[i] = Sw(m->x8[i]);
+        m->spriteMaterials[i] = Sw(m->spriteMaterials[i]);
     }
     f2.Close();
     Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x31d]);    /* "after loading MODELS.STL" */
     SpriteManager_Init(D_8038b774);
-    ModelDatabase_LoadFlipbooks(m->x170);
-    ModelDatabase_LoadRigidBodies(m->x180);
-    ModelDatabase_LoadInstancedGeometry(m->x198);
-    m->x0 = p + ((u32 *)p)[3];
+    ModelDatabase_LoadFlipbooks(m->flipbooks);
+    ModelDatabase_LoadRigidBodies(m->rigidBodies);
+    ModelDatabase_LoadInstancedGeometry(m->instancedGeometry);
+    m->staticGeometry = p + ((u32 *)p)[3];
     u32 n3 = *(u32 *)(p + roundup(sda_m7f34));
     fn_8003c820(sda_m75a0, n3, &D_802ec9e0[0x336]);    /* "static geometry master settings" */
     NameArray_Alloc(&sda_m7598, n3, &D_802ec9e0[0x356]);    /* "static geometry master names" */
@@ -205,6 +205,6 @@ extern "C" void ModelDatabase_Load(M *m) {
             q += strlen(q) + 1;
         }
     }
-    StaticGeometryNode_Relocate(m, m->x0, p);
+    StaticGeometryNode_Relocate(m, m->staticGeometry, p);
     MaterialDatabase_FreeLoadBuffer(m);
 }
