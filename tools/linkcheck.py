@@ -25,10 +25,10 @@ unresolved (no address can be given to the name, or the DOL field cannot be deco
   duplicate: one global name stands for several DOL addresses - functions defined twice (weak copies too), data that
   sources define or declare for different addresses, a vtable of two unrelated classes called `D1`. A real link keeps
   one of them, so the others go wrong. Give each its own name, or `static` when every file has its own copy.
-Exit code 1 when anything is wrong or duplicate. --selftest checks the duplicate search itself (no disc, no compiler).
+Exit code 1 when anything is wrong or duplicate. --selftest checks the searches for duplicate and undefined names (no disc, no compiler).
 
   --undef: also list every reference to a code address whose symbol NO compiled source defines as a global (it was
-  resolved only through functions.csv or the address in its name). verify.py and the checks above accept these, but a
+  resolved only through functions.csv, the address in its name, or because all references agree). verify.py and the checks above accept these, but a
   real link (the PC port) fails on them. Typical case: a C file calls fn_8014904c while the callee's source is C++ and
   defines it as __ct__4NameFv. Each line says what the target's own source defines instead (C++ name, other C name,
   a file-local static, or nothing because the address is inside another function). "static" lines come from SDK
@@ -208,7 +208,21 @@ def selftest():
     got = sorted(duplicates(collect(refs)[3], recs))
     want = ['__vt__2D1', 'g1', 'twice', 'weak']
     print('selftest %s: duplicates found %s' % ('PASS' if got == want else 'FAIL, expected %s' % want, got))
-    return 0 if got == want else 1
+    text = [(0x80003100, 0x80300000)]
+    cases = [('call', 'consensus', 0x80007fb4, True),       # a guessed C++ name in no table: only the callers agree on its address
+             ('call', 'functions.csv', 0x80007fb4, True), ('call', 'name', 0x80007fb4, True), ('call', 'consensus', None, True),
+             ('lo', 'consensus', 0x80007fb4, True),         # address of a function
+             ('lo', 'consensus', 0x80400000, False), ('lo', 'consensus', None, False),       # data
+             ('call', 'defined by a source', 0x80007fb4, False), ('call', 'this object', 0x80007fb4, False), ('sda21', 'linker', 0x80400000, False)]
+    bad = [c for c in cases if undefined_ref(c[0], c[1], c[2], text) != c[3]]
+    print('selftest %s: undefined code names, %d cases' % ('FAIL %s' % bad if bad else 'PASS', len(cases)))
+    return 0 if got == want and not bad else 1
+
+
+def undefined_ref(kind, how, d, text):
+    """True for a reference to code whose name no compiled source defines as a global, however the name got its address
+    (functions.csv, an address in the name, or only the agreement of all references: 'consensus')"""
+    return how in ('functions.csv', 'name', 'consensus') and (kind == 'call' or (d is not None and any(x <= d < y for x, y in text)))
 
 
 def field_of(kind, a, P):
@@ -223,7 +237,7 @@ def main():
     ap.add_argument('addrs', nargs='*'); ap.add_argument('--file'); ap.add_argument('-j', type=int, default=3)
     ap.add_argument('--out'); ap.add_argument('--md')
     ap.add_argument('--undef', action='store_true', help='report references to code symbols that no compiled source defines')
-    ap.add_argument('--selftest', action='store_true', help='check the search for duplicate names on made-up input')
+    ap.add_argument('--selftest', action='store_true', help='check the searches for duplicate and undefined names on made-up input')
     a = ap.parse_args()
     if a.selftest: sys.exit(selftest())
     allrows = [r for r in csv.DictReader(open(os.path.join(REPO, 'data', 'functions.csv')))]
@@ -247,8 +261,17 @@ def main():
             refs += res
             if (i + 1) % 500 == 0: print('  %d/%d sources' % (i + 1, len(groups)), flush=True)
 
-    gdef, ldef, sdef, strong = collect(refs)
-    compiled = {r[0] for r in refs}
+    # an address list or --file: compile the called sources too, so that --undef knows every name they define
+    extra = []
+    if a.undef and (a.addrs or a.file):
+        have = {r[0] for r in refs}; g0 = collect(refs)[0]; more = collections.defaultdict(list)
+        need = {idx.start[t]['source'] for t in ((x[8] - x[5]) & 0xFFFFFFFF for x in refs if x[6] not in ('def', 'failed') and x[8] is not None and x[4] not in g0)
+                if t in idx.start and idx.start[t]['status'] == 'exact'} - have
+        for r in allrows:
+            if r['source'] in need: more[(r['source'], r['compiler'], r['flags'])].append(r)
+        with ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:
+            for res in ex.map(run, sorted(more.items())): extra += [x for x in res if x[6] == 'def']
+    gdef, ldef, sdef, strong = collect(refs + extra)
     defat = {}                                       # DOL address -> the name the compiled source gives it
     for (src, name), ad in ldef.items(): defat.setdefault(ad, set()).add(name)
 
@@ -294,13 +317,8 @@ def main():
                 continue
             S = agreed[name]
         cands = S if isinstance(S, set) else {S}
-        trusted = True
-        if a.undef and how in ('functions.csv', 'name') and (kind == 'call' or (d is not None and any(x <= d < y for x, y in TEXT))):
+        if a.undef and undefined_ref(kind, how, d, TEXT):
             tgt = (d - ad) & 0xFFFFFFFF if d is not None else (min(cands) if len(cands) == 1 else None)
-            trow = idx.start.get(tgt)
-            # a target whose source was not compiled in this run (address list / --file): trust its functions.csv symbol
-            trusted = trow is not None and trow['source'] not in compiled and name in (trow['symbol'], trow['name'])
-        if a.undef and how in ('functions.csv', 'name') and (kind == 'call' or (d is not None and any(x <= d < y for x, y in TEXT))) and not trusted:
             g = sorted(n for n, v in gdef.items() if tgt in v) if tgt is not None else []
             if g: why = ('C++ ' if any('__' in n.lstrip('_') for n in g) else 'C ') + '/'.join(g)
             elif tgt in sdef: why = 'static ' + '/'.join(sorted(sdef[tgt]))
