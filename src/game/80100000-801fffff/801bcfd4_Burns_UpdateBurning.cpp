@@ -72,9 +72,9 @@ extern S_m69c0 *sda_m69c0;
 void Burns_StopBurningEffects(T *, E *);
 void Burns_RemoveAt(T *, int *);
 int fn_80275374(S_134 *, int, float, Character *, void *);
-void Activities_StartDodge(ActivityData *, int, int, int, int);
-void Activities_StartExplosiveDeath(ActivityData *, int, int, int);
-void Activities_StartBurningRun(ActivityData *, int);
+void Activities_StartDodge(ActivityData *, int, void *, int, int);
+void Activities_StartExplosiveDeath(ActivityData *, void *, int, int);
+void Activities_StartBurningRun(ActivityData *, void *);
 void Character_TakeBurnDamage(Character *, short, T_801bcfd4_4 *, unsigned char);
 void FxHandle_update(H *, const Vec4 *);
 }

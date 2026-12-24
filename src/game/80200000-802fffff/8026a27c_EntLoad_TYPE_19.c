@@ -10,12 +10,12 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_80359CE0[];
 extern char D_8033E328[];
 
-s32 __ct__9C8022d328Fv(s32);
-M2C_UNK fn_8022d3ec(s32, s32, s32, s32);
-s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void *__ct__9C8022d328Fv(void *);
+M2C_UNK fn_8022d3ec(void *, s32, s32, s32);
+void *fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 fn_8026a27c(char *arg0, S8026a27c **arg1) {
-    s32 var_r31;
+void *fn_8026a27c(char *arg0, S8026a27c **arg1) {
+    void *var_r31;
     S8026a27c *temp_r30;
 
     temp_r30 = *arg1;

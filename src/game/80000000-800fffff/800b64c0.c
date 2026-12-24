@@ -7,7 +7,7 @@ typedef struct { ActivityData base; char p10[0x14 - 0x10]; float x14; float x18;
 typedef struct { float t; float dt; float pad[2]; } TM;
 extern TM D_80360434;
 extern void Tactics_PostNote40000(void *, int, int);
-extern void Character_TakeSimpleDamage(Character *, int, int);
+extern void Character_TakeSimpleDamage(Character *, int, void *);
 extern void Restore__17Activity_8031C08CFv(O *);
 extern void Activity_8031C08C_Resume(O *);
 static inline u8 chk(Character *e) {

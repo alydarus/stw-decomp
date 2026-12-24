@@ -6,10 +6,10 @@
 struct VB0 { };
 struct VT0 : VB0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual int v4(); virtual int v5(); virtual int v6(); virtual int v7(); virtual int v8(); virtual int v9(); virtual int v10(); virtual int v11(); virtual int v12(); virtual int v13(); virtual int v14(); virtual int v15(); virtual int v16(); virtual int v17(); virtual int v18(); virtual int v19(); virtual int v20(); virtual int v21(); virtual int v22(); virtual int v23(); virtual int v24(); virtual int v25(); virtual int v26(); virtual int v27(); virtual int v28(); virtual int v29(); virtual int v30(); virtual int v31(); virtual int v32(); virtual int v33(); virtual int v34(); virtual int v35(); virtual int v36(); virtual int v37(); virtual int v38(); virtual int v39(); virtual int v40(); virtual int v41(); virtual int v42(); virtual int v43(); virtual int v44(int, int, int); };
 extern "C" {
-extern int sda13_m7504;
+extern char *sda13_m7504;
 void Order_UseBallista_SetTarget(int, int, int, int, int);
-void Show__8MessagesFiUiiUif(int, int, int, int, int, f32);
-int Ent_BALLISTA3_GetDismountText(int);
+void Show__8MessagesFiUiiUif(void *, int, int, int, int, f32);
+int Ent_BALLISTA3_GetDismountText(void *);
 }
 /* An order with a grab object (+0x5c); 80038f24 gets the same object (its owner is +0x20). The two offsets of the
    copy loop stay live into the call of slot 44 (r5/r6 in the DOL), so they are passed on as the lifter found them. */
@@ -21,7 +21,7 @@ struct Order {
     u16 reaction_params[6];
     char p50[0x58 - 0x50];
     int x58;
-    int x5c;
+    void *x5c;
     u8 taken;               /* the owner's answer */
     char p61[0x7c - 0x61];
     Order *source;

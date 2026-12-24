@@ -19,22 +19,22 @@ struct Obj {
 };
 extern char D_8038F4F4[];
 extern char D_803AF484[];
-extern int sda13_m69c0;
+extern char *sda13_m69c0;
 extern struct Character *sda13_m7708;
-void fn_80046ad0(int);
-void Character_SpawnGibs(int);
+void fn_80046ad0(void *);
+void Character_SpawnGibs(void *);
 void SetActive__4PathFb(void *, int);
-void Tactics_PostNote800000(int);
+void Tactics_PostNote800000(void *);
 void PathSlots_Release(void *, void *);
-void CombatManager_StopModules(int);
-void fn_801465ec(int, void *);
-void fn_80204340(int, int, int);
-int fn_8027ff3c(int, int, f32, int);
+void CombatManager_StopModules(void *);
+void fn_801465ec(void *, void *);
+void fn_80204340(void *, int, void *);
+int fn_8027ff3c(void *, int, f32, void *);
 
 void fn_80206fa4(struct Obj *obj)
 {
     struct Character *actor;
-    Tactics_PostNote800000((int)((char *)&obj->actor->health));
+    Tactics_PostNote800000(((char *)&obj->actor->health));
     actor = obj->actor;
     PathSlots_Release(D_8038F4F4, &actor->path);
     actor->path.has_goal = 0;
@@ -48,25 +48,25 @@ void fn_80206fa4(struct Obj *obj)
     actor->path.flags77.b1 = 0;
     actor->path.target = 0;
     if (((void *)obj->actor->combat_mgr) != 0)
-        CombatManager_StopModules((int)((void *)obj->actor->combat_mgr));
+        CombatManager_StopModules(((void *)obj->actor->combat_mgr));
     actor = obj->actor;
     if (((void *)actor->crowd) != 0 && actor != sda13_m7708)
-        fn_801465ec((int)((void *)actor->crowd), actor);
+        fn_801465ec(((void *)actor->crowd), actor);
     obj->flags54.b7 = 0;
     obj->flags54.b6 = 1;
     obj->actor->corpse_time = 0.0f;
     if (obj->flags54.b2 && !obj->flags54.b1) {
         actor = obj->actor;
         if (actor->char_type != 52) {
-            Character_SpawnGibs((int)actor);
+            Character_SpawnGibs(actor);
         } else {
-            fn_80204340((int)D_803AF484, 141, (int)actor);
-            fn_8027ff3c(sda13_m69c0 + 212, 0, 1.0f, (int)obj->actor);
+            fn_80204340(D_803AF484, 141, actor);
+            fn_8027ff3c(sda13_m69c0 + 212, 0, 1.0f, obj->actor);
         }
         obj->flags54.b1 = 1;
     }
-    fn_80046ad0((int)obj->actor);
+    fn_80046ad0(obj->actor);
     obj->flags54.b2 = 1;
     obj->flags54.b3 = 0;
-    fn_8027ff3c(sda13_m69c0 + 212, 1, 1.0f, (int)obj->actor);
+    fn_8027ff3c(sda13_m69c0 + 212, 1, 1.0f, obj->actor);
 }

@@ -16,7 +16,7 @@ struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c) : x(a), y(b)
 static inline V4 operator*(const V4 &a, int n) { float k = (float)n; return V4(a.x * k, a.y * k, a.z * k); }
 typedef struct { float now, dt; int flag; float xc, x10; } GameClock;
 typedef struct { u8 p[0x28]; u8 x28; } T_803a7b14;
-typedef struct { float x0, x4, x8, xc; float x10, x14, x18; float x1c; int x20; Character *x24; float x28; float x2c; } O;
+typedef struct { float x0, x4, x8, xc; float x10, x14, x18; float x1c; void *x20; Character *x24; float x28; float x2c; } O;
 extern GameClock D_80360434;
 extern T_803a7b14 D_803a7b14;
 extern float sda_m7dd4;
@@ -26,7 +26,7 @@ extern "C" float fabsf_ptr(float *);
 extern "C" void fn_8017c4ac(O *, int);
 extern "C" u8 Character_IsFacingPoint(Character *, O *, float);
 extern "C" u8 Character_HitTestPoints(Character *, V4 *, int, void *, int, float);
-extern "C" void fn_8017c9c4(O *, int, Character *);
+extern "C" void fn_8017c9c4(O *, void *, Character *);
 static inline int Rnd(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
 /* 8017c1a8: projectile/hit test against the owner entity */
 extern "C" void fn_8017c1a8(O *p, V4 *v) {

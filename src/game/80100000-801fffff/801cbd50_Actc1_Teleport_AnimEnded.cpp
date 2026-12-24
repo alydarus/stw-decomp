@@ -15,10 +15,10 @@ struct Prop {
     virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27();
     virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
     virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35();
-    virtual int v98();
+    virtual void *v98();
 };
 
-extern "C" void Character_Teleport(Character *, int, int);
+extern "C" void Character_Teleport(Character *, void *, int);
 
 struct A1 : Activity {
     Prop *item;

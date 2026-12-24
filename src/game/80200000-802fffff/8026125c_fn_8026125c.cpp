@@ -12,7 +12,7 @@
 
 extern "C" {
 extern int D_8033e1d8[];
-void fn_8026125c(Ent *e, const V3 *at, int k, int x);
+void fn_8026125c(Ent *e, const V3 *at, int k, void *x);
 }
 
 static inline void clear_counts(Ent *e)
@@ -22,7 +22,7 @@ static inline void clear_counts(Ent *e)
     e->x8 = 0;
 }
 
-void fn_8026125c(Ent *e, const V3 *at, int k, int x)
+void fn_8026125c(Ent *e, const V3 *at, int k, void *x)
 {
     stop(e, 0);
     f32 pz, py, px;

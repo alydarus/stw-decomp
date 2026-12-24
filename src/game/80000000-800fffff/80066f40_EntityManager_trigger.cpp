@@ -1,15 +1,15 @@
 /* EntityManager_trigger @ 80066f40 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
 #include "match/ctx.h"
-struct EntV { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual void v4(int); };
+struct EntV { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(); virtual void v4(void *); };
 struct Player { char pad[0x233]; u8 f233; };
 extern "C" {
 extern char D_8038D3C8[];
 extern char sda13_m7708;
-void EntityManager_queue_trigger(char *, int, int);
+void EntityManager_queue_trigger(char *, int, void *);
 bool fn_800dc374(char *);
 }
 struct Mgr { char pad0[9]; u8 f9; char pad1[2]; EntV **tab; char pad2[0x3ed0 - 0x10]; u8 f3ed0, f3ed1, f3ed2; };
-extern "C" void EntityManager_trigger(Mgr *m, int idx, int arg) {
+extern "C" void EntityManager_trigger(Mgr *m, int idx, void *arg) {
     if (idx != 0) {
         Player *p = *(Player **)&sda13_m7708;
         if (!((p->f233 >> 6) & 1)) {

@@ -1,4 +1,4 @@
-/* 801bda40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Light__5BurnsFP9Charactersfi; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801bda40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Light__5BurnsFP9CharactersfPv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
 
@@ -50,7 +50,7 @@ void Highlight_StartDarken(void *);
 }
 struct Burn {
     Character *who;
-    int by;
+    void *by;
     float start;
     float end;
     float lit;
@@ -73,7 +73,7 @@ struct Burn {
     void SetEnd(float t) { end = t; }
     void SetStart(float t) { start = t; }
     void SetScreamIn(short t) { screamIn = t; }
-    void SetBy(int b) { by = b; }
+    void SetBy(void * b) { by = b; }
     void SetScream(int s) { scream = s; }
     void SetScreamTone(int t) { x1a = t; }
     void SetOver(int o) { over = o; }
@@ -85,9 +85,9 @@ struct Burns {
     char p1fe1[3];
     int silent;
     void Spread(Character *);    /* 0x801be3dc */
-    void Light(Character *who, short time, float length, int by);
+    void Light(Character *who, short time, float length, void *by);
 };
-void Burns::Light(Character *who, short time, float length, int by) {
+void Burns::Light(Character *who, short time, float length, void *by) {
     int screamIn;
     int scream;
     int spread;

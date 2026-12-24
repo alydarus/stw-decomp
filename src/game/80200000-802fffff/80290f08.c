@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 extern u32 sda_m5ff8;
 extern u8 *sda_m5ffc;
-extern u32 D_803407c0[][8];
+extern void *D_803407c0[][8];
 void fn_80290f08(short *x, short *y, char *s) {
     u8 *dst;
     char *p;

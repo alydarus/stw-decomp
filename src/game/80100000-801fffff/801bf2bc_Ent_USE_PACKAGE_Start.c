@@ -11,7 +11,7 @@ typedef struct {
 } Ent_USE_PACKAGE;
 
 extern char D_8035B330[], D_803A871C[], D_803CA774[];
-void EntityManager_trigger(void *, int, int);
+void EntityManager_trigger(void *, int, void *);
 void fn_80146978(void *, const void *);
 
 void Ent_USE_PACKAGE_Start(Ent_USE_PACKAGE *package) {

@@ -6,8 +6,8 @@ typedef struct S8023d648 {
 } S8023d648;
 extern char sda13_m70d8;
 
-M2C_UNK CollisionGroups_Disable(s32, s32);
+M2C_UNK CollisionGroups_Disable(void *, s32);
 
 void fn_8023d648(S8023d648 *arg0) {
-    CollisionGroups_Disable(((s32)&sda13_m70d8), arg0->x54);
+    CollisionGroups_Disable((&sda13_m70d8), arg0->x54);
 }

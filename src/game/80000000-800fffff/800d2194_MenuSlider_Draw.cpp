@@ -29,9 +29,9 @@ struct Hd {
 static inline void set(f32 *d, f32 x, f32 y, f32 z) { d[0] = x; d[1] = y; d[2] = z; }
 struct T { u32 a; int b; };
 struct G { char p[0x3ee0]; int x3ee0; };
-struct H { char p[0xc]; int xc; };
+struct H { char p[0xc]; void *xc; };
 struct O { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual u32 v8();
-    f32 x4, x8, xc; char p10[4]; Hd *x14; u32 x18; int x1c; int x20; u8 *x24; u8 x28; char p29; u8 x2a; char p2b; u32 x2c; u32 x30; u32 x34; u32 x38;
+    f32 x4, x8, xc; char p10[4]; Hd *x14; u32 x18; void *x1c; int x20; u8 *x24; u8 x28; char p29; u8 x2a; char p2b; u32 x2c; u32 x30; u32 x34; u32 x38;
     Hd *blk(u32 b) { return &x14[b]; }
 };
 extern "C" G D_8035b330;
@@ -39,7 +39,7 @@ extern "C" H D_80361bf8;
 extern "C" const C4 D_802f60a8[];
 
 extern "C" u32 sda_m7118;
-extern "C" int Font_PrintText(int, int, V4 *, T *, int *, int, int, float, float);
+extern "C" int Font_PrintText(void *, void *, V4 *, T *, int *, int, int, float, float);
 extern "C" void MenuSlider_Draw(O *o, V3 *p);
 
 void MenuSlider_Draw(O *o, V3 *p)

@@ -38,7 +38,7 @@ void Activities_StartCombatReady(ActivityData *);
 void Activities_StartDefenceReady(ActivityData *);
 void fn_8001e874(ActivityData *, int, int);
 void Entity_trigger_self(Order *);
-void Character_SetOrder(Character *, int, int);
+void Character_SetOrder(Character *, void *, int);
 void Activities_StartSteerBase_v1(ActivityData *, V4 *, int, float);
 static inline void Set(V4 *v, float x, float y, float z) {
     v->x = x;
@@ -148,7 +148,7 @@ void Ent_ACT_IDLE_Think(Order *t) {
             a = t->actor;
             if (t->target) a->flags239.b3 = 1;
             Entity_trigger_self(t);
-            if (!t->active && a->order_cur == t) Character_SetOrder(a, (int)a->order_default, 1);
+            if (!t->active && a->order_cur == t) Character_SetOrder(a, a->order_default, 1);
         }
     } else {
         /* the same test twice in a row, as in the game: 0x80032c88 and 0x80032d14 */

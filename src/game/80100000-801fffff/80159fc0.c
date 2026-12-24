@@ -7,8 +7,8 @@ extern u8 sda_m6cbd;
 extern int fn_8015b00c(Character *);
 extern void *fn_8015e8dc(Character *, int);
 extern void fn_8015e46c(Character *, int, int);
-extern int fn_801596c4(int, int);
-extern void fn_8015a5d4(int, char *, Character *);
+extern void *fn_801596c4(int, int);
+extern void fn_8015a5d4(void *, char *, Character *);
 void fn_80159fc0(int a, Character *e) {
     if (sda_m6cbd) {
         char *p = (char *)&e->pos;

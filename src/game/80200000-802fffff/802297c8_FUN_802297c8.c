@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 extern char sda13_m7c44;
 
-M2C_UNK Entity_remove_from_update_list(s32);
-M2C_UNK fn_80229b48(s32, s32);
+M2C_UNK Entity_remove_from_update_list(void *);
+M2C_UNK fn_80229b48(void *, void *);
 
-void fn_802297c8(s32 arg0) {
+void fn_802297c8(void *arg0) {
     Entity_remove_from_update_list(arg0);
-    fn_80229b48(arg0, ((s32)&sda13_m7c44));
+    fn_80229b48(arg0, (&sda13_m7c44));
 }

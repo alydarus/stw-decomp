@@ -1,7 +1,7 @@
 /* FakeIntList_FreeData @ 800fe590  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_800f43f4(s32);
+M2C_UNK fn_800f43f4(void *);
 
-void FakeIntList_FreeData(void *arg0, s32 arg1) {
+void FakeIntList_FreeData(void *arg0, void *arg1) {
     fn_800f43f4(arg1);
 }

@@ -24,7 +24,7 @@ void PathSlots_Release(char *pool, PathBody *w);
 int Path_FindArea(PathBody *w, V4 *at);
 void Path_RunSearch(PathBody *w, int n, V4 *from, V4 *to, s16 node, s16 step, f32 radius);
 void fn_8008d010(PathBody *w);
-u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, int speed, const V4 *start);
+u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, void *speed, const V4 *start);
 }
 
 static inline void put3(V4 *v, f32 x, f32 y, f32 z)
@@ -34,7 +34,7 @@ static inline void put3(V4 *v, f32 x, f32 y, f32 z)
     v->z = z;
 }
 
-u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, int speed, const V4 *start)
+u8 Path_Request(PathBody *o, int n, const V4 *goal, int step, void *speed, const V4 *start)
 {
     V4 to;
     V4 from;

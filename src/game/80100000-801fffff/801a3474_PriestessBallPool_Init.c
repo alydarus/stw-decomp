@@ -4,16 +4,16 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; int a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct {
     char p0[4]; int x4; int x8; char *xc; void **x10; char x14[0x1c];
-    u8 x30; char p31[3]; int x34; u16 x38; u16 x3a; float x3c; float x40; u16 x44; u16 x46; u16 x48;
+    u8 x30; char p31[3]; void *x34; u16 x38; u16 x3a; float x3c; float x40; u16 x44; u16 x46; u16 x48;
 } O;
 extern char *sda13_m7d80;
 extern char D_8032ea10[0x40];
 extern char D_80300d30[0x200];
-extern int stricmp(int, char *);
+extern int stricmp(void *, char *);
 extern void PriestessPagePool_Init(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);

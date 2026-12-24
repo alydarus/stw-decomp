@@ -16,10 +16,10 @@ extern const float sda2_m7304;
 extern float fabsf_ptr(float *);
 
 static inline Character *ent(ActiveCharacters *o, u8 k) { return o->sorted[k]; }
-static inline u8 push(Character *e, float v, int id) {
+static inline u8 push(Character *e, float v, void *id) {
     if (e->enemy_count == e->enemy_max) return 0;
     e->enemy_dist2.items[e->enemy_count] = v;
-    { int n = e->enemy_count++; ((int *)e->enemies.items)[n] = id; }
+    { int n = e->enemy_count++; ((void **)e->enemies.items)[n] = id; }
     return 1;
 }
 
@@ -44,7 +44,7 @@ void ActiveCharacters_FindEnemies(ActiveCharacters *o)
             if (!((1 << b->alliance_group) & D_8038ca98[o->nodes[i].alliance_group])) continue;
             d = c->y - b->y;
             if (fabsf_ptr(&d) > sda2_m7304) continue;
-            { float v = o->nodes[i].d[j]; int id = (int)ent(o, k); if (!push(e, v, id)) break; }
+            { float v = o->nodes[i].d[j]; void *id = ent(o, k); if (!push(e, v, id)) break; }
         }
     }
 }

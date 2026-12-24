@@ -47,7 +47,7 @@ extern char D_8033E328[];
 extern u8 sda_m6ffc;
 extern float sda2_m2f28;
 extern "C" u8 fn_80177ee4(int);
-extern "C" Pickup *fn_8026a050(int u, A *a) {
+extern "C" Pickup *fn_8026a050(void *u, A *a) {
     a->x48++;
     S *s = a->s;
     Desc d;

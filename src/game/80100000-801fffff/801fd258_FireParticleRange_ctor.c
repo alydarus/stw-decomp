@@ -9,13 +9,14 @@ typedef struct {
     f32 x10[3];
     f32 x1c;
 } S;    /* the descriptor 801fb6a0 takes */
-void FireParticleRange_ctor(S *s, s16 a, s32 u1, s16 b, const u8 *c, s16 d, s32 u2, const f32 *v, f32 x1, f32 x2, f32 x3, u8 flag) {
+typedef struct { u8 r, g, b, a; } Colour;
+void FireParticleRange_ctor(S *s, s16 a, s32 u1, s16 b, Colour c, s16 d, s32 u2, const f32 *v, f32 x1, f32 x2, f32 x3, u8 flag) {
     s->x2 = a;
     s->x4 = b;
-    s->x6[0] = c[0];
-    s->x6[1] = c[1];
-    s->x6[2] = c[2];
-    s->x6[3] = c[3];
+    s->x6[0] = c.r;
+    s->x6[1] = c.g;
+    s->x6[2] = c.b;
+    s->x6[3] = c.a;
     s->xa = d;
     s->x10[0] = v[0];
     s->x10[1] = v[1];

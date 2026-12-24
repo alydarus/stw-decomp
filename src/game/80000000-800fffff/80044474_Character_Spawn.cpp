@@ -302,7 +302,7 @@ CharacterOrderState *__ct__13Order_DefaultFv(void *p);
 CombatManager *CombatManager_ctor(void *p);
 void CombatManager_Init(CombatManager *m, Character *c);
 Order_8002a6b0 *__ct__11PlayerInputFv(void *p);
-CharacterOrderState *__ct__14Order_803311FCFi(void *p, Character *c);
+CharacterOrderState *__ct__14Order_803311FCFPv(void *p, Character *c);
 void Character_CreateDefaultOrder(Character *c);
 void fn_8001e79c(Activity *a, int frames);
 void ActorAnimView_RestartClip0(void *anim);
@@ -547,7 +547,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     if (health.stats->combat_module_set) {
         if (!reaction_table) {
             CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x70);
-            if (o) o = __ct__14Order_803311FCFi(o, this);
+            if (o) o = __ct__14Order_803311FCFPv(o, this);
             reaction_table = o;
         }
         reaction_table->vf094();

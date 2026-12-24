@@ -1,10 +1,10 @@
-/* __ct__17Activity_80236360FP9Characteri @ 80236360  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_80236360FP9Characteri */
+/* __ct__17Activity_80236360FP9CharacterPv @ 80236360  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_80236360FP9CharacterPv */
 /* Constructor of the activity that 80021b34 builds in the slot of a character; the class name keeps the address. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { ActivityData base; int x10; float x14; char p18[8]; float x20; char p24[0x38 - 0x24]; int x38; struct Bits8 f3c; char p3d[3]; int x40; int x44; struct Bits8 f48; } O;
+typedef struct { ActivityData base; void *x10; float x14; char p18[8]; float x20; char p24[0x38 - 0x24]; int x38; struct Bits8 f3c; char p3d[3]; int x40; int x44; struct Bits8 f48; } O;
 typedef struct { struct Bits8 b; } OB;
 typedef struct { int x; char p[0x40]; } G;
 extern char D_80311958[], D_8033d0ec[];
@@ -23,7 +23,7 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->base.id = 0x3b;
     o->base.vtbl = D_8033d0ec;
 }
-O *__ct__17Activity_80236360FP9Characteri(O *o, Character *a, int p) {
+O *__ct__17Activity_80236360FP9CharacterPv(O *o, Character *a, void *p) {
     init(o, a, 0, 1);
     a->state30c.b4 = 1;
     if (!fn_80236504(o)) return o;

@@ -15,13 +15,14 @@ typedef struct S80278c6c {
     f32 x14;
     f32 x18;
 } S80278c6c;
-void fn_80278c6c(S80278c6c *arg0, s8 arg1, s8 arg2, const char *arg3, s16 arg4, const char *arg5, f32 farg0, f32 farg1) {
+typedef struct { u8 r, g, b, a; } Colour;
+void fn_80278c6c(S80278c6c *arg0, s8 arg1, s8 arg2, Colour arg3, s16 arg4, const char *arg5, f32 farg0, f32 farg1) {
     arg0->x0 = arg1;
     arg0->x1 = arg2;
-    arg0->x4 = (u8) M2C_CFIELD(arg3, u8 *, 0);
-    arg0->x5 = (u8) M2C_CFIELD(arg3, u8 *, 1);
-    arg0->x6 = (u8) M2C_CFIELD(arg3, u8 *, 2);
-    arg0->x7 = (u8) M2C_CFIELD(arg3, u8 *, 3);
+    arg0->x4 = arg3.r;
+    arg0->x5 = arg3.g;
+    arg0->x6 = arg3.b;
+    arg0->x7 = arg3.a;
     arg0->x2 = arg4;
     arg0->xc = (f32) M2C_CFIELD(arg5, f32 *, 0);
     arg0->x10 = (f32) M2C_CFIELD(arg5, f32 *, 4);

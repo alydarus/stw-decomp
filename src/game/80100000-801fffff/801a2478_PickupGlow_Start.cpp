@@ -51,7 +51,7 @@ struct Glow {
     char p4[8];
     int id;
     int index;
-    int owner;
+    void *owner;
     V4 *at;
     char p1c[8];
     Sprite *sprite[3];
@@ -68,9 +68,9 @@ extern "C" {
 int DistanceFade_Update(void *, V4 *, void *);
 void PageTable_AddUse(char *, Sprite *);
 u32 Rng_range(void *, int, int);
-int PickupGlow_Start(Glow *o, int a, V4 *at, int kind);
+int PickupGlow_Start(Glow *o, void *a, V4 *at, int kind);
 }
-int PickupGlow_Start(Glow *o, int a, V4 *at, int kind) {
+int PickupGlow_Start(Glow *o, void *a, V4 *at, int kind) {
     Sprite *s;
     o->id = -1;
     o->owner = a;

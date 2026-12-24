@@ -44,11 +44,11 @@ extern void fn_8007fc34(void *);
 extern void fn_800dfb4c(void *);
 extern void fn_800ff250(void *);
 extern void *__nw__FUl(int);
-extern int fn_800f434c(Fe *);
-extern Sub *__ct__1OFPc(void *, int);
+extern void *fn_800f434c(Fe *);
+extern Sub *__ct__1OFPc(void *, void *);
 extern void Frontend_ShowGameValues(Fe *), Frontend_ShowOptions(Fe *);
 extern void Frontend_SetFakeInt(Fe *, int, int);
-extern void MenuPage_Enter(void *, int);
+extern void MenuPage_Enter(void *, void *);
 extern void fn_80268f30(void), fn_801aefdc(void), fn_8018c32c(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
    (pointer tables that survived: 0x80325728 and 0x80323264) */

@@ -36,7 +36,7 @@ typedef struct SteeringHelper {
     s32 x54;
     s8 x58;
     u8 x59[3];
-    u32 look_target;
+    void *look_target;          /* 0x5c an entity: 8004a71c passes a character, 800991d4 a blast */
     s32 direction;
     u8 x64;
     SHBits flags65;

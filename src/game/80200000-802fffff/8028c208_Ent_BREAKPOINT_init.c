@@ -24,7 +24,7 @@ extern u8 sda13_m6ffc;
 extern char D_8033FC48[];
 
 void fn_8015f5c4(Script **, const char *);
-void Sound_BuildEffectList(const char *, Script **, int);
+void Sound_BuildEffectList(const char *, Script **, void *);
 void *fn_80268b30(int size, const char *pool, const char *file, int line, int align);
 
 /* Set-up of entity type 66 from its level record; with x34 == 1 it adds its trigger count (at least 1) to the byte

@@ -103,7 +103,7 @@ typedef struct
   int xba0;
   u32 xba4;
   char pba8[4];
-  int xbac;
+  void *xbac;
 } Obj;
 extern "C" {
 extern int D_80351b98[];
@@ -116,7 +116,7 @@ int fn_801c3b10(P *);
 u32 FlamethrowerParticle_size(P *, u32, f32);
 u32 Rng_range(void *, int, int);
 f32 Rng_float(void *);
-void SpriteSheet_GetFrameRect(int, u32, u32 *);
+void SpriteSheet_GetFrameRect(void *, u32, u32 *);
 double cos(double);
 double sin(double);
 u8 Flamethrower_update(Obj *o, u8 flag, f32 dt);

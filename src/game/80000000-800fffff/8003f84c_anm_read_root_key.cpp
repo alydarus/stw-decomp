@@ -6,9 +6,9 @@ typedef unsigned int u32;
 extern "C" void CopyBytes(void *, const void *, u32);
 struct Stream {
     char p0[8];
-    u32 end;
+    char *end;
     char pc[8];
-    u32 pos;
+    char *pos;
     char p18[4];
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
     virtual void Refill(void *, u32);

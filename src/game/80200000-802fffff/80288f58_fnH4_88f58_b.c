@@ -16,10 +16,10 @@ typedef struct {
 } S3H4;
 extern S3H4 D_804556e0;
 extern char sda13_m60b8;
-void fn_802890d0(void *o, s32 a, s32 b, S3H4 *v, void *c);
+void fn_802890d0(void *o, void *a, void *b, S3H4 *v, void *c);
 /* list of objects: capacity at +4, used count at +6, object array at +0xc, shared data at +0x10 */
-typedef struct { char pad0[4]; u16 capacity; u16 used; char pad8[4]; u32 *items; char v10[4]; } List;
-void fn_80288f58(List *list, s32 a4, s32 a5) {
+typedef struct { char pad0[4]; u16 capacity; u16 used; char pad8[4]; void **items; char v10[4]; } List;
+void fn_80288f58(List *list, void *a4, void *a5) {
     const S3H4 *t = &D_804556e0;
     S3H4 v;
     v.a = t->a;

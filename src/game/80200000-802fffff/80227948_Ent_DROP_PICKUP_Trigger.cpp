@@ -15,8 +15,8 @@ typedef struct Entity_8033A1D8 {
 
 extern "C" {
 extern char D_8038CA98[];
-int AllianceGroups_SetLimit(void *, int, int);
-int AllianceGroups_ClearLimit(void *, int);
+void *AllianceGroups_SetLimit(void *, int, int);
+void *AllianceGroups_ClearLimit(void *, int);
 
 void fn_80227948(Entity_8033A1D8 *entity) {
     if (!entity->active) {

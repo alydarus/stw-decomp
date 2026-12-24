@@ -92,16 +92,16 @@ struct B {
     virtual void v33();
     virtual void v34();
     virtual void f94();
-    char p4[0x10]; int x14[4];
+    char p4[0x10]; void *x14[4];
 };
 struct S { char p[0x14]; float x14; };
 struct G { float x0; float x4; float pad[30]; };
 struct T {
-    char p[0x24]; unsigned x24[4]; int x34[4]; C *x44;
+    char p[0x24]; unsigned x24[4]; void *x34[4]; C *x44;
     unsigned char f7 : 1; unsigned char f6 : 1; unsigned char f5 : 1; unsigned char f4 : 1; unsigned char f3 : 1; unsigned char f2 : 1; unsigned char f1 : 1; unsigned char f0 : 1;
 };
 extern "C" {
-extern int D_803cc924[];
+extern void *D_803cc924[];
 extern char D_8035b330[];
 extern G D_803a9268;
 extern unsigned sda_m6048;
@@ -111,14 +111,14 @@ void fn_8015b354(int);
 B *fn_802264b8(void);
 unsigned char fn_802264c0(B *);
 void fn_801aecb4(void);
-int FileStream_ReadNext(int, int, int, void (*)(), T *, int, int);
+int FileStream_ReadNext(void *, void *, int, void (*)(), T *, int, int);
 void fn_8028e7d4();
 void FileStream_RetryFailed(void);
 void fn_8015ea40(void);
-void stricmp(int, int);
+void stricmp(void *, void *);
 unsigned char fn_8015b440(int);
 A *EntityManager_get_entity_mapped(char *, unsigned);
-void Activities_StartStreamedAnim(F *, int, unsigned);
+void Activities_StartStreamedAnim(F *, void *, unsigned);
 void fn_8017e784(S *);
 }
 extern "C" void fn_8028e3c0(T *t) {

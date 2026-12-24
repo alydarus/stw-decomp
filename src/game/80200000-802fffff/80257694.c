@@ -15,7 +15,7 @@ extern const float sda2_m320c;
 static inline f32 clampf(f32 v, Q *q) { if (v < q->xc4) v = q->xc4; else if (v > q->xc8) v = q->xc8; return v; }
 static inline f32 clampf2(f32 v, Q *q) { if (v < q->xc4) return q->xc4; if (v > q->xc8) return q->xc8; return v; }
 static inline void sb(T *t, int x, int y) { t->x4c.b2 = x; t->x4c.b3 = y; }
-void fn_80257694(T *t, A * __restrict a, int unused3, u8 f6, int unused5, u8 f8, A * __restrict b)
+void fn_80257694(T *t, A * __restrict a, void *unused3, u8 f6, void *unused5, u8 f8, A * __restrict b)
 {
     if (f6 && f8) return;
     if (f6) {

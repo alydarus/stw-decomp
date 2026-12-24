@@ -74,7 +74,7 @@ struct Health { char p0[0xa]; short hp; char pc[0x44 - 0xc]; };    /* health_gen
 struct Fighter {
     char p0[0xbc];
     Keys *keys;
-    u32 power;
+    void *power;
     char pc4[0x233 - 0xc4];
     Bits flags233;
     Bits flags234;
@@ -87,9 +87,9 @@ struct Fighter {
     char p354[0x53c - 0x354];
     u32 brain;
     char p540[4];
-    int loot;
+    void *loot;
     char p548[0x614 - 0x548];
-    int level;
+    void *level;
 };
 struct DebugMenu {
     char p0[0x28];
@@ -112,7 +112,7 @@ struct MenuText { char text[0x40]; };
 struct Spawner { virtual char *Name(); };
 struct Part5c { char p0[0x10]; char x10[4]; };
 /* camera controller at 803a871c, only what is used here */
-struct CameraControl { char p0[0x50]; char x50[8]; int x58; Part5c *x5c; };
+struct CameraControl { char p0[0x50]; char x50[8]; void *x58; Part5c *x5c; };
 struct Camera { char p0[0x1c]; Vec4 eye; char p2c[0x74 - 0x2c]; Vec4 x74; };    /* eye as in match/camera.h */
 struct World { char p0[8]; Game *player; };    /* 80358f58 */
 struct Replay { char p0[0x18]; int x18; };
@@ -124,7 +124,7 @@ extern MenuText D_8031d160[];
 extern char D_8031cd20[][0x1f];
 extern u32 D_804575a0[];
 extern Fighter *sda13_m7708;
-extern int sda13_m69c0, sda13_m7538, sda13_m7504;
+extern char *sda13_m69c0; extern char *sda13_m7538; extern char *sda13_m7504;
 extern Replay *sda13_m6030;
 extern float sda13_m7e08;
 extern u8 sda13_m65fa;
@@ -134,21 +134,21 @@ int DebugMenu_SyncLinkedItems(DebugMenu *, int, int);
 void Take__11CameraStateFP11ModeRequest(CameraControl *, char *);
 void fn_801470b0(CameraControl *);
 void Character_Unfreeze(void *);
-void fn_80163904(int, Fighter *);
+void fn_80163904(void *, Fighter *);
 double cos(double);
 void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
 void Character_TakeImpact(Fighter *, int, Fighter *, int, int);
 void fn_80020ddc(Activity *, char *);
-void Light__5BurnsFP9Charactersfi(char *, Fighter *, int, float, int);
-void Burns_StartGassed(char *, Fighter *, int, float, int);
+void Light__5BurnsFP9CharactersfPv(char *, Fighter *, int, float, void *);
+void Burns_StartGassed(char *, Fighter *, int, float, void *);
 void Activities_StartTurnToStone(Activity *, int, int, u8, u8, float);
 void Character_ApplyDamage(Fighter *, int, Fighter *, int);
 void Character_RumbleShort(Fighter *);
 void Character_SpawnGibs(Fighter *);
-void fn_80206810(int);
-void fn_80223a84(int, Vec4 *, float, int);
-void Grid_Blast(int, Vec4 *, float, int, Vec4 *, int, int, int);
-void PowerState_add_rage(int, int);
+void fn_80206810(void *);
+void fn_80223a84(void *, Vec4 *, float, int);
+void Grid_Blast(void *, Vec4 *, float, int, Vec4 *, int, void *, int);
+void PowerState_add_rage(void *, int);
 void fn_801480b8(CameraControl *, Vec4 *, Vec4 *);
 void fn_80147e50(CameraControl *);
 void fn_80147db8(CameraControl *);
@@ -156,7 +156,7 @@ void fn_8016d204(char *);
 void ActiveCharacters_UpdateTactics(char *);
 void Tactics_SetOneHitKills(Health *);
 u8 PlayerProgress_GetKeys(Keys *);
-void GridElement_enter_key_triggers(int);
+void GridElement_enter_key_triggers(void *);
 void PlayerProgress_AddKey(Keys *);
 void fn_8007d26c(int, int);
 int sprintf(char *, char *, ...);
@@ -166,8 +166,8 @@ void Character_RagePickup(Fighter *);
 void fn_800ec41c(DebugMenu *);
 void Load__9DebugMenuFv(DebugMenu *);
 u8 DebugMenu_IsItemOnPage(DebugMenu *, int);
-void Display_Show(int);
-void Stop__7DisplayFv(int);
+void Display_Show(void *);
+void Stop__7DisplayFv(void *);
 void Character_SetInvincible(Fighter *, int);
 void fn_80254ff8(char *);
 void fn_8023f360(char *);
@@ -288,7 +288,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->flags233.b1 && !IsBlocked(c)) Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, 0);
+        if (c && !c->flags233.b1 && !IsBlocked(c)) Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, 0);
     }
     if (item == GasTarget && menu->on[GasTarget]) {
         Fighter *c;

@@ -11,7 +11,7 @@ typedef signed char s8;
 struct Body {
     u32 references;
     char p4[0x78 - 4];
-    u32 handle;
+    void *handle;
     char p7c[0x82 - 0x7c];
     u16 active;
     u32 id;
@@ -79,7 +79,7 @@ inline u8 Effect::IsAlive() {
         Body *b = *body;
         u32 i = id;
         alive = 0;
-        if ((u32)this == b->handle && i == b->id && (b->active || (b->references && fn_80264810(b)))) alive = 1;
+        if (this == b->handle && i == b->id && (b->active || (b->references && fn_80264810(b)))) alive = 1;
     } else {
         alive = 0;
     }

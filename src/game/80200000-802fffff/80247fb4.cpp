@@ -68,7 +68,7 @@ static inline void roty(float *a, float *b, float ang) {
 }
 static inline void scl(float *a, float *b, float *c, float s) { int k; for (k = 0; k < 4; k++) { a[k] *= s; b[k] *= s; c[k] *= s; } }
 static inline void cp4(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
-struct HT2 { V4 p; int x10; char p14[0xc]; };
+struct HT2 { V4 p; void *x10; char p14[0xc]; };
 extern "C" bool fn_80247fb4(O *o, int unused, float dt) {
     M44 m;
     float *row1;

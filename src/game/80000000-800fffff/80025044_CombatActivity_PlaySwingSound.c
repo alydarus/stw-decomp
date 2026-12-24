@@ -5,7 +5,7 @@ extern void *sda_m7708;
 extern char D_803af484[];
 extern unsigned fn_8015b00c(void *);
 extern void fn_80159fc0(int, void *);
-extern void fn_80204340(void *, int, int);
+extern void fn_80204340(void *, int, void *);
 static inline int snd1(unsigned k) {
     int v;
     switch (k) {
@@ -31,6 +31,6 @@ void CombatActivity_PlaySwingSound(ActivityData *o) {
         case 6: v = 0x40; break;
         default: v = 0x3e; break;
         }
-        fn_80204340(D_803af484, v, (int)(p));
+        fn_80204340(D_803af484, v, (p));
     }
 }

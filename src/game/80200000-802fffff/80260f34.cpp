@@ -6,11 +6,11 @@
    returned by value, as in the other pools (8027abcc, 80242a4c). */
 struct Item { char p0[0xc4]; short id; };
 struct Handle { int type; int id; void *pool; };
-extern "C" void fn_8026125c(Item *, int, int, int);
+extern "C" void fn_8026125c(Item *, void *, int, void *);
 struct Pool {
     int x0; int cap; int count; int xc; Item **items;
 };
-extern "C" Handle fn_80260f34(Pool *o, int at, int kind, int owner) {
+extern "C" Handle fn_80260f34(Pool *o, void *at, int kind, void *owner) {
     Handle h;
     h.type = -1;
     h.id = 0;

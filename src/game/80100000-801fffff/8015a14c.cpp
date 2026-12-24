@@ -59,7 +59,7 @@ extern Character *sda_m7708;
 extern char D_803a871c[];
 void fn_801472a8(void *, int);
 void *fn_801596c4(int, int);
-void fn_8015a5d4(void *, const V3 *, int);
+void fn_8015a5d4(void *, const V3 *, void *);
 void fn_8015a14c(int kind, const V3 *at, int variant);
 }
 /* starts an effect; kind 11 also shakes the pad when the player is within 40 */

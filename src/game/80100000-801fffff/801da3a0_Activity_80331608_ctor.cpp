@@ -1,4 +1,4 @@
-/* Activity_80331608_ctor @ 801da3a0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_80331608FP9Characterii; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Activity_80331608_ctor @ 801da3a0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_80331608FP9CharacterPvi; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
    activity as in gc_types.h. */
 /* Constructor of the activity that 80021730 builds in the slot of a character; the class name keeps the address. */
@@ -10,13 +10,13 @@ typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0x50]; float yaw; char p54[0x234 - 0x54]; struct F8 f234; char p235; struct F8 f236; char p237[0x240 - 0x237]; u8 hang_time; char p241[0x5d0 - 0x241]; struct F8 f5d0; } A;
 struct OV { u16 h; char p2[2]; void *x4; int x8; virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); };
-struct O { u16 h; char p2[2]; A *owner; int id; void *vtbl; int slot; int x14; int data; int file; u8 load_done, finish, loaded, x23, x24, x25, x26, x27; float x28; };
+struct O { u16 h; char p2[2]; A *owner; int id; void *vtbl; int slot; int x14; void *data; void *file; u8 load_done, finish, loaded, x23, x24, x25, x26, x27; float x28; };
 typedef struct { struct F8 b; } OB;
 extern "C" char D_80311958[], D_80331608[];
 extern "C" void *sda_m6710;
-extern "C" int D_803cc924[];
+extern "C" void *D_803cc924[];
 extern "C" A *D_803cc944[];
-extern "C" int fn_80226548(void *, int);
+extern "C" int fn_80226548(void *, void *);
 static inline void init(O *o, A *a, int z, int one) {
     o->vtbl = (void *)D_80311958;
     o->h = __rlwimi(o->h, z, 13, 18, 18);
@@ -28,8 +28,8 @@ static inline void init(O *o, A *a, int z, int one) {
     o->id = 0xbc;
     o->vtbl = (void *)D_80331608;
 }
-extern "C" O *__ct__17Activity_80331608FP9Characterii(O *o, A *a, int c, int d);
-O *__ct__17Activity_80331608FP9Characterii(O *o, A *a, int c, int d) {
+extern "C" O *__ct__17Activity_80331608FP9CharacterPvi(O *o, A *a, void *c, int d);
+O *__ct__17Activity_80331608FP9CharacterPvi(O *o, A *a, void *c, int d) {
     init(o, a, 0, 1);
     ((OB *)o)->b.a2 = 0;
     ((OB *)o)->b.a1 = 0;

@@ -20,7 +20,7 @@ extern "C" void VIConfigure(const RenderMode *);    /* VIConfigure */
 extern "C" void VIFlush();    /* VIFlush */
 extern "C" void OSSetEuRgb60Mode(u8);    /* OSSetEuRgb60Mode */
 extern "C" void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 nearZ, f32 farZ);    /* GXSetViewport */
-extern "C" void Video_SetEuRgb60(int unused, int select) {
+extern "C" void Video_SetEuRgb60(void *unused, int select) {
     if (!sda13_m6ff4 && sda13_m78f4 >= 2 && select <= 1) {
         if (sda13_m78f8 != 20 && select == 1) {
             sda13_m78f8 = 20;

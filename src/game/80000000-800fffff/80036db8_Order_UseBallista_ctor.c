@@ -7,12 +7,12 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 typedef struct { int a, b, c; struct F8 f; char p[3]; } C16;
 typedef struct {
     char *vt; s16 x4; s16 x6; int x8; int xc; s16 x10; struct F8 f12; char p13; int x14; int x18; struct F8 f1c; char p1d[3];
-    int x20, x24, x28; int x2c[6]; s16 x44[6]; int x50; char *x54; char p58[4]; int x5c; char p60[4]; int x64; char p68[8]; int x70, x74;
+    int x20, x24, x28; int x2c[6]; s16 x44[6]; int x50; char *x54; char p58[4]; void *x5c; char p60[4]; int x64; char p68[8]; int x70, x74;
     char p78[0x90 - 0x78]; float x90, x94; u8 x98, x99; char p9a[0xb4 - 0x9a]; float xb4; char pb8[4]; float xbc, xc0, xc4;
     int xc8; C16 c[3]; int xfc; float x100;
 } O;
 extern char D_80314708[], D_80316cf0[], D_80311d24[], D_803145bc[], D_80312684[], D_80312510[];
-static inline void ct(O *o, int a, int z) {
+static inline void ct(O *o, void *a, int z) {
     s8 i;
     o->vt = D_80314708;
     o->vt = D_80316cf0;
@@ -68,7 +68,7 @@ static inline void ct(O *o, int a, int z) {
     o->x90 = 0.0f;
     o->x94 = 0.0f;
 }
-O *__ct__17Order_UseBallistaFP13Ent_BALLISTA3(O *o, int a) {
+O *__ct__17Order_UseBallistaFP13Ent_BALLISTA3(O *o, void *a) {
     ct(o, a, 0);
     return o;
 }

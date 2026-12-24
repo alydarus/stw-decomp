@@ -10,7 +10,7 @@ typedef struct {
     char p4; char x3c[8]; u8 x44; u8 x45;
 } O;
 extern char D_803316e8[];
-extern void __ct__14CombatActivityFP9CharacteriP9CharacterPC2V4(O *, void *, int, Character *, int);
+extern void __ct__14CombatActivityFP9CharacteriP9CharacterPC2V4(O *, void *, int, Character *, void *);
 extern void SlowMotion_begin(void *);
 extern void Activity_803316E8_start_anim(O *);
 extern void Activity_803316E8_init_target(O *);

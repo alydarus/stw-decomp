@@ -45,14 +45,14 @@ typedef struct Lighting {
     SlotLight slot_light;
 } Lighting;
 extern s32 sda13_m6608;
-void Lighting_SetSceneLights(Lighting *, s32);
+void Lighting_SetSceneLights(Lighting *, void *);
 void PointLights_init(PointLights *);
 void FlashLight_Init(SlotLight *);
 s32 fn_8020bb0c();              /* takes a free light */
 void fn_8020c0ac();
 s32 fn_8020c4a0();
 
-void Lighting_Init(Lighting *l, s32 arg1) {
+void Lighting_Init(Lighting *l, void *arg1) {
     sda13_m6608 = 0;
     fn_8020c0ac();
     l->x0 = fn_8020bb0c();

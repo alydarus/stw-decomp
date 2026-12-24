@@ -6,10 +6,10 @@
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 struct Activity_80331608 : Activity {
-    Activity_80331608(Character *, int, int);
+    Activity_80331608(Character *, void *, int);
     virtual ~Activity_80331608();
 };
-extern "C" void Activities_StartStreamedAnim(ActivitySlot *slot, int a, int b) {
+extern "C" void Activities_StartStreamedAnim(ActivitySlot *slot, void *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_80331608(slot->character, a, b);
 }

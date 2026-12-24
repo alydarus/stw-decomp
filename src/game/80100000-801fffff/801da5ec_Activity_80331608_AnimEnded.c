@@ -12,7 +12,7 @@ typedef struct Actbc {
     s32 slot;
     s32 x14;
     u8 *data;
-    s32 file;
+    void *file;
     u8 load_done;
     u8 finish;
     u8 loaded;
@@ -24,7 +24,7 @@ void FileStream_RetryFailed(void);
 void fn_8015ea40(void);
 void Activity_80331608_start_chunk(Actbc *);
 void Stop__17Activity_80331608Fv(Actbc *);
-int FileStream_ReadNext(s32, u8 *, s32, void (*)(void), Actbc *, s32, s32);
+int FileStream_ReadNext(void *, u8 *, s32, void (*)(void), Actbc *, s32, s32);
 void Activity_80331608_AnimEnded(Actbc *p) {
     Character *q;
     s32 base;

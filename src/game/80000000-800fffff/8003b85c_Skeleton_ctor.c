@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { int x0, x4, x8; int xc[0x184]; int battle_table; int x620; u8 bone_map[0x23]; char p647; int x648, x64c, x650, x654; float hitbox_cfg[8]; u8 x678; } O;
-extern void Skeleton_Load(O *, int, int);
-O *__ct__8SkeletonFiPc(O *o, int k, int z) {
+extern void Skeleton_Load(O *, int, void *);
+O *__ct__8SkeletonFiPc(O *o, int k, void *z) {
     int i;
     u8 j;
     o->x0 = 0;
@@ -45,6 +45,6 @@ O *__ct__8SkeletonFiPc(O *o, int k, int z) {
         o->hitbox_cfg[4] = 0.25f; o->hitbox_cfg[5] = 0.25f; o->hitbox_cfg[6] = 0.25f; o->hitbox_cfg[7] = 0.25f;
         break;
     }
-    Skeleton_Load(o, (int)(k), (int)(z));
+    Skeleton_Load(o, (k), (z));
     return o;
 }

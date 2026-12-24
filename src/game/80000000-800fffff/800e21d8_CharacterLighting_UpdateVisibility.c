@@ -18,7 +18,7 @@ extern const u8 sda_m7e70, sda_m7e6f;         /* how many are checked each frame
 extern const float sda_m7e6c;                 /* alpha of a hidden object */
 extern void *sda_m7538;                       /* the world */
 extern Camera D_8035a138;
-extern u8 Grid_CanCameraSee(void *, int, Vec4 *);   /* 1 if the object can be seen from that point */
+extern u8 Grid_CanCameraSee(void *, void *, Vec4 *);   /* 1 if the object can be seen from that point */
 extern void CharacterLighting_UpdateAlpha(Fade *);
 static inline void Start(Fade *f, float from) {
     f->running = 1;
@@ -38,7 +38,7 @@ static inline void Hide(Fade *f) {
     }
     f->inView = 0;
 }
-void CharacterLighting_UpdateVisibility(Fade *f, int object, u8 now) {
+void CharacterLighting_UpdateVisibility(Fade *f, void *object, u8 now) {
     if ((sda_m7092 >= sda_m7e6f - sda_m7e70 && sda_m7092 < sda_m7e6f) || now) {
         if (Grid_CanCameraSee(sda_m7538, object, &D_8035a138.position)) Show(f);
         else Hide(f);

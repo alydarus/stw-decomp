@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern float K[3], L[3];
 #define SWAP { float f0 = a[0], f1 = a[1], f2 = a[2], f3 = a[3]; a[0] = b[0]; a[1] = b[1]; a[2] = b[2]; a[3] = b[3]; b[0] = f0; b[1] = f1; b[2] = f2; b[3] = f3; }
-void fn_80241944(int u, float *a, float *b, const float *c, u8 flags, const float *d) {
+void fn_80241944(void *u, float *a, float *b, const float *c, u8 flags, const float *d) {
     if (flags & 0xc) {
         b[1] = a[1] = c[1];
         a[0] = d[0];

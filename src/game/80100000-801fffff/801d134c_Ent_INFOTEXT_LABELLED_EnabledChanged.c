@@ -8,7 +8,7 @@ typedef struct {
     char p0[0x1c];
     u8 active;
     char p1d[3];
-    s32 text;
+    void *text;
     u32 frame;
     u32 frames;
     u8 as_text_pair;
@@ -25,9 +25,9 @@ extern Display *sda13_m7504;
 extern u8 fn_80066434(Ent_INFOTEXT_LABELLED *infotext);
 extern void fn_80066840(Ent_INFOTEXT_LABELLED *infotext);
 extern void Entity_remove_from_update_list(Ent_INFOTEXT_LABELLED *infotext);
-extern void Show__8MessagesFPCciUif(Messages *messages, s32 text, int kind, u32 priority, f32 time);
-extern void Remove__8MessagesFPCci(Messages *messages, s32 text, int kind);
-extern void TextPair_Show(TextPair *pair, s32 text, int);
+extern void Show__8MessagesFPCciUif(Messages *messages, void *text, int kind, u32 priority, f32 time);
+extern void Remove__8MessagesFPCci(Messages *messages, void *text, int kind);
+extern void TextPair_Show(TextPair *pair, void *text, int);
 extern void Hide__8TextPairFv(TextPair *pair);
 
 void Ent_INFOTEXT_LABELLED_EnabledChanged(Ent_INFOTEXT_LABELLED *infotext) {

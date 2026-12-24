@@ -42,15 +42,15 @@ struct Emitter {
 };
 
 extern EffectTable *sda13_m6a54;
-extern int sda13_m7538;
+extern char *sda13_m7538;
 extern "C" {
 int SpriteEffectsManager_IsValidHandle(EffectTable *, int);
 void SpriteEffectsManager_StopEffect(EffectTable *, int *, int);
 u8 fn_80264810(Voice *);
 void FxHandle_stop(Sound *);
-u8 Projectile_CheckCharacters(Projectile *, int, int);
-void Projectile_CheckWorld(Projectile *, int);
-void GridElement_missile_triggers(int, Projectile *);
+u8 Projectile_CheckCharacters(Projectile *, void *, int);
+void Projectile_CheckWorld(Projectile *, void *);
+void GridElement_missile_triggers(void *, Projectile *);
 }
 
 static inline u8 Valid(Sound *sound)
@@ -83,7 +83,7 @@ static inline void Drop(Projectile *shot)
 
 extern "C" void ProjectileEmitter_UpdateCollisions(Emitter *emitter, int w)
 {
-    int cell;
+    char *cell;
     Projectile *shot;
 
     for (shot = emitter->list; shot; shot = shot->next) {

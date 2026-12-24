@@ -7,9 +7,9 @@ extern char D_80361984[];
 extern char D_802edc2c[];
 extern void Rumble_Stop(void *);
 extern void PadInputs_Update(void *, int);
-extern int Sections_Get(void *, void *);
-extern void Sections_Queue(void *, int);
-void EntityManager_change_level(O *o, int v) {
+extern void *Sections_Get(void *, void *);
+extern void Sections_Queue(void *, void *);
+void EntityManager_change_level(O *o, void *v) {
     InputDevice *d = &D_80365d8c.device;
     o->b = 1;
     Rumble_Stop(&d->move);

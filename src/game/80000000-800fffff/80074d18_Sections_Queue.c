@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 typedef struct Ring {
-    int entries[16];
+    void *entries[16];
     int x40;
     int x44;
     int writeIdx;
 } Ring;
-void Sections_Queue(Ring *p, int a) { p->entries[p->writeIdx] = a; p->writeIdx = p->writeIdx + 1; p->writeIdx = p->writeIdx % 16; }
+void Sections_Queue(Ring *p, void *a) { p->entries[p->writeIdx] = a; p->writeIdx = p->writeIdx + 1; p->writeIdx = p->writeIdx % 16; }

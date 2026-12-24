@@ -43,7 +43,7 @@ typedef struct Ctl {
 
 extern struct { char p[0x753]; Bits8 f753; } D_80448bc0;
 extern f32 D_80360434[3];
-void Update__6ChargeFi(Charge *a, Character *c);
+void Update__6ChargeFPv(Charge *a, Character *c);
 void Activities_StartPowerRecharge(ActivitySlot *a, Character *c, int mode);
 void fn_802556a0(void *a, int on);
 
@@ -99,7 +99,7 @@ void fn_8024bbb4(Ctl *o)
         o->charge_state.level += m->rate;
         if (o->charge_state.level > o->charge_state.level_max) o->charge_state.level = o->charge_state.level_max;
     }
-    Update__6ChargeFi(&o->charge_state, o->target);
+    Update__6ChargeFPv(&o->charge_state, o->target);
     if (!ok) {
         o->f70.b6 = 0;
     } else if (!o->f70.b6 && o->charge_state.charge > 0.0f) {

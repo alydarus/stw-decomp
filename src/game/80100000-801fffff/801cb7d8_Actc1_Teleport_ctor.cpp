@@ -1,4 +1,4 @@
-/* 801cb7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__14Actc1_TeleportFP9Characteriif; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801cb7d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__14Actc1_TeleportFP9CharacterPvif; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: owner of the activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
@@ -7,11 +7,11 @@
 extern char D_803af484[];
 extern "C" void fn_80204340(void *, int, Character *);
 struct Actc1_Teleport : Activity {
-    int x10; int x14; float x18; u8 x1c; int x20;
+    void *x10; int x14; float x18; u8 x1c; int x20;
     virtual void d0();
-    Actc1_Teleport(Character *o, int a, int b, float f);
+    Actc1_Teleport(Character *o, void *a, int b, float f);
 };
-Actc1_Teleport::Actc1_Teleport(Character *o, int a, int b, float f) : Activity(o, 0xc1) {
+Actc1_Teleport::Actc1_Teleport(Character *o, void *a, int b, float f) : Activity(o, 0xc1) {
     x10 = a;
     x14 = b;
     x18 = f;

@@ -9,12 +9,12 @@ struct V3 { float x, y, z; };
 struct V3P { float x, y, z, w; };
 struct B { u8 f; u8 p[3]; };
 struct W { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual V4 *v18(); T5 t; };
-struct X { virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3(); virtual void x4(); virtual void x5(); virtual void x6(); virtual void x7(); virtual void x8(); virtual void x9(); virtual void x10(); virtual void x11(); virtual void x12(); virtual void x13(); virtual void x14(); virtual void x15(); virtual void x16(); virtual void x17(); virtual void x18(); virtual void x19(); virtual void x20(); virtual void x21(); virtual void x22(); virtual void x23(); virtual void x24(); virtual void x25(); virtual void x26(); virtual void x27(); virtual void x28(); virtual void v7c(int, V3P *, T5 *, int, int); };
+struct X { virtual void x0(); virtual void x1(); virtual void x2(); virtual void x3(); virtual void x4(); virtual void x5(); virtual void x6(); virtual void x7(); virtual void x8(); virtual void x9(); virtual void x10(); virtual void x11(); virtual void x12(); virtual void x13(); virtual void x14(); virtual void x15(); virtual void x16(); virtual void x17(); virtual void x18(); virtual void x19(); virtual void x20(); virtual void x21(); virtual void x22(); virtual void x23(); virtual void x24(); virtual void x25(); virtual void x26(); virtual void x27(); virtual void x28(); virtual void v7c(void *, V3P *, T5 *, int, int); };
 struct Q { char p[0x58]; W *x58; X *x5c; };
 struct O { char p[0x1c]; Q *x1c; };
 extern "C" u8 fn_80165204(O *, T5 *, V4 *, B *);
-extern "C" void fn_80164c38(O *o, int a);
-void fn_80164c38(O *o, int a) {
+extern "C" void fn_80164c38(O *o, void *a);
+void fn_80164c38(O *o, void *a) {
     B b;
     V4 u;
     V3P s;

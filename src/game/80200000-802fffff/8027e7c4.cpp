@@ -25,7 +25,7 @@ typedef struct { V4 pts[0x110]; int x1100; float x1104; char p1108[8]; int x1110
 extern Tb *sda_m7b20[2];
 /* 4.0, a stored value and not a number in the code: the DOL loads it through r13 (8027e844) and divides 1.0 by it at run time */
 extern float sda_m7b18;
-extern int sda_m6a54;
+extern void *sda_m6a54;
 static inline V3 operator-(const V3 &a, const V3 &b) { return V3(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline V3 operator/(const V3 &a, float d) { float k = 1.0f / d; return V3(a.x * k, a.y * k, a.z * k); }
 static inline M44 *bone(Skeleton *sk, M44 *base, int idx) {
@@ -41,7 +41,7 @@ static inline M44 *bone(Skeleton *sk, M44 *base, int idx) {
     return &base[(signed char)b];
 }
 extern "C" void fn_8027e7c4(O *o, int k, Character *a, float f);
-extern "C" void SpriteEffectsManager_ClearHandle(int, int *);
+extern "C" void SpriteEffectsManager_ClearHandle(void *, int *);
 void fn_8027e7c4(O *o, int k, Character *a, float f) {
     float w;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     Skeleton *sk;

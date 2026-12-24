@@ -11,14 +11,14 @@ struct O { char p[0x14]; int x14; int x18; int x1c; };
 extern "C" D D_8035b330;
 extern "C" D D_803c8678;
 extern "C" R *EntityManager_get_entity_mapped(D *, int);
-extern "C" void Character_ApplyDamage(Character *, int, int, int);
-extern "C" void Light__5BurnsFP9Charactersfi(D *, Character *, s16, float, int);
-extern "C" void Burns_StartGassed(D *, Character *, s16, float, int);
+extern "C" void Character_ApplyDamage(Character *, int, void *, int);
+extern "C" void Light__5BurnsFP9CharactersfPv(D *, Character *, s16, float, void *);
+extern "C" void Burns_StartGassed(D *, Character *, s16, float, void *);
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void Activities_StartFallLoop(Bits8 *);
 extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
-extern "C" void Entity_trigger_target(O *, int);
-extern "C" void fn_802512b4(O *o, int a);
+extern "C" void Entity_trigger_target(O *, void *);
+extern "C" void fn_802512b4(O *o, void *a);
 static inline void kill(Character *e) {
     if (e->health.hp > 0) return;
     if (e->char_type == 0x15) {
@@ -34,7 +34,7 @@ static inline void kill(Character *e) {
         else Activities_StartDeathStanding_v1(f, e, 0);
     }
 }
-void fn_802512b4(O *o, int a) {
+void fn_802512b4(O *o, void *a) {
     Character *e = EntityManager_get_entity_mapped(&D_8035b330, o->x14)->v42();
     if (e) {
         switch (o->x1c) {
@@ -42,7 +42,7 @@ void fn_802512b4(O *o, int a) {
             Character_ApplyDamage(e, o->x18, 0, 0);
             break;
         case 1:
-            Light__5BurnsFP9Charactersfi(&D_803c8678, e, o->x18, 3.0f, 0);
+            Light__5BurnsFP9CharactersfPv(&D_803c8678, e, o->x18, 3.0f, 0);
             break;
         case 2:
             Burns_StartGassed(&D_803c8678, e, o->x18, 3.0f, 0);

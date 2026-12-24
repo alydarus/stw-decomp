@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; int a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
@@ -19,7 +19,7 @@ extern void fn_801a3010(void);
 extern void PickupGlow_dtor(void);
 extern void PickupTrail_ctor(void);
 extern void PickupTrail_dtor(void);
-extern int stricmp(int, char *);
+extern int stricmp(void *, char *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);

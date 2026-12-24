@@ -21,7 +21,7 @@ struct T {
 struct O { ActivityData base; T *target; };
 extern "C" double atan2(double, double);
 extern "C" void Character_SetHeldMissile(Character *, int);
-extern "C" double fabsf_ptr(f32 *);
+extern "C" f32 fabsf_ptr(f32 *);
 extern float D_80360434[];
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);

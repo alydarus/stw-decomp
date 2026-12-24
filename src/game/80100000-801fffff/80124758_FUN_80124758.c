@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 /* parses a signed number: a leading '-' (0x2d, read by fn_800088c0) makes WString_ToInt read the rest
    (WString_Substring takes the substring from 1, WString_dtor frees it) and negates the result */
-M2C_UNK __dt__10UNI_STRINGFv(M2C_UNK *, M2C_UNK);
+void *__dt__10UNI_STRINGFv(M2C_UNK *, M2C_UNK);
 u8 toInt__10UNI_STRINGCFPi(M2C_UNK *, s32 *);
 M2C_UNK at__10UNI_STRINGCFUs(u16 *, M2C_UNK *, M2C_UNK);
 M2C_UNK __ct__10UNI_STRINGFRC10UNI_STRINGiUs(M2C_UNK *, M2C_UNK *, M2C_UNK, u16);

@@ -11,7 +11,7 @@ typedef struct Entity_8033FC90 {
     u8 p0[0x20];
     void *x20;
     int x24;
-    u32 x28;
+    void *x28;
     int x2c;
     u8 state;
     u8 x31;
@@ -28,7 +28,7 @@ extern char D_8035B330[];
 void Entity_set_enabled(void *, int);
 void Entity_remove_from_update_list(Entity_8033FC90 *);
 void *EntityManager_get_entity_mapped(void *, u32);
-void Remove__8MessagesFPCci(void *, u32, int);
+void Remove__8MessagesFPCci(void *, void *, int);
 
 void Stop__15Entity_8033FC90Fv(Entity_8033FC90 *e) {
     Entity_remove_from_update_list(e);

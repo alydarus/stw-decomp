@@ -3,7 +3,7 @@
 /* the list of numbers at +4; alloc is written out at 801111f8 */
 template <class T> struct Pool_801111f8 { T *alloc(const T &v); };
 
-extern "C" void fn_80111e20(s32 arg0, s32 arg1) {
+extern "C" void fn_80111e20(char *arg0, s32 arg1) {
     s32 sp8;
 
     sp8 = arg1;

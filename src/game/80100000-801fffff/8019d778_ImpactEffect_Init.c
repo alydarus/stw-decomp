@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { char p[0x18]; int x18; char q[0x20 - 0x1c]; } T;
+typedef struct { char p[0x18]; char *x18; char q[0x20 - 0x1c]; } T;
 typedef struct { char p[8]; T *x8; } B;
 typedef struct { char p[0x14]; u16 h14; } C;
 typedef struct { char p[4]; u16 h4; } H;

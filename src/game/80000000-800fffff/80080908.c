@@ -42,8 +42,8 @@ typedef struct Bk
 extern s8 sda_m73fe;
 extern s8 sda_m73f8;
 extern u8 sda_m73ff;
-extern u32 sda_m73fc;
-extern u32 sda_m742c;
+extern void *sda_m73fc;
+extern char *sda_m742c;
 extern int sda_m744c;
 extern Mat *sda_m7444;
 extern Mat *sda_m7458;

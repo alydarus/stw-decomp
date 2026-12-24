@@ -61,7 +61,7 @@ void SceneLighting_FadeOut(void *a, f32 k);
 void fn_800a1324(Health *combat);
 void Ent_USE_PACKAGE_PrepareCamera(Gush *g);
 void fn_8028d178(Clip *c, int id);
-void EntityManager_trigger(Game *g, int id, int a);
+void EntityManager_trigger(Game *g, int id, void *a);
 u8 UseClip_IsCurrentCutscene(Gush *g);
 void SceneLighting_FadeIn(void *a, f32 k);
 void Ent_USE_PACKAGE_Start(Gush *g);

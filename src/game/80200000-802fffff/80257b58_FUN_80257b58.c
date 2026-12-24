@@ -1,7 +1,7 @@
 /* FUN_80257b58 @ 80257b58  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
-u8 fn_801632dc(s32, char *, s32);
+u8 fn_801632dc(void *, char *, void *);
 void fn_80257b58(char *arg0, char *arg1, const char *arg2) {
     f32 temp_f1;
     f32 temp_f2;
@@ -32,7 +32,7 @@ void fn_80257b58(char *arg0, char *arg1, const char *arg2) {
             }
         }
     }
-    if ((var_r0 == 0) && (fn_801632dc(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x30), char **, 0x20), s32 *, 0x60), arg1, (s32) (arg0 + 0x6C)) != 0)) {
+    if ((var_r0 == 0) && (fn_801632dc(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0, char **, 0x30), char **, 0x20), void **, 0x60), arg1, (arg0 + 0x6C)) != 0)) {
         M2C_FIELD(arg0, s8 *, 0x80) = 0;
         return;
     }

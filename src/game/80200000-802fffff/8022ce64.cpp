@@ -14,7 +14,7 @@ extern "C" void Entity_remove_from_update_list(void *);
 extern "C" void Entity_trigger_self(void *);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
-extern "C" int fn_80213198(void *, void *, int, int, float, float);
+extern "C" int fn_80213198(void *, void *, int, void *, float, float);
 extern "C" void fn_80213304(void *, int);
 struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int);

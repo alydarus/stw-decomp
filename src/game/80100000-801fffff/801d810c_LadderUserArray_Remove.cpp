@@ -21,9 +21,9 @@ struct Entry {
 };
 struct Table { Entry *data; u32 cap; u32 count; };
 
-extern "C" s32 LadderUserArray_IndexOf(Table *t, u32 key);
+extern "C" s32 LadderUserArray_IndexOf(Table *t, void *key);
 
-extern "C" u8 LadderUserArray_Remove(Table *t, u32 key)
+extern "C" u8 LadderUserArray_Remove(Table *t, void *key)
 {
     s32 i = LadderUserArray_IndexOf(t, key);
     if (i == -1) {

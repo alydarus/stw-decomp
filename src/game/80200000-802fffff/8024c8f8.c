@@ -9,8 +9,8 @@
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
 typedef struct { u32 *x0; u16 h4; u16 h6; } P;
-typedef struct { u32 h; char p[0xc]; } A;
-typedef struct { u32 h; char p[0x1c]; } B;
+typedef struct { void *h; char p[0xc]; } A;
+typedef struct { void *h; char p[0x1c]; } B;
 typedef struct { char p[0x18]; char *x18; char p1c[4]; } Blk;
 typedef struct { char p[8]; Blk *x8; } R;
 typedef struct { char p0[0x14]; u16 texture; char p16[6]; } S;
@@ -33,13 +33,13 @@ void fn_8024c8f8(O *o, R *r, const S *s)
     o->sprites = (S *)s;
     for (i = 0; i < 32; i++) {
         u32 h = SpriteStore_AllocSprite(r, n);
-        ((A *)o->a)[i].h = (u32)(r->x8[h >> 16].x18 + (h & 0xffff) * 8);
+        ((A *)o->a)[i].h = (r->x8[h >> 16].x18 + (h & 0xffff) * 8);
         rel(&((A *)o->a)[i].h);
     }
     n = s[1].texture;
     for (i = 0; i < 2; i++) {
         u32 h = SpriteStore_AllocSprite(r, n);
-        ((B *)o->b)[i].h = (u32)(r->x8[h >> 16].x18 + (h & 0xffff) * 8);
+        ((B *)o->b)[i].h = (r->x8[h >> 16].x18 + (h & 0xffff) * 8);
         rel(&((B *)o->b)[i].h);
     }
     set4(&o->corner, 0.0f, 0.0f, 0.0f, w);   /* ORIGINAL READS UNSET VALUE: w never set before this store (fix for PC port) */

@@ -18,7 +18,7 @@ extern Plasma D_803d6c24[];
 int PowerState_add_rage(PowerState *, int);
 void fn_80201118(Plasma *, Character *, int);
 void Activities_StartPowerRecharge(ActivityData *, Character *, int);
-int Character_ApplyDamage(Character *, int, int, int);
+int Character_ApplyDamage(Character *, int, void *, int);
 void fn_80020ddc(ActivityData *, V *);
 void fn_80020d5c(ActivityData *, Character *, int, int);
 void fn_801e1190(CrassusTacticalModule *m, BlastEntity *blast);

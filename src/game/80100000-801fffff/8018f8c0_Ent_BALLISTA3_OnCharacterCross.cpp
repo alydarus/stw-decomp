@@ -55,8 +55,8 @@ u8 Entity_is_enabled(char *);
 u8 Ent_BALLISTA3_IsEmpty(char *);
 int Ent_BALLISTA3_GetEmptyText(char *);
 int Ent_BALLISTA3_GetMountText(char *);
-int TextManager_GetText(char *, int, int);
-void Character_SetUseObject(O *, char *, int);
+void *TextManager_GetText(char *, int, int);
+void Character_SetUseObject(O *, char *, void *);
 void Character_ClearUseObject(O *);
 }
 extern "C" void Ent_BALLISTA3_OnCharacterCross(char *p, O *o, u8 on) {

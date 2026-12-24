@@ -15,7 +15,7 @@ typedef struct {
     int squads;
 } LoadContext;
 
-int fn_8026b074(void *manager, LoadContext *context) {
+void *fn_8026b074(void *manager, LoadContext *context) {
     Record *record = context->record;
     switch (record->x38) {
     case 0x60:

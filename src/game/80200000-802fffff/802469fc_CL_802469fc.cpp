@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 typedef struct E { bool flag; u8 f1; char p[2]; float t; int pad; int h; int k; } E;
 typedef struct L { int p0; int cnt; int p1; E **items; } L;
-extern int g1_; extern int D_8047922c;
+extern int g1_; extern void *D_8047922c;
 extern "C" float Rng_float(int *);
-extern "C" u8 SpriteEffectsManager_IsValidHandle(int, int);
-extern "C" void SpriteEffectsManager_StopEffect(int, int *, int);
-extern "C" int SpriteEffectsManager_StartCharacterBreath(int, int, int);
+extern "C" u8 SpriteEffectsManager_IsValidHandle(void *, int);
+extern "C" void SpriteEffectsManager_StopEffect(void *, int *, int);
+extern "C" int SpriteEffectsManager_StartCharacterBreath(void *, int, int);
 extern "C" void fn_802469fc(L *l, int unused, float dt) {
     int off; E *e; int i; i = 0; off = 0;
     for (; i < l->cnt; i++, off += 4) {

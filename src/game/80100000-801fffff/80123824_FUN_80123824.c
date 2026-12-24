@@ -1,9 +1,9 @@
 /* FUN_80123824 @ 80123824  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK __dt__10UNI_STRINGFv(s32, M2C_UNK);
-M2C_UNK fn_80268d78(s32);
+void *__dt__10UNI_STRINGFv(void *, M2C_UNK);
+M2C_UNK fn_80268d78(void *);
 
-s32 fn_80123824(s32 arg0, s16 arg1) {
+void *fn_80123824(char *arg0, s16 arg1) {
     if (arg0 != 0) {
         __dt__10UNI_STRINGFv(arg0 + 4, -1);
         if (arg1 > 0) {

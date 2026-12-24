@@ -11,16 +11,16 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern u8 sda13_m6ffc;
 extern char D_8033E328[];
 
-s32 __ct__10D_8032da98FUiUcUii(s32, s32, s32, s32, s32);
+void *__ct__10D_8032da98FUiUcUii(void *, s32, s32, s32, s32);
 u8 fn_80177ee4(s32);
-s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
-s32 fn_80270310(char *arg0, S80270310 **arg1) {
-    s32 var_r31;
+void *fn_80270310(char *arg0, S80270310 **arg1) {
+    void *var_r31;
     S80270310 *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = fn_80268b30(0x38, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = fn_80268b30(0x38, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__10D_8032da98FUiUcUii(var_r31, temp_r30->x3c, temp_r30->x38, temp_r30->x40, temp_r30->x44);
     }

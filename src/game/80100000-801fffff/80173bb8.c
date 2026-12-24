@@ -15,7 +15,7 @@ extern int sda_m61a0;
 extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern int sprintf(char *, const char *, ...);
-extern void Sound_BuildEffectList(char *, unsigned int *, int);
+extern void Sound_BuildEffectList(char *, unsigned int *, void *);
 extern AnimSound *fn_80268b30(int, char *, char *, int, int);
 static inline void init(AnimSound *n, AnimSound *prev) {
     n->effects = 0;

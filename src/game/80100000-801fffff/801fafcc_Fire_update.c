@@ -14,7 +14,7 @@ typedef struct { Block *arr; short h4; u16 idx; } T;
 typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; } G28;
 typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; f32 x28; } G2c;
 typedef struct { u16 n; } Path;
-typedef struct { int a, b, c, d, e, f; } Tab;
+typedef struct { void *a; void *b; void *c; void *d; void *e; void *f; } Tab;
 typedef struct {
     u8 x0; char p1[3]; f32 x4; int x8; int xc; V4 pos; V4 *x20; V4 *x24; u8 x28; char p29[7]; int x30;
     int x34, x38, x3c; char *x40; char p44[4]; Path *x48; char p4c[4];
@@ -28,7 +28,7 @@ extern u8 FireParticle_update_animated(G2c *, V4 *, void *, void *, f32, f32);
 extern u8 FireParticle_update_a(G28 *, V4 *, void *, f32, f32);
 extern void IndexArray_SwapRandomPair(Path *);
 extern void PointCloud_GetPoint(V4 *, Path *, u16);
-extern u16 FireParticle_roll(int, int, void *);
+extern u16 FireParticle_roll(void *, void *, void *);
 extern void SpriteSheet_GetFrameRect(void *, int, void *);
 static inline u32 wof(T *t) { return t->arr->v[t->idx].w.u; }
 static inline void inv(T *t) { t->arr->v[t->idx].w.i = -1; }

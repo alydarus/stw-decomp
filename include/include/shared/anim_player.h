@@ -6,7 +6,7 @@ struct Skeleton;
 struct Clip;
 typedef struct AnimPlayer {
     V4 *rows[2];                    /* 0x00 two sets of pose rows in one block (800aba84) */
-    unsigned int frames;            /* 0x08 biased address of frame 0 (800abb38), used as V4 * by 8007b3ec */
+    char *frames;                   /* 0x08 biased address of frame 0 (800abb38), used as V4 * by 8007b3ec */
     u16 count;                      /* 0x0c rows in one set */
     u8 xe[2];
     struct Clip *source;            /* 0x10 clip being streamed: +0xc frames, +0x60 ARAM address (800abb38) */

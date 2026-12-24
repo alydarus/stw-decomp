@@ -10,7 +10,7 @@ extern char D_8030daf8[], D_8033e328[];
 extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 struct Ent_STOPWATCH { Ent_STOPWATCH(); void set(void *, void *, bool, float, float); char p[0x58]; };
-extern "C" Ent_STOPWATCH *fn_8026dedc(int u, A **pa) {
+extern "C" Ent_STOPWATCH *fn_8026dedc(void *u, A **pa) {
     A *a = *pa;
     bool f = a->x110;
     Ent_STOPWATCH *p = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_STOPWATCH;

@@ -11,8 +11,8 @@ struct Out { V4 p; f32 yaw; };
 extern Character *sda13_m7708;
 extern s8 sda13_m6c5c;
 extern f32 sda13_m6c60;
-extern "C" double cos(f32);
-extern "C" double sin(f32);
+extern "C" double cos(double);
+extern "C" double sin(double);
 extern "C" void fn_80163a2c(const Cam *t, Out *o) {
     u8 ok;
     Character *n;

@@ -68,9 +68,9 @@ struct PickupManager : Entity_8031B858 {    /* vtable 0x8032DF30 */
 };
 extern "C" {
 u8 fn_8017b204(PickupManager *, int i);    /* pickup i is not in use */
-void fn_80178108(Pickup *, int, const Vec4 *, int lowest, int highest, f32 reach);
+void fn_80178108(Pickup *, void *, const Vec4 *, int lowest, int highest, f32 reach);
 }
-extern "C" void fn_8017acd8(PickupManager *m, int a, const Vec4 *at, int lowest, int highest, f32 reach) {
+extern "C" void fn_8017acd8(PickupManager *m, void *a, const Vec4 *at, int lowest, int highest, f32 reach) {
     for (u32 i = 0; i < m->dynamic.count; i++) {
         if (!fn_8017b204(m, i)) fn_80178108(&m->dynamic.item[i], a, at, lowest, highest, reach);
     }

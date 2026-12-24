@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 extern unsigned D_8038ca98[];
 extern Character *sda_m7708;
-extern u8 Tactics_IsInFirstPlace(void *, int);
+extern u8 Tactics_IsInFirstPlace(void *, void *);
 static inline unsigned hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 static inline unsigned hostile_to(Character *a, Character *b) { return hostile(a->alliance_group, b->alliance_group); }
 static inline u8 kind(Character *o) {
@@ -28,7 +28,7 @@ u8 Character_IsBystanderNear(Character *o, Character *t) {
     dz = o->pos.z - t->pos.z;
     dx = o->pos.x - t->pos.x;
     if (kind(o) || !hostile_to(o, sda_m7708)) {
-        if (!Tactics_IsInFirstPlace(&o->health, (int)(t)) && dx * dx + dz * dz > 6.0f) return 0;
+        if (!Tactics_IsInFirstPlace(&o->health, (t)) && dx * dx + dz * dz > 6.0f) return 0;
         return 1;
     }
     return 0;

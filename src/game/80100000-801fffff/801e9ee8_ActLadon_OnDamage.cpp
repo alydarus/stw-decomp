@@ -53,7 +53,7 @@ struct W {
     virtual void s39();
     virtual void s40();
     virtual void s41();
-     virtual int get();
+     virtual void *get();
 };
 struct ActRideLadon { char p[0x20]; Character *owner; };
 struct ActLadon { char p[0x20]; Character *owner; char p24[0x68 - 0x24]; Bits8 f68; char p69[3]; int damage; };
@@ -71,7 +71,7 @@ struct LadonManager {
 extern "C" Character *sda_m7708;
 extern "C" LadonManager *sda_m6800;
 extern "C" char D_803af484[];
-extern "C" int Character_ApplyDamage(Character *, int, int, int);
+extern "C" int Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void Activities_StopLadonMove(char *);
 extern "C" void Activities_StartActivity_80331868(char *);
 extern "C" void fn_8020468c(char *, int, V4 *);

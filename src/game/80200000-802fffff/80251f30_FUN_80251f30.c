@@ -4,9 +4,9 @@
 extern Character *sda13_m7708;
 extern char D_80448BC0[];
 extern char D_80449338[];
-u8 PowerState_is_meter_over_threshold(s32);
-s32 fn_802562fc(s32, u16);
-s32 fn_80251f30(s32 arg0) {
+u8 PowerState_is_meter_over_threshold(void *);
+s32 fn_802562fc(void *, u16);
+s32 fn_80251f30(char *arg0) {
     fn_802562fc(arg0, (*(u16 *)(D_80448BC0 + 1892)));
     if ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
         return 0;
@@ -32,7 +32,7 @@ s32 fn_80251f30(s32 arg0) {
     if ((u32) (*(u32 *)(D_80449338 + 24)) < 3U) {
         return 0;
     }
-    if (PowerState_is_meter_over_threshold((int)sda13_m7708->power) != 0) {
+    if (PowerState_is_meter_over_threshold(sda13_m7708->power) != 0) {
         return (*(u8 *)(D_80448BC0 + 242)) & 1;
     }
     return 0;

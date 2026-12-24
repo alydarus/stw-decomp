@@ -17,14 +17,14 @@ typedef struct O {
     char pb80[0xba8 - 0xb80]; u32 messageArg;
 } O;
 extern char D_803d5988[], D_8035b330[];
-extern int sda_m7708;
+extern void *sda_m7708;
 void fn_801ea054(W *, f32);
 void ActRideLadon_set_action(W *, int, int);
-void EffectSet_start_first(char *, Character *, int);
+void EffectSet_start_first(char *, Character *, void *);
 It *EntityManager_get_entity_mapped(char *, u32);
-void EntityManager_trigger(char *, u16, int);
+void EntityManager_trigger(char *, u16, void *);
 void fn_801f7188(char *, int);
-void EffectSet_start_volley(char *, Character *, int, int);
+void EffectSet_start_volley(char *, Character *, void *, int);
 void ActLadon_set_flag2(W *);
 void ActRideLadon_stop_action(W *);
 void EffectSet_stop_volley(char *);

@@ -3,9 +3,9 @@
 extern void FireballEffect_dtor();
 void SpriteStore_Free(char *);
 void fn_80268d78(void *);
-void __destroy_new_array(int, int);
+void __destroy_new_array(void *, void *);
 void FireballPool_Free(char *p) {
-    if (*(u32 *)(p + 0xC) != 0) { __destroy_new_array(*(int *)(p + 0xC), (int)FireballEffect_dtor); *(u32 *)(p + 0xC) = 0; }
-    if (*(u32 *)(p + 0x10) != 0) { fn_80268d78(*(void **)(p + 0x10)); *(u32 *)(p + 0x10) = 0; }
+    if (*(void **)(p + 0xC) != 0) { __destroy_new_array(*(void **)(p + 0xC), FireballEffect_dtor); *(void **)(p + 0xC) = 0; }
+    if (*(void **)(p + 0x10) != 0) { fn_80268d78(*(void **)(p + 0x10)); *(void **)(p + 0x10) = 0; }
     SpriteStore_Free(p + 20);
 }

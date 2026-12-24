@@ -4,16 +4,16 @@ typedef struct S80214090 {
     s32 x0;
     s32 x4;
     char p8[0x4];
-    s32 xc;
+    char *xc;
 } S80214090;
-s32 fn_80213838(s32, s32, s32);
-s32 fn_80214090(S80214090 *arg0, s32 arg1, s32 arg2) {
+s32 fn_80213838(void *, void *, s32);
+s32 fn_80214090(S80214090 *arg0, void *arg1, s32 arg2) {
     s32 temp_r4;
     s32 temp_r6;
 
     temp_r6 = arg0->x4;
     if (temp_r6 < (s32) arg0->x0) {
-        fn_80213838((*(s32 *)((arg0->xc + (temp_r6 * 4)))), arg1, arg2);
+        fn_80213838((*(void **)((arg0->xc + (temp_r6 * 4)))), arg1, arg2);
         temp_r4 = arg0->x4;
         arg0->x4 = (s32) (temp_r4 + 1);
         return *(*(s32 **)((arg0->xc + (temp_r4 * 4))));

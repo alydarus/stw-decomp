@@ -8,9 +8,9 @@
 #include "match/ctx.h"
 typedef struct { char p[0x204]; int state; char q[0x218 - 0x208]; int handles[32]; } E;
 typedef struct { char p[4]; int count; char p8[4]; E **active; } O;
-extern int sda13_m6a54;
-u8 SpriteEffectsManager_IsValidHandle(int, int);
-void SpriteEffectsManager_RemoveEffect(int, int *);
+extern void *sda13_m6a54;
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_RemoveEffect(void *, int *);
 static inline void release(O *o, int i) {
     int *pe;
     int j;

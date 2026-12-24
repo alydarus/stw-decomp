@@ -8,9 +8,9 @@ typedef struct V4 { f32 x, y, z, w; } V4;
    80280ff4 releases its handle x24 */
 typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
 typedef struct S { int cap; int n; E *items; E **arr; } S;
-void fn_80280f9c(E *, int, int, int, int, f32);
+void fn_80280f9c(E *, void *, int, void *, void *, f32);
 
-int fn_80280efc(S *p, int a1, int a2, int a3, int a4, f32 f) {
+int fn_80280efc(S *p, void *a1, int a2, void *a3, void *a4, f32 f) {
     int n = p->n;
     if (n < p->cap) {
         fn_80280f9c(p->arr[n], a1, a2, a3, a4, f);

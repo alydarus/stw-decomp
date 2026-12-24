@@ -2,11 +2,12 @@
 /* Camera and the parameters as in 800ff398. */
 #include "match/ctx.h"
 
-void fn_800ff470(void *, int);
+void fn_800ff470(void *, void *);
 typedef struct Camera { char p0[0x14]; char x14[0x3c - 0x14]; int x3c, x40; } Camera;
 
-void fn_800ff42c(Camera *camera, int a, int b, int background) {
-    fn_800ff470(camera->x14, background);
+typedef struct { u8 r, g, b, a; } Colour;
+void fn_800ff42c(Camera *camera, int a, int b, Colour background) {
+    fn_800ff470(camera->x14, &background);
     camera->x3c = a;
     camera->x40 = b;
 }

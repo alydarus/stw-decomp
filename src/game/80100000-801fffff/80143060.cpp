@@ -12,7 +12,7 @@ typedef unsigned int u32;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 /* one message: who or what it is about, a value, its kind and who has read it */
 struct Message {
-    u32 about;
+    union { struct Fighter *who; u32 number; u8 on; } about;
     int value;
     u8 isFree;
     u8 flag;
@@ -117,8 +117,8 @@ struct Soldier {
     char pe0[0xfc - 0xe0];
     Squad *squad;
     int id;
-    int x104;
-    int x108;
+    void *x104;
+    void *x108;
     char p10c[0x11c - 0x10c];
     int melee_flag;
     char p120[0x134 - 0x120];
@@ -173,8 +173,8 @@ void fn_80142738(Attacker *, int);
 void MeleeModule_choose_state(Attacker *);
 u8 attacker_in_front_of(Fighter *, Fighter *, float);
 ComboTable *AttackTable_get(Fighter *);
-void fn_80134e9c(int, u32, float);
-void fn_80127128(int);
+void fn_80134e9c(void *, Fighter *, float);
+void fn_80127128(void *);
 void fn_80143060(Attacker *a);
 }
 static inline u8 FogIsOn() {
@@ -237,8 +237,8 @@ void fn_80143060(Attacker *a) {
         case 3:
             break;
         case 2:
-            if (a->target != (Fighter *)m->about) {
-                a->target = (Fighter *)m->about;
+            if (a->target != m->about.who) {
+                a->target = m->about.who;
                 StopCombo(a);
                 a->x90 = 0;
                 a->x64.b3 = 0;
@@ -248,7 +248,7 @@ void fn_80143060(Attacker *a) {
             }
             break;
         case 4:
-            if (a->target && a->target == (Fighter *)m->about && m->value <= 2) {
+            if (a->target && a->target == m->about.who && m->value <= 2) {
                 Fighter *f = a->fighter;
                 if (IsWornDown(f)) {
                     if (a->x64.b0 && !attacker_in_front_of(f, a->target, 0.0f)) {
@@ -269,7 +269,7 @@ void fn_80143060(Attacker *a) {
             break;
         case 0x100:
             if (a->target && m->value == IdOf(a->soldier) && a->soldier->melee_flag == 1) {
-                int n = m->about;
+                int n = m->about.number;
                 if (n != 0) {
                     ComboTable *t;
                     StopCombo(a);
@@ -291,9 +291,9 @@ void fn_80143060(Attacker *a) {
             }
             break;
         case 0x800:
-            if (a->target && m->about != 5 && !*(u8 *)&m->value) {
+            if (a->target && m->about.number != 5 && !*(u8 *)&m->value) {
                 SetLongWait(a);
-                if (m->about == 0x13) a->wait += 2.5f;
+                if (m->about.number == 0x13) a->wait += 2.5f;
             }
             break;
         case 0x2000:
@@ -302,7 +302,7 @@ void fn_80143060(Attacker *a) {
                 int k = a->soldier->battle_mode_a;
                 if (k == 1 || k == 2) {
                     a->wait = 0.0f;
-                } else if (*(u8 *)&m->about || !a->fighter->stats->flags_7a.b3) {
+                } else if (m->about.on || !a->fighter->stats->flags_7a.b3) {
                     SetWait(a);
                 } else {
                     a->wait = 0.0f;
@@ -324,7 +324,7 @@ void fn_80143060(Attacker *a) {
             if (s->flags_79.b7 || s->flags_7a.b0) b = 1;
             if (b) {
                 a->x64.b6 = *(u8 *)&m->value;
-                a->x6c = m->about;
+                a->x6c = m->about.number;
             }
             break;
         }
@@ -341,7 +341,7 @@ void fn_80143060(Attacker *a) {
                 }
                 if (sda_m6f1a) {
                     Fighter *t = a->target;
-                    if (t == (Fighter *)m->about && t->activityId == 0x21 && a->soldier->melee_flag == 1) {
+                    if (t == m->about.who && t->activityId == 0x21 && a->soldier->melee_flag == 1) {
                         SetLongWait(a);
                         if (a->state == 7 || a->state == 8) fn_80142738(a, 3);
                     }
@@ -364,7 +364,7 @@ void fn_80143060(Attacker *a) {
                         fn_80142738(a, 0x10);
                     }
                 }
-                if (a->x64.b2 && ((Fighter *)m->about)->type == 0 && (m->value == 2 || m->value == 0) && ((Fighter *)m->about)->skeleton->battleTable == 0x53) {
+                if (a->x64.b2 && (m->about.who)->type == 0 && (m->value == 2 || m->value == 0) && (m->about.who)->skeleton->battleTable == 0x53) {
                     if (!a->x65.b2) {
                         a->wait -= 0.25f * (0.1f * (float)a->fighter->retaliate_level);
                         if (a->wait <= 0.0f) {
@@ -377,7 +377,7 @@ void fn_80143060(Attacker *a) {
                 }
                 if (m->value == 0 && a->fighter->type == 0x24) {
                     Soldier *w = a->soldier;
-                    u32 id = m->about;
+                    Fighter *id = m->about.who;
                     if (w->x0 && w->squad->xc0 == 0) {
                         if (!FogIsOn()) {
                             fn_80134e9c(w->x108, id, 1.0f);

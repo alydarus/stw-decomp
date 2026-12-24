@@ -6,23 +6,23 @@ typedef struct S8020ea90 {
     char p6[0x6];
     void *xc;
 } S8020ea90;
-u8 fn_8020ed50(int);
-void fn_8020ecf8(int);
+u8 fn_8020ed50(void *);
+void fn_8020ecf8(void *);
 void fn_8020ea90(S8020ea90 *p, int r4) {
     int i;
     if ((u8)r4 != 0) {
         for (i = 0; i < p->x5; i++) {
-            if (fn_8020ed50(((int *)p->xc)[i]) == 0) {
+            if (fn_8020ed50(((void **)p->xc)[i]) == 0) {
                 u8 t3 = p->x5;
                 u8 t6;
-                int t8;
+                void *t8;
                 p->x5 = t3 - 1;
-                fn_8020ecf8(((int *)p->xc)[i]);
+                fn_8020ecf8(((void **)p->xc)[i]);
                 t6 = p->x5;
                 if (t6 != i) {
-                    t8 = ((int *)p->xc)[t6];
-                    ((int *)p->xc)[t6] = ((int *)p->xc)[i];
-                    ((int *)p->xc)[i] = t8;
+                    t8 = ((void **)p->xc)[t6];
+                    ((void **)p->xc)[t6] = ((void **)p->xc)[i];
+                    ((void **)p->xc)[i] = t8;
                 }
             }
         }

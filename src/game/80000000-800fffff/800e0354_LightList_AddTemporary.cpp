@@ -31,10 +31,10 @@ struct Set {
     Arr<Entry, 17> entry;
 };
 extern "C" {
-void Lights_StartAt(Entry *base, int a, int b, int c, s8 slot, int d, f32 f, f32 g, f32 h);
-s8 LightList_AddTemporary(Set *o, int a, int b, int c, int d, f32 f, f32 g);
+void Lights_StartAt(Entry *base, void *a, void *b, int c, s8 slot, void *d, f32 f, f32 g, f32 h);
+s8 LightList_AddTemporary(Set *o, void *a, void *b, int c, void *d, f32 f, f32 g);
 }
-s8 LightList_AddTemporary(Set *o, int a, int b, int c, int d, f32 f, f32 g)
+s8 LightList_AddTemporary(Set *o, void *a, void *b, int c, void *d, f32 f, f32 g)
 {
     bool found = false;
     s8 slot;

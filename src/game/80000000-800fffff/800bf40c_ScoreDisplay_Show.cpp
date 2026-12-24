@@ -39,7 +39,7 @@ struct Display {
     u8 count_state, may_close;
     char p2f;
     u32 award;
-    int label, points;
+    void *label; int points;
     char p3c[4];
     int to_add, gain, frames_left;
     char p4c[4];
@@ -60,7 +60,7 @@ extern "C" {
 extern char D_80361bf8[];
 extern u8 sda_m7ffc;
 void TextManager_RemoveText(char *, int, int);
-int TextManager_GetText(char *, int, int);
+void *TextManager_GetText(char *, int, int);
 void SpriteRun_Hide(char *);
 void ScoreDisplay_SetBarPosition(Display *, float, float);
 u32 GetNumberWidth(u32, float);

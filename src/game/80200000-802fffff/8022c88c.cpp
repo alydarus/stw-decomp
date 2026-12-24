@@ -55,7 +55,7 @@ static const char *pixelFormatName[18] = {
 static const char *prefixName = "GC_HW2_Release_Prefix.h";
 extern "C" char D_8038d280[];
 extern "C" int strcmp(const char *, const char *);
-extern "C" int RigidBodies_Create(char *, u8, char *, int, int, int, Matrix *);
+extern "C" int RigidBodies_Create(char *, u8, char *, int, void *, void *, Matrix *);
 extern "C" void fn_8022c88c(O *o) {
     if (strcmp(o->x68, "") != 0) {
         static Matrix identity(1.0f);

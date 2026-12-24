@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "match/G3/act.h"
-extern u32 D_803cc944[];
+extern void *D_803cc944[];
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(void *, V4 *);
 struct Skel { char p0[0x620]; int x620; };    /* 801da984 keeps the cutscene track table there */
 struct Activity_80331608 : Activity {

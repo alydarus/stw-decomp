@@ -25,7 +25,7 @@ private:
 /* keeps the lights of one object */
 class ImpactPool {
 public:
-    void Add(int slot, const ImpactConfig &light);    /* 0x8019d66c */
+    void Add(void *slot, const ImpactConfig &light);    /* 0x8019d66c */
 };
 struct Actor {
     char p0[0x1f6c];
@@ -33,7 +33,7 @@ struct Actor {
 };
 static const Color lightColor = { 0x35, 0x2c, 0x1a };
 static const Shape lightShape = { { 0, 8, 0, 8, 0, 0, 0, 0 } };
-extern "C" void SpriteEffectsManager_StartImpact_801976f8(Actor *actor, int slot, const Vec4 *place) {
+extern "C" void SpriteEffectsManager_StartImpact_801976f8(Actor *actor, void *slot, const Vec4 *place) {
     ImpactPool *lights = actor->lights;
     if (lights) {
         lights->Add(slot, ImpactConfig(Color(lightColor), lightShape, 1, *place, 0.1f, 0.5f, 1.0f));

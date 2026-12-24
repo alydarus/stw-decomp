@@ -29,13 +29,13 @@ struct O {
     Character *target;
 };
 extern "C" {
-void Actb7_Throw_PredictTarget(O *, V3 *, int);
+void Actb7_Throw_PredictTarget(O *, V3 *, void *);
 double atan2(double, double);
-void AimAtTarget__11Actb7_ThrowFP2V4(O *o, int k);
+void AimAtTarget__11Actb7_ThrowFP2V4(O *o, void *k);
 }
 static inline int Round(f32 v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 static inline f32 Wrap(f32 a) { return a - 6.2831855f * (f32)Round(a / 6.2831855f); }
-void AimAtTarget__11Actb7_ThrowFP2V4(O *o, int k)
+void AimAtTarget__11Actb7_ThrowFP2V4(O *o, void *k)
 {
     V3 v;
     Actb7_Throw_PredictTarget(o, &v, k);

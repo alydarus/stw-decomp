@@ -68,7 +68,7 @@ extern char D_803af484[];
 extern char D_803d6c24[];
 extern void fn_80020b5c(ActivityData *, Character *, int, int, int);
 extern void fn_80020d5c(ActivityData *, Character *, int, int);
-extern void PowerState_spend_rage(int, int);
+extern void PowerState_spend_rage(void *, int);
 extern void fn_80204340(char *, int, Character *);
 extern void fn_802585cc(void *, int);
 extern void fn_8015a14c(int, char *, int);
@@ -82,8 +82,8 @@ void Activity_803316FC_apply_hit(ActivityData *o, Character *q) {
     q->activity.data.flags.half.f11 = 1;
     if (!q->flags234.b0) fn_80020b5c(b, o->owner, 3, 4, 0);
     else fn_80020d5c(b, o->owner, 4, 0);
-    PowerState_spend_rage((int)q->power, 0x19);
-    PowerState_spend_rage((int)o->owner->power, 100);
+    PowerState_spend_rage(q->power, 0x19);
+    PowerState_spend_rage(o->owner->power, 100);
     if (q->char_type == 0x34) {
         if (sda_m62a8) {
             fn_80204340(D_803af484, 0x8e, q);

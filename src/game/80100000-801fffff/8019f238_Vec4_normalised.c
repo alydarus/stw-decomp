@@ -35,15 +35,15 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 static inline float sq(float v) { return v * v; }
-void Vec4_normalised(V4 *out, V4 v) {
+void Vec4_normalised(V4 *out, const V4 *v) {
     V4 t;
     V4 *pt = &t;
     float k;
-    pt->x = v.x;
-    pt->y = v.y;
-    pt->z = v.z;
-    pt->w = v.w;
-    k = 1.0f / My_sqrtf(sq(v.z) + (sq(v.x) + sq(v.y)));
+    pt->x = v->x;
+    pt->y = v->y;
+    pt->z = v->z;
+    pt->w = v->w;
+    k = 1.0f / My_sqrtf(sq(v->z) + (sq(v->x) + sq(v->y)));
     pt->x *= k;
     pt->y *= k;
     pt->z *= k;

@@ -47,11 +47,11 @@ extern void *sda_m7538;
 u8 Grid_RayNearestHitFiltered(void *w, const V4 *a, const V4 *d, Hit_8005fb0c *out, u8 k, int *count, f32 r);
 }
 
-extern "C" int fn_8016334c(const O_8016334c *o, const V4 *p, const V4 *t, Hit_8005fb0c *out) {
+extern "C" int fn_8016334c(const O_8016334c *o, const V4 *p, V4 t, Hit_8005fb0c *out) {
     V4 a = *p;
     a += o->offset;
-    V4 d(t->x - a.x, t->y - a.y, t->z - a.z);
+    V4 d(t.x - a.x, t.y - a.y, t.z - a.z);
     if (Grid_RayNearestHitFiltered(sda_m7538, &a, &d, out, 1, 0, o->radius)) return 1;
-    out->position = *t;
+    out->position = t;
     return 0;
 }

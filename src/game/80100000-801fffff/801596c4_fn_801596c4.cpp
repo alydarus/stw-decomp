@@ -10,7 +10,7 @@
 #include "match/ctx.h"
 
 struct Entry {
-    int value;
+    void *value;
     int x4;
     Entry *next;
 };
@@ -27,7 +27,7 @@ extern int sda_m6630;
 int Rng_int(int *seed, int max);
 }
 
-static inline int nth(Entry *e, int n) {
+static inline void *nth(Entry *e, int n) {
     int i = 0;
     for (; e; e = e->next) {
         if (i == n) return e->value;
@@ -42,7 +42,7 @@ struct Table {
     Cell *cells;
 
     Cell &cell(int row, int col) { return cells[row * cols + col]; }
-    int pick(int row, int col) {
+    void *pick(int row, int col) {
         int n = Rng_int(&sda_m6630, cell(row, col).count - 1);
         return nth(cell(row, col).head, n);
     }
@@ -57,8 +57,8 @@ extern Table sda_m6e58;
 extern Table sda_m6e38;
 }
 
-extern "C" int fn_801596c4(int kind, int col) {
-    int r = 0;
+extern "C" void *fn_801596c4(int kind, int col) {
+    void *r = 0;
     if (sda_m6cbd) {
         if (kind >= 0 && kind < 9)
             r = sda_m6e78.pick(kind, col);

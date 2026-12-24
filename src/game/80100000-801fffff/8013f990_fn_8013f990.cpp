@@ -147,7 +147,7 @@ extern "C" {
 extern int sda_m6630;
 f32 Rng_float(int *seed);
 void FUN_8013ee14(Module *m);
-void fn_80140970(Module *m, u32 arg);
+void fn_80140970(Module *m, Character *c);
 void fn_801413c0(Module *m);
 void fn_80140e48(Module *m, u8 always, int flag);
 void fn_8013f990(Module *m);
@@ -171,7 +171,7 @@ extern "C" void fn_8013f990(Module *m)
             }
             break;
         case 2:
-            fn_80140970(m, n->arg.value);
+            fn_80140970(m, n->arg.sender);
             break;
         case 3:
             break;

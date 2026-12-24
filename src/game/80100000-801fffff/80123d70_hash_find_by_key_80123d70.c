@@ -11,9 +11,9 @@ typedef struct HashLookup {
 u16 *c_str__10UNI_STRINGFv(HashStr *);
 int len__10UNI_STRINGCFv(HashStr *);
 u8 WString_Equals(HashStr *, HashEntry8 *);
-int fn_80123d70(HashLookup *p) {
+void *fn_80123d70(HashLookup *p) {
     HashTable8 *t = p->table;
-    u16 h[2]; u16 *data; s32 i; u32 j; u32 start; int *r;
+    u16 h[2]; u16 *data; s32 i; u32 j; u32 start; void **r;
     *(u32 *)h = 0;
     data = c_str__10UNI_STRINGFv(&p->key);
     for (i = (len__10UNI_STRINGCFv(&p->key) & 0xffff) - 1; i >= 0; i--) {

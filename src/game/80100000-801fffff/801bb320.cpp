@@ -672,11 +672,11 @@ void Emitter_801b1718::Update() {
 /* Nothing builds this kind any more (no code in the DOL uses its table 0x8032f9a4), so the linker dropped its constructor.
    It stood here: the base class table, which only a constructor needs, comes first of all tables (0x8032f998). */
 Emitter_801b1718::Emitter_801b1718(int n, int k, int size_, f32 life_, f32 gravity_) : Emitter(n, k, size_, life_, gravity_) {}
-extern int sda13_m6a54;
-extern int sda13_m7538;
+extern void *sda13_m6a54;
+extern char *sda13_m7538;
 extern "C" {
-u8 SpriteEffectsManager_IsValidHandle(int, int);
-void SpriteEffectsManager_StopEffect(int, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 }
 /* 801b2500 */
 static inline u8 Is34(int s) {
@@ -701,14 +701,14 @@ struct Target {
     virtual u8 h(Owner *, int, int, Projectile *);
 };
 extern "C" {
-u8 HullSet_SweepSkip2000(int, V4 *, V4 *, Out *, int, float);
+u8 HullSet_SweepSkip2000(void *, V4 *, V4 *, Out *, int, float);
 void fn_80221e24(World *, Projectile *);
 void fn_80221bcc(World *, Projectile *);
 void fn_80221b38(World *, Projectile *);
 void fn_80221cac(World *, Projectile *);
-int SpriteEffectsManager_StartFireball(int, Projectile *, int);
-void Grid_GetHeight(int, Projectile *, float *);
-Target *GridElement_find_thing_at(int, Projectile *, int);
+int SpriteEffectsManager_StartFireball(void *, Projectile *, int);
+void Grid_GetHeight(void *, Projectile *, float *);
+Target *GridElement_find_thing_at(void *, Projectile *, int);
 void Swarm_start_at(void *, V4 *, int, V4 *);
 void PowerState_spend_rage(GX *, int);
 }
@@ -723,7 +723,7 @@ static inline void Drop(Projectile *o) {
     if (o->sound2 && o->sound2->range && o->sound2->playing()) FxHandle_stop(o->sound2);
     o->landed = 0;
 }
-extern "C" void Projectile_CheckWorld(Projectile *o, int w) {
+extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
     float f;
     V4 d;
     V4 t;

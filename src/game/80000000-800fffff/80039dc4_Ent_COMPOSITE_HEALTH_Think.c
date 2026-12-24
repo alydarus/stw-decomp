@@ -17,8 +17,8 @@ typedef short s16;
 typedef struct { char p[0x68]; Character *character; u32 uid; } P;
 typedef struct { char p[0x20]; Character *owner; char p24[0x68 - 0x24]; char members[0x28]; s8 count; char p91[3]; float max_health; } O;
 extern void fn_8001e79c(ActivityData *, int);
-extern void Character_ApplyDamage(Character *, int, int, int);
-extern void Activities_StartDeathStanding_v1(ActivityData *, int, const int *);
+extern void Character_ApplyDamage(Character *, int, void *, int);
+extern void Activities_StartDeathStanding_v1(ActivityData *, void *, const int *);
 static inline u8 valid(P *p) {
     u8 r;
     if (p->character == 0) r = 0;

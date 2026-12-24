@@ -4,10 +4,10 @@ typedef struct { int a, b; } Rnd;
 extern Rnd sda13_m6630;
 int Rng_range(Rnd *, int, int);
 f32 Rng_float(Rnd *);
-typedef struct { int a; u8 c; u16 h0e; u16 h10; f32 f14; u8 b18, b19, b1a, b1b; f32 f1c; u8 b20; } Prm;
+typedef struct { void *a; u8 c; u16 h0e; u16 h10; f32 f14; u8 b18, b19, b1a, b1b; f32 f1c; u8 b20; } Prm;
 struct C { u8 pad[4]; u16 cap; u16 n; int pad8; int **arr; u8 q[1]; };
-void fn_802938e0(int *, int, int, Prm *, void *);
-void fn_80293778(struct C *c, int a, int b) {
+void fn_802938e0(int *, void *, void *, Prm *, void *);
+void fn_80293778(struct C *c, void *a, void *b) {
     Prm prm;
     u8 t;
     int r;

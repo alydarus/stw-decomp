@@ -15,6 +15,6 @@ extern u32 sda13_m5cbc;
 extern u32 sda13_m5cb8;
 extern u32 sda13_m5cb4;
 
-void __AXGetAuxAOutputDpl2Ls(u32 *p) {
-    *p = (u32)&D_80458A20[sda13_m5cbc][320];
+void __AXGetAuxAOutputDpl2Ls(void **p) {
+    *p = &D_80458A20[sda13_m5cbc][320];
 }

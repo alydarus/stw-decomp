@@ -11,8 +11,8 @@ typedef struct O {
     char pca8;
     u8 count;
 } O;
-extern void fn_8020a9b8(Level *, int, int, int);
-int fn_8020e020(O *o, int a, const V *v, int b, int c) {
+extern void fn_8020a9b8(Level *, void *, int, int);
+int fn_8020e020(O *o, void *a, const V *v, int b, int c) {
     float d = v->x * v->x + v->y * v->y + v->z * v->z;
     int i;
     int n = o->count - 1;

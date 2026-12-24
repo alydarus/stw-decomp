@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 typedef struct Entry {
-    u32 key;
+    void *key;
     u32 x4, x8;
 } Entry;
 
@@ -13,14 +13,14 @@ typedef struct Table {
     u32 cap, count;
 } Table;
 
-s32 LadderUserArray_IndexOf(Table *table, u32 key)
+s32 LadderUserArray_IndexOf(Table *table, void *key)
 {
     Entry *data = table->data;
     u32 count = table->count;
     u32 i;
 
     for (i = 0; i < count; i++) {
-        u32 entry_key = data[i].key;
+        void *entry_key = data[i].key;
         if (entry_key == key) {
             return i;
         }

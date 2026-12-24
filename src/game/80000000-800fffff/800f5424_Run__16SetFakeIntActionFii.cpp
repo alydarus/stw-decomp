@@ -1,11 +1,11 @@
-/* Run__16SetFakeIntActionFii @ 800f5424  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f5424; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* Run__16SetFakeIntActionFPvPv @ 800f5424  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800f5424; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC "SET" (802fa86c) at 8010c420 calls 8011e468, whose 80112134 constructor installs 80322dd8 (destructor 800fc8bc, Run 800f5424).
    801081d4 registers FakeBool at Script +0x50 and FakeInt at +0x64. The parser uses the same tables. The value byte is at +4 (800f6514, 800f5fe0). The operation indexes +, -, *, / at 8032327c. */
 struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();
-    virtual void Run(int a, int b);
+    virtual void Run(void *a, void *b);
     void operator delete(void *);
 };
 
@@ -22,10 +22,10 @@ struct SetFakeIntAction : Action {
     FakeInt *left;
     FakeInt *right;
     int op;
-    virtual void Run(int a, int b);
+    virtual void Run(void *a, void *b);
 };
 
-void SetFakeIntAction::Run(int a, int b) {
+void SetFakeIntAction::Run(void *a, void *b) {
     if (right) {
         switch (op) {
         case 0:

@@ -1,6 +1,6 @@
 /* str_append @ 800ff300  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_800ff2e0(void *, const char *);
+void *fn_800ff2e0(void *, const char *);
 
 void str_append(u8 *arg0, const char *from) {
     u8 *var_r3;

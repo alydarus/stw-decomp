@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
-struct Order { virtual int v0(); };
+struct Order { virtual void *v0(); };
 /* spawner: makes its character (8005bf10 from the definition at +0x80, placed by +0x14), hands it the attached
  * objects (+0x88, count +0x90) and the one named by the pool string 802fe2b0+0x172 (+0x558), copies id +4 */
 struct SpawnDef { char x0[0x1c]; int x1c; };
@@ -25,13 +25,13 @@ extern char D_802FE2B0[];
 extern char D_80358F58[];
 extern char D_8035B330[];
 void Character_SetOrderQueue(Character *, int, Order **);
-void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, Spawner *, char *, int);
+void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, Spawner *, char *, void *);
 Character *ActiveCharacters_Activate(char *, int, char *);
 void Entity_set_enabled(Spawner *, int);
 void EntityManager_trigger(char *, u32, Spawner *);
-int strcmp(int, char *);
+int strcmp(void *, char *);
 }
-extern "C" void fn_80172160(Spawner *p, int a, int b) {
+extern "C" void fn_80172160(Spawner *p, int a, void *b) {
 char *name; Order *found; u32 i; Order *obj;
     Entity_set_enabled(p, 1);
     p->x7c = a;

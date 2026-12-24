@@ -33,10 +33,10 @@ struct Slot {
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
 struct Globals { char p[0x3ee0]; int x3ee0; };
-struct Text { char p[0xc]; int xc; };
+struct Text { char p[0xc]; void *xc; };
 struct Menu {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual u32 width();
-    V3 pos; int x10; Slot *slot; u32 idx; int title; int titleText; int *names; int nameText; u8 count; char p2d[3]; u8 *current; u8 shown;
+    V3 pos; int x10; Slot *slot; u32 idx; void *title; int titleText; void **names; int nameText; u8 count; char p2d[3]; u8 *current; u8 shown;
     Slot *block(u32 row) { return &slot[row]; }
     Slot *locate(u32 n, u32 &j) { j = n - (n / 16) * 16; return &slot[n / 16]; }
 };
@@ -45,7 +45,7 @@ extern Globals D_8035b330;
 extern Text D_80361bf8;
 extern const Rc D_802f60a8[];
 extern u32 sda_m7118;
-int Font_PrintText(int, int, V4 *, Size *, int *, int, int, f32, f32);
+int Font_PrintText(void *, void *, V4 *, Size *, int *, int, int, f32, f32);
 void MenuChoice_Draw(Menu *o, V3 *p);
 }
 #define GLYPHS ((Rc *)D_802f60a8)

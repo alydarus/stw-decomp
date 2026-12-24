@@ -55,8 +55,8 @@ extern void LoadEffectRequirements__6ParserFPvPCc(void *, u16 *, char *);
 extern void LoadEffectList__6ParserFPCc(void *, char *);
 extern u32 Parser_GetEffectCount(void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern int Get__6ParserFi(void *, u32);
-extern void *Parser_LoadEffect(void *, int, char *, int *);
+extern void *Get__6ParserFi(void *, u32);
+extern void *Parser_LoadEffect(void *, void *, char *, int *);
 extern void EffectRequirements_ToPoolSizes(S18 *, SC *);
 extern void *EffectsManager_ctor(void *);
 extern void EffectsManager_Init(void *, SC *);
@@ -97,7 +97,7 @@ void EntityManager_LoadEffects(T *t) {
     list = fn_80268b30((Parser_GetEffectCount(t->particle_parser) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     cnt = 0;
     for (k = 0; k < Parser_GetEffectCount(t->particle_parser); k++) {
-        int id = Get__6ParserFi(t->particle_parser, k);
+        void *id = Get__6ParserFi(t->particle_parser, k);
         list[cnt] = Parser_LoadEffect(t->particle_parser, id, buf, &tmp);
         cnt++;
     }

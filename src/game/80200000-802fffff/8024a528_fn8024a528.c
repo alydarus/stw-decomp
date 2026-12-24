@@ -7,7 +7,7 @@
 struct Entry {
     s32 index;
     s32 effect;
-    u32 character;
+    void *character;
 };
 struct List {
     s32 capacity;
@@ -15,7 +15,7 @@ struct List {
     struct Entry *items;
     struct Entry **active;
 };
-s32 fn_8024a528(struct List *list, u32 character) {
+s32 fn_8024a528(struct List *list, void *character) {
     s32 i;
     for (i = 0; i < list->count; i++) {
         struct Entry *e = list->active[i];

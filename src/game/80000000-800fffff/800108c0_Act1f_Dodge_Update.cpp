@@ -48,9 +48,9 @@ void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *from);
 double sin(double);
 double cos(double);
 double atan2(double, double);
-u8 Path_IsWalkBlocked(void *probe, int a, V *at, int b, int c, f32 h);
-int Character_PathCheck(Character *w, int a, V *at, f32 h);
-u8 Grid_SegmentIsBlocked(void *world, V *from, V *dir, int a, int b, f32 r);
+u8 Path_IsWalkBlocked(void *probe, void *a, V *at, int b, int c, f32 h);
+int Character_PathCheck(Character *w, void *a, V *at, f32 h);
+u8 Grid_SegmentIsBlocked(void *world, V *from, V *dir, int a, void *b, f32 r);
 }
 extern f32 sda_m751c;
 

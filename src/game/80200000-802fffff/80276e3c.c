@@ -13,7 +13,7 @@ extern const K D_8030e120[3];
 extern char D_8033f6f8[];
 extern void fn_80278b78(void);
 extern void fn_80278c28(void);
-extern int stricmp(int, char *);
+extern int stricmp(void *, char *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
@@ -43,7 +43,7 @@ void fn_80276e3c(O *o, u16 key, const Cfg *cfg) {
     L l;
     for (j = 0; j < 3; j++) {
         for (i = 0; i < cfg->n; i++) {
-            if (stricmp(*(int *)((char *)cfg->recs + i * 0x1c + 4), D_8030e120[j].name) == 0) {
+            if (stricmp(*(void **)((char *)cfg->recs + i * 0x1c + 4), D_8030e120[j].name) == 0) {
                 Rec *r = (Rec *)((char *)cfg->recs + i * 0x1c);
                 Rec *t = (Rec *)((char *)o->slot + j * sizeof(Rec));
                 t->a0 = r->a0;

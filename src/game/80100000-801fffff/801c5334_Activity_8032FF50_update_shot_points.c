@@ -20,7 +20,7 @@ static inline M44 *getm(Character *q, int c) {
 }
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 static inline void rot(V4 *t, float vx, float vy, float vz, float s, float c, float w) { set4(t, vz * s + vx * c, vy, vz * -c + vx * s, w); }
-void Hold__17Activity_8032FF50FSci(ActivityData *o, s8 k, E *arr) {
+void Hold__17Activity_8032FF50FScPv(ActivityData *o, s8 k, E *arr) {
     if (k > 0) {
         M44 *m = getm(o->owner, 9);
         E *e = &arr[(u8)k];

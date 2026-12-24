@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 /* 8-byte record (word, two halves) set by 8010e688; 8011f930 copies the same shape */
 typedef struct Rec8 {
-    s32 x0;
+    void *x0;
     s16 x4;
     s16 x6;
 } Rec8;
-Rec8 *fn_80112204(Rec8 *r, s32 a, s16 b, s16 c) {
+Rec8 *fn_80112204(Rec8 *r, void *a, s16 b, s16 c) {
     r->x0 = a;
     r->x4 = b;
     r->x6 = c;

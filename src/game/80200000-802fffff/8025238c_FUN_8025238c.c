@@ -4,8 +4,8 @@
 extern Character *sda13_m7708;
 extern char D_80448BC0[];
 extern char D_80449338[];
-s32 fn_802562fc(s32, u16);
-s32 fn_8025238c(s32 arg0) {
+s32 fn_802562fc(void *, u16);
+s32 fn_8025238c(char *arg0) {
     fn_802562fc(arg0, (*(u16 *)(D_80448BC0 + 1900)));
     if ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
         return 0;

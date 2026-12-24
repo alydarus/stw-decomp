@@ -7,8 +7,8 @@ typedef struct { char p[8]; } B;
 typedef struct { char p[0x64]; } C;
 typedef struct { A *bodies; char p4[4]; char **names; char pc[4]; B *skeletons; char p14[4]; C *clips; char p1c[4]; int body_count; unsigned file_count; } O;
 extern int stricmp(const char *, const char *);
-extern void RigidBody_Init(A *, int, const char *, B *, C *, int, int, int, int);
-static inline int body(O *o, int a, const char *name, int c, int d, int e, int f, unsigned z) {
+extern void RigidBody_Init(A *, int, const char *, B *, C *, int, void *, void *, void *);
+static inline int body(O *o, int a, const char *name, int c, void *d, void *e, void *f, unsigned z) {
     C *cc;
     B *b;
     unsigned i;
@@ -23,6 +23,6 @@ static inline int body(O *o, int a, const char *name, int c, int d, int e, int f
     o->body_count++;
     return o->body_count - 1;
 }
-int RigidBodies_Create(O *o, int a, const char *name, int c, int d, int e, int f) {
+int RigidBodies_Create(O *o, int a, const char *name, int c, void *d, void *e, void *f) {
     return body(o, a, name, c, d, e, f, 0);
 }

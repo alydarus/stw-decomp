@@ -76,7 +76,7 @@ extern "C" LadonManager *sda_m6800;
 extern "C" char D_8035b330[];
 extern "C" f32 D_80360434[];
 extern "C" W *EntityManager_get_entity_mapped(char *, u32);
-extern "C" void EntityManager_trigger(char *, u32, int);
+extern "C" void EntityManager_trigger(char *, u32, void *);
 extern "C" u32 LadonManager_pick_fly_point(LadonManager *, V4 *);
 extern "C" void Activities_StartLadon171_v3(char *, V4 *, f32, f32, Character *);
 extern "C" void Activities_StartLadon171_v1(char *, V4 *, f32, f32, Character *);

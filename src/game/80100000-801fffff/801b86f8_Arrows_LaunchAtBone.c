@@ -11,7 +11,7 @@ extern const RGB sda2_m4fdc, sda2_m4fd8;
 extern float sda2_m4fd4;
 extern void *sda_m6a54;
 extern E *ProjectileEmitter_LaunchAtBone(void *, const void *pos, void *obj, void *target, void *e, u8 bit, const void *flags, float f);
-extern u8 LightList_AddTemporary(void *, E *, const RGB *, int, int, float, float);
+extern u8 LightList_AddTemporary(void *, E *, const RGB *, int, void *, float, float);
 extern void *SpriteEffectsManager_StartFireball(void *, E *, int);
 void Arrows_LaunchAtBone(EmitterGroup *o, const void *pos, void *obj, void *target, void *t, u8 bit, const void *flags, float f) {
     E *e = ProjectileEmitter_LaunchAtBone(o->emitter, pos, obj, target, t, bit, flags, f);

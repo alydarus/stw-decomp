@@ -56,7 +56,7 @@ struct P40 {
     virtual void d39();
     virtual void d40();
     virtual void d41();
-    virtual int g();
+    virtual void *g();
     virtual void d43();
     virtual void d44();
     virtual void d45();
@@ -94,19 +94,19 @@ struct O {
 };
 typedef struct { char p0[0x14]; O *free; O *list; int live; } M;
 extern char D_8038d9e0[];
-extern int sda13_m6a54;
+extern void *sda13_m6a54;
 extern int sda13_m6948;
-extern int sda13_m7538;
+extern char *sda13_m7538;
 extern char *sda13_m69c0;
 extern "C" void fn_802239f4(void *, O *, float, int);
 extern "C" {
-u8 SpriteEffectsManager_IsValidHandle(int, int);
-void SpriteEffectsManager_StopEffect(int, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void FxHandle_stop(H *);
 void fn_8015a14c(int, O *, int);
-void Grid_Blast(int, O *, float, int, V3 *, int, int, int);
+void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 }
 static inline u8 Valid(H *h) {
     u8 ok;

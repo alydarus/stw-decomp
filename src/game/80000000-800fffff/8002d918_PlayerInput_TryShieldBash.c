@@ -19,7 +19,7 @@ extern s8 sda_m77cc;
 extern int sda_m77d0;
 extern float sda2_m7cc0;
 extern u8 Pad_ShieldTriggerHeld(int);
-extern void *Character_FindEnemyInDirection(Character *, void *, int, int, int, float);
+extern void *Character_FindEnemyInDirection(Character *, void *, int, void *, int, float);
 extern void Activities_StartShieldBashPoint(Bits8 *, V4 *, int, int);
 extern void Activities_StartShieldBashTarget(Bits8 *, void *, int, int);
 extern void Activities_StartShieldBashNoTarget(Bits8 *, int, int);

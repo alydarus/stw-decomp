@@ -38,11 +38,11 @@ struct O { ActivityData base; Character *target; char p14[0x28 - 0x14]; f32 x28;
 extern "C" {
 extern f32 D_804782E0[];
 
-extern int sda_m7538;
+extern char *sda_m7538;
 extern u8 sda_m7068[2];
 double cos(double);
 double sin(double);
-void Grid_GetCellsInRadius(int, V4 *, f32, Cell **, int, u8 *);
+void Grid_GetCellsInRadius(void *, V4 *, f32, Cell **, int, u8 *);
 void fn_80134e9c(SteeringHelper *, void *, f32);
 void fn_80127128(void *);
 void fn_801cad60(O *o);

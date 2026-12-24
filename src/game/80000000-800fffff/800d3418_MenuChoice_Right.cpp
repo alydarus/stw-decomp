@@ -9,14 +9,14 @@ typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 struct T { u32 a; int b; };
 struct G { char p[0x3ee0]; int x3ee0; };
-struct H { char p[0xc]; int xc; };
+struct H { char p[0xc]; void *xc; };
 struct O { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual u32 v8();
-    float x4, x8, xc; char p10[0x24 - 0x10]; int *texts; int text_handle; u8 count; char p2d[3]; u8 *selected; };
+    float x4, x8, xc; char p10[0x24 - 0x10]; void **texts; int text_handle; u8 count; char p2d[3]; u8 *selected; };
 extern "C" G D_8035b330;
 extern "C" H D_80361bf8;
 extern "C" void fn_80159cc4(int);
 extern "C" void TextManager_RemoveText(H *, int, int);
-extern "C" int Font_PrintText(int, int, V4 *, T *, int *, int, int, float, float);
+extern "C" int Font_PrintText(void *, void *, V4 *, T *, int *, int, int, float, float);
 extern "C" void MenuChoice_Right(O *o);
 void MenuChoice_Right(O *o) {
     int u;

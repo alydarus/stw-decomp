@@ -97,7 +97,7 @@ extern "C" void fn_800a05a8(Health *o) {
         if (s->ring.posted_types & 0x4000) rel(t);
         t->posted_types |= 0x4000;
         en = alloc(t);
-        en->arg.value = (int)v;
+        en->arg.sender = v;
         en->arg2.kind = 0;
         en->flag = 1;
     }

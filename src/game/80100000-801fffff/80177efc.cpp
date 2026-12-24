@@ -22,7 +22,7 @@ struct O {
 };
 extern "C" char D_80314708[], D_80316cf0[], D_8032e05c[], D_80316cc4[], D_80316cd0[];
 extern "C" void __ct__4Vec4Fv(void *);
-extern "C" void __construct_array(void *, void (*)(void *), int, int, int);
+extern "C" void __construct_array(void *, void (*)(void *), void *, int, int);
 extern "C" O *__ct__6PickupFv(O *o) {
     int i;
     o->vt = D_80314708;

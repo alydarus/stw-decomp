@@ -18,7 +18,7 @@ typedef struct Tuning { char p0[0x2d28]; f32 damage_scale; } Tuning;
 extern Tuning D_803c2e54;
 extern f32 sda_m7704;
 int Character_ApplyDamage(Character *c, int dmg, Character *by, u8 force);
-void Character_StartImpactReaction(Character *c, int anim, int a, V3 *dir, int b);
+void Character_StartImpactReaction(Character *c, int anim, void *a, V3 *dir, int b);
 void fn_8015e46c(Character *c, int sound, int a);
 void Character_RumbleShort(Character *c);
 void Character_RumbleLong(Character *c);

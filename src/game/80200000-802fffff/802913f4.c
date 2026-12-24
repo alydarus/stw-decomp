@@ -1,9 +1,9 @@
 /* 802913f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH (g) func fn_802913f4 from t802913f4.c */
 #include "match/ctx.h"
 struct S { int pad0; int n; void *f8; void *arr; };
-extern int sda13_m6a54;
-void SpriteEffectsManager_StopEffect(int, int *, int);
-u8 SpriteEffectsManager_IsValidHandle(int, int);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_StopEffect(void *, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void (*)());
 void fn_80291c24();

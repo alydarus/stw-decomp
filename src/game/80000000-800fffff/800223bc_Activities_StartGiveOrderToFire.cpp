@@ -7,10 +7,10 @@ struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
 struct Act60_GiveOrderToFire : Activity {
-    Act60_GiveOrderToFire(Character *, int, int);
+    Act60_GiveOrderToFire(Character *, void *, int);
     virtual ~Act60_GiveOrderToFire();
 };
-extern "C" void Activities_StartGiveOrderToFire(ActivitySlot *slot, int a, int b) {
+extern "C" void Activities_StartGiveOrderToFire(ActivitySlot *slot, void *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Act60_GiveOrderToFire(slot->character, a, b);
     fn_80022bb8(slot->storage, 0);

@@ -5,12 +5,12 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { int k; V4 v; V4 w; int c; u8 b30; char p31[3]; int e; int a; u8 d; u8 b3d; } S;
+typedef struct { int k; V4 v; V4 w; int c; u8 b30; char p31[3]; int e; void *a; u8 d; u8 b3d; } S;
 typedef struct { char p[0x3ee4]; void *pickup_manager; u16 pickup_health; } EntityManager;
 extern u8 D_803c2e54[];
 extern float sda2_m71d8;
-extern int fn_8017abe0(void *, S *, int, int);
-int EntityManager_spawn_pickup(EntityManager *o, int a, const V4 *v, int k, int c, int f, u8 d, int e, const V4 *w) {
+extern int fn_8017abe0(void *, S *, void *, int);
+int EntityManager_spawn_pickup(EntityManager *o, void *a, const V4 *v, int k, int c, void *f, u8 d, int e, const V4 *w) {
     S s;
     if (!o->pickup_manager) return 0;
     s.v.x = v->x;

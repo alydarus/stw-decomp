@@ -10,7 +10,7 @@ typedef struct Effect_80234d68 {
     char p0[0x18];
     char pos[0x10];
     s32 x28;
-    s32 x2c;
+    void *x2c;
     s32 handle;
     void *sound;
     s32 x38;

@@ -23,7 +23,7 @@ struct BankEntry { int refs; Handle *h; };
 struct Bank { u8 *live; BankEntry *entries; int count; int capacity; };
 struct Host { char p0[0xc]; Bank bank; };
 struct Ent {
-    int x0;
+    void *x0;
     u16 x4, x6, x8, xa, xc, xe;
     V3 pos;
     char p1c[4];

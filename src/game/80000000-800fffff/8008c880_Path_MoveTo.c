@@ -5,10 +5,10 @@
 typedef unsigned char u8;
 typedef struct Character Character;
 extern char D_8038f4f4[];
-extern u8 Path_NeedsNewSearch(PathBody *, int);
+extern u8 Path_NeedsNewSearch(PathBody *, void *);
 extern void PathSlots_Release(void *, void *);
-extern void Path_SetGoal(PathBody *, int, int);
-void Path_MoveTo(PathBody *path, int position, Character *target) {
+extern void Path_SetGoal(PathBody *, void *, int);
+void Path_MoveTo(PathBody *path, void *position, Character *target) {
     u8 ok = 1;
     if (path->has_goal) ok = Path_NeedsNewSearch(path, position);
     if (ok) {

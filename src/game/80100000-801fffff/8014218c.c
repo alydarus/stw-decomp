@@ -18,7 +18,7 @@ typedef struct A {
     int xac; f32 xb0; f32 xb4; char pb8[0xc8 - 0xb8]; u8 xc8;
 } A;
 typedef struct T {
-    char p[0x28]; Ch *x28; Ch *x2c; A *x30; char p34[8]; int x3c; char p40[4]; int x44;
+    char p[0x28]; Ch *x28; Ch *x2c; A *x30; char p34[8]; void *x3c; char p40[4]; int x44;
     char p48[0x64 - 0x48];
     u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1;
     char p65[8]; u8 x6d; char p6e[0x79 - 0x6e];
@@ -26,7 +26,7 @@ typedef struct T {
     char p7a; u8 x7b;
 } T;
 void Navigator_set_flag3c(A *, int);
-u8 attacker_in_front_of(Ch *, int, f32);
+u8 attacker_in_front_of(Ch *, void *, f32);
 void fn_8012a564(A *, int, int);
 D *AttackTable_get(Ch *);
 void fn_80142738(T *, int);

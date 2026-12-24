@@ -13,7 +13,7 @@ typedef struct THPPlayer {
     u8 pad54[0x80 - 0x54];
     u8 x80[0xc];
     u8 x8c[0x10];
-    int x9c;
+    void *x9c;
     int open;
     u8 xa4;
     u8 xa5;
@@ -31,9 +31,9 @@ typedef struct THPPlayer {
     int x158;
 } THPPlayer;
 extern THPPlayer D_80455800;
-s32 THPVideoDecode(s32, s32, s32, s32, s32);
+s32 THPVideoDecode(void *, s32, s32, s32, void *);
 
-s32 fn_8028a7f4(s32 frame) {
+s32 fn_8028a7f4(void *frame) {
     if (THPVideoDecode(frame, D_80455800.x14c, D_80455800.x150, D_80455800.x154, D_80455800.x9c) == 0) {
         D_80455800.x158 = D_80455800.e[D_80455800.xb4].x4;
         return 1;

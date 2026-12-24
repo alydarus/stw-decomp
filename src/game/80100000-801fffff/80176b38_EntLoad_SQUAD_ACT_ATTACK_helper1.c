@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/entity_base.h"
 typedef struct SquadAttack { EntBase base; s32 x14; u8 x18[8]; s8 x20; } SquadAttack;
-void fn_80177bac(u8 *, s32, s32, s32);
+void fn_80177bac(u8 *, s32, s32, void *);
 void fn_80176b38(SquadAttack *e, s32 a, s32 b, s32 c) {
     e->x14 = a;
     fn_80177bac(e->x18, b, c, 0);

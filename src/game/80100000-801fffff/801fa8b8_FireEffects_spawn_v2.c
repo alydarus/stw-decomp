@@ -3,8 +3,8 @@
 typedef struct { int tag; int val; void *src; } R;
 typedef struct { int pad; int x4; int x8; int p; struct E **x10; } L;
 typedef struct E { char p[0x2c]; int x2c; } E;
-extern void Fire_start_v2(E *, int, int, int, int);
-R FireEffects_spawn_v2(L *l, int a, int b, int c, int d) {
+extern void Fire_start_v2(E *, void *, int, int, void *);
+R FireEffects_spawn_v2(L *l, void *a, int b, int c, void *d) {
     int new_var6;
     R t;
     int new_var2;

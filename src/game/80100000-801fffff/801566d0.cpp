@@ -9,7 +9,7 @@ struct N { u16 id; char p[2]; int x4; char p8[4]; N *next; };
 struct Y { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(int, int); };
 extern N *sda_m6d34;
 extern char D_8035b330[];
-extern "C" void EntityManager_trigger(char *, int, int);
+extern "C" void EntityManager_trigger(char *, int, void *);
 extern "C" void EntityManager_send_f34(char *, int, int);
 struct X_801566d0 {
     int p0; Y *x4; unsigned x8; F xc;

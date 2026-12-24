@@ -23,7 +23,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern "C" extern void *sda_m7538;
-extern "C" extern void Sound_BuildEffectList(char *, char *, int);
+extern "C" extern void Sound_BuildEffectList(char *, char *, void *);
 extern "C" extern u32 strlen(const char *);
 extern "C" extern int sprintf(char *, const char *, ...);
 extern "C" extern void fn_8015f5ac(char *);

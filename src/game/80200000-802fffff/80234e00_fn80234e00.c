@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/effect_80234d68.h"
 #include "match/A/ctx_A.h"
-extern s32 sda13_m6a54;
+extern void *sda13_m6a54;
 void SpriteEffectsManager_StopEffect(char *a, s32 *b, s32 c);
 void FxHandle_stop(void *a);
 void fn_80234e00(Effect_80234d68 *p) {

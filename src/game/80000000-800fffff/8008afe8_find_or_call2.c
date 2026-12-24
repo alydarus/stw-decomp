@@ -3,10 +3,10 @@
 #include "match/A/ctx_A.h"
 #include "include/shared/path_body.h"
 extern unsigned g1_80478934, g2_8047892c;
-extern unsigned char Path_GetLadderStartNode(struct PathBody *, int, int, int *);
-extern void Path_CollectNearNodes(int, int, short, int, unsigned *, unsigned *, int);
-extern int Path_FindReachableStartNode(struct PathBody *, int, int, int, float, short);
-int fn_8008afe8(struct PathBody *a, int b, int c, int d, short e, float x) {
+extern unsigned char Path_GetLadderStartNode(struct PathBody *, void *, void *, int *);
+extern void Path_CollectNearNodes(void *, void *, short, int, unsigned *, unsigned *, int);
+extern int Path_FindReachableStartNode(struct PathBody *, void *, void *, void *, float, short);
+int fn_8008afe8(struct PathBody *a, void *b, void *c, void *d, short e, float x) {
     int out;
     int k;
     if (Path_GetLadderStartNode(a, b, c, &out)) return out;

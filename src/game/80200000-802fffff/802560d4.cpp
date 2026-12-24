@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 extern char D_80361bf8[];
-extern "C" int TextManager_GetText(void *, int, int);
+extern "C" void *TextManager_GetText(void *, int, int);
 struct X_8033d900 {
     virtual void d0();
     virtual void d1();
@@ -11,7 +11,7 @@ struct X_8033d900 {
     virtual void d3();
     virtual void s4();
     virtual void s5();
-    int f4, f8, fc, f10;
+    void *f4; void *f8; void *fc; int f10;
     X_8033d900(int e, int a, int b, int c);
 };
 X_8033d900::X_8033d900(int e, int a, int b, int c) {

@@ -92,7 +92,7 @@ typedef struct TextureEntry { char p0[4]; char *name; char p8[0x14]; } TextureEn
 typedef struct EffectLoader { char p0[0x14]; TextureEntry *textures; unsigned texture_count; } EffectLoader;
 extern int sscanf(const char *, const char *, ...);
 extern int stricmp(const char *, const char *);
-extern int Parser_AddTexture(EffectLoader *, char *);
+extern void *Parser_AddTexture(EffectLoader *, char *);
 extern void sink(const char *);
 void strpad_fn(void) {
     sink("PIXEL_FORMAT_555 "); /* 0x0 */
@@ -203,7 +203,7 @@ void strpad_fn(void) {
     sink("random_emissions"); /* 0x6f5 */
     sink("synchronised_emissions"); /* 0x706 */
 }
-void Parser_ReadParticle(EffectLoader *loader, char *line, ParticleDef *particle, int *out) {
+void Parser_ReadParticle(EffectLoader *loader, char *line, ParticleDef *particle, void **out) {
     char name[256];
     char key[4096];
     int length;

@@ -8,10 +8,10 @@ typedef struct S80208b48 {
     char *x8;
     char *xc;
 } S80208b48;
-void fn_80208efc(int);
+void fn_80208efc(void *);
 void fn_80208b48(S80208b48 *p) {
     u8 i; u8 j;
-    for (i = 0; i < p->x5; i++) fn_80208efc(((int *)p->xc)[i]);
+    for (i = 0; i < p->x5; i++) fn_80208efc(((void **)p->xc)[i]);
     for (j = 0; j < p->x4; j++) ((char **)p->xc)[j] = p->x8 + j * 0x1308;
     p->x5 = 0;
 }

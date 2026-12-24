@@ -10,5 +10,5 @@ struct F : Entity { virtual ~F() {} };
 struct N_803240f0 : F { virtual void f0C(); /* 0x8014930c */ virtual ~N_803240f0(); };
 struct S { char pad[0x753]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
 extern S D_80448BC0;
-extern int sda13_m6ee8;
+extern void *sda13_m6ee8;
 N_803240f0::~N_803240f0() { sda13_m6ee8 = 0; D_80448BC0.a1 = 0; }

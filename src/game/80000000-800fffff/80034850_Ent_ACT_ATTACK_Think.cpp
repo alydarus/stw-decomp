@@ -26,7 +26,7 @@ extern "C" {
 void CombatManager_SetTarget(CombatManager *, int, int, int);
 void Activities_StartCombatReady(Bits8 *);
 void Entity_trigger_self(O *);
-void Character_SetOrder(Character *, int, int);
+void Character_SetOrder(Character *, void *, int);
 }
 static inline u8 isDead(Character *t) {
     u8 r = 0;
@@ -78,6 +78,6 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
         c = o->owner;
         if (o->squad_filter) c->flags239.b3 = 1;
         Entity_trigger_self(o);
-        if (!o->f1c.b1 && ((void *)c->order_cur) == o) Character_SetOrder(c, (int)c->order_default, 1);
+        if (!o->f1c.b1 && ((void *)c->order_cur) == o) Character_SetOrder(c, c->order_default, 1);
     }
 }

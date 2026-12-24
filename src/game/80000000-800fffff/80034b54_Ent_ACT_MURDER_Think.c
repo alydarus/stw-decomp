@@ -10,10 +10,10 @@
 typedef unsigned char u8;
 typedef short s16;
 typedef struct { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; u8 death_on_ground; } O;
-extern void Character_ApplyDamage(Character *, int, int, int);
-extern void fn_80021034(struct Bits8 *, int, int);
-extern void fn_80020d5c(struct Bits8 *, int, int, int);
-extern void Activities_StartDeathStanding_v1(struct Bits8 *, int, int *);
+extern void Character_ApplyDamage(Character *, int, void *, int);
+extern void fn_80021034(struct Bits8 *, void *, int);
+extern void fn_80020d5c(struct Bits8 *, void *, int, int);
+extern void Activities_StartDeathStanding_v1(struct Bits8 *, void *, int *);
 static inline void setb(Character *e) {
     e->activity.data.flags.half.f1 = 1;
     e->activity.data.flags.half.f4 = 1;

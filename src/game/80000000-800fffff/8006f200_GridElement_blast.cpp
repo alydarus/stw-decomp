@@ -133,7 +133,7 @@ struct Thing {
     virtual void v134();
     virtual void v138();
     virtual void v13c();
-    virtual void TakeHit(u32 damage, int by);
+    virtual void TakeHit(u32 damage, void *by);
     virtual void v144();
     virtual void v148();
     virtual void v14c();
@@ -155,11 +155,11 @@ struct World {
     u32 firstEnd;
 };
 extern "C" {
-void fn_8022aed8__3ObjFP9Characterf(void *, int, float);
-void GridElement_blast(World *w, const Vec4 *centre, int by, float radius, float strength);
+void fn_8022aed8__3ObjFP9Characterf(void *, void *, float);
+void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, float strength);
 }
 /* a blast: everything within the radius is hit, less so further out */
-void GridElement_blast(World *w, const Vec4 *centre, int by, float radius, float strength) {
+void GridElement_blast(World *w, const Vec4 *centre, void *by, float radius, float strength) {
     u32 end, i;
     Thing *thing;
     u32 j;

@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 typedef struct S8022af08 {
     char p0[0x8c];
-    s32 x8c;
+    void *x8c;
 } S8022af08;
-M2C_UNK fn_80061350(s32);
+M2C_UNK fn_80061350(void *);
 
 void fn_8022af08(S8022af08 *arg0) {
     fn_80061350(arg0->x8c);

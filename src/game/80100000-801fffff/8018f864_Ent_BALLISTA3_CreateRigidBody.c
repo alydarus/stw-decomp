@@ -15,7 +15,7 @@ typedef struct {
 } Ballista3;
 
 extern char D_8038D280[];
-int RigidBodies_Create(void *, int, const char *, int, int, void *, int);
+int RigidBodies_Create(void *, int, const char *, int, void *, void *, void *);
 
 void Ent_BALLISTA3_CreateRigidBody(Ballista3 *ballista) {
     if (ballista->hasRigidBody) {

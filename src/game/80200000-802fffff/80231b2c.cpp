@@ -40,7 +40,7 @@ struct SB { char b14[4]; };
 struct S : SA, SB {
     f32 x18, x1c, x20; char p24[4]; f32 x28; int x2c; char *x30; int x34; char *x38;
     int x3c; u32 x40; int x44, x48, x4c, x50, x54; u8 x58; char p59[3]; int x5c; char p60[4];
-    u8 x64; char p65[3]; int x68; u8 x6c; char p6d[3]; int x70; int x74; u32 x78; int x7c, x80, x84, x88, x8c;
+    u8 x64; char p65[3]; int x68; u8 x6c; char p6d[3]; int x70; int x74; u32 x78; void *x7c; void *x80; void *x84; void *x88; int x8c;
     u8 x90; char p91[3]; int x94; char p98[4]; u8 *x9c; char pa0[4]; u8 *xa4;
 };
 extern "C" {
@@ -50,8 +50,8 @@ extern R *sda_m70d8;
 double cos(double);
 double sin(double);
 int strcmp(const char *, const char *);
-int EntityManager_get_entity_mapped(void *, int);
-int RigidBodies_Create(void *, int, char *, int, SB *, int, M44 *);
+void *EntityManager_get_entity_mapped(void *, int);
+int RigidBodies_Create(void *, int, char *, int, SB *, void *, M44 *);
 void fn_8003c820(u8 **, u32, const char *);
 }
 static inline void tr(S *o, M44 *m) {

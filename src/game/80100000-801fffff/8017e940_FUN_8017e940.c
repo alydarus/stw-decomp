@@ -1,17 +1,17 @@
 /* FUN_8017e940 @ 8017e940  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), (0, 0), 'bitf']) - worker B */
 #include "match/ctx.h"
 /* releases the voice held at +0: stops it (80266ae0) when 802668d4/802668e8 report it still playing the id at +0x10 */
-typedef struct Voice { s32 x0; f32 x4; } Voice;
+typedef struct Voice { void *x0; f32 x4; } Voice;
 typedef struct VoiceSlot {
     Voice *voice;
     u8 x4;
     u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
     u8 x6[0x10 - 6];
-    s32 x10;
+    void *x10;
 } VoiceSlot;
 u8 fn_802668d4();
-u8 fn_802668e8(s32, s32);
-void fn_80266ae0(s32);
+u8 fn_802668e8(void *, void *);
+void fn_80266ae0(void *);
 void fn_8017e940(VoiceSlot *arg0) {
     Voice *temp_r3;
     Voice *temp_r3_2;

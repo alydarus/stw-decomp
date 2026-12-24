@@ -7,8 +7,8 @@ typedef struct Item_8020f0a8 {
     int x8;
     int xc;
 } Item_8020f0a8;
-extern int sda13_m6a54;
-void SpriteEffectsManager_RemoveEffect(int, int *);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_RemoveEffect(void *, int *);
 void fn_8020f0a8(PtrPool *p) {
     Item_8020f0a8 *e; int z = 0; int i;
     for (i = z; i < p->count; i++) {

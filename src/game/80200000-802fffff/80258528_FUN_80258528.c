@@ -11,8 +11,8 @@ typedef struct S80258528 {
     s32 xf4;
     s32 xf8;
 } S80258528;
-extern s32 sda13_m69c0;
-s32 fn_80263920(s32, M2C_UNK, s32);
+extern char *sda13_m69c0;
+s32 fn_80263920(void *, M2C_UNK, s32);
 void fn_80258528(S80258528 *arg0) {
     s32 temp_r4;
     s32 temp_r4_2;

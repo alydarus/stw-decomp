@@ -9,9 +9,9 @@ typedef struct V4 { f32 x, y, z, w; } V4;
    80280ff4 releases its handle x24 */
 typedef struct E { V4 x0; V4 x10; int x20; int x24; f32 x28; f32 x2c; void *x30; int x34; } E;
 typedef struct S { int cap; int n; E *items; E **arr; } S;
-extern int sda13_m6a54;
-u8 SpriteEffectsManager_IsValidHandle(int, int);
-void SpriteEffectsManager_StopEffect(int, int *, int);
+extern void *sda13_m6a54;
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
 void fn_80281200(void);

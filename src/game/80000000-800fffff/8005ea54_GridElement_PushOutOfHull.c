@@ -4,9 +4,9 @@ typedef unsigned char u8;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x10]; V4 *h; } R;
 extern float sda2_m72b8;
-extern u8 HullSet_PushOut(void *, V4 *, R *, int, int, float);
+extern u8 HullSet_PushOut(void *, V4 *, R *, int, void *, float);
 extern void Plane_PushPointOutFlat(V4 *, V4 *, V4 *, float);
-int GridElement_PushOutOfHull(void *o, V4 *a, V4 *out, int k, float f1, float y) {
+int GridElement_PushOutOfHull(void *o, V4 *a, V4 *out, void *k, float f1, float y) {
     V4 q;
     V4 t;
     R r;

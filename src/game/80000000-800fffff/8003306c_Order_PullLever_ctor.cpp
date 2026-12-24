@@ -1,4 +1,4 @@
-/* 8003306c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15Order_PullLeverFPC2V4fi */
+/* 8003306c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15Order_PullLeverFPC2V4fPv */
 //CPP
 #include "match/ctx.h"
 
@@ -12,7 +12,7 @@ typedef unsigned int u32;
 #define D10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };
-struct R { float x, y, z, w; int x10; float x14; short x18, x1a; int x1c; };
+struct R { float x, y, z, w; void *x10; float x14; short x18, x1a; int x1c; };
 static inline void Above(V4 *d, V4 *p, float h) { d->x = p->x; d->y = p->y; d->z = p->z; d->w = p->w; d->y += h; }
 extern char *sda_m7538;
 extern "C" u8 HullSet_FindContaining(char *, V4 *, R *, int, float);
@@ -22,7 +22,7 @@ static inline void CellOf(float x, float z, u32 *ix, u32 *iz) {
     *ix = (u32)(int)(320.0f + x) >> 4;
     *iz = (u32)(int)(320.0f + z) >> 4;
 }
-extern "C" void Plane_PushPointOutFlat(int, V4 *, const V4 *, float);
+extern "C" void Plane_PushPointOutFlat(void *, V4 *, const V4 *, float);
 struct A {
     A() {}
     D10(a) D10(b) D10(c)
@@ -48,11 +48,11 @@ struct Order_803145bc : C {
     virtual ~Order_803145bc(); virtual void f94();
 };
 struct Order_PullLever : Order_803145bc {
-    V4 x54; V4 x64; char p74[0x84 - 0x74]; float x84; int x88;
-    Order_PullLever(const V4 *p, float f, int k);
+    V4 x54; V4 x64; char p74[0x84 - 0x74]; float x84; void *x88;
+    Order_PullLever(const V4 *p, float f, void *k);
     virtual ~Order_PullLever(); virtual void f94();
 };
-Order_PullLever::Order_PullLever(const V4 *p, float f, int k) {
+Order_PullLever::Order_PullLever(const V4 *p, float f, void *k) {
     x84 = f;
     x54 = *p;
     x88 = k;

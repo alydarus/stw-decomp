@@ -15,7 +15,7 @@ struct RangedHelper;
 struct Ent_KILLZONE;
 struct Ent_ACT_KILLZONE { char p0[0x20]; Character *owner; char p24[0x34]; void *killzone_id; char p5c[0x24]; Ent_KILLZONE *killzone; };
 extern "C" void Ent_KILLZONE_remove_owner(Ent_KILLZONE *, Character *);    /* takes the character off the list */
-extern "C" void fn_8012bf18(RangedHelper *, int);
+extern "C" void fn_8012bf18(RangedHelper *, void *);
 extern "C" void Ent_ACT_KILLZONE_OnLeave(Ent_ACT_KILLZONE *o) {
     if (o->killzone_id) Ent_KILLZONE_remove_owner(o->killzone, o->owner);
     CombatManager *combat_mgr = o->owner->combat_mgr;

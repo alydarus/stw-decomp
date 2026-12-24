@@ -7,4 +7,4 @@ extern char D_80448BC0[];
 extern char D_803A871C[];
 extern u8 sda13_m6cbd;
 //@ 80100574 idx_get
-s32 fn_80100574(s32 *a, s32 i) { return (a + i)[3]; }
+void *fn_80100574(void **a, s32 i) { return (a + i)[3]; }

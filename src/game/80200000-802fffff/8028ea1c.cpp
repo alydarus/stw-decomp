@@ -8,7 +8,7 @@ struct Str { char d[0x10]; };
 struct X { char pad[0x14]; Info info; Str s; void set(const Info &i); };
 extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
-extern "C" void Sound_BuildEffectList(char *, Str *, int);
+extern "C" void Sound_BuildEffectList(char *, Str *, void *);
 extern "C" void fn_8015f5c4(Str *, char *);
 void X::set(const Info &i) {
     info = i;

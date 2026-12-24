@@ -5,16 +5,16 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 extern u8 Path_Update(char *, int *, float);
-extern void Activities_StartStandAirborne(Bits8 *, int);
+extern void Activities_StartStandAirborne(Bits8 *, void *);
 extern void Character_UpdateOrStartMove(Character *, int, int *, int, float);
-extern void Path_SetGoal(char *, int, int);
+extern void Path_SetGoal(char *, void *, int);
 extern void Character_ClearStuckTimers(Character *);
 static inline u8 chk(Character *e) {
     u8 r = 0;
     if (e->path.flags76.b4 || e->path.flags76.b3) r = 1;
     return r;
 }
-int fn_800ed0f0(void *self, Character *e, int a, int b, float f) {
+int fn_800ed0f0(void *self, Character *e, void *a, int b, float f) {
     int res = 0;
     int t[6];
     if (e->path.has_goal) {

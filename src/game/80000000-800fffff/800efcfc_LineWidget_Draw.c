@@ -13,7 +13,7 @@ typedef struct
 typedef struct 
 {
   char p[0xc];
-  int slots;
+  char *slots;
 } L2;
 typedef struct 
 {

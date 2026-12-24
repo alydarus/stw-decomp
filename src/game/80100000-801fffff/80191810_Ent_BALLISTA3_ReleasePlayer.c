@@ -7,9 +7,9 @@ typedef struct {
     void *attachedPlayer;
 } Ballista3;
 
-extern s32 sda13_m7504;
+extern char *sda13_m7504;
 u8 fn_80066434(Ballista3 *);
-void Clear__8MessagesFi(s32, int);
+void Clear__8MessagesFi(void *, int);
 
 void Ent_BALLISTA3_ReleasePlayer(Ballista3 *ballista) {
     if (!fn_80066434(ballista) && ballista->attachedPlayer) {

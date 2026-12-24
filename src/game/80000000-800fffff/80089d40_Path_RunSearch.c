@@ -5,8 +5,8 @@ extern signed char sda13_m732e;
 extern unsigned char sda13_m732f;
 extern const float sda2_m6d84;
 int Path_StepSearch(PathBody *, int *);
-void Path_Restart(PathBody *, int, V3 *);
-unsigned char Path_FindEndNodes(PathBody *, int *, int, short, float);
+void Path_Restart(PathBody *, void *, V3 *);
+unsigned char Path_FindEndNodes(PathBody *, int *, void *, short, float);
 void SetActive__4PathFb(PathBody *, int);
 unsigned char Path_SkipReachablePoint(PathBody *, int *);
 short Path_FindArea(PathBody *, V3 *);
@@ -21,7 +21,7 @@ static inline unsigned char inbox(PathBody *o, V3 *p)
     return 1;
 }
 
-void Path_RunSearch(PathBody *o, int n, int a, V3 *p, int s, int id, float f)
+void Path_RunSearch(PathBody *o, int n, void *a, V3 *p, int s, int id, float f)
 {
     int r;
     if (o->flags76.b0 || !inbox(o, p)) {

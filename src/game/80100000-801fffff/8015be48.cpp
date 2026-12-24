@@ -5,11 +5,11 @@
 
 typedef unsigned char u8;
 struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void f1c(); virtual void s6(); virtual u8 f24(); };
-struct O { W *w; unsigned int x4; };
+struct O { W *w; void *x4; };
 extern "C" u8 sda_m6cbd;
 extern "C" void *sda_m6d8c;
 extern "C" float D_803a9268[];
-extern "C" unsigned int D_803a910c[];
+extern "C" void *D_803a910c[];
 extern "C" float D_803a90bc[];
 extern "C" float sda2_m5cb0;
 extern "C" void fn_8017e940(void *);

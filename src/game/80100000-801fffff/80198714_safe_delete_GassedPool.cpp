@@ -3,8 +3,8 @@
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 extern char __dt__16SpriteStoreGroupFv[];
-extern "C" void __destroy_new_array(int, void *);
-struct Inner { int a, b; unsigned h; ~Inner() { if (h != 0) { __destroy_new_array(h, __dt__16SpriteStoreGroupFv); h = 0; } } };
+extern "C" void __destroy_new_array(void *, void *);
+struct Inner { int a, b; void *h; ~Inner() { if (h != 0) { __destroy_new_array(h, __dt__16SpriteStoreGroupFv); h = 0; } } };
 struct Sub { Inner i; ~Sub() {} };
 struct V { virtual void f(); };
 struct T_8033d6dc : V { int pad[4]; Sub m; ~T_8033d6dc() {} virtual void f(); /* 0x8024a0a8 */ };

@@ -29,7 +29,7 @@ static inline M44 *bone(Skeleton *t, const Character *a, int v) {
     if (k >= t->x4) k = t->x624[0];
     return &a->anim.bone_matrices[k];
 }
-void fn_802220e0(int unused, Character *p, Character *a) {
+void fn_802220e0(void *unused, Character *p, Character *a) {
     V4 out[4];
     V4 m;
     f32 w; /* never set; the DOL stores f6, which nothing writes (0x802222f0 stfs f6 0x24(r1)) */

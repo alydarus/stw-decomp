@@ -5,7 +5,7 @@ typedef struct { char p[0x20]; void *x20; int x24; unsigned x28; u8 b2c; char p2
 extern int sda_m7d28;
 extern float sda_m8000;
 extern float sda2_m4cd8;
-extern void Sound_BuildEffectList(void *, void *, int);
+extern void Sound_BuildEffectList(void *, void *, void *);
 extern void fn_8015f5c4(void *, void *);
 extern unsigned strlen(void *);
 extern unsigned __cvt_fp2unsigned(float);

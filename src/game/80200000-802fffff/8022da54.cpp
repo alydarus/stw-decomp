@@ -9,7 +9,7 @@ struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void
 struct D { char p[0x40]; };
 struct O { char p[0x44]; int x44; char p48[4]; int x4c; char p50[0x60 - 0x50]; R *x60[4]; };
 extern "C" D D_803c8678;
-extern "C" void Character_ApplyDamage(R *, int, int, int);
+extern "C" void Character_ApplyDamage(R *, int, void *, int);
 extern "C" void Burns_Restart(D *, R *);
 extern "C" void Character_RumbleShort(R *);
 extern "C" void Character_Gib(Character *, Character *);

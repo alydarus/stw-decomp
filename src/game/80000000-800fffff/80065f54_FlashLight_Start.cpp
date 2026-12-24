@@ -7,8 +7,8 @@ struct S21 { V4 v; float range_sq; char p[0x24 - 0x14]; unsigned char active; ch
 extern "C" void *sda13_m7538;
 extern "C" void Grid_GetCellsInRadius(void *, const V4 *, float, float *, int, int *);
 extern "C" void fn_8020bc78(int, const V4 *);
-extern "C" void fn_8020c104(int, int, float);
-extern "C" void FlashLight_Start(S21 *s, const V4 &v, int a, unsigned char c, float f, float g) {
+extern "C" void fn_8020c104(int, void *, float);
+extern "C" void FlashLight_Start(S21 *s, const V4 &v, void *a, unsigned char c, float f, float g) {
     if (s->active == 0 || c > s->priority) {
         s->priority = c;
         s->time_left = g;

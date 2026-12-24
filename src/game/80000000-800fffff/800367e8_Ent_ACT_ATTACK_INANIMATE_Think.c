@@ -21,7 +21,7 @@ typedef struct {
 } S;
 extern u8 Ent_ACT_ATTACK_INANIMATE_PickTarget(S *);
 extern void Entity_trigger_self(S *);
-extern void Character_SetOrder(Character *, int, int);
+extern void Character_SetOrder(Character *, void *, int);
 extern u8 fn_8022f76c(Q *);
 extern void fn_8001e9c0(ActivityData *, int, int);
 extern u8 fn_8022f000(Q *, V3 *, float *, void *);
@@ -39,7 +39,7 @@ static inline void fin(S *s) {
     Entity_trigger_self(s);
     if (s->b1c_40) return;
     if (((void *)e->order_cur) != s) return;
-    Character_SetOrder(e, (int)e->order_default, 1);
+    Character_SetOrder(e, e->order_default, 1);
 }
 static inline void mk(v, x, y, z) V3 *v; float x, y, z; { v->x = x; v->y = y; v->z = z; }
 static inline float fs(float a) { return cos(a); }

@@ -7,7 +7,7 @@ M2C_UNK fn_80268a34();
 M2C_UNK fn_80268a48();
 M2C_UNK AIInit(M2C_UNK);
 s32 ARAlloc(s32);
-M2C_UNK ARInit(M2C_UNK, M2C_UNK);
+M2C_UNK ARInit(void *, M2C_UNK);
 s32 ARGetBaseAddress();
 s32 ARGetSize();
 M2C_UNK ARQInit();
@@ -18,7 +18,7 @@ void fn_802688c0(void) {
     s32 temp_r31_2;
     s32 temp_r3;
 
-    ARInit(((s32)D_8033E300), 4);
+    ARInit((D_8033E300), 4);
     temp_r31 = ARGetSize();
     temp_r31_2 = temp_r31 - ARGetBaseAddress();
     temp_r3 = ARAlloc(temp_r31_2);

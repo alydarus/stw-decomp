@@ -78,7 +78,7 @@ extern "C" char *c_str__10UNI_STRINGFv(T *);
 extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void __construct_array(void *, char *, char *, int, int);
-extern "C" void PageArray_Alloc(void *, int, int);
+extern "C" void PageArray_Alloc(void *, int, void *);
 extern "C" void SpriteManager_NewKeySetOfKind(char *, char *, int);
 /* loads the pages of the font */
 static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) SpriteManager_NewKeySetOfKind(D_8038b774, p->pages + i * 8, p->textureId); }

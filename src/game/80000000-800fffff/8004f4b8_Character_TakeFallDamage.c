@@ -49,7 +49,7 @@ short health_hp;
     char p31c[0x34c - 0x31c];
 int health_mode;
     char p350[0x544 - 0x350];
-int order_next;
+void *order_next;
     char p548[0x5d0 - 0x548];
 u8 a5d0 : 1, b5d0 : 1, c5d0 : 1, d5d0 : 1, e5d0 : 4;
     char p5d1[0x5e4 - 0x5d1];
@@ -61,9 +61,9 @@ extern const f32 sda2_m79b8;
 extern f32 sda_m7774, sda_m7778;
 u8 Character_TakeSimpleDamage(O *, int, E *);
 void fn_8015e46c(O *, int, int);
-void Character_ApplyDamage(O *, int, int, int);
+void Character_ApplyDamage(O *, int, void *, int);
 void Character_SpawnGibs(O *);
-void fn_80206810(int);
+void fn_80206810(void *);
 static inline void die(O *o, int n, int max) {
     if (n >= max && max != 0 && o) {
         switch (o->surface_type) {

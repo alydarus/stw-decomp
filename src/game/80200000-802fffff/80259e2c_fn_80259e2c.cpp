@@ -28,7 +28,7 @@ extern f32 D_80360434[];
 extern char D_803c8678[];
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-void Light__5BurnsFP9Charactersfi(void *, Character *, s16, f32, Character *);
+void Light__5BurnsFP9CharactersfPv(void *, Character *, s16, f32, Character *);
 void Character_AddDeathDrop(Character *, int, u32);
 }
 
@@ -62,7 +62,7 @@ extern "C" void go__10D_8033dfa4Fv(Task *task)
     task->done = 0;
     task->until = D_80360434[0] + 3.0f;
     task->armed = 1;
-    Light__5BurnsFP9Charactersfi(D_803c8678, task->base.owner, -1, 10.0f, 0);
+    Light__5BurnsFP9CharactersfPv(D_803c8678, task->base.owner, -1, 10.0f, 0);
     task->base.owner->flags236.b2 = 1;
     task->base.owner->flags236.b5 = 1;
     Character_AddDeathDrop(task->base.owner, 0x22, 10);

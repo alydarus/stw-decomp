@@ -24,7 +24,7 @@ struct Counter {
     Character *owner;
     void *navigator;
     char pad34[0x3c - 0x34];
-    int target;
+    void *target;
     char pad40[0x44 - 0x40];
     f32 until;
     f32 cooldown;
@@ -38,7 +38,7 @@ extern int sda_m6630;
 u8 fn_8012a358(void *navigator);
 int Rng_int(int *seed, int range);
 f32 Rng_float(int *seed);
-void Activities_StartDodge(ActivitySlot *activity, int choice, int arg3, int arg4, int arg5);
+void Activities_StartDodge(ActivitySlot *activity, int choice, void *arg3, int arg4, int arg5);
 }
 
 static inline u8 test_24c_60(Character *f) {

@@ -20,7 +20,7 @@ static inline f32 Dot(Character *t, Character *owner) {
     f32 dz1 = z - owner->pos.z, dz2 = z - t->prev_pos.z;
     return dx1 * dx2 + dy1 * dy2 + dz1 * dz2;
 }
-u8 Test__6ChargeFP6Targetif(Charge *charge, Character *t, Character *wanted, f32 dist2) {
+u8 Test__6ChargeFP6TargetPvf(Charge *charge, Character *t, Character *wanted, f32 dist2) {
     u8 r;
     f32 reach2;
     if (t->char_type == CT_THE_SPARTAN && charge->next_hit_time >= D_80360434.now) return 0;

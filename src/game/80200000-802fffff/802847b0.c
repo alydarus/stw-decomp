@@ -1,10 +1,10 @@
 /* 802847b0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_802847b0 */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-typedef struct { u32 w0; f32 f4; u8 flag; } Rec;
+typedef struct { void *w0; f32 f4; u8 flag; } Rec;
 extern Rec D_80454c0c[];
 typedef struct { ActivityData base; u8 n; } O;
-u32 fn_802847b0(O *o, f32 f) {
+void *fn_802847b0(O *o, f32 f) {
     u8 i;
     for (i = 0; i < o->n; i++) {
         if (!D_80454c0c[i].flag) {

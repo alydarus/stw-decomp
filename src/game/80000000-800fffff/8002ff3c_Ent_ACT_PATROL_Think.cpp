@@ -88,14 +88,14 @@ extern "C" u8 StepToPoint__4WalkFP2V3fbii(int *, V4 *, f32, int, int, int);
 extern "C" void fn_800ed2ec(int *, Character *, O *, O *);
 extern "C" void Character_StartIdle(Character *, int);
 extern "C" void Entity_trigger_self(Order *);
-extern "C" void Character_SetOrder(Character *, int, int);
-extern "C" u8 attacker_in_front_of(Character *, int, f32);
-extern "C" void Character_notify_ai_of_hit(Character *, int, int);
+extern "C" void Character_SetOrder(Character *, void *, int);
+extern "C" u8 attacker_in_front_of(Character *, void *, f32);
+extern "C" void Character_notify_ai_of_hit(Character *, void *, int);
 static inline u8 chk(Character *g)
 {
     if (g->enemy_count == 0) return 0;
     if (*g->enemy_dist2.items < sda2_m7c78) return 1;
-    return attacker_in_front_of(g, *((int *)g->enemies.items), sda2_m7c70);
+    return attacker_in_front_of(g, *((void **)g->enemies.items), sda2_m7c70);
 }
 extern "C" void Ent_ACT_PATROL_Think(Order *s)
 {
@@ -173,12 +173,12 @@ extern "C" void Ent_ACT_PATROL_Think(Order *s)
         h = s->owner;
         if (s->squad_filter != 0) h->flags239.b3 = 1;
         Entity_trigger_self(s);
-        if (!s->b1c.b1 && h->order_cur == s) Character_SetOrder(h, (int)h->order_default, 1);
+        if (!s->b1c.b1 && h->order_cur == s) Character_SetOrder(h, h->order_default, 1);
     } else if (s->b74) {
         g = s->owner;
         if (g->enemy_count != 0) {
-            if (*g->enemy_dist2.items < sda2_m7c78 || attacker_in_front_of(g, *((int *)g->enemies.items), sda2_m7c70))
-                Character_notify_ai_of_hit(s->owner, *((int *)s->owner->enemies.items), 0);
+            if (*g->enemy_dist2.items < sda2_m7c78 || attacker_in_front_of(g, *((void **)g->enemies.items), sda2_m7c70))
+                Character_notify_ai_of_hit(s->owner, *((void **)s->owner->enemies.items), 0);
         }
     }
 }

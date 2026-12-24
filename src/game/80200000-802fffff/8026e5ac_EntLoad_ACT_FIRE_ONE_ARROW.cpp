@@ -40,7 +40,7 @@ struct D_80331348 : Order_803145bc { char pad[0x58]; D_80331348() : Order_803145
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void EntityZone_add_entity(int, void *);
+extern "C" void EntityZone_add_entity(void *, void *);
 extern "C" void EntLoad_ACT_FIRE_ONE_ARROW_helper1(void *, int);
 extern "C" void fn_8002ecd4(void *, char *, char *);
 struct Record {
@@ -59,7 +59,7 @@ extern "C" D_80331348 *fn_8026e5ac(EntityManager *self, Record **argp) {
     Record *s = *argp;
     D_80331348 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80331348;
     EntLoad_ACT_FIRE_ONE_ARROW_helper1(o, s->x70);
-    EntityZone_add_entity((int)self->xc[s->x38], o);
+    EntityZone_add_entity(self->xc[s->x38], o);
     fn_8002ecd4(o, s->x40, s->x58);
     return o;
 }

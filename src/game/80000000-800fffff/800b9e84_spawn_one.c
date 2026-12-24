@@ -9,8 +9,8 @@ struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Su
 extern char gRng[8];
 extern struct Cfg gCfg;
 extern float Rng_float(void *);
-extern void DustParticle_Init(void *, int, struct V3 *, struct Cfg *, struct Sub *);
-void fn_800b9e84(struct Obj *o, int arg) {
+extern void DustParticle_Init(void *, void *, struct V3 *, struct Cfg *, struct Sub *);
+void fn_800b9e84(struct Obj *o, void *arg) {
     struct V3 v;
     float a, b, c, d, e;
     a = Rng_float(gRng);

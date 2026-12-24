@@ -5,12 +5,12 @@
 typedef unsigned char u8;
 typedef struct { u8 pad[0x1c]; Bits8 b1c; u8 pad1[0x20 - 0x1d]; Character *p20; u8 pad2[0x50 - 0x24]; void *p50; } T;
 void Entity_trigger_self(T *);
-void Character_SetOrder(Character *, int, int);
+void Character_SetOrder(Character *, void *, int);
 void fn_8002ebcc(T *t) {
     Character *o;
     t->b1c.b1 = 0;
     o = t->p20;
     if (t->p50) t->p20->flags239.b3 = 1;
     Entity_trigger_self(t);
-    if (!t->b1c.b1) { if (((void *)o->order_cur) == t) Character_SetOrder(o, (int)o->order_default, 1); }
+    if (!t->b1c.b1) { if (((void *)o->order_cur) == t) Character_SetOrder(o, o->order_default, 1); }
 }

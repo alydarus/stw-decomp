@@ -3,7 +3,7 @@
 #define SHARED_PATH_BODY_H
 #include "include/shared/types.h"
 typedef struct PathBody {
-    int x0;
+    void *x0;                       /* 0x00 queue of the search (80084eb0) */
     int x4;
     int x8;
     s16 waypoints[26];              /* 0x0c length not proven */

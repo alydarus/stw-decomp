@@ -9,7 +9,7 @@ typedef unsigned int u32;
 extern struct { char p[0x2d20]; u32 x2d20; } D_803c2e54;
 extern char D_8035b330[];
 extern void EntityManager_throw_pickup(void *, Character *, void *, int, u32, int, int);
-extern void EntityManager_spawn_pickup(void *, Character *, void *, int, u32, int, int, int, int);
+extern void EntityManager_spawn_pickup(void *, Character *, void *, int, u32, void *, int, int, void *);
 void Character_AddDeathDrop(Character *t, int v, u32 arg) {
     u8 cur;
     u8 free = 4;

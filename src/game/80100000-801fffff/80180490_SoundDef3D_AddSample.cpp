@@ -16,13 +16,13 @@ extern char D_8032e2b0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8032e2b0, "GC_HW2_Release_Prefix.h", 51, 4); }
 struct SampleNode {
-    int sample;
+    void *sample;
     SampleNode *prev, *next;
-    SampleNode(int s, SampleNode *p) : sample(s), prev(p), next(0) {}
+    SampleNode(void *s, SampleNode *p) : sample(s), prev(p), next(0) {}
 };
 struct SampleList {
     SampleNode *first, *last;
-    void Add(int sample) {
+    void Add(void *sample) {
         if (last) {
             SampleNode *n = new SampleNode(sample, last);
             last->next = n;
@@ -39,7 +39,7 @@ struct Stream_8018027c {    /* more fields follow, see 0x8018027c */
     SampleList list;
     u8 samples;
 };
-extern "C" int fn_8026549c(const char *file, int);    /* loads a sample */
+extern "C" void *fn_8026549c(const char *file, int);    /* loads a sample */
 extern "C" void SoundDef3D_AddSample(Stream_8018027c *s, const char *file, int unused1, u8 unused2) {
     if (sda_m6cbd) {
         s->list.Add(fn_8026549c(file, 1));

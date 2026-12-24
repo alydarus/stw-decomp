@@ -40,7 +40,7 @@ double atan2(double, double);
 void fn_8013e3b4(Brain *, int, float);
 float Rng_float(void *);
 void fn_8013d990(Brain *);
-void Path_MoveTo(void *, V4 *, int);
+void Path_MoveTo(void *, V4 *, void *);
 void fn_80127174(void *);
 u8 Path_Update(void *, V4 *, float);
 }
@@ -83,7 +83,7 @@ static inline void SetGoal(Mover *x, V4 *p) {
                     return;
                 }
             }
-            if (g) Path_MoveTo(&x->owner->path, p, (int)(x->target));
+            if (g) Path_MoveTo(&x->owner->path, p, (x->target));
         }
     }
 }

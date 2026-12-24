@@ -1,5 +1,5 @@
 /* FUN_800f6f70 @ 800f6f70  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_800f6f70(s32 arg0, s32 arg1) {
+char *fn_800f6f70(char *arg0, s32 arg1) {
     return arg0 + arg1;
 }

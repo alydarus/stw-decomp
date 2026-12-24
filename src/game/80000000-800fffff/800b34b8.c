@@ -17,10 +17,10 @@ extern int sda_m6630;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void Character_RumbleLong(Character *);
-extern void fn_80206810(int);
+extern void fn_80206810(void *);
 extern int fn_8021f290(char *, float *);
-extern int fn_801596c4(int, int);
-extern void fn_801806ac(unsigned int *, int);
+extern void *fn_801596c4(int, int);
+extern void fn_801806ac(unsigned int *, void *);
 extern u8 fn_80264810(Q *);
 extern void FxHandle_play(unsigned int *, float *);
 extern double atan2(double, double);
@@ -76,7 +76,7 @@ void f2__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 flag) {
         if (e->flags233.b1) {
             setanim(e, 0xc9, 0.0f, 0.0f, 0);
             s->base.owner->flags236.b0 = 1;
-            fn_80206810((int)s->base.owner->order_next);
+            fn_80206810(s->base.owner->order_next);
             return;
         }
         s->x10 = fn_8021f290(sda_m69c0 + 0x1a8, &e->pos.x);

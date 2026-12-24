@@ -24,7 +24,7 @@ struct Ent_ACT_MURDER {
     char p24[0x54 - 0x24];
     u8 death_on_ground;
 };
-extern "C" void fn_80021034(ActivityData *, int, int);
+extern "C" void fn_80021034(ActivityData *, void *, int);
 extern "C" void Ent_ACT_MURDER_vm73(Ent_ACT_MURDER *o) {
     if (o->death_on_ground) {
         Character *c = o->owner;

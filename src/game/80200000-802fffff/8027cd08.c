@@ -8,9 +8,9 @@ struct Arr2 { int pad; struct V3 *v; };
 struct Params { u8 a; u16 b; u16 c; float d; u32 e; u32 e2; float f; u8 g; float k; float l; struct Arr2 *h; struct Arr *i; };
 extern struct Params gP_80454218;
 extern struct Arr gA_80479b44;
-struct Ob { char pad[0x38]; int v38; };
+struct Ob { char pad[0x38]; void *v38; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; struct Ob **objs; };
-extern void fn_8027d060(struct Ob *, struct V4 *, void *, struct V4 *, struct Params *, int);
+extern void fn_8027d060(struct Ob *, struct V4 *, void *, struct V4 *, struct Params *, void *);
 void fn_8027cd08(struct Obj *o, const struct V4 *pos, void *p3) {
     struct Params prm;
     struct V4 b;

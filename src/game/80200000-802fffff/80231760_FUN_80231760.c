@@ -10,8 +10,8 @@ typedef struct S80231760 {
     s16 x48;
 } S80231760;
 extern char D_8035A138[];
-s16 Lighting_AddRandomColourLight(M2C_UNK, char *, f32);
-s16 Lighting_add_fixed_light(M2C_UNK, char *, char *, f32);
+s16 Lighting_AddRandomColourLight(void *, char *, f32);
+s16 Lighting_add_fixed_light(void *, char *, char *, f32);
 
 void fn_80231760(S80231760 *arg0) {
     s32 temp_r0;
@@ -19,13 +19,13 @@ void fn_80231760(S80231760 *arg0) {
     temp_r0 = arg0->x2c;
     switch (temp_r0) {
     case 0:
-        arg0->x48 = Lighting_AddRandomColourLight(((s32)D_8035A138), arg0->x14, arg0->x40);
+        arg0->x48 = Lighting_AddRandomColourLight((D_8035A138), arg0->x14, arg0->x40);
         return;
     case 1:
-        arg0->x48 = Lighting_AddRandomColourLight(((s32)D_8035A138), arg0->x14, arg0->x40);
+        arg0->x48 = Lighting_AddRandomColourLight((D_8035A138), arg0->x14, arg0->x40);
         return;
     case 2:
-        arg0->x48 = Lighting_add_fixed_light(((s32)D_8035A138), arg0->x14, arg0->x30, arg0->x40);
+        arg0->x48 = Lighting_add_fixed_light((D_8035A138), arg0->x14, arg0->x30, arg0->x40);
         return;
     }
 }

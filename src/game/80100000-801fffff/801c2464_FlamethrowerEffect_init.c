@@ -3,20 +3,20 @@
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
-typedef struct { u8 a0; char p1[3]; int a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
-typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; void *x8; void *xc; char x10[0x1c]; u8 x2c; char q2d[3]; int x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; } O;
+typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; void *x8; void *xc; char x10[0x1c]; u8 x2c; char q2d[3]; void *x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; } O;
 extern char *sda13_m7d58;
 extern char D_8032fe08[0x40];
 extern char D_80301ce0[0x200];
 extern char D_dtor[0x40];
-extern int stricmp(int, char *);
+extern int stricmp(void *, char *);
 extern void FlamethrowerEffect_init_sprites(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void ctor_fields__12FlamethrowerFiii(void *, int, char *, u8 *);
+extern void ctor_fields__12FlamethrowerFiPvPv(void *, int, char *, u8 *);
 extern void Flamethrower_ctor(void);
 extern void Flamethrower_dtor(void);
 void FlamethrowerEffect_init(O *o, int key, const Cfg *cfg) {
@@ -71,7 +71,7 @@ void FlamethrowerEffect_init(O *o, int key, const Cfg *cfg) {
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x18 at 0x801c25f8) */
         sz = j * 0xbb0;
-        ctor_fields__12FlamethrowerFiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
+        ctor_fields__12FlamethrowerFiPvPv((char *)o->x8 + sz, j, o->x10, &o->x2c);
         ((void **)o->xc)[j] = (char *)o->x8 + sz;
     }
 }

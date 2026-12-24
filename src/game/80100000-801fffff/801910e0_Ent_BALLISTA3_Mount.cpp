@@ -45,7 +45,7 @@ struct O {
     virtual int v39();
     virtual int v40();
     virtual int v41();
-    virtual int v42();
+    virtual void *v42();
     virtual int v43();
     virtual int v44();
 };

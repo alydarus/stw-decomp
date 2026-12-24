@@ -20,7 +20,7 @@ extern int sda_m6630;
 extern Character *sda_m7708;
 extern G1 D_8035b330;
 extern G2 D_803c2e54;
-int Character_GetAttackDamage(Character *, short *, short *, int);
+int Character_GetAttackDamage(Character *, short *, short *, void *);
 void Character_RumbleShort(Character *);
 unsigned int fn_802060e0(void *);
 void EntityManager_throw_pickup(void *, void *, void *, int, int, int, int);

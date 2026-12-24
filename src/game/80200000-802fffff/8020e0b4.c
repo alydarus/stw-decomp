@@ -10,8 +10,8 @@ typedef struct O {
     u8 count;
 } O;
 extern char D_1428[0x40];
-extern void fn_8020b12c(void *, int, int);
-void fn_8020e0b4(O *o, int a, int b, u8 flag) {
+extern void fn_8020b12c(void *, void *, void *);
+void fn_8020e0b4(O *o, void *a, void *b, u8 flag) {
     if (flag) fn_8020b12c(&o->level[o->count - 1], a, b);
     else fn_8020b12c(D_1428, a, b);
 }

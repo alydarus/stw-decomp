@@ -8,11 +8,11 @@ typedef short s16;
 typedef struct { char p[0xc]; float x; char p10[0xc]; float y; char p20[0xc]; float z; char p30[0x40 - 0x30]; } M;
 struct PowerState { char p[0x1a]; s16 h1a; };
 struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 b624; char p625[3]; u8 b628; };
-struct O { ActivityData base; int anim_slot; };
+struct O { ActivityData base; void *anim_slot; };
 extern char D_8032ff14[];
 extern M D_803ca968;
 extern char D_8035b330[];
-extern void EntityManager_spawn_pickup(char *, struct Character *, V4 *, int, int, int, int, int, int);
+extern void EntityManager_spawn_pickup(char *, struct Character *, V4 *, int, int, void *, int, int, void *);
 extern void PowerState_set_rage(struct PowerState *, int);
 extern void __dt__8ActivityFv(struct O *, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }

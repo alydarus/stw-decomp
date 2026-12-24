@@ -35,9 +35,9 @@ double atan2(double, double);
 double cos(double);
 double sin(double);
 float fabsf_ptr(const float *);
-void *ProjectileEmitter_LaunchAtBone(void *, V4 *, Character *, Character *, int, int, int, float);
-void *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Character *, Character *, int, int, float);
-void ProjectileEmitter_LaunchWithVelocity(void *, V4 *, Character *, V4 *, int, int);
+void *ProjectileEmitter_LaunchAtBone(void *, V4 *, Character *, Character *, int, int, void *, float);
+void *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Character *, Character *, int, void *, float);
+void ProjectileEmitter_LaunchWithVelocity(void *, V4 *, Character *, V4 *, int, void *);
 static inline M44 *Bone(Character *a, int bone) {
     u8 i;
     s8 slot;

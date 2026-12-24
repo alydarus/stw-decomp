@@ -5,13 +5,13 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern u16 Impact_ToDeathImpact(u16);
-extern void fn_80020bdc(ActivityData *, int, u16);
-extern void Activities_StartImpactAnim_v3(ActivityData *, int, u16, float);
-extern void fn_80020ddc(ActivityData *, int);
-extern void fn_80020ed4(ActivityData *, int, V3 *, int);
-extern void Activities_StartDodge(ActivityData *, int, int, int, int);
-extern void fn_800212d8(ActivityData *, int, int);
-extern void fn_80020fc4(ActivityData *, int, int);
+extern void fn_80020bdc(ActivityData *, void *, u16);
+extern void Activities_StartImpactAnim_v3(ActivityData *, void *, u16, float);
+extern void fn_80020ddc(ActivityData *, void *);
+extern void fn_80020ed4(ActivityData *, void *, V3 *, int);
+extern void Activities_StartDodge(ActivityData *, int, void *, int, int);
+extern void fn_800212d8(ActivityData *, void *, int);
+extern void fn_80020fc4(ActivityData *, void *, void *);
 extern void fn_80021348(ActivityData *);
 extern float sda2_m7914;
 extern float sda2_m7970;
@@ -24,7 +24,7 @@ extern float sda2_m790c;
 extern float sda2_m79b4;
 static inline void set3(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 static inline u16 clr(u16 v, u16 m) { return v & ~m; }
-void Character_StartImpactReactionFrom(Character *o, u16 id, int a, V3 *v, int b) {
+void Character_StartImpactReactionFrom(Character *o, u16 id, void *a, V3 *v, int b) {
     ActivityData *s;
     if (o->flags233.b1) id = Impact_ToDeathImpact(id);
     if (id == 0xf) return;

@@ -65,12 +65,12 @@ struct Random { char p[8]; };
 extern "C" {
 extern char D_803c76ec[];
 extern char D_803af484[];
-extern int sda_m7538;
+extern char *sda_m7538;
 extern Random sda_m6630;
 extern f32 sda_m7c88;
 u8 fn_80066434(Thrower *);
 void Entity_set_enabled(Thrower *, int);
-void fn_80071d2c(int, void *, int *, u8 *, int, f32);
+void fn_80071d2c(void *, void *, int *, u8 *, int, f32);
 void SejanusFireballs_LaunchAtBone(void *, void *, Thrower *, int, int, int, f32);
 void SejanusFireballs_LaunchWithVelocity(void *, void *, Thrower *, V4 *, int);
 void fn_8020468c(void *, int, void *);

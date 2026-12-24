@@ -22,7 +22,7 @@ struct Order {
     u32 squad_filter;
 };
 extern "C" {
-void Character_SetOrder(Character *, int, int);
+void Character_SetOrder(Character *, void *, int);
 void Entity_trigger_self(Order *);
 }
 /* the order ends: its owner goes on to the next one. Finish() in exact 8002f450 is the same code inlined */
@@ -31,5 +31,5 @@ extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm65(Order *o) {
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, (int)c->order_default, 1);
+    if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, c->order_default, 1);
 }

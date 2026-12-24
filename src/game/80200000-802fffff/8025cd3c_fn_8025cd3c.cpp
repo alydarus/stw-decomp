@@ -42,7 +42,7 @@ extern "C" Band *sda_m62a8;
 extern "C" char *sda_m69c0;
 extern "C" f32 D_80360434[];
 extern "C" void fn_80066840(Trail *);
-extern "C" int fn_80213198(void *, V4 *, int, int, f32, f32);
+extern "C" int fn_80213198(void *, V4 *, int, void *, f32, f32);
 
 static inline void record(Trail *t)
 {

@@ -19,17 +19,17 @@ static const char *pixelFormatName[18] = {
 inline void *operator new(size_t s) { return fn_80268b30(s, D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
 struct N {
-    int id; N *prev; N *next;
-    N(int i, N *p) : id(i), prev(p), next(0) {}
-    N(int i) : id(i), prev(0), next(0) {}
+    void *id; N *prev; N *next;
+    N(void *i, N *p) : id(i), prev(p), next(0) {}
+    N(void *i) : id(i), prev(0), next(0) {}
 };
 struct B9 { bool a : 1; };
 struct O { N *head; N *tail; u8 n; B9 f9; u8 xa; char pb; float xc; int x10; float x14, x18, x1c, x20, x24, x28; };
 extern "C" u8 sda_m6cbd;
-extern "C" int fn_8026549c(const char *, int);
+extern "C" void *fn_8026549c(const char *, int);
 extern "C" void fn_8017fb20(float xcValue, float x14Value, float x18Value, float x1cValue, float x20Value, float x24Value, float x28Value, O *o, const char *name, u8 a, int b, int u1, int u2, int c) {
     if (sda_m6cbd) {
-        int id;
+        void *id;
         o->n = 0;
         id = fn_8026549c(name, 0);
         if (o->tail) {

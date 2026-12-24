@@ -1,4 +1,4 @@
-/* 801e5bd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__6ChargeFi */
+/* 801e5bd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__6ChargeFPv */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -79,9 +79,9 @@ struct Charge {
     char p29[3];
     Character *who;
     u8 sounded;
-    u8 Test(Target *, int, float range);    /* 0x801e59d0 */
+    u8 Test(Target *, void *, float range);    /* 0x801e59d0 */
     /* true when already in range, or target i of the list is */
-    u8 InRange(u8 already, TargetList &list, int i, int how) {
+    u8 InRange(u8 already, TargetList &list, int i, void *how) {
         u8 yes = 1;
         if (!already) {
             float r = list.Range(i);
@@ -102,9 +102,9 @@ struct Charge {
             break;
         }
     }
-    u8 Update(int how);
+    u8 Update(void *how);
 };
-u8 Charge::Update(int how) {
+u8 Charge::Update(void *how) {
     u8 inRange = 0;
     if (who->flags23a.b6) on = 0;
     if (on) {

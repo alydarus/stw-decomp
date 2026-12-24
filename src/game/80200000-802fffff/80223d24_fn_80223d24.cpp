@@ -35,7 +35,7 @@ extern "C" Th *D_80339b10[3];
 
 extern "C" int fn_80211f30(char *, OwnV4 *, float);
 extern "C" void SpriteEffectsManager_StartBang(void *, OwnV4 *, int);
-extern "C" int fn_8021d4f4(char *, OwnV4 *, int, int, int, OwnV4 *);
+extern "C" int fn_8021d4f4(char *, OwnV4 *, int, int, void *, OwnV4 *);
 extern "C" int fn_80291c64(char *, const Character *, int);
 
 static inline void Set3(V3 *d, f32 x, f32 y, f32 z)
@@ -50,7 +50,7 @@ static inline void AddS(V3 *d, const V3 *a, f32 bx, f32 by, f32 bz)
     Set3(d, a->x + bx, a->y + by, a->z + bz);
 }
 
-extern "C" void fn_80223d24(int unused, const Character *p, f32 sp) {
+extern "C" void fn_80223d24(void *unused, const Character *p, f32 sp) {
     int lvl;
     OwnV4 a;
     OwnV4 *pa = &a;

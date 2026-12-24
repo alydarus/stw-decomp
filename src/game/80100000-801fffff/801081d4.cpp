@@ -234,7 +234,7 @@ extern "C" Items **fn_8011f94c(NameTable *, const String *);
 extern "C" FakeBool **fn_8011fdc0(NameTable *, const String *);
 extern "C" FakeInt **fn_80122ef8(NameTable *, const String *);
 extern "C" Label **fn_80120450(NameTable *, const String *);
-extern "C" void mk_8011fd88__FiRC10UNI_STRING(Found *, NameTable *, const String *);
+extern "C" void mk_8011fd88__FPvRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" Items *fn_8011fc1c(Found *);
 extern "C" void insert__11HT_80100984FRC10UNI_STRINGRCi(NameTable *, const String *, Widget *const *);
 extern "C" void insert__11HT_80100a5cFRC10UNI_STRINGRCi(NameTable *, const String *, Items *const *);
@@ -820,7 +820,7 @@ extern "C" unsigned char FUN_801081d4(Script *script)
         if (cnt__10StringListCFv(words) != 0) {
             if (!eq(chunkidx(words, 0), (const signed char *)"/" "/")) {
                 if (eq(chunkidx(words, 0), (const signed char *)"ITEMS")) {
-                    mk_8011fd88__FiRC10UNI_STRING(&found, &script->items, chunkidx(words, 1));
+                    mk_8011fd88__FPvRC10UNI_STRING(&found, &script->items, chunkidx(words, 1));
                     items = fn_8011fc1c(&found);
                     __dt__10UNI_STRINGFv(&found.key, -1);
                     if (fn_801067fc(words, 3) && (fn_8011fab4(&script->widgets, chunkidx(words, 2)) != 0 ||

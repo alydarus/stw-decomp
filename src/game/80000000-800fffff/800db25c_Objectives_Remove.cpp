@@ -19,12 +19,12 @@ struct IdList {
 
 struct Mgr_800db25c {
     char pad0[0x20];
-    int x20;
+    void *x20;
 };
 
 extern "C" {
 extern Mgr_800db25c *sda_m7500;
-void MenuCaption_SetText(int a, int b);
+void MenuCaption_SetText(void *a, void *b);
 }
 
 extern "C" void Objectives_Remove(IdList *l, u32 id)

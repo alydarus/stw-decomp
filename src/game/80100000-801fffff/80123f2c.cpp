@@ -3,5 +3,5 @@
 #include "match/ctx.h"
 
 struct UNI_STRING { void *p; UNI_STRING(const UNI_STRING &); ~UNI_STRING(); };
-struct P { int a; UNI_STRING s; P(int x, const UNI_STRING &t) : a(x), s(t) {} };
-P mk_80123f2c(int x, const UNI_STRING &t) { return P(x, t); }
+struct P { void *a; UNI_STRING s; P(void *x, const UNI_STRING &t) : a(x), s(t) {} };
+P mk_80123f2c(void *x, const UNI_STRING &t) { return P(x, t); }

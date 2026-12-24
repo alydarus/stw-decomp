@@ -5,9 +5,9 @@ typedef struct Item_80247450 {
     char p0[0x4];
     s32 id;    /* returned to the caller */
 } Item_80247450;
-s32 fn_802474bc(void *, s32, s32, float);
+s32 fn_802474bc(void *, void *, s32, float);
 /* sets up the next item of the pool with 802474bc; returns its id or -1 when the pool is full */
-s32 fn_80247450(PtrPool *pool, s32 arg1, s32 arg2, float sc) {
+s32 fn_80247450(PtrPool *pool, void *arg1, s32 arg2, float sc) {
     s32 n;
     n = pool->count;
     if (n < pool->cap) {

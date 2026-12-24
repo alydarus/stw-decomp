@@ -5,13 +5,13 @@
 struct V3 { float x, y, z, w; };
 struct S8 { int a, b; };
 struct C4 { int f; };
-struct O { char p[4]; float x, y, z; char p10[4]; float scale; unsigned text; int handle; };
+struct O { char p[4]; float x, y, z; char p10[4]; float scale; void *text; int handle; };
 struct TextManager { char p[0xc]; void *font; };
 struct Particles { char p0[0x3ee0]; C4 colour; };
 extern "C" TextManager D_80361bf8;
 extern "C" Particles D_8035B330;
 extern "C" unsigned short sda_m7ff4;
-extern "C" int Font_PrintText(void *, int, V3 *, S8 *, C4 *, int, int, float, float);
+extern "C" int Font_PrintText(void *, void *, V3 *, S8 *, C4 *, int, int, float, float);
 extern "C" void MenuButton_Draw(O *o, V3 *p) {
     float z = p->z, y = p->y, x = p->x;
     o->x = x;

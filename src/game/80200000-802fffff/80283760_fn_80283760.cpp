@@ -17,7 +17,7 @@
 struct Clip { char p0[0x38]; f32 x38; };
 struct T {
     ActivityData activity; char p10[0x18 - 0x10];
-    int x18;
+    void *x18;
     char p1c[0x3c - 0x1c];
     f32 x3c;
     char p40[0x48 - 0x40];
@@ -35,9 +35,9 @@ extern Voice D_8038d9e0[];
 extern char D_80455130[];
 void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
 void MatrixBlock_StartClip(AnimPlayer *p, AnimPlayer *q);
-void fn_8028509c(char *arg0, s32 arg1);
-void DropGently__7FallersFP9Character(int r3, int r4);
-int Update__7FallersFv(int r3);
+void fn_8028509c(char *arg0, void *arg1);
+void DropGently__7FallersFP9Character(void *r3, void *r4);
+int Update__7FallersFv(void *r3);
 }
 
 static inline void restart(Character *e, int st, f32 t, f32 speed, int k) {
@@ -66,12 +66,12 @@ extern "C" void fn_80283760(T *t) {
         if (t->x48 != -1)
             D_8038d9e0[t->x48].xe0 = 6.0f * t->x4c;
         if (t->x3c < 1.05f && !t->x50 && !t->x51) {
-            fn_8028509c(D_80455130, (s32)t->activity.owner);
-            DropGently__7FallersFP9Character((int)D_80455130, t->x18);
+            fn_8028509c(D_80455130, t->activity.owner);
+            DropGently__7FallersFP9Character(D_80455130, t->x18);
             t->x50 = 1;
         }
         if (t->x50)
-            Update__7FallersFv((int)D_80455130);
+            Update__7FallersFv(D_80455130);
         break;
     case 2: {
         t->activity.owner->flags233.b6 = 0;

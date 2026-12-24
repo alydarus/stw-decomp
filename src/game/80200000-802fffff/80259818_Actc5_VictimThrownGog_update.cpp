@@ -28,7 +28,7 @@ typedef struct Throw {
 } Throw;
 typedef struct Screen {
     char p0[0xc8];
-    int layer;
+    void *layer;
     char pcc[0xd4 - 0xcc];
     u32 alpha;
     char pd8[4];
@@ -49,7 +49,7 @@ extern FrameTime D_80360434[];
 void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
 void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 double atan2(double y, double x);
-int fn_802638ac(Lights *lights, int a, f32 t, int layer);
+int fn_802638ac(Lights *lights, int a, f32 t, void *layer);
 u8 SpriteEffectsManager_IsValidHandle(void *fx, int id);
 void fn_80193f64(void *fx, int id, int colour, f32 t);
 void fn_80259338(Throw *t, int a, f32 shake);

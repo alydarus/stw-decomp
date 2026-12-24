@@ -31,7 +31,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect alloc__13Pool_8024590cFi(void *, const Settings *);
+extern "C" Effect alloc__13Pool_8024590cFPv(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -67,7 +67,7 @@ extern "C" int SpriteEffectsManager_StartCharacterBreath(EffectTable *o, int own
         Settings b = heavy;
         b.owner = owner;
         b.colour = green;
-        const Effect &e = alloc__13Pool_8024590cFi(o->characterBreath, big ? &b : &a);
+        const Effect &e = alloc__13Pool_8024590cFPv(o->characterBreath, big ? &b : &a);
         if (e.system) return o->Add(&e);
     }
     return -1;

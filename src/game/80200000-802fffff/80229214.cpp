@@ -28,7 +28,7 @@ void fn_80229b48(Item *, char *);
 void fn_801780bc(void *, char *);
 void Entity_set_enabled(void *, int);
 int Rng_range(char *, int, int);
-void EntityManager_spawn_pickup(World *, Item *, char *, int, int, int, int, u16, int);
+void EntityManager_spawn_pickup(World *, Item *, char *, int, int, void *, int, u16, void *);
 void Entity_trigger_target(Item *, Item *);
 u8 fn_80229ae0(Item *);
 void fn_80066840(Item *);

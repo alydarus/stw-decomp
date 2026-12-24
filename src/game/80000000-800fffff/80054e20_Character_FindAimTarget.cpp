@@ -28,14 +28,14 @@ extern "C" {
 extern f32 D_804782e0[];
 extern int D_8038ca98[];
 extern char D_8035b330[];
-extern int sda13_m7538;
+extern char *sda13_m7538;
 extern double __frsqrte(double);
-double atan2(f32, f32);
+double atan2(double, double);
 double cos(double);
 double sin(double);
 Mgr *EntityManager_get_entity_mapped(char *, int id);
 Entity *GridElement_get_thing(Cell *, u32);
-void Grid_GetCellsInRadius(int, V3 *, f32, Cell **, int, u8 *);
+void Grid_GetCellsInRadius(void *, V3 *, f32, Cell **, int, u8 *);
 }
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;

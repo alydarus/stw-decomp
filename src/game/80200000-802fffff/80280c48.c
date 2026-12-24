@@ -1,9 +1,9 @@
 /* 80280c48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH (g) func fn_80280c48 from t80280c48.c */
 #include "match/ctx.h"
 struct S { int pad0; int n; int pad8; int **arr; };
-extern int sda13_m6a54;
-void SpriteEffectsManager_StopEffect(int, int *, int);
-u8 SpriteEffectsManager_IsValidHandle(int, int);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_StopEffect(void *, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
 u8 fn_80280d0c(int *, f32);
 void fn_80280c48(struct S *p, int unused, f32 x) {
     int *e; int i;

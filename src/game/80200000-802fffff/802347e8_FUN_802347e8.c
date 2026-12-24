@@ -6,9 +6,9 @@
 extern char D_80316CF0[];
 extern char D_8033CA34[];
 extern int sda13_m6a94;
-void PointerBuffer_dtor(int);
-void Vec4Buffer_dtor(int);
-int fn_80268d78(int);
+void PointerBuffer_dtor(void *);
+void Vec4Buffer_dtor(void *);
+int fn_80268d78(void *);
 struct Part { s16 v0; char pad2[2]; int v4; int v8; };
 struct Obj { void *vtable; char pad4[4]; int v8; int vc; char pad10[0x24]; void *v34; struct Part *part; };
 
@@ -21,24 +21,24 @@ struct Obj *fn_802347e8(struct Obj *obj, int flags)
         /* the three null tests are those of `if (part) delete part;` with the destructor inlined */
         if (part != 0 && part != 0) {
             if (part != 0) {
-                Vec4Buffer_dtor((int)&part->v4);
-                PointerBuffer_dtor((int)&part->v8);
+                Vec4Buffer_dtor(&part->v4);
+                PointerBuffer_dtor(&part->v8);
                 part->v4 = 0;
                 part->v8 = 0;
                 part->v0 = 0;
                 sda13_m6a94--;
             }
-            fn_80268d78((int)part);
+            fn_80268d78(part);
         }
         if (obj->v34 != 0)
-            fn_80268d78((int)obj->v34);
+            fn_80268d78(obj->v34);
         if (obj != 0) {
             obj->vtable = D_80316CF0;
             obj->v8 = 0;
             obj->vc = 0;
         }
         if ((s16)flags > 0)
-            fn_80268d78((int)obj);
+            fn_80268d78(obj);
     }
     return obj;
 }

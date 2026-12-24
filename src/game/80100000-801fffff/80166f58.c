@@ -7,8 +7,8 @@ typedef unsigned char u8;
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct R { V4 v; V4 *p; int pad; short h; } R;
 typedef struct O { char p[0x70]; float x70, x74, x78, x7c; char p80[0x34]; short xb4; } O;
-extern u8 fn_80167020(O *, int, V4 *, R *, u8);
-u8 fn_80166f58(O *o, V4 *out, int a, const V4 *b, u8 f) {
+extern u8 fn_80167020(O *, void *, V4 *, R *, u8);
+u8 fn_80166f58(O *o, V4 *out, void *a, const V4 *b, u8 f) {
     R r;
     u8 ok = fn_80167020(o, a, ((V4 *)b), &r, f);
     if (ok) {

@@ -3,10 +3,10 @@
 /* constructor F(name, mode) of the text-file reader of 800f1ac4 load__1XFPCc; vtable 803115f0 at +0x1c */
 #include "match/textfile.h"
 extern char D_803115F0[];
-void fn_801005f4(TextFile *, s32, s32);
+void fn_801005f4(TextFile *, void *, s32);
 void fn_8010069c(TextFile *, s32);
 
-TextFile *__ct__10PackedFileFPCci(TextFile *f, s32 name, s32 mode) {
+TextFile *__ct__10PackedFileFPCci(TextFile *f, void *name, s32 mode) {
     fn_8010069c(f, 0);
     f->vtbl = D_803115F0;
     fn_801005f4(f, name, mode);

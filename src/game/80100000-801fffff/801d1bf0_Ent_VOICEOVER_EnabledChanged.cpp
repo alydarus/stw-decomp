@@ -19,7 +19,7 @@ struct Ent_VOICEOVER {
     char p0[0x1c];
     u8 active;    /* set and cleared by 80066840 / 800668a0 */
     char p1d[0x28 - 0x1d];
-    int text;
+    void *text;
     char p2c[4];
     u8 show_speaker;
     char p31[0x3c - 0x31];
@@ -42,9 +42,9 @@ u8 fn_80066434(Ent_VOICEOVER *);
 void Entity_set_enabled(Ent_VOICEOVER *, int);
 void fn_80066840(Ent_VOICEOVER *);
 void Entity_remove_from_update_list(Ent_VOICEOVER *);
-void Show__8MessagesFPCciUif(char *, int, int, u32, float);
+void Show__8MessagesFPCciUif(char *, void *, int, u32, float);
 void Radar_MarkSpeaker(char *, OwnEntity *);
-void Remove__8MessagesFPCci(char *, int, int);
+void Remove__8MessagesFPCci(char *, void *, int);
 void Radar_UnmarkSpeaker(char *, OwnEntity *);
 }
 extern "C" void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover) {

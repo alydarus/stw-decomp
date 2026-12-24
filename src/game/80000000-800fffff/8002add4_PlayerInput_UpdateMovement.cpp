@@ -41,7 +41,7 @@ struct Control {
     Bits8 flags_b8;
 };
 struct PadState { Bits8 buttons; u8 x1, x2; s8 stickY; char p4[8]; };
-struct Screen { char p0[0xc]; int texts; };
+struct Screen { char p0[0xc]; void *texts; };
 extern PadState D_80385970[];
 extern PadState D_80385940[];
 extern Screen D_80361bf8;
@@ -50,8 +50,8 @@ extern char D_803af484[];
 extern int sda_m7fb0;
 extern float sda_m7fac;
 extern "C" {
-void Font_RemoveText(int, int);
-int Font_PrintText(int, char *, V4 *, Size *, Color *, int, int, float, float);
+void Font_RemoveText(void *, int);
+int Font_PrintText(void *, char *, V4 *, Size *, Color *, int, int, float, float);
 double atan2(double, double);
 double cos(double);
 double sin(double);

@@ -1,15 +1,15 @@
 /* FUN_80248a18 @ 80248a18 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) remove-if loop mk_rm */
 #include "match/ctx.h"
-int fn_80247fb4(int, int, f32);
+int fn_80247fb4(void *, int, f32);
 /* item list: count at +4, item array at +0xc; an item whose update returns 0 is swapped behind the end */
-struct List { int v0; int count; int v8; int *items; };
+struct List { int v0; int count; int v8; void **items; };
 
 void fn_80248a18(struct List *list, int arg, f32 dt)
 {
     int i;
     for (i = 0; i < list->count; i++) {
         if ((u8)fn_80247fb4(list->items[i], arg, dt) == 0) {
-            int last, item;
+            int last; void *item;
             list->count = list->count - 1;
             last = list->count;
             item = list->items[last];

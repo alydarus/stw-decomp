@@ -39,7 +39,7 @@ typedef struct V2 { f32 a, b; } V2;
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct C { u8 r, g, b, a; } C;
 typedef struct O {
-    f32 x0; f32 x4, x8, xc; char p10[4]; u8 x14, x15, x16, x17; int x18;
+    f32 x0; f32 x4, x8, xc; char p10[4]; u8 x14, x15, x16, x17; void *x18;
     f32 x1c, x20, x24, x28, x2c, x30, x34, x38; char p3c[4]; int x40;
     f32 x44, x48, x4c, x50, x54, x58, x5c, x60, x64, x68, x6c; char p70[4];
     f32 x74, x78, x7c, x80; f32 x84, x88, x8c, x90; u8 c94, c95, c96, c97; void *x98; char p9c[4]; u8 xa0;

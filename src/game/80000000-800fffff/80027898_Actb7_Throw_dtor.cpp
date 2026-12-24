@@ -21,8 +21,8 @@ extern Character *sda_m7708;
 void GetVelocity__11Actb7_ThrowFP2V4i(T *, void *, int);
 void Release__11Actb7_ThrowFP2V4(T *, void *);
 void Score_AddXp(void *, int, int, int, int, int, int);
-void WeaponTrails_StopTemporary(void *, int);
-void WeaponTrails_Stop(void *, int);
+void WeaponTrails_StopTemporary(void *, void *);
+void WeaponTrails_Stop(void *, void *);
 void __dt__8ActivityFv(T *, int);
 }
 static inline u8 valid(T *t) {
@@ -62,8 +62,8 @@ extern "C" T *Actb7_Throw_dtor(T *t) {
                 w = t->base.owner;
                 w->flags5d1.b1 = 0;
                 if (w->flags5d1.b0) {
-                    if (w->char_type != 0) WeaponTrails_StopTemporary(D_803c6124, (int)(w));
-                    else WeaponTrails_Stop(D_803c6124, (int)(w));
+                    if (w->char_type != 0) WeaponTrails_StopTemporary(D_803c6124, (w));
+                    else WeaponTrails_Stop(D_803c6124, (w));
                 }
                 t->base.owner->attack_target = 0;
                 t->base.owner->flags235.b4 = 0;

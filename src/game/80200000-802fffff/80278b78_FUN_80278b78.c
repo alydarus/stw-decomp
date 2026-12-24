@@ -3,7 +3,7 @@
 extern char fn_80278c24[];
 extern char fn_80278c20[];
 extern char fn_80278c1c[];
-void __construct_array(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void __construct_array(char *, void *, void *, M2C_UNK, M2C_UNK);
 
 char *fn_80278b78(char *arg0) {
     M2C_FIELD(arg0, s8 *, 0x14) = 0;
@@ -14,8 +14,8 @@ char *fn_80278b78(char *arg0) {
     M2C_FIELD(arg0, s8 *, 0x19) = 0;
     M2C_FIELD(arg0, s8 *, 0x1A) = 0;
     M2C_FIELD(arg0, s8 *, 0x1B) = 0;
-    __construct_array(arg0 + 0x20, ((s32)fn_80278c24), 0, 0x20, 2);
-    __construct_array(arg0 + 0x60, ((s32)fn_80278c20), 0, 0x20, 1);
-    __construct_array(arg0 + 0x80, ((s32)fn_80278c1c), 0, 0x20, 1);
+    __construct_array(arg0 + 0x20, (fn_80278c24), 0, 0x20, 2);
+    __construct_array(arg0 + 0x60, (fn_80278c20), 0, 0x20, 1);
+    __construct_array(arg0 + 0x80, (fn_80278c1c), 0, 0x20, 1);
     return arg0;
 }

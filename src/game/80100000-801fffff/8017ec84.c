@@ -13,15 +13,15 @@ typedef struct C {
     char p68[0x82 - 0x68];
     u16 x82;
     char p84[4];
-    u32 x88;
+    void *x88;
 } C;
 typedef struct V { C *x0; float x4; } V;
-typedef struct N { u32 x0; char p4[4]; struct N *x8; } N;
+typedef struct N { void *x0; char p4[4]; struct N *x8; } N;
 typedef struct O {
     V *x0;
     N *x4;
     char p8[4];
-    u32 xc;
+    void *xc;
     u8 x10;
     struct F8 x11;
     u8 x12;
@@ -41,12 +41,12 @@ extern int Rng_int(void *, int);
 extern V *fn_8015f28c(float);
 extern void fn_802647ec(C *);
 extern void FadeTo__5VoiceFff(C *, float, float);
-extern void fn_80267e38(C *, u32, int);
+extern void fn_80267e38(C *, void *, int);
 static inline int rnd(float x) {
     if (x >= 0.0f) return (int)(x + 0.5f);
     return (int)(x - 0.5f);
 }
-static inline u32 pick(N *n, int idx) {
+static inline void *pick(N *n, int idx) {
     int k;
     for (k = 0; n != 0; n = n->x8, k++) {
         if (k == idx) return n->x0;
@@ -86,7 +86,7 @@ void fn_8017ec84(O *o) {
                 c->x82 = rnd(o->x2c);
                 setp(o->x0, o->x28, o->x1c);
                 {
-                    u32 id = o->xc;
+                    void *id = o->xc;
                     c->x88 = id;
                     if (c->x82 == 0) fn_80267e38(c, id, 1);
                 }

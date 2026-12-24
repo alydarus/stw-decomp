@@ -7,8 +7,8 @@ typedef struct S80227fb0 {
 } S80227fb0;
 extern char D_8035B330[];
 extern char D_8038D280[];
-u8 fn_80066434(s32);
-s32 EntityManager_get_entity_mapped(M2C_UNK, s32);
+u8 fn_80066434(void *);
+void *EntityManager_get_entity_mapped(M2C_UNK, s32);
 s8 fn_800d9018(s32);
 
 char *fn_80227fb0(S80227fb0 *arg0, char *arg1, s32 *arg2) {

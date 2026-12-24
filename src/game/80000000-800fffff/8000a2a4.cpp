@@ -8,7 +8,7 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void *__construct_new_array(void *, void (*)(), int, int, int);
+extern "C" void *__construct_new_array(void *, void (*)(), void *, int, int);
 extern "C" void __ct__6LetterFv();
 extern "C" char D_80311570[];
 /* header table, in this file's data dropped by the linker; its strings open this file's pool at 0x802df2c0 */

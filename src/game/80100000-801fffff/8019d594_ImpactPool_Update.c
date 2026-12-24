@@ -6,10 +6,10 @@ typedef struct List8019d594 {
     u8 x0[5];
     u8 count;
     u8 x6[6];
-    int *items;
+    void **items;
 } List8019d594;
-u8 ImpactEffect_Update(int, int, f32);
-void ImpactEffect_ReleaseSprites_a(int);
+u8 ImpactEffect_Update(void *, int, f32);
+void ImpactEffect_ReleaseSprites_a(void *);
 void ImpactPool_Update(List8019d594 *list, int arg, f32 dt) {
     int i;
     for (i = 0; i < list->count; i++) {
@@ -19,7 +19,7 @@ void ImpactPool_Update(List8019d594 *list, int arg, f32 dt) {
             ImpactEffect_ReleaseSprites_a(list->items[i]);
             last = list->count;
             if (last != i) {
-                int tmp = list->items[last];
+                void *tmp = list->items[last];
                 list->items[last] = list->items[i];
                 list->items[i] = tmp;
             }

@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 struct Order;
 struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; int new_char_type; };
-extern "C" void Character_SetOrder(Character *, int, int);
+extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" void Entity_trigger_self(Order *);
 extern "C" void fn_8001e73c(ActivityData *);
 extern "C" void Character_ChangeType(Character *, int, int);
@@ -21,7 +21,7 @@ static inline void Finish(Order *o) {
     Character *u = o->owner;
     if (o->squad_filter) u->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, (int)u->order_default, 1);
+    if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
 extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(Order *o) {
     Character *u = o->owner;

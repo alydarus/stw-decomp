@@ -32,7 +32,7 @@ typedef struct Snd {            /* low-level voice */
     char p60[0x22];
     u16 x82;
     int x84;
-    u32 x88;
+    void *x88;
 } Snd;
 
 typedef struct H { Snd *x0; } H;
@@ -40,8 +40,8 @@ typedef struct H { Snd *x0; } H;
 typedef struct S {              /* stream slot */
     H *q;
     char p4[8];
-    u32 xc;
-    u32 x10;
+    void *xc;
+    void *x10;
     f32 x14;
     f32 x18;                    /* full volume */
     f32 x1c;                    /* current volume */
@@ -114,7 +114,7 @@ extern void fn_8017f3cc(S *s, Pos *p);
 extern u32 __cvt_fp2unsigned(f32 x);
 extern void fn_80263f98(Mix *m);
 extern bool fn_802669a0(Snd *s);
-extern bool fn_802668e8(Snd *s, u32 id);
+extern bool fn_802668e8(Snd *s, void *id);
 extern f32 fn_80266890(Snd *s);
 extern void fn_802664bc(Snd *s, f32 v, f32 t);
 extern void FadeTo__5VoiceFff(Snd *s, f32 v, f32 t);
@@ -168,7 +168,7 @@ static inline bool qplay(S *s, int cue)
     bool r;
     if (s->q) {
         Snd *v = s->q->x0;
-        u32 id;
+        void *id;
         r = false;
         id = cue ? s->xc : s->x10;
         if (id == v->x88 && (v->x82 != 0 || (v->x0 != 0 && fn_80264810(v))))

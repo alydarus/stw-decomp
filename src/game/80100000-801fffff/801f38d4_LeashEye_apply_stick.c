@@ -10,7 +10,7 @@ extern R *ActiveCharacters_GetPlayerStick(void *);
 extern u8 LeashEye_apply_stick_x(void *, void *, void *, float, float);
 extern u8 LeashEye_apply_stick_y(void *, void *, void *, float, float);
 static inline u8 ok(Cnt *c) { return ((unsigned)c->x4 >> 31) ^ 1; }
-int near__13Elem_801f38d4FP1Pi(void *a, void *b, void *c) {
+int near__13Elem_801f38d4FP1PPv(void *a, void *b, void *c) {
     R *r = ActiveCharacters_GetPlayerStick(D_80358f58);
     float x, y, a0, b0;
     u8 r1, r2;

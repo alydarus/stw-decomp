@@ -7,12 +7,12 @@ extern char D_8033E328[];
 extern char D_80314708[];
 extern char D_80316CF0[];
 extern char D_8031B984[];
-char *fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+char *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 char *fn_8026c108(void *loader, void *context) {
     char *temp_r3;
 
-    temp_r3 = fn_80268b30(0x14, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
+    temp_r3 = fn_80268b30(0x14, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (temp_r3 != NULL) {
         M2C_FIELD(temp_r3, s32 *, 0) = ((s32)D_80314708);
         M2C_FIELD(temp_r3, s32 *, 0) = ((s32)D_80316CF0);

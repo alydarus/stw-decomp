@@ -6,9 +6,9 @@ typedef struct S8021ef18 {
     char p8[0x4];
     void *xc;
 } S8021ef18;
-void fn_8021ef84(int, int, f32);
+void fn_8021ef84(void *, int, f32);
 void fn_8021ef18(S8021ef18 *p, int a, f32 f) {
     int i;
     for (i = 0; i < p->x4; i++)
-        fn_8021ef84(((int *)p->xc)[i], a, f);
+        fn_8021ef84(((void **)p->xc)[i], a, f);
 }

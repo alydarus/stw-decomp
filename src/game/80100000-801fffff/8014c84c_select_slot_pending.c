@@ -3,10 +3,10 @@
 #include "match/A/ctx_A.h"
 #include "match/ent_7slots.h"
 u8 fn_8014db4c(Ent7Child *);
-void fn_8014e9f8(ActivityData *, int, int);
+void fn_8014e9f8(ActivityData *, int, void *);
 Ent7Slots *fn_80155e18(void);
 void fn_8014ccc4(Ent7Child *, int);
-int fn_8014c84c(Ent7Child *p, int b, s8 c) {
+int fn_8014c84c(Ent7Child *p, void *b, s8 c) {
     if (fn_8014db4c(p) != 0) {
         Character *o = p->host;
         if (o->activity.data.flags.half.f1 || o->activity.data.flags.half.f2) {

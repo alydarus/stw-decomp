@@ -6,15 +6,15 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int x54; int x58; u8 shown; u8 offered; } O;
+typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int x54; void *x58; u8 shown; u8 offered; } O;
 extern Character *sda_m7708;
 extern char *sda_m7504;
 extern void *sda_m6888;
 extern void Character_StartIdleIfNeeded(Character *, int);
 extern void Character_ClearUseObject(Character *);
-extern void Character_SetUseObject(Character *, O *, int);
-extern void Radar_MarkInteraction(char *, int);
-extern void Radar_UnmarkInteraction(char *, int);
+extern void Character_SetUseObject(Character *, O *, void *);
+extern void Radar_MarkInteraction(char *, void *);
+extern void Radar_UnmarkInteraction(char *, void *);
 void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
     Character *e;
     float dx, dy, dz, d;
@@ -32,7 +32,7 @@ void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
             }
         } else {
             if (!o->shown) {
-                Radar_MarkInteraction(sda_m7504 + 0x1f8, (int)e->spawner);
+                Radar_MarkInteraction(sda_m7504 + 0x1f8, e->spawner);
                 o->shown = 1;
             }
             if (d < 9.0f) {
@@ -41,7 +41,7 @@ void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
             }
         }
     } else if (o->shown) {
-        Radar_UnmarkInteraction(sda_m7504 + 0x1f8, (int)e->spawner);
+        Radar_UnmarkInteraction(sda_m7504 + 0x1f8, e->spawner);
         o->shown = 0;
         if (o->offered) {
             Character_ClearUseObject(sda_m7708);

@@ -1,7 +1,7 @@
 /* 800ab310 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Alliance_GetGroupForType */
 #include "match/ctx.h"
 #include "match/ctx.h"
-int Alliance_GetGroupForType(int a, int b, int c) {
+int Alliance_GetGroupForType(void *a, int b, int c) {
     int r;
     if (b == 0) {
     if (c != 0x55) {

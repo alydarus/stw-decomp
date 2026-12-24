@@ -31,14 +31,14 @@ struct Menu {
 
 struct End {
     Widget **cur;
-    u32 before;
+    char *before;
     Widget **past;
     Segment *prev;
     Segment *next;
 
     End(Segment *block) {
         cur = 0;
-        before = (u32)block->data - sizeof(Widget *);
+        before = (char *)block->data - sizeof(Widget *);
         past = block->data + block->count;
         prev = block->prev;
         next = block->next;

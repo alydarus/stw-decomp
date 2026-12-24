@@ -3,14 +3,14 @@
 #include "include/ladder.h"
 void fn_80066840(void *);
 void Character_set_ladder(Ladder *, Climber *, u8);
-s32 LadderUserArray_IndexOf();
+s32 LadderUserArray_IndexOf(LadderUsers *, Climber *);
 u8 LadderUserArray_Add(LadderUsers *, Climber *);
 
 void Ent_LADDER_mount(Ladder *ladder, Climber *c) {
     u8 listed;
 
     listed = 0;
-    if (LadderUserArray_IndexOf(&ladder->list) != -1) {
+    if (LadderUserArray_IndexOf(&ladder->list, c) != -1) {
         listed = 1;
     } else if (LadderUserArray_Add(&ladder->list, c) != 0) {
         listed = 1;

@@ -62,7 +62,7 @@ struct L {
 
 struct It {
     N **p;
-    u32 before;
+    char *before;
     N **hi;
     Ch *prev;
     Ch *next;
@@ -120,7 +120,7 @@ static inline void resetD(N *n, int dx, int dy) {
 
 static inline N **endp(It *e, L *l) {
     e->p = 0;
-    e->before = (u32)l->ch.data - sizeof(N *);
+    e->before = (char *)l->ch.data - sizeof(N *);
     e->hi = l->ch.data + l->ch.cnt;
     e->prev = l->ch.prev;
     e->next = l->ch.next;

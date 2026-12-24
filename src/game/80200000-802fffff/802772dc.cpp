@@ -7,11 +7,11 @@
    The id is stored as an unsigned halfword and goes out signed: lhz at 0x80277350, extsh at 0x80277358. */
 struct Item { char p0[0xe]; unsigned short id; };
 struct Handle { int type; int id; void *pool; };
-extern "C" void fn_80277750(Item *, int, int, int);
+extern "C" void fn_80277750(Item *, int, void *, void *);
 struct Pool {
     int x0; int cap; int count; int xc; Item **items;
 };
-extern "C" Handle fn_802772dc(Pool *o, int a, int b, int c) {
+extern "C" Handle fn_802772dc(Pool *o, int a, void *b, void *c) {
     Handle h;
     h.type = -1;
     h.id = 0;

@@ -3,17 +3,17 @@
 #include "match/ctx.h"
 
 typedef struct PlaneSet {    /* 0x20 bytes, table at sda -0x70d8 */
-    u32 *planes;
+    void **planes;
     u32 plane_count;
     u32 *ids;
     u32 id_count;
     char p10[4];
-    u32 *hulls;
+    void **hulls;
     char p18[4];
     int x1c;
 } PlaneSet;
 
-void fn_800dc778(PlaneSet *set, u32 plane, u32 hull, int count) {
+void fn_800dc778(PlaneSet *set, void *plane, void *hull, int count) {
     u32 i;
     for (i = 0; i < set->plane_count; i++) {
         if (set->planes[i] == 0) {

@@ -4,20 +4,20 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; int a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
-typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; void *x8; void *xc; char x10[0x1c]; u8 x2c; char q2d[3]; int x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; } O;
+typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; void *x8; void *xc; char x10[0x1c]; u8 x2c; char q2d[3]; void *x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; } O;
 extern char *sda13_m7e58;
 extern char D_8031cc00[0x40];
 extern char D_802f97c0[0x200];
 extern char D_dtor[0x40];
-extern int stricmp(int, char *);
+extern int stricmp(void *, char *);
 extern void LadonEffects_InitSprites(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
 extern void *fn_80268b30(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
 extern void fn_80268d78(void *);
-extern void Init__12LadonEmitterFiii(void *, int, char *, u8 *);
+extern void Init__12LadonEmitterFiPvPv(void *, int, char *, u8 *);
 extern void __ct__7EmitterFv(void);
 extern void __dt__7EmitterFv(void);
 void LadonEffects_Init(O *o, int key, const Cfg *cfg) {
@@ -72,7 +72,7 @@ void LadonEffects_Init(O *o, int key, const Cfg *cfg) {
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r28, r26, 0x18 at 0x800e389c) */
         sz = j * 0x5fb0;
-        Init__12LadonEmitterFiii((char *)o->x8 + sz, j, o->x10, &o->x2c);
+        Init__12LadonEmitterFiPvPv((char *)o->x8 + sz, j, o->x10, &o->x2c);
         ((void **)o->xc)[j] = (char *)o->x8 + sz;
     }
 }

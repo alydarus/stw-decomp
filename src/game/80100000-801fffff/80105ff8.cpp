@@ -29,14 +29,14 @@ struct O {
 
 struct End {
     Action **cur;
-    u32 before;
+    char *before;
     Action **past;
     ActionList *prev;
     ActionList *next;
 
     End(ActionList *block) {
         cur = 0;
-        before = (u32)block->data - sizeof(Action *);
+        before = (char *)block->data - sizeof(Action *);
         past = block->data + block->count;
         prev = block->prev;
         next = block->next;

@@ -27,8 +27,8 @@ extern "C" void ActorAnimView_GetRootMotion(void *, V3 *, f32);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" void Grid_DropPointToFloor(int, V4 *);
-extern int sda_m7538;
+extern "C" void Grid_DropPointToFloor(void *, V4 *);
+extern char *sda_m7538;
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
     void start(int id, f32 d) {

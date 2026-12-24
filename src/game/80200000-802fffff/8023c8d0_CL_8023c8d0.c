@@ -6,13 +6,13 @@ typedef struct S8023c8d0 {
     char p8[0x4];
     void *xc;
 } S8023c8d0;
-extern int sda13_m6a54;
-void SpriteEffectsManager_RemoveEffect(int, int);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_RemoveEffect(void *, void *);
 void fn_8023c8d0(S8023c8d0 *p) {
     char *e; int z = 0; int i;
     for (i = z; i < p->x4; i++) {
         e = ((char **)p->xc)[i];
-        SpriteEffectsManager_RemoveEffect(sda13_m6a54, (int)(e + 4));
+        SpriteEffectsManager_RemoveEffect(sda13_m6a54, (e + 4));
         *(int *)(e + 0xc) = z;
     }
     p->x4 = 0;

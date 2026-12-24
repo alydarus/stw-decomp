@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-extern "C" void CopyBytes(void *, u32, u32);
+extern "C" void CopyBytes(void *, const void *, u32);
 struct S {
-    char p0[8]; u32 end; char pc[8]; u32 cur; char p18[4];
+    char p0[8]; char *end; char pc[8]; char *cur; char p18[4];
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual int rd(void *, int);
     int read(void *dst, int n);
 };

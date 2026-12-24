@@ -14,7 +14,7 @@ inline void *operator new(size_t, void *p) { return p; }
 struct A { virtual ~A(); A() {} };
 struct B : A { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; B() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~B(); };
 struct C_8033a0b0 : B { char p14[0x28 - 0x14]; int x28; char p2c[0x34 - 0x2c]; C_8033a0b0() { x28 = 0; } virtual ~C_8033a0b0(); void init(int, int, V3 *, float, int); };
-extern "C" C_8033a0b0 *fn_80269780(int u, Q **pa) {
+extern "C" C_8033a0b0 *fn_80269780(void *u, Q **pa) {
     Q *a = *pa;
     void *p = operator new(0x34, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     C_8033a0b0 *o = new (p) C_8033a0b0;

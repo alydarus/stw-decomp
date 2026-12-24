@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 /* surface_type: 80042258 stores the surface of the ground hit there */
 void fn_8015e46c(Character *, int, int);
-void fn_8004ab74(int a, Character *c) { if (c) { switch (c->ground_surface) {
+void fn_8004ab74(void *a, Character *c) { if (c) { switch (c->ground_surface) {
     case 0:
     case 6: fn_8015e46c(c, 0x18, -1); break;
     case 1:

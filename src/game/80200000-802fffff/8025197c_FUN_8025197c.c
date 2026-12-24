@@ -6,8 +6,8 @@ extern char D_80448BC0[];
 extern char D_80449338[];
 u8 PlayerProgress_IsWeaponEnabled(s32, s32);
 u8 PowerState_is_rage_full(s32);
-s32 fn_802562fc(s32, u16);
-s32 fn_8025197c(s32 arg0) {
+s32 fn_802562fc(void *, u16);
+s32 fn_8025197c(char *arg0) {
     char *temp_r4;
 
     fn_802562fc(arg0, (*(u16 *)(D_80448BC0 + 1888)));

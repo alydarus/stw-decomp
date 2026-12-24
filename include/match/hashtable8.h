@@ -7,7 +7,7 @@
 typedef struct HashStr { void *buf; } HashStr;
 typedef struct HashEntry8 {
     HashStr key;
-    int value;
+    void *value;
 } HashEntry8;
 typedef struct HashTable8 {
     u32 size;

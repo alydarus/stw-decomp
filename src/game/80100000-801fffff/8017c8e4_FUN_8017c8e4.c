@@ -1,22 +1,22 @@
 /* FUN_8017c8e4 @ 8017c8e4  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), (0, 0), (0, 0), 'bitf']) - worker B */
 #include "match/ctx.h"
 struct BF30 { char pad[48]; u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-extern s32 sda13_m69c0;
+extern char *sda13_m69c0;
 extern char D_803AF484[];
-void fn_801806ac(char *, u32);
+void fn_801806ac(char *, void *);
 void FxHandle_play(char *, char *);
-u32 fn_802049ac();
+void *fn_802049ac();
 s32 fn_802197cc();
 
 void fn_8017c8e4(char *arg0, s32 arg1, s32 arg2, char *arg3) {
     f32 temp_f0;
-    u32 temp_r3;
+    void *temp_r3;
 
     M2C_FIELD(arg0, f32 *, 0) = (f32) M2C_FIELD(arg3, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 4) = (f32) M2C_FIELD(arg3, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 8) = (f32) M2C_FIELD(arg3, f32 *, 8);
     M2C_FIELD(arg0, f32 *, 0xC) = (f32) M2C_FIELD(arg3, f32 *, 0xC);
-    temp_r3 = fn_802049ac(((s32)D_803AF484), 0xF);
+    temp_r3 = fn_802049ac((D_803AF484), 0xF);
     if (temp_r3 != 0U) {
         fn_801806ac(arg0 + 0x3C, temp_r3);
         FxHandle_play(arg0 + 0x3C, arg0);

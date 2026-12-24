@@ -65,7 +65,7 @@ struct Frustum {
     void SetPlane(int i, const V3 &n, const V3 &p) { planeDots[i] = Dot(p, n); normals[i] = n; }
 };
 
-extern "C" void Frustum_Set(Frustum *self, V3 eye, V3 at, V3 up, f32 fov, f32 asp, f32 nr, f32 fr, V2 d, V2 e)
+extern "C" void Frustum_Set(Frustum *self, V3 eye, V3 at, V3 up, f32 fov, f32 asp, f32 nr, f32 fr, const V2 &d, const V2 &e)
 {
     at -= eye;
     at *= InverseSqrt(at.LengthSquared());

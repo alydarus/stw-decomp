@@ -3,7 +3,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct G { char p0[0xc8]; int xc8; char pcc[0x1c]; int xe8; int xec; u8 xf0; char pf1[0x3]; int xf4; int xf8; u8 xfc; } G;
+typedef struct G { char p0[0xc8]; void *xc8; char pcc[0x1c]; int xe8; int xec; u8 xf0; char pf1[0x3]; int xf4; int xf8; u8 xfc; } G;
 typedef struct O { ActivityData base; Character *x10; int x14; u8 x18; u8 x19; } O;
 extern char D_80311958[];
 extern char D_8033df68[];
@@ -11,7 +11,7 @@ extern G *sda_m62a8;
 extern char *sda_m69c0;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
-extern int fn_802638ac(void *, int, float, int);
+extern int fn_802638ac(void *, int, float, void *);
 O *fn_8025ba00(O *o, Character *p, Character *q) {
     G *g;
     o->base.vtbl = D_80311958;

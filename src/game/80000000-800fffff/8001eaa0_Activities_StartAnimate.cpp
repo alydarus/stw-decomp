@@ -1,8 +1,8 @@
 /* Activities_StartAnimate @ 8001eaa0  EXACT GC/2.7 -O4,s -str pool (gen:start) */
 #include "match/ctx.h"
 struct B { int a, b, c; };
-struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; int x80; };
-extern "C" void __ct__13Act70_AnimateFP9CharacteriiiUci(T *, int, int, int, int, int, int);
+struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; void *x80; };
+extern "C" void __ct__13Act70_AnimateFP9CharacteriiiUci(T *, void *, int, int, int, int, int);
 extern "C" void fn_80022bb8(T *, int);
 extern "C" void Activities_StartAnimate(T *t, int p1, int p2, int p3, int p4, int p5) {
     if (t) t->d0(1);

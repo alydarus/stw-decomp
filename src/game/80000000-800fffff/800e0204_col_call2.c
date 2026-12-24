@@ -14,9 +14,9 @@ typedef struct LightList {
 
 typedef struct C3 { u8 r, g, b; } C3;
 
-void Lights_StartAt(Lights *, int, C3 *, int, int, int, f32, f32, f32);
+void Lights_StartAt(Lights *, void *, C3 *, int, int, void *, f32, f32, f32);
 
-void fn_800e0204(LightList *list, f32 x, int q) {
+void fn_800e0204(LightList *list, f32 x, void *q) {
     C3 color = { 0x80, 0x80, 0xff };
     Lights_StartAt(&list->lights, q, &color, 0, list->id, 0, 3.0f, 12.0f * x + 4.0f, 0.02f * x + 0.03f);
 }

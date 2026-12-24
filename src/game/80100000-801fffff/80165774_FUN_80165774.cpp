@@ -1,4 +1,4 @@
-/* 80165774 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Restart__8UnitWalkFii */
+/* 80165774 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Restart__8UnitWalkFPvPv */
 //CPP
 #include "match/ctx.h"
 
@@ -22,7 +22,7 @@ struct Brain {
     virtual void v68();
     TEN(c)
     virtual void v94();
-    virtual void v98(int, int, int);
+    virtual void v98(int, void *, void *);
 };
 struct Unit {
     char p0[0x58];
@@ -33,9 +33,9 @@ struct UnitWalk {
     char p0[0x1c];
     Unit *unit;
     int state;
-    void Restart(int a, int b);
+    void Restart(void *a, void *b);
 };
-void UnitWalk::Restart(int a, int b) {
+void UnitWalk::Restart(void *a, void *b) {
     unit->brain->v68();
     unit->brain->v98(unit->brain->v14(), a, b);
 }

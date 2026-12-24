@@ -21,7 +21,7 @@ struct NamedOrder {     /* vtable 80313f40, destructor 8002f608 */
 extern char D_80311e48[];      /* "activities.cpp" */
 extern "C" {
 void memset(void *, int, int);
-void Sound_BuildEffectList(const char *, void *, int);
+void Sound_BuildEffectList(const char *, void *, void *);
 void *fn_80268b30(int size, const char *pool, const char *file, int line, int align);
 char *strcpy(char *, const char *);
 int strlen(const char *);

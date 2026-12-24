@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 struct Item { char p[0x20]; int id; };
 struct Effect { int type; int id; void *system; };
-extern "C" void fn_80242c2c(Item *, int, void *);
+extern "C" void fn_80242c2c(Item *, void *, void *);
 struct Pool_80242a4c {
     char p0[4];
     u8 capacity, count;
@@ -13,9 +13,9 @@ struct Pool_80242a4c {
     Item **active;
     char blocks[0x1c];
     char sprite[0x1c];
-    Effect alloc(int settings);
+    Effect alloc(void *settings);
 };
-Effect Pool_80242a4c::alloc(int settings) {
+Effect Pool_80242a4c::alloc(void *settings) {
     Effect effect;
     effect.type = -1;
     effect.id = 0;

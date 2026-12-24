@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern int Parser_ParseEffectFile(void *, char *, int *);
+extern void *Parser_ParseEffectFile(void *, char *, int *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f48f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -70,7 +70,7 @@ static const char *earlierText[54] = {
     "priestesssteam",
 };
 
-int Parser_LoadEffect(void *o, const char *a, const char *b, int *out) {
+void *Parser_LoadEffect(void *o, const char *a, const char *b, int *out) {
     char buf[0x100];
     strcpy(buf, b);
     strcat(buf, a);

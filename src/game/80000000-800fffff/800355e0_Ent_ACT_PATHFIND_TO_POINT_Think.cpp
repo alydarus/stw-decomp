@@ -14,15 +14,15 @@ typedef unsigned int u32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Anim { Bits x0; char p1[7]; int x8; };
 struct O;
-struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x80]; char walk[0x264]; O *order_cur; char p540[0x14]; int order_default; bool Moving() {
+struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x80]; char walk[0x264]; O *order_cur; char p540[0x14]; void *order_default; bool Moving() {
         bool moving = false;
         if (activity.x0.b5 || activity.x0.b6) moving = true;
         return moving;
     } };
-struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int x54; int destination; int move_style; int end_activity; };
-extern "C" void Character_SetOrder(Unit *, int, int);
+struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int x54; void *destination; int move_style; int end_activity; };
+extern "C" void Character_SetOrder(Unit *, void *, int);
 extern "C" void Entity_trigger_self(O *);
-extern "C" u8 StepToMovingPoint__4WalkFP6Entitybii(void *, int, int, int, int);
+extern "C" u8 StepToMovingPoint__4WalkFP6Entitybii(void *, void *, int, int, int);
 static inline void Finish(O *o) {
     o->order_flags.b6 = 0;
     Unit *u = o->owner;

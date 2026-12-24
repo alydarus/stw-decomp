@@ -49,11 +49,11 @@ static inline const M44 &identity() {
     }
     return D_8034c0fc;
 }
-struct Node { char p0[0xc]; int xc; char p10[0x24 - 0x10]; int owner() const { return xc; } };
+struct Node { char p0[0xc]; void *xc; char p10[0x24 - 0x10]; void *owner() const { return xc; } };
 struct Placed { char p24[0x3c - 0x24]; V3 pos; char p48[4]; f32 x4c; char p50[4]; void *x54; void *x58; char p5c[0x74 - 0x5c]; M44 m; int xb4; };
 struct O : Node, Placed {};
 extern "C" char D_8038d280[];
-extern "C" int RigidBodies_Create(char *, void *, void *, int, Placed *, int, M44 *);
+extern "C" int RigidBodies_Create(char *, void *, void *, int, Placed *, void *, M44 *);
 extern "C" void fn_8022fc78(O *o) {
     o->m = identity();
     o->m.setRotY(o->x4c);

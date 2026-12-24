@@ -5,9 +5,9 @@ extern char D_80477538[0x34];
 void __begin_critical_region(int);
 void __end_critical_region(int);
 void *memset(void *, int, unsigned);
-int fn_802c3dd8(void *, int);
-int fn_802c3d04(int a) {
-    int r;
+void *fn_802c3dd8(void *, int);
+void *fn_802c3d04(int a) {
+    void *r;
     __begin_critical_region(1);
     if (sda13_m5b10 == 0) {
         memset(D_80477538, 0, 0x34);

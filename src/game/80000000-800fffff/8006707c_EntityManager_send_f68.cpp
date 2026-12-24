@@ -9,13 +9,13 @@ typedef unsigned int u32;
 struct Entity {
     TEN(a) TEN(b)
     virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3();
-    virtual void f68(int);    /* vtable slot 0x68 */
+    virtual void f68(void *);    /* vtable slot 0x68 */
 };
 struct EntityManager {
     char p0[0xc];
     Entity **entity;
     u32 count;
 };
-extern "C" void EntityManager_send_f68(EntityManager *m, u32 id, int arg) {
+extern "C" void EntityManager_send_f68(EntityManager *m, u32 id, void *arg) {
     if (id != 0) m->entity[id]->f68(arg);
 }

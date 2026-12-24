@@ -15,9 +15,9 @@ extern u32 sda13_m5cbc;
 extern u32 sda13_m5cb8;
 extern u32 sda13_m5cb4;
 
-void __AXGetAuxBInput(u32 *p) {
+void __AXGetAuxBInput(void **p) {
     if (sda13_m5cdc) {
-        *p = (u32)&D_8045A0A0[sda13_m5cc0][0];
+        *p = &D_8045A0A0[sda13_m5cc0][0];
     } else {
         *p = 0;
     }

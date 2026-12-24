@@ -40,9 +40,9 @@ extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void Character_SetBowPitch(f32 *, Character *, V4 *);
 extern "C" u8 fn_80066434(T *);
-extern "C" void Arrows_LaunchAtBone(char *, V4 *, Character *, Character *, int, int, int, f32);
-extern "C" void Arrows_LaunchAtEntity(char *, V4 *, Character *, T *, int, int, f32);
-extern "C" void Arrows_LaunchWithVelocity(char *, V4 *, Character *, V4 *, int, int);
+extern "C" void Arrows_LaunchAtBone(char *, V4 *, Character *, Character *, int, int, void *, f32);
+extern "C" void Arrows_LaunchAtEntity(char *, V4 *, Character *, T *, int, void *, f32);
+extern "C" void Arrows_LaunchWithVelocity(char *, V4 *, Character *, V4 *, int, void *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {

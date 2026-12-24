@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern f32 sda13_m8000;
 extern char D_8035B330[];
-M2C_UNK EntityManager_trigger(M2C_UNK, s32, char *);
+M2C_UNK EntityManager_trigger(void *, s32, char *);
 u32 __cvt_fp2unsigned(f32);
 
 void Ent_BALLISTA3_UpdateTimers(char *arg0) {
@@ -26,7 +26,7 @@ void Ent_BALLISTA3_UpdateTimers(char *arg0) {
         if ((u32) M2C_FIELD(arg0, u32 *, 0x1A8) == 0U) {
             M2C_FIELD(arg0, u32 *, 0x1A0) = (u32) M2C_FIELD(arg0, u32 *, 0xC4);
             M2C_FIELD(arg0, u32 *, 0x1AC) = __cvt_fp2unsigned(M2C_FIELD(arg0, f32 *, 0xE0) * sda13_m8000);
-            EntityManager_trigger(((s32)D_8035B330), M2C_FIELD(arg0, s32 *, 0xDC), arg0);
+            EntityManager_trigger((D_8035B330), M2C_FIELD(arg0, s32 *, 0xDC), arg0);
         }
     }
 }

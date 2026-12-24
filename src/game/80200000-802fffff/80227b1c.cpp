@@ -11,8 +11,8 @@ extern "C" char D_8038d280[];
 extern "C" char D_8035b330[];
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" int EntityManager_get_entity_mapped(char *, int);
-extern "C" int RigidBodies_Create(char *, void *, void *, int, B1 *, int, M44 *);
+extern "C" void *EntityManager_get_entity_mapped(char *, int);
+extern "C" int RigidBodies_Create(char *, void *, void *, int, B1 *, void *, M44 *);
 static inline void trans(f32 *row0, f32 *row1, f32 *row2, f32 *row3, f32 x, f32 y, f32 z) {
     int i;
     for (i = 0; i < 4; i++) {

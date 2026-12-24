@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 #include "match/FP/bitf1t/act1a.h"
-extern "C" int fn_8015e8dc(Character *, int);
-extern "C" void fn_801806ac(void *, int);
+extern "C" void *fn_8015e8dc(Character *, int);
+extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 struct L { int a; unsigned int b; Bits8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
 struct Activity_BurningRun : Activity {

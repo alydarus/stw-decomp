@@ -67,12 +67,12 @@ struct Voice {
     char p78[0x82 - 0x78];
     u16 priority;
     char p84[4];
-    int sample;
+    void *sample;
 };
 extern "C" {
 void fn_802647ec(Voice *);
 void SlideVolumeTo__5VoiceFff(Voice *, float, float);
-void fn_80267e38(Voice *, int sample, int);
+void fn_80267e38(Voice *, void *sample, int);
 }
 struct Channel {
     Voice *voice;
@@ -83,7 +83,7 @@ static inline void Adjust(Channel *c, float a, float b) {
     if (c) SlideVolumeTo__5VoiceFff(c->voice, a, b);
 }
 struct Sample {
-    int id;
+    void *id;
     int x4;
     Sample *next;
 };
@@ -130,7 +130,7 @@ struct SoundTrigger {
     char p7;
     Sample *sample;
     char pc[4];
-    int chosen;
+    void *chosen;
     int type;
     float volume;
     char p1c[4];
@@ -142,7 +142,7 @@ struct SoundTrigger {
     float x34;
     char p38[8];
     float x40;
-    int Pick(int n) {
+    void *Pick(int n) {
         Sample *s = sample;
         int i = 0;
         for (; s; s = s->next) {
@@ -195,7 +195,7 @@ void SoundTrigger::Play(const Vector &at, int kind) {
                     voice->priority = Round(priority);
                     Adjust(channel, x40, x34);
                     voice->at = at;
-                    int id = chosen;
+                    void *id = chosen;
                     voice->sample = id;
                     if (voice->priority == 0) fn_80267e38(voice, id, 0);
                 }

@@ -72,7 +72,7 @@ extern u32 D_8038ca98[];
 double cos(double);
 double sin(double);
 void Grid_GetCellsInRadius(void *, const V4 *, f32, S_80071c04 **, int, u8 *);
-u8 Grid_RayNearestHit(void *, V4_801ca6f4 *, V4_801ca6f4 *, f32, Hit_801ca6f4 *, int, int);
+u8 Grid_RayNearestHit(void *, V4_801ca6f4 *, V4_801ca6f4 *, f32, Hit_801ca6f4 *, int, void *);
 }
 static inline void rotY(V3 *o, V3 *v, f32 a) {
     f32 c = (f32)cos(a);

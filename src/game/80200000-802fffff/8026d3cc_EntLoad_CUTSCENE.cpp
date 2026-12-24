@@ -41,7 +41,7 @@ struct V { int a; bool b; int c, d; bool e; int f; V() { c = 0; d = 0; e = 1; } 
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_8028d0e0(C_8033fddc *, V *, int, int);
+extern "C" void fn_8028d0e0(C_8033fddc *, V *, void *, void *);
 struct Record {
     char p0[0x24];
     u32 x24;
@@ -60,7 +60,7 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x3c];
-    int x3c;
+    char *x3c;
     char p40[0x3e9c];
     C_8033fddc * x3edc;
 };

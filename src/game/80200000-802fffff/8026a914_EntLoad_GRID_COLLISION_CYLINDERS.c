@@ -9,4 +9,4 @@ typedef struct { char p[0x38]; int x38, x3c; char q[4]; int x44, x48; } E;
 typedef struct { char p[0x38]; int x38; } T;
 void fn_8027235c(int *, int, int, int);
 
-int fn_8026a914(T *t, E **pe) { E *e = *pe; fn_8027235c(sda_m7538[e->x38][e->x3c].x44, t->x38 + e->x44, e->x48, 0); return 0; }
+void *fn_8026a914(T *t, E **pe) { E *e = *pe; fn_8027235c(sda_m7538[e->x38][e->x3c].x44, t->x38 + e->x44, e->x48, 0); return 0; }

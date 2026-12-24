@@ -14,7 +14,7 @@ typedef struct S80225de0a {
     void *x3c;
 } S80225de0a;
 typedef struct S80225de0b {
-    s32 x0;
+    char *x0;
     char p4[0x2];
     u16 x6;
 } S80225de0b;

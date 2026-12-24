@@ -9,13 +9,13 @@ typedef struct Burst { int capacity; int kind; u32 count; char *entries; } Burst
 typedef struct Shot { Burst emitter; char p10[0x30 - 0x10]; Burst pool2; } Shot;
 
 extern char D_80359ce0[];
-extern "C" int Table_get_word(char *table, int i);
-extern "C" void fn_8023de0c(int fx, char *entries, u32 count);
+extern "C" void *Table_get_word(char *table, int i);
+extern "C" void fn_8023de0c(void *fx, char *entries, u32 count);
 
 static inline void burst_play(Burst *b)
 {
     if (b->count) {
-        int fx = Table_get_word(D_80359ce0 + 0x18, b->kind);
+        void *fx = Table_get_word(D_80359ce0 + 0x18, b->kind);
         fn_8023de0c(fx, b->entries, b->count);
     }
 }

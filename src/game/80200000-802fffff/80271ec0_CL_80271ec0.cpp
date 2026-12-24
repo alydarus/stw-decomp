@@ -43,7 +43,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern "C" void Ent_COMPOSITE_HEALTH_init(Ent_COMPOSITE_HEALTH *, int, int, int, int, int);
 extern "C" void fn_8002ecd4(Ent_COMPOSITE_HEALTH *, char *, char *);
-extern "C" void EntityZone_add_entity(int, Ent_COMPOSITE_HEALTH *);
+extern "C" void EntityZone_add_entity(void *, Ent_COMPOSITE_HEALTH *);
 typedef struct S80271ec0b {
     char p0[0x38];
     int  x38;
@@ -60,7 +60,7 @@ extern "C" Ent_COMPOSITE_HEALTH *fn_80271ec0(S80271ec0 *self, S80271ec0b **argp)
     S80271ec0b *s = *argp;
     Ent_COMPOSITE_HEALTH *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_COMPOSITE_HEALTH;
     Ent_COMPOSITE_HEALTH_init(o, s->x70, s->x74, s->x78, s->x7c, s->x80);
-    int d = ((int *)self->xc)[s->x38];
+    void *d = ((void **)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
     EntityZone_add_entity(d, o);
     return o;

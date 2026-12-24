@@ -6,11 +6,11 @@ typedef struct S8023bf24 {
     char p8[0x4];
     void *xc;
 } S8023bf24;
-void fn_8023c27c(int);
+void fn_8023c27c(void *);
 void fn_8023bf24(S8023bf24 *p) {
     int i;
     for (i = 0; i < p->x4; i++) {
-        fn_8023c27c(((int *)p->xc)[i]);
+        fn_8023c27c(((void **)p->xc)[i]);
     }
 
 }

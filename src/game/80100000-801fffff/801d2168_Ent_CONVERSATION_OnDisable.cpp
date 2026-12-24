@@ -11,8 +11,8 @@ struct Ent_CONVERSATION : Class_v80316cf0 {
 };
 extern char D_8035B330[];
 extern "C" u8 fn_80066434(Ent_CONVERSATION *);
-extern "C" int EntityManager_get_entity_mapped(char *, int);
-extern "C" void fn_80174bd0(int);
+extern "C" void *EntityManager_get_entity_mapped(char *, int);
+extern "C" void fn_80174bd0(void *);
 void Ent_CONVERSATION_OnDisable(Ent_CONVERSATION *p) {
     if (fn_80066434(p) == 0) {
         u32 current = p->current;

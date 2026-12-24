@@ -4,9 +4,9 @@ typedef struct S8022aed8 {
     char p0[0x94];
     f32 x94;
     char p98[0x4];
-    s32 x9c;
+    void *x9c;
 } S8022aed8;
-void fn_8022aed8__3ObjFP9Characterf(S8022aed8 *arg0, s32 arg1, f32 farg0) {
+void fn_8022aed8__3ObjFP9Characterf(S8022aed8 *arg0, void *arg1, f32 farg0) {
     arg0->x94 = farg0;
     arg0->x9c = arg1;
 }

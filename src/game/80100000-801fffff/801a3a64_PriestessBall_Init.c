@@ -2,8 +2,8 @@
 /* ORIGINAL READS UNSET VALUE: f4 at 801a3aac: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
-typedef struct { char p0[4]; char p4; char p5[3]; int a8; int ac; int a10; char p14[0x1a40 - 0x14]; int a1a40; V3 b1a44; V3 b1a50; float f1a5c; float f1a60; V3 c1a64; char p1a70[0x1a94 - 0x1a70]; int a1a94; } O;
-void PriestessBall_Init(O *o, int a, int b, int c) {
+typedef struct { char p0[4]; char p4; char p5[3]; int a8; int ac; int a10; char p14[0x1a40 - 0x14]; void *a1a40; V3 b1a44; V3 b1a50; float f1a5c; float f1a60; V3 c1a64; char p1a70[0x1a94 - 0x1a70]; void *a1a94; } O;
+void PriestessBall_Init(O *o, int a, void *b, void *c) {
     float dd[4];
     V3 *d = (V3 *)dd;
     float g;

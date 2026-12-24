@@ -20,7 +20,7 @@ extern G D_803849c8;
 extern void *D_80478748;
 extern f32 D_80477e08;
 u8 Grid_CanCameraSee(void *, const V3 *, const V3 *);
-u8 Grid_SegmentIsBlocked(void *, const V3 *, const V3 *, int, int, f32);
+u8 Grid_SegmentIsBlocked(void *, const V3 *, const V3 *, int, void *, f32);
 }
 
 static inline V3 *fn_x1a58f0() { return &D_803849c8.eye; }

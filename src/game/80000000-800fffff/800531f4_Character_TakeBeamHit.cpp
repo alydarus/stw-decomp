@@ -42,7 +42,7 @@ struct B {
     virtual void d33();
     virtual void d34();
     virtual void d35();
-    virtual int f36();
+    virtual void *f36();
     virtual void d37();
     virtual void d38();
     virtual void d39();
@@ -133,7 +133,7 @@ struct Order {
     virtual void d75();
     virtual void f76(B *, int, int, int);
 };
-extern "C" u32 Character_TakeMissileHit(Character *, int, int, B *, int, u8, int, int, Bits8 *, float);
+extern "C" u32 Character_TakeMissileHit(Character *, void *, void *, B *, int, u8, int, int, Bits8 *, float);
 extern "C" void Character_TakeBeamHit(Character *o, B *b);
 void Character_TakeBeamHit(Character *o, B *b) {
     int t = o->char_type;

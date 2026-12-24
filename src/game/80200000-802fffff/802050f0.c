@@ -14,7 +14,7 @@ typedef struct { LightingSetup initial; LightingParams current; } SceneLightingS
 extern char D_8035a138[];
 extern void Lighting_Init(void *, SceneLightingState *);
 extern void fn_80205a4c(SceneLightingState *, LightingParams *);
-static inline void copy_params(LightingParams *d, LightingParams *s) {
+static inline void copy_params(LightingParams *d, const LightingParams *s) {
     d->sun_pos[0] = s->sun_pos[0];
     d->sun_pos[1] = s->sun_pos[1];
     d->sun_pos[2] = s->sun_pos[2];
@@ -31,9 +31,9 @@ static inline void copy_params(LightingParams *d, LightingParams *s) {
     d->fog = s->fog;
     d->fog_colour = s->fog_colour;
 }
-void fn_802050f0(SceneLightingState *o, LightingSetup a) {
-    copy_params(&o->initial.params, &a.params);
-    o->initial.base = a.base;
+void fn_802050f0(SceneLightingState *o, const LightingSetup *a) {
+    copy_params(&o->initial.params, &a->params);
+    o->initial.base = a->base;
     Lighting_Init(D_8035a138, o);
     fn_80205a4c(o, &o->initial.params);
     copy_params(&o->current, &o->initial.params);

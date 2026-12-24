@@ -47,7 +47,7 @@ extern G_804792c0 *D_804792c0;
 int fn_80210c8c(O *o, const V4 *v);
 }
 
-extern "C" void Effect_801F7218_start(O_801f72c0 *o, s32 r4, Character *s) {
+extern "C" void Effect_801F7218_start(O_801f72c0 *o, void *r4, Character *s) {
     if (o->x40 == -1) {
         o->x30 = s->pos + V4(0.0f, 2.0f, 0.0f);
         o->x40 = fn_80210c8c(&D_804792c0->x94, &o->x30);

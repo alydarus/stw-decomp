@@ -38,7 +38,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect FireEffects_spawn_at(FireSystem *, const Vec4 *, Path *, int, int);
+extern "C" Effect FireEffects_spawn_at(FireSystem *, const Vec4 *, Path *, int, void *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -61,7 +61,7 @@ inline int EffectTable::Add(const Effect *e) {
     }
     return -1;
 }
-extern "C" int SpriteEffectsManager_StartFireKind7(EffectTable *o, const Vec4 *at, int a) {
+extern "C" int SpriteEffectsManager_StartFireKind7(EffectTable *o, const Vec4 *at, void *a) {
     if (o->fire && 500 - o->count >= 1) {
         const Effect &e = FireEffects_spawn_at(o->fire, at, o->fire->paths[6], 7, a);
         if (e.system) return o->Add(&e);

@@ -14,7 +14,7 @@ struct Order { virtual void s0(); virtual void s1(); virtual void s2(); virtual 
 struct SkelX { unsigned char pad[0x61c]; int battle_table; };
 struct AnimEnt { unsigned char pad[0x32]; unsigned char rise_frames; };
 /* +0xc8: the object that made the character (80044474) */
-struct SpawnedBy { char p0[0xc8]; int spawner; };
+struct SpawnedBy { char p0[0xc8]; void *spawner; };
 struct HudX { unsigned char pad[0xcd4]; unsigned char data[1]; };
 
 extern Character *g_player;
@@ -43,7 +43,7 @@ extern "C" void fn_8004a1ac(Character *c, bool killed);
 extern "C" void *Ent_CHARACTER_NAME_OVERRIDE_find(Character *c);
 extern "C" void fn_8016226c(void *tbl, void *buf, int type, int uid);
 extern "C" int fn_80049518(Character *c);
-extern "C" void HealthBars_QueueHit(void *hud, int a, void *b, int c, int maxhp, int before, int after);
+extern "C" void HealthBars_QueueHit(void *hud, void *a, void *b, int c, int maxhp, int before, int after);
 extern "C" void CountAttack__7TacticsFP9Character(Health *h, Character *a);
 extern "C" void Character_notify_ai_of_hit(Character *v, Character *a, int x);
 extern "C" void Health_break_shield(Health *h, int x);

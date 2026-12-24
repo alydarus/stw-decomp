@@ -13,7 +13,7 @@ typedef struct { char p[0x100]; Character *first; } L;
 extern char *sda_m7538;
 extern u32 D_8038ca98[];
 extern void Grid_GetCellsInRadius(char *, V3 *, float, L **, int, u8 *);
-extern u8 Grid_RayNearestHit(char *, V3 *, V4 *, float, char *, int, int);
+extern u8 Grid_RayNearestHit(char *, V3 *, V4 *, float, char *, int, void *);
 static inline u8 sees(Character *me, Character *q) {
     if (!((1 << me->alliance_group) & D_8038ca98[(u8)(signed char)q->alliance_group])) return 0;
     if (q->flags23b.b4) return 0;

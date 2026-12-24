@@ -23,7 +23,7 @@ void memset(void *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(Self *, V3 *);
 int BattleTable_FindAnimFile(u32, int);
 void Character_SnapToGround(Character *, V3 *, int);
-void __construct_array(void *, void *, int, int, int);
+void __construct_array(void *, void *, void *, int, int);
 int strncmp(char *, char *, int);
 int strlen(char *);
 double atof(char *);

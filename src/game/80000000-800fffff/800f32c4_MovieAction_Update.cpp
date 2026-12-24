@@ -8,7 +8,7 @@ struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();
-    virtual void Run(int a, int b);    /* 0x800f4614 */
+    virtual void Run(void *a, int b);    /* 0x800f4614 */
 };
 /* plays a movie. Vtable 0x80322f14 */
 struct MovieAction : Action {
@@ -18,7 +18,7 @@ struct MovieAction : Action {
     u8 x92;
 };
 extern "C" {
-extern int sda_m6f84;
+extern void *sda_m6f84;
 extern MovieAction *sda_m6f88;    /* the one that plays */
 void InternalMovie_play(char *name, int);
 u8 fn_801fdff8();

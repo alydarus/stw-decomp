@@ -52,7 +52,7 @@ typedef struct { B *x0; u16 h4; u16 h6; } E;
 typedef struct { u8 x0; char p1[3]; int x4; int x8; char pc[4]; u8 x10; char p11[3]; f32 x14, x18, x1c, x20, x24, x28; } S;
 typedef struct {
     char p0[4]; u8 x4; char p5[0x1c - 5]; f32 x1c; char p20[4]; f32 x24; char p28[4]; int x2c; char p30[0x10];
-    S s[0x80]; E *tab[0x80]; int idx[0x80]; char p1a40[0x24]; f32 x1a64; char p1a68[8]; V4 pos; V4 x1a80; u32 x1a90; int x1a94;
+    S s[0x80]; E *tab[0x80]; int idx[0x80]; char p1a40[0x24]; f32 x1a64; char p1a68[8]; V4 pos; V4 x1a80; u32 x1a90; void *x1a94;
 } O;
 typedef struct { u8 r, g, b, a; } C4;
 extern int sda_m6630;
@@ -60,7 +60,7 @@ extern "C" {
 V4 *PriestessBall_GetPosition(O *);
 int Rng_range(int *, int, int);
 f32 Rng_float(int *);
-void SpriteSheet_GetFrameRect(int, int, u32 *);
+void SpriteSheet_GetFrameRect(void *, int, u32 *);
 int PriestessSprite_StepSize(S *);
 u8 PriestessSprite_StepAlpha(S *);
 u8 PriestessSprite_FadeAlpha(S *);
@@ -128,7 +128,7 @@ extern "C" bool PriestessBall_UpdateParticles(O *o) {
         C4 col = { 0x2d, 0x19, 0x2d, 0x80 };
         int life = Rng_range(&sda_m6630, 2, 4);
         f32 inv = 1.0f / (f32)life;
-        int sz = (int)(o->x24 * (f32)Rng_range(&sda_m6630, 0x1e, 0x32));
+        int sz = (o->x24 * (f32)Rng_range(&sda_m6630, 0x1e, 0x32));
         f32 vy = inv * -128.0f;
         UF pk;
         u8 b;
@@ -176,7 +176,7 @@ extern "C" bool PriestessBall_UpdateParticles(O *o) {
             c->a = col.a;
         }
         {
-            int h = o->x1a94;
+            void *h = o->x1a94;
             int k = Rng_range(&sda_m6630, 0, 2);
             SpriteSheet_GetFrameRect(h, k, (u32 *)((char *)e->x0->x100 + e->h6 * (int)sizeof(u32)));
         }

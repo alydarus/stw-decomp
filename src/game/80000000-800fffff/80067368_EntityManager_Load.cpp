@@ -8,10 +8,10 @@
 // pf: DOL 0x800674dc keeps &f in r26 (addi r26,r1,0x1c) for the second header read; vopen/seek as in clean twin 8006199c
 typedef unsigned int u32;
 typedef unsigned char u8;
-extern "C" void CopyBytes(void *, u32, u32);
+extern "C" void CopyBytes(void *, const void *, u32);
 struct PackedFile {
     PackedFile(); ~PackedFile(); void Close();
-    char p0[4]; u32 start; u32 end; u32 base; char p10[4]; u32 cur; char p18[4];
+    char p0[4]; char *start; char *end; char *base; char p10[4]; char *cur; char p18[4];
     virtual void v0(); virtual u8 open(char *, int); virtual void v2(); virtual void v3(); virtual void v4(); virtual int fill(void *, u32); virtual void v6(); virtual void refill();
     int read(void *dst, u32 n) {
         if (cur + n >= end) {
@@ -40,8 +40,8 @@ extern char D_80361984[];
 extern char D_803c1e58[];
 extern char D_8038d3c8[];
 extern char D_803d843c[];
-extern int sda_m602c;
-extern int sda_m6030;
+extern void *sda_m602c;
+extern void *sda_m6030;
 extern u8 sda_m6ffc;
 extern int sda_m7f1c;
 void fn_8006b3d8(void);

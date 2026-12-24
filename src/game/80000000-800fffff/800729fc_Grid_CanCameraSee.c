@@ -8,7 +8,7 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern W *sda_m7538;
 extern f32 fabsf_ptr(f32 *);
-extern u8 Grid_SegmentIsBlocked(W *, V3 *, V4 *, int, int, f32);
+extern u8 Grid_SegmentIsBlocked(W *, V3 *, V4 *, int, void *, f32);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;

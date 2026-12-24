@@ -1,7 +1,7 @@
 /* Acta3_HydraHeadHitReact_dtor @ 801556c0  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), (0, 0), (0, 0), 'bitf']) - worker B */
 #include "match/ctx.h"
 #include "match/ai_character.h"
-extern s32 sda13_m69c0;
+extern char *sda13_m69c0;
 extern char D_80323998[];
 /* destructor of the Hydra head hit-react activity: frees its handle (+0x18), tells the boss object (80155e18,
  * 8014abe8) and clears the owner's battle mode */
@@ -13,7 +13,7 @@ typedef struct HitReactAct {
 void *__dt__8ActivityFv(HitReactAct *, int);
 void fn_8014abe8(void *);
 void *fn_80155e18(void);
-void fn_80279bf4(s32, s32 *);
+void fn_80279bf4(void *, s32 *);
 
 HitReactAct *fn_801556c0(HitReactAct *a) {
     Character *o;

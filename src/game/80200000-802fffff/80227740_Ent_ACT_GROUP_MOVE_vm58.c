@@ -2,13 +2,13 @@
 #include "match/ctx.h"
 #include "match/C/ctx_C.h"
 extern char D_8035B330[];
-s32 EntityManager_get_entity_mapped(M2C_UNK, s32);
-s32 fn_80227740(const char *arg0) {
+void *EntityManager_get_entity_mapped(void *, s32);
+void *fn_80227740(const char *arg0) {
     u32 temp_r4;
 
     temp_r4 = M2C_CFIELD(arg0, u32 *, 0x24);
     if (temp_r4 == 0U) {
         return 0;
     }
-    return EntityManager_get_entity_mapped(((s32)D_8035B330), (s32) temp_r4);
+    return EntityManager_get_entity_mapped((D_8035B330), temp_r4);
 }

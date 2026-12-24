@@ -10,9 +10,9 @@ struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {
 #include "include/shared/battle_stats.h"
 double __frsqrte(double);
 extern "C" float D_804782E0[16];
-extern "C" u8 GridElement_find_attackable(void *, Character *, float, float, V3 *, int, float *);
-extern "C" Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, int xa, float r);
-Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
+extern "C" u8 GridElement_find_attackable(void *, Character *, float, float, V3 *, void *, float *);
+extern "C" Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, void *xa, float r);
+Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, void *xa, float r)
 {
   f32 tmp;
   float loc;

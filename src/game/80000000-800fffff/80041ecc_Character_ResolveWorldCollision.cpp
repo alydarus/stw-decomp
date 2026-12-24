@@ -16,9 +16,9 @@ extern struct {
     f32 t, dt;
     char pad[0x10];
 } D_80360434;
-extern int sda_m7538;
-extern "C" u8 Grid_ClipMove(int, Character *, V3 *, V4 *, V3 *, f32);
-extern "C" u8 GridElement_ClipMove(int, Character *, V3 *, V4 *, V3 *, f32);
+extern char *sda_m7538;
+extern "C" u8 Grid_ClipMove(void *, Character *, V3 *, V4 *, V3 *, f32);
+extern "C" u8 GridElement_ClipMove(void *, Character *, V3 *, V4 *, V3 *, f32);
 extern "C" void Character_OnWallContact(Character *, V3 *);
 extern "C" void fn_80089a44(void *, f32 *);
 extern "C" void Character_UpdateGround(Character *);
@@ -68,7 +68,7 @@ extern "C" void Character_ResolveWorldCollision(Character *o) {
         if (dx * dx + dy * dy + dz * dz >= 1.0f) {
             r = Grid_ClipMove(sda_m7538, o, &(*(V3 *)&o->prev_pos), &p, (V3 *)&n, o->radius);
         } else {
-            r = GridElement_ClipMove((int)o->link.cell, o, &(*(V3 *)&o->prev_pos), &p, (V3 *)&n, o->radius);
+            r = GridElement_ClipMove(o->link.cell, o, &(*(V3 *)&o->prev_pos), &p, (V3 *)&n, o->radius);
         }
     }
     if (r) {
@@ -106,6 +106,6 @@ extern "C" void Character_ResolveWorldCollision(Character *o) {
     o->pos.y = p.y;
     o->pos.z = p.z;
     o->pos.w = p.w;
-    o->x60c = (struct Cell *)((int)o->link.cell);
+    o->x60c = (struct Cell *)(o->link.cell);
     Character_UpdateGround(o);
 }

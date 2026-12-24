@@ -42,7 +42,7 @@ extern "C" {
 extern s8 sda_m7246;
 extern s8 sda_m7247;
 void Character_TakeFallDamage(Character *, f32);
-void Character_TakeSimpleDamage(Character *, int, int);
+void Character_TakeSimpleDamage(Character *, int, void *);
 void Enter__17Activity_8031C08CFv(Act *o);
 }
 void Enter__17Activity_8031C08CFv(Act *o)

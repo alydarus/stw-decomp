@@ -11,12 +11,12 @@ typedef struct S80203450 {
 } S80203450;
 extern char sda13_m6630;
 
-s32 Rng_int(s32, M2C_UNK);
+s32 Rng_int(void *, M2C_UNK);
 
 void fn_80203450(char *arg0, s8 arg1, s8 arg2, S80203450 *arg3, u8 arg4) {
     arg3->x51 = arg1;
     arg3->x52 = arg2;
-    arg3->x4c = (s32) (arg4 + Rng_int(((s32)&sda13_m6630), 0x3C));
+    arg3->x4c = (arg4 + Rng_int((&sda13_m6630), 0x3C));
     arg3->x48 = (f32) (2.0f);
     arg3->x50.b0 = 1;
 }

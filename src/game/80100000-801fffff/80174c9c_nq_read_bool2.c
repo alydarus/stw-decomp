@@ -7,5 +7,5 @@ extern s32 sda13_m7078;
 extern s32 sda13_m69c0;
 extern s32 sda13_m7010;
 //@ 80174c9c nq_read_bool2
-void Entity_set_enabled(s32, u8);
-u8 *fn_80174c9c(s32 a, u8 *p) { if (sda13_m7010 == 3) { Entity_set_enabled(a, (u8)(*p++ != 0)); } return p; }
+void Entity_set_enabled(void *, u8);
+u8 *fn_80174c9c(void *a, u8 *p) { if (sda13_m7010 == 3) { Entity_set_enabled(a, (u8)(*p++ != 0)); } return p; }

@@ -10,7 +10,7 @@ struct Character {
     char p324[0x445 - 0x324];
     u8 state;
     char p446[0x548 - 0x446];
-    int id;
+    void *id;
 };
 struct Slot {
     Character *character;
@@ -23,7 +23,7 @@ template <class T, int N> struct Arr {
 };
 struct Owner {
     char p0[4];
-    int x4;
+    void *x4;
     char p8[0x44 - 8];
     u8 x44;
     char p45[0x64 - 0x45];
@@ -36,7 +36,7 @@ struct Owner {
 extern "C" Character *Group_Refresh(Slot *, u8 i, int);
 extern "C" void fn_800a2548(Owner *, s8 i);
 extern "C" void Tactics_FlagGroup(Owner *, s8 i, Character *);
-extern "C" void fn_800e7694(int, int, int);
+extern "C" void fn_800e7694(void *, void *, int);
 
 inline Character *RefreshSlot(Owner *o, s8 i)
 {

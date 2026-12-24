@@ -25,8 +25,8 @@ extern char *sda13_m7504;
 extern void *sda13_m7708;
 extern char D_80361bf8[], D_8035b330[];
 extern "C" {
-int TextManager_GetText(void *, int, int);
-void Banner_SetText(void *, int);
+void *TextManager_GetText(void *, int, int);
+void Banner_SetText(void *, void *);
 void fn_8015f5c0(S30 *);
 void EntityManager_restore_state(void *, int);
 void Character_RestoreSnapshot(void *, void *);

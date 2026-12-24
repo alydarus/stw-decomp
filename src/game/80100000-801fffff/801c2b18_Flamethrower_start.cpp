@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { int x0; u16 page; u16 slot; } E;
+typedef struct { void *x0; u16 page; u16 slot; } E;
 struct Bits {   /* bitmap of used blocks */
     u8 *p;
     u8 &operator[](int i) { return p[i >> 3]; }

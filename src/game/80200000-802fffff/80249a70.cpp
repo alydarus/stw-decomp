@@ -7,12 +7,12 @@
    The last free item is kept for one kind only, the one in the global at r13-0x7708. */
 struct Item { char p0[0x14]; int id; };
 struct Handle { int type; int id; void *pool; };
-extern unsigned sda13_m7708;
-extern "C" void fn_80249cc4(Item *, unsigned);
+extern char *sda13_m7708;
+extern "C" void fn_80249cc4(Item *, void *);
 struct Pool {
     int x0; int cap; int count; int xc; Item **items;
 };
-extern "C" Handle fn_80249a70(Pool *o, unsigned a) {
+extern "C" Handle fn_80249a70(Pool *o, void *a) {
     Handle h;
     h.type = -1;
     h.id = 0;

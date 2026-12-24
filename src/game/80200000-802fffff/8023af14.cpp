@@ -31,8 +31,8 @@ static inline void Scale(M *m, f32 x, f32 y, f32 z) {
     for (j = 0; j < 4; j++) { m->m[0][j] *= x; b[j] *= y; c[j] *= z; }
 }
 static inline void SetC(E *e, Col c) { e->c.r = c.r; e->c.g = c.g; e->c.b = c.b; e->c.a = c.a; }
-extern "C" void fn_8023af14(O *o, Col *cin, f32 f);
-void fn_8023af14(O *o, Col *cin, f32 f)
+extern "C" void fn_8023af14(O *o, Col cin, f32 f);
+void fn_8023af14(O *o, Col cin, f32 f)
 {
     Col c;
     M m;
@@ -43,12 +43,12 @@ void fn_8023af14(O *o, Col *cin, f32 f)
     for (i = 0; i < 20; i++) {
         f32 ph = D_803e3be4.v58 * (f32)i + o->x3cc;
         f32 a;
-        c = *cin;
+        c = cin;
         a = 3.1415927f * (ph / D_803e3be4.v10);
         if (ph < D_803e3be4.v60) {
-            c.a = (int)((f32)cin->a * (ph / D_803e3be4.v58));
+            c.a = (int)((f32)cin.a * (ph / D_803e3be4.v58));
         } else if (ph > D_803e3be4.v5c) {
-            { u8 a0 = cin->a; c.a = a0 - (u8)(int)((f32)a0 * ((ph - D_803e3be4.v5c) / D_803e3be4.v58)); }
+            { u8 a0 = cin.a; c.a = a0 - (u8)(int)((f32)a0 * ((ph - D_803e3be4.v5c) / D_803e3be4.v58)); }
         }
         c.g = c.a;
         {

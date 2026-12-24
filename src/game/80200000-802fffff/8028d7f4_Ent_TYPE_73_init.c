@@ -11,9 +11,9 @@ typedef struct Entity_80340148 {
 } Entity_80340148;
 
 void fn_8015f5c4(Effect **, const char *);
-void Sound_BuildEffectList(const char *, Effect **, int);
+void Sound_BuildEffectList(const char *, Effect **, void *);
 
-void fn_8028d7f4(Entity_80340148 *e, int v, int unused) {
+void fn_8028d7f4(Entity_80340148 *e, int v, void *unused) {
     e->x18 = v;
     Sound_BuildEffectList("MISSION_FAILED", &e->effect, 0);
     fn_8015f5c4(&e->effect, "MISSION_FAILED");

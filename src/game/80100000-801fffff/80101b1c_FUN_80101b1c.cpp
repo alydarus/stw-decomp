@@ -30,7 +30,7 @@ struct Seg {
 struct O;
 struct It {
     Class_v803230cc **cur;
-    unsigned long before; /* address of the slot before the first one */
+    char *before; /* address of the slot before the first one */
     Class_v803230cc **last;
     Seg *prev;
     Seg *seg;
@@ -65,7 +65,7 @@ struct O {
     It begin() { return It(count ? widgets : 0, this); }
     It end() { return It(0, this); }
 };
-inline It::It(Class_v803230cc **c, O *o) : cur(c), before((unsigned long)o->widgets - sizeof(Class_v803230cc *)), last(o->widgets + o->count), prev(o->prev), seg(o->next) {}
+inline It::It(Class_v803230cc **c, O *o) : cur(c), before((char *)o->widgets - sizeof(Class_v803230cc *)), last(o->widgets + o->count), prev(o->prev), seg(o->next) {}
 
 extern "C" void Place__4MenuFv(O *o) {
     for (It i = o->begin(); i.cur != o->end().cur; ++i) {

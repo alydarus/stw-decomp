@@ -14,8 +14,8 @@ typedef struct S80258434 {
     s32 xf8;
     u8 xfc;
 } S80258434;
-extern s32 sda13_m69c0;
-s32 fn_80263a28(s32, s32);
+extern char *sda13_m69c0;
+s32 fn_80263a28(void *, s32);
 void fn_80258434(S80258434 *arg0) {
     s32 temp_r3;
     s32 temp_r3_2;

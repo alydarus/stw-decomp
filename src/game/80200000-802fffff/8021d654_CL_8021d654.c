@@ -1,8 +1,8 @@
 /* CL_8021d654 @ 8021d654  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
-extern int D_8047922c;
-u8 SpriteEffectsManager_IsValidHandle(int, int);
-void SpriteEffectsManager_RemoveEffect(int, int *);
+extern void *D_8047922c;
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_RemoveEffect(void *, int *);
 typedef struct E { char p[0x24]; int h0; int h1; int h2; char q[0x10]; } E;
 typedef struct L { int p0; int cnt; E *arr; E **items; } L;
 void fn_8021d654(L *l, int *ip) {

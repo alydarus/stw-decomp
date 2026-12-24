@@ -311,7 +311,7 @@ extern C08 **sda13_m6da0;
 extern u8 sda13_m6cbd;
 extern void *sda13_m6d80;
 extern int sda13_m6c94;
-extern int sda13_m6d88;
+extern void *sda13_m6d88;
 extern int sda13_m6d84;
 void fn_8026535c(void);
 void *fn_80268b30(u32, void *, const char *, int, int);

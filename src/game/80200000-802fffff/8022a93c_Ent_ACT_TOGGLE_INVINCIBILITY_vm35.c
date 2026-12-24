@@ -6,11 +6,11 @@ typedef struct S8022a93c {
     char p38[0x68 - 0x38];
     u8 x68;
     char p69[0x8c - 0x69];
-    s32 x8c;
+    void *x8c;
     char p90[0x99 - 0x90];
     s8 x99;
 } S8022a93c;
-M2C_UNK Flipbook_PlayOnce(s32, u8);
+M2C_UNK Flipbook_PlayOnce(void *, u8);
 M2C_UNK Entity_set_enabled(S8022a93c *, M2C_UNK);    /* Entity_set_enabled */
 M2C_UNK fn_8022b664(S8022a93c *);
 /* reads a little-endian word from the stream; returns the stream after it */

@@ -37,10 +37,10 @@ struct G_8035a138 {
 
 extern const C3 sda2_m6574;
 extern struct G_8035a138 D_8035a138;
-extern void Lights_StartAt(Lights *, int, C3 *, int, int, int, float, float, float);
-extern void FlashLight_Start(S21 *, int, V4 *, int, float, float);
+extern void Lights_StartAt(Lights *, void *, C3 *, int, int, void *, float, float, float);
+extern void FlashLight_Start(S21 *, void *, V4 *, int, float, float);
 
-void fn_800e0028(LightList *list, int a, float t) {
+void fn_800e0028(LightList *list, void *a, float t) {
     C3 c = sda2_m6574;
     V4 v;
     float x;

@@ -71,7 +71,7 @@ struct M44 {
 };
 /* texture slot table (0x14 bytes each) */
 struct TexSlot {
-    int pal;
+    void *pal;
     int obj;
     char p8[0xc];
 };
@@ -94,7 +94,7 @@ extern Gfx D_803a64dc;          /* off = drawing disabled */
 extern u32 sda_m6550;           /* last loaded texture */
 extern u32 sda_m6548, sda_m7c64; /* texture slot range drawn here */
 extern int sda_m744c;           /* current TEV mode */
-extern int sda_m7458;
+extern void *sda_m7458;
 extern f32 sda_m7c70, sda_m7c6c; /* fade start / end, in sprite sizes */
 extern "C" {
 double cos(double);
@@ -102,7 +102,7 @@ double sin(double);
 void GXLoadTexObj(int obj, int map);
 void RenderState_SetTevMode(int);
 void RenderState_SetTextureStages(int mode);
-void RenderState_apply(int pal);
+void RenderState_apply(void *pal);
 void GXSetCullMode(int);
 void GXSetZCompLoc(int);
 void GXSetZMode(int, int, int);

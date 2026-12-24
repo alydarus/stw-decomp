@@ -1,8 +1,8 @@
 /* 8007252c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HitList170_Insert */
 #include "match/ctx.h"
-typedef struct N { struct N *next; int v; float key; } N;
+typedef struct N { struct N *next; void *v; float key; } N;
 typedef struct { char p[0x7f8]; N *free; N *head; int pad; unsigned max; } O;
-int HitList170_Insert(O *o, int v, float key) {
+int HitList170_Insert(O *o, void *v, float key) {
     N *n = o->free;
     unsigned cnt = 0;
     N *prev = 0;

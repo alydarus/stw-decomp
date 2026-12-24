@@ -7,10 +7,10 @@ typedef struct S8024c6ec {
     char *x8;
     char *xc;
 } S8024c6ec;
-void fn_8024cfd0(int);
+void fn_8024cfd0(void *);
 void fn_8024c6ec(S8024c6ec *p) {
     u16 i; u16 j;
-    for (i = 0; i < p->x6; i++) fn_8024cfd0(((int *)p->xc)[i]);
+    for (i = 0; i < p->x6; i++) fn_8024cfd0(((void **)p->xc)[i]);
     for (j = 0; j < p->x4; j++) ((char **)p->xc)[j] = p->x8 + j * 0x27c;
     p->x6 = 0;
 }

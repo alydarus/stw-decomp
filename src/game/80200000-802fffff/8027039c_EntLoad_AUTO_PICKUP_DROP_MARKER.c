@@ -38,22 +38,22 @@ static const char *const pre_8030daf8[] = {
 };
 
 extern char D_8033E328[];
-int __ct__10D_8032dbc4FiRC2V3fff(int, int, int);
+void *__ct__10D_8032dbc4FiRC2V3fff(void *, int, void *);
 /* fn_80268b30: allocation with a tag, the source file name, the line and the alignment */
-int fn_80268b30(int, int, int, int, int);
+void *fn_80268b30(int, void *, void *, int, int);
 /* field names are address names; v3c..v44 is a 3-float vector */
 struct Src { char pad0[0x38]; int v38; f32 v3c, v40, v44; };
 
-int fn_8027039c(int unused, struct Src **srcp)
+void *fn_8027039c(void *unused, struct Src **srcp)
 {
     struct { f32 x, y, z; } v;
     struct Src *src = *srcp;
-    int obj = fn_80268b30(44, (int)D_8033E328, (int)"GC_HW2_Release_Prefix.h", 51, 4);
+    void *obj = fn_80268b30(44, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     if (obj != 0) {
         v.x = src->v3c;
         v.y = src->v40;
         v.z = src->v44;
-        obj = __ct__10D_8032dbc4FiRC2V3fff(obj, src->v38, (int)&v);
+        obj = __ct__10D_8032dbc4FiRC2V3fff(obj, src->v38, &v);
     }
     return obj;
 }

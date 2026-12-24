@@ -90,9 +90,9 @@ static const char *const pre_[] = {
 ".bin"
 };
 
-extern "C" void CopyBytes(void *, u32, u32);
+extern "C" void CopyBytes(void *, const void *, u32);
 struct PackedFile {
-    char p0[8]; u32 end; u32 base; u32 eof; u32 cur; char p18[4];
+    char p0[8]; char *end; char *base; char *eof; char *cur; char p18[4];
     PackedFile();
     ~PackedFile();
     virtual void v0();

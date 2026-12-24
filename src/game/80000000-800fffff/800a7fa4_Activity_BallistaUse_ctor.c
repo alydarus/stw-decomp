@@ -1,4 +1,4 @@
-/* Activity_BallistaUse_ctor @ 800a7fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_BallistaUseFP9Characteri */
+/* Activity_BallistaUse_ctor @ 800a7fa4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_BallistaUseFP9CharacterPv */
 /* The health mode is kept in the activity while it runs. */
 /* Character fields from character_generated.h. */
 /* Constructor of the activity that 80021a18 builds in the slot of a character; the class name keeps the address. */
@@ -7,7 +7,7 @@
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { u16 h; char p2[2]; Character *owner; int id; void *xc; int x10; int saved_health_mode; } O;
+typedef struct { u16 h; char p2[2]; Character *owner; int id; void *xc; void *x10; int saved_health_mode; } O;
 typedef struct { struct Bits8 b; } OB;
 extern char D_80311958[], D_8031bb44[];
 extern void SetFlag42__7TacticsFv(Health *);
@@ -23,7 +23,7 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->id = 0xbb;
     o->xc = D_8031bb44;
 }
-O *__ct__20Activity_BallistaUseFP9Characteri(O *o, Character *a, int v) {
+O *__ct__20Activity_BallistaUseFP9CharacterPv(O *o, Character *a, void *v) {
     init(o, a, 0, 1);
     a->state30c.b6 = 1;
     o->x10 = v;

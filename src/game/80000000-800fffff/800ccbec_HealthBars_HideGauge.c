@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { int a, b, c, w; } S16;
 typedef struct { S16 *x0; u16 h4; u16 h6; } P;
-typedef struct { P *slot; unsigned index; P *icon_slot; unsigned icon_index; char p10[0x40 - 0x10]; u8 active; char p41[3]; P *power_slot; unsigned power_index; P *power_fill_slot; unsigned power_fill_index; char p54[0x80 - 0x54]; unsigned target_object; } O;
+typedef struct { P *slot; unsigned index; P *icon_slot; unsigned icon_index; char p10[0x40 - 0x10]; u8 active; char p41[3]; P *power_slot; unsigned power_index; P *power_fill_slot; unsigned power_fill_index; char p54[0x80 - 0x54]; void *target_object; } O;
 static inline void inv(P *p, unsigned i) {
     int k;
     for (k = 6; k != 0; k--) {
@@ -17,7 +17,7 @@ static inline void inv(P *p, unsigned i) {
         i++;
     }
 }
-void HealthBars_HideGauge(O *o, unsigned key) {
+void HealthBars_HideGauge(O *o, void *key) {
     if (key != o->target_object) return;
     o->target_object = 0;
     o->active = 0;

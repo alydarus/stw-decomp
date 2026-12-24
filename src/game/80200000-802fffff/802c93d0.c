@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 /* MSL fseek: _fseek (802c943c) inside the file-system critical region (2) */
 void __begin_critical_region(int);
-int _fseek(int, int, int);
+int _fseek(void *, int, int);
 void __end_critical_region(int);
-int fseek(int file, int offset, int whence) {
+int fseek(char *file, int offset, int whence) {
     int r;
     __begin_critical_region(2);
     r = _fseek(file, offset, whence);

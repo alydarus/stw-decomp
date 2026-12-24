@@ -8,13 +8,13 @@ typedef struct O { ActivityData base; char p10[0x8]; Q *x18; char p1c[0x54]; flo
 extern char D_80331710[];
 extern char D_803af484[];
 extern Character *sda_m7708;
-extern void __ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(O *, Character *, int, int, int);
+extern void __ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(O *, Character *, int, void *, void *);
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void CombatActivity_SetState2(O *);
 extern void CombatManager_post_note8(void *, Character *);
 extern void fn_80204340(void *, int, Character *);
-O *Activity_80331710_ctor(O *o, Character *p, int a, int b, int c) {
+O *Activity_80331710_ctor(O *o, Character *p, void *a, void *b, int c) {
     float u;
     __ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(o, p, 0x24, a, b);
     o->base.vtbl = D_80331710;

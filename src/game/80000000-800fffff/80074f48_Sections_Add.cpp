@@ -5,10 +5,10 @@
 
 struct List {
     char p0[0x50];
-    int item[32];
+    void *item[32];
     int count;
 };
-extern "C" void Sections_Add(List *l, int v) {
+extern "C" void Sections_Add(List *l, void *v) {
     l->item[l->count] = v;
     l->count++;
 }

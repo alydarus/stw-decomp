@@ -6,11 +6,11 @@
 typedef struct EntityManager {
     char p0[0x48];
     int trigger_id[2000];
-    int trigger_arg[2000];
+    void *trigger_arg[2000];
     u32 trigger_head;
 } EntityManager;
 
-void EntityManager_queue_trigger(EntityManager *m, int id, int arg) {
+void EntityManager_queue_trigger(EntityManager *m, int id, void *arg) {
     u32 n;
     m->trigger_id[m->trigger_head] = id;
     m->trigger_arg[m->trigger_head] = arg;

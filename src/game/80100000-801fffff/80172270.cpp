@@ -47,12 +47,12 @@ struct OwnEntity {
 };
 
 extern "C" {
-extern int sda_m7538;
+extern char *sda_m7538;
 extern char D_80358f58[];
 extern char D_8035b330[];
 void Character_SaveSnapshot(Character *, ActorState *);
 void RemoveActor__15Entity_8032C0F4FUc(OwnEntity *, int);
-void Grid_DropPointToFloor(int, V4 *);
+void Grid_DropPointToFloor(void *, V4 *);
 void Entity_set_enabled(OwnEntity *, int);
 Character *ActiveCharacters_Activate(char *, int, V4 *);
 int strcmp(const char *, const char *);

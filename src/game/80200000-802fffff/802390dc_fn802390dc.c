@@ -1,7 +1,7 @@
 /* fn802390dc @ 802390dc  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-s32 fn_802390dc(int a, s32 x) {
+s32 fn_802390dc(void *a, s32 x) {
     switch (x) {
     case 0x129: return 0x12b;
     case 0x12a: return 0x12c;

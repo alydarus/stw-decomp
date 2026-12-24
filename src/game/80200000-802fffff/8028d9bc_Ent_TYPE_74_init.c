@@ -7,6 +7,6 @@ typedef struct Entity_80340028 {
     int x14;
 } Entity_80340028;
 
-void fn_8028d9bc(Entity_80340028 *e, int v, int unused) {
+void fn_8028d9bc(Entity_80340028 *e, int v, void *unused) {
     e->x14 = v;
 }

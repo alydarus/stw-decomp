@@ -8,7 +8,7 @@ extern char D_80358f58[];
 extern float fabsf_ptr(float *);
 extern void Character_SeparatePair(char *, O *, E *, float *, float *, float *);
 extern float sda2_m5c68;
-void fn_80162004(int a, O *o) {
+void fn_80162004(void *a, O *o) {
     float f;
     float d;
     int off;

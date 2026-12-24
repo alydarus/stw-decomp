@@ -1,7 +1,7 @@
 /* 801aed28 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FileStream_ReadNext */
 #include "match/ctx.h"
 typedef unsigned int u32;
-typedef struct { char p[0x3c]; char x3c[0x13c - 0x3c]; u32 x13c; int x140; int x144; int x148; int x14c; u32 x150; } E;
+typedef struct { char p[0x3c]; char x3c[0x13c - 0x3c]; u32 x13c; int x140; void *x144; void *x148; int x14c; u32 x150; } E;
 extern E D_8032ebc0[10];
 extern u32 sda_m6960;
 extern char D_80301820[];
@@ -11,8 +11,8 @@ extern void *DVDConvertPathToEntrynum(const char *);
 extern void DVDFastOpen(void *, E *);
 extern void OSPanic(const char *, int, const char *, ...);
 extern void FileStream_ReadDone(int, void *);
-extern void DVDReadAsyncPrio(E *, int, int, int, void (*)(int, void *), int);
-int FileStream_ReadNext(const char *path, int a, int b, int c, int d, int unused, int unused2) {
+extern void DVDReadAsyncPrio(E *, void *, int, int, void (*)(int, void *), int);
+int FileStream_ReadNext(const char *path, void *a, int b, int c, void *d, int unused, int unused2) {
     char buf[0x108];
     char *p;
     u32 i;

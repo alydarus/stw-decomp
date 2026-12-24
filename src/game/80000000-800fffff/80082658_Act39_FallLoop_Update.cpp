@@ -56,7 +56,7 @@ void FxHandle_stop(Sound *);
 void FxHandle_update(Sound *, V3 *);
 void FxHandle_play(Sound *, V3 *);
 u8 fn_80264810(Stream *);
-void Character_ApplyDamage(Character *, int, int, int);
+void Character_ApplyDamage(Character *, int, void *, int);
 void fn_80206810(void *);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);

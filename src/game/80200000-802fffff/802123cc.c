@@ -12,16 +12,16 @@ extern void *sda_m6a54;
 extern void fn_80193f64(void *, int, int, float);
 extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
 extern void SpriteEffectsManager_ClearHandle(void *, int *);
-extern int SpriteEffectsManager_StartAresFireAt(void *, V4 *, int);
-extern int SpriteEffectsManager_StartFireKind3(void *, V3 *, int);
-extern int SpriteEffectsManager_StartFireKind4(void *, V3 *, int);
+extern int SpriteEffectsManager_StartAresFireAt(void *, V4 *, void *);
+extern int SpriteEffectsManager_StartFireKind3(void *, V3 *, void *);
+extern int SpriteEffectsManager_StartFireKind4(void *, V3 *, void *);
 extern int SpriteEffectsManager_StartFireKind6(void *, V3 *, V4 *);
 extern int SpriteEffectsManager_StartFireKind7(void *, V3 *, V4 *);
 extern int SpriteEffectsManager_StartFireKind8(void *, V3 *, V4 *);
 extern int SpriteEffectsManager_StartFireKind9(void *, V3 *, V4 *);
-extern int SpriteEffectsManager_StartFireKind1(void *, V3 *, int);
-extern int SpriteEffectsManager_StartFireKind2(void *, V3 *, int);
-extern int SpriteEffectsManager_StartFireKind0(void *, V3 *, int);
+extern int SpriteEffectsManager_StartFireKind1(void *, V3 *, void *);
+extern int SpriteEffectsManager_StartFireKind2(void *, V3 *, void *);
+extern int SpriteEffectsManager_StartFireKind0(void *, V3 *, void *);
 extern double cos(double);
 extern double sin(double);
 static inline void s3f_(float *v, float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
@@ -37,7 +37,7 @@ static inline void rot(V3 *v, float a) {
     v->x = v->x * sn + v->z * cs;
     v->z = x * -cs + v->z * sn;
 }
-u8 fn_802123cc(O *o, V3 *pos, int type, int k, float r, float ang) {
+u8 fn_802123cc(O *o, V3 *pos, int type, void *k, float r, float ang) {
     int i;
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the saved f31 to o->v[0].w / o->v[1].w (fix for PC port) */
     o->xa4 = r;

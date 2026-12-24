@@ -5,7 +5,7 @@
 typedef struct 
 {
   Character *who;
-  int by;
+  void *by;
   f32 start;
   f32 end;
   f32 lit;
@@ -26,7 +26,7 @@ extern char *sda_m69c0;
 extern void Burns_StopGassedEffects(O *, T *);
 extern void Burns_RemoveAt(O *, int *);
 extern int fn_8024a568(char *, Character *);
-extern void Character_TakeBurnDamage(Character *, int, int, int);
+extern void Character_TakeBurnDamage(Character *, int, void *, int);
 extern void Activities_StartGassedCower(struct Bits8 *);
 extern void FxHandle_update(char *, char *);
 inline static int busy(Character *p)

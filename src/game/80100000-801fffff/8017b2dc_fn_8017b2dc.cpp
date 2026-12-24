@@ -53,7 +53,7 @@ extern "C" {
 u32 Rng_int(int *rng, int n);
 void Entity_set_enabled(Class_v80316cf0 *e, int en);
 void Character_AddDeathDrop(Character *c, int a, int b);
-int EntityManager_spawn_pickup(char *mgr, Class_v80316cf0 *e, const V *v, int k, int c, int f, u8 d, int g, const V *w);
+int EntityManager_spawn_pickup(char *mgr, Class_v80316cf0 *e, const V *v, int k, int c, void *f, u8 d, int g, const V *w);
 void Entity_trigger_target(Class_v80316cf0 *self, Class_v80316cf0 *other);
 }
 

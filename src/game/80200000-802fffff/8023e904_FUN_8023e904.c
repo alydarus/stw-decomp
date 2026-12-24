@@ -1,9 +1,9 @@
 /* FUN_8023e904 @ 8023e904  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_8023e94c(s32);
-M2C_UNK fn_80268d78(s32);
+M2C_UNK fn_8023e94c(void *);
+M2C_UNK fn_80268d78(void *);
 
-s32 __dt__10T_80447eccFv(s32 arg0, s16 arg1) {
+void *__dt__10T_80447eccFv(void *arg0, s16 arg1) {
     if (arg0 != 0) {
         fn_8023e94c(arg0);
         if (arg1 > 0) {

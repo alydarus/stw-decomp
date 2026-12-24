@@ -6,10 +6,10 @@ typedef struct S80219760 {
     char p8[0x4];
     void *xc;
 } S80219760;
-void fn_80218444(int, int, f32);
+void fn_80218444(void *, int, f32);
 void fn_80219760(S80219760 *p, int r4, f32 f1) {
     int i;
     for (i = 0; i < p->x4; i++) {
-        fn_80218444(((int *)p->xc)[i], r4, f1);
+        fn_80218444(((void **)p->xc)[i], r4, f1);
     }
 }

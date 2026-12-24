@@ -24,7 +24,7 @@ typedef struct Order {
     u8 started;
 } Order;
 void fn_800227f0(ActivityData *, int);
-void Character_SetOrder(Character *, int, int);
+void Character_SetOrder(Character *, void *, int);
 void Entity_trigger_self(Order *, int);
 void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Order *ent, int arg) {
     Character *chr;
@@ -44,6 +44,6 @@ void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Order *ent, int arg) {
     }
     Entity_trigger_self(ent, arg);
     if (!ent->bit6 && chr->order_cur == ent) {
-        Character_SetOrder(chr, (int)chr->order_default, 1);
+        Character_SetOrder(chr, chr->order_default, 1);
     }
 }

@@ -35,7 +35,7 @@ extern "C" void fn_8004aae0(Character *, Character *);
 extern "C" void FxHandle_stop(H *);
 extern "C" void FxHandle_play(H *, V4 *);
 extern "C" void FxHandle_update(H *, V4 *);
-extern "C" void Character_ApplyDamage(Character *, int, int, int);
+extern "C" void Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void fn_80206810(void *);
 extern "C" double atan2(double, double);
 static inline float sqf(float a) { return a * a; }

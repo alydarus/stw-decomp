@@ -21,7 +21,7 @@ extern "C" u8 Entity_is_enabled(O *);
 extern "C" W *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_8022430c(char *, V4 *, void *, float);
 extern "C" void fn_801472cc(char *, int, V4 *);
-extern "C" void Grid_Blast(void *, V4 *, float, int, V4 *, bool, int, int);
+extern "C" void Grid_Blast(void *, V4 *, float, int, V4 *, bool, void *, int);
 extern "C" void fn_8022bf6c(O *o) {
     if (Entity_is_enabled(o)) {
         V4 v;

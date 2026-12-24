@@ -22,14 +22,14 @@ typedef struct {
   void *texcoords;
 } S;
 extern int sda_m744c;
-extern int sda_m7444;
-extern int sda_m7458;
+extern void *sda_m7444;
+extern void *sda_m7458;
 extern f32 D_803848a8[3][4];
 extern char D_80338aa0[];
 extern u8 D_803a64dc[];
 extern void RenderState_SetTevMode(int);
 extern void RenderState_SetTextureStages(int);
-extern void RenderState_apply(int);
+extern void RenderState_apply(void *);
 extern void GXSetBlendMode(int, int, int, int);
 extern void GXSetDstAlpha(int, int);
 extern void GXSetZMode(int, int, int);

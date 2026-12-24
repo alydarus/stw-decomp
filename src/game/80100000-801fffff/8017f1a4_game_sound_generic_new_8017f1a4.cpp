@@ -16,13 +16,13 @@ extern char D_8032e2b0[];
 extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8032e2b0, "GC_HW2_Release_Prefix.h", 51, 4); }
 struct SampleNode {
-    int sample;
+    void *sample;
     SampleNode *prev, *next;
-    SampleNode(int s, SampleNode *p) : sample(s), prev(p), next(0) {}
+    SampleNode(void *s, SampleNode *p) : sample(s), prev(p), next(0) {}
 };
 struct SampleList {
     SampleNode *first, *last;
-    void Add(int sample) {
+    void Add(void *sample) {
         if (last) {
             SampleNode *n = new SampleNode(sample, last);
             last->next = n;
@@ -41,7 +41,7 @@ struct Sound_8017ef58 {    /* more fields follow, see 0x8017ef58 */
     u8 samples;
     SampleList list;
 };
-extern "C" int fn_80267de0(const char *file);    /* loads a sample */
+extern "C" void *fn_80267de0(const char *file);    /* loads a sample */
 extern "C" void fn_8017f1a4(Sound_8017ef58 *s, const char *file, u8 unused) {
     if (sda_m6cbd) {
         s->list.Add(fn_80267de0(file));

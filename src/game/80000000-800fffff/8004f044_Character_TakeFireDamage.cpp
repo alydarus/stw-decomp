@@ -35,7 +35,7 @@ extern "C" int Rage_is_active(void *);
 extern "C" int Character_ApplyDamage(Character *, int, Character *, int);
 extern "C" void Character_StartImpactReaction(Character *, u16, Character *, V3 *, int);
 extern "C" void Character_notify_ai_of_hit(Character *, Character *, int);
-extern "C" void Light__5BurnsFP9Charactersfi(void *, Character *, s16, f32, Character *);
+extern "C" void Light__5BurnsFP9CharactersfPv(void *, Character *, s16, f32, Character *);
 
 extern "C" void Character_TakeFireDamage(Character *f, Character *t)
 {
@@ -73,5 +73,5 @@ extern "C" void Character_TakeFireDamage(Character *f, Character *t)
         }
         Character_notify_ai_of_hit(f, t, 0);
     }
-    Light__5BurnsFP9Charactersfi(D_803c8678, f, 10, 5.0f, t);
+    Light__5BurnsFP9CharactersfPv(D_803c8678, f, 10, 5.0f, t);
 }

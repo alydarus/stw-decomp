@@ -88,7 +88,7 @@ s32 fn_80279ae4(EffectPool *, Character *, s8);
 void fn_80279bf4(EffectPool *, s32 *);
 void fn_80204340(void *, s32, Character *);
 u8 fn_8027988c(EffectEntry *, V4 *, f32); /* result tested and 0.5f passed in f1 here; the catalogue signature lists two arguments */
-void Light__5BurnsFP9Charactersfi(void *, Character *, s16, f32, Character *);
+void Light__5BurnsFP9CharactersfPv(void *, Character *, s16, f32, Character *);
 }
 
 struct Follower {
@@ -155,6 +155,6 @@ extern "C" void Acta3_HydraHeadHitReact_Update(Follower *o)
     if (o->delay >= 0.0f) {
         o->delay -= D_80360434.dt;
     } else if (!((const Chr *)sda_m7708)->busy() && o->handle != -1) {
-        if (o->near_bone(5) || o->near_bone(6)) Light__5BurnsFP9Charactersfi(D_803c8678, sda_m7708, 0x14, 10.0f, o->base.owner);
+        if (o->near_bone(5) || o->near_bone(6)) Light__5BurnsFP9CharactersfPv(D_803c8678, sda_m7708, 0x14, 10.0f, o->base.owner);
     }
 }

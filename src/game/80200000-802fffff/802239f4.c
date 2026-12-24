@@ -6,7 +6,7 @@ typedef struct { f32 x, y, z, w; } V4;
 extern char *sda_m69c0;
 extern char D_8038d9e0[];
 extern void fn_800e0124(void *, V3 *, f32);
-extern int fn_8021d4f4(void *, V3 *, int, int, int, V3 *);
+extern int fn_8021d4f4(void *, V3 *, int, int, void *, V3 *);
 static inline void add3(V4 *q, const V3 *p, f32 ox, f32 oy, f32 oz) {
     f32 qx = p->x + ox;
     f32 qz = p->z + oz;

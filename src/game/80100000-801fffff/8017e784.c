@@ -4,14 +4,14 @@ typedef unsigned char u8;
 typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
 typedef struct Q Q;
 typedef struct { Q *x0; float x4; } H;
-typedef struct L { int x0; char p4[4]; struct L *x8; } L;
-typedef struct { H *x0; u8 x4; F8 x5; u8 x6; char p7; L *x8; char pc[4]; int x10; float x14; int x18; float x1c; char p20[8]; float x28; float x2c; } O;
+typedef struct L { void *x0; char p4[4]; struct L *x8; } L;
+typedef struct { H *x0; u8 x4; F8 x5; u8 x6; char p7; L *x8; char pc[4]; void *x10; float x14; int x18; float x1c; char p20[8]; float x28; float x2c; } O;
 typedef struct R { int a, b; } R;
 extern u8 sda_m6cbd;
 extern R sda_m6630;
 extern int fn_802060e0(R *);
 extern int Rng_int(R *, int);
-extern u8 fn_802668d4(Q *, int);
+extern u8 fn_802668d4(Q *, void *);
 extern H *fn_8015f234(float);
 extern void fn_80266898(Q *, float);
 extern void fn_802668a8(Q *, int);
@@ -19,7 +19,7 @@ extern void fn_80266b30(Q *, float);
 extern void fn_802664bc(Q *, float, float);
 extern void fn_80266b34(Q *);
 extern void fn_80266b38(Q *);
-extern void fn_802669e8(Q *, int);
+extern void fn_802669e8(Q *, void *);
 static inline u8 ready(O *o)
 {
   u8 n = o->x6;
@@ -27,7 +27,7 @@ static inline u8 ready(O *o)
   if (n >= fn_802060e0(&sda_m6630)) return 1;
   return 0;
 }
-static inline int nth(L *l, int k)
+static inline void *nth(L *l, int k)
 {
   int i;
   for (i = 0; l; l = l->x8, i++)

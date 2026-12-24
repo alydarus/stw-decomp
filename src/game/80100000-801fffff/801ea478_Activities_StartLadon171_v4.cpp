@@ -9,9 +9,9 @@ extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void *Activities_placement_new(unsigned long, void *);
 inline void *operator new(unsigned long n, void *place) { return Activities_placement_new(n, place); }
 struct Actab_Ladon171 { char p[0x2c]; Actab_Ladon171(Character *); };
-extern "C" void Actab_Ladon171_set_course_v4(ActivitySlot *, int, int, int, float, float);
-extern "C" void Activities_StartLadon171_v4(void *p, int a, float x, float y, int b) {
-    ActivitySlot *e = (ActivitySlot *)(int)p;
+extern "C" void Actab_Ladon171_set_course_v4(ActivitySlot *, int, void *, void *, float, float);
+extern "C" void Activities_StartLadon171_v4(void *p, void *a, float x, float y, void *b) {
+    ActivitySlot *e = (ActivitySlot *)p;
     if (e->data.id != 0xab) {
         Activities_Destroy(e);
         new (e) Actab_Ladon171(e->character);

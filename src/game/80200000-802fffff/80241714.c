@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 extern float sda2_m3688;
 extern float fabsf_ptr(float *);
-int fn_80241714(int u, float *a, float *b, u8 f) {
+int fn_80241714(void *u, float *a, float *b, u8 f) {
     float dz, dx;
     if (f & 0x1c) {
         dz = a[2] - b[2];

@@ -13,9 +13,9 @@ typedef struct Pool {
     Effect *items;
     Effect **arr;
 } Pool;
-void fn_80291cd4(Effect *, int, int, f32);
+void fn_80291cd4(Effect *, void *, int, f32);
 
-int fn_80291c64(Pool *pool, int a, int b) {
+int fn_80291c64(Pool *pool, void *a, int b) {
     int i;
 
     if (pool->n < pool->cap) {

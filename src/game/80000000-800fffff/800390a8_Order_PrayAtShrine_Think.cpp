@@ -56,7 +56,7 @@ struct Order
   H **x68;
 };
 extern "C" void Entity_trigger_self(Order *);
-extern "C" void Character_SetOrder(Character *, int, int);
+extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" u8 fn_80264810(H *);
 extern "C" void FxHandle_play(unsigned int *, char *);
 extern "C" u8 fn_80233294(K *);
@@ -72,7 +72,7 @@ inline static void inl(Order *a)
     o->flags239.b3 = 1;
   Entity_trigger_self(a);
   if ((!a->b1c_1) && (o->order_cur == a))
-    Character_SetOrder(o, (int)o->order_default, 1);
+    Character_SetOrder(o, o->order_default, 1);
 }
 
 static inline u8 hmatch(H *h, unsigned int *k)

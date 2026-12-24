@@ -2,11 +2,11 @@
 //CPP
 #include "match/ctx.h"
 struct VT {
-    virtual int v0();
+    virtual void *v0();
 };
 extern "C" {
 #include "match/C/ctx_C.h"
-M2C_UNK strcpy(char *, s32);
+M2C_UNK strcpy(char *, void *);
 
 void fn_80207648(char *arg0) {
     char **temp_r3;

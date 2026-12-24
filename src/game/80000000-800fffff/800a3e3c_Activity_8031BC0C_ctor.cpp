@@ -1,4 +1,4 @@
-/* 800a3e3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_8031BC0CFP9CharacteriUiUii */
+/* 800a3e3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_8031BC0CFP9CharacterPvUiUii */
 /* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
  * within 30 degrees of base_yaw (800a461c, 800a4498). pitch: 8000f84c. */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h, loaded_missile
@@ -39,7 +39,7 @@ struct Mid_8031bc48 : Activity {
 };
 struct Activity_8031BC0C : Mid_8031bc48 {
     f32 pitch;
-    int targets;
+    void *targets;
     unsigned int shots_done;
     unsigned int target_count;
     unsigned int shot_count;
@@ -48,7 +48,7 @@ struct Activity_8031BC0C : Mid_8031bc48 {
     Bits8 f2c;
     Bits8 f2d;
     virtual void v1();
-    Activity_8031BC0C(Character *a, int targets, unsigned int target_count, unsigned int shot_count, int type);
+    Activity_8031BC0C(Character *a, void *targets, unsigned int target_count, unsigned int shot_count, int type);
     void clr2d() { f2d.b0 = 0; f2d.b1 = 0; f2d.b2 = 0; f2d.b3 = 0; }
     void FireAtTarget(unsigned int);
     void PickShotAngle();
@@ -78,7 +78,7 @@ static inline M *getm(Character *e) {
     if (idx >= e->anim.skeleton->bone_count) idx = e->anim.skeleton->bone_map[0];
     return &((M *)e->anim.bone_matrices)[(u8)idx];
 }
-Activity_8031BC0C::Activity_8031BC0C(Character *a, int px14, unsigned int px1c, unsigned int px20, int type) : Mid_8031bc48(a, type) {
+Activity_8031BC0C::Activity_8031BC0C(Character *a, void *px14, unsigned int px1c, unsigned int px20, int type) : Mid_8031bc48(a, type) {
     f32 w; /* ORIGINAL READS UNSET VALUE: never written, stored to d.w / q.w by set4 (fix for PC port) */
     V4 d;
     V4 q;

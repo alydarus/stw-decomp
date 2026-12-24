@@ -55,8 +55,8 @@ struct Rope {
     Item_80064450 *knot;
     Emitter_801a5b70 **order;
     NameList names;
-    int library;
-    int resource_config;
+    void *library;
+    char *resource_config;
     int mid_flow_count;
     void MakeStrands(u32 n) {
         if (emitter) {
@@ -83,10 +83,10 @@ struct Rope {
 extern "C" {
 void Init__15SampledPagePoolFi(NameList *, int);
 void ParticleEmitter_Init(Emitter_801a5b70 *, int, NameList *);
-void SampledEffectPool_Init(Rope *rope, u16 count, int library, int level);
+void SampledEffectPool_Init(Rope *rope, u16 count, void *library, char *level);
 }
 /* makes room for this many emitters and puts every knot at rest */
-void SampledEffectPool_Init(Rope *rope, u16 count, int library, int level) {
+void SampledEffectPool_Init(Rope *rope, u16 count, void *library, char *level) {
     int i;
     rope->resource_config = level + 0x14;
     rope->library = library;

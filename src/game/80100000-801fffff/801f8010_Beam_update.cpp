@@ -54,12 +54,12 @@ extern Grid *sda_m7538;
 double atan2(double, double);
 double cos(double);
 double sin(double);
-unsigned char Grid_RayNearestHit(Grid *, V4 *, V4 *, float, Hit *, int, int);
+unsigned char Grid_RayNearestHit(Grid *, V4 *, V4 *, float, Hit *, int, void *);
 void Beam_find_hit(V4 *out, S *, V4 *p, V4 *q, Unit **hit);
 void fn_802014dc(void *, V4 *, V4 *, V4 *);
 void fn_802015dc(void *, V4 *, V4 *, V4 *);
-void Character_TakeBeamHit(Unit *, int);
-void Beam_update(S *s, int a, V4 *eye, V4 *from, V4 *to);
+void Character_TakeBeamHit(Unit *, void *);
+void Beam_update(S *s, void *a, V4 *eye, V4 *from, V4 *to);
 }
 
 inline int Round(float x) {
@@ -79,7 +79,7 @@ inline void RotY(V4 &v, float a) {
     v.z = ox * -c + v.z * s;
 }
 
-void Beam_update(S *s, int a, V4 *eye, V4 *from, V4 *to) {
+void Beam_update(S *s, void *a, V4 *eye, V4 *from, V4 *to) {
     Hit hit;
     V4 d = *to - *from;
     float heading = (float)atan2(d.x, d.z);

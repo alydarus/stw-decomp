@@ -3,10 +3,10 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { char p[0x20]; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; char p21[0x1bc - 0x21]; V4 v1bc; char p1cc[0x20c - 0x1cc]; u8 b20c; char p20d[0x2bc - 0x20d]; float f2bc, f2c0, f2c4; char p2c8[0x2d3 - 0x2c8]; u8 b2d3; char p2d4[7]; u8 b2db; char p2dc[7]; u8 b2e3; u8 b2e4[0x24]; Character *x308; char p30c[0x1c]; int x328; char p32c[0x20]; int x34c; Character *x350; } O;
+typedef struct { char p[0x20]; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; char p21[0x1bc - 0x21]; V4 v1bc; char p1cc[0x20c - 0x1cc]; u8 b20c; char p20d[0x2bc - 0x20d]; float f2bc, f2c0, f2c4; char p2c8[0x2d3 - 0x2c8]; u8 b2d3; char p2d4[7]; u8 b2db; char p2dc[7]; u8 b2e3; u8 b2e4[0x24]; Character *x308; char p30c[0x1c]; void *x328; char p32c[0x20]; void *x34c; Character *x350; } O;
 
 extern void fn_8014b03c(O *, int);
-int fn_80149514(O *o, Character *e, int a) {
+int fn_80149514(O *o, Character *e, void *a) {
     float w;
     o->x34c = a;
     o->x350 = e;

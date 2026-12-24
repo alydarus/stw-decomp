@@ -5,17 +5,17 @@ typedef struct {
     char p0[0xc]; float xc, x10, x14, x18; char p1c[0x1c]; int x38; int x3c; int x40; int x44; char p48[4];
     int x4c, x50, x54, x58, x5c; char x60[0x18]; char x78[0x18]; int x90, x94;
 } D;
-typedef struct { D *d; char p4[0x10]; int x14; int x18; } L;
+typedef struct { D *d; char p4[0x10]; void *x14; int x18; } L;
 extern char D_8033e328[];
 extern char D_8030daf8[];
 extern char D_8038ca98[];
-extern int sda_m7538;
+extern char *sda_m7538;
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *__ct__15Entity_8032C0F4Fv(void *);
-extern void Grid_DropPointToFloor(int, V4 *);
+extern void Grid_DropPointToFloor(void *, V4 *);
 extern int Alliance_GetGroupForType(char *, int, int);
-extern void fn_80171e4c(void *, int, V4 *, float, int, int, int, int, int, int, int, int, int, int, V4 *, char *, char *);
-extern void fn_80171c60(int, int, void *);
+extern void fn_80171e4c(void *, void *, V4 *, float, int, int, int, int, int, int, int, int, int, int, V4 *, char *, char *);
+extern void fn_80171c60(void *, int, void *);
 void *fn_802695ac(void *self, L *l) {
     void *p;
     D *d;

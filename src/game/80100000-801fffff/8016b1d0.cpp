@@ -9,9 +9,9 @@ struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 struct Q { char p[0x24]; V3 v; };
 struct R { char p[0x58]; Q *x58; };
 struct O { char p[0x20]; R *x20; char x24[0x10]; char x34[0x14]; W *x48; };
-extern "C" void fn_8016ae84(void *, void *, V4 *, int);
+extern "C" void fn_8016ae84(void *, void *, V4 *, void *);
 static inline void set(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
-extern "C" void fn_8016b1d0(O *o, int b, int c) {
+extern "C" void fn_8016b1d0(O *o, int b, void *c) {
     float u;
     V4 t;
     Q *q = o->x20->x58;

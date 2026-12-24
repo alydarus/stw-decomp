@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char __ct__4Vec4Fv[];
-void __construct_array(char *p, char *s, int a, int b, int c);
+void __construct_array(char *p, char *s, void *a, int b, int c);
 char *__ct__10E_8027f540Fv(char *t) {
     __construct_array(t, __ct__4Vec4Fv, 0, 0x10, 0xf0);
     __construct_array(t + 0xf00, __ct__4Vec4Fv, 0, 0x10, 0x20);

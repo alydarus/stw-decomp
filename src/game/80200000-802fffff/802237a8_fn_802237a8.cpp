@@ -39,7 +39,7 @@ extern void *sda_m6a54;
 extern char *sda_m69c0;
 void SpriteEffectsManager_StartBang(void *fx, const V4 *p, int k);
 void fn_800e0124(char *o, const V4 &p, f32 t);
-s32 fn_8021d4f4(char *o, const V4 *p, int a, int b, int c, const V4 &v);
+s32 fn_8021d4f4(char *o, const V4 *p, int a, int b, void *c, const V4 &v);
 }
 
 /* distance band of p from the camera, inlined in all its Xbox users (0x15030d, 0x150549, 0x1506b9, 0x1507f9, 0x150909) */

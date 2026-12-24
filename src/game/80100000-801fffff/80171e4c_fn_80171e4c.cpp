@@ -39,13 +39,13 @@ struct Obj_80171e4c {
     s32 x74;
     s32 x78;
     u8 pad7c[4];
-    s32 x80;
+    void *x80;
     u8 pad84[4];
     PtrArray_80174414 x88;
     u8 pad90;
     u8 x91;
 };
-extern "C" void fn_80171e4c(Obj_80171e4c *o, s32 a, const V4_80171e4c *v, f32 f, s8 n, u8 b70, s32 x74, s32 b71,
+extern "C" void fn_80171e4c(Obj_80171e4c *o, void *a, const V4_80171e4c *v, f32 f, s8 n, u8 b70, s32 x74, s32 b71,
                             s32 x78, s32 x34, s32 x38, u8 b91, s32 x3c, u8 b72, const V3_80171e4c *p, const s32 *t1,
                             const s32 *t2)
 {

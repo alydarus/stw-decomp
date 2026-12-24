@@ -15,11 +15,11 @@ typedef struct {
     V4 v10;
     char p20[0x204 - 0x20];
     SL s[0x78];
-    int t[0x78];
+    void *t[0x78];
     V4 a;
     V4 b;
 } O;
-extern "C" void fn_8020902c(O *, int, SL *, unsigned, bool);
+extern "C" void fn_8020902c(O *, void *, SL *, unsigned, bool);
 extern "C" void fn_80209298(O *o, V4 *__restrict v) {
     float x, y, z, w; /* w: ORIGINAL READS UNSET VALUE (fix for PC port) */
     unsigned i;

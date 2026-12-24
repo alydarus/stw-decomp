@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern char D_803500B0[];
 extern char __dt__10PowerStateFv[];
-M2C_UNK __destroy_arr(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK __destroy_arr(void *, void *, M2C_UNK, M2C_UNK);
 
 void fn_8004a0bc(void) {
-    __destroy_arr(((s32)D_803500B0), ((s32)__dt__10PowerStateFv), 0x18C, 5);
+    __destroy_arr((D_803500B0), (__dt__10PowerStateFv), 0x18C, 5);
 }

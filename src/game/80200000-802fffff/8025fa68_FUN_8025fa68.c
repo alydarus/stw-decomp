@@ -8,12 +8,12 @@ typedef struct S8025fa68 {
 extern char sda13_m6630;
 extern u8 sda13_m627a;
 
-s32 Rng_int(s32, M2C_UNK);
+s32 Rng_int(void *, M2C_UNK);
 
 void fn_8025fa68(S8025fa68 *arg0) {
     s32 temp_r3;
 
-    temp_r3 = Rng_int(((s32)&sda13_m6630), 0x64);
+    temp_r3 = Rng_int((&sda13_m6630), 0x64);
     if (((s32) arg0->x5c == 3) || ((u8) sda13_m627a > 1U) || (temp_r3 < 0x1E)) {
         arg0->x58 = 5;
         return;

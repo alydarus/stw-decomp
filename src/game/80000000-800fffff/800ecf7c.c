@@ -6,16 +6,16 @@
 typedef unsigned char u8;
 typedef struct { float v[6]; } B;
 extern u8 Path_Update(void *, B *, float);
-extern void Activities_StartStandAirborne(void *, int);
+extern void Activities_StartStandAirborne(void *, void *);
 extern void Character_UpdateOrStartMove(Character *, int, B *, int, float);
 extern void Character_ClearStuckTimers(Character *);
-extern void Path_SetGoal(void *, int, int);
+extern void Path_SetGoal(void *, void *, int);
 static inline u8 chk(Character *e) {
     u8 r = 0;
     if (e->path.flags76.b4 || e->path.flags76.b3) r = 1;
     return r;
 }
-int fn_800ecf7c(int a, Character *e, int b, int c, float f) {
+int fn_800ecf7c(void *a, Character *e, void *b, int c, float f) {
     int r = 0;
     B buf;
     if (e->path.has_goal) {

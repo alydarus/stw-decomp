@@ -1,8 +1,8 @@
 /* CL_80234b9c @ 80234b9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
 #include "match/effect_80234d68.h"
-extern int sda13_m6a54;
-void SpriteEffectsManager_RemoveEffect(int, s32 *);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_RemoveEffect(void *, s32 *);
 void FxHandle_stop(void *);
 void fn_80234b9c(Effect_80234d68 *t) {
     if (t->handle != -1) {

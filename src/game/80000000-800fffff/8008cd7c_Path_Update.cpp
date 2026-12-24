@@ -59,7 +59,7 @@ struct O_8008cd7c {
     f32 height;
     char p7c[0x8c - 0x7c];
     Ob_8008cd7c *owner;
-    int x90;
+    void *x90;
     char p94[0x98 - 0x94];
     V4_800b74b4 goal;
     s16 goal_region;
@@ -75,7 +75,7 @@ extern G_8038f4f4 D_8038f4f4;
 extern void *D_80478748;
 u8 HullSet_FindContaining(Cell *, V4_800b74b4 *, Hit_800b74b4 *, int, f32);
 int fn_80049a7c(Ob_8008cd7c *);
-void Path_Request(O_8008cd7c *, int, V4_800b74b4 *, int, int, int);
+void Path_Request(O_8008cd7c *, int, V4_800b74b4 *, int, void *, void *);
 void Character_ClearStuckTimers(Ob_8008cd7c *);
 u8 Path_SkipReachablePoint(O_8008cd7c *, int *);
 int Path_Follow(O_8008cd7c *, V4_800b74b4 *, f32);

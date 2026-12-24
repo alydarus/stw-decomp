@@ -8,7 +8,7 @@ extern struct { N *x0; N *x4; } sda_m6d34;
 extern int sda_m61a0;
 extern char D_8032e2c8[];
 extern char D_802fed08[];
-extern int SoundNameList_Find(char *, int);
+extern int SoundNameList_Find(char *, void *);
 extern void *fn_80268b30(int, void *, char *, int, int);
 static inline void ct(N *n, N *p) { n->h0 = 0xffff; n->x4 = -1; n->x8 = p; n->xc = 0; }
 #define NW(PREV) { int s = sda_m61a0; sda_m61a0 = 0x20; n = (N *)fn_80268b30(0x10, D_8032e2c8, D_802fed08 + 0x451, 0x33, 4); if (n != 0) ct(n, PREV); sda_m61a0 = s; }
@@ -21,7 +21,7 @@ static inline N *nw(N *prev) {
     sda_m61a0 = s;
     return n;
 }
-void SoundInstanceList_Add(int a, int b) {
+void SoundInstanceList_Add(void *a, int b) {
     int r = SoundNameList_Find(&sda_m6d6c, a);
     if ((u16)r != 0xffff) {
         L *l = (L *)&sda_m6d34;

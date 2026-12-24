@@ -4,13 +4,13 @@
 
 typedef unsigned char u8;
 
-extern u8 Entity_parent_allows();
+extern u8 Entity_parent_allows(void *);
 
-extern u8 Entity_is_enabled(int);
+extern u8 Entity_is_enabled(void *);
 
-void fn_80233ea8(int a) {
+void fn_80233ea8(void *a) {
 
-    if (Entity_parent_allows()) {
+    if (Entity_parent_allows(a)) {
 
         if (Entity_is_enabled(a)) return;
 

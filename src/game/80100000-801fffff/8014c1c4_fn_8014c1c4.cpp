@@ -7,7 +7,7 @@ extern char D_80320000[];
 extern char D_80323fb8[];
 extern char D_80330000[];
 extern char D_803301e8[];
-extern "C" int fn_8014c1c4(int obj, int arg) {
+extern "C" void *fn_8014c1c4(char *obj, int arg) {
     *(int *)((char *)obj + 0) = (int)D_80314708;
     *(int *)((char *)obj + 0) = (int)D_80316cf0;
     *(unsigned short *)((char *)obj + 4) = 0;

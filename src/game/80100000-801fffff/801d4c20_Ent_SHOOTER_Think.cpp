@@ -11,10 +11,10 @@ extern "C" {
 extern u8 Entity_parent_allows(S *);
 extern void Entity_set_enabled(S *, int);
 extern int __cvt_fp2unsigned(float);
-extern void Arrows_LaunchAtBone(void *, void *, S *, Character *, int, int, int, float);
-extern void *ProjectileEmitter_LaunchAtBone(void *, void *, S *, Character *, int, int, int, float);
-extern void Arrows_LaunchAtEntity(void *, void *, S *, Character *, int, int, float);
-extern void *ProjectileEmitter_LaunchAtEntity(void *, void *, S *, Character *, int, int, float);
+extern void Arrows_LaunchAtBone(void *, void *, S *, Character *, int, int, void *, float);
+extern void *ProjectileEmitter_LaunchAtBone(void *, void *, S *, Character *, int, int, void *, float);
+extern void Arrows_LaunchAtEntity(void *, void *, S *, Character *, int, void *, float);
+extern void *ProjectileEmitter_LaunchAtEntity(void *, void *, S *, Character *, int, void *, float);
 extern char D_803c76ec[];
 extern int D_80302220[];
 extern u8 sda_m6874;

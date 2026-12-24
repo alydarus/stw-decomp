@@ -43,7 +43,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern "C" void Ent_ACT_ATTACK_init(Ent_ACT_ATTACK *, int, int);
 extern "C" void fn_8002ecd4(Ent_ACT_ATTACK *, char *, char *);
-extern "C" void EntityZone_add_entity(int, Ent_ACT_ATTACK *);
+extern "C" void EntityZone_add_entity(void *, Ent_ACT_ATTACK *);
 typedef struct S80269accb {
     char p0[0x38];
     int  x38;
@@ -66,7 +66,7 @@ extern "C" Ent_ACT_ATTACK *fn_80269acc(S80269acc *self, S80269accb **argp) {
     int a = s->x7c;
     o->m68 = a;
     o->m6c = b;
-    int d = ((int *)self->xc)[s->x38];
+    void *d = ((void **)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
     EntityZone_add_entity(d, o);
     return o;

@@ -1,20 +1,20 @@
 /* 8017e9e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8017e9e0 */
 #include "match/ctx.h"
 typedef struct N N;
-struct N { int x0; N *x4; N *x8; };
+struct N { void *x0; N *x4; N *x8; };
 typedef struct { int x0; N *x4; N *x8; int xc; u8 x10; u8 x11; u8 x12; u8 x13; float x14; int x18; float x1c; float x20; float x24; float x28; float x2c; u8 x30; } L;
 extern u8 sda_m6cbd;
 extern char D_8032e2b0[];
 extern char D_802feb78[];
-extern int fn_80267de0(int);
+extern void *fn_80267de0(void *);
 extern void *fn_80268b30(int, char *, char *, int, int);
-static inline void ct(N *e, int n, N *prev) {
+static inline void ct(N *e, void *n, N *prev) {
     e->x0 = n;
     e->x4 = prev;
     e->x8 = 0;
 }
-void fn_8017e9e0(L *l, int key, u8 b, float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue, int c, int d, u8 unused) {
-    int n;
+void fn_8017e9e0(L *l, void *key, u8 b, float x14Value, float x1cValue, float x28Value, float x24Value, float x2cValue, int c, int d, u8 unused) {
+    void *n;
     N *e;
     if (sda_m6cbd == 0) return;
     l->x10 = 0;

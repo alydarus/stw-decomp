@@ -39,7 +39,7 @@ struct O {
     }
 };
 
-extern "C" void Restart__8UnitWalkFii(O *o, const V3 *a, V4 *hit);
+extern "C" void Restart__8UnitWalkFPvPv(O *o, const V3 *a, V4 *hit);
 extern "C" u8 fn_801652e4(O *o, const V3 *a, V4 *hit);
 
 extern "C" int fn_80165204(O *o, const V3 *a, V4 *out, u8 *flag)
@@ -48,7 +48,7 @@ extern "C" int fn_80165204(O *o, const V3 *a, V4 *out, u8 *flag)
     u8 ok;
     *flag = 1;
     if (o->mode == 0x10) {
-        Restart__8UnitWalkFii(o, a, &hit);
+        Restart__8UnitWalkFPvPv(o, a, &hit);
         *flag = 0;
         ok = 1;
     } else {

@@ -10,7 +10,7 @@
    The effect comes back by value (8027abcc is a pool that returns the 12-byte struct).
    Add() is one function of the table: the same code ends the starters between 80194d78 and 80197dfc, for example 80196074.
    Array is the class of 80194014: the original adds the index to the table first and keeps 0xc and 0x7dc apart. */
-struct Settings { int owner; unsigned char kind; char p5; short x6; short x8; short xa; float xc; int x10; float x14; };
+struct Settings { void *owner; unsigned char kind; char p5; short x6; short x8; short xa; float xc; int x10; float x14; };
 struct Effect { int type; int id; void *system; };
 struct Slot { int index; };
 template <class T, int N> struct Array {
@@ -30,7 +30,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect alloc__13Pool_8027abccFi(void *, const Settings *);
+extern "C" Effect alloc__13Pool_8027abccFPv(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -54,12 +54,12 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 static const Settings defaults = { 0, 0, 0, 100, 600, 0, 1.5f, 30, 0.97f };
-extern "C" int SpriteEffectsManager_StartHydrafire(EffectTable *o, int owner, unsigned char kind) {
+extern "C" int SpriteEffectsManager_StartHydrafire(EffectTable *o, void *owner, unsigned char kind) {
     if (o->hydrafire && 500 - o->count >= 1) {
         Settings s = defaults;
         s.kind = kind;
         s.owner = owner;
-        const Effect &e = alloc__13Pool_8027abccFi(o->hydrafire, &s);
+        const Effect &e = alloc__13Pool_8027abccFPv(o->hydrafire, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;

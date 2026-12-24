@@ -25,13 +25,13 @@ struct Voice {
     float volumeStep;
     u16 steps;          /* left of the fade */
     u16 delay;          /* frames until the start */
-    int next;
+    void *next;
 };
-struct Stream : Voice { int x88; };
+struct Stream : Voice { void *x88; };
 extern "C" {
 extern float sda_m7b58;
-void fn_80267e38(Stream *, int, int);
-void fn_8026488c(Voice *, int);
+void fn_80267e38(Stream *, void *, int);
+void fn_8026488c(Voice *, void *);
 void fn_802647ec(Voice *);
 void fn_80264100(Voice *);
 int OSDisableInterrupts(void);          /* OSDisableInterrupts */

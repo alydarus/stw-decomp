@@ -13,7 +13,7 @@ typedef struct S80258a00b {
     void *xc8;
 } S80258a00b;
 extern S80258a00b *sda13_m62a8;
-s32 fn_8002ebcc(s32);
+s32 fn_8002ebcc(void *);
 void fn_80258a00(S80258a00a *arg0) {
     f32 temp_f2;
     f32 temp_f3;
@@ -26,7 +26,7 @@ void fn_80258a00(S80258a00a *arg0) {
     temp_f3 = temp_r5->pos.z - temp_r4->pos.z;
     temp_f2 = temp_r5->pos.x - temp_r4->pos.x;
     if (((u8) arg0->x5c != 0) || (((temp_f2 * temp_f2) + (temp_f3 * temp_f3)) > (1.0f))) {
-        fn_8002ebcc((s32) arg0);
+        fn_8002ebcc(arg0);
         return;
     }
     temp_r5->flags236.b2 = 1;

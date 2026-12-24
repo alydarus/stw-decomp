@@ -3,7 +3,7 @@
 M2C_UNK Video_Init();
 M2C_UNK OSInit();
 
-s32 System_InitOSAndVideo(s32 arg0) {
+void *System_InitOSAndVideo(void *arg0) {
     OSInit();
     Video_Init();
     return arg0;

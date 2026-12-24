@@ -11,7 +11,7 @@ extern Cell (*sda_m7538)[40];
 extern void fn_80272338(char *, char *, int, int);
 extern void fn_80272344(char *, char *, int, int);
 extern void fn_80272350(char *, char *, int, int);
-int fn_8026ab34(G *g, R **pr) {
+void *fn_8026ab34(G *g, R **pr) {
     R *r = *pr;
     if (r->x50) {
         int one = r->x54 == 1;

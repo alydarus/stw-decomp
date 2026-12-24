@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern char __ct__14Model_8033d278Fv[];
 extern char fn_8023bcfc[];
-void __construct_array(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-s32 __ct__10E_8023bd68Fv(s32 arg0) {
-    __construct_array(arg0, ((s32)__ct__14Model_8033d278Fv), ((s32)fn_8023bcfc), 0x6C, 0x14);
+void __construct_array(void *, void *, void *, M2C_UNK, s32);
+void *__ct__10E_8023bd68Fv(void *arg0) {
+    __construct_array(arg0, (__ct__14Model_8033d278Fv), (fn_8023bcfc), 0x6C, 0x14);
     return arg0;
 }

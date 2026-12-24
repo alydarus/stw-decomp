@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern char D_803D5988[];
 extern char D_803C76EC[];
-M2C_UNK Projectiles_Reset(M2C_UNK);
-M2C_UNK EffectSet_stop_first(M2C_UNK);
+M2C_UNK Projectiles_Reset(void *);
+M2C_UNK EffectSet_stop_first(void *);
 M2C_UNK fn_80206254(char *);
 
 void fn_80206ca4(char *arg0) {
@@ -11,8 +11,8 @@ void fn_80206ca4(char *arg0) {
 
     temp_r3 = M2C_FIELD(arg0, char **, 0x20);
     if (((u8) M2C_FIELD(temp_r3, u8 *, 0x238) == 0) && (((u8) M2C_FIELD(temp_r3, u8 *, 0x233) >> 4U) & 1) && ((u8) M2C_FIELD(arg0, u8 *, 0x58) == 0)) {
-        EffectSet_stop_first(((s32)D_803D5988));
-        Projectiles_Reset(((s32)D_803C76EC));
+        EffectSet_stop_first((D_803D5988));
+        Projectiles_Reset((D_803C76EC));
         M2C_FIELD(arg0, u8 *, 0x58) = 1U;
     }
     fn_80206254(arg0);

@@ -4,8 +4,8 @@
 #include "match/ctx.h"
 typedef struct { int tag; int val; void *src; } R;
 typedef struct { char p[4]; int x4; char q[4]; int xc; char r[0x1c - 0x10]; void **glow_order; } L;
-extern int PickupGlow_Start(void *, int, int, int);
-R PickupPool_Start(L *l, int a0, int a1, int a2) {
+extern int PickupGlow_Start(void *, void *, void *, int);
+R PickupPool_Start(L *l, void *a0, void *a1, int a2) {
     int new_var6;
     R t;
     int new_var2;

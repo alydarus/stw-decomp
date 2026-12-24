@@ -1,7 +1,7 @@
 /* FUN_8026498c @ 8026498c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 typedef struct S8026498c {
-    u32 x0;
+    void *x0;
     char x4[0x7c];
     s16 x80;
     s16 x82;
@@ -9,7 +9,7 @@ typedef struct S8026498c {
 s32 OSDisableInterrupts();
 M2C_UNK OSRestoreInterrupts(s32);
 M2C_UNK AXARTRemoveSound(char *);
-M2C_UNK AXFreeVoice(u32);
+M2C_UNK AXFreeVoice(void *);
 
 void fn_8026498c(S8026498c *arg0) {
     s32 temp_r31;

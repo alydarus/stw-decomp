@@ -79,10 +79,10 @@ struct Clock { float now; float step; float x8; };
 extern "C" {
 extern char D_803af484[];    /* the sounds of this character */
 extern Clock D_80360434;
-extern int sda_m6b50;
+extern void *sda_m6b50;
 void fn_80204340(void *sounds, int which, Model *);
-s8 fn_8017b990(int, Model *, Target *, Vector *at);    /* fires; gives the shot */
-void fn_8017b954(int, int shot, int left);            /* lets the shot go */
+s8 fn_8017b990(void *, Model *, Target *, Vector *at);    /* fires; gives the shot */
+void fn_8017b954(void *, int shot, int left);            /* lets the shot go */
 }
 enum { AIM, X1, WAIT, VOLLEY, DONE };
 struct Activity_8032FF50 {
@@ -98,12 +98,12 @@ struct Activity_8032FF50 {
     float interval;
     float wait;
     int state;
-    void Hold(s8 shot, int);              /* 0x801c5334 */
+    void Hold(s8 shot, void *);              /* 0x801c5334 */
     void hover_height(int, void *, int, int);     /* 0x801c4c60 */
     void Update();
 };
 void Activity_8032FF50::Update() {
-    int k;
+    void *k;
     float w;
     if (target && targetId != target->id) target = 0;
     Hold(shot, k = sda_m6b50);

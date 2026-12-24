@@ -36,18 +36,18 @@ static inline void SetSlice(O *o, int i, Col c, const M &m) {
     e->c.r = c.r; e->c.g = c.g; e->c.b = c.b; e->c.a = c.a;
     e->m = m;
 }
-extern "C" void fn_8021b880(O *o, int i, const Col *cin, f32 f)
+extern "C" void fn_8021b880(O *o, int i, Col cin, f32 f)
 {
     M m;
     Col c;
     f32 r = (f - D_803dff94.v20) / (D_803dff94.v24 - D_803dff94.v20);
     f32 ph = D_803dff94.x54 * (f32)i + o->v3cc;
     f32 a = 3.1415927f * (ph / D_803dff94.v10);
-    c = *cin;
+    c = cin;
     if (ph < D_803dff94.x5c) {
-        c.a = (int)((f32)cin->a * (ph / D_803dff94.x54));
+        c.a = (int)((f32)cin.a * (ph / D_803dff94.x54));
     } else if (ph > D_803dff94.x58) {
-        u8 a0 = cin->a;
+        u8 a0 = cin.a;
         c.a = a0 - (u8)(int)((f32)a0 * ((ph - D_803dff94.x58) / D_803dff94.x54));
     }
     c.g = c.a;

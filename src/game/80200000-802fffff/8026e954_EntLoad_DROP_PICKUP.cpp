@@ -48,7 +48,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern u8 sda_m6ffc;
 extern "C" u8 fn_80177ee4(int);
-extern "C" C_8032de10 *fn_8026e954(int u, Q **pa) {
+extern "C" C_8032de10 *fn_8026e954(void *u, Q **pa) {
     Q *a = *pa;
     void *p = operator new(0x2c, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     C_8032de10 *c = new (p) C_8032de10(a->x3c, a->x38, a->x40, a->x44, a->x48);

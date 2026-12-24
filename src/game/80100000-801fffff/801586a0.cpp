@@ -74,12 +74,12 @@ struct A44 { char p0[5]; u8 b80 : 1; u8 r5 : 7; u8 x6; char p7; List<8> l; char 
 struct A2c { List<8> l; u8 x8; u8 r9 : 1; u8 b40 : 1; u8 r9b : 6; char pa[0x2c - 0xa]; };
 struct A38 { List<8> l; u8 x8; char p9[0x38 - 9]; };
 extern u8 sda13_m6cbd, sda13_m6cbf, sda13_m6cb4;
-extern int sda13_m6cb8;
+extern void *sda13_m6cb8;
 extern char *sda13_m6c94;
 extern Hold *sda13_m6d88;
 extern void *sda13_m6d84;
 extern int sda13_m6cfc;
-extern int sda13_m6d9c, sda13_m6d98, sda13_m6d94, sda13_m6d90, sda13_m6d8c;
+extern int sda13_m6d9c; extern void *sda13_m6d98; extern void *sda13_m6d94; extern void *sda13_m6d90; extern void *sda13_m6d8c;
 extern int sda13_m6d24, sda13_m6d20, sda13_m6d1c, sda13_m6d18, sda13_m6d14;
 extern int sda13_m6d10, sda13_m6d0c, sda13_m6d08, sda13_m6d04, sda13_m6d00;
 extern u8 sda13_m6cf8[5];

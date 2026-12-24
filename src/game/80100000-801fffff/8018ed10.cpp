@@ -6,10 +6,10 @@
 
 typedef unsigned char u8;
 struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct G { char p[0x3d - 0]; u8 b3d; char p3e[0x58 - 0x3e]; int x58; };
+struct G { char p[0x3d - 0]; u8 b3d; char p3e[0x58 - 0x3e]; void *x58; };
 extern G D_803a871c;
-extern int sda13_m7708;
-extern "C" void fn_80163904(int, int);
+extern char *sda13_m7708;
+extern "C" void fn_80163904(void *, void *);
 struct T { char p[0xb0]; B8 f; void f1(); };
 void T::f1() {
     if (f.b3) {

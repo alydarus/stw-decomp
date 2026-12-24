@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char p[0x14]; u8 b14; char q[0x54 - 0x15]; u32 x54; char r[0x120 - 0x58]; int x120[3]; char s[0x13c - 0x12c]; } F;
+typedef struct { char p[0x14]; u8 b14; char q[0x54 - 0x15]; void *x54; char r[0x120 - 0x58]; int x120[3]; char s[0x13c - 0x12c]; } F;
 typedef struct { char p[0x28]; F *x28; u32 x2c; } O;
 extern void *sda_m6a54;
 extern u8 fn_8017b204(O *, u32);
@@ -28,7 +28,7 @@ static inline void chk(F *e, int *pm) {
                     }
                 }
 }
-void fn_8017ae44(O *o, u32 v) {
+void fn_8017ae44(O *o, void *v) {
     F *e;
     int mm;
     u32 i;

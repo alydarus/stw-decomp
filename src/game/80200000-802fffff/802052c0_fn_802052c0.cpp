@@ -49,12 +49,12 @@ struct EntityManager;
 
 extern "C" {
 extern f32 D_80477c80;
-extern u32 D_804792c0;
+extern void *D_804792c0;
 extern void *D_8047922c;
 extern EntityManager D_8035b330;
 void fn_80205a88(O802052c0 *, I_802052c0 *);
 void SpriteEffectsManager_UpdateSampleAndTorchFade(void *);
-void EntityManager_trigger(EntityManager *, int, int);
+void EntityManager_trigger(EntityManager *, int, void *);
 }
 
 static inline V4_802052c0 lerp(const V4_802052c0 &a, const V4_802052c0 &b, f32 t) {

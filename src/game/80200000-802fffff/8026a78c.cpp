@@ -54,8 +54,8 @@ struct V3 { float x, y, z; };
 struct S { char p[0xc]; V3 pos; float pw; char q[0x38 - 0x1c]; int k; int idx; float a, b; int d; int f; int g, h, i; };
 struct Tab { char p[0x170]; char *base; };
 extern Tab D_80359ce0;
-struct Desc { int e; int k; V4 p; float a, b, c; int d; bool f; int g, h, i, j;
-  Desc(int e_, const int &k_, const V3 &p_, const float &a_, const float &b_, const float &c_, int d_, bool f_, int g_, int h_, int i_, int j_) {
+struct Desc { void *e; int k; V4 p; float a, b, c; int d; bool f; int g, h, i, j;
+  Desc(void *e_, const int &k_, const V3 &p_, const float &a_, const float &b_, const float &c_, int d_, bool f_, int g_, int h_, int i_, int j_) {
     e = e_; k = k_; V4 t; t.x = p_.x; t.y = p_.y; t.z = p_.z; p.x = t.x; p.y = t.y; p.z = t.z; p.w = t.w; a = a_; b = b_; c = c_; d = d_; f = f_; g = g_; h = h_; i = i_; j = j_; } };
 extern "C" void fn_8022a6a8(void *, Desc *);
 extern "C" L3_8033acb8 *fn_8026a78c(char *self, S **argp) {
@@ -63,7 +63,7 @@ extern "C" L3_8033acb8 *fn_8026a78c(char *self, S **argp) {
     void *p = operator new(0xa4, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033acb8 *o = new (p) L3_8033acb8;
     int dd = s->d; bool ff = s->f == 1; int gg = s->g; int hh = s->h; int ii = s->i;
-    Desc d((int)(D_80359ce0.base + s->idx * 0x68), s->k, s->pos, s->a, s->pos.y, s->b, dd, ff, gg, hh, ii, 0);
+    Desc d((D_80359ce0.base + s->idx * 0x68), s->k, s->pos, s->a, s->pos.y, s->b, dd, ff, gg, hh, ii, 0);
     fn_8022a6a8(o, &d);
     return o;
 }

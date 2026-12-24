@@ -43,7 +43,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern "C" void Ent_SUCK_POWER_init(D_80311fe0 *, int);
 extern "C" void fn_8002ecd4(D_80311fe0 *, char *, char *);
-extern "C" void EntityZone_add_entity(int, D_80311fe0 *);
+extern "C" void EntityZone_add_entity(void *, D_80311fe0 *);
 typedef struct S80271e24b {
     char p0[0x38];
     int  x38;
@@ -56,7 +56,7 @@ extern "C" D_80311fe0 *fn_80271e24(S80271e24 *self, S80271e24b **argp) {
     S80271e24b *s = *argp;
     D_80311fe0 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80311fe0;
     Ent_SUCK_POWER_init(o, s->x70);
-    int d = ((int *)self->xc)[s->x38];
+    void *d = ((void **)self->xc)[s->x38];
     fn_8002ecd4(o, s->x40, s->x58);
     EntityZone_add_entity(d, o);
     return o;

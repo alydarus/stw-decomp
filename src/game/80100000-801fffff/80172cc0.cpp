@@ -21,7 +21,7 @@ void Entity_set_enabled(P *, int);
 Character *ActiveCharacters_Activate(void *, void *, void *);
 int strcmp(const char *, const char *);
 void Character_SetOrderQueue(Character *, s8, Order **);
-void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, P *, void *, int);
+void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, P *, void *, void *);
 void EntityManager_trigger(void *, void *, void *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fe2b0

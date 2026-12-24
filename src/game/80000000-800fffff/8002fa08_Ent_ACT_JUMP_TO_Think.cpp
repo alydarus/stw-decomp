@@ -109,7 +109,7 @@ extern "C" u8 fn_800ed2d4(int *, Character *);
 extern "C" void Turn__4WalkFP9Characterif(int *, Character *, int, f32);
 extern "C" void Character_StartIdle(Character *, int);
 extern "C" void Entity_trigger_self(Order *);
-extern "C" void Character_SetOrder(Character *, int, int);
+extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" double atan2(double, double);
 extern "C" void fn_80021bfc(Bits8 *, V3 *);
 extern "C" void Ent_ACT_JUMP_TO_Think(Order *s) {
@@ -128,7 +128,7 @@ extern "C" void Ent_ACT_JUMP_TO_Think(Order *s) {
             Entity_trigger_self(s);
             if (s->order_flags.b1) return;
             if (a->order_cur != s) return;
-            Character_SetOrder(a, (int)a->order_default, 1);
+            Character_SetOrder(a, a->order_default, 1);
         } else {
             Turn__4WalkFP9Characterif(&sda_m7030, s->owner, 0, s->entity->fa8());
         }

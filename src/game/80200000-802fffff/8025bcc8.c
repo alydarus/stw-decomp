@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { char p[0x31]; u8 x31; u8 x32; } T;
 typedef struct Skeleton { char p[0xc]; T *arr[1]; } Skeleton;
-typedef struct { char p[0xc8]; int xc8; char pcc[4]; void *xd0; char pd4[0xf0 - 0xd4]; u8 xf0; char pf1[3]; int xf4; int xf8; u8 xfc; } G;
+typedef struct { char p[0xc8]; void *xc8; char pcc[4]; void *xd0; char pd4[0xf0 - 0xd4]; u8 xf0; char pf1[3]; int xf4; int xf8; u8 xfc; } G;
 typedef struct { char p[0x124]; char x124[8]; char *x12c; } H;
 typedef struct { char p[0x218]; int v; } EL;
 typedef struct { ActivityData base; Character *x10; char p14[4]; u8 x18; u8 x19; } O;
@@ -12,7 +12,7 @@ extern G *sda_m62a8;
 extern H *sda_m69c0;
 extern void *sda_m6a54;
 extern double atan2(double, double);
-extern int fn_802638ac(char *, int, float, int);
+extern int fn_802638ac(char *, int, float, void *);
 extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
 extern void fn_80193f64(void *, int, int, float);
 extern void fn_8025cd3c(void *, Character *);

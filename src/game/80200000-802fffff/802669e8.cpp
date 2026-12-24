@@ -18,7 +18,7 @@ static inline int eq(char *p, char *t) {
     }
     return *t == *p;
 }
-void fn_802669e8(int a, char *s) {
+void fn_802669e8(void *a, char *s) {
     if (DTKGetState() == 2) {
         if (eq(D_8033e298.x8, s + 4)) {
             D_8044e3c8.x8 = s;

@@ -11,8 +11,8 @@ typedef struct Obj801eaf54 {
     u8 bit4 : 1;
     u8 x28_lo : 4;
 } Obj801eaf54;
-void Actab_Ladon171_set_course(Obj801eaf54 *, int, int, int, f32 unused, f32 speed);
-void Actab_Ladon171_set_course_v2(Obj801eaf54 *obj, int arg1, int arg2, int arg3, f32 unused, f32 speed) {
+void Actab_Ladon171_set_course(Obj801eaf54 *, int, void *, void *, f32 unused, f32 speed);
+void Actab_Ladon171_set_course_v2(Obj801eaf54 *obj, int arg1, void *arg2, void *arg3, f32 unused, f32 speed) {
     obj->bit7 = 0;
     obj->bit6 = 1;
     obj->bit4 = 0;

@@ -21,7 +21,7 @@ struct Effect {
     int mode;
     char pc[4];
     void *settings;
-    int x14;
+    void *x14;
     int x18;
     char p1c[0x324 - 0x1c];
     V4 corner;
@@ -49,9 +49,9 @@ void FireballEffect_ClearFireCount(Effect *);
 void FireballEffect_ClearSmokeCount(Effect *);
 void FireballEffect_GetPosition(V4 *, Effect *);
 void DistanceFade_Update(void *, V4 *, void *);
-void FireballEffect_StartOnBone(Effect *o, int a, int b, int mode);
+void FireballEffect_StartOnBone(Effect *o, void *a, int b, int mode);
 }
-void FireballEffect_StartOnBone(Effect *o, int a, int b, int mode)
+void FireballEffect_StartOnBone(Effect *o, void *a, int b, int mode)
 {
     V4 p;
     V4 t;

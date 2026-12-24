@@ -9,10 +9,10 @@ typedef struct { int a, b; } S8;
 typedef struct { E *r[4]; } Row;
 extern Row D_80336fc8[];
 extern S8 sda_m7790;
-extern void Skeleton_LoadBns(Skeleton *, int);
+extern void Skeleton_LoadBns(Skeleton *, void *);
 extern void *memset(void *, int, unsigned long);
 extern void *AnimDb_Load(S8 *, int, int);
-void Skeleton_Load(Skeleton *o, int a, int b) {
+void Skeleton_Load(Skeleton *o, int a, void *b) {
     u8 seen[0x184];
     int j;
     int id;

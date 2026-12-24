@@ -208,10 +208,10 @@ struct Order {
     virtual void e80();
     virtual void v81(X *);
 };
-struct O { ActivityData base; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *target; int state; };
+struct O { ActivityData base; void *x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *target; int state; };
 extern char D_803c8678[];
 extern "C" void Actbf_ExplosiveDeath_pick_turn(O *);
-extern "C" void Light__5BurnsFP9Charactersfi(void *, Character *, int, float, int);
+extern "C" void Light__5BurnsFP9CharactersfPv(void *, Character *, int, float, void *);
 extern "C" void Path_SetGoal(void *, void *, int);
 extern "C" void Actbf_ExplosiveDeath_next_target(O *o) {
     X *x = o->target->v56();
@@ -223,7 +223,7 @@ extern "C" void Actbf_ExplosiveDeath_next_target(O *o) {
     o->base.owner->order_next->v81(x);
     o->target = (Y *)x;
     if (o->state != 2) Actbf_ExplosiveDeath_pick_turn(o);
-    Light__5BurnsFP9Charactersfi(D_803c8678, o->base.owner, 0, 30.0f, o->x10);
+    Light__5BurnsFP9CharactersfPv(D_803c8678, o->base.owner, 0, 30.0f, o->x10);
     Actbf_ExplosiveDeath_pick_turn(o);
     Path_SetGoal(&o->base.owner->path, o->target->v36(), 0);
     o->state = 2;

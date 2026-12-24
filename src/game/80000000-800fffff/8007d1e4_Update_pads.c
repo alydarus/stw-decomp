@@ -8,6 +8,6 @@ typedef struct {
 /* 8007d1ec sets r4 to zero before the call at 8007d1f8. */
 void PadInputs_Update(char *, int);
 
-void Update_pads(O_80365d8c *o, int unused) {
+void Update_pads(O_80365d8c *o, void *unused) {
     PadInputs_Update(o->pads, 0);
 }

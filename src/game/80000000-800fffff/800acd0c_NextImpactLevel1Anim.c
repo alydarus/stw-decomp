@@ -3,7 +3,7 @@ extern signed char sda_i0;
 extern unsigned char sda_m725a;
 extern signed char sda_i1;
 extern unsigned char sda_m7258;
-int NextImpactLevel1Anim(int a, unsigned char b) {
+int NextImpactLevel1Anim(void *a, unsigned char b) {
     unsigned char r;
     if (!sda_i0) { sda_m725a = 0; sda_i0 = 1; }
     if (!sda_i1) { sda_m7258 = 0; sda_i1 = 1; }

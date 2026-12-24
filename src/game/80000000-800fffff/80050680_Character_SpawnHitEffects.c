@@ -21,7 +21,7 @@ typedef struct { char p[0x3c]; C3 gore_colour; char p3f[0x7a - 0x3f]; Bt flags_7
 typedef struct {
     char p[0x14]; float pos_x, pos_y, pos_z; char p20[0xb4 - 0x20]; int xb4; char pb8[0xc4 - 0xb8]; int char_type;
     char pc8[0x188 - 0xc8]; T *skeleton; Mtx *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x233 - 0x1b0]; Bt flags233;
-    char p234[0x310 - 0x234]; S *stats; char p314[0x544 - 0x314]; int order_next; char p548[0x5f4 - 0x548]; int weapon_kind;
+    char p234[0x310 - 0x234]; S *stats; char p314[0x544 - 0x314]; void *order_next; char p548[0x5f4 - 0x548]; int weapon_kind;
     char p5f8[0xe50 - 0x5f8]; char xe50[4];
 } O;
 double __frsqrte(double);
@@ -89,7 +89,7 @@ extern void Highlight_StartFlash(char *);
 extern f32 Rng_float(int *);
 extern void Character_SpawnGibs(O *);
 extern void Character_SpawnGibsVariant(O *);
-extern void fn_80206810(int);
+extern void fn_80206810(void *);
 extern double cos(double);
 extern double sin(double);
 extern void fn_802223d8(void *, float *, C3 *);

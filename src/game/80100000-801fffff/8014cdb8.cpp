@@ -44,8 +44,8 @@ struct Plan {
     int x38;
     char p3c[0x2dc - 0x3c];
     u8 reached[0x30c - 0x2dc];
-    int x30c[8];
-    int x32c[8];
+    void *x30c[8];
+    void *x32c[8];
 };
 struct PlaceFlag { char p0[0x2dc]; u8 reached; };
 /* leads one fighter through the level; state says what it is doing now */
@@ -102,8 +102,8 @@ void fn_8014dbf0(Guide *);
 void fn_8014dbc4(Guide *);
 void fn_8014e474(Guide *, int, int, int);
 void ActiveCharacters_RumbleLong(void *);
-void fn_8014e690(int);
-void fn_8014e520(int);
+void fn_8014e690(void *);
+void fn_8014e520(void *);
 f32 Rng_float(int *);
 void fn_8014dc64(Guide *);
 void fn_8014d7ec(Guide *, Vec3 *);

@@ -9,7 +9,7 @@ struct ActionIterator { int p[5]; ActionIterator(); ActionIterator(const ActionI
 struct ActionList { ActionIterator begin() const; ActionIterator end() const; };
 struct Holder { int z; ActionList l; };
 struct O { Ent *first; Holder *h; };
-extern "C" void Run__6ActionFii(O *, Holder *, Holder *);
+extern "C" void Run__6ActionFPvPv(O *, Holder *, Holder *);
 void HideAction_Run(O *o, Ent *a, Holder *b) {
     if (o->first) o->first->rel(1);
     else if (o->h) {
@@ -19,5 +19,5 @@ void HideAction_Run(O *o, Ent *a, Holder *b) {
     else if (b) {
         for (ActionIterator c = b->l.begin(); c.ne(b->l.end()); c.__pp()) (*c.get())->rel(1);
     }
-    Run__6ActionFii(o, (Holder *)a, b);
+    Run__6ActionFPvPv(o, (Holder *)a, b);
 }

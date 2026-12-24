@@ -5,8 +5,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct Q { char p[0x2c]; int target; } Q;
 typedef struct O { char p0[0x2c]; Character *host; Q *navigator; char p34[4]; u16 priority; char p3a[2]; int target; char p40[8]; float cooldown; Bits8 f4c; u8 saved_hit_count; u8 state; } O;
-extern void fn_8013118c(O *, int);
-void fn_80130f50(O *o, int dummy) {
+extern void fn_8013118c(O *, void *);
+void fn_80130f50(O *o, void *dummy) {
     int one = 1;
     int zero = 0;
     if (o->f4c.b0) {

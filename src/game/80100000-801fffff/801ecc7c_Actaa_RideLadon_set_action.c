@@ -6,13 +6,13 @@ typedef struct {
     char p0[4];
     Character *owner;
     char p8[0x18 - 8];
-    s32 x18;
+    void *x18;
     u8 x1c;
     u32 x20;
     s32 x24;
     s32 x28;
 } Act;
-void Actaa_RideLadon_set_action(Act *a, s32 arg1, u32 arg2, s32 arg3) {
+void Actaa_RideLadon_set_action(Act *a, void *arg1, u32 arg2, s32 arg3) {
     if (arg2 == 4) {
         a->owner->loaded = 0;
         a->x1c = 0;

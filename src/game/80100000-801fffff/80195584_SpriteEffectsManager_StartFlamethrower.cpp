@@ -10,7 +10,7 @@
    The effect comes back by value (801c2938 is a pool that returns the 12-byte struct).
    Add() is one function of the table: the same code ends the starters between 80194d78 and 80197dfc, for example 80196074.
    Array is the class of 80194014: the original adds the index to the table first and keeps 0xc and 0x7dc apart. */
-struct Settings { int owner; short x4; short x6; float x8; int xc; float x10; };
+struct Settings { void *owner; short x4; short x6; float x8; int xc; float x10; };
 struct Effect { int type; int id; void *system; };
 struct Slot { int index; };
 template <class T, int N> struct Array {
@@ -30,7 +30,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect spawn__18FlamethrowerEffectFi(void *, const Settings *);
+extern "C" Effect spawn__18FlamethrowerEffectFPv(void *, const Settings *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -54,11 +54,11 @@ inline int EffectTable::Add(const Effect *e) {
     return -1;
 }
 static const Settings defaults = { 0, 40, 200, 21.0f, 30, 0.97f };
-extern "C" int SpriteEffectsManager_StartFlamethrower(EffectTable *o, int owner) {
+extern "C" int SpriteEffectsManager_StartFlamethrower(EffectTable *o, void *owner) {
     if (o->flamethrower && 500 - o->count >= 1) {
         Settings s = defaults;
         s.owner = owner;
-        const Effect &e = spawn__18FlamethrowerEffectFi(o->flamethrower, &s);
+        const Effect &e = spawn__18FlamethrowerEffectFPv(o->flamethrower, &s);
         if (e.system) return o->Add(&e);
     }
     return -1;

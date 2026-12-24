@@ -26,7 +26,7 @@ struct Tint_800da704 {
 };
 struct RigidBody {
     Desc *skeleton;
-    int clip;
+    void *clip;
     char body[8];
     char *x10;
     M44 *matrices;
@@ -39,8 +39,8 @@ struct RigidBody {
     M44 matrix;
     u8 has_matrix;
     char p99[3];
-    int x9c;
-    int owner;
+    void *x9c;
+    void *owner;
 };
 struct World {
     char p0[0x18c];
@@ -55,11 +55,11 @@ extern s8 sda_m7939;
 extern int sda_m7100;
 File *Sections_GetCurrent(char *);
 int sprintf(char *, const char *, ...);
-void Sound_BuildEffectList(char *, void *, int);
+void Sound_BuildEffectList(char *, void *, void *);
 void fn_8015f5c4(void *, char *);
 void *fn_80268b30(u32, void *, const char *, int, int);
 void RigidBody_Reset(RigidBody *);
-void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, int x4, int x30, int x9c, int xa0, const M44 *mat);
+void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *x9c, void *xa0, const M44 *mat);
 }
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x802f8e48
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -89,7 +89,7 @@ static inline const M44 &Identity()
     }
     return D_8034c0fc;
 }
-void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, int x4, int x30, int x9c, int xa0, const M44 *mat)
+void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *x9c, void *xa0, const M44 *mat)
 {
     char path[0x100];
     char dir[0x104]; /* size from the DOL frame, 800d92b8 */

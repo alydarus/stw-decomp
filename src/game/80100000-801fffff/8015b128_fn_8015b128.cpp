@@ -14,19 +14,19 @@ typedef struct {
     char p4[0x82 - 0x4];
     u16 playing;
     int state;
-    u32 id;
+    void *id;
 } R;
 
 typedef struct {
     R **stream;
     char p4[0x10 - 0x4];
-    u32 id;
+    void *id;
 } H4;
 
 typedef struct {
     R **stream;
     char p4[0xc - 0x4];
-    u32 id;
+    void *id;
 } H8;
 
 extern u8 sda_m6cbd;
@@ -36,7 +36,7 @@ extern H4 *sda_m6d94;
 extern H8 *sda_m6d98;
 extern H4 *sda_m6d9c;
 extern "C" u8 fn_80264810(R *);
-extern "C" u8 fn_802668e8(R *, u32);
+extern "C" u8 fn_802668e8(R *, void *);
 
 static inline u8 play4(H4 *h) {
     u8 on;

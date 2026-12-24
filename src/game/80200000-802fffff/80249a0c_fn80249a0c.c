@@ -3,7 +3,7 @@
    the init 80249718. quad: the sprite handle 80249b30 stores in the first of the item's slots, which start at +0x2c. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-typedef struct { char p0[0x14]; s32 quad; char p18[0x28]; } Slot;
+typedef struct { char p0[0x14]; void *quad; char p18[0x28]; } Slot;
 typedef struct { char p0[0x2c]; Slot slots[32]; } Item;
 typedef struct {
     s32 x0;
@@ -13,7 +13,7 @@ typedef struct {
     Item **active;
 } Pool;
 extern char D_8038b774[]; /* sprite manager */
-void Handle__8ItemListFPC7Message(char *, s32 quad);
+void Handle__8ItemListFPC7Message(char *, void *quad);
 void fn_80249a0c(Pool *pool) {
     s32 i;
     for (i = 0; i < pool->count; i++) {

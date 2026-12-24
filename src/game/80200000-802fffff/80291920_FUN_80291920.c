@@ -17,9 +17,9 @@ typedef struct Pool {
     Item *items;
     Item **arr;
 } Pool;
-void fn_802919c0(Item *, const V4 *, int, int, const V4 *, f32);
+void fn_802919c0(Item *, const V4 *, int, void *, const V4 *, f32);
 
-int fn_80291920(Pool *pool, const V4 *a, int c, int d, const V4 *b, f32 f) {
+int fn_80291920(Pool *pool, const V4 *a, int c, void *d, const V4 *b, f32 f) {
     int i;
 
     if (pool->n < pool->cap) {

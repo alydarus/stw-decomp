@@ -93,7 +93,7 @@ static inline unsigned short ImpactFor(Character *c, unsigned short impact) {
     if (other != (impact & 0xf)) return other;
     return impact;
 }
-extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short p3, int p4, int p5, unsigned char p6) {
+extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short p3, void *p4, int p5, unsigned char p6) {
     if (FB(self->flags233)->b40) return;
     self->health.last_hitter = a;
     self->last_attacker = a;

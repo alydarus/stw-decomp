@@ -20,7 +20,7 @@ extern "C" void fn_8015a14c(int, float *, int);
 extern "C" void FxHandle_attach_by_id(int *, int, int);
 extern "C" void FxHandle_play(int *, float *);
 extern "C" void fn_80213304(char *, int);
-extern "C" int fn_80213198(char *, float *, int, int, float, float);
+extern "C" int fn_80213198(char *, float *, int, void *, float, float);
 void fn_8022cca8(S *s) {
     if (Entity_is_enabled(s)) {
         if (!s->b1c || s->b7c) {

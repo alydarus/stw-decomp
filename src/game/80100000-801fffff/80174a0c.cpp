@@ -6,11 +6,11 @@ typedef unsigned char u8;
 struct GG { char p[0x40]; float f40; };
 struct O {
     virtual void s0(); virtual void s1(); virtual void fin();
-    char p4[0x20 - 4]; unsigned x20; float *x24; char p28[4]; void **x2c; char p30[4]; unsigned x34; int x38; float x3c; u8 *x40; char p44[4]; u8 b48;
+    char p4[0x20 - 4]; unsigned x20; float *x24; char p28[4]; void **x2c; char p30[4]; unsigned x34; void *x38; float x3c; u8 *x40; char p44[4]; u8 b48;
 };
 extern "C" GG D_8035b330;
 extern "C" u8 Entity_is_enabled(O *);
-extern "C" void EntityManager_trigger(GG *, void *, int);
+extern "C" void EntityManager_trigger(GG *, void *, void *);
 extern "C" void fn_80174a0c(O *o) {
     unsigned i;
     if (!Entity_is_enabled(o)) return;

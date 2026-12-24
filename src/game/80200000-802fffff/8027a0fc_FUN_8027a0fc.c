@@ -6,9 +6,9 @@ typedef struct Item_8027a0fc {
     s32 handle;
     s32 x8;
 } Item_8027a0fc;
-extern s32 sda13_m6a54;
-M2C_UNK SpriteEffectsManager_RemoveEffect(s32, s32 *);
-u8 SpriteEffectsManager_IsValidHandle(s32, s32);
+extern void *sda13_m6a54;
+M2C_UNK SpriteEffectsManager_RemoveEffect(void *, s32 *);
+u8 SpriteEffectsManager_IsValidHandle(void *, s32);
 void fn_8027a0fc(Item_8027a0fc *item) {
     if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, item->handle) != 0) {
         SpriteEffectsManager_RemoveEffect(sda13_m6a54, &item->handle);

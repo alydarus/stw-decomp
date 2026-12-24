@@ -6,12 +6,12 @@ struct V3 { float x, y, z, w; V3() {} V3(float a, float b, float c) : x(a), y(b)
 inline V3 operator-(const V3 &a, const V3 &b) { return V3(a.x - b.x, a.y - b.y, a.z - b.z); }
 struct Ob { char p[0x18]; float r; };
 extern "C" {
-extern int sda13_m7538;
-unsigned char Grid_RayFarthestHit(int, const V3 *, V3 *, int, int, float);
-unsigned char Grid_RayNearestHitFiltered(int, const V3 *, V3 *, int, int, int, float);
-int fn_80167020(const Ob *o, const V3 *a, const V3 *b, int mask, unsigned char f);
+extern char *sda13_m7538;
+unsigned char Grid_RayFarthestHit(void *, const V3 *, V3 *, void *, void *, float);
+unsigned char Grid_RayNearestHitFiltered(void *, const V3 *, V3 *, void *, int, void *, float);
+int fn_80167020(const Ob *o, const V3 *a, const V3 *b, void *mask, unsigned char f);
 }
-int fn_80167020(const Ob *o, const V3 *a, const V3 *b, int mask, unsigned char f)
+int fn_80167020(const Ob *o, const V3 *a, const V3 *b, void *mask, unsigned char f)
 {
     if (f) {
         V3 d(b->x - a->x, b->y - a->y, b->z - a->z);

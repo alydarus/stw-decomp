@@ -94,7 +94,7 @@ extern int fn_802060c0(int *);
 extern double cos(double);
 extern double sin(double);
 extern u8 Grid_RayNearestHit(void *g, V4 *p, V4 *d, float r, Hit *h, void *k, int *out);
-extern int fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
+extern int fn_8021d4f4(void *, V4 *, int, int, void *, V4 *);
 void fn_80201de8(O *o, A *a)
 {
   float rnd;

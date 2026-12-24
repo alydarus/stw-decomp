@@ -38,7 +38,7 @@ extern char __ct__4Vec4Fv[];
 extern char D_80361d40[];
 extern G D_80359ce0;
 extern f32 D_803d6824[];
-void __construct_array(void *, void *, int, int, int);
+void __construct_array(void *, void *, void *, int, int);
 f32 fn_80200560(Bolt *, M44 *);
 void fn_80200894(Plasma *, V4 *, void *, M44 *, f32);
 void fn_80203f98(void *, void *, u32);

@@ -14,7 +14,7 @@ typedef struct Obj8008f240 {
     u8 xdc;
 } Obj8008f240;
 extern char __ct__3PosFv[];
-void __construct_array(void *, void *, int, int, int);
+void __construct_array(void *, void *, void *, int, int);
 Obj8008f240 *Frustum_ctor(Obj8008f240 *obj) {
     __construct_array(obj->x20, __ct__3PosFv, 0, 12, 6);
     obj->m[3][0] = 0.0f;

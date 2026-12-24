@@ -15,8 +15,8 @@ struct Slot {
     int index;
     int handle;
     char p8[4];
-    u32 key;
-    int value;
+    void *key;
+    void *value;
 };
 
 struct Table {
@@ -27,9 +27,9 @@ struct Table {
 };
 
 extern "C" void *sda_m6a54;
-extern "C" void SpriteEffectsManager_SetEffectPosition(void *t, const int *handle, int value);
+extern "C" void SpriteEffectsManager_SetEffectPosition(void *t, const int *handle, void *value);
 
-static inline int find(Table *tb, u32 key)
+static inline int find(Table *tb, void *key)
 {
     for (int i = 0; i < tb->count; i++) {
         Slot *s = tb->active[i];
@@ -56,7 +56,7 @@ static inline void release(Table *tb, Slot *s)
     }
 }
 
-extern "C" int fn_8023ca94(Table *tb, u32 key, int value)
+extern "C" int fn_8023ca94(Table *tb, void *key, void *value)
 {
     int i = find(tb, key);
     if (i != -1) {

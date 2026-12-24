@@ -26,7 +26,7 @@ struct V4 {
 struct C4 { u8 r, g, b, a; };
 struct C3 { u8 r, g, b; };
 struct Blk { f32 m[4][4]; };
-struct HT { V4 p; int x10; char p14[0xc]; };
+struct HT { V4 p; void *x10; char p14[0xc]; };
 struct Buf { V4 p[16]; C4 c0[16]; C4 c1[16]; u8 r[16]; u8 *a180() { return r; } };
 struct H { Buf *b; u16 page; u16 i; void mt(u8 m) { b->a180()[i] = m; } };
 struct Sl { f32 vx, vy, vz; void sv(f32 a, f32 b, f32 c) { vx = a; vy = b; vz = c; } s16 life; char pe[2]; f32 fade, fadeRest, growth, growthRest; };

@@ -8,7 +8,7 @@ extern void *D_803cc944[4];
 extern void *D_803cc924[4];
 extern P *D_803cc934[4];
 extern char D_80331d90[];
-extern int sda_m6710;
+extern void *sda_m6710;
 extern void *fn_80268b30(u32, void *, char *, int, int);
 extern void memset(void *, int, u32);
 extern E *__construct_new_array(void *, void *, void *, int, int);

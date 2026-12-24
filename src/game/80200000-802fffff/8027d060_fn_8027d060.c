@@ -62,35 +62,35 @@ static inline void v3_scale(V3 *r, const V3 *a, f32 k) { v3_set(r, a->x * k, a->
 static inline u8 *colour_of(u8 (*rows)[16][4], u16 i) { return (*rows)[i]; }
 static inline void v3_copy(V3 *r, const V3 *a) { r->x = a->x; r->y = a->y; r->z = a->z; }
 
-void fn_8027d060(Mote *m, const V3 *at, V3 pos, V3 dir, Style st, System *sys)
+void fn_8027d060(Mote *m, const V3 *at, const V3 *pos, const V3 *dir, const Style *st, System *sys)
 {
     Vert *v;
-    m->life = st.life * sda_m7528;
-    m->size = st.size;
-    m->size_end = st.size_end;
-    m->alpha = m->alpha0 = st.alpha;
-    m->kind = st.kind;
-    v3_scale(&m->vel, &dir, st.speed);
-    v3_copy(&m->pos, &pos);
-    m->k0c = st.k1c;
-    m->k24 = st.k20;
+    m->life = st->life * sda_m7528;
+    m->size = st->size;
+    m->size_end = st->size_end;
+    m->alpha = m->alpha0 = st->alpha;
+    m->kind = st->kind;
+    v3_scale(&m->vel, dir, st->speed);
+    v3_copy(&m->pos, pos);
+    m->k0c = st->k1c;
+    m->k24 = st->k20;
     PageTable_AddUse(&sys->em, m->h);
     v = &m->h->blk->vert[m->h->idx];
     v->p.x = at->x;
     v->p.y = at->y;
     v->p.z = at->z;
     {
-        u32 w = st.size;
+        u32 w = st->size;
         w |= w << 16;
         v->w = w;
     }
     m->h->blk->frame[m->h->idx] = 0;
     {
         C4 c = {0, 0, 0, 0};
-        c.r = Rng_range(&sda_m6630, st.lo.r, st.hi.r);
-        c.g = Rng_range(&sda_m6630, st.lo.g, st.hi.g);
-        c.b = Rng_range(&sda_m6630, st.lo.b, st.hi.b);
-        c.a = m->a = Rng_range(&sda_m6630, st.lo.a, st.hi.a);
+        c.r = Rng_range(&sda_m6630, st->lo.r, st->hi.r);
+        c.g = Rng_range(&sda_m6630, st->lo.g, st->hi.g);
+        c.b = Rng_range(&sda_m6630, st->lo.b, st->hi.b);
+        c.a = m->a = Rng_range(&sda_m6630, st->lo.a, st->hi.a);
         {
             u8 *d = colour_of(&m->h->blk->col, m->h->idx);
             d[0] = c.r;

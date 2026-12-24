@@ -8,7 +8,7 @@ typedef struct BlockModule {
     Bits8 flags74;
 } BlockModule;
 extern char sda13_m6630;
-s32 Rng_int(s32, s32);
+s32 Rng_int(void *, s32);
 s32 BlockModule_decide(BlockModule *m, Character *attacker, s32 arg2) {
     s32 skill;
     s8 sk;
@@ -22,7 +22,7 @@ s32 BlockModule_decide(BlockModule *m, Character *attacker, s32 arg2) {
     }
     sk = (s8)b;
     skill = sk;
-    r = Rng_int((s32)&sda13_m6630, 0x64);
+    r = Rng_int(&sda13_m6630, 0x64);
     if (((WHOLE_BYTE(attacker->health.stats->flags77) >> 6) & 3) || (m->base.manager->battle_mode_b == 4)) {
         r *= 2;
     } else {

@@ -32,7 +32,7 @@ struct O {
 extern "C" u8 Entity_is_enabled(O *);
 extern "C" void EntityManager_trigger(void *, int, O *);
 extern "C" u32 fn_802060e0(void *);
-extern "C" void EntityManager_spawn_pickup(void *, A *, V4 *, int, int, int, int, int, int);
+extern "C" void EntityManager_spawn_pickup(void *, A *, V4 *, int, int, void *, int, int, void *);
 extern "C" char D_8035b330[];
 extern "C" char sda_m6630;
 extern "C" void fn_8017d4bc(O *o, A *a);

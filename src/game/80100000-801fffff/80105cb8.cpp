@@ -46,14 +46,14 @@ struct C {
 
 struct It {
     T **cur;
-    u32 before;
+    char *before;
     T **past;
     Seg *prev;
     Seg *next;
 
     It(C *menu) {
         cur = 0;
-        before = (u32)menu->data - sizeof(T *);
+        before = (char *)menu->data - sizeof(T *);
         past = menu->data + menu->count;
         prev = menu->prev;
         next = menu->next;

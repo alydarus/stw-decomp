@@ -28,7 +28,7 @@ extern "C" int *Table_get_word(void *, int);
 extern "C" void Entity_set_enabled(O *, int);
 extern "C" void fn_8017940c(O *, u32, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
-extern "C" void fn_80178448(O *o, Def d, void *a, u8 flag) {
+extern "C" void fn_80178448(O *o, const Def &d, void *a, u8 flag) {
     float w;
     u8 b;
     o->type = d.type;

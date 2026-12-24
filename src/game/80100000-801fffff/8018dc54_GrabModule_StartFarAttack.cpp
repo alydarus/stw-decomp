@@ -16,8 +16,8 @@ struct Unit : Character {
     }
 };
 struct Brain { char p0[0xfc]; Character *xfc; };
-struct O { char p0[0x28]; Brain *x28; Character *x2c; char p30[8]; s16 x38; char p3a[0xbe]; int xf8; char pfc[0x20]; int x11c; };
-extern "C" void Activities_StartCharge_v1(Bits8 *, int);
+struct O { char p0[0x28]; Brain *x28; Character *x2c; char p30[8]; s16 x38; char p3a[0xbe]; void *xf8; char pfc[0x20]; int x11c; };
+extern "C" void Activities_StartCharge_v1(Bits8 *, void *);
 extern "C" void GrabModule_StartFarAttack(O *o) {
     if (((Unit *)o->x28->xfc)->Moving()) {
         Activities_StartCharge_v1(&o->x2c->activity.data.flags.byte.hi, o->xf8);

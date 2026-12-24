@@ -53,12 +53,12 @@ struct L3_8032fc7c : L2 { char padz[0xb0 - 0x44]; L3_8032fc7c() {} virtual ~L3_8
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { int x0, x4, x8; V3 pos; float x18; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int x70; int x74; int x78; float x7c, x80; V3 v84; int x90; };
-struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j, k, l, m, n, o, q; };
+struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j, k, l, m; char *n; int o, q; };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
-extern "C" int TextManager_FindText(char *, int, int);
+extern "C" int TextManager_FindText(char *, void *, int);
 extern "C" void Entity_803301E8_set_x3c_x40(void *, int, int);
-struct T { char p[0x38]; int x38; int x3c; };
+struct T { char p[0x38]; int x38; char *x3c; };
 extern "C" L3_8032fc7c *fn_8026a3e8(T *self, S **argp) {
     S *s = *argp;
     P d;

@@ -74,7 +74,7 @@ void Character_SetOrder(Character *, void *, u8);
 void fn_8002ebcc(Knockdown *);
 void fn_8001e79c(ActivityData *, int);
 void fn_80020ddc(ActivityData *, const V3 *);
-void Activities_StartDeathStanding_v1(ActivityData *, int, const int *);
+void Activities_StartDeathStanding_v1(ActivityData *, void *, const int *);
 void fn_802080b4(Knockdown *);
 void fn_80207828(Knockdown *k);
 }

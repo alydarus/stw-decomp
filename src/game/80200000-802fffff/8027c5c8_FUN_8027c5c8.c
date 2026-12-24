@@ -4,8 +4,8 @@ typedef struct S8027c5c8 {
     char p0[0x44];
     u8 x44;
 } S8027c5c8;
-void Lights_TurnOff(int, int);
+void Lights_TurnOff(void *, int);
 extern struct G { char pad[0x14]; int x; } D_8038D9E0;
 void fn_8027c5c8(S8027c5c8 *r3) {
-    Lights_TurnOff((int)&D_8038D9E0.x, r3->x44);
+    Lights_TurnOff(&D_8038D9E0.x, r3->x44);
 }

@@ -9,7 +9,7 @@ extern char D_802F9958[];
 void Stop__10MoveModuleFv(void *);
 void CombatManager_SetTarget(CombatManager *, u32, u8, u8);
 
-void fn_800e7694(CombatManager *manager, int unused, u8 on)
+void fn_800e7694(CombatManager *manager, void *unused, u8 on)
 {
     struct Ring *r_;
     struct Slot *s;

@@ -6,21 +6,21 @@
 typedef unsigned char u8;
 struct B { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual void s45(); virtual void s46(); virtual void s47(); virtual void s48(); virtual void s49(); virtual void s50(); virtual void s51();  virtual u8 f(); char *dm; };
 struct A { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41();  virtual Character *f(); };
-struct Bd { void *vt; char p[0x24]; int x28; char p2c[4]; unsigned x30; };
+struct Bd { void *vt; char p[0x24]; int x28; char p2c[4]; void *x30; };
 struct O { char p[0x14]; int x14; int x18; };
 extern "C" char D_8035b330[];
 extern "C" A *EntityManager_get_entity_mapped(char *, int);
-extern "C" void fn_801465ec(unsigned, Character *);
+extern "C" void fn_801465ec(void *, Character *);
 extern "C" void Entity_trigger_self(O *);
 extern "C" void fn_80234098(O *o) {
     Character *a = EntityManager_get_entity_mapped(D_8035b330, o->x14)->f();
     if (a != 0 && (u32)a->crowd != 0) {
         B *b = (B *)EntityManager_get_entity_mapped(D_8035b330, o->x18);
         if (b != 0 && !b->f()) {
-            if ((u32)a->crowd == ((Bd *)b)->x30) fn_801465ec((u32)a->crowd, a);
+            if (a->crowd == ((Bd *)b)->x30) fn_801465ec(a->crowd, a);
             ((Bd *)b)->x28 = 1;
         } else {
-            fn_801465ec((u32)a->crowd, a);
+            fn_801465ec(a->crowd, a);
         }
     }
     Entity_trigger_self(o);

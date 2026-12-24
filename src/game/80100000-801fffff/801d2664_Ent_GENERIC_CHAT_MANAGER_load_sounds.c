@@ -24,7 +24,7 @@ static const char *earlierText[1] = {
     "GC_HW2_Release_Prefix.h",
 };
 extern int sprintf(char *, const char *, ...);
-extern void Sound_BuildEffectList(char *, u32 *, int);
+extern void Sound_BuildEffectList(char *, u32 *, void *);
 void Ent_GENERIC_CHAT_MANAGER_load_sounds(Ent_GENERIC_CHAT_MANAGER *chat) {
     char buf[40];
     u32 i;

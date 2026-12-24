@@ -7,9 +7,9 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 extern unsigned D_8038ca98[];
-extern u32 Character_TakeMissileHit(Character *, char *, Character *, Character *, int, int, int, int, int, float);
+extern u32 Character_TakeMissileHit(Character *, char *, Character *, Character *, int, int, int, int, void *, float);
 static inline unsigned hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
-u32 Character_TakeMissileHitFrom(Character *a, Character *b, int c, int d, int e, float g, int f)
+u32 Character_TakeMissileHitFrom(Character *a, Character *b, int c, int d, int e, float g, void *f)
 {
     a->health.last_hitter = b;
     a->last_attacker = b;

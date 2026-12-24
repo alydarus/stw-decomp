@@ -39,13 +39,13 @@ struct Row {
     Slot *slot; u32 idx; char p8[0x10]; int w, h; char p20[4]; Pos pos; char p28[4]; f32 step;
     Slot *block(u32 row) { return &slot[row]; }
 };
-extern "C" void PowerBars_InitCells(Row *o, Slot **tab, int first, u32 idx, const Pos *p, f32 step)
+extern "C" void PowerBars_InitCells(Row *o, Slot **tab, int first, u32 idx, Pos p, f32 step)
 {
     u8 i;
     Slot *s;
     u32 j;
     f32 x, y, z;
-    o->pos = *p;
+    o->pos = p;
     o->step = step;
     o->slot = *tab + first;
     o->idx = idx;

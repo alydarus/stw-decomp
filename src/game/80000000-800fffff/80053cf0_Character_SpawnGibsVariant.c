@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-extern int sda13_m69c0;
-extern int fn_80222738(int, void *);
-extern int fn_80222760(int, void *);
+extern char *sda13_m69c0;
+extern int fn_80222738(void *, void *);
+extern int fn_80222760(void *, void *);
 typedef struct Order { char p[0x54]; u8 b0 : 6, b1 : 1, b2 : 1; } Order;
 int Character_SpawnGibsVariant(Character *o) {
     if (o->order_next) o->order_next->b1 = 1;

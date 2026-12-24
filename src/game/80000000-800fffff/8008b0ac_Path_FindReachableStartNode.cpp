@@ -27,9 +27,9 @@ extern void *sda_m7538;
 extern DD D_8038f4f4;
 extern const float sda2_m6d50; /* 10000.0f */
 u8 Grid_RayBlockedBothSides(void *, V4 *, V4 *, float, int *);
-int Path_FindReachableStartNode(PathBody *o, V4 *p, int u, int *budget, float r, short unused);
+int Path_FindReachableStartNode(PathBody *o, V4 *p, void *u, int *budget, float r, short unused);
 }
-int Path_FindReachableStartNode(PathBody *o, V4 *p, int u, int *budget, float r, short unused) {
+int Path_FindReachableStartNode(PathBody *o, V4 *p, void *u, int *budget, float r, short unused) {
     if (sda_m734c && o->flags76.b5) return sda_m7354->id;
     float lim = sda2_m6d50;
     V3 from(p->x, p->y, p->z);

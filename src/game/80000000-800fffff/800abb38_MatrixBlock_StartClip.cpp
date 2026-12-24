@@ -68,7 +68,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *s, AnimPlayer *a)
     while (*(volatile u16 *)&s->ready != 0xffff) { // VOLATILE-OK: see above, 0x800ab984
     }
     s->first[0] = s->first[1] = f;
-    s->frames = (u32)s->rows[0] - (u32)s->first[0] * n * sizeof(V4);
+    s->frames = (char *)s->rows[0] - (u32)s->first[0] * n * sizeof(V4);
     if (f == 0) {
         for (int j = 0; j < 2; j++)
             for (int i = 0; i < n; i++)

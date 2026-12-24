@@ -62,7 +62,7 @@ extern Camera *sda_m6d7c;
 extern CameraManager *sda_m6d78;
 extern Matrix D_8044ac18;    /* the view */
 extern f32 D_804782E0[16];
-void fn_8015a5d4(void *, Vec4 *, int);    /* plays a sound at p */
+void fn_8015a5d4(void *, Vec4 *, void *);    /* plays a sound at p */
 double __frsqrte(double);
 }
 inline static f32 My_sqrtf(f32 x) {

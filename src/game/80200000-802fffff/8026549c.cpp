@@ -73,7 +73,7 @@ struct PackedFile : FileBlock {
         return done;
     }
 };
-struct Sample { char name[8]; int id; };
+struct Sample { char name[8]; void *id; };
 struct SampleHeader { u32 version; char p4[0x4e - 4]; };
 /* as stored in the file; the struct itself is two bytes longer */
 enum { HEADER_BYTES = 0x4e };
@@ -89,9 +89,9 @@ char *strncpy(char *, const char *, u32);
 void DCFlushRange(void *, u32);
 void Profiler_AramTransferStarted();
 void ARQPostRequest(Request *, u32, u32, u32, void *, void *, u32, void (*)(u32));
-void SPInitSoundTable(int, void *, int);
+void SPInitSoundTable(void *, void *, int);
 void fn_80265488(u32);
-int fn_8026549c(const char *name, int unused);
+void *fn_8026549c(const char *name, int unused);
 }
 struct S50;    /* one 0x50-byte header */
 template <class T> struct Pool { T *alloc(const T &v); };    /* written out at 80265b3c */
@@ -119,7 +119,7 @@ static inline void UseBackslashes(char *p) {
     }
 }
 /* loads a sample (its .spt header and .spd sound) into sound memory once; returns its number, 0 if it fails */
-int fn_8026549c(const char *name, int unused) {
+void *fn_8026549c(const char *name, int unused) {
     char headerName[0x80];
     char soundName[0x80];
     SampleHeader header;
@@ -158,7 +158,7 @@ int fn_8026549c(const char *name, int unused) {
     }
     fn_80268d78(sound);
     if (read < 0) return 0;
-    int id = (int)((Pool<S50> *)sampleBanks_8044acac)->alloc((const S50 &)header);
+    void *id = ((Pool<S50> *)sampleBanks_8044acac)->alloc((const S50 &)header);
     SPInitSoundTable(id, place, sda_m6210);
     strncpy(sample_8044acc0[sda_m6208].name, shortName, 8);
     sample_8044acc0[sda_m6208].id = id;

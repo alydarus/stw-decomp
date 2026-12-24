@@ -1,4 +1,4 @@
-/* 801f36a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Attack__13Elem_801f38d4FP1Pi; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801f36a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Attack__13Elem_801f38d4FP1PPv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the camera orbit as in 801f3bb0. */
 //CPP
 #include "match/ctx.h"
@@ -30,7 +30,7 @@ struct Elem_801f38d4 {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void go(V4 *, P *, int, int); virtual void v29(); virtual void v30(); virtual void v31();
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void aim(V4 *, P *, V4 *);
     char p4[0x20 - 4]; A *camera; char p24; u8 x25;
-    u8 near(P *p, int c);
+    u8 near(P *p, void *c);
     bool tryhit(P *p, V4 *t) {
         u8 h = 1;
         if (!camera->x60->hit(p, t, 2.7f)) h = 0;
@@ -53,9 +53,9 @@ struct Elem_801f38d4 {
         }
         return false;
     }
-    u8 Attack(P *p, int c);
+    u8 Attack(P *p, void *c);
 };
-u8 Elem_801f38d4::Attack(P *p, int c) {
+u8 Elem_801f38d4::Attack(P *p, void *c) {
     u8 res = 0;
     if (camera->x60->busy()) return 0;
     if (gbusy(&D_8038d3c8)) return 0;

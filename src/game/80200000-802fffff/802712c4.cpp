@@ -11,12 +11,12 @@ typedef unsigned int u32;
 struct Spec { char p0[0x38]; int x38; char p3c[4]; char x40[0x18]; char x58[0x18]; u32 x70; char p74[4]; int x78; char p7c[4]; int x80; };
 struct D_80314324 { char p0[0x60]; D_80314324(int, int); };
 struct Group;
-struct Loader { char p0[0xc]; Group **x0c; char p10[0x3c - 0x10]; int x3c; };
+struct Loader { char p0[0xc]; Group **x0c; char p10[0x3c - 0x10]; char *x3c; };
 extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
-int TextManager_FindText(void *, int, int);
+int TextManager_FindText(void *, void *, int);
 void EntityZone_add_entity(Group *, D_80314324 *);
 void fn_8002ecd4(D_80314324 *, void *, void *);
 D_80314324 *fn_802712c4(Loader *o, Spec **pp);

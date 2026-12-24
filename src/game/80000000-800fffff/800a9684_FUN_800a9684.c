@@ -1,8 +1,8 @@
 /* FUN_800a9684 @ 800a9684  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK fn_80268d78(s32);
+M2C_UNK fn_80268d78(void *);
 
-s32 __dt__4FlagFv(s32 arg0, s16 arg1) {
+void *__dt__4FlagFv(void *arg0, s16 arg1) {
     if ((arg0 != 0) && (arg1 > 0)) {
         fn_80268d78(arg0);
     }

@@ -9,7 +9,7 @@ typedef struct Plasma {
     char p2b4[0x338 - 0x2b4];
     char pattern6[4];
 } Plasma;
-void fn_8020352c(char *a, s32 b, s32 c, Bolt *d);
-void fn_80201988(Plasma *p, u8 idx, s32 a, s32 b) {
+void fn_8020352c(char *a, void *b, void *c, Bolt *d);
+void fn_80201988(Plasma *p, u8 idx, void *a, void *b) {
     fn_8020352c(p->pattern6, a, b, &p->bolt[idx]);
 }

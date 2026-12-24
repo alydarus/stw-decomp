@@ -67,7 +67,7 @@ static inline char *cpy(char *d, const char *s) {
     return d - 1;
 }
 static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->x10 = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
-struct H { u32 x0, x4, x8, xc; char p10[3]; u8 x13; };
+struct H { char *x0; char *x4; char *x8; char *xc; char p10[3]; u8 x13; };
 struct O { H *x0; int x4; u32 x8; };
 extern "C" void fn_802731e8(O *o, const char *name) {
     Str tmp;

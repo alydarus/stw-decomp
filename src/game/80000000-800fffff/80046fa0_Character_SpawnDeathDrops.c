@@ -9,7 +9,7 @@ typedef struct { char p[0x2d20]; int v; } G;
 extern G D_803c2e54;
 extern char D_8035b330[];
 extern void EntityManager_throw_pickup(char *, Character *, void *, int, int, int, int);
-extern void EntityManager_spawn_pickup(char *, Character *, void *, int, int, int, int, int, int);
+extern void EntityManager_spawn_pickup(char *, Character *, void *, int, int, void *, int, int, void *);
 void Character_SpawnDeathDrops(Character *o) {
     G *g = &D_803c2e54;
     u8 i;

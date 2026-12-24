@@ -1,9 +1,9 @@
 extern "C" {
 typedef void (*FP)();
-void __ct__10D_803236b8FP4Own1P4Own2iiiPFv_vPFv_vPFv_vPFv_vPFv_v(void *, int, int, int, int, int, FP, FP, FP, FP, FP);
+void __ct__10D_803236b8FP4Own1P4Own2iiiPFv_vPFv_vPFv_vPFv_vPFv_v(void *, void *, void *, int, int, int, FP, FP, FP, FP, FP);
 void fn_8013c854(void *);
 extern char D_80323664[];
-void *fn_8013c7f8(void *t, int a, int b, int c, int d, int e, FP p6, FP p7, FP p8, FP p9, FP p10) {
+void *fn_8013c7f8(void *t, void *a, void *b, int c, int d, int e, FP p6, FP p7, FP p8, FP p9, FP p10) {
     __ct__10D_803236b8FP4Own1P4Own2iiiPFv_vPFv_vPFv_vPFv_vPFv_v(t, a, b, c, d, e, p6, p7, p8, p9, p10);
     *(char **)t = D_80323664;
     fn_8013c854(t);

@@ -7,7 +7,7 @@ typedef struct { char p[0x1c]; S *s; } O;
 extern float sda_m7528, sda2_m5adc, sda2_m5ab0, sda2_m5aac;
 extern void Vec4_move_towards(V3 *, V3 *, V3 *, float);
 static inline u8 nr(float a, float b, float e) { u8 r = 0; if (a <= b + e && b - e <= a) r = 1; return r; }
-void fn_80167b60(O *o, int u, V3 *p) {
+void fn_80167b60(O *o, void *u, V3 *p) {
     V3 *s = &o->s->v;
     float lo = 5.4f * sda_m7528;
     float hi = 1.8f * sda_m7528;

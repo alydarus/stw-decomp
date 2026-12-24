@@ -85,7 +85,7 @@ void EntLoad_TYPE_85_helper2(f32 a, f32 b, f32 c, f32 d);
 void EntLoad_TYPE_85_helper3(void *p, u8 on);
 }
 
-extern "C" int fn_8026cb98(Self *self, Ctx *ctx)
+extern "C" void *fn_8026cb98(Self *self, Ctx *ctx)
 {
     Rec *rec = ctx->x0;
 

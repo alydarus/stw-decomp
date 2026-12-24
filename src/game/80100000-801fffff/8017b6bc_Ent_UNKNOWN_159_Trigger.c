@@ -3,8 +3,8 @@
 #include "match/entity_base.h"
 extern char D_8035B330[];
 /* trigger of entity type 159: reports to the world by its id (+4) when it has one */
-void EntityManager_trigger(char *, u16, s32);
-void fn_8017b6bc(EntBase *e, s32 v) {
+void EntityManager_trigger(char *, u16, void *);
+void fn_8017b6bc(EntBase *e, void *v) {
     u16 id;
     id = e->x4;
     if (id != 0) {

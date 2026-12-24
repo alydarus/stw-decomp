@@ -29,8 +29,8 @@ typedef struct O {
     char x20[0x34 - 0x20];
     char x34[4];
 } O;
-extern int D_8033f70c[];
-extern u8 fn_802779c0(E *, void *, void *, int, void *, float);
+extern void *D_8033f70c[];
+extern u8 fn_802779c0(E *, void *, void *, void *, void *, float);
 extern void PageTable_RemoveUse(void *, H *);
 typedef struct { char p0[0x30]; H *x30; char p34[6]; u8 x3a; } S2;
 static inline void rel(O *o, S2 *s, int z, int m) {

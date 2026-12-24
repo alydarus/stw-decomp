@@ -3,10 +3,10 @@
 #include "include/formation_area.h"
 s32 Formation_place_grid_a(Formation *);
 s32 Formation_place_grid_b(Formation *);
-u8 Formation_is_settled();
+u8 Formation_is_settled(Formation *);
 
 s32 Formation_update_grid(Formation *formation) {
-    if (Formation_is_settled() != 0) {
+    if (Formation_is_settled(formation) != 0) {
         return 1;
     }
     if (formation->armed != 0) {

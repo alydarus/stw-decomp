@@ -70,7 +70,7 @@ u16 Rng_int(int *, int);
 double cos(double);
 
 double sin(double);
-void EntityManager_spawn_pickup(DB3 *, Character *, V4 *, int, int, int, int, int, V4 *);
+void EntityManager_spawn_pickup(DB3 *, Character *, V4 *, int, int, void *, int, int, V4 *);
 int fn_80247450(void *, Character *, int, f32);
 }
 static inline float f2t(int n) { return 0.05f * (float)n; }

@@ -98,19 +98,19 @@ struct O {
 };
 typedef struct { char p0[0x34]; O *free; O *list; int live; char p40[0x58 - 0x40]; char x58[0x14]; char x6c[4]; } M;
 extern char D_8038d9e0[];
-extern int sda13_m6a54;
+extern void *sda13_m6a54;
 extern int sda13_m6948;
-extern int sda13_m7538;
+extern char *sda13_m7538;
 extern char *sda13_m69c0;
 void fn_802237a8(void *, O *, int);
 extern "C" {
-u8 SpriteEffectsManager_IsValidHandle(int, int);
-void SpriteEffectsManager_StopEffect(int, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void FxHandle_stop(H *);
 void fn_8015a14c(int, O *, int);
-void Grid_Blast(int, O *, float, int, V3 *, int, int, int);
+void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 }
 static inline u8 Valid(H *h) {
     u8 ok;
@@ -158,14 +158,14 @@ struct Q {
     virtual u8 h(P40 *, int, int, O *);
 };
 extern "C" {
-u8 HullSet_SweepSkip2000(int, float *, V4 *, Out *, int, float);
+u8 HullSet_SweepSkip2000(void *, float *, V4 *, Out *, int, float);
 void fn_80221e24(char *, O *);
 void fn_80221bcc(char *, O *);
 void fn_80221b38(char *, O *);
 void fn_80221cac(char *, O *);
-int SpriteEffectsManager_StartFireball(int, O *, int);
-void Grid_GetHeight(int, O *, float *);
-Q *GridElement_find_thing_at(int, O *, int);
+int SpriteEffectsManager_StartFireball(void *, O *, int);
+void Grid_GetHeight(void *, O *, float *);
+Q *GridElement_find_thing_at(void *, O *, int);
 void Swarm_start_at(void *, float *, int, V4 *);
 void PowerState_spend_rage(GX *, int);
 }
@@ -180,7 +180,7 @@ static inline void Drop(O *o) {
     if (o->sound2 && o->sound2->range && Valid(o->sound2)) FxHandle_stop(o->sound2);
     o->landed = 0;
 }
-extern "C" void Projectile_CheckWorld(O *o, int w) {
+extern "C" void Projectile_CheckWorld(O *o, void *w) {
     float f;
     V4 d;
     V4 t;

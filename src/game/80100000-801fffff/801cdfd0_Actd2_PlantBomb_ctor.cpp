@@ -4,8 +4,8 @@
 
 #include "match/FP/bitf1t/act1a.h"
 extern "C" char D_8035b330[];
-extern "C" int EntityManager_get_entity_mapped(void *, int);
-struct Actd2_PlantBomb : Activity { int x10; int x14; int x18; int x1c; int x20; Actd2_PlantBomb(Character *o, int a, int b, int c); virtual void d0(); };
+extern "C" void *EntityManager_get_entity_mapped(void *, int);
+struct Actd2_PlantBomb : Activity { int x10; void *x14; int x18; int x1c; int x20; Actd2_PlantBomb(Character *o, int a, int b, int c); virtual void d0(); };
 Actd2_PlantBomb::Actd2_PlantBomb(Character *o, int a, int b, int c) : Activity(o, 210) {
     o->state30c.b6 = 1;
     o->flags236.b2 = 1;

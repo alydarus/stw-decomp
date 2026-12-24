@@ -11,7 +11,7 @@ typedef struct {
     u32 triggerDelay;
     u32 removeDelay;
     char pad50[0x64 - 0x50];
-    u32 pendingArg;
+    void *pendingArg;
     f32 startTime;
 } Trigger;
 
@@ -22,7 +22,7 @@ typedef struct {
 } EntityManager;
 
 extern EntityManager D_8035B330;
-void EntityManager_trigger(EntityManager *, int, u32);
+void EntityManager_trigger(EntityManager *, int, void *);
 u8 Entity_parent_allows(Trigger *);
 void Entity_remove_from_update_list(Trigger *);
 
@@ -32,7 +32,7 @@ void Ent_SPATIAL_TRIGGER_Think(Trigger *trigger) {
     if (Entity_parent_allows(trigger)) {
         manager = &D_8035B330;
         if (manager->clock >= trigger->startTime + (f32)trigger->triggerDelay) {
-            u32 arg = trigger->pendingArg;
+            void *arg = trigger->pendingArg;
             if (arg != 0) {
                 EntityManager_trigger(manager, trigger->id, arg);
                 trigger->pendingArg = 0;

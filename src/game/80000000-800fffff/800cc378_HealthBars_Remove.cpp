@@ -69,10 +69,10 @@ struct Panel {
 struct PanelScreen {
     char p0[0x84];
     Panel panel[6];
-    u32 id[5];
+    void *id[5];
 };
 /* closes the window that shows this id; the windows below it move up, 26 for each open one */
-extern "C" void HealthBars_Remove(PanelScreen *screen, u32 id) {
+extern "C" void HealthBars_Remove(PanelScreen *screen, void *id) {
     Place place = D_8038d1b4[0].place;
     place.y += 7;
     if (id == screen->id[0]) {

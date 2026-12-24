@@ -14,7 +14,7 @@ extern Q *fn_80155e18(void);
 extern u8 fn_8014caf4(void *);
 extern void ActiveCharacters_RumbleLong(void *);
 extern void fn_801472a8(void *, int);
-extern void EntityManager_trigger(void *, int, int);
+extern void EntityManager_trigger(void *, int, void *);
 static inline u8 isk(int k) {
     u8 r = 0;
     if (k == 0x43 || k == 0x27) r = 1;

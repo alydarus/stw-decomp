@@ -3,11 +3,11 @@
 typedef unsigned char u8;
 typedef signed char s8;
 extern int *sda13_m7538;
-extern void Grid_GetCellsInRadius(int *, int, f32, int *, int, u8 *);
-extern void GridElement_add_light(int, int);
-void PointLights_AddToGrid(int a, int b, int c, f32 r) {
+extern void Grid_GetCellsInRadius(int *, void *, f32, int *, int, u8 *);
+extern void GridElement_add_light(void *, int);
+void PointLights_AddToGrid(void *a, int b, void *c, f32 r) {
     u8 cnt;
-    int arr[9];
+    void *arr[9];
     s8 i;
     Grid_GetCellsInRadius(sda13_m7538, c, r, arr, 9, &cnt);
     for (i = 0; i < cnt; i++) GridElement_add_light(arr[i], b);

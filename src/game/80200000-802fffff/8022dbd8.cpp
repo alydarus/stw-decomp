@@ -13,9 +13,9 @@ struct CharacterCalls {
 struct O { char p0[0x44]; int x44; char p48[4]; int x4c; char p50[0xc]; int x5c; Character *x60[20]; float xb0[20]; };
 extern char D_803c8678[];
 extern "C" {
-void Light__5BurnsFP9Charactersfi(void *, Character *, int, float, int);
-void Burns_StartGassed(void *, Character *, int, float, int);
-void Character_ApplyDamage(Character *, int, int, int);
+void Light__5BurnsFP9CharactersfPv(void *, Character *, int, float, void *);
+void Burns_StartGassed(void *, Character *, int, float, void *);
+void Character_ApplyDamage(Character *, int, void *, int);
 void Burns_Restart(void *, Character *);
 void Character_RumbleShort(Character *);
 void Character_Gib(Character *, Character *);
@@ -49,7 +49,7 @@ extern "C" void fn_8022dbd8(O *o, Character *k) {
     o->x60[idx] = k;
     o->xb0[idx] = 0.0f;
     o->x5c++;
-    if (o->x4c == 1) Light__5BurnsFP9Charactersfi(D_803c8678, o->x60[idx], 0, 6.0f, 0);
+    if (o->x4c == 1) Light__5BurnsFP9CharactersfPv(D_803c8678, o->x60[idx], 0, 6.0f, 0);
     if (o->x4c == 2) Burns_StartGassed(D_803c8678, o->x60[idx], 0, 6.0f, 0);
     x = o->x60[idx];
     switch (o->x4c) {

@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 extern float K[4], L[4];
 #define SWAP { float f0 = a[0], f1 = a[1], f2 = a[2], f3 = a[3]; a[0] = b[0]; a[1] = b[1]; a[2] = b[2]; a[3] = b[3]; b[0] = f0; b[1] = f1; b[2] = f2; b[3] = f3; }
-void fn_80241870(int u, float *a, float *b, const float *c, u8 flags, const float *d) {
+void fn_80241870(void *u, float *a, float *b, const float *c, u8 flags, const float *d) {
     b[1] = a[1] = c[1];
     a[2] = d[2];
     b[2] = d[6];

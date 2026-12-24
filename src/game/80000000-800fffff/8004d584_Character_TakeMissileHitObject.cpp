@@ -55,7 +55,7 @@ struct X {
     virtual void *f46();
 };
 struct F { u8 a : 1, b : 1, c : 1, d : 1, e : 4; };
-extern "C" u32 Character_TakeMissileHit(Character *, void *, int, X *, int, void *, int, int, F *, float);
+extern "C" u32 Character_TakeMissileHit(Character *, void *, void *, X *, int, void *, int, int, F *, float);
 extern "C" u32 Character_TakeMissileHitObject(Character *o, float f, X *x, int a, int b, int c) {
     void *r = o->char_type == 0 ? x->f46() : 0;
     F fl;

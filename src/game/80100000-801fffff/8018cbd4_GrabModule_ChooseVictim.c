@@ -8,7 +8,7 @@ typedef signed char s8;
 typedef struct { char p[0x2c]; Character *x2c; } B;
 typedef struct { char p[0x2c]; Character *x2c; B *x30; char p34[0xf8 - 0x34]; void *xf8; char pfc[0x11a - 0xfc]; s8 x11a; } A;
 extern void *sda_m7538;
-extern u8 Grid_RayBlocked(void *, V4 *, V4 *, int, f32, int);
+extern u8 Grid_RayBlocked(void *, V4 *, V4 *, int, f32, void *);
 extern void GrabModule_TryVictim(A *, Character *);
 extern double atan2(double, double);
 extern double cos(double);

@@ -63,7 +63,7 @@ void Hide__7DisplayFv(void *);
 void fn_8015b354(int);
 void fn_80159da8(int);
 Entity *EntityManager_find_by_name(void *, const char *, int);
-void EntityManager_trigger(void *, u16, int);
+void EntityManager_trigger(void *, u16, void *);
 }
 static inline void quit(O *o) {
     if (o->xd0) {

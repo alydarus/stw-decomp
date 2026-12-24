@@ -10,14 +10,14 @@
 #include "include/shared/battle_stats.h"
 struct VoicePool { char p0[0x14]; };
 struct EffectManager { char p0[0x134]; VoicePool voices; };
-extern "C" void Character_TakeBurnDamage(Character *, int, int, int);
+extern "C" void Character_TakeBurnDamage(Character *, int, void *, int);
 extern "C" void fn_80206810(void *);
 extern "C" int fn_8027571c(void *, Character *);
 extern "C" void fn_802755d0(void *, int *);
 extern EffectManager *sda13_m69c0;
 struct Burn {
     Character *who;
-    int by;
+    void *by;
     float start, end, lit;
     int sound;
     u16 screamIn;

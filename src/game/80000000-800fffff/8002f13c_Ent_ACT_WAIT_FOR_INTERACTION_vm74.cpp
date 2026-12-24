@@ -23,12 +23,12 @@ struct Ent_ACT_WAIT_FOR_INTERACTION {
 };
 extern Display *sda_m7504;
 extern Character *sda_m7708;        /* the player's character */
-extern "C" void Radar_UnmarkInteraction(void *, int);
+extern "C" void Radar_UnmarkInteraction(void *, void *);
 extern "C" void Character_ClearUseObject(Character *);
 /* undoes what the order put on the display and on the player */
 extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm74(Ent_ACT_WAIT_FOR_INTERACTION *o) {
     if (o->shown) {
-        Radar_UnmarkInteraction(sda_m7504->x1f8, (int)o->owner->spawner);
+        Radar_UnmarkInteraction(sda_m7504->x1f8, o->owner->spawner);
         o->shown = 0;
         if (o->offered) {
             Character_ClearUseObject(sda_m7708);

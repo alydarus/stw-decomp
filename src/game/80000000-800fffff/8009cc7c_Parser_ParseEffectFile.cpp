@@ -133,7 +133,7 @@ extern "C" int stricmp(const char *, const char *);
 extern "C" void *fn_80268b30(int, char *, const char *, int, int);
 extern "C" int fn_80268d78(void *);
 extern "C" void Debug_Printf(const char *, ...);
-extern "C" int CreateParticleSystem__FP19ParticleSystemParts(C *);
+extern "C" void *CreateParticleSystem__FP19ParticleSystemParts(C *);
 extern "C" void ReadEmitter__6ParserFPcP7Emitter(O *, char *, P *);
 extern "C" void Parser_ReadParticle(O *, char *, Q *, void *);
 
@@ -142,7 +142,7 @@ static inline char getc_(F *f) {
     return *f->cur++;
 }
 
-extern "C" int Parser_ParseEffectFile(O *o, char *name, void *arg) {
+extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
     char line[0x1000];
     char key[0x1000];
     int fb[8];
@@ -161,7 +161,7 @@ extern "C" int Parser_ParseEffectFile(O *o, char *name, void *arg) {
     char ch;
     u16 idx;
     float w;
-    int ret;
+    void *ret;
     __ct__10PackedFileFv((F *)fb);
     __ct__10UNI_STRINGFPCc(&s, name);
     r = ((F *)fb)->open(c_str__10UNI_STRINGFv(&s), 0);

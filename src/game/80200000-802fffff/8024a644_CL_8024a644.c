@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 typedef struct E { int a; int h; int c; } E;
 typedef struct L { int p0; int cnt; E *arr; E **items; } L;
-extern int D_8047922c;
-void SpriteEffectsManager_StopEffect(int, int *, int);
+extern void *D_8047922c;
+void SpriteEffectsManager_StopEffect(void *, int *, int);
 void fn_8024a644(L *l, int idx) {
     E *e = &l->arr[idx]; int i; E **a; E *t;
     SpriteEffectsManager_StopEffect(D_8047922c, &e->h, 1);

@@ -6,9 +6,9 @@ typedef struct S8021c71c {
     char p18[0x8];
     s8 x20;
 } S8021c71c;
-extern s32 sda13_m6a54;
-u8 SpriteEffectsManager_IsValidHandle(s32, s32);
-M2C_UNK fn_801942e4(s32, s32, s32);
+extern void *sda13_m6a54;
+u8 SpriteEffectsManager_IsValidHandle(void *, s32);
+M2C_UNK fn_801942e4(void *, s32, s32);
 
 void fn_8021c71c(S8021c71c *arg0, s32 arg1) {
     if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, arg0->x14) != 0) {

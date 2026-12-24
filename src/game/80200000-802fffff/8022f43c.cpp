@@ -1,4 +1,4 @@
-/* 8022f43c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFP1BUcUci */
+/* 8022f43c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFP1BUcUcPv */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -143,20 +143,20 @@ struct A {
     int x20;
     char x24[0x14];
     C *x38;
-    unsigned char f(B *b, unsigned char c, unsigned char d, int e);
+    unsigned char f(B *b, unsigned char c, unsigned char d, void *e);
 };
 extern "C" {
 extern unsigned int D_804575a0[];
 extern char *sda_m69c0;
 unsigned char fn_80066434(A *);
-unsigned int Character_GetAttackDamage(Character *, short *, short *, int);
+unsigned int Character_GetAttackDamage(Character *, short *, short *, void *);
 void Character_RumbleShort(Character *);
-void fn_80221ed0(char *, int);
+void fn_80221ed0(char *, void *);
 }
 static inline int ok(A *o, Character *t) {
     return (o->x20 == 0 && t->char_type == 0) || (o->x20 == 2 && t->char_type != 0) || o->x20 == 1;
 }
-unsigned char A::f(B *b, unsigned char c, unsigned char d, int e) {
+unsigned char A::f(B *b, unsigned char c, unsigned char d, void *e) {
     Character *t;
     unsigned int k;
     if (D_804575a0[0] && fn_80066434(this)) goto out;

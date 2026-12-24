@@ -37,7 +37,7 @@ struct Attack {
     char p30[0x94 - 0x30];
     u8 b80 : 1, b40 : 1, b20 : 1, second : 1, first : 1;
 };
-extern "C" u8 Path_IsWalkBlocked(void *navigator, int from, const V4 *to, int region, int d, f32 radius);
+extern "C" u8 Path_IsWalkBlocked(void *navigator, void *from, const V4 *to, int region, int d, f32 radius);
 extern "C" void fn_8001f080(void *player, u8 kind, int b, int c, int d, f32 angle);
 
 extern "C" u8 fn_8013e23c(Attack *o, f32 angle)

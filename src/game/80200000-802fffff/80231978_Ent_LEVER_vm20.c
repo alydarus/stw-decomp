@@ -1,8 +1,8 @@
 /* Ent_LIGHTSOURCE_vm12 @ 80231978  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK Entity_set_enabled(s32, s32);
-s32 Entity_is_start_enabled(s32);
+M2C_UNK Entity_set_enabled(void *, s32);
+s32 Entity_is_start_enabled(void *);
 
-void fn_80231978(s32 arg0) {
+void fn_80231978(void *arg0) {
     Entity_set_enabled(arg0, Entity_is_start_enabled(arg0));
 }

@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 extern s32 sda13_m7398;
 extern char Profiler_DrawSyncCallback[];
-s32 GXSetDrawSyncCallback(M2C_UNK);
+s32 GXSetDrawSyncCallback(void *);
 
 void Profiler_InstallDrawSyncCallback(void) {
-    sda13_m7398 = GXSetDrawSyncCallback(((s32)Profiler_DrawSyncCallback));
+    sda13_m7398 = GXSetDrawSyncCallback((Profiler_DrawSyncCallback));
 }

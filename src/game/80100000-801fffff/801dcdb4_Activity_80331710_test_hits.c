@@ -53,7 +53,7 @@ void HitList_Add(int *, Character *);
 u8 Character_IsWeaponClash(Character *, Character *);
 void Character_PlayWeaponClashSound(Character *, Character *);
 void fn_800210a4(Bits8 *, Character *, int, int);
-void fn_80051ea0(Character *, int);
+void fn_80051ea0(Character *, void *);
 int Character_TakeMeleeHit(Character *, Character *, int);
 inline static Mtx *GetBone(Character *o, int b)
 {
@@ -148,7 +148,7 @@ void Activity_80331710_test_hits(S *s)
     fn_800210a4(&t->activity.data.flags.byte.hi, s->base.owner, 4, 0);
     if ((s->base.owner->char_type == 0) || (t->char_type == 0))
     {
-      fn_80051ea0(t, (int)(s->base.owner));
+      fn_80051ea0(t, (s->base.owner));
     }
   }
   else

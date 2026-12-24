@@ -1,11 +1,11 @@
 /* 8021d580 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8021d580 */
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V4;
-typedef struct { V4 v0; V4 v10; char p20[4]; void *x24; void *x28; void *x2c; float f30; int x34; int x38; int x3c; } O;
+typedef struct { V4 v0; V4 v10; char p20[4]; void *x24; void *x28; void *x2c; float f30; int x34; void *x38; int x3c; } O;
 extern void *sda_m6a54;
 
 extern void *SpriteEffectsManager_StartSparks(void *, O *, int, V4 *);
-void fn_8021d580(O *o, const V4 *a, int b, int c, int d, const V4 *e) {
+void fn_8021d580(O *o, const V4 *a, int b, int c, void *d, const V4 *e) {
     o->v10.x = e->x;
     o->v10.y = e->y;
     o->v10.z = e->z;

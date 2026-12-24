@@ -103,7 +103,7 @@ extern char D_80361bf8[];    /* the texts */
 extern struct Frontend *sda_m74e0;
 void Profiler_MarkRgb(int red, int green, int blue);    /* colour of the time bar */
 void fn_80006b18();
-void Update_pads(Game *, int);
+void Update_pads(Game *, void *);
 void Camera_update_view_matrix(Game *);
 f32 Time_GetFrameLength(Game *, int);
 void MovieAction_Update();

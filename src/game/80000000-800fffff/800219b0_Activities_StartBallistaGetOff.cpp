@@ -7,10 +7,10 @@ struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
 struct Activity_BallistaGetOff : Activity {
-    Activity_BallistaGetOff(Character *, int);
+    Activity_BallistaGetOff(Character *, void *);
     virtual ~Activity_BallistaGetOff();
 };
-extern "C" void Activities_StartBallistaGetOff(ActivitySlot *slot, int a) {
+extern "C" void Activities_StartBallistaGetOff(ActivitySlot *slot, void *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_BallistaGetOff(slot->character, a);
     fn_80022bb8(slot->storage, 0);

@@ -38,7 +38,7 @@ extern "C" {
 extern Tab D_803af484;
 extern Player *sda_m7708;
 void fn_80204340(Tab *t, int idx, Player *p);
-void AreaAttack_MarkHit(O *p, int a);
+void AreaAttack_MarkHit(O *p, void *a);
 }
 
 static inline void set_target(O *o, Character *p) {
@@ -102,7 +102,7 @@ extern "C" void AreaAttack_Start(O *o, const V4 *a, Character *p, int type, V4 *
     if (p) {
         set_target(o, p);
         o->x34 = o->x2c->alliance_group;
-        AreaAttack_MarkHit(o, (int)o->x2c);
+        AreaAttack_MarkHit(o, o->x2c);
     } else {
         o->x2c = 0;
     }

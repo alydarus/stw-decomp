@@ -1,8 +1,8 @@
 /* 80288c1c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker CH (g) func fn_80288c1c from v1.c */
 #include "match/ctx.h"
-struct S { u8 pad[6]; u16 n; int pad2; int *arr; u8 q[1]; };
-u8 FUN_802892f8(int, int, void *, f32);
-void Release__6SpriteFP8FreeList(int, void *);
+struct S { u8 pad[6]; u16 n; int pad2; void **arr; u8 q[1]; };
+u8 FUN_802892f8(void *, int, void *, f32);
+void Release__6SpriteFP8FreeList(void *, void *);
 void fn_80288c1c(struct S *p, int a, f32 x) {
     int i;
     for (i = 0; i < p->n; i++) {
@@ -12,8 +12,8 @@ void fn_80288c1c(struct S *p, int a, f32 x) {
             Release__6SpriteFP8FreeList(p->arr[i], (void *)&p->q);
             t = p->n;
             if (t != i) {
-                int u = p->arr[t];
-                int v = p->arr[i];
+                void *u = p->arr[t];
+                void *v = p->arr[i];
                 p->arr[t] = v;
                 p->arr[i] = u;
             }

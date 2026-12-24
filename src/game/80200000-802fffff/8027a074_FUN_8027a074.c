@@ -6,11 +6,11 @@ typedef struct Item_8027a074 {
     s32 id;    /* returned to the caller */
     s32 handle;
 } Item_8027a074;
-extern s32 sda13_m6a54;
-u8 SpriteEffectsManager_IsValidHandle(s32, s32);
-s32 SpriteEffectsManager_StartFlamethrower(s32, s32);
+extern void *sda13_m6a54;
+u8 SpriteEffectsManager_IsValidHandle(void *, s32);
+s32 SpriteEffectsManager_StartFlamethrower(void *, void *);
 /* takes the next item of the pool and gives it a handle; returns its id, or -1 when the pool is full or no handle is valid */
-s32 fn_8027a074(PtrPool *pool, s32 arg1) {
+s32 fn_8027a074(PtrPool *pool, void *arg1) {
     s32 n;
     Item_8027a074 *item;
     n = pool->count;

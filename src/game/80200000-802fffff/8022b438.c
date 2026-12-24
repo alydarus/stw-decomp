@@ -9,7 +9,7 @@ extern S *sda_m69c0;
 extern char D_8035b330[];
 extern float sda2_m3a60, sda2_m3a38;
 extern u8 fn_8022b694(O *);
-extern int fn_8021d4f4(char *, V3 *, int, int, int, V3 *);
+extern int fn_8021d4f4(char *, V3 *, int, int, void *, V3 *);
 extern void FxHandle_play(void *, float *);
 static inline void set(V3 *p, float a, float b, float c) { p->x = a; p->y = b; p->z = c; }
 void fn_8022b438(O *o) {

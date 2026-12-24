@@ -44,7 +44,7 @@ extern char D_803af484[];
 extern char D_803c76ec[];
 extern signed char sda13_m673c;
 extern int sda13_m6740;
-extern int sda13_m7708;
+extern char *sda13_m7708;
 extern signed char sda13_m7939;
 extern const float sda2_m4920;
 extern const float sda2_m4928;
@@ -53,7 +53,7 @@ void SetMoveGoal__8ActivityFRC4Vec4(E *, void *);
 void Character_MarkInactive(Character *);
 int Character_SetHeldMissile(Character *, int);
 void Matrix_multiply(M44 *, M44 *, M44 *);
-void HomingFireballs_Launch(void *, V4 *, Character *, int);
+void HomingFireballs_Launch(void *, V4 *, Character *, void *);
 void fn_80204340(void *, int, Character *);
 }
 inline static M44 *Bone(Character *o, int k)

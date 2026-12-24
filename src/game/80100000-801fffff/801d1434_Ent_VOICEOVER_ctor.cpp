@@ -34,7 +34,7 @@ m14 = 0;
 };
 struct Own {
 char p[0x3c];
-int x3c;
+char *x3c;
 };
 struct S {
 char p[0x3c];
@@ -52,10 +52,10 @@ float x68;
 };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(Own *, int);
-extern "C" int TextManager_FindText(char *, int, int);
-extern int sda_m6888;
+extern "C" int TextManager_FindText(char *, void *, int);
+extern void *sda_m6888;
 struct Ent_VOICEOVER : L1 {
-    int o20, o24, o28, o2c;
+    int o20, o24, o28; char *o2c;
     bool o30;
     int o34;
     int o38, o3c;

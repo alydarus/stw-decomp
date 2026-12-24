@@ -18,8 +18,8 @@ void Show__8MessagesFPCciUif(void *, void *, int, int, f32);
 void *TextManager_GetText(void *, int, int);
 void fn_80159cc4(int);
 void fn_8015f5b8(VO **);
-int EntityManager_get_entity_mapped(void *, void *);
-void Entity_set_enabled(int, int);
+void *EntityManager_get_entity_mapped(void *, void *);
+void Entity_set_enabled(void *, int);
 void Remove__8MessagesFPCci(void *, void *, int);
 void Entity_remove_from_update_list(T *);
 }

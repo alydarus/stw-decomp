@@ -12,16 +12,16 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 struct Order;
-struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; char p54[8]; int x5c; int x60; f32 x64; };
-extern "C" void Character_SetOrder(Character *, int, int);
+struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; char p54[8]; void *x5c; int x60; f32 x64; };
+extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" void Entity_trigger_self(Order *);
-extern "C" void Activities_StartTeleport(ActivityData *, int, int, f32);
+extern "C" void Activities_StartTeleport(ActivityData *, void *, int, f32);
 static inline void Finish(Order *o) {
     o->order_flags.b1 = 0;
     Character *u = o->owner;
     if (o->squad_filter) u->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, (int)u->order_default, 1);
+    if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
 }
 extern "C" void Ent_ACT_TELEPORT_Think(Order *o) {
     ActivityData *anim = &o->owner->activity.data;

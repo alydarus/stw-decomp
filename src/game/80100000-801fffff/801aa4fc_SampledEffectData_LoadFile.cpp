@@ -18,7 +18,7 @@ static const char *pixelFormatName[18] = {
 static const char *samplesFileName = "samples.dat";    /* 0x803011ca, the next string of the pool */
 extern "C" {
 extern char D_8032eab8[];
-void CopyBytes(void *, u32, u32);
+void CopyBytes(void *, void *, u32);
 void fn_80268d78(void *);
 void *fn_80268b30(u32, char *, const char *, int, int);
 }
@@ -32,9 +32,9 @@ static inline void Swap(float &x) { Swap(*(u32 *)&x); }
 /* a file that is read through a buffer */
 struct Stream {
     char p0[8];
-    u32 end;
+    char *end;
     char pc[8];
-    u32 at;
+    char *at;
     char p18[4];
     virtual void v0();
     virtual void v1();

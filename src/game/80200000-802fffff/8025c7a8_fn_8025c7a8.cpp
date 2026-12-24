@@ -52,7 +52,7 @@ extern "C" void fn_8025cb50(Trail *, V4 *, f32);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" int fn_80213198(void *, V4 *, int, int, f32, f32);
+extern "C" int fn_80213198(void *, V4 *, int, void *, f32, f32);
 
 static inline void record(Trail *t)
 {

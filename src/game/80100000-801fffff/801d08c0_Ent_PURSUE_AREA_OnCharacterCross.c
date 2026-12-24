@@ -9,7 +9,7 @@ typedef struct TargetAcquireArea { char p[0x44]; Guard **guards; unsigned x48; u
 typedef struct PursueArea { char p[0x38]; unsigned alliance_group; char p3c[0xc]; TargetAcquireArea *target_acquire_area; } PursueArea;
 extern int D_8038ca98[];
 extern int RefMap_Add(char *, Character *);
-extern int RefMap_Release(char *, int);
+extern int RefMap_Release(char *, void *);
 extern void Ent_ACT_GUARD_drop_target(Order *, Character *, int);
 static inline void body(PursueArea *area, Character *c, int enter, int zero) {
     int i;
@@ -19,7 +19,7 @@ static inline void body(PursueArea *area, Character *c, int enter, int zero) {
             RefMap_Add(area->target_acquire_area->targets, c);
         } else {
             acquire = area->target_acquire_area;
-            if ((u8)RefMap_Release(acquire->targets, (int)c)) {
+            if ((u8)RefMap_Release(acquire->targets, c)) {
                 for (i = zero; (unsigned)i < acquire->guard_count; i++) {
                     Order *order = acquire->guards[i]->order_cur;
                     if (order->type == 0x1b) Ent_ACT_GUARD_drop_target(order, c, 0);

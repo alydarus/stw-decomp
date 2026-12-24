@@ -6,11 +6,11 @@ typedef struct S80248818 {
     char p8[0x4];
     void *xc;
 } S80248818;
-void fn_8024886c(int);
+void fn_8024886c(void *);
 void fn_80248818(S80248818 *p) {
     int i;
     for (i = 0; i < p->x4; i++) {
-        fn_8024886c(((int *)p->xc)[i]);
+        fn_8024886c(((void **)p->xc)[i]);
     }
 
 }

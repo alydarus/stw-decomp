@@ -6,8 +6,8 @@
 #include "match/ctx.h"
 extern char D_8038B774[];
 typedef short s16; typedef unsigned short u16;
-extern void Handle__8ItemListFPC7Message(void *, int);
-typedef struct { char p[0x10]; int page; } Pool;
+extern void Handle__8ItemListFPC7Message(void *, void *);
+typedef struct { char p[0x10]; char *page; } Pool;
 typedef struct { char p[0x24]; s16 slots, live; char q[0x28]; u16 block[1]; char r[0xd4 - 0x52]; Pool *pool; } P;
 void ParticleEmitter_QueuePages(P *o) {
     if (o->live != 0) {

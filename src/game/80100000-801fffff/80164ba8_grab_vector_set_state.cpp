@@ -7,10 +7,10 @@ struct O { virtual int v0(); virtual int v1(); virtual int v2(); virtual int v3(
 struct Part1c { u8 x0[0x58]; O *x58; };
 struct Grabber { u8 x0[0x1c]; Part1c *x1c; u8 x20[0x68 - 0x20]; f32 x68; };
 extern "C" {
-int fn_80163540(Grabber *, f32 *, int);
+int fn_80163540(Grabber *, f32 *, void *);
 void fn_80164da8(Grabber *, int);
 }
-extern "C" void fn_80164ba8(Grabber *p, int a, const void *unused) {
+extern "C" void fn_80164ba8(Grabber *p, void *a, const void *unused) {
     f32 v[4];
     f32 *c;
     

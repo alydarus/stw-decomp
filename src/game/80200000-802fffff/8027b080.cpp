@@ -108,7 +108,7 @@ struct E {
     int live;
     u32 next;
     char pbac[4];
-    int fx;
+    void *fx;
     P *Parts() { return part; }
 };
 extern char *sda_m7538;     /* collision grid */
@@ -118,12 +118,12 @@ extern char sda_m6630[8];   /* random generator (small-data object: r13-relative
 extern char *sda_m69c0;     /* world */
 extern "C" {
 u8 HullSet_Sweep(char *cell, V4 *from, V4 *delta, Hit *hit, int mode, f32 r);
-int fn_80213198(char *w, V4 *pos, int n, int f, f32 a, f32 b);
+int fn_80213198(char *w, V4 *pos, int n, void *f, f32 a, f32 b);
 f32 Rng_float(char *rng);       /* random 0..1 */
 u32 Rng_range(char *rng, int lo, int hi);
 double cos(double);
 double sin(double);
-void SpriteSheet_GetFrameRect(int fx, u32 f, u8 *uv);
+void SpriteSheet_GetFrameRect(void *fx, u32 f, u8 *uv);
 }
 void fn_8027bea0(f32 *v);
 extern "C" u8 fn_8027be34(P *p);

@@ -11,8 +11,8 @@ extern void SetActive__4PathFb(void *, int);
 extern u8 Path_Update(void *, B *, float);
 extern void Character_UpdateOrStartMove(Character *, int, B *, int, float);
 extern void Character_ClearStuckTimers(Character *);
-extern void Path_MoveTo(void *, int, int);
-int fn_800ecdbc(float f, int a, Character *e, int b, int c, int d, float lim, u8 flag) {
+extern void Path_MoveTo(void *, void *, void *);
+int fn_800ecdbc(float f, void *a, Character *e, void *b, int c, void *d, float lim, u8 flag) {
     int r = 0;
     B buf;
     if (e->path.has_goal) {

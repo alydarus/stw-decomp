@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 typedef struct S802027e4 {
     char p0[0x4];
-    s32 x4;
+    void *x4;
     char p8[0x20];
     s8 x28;
 } S802027e4;
-void fn_802027e4(S802027e4 *arg0, s32 arg1) {
+void fn_802027e4(S802027e4 *arg0, void *arg1) {
     arg0->x4 = arg1;
     arg0->x28 = 0;
 }

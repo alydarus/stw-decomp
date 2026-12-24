@@ -8,7 +8,7 @@ typedef struct { Q *x0; char p4[2]; u16 x6; } H;
 typedef struct { char p[0x30]; H *x30; char p34[6]; u8 x3a; } S;
 typedef struct { u16 f : 2, e : 2, d : 2, c : 3, b : 3, a : 3, z : 1; } BF;
 typedef struct { char p[0x10]; int x10; char p14[0x1e - 0x14]; BF x1e; char p20[0x70 - 0x20]; H *x70; char p74[6]; u8 x7a; char p7b[0x90 - 0x7b]; H *x90; char p94[6]; u8 x9a; } E;
-typedef struct { char p[8]; int x8; char *xc; u32 *x10; char p14[0xc]; char x20[4]; } O;
+typedef struct { char p[8]; int x8; char *xc; void **x10; char p14[0xc]; char x20[4]; } O;
 extern void PageTable_RemoveUse(char *, H *);
 typedef struct { char p0[0x30]; H *x30; char p34[6]; u8 x3a; } S2;
 static inline void rel(O *o, S2 *s, int z, int m) {
@@ -29,10 +29,10 @@ static inline void rng0(O *o, E *e, int b, int z) {
 static inline void _blk0(O * o, int off) {
     int j;
     for (j = 0; j < o->x8; j++) {
-        if (o->x10[j] == (u32)(o->xc + off)) {
+        if (o->x10[j] == (o->xc + off)) {
             o->x8--;
             if (j != o->x8) {
-                u32 t;
+                void *t;
                 t = o->x10[o->x8];
                 o->x10[o->x8] = o->x10[j];
                 o->x10[j] = t;
@@ -55,10 +55,10 @@ void fn_80277390(O *o, int idx) {
     {
     int j;
     for (j = 0; j < o->x8; j++) {
-        if (o->x10[j] == (u32)(o->xc + off)) {
+        if (o->x10[j] == (o->xc + off)) {
             o->x8--;
             if (j != o->x8) {
-                u32 t;
+                void *t;
                 t = o->x10[o->x8];
                 o->x10[o->x8] = o->x10[j];
                 o->x10[j] = t;

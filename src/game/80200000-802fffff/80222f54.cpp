@@ -50,7 +50,7 @@ extern "C" void *sda_m6a54;
 extern "C" char *sda_m69c0;
 extern "C" void SpriteEffectsManager_StartBang(void *, const V3 *, int);
 extern "C" void fn_800e0124(char *, const V3 *, float);
-extern "C" void fn_8021d4f4(char *, const V3 *, int, int, int, const V3 *);
+extern "C" void fn_8021d4f4(char *, const V3 *, int, int, void *, const V3 *);
 extern "C" void fn_8015a14c(int, const V3 *, int);
 extern "C" void fn_80246d60(char *, const V3 *, int);
 extern "C" void SpriteEffectsManager_StartDust_80197540(void *, const V3 *);
@@ -68,7 +68,7 @@ extern "C" const float sda2_m3bf0;
 extern "C" const float sda2_m3bec;
 static inline void setzxy(V4 *v, f32 x, f32 y, f32 z) { v->z = z; v->x = x; v->y = y; }
 static inline void setxyz(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
-extern "C" void fn_80222f54(int unused, const V3 *p, long t, int mode, f32 f) {
+extern "C" void fn_80222f54(void *unused, const V3 *p, long t, int mode, f32 f) {
     int type;
     int lvl;
     int sub;

@@ -26,7 +26,7 @@ struct O_80229938 {
 extern "C" {
 extern char *sda_m69c0;
 u8 fn_80229acc(O_80229938 *o);
-s32 fn_8021d4f4(char *o, const V4 &p, int a, int b, int c, const V4 &v);
+s32 fn_8021d4f4(char *o, const V4 &p, int a, int b, void *c, const V4 &v);
 }
 
 static inline s32 call_8021d4f4(const V4 &p, int n, int b)

@@ -13,7 +13,7 @@ static inline float mag2(const V4 *v) {
     float zz = v->z * v->z;
     return xx + yy + zz;
 }
-unsigned char Effects_IsNearCamera(int u, const V3 *p) {
+unsigned char Effects_IsNearCamera(void *u, const V3 *p) {
     unsigned char r = 1;
     if (D_804575a0[0] == 0) {
         V4 d;

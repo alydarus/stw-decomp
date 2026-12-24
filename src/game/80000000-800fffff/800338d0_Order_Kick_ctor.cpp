@@ -1,4 +1,4 @@
-/* 800338d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10Order_KickFRC2V4fii */
+/* 800338d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10Order_KickFRC2V4fiPv */
 //CPP
 #include "match/ctx.h"
 
@@ -11,10 +11,10 @@ struct L : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50;
     virtual ~L(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
 struct Order_Kick : L {
-    V4 x54; float x64; int x68, x6c;
-    Order_Kick(const V4 &p, float f, int a, int b);
+    V4 x54; float x64; int x68; void *x6c;
+    Order_Kick(const V4 &p, float f, int a, void *b);
     virtual ~Order_Kick();
 };
-Order_Kick::Order_Kick(const V4 &p, float f, int a, int b) : x54(p), x64(f), x68(a), x6c(b) {
+Order_Kick::Order_Kick(const V4 &p, float f, int a, void *b) : x54(p), x64(f), x68(a), x6c(b) {
     v94();
 }

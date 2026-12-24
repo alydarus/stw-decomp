@@ -8,7 +8,7 @@ extern char D_8032369C[]; extern char D_80323690[]; }
 typedef void (*FP)();
 struct Ent { char pad[0x18]; float x; char pad2[0x98 - 0x1c]; };
 extern Ent D_803A314C[];
-struct Node { Node *next; int b; FP fn; char *vt; };
+struct Node { Node *next; void *b; FP fn; char *vt; };
 extern Node *sda13_m7078;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
     A_8031cd00() { f0 = fn_8013e9a0; z = fn_8013e980; f1 = fn_8013e960; f2 = fn_8013e940; f3 = fn_8013e920; n = 13; } };
@@ -32,7 +32,7 @@ struct ZombieTacticalModule : C_803236c8 { float m84; char pad88[4]; float m8c, 
     ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~ZombieTacticalModule(); };
 ZombieTacticalModule::ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : C_803236c8(a, b, c, d) {
     Node *p = &n94;
-    p->vt = D_8032369C; p->b = (int)b; p->fn = fn_8013e900;
+    p->vt = D_8032369C; p->b = b; p->fn = fn_8013e900;
     p->next = sda13_m7078; sda13_m7078 = p;
     p->vt = D_80323690;
     m84 = 8.0f * Rng_float(&sda13_m6630);

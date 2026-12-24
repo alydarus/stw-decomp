@@ -54,9 +54,9 @@ extern char D_803c76ec[];
 extern float Rng_float(R *);
 extern double cos(double);
 extern double sin(double);
-extern void *ProjectileEmitter_LaunchAtBone(void *, V4 *, Character *, Character *, int, int, int, float);
-extern void *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Character *, void *, int, int, float);
-extern void ProjectileEmitter_LaunchWithVelocity(void *, V4 *, Character *, V3 *, int, int);
+extern void *ProjectileEmitter_LaunchAtBone(void *, V4 *, Character *, Character *, int, int, void *, float);
+extern void *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Character *, void *, int, void *, float);
+extern void ProjectileEmitter_LaunchWithVelocity(void *, V4 *, Character *, V3 *, int, void *);
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(Character *e) {
     int idx;

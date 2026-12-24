@@ -11,8 +11,8 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 template <class T> struct Block { T *data; Block *next; Block *prev; int pad; u32 n; };
 template <class T> struct IterBase {
-    T *cur; u32 before; T *last; Block<T> *prev; Block<T> *next;
-    IterBase(T *c, Block<T> *b, u32 n) : cur(c), before((u32)b->data - sizeof(T)), last(b->data + n), prev(b->prev), next(b->next) {}
+    T *cur; char *before; T *last; Block<T> *prev; Block<T> *next;
+    IterBase(T *c, Block<T> *b, u32 n) : cur(c), before((char *)b->data - sizeof(T)), last(b->data + n), prev(b->prev), next(b->next) {}
     void Inc() {
         cur++;
         if (cur == last) {

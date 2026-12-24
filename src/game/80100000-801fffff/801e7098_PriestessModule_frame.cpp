@@ -7,13 +7,13 @@
 
 extern "C" void FxHandle_update(H *, void *);
 extern "C" void FxHandle_play(H *, void *);
-extern "C" u8 Update__6ChargeFi(Charge *, Character *);
+extern "C" u8 Update__6ChargeFPv(Charge *, Character *);
 extern "C" void Activities_StartLevitate_v1(ActivityData *, Character *, float *, int);
 
 extern "C" void PriestessModule_frame(PriestessIdleModule *m) {
     if (m->base.host->flags23a.b6) m->flags.b1 = 0;
     m->charge.flags.b0 = m->flags.b1 && m->charge.gauge >= m->charge.full;
-    if (Update__6ChargeFi(&m->charge, m->base.target) && m->base.host->activity.data.id == 0x64) {
+    if (Update__6ChargeFPv(&m->charge, m->base.target) && m->base.host->activity.data.id == 0x64) {
         Character *o = m->base.host;
         o->activity.data.flags.half.f1 = 1;
         o->activity.data.flags.half.f4 = 1;

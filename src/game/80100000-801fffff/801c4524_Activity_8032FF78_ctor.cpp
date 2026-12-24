@@ -1,4 +1,4 @@
-/* 801c4524 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__17Activity_8032FF78FP9Characteri; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801c4524 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func __ct__17Activity_8032FF78FP9CharacterPv; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -7,11 +7,11 @@ extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity_8032FF78 : Activity {
-    int x10;
+    void *x10;
     virtual void d0();
-    Activity_8032FF78(Character *o, int x);
+    Activity_8032FF78(Character *o, void *x);
 };
-Activity_8032FF78::Activity_8032FF78(Character *o, int x) : Activity(o, 0x62) {
+Activity_8032FF78::Activity_8032FF78(Character *o, void *x) : Activity(o, 0x62) {
     o->state30c.b1 = 1;
     x10 = x;
     ((BF *)this)->f6 = 0;

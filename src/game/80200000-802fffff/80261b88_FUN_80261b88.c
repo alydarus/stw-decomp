@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 extern char fn_80261bf0[];
 extern char fn_80261bec[];
-void __construct_array(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void __construct_array(void *, void *, void *, M2C_UNK, M2C_UNK);
 
-s32 fn_80261b88(s32 arg0) {
-    __construct_array(arg0 + 0x20, ((s32)fn_80261bf0), 0, 0x20, 4);
-    __construct_array(arg0 + 0xA0, ((s32)fn_80261bec), 0, 0x24, 1);
+void *fn_80261b88(char *arg0) {
+    __construct_array(arg0 + 0x20, (fn_80261bf0), 0, 0x20, 4);
+    __construct_array(arg0 + 0xA0, (fn_80261bec), 0, 0x24, 1);
     return arg0;
 }

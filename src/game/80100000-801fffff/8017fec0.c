@@ -4,12 +4,12 @@ typedef float f32;
 typedef unsigned char u8;
 typedef struct E {
     char p0[0x48]; f32 x48, x4c, x50; char p54[4]; int x58; f32 x5c; char p60[4]; f32 x64;
-    char p68[0x78 - 0x68]; struct O *x78; char p7c[0x82 - 0x7c]; short x82; unsigned int x84;
+    char p68[0x78 - 0x68]; struct O *x78; char p7c[0x82 - 0x7c]; short x82; void *x84;
 } E;
 typedef struct EH { E *x0; f32 x4; } EH;
-typedef struct N { unsigned int x0; char p4[4]; struct N *x8; } N;
+typedef struct N { void *x0; char p4[4]; struct N *x8; } N;
 typedef struct D { N *x0; char p4[4]; u8 x8; char p9; u8 xa; char pb[5]; int x10; f32 x14, x18, x1c, x20, x24, x28; } D;
-typedef struct O { unsigned int x0; D *x4; u8 f : 1; u8 r : 7; char p9[3]; EH *xc; } O;
+typedef struct O { void *x0; D *x4; u8 f : 1; u8 r : 7; char p9[3]; EH *xc; } O;
 extern u8 sda_m6cbd;
 extern f32 sda2_m5760;
 extern int sda_m6630;
@@ -18,7 +18,7 @@ extern int Rng_int(int *, int);
 extern f32 Rng_float(int *);
 extern EH *fn_8015f490(f32);
 extern void fn_802647ec(E *);
-extern void fn_8026488c(E *, unsigned int);
+extern void fn_8026488c(E *, void *);
 extern double cos(double);
 extern double sin(double);
 static inline u8 chance(u8 v) {
@@ -26,14 +26,14 @@ static inline u8 chance(u8 v) {
     if (v >= fn_802060e0(&sda_m6630)) return 1;
     return 0;
 }
-static inline unsigned int nth(N *p, int n) {
+static inline void *nth(N *p, int n) {
     int i;
     for (i = 0; p; p = p->x8, i++) {
         if (i == n) return p->x0;
     }
     return 0;
 }
-static inline u8 same(E *e, O *o, unsigned int id) {
+static inline u8 same(E *e, O *o, void *id) {
     u8 r = 0;
     if (o == e->x78 && id == e->x84) r = 1;
     return r;

@@ -29,10 +29,10 @@ typedef struct Ent { char p0[0x32]; u8 x32; } Ent;
 struct Obj;
 typedef struct Tbl { char p0[4]; int x4; char p8[4]; Ent *xc[0x100]; char p[0x624 - 0x40c]; u8 bone_map[0x40]; } Tbl;
 typedef struct Mtx { f32 m[16]; } Mtx;
-typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; int x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
+typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; void *x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual int vf8();
-    char p4[2]; u16 x6; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; int spawner; char pcc[0x188 - 0xcc];
+    char p4[2]; u16 x6; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; void *spawner; char pcc[0x188 - 0xcc];
     Tbl *skeleton; Mtx *bone_matrices; char p190[0x198 - 0x190]; f32 anim_time; char p19c[0x1ac - 0x19c]; int anim_id; char p1b0[0x233 - 0x1b0];
     Bits b233; Bits b234; Bits b235; char p236[0x23a - 0x236]; Bits b23a; char p23b[0x24c - 0x23b]; Bits b24c[2];
     char p24e[0x254 - 0x24e]; int activity_id; char p258[0x310 - 0x258]; Cfg *stats; char p314[0x31a - 0x314]; s16 health_hp;
@@ -62,7 +62,7 @@ u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
 void ScoreCounters_AddEvent(char *, int);
 void PowerState_spend_rage(Cnt *, int);
 void fn_800e0204(char *, f32, V4 *);
-void Swarm_start_on_target(char *, Obj *, int);
+void Swarm_start_on_target(char *, Obj *, void *);
 void Character_AlertNeighboursOfHit(Obj *, Obj *, int);
 void Character_notify_ai_of_hit(Obj *, Obj *, int);
 int Character_ApplyDamage(Obj *, int, Obj *, int);
@@ -77,10 +77,10 @@ void fn_8004a1ac(Obj *, bool);
 char *Ent_CHARACTER_NAME_OVERRIDE_find(Obj *);
 void fn_8016226c(char *, char *, int, u16);
 int fn_80049518(Obj *);
-void HealthBars_QueueHit(char *, int, char *, int, int, int, int);
+void HealthBars_QueueHit(char *, void *, char *, int, int, int, int);
 void Character_SpawnBloodSpurt(Obj *, void *, bool, int);
 void Activities_StartExplosiveDeath(Bits *, Obj *, int, int);
-void Light__5BurnsFP9Charactersfi(char *, Obj *, int, f32, Obj *);
+void Light__5BurnsFP9CharactersfPv(char *, Obj *, int, f32, Obj *);
 void Speech_react_to_kill(Obj *);
 void Score_AddXp(char *, int, int, int, int, int, int);
 void Score_BowKill(char *, u8, s16);
@@ -358,7 +358,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
     if (!dead && att) {
         Credit(o, att);
     }
-    if (p8) Light__5BurnsFP9Charactersfi(D_803c8678, o, 0, 3.0f, att);
+    if (p8) Light__5BurnsFP9CharactersfPv(D_803c8678, o, 0, 3.0f, att);
     ok = 0;
     if (!o->b5d0.b2 || (!front && !Bit0(o->b5d0))) ok = 1;
     if (dead) {

@@ -2,8 +2,8 @@
 /* text is the message 800498c0 shows while the character stands at the target. */
 #include "match/ctx.h"
 /* slot +0x12c of the set-use-target class (vtable 8032fc7c): 801bebd4 calls it with the user and an enable flag */
-typedef struct { char p0[0x84]; s32 text; char p88[0x9c - 0x88]; struct Character *user; u32 state; } Ent_SET_USE_TARGET;
-void Character_SetUseObject(struct Character *, Ent_SET_USE_TARGET *, s32);
+typedef struct { char p0[0x84]; void *text; char p88[0x9c - 0x88]; struct Character *user; u32 state; } Ent_SET_USE_TARGET;
+void Character_SetUseObject(struct Character *, Ent_SET_USE_TARGET *, void *);
 void Character_ClearUseObject(struct Character *);
 
 void Ent_SET_USE_TARGET_OnCharacterCross(Ent_SET_USE_TARGET *e, struct Character *c, u8 enabled) {

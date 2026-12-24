@@ -3,12 +3,12 @@
    801bcda0 builds the rotation. The first copied word goes to object+0x14 and the four colour bytes to +0xc. */
 #include "include/transform_8021dc70.h"
 
-void fn_80224844(O *o, V4 a, V3 b, C4 c, f32 k, f32 s, f32 u)
+void fn_80224844(O *o, const V4 *a, const V3 *b, const C4 *c, f32 k, f32 s, f32 u)
 {
     M44 m;
-    store_transform_inputs(o, &a, &b, k, s);
+    store_transform_inputs(o, a, b, k, s);
     o->x70 = u;
     Matrix_from_euler(&m, s, s, s);
     scale_rows(&m, k);
-    store_matrix_and_colour(o, &m, &a, &c);
+    store_matrix_and_colour(o, &m, a, c);
 }

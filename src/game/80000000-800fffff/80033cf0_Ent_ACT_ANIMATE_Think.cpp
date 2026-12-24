@@ -35,7 +35,7 @@ struct Order {
     f32 time;
 };
 extern "C" {
-void Character_SetOrder(Character *, int, int);
+void Character_SetOrder(Character *, void *, int);
 void Entity_trigger_self(Order *);
 }
 /* the order ends: its owner goes on to the next one */
@@ -44,7 +44,7 @@ static inline void Finish(Order *o) {
     Character *c = o->owner;
     if (o->squad_filter) c->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, (int)c->order_default, 1);
+    if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, c->order_default, 1);
 }
 struct Clock { f32 now; f32 step; int x8; f32 xc; f32 x10; };
 extern Clock D_80360434;

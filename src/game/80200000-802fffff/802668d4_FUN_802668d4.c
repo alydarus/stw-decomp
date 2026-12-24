@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 typedef struct S802668d4 {
     char p0[0x8];
-    s32 x8;
+    void *x8;
 } S802668d4;
-s32 fn_802668d4(S802668d4 *arg0, s32 arg1) {
+s32 fn_802668d4(S802668d4 *arg0, void *arg1) {
     return arg0->x8 == arg1;
 }

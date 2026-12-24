@@ -83,7 +83,7 @@ struct V4 {
 #include "include/shared/character.h"
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
-struct Ev { int type; V4 pos; V4 dir; int x34; u8 x38; int x3c; int x40; u8 x44; u8 x45; };
+struct Ev { int type; V4 pos; V4 dir; int x34; u8 x38; int x3c; void *x40; u8 x44; u8 x45; };
 struct Mgr { char p0[0x3ee4]; void *pickup_manager; u16 pickup_health; };
 extern "C" {
 extern V4 D_8035b314;
@@ -104,7 +104,7 @@ static inline void norm(V4 &d) {
 }
 static inline V4 rot(const V4 &d, f32 s, f32 c) { return V4(d.x * c + d.z * s, d.y, d.x * -s + d.z * c); }
 static inline V4 rotY(const V4 &d, f32 an) { return rot(d, sin(an), cos(an)); }
-extern "C" int EntityManager_throw_pickup(Mgr *m, int a, const V4 *p, int type, int x34, u8 x44, u8 x45) {
+extern "C" int EntityManager_throw_pickup(Mgr *m, void *a, const V4 *p, int type, int x34, u8 x44, u8 x45) {
     Ev ev;
     if (m->pickup_manager == 0) return 0;
     ev.pos = *p + D_8035b314;

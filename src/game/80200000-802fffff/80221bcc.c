@@ -7,7 +7,7 @@ extern unsigned D_804575a0[];
 extern void *sda_m6a54;
 extern void SpriteEffectsManager_StartImpact_80196ec4(void *, const V3 *, float, float);
 extern void SpriteEffectsManager_StartDust_8019735c(void *, const V3 *);
-extern void fn_8021d4f4(void *, const V3 *, int, int, int, void *);
+extern void fn_8021d4f4(void *, const V3 *, int, int, void *, void *);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline float mag2(const V4 *v) {
     float xx = v->x * v->x;

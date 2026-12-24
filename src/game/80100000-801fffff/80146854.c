@@ -1,8 +1,8 @@
 /* 80146854 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80146854 */
 #include "match/ctx.h"
-typedef struct { char p[0x1c]; int x1c; } S1c;
-typedef struct { char p[0x20]; int x20; } S20;
-typedef struct { char p[0x38]; int x38; } S38;
+typedef struct { char p[0x1c]; void *x1c; } S1c;
+typedef struct { char p[0x20]; void *x20; } S20;
+typedef struct { char p[0x38]; void *x38; } S38;
 extern S38 D_803c2410;
 extern S20 D_803c24d8;
 extern S1c D_803c2660;
@@ -24,8 +24,8 @@ extern S1c D_803c2aa0;
 extern S38 D_803c2ac0;
 extern S20 D_803c2b00;
 extern S1c D_803c2b28;
-extern void fn_80146f80(int);
-void fn_80146854(int v) {
+extern void fn_80146f80(void *);
+void fn_80146854(void *v) {
     D_803c2410.x38 = v;
     D_803c24d8.x20 = v;
     D_803c2660.x1c = v;

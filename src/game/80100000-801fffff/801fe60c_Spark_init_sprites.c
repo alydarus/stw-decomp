@@ -4,7 +4,7 @@
    then x18..x30 = 0 except x24. ORIGINAL READS UNSET VALUE: x24 is stored from a never-written saved FPR (DOL stfs f31) (fix for PC port: set it). */
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { char p[0x18]; int x18; char q[4]; } T;
+typedef struct { char p[0x18]; char *x18; char q[4]; } T;
 typedef struct { char p[8]; T *x8; } B;
 typedef struct { char p[0xc]; u32 xc; } Q;
 typedef struct { char *x0; char p4[2]; u16 x6; } E;

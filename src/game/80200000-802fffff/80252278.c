@@ -4,8 +4,8 @@
 struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 3; };
 extern char D_80448BC0[];
 extern char D_80449338[];
-s32 fn_802562fc(s32, u16);
-s32 fn_80252278(s32 arg0) {
+s32 fn_802562fc(void *, u16);
+s32 fn_80252278(char *arg0) {
     struct BF *p;
     u8 r;
     fn_802562fc(arg0, (*(u16 *)(D_80448BC0 + 1898)));

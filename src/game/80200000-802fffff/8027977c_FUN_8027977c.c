@@ -18,8 +18,8 @@ typedef struct Pool {
     Item **active;
 } Pool;
 
-extern s32 sda13_m6a54;
-void SpriteEffectsManager_RemoveEffect(s32 table, s32 *handle);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_RemoveEffect(void *table, s32 *handle);
 void fn_80268d78(void *ptr);
 void __destroy_new_array(void *array, void (*dtor)(void));
 void fn_80279dec(void);

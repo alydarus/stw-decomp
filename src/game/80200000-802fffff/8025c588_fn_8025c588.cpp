@@ -26,7 +26,7 @@ struct V4 {
 #include "include/shared/character.h"
 
 struct M;
-struct G { char p0[0xc8]; int xc8; char pcc[0xfc - 0xcc]; u8 xfc; };
+struct G { char p0[0xc8]; void *xc8; char pcc[0xfc - 0xcc]; u8 xfc; };
 
 struct O {
     char p0[0x34];
@@ -59,7 +59,7 @@ extern G *sda_m62a8;
 extern "C" {
 void fn_8025cee0(char *arg0, u8 arg1);
 void fn_8025c7a8(O *o);
-void Light__5BurnsFP9Charactersfi(M *m, Character *p, short s, float f, int c);
+void Light__5BurnsFP9CharactersfPv(M *m, Character *p, short s, float f, void *c);
 }
 
 extern "C" void fn_8025c588(O *o) {
@@ -80,7 +80,7 @@ extern "C" void fn_8025c588(O *o) {
             Character *e = o->x38;
             V4 d = e->pos - *p;
             if (d.mag2() < 1.0f)
-                Light__5BurnsFP9Charactersfi(&D_803c8678, e, (u32)((t - cutoff) * 50.0f), 10.0f, sda_m62a8->xc8);
+                Light__5BurnsFP9CharactersfPv(&D_803c8678, e, (u32)((t - cutoff) * 50.0f), 10.0f, sda_m62a8->xc8);
         }
     }
 }

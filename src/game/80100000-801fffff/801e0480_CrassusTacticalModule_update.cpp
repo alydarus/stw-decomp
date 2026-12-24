@@ -73,7 +73,7 @@ extern V D_8038b5dc;
 extern f32 sda_m7d10;
 extern "C" void CrassusTacticalModule_read_notes(CrassusTacticalModule *);
 extern "C" void fn_802556a0(void *, int);
-extern "C" void Character_ApplyDamage(Character *, int, int, int);
+extern "C" void Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 PowerState_is_rage_full(PowerState *);
 extern "C" void upd__1OFv(CrassusTacticalModule *);

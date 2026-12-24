@@ -13,7 +13,7 @@ struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
 struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
 struct Character;
 extern "C" char D_803C8678[];
-extern "C" void Character_TakeSimpleDamage(Character *, int, int);
+extern "C" void Character_TakeSimpleDamage(Character *, int, void *);
 extern "C" void Burns_RemoveCharacter(void *, Character *);
 struct Activity_8031C08C : Activity {    /* vtable 0x8031C08C */
     int state;

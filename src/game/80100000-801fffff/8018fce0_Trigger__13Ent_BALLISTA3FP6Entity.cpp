@@ -35,7 +35,7 @@ extern "C" char *sda_m69c0;
 extern "C" void *sda_m7538;
 extern "C" void fn_8015a14c(int, V3 *, int);
 extern "C" void fn_80224024(char *, V3 *, float);
-extern "C" void Grid_Blast(void *, V3 *, float, int, V3 *, int, int, int);
+extern "C" void Grid_Blast(void *, V3 *, float, int, V3 *, int, void *, int);
 extern "C" void Entity_remove_from_update_list(Ent_BALLISTA3 *);
 extern "C" void *EntityManager_get_entity_mapped(D *, int);
 extern "C" void Entity_set_enabled(void *, int);

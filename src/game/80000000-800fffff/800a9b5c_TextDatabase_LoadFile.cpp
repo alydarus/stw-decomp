@@ -36,7 +36,7 @@ struct PackedFile {
     }
 };
 typedef struct T { int a; } T;
-struct O { int x0; int x4; char *x8; char *xc; int x10, x14, x18; int x1c, x20; };
+struct O { int x0; int x4; char *x8; char *xc; int x10, x14; void *x18; int x1c, x20; };
 extern char D_8031bc78[];
 extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
 extern "C" char *c_str__10UNI_STRINGFv(T *);
@@ -46,8 +46,8 @@ extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" int Convert__12TextDatabaseFPUsii(O *, char *, u32, int);
-extern "C" void TextDatabase_ParseEntries(O *, int);
+extern "C" void *Convert__12TextDatabaseFPUsii(O *, char *, u32, int);
+extern "C" void TextDatabase_ParseEntries(O *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

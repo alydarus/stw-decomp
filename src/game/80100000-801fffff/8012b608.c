@@ -12,7 +12,7 @@ typedef struct T {
 } T;
 extern void fn_80127bf0(T *, int);
 extern void fn_801296a8(T *, int);
-extern void Path_MoveTo(void *, void *, int);
+extern void Path_MoveTo(void *, void *, void *);
 
 static inline void pick(T *t) {
     if (t->owner->crowd) t->target_crowd = t->owner->crowd->target_crowd;
@@ -53,7 +53,7 @@ static inline void g(SteeringHelper *r) {
             } else if (p && p->flags234.b0 && !busy(p) && !p->flags5d1.b2) {
                 r->flags66.b3 = 1;
             } else if (p) {
-                Path_MoveTo(&r->owner->path, a, (int)(r->target));
+                Path_MoveTo(&r->owner->path, a, (r->target));
             }
         }
     }

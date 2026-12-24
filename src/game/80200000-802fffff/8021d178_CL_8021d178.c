@@ -5,9 +5,9 @@ typedef struct Item_8021d178 {
     char p0[0x24];
     int handle[3];    /* each checked with 80194268 (valid handle) before it is released */
 } Item_8021d178;
-extern int sda13_m6a54;
-void SpriteEffectsManager_StopEffect(int, int *, int);
-u8 SpriteEffectsManager_IsValidHandle(int, int);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_StopEffect(void *, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
 u8 fn_8021d28c(void *, int, f32);
 /* updates every item; an item that reports done releases its handles and is swapped to the end */
 void fn_8021d178(PtrPool *p, int a, f32 f) {

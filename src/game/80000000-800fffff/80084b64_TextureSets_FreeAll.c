@@ -9,7 +9,7 @@ extern void fn_80269028(void);
 void TextureSets_FreeAll(void) {
     void **pp;
     unsigned i;
-    int z = 0;
+    void *z = 0;
     int off = 0;
     for (i = 0; i < sda13_m73d0; i++) {
         pp = (void **)((char *)D_80384bc8 + i * 16);

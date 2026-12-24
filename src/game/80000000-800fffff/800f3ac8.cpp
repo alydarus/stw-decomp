@@ -77,7 +77,7 @@ struct CheckRemovalActionList { char d[0x14]; CheckRemovalActionList(int); };
 struct EndCheckActionList { char d[0x14]; EndCheckActionList(int); };
 struct O;
 struct Script { int x0, x4, x8, xc, x10; char p[0x100 - 0x14]; Script(void *, void *); ~Script(); };
-extern "C" { extern char D_80361984[]; extern char D_802fa2b8[]; void GetCurrentLevelPath(char *, char *); void str_append(char *, const char *); int LoadFrontendText(O *); }
+extern "C" { extern char D_80361984[]; extern char D_802fa2b8[]; void GetCurrentLevelPath(char *, char *); void str_append(char *, const char *); void *LoadFrontendText(O *); }
 struct O {
     int x0, x4, x8, xc, x10, x14;
     char p18[0xb8 - 0x18];
@@ -90,7 +90,7 @@ struct O {
     IntProgressive m118;
     IntXOffset m128;
     IntYOffset m138;
-    char pa148[0x288 - 0x148]; int x288;
+    char pa148[0x288 - 0x148]; void *x288;
     FlipbookWidgetList m28c;
     SliderWidgetList m2a0;
     FakeBoolList m2b4;

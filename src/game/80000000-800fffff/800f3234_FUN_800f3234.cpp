@@ -1,4 +1,4 @@
-/* 800f3234 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Run__11MovieActionFii */
+/* 800f3234 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Run__11MovieActionFPvPv */
 //CPP
 #include "match/ctx.h"
 
@@ -8,7 +8,7 @@ struct Action {
     int x0, x4;
     Action *next;
     virtual ~Action();
-    virtual void Run(int a, int b);    /* 0x800f4614 */
+    virtual void Run(void *a, void *b);    /* 0x800f4614 */
 };
 /* plays a movie. Vtable 0x80322f14 */
 struct MovieAction : Action {
@@ -16,17 +16,17 @@ struct MovieAction : Action {
     u8 stay;         /* stays the current one when it is over */
     u8 wait;         /* next runs when it is over, not at once */
     u8 x92;
-    virtual void Run(int a, int b);
+    virtual void Run(void *a, void *b);
 };
 extern "C" {
-extern int sda_m6f84;
+extern void *sda_m6f84;
 extern MovieAction *sda_m6f88;    /* the one that plays */
 void fn_8015b354(int);
 void fn_8015ea40();
 void fn_801fdfe8();
 u8 fn_801fdff8();
 }
-void MovieAction::Run(int a, int b) {
+void MovieAction::Run(void *a, void *b) {
     fn_8015b354(1);
     fn_8015ea40();
     if (x92 == 1) {

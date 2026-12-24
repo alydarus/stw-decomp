@@ -85,7 +85,7 @@ void fn_8004ab74(Character *, Character *);
 void *fn_8015e8dc(Character *, int);
 void fn_801806ac(Sound *, void *);
 void FxHandle_play(Sound *, V3 *);
-void Character_ApplyDamage(Character *, int, int, int);
+void Character_ApplyDamage(Character *, int, void *, int);
 void fn_80206810(void *);
 void SpriteEffectsManager_StartDust_80197648(void *, V4 *);
 void Activity_ImpactInAir_Update(Knockdown *k);

@@ -7,10 +7,10 @@ typedef struct { char p[0x100]; Character *first; } Cell;
 typedef struct N { struct N *next; Character *e; } N;
 typedef struct { char p[0x7fc]; N *head; } L;
 /* Radius in f1 as at 80071c04 and caller 801283a0. */
-extern void Grid_GetCellsInRadius(int, const V3 *, float, Cell **, int, u8 *);
+extern void Grid_GetCellsInRadius(void *, const V3 *, float, Cell **, int, u8 *);
 extern void HitList170_Init(L *, u8);
 extern u8 HitList170_Insert(L *, Character *, float);
-void Grid_FindCharactersInRadius(int a, const V3 *p, Character **out, u8 *cnt, int max, float r) {
+void Grid_FindCharactersInRadius(void *a, const V3 *p, Character **out, u8 *cnt, int max, float r) {
     u8 n;
     Cell *cells[0x19];
     L l;

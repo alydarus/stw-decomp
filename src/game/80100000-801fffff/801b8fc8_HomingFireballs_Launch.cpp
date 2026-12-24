@@ -56,17 +56,17 @@ struct Q {
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
     virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
     virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39();
-    virtual void s40(); virtual void s41(); virtual int vb0();
+    virtual void s40(); virtual void s41(); virtual void *vb0();
 };
 struct Out { char p[0x10]; V4 vel; char p20[0x70 - 0x20]; int effect; };
 extern "C" {
-Out *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Q *, Character *, int, int, f32);
+Out *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Q *, Character *, int, void *, f32);
 extern char sda_m6630;
 f32 Rng_float(void *);
 double cos(double);
 double sin(double);
 extern char *sda_m69c0;
-int fn_8020f3f0(void *, int, Out *);
+int fn_8020f3f0(void *, void *, Out *);
 }
 static inline f32 sinf(f32 a) { return cos(a); }
 static inline f32 cosf(f32 a) { return sin(a); }

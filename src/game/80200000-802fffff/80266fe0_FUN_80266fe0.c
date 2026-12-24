@@ -27,7 +27,8 @@ static const char *const pre_8030d320[] = {
 extern char D_8033E280[];
 
 /* array header: data, two counters, capacity (8 when 0 is given); 132-byte entries */
-struct Array { int data; int v4; int v8; int capacity; int v10; };
+void *fn_80268b30(u32, char *, const char *, int, u32);
+struct Array { void *data; int v4; int v8; int capacity; int v10; };
 
 struct Array *fn_80266fe0(void *self, unsigned capacity)
 {
@@ -37,6 +38,6 @@ struct Array *fn_80266fe0(void *self, unsigned capacity)
     array->v8 = zero;
     array->capacity = capacity ? capacity : 8;
     array->v10 = zero;
-    array->data = fn_80268b30((array->capacity * 132 + 3) & 0xfffffffc, (int)D_8033E280, (int)"GC_HW2_Release_Prefix.h", 56, 4);
+    array->data = fn_80268b30((array->capacity * 132 + 3) & 0xfffffffc, D_8033E280, "GC_HW2_Release_Prefix.h", 56, 4);
     return array;
 }

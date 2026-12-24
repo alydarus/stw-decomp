@@ -35,8 +35,8 @@ extern void fn_801586a0(void);
 extern void fn_801fdff4(void);
 extern void LevelPak_Close(void);
 extern int strcmp(const char *, const char *);
-extern int Sections_Get(void *, char *);
-extern void Sections_Queue(void *, int);
+extern void *Sections_Get(void *, char *);
+extern void Sections_Queue(void *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {

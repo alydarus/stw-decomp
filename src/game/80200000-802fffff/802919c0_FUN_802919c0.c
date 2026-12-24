@@ -13,11 +13,11 @@ typedef struct Item {
     int x24;
     f32 x28;
     f32 x2c;
-    int x30;
+    void *x30;
     int x34;
 } Item;
 
-void fn_802919c0(Item *it, const V4 *a, int c, int d, const V4 *b, f32 f) {
+void fn_802919c0(Item *it, const V4 *a, int c, void *d, const V4 *b, f32 f) {
     it->x10.x = b->x;
     it->x10.y = b->y;
     it->x10.z = b->z;

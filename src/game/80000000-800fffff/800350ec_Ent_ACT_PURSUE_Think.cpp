@@ -71,7 +71,7 @@ Class_v80316cf0 *EntityManager_get_entity_mapped(char *mgr, int id);
 u8 Ent_ACT_PURSUE_CheckTargetMoved(Chase *c, const V4 *p, int region);
 void fn_8001e79c(ActivitySlot *a, int frames);
 u8 Path_IsWalkBlocked(PathBody *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
-void fn_80089b18(PathBody *nav, int a, V4 *goal, s16 region, int b);
+void fn_80089b18(PathBody *nav, int a, V4 *goal, s16 region, void *b);
 u8 Path_SkipReachablePoint(PathBody *nav, int *acc);
 u8 Path_Follow(PathBody *nav, V4 *seen, f32 r);
 void Activities_StartMove10_Run(ActivitySlot *a, const V4 &v, f32 r);

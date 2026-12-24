@@ -24,7 +24,7 @@ extern "C" void Entity_trigger_target(void *, void *);
 extern "C" void fn_80229b48(void *, int *);
 extern "C" void fn_8015a14c(int, void *, int);
 extern "C" void fn_80224024(void *, void *, float);
-extern "C" void Grid_Blast(void *, void *, float, int, V3 *, int, int, int);
+extern "C" void Grid_Blast(void *, void *, float, int, V3 *, int, void *, int);
 struct Entity_8033A7A4 {
     char base[0x24];
     float position[4];

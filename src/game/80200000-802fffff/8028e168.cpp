@@ -31,7 +31,7 @@ struct Str { char d[0x10]; };
 struct T { char pad[0x20]; int x20; void *x24[4]; char *x34[4]; Str x44; };
 extern char D_803403c0[];
 extern "C" {
-void Sound_BuildEffectList(char *, Str *, int);
+void Sound_BuildEffectList(char *, Str *, void *);
 void fn_8015f5c4(Str *, char *);
 void memset(void *, int, u32);
 char *LevelPak_GetName(void);

@@ -46,7 +46,7 @@ extern "C" {
     extern char *sda_m69c0;
     int SpriteEffectsManager_StartHydrafire(void *, const Character *, s8);
     u8 SpriteEffectsManager_IsValidHandle(void *, int);
-    int fn_8021d4f4(char *, const V4 *, int, int, int, const V4 *);
+    int fn_8021d4f4(char *, const V4 *, int, int, void *, const V4 *);
 }
 
 extern "C" int fn_80279ae4(Pool *pool, const Character *source, s8 index)

@@ -6,10 +6,10 @@ typedef struct S8023a044 {
     char p8[0x4];
     void *xc;
 } S8023a044;
-void fn_8023b694(int);
+void fn_8023b694(void *);
 void fn_8023a044(S8023a044 *p) {
     int i;
     for (i = 0; i < p->x4; i++) {
-        fn_8023b694(((int *)p->xc)[i]);
+        fn_8023b694(((void **)p->xc)[i]);
     }
 }

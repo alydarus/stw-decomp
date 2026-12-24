@@ -1,8 +1,8 @@
 /* Ent_TORCH_vm12 @ 8023570c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK Entity_set_enabled(s32, s32);
-s32 Entity_is_start_enabled(s32);
+M2C_UNK Entity_set_enabled(void *, s32);
+s32 Entity_is_start_enabled(void *);
 
-void fn_8023570c(s32 arg0) {
+void fn_8023570c(void *arg0) {
     Entity_set_enabled(arg0, Entity_is_start_enabled(arg0));
 }

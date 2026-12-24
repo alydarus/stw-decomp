@@ -7,10 +7,10 @@ typedef struct { u8 r, g, b, a; } C4;
 typedef struct { V4 pos[20]; C4 col[20]; } B;
 typedef struct { B *x0; u16 h4; u16 h6; } E;
 typedef struct { E *x0; char x4[0x1c]; u16 h20; } O;
-typedef struct { char p[8]; int x8; int xc; } X;
+typedef struct { char p[8]; void *x8; void *xc; } X;
 extern int sda_m6630;
 extern int Rng_range(void *, int, int);
-extern void fn_80260574(int, int, void *, C4 *);
+extern void fn_80260574(void *, void *, void *, C4 *);
 void fn_80260964(O *o, const V4 *p, X *x) {
     C4 c;
     fn_80260574(x->x8, x->xc, o->x4, &c);

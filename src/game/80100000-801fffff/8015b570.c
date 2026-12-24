@@ -43,7 +43,7 @@ void fn_802647ec(X2 *);
 void fn_8017ec84(S *);
 int __cvt_fp2unsigned(float);
 void fn_8015c400(void *, int, int, float);
-void Play__12SoundTriggerFRC6Vectori(S *, int, int);
+void Play__12SoundTriggerFRC6Vectori(S *, void *, int);
 
 static inline S *Pick(Tbl *t, int row, int col) {
     int r = Rng_int(&sda13_m6630, *((u8 *)t->e + (row * t->stride + col) * 12 + 8) - 1);
@@ -64,7 +64,7 @@ static inline void Vol(void) {
     }
 }
 
-void fn_8015b570(u32 a, int b, int c)
+void fn_8015b570(u32 a, int b, void *c)
 {
     S *s;
     if (!sda13_m6cbd) return;

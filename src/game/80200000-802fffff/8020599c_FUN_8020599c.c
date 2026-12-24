@@ -1,9 +1,9 @@
 /* FUN_8020599c @ 8020599c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-s32 fn_80205a4c(char *, s32);
+s32 fn_80205a4c(char *, void *);
 void fn_8020599c(char *arg0) {
     M2C_FIELD(arg0, s8 *, 0xA0) = 0;
-    fn_80205a4c(arg0, (s32) arg0);
+    fn_80205a4c(arg0, arg0);
     M2C_FIELD(arg0, f32 *, 0x38) = (f32) M2C_FIELD(arg0, f32 *, 0);
     M2C_FIELD(arg0, f32 *, 0x3C) = (f32) M2C_FIELD(arg0, f32 *, 4);
     M2C_FIELD(arg0, f32 *, 0x40) = (f32) M2C_FIELD(arg0, f32 *, 8);

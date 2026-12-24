@@ -108,9 +108,9 @@ int fn_80275374(void *, int, f32, Character *, LC *);
 void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
 void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
 void fn_800dff4c(void *, f32 *, f32);
-void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
+void fn_8021d4f4(void *, V4 *, int, int, void *, V4 *);
 void fn_80200ee4(void *, Character *);
-u8 LightList_AddTemporary(void *, V4 *, C3 *, int, int, f32, f32);
+u8 LightList_AddTemporary(void *, V4 *, C3 *, int, void *, f32, f32);
 u8 Effects_IsNearCamera(char *, V4 *);
 void SpriteEffectsManager_StartBloodgush_801958f0(void *, Character *, int, V4 *, int, C3, int, int);
 }

@@ -20,7 +20,7 @@ struct Slot { char p0[0x2c]; u8 on; u8 hit; char p2e[2]; f32 t; char p34[0x5c - 
 struct Timer { char p0[8]; };
 struct O {
     char p0[4];
-    int x4;
+    void *x4;
     f32 elapsed;
     f32 rate;
     char p10[4];
@@ -69,7 +69,7 @@ static inline void reset(O *o)
     o->flags = 0;
 }
 
-extern "C" f32 fn_80216e04(O *o, const V4 *p, int c, f32 lo, f32 hi)
+extern "C" f32 fn_80216e04(O *o, const V4 *p, void *c, f32 lo, f32 hi)
 {
     V4 t;
     reset(o);

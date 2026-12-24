@@ -5,8 +5,8 @@ typedef struct { int tag; int val; void *src; } R;
 typedef struct { char p[4]; u16 n, i; char q[4]; struct E **x0c; } L;
 typedef struct E { char p[0x14]; int x14; } E;
 extern int D_803375ec[];
-extern void Spark_start(E *, int, int, int);
-R SparkEffects_spawn(L *l, int a, int sel, int c) {
+extern void Spark_start(E *, void *, int, void *);
+R SparkEffects_spawn(L *l, void *a, int sel, void *c) {
     unsigned new_var6;
     R t;
     int new_var2;

@@ -7,8 +7,8 @@ typedef struct Item_8020f004 {
     int x8;
     int xc;
 } Item_8020f004;
-extern int sda13_m6a54;
-void SpriteEffectsManager_RemoveEffect(int, int *);
+extern void *sda13_m6a54;
+void SpriteEffectsManager_RemoveEffect(void *, int *);
 void fn_80268d78(void *);           /* heap free */
 void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_8020f628(void);

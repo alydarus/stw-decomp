@@ -8,8 +8,8 @@ struct List80146284 {
     unsigned int x4;
 };
 extern "C" int fn_801462ec(List80146284 *, int, int *);
-extern "C" void fn_80146550(Item80146284 *, int, int);
-extern "C" void fn_80146284(List80146284 *list, int arg1, int arg2, int key) {
+extern "C" void fn_80146550(Item80146284 *, void *, int);
+extern "C" void fn_80146284(List80146284 *list, void *arg1, int arg2, int key) {
     int index;
     if (list->x4 != 0) {
         fn_801462ec(list, key, &index);

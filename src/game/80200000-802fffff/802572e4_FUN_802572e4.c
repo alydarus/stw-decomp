@@ -1,14 +1,14 @@
 /* FUN_802572e4 @ 802572e4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 extern char D_80360434[];
-M2C_UNK fn_802573a4(char *, s32, s32);
-M2C_UNK fn_80257adc(void *, s32);
-M2C_UNK fn_80257e8c(char *, s32, s32);
-M2C_UNK fn_80257f78(char *, s32, s32);
-void fn_802580b0(char *, s32, s32);
-void fn_80258190(char *, s32, s32);
+M2C_UNK fn_802573a4(char *, void *, void *);
+M2C_UNK fn_80257adc(void *, void *);
+M2C_UNK fn_80257e8c(char *, void *, void *);
+M2C_UNK fn_80257f78(char *, void *, void *);
+void fn_802580b0(char *, void *, void *);
+void fn_80258190(char *, void *, void *);
 
-void fn_802572e4(char *arg0, s32 arg1, s32 arg2) {
+void fn_802572e4(char *arg0, void *arg1, void *arg2) {
     char *temp_r4;
 
     fn_80257adc(arg0, arg1);

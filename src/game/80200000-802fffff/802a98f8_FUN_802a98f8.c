@@ -5,6 +5,6 @@
 
 extern u8 D_804607C0[];
 
-u32 __AXGetStudio(void) {
-    return (u32)D_804607C0;
+void *__AXGetStudio(void) {
+    return D_804607C0;
 }

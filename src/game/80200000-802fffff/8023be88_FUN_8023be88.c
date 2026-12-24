@@ -3,15 +3,15 @@
 typedef struct S8023be88 {
     char p0[0x4];
     s32 x4;
-    u32 x8;
-    u32 xc;
+    void *x8;
+    void *xc;
 } S8023be88;
 extern char __dt__13Elem_8023c760Fv[];
-s32 fn_80268d78(s32);
-s32 __destroy_new_array(s32, s32);
+s32 fn_80268d78(void *);
+s32 __destroy_new_array(void *, void *);
 void fn_8023be88(S8023be88 *arg0) {
-    u32 temp_r3;
-    u32 temp_r3_2;
+    void *temp_r3;
+    void *temp_r3_2;
 
     {
         s32 n_ = arg0->x4;
@@ -22,12 +22,12 @@ void fn_8023be88(S8023be88 *arg0) {
     arg0->x4 = 0;
     temp_r3 = arg0->x8;
     if (temp_r3 != 0U) {
-        __destroy_new_array((s32) temp_r3, ((s32)__dt__13Elem_8023c760Fv));
+        __destroy_new_array(temp_r3, (__dt__13Elem_8023c760Fv));
         arg0->x8 = 0U;
     }
     temp_r3_2 = arg0->xc;
     if (temp_r3_2 != 0U) {
-        fn_80268d78((s32) temp_r3_2);
+        fn_80268d78(temp_r3_2);
         arg0->xc = 0U;
     }
 }

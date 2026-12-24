@@ -110,12 +110,12 @@ void Speech_say_line5_if_near(Character *);
 void Speech_say_line6_if_near(Character *);
 int Character_ApplyDamage(Character *, int, Character *, int);
 void Activities_StartExplosiveDeath(ActivityData *, Character *, int, u8);
-void Light__5BurnsFP9Charactersfi(void *, Character *, int, float, Character *);
+void Light__5BurnsFP9CharactersfPv(void *, Character *, int, float, Character *);
 float Rng_float(int *);
 int fn_802060e0(int *);
 u16 Impact_ToDeathImpact(u16);
-void Character_StartImpactReactionFrom(Character *, u16, int, V4 *, int);
-void Character_TakeBlast(float range, float distance, float damage, Character *c, int from, const V4 *way, u8 loud, Character *by, u8 fades);
+void Character_StartImpactReactionFrom(Character *, u16, void *, V4 *, int);
+void Character_TakeBlast(float range, float distance, float damage, Character *c, void *from, const V4 *way, u8 loud, Character *by, u8 fades);
 }
 static inline int TypeOf(const Character *c) { return c->char_type; }
 static inline u8 CannotExplode(Character *c) {
@@ -154,7 +154,7 @@ static inline void Explode(Character *c, Character *by, u8 airborne) {
 }
 static inline float LiftOf(const Character *c) { return c->health.stats->inv_mass; }
 /* a blast reaches a character: damage by distance, then how it is thrown */
-void Character_TakeBlast(float range, float distance, float damage, Character *c, int from, const V4 *way, u8 loud, Character *by, u8 fades) {
+void Character_TakeBlast(float range, float distance, float damage, Character *c, void *from, const V4 *way, u8 loud, Character *by, u8 fades) {
     float nearness, force, hurt;
     bool killed;
     u16 impact;
@@ -192,7 +192,7 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
     if ((killed || nearness > 0.5f) && (WHOLE_BYTE(c->health.stats->flags77) >> 4 & 0x3)) {
         if (!CannotExplode(c)) {
             if (!c->flags234.b0) Explode(c, by, 0);
-            Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, by);
+            Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, by);
             killed = 1;
             hurt = c->health.hp;
         }
@@ -232,12 +232,12 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
             }
             impact = 0x14;
             if (loud && fn_802060e0(&sda_m6630) < 50) {
-                if (killed) Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 3.0f, by);
-                else Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, by);
+                if (killed) Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 3.0f, by);
+                else Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, by);
             }
         } else if (force > 0.2f) {
             impact = 2;
-            if (loud && fn_802060e0(&sda_m6630) < 30) Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, by);
+            if (loud && fn_802060e0(&sda_m6630) < 30) Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, by);
         } else {
             impact = 1;
         }

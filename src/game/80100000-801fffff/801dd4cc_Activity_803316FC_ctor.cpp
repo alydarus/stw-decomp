@@ -57,7 +57,7 @@ struct Act {
     f32 timer;
 };
 extern "C" char D_803316fc[];
-extern "C" Act *__ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(Act *, Fighter *, int, int, int);
+extern "C" Act *__ct__10AttackBaseFP9CharacteriP9CharacterPC2V4(Act *, Fighter *, int, void *, void *);
 extern "C" void SlowMotion_begin(f32 *);
 extern "C" void PowerMeter_lock_and_clear(FighterState *);
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *a);

@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } B8;
 typedef struct { char p[0x3c]; int target_id; char q[0x4c - 0x40]; B8 flags4c; char r[3]; char sound[8]; } Entity_8031B72C;
-extern void Sound_BuildEffectList(const char *, void *, int);
+extern void Sound_BuildEffectList(const char *, void *, void *);
 extern void fn_8015f5c4(void *, const char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4638
    (a pointer table of the same 18 names survived, at 0x80325728) */

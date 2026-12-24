@@ -1,8 +1,8 @@
 /* Lights_Update @ 800e0488  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK Light_Update(s32);
+M2C_UNK Light_Update(void *);
 
-void Lights_Update(s32 arg0) {
+void Lights_Update(char *arg0) {
     s32 var_r31;
     u32 var_r30;
 

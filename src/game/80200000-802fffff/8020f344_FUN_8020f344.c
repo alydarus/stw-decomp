@@ -5,14 +5,14 @@ typedef struct Item_8020f344 {
     s32 id;    /* returned to the caller */
     s32 x4;
     s32 x8;
-    s32 xc;
+    void *xc;
     s32 x10;
 } Item_8020f344;
-extern s32 sda13_m6a54;
-s32 SpriteEffectsManager_StartFireballOnBone(s32, M2C_UNK, s32, s32);
-u8 SpriteEffectsManager_IsValidHandle(s32, s32);
+extern void *sda13_m6a54;
+s32 SpriteEffectsManager_StartFireballOnBone(void *, void *, s32, s32);
+u8 SpriteEffectsManager_IsValidHandle(void *, s32);
 /* takes the next item of the pool if 80194268 accepts the handle made for it; returns its id or -1 */
-s32 fn_8020f344(PtrPool *pool, s32 arg1, s32 arg2) {
+s32 fn_8020f344(PtrPool *pool, void *arg1, s32 arg2) {
     s32 n;
     u8 ok;
     Item_8020f344 *item;

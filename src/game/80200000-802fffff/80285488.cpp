@@ -32,7 +32,7 @@ extern "C" {
 void fn_80159b1c(int, void *);
 void fn_8020468c(void *, int, void *);
 void fn_802856d4(T *, V4 *);
-s8 LightList_AddTemporary(void *, V4 *, C3 *, int, int, f32, f32);
+s8 LightList_AddTemporary(void *, V4 *, C3 *, int, void *, f32, f32);
 void PowerState_spend_rage(void *, int);
 void SetParameters__5LightFP2V4P2C3ff(void *, V4 *, C3 *, f32, f32);
 void fn_802849ec(B *, V4 *, V4 *);
