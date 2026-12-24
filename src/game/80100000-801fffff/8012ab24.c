@@ -39,7 +39,7 @@ typedef struct O {
 extern Character *sda_m7708;
 extern f32 sda_m8000;
 extern const f32 sda2_m6298, sda2_m6290;
-void Tactics_LeaveGroup(BattleStats **, Character *);
+void Tactics_LeaveGroup(Health *, Character *);
 u8 Character_IsBystanderNear(Character *, Character *);
 u8 fn_8012b22c(O *, Character *, int, int, f32);
 void fn_80125968(O *, Character *, int, f32);
@@ -67,7 +67,7 @@ u8 fn_8012ab24(O *o, Character *t, int a5, u8 a6, int a7) {
         }
         if (o->target) {
             Character *q;
-            Tactics_LeaveGroup(&o->target->health.stats, o->owner);
+            Tactics_LeaveGroup(&o->target->health, o->owner);
             q = o->target;
             if (q->health.attacker_num_sum > (u32)o->owner->health.stats->effective_attacker_num) q->health.attacker_num_sum = q->health.attacker_num_sum - o->owner->health.stats->effective_attacker_num;
             else q->health.attacker_num_sum = 0;

@@ -12,7 +12,7 @@ extern G D_80358f58;
 extern void Character_SetHeldMissile(Character *, int);
 extern void GridElement_touch_triggers_player(void *, Character *, void *);
 extern void GridElement_touch_triggers(void *, Character *, void *);
-extern void Tactics_Reset(BattleStats **);
+extern void Tactics_Reset(Health *);
 extern void Character_SetAllianceGroup(Character *, u8);
 void Character_Revive(Character *o) {
     void *t;
@@ -38,7 +38,7 @@ void Character_Revive(Character *o) {
             GridElement_touch_triggers(t, o, &o->pos);
             return;
         }
-        Tactics_Reset(&o->health.stats);
+        Tactics_Reset(&o->health);
         D_80358f58.per_type[o->char_type]++;
         Character_SetAllianceGroup(o, o->group_at_death);
         o->flags233.b6 = 1;
