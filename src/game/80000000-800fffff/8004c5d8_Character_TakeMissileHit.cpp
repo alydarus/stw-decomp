@@ -75,7 +75,7 @@ void Speech_say_line5_if_near(Obj *);
 void Speech_say_line6_if_near(Obj *);
 void Character_AwardRescueXp(Obj *, bool);
 char *Ent_CHARACTER_NAME_OVERRIDE_find(Obj *);
-void CharacterNames_MakeName(char *, char *, int, u16);
+void CharacterNames_MakeName(char *, char *, int, int);
 int fn_80049518(Obj *);
 void HealthBars_QueueHit(char *, void *, char *, int, int, int, int);
 void Character_SpawnBloodSpurt(Obj *, void *, bool, int);

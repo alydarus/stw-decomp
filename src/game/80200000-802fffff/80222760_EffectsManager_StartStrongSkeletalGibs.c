@@ -18,7 +18,7 @@ extern void *sda_m6a54;
 extern RGB sda2_m3c44;
 extern const RGBA sda2_m3c40;
 extern void SpriteEffectsManager_StartImpactSkeletal(void *, const V3 *, RGB *);
-extern void SkeletalGibs_Start(char *, Character *, RGBA *, f32);
+extern int SkeletalGibs_Start(char *, Character *, RGBA *, f32);
 static inline Mtx *getm(Character *o, Skeleton *q, int j) {
     Mtx *m;
 
@@ -52,7 +52,7 @@ static inline void trig(const V3 *p, RGB *c) {
     SpriteEffectsManager_StartImpactSkeletal(sda_m6a54, p, c);
 }
 typedef struct { char pad0[0x24]; char effect[4]; } Owner;
-void EffectsManager_StartStrongSkeletalGibs(Owner *o, const Character *e) {
+int EffectsManager_StartStrongSkeletalGibs(Owner *o, const Character *e) {
     Skeleton *q = e->anim.skeleton;
     RGB c;
     RGBA w;
@@ -63,5 +63,5 @@ void EffectsManager_StartStrongSkeletalGibs(Owner *o, const Character *e) {
     setv(&pos, (*m)[0][3], (*m)[1][3], (*m)[2][3]);
     trig(&pos, &c);
     w = sda2_m3c40;
-    SkeletalGibs_Start(o->effect, (Character *)e, &w, 3.0f);
+    return SkeletalGibs_Start(o->effect, (Character *)e, &w, 3.0f);
 }

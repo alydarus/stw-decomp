@@ -25,7 +25,7 @@ void HealthBars_Remove(void *, void *);
 void Flipbook_Restart(Q2 *);
 void Flipbook_Pause(Q2 *);
 void *EntityManager_get_entity_mapped(void *, int);
-void Entity_set_enabled(void *, u8);
+void Entity_set_enabled(void *, int);
 }
 static inline void B(unsigned int i) {
     Q *q = &(*(Q **)D_8038d280)[i];

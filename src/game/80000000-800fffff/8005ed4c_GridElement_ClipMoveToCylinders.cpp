@@ -87,7 +87,7 @@ static inline u8 overlapsHeight(const Entry *entry, float y, const V3 *out)
     return result;
 }
 
-extern "C" u8 GridElement_ClipMoveToCylinders(GridElement *table, const Character *w, const V3 *p, V3 *out, float r)
+extern "C" int GridElement_ClipMoveToCylinders(GridElement *table, const Character *w, const V3 *p, V3 *out, float r)
 {
     Entry *base;
     u32 end, start;

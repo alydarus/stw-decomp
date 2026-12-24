@@ -6,11 +6,11 @@ typedef unsigned int u32;
 typedef union { u8 c; u16 s; u32 i; } WG;
 #define W (*(volatile WG *)0xCC008000)
 extern int sda_m7904;
-extern void *sda_m78fc;
+extern u32 sda_m78fc;
 extern void GP_CheckHang(void);
 extern void VISetPreRetraceCallback(void (*)(void));
 extern void GXSetGPMetric(int, int);
-void GP_SetHangWatch(void *p) {
+void GP_SetHangWatch(u32 p) {
     if (p) {
         sda_m7904 = 1;
         sda_m78fc = p;

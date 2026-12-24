@@ -91,7 +91,7 @@ struct T_8012c1e8 {
 };
 
 
-extern "C" u8 Shooting_update_archer(T_8012c1e8 *t, u8 flag)
+extern "C" int Shooting_update_archer(T_8012c1e8 *t, u8 flag)
 {
     if (t->target != 0) {
         ((CharacterFns *)t->owner)->set_x5c0(t->target);

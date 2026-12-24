@@ -8,7 +8,7 @@ extern u32 D_80449338[];
 extern struct Character *sda13_m7708;
 extern float sda13_m8000;
 struct T { char pad0[0x10]; u32 slot; u32 frames; char pad18[4]; u8 v1c; };
-void Tip_RaiseUseCount(struct T *, u16);
+void Tip_RaiseUseCount(struct T *, int);
 u8 PowerState_is_meter_over_threshold(void *);
 int Tip_ChargedBoth_CanShow(struct T *t) {
     struct G *g;

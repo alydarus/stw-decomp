@@ -6,7 +6,7 @@ typedef struct S8021e7e8 {
     char p8[0x4];
     void *xc;
 } S8021e7e8;
-int StandardGib_Update(void *, f32);
+unsigned char StandardGib_Update(void *, f32);
 void StandardGibs_Update(S8021e7e8 *p, int unused, f32 f1) {
     int i;
     for (i = 0; i < p->x4; i++) {

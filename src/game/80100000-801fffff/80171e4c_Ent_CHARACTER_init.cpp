@@ -21,7 +21,7 @@ struct PtrArray_80174414 {
     void **data;
     s32 count;
 };
-extern "C" void CharacterOrderArray_Alloc(PtrArray_80174414 *a, s32 n, s32 unused);
+extern "C" void CharacterOrderArray_Alloc(PtrArray_80174414 *a, s32 n, const char *unused);
 struct Obj_80171e4c {
     u8 pad0[0x14];
     V4_80171e4c pos;

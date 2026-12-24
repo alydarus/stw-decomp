@@ -25,9 +25,9 @@ typedef struct {
 extern int sda_m6630;
 extern int Rng_range(void *, int, int);
 extern f32 Rng_float(void *);
-extern u8 FireParticle_update_b(G28 *, V4 *, void *, f32, f32);
-extern u8 FireParticle_update_animated(G2c *, V4 *, void *, void *, f32, f32);
-extern u8 FireParticle_update_a(G28 *, V4 *, void *, f32, f32);
+extern u8 FireParticle_update_b(G28 *, V4 *, u8, f32, f32);
+extern u8 FireParticle_update_animated(G2c *, V4 *, void *, u8, f32, f32);
+extern u8 FireParticle_update_a(G28 *, V4 *, u8, f32, f32);
 extern void IndexArray_SwapRandomPair(Path *);
 extern void PointCloud_GetPoint(V4 *, Path *, u16);
 extern u16 FireParticle_roll(void *, void *, void *);
@@ -45,7 +45,7 @@ static inline void place(T **ph, f32 x, f32 y, f32 z) {
 static inline char *o_emitter(O *o, int n) { return o->sheets + n * 0x38; }
 static inline T *g_h(G28 *g) { return g->h; }
 static inline void emit(char *em, int ix, T *h) { SpriteSheet_GetFrameRect(em, ix, &((u32 *)h->arr->uv)[h->idx]); }
-u8 Fire_update(O *o, void *arg, f32 f) {
+u8 Fire_update(O *o, u8 arg, f32 f) {
     V4 d;
     V4 p;
     f32 ww;   /* ORIGINAL READS UNSET VALUE: ww is never set, stored to o->newest->w twice (fix for PC port) */

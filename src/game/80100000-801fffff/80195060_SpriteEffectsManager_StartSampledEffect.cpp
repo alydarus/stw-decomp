@@ -58,7 +58,7 @@ struct SpriteEffectsManager {
 
 extern "C" {
 extern Viewer D_803849c8;
-void SampledEffectPool_Start(Handle *, void *, const V4 *, u16, void *, EmitterParams *, u8);
+void SampledEffectPool_Start(Handle *, void *, const V4 *, u16, int, EmitterParams *, u8);
 void SpriteEffectsManager_GetTypeName(SpriteEffectsManager *, Handle *, char *);
 }
 
@@ -84,7 +84,7 @@ static inline int add(SpriteEffectsManager *em, Handle *h, char *scratch) {
     return -1;
 }
 
-extern "C" int SpriteEffectsManager_StartSampledEffect(SpriteEffectsManager *em, const V4 *at, u16 id, void *a, EmitterParams *params, u8 cull) {
+extern "C" int SpriteEffectsManager_StartSampledEffect(SpriteEffectsManager *em, const V4 *at, u16 id, int a, EmitterParams *params, u8 cull) {
     char scratch[0xf4];
     if (em->pool && 500 - em->count >= 1) {
         int culled = 0;

@@ -1,4 +1,4 @@
-/* 801111f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func alloc__16WidgetPtrList<i>FRCi */
+/* 801111f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func alloc__23WidgetPtrList<P6Widget>FRCP6Widget */
 //CPP
 #include "match/ctx.h"
 
@@ -21,7 +21,8 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
 inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-typedef int Elem;
+struct Widget;
+typedef Widget *Elem;
 template <class T> struct WidgetPtrList {
     T *base; WidgetPtrList *next; WidgetPtrList *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }

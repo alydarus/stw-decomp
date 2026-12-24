@@ -17,7 +17,7 @@ typedef struct HydraHead {
 } HydraHead;
 
 extern "C" void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *, int state);
-extern "C" void Activities_StartHydraHit(ActivitySlot *, u8, u8, u8, int);
+extern "C" void Activities_StartHydraHit(ActivitySlot *, u8, u8, int, int);
 extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int type);
 
 extern "C" void Ent_ACT_HYDRA_HEAD_start_hit_reaction(HydraHead *guide, u8 a, u8 b, int c)

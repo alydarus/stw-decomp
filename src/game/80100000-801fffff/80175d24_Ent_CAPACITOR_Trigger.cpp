@@ -63,7 +63,7 @@ struct VT {
     virtual unsigned v58();
 };
 extern char D_8035B330[];
-extern "C" int Entity_is_enabled(void *);
+extern "C" unsigned char Entity_is_enabled(void *);
 extern "C" VT *EntityManager_get_entity_mapped(char *, unsigned);
 extern "C" void Entity_trigger_target(void *, Entity *who);
 extern "C" void Entity_set_enabled(void *, int);

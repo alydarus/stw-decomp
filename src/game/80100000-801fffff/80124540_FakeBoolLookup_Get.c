@@ -9,7 +9,7 @@ typedef struct HashLookup {
     HashStr key;
 } HashLookup;
 u16 *c_str__10UNI_STRINGFv(HashStr *);
-int len__10UNI_STRINGCFv(HashStr *);
+unsigned short len__10UNI_STRINGCFv(HashStr *);
 u8 WString_Equals(HashStr *, HashEntry8 *);
 void *FakeBoolLookup_Get(HashLookup *p) {
     HashTable8 *t = p->table;

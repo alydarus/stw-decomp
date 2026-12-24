@@ -89,7 +89,7 @@ static inline u8 eq4(Q *p, Q *q)
     r = 1;
   return r;
 }
-void SampledEffectData_MakePicks(E **out, int unused, X *x, u16 n)
+void SampledEffectData_MakePicks(E **out, const void *unused, X *x, u16 n)
 {
   E *e;
   E *p;

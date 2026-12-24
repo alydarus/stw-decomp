@@ -9,7 +9,7 @@ void Objectives_Remove(void *, void *);
 void Deactivate__13Ent_OBJECTIVEFv(void *);
 /* field names are address names */
 struct Obj { char pad0[0x30]; u8 v30; u8 v31; char pad32[3]; u8 v35; };
-int fn_80066434(struct Obj *);
+unsigned char fn_80066434(struct Obj *);
 void fn_80066840(struct Obj *);
 
 void Ent_OBJECTIVE_EnabledChanged(struct Obj *obj)

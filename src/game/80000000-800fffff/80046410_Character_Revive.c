@@ -13,7 +13,7 @@ extern void Character_SetHeldMissile(Character *, int);
 extern void GridElement_touch_triggers_player(void *, Character *, void *);
 extern void GridElement_touch_triggers(void *, Character *, void *);
 extern void Tactics_Reset(Health *);
-extern void Character_SetAllianceGroup(Character *, u8);
+extern void Character_SetAllianceGroup(Character *, int);
 void Character_Revive(Character *o) {
     void *t;
     if (o->flags233.b3 || o->flags233.b1 || o->flags233.b0) {

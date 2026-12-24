@@ -93,11 +93,12 @@ extern "C" Span MedusaBeamEffect_PlaceBeam(Beam *o) {
         low = y + 200.0f * (100.0f - o->level) / 100.0f;
         size = 200.0f * o->level / 100.0f;
         break;
-    case 3:
+    case 3: {
         float length = 200.0f * o->level / 100.0f;
         low = 200.0f + y - length;
         size = length;
         break;
+    }
     case 4:
     case 5:
         low = y;

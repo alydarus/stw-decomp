@@ -20,7 +20,7 @@ extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
-extern void FireballEffect_Init(void *, u8, void *, Rec *);
+extern void FireballEffect_Init(void *, int, void *, Rec *);
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888",
 "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4",

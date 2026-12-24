@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern int sda_m6984, sda_m6980; extern void *sda_m6974; extern int sda_m7d70;
 extern int CARDProbeEx(int, void *, void *);
-extern int CARDMount(int, void *, int);
+extern int CARDMount(int, void *, void (*)(int, int));
 extern int CARDCheck(int);
 extern int CARDFastDelete(int, int);
 extern void CARDUnmount(int);

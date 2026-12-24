@@ -122,7 +122,7 @@ void PriestessSteamPool_Init(E17 *o, u16 key, const Cfg *cfg);
 void FlamethrowerEffect_init(E19 *o, int key, const Cfg *cfg);
 void LadonEffects_Init(E20 *o, int key, const Cfg *cfg);
 void BloodgushEffect_init(E22 *o, int key, const Cfg *cfg);
-void DirtPlumePool_Init(E24 *o, u16 key, const Cfg *cfg);
+void DirtPlumePool_Init(E24 *o, int key, const Cfg *cfg);
 void ShrinePool_Init(E25 *o, u16 key, const Cfg *cfg);
 void CharacterBreathPool_Init(E26 *o, int key, const Cfg *cfg);
 void MinataurSnortPool_Init(E27 *o, int key, const Cfg *cfg);

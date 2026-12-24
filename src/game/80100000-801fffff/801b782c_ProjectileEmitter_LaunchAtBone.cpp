@@ -17,13 +17,13 @@ extern void *sda_m7708;
 extern char *sda_m7504;
 extern "C" {
 X *ProjectileEmitter_Allocate(void *);
-void ProjectileEmitter_AimAtBone(float, void *, void *, void *, const V4 *, V4 *);
+void ProjectileEmitter_AimAtBone(float, void *, void *, s8, const V4 *, V4 *);
 double atan2(double, double);
 void Projectile_StartSounds(X *);
 void Character_NotifyIncomingMissile(void *, void *, float);
 void fn_800c0b98(char *, const V4 *);
 }
-extern "C" X *ProjectileEmitter_LaunchAtBone(void *a, const V4 &p, G *obj, void *tgt, void *e, u8 bit, F8 *fl, float f) {
+extern "C" X *ProjectileEmitter_LaunchAtBone(void *a, const V4 &p, G *obj, void *tgt, s8 e, u8 bit, F8 *fl, float f) {
     V4 loc;
     X *x = ProjectileEmitter_Allocate(a);
     if (!x) return 0;

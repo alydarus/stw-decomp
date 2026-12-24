@@ -22,7 +22,7 @@ extern "C" {
 extern Particles D_8035b330;
 extern TextManager D_80361bf8;
 extern int __cvt_fp2unsigned(float);
-extern void *Font_PrintText(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
+extern int Font_PrintText(void *, void *, V4 *, S2 *, u32 *, int, int, float, float);
 }
 struct MenuTextPair {
     virtual void v0();
@@ -39,9 +39,9 @@ struct MenuTextPair {
     void *x10;
     void *x14;
     void *x18;
-    void *x1c;
+    int x1c;
     void *x20;
-    void *x24;
+    int x24;
     void Draw(V3 *p);
 };
 void MenuTextPair::Draw(V3 *p) {

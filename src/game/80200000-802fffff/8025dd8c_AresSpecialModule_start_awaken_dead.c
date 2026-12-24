@@ -19,7 +19,7 @@ typedef struct {
 
 extern Band *sda_m62a8;
 int AresSpecialModule_get_fighter_limit(AresSpecialModule *);
-void Activities_StartAwakenDead(ActivitySlot *, Character *, s16, f32);
+void Activities_StartAwakenDead(ActivitySlot *, Character *, int, f32);
 f32 AresSpecialModule_get_wait_time(AresSpecialModule *);
 void AresSpecialModule_post_hold(AresSpecialModule *);
 

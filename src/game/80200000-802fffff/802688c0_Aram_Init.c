@@ -5,7 +5,7 @@ extern s32 sda13_m61bc;
 extern char D_8033E300[];
 M2C_UNK Aram_ResetSound();
 M2C_UNK Aram_ResetAnims();
-M2C_UNK AIInit(M2C_UNK);
+M2C_UNK AIInit(u8 *);
 s32 ARAlloc(s32);
 M2C_UNK ARInit(void *, M2C_UNK);
 s32 ARGetBaseAddress();

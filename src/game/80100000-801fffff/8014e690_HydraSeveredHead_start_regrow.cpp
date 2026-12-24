@@ -25,7 +25,7 @@ struct HydraSeveredHead {
     u8 slot;
     u8 pending;
 };
-extern "C" void Activities_StartHydraSeveredHeadRegrow(ActivitySlot *, u8);
+extern "C" void Activities_StartHydraSeveredHeadRegrow(ActivitySlot *, int);
 extern "C" void HydraSeveredHead_start_regrow(HydraSeveredHead *guide) {
     if (guide->actor) {
         ((CharacterFns *)guide->actor)->EndActivity();

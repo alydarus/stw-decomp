@@ -40,7 +40,7 @@ u8 fn_8002ba28(PlayerInput *);
 u8 PlayerInput_TrySSAttack(PlayerInput *);
 u8 PlayerInput_UpdateBow(PlayerInput *);
 u8 PlayerInput_TryUse(PlayerInput *);
-int PlayerInput_TryAttack(PlayerInput *);
+unsigned char PlayerInput_TryAttack(PlayerInput *);
 u8 PlayerInput_TryFinishingAttack(PlayerInput *);
 u8 PlayerInput_TryPowerAttack(PlayerInput *);
 u8 PlayerInput_TryJumpAttack(PlayerInput *);

@@ -25,7 +25,7 @@ typedef struct {
 
 extern EntityManager D_8035b330;
 extern void fn_80066840(Ent_SPATIAL_TRIGGER *entity);
-extern void EntityManager_trigger(EntityManager *manager, u16 id, Ent_SPATIAL_TRIGGER *sender);
+extern void EntityManager_trigger(EntityManager *manager, int id, Ent_SPATIAL_TRIGGER *sender);
 
 void Ent_SPATIAL_TRIGGER_OnExplosion(Ent_SPATIAL_TRIGGER *trigger) {
     if (trigger->active == 0) {

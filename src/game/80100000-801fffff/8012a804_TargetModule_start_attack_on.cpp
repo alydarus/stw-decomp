@@ -164,7 +164,7 @@ extern "C" {
 AttackTable *AttackTable_get(Character *c);
 void Activities_StartNpcAttack(void *activity, Character *target, AnimId attack);
 void Activities_StartAttackTarget(void *activity, Character *target, AnimId attack, int uninterruptible);
-void TargetModule_mark_attack_started(TargetModule *n, u8 flag);
+void TargetModule_mark_attack_started(TargetModule *n, int flag);
 }
 
 } // namespace

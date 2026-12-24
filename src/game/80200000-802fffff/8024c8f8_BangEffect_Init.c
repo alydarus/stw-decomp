@@ -16,7 +16,7 @@ typedef struct { char p[0x18]; char *x18; char p1c[4]; } Blk;
 typedef struct { char p[8]; Blk *x8; } R;
 typedef struct { char p0[0x14]; u16 texture; char p16[6]; } S;
 typedef struct { char p[4]; S *sprites; R *store; char pc[0x1c - 0xc]; V4 corner; V3 extent; char p38[0x48 - 0x38]; A a[32]; B b[2]; } O;
-extern u32 SpriteStore_AllocSprite(R *, u16);
+extern u32 SpriteStore_AllocSprite(R *, int);
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline P *hp(SpriteRef h) { return SPRITE_REF_GET_LIVE(P, h); }
 static inline void rel(SpriteRef *h) {

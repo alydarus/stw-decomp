@@ -9,13 +9,13 @@ typedef unsigned int u32;
 struct Entity {
     TEN(a)
     virtual void b0();
-    virtual void f34(int);    /* vtable slot 0x34 */
+    virtual void f34(Entity *who);    /* vtable slot 0x34 */
 };
 struct EntityManager {
     char p0[0xc];
     Entity **entity;
     u32 count;
 };
-extern "C" void EntityManager_send_f34(EntityManager *m, u32 id, int arg) {
+extern "C" void EntityManager_send_f34(EntityManager *m, u32 id, Entity *arg) {
     if (id != 0) m->entity[id]->f34(arg);
 }

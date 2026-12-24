@@ -31,7 +31,7 @@ Font *fn_80100574(TextPrinter *, int font);
 int Font_PrintText(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
 char *Font_FindLineEnd(Font *, char *, u32 width, u32 *, float size);    /* where the next line starts */
 void V3_Set(Vector *, float x, float y, float z);
-String *MenuScreen_FindNamedItem(void *, int number);
+String *MenuScreen_FindNamedItem(void *, u32 number);
 void Frontend_SetFakeBool(Screen *, int, int);
 void Font_SetVerticalClip(float top, float bottom);    /* texts are cut off outside these lines */
 void Font_ResetVerticalClip();

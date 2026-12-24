@@ -27,9 +27,9 @@ extern QL sda_m733c;
 extern char D_8035b330[];
 extern "C" {
 int EntityManager_get_ladder_handle(char *, int);
-void fn_80075fe4(u16, u16, int *);
+void fn_80075fe4(int, int, int *);
 void Ent_LADDER_set_open(T *, int);
-int Ent_LADDER_is_open_from(T *, u16);
+int Ent_LADDER_is_open_from(T *, int);
 }
 extern "C" T *EntityManager_get_entity_mapped(char *, int);
 

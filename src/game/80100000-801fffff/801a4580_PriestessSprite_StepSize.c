@@ -13,7 +13,7 @@ typedef struct SpriteState {
     f32 size_step, size_rest;
     f32 angle_step, angle_rest;
 } SpriteState;
-s16 PriestessSprite_StepSize(SpriteState *s) {
+int PriestessSprite_StepSize(SpriteState *s) {
     f32 t = s->size_step + s->size_rest;
     s32 i = (s32)t;
     s16 r = i;

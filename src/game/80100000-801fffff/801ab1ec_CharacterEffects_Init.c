@@ -8,13 +8,13 @@
 typedef unsigned short u16;
 extern float sda2_m5084;
 extern void Debug_Printf(const char *, ...);
-extern void CharactersFireballing_Init(void *, u16);
+extern void CharactersFireballing_Init(void *, int);
 extern void Init__9DeathfogsFi(void *, u16);
-extern void MedusaBeams_Init(void *, u16);
+extern void MedusaBeams_Init(void *, int);
 extern void Init__20PriestessesAttackingFi(void *, u16);
-extern void PriestessesDefending_Init(void *, u16);
-extern void StandardGibs_Init(void *, u16);
-extern void SkeletalGibs_Init(void *, u16);
+extern void PriestessesDefending_Init(void *, int);
+extern void StandardGibs_Init(void *, int);
+extern void SkeletalGibs_Init(void *, int);
 extern void SejanusShields_Init(void *, u16);
 extern void SejanusTeleports_Init(void *, u16);
 extern void SejanusFireballEffects_Init(void *, u16);

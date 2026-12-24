@@ -45,7 +45,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_x3c_x40(void *, int, int);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 extern "C" int Alliance_GetGroupForType(char *, int, int);
 extern "C" void EntLoad_KILLZONE_helper1(void *, unsigned char, int, float);
 struct Record {
@@ -59,7 +59,7 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x38];
-    int data;
+    char *data;
 };
 extern "C" Ent_KILLZONE *fn_8026b844(EntityManager *self, Record **argp) {
     Record *s = *argp;

@@ -1,4 +1,4 @@
-/* 800bd634 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SetPages__13UserInterfaceFP4PageP4PageP4Page */
+/* 800bd634 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SetPages__13UserInterfaceFiii */
 #include "match/user_interface.h"
 typedef unsigned char u8;
 
@@ -24,9 +24,9 @@ extern u32 sda_m7e80;
 
 void PageArray_Alloc(void *, u32, const char *);
 
-void SpriteManager_NewKeySetOfKind(void *, SpriteSlot *, void *);
+void SpriteManager_NewKeySetOfKind(void *, SpriteSlot *, int);
 
-void OverlaySprites_Create(void *, void *);
+void OverlaySprites_Create(void *, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f6288
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -51,7 +51,7 @@ static const char *earlierText[10] = {
     "/",
 };
 
-void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, void *b, void *c) {
+void SetPages__13UserInterfaceFiii(UserInterface *o, int a, int b, int c) {
 
     u8 i;
 

@@ -8,7 +8,7 @@ typedef struct { X *p; int n; } AX;
 typedef struct { char p[0x20]; E *lights; A4 points; AX sounds; char effects[8]; char light_ids[8]; } O;
 extern char D_8030a650[];
 extern void Allocate__9Vec4ArrayFUii(A4 *, unsigned, int);
-extern void SoundHandleArray_Alloc(AX *, unsigned, int);
+extern void SoundHandleArray_Alloc(AX *, unsigned, const char *);
 extern void FxHandle_attach_by_id(X *, int, int);
 extern void fn_800706f4(void *, int, char *);
 extern void PtrArray_Alloc_active_characters(void *, unsigned, char *);

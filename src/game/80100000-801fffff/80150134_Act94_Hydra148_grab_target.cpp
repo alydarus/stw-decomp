@@ -59,7 +59,7 @@ inline void *operator new(unsigned long n, void *place) { return Activities_plac
 struct Act95_HeldByHydra { char p[0x28]; Act95_HeldByHydra(Character *, Character *); };
 extern char D_8035b330[];
 extern "C" Entity *EntityManager_find_by_name(void *, const char *, int);
-extern "C" void EntityManager_trigger(void *, u16, G *);
+extern "C" void EntityManager_trigger(void *, int, G *);
 struct A1 : Activity { float v10[4]; Character *target; char p24[4]; int step; char p2c[0x38 - 0x2c]; s8 head_index; char p39[3]; H h; A1(); };
 static inline void setx(s8 k) {
     G *g = HydraHeads_Get();

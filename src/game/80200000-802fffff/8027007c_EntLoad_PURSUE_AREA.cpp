@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct S8027007c {
     char p0[0x38];
-    int data;
+    char *data;
 } S8027007c;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
@@ -46,7 +46,7 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void TriggerArea_set_x3c_x40(void *, int, int);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 typedef struct S8027007cb {
     char p0[0x38];
     int  x38;

@@ -1,10 +1,10 @@
 /* 8021d580 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WorldSpark_Start */
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V4;
-typedef struct { V4 v0; V4 v10; char p20[4]; void *sparks_a; void *sparks_b; void *sparks_c; float f30; int ticks_left; void *character; int kind; } O;
+typedef struct { V4 v0; V4 v10; char p20[4]; int sparks_a; int sparks_b; int sparks_c; float f30; int ticks_left; void *character; int kind; } O;
 extern void *sda_m6a54;
 
-extern void *SpriteEffectsManager_StartSparks(void *, O *, int, V4 *);
+extern int SpriteEffectsManager_StartSparks(void *, O *, int, V4 *);
 void WorldSpark_Start(O *o, const V4 *a, int b, int c, void *d, const V4 *e) {
     o->v10.x = e->x;
     o->v10.y = e->y;

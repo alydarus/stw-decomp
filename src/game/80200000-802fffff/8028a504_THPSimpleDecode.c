@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 // variant 15: sizes++, i++ /  / sizes++, j++ / 
 typedef struct { u8 *a; u32 b; int c; } E12;
-typedef struct { void *a; void *b; void *c; } F12;
+typedef struct { void *a; void *b; u32 c; } F12;
 typedef struct {
     u8 pad[0x50]; u32 w50; int w54; u8 p58[0x64 - 0x58]; int w64; u8 p68[4]; u32 w6c; u8 b70[0x98 - 0x70]; u32 w98; u8 p9c[4];
     int wa0; u8 ba4; u8 ba5; u8 ba6; u8 ba7; int wa8; int wac; u32 wb0; int wb4; int wb8; int wbc; u32 wc0; u8 pc4[0xd4 - 0xc4];
@@ -10,7 +10,7 @@ typedef struct {
 } G;
 extern G D_80455800;
 int THPSimple_VideoDecode(u8 *);
-void *THPAudioDecode(void *, u8 *, int);
+u32 THPAudioDecode(void *, u8 *, int);
 int OSDisableInterrupts(void);
 void OSRestoreInterrupts(int);
 int DVDReadAsyncPrio(G *, u8 *, int, int, void (*)(int), int);
@@ -51,7 +51,7 @@ int THPSimpleDecode(int idx) {
                 if (THPSimple_VideoDecode(data) == 0) return 1;
                 break;
             case 1: {
-                void *r = THPAudioDecode(D_80455800.e2[D_80455800.w180].a, data + sizes[0] * idx, 0);
+                u32 r = THPAudioDecode(D_80455800.e2[D_80455800.w180].a, data + sizes[0] * idx, 0);
                 int l = OSDisableInterrupts();
                 D_80455800.e2[D_80455800.w180].c = r;
                 D_80455800.e2[D_80455800.w180].b = D_80455800.e2[D_80455800.w180].a;

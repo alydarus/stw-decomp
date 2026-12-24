@@ -17,7 +17,7 @@ struct Desc {
     u8 xa4; char pa5[3]; char *xa8; u32 xac; u8 xb0; char pb1[3]; u32 xb4, xb8;
     Desc() { x88 = 0; x8c = 0; x94 = 0; x98 = 0; xa0 = 0; xb8 = 0; }
 };
-struct A { char p0[0x38]; u32 data; char *names; };
+struct A { char p0[0x38]; char *data; char *names; };
 struct B { R *record; char p4[0x4c]; u32 ballistas; };
 struct O;
 extern "C" {
@@ -27,7 +27,7 @@ void *Memory_Alloc(u32, char *, char *, int, int);
 O *__ct__13Ent_BALLISTA3Fv(void *);
 int stricmp(char *, void *);
 void fn_8018f648(O *, Desc *);
-void TriggerArea_set_x3c_x40(O *, u32, u32);
+void TriggerArea_set_x3c_x40(O *, int, void *);
 }
 extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
     O *o;

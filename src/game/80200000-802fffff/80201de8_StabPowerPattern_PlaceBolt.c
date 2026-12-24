@@ -86,7 +86,7 @@ extern float Rng_float(int *);
 extern int Rng_next(int *);
 extern double cos(double);
 extern double sin(double);
-extern u8 Grid_RayNearestHit(void *g, V4 *p, V4 *d, float r, Hit *h, void *k, int *out);
+extern u8 Grid_RayNearestHit(void *g, V4 *p, V4 *d, float r, Hit *h, int k, int *out);
 extern int WorldSparks_Start(void *, V4 *, int, int, void *, V4 *);
 void StabPowerPattern_PlaceBolt(O *o, A *a)
 {
@@ -151,7 +151,7 @@ void StabPowerPattern_PlaceBolt(O *o, A *a)
       d.w = w;
     }
   }
-  if (Grid_RayNearestHit(sda_m7538, (V4 *) (&a->from_x), &d, sda2_m43ac, &hit, (void *) 1, 0))
+  if (Grid_RayNearestHit(sda_m7538, (V4 *) (&a->from_x), &d, sda2_m43ac, &hit, 1, 0))
   {
     a->to_x = hit.x0;
     a->to_y = hit.x4;

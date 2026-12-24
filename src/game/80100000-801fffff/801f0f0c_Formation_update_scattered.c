@@ -14,7 +14,7 @@ extern void Rng_next(Rn *);
 extern void Rng_seed(Rn *, int);
 extern int Rng_int(Rn *, int);
 extern float Rng_float(Rn *);
-u8 Formation_update_scattered(O *o) {
+int Formation_update_scattered(O *o) {
     int off;
     E *e;
     u32 i;

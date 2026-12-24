@@ -32,7 +32,7 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 
 typedef struct Group { Character *leader; int x4; float x8; int xc; u16 used; } Group;
 extern void Group_SwapNeighbours(Group *, Character *, Character *);
-Character *Group_Refresh(Group *o, int unused, u8 sel) {
+Character *Group_Refresh(Group *o, unsigned char unused, u8 sel) {
     Character *e = o->leader;
     u8 slot;
     Character *res;

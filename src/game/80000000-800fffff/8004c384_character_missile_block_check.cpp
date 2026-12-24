@@ -49,7 +49,7 @@ static inline void hit_shield(Character *c, u8 breakable, int dmg)
     }
 }
 
-extern "C" bool character_missile_block_check(Character *c, f32 *at, Character *shooter, bool hostile, const Bits8 *proj)
+extern "C" int character_missile_block_check(Character *c, f32 *at, Character *shooter, bool hostile, const Bits8 *proj)
 {
     bool heavy = proj->b0 || proj->b1;
     if (c->power && c->power->guard && c->char_type == 0x34) {

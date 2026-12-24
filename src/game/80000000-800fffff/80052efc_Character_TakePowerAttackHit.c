@@ -26,7 +26,7 @@ extern u16 battle_damage_table_damage(int, int);
 extern void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern float Random_float(void *);
 extern void LightList_StartPowerHitFlash(void *, V3 *, float);
-extern void Character_TakeMeleeHit(Character *, Character *, int);
+extern void Character_TakeMeleeHit(Character *, Character *, void *);
 extern void Character_ApplyDamage(Character *, int, Character *, int);
 extern void Character_RumbleLong(Character *);
 inline static int sc(Character *b, int v)

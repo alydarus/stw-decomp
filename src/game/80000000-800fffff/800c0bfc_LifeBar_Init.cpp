@@ -46,10 +46,10 @@ struct Bar {
 };
 extern "C" {
 extern Pos D_8038d1b4[];
-void LifeBar_Layout(Bar *, void *);
-void LifeBar_Init(Bar *o, Slot **tab, int first, u32 idx, u32 w, void *q);
+void LifeBar_Layout(Bar *, u32);
+void LifeBar_Init(Bar *o, Slot **tab, int first, u32 idx, u32 w, u32 q);
 }
-void LifeBar_Init(Bar *o, Slot **tab, int first, u32 idx, u32 w, void *q)
+void LifeBar_Init(Bar *o, Slot **tab, int first, u32 idx, u32 w, u32 q)
 {
     o->slot = *tab + first;
     o->idx = idx;

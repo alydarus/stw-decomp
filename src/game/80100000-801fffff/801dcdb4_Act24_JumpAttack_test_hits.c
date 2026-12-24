@@ -47,7 +47,7 @@ u8 Character_IsWeaponClash(Character *, Character *);
 void Character_PlayWeaponClashSound(Character *, Character *);
 void fn_800210a4(Bits8 *, Character *, int, int);
 void Character_SpawnWeaponClashFlash(Character *, void *);
-int Character_TakeMeleeHit(Character *, Character *, int);
+int Character_TakeMeleeHit(Character *, Character *, void *);
 inline static Mtx *GetBone(Character *o, int b)
 {
   Skeleton *k = o->anim.skeleton;

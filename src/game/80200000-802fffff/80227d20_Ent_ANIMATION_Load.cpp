@@ -16,15 +16,15 @@ struct QT { Q *q; Q *Get(int i) { return &q[i]; } };
 extern "C" {
 extern char D_8038d280[];
 extern char D_8035b330[];
-void *EntityManager_get_entity_mapped(void *, void *);
-void Entity_set_enabled(void *, u8);
+void *EntityManager_get_entity_mapped(void *, int);
+void Entity_set_enabled(void *, int);
 void RigidBody_Finish(Q *, int);
 void RigidBody_Pose(Q *);
 void RigidBody_Reset(Q *);
 void fn_8015f5b0(Lis **);
 }
 struct Ent_ANIMATION {
-    char p0[0x38]; void *x38; int x3c;
+    char p0[0x38]; u32 x38; int x3c;
     void A() {
         Q *q = &(*(Q **)D_8038d280)[x3c];
         RigidBody_Finish(q, 1);

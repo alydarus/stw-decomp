@@ -33,8 +33,9 @@ extern "C" void ParticleEmitterStateList_dtor(void);
 inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E { int a, b; };
 static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)ParticleEmitterStateList_ctor, (void *)ParticleEmitterStateList_dtor, 8, c); }
-struct MidFlowList { int n; E *d; void Push(const E &v); };
-void MidFlowList::Push(const E &v) {
+struct MidFlowList { int n; E *d; int Push(const E &v); };
+/* returns the index of the new entry: 801a7b00 loads n into r3, the callers 801a54cc and 801a6758 return it, Ent_SAMPLED_EFFECT keeps it as mid_flow */
+int MidFlowList::Push(const E &v) {
     E *tmp = 0;
     int i;
     if (d) {
@@ -49,5 +50,5 @@ void MidFlowList::Push(const E &v) {
         __destroy_new_array(tmp, (void *)ParticleEmitterStateList_dtor);
     }
     d[i] = v;
-    n++;
+    return n++;
 }

@@ -25,6 +25,7 @@ char*(strcpy)(char* dst, const char* src)
 {
 	register u8 *destb, *fromb;
 	register u32 w, t, align;
+	register int *wordd, *words;
 
 	fromb = (u8*)src;
 	destb = (u8*)dst;
@@ -51,11 +52,12 @@ char*(strcpy)(char* dst, const char* src)
 	t &= K1;
 	if (t)
 		goto bytecopy;
-	--((int*)(destb));
+	wordd = (int*)destb - 1;
+	words = (int*)fromb;
 
 	do {
-		*(++((int*)(destb))) = w;
-		w                    = *(++((int*)(fromb)));
+		*++wordd = w;
+		w        = *++words;
 
 		t = w + K2;
 		t &= K1;
@@ -64,7 +66,8 @@ char*(strcpy)(char* dst, const char* src)
 	} while (1);
 
 adjust:
-	++((int*)(destb));
+	destb = (u8*)(wordd + 1);
+	fromb = (u8*)words;
 bytecopy:
 	if ((*destb = *fromb) == 0)
 		return dst;
@@ -172,8 +175,10 @@ int strcmp(const char* str1, const char* str2)
 		goto adjust;
 	}
 	while (l1 == r1) {
-		l1 = *(++((int*)(left)));
-		r1 = *(++((int*)(right)));
+		left += sizeof(int);
+		l1 = *(int*)left;
+		right += sizeof(int);
+		r1 = *(int*)right;
 		x  = l1 + K2;
 		if (x & K1) {
 			goto adjust;

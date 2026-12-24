@@ -39,8 +39,8 @@ u8 fn_801b24c0(O *, P40 *);
 u8 Character_IsPointNearRomanPriest(P40 *, Sg *, int, u8, int *);
 u8 Character_HitTestPoints(P40 *, Sg *, int, int *, u8, float);
 void SoundSystem_PlayWeaponSound(int, P40 *);
-int Character_TakeMissileHitFrom(P40 *, Character *, int, u8, bool, float, Bits8 *);
-int Character_TakeMissileHitObject(P40 *, float, P40 *, int, u8, bool);
+int Character_TakeMissileHitFrom(P40 *, Character *, int, int, bool, float, Bits8 *);
+int Character_TakeMissileHitObject(P40 *, float, P40 *, int, int, bool);
 void FxHandle_attach_by_id(FxHandle *, int, int);
 void FxHandle_play(FxHandle *, O *);
 }

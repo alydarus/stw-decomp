@@ -4,7 +4,7 @@
 typedef struct { char p0[0x18]; u8 emissionStopped; } Item;
 typedef struct { char p0[5]; u8 count; char p6[6]; Item **items; } Pool;
 void Flamethrower_free_sprites(Item *);
-int Flamethrower_update(Item *, int, f32);
+unsigned char Flamethrower_update(Item *, int, f32);
 void FlamethrowerEffect_update(Pool *pool, int flag, f32 dt) {
     int i;
     for (i = 0; i < pool->count; i++) {

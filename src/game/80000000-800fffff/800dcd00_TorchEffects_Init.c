@@ -21,7 +21,7 @@ extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
-extern void TorchEffect_Init(void *, u8, void *, u16);
+extern void TorchEffect_Init(void *, int, void *, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f92c0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

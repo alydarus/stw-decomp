@@ -34,7 +34,7 @@ Squad *HydraHeads_Get(void);
 void HydraHeads_OnHeadDestroyed(Squad *s, u8 a);
 void Hints_SetBossSituation(void *snd, int a);
 void Character_ChangeType(Character *c, int type, int a);
-void Activities_StartHydra165(Bits8 *a, u8 mode);
+void Activities_StartHydra165(Bits8 *a, int mode);
 static inline u8 is_type_a(Character *c)
 {
     u8 r = 0;

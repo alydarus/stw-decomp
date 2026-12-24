@@ -7,7 +7,7 @@ typedef unsigned int u32;
 struct X { virtual void *get(); };
 extern char D_8035b330[];
 struct Ent_KEY_SEQUENCE;
-extern "C" void EntityManager_trigger(void *, void *, Ent_KEY_SEQUENCE *);
+extern "C" void EntityManager_trigger(void *, int, Ent_KEY_SEQUENCE *);
 extern "C" void Entity_trigger_self(Ent_KEY_SEQUENCE *);
 struct Ent_KEY_SEQUENCE {
     virtual void v0(); virtual void v1(); virtual void v2();
@@ -15,7 +15,7 @@ struct Ent_KEY_SEQUENCE {
     void **x14;
     u32 x18;
     int x1c;
-    void *x20;
+    int x20;
     u8 b24;
     char p25[3];
     u32 x28;
