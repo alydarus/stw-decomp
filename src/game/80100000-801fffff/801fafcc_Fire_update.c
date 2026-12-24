@@ -12,13 +12,15 @@ typedef struct { f32 x, y, z; union { f32 f; s32 i; u32 u; } w; } Vertex;
 typedef struct { Vertex v[16]; u32 colour[16]; } Block;
 typedef struct { Block *arr; short h4; u16 idx; } T;
 typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; } G28;
-typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; f32 x28; } G2c;
+typedef struct { u16 id; char p2[2]; T *h; char d[0x20]; f32 frame; } G2c;
 typedef struct { u16 n; } Path;
 typedef struct { void *a; void *b; void *c; void *d; void *e; void *f; } Tab;
+/* Names: boost as in FireEffects_boost 801fac28; the three tables after the functions that move them, FireParticle_update_a,
+   _animated and _b; sheets as in SpriteSheet_GetFrameRect 8019a8f8 (0x38 or 0x1c bytes each). */
 typedef struct {
-    u8 x0; char p1[3]; f32 x4; int x8; int xc; V4 pos; V4 *x20; V4 *x24; u8 x28; char p29[7]; int x30;
-    int x34, x38, x3c; char *x40; char p44[4]; Path *x48; char p4c[4];
-    G28 a50[8]; G2c a190[8]; G28 a2f0[8]; Tab *x430;
+    u8 has_a; char p1[3]; f32 boost; int boost_left; int boost_frames; V4 pos; V4 *newest; V4 *follow; u8 stopped; char p29[7]; int point;
+    int count_b, count_animated, count_a; char *sheets; char p44[4]; Path *shape; char p4c[4];
+    G28 table_b[8]; G2c table_animated[8]; G28 table_a[8]; Tab *looks;
 } O;
 extern int sda_m6630;
 extern int Rng_range(void *, int, int);
@@ -40,16 +42,16 @@ static inline void place(T **ph, f32 x, f32 y, f32 z) {
     v->z = z;
     *w_of(*ph) = 0.0f;
 }
-static inline char *o_emitter(O *o, int n) { return o->x40 + n * 0x38; }
+static inline char *o_emitter(O *o, int n) { return o->sheets + n * 0x38; }
 static inline T *g_h(G28 *g) { return g->h; }
 static inline void emit(char *em, int ix, T *h) { char *c = (char *)h->arr; c += h->idx << 2; SpriteSheet_GetFrameRect(em, ix, c + 0x100); }
 u8 Fire_update(O *o, void *arg, f32 f) {
     V4 d;
     V4 p;
-    f32 ww;   /* ORIGINAL READS UNSET VALUE: ww is never set, stored to o->x20->w twice (fix for PC port) */
+    f32 ww;   /* ORIGINAL READS UNSET VALUE: ww is never set, stored to o->newest->w twice (fix for PC port) */
     f32 k;
-    if (o->x24) {
-        V4 *s = o->x24;
+    if (o->follow) {
+        V4 *s = o->follow;
         f32 dz, dy, dx;
         V4 *pd = &d;
         const f32 *p = &s->x;
@@ -72,63 +74,63 @@ u8 Fire_update(O *o, void *arg, f32 f) {
     }
     k = 1.0f;
     {
-        int n = o->x8;
+        int n = o->boost_left;
         if (n > 0) {
-            k = (o->x4 - k) * ((f32)n / (f32)o->xc) + k;
-            o->x8 = n - 1;
+            k = (o->boost - k) * ((f32)n / (f32)o->boost_frames) + k;
+            o->boost_left = n - 1;
         }
     }
     {
-        int left = o->x34;
+        int left = o->count_b;
         int i;
         for (i = 0; left && i < 8; i++) {
-            G28 *a = o->a50;
+            G28 *a = o->table_b;
             G28 *g = &a[i];
             if (wof(g_h(&a[i])) != 0xffffffff) {
                 left--;
                 if (!FireParticle_update_b(g, &d, arg, k, f)) {
                     inv(g_h(g));
-                    o->x34--;
+                    o->count_b--;
                 }
             }
         }
     }
     {
-        int left = o->x38;
+        int left = o->count_animated;
         int i;
         for (i = 0; left && i < 8; i++) {
-            G2c *a = o->a190;
+            G2c *a = o->table_animated;
             G2c *g2 = &a[i];
             if (wof(a[i].h) != 0xffffffff) {
                 left--;
-                if (!FireParticle_update_animated(g2, &d, &o->x40[0x1c], arg, k, f)) {
+                if (!FireParticle_update_animated(g2, &d, &o->sheets[0x1c], arg, k, f)) {
                     inv(g2->h);
-                    o->x38--;
+                    o->count_animated--;
                 }
             }
         }
     }
-    if (o->x0) {
-        int left = o->x3c;
+    if (o->has_a) {
+        int left = o->count_a;
         int i;
         for (i = 0; left && i < 8; i++) {
-            G28 *a = o->a2f0;
+            G28 *a = o->table_a;
             G28 *g3 = &a[i];
             if (wof(g_h(&a[i])) != 0xffffffff) {
                 left--;
                 if (!FireParticle_update_a(g3, &d, arg, k, f)) {
                     inv(g_h(g3));
-                    o->x3c--;
+                    o->count_a--;
                 }
             }
         }
     }
-    if (!o->x28) {
+    if (!o->stopped) {
         f32 py, px, pz;
-        IndexArray_SwapRandomPair(o->x48);
-        if (++o->x30 >= o->x48->n) o->x30 = 0;
+        IndexArray_SwapRandomPair(o->shape);
+        if (++o->point >= o->shape->n) o->point = 0;
         {
-            V4 *t = o->x20;
+            V4 *t = o->newest;
             if (t) {
                 t->x = 0.0f;
                 t->y = 0.0f;
@@ -136,22 +138,22 @@ u8 Fire_update(O *o, void *arg, f32 f) {
                 t->w = ww;
             }
         }
-        PointCloud_GetPoint(&p, o->x48, o->x30);
+        PointCloud_GetPoint(&p, o->shape, o->point);
         s3p_(&px, &py, &pz, o->pos.x + p.x, o->pos.y + p.y, o->pos.z + p.z);
-        if (o->x34 < 8) {
+        if (o->count_b < 8) {
             int i;
             for (i = 0; i < 8; i++) {
-                if (wof(g_h(&o->a50[i])) == 0xffffffff) {
-                    G28 *g = &o->a50[i];
+                if (wof(g_h(&o->table_b[i])) == 0xffffffff) {
+                    G28 *g = &o->table_b[i];
                     T *h;
                     char *em = o_emitter(o, 0);
-                    g->id = FireParticle_roll(o->x430->a, o->x430->b, g->d);
+                    g->id = FireParticle_roll(o->looks->a, o->looks->b, g->d);
                     h = g_h(g);
                     emit(em, Rng_range(&sda_m6630, 0, 2), h);
                     place(&g->h, px, py, pz);
-                    o->x34++;
+                    o->count_b++;
                     {
-                        V4 *t = o->x20;
+                        V4 *t = o->newest;
                         if (t) {
                             t->x = px;
                             t->y = py;
@@ -163,32 +165,32 @@ u8 Fire_update(O *o, void *arg, f32 f) {
                 }
             }
         }
-        if (o->x38 < 8 && Rng_range(&sda_m6630, 0, 10) == 0) {
+        if (o->count_animated < 8 && Rng_range(&sda_m6630, 0, 10) == 0) {
             int i;
             for (i = 0; i < 8; i++) {
-                if (wof(o->a190[i].h) == 0xffffffff) {
-                    G2c *g = &o->a190[i];
-                    Tab *tb = o->x430;
-                    g->x28 = 15.0f * Rng_float(&sda_m6630);
+                if (wof(o->table_animated[i].h) == 0xffffffff) {
+                    G2c *g = &o->table_animated[i];
+                    Tab *tb = o->looks;
+                    g->frame = 15.0f * Rng_float(&sda_m6630);
                     g->id = FireParticle_roll(tb->c, tb->d, g->d);
                     place(&g->h, px, py, pz);
-                    o->x38++;
+                    o->count_animated++;
                     break;
                 }
             }
         }
-        if (o->x0 && o->x3c < 8 && Rng_range(&sda_m6630, 0, 5) == 0) {
+        if (o->has_a && o->count_a < 8 && Rng_range(&sda_m6630, 0, 5) == 0) {
             int i;
             for (i = 0; i < 8; i++) {
-                if (wof(g_h(&o->a2f0[i])) == 0xffffffff) {
-                    G28 *g = &o->a2f0[i];
+                if (wof(g_h(&o->table_a[i])) == 0xffffffff) {
+                    G28 *g = &o->table_a[i];
                     char *em = o_emitter(o, 1);
                     T *h;
-                    g->id = FireParticle_roll(o->x430->e, o->x430->f, g->d);
+                    g->id = FireParticle_roll(o->looks->e, o->looks->f, g->d);
                     h = g_h(g);
                     emit(em, 0, h);
                     place(&g->h, px, py, pz);
-                    o->x3c++;
+                    o->count_a++;
                     break;
                 }
             }
@@ -196,7 +198,7 @@ u8 Fire_update(O *o, void *arg, f32 f) {
     }
     {
         u8 r = 0;
-        if (o->x28 && !o->x34 && !o->x38 && !o->x3c) r = 1;
+        if (o->stopped && !o->count_b && !o->count_animated && !o->count_a) r = 1;
         return r;
     }
 }

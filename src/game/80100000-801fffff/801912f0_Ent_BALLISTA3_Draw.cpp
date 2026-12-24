@@ -102,11 +102,11 @@ struct Part {
     char p54[0x88 - 0x54];
     V3 pivot;
     char p94[0xe8 - 0x94];
-    u8 xe8;
+    u8 hasRigidBody;    /* 8018f864 */
     char pe9[0xf4 - 0xe9];
-    u8 xf4;
+    u8 hasModel;
     char pf5[3];
-    int xf8;
+    int modelIndex;
     char pfc[0x100 - 0xfc];
     Node *base;
     Node *spin;
@@ -116,7 +116,7 @@ struct Part {
     char p114[0x1b1 - 0x114];
     u8 hidden;
     char p1b2[2];
-    int x1b4;
+    int bodyIndex;
 };
 
 struct Rec68 {
@@ -127,7 +127,7 @@ struct RecA4 {
 };
 struct Table {
     char p0[0x170];
-    Rec68 *x170;
+    Rec68 *models;
 };
 
 extern "C" {
@@ -161,6 +161,6 @@ extern "C" void Ent_BALLISTA3_Draw(Part *o) {
     d.translate(o->pivot);
     d.rotY(o->yaw);
     d.translate(o->pos);
-    if (o->xe8) fn_800d9600(&D_8038d280[0][o->x1b4], &d);
-    if (o->xf4) fn_80061234(&D_80359ce0.x170[o->xf8], &d);
+    if (o->hasRigidBody) fn_800d9600(&D_8038d280[0][o->bodyIndex], &d);
+    if (o->hasModel) fn_80061234(&D_80359ce0.models[o->modelIndex], &d);
 }

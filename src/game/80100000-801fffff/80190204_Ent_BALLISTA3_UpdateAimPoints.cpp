@@ -6,8 +6,11 @@
  * Xbox calls, in order: V4(x,y,z) 0x1ad190, matrix from a translation (inline), RotX 0x1ac5f0, V4 operator+ 0x1ad720,
  * Translate 0x1ab000, RotY 0x1ac700, operator- 0x1ad760, operator= 0x1ad6f0; the last block is its own method
  * 0x116eb0 (V4 copy, V4::RotY 0x1ada20, operator+= 0x1ad260). All are inline on the GameCube.
- * ORIGINAL READS UNSET VALUE: GetPos() builds a V4 from three floats, so .w of x128 / x14c / x174 / x184 is never
- * written before it is stored (DOL stfs x31 0x134/0x158, x28 0x180/0x190) (fix for PC port). */
+ * ORIGINAL READS UNSET VALUE: GetPos() builds a V4 from three floats, so .w of eye / gunner / muzzle0 / muzzle1 is never
+ * written before it is stored (DOL stfs x31 0x134/0x158, x28 0x180/0x190) (fix for PC port).
+ * Names: pos, pivot, pitch and yaw as in 801912f0; eye and focus are read by BallistaEye_Update 80191df8 and BallistaFocus_Update
+ * 80191d88; 80191080 compares usePoint with the place of the character; 800a8204 puts the gunner at gunner, facing gunnerYaw;
+ * 800385e0 and 800389f8 shoot from the muzzles. */
 extern "C" {
 double cos(double);
 double sin(double);
@@ -79,61 +82,63 @@ struct Mtx {
 };
 struct P {
     char p0[0x48];
-    V4 x48;
+    V4 pos;
     char p58[0x68 - 0x58];
-    V4 x68;
-    V4 x78;
-    V4 x88;
-    V4 x98;
-    V4 xa8;
+    /* points of the model */
+    V4 useOffset;
+    V4 gunnerOffset;
+    V4 pivot;
+    V4 muzzleOffset0;
+    V4 muzzleOffset1;
     char pb8[0x10c - 0xb8];
-    f32 x10c;
-    f32 x110;
+    f32 pitch;
+    f32 yaw;
     char p114[0x128 - 0x114];
-    V4 x128;
-    V4 x138;
+    /* the same in the world */
+    V4 eye;
+    V4 focus;
     char p148[0x14c - 0x148];
-    V4 x14c;
-    f32 x15c;
-    f32 x160;
-    V4 x164;
-    V4 x174;
-    V4 x184;
+    V4 gunner;
+    f32 gunnerYaw;
+    f32 gunnerPitch;
+    V4 usePoint;
+    V4 muzzle0;
+    V4 muzzle1;
     void Aim() {
-        V4 v = x68;
-        v.RotY(x110);
-        v += x48;
-        x164 = v;
+        V4 v = useOffset;
+        v.RotY(yaw);
+        v += pos;
+        usePoint = v;
     }
 };
 extern "C" void Ent_BALLISTA3_GetAimPoint(P *, V4 *, f32, f32);
 extern "C" void Ent_BALLISTA3_UpdateAimPoints(P *p) {
     Mtx m1(V4(0.0f, 0.0f, -5.0f));
-    m1.RotX(p->x10c);
-    m1.Translate(p->x88 + V4(0.0f, 1.25f, 0.0f));
-    m1.RotY(p->x110);
-    m1.Translate(p->x48);
-    p->x128 = m1.GetPos();
-    Ent_BALLISTA3_GetAimPoint(p, &p->x138, p->x10c, p->x110);
-    Mtx m2(p->x78);
-    m2.RotY(p->x110);
-    m2.Translate(p->x48);
-    p->x14c = m2.GetPos();
-    p->x15c = p->x110;
-    p->x160 = -p->x10c;
-    Mtx m3(p->x88);
-    m3.RotY(p->x110);
-    m3.Translate(p->x48);
+    m1.RotX(p->pitch);
+    m1.Translate(p->pivot + V4(0.0f, 1.25f, 0.0f));
+    m1.RotY(p->yaw);
+    m1.Translate(p->pos);
+    p->eye = m1.GetPos();
+    Ent_BALLISTA3_GetAimPoint(p, &p->focus, p->pitch, p->yaw);
+    Mtx m2(p->gunnerOffset);
+    m2.RotY(p->yaw);
+    m2.Translate(p->pos);
+    p->gunner = m2.GetPos();
+    p->gunnerYaw = p->yaw;
+    p->gunnerPitch = -p->pitch;
+    Mtx m3(p->pivot);
+    m3.RotY(p->yaw);
+    m3.Translate(p->pos);
     V4 c = m3.GetPos();
-    Mtx m4(p->x98 - p->x88);
-    m4.RotX(p->x10c);
-    m4.RotY(p->x110);
+    Mtx m4(p->muzzleOffset0 - p->pivot);
+    m4.RotX(p->pitch);
+    m4.RotY(p->yaw);
     m4.Translate(c);
-    p->x174 = m4.GetPos();
-    m4.SetTranslation(p->xa8 - p->x88);
-    m4.RotX(p->x10c);
-    m4.RotY(p->x110);
+    p->muzzle0 = m4.GetPos();
+    m4.SetTranslation(p->muzzleOffset1 - p->pivot);
+    m4.RotX(p->pitch);
+    m4.RotY(p->yaw);
     m4.Translate(c);
-    p->x184 = m4.GetPos();
+    p->muzzle1 = m4.GetPos();
     p->Aim();
 }

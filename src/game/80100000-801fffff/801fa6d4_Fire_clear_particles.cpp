@@ -12,7 +12,7 @@ typedef struct Small { Pool *pool; char p4[0x28 - 4]; } Small;
 typedef struct Large { Pool *pool; char p4[0x2c - 4]; } Large;
 typedef struct Fx {
     char p0[0x34];
-    s32 x34, x38, x3c;
+    s32 count_b, count_animated, count_a;    /* names as in Fire_update 801fafcc */
     char p40[0x54 - 0x40];
     Small a[8];
     Large b[8];
@@ -35,7 +35,7 @@ extern "C" void Fire_clear_particles(Fx *fx)
         Small *entry = reinterpret_cast<Small *>(reinterpret_cast<char *>(&fx->c) + i * sizeof(Small));
         release(entry->pool);
     }
-    fx->x3c = 0;
-    fx->x38 = 0;
-    fx->x34 = 0;
+    fx->count_a = 0;
+    fx->count_animated = 0;
+    fx->count_b = 0;
 }

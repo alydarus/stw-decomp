@@ -1,6 +1,6 @@
 /* 801c64e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act64_Levitate_Update__FP1O; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner, id and target of
-   the activity as in gc_types.h and 801c9b90. */
+   the activity as in gc_types.h and 801c9b90; radius, height, speed, angle and turn as in the constructor 801c5c08. */
 //CPP
 #include "match/ctx.h"
 
@@ -38,7 +38,7 @@ typedef struct P
   char p24[0x1ac - 0x24];
   int anim_id;
   char p1b0[0x1fc - 0x1b0];
-  f32 x1fc;
+  f32 spawn_y;
   char p200[0x224 - 0x200];
   f32 ground;
   char p228[0x30c - 0x228];
@@ -46,25 +46,25 @@ typedef struct P
 } P;
 typedef struct O
 {
-  BF x0;
+  BF state;
   char p1[3];
   P *owner;
   char p8[8];
   P *target;
   u32 target_uid;
-  f32 x18;
-  f32 x1c;
+  f32 radius;
+  f32 height;
   char p20[0x34 - 0x20];
-  f32 x34;
-  f32 x38;
-  f32 x3c;
-  f32 x40;
-  f32 x44;
-  f32 x48;
-  f32 x4c;
-  f32 x50;
-  f32 x54;
-  BF x58;
+  f32 speed_x;
+  f32 speed_z;
+  f32 accel_x;
+  f32 accel_z;
+  f32 angle;
+  f32 turn;          /* a second */
+  f32 turned;
+  f32 time_left;     /* to the next change of course */
+  f32 max_speed;
+  BF flags;          /* a up in the air, b thrown back by a hit */
 } O;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -190,58 +190,58 @@ void Act64_Levitate_Update(O *o)
   V4 *pd = &d;
   P *e;
   f32 t, a, s, c, k, x, y, z, rx, rz, vx, vy, vz, wx, wy, wz, l, inv, nx, nz, sq, mx, my, mz;
-  if (!valid(o) && o->x58.b)
+  if (!valid(o) && o->flags.b)
   {
-    o->x58.b = 0;
-    o->x50 = -1.0f;
+    o->flags.b = 0;
+    o->time_left = -1.0f;
   }
   pos.x = o->owner->pos.x;
   pos.y = o->owner->pos.y;
   pos.z = o->owner->pos.z;
   pos.w = o->owner->pos.w;
-  if (pos.y >= o->owner->x1fc - 1.0f && pos.y > o->owner->ground &&
+  if (pos.y >= o->owner->spawn_y - 1.0f && pos.y > o->owner->ground &&
       (pos.y < 2.5f + o->owner->ground || (o->target != 0 && pos.y < 2.5f + o->target->ground)))
   {
-    o->x18 = 0.4f;
-    if (0.4f < o->x1c)
-      o->x1c = 0.4f;
-    o->x58.a = isSwim(o->owner);
+    o->radius = 0.4f;
+    if (0.4f < o->height)
+      o->height = 0.4f;
+    o->flags.a = isSwim(o->owner);
   }
   else
   {
-    o->x58.a = 0;
+    o->flags.a = 0;
   }
-  if (o->x58.a)
+  if (o->flags.a)
   {
-    if (o->x58.b)
+    if (o->flags.b)
     {
-      o->x4c = 0.0f;
+      o->turned = 0.0f;
       Act64_Levitate_pick_turn_rate(o);
     }
-    if (o->x50 > 0.0f)
+    if (o->time_left > 0.0f)
     {
-      o->x50 = o->x50 - D_80360434[1];
+      o->time_left = o->time_left - D_80360434[1];
     }
     else
     {
-      o->x50 = 2.0f + 2.0f * Rng_float(&sda_m6630);
+      o->time_left = 2.0f + 2.0f * Rng_float(&sda_m6630);
       Act64_Levitate_pick_turn_rate(o);
-      o->x54 = 1.0f + Rng_float(&sda_m6630);
-      o->x4c = 0.0f;
-      if (o->x58.b)
+      o->max_speed = 1.0f + Rng_float(&sda_m6630);
+      o->turned = 0.0f;
+      if (o->flags.b)
       {
-        o->x58.b = 0;
+        o->flags.b = 0;
         o->owner->state30c.b = 0;
         o->owner->state30c.h = 1;
       }
     }
-    t = o->x48 * D_80360434[1];
-    o->x4c += fabsf_ptr(&t);
-    if (!o->x58.b && o->x4c > 1.5707964f)
-      o->x48 = 0.0f;
-    a = o->x48 * D_80360434[1] + o->x44;
-    o->x44 = a - 6.2831855f * (float)rndi(a / 6.2831855f);
-    if (o->x58.b)
+    t = o->turn * D_80360434[1];
+    o->turned += fabsf_ptr(&t);
+    if (!o->flags.b && o->turned > 1.5707964f)
+      o->turn = 0.0f;
+    a = o->turn * D_80360434[1] + o->angle;
+    o->angle = a - 6.2831855f * (float)rndi(a / 6.2831855f);
+    if (o->flags.b)
     {
       x = 0.0f;
       y = 0.0f;
@@ -253,7 +253,7 @@ void Act64_Levitate_Update(O *o)
       z = 1.0f;
       y = 0.0f;
     }
-    a = o->x44;
+    a = o->angle;
     s = cos(a);
     c = sin(a);
     k = sda_m7d50;
@@ -262,24 +262,24 @@ void Act64_Levitate_Update(O *o)
     rx *= k;
     y *= k;
     rz *= k;
-    vx = o->x3c;
-    vz = o->x40;
+    vx = o->accel_x;
+    vz = o->accel_z;
     vx += rx;
     vz += rz;
     vy = 0.0f;
-    wx = o->x34;
+    wx = o->speed_x;
     wy = 0.0f;
     vy += y;
-    wz = o->x38;
+    wz = o->speed_z;
     sq = vx * vx + vy * vy + vz * vz;
-    if (My_sqrtf(sq) > 0.25f * o->x54)
+    if (My_sqrtf(sq) > 0.25f * o->max_speed)
     {
       Sq(&sq);
       inv = 1.0f / sq;
       vx *= inv;
       vy *= inv;
       vz *= inv;
-      k = 0.25f * o->x54;
+      k = 0.25f * o->max_speed;
       vx *= k;
       vy *= k;
       vz *= k;
@@ -288,15 +288,15 @@ void Act64_Levitate_Update(O *o)
     wy += vy;
     wz += vz;
     l = My_sqrtf(wx * wx + wy * wy + wz * wz);
-    if (l > o->x54)
+    if (l > o->max_speed)
     {
-      if (l > 4.0f * o->x54)
+      if (l > 4.0f * o->max_speed)
       {
         wx *= sda_m7d4c;
         wy *= sda_m7d4c;
         wz *= sda_m7d4c;
       }
-      else if (l > 2.0f * o->x54)
+      else if (l > 2.0f * o->max_speed)
       {
         wx *= sda_m7d48;
         wy *= sda_m7d48;
@@ -315,7 +315,7 @@ void Act64_Levitate_Update(O *o)
     pos.x += mx;
     pos.y += my;
     pos.z += mz;
-    if (!o->x58.b)
+    if (!o->flags.b)
       Act64_Levitate_push_from_others(o, &pos);
     e = o->owner;
     inv = D_80360434[1];
@@ -328,31 +328,31 @@ void Act64_Levitate_Update(O *o)
     }
     nx = pd->x * inv;
     nz = pd->z * inv;
-    o->x3c = nx - o->x34;
-    o->x40 = nz - o->x38;
-    o->x34 = nx;
-    o->x38 = nz;
+    o->accel_x = nx - o->speed_x;
+    o->accel_z = nz - o->speed_z;
+    o->speed_x = nx;
+    o->speed_z = nz;
   }
-  hover_height__9HoverBaseFiPvii(o, 1, &pos, o->x58.b, 0);
-  if (o->x58.b)
+  hover_height__9HoverBaseFiPvii(o, 1, &pos, o->flags.b, 0);
+  if (o->flags.b)
   {
-    o->x0.c = 0;
-    o->x0.b = 0;
+    o->state.c = 0;
+    o->state.b = 0;
   }
-  else if (o->x58.a)
+  else if (o->flags.a)
   {
-    o->x0.c = 1;
-    o->x0.b = 1;
+    o->state.c = 1;
+    o->state.b = 1;
   }
   else
   {
-    o->x0.c = 0;
-    o->x0.b = 0;
+    o->state.c = 0;
+    o->state.b = 0;
   }
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(P, AT(P, uid, Shared_Character, uid) && AT(P, pos, Shared_Character, pos) && AT(P, anim_id, Shared_Character, anim.clip_id) &&
-    AT(P, x1fc, Shared_Character, spawn_pos.y) && AT(P, ground, Shared_Character, ground_y) && AT(P, state30c, Shared_Character, state30c));
-SAME_LAYOUT(O, AT(O, x0, Shared_ActivityData, flags) && AT(O, owner, Shared_ActivityData, owner));
+    AT(P, spawn_y, Shared_Character, spawn_pos.y) && AT(P, ground, Shared_Character, ground_y) && AT(P, state30c, Shared_Character, state30c));
+SAME_LAYOUT(O, AT(O, state, Shared_ActivityData, flags) && AT(O, owner, Shared_ActivityData, owner));

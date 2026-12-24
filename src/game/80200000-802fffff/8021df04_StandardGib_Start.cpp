@@ -22,32 +22,34 @@ u8 r, g, b;
 };
 struct Skeleton {
 char p0[4];
-int x4;
+int bone_count;
 char p8[0x624 - 8];
-u8 x624[0x24];
+u8 bone_map[0x24];
 };
-struct E {
+/* bone matrix; only its translation is used here */
+struct Bone {
 char p0[0xc];
-float xc;
+float x;
 char p10[0xc];
-float x1c;
+float y;
 char p20[0xc];
-float x2c;
+float z;
 char p30[0x10];
 };
 struct N8 {
 u32 a, b;
 };
+/* Names: StandardGib_Update 8021db20 and StandardGibPiece_Init 8021dc70 */
 struct Part {
-N8 x0;
+N8 model;
 char p8[0x7c - 8];
 };
 struct O {
 char p0[4];
-float x4;
-float x8;
-float xc;
-Part *x10;
+float delay;
+float left;
+float life;
+Part *piece;
 };
 struct BN {
 int bone;
@@ -107,8 +109,8 @@ static inline u8 cur3(Skeleton *s, int v) {
     if (s == 0) return 0;
     c = v;
     idx = c;
-    if (c < 0x23) idx = s->x624[c];
-    if (idx >= s->x4) idx = s->x624[0];
+    if (c < 0x23) idx = s->bone_map[c];
+    if (idx >= s->bone_count) idx = s->bone_map[0];
     return idx;
 }
 static inline void set4(V4 *v, float x, float y, float z, float w) {
@@ -137,11 +139,11 @@ static inline void hit(const Character *p, int id, V4 *v, V3 *e, float k, int n)
     set3((V3 *)v, e->x * k, e->y * k, e->z * k);
     if (Effects_IsNearCamera(sda_m69c0, &p->pos)) SpriteEffectsManager_StartBloodgushGib(sda_m6a54, p, id, (V3 *)v, n, c);
 }
-static inline E *bone(const Character *p, int i) { return &((E *const)p->anim.bone_matrices)[i]; }
+static inline Bone *bone(const Character *p, int i) { return &((Bone *const)p->anim.bone_matrices)[i]; }
 static inline void stepTo(V3 *d, const V3 *a, const V3 *b, float k, float &x, float &y, float &z) { sub3(d, a, b); z = d->z * k; y = d->y * k; x = d->x * k; }
 static inline int slotAt(u32 i) { return D_803e03f4[i].bone; }
-static inline const V3 *at(V3 *v, const E *e) { set3(v, e->xc, e->x1c, e->x2c); return v; }
-static inline const V3 *at4(V4 *v, const E *e, float w) { set4(v, e->xc, e->x1c, e->x2c, w); return (V3 *)v; }
+static inline const V3 *at(V3 *v, const Bone *e) { set3(v, e->x, e->y, e->z); return v; }
+static inline const V3 *at4(V4 *v, const Bone *e, float w) { set4(v, e->x, e->y, e->z, w); return (V3 *)v; }
 extern "C" void StandardGib_Start(O *o, const Character *p, float t) {
     u8 gm;
     int *lst;
@@ -166,8 +168,8 @@ extern "C" void StandardGib_Start(O *o, const Character *p, float t) {
     float w, w2, w3;   /* ORIGINAL READS UNSET VALUE: never written, copied to pos.w / d[3] / pos2.w (DOL lfs 0x8021e0b8, 0x8021e270, 0x8021e554; fix for PC port) */
     float yhi;
     float xhi;
-    E *mt;
-    E *e0;
+    Bone *mt;
+    Bone *e0;
     u32 fl;
     V4 pos;
     V4 vel;
@@ -177,10 +179,10 @@ extern "C" void StandardGib_Start(O *o, const Character *p, float t) {
     V4 bp;
     V4 v2;
     float d[4];
-    o->x8 = 0.0f;
+    o->left = 0.0f;
     fl = (p->kind_flags & 8) >> 3;
-    mt = ((E *const)p->anim.bone_matrices);
-    o->x4 = 0.0666666030883789f;
+    mt = ((Bone *const)p->anim.bone_matrices);
+    o->delay = 0.0666666030883789f;
     e0 = &mt[(s8)cur3(p->anim.skeleton, 4)];
     xlo = -1.5f * t;
     ylo = 2.0f * t;
@@ -190,12 +192,12 @@ extern "C" void StandardGib_Start(O *o, const Character *p, float t) {
     dy = yhi - ylo;
     rm = fl ? 0 : 0xff;
     gm = fl ? 0xff : 0;
-    cx = e0->xc;
-    cy = e0->x1c;
-    cz = e0->x2c;
+    cx = e0->x;
+    cy = e0->y;
+    cz = e0->z;
     for (i = 0, cnt = 0; (lst = D_803399d4[i]) != 0; i++) {
         for (j = 0; lst[j + 1] != -1; j++) {
-            E *a;
+            Bone *a;
             n = 3;
             a = bone(p, lst[j]);
             stepTo((V3 *)&d0, at((V3 *)&bp, bone(p, id = lst[j + 1])), at4(&pos, a, w), 1.0f / sda_m7c80, sx, sy, sz);
@@ -214,7 +216,7 @@ extern "C" void StandardGib_Start(O *o, const Character *p, float t) {
                 C4 col = {0, 0, 0, 0x80};
                 col.r = v & rm;
                 col.g = v & gm;
-                StandardGibPiece_Init(&o->x10[cnt], &pos, (V3 *)&vel, &col, sc, (3.1415927f + 3.1415927f) * Rng_float(&sda_m6630) + -3.1415927f);
+                StandardGibPiece_Init(&o->piece[cnt], &pos, (V3 *)&vel, &col, sc, (3.1415927f + 3.1415927f) * Rng_float(&sda_m6630) + -3.1415927f);
                 if ((j & 1) && k == n - 1) {
                     u8 same = 0;
                     if (pos.x == cx && pos.y == cy && pos.z == cz) same = 1;
@@ -240,20 +242,20 @@ extern "C" void StandardGib_Start(O *o, const Character *p, float t) {
         lsb = p->anim.skeleton;
         for (int i = 0; i < 12; i++) {
             float sc2;
-            E *e;
-            o->x10[cnt].x0 = *Table_get_word(D_80359ce0 + 0x18, D_803e03f4[i].name);
-            e = &((E *const)p->anim.bone_matrices)[(s8)cur3(lsb, slotAt(i))];
-            set4(&pos2, e->xc, e->x1c, e->x2c, w3);
+            Bone *e;
+            o->piece[cnt].model = *Table_get_word(D_80359ce0 + 0x18, D_803e03f4[i].name);
+            e = &((Bone *const)p->anim.bone_matrices)[(s8)cur3(lsb, slotAt(i))];
+            set4(&pos2, e->x, e->y, e->z, w3);
             sc2 = (1.2f - 1.0f) * Rng_float(&sda_m6630) + 1.0f;
             set3((V3 *)&vel2, dx * Rng_float(&sda_m6630) + xlo, dy * Rng_float(&sda_m6630) + ylo, dx * Rng_float(&sda_m6630) + xlo);
             if (i == 0) vel2.y *= 1.4f;
-            StandardGibPiece_Init(&o->x10[cnt], &pos2, (V3 *)&vel2, &col2, sc2, (3.1415927f + 3.1415927f) * Rng_float(&sda_m6630) + -3.1415927f);
+            StandardGibPiece_Init(&o->piece[cnt], &pos2, (V3 *)&vel2, &col2, sc2, (3.1415927f + 3.1415927f) * Rng_float(&sda_m6630) + -3.1415927f);
             cnt++;
         }
     }
     {
         float s3 = (1.2f - 1.0f) * Rng_float(&sda_m6630) + 1.0f;
-        o->x8 = s3;
-        o->xc = s3;
+        o->left = s3;
+        o->life = s3;
     }
 }

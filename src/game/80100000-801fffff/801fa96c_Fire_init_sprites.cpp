@@ -7,43 +7,45 @@
    table offset as displacement (add r6, r30, r29 / stw 0x54(r6) at 0x801fa9b4 / 0x801fa9d8). */
 typedef unsigned short u16; typedef unsigned int u32;
 struct Rec { int x0, x4, x8; int xc; };
-struct Item { Rec *x0; short x4; u16 x6; };
-struct Bank { char p[0x18]; Item *x18; char p1c[4]; };
-struct B { char p[8]; Bank *x8; };
-struct D { char p[0x14]; u16 x14; char p16[0x30 - 0x16]; u16 x30; char p32[0x4c - 0x32]; u16 x4c; };
+struct Item { Rec *records; short x4; u16 slot; };
+struct Bank { char p[0x18]; Item *items; char p1c[4]; };
+struct B { char p[8]; Bank *pages; };
+/* Names: key as in SpriteStore_AllocSprite 8019a390, items as in its page, the tables as in Fire_update 801fafcc */
+struct Sheet { char p[0x14]; u16 key; char p16[6]; };
+struct D { Sheet b, animated, a; };
 struct E28 { Item *h; char p[0x24]; };
 struct E2c { Item *h; char p[0x28]; };
 struct Tab28 { E28 s[8]; E28 &at(int i) { return s[i]; } };
 struct Tab2c { E2c s[8]; E2c &at(int i) { return s[i]; } };
-struct O { char p[0x2c]; int x2c; char p30[0x10]; D *x40; B *x44; char p48[0xc]; Tab28 a54; Tab2c a194; Tab28 a2f4; };
+struct O { char p[0x2c]; int index; char p30[0x10]; D *sheets; B *sprites; char p48[0xc]; Tab28 table_b; Tab2c table_animated; Tab28 table_a; };
 extern "C" u32 SpriteStore_AllocSprite(B *, u16);
-static inline Item *find(B *b, u32 ref) { return &b->x8[ref >> 16].x18[ref & 0xffff]; }
-static inline void invalidate(Item *t) { t->x0[t->x6].xc = -1; }
+static inline Item *find(B *b, u32 ref) { return &b->pages[ref >> 16].items[ref & 0xffff]; }
+static inline void invalidate(Item *t) { t->records[t->slot].xc = -1; }
 extern "C" void Init__4CellFiP11SpriteStoreP13Elem_800bc6a8(O *o, int a, B *b, D *d) {
     u16 id;
     int i;
-    o->x2c = a;
-    o->x40 = d;
-    o->x44 = b;
-    id = o->x40->x14;
+    o->index = a;
+    o->sheets = d;
+    o->sprites = b;
+    id = o->sheets->b.key;
     for (i = 0; i < 8; i++) {
-        u32 r = SpriteStore_AllocSprite(o->x44, id);
-        E28 &e = o->a54.at(i);
-        e.h = find(o->x44, r);
+        u32 r = SpriteStore_AllocSprite(o->sprites, id);
+        E28 &e = o->table_b.at(i);
+        e.h = find(o->sprites, r);
         invalidate(e.h);
     }
-    id = o->x40->x30;
+    id = o->sheets->animated.key;
     for (i = 0; i < 8; i++) {
-        u32 r = SpriteStore_AllocSprite(o->x44, id);
-        E2c &e = o->a194.at(i);
-        e.h = find(o->x44, r);
+        u32 r = SpriteStore_AllocSprite(o->sprites, id);
+        E2c &e = o->table_animated.at(i);
+        e.h = find(o->sprites, r);
         invalidate(e.h);
     }
-    id = o->x40->x4c;
+    id = o->sheets->a.key;
     for (i = 0; i < 8; i++) {
-        u32 r = SpriteStore_AllocSprite(o->x44, id);
-        E28 &e = o->a2f4.at(i);
-        e.h = find(o->x44, r);
+        u32 r = SpriteStore_AllocSprite(o->sprites, id);
+        E28 &e = o->table_a.at(i);
+        e.h = find(o->sprites, r);
         invalidate(e.h);
     }
 }

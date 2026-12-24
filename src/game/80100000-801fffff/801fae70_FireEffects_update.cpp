@@ -26,21 +26,21 @@ struct Part28 { char p0[4]; Handle *h; char p8[0x20]; };
 struct Part2c { char p0[4]; Handle *h; char p8[0x24]; };
 struct Emitter {
     char p0[0x34];
-    int x34, x38, x3c;
+    int count_b, count_animated, count_a;
     char p40[0x10];
-    Arr<Part28, 8> a50;
-    Arr<Part2c, 8> a190;
-    Arr<Part28, 8> a2f0;
+    Arr<Part28, 8> table_b;
+    Arr<Part2c, 8> table_animated;
+    Arr<Part28, 8> table_a;
     void *x430;
     void release()
     {
         int i;
-        for (i = 0; i < 8; i++) a50[i].h->tag() = -1;
-        for (i = 0; i < 8; i++) a190[i].h->tag() = -1;
-        for (i = 0; i < 8; i++) a2f0[i].h->tag() = -1;
-        x3c = 0;
-        x38 = 0;
-        x34 = 0;
+        for (i = 0; i < 8; i++) table_b[i].h->tag() = -1;
+        for (i = 0; i < 8; i++) table_animated[i].h->tag() = -1;
+        for (i = 0; i < 8; i++) table_a[i].h->tag() = -1;
+        count_a = 0;
+        count_animated = 0;
+        count_b = 0;
     }
 };
 struct List { char p0[8]; int n; char pc[4]; Emitter **e; };

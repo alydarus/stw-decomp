@@ -7,7 +7,7 @@
    n is converted to unsigned (__cvt_fp2unsigned here, the 64-bit truncation helper 0x1b8ac4 on Xbox), t = n ? x/n : 1 with
    unsigned-to-float conversions on both builds. Rounding of the u32 at +0x2c uses rndi from include/game/inl_shared.h.
    V4 w is never set: operator+ 0x1ad720 writes three lanes, and the copies 0x1ad6f0 and 0x1446a0 move four, so the key copy
-   reads it unset on both builds (operator= copies four lanes, as the final x38 = x6c shows).
+   reads it unset on both builds (operator= copies four lanes, as the final current = target shows).
    SceneLightingState_Apply never reads its first argument (its exact source names it int u); the DOL passes o there (mr r3, r30), so it is
    declared as O802052c0 *. On Xbox there is no such call: 0x1447a0 itself calls 0x47f00 (= Lighting_SetSceneLights) on a global.
    EntityManager is opaque here, as in TargetModule_find_target_near_hero; EntityManager_trigger at 0x80066f40. D_804792c0 is unsigned (cmplwi).
@@ -25,25 +25,26 @@ struct V4_802052c0 {
     V4_802052c0 operator+(const V4_802052c0 &o) const { return V4_802052c0(x + o.x, y + o.y, z + o.z); }
 };
 static inline V4_802052c0 operator*(const V4_802052c0 &v, f32 f) { return V4_802052c0(v.x * f, v.y * f, v.z * f); }
+/* Names: the parameters as in SceneLightingState_GetCurrent 80205afc, from the texts of the debug menu */
 struct C3_802052c0 { u8 b0, b1, b2; };
 struct C4_802052c0 { u8 b0, b1, b2, b3; };
 struct I_802052c0 {
-    V4_802052c0 x0;
-    V4_802052c0 x10;
-    C3_802052c0 x20;
-    C3_802052c0 x23;
-    C4_802052c0 x26;
-    u32 x2c;
-    C4_802052c0 x30;
+    V4_802052c0 sun_pos;
+    V4_802052c0 sun_target;
+    C3_802052c0 sun_colour;
+    C3_802052c0 ambient;
+    C4_802052c0 shadow;
+    u32 fog;
+    C4_802052c0 fog_colour;
 };
 struct O802052c0 {
     char pad0[0x38];
-    I_802052c0 x38;
-    I_802052c0 x6c;
-    u8 xa0;
-    f32 xa4;
-    u32 xa8;
-    int xac;
+    I_802052c0 current;
+    I_802052c0 target;
+    u8 blending;
+    f32 seconds;
+    u32 frame;
+    int trigger;    /* entity to trigger at the end */
 };
 struct EntityManager;
 
@@ -77,26 +78,26 @@ static inline C4_802052c0 lerp(const C4_802052c0 &a, const C4_802052c0 &b, f32 t
 }
 
 extern "C" void SceneLightingState_Update(O802052c0 *o) {
-    if (o->xa0) {
-        u32 n = D_80477c80 * o->xa4;
+    if (o->blending) {
+        u32 n = D_80477c80 * o->seconds;
         f32 t;
         I_802052c0 k;
         if (n == 0) t = 1.0f;
-        else t = (f32)o->xa8 / (f32)n;
-        k.x0 = lerp(o->x38.x0, o->x6c.x0, t);
-        k.x10 = lerp(o->x38.x10, o->x6c.x10, t);
-        k.x20 = lerp(o->x38.x20, o->x6c.x20, t);
-        k.x23 = lerp(o->x38.x23, o->x6c.x23, t);
-        k.x26 = lerp(o->x38.x26, o->x6c.x26, t);
-        k.x2c = o->x38.x2c + rndi(t * ((f32)o->x6c.x2c - (f32)o->x38.x2c));
-        k.x30 = lerp(o->x38.x30, o->x6c.x30, t);
+        else t = (f32)o->frame / (f32)n;
+        k.sun_pos = lerp(o->current.sun_pos, o->target.sun_pos, t);
+        k.sun_target = lerp(o->current.sun_target, o->target.sun_target, t);
+        k.sun_colour = lerp(o->current.sun_colour, o->target.sun_colour, t);
+        k.ambient = lerp(o->current.ambient, o->target.ambient, t);
+        k.shadow = lerp(o->current.shadow, o->target.shadow, t);
+        k.fog = o->current.fog + rndi(t * ((f32)o->target.fog - (f32)o->current.fog));
+        k.fog_colour = lerp(o->current.fog_colour, o->target.fog_colour, t);
         SceneLightingState_Apply(o, &k);
-        if (k.x2c != o->x38.x2c && D_804792c0 != 0) SpriteEffectsManager_UpdateSampleAndTorchFade(D_8047922c);
-        o->xa8++;
-        if (o->xa8 > n) {
-            o->x38 = o->x6c;
-            o->xa0 = 0;
-            EntityManager_trigger(&D_8035b330, o->xac, 0);
+        if (k.fog != o->current.fog && D_804792c0 != 0) SpriteEffectsManager_UpdateSampleAndTorchFade(D_8047922c);
+        o->frame++;
+        if (o->frame > n) {
+            o->current = o->target;
+            o->blending = 0;
+            EntityManager_trigger(&D_8035b330, o->trigger, 0);
         }
     }
 }
