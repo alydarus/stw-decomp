@@ -265,9 +265,9 @@ extern "C" void Start__20Activity_ImpactInAirFPC2V4P9CharacterPC2V4iii(Act_800ae
     if (vel) {
         v = *vel;
         if (v.z >= 10.0f) {
-            if (!a->fx.obj)
+            if (!a->fx.def)
                 fn_801806ac(&a->fx, SoundTables_PickCharacterSound(a->owner, 0x12));
-            if (!a->fx.valid() && a->fx.obj)
+            if (!a->fx.valid() && a->fx.def)
                 FxHandle_play(&a->fx, &a->owner->pos);
         }
     } else {

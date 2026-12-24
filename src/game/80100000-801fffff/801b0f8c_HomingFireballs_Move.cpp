@@ -10,6 +10,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
+#include "include/sound.h"
 struct M {
     float m[4][4];
     M() {}
@@ -27,7 +28,7 @@ struct Projectile {
     char p34[0x44 - 0x34];
     Character *unit;
     char p48[4];
-    struct { u32 id; u32 handle; char p8[8]; } sound;
+    FxHandle sound;
 };
 struct Sprite { char p[8]; M m; };
 struct Emitter {
@@ -47,7 +48,7 @@ extern f32 D_804782E0[];
 extern M D_803c76ac;
 extern s8 sda_m6940;
 extern f32 sda_m6944;
-void FxHandle_update(void *, Projectile *);
+void FxHandle_update(FxHandle *, Projectile *);
 void ProjectileEmitter_UpdateCollisions(Emitter *, int);
 }
 static inline void SqrtIn(f32 &x)
@@ -158,7 +159,7 @@ extern "C" void HomingFireballs_Move(Emitter *o) {
         m.m[2][3] += p->pos.z;
         o->sprites[o->used].m = m;
         o->used++;
-        if (p->sound.handle) FxHandle_update(&p->sound, p);
+        if (p->sound.def) FxHandle_update(&p->sound, p);
     }
     ProjectileEmitter_UpdateCollisions(o, 1);
 }

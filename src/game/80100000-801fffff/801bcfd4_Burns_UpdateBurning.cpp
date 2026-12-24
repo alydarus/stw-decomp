@@ -21,16 +21,10 @@ struct T_801bcfd4_4;
 /* E+0x1a: the high nibble is a counter. */
 struct Bits1a { u8 count : 4, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 
-
 /* C+0x24c, 0xa8 bytes; callees 8001f000, 800217fc, 80021794 take its address */
 
-
 /* E+0x20, read by 8018072c at +0, +4, +8, +0xc */
-struct H {
-    unsigned x0;
-    void *x4;
-    char x8[8];
-};
+#include "include/sound.h"
 
 /* 0x30-byte entries copied by 801bd728 */
 struct E {
@@ -41,7 +35,7 @@ struct E {
     unsigned short screamIn;
     Bits1a flags;
     int over;
-    H flame;
+    FxHandle flame;
 };
 
 /* 170 entries fill 0x1fe0; 801bd728 reads the signed count at +0x1fe0 */
@@ -76,7 +70,7 @@ void Activities_StartDodge(ActivityData *, int, void *, int, int);
 void Activities_StartExplosiveDeath(ActivityData *, void *, int, int);
 void Activities_StartBurningRun(ActivityData *, void *);
 void Character_TakeBurnDamage(Character *, short, T_801bcfd4_4 *, unsigned char);
-void FxHandle_update(H *, const Vec4 *);
+void FxHandle_update(FxHandle *, const Vec4 *);
 }
 
 extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
@@ -156,7 +150,7 @@ extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
         }
     }
 
-    if (e->flame.x4) {
+    if (e->flame.def) {
         FxHandle_update(&e->flame, &(*(Vec4 *)&e->a->pos));
     }
     return 1;

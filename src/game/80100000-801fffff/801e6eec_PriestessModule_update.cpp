@@ -14,18 +14,18 @@ extern char D_8035b330[];
 extern "C" void PriestessModule_update(PriestessIdleModule *m) {
     if (MsgRing_Pump(m->base.manager, 6)) PriestessModule_read_notes(m);
     PriestessModule_update_priority(m);
-    if (m->sound.obj) FxHandle_update(&m->sound, &m->base.host->pos.x);
+    if (m->sound.def) FxHandle_update(&m->sound, &m->base.host->pos.x);
     Character *host = m->base.host;
     if (host->state30c.b0 || host->activity.data.id == 0x39) {
         if (!m->flags.b0) {
             m->grab_chance = 0.3333f;
             m->flags.b0 = 1;
-            if (m->sound.obj) FxHandle_play(&m->sound, &m->base.host->pos.x);
+            if (m->sound.def) FxHandle_play(&m->sound, &m->base.host->pos.x);
         } else if (m->hit_count >= host->health.stats->mullered_block_count) {
             m->charge.gauge = m->charge.full;
         }
     } else if (m->charge.gauge >= m->charge.full) {
-        if (m->sound.obj) FxHandle_stop(&m->sound);
+        if (m->sound.def) FxHandle_stop(&m->sound);
         m->flags.b0 = 0;
         m->hit_count = 0;
     }

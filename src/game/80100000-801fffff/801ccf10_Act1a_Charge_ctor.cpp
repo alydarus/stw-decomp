@@ -25,17 +25,17 @@ static inline void Play(Character *o, int anim, float start_t, int ahead) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 struct B8i { bool b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Hd { int a; int b; Bits8 c; char p[3]; int d; };
+#include "include/sound.h"
 extern "C" V4 D_803ca9c4;
 extern "C" char D_803af484[];
 extern "C" int sda_m6630;
 extern "C" void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern "C" void *SoundTables_PickCharacterSound(Character *, int);
-extern "C" void fn_801806ac(Hd *, void *);
-extern "C" void FxHandle_play(Hd *, V4 *);
+extern "C" void fn_801806ac(FxHandle *, void *);
+extern "C" void FxHandle_play(FxHandle *, V4 *);
 extern "C" float Rng_float(int *);
 struct Act1a_Charge : Activity {
-    V4 x10; Character *x20; int x24; Hd x28; int x38; float x3c; float x40; int x44; B8i x48;
+    V4 x10; Character *x20; int x24; FxHandle trail_sound; int x38; float x3c; float x40; int x44; B8i x48;
     Act1a_Charge(Character *o, Character *t, const Vec4 *v);
     void init_turn_rate();
     virtual void d0();
@@ -44,10 +44,10 @@ static inline bool notb(B8i *b) { return !b->b0; }
 Act1a_Charge::Act1a_Charge(Character *o, Character *t, const Vec4 *v) : Activity(o, 0x1a) {
     bool k;
     x20 = 0;
-    x28.a = 0;
-    x28.b = 0;
-    x28.c.b0 = 0;
-    x28.d = 0;
+    trail_sound.sample = 0;
+    trail_sound.def = 0;
+    trail_sound.active = 0;
+    trail_sound.channel = 0;
     x20 = t;
     if (t) {
         x24 = t->uid;
@@ -58,8 +58,8 @@ Act1a_Charge::Act1a_Charge(Character *o, Character *t, const Vec4 *v) : Activity
     {
         void *r = SoundTables_PickCharacterSound(o, 0x30);
         if (r) {
-            fn_801806ac(&x28, r);
-            FxHandle_play(&x28, &o->pos);
+            fn_801806ac(&trail_sound, r);
+            FxHandle_play(&trail_sound, &o->pos);
         }
     }
     x48.b1 = 0;

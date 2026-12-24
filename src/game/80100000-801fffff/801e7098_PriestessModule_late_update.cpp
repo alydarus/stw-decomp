@@ -21,7 +21,7 @@ extern "C" void PriestessModule_late_update(PriestessIdleModule *m) {
         Activities_StartLevitate_v1(&m->base.host->activity.data, m->base.target, m->home_pos, 0);
     }
     if (m->charge.time > m->charge.delay) {
-        if (m->charge_sound.obj && !m->charge_sound.valid()) FxHandle_play(&m->charge_sound, &m->base.host->pos.x);
+        if (m->charge_sound.def && !m->charge_sound.valid()) FxHandle_play(&m->charge_sound, &m->base.host->pos.x);
         FxHandle_update(&m->charge_sound, &m->base.host->pos.x);
     } else {
         rel(&m->charge_sound);

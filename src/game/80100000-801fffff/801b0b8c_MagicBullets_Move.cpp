@@ -15,7 +15,8 @@ struct M {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct P { float x, y, z, w, vel_x, vel_y, vel_z, vel_w; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; char p40[0x4c - 0x40]; char sound[4]; unsigned int sound_range; };
+#include "include/sound.h"
+struct P { float x, y, z, w, vel_x, vel_y, vel_z, vel_w; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; char p40[0x4c - 0x40]; FxHandle sound; };
 struct E { char p[8]; M m; };
 struct O { char p[8]; int used; E *sprites; char p10[8]; P *list; char p1c[0xc]; float gravity; };
 struct DT { float now, step; char p8[8]; };
@@ -23,7 +24,7 @@ extern DT D_80360434;
 extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
-void FxHandle_update(char *, P *);
+void FxHandle_update(FxHandle *, P *);
 void ProjectileEmitter_UpdateCollisions(O *, int);
 double asin(double);
 double cos(double);
@@ -119,7 +120,7 @@ extern "C" void MagicBullets_Move(O *o) {
         }
         o->sprites[o->used].m = m;
         o->used++;
-        if (p->sound_range) FxHandle_update(p->sound, p);
+        if (p->sound.def) FxHandle_update(&p->sound, p);
     }
     ProjectileEmitter_UpdateCollisions(o, 1);
 }

@@ -12,7 +12,7 @@ struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
 struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
 struct Character;
 struct Impact { virtual void v0(); };
-struct FxHandle { int x0; void *effect; };
+#include "include/sound.h"
 extern "C" char D_803AF484[];
 extern "C" Character *sda13_m7708;    /* the player's character */
 extern "C" void *SoundEvents_PickSound(void *, int);
