@@ -15,6 +15,6 @@ typedef struct {
 
 extern E8005ad7c D_80351ca8[][57];
 
-u16 battle_damage_table_impact(int a, int b) {
+int battle_damage_table_impact(int a, int b) {
     return D_80351ca8[a][b - 49].x2;
 }

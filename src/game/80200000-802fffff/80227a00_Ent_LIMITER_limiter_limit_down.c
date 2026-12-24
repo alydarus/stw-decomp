@@ -8,7 +8,7 @@ typedef struct S80227a00 {
     u8 active;
 } S80227a00;
 extern char D_8038CA98[];
-void *AllianceGroups_SetLimit(void *, u8, s32);
+void *AllianceGroups_SetLimit(void *, int, s32);
 
 void Ent_LIMITER_limiter_limit_down(S80227a00 *arg0) {
     arg0->limit = (s32) (arg0->limit - 1);

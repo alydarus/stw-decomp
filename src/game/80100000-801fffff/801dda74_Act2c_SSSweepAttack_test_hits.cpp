@@ -83,7 +83,7 @@ u8 fn_80023f6c(HitList *, Character *);
 void HitList_Add(HitList *, Character *);
 float fabsf_ptr(float *);
 u8 Character_IsInHalfCircle(Character *, V4 *, V4 *, float);
-int Character_TakeMeleeHit(Character *, Character *, int);
+int Character_TakeMeleeHit(Character *, Character *, void *);
 void Act2c_SSSweepAttack_apply_hit(Act2c_SSSweepAttack *, Character *);
 int Act2c_SSSweepAttack_test_hits(Act2c_SSSweepAttack *s, int unused);
 }

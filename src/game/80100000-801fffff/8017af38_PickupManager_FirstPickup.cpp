@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 #include "match/pickup.h"
 extern "C" u8 fn_80066434(Pickup *);
-extern "C" u8 PickupManager_IsSlotFree(PickupManager *, u16);
+extern "C" u8 PickupManager_IsSlotFree(PickupManager *, int);
 extern "C" u32 PickupManager_FirstPickup(PickupManager *o) {
     for (u16 i = 0; i < o->placed_count; i++) {
         if (o->placed[i] && fn_80066434(o->placed[i]) && !o->placed[i]->attracted) return i | 0x10000;

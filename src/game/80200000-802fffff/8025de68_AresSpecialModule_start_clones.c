@@ -20,7 +20,7 @@ typedef struct {
 extern u8 sda13_m627a;
 extern struct Band *sda13_m62a8;
 void *Ares_GetClonerSpawner(struct Band *);
-void Activities_StartSpawnClones(void *, u8);
+void Activities_StartSpawnClones(void *, int);
 f32 AresSpecialModule_get_wait_time(AresSpecialModule *);
 
 void AresSpecialModule_start_clones(AresSpecialModule *control)

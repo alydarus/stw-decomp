@@ -9,19 +9,19 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
-struct Player { virtual void play(u32 id, void *pos, f32 pitch); };
+struct Player { virtual void play(Character *id, void *pos, f32 pitch); };
 struct Channel;
 struct Voice {
     Character *owner;
-    u32 sound;
+    Character *sound;
     Player *player;
     Channel *channel;
     char p10[0x18 - 0x10];
-    u32 last_sound;
+    Character *last_sound;
     char p1c;
     u8 priority;
 };
-struct Sound { u32 id; char p4[0xa - 4]; u8 users; char pb; };
+struct Sound { Character *id; char p4[0xa - 4]; u8 users; char pb; };
 struct Ent_KILLZONE {
     char p0[0x46];
     u8 base_priority;
@@ -35,10 +35,10 @@ struct Ent_KILLZONE {
     u32 sound_count;
 };
 
-extern "C" void Ent_SHOOTER_set_target(Channel *channel, u32 id, void *pos, f32 pitch);
+extern "C" void Ent_SHOOTER_set_target(Channel *channel, Character *id, void *pos, f32 pitch);
 extern "C" void Ent_SHOOTER_clear_target(Channel *channel);
 
-static inline void promote(Voice *v, u32 id, void *pos, f32 pitch, u8 base)
+static inline void promote(Voice *v, Character *id, void *pos, f32 pitch, u8 base)
 {
     u8 prio = v->priority - 1;
     v->sound = id;
@@ -57,11 +57,11 @@ static inline void promote(Voice *v, u32 id, void *pos, f32 pitch, u8 base)
     }
 }
 
-static inline Sound *find_sound(Ent_KILLZONE *m, u32 id)
+static inline Sound *find_sound(Ent_KILLZONE *m, Character *id)
 {
     u32 i;
     for (i = 0; i < m->sound_count; i++) {
-        u32 key = m->sounds[i].id;
+        Character *key = m->sounds[i].id;
         if (key == id) return &m->sounds[i];
     }
     return 0;
@@ -73,7 +73,7 @@ extern "C" void Ent_KILLZONE_release_link_target(Ent_KILLZONE *m, Voice *q, u8 k
         u32 i;
         for (i = 0; i < m->voice_count; i++) {
             Voice *v = m->voices[i];
-            u32 id = q->sound;
+            Character *id = q->sound;
             if (v->sound == id && v->priority > q->priority) {
                 f32 pitch = 0.0f;
                 if (m->range > pitch) promote(v, id, m->pos, pitch, m->base_priority);

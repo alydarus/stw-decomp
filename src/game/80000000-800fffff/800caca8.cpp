@@ -17,7 +17,7 @@ struct B { char p0[0x14]; float x14, x18; char p1c[0x40 - 0x1c]; u8 x40; char p4
 
 struct A : B { A() { x18 = 0.0f; x40 = 0; } };
 
-extern "C" void CharArray_Allocate(void *, int, int);
+extern "C" void CharArray_Allocate(void *, int, const char *);
 
 static inline void ie(E *e) { e->text_width = 200; e->text_height = 16; e->shown = 0.0f; e->target = 0.0f; e->active = 0; e->text_handle = -1; }
 

@@ -21,7 +21,7 @@ struct HydraHead {
     u8 place;
 };
 extern "C" void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *, int state);
-extern "C" void Activities_StartHydraNeckRegrow(ActivitySlot *, u8 place);
+extern "C" void Activities_StartHydraNeckRegrow(ActivitySlot *, int place);
 extern "C" void Ent_ACT_HYDRA_HEAD_start_head_regrow(HydraHead *guide) {
     if (guide->actor) {
         Ent_ACT_HYDRA_HEAD_set_state(guide, 17);

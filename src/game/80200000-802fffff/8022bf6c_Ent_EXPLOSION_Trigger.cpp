@@ -12,14 +12,14 @@ struct W {
     virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35();
     virtual V4 *pos();
 };
-struct O { char p[0x14]; V4 pos; int damage; float radius; void *type; unsigned at_entity; };
+struct O { char p[0x14]; V4 pos; int damage; float radius; int type; unsigned at_entity; };
 extern "C" char D_8035b330[];
 extern "C" char D_803a871c[];
 extern "C" char *sda_m69c0;
 extern "C" void *sda_m7538;
 extern "C" u8 Entity_is_enabled(O *);
 extern "C" W *EntityManager_get_entity_mapped(char *, int);
-extern "C" void EffectsManager_StartExplosion(char *, V4 *, void *, float);
+extern "C" void EffectsManager_StartExplosion(char *, V4 *, int, float);
 extern "C" void CameraState_ShakeAt(char *, int, V4 *);
 extern "C" void Grid_Blast(void *, V4 *, float, int, V4 *, bool, void *, int);
 extern "C" void Ent_EXPLOSION_Trigger(O *o) {

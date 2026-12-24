@@ -20,7 +20,7 @@ extern "C" char D_803af484[];
 extern "C" void Ent_ACT_HYDRA_HEAD_set_state(O *, int);
 extern "C" void SoundEvents_PlayAt(char *, int, char *);
 extern "C" Entity *EntityManager_find_by_name(D *, const char *, int);
-extern "C" void EntityManager_trigger(D *, u16, O *);
+extern "C" void EntityManager_trigger(D *, int, O *);
 extern "C" void Ent_ACT_HYDRA_HEAD_start_destruction(O *o);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fbc98
    (a pointer table of the same 18 names survived, at 0x80325728) */

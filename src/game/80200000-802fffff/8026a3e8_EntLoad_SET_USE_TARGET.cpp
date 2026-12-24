@@ -57,8 +57,8 @@ struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j; char *te
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
 extern "C" char *TextManager_FindText(char *, void *, int);
-extern "C" void TriggerArea_set_x3c_x40(void *, int, int);
-struct T { char p[0x38]; int data; char *names; };
+extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
+struct T { char p[0x38]; char *data; char *names; };
 extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     S *s = *argp;
     P d;

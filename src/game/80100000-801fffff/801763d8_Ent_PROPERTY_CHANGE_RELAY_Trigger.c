@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char D_8035B330[];
 typedef struct { char p[0x18]; unsigned n; int *tab; } O;
-extern int Entity_is_enabled(O *);
+extern unsigned char Entity_is_enabled(O *);
 extern void *EntityManager_get_entity_mapped(void *, int);
 extern void Ent_PROPERTY_CHANGE_apply(void *, int, void *);
 void Ent_PROPERTY_CHANGE_RELAY_Trigger(O *o, int a) {

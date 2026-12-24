@@ -22,14 +22,14 @@ void ActLadon_on_message_4(W *, f32);
 void ActRideLadon_set_action(W *, int, int);
 void EffectSet_start_bomb(char *, Character *, void *);
 It *EntityManager_get_entity_mapped(char *, u32);
-void EntityManager_trigger(char *, u16, void *);
+void EntityManager_trigger(char *, int, void *);
 void EffectSet_set_volley_sweep(char *, int);
 void EffectSet_start_volley(char *, Character *, void *, int);
 void ActLadon_set_flag2(W *);
 void ActRideLadon_stop_action(W *);
 void EffectSet_stop_volley(char *);
 void EffectSet_stop_bomb(char *);
-void Ent_HEALTH_MONITOR_init(It *, int, int, u16, int);
+void Ent_HEALTH_MONITOR_init(It *, int, int, int, int);
 static inline u8 Busy(O *o) {
     return o->flags.b5 || o->flags.b3 || o->flags.b4;
 }

@@ -4,9 +4,11 @@ typedef struct { char p[0x10]; unsigned char a, b, c; char q[0x20 - 0x13]; } Ent
 typedef struct { int w[6]; } S;
 extern Ent D_803c7588[6];
 extern S D_80301630;
-extern int sda_m699c, sda_m6998;
+typedef void (*CardDone)(int);
+extern CardDone sda_m699c;
+extern int sda_m6998;
 extern void GcMemoryCard_ReadHeaders(S *);
-void MemoryCard_ReadHeaders(int v) {
+void MemoryCard_ReadHeaders(CardDone v) {
     int i;
     S s;
     sda_m699c = v;

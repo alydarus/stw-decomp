@@ -141,7 +141,7 @@ void Layout__9HealthBarFv(Sl *);
 void TextManager_RemoveText(char *, int, int);
 void HealthBars_HideGauge(T *, X *);
 void Gauge_Update(T *);
-void PowerBars_Update(char *, short);
+void PowerBars_Update(char *, int);
 }
 static inline void clr(Blk *b, unsigned i) { (&b->el[b->base])[i].d = -1; }
 static inline El *Vertices(Blk *b) { return b->el; }

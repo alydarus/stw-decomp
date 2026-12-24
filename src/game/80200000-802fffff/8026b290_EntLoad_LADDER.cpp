@@ -27,7 +27,7 @@ struct Data {
     float x80, x84;
 };
 struct Ref { Data *data; char p4[0x40 - 4]; int count; };
-struct Loader { char p0[0x38]; int data; char *names; };
+struct Loader { char p0[0x38]; char *data; char *names; };
 struct Ent_LADDER {
     char p0[0xe8];
     Ent_LADDER();
@@ -38,7 +38,7 @@ void *Memory_Alloc(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 char *TextManager_FindText(void *, void *, int);
 void Ent_LADDER_init(Ent_LADDER *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, char *text);
-void TriggerArea_set_x3c_x40(Ent_LADDER *, int, int);
+void TriggerArea_set_x3c_x40(Ent_LADDER *, int, void *);
 Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref);
 }
 inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }

@@ -50,7 +50,7 @@ static inline void x19080(f32 x, f32 z, u32 *ix, u32 *iz) {
     *iz = (u32)(int)(320.0f + z) >> 4;
 }
 
-extern "C" s16 Path_FindArea(const PathBody *o, const V3 *p) {
+extern "C" int Path_FindArea(const PathBody *o, const V3 *p) {
     D_8038f4f4.x13904++;
     V4_8008c704 v(p->x, p->y - (o->height + 0.5f), p->z);
     u32 ix;

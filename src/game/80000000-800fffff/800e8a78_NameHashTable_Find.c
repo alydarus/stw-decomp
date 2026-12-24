@@ -23,7 +23,7 @@ static inline u32 hash(char *s) {
     for (j = 0; cls(s[j]); j++) { h = (h << 5) | (h >> 27); h ^= up(s[j]); }
     return h;
 }
-u16 NameHashTable_Find(T *t, char *name) {
+int NameHashTable_Find(T *t, char *name) {
     u32 h;
     int i;
     if (!name) return 0xffff;

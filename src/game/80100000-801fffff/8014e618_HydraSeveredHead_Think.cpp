@@ -18,7 +18,7 @@ struct HydraSeveredHead {
 
 struct HydraHeads;
 extern "C" void HydraHeads_OnHeadRegrown(HydraHeads *, u8);
-extern "C" void Activities_StartHydra165(ActivityData *, u8);
+extern "C" void Activities_StartHydra165(ActivityData *, int);
 extern "C" HydraHeads *HydraHeads_Get();
 
 extern "C" void HydraSeveredHead_Think(HydraSeveredHead *guide)

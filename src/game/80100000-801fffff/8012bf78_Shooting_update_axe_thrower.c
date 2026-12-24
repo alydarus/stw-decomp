@@ -15,7 +15,7 @@ extern void fn_800222e4(ActivityData *);
 extern void Activities_StartAxeThrowRelease(ActivityData *, Character *, float);
 extern float Rng_float(void *);
 extern int Rng_int(void *, int);
-u8 Shooting_update_axe_thrower(T *t, u8 flag) {
+int Shooting_update_axe_thrower(T *t, u8 flag) {
     ActivityData *s;
     Character *o;
     Character *w0 = t->target;

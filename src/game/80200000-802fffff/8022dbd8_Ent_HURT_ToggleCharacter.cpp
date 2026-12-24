@@ -14,7 +14,7 @@ struct O { char p0[0x44]; int damage; char p48[4]; int kind; char p50[0xc]; int 
 extern char D_803c8678[];
 extern "C" {
 void Light__5BurnsFP9CharactersfPv(void *, Character *, int, float, void *);
-void Burns_StartGassed(void *, Character *, int, float, void *);
+void Burns_StartGassed(void *, Character *, int, float, int);
 void Character_ApplyDamage(Character *, int, void *, int);
 void Burns_Restart(void *, Character *);
 void Character_RumbleShort(Character *);

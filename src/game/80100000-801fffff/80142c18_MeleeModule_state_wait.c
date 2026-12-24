@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/melee_module.h"
 void MeleeModule_set_state(MeleeModule *, int);
-void MeleeModule_roll_attack(MeleeModule *, void *);
+void MeleeModule_roll_attack(MeleeModule *, u8);
 
 s32 fn_80142c18(MeleeModule *m) {
     u8 go;
@@ -11,7 +11,7 @@ s32 fn_80142c18(MeleeModule *m) {
     t = m->base.target;
     if (t->flags234.b1) {
         if (m->replan_timer <= 0.0f) {
-            MeleeModule_roll_attack(m, NULL);
+            MeleeModule_roll_attack(m, 0);
         }
         MeleeModule_set_state(m, 0xB);
         goto done;

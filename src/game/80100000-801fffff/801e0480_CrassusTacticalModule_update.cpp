@@ -74,7 +74,7 @@ extern f32 sda_m7d10;
 extern "C" void CrassusTacticalModule_read_notes(CrassusTacticalModule *);
 extern "C" void Hints_SetBossSituation(void *, int);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);
-extern "C" void EntityManager_trigger(void *, unsigned short, void *);
+extern "C" void EntityManager_trigger(void *, int, void *);
 extern "C" u8 PowerState_is_rage_full(PowerState *);
 extern "C" void update__18GoalTacticalModuleFv(CrassusTacticalModule *);
 extern "C" void CombatManager_PostOctant(CombatManager *, int, int);

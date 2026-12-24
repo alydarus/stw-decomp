@@ -1,7 +1,7 @@
 /* 802777c4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CharacterFirePool_Update */
 #include "match/character_fire_effect.h"
 extern void *D_8033f70c[];    /* the styles */
-extern u8 CharacterFireEffect_Update(CharacterFireEffect *, SpriteSheet *, SpriteStore *, void *, void *, float);
+extern u8 CharacterFireEffect_Update(CharacterFireEffect *, SpriteSheet *, SpriteStore *, void *, u8, float);
 extern void PageTable_RemoveUse(PageTable *, SpriteSlot *);
 /* gives the sprites of the motes from..to-1 back */
 static inline void rel(CharacterFirePool *o, FireMote *s, int z, int m) {
@@ -19,7 +19,7 @@ static inline void rng0(CharacterFirePool *o, CharacterFireEffect *e, int b, int
     int j;
     for (j = z; j < b; j++) rel(o, &((FireMote *) e->flames)[j], z, -1);
 }
-void CharacterFirePool_Update(CharacterFirePool *o, void *q, float f) {
+void CharacterFirePool_Update(CharacterFirePool *o, u8 q, float f) {
     CharacterFireEffect *e;
     int i;
     for (i = 0; i < o->count; i++) {

@@ -82,14 +82,14 @@ extern "C" {
 void Close__10PackedFileFv(PackedFile *);
 void *Memory_Alloc(u32, char *, const char *, int, int);
 void Memory_Free(void *);
-void *Aram_AllocSound(u32);
+u32 Aram_AllocSound(u32);
 int MaxIntRef(const int *, const int *);
 int strnicmp(const char *, const char *, int);
 char *strncpy(char *, const char *, u32);
 void DCFlushRange(void *, u32);
 void Profiler_AramTransferStarted();
-void ARQPostRequest(Request *, u32, u32, u32, void *, void *, u32, void (*)(u32));
-void SPInitSoundTable(void *, void *, int);
+void ARQPostRequest(Request *, u32, u32, u32, void *, u32, u32, void (*)(u32));
+void SPInitSoundTable(void *, u32, int);
 void SoundSample_AramCallback(u32);
 void *SoundSample_Load(const char *name, int unused);
 }
@@ -149,7 +149,7 @@ void *SoundSample_Load(const char *name, int unused) {
     u32 length = soundFile.Length();
     int read = soundFile.Read(sound, length);
     DCFlushRange(sound, soundFile.Length());
-    void *place = Aram_AllocSound(size);
+    u32 place = Aram_AllocSound(size);
     sda_m620c = 0;
     Profiler_AramTransferStarted();
     Request request;

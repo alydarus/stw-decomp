@@ -52,7 +52,7 @@ void Hide__7DisplayFv(void *);
 void SoundStreams_Stop(int);
 void SoundSystem_PlayStream2D(int);
 Entity *EntityManager_find_by_name(void *, const char *, int);
-void EntityManager_trigger(void *, u16, void *);
+void EntityManager_trigger(void *, int, void *);
 }
 static inline void quit(Hints *o) {
     if (o->current) {

@@ -73,8 +73,20 @@ OSThread* __gUnkThread1 AT_ADDRESS(OS_BASE_CACHED | 0x00D8);
 int __gUnknown800030C0[2] AT_ADDRESS(OS_BASE_CACHED | 0x30C0);
 u8 __gUnknown800030E3 AT_ADDRESS(OS_BASE_CACHED | 0x30E3);
 #else
+#define __OSPhysicalMemSize (*(u32*)(OS_BASE_CACHED | 0x0028))
+#define __OSTVMode (*(volatile int*)(OS_BASE_CACHED | 0x00CC))
+#define __OSActiveThreadQueue (*(OSThreadQueue*)(OS_BASE_CACHED | 0x00DC))
+#define __OSCurrentThread (*(OSThread**)(OS_BASE_CACHED | 0x00E4))
+#define __OSSimulatedMemSize (*(u32*)(OS_BASE_CACHED | 0x00F0))
 #define __OSBusClock  (*(u32 *)(OS_BASE_CACHED | 0x00F8))
 #define __OSCoreClock (*(u32 *)(OS_BASE_CACHED | 0x00FC))
+#define __OSDeviceCode (*(volatile u16*)(OS_BASE_CACHED | 0x30E6))
+#define __OSWirelessPadFixMode (*(u16*)(OS_BASE_CACHED | 0x30E0))
+
+// unknowns
+#define __gUnkThread1 (*(OSThread**)(OS_BASE_CACHED | 0x00D8))
+#define __gUnknown800030C0 ((int*)(OS_BASE_CACHED | 0x30C0))
+#define __gUnknown800030E3 (*(u8*)(OS_BASE_CACHED | 0x30E3))
 #endif
 
 #define OS_BUS_CLOCK   __OSBusClock

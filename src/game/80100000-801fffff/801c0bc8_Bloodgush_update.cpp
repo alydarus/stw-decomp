@@ -49,7 +49,7 @@ extern "C" int Rng_range(char *, int, int);
 extern "C" char *Grid_GetHeightAndNormal(char *, V4 *, V4 *, float *);
 extern "C" u8 HullSet_Sweep(char *, V4 *, V4 *, HT *, int, float);
 extern "C" void BloodPools_Add(char *, void *, void *, C4 *);
-extern "C" int fn_801c1b38(Sl *);
+extern "C" signed char fn_801c1b38(Sl *);
 extern "C" s16 fn_801c1acc(Sl *, s16);
 extern "C" void SpriteSheet_GetFrameRect(Q *, bool, C4 *);
 static inline f32 My_sqrtf(f32 x) {

@@ -1,6 +1,6 @@
 /* HydraGibs_Update @ 80248a18 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) remove-if loop mk_rm */
 #include "match/ctx.h"
-int HydraGib_Update(void *, int, f32);
+unsigned char HydraGib_Update(void *, int, f32);
 /* item list: count at +4, item array at +0xc; an item whose update returns 0 is swapped behind the end */
 struct HydraGibs { int v0; int count; int v8; void **items; };
 

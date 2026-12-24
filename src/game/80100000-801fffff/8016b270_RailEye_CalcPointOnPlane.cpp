@@ -48,8 +48,8 @@ struct N { char p[0x24]; V4 target_offset; };    /* camera focus */
 struct A { char p[0x58]; N *focus; };    /* camera state */
 struct O { char p[0x20]; A *state; V4 rail_start; V4 rail_end; W *plane_entity; W *target; char p4c[0x60 - 0x4c]; Plane plane; };
 extern "C" void RailEye_ClosestPointOnRail(const V4 *, const V4 *, const V4 *, V4 *);
-extern "C" void RailEye_CalcPointOnPlane(O *o, int b, V4 *out);
-void RailEye_CalcPointOnPlane(O *o, int b, V4 *out)
+extern "C" void RailEye_CalcPointOnPlane(O *o, void *b, V4 *out);
+void RailEye_CalcPointOnPlane(O *o, void *b, V4 *out)
 {
     V4 v;
     N *n = o->state->focus;

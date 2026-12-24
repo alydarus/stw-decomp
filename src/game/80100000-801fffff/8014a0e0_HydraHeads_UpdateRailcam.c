@@ -11,7 +11,7 @@ typedef struct { char p[0x20]; struct Bits8 f20; char p21[0x38 - 0x21]; int stat
 extern char D_8035b330[];
 extern char D_802fbc98[];
 extern Entity *EntityManager_find_by_name(void *, char *, int);
-extern void EntityManager_trigger(void *, u16, O *);
+extern void EntityManager_trigger(void *, int, O *);
 extern u8 HydraHeads_IsMotherHeadBelow15(O *);
 void HydraHeads_UpdateRailcam(O *o) {
     int k;

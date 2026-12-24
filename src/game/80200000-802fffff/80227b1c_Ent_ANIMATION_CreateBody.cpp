@@ -5,14 +5,14 @@
 #include "match/ctx.h"
 struct M44 { f32 m[4][4]; };
 struct B0 { char p[0x14]; };
-struct B1 { char p0[4]; f32 x, y, z; char p0c[0x28 - 0x24]; f32 yaw; void *model; void *clip; u8 back_and_forth; u8 placed; char p36[2]; unsigned int parent_id; int body; };
+struct B1 { char p0[4]; f32 x, y, z; char p0c[0x28 - 0x24]; f32 yaw; int model; void *clip; u8 back_and_forth; u8 placed; char p36[2]; unsigned int parent_id; int body; };
 struct O : B0, B1 {};
 extern "C" char D_8038d280[];
 extern "C" char D_8035b330[];
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void *EntityManager_get_entity_mapped(char *, int);
-extern "C" int RigidBodies_Create(char *, void *, void *, int, B1 *, void *, M44 *);
+extern "C" int RigidBodies_Create(char *, int, void *, int, B1 *, void *, M44 *);
 static inline void trans(f32 *row0, f32 *row1, f32 *row2, f32 *row3, f32 x, f32 y, f32 z) {
     int i;
     for (i = 0; i < 4; i++) {

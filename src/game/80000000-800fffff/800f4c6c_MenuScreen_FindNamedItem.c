@@ -7,13 +7,13 @@ extern void NamedItemList_Begin(It *r, void *l);
 extern void NamedItemIterator_Copy(It *d, It *s);
 extern void NamedItemList_End(It *r, void *l);
 extern unsigned char NamedItemIterator_NotEqual(It *a, It *b);
-extern void WString_FromUInt(Str *s, void *k);
+extern void WString_FromUInt(Str *s, u32 k);
 extern void *NamedItem_GetName(It *a);
 extern unsigned char WString_Equals(Str *s, void *k);
 extern void __dt__10UNI_STRINGFv(Str *s, int f);
 extern void __pp__17NamedItemIteratorFv(It *a);
 extern void *NamedItemIterator_Get(It *a);
-void *MenuScreen_FindNamedItem(O *o, void *key) {
+void *MenuScreen_FindNamedItem(O *o, u32 key) {
     It it;
     It b;
     It e;

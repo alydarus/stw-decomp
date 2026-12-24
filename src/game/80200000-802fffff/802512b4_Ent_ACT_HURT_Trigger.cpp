@@ -13,7 +13,7 @@ extern "C" D D_803c8678;
 extern "C" R *EntityManager_get_entity_mapped(D *, int);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void Light__5BurnsFP9CharactersfPv(D *, Character *, s16, float, void *);
-extern "C" void Burns_StartGassed(D *, Character *, s16, float, void *);
+extern "C" void Burns_StartGassed(D *, Character *, s16, float, int);
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void Activities_StartFallLoop(Bits8 *);
 extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);

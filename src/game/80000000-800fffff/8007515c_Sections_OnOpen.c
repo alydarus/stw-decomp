@@ -15,7 +15,7 @@ static const char *const pre_802ef4d8[] = {
 typedef unsigned char u8;
 typedef struct { char p[0xd8]; int memAtStartup; } O;
 extern int WString_CompactHeap(void);
-extern int fn_80007678(int);
+extern char *fn_80007678(int);
 extern int WString_TrimHandles(int);
 extern void Debug_Printf(const char *, ...);
 extern void Memory_PrintReport(void), Memory_CheckFragmentation(void), fn_80269184(void);

@@ -12,7 +12,7 @@ extern "C" D D_8035b330;
 extern "C" char D_8030c8d0[];
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" Entity *EntityManager_find_by_name(D *, char *, int);
-extern "C" void EntityManager_trigger(D *, u16, Character *);
+extern "C" void EntityManager_trigger(D *, int, Character *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030c8d0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

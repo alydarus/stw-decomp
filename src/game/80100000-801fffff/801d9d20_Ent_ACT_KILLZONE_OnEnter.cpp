@@ -16,12 +16,12 @@
 struct Mgr { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *get(); };
 struct Order { char p0[0x20]; Character *owner; char p24[0x54 - 0x24]; };
 struct Listener { int s0; };
-struct Ent_ACT_KILLZONE : Order, Listener { void *killzone_id; int target_mode; int target_uid; void *marker_id; char p68[4]; V4 post; void *target; void *killzone; };
+struct Ent_ACT_KILLZONE : Order, Listener { u32 killzone_id; int target_mode; int target_uid; u32 marker_id; char p68[4]; V4 post; void *target; void *killzone; };
 extern "C" {
 extern char D_8035b330[];
-extern void *EntityManager_get_entity_mapped(void *, void *);
+extern void *EntityManager_get_entity_mapped(void *, int);
 extern void Ent_KILLZONE_add_link(void *, Character *, Listener *);
-extern void Shooting_set_target_with_timer(void *, void *, int, float);
+extern void Shooting_set_target_with_timer(void *, void *, float *, float);
 }
 extern "C" void Ent_ACT_KILLZONE_OnEnter(Ent_ACT_KILLZONE *order) {
     if (order->killzone_id) {

@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 f32 sdata_zero(void);
 //@ 801bf0d8 Ent_SET_USE_TARGET_Load
-void Entity_set_enabled(char *, u8);
+void Entity_set_enabled(char *, int);
 char *Ent_SET_USE_TARGET_Load(char *unused, u8 *p) { Entity_set_enabled(unused, (u8)(*p++ != 0)); return (char *)p; }

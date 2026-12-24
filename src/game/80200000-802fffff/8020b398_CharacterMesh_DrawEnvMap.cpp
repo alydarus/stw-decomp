@@ -19,7 +19,7 @@ typedef struct GXColor { u8 r, g, b, a; } GXColor;
 typedef float Mtx[3][4];
 struct Matrix { float m[4][4]; void ClearTrans() { m[0][3] = m[1][3] = m[2][3] = 0.0f; } };
 struct M44 : Matrix { };
-typedef struct O { u16 x0; u16 x2; u8 g[16][10]; u16 n[16]; u32 dl[16]; u32 sz[16]; char p144[0x20]; void *positions; void *texcoords; } O;
+typedef struct O { u16 x0; u16 x2; u8 g[16][10]; u16 n[16]; void *dl[16]; u32 sz[16]; char p144[0x20]; void *positions; void *texcoords; } O;
 extern int sda_m744c;
 extern char D_80338aa0[];
 extern M44 D_803848a8;
@@ -40,7 +40,7 @@ extern void GXLoadTexMtxImm(Mtx, int, int);
 extern void GXLoadPosMtxImm(Mtx, int);
 extern void GXLoadNrmMtxImm(Mtx, int);
 extern void GXSetZScaleOffset(float, float);
-extern void GXCallDisplayList(u32, u32);
+extern void GXCallDisplayList(void *, u32);
 static inline M44 *gm(M44 *m, int k) { return &m[k]; }
 static inline void setamb(int ch, u8 a) { GXColor c = {0xff, 0xff, 0xff, 0}; c.a = a; GXSetTevColor(ch, c); }
 extern const GXColor sda2_m20e8;

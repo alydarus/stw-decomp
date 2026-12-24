@@ -70,7 +70,7 @@ extern u8 fn_80066434(W *);
 extern float fabsf_ptr(float *);
 extern double atan2(double, double);
 extern u8 GoalTacticalModule_dodge_to(O *, float);
-extern u8 AssassinTacticalModule_roll_around_any_side(O *, u8, float); // third (float) arg as passed by the exact caller in FP/game (AssassinTacticalModule_roll_around_any_side(o, 1, 3.1415927f - d))
+extern u8 AssassinTacticalModule_roll_around_any_side(O *, int, float); // third (float) arg as passed by the exact caller in FP/game (AssassinTacticalModule_roll_around_any_side(o, 1, 3.1415927f - d))
 double __frsqrte(double);
 }
 static inline f32 My_sqrtf(const float x) {

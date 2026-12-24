@@ -6,7 +6,7 @@ typedef struct S80224ec4 {
     char p8[0x4];
     void *xc;
 } S80224ec4;
-int SkeletalGib_Update(void *, f32);
+unsigned char SkeletalGib_Update(void *, f32);
 void SkeletalGibs_Update(S80224ec4 *p, int unused, f32 f1) {
     int i;
     for (i = 0; i < p->x4; i++) {

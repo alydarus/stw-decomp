@@ -23,7 +23,7 @@ struct Lights {
 
 extern "C" u32 sda_m662c;
 extern "C" s32 Random_up_to(u32 *pool, s32 n);
-extern "C" void PointLights_AddToGrid(Lights *l, u16 i, const V4 *pos, f32 r);
+extern "C" void PointLights_AddToGrid(Lights *l, int i, const V4 *pos, f32 r);
 
 extern "C" u16 PointLights_AddFlame(Lights *l, const V4 *pos, f32 r)
 {

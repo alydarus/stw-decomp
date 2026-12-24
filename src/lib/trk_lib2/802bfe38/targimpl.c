@@ -68,7 +68,7 @@ u128 TRKvalue128_temp;
 
 void __TRK_set_MSR(register u32 msr);
 u32 __TRK_get_MSR();
-void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 param_4, register u32 param_5);
+static void TRK_ppc_memcpy(register void* dest, register const void* src, register int n, register u32 param_4, register u32 param_5);
 
 /**
  * @note Address: N/A
@@ -178,7 +178,7 @@ DSError TRKPPCAccessSpecialReg(void* value, u32* access_func, BOOL read)
 #if defined(__MWERKS__)
 #pragma unused(read)
 #elif defined(__GNUC__)
-	UNUSED(read);
+	(void)read;
 #endif
 
 	typedef void (*asm_access_type)(void*, void*);
@@ -1265,7 +1265,7 @@ asm void TRKSwapAndGo()
 	ori r2, r2, gTRKState@l
 	li r3, 1
 	stb r3, TRKState_PPC.inputActivated(r2)
-	b TRKInterruptHandlerEnableInterrupts
+	b L_EnableInterrupts
 L_802CF930:
 	lis r2, gTRKExceptionStatus@h
 	ori r2, r2, gTRKExceptionStatus@l
@@ -1285,6 +1285,28 @@ L_802CF930:
 	lwz r1, ProcessorState_PPC.Default.GPR[1](r2)
 	lwz r2, ProcessorState_PPC.Default.GPR[2](r2)
 	rfi
+L_EnableInterrupts:
+	lis       r2, gTRKState@h
+	ori       r2, r2, gTRKState@l
+	lwz       r0, TRKState_PPC.MSR(r2)
+	sync
+	mtmsr     r0
+	sync
+	lwz       r0, TRKState_PPC.LR(r2)
+	mtlr      r0
+	lwz       r0, TRKState_PPC.CTR(r2)
+	mtctr     r0
+	lwz       r0, TRKState_PPC.XER(r2)
+	mtxer     r0
+	lwz       r0, TRKState_PPC.DSISR(r2)
+	mtdsisr   r0
+	lwz       r0, TRKState_PPC.DAR(r2)
+	mtdar     r0
+	lmw       r3, TRKState_PPC.GPR[3](r2)
+	lwz       r0, TRKState_PPC.GPR[0](r2)
+	lwz       r1, TRKState_PPC.GPR[1](r2)
+	lwz       r2, TRKState_PPC.GPR[2](r2)
+	b         TRKPostInterruptEvent
 }
 #endif // clang-format on
 

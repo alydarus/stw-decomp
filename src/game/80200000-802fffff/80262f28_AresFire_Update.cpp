@@ -76,12 +76,12 @@ static inline V3 operator*(const M44 &m, const V4 &v) {
 typedef struct { int bone; V4 p; } BP;
 typedef struct { int x; } R;
 extern "C" {
-M44 D_8044985c;
-f32 D_8044989c[];
-int D_80351b98[];
-BP *D_8033e234[];
-void *sda_m6a54;
-R sda_m6630;
+extern M44 D_8044985c;
+extern f32 D_8044989c[];
+extern int D_80351b98[];
+extern BP *D_8033e234[];
+extern void *sda_m6a54;
+extern R sda_m6630;
 extern f32 sda_m7b5c;
 void SpriteEffectsManager_StopEffect(void *, int *, int);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);

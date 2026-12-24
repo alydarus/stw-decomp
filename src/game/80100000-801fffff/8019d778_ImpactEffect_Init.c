@@ -12,7 +12,7 @@ typedef struct {
     float x3ac, x3b0, x3b4, x3b8, x3bc, x3c0, x3c4, x3c8, x3cc, x3d0, x3d4; C *x3d8;
 } O;
 typedef struct { float x, y, z; } V3;
-extern u32 SpriteStore_AllocSprite(B *, u16);
+extern u32 SpriteStore_AllocSprite(B *, int);
 void ImpactEffect_Init(O *o, int a, B *b, C *c) {
     u16 h;
     u32 i;

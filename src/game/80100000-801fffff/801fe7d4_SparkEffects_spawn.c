@@ -4,8 +4,9 @@ typedef unsigned short u16;
 typedef struct { int type; int id; void *system; } Effect;
 typedef struct { char p[0x14]; int index; } Spark;
 typedef struct { char p[4]; u16 capacity; u16 used; char pc[4]; Spark **item; } SparkEffects;
-extern int D_803375ec[];
-extern void Spark_start(Spark *, const void *pos, int desc, const void *dir);
+typedef struct Desc Desc;
+extern const Desc *D_803375ec[];
+extern void Spark_start(Spark *, const void *pos, const Desc *desc, const void *dir);
 /* type, id and system as in FireballPool_StartAt 8019f998; 8 is "sparks" (80193aec) */
 Effect SparkEffects_spawn(SparkEffects *self, const void *pos, int kind, const void *dir) {
     Effect r;

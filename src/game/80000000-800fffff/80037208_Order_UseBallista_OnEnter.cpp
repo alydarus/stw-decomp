@@ -12,8 +12,8 @@ struct VT0 : VB0 { virtual int v0(); virtual int v1(); virtual int v2(); virtual
 extern "C" {
 extern char *sda13_m7504;
 void Order_UseBallista_SetTarget(struct Order *, VT0 *, int, int, int);
-void Show__8MessagesFiUiiUif(void *, const char *, int, int, int, f32);
-const char *Ent_BALLISTA3_GetDismountText(void *);
+void Show__8MessagesFiUiiUif(void *, int, u32, int, u32, f32);
+int Ent_BALLISTA3_GetDismountText(void *);
 }
 /* An order with a grab object (+0x5c); 80038f24 gets the same object (its owner is +0x20). The two offsets of the
    copy loop stay live into the call of slot 44 (r5/r6 in the DOL), so they are passed on as the lifter found them. */

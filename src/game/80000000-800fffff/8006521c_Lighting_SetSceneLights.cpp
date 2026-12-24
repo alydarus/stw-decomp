@@ -48,16 +48,16 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct A { V4 p0; V4 p1; u8 sun_r, sun_g, sun_b, ambient_r, ambient_g, ambient_b, r26, g27, b28, a29; };
 struct O {
-    void *sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; void *ambient; V4 ambient_colour; void *x3c; void *x40; void *x44; u8 r48, g49, b4a, a4b;
+    int sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; int ambient; V4 ambient_colour; int x3c; int x40; int x44; u8 r48, g49, b4a, a4b;
 };
 static inline void SetC(O *o, int r, int g, int b, int al) { o->r48 = r; o->g49 = g; o->b4a = b; o->a4b = al; }
 extern "C" f32 sda_m7f28;
 extern "C" double atan2(double, double);
-extern "C" void HwLights_SetMode(void *, int);
-extern "C" void HwLights_SetDirection(void *, V4 *);
-extern "C" void HwLights_SetColour(void *, V4 *);
-extern "C" void HwLights_SetPosition(void *, V4 *);
-extern "C" void AmbientSlots_SetColour(void *, V4 *);
+extern "C" void HwLights_SetMode(int, int);
+extern "C" void HwLights_SetDirection(int, V4 *);
+extern "C" void HwLights_SetColour(int, V4 *);
+extern "C" void HwLights_SetPosition(int, V4 *);
+extern "C" void AmbientSlots_SetColour(int, V4 *);
 
 extern "C" void Lighting_SetSceneLights(O *o, const A *a) {
     f32 w;

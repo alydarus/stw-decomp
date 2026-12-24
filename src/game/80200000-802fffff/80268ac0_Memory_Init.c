@@ -3,15 +3,15 @@
 extern u8 sda13_m61a4;
 extern s32 sda13_m61a8;
 extern s32 sda13_m7af0;
-extern s32 sda13_m61b0;
+extern char *sda13_m61b0;
 extern s32 sda13_m61ac;
 extern char D_8044E550[];
 extern char D_80450C60[];
-s32 OSAllocFromHeap(s32, s32);
+void *OSAllocFromHeap(s32, s32);
 s32 OSCheckHeap(M2C_UNK);
 
 void Memory_Init(void) {
-    s32 temp_r3;
+    char *temp_r3;
     s32 temp_r4;
 
     if ((u8) sda13_m61a4 == 0) {
@@ -21,7 +21,7 @@ void Memory_Init(void) {
         temp_r3 = OSAllocFromHeap(sda13_m7af0, temp_r4);
         sda13_m61b0 = temp_r3;
         sda13_m61ac = 1;
-        *(s32 *)D_8044E550 = temp_r3;
-        *(s32 *)D_80450C60 = temp_r3 + sda13_m61a8;
+        *(char **)D_8044E550 = temp_r3;
+        *(char **)D_80450C60 = temp_r3 + sda13_m61a8;
     }
 }

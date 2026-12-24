@@ -24,7 +24,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern int sda_m6630;
-void Health_Add(Health *, s16);
+void Health_Add(Health *, int);
 u8 Rage_is_active(PowerState *);
 u8 PowerState_is_rage_full(PowerState *);
 void Hints_SetBossSituation(G *, int);

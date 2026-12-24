@@ -11,7 +11,7 @@ struct R { char p[0x58]; Q *focus; };    /* camera state */
 struct O { char p[0x20]; R *state; char rail_start[0x10]; char rail_end[0x14]; W *target; };
 extern "C" void RailEye_ClosestPointOnRail(void *, void *, V4 *, void *);
 static inline void set(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
-extern "C" void RailEye_CalcPoint(O *o, int b, void *c) {
+extern "C" void RailEye_CalcPoint(O *o, void *b, void *c) {
     float u;
     V4 t;
     Q *q = o->state->focus;

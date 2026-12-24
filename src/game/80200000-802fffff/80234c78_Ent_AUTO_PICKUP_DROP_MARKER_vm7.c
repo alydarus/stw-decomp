@@ -13,7 +13,7 @@ typedef struct {
     char pad[0x18];
     Vec4 position;
     int effectId;
-    void *stripIndex;
+    int stripIndex;
     int handle;
     Sound *sound;
     PointList *points;
@@ -24,7 +24,7 @@ extern u8 fn_80066434(SampledEffect *);
 extern u8 Entity_is_start_enabled(SampledEffect *);
 extern void SoundSystem_PlayAt(int, const void *, int);
 extern void FxHandle_play(Sound *, const Vec4 *);
-extern int SpriteEffectsManager_StartSampledEffect(void *, const Vec4 *, int, void *, PointList *, int);
+extern int SpriteEffectsManager_StartSampledEffect(void *, const Vec4 *, int, int, PointList *, int);
 
 void fn_80234c78(SampledEffect *effect)
 {

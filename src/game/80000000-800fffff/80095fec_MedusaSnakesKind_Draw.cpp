@@ -34,7 +34,7 @@ struct TextureSet;
 struct TextureRef { TextureSet *set; int index; };
 extern "C" void TextureSet_Bind(TextureSet *, int index);
 extern "C" void CharacterLighting_Apply(Fade *, int);
-extern "C" int LodMeshes_Draw(LodMeshes *, Matrix44 *bones, const V4 *to_eye, int, bool);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
+extern "C" int LodMeshes_Draw(LodMeshes *, Matrix44 *bones, const V4 *to_eye, int, int);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
 struct MedusaSnakesKind : CharacterKind {
     char p54[0x8];
     TextureRef *texture;

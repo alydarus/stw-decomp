@@ -7,9 +7,9 @@ struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} }
 #include "match/FP/fam11/act1f.h"
 struct G { char p[0x218]; char steams[4]; };
 extern "C" G *sda_m69c0;
-extern "C" void *PriestessSteams_Start(void *, V4 *, int, Character *, V3 *, float);
+extern "C" int PriestessSteams_Start(void *, V4 *, int, Character *, V3 *, float);
 struct Base_8032ff64 : Root {
-    void *x10; int x14; float x18, x1c, x20; void *x24;
+    void *x10; int x14; float x18, x1c, x20; int x24;
     Base_8032ff64(Character *o) : Root(o, 0x65) {
         x10 = 0;
         x1c = 0.4f;

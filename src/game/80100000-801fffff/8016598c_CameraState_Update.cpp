@@ -87,7 +87,6 @@ extern "C" void fn_80166504(O *);
 extern "C" V4 *CameraFocus_GetPosition(S *);
 extern "C" void CameraState_ApplyOffsets(O *, V4 *, V4 *);
 extern "C" void CameraShake_Apply(O *, V4 *, V4 *);
-extern "C" 
 static inline void clamp3(float *v, float lo, float hi) {
     if (*v < lo) *v = lo;
     else if (*v > hi) *v = hi;

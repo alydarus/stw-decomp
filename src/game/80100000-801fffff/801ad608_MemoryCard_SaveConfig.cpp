@@ -6,16 +6,17 @@ typedef unsigned char u8;
 typedef struct { int x0, x4, x8, xc; u8 b10, b11, b12, hour, min, day, month, year, b18; int x1c; } S;
 typedef struct { char p[0xa0]; S s; } G;
 typedef struct { int x0, x4, x8, xc; u8 b10, b11, b12, hour, min, day, month, year, b18; int x1c; char p20[0xbc - 0x20]; int end_magic; } O;
+typedef void (*CardDone)(int);
 extern "C" {
-extern int sda_m69a0;
+extern CardDone sda_m69a0;
 extern int sda_m6998;
 extern G D_803c7588;
 extern void SaveHeader_SetTime(O *);
 extern int CountSetBits(O *, int);
 extern void GcMemoryCard_SaveConfig(O *);
-void MemoryCard_SaveConfig(O *o, int a);
+void MemoryCard_SaveConfig(O *o, CardDone a);
 }
-void MemoryCard_SaveConfig(O *o, int a) {
+void MemoryCard_SaveConfig(O *o, CardDone a) {
     S *d;
     sda_m69a0 = a;
     sda_m6998 = 3;

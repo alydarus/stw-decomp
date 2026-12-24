@@ -8,7 +8,7 @@ typedef struct S8022577c {
 } S8022577c;
 u8 ShrineGlow_Update(void *);
 void ShrineGlow_ReleaseSprites_b(void *);
-void ShrinePool_Update(S8022577c *p, int r4) {
+void ShrinePool_Update(S8022577c *p, unsigned char r4) {
     int i;
     if ((u8)r4 != 0) {
         for (i = 0; i < p->x5; i++) {

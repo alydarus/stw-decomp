@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 #include "match/entity_base.h"
 typedef struct SquadAttack { EntBase base; s32 mode; u8 members[8]; s8 busy; } SquadAttack;
-void EntityIdSpan_Set(u8 *, s32, s32, void *);
-void Ent_SET_CONTROL_init(SquadAttack *e, s32 a, s32 b, s32 c) {
+void EntityIdSpan_Set(u8 *, void *, s32, void *);
+void Ent_SET_CONTROL_init(SquadAttack *e, s32 a, void *b, s32 c) {
     e->mode = a;
     EntityIdSpan_Set(e->members, b, c, 0);
     e->busy = 0;

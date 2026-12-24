@@ -5,10 +5,10 @@
 #include "match/ctx.h"
 typedef struct { char p[0x204]; void *owner; } E;
 typedef struct { char p[4]; int count; char p8[8]; E **active; } O;
-extern u8 CharacterFire_Update(E *, void *, float);
+extern u8 CharacterFire_Update(E *, int, float);
 extern int CharacterFires_FindIndex(O *, void *);
 extern void CharacterFires_Remove(O *, int *);
-void CharacterFires_Update(O *o, void *b, float s) {
+void CharacterFires_Update(O *o, int b, float s) {
     int i;
     for (i = 0; i < o->count; i++) {
         if (!CharacterFire_Update(o->active[i], b, s)) {

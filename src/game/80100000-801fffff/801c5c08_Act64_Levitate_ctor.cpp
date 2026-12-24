@@ -38,7 +38,7 @@ extern World *sda_m69c0;
 extern char D_803af484[];       /* plays voices */
 extern char sda_m6630;          /* random numbers */
 extern float sda_m8000;
-void *PriestessSteams_Start(void *obstacles, V4 *position, int, Character *, V3 *velocity, float);
+int PriestessSteams_Start(void *obstacles, V4 *position, int, Character *, V3 *velocity, float);
 void SoundEvents_PlayOnCharacter(char *, int voice, Character *);
 float Rng_float(char *);      /* from 0 to 1 */
 double atan2(double, double);     /* atan2 */
@@ -48,7 +48,7 @@ struct Moving : Activity {
     Character *other;
     int otherNumber;
     float radius, height, x20;
-    void *obstacle;
+    int obstacle;
     Moving(Character *a, int i) : Activity(a, i) {
         other = 0;
         height = 0.4f;

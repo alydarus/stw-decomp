@@ -20,7 +20,7 @@
 struct Ent3 { char p0[0x24]; };
 struct Rec { char p0[0x3c]; int targets; int target_count; int scripted; };
 struct Sq { char p0[0x28]; int target; };
-struct S { char p0[0x38]; int data; char *x3c; };
+struct S { char p0[0x38]; char *data; char *x3c; };
 struct U { Rec *record; Sq *previous; char p8[0x58 - 8]; int scripted_masters; int masters; };
 
 extern char D_8033e328[];
@@ -28,7 +28,7 @@ extern char D_8030daf8[];
 extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" Ent3 *__ct__10Ent_MASTERFv(Ent3 *e);
 extern "C" void EntityManager_apply_master_options(S *s, Rec *r);
-extern "C" void Ent_MASTER_init(Ent3 *e, s32 arg1, s32 arg2, s32 arg3, bool flag);
+extern "C" void Ent_MASTER_init(Ent3 *e, s32 arg1, void *arg2, s32 arg3, bool flag);
 
 static inline void *alloc_8026af38(u32 size) {
     return Memory_Alloc(size, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
@@ -44,7 +44,7 @@ static inline Ent3 *new_Ent3() {
 extern "C" Ent3 *fn_8026af38(S *s, U *u) {
     Rec *rec = u->record;
     Ent3 *e = new_Ent3();
-    int name = s->data + rec->targets;
+    char *name = s->data + rec->targets;
     int value = rec->target_count;
     bool one = rec->scripted == 1;
     if (one) {

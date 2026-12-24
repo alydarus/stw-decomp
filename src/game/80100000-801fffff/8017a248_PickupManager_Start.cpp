@@ -18,7 +18,7 @@ extern "C" void DynamicPickupArray_Alloc(void *, int, const char *);
 extern "C" void QueuedPickupArray_Alloc(void *, int, const char *);
 extern "C" void QueuedPickupPtrArray_Alloc(void *, int, const char *);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" void *fn_80066840(void *);
+extern "C" void fn_80066840(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fe888
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -33,7 +33,7 @@ static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoI
    follow the verse, from 0x802fea33 */
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-extern "C" void *PickupManager_Start(PickupManager *manager) {
+extern "C" void PickupManager_Start(PickupManager *manager) {
     unsigned i;
     int j;
     manager->searchStart = 0;
@@ -46,5 +46,5 @@ extern "C" void *PickupManager_Start(PickupManager *manager) {
         manager->queuedPtrs.item[j] = &manager->queued.item[j];
     for (i = manager->searchStart; i < manager->dynamic.count; i++)
         Entity_set_enabled(&manager->dynamic.item[i], 0);
-    return fn_80066840(manager);
+    fn_80066840(manager);
 }

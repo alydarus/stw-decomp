@@ -25,13 +25,13 @@ typedef struct THPPlayer {
     int xb4;
     u8 padb8[0xd4 - 0xb8];
     E12 e[10];
-    int x14c;
-    int x150;
-    int x154;
+    void *x14c;
+    void *x150;
+    void *x154;
     int x158;
 } THPPlayer;
 extern THPPlayer D_80455800;
-s32 THPVideoDecode(void *, s32, s32, s32, void *);
+s32 THPVideoDecode(void *, void *, void *, void *, void *);
 
 s32 THPSimple_VideoDecode(void *frame) {
     if (THPVideoDecode(frame, D_80455800.x14c, D_80455800.x150, D_80455800.x154, D_80455800.x9c) == 0) {

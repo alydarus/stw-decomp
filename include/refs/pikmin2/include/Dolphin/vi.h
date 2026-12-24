@@ -172,6 +172,7 @@ void VIFlush(void);
 void VIWaitForRetrace(void);
 
 // Configure functions.
+struct _GXRenderModeObj;
 void VIConfigure(const struct _GXRenderModeObj* obj);
 
 // Retrace callbacks.

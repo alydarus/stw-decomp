@@ -21,7 +21,7 @@ extern Pth **sda13_m7790;
 extern const float sda2_m4bf0;
 void memset(void *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(Actbc_StreamedAnim *, V3 *);
-int BattleTable_FindAnimFile(u32, int);
+short BattleTable_FindAnimFile(u32, int);
 void Character_SnapToGround(Character *, V3 *, int);
 void __construct_array(void *, void *, void *, int, int);
 int strncmp(char *, char *, int);

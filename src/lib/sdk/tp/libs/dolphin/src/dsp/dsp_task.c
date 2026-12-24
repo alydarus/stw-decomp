@@ -225,7 +225,7 @@ void __DSP_exec_task(DSPTaskInfo* curr, DSPTaskInfo* next) {
 }
 
 void __DSP_boot_task(DSPTaskInfo* task) {
-    volatile u32 mail;
+    vu32 mail;
 
     ASSERTMSGLINE(634, task != NULL, "__DSP_boot_task(): NULL task!\n");
     while (DSPCheckMailFromDSP() == 0)

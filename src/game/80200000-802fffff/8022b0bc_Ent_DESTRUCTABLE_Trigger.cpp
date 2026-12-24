@@ -49,7 +49,7 @@ struct EntityManager {
 extern "C" {
 extern EntityManager D_8035b330;
 u8 Entity_is_enabled(Entity *);       /* it and its parents are enabled */
-void Entity_set_enabled(Entity *, u8 on);      /* Entity_set_enabled */
+void Entity_set_enabled(Entity *, int on);      /* Entity_set_enabled */
 void EntityManager_trigger(EntityManager *, int id, Entity *by);     /* triggers an entity */
 void fn_80066840(Entity *);     /* adds it to the list of active ones */
 }

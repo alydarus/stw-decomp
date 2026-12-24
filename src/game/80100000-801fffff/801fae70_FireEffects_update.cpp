@@ -45,10 +45,10 @@ struct Emitter {
 };
 struct List { char p0[8]; int n; char pc[4]; Emitter **e; };
 extern "C" {
-u8 Fire_update(Emitter *e, void *arg, f32 dt);
-void FireEffects_update(List *l, void *arg, f32 dt);
+u8 Fire_update(Emitter *e, u8 arg, f32 dt);
+void FireEffects_update(List *l, u8 arg, f32 dt);
 }
-void FireEffects_update(List *l, void *arg, f32 dt)
+void FireEffects_update(List *l, u8 arg, f32 dt)
 {
     for (int i = 0; i < l->n; i++) {
         if (Fire_update(l->e[i], arg, dt)) {
