@@ -10,73 +10,46 @@
    Character_ApplyDamage takes the damage as int: 8004f294 passes it straight from fctiwz without extsh. */
 /* 800468e8 narrows damage inside the callee; 800a2070 tests the low byte of force. Both callers supply zero in r6. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Bits8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Bits8;
-typedef struct V3 { f32 x, y, z; } V3;
 typedef struct Order { char p0[0x54]; Bits8 flags; } Order;
-typedef struct Ch {
-    char p0[0x14];
-    V3 pos;
-    char p20[0xc4 - 0x20];
-    int char_type;
-    char pc8[0x233 - 0xc8];
-    Bits8 state;
-    char p234[0x237 - 0x234];
-    u8 credited;
-    char p238;
-    Bits8 f239;
-    char p23a[0x254 - 0x23a];
-    int activity;
-    char p258[0x31a - 0x258];
-    s16 hp;
-    char p31c[0x34c - 0x31c];
-    int health_state;
-    char p350[0x53c - 0x350];
-    void *order_cur;
-    char p540[4];
-    Order *order_next;
-    char p548[0x580 - 0x548];
-    int hurt_timer;
-    char p584[0x5d0 - 0x584];
-    Bits8 f5d0;
-} Ch;
 
 extern void *sda_m69c0;
 void fn_8015a14c(int sound, V3 *at, int how);
-int FUN_8015b070(Ch *c);
-void Character_RumbleShort(Ch *c);
-void fn_802220e0(void *hud, Ch *victim, Ch *by);
-void Character_SetDeadAllianceGroup(Ch *c);
-void fn_802229f4(void *hud, Ch *c);
+int FUN_8015b070(Character *c);
+void Character_RumbleShort(Character *c);
+void fn_802220e0(void *hud, Character *victim, Character *by);
+void Character_SetDeadAllianceGroup(Character *c);
+void fn_802229f4(void *hud, Character *c);
 void fn_80206810(Order *o);
-int Character_ApplyDamage(Ch *c, int dmg, Ch *by, u8 force);
+int Character_ApplyDamage(Character *c, int dmg, Character *by, u8 force);
 
-static inline u8 cannot_be_hit(Ch *c)
+static inline u8 cannot_be_hit(Character *c)
 {
     u8 r = 0;
-    if (c->f5d0.b10 || c->health_state == 2 || c->health_state == 3) r = 1;
+    if (c->flags5d0.b3 || c->health.mode == 2 || c->health.mode == 3) r = 1;
     return r;
 }
 
-u8 Character_TakeSimpleDamage(Ch *c, int dmg, Ch *by)
+u8 Character_TakeSimpleDamage(Character *c, int dmg, Character *by)
 {
-    int before = c->hp;
+    int before = c->health.hp;
     u8 killed = 0;
-    if (c->activity == 0x90) {
-        if (!c->state.b40) fn_8015a14c(0x42, &c->pos, 0);
+    if (c->activity.data.id == 0x90) {
+        if (!c->flags233.b1) fn_8015a14c(0x42, &(*(V3 *)&c->pos), 0);
         killed = 1;
     } else {
         if (!cannot_be_hit(c)) Character_ApplyDamage(c, dmg, by, 0);
-        if (c->hp <= 0) {
+        if (c->health.hp <= 0) {
             killed = 1;
-            if (before > 0) fn_8015a14c(0x42, &c->pos, 0);
+            if (before > 0) fn_8015a14c(0x42, &(*(V3 *)&c->pos), 0);
         } else {
-            if (by) fn_8015a14c(FUN_8015b070(by), &c->pos, 3);
+            if (by) fn_8015a14c(FUN_8015b070(by), &(*(V3 *)&c->pos), 3);
             if (by && by->char_type == 0)
                 Character_RumbleShort(by);
             else if (c->char_type == 0)
                 Character_RumbleShort(c);
-            if (by && !by->state.b80)
+            if (by && !by->flags233.b0)
                 fn_802220e0(sda_m69c0, c, by);
             else
                 fn_802220e0(sda_m69c0, c, 0);
@@ -84,14 +57,14 @@ u8 Character_TakeSimpleDamage(Ch *c, int dmg, Ch *by)
     }
     if (killed) {
         if (c->char_type != 0) {
-            if (c->activity == 0x90) Character_SetDeadAllianceGroup(c);
-            c->hurt_timer = 0;
+            if (c->activity.data.id == 0x90) Character_SetDeadAllianceGroup(c);
+            c->nearby_count = 0;
             if (by && by->char_type == 0) {
                 Character_RumbleShort(by);
-                c->credited = 1;
-                c->f239.b40 = 1;
+                c->kill_flag = 1;
+                c->flags239.b1 = 1;
             }
-            if (c->state.b04 && !c->state.b10 && !c->order_next->flags.b04 && !c->state.b80 && c->order_cur)
+            if (c->flags233.b5 && !c->flags233.b3 && !c->order_next->flags.b5 && !c->flags233.b0 && ((void *)c->order_cur))
                 fn_802229f4(sda_m69c0, c);
             fn_80206810(c->order_next);
         }

@@ -2,6 +2,7 @@
    char_type: include/include/character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 struct X {
@@ -54,9 +55,8 @@ struct X {
     virtual void *f46();
 };
 struct F { u8 a : 1, b : 1, c : 1, d : 1, e : 4; };
-struct O { char p[0xc4]; int char_type; };
-extern "C" u32 Character_TakeMissileHit(O *, void *, int, X *, int, void *, int, int, F *, float);
-extern "C" u32 Character_TakeMissileHitObject(O *o, float f, X *x, int a, int b, int c) {
+extern "C" u32 Character_TakeMissileHit(Character *, void *, int, X *, int, void *, int, int, F *, float);
+extern "C" u32 Character_TakeMissileHitObject(Character *o, float f, X *x, int a, int b, int c) {
     void *r = o->char_type == 0 ? x->f46() : 0;
     F fl;
     fl.a = 0;

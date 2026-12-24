@@ -133,3 +133,14 @@ int Character_TakeFallDamage(O *o, f32 h) {
     }
     return n;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(T, AT(T, max_health, Shared_BattleStats, max_health) && AFTER(T, p54, Shared_BattleStats, flags77));
+SAME_LAYOUT(E, AT(E, x6, Shared_Character, uid));
+SAME_LAYOUT(O, AT(O, vel_y, Shared_Character, vel.y) && AT(O, char_type, Shared_Character, char_type) && AT(O, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AFTER(O, p190, Shared_Character, flags233) && AT(O, p234, Shared_Character, flags234) && AT(O, flags235, Shared_Character, flags235) &&
+    AFTER(O, flags235, Shared_Character, flags236) && AFTER(O, p237, Shared_Character, flags23a) && AT(O, surface_type, Shared_Character, ground_surface) &&
+    AT(O, stats, Shared_Character, health.stats) && AT(O, health_hp, Shared_Character, health.hp) && AT(O, health_mode, Shared_Character, health.mode) &&
+    AT(O, order_next, Shared_Character, order_next) && AFTER(O, p548, Shared_Character, flags5d0) && AT(O, last_attacker, Shared_Character, last_attacker) &&
+    AT(O, last_attacker_uid, Shared_Character, last_attacker_uid));

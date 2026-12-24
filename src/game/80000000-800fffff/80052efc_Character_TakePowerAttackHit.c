@@ -2,35 +2,15 @@
    progress, char_type, skeleton, bone_matrices, anim_id, flags233, flags5d0, weapon_kind: character_generated.h; hp, health_mode: health_generated.h.
    activity_id: 8005331c gives the evidence for Character +0x254. battle_table: skeleton_generated.h. weapon_scale, weapon_tier: 8005331c. */
 #include "match/ctx.h"
-typedef struct
-{
-  u8 b0 : 1;
-  u8 b1 : 1;
-  u8 b2 : 1;
-  u8 b3 : 1;
-  u8 b4 : 1;
-  u8 b5 : 1;
-  u8 b6 : 1;
-  u8 b7 : 1;
-} BA;
-typedef struct
-{
-  float m[4][4];
-} M44;
-typedef struct
-{
-  float x;
-  float y;
-  float z;
-} V3;
-typedef struct
+#include "include/shared/character.h"
+typedef struct PlayerProgress
 {
   char p0[0x60];
   float m[6][3];
   char pa8[8];
   int weapon_tier[6];
-} Tb;
-typedef struct
+} PlayerProgress;
+typedef struct Skeleton
 {
   int x0;
   int bone_count;
@@ -38,46 +18,22 @@ typedef struct
   int battle_table;
   char p620[4];
   u8 bone_map[0x23];
-} P;
-typedef struct
-{
-  char p0[0xbc];
-  Tb *progress;
-  char pc0[4];
-  int char_type;
-  char pc8[0x188 - 0xc8];
-  P *skeleton;
-  M44 *bone_matrices;
-  char p190[0x1ac - 0x190];
-  int anim_id;
-  char p1b0[0x233 - 0x1b0];
-  BA flags233;
-  char p234[0x254 - 0x234];
-  int activity_id;
-  char p258[0x31a - 0x258];
-  short hp;
-  char p31c[0x34c - 0x31c];
-  int health_mode;
-  char p350[0x5d0 - 0x350];
-  BA flags5d0;
-  char p5d1[0x5f4 - 0x5d1];
-  int weapon_kind;
-} O;
+} Skeleton;
 extern char sda_m662c;
 extern M44 D_80350938;
 extern char D_8038d9e0[];
 extern u16 battle_damage_table_damage(int, int);
-extern void fn_8015e46c(O *, int, int);
+extern void fn_8015e46c(Character *, int, int);
 extern float Random_float(void *);
 extern void fn_800e0028(void *, V3 *, float);
-extern void Character_TakeMeleeHit(O *, O *, int);
-extern void Character_ApplyDamage(O *, int, O *, int);
-extern void Character_RumbleLong(O *);
-inline static int sc(O *b, int v)
+extern void Character_TakeMeleeHit(Character *, Character *, int);
+extern void Character_ApplyDamage(Character *, int, Character *, int);
+extern void Character_RumbleLong(Character *);
+inline static int sc(Character *b, int v)
 {
   int s;
   u8 k;
-  Tb *t;
+  PlayerProgress *t;
   s = b->weapon_kind;
   t = b->progress;
   if (s >= 6)
@@ -88,22 +44,22 @@ inline static int sc(O *b, int v)
   return (int) (((float) v) * t->m[s][k]);
 }
 
-inline static M44 *bone(O *o)
+inline static M44 *bone(Character *o)
 {
   u8 i;
-  if (o->skeleton == 0)
+  if (o->anim.skeleton == 0)
     return &D_80350938;
-  i = o->skeleton->bone_map[6];
-  if (i >= o->skeleton->bone_count)
-    i = o->skeleton->bone_map[0];
-  return &o->bone_matrices[i];
+  i = o->anim.skeleton->bone_map[6];
+  if (i >= o->anim.skeleton->bone_count)
+    i = o->anim.skeleton->bone_map[0];
+  return &o->anim.bone_matrices[i];
 }
 inline static void Pos(V3 *p, M44 *m)
 {
   float z = m->m[2][3], y = m->m[1][3], x = m->m[0][3];
   p->x = x; p->y = y; p->z = z;
 }
-inline static int scale(O *a, O *b, int v)
+inline static int scale(Character *a, Character *b, int v)
 {
   int d = v;
   if (b->char_type == 0)
@@ -116,16 +72,16 @@ inline static void Set3(V3 *p, float x, float y, float z)
 {
   p->x = x; p->y = y; p->z = z;
 }
-void Character_TakePowerAttackHit(O *a, O *b)
+void Character_TakePowerAttackHit(Character *a, Character *b)
 {
   if (a->flags233.b1)
     return;
-  if (b->activity_id == 0xce)
+  if (b->activity.data.id == 0xce)
   {
     int hp;
     int v;
-    hp = a->hp;
-    v = battle_damage_table_damage(b->skeleton->battle_table, b->anim_id);
+    hp = a->health.hp;
+    v = battle_damage_table_damage(b->anim.skeleton->battle_table, b->anim.clip_id);
     if (b->char_type == 0)
       v = sc(b, v);
     else
@@ -148,13 +104,13 @@ void Character_TakePowerAttackHit(O *a, O *b)
     }
     Character_TakeMeleeHit(a, b, 0);
   }
-  else if (b->activity_id == 0x27)
+  else if (b->activity.data.id == 0x27)
   {
     int v;
     int hp;
     int d;
-    v = battle_damage_table_damage(b->skeleton->battle_table, b->anim_id);
-    hp = a->hp;
+    v = battle_damage_table_damage(b->anim.skeleton->battle_table, b->anim.clip_id);
+    hp = a->health.hp;
     d = (u16)v;
     if (b->char_type == 0)
       d = sc(b, d);
@@ -168,12 +124,12 @@ void Character_TakePowerAttackHit(O *a, O *b)
         Character_ApplyDamage(a, hp - 1, b, 0);
       bit = a->flags5d0.b3;
       r = 0;
-      if (bit || a->health_mode == 2 || a->health_mode == 3)
+      if (bit || a->health.mode == 2 || a->health.mode == 3)
         r = 1;
       if (!r)
       {
         r = 0;
-        if (bit || a->health_mode == 2 || a->health_mode == 4 || a->flags233.b0)
+        if (bit || a->health.mode == 2 || a->health.mode == 4 || a->flags233.b0)
           r = 1;
         if (!r)
           Character_TakeMeleeHit(a, b, 0);

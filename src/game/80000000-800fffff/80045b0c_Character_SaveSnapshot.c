@@ -2,21 +2,20 @@
 /* Field names: character_generated.h; weapon_owned (8005697c, 80056aec: CHARACTER_PROGRESSION.TXT); score (800585ec);
    arrows (8017896c adds the ammunition of a pickup). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef short s16;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { char p[0x2c]; int arrows; int x30; char p34[0xd0 - 0x34]; char score[4]; } B;
-typedef struct { char p[0x1a]; s16 power; } C;
-typedef struct { char p[0xbc]; B *progress; C *power; char pc4[0x234 - 0xc4]; struct F8 flags234; char p235[0x31a - 0x235]; s16 health_hp; char p31c[0x5f4 - 0x31c]; int weapon_kind; } O;
+typedef struct PlayerProgress { char p[0x2c]; int arrows; int x30; char p34[0xd0 - 0x34]; char score[4]; } PlayerProgress;
+typedef struct PowerState { char p[0x1a]; s16 power; } PowerState;
 typedef struct { int x0; int x4; int x8; char score[0x44 - 0xc]; float power_ups[6]; int x5c; int x60; u8 x64; u8 x65; u8 weapon_owned[6]; } S;
 typedef struct { char p[0x30]; u8 x30; } P;
 typedef struct { P *p; int x4; char pad[8]; } GG;
 extern GG D_804575a0;
 extern void Score_Save(char *, void *);
-extern void Character_SavePowerupTimers(O *, void *);
-extern void PlayerProgress_SaveEnabledWeapons(B *, void *);
-extern u8 PlayerProgress_GetKeys(B *);
-extern u8 PlayerProgress_GetSecrets(B *);
+extern void Character_SavePowerupTimers(Character *, void *);
+extern void PlayerProgress_SaveEnabledWeapons(PlayerProgress *, void *);
+extern u8 PlayerProgress_GetKeys(PlayerProgress *);
+extern u8 PlayerProgress_GetSecrets(PlayerProgress *);
 static inline u8 ok(P *p) {
     u8 r = 0;
     if (p) {
@@ -31,11 +30,11 @@ static inline int get(void) {
     }
     return r;
 }
-void Character_SaveSnapshot(O *o, S *s) {
+void Character_SaveSnapshot(Character *o, S *s) {
     int v;
     Score_Save(o->progress->score, s->score);
     Character_SavePowerupTimers(o, s->power_ups);
-    s->x0 = o->health_hp;
+    s->x0 = o->health.hp;
     s->x4 = o->power->power;
     s->x8 = (s16)o->progress->arrows;
     PlayerProgress_SaveEnabledWeapons(o->progress, s->weapon_owned);
@@ -45,5 +44,5 @@ void Character_SaveSnapshot(O *o, S *s) {
     else s->x5c = o->weapon_kind;
     s->x60 = PlayerProgress_GetKeys(o->progress);
     s->x64 = PlayerProgress_GetSecrets(o->progress);
-    s->x65 = o->flags234.a6 != 0;
+    s->x65 = o->flags234.b6 != 0;
 }

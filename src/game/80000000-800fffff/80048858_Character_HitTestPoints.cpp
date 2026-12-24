@@ -49,3 +49,7 @@ extern "C" int Character_HitTestPoints(Q *o, V4 *pts, u32 n, int *out, u8 flag, 
     }
     return 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Q, AT(Q, skeleton, Shared_Character, anim.skeleton) && AT(Q, bone_matrices, Shared_Character, anim.bone_matrices));

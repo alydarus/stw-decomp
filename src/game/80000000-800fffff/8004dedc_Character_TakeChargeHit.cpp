@@ -167,3 +167,20 @@ void Character_TakeChargeHit(Character *victim, Character *attacker, u16 flags) 
                : victim->stats->remap[impact & 0xf] != (impact & 0xf) ? victim->stats->remap[impact & 0xf] : impact;
     if (impact != 9) Character_StartImpactReaction(victim, impact, attacker, &push, 0x23);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, id, Shared_ActivityData, id));
+SAME_LAYOUT(HealthStats, AT(HealthStats, remap, Shared_BattleStats, impact_level_remap) && AT(HealthStats, max_health, Shared_BattleStats, max_health) && AT(HealthStats, flags_77, Shared_BattleStats, flags77) &&
+    AT(HealthStats, p78, Shared_BattleStats, flags78) && AT(HealthStats, flags_79, Shared_BattleStats, flags79));
+SAME_LAYOUT(CombatManager, AT(CombatManager, battle_mode, Shared_CombatManager, battle_mode_b));
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, x, Shared_Character, pos.x) && AT(Character, y, Shared_Character, pos.y) &&
+    AT(Character, z, Shared_Character, pos.z) && AT(Character, yaw, Shared_Character, yaw) && AT(Character, progress, Shared_Character, progress) &&
+    AT(Character, power, Shared_Character, power) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Character, anim_id, Shared_Character, anim.clip_id) && AT(Character, flags233, Shared_Character, flags233) && AT(Character, flags234, Shared_Character, flags234) &&
+    AT(Character, flags235, Shared_Character, flags235) && AT(Character, flags239, Shared_Character, flags239) && AT(Character, flags23a, Shared_Character, flags23a) &&
+    AT(Character, activity, Shared_Character, activity) && AT(Character, state30c, Shared_Character, state30c) && AT(Character, stats, Shared_Character, health.stats) &&
+    AT(Character, health_owner, Shared_Character, health.owner) && AT(Character, hp, Shared_Character, health.hp) && AT(Character, shield_strength, Shared_Character, health.shield_strength) &&
+    AT(Character, health_mode, Shared_Character, health.mode) && AT(Character, last_hitter, Shared_Character, health.last_hitter) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
+    AT(Character, flags5d0, Shared_Character, flags5d0) && AT(Character, last_attacker, Shared_Character, last_attacker) && AT(Character, last_attacker_uid, Shared_Character, last_attacker_uid) &&
+    AT(Character, weapon_kind, Shared_Character, weapon_kind));

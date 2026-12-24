@@ -8,47 +8,15 @@
    Xbox d1c95..d1ca3 passes the fighter, duration, signed effect and target. GC 8005049c tests the health returned by 800468e0. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct V3 {
-    f32 x, y, z;
-};
 
-struct Target {
-    char p0[6];
-    u16 id;
-    char p8[0xc4 - 8];
-    int char_type;
-};
-
-struct Rig {
-    char p0[0x78];
-    u8 b0 : 1, b1 : 1, b2 : 1, locked : 1, rest : 4;
-};
-
-struct Fighter {
-    char p0[0xc0];
-    void *power;
-    int char_type;
-    char pc8[0x233 - 0xc8];
-    u8 dead : 1, stunned : 1, b233_2 : 1, held : 1, b233_4 : 4;
-    u8 quiet : 1, alt : 1, b234_2 : 6;
-    char p235[0x239 - 0x235];
-    u8 b239_0 : 1, b239_1 : 1, b239_2 : 1, b239_3 : 1, b239_4 : 1, b239_5 : 1, frozen : 1, b239_7 : 1;
-    char p23a[0x30c - 0x23a];
-    u8 b30c_0 : 1, b30c_1 : 1, scripted : 1, b30c_3 : 5;
-    char p30d[0x310 - 0x30d];
-    Rig *rig;
-    char p314[0x34c - 0x314];
-    int mode;
-    char p350[0x5d0 - 0x350];
-    u8 b5d0_0 : 1, b5d0_1 : 1, b5d0_2 : 1, falling : 1, b5d0_4 : 4;
-    char p5d1[0x5e4 - 0x5d1];
-    Target *target;
-    int target_id;
-
+/* functions of this file on the shared Character */
+struct Fighter : Character {
     u8 busy() const {
         u8 r = 0;
-        if (falling || mode == 2 || mode == 4 || dead)
+        if (flags5d0.b3 || health.mode == 2 || health.mode == 4 || flags233.b0)
             r = 1;
         return r;
     }
@@ -64,19 +32,19 @@ extern char D_803c8678[];
 extern f32 sda_m7704;
 
 extern "C" int Rage_is_active(void *);
-extern "C" int Character_ApplyDamage(Fighter *, int, Target *, int);
-extern "C" void Character_StartImpactReaction(Fighter *, u16, Fighter *, V3 *, int);
-extern "C" void Character_notify_ai_of_hit(Fighter *, Target *, int);
-extern "C" void Light__5BurnsFP9Charactersfi(void *, Fighter *, s16, f32, Target *);
+extern "C" int Character_ApplyDamage(Character *, int, Character *, int);
+extern "C" void Character_StartImpactReaction(Character *, u16, Character *, V3 *, int);
+extern "C" void Character_notify_ai_of_hit(Character *, Character *, int);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, Character *, s16, f32, Character *);
 
-extern "C" void Character_TakeFireDamage(Fighter *f, Target *t)
+extern "C" void Character_TakeFireDamage(Character *f, Character *t)
 {
     u8 r;
-    if (f->stunned || f->busy() || f->scripted)
+    if (f->flags233.b1 || ((const Fighter *)f)->busy() || f->state30c.b2)
         return;
-    if (f->power && (u8)Rage_is_active(f->power))
+    if (((void *)f->power) && (u8)Rage_is_active(((void *)f->power)))
         return;
-    if (!f->frozen && !f->rig->locked) {
+    if (!f->flags239.b6 && !f->health.stats->flags78.b3) {
         int n;
         if (f->char_type == 0)
             n = rndi(sda_m7704 * (f32)(int)(20.0f * D_803c2e54.x2d28 + 0.5f));
@@ -84,20 +52,20 @@ extern "C" void Character_TakeFireDamage(Fighter *f, Target *t)
             n = (int)(20.0f * D_803c2e54.x2d2c + 0.5f);
         else
             n = 20;
-        f->target = t;
+        f->last_attacker = t;
         if (t)
-            f->target_id = t->id;
+            f->last_attacker_uid = t->uid;
         Character_ApplyDamage(f, n, t, 0);
         r = 0;
-        if (f->stunned && !f->held)
+        if (f->flags233.b1 && !f->flags233.b3)
             r = 1;
         if (r) {
             V3 z;
             z.x = 0.0f;
             z.y = 0.0f;
             z.z = 0.0f;
-            if (!f->quiet) {
-                if (f->alt)
+            if (!f->flags234.b0) {
+                if (f->flags234.b1)
                     Character_StartImpactReaction(f, 10, 0, &z, 0x23);
                 else
                     Character_StartImpactReaction(f, 8, 0, &z, 0x23);

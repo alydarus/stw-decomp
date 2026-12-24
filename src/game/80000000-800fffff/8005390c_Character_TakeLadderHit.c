@@ -84,3 +84,11 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(B, AT(B, x6, Shared_Character, uid) && AT(B, char_type, Shared_Character, char_type));
+SAME_LAYOUT(A, AT(A, pos_y, Shared_Character, pos.y) && AT(A, char_type, Shared_Character, char_type) && AT(A, flags233, Shared_Character, flags233) &&
+    AT(A, flags23a, Shared_Character, flags23a) && AT(A, activity_flags, Shared_Character, activity) && AT(A, activity_flags2, Shared_Character, activity.data.flags.byte.lo) &&
+    AT(A, health, Shared_Character, health) && AT(A, last_hitter, Shared_Character, health.last_hitter) && AT(A, last_attacker, Shared_Character, last_attacker) &&
+    AT(A, last_attacker_uid, Shared_Character, last_attacker_uid));

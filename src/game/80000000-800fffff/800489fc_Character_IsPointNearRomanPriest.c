@@ -5,22 +5,15 @@
  * follows that order. */
 /* Field names: character_generated.h; height (800489fc takes half of it). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct O {
-    u8 pad0[0x14];
-    f32 pos_x, pos_y, pos_z;
-    u8 pos_w[0xac - 0x20];
-    f32 height;
-    u8 padb0[0xc4 - 0xb0];
-    s32 char_type;
-} O;
 
-u8 Character_IsPointNearRomanPriest(O *o, f32 *p, int mode, u8 hit, int *k) {    /* 801b1ee8 is called with r5 = 2, r6 and r7 = r1+0xc loaded; not read here */
+u8 Character_IsPointNearRomanPriest(Character *o, f32 *p, int mode, u8 hit, int *k) {    /* 801b1ee8 is called with r5 = 2, r6 and r7 = r1+0xc loaded; not read here */
     f32 dx, dy, dz;
     if (o->char_type == 31) {
-        dz = o->pos_z - p[2];
-        dx = o->pos_x - p[0];
-        dy = o->pos_y - p[1];
+        dz = o->pos.z - p[2];
+        dx = o->pos.x - p[0];
+        dy = o->pos.y - p[1];
         dy += 0.5f * o->height;
         if (dx * dx + dy * dy + dz * dz < 2.25f) {
             return 1;

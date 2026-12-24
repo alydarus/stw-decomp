@@ -289,3 +289,11 @@ void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five
         hitB(a, &vel, n);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(S, AT(S, gore_colour, Shared_BattleStats, gore_colour_r) && AT(S, flags_7a, Shared_BattleStats, flags7a));
+SAME_LAYOUT(O, AT(O, pos_x, Shared_Character, pos.x) && AT(O, pos_y, Shared_Character, pos.y) && AT(O, pos_z, Shared_Character, pos.z) &&
+    AT(O, xb4, Shared_Character, kind_flags) && AT(O, char_type, Shared_Character, char_type) && AT(O, skeleton, Shared_Character, anim.skeleton) &&
+    AT(O, bone_matrices, Shared_Character, anim.bone_matrices) && AT(O, anim_id, Shared_Character, anim.clip_id) && AT(O, flags233, Shared_Character, flags233) &&
+    AT(O, stats, Shared_Character, health.stats) && AT(O, order_next, Shared_Character, order_next) && AT(O, weapon_kind, Shared_Character, weapon_kind));

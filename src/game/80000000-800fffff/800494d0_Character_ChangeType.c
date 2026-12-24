@@ -2,7 +2,7 @@
    char_type (+0xc4): include/include/character_generated.h. 80358f58 is the ActiveCharacters object of 800456fc and 80044474. */
 #include "match/ctx.h"
 #include "include/game_enums.h"
-struct Character { char p0[0xc4]; int char_type; };
+#include "include/shared/character.h"
 struct ActiveCharacters;
 extern struct ActiveCharacters D_80358F58;
 void ActiveCharacters_ChangeType(struct ActiveCharacters *, struct Character *, int, int);

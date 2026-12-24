@@ -8,36 +8,17 @@
    const inline; read directly it merges with the earlier load (80 words).
    The activity receiver includes an owner pointer at +0x80, passed to the constructor at 80099e58..5c. */
 /* Field names: char_type (character_generated.h). */
+#include "include/shared/character.h"
 typedef unsigned char u8;
 
-struct Fighter;
-struct Flinch {
-    u8 f0 : 1, on : 1, f2 : 2, shake : 1, f5 : 3;
-    u8 g0 : 3, flash : 1, g4 : 4;
-    char p2[0x80 - 2];
-    Fighter *owner;
-};
+struct Character;
 
-struct Fighter {
-    char p0[0xc4];
-    int char_type;
-    char pc8[0x233 - 0xc8];
-    u8 dead : 1, b233 : 7;
-    char p234[0x24c - 0x234];
-    Flinch flinch;
-    char p2d0[0x31a - 0x2d0];
-    short health;
-    char p31c[0x34c - 0x31c];
-    int mode;
-    char p350[0x548 - 0x350];
-    void *ai;
-    char p54c[0x5d0 - 0x54c];
-    u8 b5d0_0 : 1, guard : 1, b5d0_2 : 1, falling : 1, b5d0_4 : 4;
-
-    Flinch *flinch_ctl() { return &flinch; }
+/* functions of this file on the shared Character */
+struct Fighter : Character {
+    ActivitySlot *flinch_ctl() { return &activity; }
     u8 knocked() const {
         u8 r = 0;
-        if (falling || mode == 8)
+        if (flags5d0.b3 || health.mode == 8)
             r = 1;
         return r;
     }
@@ -45,45 +26,45 @@ struct Fighter {
 
 extern "C" {
 void CombatManager_post_note1000000(void *ai, void *blast);
-int Character_ApplyDamage(Fighter *a, int health, Fighter *b, int k);
-void Activities_StartKilledToStone(Flinch *f);
-void Character_KillToStone(Fighter *a, void *blast, float dist2, float range);    /* the callers load f1 and f2 (80099588, 80099db8); not read here */
+int Character_ApplyDamage(Character *a, int health, Character *b, int k);
+void Activities_StartKilledToStone(ActivitySlot *f);
+void Character_KillToStone(Character *a, void *blast, float dist2, float range);    /* the callers load f1 and f2 (80099588, 80099db8); not read here */
 }
 
-static inline int kind_of(const Fighter *a) { return a->char_type; }
+static inline int kind_of(const Character *a) { return a->char_type; }
 
-static inline u8 stunned_by(const Fighter *a, u8 fall)
+static inline u8 stunned_by(const Character *a, u8 fall)
 {
     u8 r = 0;
-    if (fall || a->mode == 2 || a->mode == 3)
+    if (fall || a->health.mode == 2 || a->health.mode == 3)
         r = 1;
     return r;
 }
 
-void Character_KillToStone(Fighter *a, void *blast, float, float)
+void Character_KillToStone(Character *a, void *blast, float, float)
 {
-    if (a->dead)
+    if (a->flags233.b0)
         return;
     if (a->char_type == 0x10) {
-        CombatManager_post_note1000000(a->ai, blast);
+        CombatManager_post_note1000000(((void *)a->combat_mgr), blast);
         return;
     }
-    u8 fall = a->falling;
+    u8 fall = a->flags5d0.b3;
     if (stunned_by(a, fall)) {
         if (kind_of(a) == 0 && fall)
-            a->falling = 0;
+            a->flags5d0.b3 = 0;
         else
             return;
     }
     if (a->char_type == 0x19 || a->char_type == 0x1a || a->char_type == 0x12)
         return;
-    if (a->knocked())
-        a->mode = 0;
-    if (Character_ApplyDamage(a, a->health, 0, 0) == 0) {
-        Flinch *f = a->flinch_ctl();
-        f->on = 1;
-        f->shake = 1;
-        f->flash = 1;
+    if (((const Fighter *)a)->knocked())
+        a->health.mode = 0;
+    if (Character_ApplyDamage(a, a->health.hp, 0, 0) == 0) {
+        ActivitySlot *f = ((Fighter *)a)->flinch_ctl();
+        f->data.flags.half.f1 = 1;
+        f->data.flags.half.f4 = 1;
+        f->data.flags.half.f11 = 1;
         Activities_StartKilledToStone(f);
     }
 }

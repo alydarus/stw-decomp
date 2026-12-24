@@ -6,39 +6,24 @@
 /* [FP-CL120a] 8005130c: direction a->b normalised, then sent with the bone matrix. ORIGINAL READS UNSET VALUE: tt.w is never
    written; d->w = t->w copies it and scl() passes it on to nn.w (DOL lfs f4, 0x28(r1) / stfs f4, 0x38(r1)) (fix for PC port: set w). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct { float m[4][4]; } M44;
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct {
     char p[0x30];
     u8 hi : 1, format : 7;
     char p31[0x3c - 0x31];
     s8 volume[2];
 } En;
-typedef struct {
+typedef struct Skeleton {
     char p[4];
     int bone_count;
     char p8[4];
     En *anims[0x184];
     char p61c[8];
     u8 bone_map[0x23];
-} T;
-typedef struct {
-    char p[0x14];
-    V4 pos;
-    char p24[0xc4 - 0x24];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    T *skeleton;
-    M44 *bone_matrices;
-    char p190[0x1ac - 0x190];
-    int anim_id;
-    char p1b0[0x5f4 - 0x1b0];
-    int weapon_kind;
-    int second_volume_index;
-} A;
+} Skeleton;
 double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern int D_80351c88[];
@@ -82,13 +67,13 @@ inline static f32 My_sqrtf(f32 x)
 
 static inline f32 sq(double a) { return (f32)a * (f32)a; }
 
-static inline M44 *getm(A *q, T *t, int c) {
+static inline M44 *getm(Character *q, Skeleton *t, int c) {
     u8 idx;
     if (t == 0) return &D_80350938;
     idx = (s8)c;
     if ((s8)c < 0x23) idx = t->bone_map[(s8)c];
     if (idx >= t->bone_count) idx = t->bone_map[0];
-    return &q->bone_matrices[idx];
+    return &q->anim.bone_matrices[idx];
 }
 
 static inline void Sq(float *px) {
@@ -122,7 +107,7 @@ static inline void Sq(float *px) {
     }
 }
 static inline void scl(V4 *o, V4 *v, f32 s, f32 w) { o->x = v->x * s; o->y = v->y * s; o->z = v->z * s; o->w = w; }
-void Character_SpawnShieldSparks(A *a, A *b, int x)    /* x: 8004da30 is called with r5 = 0; not read here */
+void Character_SpawnShieldSparks(Character *a, Character *b, int x)    /* x: 8004da30 is called with r5 = 0; not read here */
 {
     float v[20];
     V4 nn;
@@ -131,8 +116,8 @@ void Character_SpawnShieldSparks(A *a, A *b, int x)    /* x: 8004da30 is called 
     V4 *n = &nn;
     V4 *t = &tt;
     V4 *d = &dd;
-    A *s;
-    T *tb;
+    Character *s;
+    Skeleton *tb;
     En *e;
     int k;
     f32 inv;
@@ -152,8 +137,8 @@ void Character_SpawnShieldSparks(A *a, A *b, int x)    /* x: 8004da30 is called 
         scl(n, d, inv, w);
     }
     d->x = n->x; d->y = n->y; d->z = n->z;
-    tb = b->skeleton;
-    e = tb->anims[b->anim_id];
+    tb = b->anim.skeleton;
+    e = tb->anims[b->anim.clip_id];
     if (e->format == 1) k = e->volume[1];
     else k = 8;
     if (k == 8) ShieldVolume_world_points_single(&b->weapon_kind, v, getm(b, tb, D_80351c88[b->second_volume_index]));

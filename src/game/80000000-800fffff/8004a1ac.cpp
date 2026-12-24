@@ -3,31 +3,24 @@
    navigator (combat manager as in 800e51bc). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
-typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct A A;
-struct Ob { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual A *get(); };
-typedef struct T { char p[0x2c]; A *target; char p30[0x3c - 0x30]; BF flags3c; char p3d[0x88 - 0x3d]; A *old_target; char p8c[0x98 - 0x8c]; unsigned int target_uid; } T;
-typedef struct M { char p[0x104]; T *navigator; } M;
-typedef struct Progress { char p0[0xd0]; char score[4]; } Progress;     /* 800585ec */
-typedef struct Sl { A *x0; char p4[0x13 - 4]; BF x13; } Sl;
-struct A {
-    char p0[0xbc]; Progress *progress; char pc0[4]; int char_type; char pc8[0x232 - 0xc8]; u8 alliance_group;
-    char p233[0x30c - 0x233]; BF state30c; char p30d[0x31a - 0x30d]; short health_hp; char p31c[0x374 - 0x31c];
-    Sl x374[8]; char p414[0x548 - 0x414]; M *combat_mgr; char p54c[0x5d0 - 0x54c]; BF flags5d0;
-};
-extern A *sda_m7708;
+typedef struct Character Character;
+struct Ob { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual Character *get(); };
+typedef struct TargetModule { char p[0x2c]; Character *target; char p30[0x3c - 0x30]; Bits8 flags3c; char p3d[0x88 - 0x3d]; Character *old_target; char p8c[0x98 - 0x8c]; unsigned int target_uid; } TargetModule;
+typedef struct PlayerProgress { char p0[0xd0]; char score[4]; } PlayerProgress;     /* 800585ec */
+extern Character *sda_m7708;
 extern u32 D_8038ca98[];
 extern char D_8035b330[];
 extern "C" Ob *EntityManager_get_entity_mapped(void *, int);
-extern "C" u8 Character_IsBystanderNear(A *, A *);
-extern "C" u8 attacker_in_front_of(A *, A *, float);
+extern "C" u8 Character_IsBystanderNear(Character *, Character *);
+extern "C" u8 attacker_in_front_of(Character *, Character *, float);
 extern "C" void Score_AddXp(void *, int, int, int, int, int, int);
-static inline A *getT(T *t) {
+static inline Character *getT(TargetModule *t) {
     if (t->flags3c.b4) {
         if (t->target_uid) {
             Ob *o = EntityManager_get_entity_mapped(D_8035b330, t->target_uid);
@@ -49,17 +42,17 @@ static inline u8 isX(int k) {
     }
     return r;
 }
-static inline bool ok(Sl *s, A *self) { return s->x0 && s->x0 != self && s->x13.b0; }
+static inline bool ok(AttackGroup *s, Character *self) { return s->leader && s->leader != self && s->flags.b0; }
 static inline u32 hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
-static inline A *slot(A *e, A *self) {
-    Sl *p = e->x374;
+static inline Character *slot(Character *e, Character *self) {
+    AttackGroup *p = e->health.groups;
     int off;
-    Sl *q;
+    AttackGroup *q;
     s8 i;
     for (i = 0; i < 8; i += 2) {
-        off = i * sizeof(Sl);
+        off = i * sizeof(AttackGroup);
         q = &p[i];
-        if (q->x0 && q->x0 != self && q->x13.b0) return *(A **)((char *)p + off);
+        if (q->leader && q->leader != self && q->flags.b0) return *(Character **)((char *)p + off);
     }
     return 0;
 }
@@ -67,12 +60,12 @@ static inline void play(int x) {
     if (x) Score_AddXp(sda_m7708->progress->score, 0, 0x96, 0x17, 0, 0, -1);
     else Score_AddXp(sda_m7708->progress->score, 0, 0xfa, 0x18, 0, 0, -1);
 }
-extern "C" void fn_8004a1ac(A *self, u8 flag) {
-    A *t;
+extern "C" void fn_8004a1ac(Character *self, u8 flag) {
+    Character *t;
     if (!self->combat_mgr) return;
     t = getT(self->combat_mgr->navigator);
     if (flag) {
-        A *e;
+        Character *e;
         if (t == 0 || t == sda_m7708) e = self->combat_mgr->navigator->old_target;
         else if (Character_IsBystanderNear(t, self)) e = t;
         else e = 0;
@@ -83,11 +76,11 @@ extern "C" void fn_8004a1ac(A *self, u8 flag) {
         if (slot(e, self)) return;
         play(isX(e->char_type));
     } else {
-        A *p;
+        Character *p;
         if (!t) return;
         p = sda_m7708;
         if (t == p) {
-            A *n = self->combat_mgr->navigator->old_target;
+            Character *n = self->combat_mgr->navigator->old_target;
             t = n;
             if (!n) return;
         }
@@ -96,7 +89,7 @@ extern "C" void fn_8004a1ac(A *self, u8 flag) {
         if (attacker_in_front_of(t, self, 0.0f) && !isX(t->char_type)) {
             if (t->flags5d0.b1) return;
             if (!t->combat_mgr) return;
-            if (t->state30c.b1 && getT(t->combat_mgr->navigator) == self && t->health_hp > 0x32) return;
+            if (t->state30c.b1 && getT(t->combat_mgr->navigator) == self && t->health.hp > 0x32) return;
         }
         play(isX(t->char_type));
     }

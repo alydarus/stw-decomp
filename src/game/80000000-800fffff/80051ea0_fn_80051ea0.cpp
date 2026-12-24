@@ -19,59 +19,47 @@
  */
 /* Field names: character_generated.h; bone_map (skeleton_generated.h); weapon (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 extern "C" {
 
-typedef struct { f32 m[4][4]; } M_40;
-typedef struct { f32 x, y, z, w; } P4;
 typedef struct { char p0[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 weapon; } A_40;
-typedef struct {
+typedef struct Skeleton {
     char p0[4];
     int x4;
     char p8[4];
     A_40 *xc[0x184];
     char p61c[8];
     u8 bone_map[0x23];
-} Sk;
-typedef struct {
-    char p0[0xc4];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    Sk *skeleton;
-    M_40 *bone_matrices;
-    char p190[0x1ac - 0x190];
-    int anim_id;
-    char p1b0[0x5f4 - 0x1b0];
-    int weapon_kind;
-} E;
+} Skeleton;
 struct T_8038d9e0;
 
-extern M_40 D_80350938;
+extern M44 D_80350938;
 extern int D_80351b98[];
 extern T_8038d9e0 D_8038d9e0;
-extern void WeaponVolume_world_points_single(const int *, P4 *, const M_40 *);
-extern void WeaponVolume_world_points(const int *, int, P4 *, const M_40 *);
-extern void fn_800e0268(T_8038d9e0 *, P4 *);
+extern void WeaponVolume_world_points_single(const int *, V4 *, const M44 *);
+extern void WeaponVolume_world_points(const int *, int, V4 *, const M44 *);
+extern void fn_800e0268(T_8038d9e0 *, V4 *);
 
-static inline M_40 *mtx_80051ea0(E *q, int n)
+static inline M44 *mtx_80051ea0(Character *q, int n)
 {
     s8 c;
     u8 k;
-    if (q->skeleton == 0) return &D_80350938;
+    if (q->anim.skeleton == 0) return &D_80350938;
     c = n;
     k = c;
-    if (c < 0x23) k = q->skeleton->bone_map[c];
-    if (k >= q->skeleton->x4) k = q->skeleton->bone_map[0];
-    return &q->bone_matrices[k];
+    if (c < 0x23) k = q->anim.skeleton->bone_map[c];
+    if (k >= q->anim.skeleton->x4) k = q->anim.skeleton->bone_map[0];
+    return &q->anim.bone_matrices[k];
 }
 
-static inline void w_80051ea0(E *e)
+static inline void w_80051ea0(Character *e)
 {
-    P4 pts[4];
+    V4 pts[4];
     A_40 *t;
     int v;
 
-    t = e->skeleton->xc[e->anim_id];
+    t = e->anim.skeleton->xc[e->anim.clip_id];
     if (t->lo == 1) v = t->weapon;
     else v = 0x3c;
     if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, pts, mtx_80051ea0(e, D_80351b98[e->weapon_kind]));
@@ -79,7 +67,7 @@ static inline void w_80051ea0(E *e)
     fn_800e0268(&D_8038d9e0, &pts[1]);
 }
 
-void fn_80051ea0(E *a, E *e)
+void fn_80051ea0(Character *a, Character *e)
 {
     if (a->char_type == 0 || e->char_type == 0) w_80051ea0(e);
 }

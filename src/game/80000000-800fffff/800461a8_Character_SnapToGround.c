@@ -2,18 +2,15 @@
 /* Field names: ground_y, surface_type (80042258: ground under the feet, its normal and surface, roof above);
    cell_link (80044474, 80049390: cell of the 40 x 40 grid). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef short s16;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { float x, y, z, w; } V4;
-typedef struct { float x, y, z; } V3;
 typedef struct { char p[4]; float x40; char p44[8]; V4 *x4c; char p50[4]; s16 x54; s16 x56; int x58; } Hit;
-typedef struct { char p[0x1c8]; V4 v1c8; char p1d8[0x220 - 0x1d8]; s16 x220; s16 x222; float ground_y; char p228[0x234 - 0x228]; struct F8 f234; struct F8 f235; char p236[0x244 - 0x236]; int surface_type; char p248[0x610 - 0x248]; char cell_link[4]; } E;
 extern void *sda_m7538;
 extern void *Grid_GetHeightAndNormal(void *, V4 *, V4 *, float *);
 extern u8 HullSet_SweepVertical(void *, V4 *, V4 *, Hit *, int, float);
 extern void CellLink_MoveTo(void *, void *);
-void Character_SnapToGround(E *e, V4 *p, u8 f) {
+void Character_SnapToGround(Character *e, V4 *p, u8 f) {
     float y;
     V4 nrm;
     V4 a;
@@ -35,28 +32,28 @@ void Character_SnapToGround(E *e, V4 *p, u8 f) {
         y = hit.x40;
         n = hit.x4c;
     }
-    e->f235.a3 = 0;
+    e->flags235.b3 = 0;
     if (r) {
         e->ground_y = hit.x40;
-        e->v1c8.x = n->x;
-        e->v1c8.y = n->y;
-        e->v1c8.z = n->z;
-        e->v1c8.w = n->w;
-        e->x220 = hit.x54;
-        e->x222 = hit.x56;
-        e->f234.a2 = 0;
-        e->surface_type = hit.x58;
+        e->ground_normal.x = n->x;
+        e->ground_normal.y = n->y;
+        e->ground_normal.z = n->z;
+        e->ground_normal.w = n->w;
+        e->platform = hit.x54;
+        e->area = hit.x56;
+        e->flags234.b2 = 0;
+        e->ground_surface = hit.x58;
     } else {
         e->ground_y = y;
-        e->v1c8.x = n->x;
-        e->v1c8.y = n->y;
-        e->v1c8.z = n->z;
-        e->v1c8.w = n->w;
-        e->x220 = -1;
-        e->x222 = -1;
-        e->f234.a2 = 1;
-        e->surface_type = 3;
+        e->ground_normal.x = n->x;
+        e->ground_normal.y = n->y;
+        e->ground_normal.z = n->z;
+        e->ground_normal.w = n->w;
+        e->platform = -1;
+        e->area = -1;
+        e->flags234.b2 = 1;
+        e->ground_surface = 3;
     }
     if (f) p->y = e->ground_y;
-    CellLink_MoveTo(e->cell_link, g);
+    CellLink_MoveTo(&e->link, g);
 }

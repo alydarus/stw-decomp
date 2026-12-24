@@ -9,51 +9,44 @@
 /* Field names: character_generated.h. */
 /* 80050c88 reads the word at source character +0x5f4. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct F8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct O {
-    char p0[0xc4]; int char_type;
-    char pc8[0x233 - 0xc8]; F8 flags233;
-    char p234[0x31a - 0x234]; s16 health_hp;
-    char p31c[0x34c - 0x31c]; int health_mode;
-    char p350[0x5d0 - 0x350]; F8 flags5d0; char p5d1[0x5f4 - 0x5d1]; int weapon_kind;
-};
 
 extern "C" {
-void Character_RumbleShort(O *o); /* GC 0x8004e8d8 moves o into r3 just before the call (catalogue: void) */
-int Character_ApplyDamage(O *o, s16 dmg, O *src, int f);
-void Character_SpawnHitEffects(O *o, O *src, bool flag, f32 t);
+void Character_RumbleShort(Character *o); /* GC 0x8004e8d8 moves o into r3 just before the call (catalogue: void) */
+int Character_ApplyDamage(Character *o, s16 dmg, Character *src, int f);
+void Character_SpawnHitEffects(Character *o, Character *src, bool flag, f32 t);
 }
 
-static inline bool IsDead(const O *o)
+static inline bool IsDead(const Character *o)
 {
-    return o->flags233.b6;
+    return o->flags233.b1;
 }
 
-static inline bool dead_without_10(const O *o)
+static inline bool dead_without_10(const Character *o)
 {
-    return IsDead(o) && !o->flags233.b4;
+    return IsDead(o) && !o->flags233.b3;
 }
 
-static inline u8 blocked(O *o)
+static inline u8 blocked(Character *o)
 {
     u8 r = 0;
-    if (o->flags5d0.b4 || o->health_mode == 2 || o->health_mode == 4 || o->flags233.b7) {
+    if (o->flags5d0.b3 || o->health.mode == 2 || o->health.mode == 4 || o->flags233.b0) {
         r = 1;
     }
     return r;
 }
 
-static inline u8 no_hit(O *o)
+static inline u8 no_hit(Character *o)
 {
     u8 r = 0;
-    if (o->flags5d0.b4 || o->health_mode == 2 || o->health_mode == 3) {
+    if (o->flags5d0.b3 || o->health.mode == 2 || o->health.mode == 3) {
         r = 1;
     }
     return r;
 }
 
-extern "C" void Character_TakeThrowDamage(O *o, O *src)
+extern "C" void Character_TakeThrowDamage(Character *o, Character *src)
 {
     if (IsDead(o)) {
         return;
@@ -61,7 +54,7 @@ extern "C" void Character_TakeThrowDamage(O *o, O *src)
     if (blocked(o)) {
         return;
     }
-    s16 dmg = o->health_hp;
+    s16 dmg = o->health.hp;
     if (o->char_type == 0) {
         Character_RumbleShort(o);
         dmg = 0x1e;

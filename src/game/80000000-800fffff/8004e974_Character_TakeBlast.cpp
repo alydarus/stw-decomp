@@ -6,22 +6,16 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
     void Scale(float k) { x = x * k; y = y * k; z = z * k; }
 };
-struct Activity { Bits x0; Bits x1; };
-struct Stats {
-    char p0[4];
-    float weight;
-    float lift;
-    char pc[0x77 - 0xc];
-    u8 x77_0 : 2, explodes : 2, x77_4 : 4;
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct Character;
-struct Body {
+struct Order {
     virtual void v0();
     virtual void v1();
     virtual void v2();
@@ -100,36 +94,6 @@ struct Body {
     virtual void v75();
     virtual void TakeHit(Character *by, int damage, int, int);
 };
-struct Character {
-    char p0[6];
-    u16 id;
-    char p8[0xc4 - 8];
-    int type;
-    char pc8[0x1ac - 0xc8];
-    int motion;
-    char p1b0[0x233 - 0x1b0];
-    Bits flags233;
-    Bits flags234;
-    char p235[0x23a - 0x235];
-    Bits flags23a;
-    char p23b[0x24c - 0x23b];
-    Activity activity;
-    char p24e[0x254 - 0x24e];
-    int activity_id;
-    char p258[0x310 - 0x258];
-    Stats *stats;
-    char p314[0x31a - 0x314];
-    short health;
-    char p31c[0x34c - 0x31c];
-    int mode;
-    char p350[0x53c - 0x350];
-    Body *body;
-    char p540[0x5d0 - 0x540];
-    Bits flags5d0;
-    char p5d1[0x5e4 - 0x5d1];
-    Character *lastAttacker;
-    int lastAttackerId;
-};
 struct Tuning { char p0[0x2d28]; float damageToPlayer; };
 extern Tuning D_803c2e54;
 extern char D_803af484[];
@@ -145,33 +109,33 @@ void Speech_react_to_hit(Character *);
 void Speech_say_line5_if_near(Character *);
 void Speech_say_line6_if_near(Character *);
 int Character_ApplyDamage(Character *, int, Character *, int);
-void Activities_StartExplosiveDeath(Activity *, Character *, int, u8);
+void Activities_StartExplosiveDeath(ActivityData *, Character *, int, u8);
 void Light__5BurnsFP9Charactersfi(void *, Character *, int, float, Character *);
 float Rng_float(int *);
 int fn_802060e0(int *);
 u16 Impact_ToDeathImpact(u16);
-void Character_StartImpactReactionFrom(Character *, u16, int, Vec4 *, int);
-void Character_TakeBlast(float range, float distance, float damage, Character *c, int from, const Vec4 *way, u8 loud, Character *by, u8 fades);
+void Character_StartImpactReactionFrom(Character *, u16, int, V4 *, int);
+void Character_TakeBlast(float range, float distance, float damage, Character *c, int from, const V4 *way, u8 loud, Character *by, u8 fades);
 }
-static inline int TypeOf(const Character *c) { return c->type; }
+static inline int TypeOf(const Character *c) { return c->char_type; }
 static inline u8 CannotExplode(Character *c) {
     u8 is = 0;
-    if (c->flags5d0.b3 || c->mode == 2 || c->mode == 3) is = 1;
+    if (c->flags5d0.b3 || c->health.mode == 2 || c->health.mode == 3) is = 1;
     return is;
 }
 static inline u8 IsDown(Character *c) {
     u8 is = 0;
-    if (c->mode == 2 || c->mode == 4) is = 1;
+    if (c->health.mode == 2 || c->health.mode == 4) is = 1;
     return is;
 }
 static inline u8 CannotBePushed(Character *c) {
     u8 is = 0;
-    if (c->mode == 2 || c->mode == 3 || c->mode == 8) is = 1;
+    if (c->health.mode == 2 || c->health.mode == 3 || c->health.mode == 8) is = 1;
     return is;
 }
 static inline u8 CannotReact(Character *c) {
     u8 is = 0;
-    if (c->flags5d0.b3 || c->mode == 2 || c->mode == 4 || c->flags233.b0) is = 1;
+    if (c->flags5d0.b3 || c->health.mode == 2 || c->health.mode == 4 || c->flags233.b0) is = 1;
     return is;
 }
 /* the mark on the screen */
@@ -182,55 +146,55 @@ static inline void ShowHit(Character *c, Character *by) {
     }
 }
 static inline void Explode(Character *c, Character *by, u8 airborne) {
-    Activity *a = &c->activity;
-    a->x0.b1 = 1;
-    a->x0.b4 = 1;
-    a->x1.b3 = 1;
+    ActivityData *a = &c->activity.data;
+    a->flags.half.f1 = 1;
+    a->flags.half.f4 = 1;
+    a->flags.half.f11 = 1;
     Activities_StartExplosiveDeath(a, by, 1, airborne);
 }
-static inline float LiftOf(const Character *c) { return c->stats->lift; }
+static inline float LiftOf(const Character *c) { return c->health.stats->inv_mass; }
 /* a blast reaches a character: damage by distance, then how it is thrown */
-void Character_TakeBlast(float range, float distance, float damage, Character *c, int from, const Vec4 *way, u8 loud, Character *by, u8 fades) {
+void Character_TakeBlast(float range, float distance, float damage, Character *c, int from, const V4 *way, u8 loud, Character *by, u8 fades) {
     float nearness, force, hurt;
     bool killed;
     u16 impact;
-    Vec4 push;
-    c->lastAttacker = by;
-    if (by) c->lastAttackerId = by->id;
+    V4 push;
+    c->last_attacker = by;
+    if (by) c->last_attacker_uid = by->uid;
     nearness = (range - distance) / range;
     force = 1.0f;
     if (fades) force = nearness;
     {
         float full = damage * force;
-        if (c->type == 0) hurt = sda_m7704 * (full * D_803c2e54.damageToPlayer);
+        if (c->char_type == 0) hurt = sda_m7704 * (full * D_803c2e54.damageToPlayer);
         else hurt = full;
     }
     if (c->flags23a.b6) {
         Character_TakeSimpleDamage(c, (u32)hurt, by);
         return;
     }
-    if (c->activity_id == 0x3f) return;
+    if (c->activity.data.id == 0x3f) return;
     if (TypeOf(c) == 0x39 || TypeOf(c) == 0x4c) return;
-    if (c->type == 0x35) {
+    if (c->char_type == 0x35) {
         fn_80204340(D_803af484, 0x8f, c);
         static u32 blastDamage = 250;
         hurt = blastDamage;
     }
-    if (c->type == 0x3f || c->type == 0x48) {
+    if (c->char_type == 0x3f || c->char_type == 0x48) {
         if (!c->flags23a.b6) {
             fn_8015e46c(c, 0xf, -1);
             ShowHit(c, by);
         }
-        c->body->TakeHit(by, (int)hurt, 0, 0);
+        c->order_cur->TakeHit(by, (int)hurt, 0, 0);
         return;
     }
     killed = Character_ApplyDamage(c, (int)hurt, by, 1) <= 0;
-    if ((killed || nearness > 0.5f) && c->stats->explodes) {
+    if ((killed || nearness > 0.5f) && (WHOLE_BYTE(c->health.stats->flags77) >> 4 & 0x3)) {
         if (!CannotExplode(c)) {
             if (!c->flags234.b0) Explode(c, by, 0);
             Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, by);
             killed = 1;
-            hurt = c->health;
+            hurt = c->health.hp;
         }
     }
     if (!c->flags23a.b6) {
@@ -241,7 +205,7 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
             fn_8015e46c(c, 0x2b, -1);
             if (by) {
                 Speech_say_line6_if_near(by);
-                if (by->motion == 0x66) fn_8015e46c(c, 0x2f, -1);
+                if (by->anim.clip_id == 0x66) fn_8015e46c(c, 0x2f, -1);
                 else fn_8015e46c(c, 0x11, -1);
             } else {
                 fn_8015e46c(c, 0x11, -1);
@@ -255,7 +219,7 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
         push.Set(0.0f, 8.0f, 10.0f);
         impact = 0x14;
     } else if (killed || !CannotReact(c)) {
-        if (force > 0.5f && c->type != 0 && c->stats->weight < 300.0f) {
+        if (force > 0.5f && c->char_type != 0 && c->health.stats->mass < 300.0f) {
             if (!CannotBePushed(c)) {
                 float speed = 0.01f * hurt;
                 push = *way;
@@ -278,7 +242,7 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
             impact = 1;
         }
     }
-    if (c->stats->explodes) {
+    if ((WHOLE_BYTE(c->health.stats->flags77) >> 4 & 0x3)) {
         if (!CannotExplode(c) && impact != 7) {
             u8 airborne = 0;
             if (c->flags234.b1 || c->flags234.b0) airborne = 1;

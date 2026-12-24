@@ -14,37 +14,18 @@
    - Player, Tuning and EntityManager globals follow 80252910, 8004f044 and 802052c0 respectively. */
 /* Field names: pickup_health (8006aeb4). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
-
-struct BattleStats {
-    char pad0[0x56];
-    u8 death_drop_pickup_type;
-    u8 death_drop_pickup_chance;
-    u8 death_drop_pickup_count;
-};
 
 struct Character;
-struct Health {
-    BattleStats *stats;
-    Character *owner;
-    char pad8[2];
-    s16 hp;
+/* functions of this file on the shared Health */
+struct HealthFns : Health {
     u8 drop_type() const { return stats->death_drop_pickup_type; }
     u8 drop_chance() const { return stats->death_drop_pickup_chance; }
     u8 drop_count() const { return stats->death_drop_pickup_count; }
 };
 
-struct Character {
-    char pad0[0x237];
-    u8 kill_flag;
-    char pad238;
-    Bits flags239;
-    char pad23a[0x310 - 0x23a];
-    Health health;
-    char pad31c[0x5b8 - 0x31c];
-    u8 x5b8[4];
-};
 
 struct Tuning { char pad0[0x2d1c]; u16 x2d1c; };
 struct EntityManager { char pad0[0x3ee8]; u16 pickup_health; };
@@ -63,22 +44,22 @@ void death_drop_pickups(Character *c);
 
 void death_drop_pickups(Character *c)
 {
-    if (c->flags239.b40 && c->kill_flag != 0) {
-        if (c->health.drop_type() != 0) {
-            u8 chance = c->health.drop_chance();
+    if (c->flags239.b1 && c->kill_flag != 0) {
+        if (((const HealthFns &)c->health).drop_type() != 0) {
+            u8 chance = ((const HealthFns &)c->health).drop_chance();
             if (chance == 100 || Rng_int(&sda_m6630, 100) <= chance)
-                Character_AddDeathDrop(c, c->health.drop_type(), c->health.drop_count());
+                Character_AddDeathDrop(c, ((const HealthFns &)c->health).drop_type(), ((const HealthFns &)c->health).drop_count());
         }
-        if (c->health.drop_type() != 0 || c->health.drop_chance() < 100) {
+        if (((const HealthFns &)c->health).drop_type() != 0 || ((const HealthFns &)c->health).drop_chance() < 100) {
             u8 ok, i;
-            if (sda_m7708->health.drop_type() != 0) {
-                u8 chance = sda_m7708->health.drop_chance();
+            if (((const HealthFns &)sda_m7708->health).drop_type() != 0) {
+                u8 chance = ((const HealthFns &)sda_m7708->health).drop_chance();
                 if (chance == 100 || Rng_int(&sda_m6630, 100) <= chance)
-                    Character_AddDeathDrop(c, sda_m7708->health.drop_type(), sda_m7708->health.drop_count());
+                    Character_AddDeathDrop(c, ((const HealthFns &)sda_m7708->health).drop_type(), ((const HealthFns &)sda_m7708->health).drop_count());
             }
             ok = 1;
             for (i = 0; i < 4; i++) {
-                if (c->x5b8[i] == 3 || c->x5b8[i] == 2 || c->x5b8[i] == 1) {
+                if (c->drop_types[i] == 3 || c->drop_types[i] == 2 || c->drop_types[i] == 1) {
                     ok = 0;
                     break;
                 }
@@ -87,7 +68,7 @@ void death_drop_pickups(Character *c)
                 u16 have = sda_m7708->health.hp + D_8035b330.pickup_health;
                 u16 limit = (f32)D_803c2e54.x2d1c;
                 if (have < limit && (u16)Rng_int(&sda_m6630, limit * 3 >> 1) > have)
-                    Character_AddDeathDrop(c, 1, sda_m7708->health.drop_count());
+                    Character_AddDeathDrop(c, 1, ((const HealthFns &)sda_m7708->health).drop_count());
             }
         }
     }

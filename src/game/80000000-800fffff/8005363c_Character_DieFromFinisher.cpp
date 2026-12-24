@@ -122,3 +122,11 @@ extern "C" void Character_DieFromFinisher(Character *o, Character *q) {
     v = o->pos - v;
     fn_80020ed4(&o->act, &v, &s, 1);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Stats, AT(Stats, flags_7a, Shared_BattleStats, flags7a));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, yaw, Shared_Character, yaw) && AT(Character, x180, Shared_Character, anim.height) &&
+    AT(Character, skel, Shared_Character, anim.skeleton) && AT(Character, bones, Shared_Character, anim.bone_matrices) && AT(Character, ground_y, Shared_Character, ground_y) &&
+    AT(Character, flags233, Shared_Character, flags233) && AT(Character, flags234, Shared_Character, flags234) && AT(Character, act, Shared_Character, activity) &&
+    AT(Character, stats, Shared_Character, health.stats) && AT(Character, mode, Shared_Character, weapon_kind));

@@ -2,9 +2,9 @@
    char_type, flags233, order_cur, flags5d0: character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct B {
     virtual void d0();
     virtual void d1();
@@ -54,7 +54,7 @@ struct B {
     virtual void d45();
     virtual u8 f46();
 };
-struct C {
+struct Order {
     virtual void d0();
     virtual void d1();
     virtual void d2();
@@ -133,24 +133,23 @@ struct C {
     virtual void d75();
     virtual void f76(B *, int, int, int);
 };
-struct O { char p[0xc4]; int char_type; char pc8[0x233 - 0xc8]; F8 flags233; char p234[0x53c - 0x234]; C *order_cur; char p540[0x5d0 - 0x540]; F8 flags5d0; };
-extern "C" u32 Character_TakeMissileHit(O *, int, int, B *, int, u8, int, int, F8 *, float);
-extern "C" void Character_TakeBeamHit(O *o, B *b);
-void Character_TakeBeamHit(O *o, B *b) {
+extern "C" u32 Character_TakeMissileHit(Character *, int, int, B *, int, u8, int, int, Bits8 *, float);
+extern "C" void Character_TakeBeamHit(Character *o, B *b);
+void Character_TakeBeamHit(Character *o, B *b) {
     int t = o->char_type;
     u8 k;
-    F8 f;
+    Bits8 f;
     if (t == 0x39) return;
-    if (o->flags233.a1) return;
+    if (o->flags233.b1) return;
     if (t == 0x3f || t == 0x48) {
         o->order_cur->f76(b, 0x14, 5, 0);
         return;
     }
-    o->flags5d0.a1 = k = 0;
+    o->flags5d0.b1 = k = 0;
     if (o->char_type == 0) k = b->f46();
-    f.a0 = 0;
-    f.a1 = 0;
-    f.a2 = 0;
-    f.a3 = 0;
+    f.b0 = 0;
+    f.b1 = 0;
+    f.b2 = 0;
+    f.b3 = 0;
     Character_TakeMissileHit(o, b->f36(), 0, b, 5, k, 1, 1, &f, 0.0f);
 }

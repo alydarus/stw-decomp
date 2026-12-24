@@ -4,69 +4,40 @@
    score at +0xd0 (8004036c). 8005847c accumulates awards and adds to score+0x30 every fifth hit, as in 80058058. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-struct V3 { f32 x, y, z; };
-struct Progress {
+struct PlayerProgress {
     char p0[0xd0];
     char score[1];
 };
-struct BattleStats {
-    char p[0x40];
-    u16 impact_level_remap[9];
-    short max_health;
-    char p54[0x76 - 0x54];
-    u8 experience;
-    char p77[0x79 - 0x77];
-    u8 : 2, force_impact_remap : 1, : 5;
-};
-struct Ch {
-    char p[0xbc];
-    Progress *progress;
-    char pc0[0xc4 - 0xc0];
-    int char_type;
-    char pc8[0x1ac - 0xc8];
-    int anim_id;
-    char p1b0[0x233 - 0x1b0];
-    struct { u8 b80 : 1, : 7; } flags233;
-    u8 airborne : 1, : 7;
-    char p235[0x23a - 0x235];
-    u8 : 6, simple_damage : 1, : 1;
-    char p23b[0x310 - 0x23b];
-    BattleStats *stats;
-    char p314[0x31a - 0x314];
-    short hp;
-    char p31c[0x34c - 0x31c];
-    int health_mode;
-    char p350[0x5d0 - 0x350];
-    u8 : 3, invulnerable : 1, : 4;
-};
-extern Ch *sda_m7708;
+extern Character *sda_m7708;
 extern "C" {
 u16 Impact_ToDeathImpact(u16);
-int Character_ApplyDamage(Ch *, u32, Ch *, int);
-u8 Character_TakeSimpleDamage(Ch *, u32, Ch *);
+int Character_ApplyDamage(Character *, u32, Character *, int);
+u8 Character_TakeSimpleDamage(Character *, u32, Character *);
 void Score_fatality(char *, u8, int);
-void fn_8015e46c(Ch *, int, int);
-void Speech_react_to_hit(Ch *);
-void Speech_say_line5_if_near(Ch *);
-void Speech_say_line6_if_near(Ch *);
-void Character_SpawnHitEffects(Ch *, Ch *, bool, f32);
-void Character_StartImpactReaction(Ch *, u16, Ch *, V3 *, int);
+void fn_8015e46c(Character *, int, int);
+void Speech_react_to_hit(Character *);
+void Speech_say_line5_if_near(Character *);
+void Speech_say_line6_if_near(Character *);
+void Character_SpawnHitEffects(Character *, Character *, bool, f32);
+void Character_StartImpactReaction(Character *, u16, Character *, V3 *, int);
 }
-inline bool Downed(Ch *c)
+inline bool Downed(Character *c)
 {
     bool r = false;
-    if (c->invulnerable || c->health_mode == 2 || c->health_mode == 3) r = true;
+    if (c->flags5d0.b3 || c->health.mode == 2 || c->health.mode == 3) r = true;
     return r;
 }
-inline bool Dead(Ch *c)
+inline bool Dead(Character *c)
 {
     bool r = false;
-    if (c->invulnerable || c->health_mode == 2 || c->health_mode == 4 || c->flags233.b80) r = true;
+    if (c->flags5d0.b3 || c->health.mode == 2 || c->health.mode == 4 || c->flags233.b0) r = true;
     return r;
 }
 inline u16 Remap(BattleStats *t, u16 k)
@@ -76,23 +47,23 @@ inline u16 Remap(BattleStats *t, u16 k)
     if (v != (k & 0xf)) return v;
     return k;
 }
-extern "C" void Character_TakeImpact(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
+extern "C" void Character_TakeImpact(Character *c, u16 type, Character *src, u32 dmg, u8 fx)
 {
     if (c->char_type == 0x3f || c->char_type == 0x48) return;
     if (Downed(c) && Dead(c)) return;
-    if (c->simple_damage) {
+    if (c->flags23a.b6) {
         Character_TakeSimpleDamage(c, dmg, src);
         return;
     }
     if (!Downed(c)) Character_ApplyDamage(c, dmg, src, 0);
-    if (c->airborne) type = 4;
+    if (c->flags234.b0) type = 4;
     bool killed = false;
-    if (c->hp == 0) {
+    if (c->health.hp == 0) {
         killed = true;
         type = Impact_ToDeathImpact(type);
-        if (type == 10 && src->char_type == 0) Score_fatality(src->progress->score, c->stats->experience, c->stats->max_health);
+        if (type == 10 && src->char_type == 0) Score_fatality(src->progress->score, c->health.stats->experience, c->health.stats->max_health);
     }
-    if (!c->simple_damage) {
+    if (!c->flags23a.b6) {
         if (!killed) {
             fn_8015e46c(c, 0xf, -1);
             if (src) {
@@ -103,7 +74,7 @@ extern "C" void Character_TakeImpact(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
             fn_8015e46c(c, 0x2b, -1);
             if (src) {
                 Speech_say_line6_if_near(src);
-                if (src->anim_id == 0x66) fn_8015e46c(c, 0x2f, -1);
+                if (src->anim.clip_id == 0x66) fn_8015e46c(c, 0x2f, -1);
                 else fn_8015e46c(c, 0x11, -1);
             } else {
                 fn_8015e46c(c, 0x11, -1);
@@ -111,7 +82,7 @@ extern "C" void Character_TakeImpact(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
         }
     }
     if (type != 9) {
-        if (c->stats->force_impact_remap && !c->airborne) type = Remap(c->stats, type);
+        if (c->health.stats->flags79.b2 && !c->flags234.b0) type = Remap(c->health.stats, type);
         if (type == 0xe) type = 1;
     }
     if (type != 9) {

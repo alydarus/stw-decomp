@@ -10,50 +10,30 @@
 /* Field names: anim, char_type, yaw (character_generated.h); scale (800473c8 scales the matrix by it). */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
-struct V3 { f32 x, y, z; };
 struct V4 {
     f32 x, y, z, w;
     V4() {}
     V4(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
 };
-struct M44 { f32 m[16]; };
-struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct OwnM44 { f32 m[16]; };
 
 /* sub-object at +0xe0: Matrix_SetYawScaleTranslate writes the matrix at +0x40, ActorAnimView_BuildPose reads up to +0xd4 */
-struct Xe0 { char p[0x40]; M44 m; char p80[0xd8 - 0x80]; };
 
-struct O {
-    char p[0x14];
-    V3 pos;
-    char p20[0x50 - 0x20];
-    f32 yaw;
-    f32 scale;
-    char p58[0x68 - 0x58];
-    M44 m68;
-    char pa8[0xc4 - 0xa8];
-    int char_type;
-    char pc8[0xe0 - 0xc8];
-    Xe0 anim;
-    char p1b8[0x1d8 - 0x1b8];
-    V4 v1d8;
-    char p1e8[0x233 - 0x1e8];
-    BF f233;
-    char p234[0x239 - 0x234];
-    BF f239;
-};
 struct G { char p[0x1c]; V3 pos; };
 
 extern "C" G D_803849c8;
 extern "C" int sda_m74f0;
-extern "C" u8 Character_TestVisible(O *o);
-extern "C" u8 Character_TestVisibleWide(O *o);
-extern "C" void Matrix_SetYawScaleTranslate(Xe0 *o, f32 a, f32 s, const V3 *v);
-extern "C" void ActorAnimView_BuildPose(Xe0 *o);
+extern "C" u8 Character_TestVisible(Character *o);
+extern "C" u8 Character_TestVisibleWide(Character *o);
+extern "C" void Matrix_SetYawScaleTranslate(AnimPlayer *o, f32 a, f32 s, const V3 *v);
+extern "C" void ActorAnimView_BuildPose(AnimPlayer *o);
 
-static inline u8 f233_b0(const O *o) { return o->f233.b0; }
+static inline u8 f233_b0(const Character *o) { return o->flags233.b0; }
 
 /* rows 0-2 of m = src, scaled by s, with v as the translation column */
-static inline void scale_trans(M44 *m, const M44 *src, f32 s, const V3 *v) {
+static inline void scale_trans(OwnM44 *m, const OwnM44 *src, f32 s, const V3 *v) {
     f32 *r2, *r1, *r0;
     int i;
     *m = *src;
@@ -70,14 +50,14 @@ static inline void scale_trans(M44 *m, const M44 *src, f32 s, const V3 *v) {
     r2[3] = v->z;
 }
 
-extern "C" void Character_UpdatePoseVariant2(O *o) {
+extern "C" void Character_UpdatePoseVariant2(Character *o) {
     if (f233_b0(o)) {
-        o->f233.b5 = 0;
+        o->flags233.b5 = 0;
         return;
     }
-    V3 *p = &o->pos;
-    o->v1d8 = V4(D_803849c8.pos.x - p->x, D_803849c8.pos.y - p->y, D_803849c8.pos.z - p->z);
-    if (o->f233.b3) {
+    V3 *p = &(*(V3 *)&o->pos);
+    o->to_eye = V4(D_803849c8.pos.x - p->x, D_803849c8.pos.y - p->y, D_803849c8.pos.z - p->z);
+    if (o->flags233.b3) {
         if (o->char_type == 0x39)
             Character_TestVisibleWide(o);
         else
@@ -85,8 +65,8 @@ extern "C" void Character_UpdatePoseVariant2(O *o) {
         return;
     }
     sda_m74f0++;
-    if (o->f239.b5)
-        scale_trans(&o->anim.m, &o->m68, o->scale, p);
+    if (o->flags239.b5)
+        scale_trans(&(*(OwnM44 *)&o->anim.matrix), &(*(OwnM44 *)&o->xform), o->scale, p);
     else
         Matrix_SetYawScaleTranslate(&o->anim, o->yaw, o->scale, p);
     ActorAnimView_BuildPose(&o->anim);

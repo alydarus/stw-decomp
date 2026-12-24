@@ -47,3 +47,7 @@ int Character_CanSee(const Q *o, const Q *t, u8 flag) {
     D_8038f4f4.v += n;
     return r == 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Q, AT(Q, skeleton, Shared_Character, anim.skeleton) && AT(Q, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Q, cell, Shared_Character, link.cell));

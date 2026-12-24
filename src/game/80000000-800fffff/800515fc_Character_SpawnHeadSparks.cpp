@@ -58,3 +58,7 @@ extern "C" void Character_SpawnHeadSparks(Character *a, Character *e)
     V4 dir = (a->pos - e->pos).unit();
     fn_80222b20(D_804792c0, &at, &dir);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, skel, Shared_Character, anim.skeleton) && AT(Character, bones, Shared_Character, anim.bone_matrices));

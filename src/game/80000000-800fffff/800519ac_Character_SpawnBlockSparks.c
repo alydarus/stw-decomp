@@ -3,43 +3,24 @@
    second_volume_index: 8005ac38 takes the address of weapon_kind as a record of two words and passes the second one as the index into the five-point table D_80351918 in 8005ac68.
    volume: two ids in the animation entry that replace weapon_kind and second_volume_index when the low bits of +0x30 are 1; 0x3c and 8 are none. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 static inline void s3f_(float *v, float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct {
-float m[4][4];
-} M44;
-typedef struct {
-float x, y, z;
-} V3;
-typedef struct {
-float x, y, z, w;
-} V4;
 typedef struct A {
 char p0[0x30];
 u8 hi : 1, lo : 7;
 char p31[0x3c - 0x31];
 s8 volume[2];
 } A;
-typedef struct P {
+typedef struct Skeleton {
 int x0;
 int bone_count;
 int x8;
 A *anims[0x184];
     char p61c[8];
 u8 bone_map[0x23];
-} P;
-typedef struct O {
-    char p0[0xc4];
-int char_type;
-char pc8[0x188 - 0xc8];
-P *skeleton;
-M44 *bone_matrices;
-    char p190[0x1ac - 0x190];
-int anim_id;
-char p1b0[0x5f4 - 0x1b0];
-int weapon_kind, second_volume_index;
-} O;
+} Skeleton;
 extern int D_80351b98[];
 extern int D_80351c88[];
 extern M44 D_80350938;
@@ -52,22 +33,22 @@ void ShieldVolume_world_points_single(int *, V4 *, M44 *);
 void ShieldVolume_world_points(int *, int, V4 *, M44 *);
 void fn_800e0268(char *, V4 *);
 void fn_80222624(void *, V4 *, int);
-static inline M44 *bone(O *o, int id) {
-    P *sk = o->skeleton;
+static inline M44 *bone(Character *o, int id) {
+    Skeleton *sk = o->anim.skeleton;
     if (sk == 0) return &D_80350938;
     {
         u8 i = (s8)id;
         if ((s8)id < 0x23) i = sk->bone_map[(s8)id];
         if (i >= sk->bone_count) i = sk->bone_map[0];
-        return &o->bone_matrices[i];
+        return &o->anim.bone_matrices[i];
     }
 }
-void Character_SpawnBlockSparks(O *a, O *b) {
+void Character_SpawnBlockSparks(Character *a, Character *b) {
     V4 bb[4];
     V4 aa[5];
     if (a->char_type != 0 && b->char_type != 0) return;
     {
-        A *e = b->skeleton->anims[b->anim_id];
+        A *e = b->anim.skeleton->anims[b->anim.clip_id];
         int n = e->lo == 1 ? e->volume[0] : 0x3c;
         if (n == 0x3c) {
             WeaponVolume_world_points_single(&b->weapon_kind, bb, bone(b, D_80351b98[b->weapon_kind]));
@@ -76,7 +57,7 @@ void Character_SpawnBlockSparks(O *a, O *b) {
         }
     }
     {
-        A *e = a->skeleton->anims[a->anim_id];
+        A *e = a->anim.skeleton->anims[a->anim.clip_id];
         int n = e->lo == 1 ? e->volume[1] : 8;
         if (n == 8) {
             ShieldVolume_world_points_single(&a->weapon_kind, aa, bone(a, D_80351c88[a->second_volume_index]));

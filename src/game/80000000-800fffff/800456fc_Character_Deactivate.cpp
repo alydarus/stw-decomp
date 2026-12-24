@@ -229,3 +229,17 @@ extern "C" void Character_Deactivate(Character *c) {
     Character_MarkInactive(c);
 }
 
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(ActorAnimView, sizeof(ActorAnimView) == sizeof(Shared_AnimPlayer));
+SAME_LAYOUT(S450, AT(S450, f76, Shared_PathBody, flags76) && AT(S450, f77, Shared_PathBody, flags77) && AT(S450, owner, Shared_PathBody, owner) &&
+    AT(S450, x90, Shared_PathBody, target) && AT(S450, slot, Shared_PathBody, x94));
+SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, alliance_group, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) && AT(Character, f234, Shared_Character, flags234) &&
+    AT(Character, f23b, Shared_Character, flags23b) && AT(Character, activity, Shared_Character, activity) && AT(Character, health, Shared_Character, health) &&
+    AT(Character, path, Shared_Character, path) && AT(Character, path_last_point, Shared_Character, path.xaa) && AT(Character, path_active, Shared_Character, path.has_goal) &&
+    AT(Character, squad, Shared_Character, crowd) && AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) &&
+    AT(Character, order_cur, Shared_Character, order_cur) && AT(Character, x540, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) &&
+    AT(Character, combat_mgr, Shared_Character, combat_mgr) && AT(Character, player_input, Shared_Character, input_order) && AT(Character, x550, Shared_Character, x550) &&
+    AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, prev_cell, Shared_Character, x60c) &&
+    AT(Character, cell_link, Shared_Character, link));

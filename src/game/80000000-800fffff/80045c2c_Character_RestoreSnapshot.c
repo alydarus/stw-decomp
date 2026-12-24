@@ -13,37 +13,20 @@
    80058f64 writes byte +0x214 of the +0xd0 subobject. 80056a10 copies six bytes from snapshot+0x66. Xbox 0xa7e0e calls the mode-0x3c path without a stack argument. */
 /* Field names: health_hp, power (character_generated.h); order_default (80044474); cell (80044474, 80049390: cell of
    the 40 x 40 grid); score (800585ec). */
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef short s16;
 typedef unsigned int u32;
-typedef struct { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; } Bits;
-typedef struct {
-    Bits flags;
+typedef struct PlayerProgress {
+    Bits8 flags;
     char p1[0x2c - 1];
     u32 stock;
     char p30[0xd0 - 0x30];
     char score[0x215];
     char p2e5[3];
     u8 steps, drops;
-} Stats;
-typedef struct { char p0[0xc0]; u8 locked; } Mount;
-typedef struct {
-    char p0[0xbc];
-    Stats *stats;
-    void *power;
-    char pc4[0x234 - 0xc4];
-    Bits f234;
-    char p235[0x31a - 0x235];
-    s16 health_hp;
-    char p31c[0x540 - 0x31c];
-    int x540;
-    char p544[0x54c - 0x544];
-    Mount *mount;
-    char p550[4];
-    int order_default;
-    char p558[0x614 - 0x558];
-    void *cell;
-} Unit;
+} PlayerProgress;
+typedef struct Order { char p0[0xc0]; u8 locked; } Order;
 typedef struct {
     int x0;
     int x4;
@@ -57,41 +40,41 @@ typedef struct {
     u8 x66[6];
 } Snapshot;
 
-extern Unit *sda_m7708;
-extern void Character_RestorePowerupTimers(Unit *u, const float *p);
+extern Character *sda_m7708;
+extern void Character_RestorePowerupTimers(Character *u, const float *p);
 extern void Score_Restore(void *d, const void *p);
 extern void PowerState_set_rage(void *d, s16 v);
-extern void PlayerProgress_RestoreEnabledWeapons(Stats *st, const void *p);
-extern void Character_SetDefaultWeapon(Unit *u);
-extern void Character_SetWeapon(Unit *u, int mode);
-extern u8 PlayerProgress_GetKeys(Stats *st);
+extern void PlayerProgress_RestoreEnabledWeapons(PlayerProgress *st, const void *p);
+extern void Character_SetDefaultWeapon(Character *u);
+extern void Character_SetWeapon(Character *u, int mode);
+extern u8 PlayerProgress_GetKeys(PlayerProgress *st);
 extern void GridElement_enter_key_triggers(void *p);
-extern void PlayerProgress_AddKey(Stats *st);
-extern void PlayerProgress_AddSecret(Stats *st);
+extern void PlayerProgress_AddKey(PlayerProgress *st);
+extern void PlayerProgress_AddSecret(PlayerProgress *st);
 
 static inline u32 take(s16 want, u32 have)
 {
     return want > have ? have : want;
 }
 
-void Character_RestoreSnapshot(Unit *u, const Snapshot *s)
+void Character_RestoreSnapshot(Character *u, const Snapshot *s)
 {
     u32 i;
     u32 n;
     u8 k;
     Character_RestorePowerupTimers(u, s->x44);
-    Score_Restore(u->stats->score, s->xc);
-    u->health_hp = s->x0;
-    PowerState_set_rage(u->power, s->x4);
-    u->stats->stock -= take(sda_m7708->stats->stock, u->stats->stock);
+    Score_Restore(u->progress->score, s->xc);
+    u->health.hp = s->x0;
+    PowerState_set_rage(((void *)u->power), s->x4);
+    u->progress->stock -= take(sda_m7708->progress->stock, u->progress->stock);
     {
-        Stats *st = u->stats;
+        PlayerProgress *st = u->progress;
         st->stock += s->gain;
         if (st->stock > 30) {
             st->stock = 30;
         }
     }
-    PlayerProgress_RestoreEnabledWeapons(u->stats, s->x66);
+    PlayerProgress_RestoreEnabledWeapons(u->progress, s->x66);
     if (s->mode == 0x3c) {
         Character_SetDefaultWeapon(u);
     } else {
@@ -99,20 +82,20 @@ void Character_RestoreSnapshot(Unit *u, const Snapshot *s)
     }
     n = s->steps;
     for (i = 0; i < n; i++) {
-        if (!PlayerProgress_GetKeys(u->stats)) {
-            GridElement_enter_key_triggers(u->cell);
+        if (!PlayerProgress_GetKeys(u->progress)) {
+            GridElement_enter_key_triggers(((void *)u->link.cell));
         }
-        PlayerProgress_AddKey(u->stats);
+        PlayerProgress_AddKey(u->progress);
     }
     for (k = s->drops; k != 0; k--) {
-        PlayerProgress_AddSecret(u->stats);
+        PlayerProgress_AddSecret(u->progress);
     }
     if (s->mounted) {
-        u->f234.f02 = 1;
-        u->order_default = u->x540;
-        if (u->mount) {
-            u->stats->flags.f80 = 0;
-            u->mount->locked = 1;
+        u->flags234.b6 = 1;
+        u->order_default = (struct Order *)((int)u->order_idle);
+        if (u->input_order) {
+            u->progress->flags.b0 = 0;
+            u->input_order->locked = 1;
         }
     }
 }

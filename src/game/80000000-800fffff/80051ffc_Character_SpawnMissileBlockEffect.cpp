@@ -147,3 +147,9 @@ void Character_SpawnMissileBlockEffect(Body *o, f32 ang, Body *p, s8 j)
         fn_80221d78(sda_m69c0, &at);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Body, AT(Body, xA8, Shared_Character, radius) && AT(Body, kind, Shared_Character, char_type) && AT(Body, rig, Shared_Character, anim.skeleton) &&
+    AT(Body, joints, Shared_Character, anim.bone_matrices) && AT(Body, anim, Shared_Character, anim.clip_id) && AT(Body, b5d0, Shared_Character, flags5d0) &&
+    AT(Body, weapon_kind, Shared_Character, weapon_kind) && AT(Body, second_volume_index, Shared_Character, second_volume_index));

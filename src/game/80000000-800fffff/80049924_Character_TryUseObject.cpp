@@ -12,3 +12,7 @@ bool Character::TryUseObject(int b) {
     }
     return false;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, x2d0, Shared_Character, carried_object));

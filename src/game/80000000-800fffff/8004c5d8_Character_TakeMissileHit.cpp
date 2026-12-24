@@ -423,3 +423,17 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
     }
     return ret;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Cfg, AT(Cfg, x4, Shared_BattleStats, mass) && AT(Cfg, impact_level_remap, Shared_BattleStats, impact_level_remap) && AT(Cfg, max_health, Shared_BattleStats, max_health) &&
+    AT(Cfg, arrow_block_skill, Shared_BattleStats, arrow_block_skill) && AT(Cfg, missile_damage, Shared_BattleStats, missile_damage) && AT(Cfg, missile_defence, Shared_BattleStats, missile_defence) &&
+    AT(Cfg, experience, Shared_BattleStats, experience) && AT(Cfg, b77, Shared_BattleStats, flags77) && AT(Cfg, b78, Shared_BattleStats, flags78) &&
+    AT(Cfg, p79, Shared_BattleStats, flags79) && AT(Cfg, b7a, Shared_BattleStats, flags7a) && AT(Cfg, b7b, Shared_BattleStats, flags7b));
+SAME_LAYOUT(Obj, AT(Obj, x6, Shared_Character, uid) && AT(Obj, progress, Shared_Character, progress) && AT(Obj, power, Shared_Character, power) &&
+    AT(Obj, char_type, Shared_Character, char_type) && AT(Obj, spawner, Shared_Character, spawner) && AT(Obj, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Obj, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Obj, anim_time, Shared_Character, anim.time) && AT(Obj, anim_id, Shared_Character, anim.clip_id) &&
+    AT(Obj, b233, Shared_Character, flags233) && AT(Obj, b234, Shared_Character, flags234) && AT(Obj, b235, Shared_Character, flags235) &&
+    AT(Obj, b23a, Shared_Character, flags23a) && AT(Obj, b24c, Shared_Character, activity) && AT(Obj, activity_id, Shared_Character, activity.data.id) &&
+    AT(Obj, stats, Shared_Character, health.stats) && AT(Obj, health_hp, Shared_Character, health.hp) && AT(Obj, health_mode, Shared_Character, health.mode) &&
+    AT(Obj, order_cur, Shared_Character, order_cur) && AT(Obj, b5d0, Shared_Character, flags5d0) && AT(Obj, missile_hits, Shared_Character, missile_hits));

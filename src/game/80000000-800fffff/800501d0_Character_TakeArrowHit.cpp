@@ -11,73 +11,31 @@
 /* Field names: char_type (character_generated.h). */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct V3 {
-    f32 x, y, z;
-};
 
-struct Body {
-    char p0[0x52];
-    short bone;
-    char p54[0x76 - 0x54];
-    u8 part;
-};
-
-struct Hud {
+struct PlayerProgress {
     char p0[0xd0];
     char bar[0x214];
 };
 
-struct Flinch {
-    u8 f0 : 1, on : 1, f2 : 2, shake : 1, f5 : 3;
-    u8 g0 : 3, flash : 1, g4 : 4;
-    char p2[0x84 - 2];
-};
 
-struct Fighter;
+struct Character;
 
-struct HitState {
-    Body *body;
-    Fighter *owner;
-    char p8[2];
-    short health;
-    char pc[0x34 - 0xc];
-    u8 counter;
-};
 
-struct Fighter {
-    char p0[0xbc];
-    Hud *hud;
-    char pc0[0xc4 - 0xc0];
-    int char_type;
-    char pc8[0x1ac - 0xc8];
-    int anim_id;
-    char p1b0[0x233 - 0x1b0];
-    u8 dead : 1, b233 : 7;
-    u8 blocking : 1, b234 : 7;
-    char p235[0x23a - 0x235];
-    u8 b23a : 6, mute : 1, b23a_7 : 1;
-    char p23b[0x24c - 0x23b];
-    Flinch flinch;
-    char p2d0[0x310 - 0x2d0];
-    HitState hit;
-    char p348[0x34c - 0x348];
-    int mode;
-    char p350[0x548 - 0x350];
-    void *ai;
-    char p54c[0x5d0 - 0x54c];
-    u8 b5d0_0 : 1, guard : 1, b5d0_2 : 1, falling : 1, b5d0_4 : 4;
-
-    Flinch *flinch_ctl() { return &flinch; }
+/* functions of this file on the shared Character */
+struct Fighter : Character {
+    ActivitySlot *flinch_ctl() { return &activity; }
     u8 stunned() const {
         u8 r = 0;
-        if (falling || mode == 2 || mode == 3)
+        if (flags5d0.b3 || health.mode == 2 || health.mode == 3)
             r = 1;
         return r;
     }
     u8 busy() const {
         u8 r = 0;
-        if (falling || mode == 2 || mode == 4 || dead)
+        if (flags5d0.b3 || health.mode == 2 || health.mode == 4 || flags233.b0)
             r = 1;
         return r;
     }
@@ -91,21 +49,21 @@ struct Tuning {
 extern Tuning D_803c2e54;
 extern char D_803af484[];
 extern f32 sda_m7704;
-extern Fighter *sda_m7708;
+extern Character *sda_m7708;
 
-extern "C" void fn_80204340(char *, int, Fighter *);
-extern "C" void fn_80021120(Flinch *, const V3 *, int);
-extern "C" void CountX34__7TacticsFP9Character(HitState *, Fighter *);
-extern "C" void Character_RumbleLong(Fighter *);
-extern "C" int Character_ApplyDamage(Fighter *, int, Fighter *, int);
-extern "C" void fn_8015e46c(Fighter *, int, int);
-extern "C" void Speech_react_to_hit(Fighter *);
-extern "C" void Speech_say_line5_if_near(Fighter *);
-extern "C" void Speech_say_line6_if_near(Fighter *);
+extern "C" void fn_80204340(char *, int, Character *);
+extern "C" void fn_80021120(ActivitySlot *, const V3 *, int);
+extern "C" void CountX34__7TacticsFP9Character(Health *, Character *);
+extern "C" void Character_RumbleLong(Character *);
+extern "C" int Character_ApplyDamage(Character *, int, Character *, int);
+extern "C" void fn_8015e46c(Character *, int, int);
+extern "C" void Speech_react_to_hit(Character *);
+extern "C" void Speech_say_line5_if_near(Character *);
+extern "C" void Speech_say_line6_if_near(Character *);
 extern "C" u16 Impact_ToDeathImpact(u16);
 extern "C" void Score_fatality(void *, int, int);
-extern "C" void fn_800e7404(void *, Fighter *);
-extern "C" void Character_StartImpactReaction(Fighter *, u16, Fighter *, V3 *, int);
+extern "C" void fn_800e7404(void *, Character *);
+extern "C" void Character_StartImpactReaction(Character *, u16, Character *, V3 *, int);
 
 static inline int scaled(int t)
 {
@@ -114,15 +72,15 @@ static inline int scaled(int t)
     return (int)((f32)t * D_803c2e54.x2d2c + 0.5f);
 }
 
-static inline void start_flinch(Flinch *f, const V3 *contact, int on)
+static inline void start_flinch(ActivitySlot *f, const V3 *contact, int on)
 {
-    f->on = on;
-    f->shake = on;
-    f->flash = on;
+    f->data.flags.half.f1 = on;
+    f->data.flags.half.f4 = on;
+    f->data.flags.half.f11 = on;
     fn_80021120(f, contact, 0);
 }
 
-extern "C" void Character_TakeArrowHit(Fighter *a, Fighter *b, const V3 *contact, u16 dmg, u8 heavy)
+extern "C" void Character_TakeArrowHit(Character *a, Character *b, const V3 *contact, u16 dmg, u8 heavy)
 {
     u16 v;
     int t;
@@ -134,24 +92,24 @@ extern "C" void Character_TakeArrowHit(Fighter *a, Fighter *b, const V3 *contact
         t = dmg;
     v = t;
     if (a->char_type != 0x1f) {
-        if (a->stunned() && a->busy())
+        if (((const Fighter *)a)->stunned() && ((const Fighter *)a)->busy())
             return;
     } else {
         v = v * 3;
         fn_80204340(D_803af484, 7, a);
-        a->falling = 0;
+        a->flags5d0.b3 = 0;
     }
-    if ((heavy || a->guard) && !a->blocking) {
-        if (!a->busy()) {
-            start_flinch(a->flinch_ctl(), contact, 1);
-            CountX34__7TacticsFP9Character(&a->hit, b);
+    if ((heavy || a->flags5d0.b1) && !a->flags234.b0) {
+        if (!((const Fighter *)a)->busy()) {
+            start_flinch(((Fighter *)a)->flinch_ctl(), contact, 1);
+            CountX34__7TacticsFP9Character(&a->health, b);
         } else if (a->char_type == 0) {
             Character_RumbleLong(a);
         }
         return;
     }
-    int h = a->hit.health;
-    if (!a->stunned()) {
+    int h = a->health.hp;
+    if (!((const Fighter *)a)->stunned()) {
         h = Character_ApplyDamage(a, v, b, 0);
         if (h < 0)
             h = 0;
@@ -159,7 +117,7 @@ extern "C" void Character_TakeArrowHit(Fighter *a, Fighter *b, const V3 *contact
     bool killed = h == 0;
     u16 kind = 2;
     fn_80204340(D_803af484, 10, a);
-    if (!a->mute) {
+    if (!a->flags23a.b6) {
         if (!killed) {
             fn_8015e46c(a, 0xf, -1);
             if (b) {
@@ -172,7 +130,7 @@ extern "C" void Character_TakeArrowHit(Fighter *a, Fighter *b, const V3 *contact
             fn_8015e46c(a, 0x2b, -1);
             if (b) {
                 Speech_say_line6_if_near(b);
-                if (b->anim_id == 0x66)
+                if (b->anim.clip_id == 0x66)
                     fn_8015e46c(a, 0x2f, -1);
                 else
                     fn_8015e46c(a, 0x11, -1);
@@ -181,15 +139,15 @@ extern "C" void Character_TakeArrowHit(Fighter *a, Fighter *b, const V3 *contact
             }
         }
     }
-    if (killed || !a->busy()) {
-        if (a->blocking)
+    if (killed || !((const Fighter *)a)->busy()) {
+        if (a->flags234.b0)
             kind = 4;
         if (killed) {
             kind = Impact_ToDeathImpact(kind);
             if (kind == 10 && b->char_type == 0)
-                Score_fatality(b->hud->bar, a->hit.body->part, a->hit.body->bone);
-        } else if (a->ai) {
-            fn_800e7404(a->ai, b);
+                Score_fatality(b->progress->bar, a->health.stats->experience, a->health.stats->max_health);
+        } else if (((void *)a->combat_mgr)) {
+            fn_800e7404(((void *)a->combat_mgr), b);
         }
     } else {
         kind = 9;

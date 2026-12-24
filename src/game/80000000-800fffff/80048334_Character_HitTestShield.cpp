@@ -39,18 +39,18 @@ static inline float Sqrt(float x) {
     }
 }
 extern float sda13_m7f70;
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
-    Vec4() {}
-    Vec4(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    float DistanceTo(const Vec4 &b) const {
+    V4() {}
+    V4(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    float DistanceTo(const V4 &b) const {
         float dz = z - b.z;
         float dy = y - b.y;
         float dx = x - b.x;
         return Sqrt(dx * dx + dy * dy + dz * dz);
     }
-    Vec4 Middle(const Vec4 &b) const {
-        Vec4 m(x + b.x, y + b.y, z + b.z);
+    V4 Middle(const V4 &b) const {
+        V4 m(x + b.x, y + b.y, z + b.z);
         m.x *= sda13_m7f70;
         m.y *= sda13_m7f70;
         m.z *= sda13_m7f70;
@@ -58,14 +58,16 @@ struct Vec4 {
     }
     void Set(float x_, float y_, float z_, float w_) { x = x_; y = y_; z = z_; w = w_; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 /* five points in a row; the caller 0x80027154 passes a buffer of 0x50 bytes */
 struct PointRow {
-    Vec4 point[5];
-    const Vec4 &operator[](int i) const { return point[i]; }
+    V4 point[5];
+    const V4 &operator[](int i) const { return point[i]; }
 };
 struct Matrix {
     float m[4][4];
-    Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
+    V4 Position() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
 struct Skeleton {
     char p0[4];
@@ -75,39 +77,28 @@ struct Skeleton {
     char p648[0x680 - 0x648];
     int x680;
 };
-struct Fighter {
-    char p0[0xc4];
-    int type;
-    char pc8[0x188 - 0xc8];
-    Skeleton *skeleton;
-    Matrix *joint;
-    char p190[0x234 - 0x190];
-    u8 hasWeapon : 1;
-    char p235[0x5a0 - 0x235];
-    float x5a0;
-};
 struct Reach { float squared[4]; };
 extern Reach D_802ebbe0;
 extern Matrix D_8034fec0;
-extern "C" u8 Character_HitTestShield(Fighter *f, const PointRow &points, int *hit);
+extern "C" u8 Character_HitTestShield(Character *f, const PointRow &points, int *hit);
 /* where joint id of the fighter is */
-static inline Matrix *JointOf(Fighter *f, int id) {
+static inline Matrix *JointOf(Character *f, int id) {
     u8 slot;
     int c;
-    if (f->skeleton == 0) return &D_8034fec0;
+    if (f->anim.skeleton == 0) return &D_8034fec0;
     c = id;
     slot = c;
-    if (c < 0x23) slot = f->skeleton->slot[c];
-    if (slot >= f->skeleton->joints) slot = f->skeleton->slot[0];
-    return &f->joint[slot];
+    if (c < 0x23) slot = f->anim.skeleton->slot[c];
+    if (slot >= f->anim.skeleton->joints) slot = f->anim.skeleton->slot[0];
+    return &((Matrix *)f->anim.bone_matrices)[slot];
 }
 /* does one of five points come near a hand, a foot or the weapon? */
-u8 Character_HitTestShield(Fighter *f, const PointRow &points, int *hit) {
+u8 Character_HitTestShield(Character *f, const PointRow &points, int *hit) {
     float radius;    /* ORIGINAL READS UNSET VALUE: never written, no caller sets the register the DOL stores here */
     Reach reach = D_802ebbe0;
     int i;
-    Vec4 limb[4];
-    if (f->type == 0x3f || f->type == 0x48) {
+    V4 limb[4];
+    if (f->char_type == 0x3f || f->char_type == 0x48) {
         reach.squared[2] = 0.0f;
         reach.squared[3] = f->x5a0;
         reach.squared[1] = 0.0f;
@@ -131,7 +122,7 @@ u8 Character_HitTestShield(Fighter *f, const PointRow &points, int *hit) {
         limb[3].Set(m->m[0][3], m->m[1][3], m->m[2][3], radius);
     }
     for (i = 0; i < 5; i++) {
-        const Vec4 *p = &points[i];
+        const V4 *p = &points[i];
         for (int k = 0; k < 4; k++) {
             float dx, dy, dz;
             dz = limb[k].z - p->z;
@@ -143,21 +134,21 @@ u8 Character_HitTestShield(Fighter *f, const PointRow &points, int *hit) {
             }
         }
     }
-    if (f->hasWeapon) {
-        Vec4 low = JointOf(f, 2)->Position();
-        Vec4 middle = JointOf(f, 14)->Position().Middle(low);
+    if (f->flags234.b0) {
+        V4 low = JointOf(f, 2)->Position();
+        V4 middle = JointOf(f, 14)->Position().Middle(low);
         float length = JointOf(f, 14)->Position().DistanceTo(middle);
         length += 0.1f;
         {
             float dx, dy, dz;
             float most = length * length;
             for (i = 0; i < 5; i++) {
-                const Vec4 *p = &points[i];
+                const V4 *p = &points[i];
                 dz = middle.z - p->z;
                 dy = middle.y - p->y;
                 dx = middle.x - p->x;
                 if (dx * dx + dy * dy + dz * dz < most) {
-                    *hit = f->skeleton->x680;
+                    *hit = f->anim.skeleton->x680;
                     return 1;
                 }
             }
