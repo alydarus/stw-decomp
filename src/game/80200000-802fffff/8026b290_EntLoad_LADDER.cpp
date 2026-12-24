@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 /* Written from the Xbox twin, default.xbe 0x13a670 (an unoptimised copy, so every local is visible): new Made (0x100 there),
-   three vectors built from d->xc, x48 and x54 (constructor 0x1ad1f0), the bank id and the sound handle in their own
+   three vectors built from d->xc, x48 and x54 (constructor 0x1ad1f0), the text database and the text in their own
    variables, d->x80 and d->x84 in their own variables, d->x60 converted to a vector as a temporary of the call
    (destroyed right after it), the argument order of the call, then ref->count++.
    operator new is an inline of the shared prefix header: 729 allocations in the DOL pass the file name
@@ -36,8 +36,8 @@ extern "C" {
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *Memory_Alloc(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
-int TextManager_FindText(void *, void *, int);
-void Ent_LADDER_init(Ent_LADDER *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, int);
+char *TextManager_FindText(void *, void *, int);
+void Ent_LADDER_init(Ent_LADDER *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, char *text);
 void TriggerArea_set_x3c_x40(Ent_LADDER *, int, int);
 Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref);
 }
@@ -49,10 +49,10 @@ Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref) {
     Vec4 b(d->x48);
     Vec4 c(d->x54);
     int id = EntityManager_find_text_database(o, d->x74);
-    int u = TextManager_FindText(D_80361bf8, o->x3c + d->x7c, id);
+    char *text = TextManager_FindText(D_80361bf8, o->x3c + d->x7c, id);
     float f = d->x80;
     float g = d->x84;
-    Ent_LADDER_init(x, a, d->x60, b, c, d->x18, f, g, d->x44, ref->count, d->x6c, u);
+    Ent_LADDER_init(x, a, d->x60, b, c, d->x18, f, g, d->x44, ref->count, d->x6c, text);
     TriggerArea_set_x3c_x40(x, d->x38, o->x38 + d->x40);
     ref->count++;
     return x;

@@ -33,7 +33,9 @@ struct Launch {
     f32 heading;
     int x28;
     f32 x2c, x30;
-    int x34, x38, x3c, x40, x44, x48, x4c, x50, x54;
+    int x34, x38, x3c;
+    char *text;
+    int x44, x48, x4c, x50, x54;
 };
 struct Launcher {
     char p0[0x28];

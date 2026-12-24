@@ -9,16 +9,16 @@ struct Effect { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Ent_MISSION_FAILED {
     char p0[0x14];
     Effect *effect;
-    int x18;
+    char *text;
 };
 extern char D_8038d3c8[];
 extern f32 sda2_m2a08;
-extern "C" void GameState_MissionFailed(void *a, int b);
+extern "C" void GameState_MissionFailed(void *game, char *text);
 extern "C" void fn_8015f5b8(Effect **e);
 void fn_8028d884(Ent_MISSION_FAILED *o) {
     f32 v[3];
     Effect *effect;
-    GameState_MissionFailed(D_8038d3c8, o->x18);
+    GameState_MissionFailed(D_8038d3c8, o->text);
     effect = o->effect;
     if (effect != 0) {
         v[0] = sda2_m2a08;

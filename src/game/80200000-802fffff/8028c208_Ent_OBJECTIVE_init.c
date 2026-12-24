@@ -7,8 +7,8 @@ typedef struct Script Script;
 typedef struct Ent_OBJECTIVE {
     u8 p0[0x20];
     void *x20;
-    int x24;
-    u32 x28;
+    char *text;
+    char *text2;
     int x2c;
     u8 state;
     u8 x31;
@@ -29,12 +29,12 @@ void *Memory_Alloc(int size, const char *pool, const char *file, int line, int a
 
 /* Set-up of entity type 66 from its level record; with x34 == 1 it adds its trigger count (at least 1) to the byte
    sda13_m6ffc. 6 bytes are allocated for x20 when triggers are counted. */
-void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, int a2, const char *name, u32 a4, u8 a5, u8 needed, u32 target0,
+void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, char *text, const char *name, char *text2, u8 a5, u8 needed, u32 target0,
                  u32 target1, u32 target2, u32 target3, u32 target4, u32 target5, u32 target6, u32 target7, u32 target8,
                  u32 target9) {
     e->x2c = a1;
-    e->x24 = a2;
-    e->x28 = a4;
+    e->text = text;
+    e->text2 = text2;
     e->x34 = a5;
     e->triggersNeeded = needed;
     if (e->triggersNeeded != 0) {

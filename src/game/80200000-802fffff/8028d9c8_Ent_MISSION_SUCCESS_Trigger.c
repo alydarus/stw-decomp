@@ -5,11 +5,11 @@
 
 typedef struct Entity_80340028 {
     u8 p0[0x14];
-    int x14;
+    char *text;
 } Entity_80340028;
 extern char D_8038D3C8[];
-void GameState_MissionSuccess(void *, int);
+void GameState_MissionSuccess(void *game, char *text);
 
 void Ent_MISSION_SUCCESS_Trigger(Entity_80340028 *e) {
-    GameState_MissionSuccess(D_8038D3C8, e->x14);
+    GameState_MissionSuccess(D_8038D3C8, e->text);
 }

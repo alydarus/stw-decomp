@@ -18,7 +18,7 @@ typedef struct O {
     int x94;
     int x98;
     char p9c[0xb0 - 0x9c];
-    int xb0;
+    char *text;
     char pb4[4];
     V4 xb8;
     char pc8[0xe0 - 0xc8];
@@ -34,7 +34,7 @@ static inline int rnd(float x) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rnd(v / p); }
 #define WRAPX(x) ((x) - 6.2831855f * (float)rnd((x) / 6.2831855f))
-void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, float ang, float xe0Value, float xe4Value, int m, int x94Value, int x98Value, int s) {
+void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, float ang, float xe0Value, float xe4Value, int m, int x94Value, int x98Value, char *text) {
     float w;
     o->x2c = 2;
     o->x28 = 2;
@@ -64,7 +64,7 @@ void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, f
     if (o->x90 != 0 && o->x90 != 1) o->x90 = 1;
     o->x94 = x94Value;
     o->x98 = x98Value;
-    o->xb0 = s;
+    o->text = text;
     {
         float l1 = fabsf_ptr(&o->x74.z);
         if (fabsf_ptr(&o->x74.x) > l1) {

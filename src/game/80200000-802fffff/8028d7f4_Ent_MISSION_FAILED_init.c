@@ -7,14 +7,14 @@ typedef struct Effect Effect;
 typedef struct Ent_MISSION_FAILED {
     u8 p0[0x14];
     Effect *effect;
-    int x18;
+    char *text;
 } Ent_MISSION_FAILED;
 
 void fn_8015f5c4(Effect **, const char *);
 void Sound_BuildEffectList(const char *, Effect **, void *);
 
-void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *e, int v, void *unused) {
-    e->x18 = v;
+void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *e, char *text, void *unused) {
+    e->text = text;
     Sound_BuildEffectList("MISSION_FAILED", &e->effect, 0);
     fn_8015f5c4(&e->effect, "MISSION_FAILED");
 }

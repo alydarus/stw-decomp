@@ -10,7 +10,7 @@ struct UserList { LadderUser *data; u32 size; u32 count; };
 struct Ladder {
     char p0[0xa4];
     UserList users;
-    int xb0;
+    char *text;
     Bits8 flagsb4;
 };
 extern Character *sda_m7708;    /* the player */
