@@ -8,37 +8,39 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct V3 { float x, y, z; } V3;
 typedef struct P4 { float x, y, z, w; } P4;
-typedef struct Obj {
+/* names as in the siblings 80085eb8 ...: lists = where each list of hulls starts, hulls = first plane of each hull;
+   platform, area and surface_type are what 80042258 copies to the character */
+typedef struct HullSet {
     char p0[8];
-    V3 mn;
+    V3 max;
     char p14[4];
-    V3 mx;
+    V3 min;
     char p24[4];
-    u16 *x28;
+    u16 *lists;
     char p2c[4];
-    u16 *x30;
+    u16 *hulls;
     char p34[4];
-    P4 *x38;
-    u32 x3c;
-} Obj;
+    P4 *planes;
+    u32 plane_count;
+} HullSet;
 int fn_800b71bc(P4 *);
-typedef struct H { P4 pos; P4 *plane; float t; u16 x18; short x1a; u32 x1c; } H;
+typedef struct H { P4 pos; P4 *plane; float t; u16 platform; short area; u32 surface_type; } H;
 
-static inline u8 boxhit(const Obj *o, const V3 *p, const V3 *d, float t) {
+static inline u8 boxhit(const HullSet *o, const V3 *p, const V3 *d, float t) {
     if (0.0f == t) {
-        if (p->y > o->mn.y && p->y + d->y > o->mn.y) return 0;
-        if (p->z > o->mn.z && p->z + d->z > o->mn.z) return 0;
-        if (p->x > o->mn.x && p->x + d->x > o->mn.x) return 0;
-        if (p->z < o->mx.z && p->z + d->z < o->mx.z) return 0;
-        if (p->x < o->mx.x && p->x + d->x < o->mx.x) return 0;
-        if (p->y < o->mx.y && p->y + d->y < o->mx.y) return 0;
+        if (p->y > o->max.y && p->y + d->y > o->max.y) return 0;
+        if (p->z > o->max.z && p->z + d->z > o->max.z) return 0;
+        if (p->x > o->max.x && p->x + d->x > o->max.x) return 0;
+        if (p->z < o->min.z && p->z + d->z < o->min.z) return 0;
+        if (p->x < o->min.x && p->x + d->x < o->min.x) return 0;
+        if (p->y < o->min.y && p->y + d->y < o->min.y) return 0;
     } else {
-        if (p->y > o->mn.y + t && p->y + d->y > o->mn.y + t) return 0;
-        if (p->z > o->mn.z + t && p->z + d->z > o->mn.z + t) return 0;
-        if (p->x > o->mn.x + t && p->x + d->x > o->mn.x + t) return 0;
-        if (p->z < o->mx.z - t && p->z + d->z < o->mx.z - t) return 0;
-        if (p->x < o->mx.x - t && p->x + d->x < o->mx.x - t) return 0;
-        if (p->y < o->mx.y - t && p->y + d->y < o->mx.y - t) return 0;
+        if (p->y > o->max.y + t && p->y + d->y > o->max.y + t) return 0;
+        if (p->z > o->max.z + t && p->z + d->z > o->max.z + t) return 0;
+        if (p->x > o->max.x + t && p->x + d->x > o->max.x + t) return 0;
+        if (p->z < o->min.z - t && p->z + d->z < o->min.z - t) return 0;
+        if (p->x < o->min.x - t && p->x + d->x < o->min.x - t) return 0;
+        if (p->y < o->min.y - t && p->y + d->y < o->min.y - t) return 0;
     }
     return 1;
 }
@@ -55,7 +57,7 @@ static inline u8 outside(float a, const V3 *d, P4 *q, float t) {
     return 0;
 }
 
-int HullSet_SweepExtra(Obj * __restrict o, const V3 *p, const V3 *d, H *h, float t) {
+int HullSet_SweepExtra(HullSet * __restrict o, const V3 *p, const V3 *d, H *h, float t) {
     P4 r;
     u16 *idx;
     P4 *v;
@@ -69,17 +71,17 @@ int HullSet_SweepExtra(Obj * __restrict o, const V3 *p, const V3 *d, H *h, float
     u32 i;
     u32 e;
     u32 m;
-    if (o->x3c == 0) return 0;
+    if (o->plane_count == 0) return 0;
     if (!boxhit(o, p, d, t)) return 0;
     best = 1.0f;
-    v = o->x38;
+    v = o->planes;
     bj = 0;
     be = 0;
     pe = 0;
-    i = o->x28[2];
-    e = o->x28[5];
-    m = o->x28[4];
-    idx = o->x30;
+    i = o->lists[2];
+    e = o->lists[5];
+    m = o->lists[4];
+    idx = o->hulls;
     py = p->y;
     for (; i < e; i++) {
         k = idx[i];
@@ -94,7 +96,7 @@ int HullSet_SweepExtra(Obj * __restrict o, const V3 *p, const V3 *d, H *h, float
             u32 pj = 0;
             P4 *ce = q;
             u32 i1 = i + 1;
-            u16 *b = &o->x30[i1];
+            u16 *b = &o->hulls[i1];
             for (j = k + 2; j < *b; j++) {
                 float den, num, s;
                 q = &v[j];
@@ -125,7 +127,7 @@ int HullSet_SweepExtra(Obj * __restrict o, const V3 *p, const V3 *d, H *h, float
         P4 *pl;
         float dx, sx;
         h->t = best;
-        pl = &o->x38[bj];
+        pl = &o->planes[bj];
         r.z = p->z + (float)(d->z * best);
         r.y = p->y + (float)(d->y * best);
         dx = d->x;
@@ -133,8 +135,8 @@ int HullSet_SweepExtra(Obj * __restrict o, const V3 *p, const V3 *d, H *h, float
         r.x = p->x + sx;
         h->pos.x = r.x; h->pos.y = r.y; h->pos.z = r.z; h->pos.w = r.w;
         h->plane = pl;
-        { u32 z = *(u32 *)&be->z; h->x18 = z; h->x1c = z >> 16; }
-        h->x1a = *(int *)&be->w >> 16;
+        { u32 z = *(u32 *)&be->z; h->platform = z; h->surface_type = z >> 16; }
+        h->area = *(int *)&be->w >> 16;
         return 1;
     }
     return 0;

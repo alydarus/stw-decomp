@@ -4,7 +4,7 @@
 
 #include "match/ctx.h"
 
-// Names describe what the code does; the original ones are not known.
+// Names describe what the code does; the original ones are not known. Evidence: planeCount (800701d4 allocates the planes); platform (80070598), surfaceType and area (80042258 copies all three to the character).
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -18,7 +18,7 @@ struct Plane { f32 x, y, z, w; };
 // The first two records of a hull are not planes: they hold its bounds and flags.
 struct HullBounds {
   f32 minY, maxY;
-  u32 x8;
+  u32 surfaceAndPlatform;  // surface type << 16 | platform
   int flags;
   f32 minX, maxX;
   f32 minZ, maxZ;
@@ -46,7 +46,7 @@ struct HullSet {
   Hull *hulls;
   char x34[4];
   Plane *planes;
-  void *x3c;
+  u32 planeCount;
 };
 
 // Accessors: the DOL loads the end of a hull's planes again on every pass of the loop (lhzx at its bottom) and does not
@@ -93,7 +93,7 @@ extern "C" int HullSet_SweepTest(const HullSet *set, const Vec3 *p, const Vec3 *
   const Plane *planes;
   u32 k, i, end;
   f32 y;
-  if (!set->x3c) return 0;
+  if (!set->planeCount) return 0;
   if (!SegmentMayHit(set, p, d, r)) return 0;
   planes = set->planes;
   if (list == 4) {
