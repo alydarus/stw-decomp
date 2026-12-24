@@ -11,8 +11,8 @@ typedef unsigned int u32;
 typedef float f32;
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct {
-    char p0[0x34]; int kind; char text[4]; int x3c; f32 strength; char p44[4]; int kindNow; char p4c[4];
-    u32 *target; char p54[4]; u32 *breaking; char p5c[4]; int x60; int x64; char p68[0x188 - 0x68]; char destroyText[4];
+    char p0[0x34]; int health; char sound[4]; int x3c; f32 delay; char p44[4]; int max_health; char p4c[4];
+    u32 *target; char p54[4]; u32 *breaking; char p5c[4]; int x60; int x64; char p68[0x188 - 0x68]; char destroy_sound[4];
 } Thing;
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x80309508 */
 static const char *pixelFormatName[18] = {
@@ -30,25 +30,25 @@ extern "C" extern void fn_8015f5ac(char *);
 extern "C" extern void Grid_DropPointToFloor(void *, V4 *);
 extern "C" extern void HittableObject_SetPlace(Thing *, V4 *, int);
 extern "C" extern void fn_8006b7dc(u32 **, int, char *);
-extern "C" void Ent_INANIMATE_OBJECT_Setup(Thing *o, V4 *pos, int kind, u32 strength, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name);
+extern "C" void Ent_INANIMATE_OBJECT_Setup(Thing *o, V4 *pos, int health, u32 delay, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name);
 static inline int isSet(const u32 *list, int i) { return list[i] != 0; }
-void Ent_INANIMATE_OBJECT_Setup(Thing *o, V4 *pos, int kind, u32 strength, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name) {
+void Ent_INANIMATE_OBJECT_Setup(Thing *o, V4 *pos, int health, u32 delay, int c, int d, u32 *__restrict target, u32 *breaking, int e, int f, char *name) {
     char buf[0x70];
     int n;
     int i;
     int k;
-    Sound_BuildEffectList(name, o->text, 0);
+    Sound_BuildEffectList(name, o->sound, 0);
     if (strlen(name) < 100) {
         sprintf(buf, "%s_DESTROY", name);
-        Sound_BuildEffectList(buf, o->destroyText, 0);
+        Sound_BuildEffectList(buf, o->destroy_sound, 0);
     }
     fn_8015f5ac(name);
     Grid_DropPointToFloor(sda_m7538, pos);
     HittableObject_SetPlace(o, pos, d);
     o->x3c = c;
-    o->kind = kind;
-    o->kindNow = kind;
-    o->strength = strength;
+    o->health = health;
+    o->max_health = health;
+    o->delay = delay;
     o->x60 = e;
     o->x64 = f;
     n = 0;

@@ -20,9 +20,9 @@ template <class T, int N> struct Arr { T m[N]; T &operator[](unsigned int i) { r
 struct O {
     char p0[0x4c];
     u8 x4c;
-    u8 x4d;
+    u8 point_count;
     char p4e[0x68 - 0x4e];
-    Arr<V4, 12> x68;
+    Arr<V4, 12> point;
 };
 extern "C" f32 Ent_INANIMATE_OBJECT_GetNearestHitPoint(O *o, const V4 &p, V4 *out);
 f32 Ent_INANIMATE_OBJECT_GetNearestHitPoint(O *o, const V4 &p, V4 *out)
@@ -30,13 +30,13 @@ f32 Ent_INANIMATE_OBJECT_GetNearestHitPoint(O *o, const V4 &p, V4 *out)
     u8 bi = 12;
     f32 best = 0.0f;
     u8 i;
-    for (i = 0; i < o->x4d; i++) {
-        f32 d = (o->x68[i] - p).LengthSq();
+    for (i = 0; i < o->point_count; i++) {
+        f32 d = (o->point[i] - p).LengthSq();
         if (bi == 12 || d < best) {
             bi = i;
             best = d;
         }
     }
-    *out = o->x68[bi];
+    *out = o->point[bi];
     return best;
 }

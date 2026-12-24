@@ -1,17 +1,18 @@
 /* Ent_INANIMATE_OBJECT_vm35 @ 8022e5e4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct S8022e5e4 {
+typedef struct Ent_INANIMATE_OBJECT {
     char p0[0x34];
-    u32 x34;
-} S8022e5e4;
-s32 Entity_set_enabled(void *, s32);
-char *fn_8022e5e4(S8022e5e4 *arg0, char *arg1) {
-    arg0->x34 = (u32) M2C_FIELD(arg1, u8 *, 0);
-    arg0->x34 = (u32) (arg0->x34 | (M2C_FIELD(arg1, u8 *, 1) << 8));
-    arg0->x34 = (u32) (arg0->x34 | (M2C_FIELD(arg1, u8 *, 2) << 0x10));
-    arg0->x34 = (u32) (arg0->x34 | (M2C_FIELD(arg1, u8 *, 3) << 0x18));
-    if ((u32) arg0->x34 == 0) {
-        Entity_set_enabled(arg0, 0);
+    u32 health;
+} Ent_INANIMATE_OBJECT;
+void Entity_set_enabled(Ent_INANIMATE_OBJECT *, int);
+/* reads the health, a little-endian word, from the stream and returns the place after it (the counterpart of Save 8022e668) */
+u8 *fn_8022e5e4(Ent_INANIMATE_OBJECT *self, u8 *in) {
+    self->health = in[0];
+    self->health = self->health | (in[1] << 8);
+    self->health = self->health | (in[2] << 0x10);
+    self->health = self->health | (in[3] << 0x18);
+    if (self->health == 0) {
+        Entity_set_enabled(self, 0);
     }
-    return arg1 + 4;
+    return in + 4;
 }

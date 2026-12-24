@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 typedef struct S8022e1b8 {
     char p0[0x30];
-    void *x30;
-    s8 x34;
+    void *triggered_by;
+    s8 lit;
 } S8022e1b8;
 s32 Entity_trigger_target(void *, void *);
 void OnActionImpact__15Ent_IGNITE_AREAFv(S8022e1b8 *arg0) {
-    Entity_trigger_target(arg0, arg0->x30);
-    arg0->x34 = 1;
+    Entity_trigger_target(arg0, arg0->triggered_by);
+    arg0->lit = 1;
 }

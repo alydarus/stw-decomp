@@ -140,7 +140,7 @@ struct Ent_INANIMATE_OBJECT {
     virtual void v79();
     virtual void v80(unsigned int, int);
     char p4[0x1c];
-    int x20;
+    int attackers;    /* 0 only the player, 2 only the others, 1 both */
     char x24[0x14];
     C *x38;
     unsigned char TakeHit(B *b, unsigned char c, unsigned char d, void *e);
@@ -154,7 +154,7 @@ void Character_RumbleShort(Character *);
 void EffectsManager_StartInanimateObjectHit(char *, void *);
 }
 static inline int ok(Ent_INANIMATE_OBJECT *o, Character *t) {
-    return (o->x20 == 0 && t->char_type == 0) || (o->x20 == 2 && t->char_type != 0) || o->x20 == 1;
+    return (o->attackers == 0 && t->char_type == 0) || (o->attackers == 2 && t->char_type != 0) || o->attackers == 1;
 }
 unsigned char Ent_INANIMATE_OBJECT::TakeHit(B *b, unsigned char c, unsigned char d, void *e) {
     Character *t;
@@ -170,15 +170,15 @@ unsigned char Ent_INANIMATE_OBJECT::TakeHit(B *b, unsigned char c, unsigned char
     t = b->v42();
     if (c) {
         if (t) {
-            if ((x20 == 0 && t->char_type == 0) || (x20 == 2 && t->char_type != 0) || x20 == 1) k = 0x14;
+            if ((attackers == 0 && t->char_type == 0) || (attackers == 2 && t->char_type != 0) || attackers == 1) k = 0x14;
             else k = 0;
         } else {
-            if ((x20 == 2 && !b->v45()) || x20 == 1) k = 0x14;
+            if ((attackers == 2 && !b->v45()) || attackers == 1) k = 0x14;
             else k = 0;
         }
     } else if (t) {
         if (x38) x38->v3(x24, 0);
-        if ((x20 == 0 && t->char_type == 0) || (x20 == 2 && t->char_type != 0) || x20 == 1) {
+        if ((attackers == 0 && t->char_type == 0) || (attackers == 2 && t->char_type != 0) || attackers == 1) {
             short s1;
             short s2;
             k = Character_GetAttackDamage(t, &s1, &s2, 0);
