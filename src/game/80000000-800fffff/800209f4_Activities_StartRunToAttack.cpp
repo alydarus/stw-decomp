@@ -7,12 +7,12 @@ struct Character;
 struct Vec4;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
-struct D_80311840 : Activity {
-    D_80311840(Character *, const V4 *);
-    virtual ~D_80311840();
+struct Act33_RunToAttack : Activity {
+    Act33_RunToAttack(Character *, const V4 *);
+    virtual ~Act33_RunToAttack();
 };
 extern "C" void fn_800209f4(ActivitySlot *slot, const V4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) D_80311840(slot->character, a);
+    new (slot->storage) Act33_RunToAttack(slot->character, a);
     fn_80022bb8(slot->storage, 0);
 }

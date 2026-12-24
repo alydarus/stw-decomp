@@ -14,7 +14,7 @@ extern G D_803a7b14;
 extern C *sda_m602c, *sda_m6030;
 extern C *Memory_Alloc(int, void *, char *, int, int);
 extern C *__ct__14Ent_CHECKPOINTFv(C *);
-extern void set__1XFRC4Info(C *, T *);
+extern void init__14Ent_CHECKPOINTFRC4Info(C *, T *);
 C *fn_8026ea54(X *o, Y *y) {
     C *c;
     Q *a = y->record;
@@ -28,7 +28,7 @@ C *fn_8026ea54(X *o, Y *y) {
     t.b0 = a->x44;
     t.b4 = a->x48;
     t.b8 = a->x4c;
-    set__1XFRC4Info(c, &t);
+    init__14Ent_CHECKPOINTFRC4Info(c, &t);
     if (a->number == D_803a7b14.checkpoint) {
         y->first_checkpoint = 0;
         sda_m602c = c;

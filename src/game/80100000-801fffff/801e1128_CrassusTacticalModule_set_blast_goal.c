@@ -4,11 +4,11 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-void CombatManager_post_note80000(CombatManager *, u8 value, u8 on);
+void CombatManager_PostOctant(CombatManager *, u8 value, u8 on);
 
 void CrassusTacticalModule_set_blast_goal(CrassusTacticalModule *module, BlastEntity *blast) {
     if (module->flags.b0) {
-        CombatManager_post_note80000(module->base.tactical.base.manager, 8, 0);
+        CombatManager_PostOctant(module->base.tactical.base.manager, 8, 0);
         module->flags.b0 = 0;
     }
     module->base.goal = (EntityInterface *)blast;

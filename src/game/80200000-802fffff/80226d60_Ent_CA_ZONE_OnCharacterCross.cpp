@@ -118,13 +118,13 @@ struct Sender {
 };
 } // namespace
 
-extern "C" void CombatManager_post_note80000(CombatManager *m, u8 arg, u8 on);
+extern "C" void CombatManager_PostOctant(CombatManager *m, u8 arg, u8 on);
 
 extern "C" void Ent_CA_ZONE_OnCharacterCross(Sender *s, Character *c, u8 on)
 {
     if (c != 0 && c->combat_mgr != 0) {
         if (s->mode == 0)
-            CombatManager_post_note80000(c->combat_mgr, s->arg, on);
+            CombatManager_PostOctant(c->combat_mgr, s->arg, on);
         else if (s->mode == 1)
             ((CombatManagerFns *)c->combat_mgr)->post(s->value, on);
     }

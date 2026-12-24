@@ -60,7 +60,7 @@ struct ModeBytes { u8 bytes[4]; };
 extern ModeBytes sda_m7068;
 extern void *sda_m7538, *sda_m7504, *sda_m7500, *sda_m6a54, *sda_m69c0; /* small-data pointers, by address */
 void EntityManager_stop(Sys *, u8);
-void fn_80079444(void *);
+void PadInputs_ResetMoveStick(void *);
 void fn_80079448(void *);
 void FileStream_Reset(void);
 void AnimStream_reset(void);
@@ -99,7 +99,7 @@ f32 Time_GetFrameLength(void *, int);
 
 extern "C" void Level_Restart(void *unused) {
     EntityManager_stop(&D_8035b330, 0);
-    fn_80079444(&D_80365d8c.device.move);
+    PadInputs_ResetMoveStick(&D_80365d8c.device.move);
     fn_80079448(&D_80365d8c.device.sticks.x28);
     FileStream_Reset();
     AnimStream_reset();

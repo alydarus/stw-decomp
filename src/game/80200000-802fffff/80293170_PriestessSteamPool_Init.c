@@ -2,7 +2,7 @@
 #include "match/sprite_store.h"
 extern const SheetUse sda2_m2890;
 extern char D_80342578[];
-extern void fn_80293d34(void);
+extern void PriestessSteamParticle_ctor(void);
 extern void PriestessSteamParticle_dtor(void);
 extern int stricmp(const char *, const char *);
 extern void __destroy_new_array(void *, void *);
@@ -70,7 +70,7 @@ void PriestessSteamPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cf
         o->items = 0;
     }
     if (n) {
-        o->items = __construct_new_array(Memory_Alloc(n * 0x24 + 0x10, D_80342578, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_80293d34, PriestessSteamParticle_dtor, 0x24, n);
+        o->items = __construct_new_array(Memory_Alloc(n * 0x24 + 0x10, D_80342578, "GC_HW2_Release_Prefix.h", 0x38, 4), PriestessSteamParticle_ctor, PriestessSteamParticle_dtor, 0x24, n);
     }
     n2 = o->capacity;
     if (o->active) {

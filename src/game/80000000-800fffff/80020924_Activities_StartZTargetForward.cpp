@@ -9,9 +9,9 @@ struct Character;
 struct V4;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct D_80311868 : Activity { D_80311868(Character *, const V4 *); virtual ~D_80311868(); };    /* constructor 0x80019ed0 */
+struct Act31_ZTargetForward : Activity { Act31_ZTargetForward(Character *, const V4 *); virtual ~Act31_ZTargetForward(); };    /* constructor 0x80019ed0 */
 extern "C" void fn_80020924(ActivitySlot *slot, const V4 *target) {
     delete (Activity *)slot->storage;
-    new (slot->storage) D_80311868(slot->character, target);
+    new (slot->storage) Act31_ZTargetForward(slot->character, target);
     fn_80022bb8(slot->storage, 0);
 }

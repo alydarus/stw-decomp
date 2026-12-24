@@ -19,7 +19,7 @@ extern void Entity_remove_from_update_list(Ent_DESTRUCTABLE *);
 extern void Flipbook_PlayOnce(void *, u8);
 extern void EffectsManager_StartWoodBreak(char *, void *);
 extern void EffectsManager_StartPotteryBreak(char *, void *);
-extern void fn_80222030(char *, void *);
+extern void EffectsManager_StartDestructableKind3Break(char *, void *);
 extern void SoundSystem_PlayAt(int, void *, int);
 extern void WorldEffects_StartExplosion(char *, void *, int, int, f32);
 extern void Grid_Blast(void *, void *, f32, int, V4 *, int, void *, int);
@@ -70,7 +70,7 @@ void Ent_DESTRUCTABLE_Think(Ent_DESTRUCTABLE *o) {
                 EffectsManager_StartPotteryBreak(sda_m69c0, &o->pos);
                 break;
             case 3:
-                fn_80222030(sda_m69c0, &o->pos);
+                EffectsManager_StartDestructableKind3Break(sda_m69c0, &o->pos);
                 break;
             }
         } else {

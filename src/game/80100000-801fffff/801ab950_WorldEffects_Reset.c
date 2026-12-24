@@ -25,7 +25,7 @@ void WorldSparks_Reset(void *);
 void ZombiesRising_Reset(void *);
 void BloodPools_Reset(void *);
 void Steams_Reset(void *);
-void fn_802914a8(void *);
+void PriestessSteams_Reset(void *);
 
 void WorldEffects_Reset(Effects_188 *o) {
     WorldFires_Reset(o->m_fires);
@@ -37,5 +37,5 @@ void WorldEffects_Reset(Effects_188 *o) {
     ShrineEffects_Reset(o->m_shrines);
     WorldSparks_Reset(o->m_sparks);
     Steams_Reset(o->m_steams);
-    fn_802914a8(o->m_priestess_steams);
+    PriestessSteams_Reset(o->m_priestess_steams);
 }

@@ -13,7 +13,7 @@ extern S8 sda_m60b8;
 extern S8 sda_m60b0;
 extern char D_8033fae8[];
 extern char D_8030f350[];
-extern void fn_80289690(void);
+extern void PowerdustParticle_ctor(void);
 extern void PowerdustParticle_dtor(void);
 extern int stricmp(const char *, const char *);
 extern void __destroy_new_array(void *, void *);
@@ -69,7 +69,7 @@ void PowerdustPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg) {
         o->items = 0;
     }
     if (n) {
-        o->items = __construct_new_array(Memory_Alloc(n * 0x24 + 0x10, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4), fn_80289690, PowerdustParticle_dtor, 0x24, n);
+        o->items = __construct_new_array(Memory_Alloc(n * 0x24 + 0x10, D_8033fae8, D_8030f350 + 0x17b, 0x38, 4), PowerdustParticle_ctor, PowerdustParticle_dtor, 0x24, n);
     }
     n2 = o->capacity;
     if (o->active) {

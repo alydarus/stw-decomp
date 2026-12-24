@@ -53,7 +53,7 @@ extern Character *sda_m7708;
 extern W *sda_m69c0;
 R *HydraHeads_Get(void);
 u8 Rage_is_active(void *);
-void fn_8014a9ec(R *, int);
+void HydraHeads_RequestNextHead(R *, int);
 void HydraHeads_DestroyAll(R *);
 void HydraHeads_DestroyHead(R *, u8);
 void HydraHeads_EndStrain(R *);
@@ -166,7 +166,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
     if ((a->anim.clip_id == 0xc4 || Rage_is_active(((void *)sda_m7708->power))) && (sda_m7708->state30c.b1 || D_803a64dc.xc2)) f = 1;
     if (p4 && isA(a)) {
         n = 0;
-        fn_8014a9ec(HydraHeads_Get(), 1);
+        HydraHeads_RequestNextHead(HydraHeads_Get(), 1);
         if (isB(a)) {
             HydraHeads_DestroyAll(HydraHeads_Get());
         } else {
@@ -200,7 +200,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
             n = 3;
             goto tail;
         }
-        fn_8014a9ec(HydraHeads_Get(), 0);
+        HydraHeads_RequestNextHead(HydraHeads_Get(), 0);
         if (sda_m7708->anim.clip_id <= 0x34) {
             setanim(a, 0x80, 1);
         } else {
@@ -221,7 +221,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
             }
         }
         HydraHeads_EndStrain(HydraHeads_Get());
-        fn_8014a9ec(HydraHeads_Get(), 1);
+        HydraHeads_RequestNextHead(HydraHeads_Get(), 1);
         setanim(a, 0x89, 0);
     }
 tail:

@@ -24,7 +24,7 @@ extern struct Character *sda13_m7708;
 void fn_80046ad0(void *);
 void Character_SpawnGibs(void *);
 void SetActive__4PathFb(void *, int);
-void Tactics_PostNote800000(void *);
+void Tactics_NotifyAttackersTargetGone(void *);
 void PathSlots_Release(void *, void *);
 void CombatManager_StopModules(void *);
 void Squad_RemoveCharacter(void *, void *);
@@ -34,7 +34,7 @@ int CharactersVaporised_Start(void *, int, f32, void *);
 void Order_DeathPriest_OnEnter(struct Obj *obj)
 {
     struct Character *actor;
-    Tactics_PostNote800000(((char *)&obj->actor->health));
+    Tactics_NotifyAttackersTargetGone(((char *)&obj->actor->health));
     actor = obj->actor;
     PathSlots_Release(D_8038F4F4, &actor->path);
     actor->path.has_goal = 0;

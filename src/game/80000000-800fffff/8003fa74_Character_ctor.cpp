@@ -21,7 +21,7 @@ extern M44 D_8034c0fc;
 extern s8 sda_m7939;
 extern void *sda_m7538;
 extern "C" {
-void fn_800591bc(void *);
+void WeaponVolume_ctor(void *);
 void __ct__10HighlightsFPv(void *, void *);
 void SetActive__4PathFb(void *, int);
 void Stop__4PathFv(void *);
@@ -44,7 +44,7 @@ struct ActorAnimView { char p0[0xe8]; V3 xe8; char pf4[0x144 - 0xf4]; f32 x144, 
 struct F233 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; F233() : a6(1), a7(0) {} };
 struct S2d8b { int a; S2d8b() : a(0xd3) {} };
 struct S2d8 : S2d8b { int b; void *c; S2d8() { a = 0xd3; b = 0; c = 0; } };
-struct Elem_8009f1dc { char p[0x140]; Elem_8009f1dc(); };
+struct Tactics { char p[0x140]; Tactics(); };
 struct H76 { u16 h0 : 1, h1 : 1, h2 : 1, h3 : 1, h4 : 1, h5 : 1, h6 : 1, h7 : 1, h8 : 1, h9 : 1, r : 6; H76() : h0(1) {} };
 struct S450b {
     int x0, links, x8; char p0c[0x50 - 0xc]; f32 x, y, z; char p5c[0x70 - 0x5c]; S450b *self;
@@ -95,7 +95,7 @@ struct Character : EntityInterface {
     char p309[0x30c - 0x309];
     u8 state30c;
     char p30d[0x310 - 0x30d];
-    Elem_8009f1dc m310;
+    Tactics m310;
     S450 m450;
     int crowd_key;
     int crowd;
@@ -189,7 +189,7 @@ Character::Character() : char_type(0x55) {
     m590.b = 0;
     aim_target = 0;
     last_attacker = 0;
-    fn_800591bc(&m5f4);
+    WeaponVolume_ctor(&m5f4);
     m610.o = this;
     m610.a = 0;
     m610.b = 0;
@@ -338,7 +338,7 @@ Character::Character() : char_type(0x55) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Elem_8009f1dc, sizeof(Elem_8009f1dc) == sizeof(Shared_Health));
+SAME_LAYOUT(Tactics, sizeof(Tactics) == sizeof(Shared_Health));
 SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, links, Shared_PathBody, links) && AT(S450b, x8, Shared_PathBody, x8) &&
     AT(S450b, x, Shared_PathBody, goal.x) && AT(S450b, y, Shared_PathBody, goal.y) && AT(S450b, z, Shared_PathBody, goal.z) &&
     AT(S450b, self, Shared_PathBody, x70));

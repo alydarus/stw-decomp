@@ -59,7 +59,7 @@ struct EffectSet {
         node = new Node;
         timer = new Timer;
     }
-    ~EffectSet();   /* fn_801f6f2c */
+    ~EffectSet();   /* EffectSet_dtor */
 };
 /* shared header statics */
 static Half g1(0x7fff);

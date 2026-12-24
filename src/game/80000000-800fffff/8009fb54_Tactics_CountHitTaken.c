@@ -5,7 +5,7 @@
    muller_count_a, muller_count_b and combat_mgr as in health_generated.h and character_generated.h. */
 #include "include/shared/character.h"
 struct CombatManager;
-extern void Tactics_PostNote40000(struct Health *, int, int);
+extern void Tactics_NotifyAttackAllowed(struct Health *, int, int);
 extern void CombatManager_OnAttackedBy(struct CombatManager *, struct Character *);
 void Tactics_CountHitTaken(struct Health *t, int amount, struct Character *by) {
     if (t->owner->char_type != 0) {
@@ -14,6 +14,6 @@ void Tactics_CountHitTaken(struct Health *t, int amount, struct Character *by) {
     }
     t->muller_time_left = t->muller_time;
     t->muller_count_b = t->muller_count_b + 1;
-    Tactics_PostNote40000(t, 0, 1);
+    Tactics_NotifyAttackAllowed(t, 0, 1);
     if (t->owner->combat_mgr) CombatManager_OnAttackedBy(t->owner->combat_mgr, by);
 }

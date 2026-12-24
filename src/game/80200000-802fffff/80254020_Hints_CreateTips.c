@@ -36,8 +36,8 @@ extern char D_8033dce0[];
 extern char D_8033dd00[];
 extern char D_8033dd20[];
 extern void *Memory_Alloc(int, char *, const char *, int, int);
-extern void *__ct__10X_8033d900Fiiii(void *, int, int, int, int);
-extern void *__ct__10O_8033d900Fiii(void *, int, int, int);
+extern void *__ct__3TipFiiii(void *, int, int, int, int);
+extern void *__ct__3TipFiii(void *, int, int, int);
 extern void sink(const char *);
 void strpad_fn(void) {
     sink("PIXEL_FORMAT_555 "); /* 0x0 */
@@ -78,7 +78,7 @@ static inline void push(Hints *o, Tip *p) {
 static inline void add4(Hints *o, int a, int b, int c, int d, char *vt) {
     Tip *p = (Tip *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
-        __ct__10X_8033d900Fiiii(p, a, b, c, d);
+        __ct__3TipFiiii(p, a, b, c, d);
         p->vtbl = vt;
     }
     push(o, p);
@@ -86,7 +86,7 @@ static inline void add4(Hints *o, int a, int b, int c, int d, char *vt) {
 static inline void add3(Hints *o, int a, int b, int c, char *vt) {
     Tip *p = (Tip *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
-        __ct__10O_8033d900Fiii(p, a, b, c);
+        __ct__3TipFiii(p, a, b, c);
         p->vtbl = vt;
     }
     push(o, p);

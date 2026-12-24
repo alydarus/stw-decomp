@@ -10,7 +10,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *Memory_Alloc(s32, void *, void *, s32, s32);
-void *__ct__10D_803402a0FUiSc(void *, s32, s8);
+void *__ct__14Ent_EXPERIENCEFUiSc(void *, s32, s8);
 void *EntLoad_EXPERIENCE(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
@@ -18,7 +18,7 @@ void *EntLoad_EXPERIENCE(EntLoader *manager, LoadContext *context) {
     record = context->record;
     entity = Memory_Alloc(0x20, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
-        entity = __ct__10D_803402a0FUiSc(entity, record->xp, (s8) record->x3c);
+        entity = __ct__14Ent_EXPERIENCEFUiSc(entity, record->xp, (s8) record->x3c);
     }
     return entity;
 }

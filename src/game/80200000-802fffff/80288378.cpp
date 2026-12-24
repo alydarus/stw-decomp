@@ -47,16 +47,16 @@ struct Glow : StaticModel {
     }
     virtual ~Glow();   /* fn_80288768 */
 };
-struct Spark {
+struct Faller {
     char x0[0x70];
-    Spark();    /* fn_80288698 */
-    ~Spark();   /* fn_80288628 */
+    Faller();    /* Faller_ctor */
+    ~Faller();   /* Faller_dtor */
 };
-struct SparkSet {
+struct Fallers {
     char x0[8];
-    Spark spark[10];
-    SparkSet() {}
-    ~SparkSet();   /* fn_802885cc */
+    Faller spark[10];
+    Fallers() {}
+    ~Fallers();   /* Fallers_dtor */
 };
 struct Stop { u8 x0, x1; float x4; u8 x8; };   /* 12-byte entries, see 0x802847b0 */
 /* shared header statics */
@@ -66,4 +66,4 @@ static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
 static Stop gstop[100];   /* 0x80454c0c, used by the functions at 0x80284618 and 0x802847b0 */
 static Glow gobj;
-static SparkSet gset;
+static Fallers gset;

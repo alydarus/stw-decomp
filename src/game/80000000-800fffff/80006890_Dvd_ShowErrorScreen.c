@@ -25,7 +25,7 @@ void VIWaitForRetrace(void);
 void MusicStream_Resume(void);
 void SoundVoices_Resume(void);
 void DebugFont_SetFrameBuffer(void *fb);
-void fn_802910a4(int colour);
+void Video_FillFrameBuffer(int colour);
 u32 strlen(const char *s);
 void fn_80290ff8(s16 x, s16 y, const char *fmt, ...);
 void DCFlushRange(void *addr, u32 n);
@@ -64,7 +64,7 @@ void Dvd_ShowErrorScreen(void)
             return;
         }
         DebugFont_SetFrameBuffer(sda_m792c);
-        fn_802910a4(7);
+        Video_FillFrameBuffer(7);
         for (y = 5; *msg; y += 2) {
             char line[256] = "";
             char c;

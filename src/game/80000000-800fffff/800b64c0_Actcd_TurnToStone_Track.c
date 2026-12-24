@@ -7,7 +7,7 @@ typedef struct Order { char p0[0x54]; Bits8 flags54; } Order;
 typedef struct { ActivityData base; char p10[0x14 - 0x10]; float time_left; float note_time; int break_damage; int start_hp; } O;
 typedef struct { float t; float dt; float pad[2]; } TM;
 extern TM D_80360434;
-extern void Tactics_PostNote40000(void *, int, int);
+extern void Tactics_NotifyAttackAllowed(void *, int, int);
 extern void Character_TakeSimpleDamage(Character *, int, void *);
 extern void Restore__17Actcd_TurnToStoneFv(O *);
 extern void Actcd_TurnToStone_Resume(O *);
@@ -20,7 +20,7 @@ void Track__17Actcd_TurnToStoneFv(O *o) {
     u8 ok;
     Character *e;
     if (o->note_time <= 0.0f) {
-        Tactics_PostNote40000(&o->base.owner->health, 1, 1);
+        Tactics_NotifyAttackAllowed(&o->base.owner->health, 1, 1);
         o->note_time = 1.0f;
     } else {
         o->note_time = o->note_time - D_80360434.dt;

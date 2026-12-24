@@ -8,7 +8,7 @@ void *__construct_new_array(void *, void *, void *, int, int);
 void __destroy_new_array(void *, void *);
 void Memory_Free(void *);
 void PowerDust_dtor(void);
-void fn_80281d98(void);
+void PowerDust_ctor(void);
 void PowerDust_Init(E *, int);
 void PowerDusts_Init(S *p, int cap) {
     unsigned c;
@@ -22,7 +22,7 @@ void PowerDusts_Init(S *p, int cap) {
     }
     if (c) {
         void *m = Memory_Alloc(c * 0x28 + 0x10, D_a_8033f9f0, D_b_8030efb8 + 0x172, 0x38, 4);
-        p->items = __construct_new_array(m, fn_80281d98, PowerDust_dtor, 0x28, c);
+        p->items = __construct_new_array(m, PowerDust_ctor, PowerDust_dtor, 0x28, c);
     }
     c = p->cap;
     if (p->arr) {

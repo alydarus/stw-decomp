@@ -3,14 +3,14 @@
    globals too). Inserts a value into the seven-entry table at D_803a7ed0 (+0x30 words, +0x4c one byte per entry,
    +0x53 three bytes per entry): the value goes to 0x80478c74 (r13 - 0x700c) and the u8 at 0x80478c78 (r13 - 0x7008)
    is the loop index. At the first entry with a lower word it sets the byte at 0x80478c8d, moves the entries below
-   down by one, stores fn_801008b4() in the byte and the value in the word, and returns 1; otherwise 0.
+   down by one, stores Level_GetNumber() in the byte and the value in the word, and returns 1; otherwise 0.
    Prototypes (grey area, issue #14):
    - the element accessors HighScoreLevels_At / HighScoreNames_At / HighScoreValues_At compute base + i, base + 3i, base + 4i and the
      results are dereferenced, so they return pointers (the catalogue lists s32); their index is unsigned: the DOL
      zero-extends the u8 j once for j - 1 and again for j (with an s32 index the match is lost);
    - the result is u8: 800db85c and 800dbb60 test its low byte (clrlwi.) and store it as a byte; 800d5fc0 passes 0
      at 800d6028 and ignores it;
-   - fn_801008b4 returns the word at r13 - 0x7508; the byte store narrows it (clrlwi).
+   - Level_GetNumber returns the word at r13 - 0x7508; the byte store narrows it (clrlwi).
  * GC 800f6f48 indexes a single 21-byte buffer with stride three; all seven records share that buffer. */
 #include "match/ctx.h"
 
@@ -31,7 +31,7 @@ extern u8 D_80478c8d;
 u8 *HighScoreLevels_At(u8 *a, u32 i);
 u8 *HighScoreNames_At(u8 *a, u32 i);
 u32 *HighScoreValues_At(u32 *a, u32 i);
-int fn_801008b4(void);
+int Level_GetNumber(void);
 
 u8 HighScores_Insert(u32 score) {
     u8 j;
@@ -47,7 +47,7 @@ u8 HighScores_Insert(u32 score) {
                 *HighScoreLevels_At(D_803a7ed0.x4c, j) = *HighScoreLevels_At(D_803a7ed0.x4c, j - 1);
                 *HighScoreValues_At(D_803a7ed0.x30, j) = *HighScoreValues_At(D_803a7ed0.x30, j - 1);
             }
-            *HighScoreLevels_At(D_803a7ed0.x4c, D_80478c78) = fn_801008b4();
+            *HighScoreLevels_At(D_803a7ed0.x4c, D_80478c78) = Level_GetNumber();
             *HighScoreValues_At(D_803a7ed0.x30, D_80478c78) = D_80478c74;
             return 1;
         }

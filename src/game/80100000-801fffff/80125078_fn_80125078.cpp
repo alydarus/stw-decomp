@@ -9,7 +9,7 @@
 #include "include/game/startup_800de4b0.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/NMWException.h"
 struct S_803a8210;
-extern "C" S_803a8210 *__ct__10O_8012526cFv(S_803a8210 *);
+extern "C" S_803a8210 *__ct__9ModelPairFv(S_803a8210 *);
 extern "C" S_803a8210 *__dt__9ModelPairFv(S_803a8210 *, short);
 struct S_803a8210 {
     u8 x0[0xc0];
@@ -21,5 +21,5 @@ static StartupHalf sda_m6f6c(0x4000);
 static StartupColour D_803a81b8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static StartupMatrix D_803a81c4(-2000.0f);
 static DestructorChain dtor_link;
-inline S_803a8210::S_803a8210() { __register_global_object(__ct__10O_8012526cFv(this), (void *)__dt__9ModelPairFv, &dtor_link); }
+inline S_803a8210::S_803a8210() { __register_global_object(__ct__9ModelPairFv(this), (void *)__dt__9ModelPairFv, &dtor_link); }
 S_803a8210 D_803a8210;

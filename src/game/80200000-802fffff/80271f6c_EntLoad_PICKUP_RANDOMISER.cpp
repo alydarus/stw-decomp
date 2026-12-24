@@ -36,7 +36,7 @@ static const char *const pre_8030daf8[] = {
 struct Ent_PICKUP_RANDOMISER { char pad0[0x4c]; Ent_PICKUP_RANDOMISER(); };
 struct V { int v[12]; };
 extern u8 sda13_m6ffc;
-extern "C" u8 fn_80177ee4(int);
+extern "C" u8 Pickup_IsSecretKind(int);
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
@@ -61,7 +61,7 @@ extern "C" Ent_PICKUP_RANDOMISER *EntLoad_PICKUP_RANDOMISER(char *self, S80271f6
     Ent_PICKUP_RANDOMISER *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PICKUP_RANDOMISER;
     V v;
     v.v[0] = s->x38;
-    if (fn_80177ee4(v.v[0])) sda13_m6ffc++;
+    if (Pickup_IsSecretKind(v.v[0])) sda13_m6ffc++;
     v.v[1] = s->x3c;
     v.v[2] = s->x40;
     v.v[3] = s->x44;

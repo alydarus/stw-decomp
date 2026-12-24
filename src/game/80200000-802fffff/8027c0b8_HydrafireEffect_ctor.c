@@ -1,13 +1,13 @@
 /* HydrafireEffect_ctor @ 8027c0b8  EXACT with GC/2.7 -O4,s (variant noproto) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/hydrafire.h"
-extern char fn_8027c16c[];    /* empty constructor of a particle */
+extern char HydrafireParticle_ctor[];    /* empty constructor of a particle */
 extern char HydrafireParticle_dtor[];
 void __construct_array(void *, void *ctor, void *dtor, int size, int count);
 
 HydrafireEffect *HydrafireEffect_ctor(HydrafireEffect *effect) {
     f32 zero;
 
-    __construct_array(effect->particle, fn_8027c16c, HydrafireParticle_dtor, sizeof(HydrafireParticle), 80);
+    __construct_array(effect->particle, HydrafireParticle_ctor, HydrafireParticle_dtor, sizeof(HydrafireParticle), 80);
     zero = 0.0f;
     effect->box_corner.x = zero;
     effect->box_corner.y = zero;

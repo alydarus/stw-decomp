@@ -102,7 +102,7 @@ extern char D_8035b330[];
 extern "C" {
 void Character_ClearUseObject(Character *c);
 void Character_RemoveFromTriggers(Character *c);
-void Tactics_PostNote800000(Health *h);
+void Tactics_NotifyAttackersTargetGone(Health *h);
 void KindCharacterList_Remove(void *o, Character *c);
 void fn_8001e808(HitActivity *a, int frames);
 void SoundSystem_StopCharacterVoice(Character *c);
@@ -170,7 +170,7 @@ extern "C" void Character_Deactivate(Character *c) {
 
     Character_ClearUseObject(c);
     Character_RemoveFromTriggers(c);
-    Tactics_PostNote800000(&c->health);
+    Tactics_NotifyAttackersTargetGone(&c->health);
     if (c->f23b.f80)
         KindCharacterList_Remove(D_803c1b50, c);
     act = &c->activity;

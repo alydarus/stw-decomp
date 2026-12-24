@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { int pad0; int i0; int pad1; int ic; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char HydrafireEntry_dtor[], fn_80279e28[], D_b_8033f770[], D_c_8030e2e8[];
+extern char HydrafireEntry_dtor[], HydrafireEntry_ctor[], D_b_8033f770[], D_c_8030e2e8[];
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -20,7 +20,7 @@ void Hydrafires_Init(S *p, int cap) {
     }
     if (c) {
         void *m = Memory_Alloc(c * 0x10 + 0x10, D_b_8033f770, D_c_8030e2e8 + 0x172, 0x38, 4);
-        p->items = __construct_new_array(m, fn_80279e28, HydrafireEntry_dtor, 0x10, c);
+        p->items = __construct_new_array(m, HydrafireEntry_ctor, HydrafireEntry_dtor, 0x10, c);
     }
     c = p->cap;
     if (p->arr) {

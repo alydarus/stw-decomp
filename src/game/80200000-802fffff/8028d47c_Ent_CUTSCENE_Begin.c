@@ -32,10 +32,10 @@ extern char D_8035B330[];
 void EntityManager_trigger(void *, u32, Cutscene *);
 void fn_80066840(Cutscene *);
 void fn_8015f5a8(Effect **);
-void fn_8028f0ac(void *, Cutscene *);
+void Cutscene_Start(void *, Cutscene *);
 
 void Ent_CUTSCENE_Begin(Cutscene *o) {
-    fn_8028f0ac(D_804575A0, o);
+    Cutscene_Start(D_804575A0, o);
     o->playing = 1;
     fn_80066840(o);
     sda13_m7e10 = 0;

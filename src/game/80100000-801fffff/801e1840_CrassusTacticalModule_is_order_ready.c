@@ -6,7 +6,7 @@ extern char D_80302ac0[];
 #define MSG_RING_FULL &D_80302ac0[0x1a2]    /* "+++...Failed to find a message??????" */
 #include "match/message_ring.h"
 
-void CombatManager_post_note80000(CombatManager *, u8, u8);
+void CombatManager_PostOctant(CombatManager *, u8, u8);
 
 s32 CrassusTacticalModule_is_order_ready(CrassusTacticalModule *m) {
     Character *target = m->base.tactical.base.target;
@@ -23,7 +23,7 @@ s32 CrassusTacticalModule_is_order_ready(CrassusTacticalModule *m) {
     if (dist2 > 16.0f) return 1;
     if (!m->flags.b0) {
         MsgSlot *msg;
-        CombatManager_post_note80000(m->base.tactical.base.manager, 8, 1);
+        CombatManager_PostOctant(m->base.tactical.base.manager, 8, 1);
         m->flags.b0 = 1;
         msg = CombatManager_Post(m->base.tactical.base.manager, 0x4000);
         msg->arg.sender = m->base.tactical.base.target;

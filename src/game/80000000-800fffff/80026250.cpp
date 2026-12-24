@@ -82,7 +82,7 @@ u8 Character_IsWeaponClash(Fighter *, Fighter *by);
 void Character_PlayWeaponClashSound(Fighter *by, Fighter *);
 void fn_80020d5c(Activity *, Fighter *by, int, int);
 void fn_80021268(Activity *);
-void fn_80051ea0(Fighter *, Fighter *by);
+void Character_SpawnWeaponClashFlash(Fighter *, Fighter *by);
 int Character_TakeMeleeHit(Fighter *, Fighter *by, int);    /* takes the blow */
 }
 /* one blow of a fighter */
@@ -169,7 +169,7 @@ u8 Blow::Test(u8 flags) {
                 activity->End();
                 if (other->flags234.b0) fn_80020d5c(activity, fighter, 0xf, 0);
                 else fn_80021268(activity);
-                if (fighter->type == 0 || other->type == 0) fn_80051ea0(other, fighter);
+                if (fighter->type == 0 || other->type == 0) Character_SpawnWeaponClashFlash(other, fighter);
             } else {
                 int result = Character_TakeMeleeHit(other, fighter, 0);
                 if (result == 0) landed++;

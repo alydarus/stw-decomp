@@ -1,6 +1,6 @@
 /* WString_ToSignedInt @ 80124758  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-/* parses a signed number: a leading '-' (0x2d, read by fn_800088c0) makes WString_ToInt read the rest
+/* parses a signed number: a leading '-' (0x2d, read by WString_At) makes WString_ToInt read the rest
    (WString_Substring takes the substring from 1, WString_dtor frees it) and negates the result */
 void *__dt__10UNI_STRINGFv(M2C_UNK *, M2C_UNK);
 u8 toInt__10UNI_STRINGCFPi(M2C_UNK *, s32 *);

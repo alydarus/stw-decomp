@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { int i0; int pad; int ic; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char FlamethrowerEntry_dtor[], fn_8027a398[], D_b_8033f788[], D_c_8030e478[];
+extern char FlamethrowerEntry_dtor[], FlamethrowerEntry_ctor[], D_b_8033f788[], D_c_8030e478[];
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -20,7 +20,7 @@ void Flamethrowers_Init(S *p, int cap) {
     }
     if (c) {
         void *m = Memory_Alloc(c * 0xc + 0x10, D_b_8033f788, D_c_8030e478 + 0x172, 0x38, 4);
-        p->items = __construct_new_array(m, fn_8027a398, FlamethrowerEntry_dtor, 0xc, c);
+        p->items = __construct_new_array(m, FlamethrowerEntry_ctor, FlamethrowerEntry_dtor, 0xc, c);
     }
     c = p->cap;
     if (p->arr) {

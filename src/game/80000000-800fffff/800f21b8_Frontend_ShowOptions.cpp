@@ -45,8 +45,8 @@ void Frontend_SetScoreText(Frontend *, u8, char *);
 int *HighScoreValues_At(void *, int);
 u8 *HighScoreNames_At(void *, int);
 u8 *HighScoreLevels_At(void *, int);
-u8 *fn_800f6f70(void *, u8);
-u8 *fn_800f6f68(void *, u8);
+u8 *MasterOptions_At(void *, u8);
+u8 *LevelSecrets_At(void *, u8);
 u8 *fn_800f6f60(void *, u8);
 int sprintf(char *, const char *, ...);
 }
@@ -100,7 +100,7 @@ extern "C" void Frontend_ShowOptions(Frontend *o) {
     Frontend_SetScoreText(o, 7, buf);
     Frontend_SetFakeInt(o, 0x4f, sda_m7008);
     Frontend_SetFakeBool(o, 5, sda_m6ff3);
-    for (u8 j = 0; j < 0x19; j++) Frontend_SetFakeInt(o, j + 0x1a, *fn_800f6f70(D_803a7ed0.x69, (u8)j));
-    for (u8 j = 0; j < 0x2a; j++) Frontend_SetFakeInt(o, j + 0x58, *fn_800f6f68(D_803a7ed0.x82, (u8)j));
+    for (u8 j = 0; j < 0x19; j++) Frontend_SetFakeInt(o, j + 0x1a, *MasterOptions_At(D_803a7ed0.x69, (u8)j));
+    for (u8 j = 0; j < 0x2a; j++) Frontend_SetFakeInt(o, j + 0x58, *LevelSecrets_At(D_803a7ed0.x82, (u8)j));
     for (u8 j = 0; j < 0xe; j++) Frontend_SetFakeInt(o, j + 0x82, *fn_800f6f60(D_803a7ed0.xac, (u8)j));
 }

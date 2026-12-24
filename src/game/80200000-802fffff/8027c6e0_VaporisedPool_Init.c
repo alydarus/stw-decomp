@@ -9,7 +9,7 @@ extern S8 sda_m613c;
 extern S8 sda_m6134;
 extern char D_8033f908[];
 extern char D_8030e7a8[];
-extern void fn_8027d5d4(void);
+extern void VaporisedParticle_ctor(void);
 extern void VaporisedParticle_dtor(void);
 extern int stricmp(const char *, const char *);
 extern void __destroy_new_array(void *, void *);
@@ -65,7 +65,7 @@ void VaporisedPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg) {
         o->items = 0;
     }
     if (n) {
-        o->items = __construct_new_array(Memory_Alloc(n * 0x3c + 0x10, D_8033f908, D_8030e7a8 + 0x17c, 0x38, 4), fn_8027d5d4, VaporisedParticle_dtor, 0x3c, n);
+        o->items = __construct_new_array(Memory_Alloc(n * 0x3c + 0x10, D_8033f908, D_8030e7a8 + 0x17c, 0x38, 4), VaporisedParticle_ctor, VaporisedParticle_dtor, 0x3c, n);
     }
     n2 = o->capacity;
     if (o->active) {

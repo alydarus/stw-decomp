@@ -7,12 +7,12 @@ typedef struct {
     char p64[0x78 - 0x64];
     u8 select_state; Bits8 flags79; u8 walk_pos; u8 chosen_attack; int walk_dir; float best_score; char p84[4]; float attack_impact_time; char p8c[4]; int launched_attack;
 } O;
-extern u8 fn_80143050(O *);
+extern u8 MeleeModule_is_facing_target(O *);
 extern void MeleeModule_roll_attack(O *, int);
 extern int MeleeModule_select_attack(O *);
 extern void MeleeModule_set_state(O *, int);
 void MeleeModule_state_attack(O *o) {
-    if (o->target->flags234.b1 || !fn_80143050(o)) {
+    if (o->target->flags234.b1 || !MeleeModule_is_facing_target(o)) {
         if (o->replan_timer <= 0.0f) MeleeModule_roll_attack(o, 0);
         if (o->select_state) {
             o->walk_pos = 0;

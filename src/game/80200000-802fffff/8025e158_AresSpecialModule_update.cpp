@@ -64,7 +64,7 @@ extern Ares *sda_m62a8;
 extern float sda_m7b68;
 extern u8 sda_m627a;
 extern void *sda_m69c0;
-void fn_802229f4(void *, Character *);
+void EffectsManager_StartSkeletalGibs_b(void *, Character *);
 void Activities_StartSpawnClones(ActivityData *, int);
 void Character_TakeSimpleDamage(Character *, int, Character *);
 u8 AresSpecialModule_check_interrupts(AresSpecialModule *);
@@ -133,7 +133,7 @@ void AresSpecialModule_update(AresSpecialModule *h) {
             if (h->until < D_80360434[0]) {
                 h->flags.b6 = 0;
                 if (h->flags.b0) {
-                    fn_802229f4(sda_m69c0, h->host);
+                    EffectsManager_StartSkeletalGibs_b(sda_m69c0, h->host);
                     ((ActivityDataFns &)h->host->activity.data).Release();
                     Activities_StartSpawnClones(&h->host->activity.data, 0);
                 } else {

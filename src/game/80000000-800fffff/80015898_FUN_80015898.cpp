@@ -90,7 +90,7 @@ struct Jump : Activity {
 };
 extern "C" {
 void SoundSystem_PlayCharacterSound(Character *, int, int);
-void Tactics_PostNote40000(void *, int, int);
+void Tactics_NotifyAttackAllowed(void *, int, int);
 }
 Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
 {
@@ -114,7 +114,7 @@ Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
         a->SetAnim(0x110, 0.0f, 1.0f, 1);
         x10 = 1;
     }
-    if (a->target->anim_time) Tactics_PostNote40000(a->health, 1, 1);
+    if (a->target->anim_time) Tactics_NotifyAttackAllowed(a->health, 1, 1);
     a->target->x0.b3 = 1;
 }
 void use_d(Character *a, const V4 &p) { new Jump(a, p); }

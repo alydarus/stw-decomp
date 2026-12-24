@@ -77,7 +77,7 @@ extern "C" void Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 PowerState_is_rage_full(PowerState *);
 extern "C" void update__18GoalTacticalModuleFv(CrassusTacticalModule *);
-extern "C" void CombatManager_post_note80000(CombatManager *, int, int);
+extern "C" void CombatManager_PostOctant(CombatManager *, int, int);
 
 static inline f32 LenSq(const V *v) { return LenSqV(*v); }
 static inline f32 DistSq(const Character *a, const V *b) { V d; V *pd = &d; set3(pd, a->pos.x - b->x, a->pos.y - b->y, a->pos.z - b->z); return LenSq(pd); }
@@ -157,7 +157,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
             if (m->base.tactical.base.host->health.dist_sq < 16.0f) {
                 if (!m->flags.b0) {
                     MsgSlot *s;
-                    CombatManager_post_note80000(m->base.tactical.base.manager, 8, 1);
+                    CombatManager_PostOctant(m->base.tactical.base.manager, 8, 1);
                     m->flags.b0 = 1;
                     s = CombatManager_Post(m->base.tactical.base.manager, 0x4000);
                     s->arg.sender = m->base.tactical.base.target;
@@ -165,7 +165,7 @@ extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
                     s->flag = 1;
                 }
             } else if (m->flags.b0) {
-                CombatManager_post_note80000(m->base.tactical.base.manager, 8, 0);
+                CombatManager_PostOctant(m->base.tactical.base.manager, 8, 0);
             }
         }
     } else {

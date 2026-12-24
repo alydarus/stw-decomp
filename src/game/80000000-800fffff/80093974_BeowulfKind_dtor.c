@@ -71,7 +71,7 @@ extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of it
 extern void Free__13CharacterMeshFv(SkinMesh *);       /* frees a mesh */
 extern void __dt__13CharacterMeshFv(SkinMesh *, int);  /* its destructor */
 extern void Memory_Free(void *);           /* operator delete */
-extern void __dt__11Dd_8031b168Fv(SingleCharacterKind *, int);    /* ~SingleCharacterKind */
+extern void __dt__19SingleCharacterKindFv(SingleCharacterKind *, int);    /* ~SingleCharacterKind */
 
 BeowulfKind *BeowulfKind_dtor(BeowulfKind *kind, short release) {
     SkinMesh *shadow, *second;
@@ -93,7 +93,7 @@ BeowulfKind *BeowulfKind_dtor(BeowulfKind *kind, short release) {
             __dt__13CharacterMeshFv(&kind->axe.shiney, -1);
             __dt__13CharacterMeshFv(&kind->axe.standard, -1);
         }
-        __dt__11Dd_8031b168Fv(&kind->single, 0);
+        __dt__19SingleCharacterKindFv(&kind->single, 0);
         if (release > 0) Memory_Free(kind);
     }
     return kind;

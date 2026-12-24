@@ -11,7 +11,7 @@ extern float D_80360434[3];
 extern int sda_m6630;
 extern float Rng_float(int *);
 extern void Activities_StartShieldBashFull(Bits8 *, Character *, char *, int, int);
-extern void Tactics_PostNote40000(Health *, int, int);
+extern void Tactics_NotifyAttackAllowed(Health *, int, int);
 extern void TargetModule_mark_attack_started(char *, int);
 extern void choose_state__11BlockModuleFv(T *);
 void BlockModule_shield_bash(T *t) {
@@ -37,7 +37,7 @@ void BlockModule_shield_bash(T *t) {
         if (!p->health.stats->flags79.b7 || p->health.flags42.b0) Activities_StartShieldBashFull(&p->activity.data.flags.byte.hi, t->attacker, t->navigator + 0x64, 0x65, 1);
         else Activities_StartShieldBashFull(&p->activity.data.flags.byte.hi, t->attacker, t->navigator + 0x64, 0x63, 1);
         if (t->flags75.b1) t->flags75.b1 = 0;
-        Tactics_PostNote40000(&t->attacker->health, 1, 1);
+        Tactics_NotifyAttackAllowed(&t->attacker->health, 1, 1);
         TargetModule_mark_attack_started(t->navigator, 1);
     }
     t->block_time_left = 0.0f;

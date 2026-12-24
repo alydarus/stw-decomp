@@ -12,7 +12,7 @@ extern u8 sda13_m6ffc;
 extern char D_8033E328[];
 
 void *__ct__25Ent_AUTO_PICKUP_GENERATORFUiUcUii(void *, s32, s32, s32, s32);
-u8 fn_80177ee4(s32);
+u8 Pickup_IsSecretKind(s32);
 void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *EntLoad_AUTO_PICKUP_GENERATOR(char *arg0, S80270310 **arg1) {
@@ -24,7 +24,7 @@ void *EntLoad_AUTO_PICKUP_GENERATOR(char *arg0, S80270310 **arg1) {
     if (var_r31 != 0) {
      var_r31 = __ct__25Ent_AUTO_PICKUP_GENERATORFUiUcUii(var_r31, temp_r30->x3c, temp_r30->x38, temp_r30->x40, temp_r30->x44);
     }
-    if (fn_80177ee4(temp_r30->x44) != 0) {
+    if (Pickup_IsSecretKind(temp_r30->x44) != 0) {
      sda13_m6ffc = (u8) (sda13_m6ffc + 1);
     }
     return var_r31;

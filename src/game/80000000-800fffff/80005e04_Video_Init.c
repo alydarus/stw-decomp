@@ -67,7 +67,7 @@ void VIWaitForRetrace(void);
 void DebugFont_SetScreenSize(u32, u32);
 void GXSetCopyClear(GXC, u32);
 void DebugFont_SetFrameBuffer(void *);
-void fn_802910a4(int);
+void Video_FillFrameBuffer(int);
 void DCFlushRange(void *, u32);
 void VISetBlack(int);
 void GXSetDither(int);
@@ -211,9 +211,9 @@ void Video_Init(void) {
     }
     GXCopyDisp(sda_m7930, 1);
     DebugFont_SetFrameBuffer(sda_m7934);
-    fn_802910a4(7);
+    Video_FillFrameBuffer(7);
     DebugFont_SetFrameBuffer(sda_m7930);
-    fn_802910a4(7);
+    Video_FillFrameBuffer(7);
     DCFlushRange((void *)0x80000000, 0x3000000);
     VISetBlack(0);
     VIFlush();

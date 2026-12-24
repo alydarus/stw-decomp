@@ -17,7 +17,7 @@ extern "C" void Debug_Printf(const char *, ...);
 extern "C" void Memory_PrintReport(void);
 extern "C" void Memory_CheckFragmentation(void);
 extern "C" char *Memory_FormatNumber(unsigned v);
-extern "C" void fn_80269188(void);
+extern "C" void Memory_PrintDetailedReport(void);
 
 extern "C" void Sections_OnClose(Sys *sys, u8 quiet) {
     WString_CompactHeap();
@@ -38,7 +38,7 @@ extern "C" void Sections_OnClose(Sys *sys, u8 quiet) {
         if (sys->xd8 != 0) {
             Debug_Printf(&D_802ef4d8[0x2d4], Memory_FormatNumber(sys->xd8), Memory_FormatNumber(0));    /* "Memory leak! Some memory has not been freed during closedown. Mem ..." */
             Debug_Printf(&D_802ef4d8[0x344]);    /* "ps2malloc detailed report follows:\n" */
-            fn_80269188();
+            Memory_PrintDetailedReport();
             Debug_Printf(&D_802ef4d8[0x368]);    /* "The game is now in an infinite loop waiting for you to break into ..." */
             for (;;) {}
         }

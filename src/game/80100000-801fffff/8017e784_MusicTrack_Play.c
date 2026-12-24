@@ -11,10 +11,10 @@ extern u8 MusicStream_IsCurrentTrack(struct MusicStream *, void *);
 extern MusicChannel *SoundVoices_ClaimMusic(float);
 extern void MusicStream_SetVolume(struct MusicStream *, float);
 extern void MusicStream_SetOptions(struct MusicStream *, int);
-extern void fn_80266b30(struct MusicStream *, float);
+extern void MusicStream_SetStartDelay(struct MusicStream *, float);
 extern void MusicStream_FadeTo(struct MusicStream *, float, float);
-extern void fn_80266b34(struct MusicStream *);
-extern void fn_80266b38(struct MusicStream *);
+extern void MusicStream_EnableReverb(struct MusicStream *);
+extern void MusicStream_DisableReverb(struct MusicStream *);
 extern void MusicStream_Play(struct MusicStream *, void *);
 static inline u8 ready(MusicTrack *o)
 {
@@ -55,10 +55,10 @@ void MusicTrack_Play(MusicTrack *o)
   o->channel->priority = t;
   MusicStream_SetVolume(q, o->volume);
   MusicStream_SetOptions(q, o->flags);
-  fn_80266b30(q, o->delay);
+  MusicStream_SetStartDelay(q, o->delay);
   setr(o->channel, o->fade_in, o->volume);
-  if (o->b2) fn_80266b34(q);
-  else fn_80266b38(q);
+  if (o->b2) MusicStream_EnableReverb(q);
+  else MusicStream_DisableReverb(q);
   MusicStream_Play(q, o->sample);
   }
   }

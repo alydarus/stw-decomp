@@ -16,7 +16,7 @@ extern PowerTask D_803cc540;
 void EntityManager_give_pickups_near(void *, Character *, const f32 *, int, int, f32);
 void AresSpecialModule_read_notes(AresSpecialModule *);
 void PowerState_set_rage(PowerState *, int);
-void Tactics_PostNote40000(void *, int, int);
+void Tactics_NotifyAttackAllowed(void *, int, int);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030cb48 */
 static const char *pixelFormatName[18] = {
@@ -43,7 +43,7 @@ static inline void goState(AresSpecialModule *s, int n) {
 }
 static inline void setState(AresSpecialModule *s, int n) {
     s->next_step = lastState(s);
-    Tactics_PostNote40000(&s->target->health, 0, 1);
+    Tactics_NotifyAttackAllowed(&s->target->health, 0, 1);
     s->step = n;
 }
 static inline u8 weak(AresSpecialModule *s) {

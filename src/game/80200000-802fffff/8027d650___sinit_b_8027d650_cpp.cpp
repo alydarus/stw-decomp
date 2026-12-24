@@ -1,7 +1,7 @@
 /* __sinit_b_8027d650_cpp @ 8027d650  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
  * Static initialiser of one C++ unit. Structural twin: 80293d74 (clean): the same two small-data shorts, 5:5:5:1 colour
  * table and 4x4 matrix. Here they share the unit .bss, so one base register reaches the matrix (+0x0), the colour
- * table (+0x40) and the unit's two 0x24-byte objects (+0x58, +0x88). Those have a destructor (FUN_8027d614), so the
+ * table (+0x40) and the unit's two 0x24-byte objects (+0x58, +0x88). Those have a destructor (VaporisedSettings_dtor), so the
  * compiler registers each with __register_global_object, using chain nodes it places at +0x4c and +0x7c. The unit also
  * has a small-data float computed from another unit's float (r13-0x7528) and two 8-byte small-data objects. The
  * objects' constructor sets the scalar members first and copies the two RGBA colours in its body (byte by byte).
@@ -58,7 +58,7 @@ struct GC4 {
     u8 r, g, b, a;
 };
 
-/* FUN_8027d614 is the out-of-line destructor */
+/* VaporisedSettings_dtor is the out-of-line destructor */
 struct O24 {
     u8 x0;
     u16 x2;

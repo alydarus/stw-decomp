@@ -3,9 +3,9 @@
    arrays. 8030c388 lists 32 app_projectile and 2 app_smoke sprites (8024c3e8, 8024c8f8).
    8024ca60 makes corner (the place minus 4) and extent (8), and 8024cb14 stores them here. */
 #include "match/ctx.h"
-extern char fn_8024dcdc[];
+extern char BangParticle_ctor[];
 extern char BangParticle_dtor[];
-extern char fn_8024dc9c[];
+extern char BangSmoke_ctor[];
 extern char BangSmoke_dtor[];
 void __construct_array(void *, char *, char *, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
@@ -26,7 +26,7 @@ Item *BangEffect_ctor(Item *item) {
     item->extent.x = zero;
     item->extent.y = zero;
     item->extent.z = zero;
-    __construct_array(item->projectiles, fn_8024dcdc, BangParticle_dtor, 0x10, 0x20);
-    __construct_array(item->smoke, fn_8024dc9c, BangSmoke_dtor, 0x20, 2);
+    __construct_array(item->projectiles, BangParticle_ctor, BangParticle_dtor, 0x10, 0x20);
+    __construct_array(item->smoke, BangSmoke_ctor, BangSmoke_dtor, 0x20, 2);
     return item;
 }

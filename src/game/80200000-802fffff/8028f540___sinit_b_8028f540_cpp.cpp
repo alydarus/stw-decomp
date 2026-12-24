@@ -2,7 +2,7 @@
  * Static initialiser of one C++ unit. Structural twin: 80293d74 (clean): the same two small-data shorts, 5:5:5:1 colour
  * table and 4x4 matrix. Here they are file statics in .bss, so one base register reaches the matrix (+0x0), the colour
  * table (+0x40) and the unit's global object D_804575a0 (+0x58). That object has no constructor work but has a
- * destructor (FUN_8028f018), so the compiler registers it with __register_global_object, using a destructor-chain
+ * destructor (Cutscene_dtor), so the compiler registers it with __register_global_object, using a destructor-chain
  * node it places at +0x4c.
  * GC .ctors entry 0x802de430 points to 0x8028f540; the catalogue supplies the unit initialiser name.
  * GC destructor 8028f018 has only the null and signed deletion-flag tests before operator delete.
@@ -37,7 +37,7 @@ struct Mtx44 {
 };
 
 /* the unit's global object, used from many units; FUN_8028f054 sets +0x0 = 0, +0x4 = 6, +0x8 = 0 and
-   FUN_8028f018 is its out-of-line destructor */
+   Cutscene_dtor is its out-of-line destructor */
 struct O_804575a0 {
     void *x0;
     int x4;

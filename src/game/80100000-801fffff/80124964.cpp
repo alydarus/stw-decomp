@@ -35,15 +35,15 @@ struct M44 {
 
 extern "C" void Array8_Free_active_characters(void *list);
 
-struct Obj_80124ad0 {
+struct IndexArray {
     void *x0;
     int x4;
-    Obj_80124ad0() : x0(0), x4(0) {}
-    ~Obj_80124ad0();    /* 80124ad0 */
+    IndexArray() : x0(0), x4(0) {}
+    ~IndexArray();    /* 80124ad0 */
 };
 
 static H16 sda_m6f80(0x7fff);
 static H16 sda_m6f7c(0x4000);
 static M44 D_803a8098(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803a80d8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj_80124ad0 sda_m6f78;
+static IndexArray sda_m6f78;

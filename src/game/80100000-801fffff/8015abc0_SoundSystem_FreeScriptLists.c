@@ -6,7 +6,7 @@ extern int sda_m6d6c;
 extern L sda_m6d44, sda_m6d2c, sda_m6d64;
 extern void SoundNameList_DeleteAll(void *);
 extern void Memory_Free(void *);
-extern void fn_80265498(void);
+extern void SoundSamples_EndLoad(void);
 void SoundSystem_FreeScriptLists(void) {
     SoundNameList_DeleteAll(&sda_m6d6c);
     while (sda_m6d44.h) {
@@ -30,5 +30,5 @@ void SoundSystem_FreeScriptLists(void) {
     }
     sda_m6d64.h = 0;
     sda_m6d64.t = 0;
-    fn_80265498();
+    SoundSamples_EndLoad();
 }

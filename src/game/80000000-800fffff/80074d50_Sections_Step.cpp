@@ -24,8 +24,8 @@ extern "C" void Sections_OnOpen(Sections *, int);
 extern "C" void Sections_OnClose(Sections *, int);
 extern "C" void Loading_Begin(void);
 extern "C" void Loading_End(void);
-extern "C" void fn_8007d1b8(void *);
-extern "C" void fn_8007d1b4(void *);
+extern "C" void System_OnSectionSwitchEnd(void *);
+extern "C" void System_OnSectionSwitchStart(void *);
 extern "C" void WString_TrimHandles(int);
 extern "C" void fn_80007678(int);
 extern "C" char D_80365d8c[];
@@ -46,7 +46,7 @@ int Sections_Step(Sections *o) {
             Sections_OnOpen(o, o->current->v1c());
             Loading_Begin();
             o->current->vC();
-            fn_8007d1b8(D_80365d8c);
+            System_OnSectionSwitchEnd(D_80365d8c);
             Loading_End();
             o->state = 2;
             break;
@@ -57,7 +57,7 @@ int Sections_Step(Sections *o) {
             if (!o->current->v14()) o->state = 4;
             break;
         case 4:
-            fn_8007d1b4(D_80365d8c);
+            System_OnSectionSwitchStart(D_80365d8c);
             o->current->v18();
             WString_TrimHandles(1);
             fn_80007678(0x4000);

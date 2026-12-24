@@ -28,7 +28,7 @@ extern "C" {
 extern u32 D_8038ca98[];
 void Debug_Printf(const char *fmt, ...);
 s32 fn_8007bb7c(void);
-void Tactics_PostNote40000(char *health, u8 a, u8 b);
+void Tactics_NotifyAttackAllowed(char *health, u8 a, u8 b);
 }
 
 static const char *const pixel_format_names[] = {
@@ -153,7 +153,7 @@ static inline u32 table_bit(const Character *c, Team row)
 
 extern "C" void RangeTask_update(O_801e2838 *o)
 {
-    Tactics_PostNote40000(o->who->health, 0, 1);
+    Tactics_NotifyAttackAllowed(o->who->health, 0, 1);
     static int batch = 4;
     Character *who;
     int first = o->next;

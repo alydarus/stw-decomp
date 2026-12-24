@@ -148,7 +148,7 @@ void Environment_load_collision(Environment *);
 void Font_CreateSpriteLists(Font *);
 void FileStream_Reset();
 void SoundSystem_Free();
-void fn_8015aba0();
+void SoundSystem_BeginLoad();
 void Sound_LoadLevel();
 void AnimStream_reset();
 void WeaponTrails_Init(void *);
@@ -207,7 +207,7 @@ void Level::Load() {
     sda_m7504->SetPages(pages.Find("ui_page1"), pages.Find("ui_page2"), pages.Find("ui_page3"));
     FileStream_Reset();
     SoundSystem_Free();
-    fn_8015aba0();
+    SoundSystem_BeginLoad();
     Sound_LoadLevel();
     D_803d843c.Mark("After loading level SFX");
     AnimStream_reset();

@@ -17,7 +17,7 @@ typedef struct Rider {
 extern Rider *gHead_80478c08;
 extern char D_8032E478[], D_8032369C[];
 void FxHandle_stop(FxHandle *);
-void f1__1TFv(Rider *);
+void ReleaseThrowCamera__5RiderFv(Rider *);
 
 Rider *__dt__5RiderFv(Rider *rider, short unused) {
     if (rider) {
@@ -27,7 +27,7 @@ Rider *__dt__5RiderFv(Rider *rider, short unused) {
         if (rider->handle.def) {
             FxHandle_stop(&rider->handle);
         }
-        f1__1TFv(rider);
+        ReleaseThrowCamera__5RiderFv(rider);
         /* The inlined FrameTask destructor tests this again at 8018df00. */
         if (rider) {
             rider->vtable = D_8032369C;

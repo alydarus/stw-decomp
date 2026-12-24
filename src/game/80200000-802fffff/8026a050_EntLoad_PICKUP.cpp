@@ -46,7 +46,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern u8 sda_m6ffc;
 extern float sda2_m2f28;
-extern "C" u8 fn_80177ee4(int);
+extern "C" u8 Pickup_IsSecretKind(int);
 extern "C" Pickup *EntLoad_PICKUP(void *u, A *a) {
     a->pickups++;
     S *s = a->s;
@@ -55,7 +55,7 @@ extern "C" Pickup *EntLoad_PICKUP(void *u, A *a) {
     d.b = 0.0f;
     d.c = 0.0f;
     d.kind = s->kind;
-    if (fn_80177ee4(s->kind)) sda_m6ffc++;
+    if (Pickup_IsSecretKind(s->kind)) sda_m6ffc++;
     V4 t;
     t.x = s->pos.x; t.y = s->pos.y; t.z = s->pos.z;
     d.p.x = t.x; d.p.y = t.y; d.p.z = t.z; d.p.w = t.w;

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { int pad0[8]; int i20; int i24; int pad[4]; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char Steam_dtor[], fn_8028123c[], D_b_8033f9e0[], D_c_8030ee28[];
+extern char Steam_dtor[], Steam_ctor[], D_b_8033f9e0[], D_c_8030ee28[];
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -20,7 +20,7 @@ void Steams_Init(S *p, int cap) {
     }
     if (c) {
         void *m = Memory_Alloc(c * 0x38 + 0x10, D_b_8033f9e0, D_c_8030ee28 + 0x172, 0x38, 4);
-        p->items = __construct_new_array(m, fn_8028123c, Steam_dtor, 0x38, c);
+        p->items = __construct_new_array(m, Steam_ctor, Steam_dtor, 0x38, c);
     }
     c = p->cap;
     if (p->arr) {

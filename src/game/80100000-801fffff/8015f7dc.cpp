@@ -496,13 +496,13 @@ struct Emitter54 {
     char p50[4];
     Emitter54();
 };
-struct Elem_80161d00 {
+struct SoundGridSlot {
     int x0;
     f32 x4, x8, xc;
     char p10[4];
     f32 x14, x18;
     char p1c[0x10];
-    Elem_80161d00();
+    SoundGridSlot();
 };
 struct EmitterAc {
     char p0[0x20];
@@ -522,7 +522,7 @@ struct Emitters {
     V2 x34[4];
     char p54[0xe8 - 0x54];
     Emitter54 xe8[100];
-    Elem_80161d00 x21b8[30];
+    SoundGridSlot x21b8[30];
     EmitterAc x26e0[81];
     FxHandle x5d4c[30];
     FxHandle x5f2c[30];

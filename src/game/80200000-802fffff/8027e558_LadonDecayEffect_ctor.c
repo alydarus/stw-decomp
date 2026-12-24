@@ -10,7 +10,7 @@ typedef struct LadonDecayEffect {
     V4 x28;
     LadonDecaySmoke smoke[1];   /* 0x38 */
 } LadonDecayEffect;
-extern char fn_8027e5fc[];
+extern char LadonDecayParticle_ctor[];
 extern char LadonDecayParticle_dtor[];
 void __construct_array(void *, void *, void *, int, int);
 
@@ -22,6 +22,6 @@ LadonDecayEffect *LadonDecayEffect_ctor(LadonDecayEffect *self) {
     self->x28.x = zero;
     self->x28.y = zero;
     self->x28.z = zero;
-    __construct_array(self->smoke, fn_8027e5fc, LadonDecayParticle_dtor, sizeof(LadonDecaySmoke), 1);
+    __construct_array(self->smoke, LadonDecayParticle_ctor, LadonDecayParticle_dtor, sizeof(LadonDecaySmoke), 1);
     return self;
 }

@@ -4,9 +4,9 @@
    When all_flag (fn_80066434, catalogue name shared with 801466ec) accepts the group: if it has a team (+0x24), it
    collects the handle (+0x6) of every living character (bits 0x80 and 0x10 of +0x233 clear, +0x31a non-zero) of
    that team from the character list D_80358f58 (stride 0xea0), stopping at the capacity (+0x2c). Then, for each
-   handle, an accepted entity whose slot +0xb0 record is absent or alive is passed to fn_800c6618 with the r13-0x7504
+   handle, an accepted entity whose slot +0xb0 record is absent or alive is passed to Radar_MarkDot with the r13-0x7504
    object's +0x1f8 member and the byte +0x20; when +0x34 is set it stores slot +0xfc (or 0) and clears the timer.
-   Otherwise each entity goes to fn_800c691c and the count is reset from +0x22. Slots +0xb0/+0xfc come from the
+   Otherwise each entity goes to Radar_UnmarkDot and the count is reset from +0x22. Slots +0xb0/+0xfc come from the
    shared header entity_iface_803145bc.h (PR #69 block).
    Grey area (as in 801f6194): the word is stored through a reference formed before the slot +0xfc call; the DOL
    loads +0x30 at 801f60d4, before the bctrl at 801f60e4 (a plain assignment loads it after the call).
@@ -40,8 +40,8 @@ extern Hud *sda_m7504;
 extern "C" {
 u8 fn_80066434(void *e);
 EntityInterface *EntityManager_get_entity_mapped(EntityManager *m, u32 id);
-void add__1OFP3KeyUc(Score *score, EntityInterface *e, u8 kind);
-void unmark__1OFP3Key(Score *score, EntityInterface *e);
+void MarkDot__5RadarFP3KeyUc(Score *score, EntityInterface *e, u8 kind);
+void UnmarkDot__5RadarFP3Key(Score *score, EntityInterface *e);
 void fn_80066840(Group *g);
 void Entity_remove_from_update_list(Group *g);
 }
@@ -64,7 +64,7 @@ extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
             if (fn_80066434(e)) {
                 Character *c = (Character *)e->GetCharacter();
                 if (!c || c->health.hp != 0) {
-                    add__1OFP3KeyUc(&sda_m7504->score, e, g->kind);
+                    MarkDot__5RadarFP3KeyUc(&sda_m7504->score, e, g->kind);
                     if (g->track) {
                         if (fn_80066434(e)) {
                             int &value = g->values[i];
@@ -79,7 +79,7 @@ extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
         fn_80066840(g);
     } else {
         for (u8 i = 0; i < g->count; i++)
-            unmark__1OFP3Key(&sda_m7504->score, EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]));
+            UnmarkDot__5RadarFP3Key(&sda_m7504->score, EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]));
         g->count = g->saved;
         Entity_remove_from_update_list(g);
     }

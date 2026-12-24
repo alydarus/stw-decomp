@@ -18,7 +18,7 @@ extern u32 D_8038ca98[];
 extern s8 sda_m6830;
 extern int sda_m6834;
 extern char D_80302ac0[];
-extern void Tactics_PostNote40000(char *, int, int);
+extern void Tactics_NotifyAttackAllowed(char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803028f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

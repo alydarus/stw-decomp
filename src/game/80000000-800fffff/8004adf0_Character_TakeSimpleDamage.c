@@ -5,7 +5,7 @@
    state +0x34c is 2 or 3). At hp <= 0 it dies (sound only when the hp read before the hit was positive); else it
    plays the attacker's sound (Character_GetWeaponImpactColumn), credits whichever side has char_type 0 (Character_RumbleShort) and reports to the
    r13-0x69c0 object. On death of a non-zero char_type it clears the hurt timer +0x580, credits the attacker, may call
-   fn_802229f4 and releases the next order (+0x544). Bits from the DOL masks (rlwinm/rlwimi); field names follow
+   EffectsManager_StartSkeletalGibs_b and releases the next order (+0x544). Bits from the DOL masks (rlwinm/rlwimi); field names follow
    character_hit_800468e0.h (char_type +0xc4, health state +0x34c, orders +0x53c/+0x544, hurt_timer +0x580).
    Character_ApplyDamage takes the damage as int: 8004f294 passes it straight from fctiwz without extsh. */
 /* 800468e8 narrows damage inside the callee; 800a2070 tests the low byte of force. Both callers supply zero in r6. */
@@ -20,7 +20,7 @@ int Character_GetWeaponImpactColumn(Character *c);
 void Character_RumbleShort(Character *c);
 void EffectsManager_StartSimpleDamageHit(void *hud, Character *victim, Character *by);
 void Character_SetDeadAllianceGroup(Character *c);
-void fn_802229f4(void *hud, Character *c);
+void EffectsManager_StartSkeletalGibs_b(void *hud, Character *c);
 void Order_Death_RequestGibs(Order *o);
 int Character_ApplyDamage(Character *c, int dmg, Character *by, u8 force);
 
@@ -65,7 +65,7 @@ u8 Character_TakeSimpleDamage(Character *c, int dmg, Character *by)
                 c->flags239.b1 = 1;
             }
             if (c->flags233.b5 && !c->flags233.b3 && !c->order_next->flags.b5 && !c->flags233.b0 && c->order_cur)
-                fn_802229f4(sda_m69c0, c);
+                EffectsManager_StartSkeletalGibs_b(sda_m69c0, c);
             Order_Death_RequestGibs(c->order_next);
         }
         return 1;

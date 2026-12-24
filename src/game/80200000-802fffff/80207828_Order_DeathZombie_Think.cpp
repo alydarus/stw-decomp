@@ -57,7 +57,7 @@ extern char *sda_m69c0;
 extern "C" {
 void Kill__9CharacterFP9Character(Character *, Character *);
 void fn_80046ad0(Character *);
-void Tactics_PostNote800000(char *);
+void Tactics_NotifyAttackersTargetGone(char *);
 void PathSlots_Release(char *, PathBody *);
 void SetActive__4PathFb(PathBody *, int);
 void CombatManager_StopModules(void *);
@@ -116,7 +116,7 @@ void Order_DeathZombie_Think(Knockdown *k) {
             k->fighter->flags23a.b0 = 0;
             Kill__9CharacterFP9Character(k->fighter, ((Fighter *)k->fighter)->LastAttacker());
             if (k->flags54.b5) fn_80046ad0(k->fighter);
-            Tactics_PostNote800000((char *)&k->fighter->health);
+            Tactics_NotifyAttackersTargetGone((char *)&k->fighter->health);
             StopCombo(k->fighter);
             if (((void *)k->fighter->combat_mgr)) CombatManager_StopModules(((void *)k->fighter->combat_mgr));
             LeaveSquad(k->fighter);

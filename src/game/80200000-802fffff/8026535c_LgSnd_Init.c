@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 M2C_UNK SoundSamples_Init();
 M2C_UNK MusicStream_Init();
-M2C_UNK fn_80267e30();
+M2C_UNK SoundStreamList_Init();
 
 void LgSnd_Init(void) {
     MusicStream_Init();
     SoundSamples_Init();
-    fn_80267e30();
+    SoundStreamList_Init();
 }

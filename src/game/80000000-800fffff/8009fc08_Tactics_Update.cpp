@@ -75,7 +75,7 @@ struct O {
 extern "C" {
 extern float D_80360434[3];
 extern float sda_m7ea4;
-extern void Tactics_PostNote40000(O *, int, int);
+extern void Tactics_NotifyAttackAllowed(O *, int, int);
 extern void Tactics_NotifyLongBlock(O *);
 extern u8 Path_ClipMove(void *, float *, V4 *, float *);
 extern void OpenPlace__7TacticsFUcf(O *, u8, float);
@@ -111,7 +111,7 @@ void Tactics_Update(O *o)
     }
     lim = 0.1f * (float)o->retaliate_level;
     if (o->attack_timer >= lim && (o->attack_timer > 1.75f * lim || v < lim))
-      Tactics_PostNote40000(o, 0, 0);
+      Tactics_NotifyAttackAllowed(o, 0, 0);
   } else {
     o->attack_timer = 0.0f;
   }

@@ -82,7 +82,7 @@ struct Mesh {
 extern "C" {
 int Debug_PrintFileMessage(bool, const char *, ...);
 void ZeroBytes(void *, u32);
-void read__1SFPvi(PackedFile *, void *, u32);
+void ReadBytes__10PackedFileFPvi(PackedFile *, void *, u32);
 void SwapBlendedVertex(BlendVertex *);
 void SwapBytes16_x2(s16 *);
 void SwapBytes16_x3(s16 *);
@@ -161,8 +161,8 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
     }
     o->positions = nv != 0 ? (s16 *)Memory_Alloc(nv * sizeof(S3), D_80339688, FILE_, 0x51, 4) : 0;
     o->texCoords = nt != 0 ? (s16 *)Memory_Alloc(nt * sizeof(S2), D_80339688, FILE_, 0x52, 4) : 0;
-    read__1SFPvi(&s, o->positions, nv * 6);
-    read__1SFPvi(&s, o->texCoords, nt * 4);
+    ReadBytes__10PackedFileFPvi(&s, o->positions, nv * 6);
+    ReadBytes__10PackedFileFPvi(&s, o->texCoords, nt * 4);
     for (int i = 0; i < nv; i++) SwapBytes16_x3(&o->positions[i * 3]);
     for (int i = 0; i < nt; i++) SwapBytes16_x2(&o->texCoords[i * 2]);
     for (int m = 0; m < nm; m++) {
@@ -232,10 +232,10 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
         o->blendTexCoords = (S2 *)Memory_Alloc(bt * 4, D_80339688, FILE_, 0x17d, 0x20);
         o->vertices[0] = (BlendVertex *)Memory_Alloc(bb * 8, D_80339688, FILE_, 0x17e, 0x20);
         o->stripLengths[0] = (u16 *)Memory_Alloc(ba * 2, D_80339688, FILE_, 0x17f, 0x20);
-        read__1SFPvi(&s, o->blendPositions, bv * 6);
+        ReadBytes__10PackedFileFPvi(&s, o->blendPositions, bv * 6);
         o->blendPositionsFloat = (V4 *)Memory_Alloc(bv * 16, D_80339688, FILE_, 0x184, 0x20);
-        read__1SFPvi(&s, o->blendTexCoords, bt * 4);
-        read__1SFPvi(&s, o->vertices[0], bb * 8);
+        ReadBytes__10PackedFileFPvi(&s, o->blendTexCoords, bt * 4);
+        ReadBytes__10PackedFileFPvi(&s, o->vertices[0], bb * 8);
         o->matrixCount = 0;
         for (u32 j = 0; j < bb; j++) {
             if (o->vertices[0][j].bone0 >= o->matrixCount) o->matrixCount = o->vertices[0][j].bone0 + 1;
@@ -258,7 +258,7 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
             { u16 &ra = o->x182[m]; ra = Sw(o->x182[m]); }
             { u16 &rb = o->stripCount[m]; rb = Sw(o->stripCount[m]); }
             SWAP16(bx);
-            read__1SFPvi(&s, o->stripLengths[m], o->stripCount[m] * 2);
+            ReadBytes__10PackedFileFPvi(&s, o->stripLengths[m], o->stripCount[m] * 2);
             for (int q = 0; q < o->stripCount[m]; q++) o->stripLengths[m][q] = Sw(o->stripLengths[m][q]);
             pb += bx + o->stripCount[m] * 2;
             pi += o->stripCount[m];

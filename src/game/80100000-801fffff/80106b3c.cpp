@@ -76,7 +76,7 @@ u8 Load__6ScriptFPCc(Script *, void *);
 u8 Script_CreateObjects(Script *);
 u8 Script_CheckKeywords(Script *);
 u8 Script_FillObjects(Script *);
-u8 Init__1XFv(Script *);
+u8 CreateSpriteKeySets__6ScriptFv(Script *);
 u8 MenuScreen_PreloadMedia(Script *);
 }
 /* a menu script: a table of names for each kind of thing in it */
@@ -97,6 +97,6 @@ Script::Script(void *a, void *file)
       name6(7, UNI_STRING(), UNI_STRING(" ")), name7(31, UNI_STRING(), UNI_STRING(" ")), name8(1000, UNI_STRING(), UNI_STRING(" ")),
       name9(127, UNI_STRING(), UNI_STRING(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
     if (!Load__6ScriptFPCc(this, file) || !Script_CreateObjects(this) || !Script_CheckKeywords(this) || !Script_FillObjects(this) ||
-        !Init__1XFv(this) || !MenuScreen_PreloadMedia(this))
+        !CreateSpriteKeySets__6ScriptFv(this) || !MenuScreen_PreloadMedia(this))
         x0 = 0;
 }

@@ -41,7 +41,7 @@ struct V { int a; bool b; int c, d; bool e; int f; V() { c = 0; d = 0; e = 1; } 
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_8028d0e0(Ent_CUTSCENE *, V *, void *, void *);
+extern "C" void Ent_CUTSCENE_init(Ent_CUTSCENE *, V *, void *, void *);
 struct Record {
     char p0[0x24];
     u32 name;
@@ -74,7 +74,7 @@ extern "C" Ent_CUTSCENE *fn_8026d3cc(EntityManager *self, Record **argp) {
     v.d = s->player_weapon;
     v.e = s->x64 == 1;
     v.f = s->kind;
-    fn_8028d0e0(o, &v, self->names + s->start_effect, self->names + s->end_effect);
+    Ent_CUTSCENE_init(o, &v, self->names + s->start_effect, self->names + s->end_effect);
     if (s->name == 0) self->first_cutscene = o;
     return o;
 }

@@ -77,7 +77,7 @@ extern char D_80448bc0[];
 extern float D_80360434[];
 extern char D_80447ecc[];
 extern char D_803d843c[];
-extern void fn_8007d1bc(char *);
+extern void System_UnbindGraphics(char *);
 extern void FileStream_OnLevelUnload(void);
 extern void AnimStream_reset(void);
 extern void DebugPause_Reset(int *);
@@ -118,7 +118,7 @@ extern void Hints_Clear(char *);
 extern void CharacterKinds_ClearCount(void);
 extern void BattleTables_Clear(void);
 extern void SoundSystem_Free(void);
-extern void fn_8023ea40(char *);
+extern void ReplayController_OnLevelUnload(char *);
 extern void LoadLog_Free(char *);
 extern void Debug_Printf(char *, ...);
 extern void Memory_PrintReport(void);
@@ -133,7 +133,7 @@ static inline void clearAll(Entry *e)
 }
 void Level_Unload(Level *level)
 {
-  fn_8007d1bc(D_80365d8c);
+  System_UnbindGraphics(D_80365d8c);
   D_803a7b14.total = sda_m7708->progress->used + sda_m7708->progress->reserved;
   FileStream_OnLevelUnload();
   AnimStream_reset();
@@ -188,7 +188,7 @@ void Level_Unload(Level *level)
   D_80360434[0] = 0.0f;
   BattleTables_Clear();
   SoundSystem_Free();
-  fn_8023ea40(D_80447ecc);
+  ReplayController_OnLevelUnload(D_80447ecc);
   LoadLog_Free(D_803d843c);
   Debug_Printf("Memory usage after freeing level:\n");
   Memory_PrintReport();

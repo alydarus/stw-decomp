@@ -48,7 +48,7 @@ void Character_RumbleLong(void *);
 void TargetModule_suspend(char *);
 void SteeringHelper_look_at(char *, Unit *, f32);
 f32 Rng_float(int *);
-void fn_8028801c(S *);
+void Act2a_PowerAttackResist_UpdateEffects(S *);
 }
 static inline u8 paused() { return sda_m7068.b || sda_m7068.a; }
 inline void CombatManager::hurry(Unit *u, f32 t) {
@@ -78,7 +78,7 @@ extern "C" void Act2a_PowerAttackResist_Update(S *s) {
             else Character_RumbleLong(sda_m7708);
         }
     }
-    fn_8028801c(s);
+    Act2a_PowerAttackResist_UpdateEffects(s);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

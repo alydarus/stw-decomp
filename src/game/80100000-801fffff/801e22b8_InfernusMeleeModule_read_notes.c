@@ -6,7 +6,7 @@
 #include "include/game_enums.h"
 
 extern float sda2_m4b38;
-void Tactics_PostNote40000(Health *, int, int);
+void Tactics_NotifyAttackAllowed(Health *, int, int);
 
 static inline u8 IsMullered(Character *c) {
     if (c->health.muller_count_a >= c->health.stats->mullered_block_count || c->health.muller_count_b >= c->health.stats->totally_mullered_block_count) return 1;
@@ -18,7 +18,7 @@ void InfernusMeleeModule_read_notes(InfernusMeleeModule *m) {
         switch (msg->type) {
         case 4:
             m->delay = sda2_m4b38;
-            if (IsMullered(m->base.host) && msg->arg.sender) Tactics_PostNote40000(&msg->arg.sender->health, 0, 1);
+            if (IsMullered(m->base.host) && msg->arg.sender) Tactics_NotifyAttackAllowed(&msg->arg.sender->health, 0, 1);
             break;
         case 2:
             m->base.target = msg->arg.sender;

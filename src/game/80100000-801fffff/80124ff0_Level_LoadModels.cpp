@@ -17,7 +17,7 @@ void ModelDatabase_Load(Assets *);
 void Clouds_LoadModel(Object_803a8210 *);
 void AreaAttack_LoadModels(Object_8038d6b8 *);
 void SwordBeam_LoadModel(Object_804550c8 *);
-void fn_80284f88(Fallers *);
+void Fallers_LoadModel(Fallers *);
 }
 /* loads the assets and hands them to the objects that show them; Level::Load (800731bc) passes 0x803a8210 */
 extern "C" void Level_LoadModels(Object_803a8210 *object) {
@@ -25,5 +25,5 @@ extern "C" void Level_LoadModels(Object_803a8210 *object) {
     Clouds_LoadModel(object);
     AreaAttack_LoadModels(&D_8038d6b8);
     SwordBeam_LoadModel(&D_804550c8);
-    fn_80284f88(&D_80455130);
+    Fallers_LoadModel(&D_80455130);
 }

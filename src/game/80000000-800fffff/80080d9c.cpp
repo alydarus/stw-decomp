@@ -39,7 +39,7 @@ void GXSetTevAlphaIn(int, int, int, int, int);
 void GXSetTevAlphaOp(int, int, int, int, int, int);
 void GXSetBlendMode(int, int, int, int);
 }
-struct Batch { char x0[0x2c]; Batch(); };   /* fn_80081040 */
+struct MaterialLayer { char x0[0x2c]; MaterialLayer(); };   /* MaterialLayer_ctor */
 struct Vec3Zero { float x, y, z; Vec3Zero(); };     /* Vec3_ctorZero */
 static char gflag;
 /* fixed graphics state, set once while the batch tables are built */
@@ -66,6 +66,6 @@ static Half g1(0x7fff);
 static Half g2(0x4000);
 static Palette gc;
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
-static Batch gbatch[0x14];
+static MaterialLayer gbatch[0x14];
 static GxSetup gsetup;
 static Vec3Zero gverts[0x2710];

@@ -8,7 +8,7 @@
    rotY keeps x before the two calls (the DOL carries the 0.0 constant across them) and calls cos/sin through the MSL
    inline form `float cosf(float x) { return cos(x); }` (include/refs/.../MSL_C/MSL_Common/Include/cmath); called
    directly the angle and the cos result swap f24/f23. normalize() is *this *= 1 / len().
-   fn_80222464 reads x, y, z at +0/+4/+8 of its second argument, so the vector at O+0 is passed, not O itself. */
+   EffectsManager_StartNegPickupShotDeflect reads x, y, z at +0/+4/+8 of its second argument, so the vector at O+0 is passed, not O itself. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 extern "C" double cos(double);
@@ -36,7 +36,7 @@ extern "C" f32 sda_m7de4;
 extern "C" void *sda_m69c0;
 extern "C" Character *sda_m7708;
 extern "C" void NegPickupShot_reflect(O_8017c4ac *, V4 *);
-extern "C" void fn_80222464(void *, const V4 *, f32);
+extern "C" void EffectsManager_StartNegPickupShotDeflect(void *, const V4 *, f32);
 extern "C" void Character_RumbleShort(void *);
 extern "C" void NegPickupShot_deflect(O_8017c4ac *o, u8 flag) {
     f32 th;
@@ -56,6 +56,6 @@ extern "C" void NegPickupShot_deflect(O_8017c4ac *o, u8 flag) {
         o->vel *= k;
         NegPickupShot_reflect(o, &t);
     }
-    fn_80222464(sda_m69c0, &o->pos, 0.5f);
+    EffectsManager_StartNegPickupShotDeflect(sda_m69c0, &o->pos, 0.5f);
     if (o->target == sda_m7708) Character_RumbleShort(o->target);
 }

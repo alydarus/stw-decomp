@@ -3,11 +3,11 @@
 /* state of the eye leash used by LeashEye_limit_distance_b (801f1b64); layout as in 8016906c */
 #include "match/camera_state.h"
 void LeashTurn_Step(LeashTurn *, const void *, const void *, void *);
-void fn_801697fc(LeashTurn *);
+void LeashTurn_MarkStepped(LeashTurn *);
 void LeashTurn_Update(LeashTurn *l, const void *arg1, const void *b, void *out) {
     f32 zero;
     LeashTurn_Step(l, arg1, b, out);
-    fn_801697fc(l);
+    LeashTurn_MarkStepped(l);
     if ((l->started != 0) && (l->done != 0)) {
         l->dir = 0;
         zero = 0.0f;

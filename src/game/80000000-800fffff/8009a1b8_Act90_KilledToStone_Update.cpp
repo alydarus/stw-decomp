@@ -35,7 +35,7 @@ extern "C" {
 extern Clock D_80360434;
 extern M44 D_8038b59c;
 extern Character *sda_m7708;
-void Tactics_PostNote40000(void *, int, int);
+void Tactics_NotifyAttackAllowed(void *, int, int);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 void fn_80046ad0(Character *);
@@ -79,7 +79,7 @@ extern "C" void Act90_KilledToStone_Update(O *o);
 void Act90_KilledToStone_Update(O *o)
 {
     if (o->timer <= 0.0f) {
-        Tactics_PostNote40000(&o->base.owner->health, 1, 1);
+        Tactics_NotifyAttackAllowed(&o->base.owner->health, 1, 1);
         o->timer = 2.0f;
     } else {
         o->timer -= D_80360434.dt;

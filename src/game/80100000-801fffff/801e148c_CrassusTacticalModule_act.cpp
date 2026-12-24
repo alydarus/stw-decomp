@@ -23,7 +23,7 @@ extern void SteeringHelper_set_goals(SteeringHelper *, V *, V *, int);
 extern void Activities_StartPowerAttackCentered(ActivityData *, Character *);
 extern void Hints_SetBossSituation(char *, int);
 extern void GoalTacticalModule_act(CrassusTacticalModule *);
-extern void CombatManager_post_note80000(CombatManager *, int, int);
+extern void CombatManager_PostOctant(CombatManager *, int, int);
 
 void CrassusTacticalModule_act(CrassusTacticalModule *m) {
     m->base.tactical.base.steering->flags65.b5 = 0;
@@ -83,7 +83,7 @@ void CrassusTacticalModule_act(CrassusTacticalModule *m) {
         if (m->place_count == 0) {
             GoalTacticalModule_act(m);
         } else {
-            if (m->base.state == 6) CombatManager_post_note80000(m->base.tactical.base.manager, 8, 0);
+            if (m->base.state == 6) CombatManager_PostOctant(m->base.tactical.base.manager, 8, 0);
             GoalTacticalModule_act(m);
         }
     }

@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { u8 b0; char p1[3]; float f4; int i8; int pc; int i10; } E;
 typedef struct { int cap; int n; E *items; E **arr; } S;
-extern char MinataurSnortEntry_dtor[], fn_8024744c[], D_b_8033d690[], D_c_8030bb98[];
+extern char MinataurSnortEntry_dtor[], MinataurSnortEntry_ctor[], D_b_8033d690[], D_c_8030bb98[];
 void *Memory_Alloc(int, char *, char *, int, int);
 void *__construct_new_array(void *, char *, char *, int, unsigned);
 void __destroy_new_array(void *, char *);
@@ -21,7 +21,7 @@ void MinataurSnorts_Init(S *p, int cap) {
     }
     if (c) {
         void *m = Memory_Alloc(c * 0x14 + 0x10, D_b_8033d690, D_c_8030bb98 + 0x172, 0x38, 4);
-        p->items = __construct_new_array(m, fn_8024744c, MinataurSnortEntry_dtor, 0x14, c);
+        p->items = __construct_new_array(m, MinataurSnortEntry_ctor, MinataurSnortEntry_dtor, 0x14, c);
     }
     c = p->cap;
     if (p->arr) {

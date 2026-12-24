@@ -11,7 +11,7 @@ extern unsigned char D_8034b668[];
 #define fetch() (*ReadProc)(ReadProcArg, 0, 0)
 #define unfetch(c) (*ReadProc)(ReadProcArg, c, 1)
 static inline int isspace_i(int c) { return D_8034b668[(unsigned char)c] & 6; }
-extern const char *fn_802ccb14(const char *, scan_format *);
+extern const char *scanf_parse_format(const char *, scan_format *);
 extern void *__va_arg(void *, int);
 extern unsigned long long __strtoull(int, int, int (*)(void *, int, int), void *, int *, int *, int *);
 extern unsigned long __strtoul(int, int, int (*)(void *, int, int), void *, int *, int *, int *);
@@ -52,7 +52,7 @@ int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const cha
             format_ptr++;
             continue;
         }
-        format_ptr = fn_802ccb14(format_ptr, &format);
+        format_ptr = scanf_parse_format(format_ptr, &format);
         if (!format.suppress_assignment && format.conversion_char != '%')
             arg_ptr = *(char **)__va_arg(arg, 1);
         else

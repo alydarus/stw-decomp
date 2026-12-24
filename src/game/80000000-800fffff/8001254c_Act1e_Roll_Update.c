@@ -10,7 +10,7 @@ typedef struct S { ActivityData base; float centre_x; char p14[4]; float centre_
 extern double atan2(double, double);
 extern double cos(double);
 extern double sin(double);
-extern void Tactics_PostNote40000(void *, int, int);
+extern void Tactics_NotifyAttackAllowed(void *, int, int);
 extern void Tactics_AdvanceTimers(void *);
 extern void Tactics_NotifyRoll(void *, void *);
 static inline int rndi(float q) {
@@ -22,7 +22,7 @@ void Act1e_Roll_Update(S *s) {
     if (!s->x33) s->x33 = s->base.owner->progress->x180;
     if (s->x33) {
         if (!s->noted) {
-            Tactics_PostNote40000(&s->base.owner->health, 1, 1);
+            Tactics_NotifyAttackAllowed(&s->base.owner->health, 1, 1);
             s->noted = 1;
         }
     } else {

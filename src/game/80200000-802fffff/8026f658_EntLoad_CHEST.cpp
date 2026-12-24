@@ -34,7 +34,7 @@ struct Loader {
     char *strings;    /* records hold offsets into it; 0x8026f994 compares the text at strings + offset */
 };
 extern "C" u8 sda13_m6ffc;    /* r13 - 0x6ffc: counts the records with x64 >= 0x23 */
-extern "C" u8 fn_80177ee4(int);    /* returns x >= 0x23; the caller tests the low byte (0x8026f6ec) */
+extern "C" u8 Pickup_IsSecretKind(int);    /* returns x >= 0x23; the caller tests the low byte (0x8026f6ec) */
 struct Setup {
     Vector4 pos;
     float yaw, use_radius;
@@ -73,7 +73,7 @@ extern "C" Ent_CHEST *fn_8026f658(Loader *loader, Record **record) {
     s.use_radius = r->use_radius;
     s.kind = r->kind;
     s.pickup = r->pickup;
-    if (fn_80177ee4(s.pickup)) sda13_m6ffc++;
+    if (Pickup_IsSecretKind(s.pickup)) sda13_m6ffc++;
     s.x20 = r->x48;
     s.x24 = loader->strings + r->x50;
     s.x28 = r->x54;

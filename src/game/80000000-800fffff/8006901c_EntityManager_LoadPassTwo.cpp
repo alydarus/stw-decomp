@@ -109,7 +109,7 @@ extern "C" void Ent_TORCH_CreateLights(Ent *);
 extern "C" void Ent_ACT_TOGGLE_VIP_ResolveLinks(Ent *);
 extern "C" void Ent_ACT_TOGGLE_INVINCIBILITY_ResolveLinks(Ent *);
 extern "C" void Ent_DOOR_CreateBodies(Ent *);
-extern "C" void fn_802512b0(Ent *);
+extern "C" void Ent_ACT_HURT_resolve(Ent *);
 inline void *operator new(unsigned long, void *p) { return p; }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -463,7 +463,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0xca:
             name = "ET_ACT_HURT";
-            fn_802512b0(EntityManager_get_entity_mapped(o, i));
+            Ent_ACT_HURT_resolve(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xcf:
             name = "ET_ARES_FIREBALL";

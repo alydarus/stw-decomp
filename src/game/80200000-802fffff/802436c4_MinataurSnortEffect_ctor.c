@@ -4,7 +4,7 @@
    of 80090140 in view; 80242c2c sets corner and extent. falloff is the
    record of 80199c64; 80242af8 sets it to 1, 3000 squared and 2000 squared. */
 #include "match/ctx.h"
-extern char fn_80243778[];
+extern char MinataurSnortParticle_ctor[];
 extern char MinataurSnortParticle_dtor[];
 void __construct_array(char *, char *, char *, s32, s32);
 typedef struct { f32 x, y, z; } Vec3;
@@ -24,7 +24,7 @@ typedef struct {
 } Item;
 Item *MinataurSnortEffect_ctor(Item *item) {
     f32 zero;
-    __construct_array(item->particles[0], fn_80243778, MinataurSnortParticle_dtor, 0x30, 0x80);
+    __construct_array(item->particles[0], MinataurSnortParticle_ctor, MinataurSnortParticle_dtor, 0x30, 0x80);
     zero = 0.0f;
     item->box.corner.x = zero;
     item->box.corner.y = zero;

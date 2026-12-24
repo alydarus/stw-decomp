@@ -78,7 +78,7 @@ struct Act1e_RollAround : Activity {
 extern "C" char D_803c8678[];
 extern "C" f32 sda_m7528;
 extern "C" f32 sda_m7fd8;
-extern "C" void Tactics_PostNote40000(void *, int, int);
+extern "C" void Tactics_NotifyAttackAllowed(void *, int, int);
 extern "C" void Burns_ExtinguishSoon(void *, Character *, f32);
 extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
@@ -120,7 +120,7 @@ Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)
         has = 1;
     }
     dir = dir_;
-    Tactics_PostNote40000(&c->health, 1, 1);
+    Tactics_NotifyAttackAllowed(&c->health, 1, 1);
     if (c->flags239.b6) Burns_ExtinguishSoon(D_803c8678, c, 0.5f);
     SoundSystem_PlayCharacterSound(c, 0x2c, -1);
     if (dir_) setanim(c, 0x26, 1);

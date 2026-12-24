@@ -52,9 +52,9 @@ struct Item {
     ~Item();
 };
 
-struct Entry_80066430 {
+struct FlameColour {
     u8 x0[0x10];
-    Entry_80066430();
+    FlameColour();
 };
 
 extern "C" int sda_m7580;
@@ -80,7 +80,7 @@ struct Lists {
     Array<Item> x0;
     int x8[3];
     Array<int> x14;
-    Entry_80066430 x1c[0x100];
+    FlameColour x1c[0x100];
 };
 
 struct Lighting {

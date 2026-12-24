@@ -27,12 +27,12 @@ extern char D_802fbc98[];
 extern "C" u8 Entity_parent_allows(HydraHeads *);
 extern "C" void HydraHeads_UpdateAttackSlots(HydraHeads *);
 extern "C" void HydraHeads_UpdateRailcam(HydraHeads *);
-extern "C" void fn_8014a9ec(HydraHeads *, int);
+extern "C" void HydraHeads_RequestNextHead(HydraHeads *, int);
 extern "C" void HydraHeads_SetAllFlailing(HydraHeads *);
 extern "C" void HydraHeads_SendAllDown(HydraHeads *, int);
 extern "C" u8 HydraHeads_NoneAttackingOrStraining(HydraHeads *);
-extern "C" void fn_8014a830(HydraHeads *);
-extern "C" u8 fn_8014a8a4(HydraHeads *);
+extern "C" void HydraHeads_HoldAll(HydraHeads *);
+extern "C" u8 HydraHeads_AllHeldOrDown(HydraHeads *);
 extern "C" Entity *EntityManager_find_by_name(void *, char *, int);
 extern "C" void EntityManager_trigger(void *, int, HydraHeads *);
 extern "C" void Ent_ACT_HYDRA_HEAD_raise(void *);
@@ -53,7 +53,7 @@ void HydraHeads_Think(HydraHeads *o) {
     case 1:
         return;
     case 0:
-        fn_8014a9ec(o, 0);
+        HydraHeads_RequestNextHead(o, 0);
         break;
     case 3:
         HydraHeads_SetAllFlailing(o);
@@ -63,13 +63,13 @@ void HydraHeads_Think(HydraHeads *o) {
         break;
     case 6:
         if (HydraHeads_NoneAttackingOrStraining(o)) {
-            fn_8014a830(o);
+            HydraHeads_HoldAll(o);
             o->state = 7;
         }
         break;
     case 7:
-        fn_8014a830(o);
-        if (fn_8014a8a4(o)) {
+        HydraHeads_HoldAll(o);
+        if (HydraHeads_AllHeldOrDown(o)) {
             HydraHeads_SendAllDown(o, 0);
             o->state = 8;
             o->state_time = 0.0f;
@@ -92,9 +92,9 @@ void HydraHeads_Think(HydraHeads *o) {
         o->state_time = 0.0f;
         o->state = 0xc;
     case 0xc:
-        fn_8014a830(o);
+        HydraHeads_HoldAll(o);
         o->state_time += D_80360434[1];
-        if (fn_8014a8a4(o) || o->state_time > 1.0f) {
+        if (HydraHeads_AllHeldOrDown(o) || o->state_time > 1.0f) {
             HydraHeads_SendAllDown(o, 0);
             o->state = 0xa;
         }
@@ -121,9 +121,9 @@ void HydraHeads_Think(HydraHeads *o) {
         o->state_time = 0.0f;
         o->state = 0xf;
     case 0xf:
-        fn_8014a830(o);
+        HydraHeads_HoldAll(o);
         o->state_time += D_80360434[1];
-        if (fn_8014a8a4(o) || o->state_time > 1.0f) {
+        if (HydraHeads_AllHeldOrDown(o) || o->state_time > 1.0f) {
             HydraHeads_SendAllDown(o, 0);
             o->state = 0x10;
         }

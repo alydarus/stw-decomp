@@ -21,7 +21,7 @@
      Character+0x53c: +0x138, +0x13c, +0x144 (virtual calls through r12, which a function-pointer table does not give).
    - Callee shapes (#14): fn_80036020 returns a byte (only caller tests clrlwi. at 0x80035d28; Xbox test al,al);
      Character_GetAimTarget returns a pointer (compared unsigned with the owner at 0x80035f38); Activities_StartFollowHostBone/Activities_StartFollowEntity receive
-     the Activity, an entity and the address of this+0x68 and forward them to fn_80014214; they read the owner word
+     the Activity, an entity and the address of this+0x68 and forward them to Act8f_FollowHost_ctor; they read the owner word
      at Activity+0x80 (Character+0x2cc). 
    Review evidence: Slot +0x138 forwards r5 to Character_ApplyDamage (s16) at 8002ec94..9c. The caller loads the last argument from the Character field at 80035e5c. */
 /* Field names: bone: the part of the host that 80014214 follows; hit_count: Health +0x33 */

@@ -33,15 +33,15 @@ struct M44 {
     }
 };
 
-struct Obj_80162230 {
+struct KindCharacterList {
     u8 x0[0x1e0];
     u8 x1e0;
-    Obj_80162230() : x1e0(0) {}
-    ~Obj_80162230();    /* 80162230 */
+    KindCharacterList() : x1e0(0) {}
+    ~KindCharacterList();    /* 80162230 */
 };
 
 static H16 sda_m6c80(0x7fff);
 static H16 sda_m6c7c(0x4000);
 static M44 D_803c1af8(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803c1b38[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj_80162230 D_803c1b50;
+static KindCharacterList D_803c1b50;

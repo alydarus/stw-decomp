@@ -10,7 +10,7 @@ extern Game D_80365d8c;
 extern char D_80361bf8[];
 extern char D_8038b774[];
 extern char D_80361984[];
-extern void fn_8007d1bc(void *);
+extern void System_UnbindGraphics(void *);
 extern void strncpy(char *, const char *, int);
 extern void Debug_Printf(const char *, ...);
 extern void FileStream_OnLevelUnload(void);
@@ -65,7 +65,7 @@ void Frontend_Close(O *o) {
     It b;
     It e;
     char name[0x100];
-    fn_8007d1bc(&D_80365d8c);
+    System_UnbindGraphics(&D_80365d8c);
     strncpy(name, o->name, 0x100);
     Debug_Printf("Loading level %s\n", name);
     FileStream_OnLevelUnload();

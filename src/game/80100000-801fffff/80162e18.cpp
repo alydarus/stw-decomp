@@ -34,13 +34,13 @@ struct M44 {
     }
 };
 
-struct Obj_80162f78 {
+struct CharacterNames {
     u8 x0[0x10];
-    ~Obj_80162f78();    /* 80162f78 */
+    ~CharacterNames();    /* 80162f78 */
 };
 
 static H16 sda_m6c78(0x7fff);
 static H16 sda_m6c74(0x4000);
 static M44 D_803c1e00(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803c1e40[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj_80162f78 D_803c1e58;
+static CharacterNames D_803c1e58;
