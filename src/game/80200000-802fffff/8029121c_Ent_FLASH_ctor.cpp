@@ -6,3 +6,6 @@ struct Ent_FLASH : EntityInterface {
     virtual ~Ent_FLASH();
 };
 Ent_FLASH::Ent_FLASH() { }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_FLASH, Shared_Ent_FLASH);

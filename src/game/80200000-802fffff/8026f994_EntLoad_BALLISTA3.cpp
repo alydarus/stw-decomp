@@ -29,10 +29,14 @@ int stricmp(char *, void *);
 void fn_8018f648(O *, Desc *);
 void TriggerArea_set_x3c_x40(O *, u32, u32);
 }
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "match/ent_classes.h"
+
 extern "C" O *EntLoad_BALLISTA3(A *a, B *b) {
     O *o;
     R *r = b->record;
-    o = (O *)Memory_Alloc(0x1bc, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    o = (O *)Memory_Alloc(sizeof(Ent_BALLISTA3), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (o) o = __ct__13Ent_BALLISTA3Fv(o);
     {
         Desc d;

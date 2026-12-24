@@ -48,3 +48,6 @@ Ent_TARGET_ACQUIRE_AREA::Ent_TARGET_ACQUIRE_AREA(void *k, u8 a, u8 b, int c, int
     x88 = d;
     x94 = e;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_TARGET_ACQUIRE_AREA, Shared_Ent_TARGET_ACQUIRE_AREA);

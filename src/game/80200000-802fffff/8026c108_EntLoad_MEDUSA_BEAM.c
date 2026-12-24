@@ -10,7 +10,7 @@ void *Memory_Alloc(int, void *, void *, int, int);
 Entity *EntLoad_MEDUSA_BEAM(void *manager, void *context) {
     Entity *entity;
 
-    entity = Memory_Alloc(0x14, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Entity), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != NULL) {
         entity->vtbl = D_80314708;
         entity->vtbl = D_80316CF0;

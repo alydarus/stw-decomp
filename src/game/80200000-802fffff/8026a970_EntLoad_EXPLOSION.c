@@ -3,9 +3,8 @@
  * calls 8022bf20 even after the null branch at 8026a9b4.
  * GC 8026aa00..08 writes three defaults before 8026aa10..20 replaces them. */
 #include "match/ctx.h"
-typedef struct V4 { float x, y, z, w; } V4;
+#include "match/ent_classes.h"
 typedef struct { int a, b, c; } T;
-typedef struct Ent_EXPLOSION Ent_EXPLOSION;
 typedef struct Ent_EXPLOSION_InitData {
     V4 v0;
     int damage;
@@ -24,7 +23,7 @@ void *EntLoad_EXPLOSION(void *unused, Q **pp) {
     Q *q = *pp;
     float u, yy, zz;
     Ent_EXPLOSION_InitData s;
-    m = Memory_Alloc(0x38, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    m = Memory_Alloc(sizeof(Ent_EXPLOSION), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (m) m = __ct__13Ent_EXPLOSIONFv(m);
     yy = q->y;
     zz = q->z;

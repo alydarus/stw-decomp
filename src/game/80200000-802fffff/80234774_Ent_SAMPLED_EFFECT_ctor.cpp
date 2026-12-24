@@ -12,3 +12,6 @@ struct Ent_SAMPLED_EFFECT : EntityInterface {
     virtual ~Ent_SAMPLED_EFFECT();
 };
 Ent_SAMPLED_EFFECT::Ent_SAMPLED_EFFECT() { m38 = 0; m14 = 0; m2c = -1; m30 = -1; m34 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_SAMPLED_EFFECT, Shared_Ent_SAMPLED_EFFECT);

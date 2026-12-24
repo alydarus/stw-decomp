@@ -1,6 +1,6 @@
 /* 802695ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_CHARACTER */
 #include "match/ctx.h"
-typedef struct { float x, y, z, w; } V4;
+#include "match/ent_classes.h"
 typedef struct {
     char p0[0xc]; float xc, y, z, yaw; char p1c[0x1c]; int char_type; int x3c; int alliance; int x44; char p48[4];
     int x4c, x50, x54, x58, x5c; char x60[0x18]; char x78[0x18]; int x90, x94;
@@ -21,7 +21,7 @@ void *EntLoad_CHARACTER(void *self, L *l) {
     D *d;
     V4 b, a;
     d = l->d;
-    p = Memory_Alloc(0x94, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    p = Memory_Alloc(sizeof(Ent_CHARACTER), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (p) p = __ct__13Ent_CHARACTERFv(p);
     b.x = d->xc;
     b.y = d->y;

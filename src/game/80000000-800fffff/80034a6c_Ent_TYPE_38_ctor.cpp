@@ -26,3 +26,6 @@ struct D_80312e64 : CharacterOrder {
     D_80312e64(int a);
 };
 D_80312e64::D_80312e64(int a) { f54 = (a != 0); }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_80312e64, Shared_Ent_ACT_MURDER);

@@ -57,7 +57,7 @@ static inline HydraHeads *getM() {
     return sda_m6ee8;
 }
 extern "C" D_8033f2b8 *fn_8026d5e8(void *u, Q **pa) {
-    void *p = operator new(0x34, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(D_8033f2b8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     D_8033f2b8 *o = new (p) D_8033f2b8;
     Q *a = *pa;
     V3 v;
@@ -68,3 +68,6 @@ extern "C" D_8033f2b8 *fn_8026d5e8(void *u, Q **pa) {
     sda_m6ee8->SetPlace(a->kind, a->place, &v);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_8033f2b8, Shared_Ent_POSITION_MARKER);

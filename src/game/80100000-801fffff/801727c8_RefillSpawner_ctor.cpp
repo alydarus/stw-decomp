@@ -18,6 +18,7 @@ struct SpawnerBase : UpdateListEntity {
     int m48;
     int m4c;
     int m50;
+    int m54, m58, m5c, m60;
     SpawnerBase();
     virtual ~SpawnerBase();
 };
@@ -27,3 +28,6 @@ struct RefillSpawner : SpawnerBase {
     virtual ~RefillSpawner();
 };
 RefillSpawner::RefillSpawner() { }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(RefillSpawner, Shared_RefillSpawner);

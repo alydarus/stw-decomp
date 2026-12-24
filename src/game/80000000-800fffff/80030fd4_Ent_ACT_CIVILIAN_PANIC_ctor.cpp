@@ -26,3 +26,6 @@ struct D_80313a10 : CharacterOrder {
     D_80313a10();
 };
 D_80313a10::D_80313a10() { x78 = 0; x7c = 0; b80_7 = 0; x84 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_80313a10, Shared_Ent_ACT_CIVILIAN_PANIC);

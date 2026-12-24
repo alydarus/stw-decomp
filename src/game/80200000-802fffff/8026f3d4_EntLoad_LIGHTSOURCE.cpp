@@ -15,7 +15,7 @@
  * The allocation site names entity_manager_load_pass_one.cpp at 8033e328.
  */
 
-typedef unsigned char u8;
+#include "match/ent_classes.h"
 
 struct Vec4 {
     float x, y, z, w;
@@ -64,7 +64,7 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
     InitData data;
     float w;
 
-    entity = Memory_Alloc(0x4c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_LIGHTSOURCE), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (entity)
         entity = __ct__15Ent_LIGHTSOURCEFv(entity);
 

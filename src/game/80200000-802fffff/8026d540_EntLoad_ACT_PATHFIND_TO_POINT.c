@@ -1,6 +1,7 @@
 /* EntLoad_ACT_PATHFIND_TO_POINT @ 8026d540  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     ActivityRecord base;
     int target_id;                  /* 0x70 */
@@ -20,7 +21,7 @@ void *EntLoad_ACT_PATHFIND_TO_POINT(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = context->record;
-    entity = Memory_Alloc(0x64, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_ACT_PATHFIND_TO_POINT), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = __ct__10D_80312bccFv(entity);
     }

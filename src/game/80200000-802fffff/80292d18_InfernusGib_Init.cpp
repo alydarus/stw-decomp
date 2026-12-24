@@ -1,17 +1,16 @@
 /* 80292d18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func InfernusGib_Init */
 //CPP
-#include "match/ctx.h"
+#include "match/gib.h"
+#include "match/new_array.h"
 
-struct V8 { int a, b; };
-struct El { V8 v; char pad[8]; unsigned char on; char pad2[0x7f]; };
-struct Obj { int x0; int a4; El *arr; };
+enum { PIECES = 13 };
 extern char D_80342558[];
 struct G { char pad[0x18]; char f18[0x40]; };
 extern G g_x;
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *__construct_new_array(void *, void *, void *, int, int);
 extern "C" void *Memory_Alloc(int, const char *, const char *, int, int);
-extern "C" V8 *Table_get_word(void *, int);
+extern "C" GibModel *Table_get_word(void *, int);
 extern "C" void __ct__16InfernusGibPieceFv(void);
 extern "C" void InfernusGibPiece_dtor(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803102e0
@@ -23,17 +22,17 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-extern "C" void InfernusGib_Init(Obj *o, int a) {
+extern "C" void InfernusGib_Init(BodyGib *o, int a) {
     int i;
-    o->a4 = a;
-    if (o->arr) {
-        __destroy_new_array(o->arr, (void *)InfernusGibPiece_dtor);
-        o->arr = 0;
+    o->x4 = a;
+    if (o->pieces) {
+        __destroy_new_array(o->pieces, (void *)InfernusGibPiece_dtor);
+        o->pieces = 0;
     }
-    o->arr = (El *)__construct_new_array(Memory_Alloc(0x760, D_80342558, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__16InfernusGibPieceFv, (void *)InfernusGibPiece_dtor, 0x90, 13);
-    for (i = 0; i < 13; i++) {
-        V8 *v = Table_get_word(g_x.f18, 0x41);
-        o->arr[i].v = *v;
-        o->arr[i].on = 1;
+    o->pieces = (BodyGibPiece *)__construct_new_array(Memory_Alloc(PIECES * sizeof(BodyGibPiece) + ARRAY_HEADER, D_80342558, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__16InfernusGibPieceFv, (void *)InfernusGibPiece_dtor, sizeof(BodyGibPiece), PIECES);
+    for (i = 0; i < PIECES; i++) {
+        GibModel *model = Table_get_word(g_x.f18, 0x41);
+        o->pieces[i].model = *model;
+        o->pieces[i].x10 = 1;
     }
 }

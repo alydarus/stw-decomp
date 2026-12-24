@@ -49,7 +49,7 @@ struct Record {
     int crowd_key;
 };
 extern "C" C_8033cdc0 *fn_8026c7cc(char *self, Record **argp) {
-    void *p = operator new(0x1c, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    void *p = operator new(sizeof(C_8033cdc0), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     C_8033cdc0 *o = new (p) C_8033cdc0;
     Record *s = *argp;
     Ent_ACT_TOGGLE_INVINCIBILITY_init(o, s->character_id, s->crowd_key);

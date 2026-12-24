@@ -42,9 +42,8 @@ struct L1_8033f3dc : EntityInterface {
     int m14;
     int m18;
     int m1c;
-    unsigned char m20;
+    unsigned char m20;          /* 80176b80: a member is being switched */
     L1_8033f3dc() { m18 = 0; m1c = 0; m14 = 2; m20 = 0; }
-    char padz[3];
     virtual ~L1_8033f3dc();
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -65,7 +64,7 @@ struct EntityManager {
 extern "C" L1_8033f3dc *fn_8026b1ac(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
-    void *p = operator new(36, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L1_8033f3dc), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L1_8033f3dc *o = new (p) L1_8033f3dc;
     Ent_SET_CONTROL_init(o, s->mode, self->data + s->targets, s->target_count);
     return o;

@@ -23,6 +23,10 @@ struct CharacterOrder : C2 {
 struct D_8031269c : CharacterOrder {
     char p54[8]; unsigned char f5c;
     virtual void f4();
+    float slot_pos[4], stand_pos[4], slot_yaw;
     D_8031269c();
 };
 D_8031269c::D_8031269c() { f5c = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_8031269c, Shared_Ent_ACT_ATTACK_INANIMATE);

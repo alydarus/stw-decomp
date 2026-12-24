@@ -1,5 +1,6 @@
 /* EntLoad_SQUAD_ACT_PATROL @ 8026dc30  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef struct S8026dc30 {
     char p0[0x70];
     s32 x70;
@@ -19,7 +20,7 @@ void *fn_8026dc30(char *arg0, S8026dc30 **arg1) {
     S8026dc30 *temp_r31;
 
     temp_r31 = *arg1;
-    var_r0 = Memory_Alloc(0x68, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r0 = Memory_Alloc(sizeof(Ent_SQUAD_ACT_PATROL), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r0 != 0) {
      var_r0 = fn_801706a8(var_r0, temp_r31->x84, temp_r31->x70, temp_r31->x74, temp_r31->x78);
     }

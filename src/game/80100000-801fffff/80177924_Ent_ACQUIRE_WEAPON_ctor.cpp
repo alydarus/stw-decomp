@@ -9,3 +9,6 @@ struct Ent_ACQUIRE_WEAPON : EntityInterface {
     virtual ~Ent_ACQUIRE_WEAPON();
 };
 Ent_ACQUIRE_WEAPON::Ent_ACQUIRE_WEAPON() { m18 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ACQUIRE_WEAPON, Shared_Ent_ACQUIRE_WEAPON);

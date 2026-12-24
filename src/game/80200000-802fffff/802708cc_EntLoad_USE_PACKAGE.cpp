@@ -45,12 +45,12 @@ struct Ent_USE_PACKAGE : EntityInterface {
     u8 triggerEntity;
     void *entityId;
     int placeId;
-    char p30[0x14];
+    float groundPosition[4], yaw;
     float duration;
     float remaining;
     u8 use_animation;
     u8 duration_set;
-    char p4e[6];
+    int x50;
     Ent_USE_PACKAGE() {}
     void init(S *s) {
         void *p;
@@ -95,8 +95,11 @@ extern "C" Ent_USE_PACKAGE *EntLoad_USE_PACKAGE(void *a, S **pp) {
     S *s;
     void *m;
     s = *pp;
-    m = operator new(0x54, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    m = operator new(sizeof(Ent_USE_PACKAGE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_USE_PACKAGE *c = new (m) Ent_USE_PACKAGE();
     c->init(s);
     return c;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_USE_PACKAGE, Shared_Ent_USE_PACKAGE);

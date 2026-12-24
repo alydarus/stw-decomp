@@ -21,3 +21,6 @@ Ent_ACT_ANIMATE::Ent_ACT_ANIMATE(int a, u8 b, int c, u8 d, u8 e, u8 f, float g, 
     b62 = k;
     v94();
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ACT_ANIMATE, Shared_Ent_ACT_ANIMATE);

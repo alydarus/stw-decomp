@@ -27,6 +27,7 @@ struct Order_UseBallista { char p[0x104]; Order_UseBallista(Ent_BALLISTA3 *); };
 struct Ent_BALLISTA3 : TriggerArea {
     char p44[0xcc - 0x44]; int xcc, xd0; int pd4; int xd8, xdc; int pe0; int xe4; char pe8[0xfc - 0xe8]; int xfc; char p100[0x174 - 0x100];
     Vec4 arr[2]; Order_UseBallista *x194; int x198; char p19c[0x1b0 - 0x19c]; u8 b1b0, b1b1, b1b2;
+    u8 b1b3; int x1b4, x1b8;
     Ent_BALLISTA3();
     virtual ~Ent_BALLISTA3();
 };
@@ -40,3 +41,6 @@ Ent_BALLISTA3::Ent_BALLISTA3() : xcc(0), xd0(0), xd8(0), xdc(0), xe4(0), xfc(0) 
     b1b1 = 0;
     b1b2 = 0;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_BALLISTA3, Shared_Ent_BALLISTA3);

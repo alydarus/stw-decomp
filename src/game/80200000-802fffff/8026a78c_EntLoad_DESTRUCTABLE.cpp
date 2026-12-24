@@ -60,10 +60,16 @@ struct Desc { void *e; int k; V4 p; float a, b, c; int d; bool f; int g, h, i, j
 extern "C" void Ent_DESTRUCTABLE_Setup(void *, Desc *);
 extern "C" L3_8033acb8 *EntLoad_DESTRUCTABLE(char *self, S **argp) {
     S *s = *argp;
-    void *p = operator new(0xa4, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L3_8033acb8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033acb8 *o = new (p) L3_8033acb8;
     int dd = s->d; bool ff = s->f == 1; int gg = s->g; int hh = s->h; int ii = s->i;
     Desc d((D_80359ce0.base + s->idx * 0x68), s->k, s->pos, s->a, s->pos.y, s->b, dd, ff, gg, hh, ii, 0);
     Ent_DESTRUCTABLE_Setup(o, &d);
     return o;
 }
+
+/* the same class as in the shared header */
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "match/ent_destructable.h"
+SAME_SIZE(L3_8033acb8, Ent_DESTRUCTABLE);

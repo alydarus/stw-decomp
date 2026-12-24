@@ -19,3 +19,6 @@ Ent_AUTO_PICKUP_DROP_MARKER::Ent_AUTO_PICKUP_DROP_MARKER(int a, const V3 &p, flo
     x18.z = pz;
     x24 = f;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_AUTO_PICKUP_DROP_MARKER, Shared_Ent_AUTO_PICKUP_DROP_MARKER);

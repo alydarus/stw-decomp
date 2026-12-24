@@ -20,3 +20,6 @@ struct Ent_REPOSITION_CHARACTER : CharacterOrder {
 Ent_REPOSITION_CHARACTER::Ent_REPOSITION_CHARACTER(int a, float f) : x54(a), x5c(f) {
     v94();
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_REPOSITION_CHARACTER, Shared_Ent_REPOSITION_CHARACTER);

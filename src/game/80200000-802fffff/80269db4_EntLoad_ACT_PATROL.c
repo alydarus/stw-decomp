@@ -1,6 +1,7 @@
 /* EntLoad_ACT_PATROL @ 80269db4  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     ActivityRecord base;
     int waypoint_id;                /* 0x70 */
@@ -22,7 +23,7 @@ void *EntLoad_ACT_PATROL(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = context->record;
-    entity = Memory_Alloc(0x90, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_ACT_PATROL), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = __ct__10D_80313ca8Fv(entity);
     }

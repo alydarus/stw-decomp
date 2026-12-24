@@ -60,3 +60,6 @@ Ent_GENERIC_CHAT_MANAGER::Ent_GENERIC_CHAT_MANAGER() {
     x58 = 0;
     x6c = 0;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_GENERIC_CHAT_MANAGER, Shared_Ent_GENERIC_CHAT_MANAGER);

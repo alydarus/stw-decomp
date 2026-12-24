@@ -57,7 +57,7 @@ typedef struct S80270fccb {
 } S80270fccb;
 extern "C" C_80312278 *EntLoad_ACT_TELEPORT(S80270fcc *self, S80270fccb **argp) {
     const S80270fccb *s = *argp;
-    void *p = operator new(104, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(C_80312278), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     C_80312278 *o = new (p) C_80312278;
     float f = s->wait;
     int b = s->other_id;

@@ -48,14 +48,14 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 struct HittableObject : UpdateListEntity { int m20, m24, m28, m2c, m30, m34; int m38; HittableObject() { m38 = 0; } virtual ~HittableObject(); };
-struct Ent_PLAYER_BLOCK : HittableObject { char padz[0x58 - 0x3c]; Ent_PLAYER_BLOCK() {} virtual ~Ent_PLAYER_BLOCK(); };
+struct Ent_PLAYER_BLOCK : HittableObject { float pos[4], use_radius; int x50; unsigned char blocks_all; Ent_PLAYER_BLOCK() {} virtual ~Ent_PLAYER_BLOCK(); };
 struct V4 { float x, y, z, w; };
 struct Desc { V4 p; float a, b; bool f; };
 struct S { char p[0xc]; V4 pos; char q[0x38 - 0x1c]; float a, b; int f; };
 extern "C" void fn_8028f6a0(void *, Desc *);
 extern "C" Ent_PLAYER_BLOCK *EntLoad_PLAYER_BLOCK(char *self, S **argp) {
     S *s = *argp;
-    void *p = operator new(0x58, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_PLAYER_BLOCK), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_PLAYER_BLOCK *o = new (p) Ent_PLAYER_BLOCK;
     Desc d;
     V4 t;
@@ -72,3 +72,6 @@ extern "C" Ent_PLAYER_BLOCK *EntLoad_PLAYER_BLOCK(char *self, S **argp) {
     fn_8028f6a0(o, &d);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_PLAYER_BLOCK, Shared_Ent_PLAYER_BLOCK);

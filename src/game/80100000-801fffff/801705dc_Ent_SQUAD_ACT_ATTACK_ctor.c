@@ -56,3 +56,6 @@ SquadAct *fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->x6c = 0;
     return arg0;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(SquadAct, Shared_Ent_SQUAD_ACT_ATTACK);
