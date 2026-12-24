@@ -159,3 +159,12 @@ Act1b_ReadyStance::Act1b_ReadyStance(Character *o, int m) : Mid_8031bc48(o, m) {
         o->start(a, 0.0f);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT(Character, anim, Shared_Character, anim) && AT(Character, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
+    AT(Character, anim_time_prev, Shared_Character, anim.loop_start) && AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) &&
+    AT(Character, anim_id, Shared_Character, anim.clip_id) && AFTER(Character, anim_id, Shared_Character, anim.flags) && AFTER(Character, p1b1, Shared_Character, flags236) &&
+    AFTER(Character, p237, Shared_Character, state30c) && AFTER(Character, p30d, Shared_Character, flags5d0));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, x4, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));

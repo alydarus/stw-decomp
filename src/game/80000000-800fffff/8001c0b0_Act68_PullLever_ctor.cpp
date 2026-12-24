@@ -208,3 +208,14 @@ Act68_PullLever::Act68_PullLever(Own *o, int st, const V4 &pos, Obj *cb, f32 ang
     if (x38 == 0) o->health_mode = 4;
     if (x38 == 3) o->health_mode = 2;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Own, AT(Own, yaw, Shared_Character, yaw) && AT(Own, char_type, Shared_Character, char_type) && AT(Own, anim, Shared_Character, anim) &&
+    AT(Own, x184, Shared_Character, anim.scale) && AT(Own, skeleton, Shared_Character, anim.skeleton) && AT(Own, anim_frame, Shared_Character, anim.frame) &&
+    AT(Own, anim_time, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) && AT(Own, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(Own, anim_frame_err, Shared_Character, anim.loop_length) && AT(Own, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Own, anim_id, Shared_Character, anim.clip_id) &&
+    AFTER(Own, anim_id, Shared_Character, anim.flags) && AT(Own, yawChanged, Shared_Character, yaw_changed) && AFTER(Own, p1c5, Shared_Character, flags236) &&
+    AFTER(Own, p237, Shared_Character, flags23a) && AT(Own, steer, Shared_Character, steer) && AFTER(Own, p2f4, Shared_Character, flags308) &&
+    AFTER(Own, p309, Shared_Character, state30c) && AT(Own, health_mode, Shared_Character, health.mode));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, x4, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));

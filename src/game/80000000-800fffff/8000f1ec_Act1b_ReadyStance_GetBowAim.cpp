@@ -19,6 +19,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#define SHARED_OWN_V4
 
 
 inline void V4::rot_y(f32 a)
@@ -104,7 +105,7 @@ static inline void play(Character *e, int id, f32 start, f32 spd, u8 loop)
 }
 
 struct Ctrl {
-    ActivityData base; char p10[0x14 - 0x10];
+    ActivityData activity; char p10[0x14 - 0x10];
     f32 x14;
 };
 
@@ -130,15 +131,15 @@ extern "C" void Act1b_ReadyStance_GetBowAim(Ctrl *c, V4 *out, u8 *ok)
     Holder *h;
     Character *a;
     int id;
-    if (c->base.owner->power->guard)
-        Character_SetHeldMissile(c->base.owner, 0x100);
+    if (c->activity.owner->power->guard)
+        Character_SetHeldMissile(c->activity.owner, 0x100);
     else
-        Character_SetHeldMissile(c->base.owner, 8);
-    h = Character_GetAimTarget(c->base.owner);
+        Character_SetHeldMissile(c->activity.owner, 8);
+    h = Character_GetAimTarget(c->activity.owner);
     if (h) {
-        *out = *h->grip() - c->base.owner->pos;
+        *out = *h->grip() - c->activity.owner->pos;
         *ok = 1;
-        Character_UpdateBowPitch(&c->x14, c->base.owner, out);
+        Character_UpdateBowPitch(&c->x14, c->activity.owner, out);
         id = 0x6c;
     } else {
         f32 turn = ActiveCharacters_GetPlayerStick(D_80358f58)->x;
@@ -149,10 +150,10 @@ extern "C" void Act1b_ReadyStance_GetBowAim(Ctrl *c, V4 *out, u8 *ok)
             out->y = 0.0f;
             out->z = 10.0f;
             if (turn > 0.0f) {
-                out->rot_y(0.05f + c->base.owner->yaw);
+                out->rot_y(0.05f + c->activity.owner->yaw);
                 id = 0x6f;
             } else {
-                out->rot_y(c->base.owner->yaw - 0.05f);
+                out->rot_y(c->activity.owner->yaw - 0.05f);
                 id = 0x70;
             }
             *ok = 1;
@@ -160,7 +161,7 @@ extern "C" void Act1b_ReadyStance_GetBowAim(Ctrl *c, V4 *out, u8 *ok)
             id = 0x6c;
         }
     }
-    a = c->base.owner;
+    a = c->activity.owner;
     if (id != a->anim.clip_id)
         play(a, id, 0.0f, 1.0f, 1);
 }

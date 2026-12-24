@@ -16,26 +16,11 @@
 #include "match/ctx.h"
 #include "match/N1/vt.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
 
-struct V3 {
-    f32 x, y, z;
-};
-
-struct Ent {
-    char p0[0x1ac];
-    int anim_id;
-    char p1b0[0x2e4 - 0x1b0];
-    f32 steer_x;
-    f32 steer_y;
-    f32 steer_z;
-    char p2f0[0x310 - 0x2f0];
-    void *stats;
-};
 
 struct O {
-    char p0[4];
-    Ent *x4;
-    char p8[0x20 - 8];
+    ActivityData base; char p10[0x20 - 0x10];
     VO *x20;
     char p24[0x28 - 0x24];
     f32 x28, x2c;
@@ -69,9 +54,9 @@ extern "C" int PickMove__18Act4f_CircleTargetFUc(O *o, u8 f) {
         return PlayIdle__18Act4f_CircleTargetFv(o);
     } else {
         if (!f) {
-            Ent *e = o->x4;
+            Character *e = o->base.owner;
             V3 *p = (V3 *)o->x20->s36();
-            o->x3c = wrap(atan2f(p->x - e->steer_x, p->z - e->steer_z) - o->x2c, 6.2831855f);
+            o->x3c = wrap(atan2f(p->x - e->steer.x, p->z - e->steer.z) - o->x2c, 6.2831855f);
         }
         if (o->x3c < 0.1f)
             anim = 0x1e;
@@ -80,8 +65,8 @@ extern "C" int PickMove__18Act4f_CircleTargetFUc(O *o, u8 f) {
         else
             return PlayIdle__18Act4f_CircleTargetFv(o);
     }
-    if (anim != o->x4->anim_id) {
-        Act4f_CircleTarget_PlayMove(o, 0.0f, o->x4->anim_id, anim, 1);
+    if (anim != o->base.owner->anim.clip_id) {
+        Act4f_CircleTarget_PlayMove(o, 0.0f, o->base.owner->anim.clip_id, anim, 1);
         return 1;
     }
     return 0;

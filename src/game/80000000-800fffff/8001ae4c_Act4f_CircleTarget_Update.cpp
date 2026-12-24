@@ -3,6 +3,7 @@
    wrapped turn). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
@@ -40,7 +41,6 @@ static inline f32 My_sqrtf(f32 x) {
 }
 static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (int)(q - 0.5f); }
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
-struct V4 { f32 x, y, z, w; };
 struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -53,14 +53,8 @@ struct T {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual V4 *f98();
 };
-struct O {
-    char p0[0x14]; f32 pos_x; char p18[4]; f32 pos_z;
-    char p20[0x1ac - 0x20]; int anim_id;
-    char p1b0[0x2e4 - 0x1b0]; f32 steer_x; char p2e8[4]; f32 steer_z;
-};
 struct S {
-    char p0[4]; O *x4;
-    char p8[0x20 - 8]; T *x20;
+    ActivityData base; char p10[0x20 - 0x10]; T *x20;
     char p24[0x2c - 0x24];
     f32 x2c, x30, x34, x38, x3c, x40;
     char p44[4];
@@ -82,9 +76,9 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
     }
     s->x40 = s->x30;
     {
-        O *o = s->x4;
-        f32 dz = o->steer_z - o->pos_z;
-        f32 dx = o->steer_x - o->pos_x;
+        Character *o = s->base.owner;
+        f32 dz = o->steer.z - o->pos.z;
+        f32 dx = o->steer.x - o->pos.x;
         s->x30 = dx * dx + dz * dz;
     }
     if (s->x30 < sda2_m7e78) {
@@ -92,25 +86,25 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
         return;
     }
     {
-        O *o = s->x4;
+        Character *o = s->base.owner;
         V4 *t = s->x20->f98();
         f32 dx, dz;
-        dz = t->z - o->pos_z;
-        dx = t->x - o->pos_x;
+        dz = t->z - o->pos.z;
+        dx = t->x - o->pos.x;
         s->x2c = (f32)atan2(dx, dz);
         s->x38 = dx * dx + dz * dz;
     }
     if (!Act4f_CircleTarget_TurnTo(s, s->x2c)) return;
     {
-        O *o = s->x4;
+        Character *o = s->base.owner;
         V4 *t = s->x20->f98();
-        f32 dz = t->z - o->steer_z;
-        f32 dx = t->x - o->steer_x;
+        f32 dz = t->z - o->steer.z;
+        f32 dx = t->x - o->steer.x;
         u8 a, b;
         s->x34 = My_sqrtf(dx * dx + dz * dz);
         a = 1;
         b = 0;
-        switch (s->x4->anim_id) {
+        switch (s->base.owner->anim.clip_id) {
         case 0x1a:
         case 0x1c:
         case 0x1e:
@@ -137,7 +131,7 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
             } else if (s->x4c > 0.0f) {
                 s->x4c -= D_80360434[1];
             }
-            if (st != s->x4->anim_id) PickMove__18Act4f_CircleTargetFUc(s, 1);
+            if (st != s->base.owner->anim.clip_id) PickMove__18Act4f_CircleTargetFUc(s, 1);
         } else {
             s->x4c = 0.0f;
             if (b) {

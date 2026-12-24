@@ -37,3 +37,7 @@ Act05_SteerBase::Act05_SteerBase(Owner *a, void *b, float f) : Base_80311958(a) 
     b1c = 1;
     Start__15Act05_SteerBaseFif(this, b, 0.0f);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, h0, Shared_ActivityData, flags.all) && AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));

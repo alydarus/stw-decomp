@@ -8,59 +8,40 @@
    turns it toward the angle at +0x34 by at most one step a frame, and after the animation's start time (byte +0x31,
    in 1/20 s) starts the action object once. */
 #include "match/ctx.h"
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct V3 {
     f32 x, y, z;
     V3() {}
     V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
-struct V4 : V3 { f32 w; };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
+struct OwnV4 : V3 { f32 w; };
 inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
 struct C { char p[0x31]; u8 frames_to_impact; };
-struct Tb { char p[0xc]; C *arr[0x100]; };
-struct S310 { char p[0x10]; f32 target_angular_velocity; };
+struct Skeleton { char p[0xc]; C *arr[0x100]; };
 struct K { char p[4]; f32 x4; char p8[8]; };
-struct A {
-    char p0[0x14];
-    V3 pos;
-    char p20[0x50 - 0x20];
-    f32 yaw;
-    char p54[0xc4 - 0x54];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    Tb *skeleton;
-    char p18c[0x198 - 0x18c];
-    f32 anim_time;
-    char p19c[0x1ac - 0x19c];
-    int anim_id;
-    char p1b0[0x1c4 - 0x1b0];
-    u8 yawChanged;
-    char p1c5[0x23a - 0x1c5];
-    F8 f23a;
-    char p23b[0x310 - 0x23b];
-    S310 *stats;
+/* functions of this file on the shared Character */
+struct A : Character {
     void setAngle(f32 v);
 };
 struct S {
     virtual void s0();
 };
 struct O {
-    F8 f0;
-    char p1[3];
-    A *x4;
-    char p8[0x24 - 8];
-    V4 x24;
+    ActivityData base; char p10[0x24 - 0x10];
+    OwnV4 x24;
     f32 x34;
     char p38[4];
     S *x3c;
-    F8 f40;
+    Bits8 f40;
 };
 extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
 extern K D_80360434;
 extern f32 sda_m7fbc;
-f32 SetMoveGoal__8ActivityFRC4Vec4(O *, V4 *);
+f32 SetMoveGoal__8ActivityFRC4Vec4(O *, OwnV4 *);
 void Character_RumbleShort(void *);
 }
 static inline void sqrtInPlace(f32 &x)
@@ -98,42 +79,42 @@ static inline void normalize(V3 *v) { f32 l = v->z * v->z + (v->x * v->x + v->y 
 static inline f32 lenXZ(const V3 *v) { return v->x * v->x + v->z * v->z; }
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
-inline void A::setAngle(f32 v) { v = wrap(v); if (yaw != v) yawChanged = 1; yaw = v; }
+inline void A::setAngle(f32 v) { v = wrap(v); if (yaw != v) yaw_changed = 1; yaw = v; }
 /* whole turns in an angle, rounded */
 static inline int turns(f32 a) { return rnd(a / 6.2831855f); }
 extern "C" void Act69_Kick_Update(O *o)
 {
-    if (o->f0.a2) return;
-    A *a = o->x4;
-    f32 lim = 0.05f * (f32)a->skeleton->arr[a->anim_id]->frames_to_impact;
-    if (!o->f40.a1) {
+    if (o->base.flags.byte.hi.b2) return;
+    Character *a = o->base.owner;
+    f32 lim = 0.05f * (f32)a->anim.skeleton->arr[a->anim.clip_id]->frames_to_impact;
+    if (!o->f40.b1) {
         V3 d(o->x24.x - a->pos.x, o->x24.y - a->pos.y, o->x24.z - a->pos.z);
         if (lenXZ(&d) > 0.1f * 0.1f) {
             normalize(&d);
-            V4 p;
+            OwnV4 p;
             mul(&d, sda_m7fbc);
-            (V3 &)p = o->x4->pos + d;
+            (V3 &)p = (*(V3 *)&o->base.owner->pos) + d;
             SetMoveGoal__8ActivityFRC4Vec4(o, &p);
         } else {
-            o->f40.a1 = 1;
+            o->f40.b1 = 1;
         }
     }
-    if (!o->f40.a2) {
+    if (!o->f40.b2) {
         f32 to = o->x34;
-        f32 from = o->x4->yaw;
+        f32 from = o->base.owner->yaw;
         int n = turns(to - from);
         f32 d = to - from - 6.2831855f * n;
-        f32 m = o->x4->stats->target_angular_velocity * D_80360434.x4;
+        f32 m = o->base.owner->health.stats->target_angular_velocity * D_80360434.x4;
         f32 c = d;
         if (d < -m) c = -m;
         else if (d > m) c = m;
-        else o->f40.a2 = 1;
-        o->x4->setAngle(c + o->x4->yaw);
+        else o->f40.b2 = 1;
+        ((A *)o->base.owner)->setAngle(c + o->base.owner->yaw);
     }
-    if (!o->f40.a0 && o->x4->anim_time > lim) {
+    if (!o->f40.b0 && o->base.owner->anim.time > lim) {
         o->x3c->s0();
-        o->f40.a0 = 1;
-        o->x4->f23a.a5 = 1;
-        if (o->x4->char_type == 0) Character_RumbleShort(o->x4);
+        o->f40.b0 = 1;
+        o->base.owner->flags23a.b5 = 1;
+        if (o->base.owner->char_type == 0) Character_RumbleShort(o->base.owner);
     }
 }

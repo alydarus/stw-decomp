@@ -9,15 +9,13 @@
 #include "include/game/inl_shared.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
+#include "include/shared/character.h"
 #undef MSL_INLINE
 
 extern "C" {
 f64 fn_802d1ea0(f64, f64);
 }
 
-struct V3_8000f84c {
-    f32 x, y, z;
-};
 
 struct Flags_8000f84c {
     u8 m80 : 1;
@@ -25,19 +23,13 @@ struct Flags_8000f84c {
     u8 rest : 6;
 };
 
-struct O_8000f84c {
-    u8 pad0[0x1b0];
-    Flags_8000f84c anim_flags;
-    u8 pad1b1[3];
-    f32 x1b4;
-};
 
-extern "C" void Character_SetBowPitch(f32 *out, O_8000f84c *o, const V3_8000f84c *v) {
+extern "C" void Character_SetBowPitch(f32 *out, Character *o, const V3 *v) {
     f32 len = My_sqrtf(v->x * v->x + v->z * v->z);
     f32 pitch = -atan2f(v->y, len);
     f32 drop = -(0.011f * len);
     pitch += drop;
     *out = pitch;
-    o->anim_flags.m40 = 1;
-    o->x1b4 = *out;
+    o->anim.flags.b1 = 1;
+    o->anim.xd4 = *out;
 }

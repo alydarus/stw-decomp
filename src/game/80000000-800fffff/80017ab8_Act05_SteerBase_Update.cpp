@@ -1,6 +1,8 @@
 /* 80017ab8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__15Act05_SteerBaseFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 /* Turn towards a target angle (x1c set) or the target position, at the character's turn rate; while the chosen
    animation x18 is not playing yet, the rate follows the playing one so that half a turn fits its turning frames.
@@ -16,24 +18,10 @@
    Read directly, the same instructions come out with other registers (90.5).
    Class, field and helper names are guesses from use. */
 typedef unsigned char u8;
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct V4 { float x, y, z, w; };
 struct AnimEntry { char p0[8]; float length; char pc[0x30 - 0xc]; u8 hi : 1, type : 7; u8 x31; u8 startFrame, endFrame; };
-struct AnimSet { char p0[0xc]; AnimEntry *entries[388]; };
-struct AnimPlayer {
-    char p0[0xa8]; AnimSet *set; char pac[8];
-    int frame; float time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
-};
-struct Stats { char p0[0x10]; float turnRate; };
-struct Character {
-    char p0[0x14]; V4 pos; char p24[0x50 - 0x24]; float yaw; char p54[0xe0 - 0x54];
-    AnimPlayer anim; char p1b4[0x233 - 0x1b4];
-    Bits f233; char p234[0x2e4 - 0x234];
-    V4 targetPos; char p2f4[0x2fc - 0x2f4]; float targetAngle, targetDelta; char p304[0x310 - 0x304];
-    Stats *stats;
-};
-struct Activity { Bits flags; u8 x1[3]; Character *owner; int id; virtual void d0(); };
+struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
 struct Act05_SteerBase : Activity {
+    virtual ~Act05_SteerBase();
     float x10; float x14; int x18; u8 x1c, x1d, x1e;
     void f();               /* 800173d8 */
     void Update();
@@ -48,9 +36,9 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline float turnRate(Character *o) { return o->stats->turnRate * D_80360434[1]; }
+static inline float turnRate(Character *o) { return o->health.stats->target_angular_velocity * D_80360434[1]; }
 void Act05_SteerBase::Update() {
-    if (flags.b2) return;
+    if (byte().hi.b2) return;
     if (!x1d) {
         x14 -= D_80360434[1];
         if (x14 > 0.0f) return;
@@ -63,22 +51,22 @@ void Act05_SteerBase::Update() {
         ang = wrap(x10 - owner->yaw, 6.2831855f);
     } else {
         Character *o = owner;
-        t.z = o->targetPos.z - o->pos.z;
-        t.y = o->targetPos.y - o->pos.y;
-        t.x = o->targetPos.x - o->pos.x;
+        t.z = o->steer.z - o->pos.z;
+        t.y = o->steer.y - o->pos.y;
+        t.x = o->steer.x - o->pos.x;
         d = t;
-        o->targetAngle = (float)atan2(d.x, d.z);
-        ang = o->targetDelta = wrap(o->targetAngle - o->yaw, 6.2831855f);
+        o->steer_yaw = (float)atan2(d.x, d.z);
+        ang = o->steer_turn = wrap(o->steer_yaw - o->yaw, 6.2831855f);
     }
     float lim = turnRate(owner);
-    if (x18 != owner->anim.id) {
+    if (x18 != owner->anim.clip_id) {
         AnimPlayer &anim = owner->anim;
-        AnimEntry *e = anim.set->entries[anim.id];
+        AnimEntry *e = anim.skeleton->entries[anim.clip_id];
         if (e->type == 1) {
             float a = 0.05f * (float)e->startFrame;
             lim = -1.0f;
             if (owner->anim.time >= a) {
-                owner->f233.b6 = 0;
+                owner->flags233.b6 = 0;
                 if (owner->anim.time < 0.05f * (float)e->endFrame) {
                     float b = 0.05f * (float)e->endFrame;
                     lim = 3.1415927f / ((b - a) * (sda_m8000 * owner->anim.speed));
@@ -90,8 +78,8 @@ void Act05_SteerBase::Update() {
     }
     if (lim > 0.0f) {
         if (Character_TurnBy(owner, ang, lim)) {
-            flags.b2 = 1;
-            flags.b1 = 1;
+            byte().hi.b2 = 1;
+            byte().hi.b1 = 1;
         }
     }
 }

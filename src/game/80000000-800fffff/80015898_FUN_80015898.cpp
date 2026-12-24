@@ -117,3 +117,13 @@ Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
     a->target->x0.b3 = 1;
 }
 void use_d(Actor *a, V4 p) { new Jump(a, p); }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Actor, AT(Actor, vel, Shared_Character, vel) && AT(Actor, target, Shared_Character, progress) && AT(Actor, stream, Shared_Character, anim) &&
+    AT(Actor, skeleton, Shared_Character, anim.skeleton) && AT(Actor, anim_frame, Shared_Character, anim.frame) && AT(Actor, anim_time, Shared_Character, anim.time) &&
+    AT(Actor, anim_rate, Shared_Character, anim.speed) && AT(Actor, anim_time_prev, Shared_Character, anim.loop_start) && AT(Actor, anim_frame_err, Shared_Character, anim.loop_length) &&
+    AT(Actor, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Actor, anim, Shared_Character, anim.clip_id) && AT(Actor, anim_flags, Shared_Character, anim.flags) &&
+    AT(Actor, flags233, Shared_Character, flags233) && AT(Actor, flags234, Shared_Character, flags234) && AT(Actor, hang_time, Shared_Character, hang_time) &&
+    AT(Actor, state30c, Shared_Character, state30c) && AT(Actor, health, Shared_Character, health));
+SAME_LAYOUT(Activity, AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

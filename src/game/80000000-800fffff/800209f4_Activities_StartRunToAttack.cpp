@@ -2,17 +2,9 @@
 /* slot and owner: Character.activity (+0x24c, 0x80 bytes) and Character.activity_owner (+0x2cc) in include/include/w6_types.h;
    the old activity is destroyed through its table, the new one is built in place by the constructor 0x8001a79c */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 struct Character;
 struct Vec4;
-struct Activity {
-    u16 flags;
-    u16 pad2;
-    Character *owner;
-    int id;
-    virtual ~Activity();
-    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
-};
-struct ActivitySlot { char storage[0x80]; Character *owner; };
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
 struct Activity_8001a79c : Activity {
@@ -21,6 +13,6 @@ struct Activity_8001a79c : Activity {
 };
 extern "C" void fn_800209f4(ActivitySlot *slot, const Vec4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_8001a79c(slot->owner, a);
+    new (slot->storage) Activity_8001a79c(slot->character, a);
     fn_80022bb8(slot->storage, 0);
 }

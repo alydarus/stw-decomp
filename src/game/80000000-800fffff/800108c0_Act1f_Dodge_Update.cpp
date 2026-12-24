@@ -15,6 +15,8 @@
    adds two of them); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 struct V {
     f32 x, y, z, w;
@@ -24,9 +26,6 @@ struct V {
 
 static inline V operator+(const V &l, const V &r) { return V(l.x + r.x, l.y + r.y, l.z + r.z); }
 
-struct Bits_800108c0 {
-    u8 bit0 : 1, bit1 : 1, bit2 : 1, bit3 : 1, bit4 : 1, bit5 : 1, bit6 : 1, bit7 : 1;
-};
 
 struct S_800108c0 {
     u8 gap0[8];
@@ -36,59 +35,21 @@ struct S_800108c0 {
     f32 x14, x18, x1c;
 };
 
-struct T_a8 {
+struct Skeleton {
     u8 gap0[0xc];
     S_800108c0 *xc[0x184];
 };
 
-struct T_800108c0_310 {
-    u8 gap0[0xc];
-    f32 xc;
-};
-
-struct S_e0 {
-    u8 gap0[0xa8];
-    T_a8 *skeleton;
-    u8 *bone_matrices;
-    u8 gapb0[4];
-    int frame;
-    f32 time;
-    f32 speed;
-    f32 loop_start;
-    f32 loop_duration;
-    int loop_end_frame;
-    int clip_id;
-    Bits_800108c0 flags;
-};
-
-struct T_4 {
-    u8 gap0[0x14];
-    V pos;
-    u8 gap24[0x2c];
-    f32 yaw;
-    u8 gap54[0x54];
-    f32 radius;
-    u8 gapac[0x18];
-    int char_type;
-    u8 gapc8[0x18];
-    S_e0 anim;
-    u8 gap1b4[0x10];
-    u8 yawChanged;
-    u8 gap1c5[0x14b];
-    T_800108c0_310 *stats;
-    u8 gap314[0x13c];
-    u8 path[0x90];
-};
 
 extern "C" {
 extern void *sda_m7538;
-void ActorAnimView_CaptureBlendPose(S_e0 *a);
-void MatrixBlock_StartClip(S_e0 *a, S_e0 *from);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
+void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *from);
 double sin(double);
 double cos(double);
 double atan2(double, double);
 u8 Path_IsWalkBlocked(void *probe, int a, V *at, int b, int c, f32 h);
-int Character_PathCheck(T_4 *w, int a, V *at, f32 h);
+int Character_PathCheck(Character *w, int a, V *at, f32 h);
 u8 Grid_SegmentIsBlocked(void *world, V *from, V *dir, int a, int b, f32 r);
 }
 extern f32 sda_m751c;
@@ -111,39 +72,36 @@ static inline f32 limit(f32 v, f32 lo, f32 hi)
     return v;
 }
 
-static inline f32 read_x50(const T_4 *w) { return w->yaw; }
+static inline f32 read_x50(const Character *w) { return w->yaw; }
 
-static inline void set_x50(T_4 *w, f32 v)
+static inline void set_x50(Character *w, f32 v)
 {
     if (w->yaw != v)
-        w->yawChanged = 1;
+        w->yaw_changed = 1;
     w->yaw = v;
 }
 
-static inline void update_xe0(T_4 *w, int id, f32 rate)
+static inline void update_xe0(Character *w, int id, f32 rate)
 {
-    if (w->anim.flags.bit0)
+    if (w->anim.flags.b0)
         ActorAnimView_CaptureBlendPose(&w->anim);
     w->anim.clip_id = id;
     w->anim.time = 0.0f;
     w->anim.speed = rate;
     w->anim.frame = (int)(w->anim.time / 0.05f);
-    w->anim.flags.bit0 = 1;
+    w->anim.flags.b0 = 1;
     w->anim.loop_start = w->anim.time;
     w->anim.loop_end_frame = w->anim.frame + 2;
     {
         f32 end = 0.05f * (f32)w->anim.loop_end_frame;
-        w->anim.loop_duration = end - w->anim.loop_start;
+        w->anim.loop_length = end - w->anim.loop_start;
     }
     MatrixBlock_StartClip(&w->anim, &w->anim);
 }
 
 struct O_800108c0 {
-    Bits_800108c0 x0;
-    u8 gap1[3];
-    T_4 *x4;
-    u8 gap8[0xc];
-    Bits_800108c0 x14;
+    ActivityData base; char p10[0x14 - 0x10];
+    Bits8 x14;
     u8 x15;
     u8 gap16[2];
     int x18;
@@ -155,10 +113,10 @@ struct O_800108c0 {
 
 extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
 {
-    S_800108c0 *cur = activity->x4->anim.skeleton->xc[activity->x18];
+    S_800108c0 *cur = activity->base.owner->anim.skeleton->xc[activity->x18];
     u8 repeat;
     int next;
-    T_4 *w;
+    Character *w;
 
     do {
         repeat = 0;
@@ -170,28 +128,28 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             d.z = cur->x1c;
             V probe;
             int res;
-            d.y = 0.5f + activity->x4->radius;
+            d.y = 0.5f + activity->base.owner->radius;
             {
                 f32 ang, sn, cs, ox;
                 ox = d.x;
-                ang = activity->x4->yaw;
+                ang = activity->base.owner->yaw;
                 cs = cos(ang);
                 sn = sin(ang);
                 d.x = d.x * cs + d.z * sn;
                 d.z = ox * -sn + d.z * cs;
             }
-            probe = activity->x4->pos + d;
-            if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((T_4 *)activity->x24->vf0b0())->char_type == 0) {
-                if (Path_IsWalkBlocked(activity->x4->path, 0, &probe, -2, 1, activity->x4->radius)) {
+            probe = (*(V *)&activity->base.owner->pos) + d;
+            if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((Character *)activity->x24->vf0b0())->char_type == 0) {
+                if (Path_IsWalkBlocked(&activity->base.owner->path, 0, &probe, -2, 1, activity->base.owner->radius)) {
                     res = 1;
                     repeat = 1;
                 } else {
                     res = 0;
                 }
             } else if (d.x * d.x + d.z * d.z < 25.0f) {
-                res = Character_PathCheck(activity->x4, 0, &probe, activity->x4->radius);
+                res = Character_PathCheck(activity->base.owner, 0, &probe, activity->base.owner->radius);
             } else {
-                if (Grid_SegmentIsBlocked(sda_m7538, &activity->x4->pos, &d, 2, 0, 0.0f))
+                if (Grid_SegmentIsBlocked(sda_m7538, &(*(V *)&activity->base.owner->pos), &d, 2, 0, 0.0f))
                     res = 1;
                 else
                     res = 0;
@@ -218,8 +176,8 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
                     case 0xc9:
                         activity->x15 = 3;
                         repeat = 0;
-                        activity->x0.bit2 = 1;
-                        activity->x0.bit1 = 1;
+                        activity->base.flags.byte.hi.b2 = 1;
+                        activity->base.flags.byte.hi.b1 = 1;
                         break;
                     }
                     activity->x1c = activity->x18;
@@ -232,8 +190,8 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
                     case 0x2f:
                         activity->x15 = 3;
                         repeat = 0;
-                        activity->x0.bit2 = 1;
-                        activity->x0.bit1 = 1;
+                        activity->base.flags.byte.hi.b2 = 1;
+                        activity->base.flags.byte.hi.b1 = 1;
                         break;
                     case 0x26: next = 0x28; break;
                     case 0x2a: next = 0x2c; break;
@@ -256,13 +214,13 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             break;
         }
         case 1: {
-            T_4 *me;
+            Character *me;
             f32 rate;
             f32 spd;
             activity->x15 = 2;
             rate = 1.0f;
-            me = activity->x4;
-            spd = me->stats->xc;
+            me = activity->base.owner;
+            spd = me->health.stats->z_target_speed;
             if (spd > 0.0f) {
                 rate = spd / (cur->x10 / cur->x8);
                 if (rate > 2.0f)
@@ -275,21 +233,21 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             /* fall through */
         case 2:
         case 3:
-            if (activity->x14.bit1) {
-                T_4 *me = activity->x4;
+            if (activity->x14.b1) {
+                Character *me = activity->base.owner;
                 f32 turn = norm_angle(activity->x28 - read_x50(me), 6.2831855f);
                 turn = limit(turn, -sda_m751c, sda_m751c);
                 turn = norm_angle(turn + read_x50(me), 6.2831855f);
                 set_x50(me, turn);
             } else if (activity->x24 != 0) {
-                w = activity->x4;
+                w = activity->base.owner;
                 V *at = activity->x24->vf098();
                 f32 ez = at->z - w->pos.z;
                 f32 ex = at->x - w->pos.x;
                 f32 d2 = ex * ex + ez * ez;
                 if (d2 > 9.0f) {
                     f32 face = norm_angle((f32)atan2(ex, ez), 6.2831855f);
-                    T_4 *me = activity->x4;
+                    Character *me = activity->base.owner;
                     if (me->char_type != 0 && d2 < 25.0f) {
                         f32 now = me->yaw;
                         f32 half = norm_angle(face - now, 6.2831855f);

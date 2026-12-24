@@ -71,3 +71,11 @@ Act0e_MoveTo::Act0e_MoveTo(Owner *o, int id, int st, unsigned char a, unsigned c
     } else base->x24 = 4;
     x1c = s;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Sp, AT(Sp, walk_start_delay, Shared_BattleStats, walk_start_delay));
+SAME_LAYOUT(Owner, AT(Owner, v, Shared_Character, pos) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, state, Shared_Character, anim.clip_id) &&
+    AT(Owner, v2e4, Shared_Character, steer) && AT(Owner, steer_radius_sq, Shared_Character, steer_radius_sq) && AT(Owner, f30c, Shared_Character, state30c) &&
+    AT(Owner, stats, Shared_Character, health.stats));
+SAME_LAYOUT(Activity, AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

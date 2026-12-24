@@ -2,33 +2,18 @@
  * Name: class table 0x803118e0 of Act07_Walk_dtor (8001be78), id 7; Animation slots are read through the per-character lists at 0x80336fc8 ({slot, index into the name table 0x803147ec}): slot 0xb, played by the constructor 80016b14, is COMMON\WALK. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef float f32;
-struct AnimPlayer {
-    char p0[0xb4];
-    int frame;
-    f32 time;
-};
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-struct Character {
-    char p0[0xe0];
-    AnimPlayer anim;
-    /* the animation runs again from its first frame */
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
     void RestartAnim() {
         anim.time = 0.0f;
         anim.frame = 0;
         MatrixBlock_StartClip(&anim, &anim);
     }
-};
-struct Activity {
-    int flags;
-    Character *owner;
-    int id;
-    virtual ~Activity();
-    virtual void Update();
-    virtual void AnimEnded();
-    static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
 /* vtable 803118e0 */
 struct Act07_Walk : Activity {
@@ -36,4 +21,4 @@ struct Act07_Walk : Activity {
     virtual void Update();
     virtual void AnimEnded();
 };
-void Act07_Walk::AnimEnded() { owner->RestartAnim(); }
+void Act07_Walk::AnimEnded() { ((CharacterFns *)owner)->RestartAnim(); }

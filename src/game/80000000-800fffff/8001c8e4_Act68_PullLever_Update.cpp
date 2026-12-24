@@ -178,5 +178,15 @@ void Act68_PullLever::Update() {
     }
 }
 
-
-
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Tm, AT(Tm, d, Shared_AnimPlayer, rows));
+SAME_LAYOUT(Lim, AT(Lim, target_angular_velocity, Shared_BattleStats, target_angular_velocity));
+SAME_LAYOUT(Owner, AT(Owner, pos, Shared_Character, pos) && AT(Owner, yaw, Shared_Character, yaw) && AT(Owner, tm, Shared_Character, anim) &&
+    AT(Owner, x184, Shared_Character, anim.scale) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, n, Shared_Character, anim.frame) &&
+    AT(Owner, anim_time, Shared_Character, anim.time) && AT(Owner, anim_rate, Shared_Character, anim.speed) && AT(Owner, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(Owner, anim_frame_err, Shared_Character, anim.loop_length) && AT(Owner, n2, Shared_Character, anim.loop_end_frame) && AT(Owner, state, Shared_Character, anim.clip_id) &&
+    AT(Owner, anim_flags, Shared_Character, anim.flags) && AT(Owner, yawChanged, Shared_Character, yaw_changed) && AT(Owner, flags236, Shared_Character, flags236) &&
+    AT(Owner, flags23a, Shared_Character, flags23a) && AT(Owner, v2e4, Shared_Character, steer) && AT(Owner, flags308, Shared_Character, flags308) &&
+    AT(Owner, state30c, Shared_Character, state30c) && AT(Owner, stats, Shared_Character, health.stats) && AT(Owner, health_mode, Shared_Character, health.mode));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

@@ -20,3 +20,7 @@ struct D_803117cc : Activity {
     D_803117cc(Character *o, int a, int b);
 };
 D_803117cc::D_803117cc(Character *o, int a, int b) : Activity(o, 0) { Init(a, b, 0); }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

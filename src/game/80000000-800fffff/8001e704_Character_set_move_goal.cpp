@@ -44,3 +44,18 @@ struct Activity {
     void SetMoveGoal(const Vec4 &goal);    /* called by several activities: 0x80013468, 0x80013a90, 0x800145e8, 0x8001c3a0 */
 };
 void Activity::SetMoveGoal(const Vec4 &goal) { owner->SetMoveGoal(goal); }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, set, Shared_AnimPlayer, skeleton) && AT(AnimPlayer, frame, Shared_AnimPlayer, frame) && AT(AnimPlayer, time, Shared_AnimPlayer, time) &&
+    AT(AnimPlayer, speed, Shared_AnimPlayer, speed) && AT(AnimPlayer, loopStart, Shared_AnimPlayer, loop_start) && AT(AnimPlayer, loopEnd, Shared_AnimPlayer, loop_length) &&
+    AT(AnimPlayer, loopEndFrame, Shared_AnimPlayer, loop_end_frame) && AT(AnimPlayer, id, Shared_AnimPlayer, clip_id) && AT(AnimPlayer, flags, Shared_AnimPlayer, flags));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, x44, Shared_Character, phys_enabled) && AT(Character, yaw, Shared_Character, yaw) &&
+    AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, yawChanged, Shared_Character, yaw_changed) && AT(Character, moveGoal, Shared_Character, move_goal) && AT(Character, flags233, Shared_Character, flags233) &&
+    AT(Character, flags234, Shared_Character, flags234) && AT(Character, flags235, Shared_Character, flags235) && AT(Character, flags236, Shared_Character, flags236) &&
+    AT(Character, flags239, Shared_Character, flags239) && AT(Character, flags23a, Shared_Character, flags23a) && AT(Character, flags308, Shared_Character, flags308) &&
+    AT(Character, state30c, Shared_Character, state30c) && AT(Character, health_hp, Shared_Character, health.hp) && AT(Character, health_mode, Shared_Character, health.mode) &&
+    AT(Character, x5cc, Shared_Character, loaded) && AT(Character, flags5d0, Shared_Character, flags5d0));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, owner, Shared_ActivityData, owner) &&
+    AT(Activity, id, Shared_ActivityData, id));

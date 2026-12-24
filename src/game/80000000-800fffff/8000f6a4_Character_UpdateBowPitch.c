@@ -2,6 +2,7 @@
 /* Character+0x1b0 is anim_flags (character_generated.h). GC 8000f84c and this function both store the vertical angle from -atan2(y, horizontal length) plus drop at +0x1b4. */
 /* GC 8000f744/8000f74c store the float and reload its bits as an integer for classification. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 double __frsqrte(double);
 extern f32 D_804782E0[16];
 inline static f32 My_sqrtf(f32 x)
@@ -53,11 +54,8 @@ inline static f32 My_sqrtf(f32 x)
     return x;
   }
 }
-typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
-typedef struct V3 { f32 x, y, z; } V3;
-typedef struct O { char p[0x1b0]; F8 anim_flags; char p1b1[3]; f32 pitch; } O;
 extern double atan2(double, double);
-void Character_UpdateBowPitch(f32 *out, O *o, V3 *v) {
+void Character_UpdateBowPitch(f32 *out, Character *o, V3 *v) {
     f32 len = My_sqrtf(v->x * v->x + v->z * v->z);
     f32 angle = -(f32)atan2(v->y, len);
     f32 drop = -(0.008f * len);
@@ -66,6 +64,6 @@ void Character_UpdateBowPitch(f32 *out, O *o, V3 *v) {
     if (delta >= 0.02f) *out += 0.02f;
     else if (delta <= -0.02f) *out -= 0.02f;
     else *out = target;
-    o->anim_flags.b = 1;
-    o->pitch = *out;
+    o->anim.flags.b1 = 1;
+    o->anim.xd4 = *out;
 }

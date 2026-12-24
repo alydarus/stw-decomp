@@ -141,3 +141,15 @@ Act1c_ReadyMove::Act1c_ReadyMove(Character *a, int type, u8 c, f32 ang) : M_8031
     if (st != a->anim_id) setState(a, st, k);
 }
 void use_d(Character *a, int t, u8 c, f32 f) { new Act1c_ReadyMove(a, t, c, f); }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(S, AT(S, xc, Shared_BattleStats, z_target_speed));
+SAME_LAYOUT(Character, AT(Character, vel, Shared_Character, vel) && AT(Character, phys_enabled, Shared_Character, phys_enabled) && AT(Character, yaw, Shared_Character, yaw) &&
+    AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) &&
+    AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) && AT(Character, anim_frame_err, Shared_Character, anim.loop_length) &&
+    AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Character, anim_id, Shared_Character, anim.clip_id) && AT(Character, f1b0, Shared_Character, anim.flags) &&
+    AT(Character, f233, Shared_Character, flags233) && AT(Character, f30c, Shared_Character, state30c) && AT(Character, stats, Shared_Character, health.stats) &&
+    AT(Character, aim_target, Shared_Character, aim_target) && AT(Character, f5d0, Shared_Character, flags5d0));
+SAME_LAYOUT(R, AT(R, x4, Shared_ActivityData, owner) && AT(R, x8, Shared_ActivityData, id));
