@@ -11,8 +11,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct S1e8 { char p[8]; f32 x8; };
-struct S188 { char p[0x1e8]; S1e8 *x1e8; };
+struct Clip { char p[8]; f32 length; };
+struct S188 { char p[0xc]; Clip *anim_data[0x184]; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" float Rng_float(void *);
@@ -84,7 +84,7 @@ Act9b_HydraPitDive::Act9b_HydraPitDive(Own *o, u8 c, u8 fast) : Base_80311958(o)
     st = o->anim_id;
     if (fast) k *= 1.75f;
     if (st <= 0x7c && st >= 0x7a) {
-        k = o->skeleton->x1e8->x8 - 0.8f;
+        k = o->skeleton->anim_data[0x77]->length - 0.8f;
         o->start(0x77, k, 1.0f, 0xf);
     } else {
         f32 r;

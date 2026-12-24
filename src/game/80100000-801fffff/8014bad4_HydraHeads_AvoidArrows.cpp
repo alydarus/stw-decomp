@@ -51,7 +51,7 @@ struct V4 {
 
 extern "C" M44 D_803a89d0;
 
-struct S_chr_8014bad4 : Character {
+struct HydraHead : Character {
     u8 bone6_idx() const {
         if (!anim.skeleton) {
             return 0;
@@ -87,33 +87,33 @@ struct S_803c76ec {
     S_node_801b89a0 *x38;
 };
 
-struct S_8014cbe8 {
+struct HeadEntity {
     u8 pad0[0x7c];
 };
 
-struct T_8014bad4 {
+struct HydraHeads {
     u8 pad0[0x211];
-    u8 x211;
+    u8 destroyed_heads;
     u8 pad212[0x2e3 - 0x212];
-    u8 x2e3;
+    u8 mother_raised;
     u8 pad2e4[0x2ec - 0x2e4];
-    S_chr_8014bad4 *x2ec[8];
-    S_8014cbe8 *x30c[8];
+    HydraHead *head[8];
+    HeadEntity *head_entity[8];
     u8 pad32c[0x358 - 0x32c];
 };
 
 extern "C" {
 extern S_803c76ec D_803c76ec;
 S_node_801b89a0 *Arrows_GetNext(S_803c76ec *, s32 *, f32 *, u8 *, u8 *);
-void Ent_ACT_HYDRA_HEAD_dodge_arrow(S_8014cbe8 *);
+void Ent_ACT_HYDRA_HEAD_dodge_arrow(HeadEntity *);
 }
 
-extern "C" void HydraHeads_AvoidArrows(T_8014bad4 *self, s8 idx, V4 *out) {
+extern "C" void HydraHeads_AvoidArrows(HydraHeads *self, s8 idx, V4 *out) {
     if (!out) {
         return;
     }
     bool found = false;
-    S_chr_8014bad4 *chr = self->x2ec[idx];
+    HydraHead *chr = self->head[idx];
     V4 best;
     f32 best_d2 = 0.0f;
     s32 iter = 0;
@@ -122,7 +122,7 @@ extern "C" void HydraHeads_AvoidArrows(T_8014bad4 *self, s8 idx, V4 *out) {
         f32 ang;
         u8 b1, b2;
         S_node_801b89a0 *n = Arrows_GetNext(&D_803c76ec, &iter, &ang, &b1, &b2);
-        if (!b2 && b1 && self->x2e3) {
+        if (!b2 && b1 && self->mother_raised) {
             b1 = 0;
         }
         if (n && (b1 || b2)) {
@@ -142,8 +142,8 @@ extern "C" void HydraHeads_AvoidArrows(T_8014bad4 *self, s8 idx, V4 *out) {
                 if (d.z < -5.0f || d.z > 30.0f) {
                     continue;
                 }
-                if (fabsf_ptr(&d.x) < max_x && (b2 || self->x211 < 4) && d.z < max_z) {
-                    Ent_ACT_HYDRA_HEAD_dodge_arrow(self->x30c[idx]);
+                if (fabsf_ptr(&d.x) < max_x && (b2 || self->destroyed_heads < 4) && d.z < max_z) {
+                    Ent_ACT_HYDRA_HEAD_dodge_arrow(self->head_entity[idx]);
                     return;
                 }
                 if (fabsf_ptr(&d.x) > 12.0f) {

@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
-typedef struct { char p0[0x3d8]; Character *x3d8; } Object;
+typedef struct { char p0[0x3d8]; Character *detector; } Object;
 
 void Ent_ACT_HYDRA_HEAD_OnDetectorAttached(Object *o, Character *c, u8 kind) {
     c->flags239.b0 = 0;
-    if (kind == 6) o->x3d8 = c;
+    if (kind == 6) o->detector = c;
 }

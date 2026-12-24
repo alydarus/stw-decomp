@@ -13,7 +13,7 @@ struct Guide {
     int state;
     char p5c[0x80 - 0x5c];
     f32 waited;
-    int x84;
+    int strain_kind;
 };
 extern "C" HydraPlan *HydraHeads_Get();
 extern "C" void Ent_ACT_HYDRA_HEAD_set_state(Guide *, int state);
@@ -24,5 +24,5 @@ extern "C" void Ent_ACT_HYDRA_HEAD_start_strain(Guide *guide, int a) {
     }
     Ent_ACT_HYDRA_HEAD_set_state(guide, 5);
     guide->waited = 0.0f;
-    guide->x84 = a;
+    guide->strain_kind = a;
 }

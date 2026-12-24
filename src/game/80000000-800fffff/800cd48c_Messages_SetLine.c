@@ -1,4 +1,4 @@
-/* 800cd48c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_SetLine */
+/* 800cd48c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_SetLine */
 /* Text line: 80077eb8 draws text at the given size and returns the handle that 800765fc gives back; scroll moves it up inside the
  * clip range of 8007772c. */
 #include "match/ctx.h"
@@ -51,17 +51,17 @@ int Show__8MessagesFPCciUif(Menu *m, char *s, int k, u32 t, f32 sc) {
         break;
     case 2:
         y0 -= 16.0f;
-        SETUP(&m->it[2], y0, 0seconds, 20.0f)
+        SETUP(&m->it[2], y0, 0x2c, 20.0f)
         break;
     case 3:
-        SETUP(&m->it[3], 220.0f, 0seconds, 20.0f)
+        SETUP(&m->it[3], 220.0f, 0x2c, 20.0f)
         break;
     case 4:
-        SETUP(&m->it[4], 16.0f, 0seconds, 20.0f)
+        SETUP(&m->it[4], 16.0f, 0x2c, 20.0f)
         REFRESH(&m->it[4])
         break;
     case 5:
-        SETUP(&m->it[5], 408.0f, 0seconds, 20.0f)
+        SETUP(&m->it[5], 408.0f, 0x2c, 20.0f)
         REFRESH(&m->it[5])
         break;
     }

@@ -14,11 +14,11 @@ struct Flags233_8014c31c {
 };
 struct Character_8014c31c {
     u8 pad0[0x233];
-    Flags233_8014c31c x233;
+    Flags233_8014c31c flags233;
 };
 struct O_8014c31c {
     u8 pad0[0x48];
-    Character_8014c31c *x48;
+    Character_8014c31c *inside;
 };
 
 /* issue #14: only the low byte of the result is tested (GC 0x8014c334 clrlwi.; Xbox 0xe8748 test al, al after 0x115980) */
@@ -27,13 +27,13 @@ extern "C" void *HydraHeads_Get(); /* shape as data/signatures_801.csv; the resu
 
 static inline bool IsDead(const Character_8014c31c *c)
 {
-    return c->x233.dead;
+    return c->flags233.dead;
 }
 
 extern "C" void Ent_HYDRA_TRIPWIRE_Think(O_8014c31c *o)
 {
-    if (Entity_parent_allows(o) && o->x48 != NULL && (IsDead(o->x48) || o->x48->x233.x80)) {
+    if (Entity_parent_allows(o) && o->inside != NULL && (IsDead(o->inside) || o->inside->flags233.x80)) {
         HydraHeads_Get();
-        o->x48 = NULL;
+        o->inside = NULL;
     }
 }

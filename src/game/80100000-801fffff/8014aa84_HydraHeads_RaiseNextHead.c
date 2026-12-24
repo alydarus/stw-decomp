@@ -10,7 +10,7 @@ typedef struct {
     char p[0x38]; int state; char p3c[0x20d - 0x3c]; u8 started; u8 wanted; char p20f[0x2dc - 0x20f]; u8 busy[7]; u8 open;
     char p2e4[8]; Part *part[8]; void *weapon[8]; char p32c[0x350 - 0x32c]; Character *owner;
 } Boss;
-typedef struct { char p[0xc2]; u8 xc2; } Game;
+typedef struct { char p[0xc2]; u8 accelerate_hydra_fight; } Game;
 extern Game D_803a64dc;
 extern void Ent_ACT_HYDRA_HEAD_raise(void *);
 static inline short most(Character *t) { return t->health.stats->max_health; }
@@ -22,7 +22,7 @@ void HydraHeads_RaiseNextHead(Boss *o) {
     if (o->state >= 6) return;
     if (o->wanted < 7) {
         o->wanted++;
-        if (D_803a64dc.xc2) o->wanted = 7;
+        if (D_803a64dc.accelerate_hydra_fight) o->wanted = 7;
         for (i = o->started; i < o->wanted; i++) Ent_ACT_HYDRA_HEAD_raise(o->weapon[i]);
         o->started = o->wanted;
         return;

@@ -6,9 +6,9 @@
 #include "include/shared/character.h"
 
 /* bits named after their mask */
-struct O_8014e810 { char p0[0x20]; Character *x20; };
-struct PlayerProgress { char p0[0xd0]; char xd0[0x214]; };
-struct K_8014e810 { char p0[0xc2]; u8 xc2; };
+struct O_8014e810 { char p0[0x20]; Character *host; };
+struct PlayerProgress { char p0[0xd0]; char score[0x214]; };
+struct K_8014e810 { char p0[0xc2]; u8 accelerate_hydra_fight; };
 struct L_8014e810 { char p0[0x753]; Bits8 x753; };
 
 extern "C" void *sda_m7708;
@@ -23,20 +23,20 @@ extern "C" void HydraHeadEntity_on_head_destroyed(O_8014e810 *o, u8 on, int k) {
     u8 fail;
 
     if (on) {
-        k = o->x20->health.hp;
-        Score_AddXp(static_cast<Character *>(sda_m7708)->progress->xd0, 0, 0xc8, 0x31, 0, 0, -1);
+        k = o->host->health.hp;
+        Score_AddXp(static_cast<Character *>(sda_m7708)->progress->score, 0, 0xc8, 0x31, 0, 0, -1);
     } else {
-        Score_AddXp(static_cast<Character *>(sda_m7708)->progress->xd0, 0, 0xc8, 0x30, 0, 0, -1);
+        Score_AddXp(static_cast<Character *>(sda_m7708)->progress->score, 0, 0xc8, 0x30, 0, 0, -1);
         D_80448bc0.x753.b3 = 1;
-        if (D_803a64dc.xc2 != 0) {
+        if (D_803a64dc.accelerate_hydra_fight != 0) {
             k = 0x6e;
         }
-        if (k >= o->x20->health.hp) {
+        if (k >= o->host->health.hp) {
             k = 0;
         }
     }
-    o->x20->health.mode = 0;
-    fail = Character_ApplyDamage(o->x20, k, static_cast<Character *>(sda_m7708), 0) == 0;
+    o->host->health.mode = 0;
+    fail = Character_ApplyDamage(o->host, k, static_cast<Character *>(sda_m7708), 0) == 0;
     if (fail) {
         HydraHeads_KillAll(HydraHeads_Get());
     }

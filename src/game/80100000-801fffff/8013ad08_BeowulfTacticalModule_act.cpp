@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 
-// 8013ad08: fireball-thrower AI state machine (cases 0..0xd), posting 0x100000 ring messages to the manager at o->x28 + 8.
+// 8013ad08: fireball-thrower AI state machine (cases 0..0xd), posting 0x100000 ring messages to the manager at o->manager + 8.
 // maxhp(e) >> 1 is the "below half health" accessor idiom of the exact clean sibling 8014aa84 (most(owner) >> 1).
 // Case 6 writes its post out with the cancel counter set to 0 before the flag is cleared, the order of the exact siblings
 // 80125638, 801257d0, 8012a358 and 801271a0 (counter = 0; flag clears; cancel loop; post). The DOL shows that order by the
@@ -15,43 +15,49 @@ extern "C" {
 #include "include/shared/battle_stats.h"
 }
 typedef unsigned char u8;
-struct Skeleton { char p0[4]; int x4; char p8[0x624 - 8]; u8 b[16]; };
+struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[16]; };
 struct PowerState { char p0[0x1a]; short power; };
-struct X { char p0[0x54]; float x54, x58, x5c; };
-struct Y { char p0[0x24]; Character *x24; char p28[0x65 - 0x28]; Bits8 x65; char p66[0x70 - 0x66]; float x70; float x74; };
-struct W { char p0[0x310]; char x310[4]; };
-struct T {
+struct TargetModule { char p0[0x54]; V3 target_pos; };    /* match/target_module.h */
+struct SteeringHelper { char p0[0x24]; Character *owner; char p28[0x65 - 0x28]; Bits8 flags65; char p66[0x70 - 0x66]; float radius; float near_dist; };    /* match/steering_helper.h */
+struct Entity;
+struct PlaceEntity {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
     virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19();
     virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29();
-    virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *get();
+    virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *Position();
 };
-struct O {
-    char p0[0x28]; CombatManager *x28; Character *x2c; X *x30; Y *x34; char p38[4]; W *x3c; char p40[0x74 - 0x40]; float x74; char p78[0x84 - 0x78];
-    float x84; float x88; int x8c; float x90; T *x94[5]; int xa8[5]; u8 xbc; u8 xbd; u8 xbe; Bits8 xbf;
+/* over TacticalModule (match/tactical_module.h). time, step, limit as in 8013a504. The five braziers and the places to stand at them
+   are the entities "_POS_brazier0%d" and "_POS_brazier_BW0%d" that the constructor 8013a114 looks up */
+struct BeowulfTacticalModule {
+    char p0[0x28]; CombatManager *manager; Character *host; TargetModule *navigator; SteeringHelper *steering; char p38[4]; Character *target; char p40[0x74 - 0x40]; float move_timer; char p78[0x84 - 0x78];
+    float time; float step_time; int step; float limit; PlaceEntity *brazier_place[5]; Entity *brazier[5];
+    u8 brazier_count;
+    u8 brazier_index;     /* the one it goes to */
+    u8 throw_count;       /* back to the start after four */
+    Bits8 flagsbf;        /* b0 a fireball is on its way, b1 the next attack is at a brazier */
 };
 extern "C" {
 extern char D_802fb6c8[];
 extern char D_803c76ec[];
 extern M44 D_803a8578;
 extern char D_80448bc0[];
-void TacticalModule_move(O *);
-float Fireballs_FarthestDistanceSq(void *, Character *, W *, void *);
+void TacticalModule_move(BeowulfTacticalModule *);
+float Fireballs_FarthestDistanceSq(void *, Character *, Character *, void *);
 void Tactics_NotifyNearbyLeaders(void *, Character *, float);
 void Activities_StartPowerAttackRadialAxe(void *);
-void SteeringHelper_set_goals(Y *, V4 *, V4 *, int);
-void stop_moving__14SteeringHelperFv(Y *);
+void SteeringHelper_set_goals(SteeringHelper *, V4 *, V4 *, int);
+void stop_moving__14SteeringHelperFv(SteeringHelper *);
 void Hints_SetBossSituation(void *, int);
-void Activities_StartFireThrowTwoPart(void *, int);
-void TargetModule_mark_attack_started(X *, int);
+void Activities_StartFireThrowTwoPart(void *, Entity *);
+void TargetModule_mark_attack_started(TargetModule *, int);
 void PowerState_spend_rage(PowerState *, int);
 void Fireballs_LaunchStationary(void *, V4 *, Character *);
-void Activities_StartFireThrow(void *, W *);
+void Activities_StartFireThrow(void *, Character *);
 }
 
-static inline void Tick(O *o) {
-    o->x74 -= o->x28->frame_time;
-    if (o->x3c) TacticalModule_move(o);
+static inline void Tick(BeowulfTacticalModule *o) {
+    o->move_timer -= o->manager->frame_time;
+    if (o->target) TacticalModule_move(o);
 }
 static inline u8 Gone(Character *g) {
     u8 b = 1;
@@ -67,22 +73,22 @@ static inline void Score(float &d, Character *e, V4 *p, float dx, float dy, floa
     d = qx * qx + qz * qz;
     d *= 1.0f + (dx * qx + dy * qy + dz * qz);
 }
-static inline V4 *Cur(O *o) { return o->x94[o->xbd]->get(); }
-static inline void Steer(O *o) {
+static inline V4 *Cur(BeowulfTacticalModule *o) { return o->brazier_place[o->brazier_index]->Position(); }
+static inline void Steer(BeowulfTacticalModule *o) {
     V4 *goal = Cur(o);
     V4 *aim = Cur(o);
-    SteeringHelper_set_goals(o->x34, aim, goal, 0);
-    o->x34->x70 = 0.15f;
+    SteeringHelper_set_goals(o->steering, aim, goal, 0);
+    o->steering->radius = 0.15f;
 }
-static inline void Hold(O *o) {
-    stop_moving__14SteeringHelperFv(o->x34);
-    o->x34->x65.b6 = 1;
+static inline void Hold(BeowulfTacticalModule *o) {
+    stop_moving__14SteeringHelperFv(o->steering);
+    o->steering->flags65.b6 = 1;
 }
 static inline M44 *Bone(Character *e, int k) {
     u8 i;
     if (e->anim.skeleton == 0) return &D_803a8578;
-    i = e->anim.skeleton->b[k];
-    if (i >= e->anim.skeleton->x4) i = e->anim.skeleton->b[0];
+    i = e->anim.skeleton->bone_map[k];
+    if (i >= e->anim.skeleton->bone_count) i = e->anim.skeleton->bone_map[0];
     return &e->anim.bone_matrices[i];
 }
 static inline void Pos(V4 *v, M44 *m) {
@@ -120,110 +126,110 @@ static inline struct Slot *Send(struct Ring *r, int type) {
     if (r->pending & type) Cancel(r, type);
     return Post(r, type);
 }
-static inline void Tell(O *o, int v) {
-    struct Slot *s = Send((struct Ring *)((char *)o->x28 + 8), 0x100000);
+static inline void Tell(BeowulfTacticalModule *o, int v) {
+    struct Slot *s = Send((struct Ring *)&o->manager->ring, 0x100000);
     *(int *)&s->arg = v;
     s->sender = 3;
     s->flag = 1;
 }
 static inline short maxhp(Character *e) { return e->health.stats->max_health; } /* as most() in 8014aa84 */
-extern "C" void BeowulfTacticalModule_act(O *o) {
+extern "C" void BeowulfTacticalModule_act(BeowulfTacticalModule *o) {
     /* ORIGINAL READS UNSET VALUE: w is never written; stored as q.w (DOL stores an unset float; fix for PC port) */
     float w;
-    if (!o->x3c) {
-        if (o->x8c != 0) {
-            o->x8c = 0;
-            o->x2c->loaded = 0;
+    if (!o->target) {
+        if (o->step != 0) {
+            o->step = 0;
+            o->host->loaded = 0;
         }
         Tick(o);
         return;
     }
-    if (!o->xbc && o->x8c > 2) {
-        o->x8c = 0;
-        o->x2c->loaded = 0;
+    if (!o->brazier_count && o->step > 2) {
+        o->step = 0;
+        o->host->loaded = 0;
     }
-    if (o->xbf.b0) {
+    if (o->flagsbf.b0) {
         char buf[4];
-        float d = Fireballs_FarthestDistanceSq(D_803c76ec + 0x9c8, o->x2c, o->x3c, buf);
+        float d = Fireballs_FarthestDistanceSq(D_803c76ec + 0x9c8, o->host, o->target, buf);
         if (d < 0.0f) {
-            o->xbf.b0 = 0;
+            o->flagsbf.b0 = 0;
         } else if (d < 100.0f) {
-            o->xbf.b0 = 0;
-            Tactics_NotifyNearbyLeaders(o->x3c->x310, o->x2c, 36.0f);
+            o->flagsbf.b0 = 0;
+            Tactics_NotifyNearbyLeaders(&o->target->health, o->host, 36.0f);
         }
     }
-    switch (o->x8c) {
+    switch (o->step) {
     case 0:
-        if (o->xbc && o->x2c->health.hp < (maxhp(o->x2c) >> 1)) {
-            if (o->x84 > o->x90) {
-                if (o->xbf.b1) {
-                    o->x8c = 3;
+        if (o->brazier_count && o->host->health.hp < (maxhp(o->host) >> 1)) {
+            if (o->time > o->limit) {
+                if (o->flagsbf.b1) {
+                    o->step = 3;
                 } else {
-                    o->x8c = 1;
+                    o->step = 1;
                 }
             }
-        } else if (o->x84 >= o->x90) {
-            o->x8c = 1;
+        } else if (o->time >= o->limit) {
+            o->step = 1;
         }
     case 3:
         Tick(o);
         break;
     case 1:
         Tick(o);
-        if (Gone(o->x28->owner) && o->x2c->health.dist_sq < 64.0f) {
-            Activities_StartPowerAttackRadialAxe(&o->x2c->activity);
-            o->x84 = 0.0f;
-            o->x8c = 2;
-            o->xbf.b1 = 1;
+        if (Gone(o->manager->owner) && o->host->health.dist_sq < 64.0f) {
+            Activities_StartPowerAttackRadialAxe(&o->host->activity);
+            o->time = 0.0f;
+            o->step = 2;
+            o->flagsbf.b1 = 1;
         }
         break;
     case 2:
-        o->x84 = 0.0f;
-        if (Gone(o->x28->owner) || o->x2c->state30c.b0) {
-            o->x8c = 0;
+        o->time = 0.0f;
+        if (Gone(o->manager->owner) || o->host->state30c.b0) {
+            o->step = 0;
         }
         break;
     case 4:
         {
             Character *e;
-            X *x;
+            TargetModule *x;
             V4 *p;
             u8 i;
             float dx, dy, dz;
             float best;
-            o->xbd = 0;
-            x = o->x30;
-            e = o->x2c;
-            dz = e->pos.z - x->x5c;
-            dy = e->pos.y - x->x58;
-            dx = e->pos.x - x->x54;
-            p = o->x94[0]->get();
-            Score(best, o->x2c, p, dx, dy, dz);
-            for (i = 1; i < o->xbc; i ++) {
+            o->brazier_index = 0;
+            x = o->navigator;
+            e = o->host;
+            dz = e->pos.z - x->target_pos.z;
+            dy = e->pos.y - x->target_pos.y;
+            dx = e->pos.x - x->target_pos.x;
+            p = o->brazier_place[0]->Position();
+            Score(best, o->host, p, dx, dy, dz);
+            for (i = 1; i < o->brazier_count; i ++) {
                 float d;
-                p = o->x94[i]->get();
-                Score(d, o->x2c, p, dx, dy, dz);
+                p = o->brazier_place[i]->Position();
+                Score(d, o->host, p, dx, dy, dz);
                 if (d < best) {
                     best = d;
-                    o->xbd = i;
+                    o->brazier_index = i;
                 }
             }
-            o->x8c = 5;
-            o->x84 = 0.0f;
+            o->step = 5;
+            o->time = 0.0f;
             Steer(o);
-            o->xbe = 0;
+            o->throw_count = 0;
             break;
         }
     case 6:
         Steer(o);
-        o->x88 = 0.0f;
-        o->x8c = 5;
+        o->step_time = 0.0f;
+        o->step = 5;
         {
             int k = 0;
             struct Ring *r;
             struct Slot *s;
-            o->x28->flags128.b5 = 0;
-            r = (struct Ring *)((char *)o->x28 + 8);
+            o->manager->flags128.b5 = 0;
+            r = (struct Ring *)&o->manager->ring;
             if (r->pending & 0x100000) {
                 for (; k < 10; k++) {
                     struct Slot *t = &r->slot[k];
@@ -238,47 +244,47 @@ extern "C" void BeowulfTacticalModule_act(O *o) {
     case 5:
         {
             V4 *p = Cur(o);
-            float dz = o->x2c->pos.z - p->z;
-            float dx = o->x2c->pos.x - p->x;
+            float dz = o->host->pos.z - p->z;
+            float dx = o->host->pos.x - p->x;
             if (dx * dx + dz * dz <= 0.040000003f) {
                 Tell(o, 0);
-                o->x8c = 7;
-                o->x84 = 0.0f;
-                o->x34->x74 = 5.5f;
+                o->step = 7;
+                o->time = 0.0f;
+                o->steering->near_dist = 5.5f;
             }
             Steer(o);
             break;
         }
     case 7:
         Steer(o);
-        o->x88 += o->x28->frame_time;
-        if (o->xbe >= 4) {
+        o->step_time += o->manager->frame_time;
+        if (o->throw_count >= 4) {
             Tell(o, 0);
-            o->x8c = 0;
-            o->x84 = 0.0f;
-            o->x34->x74 = *((float *)o->x34->x24->health.stats);
+            o->step = 0;
+            o->time = 0.0f;
+            o->steering->near_dist = o->steering->owner->health.stats->outer_melee_dist;
         } else {
-            if (Gone(o->x28->owner)) {
+            if (Gone(o->manager->owner)) {
                 Tell(o, 1);
-                o->x8c = 8;
-                o->xbf.b1 = 0;
-                Activities_StartFireThrowTwoPart(&o->x2c->activity, o->xa8[o->xbd]);
-                TargetModule_mark_attack_started(o->x30, 1);
-                o->x88 = 0.0f;
-                o->x28->flags128.b5 = 1;
+                o->step = 8;
+                o->flagsbf.b1 = 0;
+                Activities_StartFireThrowTwoPart(&o->host->activity, o->brazier[o->brazier_index]);
+                TargetModule_mark_attack_started(o->navigator, 1);
+                o->step_time = 0.0f;
+                o->manager->flags128.b5 = 1;
             }
         }
         break;
     case 8:
         Hold(o);
         Hints_SetBossSituation(D_80448bc0, 1);
-        if (o->x2c->loaded != 0) {
-            o->x8c = 9;
-            o->x88 = 0.0f;
+        if (o->host->loaded != 0) {
+            o->step = 9;
+            o->step_time = 0.0f;
         }
-        if (o->x28->owner->activity.data.flags.half.f2) {
+        if (o->manager->owner->activity.data.flags.half.f2) {
             Debug_Printf(D_802fb6c8 + 0x1f2);
-            o->x8c = 6;
+            o->step = 6;
         }
         break;
     case 9:
@@ -286,23 +292,23 @@ extern "C" void BeowulfTacticalModule_act(O *o) {
             PowerState *c;
             Character *e;
             Hold(o);
-            o->x88 += o->x28->frame_time;
-            c = o->x2c->power;
+            o->step_time += o->manager->frame_time;
+            c = o->host->power;
             if (c) {
                 PowerState_spend_rage(c, c->power);
             }
-            e = o->x2c;
+            e = o->host;
             if (e->state30c.b0) {
                 V4 q;
-                Pos(&q, Bone(o->x2c, 9));
+                Pos(&q, Bone(o->host, 9));
                 q.w = w;
-                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->x2c);
-                o->x8c = 0xd;
-                o->x2c->loaded = 0;
+                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->host);
+                o->step = 0xd;
+                o->host->loaded = 0;
             }
-            if (o->x28->owner->activity.data.flags.half.f2) {
-                Activities_StartFireThrow(&o->x2c->activity, o->x3c);
-                o->x8c = 0xb;
+            if (o->manager->owner->activity.data.flags.half.f2) {
+                Activities_StartFireThrow(&o->host->activity, o->target);
+                o->step = 0xb;
             }
             break;
         }
@@ -310,29 +316,29 @@ extern "C" void BeowulfTacticalModule_act(O *o) {
         {
             Character *e;
             Hold(o);
-            e = o->x2c;
+            e = o->host;
             if (e->loaded == 0) {
-                o->xbf.b0 = 1;
-                o->x8c = 0xc;
+                o->flagsbf.b0 = 1;
+                o->step = 0xc;
                 Hints_SetBossSituation(D_80448bc0, 0);
             } else if (e->state30c.b0) {
                 V4 q;
-                Pos(&q, Bone(o->x2c, 9));
+                Pos(&q, Bone(o->host, 9));
                 q.w = w;
-                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->x2c);
-                o->x8c = 0xd;
-                o->x2c->loaded = 0;
+                Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->host);
+                o->step = 0xd;
+                o->host->loaded = 0;
             }
-            if (o->x28->owner->activity.data.flags.half.f2) {
-                o->x8c = 6;
+            if (o->manager->owner->activity.data.flags.half.f2) {
+                o->step = 6;
             }
             break;
         }
     case 0xc:
         Hold(o);
-        if (o->x28->owner->activity.data.flags.half.f2) {
-            o->xbe++;
-            o->x8c = 6;
+        if (o->manager->owner->activity.data.flags.half.f2) {
+            o->throw_count++;
+            o->step = 6;
         }
         break;
     case 0xd:
@@ -340,13 +346,13 @@ extern "C" void BeowulfTacticalModule_act(O *o) {
             CombatManager *m;
             Hold(o);
             Hints_SetBossSituation(D_80448bc0, 0);
-            m = o->x28;
+            m = o->manager;
             if (m->owner->activity.data.flags.half.f2) {
                 m->flags128.b5 = 0;
                 Tell(o, 0);
-            o->x8c = 0;
-                o->x84 = 0.0f;
-                o->x34->x74 = *((float *)o->x34->x24->health.stats);
+            o->step = 0;
+                o->time = 0.0f;
+                o->steering->near_dist = o->steering->owner->health.stats->outer_melee_dist;
             }
             break;
         }

@@ -3,7 +3,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct T { char p[4]; float x4; } T;
-typedef struct O { ActivityData base; char p10[0x14 - 0x10]; float x14; } O;
+typedef struct O { ActivityData base; char p10[0x14 - 0x10]; float clip_time; } O;
 extern char D_80360434[];
 
 extern u8 Act93_HydraIdle_hold_still(O *, f32);
@@ -18,8 +18,8 @@ void Act93_HydraIdle_Update(O *o, f32 v) {
         o->base.flags.byte.hi.b1 = 0;
     }
     c = (1.0f);
-    o->x14 = o->x14 + ((T *)D_80360434)->x4;
-    if (o->x14 > c) Act93_HydraIdle_start_clip(o, 0);
+    o->clip_time = o->clip_time + ((T *)D_80360434)->x4;
+    if (o->clip_time > c) Act93_HydraIdle_start_clip(o, 0);
     {
         Character *p = o->base.owner;
         if (!p->flags236.b5 && !p->flags236.b3) p->flags236.b5 = 1;

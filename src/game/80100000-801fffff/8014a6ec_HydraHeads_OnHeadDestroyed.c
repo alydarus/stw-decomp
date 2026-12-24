@@ -14,10 +14,10 @@ typedef struct Obj8014a6ec {
     u8 x21[0x20e - 0x21];
     u8 childCount;
     u8 x20f[0x2e3 - 0x20f];
-    u8 x2e3;
+    u8 mother_raised;
     u8 x2e4[0x30c - 0x2e4];
     Child8014a6ec *children[16];
-    Child8014a6ec *x34c;
+    Child8014a6ec *mother_entity;
 } Obj8014a6ec;
 extern char D_80358F58[];
 void ActiveCharacters_RumbleLong(char *);
@@ -31,15 +31,15 @@ void HydraHeads_OnHeadDestroyed(Obj8014a6ec *obj, u8 force) {
         return;
     }
     HydraHeads_EndStrain(HydraHeads_Get());
-    HydraHeadEntity_on_head_destroyed(obj->x34c, force, 15);
+    HydraHeadEntity_on_head_destroyed(obj->mother_entity, force, 15);
     for (i = 0; i < obj->childCount; i++) {
         Child8014a6ec *child = obj->children[i];
         if (child->state == 6) {
             Ent_ACT_HYDRA_HEAD_set_state(child, 1);
         }
     }
-    if (obj->x2e3 != 0 && obj->x34c->state == 6) {
-        Ent_ACT_HYDRA_HEAD_set_state(obj->x34c, 1);
+    if (obj->mother_raised != 0 && obj->mother_entity->state == 6) {
+        Ent_ACT_HYDRA_HEAD_set_state(obj->mother_entity, 1);
     }
     ActiveCharacters_RumbleLong(D_80358F58);
 }

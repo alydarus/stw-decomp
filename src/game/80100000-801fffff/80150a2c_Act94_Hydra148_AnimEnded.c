@@ -9,14 +9,14 @@ typedef float f32;
 typedef struct {
     ActivityData base;
     V4 v;
-    Character *x20;
-    unsigned int x24;
-    int x28;
+    Character *target;
+    unsigned int target_uid;
+    int step;
     f32 x2c, x30;
-    int x34;
-    s8 x38;
+    int strike_count;
+    s8 head_index;
     char p39[3];
-    int x3c; void *x40;
+    int sound; void *sound_def;    /* handle for 8018072c */
 } O;
 typedef struct { struct Bits8 b; } OB;
 extern char D_803af484[];
@@ -49,16 +49,16 @@ static inline void stop(Character *p) {
     MatrixBlock_StartClip(&p->anim, &p->anim);
 }
 static inline void attach(O *o) {
-    if (o->x40) {
-        FxHandle_stop(&o->x3c);
-        FxHandle_play(&o->x3c, &o->base.owner->pos);
+    if (o->sound_def) {
+        FxHandle_stop(&o->sound);
+        FxHandle_play(&o->sound, &o->base.owner->pos);
     }
 }
 void Act94_Hydra148_AnimEnded(O *o) {
     Character *a;
     {
-        Character *g = o->x20;
-        if (g && o->x24 != g->uid) o->x20 = 0;
+        Character *g = o->target;
+        if (g && o->target_uid != g->uid) o->target = 0;
     }
     a = o->base.owner;
     switch (a->anim.clip_id) {
@@ -67,20 +67,20 @@ void Act94_Hydra148_AnimEnded(O *o) {
         break;
     case 0x1d:
         setState(a, 0x1a, 2);
-        o->x28 = 1;
+        o->step = 1;
         SoundEvents_PlayAt(D_803af484, 0x6e, &o->base.owner->pos);
         break;
     case 0x31:
     case 0x4c:
-        o->x34++;
-        if (o->x20 == 0) {
+        o->strike_count++;
+        if (o->target == 0) {
             Act94_Hydra148_end_strike(o);
-        } else if (o->x20->state30c.b1 && o->x34 <= 1) {
+        } else if (o->target->state30c.b1 && o->strike_count <= 1) {
             attach(o);
             setState(o->base.owner, 0x4c, 2);
-            o->x28 = 5;
+            o->step = 5;
         } else if (Act94_Hydra148_is_target_in_reach(o)) {
-            if (Rng_int(&sda_m6630, 2) + 1 < o->x34) {
+            if (Rng_int(&sda_m6630, 2) + 1 < o->strike_count) {
                 Act94_Hydra148_end_strike(o);
             } else {
                 attach(o);
@@ -94,7 +94,7 @@ void Act94_Hydra148_AnimEnded(O *o) {
     case 0x3b:
     case 0x3c:
     case 0x3d:
-        o->x28 = 9;
+        o->step = 9;
         setState(o->base.owner, 0xe6, 5);
         break;
     case 0xe6:

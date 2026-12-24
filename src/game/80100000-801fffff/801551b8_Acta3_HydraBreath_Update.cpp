@@ -1,6 +1,6 @@
 /* Acta3_HydraBreath_Update @ 801551b8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Rewrite of a tricked match. Per-frame step of an object that follows a character (sda_m7708): while not done it
- * eases its position towards a height of -2, a depth 28 in front of the character and its own x (+0x20), then starts
+ * eases its position towards a height of -2, a depth 28 in front of the character and its own x at the start (+0x20), then starts
  * or stops an effect handle between the current animation's two phase frames (bytes +0x32/+0x33 of the phase entry,
  * in 1/20 s); once the delay has run out and the character is free (not flagged 0x10 at +0x5d0, +0x34c not 2 or 3)
  * it tests the handle against the matrices of bones 5 and 6 and calls fn_801bda40.
@@ -96,10 +96,10 @@ struct Follower {
     f32 delay;
     u8 pad14[4];
     s32 handle;
-    u8 x1c;
+    u8 ended;
     u8 done;
     u8 pad1e[2];
-    f32 x20;
+    f32 start_x;
 
     u8 near_bone(s32 c)
     {
@@ -133,7 +133,7 @@ extern "C" void Acta3_HydraBreath_Update(Follower *o)
             static f32 dist = 28.0f;
             dz = dist + sda_m7708->pos.z - o->base.owner->pos.z;
             if (fabsf_ptr(&dz) > 0.5f) v.z = 3.0f * dz * D_80360434.dt + v.z;
-            dx = o->x20 - o->base.owner->pos.x;
+            dx = o->start_x - o->base.owner->pos.x;
             if (fabsf_ptr(&dx) > 0.5f) v.x = 3.0f * dx * D_80360434.dt + v.x;
             SetMoveGoal__8ActivityFRC4Vec4(o, &v);
         }
@@ -149,7 +149,7 @@ extern "C" void Acta3_HydraBreath_Update(Follower *o)
         } else if (h != -1 && t >= hi) {
             Hydrafires_Stop(&sda_m69c0->pool, &o->handle);
             o->done = 1;
-            o->x1c = 1;
+            o->ended = 1;
         }
     }
     if (o->delay >= 0.0f) {

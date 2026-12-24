@@ -81,7 +81,7 @@ struct Stats {
     char p62[4];
     s8 dodge_skill;
     char p67[0x77 - 0x67];
-    u8 x77a : 4, x77 : 2, x77b : 2;
+    u8 : 4, uninterruptible_attacks : 2, : 2;
     char p78;
     Bits flags_79;
     Bits flags_7a;
@@ -100,7 +100,7 @@ struct Fighter {
     char p258[0x310 - 0x258];
     Stats *stats;
     char p314[0x334 - 0x314];
-    float x334;
+    float time_since_clash;    /* counts while neither side of state30c.b0 / b1 is set (8009fc08) */
     char p338[0x340 - 0x338];
     s8 muller_count_a;
     s8 muller_count_b;
@@ -109,23 +109,23 @@ struct Fighter {
     int mode;
     u8 retaliate_level;
 };
-struct Squad { char p0[0xc0]; void *xc0; };
+struct Squad { char p0[0xc0]; void *power; };
 struct Soldier {
-    u8 x0;
+    u8 active;
     char p1[7];
     MessageRing ring;
     char pe0[0xfc - 0xe0];
     Squad *squad;
     int id;
-    void *x104;
-    void *x108;
+    void *navigator;
+    void *steering;
     char p10c[0x11c - 0x10c];
     int melee_flag;
     char p120[0x134 - 0x120];
     int battle_mode_a;
 };
-struct Legs { char p0[0xac]; int xac; };
-struct ComboTable { char p0[0x48]; float from[10]; float to[10]; };
+struct Legs { char p0[0xac]; int attack; };
+struct ComboTable { char p0[0x48]; float range[10]; float impact_time[10]; };
 /* decides when a computer fighter strikes */
 struct Attacker {
     char p0[0x1c];
@@ -140,27 +140,27 @@ struct Attacker {
     int state;
     char p48[4];
     float wait;
-    float x50;
-    float x54;
+    float replan_timer;
+    float aggression_timer;
     char p58[0x60 - 0x58];
-    int x60;
-    Bits x64;
-    Bits x65;
+    int write_only60;    /* set to 0 here and in 80142f44, never read (searched 80141be4 .. 80146000) */
+    Bits flags64;
+    Bits flags65;
     char p66[0x6c - 0x66];
-    u8 x6c;
+    u8 bash_octant;
     u8 blocked;
     u8 blockLimit;
     char p6f[0x78 - 0x6f];
-    u8 comboState;
-    Bits x79;
-    u8 x7a;
-    u8 combo;
-    int x7c;
-    float comboTime;
-    float comboFrom;
-    float comboTo;
+    u8 select_state;
+    Bits flags79;
+    u8 walk_pos;
+    u8 chosen_attack;
+    int walk_dir;
+    float best_score;
+    float attack_range;
+    float attack_impact_time;
     char p8c[4];
-    int x90;
+    int launched_attack;
 };
 struct FogState { u8 active; u8 forced; };
 extern "C" {
@@ -183,13 +183,13 @@ static inline u8 FogIsOn() {
     return on;
 }
 static inline void StopCombo(Attacker *a) {
-    if (a->comboState) {
-        a->x7a = 0;
-        a->combo = 0;
-        a->x79.b4 = 0;
-        a->comboTime = 1e30f;
-        a->comboState = 0;
-        a->x7c = 0;
+    if (a->select_state) {
+        a->walk_pos = 0;
+        a->chosen_attack = 0;
+        a->flags79.b4 = 0;
+        a->best_score = 1e30f;
+        a->select_state = 0;
+        a->walk_dir = 0;
     }
 }
 static inline u8 IsWornDown(Fighter *f) {
@@ -203,7 +203,7 @@ static inline void SetWait(Attacker *a) {
     float least = 0.0f;
     float span;
     span = 0.1f * (float)a->fighter->retaliate_level;
-    if (a->target && a->target->x334 > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
+    if (a->target && a->target->time_since_clash > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
     a->wait = 0.5f * (span * Rng_float(&sda_m6630)) + least;
 }
 /* the same, and a fixed part on top */
@@ -211,7 +211,7 @@ static inline void SetLongWait(Attacker *a) {
     float least = 0.0f;
     float span;
     span = 0.1f * (float)a->fighter->retaliate_level;
-    if (a->target && a->target->x334 > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
+    if (a->target && a->target->time_since_clash > 0.1f * (float)a->target->retaliate_level) span = 1.0f;
     a->wait = 0.5f * (span * Rng_float(&sda_m6630)) + least;
     a->wait = 0.5f * span + a->wait;
 }
@@ -240,10 +240,10 @@ void MeleeModule_read_notes(Attacker *a) {
             if (a->target != m->about.who) {
                 a->target = m->about.who;
                 StopCombo(a);
-                a->x90 = 0;
-                a->x64.b3 = 0;
+                a->launched_attack = 0;
+                a->flags64.b3 = 0;
                 a->wait = 0.0f;
-                a->x50 = 0.0f;
+                a->replan_timer = 0.0f;
                 MeleeModule_choose_state(a);
             }
             break;
@@ -251,13 +251,13 @@ void MeleeModule_read_notes(Attacker *a) {
             if (a->target && a->target == m->about.who && m->value <= 2) {
                 Fighter *f = a->fighter;
                 if (IsWornDown(f)) {
-                    if (a->x64.b0 && !attacker_in_front_of(f, a->target, 0.0f)) {
+                    if (a->flags64.b0 && !attacker_in_front_of(f, a->target, 0.0f)) {
                         if (a->blocked >= a->blockLimit) MeleeModule_set_state(a, 0x10);
                         else {
                             a->blocked++;
                             MeleeModule_set_state(a, 10);
                         }
-                    } else if (a->x64.b1 && (a->fighter->muller_count_b >= a->fighter->stats->totally_mullered_block_count || Rng_float(&sda_m6630) < 0.333f)) {
+                    } else if (a->flags64.b1 && (a->fighter->muller_count_b >= a->fighter->stats->totally_mullered_block_count || Rng_float(&sda_m6630) < 0.333f)) {
                         MeleeModule_set_state(a, 0x12);
                     } else {
                         MeleeModule_set_state(a, 10);
@@ -273,19 +273,19 @@ void MeleeModule_read_notes(Attacker *a) {
                 if (n != 0) {
                     ComboTable *t;
                     StopCombo(a);
-                    a->x90 = 0;
-                    a->comboTime = 0.0f;
-                    a->combo = n - 0x31;
-                    a->x79.b3 = 1;
-                    a->x79.b4 = 1;
+                    a->launched_attack = 0;
+                    a->best_score = 0.0f;
+                    a->chosen_attack = n - 0x31;
+                    a->flags79.b3 = 1;
+                    a->flags79.b4 = 1;
                     t = AttackTable_get(a->fighter);
-                    a->comboFrom = t->from[a->combo];
-                    a->comboTo = t->to[a->combo];
-                    a->comboState = 3;
+                    a->attack_range = t->range[a->chosen_attack];
+                    a->attack_impact_time = t->impact_time[a->chosen_attack];
+                    a->select_state = 3;
                     MeleeModule_set_state(a, 7);
                 } else {
                     StopCombo(a);
-                    a->x90 = 0;
+                    a->launched_attack = 0;
                     MeleeModule_set_state(a, 3);
                 }
             }
@@ -297,7 +297,7 @@ void MeleeModule_read_notes(Attacker *a) {
             }
             break;
         case 0x2000:
-            a->x60 = 0;
+            a->write_only60 = 0;
             if (a->soldier->melee_flag == 1) {
                 int k = a->soldier->battle_mode_a;
                 if (k == 1 || k == 2) {
@@ -308,9 +308,9 @@ void MeleeModule_read_notes(Attacker *a) {
                     a->wait = 0.0f;
                 }
             } else {
-                a->legs->xac = 0x184;
+                a->legs->attack = 0x184;
                 StopCombo(a);
-                a->x90 = 0;
+                a->launched_attack = 0;
                 a->wait = 0.0f;
             }
             MeleeModule_choose_state(a);
@@ -323,14 +323,14 @@ void MeleeModule_read_notes(Attacker *a) {
             Stats *s = a->fighter->stats;
             if (s->flags_79.b7 || s->flags_7a.b0) b = 1;
             if (b) {
-                a->x64.b6 = *(u8 *)&m->value;
-                a->x6c = m->about.number;
+                a->flags64.b6 = *(u8 *)&m->value;
+                a->bash_octant = m->about.number;
             }
             break;
         }
         case 0x40000:
-            if (a->soldier->melee_flag == 1) a->x54 = 1.0f;
-            if (*(u8 *)&m->value || (a->target && a->target->x334 > 2.0f * (0.1f * (float)a->target->retaliate_level))) a->wait = 0.0f;
+            if (a->soldier->melee_flag == 1) a->aggression_timer = 1.0f;
+            if (*(u8 *)&m->value || (a->target && a->target->time_since_clash > 2.0f * (0.1f * (float)a->target->retaliate_level))) a->wait = 0.0f;
             break;
         case 8:
             switch (m->value) {
@@ -350,7 +350,7 @@ void MeleeModule_read_notes(Attacker *a) {
             case 1:
             case 2: {
                 Fighter *f = a->fighter;
-                if ((HitsToBlock(f) == 0 && HitsToDodge(f) == 0) || f->stats->x77) {
+                if ((HitsToBlock(f) == 0 && HitsToDodge(f) == 0) || f->stats->uninterruptible_attacks) {
                     Stats *s = f->stats;
                     if ((IsWornDown(f) || f->muller_count_c > s->totally_mullered_block_count) && a->soldier->melee_flag == 1) {
                         if (f->activityId == 0x3d) {
@@ -359,17 +359,17 @@ void MeleeModule_read_notes(Attacker *a) {
                             f->activity2.b3 = 1;
                         }
                         a->wait = 0.0f;
-                        a->x54 = 1.0f;
-                        a->x65.b2 = 1;
+                        a->aggression_timer = 1.0f;
+                        a->flags65.b2 = 1;
                         MeleeModule_set_state(a, 0x10);
                     }
                 }
-                if (a->x64.b2 && (m->about.who)->type == 0 && (m->value == 2 || m->value == 0) && (m->about.who)->skeleton->battleTable == 0x53) {
-                    if (!a->x65.b2) {
+                if (a->flags64.b2 && (m->about.who)->type == 0 && (m->value == 2 || m->value == 0) && (m->about.who)->skeleton->battleTable == 0x53) {
+                    if (!a->flags65.b2) {
                         a->wait -= 0.25f * (0.1f * (float)a->fighter->retaliate_level);
                         if (a->wait <= 0.0f) {
                             MeleeModule_set_state(a, 0x10);
-                            a->x65.b2 = IsWornDown(a->fighter);
+                            a->flags65.b2 = IsWornDown(a->fighter);
                         }
                     } else {
                         a->wait = 0.0f;
@@ -378,10 +378,10 @@ void MeleeModule_read_notes(Attacker *a) {
                 if (m->value == 0 && a->fighter->type == 0x24) {
                     Soldier *w = a->soldier;
                     Fighter *id = m->about.who;
-                    if (w->x0 && w->squad->xc0 == 0) {
+                    if (w->active && w->squad->power == 0) {
                         if (!FogIsOn()) {
-                            SteeringHelper_look_at(w->x108, id, 1.0f);
-                            TargetModule_suspend(w->x104);
+                            SteeringHelper_look_at(w->steering, id, 1.0f);
+                            TargetModule_suspend(w->navigator);
                         }
                     }
                 }
@@ -403,6 +403,6 @@ SAME_LAYOUT(Stats, AT(Stats, mullered_block_count, Shared_BattleStats, mullered_
     AT(Stats, flags_79, Shared_BattleStats, flags79) && AT(Stats, flags_7a, Shared_BattleStats, flags7a));
 SAME_LAYOUT(Fighter, AT(Fighter, type, Shared_Character, char_type) && AT(Fighter, skeleton, Shared_Character, anim.skeleton) && AT(Fighter, activity, Shared_Character, activity) &&
     AT(Fighter, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Fighter, activityId, Shared_Character, activity.data.id) && AT(Fighter, stats, Shared_Character, health.stats) &&
-    AT(Fighter, x334, Shared_Character, health.x24) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
+    AT(Fighter, time_since_clash, Shared_Character, health.x24) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
     AT(Fighter, muller_count_c, Shared_Character, health.muller_count_c) && AT(Fighter, mode, Shared_Character, health.mode) && AT(Fighter, retaliate_level, Shared_Character, health.retaliate_level));
-SAME_LAYOUT(Squad, AT(Squad, xc0, Shared_Character, power));
+SAME_LAYOUT(Squad, AT(Squad, power, Shared_Character, power));

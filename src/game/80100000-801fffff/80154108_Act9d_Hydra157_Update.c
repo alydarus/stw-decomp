@@ -3,13 +3,13 @@
 #include "match/ctx.h"
 
 typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x24]; Vec4 x24; } Target;
-typedef struct { int x0; Target *target; } Object;
+typedef struct { char p0[0x24]; Vec4 vel; } Character;
+typedef struct { int x0; Character *target; } Object;
 
 void Act9d_Hydra157_Update(Object *o, f32 w) {
-    Target *t = o->target;
-    t->x24.x = 0.0f;
-    t->x24.y = 0.0f;
-    t->x24.z = 0.0f;
-    t->x24.w = w;
+    Character *t = o->target;
+    t->vel.x = 0.0f;
+    t->vel.y = 0.0f;
+    t->vel.z = 0.0f;
+    t->vel.w = w;
 }

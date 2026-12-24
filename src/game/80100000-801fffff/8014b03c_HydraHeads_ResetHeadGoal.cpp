@@ -20,11 +20,11 @@ struct V4 {
 
 struct O_8014b03c {
     u8 pad0[0xcc];
-    V4 xcc[8];
+    V4 goal[8];
     u8 pad14c[0x1bc - 0x14c];
-    V4 x1bc;
-    f32 x1cc[8];
-    f32 x1ec[8];
+    V4 mother_pos;
+    f32 goal_radius[8];
+    f32 goal_limit[8];
 };
 
 extern "C" {
@@ -36,12 +36,12 @@ extern f32 sda_m7e28;
 extern "C" void HydraHeads_ResetHeadGoal(O_8014b03c *o, s8 i)
 {
     if (i < 7) {
-        o->xcc[i] = D_803a8a1c;
-        o->x1cc[i] = sda_m7e24;
-        o->x1ec[i] = sda_m7e28;
+        o->goal[i] = D_803a8a1c;
+        o->goal_radius[i] = sda_m7e24;
+        o->goal_limit[i] = sda_m7e28;
     } else {
-        o->xcc[i] = o->x1bc;
-        o->x1cc[i] = 2.0f;
-        o->x1ec[i] = 100.0f;
+        o->goal[i] = o->mother_pos;
+        o->goal_radius[i] = 2.0f;
+        o->goal_limit[i] = 100.0f;
     }
 }

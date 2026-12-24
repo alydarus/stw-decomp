@@ -12,8 +12,8 @@ typedef unsigned short u16;
 struct EntityCalls {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual void d42(); virtual void d43(); virtual void d44(); virtual void d45(); virtual void d46(); virtual void d47(); virtual void d48(); virtual void d49(); virtual void d50(); virtual void d51(); virtual u8 v52();
 };
-struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 x624; char p625[0x62a - 0x625]; u8 x62a; };
-struct O { char p[0x20]; Character *x20; char p24[0x58 - 0x24]; int x58; char p5c[0x7c - 0x5c]; float x7c; char p80[0x88 - 0x80]; u8 x88; };
+struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[7]; };
+struct O { char p[0x20]; Character *host; char p24[0x58 - 0x24]; int state; char p5c[0x7c - 0x5c]; float step_time; char p80[0x88 - 0x80]; u8 level; };
 struct D { char p[0x40]; };
 extern "C" D D_8035b330;
 extern "C" char D_803af484[];
@@ -62,8 +62,8 @@ static const char *earlierText[25] = {
 static inline u8 get(Skeleton *q) {
     u8 v;
     if (!q) return 0;
-    v = q->x62a;
-    if (v >= q->x4) v = q->x624;
+    v = q->bone_map[6];
+    if (v >= q->bone_count) v = q->bone_map[0];
     return v;
 }
 static inline u8 isk(Character *a) {
@@ -75,12 +75,12 @@ void Ent_ACT_HYDRA_HEAD_start_destruction(O *o) {
     u8 ok;
     Entity *r1;    /* a checkpoint and a cutscene, not characters */
     Entity *r2;
-    if (o->x58 == 0x13) return;
+    if (o->state == 0x13) return;
     Ent_ACT_HYDRA_HEAD_set_state(o, 0x13);
-    o->x7c = 0.0f;
-    o->x88 = get(o->x20->anim.skeleton);
-    if (!isk(o->x20)) return;
-    SoundEvents_PlayAt(D_803af484, 0x79, (char *)&o->x20->pos);
+    o->step_time = 0.0f;
+    o->level = get(o->host->anim.skeleton);
+    if (!isk(o->host)) return;
+    SoundEvents_PlayAt(D_803af484, 0x79, (char *)&o->host->pos);
     r1 = EntityManager_find_by_name(&D_8035b330, "_CHECKPOINT_L07C", 1);
     if (r1 && !((EntityCalls *)r1)->v52()) EntityManager_trigger(&D_8035b330, r1->uid, o);
     r2 = EntityManager_find_by_name(&D_8035b330, "_MM_Cutscene_L07C", 1);

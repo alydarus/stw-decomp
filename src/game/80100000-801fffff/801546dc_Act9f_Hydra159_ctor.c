@@ -9,24 +9,23 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef float f32;
 typedef struct { char p[0x54]; struct Bits8 f54; char p55[0x3d4 - 0x55]; void *x3d4; } Q;
-typedef struct { char p[0x254]; int x254; } Q2;
 typedef struct { char p[0x30c]; Q *q; } RQ;
-typedef struct { char p[0x2ec]; Q2 *x2ec; char p2f0[0x30c - 0x2f0]; Q *x30c; } RE;
+typedef struct { char p[0x2ec]; Character *x2ec; char p2f0[0x30c - 0x2f0]; Q *x30c; } RE;
 typedef struct {
     char p[0xcc];
-    V4 xcc[8];
+    V4 goal[8];
     char p14c[0x1cc - 0x14c];
-    f32 x1cc[8];
-    f32 x1ec[8];
+    f32 goal_radius[8];
+    f32 goal_limit[8];
     char p20c[0x2e4 - 0x20c];
-    s8 x2e4[8];
-    Q2 *x2ec[8];
+    s8 head_key[8];    /* 0..2 from the start, 3 = destroyed, 4 = the mother head (801493e8, 80149514) */
+    Character *x2ec[8];
     Q *x30c[8];
 } R;
 typedef struct { char p0[6]; u16 x6; } G;
 typedef struct {
     ActivityData base;
-    s8 x10;
+    s8 head_index;
     G *x20;
     int x24;
     int x28;
@@ -92,7 +91,7 @@ static inline u8 isB(Character *a) { int x = a->char_type; u8 t = 0; if (x == 0x
 O *Act9f_Hydra159_ctor(O *o, Character *a, s8 c) {
     init(o, a, 0, 1);
     setState(a, 0x8c);
-    o->x10 = c;
+    o->head_index = c;
     if (!isA(a)) {
         Hints_SetBossSituation(D_80448bc0, 1);
         if (a->char_type == CT_HYDRA) {
@@ -105,9 +104,9 @@ O *Act9f_Hydra159_ctor(O *o, Character *a, s8 c) {
     }
     Character_SetAllianceGroup(a, 0x12);
     if (!isB(a)) {
-        s8 k = o->x10;
+        s8 k = o->head_index;
         R *r2 = HydraHeads_Get();
-        r2->x2e4[k] = 3;
+        r2->head_key[k] = 3;
     }
     {
         f32 x, y, z, w;
@@ -117,14 +116,14 @@ O *Act9f_Hydra159_ctor(O *o, Character *a, s8 c) {
         x = a->pos.x;
         y = a->pos.y;
         w = a->pos.w;
-        i = o->x10;
+        i = o->head_index;
         r = HydraHeads_Get();
-        r->xcc[i].x = x;
-        r->xcc[i].y = y;
-        r->xcc[i].z = z;
-        r->xcc[i].w = w;
-        r->x1cc[i] = sda2_m5cf4;
-        r->x1ec[i] = sda2_m5d08;
+        r->goal[i].x = x;
+        r->goal[i].y = y;
+        r->goal[i].z = z;
+        r->goal[i].w = w;
+        r->goal_radius[i] = sda2_m5cf4;
+        r->goal_limit[i] = sda2_m5d08;
     }
     return o;
 }
