@@ -46,7 +46,7 @@ Character *Character_FindEnemyForPowerAttack(Character *o, V3 *dir, float r)
     if (e->flags234.b1 || (e->flags234.b0 && e->char_type != 0x3f && e->char_type != 0x48))
       continue;
     V4 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
-    w = *(float *)((char *)((float *)o->enemy_dist2.items) + off);
+    w = *(float *)((char *)o->enemy_dist2.items + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;

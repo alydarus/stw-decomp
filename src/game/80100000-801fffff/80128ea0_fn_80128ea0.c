@@ -56,7 +56,7 @@ void fn_80128ea0(Scan *o) {
         for (i = 0; i < n; i++) {
             t = o->owner->enemies.items[i];
             if (t != o->target && fn_8012b0ac(o, t, 144.0f)) {
-                fn_80125968(o, t, 1, ((float *)o->owner->enemy_dist2.items)[i]);
+                fn_80125968(o, t, 1, o->owner->enemy_dist2.items[i]);
                 return;
             }
         }

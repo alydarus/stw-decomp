@@ -20,10 +20,10 @@ extern void SetMoveGoal__8ActivityFRC4Vec4(Walk *, V3 *);
 extern void CombatActivity_TurnTo(Walk *, float);
 static inline Mtx *boneMatrix(Character *q, signed char c) {
     u8 i;
-    if ((Skeleton *)((void *)q->anim.skeleton) == 0) return &D_8034de30;
+    if ((Skeleton *)q->anim.skeleton == 0) return &D_8034de30;
     i = c;
-    if (c < 0x23) i = ((Skeleton *)((void *)q->anim.skeleton))->boneOf[c];
-    if (i >= ((Skeleton *)((void *)q->anim.skeleton))->bones) i = ((Skeleton *)((void *)q->anim.skeleton))->boneOf[0];
+    if (c < 0x23) i = ((Skeleton *)q->anim.skeleton)->boneOf[c];
+    if (i >= ((Skeleton *)q->anim.skeleton)->bones) i = ((Skeleton *)q->anim.skeleton)->boneOf[0];
     return &((Mtx *)q->anim.bone_matrices)[i];
 }
 static inline int nearest(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
@@ -32,7 +32,7 @@ static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d
 static inline void sub(V4 *d, const V3 *a, const V3 *b, float w) { set4(d, a->x - b->x, a->y - b->y, a->z - b->z, w); }
 void CombatActivity_FollowTarget(Walk *o) {
     Character *e = o->base.owner;
-    AnimTable *table = (AnimTable *)((void *)e->anim.skeleton);
+    AnimTable *table = (AnimTable *)e->anim.skeleton;
     Anim *t = table->anim[e->anim.clip_id];
     V4 d;
     V4 off;

@@ -46,7 +46,7 @@ void Character_KillToStone(Character *a, void *blast, float, float)
     if (a->flags233.b0)
         return;
     if (a->char_type == 0x10) {
-        CombatManager_post_note1000000(((void *)a->combat_mgr), blast);
+        CombatManager_post_note1000000(a->combat_mgr, blast);
         return;
     }
     u8 fall = a->flags5d0.b3;

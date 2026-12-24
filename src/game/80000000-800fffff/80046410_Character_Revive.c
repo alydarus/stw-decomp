@@ -33,7 +33,7 @@ void Character_Revive(Character *o) {
         o->missile_hits = 0;
         if (o->flags23a.b0) {
             o->health.hp = o->health.stats->max_health;
-            t = ((void *)o->link.cell);
+            t = o->link.cell;
             if (o->char_type == 0) GridElement_touch_triggers_player(t, o, &o->pos);
             GridElement_touch_triggers(t, o, &o->pos);
             return;
@@ -65,7 +65,7 @@ void Character_Revive(Character *o) {
         o->flags239.b7 = 0;
         o->wall_time = 0.0f;
         o->slope_time = 0.0f;
-        t = ((void *)o->link.cell);
+        t = o->link.cell;
         if (o->char_type == 0) GridElement_touch_triggers_player(t, o, &o->pos);
         GridElement_touch_triggers(t, o, &o->pos);
     }

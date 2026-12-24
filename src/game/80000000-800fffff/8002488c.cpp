@@ -94,5 +94,5 @@ Act20_Attack::Act20_Attack(Character *o, int a, int b, int motion, int k, int c)
         score_80448bc0.attacks++;
         ScoreCounters_AddEvent(Target()->progress->effects, 6);
     }
-    if (target && ((void *)target->combat_mgr)) CombatManager_PostAttacked(((void *)target->combat_mgr), o);
+    if (target && target->combat_mgr) CombatManager_PostAttacked(target->combat_mgr, o);
 }

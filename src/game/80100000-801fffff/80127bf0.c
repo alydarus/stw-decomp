@@ -61,7 +61,7 @@ void fn_80127bf0(O *o, u8 flag)
             t = a->enemies.items[i];
             if (t->activity.data.id == 0x20) {
                 if (o->mode == 6 && !fn_80129a84(o, t)) return;
-                fn_80125968(o, t, 1, ((float *)o->owner->enemy_dist2.items)[i]);
+                fn_80125968(o, t, 1, o->owner->enemy_dist2.items[i]);
                 return;
             }
         }
@@ -70,9 +70,9 @@ void fn_80127bf0(O *o, u8 flag)
         m = a->enemies.items[0];
         if (m != o->target && fn_8012b0ac(o, m, sda2_m6288)) {
             if (!o->target) {
-                fn_80125968(o, m, 1, ((float *)o->owner->enemy_dist2.items)[0]);
-            } else if (((float *)o->owner->enemy_dist2.items)[0] < 1.25f * (1.25f * o->owner->health.dist_sq) && attacker_in_front_of(o->owner, m, sda2_m6238)) {
-                fn_80125968(o, m, 1, ((float *)o->owner->enemy_dist2.items)[0]);
+                fn_80125968(o, m, 1, o->owner->enemy_dist2.items[0]);
+            } else if (o->owner->enemy_dist2.items[0] < 1.25f * (1.25f * o->owner->health.dist_sq) && attacker_in_front_of(o->owner, m, sda2_m6238)) {
+                fn_80125968(o, m, 1, o->owner->enemy_dist2.items[0]);
                 return;
             }
         }
@@ -110,5 +110,5 @@ void fn_80127bf0(O *o, u8 flag)
             }
         }
     }
-    if (pick) fn_80125968(o, pick, 1, ((float *)o->owner->enemy_dist2.items)[bi]);
+    if (pick) fn_80125968(o, pick, 1, o->owner->enemy_dist2.items[bi]);
 }

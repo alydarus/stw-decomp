@@ -91,7 +91,7 @@ u8 PlayerInput_TryShieldBash(S *s) {
     if (which != 4) {
     id = AttackSound(which);
     e = s->owner;
-    if (e->flags5d0.b0) at = ((void *)e->aim_target);
+    if (e->flags5d0.b0) at = e->aim_target;
     else at = Character_FindEnemyInDirection(e, &s->pad->dir_x, 1, 0, 0, sda2_m7cc0);
     if (id == 0x62) {
         Character *t;

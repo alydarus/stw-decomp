@@ -65,7 +65,7 @@ void Character_RestoreSnapshot(Character *u, const Snapshot *s)
     Character_RestorePowerupTimers(u, s->x44);
     Score_Restore(u->progress->score, s->xc);
     u->health.hp = s->x0;
-    PowerState_set_rage(((void *)u->power), s->x4);
+    PowerState_set_rage(u->power, s->x4);
     u->progress->stock -= take(sda_m7708->progress->stock, u->progress->stock);
     {
         PlayerProgress *st = u->progress;
@@ -83,7 +83,7 @@ void Character_RestoreSnapshot(Character *u, const Snapshot *s)
     n = s->steps;
     for (i = 0; i < n; i++) {
         if (!PlayerProgress_GetKeys(u->progress)) {
-            GridElement_enter_key_triggers(((void *)u->link.cell));
+            GridElement_enter_key_triggers(u->link.cell);
         }
         PlayerProgress_AddKey(u->progress);
     }

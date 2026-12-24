@@ -147,7 +147,7 @@ int Character_TakeWallImpactDamage(Character *c, V3 *speed) {
         }
         if (killed && c->char_type == 0x15) {
             if (c->flags233.b5) Character_SpawnGibs(c);
-            fn_80206810(((void *)c->order_next));
+            fn_80206810(c->order_next);
         }
         if (((CharacterFns *)c)->Attacker() == sda_m7708) {
             ((CharacterCalls *)c)->ShowHealth();

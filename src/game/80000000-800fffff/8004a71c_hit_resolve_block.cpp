@@ -72,8 +72,8 @@ extern "C" int hit_resolve_block(Character *victim, Character *by, void *at, int
                 u8 *dbg = sda_m7068;
                 bool skip = dbg[1] || sda_m7068[0];
                 if (!skip) {
-                    fn_80134e9c(((void *)ai->steering), by, 8.0f);
-                    fn_80127128(((void *)ai->navigator));
+                    fn_80134e9c(ai->steering, by, 8.0f);
+                    fn_80127128(ai->navigator);
                 }
             }
         }

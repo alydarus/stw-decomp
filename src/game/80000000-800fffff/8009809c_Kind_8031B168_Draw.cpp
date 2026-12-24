@@ -81,7 +81,7 @@ void Kind_8031B168::Draw() {
             morphed = 0;
             tracks = c->anim.skeleton->morph ? c->anim.skeleton->morph->count : 0;
             if (tracks) morphed = 1;
-            fn_8020e020(&display, ((void *)c->anim.bone_matrices), &c->to_eye, morphed, 1);
+            fn_8020e020(&display, c->anim.bone_matrices, &c->to_eye, morphed, 1);
             if (morphed) {
                 from = AnimClip_SampleByteTracks(character->anim.skeleton->morph, character->anim.time);
                 targets = face.count;
@@ -92,7 +92,7 @@ void Kind_8031B168::Draw() {
                         D_8031b038[i] = Random_float(&sda_m662c);
                     }
                 }
-                fn_802733ec(&face, ((void *)character->anim.bone_matrices), D_8031b038, 0);
+                fn_802733ec(&face, character->anim.bone_matrices, D_8031b038, 0);
             }
         } else if (c->char_type == CT_MEDUSA) {
             fn_80203aec(&D_803d6c24.xea0);

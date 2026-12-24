@@ -41,7 +41,7 @@ void AresKind::DrawShadow() {
         for (i = 0; i < 5; i++) {
             c = character[i];
             if (c && c->flags233.b5) {
-                if ((u8)Character_GetShadowMatrix(c, matrix, &near)) fn_8020b12c(&shadow, ((void *)c->anim.bone_matrices), matrix);
+                if ((u8)Character_GetShadowMatrix(c, matrix, &near)) fn_8020b12c(&shadow, c->anim.bone_matrices, matrix);
             }
         }
     }

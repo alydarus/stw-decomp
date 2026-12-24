@@ -43,8 +43,8 @@ void TalosKind::Draw() {
     if (character && character->flags233.b5) {
         Bind(texture[0].ref);
         CharacterLighting_Apply(&(*(Lighting *)&character->highlights), 0);
-        fn_8020a9b8(&mesh[0], ((void *)character->anim.bone_matrices), 1, 0);
+        fn_8020a9b8(&mesh[0], character->anim.bone_matrices, 1, 0);
         Bind(texture[1].ref);
-        fn_8020a9b8(&mesh[1], ((void *)character->anim.bone_matrices), 1, 0);
+        fn_8020a9b8(&mesh[1], character->anim.bone_matrices, 1, 0);
     }
 }

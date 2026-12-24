@@ -30,8 +30,8 @@ void fn_800a040c(struct Health *health, void *b) {
             s8 i_;
             s8 st_;
             s32 k_;
-            fn_8012aa40(((void *)m->navigator), b);
-            fn_80135cc4(((void *)m->steering), b);
+            fn_8012aa40(m->navigator, b);
+            fn_80135cc4(m->steering, b);
             r_ = &(*(struct Ring *)&m->ring);
             RING_POST((char *)m, 0x40000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
             *(u8 *)s = 0;

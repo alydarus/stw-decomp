@@ -24,7 +24,7 @@ static inline u8 kind(Character *o) {
 }
 u8 Character_IsBystanderNear(Character *o, Character *t) {
     float dx, dz;
-    if (((void *)o->combat_mgr) == 0) return 0;
+    if (o->combat_mgr == 0) return 0;
     dz = o->pos.z - t->pos.z;
     dx = o->pos.x - t->pos.x;
     if (kind(o) || !hostile_to(o, sda_m7708)) {

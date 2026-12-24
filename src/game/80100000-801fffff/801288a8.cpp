@@ -30,7 +30,7 @@ extern "C" void fn_801288a8(T *t) {
             dz = e->pos.z - m->pos.z;
             dx = e->pos.x - m->pos.x;
             if (e == sda_m7708 || e->combat_mgr == 0) {
-                fn_80125968(t, e, 1, ((float *)m->enemy_dist2.items)[i]);
+                fn_80125968(t, e, 1, m->enemy_dist2.items[i]);
                 return;
             }
             if (e != t->target && dx * dx + dz * dz <= 25.0f) {
@@ -47,7 +47,7 @@ extern "C" void fn_801288a8(T *t) {
                     own = s->target;
                 }
                 if (own == t->named_target && e->combat_mgr->melee_flag == 1 && fn_8012b0ac(t, e, 144.0f)) {
-                    fn_80125968(t, e, 1, ((float *)t->named_target->enemy_dist2.items)[i]);
+                    fn_80125968(t, e, 1, t->named_target->enemy_dist2.items[i]);
                     return;
                 }
             }
@@ -60,7 +60,7 @@ extern "C" void fn_801288a8(T *t) {
         dz = e->pos.z - m->pos.z;
         dx = e->pos.x - m->pos.x;
         if (e != t->target && dx * dx + dz * dz <= 64.0f && !attacker_in_front_of(m, e, 0.0f) && fn_8012b0ac(t, e, 144.0f)) {
-            fn_80125968(t, e, 1, ((float *)t->named_target->enemy_dist2.items)[j]);
+            fn_80125968(t, e, 1, t->named_target->enemy_dist2.items[j]);
             return;
         }
         for (k = n - 1; k >= 0; k--) {
@@ -70,7 +70,7 @@ extern "C" void fn_801288a8(T *t) {
             dz2 = e->pos.z - m2->pos.z;
             dx2 = e->pos.x - m2->pos.x;
             if (e != t->target && dx2 * dx2 + dz2 * dz2 <= 64.0f && fn_8012b0ac(t, e, 144.0f)) {
-                fn_80125968(t, e, 1, ((float *)t->named_target->enemy_dist2.items)[k]);
+                fn_80125968(t, e, 1, t->named_target->enemy_dist2.items[k]);
                 return;
             }
         }

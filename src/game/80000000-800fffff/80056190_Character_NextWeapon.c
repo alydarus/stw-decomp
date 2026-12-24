@@ -17,7 +17,7 @@ void Character_NextWeapon(Character *o) {
     while (!found) {
         k++;
         if (k >= 4) k = 0;
-        if (PlayerProgress_HasWeapon(((void *)o->progress), k)) {
+        if (PlayerProgress_HasWeapon(o->progress, k)) {
             kk = k;
             found = 1;
             SetSkeleton__13ActorAnimViewFP8Skeleton(&o->anim, ((void **)o->weapon_anims)[(u8)kk]);

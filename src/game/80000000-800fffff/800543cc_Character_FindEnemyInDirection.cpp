@@ -102,7 +102,7 @@ Character *Character_FindEnemyInDirection(Character *o, V3 *dir, u8 skip, Charac
     if (found)
       continue;
     V4 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
-    w = *(float *)((char *)((float *)o->enemy_dist2.items) + off);
+    w = *(float *)((char *)o->enemy_dist2.items + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;

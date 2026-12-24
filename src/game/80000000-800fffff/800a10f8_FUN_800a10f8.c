@@ -10,6 +10,6 @@ void fn_800a10f8(struct Health *health)
 {
     struct CombatManager *manager = health->owner->combat_mgr;
     if (manager && manager->active) {
-        fn_80127174(((void *)manager->navigator));
+        fn_80127174(manager->navigator);
     }
 }

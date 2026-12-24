@@ -44,7 +44,7 @@ Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, in
     if (chk && e->flags234.b1)
       continue;
     V4 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
-    w = *(float *)((char *)((float *)o->enemy_dist2.items) + off);
+    w = *(float *)((char *)o->enemy_dist2.items + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;
@@ -97,7 +97,7 @@ Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, in
       res = e;
     }
   }
-  *out = GridElement_find_attackable(((void *)o->link.cell), o, best, r, dir, xa, &loc);
+  *out = GridElement_find_attackable(o->link.cell, o, best, r, dir, xa, &loc);
   if (*out != 0)
     res = 0;
   return res;

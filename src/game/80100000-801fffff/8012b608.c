@@ -21,7 +21,7 @@ static inline void pick(T *t) {
 }
 static inline u8 busy(Character *p) {
     u8 k = 0;
-    if (((void *)p->ladder) && !p->flags56c.b2) k = 1;
+    if (p->ladder && !p->flags56c.b2) k = 1;
     return k;
 }
 

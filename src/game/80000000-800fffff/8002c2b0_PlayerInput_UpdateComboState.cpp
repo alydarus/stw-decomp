@@ -56,5 +56,5 @@ extern "C" void PlayerInput_UpdateComboState(PlayerInput *in) {
     } else {
         in->state = STATE_NO_PAD;
     }
-    if (Pad_BowTriggerHeld(*(*in->pad)->map) && PowerState_is_meter_over_threshold(((void *)in->owner->power))) in->state = STATE_NO_PAD;
+    if (Pad_BowTriggerHeld(*(*in->pad)->map) && PowerState_is_meter_over_threshold(in->owner->power)) in->state = STATE_NO_PAD;
 }

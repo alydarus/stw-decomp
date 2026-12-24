@@ -66,7 +66,7 @@ extern "C" Character *Character_FindLockTarget(Character *o, V3 *dir, f32 r) {
         if (e->flags234.b1) continue;
         {
             V3 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
-            f32 w = *(f32 *)((char *)((float *)o->enemy_dist2.items) + i * 4);
+            f32 w = *(f32 *)((char *)o->enemy_dist2.items + i * 4);
             d.Scale(1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z));
             w = w - r2 * (d.x * dir->x + d.z * dir->z);
             CombatManager *a;
