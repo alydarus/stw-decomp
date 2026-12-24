@@ -6,7 +6,7 @@ typedef struct S8022aed8 {
     char p98[0x4];
     s32 x9c;
 } S8022aed8;
-void fn_8022aed8__3ObjFP3Entf(S8022aed8 *arg0, s32 arg1, f32 farg0) {
+void fn_8022aed8__3ObjFP9Characterf(S8022aed8 *arg0, s32 arg1, f32 farg0) {
     arg0->x94 = farg0;
     arg0->x9c = arg1;
 }

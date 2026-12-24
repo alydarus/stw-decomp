@@ -22,7 +22,7 @@ extern "C" {
 u8 GridElement_ClipSegmentToWall(World *, const V4 *, V4 *, V4 *, V4 *, f32, f32);
 u8 GridElement_ProbeWall(World *, const V4 *, V4 *, V4 *, u8 *, u8 *, V4 *, f32, f32);
 u8 HullSet_ContainsPoint(World *, V4 *, int, f32);
-void fn_80022b5c(ActivitySlot *, const V4 *);
+void Activities_StartStandAirborne(ActivitySlot *, const V4 *);
 }
 extern "C" u8 GridElement_ClipMoveToHulls(World *w, f32 h, Character *f, const V4 *at, V4 *pos, V4 *out) {
     u8 got;
@@ -60,7 +60,7 @@ extern "C" u8 GridElement_ClipMoveToHulls(World *w, f32 h, Character *f, const V
                 m->data.flags.half.f1 = 1;
                 m->data.flags.half.f4 = 1;
                 m->data.flags.half.f11 = 1;
-                fn_80022b5c(m, at);
+                Activities_StartStandAirborne(m, at);
             }
             if (!got) {
                 got = 1;

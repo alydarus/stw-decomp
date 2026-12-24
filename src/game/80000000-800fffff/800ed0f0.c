@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 extern u8 Path_Update(char *, int *, float);
-extern void fn_80022b5c(Bits8 *, int);
+extern void Activities_StartStandAirborne(Bits8 *, int);
 extern void Character_UpdateOrStartMove(Character *, int, int *, int, float);
 extern void Path_SetGoal(char *, int, int);
 extern void Character_ClearStuckTimers(Character *);
@@ -29,7 +29,7 @@ int fn_800ed0f0(void *self, Character *e, int a, int b, float f) {
             g = 0.10000000149011612f;
         }
         if (chk(e) && !e->flags233.b5 && e->activity.data.flags.half.f1) {
-            fn_80022b5c(&e->activity.data.flags.byte.hi, a);
+            Activities_StartStandAirborne(&e->activity.data.flags.byte.hi, a);
             res = 2;
         } else {
             Character_UpdateOrStartMove(e, h, t, b, g);

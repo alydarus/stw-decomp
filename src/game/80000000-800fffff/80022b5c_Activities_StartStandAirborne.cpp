@@ -10,7 +10,7 @@ struct Actca_StandAirborne : Activity {
     Actca_StandAirborne(Character *, const Vec4 *);
     virtual ~Actca_StandAirborne();
 };
-extern "C" void fn_80022b5c(ActivitySlot *slot, const Vec4 *a) {
+extern "C" void Activities_StartStandAirborne(ActivitySlot *slot, const Vec4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Actca_StandAirborne(slot->character, a);
 }

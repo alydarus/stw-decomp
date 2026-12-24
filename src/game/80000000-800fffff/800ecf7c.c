@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 typedef struct { float v[6]; } B;
 extern u8 Path_Update(void *, B *, float);
-extern void fn_80022b5c(void *, int);
+extern void Activities_StartStandAirborne(void *, int);
 extern void Character_UpdateOrStartMove(Character *, int, B *, int, float);
 extern void Character_ClearStuckTimers(Character *);
 extern void Path_SetGoal(void *, int, int);
@@ -29,7 +29,7 @@ int fn_800ecf7c(int a, Character *e, int b, int c, float f) {
                 g = 0.1f;
             }
             if (chk(e) && !e->flags233.b5 && e->activity.data.flags.half.f1) {
-                fn_80022b5c(&e->activity.data.flags.byte.hi, b);
+                Activities_StartStandAirborne(&e->activity.data.flags.byte.hi, b);
                 r = 2;
             } else {
                 Character_UpdateOrStartMove(e, k, &buf, c, g);
