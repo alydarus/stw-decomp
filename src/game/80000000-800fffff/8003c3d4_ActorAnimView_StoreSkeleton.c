@@ -2,11 +2,8 @@
 /* The caller 800441f8 passes Character +0xe0, so +0xa8 is Character +0x188, the skeleton of character_generated.h.
    ActorAnimView: anim_player.h. */
 #include "match/ctx.h"
+#include "include/shared/anim_player.h"
 struct Skeleton;
-typedef struct {
-    char p0[0xa8];
-    struct Skeleton *skeleton;
-} ActorAnimView;
-void ActorAnimView_StoreSkeleton(ActorAnimView *v, struct Skeleton *skeleton) {
+void ActorAnimView_StoreSkeleton(AnimPlayer *v, struct Skeleton *skeleton) {
     v->skeleton = skeleton;
 }

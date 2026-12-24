@@ -56,3 +56,7 @@ void fn_801257d0(O *o) {
         m->script_override = 0;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Mgr, AT(Mgr, ring, Shared_CombatManager, ring) && AT(Mgr, script_override, Shared_CombatManager, script_override));

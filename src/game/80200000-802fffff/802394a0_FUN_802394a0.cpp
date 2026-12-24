@@ -1,6 +1,7 @@
 /* 802394a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func IsAny__13MotionCheckerFi */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 /* the numbers are motion ids, as at Character + 0x1ac (0x80239198, 0x802391e8) */
@@ -16,7 +17,8 @@ static inline bool IsGroup286(int id) {
     if (id == 286 || id == 287) return true;
     return false;
 }
-struct MotionChecker {
+/* functions of this file on the shared ActivityData */
+struct MotionChecker : ActivityData {
     bool IsEither(int id) {     /* 0x80239420 */
         if (IsGroup292(id) || IsGroup288(id)) return true;
         return false;

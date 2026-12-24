@@ -11,3 +11,7 @@ struct Tactics : Health {
     void ResetAttackInterval();
 };
 void Tactics::ResetAttackInterval() { retaliate_level = stats->attack_interval_time; }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Tactics, sizeof(Tactics) == sizeof(Shared_Health));

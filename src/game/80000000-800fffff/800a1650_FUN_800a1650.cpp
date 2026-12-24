@@ -32,3 +32,7 @@ void Crowd::SetLimit() {
         if (melee_limit > member_count) melee_limit = member_count;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Crowd, sizeof(Crowd) == sizeof(Shared_Health));

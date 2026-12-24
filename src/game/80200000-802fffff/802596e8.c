@@ -1,7 +1,8 @@
 /* 802596e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802596e8 */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 /* two lists of keys with a "used" byte each; marks the first unused entry that holds `key` */
-typedef struct { char pad0[0x20]; u8 usedA[6]; u8 usedB[6]; int *keysA; int *keysB; s8 countA, countB; } O;
+typedef struct { ActivityData base; char p10[0x20 - 0x10]; u8 usedA[6]; u8 usedB[6]; int *keysA; int *keysB; s8 countA, countB; } O;
 int fn_802596e8(O *o, int key) {
     s8 i;
     s8 n = o->countA;

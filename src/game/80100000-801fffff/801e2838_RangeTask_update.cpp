@@ -182,3 +182,14 @@ extern "C" void RangeTask_update(O_801e2838 *o)
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Note, AT(Note, from, Shared_MsgSlot, arg.sender) && AT(Note, range2, Shared_MsgSlot, arg2.range2) && AT(Note, is_free, Shared_MsgSlot, is_free) &&
+    AT(Note, flag, Shared_MsgSlot, flag) && AT(Note, type, Shared_MsgSlot, type) && AT(Note, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(Note) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(NoteRing, AT(NoteRing, note, Shared_MsgRing, slot) && AT(NoteRing, posted, Shared_MsgRing, posted_types) && AT(NoteRing, live, Shared_MsgRing, live) &&
+    AT(NoteRing, write, Shared_MsgRing, write) && sizeof(NoteRing) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(CombatManager, AT(CombatManager, on, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring));
+SAME_LAYOUT(Character, AT(Character, team, Shared_Character, alliance_group) && AT(Character, health, Shared_Character, health) && AT(Character, mgr, Shared_Character, combat_mgr) &&
+    sizeof(Character) == sizeof(Shared_Character));

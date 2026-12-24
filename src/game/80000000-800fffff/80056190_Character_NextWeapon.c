@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 extern u8 PlayerProgress_HasWeapon(void *, u8);
-extern void SetSkeleton__13ActorAnimViewFP4Anim(void *, void *);
+extern void SetSkeleton__13ActorAnimViewFP8Skeleton(void *, void *);
 void Character_NextWeapon(Character *o) {
     int kk;
     s8 k;
@@ -20,7 +20,7 @@ void Character_NextWeapon(Character *o) {
         if (PlayerProgress_HasWeapon(((void *)o->progress), k)) {
             kk = k;
             found = 1;
-            SetSkeleton__13ActorAnimViewFP4Anim(&o->anim, ((void **)o->weapon_anims)[(u8)kk]);
+            SetSkeleton__13ActorAnimViewFP8Skeleton(&o->anim, ((void **)o->weapon_anims)[(u8)kk]);
             o->weapon_kind = kk;
             if (kk == 1) {
                 o->second_volume_index = 1;

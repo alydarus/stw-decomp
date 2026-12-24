@@ -1,6 +1,7 @@
-/* 800aba84 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__11MatrixBlockFP8Skeleton */
+/* 800aba84 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__11MatrixBlockFP10AnimPlayer */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/anim_player.h"
 
 typedef unsigned short u16;
 typedef float f32;
@@ -18,24 +19,22 @@ extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern "C" void fn_80268d78(void *);
 inline void operator delete[](void *p) { fn_80268d78(p); }
-struct Row { f32 x, y, z, w; };
-struct Bones { int x0; int count; };
-struct Skeleton { char p0[0xa8]; Bones *bones; };
+struct Skeleton { int x0; int count; };
 /* two sets of matrix rows in one block */
 struct MatrixBlock {
-    Row *rows, *rows2;
+    V4 *rows, *rows2;
     int x8;
     u16 count;    /* rows in one set */
     u16 xe;
     int x10;
     u16 slot;
-    void Allocate(Skeleton *s);
+    void Allocate(AnimPlayer *s);
 };
-void MatrixBlock::Allocate(Skeleton *s) {
-    if (count != ((s->bones->count * 4 + 63) & ~63)) {
+void MatrixBlock::Allocate(AnimPlayer *s) {
+    if (count != ((((Skeleton *)s->skeleton)->count * 4 + 63) & ~63)) {
         if (rows) delete[] rows;
-        count = (s->bones->count * 4 + 63) & ~63;
-        rows = new (D_8031C020, "gc_skeleton.cpp", 204, 64) Row[count * 2];
+        count = (((Skeleton *)s->skeleton)->count * 4 + 63) & ~63;
+        rows = new (D_8031C020, "gc_skeleton.cpp", 204, 64) V4[count * 2];
         rows2 = rows + count;
     }
 }

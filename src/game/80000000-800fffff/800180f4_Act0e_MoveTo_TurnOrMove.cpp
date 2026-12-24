@@ -114,3 +114,10 @@ void Act0e_MoveTo::TurnOrMove(float dt)
         play_loop(o, next, 1.0f);
     stuck = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Tm, AT(Tm, clips, Shared_AnimPlayer, skeleton) && AT(Tm, frame, Shared_AnimPlayer, frame) && AT(Tm, time, Shared_AnimPlayer, time) &&
+    AT(Tm, rate, Shared_AnimPlayer, speed) && AT(Tm, loop_start, Shared_AnimPlayer, loop_start) && AT(Tm, loop_len, Shared_AnimPlayer, loop_length) &&
+    AT(Tm, loop_end, Shared_AnimPlayer, loop_end_frame) && AT(Tm, anim, Shared_AnimPlayer, clip_id) && AT(Tm, ab, Shared_AnimPlayer, flags));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

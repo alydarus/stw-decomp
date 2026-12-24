@@ -1,14 +1,14 @@
 /* CombatManager_DeleteModules @ 800e5550 EXACT GC/2.7 -O4,s -str pool (hand, smA.py) */
 //CPP
-struct X { virtual ~X(); char p[0x14 - 4]; void (*cb)(X *); };
-struct O { char p[0xe0]; X *a[7]; };
-extern "C" void CombatManager_DeleteModules(O *o) {
+#include "include/shared/combat_manager.h"
+struct CombatModule { virtual ~CombatModule(); char p[0x14 - 4]; void (*cb)(CombatModule *); };
+extern "C" void CombatManager_DeleteModules(CombatManager *o) {
     int i;
     for (i = 0; i < 7; i++) {
-        if (o->a[i]) {
-            if (o->a[i]->cb) o->a[i]->cb(o->a[i]);
-            delete o->a[i];
+        if (o->modules[i]) {
+            if (o->modules[i]->cb) o->modules[i]->cb(o->modules[i]);
+            delete o->modules[i];
         }
     }
-    for (i = 0; i < 7; i++) o->a[i] = 0;
+    for (i = 0; i < 7; i++) o->modules[i] = 0;
 }

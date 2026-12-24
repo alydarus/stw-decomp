@@ -63,3 +63,11 @@ extern "C" void MatrixBlock_UpdateStream(Stream *s, Timer *t) {
     }
     s->frames = s->buffer[next] - s->first[next] * bones * 16;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Stream, AT(Stream, buffer, Shared_AnimPlayer, rows) && AT(Stream, frames, Shared_AnimPlayer, frames) && AT(Stream, source, Shared_AnimPlayer, source) &&
+    AT(Stream, ready, Shared_AnimPlayer, ready) && AT(Stream, stride, Shared_AnimPlayer, stride) && AT(Stream, count, Shared_AnimPlayer, capacity) &&
+    AT(Stream, first, Shared_AnimPlayer, first) && AT(Stream, task, Shared_AnimPlayer, request));
+SAME_LAYOUT(Timer, AT(Timer, anim, Shared_AnimPlayer, skeleton) && AT(Timer, frame, Shared_AnimPlayer, frame) && AT(Timer, loopFrame, Shared_AnimPlayer, loop_end_frame) &&
+    AT(Timer, state, Shared_AnimPlayer, clip_id) && AFTER(Timer, state, Shared_AnimPlayer, flags));

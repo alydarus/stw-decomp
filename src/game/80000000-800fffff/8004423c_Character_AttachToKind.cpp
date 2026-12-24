@@ -1,7 +1,7 @@
 /* Character_AttachToKind @ 8004423c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
  * Written from the binary. Starts an activity on a character: registers it when the target height is above the
  * limit at 0x80358f58 + 0x4b0, stores the animation table (+0x1c0) and plays its entries 0..count on the animation
- * player (+0xe0, Tm::set / Tm::setX, catalogue SetSkeleton__13ActorAnimViewFP4Anim 8003c23c and SetScale__13ActorAnimViewFf 8003bb6c), then sets the
+ * player (+0xe0, Tm::set / Tm::setX, catalogue SetSkeleton__13ActorAnimViewFP8Skeleton 8003c23c and SetScale__13ActorAnimViewFf 8003bb6c), then sets the
  * speed (+0x54), the type (+0xc4), the flag cleared for the hydra types and Ladon's fixed 8.0, and the derived
  * values at +0xa8..+0xb0 and +0x5a0.
  * The hydra test is the six equality tests of the Xbox build in its order (0xa55a0..0xa55c4: 1, 0x43, 0x45, 0x44,

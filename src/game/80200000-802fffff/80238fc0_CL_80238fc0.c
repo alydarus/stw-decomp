@@ -1,7 +1,8 @@
 /* CL_80238fc0 @ 80238fc0  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef struct S80238fc0 {
-    char p0[0x40];
+    ActivityData base; char p10[0x40 - 0x10];
     int x40;
 } S80238fc0;
 int fn_80238fc0(S80238fc0 *p) {

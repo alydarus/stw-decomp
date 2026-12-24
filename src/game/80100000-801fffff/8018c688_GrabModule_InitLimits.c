@@ -1,11 +1,8 @@
 /* GrabModule_InitLimits @ 8018c688  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC w6_types.h gives manager +0x100. 8018c7e4 gates the two range tests and counts edges, 8018d0d0 and 8018cee0 use the limits, 8018da04 counts grabs and 8018d5b4 counts type 4 notes. */
 #include "match/ctx.h"
+#include "include/shared/combat_manager.h"
 
-typedef struct {
-    char p0[0x100];
-    int charClass;
-} CombatManager;
 
 typedef struct {
     char p0[0x28];
@@ -35,7 +32,7 @@ void GrabModule_InitLimits(Grab *grab) {
     grab->victim = 0;
     grab->timer = -1.0f;
 
-    switch (grab->manager->charClass) {
+    switch (grab->manager->char_class) {
     case 47:
         grab->grabLimit = 1;
         grab->edgeLimit = 2;

@@ -8,9 +8,9 @@
 
 typedef unsigned char u8;
 struct Anim;
-extern "C" void SetSkeleton__13ActorAnimViewFP4Anim(AnimPlayer *, Anim *);
+extern "C" void SetSkeleton__13ActorAnimViewFP8Skeleton(AnimPlayer *, Anim *);
 extern "C" void Character_SetWeapon(Character *c, int weapon) {
-    SetSkeleton__13ActorAnimViewFP4Anim(&c->anim, ((Anim **)c->weapon_anims)[(u8)weapon]);
+    SetSkeleton__13ActorAnimViewFP8Skeleton(&c->anim, ((Anim **)c->weapon_anims)[(u8)weapon]);
     c->weapon_kind = weapon;
     if (weapon == 1) c->second_volume_index = 1;
     else if (weapon == 2) c->second_volume_index = 2;

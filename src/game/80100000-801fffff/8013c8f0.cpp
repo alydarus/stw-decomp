@@ -3,18 +3,10 @@
    GC 8013d894 sets state at +0xa8. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/combat_manager.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct CombatManager {
-    char p0[0xd0];
-    u32 posted_types;
-    u32 pump_mask;
-    char pd8[5];
-    u8 ring_live;
-    char pde[0x118 - 0xde];
-    float frame_time;
-};
 
 struct O {
     virtual void s0(); virtual void s1(); virtual u8 ready(); virtual void *pick(); virtual u8 alive();
@@ -37,8 +29,8 @@ extern "C" void fn_8013caa8(O *);
 extern "C" void fn_80136abc(O *);
 extern "C" void fn_8013d894(O *, int);
 static inline signed char key(CombatManager *p, u32 mask) {
-    p->pump_mask = mask;
-    return (p->posted_types & mask) ? p->ring_live : 0;
+    p->ring.pump_mask = mask;
+    return (p->ring.posted_types & mask) ? p->ring.live : 0;
 }
 void O::upd() {
     if (key(manager, 4)) fn_8013caa8(this);

@@ -134,3 +134,11 @@ extern "C" void fn_801413c0(Watch *w)
     w->mgr->set_melee_flag(1, 0);
     w->foe->health.enlist(w->self);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Stats, AT(Stats, battle_priority, Shared_BattleStats, battle_priority));
+SAME_LAYOUT(Link, AT(Link, who, Shared_AttackGroup, leader) && AFTER(Link, p4, Shared_AttackGroup, flags) && sizeof(Link) == sizeof(Shared_AttackGroup));
+SAME_LAYOUT(HealthView, AT(HealthView, stats, Shared_Health, stats) && AT(HealthView, x43, Shared_Health, melee_limit) && AT(HealthView, entries, Shared_Health, melee) &&
+    AT(HealthView, link, Shared_Health, groups) && AT(HealthView, count, Shared_Health, token_count));
+SAME_LAYOUT(Fighter, AT(Fighter, health, Shared_Character, health) && AT(Fighter, mgr, Shared_Character, combat_mgr));

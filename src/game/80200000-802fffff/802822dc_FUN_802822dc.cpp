@@ -19,3 +19,8 @@ struct Activity_8033FAD4 : CombatActivity {    /* vtable 0x8033FAD4, powerdust.c
     virtual ~Activity_8033FAD4();
 };
 Activity_8033FAD4::~Activity_8033FAD4() {}
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, owner, Shared_ActivityData, owner) &&
+    AT(Activity, id, Shared_ActivityData, id));

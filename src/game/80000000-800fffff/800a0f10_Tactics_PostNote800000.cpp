@@ -157,3 +157,15 @@ extern "C" void Tactics_PostNote800000(Health *h)
             c->combat_mgr->post(h->owner, 1);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Note, AT(Note, from, Shared_MsgSlot, arg.sender) && AT(Note, value, Shared_MsgSlot, arg2.kind) && AT(Note, is_free, Shared_MsgSlot, is_free) &&
+    AT(Note, flag, Shared_MsgSlot, flag) && AT(Note, type, Shared_MsgSlot, type) && AT(Note, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(Note) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(NoteRing, AT(NoteRing, note, Shared_MsgRing, slot) && AT(NoteRing, posted, Shared_MsgRing, posted_types) && AT(NoteRing, live, Shared_MsgRing, live) &&
+    AT(NoteRing, write, Shared_MsgRing, write) && sizeof(NoteRing) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring));
+SAME_LAYOUT(Character, AT(Character, next, Shared_Character, health.group_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr));
+SAME_LAYOUT(List, AT(List, first, Shared_AttackGroup, leader) && sizeof(List) == sizeof(Shared_AttackGroup));
+SAME_LAYOUT(Health, AT(Health, owner, Shared_Health, owner) && AT(Health, lists, Shared_Health, groups));

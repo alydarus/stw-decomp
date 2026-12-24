@@ -40,3 +40,7 @@ struct Mid_8033fa98 : Activity {
 };
 
 extern "C" Mid_8033fa98 *fn_80285890(Mid_8033fa98 *p) { p->Mid_8033fa98::~Mid_8033fa98(); return p; }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(O, AT(O, power, Shared_Character, power) && AFTER(O, padc4, Shared_Character, flags236) && AFTER(O, pad237, Shared_Character, flags5d0));

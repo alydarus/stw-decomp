@@ -200,3 +200,15 @@ extern "C" void fn_8012a804(Navigator *n, int payload, Character *target)
     n->attack = ANIM_ID_COUNT;
     Navigator_set_flag3c(n, 0);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(MsgSlot, AT(MsgSlot, payload, Shared_MsgSlot, arg.value) && AT(MsgSlot, byte4, Shared_MsgSlot, arg2.kind) && AT(MsgSlot, is_free, Shared_MsgSlot, is_free) &&
+    AT(MsgSlot, flag, Shared_MsgSlot, flag) && AT(MsgSlot, type, Shared_MsgSlot, type) && AT(MsgSlot, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(MsgSlot) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(MsgRing, AT(MsgRing, slot, Shared_MsgRing, slot) && AT(MsgRing, posted, Shared_MsgRing, posted_types) && AT(MsgRing, live, Shared_MsgRing, live) &&
+    AT(MsgRing, write, Shared_MsgRing, write) && sizeof(MsgRing) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(CombatManager, AT(CombatManager, ring, Shared_CombatManager, ring));
+SAME_LAYOUT(BattleStats, AT(BattleStats, min_impact_time_diff, Shared_BattleStats, min_impact_time_diff) && AFTER(BattleStats, p1c, Shared_BattleStats, flags77));
+SAME_LAYOUT(Character, AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, activity, Shared_Character, activity) && AT(Character, stats, Shared_Character, health.stats) &&
+    AT(Character, float328, Shared_Character, health.impact_eta));

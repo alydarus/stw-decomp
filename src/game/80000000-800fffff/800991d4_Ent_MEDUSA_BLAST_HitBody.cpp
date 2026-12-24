@@ -268,3 +268,17 @@ extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Body *b, int mode, f32 range, f
             tell(h, b);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Msg, AT(Msg, from, Shared_MsgSlot, arg.sender) && AT(Msg, kind, Shared_MsgSlot, arg2.kind) && AT(Msg, isfree, Shared_MsgSlot, is_free) &&
+    AT(Msg, flag, Shared_MsgSlot, flag) && AT(Msg, type, Shared_MsgSlot, type) && AT(Msg, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(Msg) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(MsgRing, AT(MsgRing, slot, Shared_MsgRing, slot) && AT(MsgRing, pending, Shared_MsgRing, posted_types) && AT(MsgRing, live, Shared_MsgRing, live) &&
+    AT(MsgRing, write, Shared_MsgRing, write) && sizeof(MsgRing) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(Brain, AT(Brain, on, Shared_CombatManager, active) && AT(Brain, ring, Shared_CombatManager, ring) && AT(Brain, body, Shared_CombatManager, owner) &&
+    AT(Brain, x104, Shared_CombatManager, navigator) && AT(Brain, x108, Shared_CombatManager, steering));
+SAME_LAYOUT(React, AT(React, b1, Shared_ActivitySlot, data.flags.byte.lo) && AT(React, state, Shared_ActivitySlot, data.id) && sizeof(React) == sizeof(Shared_ActivitySlot));
+SAME_LAYOUT(Body, AT(Body, kind, Shared_Character, char_type) && AT(Body, f234, Shared_Character, flags234) && AT(Body, f23a, Shared_Character, flags23a) &&
+    AT(Body, react, Shared_Character, activity) && AT(Body, f30c, Shared_Character, state30c) && AT(Body, mode34c, Shared_Character, health.mode) &&
+    AT(Body, brain, Shared_Character, combat_mgr) && AT(Body, f5d0, Shared_Character, flags5d0));

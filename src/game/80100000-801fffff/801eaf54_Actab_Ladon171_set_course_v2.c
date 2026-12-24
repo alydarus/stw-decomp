@@ -1,9 +1,10 @@
 /* Actab_Ladon171_set_course_v2 @ 801eaf54  EXACT GC/2.7 -O4,s -relax_pointers -str pool (arity_trim:trim18:4) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+#include "include/shared/character.h"
 /* sets four mode bits of the byte at +0x28, then hands on to Actab_Ladon171_set_course (twin: 801eaefc / 801eaf54) */
 typedef struct Obj801eaf54 {
-    u8 x0[0x28];
+    ActivityData base; char p10[0x28 - 0x10];
     u8 bit7 : 1;
     u8 bit6 : 1;
     u8 bit5 : 1;
