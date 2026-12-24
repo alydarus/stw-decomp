@@ -45,7 +45,7 @@ struct Array {
 
 struct Parser {
     char p0[0x14];
-    Array x14;
+    Array textures;
 };
 
 extern char D_8031baa8[];
@@ -65,22 +65,22 @@ static inline char *alloc_8009c72c(u32 size) {
 
 extern "C" char *Parser_AddTexture(Parser *p, char *name) {
     u32 i;
-    for (i = 0; i < p->x14.count; i++) {
-        if (stricmp(p->x14.data[i].name, name) == 0) return 0;
+    for (i = 0; i < p->textures.count; i++) {
+        if (stricmp(p->textures.data[i].name, name) == 0) return 0;
     }
     char *copy = alloc_8009c72c(strlen(name) + 1);
     strcpy(copy, name);
     Array tmp;
-    Allocate__10EntryArrayFUiPCc(&tmp, p->x14.count + 1, 0);
-    for (i = 0; i < p->x14.count; i++) tmp.data[i] = p->x14.data[i];
+    Allocate__10EntryArrayFUiPCc(&tmp, p->textures.count + 1, 0);
+    for (i = 0; i < p->textures.count; i++) tmp.data[i] = p->textures.data[i];
     S rec;
     Parser_ReadTextureInfo(p, copy, &rec);
     SpriteSheet_Init(&tmp.data[i], &rec);
     Entry *e = &tmp.data[i];
     e->name = copy;
-    Clear__10EntryArrayFv(&p->x14);
-    Allocate__10EntryArrayFUiPCc(&p->x14, tmp.count, 0);
-    for (u32 j = 0; j < tmp.count; j++) p->x14.data[j] = tmp.data[j];
+    Clear__10EntryArrayFv(&p->textures);
+    Allocate__10EntryArrayFUiPCc(&p->textures, tmp.count, 0);
+    for (u32 j = 0; j < tmp.count; j++) p->textures.data[j] = tmp.data[j];
     Clear__10EntryArrayFv(&tmp);
     // The GC repeats the release at scope exit, after the first call clears both words.
     Clear__10EntryArrayFv(&tmp);

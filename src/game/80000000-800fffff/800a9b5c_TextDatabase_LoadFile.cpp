@@ -1,4 +1,5 @@
 /* 800a9b5c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TextDatabase_LoadFile */
+/* Field names: keys, texts: 800a9e0c copies the [ ] parts of the file to keys and the { } parts to texts, count of each; file_name, file_text: 800a9b5c */
 //CPP
 #include "match/ctx.h"
 
@@ -36,7 +37,7 @@ struct PackedFile {
     }
 };
 typedef struct T { int a; } T;
-struct O { int x0; int x4; char *x8; char *xc; int x10, x14; void *x18; int x1c, x20; };
+struct O { int language; int x4; char *x8; char *file_name; int key_text, keys; void *file_text; int text_text, texts; };
 extern char D_8031bc78[];
 extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
 extern "C" char *c_str__10UNI_STRINGFv(T *);
@@ -79,8 +80,8 @@ extern "C" void TextDatabase_LoadFile(O *o, char *name) {
     u8 ok;
     u32 n;
     char *buf;
-    o->xc = Alloc(strlen(name) + 1);
-    strcpy(o->xc, name);
+    o->file_name = Alloc(strlen(name) + 1);
+    strcpy(o->file_name, name);
     PackedFile f;
     __ct__10UNI_STRINGFPCc(&tmp, name);
     ok = f.Open(c_str__10UNI_STRINGFv(&tmp));
@@ -93,7 +94,7 @@ extern "C" void TextDatabase_LoadFile(O *o, char *name) {
         buf[n + 1] = 0;
         Close__10PackedFileFv(&f);
     }
-    o->x18 = Convert__12TextDatabaseFPUsii(o, buf, n + 2, o->x0);
+    o->file_text = Convert__12TextDatabaseFPUsii(o, buf, n + 2, o->language);
     Memory_Free(buf);
-    TextDatabase_ParseEntries(o, o->x18);
+    TextDatabase_ParseEntries(o, o->file_text);
 }
