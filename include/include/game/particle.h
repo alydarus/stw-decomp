@@ -15,7 +15,7 @@ typedef union Word { u32 u; f32 f; } Word;
 typedef struct { V3 p; Word w; } Slot;
 typedef struct { u8 bytes[4]; } UVRect;
 typedef struct { UVRect m[16]; } Rects16;
-typedef struct { Slot pos[16]; Rects16 x100; u8 col[16][4]; } PBuf;
+typedef struct { Slot pos[16]; Rects16 uv; u8 col[16][4]; } PBuf;
 typedef struct { PBuf *buf; u16 x4; u16 idx; } Handle;
 
 static inline void v3_set(V3 *r, f32 x, f32 y, f32 z)

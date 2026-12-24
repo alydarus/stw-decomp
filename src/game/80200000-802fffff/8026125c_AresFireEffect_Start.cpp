@@ -17,9 +17,9 @@ void AresFireEffect_Start(Ent *e, const V3 *at, int k, void *x);
 
 static inline void clear_counts(Ent *e)
 {
-    e->xc = 0;
-    e->xa = 0;
-    e->x8 = 0;
+    e->frames = 0;
+    e->next_flame = 0;
+    e->next_smoke = 0;
 }
 
 void AresFireEffect_Start(Ent *e, const V3 *at, int k, void *x)
@@ -29,10 +29,10 @@ void AresFireEffect_Start(Ent *e, const V3 *at, int k, void *x)
     px = at->x;
     py = at->y;
     pz = at->z;
-    e->xe = 0;
-    e->xc = 0;
-    e->x0 = x;
-    e->xd0 = D_8033e1d8[k];
+    e->start_frames = 0;
+    e->frames = 0;
+    e->source = x;
+    e->styles = D_8033e1d8[k];
     e->pos.x = px;
     e->pos.y = py;
     e->pos.z = pz;
