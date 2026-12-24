@@ -8,8 +8,8 @@ extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 extern C *Memory_Alloc(int, void *, char *, int, int);
 extern C *__ct__21Ent_INFOTEXT_LABELLEDFv(C *);
 extern int EntityManager_find_text_database(X *, int);
-extern int TextManager_FindText(void *, char *, int);
-extern void Ent_INFOTEXT_LABELLED_init(C *, int, int, char *, int);
+extern char *TextManager_FindText(void *, char *, int);
+extern void Ent_INFOTEXT_LABELLED_init(C *, char *text, int, char *, int);
 static inline int eq(char *p, char *t) {
     while (*p && *p == *t) {
         p++;
@@ -21,13 +21,14 @@ C *EntLoad_INFOTEXT_LABELLED(X *o, Q **pa) {
     C *c;
     char *name;
     Q *a = *pa;
-    int r;
+    int database;
+    char *text;
     c = Memory_Alloc(0x38, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (c) c = __ct__21Ent_INFOTEXT_LABELLEDFv(c);
     a->x1c = 0;
-    r = EntityManager_find_text_database(o, a->x3c);
+    database = EntityManager_find_text_database(o, a->x3c);
     name = o->x3c + a->x44;
-    r = TextManager_FindText(D_80361bf8, name, r);
-    Ent_INFOTEXT_LABELLED_init(c, r, a->x4c, name, eq(name, D_8030daf8 + 0x222));
+    text = TextManager_FindText(D_80361bf8, name, database);
+    Ent_INFOTEXT_LABELLED_init(c, text, a->x4c, name, eq(name, D_8030daf8 + 0x222));
     return c;
 }

@@ -26,10 +26,10 @@ struct Thing {
 };
 struct Ent_ARROW_TRAP;
 extern "C" {
-void Arrows_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Character *, int kind, int, int, f32);
-void *ProjectileEmitter_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Character *, int kind, int, int, f32);
-void Arrows_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *, int, int, f32);
-void *ProjectileEmitter_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *, int, int, f32);
+void Arrows_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Character *, int kind, int, const void *flags, f32);
+void *ProjectileEmitter_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Character *, int kind, int, const void *flags, f32);
+void Arrows_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *, int, const void *flags, f32);
+void *ProjectileEmitter_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *, int, const void *flags, f32);
 }
 /* The calls go through small methods of the effects object: in the second switch the DOL first builds the object's
    address in r7 and then adds 0x360 (0x801d5438, 0x801d5440 and 0x801d546c, 0x801d5474), as for an inlined
@@ -37,10 +37,10 @@ void *ProjectileEmitter_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *
 struct Effects {
     char a[0x360];
     char b[4];
-    void Shoot(char *at, Ent_ARROW_TRAP *s, Character *t, int kind, int x, int y, f32 f) { Arrows_LaunchAtBone(this, at, s, t, kind, x, y, f); }
-    void Shoot2(char *at, Ent_ARROW_TRAP *s, Character *t, int kind, int x, int y, f32 f) { ProjectileEmitter_LaunchAtBone(b, at, s, t, kind, x, y, f); }
-    void Shoot(char *at, Ent_ARROW_TRAP *s, Thing *t, int x, int y, f32 f) { Arrows_LaunchAtEntity(this, at, s, t, x, y, f); }
-    void Shoot2(char *at, Ent_ARROW_TRAP *s, Thing *t, int x, int y, f32 f) { ProjectileEmitter_LaunchAtEntity(b, at, s, t, x, y, f); }
+    void Shoot(char *at, Ent_ARROW_TRAP *s, Character *t, int kind, int x, const void *flags, f32 f) { Arrows_LaunchAtBone(this, at, s, t, kind, x, flags, f); }
+    void Shoot2(char *at, Ent_ARROW_TRAP *s, Character *t, int kind, int x, const void *flags, f32 f) { ProjectileEmitter_LaunchAtBone(b, at, s, t, kind, x, flags, f); }
+    void Shoot(char *at, Ent_ARROW_TRAP *s, Thing *t, int x, const void *flags, f32 f) { Arrows_LaunchAtEntity(this, at, s, t, x, flags, f); }
+    void Shoot2(char *at, Ent_ARROW_TRAP *s, Thing *t, int x, const void *flags, f32 f) { ProjectileEmitter_LaunchAtEntity(b, at, s, t, x, flags, f); }
 };
 extern "C" {
 extern Effects D_803c76ec;

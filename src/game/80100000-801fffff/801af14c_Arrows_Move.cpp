@@ -53,7 +53,7 @@ struct M {
 };
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
-struct Ob { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V3 *pos(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual int vb0(); };
+struct Ob { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V3 *pos(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual struct Character *vb0(); };
 struct P { float x0, x4, x8, xc, x10, x14, x18, x1c; float x20, x24, x28, x2c; P *x30; char p34[4]; float x38, x3c; Ob *x40; Ob *x44; char p48[4]; char x4c[4]; unsigned int x50;
     char p54[0x64 - 0x54]; struct { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } b64; char p65[3]; int x68; char p6c[4]; int x70; signed char x74; };
 struct E { char p[8]; M m; };
@@ -74,7 +74,7 @@ extern "C" void FxHandle_update(char *, P *);
 extern "C" void ProjectileEmitter_UpdateCollisions(O *, int);
 extern "C" int MagicDusts_Start(char *, P *, int, float, float);
 extern "C" void ProjectileEmitter_AimAtPoint(O *, V4 *, P *, V4 *, float);
-extern "C" void Character_NotifyIncomingMissile(Ob *, int, float);
+extern "C" void Character_NotifyIncomingMissile(Ob *, struct Character *, float);
 extern "C" int SpriteEffectsManager_StartFireball(void *, P *, int);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);

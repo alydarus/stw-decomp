@@ -21,7 +21,7 @@ struct V800bc6f4 {
     virtual void f_800b9b48(int);
     virtual void f_800bc704(int);
     virtual void f_800bc708(int);
-    virtual int f_800bc70c(int, int, f32);
+    virtual int f_800bc70c(int, const void *, f32);
     virtual void f_800bc714(int, int);
     virtual void f_800bc718(int, int);
     virtual void f_800bc720(int, int, int);
@@ -43,7 +43,7 @@ struct EffectTable {
     Effect effect[500];
 };
 
-extern "C" int SpriteEffectsManager_IsPointInEffect(EffectTable *table, int h, int a, f32 b) {
+extern "C" int SpriteEffectsManager_IsPointInEffect(EffectTable *table, int h, const void *a, f32 b) {
     if (h != -1) {
         int e = table->slot[h];
         if (e != -1) {

@@ -59,6 +59,7 @@ struct Matrix {
     Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
 };
 struct Sound;
+struct Sample;    /* sound table entry and rate, see 8026488c */
 struct Voice {
     void *ax;
     char p4[0x44];
@@ -67,7 +68,7 @@ struct Voice {
     Sound *owner;
     char p7c[0x82 - 0x7c];
     u16 delay;
-    u32 sample;
+    Sample *sample;
 };
 struct Channel {
     Voice *voice;
@@ -84,7 +85,7 @@ struct SoundDef {
     float falloff;
 };
 struct Sound {
-    u32 sample;
+    Sample *sample;
     SoundDef *def;
     F8 flags;
     char p9[3];
@@ -100,7 +101,7 @@ void FxHandle_update(Sound *o, const Vec4 *pos);
 }
 static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac18.Position() - v).LengthSq(); }
 static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Position() - v).Length(); }
-static inline u8 playing(Sound *o, Voice *e, u32 id) {
+static inline u8 playing(Sound *o, Voice *e, const Sample *id) {
     u8 r = 0;
     if (o == e->owner && id == e->sample) {
         if (e->delay != 0 || (e->ax && fn_80264810(e))) r = 1;

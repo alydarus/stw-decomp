@@ -8,7 +8,7 @@
 #include "match/ctx.h"
 
 struct Entry {
-    u32 key;
+    void *key;
     int x4;
     int x8;
     Entry &operator=(const Entry &e)

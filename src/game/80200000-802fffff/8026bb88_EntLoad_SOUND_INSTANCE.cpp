@@ -44,8 +44,8 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Ent_SOUND_INSTANCE_init(void *, float *, int, int);
-extern "C" void SoundInstanceList_Add(int, int);
+extern "C" void Ent_SOUND_INSTANCE_init(void *, float *, char *, int);
+extern "C" void SoundInstanceList_Add(char *, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -55,7 +55,7 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x3c];
-    int x3c;
+    char *x3c;
 };
 struct LoadContext {
     Record *record;
@@ -67,7 +67,7 @@ extern "C" Ent_SOUND_INSTANCE *fn_8026bb88(EntityManager *self, LoadContext *con
     void *p = operator new(80, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_SOUND_INSTANCE *o = new (p) Ent_SOUND_INSTANCE;
     float loc[3];
-    int sum = self->x3c + s->x3c;
+    char *sum = self->x3c + s->x3c;
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
