@@ -1,4 +1,5 @@
 /* Activity_ImpactAnim_Update @ 800acfc8  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5) */
+/* Field names: striker, striker_uid; impact, damage: the blow given back to the striker (Character_TakeImpact); push_speed: 800acbe4 */
 /* Shape from the Xbox partner 0x84a40 (found as the only Xbox function calling both partners of Character_TakeImpact, 0xd09b0,
  * and Tactics_NotifyRoll, 0xa0f00):
  * - drop the target when its id at 6 no longer matches; one call to Character_TakeImpact (target, type, owner, amount, 1),
@@ -48,13 +49,13 @@ struct O {
     char x10[0x10];
     u8 x20_80 : 1, x20_40 : 1, x20_20 : 1, : 5;
     char p21[3];
-    f32 x24;
+    f32 push_speed;
     char p28[2];
-    u16 x2a;
+    u16 impact;
     char p2c[4];
-    Character *x30;
-    u32 x34;
-    u32 x38;
+    Character *striker;
+    u32 striker_uid;
+    u32 damage;
 };
 
 struct T0 { f32 x0; f32 x4; f32 x8; };
@@ -68,21 +69,21 @@ void Activity_ImpactAnim_Update(O *o);
 
 void Activity_ImpactAnim_Update(O *o)
 {
-    if (o->x30 && o->x34 != o->x30->uid) o->x30 = 0;
-    if (o->x30 && o->x2a != 0xf) {
-        Character_TakeImpact(o->x30, o->x2a, o->base.owner, o->x38, 1);
-        o->x2a = 0xf;
+    if (o->striker && o->striker_uid != o->striker->uid) o->striker = 0;
+    if (o->striker && o->impact != 0xf) {
+        Character_TakeImpact(o->striker, o->impact, o->base.owner, o->damage, 1);
+        o->impact = 0xf;
     }
     if (o->x20_40) {
-        o->x24 -= 10.0f * D_80360434.x4;
-        if (o->x24 < 0.0f) {
+        o->push_speed -= 10.0f * D_80360434.x4;
+        if (o->push_speed < 0.0f) {
             o->x20_40 = 0;
             o->base.owner->flags233.b7 = 0;
             return;
         }
         V4 v;
-        if (o->x20_80) v = V4(0.0f, 0.0f, -o->x24);
-        else v = V4(0.0f, 0.0f, o->x24);
+        if (o->x20_80) v = V4(0.0f, 0.0f, -o->push_speed);
+        else v = V4(0.0f, 0.0f, o->push_speed);
         v.RotateY(o->base.owner->yaw);
         o->base.owner->vel = v;
     } else if (o->x20_20) {

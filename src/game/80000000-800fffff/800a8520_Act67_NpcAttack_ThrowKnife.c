@@ -1,4 +1,5 @@
 /* 800a8520 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act67_NpcAttack_ThrowKnife */
+/* Field names: enemy, place as in 800a6f90 */
 /* Character fields from character_generated.h, skeleton_generated.h, battlestats_generated.h; loaded_missile is the
  * mask 801b7344 reads to draw the missile in hand (cleared after the shot); shots_fired as in ai_character.h. */
 #include "match/ctx.h"
@@ -41,7 +42,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
-typedef struct { ActivityData base; void *x10; Character *x14; char p18[4]; int x1c; } O;
+typedef struct { ActivityData base; void *place; Character *enemy; char p18[4]; int x1c; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
 extern const float sda2_m6b80;
@@ -82,10 +83,10 @@ void Act67_NpcAttack_ThrowKnife(O *o) {
         M *m = getm(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    if (o->x14 != 0) {
+    if (o->enemy != 0) {
         if (++sda_m729d == 5) sda_m729d = 0;
         add = sda2_m6b80;
-        if (o->x14->char_type == 0) {
+        if (o->enemy->char_type == 0) {
             Character *e = o->base.owner;
             int s = e->shots_fired;
             int n = (s8)e->health.stats->missile_skill;
@@ -94,7 +95,7 @@ void Act67_NpcAttack_ThrowKnife(O *o) {
                 e->shots_fired++;
             }
             {
-                Character *x = o->x14;
+                Character *x = o->enemy;
                 f32 dx, dy, dz;
                 dy = x->pos.y - x->prev_pos.y;
                 dx = x->pos.x - x->prev_pos.x;
@@ -106,9 +107,9 @@ void Act67_NpcAttack_ThrowKnife(O *o) {
         } else {
             o->base.owner->shots_fired = 0;
         }
-        ProjectileEmitter_LaunchAtBone(D_803c76ec + 0x69c, &q, o->base.owner, o->x14, D_802f56fc[sda_m729d], 0, 0, sda2_m6b80 + add);
-    } else if (o->x10 != 0) {
-        ProjectileEmitter_LaunchAtEntity(D_803c76ec + 0x69c, &q, o->base.owner, o->x10, 0, 0, sda2_m6b80);
+        ProjectileEmitter_LaunchAtBone(D_803c76ec + 0x69c, &q, o->base.owner, o->enemy, D_802f56fc[sda_m729d], 0, 0, sda2_m6b80 + add);
+    } else if (o->place != 0) {
+        ProjectileEmitter_LaunchAtEntity(D_803c76ec + 0x69c, &q, o->base.owner, o->place, 0, 0, sda2_m6b80);
     } else {
         float c;
         add = sda2_m6b80;

@@ -33,13 +33,13 @@ typedef struct SlotLight {
     char p59[3];
 } SlotLight;
 typedef struct Lighting {
-    s32 x0;
+    s32 sun;    /* names as in 8006521c */
     char p4[0x28 - 4];
-    s32 x28;
+    s32 ambient;
     char p2c[0x3c - 0x2c];
-    s32 x3c;
-    s32 x40;
-    s32 x44;
+    s32 black_light;
+    s32 ambient_only;
+    s32 unlit;
     char p48[4];
     PointLights point_lights;
     SlotLight slot_light;
@@ -55,11 +55,11 @@ s32 AmbientSlots_Alloc();
 void Lighting_Init(Lighting *l, void *arg1) {
     sda13_m6608 = 0;
     HwLights_ClearSelection();
-    l->x0 = HwLights_Alloc();
-    l->x28 = AmbientSlots_Alloc();
-    l->x40 = AmbientSlots_Alloc();
-    l->x3c = HwLights_Alloc();
-    l->x44 = HwLights_Alloc();
+    l->sun = HwLights_Alloc();
+    l->ambient = AmbientSlots_Alloc();
+    l->ambient_only = AmbientSlots_Alloc();
+    l->black_light = HwLights_Alloc();
+    l->unlit = HwLights_Alloc();
     Lighting_SetSceneLights(l, arg1);
     PointLights_init(&l->point_lights);
     FlashLight_Init(&l->slot_light);

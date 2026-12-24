@@ -22,8 +22,8 @@ typedef struct A {
     u8 x10;
     u8 x11;
     char p12[2];
-    Character *x14;
-    int x18;
+    Character *attacker;
+    int attacker_uid;
 } A;
 typedef struct OB { Bits8 b; } OB;
 typedef struct T6 { char p[6]; u16 x6; } T6;
@@ -96,21 +96,21 @@ A *__ct__25Activity_SSCenteredVictimFP9CharacterP9Character(A *s, Character *o, 
     init0(s, o, 0, 1);
     s->id = 0x45;
     s->vt = D_8031c0f0;
-    s->x14 = 0;
+    s->attacker = 0;
     o->state30c.b0 = 1;
     ((OB *)s)->b.b1 = 0;
     ((OB *)s)->b.b3 = 1;
     if (o->char_type == 0xe || o->char_type == 0xf || o->char_type == 0x4e || o->char_type == 0x37)
         ((OB *)s)->b.b3 = 0;
-    s->x14 = t;
+    s->attacker = t;
     if (t)
-        s->x18 = ((T6 *)t)->x6;
+        s->attacker_uid = ((T6 *)t)->x6;
     s->x10 = 0;
     s->x11 = 0;
     o->flags236.b0 = 1;
     pi = 3.1415927f;
     {
-        float a = s->x14->yaw;
+        float a = s->attacker->yaw;
         a += pi;
         a = wrap(a, 6.2831855f);
         if (o->yaw != a)
@@ -121,27 +121,27 @@ A *__ct__25Activity_SSCenteredVictimFP9CharacterP9Character(A *s, Character *o, 
     o->flags5d0.b3 = 1;
     {
         OwnM44 v;
-        Character *o2 = s->x14;
-        TB *tb = (TB *)((char *)s->x14->anim.skeleton);
-        Ent *e = tb->a[s->x14->anim.clip_id];
+        Character *o2 = s->attacker;
+        TB *tb = (TB *)((char *)s->attacker->anim.skeleton);
+        Ent *e = tb->a[s->attacker->anim.clip_id];
         Character *q;
         int k;
         if (e->x30 == 1)
             k = e->x3c;
         else
             k = 0x3c;
-        q = s->x14;
+        q = s->attacker;
         if (k == 0x3c)
-            WeaponVolume_world_points_single(&(*(Ani *)&s->x14->weapon_kind), &v, bone(q, D_80351b98[o2->weapon_kind]));
+            WeaponVolume_world_points_single(&(*(Ani *)&s->attacker->weapon_kind), &v, bone(q, D_80351b98[o2->weapon_kind]));
         else
-            WeaponVolume_world_points(&(*(Ani *)&s->x14->weapon_kind), k, &v, bone(s->x14, D_80351b98[k]));
+            WeaponVolume_world_points(&(*(Ani *)&s->attacker->weapon_kind), k, &v, bone(s->attacker, D_80351b98[k]));
         o->flags233.b6 = 0;
         o->flags233.b7 = 0;
         o->flags234.b0 = 1;
         o->hang_time = 0;
         SetMoveGoal__8ActivityFRC4Vec4(s, (V4 *)&v.m[4]);
     }
-    switch (s->x14->weapon_kind) {
+    switch (s->attacker->weapon_kind) {
     case 0: st = 0xd0; break;
     case 1: st = 0xd1; break;
     case 2: st = 0xd2; break;

@@ -11,6 +11,7 @@
  * FxHandle_stop: GC 0x800b4218 passes the handle at +0x24 and 0x801810b0 reads its +0xc pointer.
  * fn_802d1ea0: GC 0x800b4748..0x800b4750 passes dx/dz, 0x802cf29c/0x802cf2b4 save the double arguments, and 0x800b4758 rounds the result.
  */
+/* Field names: target, target_uid: the character it runs at; turn_speed, turn_angle: the turn in hand, its sign gives the side */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/gc_types.h"
@@ -20,11 +21,11 @@ struct B8 { u8 b0:1, b1:1, b2:1, b3:1, :2, b6:1, :1; };
 struct Tgt { char p0[6]; u16 x6; char p8[0x14 - 0x8]; Vec4 v; };
 struct O {
     ActivityData activity;
-    Tgt *x10;
-    u32 x14;
-    float x18;
-    float x1c;
-    int x20;
+    Tgt *target;
+    u32 target_uid;
+    float turn_speed;
+    float turn_angle;
+    int stage;
     H h;
 };
 extern "C" u32 D_80479650;
@@ -59,30 +60,30 @@ static inline float bearing(Character *w, const Vec4 &g) { return atan2(g.x - w-
 static inline float draw() { return Rng_float(&D_80479650); }
 /* new signed turn: the body of the standalone function 800b3fa8, inlined here */
 static inline void retarget(O *o) {
-    if (!o->x10) {
-        o->x1c = 0.5f * draw() + 0.5f;
-        if (draw() > 0.5f) o->x1c = -o->x1c;
-    } else if ((o->x1c = norm(bearing(o->activity.owner, o->x10->v) - o->activity.owner->yaw)) < 0.0f) {
-        o->x1c -= 0.5f * draw();
-        if (o->x1c > -0.25f) o->x1c -= 0.3f;
+    if (!o->target) {
+        o->turn_angle = 0.5f * draw() + 0.5f;
+        if (draw() > 0.5f) o->turn_angle = -o->turn_angle;
+    } else if ((o->turn_angle = norm(bearing(o->activity.owner, o->target->v) - o->activity.owner->yaw)) < 0.0f) {
+        o->turn_angle -= 0.5f * draw();
+        if (o->turn_angle > -0.25f) o->turn_angle -= 0.3f;
     } else {
-        o->x1c += 0.5f * draw();
-        if (o->x1c < 0.25f) o->x1c += 0.3f;
+        o->turn_angle += 0.5f * draw();
+        if (o->turn_angle < 0.25f) o->turn_angle += 0.3f;
     }
 }
 static inline bool turning(Character *w) { return w->flags235.b2 || w->flags235.b3; }
 extern "C" void Activity_BurningRun_Update(O *o) {
-    if (o->x10 && o->x14 != o->x10->x6) o->x10 = 0;
+    if (o->target && o->target_uid != o->target->x6) o->target = 0;
     if (o->h.obj && !o->h.valid()) {
         FxHandle_stop(&o->h);
         FxHandle_play(&o->h, &(*(Vec4 *)&o->activity.owner->pos));
     }
-    switch (o->x20) {
+    switch (o->stage) {
     case 1:
         return;
     case 0:
         if (!o->activity.owner->flags239.b6) {
-            o->x20 = 2;
+            o->stage = 2;
             repeat(o->activity.owner, 0);
             o->activity.flags.byte.hi.b2 = 1;
             o->activity.flags.byte.hi.b1 = 1;
@@ -92,21 +93,21 @@ extern "C" void Activity_BurningRun_Update(O *o) {
         {
             bool done;
             if (turning(o->activity.owner)) {
-                if (o->x1c < 0.0f) face(o->activity.owner, norm(o->activity.owner->yaw - 20.0f * D_80360434[1]));
+                if (o->turn_angle < 0.0f) face(o->activity.owner, norm(o->activity.owner->yaw - 20.0f * D_80360434[1]));
                 else face(o->activity.owner, norm(o->activity.owner->yaw + 20.0f * D_80360434[1]));
             }
-            if (o->x1c < 0.0f) {
-                o->x1c += o->x18 * D_80360434[1];
-                back(o->activity.owner, o->activity.owner->yaw, o->x18);
-                done = o->x1c >= 0.0f;
+            if (o->turn_angle < 0.0f) {
+                o->turn_angle += o->turn_speed * D_80360434[1];
+                back(o->activity.owner, o->activity.owner->yaw, o->turn_speed);
+                done = o->turn_angle >= 0.0f;
             } else {
-                o->x1c -= o->x18 * D_80360434[1];
-                ahead(o->activity.owner, o->activity.owner->yaw, o->x18);
-                done = o->x1c < 0.0f;
+                o->turn_angle -= o->turn_speed * D_80360434[1];
+                ahead(o->activity.owner, o->activity.owner->yaw, o->turn_speed);
+                done = o->turn_angle < 0.0f;
             }
             if (done) {
-                o->x18 = draw() * 6.0f;
-                if (o->x18 < 0.01f) o->x18 += 0.01f;
+                o->turn_speed = draw() * 6.0f;
+                if (o->turn_speed < 0.01f) o->turn_speed += 0.01f;
                 retarget(o);
             }
         }

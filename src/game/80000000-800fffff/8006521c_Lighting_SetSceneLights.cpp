@@ -1,4 +1,6 @@
 /* 8006521c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Lighting_SetSceneLights */
+/* Field names: sun: the light with the direction and colour of the scene; ambient, ambient_only: slots of HwLights ambient colours, the second
+   with a fourth value of 0; black_light, unlit: two lights without colour */
 //CPP
 #include "match/ctx.h"
 
@@ -45,11 +47,11 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct A { V4 p0; V4 p1; u8 x20, x21, x22, x23, x24, x25, x26, x27, x28, x29; };
+struct A { V4 p0; V4 p1; u8 sun_r, sun_g, sun_b, ambient_r, ambient_g, ambient_b, r26, g27, b28, a29; };
 struct O {
-    void *x0; V4 x4; f32 x14; V4 x18; void *x28; V4 x2c; void *x3c; void *x40; void *x44; u8 x48, x49, x4a, x4b;
+    void *sun; V4 sun_vector; f32 sun_heading; V4 sun_colour; void *ambient; V4 ambient_colour; void *black_light; void *ambient_only; void *unlit; u8 r48, g49, b4a, a4b;
 };
-static inline void SetC(O *o, int r, int g, int b, int al) { o->x48 = r; o->x49 = g; o->x4a = b; o->x4b = al; }
+static inline void SetC(O *o, int r, int g, int b, int al) { o->r48 = r; o->g49 = g; o->b4a = b; o->a4b = al; }
 extern "C" f32 sda_m7f28;
 extern "C" double atan2(double, double);
 extern "C" void HwLights_SetMode(void *, int);
@@ -62,33 +64,33 @@ extern "C" void Lighting_SetSceneLights(O *o, const A *a) {
     f32 w;
     V4 d(a->p1.x - a->p0.x, a->p1.y - a->p0.y, a->p1.z - a->p0.z, w);
     d *= 1.0f / My_sqrtf(d.Dot3());
-    o->x4 = V4(d.x * sda_m7f28, d.y * sda_m7f28, d.z * sda_m7f28, w);
-    o->x14 = atan2(o->x4.x, o->x4.z);
-    o->x18 = V4(a->x20, a->x21, a->x22, 0.0f);
-    SetC(o, a->x26, a->x27, a->x28, a->x29);
-    HwLights_SetMode(o->x0, 0);
-    HwLights_SetDirection(o->x0, &d);
-    HwLights_SetColour(o->x0, &o->x18);
-    HwLights_SetPosition(o->x0, &o->x4);
-    o->x2c = V4(a->x23, a->x24, a->x25, 128.0f);
-    AmbientSlots_SetColour(o->x28, &o->x2c);
+    o->sun_vector = V4(d.x * sda_m7f28, d.y * sda_m7f28, d.z * sda_m7f28, w);
+    o->sun_heading = atan2(o->sun_vector.x, o->sun_vector.z);
+    o->sun_colour = V4(a->sun_r, a->sun_g, a->sun_b, 0.0f);
+    SetC(o, a->r26, a->g27, a->b28, a->a29);
+    HwLights_SetMode(o->sun, 0);
+    HwLights_SetDirection(o->sun, &d);
+    HwLights_SetColour(o->sun, &o->sun_colour);
+    HwLights_SetPosition(o->sun, &o->sun_vector);
+    o->ambient_colour = V4(a->ambient_r, a->ambient_g, a->ambient_b, 128.0f);
+    AmbientSlots_SetColour(o->ambient, &o->ambient_colour);
     {
-        V4 t(o->x2c.x, o->x2c.y, o->x2c.z, 0.0f);
-        AmbientSlots_SetColour(o->x40, &t);
+        V4 t(o->ambient_colour.x, o->ambient_colour.y, o->ambient_colour.z, 0.0f);
+        AmbientSlots_SetColour(o->ambient_only, &t);
     }
     {
         V4 z(0.0f, 0.0f, 0.0f, 1e10f);
-        HwLights_SetMode(o->x3c, 0);
-        HwLights_SetDirection(o->x3c, &d);
-        HwLights_SetColour(o->x3c, &z);
-        HwLights_SetPosition(o->x3c, &o->x4);
+        HwLights_SetMode(o->black_light, 0);
+        HwLights_SetDirection(o->black_light, &d);
+        HwLights_SetColour(o->black_light, &z);
+        HwLights_SetPosition(o->black_light, &o->sun_vector);
     }
     {
         V4 u(1.0f, 0.0f, 0.0f);
         V4 w(0.0f, 0.0f, 0.0f, 0.0f);
-        HwLights_SetMode(o->x44, 0);
-        HwLights_SetDirection(o->x44, &u);
-        HwLights_SetColour(o->x44, &w);
-        HwLights_SetPosition(o->x44, &o->x4);
+        HwLights_SetMode(o->unlit, 0);
+        HwLights_SetDirection(o->unlit, &u);
+        HwLights_SetColour(o->unlit, &w);
+        HwLights_SetPosition(o->unlit, &o->sun_vector);
     }
 }

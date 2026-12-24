@@ -31,7 +31,7 @@ struct V4 {
 
 struct Clip {
     char p0[0x14];
-    V4 off;
+    V4 offset;
 };
 
 struct Skeleton {
@@ -55,7 +55,7 @@ struct Pair {
     char p2d[3];
     Character *target;
     int target_uid;
-    int x38;
+    int damage;
 };
 
 extern "C" {
@@ -114,7 +114,7 @@ extern "C" void Start__19Activity_ImpactAnimFP2V4P9CharacterUsPfii(Pair *p, cons
     p->target = tgt;
     if (tgt)
         p->target_uid = tgt->uid;
-    p->x38 = arg;
+    p->damage = arg;
     p->actor->flags236.b5 = front = 1;
     if (!pos) {
         ang = p->actor->yaw;
@@ -192,10 +192,10 @@ extern "C" void Start__19Activity_ImpactAnimFP2V4P9CharacterUsPfii(Pair *p, cons
         p->c1 = 0;
         p->c2 = 1;
         c = p->actor->anim.skeleton->clip[p->actor->anim.clip_id];
-        V4 off(c->off);
-        off.rotY(ang);
+        V4 offset(c->offset);
+        offset.rotY(ang);
         V4 v;
-        v = p->actor->pos + off;
+        v = p->actor->pos + offset;
         p->anchor = v;
     }
 }
