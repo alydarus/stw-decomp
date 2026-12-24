@@ -26,7 +26,9 @@ static const char *const pre_80306be8[] = {
 struct Base { virtual ~Base(); char d0[0x20]; float v24, v28, v2c, v30; char d1[8]; };
 struct S1 { virtual void p0(); };
 struct Src { float a0, a1, a2, a3, a4, a5; int b0, b1, b2, b3, b4, b5, b6, b7, b8, b9, b10, b11; };
-struct D : Base, S1 { char pad[0x44]; float v84, v88, v8c, v90; int pad3; Src blk; char pad2[0x18]; void *mf8; };
+struct D;
+struct Order { char p0[0x14]; D *chest; };
+struct D : Base, S1 { char pad[0x44]; float v84, v88, v8c, v90; int pad3; Src blk; char pad2[0x18]; void *order; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033A788[];
@@ -45,6 +47,6 @@ extern "C" void setup__9Ent_CHESTFRC5Setup(D *self, const Src *s) {
     self->v8c += x * -cs + z * sn;
     void *o = operator new(0x74, D_8033A788, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (o) o = __ct__10Order_KickFRC2V4fiPv(o, &self->blk.a0, self->blk.a4, 0x11a, self);
-    self->mf8 = o;
-    *(void **)((char *)self->mf8 + 0x14) = self;
+    self->order = o;
+    ((Order *)self->order)->chest = self;
 }
