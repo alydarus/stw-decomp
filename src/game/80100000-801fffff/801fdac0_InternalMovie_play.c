@@ -19,7 +19,7 @@ extern S88 D_80449aa0;
 extern S8C D_80449b2c[];
 extern char D_8044e3c8[];
 extern char D_803375b8[];
-typedef struct { char p[0x98]; int **x98; } Ctl;
+typedef struct { char p[0x98]; int **pad; } Ctl;    /* points to the number of the pad in use */
 extern Ctl D_80365d8c;
 extern Pad D_80385970[];
 extern Pad D_80385940[];
@@ -165,7 +165,7 @@ void InternalMovie_play(const char *name, int unused) {
             THPSimpleAudioStart();
             first = 0;
         }
-        k = **ctl->x98;
+        k = **ctl->pad;
         if (TrigA(cur, k)) break;
         if (TrigB(cur, k)) break;
     }

@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 typedef struct ProjectileGroups {
-    char x0[0x350];
-    char x350[0x68c - 0x350];
-    char x68c[0xa08 - 0x68c];
-    char xa08[0xa80 - 0xa08];
-    char xa80[1];
+    char arrows[0x350];
+    char axes[0x68c - 0x350];
+    char knives[0xa08 - 0x68c];
+    char ballista_bolts[0xa80 - 0xa08];
+    char magic_bullets[1];
 } ProjectileGroups;
 
 void Arrows_Draw(char *);
@@ -17,9 +17,9 @@ void BallistaBolts_Draw(char *);
 void MagicBullets_Draw(char *);
 
 void Projectiles_Draw(ProjectileGroups *groups) {
-    Arrows_Draw(groups->x0);
-    Axes_Draw(groups->x350);
-    Knives_Draw(groups->x68c);
-    BallistaBolts_Draw(groups->xa08);
-    MagicBullets_Draw(groups->xa80);
+    Arrows_Draw(groups->arrows);
+    Axes_Draw(groups->axes);
+    Knives_Draw(groups->knives);
+    BallistaBolts_Draw(groups->ballista_bolts);
+    MagicBullets_Draw(groups->magic_bullets);
 }

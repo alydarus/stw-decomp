@@ -24,11 +24,11 @@ struct V3 {
 #include "include/shared/character.h"
 #define SHARED_OWN_V3
 struct Character;
-struct SteeringHelper { char p0[0x5c]; Character *x5c; char p60[5]; Bits8 x65; char p66[0x80 - 0x66]; f32 x80; };
+struct SteeringHelper { char p0[0x5c]; Character *look_target; char p60[5]; Bits8 flags65; char p66[0x80 - 0x66]; f32 look_time; };    /* match/steering_helper.h */
 struct TargetModule;
-typedef struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; s8 bone_map; char p625[0x62d - 0x625]; u8 x62d; } Skeleton;
-typedef struct Cell { char p0[0x100]; Character *x100; } Cell;
-typedef struct O { ActivityData activity; char p10[0x28 - 0x10]; f32 x28; } O;
+typedef struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; s8 bone_map; char p625[0x62d - 0x625]; u8 bone_map9; } Skeleton;
+typedef struct Cell { char p0[0x100]; Character *head; } Cell;
+typedef struct O { ActivityData activity; char p10[0x28 - 0x10]; f32 reach; } O;    /* out of is_fire_lane_clear 801ca6f4: where the wall is, -1 none */
 extern u32 D_8038ca98[];
 static inline unsigned ally(int a, int b) { return (1u << a) & D_8038ca98[(u8)b]; }
 extern s8 sda_m68d4;
@@ -48,7 +48,7 @@ static inline s8 cur(Skeleton *ai) {
     if (ai == 0) {
         k = 0;
     } else {
-        k = ai->x62d;
+        k = ai->bone_map9;
         if (k >= ai->bone_count) k = ai->bone_map;
     }
     return k;
@@ -116,13 +116,13 @@ extern "C" u8 Actc0_FlameAttack_burn_in_front(O *o) {
     Grid_GetCellsInRadius(sda_m7538, &q, 5.5f, list, 9, &cnt);
     for (i = 0; i < cnt; i++) {
         Character *e;
-        for (e = list[i]->x100; e != 0; e = e->link.next) {
+        for (e = list[i]->head; e != 0; e = e->link.next) {
             f32 lim, dot;
             if (e == o->activity.owner) continue;
             if (e->flags233.b1) continue;
             V3 dd = (*(V3 *)&e->pos) - V3(px, py, pz);
             f32 d2 = dd.mag2();
-            if (o->x28 > 0.0f && d2 > o->x28 * o->x28) continue;
+            if (o->reach > 0.0f && d2 > o->reach * o->reach) continue;
             if (d2 < 81.0f) {
                 if (d2 < 2.25f) {
                     lim = 0.1f;
@@ -154,7 +154,7 @@ extern "C" u8 Actc0_FlameAttack_burn_in_front(O *o) {
                                 }
                             }
                         } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {
-                            r->steering->x65.b6 = 1;
+                            r->steering->flags65.b6 = 1;
                         }
                     }
                 }

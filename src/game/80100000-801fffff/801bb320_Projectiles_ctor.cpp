@@ -208,7 +208,7 @@ struct Emitter_801b0b8c : Emitter { Emitter_801b0b8c(); virtual void Update(); }
 struct Emitter_801b0f8c : Emitter { Emitter_801b0f8c(); virtual void Update(); virtual void Hit(V4 *a, V4 *b); /* 801b153c */ };
 struct Emitter_801b1718 : Emitter { Emitter_801b1718(int n, int k, int size_, f32 life_, f32 gravity_); virtual void Update(); };
 struct Clock { f32 x0, x4; char p8[8]; };
-struct World { char p0[0x188]; char x188[4]; };
+struct World { char p0[0x188]; char effects[4]; };
 extern Clock D_80360434;
 extern M44 D_8044ac18;
 extern M44 D_803c76ac;
@@ -630,7 +630,7 @@ void Emitter_801b0f8c::Hit(V4 *a, V4 *b) {
             b->y = e->pos.y;
             b->z = e->pos.z;
             b->w = e->pos.w;
-            WorldEffects_StartExplosion(sda13_m69c0->x188, e, 2, 2, 1.0f);
+            WorldEffects_StartExplosion(sda13_m69c0->effects, e, 2, 2, 1.0f);
         }
     }
 }

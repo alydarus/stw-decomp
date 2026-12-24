@@ -16,10 +16,11 @@ struct M {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct P { float x0, x4, x8, xc, x10, x14, x18, x1c; float x20, x24, x28, x2c; P *x30; char p34[4]; float x38, x3c; char p40[0x4c - 0x40]; char x4c[4]; unsigned int x50; };
+/* Names: Projectile and Emitter of 801bb320 */
+struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; char p40[0x4c - 0x40]; char sound[4]; unsigned int sound_def; };
 struct E { char p[8]; M m; };
-struct O { char p[8]; int x8; E *xc; char p10[8]; P *x18; char p1c[0xc]; float x28; };
-struct DT { float x0, x4; char p8[8]; };
+struct O { char p[8]; int used; E *sprites; char p10[8]; P *list; char p1c[0xc]; float gravity; };
+struct DT { float now, step; char p8[8]; };
 extern DT D_80360434;
 extern "C" {
 double __frsqrte(double);
@@ -68,37 +69,37 @@ static inline f32 wrap(f32 v, f32 p) {
     return v - p * (f32)rndi(v / p);
 }
 extern "C" void Knives_Move(O *o) {
-    float dt = D_80360434.x4;
-    float g = 0.5f * o->x28;
+    float dt = D_80360434.step;
+    float g = 0.5f * o->gravity;
     float sp, dy, dv;
     P *p;
     dy = dt * (g * dt);
-    dv = o->x28 * dt;
+    dv = o->gravity * dt;
     static M ident(1.0f);
     M m = ident;
     sp = 25.132742f * dt;
-    p = o->x18;
-    o->x8 = 0;
-    for (; p; p = p->x30) {
-        p->x20 = p->x0;
-        p->x24 = p->x4;
-        p->x28 = p->x8;
-        p->x2c = p->xc;
+    p = o->list;
+    o->used = 0;
+    for (; p; p = p->next) {
+        p->prev_x = p->x;
+        p->prev_y = p->y;
+        p->prev_z = p->z;
+        p->prev_w = p->w;
         {
-            float dx = p->x10 * dt;
-            float dz = p->x18 * dt;
-            float dyy = p->x14 * dt;
-            p->x0 += dx;
-            p->x4 += dyy;
-            p->x8 += dz;
+            float dx = p->vx * dt;
+            float dz = p->vz * dt;
+            float dyy = p->vy * dt;
+            p->x += dx;
+            p->y += dyy;
+            p->z += dz;
         }
-        p->x4 += dy;
-        p->x14 += dv;
-        p->x3c += sp;
-        p->x3c = wrap(p->x3c, 6.2831855f);
+        p->y += dy;
+        p->vy += dv;
+        p->pitch += sp;
+        p->pitch = wrap(p->pitch, 6.2831855f);
         {
-            float pa = p->x3c;
-            float ya = p->x38;
+            float pa = p->pitch;
+            float ya = p->yaw;
             float sp = (f32)cos(pa);
             float cp = (f32)sin(pa);
             float sy = (f32)cos(ya);
@@ -114,13 +115,13 @@ extern "C" void Knives_Move(O *o) {
             m.m[2][0] = -cy;
             m.m[2][1] = sy * cp;
             m.m[2][2] = sy * sp;
-            m.m[0][3] = p->x0;
-            m.m[1][3] = p->x4;
-            m.m[2][3] = p->x8;
+            m.m[0][3] = p->x;
+            m.m[1][3] = p->y;
+            m.m[2][3] = p->z;
         }
-        o->xc[o->x8].m = m;
-        o->x8++;
-        if (p->x50) FxHandle_update(p->x4c, p);
+        o->sprites[o->used].m = m;
+        o->used++;
+        if (p->sound_def) FxHandle_update(p->sound, p);
     }
     ProjectileEmitter_UpdateCollisions(o, 1);
 }

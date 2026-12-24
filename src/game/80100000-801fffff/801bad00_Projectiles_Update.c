@@ -3,15 +3,15 @@
 #include "match/ctx.h"
 
 typedef struct ProjectileGroups {
-    char x0[0x350];
-    char x350[0x68c - 0x350];
-    char x68c[0x9c8 - 0x68c];
-    char x9c8[0xa08 - 0x9c8];
-    char xa08[0xa50 - 0xa08];
-    char xa50[0xa80 - 0xa50];
-    char xa80[0xac4 - 0xa80];
-    char xac4[0xde8 - 0xac4];
-    char xde8[1];
+    char arrows[0x350];
+    char axes[0x68c - 0x350];
+    char knives[0x9c8 - 0x68c];
+    char fireballs[0xa08 - 0x9c8];
+    char ballista_bolts[0xa50 - 0xa08];
+    char catapult_shots[0xa80 - 0xa50];
+    char magic_bullets[0xac4 - 0xa80];
+    char homing_fireballs[0xde8 - 0xac4];
+    char sejanus_fireballs[1];
 } ProjectileGroups;
 
 void HomingFireballs_Update__FP12EmitterGroup(char *);
@@ -25,13 +25,13 @@ void Axes_Update__FP12EmitterGroup(char *);
 void Arrows_Update(char *);
 
 void Projectiles_Update(ProjectileGroups *groups) {
-    Arrows_Update(groups->x0);
-    Axes_Update__FP12EmitterGroup(groups->x350);
-    Knives_Update(groups->x68c);
-    Fireballs_Update(groups->x9c8);
-    SejanusFireballs_Update(groups->xde8);
-    BallistaBolts_Update__FP17ProjectileEmitter(groups->xa08);
-    CatapultShots_Update(groups->xa50);
-    MagicBullets_Update__FP17ProjectileEmitter(groups->xa80);
-    HomingFireballs_Update__FP12EmitterGroup(groups->xac4);
+    Arrows_Update(groups->arrows);
+    Axes_Update__FP12EmitterGroup(groups->axes);
+    Knives_Update(groups->knives);
+    Fireballs_Update(groups->fireballs);
+    SejanusFireballs_Update(groups->sejanus_fireballs);
+    BallistaBolts_Update__FP17ProjectileEmitter(groups->ballista_bolts);
+    CatapultShots_Update(groups->catapult_shots);
+    MagicBullets_Update__FP17ProjectileEmitter(groups->magic_bullets);
+    HomingFireballs_Update__FP12EmitterGroup(groups->homing_fireballs);
 }

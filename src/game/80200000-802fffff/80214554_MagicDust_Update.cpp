@@ -9,7 +9,7 @@ struct F8 { u8 a, b, c, d, e, f, g, h; F8() : a(0), b(0), c(0), d(0), e(0), f(0)
 struct Rng { int a; };
 struct Cnt { int n; };
 struct Rg { char p0[0x48]; f32 lo, hi; };
-struct T { char p0[4]; char x4[0x10]; int x14; f32 x18; f32 t; char p20[0x28 - 0x20]; int type; Cnt *cnt; Rg *rg; };
+struct T { char p0[4]; char pos[0x10]; int step; f32 pause; f32 t; char p20[0x28 - 0x20]; int type; Cnt *cnt; Rg *rg; };    /* started by MagicDusts_Start 80214f50 */
 struct Tab { int a[16]; };
 extern "C" {
 extern void *sda13_m6a54;
@@ -63,7 +63,7 @@ int MagicDust_Update(T *t, int unused, f32 dt)
                     V4 p = V4(0.0f, 0.0f, 10.0f).RotY(wrap(a, 6.2831855f)).RotX(wrap(b, 6.2831855f));
                     {
                         F8 f;
-                        SpriteEffectsManager_StartMagicDust(sda13_m6a54, t->x4, &p, &D_803dfbf4, &f);
+                        SpriteEffectsManager_StartMagicDust(sda13_m6a54, t->pos, &p, &D_803dfbf4, &f);
                     }
                 }
             }
@@ -78,7 +78,7 @@ int MagicDust_Update(T *t, int unused, f32 dt)
                     V4 p = V4(0.0f, 0.0f, 10.0f).RotY(wrap(a, 6.2831855f)).RotX(wrap(b, 6.2831855f));
                     {
                         F8 f;
-                        SpriteEffectsManager_StartMagicDust(sda13_m6a54, t->x4, &p, &D_803dfc54, &f);
+                        SpriteEffectsManager_StartMagicDust(sda13_m6a54, t->pos, &p, &D_803dfc54, &f);
                     }
                 }
             }
@@ -88,9 +88,9 @@ int MagicDust_Update(T *t, int unused, f32 dt)
         {
             g = t->rg;
             f32 lo = g->lo;
-            t->x18 += lo + Rng_float(&sda13_m6630) * (g->hi - lo);
+            t->pause += lo + Rng_float(&sda13_m6630) * (g->hi - lo);
         }
-        if (t->x14 >= t->cnt->n) t->x14 = 0;
+        if (t->step >= t->cnt->n) t->step = 0;
     }
     return 1;
 }
