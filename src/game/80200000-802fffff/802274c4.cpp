@@ -8,16 +8,10 @@
    GC 802274f0..500 calls slot +b0 on the lookup result without a null check. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Character {
-    char base[0x233];
-    u8 flags233High : 1;
-    u8 : 7;
-    char pad[0x31a - 0x234];
-    s16 hp;
-};
 
-struct Entity {
+struct OwnEntity {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3();
     virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7();
     virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11();
@@ -45,15 +39,15 @@ struct Entity_80339F80 {
 
 extern "C" char D_8035b330[];
 extern "C" u8 Entity_is_enabled(Entity_80339F80 *);
-extern "C" Entity *EntityManager_get_entity_mapped(void *, int);
+extern "C" OwnEntity *EntityManager_get_entity_mapped(void *, int);
 extern "C" void EntityManager_trigger(void *, int, Entity_80339F80 *);
 extern "C" void Entity_remove_from_update_list(Entity_80339F80 *);
 
 extern "C" void fn_802274c4(Entity_80339F80 *entity) {
     if (Entity_is_enabled(entity)) {
         Character *character = EntityManager_get_entity_mapped(D_8035b330, entity->entityId)->v42();
-        if (character && !character->flags233High) {
-            int hp = character->hp;
+        if (character && !character->flags233.b0) {
+            int hp = character->health.hp;
             if (entity->below) {
                 if (hp < entity->threshold && entity->previousHp >= entity->threshold) {
                     EntityManager_trigger(D_8035b330, entity->triggerId, entity);

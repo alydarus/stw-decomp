@@ -16,8 +16,10 @@ struct V4 {
     V4(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; }
     V4 &operator+=(const V4 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
-struct M { float m[4][4]; };
-static inline V4 operator*(const M &m, const V3 &v) {
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+static inline V4 operator*(const M44 &m, const V3 &v) {
     return V4(v.x * m.m[0][0] + v.y * m.m[0][1] + v.z * m.m[0][2] + m.m[0][3],
               v.x * m.m[1][0] + v.y * m.m[1][1] + v.z * m.m[1][2] + m.m[1][3],
               v.x * m.m[2][0] + v.y * m.m[2][1] + v.z * m.m[2][2] + m.m[2][3]);
@@ -27,9 +29,6 @@ static inline V4 operator*(const V4 &a, float k) { return V4(a.x * k, a.y * k, a
 static inline V4 operator/(const V4 &a, float d) { float k = 1.0f / d; return V4(a.x * k, a.y * k, a.z * k); }
 struct Skeleton { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x23]; };
 /* pos, skeleton and matrices at the same offsets as in 80284404 */
-struct Player {
-    char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Skeleton *x188; M *bone_matrices;
-};
 static inline u8 bone(Skeleton *sk, int idx) {
     u8 b;
     if (sk == 0) {
@@ -43,10 +42,10 @@ static inline u8 bone(Skeleton *sk, int idx) {
     return b;
 }
 struct Entry { int bone; V3 p; int pad; };
-static inline M *boneMtx(Skeleton *sk, M *base, int id) { return &base[(signed char)bone(sk, id)]; }
+static inline M44 *boneMtx(Skeleton *sk, M44 *base, int id) { return &base[(signed char)bone(sk, id)]; }
 struct Table { char p0[8]; Entry **x8; };
 template <class T, int N> struct Array { T v[N]; T &operator[](int i) { return v[i]; } };
-struct Beam { char p0[0x200]; int x200; const Player *x204; int x208; float x20c; char p210[8]; Array<int, 0x20> x218; };
+struct Beam { char p0[0x200]; int x200; const Character *x204; int x208; float x20c; char p210[8]; Array<int, 0x20> x218; };
 extern "C" Table *D_8033f9d0[];
 extern "C" void *sda13_m6a54;
 /* 4.0, a named constant whose value this code did not see: the DOL divides 1.0 by it at run time (loads at
@@ -55,8 +54,8 @@ extern "C" const float sda2_m2c4c;
 extern "C" void SpriteEffectsManager_StartVaporised_8019714c(void *, V4 *, V4 *);
 extern "C" void SpriteEffectsManager_StartVaporised_80197178(void *, V4 *, V4 *);
 extern "C" void SpriteEffectsManager_ClearHandle(void *, int *);
-extern "C" void fn_8027f710(float f, Beam *o, int type, const Player *a);
-void fn_8027f710(float f, Beam *o, int type, const Player *a)
+extern "C" void fn_8027f710(float f, Beam *o, int type, const Character *a);
+void fn_8027f710(float f, Beam *o, int type, const Character *a)
 {
     Entry *e;
     int nb;
@@ -70,10 +69,10 @@ void fn_8027f710(float f, Beam *o, int type, const Player *a)
         for (int i = 0; (e = D_8033f9d0[o->x208]->x8[i]) != 0; i++) {
             for (int k = 0; (nb = e[k + 1].bone) != -1; k++) {
                 V4 s;
-                Skeleton *sk0 = o->x204->x188;
-                V4 p = *boneMtx(sk0, o->x204->bone_matrices, e[k].bone) * e[k].p;
-                Skeleton *sk1 = o->x204->x188;
-                V4 q = *boneMtx(sk1, o->x204->bone_matrices, nb) * e[k + 1].p;
+                Skeleton *sk0 = o->x204->anim.skeleton;
+                V4 p = *boneMtx(sk0, o->x204->anim.bone_matrices, e[k].bone) * e[k].p;
+                Skeleton *sk1 = o->x204->anim.skeleton;
+                V4 q = *boneMtx(sk1, o->x204->anim.bone_matrices, nb) * e[k + 1].p;
                 const V4 &d = q - p;
                 s = d / sda2_m2c4c;
                 int n = 4;
@@ -94,10 +93,10 @@ void fn_8027f710(float f, Beam *o, int type, const Player *a)
         for (int i = 0; (e = D_8033f9d0[o->x208]->x8[i]) != 0; i++) {
             for (int k = 0; (nb = e[k + 1].bone) != -1; k++) {
                 V4 s;
-                Skeleton *sk0 = o->x204->x188;
-                V4 p = *boneMtx(sk0, o->x204->bone_matrices, e[k].bone) * e[k].p;
-                Skeleton *sk1 = o->x204->x188;
-                V4 q = *boneMtx(sk1, o->x204->bone_matrices, nb) * e[k + 1].p;
+                Skeleton *sk0 = o->x204->anim.skeleton;
+                V4 p = *boneMtx(sk0, o->x204->anim.bone_matrices, e[k].bone) * e[k].p;
+                Skeleton *sk1 = o->x204->anim.skeleton;
+                V4 q = *boneMtx(sk1, o->x204->anim.bone_matrices, nb) * e[k + 1].p;
                 const V4 &d = q - p;
                 s = d / sda2_m2c4c;
                 int n = 4;

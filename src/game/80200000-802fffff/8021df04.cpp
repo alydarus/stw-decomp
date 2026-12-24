@@ -8,19 +8,19 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-struct V4 {
-float x, y, z, w;
-};
 struct V3 {
 float x, y, z;
 V3(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct C4 {
 u8 r, g, b, a;
 };
 struct C3 {
 u8 r, g, b;
 };
-struct SB {
+struct Skeleton {
 char p0[4];
 int x4;
 char p8[0x624 - 8];
@@ -34,20 +34,6 @@ float x1c;
 char p20[0xc];
 float x2c;
 char p30[0x10];
-};
-struct Q {
-char p0[0x3c];
-C3 x3c;
-};
-struct P {
-char p0[0x14];
-char x14[0xb4 - 0x14];
-u32 xb4;
-char pb8[0x188 - 0xb8];
-SB *skeleton;
-E *bone_matrices;
-char p190[0x310 - 0x190];
-Q *stats;    /* Character+0x310: health.stats (Health in include/include/w6_types.h) */
 };
 struct N8 {
 u32 a, b;
@@ -80,7 +66,7 @@ float Rng_float(int *);
 N8 *Table_get_word(void *, int);
 void fn_8021dc70(Part *, V4 *, V3 *, C4 *, float, float);
 u8 Effects_IsNearCamera(void *, const void *);
-void SpriteEffectsManager_StartBloodgush_80195818(void *, const P *, int, V3 *, int, C3);
+void SpriteEffectsManager_StartBloodgush_80195818(void *, const Character *, int, V3 *, int, C3);
 double __frsqrte(double);
 }
 static inline f32 My_sqrtf(f32 x) {
@@ -115,7 +101,7 @@ else cls = 3;
         return x;
     }
 }
-static inline u8 cur3(SB *s, int v) {
+static inline u8 cur3(Skeleton *s, int v) {
     u8 idx;
     s8 c;
     if (s == 0) return 0;
@@ -145,21 +131,21 @@ static inline float sq(float v) { return v * v; }
 static inline float len2(V4 *v) { return sq(v->z) + (sq(v->x) + sq(v->y)); }
 static inline void scl(V4 *d, float k) { d->x *= k; d->y *= k; d->z *= k; }
 static inline V4 *norm(V4 *d) { scl(d, 1.0f / My_sqrtf(len2(d))); return d; }
-static inline C3 col(const P *p) { return p->stats->x3c; }
-static inline void hit(const P *p, int id, V4 *v, V3 *e, float k, int n) {
+static inline C3 col(const Character *p) { return (*(C3 *)&p->health.stats->gore_colour_r); }
+static inline void hit(const Character *p, int id, V4 *v, V3 *e, float k, int n) {
     C3 c = col(p);
     set3((V3 *)v, e->x * k, e->y * k, e->z * k);
-    if (Effects_IsNearCamera(sda_m69c0, p->x14)) SpriteEffectsManager_StartBloodgush_80195818(sda_m6a54, p, id, (V3 *)v, n, c);
+    if (Effects_IsNearCamera(sda_m69c0, &p->pos)) SpriteEffectsManager_StartBloodgush_80195818(sda_m6a54, p, id, (V3 *)v, n, c);
 }
-static inline E *bone(const P *p, int i) { return &p->bone_matrices[i]; }
+static inline E *bone(const Character *p, int i) { return &((E *const)p->anim.bone_matrices)[i]; }
 static inline void stepTo(V3 *d, const V3 *a, const V3 *b, float k, float &x, float &y, float &z) { sub3(d, a, b); z = d->z * k; y = d->y * k; x = d->x * k; }
 static inline int slotAt(u32 i) { return D_803e03f4[i].bone; }
 static inline const V3 *at(V3 *v, const E *e) { set3(v, e->xc, e->x1c, e->x2c); return v; }
 static inline const V3 *at4(V4 *v, const E *e, float w) { set4(v, e->xc, e->x1c, e->x2c, w); return (V3 *)v; }
-extern "C" void fn_8021df04(O *o, const P *p, float t) {
+extern "C" void fn_8021df04(O *o, const Character *p, float t) {
     u8 gm;
     int *lst;
-    SB *lsb;
+    Skeleton *lsb;
     int cnt;
     u8 rm;
     int j;
@@ -192,10 +178,10 @@ extern "C" void fn_8021df04(O *o, const P *p, float t) {
     V4 v2;
     float d[4];
     o->x8 = 0.0f;
-    fl = (p->xb4 & 8) >> 3;
-    mt = p->bone_matrices;
+    fl = (p->kind_flags & 8) >> 3;
+    mt = ((E *const)p->anim.bone_matrices);
     o->x4 = 0.0666666030883789f;
-    e0 = &mt[(s8)cur3(p->skeleton, 4)];
+    e0 = &mt[(s8)cur3(p->anim.skeleton, 4)];
     xlo = -1.5f * t;
     ylo = 2.0f * t;
     yhi = 3.0f * t;
@@ -251,12 +237,12 @@ extern "C" void fn_8021df04(O *o, const P *p, float t) {
     }
     {
         C4 col2 = {0x80, 0x80, 0x80, 0x80};
-        lsb = p->skeleton;
+        lsb = p->anim.skeleton;
         for (int i = 0; i < 12; i++) {
             float sc2;
             E *e;
             o->x10[cnt].x0 = *Table_get_word(D_80359ce0 + 0x18, D_803e03f4[i].name);
-            e = &p->bone_matrices[(s8)cur3(lsb, slotAt(i))];
+            e = &((E *const)p->anim.bone_matrices)[(s8)cur3(lsb, slotAt(i))];
             set4(&pos2, e->xc, e->x1c, e->x2c, w3);
             sc2 = (1.2f - 1.0f) * Rng_float(&sda_m6630) + 1.0f;
             set3((V3 *)&vel2, dx * Rng_float(&sda_m6630) + xlo, dy * Rng_float(&sda_m6630) + ylo, dx * Rng_float(&sda_m6630) + xlo);

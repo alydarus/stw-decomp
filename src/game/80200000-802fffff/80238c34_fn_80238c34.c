@@ -10,24 +10,13 @@
      returns o->height - base.
    - .sdata2 (checked by hand): 6.0f at r2-0x3818.
    At body+0x188 the skeleton has 0x184 animation pointers starting at +0xc (8003b870..8a4). */
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { float x, y, z; } V3;
 typedef struct { char p0[0x14]; V3 pos; } Node;
-typedef struct { char p0[0xc]; Node *nodes[0x184]; } Rig;
-typedef struct {
-    char p0[0x14];
-    float x, y, z;
-    char p20[0x50 - 0x20];
-    float yaw;
-    char p54[0x184 - 0x54];
-    float scale;
-    Rig *rig;
-} Body;
+typedef struct Skeleton { char p0[0xc]; Node *nodes[0x184]; } Skeleton;
 typedef struct { char p0[0x58]; float level; } Ref;
 typedef struct {
-    char p0[4];
-    Body *body;
-    char p8[0x10 - 8];
+    ActivityData base;
     Ref *ref;
     char p14[0x20 - 0x14];
     float ratio;
@@ -38,12 +27,12 @@ extern double cos(double);
 extern double sin(double);
 extern void Grid_DropPointToFloor(void *grid, V3 *at);
 
-static inline float ground_offset(Probe *o, Body *b, const Node *n, float base)
+static inline float ground_offset(Probe *o, Character *b, const Node *n, float base)
 {
     float pz, px, cs, yaw, x, sn;
     V3 at;
-    px = b->x;
-    pz = b->z;
+    px = b->pos.x;
+    pz = b->pos.z;
     x = n->pos.x;
     at.x = x;
     at.y = n->pos.y;
@@ -64,9 +53,9 @@ static inline float ground_offset(Probe *o, Body *b, const Node *n, float base)
 void fn_80238c34(Probe *o, u8 grounded, int idx, float base)
 {
     float d;
-    Body *b = o->body;
-    Node *n = b->rig->nodes[idx];
-    float scale = b->scale * n->pos.y;
+    Character *b = o->base.owner;
+    Node *n = b->anim.skeleton->nodes[idx];
+    float scale = b->anim.scale * n->pos.y;
     if (grounded) {
         d = ground_offset(o, b, n, base);
     } else {

@@ -126,3 +126,11 @@ int fn_80259338(Ring *ring, u8 countOnly, float r) {
     }
     return found;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, AT(Unit, pos, Shared_Character, pos) && AT(Unit, kind, Shared_Character, char_type) && AT(Unit, grip, Shared_Character, anim.skeleton) &&
+    AT(Unit, bones, Shared_Character, anim.bone_matrices) && AT(Unit, health, Shared_Character, corpse_time) && AT(Unit, f233, Shared_Character, flags233) &&
+    AT(Unit, flags24c, Shared_Character, activity) && AT(Unit, activity_owner, Shared_Character, activity.character) && AT(Unit, order_cur, Shared_Character, order_cur) &&
+    AT(Unit, order_next, Shared_Character, order_next) && AT(Unit, nextInCell, Shared_Character, link.next));
+SAME_LAYOUT(Ring, AT(Ring, owner, Shared_ActivityData, owner));

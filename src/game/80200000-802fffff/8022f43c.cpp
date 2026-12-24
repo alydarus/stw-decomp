@@ -1,8 +1,8 @@
 /* 8022f43c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func f__1AFP1BUcUci */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct T { char p[0xc4]; int xc4; };
 struct B {
     virtual void v0();
     virtual void v1();
@@ -46,7 +46,7 @@ struct B {
     virtual void v39();
     virtual void v40();
     virtual void v41();
-    virtual T *v42();
+    virtual Character *v42();
     virtual void v43();
     virtual void v44();
     virtual unsigned char v45();
@@ -149,15 +149,15 @@ extern "C" {
 extern unsigned int D_804575a0[];
 extern char *sda_m69c0;
 unsigned char fn_80066434(A *);
-unsigned int Character_GetAttackDamage(T *, short *, short *, int);
-void Character_RumbleShort(T *);
+unsigned int Character_GetAttackDamage(Character *, short *, short *, int);
+void Character_RumbleShort(Character *);
 void fn_80221ed0(char *, int);
 }
-static inline int ok(A *o, T *t) {
-    return (o->x20 == 0 && t->xc4 == 0) || (o->x20 == 2 && t->xc4 != 0) || o->x20 == 1;
+static inline int ok(A *o, Character *t) {
+    return (o->x20 == 0 && t->char_type == 0) || (o->x20 == 2 && t->char_type != 0) || o->x20 == 1;
 }
 unsigned char A::f(B *b, unsigned char c, unsigned char d, int e) {
-    T *t;
+    Character *t;
     unsigned int k;
     if (D_804575a0[0] && fn_80066434(this)) goto out;
     if (d) {
@@ -170,7 +170,7 @@ unsigned char A::f(B *b, unsigned char c, unsigned char d, int e) {
     t = b->v42();
     if (c) {
         if (t) {
-            if ((x20 == 0 && t->xc4 == 0) || (x20 == 2 && t->xc4 != 0) || x20 == 1) k = 0x14;
+            if ((x20 == 0 && t->char_type == 0) || (x20 == 2 && t->char_type != 0) || x20 == 1) k = 0x14;
             else k = 0;
         } else {
             if ((x20 == 2 && !b->v45()) || x20 == 1) k = 0x14;
@@ -178,7 +178,7 @@ unsigned char A::f(B *b, unsigned char c, unsigned char d, int e) {
         }
     } else if (t) {
         if (x38) x38->v3(x24, 0);
-        if ((x20 == 0 && t->xc4 == 0) || (x20 == 2 && t->xc4 != 0) || x20 == 1) {
+        if ((x20 == 0 && t->char_type == 0) || (x20 == 2 && t->char_type != 0) || x20 == 1) {
             short s1;
             short s2;
             k = Character_GetAttackDamage(t, &s1, &s2, 0);
@@ -188,7 +188,7 @@ unsigned char A::f(B *b, unsigned char c, unsigned char d, int e) {
     }
     if (k) v80(k, 0);
     if (k) {
-        if (t && t->xc4 == 0) Character_RumbleShort(t);
+        if (t && t->char_type == 0) Character_RumbleShort(t);
         fn_80221ed0(sda_m69c0, e);
     }
     return 1;

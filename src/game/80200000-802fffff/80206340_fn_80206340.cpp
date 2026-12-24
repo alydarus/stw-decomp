@@ -88,3 +88,7 @@ extern "C" void fn_80206340(O *o) {
         Activities_StartDeathStanding_v1(&o->actor->activity, 0, 0);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Actor, sizeof(Actor) == sizeof(Shared_Character));

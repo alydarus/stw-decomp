@@ -43,6 +43,8 @@ struct V4 {
     V4 operator*(f32 scale) const { return V4(x * scale, y * scale, z * scale); }
     V4 operator+(const V4 &add) const { return V4(x + add.x, y + add.y, z + add.z); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 static U16Obj sda_m6390(0x7fff);
 static U16Obj sda_m638c(0x4000);
@@ -85,8 +87,6 @@ struct Flags12f {
     u8 b3 : 1; /* mask 0x10 */
     u8 lo : 4;
 };
-struct Health { char p0[0x28]; f32 x28; };
-struct Character { char p0[0x310]; Health health; };
 struct SteeringHelper { char p0[0x78]; int move_mode; };
 struct O {
     void *vt;

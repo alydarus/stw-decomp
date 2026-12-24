@@ -2,6 +2,7 @@
 /* GC 8025bf80 sets the owner bit and effect2.on. 80258354 and 8025c54c locate the trail.
    80066840 activates +0x1c and 8025c588 tests +0x3c before advancing it. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct {
     char p0[0x1c];
@@ -17,32 +18,25 @@ typedef struct {
     u8 effect2On;
 } Band;
 
-typedef struct {
-    char p0[0x5d0];
-    struct { u8 : 4; u8 b4 : 1; } flags5d0;
-} Owner;
 
 typedef struct {
-    int flags;
-    Owner *owner;
-    int id;
-    void *vtbl;
-} Activity;
+    ActivityData base;
+} OwnActivity;
 
 extern char D_8033DF54[];
 extern char D_80448BC0[];
 extern Band *sda13_m62a8;
 void fn_8025cf28(Trail *);
 void fn_802556a0(char *, int);
-void __dt__8ActivityFv(Activity *, int);
+void __dt__8ActivityFv(OwnActivity *, int);
 
-Activity *fn_8025c158(Activity *activity)
+OwnActivity *fn_8025c158(OwnActivity *activity)
 {
     if (activity != NULL) {
-        activity->vtbl = D_8033DF54;
+        activity->base.vtbl = D_8033DF54;
         if (!sda13_m62a8->trail->stopped && sda13_m62a8->trail->active)
             fn_8025cf28(sda13_m62a8->trail);
-        activity->owner->flags5d0.b4 = 0;
+        activity->base.owner->flags5d0.b4 = 0;
         sda13_m62a8->effect2On = 0;
         fn_802556a0(D_80448BC0, 0);
         __dt__8ActivityFv(activity, 0);

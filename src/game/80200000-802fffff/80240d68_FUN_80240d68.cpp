@@ -20,14 +20,13 @@ struct V4 {
     }
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
 };
-struct Oc0 { char p0[0x1d]; u8 x1d; };
-struct O3c { char p0[0x14]; V4 x14; char p24[0xc0 - 0x24]; Oc0 *xc0; };
-struct O2c { char p0[0x14]; V4 x14; char p24[0x30c - 0x24]; u8 state30c; char p30d[0x320 - 0x30d]; f32 x320; };
-struct Ofc { char p0[0x24c]; u8 activity; };
-struct O28 { char p0[0xfc]; Ofc *xfc; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct PowerState { char p0[0x1d]; u8 x1d; };
+struct O28 { char p0[0xfc]; Character *xfc; };
 struct O34 { char p0[0x78]; int x78; };
 struct O {
-    char p0[0x28]; O28 *x28; O2c *x2c; char p30[4]; O34 *x34; char p38[4]; O3c *x3c;
+    char p0[0x28]; O28 *x28; Character *x2c; char p30[4]; O34 *x34; char p38[4]; Character *x3c;
     char p40[0x120 - 0x40]; f32 x120; f32 x124; int x128; char p12c[3]; u8 x12f;
 };
 struct T0 { float x0; float x4; float x8; };
@@ -76,45 +75,45 @@ void FUN_80240d68(O *o)
     u8 k;
     u8 f;
     r = sda13_m7c28 * o->x124;
-    D_804482f4 = xb9c30(o->x3c->x14);
+    D_804482f4 = xb9c30(o->x3c->pos);
     fn_802413b4(o, t, &D_804482f4);
     if ((o->x12f >> 5) & 1) {
-        V4 g = xb9c30(o->x2c->x14);
-        d = xb9f00(&g, &o->x2c->x14);
+        V4 g = xb9c30(o->x2c->pos);
+        d = xb9f00(&g, &o->x2c->pos);
     } else {
-        d = xb9f00(&o->x3c->x14, &o->x2c->x14);
+        d = xb9f00(&o->x3c->pos, &o->x2c->pos);
     }
     fn_80241944(o, &v, &b, &D_804482f4, d, t);
     k = 0;
     f = 1;
     {
-        if (!((o->x28->xfc->activity >> 5) & 1)) { if (!((o->x28->xfc->activity >> 6) & 1)) f = 0; }
+        if (!((WHOLE_BYTE(o->x28->xfc->activity.data.flags.byte.hi) >> 5) & 1)) { if (!((WHOLE_BYTE(o->x28->xfc->activity.data.flags.byte.hi) >> 6) & 1)) f = 0; }
     }
-    if (f || ((o->x12f >> 5) & 1 && (o->x2c->state30c >> 7) & 1)) {
+    if (f || ((o->x12f >> 5) & 1 && (WHOLE_BYTE(o->x2c->state30c) >> 7) & 1)) {
         if ((o->x12f >> 5) & 1) {
             k = 1;
         } else {
-            Oc0 *p = o->x3c->xc0;
+            PowerState *p = o->x3c->power;
             if (p && p->x1d) k = 1;
         }
-        if (o->x2c->x320 < 49.0f) {
+        if (o->x2c->health.dist_sq < 49.0f) {
             GrabModule_SetState(o, 0);
         } else {
             GrabModule_SetState(o, 0);
-            if (o->x2c->x320 < 225.0f || o->x2c->x320 > r * r) k = 1;
+            if (o->x2c->health.dist_sq < 225.0f || o->x2c->health.dist_sq > r * r) k = 1;
             else if (o->x120 <= D_80360434.x0) k = 1;
         }
     }
     static u8 s = 1;
     f = 0;
     if (k && s) f = 1;
-    if (f && fn_80241714(o, &b, &o->x2c->x14, d)) {
+    if (f && fn_80241714(o, &b, &o->x2c->pos, d)) {
         fn_8023fa7c(o, &v, &b, d);
         if ((o->x12f >> 5) & 1) o->x128 = 9;
         else o->x128 = 7;
     } else {
         f = 0;
-        if (o->x2c->x320 > r * r || 10.0f + o->x120 < D_80360434.x0) f = 1;
+        if (o->x2c->health.dist_sq > r * r || 10.0f + o->x120 < D_80360434.x0) f = 1;
         if (f) o->x34->x78 = 1;
         else o->x34->x78 = 0;
         fn_80136414(o->x34, &v, &v, 0);

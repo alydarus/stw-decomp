@@ -23,9 +23,10 @@
 struct V3 { f32 x, y, z; V3(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
+#define SHARED_OWN_V3
 struct Hdr { char p0[4]; f32 at004; };
 struct Anim { char p0[4]; Hdr *at004; char p8[0x30 - 8]; u8 b7 : 1, fmt : 7; u8 at031; };
-struct O { ActivityData base; char p10[0x14 - 0x10]; u8 at014; u8 at015; };
+struct O { ActivityData activity; char p10[0x14 - 0x10]; u8 at014; u8 at015; };
 extern "C" M44 D_804494e8;
 static inline M44 *bone_mtx(Character *c, int n) {
     u8 k;
@@ -39,17 +40,17 @@ static inline V3 col2(const M44 *m) { return V3(m->m[0][2], m->m[1][2], m->m[2][
 static inline bool y_dominant(const V3 &v) { return v.y * v.y > v.x * v.x + v.z * v.z; }
 extern "C" void fn_8025a26c(O *o) {
     if (!o->at014 && !o->at015) {
-        if (b1_of(o->base.owner)) {
-            Skeleton *sk = o->base.owner->anim.skeleton;
+        if (b1_of(o->activity.owner)) {
+            Skeleton *sk = o->activity.owner->anim.skeleton;
             void *const *ad = sk->anim_data;
-            if (static_cast<const Anim *>(ad[o->base.owner->anim.clip_id])->fmt == 2) {
-                if (o->base.owner->anim.time > 0.05f * static_cast<const Anim *>(ad[o->base.owner->anim.clip_id])->at031) o->base.owner->flags234.b1 = 0;
+            if (static_cast<const Anim *>(ad[o->activity.owner->anim.clip_id])->fmt == 2) {
+                if (o->activity.owner->anim.time > 0.05f * static_cast<const Anim *>(ad[o->activity.owner->anim.clip_id])->at031) o->activity.owner->flags234.b1 = 0;
             } else {
                 f32 len = static_cast<const Anim *>(ad[0])->at004->at004;
-                if (bone_mtx(o->base.owner, 0)->m[1][3] - o->base.owner->ground_y > len / 2.0f) {
-                    const V3 &up = col2(o->base.owner->anim.bone_matrices);
+                if (bone_mtx(o->activity.owner, 0)->m[1][3] - o->activity.owner->ground_y > len / 2.0f) {
+                    const V3 &up = col2(o->activity.owner->anim.bone_matrices);
                     bool u = y_dominant(up);
-                    if (!u) o->base.owner->flags234.b1 = 0;
+                    if (!u) o->activity.owner->flags234.b1 = 0;
                 }
             }
         }

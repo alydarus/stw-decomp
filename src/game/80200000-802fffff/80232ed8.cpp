@@ -7,8 +7,6 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct V3 { f32 x, y, z; } V3;
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -21,16 +19,17 @@ struct V4 {
         return xx + yy + zz;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 typedef struct Snd Snd;
 typedef struct V { void *x0; char p4[0x78 - 4]; Snd *x78; char p7c[0x82 - 0x7c]; u16 x82; u32 x84; } V;
-struct Snd { u32 x0; u32 x4; BF x8; char p9[3]; V **xc; };
-typedef struct P { char p0[0x14]; V4 pos; } P;
+struct Snd { u32 x0; u32 x4; Bits8 x8; char p9[3]; V **xc; };
 typedef struct P2 { char p0[0x10]; V4 pos; } P2;
 typedef struct W { char p0[0x5c]; P2 *x5c; } W;
 typedef struct O {
     char p0[0x20]; V4 pos; int x30; char p34[0x50 - 0x34]; int x50; u16 x54, x56; Snd s58;
 } O;
-extern P *sda_m7708;
+extern Character *sda_m7708;
 extern W D_803a871c;
 extern char *sda_m69c0;
 extern u8 fn_80264810(V *);

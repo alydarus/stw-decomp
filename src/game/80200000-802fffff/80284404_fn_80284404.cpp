@@ -26,7 +26,6 @@
    S_80071c04 is a view of the grid cell prefix used by fn_801283a0 (list head +0x100). Skeleton is public. */
 #include "match/ctx.h"
 
-typedef struct { f32 x, y, z, w; } P80284404;
 /* Xbox: operator- 0x1ad760 returns a new vector, mag2 0x1ad530 is x*x + y*y + z*z */
 struct V3 {
     f32 x, y, z;
@@ -34,29 +33,15 @@ struct V3 {
     V3 operator-(const V3 &r) const { return V3(x - r.x, y - r.y, z - r.z); }
     f32 mag2() const { return x * x + y * y + z * z; }
 };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 typedef struct { f32 m[16]; } M80284404;
 typedef struct { u8 pad0[0x30]; u8 x30_7 : 1; u8 x30 : 7; u8 pad31[0x3c - 0x31]; s8 x3c; } Anim80284404;
 typedef u8 uchar;
 #include "include/skeleton_generated.h"
-typedef struct Character80284404 {
-    u8 pad0[0x14];
-    V3 pos;
-    u8 pad20[0x188 - 0x20];
-    Skeleton *skeleton;
-    M80284404 *bone_matrices;
-    u8 pad190[0x1ac - 0x190];
-    int anim_id;
-    u8 pad1b0[0x232 - 0x1b0];
-    u8 alliance_group;
-    u8 flags233;
-    u8 pad234[0x5f4 - 0x234];
-    int weapon_kind;
-    u8 pad5f8[0x61c - 0x5f8];
-    struct Character80284404 *x61c;
-} Character80284404;
-typedef struct { u8 pad0[0x100]; Character80284404 *x100; } S_80071c04;
-typedef struct { u8 pad0[4]; Character80284404 *x4; u8 pad8[8]; u8 x10; } O80284404;
-typedef struct { Character80284404 *x0; f32 x4; u8 x8; } T80284404;
+typedef struct { u8 pad0[0x100]; Character *x100; } S_80071c04;
+typedef struct { u8 pad0[4]; Character *x4; u8 pad8[8]; u8 x10; } O80284404;
+typedef struct { Character *x0; f32 x4; u8 x8; } T80284404;
 
 extern "C" {
 extern f32 D_80454bc0[16];
@@ -64,14 +49,14 @@ extern int D_80351b98[];
 extern unsigned int D_8038ca98[];
 extern T80284404 D_80454c0c[100];
 extern void *D_80478748;
-extern void WeaponVolume_world_points_single(const int *, P80284404 *, const f32 *);
-extern void WeaponVolume_world_points(const int *, int, P80284404 *, const f32 *);
-extern void Grid_GetCellsInRadius(void *, const P80284404 *, f32, S_80071c04 **, int, u8 *);
+extern void WeaponVolume_world_points_single(const int *, V4 *, const f32 *);
+extern void WeaponVolume_world_points(const int *, int, V4 *, const f32 *);
+extern void Grid_GetCellsInRadius(void *, const V4 *, f32, S_80071c04 **, int, u8 *);
 }
 
 /* Xbox 0x22cf0 (Character method; null skeleton gives the default matrix) */
-static inline const f32 *bone_matrix_80284404(Character80284404 *c, int j) {
-    Skeleton *s = c->skeleton;
+static inline const f32 *bone_matrix_80284404(Character *c, int j) {
+    Skeleton *s = c->anim.skeleton;
     const f32 *m;
     if (s == 0) {
         m = D_80454bc0;
@@ -80,13 +65,13 @@ static inline const f32 *bone_matrix_80284404(Character80284404 *c, int j) {
         u8 idx = b;
         if (b < 0x23) idx = s->bone_map[b];
         if (idx >= s->bone_count) idx = s->bone_map[0];
-        m = c->bone_matrices[idx].m;
+        m = ((M80284404 *)c->anim.bone_matrices)[idx].m;
     }
     return m;
 }
 
 /* Xbox 0x43400: Character method (pts, k); the caller picks k from the current animation */
-static inline void weapon_points_80284404(Character80284404 *c, P80284404 *pts, int k) {
+static inline void weapon_points_80284404(Character *c, V4 *pts, int k) {
     if (k == 0x3c) {
         WeaponVolume_world_points_single(&c->weapon_kind, pts, bone_matrix_80284404(c, D_80351b98[c->weapon_kind]));
     } else {
@@ -104,17 +89,17 @@ static inline void swap_80284404(T80284404 *p, T80284404 *q) {
 
 extern "C" void fn_80284404(O80284404 *o) {
     Anim80284404 *a;
-    P80284404 pts[4];
+    V4 pts[4];
     S_80071c04 *cells[9];
     u8 n;
-    Character80284404 *c;
+    Character *c;
     u32 i;
     int j;
     u8 swapped;
     int group;
 
     o->x10 = 0;
-    a = static_cast<Anim80284404 *>(o->x4->skeleton->anim_data[o->x4->anim_id]);
+    a = static_cast<Anim80284404 *>(o->x4->anim.skeleton->anim_data[o->x4->anim.clip_id]);
     weapon_points_80284404(o->x4, pts, a->x30 == 1 ? a->x3c : 0x3c);
     Grid_GetCellsInRadius(D_80478748, pts, 8.0f, cells, 9, &n);
     group = o->x4->alliance_group;
@@ -122,11 +107,11 @@ extern "C" void fn_80284404(O80284404 *o) {
         c = cells[i]->x100;
         while (c != 0) {
             if (!ally(c->alliance_group, group)) {
-                c = c->x61c;
-            } else if ((c->flags233 >> 7 & 1) || (c->flags233 >> 4 & 1)) {
-                c = c->x61c;
+                c = c->link.next;
+            } else if ((WHOLE_BYTE(c->flags233) >> 7 & 1) || (WHOLE_BYTE(c->flags233) >> 4 & 1)) {
+                c = c->link.next;
             } else {
-                V3 v = c->pos - o->x4->pos;
+                V3 v = (*(V3 *)&c->pos) - (*(V3 *)&o->x4->pos);
                 f32 d = v.mag2();
                 if (d < 144.0f) {
                     if (o->x10 >= 100) break;
@@ -135,7 +120,7 @@ extern "C" void fn_80284404(O80284404 *o) {
                     D_80454c0c[o->x10].x8 = 0;
                     o->x10++;
                 }
-                c = c->x61c;
+                c = c->link.next;
             }
         }
     }

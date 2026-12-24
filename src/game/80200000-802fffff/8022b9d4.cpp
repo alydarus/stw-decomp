@@ -160,3 +160,7 @@ extern "C" void fn_8022b9d4(Smash *t) {
     ActiveCharacters_RumbleLong(&D_80358f58);
     fn_801472a8(D_803a871c, 0);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Actor, sizeof(Actor) == sizeof(Shared_Character));

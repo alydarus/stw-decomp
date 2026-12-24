@@ -56,6 +56,9 @@ struct V4 {
     V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct RGBA { u8 r, g, b, a; };
 struct LC {
     RGBA c0, c1;
@@ -68,7 +71,7 @@ struct LC {
 typedef f32 Mtx[3][4];
 struct M64 { Mtx m; f32 pad[4]; };
 struct E;
-struct Q {
+struct Skeleton {
     u8 pad0[4];
     int bone_count;
     int file_count;
@@ -79,25 +82,9 @@ struct Q {
 };
 struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[0xb]; s8 b3c; };
 struct C3 { u8 r, g, b; };
-struct XS { char p[0x3c]; C3 col; };
-struct O {
-    char pad[0x14];
-    V4 pos;
-    char pad2[0x188 - 0x24];
-    Q *skeleton;
-    M64 *bone_matrices;
-    char pad3[0x1ac - 0x190];
-    int anim_id;
-    char pad4[0x310 - 0x1b0];
-    XS *stats;
-    char pad5[0x5f4 - 0x314];
-    int weapon_kind;
-};
 struct T {
-    int a;
-    O *o;
-    char pad[0x10];
-    O *victim;
+    ActivityData base; char p10[0x18 - 0x10];
+    Character *victim;
     char pad2[0x20];
     f32 f3c;
     int victimSlot;
@@ -117,19 +104,19 @@ extern BIG D_8035a138;
 extern "C" {
 void fn_8028bbe0(void *, V4 *, f32);
 void FlashLight_Start(void *, V4 *, V4 *, int, f32, f32);
-int fn_80275374(void *, int, f32, O *, LC *);
+int fn_80275374(void *, int, f32, Character *, LC *);
 void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
 void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
 void fn_800dff4c(void *, f32 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
-void fn_80200ee4(void *, O *);
+void fn_80200ee4(void *, Character *);
 u8 LightList_AddTemporary(void *, V4 *, C3 *, int, int, f32, f32);
 u8 Effects_IsNearCamera(char *, V4 *);
-void SpriteEffectsManager_StartBloodgush_801958f0(void *, O *, int, V4 *, int, C3, int, int);
+void SpriteEffectsManager_StartBloodgush_801958f0(void *, Character *, int, V4 *, int, C3, int, int);
 }
-static inline Mtx *getm(O *o, int j) {
+static inline Mtx *getm(Character *o, int j) {
     Mtx *m;
-    Q *q = o->skeleton;
+    Skeleton *q = o->anim.skeleton;
     if (q == 0) {
         m = &D_80454bc0;
     } else {
@@ -137,18 +124,18 @@ static inline Mtx *getm(O *o, int j) {
         u8 idx = sj;
         if (sj < 0x23) idx = q->bone_map[sj];
         if (idx >= q->bone_count) idx = q->bone_map[0];
-        m = &o->bone_matrices[idx].m;
+        m = &((M64 *)o->anim.bone_matrices)[idx].m;
     }
     return m;
 }
-static inline void bone(O *o, f32 *mm) {
-    E *e = o->skeleton->anim_data[o->anim_id];
+static inline void bone(Character *o, f32 *mm) {
+    E *e = o->anim.skeleton->anim_data[o->anim.clip_id];
     int k = e->lo == 1 ? e->b3c : 0x3c;
     if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
     else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
-static inline s8 bidx(O *o) {
-    Q *q = o->skeleton;
+static inline s8 bidx(Character *o) {
+    Skeleton *q = o->anim.skeleton;
     u8 idx;
     if (q == 0) {
         idx = 0;
@@ -158,16 +145,16 @@ static inline s8 bidx(O *o) {
     }
     return idx;
 }
-static inline C3 colOf(const O *p) { return p->stats->col; }
-static inline void spawn(O *o, int n, V4 *v, int k, C3 c, int f) {
+static inline C3 colOf(const Character *p) { return (*(C3 *)&p->health.stats->gore_colour_r); }
+static inline void spawn(Character *o, int n, V4 *v, int k, C3 c, int f) {
     if (Effects_IsNearCamera(g_world, &o->pos)) SpriteEffectsManager_StartBloodgush_801958f0(g_effects, o, n, v, k, c, f, 0);
 }
 extern "C" void fn_802830ec(T *t) {
-    switch (t->o->weapon_kind) {
+    switch (t->base.owner->weapon_kind) {
     case 0:
     case 0x19: {
         V4 m[4];
-        bone(t->o, (f32 *)m);
+        bone(t->base.owner, (f32 *)m);
         {
             V4 a = t->victim->pos;
             a.y = m[0].y;
@@ -190,7 +177,7 @@ extern "C" void fn_802830ec(T *t) {
         static LC lc(ka, kb);
         V4 m[4];
         t->victimSlot = fn_80275374(g_world + 0x134, 5, -1.0f, t->victim, &lc);
-        bone(t->o, (f32 *)m);
+        bone(t->base.owner, (f32 *)m);
         fn_800dff4c(D_8038d9e0, (f32 *)m, 1.0f);
         {
             V4 p0 = m[0];
@@ -202,12 +189,12 @@ extern "C" void fn_802830ec(T *t) {
     }
     case 2: {
         /* ORIGINAL READS UNSET VALUE: v.w (0x80283688 stfs f5,0x34(r1); f5 never written) */
-        V4 v = (t->o->pos - t->victim->pos) * sda13_m7b10;
-        spawn(t->o, bidx(t->o), &v, 100, colOf(t->victim), 1);
+        V4 v = (t->base.owner->pos - t->victim->pos) * sda13_m7b10;
+        spawn(t->base.owner, bidx(t->base.owner), &v, 100, colOf(t->victim), 1);
         break;
     }
     case 3:
-        fn_80200ee4(&D_803d6c24[0], t->o);
+        fn_80200ee4(&D_803d6c24[0], t->base.owner);
         break;
     }
 }

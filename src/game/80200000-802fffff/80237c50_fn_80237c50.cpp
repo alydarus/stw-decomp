@@ -20,6 +20,8 @@ struct V4 {
     void operator*=(f32 s) { x *= s; y *= s; z *= s; }
     f32 len() const { return sqrtf(x * x + y * y + z * z); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct Entry {
     u8 pad0[0x34];
@@ -27,19 +29,11 @@ struct Entry {
     f32 end;
 };
 
-struct Table {
+struct Skeleton {
     u8 pad0[0xc];
     Entry *clips[0x184];
 };
 
-struct Owner {
-    u8 pad0[0x188];
-    Table *clips;
-    u8 pad18c[0x198 - 0x18c];
-    f32 time;
-    u8 pad19c[0x1ac - 0x19c];
-    int anim;   /* animation id (CONTRIBUTING.md, animation id ruling) */
-};
 
 struct Strafe {
     u8 pad0[0xb8];
@@ -49,9 +43,7 @@ struct Strafe {
 };
 
 struct Ctl {
-    u8 pad0[4];
-    Owner *owner;
-    u8 pad8[0x10 - 8];
+    ActivityData base;
     Strafe *strafe;
 };
 
@@ -70,11 +62,11 @@ static inline bool near_zero(f32 x)
 
 extern "C" void fn_80237c50(Ctl *c, V4 *out)
 {
-    Owner *ow = c->owner;
-    Entry *e = ow->clips->clips[ow->anim];
+    Character *ow = c->base.owner;
+    Entry *e = ow->anim.skeleton->clips[ow->anim.clip_id];
     f32 start = e->start;
     f32 end = e->end;
-    if (ow->time < start || ow->time > end)
+    if (ow->anim.time < start || ow->anim.time > end)
         return;
     Strafe *s = c->strafe;
     f32 amount = s->amount;

@@ -2,13 +2,14 @@
 /* character fields named as in include/include/w6_types.h (Character: +0xc4 char_type, +0x188 skeleton, +0x194.. animation state, +0x1ac anim_id) */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
 
 typedef struct {
     char p00[0x18];
     f32 x18;
 } J;
 
-typedef struct {
+typedef struct Skeleton {
     char p000[0x48c];
     J *x48c;
     J *x490;
@@ -21,13 +22,8 @@ typedef struct {
     char p4b8[0x4c4 - 0x4b8];
     J *x4c4;
     J *x4c8;
-} S;
+} Skeleton;
 
-typedef struct {
-    char p000[0x184];
-    f32 x184;
-    S *skeleton;
-} E;
 
 typedef struct {
     char p00[0x58];
@@ -37,9 +33,7 @@ typedef struct {
 } C;
 
 typedef struct {
-    char p00[0x04];
-    E *x04;
-    char p08[0x10 - 0x08];
+    ActivityData base;
     C *x10;
     char p14[0x20 - 0x14];
     f32 x20;
@@ -51,7 +45,7 @@ void fn_80238a68(O *o, u8 flag, f32 target) {
     f32 a = 0.0f;
     f32 b = 0.0f;
     f32 diff;
-    E *e;
+    Character *e;
     J *r;
     J *l;
     f32 ratio;
@@ -59,28 +53,28 @@ void fn_80238a68(O *o, u8 flag, f32 target) {
     f32 total;
 
     if (flag) {
-        e = o->x04;
-        r = e->skeleton->x4b0;
-        l = e->skeleton->x4b4;
-        a = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
+        e = o->base.owner;
+        r = e->anim.skeleton->x4b0;
+        l = e->anim.skeleton->x4b4;
+        a = ((e->anim.scale * (l->x18 + r->x18)) / 2.0f);
 
-        e = o->x04;
-        r = e->skeleton->x49c;
-        l = e->skeleton->x4a0;
-        b = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
+        e = o->base.owner;
+        r = e->anim.skeleton->x49c;
+        l = e->anim.skeleton->x4a0;
+        b = ((e->anim.scale * (l->x18 + r->x18)) / 2.0f);
 
         diff = (o->x10->x68 - b) - target;
     } else {
-        e = o->x04;
-        r = e->skeleton->x4c4;
-        l = e->skeleton->x4c8;
-        a = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
+        e = o->base.owner;
+        r = e->anim.skeleton->x4c4;
+        l = e->anim.skeleton->x4c8;
+        a = ((e->anim.scale * (l->x18 + r->x18)) / 2.0f);
         a = fabsf_ptr(&a);
 
-        e = o->x04;
-        r = e->skeleton->x48c;
-        l = e->skeleton->x490;
-        b = ((e->x184 * (l->x18 + r->x18)) / 2.0f);
+        e = o->base.owner;
+        r = e->anim.skeleton->x48c;
+        l = e->anim.skeleton->x490;
+        b = ((e->anim.scale * (l->x18 + r->x18)) / 2.0f);
         b = fabsf_ptr(&b);
 
         diff = target - (b + o->x10->x58);

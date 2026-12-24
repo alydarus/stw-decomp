@@ -1,20 +1,17 @@
 /* 8023fa14 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Wait__5ChaseFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character {
-    char p0[0x24c];
-    Bits x24c;
-    char p24d[0x254 - 0x24d];
-    int activity;
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
     bool IsMoving() {       /* as in 8018dc54 */
         bool moving = true;
-        if (!x24c.b5) {
-            if (!x24c.b6) moving = false;
+        if (!activity.data.flags.half.f2) {
+            if (!activity.data.flags.half.f1) moving = false;
         }
         return moving;
     }
@@ -35,7 +32,7 @@ struct Chase {
     void Wait();
 };
 void Chase::Wait() {
-    if (target->activity == 26 && !brain->owner->IsMoving()) return;
+    if (target->activity.data.id == 26 && !((CharacterFns *)brain->owner)->IsMoving()) return;
     tries++;
     until = sda13_m7c24 + D_80360434.now;
     state = 5;

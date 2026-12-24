@@ -12,15 +12,15 @@
      as its stack argument; the GC body does not read it. */
 /* ORIGINAL READS UNSET VALUE: f4 at 80240d30: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct V3 { f32 x, y, z; };
-struct V4 : V3 {
+struct OwnV4 : V3 {
     f32 w;
-    V4() {}
-    V4(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
-    V4(const V4 &v) { *this = v; }
-    V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
-    V4 &operator/=(f32 k) {
+    OwnV4() {}
+    OwnV4(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
+    OwnV4(const OwnV4 &v) { *this = v; }
+    OwnV4 &operator=(const OwnV4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    OwnV4 &operator/=(f32 k) {
         f32 i = 1.0f / k;
         x *= i;
         y *= i;
@@ -29,7 +29,6 @@ struct V4 : V3 {
     }
 };
 /* target: the Character that 80241cd8 stores here; pos as in character_generated.h */
-struct Body { char p0[0x14]; V4 pos; };
 
 extern "C" f32 D_80478058;
 
@@ -37,26 +36,26 @@ static inline int rnd(f32 t) { return t >= 0.0f ? (int)(0.5f + t) : (int)(t - 0.
 
 struct O {
     char p0[0x3c];
-    Body *target;
-    void snap(V4 *out, const V4 *p) {
-        V4 t = *p;
+    Character *target;
+    void snap(OwnV4 *out, const OwnV4 *p) {
+        OwnV4 t = *p;
         t /= D_80478058;
         int ix = rnd(t.x);
         int iz = rnd(t.z);
-        *out = V4(D_80478058 * ix, p->y, D_80478058 * iz);
+        *out = OwnV4(D_80478058 * ix, p->y, D_80478058 * iz);
     }
 };
 
 extern "C" {
-void fn_802413b4(O *o, V4 *box, V4 *pos);
-void fn_8023ffd0(O *o, V4 *box);
-void fn_8023fe4c(O *o, V4 *box);
+void fn_802413b4(O *o, OwnV4 *box, OwnV4 *pos);
+void fn_8023ffd0(O *o, OwnV4 *box);
+void fn_8023fe4c(O *o, OwnV4 *box);
 }
 
 extern "C" void fn_80240c34(O *o) {
-    V4 pos;
-    V4 box[2];
-    o->snap(&pos, &o->target->pos);
+    OwnV4 pos;
+    OwnV4 box[2];
+    o->snap(&pos, &(*(OwnV4 *)&o->target->pos));
     fn_802413b4(o, box, &pos);
     fn_8023ffd0(o, box);
     fn_8023fe4c(o, box);

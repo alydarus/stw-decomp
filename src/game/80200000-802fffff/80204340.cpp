@@ -9,11 +9,11 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
 inline static f32 My_sqrtf(f32 x);
-struct Vec4 {
+struct V4 {
     f32 x, y, z, w;
-    Vec4() {}
-    Vec4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
-    Vec4 operator-(const Vec4 &b) const { return Vec4(x - b.x, y - b.y, z - b.z); }
+    V4() {}
+    V4(f32 x_, f32 y_, f32 z_) : x(x_), y(y_), z(z_) {}
+    V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
     f32 LengthSq() const {
         f32 xx = x * x;
         f32 yy = y * y;
@@ -21,11 +21,13 @@ struct Vec4 {
         return zz + (xx + yy);
     }
     f32 Length() const;
-    f32 DistanceTo(const Vec4 &b) const { return (*this - b).Length(); }
+    f32 DistanceTo(const V4 &b) const { return (*this - b).Length(); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Matrix {
     f32 m[4][4];
-    Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
+    V4 Position() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
 struct Node { void *data; int pad; Node *next; };
 /* a list of choices */
@@ -43,7 +45,6 @@ struct Table {
     Row &ShotRow(int k) { return shots[k * shotStride]; }
 };
 /* whatever plays the effect; only its position is known */
-struct Source { char p0[0x14]; Vec4 pos; };
 struct Shot { char p[0x18]; f32 distance; char p1c[4]; f32 x20; char p24[8]; f32 zoom; };
 struct Camera {
     u32 id;
@@ -56,7 +57,7 @@ struct Camera {
     f32 x20;
     f32 x24;
 };
-struct CameraManager { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Start(Vec4 *, Source *); int x4; Camera *camera; };
+struct CameraManager { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Start(V4 *, Character *); int x4; Camera *camera; };
 extern "C" {
 int Rng_int(char *, int);    /* random number up to n */
 extern char sda13_m6630;
@@ -64,7 +65,7 @@ extern Camera *sda_m6d7c;
 extern CameraManager *sda_m6d78;
 extern Matrix D_8044ac18;    /* the view */
 extern f32 D_804782E0[16];
-void fn_8015a5d4(void *, Vec4 *, Source *);    /* plays a sound at a position */
+void fn_8015a5d4(void *, V4 *, Character *);    /* plays a sound at a position */
 double __frsqrte(double);
 }
 inline static f32 My_sqrtf(f32 x) {
@@ -115,7 +116,7 @@ inline static f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-inline f32 Vec4::Length() const { return My_sqrtf(LengthSq()); }
+inline f32 V4::Length() const { return My_sqrtf(LengthSq()); }
 /* the data of node idx of the list */
 static inline void *Find(Node *n, int idx) {
     int i = 0;
@@ -126,7 +127,7 @@ static inline void *Find(Node *n, int idx) {
     }
     return 0;
 }
-extern "C" void fn_80204340(Table *t, int idx, Source *p) {
+extern "C" void fn_80204340(Table *t, int idx, Character *p) {
     Entry *e = &t->entries[idx];
     if (e->used) {
         if (e->type == 7) {
@@ -139,7 +140,7 @@ extern "C" void fn_80204340(Table *t, int idx, Source *p) {
             int n = Rng_int(&sda13_m6630, t->ShotRow(k).count - 1);
             Shot *shot = (Shot *)Find(t->ShotRow(k).head, n);
             if (shot) {
-                Vec4 pos = p->pos;
+                V4 pos = p->pos;
                 int val = e->val;    /* loaded at 0x802044a8, before the store of active at 0x802044b8 */
                 sda_m6d7c->active = 1;
                 sda_m6d7c->id = val | 0xc0000000;

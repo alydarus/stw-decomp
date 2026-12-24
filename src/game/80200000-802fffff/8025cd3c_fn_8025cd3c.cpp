@@ -13,21 +13,12 @@
    GC 8025c588 adds frame time at +0x34 and checks +0x3c before advancing the trail.
    8025cee0 sets that flag at the time limit, leaving the points to expire. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct V4 {
-    f32 x, y, z, w;
-};
-
-struct Body {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x50 - 0x24];
-    f32 yaw;
-};
 
 struct Band {
     char p0[0xc8];
-    Body *leader;
+    Character *leader;
 };
 
 struct Trail {
@@ -35,7 +26,7 @@ struct Trail {
     V4 pos;
     f32 yaw;
     f32 elapsed;
-    Body *owner;
+    Character *owner;
     u8 stopped;
     char p3d[3];
     V4 point[50];
@@ -91,7 +82,7 @@ static inline void record(Trail *t)
     }
 }
 
-extern "C" void fn_8025cd3c(Trail *t, Body *owner)
+extern "C" void fn_8025cd3c(Trail *t, Character *owner)
 {
     t->stopped = 0;
     fn_80066840(t);

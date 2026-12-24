@@ -17,14 +17,15 @@ struct V4 {
     V4 &operator=(const V3 &v) { x = v.x; y = v.y; z = v.z; return *this; }
     V4 &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
 };
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 static inline V3 operator*(const V4 &v, f32 k) { return V3(v.x * k, v.y * k, v.z * k); }
-struct M44 { float m[4][4]; };
 struct C4 { u8 r, g, b, a; };
 struct C3 { u8 r, g, b; };
 struct N8 { u32 a, b; };
 struct E { N8 x0; char p8[4]; C4 xc; char p10[4]; M44 x14; u8 x54; C4 x55; char p59[3]; float x5c, x60, x64, x68, x6c; V4 x70; V4 x80; };
 struct O { char p0[8]; E *x8; };
-struct A { char p0[0x14]; V4 x14; char p24[0x18c - 0x24]; M44 *bone_matrices; };
 extern "C" double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern "C" int sda_m6630;
@@ -37,7 +38,7 @@ extern "C" f32 Rng_float(int *);
 extern "C" int Rng_range(int *, int, int);
 extern "C" N8 *Table_get_word(void *, int);
 extern "C" u8 Effects_IsNearCamera(char *, V4 *);
-extern "C" void SpriteEffectsManager_StartBloodgush_80195818(char *, A *, int, V4 *, short, C3);
+extern "C" void SpriteEffectsManager_StartBloodgush_80195818(char *, Character *, int, V4 *, short, C3);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
@@ -96,7 +97,7 @@ static inline void xf(V4 *o, const M44 *m, const V4 *v) {
 
 static inline void cp4(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 static inline void setxc(E *e, C4 c) { e->xc.r = c.r; e->xc.g = c.g; e->xc.b = c.b; e->xc.a = c.a; }
-static inline void hit(A *a, int b, V4 *v, C3 c) { if (Effects_IsNearCamera(sda_m69c0, &a->x14)) SpriteEffectsManager_StartBloodgush_80195818(sda_m6a54, a, b, v, 8, c); }
+static inline void hit(Character *a, int b, V4 *v, C3 c) { if (Effects_IsNearCamera(sda_m69c0, &a->pos)) SpriteEffectsManager_StartBloodgush_80195818(sda_m6a54, a, b, v, 8, c); }
 static inline u8 same(const V4 *a, const M44 *m) {
     u8 r = 0;
     if (a->x == m->m[0][3] && a->y == m->m[1][3] && a->z == m->m[2][3]) r = 1;
@@ -121,13 +122,13 @@ static inline void nrm(V4 *o, const V4 *d) {
     o->z = p->z;
 }
 
-extern "C" void fn_802474bc(O *o, A *a, int b, float sc) {
+extern "C" void fn_802474bc(O *o, Character *a, int b, float sc) {
     /* ORIGINAL READS UNSET VALUE: pos.w / dir.w / pos2.w / dir2.w are never written but copied to e->x70.w / e->x80.w (DOL lfs 0x100 / 0xfc / 0xf8 / 0xf4 (r1), slots never stored; fix for PC port) */
     V4 pos;
     V4 dir;
     V4 pos2;
     V4 dir2;
-    M44 m = a->bone_matrices[b];
+    M44 m = a->anim.bone_matrices[b];
     int i = 0;
     int k;
     int j;

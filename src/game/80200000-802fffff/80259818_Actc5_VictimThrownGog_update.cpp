@@ -9,46 +9,16 @@
 // Evidence: `f32 end` local keeps fmuls + fsubs (a single expression contracts into fmsubs).
 /* 800abb4c/68/70 reads animation +0xcc/+0xd0/+0xa8; 802638c0..d8 uses light pool +4/+0/+0xc; 80259a28 reads its group table at +8. GC 80259a38/40 reads id i at group+i*4+0x218. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 template <class T, int N> struct Arr {
     T a[N];
     T &operator[](unsigned int i) { return a[i]; }
 };
 
-typedef struct Flags8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Flags8;
-typedef struct Anim {
-    char p0[0xa8];
-    void *skeleton;
-    char pac[0xb4 - 0xac];
-    int frame;
-    f32 time;
-    f32 speed;
-    f32 start;
-    f32 length;
-    int end_frame;
-    int anim_id;
-    Flags8 anim_flags;
-    char pd1[3];
-} Anim;
-typedef struct Ch {
-    char p0[0x14];
-    f32 x;
-    char p18[4];
-    f32 z;
-    char p20[0x50 - 0x20];
-    f32 yaw;
-    char p54[0xe0 - 0x54];
-    Anim anim;
-    char p1b4[0x1c4 - 0x1b4];
-    u8 yaw_changed;
-    char p1c5[0x235 - 0x1c5];
-    Flags8 f235;
-} Ch;
 typedef struct Throw {
-    char p0[4];
-    Ch *victim;
-    char p8[8];
-    Ch *thrower;
+    ActivityData base;
+    Character *thrower;
     char p14[4];
     f32 shake;
     f32 fade;
@@ -76,8 +46,8 @@ extern Screen *sda_m62a8;
 extern World *sda_m69c0;
 extern void *sda_m6a54;
 extern FrameTime D_80360434[];
-void ActorAnimView_CaptureBlendPose(Anim *a);
-void MatrixBlock_StartClip(Anim *a, Anim *b);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
+void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 double atan2(double y, double x);
 int fn_802638ac(Lights *lights, int a, f32 t, int layer);
 u8 SpriteEffectsManager_IsValidHandle(void *fx, int id);
@@ -85,12 +55,12 @@ void fn_80193f64(void *fx, int id, int colour, f32 t);
 void fn_80259338(Throw *t, int a, f32 shake);
 }
 
-static inline f32 yaw_to(Ch *to, Ch *from)
+static inline f32 yaw_to(Character *to, Character *from)
 {
-    return (f32)atan2(to->x - from->x, to->z - from->z);
+    return (f32)atan2(to->pos.x - from->pos.x, to->pos.z - from->pos.z);
 }
 
-static inline void set_yaw(Ch *c, f32 a)
+static inline void set_yaw(Character *c, f32 a)
 {
     if (c->yaw != a) c->yaw_changed = 1;
     c->yaw = a;
@@ -110,24 +80,24 @@ static inline void fade_group(Screen *s)
 extern "C" void Actc5_VictimThrownGog_update(Throw *t)
 {
     Screen *s;
-    Ch *c = t->victim;
-    if (t->victim->f235.b04) {
-        if (t->victim->anim.anim_flags.b80) ActorAnimView_CaptureBlendPose(&c->anim);
-        c->anim.anim_id = 0x9a;
+    Character *c = t->base.owner;
+    if (t->base.owner->flags235.b5) {
+        if (t->base.owner->anim.flags.b0) ActorAnimView_CaptureBlendPose(&c->anim);
+        c->anim.clip_id = 0x9a;
         c->anim.time = 0.0f;
         c->anim.speed = 1.0f;
         c->anim.frame = (int)(c->anim.time / 0.05f);
-        c->anim.anim_flags.b80 = 1;
-        c->anim.start = c->anim.time;
-        c->anim.end_frame = c->anim.frame + 2;
+        c->anim.flags.b0 = 1;
+        c->anim.loop_start = c->anim.time;
+        c->anim.loop_end_frame = c->anim.frame + 2;
         {
-            f32 end = 0.05f * (f32)c->anim.end_frame;
-            c->anim.length = end - c->anim.start;
+            f32 end = 0.05f * (f32)c->anim.loop_end_frame;
+            c->anim.loop_length = end - c->anim.loop_start;
         }
         MatrixBlock_StartClip(&c->anim, &c->anim);
-        t->victim->f235.b04 = 0;
+        t->base.owner->flags235.b5 = 0;
     }
-    set_yaw(t->victim, yaw_to(t->thrower, t->victim));
+    set_yaw(t->base.owner, yaw_to(t->thrower, t->base.owner));
     if (t->done == 0) {
         u32 a = 254.0f * t->fade;
         sda_m62a8->alpha = (f32)a / 0.75f;

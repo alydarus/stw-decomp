@@ -3,7 +3,6 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
 extern float sda_m751c;
 double atan2(double, double);
@@ -30,10 +29,13 @@ static inline u8 IsBetween(float x, float low, float high) {
     if (x > low && x < high) between = 1;
     return between;
 }
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct Motion {
     char p0[8];
     float duration;
@@ -43,60 +45,29 @@ struct Motion {
     float PerSecond() const { return 1.0f / duration; }
 };
 struct Skeleton { char p0[0xc]; Motion *motion[0x40]; };
-struct Stats { char p0[0xc]; float walkSpeed; };
 static inline float FrameTime(int frame) { return 0.05f * (float)frame; }
-struct Fighter {
-    char p0[0x14];
-    float x, y, z;
-    char p20[4];
-    Vec4 push;
-    char p34[0x44 - 0x34];
-    u8 x44;
-    char p45[0x50 - 0x45];
-    float heading;
-    char p54[0xe0 - 0x54];
-    char joints[0x188 - 0xe0];
-    Skeleton *skeleton;
-    char p18c[0x194 - 0x18c];
-    int frame;
-    float time;
-    float speed;
-    float start;
-    float length;
-    int end;
-    int motion;
-    u8 playing : 1;
-    char p1b1[0x1c4 - 0x1b1];
-    u8 moved;
-    char p1c5[0x233 - 0x1c5];
-    Bits flags233;
-    Bits flags234;
-    Bits x235;
-    Bits flags236;
-    char p237[0x240 - 0x237];
-    u8 hang_time;
-    char p241[0x310 - 0x241];
-    Stats *stats;
+/* functions of this file on the shared Character */
+struct Fighter : Character {
     void Play(int motion_, float speed_) {
-        if (playing) ActorAnimView_CaptureBlendPose(joints);
-        motion = motion_;
-        time = 0.0f;
-        speed = speed_;
-        frame = time / 0.05f;
-        playing = 1;
-        start = time;
-        end = frame + 2;
-        length = FrameTime(end) - start;
-        MatrixBlock_StartClip(joints, joints);
+        if (anim.flags.b0) ActorAnimView_CaptureBlendPose(&anim);
+        anim.clip_id = motion_;
+        anim.time = 0.0f;
+        anim.speed = speed_;
+        anim.frame = anim.time / 0.05f;
+        anim.flags.b0 = 1;
+        anim.loop_start = anim.time;
+        anim.loop_end_frame = anim.frame + 2;
+        anim.loop_length = FrameTime(anim.loop_end_frame) - anim.loop_start;
+        MatrixBlock_StartClip(&anim, &anim);
     }
-    float Heading() const { return heading; }
+    float Heading() const { return yaw; }
     void SetHeading(float a) {
-        if (heading != a) moved = 1;
-        heading = a;
+        if (yaw != a) yaw_changed = 1;
+        yaw = a;
     }
     u8 IsHeld() const {
         u8 held = 0;
-        if (x235.b2 || x235.b3) held = 1;
+        if (flags235.b2 || flags235.b3) held = 1;
         return held;
     }
 };
@@ -110,21 +81,18 @@ struct Thing {
     virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void v35();
-    virtual Vec4 *Place();
+    virtual V4 *Place();
 };
 /* walks a fighter to a place and turns it towards something there */
 struct Approach {
-    Bits x0;
-    char p1[3];
-    Fighter *fighter;
-    char p8[8];
+    ActivityData base;
     Thing *lookAt;
     char p14[0x28 - 0x14];
-    Vec4 goal;
+    V4 goal;
     int motionAtGoal;
-    Bits x3c;
+    Bits8 x3c;
 };
-extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Approach *, Vec4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Approach *, V4 *);
 static const float CloseEnough = 0.1f;
 static const int StandStill = 0x1a, WalkLeft = 0x1c, WalkAhead = 0x1d, WalkRight = 0x1e, WalkBack = 0x1f;
 /* does the walk that is playing still fit the direction? */
@@ -168,69 +136,69 @@ extern "C" u8 fn_8023824c(Approach *a) {
     float dx, dz, square;
     if (a->x3c.b0) return 1;
     {
-        Vec4 *to = a->lookAt->Place();
+        V4 *to = a->lookAt->Place();
         float angle = (float)atan2(to->x - a->goal.x, to->z - a->goal.z);
-        Fighter *f = a->fighter;
-        dz = a->goal.z - f->z;
-        dx = a->goal.x - f->x;
+        Character *f = a->base.owner;
+        dz = a->goal.z - f->pos.z;
+        dx = a->goal.x - f->pos.x;
         square = SquareLength(dx, dz);
-        float heading = f->Heading();
+        float heading = ((const Fighter *)f)->Heading();
         turn = Wrap(angle - heading, 6.2831855f);
         float most = sda_m751c;
         if (turn > most) heading += most;
         else if (turn < -most) heading -= most;
         else heading += turn;
-        a->fighter->SetHeading(Wrap(heading, 6.2831855f));
+        ((Fighter *)a->base.owner)->SetHeading(Wrap(heading, 6.2831855f));
     }
-    if (square < CloseEnough * CloseEnough || a->fighter->IsHeld()) {
+    if (square < CloseEnough * CloseEnough || ((const Fighter *)a->base.owner)->IsHeld()) {
         SetMoveGoal__8ActivityFRC4Vec4(a, &a->goal);
-        if (a->fighter->motion != StandStill) a->fighter->Play(StandStill, 1.0f);
+        if (a->base.owner->anim.clip_id != StandStill) ((Fighter *)a->base.owner)->Play(StandStill, 1.0f);
         {
-            Fighter *f = a->fighter;
+            Character *f = a->base.owner;
             f->flags233.b6 = 1;
             f->flags233.b7 = 0;
         }
         if (fabsf_ptr(&turn) < 0.017453292f) {
             a->x3c.b0 = 1;
-            a->fighter->Play(a->motionAtGoal, 1.0f);
-            a->fighter->flags236.b6 = 1;
+            ((Fighter *)a->base.owner)->Play(a->motionAtGoal, 1.0f);
+            a->base.owner->flags236.b6 = 1;
             {
-                Fighter *f = a->fighter;
+                Character *f = a->base.owner;
                 f->flags234.b0 = 1;
                 f->hang_time = 0;
             }
-            a->x0.b4 = 0;
+            a->base.flags.byte.hi.b4 = 0;
         }
         return a->x3c.b0 != 0;
     }
     float way = AngleOf(dx, dz);
-    float off = Wrap(way - a->fighter->heading, 6.2831855f);
-    int motion = a->fighter->motion;
+    float off = Wrap(way - a->base.owner->yaw, 6.2831855f);
+    int motion = a->base.owner->anim.clip_id;
     if (!StillFits(motion, off)) motion = ChooseWalk(off);
-    float speed = a->fighter->stats->walkSpeed;
+    float speed = a->base.owner->health.stats->z_target_speed;
     float rate;
     if (speed > 0.0f) {
         float heading, perSecond, c2, x, z, y, s2;
-        Motion *m = a->fighter->skeleton->motion[motion];
+        Motion *m = a->base.owner->anim.skeleton->motion[motion];
         rate = speed / (m->length / m->duration);
         if (rate > 1.2f) rate = 1.2f;
         float c1 = Cos(way);
         float s1 = Sin(way);
         x = m->x;
-        heading = a->fighter->heading;
+        heading = a->base.owner->yaw;
         y = m->y;
         z = m->z;
         c2 = (float)cos(heading);
         s2 = (float)sin(heading);
         perSecond = m->PerSecond();
-        a->fighter->flags233.b7 = 1;
-        a->fighter->x44 = 0;
+        a->base.owner->flags233.b7 = 1;
+        a->base.owner->phys_enabled = 0;
         {
-            Fighter *f = a->fighter;
-            Vec4 carried;
-            Vec4 wanted;
-            Vec4 ahead;
-            Vec4 push;    /* w is never set; the DOL stores it all the same (0x80238934) */
+            Character *f = a->base.owner;
+            V4 carried;
+            V4 wanted;
+            V4 ahead;
+            V4 push;    /* w is never set; the DOL stores it all the same (0x80238934) */
             carried.x = x * c2 + z * s2;
             carried.z = x * -s2 + z * c2;
             carried.x *= rate;
@@ -245,11 +213,11 @@ extern "C" u8 fn_8023824c(Approach *a) {
             wanted.y = ahead.y;
             wanted.z = ahead.x * -s1 + ahead.z * c1;
             push.Set(wanted.x - carried.x, wanted.y - carried.y, wanted.z - carried.z);
-            f->push = push;
+            f->vel = push;
         }
     } else {
         rate = 1.0f;
     }
-    if (motion != a->fighter->motion) a->fighter->Play(motion, rate);
+    if (motion != a->base.owner->anim.clip_id) ((Fighter *)a->base.owner)->Play(motion, rate);
     return a->x3c.b0 != 0;
 }

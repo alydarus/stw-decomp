@@ -1,17 +1,15 @@
 /* 802229f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802229f4 */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
 typedef f32 Mtx[3][4];
-typedef struct { f32 x, y, z; } V3;
-typedef struct { f32 x, y, z, w; } V4;
 typedef struct { u8 r, g, b; } RGB;
 typedef struct { u8 r, g, b, a; } RGBA;
 typedef struct { Mtx m; f32 pad[4]; } M64;
-typedef struct { u8 pad0[4]; int w4; u8 pad8[0x624 - 8]; u8 map[0x23]; } Q;
+typedef struct Skeleton { u8 pad0[4]; int w4; u8 pad8[0x624 - 8]; u8 map[0x23]; } Skeleton;
 /* a Character (include/include/w6_types.h): position at +0x14, skeleton and bone matrices at +0x188/+0x18c */
-typedef struct { char pad[0x14]; V4 pos; char p24[0x188 - 0x24]; Q *skeleton; M64 *bone_matrices; } E;
 extern Mtx D_803e2f14;
 extern unsigned D_804575a0[];
 #include "match/camera.h"
@@ -20,8 +18,8 @@ extern const RGB sda2_m3c30;
 extern const RGBA sda2_m3c2c;
 extern u8 Effects_IsNearCamera(void *, void *);
 extern void SpriteEffectsManager_StartImpact_80197884(void *, const V3 *, RGB *);
-extern int fn_80224f5c(char *, E *, RGBA *, f32);
-static inline Mtx *getm(E *o, Q *q, int j) {
+extern int fn_80224f5c(char *, Character *, RGBA *, f32);
+static inline Mtx *getm(Character *o, Skeleton *q, int j) {
     Mtx *m;
 
     if (q == 0) {
@@ -31,7 +29,7 @@ static inline Mtx *getm(E *o, Q *q, int j) {
         u8 idx = sj;
         if (sj < 0x23) idx = q->map[sj];
         if (idx >= q->w4) idx = q->map[0];
-        m = &o->bone_matrices[idx].m;
+        m = &((M64 *)o->anim.bone_matrices)[idx].m;
     }
     return m;
 }
@@ -53,9 +51,9 @@ static inline void trig(const V3 *p, RGB *c) {
     }
     SpriteEffectsManager_StartImpact_80197884(sda_m6a54, p, c);
 }
-int fn_802229f4(char *o, E *e) {
+int fn_802229f4(char *o, Character *e) {
     if (Effects_IsNearCamera(o, &e->pos)) {
-        Q *q = e->skeleton;
+        Skeleton *q = e->anim.skeleton;
         RGB c;
         RGBA w;
         V3 pos;

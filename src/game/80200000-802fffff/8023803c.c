@@ -1,14 +1,11 @@
 /* 8023803c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023803c */
 /* character fields named as in include/include/w6_types.h (Character: +0xc4 char_type, +0x188 skeleton, +0x194.. animation state, +0x1ac anim_id) */
 #include "match/ctx.h"
-#include "match/ctx.h"
-typedef struct { float x, y, z; } V3;
-typedef struct { float x, y, z, w; } V4;
+#include "include/shared/character.h"
 typedef struct { char p[0x40]; float x40; } L;
-typedef struct { char p[0xc]; L *xc[1]; } T;
-typedef struct { char p[0x188]; T *skeleton; } C;
+typedef struct Skeleton { char p[0xc]; L *xc[1]; } Skeleton;
 typedef struct { char p[0x54]; V4 x54; V4 x64; char p74[0x88 - 0x74]; float x88; float x8c; } S;
-typedef struct { char p[4]; C *x4; char p8[8]; S *x10; char p14[0x28 - 0x14]; V4 x28; int x38; } O;
+typedef struct { ActivityData base; S *x10; char p14[0x28 - 0x14]; V4 x28; int x38; } O;
 extern double cos(double);
 extern double sin(double);
 static inline int rndi(float q) {
@@ -41,7 +38,7 @@ void fn_8023803c(O *o) {
     }
     v.x = 0.0f;
     v.y = 0.0f;
-    v.z = o->x4->skeleton->xc[o->x38]->x40;
+    v.z = o->base.owner->anim.skeleton->xc[o->x38]->x40;
     c = (float)cos(a);
     s = (float)sin(a);
     addrot(&o->x28, &v, c, s);

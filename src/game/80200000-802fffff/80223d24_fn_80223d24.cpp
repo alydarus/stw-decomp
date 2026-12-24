@@ -18,26 +18,25 @@
  */
 #include "match/CH/sdk/tpshim/global.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
+#include "include/shared/character.h"
 
-struct V3 { f32 x, y, z; };
-struct V4 : V3 { float w; };
+struct OwnV4 : V3 { float w; };
 typedef struct { char p[0x1c]; f32 x1c, x20, x24; } C;
 extern "C" unsigned int D_804575a0[];
 extern "C" C D_803849c8;
 extern "C" char D_8038d9e0[];
 extern "C" void *sda_m6a54;
 extern "C" char *sda_m69c0;
-extern "C" void fn_800e0124(char *, V4 *, float);
+extern "C" void fn_800e0124(char *, OwnV4 *, float);
 typedef unsigned char u8;
 typedef struct { char p[4]; f32 x4; } Th;
-typedef struct { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map0;    /* Skeleton.bone_map[0] in include/include/w6_types.h */ char p625[4]; u8 x629; } Sk;
-typedef struct { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Sk *skeleton; } P;
+typedef struct Skeleton { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map0;    /* Skeleton.bone_map[0] in include/include/w6_types.h */ char p625[4]; u8 x629; } Skeleton;
 extern "C" Th *D_80339b10[3];
 
-extern "C" int fn_80211f30(char *, V4 *, float);
-extern "C" void SpriteEffectsManager_StartBang(void *, V4 *, int);
-extern "C" int fn_8021d4f4(char *, V4 *, int, int, int, V4 *);
-extern "C" int fn_80291c64(char *, const P *, int);
+extern "C" int fn_80211f30(char *, OwnV4 *, float);
+extern "C" void SpriteEffectsManager_StartBang(void *, OwnV4 *, int);
+extern "C" int fn_8021d4f4(char *, OwnV4 *, int, int, int, OwnV4 *);
+extern "C" int fn_80291c64(char *, const Character *, int);
 
 static inline void Set3(V3 *d, f32 x, f32 y, f32 z)
 {
@@ -51,16 +50,16 @@ static inline void AddS(V3 *d, const V3 *a, f32 bx, f32 by, f32 bz)
     Set3(d, a->x + bx, a->y + by, a->z + bz);
 }
 
-extern "C" void fn_80223d24(int unused, const P *p, f32 sp) {
+extern "C" void fn_80223d24(int unused, const Character *p, f32 sp) {
     int lvl;
-    V4 a;
-    V4 *pa = &a;
-    V4 q;
-    V4 w;
-    V4 delta;
-    V4 z;
+    OwnV4 a;
+    OwnV4 *pa = &a;
+    OwnV4 q;
+    OwnV4 w;
+    OwnV4 delta;
+    OwnV4 z;
 
-    AddS(&a, &p->pos, 0.0f, 1.0f, 0.0f);
+    AddS(&a, &(*(OwnV4 *)&p->pos), 0.0f, 1.0f, 0.0f);
     if (D_804575a0[0]) {
         lvl = 3;
     } else {
@@ -94,7 +93,7 @@ extern "C" void fn_80223d24(int unused, const P *p, f32 sp) {
     }
     {
         int bone;
-        Sk *k = p->skeleton;
+        Skeleton *k = p->anim.skeleton;
         if (k == 0) {
             bone = 0;
         } else {

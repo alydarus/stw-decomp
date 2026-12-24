@@ -27,7 +27,7 @@ static const char *const pre_pool[] = {
 };
 int Debug_Printf(const char *, ...);
 void fn_8007bb7c(void);
-typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *victim; } T;
+typedef struct { ActivityData activity; char p10[0x18 - 0x10]; Character *victim; } T;
 extern void *sda13_m62a8;
 extern char D_803af484[];
 void fn_80020b5c(void *, Character *, int, int, int);
@@ -40,15 +40,15 @@ void fn_802823d8(T *t) {
     s8 index, start;
     s32 i;
 
-    t->base.owner->flags5d0.b3 = 0;
+    t->activity.owner->flags5d0.b3 = 0;
     {
         Character *victim = t->victim;
         victim->activity.data.flags.half.f1 = 1;
         victim->activity.data.flags.half.f4 = 1;
         victim->activity.data.flags.half.f11 = 1;
     }
-    if (t->victim->flags5d0.b2) fn_80020b5c(&t->victim->activity.data.flags.byte.hi, t->base.owner, 3, 4, 0);
-    else fn_80020b5c(&t->victim->activity.data.flags.byte.hi, t->base.owner, 3, 3, 0);
+    if (t->victim->flags5d0.b2) fn_80020b5c(&t->victim->activity.data.flags.byte.hi, t->activity.owner, 3, 4, 0);
+    else fn_80020b5c(&t->victim->activity.data.flags.byte.hi, t->activity.owner, 3, 3, 0);
     if (t->victim->char_type == CT_ARES && sda13_m62a8) {
         fn_80204340(D_803af484, 0x8e, t->victim);
         fn_802585cc(sda13_m62a8, 0x28);

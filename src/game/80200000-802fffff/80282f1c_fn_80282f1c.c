@@ -17,7 +17,7 @@
 typedef struct { f32 r[4][4]; } Mat;
 typedef struct { char p0[0x30]; u8 top : 1, type : 7; char p31[0x3c - 0x31]; s8 joint; } Entry;
 
-typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *other; } O;
+typedef struct { ActivityData activity; char p10[0x18 - 0x10]; Character *other; } O;
 extern Mat D_80454bc0;
 extern int D_80351b98[];
 extern void WeaponVolume_world_points_single(const int *, V4 *, const Mat *);
@@ -56,7 +56,7 @@ u8 fn_80282f1c(O *o)
         V4 cur[4];
         Mat *ref;
         f32 ex, ey, ez;
-        current_points(o->base.owner, cur);
+        current_points(o->activity.owner, cur);
         ref = joint_pose(o->other, 0);
         ey = cur[0].y - ref->r[1][3];
         ex = cur[0].x - ref->r[0][3];

@@ -3,16 +3,13 @@
    Character (80232e48). 80235f1c writes 3 to the battle mode at
    Character+0x34c (BM_INVINCIBLE, mode at Health+0x3c, health_generated.h). */
 #include "match/N1/vt.h"
+#include "include/shared/character.h"
 
 struct Action {
     char pad[0x14];
     int entityId;
 };
 
-struct Character {
-    char pad[0x34c];
-    int battle_mode;
-};
 
 extern char D_8035B330[];
 extern "C" void Entity_trigger_self(char *);
@@ -26,7 +23,7 @@ void fn_80235e24(char *entityData)
     if (entity) {
         Character *character = reinterpret_cast<Character *>(entity->s42());
         if (character) {
-            Entity_set_enabled(entityData, character->battle_mode != 3);
+            Entity_set_enabled(entityData, character->health.mode != 3);
             Entity_trigger_self(entityData);
         }
     }

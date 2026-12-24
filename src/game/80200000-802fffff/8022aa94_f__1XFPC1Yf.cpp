@@ -1,5 +1,5 @@
 /* X::f(const Y *, float) @ 8022aa94  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Slot +0x154 of the GC vtable 0x8033acb8; the class and method names come from the catalogue symbol f__1XFPC1Yf.
+ * Slot +0x154 of the GC vtable 0x8033acb8; the class and method names come from the catalogue symbol f__1XFPC9Characterf.
  * When y is of kind 0x3e, the counter at +0x34 is set, the entry selected by +0x44 in the 0x1c-byte table held by
  * the small-data object r13-0x64a0 has byte +9 clear and t > 0.1f, it calls slot +0x148 with the result of slot
  * +0xfc and y; if +0x34 is then clear it calls FUN_8022aed8(this, y, 0.0f). Always returns 1. Xbox twin 0x11d460 has
@@ -18,14 +18,11 @@
 #include "match/ctx.h"
 #include "include/game/table_804792e0.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
 struct V3;
 struct V4;
 
-struct Y {
-    char p0[0x254];
-    int x254;
-};
 
 struct E_8033ac10 {
     char p0[9];
@@ -37,7 +34,7 @@ struct E_8033ac10 {
 static inline u8 *address_x9(E_8033ac10 *e) { return &e->x9; }
 
 struct X;
-extern "C" void fn_8022aed8__3ObjFP3Entf(X *x, const Y *y, f32 t);
+extern "C" void fn_8022aed8__3ObjFP3Entf(X *x, const Character *y, f32 t);
 
 struct X : Class_v80316cf0 {
     virtual void vf120();                     /* +120 8022b198 */
@@ -50,17 +47,17 @@ struct X : Class_v80316cf0 {
     virtual void vf13c();                     /* +13c 8022aee4 */
     virtual void vf140();                     /* +140 8022af08 */
     virtual f32 vf144(const V3 *, V4 *);      /* +144 8022a440 */
-    virtual void vf148(u32 n, const Y *y);    /* +148 8022ab4c */
+    virtual void vf148(u32 n, const Character *y);    /* +148 8022ab4c */
     char p14[0x34 - 0x14];
     u32 x34;
     char p38[0x44 - 0x38];
     int x44;
-    int f(const Y *y, f32 t);
+    int f(const Character *y, f32 t);
 };
 
-int X::f(const Y *y, f32 t)
+int X::f(const Character *y, f32 t)
 {
-    if (y->x254 == 0x3e && x34 != 0 && *address_x9(&sda_m64a0.x0[x44]) == 0 && t > 0.1f) {
+    if (y->activity.data.id == 0x3e && x34 != 0 && *address_x9(&sda_m64a0.x0[x44]) == 0 && t > 0.1f) {
         vf148(vf0fc(), y);
         if (x34 == 0) {
             fn_8022aed8__3ObjFP3Entf(this, y, 0.0f);

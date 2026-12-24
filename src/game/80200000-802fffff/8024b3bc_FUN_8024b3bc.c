@@ -6,41 +6,24 @@
    Evidence (grey): li 1 before the activity bit tests = ready() reads the byte through a local pointer. */
 /* 80136670 dereferences state+0x24; 8005ad74 returns a halfword from the damage table. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct Tuning {
+typedef struct PlayerProgress {
     char p0[0x60];
     f32 scale[6][3];
     char pa8[0xb0 - 0xa8];
     u32 difficulty[6];
-} Tuning;
-typedef struct Game {
-    char p0[0xbc];
-    Tuning *tuning;
-    char pc0[0x5f4 - 0xc0];
-    int level;
-} Game;
-typedef struct Ch {
-    char p0[0x18];
-    f32 y;
-    char p1c[0x224 - 0x1c];
-    f32 ground_y;
-    char p228[0x254 - 0x228];
-    int activity;
-    char p258[0x31a - 0x258];
-    s16 health;
-} Ch;
-typedef struct Body { char p0[0x24c]; B8 activity; } Body;
+} PlayerProgress;
+typedef struct Body { char p0[0x24c]; Bits8 activity; } Body;
 typedef struct Brain { char p0[0xfc]; Body *body; } Brain;
-typedef struct Weapon { char p0[0x352]; B8 f352; } Weapon;
 typedef struct Ai {
     char p0[0x28];
     Brain *brain;
-    Ch *owner;
+    Character *owner;
     char p30[4];
     struct State *state;
     char p38[4];
-    Weapon *weapon;
+    Character *weapon;
     char p40[0x54 - 0x40];
     f32 delay;
     char p58[4];
@@ -48,7 +31,7 @@ typedef struct Ai {
     char p60[0x68 - 0x60];
     u16 damage;
     char p6a[0x70 - 0x6a];
-    B8 f70;
+    Bits8 f70;
     char p71[0x78 - 0x71];
     s8 can_flee;
     char p79[0x80 - 0x79];
@@ -60,7 +43,7 @@ typedef struct Ai {
     f32 min_dist;
 } Ai;
 
-extern Game *sda_m7708;
+extern Character *sda_m7708;
 u16 battle_damage_table_damage(int a, int b);
 void fn_8024ad28(Ai *ai);
 void fn_8024b1b0(Ai *ai);
@@ -68,7 +51,7 @@ void Stop__10MoveModuleFv(struct State *state);
 
 static inline u8 ready(Ai *ai)
 {
-    B8 *act = &ai->brain->body->activity;
+    Bits8 *act = &ai->brain->body->activity;
     u8 r = 1;
     if (!act->b2) {
         if (!act->b1) r = 0;
@@ -76,10 +59,10 @@ static inline u8 ready(Ai *ai)
     return r;
 }
 
-static inline u8 armed(Weapon *w)
+static inline u8 armed(Character *w)
 {
     u8 r = 0;
-    if (w->f352.b1 && w->f352.b2) r = 1;
+    if (w->health.flags42.b1 && w->health.flags42.b2) r = 1;
     return r;
 }
 
@@ -90,12 +73,12 @@ void FUN_8024b3bc(Ai *ai)
         u8 flee;
         if (!ai->can_flee) {
             flee = 0;
-        } else if (ai->owner->y < ai->base_y - 4.0f) {
+        } else if (ai->owner->pos.y < ai->base_y - 4.0f) {
             ai->f70.b5 = flee = 1;
         } else {
-            int hp = ai->owner->health;
-            int level = sda_m7708->level;
-            Tuning *tb = sda_m7708->tuning;
+            int hp = ai->owner->health.hp;
+            int level = sda_m7708->weapon_kind;
+            PlayerProgress *tb = sda_m7708->progress;
             u8 diff;
             f32 scale;
             if (level >= 6) level = 0;
@@ -108,7 +91,7 @@ void FUN_8024b3bc(Ai *ai)
         ai->f70.b4 = flee;
         if (ai->f70.b5) fn_8024ad28(ai);
         else if (ready(ai) && ai->f70.b4 && ai->dist > ai->min_dist && ai->time >= ai->min_time) fn_8024ad28(ai);
-    } else if (ai->owner->activity != 0xc1 || ready(ai)) {
+    } else if (ai->owner->activity.data.id != 0xc1 || ready(ai)) {
         ai->f70.b3 = 0;
         ai->base_y = ai->owner->ground_y;
     }

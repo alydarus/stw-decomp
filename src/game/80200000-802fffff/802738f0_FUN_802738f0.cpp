@@ -29,7 +29,6 @@ template <class T, int N> struct Arr {
     T item[N];
     T &operator[](int i) { return item[i]; }
 };
-struct M44 { f32 m[4][4]; };
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -62,6 +61,8 @@ struct V4 {
         return *this;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
 
@@ -110,7 +111,7 @@ struct Seg {
     char p31[0xb];
     s8 x3c;
 };
-struct Sk {
+struct Skeleton {
     char p[4];
     int x4;
     char p8[4];
@@ -118,21 +119,12 @@ struct Sk {
     char p61c[8];
     u8 x624[0x23];
 };
-struct E {
-    char p[0x188];
-    Sk *x188;
-    M44 *bone_matrices;
-    char p190[0x1ac - 0x190];
-    int anim_id;
-    char p1b0[0x5f4 - 0x1b0];
-    int weapon_kind;
-};
 struct S {
     u8 x0;
     u8 x1;
     char p2[2];
     Arr<V4, 0x20> pt;
-    union { E *owner; int state; };
+    union { Character *owner; int state; };
     int mode;
     f32 x20c;
     int x210;
@@ -159,7 +151,7 @@ f32 Rng_float(R *);
 int Rng_range(R *, int, int);
 }
 
-static inline M44 *bonem(Sk *k, E *e, int v) {
+static inline M44 *bonem(Skeleton *k, Character *e, int v) {
     u8 idx;
     s8 c;
     if (k == 0) return &gm;
@@ -167,10 +159,10 @@ static inline M44 *bonem(Sk *k, E *e, int v) {
     idx = c;
     if (c < 0x23) idx = k->x624[c];
     if (idx >= k->x4) idx = k->x624[0];
-    return &e->bone_matrices[idx];
+    return &e->anim.bone_matrices[idx];
 }
 
-static inline u8 bonei(Sk *k, int v) {
+static inline u8 bonei(Skeleton *k, int v) {
     u8 idx;
     s8 c;
     if (k == 0) return 0;
@@ -189,25 +181,25 @@ template<class T> static inline V4 xform(const M44 *m, const T &v) {
 
 static inline V4 pos(const M44 *m) { return V4(m->m[0][3], m->m[1][3], m->m[2][3]); }
 
-static inline M44 *boneMtx(E *e, const SL *p) {
-    M44 *b = e->bone_matrices;
-    return &b[(s8)bonei(e->x188, p->id())];
+static inline M44 *boneMtx(Character *e, const SL *p) {
+    M44 *b = e->anim.bone_matrices;
+    return &b[(s8)bonei(e->anim.skeleton, p->id())];
 }
 
-static inline void weaponPoints(E *e, V4 *pts) {
-    Seg *t = e->x188->xc[e->anim_id];
+static inline void weaponPoints(Character *e, V4 *pts) {
+    Seg *t = e->anim.skeleton->xc[e->anim.clip_id];
     int v;
     if (t->lo == 1)
         v = t->x3c;
     else
         v = 0x3c;
     if (v == 0x3c)
-        WeaponVolume_world_points_single(&e->weapon_kind, pts, bonem(e->x188, e, D_80351b98[e->weapon_kind]));
+        WeaponVolume_world_points_single(&e->weapon_kind, pts, bonem(e->anim.skeleton, e, D_80351b98[e->weapon_kind]));
     else
-        WeaponVolume_world_points(&e->weapon_kind, v, pts, bonem(e->x188, e, D_80351b98[v]));
+        WeaponVolume_world_points(&e->weapon_kind, v, pts, bonem(e->anim.skeleton, e, D_80351b98[v]));
 }
 
-extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32 t) {
+extern "C" u8 FUN_802738f0(S *s, int mode, Character *o, void *at, bool b0, bool b1, f32 t) {
     LS *tb;
     int n;
     int cnt;
@@ -253,7 +245,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
             r.y = gv.y * cosf(a);
             r.z = 0.0f;
             r.RotY(a);
-            s->pt[u] = xform(&s->owner->bone_matrices[12], r);
+            s->pt[u] = xform(&s->owner->anim.bone_matrices[12], r);
             s->h[u] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[u], at);
         }
         s->x298 = -3.1415927f;
@@ -271,9 +263,9 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
                 int to = l.id(n + 1);
                 const SL &p = l.entry(n);
                 const SL &q = l.entry(n + 1);
-                const M44 *ma = &s->owner->bone_matrices[from];
+                const M44 *ma = &s->owner->anim.bone_matrices[from];
                 V4 a = xform(ma, p);
-                const M44 *mb = &s->owner->bone_matrices[to];
+                const M44 *mb = &s->owner->anim.bone_matrices[to];
                 V4 b = xform(mb, q);
                 V4 d = (b - a) / (f32)nn;
                 cnt = nn;
@@ -318,7 +310,7 @@ extern "C" u8 FUN_802738f0(S *s, int mode, E *o, void *at, bool b0, bool b1, f32
                     s->h[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[i], at);
                     continue;
                 }
-                E *e = s->owner;
+                Character *e = s->owner;
                 c = pos(boneMtx(e, &l->entry(seg)));
                 f32 steps = (f32)n;
                 d = (pos(boneMtx(e, &l->entry(seg + 1))) - c) / steps;

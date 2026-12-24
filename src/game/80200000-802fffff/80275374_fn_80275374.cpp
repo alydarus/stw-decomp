@@ -6,8 +6,8 @@
  * takes a const pointer. The caller tests only the low byte returned by FUN_802738f0.
  */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct E { char pad0[0xc4]; int xc4; };
 struct T_210 { char pad0[0x210]; int x210; };
 
 struct O_80275374 {
@@ -19,14 +19,14 @@ struct O_80275374 {
     T_210 **x10;
 };
 
-extern "C" u8 FUN_802738f0(T_210 *b, int type, E *t, void *at, bool zero_kind, bool type10, f32 value);
+extern "C" u8 FUN_802738f0(T_210 *b, int type, Character *t, void *at, bool zero_kind, bool type10, f32 value);
 
-static inline bool has_zero_xc4(const E *t) {
-    return t != 0 && t->xc4 == 0;
+static inline bool has_zero_xc4(const Character *t) {
+    return t != 0 && t->char_type == 0;
 }
 
-extern "C" int fn_80275374(O_80275374 *pool, int type, f32 value, E *t, void *at) {
-    if (t->xc4 != 0x3f && t->xc4 != 0x48 && pool->x4 < pool->x0) {
+extern "C" int fn_80275374(O_80275374 *pool, int type, f32 value, Character *t, void *at) {
+    if (t->char_type != 0x3f && t->char_type != 0x48 && pool->x4 < pool->x0) {
         bool zero_kind = has_zero_xc4(t);
         bool type10 = type == 10;
         int spare = 2;

@@ -17,6 +17,7 @@
    8007bb7c, a full ring gives a null slot and the caller still writes through it (Xbox 0x6ec1a returns 0,
    and 0x118bfc writes). No guard is added. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/shared/character.h"
 
 struct MessageText_80308878 {
     char format_names[0x172];
@@ -38,31 +39,16 @@ enum NoteType {
     NOTE_8000000 = 0x8000000
 };
 
-struct Note {
-    f32 value;
-    u8 on;
-    u8 p5[3];
-    u8 is_free;
-    u8 flag;
-    u8 pa[2];
-    NoteType type;
-    int listeners;
-};
 
-struct NoteRing {
-    Note note[10];
-    u32 posted;
-    u8 pcc[9];
-    u8 live;
-    s8 write;
-
-    Note *take(NoteType type)
+/* functions of this file on the shared MsgRing */
+struct NoteRing : MsgRing {
+    MsgSlot *take(NoteType type)
     {
-        posted |= type;
+        posted_types |= type;
         s8 at = write;
         s8 first = at;
         do {
-            Note *n = &note[at];
+            MsgSlot *n = &slot[at];
             if (n->is_free != 0) {
                 n->is_free = 0;
                 n->flag = 0;
@@ -84,53 +70,44 @@ struct NoteRing {
     }
 };
 
-struct CombatManager {
-    u8 x0;
-    char p1[7];
-    NoteRing ring;
-
+/* functions of this file on the shared CombatManager */
+struct CombatManagerFns : CombatManager {
     void cancel(NoteType wanted)
     {
         NoteType type;
-        NoteRing *r = &ring;
+        MsgRing *r = &ring;
         int k;
         for (k = 0; k < 10; k++) {
-            if (r->note[k].is_free == 0) {
-                type = r->note[k].type;
+            if (r->slot[k].is_free == 0) {
+                type = (NoteType)r->slot[k].type;
                 if (type == wanted) {
-                    r->note[k].is_free = 1;
-                    r->note[k].type = NOTE_1;
-                    r->note[k].flag = 0;
+                    r->slot[k].is_free = 1;
+                    r->slot[k].type = NOTE_1;
+                    r->slot[k].flag = 0;
                     r->live--;
                     break;
                 }
             }
         }
     }
-
-    Note *send(NoteType type)
+    MsgSlot *send(NoteType type)
     {
-        NoteRing *r = &ring;
-        if (r->posted & type)
+        MsgRing *r = &ring;
+        if (r->posted_types & type)
             cancel(type);
-        return r->take(type);
+        return ((NoteRing *)r)->take(type);
     }
-
     void post(f32 value, u8 on)
     {
-        if (x0 == 0)
+        if (active == 0)
             cancel(NOTE_4000000);
-        Note *n = send(NOTE_4000000);
-        n->value = value;
-        n->on = on;
+        MsgSlot *n = send(NOTE_4000000);
+        n->arg.range = value;
+        n->arg2.on = on;
         n->flag = 1;
     }
 };
 
-struct Character {
-    char p0[0x548];
-    CombatManager *combat_mgr;
-};
 
 struct Sender {
     char p0[0x44];
@@ -149,6 +126,6 @@ extern "C" void fn_80226d60(Sender *s, Character *c, u8 on)
         if (s->mode == 0)
             CombatManager_post_note80000(c->combat_mgr, s->arg, on);
         else if (s->mode == 1)
-            c->combat_mgr->post(s->value, on);
+            ((CombatManagerFns *)c->combat_mgr)->post(s->value, on);
     }
 }

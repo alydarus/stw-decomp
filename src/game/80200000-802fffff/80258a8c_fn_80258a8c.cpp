@@ -7,27 +7,16 @@
 #include "match/ctx.h"
 
 struct V4 { f32 x, y, z, w; V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
-struct Flags { u8 b7:1,b6:1,b5:1,b4:1,b3:1,b2:1,b1:1,b0:1; };
-struct Activity {
-    Flags x0, x1;
-    char p2[6];
-    int x8;
-    char pc[0x80 - 0xc];
-    void *x80;
-    void start() { x0.b6 = 1; x0.b3 = 1; x1.b4 = 1; }
-};
-struct O {
-    char p0[0x14];
-    V4 x14;
-    char p24[0xc4 - 0x24];
-    int xc4;
-    char pc8[0x24c - 0xc8];
-    Activity x24c;
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+/* functions of this file on the shared ActivitySlot */
+struct ActivitySlotFns : ActivitySlot {
+    void start() { data.flags.half.f1 = 1; data.flags.half.f4 = 1; data.flags.half.f11 = 1; }
 };
 struct M;
 struct Tab_m62a8 {
-    O *x0[50];
-    void add(O *o) {
+    Character *x0[50];
+    void add(Character *o) {
         for (int i = 0; i < 50; ++i) {
             if (!x0[i]) {
                 x0[i] = o;
@@ -40,18 +29,18 @@ struct Tab_m62a8 {
 extern "C" {
 extern M D_8035b330;
 extern Tab_m62a8 *sda_m62a8;
-int EntityManager_spawn_pickup(M *, O *, const V4 *, int, int, O *, u8, int, const V4 *);
-void fn_80258be8(Activity *, int);
-void fn_80258a8c(O *o) {
-    if (o->xc4 == 52) return;
-    if (o->x24c.x8 == 198) {
-        Activity *a = &o->x24c;
-        a->start();
+int EntityManager_spawn_pickup(M *, Character *, const V4 *, int, int, Character *, u8, int, const V4 *);
+void fn_80258be8(ActivitySlot *, int);
+void fn_80258a8c(Character *o) {
+    if (o->char_type == 52) return;
+    if (o->activity.data.id == 198) {
+        ActivitySlot *a = &o->activity;
+        ((ActivitySlotFns *)a)->start();
         fn_80258be8(a, 0);
         sda_m62a8->add(o);
     } else {
         V4 v(0.0f, 0.5f, 0.0f);
-        EntityManager_spawn_pickup(&D_8035b330, o, &o->x14, 34, 10, o, 1, 0, &v);
+        EntityManager_spawn_pickup(&D_8035b330, o, &o->pos, 34, 10, o, 1, 0, &v);
     }
 }
 }

@@ -4,6 +4,7 @@
  * Structural twin 8013081c in e42a817 (same First/Next/Find queue inlines over the ring at +0x8 of the
  * object at +0x28); in the Xbox build the Find step is out of line at 0x000ae180, which shows it is a helper. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* 0x14-byte queued event */
 typedef struct {
@@ -94,24 +95,13 @@ static inline Ev *evq_next(EvQ *q) {
 }
 
 /* flag byte, first field = bit 0x80 */
-typedef struct {
-    u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1;
-    u8 b3 : 1, b2 : 1, b1 : 1, b0 : 1;
-} F8;
 
 /* as far as Character_TakeImpact reads it (+0x5d0) */
-typedef struct {
-    char p0[0x233];
-    F8 flags233;
-    char p234[0x31a - 0x234];
-    s16 hp;
-    char p31c[0x5d4 - 0x31c];
-} C8025fd10;
 
 /* fifty slots, then the object passed as third argument to Character_TakeImpact */
 typedef struct {
-    C8025fd10 *x0[50];
-    C8025fd10 *xc8;
+    Character *x0[50];
+    Character *xc8;
 } G8025fd10;
 
 typedef struct {
@@ -126,15 +116,15 @@ typedef struct {
 } O8025fd10;
 
 extern G8025fd10 *D_804799d8;
-extern void Character_TakeImpact(C8025fd10 *, u16, C8025fd10 *, u32, u8);
+extern void Character_TakeImpact(Character *, u16, Character *, u32, u8);
 
 /* empty every slot, passing the ones without bit 0x10 of +0x233 to Character_TakeImpact first */
 static inline void g_clear(G8025fd10 *g) {
     int i;
 
     for (i = 0; i < 50; i++) {
-        if (g->x0[i] != 0 && !g->x0[i]->flags233.b4) {
-            Character_TakeImpact(g->x0[i], 8, g->xc8, g->x0[i]->hp, 0);
+        if (g->x0[i] != 0 && !g->x0[i]->flags233.b3) {
+            Character_TakeImpact(g->x0[i], 8, g->xc8, g->x0[i]->health.hp, 0);
         }
         g->x0[i] = 0;
     }

@@ -13,10 +13,9 @@ struct V4 {
     V4() {}
     V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}   /* as in exact 8023ffd0 (same file) */
 };
-struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Ctl { F8 x0, x1; };
-struct E { char p0[0x24c]; Ctl activity; };
-struct O { char p0[0x2c]; E *x2c; char p30[0x118 - 0x30]; u8 x118; char p119[0x12d - 0x119]; u8 x12d; u8 x12e; F8 x12f; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct O { char p0[0x2c]; Character *x2c; char p30[0x118 - 0x30]; u8 x118; char p119[0x12d - 0x119]; u8 x12d; u8 x12e; Bits8 x12f; };
 static char D_804481e8[0xcc];
 static float D_cc[4];
 static float D_dc[4];
@@ -28,13 +27,13 @@ static float D_fc[4];
 #define outTarget (*(V4 *)D_fc)
 extern "C" {
 void MoveOff__5ChaseFP4Vec3Ucf(O *, V4 *, u8, float);
-void Activities_StartCharge_v2(Ctl *, V4 *);
+void Activities_StartCharge_v2(ActivityData *, V4 *);
 void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c);
 }
-static inline void flags(Ctl &k) { k.x0.b1 = 1; k.x0.b4 = 1; k.x1.b3 = 1; }
+static inline void flags(ActivityData &k) { k.flags.half.f1 = 1; k.flags.half.f4 = 1; k.flags.half.f11 = 1; }
 static inline void Copy(V4 *d, V4 *p) { d->x = p->x; d->y = p->y; d->z = p->z; d->w = p->w; }
 void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c) {
-    flags(o->x2c->activity);
+    flags(o->x2c->activity.data);
     centre = *a;
     outPos = *b;
     outTarget = outPos;
@@ -47,5 +46,5 @@ void fn_8023fa7c(O *o, const V4 *a, const V4 *b, u8 c) {
     V4 v;
     Copy(&v, (V4 *)b);
     MoveOff__5ChaseFP4Vec3Ucf(o, &v, c, -8.0f);
-    Activities_StartCharge_v2(&o->x2c->activity, &v);
+    Activities_StartCharge_v2(&o->x2c->activity.data, &v);
 }

@@ -468,3 +468,7 @@ void fn_8025e158(FighterControl *h) {
     }
     if (h->order == 0 && h->holds != 0) h->order = 0x1d;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Target, sizeof(Target) == sizeof(Shared_Health));

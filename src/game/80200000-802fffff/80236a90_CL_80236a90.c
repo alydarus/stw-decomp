@@ -1,23 +1,23 @@
 /* CL_80236a90 @ 80236a90  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
-struct S { char p0[0xc4]; int c4; int c8; char pcc[0x4a0]; u8 fl; };
+#include "include/shared/character.h"
 struct O { char p[0xc8]; int c8; };
-struct T { char p0[4]; struct S *s; char p8[8]; struct O *o; };
+struct T { ActivityData base; struct O *o; };
 int fn_80236a90(struct T *t) {
-    struct S *s = t->s;
+    struct Character *s = t->base.owner;
     int r = 1;
-    u8 b = s->fl;
+    u8 b = WHOLE_BYTE(s->flags56c);
     if ((b >> 3) & 1) {
         r = 0;
         if ((b >> 4) & 1) {
-            if (s->c4 == 0) {
+            if (s->char_type == 0) {
                 if (t->o->c8 == 1) r = 1;
             }
         }
     }
-    if (s->c4 == 0) {
+    if (s->char_type == 0) {
         u8 z = 0;
-        b = t->s->fl;
+        b = WHOLE_BYTE(t->base.owner->flags56c);
         if (!((b >> 4) & 1)) { if (!((b >> 3) & 1)) z = 1; }
         if (z) {
             if (t->o->c8 == -1) r = 0;

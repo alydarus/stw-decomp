@@ -11,9 +11,9 @@
      a literal is loaded first (2 REG).
    - .sdata2 (checked by hand): 0x4330000000000000 at r2-0x3250, 3.0f at r2-0x3240, 0.0f at r2-0x323c. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Target { char p0[8]; f32 weight; };
-struct Player { char p0[0xbc]; Target *target; };
+struct PlayerProgress { char p0[8]; f32 weight; };
 struct Hud { char p0[0x76c]; u16 x76c, x76e; };
 struct Counts { char p0[0x28]; u32 x28, x2c; };
 struct Hint {
@@ -25,14 +25,14 @@ struct Hint {
 };
 
 extern "C" {
-extern Player *sda_m7708;
+extern Character *sda_m7708;
 extern f32 sda_m8000;
 extern Hud D_80448bc0;
 extern Counts D_80449338;
 bool fn_80252910(Hint *h);
 }
 
-static inline bool has_target(const Target *t)
+static inline bool has_target(const PlayerProgress *t)
 {
     f32 none = 0.0f;
     return t != 0 && t->weight != none;
@@ -40,8 +40,8 @@ static inline bool has_target(const Target *t)
 
 bool fn_80252910(Hint *h)
 {
-    if (h->is_locked() != has_target(sda_m7708->target)) {
-        h->locked = has_target(sda_m7708->target);
+    if (h->is_locked() != has_target(sda_m7708->progress)) {
+        h->locked = has_target(sda_m7708->progress);
         if (h->is_locked() == true) {
             D_80448bc0.x76c = 0;
             D_80448bc0.x76e = 0;

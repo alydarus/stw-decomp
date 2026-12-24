@@ -5,6 +5,7 @@
    to 8025adfc, which reads its fourth float at 8025ae40. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
@@ -40,22 +41,14 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct V3 { float x, y, z; };
-struct V4 { float x, y, z, w; };
 struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *v36(); };
-struct Fighter {
-    char p0[0x14];
-    V3 pos;
-    char p20[0x24c - 0x20];
-    char activity[0x80];
-};
 struct FighterControl {
     char p0[0x2c];
-    Fighter *fighter;
+    Character *fighter;
     char p30[8];
     s16 order;
     char p3a[2];
-    Fighter *enemy;
+    Character *enemy;
     char p40[0x18];
     int step;
     char p5c[0xc];
@@ -76,8 +69,8 @@ void fn_8025d898(FighterControl *control) {
     selected = -1;
     farthest = -1;
     {
-        Fighter *m;
-        Fighter *t;
+        Character *m;
+        Character *t;
         t = control->enemy;
         m = control->fighter;
         dx = m->pos.x - t->pos.x;
@@ -85,7 +78,7 @@ void fn_8025d898(FighterControl *control) {
         dz = m->pos.z - t->pos.z;
     }
     for (i = 0; i < 5; ++i) {
-        Fighter *me;
+        Character *me;
         R **w = &control->part[i];
         if (*w) {
             V4 *p = (*w)->v36();
@@ -140,7 +133,7 @@ void fn_8025d898(FighterControl *control) {
         selected = farthest;
     }
     if (selected >= 0 && best > 400.0f) {
-        fn_80258ca0(control->fighter->activity, control->part[selected]->v36());
+        fn_80258ca0(&control->fighter->activity, control->part[selected]->v36());
         control->step = 0xd;
     } else {
         control->order = 0;

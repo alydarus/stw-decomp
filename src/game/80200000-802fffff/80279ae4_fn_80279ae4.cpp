@@ -13,11 +13,8 @@
 typedef signed char s8;
 typedef unsigned char u8;
 
-struct Matrix {
-    float m[4][4];
-};
 
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
 
     void set(float a, float b, float c, float d)
@@ -28,16 +25,14 @@ struct Vec4 {
         w = d;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Source {
-    char p0[0x18c];
-    const Matrix *matrices;
-};
 
 struct Slot {
     s8 index;
     int x4, handle;
-    const Source *source;
+    const Character *source;
 };
 
 struct Pool {
@@ -49,12 +44,12 @@ struct Pool {
 extern "C" {
     extern void *sda_m6a54;
     extern char *sda_m69c0;
-    int SpriteEffectsManager_StartHydrafire(void *, const Source *, s8);
+    int SpriteEffectsManager_StartHydrafire(void *, const Character *, s8);
     u8 SpriteEffectsManager_IsValidHandle(void *, int);
-    int fn_8021d4f4(char *, const Vec4 *, int, int, int, const Vec4 *);
+    int fn_8021d4f4(char *, const V4 *, int, int, int, const V4 *);
 }
 
-extern "C" int fn_80279ae4(Pool *pool, const Source *source, s8 index)
+extern "C" int fn_80279ae4(Pool *pool, const Character *source, s8 index)
 {
     float w;
 
@@ -63,9 +58,9 @@ extern "C" int fn_80279ae4(Pool *pool, const Source *source, s8 index)
         slot->handle = SpriteEffectsManager_StartHydrafire(sda_m6a54, source, index);
         u8 valid = SpriteEffectsManager_IsValidHandle(sda_m6a54, slot->handle);
         if (valid) {
-            Vec4 position, zero;
+            V4 position, zero;
             slot->index = index;
-            const Matrix &matrix = source->matrices[index];
+            const M44 &matrix = source->anim.bone_matrices[index];
             slot->source = source;
             position.set(matrix.m[0][3], matrix.m[1][3], matrix.m[2][3], w);
             zero.x = 0.0f;

@@ -22,12 +22,10 @@ struct V4 {
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
     f32 LengthSq() const { return z * z + (x * x + y * y); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 template <class T, int N> struct Arr { T m[N]; T &operator[](unsigned int i) { return m[i]; } };
-struct Tg {
-    char p0[0x14];
-    V4 x14;
-};
 
 struct O {
     char p0[0x24];
@@ -38,25 +36,25 @@ struct O {
     char p4e[0x68 - 0x4e];
     Arr<V4, 12> x68;
     Arr<f32, 12> x128;
-    Arr<Tg *, 12> x158;
+    Arr<Character *, 12> x158;
 };
 
-extern "C" u8 fn_8022f000(O *o, V4 *out, f32 *f, Tg *t);
+extern "C" u8 fn_8022f000(O *o, V4 *out, f32 *f, Character *t);
 
-u8 fn_8022f000(O *o, V4 *out, f32 *f, Tg *t)
+u8 fn_8022f000(O *o, V4 *out, f32 *f, Character *t)
 {
     u8 i;
     u8 bi;
 
     u8 ok;
-    if (o->x4c != 0) ok = (o->x24 - t->x14).LengthSq() < 100.0f;
+    if (o->x4c != 0) ok = (o->x24 - t->pos).LengthSq() < 100.0f;
     else ok = 0;
     if (ok) {
         f32 best = 0.0f;
         bi = 12;
         for (i = 0; i < o->x4d; i++) {
             if (o->x158[i] == 0) {
-                f32 d = (o->x68[i] - t->x14).LengthSq();
+                f32 d = (o->x68[i] - t->pos).LengthSq();
                 if (0.0f == best || d < best) {
                     best = d;
                     bi = i;
@@ -69,10 +67,10 @@ u8 fn_8022f000(O *o, V4 *out, f32 *f, Tg *t)
         o->x158[bi] = t;
         return bi + 1;
     }
-    f32 best = (o->x68[0] - t->x14).LengthSq();
+    f32 best = (o->x68[0] - t->pos).LengthSq();
     bi = 0;
     for (i = 1; i < o->x4d; i++) {
-        f32 d = (o->x68[i] - t->x14).LengthSq();
+        f32 d = (o->x68[i] - t->pos).LengthSq();
         if (d < best) {
             best = d;
             bi = i;

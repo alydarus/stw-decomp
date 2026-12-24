@@ -178,4 +178,11 @@ extern "C" int fn_8025f43c(Boss *s) {
     return 0;
 }
 
-
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Actor2, AT(Actor2, activity_flags, Shared_Character, activity));
+SAME_LAYOUT(Stats, AT(Stats, x5c, Shared_BattleStats, mullered_block_count) && AT(Stats, x61, Shared_BattleStats, totally_mullered_block_count));
+SAME_LAYOUT(Vitals, AT(Vitals, x0, Shared_Health, stats) && AT(Vitals, xa, Shared_Health, hp) && AT(Vitals, x10, Shared_Health, dist_sq) &&
+    AT(Vitals, x30, Shared_Health, muller_count_a) && AT(Vitals, x31, Shared_Health, muller_count_b) && AT(Vitals, x32, Shared_Health, muller_count_c));
+SAME_LAYOUT(Unit, AT(Unit, xc0, Shared_Character, power) && AT(Unit, v, Shared_Character, health));
+SAME_LAYOUT(Target, AT(Target, state30c, Shared_Character, state30c) && AT(Target, health, Shared_Character, health));

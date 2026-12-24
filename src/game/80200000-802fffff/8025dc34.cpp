@@ -10,8 +10,6 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct V3 { f32 x, y, z; };
 struct V4 {
     f32 x, y, z, w;
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
@@ -22,25 +20,26 @@ struct V4 {
         return xx + yy + zz;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 #define TEN(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct Part {
     TEN(a) TEN(b) TEN(c)
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
     virtual V3 *pos();
 };
-struct Owner { char p0[0x14]; V3 pos; char p20[0x24c - 0x20]; Bits f24c; char p24d[0x5d0 - 0x24d]; Bits f5d0; };
 struct Action {
     char p0[0x2c];
-    Owner *owner;
+    Character *owner;
     char p30[8];
     short order;
     char p3a[2];
-    Owner *enemy;
+    Character *enemy;
     char p40[0x58 - 0x40];
     int state;
     char p5c[0x68 - 0x5c]; Part *part[5];
 };
-extern "C" void Activities_StartThrow(Bits *, Owner *, Part *);
+extern "C" void Activities_StartThrow(Bits8 *, Character *, Part *);
 extern "C" void fn_8025dc34(Action *o);
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 void fn_8025dc34(Action *o) {
@@ -67,8 +66,8 @@ void fn_8025dc34(Action *o) {
     if (farthest >= 0) {
         Part *t = o->part[farthest];
         o->state = 0xe;
-        o->owner->f5d0.b4 = 1;
-        Activities_StartThrow(&o->owner->f24c, o->enemy, t);
+        o->owner->flags5d0.b4 = 1;
+        Activities_StartThrow(&o->owner->activity.data.flags.byte.hi, o->enemy, t);
     } else {
         o->order = 0;
         o->state = 2;

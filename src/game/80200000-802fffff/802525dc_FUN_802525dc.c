@@ -1,11 +1,7 @@
 /* FUN_802525dc @ 802525dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-typedef struct S802525dc {
-    char p0[0xbc];
-    s32  xbc;
-    s32  xc0;
-} S802525dc;
-extern S802525dc *sda13_m7708;
+#include "include/shared/character.h"
+extern Character *sda13_m7708;
 extern f32 sda13_m8000;
 extern char D_80448BC0[];
 extern char D_80449338[];
@@ -32,10 +28,10 @@ s32 fn_802525dc(s32 arg0) {
     if ((u32) (*(u32 *)(D_80449338 + 68)) < 3U) {
         return 0;
     }
-    if (PlayerProgress_IsWeaponEnabled(sda13_m7708->xbc, 4) == 0) {
+    if (PlayerProgress_IsWeaponEnabled((int)sda13_m7708->progress, 4) == 0) {
         return 0;
     }
-    if (PowerState_is_rage_full(sda13_m7708->xc0) == 0) {
+    if (PowerState_is_rage_full((int)sda13_m7708->power) == 0) {
         M2C_FIELD(arg0, u32 *, 0x14) = 0U;
         return 0;
     }

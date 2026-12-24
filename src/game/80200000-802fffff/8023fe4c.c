@@ -1,10 +1,8 @@
 /* 8023fe4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8023fe4c */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0x14]; V4 v14; char p24[0x50 - 0x24]; float x50; } E;
-typedef struct { char p[0x2c]; E *x2c; char p30[0x128 - 0x30]; int x128; char p12c[2]; u8 x12e; struct F8 f12f; } O;
+typedef struct { char p[0x2c]; Character *x2c; char p30[0x128 - 0x30]; int x128; char p12c[2]; u8 x12e; struct Bits8 f12f; } O;
 extern V4 D_804482d4;
 extern V4 D_804482e4;
 extern double atan2(double, double);
@@ -17,17 +15,17 @@ void fn_8023fe4c(O *o, void *box) {
     float dz;
     float a;
     float d;
-    if (o->f12f.a0) {
-        dz = D_804482d4.z - o->x2c->v14.z;
-        dx = D_804482d4.x - o->x2c->v14.x;
-        a = (float)atan2(dx, dz) - o->x2c->x50;
+    if (o->f12f.b0) {
+        dz = D_804482d4.z - o->x2c->pos.z;
+        dx = D_804482d4.x - o->x2c->pos.x;
+        a = (float)atan2(dx, dz) - o->x2c->yaw;
         d = a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f);
         if (fabsf_ptr(&d) > 0.5f) return;
         {
             float dist = dx * dx + dz * dz;
             if (dist <= 30.0f) {
                 if (dist > 25.0f) {
-                    V4 *p = &o->x2c->v14;
+                    V4 *p = &o->x2c->pos;
                     fn_8023fa7c(o, p, &D_804482e4, fn_80240528(o, o->x12e));
                 }
                 if (o->x128 < 6) o->x128 = 3;

@@ -15,36 +15,36 @@
 #include "match/ctx.h"
 
 struct T0 { f32 x0, x4, x8; };
-struct V3 {
+struct V4 {
     f32 x, y, z, w;
-    V3() {}
-    V3(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
+    V4() {}
+    V4(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
     f32 mag2() const { return x * x + y * y + z * z; }
-    V3 operator-(const V3 &v) const { return V3(x - v.x, y - v.y, z - v.z); }
+    V4 operator-(const V4 &v) const { return V4(x - v.x, y - v.y, z - v.z); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Bits { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
-struct P { char p0[0x14]; V3 x14; char p24[0x30c - 0x24]; Bits state30c; char p30d[0x31a - 0x30d]; u16 hp; };
 struct M;
 struct G { char p0[0xc8]; int xc8; char pcc[0xfc - 0xcc]; u8 xfc; };
 
 struct O {
     char p0[0x34];
     f32 x34;
-    P *x38;
+    Character *x38;
     u8 x3c;
-    V3 x40[50];
+    V4 x40[50];
     f32 x360[50];
     u16 x428, x42a;
     u8 x42c, x42d, x42e;
 
-    V3 *first(f32 *t) {
+    V4 *first(f32 *t) {
         x42a = 0;
         if (x42d && x428 < 0x31) x42a = x428 + 1;
         *t = x360[x42a];
         return &x40[x42a];
     }
-    V3 *next(f32 *t) {
+    V4 *next(f32 *t) {
         if (x42a == x428) return 0;
         x42a++;
         if (x42a >= 0x32) x42a = 0;
@@ -59,7 +59,7 @@ extern G *sda_m62a8;
 extern "C" {
 void fn_8025cee0(char *arg0, u8 arg1);
 void fn_8025c7a8(O *o);
-void Light__5BurnsFP9Charactersfi(M *m, P *p, short s, float f, int c);
+void Light__5BurnsFP9Charactersfi(M *m, Character *p, short s, float f, int c);
 }
 
 extern "C" void fn_8025c588(O *o) {
@@ -74,11 +74,11 @@ extern "C" void fn_8025c588(O *o) {
     }
     f32 t;
     f32 cutoff = D_80360434.x0 - 1.0f;
-    if (o->x38->state30c.f20) return;
-    for (V3 *p = o->first(&t); p; p = o->next(&t)) {
+    if (o->x38->state30c.b2) return;
+    for (V4 *p = o->first(&t); p; p = o->next(&t)) {
         if (t > cutoff) {
-            P *e = o->x38;
-            V3 d = e->x14 - *p;
+            Character *e = o->x38;
+            V4 d = e->pos - *p;
             if (d.mag2() < 1.0f)
                 Light__5BurnsFP9Charactersfi(&D_803c8678, e, (u32)((t - cutoff) * 50.0f), 10.0f, sda_m62a8->xc8);
         }

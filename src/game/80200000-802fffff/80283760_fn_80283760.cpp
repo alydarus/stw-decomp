@@ -16,7 +16,7 @@
 
 struct Clip { char p0[0x38]; f32 x38; };
 struct T {
-    ActivityData base; char p10[0x18 - 0x10];
+    ActivityData activity; char p10[0x18 - 0x10];
     int x18;
     char p1c[0x3c - 0x1c];
     f32 x3c;
@@ -59,14 +59,14 @@ static inline void restart(Character *e, int st, f32 t, f32 speed, int k) {
 static inline int state_of(const Character *e) { return e->anim.clip_id; }
 
 extern "C" void fn_80283760(T *t) {
-    switch (t->base.owner->weapon_kind) {
+    switch (t->activity.owner->weapon_kind) {
     case 0:
     case 0x19:
         t->x4c += D_80360434[1];
         if (t->x48 != -1)
             D_8038d9e0[t->x48].xe0 = 6.0f * t->x4c;
         if (t->x3c < 1.05f && !t->x50 && !t->x51) {
-            fn_8028509c(D_80455130, (s32)t->base.owner);
+            fn_8028509c(D_80455130, (s32)t->activity.owner);
             DropGently__7FallersFP5Actor((int)D_80455130, t->x18);
             t->x50 = 1;
         }
@@ -74,8 +74,8 @@ extern "C" void fn_80283760(T *t) {
             Update__7FallersFv((int)D_80455130);
         break;
     case 2: {
-        t->base.owner->flags233.b6 = 0;
-        Character *e = t->base.owner;
+        t->activity.owner->flags233.b6 = 0;
+        Character *e = t->activity.owner;
         if (e->anim.time >= static_cast<const Clip *>(e->anim.skeleton->anim_data[e->anim.clip_id])->x38)
             restart(e, state_of(e), e->anim.time - 0.1f, 1.0f, 1);
         break;

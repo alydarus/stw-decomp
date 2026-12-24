@@ -9,37 +9,20 @@
    The 11 switch pointers resolve to 80236824, 80236834, 80236844 and 80236854; 8015e46c uses the ID to select sound data.
    ORIGINAL READS UNSET VALUES: 802368d0 supplies no float; 80237330 stores residual f1 as actor+0x30. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Bits;
 typedef struct Clip { char p0[8]; f32 end; } Clip;
-typedef struct Clips { char p0[0xc]; Clip *clip[]; } Clips;
-typedef struct Actor {
-    char p0[0x28];
-    f32 x28;
-    char p2c[0xc4 - 0x2c];
-    int char_type;    /* Character +0xc4 (include/include/w6_types.h) */
-    char pc8[0x188 - 0xc8];
-    Clips *clips;
-    char p18c[0x198 - 0x18c];
-    f32 start;
-    f32 length;
-    char p1a0[0x1ac - 0x1a0];
-    int anim;
-    char p1b0[0x244 - 0x1b0];
-    u32 weapon;
-} Actor;
+typedef struct Skeleton { char p0[0xc]; Clip *clip[]; } Skeleton;
 typedef struct Ctl {
-    char p0[4];
-    Actor *actor;
-    char p8[0x14 - 8];
+    ActivityData base; char p10[0x14 - 0x10];
     f32 x14;
     char p18[0x48 - 0x18];
-    Bits f48;
+    Bits8 f48;
 } Ctl;
 
 u8 fn_80239138(Ctl *c);
 u8 fn_80239160(Ctl *c);
-void fn_8015e46c(Actor *a, u32 sound, int type);
+void fn_8015e46c(Character *a, u32 sound, int type);
 u8 fn_80239318(Ctl *c);
 int fn_80236918(Ctl *c);
 u8 fn_80239928(Ctl *c, int k);
@@ -49,47 +32,47 @@ u8 fn_802391d8(Ctl *c);
 void fn_80237474(Ctl *c);
 void fn_80237350(Ctl *c);
 
-static inline f32 anim_phase(Actor *a)
+static inline f32 anim_phase(Character *a)
 {
-    return (a->clips->clip[a->anim]->end - a->start) / a->length;
+    return (a->anim.skeleton->clip[a->anim.clip_id]->end - a->anim.time) / a->anim.speed;
 }
 
 void fn_80236728(Ctl *c)
 {
     int k;
     u8 hit;
-    c->x14 = c->actor->x28;
+    c->x14 = c->base.owner->vel.y;
     hit = 0;
-    if (!c->f48.b80) {
-        if (fn_80239138(c) && anim_phase(c->actor) <= 0.5f) hit = 1;
-        if (fn_80239160(c) && anim_phase(c->actor) <= 0.3f) hit = 1;
+    if (!c->f48.b0) {
+        if (fn_80239138(c) && anim_phase(c->base.owner) <= 0.5f) hit = 1;
+        if (fn_80239160(c) && anim_phase(c->base.owner) <= 0.3f) hit = 1;
         if (hit) {
-            switch (c->actor->weapon) {
+            switch (c->base.owner->ground_surface) {
             case 1:
             case 7:
-                fn_8015e46c(c->actor, 0x28, -1);
+                fn_8015e46c(c->base.owner, 0x28, -1);
                 break;
             case 2:
             case 8:
-                fn_8015e46c(c->actor, 0x29, -1);
+                fn_8015e46c(c->base.owner, 0x29, -1);
                 break;
             case 3: case 9:
             case 4: case 10:
-                fn_8015e46c(c->actor, 0x29, -1);
+                fn_8015e46c(c->base.owner, 0x29, -1);
                 break;
             default:
-                fn_8015e46c(c->actor, 0x27, -1);
+                fn_8015e46c(c->base.owner, 0x27, -1);
                 break;
             }
-            c->f48.b80 = 1;
+            c->f48.b0 = 1;
         }
     }
     if (fn_80239318(c)) {
         k = fn_80236918(c);
         if (!fn_80239928(c, k)) fn_80237644(c, k, 0, 0.0f);
     } else {
-        Actor *a = c->actor;
-        if (a->anim == 0x1a) {
+        Character *a = c->base.owner;
+        if (a->anim.clip_id == 0x1a) {
             fn_80237278(c);
         } else if (a->char_type == 0 && fn_802391d8(c)) {
             fn_80237474(c);

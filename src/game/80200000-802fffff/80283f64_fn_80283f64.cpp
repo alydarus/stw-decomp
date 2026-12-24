@@ -1,7 +1,7 @@
 /* fn_80283f64 @ 80283f64  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor); polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * GC 802827e0 and 802830ec store pool slots from 80275374 at +0x44 and +0x40. GC 80283f64 releases both via 802755d0. See w6_types.h. */
-struct P { char pad[0x5f4]; int weapon_kind; };
-struct O { int x0; P *p; char pad[0x38]; int victimSlot; int ownerSlot; unsigned char b48; };
+#include "include/shared/character.h"
+struct O { ActivityData base; char p10[0x40 - 0x10]; int victimSlot; int ownerSlot; unsigned char b48; };
 struct W { char pad[0x134]; char sub[0x40]; };
 extern char D_80455eec[];
 extern char D_803d6c24[];
@@ -13,7 +13,7 @@ extern "C" void Lights_TurnOff(void *, int);
 extern "C" void fn_802755d0(void *, void *);
 extern "C" void fn_80200fe8(void *);
 extern "C" void fn_80283f64(O *o) {
-    switch (o->p->weapon_kind) {
+    switch (o->base.owner->weapon_kind) {
     case 0:
     case 0x19:
         Stop__9ParticlesFv(D_80455eec);

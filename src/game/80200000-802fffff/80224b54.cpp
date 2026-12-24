@@ -75,3 +75,7 @@ extern "C" void fn_80224b54(float s, O *o, const P *p, void *q) {
     SpriteEffectsManager_StartDust_80197330(sda_m6a54, p);
     o->xc = o->x8 = 0.200000048f * Rng_float(&sda_m6630) + 1.0f;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(P, AT(P, bone_matrices, Shared_Character, anim.bone_matrices));

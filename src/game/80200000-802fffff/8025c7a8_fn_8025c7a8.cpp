@@ -19,25 +19,21 @@ struct V4 {
     V4(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
     void operator+=(const V4 &v) { x += v.x; y += v.y; z += v.z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 static inline V4 rot_y(const V4 &v, f32 c, f32 s)
 {
     return V4(v.x * c + v.z * s, v.y, v.x * -s + v.z * c);
 }
 
-struct Body {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x50 - 0x24];
-    f32 yaw;
-};
 
 struct Trail {
     char p0[0x20];
     V4 pos;
     f32 yaw;
     f32 x34;
-    Body *owner;
+    Character *owner;
     u8 x3c;
     char p3d[3];
     V4 point[50];

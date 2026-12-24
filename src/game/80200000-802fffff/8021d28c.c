@@ -1,13 +1,7 @@
 /* 8021d28c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8021d28c */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef f32 Mtx[3][4];
-typedef struct 
-{
-  f32 x;
-  f32 y;
-  f32 z;
-  f32 w;
-} V4;
 typedef struct 
 {
   Mtx m;
@@ -21,33 +15,21 @@ typedef struct E
   u8 pad2[0xb];
   s8 b3c;
 } E;
-typedef struct 
+typedef struct Skeleton 
 {
   u8 pad0[4];
   int w4;
   int w8;
   E *a[(0x624 - 0xc) / 4];
   u8 map[0x23];
-} Q;
-typedef struct 
-{
-  char pad[0x50];
-  f32 x50;
-  char p2[0x188 - 0x54];
-  Q *q;
-  M64 *mats;
-  char p3[0x1ac - 0x190];
-  int anim_id;
-  char p4[0x5f4 - 0x1b0];
-  int s5f4;
-} O;
+} Skeleton;
 typedef struct 
 {
   V4 a;
   V4 b;
   char p[0x34 - 0x20];
   int x34;
-  O *x38;
+  Character *x38;
   int x3c;
 } C;
 extern Mtx D_803e0364;
@@ -63,10 +45,10 @@ inline static void set3(V4 *d, f32 x, f32 y, f32 z)
   d->z = z;
 }
 
-inline static Mtx *getm(O *o, int j)
+inline static Mtx *getm(Character *o, int j)
 {
   Mtx *m;
-  Q *q = o->q;
+  Skeleton *q = o->anim.skeleton;
   if (q == 0)
   {
     m = &D_803e0364;
@@ -79,19 +61,19 @@ inline static Mtx *getm(O *o, int j)
       idx = q->map[sj];
     if (idx >= q->w4)
       idx = q->map[0];
-    m = &o->mats[idx].m;
+    m = &((M64 *)o->anim.bone_matrices)[idx].m;
   }
   return m;
 }
 
-inline static void bone(O *o, f32 *mm)
+inline static void bone(Character *o, f32 *mm)
 {
-  E *e = o->q->a[o->anim_id];
+  E *e = o->anim.skeleton->a[o->anim.clip_id];
   int k = (e->lo == 1) ? (e->b3c) : (0x3c);
   if (k == 0x3c)
-    WeaponVolume_world_points_single(&o->s5f4, mm, getm(o, D_80351b98[o->s5f4]));
+    WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
   else
-    WeaponVolume_world_points(&o->s5f4, k, mm, getm(o, D_80351b98[k]));
+    WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
 
 extern const f32 sda2_m3de0;
@@ -116,7 +98,7 @@ int fn_8021d28c(C *c, u8 f, f32 unused)
       c->a.w = m[0][3];
       x0 = sda2_m3de0;
       set3(v, x0, x0, 1.0f);
-      an = c->x38->x50;
+      an = c->x38->yaw;
       s = cos(an);
       co = sin(an);
       roty(v, s, co, x0);

@@ -1,34 +1,15 @@
 /* CL_80206d1c @ 80206d1c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (fam-CL:80206a3c) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+#include "include/shared/character.h"
 /* resets the actor at +0x20 (one of a family: 80206690 80206a3c 80206d1c 80206fa4 802074c0); field and bit
    names are address names (bN = bit N, counted from the low end) */
 struct Flags54 { u8 b7 : 1; u8 b6 : 1; u8 : 2; u8 b3 : 1; u8 b2 : 1; u8 b1 : 1; u8 : 1; };
 struct Flags4c6 { u8 : 3; u8 b4 : 1; u8 : 1; u8 b2 : 1; u8 b1 : 1; u8 b0 : 1; };
 struct Flags4c7 { u8 b7 : 1; u8 b6 : 1; u8 : 6; };
-struct Actor {
-    char pad0[0xc4];
-    int vc4;
-    char padc8[0x164];
-    f32 v22c;
-    char pad230[0xe0];
-    char v310[0x140];
-    char v450[0x76];
-    struct Flags4c6 v4c6;
-    struct Flags4c7 v4c7;
-    char pad4c8[0x18];
-    int v4e0;
-    char pad4e4[0x16];
-    u8 v4fa;
-    u8 v4fb;
-    char pad4fc[0x24];
-    void *v520;
-    char pad524[0x24];
-    void *v548;
-};
 struct Obj {
     char pad0[0x20];
-    struct Actor *actor;
+    struct Character *actor;
     char pad24[0x30];
     struct Flags54 flags54;
     char pad55[3];
@@ -39,7 +20,7 @@ struct Obj {
 extern char D_8038F4F4[];
 extern char D_803AF484[];
 extern int sda13_m69c0;
-extern struct Actor *sda13_m7708;
+extern struct Character *sda13_m7708;
 void fn_80046ad0(int);
 void Character_SpawnGibs(int);
 void SetActive__4PathFb(void *, int);
@@ -52,31 +33,31 @@ int fn_8027ff3c(int, int, f32, int);
 
 void fn_80206d1c(struct Obj *obj)
 {
-    struct Actor *actor;
-    Tactics_PostNote800000((int)obj->actor->v310);
+    struct Character *actor;
+    Tactics_PostNote800000((int)((char *)&obj->actor->health));
     actor = obj->actor;
-    PathSlots_Release(D_8038F4F4, actor->v450);
-    actor->v4fb = 0;
-    actor->v4fa = 0;
-    SetActive__4PathFb(actor->v450, 0);
-    actor->v4c6.b4 = 0;
-    actor->v4c6.b1 = 0;
-    actor->v4c6.b2 = 1;
-    actor->v4c7.b7 = 0;
-    actor->v4c6.b0 = 1;
-    actor->v4c7.b6 = 0;
-    actor->v4e0 = 0;
-    if (obj->actor->v548 != 0)
-        CombatManager_StopModules((int)obj->actor->v548);
+    PathSlots_Release(D_8038F4F4, &actor->path);
+    actor->path.has_goal = 0;
+    actor->path.xaa = 0;
+    SetActive__4PathFb(&actor->path, 0);
+    actor->path.flags76.b3 = 0;
+    actor->path.flags76.b6 = 0;
+    actor->path.flags76.b5 = 1;
+    actor->path.flags77.b0 = 0;
+    actor->path.flags76.b7 = 1;
+    actor->path.flags77.b1 = 0;
+    actor->path.target = 0;
+    if (((void *)obj->actor->combat_mgr) != 0)
+        CombatManager_StopModules((int)((void *)obj->actor->combat_mgr));
     actor = obj->actor;
-    if (actor->v520 != 0 && actor != sda13_m7708)
-        fn_801465ec((int)actor->v520, actor);
+    if (((void *)actor->crowd) != 0 && actor != sda13_m7708)
+        fn_801465ec((int)((void *)actor->crowd), actor);
     obj->flags54.b7 = 0;
     obj->flags54.b6 = 1;
-    obj->actor->v22c = 0.0f;
+    obj->actor->corpse_time = 0.0f;
     if (obj->flags54.b2 && !obj->flags54.b1) {
         actor = obj->actor;
-        if (actor->vc4 != 52) {
+        if (actor->char_type != 52) {
             Character_SpawnGibs((int)actor);
         } else {
             fn_80204340((int)D_803AF484, 141, (int)actor);

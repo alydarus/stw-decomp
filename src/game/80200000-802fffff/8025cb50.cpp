@@ -46,25 +46,26 @@ struct V4 {
     V4 operator+(const V4 &b) const { return V4(x + b.x, y + b.y, z + b.z); }
     V4 operator-(const V4 &b) const { return V4(x - b.x, y - b.y, z - b.z); }
 };
-struct A { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
-    virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
-    virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29();
-    virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual V4 *s36();
-    char p4[0x14 - 4]; V4 pos; char p24[0x58 - 0x24]; V4 old; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+/* only the virtual functions of Character; its members are in the shared header */
+struct CharacterCalls {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual V4 *s36();
+};
 struct Trail {
     char p0[0x20];
     V4 pos;
     char p30[8];
-    A *owner;
+    Character *owner;
 };
 extern "C" f32 sda13_m8000;
 extern "C" void fn_8025cb50(Trail *trail, V4 *out, f32 t);
 void fn_8025cb50(Trail *trail, V4 *out, f32 t)
 {
     f32 w;
-    V4 pp = *trail->owner->s36();
+    V4 pp = *((CharacterCalls *)trail->owner)->s36();
     V4 d = trail->pos - pp;
-    V4 s = (trail->owner->pos - trail->owner->old) * sda13_m8000;
+    V4 s = (trail->owner->pos - trail->owner->prev_pos) * sda13_m8000;
     d.z = d.x * d.x + d.y * d.y + d.z * d.z;
     f32 len = My_sqrtf(d.z) / t;
     s.x *= len;

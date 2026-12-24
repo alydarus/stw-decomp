@@ -14,11 +14,12 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}   /* ORIGINAL READS UNSET VALUE: w left unset (fix for PC port) */
     f32 LenSqXZ() const { V4 d(*this); return d.x * d.x + d.z * d.z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
-struct E { char p0[0x14]; V4 pos; char p24[0x50 - 0x24]; f32 x50; };
 struct Flags { u8 b80 : 1; u8 rest : 7; };
 struct O {
-    char p0[0x2c]; E *x2c; char p30[0x3c - 0x30]; E *x3c;
+    char p0[0x2c]; Character *x2c; char p30[0x3c - 0x30]; Character *x3c;
     char p40[0x128 - 0x40]; int x128; char x12c; u8 x12d; u8 x12e; Flags x12f;
 };
 /* file statics, reached from the 0x804481e8 anchor as in 8023f574 */
@@ -59,7 +60,7 @@ void fn_8023ffd0(O *o, const V4 *p)
     float a, d2, w;
     u8 side;
 
-    a = YawTo(o->x3c->pos, o->x2c->pos) - o->x2c->x50;
+    a = YawTo(o->x3c->pos, o->x2c->pos) - o->x2c->yaw;
     d = a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f);
     if (fabsf_ptr(&d) > 1.6022123f) {
         if (o->x128 < 6) o->x128 = 4;

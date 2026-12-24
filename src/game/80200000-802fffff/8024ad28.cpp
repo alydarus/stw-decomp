@@ -89,3 +89,7 @@ void fn_8024ad28(O *o) {
     o->flags.a4 = 0;
     o->flags.a5 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(E, AT(E, pos, Shared_Character, pos) && AT(E, activity, Shared_Character, activity) && AT(E, hp, Shared_Character, health.hp));

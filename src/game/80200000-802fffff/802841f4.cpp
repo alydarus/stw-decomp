@@ -1,50 +1,45 @@
 /* 802841f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_802841f4 */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 // variant 0: case 2: case 3: break;
-struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Tm { char d[0x10]; };
 struct E { char pad[0x38]; f32 v38; };
-struct TB { char pad[0xc]; E *a[1]; };
-struct O {
-    char pad[0xc0]; void *vc0; char padc4[0xe0 - 0xc4]; Tm tm; char pad2[0x188 - 0xf0]; TB *tab; char *x18c; char pad2b[0x194 - 0x190];
-    int n; float animTime; float animSpeed; float v1a0; float v1a4; int n2; int state; B8 f1b0;
-};
-struct T { unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4; unsigned short pad; O *o; char pad8[9]; s8 b11; char pad12[2]; f32 v14; };
+struct Skeleton { char pad[0xc]; E *a[1]; };
+struct T { ActivityData base; char p10[0x11 - 0x10]; s8 b11; char pad12[2]; f32 v14; };
 extern char D_803d6c24[];
 extern "C" {
-void ActorAnimView_CaptureBlendPose(Tm *);
-void MatrixBlock_StartClip(Tm *, Tm *);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void fn_80284404(T *);
 void PowerState_spend_rage(void *, int);
 void *fn_802847b0(T *, f32);
-void Character_TakePowerAttackHit(void *, O *);
+void Character_TakePowerAttackHit(void *, Character *);
 void fn_80201488(void *, void *, f32);
 void fn_802013c4(void *);
 }
-static inline void playAt(O *o, int st, float t) {
-    if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
-    o->state = st;
-    o->animTime = t;
-    o->animSpeed = 0.0f;
-    o->n = (int)(o->animTime / 0.05f);
-    o->f1b0.b0 = 0;
-    MatrixBlock_StartClip(&o->tm, &o->tm);
+static inline void playAt(Character *o, int st, float t) {
+    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = t;
+    o->anim.speed = 0.0f;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
+    o->anim.flags.b0 = 0;
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 extern "C" void fn_802841f4(T *t) {
-    E *e = t->o->tab->a[t->o->state];
+    E *e = t->base.owner->anim.skeleton->a[t->base.owner->anim.clip_id];
     static u8 cnt = 0;
-    switch ((int)t->f) {
+    switch ((int)t->base.flags.half.f6) {
     case 2: case 3: break;
     case 0:
-        if (t->o->animTime >= e->v38) {
-            O *o;
+        if (t->base.owner->anim.time >= e->v38) {
+            Character *o;
             fn_80284404(t);
-            o = t->o;
-            playAt(o, o->state, o->animTime);
-            t->f = 1;
-            PowerState_spend_rage(t->o->vc0, 100);
+            o = t->base.owner;
+            playAt(o, o->anim.clip_id, o->anim.time);
+            t->base.flags.half.f6 = 1;
+            PowerState_spend_rage(((void *)t->base.owner->power), 100);
         }
         break;
     case 1:
@@ -54,7 +49,7 @@ extern "C" void fn_802841f4(T *t) {
             if (t->b11 <= 0) {
                 void *r = fn_802847b0(t, t->v14 * t->v14);
                 if (r) {
-                    Character_TakePowerAttackHit(r, t->o);
+                    Character_TakePowerAttackHit(r, t->base.owner);
                     fn_80201488(D_803d6c24, r, t->v14);
                     cnt = 0;
                 } else {
@@ -64,9 +59,9 @@ extern "C" void fn_802841f4(T *t) {
                 t->b11 = 1;
             }
         } else {
-            t->o->animSpeed = 1.0f;
+            t->base.owner->anim.speed = 1.0f;
             fn_802013c4(D_803d6c24);
-            t->f = 2;
+            t->base.flags.half.f6 = 2;
         }
         break;
     }
