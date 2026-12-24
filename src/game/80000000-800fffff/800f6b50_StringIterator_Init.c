@@ -17,10 +17,11 @@ typedef struct StringIterator {
     StringItemList *prev;
     StringItemList *next;
 } StringIterator;
-void StringIterator_Init(StringIterator *it, const StringItemList *list, StringItem *at) {
+StringIterator *StringIterator_Init(StringIterator *it, const StringItemList *list, StringItem *at) {
     it->at = at;
     it->before = list->data - 1;
     it->past = list->data + list->count;
     it->prev = list->prev;
     it->next = list->next;
+    return it;
 }

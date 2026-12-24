@@ -9,13 +9,13 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" char D_80316e10[];
-extern "C" void *D_80361bf8[4];
-extern "C" void *__ct__12TextDatabaseFPvPci(void *, void *, char *, int);
+extern "C" int D_80361bf8[4];
+extern "C" void *__ct__12TextDatabaseFiPci(void *, int, char *, int);
 extern "C" int sda_m7f08;
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void Memory_Free(void *);
 extern "C" int stricmp(const char *, const char *);
-extern "C" int TextManager_AddDatabase(void **, void *);
+extern "C" int TextManager_AddDatabase(int *, void *);
 extern "C" char D_802edc2c[];    /* "globals" at +0x929 */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -33,7 +33,7 @@ inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80316e10, "GC_HW2_Release_P
 inline void *New(u32 s) { return Memory_Alloc(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct TextDatabase {
     char p[0x28];
-    TextDatabase(void *a, char *b, int c);
+    TextDatabase(int a, char *b, int c);
     void *operator new(unsigned long s) { return New(s); }
 };
 struct Vec {
