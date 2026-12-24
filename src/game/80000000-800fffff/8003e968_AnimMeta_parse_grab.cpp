@@ -6,6 +6,7 @@
    times 0.05 s as in 8003f25c. */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -1571,14 +1572,11 @@ static const char *const pre_[] = {
 };
 
 struct Vec3 { f32 x, y, z; };
-struct BF30 { u8 f7 : 1; u8 v : 7; };
-struct BF3e { u8 f7 : 1; u8 pad : 7; };
-struct Anim { char pad0[4]; Vec3 *delta; char pad8[6]; u16 stride; char pad10[0x20 - 0x10]; f32 offset_x, offset_y, offset_z, offset_w; BF30 meta; u8 frames_to_grab, start_grab, end_grab; f32 len34; f32 impact_time; u8 weapon; char pad3d; BF3e flags3e; };
 extern "C" {
 char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
-unsigned char fn_8003d9d0(Anim *, char *);
+unsigned char fn_8003d9d0(AnimClip *, char *);
 double __frsqrte(double);
 }
 extern f32 D_804782E0[16];
@@ -1620,51 +1618,51 @@ static inline bool Find(const char *text, const char *key, const char *fmt, void
     }
     return false;
 }
-extern "C" void AnimMeta_parse_grab(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+extern "C" void AnimMeta_parse_grab(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int n, s, e;
     f32 v[4];
     f32 fx, fz;
     int i;
-    a->meta.f7 = 1;
-    a->meta.v = 1;
-    a->flags3e.f7 = 0;
-    a->weapon = fn_8003d9d0(a, text);
+    a->meta.grab.busy = 1;
+    a->meta.grab.type = 1;
+    a->meta.grab.z_was_negative = 0;
+    a->meta.grab.weapon = fn_8003d9d0(a, text);
     Find(text, "FRAMES_TO_GRAB", "%d", &n);
-    a->frames_to_grab = --n;
-    a->impact_time = 0.05f * (f32)(u32)n;
+    a->meta.grab.frames_to_grab = --n;
+    a->meta.grab.grab_time = 0.05f * (f32)(u32)n;
     v[0] = 0.0f;
     v[1] = 0.0f;
     v[2] = 0.0f;
     Find(text, "X_OFFSET_TO_IMPACT", "%f", &v[0]);
     Find(text, "Z_OFFSET_TO_IMPACT", "%f", &v[2]);
     if (v[2] < 0.0f) {
-        a->flags3e.f7 = 1;
+        a->meta.grab.z_was_negative = 1;
         v[2] = -v[2];
     }
-    a->offset_x = v[0];
-    a->offset_y = v[1];
-    a->offset_z = v[2];
+    a->offset.x = v[0];
+    a->offset.y = v[1];
+    a->offset.z = v[2];
     a->offset_w = v[3];
     if (Find(text, "START_GRAB", "%d", &s)) {
-        a->start_grab = --s;
+        a->meta.grab.start_grab = --s;
     } else {
-        a->start_grab = 0;
+        a->meta.grab.start_grab = 0;
     }
     if (Find(text, "END_GRAB", "%d", &e)) {
-        a->end_grab = --e;
+        a->meta.grab.end_grab = --e;
     } else {
-        a->end_grab = (u8)n + 1;
+        a->meta.grab.end_grab = (u8)n + 1;
     }
     fx = 0.0f;
     fz = 0.0f;
-    for (i = 1; i <= a->frames_to_grab; i ++) {
-        Vec3 *k = &a->delta[i * a->stride];
+    for (i = 1; i <= a->meta.grab.frames_to_grab; i ++) {
+        ClipPoint *k = &a->root[i * a->root_stride];
         fx += k->x;
         fz += k->z;
     }
     {
         f32 z0 = 0.0f;
-        a->len34 = My_sqrtf(fz * fz + (fx * fx + z0));
+        a->meta.grab.travel_to_grab = My_sqrtf(fz * fz + (fx * fx + z0));
     }
-    a->meta.f7 = 0;
+    a->meta.grab.busy = 0;
 }

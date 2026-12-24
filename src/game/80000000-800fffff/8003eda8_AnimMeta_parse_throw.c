@@ -3,10 +3,9 @@
    named by the keywords read into them ("FRAMES_TO_RELEASE", "PAIN_FRAME"). weapon: the return value of 8003d9d0
    (AnimMeta_weapon_id). */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
-struct B30 { u8 a0 : 1, n : 7; };
-typedef struct { char p[0x30]; struct B30 f30; u8 frames_to_release; u8 pain_count; u8 pain_frame[4]; u8 weapon; } O;
-extern u8 fn_8003d9d0(O *, char *);
+extern u8 fn_8003d9d0(AnimClip *, char *);
 extern char *fn_802cd05c(const char *, const char *);
 extern int strlen(const char *);
 extern int sscanf(const char *, const char *, ...);
@@ -1600,23 +1599,23 @@ static inline u8 get1(char *s, const char *key, int *v) {
     return 0;
 }
 void D_fillN10(char **t, const char *k, int *v) { get(t, k, v); }
-static inline void pain(O *o, char *s) {
+static inline void pain(AnimClip *o, char *s) {
     int w;
     int i;
     char *t = s;
     i = 0;
     while (get(&t, "PAIN_FRAME", &w)) {
-        o->pain_frame[(u8)i] = --w;
+        o->meta.release.pain_frame[(u8)i] = --w;
         i++;
     }
-    o->pain_count = i;
+    o->meta.release.pain_count = i;
 }
-void AnimMeta_parse_throw(O *o, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+void AnimMeta_parse_throw(AnimClip *o, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int v;
-    o->f30.a0 = 1;
-    o->f30.n = 4;
-    o->weapon = fn_8003d9d0(o, s);
-    if (get1(s, "FRAMES_TO_RELEASE", &v)) o->frames_to_release = --v;
+    o->meta.release.busy = 1;
+    o->meta.release.type = 4;
+    o->meta.release.weapon = fn_8003d9d0(o, s);
+    if (get1(s, "FRAMES_TO_RELEASE", &v)) o->meta.release.frames_to_release = --v;
     pain(o, s);
-    o->f30.a0 = 0;
+    o->meta.release.busy = 0;
 }

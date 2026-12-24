@@ -20,6 +20,7 @@
    (Xbox 0x6ec1a returns zero, 0xc8156 writes through it). The diagnostic uses pool 802fab8c + 0x172. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/game_enums.h"
+#include "match/anim_clip.h"
 
 namespace {
 enum AnimId {
@@ -110,16 +111,12 @@ struct CombatManager {
     MsgRing ring;
 };
 
-struct AnimData {
-    char p0[0x38];
-    f32 float38;
-};
 
 struct Skeleton {
     char p0[0xc];
-    AnimData *anim_data[ANIM_ID_COUNT];
+    AnimClip *anim_data[ANIM_ID_COUNT];
 
-    AnimData *entry(AnimId id) const { return anim_data[id]; }
+    AnimClip *entry(AnimId id) const { return anim_data[id]; }
 };
 
 struct BattleStats {
@@ -185,7 +182,7 @@ extern "C" void TargetModule_start_attack_on(Navigator *n, int payload, Characte
     else
         Activities_StartAttackTarget(n->owner->activity, target, n->attack, n->owner->stats->uninterruptible_attacks);
     if (n->owner->stats->min_impact_time_diff > 0.0f) {
-        f32 t = n->owner->skeleton->entry(n->attack)->float38;
+        f32 t = n->owner->skeleton->entry(n->attack)->meta.impact.impact_time;
         if (flags & AI_HAS_FOLLOW_UP)
             t += 1.5f;
         else if (n->flags74.b01)

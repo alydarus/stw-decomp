@@ -32,7 +32,7 @@ typedef struct ClipGrab {
     unsigned char start_grab, end_grab;
     float travel_to_grab;
     float grab_time;
-    signed char weapon;
+    unsigned char weapon;                   /* the parser stores it unsigned */
     signed char x3d;
     unsigned char z_was_negative : 1, x3e : 7;
 } ClipGrab;
@@ -71,7 +71,7 @@ typedef struct ClipLadder {
 } ClipLadder;
 
 typedef struct AnimClip {
-    void *keys;                             /* 0x00 of the bones, the first two frames; the rest is in sound memory */
+    void *keys;                             /* 0x00 of the bones, only frames 0 and 2; all of them are in sound memory */
     ClipPoint *root;                        /* 0x04 the root's step in each frame, root_stride apart */
     float length;                           /* 0x08 seconds */
     unsigned short frame_count;             /* 0x0c */

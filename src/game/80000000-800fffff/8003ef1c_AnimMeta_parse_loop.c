@@ -1572,22 +1572,21 @@ static const char *const pre_[] = {
 };
 
 typedef unsigned char u8;
-typedef struct BF30 { u8 f7 : 1; u8 v : 7; } BF30;
-typedef struct Anim { char pad[0x30]; BF30 f30; u8 loop_start; u8 loop_end; u8 has_end; } Anim;
+#include "match/anim_clip.h"
 char *fn_802cd05c(const char *, const char *);
 unsigned long strlen(const char *);
 int sscanf(const char *, const char *, ...);
-void fn_8003ef1c(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+void fn_8003ef1c(AnimClip *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int start, end;
     char *p;
     u8 ok;
-    a->f30.f7 = 1;
-    a->f30.v = 3;
+    a->meta.loop.busy = 1;
+    a->meta.loop.type = 3;
     p = fn_802cd05c(text, "LOOP_START");
     if (p != 0) {
         sscanf(p + strlen("LOOP_START"), "%d", &start);
     }
-    a->loop_start = --start;
+    a->meta.loop.loop_start = --start;
     p = fn_802cd05c(text, "LOOP_END");
     if (p != 0) {
         sscanf(p + strlen("LOOP_END"), "%d", &end);
@@ -1596,10 +1595,10 @@ void fn_8003ef1c(Anim *a, char *text, int index) {    /* index: 8003cc60 passes 
         ok = 0;
     }
     if (ok != 0) {
-        a->loop_end = --end;
-        a->has_end = 1;
+        a->meta.loop.loop_end = --end;
+        a->meta.loop.has_end = 1;
     } else {
-        a->has_end = 0;
+        a->meta.loop.has_end = 0;
     }
-    a->f30.f7 = 0;
+    a->meta.loop.busy = 0;
 }

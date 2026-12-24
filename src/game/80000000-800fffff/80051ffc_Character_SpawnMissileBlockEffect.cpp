@@ -1,5 +1,6 @@
 /* Character_SpawnMissileBlockEffect @ 80051ffc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 /* Computes five world points; when the body (or its partner) has kind 0 it sends either the first point of a second
    sample or a point `xA8` behind the body, turned by `ang` about y and moved to joint j, to EffectsManager_StartMissileBlockSparks.
    Evidence:
@@ -40,18 +41,12 @@ struct Joint {
     f32 tail[4];
 };
 
-struct Anim {
-    u8 pad[0x30];
-    u8 hi : 1, lo : 7;
-    u8 pad31[0xc];
-    s8 bone;
-};
 
 struct Rig {
     u8 p0[4];
     int count;
     int x8;
-    Anim *anims[0x184];
+    AnimClip *anim_data[0x184];
     int battle_table, x620;
     u8 map[0x23];
 };
@@ -117,8 +112,8 @@ inline Mtx34 *Body::joint(int n)
 
 static inline void sample(Body *o, f32 *out)
 {
-    Anim *a = o->rig->anims[o->anim];
-    int k = a->lo == 1 ? a->bone : 8;
+    AnimClip *a = o->rig->anim_data[o->anim];
+    int k = a->meta.impact.type == 1 ? a->meta.impact.shield : 8;
     if (k == 8)
         ShieldVolume_world_points_single(&o->weapon_kind, out, o->joint(D_80351c88[o->second_volume_index]));
     else

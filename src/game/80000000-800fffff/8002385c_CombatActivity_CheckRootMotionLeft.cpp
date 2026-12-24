@@ -11,21 +11,21 @@
 /* Field names: anim (character_generated.h); flags3e, impact_time (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 typedef struct O { char p0[0xe0]; char anim[0xd0]; } O;
 typedef struct A { ActivityData base; char p10[0x3a - 0x10]; Bits8 flags3a; } A;
-typedef struct K { char p0[0x38]; f32 impact_time; char p3c[2]; Bits8 flags3e; } K;
 
 extern "C" void ActorAnimView_GetRootMotion(void *, V4 *, float);
 
-extern "C" void CombatActivity_CheckRootMotionLeft(A *a, const K *k)
+extern "C" void CombatActivity_CheckRootMotionLeft(A *a, const AnimClip *k)
 {
     V4 v;
     f32 z;
 
-    ActorAnimView_GetRootMotion(((O *)a->base.owner)->anim, &v, k->impact_time);
+    ActorAnimView_GetRootMotion(((O *)a->base.owner)->anim, &v, k->meta.impact.impact_time);
     z = v.z;
-    if (k->flags3e.b0) {
+    if (k->meta.impact.z_was_negative) {
         if (z > -0.1f) {
             a->flags3a.b2 = 0;
         }

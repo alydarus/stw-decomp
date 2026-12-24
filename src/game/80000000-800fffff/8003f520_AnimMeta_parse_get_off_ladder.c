@@ -3,8 +3,8 @@
    Fields named by the keywords read into them. type: +0x30 holds another number in each parser of this file
    (8003f068). */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
-typedef struct T { char p0[0x30]; u8 type; char p31[3]; float clear_ladder_time, land_time, offset_to_land, offset_to_get_on; int weapon_change_frame; } T;
 extern char D_802e04f0[];
 extern float sda2_m7b28;
 extern char *fn_802cd05c(char *, char *);
@@ -1600,24 +1600,24 @@ static const char *earlierText[79] = {
     "WEAPON_CHANGE_FRAME",
 };
 #define RD(ok, s, key, fmt, out) { char *p = fn_802cd05c(s, key); if (p) { sscanf(p + strlen(key), fmt, out); ok = 1; } else ok = 0; }
-void AnimMeta_parse_get_off_ladder(T *t, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
+void AnimMeta_parse_get_off_ladder(AnimClip *t, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     float f;
     int i;
     u8 ok;
-    t->type = 6;
+    t->meta.ladder.type = 6;
     RD(ok, s, "CLEAR_LADDER_TIME", "%f", &f);
-    if (ok) t->clear_ladder_time = f;
-    else t->clear_ladder_time = sda2_m7b28;
+    if (ok) t->meta.ladder.clear_ladder_time = f;
+    else t->meta.ladder.clear_ladder_time = sda2_m7b28;
     RD(ok, s, "LAND_TIME", "%f", &f);
-    if (ok) t->land_time = f;
-    else t->land_time = sda2_m7b28;
+    if (ok) t->meta.ladder.land_time = f;
+    else t->meta.ladder.land_time = sda2_m7b28;
     RD(ok, s, "OFFSET_TO_LAND", "%f", &f);
-    if (ok) t->offset_to_land = f;
-    else t->offset_to_land = sda2_m7b28;
+    if (ok) t->meta.ladder.offset_to_land = f;
+    else t->meta.ladder.offset_to_land = sda2_m7b28;
     RD(ok, s, "OFFSET_TO_GET_ON", "%f", &f);
-    if (ok) t->offset_to_get_on = f;
-    else t->offset_to_get_on = sda2_m7b28;
+    if (ok) t->meta.ladder.offset_to_get_on = f;
+    else t->meta.ladder.offset_to_get_on = sda2_m7b28;
     RD(ok, s, "WEAPON_CHANGE_FRAME", "%d", &i);
-    if (ok) t->weapon_change_frame = i;
-    else t->weapon_change_frame = 0;
+    if (ok) t->meta.ladder.weapon_change_frame = i;
+    else t->meta.ladder.weapon_change_frame = 0;
 }
