@@ -4,12 +4,12 @@
 
 typedef struct {
     char p0[0x24];
-    u8 x24;
+    u8 active;
     char p25[0x3];
-    int x28;
+    int id;
 } Object_8006576c;
 
 void __ct__10PointLightFv(Object_8006576c *p) {
-    p->x24 = 0;
-    p->x28 = -1;
+    p->active = 0;
+    p->id = -1;
 }

@@ -3,14 +3,14 @@
  * each as a ratio of the record's sizes scaled by 256, then the integer quotients the other way round. */
 #include "match/ctx.h"
 
-typedef struct { u8 p0[4]; u16 x4; u16 x6; u16 x8; u16 xa; } R8019a9bc;
-typedef struct { u8 p0[8]; u16 x8; u16 xa; f32 xc; f32 x10; u8 p14[2]; u16 x16; u16 x18; } O8019a9bc;
+typedef struct { u8 p0[4]; u16 cell_width; u16 cell_height; u16 width; u16 height; } R8019a9bc;
+typedef struct { u8 p0[8]; u16 cols; u16 rows; f32 cellW; f32 cellH; u8 p14[2]; u16 cell_width; u16 cell_height; } O8019a9bc;
 
 void SpriteSheet_Init(O8019a9bc *o, const R8019a9bc *r) {
-    o->x16 = r->x4;
-    o->x18 = r->x6;
-    o->xc = (f32)o->x16 / (f32)r->x8 * 256.0f;
-    o->x10 = (f32)o->x18 / (f32)r->xa * 256.0f;
-    o->x8 = r->x8 / o->x16;
-    o->xa = r->xa / o->x18;
+    o->cell_width = r->cell_width;
+    o->cell_height = r->cell_height;
+    o->cellW = (f32)o->cell_width / (f32)r->width * 256.0f;
+    o->cellH = (f32)o->cell_height / (f32)r->height * 256.0f;
+    o->cols = r->width / o->cell_width;
+    o->rows = r->height / o->cell_height;
 }

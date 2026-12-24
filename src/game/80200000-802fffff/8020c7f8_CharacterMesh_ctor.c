@@ -7,19 +7,19 @@ typedef struct {
     u16 x0;
     u16 x2;
     char p4[0xa4 - 4];
-    u16 xa4[16];
+    u16 boneCount[16];
     char pc4[0x164 - 0xc4];
-    int x164;
-    int x168;
-    u16 x16c;
+    int positions;
+    int texcoords;
+    u16 groupCount;
     char p16e[2];
-    int x170;
+    int blendPositions;
     char p174[4];
-    int x178;
+    int blendTexCoords;
     char p17c[0x18c - 0x17c];
-    int x18c;
+    int vertices;
     char p190[0x1a4 - 0x190];
-    int x1a4;
+    int stripLengths;
 } O8020c7f8;
 
 void __ct__13CharacterMeshFv(O8020c7f8 *o) {
@@ -28,13 +28,13 @@ void __ct__13CharacterMeshFv(O8020c7f8 *o) {
     o->x0 = 0;
     o->x2 = 0;
     for (i = 0; i < 16; i++) {
-        o->xa4[i] = 0;
+        o->boneCount[i] = 0;
     }
-    o->x16c = 0;
-    o->x178 = 0;
-    o->x170 = 0;
-    o->x18c = 0;
-    o->x1a4 = 0;
-    o->x164 = 0;
-    o->x168 = 0;
+    o->groupCount = 0;
+    o->blendTexCoords = 0;
+    o->blendPositions = 0;
+    o->vertices = 0;
+    o->stripLengths = 0;
+    o->positions = 0;
+    o->texcoords = 0;
 }

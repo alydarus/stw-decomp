@@ -33,10 +33,10 @@ struct Table {
     }
 };
 struct Squad {
-    char p0[0x98]; s32 x98;
-    char p9c[0xa4 - 0x9c]; Table xa4;
-    char pb0[0xb4 - 0xb0]; F8 xb4;
-    char pb5[0xcc - 0xb5]; int xcc;
+    char p0[0x98]; s32 lock_state;
+    char p9c[0xa4 - 0x9c]; Table users;
+    char pb0[0xb4 - 0xb0]; F8 flagsb4;
+    char pb5[0xcc - 0xb5]; int side;
 };
 
 extern "C" void TriggerArea_ResetState(Squad *s);
@@ -46,11 +46,11 @@ extern "C" void Ent_LADDER_Start(Squad *s)
 {
     Entry e;
     TriggerArea_ResetState(s);
-    Ent_LADDER_set_open(s, s->x98);
-    s->xb4.m80 = 0;
-    s->xcc = 0;
-    s->xa4.count = 0;
+    Ent_LADDER_set_open(s, s->lock_state);
+    s->flagsb4.m80 = 0;
+    s->side = 0;
+    s->users.count = 0;
     e.key = 0;
     e.x4 = 0;
-    s->xa4.fill(e);
+    s->users.fill(e);
 }

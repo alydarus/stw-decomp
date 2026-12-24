@@ -2,7 +2,7 @@
 /* Virtual function: +0x94 of the class table 80339bf0 (Ent_UNKNOWN_180). */
 #include "match/ctx.h"
 extern void *sda_m6710; extern void *sda_m6518;
-typedef struct { char p0[0x24]; u8 buffer_index[4]; u8 file_count, files_left, x2a; char p2b; int state[4]; u8 submitted; } NameChecklist;
+typedef struct { char p0[0x24]; u8 buffer_index[4]; u8 file_count, files_left, next_path; char p2b; int state[4]; u8 submitted; } NameChecklist;
 void Ent_PRELOAD_ANIM_STREAM_ResetState(NameChecklist *list) {
     int i;
     for (i = 0; i < 4; i++) {
@@ -13,7 +13,7 @@ void Ent_PRELOAD_ANIM_STREAM_ResetState(NameChecklist *list) {
         sda_m6710 = 0;
         sda_m6518 = 0;
     }
-    list->x2a = 0;
+    list->next_path = 0;
     list->submitted = 0;
     list->files_left = list->file_count;
 }

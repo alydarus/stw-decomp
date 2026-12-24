@@ -5,18 +5,18 @@
    (rows 0..2 permuted unit axes, row 3 zero) and three float pairs (1,1) (0,0) (0,0) after it */
 typedef struct Obj8008f240 {
     u8 x0[0x20];
-    u8 x20[0x60];
+    u8 normals[0x60];
     f32 m[4][3];
-    f32 xb0[2];
-    f32 xb8[2];
-    f32 xc0[2];
+    f32 depth_limits[2];
+    f32 horizontal_slopes[2];
+    f32 vertical_slopes[2];
     u8 xc8[0x14];
-    u8 xdc;
+    u8 valid;
 } Obj8008f240;
 extern char __ct__4Vec3Fv[];
 void __construct_array(void *, void *, void *, int, int);
 Obj8008f240 *Frustum_ctor(Obj8008f240 *obj) {
-    __construct_array(obj->x20, __ct__4Vec3Fv, 0, 12, 6);
+    __construct_array(obj->normals, __ct__4Vec3Fv, 0, 12, 6);
     obj->m[3][0] = 0.0f;
     obj->m[3][1] = 0.0f;
     obj->m[3][2] = 0.0f;
@@ -29,12 +29,12 @@ Obj8008f240 *Frustum_ctor(Obj8008f240 *obj) {
     obj->m[0][0] = 0.0f;
     obj->m[0][1] = 0.0f;
     obj->m[0][2] = 1.0f;
-    obj->xb0[1] = 1.0f;
-    obj->xb0[0] = 1.0f;
-    obj->xb8[1] = 0.0f;
-    obj->xb8[0] = 0.0f;
-    obj->xc0[1] = 0.0f;
-    obj->xc0[0] = 0.0f;
-    obj->xdc = 0;
+    obj->depth_limits[1] = 1.0f;
+    obj->depth_limits[0] = 1.0f;
+    obj->horizontal_slopes[1] = 0.0f;
+    obj->horizontal_slopes[0] = 0.0f;
+    obj->vertical_slopes[1] = 0.0f;
+    obj->vertical_slopes[0] = 0.0f;
+    obj->valid = 0;
     return obj;
 }

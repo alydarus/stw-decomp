@@ -13,12 +13,12 @@ extern "C" {
 
 typedef struct {
     char p0[0x55];
-    u8 x55;
-    u8 x56;
+    u8 at_first;
+    u8 hold_first;
     char p57[0x5c - 0x57];
-    f32 x5c;
+    f32 timer;
     char p60[0x6c - 0x60];
-    u32 x6c;
+    u32 target;
 } O801d878c;
 
 extern s32 D_80479650;
@@ -26,11 +26,11 @@ extern f32 Rng_float(s32 *seed);
 
 void Ent_ACT_GUARD_update_post_choice(O801d878c *o, void *p) {
     if (!p) {
-        if (o->x6c && !o->x56) {
-            o->x55 = 0;
+        if (o->target && !o->hold_first) {
+            o->at_first = 0;
         }
     } else {
-        o->x5c = 2.0f + Rng_float(&D_80479650);
+        o->timer = 2.0f + Rng_float(&D_80479650);
     }
 }
 }

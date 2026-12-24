@@ -2,12 +2,12 @@
 /* Element constructor or destructor passed to __construct_new_array in MagicDustPool_Init. */
 #include "match/ctx.h"
 typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[8]; Vec4 x8, x18; } Elem_80220a6c;
+typedef struct { char p0[8]; Vec4 spin, dir; } Elem_80220a6c;
 void MagicDustEffect_ctor(Elem_80220a6c *self) {
-    self->x8.x = 0.0f;
-    self->x8.y = 0.0f;
-    self->x8.z = 0.0f;
-    self->x18.x = 0.0f;
-    self->x18.y = 0.0f;
-    self->x18.z = 0.0f;
+    self->spin.x = 0.0f;
+    self->spin.y = 0.0f;
+    self->spin.z = 0.0f;
+    self->dir.x = 0.0f;
+    self->dir.y = 0.0f;
+    self->dir.z = 0.0f;
 }

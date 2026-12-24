@@ -10,8 +10,8 @@ typedef struct Bank { char p0[8]; char *x8; } Bank;
 typedef struct O {
     u16 sprite;
     Entry *slot;
-    V4 x8;
-    f32 x18, x1c, x20;
+    V4 spin;
+    f32 dir_x, dir_y, dir_z;
     char p24[0x64 - 0x24];
     const Model *sheet;
     Bank *store;
@@ -26,9 +26,9 @@ extern "C" void MagicDustEffect_Init(O *o, Bank *bank, const Model *m)
         u32 h = o->sprite;
         o->slot = (Entry *)(((char **)bank->x8)[(h >> 16) * 8 + 6] + (h & 0xffff) * 8);
     }
-    o->x8 = V4(0.0f, 0.0f, 0.0f); /* ORIGINAL READS UNSET VALUE: w is never set (DOL 802204c4 stfs f31, 0x14(r30)) */
-    o->x18 = 0.0f;
-    o->x1c = 0.0f;
-    o->x20 = 0.0f;
+    o->spin = V4(0.0f, 0.0f, 0.0f); /* ORIGINAL READS UNSET VALUE: w is never set (DOL 802204c4 stfs f31, 0x14(r30)) */
+    o->dir_x = 0.0f;
+    o->dir_y = 0.0f;
+    o->dir_z = 0.0f;
 }
 

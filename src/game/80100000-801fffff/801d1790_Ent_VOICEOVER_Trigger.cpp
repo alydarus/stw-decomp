@@ -21,10 +21,10 @@ struct Entity : VO { char p4[0x12 - 4]; u8 x12; };
 struct Sub { char p0[4]; };
 struct Ent_TYPE_173 {
     char p0[0x48];
-    Sub x48;
-    Entity *x4c;
+    Sub sound;
+    Entity *speaker;
     char p50[0x58 - 0x50];
-    u8 x58;
+    u8 start_sound;
 };
 
 extern "C" u8 Entity_parent_allows(Ent_TYPE_173 *e);
@@ -33,11 +33,11 @@ extern "C" void fn_8015f5b4(Sub *s);
 extern "C" void Entity_set_enabled(Ent_TYPE_173 *e, int en);
 
 extern "C" void Ent_VOICEOVER_Trigger(Ent_TYPE_173 *self) {
-    if (Entity_parent_allows(self) && self->x4c && fn_80066434(self->x4c)) {
-        Chr *c = (Chr *)self->x4c->s42();
+    if (Entity_parent_allows(self) && self->speaker && fn_80066434(self->speaker)) {
+        Chr *c = (Chr *)self->speaker->s42();
         if ((c && !c->flags233.f40 && !c->flags23a.f02) || c == 0) {
-            fn_8015f5b4(&self->x48);
-            self->x58 = 1;
+            fn_8015f5b4(&self->sound);
+            self->start_sound = 1;
             Entity_set_enabled(self, 1);
         }
     }

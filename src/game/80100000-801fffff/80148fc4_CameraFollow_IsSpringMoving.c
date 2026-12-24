@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x91];
-    u8 x91;
+    u8 spring_moving;
 } Object_80148fc4;
 
 u8 CameraFollow_IsSpringMoving(Object_80148fc4 *p) {
-    return p->x91;
+    return p->spring_moving;
 }

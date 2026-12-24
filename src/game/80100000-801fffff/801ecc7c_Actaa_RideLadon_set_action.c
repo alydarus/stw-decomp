@@ -6,27 +6,27 @@ typedef struct {
     char p0[4];
     Character *owner;
     char p8[0x18 - 8];
-    void *x18;
-    u8 x1c;
-    u32 x20;
-    s32 x24;
-    s32 x28;
+    void *target;
+    u8 shooting;
+    u32 action;
+    s32 shots;
+    s32 wait;
 } Act;
 void Actaa_RideLadon_set_action(Act *a, void *arg1, u32 arg2, s32 arg3) {
     if (arg2 == 4) {
         a->owner->loaded = 0;
-        a->x1c = 0;
-        a->x20 = arg2;
-        a->x18 = 0;
-        a->x24 = 0;
-        a->x28 = 0;
+        a->shooting = 0;
+        a->action = arg2;
+        a->target = 0;
+        a->shots = 0;
+        a->wait = 0;
         return;
     }
-    if (a->x1c == 0) {
-        a->x18 = arg1;
-        a->x20 = arg2;
-        a->x1c = 1;
-        a->x24 = arg3;
-        a->x28 = 0;
+    if (a->shooting == 0) {
+        a->target = arg1;
+        a->action = arg2;
+        a->shooting = 1;
+        a->shots = arg3;
+        a->wait = 0;
     }
 }

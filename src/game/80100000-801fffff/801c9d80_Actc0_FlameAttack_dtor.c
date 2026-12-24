@@ -12,7 +12,7 @@ typedef struct Actc0 {
     s32 x14;
     s32 effect_a, effect_b, effect_c;
 } Actc0;
-typedef struct Effects { char p0[0x148]; char x148[0x1f8 - 0x148]; char x1f8[0x208 - 0x1f8]; char x208[1]; } Effects;
+typedef struct Effects { char p0[0x148]; char flamethrowers[0x1f8 - 0x148]; char sparks[0x208 - 0x1f8]; char steams[1]; } Effects;
 extern Effects *sda13_m69c0;
 extern char D_8032FEEC[];
 void __dt__8ActivityFv(Actc0 *, s32);
@@ -24,13 +24,13 @@ Actc0 *Actc0_FlameAttack_dtor(Actc0 *a) {
     if (a != NULL) {
         a->vtbl = D_8032FEEC;
         if (a->effect_a != -1) {
-            Flamethrowers_Stop(sda13_m69c0->x148, &a->effect_a);
+            Flamethrowers_Stop(sda13_m69c0->flamethrowers, &a->effect_a);
         }
         if (a->effect_b != -1) {
-            Steams_Stop(sda13_m69c0->x208, &a->effect_b);
+            Steams_Stop(sda13_m69c0->steams, &a->effect_b);
         }
         if (a->effect_c != -1) {
-            WorldSparks_StopSoftly(sda13_m69c0->x1f8, &a->effect_c);
+            WorldSparks_StopSoftly(sda13_m69c0->sparks, &a->effect_c);
         }
         __dt__8ActivityFv(a, 0);
     }

@@ -4,11 +4,11 @@
 
 typedef struct {
     char p0[0x9c];
-    int x9c;
-    int xa0;
+    int user;
+    int state;
 } Object_801bebc4;
 
 void Ent_SET_USE_TARGET_Stop(Object_801bebc4 *p) {
-    p->xa0 = 0;
-    p->x9c = 0;
+    p->state = 0;
+    p->user = 0;
 }

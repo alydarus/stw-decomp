@@ -11,11 +11,11 @@ struct PoseCache {
     int x4;
     int x8;
     int xc;
-    char x10[8];
+    char flags[8];
     u8 *marks;
     u32 count;
-    Array x20;
-    Array x2c;
+    Array matrices;
+    Array vectors;
 };
 extern u8 sda13_m7f96;         /* the mark of an empty place */
 extern "C" {
@@ -29,12 +29,12 @@ static inline void Free(Array *a) {
     a->x8 = 0;
 }
 extern "C" void PoseCache_Free(PoseCache *t) {
-    Free(&t->x20);
-    Free(&t->x2c);
+    Free(&t->matrices);
+    Free(&t->vectors);
     t->x4 = 0;
     t->x0 = 0;
     t->x8 = 0;
     t->xc = 0;
-    Clear__9ByteArrayFv(t->x10);
+    Clear__9ByteArrayFv(t->flags);
     for (u32 i = 0; i < t->count; i++) t->marks[i] = sda13_m7f96;
 }

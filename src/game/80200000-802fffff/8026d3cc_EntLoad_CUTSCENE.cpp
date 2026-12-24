@@ -56,7 +56,7 @@ struct Record {
     int end_effect;
     int start_target;
     int player_weapon;
-    int x64;
+    int changes_player_weapon;
 };
 struct EntityManager {
     char p0[0x3c];
@@ -72,7 +72,7 @@ extern "C" Ent_CUTSCENE *fn_8026d3cc(EntityManager *self, Record **argp) {
     v.b = s->can_skip == 1;
     v.c = s->start_target;
     v.d = s->player_weapon;
-    v.e = s->x64 == 1;
+    v.e = s->changes_player_weapon == 1;
     v.f = s->kind;
     Ent_CUTSCENE_init(o, &v, self->names + s->start_effect, self->names + s->end_effect);
     if (s->name == 0) self->first_cutscene = o;
