@@ -42,7 +42,7 @@ extern "C" void fn_800a1a74(Health *h, u8 on, f32 f);
 
 extern "C" u8 FUN_800b07f4(Act_800b07f4 *a)
 {
-    Character *owner = ((Character *)a->activity.owner);
+    Character *owner = a->activity.owner;
 
     if (owner->nearby_count != 0) {
         Character *target = *owner->nearby.items;
@@ -51,7 +51,7 @@ extern "C" u8 FUN_800b07f4(Act_800b07f4 *a)
             f32 r = (owner->x5a0 + target->x5a0) * 0.15f;
             if (r * r > d.mag2()) {
                 if (a->x28) {
-                    fn_800a1a74(&(*(Health *)&owner->health), 1, 2.0f);
+                    fn_800a1a74(&owner->health, 1, 2.0f);
                 }
                 a->x28 = 1;
             }

@@ -16,7 +16,7 @@ Act14 *fn_80155d90(Act14 *p) {
         p->activity.vtbl = D_80323970;
         p->activity.owner->flags233.b6 = 1;
         p->activity.owner->flags236.b5 = 0;
-        ((Character *)p->activity.owner)->scale = p->x14;
+        p->activity.owner->scale = p->x14;
         Character_SetAllianceGroup(p->activity.owner, 9);
         __dt__8ActivityFv(p, 0);
     }

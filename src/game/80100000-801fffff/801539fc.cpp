@@ -24,7 +24,7 @@ struct Der_80323a10 : Activity {    /* base destructor called at 801539fc+0x12c:
         }
         ((BF *)this)->f5 = 1;
         ((BF *)this)->f6 = 1;
-        ((Character *)owner)->health.mode = 0;
+        owner->health.mode = 0;
         owner->flags233.b2 = 0;
         float s = 0.2f * Rng_float(&gRnd);
         s = 0.2f * Rng_float(&gRnd) - s;

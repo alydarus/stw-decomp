@@ -10,7 +10,7 @@ typedef unsigned short u16;
 typedef struct { u16 h; char p2[2]; Character *owner; int id; void *xc; int x10; int saved_health_mode; } O;
 typedef struct { struct Bits8 b; } OB;
 extern char D_80311958[], D_8031bb44[];
-extern void SetFlag42__7TacticsFv(BattleStats **);
+extern void SetFlag42__7TacticsFv(Health *);
 extern void Character_HideWeapon(Character *);
 static inline void init(O *o, Character *a, int z, int one) {
     o->xc = D_80311958;
@@ -34,7 +34,7 @@ O *__ct__20Activity_BallistaUseFP9Characteri(O *o, Character *a, int v) {
     a->flags236.b2 = 0;
     a->flags236.b6 = 1;
     a->flags5d1.b2 = 1;
-    if (a->health.stats->flags79.b4) SetFlag42__7TacticsFv(&a->health.stats);
+    if (a->health.stats->flags79.b4) SetFlag42__7TacticsFv(&a->health);
     if (a->char_type == 0) Character_HideWeapon(a);
     o->saved_health_mode = a->health.mode;
     if (o->saved_health_mode == 0) a->health.mode = 4;
