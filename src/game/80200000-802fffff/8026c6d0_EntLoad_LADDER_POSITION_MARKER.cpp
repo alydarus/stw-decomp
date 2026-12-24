@@ -16,7 +16,7 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct Ent_POSITION_MARKER : EntityInterface { char p14[0x28 - 0x14]; int x28; Ent_POSITION_MARKER() { x28 = 0; } virtual ~Ent_POSITION_MARKER(); };
 struct D_80330dfc : Ent_POSITION_MARKER { char p2c[0x10]; D_80330dfc() {} virtual ~D_80330dfc(); void init(int, int, V3 *, float, int, int); };
 extern "C" D_80330dfc *fn_8026c6d0(void *u, Q **pa) {
-    void *p = operator new(0x3c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    void *p = operator new(sizeof(D_80330dfc), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     D_80330dfc *o = new (p) D_80330dfc;
     Q *a = *pa;
     V3 v;
@@ -26,3 +26,6 @@ extern "C" D_80330dfc *fn_8026c6d0(void *u, Q **pa) {
     o->init(a->node_id, a->next_id, &v, a->yaw, a->wait_time, a->entity_id);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_80330dfc, Shared_Ent_LADDER_POSITION_MARKER);

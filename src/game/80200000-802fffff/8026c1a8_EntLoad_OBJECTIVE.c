@@ -1,5 +1,6 @@
 /* 8026c1a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_OBJECTIVE; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
+#include "match/ent_objective.h"
 /* creates an object of 0x64 bytes (Memory_Alloc allocates, Ent_OBJECTIVE_ctor constructs) and sets it up from the
    description S; the offsets in S are relative to the base at O+0x3c. Field names are address names. */
 typedef struct S
@@ -42,7 +43,7 @@ C *EntLoad_OBJECTIVE(EntityManager *o, S **pp)
   int b;
   char *p;
   s = *pp;
-  c = Memory_Alloc(0x64, D_8033e328, &D_8030daf8[0x1c2], 0x33, 4);
+  c = Memory_Alloc(sizeof(Ent_OBJECTIVE), D_8033e328, &D_8030daf8[0x1c2], 0x33, 4);
   if (c) c = __ct__13Ent_OBJECTIVEFv(c);
   b = EntityManager_find_text_database(o, s->v3c);
   f = s->v50;

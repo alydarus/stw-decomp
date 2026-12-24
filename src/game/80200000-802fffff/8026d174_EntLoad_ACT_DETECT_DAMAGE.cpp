@@ -37,7 +37,7 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct CharacterOrder { CharacterOrder(int, int); virtual ~CharacterOrder(); };
-struct C_803127e8 : CharacterOrder { char pad[0x90]; C_803127e8() : CharacterOrder(35, 0) {  } virtual ~C_803127e8(); };
+struct C_803127e8 : CharacterOrder { char pad[0x50]; int x54; void *entity, *character, *object; unsigned char bone; int place[9]; int hit_count; unsigned char x90; C_803127e8() : CharacterOrder(35, 0) {  } virtual ~C_803127e8(); };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -59,7 +59,7 @@ struct EntityManager {
 };
 extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
     Record *s = *argp;
-    void *p = operator new(148, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(C_803127e8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     C_803127e8 *o = new (p) C_803127e8;
     float loc[3];
     float x, y, z;
@@ -71,3 +71,6 @@ extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
     EntityZone_add_entity(self->entities[s->zone], o);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(C_803127e8, Shared_Ent_ACT_DETECT_DAMAGE);

@@ -21,9 +21,6 @@ typedef struct SquadAct {
     s32 x5c;
     s32 x60;
     s32 x64;
-    s32 x68;
-    s32 x6c;
-    s32 x70;
 } SquadAct;
 extern char D_80314708[];
 extern char D_80316CF0[];
@@ -54,3 +51,6 @@ SquadAct *fn_801706a8(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     arg0->x5c = arg2;
     return arg0;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(SquadAct, Shared_Ent_SQUAD_ACT_PATROL);

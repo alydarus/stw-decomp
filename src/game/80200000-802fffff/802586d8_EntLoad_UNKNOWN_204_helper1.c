@@ -14,3 +14,6 @@ CloneOrder *fn_802586d8(CloneOrder *order) {
     order->x5c = 0;
     return order;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(CloneOrder, Shared_Ent_ACTIVITY_SPAWN_ARES_CLONE);

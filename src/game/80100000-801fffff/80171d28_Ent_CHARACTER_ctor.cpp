@@ -57,3 +57,6 @@ Ent_CHARACTER::Ent_CHARACTER() {
         x58[i] = 0;
     }
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_CHARACTER, Shared_Ent_CHARACTER);

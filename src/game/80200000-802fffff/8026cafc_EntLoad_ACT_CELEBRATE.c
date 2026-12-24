@@ -1,6 +1,7 @@
 /* EntLoad_ACT_CELEBRATE @ 8026cafc  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     ActivityRecord base;
     int counted;                    /* 0x70 */
@@ -18,7 +19,7 @@ char *EntLoad_ACT_CELEBRATE(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = context->record;
-    entity = Memory_Alloc(0x60, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_ACT_CELEBRATE), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = __ct__10D_803141d8Fii(entity, record->counted, record->limit);
     }

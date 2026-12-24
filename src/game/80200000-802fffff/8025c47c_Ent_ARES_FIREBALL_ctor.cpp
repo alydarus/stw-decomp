@@ -7,3 +7,6 @@ struct Vec4 { Vec4(); char d[16]; };
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct Ent_ARES_FIREBALL : UpdateListEntity { char pad[0x14]; float f34; char pad2[0x08]; Vec4 arr[50]; char pad3[0xce]; u8 b42e; Ent_ARES_FIREBALL(); virtual ~Ent_ARES_FIREBALL(); };
 Ent_ARES_FIREBALL::Ent_ARES_FIREBALL() { f34 = 0.0f; b42e = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ARES_FIREBALL, Shared_Ent_ARES_FIREBALL);

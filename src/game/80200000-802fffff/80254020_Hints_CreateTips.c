@@ -76,7 +76,7 @@ static inline void push(Hints *o, Tip *p) {
     if (s) *s = p;
 }
 static inline void add4(Hints *o, int a, int b, int c, int d, char *vt) {
-    Tip *p = (Tip *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    Tip *p = (Tip *)Memory_Alloc(sizeof(Tip), D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
         __ct__3TipFiiii(p, a, b, c, d);
         p->vtbl = vt;
@@ -84,7 +84,7 @@ static inline void add4(Hints *o, int a, int b, int c, int d, char *vt) {
     push(o, p);
 }
 static inline void add3(Hints *o, int a, int b, int c, char *vt) {
-    Tip *p = (Tip *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    Tip *p = (Tip *)Memory_Alloc(sizeof(Tip), D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
         __ct__3TipFiii(p, a, b, c);
         p->vtbl = vt;

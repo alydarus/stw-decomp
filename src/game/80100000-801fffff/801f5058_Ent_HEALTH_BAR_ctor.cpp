@@ -8,3 +8,5 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct Ent_HEALTH_BAR : EntityInterface { char m14; char *text; char m1c, m1d; Ent_HEALTH_BAR(char,char,char *,char); virtual ~Ent_HEALTH_BAR(); };
 Ent_HEALTH_BAR::Ent_HEALTH_BAR(char a, char b, char *t, char d) { m14 = a; text = t; m1c = b; m1d = d; }
 
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_HEALTH_BAR, Shared_Ent_HEALTH_BAR);

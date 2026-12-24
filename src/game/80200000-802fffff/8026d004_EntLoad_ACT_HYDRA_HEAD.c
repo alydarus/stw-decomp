@@ -1,6 +1,7 @@
 /* EntLoad_ACT_HYDRA_HEAD @ 8026d004  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/hydra_heads.h"
 typedef struct Record {
     LevelRecord head;
     int zone;                      /* 0x38 */
@@ -33,7 +34,7 @@ void *EntLoad_ACT_HYDRA_HEAD(EntLoader *manager, LoadContext *context) {
 
     record = context->record;
     if ((u32) sda13_m6ee8 == 0U) {
-        heads = Memory_Alloc(0x358, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        heads = Memory_Alloc(sizeof(HydraHeads), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (heads != 0) {
             heads = __ct__10HydraHeadsFv(heads);
         }
@@ -41,20 +42,20 @@ void *EntLoad_ACT_HYDRA_HEAD(EntLoader *manager, LoadContext *context) {
         Reset__10HydraHeadsFv(heads);
     }
     if (record->x3c != 0) {
-        head_entity = Memory_Alloc(0x3EC, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        head_entity = Memory_Alloc(sizeof(HydraHeadEntity), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (head_entity != 0) {
             head_entity = __ct__15HydraHeadEntityFv(head_entity);
         }
         entity = head_entity;
     } else if (record->x40 != 0) {
-        entity = Memory_Alloc(0x6C, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        entity = Memory_Alloc(sizeof(HydraSeveredHead), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (entity != 0) {
             __ct__14CharacterOrderFii(entity, 0x3A, 0);
             entity->vtbl = D_80323BE8;
             entity->x69 = 0;
         }
     } else {
-        head_order = Memory_Alloc(0x3DC, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        head_order = Memory_Alloc(sizeof(HydraHead), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (head_order != 0) {
             head_order = Ent_ACT_HYDRA_HEAD_ctor(head_order);
         }

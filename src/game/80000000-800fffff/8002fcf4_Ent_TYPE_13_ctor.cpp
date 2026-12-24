@@ -26,3 +26,6 @@ struct D_80313ca8 : CharacterOrder {
     D_80313ca8();
 };
 D_80313ca8::D_80313ca8() { x64 = 0; x8c = 0; x58 = 0.0f; x5c = 0; x75 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_80313ca8, Shared_Ent_ACT_PATROL);

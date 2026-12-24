@@ -1,6 +1,7 @@
 /* EntLoad_SAMPLED_EFFECT @ 8026be80  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     LevelRecord head;
     char p38[4];
@@ -19,7 +20,7 @@ void *fn_8026be80(EntLoader *manager, LoadContext *context) {
     void *entity;
     Record *record;
 
-    entity = Memory_Alloc(0x3C, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_SAMPLED_EFFECT), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = __ct__18Ent_SAMPLED_EFFECTFv(entity);
     }

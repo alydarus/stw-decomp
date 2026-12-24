@@ -51,7 +51,7 @@ struct L2_80331e68 : UpdateListEntity {
     int m30;
     int m34;
     L2_80331e68() { m20 = 0; m24 = 0; m28 = 0; m2c = 0; m30 = 0; m34 = 0; }
-    char padz[4];
+    unsigned char m38;
     virtual ~L2_80331e68();
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -66,9 +66,12 @@ struct Record {
 };
 extern "C" L2_80331e68 *fn_8026e0c0(char *self, Record **argp) {
 
-    void *p = operator new(60, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L2_80331e68), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_80331e68 *o = new (p) L2_80331e68;
     Record *s = *argp;
     Ent_RADAR_PULSE_init(o, s->targets, s->times);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(L2_80331e68, Shared_Ent_RADAR_PULSE);

@@ -14,7 +14,11 @@ struct Ent_CAMERA : UpdateListEntity {
     int m20;
     char pad24[92];
     int m80;
+    int m84, m88;
     Ent_CAMERA();
     virtual ~Ent_CAMERA();
 };
 Ent_CAMERA::Ent_CAMERA() { m80 = 0; m20 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_CAMERA, Shared_Ent_CAMERA);

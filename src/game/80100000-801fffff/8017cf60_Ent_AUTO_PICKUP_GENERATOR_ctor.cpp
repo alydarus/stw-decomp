@@ -58,3 +58,6 @@ Ent_AUTO_PICKUP_GENERATOR::Ent_AUTO_PICKUP_GENERATOR(unsigned n, u8 b, unsigned 
     b2b = b28 + 1;
     fn_80066840(this);
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_AUTO_PICKUP_GENERATOR, Shared_Ent_AUTO_PICKUP_GENERATOR);

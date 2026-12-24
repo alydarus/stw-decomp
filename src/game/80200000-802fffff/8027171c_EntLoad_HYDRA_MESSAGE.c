@@ -1,5 +1,6 @@
 /* EntLoad_HYDRA_MESSAGE @ 8027171c  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/hydra_heads.h"
 typedef struct S8027171c {
     char p0[0x44];
     s32 x44;
@@ -22,7 +23,7 @@ void *EntLoad_HYDRA_MESSAGE(char *arg0, S8027171c **arg1) {
 
     temp_r31 = *arg1;
     if ((u32) sda13_m6ee8 == 0) {
-     var_r0 = Memory_Alloc(0x358, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+     var_r0 = Memory_Alloc(sizeof(HydraHeads), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
      if (var_r0 != 0) {
      var_r0 = __ct__10HydraHeadsFv(var_r0);
         }

@@ -1,5 +1,6 @@
 /* EntLoad_TARGET_ACQUIRE_AREA @ 8026ffe8  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef struct S8026ffe8a {
     void *x0;
     char p4[0x9c];
@@ -23,7 +24,7 @@ void *fn_8026ffe8(char *arg0, S8026ffe8a *arg1) {
     S8026ffe8b *temp_r31;
 
     temp_r31 = arg1->x0;
-    var_r0 = Memory_Alloc(0x98, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r0 = Memory_Alloc(sizeof(Ent_TARGET_ACQUIRE_AREA), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r0 != 0) {
         var_r0 = __ct__23Ent_TARGET_ACQUIRE_AREAFPvUcUciii(var_r0, arg1->xa0, (u8) (temp_r31->x48 != 0), (u8) (temp_r31->x4c != 0), temp_r31->x58, temp_r31->x50, temp_r31->x54);
     }

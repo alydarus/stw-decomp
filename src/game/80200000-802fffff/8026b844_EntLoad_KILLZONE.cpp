@@ -63,7 +63,7 @@ struct EntityManager {
 };
 extern "C" Ent_KILLZONE *fn_8026b844(EntityManager *self, Record **argp) {
     Record *s = *argp;
-    void *p = operator new(0xb0c, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_KILLZONE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_KILLZONE *o = new (p) Ent_KILLZONE;
     EntLoad_KILLZONE_helper1(o, (unsigned char)Alliance_GetGroupForType((char *)0x8038ca98, s->alliance, 0x55), s->user_threshold, s->period);
     TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);

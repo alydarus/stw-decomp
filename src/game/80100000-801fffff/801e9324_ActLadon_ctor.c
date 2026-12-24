@@ -4,5 +4,8 @@ extern u8 sda13_m7df6;
 //@ 801e9324 ActLadon_ctor
 extern char D_803319F0[];
 void __ct__14CharacterOrderFii(char *, s32, s32);
-struct BG { char pad[0x68]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; };
+struct BG { char pad[0x68]; u8 a:1, b:1, c:1, d:1, e:1, f:1, g:1, h:1; char p69[3]; int damage, x70; float health_timer; };
 char *ActLadon_ctor(char *p) { __ct__14CharacterOrderFii(p, 0x3C, 0); *(s32 *)p = (s32)D_803319F0; ((struct BG *)p)->a = 0; return p; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(struct BG, Shared_ActLadon);

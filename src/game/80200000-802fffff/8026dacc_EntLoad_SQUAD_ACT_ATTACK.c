@@ -1,5 +1,6 @@
 /* EntLoad_SQUAD_ACT_ATTACK @ 8026dacc  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef struct S8026dacc {
     char p0[0x70];
     s32 x70;
@@ -19,7 +20,7 @@ void *fn_8026dacc(char *arg0, S8026dacc **arg1) {
     S8026dacc *temp_r31;
 
     temp_r31 = *arg1;
-    var_r0 = Memory_Alloc(0x74, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r0 = Memory_Alloc(sizeof(Ent_SQUAD_ACT_ATTACK), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r0 != 0) {
      var_r0 = fn_801705dc(var_r0, temp_r31->x84, temp_r31->x74, temp_r31->x78, temp_r31->x70);
     }

@@ -18,3 +18,6 @@ struct Ent_ACT_JUMP_TO : CharacterOrder {
 Ent_ACT_JUMP_TO::Ent_ACT_JUMP_TO(int a, int b) : x58(a), x70(b) {
     v94();
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ACT_JUMP_TO, Shared_Ent_ACT_JUMP_TO);

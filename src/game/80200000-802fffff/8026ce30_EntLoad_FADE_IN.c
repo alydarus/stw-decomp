@@ -1,6 +1,7 @@
 /* EntLoad_FADE_IN @ 8026ce30  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     LevelRecord head;
     f32 time;                       /* 0x38 */
@@ -16,7 +17,7 @@ void *EntLoad_FADE_IN(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = context->record;
-    entity = Memory_Alloc(0x18, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_FADE_IN), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = __ct__11Ent_FADE_INFf(entity, record->time);
     }

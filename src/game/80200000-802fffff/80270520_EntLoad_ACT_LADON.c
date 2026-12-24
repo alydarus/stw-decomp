@@ -1,5 +1,6 @@
 /* EntLoad_ACT_LADON @ 80270520  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef struct S80270520b {
     char p0[0x38];
     s32 zone;
@@ -20,7 +21,7 @@ void *EntLoad_ACT_LADON(S80270520 *arg0, S80270520b **arg1) {
     S80270520b *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = Memory_Alloc(0x78, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(sizeof(ActLadon), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = ActLadon_ctor(var_r31);
     }

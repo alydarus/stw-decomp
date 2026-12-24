@@ -1,6 +1,6 @@
 /* 8026f83c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_FLAMMABLE_AREA */
 #include "match/ctx.h"
-typedef struct { float x, y, z, w; } V4;
+#include "match/ent_classes.h"
 typedef struct { V4 pos; int t; int a, b, c, d, e; } S;
 typedef struct { char p[0xc]; float px, py, pz; char p18[0x20]; void *x38; char p3c[4]; int x40; float f44; char p48[4]; int clip; int model; int flame_part_a; int flame_part_c; int flame_part_b; } P;
 typedef struct { char p[0x38]; int x38; int x3c; } O;
@@ -15,7 +15,7 @@ void *EntLoad_FLAMMABLE_AREA(O *o, const P **pp) {
     const P *p = *pp;
     float w;
     S s;
-    x = Memory_Alloc(0xd8, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    x = Memory_Alloc(sizeof(Ent_FLAMMABLE_AREA), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (x) x = __ct__18Ent_FLAMMABLE_AREAFv(x);
     {
         float y = p->py, z = p->pz, x0 = p->px;

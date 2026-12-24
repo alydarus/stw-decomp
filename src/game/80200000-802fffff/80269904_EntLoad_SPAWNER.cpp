@@ -3,6 +3,7 @@
  * "ET_SPAWNER". */
 //CPP
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 
 struct S { int a, b, c, d, e, f, g; };
 struct Q {
@@ -119,13 +120,13 @@ extern "C" Q *fn_80269904(O *o, P **pp) {
     q = 0;
     switch (t) {
     case 0: {
-        void *m = Memory_Alloc(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        void *m = Memory_Alloc(sizeof(Ent_SPAWNER), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (m) m = __ct__13RefillSpawnerFv(m);
         q = (Q *)m;
         break;
     }
     case 1: {
-        void *m = Memory_Alloc(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        void *m = Memory_Alloc(sizeof(Ent_SPAWNER), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (m) m = __ct__11Ent_SPAWNERFv(m);
         q = (Q *)m;
         break;

@@ -49,7 +49,7 @@ inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
 struct P;
-struct L3_8032fc7c : TriggerArea { char padz[0xb0 - 0x44]; L3_8032fc7c() {} virtual ~L3_8032fc7c(); void set(P *); };
+struct L3_8032fc7c : TriggerArea { float position[4], offset[4]; unsigned char turned; float heading; int x6c; float x70, x74; int key_rule, x7c, refused_target; char *text; int x88, condition, name, alliance_group, x98; void *user; int state; float start; int xa8; unsigned char without_shot; L3_8032fc7c() {} virtual ~L3_8032fc7c(); void set(P *); };
 struct V4 { float x, y, z, w; };
 struct V3 { float x, y, z; };
 struct S { int x0, x4, version; V3 pos; float yaw; char q[0x38 - 0x1c]; int x38; int x3c; int x40; int x44; int x48; int x4c; int x50; int x54; int x58; int x5c; int x60; int x64; int x68; int x6c; int text_database; int x74; int text_name; float x7c, x80; V3 v84; int x90; };
@@ -83,9 +83,12 @@ extern "C" L3_8032fc7c *EntLoad_SET_USE_TARGET(T *self, S **argp) {
     d.o = s->x5c;
     d.q = 0;
     if ((unsigned)s->version >= 2) d.q = s->x90;
-    void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L3_8032fc7c), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8032fc7c *o = new (p) L3_8032fc7c;
     o->set(&d);
     TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(L3_8032fc7c, Shared_Ent_SET_USE_TARGET);

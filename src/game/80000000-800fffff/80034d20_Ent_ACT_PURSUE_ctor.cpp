@@ -12,8 +12,10 @@ struct CharacterOrder : C { int x20, x24, x28; int x2c[6]; short h44[6]; int x50
     CharacterOrder() { x20 = 0; x24 = 0; x28 = 0; x14 = 0; x50 = 0; for (signed char i = 0; i < 6; i++) { x2c[i] = 1; h44[i] = 0; } }
     virtual ~CharacterOrder(); };
 struct V4 { float x, y, z, w; V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {} };
+struct Character;
 struct Ent_ACT_PURSUE : CharacterOrder {
     float x54, x58, x5c; int x60, x64;
+    Character *cached, *target; int goal_region; float goal[4], seen[4]; u8 pursuing, replan;
     Ent_ACT_PURSUE(int a, int b);
     virtual ~Ent_ACT_PURSUE();
 };
@@ -23,3 +25,6 @@ Ent_ACT_PURSUE::Ent_ACT_PURSUE(int a, int b) : x60(a), x64(b) {
     x5c = 25.0f;
     v94();
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ACT_PURSUE, Shared_Ent_ACT_PURSUE);

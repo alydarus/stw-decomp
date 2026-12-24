@@ -26,3 +26,6 @@ struct D_803130fc : CharacterOrder {
     D_803130fc();
 };
 D_803130fc::D_803130fc() { f58 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_803130fc, Shared_Ent_ACTIVITY_SPAWN_ZOMBIE);

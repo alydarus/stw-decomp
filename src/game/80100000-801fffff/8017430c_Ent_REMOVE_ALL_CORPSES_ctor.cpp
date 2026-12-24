@@ -7,3 +7,6 @@ struct Ent_REMOVE_ALL_CORPSES : EntityInterface {
     virtual ~Ent_REMOVE_ALL_CORPSES();
 };
 Ent_REMOVE_ALL_CORPSES::Ent_REMOVE_ALL_CORPSES() { }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_REMOVE_ALL_CORPSES, Shared_Ent_REMOVE_ALL_CORPSES);

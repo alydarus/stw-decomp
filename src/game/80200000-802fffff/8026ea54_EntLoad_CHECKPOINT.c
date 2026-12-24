@@ -2,6 +2,7 @@
  * Name: 80067ad0 calls this for entity type 0x88 (switch on word 1 of the record), and 8006901c names type 0x88
  * "ET_CHECKPOINT". checkpoints: 80067ad0 passes this counter with the text "checkpoints". */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef unsigned int u32;
 typedef struct { char p[0x24]; int name; char p28[0x10]; u32 number; int character_limit; int characters_kept_free; int path_budget; int target_budget; int walk_budget; } Q;
 typedef struct { Q *record; char p4[0x38]; u32 first_checkpoint; char p40[0xc]; int checkpoints; } Y;
@@ -19,7 +20,7 @@ C *fn_8026ea54(X *o, Y *y) {
     C *c;
     Q *a = y->record;
     T t;
-    c = Memory_Alloc(0x34, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    c = Memory_Alloc(sizeof(Ent_CHECKPOINT), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (c) c = __ct__14Ent_CHECKPOINTFv(c);
     t.name = o->names + a->name;
     t.number = a->number;

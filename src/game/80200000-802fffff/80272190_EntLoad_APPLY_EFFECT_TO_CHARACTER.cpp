@@ -37,7 +37,7 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct L1_8033d11c : EntityInterface {
     L1_8033d11c() { }
-    char padz[8];
+    int character_id, effect;
     virtual ~L1_8033d11c();
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -53,8 +53,11 @@ typedef struct S80272190 {
 extern "C" L1_8033d11c *EntLoad_APPLY_EFFECT_TO_CHARACTER(char *self, S80272190 **argp) {
 
     S80272190 *s = *argp;
-    void *p = operator new(28, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L1_8033d11c), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L1_8033d11c *o = new (p) L1_8033d11c;
     Ent_APPLY_EFFECT_TO_CHARACTER_init(o, s->character_id, s->effect);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(L1_8033d11c, Shared_Ent_APPLY_EFFECT_TO_CHARACTER);

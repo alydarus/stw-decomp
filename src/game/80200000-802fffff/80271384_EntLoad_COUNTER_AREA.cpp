@@ -41,7 +41,7 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
-struct L3_8033d3f8 : TriggerArea { L3_8033d3f8() { m28 = 2; m2c = 2; m30 = 1; } virtual ~L3_8033d3f8(); char padz[0x18]; };
+struct L3_8033d3f8 : TriggerArea { L3_8033d3f8() { m28 = 2; m2c = 2; m30 = 1; } virtual ~L3_8033d3f8(); int counted; unsigned low; int low_target; unsigned high; int high_target, below_target; unsigned count; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
@@ -62,7 +62,7 @@ typedef struct S80271384b {
 } S80271384b;
 extern "C" L3_8033d3f8 *EntLoad_COUNTER_AREA(S80271384 *self, S80271384b **argp) {
     S80271384b *s = *argp;
-    void *p = operator new(96, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L3_8033d3f8), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033d3f8 *o = new (p) L3_8033d3f8;
     int loc[6];
     loc[0] = s->counted;
@@ -75,3 +75,6 @@ extern "C" L3_8033d3f8 *EntLoad_COUNTER_AREA(S80271384 *self, S80271384b **argp)
     TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(L3_8033d3f8, Shared_Ent_COUNTER_AREA);

@@ -40,7 +40,7 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_CAMERA_SHAKE : EntityInterface {
     Ent_CAMERA_SHAKE() { }
-    char padz[8];
+    float seconds, strength;
     virtual ~Ent_CAMERA_SHAKE();
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -56,8 +56,11 @@ struct Record {
 extern "C" Ent_CAMERA_SHAKE *fn_8026c610(char *self, Record **argp) {
 
     Record *s = *argp;
-    void *p = operator new(28, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_CAMERA_SHAKE), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_CAMERA_SHAKE *o = new (p) Ent_CAMERA_SHAKE;
     Ent_CAMERA_SHAKE_init(o, s->seconds, s->strength);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_CAMERA_SHAKE, Shared_Ent_CAMERA_SHAKE);

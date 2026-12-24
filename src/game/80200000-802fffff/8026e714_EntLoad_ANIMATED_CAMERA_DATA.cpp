@@ -48,7 +48,9 @@ struct Ent_ANIMATED_CAMERA_DATA : UpdateListEntity {
     int m20;
     int m24;
     Ent_ANIMATED_CAMERA_DATA() { m20 = 0; m24 = 0; }
-    char padz[12];
+    float time;
+    unsigned int index;
+    float fraction;
     virtual ~Ent_ANIMATED_CAMERA_DATA();
 };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
@@ -68,8 +70,11 @@ struct EntityManager {
 extern "C" Ent_ANIMATED_CAMERA_DATA *fn_8026e714(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
-    void *p = operator new(52, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_ANIMATED_CAMERA_DATA), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_ANIMATED_CAMERA_DATA *o = new (p) Ent_ANIMATED_CAMERA_DATA;
     init__24Ent_ANIMATED_CAMERA_DATAFPii(o, self->data + s->keys, s->key_count);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ANIMATED_CAMERA_DATA, Shared_Ent_ANIMATED_CAMERA_DATA);

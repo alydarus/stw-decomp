@@ -15,6 +15,7 @@ typedef struct {
     f32 walk_args[2];
     char p6c[0x74 - 0x6c];
     void *area;
+    s32 state, wait_arg;
 } Ent_ACT_GUARD;
 
 extern char D_80331058[];
@@ -46,3 +47,6 @@ Ent_ACT_GUARD *Ent_ACT_GUARD_ctor(Ent_ACT_GUARD *order) {
     }
     return order;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ACT_GUARD, Shared_Ent_ACT_GUARD);

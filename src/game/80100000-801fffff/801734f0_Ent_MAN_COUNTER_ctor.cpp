@@ -10,3 +10,5 @@ inline UpdateListEntity::UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
 struct Ent_MAN_COUNTER : UpdateListEntity { int m20, m24, m28; Ent_MAN_COUNTER(int, int, int); virtual ~Ent_MAN_COUNTER(); };
 Ent_MAN_COUNTER::Ent_MAN_COUNTER(int a, int b, int c) { m20 = a; m24 = b; m28 = c; }
 
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_MAN_COUNTER, Shared_Ent_MAN_COUNTER);

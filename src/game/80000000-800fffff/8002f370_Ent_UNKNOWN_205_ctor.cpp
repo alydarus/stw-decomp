@@ -26,3 +26,6 @@ struct D_8031408c : CharacterOrder {
     D_8031408c(int a);
 };
 D_8031408c::D_8031408c(int a) { f54 = a; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_8031408c, Shared_Ent_ACT_CHANGE_CHARACTER);

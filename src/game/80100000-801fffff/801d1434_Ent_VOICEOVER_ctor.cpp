@@ -89,3 +89,6 @@ Ent_VOICEOVER::Ent_VOICEOVER(Own *a, const S *s) {
     o44 = s->x68;
     sda_m6888 = 0;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_VOICEOVER, Shared_Ent_VOICEOVER);

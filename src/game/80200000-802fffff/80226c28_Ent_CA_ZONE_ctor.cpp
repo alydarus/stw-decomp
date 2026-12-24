@@ -25,7 +25,11 @@ struct TriggerArea : UpdateListEntity {
 inline TriggerArea::TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; }
 struct Ent_CA_ZONE : TriggerArea {
     unsigned char m44;
+    float range; int kind;
     Ent_CA_ZONE();
     virtual ~Ent_CA_ZONE();
 };
 Ent_CA_ZONE::Ent_CA_ZONE() { m2c = 2; m28 = 2; m30 = 1; m44 = 8; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_CA_ZONE, Shared_Ent_CA_ZONE);

@@ -1,6 +1,7 @@
 /* EntLoad_CHARACTER_ZONE @ 80269868  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     LevelRecord head;
     int group_count;               /* 0x38 character groups, the records that follow */
@@ -17,7 +18,7 @@ void *EntLoad_CHARACTER_ZONE(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = context->record;
-    zone = Memory_Alloc(0x2C, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    zone = Memory_Alloc(sizeof(Ent_CHARACTER_ZONE), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (zone != 0) {
         zone = __ct__18Ent_CHARACTER_ZONEFv(zone);
     }

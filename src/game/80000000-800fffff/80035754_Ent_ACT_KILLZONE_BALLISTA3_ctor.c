@@ -11,6 +11,7 @@ typedef struct { u8 a : 1; u8 b : 1; u8 c : 1; u8 r : 5; } B;
 typedef struct {
     void *vt; short h4; short h6; int x8; int xc; short h10; B b12; char p13; int marker; int type; B b1c; char p1d[3];
     int owner; int x24; int x28; int reaction_codes[6]; short h44[6]; int squad_filter; int ballista_id; int killzone_id; int target_mode; int target_uid;
+    int x64; float place[4];
 } O;
 extern char D_80314708[], D_80316cf0[], D_80311d24[], D_803145bc[], D_80312a80[];
 static inline void lp(O *o, int z) {
@@ -48,3 +49,6 @@ O *Ent_ACT_KILLZONE_BALLISTA3_ctor(O *o, int a, int b, int c, int d) {
     o->ballista_id = a;
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(O, Shared_Ent_ACT_KILLZONE_BALLISTA3);
