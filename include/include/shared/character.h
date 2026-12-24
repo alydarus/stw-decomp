@@ -169,8 +169,7 @@ typedef struct Character {
     u8 highlights[0x2c];            /* 0xe40 object of 800e2484 */
     u8 xe6c;
     u8 xe6d[3];
-    V3 xe70;                        /* 0xe70 (80041050) */
-    f32 xe7c;
+    V4 xe70;                        /* 0xe70 a velocity (80041050) */
     f32 xe80;
     u8 can_jump;                    /* 0xe84 */
     u8 xe85;

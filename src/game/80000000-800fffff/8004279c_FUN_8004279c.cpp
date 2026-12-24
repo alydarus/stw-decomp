@@ -76,9 +76,9 @@ extern "C" u8 FUN_8004279c(const Character *o, f32 *h, V4 *v, f32 lim, f32) {
     f32 m = My_sqrtf(v->magXZ2());
     if ((m > 0.70710677f) == false) return false;
     V4 t(m * v->x * 80.0f, 0.0f, m * v->z * 80.0f);
-    V4 a = -(*(V4 *)&o->xe70.x) * 3.0f;
+    V4 a = -o->xe70 * 3.0f;
     V4 b = t + a;
-    V4 nv = (*(V4 *)&o->xe70.x) + b * D_80360434.x4;
+    V4 nv = o->xe70 + b * D_80360434.x4;
     V4 c = nv * D_80360434.x4;
     V4 pos = o->pos + c;
     for (u32 i = 0; i < 100; i++) {

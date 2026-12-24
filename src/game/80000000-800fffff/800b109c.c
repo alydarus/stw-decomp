@@ -7,8 +7,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; } Skeleton;
-typedef struct { char p[6]; u16 uid; char p8[0x5c0 - 8]; Character *foe; char p5c4[0xc]; Bits8 f5d0; } H;
-typedef struct { ActivityData base; H *target; unsigned int target_uid; } O;
+typedef struct { ActivityData base; Character *target; unsigned int target_uid; } O;
 extern M44 D_8038cc50;
 extern void *sda_m7538;
 extern void fn_80071a50(void *, V4 *);
@@ -49,10 +48,10 @@ void fn_800b109c(O *o) {
     if (o->base.owner->anim.time >= 1.0f) {
         Character *e = o->base.owner;
         if (chk(e)) {
-            H *t = o->target;
-            if (t && t->foe == e) {
-                t->f5d0.b0 = 0;
-                t->foe = 0;
+            Character *t = o->target;
+            if (t && t->aim_target == e) {
+                t->flags5d0.b0 = 0;
+                t->aim_target = 0;
             }
         } else {
             o->base.flags.byte.hi.b1 = 1;

@@ -338,15 +338,17 @@ Character::Character() : xc4(0x55) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
+SAME_LAYOUT(M310, sizeof(M310) == sizeof(Shared_Health));
 SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, x4, Shared_PathBody, x4) && AT(S450b, x8, Shared_PathBody, x8) &&
     AT(S450b, x50, Shared_PathBody, goal.x) && AT(S450b, x54, Shared_PathBody, goal.y) && AT(S450b, x58, Shared_PathBody, goal.z) &&
     AT(S450b, x70, Shared_PathBody, x70));
 SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, x74) && AT(S450, f76, Shared_PathBody, flags76) && AT(S450, x8c, Shared_PathBody, owner) &&
     AT(S450, x90, Shared_PathBody, target) && AT(S450, x94, Shared_PathBody, x94) && AT(S450, xa8, Shared_PathBody, xa8) &&
     AT(S450, xaa, Shared_PathBody, xaa) && AT(S450, xab, Shared_PathBody, has_goal) && AT(S450, xac, Shared_PathBody, xac) &&
-    AT(S450, pad, Shared_PathBody, xad) && AT(S450, xb0, Shared_PathBody, xb0) && AT(S450, xb4, Shared_PathBody, post_set));
+    AT(S450, pad, Shared_PathBody, xad) && AT(S450, xb0, Shared_PathBody, xb0) && AT(S450, xb4, Shared_PathBody, post_set) &&
+    sizeof(S450) == sizeof(Shared_PathBody));
 SAME_LAYOUT(Own, AT(Own, o, Shared_CellLink, self) && AT(Own, a, Shared_CellLink, cell) && AT(Own, b, Shared_CellLink, prev) &&
-    AT(Own, c, Shared_CellLink, next));
+    AT(Own, c, Shared_CellLink, next) && sizeof(Own) == sizeof(Shared_CellLink));
 SAME_LAYOUT(Character, AT(Character, x48, Shared_Character, sin_yaw) && AT(Character, x68, Shared_Character, xform) && AT(Character, xbc, Shared_Character, progress) &&
     AT(Character, xc0, Shared_Character, power) && AT(Character, xc4, Shared_Character, char_type) && AT(Character, xc8, Shared_Character, spawner) &&
     AT(Character, m0e0, Shared_Character, anim) && AT(Character, x232, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
