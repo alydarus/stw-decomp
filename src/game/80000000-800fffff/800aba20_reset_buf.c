@@ -1,31 +1,17 @@
 /* reset_buf @ 800aba20  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 800aba84 allocates both buffers and sets the row count. 800abe0c gives the stream fields. 800abb38 posts the ARQRequest at +0x20, so +0x38 is request.length (dolphin/ar.h). */
-#include "refs/tp/libs/dolphin/include/dolphin/ar.h"
-
-struct MatrixBlock {
-    void *buffer[2];
-    u32 frames;
-    u16 count;
-    char pe[2];
-    void *source;
-    u16 ready;
-    u16 stride;
-    u16 frame_capacity_minus_one; /* 800abb38 divides the buffer row count by bone_count and subtracts one. */
-    u16 first[2];
-    char p1e[2];
-    ARQRequest request;
-};
+/* GC 800aba84 allocates both buffers and sets the row count. 800abe0c gives the stream fields. 800abb38 posts the ARQRequest at +0x20, so +0x38 (request[6]) is its length (dolphin/ar.h). */
+#include "include/shared/anim_player.h"
 
 extern void fn_80268d78(void *);
 
-void fn_800aba20(struct MatrixBlock *block)
+void fn_800aba20(AnimPlayer *block)
 {
-    if (block->buffer[0]) {
-        fn_80268d78(block->buffer[0]);
-        block->buffer[0] = 0;
-        block->buffer[1] = 0;
+    if (block->rows[0]) {
+        fn_80268d78(block->rows[0]);
+        block->rows[0] = 0;
+        block->rows[1] = 0;
     }
-    block->request.length = 0;
+    block->request[6] = 0;
     block->source = 0;
     block->first[1] = 0xffff;
     block->first[0] = 0xffff;
