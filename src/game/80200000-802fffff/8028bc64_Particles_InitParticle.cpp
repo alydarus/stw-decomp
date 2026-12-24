@@ -25,13 +25,13 @@ struct V4 {
 
 struct P {
     char p0[0x28];
-    V4 x28[100];
-    V4 x668[100];
-    f32 xca8[100];
-    f32 xe38[100];
-    u8 xfc8[100];
-    f32 x102c[100];
-    f32 x11bc[100];
+    V4 pos[100];
+    V4 velocity[100];
+    f32 duration[100];
+    f32 life[100];
+    u8 alive[100];
+    f32 turn_cos[100];
+    f32 turn_sin[100];
 };
 
 extern "C" {
@@ -46,12 +46,12 @@ void Particles_InitParticle(P *p, int i)
     v.x = 2.0f * (50.0f * Random_float(&sda_m662c)) - 50.0f;
     v.z = 2.0f * (50.0f * Random_float(&sda_m662c)) - 50.0f;
     v.y = 50.0f * Random_float(&sda_m662c);
-    p->xca8[i] = 1.5f * Random_float(&sda_m662c) + 0.3f;
-    p->x28[i] = v;
-    p->xe38[i] = p->xca8[i];
-    p->xfc8[i] = 1;
-    p->x668[i] = v.Normalize() * (8.0f * Random_float(&sda_m662c) + 4.0f);
+    p->duration[i] = 1.5f * Random_float(&sda_m662c) + 0.3f;
+    p->pos[i] = v;
+    p->life[i] = p->duration[i];
+    p->alive[i] = 1;
+    p->velocity[i] = v.Normalize() * (8.0f * Random_float(&sda_m662c) + 4.0f);
     f32 ang = 0.008f * (0.15707964f * Random_float(&sda_m662c) + 0.1f);
-    p->x102c[i] = cosf(ang);
-    p->x11bc[i] = sinf(ang);
+    p->turn_cos[i] = cosf(ang);
+    p->turn_sin[i] = sinf(ang);
 }

@@ -58,18 +58,18 @@ extern char D_8033E328[];
 extern "C" void init__24Ent_ANIMATED_CAMERA_DATAFPii(void *, int, int);
 struct Record {
     char p0[0x3c];
-    int x3c;
-    int x40;
+    int keys;
+    int key_count;
 };
 struct EntityManager {
     char p0[0x38];
-    int x38;
+    int data;
 };
 extern "C" Ent_ANIMATED_CAMERA_DATA *fn_8026e714(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(52, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_ANIMATED_CAMERA_DATA *o = new (p) Ent_ANIMATED_CAMERA_DATA;
-    init__24Ent_ANIMATED_CAMERA_DATAFPii(o, self->x38 + s->x3c, s->x40);
+    init__24Ent_ANIMATED_CAMERA_DATAFPii(o, self->data + s->keys, s->key_count);
     return o;
 }

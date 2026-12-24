@@ -4,23 +4,8 @@
  * GC 80178fa0..80178fb0 dispatches to 801797d8 when set. That update walks three part bits at +0x14. */
 #include "match/ctx.h"
 
-typedef struct {
-    char pad[0xb0];
-    u8 usesParts;
-    char padB1[0x13c - 0xb1];
-} Pickup;
+#include "match/pickup.h"
 
-typedef struct {
-    char pad[0x20];
-    struct {
-        Pickup **item;
-        u32 count;
-    } placed;
-    struct {
-        Pickup *item;
-        u32 count;
-    } dynamic;
-} PickupManager;
 
 u8 fn_80066434(Pickup *);
 void Pickup_Draw(Pickup *);
@@ -28,18 +13,18 @@ void Pickup_Draw(Pickup *);
 void PickupManager_Draw(PickupManager *manager) {
     u32 i;
 
-    for (i = 0; i < manager->placed.count; i++) {
-        Pickup *pickup = manager->placed.item[i];
-        if (pickup != 0 && pickup->usesParts == 0) {
+    for (i = 0; i < manager->placed_count; i++) {
+        Pickup *pickup = manager->placed[i];
+        if (pickup != 0 && pickup->is_orb == 0) {
             if (fn_80066434(pickup)) {
-                Pickup_Draw(manager->placed.item[i]);
+                Pickup_Draw(manager->placed[i]);
             }
         }
     }
-    for (i = 0; i < manager->dynamic.count; i++) {
-        if (fn_80066434(&manager->dynamic.item[i])) {
-            Pickup *pickup = &manager->dynamic.item[i];
-            if (pickup->usesParts == 0) {
+    for (i = 0; i < manager->dynamic_count; i++) {
+        if (fn_80066434(&manager->dynamic[i])) {
+            Pickup *pickup = &manager->dynamic[i];
+            if (pickup->is_orb == 0) {
                 Pickup_Draw(pickup);
             }
         }

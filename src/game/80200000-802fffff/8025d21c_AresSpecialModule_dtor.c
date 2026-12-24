@@ -3,7 +3,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct T { Character *e[0x32]; } T;
-typedef struct TT { char p[0xc8]; void *xc8; } TT;
+typedef struct TT { char p[0xc8]; void *leader; } TT;    /* Ares of match/ares.h */
 typedef struct O { void *vp; char p4[0x78]; Bits8 f7c; } O;
 extern char D_8033e1b0[];
 extern char D_8031ccf0[];
@@ -14,7 +14,6 @@ extern void Character_TakeImpact(Character *, int, void *, int, int);
 static inline O *body(O *o, int z) {
     if (o != 0) {
         int off;
-        int zero;
         T *t;
         int i;
         o->vp = D_8033e1b0;
@@ -23,11 +22,10 @@ static inline O *body(O *o, int z) {
             t = (T *)sda_m62a8;
             i = z;
             off = i;
-            zero = i;
             for (; i < 0x32; i++, off += 4) {
                 Character *e = t->e[i];
-                if (e != 0 && !e->flags233.b3) Character_TakeImpact(e, 8, ((TT *)t)->xc8, e->health.hp, 0);
-                t->e[i] = (Character *)zero;
+                if (e != 0 && !e->flags233.b3) Character_TakeImpact(e, 8, ((TT *)t)->leader, e->health.hp, 0);
+                t->e[i] = 0;
             }
         }
         if (o != 0) {

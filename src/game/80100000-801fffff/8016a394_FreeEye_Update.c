@@ -35,17 +35,13 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef struct V3 { f32 x, y, z; } V3;
-typedef struct V4 { f32 x, y, z, w; } V4;
+#include "match/camera_state.h"
 typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
 typedef struct Pad { u8 x0; BF buttons; char p2[10]; } Pad;
 extern Pad D_80385970[4];
 extern Pad D_80385940[4];
 typedef struct G { char p[0xa4]; int **first_pad; } G;
 extern G D_80365d8c;
-typedef struct Q { char p[4]; f32 x, y, z, w; } Q;    /* camera focus */
-typedef struct C { char p[0x58]; Q *focus; } C;    /* camera state */
-typedef struct O { char p[0x10]; f32 x, y, z, w; C *state; } O;
 typedef struct P { char p[0xc]; f32 forward, sideways; } P;
 extern char D_80358f58[];
 extern P *ActiveCharacters_GetPlayerStick(void *);
@@ -66,7 +62,7 @@ static inline V3 mk(f32 x, f32 y, f32 z) {
     r.z = z;
     return r;
 }
-static inline void set4(Q *q, f32 a, f32 b, f32 c, f32 d) {
+static inline void set4(V4 *q, f32 a, f32 b, f32 c, f32 d) {
     q->x = a;
     q->y = b;
     q->z = c;
@@ -76,17 +72,17 @@ static inline f32 dz_(f32 v) {
     if (v > 0.1f || v < -0.1f) v = CameraStick_CubicCurve(v, 2.0f);
     return v;
 }
-void FreeEye_Update(O *o, V3 t, V4 *out) {
+void FreeEye_Update(EyeControl *o, V3 t, V4 *out) {
     f32 mx, dx, dy, dz, nx, ny, nz, w, fw, sd, up, len, inv;
     P *p;
     int i;
-    out->x = o->x;
-    out->y = o->y;
-    out->z = o->z;
-    out->w = o->w;
-    dz = t.z - o->z;
-    dy = t.y - o->y;
-    dx = t.x - o->x;
+    out->x = o->pos.x;
+    out->y = o->pos.y;
+    out->z = o->pos.z;
+    out->w = o->pos.w;
+    dz = t.z - o->pos.z;
+    dy = t.y - o->pos.y;
+    dx = t.x - o->pos.x;
     ny = 0.0f;
     len = My_sqrtf(dx * dx + ny * ny + dz * dz);
     inv = 1.0f / len;
@@ -120,5 +116,5 @@ void FreeEye_Update(O *o, V3 t, V4 *out) {
         add3(out, d, e, f);
     }
     out->y += up;
-    set4(o->state->focus, out->x + dx, out->y + dy, out->z + dz, w);
+    set4(&o->state->focus->point, out->x + dx, out->y + dy, out->z + dz, w);
 }

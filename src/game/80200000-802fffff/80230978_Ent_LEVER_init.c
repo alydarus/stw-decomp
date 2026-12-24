@@ -1,45 +1,41 @@
 /* Ent_LEVER_init @ 80230978  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "match/C/ctx_C.h"
-typedef struct S80230978 {
+#include "include/shared/entity.h"
+typedef struct LeverSetup {
+    int model;
+    const char *clip;
+    V4 pos;                 /* 0x08 */
+    f32 offset_x, offset_y, offset_z;    /* 0x18 where he stands who pulls it, from pos (80230a0c) */
+    f32 yaw;                /* 0x24 */
+    int user_kind;          /* 0x28 1 the player, 2 a character of type 14, with the key if it is locked (80231288) */
+    int x2c;
+    int once;               /* 0x30 1: can be used only once */
+    int x34;
+    u8 has_lock;            /* 0x38 */
+    int lock_model;         /* 0x3c */
+    const char *lock_clip;
+    const char *sound_name;
+} LeverSetup;
+typedef struct Ent_LEVER {
     char p0[0x30];
-    s32 x30;
-    s32 x34;
-    f32 x38;
-    f32 x3c;
-    f32 x40;
-    f32 x44;
-    f32 x48;
-    f32 x4c;
-    f32 x50;
-    f32 x54;
-    s32 x58;
-    s32 x5c;
-    s32 x60;
-    s32 x64;
-    u8 x68;
-    char p69[0x3];
-    s32 x6c;
-    s32 x70;
-    s32 x74;
-} S80230978;
-void setup__9Ent_LEVERFRC5Setup(S80230978 *arg0, const char *arg1) {
-    arg0->x30 = (s32) M2C_CFIELD(arg1, s32 *, 0);
-    arg0->x34 = (s32) M2C_CFIELD(arg1, s32 *, 4);
-    arg0->x38 = (f32) M2C_CFIELD(arg1, f32 *, 8);
-    arg0->x3c = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-    arg0->x40 = (f32) M2C_CFIELD(arg1, f32 *, 0x10);
-    arg0->x44 = (f32) M2C_CFIELD(arg1, f32 *, 0x14);
-    arg0->x48 = (f32) M2C_CFIELD(arg1, f32 *, 0x18);
-    arg0->x4c = (f32) M2C_CFIELD(arg1, f32 *, 0x1C);
-    arg0->x50 = (f32) M2C_CFIELD(arg1, f32 *, 0x20);
-    arg0->x54 = (f32) M2C_CFIELD(arg1, f32 *, 0x24);
-    arg0->x58 = (s32) M2C_CFIELD(arg1, s32 *, 0x28);
-    arg0->x5c = (s32) M2C_CFIELD(arg1, s32 *, 0x2C);
-    arg0->x60 = (s32) M2C_CFIELD(arg1, s32 *, 0x30);
-    arg0->x64 = (s32) M2C_CFIELD(arg1, s32 *, 0x34);
-    arg0->x68 = (u8) M2C_CFIELD(arg1, u8 *, 0x38);
-    arg0->x6c = (s32) M2C_CFIELD(arg1, s32 *, 0x3C);
-    arg0->x70 = (s32) M2C_CFIELD(arg1, s32 *, 0x40);
-    arg0->x74 = (s32) M2C_CFIELD(arg1, s32 *, 0x44);
+    LeverSetup setup;
+} Ent_LEVER;
+void setup__9Ent_LEVERFRC5Setup(Ent_LEVER *self, const LeverSetup *setup) {
+    self->setup.model = setup->model;
+    self->setup.clip = setup->clip;
+    self->setup.pos.x = setup->pos.x;
+    self->setup.pos.y = setup->pos.y;
+    self->setup.pos.z = setup->pos.z;
+    self->setup.pos.w = setup->pos.w;
+    self->setup.offset_x = setup->offset_x;
+    self->setup.offset_y = setup->offset_y;
+    self->setup.offset_z = setup->offset_z;
+    self->setup.yaw = setup->yaw;
+    self->setup.user_kind = setup->user_kind;
+    self->setup.x2c = setup->x2c;
+    self->setup.once = setup->once;
+    self->setup.x34 = setup->x34;
+    self->setup.has_lock = setup->has_lock;
+    self->setup.lock_model = setup->lock_model;
+    self->setup.lock_clip = setup->lock_clip;
+    self->setup.sound_name = setup->sound_name;
 }

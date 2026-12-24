@@ -45,21 +45,21 @@ extern "C" void EntLoad_ACT_FIRE_ONE_ARROW_helper1(void *, int);
 extern "C" void fn_8002ecd4(void *, char *, char *);
 struct Record {
     char p0[0x38];
-    int x38;
+    int zone;
     char p3c[0x4];
-    char x40[0x18];
-    char x58[0x18];
-    int x70;
+    char reaction_codes[0x18];
+    char reaction_params[0x18];
+    int target_id;
 };
 struct EntityManager {
     char p0[0xc];
-    void **xc;
+    void **entities;
 };
 extern "C" D_80331348 *fn_8026e5ac(EntityManager *self, Record **argp) {
     Record *s = *argp;
     D_80331348 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80331348;
-    EntLoad_ACT_FIRE_ONE_ARROW_helper1(o, s->x70);
-    EntityZone_add_entity(self->xc[s->x38], o);
-    fn_8002ecd4(o, s->x40, s->x58);
+    EntLoad_ACT_FIRE_ONE_ARROW_helper1(o, s->target_id);
+    EntityZone_add_entity(self->entities[s->zone], o);
+    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
     return o;
 }

@@ -2,11 +2,8 @@
    In the class table at 0x8032383c. */
 #include "match/ctx.h"
 
-typedef struct {
-    char p0[0x4c];
-    int last_target_point;
-} Object_80148fac;
+#include "match/camera_state.h"
 
-void *CameraFollow_GetLastTargetPoint(Object_80148fac *p) {
+void *CameraFollow_GetLastTargetPoint(CameraFollow *p) {
     return &p->last_target_point;
 }

@@ -1,14 +1,18 @@
 /* Ent_PROXIMITY_MONITOR_EnabledChanged @ 80233c60  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-u8 fn_80066434(char *);
-M2C_UNK fn_80066840(char *);
-M2C_UNK Entity_remove_from_update_list(char *);
+#include "include/shared/entity.h"
+typedef struct Ent_PROXIMITY_MONITOR {
+    char p0[0x38];
+    f32 last_sq;                /* 0x38 -1 before the first look */
+} Ent_PROXIMITY_MONITOR;
+u8 fn_80066434(Ent_PROXIMITY_MONITOR *);
+void fn_80066840(Ent_PROXIMITY_MONITOR *);
+void Entity_remove_from_update_list(Ent_PROXIMITY_MONITOR *);
 
-void Ent_PROXIMITY_MONITOR_EnabledChanged(char *arg0) {
-    if (fn_80066434(arg0) == 0) {
-        Entity_remove_from_update_list(arg0);
+void Ent_PROXIMITY_MONITOR_EnabledChanged(Ent_PROXIMITY_MONITOR *self) {
+    if (fn_80066434(self) == 0) {
+        Entity_remove_from_update_list(self);
     } else {
-        fn_80066840(arg0);
+        fn_80066840(self);
     }
-    M2C_FIELD(arg0, f32 *, 0x38) = (f32) (-1.0f);
+    self->last_sq = -1.0f;
 }

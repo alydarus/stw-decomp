@@ -81,8 +81,8 @@ struct Q {
     virtual void d72();
     virtual void f73(S *);
 };
-struct P { char p[0x38]; int x38, x3c, x40, x44, x48; char p4c[4]; int x50; int x54; float x58; };
-struct O { char p[0x38]; int x38; };
+struct P { char p[0x38]; int x38, x3c, x40, x44, x48; char p4c[4]; int x50; int kind; float x58; };
+struct O { char p[0x38]; int data; };
 extern "C" {
 extern float sda_m8000;
 extern char D_8033e328[];
@@ -106,7 +106,7 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern "C" Q *fn_80269904(O *o, P **pp) {
     P *p = *pp;
-    int t = p->x54;
+    int t = p->kind;
     Q *q;
     S s;
     s.a = p->x38;
@@ -114,7 +114,7 @@ extern "C" Q *fn_80269904(O *o, P **pp) {
     s.c = p->x40;
     s.d = __cvt_fp2unsigned(p->x58 * sda_m8000);
     s.e = p->x44;
-    s.f = o->x38 + p->x50;
+    s.f = o->data + p->x50;
     s.g = p->x48;
     q = 0;
     switch (t) {

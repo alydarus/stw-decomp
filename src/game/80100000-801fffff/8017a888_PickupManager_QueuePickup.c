@@ -2,22 +2,21 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { int type; float f[8]; int life_time; u8 starts_enabled; int trigger_id; void *source; u8 keep_height; u8 attract; } E;    /* as in 8006a8f0 */
-typedef struct { char p[0x38]; E **queued; char q[0x44 - 0x3c]; u32 live_count; u32 queued_count; } O;
+#include "match/pickup.h"
 extern void *sda_m6a54;
 extern u8 SpriteEffectsManager_HasFreePickupEffect(void *);
-int PickupManager_QueuePickup(O *o, const E *e) {
+int PickupManager_QueuePickup(PickupManager *o, const PickupDesc *e) {
     if (SpriteEffectsManager_HasFreePickupEffect(sda_m6a54) && o->queued_count + o->live_count < 20) {
-        E *d = o->queued[o->queued_count];
+        PickupDesc *d = o->queued[o->queued_count];
         d->type = e->type;
-        d->f[0] = e->f[0];
-        d->f[1] = e->f[1];
-        d->f[2] = e->f[2];
-        d->f[3] = e->f[3];
-        d->f[4] = e->f[4];
-        d->f[5] = e->f[5];
-        d->f[6] = e->f[6];
-        d->f[7] = e->f[7];
+        d->pos[0] = e->pos[0];
+        d->pos[1] = e->pos[1];
+        d->pos[2] = e->pos[2];
+        d->pos[3] = e->pos[3];
+        d->direction[0] = e->direction[0];
+        d->direction[1] = e->direction[1];
+        d->direction[2] = e->direction[2];
+        d->direction[3] = e->direction[3];
         d->life_time = e->life_time;
         d->starts_enabled = e->starts_enabled;
         d->trigger_id = e->trigger_id;

@@ -1,7 +1,5 @@
 /* 8027b080 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HydrafireEffect_Update */
 //CPP
-#include "match/ctx.h"
-
 /* Same shape as 801c2de4. np / tp / ap / t1p / n1p / t2p / n2p: the DOL keeps these vectors in memory, w included, although the
    fields are in registers (nv stored at 0x8027b2d4, 0x8027b2e0, 0x8027b2ec and never read back; t1.w at 0x8027b540). */
 #include "match/ctx.h"
@@ -72,7 +70,7 @@ struct P {
     s16 life0;
     s16 life;
     f32 fade;   /* alpha step per tick */
-    f32 x1c;
+    f32 alpha_rest;    /* part of the alpha step below one (8027be34) */
 };
 /* collision result of 80085eb8 */
 struct Hit {
@@ -150,7 +148,7 @@ static inline void setCol(X *x, const u8 *c) {
 static inline void setPos(X *x, f32 px, f32 py, f32 pz) { Vt *v = vert(x); v->x = px; v->y = py; v->z = pz; }
 static inline void setUV(X *x, const u32 *uv) { *(f32 *)&vert(x)->w = *(const f32 *)uv; }
 static inline void setFlag(X *x, u8 f) { ((Buf *)x->data)->flags()[x->h6] = f; }
-static inline u32 *uvs(X *x) { u8 *b = (u8 *)x->data; b += x->h6 << 2; return (u32 *)(b + 0x100); }
+static inline u32 *uvs(X *x) { return &((u32 *)((Buf *)x->data)->uv)[x->h6]; }
 static inline V3 operator*(const V3 &v, f32 k) { return V3(v.x * k, v.y * k, v.z * k); }
 static inline V3 neg(const V3 &v) { return V3(-v.x, -v.y, -v.z); }
 static inline void moveBy(Vt *v, const V3 &d) { v->x += d.x; v->y += d.y; v->z += d.z; }
@@ -298,7 +296,7 @@ extern "C" u8 HydrafireEffect_Update(E *e, f32 dt, u8 tick) {
             n_->life0 = life;
             n_->life = life;
             n_->fade = fade;
-            n_->x1c = 0.0f;
+            n_->alpha_rest = 0.0f;
             n_->drag = e->drag;
             { u16 ds = e->dsize; n_->s0 = e->gap;
             n_->s1 = ds; }

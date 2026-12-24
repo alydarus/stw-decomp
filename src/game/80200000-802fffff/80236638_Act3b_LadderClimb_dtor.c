@@ -1,25 +1,25 @@
 /* Act3b_LadderClimb_dtor @ 80236638  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
+#include "match/ladder_climb.h"
 extern char D_8033D0EC[];
-s32 __dt__8ActivityFv(void *, s32);
-s32 Character_ShowWeapon(void *);
-void Act3b_LadderClimb_LetGo(void *);
-s32 Act3b_LadderClimb_ApplyClipHeight(void *, s32);
-u8 Act3b_LadderClimb_IsGettingOff(void *);
-char *Act3b_LadderClimb_dtor(char *arg0) {
-    char *temp_r3;
+void __dt__8ActivityFv(ActivityData *, int);
+void Character_ShowWeapon(Character *);
+void Act3b_LadderClimb_LetGo(Act3b_LadderClimb *);
+f32 Act3b_LadderClimb_ApplyClipHeight(Act3b_LadderClimb *, u8);
+u8 Act3b_LadderClimb_IsGettingOff(Act3b_LadderClimb *);
+Act3b_LadderClimb *Act3b_LadderClimb_dtor(Act3b_LadderClimb *self) {
+    Character *owner;
 
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s32 *, 0xC) = ((s32)D_8033D0EC);
-        Act3b_LadderClimb_LetGo(arg0);
-        if ((((u8) M2C_FIELD(arg0, u8 *, 0x3C) >> 7U) & 1) && (Act3b_LadderClimb_IsGettingOff(arg0) != 0)) {
-            Act3b_LadderClimb_ApplyClipHeight(arg0, 0);
+    if (self != NULL) {
+        self->base.vtbl = D_8033D0EC;
+        Act3b_LadderClimb_LetGo(self);
+        if (self->flags.b0 && Act3b_LadderClimb_IsGettingOff(self) != 0) {
+            Act3b_LadderClimb_ApplyClipHeight(self, 0);
         }
-        temp_r3 = M2C_FIELD(arg0, char **, 4);
-        if ((s32) M2C_FIELD(temp_r3, s32 *, 0xC4) == 0) {
-            Character_ShowWeapon(temp_r3);
+        owner = self->base.owner;
+        if (owner->char_type == 0) {
+            Character_ShowWeapon(owner);
         }
-        __dt__8ActivityFv(arg0, 0);
+        __dt__8ActivityFv(&self->base, 0);
     }
-    return arg0;
+    return self;
 }

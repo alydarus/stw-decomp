@@ -342,7 +342,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFP4Page(InGameMenu *menu, int page) {
     }
     menu->exit_menu = new Menu(menu->pause_menu, menu->exit_lines.items, i);
     menu->position_menu = new PositionMenu(menu->options_menu);
-    menu->x1c = new Menu(menu->options_menu, 0, 0);
+    menu->empty_menu = new Menu(menu->options_menu, 0, 0);
     CreateSprites(menu, page);
     slot = 0;
     sprite = 0;
@@ -351,7 +351,7 @@ extern "C" InGameMenu *__ct__10InGameMenuFP4Page(InGameMenu *menu, int page) {
     PlaceMenu(menu->restart_menu, menu, slot, sprite);
     PlaceMenu(menu->exit_menu, menu, slot, sprite);
     PlaceMenu(menu->position_menu, menu, slot, sprite);
-    PlaceMenu(menu->x1c, menu, slot, sprite);
+    PlaceMenu(menu->empty_menu, menu, slot, sprite);
     PlaceMenu(menu->commands_menu, menu, slot, sprite);
     Next(slot, sprite);   /* the menus share slot 0 */
     PlaceLine(menu->objectives, menu, slot, sprite);

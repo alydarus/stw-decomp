@@ -4,14 +4,14 @@
 #include "match/ctx.h"
 
 typedef struct Item { u8 b[0x24]; } Item;
-typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 x10[1]; } Sys;
+typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 store[1];    /* SpriteStore */ } Sys;
 void PowerdustParticle_Reset(void *a, void *b);
 
 void PowerdustPool_StopAll(Sys *s) {
     u16 i;
     u16 k;
     for (i = 0; i < s->n; i++) {
-        PowerdustParticle_Reset(s->arr[i], s->x10);
+        PowerdustParticle_Reset(s->arr[i], s->store);
     }
     for (k = 0; k < s->cap; k++) {
         s->arr[k] = &s->items[k];

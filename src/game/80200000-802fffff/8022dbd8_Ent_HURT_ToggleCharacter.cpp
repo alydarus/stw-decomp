@@ -10,7 +10,7 @@ typedef unsigned char u8;
 struct CharacterCalls {
     V(0); V(1); V(2); V(3); V(4); V(5); V(6); V(7); V(8); V(9); V10(1); V10(2); V10(3); V(40); V(41); V(42); V(43); virtual bool fb8();
 };
-struct O { char p0[0x44]; int x44; char p48[4]; int x4c; char p50[0xc]; int x5c; Character *x60[20]; float xb0[20]; };
+struct O { char p0[0x44]; int damage; char p48[4]; int kind; char p50[0xc]; int slot_count; Character *slot[20]; float timer[20]; };
 extern char D_803c8678[];
 extern "C" {
 void Light__5BurnsFP9CharactersfPv(void *, Character *, int, float, void *);
@@ -34,33 +34,33 @@ extern "C" void Ent_HURT_ToggleCharacter(O *o, Character *k) {
     unsigned j;
     Character *x;
     for (j = 0; j < 20; j++) {
-        if (o->x60[j] == k) {
+        if (o->slot[j] == k) {
             idx = j;
             found = 1;
-        } else if (!o->x60[j] && idx == 20) {
+        } else if (!o->slot[j] && idx == 20) {
             idx = j;
         }
     }
     if (found) {
-        o->x60[idx] = 0;
-        o->x5c--;
+        o->slot[idx] = 0;
+        o->slot_count--;
         return;
     }
-    o->x60[idx] = k;
-    o->xb0[idx] = 0.0f;
-    o->x5c++;
-    if (o->x4c == 1) Light__5BurnsFP9CharactersfPv(D_803c8678, o->x60[idx], 0, 6.0f, 0);
-    if (o->x4c == 2) Burns_StartGassed(D_803c8678, o->x60[idx], 0, 6.0f, 0);
-    x = o->x60[idx];
-    switch (o->x4c) {
+    o->slot[idx] = k;
+    o->timer[idx] = 0.0f;
+    o->slot_count++;
+    if (o->kind == 1) Light__5BurnsFP9CharactersfPv(D_803c8678, o->slot[idx], 0, 6.0f, 0);
+    if (o->kind == 2) Burns_StartGassed(D_803c8678, o->slot[idx], 0, 6.0f, 0);
+    x = o->slot[idx];
+    switch (o->kind) {
     case 0:
     case 1:
-        Character_ApplyDamage(x, o->x44, 0, 1);
-        Burns_Restart(D_803c8678, o->x60[idx]);
+        Character_ApplyDamage(x, o->damage, 0, 1);
+        Burns_Restart(D_803c8678, o->slot[idx]);
         break;
     case 2:
-        Character_ApplyDamage(x, o->x44, 0, 1);
-        Burns_Restart(D_803c8678, o->x60[idx]);
+        Character_ApplyDamage(x, o->damage, 0, 1);
+        Burns_Restart(D_803c8678, o->slot[idx]);
         break;
     }
     if (((CharacterCalls *)x)->fb8()) Character_RumbleShort(x);
@@ -76,8 +76,8 @@ extern "C" void Ent_HURT_ToggleCharacter(O *o, Character *k) {
             else Activities_StartDeathStanding_v1(b, x, 0);
         }
     }
-    if (o->x60[idx]->flags233.b1) {
-        o->x60[idx] = 0;
-        o->x5c--;
+    if (o->slot[idx]->flags233.b1) {
+        o->slot[idx] = 0;
+        o->slot_count--;
     }
 }

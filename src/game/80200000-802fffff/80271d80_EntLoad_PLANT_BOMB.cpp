@@ -46,10 +46,10 @@ extern "C" void fn_8002ecd4(D_8031212c *, char *, char *);
 extern "C" void EntityZone_add_entity(void *, D_8031212c *);
 typedef struct S80271d80b {
     char p0[0x38];
-    int  x38;
+    int  zone;
     char p3c[0x4];
-    char x40[0x18];
-    char x58[0x18];
+    char reaction_codes[0x18];
+    char reaction_params[0x18];
     int  x70;
     int  x74;
     int  x78;
@@ -58,8 +58,8 @@ extern "C" D_8031212c *EntLoad_PLANT_BOMB(S80271d80 *self, S80271d80b **argp) {
     S80271d80b *s = *argp;
     D_8031212c *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_8031212c;
     fn_80039614(o, s->x70, s->x74, s->x78);
-    void *d = ((void **)self->xc)[s->x38];
-    fn_8002ecd4(o, s->x40, s->x58);
+    void *d = ((void **)self->xc)[s->zone];
+    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
     EntityZone_add_entity(d, o);
     return o;
 }

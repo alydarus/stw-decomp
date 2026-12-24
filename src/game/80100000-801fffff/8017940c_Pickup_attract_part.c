@@ -5,8 +5,8 @@ typedef unsigned char u8;
 extern void *sda13_m6a54;
 extern float sda2_m5814;
 extern void SpriteEffectsManager_StartPickupTrail(void *, int);
-typedef struct { char p[0x54]; Character *taker; char q[0xb2 - 0x58]; u8 attracted; char r[0x114 - 0xb3]; float attract_time[3]; int effect[3]; } O;
-void Pickup_attract_part(O *o, int idx, u8 on) {
+#include "match/pickup.h"
+void Pickup_attract_part(Pickup *o, int idx, u8 on) {
     if (on) {
         Character *t = o->taker;
         if (t) t->flags23b.b6 = 1;

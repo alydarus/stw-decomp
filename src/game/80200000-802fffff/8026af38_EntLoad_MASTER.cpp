@@ -1,9 +1,9 @@
 /* EntLoad_MASTER @ 8026af38  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Xbox pair 0x13a500 (built without optimisation, so its statement order and locals are explicit): read the
- * record at u->x0, allocate 0x24 bytes (operator new 0x1b8d09) and run the constructor 0x129a10 only when the block is
- * not null, then the name (s->x38 + record->x3c), the value at +0x40 and the flag record->x44 == 1 kept as a byte
+ * record at u->record, allocate 0x24 bytes (operator new 0x1b8d09) and run the constructor 0x129a10 only when the block is
+ * not null, then the name (s->data + record->x3c), the value at +0x40 and the flag record->x44 == 1 kept as a byte
  * (Xbox [ebp-9]); with the flag set, 0x133c30 (GC EntityManager_apply_master_options) and u->scripted_masters++; always u->masters++; finally the init call
- * 0x129220 (GC Ent_MASTER_init) with u->x4->x28, the three values, and the new object is returned.
+ * 0x129220 (GC Ent_MASTER_init) with u->previous->target, the three values, and the new object is returned.
  * The allocation is the prefix-header helper as in 8027d904: Memory_Alloc with D_8033e328, the header name at
  * D_8030daf8 + 0x1c2 and line 0x33. The 0x24-byte object: Ent3_ctor_80176724 writes up to +0x20 and returns it
  * (8026af84 keeps r3); new_Ent3 is that new-expression written with the catalogue names (operator new, then the
@@ -18,10 +18,10 @@
 #include "match/ctx.h"
 
 struct Ent3 { char p0[0x24]; };
-struct Rec { char p0[0x3c]; int x3c; int x40; int x44; };
-struct Sq { char p0[0x28]; int x28; };
-struct S { char p0[0x38]; int x38; char *x3c; };
-struct U { Rec *x0; Sq *x4; char p8[0x58 - 8]; int scripted_masters; int masters; };
+struct Rec { char p0[0x3c]; int targets; int target_count; int scripted; };
+struct Sq { char p0[0x28]; int target; };
+struct S { char p0[0x38]; int data; char *x3c; };
+struct U { Rec *record; Sq *previous; char p8[0x58 - 8]; int scripted_masters; int masters; };
 
 extern char D_8033e328[];
 extern char D_8030daf8[];
@@ -42,16 +42,16 @@ static inline Ent3 *new_Ent3() {
 }
 
 extern "C" Ent3 *fn_8026af38(S *s, U *u) {
-    Rec *rec = u->x0;
+    Rec *rec = u->record;
     Ent3 *e = new_Ent3();
-    int name = s->x38 + rec->x3c;
-    int value = rec->x40;
-    bool one = rec->x44 == 1;
+    int name = s->data + rec->targets;
+    int value = rec->target_count;
+    bool one = rec->scripted == 1;
     if (one) {
         EntityManager_apply_master_options(s, rec);
         u->scripted_masters++;
     }
     u->masters++;
-    Ent_MASTER_init(e, u->x4->x28, name, value, one);
+    Ent_MASTER_init(e, u->previous->target, name, value, one);
     return e;
 }

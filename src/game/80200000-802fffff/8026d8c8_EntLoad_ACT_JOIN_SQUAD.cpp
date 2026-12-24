@@ -43,8 +43,8 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 struct Record {
     char p0[0x38];
-    int x38;
-    int x3c;
+    int character_id;
+    int squad_id;
     int x40;
 };
 extern "C" C_8033c464 *fn_8026d8c8(char *self, Record **argp) {
@@ -53,8 +53,8 @@ extern "C" C_8033c464 *fn_8026d8c8(char *self, Record **argp) {
     s = *argp;
 
     a = s->x40;
-    b = s->x3c;
-    c = s->x38;
+    b = s->squad_id;
+    c = s->character_id;
     o->g = c;
     o->h = b;
     o->i = a;

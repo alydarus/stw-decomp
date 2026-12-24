@@ -1,31 +1,34 @@
 /* Ent_HURT_init @ 8022d690  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-#include "match/C/ctx_C.h"
-typedef struct S8022d690 {
+typedef struct HurtSetup {
+    int damage;                 /* 0x00 each time */
+    u32 interval;               /* 0x04 (8022d788) */
+    int kind;                   /* 0x08 (8022da54) */
+    int who;                    /* 0x0c whom it hurts, as in 801cf764 */
+    const char *name;           /* 0x10 the name or squad compared there */
+    u32 alliance;               /* 0x14 the alliance compared there */
+} HurtSetup;
+/* a trigger area (801cf764) */
+typedef struct Ent_HURT {
     char p0[0x28];
-    s32 x28;
-    s32 x2c;
-    s32 x30;
-    s32 x34;
-    s32 x38;
-    char p3c[0x8];
-    s32 x44;
-    s32 x48;
-    s32 x4c;
-    s32 x50;
-    s32 x54;
-    s32 x58;
-} S8022d690;
-void Ent_HURT_init(S8022d690 *arg0, const char *arg1, int unused) {
-    arg0->x44 = (s32) M2C_CFIELD(arg1, s32 *, 0);
-    arg0->x48 = (s32) M2C_CFIELD(arg1, s32 *, 4);
-    arg0->x4c = (s32) M2C_CFIELD(arg1, s32 *, 8);
-    arg0->x50 = (s32) M2C_CFIELD(arg1, s32 *, 0xC);
-    arg0->x54 = (s32) M2C_CFIELD(arg1, s32 *, 0x10);
-    arg0->x58 = (s32) M2C_CFIELD(arg1, s32 *, 0x14);
-    arg0->x28 = 2;
-    arg0->x2c = 2;
-    arg0->x30 = (s32) arg0->x50;
-    arg0->x34 = (s32) arg0->x54;
-    arg0->x38 = (s32) arg0->x58;
+    int x28;
+    int x2c;
+    int who;                    /* 0x30 */
+    const char *name;
+    u32 alliance;
+    char p3c[8];
+    HurtSetup setup;            /* 0x44 */
+} Ent_HURT;
+void Ent_HURT_init(Ent_HURT *self, const HurtSetup *setup, int unused) {
+    self->setup.damage = setup->damage;
+    self->setup.interval = setup->interval;
+    self->setup.kind = setup->kind;
+    self->setup.who = setup->who;
+    self->setup.name = setup->name;
+    self->setup.alliance = setup->alliance;
+    self->x28 = 2;
+    self->x2c = 2;
+    self->who = self->setup.who;
+    self->name = self->setup.name;
+    self->alliance = self->setup.alliance;
 }

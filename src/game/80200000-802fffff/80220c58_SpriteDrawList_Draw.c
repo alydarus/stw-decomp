@@ -1,6 +1,6 @@
 /* 80220c58 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteDrawList_Draw; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
-typedef struct O { char p[0x194]; unsigned char x194; } O;
+typedef struct O { char p[0x194]; unsigned char screen; } O;
 typedef struct G { O *a[1000]; unsigned b[1000]; unsigned c[80]; } G;
 O *lbl_803e05c0[1000]; unsigned lbl_803e1560[1000]; unsigned lbl_803e2500[80];
 void dummy_order(void) { lbl_803e05c0[0] = 0; lbl_803e1560[0] = 0; lbl_803e2500[0] = 0; }
@@ -25,7 +25,7 @@ static inline void walk(int f) {
     unsigned i, k;
     for (i = 0; i < sda_m7438; i++) {
         for (k = c[i]; k != 0xffffffffu; k = b[k]) {
-            if (f ? a[k]->x194 != 0 : a[k]->x194 == 0) SpriteDrawList_DrawPage(a[k]);
+            if (f ? a[k]->screen != 0 : a[k]->screen == 0) SpriteDrawList_DrawPage(a[k]);
         }
     }
 }
@@ -41,7 +41,7 @@ void SpriteDrawList_Draw(void) {
     GXSetVtxAttrFmt(0, 13, 1, 2, 0);
     for (i = 0; i < sda_m7438; i++) {
         for (k = lbl_803e2500[i]; k != 0xffffffffu; k = lbl_803e1560[k]) {
-            if (lbl_803e05c0[k]->x194 == 0) SpriteDrawList_DrawPage(lbl_803e05c0[k]);
+            if (lbl_803e05c0[k]->screen == 0) SpriteDrawList_DrawPage(lbl_803e05c0[k]);
         }
     }
     if (D_803a64dc.xda == 0) Bling_Draw();
@@ -58,7 +58,7 @@ void SpriteDrawList_Draw(void) {
     GXSetVtxAttrFmt(0, 13, 1, 2, 0);
     for (i = 0; i < sda_m7438; i++) {
         for (k = lbl_803e2500[i]; k != 0xffffffffu; k = lbl_803e1560[k]) {
-            if (lbl_803e05c0[k]->x194 != 0) SpriteDrawList_DrawPage(lbl_803e05c0[k]);
+            if (lbl_803e05c0[k]->screen != 0) SpriteDrawList_DrawPage(lbl_803e05c0[k]);
         }
     }
     memset(lbl_803e2500, -1, 0x140);

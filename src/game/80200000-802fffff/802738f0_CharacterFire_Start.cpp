@@ -25,10 +25,6 @@
 #undef MSL_INLINE
 #include "include/game/inl_shared.h"
 
-template <class T, int N> struct Arr {
-    T item[N];
-    T &operator[](int i) { return item[i]; }
-};
 struct V4 {
     f32 x, y, z, w;
     V4() {}
@@ -62,7 +58,8 @@ struct V4 {
     }
 };
 #define SHARED_OWN_V4
-#include "include/shared/character.h"
+#include "match/character_fire.h"
+#include "match/anim_clip.h"
 
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
 
@@ -103,37 +100,27 @@ static LS L5;
 static SL a13[3];
 static LS L6;
 
-/* skeleton map */
-struct Seg {
-    char p[0x30];
-    u8 hi : 1;
-    u8 lo : 7;
-    char p31[0xb];
-    s8 x3c;
+template <class T, int N> struct Arr {
+    T item[N];
+    T &operator[](int i) { return item[i]; }
 };
-struct Skeleton {
-    char p[4];
-    int x4;
-    char p8[4];
-    Seg *xc[0x184];
-    char p61c[8];
-    u8 x624[0x23];
-};
-struct S {
-    u8 x0;
-    u8 x1;
-    char p2[2];
-    Arr<V4, 0x20> pt;
-    union { Character *owner; int state; };
+/* CharacterFire of match/character_fire.h with its two arrays as objects: the DOL adds the scaled index to the fire first and the
+ * place of the array after it (80273974..8027397c) */
+struct Fire {
+    u8 on_player, is_mode_10;
+    Arr<V4, 32> point;
+    union { Character *owner; int state; } u;
     int mode;
-    f32 x20c;
-    int x210;
-    int n;
-    Arr<int, 0x20> h;
-    f32 x298;
-    f32 x29c;
-    f32 x2a0[8];
+    f32 time_left;
+    int index;
+    int handle_count;
+    Arr<int, 32> handles;
+    f32 angle;
+    f32 phase;
+    f32 jitter[8];
 };
+SAME_SIZE(Fire, CharacterFire);
+SAME_OFFSET(Fire, handles, CharacterFire, handles);
 struct R { int x0; };
 
 extern "C" {
@@ -157,8 +144,8 @@ static inline M44 *bonem(Skeleton *k, Character *e, int v) {
     if (k == 0) return &gm;
     c = v;
     idx = c;
-    if (c < 0x23) idx = k->x624[c];
-    if (idx >= k->x4) idx = k->x624[0];
+    if (c < 0x23) idx = k->bone_map[c];
+    if (idx >= k->bone_count) idx = k->bone_map[0];
     return &e->anim.bone_matrices[idx];
 }
 
@@ -168,8 +155,8 @@ static inline u8 bonei(Skeleton *k, int v) {
     if (k == 0) return 0;
     c = v;
     idx = c;
-    if (c < 0x23) idx = k->x624[c];
-    if (idx >= k->x4) idx = k->x624[0];
+    if (c < 0x23) idx = k->bone_map[c];
+    if (idx >= k->bone_count) idx = k->bone_map[0];
     return idx;
 }
 
@@ -187,10 +174,10 @@ static inline M44 *boneMtx(Character *e, const SL *p) {
 }
 
 static inline void weaponPoints(Character *e, V4 *pts) {
-    Seg *t = e->anim.skeleton->xc[e->anim.clip_id];
+    AnimClip *t = PLAYING_CLIP(e);
     int v;
-    if (t->lo == 1)
-        v = t->x3c;
+    if (t->type == 1)
+        v = t->weapon_bone;
     else
         v = 0x3c;
     if (v == 0x3c)
@@ -199,7 +186,7 @@ static inline void weaponPoints(Character *e, V4 *pts) {
         WeaponVolume_world_points(&e->weapon_kind, v, pts, bonem(e->anim.skeleton, e, D_80351b98[v]));
 }
 
-extern "C" u8 CharacterFire_Start(S *s, int mode, Character *o, void *at, bool b0, bool b1, f32 t) {
+extern "C" u8 CharacterFire_Start(Fire *s, int mode, Character *o, void *at, bool b0, bool b1, f32 t) {
     LS *tb;
     int n;
     int cnt;
@@ -210,29 +197,29 @@ extern "C" u8 CharacterFire_Start(S *s, int mode, Character *o, void *at, bool b
     int sub;
     int i;
     s->mode = mode;
-    s->x20c = t;
-    s->owner = o;
-    s->x0 = b0;
-    s->x1 = b1;
-    for (i = 0; i < 0x20; i++) SpriteEffectsManager_ClearHandle(sda_m6a54, &s->h[i]);
+    s->time_left = t;
+    s->u.owner = o;
+    s->on_player = b0;
+    s->is_mode_10 = b1;
+    for (i = 0; i < 0x20; i++) SpriteEffectsManager_ClearHandle(sda_m6a54, &s->handles[i]);
     switch (s->mode) {
     case 7:
     case 9: {
         V4 pts[4];
-        weaponPoints(s->owner, pts);
+        weaponPoints(s->u.owner, pts);
         V4 base = pts[2];
         V4 dir = (pts[0] - base).Normalize();
         f32 step = ((pts[0] - base).Length() - 0.15f) / 8.0f;
         for (u32 u = 0; u < 8; u++) {
             f32 dist = step * (f32)(int)u;
-            s->pt[u] = base + dir * dist;
-            s->h[u] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[u], at);
+            s->point[u] = base + dir * dist;
+            s->handles[u] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->point[u], at);
         }
-        s->x29c = 0.0f;
+        s->phase = 0.0f;
         for (u32 u = 0; u < 8; u++) {
             f32 r = 0.5f * Rng_float(&sda_m6630);
             if (Rng_range(&sda_m6630, 0, 1)) r = -r;
-            s->x2a0[u] = r;
+            s->jitter[u] = r;
         }
         break;
     }
@@ -245,10 +232,10 @@ extern "C" u8 CharacterFire_Start(S *s, int mode, Character *o, void *at, bool b
             r.y = gv.y * cosf(a);
             r.z = 0.0f;
             r.RotY(a);
-            s->pt[u] = xform(&s->owner->anim.bone_matrices[12], r);
-            s->h[u] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[u], at);
+            s->point[u] = xform(&s->u.owner->anim.bone_matrices[12], r);
+            s->handles[u] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->point[u], at);
         }
-        s->x298 = -3.1415927f;
+        s->angle = -3.1415927f;
         break;
     case 10: {
         int j = 0;
@@ -263,9 +250,9 @@ extern "C" u8 CharacterFire_Start(S *s, int mode, Character *o, void *at, bool b
                 int to = l.id(n + 1);
                 const SL &p = l.entry(n);
                 const SL &q = l.entry(n + 1);
-                const M44 *ma = &s->owner->anim.bone_matrices[from];
+                const M44 *ma = &s->u.owner->anim.bone_matrices[from];
                 V4 a = xform(ma, p);
-                const M44 *mb = &s->owner->anim.bone_matrices[to];
+                const M44 *mb = &s->u.owner->anim.bone_matrices[to];
                 V4 b = xform(mb, q);
                 V4 d = (b - a) / (f32)nn;
                 cnt = nn;
@@ -274,16 +261,16 @@ extern "C" u8 CharacterFire_Start(S *s, int mode, Character *o, void *at, bool b
                     cnt = nn - 1;
                 }
                 for (int c = 0; c < cnt; c++) {
-                    s->pt[np] = a;
+                    s->point[np] = a;
                     a += d;
                     np++;
                 }
             }
         }
         for (i = 0; i < np; i++) {
-            s->h[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[i], at);
-            if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, s->h[i])) {
-                if (i == 0) s->state = 1;
+            s->handles[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->point[i], at);
+            if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, s->handles[i])) {
+                if (i == 0) s->u.state = 1;
                 break;
             }
         }
@@ -303,21 +290,21 @@ extern "C" u8 CharacterFire_Start(S *s, int mode, Character *o, void *at, bool b
         for (int i = 0; i < cnt; i++) {
             if (prev != seg) {
                 if (l->id(seg + 1) == -1) {
-                    c = pos(boneMtx(s->owner, &l->entry(seg)));
+                    c = pos(boneMtx(s->u.owner, &l->entry(seg)));
                     l = tb->lists[++li];
                     seg = 0;
-                    s->pt[i] = c;
-                    s->h[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[i], at);
+                    s->point[i] = c;
+                    s->handles[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->point[i], at);
                     continue;
                 }
-                Character *e = s->owner;
+                Character *e = s->u.owner;
                 c = pos(boneMtx(e, &l->entry(seg)));
                 f32 steps = (f32)n;
                 d = (pos(boneMtx(e, &l->entry(seg + 1))) - c) / steps;
                 prev = seg;
             }
-            s->pt[i] = c;
-            s->h[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->pt[i], at);
+            s->point[i] = c;
+            s->handles[i] = SpriteEffectsManager_StartCharacterFire(sda_m6a54, s->mode, &s->point[i], at);
             if (++sub >= n) {
                 sub = 0;
                 seg++;
@@ -328,8 +315,8 @@ extern "C" u8 CharacterFire_Start(S *s, int mode, Character *o, void *at, bool b
         break;
     }
     }
-    s->n = 0;
-    while (s->n < 0x20 && SpriteEffectsManager_IsValidHandle(sda_m6a54, s->h[s->n]))
-        s->n++;
-    return s->n != 0;
+    s->handle_count = 0;
+    while (s->handle_count < 0x20 && SpriteEffectsManager_IsValidHandle(sda_m6a54, s->handles[s->handle_count]))
+        s->handle_count++;
+    return s->handle_count != 0;
 }

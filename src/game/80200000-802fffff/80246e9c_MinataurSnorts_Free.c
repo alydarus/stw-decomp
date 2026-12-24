@@ -23,12 +23,11 @@ void __destroy_new_array(void *, void (*)(void));
 void MinataurSnortEntry_dtor(void);
 void MinataurSnorts_Free(List *list) {
     Entry *e;
-    int zero = 0;
     int i;
-    for (i = zero; i < list->count; i++) {
+    for (i = 0; i < list->count; i++) {
         e = list->active[i];
         SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->effect);
-        e->character = (void *)zero;
+        e->character = 0;
     }
     list->count = 0;
     if (list->items != 0) {

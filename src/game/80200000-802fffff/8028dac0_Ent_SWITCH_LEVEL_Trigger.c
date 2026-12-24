@@ -5,11 +5,11 @@
 
 typedef struct Entity_8033FF08 {
     u8 p0[0x14];
-    int x14;
+    int level;
 } Entity_8033FF08;
 extern char D_8038D3C8[];
 void GameState_SwitchLevel(void *, int);
 
 void Ent_SWITCH_LEVEL_Trigger(Entity_8033FF08 *e) {
-    GameState_SwitchLevel(D_8038D3C8, e->x14);
+    GameState_SwitchLevel(D_8038D3C8, e->level);
 }

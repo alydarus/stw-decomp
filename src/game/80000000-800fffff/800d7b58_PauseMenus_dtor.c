@@ -95,7 +95,7 @@ InGameMenu *PauseMenus_dtor(InGameMenu *menu, short free_it) {
         DeleteMenu(menu->options_menu);
         DeleteMenu(menu->commands_menu);
         DeletePositionMenu(menu->position_menu);
-        DeleteMenu(menu->x1c);
+        DeleteMenu(menu->empty_menu);
         for (i = 0; i < menu->sprite_count; i++) SpriteManager_Free(D_8038b774, menu->sprites[i].x4);
         Free__9PageArrayFv(&menu->sprites);
         if (&menu->sprites != 0) Free__9PageArrayFv(&menu->sprites);

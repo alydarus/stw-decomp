@@ -1,29 +1,38 @@
 /* Ent_ANIMATION_Save @ 80227fb0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-/* bodyIndex: rigid body in the table 8038d280 (created by 80227b1c); 800d9018 gives its state as a number. */
-#include "match/ctx.h"
+#include "match/rigid_body.h"
+#include "include/shared/entity.h"
+/* fields as 80227b1c uses them */
+typedef struct AnimationSetup {
+    V4 pos;
+    f32 yaw;                /* 0x10 */
+    s32 model;              /* 0x14 */
+    const char *clip;
+    u8 back_and_forth;      /* 0x1c the body gets mode 1, else 4: it stays at the end */
+    u8 placed;              /* 0x1d the body stands at pos and yaw */
+    u32 parent_id;          /* 0x20 number of the entity it moves */
+} AnimationSetup;
 typedef struct Ent_ANIMATION {
-    char p0[0x38];
-    u32 target;    /* id of an entity, 0 for none */
-    s32 bodyIndex;
+    Entity entity;
+    const void *listener_vtbl;
+    AnimationSetup setup;   /* 0x18 */
+    s32 body;               /* 0x3c index into the RigidBodies */
 } Ent_ANIMATION;
-typedef struct RigidBody { char p0[0xa4]; } RigidBody;    /* 800d92b8 */
-extern char D_8035B330[];
-extern RigidBody *D_8038D280[];
-u8 fn_80066434(void *);
-void *EntityManager_get_entity_mapped(void *, int);
-u8 fn_800d9018(RigidBody *);
+extern char D_8035B330[];    /* entity manager */
+extern RigidBodies D_8038D280;
+u8 fn_80066434(Entity *);
+Entity *EntityManager_get_entity_mapped(void *, u32);
+s8 fn_800d9018(RigidBody *);
 
-char *Ent_ANIMATION_Save(Ent_ANIMATION *self, char *out, s32 *room) {
-    s8 enabled;
-    u32 target;
+u8 *Ent_ANIMATION_Save(Ent_ANIMATION *self, u8 *to, s32 *room) {
+    s8 parent_on = 0;
+    u32 parent_id;
 
-    enabled = 0;
     *room -= 2;
-    target = self->target;
-    if (target != 0 && fn_80066434(EntityManager_get_entity_mapped(D_8035B330, target)) != 0) {
-        enabled = 1;
+    parent_id = self->setup.parent_id;
+    if (parent_id != 0 && fn_80066434(EntityManager_get_entity_mapped(D_8035B330, parent_id)) != 0) {
+        parent_on = 1;
     }
-    out[0] = enabled;
-    out[1] = fn_800d9018(&D_8038D280[0][self->bodyIndex]);
-    return out + 2;
+    to[0] = parent_on;
+    to[1] = fn_800d9018(&D_8038D280.bodies[self->body]);
+    return to + 2;
 }

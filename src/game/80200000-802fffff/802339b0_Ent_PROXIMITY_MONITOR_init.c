@@ -1,28 +1,30 @@
 /* Ent_PROXIMITY_MONITOR_init @ 802339b0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-typedef struct S802339b0 {
-    char p0[0x20];
-    f32 x20;
-    f32 x24;
-    s32 x28;
-    s32 x2c;
-    s32 x30;
-    s32 x34;
-    f32 x38;
-} S802339b0;
-void Ent_PROXIMITY_MONITOR_init(S802339b0 *arg0, s32 arg1, s32 arg2, f32 farg0, f32 farg1, s32 arg3, s32 arg4) {
-    f32 temp_f1;
-    f32 temp_f2;
+#include "include/shared/entity.h"
+/* the class of 80233a48 (Think): near_sq and far_sq are the squares of the distance minus and plus its margin; the first target is triggered when
+   the two entities come nearer than the one, the second when they part further than the other */
+typedef struct Ent_PROXIMITY_MONITOR {
+    Entity entity;
+    struct Ent_PROXIMITY_MONITOR *prev, *next;
+    u8 active;                  /* 0x1c on the update list */
+    char p1d[3];
+    f32 near_sq, far_sq;
+    s32 first_id, second_id;    /* 0x28 numbers of the two entities */
+    s32 near_target, far_target;    /* 0x30 numbers of the entities it triggers */
+    f32 last_sq;                /* 0x38 -1 before the first look */
+} Ent_PROXIMITY_MONITOR;
+void Ent_PROXIMITY_MONITOR_init(Ent_PROXIMITY_MONITOR *self, s32 first_id, s32 second_id, f32 distance, f32 margin, s32 near_target, s32 far_target) {
+    f32 near;
+    f32 far;
 
-    arg0->x20 = (f32) (farg0 - farg1);
-    temp_f2 = arg0->x20;
-    arg0->x20 = (f32) (temp_f2 * temp_f2);
-    arg0->x24 = (f32) (farg0 + farg1);
-    temp_f1 = arg0->x24;
-    arg0->x24 = (f32) (temp_f1 * temp_f1);
-    arg0->x28 = arg1;
-    arg0->x2c = arg2;
-    arg0->x30 = arg3;
-    arg0->x34 = arg4;
-    arg0->x38 = (f32) (-1.0f);
+    self->near_sq = distance - margin;
+    near = self->near_sq;
+    self->near_sq = near * near;
+    self->far_sq = distance + margin;
+    far = self->far_sq;
+    self->far_sq = far * far;
+    self->first_id = first_id;
+    self->second_id = second_id;
+    self->near_target = near_target;
+    self->far_target = far_target;
+    self->last_sq = -1.0f;
 }

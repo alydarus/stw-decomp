@@ -1,6 +1,7 @@
 /* 802731e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MorphTargets_Load */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/uintptr.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -67,8 +68,8 @@ static inline char *cpy(char *d, const char *s) {
     return d - 1;
 }
 static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->x10 = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
-struct H { char *x0; char *x4; char *x8; char *xc; char p10[3]; u8 x13; };
-struct O { H *x0; int x4; u32 x8; };
+struct H { char *offsets; char *positions; char *coords; char *list; char p10[3]; u8 target_count; };    /* 802733ec draws it */
+struct O { H *model; int x4; u32 target_count; };
 extern "C" void MorphTargets_Load(O *o, const char *name) {
     Str tmp;
     int fb[8];
@@ -81,11 +82,11 @@ extern "C" void MorphTargets_Load(O *o, const char *name) {
     __dt__10UNI_STRINGFv(&tmp, -1);
     h = (H *)Memory_Alloc(((F *)fb)->x10 - (int)((F *)fb)->xc, D_8033f620, "gc_morph_targets.cpp", 0x57, 0x20);
     ((F *)fb)->Read(h, ((F *)fb)->x10 - (int)((F *)fb)->xc);
-    h->x0 += (u32)h;
-    h->x4 += (u32)h;
-    h->x8 += (u32)h;
-    h->xc += (u32)h;
-    o->x0 = h;
-    o->x8 = o->x0->x13;
+    h->offsets += (uintptr)h;
+    h->positions += (uintptr)h;
+    h->coords += (uintptr)h;
+    h->list += (uintptr)h;
+    o->model = h;
+    o->target_count = o->model->target_count;
     __dt__10PackedFileFv((F *)fb, -1);
 }

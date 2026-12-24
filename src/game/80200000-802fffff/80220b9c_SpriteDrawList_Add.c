@@ -1,6 +1,6 @@
 /* 80220b9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteDrawList_Add */
 #include "match/ctx.h"
-typedef struct O { char p[0x190]; unsigned x190; } O;
+typedef struct O { char p[0x190]; unsigned texture; } O;
 O *lbl_803e05c0[1000]; unsigned lbl_803e1560[1000]; unsigned lbl_803e2500[80];
 void dummy_order(void) { lbl_803e05c0[0] = 0; lbl_803e1560[0] = 0; lbl_803e2500[0] = 0; }
 extern char D_803080d0[];
@@ -15,11 +15,11 @@ void SpriteDrawList_Add(O *o)
         Debug_Printf(D_803080d0 + 0x172);
         return;
     }
-    if (lbl_803e2500[o->x190] == 0xffffffffu) {
-        lbl_803e2500[o->x190] = n;
+    if (lbl_803e2500[o->texture] == 0xffffffffu) {
+        lbl_803e2500[o->texture] = n;
     } else {
         unsigned *b = lbl_803e1560;
-        for (k = lbl_803e2500[o->x190]; (j = b[k]) != 0xffffffffu; k = j) ;
+        for (k = lbl_803e2500[o->texture]; (j = b[k]) != 0xffffffffu; k = j) ;
         b[k] = n;
     }
     lbl_803e1560[n] = 0xffffffffu;

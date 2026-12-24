@@ -32,15 +32,15 @@ struct Matrix {
 };
 struct O {
     char p0[0x44];
-    V3 x44;
+    V3 pos;
     char p50[0x14];
-    int x64;
-    char *x68;
+    int model;
+    char *clip;
     char p6c[0x14];
-    int x80;
-    u8 x84;
+    int body;
+    u8 has_body;
     char p85[3];
-    Matrix x88;
+    Matrix matrix;
 };
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80309048
    (a pointer table that survived: 0x80325728) */
@@ -57,11 +57,11 @@ extern "C" char D_8038d280[];
 extern "C" int strcmp(const char *, const char *);
 extern "C" int RigidBodies_Create(char *, u8, char *, int, void *, void *, Matrix *);
 extern "C" void Ent_FLAMMABLE_AREA_CreateBody(O *o) {
-    if (strcmp(o->x68, "") != 0) {
+    if (strcmp(o->clip, "") != 0) {
         static Matrix identity(1.0f);
-        o->x88 = identity;
-        o->x88.Translate(&o->x44);
-        o->x80 = RigidBodies_Create(D_8038d280, o->x64, o->x68, 4, 0, 0, &o->x88);
-        o->x84 = 1;
+        o->matrix = identity;
+        o->matrix.Translate(&o->pos);
+        o->body = RigidBodies_Create(D_8038d280, o->model, o->clip, 4, 0, 0, &o->matrix);
+        o->has_body = 1;
     }
 }

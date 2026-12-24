@@ -97,7 +97,7 @@ struct Lever : UpdateListEntity {
     int once;           /* 1: can only be used once */
     char p64[0x78 - 0x64];
     int body;
-    u8 x7c, busy;
+    u8 pulled, busy;
     u32 uses;
     int body2;
     u8 on;
@@ -107,6 +107,6 @@ struct Lever : UpdateListEntity {
 /* called through the thunk 0x80231600 (r3 - 0x20): a virtual function of the base class at +0x20, left out above */
 extern "C" void OnActionAborted__9Ent_LEVERFv(Lever *l) {
     D_8038d280.body[l->body].Finish();
-    l->x7c = 0;
+    l->pulled = 0;
     l->busy = 0;
 }

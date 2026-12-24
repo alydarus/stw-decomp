@@ -29,7 +29,7 @@ SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, Ch
     s->manager = manager;
     s->navigator = navigator;
     s->x54 = 0xd3;
-    s->x58 = 0;
+    s->pathfind_forced = 0;
     s->look_target = 0;
     s->direction = 0;
     s->flags65.b0 = 0;

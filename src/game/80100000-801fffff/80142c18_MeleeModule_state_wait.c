@@ -16,7 +16,7 @@ s32 fn_80142c18(MeleeModule *m) {
         MeleeModule_set_state(m, 0xB);
         goto done;
     }
-    if (m->attack_timer <= m->x48) {
+    if (m->attack_timer <= m->attack_lead) {
         if (t->state30c.b3 && !m->base.host->health.stats->flags79.b3) {
             go = 0;
         } else {

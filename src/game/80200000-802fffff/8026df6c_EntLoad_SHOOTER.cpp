@@ -71,11 +71,11 @@ struct Record {
     char p0[0xc];
     Vector3 pos;
     char p18[0x38 - 0x18];
-    float x38;
-    int x3c, x40, x44, x48;
+    float interval;
+    int kind, x40, x44, x48;
 };
 extern "C" Placed_80330b7c *fn_8026df6c(void *, Record **record) {
     Record *r = *record;
     Vector4 pos(r->pos);
-    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Placed_80330b7c(pos, r->x40, r->x44, r->x48, r->x38, r->x3c);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Placed_80330b7c(pos, r->x40, r->x44, r->x48, r->interval, r->kind);
 }

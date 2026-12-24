@@ -18,9 +18,9 @@ struct O_80229938 {
     u8 pad0[0x24];
     V4 pos;
     u8 pad34[0x94 - 0x34];
-    s32 x94;
+    s32 sparks;
     u8 pad98[0xb0 - 0x98];
-    int xb0;
+    int kind;
 };
 
 extern "C" {
@@ -37,6 +37,6 @@ static inline s32 call_8021d4f4(const V4 &p, int n, int b)
 extern "C" void Ent_CHEST_OnAdded(O_80229938 *o)
 {
     if (Ent_CHEST_IsTrapped(o)) {
-        o->x94 = call_8021d4f4(o->pos + V4(0.0f, 1.0f, 0.0f), 0xc, -1);
+        o->sparks = call_8021d4f4(o->pos + V4(0.0f, 1.0f, 0.0f), 0xc, -1);
     }
 }

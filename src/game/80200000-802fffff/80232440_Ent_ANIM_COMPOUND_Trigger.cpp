@@ -4,6 +4,7 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
+#define SHARED_OWN_V4
 struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
 struct Obj {
     virtual void v0();
@@ -81,55 +82,52 @@ struct Obj {
     virtual void v72();
     virtual void f12c();
 };
-struct M { char p[0xc]; float xc; char p2[0xc]; float x1c; char p3[0xc]; float x2c; };
-struct S {
-    char p0[8]; Obj *x8; u8 xc; char pd[7]; M *x14; char p18[0x3c]; u8 x54; u8 x55; char p56[0xe];
-    float x64; char p68[0xc]; float x74; char p78[0xc]; float x84; char p88[0x10]; u8 x98; char p99[0xb];
-};
+#include "match/rigid_body.h"
+/* Ent_ANIM_COMPOUND of match/ent_anim_compound.h with its virtual functions */
 struct T : Obj {
-    char p4[0x14]; char x18[0x4c]; u8 x64; char p65[3]; int x68; u8 x6c; char p6d[3]; int x70;
-    char p74[0x24]; u8 x98; char p99[0x13]; Obj *xac;
+    char p4[0x14]; char pos[0x4c]; u8 has_forward; char p65[3]; int forward_body; u8 has_back; char p6d[3]; int back_body;
+    char p74[0x24]; u8 state; char p99[0x13]; Obj *sound;
 };
-extern "C" S *D_8038d280[];
-extern "C" void RigidBody_Reset(S *);
+extern "C" RigidBodies D_8038d280;
+extern "C" void RigidBody_Reset(RigidBody *);
 extern "C" void fn_8015f5b0(void *);
 extern "C" void Ent_ANIM_COMPOUND_UpdateParts(T *);
 extern "C" void Ent_ANIM_COMPOUND_UpdateCollision(T *);
 static inline void go(int idx) {
     float w;
-    S *s = D_8038d280[0] + idx;
+    RigidBody *s = &D_8038d280.bodies[idx];
     RigidBody_Reset(s);
-    s->x54 = 1;
-    s->x55 = 1;
-    fn_8015f5b0(&s->x8);
-    s->xc = 1;
-    if (s->x8) {
+    s->visible = 1;
+    s->playing = 1;
+    fn_8015f5b0(&s->sound);
+    s->sound_wanted = 1;
+    if (s->sound) {
         V4 v;
-        if (s->x98 == 0) {
-            M *m = s->x14;
-            v = V4(m->xc, m->x1c, m->x2c, w);
+        if (s->has_matrix == 0) {
+            M44 *m = s->matrices;
+            v = V4(m->m[0][3], m->m[1][3], m->m[2][3], w);
         } else {
-            v = V4(s->x64, s->x74, s->x84, w);
+            v = V4(s->matrix.m[0][3], s->matrix.m[1][3], s->matrix.m[2][3], w);
         }
-        s->x8->f14(&v, 0);
+        ((Obj *)s->sound)->f14(&v, 0);
     }
 }
 extern "C" void Ent_ANIM_COMPOUND_Trigger(T *t) {
-    switch (t->x98) {
+    switch (t->state) {
     case 0:
-        t->x98++;
-        if (t->x64) {
-            go(t->x68);
+        t->state++;
+        if (t->has_forward) {
+            go(t->forward_body);
         } else {
-            fn_8015f5b0(&t->xac);
-            if (t->xac) t->xac->f14((V4 *)t->x18, 0);
+            fn_8015f5b0(&t->sound);
+            if (t->sound) t->sound->f14((V4 *)t->pos, 0);
             t->f12c();
         }
         break;
     case 2:
-        t->x98++;
-        if (t->x6c) {
-            go(t->x70);
+        t->state++;
+        if (t->has_back) {
+            go(t->back_body);
         } else {
             t->f12c();
         }

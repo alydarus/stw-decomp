@@ -38,9 +38,9 @@ static const char *const pre_8030daf8[] = {
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct UpdateListEntity : EntityInterface {
-    char pad14[8];
+    int m14, m18;
     unsigned char m1c;
-    UpdateListEntity() { m1c = 0; *(int *)((char *)this + 0x18) = 0; *(int *)((char *)this + 0x14) = 0; }
+    UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
     virtual ~UpdateListEntity();
 };
 struct L2_80331e68 : UpdateListEntity {
@@ -58,12 +58,17 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Ent_RADAR_PULSE_init(void *, char *, char *);
-extern "C" L2_80331e68 *fn_8026e0c0(char *self, char **argp) {
+extern "C" void Ent_RADAR_PULSE_init(void *, u32 *, float *);
+struct Record {
+    char p0[0x38];
+    float times[26];
+    u32 targets[26];
+};
+extern "C" L2_80331e68 *fn_8026e0c0(char *self, Record **argp) {
 
     void *p = operator new(60, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L2_80331e68 *o = new (p) L2_80331e68;
-    char *s = *argp;
-    Ent_RADAR_PULSE_init(o, s + 0xa0, s + 0x38);
+    Record *s = *argp;
+    Ent_RADAR_PULSE_init(o, s->targets, s->times);
     return o;
 }

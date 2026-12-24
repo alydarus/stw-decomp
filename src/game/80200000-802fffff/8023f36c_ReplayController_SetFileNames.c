@@ -8,5 +8,5 @@ extern char *strcat(char *, const char *);
 void ReplayController_SetFileNames(O *o, const char *s) {
     strcpy(o->a, s);
     strcpy(o->b, s);
-    strcat(o->b + strlen(o->b), D_8030af08 + 0x3d4);
+    strcat(o->b + strlen(o->b), &D_8030af08[0x3d4]);
 }

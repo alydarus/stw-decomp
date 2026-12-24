@@ -21,7 +21,7 @@ struct S {
     E *ents;
     E **arr;
     u8 pad10[0xc];
-    u8 x1c[4];
+    u8 pages[4];
 };
 extern "C" void PageTable_RemoveUse(void *, Em *);
 static inline void release(E *e, void *pool)
@@ -50,6 +50,6 @@ static inline void remove(S *p, int idx)
 extern "C" void PriestessSteamPool_Stop(S *p, int idx);
 void PriestessSteamPool_Stop(S *p, int idx)
 {
-    release(&p->ents[idx], p->x1c);
+    release(&p->ents[idx], p->pages);
     remove(p, idx);
 }

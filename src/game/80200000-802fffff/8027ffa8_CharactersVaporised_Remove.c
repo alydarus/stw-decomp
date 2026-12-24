@@ -1,7 +1,7 @@
 /* 8027ffa8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CharactersVaporised_Remove */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x204]; int x204; char p208[0x218 - 0x208]; int handles[32];    /* released while valid: 80194268 tests, 80193e28 releases */ char rest[0x2a0 - 0x298]; } E;
+typedef struct { char p[0x204]; int state; char p208[0x218 - 0x208]; int handles[32];    /* released while valid: 80194268 tests, 80193e28 releases */ char rest[0x2a0 - 0x298]; } E;
 typedef struct { int x0; int x4; E *x8; E **xc; } O;
 extern void *sda_m6a54;
 extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
@@ -16,7 +16,7 @@ static inline void rel(O *o, int idx, int z) {
         if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *p)) break;
         SpriteEffectsManager_RemoveEffect(sda_m6a54, p);
     }
-    e->x204 = 3;
+    e->state = 3;
 }
 void CharactersVaporised_Remove(O *o, int *h) {
     int i;

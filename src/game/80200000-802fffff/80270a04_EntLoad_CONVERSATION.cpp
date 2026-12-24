@@ -41,15 +41,15 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 typedef struct S80270a04 {
     char p0[0x38];
-    int  x38;
-    int  x3c;
+    int  first;
+    int  last;
 } S80270a04;
 extern "C" Ent_CONVERSATION *EntLoad_CONVERSATION(char *self, S80270a04 **argp) {
     S80270a04 *s = *argp;
     Ent_CONVERSATION *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CONVERSATION;
     V v;
-    v.a = s->x38;
-    v.b = s->x3c;
+    v.a = s->first;
+    v.b = s->last;
     Ent_CONVERSATION_init(o, &v);
     return o;
 }

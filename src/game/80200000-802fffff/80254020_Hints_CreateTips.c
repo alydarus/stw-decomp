@@ -1,9 +1,6 @@
 /* 80254020 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Hints_CreateTips */
-#include "match/ctx.h"
-typedef struct T { void *vt; } T;
-typedef struct O { char p[0xc8]; T **xc8; unsigned xcc; } O;
-typedef struct B { char p[0x40]; int x40; int x44; int x48; int x4c; char p50[8]; int x58; } B;
-extern B D_80449338;
+#include "match/hints.h"
+extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
 extern char D_8033d8f0[];
 extern char D_8033d920[];
 extern char D_8033d940[];
@@ -74,27 +71,27 @@ void strpad_fn(void) {
     sink("/"); /* 0x1c0 */
     sink("_MM_end_of_tutorial_shrine_camera"); /* 0x1c2 */
 }
-static inline void push(O *o, T *p) {
-    T **s = o->xc8 + o->xcc++;
+static inline void push(Hints *o, Tip *p) {
+    Tip **s = o->tips + o->tip_count++;
     if (s) *s = p;
 }
-static inline void add4(O *o, int a, int b, int c, int d, char *vt) {
-    T *p = (T *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+static inline void add4(Hints *o, int a, int b, int c, int d, char *vt) {
+    Tip *p = (Tip *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
         __ct__10X_8033d900Fiiii(p, a, b, c, d);
-        p->vt = vt;
+        p->vtbl = vt;
     }
     push(o, p);
 }
-static inline void add3(O *o, int a, int b, int c, char *vt) {
-    T *p = (T *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+static inline void add3(Hints *o, int a, int b, int c, char *vt) {
+    Tip *p = (Tip *)Memory_Alloc(0x20, D_8033d8f0, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) {
         __ct__10O_8033d900Fiii(p, a, b, c);
-        p->vt = vt;
+        p->vtbl = vt;
     }
     push(o, p);
 }
-void Hints_CreateTips(O *o, unsigned n) {
+void Hints_CreateTips(Hints *o, unsigned n) {
     if (n == 50) n = 1;
     if (n == 1) {
         add4(o, 0, 0x89, 0xad, 0x106, D_8033dd20);
@@ -142,10 +139,10 @@ void Hints_CreateTips(O *o, unsigned n) {
         add3(o, 0x25, 0xab, 0xd0, D_8033d920);
     }
     if (n < 3) {
-        D_80449338.x40 = 0;
-        D_80449338.x44 = 0;
-        D_80449338.x58 = 0;
-        D_80449338.x48 = 0;
-        D_80449338.x4c = 0;
+        D_80449338[16] = 0;
+        D_80449338[17] = 0;
+        D_80449338[22] = 0;
+        D_80449338[18] = 0;
+        D_80449338[19] = 0;
     }
 }

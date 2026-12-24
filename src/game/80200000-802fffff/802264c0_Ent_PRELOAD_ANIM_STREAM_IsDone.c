@@ -1,13 +1,21 @@
 /* Ent_PRELOAD_ANIM_STREAM_IsDone @ 802264c0  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
-u32 strlen(u32);
-int Ent_PRELOAD_ANIM_STREAM_IsDone(int *p) {
+u32 strlen(const char *);
+/* layout from 80226548, 802265b4 and 8022643c, which sets state 2 when a file is done */
+typedef struct {
+    char p0[0x14];
+    const char *path[4];
+    u8 bufferIndex[4];
+    char p28[4];
+    int state[4];
+} Ent_PRELOAD_ANIM_STREAM;
+int Ent_PRELOAD_ANIM_STREAM_IsDone(Ent_PRELOAD_ANIM_STREAM *p) {
     int n = 0; int m = 0; u8 i;
     for (i = 0; i < 4; i++) {
-        if ((u32)p[i + 5] != 0) {
-            if (strlen(p[i + 5]) != 0) {
+        if (p->path[i] != 0) {
+            if (strlen(p->path[i]) != 0) {
                 n++;
-                if (p[i + 11] == 2) m++;
+                if (p->state[i] == 2) m++;
             }
         }
     }

@@ -23,7 +23,7 @@ typedef struct S {
     float xc;
     char p10[8];
     V3 vel;
-    float x24;
+    float growth;
     u8 life, lifeTime, fadeIn, alpha;
     u16 sizeFirst, sizeLast;
     float gravity;
@@ -68,7 +68,7 @@ extern "C" int VaporisedParticle_Update(S *s, u8 en, char *list, float dt) {
                 int ww;
                 if (left <= s->xc) {
                     float t = 1.0f - s->life / (s->lifeTime * s->xc);
-                    int w1 = rnd(sz * (t * s->x24 + 1.0f));
+                    int w1 = rnd(sz * (t * s->growth + 1.0f));
                     int w2 = rnd(sz * left);
                     ww = w1 | (w2 << 16);
                 } else {

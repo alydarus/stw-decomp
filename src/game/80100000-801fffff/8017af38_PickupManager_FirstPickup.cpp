@@ -8,11 +8,10 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Ent { char p0[0xb2]; u8 attracted; char pb3[0x13c - 0xb3]; };
-struct O { char p0[0x20]; Ent **placed; u32 placed_count; Ent *dynamic; u32 dynamic_count; };
-extern "C" u8 fn_80066434(Ent *);
-extern "C" u8 PickupManager_IsSlotFree(O *, u16);
-extern "C" u32 PickupManager_FirstPickup(O *o) {
+#include "match/pickup.h"
+extern "C" u8 fn_80066434(Pickup *);
+extern "C" u8 PickupManager_IsSlotFree(PickupManager *, u16);
+extern "C" u32 PickupManager_FirstPickup(PickupManager *o) {
     for (u16 i = 0; i < o->placed_count; i++) {
         if (o->placed[i] && fn_80066434(o->placed[i]) && !o->placed[i]->attracted) return i | 0x10000;
     }

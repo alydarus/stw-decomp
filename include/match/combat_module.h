@@ -21,8 +21,7 @@
  * Idle (801319f0): beaten_target / _uid +0x44: target that was found dead (801327b0), answered with ANIM_FIGHT_INTERVAL_1..4 in state 3,
  *   while state 2 plays ANIM_FIGHT_TAUNT_1..3 at the target (801334f0); state +0x4c, timer +0x50 from TAUNT_INTERVAL (80131e6c);
  *   taunt_activity +0x54: activity id the taunt started (801334f0, compared by 80133144); order +0x58: id of message 0x100000 (801327b0)
- * Positional (8013ec84): state +0x44 (8013ee14), order +0x4c: id of message 0x100000, melee_time +0x54, think_timer +0x58,
- *   flank_timer +0x5c (8013f990, 8013f270, 80140b84)
+ * Positional (8013ec84): PositionalModule below
  * Tactical: tactical_module.h; from +0x84 on its subclasses:
  *   assassin (801391b4): forward_travel / back_travel: way of the leap or roll animations (80139788), delay / max_delay (80139e10),
  *     dodge_dir +0x96: 0 forward, 1 / 2 sideways, 3 back (80139788); the boss base 8013c7f8 (Crassus 801e0018, Power 801e3cec) adds goal +0xb0 and goal_pos +0x98: the
@@ -55,6 +54,24 @@ typedef struct CombatModule {
     AIChar *target;             /* 0x3c compared with and set to a character (80140970, 80142c18) */
     s32 x40;
 } CombatModule;
+
+/* PositionalModule (constructor 8013ec84, 0x68 bytes): walks round the target, asks for a place in the melee and flanks */
+typedef struct PositionalModule {
+    CombatModule base;
+    s32 state;                  /* 0x44 8013ee14 */
+    AIBits flags48;
+    AIBits flags49;
+    u8 x4a[2];
+    s32 order;                  /* 0x4c id of message 0x100000 (8013f990) */
+    u8 sent_flanking;           /* 0x50 flanking type of the last message 0x10 (80140b84) */
+    u8 flanking;                /* 0x51 and the one wanted */
+    u8 x52[2];
+    f32 melee_time;             /* 0x54 */
+    f32 think_timer;            /* 0x58 8013f270 */
+    f32 flank_timer;            /* 0x5c 80140b84 */
+    f32 x60;
+    f32 x64;
+} PositionalModule;
 
 /* the Shooting part (__dt__8ShootingFv 8012bdcc): the character shot at, whose byte +0x355 counts its shooters.
  * shotParam / useShotParam / timer as in 8012cb54: a given aim error instead of the computed one, and the time that must run out

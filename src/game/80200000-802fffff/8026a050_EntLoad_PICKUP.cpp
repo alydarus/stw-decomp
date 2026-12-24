@@ -37,9 +37,9 @@ static const char *const pre_8030daf8[] = {
 typedef unsigned char u8;
 struct V3 { float x, y, z; };
 struct V4 { float x, y, z, w; };
-struct S { char p[0xc]; V3 pos; char q[0x1c - 0x18]; int x1c; char r[0x28 - 0x20]; int x28; char t[0x38 - 0x2c]; int x38; };
-struct A { S *s; char p[0x44]; int x48; };
-struct Desc { int x8; V4 p; float a, b, c; int pad; int x2c; bool x30; int x34; int x38; u8 x3c; u8 x3d; };
+struct S { char p[0xc]; V3 pos; char q[0x1c - 0x18]; int enabled; char r[0x28 - 0x20]; int target; char t[0x38 - 0x2c]; int kind; };
+struct A { S *s; char p[0x44]; int pickups; };
+struct Desc { int kind; V4 p; float a, b, c; int pad; int x2c; bool x30; int x34; int x38; u8 x3c; u8 x3d; };
 struct Pickup { Pickup(); void init(Desc *); char p[0x13c]; };
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
@@ -48,20 +48,20 @@ extern u8 sda_m6ffc;
 extern float sda2_m2f28;
 extern "C" u8 fn_80177ee4(int);
 extern "C" Pickup *EntLoad_PICKUP(void *u, A *a) {
-    a->x48++;
+    a->pickups++;
     S *s = a->s;
     Desc d;
     d.a = 0.0f;
     d.b = 0.0f;
     d.c = 0.0f;
-    d.x8 = s->x38;
-    if (fn_80177ee4(s->x38)) sda_m6ffc++;
+    d.kind = s->kind;
+    if (fn_80177ee4(s->kind)) sda_m6ffc++;
     V4 t;
     t.x = s->pos.x; t.y = s->pos.y; t.z = s->pos.z;
     d.p.x = t.x; d.p.y = t.y; d.p.z = t.z; d.p.w = t.w;
     d.x2c = 0;
-    d.x34 = s->x28;
-    d.x30 = s->x1c;
+    d.x34 = s->target;
+    d.x30 = s->enabled;
     d.x38 = 0;
     d.x3c = 1;
     d.x3d = 0;

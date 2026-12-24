@@ -5,11 +5,11 @@ typedef struct { f32 x, y, z, w; } V4;
 typedef struct { char p0[0x98]; S90 block; } Camera;
 void Spring_SetLevel(S90 *, s32);
 void LeashEye_StartSpring(Camera *camera, const V4 *pos) {
-    camera->block.x0 = 1;
-    camera->block.x1 = 0;
-    camera->block.x4[0] = pos->x;
-    camera->block.x4[1] = pos->y;
-    camera->block.x4[2] = pos->z;
-    camera->block.x4[3] = pos->w;
+    camera->block.initialised = 1;
+    camera->block.last_moved = 0;
+    camera->block.prev_target[0] = pos->x;
+    camera->block.prev_target[1] = pos->y;
+    camera->block.prev_target[2] = pos->z;
+    camera->block.prev_target[3] = pos->w;
     Spring_SetLevel(&camera->block, 2);
 }

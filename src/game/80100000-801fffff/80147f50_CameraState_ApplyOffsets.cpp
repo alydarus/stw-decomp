@@ -4,12 +4,10 @@
 
 #include "match/ctx.h"
 typedef unsigned char u8;
-struct V4 { float x, y, z, w; };
-struct A;
-struct O { int mode; char p4[0x60 - 4]; A *probe; char p64[0x88 - 0x64]; V4 target_offset; V4 eye_offset; };
+#include "match/camera_state.h"
 extern "C" const float sda2_m5e10;
 extern "C" const float sda2_m5e0c;
-extern "C" V4 CameraProbe_MoveOneUnit(A *, V4 *, V4 *, u8);
+extern "C" V4 CameraProbe_MoveOneUnit(FollowProbe *, V4 *, V4 *, u8);
 static inline bool isZero(const V4 *v) {
     float lo, hi;
     if (v->x < (lo = sda2_m5e10) || v->x > (hi = sda2_m5e0c)) return false;
@@ -22,8 +20,8 @@ static inline void add3(V4 *r, const V4 *d) {
     r->y += d->y;
     r->z += d->z;
 }
-extern "C" void CameraState_ApplyOffsets(const O *o, V4 *pos, V4 *rot);
-void CameraState_ApplyOffsets(const O *o, V4 *pos, V4 *rot) {
+extern "C" void CameraState_ApplyOffsets(const CameraState *o, V4 *pos, V4 *rot);
+void CameraState_ApplyOffsets(const CameraState *o, V4 *pos, V4 *rot) {
     if (o->mode == 5) {
         if (!isZero(&o->eye_offset)) {
             V4 t;

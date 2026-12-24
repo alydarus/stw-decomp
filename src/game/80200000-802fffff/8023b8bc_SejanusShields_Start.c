@@ -1,28 +1,43 @@
 /* SejanusShields_Start @ 8023b8bc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-extern char D_803E3BE4[];
-s32 SejanusShields_Start(char *arg0, char *arg1) {
-    s32 temp_r5;
-    s32 temp_r5_2;
-    char *temp_r4;
-    char *temp_r7;
-
-    temp_r5_2 = M2C_FIELD(arg0, s32 *, 4);
-    if (temp_r5_2 < (s32) M2C_FIELD(arg0, s32 *, 0)) {
-        temp_r7 = (*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5_2 * 4))));
-        M2C_FIELD(temp_r7, char **, 0x87C) = arg1;
-        temp_r4 = M2C_FIELD(temp_r7, char **, 0x87C);
-        M2C_FIELD(temp_r7, f32 *, 0x88C) = (f32) M2C_FIELD(temp_r4, f32 *, 0x14);
-        M2C_FIELD(temp_r7, f32 *, 0x890) = (f32) M2C_FIELD(temp_r4, f32 *, 0x18);
-        M2C_FIELD(temp_r7, f32 *, 0x894) = (f32) M2C_FIELD(temp_r4, f32 *, 0x1C);
-        M2C_FIELD(temp_r7, f32 *, 0x898) = (f32) M2C_FIELD(temp_r4, f32 *, 0x20);
-        M2C_FIELD(temp_r7, f32 *, 0x89C) = (f32) (0.0f);
-        M2C_FIELD(temp_r7, f32 *, 0x8A0) = (f32) (*(f32 *)(D_803E3BE4 + 64));
-        M2C_FIELD(temp_r7, s32 *, 0x8A8) = 0;
-        M2C_FIELD(temp_r7, s32 *, 0x8AC) = 4;
-        temp_r5 = M2C_FIELD(arg0, s32 *, 4);
-        M2C_FIELD(arg0, s32 *, 4) = (s32) (temp_r5 + 1);
-        return M2C_FIELD((*(char **)((M2C_FIELD(arg0, s32 *, 0xC) + (temp_r5 * 4)))), s32 *, 0x878);
+#include "include/shared/character.h"
+/* the pool of 8023bab4 and a shield as 8023b32c draws it */
+typedef struct SejanusShield {
+    char p0[0x870];
+    f32 rise;                   /* 0x870 of its rings (8023af14) */
+    char p874[4];
+    int index;                  /* 0x878 place in the pool */
+    Character *owner;           /* 0x87c */
+    char p880[0xc];
+    V4 centre;                  /* 0x88c */
+    f32 t, dt;                  /* 0x89c */
+    int x8a4;
+    int x8a8;
+    int x8ac;
+} SejanusShield;
+typedef struct SejanusShields {
+    int capacity;
+    int count;
+    SejanusShield *items;
+    SejanusShield **active;
+} SejanusShields;
+extern struct { char p0[0x40]; f32 x40; } D_803E3BE4;    /* settings of the effect */
+int SejanusShields_Start(SejanusShields *pool, Character *owner) {
+    int n = pool->count;
+    if (n < pool->capacity) {
+        SejanusShield *shield = pool->active[n];
+        Character *character;
+        shield->owner = owner;
+        character = shield->owner;
+        shield->centre.x = character->pos.x;
+        shield->centre.y = character->pos.y;
+        shield->centre.z = character->pos.z;
+        shield->centre.w = character->pos.w;
+        shield->t = 0.0f;
+        shield->dt = D_803E3BE4.x40;
+        shield->x8a8 = 0;
+        shield->x8ac = 4;
+        n = pool->count++;
+        return pool->active[n]->index;
     }
     return -1;
 }

@@ -1,21 +1,21 @@
 /* Tip_SweepingAttack_CanShow @ 802515e8  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-extern char D_80448BC0[];
-extern char D_80449338[];
-s32 Tip_RaiseUseCount(void *, u16);
-s32 Tip_SweepingAttack_CanShow(char *arg0) {
-    Tip_RaiseUseCount(arg0, (*(u16 *)(D_80448BC0 + 1878)));
-    if ((u8) M2C_FIELD(arg0, u8 *, 0x1C) != 0) {
+#include "match/hints.h"
+extern Hints D_80448BC0;
+extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
+void Tip_RaiseUseCount(Tip *tip, u32 count);
+s32 Tip_SweepingAttack_CanShow(Tip *tip) {
+    Tip_RaiseUseCount(tip, D_80448BC0.sweeping_attacks);
+    if (tip->shown != 0) {
         return 0;
     }
-    if ((u32) (*(u32 *)(((M2C_FIELD(arg0, s32 *, 0x10) * 4) + ((s32)D_80449338)))) >= 3U) {
+    if (D_80449338[tip->number] >= 3) {
         return 0;
     }
-    if (!(((u8) (*(u8 *)(D_80448BC0 + 1875)) >> 3U) & 1)) {
+    if (!D_80448BC0.flags753.b4) {
         return 0;
     }
-    if ((u16) (*(u16 *)(D_80448BC0 + 1856)) < 0xFU) {
+    if (D_80448BC0.hits_landed < 15) {
         return 0;
     }
-    return ((u8) (*(u8 *)(D_80448BC0 + 242)) >> 4U) & 1;
+    return (D_80448BC0.situation >> 4) & 1;
 }

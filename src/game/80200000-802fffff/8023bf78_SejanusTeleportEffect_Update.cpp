@@ -21,12 +21,12 @@ struct M44 {
         for (int i = 0; i < 4; i++) { r[i] *= x; b[i] *= y; e[i] *= z; }
     }
 };
-struct P { float x0, x4, x8; char pc[0x14 - 0xc]; float x14; char p18[0x24 - 0x18]; GXColor x24; int x28; M44 x2c; };
+struct P { float x0, x4, x8; char pc[0x14 - 0xc]; float time_left; char p18[0x24 - 0x18]; GXColor colour; int x28; M44 matrix; };
 extern float D_803849c8[];
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline int Rnd(float q) { return q >= 0.0f ? (int)(0.5f + q) : (int)(q - 0.5f); }
-static inline void SetCol(P *p, GXColor c) { p->x24 = c; }
+static inline void SetCol(P *p, GXColor c) { p->colour = c; }
 /* 8023bf78: C++ matrix builder (scale, two rotations, translate) */
 extern "C" u8 SejanusTeleportEffect_Update(P *p, int, float dt) {
     GXColor c = { 0x80, 0x80, 0x80, 0x80 };
@@ -38,8 +38,8 @@ extern "C" u8 SejanusTeleportEffect_Update(P *p, int, float dt) {
     float *e;
     a = 3.1415927f + D_803849c8[0];
     w = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
-    p->x14 = p->x14 - dt;
-    s = 10.0f * (p->x14 / 0.5f);
+    p->time_left = p->time_left - dt;
+    s = 10.0f * (p->time_left / 0.5f);
     b = m.m[1];
     e = m.m[2];
     m.scale(s, 4.0f * s, s);
@@ -61,6 +61,6 @@ extern "C" u8 SejanusTeleportEffect_Update(P *p, int, float dt) {
     m.m[1][3] += p->x4;
     m.m[2][3] += p->x8;
     SetCol(p, c);
-    p->x2c = m;
+    p->matrix = m;
     return s > 0.0f;
 }

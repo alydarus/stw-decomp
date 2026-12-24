@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 
 typedef struct Item { u8 b[0x24]; } Item;
-typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 x10[1]; } Sys;
+typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 store[1];    /* SpriteStore */ } Sys;
 void PriestessSteamParticle_dtor(void);
 void Memory_Free(void *);
 void __destroy_new_array(void *, void *);
@@ -19,5 +19,5 @@ void PriestessSteamPool_Free(Sys *s) {
         Memory_Free(s->arr);
         s->arr = NULL;
     }
-    SpriteStore_Free(s->x10);
+    SpriteStore_Free(s->store);
 }

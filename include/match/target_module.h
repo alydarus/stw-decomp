@@ -59,7 +59,7 @@ typedef struct TargetModule {
     s32 named_target_uid;
     AIChar *oldTarget;     /* 0x88 */
     s32 oldTargetId;            /* 0x8c */
-    u32 *candidates;
+    AIChar **candidates;
     u32 candidate_count;
     u32 wantedId;               /* 0x98 */
     u8 wanted_check_count;
@@ -75,7 +75,7 @@ typedef struct TargetModule {
     f32 interest_timer;
     f32 acquire_time;
     u8 targetOctant, directionOctant, ownerOctant, octantDistance;    /* 0xc4 */
-    s8 aim_mode;
+    u8 aim_mode;                /* 0xc8 compared unsigned: cmplwi in 80142bbc, 80142d04 */
     s8 default_aim_mode;
 } TargetModule;
 

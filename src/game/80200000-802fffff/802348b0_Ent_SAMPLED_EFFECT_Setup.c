@@ -8,7 +8,7 @@ typedef struct V3 { float x, y, z; } V3;
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct M { u16 n; char p2[2]; V3 *x4; u16 *x8; u8 xc; } M;
 typedef struct T { int x0; int x4; struct F8 x8; char p9[3]; int xc; } T;
-typedef struct O { char p[0x14]; char *x14; V4 x18; char p28[8]; int x30; T *x34; M *x38; } O;
+typedef struct O { char p[0x14]; char *name; V4 pos; char p28[8]; int handle; T *sound; M *cloud; } O;
 extern char D_8033ca10[];
 extern int sda_m6a94;
 static const char *const pre_[] = {
@@ -63,18 +63,18 @@ void Ent_SAMPLED_EFFECT_Setup(O *o, char *name, V4 *pts, u16 n) {
         mctor(m, pts, n);
         m->xc = 0;
     }
-    o->x38 = m;
+    o->cloud = m;
     {
         V4 t;
-        PointCloud_CentreAndGetOrigin(&t, o->x38, 4, 1);
-        o->x18.x = t.x;
-        o->x18.y = t.y;
-        o->x18.z = t.z;
-        o->x18.w = t.w;
+        PointCloud_CentreAndGetOrigin(&t, o->cloud, 4, 1);
+        o->pos.x = t.x;
+        o->pos.y = t.y;
+        o->pos.z = t.z;
+        o->pos.w = t.w;
     }
-    o->x14 = name;
-    o->x30 = -1;
-    if (stricmp(o->x14, "MAINFIRE_POINTLIST") == 0) {
+    o->name = name;
+    o->handle = -1;
+    if (stricmp(o->name, "MAINFIRE_POINTLIST") == 0) {
         T *t = Memory_Alloc(0x10, D_8033ca10, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (t) {
             t->x0 = 0;
@@ -82,7 +82,7 @@ void Ent_SAMPLED_EFFECT_Setup(O *o, char *name, V4 *pts, u16 n) {
             t->x8.a0 = 0;
             t->xc = 0;
         }
-        o->x34 = t;
-        fn_801806ac(o->x34, SoundTables_Pick(0x3d, 0));
+        o->sound = t;
+        fn_801806ac(o->sound, SoundTables_Pick(0x3d, 0));
     }
 }

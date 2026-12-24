@@ -30,13 +30,13 @@ struct Vector4 {
 };
 struct Setup {
     Vector4 pos;
-    bool x10;
+    bool lit;
 };
 struct Record {
     char p0[0xc];
     Vector3 pos;
     char p18[0x3c - 0x18];
-    int x3c;
+    int lit;
 };
 class Ent_IGNITE_AREA {
 public:
@@ -49,7 +49,7 @@ extern "C" Ent_IGNITE_AREA *fn_8026f790(void *, Record **record) {
     Ent_IGNITE_AREA *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_IGNITE_AREA;
     Setup s;
     s.pos = r->pos;
-    s.x10 = r->x3c == 1;
+    s.lit = r->lit == 1;
     o->SetUp(s);
     return o;
 }

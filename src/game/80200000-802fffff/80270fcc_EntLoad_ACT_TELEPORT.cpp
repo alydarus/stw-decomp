@@ -47,10 +47,10 @@ extern "C" void fn_8002ecd4(void *, const char *, const char *);
 extern "C" void EntityZone_add_entity(void *, void *);
 typedef struct S80270fccb {
     char p0[0x38];
-    int  x38;
+    int  zone;
     char p3c[0x4];
-    char x40[0x18];
-    char x58[0x18];
+    char reaction_codes[0x18];
+    char reaction_params[0x18];
     int  x70;
     int  x74;
     f32  x78;
@@ -65,7 +65,7 @@ extern "C" C_80312278 *EntLoad_ACT_TELEPORT(S80270fcc *self, S80270fccb **argp) 
     o->m54 = a;
     o->m58 = b;
     o->f64 = f;
-    fn_8002ecd4(o, s->x40, s->x58);
-    EntityZone_add_entity(((void **)self->xc)[s->x38], o);
+    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
+    EntityZone_add_entity(((void **)self->xc)[s->zone], o);
     return o;
 }

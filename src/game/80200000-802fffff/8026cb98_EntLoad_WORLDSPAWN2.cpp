@@ -39,33 +39,33 @@ struct Rgba {
 
 struct Rec {
     char x0[0x38];
-    V3 x38;
-    V3 x44;
-    int x50, x54, x58;
-    int x5c, x60, x64;
-    int x68, x6c, x70, x74;
+    V3 sun_pos;
+    V3 sun_target;
+    int sun_r, sun_g, sun_b;
+    int ambient_r, ambient_g, ambient_b;
+    int shadow_r, shadow_g, shadow_b, shadow_a;
     int x78, x7c, x80;
     int x84;
-    int x88;
-    int x8c, x90, x94;
-    int x98, x9c, xa0, xa4;
+    int fog;
+    int fog_r, fog_g, fog_b;
+    int base_r, base_g, base_b, base_a;
     int xa8;
     f32 xac, xb0, xb4, xb8;
     int xbc;
 };
 
 struct Ctx {
-    Rec *x0;
+    Rec *record;
     char x4[0x64];
-    V4 x68;
-    V4 x78;
-    Rgb x88;
-    Rgb x8b;
-    Rgba x8e;
+    V4 sun_pos;
+    V4 sun_target;
+    Rgb sun;
+    Rgb ambient;
+    Rgba shadow;
     char x92[2];
-    s32 x94;
-    Rgba x98;
-    Rgba x9c;
+    s32 fog;
+    Rgba fog_colour;
+    Rgba base;
 };
 
 struct Self {
@@ -87,16 +87,16 @@ void EntLoad_TYPE_85_helper3(void *p, u8 on);
 
 extern "C" void *fn_8026cb98(Self *self, Ctx *ctx)
 {
-    Rec *rec = ctx->x0;
+    Rec *rec = ctx->record;
 
-    ctx->x68 = V4(rec->x38);
-    ctx->x78 = V4(rec->x44);
-    ctx->x88.set(rec->x50, rec->x54, rec->x58);
-    ctx->x8b.set(rec->x5c, rec->x60, rec->x64);
-    ctx->x8e.set(rec->x68, rec->x6c, rec->x70, rec->x74);
-    ctx->x98.set(rec->x8c, rec->x90, rec->x94, 0x80);
-    ctx->x94 = MinIntRef((s32)rec->x88, 1000);
-    ctx->x9c.set(rec->x98, rec->x9c, rec->xa0, rec->xa4);
+    ctx->sun_pos = V4(rec->sun_pos);
+    ctx->sun_target = V4(rec->sun_target);
+    ctx->sun.set(rec->sun_r, rec->sun_g, rec->sun_b);
+    ctx->ambient.set(rec->ambient_r, rec->ambient_g, rec->ambient_b);
+    ctx->shadow.set(rec->shadow_r, rec->shadow_g, rec->shadow_b, rec->shadow_a);
+    ctx->fog_colour.set(rec->fog_r, rec->fog_g, rec->fog_b, 0x80);
+    ctx->fog = MinIntRef((s32)rec->fog, 1000);
+    ctx->base.set(rec->base_r, rec->base_g, rec->base_b, rec->base_a);
     rec->xb0 *= 1600.0f;
     EntLoad_TYPE_85_helper2(rec->xac, rec->xb0, rec->xb4, rec->xb8);
     Rgba c = { rec->x78, rec->x7c, rec->x80, 0x80 };

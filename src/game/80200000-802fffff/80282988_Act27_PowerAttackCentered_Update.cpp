@@ -23,7 +23,7 @@ struct Motion {
     float length;
 };
 struct Skeleton { char p0[0xc]; Motion *motion[1]; };
-struct PowerState { char p0[0x1d]; u8 x1d; };
+struct PowerState { char p0[0x1d]; u8 guard; };
 /* the one that strikes */
 /* functions of this file on the shared Character */
 struct Fighter : Character {
@@ -52,7 +52,7 @@ struct Strike {
     Character *victim;
     u32 victimId;
     char p20[0x3a - 0x20];
-    Bits8 x3a;
+    Bits8 follow_flags;    /* b0 keep turning to the victim */
     u8 x3b;
     float timeLeft;
     char p40[0x51 - 0x40];
@@ -111,7 +111,7 @@ struct HitTest {
         if (!v->flags5d0.b2) {
             u8 powered = 0;
             bool powers = v->power && v->flags5d0.b1;
-            if (powers && v->power->x1d) powered = hits;
+            if (powers && v->power->guard) powered = hits;
             if (!powered) hits = 0;
         }
     }
@@ -125,8 +125,8 @@ static inline void EndActivity(Character *v) {
 void Act27_PowerAttackCentered_Update(Strike *s) {
     Motion *motion;
     Character *f;
-    if (!HasVictim(s)) s->x3a.b0 = 0;
-    if (s->x3a.b0) {
+    if (!HasVictim(s)) s->follow_flags.b0 = 0;
+    if (s->follow_flags.b0) {
         Character *v = s->victim;
         Character *me = s->base.owner;
         V4 gap;
@@ -137,27 +137,27 @@ void Act27_PowerAttackCentered_Update(Strike *s) {
         *w = *g;
         if (Squared(w->x) + Squared(w->y) + Squared(w->z) > 25.0f) {
             v->flags5d0.b3 = 0;
-            s->x3a.b0 = 0;
+            s->follow_flags.b0 = 0;
             CombatActivity_SetState5(s);
         }
     }
-    if (s->x3a.b0) {
+    if (s->follow_flags.b0) {
         Character *v = s->victim;
         if (v->flags234.b0 && v->char_type != 0x3f && v->char_type != 0x48) {
             v->flags5d0.b3 = 0;
             s->victim = 0;
-            s->x3a.b0 = 0;
+            s->follow_flags.b0 = 0;
         }
     }
     f = s->base.owner;
     motion = ((Fighter *)f)->Current();
     switch (s->base.flags.half.f6) {
     case 2:
-        if (s->x3a.b0) CombatActivity_FollowTarget(s);
+        if (s->follow_flags.b0) CombatActivity_FollowTarget(s);
         if (s->base.owner->anim.time >= (float)motion->strikeFrame * 0.05f) CombatActivity_SetState3(s);
         break;
     case 3:
-        if (s->x3a.b0 && s->base.flags.half.f6 == 3) CombatActivity_FollowTarget(s);
+        if (s->follow_flags.b0 && s->base.flags.half.f6 == 3) CombatActivity_FollowTarget(s);
         if (s->base.owner->anim.time >= motion->length) {
             if (Act27_PowerAttackCentered_HitsVictim(s)) {
                 CombatActivity_SetState4(s);

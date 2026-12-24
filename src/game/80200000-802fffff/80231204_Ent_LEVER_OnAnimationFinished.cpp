@@ -61,7 +61,7 @@ struct Lever : UpdateListEntity {
     int once;           /* 1: can only be used once */
     char p64[0x78 - 0x64];
     int body;
-    u8 x7c, busy;
+    u8 pulled, busy;
     u32 uses;
     int body2;
     u8 on;
@@ -75,7 +75,7 @@ extern "C" void OnAnimationFinished__9Ent_LEVERFv(Lever *l) {
     if (l->on) {
         l->on = 0;
         if (l->user && l->kind == 1) l->user->AsCharacter();
-    } else if (l->x7c) {
+    } else if (l->pulled) {
         l->uses++;
         Entity_trigger_target(l, l);
     }

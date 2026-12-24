@@ -2,15 +2,15 @@
 #include "match/ctx.h"
 typedef struct S80234c44 {
     char p0[0x18];
-    char x18[0x1c];
-    void *x34;
+    char pos[0x1c];
+    void *sound;
 } S80234c44;
 s32 FxHandle_update(char *, void *);
 void Ent_SAMPLED_EFFECT_Think(S80234c44 *arg0) {
     char *temp_r3;
 
-    temp_r3 = arg0->x34;
+    temp_r3 = arg0->sound;
     if (temp_r3 != NULL) {
-        FxHandle_update(temp_r3, (arg0->x18));
+        FxHandle_update(temp_r3, (arg0->pos));
     }
 }

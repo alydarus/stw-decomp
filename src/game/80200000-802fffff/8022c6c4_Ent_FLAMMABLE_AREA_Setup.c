@@ -7,7 +7,7 @@ typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { V4 v; int a[6]; } In;
 typedef struct { u16 n; char p2[2]; V3 *x4; u16 *x8; u8 xc; } Hl;
-typedef struct { char p[0x44]; V4 v; int a[6]; Hl *x6c; } O;
+typedef struct { char p[0x44]; V4 v; int a[6]; Hl *hull; } O;
 extern char D_8033b2a0[];
 
 extern int sda_m6a94;
@@ -49,10 +49,10 @@ void Ent_FLAMMABLE_AREA_Setup(O *o, const In *s) {
         sda_m6a94++;
         h->xc = 0;
     }
-    o->x6c = h;
+    o->hull = h;
     {
         V4 t;
-        PointCloud_CentreAndGetOrigin(&t, o->x6c, 4, 1);
+        PointCloud_CentreAndGetOrigin(&t, o->hull, 4, 1);
         o->v.x = t.x; o->v.y = t.y; o->v.z = t.z; o->v.w = t.w;
     }
 }

@@ -15,19 +15,19 @@ struct Vec4 { float x, y, z, w; Vec4(const Vec3 &v) : x(v.x), y(v.y), z(v.z) {} 
 struct Data {
     char p0[0xc];
     Vec3 xc;
-    float x18;
+    float yaw;
     char p1c[0x38 - 0x1c];
     int x38, x3c, x40, x44;
     Vec3 x48, x54, x60;
     int x6c;
     char p70[4];
-    int x74;
+    int text_database;
     char p78[4];
-    int x7c;
+    int text_name;
     float x80, x84;
 };
 struct Ref { Data *data; char p4[0x40 - 4]; int count; };
-struct Loader { char p0[0x38]; int x38; char *x3c; };
+struct Loader { char p0[0x38]; int data; char *names; };
 struct Ent_LADDER {
     char p0[0xe8];
     Ent_LADDER();
@@ -48,12 +48,12 @@ Ent_LADDER *EntLoad_LADDER(Loader *o, Ref *ref) {
     Vec4 a(d->xc);
     Vec4 b(d->x48);
     Vec4 c(d->x54);
-    int id = EntityManager_find_text_database(o, d->x74);
-    char *text = TextManager_FindText(D_80361bf8, o->x3c + d->x7c, id);
+    int id = EntityManager_find_text_database(o, d->text_database);
+    char *text = TextManager_FindText(D_80361bf8, o->names + d->text_name, id);
     float f = d->x80;
     float g = d->x84;
-    Ent_LADDER_init(x, a, d->x60, b, c, d->x18, f, g, d->x44, ref->count, d->x6c, text);
-    TriggerArea_set_x3c_x40(x, d->x38, o->x38 + d->x40);
+    Ent_LADDER_init(x, a, d->x60, b, c, d->yaw, f, g, d->x44, ref->count, d->x6c, text);
+    TriggerArea_set_x3c_x40(x, d->x38, o->data + d->x40);
     ref->count++;
     return x;
 }

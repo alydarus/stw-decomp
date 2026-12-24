@@ -2,11 +2,8 @@
    In the class table at 0x8032e0f4. */
 #include "match/ctx.h"
 
-typedef struct {
-    char p0[0x1c];
-    int pos;
-} Object_8017d97c;
+#include "match/pickup.h"
 
-void *Pickup_GetPosition(Object_8017d97c *p) {
+void *Pickup_GetPosition(Pickup *p) {
     return &p->pos;
 }

@@ -1,11 +1,7 @@
 /* CharacterFireParticle_Start_b @ 80276b24  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    GC 80276bf4..c1c uses one indexed base for four colour bytes. The buffer offsets 0x100, 0x140 and 0x180 (80220704) bound two arrays of 16 four-byte elements.
    8019a8f8 reads a descriptor through r3 and writes each UV byte. 80276c4c..c54 stores float zero to component w using slot stride 16 and offset 12. Rng_range updates its seed word at 8007c23c. The handle survives Rng_range in r29 at 80276bb4. */
-typedef float f32;
-typedef unsigned int u32;
-typedef unsigned short u16;
-typedef short s16;
-typedef unsigned char u8;
+#include "match/ctx.h"
 template <class T, int N> struct Arr {
     T m[N];
     T &operator[](int i) { return m[i]; }
@@ -46,13 +42,13 @@ struct Slot {
     f32 &w() { return blk->pos[idx].w; }
 };
 struct Key;
-struct State { u8 x0, x1, x2, x3; s16 x4; f32 size; V4 pos; };
+struct State { u8 alpha, life, start_life, fade; s16 level; f32 size; V4 pos; };
 struct Flags {
     u8 b[8];
     Flags() { b[7] = b[6] = b[5] = b[4] = b[3] = b[2] = b[1] = b[0] = 0; }
 };
 struct Keys { const Key *from; const Key *to; };
-struct Particle { V4 pos; Slot *slot; f32 size; u8 x18, x19, x1a, x1b; s16 x1c; };
+struct Particle { V4 pos; Slot *slot; f32 size; u8 alpha, life, start_life, fade; s16 level; };
 
 extern "C" int sda_m6630;
 
@@ -70,10 +66,10 @@ void CharacterFireParticle_Start_b(Particle *o, const V3 *v, const void *node, c
     CharacterFireParticle_RandomSettings(k->from, k->to, &s, &c, fl);
     o->pos = s.pos;
     o->size = s.size;
-    o->x18 = c.a;
-    o->x19 = o->x1a = s.x1;
-    o->x1b = s.x3;
-    o->x1c = s.x4;
+    o->alpha = c.a;
+    o->life = o->start_life = s.life;
+    o->fade = s.fade;
+    o->level = s.level;
     o->size = s.size;
     Slot *sl = o->slot;
     u32 chan = Rng_range(&sda_m6630, 0, 2);

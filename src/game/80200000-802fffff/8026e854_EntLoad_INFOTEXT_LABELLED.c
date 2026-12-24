@@ -1,8 +1,8 @@
 /* 8026e854 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_INFOTEXT_LABELLED; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x1c]; int x1c; char p20[0x3c - 0x20]; int x3c; char p40[4]; int x44; char p48[4]; int x4c; } Q;
-typedef struct { char p[0x3c]; char *x3c; } X;
+typedef struct { char p[0x1c]; int enabled; char p20[0x3c - 0x20]; int text_database; char p40[4]; int sound_name; char p48[4]; int x4c; } Q;
+typedef struct { char p[0x3c]; char *names; } X;
 typedef struct C C;
 extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 extern C *Memory_Alloc(int, void *, char *, int, int);
@@ -25,9 +25,9 @@ C *EntLoad_INFOTEXT_LABELLED(X *o, Q **pa) {
     char *text;
     c = Memory_Alloc(0x38, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (c) c = __ct__21Ent_INFOTEXT_LABELLEDFv(c);
-    a->x1c = 0;
-    database = EntityManager_find_text_database(o, a->x3c);
-    name = o->x3c + a->x44;
+    a->enabled = 0;
+    database = EntityManager_find_text_database(o, a->text_database);
+    name = o->names + a->sound_name;
     text = TextManager_FindText(D_80361bf8, name, database);
     Ent_INFOTEXT_LABELLED_init(c, text, a->x4c, name, eq(name, D_8030daf8 + 0x222));
     return c;

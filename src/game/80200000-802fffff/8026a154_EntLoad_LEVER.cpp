@@ -33,33 +33,33 @@ struct Loader {
     char *strings;    /* records hold offsets into it; 0x8026f994 compares the text at strings + offset */
 };
 struct Setup {
-    int x0;
-    char *x4;
+    int model;
+    char *clip;
     Vector4 pos;
-    float x18, x1c, x20;
-    float x24;
-    int x28, x2c, x30, x34;
-    bool x38;
-    int x3c;
-    char *x40, *x44;
+    float offset_x, offset_y, offset_z;
+    float yaw;
+    int user_kind, x2c, once, x34;
+    bool has_lock;
+    int lock_model;
+    char *lock_clip, *sound_name;
 };
 struct Record {
     char p0[0xc];
     Vector3 pos;
-    float x18;
+    float yaw;
     char p1c[0x24 - 0x1c];
-    int x24;
+    int name;
     char p28[0x38 - 0x28];
-    int x38;
+    int model;
     char p3c[8];
-    int x44;
+    int clip;
     int p48;
-    int x4c;
+    int user_kind;
     int p50;
-    float x54, x58, x5c;
-    int x60, x64, x68, x6c;
+    float offset_x, offset_y, offset_z;
+    int x60, once, has_lock, lock_model;
     int p70;
-    int x74;
+    int lock_clip;
 };
 class Ent_LEVER {
 public:
@@ -71,20 +71,20 @@ extern "C" Ent_LEVER *fn_8026a154(Loader *loader, Record **records) {
     Ent_LEVER *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_LEVER;
     Record *r = records[0];
     Setup s;
-    s.x44 = loader->strings + records[1]->x24;
-    s.x0 = r->x38;
-    s.x4 = loader->strings + r->x44;
+    s.sound_name = loader->strings + records[1]->name;
+    s.model = r->model;
+    s.clip = loader->strings + r->clip;
     s.pos = r->pos;
-    s.x24 = r->x18;
-    s.x28 = r->x4c;
-    s.x18 = r->x54;
-    s.x1c = r->x58;
-    s.x20 = r->x5c;
+    s.yaw = r->yaw;
+    s.user_kind = r->user_kind;
+    s.offset_x = r->offset_x;
+    s.offset_y = r->offset_y;
+    s.offset_z = r->offset_z;
     s.x2c = r->x60;
-    s.x30 = r->x64;
-    s.x38 = r->x68 != 0;
-    s.x3c = r->x6c;
-    s.x40 = loader->strings + r->x74;
+    s.once = r->once;
+    s.has_lock = r->has_lock != 0;
+    s.lock_model = r->lock_model;
+    s.lock_clip = loader->strings + r->lock_clip;
     o->setup(s);
     return o;
 }

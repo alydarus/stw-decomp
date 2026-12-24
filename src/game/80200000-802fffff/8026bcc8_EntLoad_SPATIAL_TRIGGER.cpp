@@ -64,8 +64,8 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x38];
-    int x38;
-    int x3c;
+    int data;
+    int names;
 };
 struct LoadContext {
     Record *record;
@@ -83,9 +83,9 @@ extern "C" L3_803300b0 *fn_8026bcc8(EntityManager *self, LoadContext *context) {
     v.d = s->x4c;
     v.e = s->x50;
     v.f = s->x54;
-    v.g = self->x3c + s->x5c;
+    v.g = self->names + s->x5c;
     v.h = s->x60;
-    EntLoad_SPATIAL_TRIGGER_helper1(o, &v, self->x3c);
-    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    EntLoad_SPATIAL_TRIGGER_helper1(o, &v, self->names);
+    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }

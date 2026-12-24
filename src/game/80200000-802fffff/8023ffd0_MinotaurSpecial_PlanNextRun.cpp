@@ -15,13 +15,8 @@ struct V4 {
     f32 LenSqXZ() const { V4 d(*this); return d.x * d.x + d.z * d.z; }
 };
 #define SHARED_OWN_V4
-#include "include/shared/character.h"
+#include "match/minotaur_special.h"
 inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
-struct Flags { u8 b80 : 1; u8 rest : 7; };
-struct O {
-    char p0[0x2c]; Character *x2c; char p30[0x3c - 0x30]; Character *x3c;
-    char p40[0x128 - 0x40]; int x128; char x12c; u8 x12d; u8 x12e; Flags x12f;
-};
 /* file statics, reached from the 0x804481e8 anchor as in 8023f574 */
 static char D_804481e8[0x4c];
 static f32 D_min[4];        /* +0x4c */
@@ -41,16 +36,16 @@ extern "C" {
 extern f32 sda_m7c28;
 extern double atan2(double, double);
 extern float fabsf_ptr(float *);
-extern void MinotaurSpecial_SnapToGrid(O *, V4 *, V4 *);
-extern u8 MinotaurSpecial_GetSideOfBox(O *, V4 *, V4 *, V4 *);
-extern void MinotaurSpecial_LineAlongZ(O *, V4 *, V4 *, V4 *, u8, const V4 *);
-extern void MinotaurSpecial_LineAlongX(O *, V4 *, V4 *, V4 *, u8, const V4 *);
-void MinotaurSpecial_PlanNextRun(O *o, const V4 *p);
+extern void MinotaurSpecial_SnapToGrid(MinotaurSpecial *, V4 *, V4 *);
+extern u8 MinotaurSpecial_GetSideOfBox(MinotaurSpecial *, V4 *, V4 *, V4 *);
+extern void MinotaurSpecial_LineAlongZ(MinotaurSpecial *, V4 *, V4 *, V4 *, u8, const V4 *);
+extern void MinotaurSpecial_LineAlongX(MinotaurSpecial *, V4 *, V4 *, V4 *, u8, const V4 *);
+void MinotaurSpecial_PlanNextRun(MinotaurSpecial *o, const V4 *p);
 }
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 static inline f32 YawTo(const V4 &a, const V4 &b) { return (f32)atan2(a.x - b.x, a.z - b.z); }
 
-void MinotaurSpecial_PlanNextRun(O *o, const V4 *p)
+void MinotaurSpecial_PlanNextRun(MinotaurSpecial *o, const V4 *p)
 {
     float d;
     V4 buf;
@@ -60,24 +55,24 @@ void MinotaurSpecial_PlanNextRun(O *o, const V4 *p)
     float a, d2, w;
     u8 side;
 
-    a = YawTo(o->x3c->pos, o->x2c->pos) - o->x2c->yaw;
+    a = YawTo(o->target->pos, o->owner->pos) - o->owner->yaw;
     d = a - 6.2831854820251465f * (float)rndi(a / 6.2831854820251465f);
     if (fabsf_ptr(&d) > 1.6022123f) {
-        if (o->x128 < 6) o->x128 = 4;
-        else o->x128 = 9;
+        if (o->step < 6) o->step = 4;
+        else o->step = 9;
         return;
     }
-    dif = o->x2c->pos - centre;
+    dif = o->owner->pos - centre;
     d2 = dif.x * dif.x + dif.z * dif.z;
     if (d2 <= 121.0f) return;
-    dif = o->x2c->pos - other;
+    dif = o->owner->pos - other;
     if (dif.x * dif.x + dif.z * dif.z <= 49.0f) {
-        if (o->x128 < 6) o->x128 = 4;
-        else o->x128 = 9;
+        if (o->step < 6) o->step = 4;
+        else o->step = 9;
         return;
     }
-    MinotaurSpecial_SnapToGrid(o, &buf, &o->x3c->pos);
-    if (o->x12d & 0xc) {
+    MinotaurSpecial_SnapToGrid(o, &buf, &o->target->pos);
+    if (o->side & 0xc) {
         float cz = centre.z;
         A.x = p[0].x;
         A.z = cz - 0.1667f * sda_m7c28;
@@ -90,8 +85,8 @@ void MinotaurSpecial_PlanNextRun(O *o, const V4 *p)
         B.x = centre.z + w;     /* z, not x: DOL 802401c8 lfs f1, 8(r30) */
         B.z = p[1].z;
     }
-    side = MinotaurSpecial_GetSideOfBox(o, &o->x3c->pos, &A, &B);
-    if (((side & 0x1c) && (o->x12d & 0xc)) || ((side & 0x13) && (o->x12d & 3))) return;
+    side = MinotaurSpecial_GetSideOfBox(o, &o->target->pos, &A, &B);
+    if (((side & 0x1c) && (o->side & 0xc)) || ((side & 0x13) && (o->side & 3))) return;
 
     V4 pos;
     if (side & 3) {
@@ -101,7 +96,7 @@ void MinotaurSpecial_PlanNextRun(O *o, const V4 *p)
         MinotaurSpecial_LineAlongX(o, &P, &Q, &buf, side, p);
         pos = V4(centre.x, centre.y, P.z);
     }
-    const V4 &me = o->x2c->pos;
+    const V4 &me = o->owner->pos;
     f32 tx, ty, tz;
     tz = P.z;       /* z first: DOL 8024029c..802402a4 */
     ty = P.y;
@@ -114,6 +109,6 @@ void MinotaurSpecial_PlanNextRun(O *o, const V4 *p)
     outTarget.y = ty;
     outTarget.z = tz;
     outTarget.w = P.w;
-    o->x12f.b80 = 1;
-    o->x12e = side;
+    o->flags.b0 = 1;
+    o->next_side = side;
 }

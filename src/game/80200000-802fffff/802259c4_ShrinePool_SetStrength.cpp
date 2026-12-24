@@ -9,14 +9,14 @@ struct TexSequence {
     u16 index;
     TexEntry &Current() { return entries[index]; }
 };
-struct Marker { char p0[0xc]; int xc, x10; u16 x14; f32 x18, x1c; char p20[0x3c - 0x20]; TexSequence *sequence; char p40[0x78 - 0x40]; };
+struct Marker { char p0[0xc]; int next_strength, state; u16 start_size; f32 duration, time_left; char p20[0x3c - 0x20]; TexSequence *sequence; char p40[0x78 - 0x40]; };
 struct MarkerPool { char p0[8]; Marker *markers; };
 extern "C" f32 D_80339b84[];
 extern "C" void ShrinePool_SetStrength(MarkerPool *pool, int index, int value) {
     Marker *m = &pool->markers[index];
     TexSequence *sequence = m->sequence;
-    m->xc = value;
-    m->x14 = sequence->Current().xc >> 16;
-    m->x10 = 1;
-    m->x18 = m->x1c = D_80339b84[m->x10];
+    m->next_strength = value;
+    m->start_size = sequence->Current().xc >> 16;
+    m->state = 1;
+    m->duration = m->time_left = D_80339b84[m->state];
 }

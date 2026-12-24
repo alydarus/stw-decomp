@@ -2,18 +2,18 @@
 //CPP
 #include "match/ctx.h"
 
-/* Entity type 73 (vtable 80340148) Trigger, as its destructor 8028d758 names slot 0x18: hands its word +0x18 to
+/* Entity type 73 (vtable 80340148) Trigger, as its destructor 8028d758 names slot 0x18: hands its text +0x18 to
    800dc3d8 on the game state D_8038d3c8 (stored there with mode 2 when no mode is set yet), plays the effect at the
    origin through its fourth virtual and releases it (8015f5b8). */
 struct Effect { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(void *pos, int z); };
 struct Ent_MISSION_FAILED {
     char p0[0x14];
     Effect *effect;
-    char *text;
+    const char *text;
 };
 extern char D_8038d3c8[];
 extern f32 sda2_m2a08;
-extern "C" void GameState_MissionFailed(void *game, char *text);
+extern "C" void GameState_MissionFailed(void *a, const char *text);
 extern "C" void fn_8015f5b8(Effect **e);
 void fn_8028d884(Ent_MISSION_FAILED *o) {
     f32 v[3];

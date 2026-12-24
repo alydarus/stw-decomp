@@ -4,9 +4,9 @@
 
 typedef struct Entity_80340028 {
     u8 p0[0x14];
-    char *text;
+    const char *text;
 } Entity_80340028;
 
-void Ent_MISSION_SUCCESS_init(Entity_80340028 *e, char *text, void *unused) {
+void Ent_MISSION_SUCCESS_init(Entity_80340028 *e, const char *text, void *unused) {
     e->text = text;
 }

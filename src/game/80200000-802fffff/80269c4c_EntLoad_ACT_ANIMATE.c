@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct Y { char p[0x1c]; int x1c; } Y;
-typedef struct X { char p[0x80]; Y *x80; } X;
-typedef struct M { char p[0xc]; X **xc; } M;
-typedef struct D { char p[0x18]; float x18; char p1c[0x1c]; int x38; int x3c; char x40[0x18]; char x58[0x18]; u32 x70; int x74, x78, x7c, x80, x84, x88, x8c; } D;
-typedef struct N { char p[0x50]; int x50; } N;
+typedef struct Y { char p[0x1c]; int char_type; } Y;
+typedef struct X { char p[0x80]; Y *group; } X;
+typedef struct M { char p[0xc]; X **entities; } M;
+typedef struct D { char p[0x18]; float yaw; char p1c[0x1c]; int zone; int squad_filter; char reaction_codes[0x18]; char reaction_params[0x18]; u32 anim; int counted, limit, x7c, x80, turn_first, x88, x8c; } D;
+typedef struct N { char p[0x50]; int squad_filter; } N;
 extern char D_8030daf8[];
 extern char D_8033e328[];
 extern char *D_8031ca1c[];
@@ -21,21 +21,21 @@ extern void EntityZone_add_entity(X *, N *);
 extern void fn_8002ecd4(N *, char *, char *);
 N *EntLoad_ACT_ANIMATE(M *m, D **pd) {
     D *d = *pd;
-    X *x = m->xc[d->x38];
-    int y = x->x80->x1c;
-    short k = fn_8003cbf0(d->x70);
+    X *x = m->entities[d->zone];
+    int y = x->group->char_type;
+    short k = fn_8003cbf0(d->anim);
     int t;
     int a88;
     void *mem;
     N *n;
-    if (d->x70 >= 0x33 && d->x70 <= 0x3c) Debug_Printf(D_8030daf8 + 0x1da, d->x38, D_8031ca1c[y], sda_m7788[k]);
+    if (d->anim >= 0x33 && d->anim <= 0x3c) Debug_Printf(D_8030daf8 + 0x1da, d->zone, D_8031ca1c[y], sda_m7788[k]);
     t = 0x8e;
     if (k) t = BattleTable_AddAnimFile(y, k) - 0xdd;
     a88 = d->x88;
     n = (N *)Memory_Alloc(0x78, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
-    if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->x74 != 0), d->x78, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->x84 != 0), d->x18, d->x8c, a88);
-    n->x50 = d->x3c;
+    if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->counted != 0), d->limit, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->turn_first != 0), d->yaw, d->x8c, a88);
+    n->squad_filter = d->squad_filter;
     EntityZone_add_entity(x, n);
-    fn_8002ecd4(n, d->x40, d->x58);
+    fn_8002ecd4(n, d->reaction_codes, d->reaction_params);
     return n;
 }

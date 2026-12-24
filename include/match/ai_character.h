@@ -34,12 +34,19 @@ typedef ActivityData AIActivity;
 /* one record of the attack table D_803a314c, 0x98 bytes, by battle table index (800e9124); filled by 800e8bf0, which sorts the ten
  * attacks by range and keeps the shortest and the longest */
 typedef struct AIAttackTable {
-    u8 x0[0x14];
+    u8 ready;                           /* 0x00 set by 800e8bf0 */
+    u8 count;                           /* 0x01 attacks the skeleton has clips for */
+    u8 x2[2];
+    f32 average_impact_time;            /* 0x04 */
+    f32 slowest_attack;                 /* 0x08 the one with the longest impact_time */
+    f32 drawn_impact_time;              /* 0x0c average of those with a chance; 0.7 if there are none */
+    f32 average_range;                  /* 0x10 */
     f32 min_range;                      /* 0x14 */
     f32 max_range;                      /* 0x18 */
-    u8 x1c[0x2a - 0x1c];
+    s32 battle_table;                   /* 0x1c */
+    u8 chance[10];                      /* 0x20 per cent (80143e74) */
     u16 flags[10];                      /* 0x2a by animation id - ANIM_ATTACK1 (8012a564) */
-    u8 x3e[0x48 - 0x3e];
+    u8 order[10];                       /* 0x3e from the shortest range to the longest (80144c2c, 80144d90) */
     f32 range[10];                      /* 0x48 */
     f32 impact_time[10];                /* 0x70 seconds from the start to the hit */
 } AIAttackTable;

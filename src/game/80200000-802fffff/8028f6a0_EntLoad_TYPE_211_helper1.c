@@ -5,12 +5,12 @@
 
 typedef struct Record211 {
     f32 f[6];
-    u8 x18;
+    u8 blocks_all;
 } Record211;
 typedef struct Ent_PLAYER_BLOCK {
     u8 p0[0x3c];
     f32 f[6];
-    u8 x54;
+    u8 blocks_all;
 } Ent_PLAYER_BLOCK;
 
 void fn_8028f6a0(Ent_PLAYER_BLOCK *e, const Record211 *src) {
@@ -20,5 +20,5 @@ void fn_8028f6a0(Ent_PLAYER_BLOCK *e, const Record211 *src) {
     e->f[3] = src->f[3];
     e->f[4] = src->f[4];
     e->f[5] = src->f[5];
-    e->x54 = src->x18;
+    e->blocks_all = src->blocks_all;
 }

@@ -42,24 +42,24 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern "C" void Ent_KEY_SEQUENCE_init(Ent_KEY_SEQUENCE *, int, int, bool);
 extern "C" void Ent_KEY_SEQUENCE_set_key(Ent_KEY_SEQUENCE *, u32, int);
-struct Pair { int x0, x4; };
+struct Pair { int x0, name; };
 struct Record {
     char p0[0x38];
-    u32 x38;
-    Pair x3c[10];
+    u32 count;
+    Pair keys[10];
     int x8c;
     int x90;
 };
 struct EntityManager {
     char p0[0x3c];
-    int x3c;
+    int names;
 };
 extern "C" Ent_KEY_SEQUENCE *fn_8026ce94(EntityManager *self, Record **argp) {
     Record *s = *argp;
     Ent_KEY_SEQUENCE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_KEY_SEQUENCE;
     u32 i;
-    Ent_KEY_SEQUENCE_init(o, s->x38, s->x8c, s->x90 == 1);
-    for (i = 0; i < s->x38; i++)
-        Ent_KEY_SEQUENCE_set_key(o, i, self->x3c + s->x3c[i].x4);
+    Ent_KEY_SEQUENCE_init(o, s->count, s->x8c, s->x90 == 1);
+    for (i = 0; i < s->count; i++)
+        Ent_KEY_SEQUENCE_set_key(o, i, self->names + s->keys[i].name);
     return o;
 }

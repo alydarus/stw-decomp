@@ -56,7 +56,7 @@ struct V4 {
     V4 norm() const { return V4(*this).nrm(); }
 };
 typedef struct { int a, b; } Rnd;
-typedef struct { int x0; char p4[4]; f32 x8, xc, x10; char p14[0x1c - 0x14]; int x1c; } O;
+typedef struct { int delay; char p4[4]; f32 x, y, z; char p14[0x1c - 0x14]; int next_puff;    /* frames */ } O;
 extern "C" {
 extern Rnd sda13_m6630;
 extern void *sda13_m6a54;
@@ -69,16 +69,16 @@ extern double sin(double);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 extern "C" void ZombieRiseEffect_Update(O *o, u8 on, f32 unused) {
     if (on) {
-        if (o->x0) {
-            o->x0--;
+        if (o->delay) {
+            o->delay--;
         } else {
             Rng_float(&sda13_m6630);
             Rng_float(&sda13_m6630);
-            if (o->x1c == 0) {
+            if (o->next_puff == 0) {
                 f32 a, ang, c, s;
                 f32 vx, vz;
                 f32 rx, ry, rz, rw;
-                o->x1c = Rng_range(&sda13_m6630, 3, 6);
+                o->next_puff = Rng_range(&sda13_m6630, 3, 6);
                 a = 2.0f * (3.1415927f * Rng_float(&sda13_m6630));
                 ang = a - 6.2831855f * (float)rndi(a / 6.2831855f);
                 vx = 0.0f;
@@ -86,11 +86,11 @@ extern "C" void ZombieRiseEffect_Update(O *o, u8 on, f32 unused) {
                 c = cos(ang);
                 s = sin(ang);
                 V4 r(vx * c + vz * s, 0.0f, vx * -s + vz * c);
-                V4 pos(o->x8 + r.x, o->xc + r.y, o->x10 + r.z, rw); /* ORIGINAL READS UNSET VALUE: rw is never set; the DOL stores the never-written saved f31 to pos.w (fix for PC port) */
+                V4 pos(o->x + r.x, o->y + r.y, o->z + r.z, rw); /* ORIGINAL READS UNSET VALUE: rw is never set; the DOL stores the never-written saved f31 to pos.w (fix for PC port) */
                 V4 n = (V4(0.0f, 0.5f, 0.0f) + r).norm(); /* ORIGINAL READS UNSET VALUE: the sum temp's w is never set (3-arg ctor); the DOL loads it from the stack and stores it to n.w (fix for PC port) */
                 SpriteEffectsManager_StartImpactZombieRise_b(sda13_m6a54, &pos, &n);
             }
-            o->x1c--;
+            o->next_puff--;
         }
     }
 }

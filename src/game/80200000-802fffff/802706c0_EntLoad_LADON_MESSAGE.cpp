@@ -39,16 +39,23 @@ struct L1_80331b3c : EntityInterface { int a, b; L1_80331b3c(int x, int y) { a =
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" L1_80331b3c *EntLoad_LADON_MESSAGE(char *self, char **argp) {
-    char *s = *argp;
+struct Record {
+    char p0[0x28];
+    int target;
+    char p2c[0x38 - 0x2c];
+    int message;
+    int argument;
+};
+extern "C" L1_80331b3c *EntLoad_LADON_MESSAGE(char *self, Record **argp) {
+    Record *s = *argp;
     int v;
-    switch (*(unsigned *)(s + 0x38)) {
+    switch ((unsigned)s->message) {
     case 0: case 1: case 2: case 3: case 5: case 6: case 7: case 10: case 14:
-        v = *(int *)(s + 0x28);
+        v = s->target;
         break;
     default:
-        v = *(int *)(s + 0x3c);
+        v = s->argument;
         break;
     }
-    return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) L1_80331b3c(*(int *)(s + 0x38), v);
+    return new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) L1_80331b3c(s->message, v);
 }

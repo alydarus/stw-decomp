@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 typedef struct S8027ff2c {
     char p0[0x210];
-    s32 x210;
+    s32 index;
 } S8027ff2c;
 void CharacterVaporised_Init(S8027ff2c *arg0, s32 arg1) {
-    arg0->x210 = arg1;
+    arg0->index = arg1;
 }

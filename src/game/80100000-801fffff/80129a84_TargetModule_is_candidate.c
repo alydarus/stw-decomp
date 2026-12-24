@@ -6,7 +6,7 @@ s32 TargetModule_is_candidate(TargetModule *m, AIChar *character) {
     u32 i;
     u32 n = m->candidate_count;
     for (i = 0; i < n; i++) {
-        if (character == ((AIChar **)m->candidates)[i]) return 1;
+        if (character == m->candidates[i]) return 1;
     }
     return 0;
 }

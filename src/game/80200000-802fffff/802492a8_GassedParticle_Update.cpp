@@ -18,7 +18,7 @@ struct V3 {
 };
 struct C4 { u8 r, g, b, a; };
 struct VBlk { V3 pos[16]; C4 col[16]; C4 shade[16]; u8 rnd[16]; };
-struct Slot { VBlk *d; u16 n; u16 off; };
+struct Slot { VBlk *d; u16 n; u16 first; };
 struct VCol { u8 pad[0x140]; u8 r, g, b, a; };
 inline void Set(VCol *c, u8 r, u8 g, u8 b, u8 a) { c->r = r; c->g = g; c->b = b; c->a = a; }
 struct Particle {
@@ -41,7 +41,7 @@ extern "C" bool GassedParticle_Update(Particle *p, const V3 &dir, s16 total, Slo
 {
     union { u32 i; f32 f; } sz;
     f32 t = (f32)p->life / (f32)total;
-    V3 *pos = &s->d->pos[s->off];
+    V3 *pos = &s->d->pos[s->first];
     *pos += (dir * sda_m7bc0 + dir * sda_m7bbc * t + p->vel) * dt;
     if (update && --p->life > 0) {
         int a;
@@ -53,12 +53,12 @@ extern "C" bool GassedParticle_Update(Particle *p, const V3 &dir, s16 total, Slo
             a = p->a;
         }
         {
-            Set((VCol *)((u8 *)s->d + s->off * 4), p->r, p->g, p->b, a);
+            Set((VCol *)((u8 *)s->d + s->first * 4), p->r, p->g, p->b, a);
         }
         sz.i = p->size | (p->size << 16);
-        ((f32 *)s->d)[s->off * 4 + 3] = sz.f;
+        ((f32 *)s->d)[s->first * 4 + 3] = sz.f;
         p->size = (s16)((f32)p->size * p->sizeDecay);
-        s->d->rnd[s->off] = p->spin;
+        s->d->rnd[s->first] = p->spin;
         p->spin = (s8)((f32)p->spin * p->spinDecay);
         {
             V3 nv = p->vel * p->vel.q;

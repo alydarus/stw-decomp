@@ -8,7 +8,7 @@ struct V3 { f32 x, y, z, q; };
 struct V4 { f32 x, y, z, w; };
 struct Q { u8 pad0[4]; int w4; u8 pad1[0x624 - 8]; u8 map[0x23]; };
 struct O { u8 pad[0x188]; Q *q; M44 *mats; };
-struct T { char pad[0x28]; f32 f28; f32 f2c; O *p30; int x34; };
+struct T { char pad[0x28]; f32 f28; f32 f2c; O *p30; int kind; };
 struct Rnd { int a, b; };
 extern Rnd sda13_m6630;
 extern void *sda13_m6a54;
@@ -17,7 +17,7 @@ extern "C" f32 Rng_float(Rnd *);
 extern "C" void SpriteEffectsManager_StartDustSteam(void *, V4 *, V3 *);
 extern "C" u8 Steam_Update(T *t, f32 dt) {
     if ((t->f28 = t->f28 - dt) <= 0.0f) {
-        switch (t->x34) {
+        switch (t->kind) {
         case 0: {
             M44 lm;
             V4 out;
