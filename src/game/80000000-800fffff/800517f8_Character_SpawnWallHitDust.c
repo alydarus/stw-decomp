@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { u8 r, g, b; } C3;
-typedef struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[6]; u8 x62a; } Skeleton;
+typedef struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
 extern u8 Effects_IsNearCamera(void *, float *);
@@ -15,8 +15,8 @@ extern void SpriteEffectsManager_StartDustThud(void *, V4 *);
 static inline u8 idx(Character *o) {
     u8 i;
     if (o->anim.skeleton == 0) return 0;
-    i = o->anim.skeleton->x62a;
-    if (i >= o->anim.skeleton->x4) i = o->anim.skeleton->bone_map[0];
+    i = o->anim.skeleton->bone_map[6];
+    if (i >= o->anim.skeleton->bone_count) i = o->anim.skeleton->bone_map[0];
     return i;
 }
 static inline C3 col(Character *o) { return (*(C3 *)&o->health.stats->gore_colour_r); }

@@ -16,7 +16,7 @@ typedef struct
 typedef struct 
 {
   char p[0x10];
-  X *x10;
+  X *slot;
   char p14[0xc];
 } S;
 typedef struct 
@@ -26,18 +26,18 @@ typedef struct
   S *x8;
   S **tab;
   char p10[0xc];
-  char x1c[4];
+  char sprites[4];
 } O;
 extern void PageTable_RemoveUse(void *, X *);
 inline static void body(O *o, int k, int z)
 {
   int i;
   S *s = &o->x8[k];
-  X *x = s->x10;
-  if ((*((u32 *) (0xc + (((int) s->x10->data) + (s->x10->h6 << 4))))) != 0xffffffffu)
+  X *x = s->slot;
+  if ((*((u32 *) (0xc + (((int) s->slot->data) + (s->slot->h6 << 4))))) != 0xffffffffu)
   {
-    *((int *) (0xc + (((int) x->data) + (s->x10->h6 << 4)))) = -1;
-    PageTable_RemoveUse(o->x1c, s->x10);
+    *((int *) (0xc + (((int) x->data) + (s->slot->h6 << 4)))) = -1;
+    PageTable_RemoveUse(o->sprites, s->slot);
   }
   for (i = z; i < o->n; i++)
   {

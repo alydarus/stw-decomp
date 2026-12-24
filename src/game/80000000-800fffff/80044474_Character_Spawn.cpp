@@ -203,10 +203,10 @@ struct Character : EntityInterface {
     char pcc[0xe0 - 0xcc];
     char anim[0xe0];
     char p1c0[0x1f8 - 0x1c0];
-    V4 x1f8;
-    V4 x208;
+    V4 spawn_pos;
+    V4 move_goal;
     char p218[0x224 - 0x218];
-    f32 x224;
+    f32 ground_y;
     char p228[0x233 - 0x228];
     Flags8 f233;
     Flags8 f234;
@@ -221,35 +221,35 @@ struct Character : EntityInterface {
     char p240[0x24c - 0x240];
     Activity activity;
     void *carried_object;
-    int x2d4;
+    int text;
     char p2d8[0x310 - 0x2d8];
     Health health;
     char p354[0x504 - 0x354];
-    u8 x504;
+    u8 post_set;
     char p505[0x530 - 0x505];
     s8 queue_n;
     char p531[3];
     CharacterOrderState **queue;
     char p538[4];
     CharacterOrderState *order_cur;
-    CharacterOrderState *x540;
+    CharacterOrderState *order_idle;
     CharacterOrderState *order_next;
     CombatManager *combat_mgr;
-    Order_8002a6b0 *x54c;
+    Order_8002a6b0 *input_order;
     char p550[4];
-    CharacterOrderState *x554;
+    CharacterOrderState *order_default;
     CharacterOrderState *x558;
     CharacterOrderState *x55c;
     CharacterOrderState *reaction_table;
     char p564[0x5a4 - 0x564];
     V3 x5a4;
     char p5b0[4];
-    int x5b4;
-    u8 x5b8[4];
-    int x5bc;
-    int x5c0;
+    int attack_target;
+    u8 drop_types[4];
+    int drop_count;
+    int aim_target;
     char p5c4[0x5cc - 0x5c4];
-    int x5cc;
+    int loaded;
     Flags8 f5d0;
     Flags8 f5d1;
     char p5d2[0x5e4 - 0x5d2];
@@ -257,9 +257,9 @@ struct Character : EntityInterface {
     char p5e8[0x5f0 - 0x5e8];
     int x5f0;
     char p5f4[0x5fc - 0x5f4];
-    u8 x5fc;
-    u8 x5fd;
-    u8 x5fe;
+    u8 missile_hits;
+    u8 incoming;
+    u8 failed_count;
     char p5ff[0x60c - 0x5ff];
     int x60c;
     CellLink cell;
@@ -393,7 +393,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     uid = spawner->uid;
     x8 = spawner->vm2();
     // ORIGINAL READS UNSET VALUE at 800444f0 (w)
-    x1f8 = V4(data->x10);
+    spawn_pos = V4(data->x10);
     yaw = wrap_angle(data->yaw);
     f234.f04 = data->x5d;
     if (data->x20) SquadList_AddCharacter(D_803a8674, this, data->x24 == 1, data->x20);
@@ -413,7 +413,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     modules.reset();
     gravity.set(0.0f, -30.0f, 0.0f);
     f234.f10 = 0;
-    x5cc = 0;
+    loaded = 0;
     f5d0.f40 = 0;
     f5d0.f20 = 0;
     f233.f10 = 0;
@@ -436,9 +436,9 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     f236.f08 = 1;
     if (char_type == CT_TALOS) f235.f01 = 0;
     f239.f80 = 1;
-    x5fc = 0;
-    x5fd = 0;
-    x5fe = 0;
+    missile_hits = 0;
+    incoming = 0;
+    failed_count = 0;
     f239.f02 = 0;
     f239.f01 = 0;
     f233.f08 = 0;
@@ -456,9 +456,9 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     f23b.f02 = 0;
     f5d1.f20 = 0;
     x23c = -6.0f;
-    for (u8 i = 0; i < 4; i++) x5b8[i] = 0;
-    x5bc = 0;
-    x5b4 = 0;
+    for (u8 i = 0; i < 4; i++) drop_types[i] = 0;
+    drop_count = 0;
+    attack_target = 0;
     x5a4.set(0.0f, 0.0f, 0.0f);
     f236.f10 = 0;
     Tactics_Reset(&health);
@@ -467,12 +467,12 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     full_power = 0;
     f233.f01 = 0;
     f5d0.f80 = 0;
-    x5c0 = 0;
+    aim_target = 0;
     x5f0 = 0;
-    x224 = pos.y;
-    x504 = 0;
+    ground_y = pos.y;
+    post_set = 0;
     carried_object = 0;
-    x2d4 = 0;
+    text = 0;
     switch (char_type) {
     case CT_NEMESIS:
         power = take_power(this);
@@ -521,13 +521,13 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     }
     if (char_type == CT_MEDUSA) Plasma_InitMedusaHair(D_803d6c24 + 0xea0, this);
     f23a.f80 = char_type == CT_ROMAN_ZOMBIE_WARRIOR;
-    if (!x540) {
+    if (!order_idle) {
         CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x60);
         if (o) o = __ct__13Order_DefaultFv(o);
-        x540 = o;
+        order_idle = o;
     }
-    x540->owner = this;
-    x540->ResetState();
+    order_idle->owner = this;
+    order_idle->ResetState();
     Character_CreateDeathOrder(this);
     if (health.stats->combat_module_set) {
         CombatManager *m = (CombatManager *)modules.alloc(0x140);
@@ -536,13 +536,13 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         CombatManager_Init(combat_mgr, this);
     }
     if (char_type == CT_THE_SPARTAN) {
-        if (!x54c) {
+        if (!input_order) {
             Order_8002a6b0 *o = (Order_8002a6b0 *)modules.alloc(0xe0);
             if (o) o = __ct__11PlayerInputFv(o);
-            x54c = o;
+            input_order = o;
         }
-        x54c->owner = this;
-        x54c->ResetState();
+        input_order->owner = this;
+        input_order->ResetState();
     }
     if (health.stats->combat_module_set) {
         if (!reaction_table) {
@@ -563,18 +563,18 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     fn_8001e79c(act, -1);
     ActorAnimView_RestartClip0(anim);
     if (char_type == CT_THE_SPARTAN)
-        x554 = x54c;
+        order_default = input_order;
     else
-        x554 = x540;
-    x55c = x554;
+        order_default = order_idle;
+    x55c = order_default;
     f233.f02 = 1;
     f233.f01 = 0;
     f234.f40 = 0;
     f236.f04 = 0;
     f236.f40 = 0;
     // ORIGINAL READS UNSET VALUE at 800450b0 (w)
-    x208 = V4(0.0f, 0.0f, 0.0f);
-    if (!x558) x558 = x554;
+    move_goal = V4(0.0f, 0.0f, 0.0f);
+    if (!x558) x558 = order_default;
     if (CharacterType_SpawnsAtOwnPosition(this, char_type)) {
         f236.f20 = 0;
         f234.f80 = 1;
@@ -604,11 +604,11 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     if (char_type == CT_THE_SPARTAN) {
         if (D_804575a0.cur) {
             f234.f02 = 1;
-            set_order(x540, 1);
-            x554 = x540;
-            if (x54c) {
+            set_order(order_idle, 1);
+            order_default = order_idle;
+            if (input_order) {
                 progress->f0.f80 = 0;
-                x54c->locked = 1;
+                input_order->locked = 1;
             }
         }
         int id = D_804575a0.get_x2c();
@@ -665,19 +665,19 @@ SAME_LAYOUT(ModulePool, AT(ModulePool, data, Shared_ModulePool, data) && AT(Modu
 SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, gravity, Shared_Character, gravity) && AT(Character, yaw, Shared_Character, yaw) &&
     AT(Character, xform, Shared_Character, xform) && AT(Character, progress, Shared_Character, progress) && AT(Character, power, Shared_Character, power) &&
     AT(Character, char_type, Shared_Character, char_type) && AT(Character, spawner, Shared_Character, spawner) && AT(Character, anim, Shared_Character, anim) &&
-    AT(Character, x1f8, Shared_Character, spawn_pos) && AT(Character, x208, Shared_Character, move_goal) && AT(Character, x224, Shared_Character, ground_y) &&
+    AT(Character, spawn_pos, Shared_Character, spawn_pos) && AT(Character, move_goal, Shared_Character, move_goal) && AT(Character, ground_y, Shared_Character, ground_y) &&
     AT(Character, f233, Shared_Character, flags233) && AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) &&
     AT(Character, f236, Shared_Character, flags236) && AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, x238, Shared_Character, x238) &&
     AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) && AT(Character, f23b, Shared_Character, flags23b) &&
     AT(Character, x23c, Shared_Character, x23c) && AT(Character, activity, Shared_Character, activity) && AT(Character, carried_object, Shared_Character, carried_object) &&
-    AT(Character, x2d4, Shared_Character, text) && AT(Character, health, Shared_Character, health) && AT(Character, x504, Shared_Character, path.post_set) &&
+    AT(Character, text, Shared_Character, text) && AT(Character, health, Shared_Character, health) && AT(Character, post_set, Shared_Character, path.post_set) &&
     AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) && AT(Character, order_cur, Shared_Character, order_cur) &&
-    AT(Character, x540, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
-    AT(Character, x54c, Shared_Character, input_order) && AT(Character, x554, Shared_Character, order_default) && AT(Character, x558, Shared_Character, x558) &&
+    AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
+    AT(Character, input_order, Shared_Character, input_order) && AT(Character, order_default, Shared_Character, order_default) && AT(Character, x558, Shared_Character, x558) &&
     AT(Character, x55c, Shared_Character, x55c) && AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, x5a4, Shared_Character, x5a4) &&
-    AT(Character, x5b4, Shared_Character, attack_target) && AT(Character, x5b8, Shared_Character, drop_types) && AT(Character, x5bc, Shared_Character, drop_count) &&
-    AT(Character, x5c0, Shared_Character, aim_target) && AT(Character, x5cc, Shared_Character, loaded) && AT(Character, f5d0, Shared_Character, flags5d0) &&
+    AT(Character, attack_target, Shared_Character, attack_target) && AT(Character, drop_types, Shared_Character, drop_types) && AT(Character, drop_count, Shared_Character, drop_count) &&
+    AT(Character, aim_target, Shared_Character, aim_target) && AT(Character, loaded, Shared_Character, loaded) && AT(Character, f5d0, Shared_Character, flags5d0) &&
     AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, last_attacker, Shared_Character, last_attacker) && AT(Character, x5f0, Shared_Character, x5f0) &&
-    AT(Character, x5fc, Shared_Character, missile_hits) && AT(Character, x5fd, Shared_Character, incoming) && AT(Character, x5fe, Shared_Character, failed_count) &&
+    AT(Character, missile_hits, Shared_Character, missile_hits) && AT(Character, incoming, Shared_Character, incoming) && AT(Character, failed_count, Shared_Character, failed_count) &&
     AT(Character, x60c, Shared_Character, x60c) && AT(Character, cell, Shared_Character, link) && AT(Character, modules, Shared_Character, pool) &&
     sizeof(Character) == sizeof(Shared_Character));

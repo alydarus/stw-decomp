@@ -1,4 +1,5 @@
 /* 800c31d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PowerGauge_Init */
+/* Field names: threshold, level: PowerState_get_meter_threshold and PowerState_get_meter; full_level: four thirds of the threshold */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -82,7 +83,7 @@ static inline f32 My_sqrtf(f32 x) {
     return x;
 }
 struct Row {
-    Slot *slot; u32 idx; char p8[8]; Pos pos; u32 x14; f32 x18; u32 x1c, x20, x24; f32 x28; u32 x2c; u8 x30, x31, x32;
+    Slot *slot; u32 idx; char p8[8]; Pos pos; u32 piece_width; f32 radius; u32 full_level, threshold, level; f32 x28; u32 glow_width; u8 x30, x31, x32;
     /* block of vertex k of this row; k becomes the index in that block */
     Slot *at(u32 &k) { k += idx; u32 q = k >> 4; k -= q * 16; return &slot[q]; }
 };
@@ -124,7 +125,7 @@ void PowerGauge_Init(Row *o, Slot **tab, int first, u32 idx)
     s->angle(j).a = 0;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
     c = &GLYPHS[11];
-    o->x14 = c->x1 - c->x0 + 1;
+    o->piece_width = c->x1 - c->x0 + 1;
     j = 0;
     s = o->at(j);
     s->setUv(j, *c);
@@ -152,7 +153,7 @@ void PowerGauge_Init(Row *o, Slot **tab, int first, u32 idx)
     s->angle(j).a = 0;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
     c = &GLYPHS[14];
-    o->x2c = c->x1 - c->x0 + 1;
+    o->glow_width = c->x1 - c->x0 + 1;
     x = (f32)(o->pos.x - 1);
     y = (f32)(o->pos.y - 1);
     NEXT
@@ -166,10 +167,10 @@ void PowerGauge_Init(Row *o, Slot **tab, int first, u32 idx)
     s->angle(j).a = 0;
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
     o->x28 = sda_m7528;
-    o->x18 = My_sqrtf((f32)(o->x14 * o->x14) / 2.0f);
-    o->x20 = PowerState_get_meter_threshold(((void *)sda_m7708->power));
-    o->x1c = o->x20 * 4 / 3;
-    o->x24 = PowerState_get_meter(((void *)sda_m7708->power));
-    if (o->x24 >= o->x20) { o->x30 = 0x20; o->x31 = 0x40; } else { o->x30 = 0; o->x31 = 0; }
+    o->radius = My_sqrtf((f32)(o->piece_width * o->piece_width) / 2.0f);
+    o->threshold = PowerState_get_meter_threshold(((void *)sda_m7708->power));
+    o->full_level = o->threshold * 4 / 3;
+    o->level = PowerState_get_meter(((void *)sda_m7708->power));
+    if (o->level >= o->threshold) { o->x30 = 0x20; o->x31 = 0x40; } else { o->x30 = 0; o->x31 = 0; }
     o->x32 = 0;
 }

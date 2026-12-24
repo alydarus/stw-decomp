@@ -54,8 +54,8 @@ struct E_80042258 {
     char p68[0x1c8 - 0x68];
     V4_80042258 v1c8;
     char p1d8[0x220 - 0x1d8];
-    s16 x220;
-    s16 x222;
+    s16 platform;
+    s16 area;
     f32 ground_y;
     f32 ceiling_y;
     char p22c[0x234 - 0x22c];
@@ -141,15 +141,15 @@ extern "C" u8 Character_UpdateGround(E_80042258 *e) {
     if (r) {
         e->ground_y = y;
         e->v1c8 = *n;
-        e->x220 = hit.x18;
-        e->x222 = hit.x1a;
+        e->platform = hit.x18;
+        e->area = hit.x1a;
         e->f234.a2 = 0;
         e->surface_type = hit.x1c;
     } else {
         e->ground_y = y;
         e->v1c8 = *n;
-        e->x220 = -1;
-        e->x222 = -1;
+        e->platform = -1;
+        e->area = -1;
         e->f234.a2 = 1;
         e->surface_type = 3;
     }
@@ -160,7 +160,7 @@ extern "C" u8 Character_UpdateGround(E_80042258 *e) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(E_80042258, AT(E_80042258, pos, Shared_Character, pos) && AT(E_80042258, prev_pos, Shared_Character, prev_pos) && AT(E_80042258, v1c8, Shared_Character, ground_normal) &&
-    AT(E_80042258, x220, Shared_Character, platform) && AT(E_80042258, x222, Shared_Character, area) && AT(E_80042258, ground_y, Shared_Character, ground_y) &&
+    AT(E_80042258, platform, Shared_Character, platform) && AT(E_80042258, area, Shared_Character, area) && AT(E_80042258, ground_y, Shared_Character, ground_y) &&
     AT(E_80042258, ceiling_y, Shared_Character, ceiling_y) && AT(E_80042258, f234, Shared_Character, flags234) && AT(E_80042258, f235, Shared_Character, flags235) &&
     AT(E_80042258, surface_type, Shared_Character, ground_surface) && AT(E_80042258, activity_id, Shared_Character, activity.data.id) && AT(E_80042258, path, Shared_Character, path) &&
     AT(E_80042258, cell_link, Shared_Character, link));

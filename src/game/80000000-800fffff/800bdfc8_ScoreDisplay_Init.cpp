@@ -1,4 +1,5 @@
 /* 800bdfc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ScoreDisplay_Init */
+/* Field names: names of match/score_display.h */
 //CPP
 #include "match/ctx.h"
 
@@ -35,9 +36,9 @@ struct Slot {
 };
 struct Pos { s16 x, y; };
 struct Widget {
-    Slot *slot; u32 idx; char p8[8]; Pos pos; int x14, x18; char p1c[0x10]; u8 x2c, x2d, x2e, p2f; char p30[4]; int x34;
-    char p38[4]; int x3c, x40, x44; char p48[4]; int x4c, w, h; char p58[8]; u8 x60; char p61[0x17]; int x78; char p7c[0x20];
-    int x9c, xa0, xa4; char pa8[0x24]; bool xcc;
+    Slot *slot; u32 idx; char p8[8]; Pos pos; int award_text, label_text; char p1c[0x10]; u8 state, count_state, may_close, p2f; char p30[4]; int label;
+    char p38[4]; int total_shown, to_add, gain; char p48[4]; int total_frames_left, w, h; char p58[8]; u8 pending; char p61[0x17]; int old_count; char p7c[0x20];
+    int points_text, total_text, gain_text; char pa8[0x24]; bool show_total;
     Slot *block(u32 row) { return &slot[row]; }
 };
 extern "C" {
@@ -51,9 +52,9 @@ void ScoreDisplay_Init(Widget *o, Slot **tab, int first, u32 idx)
     u32 j;
     o->slot = *tab + first;
     o->idx = idx;
-    o->x14 = -1; o->x18 = -1; o->x9c = -1; o->xa0 = -1; o->xa4 = -1;
-    o->x2e = 0; o->x2c = 0; o->x34 = 0; o->x2d = 0; o->x60 = 0; o->x78 = 0; o->x3c = 0; o->x40 = 0; o->x4c = 0; o->x44 = 0;
-    o->xcc = sda_m7010 == 3;
+    o->award_text = -1; o->label_text = -1; o->points_text = -1; o->total_text = -1; o->gain_text = -1;
+    o->may_close = 0; o->state = 0; o->label = 0; o->count_state = 0; o->pending = 0; o->old_count = 0; o->total_shown = 0; o->to_add = 0; o->total_frames_left = 0; o->gain = 0;
+    o->show_total = sda_m7010 == 3;
     o->pos.x = D_8038d1b4[0].x;
     o->pos.y = D_8038d1b4[0].y;
     o->pos.y += 120.0f;

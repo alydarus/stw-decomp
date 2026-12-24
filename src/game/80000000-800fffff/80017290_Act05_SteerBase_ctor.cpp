@@ -1,4 +1,4 @@
-/* 80017290 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15Act05_SteerBaseFP9CharacterPvf; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
+/* 80017290 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15Act05_SteerBaseFP9Characterif; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Name: class table 0x803118b8 of Act05_SteerBase (80017754, 80017db0), id 5. */
 //CPP
 #include "match/ctx.h"
@@ -27,15 +27,15 @@ struct Act05_SteerBase : Base_80311958 {
     float f10;
     char p14[8];
     u8 b1c;
-    Act05_SteerBase(Character *a, void *b, float f);
+    Act05_SteerBase(Character *a, int anim, float f);
     virtual ~Act05_SteerBase();    /* 0x80017db0; class table 0x803118b8 */
 
 };
-extern "C" void Start__15Act05_SteerBaseFif(Act05_SteerBase *, void *, float);
-Act05_SteerBase::Act05_SteerBase(Character *a, void *b, float f) : Base_80311958(a) {
+extern "C" void Start__15Act05_SteerBaseFif(Act05_SteerBase *, int, float);
+Act05_SteerBase::Act05_SteerBase(Character *a, int anim, float f) : Base_80311958(a) {
     f10 = f;
     b1c = 1;
-    Start__15Act05_SteerBaseFif(this, b, 0.0f);
+    Start__15Act05_SteerBaseFif(this, anim, 0.0f);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

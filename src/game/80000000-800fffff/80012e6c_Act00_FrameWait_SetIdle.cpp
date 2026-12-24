@@ -3,7 +3,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Starts action k (7 when f is set) of an actor: remembers its position, picks the first animation x34 for the action
+/* Starts action k (7 when f is set) of an actor: remembers its position, picks the first animation idle_clip for the action
  * and starts it unless the running one is already in the range lo..hi given by 80012d64. SetAnim is the method of the
  * exact 800ad180, inlined. x20 is stored twice, as in the DOL (80012ec0, 80012ec4). */
 struct V4 {
@@ -42,12 +42,12 @@ struct O {
     V4 pos;
     int x20;
     int x24;
-    u8 x28;
+    u8 clip_offset;
     char p29[3];
-    int x2c;
+    int idle_kind;
     u8 x30;
     char p31[3];
-    int x34;
+    int idle_clip;
     u8 x38;
     u8 x39;
 };
@@ -70,24 +70,24 @@ void Init__8ActivityFiiUc(O *o, int a, int k, u8 f)
     o->pos = o->base.owner->pos;
     int id = k;
     if (f) id = 7;
-    o->x2c = id;
+    o->idle_kind = id;
     o->base.id = f ? 1 : 0;
-    Act00_FrameWait_GetIdleAnimRange(o, o->x2c, &lo, &hi);
-    switch (o->x2c) {
-    case 1: o->x34 = 0x1a; break;
-    case 2: o->x34 = 0x1a; break;
-    case 8: o->x34 = 0xf5; break;
-    case 3: o->x34 = 1; break;
-    case 4: o->x34 = 0x77; break;
-    case 5: o->x34 = 0x76; break;
-    case 6: o->x34 = 0x101; break;
-    case 7: o->x34 = 0xaf; break;
-    case 9: o->x34 = 0; break;
-    case 10: o->x34 = 0xf2; break;
-    default: o->x34 = 0; break;
+    Act00_FrameWait_GetIdleAnimRange(o, o->idle_kind, &lo, &hi);
+    switch (o->idle_kind) {
+    case 1: o->idle_clip = 0x1a; break;
+    case 2: o->idle_clip = 0x1a; break;
+    case 8: o->idle_clip = 0xf5; break;
+    case 3: o->idle_clip = 1; break;
+    case 4: o->idle_clip = 0x77; break;
+    case 5: o->idle_clip = 0x76; break;
+    case 6: o->idle_clip = 0x101; break;
+    case 7: o->idle_clip = 0xaf; break;
+    case 9: o->idle_clip = 0; break;
+    case 10: o->idle_clip = 0xf2; break;
+    default: o->idle_clip = 0; break;
     }
     in = 0;
-    if (o->x34 == lo && o->x2c != 4) in = 1;
+    if (o->idle_clip == lo && o->idle_kind != 4) in = 1;
     o->x38 = in;
     f32 r = Spread(0.1f);
     in = 0;
@@ -95,11 +95,11 @@ void Init__8ActivityFiiUc(O *o, int a, int k, u8 f)
     if (o->base.owner->anim.clip_id >= 0xee && o->base.owner->anim.clip_id <= 0xf1) in = 1;
     o->x39 = in;
     if (o->base.owner->anim.clip_id >= lo && o->base.owner->anim.clip_id <= hi) {
-        o->x28 = o->base.owner->anim.clip_id - lo;
+        o->clip_offset = o->base.owner->anim.clip_id - lo;
     } else {
-        o->x28 = 0;
+        o->clip_offset = 0;
         Character *e = o->base.owner;
-        int next = o->x34;
+        int next = o->idle_clip;
         if (next != e->anim.clip_id) ((Actor *)e)->SetAnim(next, 0.0f, 1.0f + r, 1);
     }
 }

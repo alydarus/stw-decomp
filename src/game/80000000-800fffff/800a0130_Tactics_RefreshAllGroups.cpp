@@ -23,15 +23,15 @@ template <class T, int N> struct Arr {
 };
 struct Owner {
     char p0[4];
-    void *x4;
+    void *owner;
     char p8[0x44 - 8];
-    u8 x44;
+    u8 next_group;
     char p45[0x64 - 0x45];
     Arr<Slot, 8> slot;
     char p104[0x120 - 0x104];
     u8 c80 : 1, c40 : 1;
     char p121[7];
-    Character *x128;
+    Character *rival;
 };
 extern "C" Character *Group_Refresh(Slot *, u8 i, int);
 extern "C" void fn_800a2548(Owner *, s8 i);
@@ -59,15 +59,15 @@ extern "C" void Tactics_RefreshAllGroups(Owner *o)
         if (found != 0 && (best == 0 || found->dist_sq > best->dist_sq)) best = found;
     }
     if (best != 0) {
-        if (o->c40) CombatManager_LeaveMelee(best->id, o->x4, 1);
-        else o->x128 = best;
+        if (o->c40) CombatManager_LeaveMelee(best->id, o->owner, 1);
+        else o->rival = best;
     }
-    o->x44 = 0;
+    o->next_group = 0;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Character, AT(Character, dist_sq, Shared_Character, health.dist_sq) && AT(Character, state, Shared_Character, health.slot) && AT(Character, id, Shared_Character, combat_mgr));
 SAME_LAYOUT(Slot, AT(Slot, character, Shared_AttackGroup, leader) && AFTER(Slot, p4, Shared_AttackGroup, flags) && sizeof(Slot) == sizeof(Shared_AttackGroup));
-SAME_LAYOUT(Owner, AT(Owner, x4, Shared_Health, owner) && AT(Owner, x44, Shared_Health, next_group) && AT(Owner, slot, Shared_Health, groups) &&
-    AFTER(Owner, p104, Shared_Health, flags120) && AT(Owner, x128, Shared_Health, rival));
+SAME_LAYOUT(Owner, AT(Owner, owner, Shared_Health, owner) && AT(Owner, next_group, Shared_Health, next_group) && AT(Owner, slot, Shared_Health, groups) &&
+    AFTER(Owner, p104, Shared_Health, flags120) && AT(Owner, rival, Shared_Health, rival));

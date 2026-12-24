@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct V3 { float x, y, z; } V3;
-typedef struct B { char p[6]; u16 x6; char p8[0xc4 - 8]; int char_type; } B;
+typedef struct B { char p[6]; u16 uid; char p8[0xc4 - 8]; int char_type; } B;
 typedef struct C { char p[0x58]; float x58; char p5c[0x84 - 0x5c]; float x84; } C;
 typedef struct A {
     char p[0x18];
@@ -44,7 +44,7 @@ extern double sin(double);
 void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
     a->last_hitter = b;
     a->last_attacker = b;
-    if (b) a->last_attacker_uid = b->x6;
+    if (b) a->last_attacker_uid = b->uid;
     if (a->flags233.a1) return;
     SoundSystem_PlayMeleeHitSounds(b, a);
     if (!a->flags23a.a6) {
@@ -87,7 +87,7 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(B, AT(B, x6, Shared_Character, uid) && AT(B, char_type, Shared_Character, char_type));
+SAME_LAYOUT(B, AT(B, uid, Shared_Character, uid) && AT(B, char_type, Shared_Character, char_type));
 SAME_LAYOUT(A, AT(A, pos_y, Shared_Character, pos.y) && AT(A, char_type, Shared_Character, char_type) && AT(A, flags233, Shared_Character, flags233) &&
     AT(A, flags23a, Shared_Character, flags23a) && AT(A, activity_flags, Shared_Character, activity) && AT(A, activity_flags2, Shared_Character, activity.data.flags.byte.lo) &&
     AT(A, health, Shared_Character, health) && AT(A, last_hitter, Shared_Character, health.last_hitter) && AT(A, last_attacker, Shared_Character, last_attacker) &&

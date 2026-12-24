@@ -72,26 +72,27 @@ extern "C" {
 extern V4 D_80385ab4;
 extern V4 D_80385ac4;
 extern short sda_m7358;
-extern void Path_CollectCellNodes(u32, u32, short, int *, int *, u8);
-extern void SortNearNodes(const V4 *, short, u8, int, int, int);
+struct NearNode;    /* 8 bytes: node number and flags, distance (8008c534) */
+extern void Path_CollectCellNodes(u32, u32, short, u32 *, NearNode **, u8);
+extern void SortNearNodes(const V4 *, short, u8, u32, struct NearNode *, int);
 }
 static inline u32 CellX(const V4 *v) { return (u32)(int)(320.0f + v->x) >> 4; }
 static inline u32 CellZ(const V4 *v) { return (u32)(int)(320.0f + v->z) >> 4; }
-static inline void Walk(V4 *p, short c, u8 flag, int *p1, int *p2, int x) {
+static inline void Walk(V4 *p, short c, u8 flag, u32 *count, NearNode **nodes, int x) {
     D_80385ac4.x = p->x;
     D_80385ac4.y = p->y;
     D_80385ac4.z = p->z;
     D_80385ac4.w = p->w;
     sda_m7358 = c;
-    Path_CollectCellNodes(CellX(p), CellZ(p), c, p1, p2, flag);
-    SortNearNodes(p, c, flag, *p1, *p2, x);
+    Path_CollectCellNodes(CellX(p), CellZ(p), c, count, nodes, flag);
+    SortNearNodes(p, c, flag, *count, *nodes, x);
 }
-extern "C" void Path_CollectNearNodes(V4 *__restrict a, V4 *__restrict b, short c, u8 flag, int *p1, int *p2, int x) {
+extern "C" void Path_CollectNearNodes(V4 *__restrict a, V4 *__restrict b, short c, u8 flag, u32 *count, NearNode **nodes, int x) {
     if (flag) {
         D_80385ab4 = V4(b->x - a->x, b->y - a->y, b->z - a->z); /* ORIGINAL READS UNSET VALUE: w is never written but copied (DOL stfs f6 at 8008bd5c; fix for PC port) */
         D_80385ab4 *= 1.0f / D_80385ab4.Len();
-        Walk(a, c, flag, p1, p2, x);
+        Walk(a, c, flag, count, nodes, x);
     } else {
-        Walk(b, c, flag, p1, p2, x);
+        Walk(b, c, flag, count, nodes, x);
     }
 }

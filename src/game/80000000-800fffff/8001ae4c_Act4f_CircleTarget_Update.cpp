@@ -1,4 +1,6 @@
 /* 8001ae4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act4f_CircleTarget_Update */
+/* Field names: target, target_heading, target_distance_sq: the target seen from the owner; distance_sq, last_distance_sq: to the place
+   it walks to (steer); circle_radius: between target and that place; blocked_time grows while it does not get nearer */
 /* Field names: anim_id, pos_x, pos_z (character_generated.h); steer_x, steer_z (800436a0: heading to steer and the
    wrapped turn). */
 //CPP
@@ -54,12 +56,12 @@ struct T {
     virtual V4 *f98();
 };
 struct S {
-    ActivityData base; char p10[0x20 - 0x10]; T *x20;
+    ActivityData base; char p10[0x20 - 0x10]; T *target;
     char p24[0x2c - 0x24];
-    f32 x2c, x30, x34, x38, x3c, x40;
+    f32 target_heading, distance_sq, circle_radius, target_distance_sq, side_angle, last_distance_sq;
     char p44[4];
-    int x48;
-    f32 x4c;
+    int ticks;
+    f32 blocked_time;
 };
 extern f32 D_80360434[];
 extern const f32 sda2_m7e78, sda2_m7ea0, sda2_m7e3c;
@@ -69,39 +71,39 @@ extern "C" u8 Act4f_CircleTarget_TurnTo(S *, f32);
 extern "C" void PickMove__18Act4f_CircleTargetFUc(S *, int);
 extern "C" void Act4f_CircleTarget_Update(S *s)
 {
-    s->x48++;
-    if (s->x20 == 0) {
+    s->ticks++;
+    if (s->target == 0) {
         PlayIdle__18Act4f_CircleTargetFv(s);
         return;
     }
-    s->x40 = s->x30;
+    s->last_distance_sq = s->distance_sq;
     {
         Character *o = s->base.owner;
         f32 dz = o->steer.z - o->pos.z;
         f32 dx = o->steer.x - o->pos.x;
-        s->x30 = dx * dx + dz * dz;
+        s->distance_sq = dx * dx + dz * dz;
     }
-    if (s->x30 < sda2_m7e78) {
+    if (s->distance_sq < sda2_m7e78) {
         PlayIdle__18Act4f_CircleTargetFv(s);
         return;
     }
     {
         Character *o = s->base.owner;
-        V4 *t = s->x20->f98();
+        V4 *t = s->target->f98();
         f32 dx, dz;
         dz = t->z - o->pos.z;
         dx = t->x - o->pos.x;
-        s->x2c = (f32)atan2(dx, dz);
-        s->x38 = dx * dx + dz * dz;
+        s->target_heading = (f32)atan2(dx, dz);
+        s->target_distance_sq = dx * dx + dz * dz;
     }
-    if (!Act4f_CircleTarget_TurnTo(s, s->x2c)) return;
+    if (!Act4f_CircleTarget_TurnTo(s, s->target_heading)) return;
     {
         Character *o = s->base.owner;
-        V4 *t = s->x20->f98();
+        V4 *t = s->target->f98();
         f32 dz = t->z - o->steer.z;
         f32 dx = t->x - o->steer.x;
         u8 a, b;
-        s->x34 = My_sqrtf(dx * dx + dz * dz);
+        s->circle_radius = My_sqrtf(dx * dx + dz * dz);
         a = 1;
         b = 0;
         switch (s->base.owner->anim.clip_id) {
@@ -121,23 +123,23 @@ extern "C" void Act4f_CircleTarget_Update(S *s)
         }
         if (!a) {
             int st = 0x1c;
-            s->x3c = wrap((f32)atan2(dx, dz) - s->x2c, 6.2831855f);
-            if (s->x3c < 0.0f) st = 0x1e;
-            if (s->x40 <= s->x30) {
-                if (s->x4c > sda2_m7e3c)
+            s->side_angle = wrap((f32)atan2(dx, dz) - s->target_heading, 6.2831855f);
+            if (s->side_angle < 0.0f) st = 0x1e;
+            if (s->last_distance_sq <= s->distance_sq) {
+                if (s->blocked_time > sda2_m7e3c)
                     PlayIdle__18Act4f_CircleTargetFv(s);
                 else
-                    s->x4c += D_80360434[1];
-            } else if (s->x4c > 0.0f) {
-                s->x4c -= D_80360434[1];
+                    s->blocked_time += D_80360434[1];
+            } else if (s->blocked_time > 0.0f) {
+                s->blocked_time -= D_80360434[1];
             }
             if (st != s->base.owner->anim.clip_id) PickMove__18Act4f_CircleTargetFUc(s, 1);
         } else {
-            s->x4c = 0.0f;
+            s->blocked_time = 0.0f;
             if (b) {
-                if (s->x38 > s->x34 * s->x34) PickMove__18Act4f_CircleTargetFUc(s, 0);
+                if (s->target_distance_sq > s->circle_radius * s->circle_radius) PickMove__18Act4f_CircleTargetFUc(s, 0);
             } else {
-                if (s->x38 < s->x34 * s->x34) PickMove__18Act4f_CircleTargetFUc(s, 0);
+                if (s->target_distance_sq < s->circle_radius * s->circle_radius) PickMove__18Act4f_CircleTargetFUc(s, 0);
             }
         }
     }

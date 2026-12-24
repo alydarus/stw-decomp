@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x34];
-    int x34;
+    int health;
 } Object_80072e3c;
 
 int HittableObject_GetHealth(Object_80072e3c *p) {
-    return p->x34;
+    return p->health;
 }

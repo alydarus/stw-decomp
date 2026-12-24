@@ -19,9 +19,9 @@ typedef struct V3 { f32 x, y, z; } V3;
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Bits;
 typedef struct Bits2 { u8 hi : 2, m : 2, lo : 4; } Bits2;
-struct Hd { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37(); virtual void w38(); virtual void w39(); virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52(); virtual void w53(); virtual void w54(); virtual void w55(); virtual void w56(); virtual void w57(); virtual void w58(); virtual void w59(); virtual void w60(); virtual void w61(); virtual void w62(); virtual void w63(); virtual void w64(); virtual void w65(); virtual void w66(); virtual void w67(); virtual void w68(); virtual void w69(); virtual void w70(); virtual void w71(); virtual void w72(); virtual void w73(); virtual void w74(); virtual void w75(); virtual void f138(int, int, int, int); };
+struct Hd { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7(); virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15(); virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23(); virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31(); virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35(); virtual void w36(); virtual void w37(); virtual void w38(); virtual void w39(); virtual void w40(); virtual void w41(); virtual void w42(); virtual void w43(); virtual void w44(); virtual void w45(); virtual void w46(); virtual void w47(); virtual void w48(); virtual void w49(); virtual void w50(); virtual void w51(); virtual void w52(); virtual void w53(); virtual void w54(); virtual void w55(); virtual void w56(); virtual void w57(); virtual void w58(); virtual void w59(); virtual void w60(); virtual void w61(); virtual void w62(); virtual void w63(); virtual void w64(); virtual void w65(); virtual void w66(); virtual void w67(); virtual void w68(); virtual void w69(); virtual void w70(); virtual void w71(); virtual void w72(); virtual void w73(); virtual void w74(); virtual void w75(); virtual void f138(void *, int, int, int); };
 typedef struct Cfg {
-    char p0[4]; f32 x4; char p8[0x40 - 8]; u16 impact_level_remap[9]; s16 max_health; char p54[0x63 - 0x54]; s8 arrow_block_skill; char p64[4];
+    char p0[4]; f32 mass; char p8[0x40 - 8]; u16 impact_level_remap[9]; s16 max_health; char p54[0x63 - 0x54]; s8 arrow_block_skill; char p64[4];
     u8 missile_damage; u8 missile_defence; char p6a[0x76 - 0x6a]; u8 experience; Bits2 b77; Bits b78; char p79; Bits b7a; Bits b7b;
 } Cfg;
 typedef struct Sk { char p0[0x60]; f32 x60[6][3]; char pa8[8]; int xb0[6]; } Sk;
@@ -32,7 +32,7 @@ typedef struct Mtx { f32 m[16]; } Mtx;
 typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; void *x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual int vf8();
-    char p4[2]; u16 x6; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; void *spawner; char pcc[0x188 - 0xcc];
+    char p4[2]; u16 uid; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; void *spawner; char pcc[0x188 - 0xcc];
     Tbl *skeleton; Mtx *bone_matrices; char p190[0x198 - 0x190]; f32 anim_time; char p19c[0x1ac - 0x19c]; int anim_id; char p1b0[0x233 - 0x1b0];
     Bits b233; Bits b234; Bits b235; char p236[0x23a - 0x236]; Bits b23a; char p23b[0x24c - 0x23b]; Bits b24c[2];
     char p24e[0x254 - 0x24e]; int activity_id; char p258[0x310 - 0x258]; Cfg *stats; char p314[0x31a - 0x314]; s16 health_hp;
@@ -225,7 +225,7 @@ static inline int HitPoints(Obj *o, u16 dmg, int part, u8 crit, u8 raw, u32 &ret
     return hp;
 }
 static inline bool Held(Obj *o) { return o->b234.b7; }
-extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int type, u8 p7, u8 p8, u8 p9, Bits *fl, f32 f)
+extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *source, int type, u8 p7, u8 p8, u8 p9, Bits *fl, f32 f)
 {
     int res;
     V4 mv;
@@ -308,7 +308,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
         if (fl->b6) m = 3;
         else if (fl->b7) m = 4;
         else if (p8) m = 2;
-        o->order_cur->f138(p5, hp, m, 0);
+        o->order_cur->f138(source, hp, m, 0);
         CountHit__7TacticsFP9Character(&o->stats, att);
         return 0;
     }
@@ -339,7 +339,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
         Character_AwardRescueXp(o, dead);
         s = Ent_CHARACTER_NAME_OVERRIDE_find(o);
         if (s == 0) {
-            CharacterNames_MakeName(D_803c1e58, buf, o->char_type, o->x6);
+            CharacterNames_MakeName(D_803c1e58, buf, o->char_type, o->uid);
             s = buf;
         }
         HealthBars_QueueHit(sda13_m7504 + 0xcd4, o->spawner, s, fn_80049518(o), o->stats->max_health, sv, r);
@@ -369,7 +369,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
             kd = 1;
         } else if (o->b234.b6) {
             st = 0xd;
-        } else if (o->stats->x4 < sda2_m796c && type == 5) {
+        } else if (o->stats->mass < sda2_m796c && type == 5) {
             st = 0x17;
             kd = Held(o);
         } else {
@@ -426,11 +426,11 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Cfg, AT(Cfg, x4, Shared_BattleStats, mass) && AT(Cfg, impact_level_remap, Shared_BattleStats, impact_level_remap) && AT(Cfg, max_health, Shared_BattleStats, max_health) &&
+SAME_LAYOUT(Cfg, AT(Cfg, mass, Shared_BattleStats, mass) && AT(Cfg, impact_level_remap, Shared_BattleStats, impact_level_remap) && AT(Cfg, max_health, Shared_BattleStats, max_health) &&
     AT(Cfg, arrow_block_skill, Shared_BattleStats, arrow_block_skill) && AT(Cfg, missile_damage, Shared_BattleStats, missile_damage) && AT(Cfg, missile_defence, Shared_BattleStats, missile_defence) &&
     AT(Cfg, experience, Shared_BattleStats, experience) && AT(Cfg, b77, Shared_BattleStats, flags77) && AT(Cfg, b78, Shared_BattleStats, flags78) &&
     AT(Cfg, p79, Shared_BattleStats, flags79) && AT(Cfg, b7a, Shared_BattleStats, flags7a) && AT(Cfg, b7b, Shared_BattleStats, flags7b));
-SAME_LAYOUT(Obj, AT(Obj, x6, Shared_Character, uid) && AT(Obj, progress, Shared_Character, progress) && AT(Obj, power, Shared_Character, power) &&
+SAME_LAYOUT(Obj, AT(Obj, uid, Shared_Character, uid) && AT(Obj, progress, Shared_Character, progress) && AT(Obj, power, Shared_Character, power) &&
     AT(Obj, char_type, Shared_Character, char_type) && AT(Obj, spawner, Shared_Character, spawner) && AT(Obj, skeleton, Shared_Character, anim.skeleton) &&
     AT(Obj, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Obj, anim_time, Shared_Character, anim.time) && AT(Obj, anim_id, Shared_Character, anim.clip_id) &&
     AT(Obj, b233, Shared_Character, flags233) && AT(Obj, b234, Shared_Character, flags234) && AT(Obj, b235, Shared_Character, flags235) &&

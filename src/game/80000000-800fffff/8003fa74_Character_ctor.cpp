@@ -47,13 +47,13 @@ struct S2d8 : S2d8b { int b; void *c; S2d8() { a = 0xd3; b = 0; c = 0; } };
 struct Elem_8009f1dc { char p[0x140]; Elem_8009f1dc(); };
 struct H76 { u16 h0 : 1, h1 : 1, h2 : 1, h3 : 1, h4 : 1, h5 : 1, h6 : 1, h7 : 1, h8 : 1, h9 : 1, r : 6; H76() : h0(1) {} };
 struct S450b {
-    int x0, x4, x8; char p0c[0x50 - 0xc]; f32 x50, x54, x58; char p5c[0x70 - 0x5c]; S450b *x70;
-    S450b() : x4(0), x8(0), x70(0) { x50 = 2000.0f; x54 = 2000.0f; x58 = 2000.0f; }
+    int x0, x4, x8; char p0c[0x50 - 0xc]; f32 x, y, z; char p5c[0x70 - 0x5c]; S450b *self;
+    S450b() : x4(0), x8(0), self(0) { x = 2000.0f; y = 2000.0f; z = 2000.0f; }
 };
 struct S450 : S450b {
     u16 p74; H76 f76;
-    char p78[0x8c - 0x78]; int x8c, x90; s8 x94; char p95[0xa8 - 0x95]; s16 xa8; u8 xaa, xab, xac; u8 pad; f32 xb0; u8 xb4; char pb5[0xcc - 0xb5];
-    S450() : x8c(0), x90(0), x94(-1), xa8(-2), xaa(0), xab(0), xac(1), xb0(0.0f) {}
+    char p78[0x8c - 0x78]; int owner, target; s8 x94; char p95[0xa8 - 0x95]; s16 xa8; u8 xaa, has_goal, xac; u8 pad; f32 xb0; u8 post_set; char pb5[0xcc - 0xb5];
+    S450() : owner(0), target(0), x94(-1), xa8(-2), xaa(0), has_goal(0), xac(1), xb0(0.0f) {}
 };
 struct M564 {
     int a, b; F8 f0, f1; u8 p[2];
@@ -64,23 +64,23 @@ struct M5f4 { char p[8]; };
 struct Own { void *o; int a, b, c; };
 struct Me40 { char p[0x2c]; };
 struct Character : EntityInterface {
-    Q48 x48;
+    Q48 sin_yaw;
     char p58[0x68 - 0x58];
-    M44 x68;
+    M44 xform;
     char pa8[0xbc - 0xa8];
-    int xbc;
-    int xc0;
-    int xc4;
-    int xc8;
+    int progress;
+    int power;
+    int char_type;
+    int spawner;
     char pcc[0xe0 - 0xcc];
     ActorAnimView m0e0;
     char p230[0x232 - 0x230];
-    u8 x232;
+    u8 alliance_group;
     F233 f233;
     F8 f234;
     F8 f235;
     F8 f236;
-    u8 x237;
+    u8 kill_flag;
     char p238[0x239 - 0x238];
     F8 f239;
     F8 f23a;
@@ -93,74 +93,74 @@ struct Character : EntityInterface {
     char p2e4[0x308 - 0x2e4];
     F8 f308;
     char p309[0x30c - 0x309];
-    u8 x30c;
+    u8 state30c;
     char p30d[0x310 - 0x30d];
     Elem_8009f1dc m310;
     S450 m450;
-    int x51c;
-    int x520;
-    void *x524;
-    int x528;
-    int x52c;
-    u8 x530;
+    int crowd_key;
+    int crowd;
+    void *chain_self;
+    int prev_in_crowd;
+    int next_in_crowd;
+    u8 queue_count;
     char p531[0x534 - 0x531];
-    int x534;
-    int x538;
-    int x53c;
-    int x540;
-    int x544;
-    int x548;
-    int x54c;
+    int queue;
+    int queue_room;
+    int order_cur;
+    int order_idle;
+    int order_next;
+    int combat_mgr;
+    int input_order;
     int x550;
     char p554[0x560 - 0x554];
-    int x560;
+    int reaction_table;
     M564 m564;
     P8 m570;
     P8 m578;
-    int x580;
-    int x584;
+    int nearby_count;
+    int nearby_max;
     P8 m588;
     P8 m590;
-    int x598;
-    int x59c;
+    int enemy_count;
+    int enemy_max;
     char p5a0[0x5a4 - 0x5a0];
     V3 x5a4;
     char p5b0[0x5b4 - 0x5b0];
-    int x5b4;
-    u8 x5b8[4];
-    int x5bc;
-    int x5c0;
+    int attack_target;
+    u8 drop_types[4];
+    int drop_count;
+    int aim_target;
     char p5c4[0x5cc - 0x5c4];
-    int x5cc;
+    int loaded;
     F8 f5d0;
     F8 f5d1;
     char p5d2[0x5e4 - 0x5d2];
-    int x5e4;
+    int last_attacker;
     char p5e8[0x5f0 - 0x5e8];
     int x5f0;
     M5f4 m5f4;
-    u8 x5fc;
-    u8 x5fd;
-    u8 x5fe;
+    u8 missile_hits;
+    u8 incoming;
+    u8 failed_count;
     char p5ff[0x604 - 0x5ff];
-    int x604;
-    int x608;
+    int prev_free;
+    int next_free;
     void *x60c;
     Own m610;
-    u8 x620[0x81c];
-    int xe3c;
+    u8 pool[0x81c];
+    int used;
     Me40 me40;
     u8 xe6c;
     char pe6d[0xe70 - 0xe6d];
     V3 xe70;
     char pe7c[0xe80 - 0xe7c];
     f32 xe80;
-    u8 xe84;
+    u8 can_jump;
     u8 xe85;
     Character();
-    void Clear() { for (int k = 0; k < 0x81c; k++) x620[k] = 0; }
+    void Clear() { for (int k = 0; k < 0x81c; k++) pool[k] = 0; }
 };
-Character::Character() : xc4(0x55) {
+Character::Character() : char_type(0x55) {
     S450 *s = &m450;
     SetActive__4PathFb(s, 0);
     s->f76.h3 = 0;
@@ -169,15 +169,15 @@ Character::Character() : xc4(0x55) {
     s->f76.h8 = 0;
     s->f76.h7 = 1;
     s->f76.h9 = 0;
-    s->x90 = 0;
-    s->x70 = s;
+    s->target = 0;
+    s->self = s;
     Stop__4PathFv(s);
-    x524 = 0;
-    x528 = 0;
-    x52c = 0;
-    x534 = 0;
-    x538 = 0;
-    x53c = 0;
+    chain_self = 0;
+    prev_in_crowd = 0;
+    next_in_crowd = 0;
+    queue = 0;
+    queue_room = 0;
+    order_cur = 0;
     m564.Reset();
     m570.a = 0;
     m570.b = 0;
@@ -187,8 +187,8 @@ Character::Character() : xc4(0x55) {
     m588.b = 0;
     m590.a = 0;
     m590.b = 0;
-    x5c0 = 0;
-    x5e4 = 0;
+    aim_target = 0;
+    last_attacker = 0;
     fn_800591bc(&m5f4);
     m610.o = this;
     m610.a = 0;
@@ -196,13 +196,13 @@ Character::Character() : xc4(0x55) {
     m610.c = 0;
     __ct__10HighlightsFPv(&me40, this);
     void *t;
-    x48.a = 1.0f;
-    x48.b = 0.0f;
-    x48.c = 0.0f;
-    x48.d = 1.0f;
-    xbc = 0;
-    xc0 = 0;
-    x530 = 0;
+    sin_yaw.a = 1.0f;
+    sin_yaw.b = 0.0f;
+    sin_yaw.c = 0.0f;
+    sin_yaw.d = 1.0f;
+    progress = 0;
+    power = 0;
+    queue_count = 0;
     f233.a0 = 1;
     f239.a2 = 0;
     f308.a0 = 0;
@@ -210,18 +210,18 @@ Character::Character() : xc4(0x55) {
     f308.a4 = 0;
     f234.a0 = 0;
     hang_time = 0;
-    xc8 = 0;
+    spawner = 0;
     Activities_InitSlot(m24c, this);
     m0e0.xe8.x = 0.0f;
     m0e0.xe8.y = 1.0f;
     m0e0.xe8.z = 0.0f;
-    x598 = 0;
-    x580 = 0;
-    x232 = 0x16;
-    x51c = 0;
-    x520 = 0;
-    x524 = this;
-    xe3c = -((unsigned)x620 & 0xf) & 0xf;
+    enemy_count = 0;
+    nearby_count = 0;
+    alliance_group = 0x16;
+    crowd_key = 0;
+    crowd = 0;
+    chain_self = this;
+    used = -((unsigned)pool & 0xf) & 0xf;
     Clear();
     x34.Set(0.0f, -30.0f, 0.0f);
     x5a4.Set(0.0f, 0.0f, 0.0f);
@@ -232,13 +232,13 @@ Character::Character() : xc4(0x55) {
     f235.a3 = 0;
     f23a.a2 = 0;
     f5d0.a0 = 0;
-    x5c0 = 0;
+    aim_target = 0;
     x5f0 = 0;
-    m450.xb4 = 0;
+    m450.post_set = 0;
     f234.a3 = 0;
     f234.a1 = 0;
     f235.a0 = 0;
-    x5cc = 0;
+    loaded = 0;
     f5d0.a1 = 0;
     f5d0.a2 = 0;
     f233.a3 = 0;
@@ -247,7 +247,7 @@ Character::Character() : xc4(0x55) {
     f239.a1 = 0;
     f236.a0 = 0;
     f23a.a0 = 0;
-    x237 = 0;
+    kill_flag = 0;
     f239.a0 = 1;
     f23a.a4 = 0;
     f23a.a6 = 0;
@@ -259,15 +259,15 @@ Character::Character() : xc4(0x55) {
     f23b.a5 = 0;
     f23b.a6 = 0;
     f5d1.a1 = 0;
-    x5fc = 0;
-    x5fd = 0;
-    x5fe = 0;
+    missile_hits = 0;
+    incoming = 0;
+    failed_count = 0;
     f5d0.a4 = 0;
     f5d0.a6 = 0;
     f5d0.a5 = 0;
     f5d0.a7 = 0;
     f5d0.a3 = 0;
-    x5e4 = 0;
+    last_attacker = 0;
     f235.a4 = 0;
     f239.a4 = 0;
     f235.a5 = 0;
@@ -277,35 +277,35 @@ Character::Character() : xc4(0x55) {
     f239.a7 = 0;
     f233.a4 = 0;
     f5d1.a3 = 0;
-    x5b4 = 0;
+    attack_target = 0;
     x5a4.Set(0.0f, 0.0f, 0.0f);
     f236.a3 = 0;
-    for (u8 k = 0; k < 4; k++) x5b8[k] = 0;
-    x5bc = 0;
+    for (u8 k = 0; k < 4; k++) drop_types[k] = 0;
+    drop_count = 0;
     Tactics_Init(&m310, this);
     t = sda_m7538;
     CellLink_Insert(&m610, t);
     x60c = t;
-    x540 = 0;
-    x544 = 0;
-    x548 = 0;
-    x54c = 0;
-    x560 = 0;
+    order_idle = 0;
+    order_next = 0;
+    combat_mgr = 0;
+    input_order = 0;
+    reaction_table = 0;
     x550 = 0;
     m564.Reset();
     x23c = -6.0f;
     m2d8.c = this;
-    x30c = 0;
+    state30c = 0;
     xe6c = 0;
     xe70.x = 0.0f;
     xe70.y = 0.0f;
     xe70.z = 0.0f;
     xe80 = 0.0f;
     xe85 = 0;
-    xe84 = 0;
+    can_jump = 0;
     f233.a2 = 0;
-    x608 = 0;
-    x604 = 0;
+    next_free = 0;
+    prev_free = 0;
     if (!sda_m7939) {
         D_8034c0fc.m[0][0] = 1.0f;
         D_8034c0fc.m[0][1] = 0.0f;
@@ -325,13 +325,13 @@ Character::Character() : xc4(0x55) {
         D_8034c0fc.m[3][3] = 1.0f;
         sda_m7939 = 1;
     }
-    x68 = D_8034c0fc;
-    x59c = 5;
-    x584 = 0xf;
-    PtrArray_Alloc_character_b(&m588, x59c, 0);
-    PtrArray_Alloc_character(&m590, x59c, 0);
-    PtrArray_Alloc_character_b(&m570, x584, 0);
-    PtrArray_Alloc_character(&m578, x584, 0);
+    xform = D_8034c0fc;
+    enemy_max = 5;
+    nearby_max = 0xf;
+    PtrArray_Alloc_character_b(&m588, enemy_max, 0);
+    PtrArray_Alloc_character(&m590, enemy_max, 0);
+    PtrArray_Alloc_character_b(&m570, nearby_max, 0);
+    PtrArray_Alloc_character(&m578, nearby_max, 0);
     m0e0.x144 = 0.0f;
     m0e0.x148 = 3.4028235e+38f;
 }
@@ -340,37 +340,37 @@ Character::Character() : xc4(0x55) {
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Elem_8009f1dc, sizeof(Elem_8009f1dc) == sizeof(Shared_Health));
 SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, x4, Shared_PathBody, x4) && AT(S450b, x8, Shared_PathBody, x8) &&
-    AT(S450b, x50, Shared_PathBody, goal.x) && AT(S450b, x54, Shared_PathBody, goal.y) && AT(S450b, x58, Shared_PathBody, goal.z) &&
-    AT(S450b, x70, Shared_PathBody, x70));
-SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, x74) && AT(S450, f76, Shared_PathBody, flags76) && AT(S450, x8c, Shared_PathBody, owner) &&
-    AT(S450, x90, Shared_PathBody, target) && AT(S450, x94, Shared_PathBody, x94) && AT(S450, xa8, Shared_PathBody, xa8) &&
-    AT(S450, xaa, Shared_PathBody, xaa) && AT(S450, xab, Shared_PathBody, has_goal) && AT(S450, xac, Shared_PathBody, xac) &&
-    AT(S450, pad, Shared_PathBody, xad) && AT(S450, xb0, Shared_PathBody, xb0) && AT(S450, xb4, Shared_PathBody, post_set) &&
+    AT(S450b, x, Shared_PathBody, goal.x) && AT(S450b, y, Shared_PathBody, goal.y) && AT(S450b, z, Shared_PathBody, goal.z) &&
+    AT(S450b, self, Shared_PathBody, x70));
+SAME_LAYOUT(S450, AT(S450, p74, Shared_PathBody, x74) && AT(S450, f76, Shared_PathBody, flags76) && AT(S450, owner, Shared_PathBody, owner) &&
+    AT(S450, target, Shared_PathBody, target) && AT(S450, x94, Shared_PathBody, x94) && AT(S450, xa8, Shared_PathBody, xa8) &&
+    AT(S450, xaa, Shared_PathBody, xaa) && AT(S450, has_goal, Shared_PathBody, has_goal) && AT(S450, xac, Shared_PathBody, xac) &&
+    AT(S450, pad, Shared_PathBody, xad) && AT(S450, xb0, Shared_PathBody, xb0) && AT(S450, post_set, Shared_PathBody, post_set) &&
     sizeof(S450) == sizeof(Shared_PathBody));
 SAME_LAYOUT(Own, AT(Own, o, Shared_CellLink, self) && AT(Own, a, Shared_CellLink, cell) && AT(Own, b, Shared_CellLink, prev) &&
     AT(Own, c, Shared_CellLink, next) && sizeof(Own) == sizeof(Shared_CellLink));
-SAME_LAYOUT(Character, AT(Character, x48, Shared_Character, sin_yaw) && AT(Character, x68, Shared_Character, xform) && AT(Character, xbc, Shared_Character, progress) &&
-    AT(Character, xc0, Shared_Character, power) && AT(Character, xc4, Shared_Character, char_type) && AT(Character, xc8, Shared_Character, spawner) &&
-    AT(Character, m0e0, Shared_Character, anim) && AT(Character, x232, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
+SAME_LAYOUT(Character, AT(Character, sin_yaw, Shared_Character, sin_yaw) && AT(Character, xform, Shared_Character, xform) && AT(Character, progress, Shared_Character, progress) &&
+    AT(Character, power, Shared_Character, power) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, spawner, Shared_Character, spawner) &&
+    AT(Character, m0e0, Shared_Character, anim) && AT(Character, alliance_group, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
     AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) && AT(Character, f236, Shared_Character, flags236) &&
-    AT(Character, x237, Shared_Character, kill_flag) && AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) &&
+    AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) &&
     AT(Character, f23b, Shared_Character, flags23b) && AT(Character, x23c, Shared_Character, x23c) && AT(Character, hang_time, Shared_Character, hang_time) &&
     AT(Character, m24c, Shared_Character, activity) && AT(Character, m2d8, Shared_Character, walk_activity) && AT(Character, f308, Shared_Character, flags308) &&
-    AT(Character, x30c, Shared_Character, state30c) && AT(Character, m310, Shared_Character, health) && AT(Character, m450, Shared_Character, path) &&
-    AT(Character, x51c, Shared_Character, crowd_key) && AT(Character, x520, Shared_Character, crowd) && AT(Character, x524, Shared_Character, chain_self) &&
-    AT(Character, x528, Shared_Character, prev_in_crowd) && AT(Character, x52c, Shared_Character, next_in_crowd) && AT(Character, x530, Shared_Character, queue_count) &&
-    AT(Character, x534, Shared_Character, queue) && AT(Character, x538, Shared_Character, queue_room) && AT(Character, x53c, Shared_Character, order_cur) &&
-    AT(Character, x540, Shared_Character, order_idle) && AT(Character, x544, Shared_Character, order_next) && AT(Character, x548, Shared_Character, combat_mgr) &&
-    AT(Character, x54c, Shared_Character, input_order) && AT(Character, x550, Shared_Character, x550) && AT(Character, x560, Shared_Character, reaction_table) &&
+    AT(Character, state30c, Shared_Character, state30c) && AT(Character, m310, Shared_Character, health) && AT(Character, m450, Shared_Character, path) &&
+    AT(Character, crowd_key, Shared_Character, crowd_key) && AT(Character, crowd, Shared_Character, crowd) && AT(Character, chain_self, Shared_Character, chain_self) &&
+    AT(Character, prev_in_crowd, Shared_Character, prev_in_crowd) && AT(Character, next_in_crowd, Shared_Character, next_in_crowd) && AT(Character, queue_count, Shared_Character, queue_count) &&
+    AT(Character, queue, Shared_Character, queue) && AT(Character, queue_room, Shared_Character, queue_room) && AT(Character, order_cur, Shared_Character, order_cur) &&
+    AT(Character, order_idle, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
+    AT(Character, input_order, Shared_Character, input_order) && AT(Character, x550, Shared_Character, x550) && AT(Character, reaction_table, Shared_Character, reaction_table) &&
     AT(Character, m564, Shared_Character, ladder) && AT(Character, m570, Shared_Character, nearby) && AT(Character, m578, Shared_Character, nearby_dist2) &&
-    AT(Character, x580, Shared_Character, nearby_count) && AT(Character, x584, Shared_Character, nearby_max) && AT(Character, m588, Shared_Character, enemies) &&
-    AT(Character, m590, Shared_Character, enemy_dist2) && AT(Character, x598, Shared_Character, enemy_count) && AT(Character, x59c, Shared_Character, enemy_max) &&
-    AT(Character, x5a4, Shared_Character, x5a4) && AT(Character, x5b4, Shared_Character, attack_target) && AT(Character, x5b8, Shared_Character, drop_types) &&
-    AT(Character, x5bc, Shared_Character, drop_count) && AT(Character, x5c0, Shared_Character, aim_target) && AT(Character, x5cc, Shared_Character, loaded) &&
-    AT(Character, f5d0, Shared_Character, flags5d0) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, x5e4, Shared_Character, last_attacker) &&
-    AT(Character, x5f0, Shared_Character, x5f0) && AT(Character, m5f4, Shared_Character, weapon_kind) && AT(Character, x5fc, Shared_Character, missile_hits) &&
-    AT(Character, x5fd, Shared_Character, incoming) && AT(Character, x5fe, Shared_Character, failed_count) && AT(Character, x604, Shared_Character, prev_free) &&
-    AT(Character, x608, Shared_Character, next_free) && AT(Character, x60c, Shared_Character, x60c) && AT(Character, m610, Shared_Character, link) &&
-    AT(Character, x620, Shared_Character, pool) && AT(Character, xe3c, Shared_Character, pool.used) && AT(Character, me40, Shared_Character, highlights) &&
+    AT(Character, nearby_count, Shared_Character, nearby_count) && AT(Character, nearby_max, Shared_Character, nearby_max) && AT(Character, m588, Shared_Character, enemies) &&
+    AT(Character, m590, Shared_Character, enemy_dist2) && AT(Character, enemy_count, Shared_Character, enemy_count) && AT(Character, enemy_max, Shared_Character, enemy_max) &&
+    AT(Character, x5a4, Shared_Character, x5a4) && AT(Character, attack_target, Shared_Character, attack_target) && AT(Character, drop_types, Shared_Character, drop_types) &&
+    AT(Character, drop_count, Shared_Character, drop_count) && AT(Character, aim_target, Shared_Character, aim_target) && AT(Character, loaded, Shared_Character, loaded) &&
+    AT(Character, f5d0, Shared_Character, flags5d0) && AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, last_attacker, Shared_Character, last_attacker) &&
+    AT(Character, x5f0, Shared_Character, x5f0) && AT(Character, m5f4, Shared_Character, weapon_kind) && AT(Character, missile_hits, Shared_Character, missile_hits) &&
+    AT(Character, incoming, Shared_Character, incoming) && AT(Character, failed_count, Shared_Character, failed_count) && AT(Character, prev_free, Shared_Character, prev_free) &&
+    AT(Character, next_free, Shared_Character, next_free) && AT(Character, x60c, Shared_Character, x60c) && AT(Character, m610, Shared_Character, link) &&
+    AT(Character, pool, Shared_Character, pool) && AT(Character, used, Shared_Character, pool.used) && AT(Character, me40, Shared_Character, highlights) &&
     AT(Character, xe6c, Shared_Character, xe6c) && AT(Character, xe70, Shared_Character, xe70) && AT(Character, xe80, Shared_Character, xe80) &&
-    AT(Character, xe84, Shared_Character, can_jump) && AT(Character, xe85, Shared_Character, xe85));
+    AT(Character, can_jump, Shared_Character, can_jump) && AT(Character, xe85, Shared_Character, xe85));

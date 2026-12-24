@@ -106,7 +106,7 @@ static inline void play(Character *e, int id, f32 start, f32 spd, u8 loop)
 
 struct Ctrl {
     ActivityData activity; char p10[0x14 - 0x10];
-    f32 x14;
+    f32 bow_pitch;
 };
 
 struct Stick {
@@ -139,7 +139,7 @@ extern "C" void Act1b_ReadyStance_GetBowAim(Ctrl *c, V4 *out, u8 *ok)
     if (h) {
         *out = *h->grip() - c->activity.owner->pos;
         *ok = 1;
-        Character_UpdateBowPitch(&c->x14, c->activity.owner, out);
+        Character_UpdateBowPitch(&c->bow_pitch, c->activity.owner, out);
         id = 0x6c;
     } else {
         f32 turn = ActiveCharacters_GetPlayerStick(D_80358f58)->x;

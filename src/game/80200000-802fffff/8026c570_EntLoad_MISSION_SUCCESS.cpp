@@ -39,8 +39,8 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
-extern "C" int TextManager_FindText(char *, int, int);
-extern "C" void Ent_MISSION_SUCCESS_init(Ent_MISSION_SUCCESS *, int, int);
+extern "C" char *TextManager_FindText(char *, const char *, int);
+extern "C" void Ent_MISSION_SUCCESS_init(Ent_MISSION_SUCCESS *, char *, const char *);
 typedef struct S8026c570 {
     char p0[0x3c];
     int  x3c;
@@ -51,7 +51,7 @@ extern "C" Ent_MISSION_SUCCESS *EntLoad_MISSION_SUCCESS(char *self, S8026c570 **
     S8026c570 *s = *argp;
     Ent_MISSION_SUCCESS *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_MISSION_SUCCESS;
     int a = EntityManager_find_text_database(self, s->x3c);
-    int off = *(int *)(self + 0x3c) + s->x44;
-    Ent_MISSION_SUCCESS_init(o, TextManager_FindText(D_80361bf8, off, a), off);
+    const char *name = *(char **)(self + 0x3c) + s->x44;
+    Ent_MISSION_SUCCESS_init(o, TextManager_FindText(D_80361bf8, name, a), name);
     return o;
 }

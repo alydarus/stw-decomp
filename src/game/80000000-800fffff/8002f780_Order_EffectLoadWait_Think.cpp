@@ -33,7 +33,7 @@ struct Act_8002f780 {
     Character *owner;
     u8 pad24[0x50 - 0x24];
     u32 x50;
-    void *x54;
+    void *anim;
     Listener_8002f780 *listener;
 
     void finish()
@@ -55,7 +55,7 @@ extern "C" void Order_EffectLoadWait_Think(Act_8002f780 *a)
         if (c->activity.data.id != 0xbc) {
             if (a->listener != NULL)
                 a->listener->vf14(&(*(V3 *)&c->pos), c);
-            Activities_StartStreamedAnim(&a->owner->activity.data, a->x54, 0);
+            Activities_StartStreamedAnim(&a->owner->activity.data, a->anim, 0);
         } else if (c->activity.data.flags.half.f2) {
             if (a->listener != NULL)
                 a->listener->vf1c();

@@ -1,7 +1,7 @@
 /* 8004ac08 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_PlayWeaponClashSound */
 #include "match/ctx.h"
 /* switch values from the jump tables 80316684 (first) and 8031665c (second); the third is a compare tree with its own 3..4 range */
-typedef struct E { char p0[0x14]; char x14[4]; } E;
+typedef struct E { char p0[0x14]; char pos[4]; } E;
 typedef struct G { int x; char p[0x40]; } G;
 extern E *sda_m7708;
 extern G D_803af484;
@@ -25,7 +25,7 @@ void Character_PlayWeaponClashSound(const E *a, E *b)
             case 8: j = 7; break;
             case 9: j = 8; break;
             }
-            if (j != 0xffffffff && k != 0xffffffff) SoundSystem_PlayAt(j, b->x14, k);
+            if (j != 0xffffffff && k != 0xffffffff) SoundSystem_PlayAt(j, b->pos, k);
         } else {
             int t = Character_GetWeaponSoundClass(sda_m7708);
             int u = Character_GetWeaponSoundClass(a != sda_m7708 ? a : b);

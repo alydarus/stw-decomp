@@ -12,7 +12,7 @@
    The pool index is used directly (80077f34..54, Xbox 0x186dae..c0). The width divisor has no zero check
    (80078184/80078270, Xbox 0x18763f).
    R's constructor takes the pointer (computed before the array construction); the record copy is the compiler's
-   memberwise copy (Xbox 0x186e4f: rep movsd of 0x65 words into x480 + i*0x194).
+   memberwise copy (Xbox 0x186e4f: rep movsd of 0x65 words into records + i*0x194).
    Grey-area calls, each with its evidence:
    - glyph width: the product is a named local cw before w += cw; the DOL has fmuls + fadds, and Xbox
      0x18763f..0x18764b also forms (scale / x32[0]) * x32[c] first and adds w after. The local off in 0x187700 has the
@@ -25,7 +25,7 @@
    - loop cursor cur: Xbox 0x186ee3 stores the cursor returned by 0x185d40 (Font_FindLineEnd) in the local slot
      [esp+0x14] and never writes the parameter home [ebp+8]; s itself as the cursor gives 13 OP + 30 REG.
    Undefined behaviour of the original, kept: when all 0x48 id slots are taken, the search in 0x187670 ends with
-   i = 0x48 and the code still uses x240[0x48], one past the end (GC 8007845c..80078470 stores +0x244 and loads
+   i = 0x48 and the code still uses ids[0x48], one past the end (GC 8007845c..80078470 stores +0x244 and loads
    +0x240 of that element, i.e. +0x484 and +0x480 of O. Xbox 0x187686 returns that address,
    0x186e5c reads the first word and 0x186e5e writes the second). No guard added.
    The line length and line count are also unchecked here (GC 80078090..a0 and 800782e0..8007831c,
@@ -61,7 +61,7 @@ struct R {
 struct P { int x0; int x4; };
 struct O {
     char p0[0x24]; char x24; char p25[3]; C4 colour; C4 base_colour; u16 flags; G x32[256]; char p232[0x238 - 0x232];
-    u32 next_record; int text_count; Arr<P, 0x48> x240; Arr<R, 0x48> x480; Q *pages; char p7624[0x762c - 0x7624]; u32 page;
+    u32 next_record; int text_count; Arr<P, 0x48> ids; Arr<R, 0x48> records; Q *pages; char p7624[0x762c - 0x7624]; u32 page;
     bool m24(u8 c) const { return x24 != 0 && c == x24; }
     f32 x1875e0(const char *s, f32 scale) {
         f32 w = 0.0f;
@@ -89,7 +89,7 @@ struct O {
         u32 i = next_record;
         for (int k = 0; k < 0x48; k++) {
             if (i >= 0x48) i = 0;
-            if (x480[i++].x8 == 0) {
+            if (records[i++].x8 == 0) {
                 next_record = i;
                 text_count++;
                 return i - 1;
@@ -100,15 +100,15 @@ struct O {
     P *x187670() {
         u32 i;
         for (i = 0; i < 0x48; i++) {
-            if (x240[i].x4 == -1) {
-                x240[i].x0 = i;
+            if (ids[i].x4 == -1) {
+                ids[i].x0 = i;
                 break;
             }
         }
-        return &x240[i];
+        return &ids[i];
     }
 };
-struct W { char p0[0xcbc]; char xcbc[4]; };
+struct W { char p0[0xcbc]; char overlay_sprites[4]; };
 extern "C" {
 extern W *sda_m7504;
 void *memcpy(void *dst, const void *src, unsigned long n);
@@ -153,10 +153,10 @@ extern "C" int Font_PrintText(O *o, char *s, const V4 *pos, const S2 *box, const
         }
     }
     r.x4 = o->x1876a0();
-    if (r.x4 != -1) o->x480[r.x4] = r;
+    if (r.x4 != -1) o->records[r.x4] = r;
     P *q = o->x187670();
     q->x4 = r.x4;
     int id = q->x0;
-    if (sda_m7504) OverlaySprites_AssignKey(sda_m7504->xcbc, id);
+    if (sda_m7504) OverlaySprites_AssignKey(sda_m7504->overlay_sprites, id);
     return id;
 }

@@ -60,7 +60,7 @@ struct Knockdown {
     char p22[2];
     int blowArg;
     char p28;
-    Bits8 x29;
+    Bits8 flags29;
     char p2a[2];
     Sound sound;
 };
@@ -164,7 +164,7 @@ static inline void Land(Knockdown *k, u8 hurt) {
     k->base.owner->flags234.b0 = hurt;
     a = k->base.owner;
     hurt = (a->flags233.b1 && !a->flags233.b3) ? 1 : hurt;
-    if (!hurt || k->x29.b1) {
+    if (!hurt || k->flags29.b1) {
         if (DiesOnLanding(a)) {
             if (!k->striker) a->flags23b.b2 = 0;
             else Character_TakeKnockdownDamage(a, k->striker);
@@ -184,10 +184,10 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
         Character_TakeImpact(k->striker, k->blow, k->base.owner, k->blowArg, 1);
         k->blow = 0xf;
     }
-    if (k->x29.b2) {
+    if (k->flags29.b2) {
         Character_SetAllianceGroupIfAlive(k->base.owner, 0x14);
-        k->x29.b1 = 1;
-        k->x29.b2 = 0;
+        k->flags29.b1 = 1;
+        k->flags29.b2 = 0;
     }
     if (k->stage == 1) {
         if (k->base.owner->pos.y - k->base.owner->ground_y < 0.0f) {
@@ -217,11 +217,11 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
         }
     }
     if (k->stage >= 2) {
-        if (!k->x29.b0) {
+        if (!k->flags29.b0) {
             const Joint *root = RootJoint(k->base.owner);
             standing.Set(root->m[0][3], root->m[1][3], root->m[2][3], unset);
             if (standing.y - k->base.owner->ground_y < 0.25f) {
-                k->x29.b0 = 1;
+                k->flags29.b0 = 1;
                 SpriteEffectsManager_StartDustImpactInAir(sda_m6a54, &standing);
             }
         }

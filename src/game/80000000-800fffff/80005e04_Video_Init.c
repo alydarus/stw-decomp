@@ -1,6 +1,6 @@
 /* 80005e04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Video_Init */
 #include "match/ctx.h"
-#include "match/ctx.h"
+#include "include/shared/uintptr.h"
 typedef struct RM {
     u32 viTVmode; u16 fbWidth; u16 efbHeight; u16 xfbHeight; u16 viXOrigin; u16 viYOrigin;
     u16 viWidth; u16 viHeight; u32 xFBmode; u8 field_rendering; u8 aa;
@@ -16,9 +16,9 @@ extern u8 sda_m78f4;
 extern u8 sda_m78f3;
 extern u16 sda_m7ff4;
 extern u16 sda_m7ff2;
-extern u32 sda_m7934;
-extern u32 sda_m7930;
-extern u32 sda_m792c;
+extern char *sda_m7934;    /* the two frame buffers */
+extern char *sda_m7930;
+extern char *sda_m792c;    /* the one that is drawn next */
 extern void *sda_m7928;
 extern void *sda_m7924;
 extern u32 sda_m791c;
@@ -40,11 +40,11 @@ u32 OSGetProgressiveMode(void);
 u32 OSGetEuRgb60Mode(void);
 void OSPanic(const char *, int, const char *, ...);
 void Video_SetupRenderMode(void);
-u32 OSGetArenaLo(void);
-u32 OSGetArenaHi(void);
-void OSSetArenaLo(u32);
-u32 OSInitAlloc(u32, u32, int);
-int OSCreateHeap(u32, u32);
+void *OSGetArenaLo(void);
+void *OSGetArenaHi(void);
+void OSSetArenaLo(void *);
+void *OSInitAlloc(void *, void *, int);
+int OSCreateHeap(void *, void *);
 void OSSetCurrentHeap(int);
 void VIConfigure(RM *);
 void Memory_Init(void);
@@ -58,31 +58,35 @@ void GXSetDispCopySrc(u16, u16, u16, u16);
 void GXSetDispCopyDst(u16, u16);
 void GXSetCopyFilter(u8, u8 (*)[2], int, u8 *);
 void GXSetPixelFmt(int, int);
-void GXCopyDisp(u32, int);
+void GXCopyDisp(void *, int);
 void SISetSamplingRate(int);
 void GXSetDispCopyGamma(int);
-void VISetNextFrameBuffer(u32);
+void VISetNextFrameBuffer(void *);
 void VIFlush(void);
 void VIWaitForRetrace(void);
 void DebugFont_SetScreenSize(u32, u32);
 void GXSetCopyClear(GXC, u32);
-void DebugFont_SetFrameBuffer(u32);
+void DebugFont_SetFrameBuffer(void *);
 void fn_802910a4(int);
-void DCFlushRange(u32, u32);
+void DCFlushRange(void *, u32);
 void VISetBlack(int);
 void GXSetDither(int);
 void LoadingBar_Init(void);
 
+/* next address that is a multiple of 32 */
+#define ROUND_UP_32(p) ((char *)(((uintptr)(p) + 31) & ~31))
+#define ROUND_DOWN_32(p) ((char *)((uintptr)(p) & ~31))
+
 static inline void initmem(void)
 {
-    u32 arenaLo;
-    u32 arenaHi;
+    char *arenaLo;
+    char *arenaHi;
     arenaLo = OSGetArenaLo();
     arenaHi = OSGetArenaHi();
     arenaLo = OSInitAlloc(arenaLo, arenaHi, 1);
     OSSetArenaLo(arenaLo);
-    arenaLo = (arenaLo + 31) & ~31;
-    arenaHi = arenaHi & ~31;
+    arenaLo = ROUND_UP_32(arenaLo);
+    arenaHi = ROUND_DOWN_32(arenaHi);
     OSSetCurrentHeap(OSCreateHeap(arenaLo, arenaHi));
     OSSetArenaLo(arenaLo = arenaHi);
 }
@@ -110,8 +114,8 @@ void Video_Init(void) {
     u8 v;
     u8 prog;
     u32 fbSize;
-    u32 arenaLo;
-    u32 arenaHi;
+    char *arenaLo;
+    char *arenaHi;
 
     VIInit();
     PADInit();
@@ -156,12 +160,12 @@ void Video_Init(void) {
     arenaLo = OSGetArenaLo();
     arenaHi = OSGetArenaHi();
     fbSize = (u16)(((u16)sda_m7ff8->fbWidth + 15) & ~15) * 0x200 * 2;
-    sda_m7934 = (arenaLo + 31) & ~31;
-    sda_m7930 = (sda_m7934 + fbSize + 31) & ~31;
+    sda_m7934 = ROUND_UP_32(arenaLo);
+    sda_m7930 = ROUND_UP_32(sda_m7934 + fbSize);
     sda_m792c = sda_m7930;
     sda_m7ff4 = sda_m7ff8->fbWidth;
     sda_m7ff2 = sda_m7ff8->efbHeight;
-    arenaLo = (sda_m7930 + fbSize + 31) & ~31;
+    arenaLo = ROUND_UP_32(sda_m7930 + fbSize);
     OSSetArenaLo(arenaLo);
     initmem();
     VIConfigure(sda_m7ff8);
@@ -210,7 +214,7 @@ void Video_Init(void) {
     fn_802910a4(7);
     DebugFont_SetFrameBuffer(sda_m7930);
     fn_802910a4(7);
-    DCFlushRange(0x80000000, 0x3000000);
+    DCFlushRange((void *)0x80000000, 0x3000000);
     VISetBlack(0);
     VIFlush();
     GXSetDither(1);

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x44];
-    int x44;
+    struct { f32 x, y, z, w; } position;
 } Object_8008d970;
 
 void *Ent_LADDER_GetPosition(Object_8008d970 *p) {
-    return &p->x44;
+    return &p->position;
 }

@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
-typedef struct { ActivityData base; char x10[4]; } O;
+typedef struct { ActivityData base; char bow_pitch[4]; } O;
 extern float D_80360434[];
 extern float fabsf_ptr(float *);
 extern void Character_UpdateBowPitch(char *, Character *, V4 *);
@@ -29,7 +29,7 @@ void Act5b_ArcherAim_Update(O *o) {
             Character *me = o->base.owner;
             set3(pv, tg->pos.x - me->pos.x, tg->pos.y - me->pos.y, tg->pos.z - me->pos.z);
             pv->w = w;
-            Character_UpdateBowPitch(o->x10, me, pv);
+            Character_UpdateBowPitch(o->bow_pitch, me, pv);
         }
         {
             float t = (float)atan2(pv->x, pv->z);

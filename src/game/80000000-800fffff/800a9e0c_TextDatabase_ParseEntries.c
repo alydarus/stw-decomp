@@ -1,9 +1,10 @@
 /* 800a9e0c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func TextDatabase_ParseEntries */
+/* Field names: keys: the [ ] parts, copied to key_text; texts: the { } parts, copied to text_text; 8007675c finds a text by its key */
 #include "match/ctx.h"
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char p[0x10]; char *x10; char **x14; char p18[4]; char *x1c; char **x20; int x24; } T;
+typedef struct { char p[0x10]; char *key_text; char **keys; char p18[4]; char *text_text; char **texts; int count; } T;
 extern char D_802f59a0[];
 extern char D_8031bc78[];
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
@@ -43,11 +44,11 @@ void TextDatabase_ParseEntries(T *o, char *str) {
         char *s, *e;
         int k;
         if (!(u8)cnt) {
-            o->x10 = Memory_Alloc(la, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
-            o->x14 = Memory_Alloc(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
-            o->x1c = Memory_Alloc(lb, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
-            o->x20 = Memory_Alloc(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
-            o->x24 = n;
+            o->key_text = Memory_Alloc(la, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->keys = Memory_Alloc(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->text_text = Memory_Alloc(lb, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->texts = Memory_Alloc(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->count = n;
         }
         n = 0;
         while (*p) {
@@ -59,9 +60,9 @@ void TextDatabase_ParseEntries(T *o, char *str) {
             } else {
                 s++;
                 k = e - s + 1;
-                memcpy(o->x10 + pa, s, k - 1);
-                o->x10[pa + k - 1] = 0;
-                o->x14[n] = o->x10 + pa;
+                memcpy(o->key_text + pa, s, k - 1);
+                o->key_text[pa + k - 1] = 0;
+                o->keys[n] = o->key_text + pa;
                 pa += k;
             }
             if ((s = Find__4TextFPcc(o, p, '{')) && (e = Find__4TextFPcc(o, s, '}'))) {
@@ -72,9 +73,9 @@ void TextDatabase_ParseEntries(T *o, char *str) {
                     int k2;
                     s++;
                     k2 = e - s + 1;
-                    memcpy(o->x1c + pb, s, k2 - 1);
-                    o->x1c[pb + k2 - 1] = 0;
-                    o->x20[n] = o->x1c + pb;
+                    memcpy(o->text_text + pb, s, k2 - 1);
+                    o->text_text[pb + k2 - 1] = 0;
+                    o->texts[n] = o->text_text + pb;
                     pb += k2;
                 }
                 n++;

@@ -1,4 +1,8 @@
 /* Order_UseBallista_UpdatePlayer @ 80037584  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, review edits by Codex GPT-6.3 Astra) */
+/* Field names: the order: killzone_id, killzone, target_mode, target_uid, target, time_left and weight as in 801d3c24 (the killzone calls notify,
+   80038f14); by_player = answer of owner->isPlayer (80037208); shooter registers with the killzone and owns the shots; pull_back goes to
+   BallistaCamera_SetPullBack. The ballista: kind 2 has a beam; camera_pos (80146d5c, 80191df8); fov 45 to 15 with the stick (80191d88);
+   muzzle, muzzle_index (80191a80); pitch, yaw (801900dc) */
 /* Field names: progress (character_generated.h); order_default (80044474); input (8005686c); active (8005bf10 /
    8005c168). */
 /* GC call shapes differing from signatures: 801919c4, 80191a50 and 80264810 return a byte here
@@ -63,14 +67,14 @@ struct Fighter {
 };
 struct Class_v8032e4c4 : EntityInterface {
     u8 p14[0x44 - 0x14];
-    int x44;
+    int kind;
     u8 p48[0x128 - 0x48];
-    V4 x128;
-    V4 pos;
+    V4 camera_pos;
+    V4 aim_point;
     u8 p148[0x174 - 0x148];
-    V4 x174[4];
+    V4 muzzle[4];
     u8 p1b4[4];
-    int x1b8;
+    int muzzle_index;
 };
 struct Stream {
     u32 x0;
@@ -81,11 +85,11 @@ struct Stream {
     u32 id;
 };
 struct Sound {
-    u32 x0;
-    u32 x4;
-    Flags8 x8;
+    u32 sample;    /* 801806ac */
+    void *def;
+    Flags8 flags;
     u8 gap9[3];
-    Stream **xc;
+    Stream **channel;
 };
 struct SceneLighting;
 
@@ -124,11 +128,11 @@ void Order_UseBallista_UpdatePlayer(GrabState *g);
 
 static inline u8 playing(Sound *h)
 {
-    if (h->x8.f80 == 0)
+    if (h->flags.f80 == 0)
         return 0;
-    if (h->xc != 0) {
-        Stream *s = *h->xc;
-        u32 serial = h->x0;
+    if (h->channel != 0) {
+        Stream *s = *h->channel;
+        u32 serial = h->sample;
         u8 yes = 0;
         if (h == s->link && serial == s->id) {
             if (s->active != 0 || (s->x0 != 0 && fn_80264810(s)))
@@ -180,21 +184,21 @@ struct GrabState {
     u8 p1d[3];
     Fighter *fighter;
     u8 p24[0x50 - 0x24];
-    void *x50;
+    void *squad_filter;
     u8 p54[4];
     int state;
-    Class_v8032e4c4 *victim;
+    Class_v8032e4c4 *ballista;
     u8 p60[0x80 - 0x60];
-    u8 x80;
-    f32 x84;
+    u8 pulling_back;
+    f32 pull_back;
     u8 p88[0xd0 - 0x88];
-    Sound xd0, xe0, xf0;
-    f32 x100;
+    Sound fire_sound, blocked_sound, turn_sound;
+    f32 fire_sound_time;    /* from then on the fire sound may start */
 
     void release() {
         flags.f40 = 0;
         Fighter *actor = fighter;
-        if (x50) actor->f239.f10 = 1;
+        if (squad_filter) actor->f239.f10 = 1;
         Entity_trigger_self(this);
         if (!flags.f40 && actor->current_order == this) Character_SetOrder(actor, actor->order_default, 1);
     }
@@ -205,66 +209,66 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
     if (g->fighter->f234.f02) return;
     Order_UseBallista_AimWithStick(g);
     PadInput **pad = g->fighter->progress->input;
-    if (pad_08_new(*pad) && Ent_BALLISTA3_HasLoad(g->victim)) Ent_BALLISTA3_StartReload(g->victim);
-    Ent_BALLISTA3_SetFireHeld(g->victim, pad_01_held(*pad));
-    if (g->victim->x44 == 2) {
-        FxHandle_update(&g->xd0, &g->fighter->pos);
-        FxHandle_update(&g->xe0, &g->fighter->pos);
-        FxHandle_update(&g->xf0, &g->fighter->pos);
+    if (pad_08_new(*pad) && Ent_BALLISTA3_HasLoad(g->ballista)) Ent_BALLISTA3_StartReload(g->ballista);
+    Ent_BALLISTA3_SetFireHeld(g->ballista, pad_01_held(*pad));
+    if (g->ballista->kind == 2) {
+        FxHandle_update(&g->fire_sound, &g->fighter->pos);
+        FxHandle_update(&g->blocked_sound, &g->fighter->pos);
+        FxHandle_update(&g->turn_sound, &g->fighter->pos);
     }
-    if (pad_01_new(*pad) && Ent_BALLISTA3_CanFire(g->victim) && g->victim->x44 == 2) {
+    if (pad_01_new(*pad) && Ent_BALLISTA3_CanFire(g->ballista) && g->ballista->kind == 2) {
         SoundSystem_PlayAt(0x23, &g->fighter->pos, 0);
-        g->x100 = 0.2f + D_80360434[0];
+        g->fire_sound_time = 0.2f + D_80360434[0];
     }
-    if (pad_01_held(*pad) && Ent_BALLISTA3_CanFire(g->victim)) {
-        if (g->victim->x44 == 2) {
-            if (g->xd0.x4 == 0) fn_801806ac(&g->xd0, SoundTables_Pick(0x24, 0));
-            if (g->xd0.x4 != 0 && !playing(&g->xd0) && D_80360434[0] >= g->x100) {
-                g->x100 = 0.0f;
-                FxHandle_stop(&g->xd0);
-                FxHandle_play(&g->xd0, &g->fighter->pos);
+    if (pad_01_held(*pad) && Ent_BALLISTA3_CanFire(g->ballista)) {
+        if (g->ballista->kind == 2) {
+            if (g->fire_sound.def == 0) fn_801806ac(&g->fire_sound, SoundTables_Pick(0x24, 0));
+            if (g->fire_sound.def != 0 && !playing(&g->fire_sound) && D_80360434[0] >= g->fire_sound_time) {
+                g->fire_sound_time = 0.0f;
+                FxHandle_stop(&g->fire_sound);
+                FxHandle_play(&g->fire_sound, &g->fighter->pos);
             }
         }
         V4 hit;
-        V4 start = g->victim->pos;
-        V4 dir = g->victim->pos - g->victim->x128;
+        V4 start = g->ballista->aim_point;
+        V4 dir = g->ballista->aim_point - g->ballista->camera_pos;
         Grid_StepRay(sda_m7538, &start, &dir, &hit);
-        V4 d = hit - g->victim->x174[g->victim->x1b8];
+        V4 d = hit - g->ballista->muzzle[g->ballista->muzzle_index];
         d.normalize();
         d *= direction_length;
-        if (g->victim->x44 != 2) {
+        if (g->ballista->kind != 2) {
             Order_UseBallista_Fire(g, &d);
         } else {
-            V4 from = g->victim->x174[g->victim->x1b8];
+            V4 from = g->ballista->muzzle[g->ballista->muzzle_index];
             EffectSet_update_beam(D_803d5988, g->fighter, &start, &from, &hit);
         }
-        Ent_BALLISTA3_Fire(g->victim);
+        Ent_BALLISTA3_Fire(g->ballista);
         Character_RumbleShort(g->fighter);
     } else {
-        g->x100 = 0.0f;
-        if (g->victim->x44 == 2) {
+        g->fire_sound_time = 0.0f;
+        if (g->ballista->kind == 2) {
             EffectSet_stop_beam(D_803d5988);
-            if (playing(&g->xd0)) FxHandle_stop(&g->xd0);
-            if (pad_01_held(*pad) && !Ent_BALLISTA3_CanFire(g->victim)) {
-                if (g->xe0.x4 == 0) fn_801806ac(&g->xe0, SoundTables_Pick(0x25, 0));
-                if (g->xe0.x4 != 0 && !playing(&g->xe0)) FxHandle_play(&g->xe0, &g->fighter->pos);
+            if (playing(&g->fire_sound)) FxHandle_stop(&g->fire_sound);
+            if (pad_01_held(*pad) && !Ent_BALLISTA3_CanFire(g->ballista)) {
+                if (g->blocked_sound.def == 0) fn_801806ac(&g->blocked_sound, SoundTables_Pick(0x25, 0));
+                if (g->blocked_sound.def != 0 && !playing(&g->blocked_sound)) FxHandle_play(&g->blocked_sound, &g->fighter->pos);
             }
         }
     }
-    u8 alpha = 0x80 - (int)(4.0f * (128.0f * g->x84));
+    u8 alpha = 0x80 - (int)(4.0f * (128.0f * g->pull_back));
     if (alpha > 0x80) alpha = 0x80;
     SceneLighting_SetAlpha(&D_8038d9e0, alpha);
-    BallistaCamera_SetPullBack(4.0f * g->x84);
-    if (g->x80) {
-        g->x84 += 8.0f * D_80360434[1];
-        if (g->x84 > 0.1f) g->x80 = 0;
-    } else if (g->x84 < 0.0f) {
+    BallistaCamera_SetPullBack(4.0f * g->pull_back);
+    if (g->pulling_back) {
+        g->pull_back += 8.0f * D_80360434[1];
+        if (g->pull_back > 0.1f) g->pulling_back = 0;
+    } else if (g->pull_back < 0.0f) {
         SceneLighting_RestoreColour(&D_8038d9e0);
     } else {
-        g->x84 -= D_80360434[1];
+        g->pull_back -= D_80360434[1];
     }
     if (pad_04_new(*pad)) {
-        g->victim->Use((EntityInterface *)g->fighter, 0);
+        g->ballista->Use((EntityInterface *)g->fighter, 0);
         g->release();
     }
 }

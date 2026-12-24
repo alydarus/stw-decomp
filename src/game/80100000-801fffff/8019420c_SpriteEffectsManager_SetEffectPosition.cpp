@@ -14,6 +14,7 @@
  * take the index inside the pool in r4; those of slots 7, 8 and 9 also read r5 (800e36d4, 801c01d8;
  * 8019f46c, 801a3460; 802259c4). Slots 10 and 11 have no override; their extra arguments come from the
  * callers of 80193fbc (r5, r6 = 3) and 80193f64 (r5 = 0x28, f1). */
+struct V4;    /* a point: 801c01d8, 800e36d4 */
 struct V800bc6f4 {
     virtual void f_800bc6f4();
     virtual void f_800bc6f8();
@@ -22,8 +23,8 @@ struct V800bc6f4 {
     virtual void f_800b9b48(int);
     virtual void f_800bc704(int);
     virtual void f_800bc708(int);
-    virtual int f_800bc70c(int, int);
-    virtual void f_800bc714(int, int);
+    virtual int f_800bc70c(int, const struct V4 *);
+    virtual void f_800bc714(int, const struct V4 *);
     virtual void f_800bc718(int, int);
     virtual void f_800bc720(int, int, int);
     virtual void f_800bc71c(int, int, f32);
@@ -44,12 +45,12 @@ struct EffectTable {
     Effect effect[500];
 };
 
-extern "C" void SpriteEffectsManager_SetEffectPosition(EffectTable *t, const int *ph, int a) {
+extern "C" void SpriteEffectsManager_SetEffectPosition(EffectTable *t, const int *ph, const V4 *position) {
     int h = *ph;
     if (h != -1) {
         int e = t->slot[h];
         if (e != -1) {
-            t->effect[e].system->f_800bc714(t->effect[e].id, a);
+            t->effect[e].system->f_800bc714(t->effect[e].id, position);
         }
     }
 }

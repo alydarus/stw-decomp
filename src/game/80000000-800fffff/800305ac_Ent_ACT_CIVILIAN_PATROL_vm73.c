@@ -6,7 +6,7 @@
    neighbours for the panic activity, 0x1e. vm73: slot +0x124 of that vtable. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-typedef struct { char p[0x20]; Character *e; char p24[0x70]; float x94; float x98; char p9c[0x18]; int state; void *chat_manager_id; unsigned char bbc, bbd; char pbe[2]; void *chat_manager; } O;
+typedef struct { char p[0x20]; Character *e; char p24[0x70]; float stand_time; float talk_delay; char p9c[0x18]; int state; void *chat_manager_id; unsigned char bbc, bbd; char pbe[2]; void *chat_manager; } O;
 extern int sda_m6630;
 extern char D_8035b330[];
 extern int Rng_int(void *, int);
@@ -19,10 +19,10 @@ void Ent_ACT_CIVILIAN_PATROL_vm73(O *o) {
     e->walk_state = 0;
     a = Rng_int(&sda_m6630, 0x1e);
     b = Rng_int(&sda_m6630, 0x1e);
-    o->x98 = (float)(b + a);
+    o->talk_delay = (float)(b + a);
     a = Rng_int(&sda_m6630, 0x5a);
     b = Rng_int(&sda_m6630, 0x5a);
-    o->x94 = (float)(b + a);
+    o->stand_time = (float)(b + a);
     o->state = 0;
     Ent_ACT_CIVILIAN_PATROL_SetState0(o);
     o->bbc = 0;

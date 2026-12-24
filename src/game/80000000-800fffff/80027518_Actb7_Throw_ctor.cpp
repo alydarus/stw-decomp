@@ -1,4 +1,6 @@
 /* 80027518 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11Actb7_ThrowFP9CharacterP9CharacterP2Tg */
+/* Field names: victim, victim_uid: the character that is held (checked in the destructor 80027898); throw_target: what it is thrown at (80029318);
+   saved_health_mode: 80027f74 keeps the mode of the victim, 80028d90 puts it back; clip: the hold animation that plays */
 /* Field names: character_generated.h; members of the activity from +0x10: 80022df4. */
 //CPP
 #include "match/ctx.h"
@@ -18,13 +20,13 @@ struct Tg {
 /* CombatActivity (80022df4) */
 struct CombatActivity : Activity {
     virtual ~CombatActivity();
-    float x10; float x14; Character *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; Bits8 x3a; unsigned char x3b;
-    char p3c[0x44 - 0x3c]; int x44; Bits8 x48;
-    Tg *x4c; char p50[0x58 - 0x50]; u8 x58; char p59[0x60 - 0x59]; Bits8 x60;
+    float x10; float x14; Character *victim; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; Bits8 x3a; unsigned char x3b;
+    char p3c[0x44 - 0x3c]; int clip; Bits8 flags48;
+    Tg *throw_target; char p50[0x58 - 0x50]; u8 x58; char p59[0x60 - 0x59]; Bits8 flags60;
     CombatActivity(Character *o, int n, Character *h, const V4 *z);
 };
 struct CombatActivity2 : CombatActivity {
-    CombatActivity2(Character *o, Character *h) : CombatActivity(o, 0xb7, h, 0) { x48.b0 = 0; o->flags235.b5 = 0; }
+    CombatActivity2(Character *o, Character *h) : CombatActivity(o, 0xb7, h, 0) { flags48.b0 = 0; o->flags235.b5 = 0; }
     virtual ~CombatActivity2();
 };
 struct Actb7_Throw : CombatActivity2 { Actb7_Throw(Character *o, Character *h, Tg *t); virtual ~Actb7_Throw(); };
@@ -52,40 +54,40 @@ static inline void loop(Character *o, int clip) {
 }
 Actb7_Throw::Actb7_Throw(Character *o, Character *h, Tg *t) : CombatActivity2(o, h) {
     Actb7_Throw *x = this;
-    x->x60.b0 = 0;
+    x->flags60.b0 = 0;
     x->owner->state30c.b1 = 1;
-    x->x4c = 0;
+    x->throw_target = 0;
     if (t && t->owner() != h) {
         V4 *p = t->pos();
         float dx, dy, dz;
         dy = p->y - h->pos.y;
         dx = p->x - h->pos.x;
         dz = p->z - h->pos.z;
-        if (dx * dx + dy * dy + dz * dz > 25.0f) x->x4c = t;
+        if (dx * dx + dy * dy + dz * dz > 25.0f) x->throw_target = t;
     }
     x->byte().hi.b2 = 0;
     x->byte().hi.b1 = 0;
-    x->x48.b0 = 0;
+    x->flags48.b0 = 0;
     x->x14 = 0.0f;
-    x->x44 = 0x42;
+    x->clip = 0x42;
     if (o->char_type == 9 && h) {
         float ang = (float)atan2(h->pos.x - x->owner->pos.x, h->pos.z - x->owner->pos.z);
         float a = wrap(ang - x->owner->yaw, 6.2831855f);
-        if (fabsf_ptr(&a) > 1.5707964f) x->x44 = 0x46;
+        if (fabsf_ptr(&a) > 1.5707964f) x->clip = 0x46;
     }
-    loop(x->owner, x->x44);
+    loop(x->owner, x->clip);
     x->f6 = 0;
     x->x58 = 0;
     x->owner->flags5d0.b5 = 1;
     x->owner->flags5d0.b6 = 1;
     if (x->owner->char_type == 0x2f || x->owner->char_type == 9) x->owner->flags5d0.b7 = 1;
     {
-        Character *q = x->x18;
+        Character *q = x->victim;
         if (q->combat_mgr) {
             q->activity.data.flags.byte.hi.b1 = 1;
             q->activity.data.flags.byte.hi.b4 = 1;
             q->activity.data.flags.byte.lo.b3 = 1;
-            Activities_StartThrown(&x->x18->activity.data, x->owner, 0, 1);
+            Activities_StartThrown(&x->victim->activity.data, x->owner, 0, 1);
         }
     }
 }

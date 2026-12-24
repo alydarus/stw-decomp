@@ -1,4 +1,5 @@
 /* 8009cc7c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Parser_ParseEffectFile */
+/* Field names: the particle block has the names of the keywords that 8009d79c reads into it */
 //CPP
 #include "match/ctx.h"
 
@@ -116,10 +117,10 @@ typedef struct P {
     int emissions;
 } P;
 typedef struct Q {
-    char p0[4]; s16 x4; u16 x6; float x8; int xc, x10, x14, x18, x1c;
-    char p20[0x24]; float x44, x48; u8 x4c; char p4d[0x33];
-    float x80, x84; char p88[0xc]; float x94, x98; char p9c[4]; float xa0, xa4, xa8;
-    char pac[8]; float xb4, xb8; int xbc; char pc0[8]; float xc8, xcc; int xd0; char pd4[4]; float xd8, xdc; char pe0[4];
+    char p0[4]; s16 samples; u16 texture; float anim_speed; int anim_first, anim_last, anim_mode, frame_min, frame_max;
+    char p20[0x24]; float rotation_begin, rotation_finish; u8 rotation_both_signs; char p4d[0x33];
+    float density_begin, density_finish; char p88[0xc]; float rgb_begin, rgb_finish; char p9c[4]; float alpha_begin, alpha_finish, alpha_fadein_time;
+    char pac[8]; float x_size_begin, x_size_finish; int xscale_justification; char pc0[8]; float y_size_begin, y_size_finish; int yscale_justification; char pd4[4]; float airresist_begin, airresist_finish; char pe0[4];
 } Q;
 typedef struct C { int n; P *p; Q *q; } C;
 extern char D_8031baa8[];
@@ -241,33 +242,33 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
                 } else if (stricmp(key, "PARTICLE") == 0) {
                     Q *nq = (Q *)Memory_Alloc(0xe4, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                     if (nq) {
-                        nq->x8 = 0.0f;
-                        nq->x10 = 0;
-                        nq->xc = 0;
-                        nq->x14 = 0;
-                        nq->x1c = 0;
-                        nq->x18 = 0;
-                        nq->x80 = 0.0f;
-                        nq->xb4 = 0.0f;
-                        nq->xc8 = 0.0f;
-                        nq->xa0 = 0.0f;
-                        nq->x94 = 0.0f;
-                        nq->xd8 = 0.0f;
-                        nq->x44 = 0.0f;
-                        nq->x84 = 1.0f;
-                        nq->xb8 = 1.0f;
-                        nq->xcc = 1.0f;
-                        nq->xa4 = 1.0f;
-                        nq->x98 = 1.0f;
-                        nq->xdc = 1.0f;
-                        nq->x48 = 1.0f;
-                        nq->x4c = 0;
-                        nq->xbc = 0;
-                        nq->xd0 = 0;
-                        nq->xa8 = 0.0f;
-                        nq->x1c = 0;
-                        nq->x18 = 0;
-                        nq->x4 = 1;
+                        nq->anim_speed = 0.0f;
+                        nq->anim_last = 0;
+                        nq->anim_first = 0;
+                        nq->anim_mode = 0;
+                        nq->frame_max = 0;
+                        nq->frame_min = 0;
+                        nq->density_begin = 0.0f;
+                        nq->x_size_begin = 0.0f;
+                        nq->y_size_begin = 0.0f;
+                        nq->alpha_begin = 0.0f;
+                        nq->rgb_begin = 0.0f;
+                        nq->airresist_begin = 0.0f;
+                        nq->rotation_begin = 0.0f;
+                        nq->density_finish = 1.0f;
+                        nq->x_size_finish = 1.0f;
+                        nq->y_size_finish = 1.0f;
+                        nq->alpha_finish = 1.0f;
+                        nq->rgb_finish = 1.0f;
+                        nq->airresist_finish = 1.0f;
+                        nq->rotation_finish = 1.0f;
+                        nq->rotation_both_signs = 0;
+                        nq->xscale_justification = 0;
+                        nq->yscale_justification = 0;
+                        nq->alpha_fadein_time = 0.0f;
+                        nq->frame_max = 0;
+                        nq->frame_min = 0;
+                        nq->samples = 1;
                     }
                     c->q = nq;
                     pt = nq;
@@ -286,7 +287,7 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
             break;
         case 7:
             if (*q == '{') {
-                pt->x6 = idx;
+                pt->texture = idx;
                 state = 8;
             }
             break;

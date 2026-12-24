@@ -2,18 +2,19 @@
    In the class table at 0x80311608 and 1 other tables. */
 #include "match/ctx.h"
 
-typedef struct { char p0[0x40]; int size; } Source;
-typedef struct { Source *source; u8 *low; u8 *end; int xc; int x10; u8 *position; } Writer;
+/* fields as in the readers 8000bcac and 8000bee4 */
+typedef struct FileRecord { char p0[0x40]; u8 *buffer; } FileRecord;
+typedef struct PackedFile { FileRecord *record; u8 *begin; u8 *end; u8 *base; u8 *limit; u8 *cur; } PackedFile;
 
-u8 PackedFile_PutBack(Writer *w, u8 value) {
-    w->position--;
-    if (w->position < w->low || w->end <= w->position) {
-        int offset = w->position - (u8 *)w->xc;
-        w->x10 = w->source->size + (w->x10 - w->xc) - offset;
-        w->xc = w->source->size - offset;
-        w->low = w->position = (u8 *)w->source->size;
-        w->end = w->low + 1;
+u8 PackedFile_PutBack(PackedFile *file, u8 value) {
+    file->cur--;
+    if (file->cur < file->begin || file->end <= file->cur) {
+        int offset = file->cur - file->base;
+        file->limit = file->record->buffer + (file->limit - file->base) - offset;
+        file->base = file->record->buffer - offset;
+        file->begin = file->cur = file->record->buffer;
+        file->end = file->begin + 1;
     }
-    *w->position = value;
+    *file->cur = value;
     return 1;
 }

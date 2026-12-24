@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef struct E { char p[8]; float duration; } E;
 typedef struct Skeleton { char p[0xc]; E *anim_data[1]; } Skeleton;
-typedef struct O { ActivityData base; char p10[0x18 - 0x10]; Bits8 x18; } O;
+typedef struct O { ActivityData base; char p10[0x18 - 0x10]; Bits8 flags18; } O;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void fn_80046ad0(Character *);
@@ -43,11 +43,11 @@ void Activity_ArrowOnGround_AnimEnded(O *o) {
         switch (a->anim.clip_id) {
         case 0xb5:
             setState(a, 0xa8, 0.0f, 1.0f, 1);
-            o->x18.b0 = 1;
+            o->flags18.b0 = 1;
             break;
         case 0xb4:
             setState(a, 0xa1, 0.0f, 1.0f, 1);
-            o->x18.b0 = 1;
+            o->flags18.b0 = 1;
             break;
         case 0xa8:
         case 0xa1:

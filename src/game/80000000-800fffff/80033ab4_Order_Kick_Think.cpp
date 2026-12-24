@@ -18,7 +18,7 @@ struct Order {
     Character *owner;
     char p24[0x50 - 0x24];
     u32 squad_filter;
-    char x54[0x10];
+    char position[0x10];
     f32 x64;
     int x68;
     void *x6c;
@@ -39,7 +39,7 @@ static inline void Finish(Order *o) {
 extern "C" void Activities_StartKick(ActivityData *, int, void *, void *, f32);
 extern "C" void Order_Kick_Think(Order *o) {
     if (!o->started) {
-        Activities_StartKick(&o->owner->activity.data, o->x68, o->x6c, o->x54, o->x64);
+        Activities_StartKick(&o->owner->activity.data, o->x68, o->x6c, o->position, o->x64);
         o->started = 1;
     } else if (o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1) {
         Finish(o);

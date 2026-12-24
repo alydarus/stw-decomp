@@ -31,7 +31,7 @@ extern "C" const C4 D_802f60a8[];
 extern "C" f32 D_80360434[];
 extern "C" f32 sda13_m7528;
 struct O {
-    Hd *b0; u32 i0; Hd *b1; u32 i1; u32 lvl; int x14; u32 x18; u32 x1c; u32 x20; s16 x24; s16 x26;
+    Hd *b0; u32 i0; Hd *b1; u32 i1; u32 lvl; int x14; u32 height; u32 width; u32 glow_size; s16 left; s16 top;
     u8 cnt; char p29[3]; f32 step; f32 timer; s8 *fl;
 };
 #define NEXT { k++; if (k == 16) { k = 0; h++; } }
@@ -68,29 +68,29 @@ extern "C" void PowerBars_Update(O *o, u32 lvl)
         if (c > 0) o->fl[i] = -c;
         else if (c == 0) o->fl[i] = -1;
     }
-    x = o->x24;
-    y = o->x26;
+    x = o->left;
+    y = o->top;
     k = o->i0;
     h = find(o->b0, k, k);
     lvl = o->lvl;
     for (i = 0; i < o->cnt; i++) {
-        h->size(k, o->x1c, o->x18);
+        h->size(k, o->width, o->height);
         NEXT
         if (lvl < 100) {
-            t = o->x1c;
+            t = o->width;
             n = lvl * (t - 14) / 100 + 4;
             if (n != 0) {
-                y = (t - n) / 2.0f + o->x26;
+                y = (t - n) / 2.0f + o->top;
                 h->uv(k, D_802f60a8[86].r, D_802f60a8[86].a - n, D_802f60a8[86].b, D_802f60a8[86].a);
                 h->pos(k, x, y);
-                h->size(k, n, o->x18);
+                h->size(k, n, o->height);
             } else {
                 h->hide(k);
             }
         } else {
             h->uv(k, D_802f60a8[86]);
             h->pos(k, x, y);
-            h->size(k, o->x1c, o->x18);
+            h->size(k, o->width, o->height);
         }
         if (lvl > 100) lvl -= 100;
         else lvl = 0;
@@ -116,7 +116,7 @@ extern "C" void PowerBars_Update(O *o, u32 lvl)
             else { o->fl[i] = 23; v = 23; }
         } else if (c > 16) { o->fl[i] = o->fl[i] - 1; v = o->fl[i]; }
         else v = 16;
-        w = o->x20 * v / 16;
+        w = o->glow_size * v / 16;
         h->size(k, w, w);
         NEXT
         h->size(k, w, w);
@@ -128,7 +128,7 @@ extern "C" void PowerBars_Update(O *o, u32 lvl)
         c = o->fl[i];
         if (c > 0) {
             o->fl[i]--;
-            w = o->x20 * o->fl[i] / 16;
+            w = o->glow_size * o->fl[i] / 16;
             h->size(k, w, w);
             NEXT
             h->size(k, w, w);

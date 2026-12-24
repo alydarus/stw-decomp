@@ -11,6 +11,8 @@
  * ORIGINAL READS UNSET VALUE. At 800109c4, f31 supplies probe.w without an earlier
  * definition. On switch paths that leave next unset, 80010bcc or 80010ca8 stores r29.
  */
+/* Field names: anim, first_anim, second_anim: the dodge in hand and the ones before it in a chain; heading: turned to when flags14.b1 is set, else to the target;
+   the clip: duration, distance, travel (8003cc60) */
 /* Field names: anim_player.h; character_generated.h; radius (80041ecc: twice this is kept from the map edge; 80041c88
    adds two of them); path (Path::SetActive 8008ad54). */
 #include "match/ctx.h"
@@ -29,10 +31,10 @@ static inline V operator+(const V &l, const V &r) { return V(l.x + r.x, l.y + r.
 
 struct S_800108c0 {
     u8 gap0[8];
-    f32 x8;
+    f32 duration;
     u8 gapc[4];
-    f32 x10;
-    f32 x14, x18, x1c;
+    f32 distance;
+    f32 travel_x, travel_y, travel_z;
 };
 
 struct Skeleton {
@@ -101,31 +103,31 @@ static inline void update_xe0(Character *w, int id, f32 rate)
 
 struct O_800108c0 {
     ActivityData base; char p10[0x14 - 0x10];
-    Bits8 x14;
-    u8 x15;
+    Bits8 flags14;
+    u8 state;
     u8 gap16[2];
-    int x18;
-    int x1c;
-    int x20;
-    EntityInterface *x24;
-    f32 x28;
+    int anim;
+    int first_anim;
+    int second_anim;
+    EntityInterface *target;
+    f32 heading;
 };
 
 extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
 {
-    S_800108c0 *cur = activity->base.owner->anim.skeleton->xc[activity->x18];
+    S_800108c0 *cur = activity->base.owner->anim.skeleton->xc[activity->anim];
     u8 repeat;
     int next;
     Character *w;
 
     do {
         repeat = 0;
-        switch (activity->x15) {
+        switch (activity->state) {
         case 0: {
             V d;
-            d.x = cur->x14;
-            d.y = cur->x18;
-            d.z = cur->x1c;
+            d.x = cur->travel_x;
+            d.y = cur->travel_y;
+            d.z = cur->travel_z;
             V probe;
             int res;
             d.y = 0.5f + activity->base.owner->radius;
@@ -139,7 +141,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
                 d.z = ox * -sn + d.z * cs;
             }
             probe = (*(V *)&activity->base.owner->pos) + d;
-            if (activity->x24 != 0 && activity->x24->GetCharacter() != 0 && ((Character *)activity->x24->GetCharacter())->char_type == 0) {
+            if (activity->target != 0 && activity->target->GetCharacter() != 0 && ((Character *)activity->target->GetCharacter())->char_type == 0) {
                 if (Path_IsWalkBlocked(&activity->base.owner->path, 0, &probe, -2, 1, activity->base.owner->radius)) {
                     res = 1;
                     repeat = 1;
@@ -157,38 +159,38 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
 
             if (res == 0) {
                 repeat = 1;
-                activity->x15 = 1;
+                activity->state = 1;
             } else if (res == 1) {
-                if (activity->x1c == 0) {
-                    switch (activity->x18) {
+                if (activity->first_anim == 0) {
+                    switch (activity->anim) {
                     case 0x27: next = 0x26; break;
                     case 0x2b: next = 0x2a; break;
                     case 0x2f: next = 0x2e; break;
                     case 0x26: next = 0x27; break;
                     case 0x2a: next = 0x2b; break;
                     case 0x2c:
-                        activity->x18 = 0x2b;
+                        activity->anim = 0x2b;
                         /* fall through */
                     case 0x28: next = 0x27; break;
                     case 0x2e: next = 0x2f; break;
                     case 0x29: next = 0x27; break;
                     case 0x2d: next = 0x2b; break;
                     case 0xc9:
-                        activity->x15 = 3;
+                        activity->state = 3;
                         repeat = 0;
                         activity->base.flags.byte.hi.b2 = 1;
                         activity->base.flags.byte.hi.b1 = 1;
                         break;
                     }
-                    activity->x1c = activity->x18;
-                    activity->x18 = next;
-                } else if (activity->x20 == 0) {
-                    switch (activity->x1c) {
+                    activity->first_anim = activity->anim;
+                    activity->anim = next;
+                } else if (activity->second_anim == 0) {
+                    switch (activity->first_anim) {
                     case 0x27: next = 0x28; break;
                     case 0x2b: next = 0x2c; break;
                     case 0x2e:
                     case 0x2f:
-                        activity->x15 = 3;
+                        activity->state = 3;
                         repeat = 0;
                         activity->base.flags.byte.hi.b2 = 1;
                         activity->base.flags.byte.hi.b1 = 1;
@@ -196,19 +198,19 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
                     case 0x26: next = 0x28; break;
                     case 0x2a: next = 0x2c; break;
                     case 0x2c:
-                        activity->x18 = 0x2a;
+                        activity->anim = 0x2a;
                         /* fall through */
                     case 0x28: next = 0x26; break;
                     case 0x29: next = 0x26; break;
                     case 0x2d: next = 0x2a; break;
                     case 0xc9: break;
                     }
-                    activity->x20 = activity->x18;
-                    activity->x18 = next;
+                    activity->second_anim = activity->anim;
+                    activity->anim = next;
                 } else {
                     repeat = 1;
-                    activity->x15 = 1;
-                    activity->x18 = activity->x1c;
+                    activity->state = 1;
+                    activity->anim = activity->first_anim;
                 }
             }
             break;
@@ -217,31 +219,31 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             Character *me;
             f32 rate;
             f32 spd;
-            activity->x15 = 2;
+            activity->state = 2;
             rate = 1.0f;
             me = activity->base.owner;
             spd = me->health.stats->z_target_speed;
             if (spd > 0.0f) {
-                rate = spd / (cur->x10 / cur->x8);
+                rate = spd / (cur->distance / cur->duration);
                 if (rate > 2.0f)
                     rate = 2.0f;
                 else if (rate < 1.0f)
                     rate = 1.0f;
             }
-            update_xe0(me, activity->x18, rate);
+            update_xe0(me, activity->anim, rate);
         }
             /* fall through */
         case 2:
         case 3:
-            if (activity->x14.b1) {
+            if (activity->flags14.b1) {
                 Character *me = activity->base.owner;
-                f32 turn = norm_angle(activity->x28 - read_x50(me), 6.2831855f);
+                f32 turn = norm_angle(activity->heading - read_x50(me), 6.2831855f);
                 turn = limit(turn, -sda_m751c, sda_m751c);
                 turn = norm_angle(turn + read_x50(me), 6.2831855f);
                 set_x50(me, turn);
-            } else if (activity->x24 != 0) {
+            } else if (activity->target != 0) {
                 w = activity->base.owner;
-                V *at = activity->x24->GetPosition();
+                V *at = activity->target->GetPosition();
                 f32 ez = at->z - w->pos.z;
                 f32 ex = at->x - w->pos.x;
                 f32 d2 = ex * ex + ez * ez;

@@ -15,6 +15,7 @@
  *  - The DOL materialises the flash test as a bool (li 1 / li 0, clrlwi.), hence the bool local.
  *  - Font_PrintText has no published source; its third argument is the V4 address on the Xbox (clean callers declare
  *    it as V3 * in 800c97a4 and V4 * in 800cd48c/800ce994/800cf0ec). */
+/* Field names: alpha: the fade of the whole display, as in 800c62b4 */
 /* Review (GPT-6.2 Astra): GC 800c8ff8/800c9004 set the Strip pair; 800c974c/50 use it together. ORIGINAL READS UNSET VALUE: 800c95d0 passes tp at sp+0x14 with w at sp+0x20 unset; 800780bc reads it. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
@@ -41,10 +42,10 @@ struct Tm { char p0[0x24]; f32 x24; f32 x28; char p2c[0x55 - 0x2c]; u8 x55; };
 struct Strip { Hd *x0; u32 x4; };
 static inline Hd *blk(Strip *s) { return &s->x0[s->x4 >> 4]; }
 static inline u32 blk_first(Strip *s) { return (s->x4 >> 4) * 16; }
-struct O : Strip { u32 x8; u32 xc; u8 x10; Tm *x14; int x18; };
+struct O : Strip { u32 x8; u32 xc; u8 hand_angle; Tm *stopwatch; int text; };
 struct D1 { char p[0x14]; s16 h14; s16 h16; };
 struct D2 { char p[0xc]; void *xc; };
-struct Gm { char p[0x1c60]; f32 x1c60; };
+struct Gm { char p[0x1c60]; f32 alpha; };
 extern "C" {
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
@@ -56,11 +57,11 @@ int Font_PrintText(void *, char *, V4 *, S2 *, C4 *, int, int, f32, f32);
 void StopwatchDisplay_Update(O *o);
 }
 void StopwatchDisplay_Update(O *o) {
-    if (o->x18 == -1) return;
+    if (o->text == -1) return;
     V4 b(7.0f, -17.0f, 0.0f);
     V4 r = b;
-    f32 c = cosf(wrap(3.1415927f * (o->x10 * 2) / 256.0f, 6.2831855f));
-    f32 s = sinf(wrap(3.1415927f * (o->x10 * 2) / 256.0f, 6.2831855f));
+    f32 c = cosf(wrap(3.1415927f * (o->hand_angle * 2) / 256.0f, 6.2831855f));
+    f32 s = sinf(wrap(3.1415927f * (o->hand_angle * 2) / 256.0f, 6.2831855f));
     r.x = b.x * c - b.y * s;
     r.y = b.x * s + b.y * c;
     V4 p(D_8038d1b4.h14, D_8038d1b4.h16 + 60, 0.0f);
@@ -70,15 +71,15 @@ void StopwatchDisplay_Update(O *o) {
     Ent *e = h->at(i);
     e->x = q.x; e->y = q.y; e->z = q.z;
     h->at(i)->size = o->x8 << 16 | o->xc;
-    (&h->block->angle[h->first])[i] = o->x10;
+    (&h->block->angle[h->first])[i] = o->hand_angle;
     if (++i == 16) { i = 0; h++; }
     q = p - r;
     e = h->at(i);
     e->x = q.x; e->y = q.y; e->z = q.z;
     h->at(i)->size = o->x8 << 16 | o->xc;
-    (&h->block->angle[h->first])[i] = o->x10 + 0x80;
-    o->x10++;
-    u32 t = o->x14->x24;
+    (&h->block->angle[h->first])[i] = o->hand_angle + 0x80;
+    o->hand_angle++;
+    u32 t = o->stopwatch->x24;
     u32 mn = t / 60;
     u32 sc = t - mn * 60;
     if (mn > 99) mn = 99;
@@ -86,19 +87,19 @@ void StopwatchDisplay_Update(O *o) {
     sprintf(buf, D_802f6288 + 0x1dc, mn, sc);
     V4 tp(D_8038d1b4.h14 - 50, D_8038d1b4.h16 + 60, 0.0f);
     S2 sz = { 100, 20 };
-    Tm *tm = o->x14;
+    Tm *tm = o->stopwatch;
     bool flash;
     if (tm->x24 < tm->x28) flash = true;
     else if (tm->x55) flash = (int)(tm->x24 * 2.0f) & 1;
     else flash = false;
     C4 col;
     if (flash) {
-        col.set(0x80, 0, 0, D_8047877c->x1c60);
+        col.set(0x80, 0, 0, D_8047877c->alpha);
     } else if (tm->x55) {
-        col.set(0xff, 0x30, 0x30, D_8047877c->x1c60);
+        col.set(0xff, 0x30, 0x30, D_8047877c->alpha);
     } else {
-        col.set(0x80, 0x80, 0x80, D_8047877c->x1c60);
+        col.set(0x80, 0x80, 0x80, D_8047877c->alpha);
     }
-    TextManager_RemoveText(&D_80361bf8, o->x18, 0);
-    o->x18 = Font_PrintText(D_80361bf8.xc, buf, &tp, &sz, &col, 0, 2, 16.0f, 0.0f);
+    TextManager_RemoveText(&D_80361bf8, o->text, 0);
+    o->text = Font_PrintText(D_80361bf8.xc, buf, &tp, &sz, &col, 0, 2, 16.0f, 0.0f);
 }

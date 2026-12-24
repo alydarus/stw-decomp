@@ -1,4 +1,5 @@
 /* Act5f_AxeThrowRelease_ctor @ 800a6bd4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__21Act5f_AxeThrowReleaseFP9CharacterPvf */
+/* Field names: power, place, enemy as in 800a6f90; the place and the place one frame before as in the shared Character */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, battlestats_generated.h;
  * loaded_missile is the mask 801b7344 reads to draw the missile in hand (cleared after the shot); shots_fired as in
  * ai_character.h. */
@@ -48,9 +49,9 @@ typedef union {
     struct { u16 m0 : 1; u16 m1 : 1; u16 m2 : 1; u16 m3 : 1; u16 m4 : 1; u16 m5 : 1; u16 m6 : 1; u16 m7 : 1; u16 m8 : 1; u16 m9 : 1; u16 m10 : 1; u16 m11 : 1; u16 r : 4; } h;
     Bits8 b;
 } BF;
-typedef struct X { char p[6]; u16 x6; char p8[0x14 - 8]; f32 x14, x18, x1c; char p20[0x58 - 0x20]; f32 x58, x5c, x60; char p64[0xc4 - 0x64]; int xc4; } X;
+typedef struct X { char p[6]; u16 uid; char p8[0x14 - 8]; f32 pos_x, pos_y, pos_z; char p20[0x58 - 0x20]; f32 prev_x, prev_y, prev_z; char p64[0xc4 - 0x64]; int char_type; } X;
 struct Y { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual X *get(); };
-typedef struct O { u16 h; char p2[2]; Character *owner; int id; void *xc; f32 x10; Y *x14; X *x18; int x1c; } O;
+typedef struct O { u16 h; char p2[2]; Character *owner; int id; void *xc; f32 power; Y *place; X *enemy; int enemy_uid; } O;
 typedef struct { int a, b; } R;
 extern "C" R sda_m6630;
 extern "C" f32 sda_m8000;
@@ -74,20 +75,20 @@ static inline void init(O *o, Character *a, int z, int one) {
 }
 extern "C" O *__ct__21Act5f_AxeThrowReleaseFP9CharacterPvf(O *o, Character *e, Y *y, f32 f) {
     init(o, e, 0, 1);
-    o->x18 = 0;
+    o->enemy = 0;
     e->state30c.b1 = 1;
-    o->x14 = y;
+    o->place = y;
     if (y) {
         X *r = y->get();
-        o->x18 = r;
-        if (r) o->x1c = r->x6;
-        if (o->x18) o->x14 = 0;
+        o->enemy = r;
+        if (r) o->enemy_uid = r->uid;
+        if (o->enemy) o->place = 0;
     } else {
-        o->x18 = 0;
+        o->enemy = 0;
     }
-    o->x10 = f;
+    o->power = f;
     if (e->loaded == 0) Character_SetHeldMissile(e, 2);
-    if (o->x18->xc4 == 0) {
+    if (o->enemy->char_type == 0) {
         f32 add = 0.0f;
         f32 r;
         int s = e->shots_fired;
@@ -97,16 +98,16 @@ extern "C" O *__ct__21Act5f_AxeThrowReleaseFP9CharacterPvf(O *o, Character *e, Y
             e->shots_fired++;
         }
         {
-            X *x = o->x18;
+            X *x = o->enemy;
             f32 dx, dy, dz;
-            dy = x->x18 - x->x5c;
-            dx = x->x14 - x->x58;
-            dz = x->x1c - x->x60;
+            dy = x->pos_y - x->prev_y;
+            dx = x->pos_x - x->prev_x;
+            dz = x->pos_z - x->prev_z;
             r = sda_m8000 * My_sqrtf(dx * dx + dy * dy + dz * dz);
         }
         if (r > 10.0f) r = 10.0f;
         add += 0.02500000037252903f * r + 0.05000000074505806f * (r * Rng_float(&sda_m6630));
-        o->x10 = o->x10 + add;
+        o->power = o->power + add;
     } else {
         e->shots_fired = 0;
     }

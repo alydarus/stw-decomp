@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x230];
-    u8 x230;
+    u8 kept;
 } Object_8007490c;
 
 u8 Level_IsKept(Object_8007490c *p) {
-    return p->x230;
+    return p->kept;
 }

@@ -28,10 +28,10 @@ struct V3 {
 struct PowerState { char p0[0x1d]; u8 guard; };
 struct O {
     ActivityData base; char p10[0x14 - 0x10];
-    int x14;
+    int state;
     char p18[1];
-    u8 x19;
-    u8 x1a;
+    u8 first_step;
+    u8 second_step;
 };
 struct G { char p0[0xa8]; u8 xa8, xa9; char paa[2]; f32 xac; };
 extern "C" {
@@ -50,7 +50,7 @@ extern "C" void Act1c_ReadyMove_Update(O *o) {
     V3 d;
     u8 r = 0;
     u8 has = 0;
-    if (o->x14 == 2 && o->base.owner->char_type == 0) {
+    if (o->state == 2 && o->base.owner->char_type == 0) {
         if (o->base.owner->power->guard) {
             Character_SetHeldMissile(o->base.owner, 0x100);
         } else {
@@ -75,13 +75,13 @@ extern "C" void Act1c_ReadyMove_Update(O *o) {
     case 0x37:
         {
             u8 hit = 0;
-            if (!o->x19 && o->base.owner->anim.time > 0.05f) {
+            if (!o->first_step && o->base.owner->anim.time > 0.05f) {
                 hit = 1;
-                o->x19 = 1;
+                o->first_step = 1;
             }
-            if (!o->x1a && o->base.owner->anim.time > 0.3f) {
+            if (!o->second_step && o->base.owner->anim.time > 0.3f) {
                 hit = 1;
-                o->x1a = 1;
+                o->second_step = 1;
             }
             if (hit) {
                 SoundSystem_PlayFootstep(o->base.owner, 1);
@@ -92,7 +92,7 @@ extern "C" void Act1c_ReadyMove_Update(O *o) {
     if (has) {
         r = Act1c_ReadyMove_TurnTo(o, (f32)atan2(d.x, d.z));
     }
-    if (o->x14 == 2 && o->base.owner->char_type == 0) {
+    if (o->state == 2 && o->base.owner->char_type == 0) {
         if (r) {
             CameraState_SetAimHeading(&D_803a871c, o->base.owner->yaw);
         }

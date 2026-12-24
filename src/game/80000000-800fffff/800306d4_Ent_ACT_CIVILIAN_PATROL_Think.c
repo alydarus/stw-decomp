@@ -1,4 +1,5 @@
 /* Ent_ACT_CIVILIAN_PATROL_Think @ 800306d4  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: stand_time: how long state 0 keeps the patrol going (80030d44 sets it anew for state 1); talk_delay: no new talk before it is over; gestures_left: gestures still to come in state 4 */
 /* Field names: character_generated.h; neighbour_count, neighbours (8005d27c / 8005d87c: nearest first);
    panic_order_id (8006a218 finds the entity by this number); walk (800ed910 / 800edea0: walk to a place, last
    activity id and step); chat_heading, chat_manager, chat_pos, chatting (801d29f4 / 801d3184:
@@ -36,7 +37,7 @@ typedef struct
 {
   F8 f0;
   char p1[7];
-  int x8;
+  int id;
 } S;
 struct T;
 typedef struct A
@@ -67,9 +68,9 @@ typedef struct T
   A *owner;
   char p24[0x90 - 0x24];
   unsigned panic_order_id;
-  f32 x94;
-  f32 x98;
-  u8 x9c;
+  f32 stand_time;
+  f32 talk_delay;
+  u8 gestures_left;
   char p9d[3];
   char chat_pos[0x10];
   f32 chat_heading;
@@ -154,7 +155,7 @@ inline static u8 gone(A *a)
 inline static u8 tryo(T *o, T *t, A *a)
 {
   u8 r;
-  if (((o->x98 != 0.0f) || (o->state != 0)) || o->owner->flags236.a3)
+  if (((o->talk_delay != 0.0f) || (o->state != 0)) || o->owner->flags236.a3)
   {
     r = 0;
   }
@@ -231,33 +232,33 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       break;
     case 2:
       s = &t->owner->s;
-      if (s->x8 != 5)
+      if (s->id != 5)
         Activities_StartSteerBase_v2(s, t->chat_heading, 0);
       else if (s->f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState4(t);
       break;
     case 5:
       s = &t->owner->s;
-      if (s->x8 != 5)
+      if (s->id != 5)
         Activities_StartSteerBase_v2(s, t->chat_heading, 0);
       else if (s->f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState6(t);
       break;
     case 6:
       a = t->owner;
-      if (a->s.x8 != 0x6d)
+      if (a->s.id != 0x6d)
         fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0x7a, 0x7b), 1);
       else if (a->s.f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState0(t);
       break;
     case 4:
       a = t->owner;
-      if (!a->s.f0.a2 && (a->s.x8 == 0x6d))
+      if (!a->s.f0.a2 && (a->s.id == 0x6d))
         break;
-      if (t->chatting || t->x9c)
+      if (t->chatting || t->gestures_left)
       {
-        if (t->x9c)
-          t->x9c--;
+        if (t->gestures_left)
+          t->gestures_left--;
         fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0x106, 0x10b), 1);
       }
       else
@@ -267,7 +268,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       break;
     case 1:
       a = t->owner;
-      if (a->s.x8 != 0x6d)
+      if (a->s.id != 0x6d)
       {
         fn_8001e9c0(&t->owner->s, Rng_range(&sda_m6630, 0xe6, 0xed), 1);
         say(t);
@@ -281,13 +282,13 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       }
       break;
     case 0:
-      if (t->x98 > D_80360434[1])
+      if (t->talk_delay > D_80360434[1])
       {
-        t->x98 -= D_80360434[1];
+        t->talk_delay -= D_80360434[1];
       }
       else
       {
-        t->x98 = 0.0f;
+        t->talk_delay = 0.0f;
         if (!t->owner->flags236.a3)
         {
           for (i = 0; i < count(t->owner); i++)
@@ -305,14 +306,14 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
           }
         }
       }
-      if (t->x94 > D_80360434[1])
+      if (t->stand_time > D_80360434[1])
       {
-        t->x94 -= D_80360434[1];
+        t->stand_time -= D_80360434[1];
         Ent_ACT_PATROL_Think(t);
       }
       else
       {
-        t->x94 = 0.0f;
+        t->stand_time = 0.0f;
         if (t->owner->flags236.a3)
           Ent_ACT_PATROL_Think(t);
         else
@@ -321,9 +322,9 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       break;
     case 7:
       a = t->owner;
-      if (!a->s.f0.a2 && (a->s.x8 == 0xcc))
+      if (!a->s.f0.a2 && (a->s.id == 0xcc))
         break;
-      t->x94 = 0.0f;
+      t->stand_time = 0.0f;
       Ent_ACT_CIVILIAN_PATROL_SetState1(t);
       break;
   }
@@ -331,7 +332,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(S, AT(S, f0, Shared_ActivityData, flags) && AT(S, x8, Shared_ActivityData, id));
+SAME_LAYOUT(S, AT(S, f0, Shared_ActivityData, flags) && AT(S, id, Shared_ActivityData, id));
 SAME_LAYOUT(A, AT(A, pos, Shared_Character, pos) && AT(A, flags234, Shared_Character, flags234) && AT(A, p235, Shared_Character, flags235) &&
     AT(A, flags236, Shared_Character, flags236) && AT(A, s, Shared_Character, activity) && AT(A, walk, Shared_Character, walk_activity) &&
     AT(A, state30c, Shared_Character, state30c) && AT(A, order_cur, Shared_Character, order_cur) && AT(A, neighbours, Shared_Character, nearby.items) &&

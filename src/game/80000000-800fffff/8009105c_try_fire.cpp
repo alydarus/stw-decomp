@@ -17,13 +17,13 @@ extern "C" {
 
 typedef struct PlayerProgress {
     char p0[0x10];
-    f32 x10;
+    f32 invisible_time;    /* 80055ac8 */
 } PlayerProgress;
 
 
 typedef struct {
     char p0[0x5454];
-    Character *x5454;
+    Character *character;
 } O8009105c;
 
 extern void TheSpartanKind_SelectHeldModels(O8009105c *o, int kind, void **a, void **b);
@@ -36,9 +36,9 @@ static inline void fire(O8009105c *o, int kind) {
 }
 
 void vf5c__14TheSpartanKindFv(O8009105c *o) {
-    Character *c = o->x5454;
+    Character *c = o->character;
 
-    if (c && c->progress->x10 > 0.0f && c->flags233.b5) {
+    if (c && c->progress->invisible_time > 0.0f && c->flags233.b5) {
         fire(o, c->weapon_kind);
     }
 }

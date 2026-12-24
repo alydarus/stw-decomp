@@ -1,11 +1,12 @@
 /* Activities_StartJumpAttackPoint @ 8001f578  EXACT GC/2.7 -O4,s -str pool (gen:start) */
+/* Field names: character: ActivitySlot +0x80 (include/shared/activity.h) */
 #include "match/ctx.h"
 struct B { int a, b, c; };
-struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; void *x80; };
+struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; void *character; };
 extern "C" void Act24_JumpAttack_ctor(T *, void *, void *, void *, int);
 extern "C" void fn_80022bb8(T *, int);
 extern "C" void Activities_StartJumpAttackPoint(T *t, void *p1, int p2) {
     if (t) t->d0(1);
-    if (t) Act24_JumpAttack_ctor(t, t->x80, 0, p1, p2);
+    if (t) Act24_JumpAttack_ctor(t, t->character, 0, p1, p2);
     fn_80022bb8(t, 1);
 }

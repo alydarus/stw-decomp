@@ -30,8 +30,8 @@ struct S {
 };
 struct O {
     ActivityData base; char p10[0x24 - 0x10];
-    OwnV4 x24;
-    f32 x34;
+    OwnV4 stand_point;
+    f32 stand_heading;
     char p38[4];
     S *x3c;
     Bits8 f40;
@@ -88,7 +88,7 @@ extern "C" void Act69_Kick_Update(O *o)
     Character *a = o->base.owner;
     f32 lim = 0.05f * (f32)a->anim.skeleton->arr[a->anim.clip_id]->frames_to_impact;
     if (!o->f40.b1) {
-        V3 d(o->x24.x - a->pos.x, o->x24.y - a->pos.y, o->x24.z - a->pos.z);
+        V3 d(o->stand_point.x - a->pos.x, o->stand_point.y - a->pos.y, o->stand_point.z - a->pos.z);
         if (lenXZ(&d) > 0.1f * 0.1f) {
             normalize(&d);
             OwnV4 p;
@@ -100,7 +100,7 @@ extern "C" void Act69_Kick_Update(O *o)
         }
     }
     if (!o->f40.b2) {
-        f32 to = o->x34;
+        f32 to = o->stand_heading;
         f32 from = o->base.owner->yaw;
         int n = turns(to - from);
         f32 d = to - from - 6.2831855f * n;

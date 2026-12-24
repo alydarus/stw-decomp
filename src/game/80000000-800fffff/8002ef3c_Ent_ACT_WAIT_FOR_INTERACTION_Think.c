@@ -6,7 +6,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int x54; void *x58; u8 shown; u8 offered; } O;
+typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int x54; void *use_text; u8 shown; u8 offered; } O;
 extern Character *sda_m7708;
 extern char *sda_m7504;
 extern void *sda_m6888;
@@ -36,7 +36,7 @@ void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
                 o->shown = 1;
             }
             if (d < 9.0f) {
-                Character_SetUseObject(sda_m7708, o, o->x58);
+                Character_SetUseObject(sda_m7708, o, o->use_text);
                 o->offered = 1;
             }
         }

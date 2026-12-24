@@ -46,7 +46,7 @@ typedef struct {
 typedef struct {
     CharacterKind base;
     TextureFile textures;
-    SkinMesh standard, shiney, x490;    /* 800920dc constructs a third mesh but does not load it */
+    SkinMesh standard, shiney, third_mesh;    /* 800920dc constructs a third mesh but does not load it */
     Character *character;
     int type;
     ModelSet spear;    /* "spear\variation_2\" */
@@ -97,7 +97,7 @@ NemesisKind *NemesisKind_dtor(NemesisKind *kind, short release) {
             __dt__13CharacterMeshFv(&kind->spear.shiney, -1);
             __dt__13CharacterMeshFv(&kind->spear.standard, -1);
         }
-        if (&kind->x490 != 0) __dt__13CharacterMeshFv(&kind->x490, -1);
+        if (&kind->third_mesh != 0) __dt__13CharacterMeshFv(&kind->third_mesh, -1);
         __dt__13CharacterMeshFv(&kind->shiney, -1);
         __dt__13CharacterMeshFv(&kind->standard, -1);
         if (&kind->textures != 0) Release__11TextureFileFv(&kind->textures);

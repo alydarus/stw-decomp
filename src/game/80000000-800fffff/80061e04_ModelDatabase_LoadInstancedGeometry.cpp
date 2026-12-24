@@ -1,4 +1,6 @@
 /* 80061e04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ModelDatabase_LoadInstancedGeometry */
+/* Field names: 80063560 draws an instance only when master is -1 or its setting is on, once for each of its model_count models; the
+   allocations name the master arrays */
 //CPP
 #include "match/ctx.h"
 
@@ -28,10 +30,10 @@ typedef struct Ext { int a, b, c; } Ext;
 typedef struct V3 { f32 x, y, z; } V3;
 struct V4 : V3 { f32 w; };
 typedef struct Mx { f32 m[4][4]; } Mx;
-typedef struct E { Mx m; f32 a[4]; f32 b[3]; u32 w5c; u32 x60, x64, x68, x6c; } E;
-typedef struct O { char p[8]; Mx m8; Mx m48; u32 x88; char *x8c; u32 x90; } O;
+typedef struct E { Mx m; f32 a[4]; f32 b[3]; u32 w5c; u32 master, first_model, model_count, x6c; } E;
+typedef struct O { char p[8]; Mx m8; Mx m48; u32 master; char *models; u32 model_count; } O;
 typedef struct Q { f32 a[4]; V3 d; f32 x1c; } Q;
-typedef struct T { char *x0; char **x4; char p8[4]; char pc[8]; char p14[8]; O *x1c; char p20[4]; u32 x24; Q *x28; } T;
+typedef struct T { char *name_text; char **master_names; char p8[4]; char master_entities[8]; char master_settings[8]; O *instances; char p20[4]; u32 count; Q *boxes; } T;
 typedef struct G { char p[0x18]; char *x18; } G;
 extern "C" {
 extern char D_80361984[];
@@ -112,27 +114,27 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
     p[3] = Sw(p[3]);
     p[4] = Sw(p[4]);
     p[5] = Sw(p[5]);
-    t->x24 = p[1];
-    InstancedGeometryArray_Alloc(&t->x1c, t->x24, 0);
-    BoxArray_Alloc(&t->x28, t->x24, 0);
-    NameArray_Alloc(&t->x4, p[4], &D_802ec9e0[0x1fe]);    /* "instanced geometry master names" */
-    EntityPointerArray_Alloc(t->pc, p[4], &D_802ec9e0[0x21e]);    /* "instanced geometry master entities" */
-    fn_8003c820(t->p14, p[4], &D_802ec9e0[0x241]);    /* "instanced geometry master settings" */
-    t->x0 = Memory_Alloc(p[3], D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
+    t->count = p[1];
+    InstancedGeometryArray_Alloc(&t->instances, t->count, 0);
+    BoxArray_Alloc(&t->boxes, t->count, 0);
+    NameArray_Alloc(&t->master_names, p[4], &D_802ec9e0[0x1fe]);    /* "instanced geometry master names" */
+    EntityPointerArray_Alloc(t->master_entities, p[4], &D_802ec9e0[0x21e]);    /* "instanced geometry master entities" */
+    fn_8003c820(t->master_settings, p[4], &D_802ec9e0[0x241]);    /* "instanced geometry master settings" */
+    t->name_text = Memory_Alloc(p[3], D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     {
-        char *d = t->x0;
+        char *d = t->name_text;
         char *s = (char *)p + p[2];
         for (u32 i = 0; i < p[4]; i++) {
             u32 n = strlen(s);
             strcpy(d, s);
-            t->x4[i] = d;
+            t->master_names[i] = d;
             d += n + 1;
             s += n + 1;
         }
     }
     {
         E *e = (E *)((char *)p + p[5]);
-        for (u32 j = 0; j < t->x24; j++, e++) {
+        for (u32 j = 0; j < t->count; j++, e++) {
             ByteSwapMatrix(e);
             *(u32 *)&e->a[0] = Sw(*(u32 *)&e->a[0]);
             *(u32 *)&e->a[1] = Sw(*(u32 *)&e->a[1]);
@@ -142,9 +144,9 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
             *(u32 *)&e->b[1] = Sw(*(u32 *)&e->b[1]);
             *(u32 *)&e->b[2] = Sw(*(u32 *)&e->b[2]);
             e->w5c = Sw(e->w5c);
-            e->x60 = Sw(e->x60);
-            e->x64 = Sw(e->x64);
-            e->x68 = Sw(e->x68);
+            e->master = Sw(e->master);
+            e->first_model = Sw(e->first_model);
+            e->model_count = Sw(e->model_count);
             SWF(e->m.m[0][1], e->m.m[1][0]);
             SWF(e->m.m[0][2], e->m.m[2][0]);
             SWF(e->m.m[0][3], e->m.m[3][0]);
@@ -153,18 +155,18 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
             SWF(e->m.m[2][3], e->m.m[3][2]);
             {
                 u32 a;
-                char *b = ent(e->x64);
-                u32 c = e->x68;
-                O *o = &t->x1c[j];
-                a = e->x60;
+                char *b = ent(e->first_model);
+                u32 c = e->model_count;
+                O *o = &t->instances[j];
+                a = e->master;
                 o->m48 = e->m;
-                o->x88 = a;
-                o->x8c = b;
-                o->x90 = c;
+                o->master = a;
+                o->models = b;
+                o->model_count = c;
                 o->m8 = o->m48;
             }
             {
-                Q *q = &t->x28[j];
+                Q *q = &t->boxes[j];
                 q->a[0] = e->a[0];
                 q->a[1] = e->a[1];
                 q->a[2] = e->a[2];
@@ -173,7 +175,7 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
             {
                 V4 d;
                 vsub(&d, e->b, e->a);
-                t->x28[j].d = d;
+                t->boxes[j].d = d;
             }
         }
     }

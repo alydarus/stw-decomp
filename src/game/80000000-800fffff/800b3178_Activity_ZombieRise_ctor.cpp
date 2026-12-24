@@ -17,7 +17,7 @@ Activity_ZombieRise::Activity_ZombieRise(Character *o, Character *a, unsigned ch
     x10 = -1;
     o->f236.b2 = 0;
     o->f236.b5 = 1;
-    if (o->xc4 == 0x14 || o->xc4 == 0x28) StartGetUp(c);
+    if (o->char_type == 0x14 || o->char_type == 0x28) StartGetUp(c);
     else StartRising(a, b);
 }
 void use_d(Character *o, Character *a, unsigned char b, unsigned char c) { new Activity_ZombieRise(o, a, b, c); }

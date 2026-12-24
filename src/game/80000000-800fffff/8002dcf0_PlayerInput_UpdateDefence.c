@@ -14,9 +14,9 @@ typedef struct O {
     char p5c[4];
     float heading;
     char p64[0xc4 - 0x64];
-    float xc4;
+    float pause_time;    /* how long 0x3d / 0x3e has been past its interruptible part */
 } O;
-typedef struct { char p0[4]; float x4; char p8[8]; } DT;
+typedef struct { char p0[4]; float frame_time; char p8[8]; } DT;
 extern DT D_80360434;
 extern T D_80385940[];
 extern T D_80385970[];
@@ -26,18 +26,20 @@ extern u8 PowerState_is_guard_active(void *);
 extern void fn_8001ef88(ActivityData *, void *, float);
 extern void Activities_StartDefenceMove(ActivityData *, int, float);
 extern void Activities_StartDefenceReady(ActivityData *);
+/* a getter as in the exact 80036f3c: the DOL loads the id again for the later test */
+static inline int ActivityId(const Character *c) { return c->activity.data.id; }
 u8 PlayerInput_UpdateDefence(O *o) {
     Character *a;
     u8 f;
     if (fn_80040be4(o->owner)) return 0;
     a = o->owner;
     f = 0;
-    if (*(int *)((char *)a + 0x254) == 0x20 || *(int *)((char *)a + 0x254) == 0x2b) f = 1;
+    if (ActivityId(a) == 0x20 || ActivityId(a) == 0x2b) f = 1;
     if (!a->activity.data.flags.half.f1 && (a->activity.data.id == 0x3d || a->activity.data.id == 0x3e)) {
-        o->xc4 += D_80360434.x4;
-        if (o->xc4 > 1.3f && o->owner->activity.data.id == 0x3d) f = 1;
+        o->pause_time += D_80360434.frame_time;
+        if (o->pause_time > 1.3f && o->owner->activity.data.id == 0x3d) f = 1;
     } else {
-        o->xc4 = 0.0f;
+        o->pause_time = 0.0f;
     }
     if (o->owner->activity.data.flags.half.f1 || f) {
         if (Pad_ShieldTriggerHeld(*o->pad->x0->x0) || PowerState_is_guard_active(o->owner->power)) {

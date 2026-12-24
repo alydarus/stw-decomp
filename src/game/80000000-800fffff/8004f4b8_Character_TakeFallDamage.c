@@ -7,11 +7,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct M {
 char p[8];
-f32 x8;
+f32 z_x;
 char pc[0xc];
-f32 x18;
+f32 z_y;
 char p1c[0xc];
-f32 x28;
+f32 z_z;
 } M;
 typedef struct T {
 char p[0x52];
@@ -24,7 +24,7 @@ f32 x, y, z;
 } V3;
 typedef struct E {
 char p[6];
-u16 x6;
+u16 uid;
 } E;
 typedef struct O {
     char p0[0x28];
@@ -97,7 +97,7 @@ int Character_TakeFallDamage(O *o, f32 h) {
         V3 *pv = &v;
         unsigned int up;
         int hi;
-        Set(pv, m->x8, m->x18, m->x28);
+        Set(pv, m->z_x, m->z_y, m->z_z);
         up = pv->y * pv->y > pv->x * pv->x + pv->z * pv->z;
         hi = pv->y > sda2_m79b8 ? 1 : 0;
         if (up && (u8)hi) n = o->health_hp;
@@ -114,7 +114,7 @@ int Character_TakeFallDamage(O *o, f32 h) {
     if (o->c23a) {
         int old;
         old = o->health_hp;
-        if (o->last_attacker && o->last_attacker_uid != o->last_attacker->x6) o->last_attacker = 0;
+        if (o->last_attacker && o->last_attacker_uid != o->last_attacker->uid) o->last_attacker = 0;
         if (Character_TakeSimpleDamage(o, n, o->last_attacker)) return old;
         return n;
     }
@@ -137,7 +137,7 @@ int Character_TakeFallDamage(O *o, f32 h) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(T, AT(T, max_health, Shared_BattleStats, max_health) && AFTER(T, p54, Shared_BattleStats, flags77));
-SAME_LAYOUT(E, AT(E, x6, Shared_Character, uid));
+SAME_LAYOUT(E, AT(E, uid, Shared_Character, uid));
 SAME_LAYOUT(O, AT(O, vel_y, Shared_Character, vel.y) && AT(O, char_type, Shared_Character, char_type) && AT(O, bone_matrices, Shared_Character, anim.bone_matrices) &&
     AFTER(O, p190, Shared_Character, flags233) && AT(O, p234, Shared_Character, flags234) && AT(O, flags235, Shared_Character, flags235) &&
     AFTER(O, flags235, Shared_Character, flags236) && AFTER(O, p237, Shared_Character, flags23a) && AT(O, surface_type, Shared_Character, ground_surface) &&

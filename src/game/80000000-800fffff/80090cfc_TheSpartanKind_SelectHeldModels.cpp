@@ -26,7 +26,7 @@ struct Colour {
 };
 struct PowerState { char p0[0x1d]; u8 active; };
 struct Options { u8 : 1; u8 alternate_page : 1; };
-struct Hud { char p0[0xbc]; Options *options; PowerState *power; char pc4[0xe40 - 0xc4]; char xe40[]; };
+struct Hud { char p0[0xbc]; Options *options; PowerState *power; char pc4[0xe40 - 0xc4]; char highlights[]; };
 struct Screens {
     char p0[0x54];
     char pages[6][0xa80];
@@ -81,7 +81,7 @@ extern "C" void TheSpartanKind_SelectHeldModels(Screens *s, int page, void **mai
     }
     ItemList_SetBones(s->menu, sda_m7708->anim.bone_matrices);
     ItemList_HideAll(s->menu);
-    CharacterLighting_Apply(s->hud->xe40, 1);
+    CharacterLighting_Apply(s->hud->highlights, 1);
     *side = 0;
     if (page != 0x3c) *main = s->pages[page];
     if (page == 0) {

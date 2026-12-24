@@ -45,7 +45,7 @@ struct Link {
         return alive;
     }
 };
-struct World_m69c0 { char p0[0x1a8]; int x1a8; };
+struct World_m69c0 { char p0[0x1a8]; int rising_zombies; };
 extern World_m69c0 *sda_m69c0;
 extern "C" void ZombiesRising_Stop(int *, int *);
 struct Activity_ZombieRise : Activity {    /* vtable 0x8031C0DC */
@@ -60,5 +60,5 @@ Activity_ZombieRise::~Activity_ZombieRise() {
     owner->flags236.b2 = 1;
     owner->flags236.b5 = 1;
     owner->flags234.b1 = 0;
-    if (x10 != -1) ZombiesRising_Stop(&sda_m69c0->x1a8, &x10);
+    if (x10 != -1) ZombiesRising_Stop(&sda_m69c0->rising_zombies, &x10);
 }

@@ -1,4 +1,5 @@
 /* Ent_ACT_ATTACK_INANIMATE_Think @ 800367e8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* Field names: health: +0x34 of a hittable object (80072e3c returns it) */
 /* Field names: order_cur, skeleton (character_generated.h); squad_filter (8002eb34 compares both); order_default
    (80044474); walk (800ed910 / 800edea0: walk to a place, last activity id and step); slot_pos, slot_yaw, stand_pos
    (8022f000 fills them, 8022f274 gives the slot back); offset_z, travel (AnimMeta_parse 8003def8); attack1_anim
@@ -13,7 +14,7 @@ typedef unsigned char u8;
 typedef struct { char p[0x28]; float offset_z; char p2c[0x34 - 0x2c]; float travel; } F;
 typedef struct Skeleton { char p[0xd0]; F *attack1_anim; } Skeleton;
 typedef struct { int a; int b; } P2;
-typedef struct { char p[0x34]; void *x34; } Q;
+typedef struct { char p[0x34]; void *health; } Q;
 typedef struct {
     char p0[0x1c]; u8 r1c : 1; u8 b1c_40 : 1; u8 r1c1 : 6; char p1d[3]; Character *owner;
     char p24[0x50 - 0x24]; void *squad_filter; void *target; Q *object; u8 b5c; char p5d[3];
@@ -58,7 +59,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
         fin(s);
         return;
     }
-    if (q->x34 == 0) {
+    if (q->health == 0) {
         if (Ent_INANIMATE_OBJECT_IsDelayOver(q)) {
             if (s->target == 0 && Ent_ACT_ATTACK_INANIMATE_PickTarget(s)) return;
             fin(s);

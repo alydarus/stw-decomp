@@ -7,7 +7,7 @@
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { u16 h; char p2[2]; Character *owner; int id; void *xc; void *x10; int saved_health_mode; } O;
+typedef struct { u16 h; char p2[2]; Character *owner; int id; void *xc; void *ballista; int saved_health_mode; } O;
 typedef struct { struct Bits8 b; } OB;
 extern char D_80311958[], D_8031bb44[];
 extern void SetFlag42__7TacticsFv(Health *);
@@ -26,7 +26,7 @@ static inline void init(O *o, Character *a, int z, int one) {
 O *__ct__20Activity_BallistaUseFP9CharacterPv(O *o, Character *a, void *v) {
     init(o, a, 0, 1);
     a->state30c.b6 = 1;
-    o->x10 = v;
+    o->ballista = v;
     ((OB *)o)->b.b2 = 0;
     ((OB *)o)->b.b1 = 1;
     a->flags233.b7 = 0;

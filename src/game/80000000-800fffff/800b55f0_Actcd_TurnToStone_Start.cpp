@@ -48,11 +48,11 @@ char p237[0x240 - 0x237];
 u8 hang_time;
 };
 struct S {
-BF x0;
+BF flags;
 char p1[3];
 B *owner;
 char p8[8];
-int x10;
+int stage;
 };
 extern "C" {
 extern const f32 sda2_m6ab4, sda2_m6ac0, sda2_m6aa4;
@@ -91,7 +91,7 @@ extern "C" void Start__17Actcd_TurnToStoneFPvPv(S *s, u8 a, u8 c) {
         } else {
             SetAnim(b, 0xa5, sda2_m6ab4, 1, sda2_m6ac0);
         }
-        s->x10 = 0;
+        s->stage = 0;
         s->owner->flags233.h = 1;
         s->owner->phys_enabled = 1;
         s->owner->vel = V4(0.0f, 0.0f, 0.0f);   /* ORIGINAL READS UNSET VALUE: w is never set (DOL stfs f31 0x30(r3)) */
@@ -104,7 +104,7 @@ extern "C" void Start__17Actcd_TurnToStoneFPvPv(S *s, u8 a, u8 c) {
             b = s->owner;
             b->flags234.a = 1;
             b->hang_time = 0;
-            s->x10 = 0;
+            s->stage = 0;
             b = s->owner;
             SetAnim(b, b->anim_id, b->anim_time, 0, sda2_m6ab4);
             if (!c) {
@@ -118,7 +118,7 @@ extern "C" void Start__17Actcd_TurnToStoneFPvPv(S *s, u8 a, u8 c) {
             s->owner->flags233.h = 1;
             s->owner->phys_enabled = 1;
         } else if (IsBodyAboveGround__17Actcd_TurnToStoneFv(s)) {
-            s->x10 = 1;
+            s->stage = 1;
             b = s->owner;
             b->flags233.g = 1;
             b->flags233.h = 0;
@@ -129,7 +129,7 @@ extern "C" void Start__17Actcd_TurnToStoneFPvPv(S *s, u8 a, u8 c) {
             b = s->owner;
             b->flags233.g = 1;
             b->flags233.h = 0;
-            s->x10 = 2;
+            s->stage = 2;
         }
     }
 }
@@ -142,4 +142,4 @@ SAME_LAYOUT(B, AT(B, vel, Shared_Character, vel) && AT(B, phys_enabled, Shared_C
     AT(B, anim_loop_duration, Shared_Character, anim.loop_length) && AT(B, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) && AT(B, anim_id, Shared_Character, anim.clip_id) &&
     AT(B, anim_flags, Shared_Character, anim.flags) && AT(B, flags233, Shared_Character, flags233) && AT(B, flags234, Shared_Character, flags234) &&
     AT(B, p235, Shared_Character, flags235) && AT(B, flags236, Shared_Character, flags236) && AT(B, hang_time, Shared_Character, hang_time));
-SAME_LAYOUT(S, AT(S, x0, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));
+SAME_LAYOUT(S, AT(S, flags, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));

@@ -27,7 +27,7 @@ static inline void rot(f32 *x, f32 *z, f32 a) { f32 c, s, t; t = *x; s = cos(a);
 static inline void rotV(V4 *v, f32 a) { rot(&v->x, &v->z, a); }
 struct P { char p[8]; f32 x8; char pc[4]; f32 x10, x14, x18, x1c; };
 struct PT { char p[0xc]; P *xc[1]; };
-struct S { char p[0xc]; f32 xc; };
+struct S { char p[0xc]; f32 z_target_speed; };
 struct Character {
     char p0[0x24];
     V4 vel;
@@ -61,10 +61,10 @@ struct Character {
 enum Id { ID_A = 0x1c, ID_B = 0x1d };
 struct R {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Character *x4;
-    Id x8;
+    Character *owner;
+    Id id;
     virtual ~R();
-    R(Character *a, int type) : f2(0), f3(0), f4(1), f5(0), f11(0), x4(a), x8(type == 2 ? ID_B : ID_A) {}
+    R(Character *a, int type) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(type == 2 ? ID_B : ID_A) {}
 };
 struct M_8031bc48 : R {
     virtual void v0();
@@ -121,7 +121,7 @@ Act1c_ReadyMove::Act1c_ReadyMove(Character *a, int type, u8 c, f32 ang) : M_8031
         a->progress->a1 = 1;
     }
     st = Act1c_ReadyMove_PickAnim(this, wrap(ang - a->yaw, 6.2831855f));
-    d = V4(0.0f, 0.0f, a->stats->xc);
+    d = V4(0.0f, 0.0f, a->stats->z_target_speed);
     p = a->skeleton->xc[st];
     k = 1.0f;
     if (d.z > 0.0f) {
@@ -144,7 +144,7 @@ void use_d(Character *a, int t, u8 c, f32 f) { new Act1c_ReadyMove(a, t, c, f); 
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(S, AT(S, xc, Shared_BattleStats, z_target_speed));
+SAME_LAYOUT(S, AT(S, z_target_speed, Shared_BattleStats, z_target_speed));
 SAME_LAYOUT(Character, AT(Character, vel, Shared_Character, vel) && AT(Character, phys_enabled, Shared_Character, phys_enabled) && AT(Character, yaw, Shared_Character, yaw) &&
     AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
     AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) &&
@@ -152,4 +152,4 @@ SAME_LAYOUT(Character, AT(Character, vel, Shared_Character, vel) && AT(Character
     AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Character, anim_id, Shared_Character, anim.clip_id) && AT(Character, f1b0, Shared_Character, anim.flags) &&
     AT(Character, f233, Shared_Character, flags233) && AT(Character, f30c, Shared_Character, state30c) && AT(Character, stats, Shared_Character, health.stats) &&
     AT(Character, aim_target, Shared_Character, aim_target) && AT(Character, f5d0, Shared_Character, flags5d0));
-SAME_LAYOUT(R, AT(R, x4, Shared_ActivityData, owner) && AT(R, x8, Shared_ActivityData, id));
+SAME_LAYOUT(R, AT(R, owner, Shared_ActivityData, owner) && AT(R, id, Shared_ActivityData, id));

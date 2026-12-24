@@ -1,4 +1,5 @@
 /* 800aa14c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12TextDatabaseFPiiPCc */
+/* Field names: keys, texts: 800a9e0c copies the [ ] parts of the file to keys and the { } parts to texts, count of each; file_name, file_text: 800a9b5c; entries: 800aaa2c searches the array that the caller hands over */
 //CPP
 #include "match/ctx.h"
 
@@ -48,9 +49,9 @@ struct A0 { int x0; A0() { x0 = 0; } ~A0(); };
 extern "C" char *strcpy(char *, const char *);
 extern char D_8031bcc0[];
 struct M0 { char x4[4]; M0() { strcpy(x4, " "); } };
-struct B0_8031bcc0 : A0, M0 { virtual ~B0_8031bcc0(); int xc, x10, x14; char *x18; int x1c, x20;
-    B0_8031bcc0() { x10 = 0; x14 = 0; x1c = 0; x20 = 0; x18 = 0; xc = 0; } };
-struct TextDatabase : B0_8031bcc0 { char p24[4]; int *x28; TextDatabase(int *a, int sel, const char *ext); char *Convert(u16 *text, u32 n, int len, int language); virtual ~TextDatabase(); };
+struct B0_8031bcc0 : A0, M0 { virtual ~B0_8031bcc0(); int file_name, key_text, keys; char *file_text; int text_text, texts;
+    B0_8031bcc0() { key_text = 0; keys = 0; text_text = 0; texts = 0; file_text = 0; file_name = 0; } };
+struct TextDatabase : B0_8031bcc0 { char p24[4]; int *entries; TextDatabase(int *a, int sel, const char *ext); char *Convert(u16 *text, u32 n, int len, int language); virtual ~TextDatabase(); };
 extern char D_8031bc78[];
 extern char *D_8031bc8c[];
 extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
@@ -137,13 +138,13 @@ TextDatabase::TextDatabase(int *a, int sel, const char *ext) {
     char *buf;
     Debug_Printf("Loading text database %s\n", ext);
     u8 i;
-    this->xc = 0;
-    this->x10 = 0;
-    this->x14 = 0;
-    this->x1c = 0;
-    this->x20 = 0;
-    this->x18 = 0;
-    this->x28 = a;
+    this->file_name = 0;
+    this->key_text = 0;
+    this->keys = 0;
+    this->text_text = 0;
+    this->texts = 0;
+    this->file_text = 0;
+    this->entries = a;
     {
         char sfx[] = ".txt";
         char path[0x100] = "DATA\\TEXT\\";
@@ -178,9 +179,9 @@ TextDatabase::TextDatabase(int *a, int sel, const char *ext) {
             buf[n] = 0;
             buf[1 + n] = 0;
             Close__10PackedFileFv(&f);
-            this->x18 = Convert((u16 *)buf, n, n2, this->x0);
+            this->file_text = Convert((u16 *)buf, n, n2, this->x0);
             Memory_Free(buf);
-            TextDatabase_LoadKeyedFile(this, this->x18);
+            TextDatabase_LoadKeyedFile(this, this->file_text);
         }
     }
 }

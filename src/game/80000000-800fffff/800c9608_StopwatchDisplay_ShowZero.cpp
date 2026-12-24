@@ -7,6 +7,7 @@
  *    bytes 0x80, 0, 0 before the alpha product; the colour setter is the C4::set of the clock 800c911c.
  *  - Font_PrintText has no published source; prototype as in 800c911c (third argument a V4 address).
  * ORIGINAL READS UNSET VALUE: 800c96f4 passes pos at sp+0x14 with w at sp+0x20 unset; 800780bc reads it. */
+/* Field names: alpha: the fade of the whole display, as in 800c62b4 */
 /* 80077eb8 draws a text and returns the handle that 800765fc gives back. */
 #include "match/ctx.h"
 struct V4 {
@@ -19,7 +20,7 @@ struct S2 { int w, h; };
 struct O { char p0[0x18]; int text_handle; };
 struct D1 { char p0[0x14]; s16 h14; s16 h16; };
 struct D2 { char p[0xc]; void *xc; };
-struct Gm { char p[0x1c60]; f32 x1c60; };
+struct Gm { char p[0x1c60]; f32 alpha; };
 extern "C" {
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
@@ -33,7 +34,7 @@ void StopwatchDisplay_ShowZero(O *o) {
         V4 pos(D_8038d1b4.h14 - 50, D_8038d1b4.h16 + 35, 0.0f);
         S2 sz = { 100, 20 };
         C4 col;
-        col.set(0x80, 0, 0, D_8047877c->x1c60);
+        col.set(0x80, 0, 0, D_8047877c->alpha);
         o->text_handle = Font_PrintText(D_80361bf8.xc, D_802f6288 + 0x1e6, &pos, &sz, &col, 0, 2, 16.0f, 0.0f);
     }
 }

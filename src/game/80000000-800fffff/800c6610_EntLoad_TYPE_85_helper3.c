@@ -2,8 +2,8 @@
 /* 8026cb98 passes a bool */
 #include "match/ctx.h"
 
-typedef struct Part1f8 { char p0[0xaa0]; u8 xaa0; } Part1f8;
+typedef struct Part1f8 { char p0[0xaa0]; u8 shown; } Part1f8;
 
 void EntLoad_TYPE_85_helper3(Part1f8 *part, u8 on) {
-    part->xaa0 = on;
+    part->shown = on;
 }

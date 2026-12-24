@@ -1,4 +1,5 @@
 /* 800a4498 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FireForward__13Act53_BowFireFv */
+/* Field names: arrow_flags: the flag byte that 801b7c90 takes for a launched projectile */
 /* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
  * within 30 degrees of base_yaw (800a461c, 800a4498). */
 /* Character fields from character_generated.h. */
@@ -8,7 +9,7 @@ typedef unsigned char u8;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
 typedef struct PlayerProgress { char p[8]; float flaming_arrows; } PlayerProgress;
-typedef struct { ActivityData base; char p10[0x18 - 0x10]; unsigned shots_done; char p1c[0x28 - 0x1c]; float shot_yaw; char x2c; char x2d[3]; } O;
+typedef struct { ActivityData base; char p10[0x18 - 0x10]; unsigned shots_done; char p1c[0x28 - 0x1c]; float shot_yaw; char x2c; char arrow_flags[3]; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
 extern const float sda2_m6b80;
@@ -58,6 +59,6 @@ void FireForward__13Act53_BowFireFv(O *o) {
         M *m = getm(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, moving(o->base.owner), o->x2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, moving(o->base.owner), o->arrow_flags);
     o->shots_done++;
 }

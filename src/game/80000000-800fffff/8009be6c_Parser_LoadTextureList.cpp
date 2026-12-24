@@ -77,7 +77,7 @@ struct E {
 int x0;
 char *name;
 char p8[0x14 - 8];
-u16 x14;
+u16 material;
 char p16[0x1c - 0x16];
 };
 struct O {
@@ -85,7 +85,7 @@ char *x0;
 int x4;
 char *x8;
 int xc;
-char *x10;
+char *required_text;    /* texture_requirements.txt */
 E *v;
 u32 n;
 };
@@ -179,13 +179,13 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
         u8 first;
         int pass;
         char *q, *p;
-        o->x10 = (char *)Memory_Alloc(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
-        rdn(&s2, o->x10, len);
+        o->required_text = (char *)Memory_Alloc(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        rdn(&s2, o->required_text, len);
         Close__10PackedFileFv(&s2);
         first = 1;
-        end = o->x10 + len;
+        end = o->required_text + len;
         for (pass = 0; pass < 2; pass++) {
-            p = o->x10;
+            p = o->required_text;
             n2 = 0;
             while (p != end) {
                 while (*p <= ' ' && p != end) {
@@ -294,9 +294,9 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
             Parser_ReadTextureInfo(o, o->v[u].name, &tmp);
             SpriteSheet_Init(&o->v[u], &tmp);
             e = &o->v[u];
-            e->x14 = ModelDatabase_GetSpriteMaterial(D_80359ce0, u);
-            if (o->v[u].x14 < best) {
-                best = o->v[u].x14;
+            e->material = ModelDatabase_GetSpriteMaterial(D_80359ce0, u);
+            if (o->v[u].material < best) {
+                best = o->v[u].material;
             }
         }
     }

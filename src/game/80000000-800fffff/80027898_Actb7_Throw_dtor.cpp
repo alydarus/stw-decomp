@@ -3,6 +3,8 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+/* score and counters as in PlayerProgress_ctor (800565a8) */
+struct PlayerProgress { char p0[0xd0]; char score[0x38]; char counters[0x1d8]; };
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,7 +13,7 @@ typedef unsigned int u32;
 struct CharacterCalls {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual u8 v44();
 };
-struct T { ActivityData base; char p10[8]; Character *x18; u32 x1c; };
+struct T { ActivityData base; char p10[8]; Character *victim; u32 victim_uid; };
 extern "C" {
 extern char D_80311b5c[];
 extern char D_80311bac[];
@@ -26,9 +28,9 @@ void WeaponTrails_Stop(void *, void *);
 void __dt__8ActivityFv(T *, int);
 }
 static inline u8 valid(T *t) {
-    if (!t->x18) return 0;
-    if (t->x1c != t->x18->uid) {
-        t->x18 = 0;
+    if (!t->victim) return 0;
+    if (t->victim_uid != t->victim->uid) {
+        t->victim = 0;
         return 0;
     }
     return 1;
@@ -47,7 +49,7 @@ extern "C" T *Actb7_Throw_dtor(T *t) {
             GetVelocity__11Actb7_ThrowFP2V4i(t, v, 0);
             Release__11Actb7_ThrowFP2V4(t, v);
             if (get(t->base.owner)) {
-                if (((CharacterCalls *)get(t->base.owner))->v44()) Score_AddXp(((char *)sda_m7708->progress) + 0xd0, 0, 0xfa, 0x18, 0, 0, -1);
+                if (((CharacterCalls *)get(t->base.owner))->v44()) Score_AddXp(sda_m7708->progress->score, 0, 0xfa, 0x18, 0, 0, -1);
             }
         }
         if (t) {

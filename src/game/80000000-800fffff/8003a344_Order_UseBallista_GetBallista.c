@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x5c];
-    int x5c;
+    struct Ent_BALLISTA3 *ballista;
 } Object_8003a344;
 
-int Order_UseBallista_GetBallista(Object_8003a344 *p) {
-    return p->x5c;
+struct Ent_BALLISTA3 *Order_UseBallista_GetBallista(Object_8003a344 *p) {
+    return p->ballista;
 }

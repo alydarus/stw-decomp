@@ -1,4 +1,5 @@
 /* 8006199c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ModelDatabase_LoadRigidBodies */
+/* Field names: name, model_index: the entry of RigidBodyEntry_Init (its strlen / strcpy of the record) */
 //CPP
 #include "match/ctx.h"
 
@@ -23,8 +24,8 @@ struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); void
 typedef struct Ext { int a, b, c; } Ext;
 typedef struct P2 { int a, b; } P2;
 typedef struct A54 { P2 p; char pad[0x54 - 8]; } A54;
-typedef struct R { char p[0x100]; u32 x100, x104; } R;
-typedef struct T { A54 *x0; char p4[4]; u32 x8; char *xc; char p10[4]; u32 x14; } T;
+typedef struct R { char name[0x100]; u32 model_index, x104; } R;
+typedef struct T { A54 *models; char p4[4]; u32 model_count; char *bodies; char p10[4]; u32 body_count; } T;
 typedef struct G { char p[0x18]; char *x18; } G;
 extern "C" {
 extern char D_80361984[];
@@ -112,25 +113,25 @@ extern "C" void ModelDatabase_LoadRigidBodies(T *t) {
     p[0] = Sw(p[0]);
     p[1] = Sw(p[1]);
     p[2] = Sw(p[2]);
-    t->x8 = p[1];
-    EntryArray_Alloc_model_database(t, t->x8, 0);
+    t->model_count = p[1];
+    EntryArray_Alloc_model_database(t, t->model_count, 0);
     {
         u32 *e = (u32 *)((char *)p + roundup(sda_m7f40));
-        for (u32 i = 0; i < t->x8; i++) {
+        for (u32 i = 0; i < t->model_count; i++) {
             e[0] = Sw(e[0]);
             e[1] = Sw(e[1]);
-            t->x0[i].p = *(P2 *)(D_80359ce0.x18 + e[1] * 0xc);
+            t->models[i].p = *(P2 *)(D_80359ce0.x18 + e[1] * 0xc);
             e += 2;
         }
     }
-    t->x14 = p[2];
-    RigidBodyEntryArray_Alloc(&t->xc, t->x14, 0);
+    t->body_count = p[2];
+    RigidBodyEntryArray_Alloc(&t->bodies, t->body_count, 0);
     {
-        R *r = (R *)adv((char *)p, sda_m7f3c, t->x8 * 8);
-        for (u32 j = 0; j < t->x14; j++, r++) {
-            r->x100 = Sw(r->x100);
+        R *r = (R *)adv((char *)p, sda_m7f3c, t->model_count * 8);
+        for (u32 j = 0; j < t->body_count; j++, r++) {
+            r->model_index = Sw(r->model_index);
             r->x104 = Sw(r->x104);
-            RigidBodyEntry_Init(t->xc + j * 0x10, r, ent(r->x100), r->x100, r->x104);
+            RigidBodyEntry_Init(t->bodies + j * 0x10, r, ent(r->model_index), r->model_index, r->x104);
         }
     }
     Memory_Free(mem);

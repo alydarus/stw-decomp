@@ -31,10 +31,10 @@ static inline void save(Character *o) {
     o->x60c = (struct Cell *)(o->link.cell);
 }
 static inline void reset2(Character *o, int z) {
-    o->attack_target = (struct Character *)(z);
+    o->attack_target = 0;
     o->enemy_count = z;
     o->nearby_count = z;
-    o->ladder = (struct Ladder *)(z);
+    o->ladder = 0;
     o->ladder_state = z;
     o->flags56c.b1 = z;
     o->flags56c.b2 = z;

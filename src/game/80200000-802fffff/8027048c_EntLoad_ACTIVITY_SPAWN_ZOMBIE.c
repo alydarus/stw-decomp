@@ -7,7 +7,7 @@ typedef struct S8027048c {
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
 
-s32 fn_8002ecd4(void *, s32, s32);
+s32 fn_8002ecd4(void *, void *, void *);
 void *__ct__10D_803130fcFv(void *);
 s32 EntityZone_add_entity(void *, void *);
 void *Memory_Alloc(s32, s32, s32, s32, s32);
@@ -22,6 +22,6 @@ char *EntLoad_ACTIVITY_SPAWN_ZOMBIE(S8027048c *arg0, char **arg1) {
     }
     M2C_FIELD(var_r31, s32 *, 0x50) = (s32) M2C_FIELD(temp_r30, s32 *, 0x3C);
     EntityZone_add_entity((*(void **)((arg0->xc + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);
-    fn_8002ecd4(var_r31, (s32) (temp_r30 + 0x40), (s32) (temp_r30 + 0x58));
+    fn_8002ecd4(var_r31, temp_r30 + 0x40, temp_r30 + 0x58);
     return (char *) var_r31;
 }

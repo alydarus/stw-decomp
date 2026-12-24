@@ -1,4 +1,5 @@
 /* HealthBar_Update @ 800ca670  EXACT GC/2.7 - gama20000 (AI-generated (reviewed by GPT-6.2 Astra): Claude Opus 5.5; shape of the Xbox function 0x18a120) */
+/* Field names: alpha: the fade of the whole display, as in 800c62b4 */
 /* Energy gauge of the screen: 800ca01c sets it up (full, shown and target length, step so that shown reaches target in 60 frames),
  * 800ca670 moves shown and dims flash, 800ca440 takes a new value. Sizes: 800c98a4 from the texel rectangles. */
 /* Bar update: while the fade byte x14c is non-zero it steps it down by 2 and writes the colour of pool slot x4 + 3 from the
@@ -34,7 +35,7 @@ struct O {
 };
 struct D1 { char p0[4]; s16 x4; char p6[0x14 - 6]; s16 h14; s16 h16; };
 struct D2 { char p[0xc]; void *xc; };
-struct Gm { char p[0x1c60]; f32 x1c60; };
+struct Gm { char p[0x1c60]; f32 alpha; };
 extern "C" {
 extern D1 D_8038d1b4;
 extern D2 D_80361bf8;
@@ -96,7 +97,7 @@ void HealthBar_Update(O *o) {
         S2 sz = { 0, 0 };
         sz = o->text_size;
         C4 col = { 0x80, 0x80, 0x80, 0 };
-        col.a = 128.0f * D_8047877c->x1c60;
+        col.a = 128.0f * D_8047877c->alpha;
         o->text_handle = Font_PrintText(D_80361bf8.xc, o->text, &t, &sz, &col, 2, 2, 14.0f, 0.0f);
     }
 }

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x31a];
-    s16 x31a;
+    s16 hp;
 } Object_800405a8;
 
 s16 Character_GetHealth(Object_800405a8 *p) {
-    return p->x31a;
+    return p->hp;
 }

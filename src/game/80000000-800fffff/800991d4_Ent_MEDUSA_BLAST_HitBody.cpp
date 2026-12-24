@@ -1,4 +1,5 @@
 /* Ent_MEDUSA_BLAST_HitBody @ 800991d4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5 and GPT-6.2 Astra; review and fixes: GPT-6.3 Astra) */
+/* Field names: blast_time, radius: 80099928 sets +0x38 to the start plus MedusaBeamEffect_GetBlastDelay and passes +0x44 as the range */
 /* Reaction of a body to a hit, by mode: 2 shakes it (fn_80020ed4, or fn_80020bdc for the other branch),
    1 hands it to Character_KillToStone, 0 makes it flinch at random or posts a message to its brain (+0x548).
    Evidence:
@@ -40,9 +41,9 @@ struct Hit {
     char p0[0x20];
     V4 v20;
     char p30[8];
-    f32 x38;
+    f32 blast_time;
     char p3c[0x44 - 0x3c];
-    f32 x44;
+    f32 radius;
     char p48[4];
     Bits8 opts;
 };
@@ -96,7 +97,7 @@ static inline void tell(Hit *h, Character *b) {
     f32 now = D_80360434[0];
     f32 rnd = Rng_float(&sda_m6630);
     CombatManager *br = b->combat_mgr;
-    f32 delay = 0.2f * rnd + (h->x38 - now);
+    f32 delay = 0.2f * rnd + (h->blast_time - now);
     if (!br->active)
         return;
     if (br->owner->char_type == 0x10) {
@@ -145,7 +146,7 @@ static inline void flinch(Hit *h, Character *b) {
     b->activity.data.flags.half.f4 = 1;
     b->activity.data.flags.half.f11 = 1;
     now = D_80360434[0];
-    Activities_StartRunScared(&b->activity, h->v20, h->x44 * h->x44, 0.2f * Rng_float(&sda_m6630) + (h->x38 - now));
+    Activities_StartRunScared(&b->activity, h->v20, h->radius * h->radius, 0.2f * Rng_float(&sda_m6630) + (h->blast_time - now));
 }
 
 static inline u8 mode8_or_bit10(Character *b) {
@@ -187,7 +188,7 @@ extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Character *b, int mode, f32 ran
         return;
     }
     if (mode == 1) {
-        if (dist2 < range * range) Character_KillToStone(b, h, dist2, h->x44);
+        if (dist2 < range * range) Character_KillToStone(b, h, dist2, h->radius);
         return;
     }
     if (!b->combat_mgr) return;

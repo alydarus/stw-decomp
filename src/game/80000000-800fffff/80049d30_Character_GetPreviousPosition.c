@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x58];
-    int x58;
+    struct { f32 x, y, z, w; } previous_position;
 } Object_80049d30;
 
 void *Character_GetPreviousPosition(Object_80049d30 *p) {
-    return &p->x58;
+    return &p->previous_position;
 }

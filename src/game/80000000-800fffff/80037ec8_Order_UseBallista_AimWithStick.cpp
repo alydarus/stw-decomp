@@ -6,6 +6,10 @@
  * without an earlier definition. The caller copies four floats between separate stack
  * slots at 80038560..80038588 before the call to 80190c80.
  */
+/* Field names: the order: killzone_id, killzone, target_mode, target_uid, target, time_left and weight as in 801d3c24 (the killzone calls notify,
+   80038f14); by_player = answer of owner->isPlayer (80037208); shooter registers with the killzone and owns the shots; pull_back goes to
+   BallistaCamera_SetPullBack. The ballista: kind 2 has a beam; camera_pos (80146d5c, 80191df8); fov 45 to 15 with the stick (80191d88);
+   muzzle, muzzle_index (80191a80); pitch, yaw (801900dc) */
 /* Field names: active (8005bf10 / 8005c168). */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
@@ -16,10 +20,10 @@ struct Point4 {
 
 struct T_8005cf7c {
     u8 gap0[4];
-    f32 x4;
-    f32 x8;
-    f32 xc;
-    f32 x10;
+    f32 sub_y;    /* as Sticks in match/input_device.h */
+    f32 sub_x;
+    f32 main_y;
+    f32 main_x;
 };
 
 struct T_803a7ed0 {
@@ -37,44 +41,44 @@ struct T_f0_c {
 };
 
 struct S_f0 {
-    u32 x0;
-    u32 x4;
-    u8 x8_80 : 1;
-    u8 x8_7f : 7;
+    u32 sample;    /* 801806ac */
+    void *def;
+    u8 active : 1;
+    u8 x8_rest : 7;
     u8 gap9[3];
-    T_f0_c **xc;
+    T_f0_c **channel;
 };
 
 struct T_20 {
     u8 gap0[0x14];
-    Point4 x14;
+    Point4 pos;
 };
 
 struct T_5c {
     u8 gap0[0x44];
-    int x44;
+    int kind;
     u8 gap48[0x10];
-    f32 x58;
+    f32 rest_yaw;
     u8 gap5c[0xb0];
-    f32 x10c;
-    f32 x110;
-    f32 x114;
-    f32 x118;
+    f32 pitch;
+    f32 yaw;
+    f32 stick_pitch;    /* where the stick wants it; +0x10c follows by the look point */
+    f32 stick_yaw;
     u8 gap11c[0x2c];
-    f32 x148;
+    f32 fov;
 };
 
 struct O_80037ec8 {
     u8 gap0[0x20];
-    T_20 *x20;
+    T_20 *owner;
     u8 gap24[0x38];
-    T_5c *x5c;
+    T_5c *ballista;
     u8 gap60[0x30];
-    f32 x90;
-    f32 x94;
+    f32 turn_yaw;
+    f32 turn_pitch;
     u8 gap98[0x24];
-    u8 xbc[0x34];
-    S_f0 xf0;
+    u8 push_counter[0x34];
+    S_f0 turn_sound;
 };
 
 extern "C" {
@@ -110,13 +114,13 @@ static inline void keep_near(f32 *out, f32 off, f32 base)
     }
 }
 
-static inline u8 test_xf0(S_f0 *h)
+static inline u8 playing(S_f0 *h)
 {
-    if (h->x8_80 == 0)
+    if (h->active == 0)
         return 0;
-    if (h->xc != 0) {
-        T_f0_c *s = *h->xc;
-        u32 serial = h->x0;
+    if (h->channel != 0) {
+        T_f0_c *s = *h->channel;
+        u32 serial = h->sample;
         u8 yes = 0;
         if (h == s->link && serial == s->id) {
             if (s->active != 0 || (s->x0 != 0 && fn_80264810(s)))
@@ -141,30 +145,30 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
     u8 turned;
 
     st = ActiveCharacters_GetPlayerStick(D_80358f58);
-    dist = act->x5c->x148;
-    if (st->x4 > 0.005f || st->x4 < -0.005f) {
-        dist = dist - CameraStick_FifthPowerCurve(st->x4, 6.0f);
+    dist = act->ballista->fov;
+    if (st->sub_y > 0.005f || st->sub_y < -0.005f) {
+        dist = dist - CameraStick_FifthPowerCurve(st->sub_y, 6.0f);
         if (dist > 45.0f)
             dist = 45.0f;
         else if (dist < 15.0f)
             dist = 15.0f;
-        act->x5c->x148 = dist;
+        act->ballista->fov = dist;
     }
-    tx = st->xc;
-    ty = st->x10;
-    pitch = act->x5c->x114;
-    yaw = act->x5c->x118;
+    tx = st->main_y;
+    ty = st->main_x;
+    pitch = act->ballista->stick_pitch;
+    yaw = act->ballista->stick_yaw;
     if (D_803a7ed0.x2b != 0)
         tx = -tx;
     {
         f32 mag = fabsf_ptr(&tx);
         if (fabsf_ptr(&ty) > mag)
-            Update__11PushCounterFf(act->xbc, ty);
+            Update__11PushCounterFf(act->push_counter, ty);
         else
-            Update__11PushCounterFf(act->xbc, tx);
+            Update__11PushCounterFf(act->push_counter, tx);
     }
-    if (act->x5c->x44 == 2 && act->xf0.x4 == 0)
-        fn_801806ac(&act->xf0, SoundTables_Pick(0x22, 0));
+    if (act->ballista->kind == 2 && act->turn_sound.def == 0)
+        fn_801806ac(&act->turn_sound, SoundTables_Pick(0x22, 0));
 
     turned = 0;
     {
@@ -173,23 +177,23 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
         tx = tx * scale;
     }
     if (fabsf_ptr(&ty) > 1.1920929e-07f) {
-        if (act->xf0.x4 != 0 && !test_xf0(&act->xf0))
-            FxHandle_play(&act->xf0, &act->x20->x14);
+        if (act->turn_sound.def != 0 && !playing(&act->turn_sound))
+            FxHandle_play(&act->turn_sound, &act->owner->pos);
         static f32 D_804784c4 = 2.0f;
         {
             f32 g = ty * D_804784c4;
             ty = g * D_80360434[1];
         }
         yaw = wrap(yaw + ty, TWO_PI);
-        if (act->x5c->x44 != 2) {
-            f32 base = act->x5c->x58;
+        if (act->ballista->kind != 2) {
+            f32 base = act->ballista->rest_yaw;
             keep_near(&yaw, wrap(yaw - base, TWO_PI), base);
         }
         turned = 1;
     }
     if (fabsf_ptr(&tx) > 1.1920929e-07f) {
-        if (act->xf0.x4 != 0 && !test_xf0(&act->xf0))
-            FxHandle_play(&act->xf0, &act->x20->x14);
+        if (act->turn_sound.def != 0 && !playing(&act->turn_sound))
+            FxHandle_play(&act->turn_sound, &act->owner->pos);
         static f32 D_804784cc = 1.0f;
         {
             f32 g = tx * D_804784cc;
@@ -203,16 +207,16 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
         turned = 1;
     }
 
-    act->x90 = ty;
-    act->x94 = tx;
-    act->x5c->x114 = pitch;
-    act->x5c->x118 = yaw;
-    if (act->x5c->x44 == 2 && turned == 0 && act->xf0.x4 != 0 && test_xf0(&act->xf0))
-        FxHandle_stop(&act->xf0);
+    act->turn_yaw = ty;
+    act->turn_pitch = tx;
+    act->ballista->stick_pitch = pitch;
+    act->ballista->stick_yaw = yaw;
+    if (act->ballista->kind == 2 && turned == 0 && act->turn_sound.def != 0 && playing(&act->turn_sound))
+        FxHandle_stop(&act->turn_sound);
 
-    Ent_BALLISTA3_GetAimPoint(act->x5c, &orbit, pitch, yaw);
+    Ent_BALLISTA3_GetAimPoint(act->ballista, &orbit, pitch, yaw);
     at = orbit;
-    Ent_BALLISTA3_GetAngles(act->x5c, &at, &lookP, &lookY);
-    act->x5c->x10c = lookP;
-    act->x5c->x110 = lookY;
+    Ent_BALLISTA3_GetAngles(act->ballista, &at, &lookP, &lookY);
+    act->ballista->pitch = lookP;
+    act->ballista->yaw = lookY;
 }

@@ -19,7 +19,7 @@ typedef struct { f32 m[16]; } Mtx;
 typedef struct { char p[4]; int x4; char p8[0x61c - 8]; int battle_table; char p620[4]; u8 bone_map[6]; u8 x62a; } T;
 typedef struct { char p[0x3c]; C3 gore_colour; char p3f[0x7a - 0x3f]; Bt flags_7a; } S;
 typedef struct {
-    char p[0x14]; float pos_x, pos_y, pos_z; char p20[0xb4 - 0x20]; int xb4; char pb8[0xc4 - 0xb8]; int char_type;
+    char p[0x14]; float pos_x, pos_y, pos_z; char p20[0xb4 - 0x20]; int kind_flags; char pb8[0xc4 - 0xb8]; int char_type;
     char pc8[0x188 - 0xc8]; T *skeleton; Mtx *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x233 - 0x1b0]; Bt flags233;
     char p234[0x310 - 0x234]; S *stats; char p314[0x544 - 0x314]; void *order_next; char p548[0x5f4 - 0x548]; int weapon_kind;
     char p5f8[0xe50 - 0x5f8]; char xe50[4];
@@ -270,7 +270,7 @@ void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five
     } else {
         n = 4;
     }
-    if (a->xb4 & 0x10) {
+    if (a->kind_flags & 0x10) {
         V4 p;
         C3 c = sda2_m7924;
         Mtx *m = bone(a);
@@ -294,6 +294,6 @@ void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(S, AT(S, gore_colour, Shared_BattleStats, gore_colour_r) && AT(S, flags_7a, Shared_BattleStats, flags7a));
 SAME_LAYOUT(O, AT(O, pos_x, Shared_Character, pos.x) && AT(O, pos_y, Shared_Character, pos.y) && AT(O, pos_z, Shared_Character, pos.z) &&
-    AT(O, xb4, Shared_Character, kind_flags) && AT(O, char_type, Shared_Character, char_type) && AT(O, skeleton, Shared_Character, anim.skeleton) &&
+    AT(O, kind_flags, Shared_Character, kind_flags) && AT(O, char_type, Shared_Character, char_type) && AT(O, skeleton, Shared_Character, anim.skeleton) &&
     AT(O, bone_matrices, Shared_Character, anim.bone_matrices) && AT(O, anim_id, Shared_Character, anim.clip_id) && AT(O, flags233, Shared_Character, flags233) &&
     AT(O, stats, Shared_Character, health.stats) && AT(O, order_next, Shared_Character, order_next) && AT(O, weapon_kind, Shared_Character, weapon_kind));

@@ -13,7 +13,7 @@ struct Order_803123c4 {
     Character *owner;
     char p24[0x54 - 0x24];
     Target *target;
-    f32 x58;
+    f32 power_delay;
     FxHandle fx;
 };
 extern "C" {
@@ -26,7 +26,7 @@ void FxHandle_play(FxHandle *, const V4 *);
 extern "C" void Order_PrayAtShrine_OnEnter(Order_803123c4 *o) {
     fn_80021a80(&o->owner->activity.data, o->target);
     static f32 scale = 2.0f;
-    o->x58 = 0.15f * scale;
+    o->power_delay = 0.15f * scale;
     void *effect = SoundEvents_PickSound(D_803af484, 95);
     if (effect) {
         fn_801806ac(&o->fx, effect);

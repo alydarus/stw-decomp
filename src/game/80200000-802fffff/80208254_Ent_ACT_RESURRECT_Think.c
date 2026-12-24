@@ -6,7 +6,7 @@
 struct Flags23a { u8 : 1; u8 b6 : 1; u8 : 6; };
 struct Flags24d { u8 : 3; u8 b4 : 1; u8 : 4; };
 struct Obj { char pad0[0x20]; struct Character *character; };
-void Activities_StartGetUp(int);
+void Activities_StartGetUp(ActivitySlot *);
 void fn_8002ebcc();
 
 void Ent_ACT_RESURRECT_Think(struct Obj *obj)
@@ -17,7 +17,7 @@ void Ent_ACT_RESURRECT_Think(struct Obj *obj)
         character->activity.data.flags.half.f1 = 1;
         character->activity.data.flags.half.f4 = 1;
         character->activity.data.flags.half.f11 = 1;
-        Activities_StartGetUp((int)obj->character + 588);
+        Activities_StartGetUp(&obj->character->activity);
     } else if (character->activity.data.flags.half.f2) {
         character->flags23a.b1 = 0;
         fn_8002ebcc(obj);

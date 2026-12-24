@@ -7,11 +7,11 @@ typedef unsigned int u32;
 struct FileRecord;
 struct PackedFile {
     FileRecord *record;
-    u32 begin;
-    u32 end;
-    u32 base;
-    u32 limit;
-    u32 cur;
+    char *begin;
+    char *end;
+    char *base;    /* the place in memory that offset 0 of the file would have */
+    char *limit;
+    char *cur;
     char p18[4];
     virtual void v0();
     virtual void v1();
@@ -24,7 +24,7 @@ struct PackedFile {
 };
 struct FileRecord {
     char p0[0x40];
-    u32 buffer;
+    char *buffer;
     char p44[4];
     int streamOffset;
     PackedFile *pack;
@@ -32,7 +32,7 @@ struct FileRecord {
 };
 extern "C" u32 MinIntRef(const u32 *, const u32 *);
 extern "C" u32 File_ReadUnaligned(char *, u32, FileRecord *);
-extern "C" void CopyBytes(char *, u32, u32);
+extern "C" void CopyBytes(char *, const char *, u32);
 extern "C" u32 PackedFile_Read(PackedFile *file, char *dst, u32 n);
 u32 PackedFile_Read(PackedFile *file, char *dst, u32 n) {
     FileRecord *record;
@@ -57,7 +57,7 @@ u32 PackedFile_Read(PackedFile *file, char *dst, u32 n) {
         pack = record->pack;
         if (pack) {
             bool ok;
-            pack->cur = record->packOffset + (file->cur - file->base) + pack->base;
+            pack->cur = pack->base + (record->packOffset + (file->cur - file->base));
             if (pack->cur < pack->begin || pack->end <= pack->cur) ok = pack->v6();
             else ok = true;
             if (!ok) return 0;

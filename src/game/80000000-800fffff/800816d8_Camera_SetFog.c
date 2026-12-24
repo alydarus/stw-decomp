@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 typedef struct { u8 r, g, b, a; } C;
-typedef struct { char p[0x40]; int x40; char q[0x88 - 0x44]; float near_z; float far_z; float aspect; u8 fog_r, fog_g, fog_b, fog_a; void *fog_type; } O;
+typedef struct { char p[0x40]; int view_distance; char q[0x88 - 0x44]; float near_z; float far_z; float aspect; u8 fog_r, fog_g, fog_b, fog_a; void *fog_type; } O;
 extern C sda2_m2144;
 extern float sda_m7ed0;
 extern float min_float(float *, float *);
@@ -19,7 +19,7 @@ void Camera_SetFog(O *o, u8 flag) {
     col.g = o->fog_g;
     col.b = o->fog_b;
     col.a = o->fog_a;
-    f = 45.254833f + (f32)o->x40;
+    f = 45.254833f + (f32)o->view_distance;
     r = min_float(&o->far_z, &f) - 45.254833f;
     if (flag) {
         GXSetFog(o->fog_type, 0.0f, r * sda_m7ed0, o->near_z, o->far_z, col);

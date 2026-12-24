@@ -1,4 +1,5 @@
 /* __ct__12TextDatabaseFPvPci @ 800a9760  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12TextDatabaseFPvPci */
+/* Field names: keys, texts: 800a9e0c copies the [ ] parts of the file to keys and the { } parts to texts, count of each; file_name, file_text: 800a9b5c */
 /* Name (gama20000, PR 181): 8006af5c constructs the object with this and gives it to 800766cc, which stores it in the table of text databases. */
 //CPP
 #include "match/ctx.h"
@@ -30,7 +31,7 @@ struct PackedFile {
 };
 struct String { int a; };
 struct Disc { char p0[0x24]; char name[1]; };    /* name: the root folder */
-struct Text { int language; int x4; char *strings; int xc, x10, x14, x18, x1c, x20; };
+struct Text { int language; int x4; char *strings; int file_name, key_text, keys, file_text, text_text, texts; };
 extern char D_8031bcc0[];
 extern char *D_8031bc8c[];    /* the language names */
 extern char D_80361984[];
@@ -82,12 +83,12 @@ extern "C" Text *__ct__12TextDatabaseFPvPci(Text *o, int sel, char *ext, u8 flag
     char full[0x100];
     char path[0x100];
     o->strings = D_8031bcc0;
-    o->xc = 0;
-    o->x10 = 0;
-    o->x14 = 0;
-    o->x1c = 0;
-    o->x20 = 0;
-    o->x18 = 0;
+    o->file_name = 0;
+    o->key_text = 0;
+    o->keys = 0;
+    o->text_text = 0;
+    o->texts = 0;
+    o->file_text = 0;
     char sfx[] = ".txt";
     if (flag) {
         if (Sections_GetCurrent(D_80361984)) StrCopy(path, Sections_GetCurrent(D_80361984)->name);

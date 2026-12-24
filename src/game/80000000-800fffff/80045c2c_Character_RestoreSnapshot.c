@@ -2,7 +2,7 @@
    AI-generated. Clean rewrite of the catalogued restore step (no permuter locals). Restores a unit from a
    snapshot: the block at +0x44 (Character_RestorePowerupTimers), the stats block at +0xd0 (Score_Restore), the halfword at
    +0x31a, the value handed to PowerState_set_rage, then the stock: it gives up as much as the player holds (capped
-   by its own) and gains the snapshot's amount, capped at 30. Then the block at +0x66 (PlayerProgress_RestoreEnabledWeapons), the
+   by its own) and gains the snapshot's amount, capped at 30. Then the block at +0weapon_owned (PlayerProgress_RestoreEnabledWeapons), the
    mode (0x3c -> Character_SetDefaultWeapon, else Character_SetWeapon), `steps` advances (each one first checked with
    PlayerProgress_GetKeys, else GridElement_enter_key_triggers on +0x614), `drops` calls of PlayerProgress_AddSecret and, when the snapshot was
    mounted, sets bit 0x02 of +0x234, copies +0x540 to +0x554 and, with a mount, clears bit 0x80 of the
@@ -10,7 +10,7 @@
    - Both halfword arguments are sign-extended late from words (extsh at 80045c68 and 80045c88), so
      the parameters are s16: PowerState_set_rage's second one and the wanted amount of take(), whose compare with
      the u32 stock stays unsigned (cmplw at 80045c8c).
-   80058f64 writes byte +0x214 of the +0xd0 subobject. 80056a10 copies six bytes from snapshot+0x66. Xbox 0xa7e0e calls the mode-0x3c path without a stack argument. */
+   80058f64 writes byte +0x214 of the +0xd0 subobject. 80056a10 copies six bytes from snapshot+0weapon_owned. Xbox 0xa7e0e calls the mode-0x3c path without a stack argument. */
 /* Field names: health_hp, power (character_generated.h); order_default (80044474); cell (80044474, 80049390: cell of
    the 40 x 40 grid); score (800585ec). */
 #include "include/shared/character.h"
@@ -32,12 +32,12 @@ typedef struct {
     int x4;
     u32 gain;
     char xc[0x44 - 0xc];
-    float x44[6];
+    float power_ups[6];
     int mode;
     u32 steps;
     u8 drops;
     u8 mounted;
-    u8 x66[6];
+    u8 weapon_owned[6];
 } Snapshot;
 
 extern Character *sda_m7708;
@@ -62,7 +62,7 @@ void Character_RestoreSnapshot(Character *u, const Snapshot *s)
     u32 i;
     u32 n;
     u8 k;
-    Character_RestorePowerupTimers(u, s->x44);
+    Character_RestorePowerupTimers(u, s->power_ups);
     Score_Restore(u->progress->score, s->xc);
     u->health.hp = s->x0;
     PowerState_set_rage(u->power, s->x4);
@@ -74,7 +74,7 @@ void Character_RestoreSnapshot(Character *u, const Snapshot *s)
             st->stock = 30;
         }
     }
-    PlayerProgress_RestoreEnabledWeapons(u->progress, s->x66);
+    PlayerProgress_RestoreEnabledWeapons(u->progress, s->weapon_owned);
     if (s->mode == 0x3c) {
         Character_SetDefaultWeapon(u);
     } else {
