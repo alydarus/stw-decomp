@@ -4,7 +4,7 @@
 #include "include/shared/types.h"
 typedef struct Entity {
     const void *vtbl;               /* 0x00 */
-    u16 id;                         /* 0x04 number of the record it was loaded from (80066610) */
+    u16 target_id;                  /* 0x04 number of the entity it triggers (800666ac, 800666e8); its own number is +0x06 */
     u16 uid;                        /* 0x06 handle, checked at 801c968c and 801c995c */
     void *x8;                       /* 0x08 cleared by the destructor 8003aeb8 */
     struct Entity *parent;          /* 0x0c counts as enabled only when its parent does (80066998) */

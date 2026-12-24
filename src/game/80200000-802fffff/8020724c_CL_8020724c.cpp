@@ -26,8 +26,8 @@ void fn_8020724c(Y *y) {
     if (!((Z *)y->x)->sub->mode) { fn_80206254(y); return; }
     y->f84 += G434[1];
     if (y->f5 && !y->x->x238) {
-        if (y->r58) EntityManager_trigger(D_8035B330, y->r58->id, y->x);
-        else { Entity *r = y->v74(); if (r) EntityManager_trigger(D_8035B330, r->id, y->x); }
+        if (y->r58) EntityManager_trigger(D_8035B330, y->r58->target_id, y->x);
+        else { Entity *r = y->v74(); if (r) EntityManager_trigger(D_8035B330, r->target_id, y->x); }
     }
     x = y->x;
     if (x->flags233.b3 && !y->f5) fire(y, 1);

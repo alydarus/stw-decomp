@@ -10,5 +10,5 @@ extern EntityManager D_8035b330;
 void EntityManager_trigger(EntityManager *, u32 id, void *who);
 
 void Entity_trigger_target(const Entity *e, void *who) {
-    if (e->id != 0) EntityManager_trigger(&D_8035b330, e->id, who);
+    if (e->target_id != 0) EntityManager_trigger(&D_8035b330, e->target_id, who);
 }

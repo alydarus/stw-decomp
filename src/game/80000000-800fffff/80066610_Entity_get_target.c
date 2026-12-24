@@ -10,5 +10,5 @@ extern EntityManager D_8035b330;
 void *EntityManager_get_entity_mapped(EntityManager *, int id);
 
 void *Entity_get_target(const Entity *e) {
-    return EntityManager_get_entity_mapped(&D_8035b330, e->id);
+    return EntityManager_get_entity_mapped(&D_8035b330, e->target_id);
 }
