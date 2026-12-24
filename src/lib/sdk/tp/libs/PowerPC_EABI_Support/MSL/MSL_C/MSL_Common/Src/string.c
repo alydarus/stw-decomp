@@ -50,11 +50,13 @@ char* strcpy(char* dst, const char* src) {
     if (t) {
         goto bytecopy;
     }
-    --((int*)(destb));
+    destb -= sizeof(int);
 
     do {
-        *(++((int*)(destb))) = w;
-        w = *(++((int*)(fromb)));
+        destb += sizeof(int);
+        *(int*)destb = w;
+        fromb += sizeof(int);
+        w = *(int*)fromb;
 
         t = w + K2;
         #if !PLATFORM_GCN
@@ -67,7 +69,7 @@ char* strcpy(char* dst, const char* src) {
     } while (1);
 
 adjust:
-    ++((int*)(destb));
+    destb += sizeof(int);
 
 bytecopy:
     if ((*destb = *fromb) == 0) {
@@ -159,8 +161,10 @@ int strcmp(const char* str1, const char* str2) {
     }
 
     while (l1 == r1) {
-        l1 = *(++((int*)(left)));
-        r1 = *(++((int*)(right)));
+        left += sizeof(int);
+        l1 = *(int*)left;
+        right += sizeof(int);
+        r1 = *(int*)right;
         x = l1 + K2;
         if (x & K1) {
             goto adjust;

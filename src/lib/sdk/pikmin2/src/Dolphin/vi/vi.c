@@ -1,5 +1,5 @@
-/* reference copy (read-only upstream source); compiled with mwcc GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse,readonly -common off ; verified byte-exact per function in match_db_CH.json */ #include "refs/pikmin2/include/Dolphin/gx.h"
-#include "refs/pikmin2/include/Dolphin/vi.h"
+/* reference copy (read-only upstream source); compiled with mwcc GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse,readonly -common off ; verified byte-exact per function in match_db_CH.json */ #include "refs/pikmin2/include/Dolphin/vi.h"
+#include "refs/pikmin2/include/Dolphin/gx.h"
 #include "refs/pikmin2/include/Dolphin/os.h"
 #include "refs/pikmin2/include/Dolphin/hw_regs.h"
 
