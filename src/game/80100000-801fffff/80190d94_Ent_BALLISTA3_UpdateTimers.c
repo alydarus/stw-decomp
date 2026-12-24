@@ -11,7 +11,7 @@ typedef struct {
     f32 postReloadDelay;
     u8 padE4[0x1a0 - 0xe4];
     u32 shotsLeft;
-    u32 loadsLeft;
+    u8 pad1a4[4];
     u32 reloadTicks;
     u32 shotDelay;
     u8 pad1b0[2];
