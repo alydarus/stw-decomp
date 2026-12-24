@@ -1,8 +1,5 @@
 /* 80259ad0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actc5_AwakenDead_AnimEnded */
-#include "match/ctx.h"
-#include "include/shared/character.h"
-typedef unsigned char u8;
-typedef struct { ActivityData base; char p10[0x3a - 0x10]; u8 x3a; } O;
+#include "match/ares.h"
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 static inline void start(Character *a, int s) {
@@ -20,8 +17,8 @@ static inline void start(Character *a, int s) {
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-void Actc5_AwakenDead_AnimEnded(O *o) {
-    if (o->x3a == 0) {
+void Actc5_AwakenDead_AnimEnded(Actc5_AwakenDead *o) {
+    if (o->done == 0) {
         start(o->base.owner, 0xc9);
     } else {
         start(o->base.owner, 0x1a);

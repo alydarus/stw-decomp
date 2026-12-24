@@ -1,41 +1,19 @@
 /* 80258dac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actc5_AwakenDead_ctor */
-#include "match/ctx.h"
-#include "include/shared/character.h"
-typedef unsigned char u8;
-typedef unsigned short u16;
-typedef short s16;
-typedef float f32;
-typedef struct E12 { char p[0xc]; } E12;
-typedef struct E24 { char p[0x18]; } E24;
-typedef struct A {
-    ActivityData base;
-    Character *x10;
-    int x14;
-    f32 x18;
-    f32 x1c;
-    u8 x20[12];
-    void *x2c;
-    void *x30;
-    u8 x34;
-    u8 x35;
-    s16 x36;
-    s16 x38;
-    u8 x3a;
-    u8 x3b;
-} A;
-typedef struct OB { Bits8 b; } OB;
-typedef struct Gm { char p[0xc8]; Character *xc8; char pcc[0xd8 - 0xcc]; signed char xd8; signed char xd9; char pda[2]; int xdc; int xe0; u8 xe4; } Gm;
-typedef struct Mg { char p[0x124]; char x124[8]; } Mg;
+#include "match/ares.h"
+/* character types that a call wakes */
+typedef struct Types3 { int type[3]; } Types3;
+typedef struct Types6 { int type[6]; } Types6;
+typedef struct World { char p0[0x124]; AresFires fires; } World;    /* the effects of the level; Ares has the pool at +0x124 */
 extern char D_80311958[], D_8033dfb8[];
-extern E12 D_8033dd4c[];
-extern E24 D_8033dd94[];
-extern Gm *sda_m62a8;
-extern Mg *sda_m69c0;
+extern Types3 D_8033dd4c[];
+extern Types6 D_8033dd94[];
+extern Ares *sda_m62a8;
+extern World *sda_m69c0;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
-extern int AresFires_Start(void *, int, f32, Character *);
-extern int Actc5_AwakenDead_ReviveBodies(A *, int, f32);
-inline static void init0(A *s, Character *o, int z, int one)
+extern int AresFires_Start(AresFires *, int, f32, Character *);
+extern int Actc5_AwakenDead_ReviveBodies(Actc5_AwakenDead *, int, f32);
+inline static void init0(Actc5_AwakenDead *s, Character *o, int z, int one)
 {
     u16 *h = (u16 *)s;
     s->base.vtbl = D_80311958;
@@ -64,70 +42,70 @@ inline static void play(Character *a, int s, f32 t, f32 r, u8 loop)
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-/* [FP-NEARFIN15] two indexed byte stores per pass: one 12-byte array indexed c and c + 6 through a short index (separate x20[c] / x26[c] members share s + c and store with displacements) */
-#define CLEAR(s) { signed char c; for (c = 0; c < 6; c++) { (s)->x20[(short)c] = 0; (s)->x20[(short)c + 6] = 0; } }
-#define NA(d) d = &D_8033dd4c[sda_m62a8->xd8]; if (++sda_m62a8->xd8 > 6) sda_m62a8->xd8 = 0
-#define NB(d) d = &D_8033dd94[sda_m62a8->xd9]; if (++sda_m62a8->xd9 > 6) sda_m62a8->xd9 = 0
-inline static void ensure(Gm *g)
+/* [FP-NEARFIN15] two indexed byte stores per pass: one 12-byte array indexed c and c + 6 through a short index (separate members share s + c and store with displacements) */
+#define CLEAR(s) { signed char c; for (c = 0; c < 6; c++) { (s)->used[(short)c] = 0; (s)->used[(short)c + 6] = 0; } }
+#define NA(d) d = D_8033dd4c[sda_m62a8->next_set3].type; if (++sda_m62a8->next_set3 > 6) sda_m62a8->next_set3 = 0
+#define NB(d) d = D_8033dd94[sda_m62a8->next_set6].type; if (++sda_m62a8->next_set6 > 6) sda_m62a8->next_set6 = 0
+inline static void ensure(Ares *g)
 {
-    if (g->xdc == -1) {
-        g->xdc = AresFires_Start(sda_m69c0->x124, 1, -1.0f, g->xc8);
-        g->xe0 = 0;
+    if (g->effect0.fire == -1) {
+        g->effect0.fire = AresFires_Start(&sda_m69c0->fires, 1, -1.0f, g->leader);
+        g->effect0.frames = 0;
     }
-    g->xe4 = 1;
+    g->effect0.on = 1;
 }
-A *Actc5_AwakenDead_ctor(A *s, Character *o, Character *t, s16 n, f32 unused)
+Actc5_AwakenDead *Actc5_AwakenDead_ctor(Actc5_AwakenDead *s, Character *o, Character *t, s16 n, f32 unused)
 {
     init0(s, o, 0, 1);
     s->base.id = 0xc5;
     s->base.vtbl = D_8033dfb8;
-    s->x10 = 0;
-    s->x10 = t;
+    s->target = 0;
+    s->target = t;
     if (t)
-        s->x14 = t->uid;
+        s->target_uid = t->uid;
     CLEAR(s);
     if (n <= 3) {
-        NA(s->x2c);
-        s->x30 = 0;
-        s->x34 = 3;
-        s->x35 = 0;
+        NA(s->types_a);
+        s->types_b = 0;
+        s->count_a = 3;
+        s->count_b = 0;
     } else if (n <= 6) {
-        NB(s->x2c);
-        s->x34 = 6;
-        s->x30 = 0;
-        s->x35 = 0;
+        NB(s->types_a);
+        s->count_a = 6;
+        s->types_b = 0;
+        s->count_b = 0;
     } else if (n <= 9) {
-        s->x2c = &D_8033dd4c[sda_m62a8->xd9];
-        s->x34 = 3;
-        NB(s->x30);
-        s->x35 = 6;
+        s->types_a = D_8033dd4c[sda_m62a8->next_set6].type;
+        s->count_a = 3;
+        NB(s->types_b);
+        s->count_b = 6;
     } else {
-        NB(s->x2c);
-        s->x34 = 6;
-        NB(s->x30);
-        s->x35 = 6;
+        NB(s->types_a);
+        s->count_a = 6;
+        NB(s->types_b);
+        s->count_b = 6;
     }
     if (Actc5_AwakenDead_ReviveBodies(s, 1, 80.0f) > 0.75f * n) {
         CLEAR(s);
         play(o, 0xc9, 0.0f, 1.0f, 1);
-        s->x18 = 10.0f;
-        s->x1c = 0.0f;
-        s->x36 = n;
-        s->x38 = 0;
-        s->x3a = 0;
-        s->x3b = 0;
+        s->radius = 10.0f;
+        s->fade = 0.0f;
+        s->max_hits = n;
+        s->hits = 0;
+        s->done = 0;
+        s->faded = 0;
         o->flags235.b4 = 1;
         o->flags235.b5 = 0;
-        ((OB *)s)->b.b2 = 0;
-        ((OB *)s)->b.b1 = 0;
+        s->base.flags.byte.hi.b2 = 0;
+        s->base.flags.byte.hi.b1 = 0;
         o->state30c.b6 = 1;
         ensure(sda_m62a8);
         o->flags5d0.b4 = 1;
     } else {
         o->state30c.b5 = 1;
         play(o, 0x1a, 0.0f, 1.0f, 1);
-        ((OB *)s)->b.b2 = 1;
-        ((OB *)s)->b.b1 = 1;
+        s->base.flags.byte.hi.b2 = 1;
+        s->base.flags.byte.hi.b1 = 1;
     }
     return s;
 }
