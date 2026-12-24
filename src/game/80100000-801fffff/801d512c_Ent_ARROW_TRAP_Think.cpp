@@ -4,15 +4,12 @@
    vm72: slot +0x120 of that vtable. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* An emitter that fires at a thing every few frames: at its body when it has one, else at the thing.
    801d4c20 also checks masks 0x40 and 0x20 of Character +0x352 before firing. */
 typedef unsigned char u8;
 typedef float f32;
-struct Body {
-    char p0[0x352];
-    u8 x0 : 1, bit40 : 1, bit20 : 1, x3 : 5;
-};
 struct Thing {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -25,12 +22,12 @@ struct Thing {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
     virtual void v40(); virtual void v41();
-    virtual Body *GetBody();
+    virtual Character *GetBody();
 };
 struct Ent_ARROW_TRAP;
 extern "C" {
-void Arrows_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Body *, int kind, int, int, f32);
-void *ProjectileEmitter_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Body *, int kind, int, int, f32);
+void Arrows_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Character *, int kind, int, int, f32);
+void *ProjectileEmitter_LaunchAtBone(void *, void *, Ent_ARROW_TRAP *, Character *, int kind, int, int, f32);
 void Arrows_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *, int, int, f32);
 void *ProjectileEmitter_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *, int, int, f32);
 }
@@ -40,8 +37,8 @@ void *ProjectileEmitter_LaunchAtEntity(void *, void *, Ent_ARROW_TRAP *, Thing *
 struct Effects {
     char a[0x360];
     char b[4];
-    void Shoot(char *at, Ent_ARROW_TRAP *s, Body *t, int kind, int x, int y, f32 f) { Arrows_LaunchAtBone(this, at, s, t, kind, x, y, f); }
-    void Shoot2(char *at, Ent_ARROW_TRAP *s, Body *t, int kind, int x, int y, f32 f) { ProjectileEmitter_LaunchAtBone(b, at, s, t, kind, x, y, f); }
+    void Shoot(char *at, Ent_ARROW_TRAP *s, Character *t, int kind, int x, int y, f32 f) { Arrows_LaunchAtBone(this, at, s, t, kind, x, y, f); }
+    void Shoot2(char *at, Ent_ARROW_TRAP *s, Character *t, int kind, int x, int y, f32 f) { ProjectileEmitter_LaunchAtBone(b, at, s, t, kind, x, y, f); }
     void Shoot(char *at, Ent_ARROW_TRAP *s, Thing *t, int x, int y, f32 f) { Arrows_LaunchAtEntity(this, at, s, t, x, y, f); }
     void Shoot2(char *at, Ent_ARROW_TRAP *s, Thing *t, int x, int y, f32 f) { ProjectileEmitter_LaunchAtEntity(b, at, s, t, x, y, f); }
 };
@@ -69,11 +66,11 @@ void Ent_ARROW_TRAP::Think() {
         wait--;
         return;
     }
-    Body *body = Entity_get_target(this)->GetBody();
+    Character *body = Entity_get_target(this)->GetBody();
     if (body) {
         if (fn_80066434(body)) {
             u8 fire = 0;
-            if (body->bit40 && body->bit20) fire = 1;
+            if (body->health.flags42.b1 && body->health.flags42.b2) fire = 1;
             if (fire) {
                 if (++sda_m6873 == 5) sda_m6873 = 0;
                 switch (style) {

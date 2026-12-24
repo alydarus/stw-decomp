@@ -4,17 +4,8 @@
  * GC 801d6a20 tests the low byte of 801d7448.
  * GC 801d6a0c shifts by the alliance group without a range check (22 groups, character_generated.h). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Character {
-    char p0[0x18];
-    f32 pos_y;
-    char p1c[0xac - 0x1c];
-    f32 height;
-    char pb0[0x232 - 0xb0];
-    u8 alliance_group;
-    char p233[0x56c - 0x233];
-    u8 direction : 1, : 7;
-} Character;
 
 extern u32 D_8038CA98[];
 int Ent_LADDER_users_overlap(void *, Character *, Character *, f32);
@@ -33,14 +24,14 @@ void Ent_LADDER_resolve_pair(void *ladder, Character *a, Character *b)
             }
         }
     } else {
-        u8 direction = a->direction;
-        if (direction && !b->direction) {
-            if (a->pos_y - a->height < b->pos_y) {
+        u8 direction = a->flags56c.b0;
+        if (direction && !b->flags56c.b0) {
+            if (a->pos.y - a->height < b->pos.y) {
                 Character_reverse_ladder_step(ladder, a);
                 Character_reverse_ladder_step(ladder, b);
             }
-        } else if (!direction && b->direction) {
-            if (a->height + a->pos_y > b->pos_y) {
+        } else if (!direction && b->flags56c.b0) {
+            if (a->height + a->pos.y > b->pos.y) {
                 Character_reverse_ladder_step(ladder, a);
                 Character_reverse_ladder_step(ladder, b);
             }

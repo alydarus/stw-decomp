@@ -10,25 +10,19 @@
 /* 80183918 installs 803250ac. Its +0xc/+0x20 entries return zero; +0x10/+0x18 forward to the next node. Xbox 1218a8..cd pushes volume before the float duration. */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
 struct V { f32 x, y, z; };
-struct Ch {
-    char p0[0x233];
-    u8 b80 : 1, dead : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-    char p234[0x23a - 0x234];
-    u8 c80 : 1, c40 : 1, c20 : 1, c10 : 1, c08 : 1, c04 : 1, gone : 1, c01 : 1;
-};
 struct Follower {
     virtual ~Follower();
     virtual int vf00c();
     virtual void vf010();
-    virtual void set(V *pos, Ch *who);
+    virtual void set(V *pos, Character *who);
     virtual void vf018();
     virtual void stop();
     virtual int vf020();
     virtual u8 busy();
 };
-struct Player { char p0[0x14]; V pos; };
 struct Cue {
     char p0[0x28];
     const char *track;
@@ -49,7 +43,7 @@ struct Cue {
 extern Cue *sda_m6888;
 extern char *sda_m7504;
 extern f32 sda_m7528;
-extern Player *sda_m7708;
+extern Character *sda_m7708;
 extern "C" void Show__8MessagesFPCciUif(char *mixer, const char *track, int a, int volume, f32 t);
 extern "C" void Remove__8MessagesFPCci(char *mixer, const char *track, int a);
 extern "C" void Radar_MarkSpeaker(char *list, Class_v80316cf0 *e);
@@ -68,7 +62,7 @@ static inline f32 dist2(const V *a, const V *b)
 
 extern "C" void Ent_VOICEOVER_Think(Cue *c)
 {
-    Ch *who;
+    Character *who;
     if (sda_m6888 == 0) {
         sda_m6888 = c;
         Show__8MessagesFPCciUif(sda_m7504 + 0x1ac8, c->track, 1, c->volume, (f32)c->frames * sda_m7528);
@@ -83,14 +77,14 @@ extern "C" void Ent_VOICEOVER_Think(Cue *c)
     }
     if (c->rebind) {
         if (fn_80066434(c->source) && c->follower)
-            c->follower->set(c->source->vf098(), (Ch *)c->source->vf0b0());
+            c->follower->set(c->source->vf098(), (Character *)c->source->vf0b0());
         c->rebind = 0;
     }
     if (c->source) {
-        who = (Ch *)c->source->vf0b0();
+        who = (Character *)c->source->vf0b0();
         if (!fn_80066434(c->source)) Entity_set_enabled(c, 0);
         if (who) {
-            if (who->dead || who->gone) {
+            if (who->flags233.b1 || who->flags23a.b6) {
                 if (c->follower && c->follower->busy()) c->follower->stop();
                 Entity_set_enabled(c, 0);
             }
@@ -98,9 +92,9 @@ extern "C" void Ent_VOICEOVER_Think(Cue *c)
     }
     if (c->in_range) {
         f32 r2 = c->radius * c->radius;
-        Player *p = sda_m7708;
+        Character *p = sda_m7708;
         V *at = c->source->vf098();
-        if (dist2(at, &p->pos) > r2) {
+        if (dist2(at, &(*(V *)&p->pos)) > r2) {
             c->in_range = 0;
             if (c->follower) c->follower->stop();
             Remove__8MessagesFPCci(sda_m7504 + 0x1ac8, c->track, 1);

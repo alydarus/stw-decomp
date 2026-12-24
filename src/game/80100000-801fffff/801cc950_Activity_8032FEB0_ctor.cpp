@@ -74,3 +74,13 @@ Activity_8032FEB0::Activity_8032FEB0(Own *o, Q *q, u8 c) : Base_80311958(o, 0xc3
     }
     x18 = c;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Q, AT(Q, uid, Shared_Character, uid));
+SAME_LAYOUT(Own, AT(Own, char_type, Shared_Character, char_type) && AT(Own, xe0, Shared_Character, anim) && AT(Own, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Own, anim_frame, Shared_Character, anim.frame) && AT(Own, x198, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) &&
+    AT(Own, x1a0, Shared_Character, anim.loop_start) && AT(Own, anim_frame_err, Shared_Character, anim.loop_length) && AT(Own, x1a8, Shared_Character, anim.loop_end_frame) &&
+    AT(Own, anim_id, Shared_Character, anim.clip_id) && AFTER(Own, anim_id, Shared_Character, anim.flags) && AFTER(Own, p1b1, Shared_Character, flags233) &&
+    AFTER(Own, p234, Shared_Character, flags236) && AFTER(Own, p237, Shared_Character, state30c));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, id, Shared_ActivityData, id));

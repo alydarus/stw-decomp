@@ -9,9 +9,9 @@
    The listener is the second base of the ET_ACT_KILLZONE order (801d9d20). D_80358f58+8 is a Character; +6 its uid. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 struct Ent_KILLZONE;
-struct Character { char p0[6]; u16 uid; char p8[0x5fe - 8]; u8 failed_count; };
 struct Listener {
     virtual void notify(Character *target, f32 *time, f32 weight);
     virtual u8 target_mode();

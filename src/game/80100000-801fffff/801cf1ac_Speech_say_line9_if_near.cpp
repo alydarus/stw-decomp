@@ -55,3 +55,7 @@ extern "C" void Speech_say_line9_if_near(Obj_801cf1ac *o)
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Obj_801cf1ac, AT(Obj_801cf1ac, pos, Shared_Character, pos) && AT(Obj_801cf1ac, alliance_group, Shared_Character, alliance_group) && AFTER(Obj_801cf1ac, alliance_group, Shared_Character, flags233));

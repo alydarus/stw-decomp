@@ -5,17 +5,16 @@
    slots (800c6d2c, 800c6fdc). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 #define D10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
-struct V3 { float x, y, z; };
-struct Entity {
+struct OwnEntity {
     D10(a) D10(b) D10(c)
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
     virtual V3 *pos();
 };
-struct Player { char p0[0x14]; float x, y, z; };
 struct Ent_VOICEOVER {
     char p0[0x1c];
     u8 active;    /* set and cleared by 80066840 / 800668a0 */
@@ -28,14 +27,14 @@ struct Ent_VOICEOVER {
     char p40[4];
     float radius;
     char p48[4];
-    Entity *speaker;
+    OwnEntity *speaker;
     int frame;
     u32 frames;
     u8 start_sound;
     u8 in_range;
 };
 extern Ent_VOICEOVER *sda_m6888;
-extern Player *sda_m7708;
+extern Character *sda_m7708;
 extern char *sda_m7504;
 extern float sda_m7528;
 extern "C" {
@@ -44,9 +43,9 @@ void Entity_set_enabled(Ent_VOICEOVER *, int);
 void fn_80066840(Ent_VOICEOVER *);
 void Entity_remove_from_update_list(Ent_VOICEOVER *);
 void Show__8MessagesFPCciUif(char *, int, int, u32, float);
-void Radar_MarkSpeaker(char *, Entity *);
+void Radar_MarkSpeaker(char *, OwnEntity *);
 void Remove__8MessagesFPCci(char *, int, int);
-void Radar_UnmarkSpeaker(char *, Entity *);
+void Radar_UnmarkSpeaker(char *, OwnEntity *);
 }
 extern "C" void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover) {
     if (fn_80066434(voiceover) && !voiceover->active) {
@@ -58,7 +57,7 @@ extern "C" void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover) {
         voiceover->frame = 0;
         fn_80066840(voiceover);
         voiceover->in_range = 0;
-        Player *c;
+        Character *c;
         u8 near = 1;
         if (voiceover->radius > 0.0f) {
             voiceover->in_range = 1;
@@ -66,9 +65,9 @@ extern "C" void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover) {
             c = sda_m7708;
             V3 *p = voiceover->speaker->pos();
             float dx, dy, dz;
-            dy = p->y - c->y;
-            dx = p->x - c->x;
-            dz = p->z - c->z;
+            dy = p->y - c->pos.y;
+            dx = p->x - c->pos.x;
+            dz = p->z - c->pos.z;
             if (dx * dx + dy * dy + dz * dz > r2) near = 0;
         }
         if (sda_m6888 == voiceover) {

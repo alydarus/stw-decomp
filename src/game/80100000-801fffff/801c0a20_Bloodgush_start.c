@@ -2,18 +2,10 @@
  * 801c1e24 copies the parameters and saves uid. character_generated.h gives position and bone matrices. 801c0bc8 decrements burst and repeat counters and cycles through 64 particles.
  * 801c070c passes the pool config (+0x2c) in r5. 801c0adc saves it at +0x9cc. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct { int words[16]; } Matrix;
-typedef struct { float x, y, z, w; } V4;
 
-typedef struct {
-    char pad[6];
-    u16 uid;
-    char gap[0x14 - 8];
-    V4 position;
-    char pad24[0x18c - 0x24];
-    Matrix *boneMatrices;
-} Character;
 
 typedef struct {
     Character *entity;
@@ -65,12 +57,12 @@ void Bloodgush_start(Item *item, const Params *params, void *config) {
 
     if (valid(item, params)) {
         Character *entity;
-        item->matrix = item->params.entity->boneMatrices[item->params.bone];
+        item->matrix = ((Matrix *)item->params.entity->anim.bone_matrices)[item->params.bone];
         entity = item->params.entity;
-        item->position.x = entity->position.x;
-        item->position.y = entity->position.y;
-        item->position.z = entity->position.z;
-        item->position.w = entity->position.w;
+        item->position.x = entity->pos.x;
+        item->position.y = entity->pos.y;
+        item->position.z = entity->pos.z;
+        item->position.w = entity->pos.w;
     }
     item->config = config;
     maxRepeats = params->maxRepeats;

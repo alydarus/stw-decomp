@@ -2,14 +2,8 @@
 /* Names: the character fields are named as in character_generated.h and health_generated.h; the entity uid as in
    character_generated.h; owner and id of the activity as in gc_types.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef f32 Mtx[3][4];
-typedef struct 
-{
-  f32 x;
-  f32 y;
-  f32 z;
-  f32 w;
-} V4;
 typedef struct 
 {
   Mtx m;
@@ -33,28 +27,14 @@ typedef struct
   u8 pad[0x30];
   K k;
 } E;
-typedef struct 
+typedef struct Skeleton 
 {
   u8 pad0[4];
   int w4;
   int w8;
   E *a[(0x624 - 0xc) / 4];
   u8 map[0x23];
-} Q;
-typedef struct 
-{
-  char pad[0x14];
-  V4 pos;
-  char p24[0xc4 - 0x24];
-  int char_type;
-  char p2[0x188 - 0xc8];
-  Q *q;
-  M64 *mats;
-  char p3[0x198 - 0x190];
-  f32 anim_time;
-  char p4[0x1ac - 0x19c];
-  int anim_id;
-} X;
+} Skeleton;
 typedef struct 
 {
   u16 p[3];
@@ -62,9 +42,7 @@ typedef struct
 } H;
 typedef struct 
 {
-  int x0;
-  X *owner;
-  char p8[0x20 - 8];
+  ActivityData base; char p10[0x20 - 0x10];
   H *x20;
   u32 x24;
   char x28[4];
@@ -81,8 +59,8 @@ extern char *sda_m69c0;
 void FxHandle_update(char *, char *);
 void Activity_8032FE9C_turn_to_goal(O *);
 void SpriteEffectsManager_StartDust_801974e8(void *, V4 *);
-void fn_8015a31c(X *, int);
-void fn_80247258(char *, X *);
+void fn_8015a31c(Character *, int);
+void fn_80247258(char *, Character *);
 inline static u8 chk(O *o)
 {
   H *h = o->x20;
@@ -99,10 +77,10 @@ inline static u8 chk(O *o)
 void Activity_8032FE9C_Update(O *o)
 {
   f32 w;
-  X *x;
+  Character *x;
   if (o->x2c)
   {
-    FxHandle_update(o->x28, (char *) &o->owner->pos);
+    FxHandle_update(o->x28, (char *) &o->base.owner->pos);
   }
   if ((!chk(o)) && o->f80)
   {
@@ -123,25 +101,25 @@ void Activity_8032FE9C_Update(O *o)
 
   }
 
-  x = o->owner;
+  x = o->base.owner;
   if (x->char_type == 9)
   {
     K *k;
     E *e;
-    Q *q;
-    q = x->q;
-    e = q->a[x->anim_id];
+    Skeleton *q;
+    q = x->anim.skeleton;
+    e = q->a[x->anim.clip_id];
     k = &e->k;
     if ((k->lo == 5) && (o->x44 < k->n))
     {
       u32 i = o->x44;
-      if (x->anim_time >= (0.05f * k->ent[i].t))
+      if (x->anim.time >= (0.05f * k->ent[i].t))
       {
         switch (k->ent[i].type)
         {
           case 0:
           {
-            M64 *mats = x->mats;
+            M64 *mats = ((M64 *)x->anim.bone_matrices);
             M64 *m;
             V4 v;
             int j;
@@ -169,13 +147,13 @@ void Activity_8032FE9C_Update(O *o)
             v.z = dz;
             v.w = w;
             SpriteEffectsManager_StartDust_801974e8(sda_m6a54, &v);
-            fn_8015a31c(o->owner, 0);
+            fn_8015a31c(o->base.owner, 0);
             break;
           }
 
           case 1:
           {
-            M64 *mats = x->mats;
+            M64 *mats = ((M64 *)x->anim.bone_matrices);
             M64 *m;
             V4 v;
             int j;
@@ -203,7 +181,7 @@ void Activity_8032FE9C_Update(O *o)
             v.z = dz;
             v.w = w;
             SpriteEffectsManager_StartDust_801974e8(sda_m6a54, &v);
-            fn_8015a31c(o->owner, 0);
+            fn_8015a31c(o->base.owner, 0);
             break;
           }
 
@@ -211,8 +189,8 @@ void Activity_8032FE9C_Update(O *o)
             break;
 
           case 3:
-            fn_80247258(&sda_m69c0[0x14], o->owner);
-            fn_8015a31c(o->owner, 0);
+            fn_80247258(&sda_m69c0[0x14], o->base.owner);
+            fn_8015a31c(o->base.owner, 0);
             break;
 
         }

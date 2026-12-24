@@ -1,13 +1,12 @@
 /* 801cfa70 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Entity_803301E8_check_projectile */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character { char p0[0xc4]; int char_type; };
-struct Hit { char p0[0x64]; Bits flags; };
+struct Hit { char p0[0x64]; Bits8 flags; };
 struct Entity;
 /* vtable 0x803301E8, with the virtual functions of its base classes; they are named after their table slots.
    Field layout as in 801cf764 and the constructor 801d5a3c. */
@@ -30,7 +29,7 @@ struct Entity_803301E8 {
     void *x8;
     Entity *parent;
     u16 x10;
-    Bits flags12;
+    Bits8 flags12;
     int x14, x18;
     u8 x1c;
     u32 count;
@@ -48,7 +47,7 @@ extern "C" void Entity_803301E8_check_projectile(Entity_803301E8 *e, Hit *hit, C
         break;
     case 9:
     case 13:
-        if (!hit->flags.b7) return;
+        if (!hit->flags.b0) return;
         break;
     }
     if (!Entity_is_enabled(e)) return;

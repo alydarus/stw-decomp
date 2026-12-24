@@ -7,6 +7,7 @@
  * u8 row at 800ab3cc and as the published 801ca6f4 writes it). */
 /* The published 801ca6f4 declares the shared mask array; 800ab43c and 800ab460 initialise separate subsequent fields. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 extern u32 D_8038ca98[];
 
@@ -14,10 +15,6 @@ static inline bool includes_group(int row, int group) {
     return (D_8038ca98[(u8)row] & (1u << (u8)group)) != 0;
 }
 
-struct K_801d0418 {
-    u8 p0[0x232];
-    u8 alliance_group;
-};
 
 struct EntityManager;
 
@@ -33,12 +30,12 @@ struct O_801d0418 {
 extern EntityManager D_8035b330;
 
 extern "C" {
-void Ent_TARGET_ACQUIRE_AREA_add_target(O_801d0418 *o, K_801d0418 *k);
-void Ent_TARGET_ACQUIRE_AREA_release_target(O_801d0418 *o, K_801d0418 *k);
+void Ent_TARGET_ACQUIRE_AREA_add_target(O_801d0418 *o, Character *k);
+void Ent_TARGET_ACQUIRE_AREA_release_target(O_801d0418 *o, Character *k);
 void EntityManager_trigger(EntityManager *m, int idx, void *arg);
 }
 
-extern "C" void Ent_TARGET_ACQUIRE_AREA_OnCharacterCross(O_801d0418 *o, K_801d0418 *k, u8 flag)
+extern "C" void Ent_TARGET_ACQUIRE_AREA_OnCharacterCross(O_801d0418 *o, Character *k, u8 flag)
 {
     if (includes_group(k->alliance_group, o->group)) {
         if (flag) {

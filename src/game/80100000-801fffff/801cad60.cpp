@@ -22,19 +22,18 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     f32 len2() const { return x * x + y * y + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct N { char p[0xc]; f32 x; char p10[0xc]; f32 y; char p20[0xc]; f32 z; char p30[0x10]; };
-struct Y { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map; char p625[8]; u8 x62d; };
+struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map; char p625[8]; u8 x62d; };
 struct B65 { u8 a : 6, f : 1, g : 1; };
-struct S108 { char p[0x65]; B65 x65; };
-struct S { char p[0xc0]; void *xc0; };
-struct C { u8 x0; char p1[0xfc - 1]; S *character; char p100[4]; void *navigator; S108 *steering; };
+struct SteeringHelper { char p[0x65]; B65 x65; };
 struct F233 { u8 a : 1, f : 1, r : 6; };
-struct E {
-    char p0[0x14]; f32 x, y, z; char p20[0x50 - 0x20]; f32 yaw; char p54[0x100 - 0x54]; E *x100; char p104[0x188 - 0x104];
-    Y *skeleton; N *bone_matrices; char p190[0x232 - 0x190]; u8 team; int Team() const { return team; } F233 flags233; char p234[0x548 - 0x234]; C *combat_mgr;
-    char p54c[0x61c - 0x54c]; E *x61c;
+/* functions of this file on the shared Character */
+struct E : Character {
+    int Team() const { return alliance_group; }
 };
-struct O { char p[4]; E *owner; char p8[8]; E *target; char p14[0x28 - 0x14]; f32 x28; };
+struct O { ActivityData base; Character *target; char p14[0x28 - 0x14]; f32 x28; };
 extern "C" {
 extern f32 D_804782E0[];
 
@@ -42,8 +41,8 @@ extern int sda_m7538;
 extern u8 sda_m7068[2];
 double cos(double);
 double sin(double);
-void Grid_GetCellsInRadius(int, V4 *, f32, E **, int, u8 *);
-void fn_80134e9c(S108 *, void *, f32);
+void Grid_GetCellsInRadius(int, V4 *, f32, Character **, int, u8 *);
+void fn_80134e9c(SteeringHelper *, void *, f32);
 void fn_80127128(void *);
 void fn_801cad60(O *o);
 }
@@ -77,9 +76,9 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-static inline N *curn(E *e) {
-    Y *y = e->skeleton;
-    N *b = e->bone_matrices;
+static inline N *curn(Character *e) {
+    Skeleton *y = e->anim.skeleton;
+    N *b = ((N *)e->anim.bone_matrices);
     u8 i;
     if (!y) i = 0;
     else {
@@ -91,7 +90,7 @@ static inline N *curn(E *e) {
 static inline f32 Sinf(f32 a) { return (f32)cos(a); }
 static inline f32 Cosf(f32 a) { return (f32)sin(a); }
 static inline V4 RotV(const V4 &v, f32 a) { f32 s = Sinf(a); f32 c = Cosf(a); return V4(v.x * s + v.z * c, v.y, v.x * -c + v.z * s); }
-static inline void Muzzle(E *me, V4 &p) {
+static inline void Muzzle(Character *me, V4 &p) {
     N *n = curn(me);
     p.x = n->x;
     p.y = n->y;
@@ -108,17 +107,17 @@ typedef unsigned int u32;
 static inline u32 hostile(int team, int other) { return (1 << team) & D_8038ca98[(u8)other]; }
 static inline void Nrm(V4 &v, f32 l) { f32 s = 1.0f / l; v.x *= s; v.y *= s; v.z *= s; }
 void fn_801cad60(O *o) {
-    E *t = o->target;
+    Character *t = o->target;
     if (t) {
-        V4 d(t->x - o->owner->x, t->y - o->owner->y, t->z - o->owner->z);
+        V4 d(t->pos.x - o->base.owner->pos.x, t->pos.y - o->base.owner->pos.y, t->pos.z - o->base.owner->pos.z);
         f32 len = My_sqrtf(d.len2());
         Nrm(d, len);
         V4 q;
-        E *list[9];
-        C *cc;
+        Character *list[9];
+        CombatManager *cc;
         u8 i, cnt;
         V4 p;
-        Muzzle(o->owner, p);
+        Muzzle(o->base.owner, p);
         {
             f32 dist = 4.5f;
             f32 mx = d.x * dist;
@@ -130,10 +129,10 @@ void fn_801cad60(O *o) {
         }
         Grid_GetCellsInRadius(sda_m7538, &q, 5.5f, list, 9, &cnt);
         for (i = 0; i < cnt; i++) {
-            E *e;
-            for (e = list[i]->x100; e != 0; e = e->x61c) {
-                if (e != o->owner && !e->flags233.f) {
-                    V4 v(e->x - p.x, e->y - p.y, e->z - p.z);
+            Character *e;
+            for (e = ((Character *)list[i]->anim.request[0]); e != 0; e = e->link.next) {
+                if (e != o->base.owner && !e->flags233.b1) {
+                    V4 v(e->pos.x - p.x, e->pos.y - p.y, e->pos.z - p.z);
                     f32 r = o->x28;
                     f32 d2 = v.len2();
                     if ((!(r > 0.0f) || !(d2 > r * r)) && d2 < 81.0f) {
@@ -141,14 +140,14 @@ void fn_801cad60(O *o) {
                         cc = e->combat_mgr;
                         Nrm(v, l);
                         f32 dot = v.x * d.x + v.z * d.z;
-                        if (cc && !hostile(e->team, o->owner->Team())) {
+                        if (cc && !hostile(e->alliance_group, ((const E *)o->base.owner)->Team())) {
                             if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
-                                if (cc->x0 && cc->character->xc0 == 0) {
+                                if (cc->active && ((void *)cc->owner->power) == 0) {
                                     u8 b = 0;
                                     if (sda_m7068[1] || sda_m7068[0]) b = 1;
                                     if (!b) {
-                                        fn_80134e9c(cc->steering, o->owner, 0.2f);
-                                        fn_80127128(cc->navigator);
+                                        fn_80134e9c(cc->steering, o->base.owner, 0.2f);
+                                        fn_80127128(((void *)cc->navigator));
                                     }
                                 }
                             } else if (dot > 0.65f || (d2 < 16.0f && dot > 0.0f)) {

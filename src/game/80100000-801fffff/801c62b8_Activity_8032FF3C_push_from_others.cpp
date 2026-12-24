@@ -52,11 +52,9 @@ struct V3 {
     V3 operator/(float k) const { float inv = 1.0f / k; return V3(x * inv, y * inv, z * inv); }
     V3 &operator+=(const V3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
 };
-struct Unit {
-    char p0[0x14]; V3 pos; char p20[0x232 - 0x20]; u8 alliance_group; char p233[0x570 - 0x233];
-    Unit **near_targets; char p574[0x580 - 0x574]; int hurt_timer;
-};
-struct Walker { char p0[4]; Unit *unit; char p8[0x54 - 8]; float x54; };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+struct Walker { ActivityData base; char p10[0x54 - 0x10]; float x54; };
 extern "C" {
 extern float D_80360434[4];
 extern u32 D_8038ca98[];
@@ -66,10 +64,10 @@ inline u32 hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 void Activity_8032FF3C_push_from_others(Walker *o, V3 *out) {
     static float strength = 0.25f;
     V3 sum(0.0f, 0.0f, 0.0f);
-    for (int i = 0; i < o->unit->hurt_timer; i++) {
-        Unit *me = o->unit;
-        if (hostile(me->near_targets[i]->alliance_group, me->alliance_group)) continue;
-        V3 d = me->pos - me->near_targets[i]->pos;
+    for (int i = 0; i < o->base.owner->nearby_count; i++) {
+        Character *me = o->base.owner;
+        if (hostile(me->nearby.items[i]->alliance_group, me->alliance_group)) continue;
+        V3 d = (*(V3 *)&me->pos) - (*(V3 *)&me->nearby.items[i]->pos);
         float len = d.LenSq();
         sqrtInPlace(len);
         if (len < 4.5f) {

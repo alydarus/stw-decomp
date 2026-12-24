@@ -35,3 +35,8 @@ void Ent_USE_PACKAGE_SetRemainingFromAnimation(Ent_USE_PACKAGE *package, Charact
     package->remaining = (who->skeleton->anim_data[who->anim_id]->x8 - who->anim_time) / who->anim_rate;
     package->duration_set = 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
+    AT(Character, anim_id, Shared_Character, anim.clip_id));

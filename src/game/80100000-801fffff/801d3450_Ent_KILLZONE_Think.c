@@ -7,11 +7,10 @@
    their number, +0xb04 / +0xb08 the 12-byte target entries and their number (801d3f70, 801d4034, 801d388c); +0x48 / +0x4c a
    period and the time left of it (801d3450); +0x44 a frame countdown to the next pass (801d3450). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { char p[0x232]; u8 alliance_group; struct F8 flags233; } Character;
 typedef struct { Character *character; int uid; u8 x08, count, users; } KillzoneTarget;
 typedef struct { u32 mask[16]; } M;
 typedef struct { char p[4]; float frame_time; char p8[8]; } DT;
@@ -50,7 +49,7 @@ void Ent_KILLZONE_Think(Ent_KILLZONE *killzone) {
     i = 0;
     while (i < killzone->target_count) {
         Character *character = killzone->targets[i].character;
-        if (character->flags233.a1 || !(D_8038ca98.mask[(u8)killzone->alliance_group] & (1 << character->alliance_group))) {
+        if (character->flags233.b1 || !(D_8038ca98.mask[(u8)killzone->alliance_group] & (1 << character->alliance_group))) {
             Ent_KILLZONE_clear_link_targets(killzone, character);
             remove_target(killzone, i);
         } else {

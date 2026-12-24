@@ -11,7 +11,7 @@ typedef struct { char p[0xc]; } R;
 typedef struct { char p[0x1f90]; void *bloodgush; } EffectTable;
 extern int sda_m6630;
 extern int Rng_range(void *, int, int);
-extern S *__ct__4PartFP5ModelissifiRC4Vec4RC5ColorUcUciiii(S *, void *, int, u16, u16, int, float, int, V4 *, C3 *, u8, u8, int, int, int, int);
+extern S *__ct__4PartFP9CharacterissifiRC2V4RC5ColorUcUciiii(S *, void *, int, u16, u16, int, float, int, V4 *, C3 *, u8, u8, int, int, int, int);
 extern void spawn__15BloodgushEffectFi(R *, void *, S *);
 void SpriteEffectsManager_StartBloodgush_80195818(EffectTable *o, void *a, int b, V4 *v, short e, C3 col) {
     if (o->bloodgush != 0) {
@@ -20,7 +20,7 @@ void SpriteEffectsManager_StartBloodgush_80195818(EffectTable *o, void *a, int b
         R out;
         u16 r1 = Rng_range(&sda_m6630, 0x28, 0x3c);
         u16 r2 = Rng_range(&sda_m6630, 10, 0x14);
-        __ct__4PartFP5ModelissifiRC4Vec4RC5ColorUcUciiii(&s, a, b, r2, r1, 0x32, 0.99f, e, v, &c, 1, 0, 0, 0, 0, 0);
+        __ct__4PartFP9CharacterissifiRC2V4RC5ColorUcUciiii(&s, a, b, r2, r1, 0x32, 0.99f, e, v, &c, 1, 0, 0, 0, 0, 0);
         spawn__15BloodgushEffectFi(&out, o->bloodgush, &s);
     }
 }

@@ -9,8 +9,8 @@
    target_uid / users: compared with, and raised in, the 12-byte target entries (+4 is the uid 801d3f70 stores). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Character { char p0[0x5fe]; u8 failed_count; };
 struct Listener { virtual void notify(Character *target, f32 *time, f32 weight); };
 struct Ent_SHOOTER;
 struct KillzoneLink {

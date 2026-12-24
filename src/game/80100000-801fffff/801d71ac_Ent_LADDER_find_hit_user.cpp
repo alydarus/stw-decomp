@@ -5,24 +5,21 @@
  * for pos (+0x14) and alliance_group (+0x232).
  * GC 801d7228 shifts by the alliance group without a range check (22 groups, character_generated.h). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+/* notes on members, from the copy that stood here:
+ * Character +0x232 0x232: bit number in the table at 0x8038ca98
+ */
 
-struct Vec4 { f32 x, y, z, w; };
-struct Unit {
-    char p0[0x14];
-    Vec4 pos;
-    char p24[0x232 - 0x24];
-    u8 alliance_group;    /* 0x232: bit number in the table at 0x8038ca98 */
-};
 struct Row {
-    Unit *unit;
-    Unit *other;
+    Character *unit;
+    Character *other;
     struct {
         u8 up : 1;
         u8 used : 1;
         u8 rest : 6;
     } f;
     char p9[3];
-    void Set(Unit *p, int flag) {
+    void Set(Character *p, int flag) {
         other = p;
         f.up = flag;
     }
@@ -32,7 +29,7 @@ struct Table {
     Row *rows;
     char pa8[4];
     u32 count;
-    bool Get(u32 i, Unit **unit) {
+    bool Get(u32 i, Character **unit) {
         if (!rows[i].f.used) return false;
         *unit = rows[i].unit;
         return true;
@@ -40,12 +37,12 @@ struct Table {
 };
 extern "C" {
 extern u32 D_8038ca98[];
-u8 Character_BoundsContain(Unit *, void *, void *, u8);
+u8 Character_BoundsContain(Character *, void *, void *, u8);
 }
-extern "C" int Ent_LADDER_find_hit_user(Table *o, Unit *other, void *point, u8 up, u8 team, u32 skip) {
+extern "C" int Ent_LADDER_find_hit_user(Table *o, Character *other, void *point, u8 up, u8 team, u32 skip) {
     for (u32 i = 0; i < o->count; i++) {
         if (i == skip) continue;
-        Unit *u;
+        Character *u;
         if (o->Get(i, &u) && ((1 << u->alliance_group) & D_8038ca98[team]) && Character_BoundsContain(u, point, &u->pos, up)) {
             o->rows[i].Set(other, up);
             return 1;

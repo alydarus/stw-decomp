@@ -15,9 +15,8 @@
      into a local first; the global is not const here (a const pointer is scheduled above the vtable store).
  * 801c5440 uses owner and shot at +4 and +0x2c. 801c4bfc repeats the handle release. character_generated.h identifies flags233. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct E { char p0[0x233]; Bits flags233; };
 struct S { char p0[0x4c]; };
 template <class T, int N> struct Arr {
     T m[N];
@@ -35,10 +34,7 @@ extern "C" void near2_8017cd40(S *s); /* catalogue: (int r3); it receives the sl
 extern "C" void fn_80291a18(S80291a18 *l, int *ip);
 
 struct B {
-    int x0;
-    E *owner;
-    int x8;
-    VTable *vt;
+    ActivityData base;
 };
 extern "C" B *__dt__8ActivityFv(B *b, int flag);
 
@@ -46,7 +42,7 @@ struct C : B {
     char p10[0x24 - 0x10];
     int handle;
     ~C() {
-        vt = &D_8032ff64;
+        base.vtbl = &D_8032ff64;
         if (handle != -1) fn_80291a18(&sda_m69c0->pool, &handle);
         __dt__8ActivityFv(this, 0);
     }
@@ -55,11 +51,11 @@ struct O : C {
     char p28[4];
     s8 shot;
     void release() {
-        vt = &D_8032ff50;
+        base.vtbl = &D_8032ff50;
         P *p = sda_m6b50;
         if (shot >= 0) near2_8017cd40(&p->slots[(u8)shot]);
-        owner->flags233.b7 = 0;
-        owner->flags233.b6 = 1;
+        base.owner->flags233.b7 = 0;
+        base.owner->flags233.b6 = 1;
     }
 };
 

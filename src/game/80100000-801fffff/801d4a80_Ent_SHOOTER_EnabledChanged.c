@@ -7,6 +7,7 @@
    +0xc a shooter (801d4a80), +0x10 the killzone, +0x1f in use.
    picks_target (+0x1e): 801d41a4 gives a target only to the links that have it; 801d42a4 tells the others about the first one. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct KillzoneLink KillzoneLink;
 typedef struct {
@@ -41,7 +42,6 @@ struct KillzoneLink {
     u8 picks_target;
     u8 in_use;
 };
-typedef struct { char p0[6]; u16 uid; } Character;
 typedef struct { char p0[8]; Character *character; } Globals;
 typedef struct { char p0[0x40]; } EntityManager;
 extern EntityManager D_8035b330;

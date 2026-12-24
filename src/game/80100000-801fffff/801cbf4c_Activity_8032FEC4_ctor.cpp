@@ -71,3 +71,12 @@ Activity_8032FEC4::Activity_8032FEC4(Own *o, Q *q, int m) : Base_80311958(o), x1
     c1 = 0;
     c2 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Q, AT(Q, x6, Shared_Character, uid));
+SAME_LAYOUT(Own, AT(Own, xe0, Shared_Character, anim) && AT(Own, x194, Shared_Character, anim.frame) && AT(Own, x198, Shared_Character, anim.time) &&
+    AT(Own, x19c, Shared_Character, anim.speed) && AT(Own, x1a0, Shared_Character, anim.loop_start) && AT(Own, x1a4, Shared_Character, anim.loop_length) &&
+    AT(Own, x1a8, Shared_Character, anim.loop_end_frame) && AT(Own, x1ac, Shared_Character, anim.clip_id) && AFTER(Own, x1ac, Shared_Character, anim.flags) &&
+    AFTER(Own, p1b1, Shared_Character, state30c));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, x4, Shared_ActivityData, owner) && AT(Base_80311958, x8, Shared_ActivityData, id));

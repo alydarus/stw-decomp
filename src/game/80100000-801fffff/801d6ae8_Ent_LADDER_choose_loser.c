@@ -2,13 +2,8 @@
  * GC 801d69d4 passes both characters, including the first to 801d7560 in r4.
  * The low byte of each activity test is checked here. See character_generated.h for char_type and pos_y. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Character {
-    char p0[0x18];
-    f32 pos_y;
-    char p1c[0xc4 - 0x1c];
-    int char_type;
-} Character;
 
 u8 Ent_LADDER_is_attacking(void *, Character *);
 u8 fn_801d7560(void *, Character *);
@@ -26,7 +21,7 @@ Character *Ent_LADDER_choose_loser(void *ladder, Character *a, Character *b)
             if (!Ent_LADDER_is_attacking(ladder, a)) {
                 selected = a;
             }
-        } else if (a->pos_y > b->pos_y) {
+        } else if (a->pos.y > b->pos.y) {
             selected = b;
         } else {
             selected = a;

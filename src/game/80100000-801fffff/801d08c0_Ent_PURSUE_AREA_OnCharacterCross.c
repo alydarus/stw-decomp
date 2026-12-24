@@ -1,12 +1,12 @@
 /* 801d08c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_PURSUE_AREA_OnCharacterCross; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 /* Pursue area (type 167, vtable slot after 801d06c4): targets (+0x44 / +0x4c) are the guards of the target acquire area
  * (+0x48, name from 801d0884). A guard order (type 0x1b = ACT_GUARD, +0x18 as in CharacterOrderState) gets 801d8b34. */
 typedef struct Order { char p[0x18]; int type; } Order;
 typedef struct Guard { char p[0x53c]; Order *order_cur; } Guard;
 typedef struct TargetAcquireArea { char p[0x44]; Guard **guards; unsigned x48; unsigned guard_count; char p50[0x70 - 0x50]; char targets[1]; } TargetAcquireArea;
 typedef struct PursueArea { char p[0x38]; unsigned alliance_group; char p3c[0xc]; TargetAcquireArea *target_acquire_area; } PursueArea;
-typedef struct Character { char p[0x232]; char alliance_group; } Character;
 extern int D_8038ca98[];
 extern int RefMap_Add(char *, Character *);
 extern int RefMap_Release(char *, int);

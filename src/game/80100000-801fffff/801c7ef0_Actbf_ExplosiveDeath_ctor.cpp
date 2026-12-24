@@ -157,3 +157,16 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(A *a, G *g, u8 f, u8 s) : Activity(a,
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Q310b, AFTER(Q310b, p, Shared_BattleStats, flags77));
+SAME_LAYOUT(A, AT(A, x14, Shared_Character, pos) && AT(A, anim, Shared_Character, anim) && AT(A, anim_frame, Shared_Character, anim.frame) &&
+    AT(A, anim_time, Shared_Character, anim.time) && AT(A, anim_rate, Shared_Character, anim.speed) && AT(A, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(A, anim_frame_err, Shared_Character, anim.loop_length) && AT(A, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(A, anim_id, Shared_Character, anim.clip_id) &&
+    AT(A, f1b0, Shared_Character, anim.flags) && AT(A, x22c, Shared_Character, corpse_time) && AT(A, f233, Shared_Character, flags233) &&
+    AT(A, f234, Shared_Character, flags234) && AT(A, f308, Shared_Character, flags308) && AT(A, f30c, Shared_Character, state30c) &&
+    AT(A, stats, Shared_Character, health.stats) && AT(A, hp, Shared_Character, health.hp) && AT(A, path, Shared_Character, path) &&
+    AT(A, order_next, Shared_Character, order_next));
+SAME_LAYOUT(G, AT(G, uid, Shared_Character, uid));
+SAME_LAYOUT(Activity, AT(Activity, actor, Shared_ActivityData, owner) && AT(Activity, kind, Shared_ActivityData, id));

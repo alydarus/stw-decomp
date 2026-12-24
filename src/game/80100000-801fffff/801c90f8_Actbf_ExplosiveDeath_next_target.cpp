@@ -3,6 +3,7 @@
    activity as in gc_types.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 struct X {
@@ -123,7 +124,7 @@ struct Y {
     virtual void d18();
     virtual X *v56();
 };
-struct Z {
+struct Order {
     virtual void e0();
     virtual void e1();
     virtual void e2();
@@ -207,11 +208,10 @@ struct Z {
     virtual void e80();
     virtual void v81(X *);
 };
-struct P { char p[0x450]; char path[0xf4]; Z *order_next; };
-struct O { int x0; P *owner; char p8[0x10 - 8]; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *target; int state; };
+struct O { ActivityData base; int x10; char p14[0x28 - 0x14]; u8 b28; char p29[3]; Y *target; int state; };
 extern char D_803c8678[];
 extern "C" void Actbf_ExplosiveDeath_pick_turn(O *);
-extern "C" void Light__5BurnsFP9Charactersfi(void *, P *, int, float, int);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, Character *, int, float, int);
 extern "C" void Path_SetGoal(void *, void *, int);
 extern "C" void Actbf_ExplosiveDeath_next_target(O *o) {
     X *x = o->target->v56();
@@ -220,11 +220,11 @@ extern "C" void Actbf_ExplosiveDeath_next_target(O *o) {
         return;
     }
     o->b28 = 0;
-    o->owner->order_next->v81(x);
+    o->base.owner->order_next->v81(x);
     o->target = (Y *)x;
     if (o->state != 2) Actbf_ExplosiveDeath_pick_turn(o);
-    Light__5BurnsFP9Charactersfi(D_803c8678, o->owner, 0, 30.0f, o->x10);
+    Light__5BurnsFP9Charactersfi(D_803c8678, o->base.owner, 0, 30.0f, o->x10);
     Actbf_ExplosiveDeath_pick_turn(o);
-    Path_SetGoal(o->owner->path, o->target->v36(), 0);
+    Path_SetGoal(&o->base.owner->path, o->target->v36(), 0);
     o->state = 2;
 }

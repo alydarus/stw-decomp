@@ -8,14 +8,10 @@
    users (+0xa of a target entry) is what 801d388c lowers when the link lets go of the target. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int U;
-typedef struct Character
-{
-  char p0[0x5fe];
-  u8 failed_count;
-} Character;
 struct Listener
 {
   virtual void notify(U target, void *time, float weight);

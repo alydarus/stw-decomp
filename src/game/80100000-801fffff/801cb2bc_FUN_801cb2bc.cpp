@@ -22,12 +22,13 @@ struct V3 {
 };
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
+#define SHARED_OWN_V3
 struct Character;
 struct SteeringHelper { char p0[0x5c]; Character *x5c; char p60[5]; Bits8 x65; char p66[0x80 - 0x66]; f32 x80; };
 struct TargetModule;
 typedef struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; s8 bone_map; char p625[0x62d - 0x625]; u8 x62d; } Skeleton;
 typedef struct Cell { char p0[0x100]; Character *x100; } Cell;
-typedef struct O { ActivityData base; char p10[0x28 - 0x10]; f32 x28; } O;
+typedef struct O { ActivityData activity; char p10[0x28 - 0x10]; f32 x28; } O;
 extern u32 D_8038ca98[];
 static inline unsigned ally(int a, int b) { return (1u << a) & D_8038ca98[(u8)b]; }
 extern s8 sda_m68d4;
@@ -76,14 +77,14 @@ extern "C" u8 FUN_801cb2bc(O *o) {
     int n;
     u8 i;
     n = 0;
-    a = o->base.owner;
+    a = o->activity.owner;
     if (a->health.hp < 100) n = 3;
     ang = a->yaw;
     s = cos(ang);
     c = sin(ang);
     fx = rx(0.0f, 1.0f, s, c);
     fz = rz(0.0f, 1.0f, s, c);
-    a = o->base.owner;
+    a = o->activity.owner;
     {
         M44 *m0 = a->anim.bone_matrices;
         Skeleton *ai = a->anim.skeleton;
@@ -117,7 +118,7 @@ extern "C" u8 FUN_801cb2bc(O *o) {
         Character *e;
         for (e = list[i]->x100; e != 0; e = e->link.next) {
             f32 lim, dot;
-            if (e == o->base.owner) continue;
+            if (e == o->activity.owner) continue;
             if (e->flags233.b1) continue;
             V3 dd = (*(V3 *)&e->pos) - V3(px, py, pz);
             f32 d2 = dd.mag2();
@@ -133,8 +134,8 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                 dd.normalize();
                 dot = dd.x * fx + dd.z * fz;
                 if (d2 < 81.0f && dot > lim) {
-                    Character_TakeFireDamage(e, o->base.owner);
-                    if (!friendly(e, o->base.owner)) {
+                    Character_TakeFireDamage(e, o->activity.owner);
+                    if (!friendly(e, o->activity.owner)) {
                         if (e->char_type == 0x2a) n = -1;
                         else n--;
                     }
@@ -143,7 +144,7 @@ extern "C" u8 FUN_801cb2bc(O *o) {
                     if (r) {
                         Character *w;
                         if (dot > 0.8f || (d2 < 4.0f && dot > 0.0f)) {
-                            w = o->base.owner;
+                            w = o->activity.owner;
                             if (r->active != 0 && ((void *)r->owner->power) == 0) {
                                 u8 t = 0;
                                 if (sda_m7068[1] || sda_m7068[0]) t = 1;

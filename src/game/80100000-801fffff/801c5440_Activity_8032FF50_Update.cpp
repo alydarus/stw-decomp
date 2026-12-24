@@ -156,3 +156,11 @@ void Activity_8032FF50::Update() {
     }
     hover_height(state < DONE, model->x14, 1, 1);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Model, AT(Model, x14, Shared_Character, pos) && AT(Model, player, Shared_Character, anim) && AT(Model, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Model, bones, Shared_Character, anim.bone_matrices) && AT(Model, frame, Shared_Character, anim.frame) && AT(Model, time, Shared_Character, anim.time) &&
+    AT(Model, speed, Shared_Character, anim.speed) && AT(Model, loopStart, Shared_Character, anim.loop_start) && AT(Model, loopLength, Shared_Character, anim.loop_length) &&
+    AT(Model, loopFrame, Shared_Character, anim.loop_end_frame) && AT(Model, animation, Shared_Character, anim.clip_id) && AFTER(Model, animation, Shared_Character, anim.flags));
+SAME_LAYOUT(Activity_8032FF50, AT(Activity_8032FF50, model, Shared_ActivityData, owner));

@@ -9,7 +9,7 @@
 typedef struct Anim { char p0[0x30]; u8 b7 : 1, fmt : 7; u8 at031; u8 at032; } Anim;
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
-typedef struct Ac { ActivityData activity; Character *at010; u32 at014; u8 at018; } Ac;
+typedef struct Ac { ActivityData base; Character *at010; u32 at014; u8 at018; } Ac;
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *tm); extern "C" void MatrixBlock_StartClip(AnimPlayer *tm, AnimPlayer *from);
 extern "C" double atan2(double y, double x);
 static inline Anim *current_clip(const Character *o) {
@@ -29,11 +29,11 @@ static inline void set_angle(Character *o, f32 a) {
 extern "C" void Activity_8032FEB0_Update(Ac *a) {
     if (a->at010 != 0 && a->at014 != a->at010->uid) a->at010 = 0;
     if (a->at010 != 0) {
-        f32 ang = heading_to(a->activity.owner, a->at010);
-        set_angle(a->activity.owner, ang);
+        f32 ang = heading_to(a->base.owner, a->at010);
+        set_angle(a->base.owner, ang);
     }
     if (a->at018) {
-        Character *o = a->activity.owner;
+        Character *o = a->base.owner;
         Anim *an = current_clip(o);
         if (an->fmt == 3 && o->anim.time >= 0.05f * an->at032) {
             play_from(o, o->anim.clip_id, 0.05f * an->at031);

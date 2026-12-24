@@ -52,3 +52,8 @@ extern "C" void Fireballs_LaunchStationary(MissileSystem *s, const Vec4 *at, Ent
     Missile *m = ProjectileEmitter_LaunchWithVelocity(&s->pool, at, owner, &speed, 0, 0);
     if (m) m->effect = fn_8020f3f0(sda_m69c0->effectsF4, owner->GetCharacter(), m);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Character, x4) && AT(Entity, x6, Shared_Character, uid) && AT(Entity, x8, Shared_Character, x8) &&
+    AT(Entity, parent, Shared_Character, parent) && AT(Entity, x10, Shared_Character, set_control_id) && AFTER(Entity, x10, Shared_Character, ent_flags));

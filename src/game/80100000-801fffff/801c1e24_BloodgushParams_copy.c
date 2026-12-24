@@ -1,8 +1,8 @@
 /* BloodgushParams_copy @ 801c1e24  EXACT GC/2.7 -O4,s (passthru ['const2']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* The other parameters are named after their use in 801c0bc8 (Item +0x58 on). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 /* Params of the 64-particle emitter; names from 801c0a20 (entity, uid, bone, burst and repeat counts) and character_generated.h */
-typedef struct { char p0[6]; u16 uid; } Character;
 typedef struct {
     Character *entity;
     s32 uid;

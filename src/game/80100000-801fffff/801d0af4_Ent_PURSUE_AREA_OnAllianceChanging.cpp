@@ -6,16 +6,16 @@
 /* ally() is the alliance-table inline of 80284404, 801cf1ac and 801cb2bc; here +0x38 is a word whose low byte is the group (Xbox 0x11f712 reads the byte). */
 /* 801d8b90..801d8ba0 reads order+0x20 then character+0x548; 801d0b08 takes the low byte of the group for the table. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 struct Ent;
 struct Order { char p0[0x18]; int type; char p1c[0x70 - 0x1c]; };
-struct Chr { char p0[0x53c]; Order *order_cur; char p540[0x548 - 0x540]; void *combat_mgr; };
 struct List { void **x0; char p4[0x10 - 4]; u32 x10; };
 extern "C" u8 RefMap_Remove(List *l, Ent *e);
 extern "C" void Ent_ACT_GUARD_drop_target(Order *o, Ent *e, u8 f);
 struct Ctl {
     char p0[0x44];
-    Chr **x44;
+    Character **x44;
     char p48[4];
     u32 x4c;
     char p50[0x70 - 0x50];

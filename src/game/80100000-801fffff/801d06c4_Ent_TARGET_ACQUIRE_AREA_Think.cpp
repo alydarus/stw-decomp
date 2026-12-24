@@ -13,8 +13,10 @@ struct V3 {
     f32 x, y, z;
     void set(f32 ax, f32 ay, f32 az) { x = ax; y = ay; z = az; }
 };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 
-struct Ai {
+struct Order {
     char p0[0x18];
     int kind;
     char p1c[0x58 - 0x1c];
@@ -23,24 +25,17 @@ struct Ai {
     int state;
 };
 
-struct Ent {
-    char p0[0x14];
-    f32 x, y, z;
-    char p20[0x2d8 - 0x20];
-    int anim;
-    int anim_t;
-    char p2e0[0x53c - 0x2e0];
-    Ai *ai;
-
+/* functions of this file on the shared Character */
+struct Ent : Character {
     void play(int id)
     {
-        anim = id;
-        anim_t = 0;
+        walk_activity = id;
+        walk_state = 0;
     }
 };
 
 struct Iterator {
-    Ent **entries;
+    Character **entries;
     u32 x04;
     int count;
     u32 index;
@@ -65,9 +60,9 @@ struct Stats {
 };
 
 extern "C" Stats D_8038f4f4;
-extern "C" Ent *sda_m7708;
-extern "C" int CharacterList_Next(Iterator *, Ent **);
-extern "C" int Character_CanSee(const Ent *, const Ent *, u8);
+extern "C" Character *sda_m7708;
+extern "C" int CharacterList_Next(Iterator *, Character **);
+extern "C" int Character_CanSee(const Character *, const Character *, u8);
 
 static inline u8 tick(Stats *g)
 {
@@ -83,8 +78,8 @@ static inline u8 tick(Stats *g)
 
 extern "C" void Ent_TARGET_ACQUIRE_AREA_Think(Ent_TARGET_ACQUIRE_AREA *o)
 {
-    Ent *e;
-    Ai *a;
+    Character *e;
+    Order *a;
     if (!tick(&D_8038f4f4) || !(D_8038f4f4.tests < D_8038f4f4.budget))
         return;
     if (o->iter.reset) {
@@ -98,20 +93,20 @@ extern "C" void Ent_TARGET_ACQUIRE_AREA_Think(Ent_TARGET_ACQUIRE_AREA *o)
     for (; n > 0; n--) {
         if ((u8)CharacterList_Next(&o->iter, &e))
             return;
-        a = e->ai;
+        a = e->order_cur;
         if (a->kind == 0x1b && a->awake) {
-            Ent *pl = sda_m7708;
+            Character *pl = sda_m7708;
             int seen = 0;
             V3 displacement;
             V3 *d = &displacement;
-            d->set(pl->x - e->x, pl->y - e->y, pl->z - e->z);
+            d->set(pl->pos.x - e->pos.x, pl->pos.y - e->pos.y, pl->pos.z - e->pos.z);
             if (d->x * d->x + d->z * d->z < 2500.0f)
                 seen = Character_CanSee(e, pl, 0);
             if ((u8)seen && a->state == 3) {
                 a->state = 4;
             } else if (!(u8)seen && a->state == 4) {
                 a->state = 3;
-                e->play(0xd3);
+                ((Ent *)e)->play(0xd3);
             }
             return;
         }

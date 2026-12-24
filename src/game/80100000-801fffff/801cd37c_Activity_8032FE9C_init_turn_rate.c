@@ -2,6 +2,7 @@
 /* Names: the character fields are named as in character_generated.h and health_generated.h; owner and id of the
    activity as in gc_types.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 double __frsqrte(double);
 extern f32 D_804782E0[16];
 inline static f32 My_sqrtf(f32 x)
@@ -53,27 +54,24 @@ inline static f32 My_sqrtf(f32 x)
     return x;
   }
 }
-typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
-typedef struct V3 { f32 x, y, z, w; } V3;
 typedef struct T { char p[8]; f32 x8; u16 xc; } T;
-typedef struct Q { char p[0xfc]; T *xfc; } Q;
-typedef struct R { char p[0x188]; Q *skeleton; } R;
-typedef struct O { char p[4]; R *owner; char p8[0x40 - 8]; f32 x40; char p44[4]; F8 f48; } O;
-extern void AnimClip_SumRootMotion(T *, V3 *, int, int);
-static inline f32 mag2(const V3 *v) {
+typedef struct Skeleton { char p[0xfc]; T *xfc; } Skeleton;
+typedef struct O { ActivityData base; char p10[0x40 - 0x10]; f32 x40; char p44[4]; Bits8 f48; } O;
+extern void AnimClip_SumRootMotion(T *, V4 *, int, int);
+static inline f32 mag2(const V4 *v) {
     f32 xx = v->x * v->x;
     f32 yy = v->y * v->y;
     f32 zz = v->z * v->z;
     return xx + yy + zz;
 }
 void Activity_8032FE9C_init_turn_rate(O *o) {
-    T *t = o->owner->skeleton->xfc;
-    V3 v;
-    V3 *pv = &v;
+    T *t = o->base.owner->anim.skeleton->xfc;
+    V4 v;
+    V4 *pv = &v;
     f32 len;
     AnimClip_SumRootMotion(t, pv, 0, t->xc - 1);
     pv->y = 0.0f;
     len = My_sqrtf(mag2(pv));
     o->x40 = len / t->x8 / 6.0f;
-    o->f48.d = 1;
+    o->f48.b3 = 1;
 }

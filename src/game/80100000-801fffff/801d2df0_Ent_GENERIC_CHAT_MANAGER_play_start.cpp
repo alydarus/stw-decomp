@@ -7,7 +7,7 @@
    801d2df0, 801d2fc4); 2 a pair is chosen (801d2b98); 0 none. */
 //CPP
 #include "match/ctx.h"
-
+#include "include/shared/character.h"
 
 
 typedef unsigned char u8;
@@ -15,7 +15,6 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Character;
 struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual void start(char *, struct Character *); };
-struct Character { char p[6]; u16 uid; char p8[0xc]; char pos[4]; };
 struct Ent_GENERIC_CHAT_MANAGER { char p[0x20]; int pair_kind; int state; Sound **male_male_start; char p2c[4]; Sound **male_female_start; char p34[4]; Sound **female_female_start; char p3c[0x48 - 0x3c]; u32 male_male_count; u32 male_female_count; u32 female_female_count; char p54[0x5c - 0x54]; Character *starter; u32 starter_uid; char p64[0x6c - 0x64]; u8 start_pending; };
 extern "C" u32 D_804575a0[];
 extern "C" char sda_m6630;
@@ -77,7 +76,7 @@ void Ent_GENERIC_CHAT_MANAGER_play_start(Ent_GENERIC_CHAT_MANAGER *chat) {
             Debug_Printf("SIMON: Playing start of conversation.\n");
             chat->state = 3;
             chat->start_pending = 1;
-            w->start(chat->starter->pos, chat->starter);
+            w->start((char *)&chat->starter->pos, chat->starter);
             r = 1;
         }
     }

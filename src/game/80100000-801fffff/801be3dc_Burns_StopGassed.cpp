@@ -9,13 +9,8 @@
 //CPP
 #include "match/ctx.h"
 #include "match/G3/hnd.h"
+#include "include/shared/character.h"
 
-struct Character {
-    char p0[0x14];
-    char at[0xc0 - 0x14];
-    char pc0[0x239 - 0xc0];
-    u8 rest : 6, burning : 1, b7 : 1;
-};
 struct Burn {
     Character *who;
     int by;
@@ -48,7 +43,7 @@ struct Burns {
             Burn *dest = &burn[j];
             *dest = *next;
             if (dest->flame.obj && dest->over == 0)
-                FxHandle_play(&dest->flame, dest->who->at);
+                FxHandle_play(&dest->flame, &dest->who->pos);
         }
         H *tail = &burn[last].flame;
         if (tail->obj)
@@ -82,7 +77,7 @@ extern "C" void Spread__5BurnsFP9Character(Burns *burns, Character *who)
                 burns->silent--;
             else
                 CharacterEffects_StopGassed(&sda13_m69c0->x4, burn->who);
-            burn->who->b7 = 0;
+            burn->who->flags239.b7 = 0;
             if (burn->flame.obj)
                 FxHandle_stop(&burn->flame);
             burns->removeAt(i);

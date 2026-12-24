@@ -865,3 +865,9 @@ struct Projectiles_fn_801bb320 {
     Setde8 xde8;
 };
 Projectiles_fn_801bb320 D_803c76ec;
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, AT(Unit, pos_x, Shared_Character, pos.x) && AT(Unit, pos_z, Shared_Character, pos.z) && AT(Unit, power, Shared_Character, power) &&
+    AT(Unit, skeleton, Shared_Character, anim.skeleton) && AT(Unit, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Unit, incoming, Shared_Character, incoming) &&
+    AT(Unit, failed_count, Shared_Character, failed_count));

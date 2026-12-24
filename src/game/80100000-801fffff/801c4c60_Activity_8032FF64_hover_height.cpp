@@ -7,27 +7,10 @@
    Evidence: target loaded before actor for fn_802d1ea0 = yaw_to(from, to) inline over const pointers. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct V4 { f32 x, y, z, w; };
-struct Bits8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
-struct Stats { char p0[0x10]; f32 turn_rate; };
-struct Actor {
-    char p0[0x14];
-    f32 x, y, z;
-    char p20[0x50 - 0x20];
-    f32 yaw;
-    char p54[0x1c4 - 0x54];
-    u8 yaw_changed;
-    char p1c5[0x1fc - 0x1c5];
-    f32 ground;
-    char p200[0x224 - 0x200];
-    f32 height;
-    char p228[0x235 - 0x228];
-    Bits8 f235;
-    char p236[0x310 - 0x236];
-    Stats *stats;
-};
-struct Cam { char p0[4]; Actor *actor; char p8[0x10 - 8]; Actor *target; char p14[0x20 - 0x14]; f32 boost; };
+struct Cam { ActivityData base; Character *target; char p14[0x20 - 0x14]; f32 boost; };
 
 extern "C" {
 extern f32 D_80360434[];
@@ -36,14 +19,14 @@ double atan2(double, double);
 f32 SetMoveGoal__8ActivityFRC4Vec4(Cam *c, const V4 &at);
 }
 
-static inline f32 yaw_to(const Actor *from, const Actor *to)
+static inline f32 yaw_to(const Character *from, const Character *to)
 {
-    return atan2(to->x - from->x, to->z - from->z);
+    return atan2(to->pos.x - from->pos.x, to->pos.z - from->pos.z);
 }
 
-static inline f32 get_yaw(const Actor *a) { return a->yaw; }
+static inline f32 get_yaw(const Character *a) { return a->yaw; }
 
-static inline void set_yaw(Actor *a, f32 yaw)
+static inline void set_yaw(Character *a, f32 yaw)
 {
     f32 old = get_yaw(a);
     if (old != yaw) a->yaw_changed = 1;
@@ -56,11 +39,11 @@ extern "C" f32 hover_height__17Activity_8032FF50FiPvii(Cam *s, u8 follow, const 
     f32 h;
     at = *v;
     if (follow) {
-        if (s->target) h = s->target->height;
-        else h = s->actor->height;
-        if (h < s->actor->height) h = s->actor->height;
-        if (h < s->actor->ground - 1.0f) h = s->actor->ground - 1.0f;
-        if (s->actor->f235.b20) s->boost = 1.0f;
+        if (s->target) h = s->target->ground_y;
+        else h = s->base.owner->ground_y;
+        if (h < s->base.owner->ground_y) h = s->base.owner->ground_y;
+        if (h < s->base.owner->spawn_pos.y - 1.0f) h = s->base.owner->spawn_pos.y - 1.0f;
+        if (s->base.owner->flags235.b2) s->boost = 1.0f;
         if (low) {
             h += 0.1f;
         } else if (s->boost > 0.0f) {
@@ -74,11 +57,11 @@ extern "C" f32 hover_height__17Activity_8032FF50FiPvii(Cam *s, u8 follow, const 
             h = 0.75f * (f32)sin(wrap(bob_speed * D_80360434[0], 6.2831855f)) + h;
         }
     } else {
-        h = s->actor->height;
+        h = s->base.owner->ground_y;
     }
     {
         f32 lim;
-        h = h - s->actor->y;
+        h = h - s->base.owner->pos.y;
         lim = D_80360434[1];
         if (fast) lim *= 3.0f;
         if (h > lim) h = lim;
@@ -87,14 +70,14 @@ extern "C" f32 hover_height__17Activity_8032FF50FiPvii(Cam *s, u8 follow, const 
     at.y = at.y + h;
     SetMoveGoal__8ActivityFRC4Vec4(s, at);
     if (s->target) {
-        Actor *a;
+        Character *a;
         f32 ang, d, lim, cur;
-        ang = wrap(yaw_to(s->actor, s->target), 6.2831855f);
-        a = s->actor;
+        ang = wrap(yaw_to(s->base.owner, s->target), 6.2831855f);
+        a = s->base.owner;
         cur = a->yaw;
         d = ang - cur;
         d = wrap(d, 6.2831855f);
-        lim = a->stats->turn_rate * D_80360434[1];
+        lim = a->health.stats->target_angular_velocity * D_80360434[1];
         if (d < -lim) d = -lim;
         else if (d > lim) d = lim;
         d = wrap(d + cur, 6.2831855f);

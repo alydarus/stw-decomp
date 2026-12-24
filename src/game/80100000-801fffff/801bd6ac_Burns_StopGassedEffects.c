@@ -5,11 +5,8 @@
  * 801abeac takes the member at +4 and passes its list at +0xc0 to 8024a528 and 8024a6f4.
  * GC 801bb320 also uses World for sda13_m69c0. The handle follows match/G3/hnd.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Character {
-    char p0[0x239];
-    u8 rest : 6, burning : 1, b7 : 1;
-} Character;
 
 typedef struct H {
     u32 id;
@@ -61,7 +58,7 @@ void Burns_StopGassedEffects(Burns *burns, Burn *burn)
     else
         CharacterEffects_StopGassed(&sda13_m69c0->x4, burn->who);
 
-    burn->who->b7 = 0;
+    burn->who->flags239.b7 = 0;
     if (burn->flame.obj)
         FxHandle_stop(&burn->flame);
 }

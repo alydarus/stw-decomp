@@ -4,11 +4,8 @@
  * Character +0x232 indexes D_8038ca98 (character_generated.h). Both calls are tested as bytes.
  * GC 801d6c88 shifts by the alliance group without a range check (22 groups, character_generated.h). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Character {
-    char p0[0x232];
-    u8 alliance_group;
-} Character;
 
 typedef struct LadderUser {
     Character *character;

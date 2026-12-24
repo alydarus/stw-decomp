@@ -7,14 +7,12 @@
 /* GC 801c8840..858 dispatches +0x98 and reads x/z of its result; Xbox 00067e9f calls the corresponding +0x90 slot. Character table 803164dc uses 8003b11c, which returns this+0x14. */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
 struct V { f32 x, y, z, w; };
-struct Ch { char p0[0x14]; f32 x, y, z; char p20[0x50 - 0x20]; f32 yaw; };
 struct Wander {
-    char p0[4];
-    Ch *owner;
-    char p8[8];
-    Ch *target;
+    ActivityData base;
+    Character *target;
     char p14[8];
     f32 time;
     f32 turn;
@@ -35,18 +33,18 @@ static inline int round_f(f32 x)
 
 extern "C" void Actbf_ExplosiveDeath_pick_turn(Wander *w)
 {
-    Ch *target;
+    Character *target;
     w->time = 6.0f * Rng_float(&sda_m6630);
     if (w->time < 0.6f) w->time += 0.6f;
     if (w->focus) {
         V *p;
-        Ch *o;
+        Character *o;
         f32 d;
         if (w->time < 1.0f) w->time += 1.0f;
-        o = w->owner;
+        o = w->base.owner;
         p = w->focus->vf098();
-        w->heading = atan2(p->x - o->x, p->z - o->z);
-        d = w->heading - w->owner->yaw;
+        w->heading = atan2(p->x - o->pos.x, p->z - o->pos.z);
+        d = w->heading - w->base.owner->yaw;
         w->turn = d - 6.2831855f * (f32)round_f(d / 6.2831855f);
         if (fabsf_ptr(&w->turn) < 0.05f) w->turn = 0.0f;
     } else if (!(target = w->target)) {
@@ -54,8 +52,8 @@ extern "C" void Actbf_ExplosiveDeath_pick_turn(Wander *w)
         if (Rng_float(&sda_m6630) > 0.5f) w->turn = -w->turn;
     } else {
         f32 d, r;
-        w->heading = atan2(target->x - w->owner->x, target->z - w->owner->z);
-        d = w->heading - w->owner->yaw;
+        w->heading = atan2(target->pos.x - w->base.owner->pos.x, target->pos.z - w->base.owner->pos.z);
+        d = w->heading - w->base.owner->yaw;
         r = d - 6.2831855f * (f32)round_f(d / 6.2831855f);
         w->turn = r;
         if (r < 0.0f) {

@@ -65,3 +65,11 @@ void Activity_8032FF3C_AnimEnded(S *s) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(A, AT(A, anim, Shared_Character, anim) && AT(A, anim_frame, Shared_Character, anim.frame) && AT(A, anim_time, Shared_Character, anim.time) &&
+    AT(A, anim_rate, Shared_Character, anim.speed) && AT(A, anim_time_prev, Shared_Character, anim.loop_start) && AT(A, anim_frame_err, Shared_Character, anim.loop_length) &&
+    AT(A, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(A, anim_id, Shared_Character, anim.clip_id) && AT(A, anim_flags, Shared_Character, anim.flags) &&
+    AT(A, flags234, Shared_Character, flags234) && AT(A, hang_time, Shared_Character, hang_time));
+SAME_LAYOUT(S, AT(S, owner, Shared_ActivityData, owner));

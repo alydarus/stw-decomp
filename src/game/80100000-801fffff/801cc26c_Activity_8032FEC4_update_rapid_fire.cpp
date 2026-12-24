@@ -12,81 +12,74 @@
    primed(): the bit at 0x30c is tested through a const accessor and read again for the store (801cc484,
      801cc4a4), the read-modify-write also preserves the other flag bits.
    8003b870/8003b890..a0 clear 0x184 four-byte entries at +0xc. Caller 801cc58c (Activity_8032FEC4_Update) names Activity_8032FEC4_update_rapid_fire; the catalogue label fn is shared. */
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef float f32;
-struct Bits8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct AnimData { char p0[0x31]; u8 hold; u8 full; };
 struct Skeleton { char p0[0xc]; AnimData *anim_data[0x184]; };
-struct Anim { char p[0xa8]; };
-struct Unit {
-    char p0[0x14]; f32 x; char p18[4]; f32 z; char p20[0x30]; f32 yaw; char p54[0xe0 - 0x54]; Anim anim;
-    Skeleton *skeleton; char p18c[0x194 - 0x18c]; int frame; f32 time; f32 rate; char p1a0[0xc];
-    int anim_id; Bits8 f1b0; char p1b1[0x13]; u8 turned; char p1c5[0x233 - 0x1c5]; Bits8 f233; char p234[0x30c - 0x234];
-    Bits8 f30c;
-};
-struct Charge { char p0[4]; Unit *who; char p8[8]; Unit *target; char p14[0x11]; Bits8 f25; };
+struct Charge { ActivityData base; Character *target; char p14[0x11]; Bits8 f25; };
 extern "C" {
 extern char D_803d5988[];
 u8 EffectSet_is_volley_active(void *);
 int EffectSet_get_volley_count(void *);
-void EffectSet_start_volley(void *, Unit *, Unit *, int);
-void ActorAnimView_CaptureBlendPose(Anim *);
-void MatrixBlock_StartClip(Anim *, Anim *);
+void EffectSet_start_volley(void *, Character *, Character *, int);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void Activity_8032FEC4_update_rapid_fire(Charge *c);
 double atan2(double, double);
 }
-static inline f32 yaw_to(const Unit *a, const Unit *b) { return (f32)atan2(b->x - a->x, b->z - a->z); }
-static inline bool primed(const Unit *u) { return u->f30c.b1; }
-static inline void set_yaw(Unit *u, f32 a)
+static inline f32 yaw_to(const Character *a, const Character *b) { return (f32)atan2(b->pos.x - a->pos.x, b->pos.z - a->pos.z); }
+static inline bool primed(const Character *u) { return u->state30c.b1; }
+static inline void set_yaw(Character *u, f32 a)
 {
     if (u->yaw != a)
-        u->turned = 1;
+        u->yaw_changed = 1;
     u->yaw = a;
 }
 void Activity_8032FEC4_update_rapid_fire(Charge *c)
 {
     f32 now;
     if (!c->f25.b1) {
-        AnimData *s = c->who->skeleton->anim_data[c->who->anim_id];
+        AnimData *s = c->base.owner->anim.skeleton->anim_data[c->base.owner->anim.clip_id];
         static f32 step = 0.1f;
         static int max_count = 20;
         f32 lim = 0.05f * (f32)s->hold;
-        now = c->who->time;
+        now = c->base.owner->anim.time;
         if (now >= lim) {
-            c->who->f233.b6 = 0;
-            now = c->who->time;
+            c->base.owner->flags233.b6 = 0;
+            now = c->base.owner->anim.time;
             if (now >= 0.05f * (f32)s->full) {
                 if (EffectSet_is_volley_active(D_803d5988) && EffectSet_get_volley_count(D_803d5988) < max_count - 1) {
                     int k;
-                    Unit *u;
+                    Character *u;
                     f32 t;
-                    u = c->who;
+                    u = c->base.owner;
                     t = 0.05f * (f32)s->hold;
-                    k = u->anim_id;
-                    if (u->f1b0.b0)
+                    k = u->anim.clip_id;
+                    if (u->anim.flags.b0)
                         ActorAnimView_CaptureBlendPose(&u->anim);
-                    u->anim_id = k;
-                    u->time = t;
-                    u->rate = 1.0f;
-                    u->frame = (int)(u->time / 0.05f);
-                    u->f1b0.b0 = 0;
+                    u->anim.clip_id = k;
+                    u->anim.time = t;
+                    u->anim.speed = 1.0f;
+                    u->anim.frame = (int)(u->anim.time / 0.05f);
+                    u->anim.flags.b0 = 0;
                     MatrixBlock_StartClip(&u->anim, &u->anim);
                 } else {
-                    c->who->f233.b6 = 1;
+                    c->base.owner->flags233.b6 = 1;
                     c->f25.b0 = 0;
                     c->f25.b1 = 1;
                 }
             } else {
                 if (!c->f25.b0 && c->target)
-                    EffectSet_start_volley(D_803d5988, c->who, c->target, 5);
+                    EffectSet_start_volley(D_803d5988, c->base.owner, c->target, 5);
                 c->f25.b0 = 1;
             }
         } else {
-            Unit *u = c->who;
-            if (!primed(u) && u->time >= lim - 0.75f)
-                u->f30c.b1 = 1;
+            Character *u = c->base.owner;
+            if (!primed(u) && u->anim.time >= lim - 0.75f)
+                u->state30c.b1 = 1;
         }
     }
     if (c->target)
-        set_yaw(c->who, yaw_to(c->who, c->target));
+        set_yaw(c->base.owner, yaw_to(c->base.owner, c->target));
 }

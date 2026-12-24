@@ -4,14 +4,12 @@
 /* Whirl of 801c91f0: speed, state and trail are named there; target is the entity it turns to next. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct F8 {
-u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
-};
 struct X {
 void *stream;
 char p4[0x78 - 4];
@@ -23,24 +21,9 @@ unsigned int handle;
 struct Hd {
 unsigned int id;
 void *p;
-F8 f;
+Bits8 f;
 char pad[3];
 X **x;
-};
-struct V3 {
-f32 x, y, z;
-};
-struct Y {
-char p0[0x14];
-f32 pos_x, pos_y, pos_z;
-char p20[0x50 - 0x20];
-f32 yaw;
-char p54[0x1c4 - 0x54];
-u8 yaw_changed;
-    char p1c5[0x235 - 0x1c5];
-F8 flags235;
-char p236[0x450 - 0x236];
-char path[4];
 };
 struct Ctl {
 virtual void c0();
@@ -115,7 +98,7 @@ extern K D_80360434;
 }
 static inline u8 valid(Hd *t) {
     u8 r;
-    if (!t->f.a0) {
+    if (!t->f.b0) {
         r = 0;
     } else if (t->x) {
         X *x;
@@ -141,9 +124,7 @@ return a - 6.2831855f * rnd(a / 6.2831855f);
 struct Actbf_ExplosiveDeath;
 extern "C" void Actbf_ExplosiveDeath_next_target(Actbf_ExplosiveDeath *);
 struct Actbf_ExplosiveDeath {
-    char p0[4];
-    Y *owner;
-    char p8[0x1c - 8];
+    ActivityData base; char p10[0x1c - 0x10];
     f32 speed;
     char p20[0x2c - 0x20];
     Ctl *target;
@@ -152,27 +133,27 @@ struct Actbf_ExplosiveDeath {
     void run_to_target();
 };
 void Actbf_ExplosiveDeath::run_to_target() {
-    Y *y;
+    Character *y;
     V3 *t;
     f32 dx, dz, d;
     if (trail.p) {
-        if (valid(&trail)) FxHandle_update(&trail, (char *)&owner->pos_x);
+        if (valid(&trail)) FxHandle_update(&trail, (char *)&base.owner->pos.x);
     }
-    y = owner;
+    y = base.owner;
     t = target->pos();
-    dz = t->z - y->pos_z;
-    dx = t->x - y->pos_x;
+    dz = t->z - y->pos.z;
+    dx = t->x - y->pos.x;
     {
         f32 ang;
         f32 cur;
         ang = atan2(dx, dz);
-        cur = owner->yaw;
+        cur = base.owner->yaw;
         d = wrap(ang - cur);
     if (d < -speed * D_80360434.step) d = -speed * D_80360434.step;
     else if (d > speed * D_80360434.step) d = speed * D_80360434.step;
         d = wrap(d + cur);
     }
-    { Y *a = owner; if (a->yaw != d) a->yaw_changed = 1;
+    { Character *a = base.owner; if (a->yaw != d) a->yaw_changed = 1;
     a->yaw = d; }
     if (dx * dx + dz * dz < 9.0f) {
         target->stop();
@@ -180,9 +161,9 @@ void Actbf_ExplosiveDeath::run_to_target() {
     } else {
         u8 b;
         b = 0;
-        if (owner->flags235.a2 || owner->flags235.a3) b = 1;
+        if (base.owner->flags235.b2 || base.owner->flags235.b3) b = 1;
         if (b) {
-            Path_SetGoal(owner->path, target->pos(), 0);
+            Path_SetGoal(&base.owner->path, target->pos(), 0);
             state = 2;
         }
     }

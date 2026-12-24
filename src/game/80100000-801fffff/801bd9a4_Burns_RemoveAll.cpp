@@ -3,11 +3,8 @@
  * 801bdeac and 801be3dc clear the two low bits and remove their entries. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Character {
-    char p0[0x239];
-    u8 rest : 6, burning : 1, b7 : 1;
-};
 struct Burn {
     Character *who;
     char p4[0x30 - 4];
@@ -24,9 +21,9 @@ extern "C" void Burns_RemoveAll(Burns *burns)
 {
     while (burns->count != 0) {
         Character *who = burns->burn[0].who;
-        if (who->burning)
+        if (who->flags239.b6)
             Burns_Extinguish(burns, who);
-        if (who->b7)
+        if (who->flags239.b7)
             Spread__5BurnsFP9Character(burns, who);
     }
 }

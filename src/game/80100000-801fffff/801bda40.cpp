@@ -157,3 +157,10 @@ void Burns::Light(Character *who, short time, float length, int by) {
     who->burning = 1;
     if (who->big) Highlight_StartDarken(who->burn_slot);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Kind, AFTER(Kind, p0, Shared_BattleStats, flags77));
+SAME_LAYOUT(Character, AT(Character, at, Shared_Character, pos) && AT(Character, rider, Shared_Character, power) && AT(Character, kind, Shared_Character, char_type) &&
+    AFTER(Character, pc8, Shared_Character, flags233) && AFTER(Character, p234, Shared_Character, flags239) && AT(Character, type, Shared_Character, health.stats) &&
+    AT(Character, stagger, Shared_Character, health.hp));

@@ -1,8 +1,8 @@
 /* Ent_KILLZONE_OnCharacterCross @ 801d3770  EXACT GC/2.7 -O4,s (fixptr-s32) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 /* names from 801d330c (Ent_KILLZONE.alliance_group) and character_generated.h; D_8038CA98 is the alliance table */
 typedef struct { char p0[0x54]; s32 alliance_group; } Ent_KILLZONE;
-typedef struct { char p0[0x232]; u8 alliance_group; } Character;
 extern s32 D_8038CA98[];
 u8 Entity_is_enabled(Ent_KILLZONE *);
 void Ent_KILLZONE_add_target(Ent_KILLZONE *, Character *);

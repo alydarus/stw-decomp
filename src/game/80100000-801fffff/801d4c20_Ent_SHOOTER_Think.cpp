@@ -2,20 +2,19 @@
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct E { char p[0xc4]; int char_type; char pc8[0x254 - 0xc8]; int activity_id; char p258[0x352 - 0x258]; F8 f352; } E;
-typedef struct S { char p[0x20]; unsigned int x20; char x24[0x40 - 0x24]; E *x40; char p44[4]; float x48; float *x4c;
+typedef struct S { char p[0x20]; unsigned int x20; char x24[0x40 - 0x24]; Character *x40; char p44[4]; float x48; float *x4c;
     u8 x50; char p51[3]; float x54; u8 x58; u8 x59; } S;
 extern "C" {
 extern u8 Entity_parent_allows(S *);
 extern void Entity_set_enabled(S *, int);
 extern int __cvt_fp2unsigned(float);
-extern void Arrows_LaunchAtBone(void *, void *, S *, E *, int, int, int, float);
-extern void *ProjectileEmitter_LaunchAtBone(void *, void *, S *, E *, int, int, int, float);
-extern void Arrows_LaunchAtEntity(void *, void *, S *, E *, int, int, float);
-extern void *ProjectileEmitter_LaunchAtEntity(void *, void *, S *, E *, int, int, float);
+extern void Arrows_LaunchAtBone(void *, void *, S *, Character *, int, int, int, float);
+extern void *ProjectileEmitter_LaunchAtBone(void *, void *, S *, Character *, int, int, int, float);
+extern void Arrows_LaunchAtEntity(void *, void *, S *, Character *, int, int, float);
+extern void *ProjectileEmitter_LaunchAtEntity(void *, void *, S *, Character *, int, int, float);
 extern char D_803c76ec[];
 extern int D_80302220[];
 extern u8 sda_m6874;
@@ -28,7 +27,7 @@ static inline bool cnt(S *s) { return (unsigned int)s->x50++ >= 3u; }
 extern "C" void Ent_SHOOTER_Think(S *s) {
     bool go;
     bool c;
-    E *e;
+    Character *e;
     if (!Entity_parent_allows(s)) return;
     go = 0;
     if (s->x4c) {
@@ -46,12 +45,12 @@ extern "C" void Ent_SHOOTER_Think(S *s) {
     }
     if (!go) return;
     go = 0;
-    if (s->x40->f352.a1 && s->x40->f352.a2) go = 1;
+    if (s->x40->health.flags42.b1 && s->x40->health.flags42.b2) go = 1;
     if (go) {
         if (++sda_m6874 == 5) sda_m6874 = 0;
         e = s->x40;
         if (e->char_type == 0) {
-            if (e->activity_id == 7 || e->activity_id == 6) {
+            if (e->activity.data.id == 7 || e->activity.data.id == 6) {
                 c = 1;
             } else {
                 c = s->x50 >= 3; s->x50++;

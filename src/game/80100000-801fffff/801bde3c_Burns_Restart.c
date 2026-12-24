@@ -3,11 +3,8 @@
  * 801be5b4 constructs 170 entries, with the signed count at +0x1fe0.
  * 801bde78..84 loads Clock.now from 80360434. 801bda40 sets burning at +0x239. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Character {
-    char p0[0x239];
-    u8 rest : 6, burning : 1, b7 : 1;
-} Character;
 
 typedef struct Burn {
     Character *who;
@@ -37,7 +34,7 @@ void Burns_Restart(Burns *burns, Character *who)
     int i;
     s8 count;
 
-    if (!who->burning)
+    if (!who->flags239.b6)
         return;
 
     count = burns->count;

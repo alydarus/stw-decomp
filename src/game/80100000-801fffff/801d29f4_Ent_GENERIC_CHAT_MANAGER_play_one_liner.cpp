@@ -7,14 +7,13 @@
    801d2df0, 801d2fc4); 2 a pair is chosen (801d2b98); 0 none. */
 //CPP
 #include "match/ctx.h"
-
+#include "include/shared/character.h"
 
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct Character;
 struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual void start(char *, struct Character *); };
-struct Character { char p0[0x14]; char pos[0xb0]; int char_type; };
 struct Ent_GENERIC_CHAT_MANAGER { char p[0x24]; int state; char p28[0x40 - 0x28]; Sound **male_chat; Sound **female_chat; char p48[0x54 - 0x48]; u32 male_chat_count; u32 female_chat_count; };
 extern "C" u32 D_804575a0[];
 extern "C" char sda_m6630;
@@ -71,7 +70,7 @@ u8 Ent_GENERIC_CHAT_MANAGER_play_one_liner(Ent_GENERIC_CHAT_MANAGER *chat, Chara
         if (w) {
             Debug_Printf("SIMON: Playing Ambient one liner.\n");
             chat->state = 1;
-            w->start(e->pos, e);
+            w->start((char *)&e->pos, e);
             return 1;
         }
     }

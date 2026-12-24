@@ -14,7 +14,7 @@
 typedef struct AnimInfo { char p0[0x32]; u8 start_frame; u8 end_frame; } AnimInfo;
 typedef struct PowerState { char p0[0x1a]; s16 power; } PowerState;
 typedef struct Task {
-    ActivityData base;
+    ActivityData activity;
     Character *target;
     u32 target_uid;
     u8 draining;
@@ -76,33 +76,33 @@ void Act66_SuckPower_Update(Task *o)
     if (o->draining) {
         AnimInfo *info;
         f32 k = 0.05f;
-        a = o->base.owner;
+        a = o->activity.owner;
         info = a->anim.skeleton->anim_data[a->anim.clip_id];
         if (a->anim.time >= k * info->end_frame) {
             int n;
             play_at(a, 0x7e, k * info->start_frame);
-            n = o->base.owner->power->power;
+            n = o->activity.owner->power->power;
             if (n > 0) {
-                if (o->base.owner->char_type == 0) Character_RumbleLong(o->base.owner);
+                if (o->activity.owner->char_type == 0) Character_RumbleLong(o->activity.owner);
                 n -= D_803c2e54.drain;
                 if (n <= 0) {
                     o->draining = 0;
                     n = 0;
                 }
-                EntityManager_spawn_pickup(D_8035b330, o->base.owner, &o->base.owner->pos, 7, 0xa, o->target, 1, 0, 0);
-                PowerState_set_rage(o->base.owner->power, (s16)n);
+                EntityManager_spawn_pickup(D_8035b330, o->activity.owner, &o->activity.owner->pos, 7, 0xa, o->target, 1, 0, 0);
+                PowerState_set_rage(o->activity.owner->power, (s16)n);
             }
         }
     }
     {
         Character *t;
         Character *me;
-        me = o->base.owner;
+        me = o->activity.owner;
         t = o->target;
         ang = atan2(t->pos.x - me->pos.x, t->pos.z - me->pos.z);
     }
     ang = wrap(ang);
-    a = o->base.owner;
+    a = o->activity.owner;
     cur = a->yaw;
     d = ang - cur;
     d = wrap(d);

@@ -4,11 +4,8 @@
  * Ladder vtable 80330f20: trigger 801d5ed0 at +0x18, destructor 801d5bac at +0x7c.
  * GC 801d637c removes the character from this ladder at +0xa4 after the endpoint test. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Character {
-    char p0[0x14];
-    f32 x, y, z;
-} Character;
 
 typedef struct Ladder {
     char p0[0x58];
@@ -23,9 +20,9 @@ s32 Ent_LADDER_is_at_exit_end(Ladder *s, Character *r)
 {
     f32 tolerance = 1.0f;
 
-    if (r->x >= s->x_out - tolerance && r->x <= tolerance + s->x_out &&
-        r->z >= s->z_out - tolerance && r->z <= tolerance + s->z_out &&
-        r->y >= s->y_out - tolerance && r->y <= tolerance + s->y_out) {
+    if (r->pos.x >= s->x_out - tolerance && r->pos.x <= tolerance + s->x_out &&
+        r->pos.z >= s->z_out - tolerance && r->pos.z <= tolerance + s->z_out &&
+        r->pos.y >= s->y_out - tolerance && r->pos.y <= tolerance + s->y_out) {
         return 1;
     }
     return 0;

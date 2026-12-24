@@ -350,3 +350,9 @@ void Activity_8032FF3C_Update(O *o)
     o->x0.b = 0;
   }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(P, AT(P, uid, Shared_Character, uid) && AT(P, pos, Shared_Character, pos) && AT(P, anim_id, Shared_Character, anim.clip_id) &&
+    AT(P, x1fc, Shared_Character, spawn_pos.y) && AT(P, ground, Shared_Character, ground_y) && AT(P, state30c, Shared_Character, state30c));
+SAME_LAYOUT(O, AT(O, x0, Shared_ActivityData, flags) && AT(O, owner, Shared_ActivityData, owner));

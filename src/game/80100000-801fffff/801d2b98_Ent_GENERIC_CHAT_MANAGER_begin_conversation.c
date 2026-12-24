@@ -5,9 +5,9 @@
    pair_kind: 0 male and male, 1 male and female, 2 female and female, by the count 801d2df0 and 801d2fc4 use for each.
    Character: +6 uid, +0xc4 char_type. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[6]; u16 uid; char p8[0xc4 - 8]; int char_type; } Character;
 typedef struct { char p[0x20]; int pair_kind; int state; char p28[0x5c - 0x28]; Character *starter; int starter_uid; Character *responder; int responder_uid; } Ent_GENERIC_CHAT_MANAGER;
 extern u8 fn_8015b128(int);
 extern u8 fn_8015b440(int);

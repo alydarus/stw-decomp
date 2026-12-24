@@ -6,21 +6,16 @@
    Evidence: the victim test calls slot +0xb8 = Class_v80316cf0::vf0b8 (u8); +0x233 bit 0x40 = dead flag. */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
-struct Bits8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
-struct V4 { f32 x, y, z, w; };
 struct Ch;
-struct Activity { char slot[0x80]; Ch *owner; };
-struct HitList { Ch *head; char p4[0x10]; };
-struct Health { void *stats; Ch *owner; char rest[0x44 - 8]; };
-struct CombatState { Health health; char p44[0x64 - 0x44]; HitList lists[8]; };
 struct Ch : Class_v80316cf0 {
     char p14[0x233 - 0x14];
     Bits8 flags233;
     char p234[0x24c - 0x234];
-    Activity activity;
+    ActivitySlot activity;
     char p2d0[0x310 - 0x2d0];
-    CombatState combat;
+    Health combat;
 };
 struct Gush {
     char p0[0x30];
@@ -60,10 +55,10 @@ extern char D_803a871c[];
 struct ClipState { Clip *active; int mode; int x8; };
 extern ClipState D_804575a0;
 extern Ch *sda_m7708;
-void Activities_StartMoveIntoPlace(Activity *act, const V4 *at, f32 k);
+void Activities_StartMoveIntoPlace(ActivitySlot *act, const V4 *at, f32 k);
 void Entity_trigger_target(BloodGush *o, Ch *c);
 void SceneLighting_FadeOut(void *a, f32 k);
-void fn_800a1324(CombatState *combat);
+void fn_800a1324(Health *combat);
 void Ent_USE_PACKAGE_PrepareCamera(Gush *g);
 void fn_8028d178(Clip *c, int id);
 void EntityManager_trigger(Game *g, int id, int a);
@@ -168,5 +163,5 @@ extern "C" void Ent_SET_USE_TARGET_Think(BloodGush *o)
             break;
         }
     } while (again);
-    if (o->victim && o->victim->flags233.b40) o->vf12c(o->victim, 0);
+    if (o->victim && o->victim->flags233.b1) o->vf12c(o->victim, 0);
 }

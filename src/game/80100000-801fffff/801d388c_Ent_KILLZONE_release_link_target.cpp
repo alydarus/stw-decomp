@@ -7,12 +7,12 @@
 // colour (element pointer: 7 REG; plain compare in either order: 1 REG).
 /* 801d4bd8..e0 writes the id, pitch and position through the channel pointer. The sound lookup requires a registered id (801d3b00..04). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Owner { char p0[0x5fe]; u8 muted; };
 struct Player { virtual void play(u32 id, void *pos, f32 pitch); };
 struct Channel;
 struct Voice {
-    Owner *owner;
+    Character *owner;
     u32 sound;
     Player *player;
     Channel *channel;
@@ -46,7 +46,7 @@ static inline void promote(Voice *v, u32 id, void *pos, f32 pitch, u8 base)
     if (prio > base) pitch = 0.25f * (f32)(prio - base) + 1.0f;
     if (v->player) {
         if (id) {
-            if (v->owner && id != v->last_sound) v->owner->muted = 0;
+            if (v->owner && id != v->last_sound) v->owner->failed_count = 0;
             v->player->play(id, pos, pitch);
         } else {
             v->player->play(0, pos, pitch);

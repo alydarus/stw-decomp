@@ -1,13 +1,13 @@
-/* 801c1d88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4PartFP5ModelissifiRC4Vec4RC5ColorUcUciiii */
+/* 801c1d88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4PartFP9CharacterissifiRC2V4RC5ColorUcUciiii */
 //CPP
 #include "match/ctx.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
-    Vec4(const Vec4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
-    Vec4 &operator=(const Vec4 &v) {
+    V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    V4 &operator=(const V4 &v) {
         x = v.x;
         y = v.y;
         z = v.z;
@@ -15,14 +15,12 @@ struct Vec4 {
         return *this;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Color { u8 r, g, b; };
-struct Model {
-    char p0[6];
-    u16 count;
-};
 /* everything that one drawn part needs */
 struct Part {
-    Model *model;
+    Character *model;
     int count;
     int x8;
     short xc;
@@ -30,7 +28,7 @@ struct Part {
     int x10;
     float size;
     int x18;
-    Vec4 place;
+    V4 place;
     Color color;
     u8 x2f;
     u8 x30;
@@ -38,14 +36,14 @@ struct Part {
     int x38;
     int x3c;
     int x40;
-    void SetModel(Model *model_) {
+    void SetModel(Character *model_) {
         model = model_;
-        if (model_) count = model_->count;
+        if (model_) count = model_->uid;
     }
-    Part(Model *model_, int a, short b, short c, int d, float size_, int e, const Vec4 &place_, const Color &color_, u8 f, u8 g,
+    Part(Character *model_, int a, short b, short c, int d, float size_, int e, const V4 &place_, const Color &color_, u8 f, u8 g,
          int h, int i, int j, int k);
 };
-Part::Part(Model *model_, int a, short b, short c, int d, float size_, int e, const Vec4 &place_, const Color &color_, u8 f, u8 g,
+Part::Part(Character *model_, int a, short b, short c, int d, float size_, int e, const V4 &place_, const Color &color_, u8 f, u8 g,
            int h, int i, int j, int k) 
     : model(0), x8(a), xc(b), xe(c), x10(d), size(size_), x18(e), place(place_), color(color_), x2f(f), x30(g), x34(h), x38(i),
       x3c(j), x40(k) {

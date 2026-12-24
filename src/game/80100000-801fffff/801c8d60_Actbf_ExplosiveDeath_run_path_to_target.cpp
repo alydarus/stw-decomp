@@ -124,3 +124,8 @@ extern "C" void Actbf_ExplosiveDeath_run_path_to_target(S *s) {
         set_yaw(e, wrap(d + cur));
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Stats, sizeof(Stats) == sizeof(Shared_BattleStats));
+SAME_LAYOUT(S, AT(S, base, Shared_ActivityData, flags));

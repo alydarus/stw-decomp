@@ -49,7 +49,8 @@ struct V4 {
     f32 len() const { return My_sqrtf(x * x + y * y + z * z); }
     V4 withLen(f32 l) const { V4 r; f32 s = l / len(); r.x = x * s; r.y = y * s; r.z = z * s; return r; }
 };
-struct R { char p[0x14]; V4 pos; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Q {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
     virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19();
@@ -59,7 +60,7 @@ struct Q {
 };
 struct Out { char p[0x10]; V4 vel; char p20[0x70 - 0x20]; int effect; };
 extern "C" {
-Out *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Q *, R *, int, int, f32);
+Out *ProjectileEmitter_LaunchAtEntity(void *, V4 *, Q *, Character *, int, int, f32);
 extern char sda_m6630;
 f32 Rng_float(void *);
 double cos(double);
@@ -69,7 +70,7 @@ int fn_8020f3f0(void *, int, Out *);
 }
 static inline f32 sinf(f32 a) { return cos(a); }
 static inline f32 cosf(f32 a) { return sin(a); }
-extern "C" void HomingFireballs_Launch(char *self, V4 *p, Q *q, R *r)
+extern "C" void HomingFireballs_Launch(char *self, V4 *p, Q *q, Character *r)
 {
     f32 w;
     Out *o = ProjectileEmitter_LaunchAtEntity(self + 0x10, p, q, r, 0, 0, 0.0f);
