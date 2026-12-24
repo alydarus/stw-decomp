@@ -84,3 +84,8 @@ extern "C" void PositionalModule_leave_target(PositionalModule *w)
     w->mgr->set_melee_flag(0, 0);
     w->think_timer = 0.0f;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(HealthView, AT(HealthView, entries, Shared_Health, melee) && AT(HealthView, count, Shared_Health, token_count));
+SAME_LAYOUT(Character, AT(Character, health, Shared_Character, health));
