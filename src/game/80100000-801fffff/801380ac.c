@@ -5,27 +5,18 @@
  * slot at +0x74 and returns the limited distance. GC 800a13dc reserves
  * that bit for slot 1. See 80137a28 and 801384cc for the group weight. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct {
-    char pad[8];
-    float distance;
-    char padc[4];
-    u16 taken;
-    char pad12[2];
-} Place;
-typedef struct { char pad[0x64]; Place place[8]; } Tactics;
-typedef struct { char pad[0x310]; Tactics tactics; } Body;
-typedef struct { char p0[0x44c]; u8 b0 : 1; u8 close : 1; u8 b2 : 1; } Character;
 typedef struct {
     char p0[0x2c];
     Character *owner;
     char p30[0x3c - 0x30];
-    Body *body;
+    Character *body;
     char p40[0x68 - 0x40];
     float weight;
 } TacticalModule;
-extern float Tactics_GetPlaceDistance(Tactics *, u8, u8, Character *);
+extern float Tactics_GetPlaceDistance(Health *, u8, u8, Character *);
 extern float fabsf_ptr(float *);
 static inline u8 step(u8 cur, u8 tgt) {
     u8 delta = (tgt - cur) & 7;
@@ -35,15 +26,15 @@ static inline u8 step(u8 cur, u8 tgt) {
 }
 u8 fn_801380ac(TacticalModule *o, u8 cur, u8 tgt, float rangeSq) {
     u8 i;
-    if (!o->owner->close || o->body->tactics.place[cur].distance <= 2.5f) return 1;
+    if (!o->owner->health.flags13c.b1 || o->body->health.groups[cur].distance <= 2.5f) return 1;
     i = cur;
     if (rangeSq < 16.0f) {
         while (i != tgt) {
             float r;
             i = step(i, tgt);
-            if (o->body->tactics.place[i].distance * o->body->tactics.place[i].distance <= rangeSq) return 0;
-            r = Tactics_GetPlaceDistance(&o->body->tactics, i, 1, o->owner);
-            if (o->body->tactics.place[i].taken & 1) {
+            if (o->body->health.groups[i].distance * o->body->health.groups[i].distance <= rangeSq) return 0;
+            r = Tactics_GetPlaceDistance(&o->body->health, i, 1, o->owner);
+            if (o->body->health.groups[i].taken & 1) {
                 float t = o->weight - r;
                 if (fabsf_ptr(&t) < 1.5f) return 0;
             }
@@ -53,7 +44,7 @@ u8 fn_801380ac(TacticalModule *o, u8 cur, u8 tgt, float rangeSq) {
 
 nextPlace:
     i = step(i, tgt);
-    if (o->body->tactics.place[i].distance * o->body->tactics.place[i].distance <= rangeSq)
+    if (o->body->health.groups[i].distance * o->body->health.groups[i].distance <= rangeSq)
         return 0;
 checkTarget:
     if (i != tgt) goto nextPlace;

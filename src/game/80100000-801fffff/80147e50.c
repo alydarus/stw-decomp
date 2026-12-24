@@ -1,5 +1,6 @@
 /* 80147e50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80147e50 */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned short u16;
 typedef struct {
     int x8;
@@ -37,8 +38,7 @@ typedef struct {
     int x88;
     char tail[0x10];
 } S;
-typedef struct { char p[6]; u16 h6; } Pl;
-extern Pl *sda_m7708;
+extern Character *sda_m7708;
 extern void fn_80146978(void *, S *);
 void fn_80147e50(void *a) {
     S s;
@@ -78,7 +78,7 @@ void fn_80147e50(void *a) {
     s.x64 = -1.0f;
     s.x68 = -1.0f;
     s.x60 = -1.0f;
-    s.x40 = sda_m7708->h6;
+    s.x40 = sda_m7708->uid;
     s.x48 = 1;
     fn_80146978(a, &s);
 }

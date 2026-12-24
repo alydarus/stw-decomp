@@ -7,44 +7,29 @@
  * GC 80142b04 and 80142b38 read +0x24c separately, as in 8012fac0. Xbox 0xb0a0f..0xb0a18 isolates the bit.
  * Xbox 0xb0a34 sets all three bits together. GC 801300fc..80130128 sets the same group. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 namespace {
 
-struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
 
-struct BattleStats {
-    char pad0[0x5d];
-    u8 counterstrike_hit_count;
-    u8 counterstrike_action;
+/* functions of this file on the shared BattleStats */
+struct BattleStatsFns : BattleStats {
     u8 get_counterstrike_hit_count() const { return counterstrike_hit_count; }
 };
 
-struct Health {
-    BattleStats *stats;
-    char pad4[0x30 - 4];
-    s8 muller_count_a;
-};
 
-struct Flags24c {
-    Bits f0;
-    Bits f1;
-    bool has_08() const { return f0.b08; }
+/* functions of this file on the shared ActivityData */
+struct Flags24c : ActivityData {
+    bool has_08() const { return flags.half.f4; }
     void set_48_10()
     {
-        f0.b40 = 1;
-        f0.b08 = 1;
-        f1.b10 = 1;
+        flags.half.f1 = 1;
+        flags.half.f4 = 1;
+        flags.half.f11 = 1;
     }
 };
 
-struct Character {
-    char pad0[0x24c];
-    Flags24c flags24c;
-    char pad24e[0x30c - 0x24e];
-    Bits f30c;
-    char pad30d[0x310 - 0x30d];
-    Health health;
-};
 
 struct Melee {
     char pad0[0x2c];
@@ -54,7 +39,7 @@ struct Melee {
     char pad48[0x4c - 0x48];
     f32 f4c;
     char pad50[0x64 - 0x50];
-    Bits f64;
+    Bits8 f64;
     char pad65[0x8c - 0x65];
     u8 byte8c;
 };
@@ -65,12 +50,12 @@ extern "C" void MeleeModule_choose_state(Melee *m);
 
 extern "C" int fn_80142ae0(Melee *m)
 {
-    if (m->owner->f30c.b80 && m->owner->flags24c.has_08()) {
-        const s8 limit = m->owner->health.stats->get_counterstrike_hit_count();
+    if (m->owner->state30c.b0 && ((const Flags24c &)m->owner->activity.data).has_08()) {
+        const s8 limit = ((const BattleStatsFns *)m->owner->health.stats)->get_counterstrike_hit_count();
         if (m->owner->health.muller_count_a > limit
             && m->owner->health.stats->counterstrike_action == 4) {
-            m->owner->flags24c.set_48_10();
-            m->f64.b04 = 1;
+            ((Flags24c &)m->owner->activity.data).set_48_10();
+            m->f64.b5 = 1;
             m->f4c = 0.0f;
             m->byte8c = 9;
             MeleeModule_choose_state(m);

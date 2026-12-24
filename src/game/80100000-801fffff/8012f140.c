@@ -6,22 +6,9 @@
  * 0x10 is set. See w6_types.h for battle_mode_b, Health.mode and block_skill.
  * GC 8012e348 saves the foe at +0x44. GC 8012e6ac sets +0x70 to the guard mode. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-typedef struct {
-    u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
-} Bits;
-
-typedef struct {
-    char p0[0x60];
-    s8 block_skill;
-} BattleStats;
-
-typedef struct {
-    char p0[0x310];
-    BattleStats *stats;
-    char p314[0x34c - 0x314];
-    int mode;
-} Character;
 
 typedef struct {
     char p0[0x2c];
@@ -36,7 +23,7 @@ typedef struct {
     f32 until, lastGuardTime;
     char p68[8];
     int mode;
-    Bits flags, flags2;
+    Bits8 flags, flags2;
 } BlockModule;
 
 extern float D_80360434[];
@@ -47,21 +34,21 @@ void fn_8012f140(BlockModule *block) {
     s8 skill;
     float now;
     block->foe = 0;
-    block->flags.a3 = 0;
+    block->flags.b3 = 0;
     block->until = -1.0f;
-    block->flags.a5 = 0;
-    block->flags.a0 = 0;
+    block->flags.b5 = 0;
+    block->flags.b0 = 0;
     block->lastGuardTime = -1.0f;
-    block->flags2.a1 = 0;
+    block->flags2.b1 = 0;
     block->elapsed = 0.0f;
     block->blockTimeLeft = 0.0f;
-    block->flags2.a2 = 0;
-    block->flags2.a0 = 0;
-    block->flags2.a3 = 0;
+    block->flags2.b2 = 0;
+    block->flags2.b0 = 0;
+    block->flags2.b3 = 0;
     block->mode = 11;
     block->lastGuardTime = -1.0f;
-    if (block->owner->mode == 5) skill = 5;
-    else skill = block->owner->stats->block_skill;
+    if (block->owner->health.mode == 5) skill = 5;
+    else skill = block->owner->health.stats->block_skill;
     if (skill >= 80) {
         now = D_80360434[0];
         block->next_time = 0.15f + (now + 0.25f * Rng_float(&sda_m6630));

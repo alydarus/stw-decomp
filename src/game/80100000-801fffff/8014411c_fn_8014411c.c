@@ -10,18 +10,17 @@
    - .sdata2 (checked by hand): 1e30f r2-0x5f30, 1.1f r2-0x5f08.
    800e9124 selects an attack record with stride 0x98 from the skeleton index at +0x61c. 801441bc loads the value at record+4. */
 #include "match/ctx.h"
-typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } F8;
-typedef struct { char p0[0x351]; u8 pending; } Feed;
+#include "include/shared/character.h"
 typedef struct { char p0[0xb0]; float time; char pb4[0xc8 - 0xb4]; u8 mode; } Target;
 typedef struct { u8 x0; u8 needed; char p2[2]; float time; char rest[0x98 - 8]; } Ev;
-typedef struct { char p[0x2c]; Feed *feed; Target *target; char p34[0x4c - 0x34]; float x4c; char p50[0x78 - 0x50]; u8 stage; F8 f79; u8 count; u8 x7b; int x7c; float x80; char p84[4]; float x88; char p8c[4]; int x90; } Combo;
-extern Ev *AttackTable_get(Feed *);
+typedef struct { char p[0x2c]; Character *feed; Target *target; char p34[0x4c - 0x34]; float x4c; char p50[0x78 - 0x50]; u8 stage; Bits8 f79; u8 count; u8 x7b; int x7c; float x80; char p84[4]; float x88; char p8c[4]; int x90; } Combo;
+extern Ev *AttackTable_get(Character *);
 extern int MeleeModule_walk_ascending(Combo *, Ev *);
 extern void flags_init(Combo *, int);
 extern int Choose__12AttackModuleFP7Attacks(Combo *, Ev *);
 extern int MeleeModule_validateLaunch(Combo *);
 int fn_8014411c(Combo *o) {
-    u8 left = o->feed->pending;
+    u8 left = o->feed->health.attack_selection_frames;
     if (o->stage < 3) {
         while (left != 0) {
             Ev *ev;

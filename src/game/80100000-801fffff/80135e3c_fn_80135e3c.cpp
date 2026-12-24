@@ -20,16 +20,6 @@
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
 
-struct Bits8 {
-    u8 m80 : 1;
-    u8 m40 : 1;
-    u8 m20 : 1;
-    u8 m10 : 1;
-    u8 m08 : 1;
-    u8 m04 : 1;
-    u8 m02 : 1;
-    u8 m01 : 1;
-};
 
 struct Rnd {
     u32 seed;
@@ -42,41 +32,22 @@ struct V4 {
     V4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
     V4 operator-(const V4 &from) const;
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 /* Xbox 0x1ad760: xyz difference returned by value */
 inline V4 V4::operator-(const V4 &from) const {
     return V4(x - from.x, y - from.y, z - from.z);
 }
 
-struct Activity_80135e3c {
-    Bits8 f0;
-    char pad1[7];
-    s32 type;
-    char padc[0x84 - 0xc];
-};
 
-struct Chr_80135e3c {
-    char pad0[6];
-    u16 uid;
-    char pad8[0x14 - 0x8];
-    V4 pos;
-    char pad24[0x50 - 0x24];
-    f32 yaw;
-    char pad54[0x24c - 0x54];
-    Activity_80135e3c activity;
-    char pad2d0[0x30c - 0x2d0];
-    Bits8 state30c;
-    char pad30d[0x5c0 - 0x30d];
-    Chr_80135e3c *handle_ptr;
-    u32 handle_uid;
-    char pad5c8[0x5d0 - 0x5c8];
-    Bits8 f5d0;
-    char pad5d1[0xea0 - 0x5d1];
-    void set_5c0(Chr_80135e3c *c) {
-        f5d0.m80 = 1;
-        handle_ptr = c;
+/* functions of this file on the shared Character */
+struct Chr_80135e3c : Character {
+    void set_5c0(Character *c) {
+        flags5d0.b0 = 1;
+        aim_target = c;
         if (c) {
-            handle_uid = c->uid;
+            aim_target_uid = c->uid;
         }
     }
 };
@@ -88,7 +59,7 @@ struct Navigator_80135e3c {
 
 struct O_80135e3c {
     char pad0[0x24];
-    Chr_80135e3c *owner;
+    Character *owner;
     char pad28[4];
     Navigator_80135e3c *navigator;
     char pad30[0x65 - 0x30];
@@ -105,17 +76,17 @@ extern "C" {
 double atan2(double y, double x);
 f32 fabsf_ptr(f32 *v);
 f32 Rng_float(Rnd *r);
-void Activities_StartSteerBase_v1(Activity_80135e3c *a, const V4 *pos, s32 n, f32 f);
-void Activities_StartCombatReady(Activity_80135e3c *a);
+void Activities_StartSteerBase_v1(ActivitySlot *a, const V4 *pos, s32 n, f32 f);
+void Activities_StartCombatReady(ActivitySlot *a);
 void Stop__10MoveModuleFv(O_80135e3c *o);
-void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other);
+void fn_80135e3c(O_80135e3c *o, Character *other);
 }
 
-void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other) {
+void fn_80135e3c(O_80135e3c *o, Character *other) {
     switch (o->state) {
     case 1:
-        if (other && other->state30c.m20) {
-            if (o->owner->activity.f0.m40) {
+        if (other && other->state30c.b2) {
+            if (o->owner->activity.data.flags.half.f1) {
                 V4 to = o->navigator->point - o->owner->pos;
                 f32 a = (f32)atan2(to.x, to.z);
                 f32 d = wrap(a - o->owner->yaw, 6.2831855f);
@@ -129,15 +100,15 @@ void fn_80135e3c(O_80135e3c *o, Chr_80135e3c *other) {
         o->state = 0;
     case 0:
         if (other) {
-            o->owner->set_5c0(other);
+            ((Chr_80135e3c *)o->owner)->set_5c0(other);
         }
         {
-            Activity_80135e3c *act = &o->owner->activity;
-            if (act->type != 0x1b || o->owner->state30c.m10) {
+            ActivitySlot *act = &o->owner->activity;
+            if (act->data.id != 0x1b || o->owner->state30c.b3) {
                 Activities_StartCombatReady(act);
             }
         }
-        o->f65.m10 = 1;
+        o->f65.b3 = 1;
         break;
     }
     Stop__10MoveModuleFv(o);

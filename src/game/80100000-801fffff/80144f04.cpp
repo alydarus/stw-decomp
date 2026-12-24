@@ -1,6 +1,7 @@
 /* 80144f04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80144f04 */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 
 // Scores how well attack k suits the squared distance to the target (x24). Inside the attack's range band the score is
@@ -13,15 +14,13 @@
 // (0x80144fc4, 0x80144fc8) but not the target's (f1 and f3 from 0x80144fa8 are reused); nothing shows a getter as such.
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct V3 { float x, y, z; };
-struct Target {
-    char p0[0x14];
-    V3 pos;
-    const V3 &Pos() const { return pos; }
+/* functions of this file on the shared Character */
+struct Target : Character {
+    const V3 &Pos() const { return (*(V3 *)&pos); }
 };
 struct Actor {
     char p0[0x24];
-    Target *target;
+    Character *target;
     char p28[4];
     void *x2c;
     char p30[0x14];
@@ -66,12 +65,12 @@ extern "C" float fn_80144f04(Actor *o, u8 k, Attacks *a) {
     } else {
         score = 2.0f;
     }
-    x -= o->target->Pos().x;
-    z -= o->target->Pos().z;
+    x -= ((const Target *)o->target)->Pos().x;
+    z -= ((const Target *)o->target)->Pos().z;
     distSq = x * x + z * z;
     if (!o->b5) {
         // the step ahead passes the target
-        if (DotXZ(o->Pos(), o->target->Pos(), x, z) < 0.0f) score = -10000.0f;
+        if (DotXZ(o->Pos(), ((const Target *)o->target)->Pos(), x, z) < 0.0f) score = -10000.0f;
     }
     if (distSq < rangeSq * hi) {
         if (distSq > rangeSq * lo) return score;

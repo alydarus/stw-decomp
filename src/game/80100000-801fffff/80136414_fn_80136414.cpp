@@ -10,25 +10,17 @@
 #include "match/ctx.h"
 
 namespace {
-struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
 struct V4 {
     f32 x, y, z, w;
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
-struct Foe {
-    char p0[0x234];
-    Bits f234;
-    char p235[0x23a - 0x235];
-    Bits f23a;
-    char p23b[0x564 - 0x23b];
-    void *grab;
-    char p568[4];
-    Bits f56c;
-    char p56d[0x5d1 - 0x56d];
-    Bits f5d1;
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+/* functions of this file on the shared Character */
+struct Foe : Character {
     u8 held() {
         u8 r = 0;
-        if (grab && !f56c.b20) r = 1;
+        if (((void *)ladder) && !flags56c.b2) r = 1;
         return r;
     }
 };
@@ -46,7 +38,7 @@ struct Chr {
 };
 extern "C" {
 void fn_80127174(void *cam);
-void Path_MoveTo(Mover *mover, const V4 *to, Foe *f);
+void Path_MoveTo(Mover *mover, const V4 *to, Character *f);
 }
 struct Follow {
     char p0[0x24];
@@ -55,32 +47,32 @@ struct Follow {
     void *cam;
     V4 aim;
     V4 goal;
-    Foe *foe;
+    Character *foe;
     char p54[0x65 - 0x54];
-    Bits f65;
-    Bits f66;
-    u8 ready_a() { return f66.b10 ? 1 : chr->mover.xab; }
-    u8 ready_b() { return f66.b10 ? 1 : chr->mover.x6c; }
+    Bits8 f65;
+    Bits8 f66;
+    u8 ready_a() { return f66.b3 ? 1 : chr->mover.xab; }
+    u8 ready_b() { return f66.b3 ? 1 : chr->mover.x6c; }
 };
 
 }
 
 extern "C" void fn_80136414(Follow *f, const V4 *aim, const V4 *goal, u8 on)
 {
-    Foe *e = f->foe;
-    if (e && !e->f23a.b10 && !(e->f234.b80 && !e->held() && !e->f5d1.b20)) {
+    Character *e = f->foe;
+    if (e && !e->flags23a.b3 && !(e->flags234.b0 && !((Foe *)e)->held() && !e->flags5d1.b2)) {
         if (f->ready_a() && f->ready_b()) {
             f32 dz = f->goal.z - goal->z;
             f32 dx = f->goal.x - goal->x;
             if (dx * dx + dz * dz > 4.0f) {
-                f->f66.b10 = 0;
-                f->f66.b20 = 0;
+                f->f66.b3 = 0;
+                f->f66.b2 = 0;
                 e = f->foe;
-                if (e && e->f23a.b10) {
-                    f->f66.b20 = 1;
+                if (e && e->flags23a.b3) {
+                    f->f66.b2 = 1;
                     fn_80127174(f->cam);
-                } else if (e && e->f234.b80 && !e->held() && !e->f5d1.b20) {
-                    f->f66.b10 = 1;
+                } else if (e && e->flags234.b0 && !((Foe *)e)->held() && !e->flags5d1.b2) {
+                    f->f66.b3 = 1;
                 } else if (e) {
                     Path_MoveTo(&f->chr->mover, goal, e);
                 }
@@ -91,6 +83,6 @@ extern "C" void fn_80136414(Follow *f, const V4 *aim, const V4 *goal, u8 on)
         }
     }
     f->aim = *aim;
-    f->f65.b04 = on;
-    f->f65.b10 = 0;
+    f->f65.b5 = on;
+    f->f65.b3 = 0;
 }

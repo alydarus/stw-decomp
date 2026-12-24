@@ -31,16 +31,8 @@ struct V4 {
         z = x0 * -si + z * co;
     }
 };
-struct Character {
-    char p0[0x14];
-    V4 pos;
-    char p24[0xa8 - 0x24];
-    f32 radius;
-    char pac[0x24c - 0xac];
-    char activity[0x80];
-    char p2cc[0x450 - 0x2cc];
-    char mover[4];
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Navigator { char p0[0x54]; V4 targetPos; };
 struct Brain {
     char p0[0x2c];
@@ -69,9 +61,9 @@ u8 fn_80139ef0(Brain *a, u8 flag, f32 lim)
         prev = cur;
         d.rot_y(ang);
         cur = a->navigator->targetPos + d;
-        if (Path_IsWalkBlocked(a->owner->mover, &prev, &cur, -2, 1, a->owner->radius)) return 0;
+        if (Path_IsWalkBlocked(&a->owner->path, &prev, &cur, -2, 1, a->owner->radius)) return 0;
     }
-    Activities_StartRollAround(a->owner->activity, a->target, flag, lim);
+    Activities_StartRollAround(&a->owner->activity, a->target, flag, lim);
     a->delay = a->maxDelay * Rng_float(&sda_m6630);
     return 1;
 }

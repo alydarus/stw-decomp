@@ -8,17 +8,8 @@
  * using the second argument as the direction flag. GC 80139e74 passes
  * the full comparison result in r4. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-} Bits;
-
-typedef struct {
-    char p0[0x24c];
-    char activity[0x80];
-    char p2cc[0x320 - 0x2cc];
-    f32 dist_sq;
-} Character;
 
 typedef struct {
     char p0[0x2c];
@@ -27,7 +18,7 @@ typedef struct {
     Character *target;
     char p40[0x8c - 0x40];
     f32 delay, maxDelay;
-    Bits flags94, flags95;
+    Bits8 flags94, flags95;
 } Brain;
 
 extern int sda_m6630;
@@ -38,12 +29,12 @@ extern float Rng_float(void *);
 void fn_80139e10(Brain *brain, u8 mode, int arg)
 {
     u8 option = arg;
-    if (brain->flags94.b40 && brain->owner->dist_sq < 16.0f && (mode == 1 || mode == 2)) {
+    if (brain->flags94.b1 && brain->owner->health.dist_sq < 16.0f && (mode == 1 || mode == 2)) {
         if (!fn_80139ef0(brain, mode == 1, 3.1415927f)) {
-            Activities_StartDodge(brain->owner->activity, mode, brain->target, brain->flags95.b40, option);
+            Activities_StartDodge(&brain->owner->activity, mode, brain->target, brain->flags95.b1, option);
         }
     } else {
-        Activities_StartDodge(brain->owner->activity, mode, brain->target, brain->flags95.b40, option);
+        Activities_StartDodge(&brain->owner->activity, mode, brain->target, brain->flags95.b1, option);
     }
     brain->delay = brain->maxDelay * Rng_float(&sda_m6630);
 }

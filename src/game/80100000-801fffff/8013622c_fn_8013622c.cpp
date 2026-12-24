@@ -127,3 +127,10 @@ extern "C" void fn_8013622c(Follow *f) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Mover, AT(Mover, f1, Shared_ActivitySlot, data.flags.byte.lo) && AT(Mover, anim, Shared_ActivitySlot, data.id) && AT(Mover, owner, Shared_ActivitySlot, character) &&
+    sizeof(Mover) == sizeof(Shared_ActivitySlot));
+SAME_LAYOUT(Chr, AT(Chr, skel, Shared_Character, anim.skeleton) && AT(Chr, mover, Shared_Character, activity) && AT(Chr, f352, Shared_Character, health.flags42));
+SAME_LAYOUT(CombatManager, AT(CombatManager, frame_time, Shared_CombatManager, frame_time) && AT(CombatManager, f128, Shared_CombatManager, flags128));

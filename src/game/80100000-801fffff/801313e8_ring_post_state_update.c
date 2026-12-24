@@ -3,11 +3,11 @@
  * the AI modules spec), +0x2c host (state30c of character_generated.h) */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
+#include "include/shared/character.h"
 extern char D_802FB158[];
 typedef struct Mgr { char p0[8]; struct Ring ring; char pe0[0x100 - 0xe0]; s32 class_id; } Mgr;
-typedef struct Host { char p0[0x30c]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; } Host;
 typedef struct Module {
-    char p0[0x28]; Mgr *manager; Host *host; char p30[0x38 - 0x30]; s16 priority; char p3a[0x48 - 0x3a]; f32 cooldown;
+    char p0[0x28]; Mgr *manager; Character *host; char p30[0x38 - 0x30]; s16 priority; char p3a[0x48 - 0x3a]; f32 cooldown;
     u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; u8 saved_hit_count; u8 state;
 } Module;
 void fn_801313e8(Module *p, u8 flag) {
@@ -28,7 +28,7 @@ void fn_801313e8(Module *p, u8 flag) {
     } else if (!p->a0) {
         p->priority = 0;
         p->state = 0;
-    } else if (p->host->a2) {
+    } else if (p->host->state30c.b2) {
         p->priority = 0x1f;
         p->state = 2;
     } else {

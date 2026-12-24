@@ -395,3 +395,14 @@ void fn_80143060(Attacker *a) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Stats, AT(Stats, mullered_block_count, Shared_BattleStats, mullered_block_count) && AT(Stats, block_skill, Shared_BattleStats, block_skill) && AT(Stats, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) &&
+    AT(Stats, dodge_skill, Shared_BattleStats, dodge_skill) && AFTER(Stats, p67, Shared_BattleStats, flags77) && AT(Stats, p78, Shared_BattleStats, flags78) &&
+    AT(Stats, flags_79, Shared_BattleStats, flags79) && AT(Stats, flags_7a, Shared_BattleStats, flags7a));
+SAME_LAYOUT(Fighter, AT(Fighter, type, Shared_Character, char_type) && AT(Fighter, skeleton, Shared_Character, anim.skeleton) && AT(Fighter, activity, Shared_Character, activity) &&
+    AT(Fighter, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Fighter, activityId, Shared_Character, activity.data.id) && AT(Fighter, stats, Shared_Character, health.stats) &&
+    AT(Fighter, x334, Shared_Character, health.x24) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
+    AT(Fighter, muller_count_c, Shared_Character, health.muller_count_c) && AT(Fighter, mode, Shared_Character, health.mode) && AT(Fighter, retaliate_level, Shared_Character, health.retaliate_level));
+SAME_LAYOUT(Squad, AT(Squad, xc0, Shared_Character, power));

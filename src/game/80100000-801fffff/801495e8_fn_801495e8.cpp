@@ -35,8 +35,10 @@ struct V3 {
     }
     f32 dot(const V3 &v) const { return x * v.x + y * v.y + z * v.z; }
 };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 
-struct Rig {
+struct Skeleton {
     u8 x0[4];
     int x4;
     u8 x8[0x624 - 8];
@@ -45,48 +47,37 @@ struct Rig {
     u8 x62a;
 };
 
-struct Model {
-    u8 x0[0x188];
-    Rig *skeleton;
-    Mtx44 *bone_matrices;
-    u8 x190[0x254 - 0x190];
-    int x254;
-};
 
 struct Holder {
     u8 x0[0x2dc];
     u8 x2dc[16];
-    Model *x2ec[8];
+    Character *x2ec[8];
 };
 
-struct Viewer {
-    u8 x0[0x14];
-    f32 x14, x18, x1c;
-};
 
 extern "C" {
-extern Viewer *sda_m7708;
+extern Character *sda_m7708;
 extern Mtx44 D_803a89d0;
 f32 fabsf_ptr(f32 *v);
 }
 
-static inline Mtx44 *pose_of(Model *o)
+static inline Mtx44 *pose_of(Character *o)
 {
     u8 k;
-    if (o->skeleton == 0)
+    if (o->anim.skeleton == 0)
         return &D_803a89d0;
-    k = o->skeleton->x62a;
-    if (k >= o->skeleton->x4)
-        k = o->skeleton->x624;
-    return &o->bone_matrices[k];
+    k = o->anim.skeleton->x62a;
+    if (k >= o->anim.skeleton->x4)
+        k = o->anim.skeleton->x624;
+    return &((Mtx44 *)o->anim.bone_matrices)[k];
 }
 
-static inline f32 facing(Model *o)
+static inline f32 facing(Character *o)
 {
     Mtx44 m;
     f32 t;
     m = *pose_of(o);
-    V3 d(sda_m7708->x14 - m.m[3], sda_m7708->x18 - m.m[7], sda_m7708->x1c - m.m[11]);
+    V3 d(sda_m7708->pos.x - m.m[3], sda_m7708->pos.y - m.m[7], sda_m7708->pos.z - m.m[11]);
     d.normalize();
     t = d.dot(V3(0.0f, 0.0f, 1.0f));
     return fabsf_ptr(&t);
@@ -99,7 +90,7 @@ extern "C" s8 fn_801495e8(Holder *h)
     f32 best = 0.0f;
     best_i = -1;
     for (i = 0; i <= 7; i++) {
-        if (h->x2dc[i] && h->x2ec[i]->x254 == 0x94) {
+        if (h->x2dc[i] && h->x2ec[i]->activity.data.id == 0x94) {
             f32 f = facing(h->x2ec[i]);
             if (f > best) {
                 best = f;

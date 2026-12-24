@@ -2,20 +2,16 @@
 /* combat module base fields as in include/match/combat_module.h: +0x28 control (the combat manager), +0x2c host character */
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
-#include "match/ctx.h"
-#include "match/ctx.h"
 #include "match/B/ringm.h"
-typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct { char p0[0x24c]; BF x24c; } P2;
+#include "include/shared/character.h"
 typedef struct { int x0; int x4; u8 a; u8 b; char pa[2]; int c; int d; } E;
 typedef struct { E e[10]; int xc8; char pcc[0xd5 - 0xcc]; u8 xd5; s8 xd6; } Q;
-typedef struct { char p0[8]; Q q; char pe0[0xfc - 0xe0]; P2 *xfc; char p100[0x11c - 0x100]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } A;
-typedef struct { char p0[0x30c]; BF x30c; } B;
-typedef struct { char p0[0x3c]; BF x3c; } C;
+typedef struct { char p0[8]; Q q; char pe0[0xfc - 0xe0]; Character *xfc; char p100[0x11c - 0x100]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } A;
+typedef struct { char p0[0x3c]; Bits8 x3c; } C;
 typedef struct {
     char p0[0x28];
     A *manager;
-    B *host;
+    Character *host;
     C *x30;
     char p34[8];
     unsigned int x3c;
@@ -25,8 +21,8 @@ typedef struct {
     float x4c;
     float x50;
     char p54[0x64 - 0x54];
-    BF x64;
-    BF x65;
+    Bits8 x64;
+    Bits8 x65;
     char p66[2];
     int x68;
 } S;
@@ -36,10 +32,10 @@ extern float sda2_m5f34;
 extern float sda2_m5f38;
 extern float sda2_m5f4c;
 
-static inline u8 ok(P2 *p)
+static inline u8 ok(Character *p)
 {
-    if (p->x24c.b2) return 1;
-    if (p->x24c.b1) return 1;
+    if (p->activity.data.flags.half.f2) return 1;
+    if (p->activity.data.flags.half.f1) return 1;
     return 0;
 }
 
@@ -70,13 +66,13 @@ static inline void pick(S *s)
         fn_80142738(s, 9);
         return;
     }
-    if (s->host->x30c.b0) {
-        P2 *p;
+    if (s->host->state30c.b0) {
+        Character *p;
         u8 t;
         p = s->manager->xfc;
         t = 1;
-        if (!p->x24c.b2) {
-            if (!p->x24c.b1) t = 0;
+        if (!p->activity.data.flags.half.f2) {
+            if (!p->activity.data.flags.half.f1) t = 0;
         }
         if (!t) {
             fn_80142738(s, 0xa);
@@ -132,7 +128,7 @@ static inline E *take(Q *q)
 
 void fn_80145720(S *s)
 {
-    if (!(s->host->x30c.b3)) pick(s);
+    if (!(s->host->state30c.b3)) pick(s);
     if (s->x4c <= 0.25f) {
         char *m;
         struct Ring *r_;

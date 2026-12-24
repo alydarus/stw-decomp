@@ -89,3 +89,8 @@ void MeleeModule_choose_state(Melee80143d3c *m) {
         fn_80142738(m, 3);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Body80143d3c, AT(Body80143d3c, x0, Shared_Character, vtbl) && AT(Body80143d3c, x24c, Shared_Character, activity));
+SAME_LAYOUT(Host80143d3c, AT(Host80143d3c, x0, Shared_Character, vtbl) && AT(Host80143d3c, x30c, Shared_Character, state30c));

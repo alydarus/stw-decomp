@@ -4,6 +4,7 @@
    0x40000 to the ring of the combat manager. The ring is that of match/B/ringm.h. */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
+#include "include/shared/character.h"
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fb158
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -13,21 +14,6 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-typedef struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Bits;
-typedef struct Character {
-    char p0[0x24c];
-    Bits activityFlags;
-    char p24d[0x30c - 0x24d];
-    Bits state30c;
-} Character;
-typedef struct CombatManager {
-    char p0[8];
-    struct Ring ring;
-    char pe0[0xfc - 0xe0];
-    Character *owner;
-    char p100[0x118 - 0x100];
-    f32 frame_time;
-} CombatManager;
 typedef struct Counter {
     char p0[0x28];
     CombatManager *manager;
@@ -50,14 +36,14 @@ static inline s8 Listen(struct Ring *ring, u32 types) {
 }
 static inline u8 Busy(const Character *c) {
     u8 busy = 1;
-    if (!c->activityFlags.b2) {
-        if (!c->activityFlags.b1) busy = 0;
+    if (!c->activity.data.flags.half.f2) {
+        if (!c->activity.data.flags.half.f1) busy = 0;
     }
     return busy;
 }
 
 void fn_801305b8(Counter *m) {
-    if (Listen(&m->manager->ring, 0xc)) {
+    if (Listen(&(*(struct Ring *)&m->manager->ring), 0xc)) {
         fn_8013081c(m);
     }
     switch (m->state) {
@@ -88,7 +74,7 @@ void fn_801305b8(Counter *m) {
             s32 k_;
 
             fn_801313e8(m, 1);
-            r_ = &m->manager->ring;
+            r_ = &(*(struct Ring *)&m->manager->ring);
             RING_POST_R(0x40000,
                         "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
             *(u8 *)&s->arg = 0;    /* one byte each, stb at 801307fc and 80130800 */

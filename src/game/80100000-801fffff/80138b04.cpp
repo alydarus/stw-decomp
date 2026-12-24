@@ -16,7 +16,6 @@ typedef float f32;
 extern "C" double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern float sda_m7e30;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;
@@ -60,20 +59,17 @@ struct V4 {
     float Length() const { return My_sqrtf(Dot()); }
     void Normalise() { float s = 1.0f / My_sqrtf(Dot()); x *= s; y *= s; z *= s; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Col { char c; };
 struct A { char p0[0x14]; V4 pos; char p24[0xa8 - 0x24]; float radius; char pac[0x450 - 0xac]; Col col; };
 struct G { char p0[0x450]; Col col; char p451[0x4fb - 0x451]; u8 has_goal; };
-struct P {
-    char p0[0x234]; F8 f234; char p235[0x23a - 0x235]; F8 f23a; char p23b[0x564 - 0x23b];
-    void *ladder; char p568[4]; F8 f56c; char p56d[0x5d1 - 0x56d]; F8 f5d1;
-};
 struct Mover {
-    u8 Busy() const { if (f66.a3) return 1; return owner->has_goal; }
-    char p0[0x24]; G *owner; char p28[4]; void *navigator; V4 goal_pos; V4 path_goal; P *target; char p54[0x65 - 0x54]; F8 f65; F8 f66;
+    u8 Busy() const { if (f66.b3) return 1; return owner->has_goal; }
+    char p0[0x24]; G *owner; char p28[4]; void *navigator; V4 goal_pos; V4 path_goal; Character *target; char p54[0x65 - 0x54]; Bits8 f65; Bits8 f66;
 };
-struct C { char p0[0x128]; F8 f128; };
-struct S { char p0[0x14]; V4 pos; char p24[0x310 - 0x24]; char health[4]; };
-struct O { char p0[0x28]; C *manager; A *host; char p30[4]; Mover *steering; char p38[4]; S *target; char p40[4]; V4 probe_start; char p54[0x7c - 0x54]; F8 f7c; };
+struct C { char p0[0x128]; Bits8 f128; };
+struct O { char p0[0x28]; C *manager; A *host; char p30[4]; Mover *steering; char p38[4]; Character *target; char p40[4]; V4 probe_start; char p54[0x7c - 0x54]; Bits8 f7c; };
 extern "C" u8 Path_ClipMove(Col *, V4 *, V4 *, V4 *);
 extern "C" void Path_MoveTo(Col *, V4 *, void *);
 extern "C" void fn_80127174(void *);
@@ -102,19 +98,19 @@ static inline u8 Sector(const V4 &d)
         return 0;
     }
 }
-static inline u8 HasT(P *t) { u8 r = 0; if (t->ladder && !t->f56c.a2) r = 1; return r; }
+static inline u8 HasT(Character *t) { u8 r = 0; if (((void *)t->ladder) && !t->flags56c.b2) r = 1; return r; }
 static inline void Retarget(Mover *x)
 {
     V4 *p = &x->path_goal;
-    P *g;
-    x->f66.a3 = 0;
-    x->f66.a2 = 0;
+    Character *g;
+    x->f66.b3 = 0;
+    x->f66.b2 = 0;
     g = x->target;
-    if (g && g->f23a.a3) {
-        x->f66.a2 = 1;
+    if (g && g->flags23a.b3) {
+        x->f66.b2 = 1;
         fn_80127174(x->navigator);
-    } else if (g && g->f234.a0 && !HasT(g) && !g->f5d1.a2) {
-        x->f66.a3 = 1;
+    } else if (g && g->flags234.b0 && !HasT(g) && !g->flags5d1.b2) {
+        x->f66.b3 = 1;
     } else if (g) {
         Path_MoveTo(&x->owner->col, p, g);
     }
@@ -130,18 +126,18 @@ extern "C" void fn_80138b04(O *o)
     {
         float l2 = (o->host->pos - o->steering->goal_pos).LenSq();
         if (l2 < 100.0f) {
-            if (o->f7c.a7 || l2 < 0.1f * 0.1f) {
+            if (o->f7c.b7 || l2 < 0.1f * 0.1f) {
                 tgt.x = o->target->pos.x;
                 tgt.y = o->target->pos.y;
                 tgt.z = o->target->pos.z;
                 tgt.w = o->target->pos.w;
-                o->f7c.a7 = 0;
+                o->f7c.b7 = 0;
             } else {
                 tgt.x = o->steering->goal_pos.x;
                 tgt.y = o->steering->goal_pos.y;
                 tgt.z = o->steering->goal_pos.z;
                 tgt.w = o->steering->goal_pos.w;
-                o->f7c.a7 = 1;
+                o->f7c.b7 = 1;
             }
         } else {
             V4 d;
@@ -158,8 +154,8 @@ extern "C" void fn_80138b04(O *o)
     if (!ok) return;
     {
         C *c = o->manager;
-        c->f128.a4 = 1;
-        c->f128.a3 = 0;
+        c->f128.b4 = 1;
+        c->f128.b3 = 0;
     }
     {
         u8 hit = Path_ClipMove(&o->host->col, &o->probe_start, &tgt, &res);
@@ -169,15 +165,15 @@ extern "C" void fn_80138b04(O *o)
         h = d.Length() - 1.25f * o->host->radius;
         if (hit == 1) {
             Mover *e;
-            o->f7c.a1 = 1;
+            o->f7c.b1 = 1;
             e = o->steering;
-            e->f65.a0 = 1;
-            e->f65.a1 = 1;
+            e->f65.b0 = 1;
+            e->f65.b1 = 1;
             if (!e->Busy()) Retarget(e);
-            BlockPlace__7TacticsFUcf(o->target->health, dir, h);
+            BlockPlace__7TacticsFUcf(&o->target->health, dir, h);
         } else {
-            OpenPlace__7TacticsFUcf(o->target->health, dir, h);
+            OpenPlace__7TacticsFUcf(&o->target->health, dir, h);
         }
     }
-    o->manager->f128.a4 = 0;
+    o->manager->f128.b4 = 0;
 }

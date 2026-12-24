@@ -5,26 +5,8 @@
  * and CombatManager in w6_types.h. GC 801341dc..801341fc reports a full
  * ring (802fb328 + 0x172) then writes through a null slot, as in 80133d48. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct {
-    struct Character *sender;
-    int arg;
-    u8 is_free;
-    u8 flag;
-    char pa[2];
-    int type;
-    int listeners;
-} MsgSlot;
-
-typedef struct {
-    MsgSlot slot[10];
-    u32 posted;
-    int pump_mask;
-    int pump_bit;
-    s8 cursor;
-    u8 live;
-    s8 write;
-} MsgRing;
 
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fb328
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -38,15 +20,6 @@ static const char *pixelFormatName[18] = {
 extern void Debug_Printf(const char *, ...);
 extern s32 fn_8007bb7c(void);
 
-typedef struct {
-    char p0[8];
-    MsgRing ring;
-} CombatManager;
-
-typedef struct Character {
-    char p0[0x352];
-    u8 : 4, b08 : 1;
-} Character;
 
 typedef struct {
     char pad[0x24];
@@ -121,7 +94,7 @@ void fn_80133f44(Module *module) {
          ev != 0; ev = Next(&module->manager->ring)) {
         switch (ev->type) {
         case 2:
-            module->target = ev->sender;
+            module->target = ev->arg.sender;
             if (module->target) {
                 Navigator *nav = module->navigator;
                 if (nav->target && nav->state != 8) {
@@ -131,7 +104,7 @@ void fn_80133f44(Module *module) {
                     int k;
                     ring = &nav->manager->ring;
 
-                    if (ring->posted & 0x800000) {
+                    if (ring->posted_types & 0x800000) {
                         for (k = 0; k < 10; k++) {
                             MsgSlot *old = &ring->slot[k];
                             if (!old->is_free && old->type == 0x800000) {
@@ -143,7 +116,7 @@ void fn_80133f44(Module *module) {
                             }
                         }
                     }
-                    ring->posted |= 0x800000;
+                    ring->posted_types |= 0x800000;
                     at = ring->write;
                     first = at;
                     do {
@@ -165,13 +138,13 @@ void fn_80133f44(Module *module) {
                     fn_8007bb7c();
                     slot = NULL;
                 found:
-                    slot->sender = nav->target;
-                    slot->arg = 2;
+                    slot->arg.sender = nav->target;
+                    slot->arg2.kind = 2;
                     slot->flag = 1;
                 }
                 nav->state = 8;
                 nav->handle_ptr = 0;
-                nav->owner->b08 = 1;
+                nav->owner->health.flags42.b4 = 1;
             }
         }
     }

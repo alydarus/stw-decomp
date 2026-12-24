@@ -14,32 +14,9 @@
  * BS_DODGE_IS_UNTARGETTABLE (battle_stats_bits.h). GC 8012a358 takes the
  * navigator at +0x30, which also supplies the target in 80130f50. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
-
-struct BattleStats { char pad0[0x79]; Bits flags79; };
-
-struct Activity {
-    Bits flags;
-    Bits flags2;
-    char pad2[0x254 - 0x24e];
-    int id;
-    char padc[0x80 - 0xc];
-    void *owner;
-};
-
-struct Character {
-    char pad0[0x24c];
-    Activity activity;
-    char pad2d0[0x30c - 0x2d0];
-    Bits state30c;
-    char pad30d[0x310 - 0x30d];
-    BattleStats *stats;
-    char pad314[0x343 - 0x314];
-    u8 hit_count;
-};
-
-struct CombatManager { char pad0[0xfc]; Character *owner; };
 
 struct Counter {
     char pad0[0x28];
@@ -61,32 +38,32 @@ extern int sda_m6630;
 u8 fn_8012a358(void *navigator);
 int Rng_int(int *seed, int range);
 f32 Rng_float(int *seed);
-void Activities_StartDodge(Activity *activity, int choice, int arg3, int arg4, int arg5);
+void Activities_StartDodge(ActivitySlot *activity, int choice, int arg3, int arg4, int arg5);
 }
 
 static inline u8 test_24c_60(Character *f) {
     u8 busy = 1;
-    if (!f->activity.flags.b20) {
-        if (!f->activity.flags.b40)
+    if (!f->activity.data.flags.half.f2) {
+        if (!f->activity.data.flags.half.f1)
             busy = 0;
     }
     return busy;
 }
 
-static inline int test_24c_08(const Character *f) { return f->activity.flags.b08; }
+static inline int test_24c_08(const Character *f) { return f->activity.data.flags.half.f4; }
 
 extern "C" void fn_8013165c(Counter *b) {
     if (!test_24c_60(b->manager->owner)) {
-        if (b->until >= D_80360434[0] || b->owner->activity.id == 5 || b->owner->state30c.b04) {
+        if (b->until >= D_80360434[0] || b->owner->activity.data.id == 5 || b->owner->state30c.b5) {
             Character *me = b->owner;
             if (test_24c_08(me)) {
-                if (me->state30c.b40) {
+                if (me->state30c.b1) {
                     if (!fn_8012a358(b->navigator))
                         return;
                 } else {
-                    me->activity.flags.b40 = 1;
-                    me->activity.flags.b08 = 1;
-                    me->activity.flags2.b10 = 1;
+                    me->activity.data.flags.half.f1 = 1;
+                    me->activity.data.flags.half.f4 = 1;
+                    me->activity.data.flags.half.f11 = 1;
                 }
             } else {
                 return;
@@ -97,7 +74,7 @@ extern "C" void fn_8013165c(Counter *b) {
         return;
     if (!test_24c_60(b->manager->owner))
         return;
-    b->owner->hit_count = 0;
+    b->owner->health.hit_count = 0;
     s8 roll = Rng_int(&sda_m6630, 100);
     int choice;
     if (roll < 20)
@@ -106,7 +83,7 @@ extern "C" void fn_8013165c(Counter *b) {
         choice = 1;
     else
         choice = 2;
-    Activities_StartDodge(&b->owner->activity, (u8)choice, b->target, (u8)(b->owner->stats->flags79.b80 != 0), 1);
+    Activities_StartDodge(&b->owner->activity, (u8)choice, b->target, (u8)(b->owner->health.stats->flags79.b0 != 0), 1);
     b->cooldown = Rng_float(&sda_m6630);
     b->kind = 2;
 }

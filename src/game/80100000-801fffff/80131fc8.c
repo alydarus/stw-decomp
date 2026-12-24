@@ -1,16 +1,15 @@
 /* 80131fc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80131fc8; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 extern int sda13_m6630;
 extern float Rng_float(int *);
-typedef struct { char p[0x10]; float f10; } BB;
-typedef struct { char p[0xbc]; BB *progress; char pc0[4]; int char_type; } E;
-typedef struct { char p[0x5f]; u8 b5f; } P310;
-typedef struct { char p[0x310]; P310 *stats; } O;
+typedef struct PlayerProgress { char p[0x10]; float f10; } PlayerProgress;
 typedef struct {
-    char p0[0x2c]; O *host;
+    char p0[0x2c]; Character *host;
     char p30[0x38 - 0x30]; short priority;
-    char p3a[0x3c - 0x3a]; E *target;
+    char p3a[0x3c - 0x3a]; Character *target;
     char p40[0x44 - 0x40]; void *beaten_target;
     char p48[0x4c - 0x48]; int state;
     float timer; short taunt_activity;
@@ -24,7 +23,7 @@ static inline void SetState(T *t, int s) {{ __typeof__(t->target) vc16;
     t->state = s;
     switch (s) {
     case 1: {
-        int b = t->host->stats->b5f;
+        int b = t->host->health.stats->taunt_interval;
         { float r = Rng_float(&sda13_m6630); t->timer = r * (float)(b >> 1) + (float)((u8)b >> 1); }
     }
     case 0:

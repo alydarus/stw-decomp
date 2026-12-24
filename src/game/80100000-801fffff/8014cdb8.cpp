@@ -380,3 +380,9 @@ void fn_8014cdb8(Guide *guide) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Figure, AT(Figure, skeleton, Shared_Character, anim.skeleton) && AT(Figure, joint, Shared_Character, anim.bone_matrices));
+SAME_LAYOUT(Actor, AT(Actor, type, Shared_Character, char_type) && AT(Actor, trail, Shared_Character, anim.xd8) && AT(Actor, x239, Shared_Character, flags239) &&
+    AT(Actor, activity, Shared_Character, activity) && AT(Actor, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Actor, activityId, Shared_Character, activity.data.id));

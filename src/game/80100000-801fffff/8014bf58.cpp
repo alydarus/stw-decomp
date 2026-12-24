@@ -49,23 +49,24 @@ struct V4 {
     f32 Mag2() const { return x * x + y * y + z * z; }
     f32 Mag() const { return Sqrt(Mag2()); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct T { char p[0x14c]; V4 x14c[1]; V4 Pos(int i) const { return x14c[i]; } };
-struct E { char p[0x14]; V4 x14; char p24[0x254 - 0x24]; int x254; };
 extern "C" f32 sda_m7e18;
 extern "C" f32 fabsf_ptr(f32 *);
-extern "C" void fn_8014bf58(T *t, u8 idx, E *e, V4 *out, V4 *p, f32 r, f32 lim) {
-    V4 v = *p - e->x14;
+extern "C" void fn_8014bf58(T *t, u8 idx, Character *e, V4 *out, V4 *p, f32 r, f32 lim) {
+    V4 v = *p - e->pos;
     f32 cy = t->Pos(idx).y;
     f32 k = 2.0f;
     if (v.Mag2XZ() > r * r) {
         V4 n(v.x, 0.0f, v.z);
         f32 len = n.Mag();
-        if (e->x254 != 0x97 && e->x254 != 0x94 && e->x254 != 0x9e && len >= lim) k *= 2.0f;
+        if (e->activity.data.id != 0x97 && e->activity.data.id != 0x94 && e->activity.data.id != 0x9e && len >= lim) k *= 2.0f;
         n = n * (len - r) / len;
         if (len > lim - 5.0f) n *= sda_m7e18;
         *out += n;
     }
-    f32 dy = cy - e->x14.y;
+    f32 dy = cy - e->pos.y;
     if (fabsf_ptr(&dy) > 2.0f) {
         if (dy < 0.0f) dy += 2.0f;
         else dy -= 2.0f;

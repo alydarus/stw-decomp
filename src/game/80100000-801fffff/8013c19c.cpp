@@ -133,3 +133,9 @@ extern "C" void fn_8013c19c(T *t) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(A, AT(A, pos_x, Shared_Character, pos.x) && AT(A, pos_y, Shared_Character, pos.y) && AT(A, pos_z, Shared_Character, pos.z) &&
+    AT(A, yaw, Shared_Character, yaw) && AT(A, flags233, Shared_Character, flags233) && AT(A, flags24c, Shared_Character, activity) &&
+    AT(A, flags24d, Shared_Character, activity.data.flags.byte.lo) && AT(A, retaliate_level, Shared_Character, health.retaliate_level));

@@ -220,3 +220,7 @@ extern "C" void FUN_8014b7c8(T_8014b0d8 *o, S_chr_8014b0d8 *a, S_chr_8014b0d8 *b
         *out += off;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(S_chr_8014b0d8, sizeof(S_chr_8014b0d8) == sizeof(Shared_Character));

@@ -9,6 +9,7 @@
  * GC 80134cc4 calls FUN_8008ad54 at 8008ad54.
  */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 extern "C" {
 
@@ -101,59 +102,39 @@ static inline Ev *evq_next(EvQ *q) {
 }
 
 /* flag byte, first field = bit 0x80 */
-typedef struct {
-    u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1;
-    u8 b3 : 1, b2 : 1, b1 : 1, b0 : 1;
-} F8;
 
 /* block at +0x450 of the object at o->x24 (PathSlots_Release reads +0x94, FUN_8008ad54 +0x76 and +0x8c) */
-typedef struct {
-    char p0[0x76];
-    F8 flags76;
-    F8 flags77;
-    char p78[0x8c - 0x78];
-    void *owner;
-    int target;
-    s8 x94;
-    char p95[0xaa - 0x95];
-    u8 xaa;
-    u8 has_goal;
-} A80134b18;
 
-typedef struct {
-    char p0[0x450];
-    A80134b18 path;
-} C80134b18;
 
 typedef struct {
     char p0[0x1c];
     int module_index;
     char p20[4];
-    C80134b18 *owner;
+    Character *owner;
     EvH *manager;
     char p2c[0x50 - 0x2c];
     void *target;
     char p54[0x60 - 0x54];
     int direction;
     char p64[2];
-    F8 flags66;
+    Bits8 flags66;
 } O80134b18;
 
 extern s8 D_8038f4f4[];
-extern void PathSlots_Release(s8 *, A80134b18 *);
-extern void SetActive__4PathFb(A80134b18 *, u8);
+extern void PathSlots_Release(s8 *, PathBody *);
+extern void SetActive__4PathFb(PathBody *, u8);
 
-static inline void c_clear(C80134b18 *c) {
+static inline void c_clear(Character *c) {
     PathSlots_Release(D_8038f4f4, &c->path);
     c->path.has_goal = 0;
     c->path.xaa = 0;
     SetActive__4PathFb(&c->path, 0);
-    c->path.flags76.b4 = 0;
-    c->path.flags76.b1 = 0;
-    c->path.flags76.b2 = 1;
-    c->path.flags77.b7 = 0;
-    c->path.flags76.b0 = 1;
-    c->path.flags77.b6 = 0;
+    c->path.flags76.b3 = 0;
+    c->path.flags76.b6 = 0;
+    c->path.flags76.b5 = 1;
+    c->path.flags77.b0 = 0;
+    c->path.flags76.b7 = 1;
+    c->path.flags77.b1 = 0;
     c->path.target = 0;
 }
 
@@ -165,7 +146,7 @@ void fn_80134b18(O80134b18 *o) {
         case 2:
             if (o->target != e->payload.p) {
                 o->target = e->payload.p;
-                o->flags66.b5 = 0;
+                o->flags66.b2 = 0;
                 c_clear(o->owner);
                 o->direction = 0;
             }

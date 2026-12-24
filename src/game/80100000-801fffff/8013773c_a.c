@@ -5,11 +5,8 @@
  * reads the owner slot at +0x445 (assigned by 800a13dc). The navigator
  * at +0x30 and owner at +0x2c are also used by 801374a0. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct {
-    char p0[0x445];
-    u8 slot;
-} Character;
 
 typedef struct {
     char p0[0xc5];
@@ -46,6 +43,6 @@ void fn_8013773c(TacticalModule *module)
     step = module->weight;
     if (step > module->maxWeight) step = module->maxWeight;
     if (step <= 0.1f) step = 1.5f;
-    module->owner->slot = 1;
+    module->owner->health.slot = 1;
     fn_801377d8(module, step);
 }

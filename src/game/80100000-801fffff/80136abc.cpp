@@ -38,17 +38,18 @@ static inline float Sqrt(float x) {
         return x;
     }
 }
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
     float Length() const { return Sqrt(x * x + y * y + z * z); }
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
     /* the way from one place to another */
-    void SetStep(const Vec4 &to, const Vec4 &from) { Set(to.x - from.x, to.y - from.y, to.z - from.z); }
+    void SetStep(const V4 &to, const V4 &from) { Set(to.x - from.x, to.y - from.y, to.z - from.z); }
 };
-struct Target;
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct Character;
 struct Message {
-    union { Target *target; int i; float f; } what;
+    union { Character *target; int i; float f; } what;
     union { int i; u8 flag; } more;
     u8 used;
     u8 ready;
@@ -109,30 +110,18 @@ struct Queue {
     }
 };
 struct Mailbox { char p0[8]; Queue queue; char pe0[0x11c - 0xe0]; int melee_flag; };
-struct Fighter {
-    char p0[0x14];
-    Vec4 position;
-    char p24[0xa8 - 0x24];
-    float radius;
-    char pac[0x23c - 0xac];
-    float x23c;
-    char p240[0x444 - 0x240];
-    u8 group;
-    u8 slot;
-};
-struct Place { char p0[0x54]; Vec4 position; char p64[0xc7 - 0x64]; u8 octantDistance; };
-struct Moves { char p0[0x65]; Bits flags65; };
-struct Target { char p0[0x310]; char health[0x348 - 0x310]; int attack_state; };
+struct Place { char p0[0x54]; V4 position; char p64[0xc7 - 0x64]; u8 octantDistance; };
+struct Moves { char p0[0x65]; Bits8 flags65; };
 struct Brain {
     char p0[0x1c];
     int reader;
     char p20[0x28 - 0x20];
     Mailbox *mailbox;
-    Fighter *fighter;
+    Character *fighter;
     Place *place;
     Moves *moves;
     u16 state;
-    Target *target;
+    Character *target;
     char p40[0x64 - 0x40];
     int surrounding_countdown;
     float group_dist;
@@ -140,7 +129,7 @@ struct Brain {
     float max_dist;
     float move_timer;
     int mode;
-    Bits flags7c;
+    Bits8 flags7c;
     u8 wanted_group;
     char p7e[2];
     u8 flank_type;
@@ -198,7 +187,7 @@ void fn_80136abc(Brain *b) {
                 b->target = m->what.target;
                 if (m->what.target != 0) {
                     b->state = 3;
-                    b->wanted_group = b->fighter->group;
+                    b->wanted_group = b->fighter->health.group;
                     b->surrounding_countdown = 0;
                     b->flags7c.b2 = 1;
                     b->flags7c.b3 = 1;
@@ -231,7 +220,7 @@ void fn_80136abc(Brain *b) {
             break;
         case 0x20:
             b->flags7c.b4 = m->more.flag;
-            if (b->fighter->slot == 1 && b->target) {
+            if (b->fighter->health.slot == 1 && b->target) {
                 float f = m->what.f;
                 b->group_dist = f;
                 fn_80138334(b, b->wanted_group, f);
@@ -240,7 +229,7 @@ void fn_80136abc(Brain *b) {
             }
             break;
         case 8:
-            if (m->more.i <= 2 && b->fighter->slot == 1 && b->target && b->target->attack_state == 1 && b->place->octantDistance <= 2) {
+            if (m->more.i <= 2 && b->fighter->health.slot == 1 && b->target && b->target->health.attack_state == 1 && b->place->octantDistance <= 2) {
                 b->group_dist = 5.0f;
                 fn_80138334(b, b->wanted_group, b->group_dist);
                 b->move_timer = -1.0f;
@@ -252,10 +241,10 @@ void fn_80136abc(Brain *b) {
                 b->fighter->x23c = -6.0f;
                 b->flags7c.b1 = 1;
                 b->move_timer = -1.0f;
-                Vec4 away;
-                away.SetStep(b->fighter->position, b->place->position);
+                V4 away;
+                away.SetStep(b->fighter->pos, b->place->position);
                 float distance = away.Length() - 1.25f * b->fighter->radius;
-                BlockPlace__7TacticsFUcf(b->target->health, EighthOf(away.x, away.z), distance);
+                BlockPlace__7TacticsFUcf(&b->target->health, EighthOf(away.x, away.z), distance);
                 b->flags7c.b1 = 1;
             }
             fn_80137688(b);

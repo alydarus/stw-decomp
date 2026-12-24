@@ -7,20 +7,19 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-struct V4 { float x, y, z, w; };
-typedef struct { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x320 - 0x20]; float dist_sq; } A;
 typedef struct { char p0[0x54]; float target_pos_x, target_pos_y, target_pos_z; } B;
 typedef struct { char p0[0x450]; } K;
 typedef struct { char p0[0x24]; K *owner; char p28[0x66 - 0x28]; u8 b80 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; } X;
-typedef struct { char p0[0x30c]; u8 b80 : 1; } Y;
 struct V4;
 struct V3 { float x, y, z; V3() {} V3(float ax, float ay, float az) { x = ax; y = ay; z = az; } };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 struct W { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *get(); };
 extern "C" u8 fn_80066434(W *);
 /* AI state ids stored in O::xa8 (switch in setstate covers 0..9). */
 enum AiState { AIS_NONE = -1, AIS_0, AIS_1, AIS_2, AIS_3, AIS_4, AIS_5, AIS_6, AIS_7, AIS_8, AIS_9 };
 typedef struct O {
-    char p0[0x2c]; A *host; B *navigator; X *steering; char p38[4]; Y *target; char p40[0x94 - 0x40];
+    char p0[0x2c]; Character *host; B *navigator; X *steering; char p38[4]; Character *target; char p40[0x94 - 0x40];
     u8 b80 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 b08 : 1; u8 b04 : 1; char p95[3];
     float goal_pos_x, goal_pos_y, goal_pos_z, goal_pos_w; u32 state; char pac[4]; W *goal; char pb4[8]; short state_priority; u8 c80 : 1;
     void setstate(AiState s) {
@@ -64,8 +63,8 @@ typedef struct O {
 } O;
 extern "C" {
 extern f32 D_804782E0[16];
-extern u8 attacker_in_front_of(Y *, void *, float);
-extern u8 Character_IsFacingPoint(A *, float *, float);
+extern u8 attacker_in_front_of(Character *, void *, float);
+extern u8 Character_IsFacingPoint(Character *, float *, float);
 extern void Path_Update(void *, float *, float);
 extern u8 fn_80066434(W *);
 extern float fabsf_ptr(float *);
@@ -143,11 +142,11 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-static inline float yaw(B *b, A *a) { return (float)atan2(a->pos_x - b->target_pos_x, a->pos_z - b->target_pos_z); }
+static inline float yaw(B *b, Character *a) { return (float)atan2(a->pos.x - b->target_pos_x, a->pos.z - b->target_pos_z); }
 extern "C" u8 fn_8013da44(O *o) {
     float diff;
     if (!o->b10 && !o->b04) return 0;
-    if (o->host->dist_sq > 36.0f) return 0;
+    if (o->host->health.dist_sq > 36.0f) return 0;
     if (!attacker_in_front_of(o->target, o->host, 0.85f)) return 0;
     {
         X *t = o->steering;
@@ -163,10 +162,10 @@ extern "C" u8 fn_8013da44(O *o) {
         }
     }
     {
-        A *a = o->host;
+        Character *a = o->host;
         B *b = o->navigator;
         V3 e2(o->goal_pos_x - b->target_pos_x, o->goal_pos_y - b->target_pos_y, o->goal_pos_z - b->target_pos_z);
-        V3 e1(o->goal_pos_x - a->pos_x, o->goal_pos_y - a->pos_y, o->goal_pos_z - a->pos_z);
+        V3 e1(o->goal_pos_x - a->pos.x, o->goal_pos_y - a->pos.y, o->goal_pos_z - a->pos.z);
         float l1 = e1.x * e1.x + e1.y * e1.y + e1.z * e1.z;
         Sq(&l1);
         diff = l1 - My_sqrtf(e2.x * e2.x + e2.y * e2.y + e2.z * e2.z);
@@ -174,13 +173,13 @@ extern "C" u8 fn_8013da44(O *o) {
     if (Character_IsFacingPoint(o->host, &o->goal_pos_x, 0.9f) && diff > -1.0f) return 0;
     {
         B *b = o->navigator;
-        A *a = o->host;
+        Character *a = o->host;
         V3 d2(o->goal_pos_x - b->target_pos_x, o->goal_pos_y - b->target_pos_y, o->goal_pos_z - b->target_pos_z);
-        V3 d1(o->goal_pos_x - a->pos_x, o->goal_pos_y - a->pos_y, o->goal_pos_z - a->pos_z);
+        V3 d1(o->goal_pos_x - a->pos.x, o->goal_pos_y - a->pos.y, o->goal_pos_z - a->pos.z);
         float a0;
         float a2;
         float d;
-        if (!o->target->b80 && diff < -4.0f) {
+        if (!o->target->state30c.b0 && diff < -4.0f) {
             o->setstate(AIS_9);
             return 0;
         }
@@ -188,7 +187,7 @@ extern "C" u8 fn_8013da44(O *o) {
         d = wrap((float)atan2(d2.x, d2.z) - a0, 6.2831855f);
         a2 = (float)atan2(d1.x, d1.z);
         if (fabsf_ptr(&d) < 1.88495576f) return fn_8013e23c(o, wrap(3.1415927f + a2, 6.2831855f));
-        if (o->host->dist_sq > 9.0f) return 0;
+        if (o->host->health.dist_sq > 9.0f) return 0;
         if (o->b40) {
             if (!fn_8013e3b4(o, d > 0.0f, fabsf_ptr(&d))) {
                 o->setstate(AIS_9);

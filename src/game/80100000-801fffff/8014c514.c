@@ -1,12 +1,10 @@
 /* 8014c514 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8014c514 */
 #include "match/ctx.h"
-#include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0xc4]; int xc4; char pc8[0x254 - 0xc8]; int x254; } C;
-typedef struct { char p[0x18]; int x18; char p1c[0x5c - 0x1c]; C *x5c; char p60[4]; u8 x64; } B;
-typedef struct { char p[0xc4]; int xc4; char pc8[0x233 - 0xc8]; struct F8 f233; char p234[0x53c - 0x234]; B *x53c; } A;
+typedef struct Order { char p[0x18]; int x18; char p1c[0x5c - 0x1c]; C *x5c; char p60[4]; u8 x64; } Order;
 typedef struct { char p[0x213]; u8 x213; char p214[0x2ec - 0x214]; C *x2ec[8]; void *x30c[8]; } Q;
 typedef struct { char p[0x58]; int x58; u8 x5c; } O;
 typedef struct { void *p; } WP;
@@ -29,25 +27,25 @@ static inline s8 find(Q *q, C *c) {
     }
     return 0;
 }
-static inline u8 ok(A *a) {
+static inline u8 ok(Character *a) {
     if (a == 0) return 0;
-    if (a->f233.a1) return 0;
+    if (a->flags233.b1) return 0;
     return 1;
 }
-void fn_8014c514(O *o, A *a) {
+void fn_8014c514(O *o, Character *a) {
     Q *q;
     u8 r;
-    B *b;
+    Order *b;
     C *c;
     if (!Entity_is_enabled(o)) return;
     if (a == 0) return;
     if (o->x5c >= 5) return;
     if (a == 0) return;
-    if (a->f233.a1) return;
+    if (a->flags233.b1) return;
     q = fn_80155e18();
-    if (a->xc4 != 0x3f && a->xc4 != 0x48) r = 0;
+    if (a->char_type != 0x3f && a->char_type != 0x48) r = 0;
     else {
-        b = a->x53c;
+        b = a->order_cur;
         if (b->x18 != 0x23) r = 0;
         else {
             c = b->x5c;{ __typeof__(c->xc4) vc19 = c->xc4; 

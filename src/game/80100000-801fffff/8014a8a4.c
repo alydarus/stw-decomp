@@ -4,16 +4,13 @@
    reached at +0x2dc and switches on Guide.state (+0x58).
    8014a258 indexes part at +0x2ec. character_generated.h gives char_type at +0xc4. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct Guide {
     char p0[0x58];
     int state;
 } Guide;
 
-typedef struct Character {
-    char p0[0xc4];
-    int char_type;
-} Character;
 
 typedef struct HydraHeads {
     char p0[0x20e];

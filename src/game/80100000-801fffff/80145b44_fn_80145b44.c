@@ -5,22 +5,21 @@
    Evidence (grey): li 1 before the two bit tests = the inline reads the target's activity byte through a local
    pointer into a u8 flag. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct Ch { char p0[0x24c]; B8 activity; char p24d[0x30c - 0x24d]; B8 f30c; } Ch;
 typedef struct Brain {
     char p0[0xfc];
-    Ch *target;
+    Character *target;
     char p100[0x11c - 0x100];
     int stance;
     char p120[0x12c - 0x120];
     int order;
 } Brain;
-typedef struct Squad { char p0[0x3c]; B8 f3c; } Squad;
+typedef struct Squad { char p0[0x3c]; Bits8 f3c; } Squad;
 typedef struct Ai {
     char p0[0x28];
     Brain *brain;
-    Ch *owner;
+    Character *owner;
     Squad *squad;
     char p34[0x3c - 0x34];
     void *goal;
@@ -29,8 +28,8 @@ typedef struct Ai {
     char p48[0x50 - 0x48];
     f32 timer;
     char p54[0x64 - 0x54];
-    B8 f64;
-    B8 f65;
+    Bits8 f64;
+    Bits8 f65;
     char p66[2];
     int next_state;
 } Ai;
@@ -60,9 +59,9 @@ static inline void choose(Ai *ai)
         } else if (ai->squad->f3c.b0) {
             fn_80142738(ai, 9);
         } else {
-            if (ai->owner->f30c.b0) {
+            if (ai->owner->state30c.b0) {
                 u8 ok = 1;
-                B8 *act = &ai->brain->target->activity;
+                Bits8 *act = &ai->brain->target->activity.data.flags.byte.hi;
                 if (!act->b2 && !act->b1) ok = 0;
                 if (!ok) {
                     fn_80142738(ai, 10);
@@ -77,9 +76,9 @@ static inline void choose(Ai *ai)
 
 void fn_80145b44(Ai *ai)
 {
-    if (!ai->owner->f30c.b3) choose(ai);
+    if (!ai->owner->state30c.b3) choose(ai);
     if (ai->timer <= 0.0f) choose(ai);
-    else if (ai->owner->f30c.b1) {
+    else if (ai->owner->state30c.b1) {
         ai->next_state = 3;
         fn_80142738(ai, 9);
     }

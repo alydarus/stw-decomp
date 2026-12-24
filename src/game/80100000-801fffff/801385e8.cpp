@@ -8,22 +8,23 @@
 typedef unsigned char u8;
 typedef signed char s8;
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 static inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
 typedef struct { char a[8]; float f; char b[8]; } E;
 typedef struct { char p[0x64]; union { E e[8]; float t[8][5]; }; char p104[0x118 - 0x104]; u8 b118; } S;
 typedef struct { char p[0x310]; S s; } T;
-typedef struct { char p[0x71]; u8 preferred_pos_ref; } Y;
-typedef struct { char p[0x310]; Y *stats; char p314[0x445 - 0x314]; u8 slot; } C;
 typedef struct { char p[0x11c]; int melee_flag; } W;
 typedef struct { char p[0x54]; V3 target_pos; char p60[0xc5 - 0x60]; u8 directionOctant; } X;
 typedef struct { char p[0x60]; int direction; char p64[4]; float step_length; char p6c[4]; float radius; } D;
 typedef struct { u8 a : 1, st : 7; } F8;
 typedef struct {
-    char p[0x28]; W *manager; C *host; X *navigator; D *steering; char p38[4]; T *target; char p40[0x54 - 0x40]; V3 goal_offset; char p60[4]; int surrounding_countdown;
+    char p[0x28]; W *manager; Character *host; X *navigator; D *steering; char p38[4]; T *target; char p40[0x54 - 0x40]; V3 goal_offset; char p60[4]; int surrounding_countdown;
     char p68[8]; float max_dist; char p74[0x7d - 0x74]; u8 wanted_group; u8 next_group; u8 ring_slot; F8 f80;
 } O;
 extern "C" {
-float Tactics_GetPlaceDistance(S *, u8, u8, C *);
+float Tactics_GetPlaceDistance(S *, u8, u8, Character *);
 void fn_801377d8(O *, float stepLength);
 void fn_8013e40c(V3 *, u8, float, float);
 void fn_80136414(D *, const V3 *, const V3 *, int);
@@ -51,7 +52,7 @@ static inline float spd(u8 k) {
 extern "C" void fn_801385e8(O *o) {
     S *s = &o->target->s;
     if ((s->b118 == 1 && (o->wanted_group == o->navigator->directionOctant || (int)o->f80.st == 1)) || (int)o->f80.st == 8) {
-        fn_801377d8(o, Tactics_GetPlaceDistance(s, o->wanted_group, o->host->slot, o->host));
+        fn_801377d8(o, Tactics_GetPlaceDistance(s, o->wanted_group, o->host->health.slot, o->host));
     } else {
         unsigned int nv;
         u8 cur;
@@ -73,7 +74,7 @@ extern "C" void fn_801385e8(O *o) {
         else o->steering->direction = 1;
         if (!chg && o->next_group != (u8)nv && o->next_group != o->navigator->directionOctant) { chg = 1; nv = o->navigator->directionOctant; }
         if (chg) o->next_group = nv;
-        b = o->host->slot;
+        b = o->host->health.slot;
         if (o->next_group != o->wanted_group) {
             if (o->manager->melee_flag == 1) o->ring_slot = b;
             else if (b > 1) {
@@ -125,7 +126,7 @@ extern "C" void fn_801385e8(O *o) {
                 o->steering->radius = v;
             }
         } else if (lim && (int)k < 16) o->steering->radius = 5.0f;
-        else if (o->host->stats->preferred_pos_ref > 10) o->steering->radius = 3.0f;
+        else if (o->host->health.stats->preferred_pos_ref > 10) o->steering->radius = 3.0f;
         else if (k < 3) o->steering->radius = 2.0f;
         else if (k < 6) o->steering->radius = 3.0f;
         else if ((int)k < 16) o->steering->radius = 4.0f;

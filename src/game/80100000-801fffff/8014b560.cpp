@@ -17,14 +17,14 @@ struct V3 {
     V3 &operator+=(const V3 &o) { x += o.x; y += o.y; z += o.z; return *this; }
     V3 &operator-=(const V3 &o) { x -= o.x; y -= o.y; z -= o.z; return *this; }
 };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 inline V3 operator*(const V3 &a, float k) { return V3(a.x * k, a.y * k, a.z * k); }
-typedef struct M44 { float m[4][4]; } M44;
-typedef struct Sk { char p0[4]; int x4; char p8[0x61c]; u8 x624; char p625[5]; u8 x62a; } Sk;
-typedef struct Pr { float outer_melee_dist, mass, inv_mass; } Pr;
-typedef struct Ch { char p0[0x188]; Sk *skeleton; M44 *bone_matrices; char p190[0x180]; Pr *stats; } Ch;
+typedef struct Skeleton { char p0[4]; int x4; char p8[0x61c]; u8 x624; char p625[5]; u8 x62a; } Skeleton;
 
-static inline u8 bones(Ch *c) {
-    Sk *s = c->skeleton;
+static inline u8 bones(Character *c) {
+    Skeleton *s = c->anim.skeleton;
     u8 n;
     if (s == 0) return 0;
     n = s->x62a;
@@ -32,7 +32,7 @@ static inline u8 bones(Ch *c) {
     return n;
 }
 
-extern "C" void fn_8014b560(void *o, Ch *a, V3 *ra, Ch *b, V3 *rb) {
+extern "C" void fn_8014b560(void *o, Character *a, V3 *ra, Character *b, V3 *rb) {
     bool za = !ra;
     bool zb = !rb;
     float r, rsq, k, d2;
@@ -43,8 +43,8 @@ extern "C" void fn_8014b560(void *o, Ch *a, V3 *ra, Ch *b, V3 *rb) {
     rsq = r * r;
     for (i = bones(a); i >= 0; i--) {
         for (j = bones(b); j >= 0; j--) {
-            M44 *pa = &a->bone_matrices[i];
-            M44 *pb = &b->bone_matrices[j];
+            M44 *pa = &a->anim.bone_matrices[i];
+            M44 *pb = &b->anim.bone_matrices[j];
             V3 d(pa->m[0][3] - pb->m[0][3], pa->m[1][3] - pb->m[1][3], pa->m[2][3] - pb->m[2][3]);
             d2 = d.x * d.x + d.y * d.y + d.z * d.z;
             if (d2 < rsq) {
@@ -56,7 +56,7 @@ extern "C" void fn_8014b560(void *o, Ch *a, V3 *ra, Ch *b, V3 *rb) {
                 } else if (za) {
                     *rb -= d * k;
                 } else {
-                    Pr *pa = a->stats, *pb = b->stats;
+                    BattleStats *pa = a->health.stats, *pb = b->health.stats;
                     float ka = k * pa->mass;
                     float kb = ka * pb->inv_mass;
                     k *= pb->mass * pa->inv_mass;

@@ -1,20 +1,17 @@
 /* 801374a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801374a0; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
-#include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct { float x, y, z; } V3;
-typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } F8;
-typedef struct { char p0[0x128]; F8 flags128; } A28;
-typedef struct { char p0[0x70]; s8 surrounding_skill; } T310;
-typedef struct { char p0[0x310]; T310 *stats; } A2c;
+typedef struct { char p0[0x128]; Bits8 flags128; } A28;
 typedef struct { char p0[0x54]; V3 target_pos; } Navigator; /* target_module.h */
 typedef struct O O;
 struct O {
     char p0[0x28];
     A28 *manager;
-    A2c *host;
+    Character *host;
     Navigator *navigator;
     void *steering;
     char p38[0x54 - 0x38];
@@ -24,7 +21,7 @@ struct O {
     char p68[0x74 - 0x68];
     float move_timer;
     int mode;
-    F8 flags7c;
+    Bits8 flags7c;
 };
 extern char sda_m6630;
 extern float Rng_float(void *);
@@ -73,7 +70,7 @@ void fn_801374a0(O *o) {
                     o->surrounding_countdown--;
                 } else {
                     o->flags7c.b2 = 1;
-                    o->surrounding_countdown = o->host->stats->surrounding_skill;
+                    o->surrounding_countdown = o->host->health.stats->surrounding_skill;
                     if (o->surrounding_countdown <= 0) o->move_timer = 0.5f;
                 }
                 if (o->flags7c.b1) {

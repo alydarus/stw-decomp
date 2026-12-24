@@ -5,14 +5,14 @@
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct V4 { f32 x, y, z, w; };
 static inline f32 Sq(f32 v) { return v * v; }
 /* Crowd and Group: layout as in exact siblings 800a1580 and 80138284 */
 struct Group { void *leader; f32 weight; f32 dist; char pc[4]; u16 taken; u8 cost; char p13; };
@@ -23,64 +23,56 @@ template <class T, int N> struct Arr {
 };
 struct Crowd { char p0[0x35]; u8 x35; char p36[0x64 - 0x36]; Arr<Group, 9> group; };
 struct Body { char p0[0x310]; Crowd crowd; };
-struct Info { char p0[0x71]; u8 preferred_pos_ref; };
-struct Control {
-    char p0[0x310]; Info *stats; char p314[0x42c - 0x314]; u32 member_count; char p430[0x444 - 0x430]; u8 group; char p445[0x44c - 0x445]; F8 flags44c;
-};
 struct Mode { char p0[0x11c]; int melee_flag; char p120[0x134 - 0x120]; int battle_mode_a; };
 struct Dir { char p0[0xc4]; u8 targetOctant; u8 directionOctant; };
 /* E, O and the helpers Busy, HasT, Retarget: as in exact sibling 80135100 */
-struct E {
-    char p0[0x234]; F8 flags234; char p235[0x23a - 0x235]; F8 flags23a; char p23b[0x450 - 0x23b]; char path[0x4fb - 0x450]; u8 has_goal;
-    char p4fc[0x564 - 0x4fc]; void *ladder; char p568[4]; F8 flags56c; char p56d[0x5d1 - 0x56d]; F8 flags5d1;
-};
-struct O { char p0[0x24]; E *owner; char p28[4]; void *navigator; V4 goal_pos; V4 path_goal; E *target; char p54[0x65 - 0x54]; F8 flags65; F8 flags66; };
+struct O { char p0[0x24]; Character *owner; char p28[4]; void *navigator; V4 goal_pos; V4 path_goal; Character *target; char p54[0x65 - 0x54]; Bits8 flags65; Bits8 flags66; };
 struct T {
-    char p0[0x28]; Mode *manager; Control *host; Dir *navigator; O *steering; char p38[4]; Body *target; char p40[0x7c - 0x40];
-    F8 flags7c; u8 wanted_group; char p7e[2]; u8 flank_type; u8 ally_octant;
+    char p0[0x28]; Mode *manager; Character *host; Dir *navigator; O *steering; char p38[4]; Body *target; char p40[0x7c - 0x40];
+    Bits8 flags7c; u8 wanted_group; char p7e[2]; u8 flank_type; u8 ally_octant;
 };
 extern int sda_m6630;
 extern "C" {
 u8 fn_80138284(T *, u8 start, u8 n);
 u8 fn_801380ac(T *, u8 cur, u8 tgt, f32 rangeSq);
 void fn_80127174(void *);
-void Path_MoveTo(void *, V4 *, E *);
+void Path_MoveTo(void *, V4 *, Character *);
 int Rng_int(int *, int);
 void fn_80137a28(T *t, s8 side);
 }
 static inline bool Within(Arr<Group, 9> &group, int i, f32 rangeSq) { return Sq(group[i].dist) <= rangeSq; }
 static inline u8 Cost(Arr<Group, 9> &group, int i) { return group[i].cost; }
-static inline bool HasT(E *t) {
+static inline bool HasT(Character *t) {
     bool b = 0;
-    if (t->ladder && !t->flags56c.a2) b = 1;
+    if (((void *)t->ladder) && !t->flags56c.b2) b = 1;
     return b;
 }
 static inline u8 Busy(O *o) {
-    if (o->flags66.a3) return 1;
-    return o->owner->has_goal;
+    if (o->flags66.b3) return 1;
+    return o->owner->path.has_goal;
 }
 static inline void Retarget(O *o) {
     V4 *p = &o->path_goal;
-    E *t;
-    o->flags66.a3 = 0;
-    o->flags66.a2 = 0;
+    Character *t;
+    o->flags66.b3 = 0;
+    o->flags66.b2 = 0;
     t = o->target;
-    if (t && t->flags23a.a3) {
-        o->flags66.a2 = 1;
+    if (t && t->flags23a.b3) {
+        o->flags66.b2 = 1;
         fn_80127174(o->navigator);
     } else {
-        if (t && t->flags234.a0) {
-            if (!HasT(t) && !t->flags5d1.a2) {
-                o->flags66.a3 = 1;
+        if (t && t->flags234.b0) {
+            if (!HasT(t) && !t->flags5d1.b2) {
+                o->flags66.b3 = 1;
                 return;
             }
         }
-        if (t) Path_MoveTo(o->owner->path, p, t);
+        if (t) Path_MoveTo(&o->owner->path, p, t);
     }
 }
 static inline u8 MinCost(T *t) {
     if (t->manager->melee_flag == 1) return 0;
-    u8 n = t->host->stats->preferred_pos_ref;
+    u8 n = t->host->health.stats->preferred_pos_ref;
     if (n > 10) return 0;
     return n;
 }
@@ -90,16 +82,16 @@ void fn_80137a28(T *t, s8 side) {
         fn_80138284(t, 1, 8);
         return;
     }
-    t->flags7c.a1 = 0;
+    t->flags7c.b1 = 0;
     f32 rangeSq;
-    if (t->host->flags44c.a0) rangeSq = 9.0f;
-    else if (t->host->flags44c.a1) rangeSq = 25.0f;
+    if (t->host->health.flags13c.b0) rangeSq = 9.0f;
+    else if (t->host->health.flags13c.b1) rangeSq = 25.0f;
     else rangeSq = 100.0f;
     u8 n;
     u8 start;
     u8 any = 1;
-    int slot = t->host->group;
-    if ((slot >= 8 && t->host->member_count <= 1) || t->manager->battle_mode_a == 2) {
+    int slot = t->host->health.group;
+    if ((slot >= 8 && t->host->health.member_count <= 1) || t->manager->battle_mode_a == 2) {
         any = 0;
         n = 1;
         start = t->navigator->directionOctant;
@@ -153,8 +145,8 @@ void fn_80137a28(T *t, s8 side) {
         if (next && prev) {
             O *o = t->steering;
             stuck = true;
-            o->flags65.a0 = 1;
-            o->flags65.a1 = 1;
+            o->flags65.b0 = 1;
+            o->flags65.b1 = 1;
             if (!Busy(o)) Retarget(o);
         }
     } else {
@@ -217,6 +209,6 @@ void fn_80137a28(T *t, s8 side) {
             }
         }
     }
-    if (t->flags7c.a3 && best == t->wanted_group) return;
-    if (!t->flags7c.a3 || Cost(t->target->crowd.group, best) < Cost(t->target->crowd.group, t->wanted_group)) t->wanted_group = best;
+    if (t->flags7c.b3 && best == t->wanted_group) return;
+    if (!t->flags7c.b3 || Cost(t->target->crowd.group, best) < Cost(t->target->crowd.group, t->wanted_group)) t->wanted_group = best;
 }

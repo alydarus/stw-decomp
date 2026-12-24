@@ -124,3 +124,10 @@ extern "C" void fn_80138374(O *o)
     o->chr->flags44c.b80 = flag80;
     o->chr->flags44c.b40 = close;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Stats, AT(Stats, preferred_pos_ref, Shared_BattleStats, preferred_pos_ref) && AT(Stats, flags_78, Shared_BattleStats, flags78));
+SAME_LAYOUT(Chr, AT(Chr, pos_y, Shared_Character, pos.y) && AT(Chr, x23c, Shared_Character, x23c) && AT(Chr, state30c, Shared_Character, state30c) &&
+    AT(Chr, stats, Shared_Character, health.stats) && AT(Chr, dist_sq, Shared_Character, health.dist_sq) && AT(Chr, flags44c, Shared_Character, health.flags13c));
+SAME_LAYOUT(Obj3c, AT(Obj3c, member_count, Shared_Character, health.member_count));

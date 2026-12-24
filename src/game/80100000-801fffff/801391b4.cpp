@@ -1,14 +1,13 @@
 /* 801391b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__1DFP1RP1Wii; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef void (*F)();
 extern "C" void fn_8013e840(), fn_8013e820(), fn_8013e800(), fn_8013e7e0(), fn_8013e7c0();
 struct Tb { char p[0x18]; float max_range; char q[0x98 - 0x1c]; };
 extern Tb D_803a314c[];
-struct CombatManager { char p[0x114]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
-struct Character { char p[0xc4]; int char_type; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { F update_cb, late_update_cb, run_cb, release_cb, reset_cb; int module_index; M() { update_cb = fn_8013e840; late_update_cb = fn_8013e820; run_cb = fn_8013e800; release_cb = fn_8013e7e0; reset_cb = fn_8013e7c0; module_index = 8; } };
 struct B_8031ccf0 : A_8031cd00, M {
@@ -20,7 +19,7 @@ struct C_803236c8 : B_8031ccf0 {
     char p44[0x54 - 0x44]; float goal_offset_x, goal_offset_y, goal_offset_z; char p60[4]; int surrounding_countdown; float group_dist, leash_dist_sq, max_dist, move_timer; int mode;
     u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; u8 b7d, b7e; char p7f; u8 b80;
     C_803236c8(CombatManager *a, Character *b, int c, int d) : B_8031ccf0(a, b, c, d) {
-        manager->c0 = 1;
+        manager->flags114.b0 = 1;
         c5 = 0;
         b7d = 0;
         b80 = 0;

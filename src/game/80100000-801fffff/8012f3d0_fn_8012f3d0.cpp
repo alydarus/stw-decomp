@@ -11,68 +11,37 @@
  * Xbox 0xb40ce calls the Health flag test at 0xafc10. Xbox 0xb412f calls the octant test at 0xafc30.
  * GC 8012f654..8012f688 sign-extends the requested octant and passes the difference by address to iabs. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 extern "C" int fn_8013039c(int *v);
 
 namespace {
 
-struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
 
-struct BattleStats {
-    char pad0[0x5d];
-    u8 counterstrike_hit_count;
-    char pad5e[0x61 - 0x5e];
-    s8 totally_mullered_block_count;
-    char pad62[0x79 - 0x62];
-    Bits f79;
-    Bits f7a;
+/* functions of this file on the shared BattleStats */
+struct BattleStatsFns : BattleStats {
     u8 get_counterstrike_hit_count() const { return counterstrike_hit_count; }
 };
 
-struct Health {
-    BattleStats *stats;
-    char pad4[0x10 - 4];
-    f32 float10;
-    char pad14[0x31 - 0x14];
-    s8 muller_count_b;
-    char pad32;
-    s8 x33;
-    s8 x34;
-
+/* functions of this file on the shared Health */
+struct HealthFns : Health {
     u8 totally_mullered() const { return muller_count_b >= stats->totally_mullered_block_count; }
     u8 style_flag() const
     {
         u8 on = 0;
-        if (stats->f79.b01 || stats->f7a.b80)
+        if (stats->flags79.b7 || stats->flags7a.b0)
             on = 1;
         return on;
     }
 };
 
-struct Character {
-    char pad0[6];
-    u16 id;
-    char pad8[0x233 - 8];
-    Bits f233;
-    Bits f234;
-    char pad235[0x24c - 0x235];
-    Bits f24c;
-    char pad24d[0x30c - 0x24d];
-    Bits f30c;
-    char pad30d[0x310 - 0x30d];
-    Health health;
-    char pad348[0x352 - 0x348];
-    Bits f352;
-    char pad353[0x5c0 - 0x353];
-    Character *foe;
-    int foe_id;
-    char pad5c8[0x5d0 - 0x5c8];
-    Bits f5d0;
-
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
     u8 flags352() const
     {
         u8 on = 0;
-        if (f352.b40 && f352.b20)
+        if (health.flags42.b1 && health.flags42.b2)
             on = 1;
         return on;
     }
@@ -98,7 +67,7 @@ struct Mover {
     }
 };
 
-struct MoveModule { char pad0[0x65]; Bits f65; };
+struct MoveModule { char pad0[0x65]; Bits8 f65; };
 
 struct Block {
     char pad0[0x28];
@@ -113,8 +82,8 @@ struct Block {
     f32 float58;
     f32 float5c;
     char pad60[0x74 - 0x60];
-    Bits f74;
-    Bits f75;
+    Bits8 f74;
+    Bits8 f75;
     s8 wanted_octant;
 };
 
@@ -122,7 +91,7 @@ static inline u8 owner_engaged(const Block *b)
 {
     u8 on = 1;
     const Character *owner = b->arena->owner;
-    if (!owner->f24c.b20 && !owner->f24c.b40)
+    if (!owner->activity.data.flags.half.f2 && !owner->activity.data.flags.half.f1)
         on = 0;
     return on;
 }
@@ -143,57 +112,57 @@ extern "C" void fn_8012f3d0(Block *b)
 
     if (!owner_engaged(b) && !fn_8012f6c8(b))
         return;
-    b->f74.b80 = 1;
+    b->f74.b0 = 1;
     Stop__10MoveModuleFv(b->move);
     foe = b->foe;
     if (foe) {
-        if (foe->f233.b40) {
+        if (foe->flags233.b1) {
             b->foe = 0;
             self = b->self;
-            self->f5d0.b80 = 0;
-            self->foe = 0;
+            self->flags5d0.b0 = 0;
+            self->aim_target = 0;
         } else {
             self = b->self;
-            self->f5d0.b80 = 1;
-            self->foe = foe;
+            self->flags5d0.b0 = 1;
+            self->aim_target = foe;
             if (foe)
-                self->foe_id = foe->id;
+                self->aim_target_uid = foe->uid;
         }
     }
-    b->move->f65.b02 = 1;
+    b->move->f65.b6 = 1;
     if (owner_engaged(b))
         update_anim_state_machine(b);
-    if (b->self->f30c.b10)
+    if (b->self->state30c.b3)
         b->float58 += b->arena->float118;
-    b->self->health.x33 = 0;
+    b->self->health.hit_count = 0;
     if (!b->foe)
         return;
-    if (!b->foe->flags352())
+    if (!((const CharacterFns *)b->foe)->flags352())
         return;
     self = b->self;
-    if (!self->f24c.b08)
+    if (!self->activity.data.flags.half.f4)
         return;
-    if (self->f234.b80)
+    if (self->flags234.b0)
         return;
-    const s8 limit = self->health.stats->get_counterstrike_hit_count();
-    if (self->health.x34 > limit || self->health.totally_mullered() != 0) {
+    const s8 limit = ((const BattleStatsFns *)self->health.stats)->get_counterstrike_hit_count();
+    if (self->health.counterstrike_hits > limit || ((const HealthFns &)self->health).totally_mullered() != 0) {
         fn_8012fac0(b);
         return;
     }
-    if (!self->health.style_flag())
+    if (!((const HealthFns &)self->health).style_flag())
         return;
-    if (self->f30c.b80)
+    if (self->state30c.b0)
         return;
-    if (self->f30c.b40)
+    if (self->state30c.b1)
         return;
     if (!(b->float54 <= D_80360434[0]))
         return;
-    if (!(self->health.float10 < 9.0f))
+    if (!(self->health.dist_sq < 9.0f))
         return;
-    if (!(b->f75.b40 || b->float58 > b->float5c || b->f75.b20 || b->f75.b80 || b->f74.b02))
+    if (!(b->f75.b1 || b->float58 > b->float5c || b->f75.b2 || b->f75.b0 || b->f74.b6))
         return;
-    if (!b->f74.b01) {
-        if (!b->f74.b02)
+    if (!b->f74.b7) {
+        if (!b->f74.b6)
             return;
         if (!b->mover->matches_octant(b->wanted_octant))
             return;

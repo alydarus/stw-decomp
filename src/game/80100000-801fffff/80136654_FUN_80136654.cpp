@@ -38,3 +38,7 @@ void MoveModule::Stop() {
     goal = owner->pos;
     x65.b6 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Path, sizeof(Path) == sizeof(Shared_PathBody));

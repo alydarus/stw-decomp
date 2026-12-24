@@ -1,5 +1,6 @@
 /* 8013a940 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a940; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef struct S
 {
   void *sender;
@@ -29,15 +30,10 @@ typedef struct L
   char pe0[0x11c - 0xe0];
   int melee_flag;
 } L;
-typedef struct M
-{
-  char p0[0x310];
-  f32 *stats;
-} M;
 typedef struct N
 {
   char p0[0x24];
-  M *owner;
+  Character *owner;
   char p28[0x74 - 0x28];
   f32 near_dist;
 } N;
@@ -130,7 +126,7 @@ inline static void reset(O *o)
   N *n;
   o->time = o->limit - sda2_m6008;
   n = o->steering;
-  n->near_dist = *n->owner->stats;
+  n->near_dist = *((f32 *)n->owner->health.stats);
   o->step = 0;
 }
 

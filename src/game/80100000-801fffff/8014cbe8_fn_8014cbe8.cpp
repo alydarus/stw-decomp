@@ -66,3 +66,7 @@ extern "C" void fn_8014cbe8(S_8014cbe8 *self) {
         self->x78 = 1.5f;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(HydraChr, sizeof(HydraChr) == sizeof(Shared_Character));

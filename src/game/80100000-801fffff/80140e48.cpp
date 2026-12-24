@@ -1,6 +1,8 @@
 /* 80140e48 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80140e48 */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 /* 80140e48: called by 8013ee14, 8013f270 and 8014172c with the watch (manager +0x28, self +0x2c, foe +0x3c), a "do it anyway" byte and the
    new melee flag of the manager. If the foe's list would still be too long without self, looks for the waiting partner with
@@ -17,47 +19,30 @@ void Debug_Printf(const char *, ...);
 s32 fn_8007bb7c(void);
 extern char D_802fb8f8[];
 }
-struct Fighter;
+struct Character;
 
-struct Note {
-    u8 b0;
-    u8 p1[3];
-    u8 b4;
-    u8 p5[3];
-    u8 is_free;
-    u8 flag;
-    u8 p2[2];
-    int type;
-    int listeners;
-};
 
-struct NoteRing {
-    Note note[10];
-    u32 posted;
-    u8 p[9];
-    u8 live;
-    s8 write;
-
+/* functions of this file on the shared MsgRing */
+struct NoteRing : MsgRing {
     void cancel(int type)
     {
         for (int k = 0; k < 10; k++) {
-            if (note[k].is_free == 0 && note[k].type == type) {
-                note[k].is_free = 1;
-                note[k].type = 1;
-                note[k].flag = 0;
+            if (slot[k].is_free == 0 && slot[k].type == type) {
+                slot[k].is_free = 1;
+                slot[k].type = 1;
+                slot[k].flag = 0;
                 live--;
                 break;
             }
         }
     }
-
-    Note *take(int type)
+    MsgSlot *take(int type)
     {
-        posted |= type;
+        posted_types |= type;
         s8 at = write;
         s8 first = at;
         do {
-            Note *n = &note[at];
+            MsgSlot *n = &slot[at];
             if (n->is_free != 0) {
                 n->is_free = 0;
                 n->flag = 0;
@@ -79,44 +64,29 @@ struct NoteRing {
     }
 };
 
-struct CombatManager {
-    char p0[8];
-    NoteRing ring;
-    char pe0[0xfc - 0xe0];
-    Fighter *owner;
-    char p100[0x11c - 0x100];
-    int melee_flag;
-    char p120[4];
-    f32 time_in_flag;
-    char p128[4];
-    int script_override;
-    char p130[0x138 - 0x130];
-    int battle_mode_b;
-
+/* functions of this file on the shared CombatManager */
+struct CombatManagerFns : CombatManager {
     int flag() const { return melee_flag; }
-
     void drop(int type)
     {
-        NoteRing *r = &ring;
-        r->cancel(type);
+        MsgRing *r = &ring;
+        ((NoteRing *)r)->cancel(type);
     }
-
-    Note *send(int type)
+    MsgSlot *send(int type)
     {
-        NoteRing *r = &ring;
-        if (r->posted & type)
-            r->cancel(type);
-        return r->take(type);
+        MsgRing *r = &ring;
+        if (r->posted_types & type)
+            ((NoteRing *)r)->cancel(type);
+        return ((NoteRing *)r)->take(type);
     }
-
     void set_melee_flag(int f, u8 arg)
     {
         if (melee_flag != f) {
             melee_flag = f;
             time_in_flag = 0.0f;
             drop(0x2000);
-            Note *n = send(0x2000);
-            n->b0 = arg;
+            MsgSlot *n = send(0x2000);
+            n->arg.on = arg;
             n->flag = 1;
         }
     }
@@ -128,101 +98,76 @@ template <class T, int N> struct Arr {
     T &operator[](u32 i) { return e[i]; }
 };
 
-struct Stats {
-    char p0[0x6e];
-    s8 battle_priority;
-};
 
-struct Link {
-    Fighter *who;
-    char p4[0xf];
-    u8 on : 1;
-};
-
-struct Health {
-    Stats *stats;
-    char p4[0x43 - 4];
-    s8 limit;
-    char p44[4];
-    Arr<Fighter *, 6> entries;
-    char p60[4];
-    Link link[8];
-    char p104[0x118 - 0x104];
-    u8 count;
-
-    int Count() const { return count; }
-    int Limit() const { return limit; }
-
-    void remove(Fighter *who)
+/* functions of this file on the shared Health */
+struct HealthFns : Health {
+    int Count() const { return token_count; }
+    int Limit() const { return melee_limit; }
+    void remove(Character *who)
     {
         for (int i = 0; i < 6; i++) {
-            if (who == entries[i]) {
-                entries[i] = 0;
-                if (count)
-                    count--;
+            if (who == (*(Arr<Character *, 6> *)&melee)[i]) {
+                (*(Arr<Character *, 6> *)&melee)[i] = 0;
+                if (token_count)
+                    token_count--;
             }
         }
     }
-
-    u8 enlist(Fighter *who)
+    u8 enlist(Character *who)
     {
         u8 placed = 0;
         u8 found = 0;
         for (int i = 0; i < 6; i++) {
-            if (entries[i] == who) {
+            if ((*(Arr<Character *, 6> *)&melee)[i] == who) {
                 found = 1;
                 break;
             }
-            if (!placed && entries[i] == 0) {
-                entries[i] = who;
+            if (!placed && (*(Arr<Character *, 6> *)&melee)[i] == 0) {
+                (*(Arr<Character *, 6> *)&melee)[i] = who;
                 placed = 1;
-                count++;
+                token_count++;
             }
         }
         return placed || found;
     }
 };
 
-struct Fighter {
-    char p0[0x310];
-    Health health;
-    char p42c[0x548 - 0x42c];
-    CombatManager *mgr;
-
-    Fighter *partner(u32 i);
+/* functions of this file on the shared Character */
+struct Fighter : Character {
+    Character *partner(u32 i);
 };
 
-static inline Fighter *peer(const Fighter *f, u32 i) { return f->health.link[i].who; }
-inline Fighter *Fighter::partner(u32 i)
+static inline Character *peer(const Character *f, u32 i) { return f->health.groups[i].leader; }
+inline Character *Fighter::partner(u32 i)
 {
-    Link *l = health.link;
-    return l[i].on ? peer(this, i) : 0;
+    AttackGroup *l = health.groups;
+    return l[i].flags.b0 ? peer(this, i) : 0;
 }
 
 struct Watch {
     char p0[0x28];
     CombatManager *mgr;
-    Fighter *self;
+    Character *self;
     char p30[0xc];
-    Fighter *foe;
+    Character *foe;
     char p40[8];
     u8 ready : 1;
 };
 
-extern "C" u8 attacker_in_front_of(Fighter *, Fighter *, f32);
+extern "C" u8 attacker_in_front_of(Character *, Character *, f32);
 
 extern "C" void fn_80140e48(Watch *w, u8 always, int flag)
 {
-    Fighter *pick = 0;
+    Character *pick = 0;
     if (w->foe) {
         int top = 0;
-        if (w->foe->health.Limit() > (u8)(w->foe->health.Count() - 1)) {
+        if (((const HealthFns &)w->foe->health).Limit() > (u8)(((const HealthFns &)w->foe->health).Count() - 1)) {
             for (u32 i = 0; i < 8; i++) {
-                Fighter *m = w->foe->partner(i);
+                Character *m = ((Fighter *)w->foe)->partner(i);
                 CombatManager *mb;
-                if (m && (mb = m->mgr) != 0 && mb->melee_flag == 0) {
-                    f32 v = mb->time_in_flag * (f32)m->health.stats->battle_priority;
-                    if (m->health.stats->battle_priority >= w->self->health.stats->battle_priority) {
+                if (m && (mb = m->combat_mgr) != 0 && mb->melee_flag == 0) {
+                    f32 v = mb->time_in_flag * (f32)(s8)m->health.stats->battle_priority;
+                    if ((s8)m->health.stats->battle_priority >= (s8)w->self->health.stats->battle_priority) {
                         if (!attacker_in_front_of(w->foe, m, 0.0f))
                             v *= 10.0f;
                         if (top < v) {
@@ -237,8 +182,8 @@ extern "C" void fn_80140e48(Watch *w, u8 always, int flag)
     }
     if (!pick && !always)
         return;
-    w->mgr->set_melee_flag(flag, 0);
-    w->foe->health.remove(w->self);
-    if (pick && w->foe->health.enlist(pick))
-        pick->mgr->set_melee_flag(1, 1);
+    ((CombatManagerFns *)w->mgr)->set_melee_flag(flag, 0);
+    ((HealthFns &)w->foe->health).remove(w->self);
+    if (pick && ((HealthFns &)w->foe->health).enlist(pick))
+        ((CombatManagerFns *)pick->combat_mgr)->set_melee_flag(1, 1);
 }

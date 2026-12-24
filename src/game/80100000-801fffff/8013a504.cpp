@@ -1,6 +1,8 @@
 /* 8013a504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8013a504; polished by alydarus (AI-generated: Claude Opus 5.6) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -14,7 +16,6 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
 void Debug_Printf(const char *, ...);
 void fn_8007bb7c();
@@ -43,31 +44,21 @@ struct MessageRing {
     }
 };
 struct Mailbox { char p0[8]; MessageRing ring; char pe0[0x118 - 0xe0]; float frame_time; };
-struct Stats { char p0[0x52]; short maxHealth; };
 struct PowerState { char p0[0x18]; short max_power; short power; }; /* power_state.h; 801eda98 */
-struct Fighter {
-    char p0[0xc0];
-    PowerState *power;
-    char pc4[0x30c - 0xc4];
-    Bits state30c;
-    char p30d[0x310 - 0x30d];
-    Stats *stats;
-    char p314[0x31a - 0x314];
-    short health;
-    char p31c[0x320 - 0x31c];
-    float dist_sq;
-    int MaxHealth() const { return stats->maxHealth; }
+/* functions of this file on the shared Character */
+struct Fighter : Character {
+    int MaxHealth() const { return health.stats->max_health; }
 };
 struct Moves { char p0[0x74]; float near_dist; };
 struct Brain {
     char p0[0x28];
     Mailbox *mailbox;
-    Fighter *fighter;
+    Character *fighter;
     char p30[4];
     Moves *moves;
     short state;
     char p3a[2];
-    Fighter *target;
+    Character *target;
     char p40[0x84 - 0x40];
     float time;
     char p88[4];
@@ -122,7 +113,7 @@ void fn_8013a504(Brain *b);
 void fn_8013a504(Brain *b) {
     PowerState *power;
     if (b->mailbox->ring.Waiting(0x2004)) fn_8013a940(b);
-    b->limit = 10.0f * ((float)b->fighter->health / (float)b->fighter->MaxHealth()) + 10.0f;
+    b->limit = 10.0f * ((float)b->fighter->health.hp / (float)((const Fighter *)b->fighter)->MaxHealth()) + 10.0f;
     power = b->fighter->power;
     if (power && b->step == 0) {
         int now = (int)(100.0f * b->time / (b->limit - 2.0f));
@@ -143,7 +134,7 @@ void fn_8013a504(Brain *b) {
     b->state = 3;
     if (b->step != 3) return;
     if (b->fighter->state30c.b1) return;
-    if (!b->target->state30c.b0 && !(b->fighter->dist_sq > 16.0f)) return;
+    if (!b->target->state30c.b0 && !(b->fighter->health.dist_sq > 16.0f)) return;
     {
         MessageRing *ring;
         Message *hello;

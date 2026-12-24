@@ -11,24 +11,14 @@
 // counter's register, r4 (8013b1e4, 8013b224): all four siblings also stop matching when the counter is set in the loop header.
 extern "C" {
 #include "match/B/ringm.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 }
 typedef unsigned char u8;
-typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-struct V4 { float x, y, z, w; };
-struct MI { char p0[4]; int x4; char p8[0x624 - 8]; u8 b[16]; };
-struct M44 { float m[4][4]; };
-struct P310 { char p0[0x52]; short x52; };
-struct C0 { char p0[0x1a]; short power; };
-struct E {
-    char p0[0x14]; float x, y, z; char p20[0xc0 - 0x20]; C0 *power; char pc4[0x188 - 0xc4]; MI *skeleton; M44 *bone_matrices;
-    char p190[0x24c - 0x190]; char x24c[0x30c - 0x24c]; F8 state30c; char p30d[3]; P310 *x310; char p314[0x31a - 0x314]; short hp;
-    char p31c[0x320 - 0x31c]; float x320; char p324[0x5cc - 0x324]; int x5cc;
-};
-struct G { char p[0x24c]; F8 x24c; };
-struct M { char p0[0xd0]; u32 xd0; char pd4[0xfc - 0xd4]; G *xfc; char p100[0x118 - 0x100]; float x118; char p11c[0x128 - 0x11c]; F8 x128; };
+struct Skeleton { char p0[4]; int x4; char p8[0x624 - 8]; u8 b[16]; };
+struct PowerState { char p0[0x1a]; short power; };
 struct X { char p0[0x54]; float x54, x58, x5c; };
-struct Z { char p0[0x310]; float *x310; };
-struct Y { char p0[0x24]; Z *x24; char p28[0x65 - 0x28]; F8 x65; char p66[0x70 - 0x66]; float x70; float x74; };
+struct Y { char p0[0x24]; Character *x24; char p28[0x65 - 0x28]; Bits8 x65; char p66[0x70 - 0x66]; float x70; float x74; };
 struct W { char p0[0x310]; char x310[4]; };
 struct T {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9();
@@ -37,8 +27,8 @@ struct T {
     virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *get();
 };
 struct O {
-    char p0[0x28]; M *x28; E *x2c; X *x30; Y *x34; char p38[4]; W *x3c; char p40[0x74 - 0x40]; float x74; char p78[0x84 - 0x78];
-    float x84; float x88; int x8c; float x90; T *x94[5]; int xa8[5]; u8 xbc; u8 xbd; u8 xbe; F8 xbf;
+    char p0[0x28]; CombatManager *x28; Character *x2c; X *x30; Y *x34; char p38[4]; W *x3c; char p40[0x74 - 0x40]; float x74; char p78[0x84 - 0x78];
+    float x84; float x88; int x8c; float x90; T *x94[5]; int xa8[5]; u8 xbc; u8 xbd; u8 xbe; Bits8 xbf;
 };
 extern "C" {
 extern char D_802fb6c8[];
@@ -46,34 +36,34 @@ extern char D_803c76ec[];
 extern M44 D_803a8578;
 extern char D_80448bc0[];
 void fn_801374a0(O *);
-float Fireballs_FarthestDistanceSq(void *, E *, W *, void *);
-void Tactics_NotifyNearbyLeaders(void *, E *, float);
+float Fireballs_FarthestDistanceSq(void *, Character *, W *, void *);
+void Tactics_NotifyNearbyLeaders(void *, Character *, float);
 void Activities_StartPowerAttackRadialAxe(void *);
 void fn_80136414(Y *, V4 *, V4 *, int);
 void Stop__10MoveModuleFv(Y *);
 void fn_802556a0(void *, int);
 void Activities_StartFireThrowTwoPart(void *, int);
 void Navigator_set_flag3c(X *, int);
-void PowerState_spend_rage(C0 *, int);
-void Fireballs_LaunchStationary(void *, V4 *, E *);
+void PowerState_spend_rage(PowerState *, int);
+void Fireballs_LaunchStationary(void *, V4 *, Character *);
 void Activities_StartFireThrow(void *, W *);
 }
 
 static inline void Tick(O *o) {
-    o->x74 -= o->x28->x118;
+    o->x74 -= o->x28->frame_time;
     if (o->x3c) fn_801374a0(o);
 }
-static inline u8 Gone(G *g) {
+static inline u8 Gone(Character *g) {
     u8 b = 1;
-    if (!g->x24c.a2) {
-        if (!g->x24c.a1) b = 0;
+    if (!g->activity.data.flags.half.f2) {
+        if (!g->activity.data.flags.half.f1) b = 0;
     }
     return b;
 }
-static inline void Score(float &d, E *e, V4 *p, float dx, float dy, float dz) {
-    float qy = e->y - p->y;
-    float qz = e->z - p->z;
-    float qx = e->x - p->x;
+static inline void Score(float &d, Character *e, V4 *p, float dx, float dy, float dz) {
+    float qy = e->pos.y - p->y;
+    float qz = e->pos.z - p->z;
+    float qx = e->pos.x - p->x;
     d = qx * qx + qz * qz;
     d *= 1.0f + (dx * qx + dy * qy + dz * qz);
 }
@@ -84,14 +74,14 @@ static inline void Steer(O *o) {
 }
 static inline void Hold(O *o) {
     Stop__10MoveModuleFv(o->x34);
-    o->x34->x65.a6 = 1;
+    o->x34->x65.b6 = 1;
 }
-static inline M44 *Bone(E *e, int k) {
+static inline M44 *Bone(Character *e, int k) {
     u8 i;
-    if (e->skeleton == 0) return &D_803a8578;
-    i = e->skeleton->b[k];
-    if (i >= e->skeleton->x4) i = e->skeleton->b[0];
-    return &e->bone_matrices[i];
+    if (e->anim.skeleton == 0) return &D_803a8578;
+    i = e->anim.skeleton->b[k];
+    if (i >= e->anim.skeleton->x4) i = e->anim.skeleton->b[0];
+    return &e->anim.bone_matrices[i];
 }
 static inline void Pos(V4 *v, M44 *m) {
     float z = m->m[2][3];
@@ -134,37 +124,37 @@ static inline void Tell(O *o, int v) {
     s->sender = 3;
     s->flag = 1;
 }
-static inline short maxhp(E *e) { return e->x310->x52; } /* as most() in 8014aa84 */
+static inline short maxhp(Character *e) { return e->health.stats->max_health; } /* as most() in 8014aa84 */
 extern "C" void fn_8013ad08(O *o) {
     /* ORIGINAL READS UNSET VALUE: w is never written; stored as q.w (DOL stores an unset float; fix for PC port) */
     float w;
     if (!o->x3c) {
         if (o->x8c != 0) {
             o->x8c = 0;
-            o->x2c->x5cc = 0;
+            o->x2c->loaded = 0;
         }
         Tick(o);
         return;
     }
     if (!o->xbc && o->x8c > 2) {
         o->x8c = 0;
-        o->x2c->x5cc = 0;
+        o->x2c->loaded = 0;
     }
-    if (o->xbf.a0) {
+    if (o->xbf.b0) {
         char buf[4];
         float d = Fireballs_FarthestDistanceSq(D_803c76ec + 0x9c8, o->x2c, o->x3c, buf);
         if (d < 0.0f) {
-            o->xbf.a0 = 0;
+            o->xbf.b0 = 0;
         } else if (d < 100.0f) {
-            o->xbf.a0 = 0;
+            o->xbf.b0 = 0;
             Tactics_NotifyNearbyLeaders(o->x3c->x310, o->x2c, 36.0f);
         }
     }
     switch (o->x8c) {
     case 0:
-        if (o->xbc && o->x2c->hp < (maxhp(o->x2c) >> 1)) {
+        if (o->xbc && o->x2c->health.hp < (maxhp(o->x2c) >> 1)) {
             if (o->x84 > o->x90) {
-                if (o->xbf.a1) {
+                if (o->xbf.b1) {
                     o->x8c = 3;
                 } else {
                     o->x8c = 1;
@@ -178,22 +168,22 @@ extern "C" void fn_8013ad08(O *o) {
         break;
     case 1:
         Tick(o);
-        if (Gone(o->x28->xfc) && o->x2c->x320 < 64.0f) {
-            Activities_StartPowerAttackRadialAxe(o->x2c->x24c);
+        if (Gone(o->x28->owner) && o->x2c->health.dist_sq < 64.0f) {
+            Activities_StartPowerAttackRadialAxe(&o->x2c->activity);
             o->x84 = 0.0f;
             o->x8c = 2;
-            o->xbf.a1 = 1;
+            o->xbf.b1 = 1;
         }
         break;
     case 2:
         o->x84 = 0.0f;
-        if (Gone(o->x28->xfc) || o->x2c->state30c.a0) {
+        if (Gone(o->x28->owner) || o->x2c->state30c.b0) {
             o->x8c = 0;
         }
         break;
     case 4:
         {
-            E *e;
+            Character *e;
             X *x;
             V4 *p;
             u8 i;
@@ -202,9 +192,9 @@ extern "C" void fn_8013ad08(O *o) {
             o->xbd = 0;
             x = o->x30;
             e = o->x2c;
-            dz = e->z - x->x5c;
-            dy = e->y - x->x58;
-            dx = e->x - x->x54;
+            dz = e->pos.z - x->x5c;
+            dy = e->pos.y - x->x58;
+            dx = e->pos.x - x->x54;
             p = o->x94[0]->get();
             Score(best, o->x2c, p, dx, dy, dz);
             for (i = 1; i < o->xbc; i ++) {
@@ -230,7 +220,7 @@ extern "C" void fn_8013ad08(O *o) {
             int k = 0;
             struct Ring *r;
             struct Slot *s;
-            o->x28->x128.a5 = 0;
+            o->x28->flags128.b5 = 0;
             r = (struct Ring *)((char *)o->x28 + 8);
             if (r->pending & 0x100000) {
                 for (; k < 10; k++) {
@@ -246,8 +236,8 @@ extern "C" void fn_8013ad08(O *o) {
     case 5:
         {
             V4 *p = Cur(o);
-            float dz = o->x2c->z - p->z;
-            float dx = o->x2c->x - p->x;
+            float dz = o->x2c->pos.z - p->z;
+            float dx = o->x2c->pos.x - p->x;
             if (dx * dx + dz * dz <= 0.040000003f) {
                 Tell(o, 0);
                 o->x8c = 7;
@@ -259,102 +249,102 @@ extern "C" void fn_8013ad08(O *o) {
         }
     case 7:
         Steer(o);
-        o->x88 += o->x28->x118;
+        o->x88 += o->x28->frame_time;
         if (o->xbe >= 4) {
             Tell(o, 0);
             o->x8c = 0;
             o->x84 = 0.0f;
-            o->x34->x74 = *o->x34->x24->x310;
+            o->x34->x74 = *((float *)o->x34->x24->health.stats);
         } else {
-            if (Gone(o->x28->xfc)) {
+            if (Gone(o->x28->owner)) {
                 Tell(o, 1);
                 o->x8c = 8;
-                o->xbf.a1 = 0;
-                Activities_StartFireThrowTwoPart(o->x2c->x24c, o->xa8[o->xbd]);
+                o->xbf.b1 = 0;
+                Activities_StartFireThrowTwoPart(&o->x2c->activity, o->xa8[o->xbd]);
                 Navigator_set_flag3c(o->x30, 1);
                 o->x88 = 0.0f;
-                o->x28->x128.a5 = 1;
+                o->x28->flags128.b5 = 1;
             }
         }
         break;
     case 8:
         Hold(o);
         fn_802556a0(D_80448bc0, 1);
-        if (o->x2c->x5cc != 0) {
+        if (o->x2c->loaded != 0) {
             o->x8c = 9;
             o->x88 = 0.0f;
         }
-        if (o->x28->xfc->x24c.a2) {
+        if (o->x28->owner->activity.data.flags.half.f2) {
             Debug_Printf(D_802fb6c8 + 0x1f2);
             o->x8c = 6;
         }
         break;
     case 9:
         {
-            C0 *c;
-            E *e;
+            PowerState *c;
+            Character *e;
             Hold(o);
-            o->x88 += o->x28->x118;
+            o->x88 += o->x28->frame_time;
             c = o->x2c->power;
             if (c) {
                 PowerState_spend_rage(c, c->power);
             }
             e = o->x2c;
-            if (e->state30c.a0) {
+            if (e->state30c.b0) {
                 V4 q;
                 Pos(&q, Bone(o->x2c, 9));
                 q.w = w;
                 Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->x2c);
                 o->x8c = 0xd;
-                o->x2c->x5cc = 0;
+                o->x2c->loaded = 0;
             }
-            if (o->x28->xfc->x24c.a2) {
-                Activities_StartFireThrow(o->x2c->x24c, o->x3c);
+            if (o->x28->owner->activity.data.flags.half.f2) {
+                Activities_StartFireThrow(&o->x2c->activity, o->x3c);
                 o->x8c = 0xb;
             }
             break;
         }
     case 0xb:
         {
-            E *e;
+            Character *e;
             Hold(o);
             e = o->x2c;
-            if (e->x5cc == 0) {
-                o->xbf.a0 = 1;
+            if (e->loaded == 0) {
+                o->xbf.b0 = 1;
                 o->x8c = 0xc;
                 fn_802556a0(D_80448bc0, 0);
-            } else if (e->state30c.a0) {
+            } else if (e->state30c.b0) {
                 V4 q;
                 Pos(&q, Bone(o->x2c, 9));
                 q.w = w;
                 Fireballs_LaunchStationary(D_803c76ec + 0x9c8, &q, o->x2c);
                 o->x8c = 0xd;
-                o->x2c->x5cc = 0;
+                o->x2c->loaded = 0;
             }
-            if (o->x28->xfc->x24c.a2) {
+            if (o->x28->owner->activity.data.flags.half.f2) {
                 o->x8c = 6;
             }
             break;
         }
     case 0xc:
         Hold(o);
-        if (o->x28->xfc->x24c.a2) {
+        if (o->x28->owner->activity.data.flags.half.f2) {
             o->xbe++;
             o->x8c = 6;
         }
         break;
     case 0xd:
         {
-            M *m;
+            CombatManager *m;
             Hold(o);
             fn_802556a0(D_80448bc0, 0);
             m = o->x28;
-            if (m->xfc->x24c.a2) {
-                m->x128.a5 = 0;
+            if (m->owner->activity.data.flags.half.f2) {
+                m->flags128.b5 = 0;
                 Tell(o, 0);
             o->x8c = 0;
                 o->x84 = 0.0f;
-                o->x34->x74 = *o->x34->x24->x310;
+                o->x34->x74 = *((float *)o->x34->x24->health.stats);
             }
             break;
         }

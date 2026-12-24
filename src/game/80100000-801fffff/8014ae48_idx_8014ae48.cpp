@@ -43,3 +43,7 @@ extern "C" void idx_8014ae48(O *o, Ent *a, int b)
     if (o->x2dc[7])
         fn_8014c924(o->x34c, b);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent, sizeof(Ent) == sizeof(Shared_Character));

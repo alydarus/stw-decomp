@@ -68,3 +68,10 @@ void fn_8012ed40(Attack *o, Character *hit, int force) {
     if (!force && hit != o->navigator->target && !attacker_in_front_of(o->man, hit, 0.0f)) return;
     Start(o, hit, force);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(BattleStats, AT(BattleStats, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) && AT(BattleStats, f79, Shared_BattleStats, flags79) && AT(BattleStats, f7a, Shared_BattleStats, flags7a));
+SAME_LAYOUT(Man, AT(Man, stats, Shared_Character, health.stats) && AT(Man, dist_sq, Shared_Character, health.dist_sq) && AT(Man, f352, Shared_Character, health.flags42));
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid));
+SAME_LAYOUT(Mode, AT(Mode, melee_flag, Shared_CombatManager, melee_flag));

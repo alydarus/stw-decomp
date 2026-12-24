@@ -12,33 +12,18 @@
    Constants checked in .sdata2: 0.0f r2-0x5f34, 0.1f r2-0x5f50, 1.0f r2-0x5f4c, 0.5f r2-0x5f48, 1e30f r2-0x5f30. */
 /* 8020610c forwards r3 to 8007c188, which updates the 32-bit RNG seed at 80479650. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-typedef struct Bits8 { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Bits8;
-typedef struct Activity { u16 : 1, f1 : 1, f2 : 1, : 1, f4 : 1, : 6, f11 : 1, : 4; } Activity;
 typedef struct Flags77 { u8 : 7, instant_collision : 1; } Flags77;
-typedef struct Stats { char p0[0x77]; Flags77 f77; } Stats;
-typedef struct Fighter {
-    char p0[0x24c];
-    Activity activity;
-    char p24e[0x30c - 0x24e];
-    Bits8 f30c;
-    char p30d[0x310 - 0x30d];
-    Stats *stats;
-    char p314[0x334 - 0x314];
-    f32 guard;
-    char p338[0x350 - 0x338];
-    u8 skill;
-    char p351[0x450 - 0x351];
-    char moves[4];
-} Fighter;
-typedef struct Squad { char p0[0xfc]; Fighter *leader; } Squad;
+typedef struct Squad { char p0[0xfc]; Character *leader; } Squad;
 typedef struct Melee {
     char p0[0x28];
     Squad *squad;
-    Fighter *self;
+    Character *self;
     void *sm;
     char p34[8];
-    Fighter *target;
+    Character *target;
     char p40[0xc];
     f32 timer;
     f32 x50;
@@ -60,23 +45,23 @@ typedef struct Melee {
 
 extern int sda_m6630;
 void MeleeModule_choose_state(Melee *m);
-u8 Path_IsCharacterBlocked(char *moves, Fighter *target);
-int Character_PathTo(Fighter *self, Fighter *target);
+u8 Path_IsCharacterBlocked(char *moves, Character *target);
+int Character_PathTo(Character *self, Character *target);
 void fn_8014218c(Melee *m);
 void fn_8012b8c4(void *sm);
 void fn_80142738(Melee *m, int mode);
 f32 Rng_float(int *rng);
 
-static inline u16 hit_pending(const Activity *a)
+static inline u16 hit_pending(const ActivityData *a)
 {
-    return a->f4;
+    return a->flags.half.f4;
 }
 
-static inline void set_0812(Activity *a)
+static inline void set_0812(ActivityData *a)
 {
-    a->f1 = 1;
-    a->f4 = 1;
-    a->f11 = 1;
+    a->flags.half.f1 = 1;
+    a->flags.half.f4 = 1;
+    a->flags.half.f11 = 1;
 }
 
 void fn_80141f68(Melee *m)
@@ -90,23 +75,23 @@ void fn_80141f68(Melee *m)
         return;
     }
     busy = 1;
-    if (!m->squad->leader->activity.f2) {
-        if (!m->squad->leader->activity.f1) busy = 0;
+    if (!m->squad->leader->activity.data.flags.half.f2) {
+        if (!m->squad->leader->activity.data.flags.half.f1) busy = 0;
     }
     if (!busy) {
-        if (m->f65.b20 && m->self->f30c.b80 && hit_pending(&m->self->activity)) {
-            Fighter *f = m->self;
-            set_0812(&f->activity);
+        if (m->f65.b2 && m->self->state30c.b0 && hit_pending(&m->self->activity.data)) {
+            Character *f = m->self;
+            set_0812(&f->activity.data);
         } else {
             return;
         }
     }
-    m->f65.b20 = 0;
+    m->f65.b2 = 0;
     {
-        Fighter *self = m->self;
-        Fighter *target = m->target;
-        if (self->stats->f77.instant_collision)
-            res = Path_IsCharacterBlocked(self->moves, target);
+        Character *self = m->self;
+        Character *target = m->target;
+        if (self->health.stats->flags77.b7)
+            res = Path_IsCharacterBlocked((char *)&self->path, target);
         else
             res = Character_PathTo(self, target);
     }
@@ -117,15 +102,15 @@ void fn_80141f68(Melee *m)
         fn_8012b8c4(m->sm);
     m->x50 = 0.0f;
     fn_80142738(m, 3);
-    scale = 0.1f * (f32)m->self->skill;
+    scale = 0.1f * (f32)m->self->health.retaliate_level;
     delay = m->delay;
-    if (m->target && m->target->guard > 0.1f * (f32)m->target->skill) scale = 1.0f;
+    if (m->target && m->target->health.x24 > 0.1f * (f32)m->target->health.retaliate_level) scale = 1.0f;
     m->timer = 0.5f * (scale * Rng_float(&sda_m6630)) + delay;
     m->timer = 0.5f * scale + m->timer;
     if (m->combo) {
         m->x7a = 0;
         m->x7b = 0;
-        m->f79.b08 = 0;
+        m->f79.b4 = 0;
         m->x80 = 1e30f;
         m->combo = 0;
         m->x7c = 0;

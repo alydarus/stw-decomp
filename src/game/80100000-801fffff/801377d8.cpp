@@ -94,3 +94,7 @@ extern "C" void fn_801377d8(TacticalModule *o, f32 stepLength) {
     o->steering->radius = k;
     o->f7c.a2 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, slot, Shared_Character, health.slot));

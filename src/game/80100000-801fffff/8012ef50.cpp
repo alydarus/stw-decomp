@@ -48,3 +48,8 @@ extern "C" void fn_8012ef50(Block *block, float least) {
         block->timer = least;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Stats, AT(Stats, block_up_time, Shared_BattleStats, block_up_time));
+SAME_LAYOUT(Unit, AT(Unit, stats, Shared_Character, health.stats));

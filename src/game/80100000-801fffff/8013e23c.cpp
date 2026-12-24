@@ -23,18 +23,12 @@ struct V4 {
     V4 operator+(const V4 &b) const { return V4(x + b.x, y + b.y, z + b.z); }
     void rotY(f32 a) { f32 ox = x; f32 c = cosf(a); f32 s = sinf(a); x = x * c + z * s; z = ox * -s + z * c; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Frame { char p0[0x14]; V4 move; };
-struct Animations { char p0[0xc]; Frame *frame[0x100]; };
-struct Character {
-    char p0[0x14];
-    V4 pos;
-    char p24[0xa8 - 0x24];
-    f32 radius;
-    char pac[0x188 - 0xac];
-    Animations *animations;
-    char p18c[0x24c - 0x18c];
-    char player[0x450 - 0x24c];
-    char navigator[4];
+struct Skeleton { char p0[0xc]; Frame *frame[0x100]; };
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
     f32 Radius() const { return radius; }
 };
 struct Attack {
@@ -58,11 +52,11 @@ extern "C" u8 fn_8013e23c(Attack *o, f32 angle)
     } else {
         return 0;
     }
-    V4 move = o->owner->animations->frame[frame]->move;
+    V4 move = o->owner->anim.skeleton->frame[frame]->move;
     move.y = 0.0f;
     move.rotY(angle);
     V4 place = o->owner->pos + move;
-    if (Path_IsWalkBlocked(o->owner->navigator, 0, &place, -2, 1, o->owner->Radius())) return 0;
-    fn_8001f080(o->owner->player, kind, 0, 1, 1, angle);
+    if (Path_IsWalkBlocked(&o->owner->path, 0, &place, -2, 1, ((const CharacterFns *)o->owner)->Radius())) return 0;
+    fn_8001f080(&o->owner->activity, kind, 0, 1, 1, angle);
     return 1;
 }

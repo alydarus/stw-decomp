@@ -6,55 +6,21 @@
 /* BattleStats +0x5c/+0x60/+0x61 are the two block thresholds and block skill. The comparisons sign-extend their bytes. 8003aee8 forwards the second actor position, with the angular limit in f1. */
 #include "match/ctx.h"
 #include "include/game_enums.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct Stats {
-    char p0[0x5c];
-    s8 mullered_block_count;
-    char p5d;
-    u8 counterstrike_action;
-    char p5f;
-    s8 block_skill;
-    s8 totally_mullered_block_count;
-    s8 block_up_time;
-    char p63[0x7a - 0x63];
-    B8 f7a;
-    B8 f7b;
-} Stats;
-typedef struct Ch {
-    char p0[0x310];
-    Stats *stats;
-    char p314[0x340 - 0x314];
-    s8 hits;
-    s8 blocks;
-    char p342[0x34c - 0x342];
-    int mode;
-    char p350[2];
-    B8 f352;
-} Ch;
-typedef struct Brain { char p0[0x12c]; int stance; char p130[0x138 - 0x130]; int state; } Brain;
 typedef struct PlayerProgress { char p0[0x10]; f32 invisible_time; } PlayerProgress; /* timers[2] of 80055720, set by Character_Invisible 80055c1c */
 typedef struct PowerState { char p0[0x1d]; u8 guard; } PowerState;
-typedef struct Move { char p0[0x61c]; int id; } Move;
-typedef struct Foe {
-    char p0[0xbc];
-    PlayerProgress *progress;
-    PowerState *power;
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    Move *move;
-    char p18c[0x548 - 0x18c];
-    Brain *brain;
-} Foe;
+typedef struct Skeleton { char p0[0x61c]; int id; } Skeleton;
 typedef struct Guard {
     char p0[0x28];
-    Brain *brain;
-    Ch *owner;
+    CombatManager *brain;
+    Character *owner;
     void *navigator;
     char p34[4];
     s16 timer;
     char p3a[0x44 - 0x3a];
-    Ch *attacker;
+    Character *attacker;
     char p48[4];
     f32 block_time_left;
     f32 next_time;
@@ -66,17 +32,17 @@ typedef struct Guard {
     char p68[4];
     int state;
     int mode;
-    B8 f74;
-    B8 f75;
+    Bits8 f74;
+    Bits8 f75;
 } Guard;
 
 extern f32 D_80360434[3];
 extern int sda_m6630;
 f32 Rng_float(int *rng);
-u8 attacker_in_front_of(Ch *c, Foe *f, f32 t);
-void BlockModule_retarget(Guard *g, Foe *f, int how);
-void fn_8012eaac(Guard *g, Foe *f, int how, int forced);
-u8 BlockModule_decide(Guard *g, Foe *f, int how);
+u8 attacker_in_front_of(Character *c, Character *f, f32 t);
+void BlockModule_retarget(Guard *g, Character *f, int how);
+void fn_8012eaac(Guard *g, Character *f, int how, int forced);
+u8 BlockModule_decide(Guard *g, Character *f, int how);
 void fn_8012ef50(Guard *g, f32 t);
 
 static inline void reset(Guard *g)
@@ -96,8 +62,8 @@ static inline void reset(Guard *g)
     g->f75.b3 = 0;
     g->mode = 0xb;
     g->last_guard_time = -1.0f;
-    if (g->owner->mode == 5) aggr = 5;
-    else aggr = g->owner->stats->block_skill;
+    if (g->owner->health.mode == 5) aggr = 5;
+    else aggr = g->owner->health.stats->block_skill;
     if (aggr >= 0x50) {
         now = D_80360434[0];
         g->next_time = 0.15f + (0.25f * Rng_float(&sda_m6630) + now);
@@ -107,12 +73,12 @@ static inline void reset(Guard *g)
     }
 }
 
-void fn_8012e6ac(Guard *g, Foe *f, int how)
+void fn_8012e6ac(Guard *g, Character *f, int how)
 {
-    Ch *o;
-    Stats *st;
+    Character *o;
+    BattleStats *st;
     u8 tired;
-    if (g->brain->state == 6 || (f && f->brain && f->brain->state == 8)) {
+    if (g->brain->battle_mode_b == 6 || (f && f->combat_mgr && f->combat_mgr->battle_mode_b == 8)) {
         if (g->f74.b3) reset(g);
         return;
     }
@@ -123,15 +89,15 @@ void fn_8012e6ac(Guard *g, Foe *f, int how)
     }
     if (how == 0) return;
     o = g->owner;
-    if (o->f352.b0) {
-        if (how != 1 || !o->stats->f7a.b0) {
+    if (o->health.flags42.b0) {
+        if (how != 1 || !o->health.stats->flags7a.b0) {
             g->f75.b2 = 0;
             g->state = 3;
             g->timer = 0;
             return;
         }
     }
-    if (!o->stats->f7a.b1) {
+    if (!o->health.stats->flags7a.b1) {
         if (!attacker_in_front_of(o, f, 0.0f)) return;
     }
     if (g->f74.b3) {
@@ -139,14 +105,14 @@ void fn_8012e6ac(Guard *g, Foe *f, int how)
         return;
     }
     if (g->next_time > D_80360434[0]) return;
-    if (g->brain->stance == 1) return;
+    if (g->brain->script_override == 1) return;
     if (f->char_type == CT_THE_SPARTAN) {
         if (f->progress->invisible_time > 0.0f) return;
-        if (g->owner->stats->f7b.b2 && f->move->id == 0x53) return;
+        if (g->owner->health.stats->flags7b.b2 && f->anim.skeleton->id == 0x53) return;
     }
     o = g->owner;
-    st = o->stats;
-    if (o->hits >= st->mullered_block_count || o->blocks >= st->totally_mullered_block_count) tired = 1;
+    st = o->health.stats;
+    if (o->health.muller_count_a >= st->mullered_block_count || o->health.muller_count_b >= st->totally_mullered_block_count) tired = 1;
     else tired = 0;
     if (tired && how <= 2) fn_8012eaac(g, f, how, 1);
     else if (BlockModule_decide(g, f, how)) fn_8012eaac(g, f, how, 0);

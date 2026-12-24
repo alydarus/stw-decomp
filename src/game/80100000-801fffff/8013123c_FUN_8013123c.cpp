@@ -5,28 +5,22 @@
  * 8013123c. See w6_types.h for activity, state30c and Health.attack_state. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef short s16;
 typedef float f32;
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Clock { f32 now, step; u8 x8; f32 xc, x10; };
-struct Character {
-    char p0[0x24c];
-    Bits activityFlags;
-    char p24d[0x343 - 0x24d];
-    s8 hit_count;
-    char p344[4];
-    int attack_state;    /* 0, 2 or 3, set by the activities (80023b50, 80023bec) */
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
     bool Busy() const {
         bool r = true;
-        if (!activityFlags.b2)
-            if (!activityFlags.b1) r = false;
+        if (!activity.data.flags.half.f2)
+            if (!activity.data.flags.half.f1) r = false;
         return r;
     }
 };
-struct CombatManager { char p0[0xfc]; Character *owner; };
 /* the module of 801305b8 */
 struct Counter {
     char p0[0x28];
@@ -39,7 +33,7 @@ struct Counter {
     char p40[4];
     f32 until;
     char p48[4];
-    Bits flags;
+    Bits8 flags;
     s8 savedHitCount;
 };
 extern "C" {
@@ -50,13 +44,13 @@ void fn_8013123c(Counter *m);
 }
 void fn_8013123c(Counter *m) {
     u8 active = m->flags.b1;
-    if (!active && m->savedHitCount < m->owner->hit_count) {
+    if (!active && m->savedHitCount < m->owner->health.hit_count) {
         fn_801313e8(m, 0);
-    } else if (active && (!m->target || m->target->attack_state < 2)) {
+    } else if (active && (!m->target || m->target->health.attack_state < 2)) {
         fn_801313e8(m, 0);
-    } else if (fn_80131388(m) && (m->manager->owner->Busy() || (m->until >= D_80360434.now && m->owner->activityFlags.b4))) {
+    } else if (fn_80131388(m) && (((const CharacterFns *)m->manager->owner)->Busy() || (m->until >= D_80360434.now && m->owner->activity.data.flags.half.f4))) {
         if (m->until >= D_80360434.now) m->hold = 85;
-        else if (m->target && m->target->attack_state >= 1) m->hold = 66;
+        else if (m->target && m->target->health.attack_state >= 1) m->hold = 66;
         else m->hold = 31;
     } else {
         m->hold = 0;
