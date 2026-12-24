@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { ActivityData base; char p10[0x38 - 0x10]; int x38; char p3c[0x44 - 0x3c]; int x44; Bits8 f48; } S;
+typedef struct { ActivityData base; char p10[0x38 - 0x10]; int step; char p3c[0x44 - 0x3c]; int event; Bits8 f48; } S;    /* event: the next one of the clip, 801cd4e4 */
 extern char D_803af484[];
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
@@ -41,20 +41,20 @@ void Act1a_Charge_AnimEnded(S *s) {
     Character *e;
     s->f48.b1 = 0;
     s->f48.b2 = 0;
-    s->x44 = 0;
+    s->event = 0;
     e = s->base.owner;
     switch (e->anim.clip_id) {
     case 0xb: case 0x14: case 0x3b:
         setanim(e, 0x3c, 1);
-        s->x38 = 1;
+        s->step = 1;
         break;
     case 0x3c: case 0x3f:
-        if (s->x38 == 1) {
+        if (s->step == 1) {
             restart(e);
-        } else if (s->x38 == 2) {
+        } else if (s->step == 2) {
             if (e->char_type == 9) SoundEvents_PlayOnCharacter(D_803af484, 0x7d, e);
             setanim(s->base.owner, 0x3d, 1);
-            s->x38 = 3;
+            s->step = 3;
         }
         break;
     case 0x3d:
@@ -69,7 +69,7 @@ void Act1a_Charge_AnimEnded(S *s) {
         } else {
             setanim(e, 0x1a, 1);
         }
-        s->x38 = 4;
+        s->step = 4;
         break;
     case 0x1a:
         restart(e);

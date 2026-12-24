@@ -18,9 +18,9 @@ static inline int rndi(float q) {
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 struct M4 { f32 m[16]; };
 struct TT;
-struct Skeleton { char p0[4]; int bone_count; char p8[4]; TT *anim_data[(0x624 - 0xc) / 4]; u8 bone_map; char p625[8]; u8 x62d; };
-struct PlayerProgress { char p0[8]; f32 x8; };
-struct TT { char p0[0x31]; u8 x31; };
+struct Skeleton { char p0[4]; int bone_count; char p8[4]; TT *anim_data[(0x624 - 0xc) / 4]; u8 bone_map; char p625[8]; u8 bone_map9; };
+struct PlayerProgress { char p0[8]; f32 flaming_arrows_time; };    /* 80055720 */
+struct TT { char p0[0x31]; u8 event_frame; };
 struct TE { char p0[0xc]; TT *xc; };
 struct Obj;
 struct VO {
@@ -53,7 +53,7 @@ static inline M4 *getm(Character *o)
 {
     u8 i;
     if (o->anim.skeleton == 0) return &D_803ca968;
-    i = o->anim.skeleton->x62d;
+    i = o->anim.skeleton->bone_map9;
     if (i >= o->anim.skeleton->bone_count) i = o->anim.skeleton->bone_map;
     return &((M4 *)o->anim.bone_matrices)[i];
 }
@@ -61,7 +61,7 @@ static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y;
 static inline int bflag(Character *o, f32 z)
 {
     int f = 0;
-    if (o->progress && o->progress->x8 != z) f = 1;
+    if (o->progress && o->progress->flaming_arrows_time != z) f = 1;
     return f;
 }
 
@@ -90,7 +90,7 @@ extern "C" void Act62_FireThrow_Update(S *s)
             q->yaw = r;
         }
     }
-    if (s->base.owner->anim.time >= sda2_m4e28 * (f32)s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id]->x31) {
+    if (s->base.owner->anim.time >= sda2_m4e28 * (f32)s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id]->event_frame) {
         f32 w;
         V4 d;
         V4 ps;

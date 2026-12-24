@@ -38,7 +38,7 @@ void MatrixBlock_StartClip(void *, void *);
 }
 struct Model {
     char p0[0x14];
-    char x14[0xe0 - 0x14];
+    char pos[0xe0 - 0x14];
     char player[0x188 - 0xe0];
     Skeleton *skeleton;
     Matrix *bones;
@@ -156,12 +156,12 @@ void Act63_PowerballVolley::Update() {
         break;
     }
     }
-    hover_height(state < DONE, model->x14, 1, 1);
+    hover_height(state < DONE, model->pos, 1, 1);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Model, AT(Model, x14, Shared_Character, pos) && AT(Model, player, Shared_Character, anim) && AT(Model, skeleton, Shared_Character, anim.skeleton) &&
+SAME_LAYOUT(Model, AT(Model, pos, Shared_Character, pos) && AT(Model, player, Shared_Character, anim) && AT(Model, skeleton, Shared_Character, anim.skeleton) &&
     AT(Model, bones, Shared_Character, anim.bone_matrices) && AT(Model, frame, Shared_Character, anim.frame) && AT(Model, time, Shared_Character, anim.time) &&
     AT(Model, speed, Shared_Character, anim.speed) && AT(Model, loopStart, Shared_Character, anim.loop_start) && AT(Model, loopLength, Shared_Character, anim.loop_length) &&
     AT(Model, loopFrame, Shared_Character, anim.loop_end_frame) && AT(Model, animation, Shared_Character, anim.clip_id) && AFTER(Model, animation, Shared_Character, anim.flags));

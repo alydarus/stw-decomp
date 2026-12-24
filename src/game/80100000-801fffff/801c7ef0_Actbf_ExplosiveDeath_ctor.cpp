@@ -11,14 +11,14 @@ typedef struct { char p[0x77]; struct F8 f77; } Q310;
 typedef struct { char p[0x77]; u8 b0 : 2, m : 2, b4 : 4; } Q310b;
 typedef struct {
     char p[0x14];
-    char x14[0xe0 - 0x14];
+    char pos[0xe0 - 0x14];
     char anim[0x194 - 0xe0];
     int anim_frame;
     f32 anim_time, anim_rate, anim_time_prev, anim_frame_err;
     int anim_frame_end, anim_id;
     struct F8 f1b0;
     char p1b1[0x22c - 0x1b1];
-    f32 x22c;
+    f32 corpse_time;
     char p230[0x233 - 0x230];
     struct F8 f233;
     struct F8 f234;
@@ -131,14 +131,14 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Act
                 x30 = 4;
             } else {
                 fn_801806ac(&x34, SoundTables_PickCharacterSound(a, 0x1e));
-                if (x38) FxHandle_play(&x34, a->x14);
+                if (x38) FxHandle_play(&x34, a->pos);
                 if (f || a->stats->m == 2) {
                     x18 = 0.5f + Rng_float(&sda_m6630);
                 } else {
                     f32 r = Rng_float(&sda_m6630);
                     x18 = 2.0f * r + 2.0f;
                 }
-                x18 = x18 - a->x22c;
+                x18 = x18 - a->corpse_time;
                 if (x18 > 0.0f) {
                     setState(a, 0x17);
                     if (x2c) {
@@ -161,10 +161,10 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Act
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Q310b, AFTER(Q310b, p, Shared_BattleStats, flags77));
-SAME_LAYOUT(Character, AT(Character, x14, Shared_Character, pos) && AT(Character, anim, Shared_Character, anim) && AT(Character, anim_frame, Shared_Character, anim.frame) &&
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, anim, Shared_Character, anim) && AT(Character, anim_frame, Shared_Character, anim.frame) &&
     AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) &&
     AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Character, anim_id, Shared_Character, anim.clip_id) &&
-    AT(Character, f1b0, Shared_Character, anim.flags) && AT(Character, x22c, Shared_Character, corpse_time) && AT(Character, f233, Shared_Character, flags233) &&
+    AT(Character, f1b0, Shared_Character, anim.flags) && AT(Character, corpse_time, Shared_Character, corpse_time) && AT(Character, f233, Shared_Character, flags233) &&
     AT(Character, f234, Shared_Character, flags234) && AT(Character, f308, Shared_Character, flags308) && AT(Character, f30c, Shared_Character, state30c) &&
     AT(Character, stats, Shared_Character, health.stats) && AT(Character, hp, Shared_Character, health.hp) && AT(Character, path, Shared_Character, path) &&
     AT(Character, order_next, Shared_Character, order_next));
