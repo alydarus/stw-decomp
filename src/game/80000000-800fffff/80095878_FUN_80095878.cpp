@@ -1,14 +1,10 @@
 /* 80095878 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Add__13Kind_8031B3D8FP9Character */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character {
-    char p0[0x5d1];
-    Bits flags5d1;
-};
 struct ModelTable { void *model[10]; u8 x28; };
 struct Interface1 { virtual void a(); };
 struct Interface2 { virtual void a(); };
@@ -33,5 +29,5 @@ void Kind_8031B3D8::Add(Character *c) {
     CharacterKind_GetScale(this, 9, &scale);
     character = c;
     Character_AttachToKind(character, this, 9, size, scale);
-    character->flags5d1.b7 = 0;
+    character->flags5d1.b0 = 0;
 }

@@ -5,16 +5,10 @@
    the file "shadow" (0x80096ca4), with the matrix that 800479a0 makes from the ground plane under the character. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character {
-    char p0[0x18c];
-    void *bone_matrices;    /* character_generated.h +0x18c */
-    char p190[0xa3];
-    Bits flags233;
-};
 struct ModelTable { void *model[10]; u8 x28; };
 struct Interface1 { virtual void a(); };
 struct Interface2 { virtual void a(); };
@@ -46,8 +40,8 @@ void AresKind::DrawShadow() {
     if (count) {
         for (i = 0; i < 5; i++) {
             c = character[i];
-            if (c && c->flags233.b2) {
-                if ((u8)Character_GetShadowMatrix(c, matrix, &near)) fn_8020b12c(&shadow, c->bone_matrices, matrix);
+            if (c && c->flags233.b5) {
+                if ((u8)Character_GetShadowMatrix(c, matrix, &near)) fn_8020b12c(&shadow, ((void *)c->anim.bone_matrices), matrix);
             }
         }
     }

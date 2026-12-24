@@ -3,6 +3,7 @@
    nodes: 8005d0b8 fills dead, flags233_bit80 and flags233_bit20 from flags233 (character_generated.h).
    8005d0b8 copies masks 0x40 (dead), 0x80 and 0x20 from Character.flags233 into node bytes +0x10..12. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef struct Node
 {
   float x;
@@ -17,15 +18,6 @@ typedef struct Node
   u8 neighbour_count;
   float dist[15];
 } Node;
-typedef struct Character
-{
-  char p0[0x570];
-  void **neighbours;
-  char p574[4];
-  float *neighbour_dist2;
-  char p57c[4];
-  int neighbour_count;
-} Character;
 typedef struct ActiveCharacters
 {
   Character **sorted;
@@ -64,8 +56,8 @@ inline static void sortNode(Node *n)
 
 }
 
-static inline void **links(Character *o) { return o->neighbours; }
-static inline float *dists(Character *o) { return o->neighbour_dist2; }
+static inline void **links(Character *o) { return ((void **)o->nearby.items); }
+static inline float *dists(Character *o) { return ((float *)o->nearby_dist2.items); }
 static inline Node *node(ActiveCharacters *m, u16 i) { return &m->nodes[i]; }
 void ActiveCharacters_FindNeighbours(ActiveCharacters *m)
 {
@@ -110,7 +102,7 @@ void ActiveCharacters_FindNeighbours(ActiveCharacters *m)
         float *pd;
         u8 k;
         if (node(m, i)->dead || node(m, i)->flags233_bit80 || node(m, i)->flags233_bit20) continue;
-        m->sorted[i]->neighbour_count = node(m, i)->neighbour_count;
+        m->sorted[i]->nearby_count = node(m, i)->neighbour_count;
         pa = links(m->sorted[i]);
         pd = dists(m->sorted[i]);
         for (k = 0; k < node(m, i)->neighbour_count; k++) {

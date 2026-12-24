@@ -5,11 +5,10 @@
    80043dc8 takes just the Character pointer. think: 80043dc8 prints "CHARACTER::think.  Activity has no owning character: %d" when the order has no owner. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
-struct Character { char p[0x233]; B8 flags233; char pad[0xea0 - 0x234]; };
 struct RGBA { u8 r, g, b, a; };
 extern signed char sda13_m75f4;
 extern u32 sda13_m75f8;

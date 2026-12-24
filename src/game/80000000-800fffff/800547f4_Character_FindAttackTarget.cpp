@@ -4,69 +4,22 @@
 //CPP
 #include "match/ctx.h"
 
-struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} };
-typedef struct 
-{
-  u8 a0 : 1;
-  u8 a1 : 1;
-  u8 a2 : 1;
-  u8 a3 : 1;
-  u8 a4 : 1;
-  u8 a5 : 1;
-  u8 a6 : 1;
-  u8 a7 : 1;
-} F8;
+struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 double __frsqrte(double);
 extern "C" float D_804782E0[16];
-typedef struct 
-{
-  char p[0x52];
-  short x52;
-} S;
-typedef struct 
-{
-  char p[0x14];
-  float pos_x;
-  float pos_y;
-  float pos_z;
-  char p20[0xc4 - 0x20];
-  int char_type;
-  char pc8[0x234 - 0xc8];
-  F8 f234;
-  char p235[0x310 - 0x235];
-  S *stats;
-} E;
-typedef struct 
-{
-  char p[0x14];
-  float pos_x;
-  float pos_y;
-  float pos_z;
-  char p20[0x588 - 0x20];
-  E **enemies;
-  char p58c[4];
-  float *enemy_dist2;
-  char p594[4];
-  int enemy_count;
-  char p59c[0x614 - 0x59c];
-  void *cell;
-} O;
-typedef struct 
-{
-  float x;
-  float y;
-  float z;
-} V3;
-extern "C" u8 GridElement_find_attackable(void *, O *, float, float, V3 *, int, float *);
-extern "C" E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r);
-E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
+extern "C" u8 GridElement_find_attackable(void *, Character *, float, float, V3 *, int, float *);
+extern "C" Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, int xa, float r);
+Character *Character_FindAttackTarget(Character *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
 {
   f32 tmp;
   float loc;
   int n;
   float dy;
   float r2;
-  E *e;
+  Character *e;
   float k;
   int off;
   int bits;
@@ -75,7 +28,7 @@ E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
   float w;
   float dz;
   float x;
-  E *res;
+  Character *res;
   float dx;
   float dot;
   r2 = r * r;
@@ -85,13 +38,13 @@ E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
   for (i = 0; i < n; i++)
   {
     off = i * 4;
-    e = *(E **)((char *)o->enemies + off);
+    e = *(Character **)((char *)o->enemies.items + off);
     if (e == 0)
       break;
-    if (chk && e->f234.a1)
+    if (chk && e->flags234.b1)
       continue;
-    D3 d(e->pos_x - o->pos_x, e->pos_y - o->pos_y, e->pos_z - o->pos_z);
-    w = *(float *)((char *)o->enemy_dist2 + off);
+    V4 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
+    w = *(float *)((char *)((float *)o->enemy_dist2.items) + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;
@@ -144,7 +97,7 @@ E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
       res = e;
     }
   }
-  *out = GridElement_find_attackable(o->cell, o, best, r, dir, xa, &loc);
+  *out = GridElement_find_attackable(((void *)o->link.cell), o, best, r, dir, xa, &loc);
   if (*out != 0)
     res = 0;
   return res;

@@ -13,26 +13,10 @@ typedef unsigned char u8;
 typedef float f32;
 typedef unsigned int u32;
 #include "include/game_enums.h"
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+#include "include/shared/character.h"
 struct Lighting { char p0[4]; };
-struct Vec4 { f32 x, y, z, w; };
 struct MorphTrack { u32 count; };
 struct Skeleton { char p0[0x620]; MorphTrack *morph; };
-struct Character {
-    char p0[0xc4];
-    int char_type;
-    char pc8[0xc0];
-    Skeleton *skeleton;
-    void *bone_matrices;    /* character_generated.h +0x18c */
-    char p190[0x8];
-    f32 anim_time;
-    char p19c[0x3c];
-    Vec4 to_camera;
-    char p1e8[0x4b];
-    Bits flags233;
-    char p234[0xc0c];
-    Lighting lighting;
-};
 struct ModelTable { void *model[10]; u8 x28; };
 struct Interface1 { virtual void a(); };
 struct Interface2 { virtual void a(); };
@@ -60,7 +44,7 @@ void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Lighting *, int);
 void fn_80203a18(State *);
 void fn_80203aec(State *);
-int fn_8020e020(Display *, void *bone_matrices, const Vec4 *, u8 morphed, int);
+int fn_8020e020(Display *, void *bone_matrices, const V4 *, u8 morphed, int);
 f32 *AnimClip_SampleByteTracks(const MorphTrack *, f32 time);
 int Random_next(int *seed);
 f32 Random_float(int *seed);
@@ -78,7 +62,7 @@ struct Kind_8031B168 : CharacterKind {    /* vtable 0x8031B168 */
 void Kind_8031B168::Draw() {
     Character *c = character;
     if (c) {
-        if (c->flags233.b2) {
+        if (c->flags233.b5) {
             u32 tracks;
             f32 *from;
             u32 targets;
@@ -91,15 +75,15 @@ void Kind_8031B168::Draw() {
                 TextureRef *t = texture.ref;
                 if (t) TextureSet_Bind(t->set, t->index);
             }
-            CharacterLighting_Apply(&character->lighting, 0);
+            CharacterLighting_Apply(&(*(Lighting *)&character->highlights), 0);
             if (character->char_type == CT_MEDUSA) fn_80203a18(&D_803d6c24.xea0);
             c = character;
             morphed = 0;
-            tracks = c->skeleton->morph ? c->skeleton->morph->count : 0;
+            tracks = c->anim.skeleton->morph ? c->anim.skeleton->morph->count : 0;
             if (tracks) morphed = 1;
-            fn_8020e020(&display, c->bone_matrices, &c->to_camera, morphed, 1);
+            fn_8020e020(&display, ((void *)c->anim.bone_matrices), &c->to_eye, morphed, 1);
             if (morphed) {
-                from = AnimClip_SampleByteTracks(character->skeleton->morph, character->anim_time);
+                from = AnimClip_SampleByteTracks(character->anim.skeleton->morph, character->anim.time);
                 targets = face.count;
                 for (i = 0; i < targets; i++) {
                     if (i < tracks) {
@@ -108,7 +92,7 @@ void Kind_8031B168::Draw() {
                         D_8031b038[i] = Random_float(&sda_m662c);
                     }
                 }
-                fn_802733ec(&face, character->bone_matrices, D_8031b038, 0);
+                fn_802733ec(&face, ((void *)character->anim.bone_matrices), D_8031b038, 0);
             }
         } else if (c->char_type == CT_MEDUSA) {
             fn_80203aec(&D_803d6c24.xea0);

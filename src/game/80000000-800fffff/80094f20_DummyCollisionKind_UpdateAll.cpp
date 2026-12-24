@@ -3,14 +3,11 @@
    (include/include/game_enums.h). Methods by table slot, from the bodies of the sibling classes. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Character {
-    char p0[0x608];
-    Character *next;
-};
-struct CharacterList {
+struct OwnCharacterList {
     Character *first, *last;
     int count;
 };
@@ -29,11 +26,11 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" void Character_UpdatePoseStatic(Character *);
 struct DummyCollisionKind : CharacterKind {
     char p54[0x21c];
-    CharacterList list;
+    OwnCharacterList list;
     void UpdateAll();    /* vtable slot +0x60 */
 };
 void DummyCollisionKind::UpdateAll() {
     if (list.count) {
-        for (Character *c = list.first; c; c = c->next) Character_UpdatePoseStatic(c);
+        for (Character *c = list.first; c; c = c->next_free) Character_UpdatePoseStatic(c);
     }
 }

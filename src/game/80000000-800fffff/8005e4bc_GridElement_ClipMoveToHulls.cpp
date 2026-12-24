@@ -12,43 +12,29 @@ struct V4 {
     V4(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
     V4 &operator+=(const V4 &v) { x += v.x; y += v.y; z += v.z; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 static inline V4 operator*(f32 k, const V4 &v) { return V4(v.x * k, v.y * k, v.z * k); }
-struct Fighter;
-struct Moves {
-    u8 m0 : 1, airborne : 1, m2 : 1, m3 : 1, falling : 1, m5 : 1, m6 : 1, m7 : 1;
-    u8 n0 : 1, n1 : 1, n2 : 1, landing : 1, n4 : 1, n5 : 1, n6 : 1, n7 : 1;
-    u8 p2[0xc - 2];
-    void *vtable;
-    u8 p10[0x80 - 0x10];
-    Fighter *owner;
-};
-struct Fighter {
-    u8 pad0[0x234];
-    u8 short_step : 1, s1 : 1, s2 : 1, s3 : 1, s4 : 1, s5 : 1, s6 : 1, s7 : 1;
-    u8 pad235;
-    u8 t0 : 1, t1 : 1, t2 : 1, t3 : 1, t4 : 1, t5 : 1, t6 : 1, stuck : 1;
-    u8 pad237[0x24c - 0x237];
-    Moves moves;
-};
+struct Character;
 struct World { u8 pad0[0x3c]; unsigned int count; };
-extern Fighter *sda_m7708;
+extern Character *sda_m7708;
 extern "C" {
 u8 GridElement_ClipSegmentToWall(World *, const V4 *, V4 *, V4 *, V4 *, f32, f32);
 u8 GridElement_ProbeWall(World *, const V4 *, V4 *, V4 *, u8 *, u8 *, V4 *, f32, f32);
 u8 HullSet_ContainsPoint(World *, V4 *, int, f32);
-void fn_80022b5c(Moves *, const V4 *);
+void fn_80022b5c(ActivitySlot *, const V4 *);
 }
-extern "C" u8 GridElement_ClipMoveToHulls(World *w, f32 h, Fighter *f, const V4 *at, V4 *pos, V4 *out) {
+extern "C" u8 GridElement_ClipMoveToHulls(World *w, f32 h, Character *f, const V4 *at, V4 *pos, V4 *out) {
     u8 got;
     f32 lift;
     if (w->count == 0) {
-        f->stuck = 0;
+        f->flags236.b7 = 0;
         return 0;
     }
     got = 0;
     V4 push(0.0f, 0.0f, 0.0f);
     lift = 0.5f + h;
-    if (f->short_step) lift = h;
+    if (f->flags234.b0) lift = h;
     if (GridElement_ClipSegmentToWall(w, at, pos, out, &push, h, pos->y + lift)) got = 1;
     static u8 player_ground = 0;
     if (f == sda_m7708) {
@@ -56,24 +42,24 @@ extern "C" u8 GridElement_ClipMoveToHulls(World *w, f32 h, Fighter *f, const V4 
     }
     u8 fell = 0;
     u8 ground = 0;
-    if (f->stuck) {
+    if (f->flags236.b7) {
         V4 probe;
         probe.x = pos->x;
         probe.y = pos->y;
         probe.z = pos->z;
         probe.w = pos->w;
         probe.y = pos->y + lift;
-        f->stuck = HullSet_ContainsPoint(w, &probe, 2, h);
+        f->flags236.b7 = HullSet_ContainsPoint(w, &probe, 2, h);
         got = 0;
     } else {
         V4 found;
         if (GridElement_ProbeWall(w, at, pos, &found, &fell, &ground, &push, h, h + (0.5f + pos->y))) {
             if (fell) {
-                f->stuck = 1;
-                Moves *m = &f->moves;
-                m->airborne = 1;
-                m->falling = 1;
-                m->landing = 1;
+                f->flags236.b7 = 1;
+                ActivitySlot *m = &f->activity;
+                m->data.flags.half.f1 = 1;
+                m->data.flags.half.f4 = 1;
+                m->data.flags.half.f11 = 1;
                 fn_80022b5c(m, at);
             }
             if (!got) {

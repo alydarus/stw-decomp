@@ -3,10 +3,9 @@
    ET_GRID_COLLISION_CYLINDERS and ET_GRID_COLLISION_RECTANGLES); same names as in 8006e838 and 8006ea44. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef float f32;
-struct V3 { float x, y, z; };
-struct V4 { float x, y, z, w; };
 #define D10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct E {
     D10(a) D10(b) D10(c) D10(d) D10(e) D10(f) D10(g)
@@ -21,7 +20,6 @@ struct E {
 };
 struct L { E *e; char p[0x18]; };
 struct O { char p[0x44]; L *cylinders; char p48[4]; L *boxes; unsigned box_count; unsigned first; char p58[8]; unsigned end; };
-struct P { char p[0x14]; V3 pos; };
 extern "C" {
 float fabsf_ptr(float *);
 extern double __frsqrte(double);
@@ -90,8 +88,8 @@ static inline void scl2(V4 *v, float k) { v->x *= k; v->y *= k; v->z *= k; }
                 } \
             } \
         }
-static inline const V3 *getpos(const P *p) { const V3 *r = &p->pos; return r; }
-extern "C" u8 GridElement_find_attackable(O *o, const P *p, float best, float s, const float *dir, V4 *out, u8 *flag) {
+static inline const V3 *getpos(const Character *p) { const V3 *r = &(*(V3 *)&p->pos); return r; }
+extern "C" u8 GridElement_find_attackable(O *o, const Character *p, float best, float s, const float *dir, V4 *out, u8 *flag) {
     V4 hit;
     V4 d;
     f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to d.w in both loops (DOL stfs f30, 0x1c(r1), f30 never written; fix for PC port) */

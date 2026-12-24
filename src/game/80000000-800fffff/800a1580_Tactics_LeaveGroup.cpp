@@ -3,6 +3,7 @@
 /* GC 800a13dc copies the manager owner to Fighter +0x448 on joining a group. GC 800a1580 clears it on removal. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* The address of the group is taken in two lines; in one line the instructions are the same, but the sum at
    0x800a15a4 to 0x800a15b4 comes in another order and other registers. */
@@ -10,21 +11,14 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Fighter {
-    char p0[0x444];
-    u8 group;    /* 8: none */
-    u8 place;    /* 1 to 16, 16: none */
-    char p446[2];
-    Fighter *group_owner;
-};
 extern "C" {
 void fn_800a276c(struct Group *, int);    /* empty */
 void fn_800a2548(struct Crowd *, s8 group);
-void Remove__5GroupFP7Fighter(struct Group *, Fighter *);
+void Remove__5GroupFP7Fighter(struct Group *, Character *);
 void SetLimit__5CrowdFv(struct Crowd *);
 }
 struct Group {
-    Fighter *leader;
+    Character *leader;
     float x4;
     char p8[8];
     u16 taken;    /* a bit for every place */
@@ -38,15 +32,15 @@ struct Crowd {
     u32 count;
 };
 /* takes a fighter out of its group */
-extern "C" void Tactics_LeaveGroup(Crowd *crowd, Fighter *fighter) {
-    int number = fighter->group;
-    int place = fighter->place;
-    fighter->place = 0;
+extern "C" void Tactics_LeaveGroup(Crowd *crowd, Character *fighter) {
+    int number = fighter->health.group;
+    int place = fighter->health.slot;
+    fighter->health.slot = 0;
     Group *all = crowd->group;
     Group *group = all + number;
     fn_800a276c(group, number);
-    fighter->group = 8;
-    fighter->group_owner = 0;
+    fighter->health.group = 8;
+    fighter->health.group_owner = 0;
     if (group->leader == fighter) {
         fn_800a2548(crowd, number);
         group->x4 = -1.0f;

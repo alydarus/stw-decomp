@@ -3,10 +3,10 @@
    char_type, flags233, flags234, flags239, flags23a, progress, activity, health: character_generated.h.
    8009f538 is SetTypeFromOwner of the block at Character +0x310 (class Tactics there, Health in health_generated.h). */
 #include "match/ctx.h"
-typedef struct Character { char p0[0x310]; char health[0x44]; char p354[0xea0 - 0x354]; } Character;
+#include "include/shared/character.h"
 typedef struct ActiveCharacters { char p0[8]; Character *characters; int xc; u32 count; } ActiveCharacters;
 void SetTypeFromOwner__7TacticsFv(char *);
 void ActiveCharacters_UpdateTactics(ActiveCharacters *a) {
     u32 i;
-    for (i = 0; i < a->count; i++) SetTypeFromOwner__7TacticsFv(a->characters[i].health);
+    for (i = 0; i < a->count; i++) SetTypeFromOwner__7TacticsFv((char *)&a->characters[i].health);
 }

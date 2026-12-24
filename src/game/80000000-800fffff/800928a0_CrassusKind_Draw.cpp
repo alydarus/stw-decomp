@@ -8,6 +8,7 @@
    bounding box. standard, shiney, metallic: the constructor loads these meshes from the files of those names. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 struct Colour {
     u8 r, g, b, a;
@@ -15,7 +16,6 @@ struct Colour {
     Colour(u8 r_, u8 g_, u8 b_, u8 a_) { r = r_; g = g_; b = b_; a = a_; }
     void Set(Colour c) { r = c.r; g = c.g; b = c.b; a = c.a; }
 };
-struct Mtx44 { f32 m[4][4]; };
 struct PowerState {
     char p0[0x1c];
     u8 rage_mode, guard;
@@ -26,16 +26,6 @@ static inline u8 HasPower(PowerState *power) {
     if (rage || guard) result = 1;
     return result;
 }
-struct Character {
-    char p0[0xc0];
-    PowerState *power;
-    char pc4[0x18c - 0xc4];
-    Mtx44 *bone_matrices;
-    char p190[0x233 - 0x190];
-    u8 : 5, visible : 1, : 2;
-    char p234[0x254 - 0x234];
-    int activity_id;
-};
 struct SkinMesh { u16 count, x2; u32 x4[0x85]; };    /* 0x218 bytes, see 8020c844 */
 struct ModelSet {
     u8 on;
@@ -52,8 +42,8 @@ extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" of the Spartan */
 extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 void Draw__13Kind_8031B168Fv(void *);
 void TextureSet_Bind(void *, int);
-void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
-void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
+void fn_8020a9b8(SkinMesh *, M44 *, int, int);
+void fn_8020b398(SkinMesh *, M44 *, int, int, int);
 }
 /* vtable 0x8031b648, 0x24b4 bytes */
 struct CrassusKind {
@@ -70,15 +60,15 @@ struct CrassusKind {
 };
 void CrassusKind::Draw() {
     u8 show;
-    Mtx44 *bones;
+    M44 *bones;
     if (!character) return;
     Draw__13Kind_8031B168Fv(this);
     Character *c = character;
-    if (!c->visible) return;
+    if (!c->flags233.b5) return;
     if (!sda_m7eb0) return;
     if (c->power) {
         show = 1;
-        if (!HasPower(c->power) && c->activity_id != 0x26) show = 0;
+        if (!HasPower(c->power) && c->activity.data.id != 0x26) show = 0;
         show_item = show;
     } else {
         show_item = 0;
@@ -92,12 +82,12 @@ void CrassusKind::Draw() {
         TextureFile *extras = sda_m7310;
         if (extras->ref) TextureSet_Bind(extras->ref->set, extras->ref->index);
     }
-    bones = character->bone_matrices;
+    bones = character->anim.bone_matrices;
     if (shield.standard.count) fn_8020a9b8(&shield.standard, bones, 1, 0);
     if (shield.shiney.count) fn_8020a9b8(&shield.shiney, bones, 1, 0);
     if (shield.second.count) fn_8020a9b8(&shield.second, bones, 1, 0);
     if (!show_item) {
-        bones = character->bone_matrices;
+        bones = character->anim.bone_matrices;
         if (sword.standard.count) fn_8020a9b8(&sword.standard, bones, 1, 0);
         if (sword.shiney.count) fn_8020a9b8(&sword.shiney, bones, 1, 0);
         if (sword.second.count) fn_8020a9b8(&sword.second, bones, 1, 0);
@@ -105,14 +95,14 @@ void CrassusKind::Draw() {
     if (!stone) {
         TextureRef *environment = sda_m72d4;
         if (environment) TextureSet_Bind(environment->set, environment->index);
-        bones = character->bone_matrices;
+        bones = character->anim.bone_matrices;
         if (shield.shiney.count) fn_8020b398(&shield.shiney, bones, (u32)(shield.gloss * 0xff) >> 7, 1, 0);
-        bones = character->bone_matrices;
+        bones = character->anim.bone_matrices;
         if (shield.metallic.count) fn_8020b398(&shield.metallic, bones, 0xff, 1, 0);
         if (!show_item) {
-            bones = character->bone_matrices;
+            bones = character->anim.bone_matrices;
             if (sword.shiney.count) fn_8020b398(&sword.shiney, bones, (u32)(sword.gloss * 0xff) >> 7, 1, 0);
-            bones = character->bone_matrices;
+            bones = character->anim.bone_matrices;
             if (sword.metallic.count) fn_8020b398(&sword.metallic, bones, 0xff, 1, 0);
         }
     }

@@ -169,3 +169,8 @@ void Tactics_Update(O *o)
   o->x44++;
   if ((int)o->x44 >= 8) o->x44 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(A, AT(A, at, Shared_Character, pos) && AT(A, xc4, Shared_Character, char_type) && AT(A, x30c, Shared_Character, state30c) &&
+    AT(A, x450, Shared_Character, path));

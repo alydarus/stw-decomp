@@ -11,15 +11,13 @@
  * - step(): the DOL stores the incremented index, then the index modulo 2000, without reloading it.
  * - receive() is the virtual at slot +0x18; the earlier slots are placeholders. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 template <class T, int N> struct Arr {
     T m[N];
     T &operator[](unsigned int i) { return m[i]; }
 };
 
-struct Bits {
-    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
-};
 
 /* Only slot +0x18 is used here; the earlier slots are placeholders. */
 struct Receiver {
@@ -30,10 +28,6 @@ struct Receiver {
     virtual void receive(u32 value);
 };
 
-struct Player {
-    char p0[0x233];
-    Bits f233;
-};
 
 struct Cutscene;
 struct UpdateObject;
@@ -55,7 +49,7 @@ struct Dispatch {
 };
 
 extern "C" {
-extern Player *sda_m7708;
+extern Character *sda_m7708;
 extern Cutscene D_8038d3c8;
 u8 fn_800dc374(Cutscene *);
 void fn_8028ed08(UpdateObject *);
@@ -67,7 +61,7 @@ static inline void step(u32 &i) {
 }
 
 static inline void deliver(Dispatch *d, u32 id, u32 value) {
-    if (id && !sda_m7708->f233.m40 && !fn_800dc374(&D_8038d3c8) && d->ready && d->enabled) {
+    if (id && !sda_m7708->flags233.b1 && !fn_800dc374(&D_8038d3c8) && d->ready && d->enabled) {
         if (d->deferring) {
             d->ids[d->tail] = id;
             d->values[d->tail] = value;

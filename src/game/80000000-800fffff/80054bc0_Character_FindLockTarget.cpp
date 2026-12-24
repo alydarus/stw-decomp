@@ -41,47 +41,46 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 #define D10(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} V3 operator-(const V3 &o) const { return V3(x - o.x, y - o.y, z - o.z); } V3 operator*(float k) const { return V3(x * k, y * k, z * k); } float LenSq() const { return x * x + y * y + z * z; } void Scale(float k) { x *= k; y *= k; z *= k; } void Set(float a, float b, float c) { x = a; y = b; z = c; } float Dot2(const V3 &o) const { return x * o.x + z * o.z; } };
-struct E;
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+struct Character;
 struct G {
     D10(a) D10(b) D10(c) D10(d)
     virtual void e0(); virtual void e1();
-    virtual E *get();
+    virtual Character *get();
 };
-struct BB { char p[0x2c]; E *target; char p30[0x3c - 0x30]; F8 f3c; char p3d[0x98 - 0x3d]; u32 target_uid; };
-struct A { char p[0x104]; BB *navigator; };
-struct E { char p[0x14]; V3 pos; char p20[0x234 - 0x20]; F8 f234; char p235[0x30c - 0x235]; F8 f30c; char p30d[0x548 - 0x30d]; A *combat_mgr; char p54c[0x588 - 0x54c]; E **enemies; char p58c[4]; float *enemy_dist2; char p594[4]; int enemy_count; };
+struct TargetModule { char p[0x2c]; Character *target; char p30[0x3c - 0x30]; Bits8 f3c; char p3d[0x98 - 0x3d]; u32 target_uid; };
 extern char D_8035b330[];
 extern "C" G *EntityManager_get_entity_mapped(char *, u32);
-extern "C" E *Character_FindLockTarget(E *o, V3 *dir, f32 r) {
+extern "C" Character *Character_FindLockTarget(Character *o, V3 *dir, f32 r) {
     f32 r2 = r * r;
     int n = o->enemy_count;
-    E *e;
-    E *best = 0;
+    Character *e;
+    Character *best = 0;
     f32 bv = 2.0f + r2;
     s8 i;
     for (i = 0; i < n; i++) {
-        e = *(E **)((char *)o->enemies + i * 4);
+        e = *(Character **)((char *)o->enemies.items + i * 4);
         if (!e) break;
-        if (e->f234.a1) continue;
+        if (e->flags234.b1) continue;
         {
             V3 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
-            f32 w = *(f32 *)((char *)o->enemy_dist2 + i * 4);
+            f32 w = *(f32 *)((char *)((float *)o->enemy_dist2.items) + i * 4);
             d.Scale(1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z));
             w = w - r2 * (d.x * dir->x + d.z * dir->z);
-            A *a;
+            CombatManager *a;
             a = e->combat_mgr;
             if (a) {
-                E *t;
-                BB *b = a->navigator;
-                if (b->f3c.a4) {
+                Character *t;
+                TargetModule *b = a->navigator;
+                if (b->f3c.b4) {
                     if (b->target_uid) t = EntityManager_get_entity_mapped(D_8035b330, b->target_uid)->get();
                     else t = 0;
                 } else {
                     t = b->target;
                 }
-                if (t == o && e->f30c.a1) w -= 2.0f;
+                if (t == o && e->state30c.b1) w -= 2.0f;
             }
             if (w < bv) {
                 bv = w;

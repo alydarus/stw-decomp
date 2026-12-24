@@ -5,17 +5,12 @@
    bone_matrices, flags233: character_generated.h. fade: 800e21d8 works on this object. */
 //CPP
 #include "match/ctx.h"
-struct Flags8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+#include "include/shared/character.h"
+/* notes on members, from the copy that stood here:
+ * Character +0xe40 800e21d8
+ */
 struct Matrix44;
 struct Fade { char p0[4]; };
-struct Character {    /* include/include/character_generated.h */
-    char p0[0x18c];
-    Matrix44 *bone_matrices;
-    char p190[0xa3];
-    Flags8 flags233;
-    char p234[0xc0c];
-    Fade fade;    /* 800e21d8 */
-};
 struct TextureSet;
 struct TextureRef { TextureSet *set; int index; };
 /* filled by 8020e388, released by 8020e424 */
@@ -57,20 +52,20 @@ struct MinotaurKind : CharacterKind {
     void Draw();    /* vtable slot +0x54 */
 };
 void MinotaurKind::Draw() {
-    if (character && character->flags233.b2) {
+    if (character && character->flags233.b5) {
         if (drawAsStone) {
             Bind(sda13_m72d8->texture);
         } else {
             Bind(textures.texture);
         }
-        CharacterLighting_Apply(&character->fade, 0);
+        CharacterLighting_Apply(&(*(Fade *)&character->highlights), 0);
         if (!sda13_m72eb) {
             sda13_m72ec = 1;
             sda13_m72eb = 1;
         }
         if (sda13_m72ec) {
-            fn_8020a9b8(&mesh, character->bone_matrices, 1, 0);
-            fn_8020a9b8(&shineyMesh, character->bone_matrices, 1, 0);
+            fn_8020a9b8(&mesh, ((Matrix44 *)character->anim.bone_matrices), 1, 0);
+            fn_8020a9b8(&shineyMesh, ((Matrix44 *)character->anim.bone_matrices), 1, 0);
         }
         if (!sda13_m72e4) {
             sda13_m72e8 = 128;
@@ -82,7 +77,7 @@ void MinotaurKind::Draw() {
                 sda13_m72e3 = 1;
                 sda13_m72e2 = 1;
             }
-            if (sda13_m72e3) fn_8020b398(&shineyMesh, character->bone_matrices, (u32)(sda13_m72e8 * 255) >> 7, 1, 0);
+            if (sda13_m72e3) fn_8020b398(&shineyMesh, ((Matrix44 *)character->anim.bone_matrices), (u32)(sda13_m72e8 * 255) >> 7, 1, 0);
         }
     }
 }

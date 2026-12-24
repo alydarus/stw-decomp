@@ -62,3 +62,8 @@ extern "C" void ActiveCharacters_SetVipMode(View_80358f58 *w, int mode)
     }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ch, AT(Ch, flags233, Shared_Character, flags233) && AT(Ch, health_mode, Shared_Character, health.mode) && AT(Ch, flags352, Shared_Character, health.flags42) &&
+    sizeof(Ch) == sizeof(Shared_Character));

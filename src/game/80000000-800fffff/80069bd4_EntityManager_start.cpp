@@ -18,6 +18,7 @@
 /* Field names: flags233 (character_generated.h). */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
 namespace {
 template <class T, int N> struct Arr {
@@ -26,11 +27,6 @@ template <class T, int N> struct Arr {
 };
 }
 
-struct Flags233 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Player {
-    char p0[0x233];
-    Flags233 flags233;
-};
 struct S_804575a0;
 struct S_803d837c;
 struct S_8038d3c8;
@@ -41,7 +37,7 @@ extern char D_802edc2c[];
 extern S_804575a0 D_804575a0;
 extern S_803d837c D_803d837c;
 extern S_8038d3c8 D_8038d3c8;
-extern Player *D_80478578;
+extern Character *D_80478578;
 void EntityManager_log(EntityManager *m, const char *s);
 void KillzoneLinks_clear(void);
 void Reset__12RestartPointFv(S_804575a0 *p);

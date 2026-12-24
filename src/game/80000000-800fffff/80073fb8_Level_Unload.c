@@ -1,5 +1,6 @@
 /* 80073fb8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Level_Unload; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 /* clearing loop is a small inline: the DOL keeps one zero for the stores and copies it into the index (0x800740ac) */
 /* call order confirmed by the Xbox twin FUN_0010f3e0 ("Memory usage after freeing level"); string at DOL 0x802ef12c
    (0x802eece8 + 0x444) in std_level.cpp's string pool (same pool as 800731bc.cpp). */
@@ -37,14 +38,13 @@ static const char *const pre_802eece8[] = {
     "After entire level loaded",
 };
 typedef unsigned char u8;
-typedef struct Pool { char p0[0x100]; int used, reserved; } Pool;
-typedef struct World { char p0[0xbc]; Pool *pool; } World;
+typedef struct PlayerProgress { char p0[0x100]; int used, reserved; } PlayerProgress;
 typedef struct MemStat { char p0[0x24]; int total; } MemStat;
 typedef struct Entry { u8 active, pending; char p2[0x96]; } Entry;
 typedef struct Channel { char p0[0x750]; } Channel;
 typedef struct Level { char p0[0x230]; u8 keep; } Level;
 extern char D_80365d8c[];
-extern World *sda_m7708;
+extern Character *sda_m7708;
 extern MemStat D_803a7b14;
 extern int sda_m7068;
 extern char D_803a3028[];
@@ -134,7 +134,7 @@ static inline void clearAll(Entry *e)
 void Level_Unload(Level *level)
 {
   fn_8007d1bc(D_80365d8c);
-  D_803a7b14.total = sda_m7708->pool->used + sda_m7708->pool->reserved;
+  D_803a7b14.total = sda_m7708->progress->used + sda_m7708->progress->reserved;
   fn_801aefe0();
   AnimStream_reset();
   DebugPause_Reset(&sda_m7068);

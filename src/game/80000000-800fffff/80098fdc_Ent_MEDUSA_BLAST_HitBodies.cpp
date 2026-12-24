@@ -14,50 +14,42 @@
 
 typedef unsigned int u32;
 
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
 
-    Vec4(float a, float b, float c) : x(a), y(b), z(c) {}
-    Vec4(const Vec4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
+    V4(float a, float b, float c) : x(a), y(b), z(c) {}
+    V4(const V4 &v) : x(v.x), y(v.y), z(v.z), w(v.w) {}
 
-    Vec4 operator-(const Vec4 &v) const
+    V4 operator-(const V4 &v) const
     {
-        return Vec4(x - v.x, y - v.y, z - v.z);
+        return V4(x - v.x, y - v.y, z - v.z);
     }
 
     float lengthSquared() const
     {
-        const Vec4 v(*this);
+        const V4 v(*this);
         return v.x * v.x + v.y * v.y + v.z * v.z;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Body {
-    char p0[0x14];
-    Vec4 position;
-    char p24[0xc4 - 0x24];
-    int char_type;
-    char pc8[0x254 - 0xc8];
-    int activity_id;
-    char p258[0x61c - 0x258];
-    Body *next;
-};
 
 struct Hit {
     char p0[0x20];
-    Vec4 position;
+    V4 position;
     char p30[0x44 - 0x30];
     float radius;
 };
 
 /* 40 by 40 cells, as in 80044474 */
-struct Cell { char p0[0x100]; Body *bodies; char p104[0xc]; };
+struct Cell { char p0[0x100]; Character *bodies; char p104[0xc]; };
 struct Grid {
     Cell cells[40][40];
-    Body *&bodies(u32 x, u32 z) { return cells[x][z].bodies; }
+    Character *&bodies(u32 x, u32 z) { return cells[x][z].bodies; }
 };
 extern "C" Grid *sda_m7538;
-extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *, Body *, int, float, float);
+extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *, Character *, int, float, float);
 
 static inline u32 cellIndex(float coordinate)
 {
@@ -67,10 +59,10 @@ static inline u32 cellIndex(float coordinate)
 extern "C" void Ent_MEDUSA_BLAST_HitBodies(Hit *hit, int mode, float range)
 {
     float radiusSquared = hit->radius * hit->radius;
-    Vec4 lo(hit->position.x - hit->radius, 0.0f, hit->position.z - hit->radius);
+    V4 lo(hit->position.x - hit->radius, 0.0f, hit->position.z - hit->radius);
     if (lo.x < -511.0f) lo.x = -511.0f;
     if (lo.z < -511.0f) lo.z = -511.0f;
-    Vec4 hi(hit->position.x + hit->radius, 0.0f, hit->position.z + hit->radius);
+    V4 hi(hit->position.x + hit->radius, 0.0f, hit->position.z + hit->radius);
     if (hi.x > 511.0f) hi.x = 511.0f;
     if (hi.z > 511.0f) hi.z = 511.0f;
 
@@ -79,10 +71,10 @@ extern "C" void Ent_MEDUSA_BLAST_HitBodies(Hit *hit, int mode, float range)
     u32 maxZ = cellIndex(hi.z);
     for (u32 x = cellIndex(lo.x); x <= maxX; ++x) {
         for (u32 z = minZ; z <= maxZ; ++z) {
-            Body *head = sda_m7538->bodies(x, z);
-            for (Body *body = head; body; body = body->next) {
-                float d2 = (body->position - hit->position).lengthSquared();
-                if (d2 < radiusSquared && body->activity_id != 0x90 &&
+            Character *head = sda_m7538->bodies(x, z);
+            for (Character *body = head; body; body = body->link.next) {
+                float d2 = (body->pos - hit->position).lengthSquared();
+                if (d2 < radiusSquared && body->activity.data.id != 0x90 &&
                     body->char_type != 0x19 && body->char_type != 0x1a)
                     Ent_MEDUSA_BLAST_HitBody(hit, body, mode, range, d2);
             }

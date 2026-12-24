@@ -3,25 +3,18 @@
    character_generated.h; 801265e4 and 8009f9ac compare the counters with the stats MAX_MULLER_COUNT,
    MULLERED_BLOCK_COUNT and TOTALLY_MULLERED_BLOCK_COUNT. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
 struct Character;
 struct CombatManager;
 extern "C" void fn_800a2d3c(CombatManager *, Character *);
-struct Character {
-    char p0[0x548];
-    CombatManager *combat_mgr;
-};
-struct Tactics {
-    char p0[0x4];
-    Character *owner;
-    char p8[0x20];
-    f32 x28, x2c;
-    u8 muller_count_a, muller_count_b, muller_count_c, x33, x34;    /* counters */
+/* functions of this file on the shared Health */
+struct Tactics : Health {
     void CountHit(Character *by);
 };
 void Tactics::CountHit(Character *by) {
-    x33++;
+    hit_count++;
     if (owner->combat_mgr) fn_800a2d3c(owner->combat_mgr, by);
 }

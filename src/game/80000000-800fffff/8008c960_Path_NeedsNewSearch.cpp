@@ -40,31 +40,24 @@ inline static f32 My_sqrtf(f32 x)
     }
 }
 struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) : x(a), y(b), z(c) {} float LengthSq() const { return x * x + y * y + z * z; } };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 struct Waypoint { float x, y, z; char pc[0x20 - 0xc]; };
-struct Character { char p[0x14]; float x, y, z; };
-struct Path {
-    char p[0x66];
-    short last;
-    char p68[0x8c - 0x68];
-    Character *owner;
-    char p90[0x98 - 0x90];
-    V3 goalPosition;
-};
 struct WaypointArray { Waypoint *data; unsigned int count; };
 extern "C" WaypointArray sda_m733c;
-extern "C" void Path_ShiftGoal(Path *, float *);
+extern "C" void Path_ShiftGoal(PathBody *, float *);
 
-extern "C" int Path_NeedsNewSearch(Path *path, float *p);
-int Path_NeedsNewSearch(Path *path, float *p)
+extern "C" int Path_NeedsNewSearch(PathBody *path, float *p);
+int Path_NeedsNewSearch(PathBody *path, float *p)
 {
-    s16 i = path->last;
+    s16 i = path->x66;
     if (i < 0 || (u32)i >= sda_m733c.count) return 1;
     Waypoint *t = &sda_m733c.data[i];
     if (V3(t->x - p[0], t->y - p[1], t->z - p[2]).LengthSq() > 100.0f) return 1;
-    V3 a(p[0] - path->goalPosition.x, p[1] - path->goalPosition.y, p[2] - path->goalPosition.z);
+    V3 a(p[0] - path->goal_position.x, p[1] - path->goal_position.y, p[2] - path->goal_position.z);
     float len = My_sqrtf(a.x * a.x + a.y * a.y + a.z * a.z);
     Character *owner = path->owner;
-    V3 b(path->goalPosition.x - owner->x, path->goalPosition.y - owner->y, path->goalPosition.z - owner->z);
+    V3 b(path->goal_position.x - owner->pos.x, path->goal_position.y - owner->pos.y, path->goal_position.z - owner->pos.z);
     float inv = 1.0f / len;
     a.x *= inv;
     a.y *= inv;

@@ -9,12 +9,11 @@
    reserved: characters below this index never go to the free list (8005af3c, second argument). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct E { char p[0xc4]; int char_type; char pc8[0x239 - 0xc8]; F8 flags239; char p23a[0x248 - 0x23a]; E *next_corpse; char p24c[0x604 - 0x24c]; E *prev_free; E *next_free; char p60c[0xea0 - 0x60c]; };
-struct E;
+struct Character;
 struct W { char p[0x50];
     virtual void d0();
     virtual void d1();
@@ -33,25 +32,25 @@ struct W { char p[0x50];
     virtual void d14();
     virtual void d15();
     virtual void d16();
-    virtual void Remove(E *);
+    virtual void Remove(Character *);
 };
-struct O { char p[8]; E *characters; char pc[0xa8 - 0xc]; W *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; short corpse_count; u16 reserved; char p4a8[0x4ae - 0x4a8]; u16 active; char p4b0[0x4b8 - 0x4b0]; E *first_free; E *last_free; int free_count; E *first_corpse; E **corpse_link; };
+struct O { char p[8]; Character *characters; char pc[0xa8 - 0xc]; W *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; short corpse_count; u16 reserved; char p4a8[0x4ae - 0x4a8]; u16 active; char p4b0[0x4b8 - 0x4b0]; Character *first_free; Character *last_free; int free_count; Character *first_corpse; Character **corpse_link; };
 extern "C" {
 extern char D_803c8678[];
-void Character_Deactivate(E *);
-void Burns_RemoveCharacter(char *, E *);
+void Character_Deactivate(Character *);
+void Burns_RemoveCharacter(char *, Character *);
 void ActiveCharacters_FreeCorpses(O *o);
 }
 void ActiveCharacters_FreeCorpses(O *o) {
-    E *e = o->first_corpse;
+    Character *e = o->first_corpse;
     while (e) {
-        E *n = e->next_corpse;
+        Character *n = e->next_corpse;
         int k;
         o->corpse_count--;
         k = e->char_type;
         Character_Deactivate(e);
         Burns_RemoveCharacter(D_803c8678, e);
-        if (!e->flags239.a2) o->active--;
+        if (!e->flags239.b2) o->active--;
         o->kinds[k]->Remove(e);
         if ((unsigned)(e - o->characters) >= o->reserved) {
             if (o->first_free == 0) {
@@ -67,7 +66,7 @@ void ActiveCharacters_FreeCorpses(O *o) {
             }
             o->free_count++;
         }
-        e->flags239.a2 = 0;
+        e->flags239.b2 = 0;
         e = n;
     }
     o->corpse_link = &o->first_corpse;

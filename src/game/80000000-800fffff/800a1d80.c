@@ -4,31 +4,11 @@
 /* GC 800a1d5c..68 iterates eight 0x14-byte groups from +0x64. 800a2774 tests char_type 42 and gives leader. character_generated.h gives combat_mgr. */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
+#include "include/shared/character.h"
 extern char D_802F54D8[];
 
 /* w6_types.h places the message ring at CombatManager +8. */
-struct CombatManager {
-    u8 x0;
-    char p1[7];
-    struct Ring ring;
-};
 
-struct Character {
-    char p0[0xc4];
-    int char_type;
-    char pc8[0x548 - 0xc8];
-    struct CombatManager *combat_mgr;
-};
-
-struct Group {
-    struct Character *leader;
-    char p4[0x14 - 4];
-};
-
-struct Health {
-    char p0[0x64];
-    struct Group groups[8];
-};
 
 void fn_800a1d80(struct Health *health, u8 k) {
     struct CombatManager *m;
@@ -37,8 +17,8 @@ void fn_800a1d80(struct Health *health, u8 k) {
     if (o->char_type == 0x2a) return;
     m = o->combat_mgr;
     {
-        if (m->x0 != 0) {
-            struct Ring *r_ = &m->ring;
+        if (m->active != 0) {
+            struct Ring *r_ = &(*(struct Ring *)&m->ring);
             struct Slot *s;
             s8 i_;
             s8 st_;

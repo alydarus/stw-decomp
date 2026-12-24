@@ -6,19 +6,11 @@
    lighting: 800e1fa8 sets the light colour and the three light slots from it (8020bebc, 8020c0c4). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Lighting { char p0[4]; };
-struct Character {
-    char p0[0x18c];
-    void *bone_matrices;    /* character_generated.h +0x18c */
-    char p190[0xa3];
-    Bits flags233;
-    char p234[0xc0c];
-    Lighting lighting;
-};
 struct ModelTable { void *model[10]; u8 x28; };
 struct Interface1 { virtual void a(); };
 struct Interface2 { virtual void a(); };
@@ -48,11 +40,11 @@ struct TalosKind : CharacterKind {    /* vtable 0x8031B1D0 */
     void Draw();    /* vtable slot +0x54 */
 };
 void TalosKind::Draw() {
-    if (character && character->flags233.b2) {
+    if (character && character->flags233.b5) {
         Bind(texture[0].ref);
-        CharacterLighting_Apply(&character->lighting, 0);
-        fn_8020a9b8(&mesh[0], character->bone_matrices, 1, 0);
+        CharacterLighting_Apply(&(*(Lighting *)&character->highlights), 0);
+        fn_8020a9b8(&mesh[0], ((void *)character->anim.bone_matrices), 1, 0);
         Bind(texture[1].ref);
-        fn_8020a9b8(&mesh[1], character->bone_matrices, 1, 0);
+        fn_8020a9b8(&mesh[1], ((void *)character->anim.bone_matrices), 1, 0);
     }
 }

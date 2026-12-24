@@ -3,34 +3,19 @@
    80099e80 saves char_type (80099fc0); it goes back to 8005c524 here. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Order {
     char p0[0x54];
-    Bits flags54;
+    Bits8 flags54;
 };
-struct Character {
-    char p0[0x233];
-    Bits flags233, flags234, flags235, flags236;
-    char p237[0x3];
-    Bits flags23a;
-    char p23b[0x309];
-    Order *order_next;
-    /* one owner load for both bits in the original, unlike every other owner access (0x8009a108, as at 0x80010258) */
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
     void EndLock() {
-        flags233.b1 = 1;
-        flags233.b0 = 0;
+        flags233.b6 = 1;
+        flags233.b7 = 0;
     }
-};
-struct Activity {
-    Bits flags; u8 x1[3];
-    Character *owner;
-    int id;
-    virtual ~Activity();
-    virtual void Update() = 0;
-    virtual void AnimEnded() = 0;
-    void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
 extern "C" char D_80358F58[];
 extern "C" u8 Character_TakeSimpleDamage(Character *, int, void *);
@@ -43,10 +28,10 @@ struct Act90_KilledToStone : Activity {    /* vtable 0x8031B718 */
     virtual ~Act90_KilledToStone();
 };
 Act90_KilledToStone::~Act90_KilledToStone() {
-    owner->EndLock();
-    owner->flags234.b7 = 0;
-    owner->flags236.b2 = 0;
-    if (!owner->order_next->flags54.b2) Character_TakeSimpleDamage(owner, 0, 0);
-    owner->flags23a.b1 = 0;
+    ((CharacterFns *)owner)->EndLock();
+    owner->flags234.b0 = 0;
+    owner->flags236.b5 = 0;
+    if (!owner->order_next->flags54.b5) Character_TakeSimpleDamage(owner, 0, 0);
+    owner->flags23a.b6 = 0;
     ActiveCharacters_RestoreFromStone(D_80358F58, owner, char_type);
 }

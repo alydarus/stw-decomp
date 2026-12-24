@@ -64,3 +64,10 @@ extern "C" void Tactics_RefreshAllGroups(Owner *o)
     }
     o->x44 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, dist_sq, Shared_Character, health.dist_sq) && AT(Character, state, Shared_Character, health.slot) && AT(Character, id, Shared_Character, combat_mgr));
+SAME_LAYOUT(Slot, AT(Slot, character, Shared_AttackGroup, leader) && AFTER(Slot, p4, Shared_AttackGroup, flags) && sizeof(Slot) == sizeof(Shared_AttackGroup));
+SAME_LAYOUT(Owner, AT(Owner, x4, Shared_Health, owner) && AT(Owner, x44, Shared_Health, next_group) && AT(Owner, slot, Shared_Health, groups) &&
+    AFTER(Owner, p104, Shared_Health, flags120) && AT(Owner, x128, Shared_Health, rival));

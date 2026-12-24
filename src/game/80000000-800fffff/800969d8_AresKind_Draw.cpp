@@ -6,17 +6,12 @@
 /* extra_shine: drawn once as the strength of the shiney extras, then cleared. */
 //CPP
 #include "match/ctx.h"
-struct Flags8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+#include "include/shared/character.h"
+/* notes on members, from the copy that stood here:
+ * Character +0xe40 800e21d8
+ */
 struct Matrix44;
 struct Fade { char p0[4]; };
-struct Character {    /* include/include/character_generated.h */
-    char p0[0x18c];
-    Matrix44 *bone_matrices;
-    char p190[0xa3];
-    Flags8 flags233;
-    char p234[0xc0c];
-    Fade fade;    /* 800e21d8 */
-};
 struct TextureSet;
 struct TextureRef { TextureSet *set; int index; };
 /* filled by 8020e388, released by 8020e424 */
@@ -60,26 +55,26 @@ void AresKind::Draw() {
     if (count) {
         for (i = 0; i < 5; i++) {
             c = characters[i];
-            if (c && c->flags233.b2) {
+            if (c && c->flags233.b5) {
                 if (drawAsStone) {
                     Bind(sda_m72d8->texture);
                 } else {
                     Bind(textures.texture);
                 }
-                CharacterLighting_Apply(&c->fade, 0);
-                fn_8020a9b8(&bodyStandard, c->bone_matrices, 1, 0);
-                fn_8020a9b8(&bodyShiney, c->bone_matrices, 1, 0);
+                CharacterLighting_Apply(&(*(Fade *)&c->highlights), 0);
+                fn_8020a9b8(&bodyStandard, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                fn_8020a9b8(&bodyShiney, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
                 if (!drawAsStone) Bind(extraTextures.texture);
-                fn_8020a9b8(&extrasStandard, c->bone_matrices, 1, 0);
-                fn_8020a9b8(&extrasShiney, c->bone_matrices, 1, 0);
+                fn_8020a9b8(&extrasStandard, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                fn_8020a9b8(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
                 if (!drawAsStone) {
                     u32 scaledValue = i == 0 ? 0xff : 0x80;
                     Bind(sda_m72d4);
                     Bind(textures.texture);
                     scaledValue = scaledValue * 0xff >> 7;
-                    fn_8020b398(&bodyShiney, c->bone_matrices, scaledValue, 1, 0);
+                    fn_8020b398(&bodyShiney, ((Matrix44 *)c->anim.bone_matrices), scaledValue, 1, 0);
                     Bind(extraTextures.texture);
-                    fn_8020b398(&extrasShiney, c->bone_matrices, scaledValue, 1, 0);
+                    fn_8020b398(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), scaledValue, 1, 0);
                     if (i == 0) {
                         /* 80096b84-80096b9c initializes this static once, with no later read here. */
                         static int s = 1000;
@@ -88,7 +83,7 @@ void AresKind::Draw() {
                         while (n > 0) {
                             u32 v = n;
                             if ((u32)n > 0xff) v = 0xff;
-                            fn_8020b398(&extrasShiney, c->bone_matrices, v * 0xff >> 7, 1, 0);
+                            fn_8020b398(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), v * 0xff >> 7, 1, 0);
                             n -= 0xff;
                         }
                     }

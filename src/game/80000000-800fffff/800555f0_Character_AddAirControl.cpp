@@ -16,11 +16,9 @@ struct V4 {
     /* squared length in the x-z plane (Xbox 0x001ad550) */
     f32 len2_xz() const { return x * x + z * z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Character {
-    char p0[0x24];
-    V4 vel;
-};
 
 extern "C" void Character_AddAirControl(Character *o, const V4 &v) {
     V4 t = o->vel;

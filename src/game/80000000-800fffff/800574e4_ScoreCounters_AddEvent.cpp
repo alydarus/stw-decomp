@@ -2,14 +2,14 @@
 /* Field names: progress (character_generated.h); score (800585ec). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 struct TF { float v; TF(float x) : v(x) {} };
 struct TI { int n; TI() : n(0) {} };
-struct Progress { char p0[0xd0]; char score[4]; };     /* 800585ec */
-struct Sub { char p0[0xbc]; Progress *progress; };
+struct PlayerProgress { char p0[0xd0]; char score[4]; };     /* 800585ec */
 struct O { int x0; char p4[0x16c - 4]; float x16c; char p170[4]; float x174; char p178[0x188 - 0x178]; float x188; char p18c[0x19c - 0x18c]; float x19c;
     char p1a0[0x1b0 - 0x1a0]; float x1b0; char p1b4[0x1c0 - 0x1b4]; float x1c0; char p1c4[0x1cc - 0x1c4]; float x1cc; int x1d0; int x1d4; };
-extern "C" Sub *sda_m7708;
+extern "C" Character *sda_m7708;
 extern "C" void fn_800588c8(void *);
 static inline void add(O *o, float v) {
     o->x16c += v;

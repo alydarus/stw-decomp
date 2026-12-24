@@ -19,11 +19,10 @@
    bits (preferred_pos_ref 65, for example, yields 1). In that case `st` >= 16, so the loop that uses `bit` does not run and the
    value is never used. The DOL has no explicit count mask. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 namespace {
-struct Bits {
-    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
-};
 
 template <class T, int N> struct Arr {
     T a[N];
@@ -36,31 +35,16 @@ struct Group {
     u8 p12[2];
 };
 
-struct Config {
-    u8 p0[0x71];
-    u8 preferred_pos_ref;
-};
-
-struct Member {
-    u8 p0[0x310];
-    Config *cfg;
-    u8 p314[0x444 - 0x314];
-    u8 group;
-    u8 slot;
-    u8 p446[2];
-    Member *x448;
-    Bits flags;
-};
 
 struct Manager {
     u8 p0[4];
-    Member *owner;
+    Character *owner;
     u8 p8[0x64 - 8];
     Arr<Group, 8> groups;
     u8 p104[0x11c - 0x104];
     int count;
     u8 p120[0x13c - 0x120];
-    Bits flags;
+    Bits8 flags;
     u16 &used(u8 id) { return groups[id].used; }
 };
 
@@ -68,52 +52,52 @@ struct Manager {
 
 extern "C" {
 void SetLimit__5CrowdFv(Manager *m);
-int Tactics_FlagGroup(Manager *m, s8 id, Member *o);
-void Group_Add(Group *g, Member *o, u8 n);
+int Tactics_FlagGroup(Manager *m, s8 id, Character *o);
+void Group_Add(Group *g, Character *o, u8 n);
 }
 
-extern "C" u8 Tactics_JoinGroup(Manager *m, u8 id, Member *o)
+extern "C" u8 Tactics_JoinGroup(Manager *m, u8 id, Character *o)
 {
     u16 bit;
     u16 st;
     m->count++;
-    Member *owner = m->owner;
-    o->group = id;
-    o->x448 = owner;
+    Character *owner = m->owner;
+    o->health.group = id;
+    o->health.group_owner = owner;
     SetLimit__5CrowdFv(m);
-    if (!o->flags.m40) {
-        o->slot = 0x10;
+    if (!o->health.flags13c.b1) {
+        o->health.slot = 0x10;
         Group_Add(&m->groups[id], o, 0x10);
         return 0x10;
     }
-    if (o->flags.m80) {
+    if (o->health.flags13c.b0) {
         u16 *mask = &m->groups[id].used;
         Group *g = &m->groups[id];
         if (!(*mask & 1)) {
             Group_Add(g, o, 1);
             Tactics_FlagGroup(m, id, o);
             *mask |= 1;
-            o->slot = 1;
+            o->health.slot = 1;
             return 1;
         }
     }
-    if (m->flags.m80 || o->cfg->preferred_pos_ref < 2) {
+    if (m->flags.b0 || o->health.stats->preferred_pos_ref < 2) {
         bit = 2;
         st = 2;
     } else {
-        u8 n = o->cfg->preferred_pos_ref;
+        u8 n = o->health.stats->preferred_pos_ref;
         bit = 1u << (n - 1); /* original UB for n >= 33 (see header); the loop below then never runs */
         st = n;
     }
     for (u16 i = st; (s32)i < 0x10; i++, bit <<= 1) {
         if (!(m->used(id) & bit)) {
             m->groups[id].used |= bit;
-            o->slot = i;
+            o->health.slot = i;
             Group_Add(&m->groups[id], o, i);
             return i;
         }
     }
     Group_Add(&m->groups[id], o, 0x10);
-    o->slot = 0x10;
+    o->health.slot = 0x10;
     return 0x10;
 }

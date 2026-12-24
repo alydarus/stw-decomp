@@ -1,28 +1,21 @@
 /* 800962d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Add__13Kind_8031B308FP9Character */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character {
-    char p0[0x5d1];
-    Bits flags5d1;
-    char p5d2[0x32];
-    Character *prev;
-    Character *next;
-};
-struct CharacterList {
+struct OwnCharacterList {
     Character *first, *last;
     int count;
     void Add(Character *c) {
         if (!first) {
             first = last = c;
-            c->prev = c->next = 0;
+            c->prev_free = c->next_free = 0;
         } else {
-            last->next = c;
-            c->prev = last;
-            c->next = 0;
+            last->next_free = c;
+            c->prev_free = last;
+            c->next_free = 0;
             last = c;
         }
         count++;
@@ -44,7 +37,7 @@ extern "C" void CharacterKind_GetScale(ModelTable *, int type, f32 *scale);
 extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
 struct Kind_8031B308 : CharacterKind {
     char p54[0xef4];
-    CharacterList list;
+    OwnCharacterList list;
     void Add(Character *c);    /* vtable slot +0x48 */
 };
 void Kind_8031B308::Add(Character *c) {
@@ -52,5 +45,5 @@ void Kind_8031B308::Add(Character *c) {
     list.Add(c);
     CharacterKind_GetScale(this, 26, &scale);
     Character_AttachToKind(c, this, 26, size, scale);
-    c->flags5d1.b7 = 0;
+    c->flags5d1.b0 = 0;
 }

@@ -6,22 +6,11 @@
    rage_mode, guard: names from character_hit_800468e0.h. visible: 800477d0 sets the bit from the frustum test of the
    bounding box. standard, shiney, metallic: the constructor loads these meshes from the files of those names. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct { f32 m[4][4]; } Mtx44;
 
 typedef struct PlayerProgress PlayerProgress;
 typedef struct { char p0[0x1c]; u8 rage_mode, guard; } PowerState;
-typedef struct {
-    char p0[0xbc];
-    PlayerProgress *progress;
-    PowerState *power;
-    char pc4[0x18c - 0xc4];
-    Mtx44 *bone_matrices;
-    char p190[0x233 - 0x190];
-    u8 : 5, visible : 1, : 2;
-    char p234[0x254 - 0x234];
-    int activity_id;
-} Character;
 
 /* base class of all kinds, constructor 8008e79c; stone: set by 8008e85c when 8005c4a4 turns the kind to stone */
 typedef struct {
@@ -53,7 +42,7 @@ typedef struct {
     char *vtable;
     Colour colour;
     u8 x10;
-    Mtx44 matrix;
+    M44 matrix;
 } Entry_800640a4;
 
 /* base class of the kinds with one character, constructor 80097b68, vtable 0x8031b168 */
@@ -80,8 +69,8 @@ extern Character *sda_m7708;      /* the player */
 void Draw__13Kind_8031B168Fv(BeowulfKind *);
 void TextureSet_Bind(void *, int);
 u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
-void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
-void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
+void fn_8020a9b8(SkinMesh *, M44 *, int, int);
+void fn_8020b398(SkinMesh *, M44 *, int, int, int);
 
 static inline void Bind(TextureRef *texture) { if (texture) TextureSet_Bind(texture->set, texture->index); }
 static inline u8 HasPower(PowerState *power) {
@@ -96,14 +85,14 @@ static inline void SetColour(Colour *to, Colour c) { to->r = c.r; to->g = c.g; t
 void BeowulfKind_Draw(BeowulfKind *kind) {
     if (!kind->single.character) return;
     Draw__13Kind_8031B168Fv(kind);
-    if (!kind->single.character->visible) return;
+    if (!kind->single.character->flags233.b5) return;
     if (!kind->single.base.stone) Bind(sda_m7310->ref);
     if (sda_m7010 == 3 || !PlayerProgress_HasWeapon(sda_m7708->progress, 2)) {
         u8 show;
         Character *c;
         show = 1;
         c = kind->single.character;
-        if (!HasPower(c->power) && c->activity_id != 0xd0) show = 0;
+        if (!HasPower(c->power) && c->activity.data.id != 0xd0) show = 0;
         kind->show_item = show;
     } else {
         kind->show_item = 0;
@@ -116,17 +105,17 @@ void BeowulfKind_Draw(BeowulfKind *kind) {
         orange.a = 0x80;
         SetColour(&kind->item.colour, orange);
     } else {
-        Mtx44 *bones;
+        M44 *bones;
         if (sda_m7010 != 3 && PlayerProgress_HasWeapon(sda_m7708->progress, 2)) return;
-        bones = kind->single.character->bone_matrices;
+        bones = kind->single.character->anim.bone_matrices;
         if (kind->axe.standard.count) fn_8020a9b8(&kind->axe.standard, bones, 1, 0);
         if (kind->axe.shiney.count) fn_8020a9b8(&kind->axe.shiney, bones, 1, 0);
         if (kind->axe.second.count) fn_8020a9b8(&kind->axe.second, bones, 1, 0);
         if (kind->single.base.stone) return;
         Bind(sda_m72d4);
-        bones = kind->single.character->bone_matrices;
+        bones = kind->single.character->anim.bone_matrices;
         if (kind->axe.shiney.count) fn_8020b398(&kind->axe.shiney, bones, (u32)(kind->axe.gloss * 0xff) >> 7, 1, 0);
-        bones = kind->single.character->bone_matrices;
+        bones = kind->single.character->anim.bone_matrices;
         if (kind->axe.metallic.count) fn_8020b398(&kind->axe.metallic, bones, 0xff, 1, 0);
     }
 }

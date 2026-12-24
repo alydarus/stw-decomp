@@ -4,65 +4,22 @@
 //CPP
 #include "match/ctx.h"
 
-struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 
 
 double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
-struct F8
-{
-  u8 a0 : 1;
-  u8 a1 : 1;
-  u8 a2 : 1;
-  u8 a3 : 1;
-  u8 a4 : 1;
-  u8 a5 : 1;
-  u8 a6 : 1;
-  u8 a7 : 1;
-};
-typedef struct 
-{
-  f32 x;
-  f32 y;
-  f32 z;
-} V3;
-typedef struct 
-{
-  char p[0x7b];
-  struct F8 f7b;
-} S;
-typedef struct 
-{
-  char p[0x14];
-  f32 pos_x;
-  f32 pos_y;
-  f32 pos_z;
-  char p20[0x234 - 0x20];
-  struct F8 flags234;
-  char p235[0x310 - 0x235];
-  S *stats;
-} E;
-typedef struct 
-{
-  char p[0x14];
-  f32 pos_x;
-  f32 pos_y;
-  f32 pos_z;
-  char p20[0x588 - 0x20];
-  E **enemies;
-  char p58c[4];
-  f32 *enemy_dist2;
-  char p594[4];
-  int enemy_count;
-} O;
-extern "C" E *Character_FindDownedEnemy(O *o, V3 *dir, float range);    /* range: 8002d25c is called with f1 = 10.0f; not read here */
-E *Character_FindDownedEnemy(O *o, V3 *dir, float)
+extern "C" Character *Character_FindDownedEnemy(Character *o, V3 *dir, float range);    /* range: 8002d25c is called with f1 = 10.0f; not read here */
+Character *Character_FindDownedEnemy(Character *o, V3 *dir, float)
 {
   int n;
-  E *e;
+  Character *e;
   int off;
-  E *best;
+  Character *best;
   int i;
   s8 j;
   f32 bd;
@@ -72,14 +29,14 @@ E *Character_FindDownedEnemy(O *o, V3 *dir, float)
   for (i = 0; (j = i) < n; i++)
   {
     off = j * 4;
-    e = *(E **)((char *)o->enemies + off);
+    e = *(Character **)((char *)o->enemies.items + off);
     f32 s, dx, dz, k, x;
     if (e == 0) break;
-    if (!e->flags234.a1) continue;
-    if (!e->stats->f7b.a3) continue;
-    s = *(f32 *)((char *)o->enemy_dist2 + off);
+    if (!e->flags234.b1) continue;
+    if (!e->health.stats->flags7b.b3) continue;
+    s = *(f32 *)((char *)o->enemy_dist2.items + off);
     if (s > 12.25f) continue;
-    D3 d(e->pos_x - o->pos_x, e->pos_y - o->pos_y, e->pos_z - o->pos_z);
+    V4 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     /* square root written out: SqrtIn(x) of inl_shared.h gives the same instructions, 85.5, registers only */
     {

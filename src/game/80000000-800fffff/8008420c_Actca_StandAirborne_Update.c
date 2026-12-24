@@ -2,40 +2,24 @@
 /* 803181f8 + 0xc. 80084014 sets +0x10 and copies the position at +0x14 passed to 80045e44.
  * Character fields follow character_generated.h and 800431b0. Original 800842c8 stores incoming f31 as vel.w without assigning it. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
-typedef struct Vec4 { float x, y, z, w; } Vec4;
-static inline void set4(Vec4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
-typedef struct Character {
-    char p[0x24];
-    Vec4 vel;
-    char p34[0x233 - 0x34];
-    F8 flags233, flags234;
-    char p235;
-    F8 flags236;
-    char p237[0x240 - 0x237];
-    signed char hang_time;
-    char p241[0x30c - 0x241];
-    F8 state30c;
-} Character;
+static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 typedef struct Activity_803181f8 {
-    F8 flags;
-    char p1[3];
-    Character *owner;
-    char p8[8];
+    ActivityData base;
     u8 first_update;
     char p11[3];
-    Vec4 pos;
+    V4 pos;
 } Activity_803181f8;
 extern void Character_SetInvincible(Character *, int);
-extern void Character_Teleport(Character *, Vec4 *, int);
+extern void Character_Teleport(Character *, V4 *, int);
 static inline void blk(Activity_803181f8 *o, int z, int one, float w) {
-    o->owner->flags236.c = z;
-    o->owner->flags233.h = z;
-    o->owner->flags233.g = z;
-    set4(&o->owner->vel, 0.0f, 0.0f, 0.0f, w);
-    o->owner->state30c.g = one;
-    Character_Teleport(o->owner, &o->pos, 1);
+    o->base.owner->flags236.b2 = z;
+    o->base.owner->flags233.b7 = z;
+    o->base.owner->flags233.b6 = z;
+    set4(&o->base.owner->vel, 0.0f, 0.0f, 0.0f, w);
+    o->base.owner->state30c.b6 = one;
+    Character_Teleport(o->base.owner, &o->pos, 1);
 }
 void Actca_StandAirborne_Update(Activity_803181f8 *o) {
     float w;
@@ -43,19 +27,19 @@ void Actca_StandAirborne_Update(Activity_803181f8 *o) {
         o->first_update = 0;
         return;
     }
-    if (o->flags.c) return;
+    if (o->base.flags.byte.hi.b2) return;
     {
-        Character *e = o->owner;
-        e->flags234.a = 1;
+        Character *e = o->base.owner;
+        e->flags234.b0 = 1;
         e->hang_time = 0;
     }
-    Character_SetInvincible(o->owner, 1);
+    Character_SetInvincible(o->base.owner, 1);
     blk(o, 0, 1, w);
-    o->owner->flags236.h = 1;
-    o->owner->flags233.g = 1;
-    o->owner->flags236.c = 1;
-    Character_SetInvincible(o->owner, 0);
-    o->owner->flags234.a = 0;
-    o->flags.c = 1;
-    o->flags.b = 1;
+    o->base.owner->flags236.b7 = 1;
+    o->base.owner->flags233.b6 = 1;
+    o->base.owner->flags236.b2 = 1;
+    Character_SetInvincible(o->base.owner, 0);
+    o->base.owner->flags234.b0 = 0;
+    o->base.flags.byte.hi.b2 = 1;
+    o->base.flags.byte.hi.b1 = 1;
 }

@@ -6,19 +6,10 @@
    bone_matrices, flags233: character_generated.h. */
 //CPP
 #include "match/ctx.h"
-struct Flags8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+#include "include/shared/character.h"
 struct Matrix44;
 struct Skeleton { char p0[0x61c]; int battle_table; };
-struct Character {    /* include/include/character_generated.h */
-    char p0[0x188];
-    Skeleton *skeleton;
-    Matrix44 *bone_matrices;
-    char p190[0xa3];
-    Flags8 flags233;
-    char p234[0x3d4];
-    Character *next;
-};
-struct CharacterList {
+struct OwnCharacterList {
     Character *first, *last;
     u32 count;
 };
@@ -43,17 +34,17 @@ extern LodMeshes *D_8038b370[];    /* one set for each type */
 }
 struct StoneKind : CharacterKind {
     int x54;
-    CharacterList list;
+    OwnCharacterList list;
     void DrawShadow();    /* vtable slot +0x58 */
 };
 void StoneKind::DrawShadow() {
     u8 nearby;
     f32 matrix[16];
     if (list.count) {
-        for (Character *c = list.first; c; c = c->next) {
-            if (c->flags233.b2) {
+        for (Character *c = list.first; c; c = c->next_free) {
+            if (c->flags233.b5) {
                 if (Character_GetShadowMatrix(c, matrix, &nearby) & 0xff) {
-                    fn_8020e0b4(D_8038b370[c->skeleton->battle_table], c->bone_matrices, matrix, nearby);
+                    fn_8020e0b4(D_8038b370[c->anim.skeleton->battle_table], ((Matrix44 *)c->anim.bone_matrices), matrix, nearby);
                 }
             }
         }

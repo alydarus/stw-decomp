@@ -55,17 +55,13 @@ struct V4 {
     V4 operator/(f32 k) const { f32 inv = 1.0f / k; return V4(x * inv, y * inv, z * inv); }
     f32 Length() const { float xx = x * x; float yy = y * y; float zz = z * z; return Sqrt(zz + (xx + yy)); }
 };
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct State { Bits x0, x1; };
-struct Character {
-    char p0[0x14]; V4 pos; char p24[0x233 - 0x24]; Bits flags233; char p234[0x24c - 0x234]; State activity;
-    char p24e[0x61c - 0x24e]; Character *next;
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Cell { char p0[0x100]; Character *first; char p104[0x110 - 0x104]; };
 struct Grid { Cell cells[40][40]; };
 extern "C" {
 void Character_TakeBlast(f32 range, f32 distance, f32 damage, Character *c, const V4 *from, const V4 *way, u8 loud, Character *by, u8 fades);
-void fn_80020ed4(State *, const V4 *, V4 *, int);
+void fn_80020ed4(ActivityData *, const V4 *, V4 *, int);
 void GridElement_blast(Cell *, const V4 *, int, f32, f32);
 void GridElement_blast_triggers(Cell *, const V4 *);
 void Grid_Blast(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud, Character *by, u8 spare);
@@ -86,17 +82,17 @@ void Grid_Blast(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud,
     cell_of(hi.x, hi.z, &ix1, &iz1);
     for (u32 i = ix0; i <= ix1; i++) {
         for (u32 j = iz0; j <= iz1; j++) {
-            for (Character *e = g->cells[i][j].first; e; e = e->next) {
+            for (Character *e = g->cells[i][j].first; e; e = e->link.next) {
                 if (spare && e == by) continue;
                 f32 dist = (e->pos - *p).Length();
                 if (!e->flags233.b3 && dist < r) {
                     if (damage) {
                         Character_TakeBlast(r, dist, damage, e, p, way, loud, by, 1);
                     } else {
-                        State &s = e->activity;
-                        s.x0.b1 = 1;
-                        s.x0.b4 = 1;
-                        s.x1.b3 = 1;
+                        ActivityData &s = e->activity.data;
+                        s.flags.half.f1 = 1;
+                        s.flags.half.f4 = 1;
+                        s.flags.half.f11 = 1;
                         V4 u = *way * r / dist;
                         fn_80020ed4(&s, p, &u, 1);
                     }

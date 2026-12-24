@@ -4,14 +4,8 @@
    matrix of 800479a0. bone_matrices, flags233: character_generated.h. */
 //CPP
 #include "match/ctx.h"
-struct Flags8 { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
+#include "include/shared/character.h"
 struct Matrix44;
-struct Character {    /* include/include/character_generated.h */
-    char p0[0x18c];
-    Matrix44 *bone_matrices;
-    char p190[0xa3];
-    Flags8 flags233;
-};
 struct TextureSet;
 struct TextureRef { TextureSet *set; int index; };
 /* filled by 8020e388, released by 8020e424 */
@@ -44,9 +38,9 @@ void MinotaurKind::DrawShadow() {
     u8 nearby;
     f32 matrix[16];
     if (character) {
-        if (character->flags233.b2) {
+        if (character->flags233.b5) {
             if (Character_GetShadowMatrix(character, matrix, &nearby) & 0xff) {
-                fn_8020b12c(&shadowMesh, character->bone_matrices, matrix);
+                fn_8020b12c(&shadowMesh, ((Matrix44 *)character->anim.bone_matrices), matrix);
             }
         }
     }

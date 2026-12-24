@@ -13,11 +13,9 @@ struct V4 {
     V4() {}
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Player {
-    char p0[0x14];
-    V4 pos;
-};
 
 struct Camera {
     char p0[0x1c];
@@ -28,10 +26,10 @@ struct Camera {
 
 struct Players {
     char p0[8];
-    Player *main;
+    Character *main;
     char p0c[0x4c4 - 0xc];
-    Player *x4c4;
-    Player **x4c8;
+    Character *x4c4;
+    Character **x4c8;
 };
 
 struct Sys; /* subsystem singletons: only their addresses are passed here */
@@ -120,7 +118,7 @@ extern "C" void Level_Restart(void *unused) {
     Burns_Reset(&D_803c8678);
     EffectsManager_Reset(sda_m69c0);
     SpriteEffectsManager_StopAll(sda_m6a54);
-    Player *p = D_80358f58.main;
+    Character *p = D_80358f58.main;
     D_803849c8.set_eye(p->pos);
     f32 one = 1.0f;
     D_803849c8.target = V4(p->pos.x + one, p->pos.y + one, p->pos.z + one);

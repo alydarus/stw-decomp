@@ -4,6 +4,8 @@
    muller_count_c and combat_mgr as in health_generated.h and character_generated.h. */
 #include "match/ctx.h"
 #include "match/B/ringm.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -15,32 +17,13 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-struct CombatManager {
-    u8 x0;
-    char p1[7];
-    struct Ring ring;
-};
-struct Character {
-    char p0[0x548];
-    struct CombatManager *combat_mgr;
-};
-struct BattleStats {
-    char p0[0x61];
-    s8 totally_mullered_block_count;
-};
-struct Tactics {
-    struct BattleStats *stats;
-    struct Character *owner;
-    char p8[0x32 - 8];
-    s8 muller_count_c;
-};
-void Tactics_CheckTotallyMullered(struct Tactics *t) {
+void Tactics_CheckTotallyMullered(struct Health *t) {
     char *m;
     if (t->muller_count_c <= t->stats->totally_mullered_block_count) return;
     m = (char *)t->owner->combat_mgr;
     if (m != NULL) {
-        if (t->owner->combat_mgr->x0 != 0) {
-            struct Ring *r_ = &t->owner->combat_mgr->ring;
+        if (t->owner->combat_mgr->active != 0) {
+            struct Ring *r_ = &(*(struct Ring *)&t->owner->combat_mgr->ring);
             struct Slot *s;
             s8 i_;
             s8 st_;

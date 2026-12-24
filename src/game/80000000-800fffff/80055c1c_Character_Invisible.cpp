@@ -9,25 +9,17 @@
    "Flaming arrows" (80055d08), "Rage pickup" (80055cd4) and "Invisible" (80055c1c). progress: character_generated.h.
    health: character_generated.h +0x310. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 extern "C" {
 
 /* member at +0x310: Tactics_NotifyAttackersInvisible reads its +0x4 and the first word of eight 0x14-byte entries from +0x64 */
-typedef struct {
-    char p0[0x104];
-} M80055c1c;
 
 typedef struct PlayerProgress { char p0[8]; f32 timers[6]; } PlayerProgress;
-typedef struct {
-    char p0[0xbc];
-    PlayerProgress *progress;
-    char pc0[0x310 - 0xc0];
-    M80055c1c health;
-} O80055c1c;
 
-extern void Tactics_NotifyAttackersInvisible(M80055c1c *);
+extern void Tactics_NotifyAttackersInvisible(Health *);
 
-void Character_Invisible(O80055c1c *o) {
+void Character_Invisible(Character *o) {
     Tactics_NotifyAttackersInvisible(&o->health);
     o->progress->timers[2] += 30.0f;
 }

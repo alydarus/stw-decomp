@@ -5,17 +5,14 @@
    Names of the first three: the debug menu (800eace0, texts at 8031d160 + 0x40 * item) starts them with
    "Flaming arrows" (80055d08), "Rage pickup" (80055cd4) and "Invisible" (80055c1c). progress: character_generated.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct { char p0[8]; f32 timers[6]; } P80055ca4;
+typedef struct PlayerProgress { char p0[8]; f32 timers[6]; } PlayerProgress;
 
-typedef struct {
-    char p0[0xbc];
-    P80055ca4 *progress;
-} O80055ca4;
 
 extern f32 D_8047857c;
 
-void Character_StartTimer4(O80055ca4 *o) {
+void Character_StartTimer4(Character *o) {
     D_8047857c = 0.1f;
     o->progress->timers[4] += 30.0f;
 }

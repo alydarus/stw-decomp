@@ -3,8 +3,8 @@
  * from include/include/w6_types.h; prev_x/prev_y/prev_z saved from pos in 80045e44.
  */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef float f32;
-typedef struct { float x, y, z, w; } Vec4;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 static inline f32 My_sqrtf(f32 x) {
@@ -37,16 +37,15 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef struct { char p[0x14]; float pos_x, pos_y, pos_z; float pos_w; Vec4 vel; char p34[0x58 - 0x34]; float prev_x, prev_y, prev_z; } Character;
-typedef struct { unsigned short flags, pad2; Character *owner; } Activity;
+typedef struct { ActivityData base; } OwnActivity;
 extern float sda_m8000;
-static inline void set4(Vec4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
-void Activity_SetVelocityFromMovement(Activity *act, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float w) {
-    Character *e = act->owner;
+static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
+void Activity_SetVelocityFromMovement(OwnActivity *act, float a1, float a2, float a3, float a4, float a5, float a6, float a7, float w) {
+    Character *e = act->base.owner;
     float k = sda_m8000;
-    float dx = e->pos_x - e->prev_x;
-    float dy = e->pos_y - e->prev_y;
-    float dz = e->pos_z - e->prev_z;
+    float dx = e->pos.x - e->prev_pos.x;
+    float dy = e->pos.y - e->prev_pos.y;
+    float dz = e->pos.z - e->prev_pos.z;
     float len;
     dx *= k;
     dy *= k;
@@ -58,5 +57,5 @@ void Activity_SetVelocityFromMovement(Activity *act, float a1, float a2, float a
         dy *= r;
         dz *= r;
     }
-    set4(&act->owner->vel, dx, dy, dz, w);
+    set4(&act->base.owner->vel, dx, dy, dz, w);
 }

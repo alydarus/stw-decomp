@@ -10,28 +10,23 @@
    c, a, x, s; row 0 used as m.m[0] directly (a row-0 pointer local swaps r25/r26). */
 //CPP
 #include "match/ctx.h"
-struct V3 { f32 x, y, z; };
-struct Matrix44 { f32 m[4][4]; };
-extern "C" Matrix44 D_8034c0fc;
-static inline void reset(Matrix44 &matrix) {
+#include "include/shared/character.h"
+extern "C" M44 D_8034c0fc;
+static inline void reset(M44 &matrix) {
     matrix.m[0][0] = 1.0f; matrix.m[0][1] = 0.0f; matrix.m[0][2] = 0.0f; matrix.m[0][3] = 0.0f;
     matrix.m[1][0] = 0.0f; matrix.m[1][1] = 1.0f; matrix.m[1][2] = 0.0f; matrix.m[1][3] = 0.0f;
     matrix.m[2][0] = 0.0f; matrix.m[2][1] = 0.0f; matrix.m[2][2] = 1.0f; matrix.m[2][3] = 0.0f;
     matrix.m[3][0] = 0.0f; matrix.m[3][1] = 0.0f; matrix.m[3][2] = 0.0f; matrix.m[3][3] = 1.0f;
 }
 extern "C" s8 sda_m7939;
-static inline const Matrix44 &identity() {
+static inline const M44 &identity() {
     if (!sda_m7939) {
         reset(D_8034c0fc);
         sda_m7939 = 1;
     }
     return D_8034c0fc;
 }
-struct Character {    /* include/include/character_generated.h */
-    char p0[0x608];
-    Character *next;
-};
-struct CharacterList {
+struct OwnCharacterList {
     Character *first, *last;
     int count;
 };
@@ -51,7 +46,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" {
 double cos(double);
 double sin(double);
-void Character_UpdatePoseWithMatrix(Character *, Matrix44 *);
+void Character_UpdatePoseWithMatrix(Character *, M44 *);
 }
 static inline void turn_a(f32 *p, f32 *q, f32 c, f32 s) {
     int k;
@@ -73,11 +68,11 @@ static inline void turn_b(f32 *p, f32 *q, f32 c, f32 s) {
 }
 struct MedusaSnakesKind : CharacterKind {
     char p54[0xef4];
-    CharacterList list;
+    OwnCharacterList list;
     void UpdateAll();    /* vtable slot +0x60 */
 };
 void MedusaSnakesKind::UpdateAll() {
-    Matrix44 m;
+    M44 m;
     V3 where[13] = {
         { 0.181f, 0.175f, -0.425f },
         { 0.179f, 0.038f, -0.17f },
@@ -116,7 +111,7 @@ void MedusaSnakesKind::UpdateAll() {
     if (list.count) {
         snake = list.first;
         n = 0;
-        for (; snake; snake = snake->next) {
+        for (; snake; snake = snake->next_free) {
             m = identity();
             row1 = m.m[1];
             row2 = m.m[2];

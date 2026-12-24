@@ -3,16 +3,16 @@
    char_type, flags233, flags234, flags239, flags23a, progress, activity, health: character_generated.h.
    rage_time: timers[1] of 80055720. The clock fields are those of 8005cc1c. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { char p[1]; struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } f1; char p2[0xa]; float rage_time; } X;
-typedef struct { char p[0xbc]; X *progress; char pc0[0x233 - 0xc0]; struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } f233; char p234[0xea0 - 0x234]; } E;
-typedef struct { char p[8]; E *e; char pc[4]; unsigned n; } O;
+typedef struct PlayerProgress { char p[1]; struct { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } f1; char p2[0xa]; float rage_time; } PlayerProgress;
+typedef struct { char p[8]; Character *e; char pc[4]; unsigned n; } O;
 extern float D_80360434[];
 extern float sda2_m7330;
-extern void Character_ResolveWorldCollision(E *);
+extern void Character_ResolveWorldCollision(Character *);
 void ActiveCharacters_ResolveWorldCollision(O *o) {
     unsigned i = 0;
-    X *x = o->e->progress;
+    PlayerProgress *x = o->e->progress;
     u8 c;
     if (x->f1.b || x->rage_time > sda2_m7330) c = 1; else c = 0;
     if (c) {
@@ -22,7 +22,7 @@ void ActiveCharacters_ResolveWorldCollision(O *o) {
     Character_ResolveWorldCollision(o->e);
     { u8 t = i; i = 1; if (t) { D_80360434[1] = D_80360434[4] * D_80360434[3]; i = 1; } }
     for (; i < o->n; i++) {
-        E *e = &o->e[i];
-        if (!e->f233.a && !e->f233.d) Character_ResolveWorldCollision(e);
+        Character *e = &o->e[i];
+        if (!e->flags233.b0 && !e->flags233.b3) Character_ResolveWorldCollision(e);
     }
 }

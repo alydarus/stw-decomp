@@ -4,7 +4,9 @@
 //CPP
 #include "match/ctx.h"
 
-struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct V4 { float x, y, z, w; V4(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 extern f32 D_804782E0[16];
 inline static f32 My_sqrtf(f32 x)
 {
@@ -56,47 +58,8 @@ inline static f32 My_sqrtf(f32 x)
   }
 }
 
-struct F8
-{
-  u8 a0 : 1;
-  u8 a1 : 1;
-  u8 a2 : 1;
-  u8 a3 : 1;
-  u8 a4 : 1;
-  u8 a5 : 1;
-  u8 a6 : 1;
-  u8 a7 : 1;
-};
-typedef struct V3
-{
-  float x;
-  float y;
-  float z;
-} V3;
-typedef struct E
-{
-  char p[0x14];
-  float x;
-  float y;
-  float z;
-  char p20[0x234 - 0x20];
-  struct F8 flags234;
-} E;
-typedef struct O
-{
-  char p[0x14];
-  float x;
-  float y;
-  float z;
-  char p20[0x588 - 0x20];
-  E **enemies;
-  char p58c[4];
-  float *enemy_dist2;
-  char p594[4];
-  int enemy_count;
-} O;
-extern "C" E *Character_FindEnemyInDirection(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, float range);
-E *Character_FindEnemyInDirection(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, float range)
+extern "C" Character *Character_FindEnemyInDirection(Character *o, V3 *dir, u8 skip, Character **excl, u8 nexcl, float range);
+Character *Character_FindEnemyInDirection(Character *o, V3 *dir, u8 skip, Character **excl, u8 nexcl, float range)
 {
   float r2;
   float dot;
@@ -104,13 +67,13 @@ E *Character_FindEnemyInDirection(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, fl
   float dy;
   float dx;
   int n;
-  E *e;
+  Character *e;
   float k;
   int off;
   s8 i;
   float dz;
   int bits;
-  E *res;
+  Character *res;
   float best;
   u8 found;
   float w;
@@ -122,10 +85,10 @@ E *Character_FindEnemyInDirection(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, fl
   for (i = 0; i < n; i++)
   {
     off = i * 4;
-    e = *(E **)((char *)o->enemies + off);
+    e = *(Character **)((char *)o->enemies.items + off);
     if (e == 0)
       break;
-    if (skip && e->flags234.a1)
+    if (skip && e->flags234.b1)
       continue;
     found = 0;
     for (j = 0; j < nexcl; j++)
@@ -138,8 +101,8 @@ E *Character_FindEnemyInDirection(O *o, V3 *dir, u8 skip, E **excl, u8 nexcl, fl
     }
     if (found)
       continue;
-    D3 d(e->x - o->x, e->y - o->y, e->z - o->z);
-    w = *(float *)((char *)o->enemy_dist2 + off);
+    V4 d(e->pos.x - o->pos.x, e->pos.y - o->pos.y, e->pos.z - o->pos.z);
+    w = *(float *)((char *)((float *)o->enemy_dist2.items) + off);
     x = d.z * d.z + (d.x * d.x + d.y * d.y);
     {
       const double _half = .5;

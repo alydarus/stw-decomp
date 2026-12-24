@@ -1,15 +1,15 @@
 /* 80055720 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_RestorePowerupTimers */
 /* Field names: progress (character_generated.h). */
 #include "match/ctx.h"
-typedef struct { char p[8]; float v[6]; } Q;
-typedef struct { char p[0xbc]; Q *progress; } O;
-extern void Character_FlamingArrows(O *);
-extern void Character_RagePickup(O *);
-extern void Character_Invisible(O *);
-extern void Character_StartTimer3(O *);
-extern void Character_StartTimer4(O *);
-extern void Character_StartTimer5(O *);
-void Character_RestorePowerupTimers(O *o, const float *v) {
+#include "include/shared/character.h"
+typedef struct PlayerProgress { char p[8]; float v[6]; } PlayerProgress;
+extern void Character_FlamingArrows(Character *);
+extern void Character_RagePickup(Character *);
+extern void Character_Invisible(Character *);
+extern void Character_StartTimer3(Character *);
+extern void Character_StartTimer4(Character *);
+extern void Character_StartTimer5(Character *);
+void Character_RestorePowerupTimers(Character *o, const float *v) {
     float z = 0.0f;
     if (v[0] != z) {
         Character_FlamingArrows(o);

@@ -4,15 +4,15 @@
    char_type, flags233, flags234, flags239, flags23a, progress, activity, health: character_generated.h.
    CT_STONE_CHARACTER = 0x16 in game_enums.h, so its slot is at +0x100. */
 //CPP
+#include "include/shared/character.h"
 enum { CT_STONE_CHARACTER = 0x16 };
-struct Y6;
+struct Character;
 struct ZB { char p[0x4c]; unsigned char flag; char q[3]; };
-struct Z : ZB { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(struct Y6 *); };
-struct Y6 { char p[0xc4]; int char_type; };
+struct Z : ZB { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(struct Character *); };
 struct X6 { char p[0xa8]; Z *kinds[0x55]; };
-extern "C" void Character_DetachFromKind(Y6 *);
+extern "C" void Character_DetachFromKind(Character *);
 extern "C" void CharacterKind_SetStone(Z *);
-extern "C" void ActiveCharacters_TurnToStone(X6 *active, Y6 *y) {
+extern "C" void ActiveCharacters_TurnToStone(X6 *active, Character *y) {
     Z *z = active->kinds[y->char_type];
     if (z->flag) {
         z->v17();

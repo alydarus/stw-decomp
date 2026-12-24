@@ -32,3 +32,7 @@ void Tactics::CountAttack(Character *by) {
     counterstrike_hits = 0;
     if (owner->combat_mgr) CombatManager_OnAttackedBy(owner->combat_mgr, by);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Tactics, sizeof(Tactics) == sizeof(Shared_Health));

@@ -4,14 +4,13 @@
    anim, progress: the same header. weapon_anims: one Anim for each weapon, given to 8003c23c (Tm::set). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 struct Anim;
-struct AnimPlayer { int x0; };
-struct Character { char p0[0xe0]; AnimPlayer anim; char pe4[0xdc]; Anim **weapon_anims; char p1c4[0x430]; int weapon_kind; int second_volume_index; };
 extern "C" void SetSkeleton__13ActorAnimViewFP4Anim(AnimPlayer *, Anim *);
 extern "C" void Character_SetWeapon(Character *c, int weapon) {
-    SetSkeleton__13ActorAnimViewFP4Anim(&c->anim, c->weapon_anims[(u8)weapon]);
+    SetSkeleton__13ActorAnimViewFP4Anim(&c->anim, ((Anim **)c->weapon_anims)[(u8)weapon]);
     c->weapon_kind = weapon;
     if (weapon == 1) c->second_volume_index = 1;
     else if (weapon == 2) c->second_volume_index = 2;

@@ -3,13 +3,12 @@
    char_type, flags233, flags234, flags239, flags23a, progress, activity, health: character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct ActiveCharacters;
-struct Character { char p0[0xc4]; int char_type; char pc8[0x171]; Bits flags239; };
 extern "C" void ActiveCharacters_Deactivate(ActiveCharacters *, Character *, int, int);
 extern "C" void ActiveCharacters_Remove(ActiveCharacters *o, Character *c, int release) {
     ActiveCharacters_Deactivate(o, c, c->char_type, release);
-    c->flags239.b5 = 0;
+    c->flags239.b2 = 0;
 }

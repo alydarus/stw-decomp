@@ -1,17 +1,12 @@
 /* 800947f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func UpdateAll__13Kind_8031B4A8Fv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-struct Character {
-    char p0[0xc4];
-    int type;
-    char pc8[0x540];
-    Character *next;
-};
-struct CharacterList {
+struct OwnCharacterList {
     Character *first, *last;
     u32 count;
 };
@@ -30,13 +25,13 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" void Character_UpdatePoseVariant2(Character *);
 extern "C" void Character_UpdatePoseFull(Character *);
 struct Kind_8031B4A8 : CharacterKind {
-    CharacterList list;
+    OwnCharacterList list;
     void UpdateAll();    /* vtable slot +0x60 */
 };
 void Kind_8031B4A8::UpdateAll() {
     if (list.count) {
-        for (Character *c = list.first; c; c = c->next) {
-            if (c->type != 69 && c->type != 38) {
+        for (Character *c = list.first; c; c = c->next_free) {
+            if (c->char_type != 69 && c->char_type != 38) {
                 Character_UpdatePoseFull(c);
             } else {
                 Character_UpdatePoseVariant2(c);

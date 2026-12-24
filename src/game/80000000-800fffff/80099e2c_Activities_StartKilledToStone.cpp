@@ -4,9 +4,9 @@
    with their own class. The slot is Character +0x24c, 0x80 bytes, followed by the owner that 8001e67c stores. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 struct Character;
-struct ActivitySlot { char activity[0x80]; Character *owner; };
 extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void *Activities_placement_new(int size, ActivitySlot *);    /* returns the slot */
 extern "C" void fn_80022bb8(ActivitySlot *, int);
@@ -14,6 +14,6 @@ extern "C" void *__ct__19Act90_KilledToStoneFP9Character(void *, Character *);
 extern "C" void Activities_StartKilledToStone(ActivitySlot *slot) {
     Activities_Destroy(slot);
     void *state = Activities_placement_new(36, slot);
-    if (state) __ct__19Act90_KilledToStoneFP9Character(state, slot->owner);
+    if (state) __ct__19Act90_KilledToStoneFP9Character(state, slot->character);
     fn_80022bb8(slot, 1);
 }

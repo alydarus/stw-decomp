@@ -3,13 +3,13 @@
    (800585ec); enemy_count (8005d27c / 8005d87c: nearest first). */
 /* Name (gama20000, PR 200): the frame routine 80055648 calls this at 800556c0 on progress +0xd0; it advances the timers by the frame step. */
 /* Four 0x14-byte records start at member +0x170. The ranking uses animation and activity IDs. */
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 struct T0 { float x0; float x4; float x8; };
-struct Character_80058a28;
-struct Activity_80058a28 { unsigned short flags; Character_80058a28 *owner; int id; void *vtbl; char data[0x70]; };
-struct Character_80058a28 { char p0[0x1ac]; int anim_id; char p1b0[0x24c - 0x1b0]; Activity_80058a28 activity; char p2cc[0x598 - 0x2cc]; int enemy_count; };
+struct Character;
+struct Activity_80058a28 { ActivityData base; char data[0x70]; };
 struct R_80058a28 { int x0; f32 x4; f32 x8; f32 xc; f32 x10; };
 struct M_80058a28 {
     int x0;
@@ -38,9 +38,9 @@ u32 Rng_range(int *, int, int);
 int Announcer_play_for_score(int);
 void ScoreDisplay_Show(void *, int, int, int, int, int, int, int);
 }
-static inline int rankof(Character_80058a28 *p) {
-    int a = p->anim_id;
-    int b = p->activity.id;
+static inline int rankof(Character *p) {
+    int a = p->anim.clip_id;
+    int b = p->activity.data.id;
     switch (a) {
     case 0x40: return 3;
     case 0x4b: return 3;
@@ -75,7 +75,7 @@ static inline void pick(S_80058a28 *s, f32 dt) {
     int best;
     int i;
     best = s->m.x1c4;
-    if (static_cast<Character_80058a28 *>(sda_m7708)->enemy_count > 0) {
+    if (static_cast<Character *>(sda_m7708)->enemy_count > 0) {
         rr = s->m.r;
         for (i = 0; i < 4; i++) {
             e = &rr[i];
@@ -100,7 +100,7 @@ void Score_update(S_80058a28 *s) {
     int v;
     f32 dt;
     if (D_804575a0[0] == 0) {
-        int r = rankof(static_cast<Character_80058a28 *>(sda_m7708));
+        int r = rankof(static_cast<Character *>(sda_m7708));
         dt = D_80360434.x4;
         s->m.x1c0 += dt;
         s->m.x1c8 += dt;

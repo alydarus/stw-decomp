@@ -5,8 +5,8 @@
    SceneLighting: 80055dfc and 800df710 take 8038d9e0 as this type. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef struct PlayerProgress { char p0[8]; f32 timers[6]; } PlayerProgress;
-typedef struct Character { char p0[0xbc]; PlayerProgress *progress; } Character;
 struct SceneLighting;
 extern "C" SceneLighting D_8038d9e0;
 extern "C" void SceneLighting_StartRage(SceneLighting *);

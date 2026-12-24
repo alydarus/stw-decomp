@@ -2,6 +2,7 @@
  * 80075524 loads the waypoints. 80066f40 indexes its entity table with waypoint+0x1c and calls slot 4. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/path_body.h"
 
 /* HasEntity(): the DOL works out the second entry's address on its own (addi r0, r5, 0x1c at 0x8008c838, lwzx at 0x8008c83c) after
    lwz 0x1c at 0x8008c818 for the first, and compares cmpw r4, r0 at 0x8008c840; with plain fields in both places the compiler
@@ -21,22 +22,10 @@ extern EntityManager D_8035b330;
 extern Waypoint *sda13_m733c;    /* the table of waypoints */
 void EntityManager_trigger(EntityManager *, int entity, Character *);
 }
-struct Path {
-    char p0[0xc];
-    s16 waypoints[25];
-    char p3e[0x62 - 0x3e];
-    s16 current;
-    char p64[0x6a - 0x64];
-    s16 count;
-    char p6c[0x76 - 0x6c];
-    u8 x76 : 2, f20 : 1, x76b : 5;
-    char p77[0x8c - 0x77];
-    Character *owner;
-};
-extern "C" void Path_TriggerWaypointEntity(Path *path) {
-    path->f20 = 0;
-    s16 current = path->current;
-    if (current == 0 || current == path->count) return;
+extern "C" void Path_TriggerWaypointEntity(PathBody *path) {
+    path->flags76.b2 = 0;
+    s16 current = path->x62;
+    if (current == 0 || current == path->x6a) return;
     int entity = sda13_m733c[path->waypoints[current]].entity;
     if (entity > -1) {
         int before = current - 1;

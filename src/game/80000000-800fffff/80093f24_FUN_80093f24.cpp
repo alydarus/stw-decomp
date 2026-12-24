@@ -1,29 +1,22 @@
 /* 80093f24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Add__13Kind_8031B578FP9Character */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character {
-    char p0[0x5d1];
-    Bits flags5d1;
-    char p5d2[0x32];
-    Character *prev;
-    Character *next;
-};
-struct CharacterList {
+struct OwnCharacterList {
     Character *first, *last;
     u32 count;
     void Add(Character *c) {
         if (!first) {
             first = last = c;
-            c->prev = c->next = 0;
+            c->prev_free = c->next_free = 0;
         } else {
-            last->next = c;
-            c->prev = last;
-            c->next = 0;
+            last->next_free = c;
+            c->prev_free = last;
+            c->next_free = 0;
             last = c;
         }
         count++;
@@ -47,7 +40,7 @@ extern "C" char D_803C6124[];
 extern "C" void WeaponTrails_SetCharacterColour(void *, Character *, int);
 struct Kind_8031B578 : CharacterKind {
     char p54[0x4];
-    CharacterList list;
+    OwnCharacterList list;
     int type;
     int group;
     void Add(Character *c);    /* vtable slot +0x48 */
@@ -60,6 +53,6 @@ void Kind_8031B578::Add(Character *c) {
     if (group) {
         WeaponTrails_SetCharacterColour(D_803C6124, c, group);
     } else {
-        c->flags5d1.b7 = 0;
+        c->flags5d1.b0 = 0;
     }
 }

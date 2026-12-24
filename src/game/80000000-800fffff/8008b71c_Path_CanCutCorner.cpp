@@ -19,13 +19,13 @@ struct V4 {
     V4 operator-(const V4 &v) const { return V4(x - v.x, y - v.y, z - v.z); }
     V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Character { char p0[0xa8]; f32 radius; };
-struct Path { char p0[0x8c]; Character *owner; };
 
 extern "C" {
 f32 GetCornerCosine(const V4 *a, const V4 *b, const V4 *c, f32 *len);
-u8 Path_SweepWalk(f32 k, const Path *path, const V4 *from, const V4 *to, short a, short b, int *cnt, u8 sel);
+u8 Path_SweepWalk(f32 k, const PathBody *path, const V4 *from, const V4 *to, short a, short b, int *cnt, u8 sel);
 }
 
 static inline bool near_value(f32 v, f32 centre, f32 tol) {
@@ -38,7 +38,7 @@ static inline bool reachable(const V4 *a, const V4 *c) {
     return d.y * d.y <= d.x * d.x + d.z * d.z;
 }
 
-extern "C" u8 Path_CanCutCorner(Path *path, V4 *a, V4 *b, V4 *c, short *current_area, short *next_area, int *tests, float unused) {
+extern "C" u8 Path_CanCutCorner(PathBody *path, V4 *a, V4 *b, V4 *c, short *current_area, short *next_area, int *tests, float unused) {
     f32 len;
     f32 cs = GetCornerCosine(a, b, c, &len);
     if (cs <= -0.99f) return 1;

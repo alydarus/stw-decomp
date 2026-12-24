@@ -10,31 +10,20 @@
  * GC 800910ac calls TheSpartanKind_SelectHeldModels at 80090cfc.
  */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 extern "C" {
 
-typedef struct {
-    u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1;
-    u8 b3 : 1, b2 : 1, b1 : 1, b0 : 1;
-} F8;
 
-typedef struct {
+typedef struct PlayerProgress {
     char p0[0x10];
     f32 x10;
-} P8009105c;
+} PlayerProgress;
 
-typedef struct {
-    char p0[0xbc];
-    P8009105c *xbc;
-    char pc0[0x233 - 0xc0];
-    F8 x233;
-    char p234[0x5f4 - 0x234];
-    int x5f4;
-} C8009105c;
 
 typedef struct {
     char p0[0x5454];
-    C8009105c *x5454;
+    Character *x5454;
 } O8009105c;
 
 extern void TheSpartanKind_SelectHeldModels(O8009105c *o, int kind, void **a, void **b);
@@ -47,10 +36,10 @@ static inline void fire(O8009105c *o, int kind) {
 }
 
 void try_fire(O8009105c *o) {
-    C8009105c *c = o->x5454;
+    Character *c = o->x5454;
 
-    if (c && c->xbc->x10 > 0.0f && c->x233.b2) {
-        fire(o, c->x5f4);
+    if (c && c->progress->x10 > 0.0f && c->flags233.b5) {
+        fire(o, c->weapon_kind);
     }
 }
 }

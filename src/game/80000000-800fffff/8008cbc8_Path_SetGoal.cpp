@@ -120,3 +120,13 @@ extern "C" void Path_SetGoal(O *o, const V4 *p, u8 f) {
     fn_80049a7c(o->owner);
 }
 
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ob, AT(Ob, x218, Shared_Character, wall_time) && AT(Ob, x21c, Shared_Character, slope_time) && AT(Ob, f234, Shared_Character, flags234) &&
+    AT(Ob, f235, Shared_Character, flags235) && AT(Ob, f236, Shared_Character, flags236) && AT(Ob, x564, Shared_Character, ladder) &&
+    AT(Ob, f56c, Shared_Character, flags56c));
+SAME_LAYOUT(O, AT(O, x62, Shared_PathBody, x62) && AT(O, x6a, Shared_PathBody, x6a) && AT(O, busy, Shared_PathBody, busy) &&
+    AT(O, f76, Shared_PathBody, flags76) && AT(O, f77, Shared_PathBody, flags77) && AT(O, height, Shared_PathBody, height) &&
+    AT(O, owner, Shared_PathBody, owner) && AT(O, x90, Shared_PathBody, target) && AT(O, goal, Shared_PathBody, goal_position) &&
+    AT(O, goal_region, Shared_PathBody, xa8) && AT(O, last_point, Shared_PathBody, xaa) && AT(O, active, Shared_PathBody, has_goal) &&
+    AT(O, xac, Shared_PathBody, xac) && AT(O, xb0, Shared_PathBody, xb0));

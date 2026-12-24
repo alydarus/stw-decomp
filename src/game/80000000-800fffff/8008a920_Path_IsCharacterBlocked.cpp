@@ -48,22 +48,17 @@ struct V4 {
     V4 operator*(float k) const { return V4(x * k, y * k, z * k); }
     float len() const { return My_sqrtf(x * x + y * y + z * z); }
 };
-typedef struct { char p[0x14]; float x, y, z; char q[0xa8 - 0x20]; float radius; } Character;
-typedef struct {
-    char p[0x78];
-    float height;
-    char q[0x8c - 0x7c];
-    Character *owner;
-} Path;
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 extern "C" u8 IsSlopeWalkable(void *, void *);
 extern "C" u8 Path_SweepWithSteps(const void *, const void *, const void *, int, void *);
-extern "C" u8 Path_IsCharacterBlocked(const Path *path, const Character *other);
-u8 Path_IsCharacterBlocked(const Path *path, const Character *other)
+extern "C" u8 Path_IsCharacterBlocked(const PathBody *path, const Character *other);
+u8 Path_IsCharacterBlocked(const PathBody *path, const Character *other)
 {
     char out[0x2c];   /* hit record filled by 8008ab1c */
     Character *owner = path->owner;
-    V4 a(owner->x, path->height + owner->y, owner->z);
-    V4 b(other->x, path->height + other->y, other->z);
+    V4 a(owner->pos.x, path->height + owner->pos.y, owner->pos.z);
+    V4 b(other->pos.x, path->height + other->pos.y, other->pos.z);
     /* ORIGINAL READS UNSET VALUE: b = a + .. copies the never-set .w of the operator+ temp (fix for PC port) */
     if (owner->radius > 0.5f) {
         V4 d(b.x - a.x, b.y - a.y, b.z - a.z);

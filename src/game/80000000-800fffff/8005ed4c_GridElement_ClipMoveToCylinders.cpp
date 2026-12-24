@@ -9,27 +9,15 @@
  * GC 8005e14c-8005e178 reads only +0 and +4 of the two projected pairs.
  */
 
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 
 #define FOUR_SLOTS(a, b, c, d)  virtual void a(); virtual void b(); virtual void c(); virtual void d()
 
-struct W {
-    FOUR_SLOTS(slot0, slot1, slot2, slot3);
-    FOUR_SLOTS(slot4, slot5, slot6, slot7);
-    FOUR_SLOTS(slot8, slot9, slot10, slot11);
-    FOUR_SLOTS(slot12, slot13, slot14, slot15);
-    FOUR_SLOTS(slot16, slot17, slot18, slot19);
-    FOUR_SLOTS(slot20, slot21, slot22, slot23);
-    FOUR_SLOTS(slot24, slot25, slot26, slot27);
-    FOUR_SLOTS(slot28, slot29, slot30, slot31);
-    FOUR_SLOTS(slot32, slot33, slot34, slot35);
-    FOUR_SLOTS(slot36, slot37, slot38, slot39);
-    FOUR_SLOTS(slot40, slot41, slot42, slot43);
-    virtual u8 v44() const;
-
-    char p4[0x230];
-    u8 flag : 1;
+/* only the virtual functions of Character; its members are in the shared header */
+struct CharacterCalls {
+    FOUR_SLOTS(slot0, slot1, slot2, slot3); FOUR_SLOTS(slot4, slot5, slot6, slot7); FOUR_SLOTS(slot8, slot9, slot10, slot11); FOUR_SLOTS(slot12, slot13, slot14, slot15); FOUR_SLOTS(slot16, slot17, slot18, slot19); FOUR_SLOTS(slot20, slot21, slot22, slot23); FOUR_SLOTS(slot24, slot25, slot26, slot27); FOUR_SLOTS(slot28, slot29, slot30, slot31); FOUR_SLOTS(slot32, slot33, slot34, slot35); FOUR_SLOTS(slot36, slot37, slot38, slot39); FOUR_SLOTS(slot40, slot41, slot42, slot43); virtual u8 v44() const;
 };
 
 struct X {
@@ -55,15 +43,12 @@ struct X {
     FOUR_SLOTS(slot76, slot77, slot78, slot79);
     virtual void slot80();
     virtual void slot81();
-    virtual u8 v82(const W *);
-    virtual void v83(const W *, float);
+    virtual u8 v82(const Character *);
+    virtual void v83(const Character *, float);
 };
 
 #undef FOUR_SLOTS
 
-struct Vec3 {
-    float x, y, z;
-};
 
 struct XZ {
     float x, z;
@@ -73,7 +58,7 @@ struct XZ {
 
 struct Entry {
     X *object;
-    Vec3 x4;
+    V3 x4;
     char p10[4];
     float bottom, height;
 };
@@ -87,9 +72,9 @@ struct Table {
     u32 x64;
 };
 
-extern "C" u8 SweptCircle_Clip(const Vec3 *, const XZ *, XZ *, const float *);
+extern "C" u8 SweptCircle_Clip(const V3 *, const XZ *, XZ *, const float *);
 
-static inline u8 overlapsHeight(const Entry *entry, float y, const Vec3 *out)
+static inline u8 overlapsHeight(const Entry *entry, float y, const V3 *out)
 {
     u8 result;
     if (y < entry->bottom && out->y < entry->bottom)
@@ -101,7 +86,7 @@ static inline u8 overlapsHeight(const Entry *entry, float y, const Vec3 *out)
     return result;
 }
 
-extern "C" u8 GridElement_ClipMoveToCylinders(Table *table, const W *w, const Vec3 *p, Vec3 *out, float r)
+extern "C" u8 GridElement_ClipMoveToCylinders(Table *table, const Character *w, const V3 *p, V3 *out, float r)
 {
     Entry *base;
     u32 end, start;
@@ -111,9 +96,9 @@ extern "C" u8 GridElement_ClipMoveToCylinders(Table *table, const W *w, const Ve
     XZ a(p->x, p->z);
     XZ b(out->x, out->z);
     int k = 3;
-    if (w->flag) k = 2;
+    if (w->flags234.b0) k = 2;
     start = table->start[k];
-    if (w->v44()) end = table->x48;
+    if (((const CharacterCalls *)w)->v44()) end = table->x48;
     else end = table->x64;
 
     base = table->entries;

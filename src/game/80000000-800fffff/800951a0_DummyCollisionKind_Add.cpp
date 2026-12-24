@@ -3,28 +3,21 @@
    (include/include/game_enums.h). Methods by table slot, from the bodies of the sibling classes. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character {
-    char p0[0x5d1];
-    Bits flags5d1;
-    char p5d2[0x32];
-    Character *prev;
-    Character *next;
-};
-struct CharacterList {
+struct OwnCharacterList {
     Character *first, *last;
     int count;
     void Add(Character *c) {
         if (!first) {
             first = last = c;
-            c->prev = c->next = 0;
+            c->prev_free = c->next_free = 0;
         } else {
-            last->next = c;
-            c->prev = last;
-            c->next = 0;
+            last->next_free = c;
+            c->prev_free = last;
+            c->next_free = 0;
             last = c;
         }
         count++;
@@ -45,12 +38,12 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
 struct DummyCollisionKind : CharacterKind {
     char p54[0x21c];
-    CharacterList list;
+    OwnCharacterList list;
     int type;
     void Add(Character *c);    /* vtable slot +0x48 */
 };
 void DummyCollisionKind::Add(Character *c) {
     list.Add(c);
     Character_AttachToKind(c, this, type, size, 1.0f);
-    c->flags5d1.b7 = 0;
+    c->flags5d1.b0 = 0;
 }

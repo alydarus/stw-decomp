@@ -24,27 +24,16 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct EndPoint { f32 x, y, z; };
 
-struct Character {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x1fe];
-    s16 area;
-};
 
-struct Path {
-    char p0[0x78];
-    f32 height;
-    char p7c[0x10];
-    Character *owner;
-};
 
-extern "C" s16 Path_FindArea(const Path *path, const V4 *p);
-extern "C" u8 Path_IsDirectWalkBlocked(const Path *path, V4 *from, V4 *to, s16 s1, s16 s2, int *x, int y, f32 f);
+extern "C" s16 Path_FindArea(const PathBody *path, const V4 *p);
+extern "C" u8 Path_IsDirectWalkBlocked(const PathBody *path, V4 *from, V4 *to, s16 s1, s16 s2, int *x, int y, f32 f);
 
-extern "C" u8 Path_IsWalkBlocked(const Path *path, const V4 *a, const EndPoint *b, s16 s, int y, f32 f) {
+extern "C" u8 Path_IsWalkBlocked(const PathBody *path, const V4 *a, const V3 *b, s16 s, int y, f32 f) {
     V4 from;
     s16 fs;
     if (a) {

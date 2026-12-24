@@ -13,9 +13,9 @@ struct V4 {
     V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Hit { V4 p; V4 *n; char p14[6]; short id; char p1c[8]; };
-struct S8c { char p[0xa8]; f32 xa8; };
-struct O { char p[0x78]; f32 height; char p7c[0x8c - 0x7c]; S8c *x8c; };
 struct Counters { char p0[0x13904]; u16 tests, x13906; };
 extern Counters D_8038f4f4;
 extern "C" {
@@ -24,7 +24,7 @@ u8 Grid_RayHits_v1(int, V4 *, V4 *, Hit *, f32, int *);
 u8 HullSet_SweepExtra(int, V4 *, V4 *, Hit *, f32);
 }
 /* 8008a5a4: 8008ab1c body with fixed 4 steps, hit counters and id filter */
-extern "C" u8 Path_SweepWalk(f32 k, const O *o, const V4 *from, const V4 *to, short a, short b, int *cnt, u8 sel) {
+extern "C" u8 Path_SweepWalk(f32 k, const PathBody *o, const V4 *from, const V4 *to, short a, short b, int *cnt, u8 sel) {
     V4 c = *from;
     u8 r;
     int i = 0;

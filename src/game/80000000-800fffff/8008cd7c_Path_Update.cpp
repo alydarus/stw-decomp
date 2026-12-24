@@ -149,3 +149,14 @@ extern "C" u8 Path_Update(O_8008cd7c *o, V4_800b74b4 *x, f32 f) {
     }
     return 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ob_8008cd7c, AT(Ob_8008cd7c, push_x, Shared_Character, wall_time) && AT(Ob_8008cd7c, push_z, Shared_Character, slope_time) && AT(Ob_8008cd7c, f234, Shared_Character, flags234) &&
+    AT(Ob_8008cd7c, f235, Shared_Character, flags235) && AT(Ob_8008cd7c, f236, Shared_Character, flags236) && AT(Ob_8008cd7c, x564, Shared_Character, ladder) &&
+    AT(Ob_8008cd7c, f56c, Shared_Character, flags56c));
+SAME_LAYOUT(O_8008cd7c, AT(O_8008cd7c, x62, Shared_PathBody, x62) && AT(O_8008cd7c, x6a, Shared_PathBody, x6a) && AT(O_8008cd7c, busy, Shared_PathBody, busy) &&
+    AT(O_8008cd7c, f76, Shared_PathBody, flags76) && AT(O_8008cd7c, f77, Shared_PathBody, flags77) && AT(O_8008cd7c, height, Shared_PathBody, height) &&
+    AT(O_8008cd7c, owner, Shared_PathBody, owner) && AT(O_8008cd7c, x90, Shared_PathBody, target) && AT(O_8008cd7c, goal, Shared_PathBody, goal_position) &&
+    AT(O_8008cd7c, goal_region, Shared_PathBody, xa8) && AT(O_8008cd7c, last_point, Shared_PathBody, xaa) && AT(O_8008cd7c, active, Shared_PathBody, has_goal) &&
+    AT(O_8008cd7c, xac, Shared_PathBody, xac) && AT(O_8008cd7c, xb0, Shared_PathBody, xb0));

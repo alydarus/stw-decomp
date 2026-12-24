@@ -8,6 +8,7 @@
    (plain arrays: 6 words); each index is stored as i+1 and then as (i+1) % 2000 without a reload. The r13 guard byte -0x7564 that zeroes the word at -0x7568 is a function-local static;
    this function never reads it. Before: a machine-tuned draft with byte-offset casts and `i = ++i % 2000`.
    The indirect calls load +0x18 at 800671c4 and +0x120 at 8006728c. The 2000-word ring spans +0x48..+0x1f87 and the argument ring starts at +0x1f88. */
+#include "include/shared/character.h"
 typedef float f32;
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -38,7 +39,6 @@ struct Task {
     Task *next;
     u8 active;
 };
-struct Global { char p0[0x233]; StateBits state; };
 struct Scheduler {
     char p0[9];
     u8 enabled;
@@ -58,7 +58,7 @@ struct Scheduler {
 struct FrameTime { f32 x0, dt; char p8[8]; };
 
 extern FrameTime D_80360434;
-extern Global *sda_m7708;
+extern Character *sda_m7708;
 extern char D_8038d3c8[], D_80358f58[], D_803d837c[];
 extern Task *D_8035f280[];
 extern "C" {
@@ -77,7 +77,7 @@ void EntityManager_Update(Scheduler *o)
     while (o->tail != o->head) {
         u32 c = o->cmd[o->tail];
         u32 v = o->arg[o->tail];
-        if (c && !sda_m7708->state.paused && !fn_800dc374(D_8038d3c8) && o->accept && o->enabled) {
+        if (c && !sda_m7708->flags233.b1 && !fn_800dc374(D_8038d3c8) && o->accept && o->enabled) {
             if (o->running) {
                 o->cmd[o->head] = c;
                 o->arg[o->head] = v;

@@ -21,3 +21,7 @@ typedef struct {
 Stick *ActiveCharacters_GetPlayerStick(Pool *pool) {
     return pool->ents->progress->stick;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress));

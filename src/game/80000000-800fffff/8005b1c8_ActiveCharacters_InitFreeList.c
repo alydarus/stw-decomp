@@ -39,3 +39,8 @@ void ActiveCharacters_InitFreeList(ActiveCharacters *o) {
         o->free_count++;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, prev_free, Shared_Character, prev_free) && AT(Character, next_free, Shared_Character, next_free) && sizeof(Character) == sizeof(Shared_Character));
+SAME_LAYOUT(BN, AT(BN, arr, Shared_Character, next_free));

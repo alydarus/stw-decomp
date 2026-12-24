@@ -9,6 +9,7 @@
    Grey call, Arr<T, N>: the record is formed as this + state*0x18 and its fields read at +4.. in the
      displacement (80057f2c..80057f34); a plain array adds 4 to the base (1 word more).
    `dt`: the window test uses the delta computed before the time is stored back (80057f5c..80057f70). */
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
@@ -18,8 +19,7 @@ struct Track {
     int state; Arr<Rec, 15> rec; char p16c[0x1c0 - 0x16c]; f32 clock; char p1c4[0x1cc - 0x1c4]; f32 ratio; u32 hits;
     u32 chain;
 };
-struct Player { char p0[0xbc]; char *snd; };
-extern "C" Player *sda_m7708;
+extern "C" Character *sda_m7708;
 extern "C" f32 D_80360434[3];
 extern "C" void fn_8005875c(void *, u32);
 extern "C" void Score_AddXp(void *, int, u32, int, int, int, int);
@@ -90,9 +90,9 @@ extern "C" void ScoreCounters_SetAction(Track *t, int next) {
     if (n && !keep) {
         if (t->state == 8) t->hits = 3;
         if (t->state == 10) t->hits = 5;
-        fn_8005875c(sda_m7708->snd + 0xd0, t->hits);
+        fn_8005875c(((char *)sda_m7708->progress) + 0xd0, t->hits);
     }
-    if (t->chain >= 5) Score_AddXp(sda_m7708->snd + 0xd0, 1, t->chain * 0x32, light ? 0x1b : 0x37, 0, 0, -1);
+    if (t->chain >= 5) Score_AddXp(((char *)sda_m7708->progress) + 0xd0, 1, t->chain * 0x32, light ? 0x1b : 0x37, 0, 0, -1);
     if (zero) ScoreCounters_AddEvent(t, 3);
     if (low) ScoreCounters_AddEvent(t, 0xa);
     if (high) ScoreCounters_AddEvent(t, 8);

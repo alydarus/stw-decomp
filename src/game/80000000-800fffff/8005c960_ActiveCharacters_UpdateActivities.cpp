@@ -17,3 +17,8 @@ extern "C" void ActiveCharacters_UpdateActivities(ActiveCharacters *o) {
         if (!c->flags233.b7) c->activity.v1();
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, x4, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Character, AT(Character, flags233, Shared_Character, flags233) && AT(Character, activity, Shared_Character, activity) && sizeof(Character) == sizeof(Shared_Character));

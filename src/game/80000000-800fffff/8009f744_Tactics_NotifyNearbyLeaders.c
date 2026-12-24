@@ -7,12 +7,10 @@ typedef unsigned int u32;
 typedef int s32;
 typedef float f32;
 #include "match/B/ringm.h"
-typedef struct V4 { float x, y, z, w; } V4;
-typedef struct CombatManager { u8 x0; char p1[7]; struct Ring ring; } CombatManager;
+#include "include/shared/character.h"
 /* combat_mgr as in include/include/character_generated.h; place[8] as in 800a1eec. */
-typedef struct Q { char p0[0x14]; V4 pos; char p24[0x548 - 0x24]; CombatManager *combat_mgr; } Q;
-typedef struct Place { Q *x0; char p4[0x14 - 4]; } Place;
-typedef struct O { char p0[4]; Q *owner; char p8[0x64 - 8]; Place place[8]; } O;
+typedef struct Place { Character *x0; char p4[0x14 - 4]; } Place;
+typedef struct O { char p0[4]; Character *owner; char p8[0x64 - 8]; Place place[8]; } O;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -24,11 +22,11 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-void Tactics_NotifyNearbyLeaders(O *o, Q *p, float r) {
-    Q *w;
+void Tactics_NotifyNearbyLeaders(O *o, Character *p, float r) {
+    Character *w;
     s8 i;
     for (i = 0; i < 8; i++) {
-        Q *q = o->place[i].x0;
+        Character *q = o->place[i].x0;
         if (q && p != q) {
             V4 t;
             V4 v; V4 *pt = &t; V4 *pv = &v;
@@ -47,14 +45,14 @@ void Tactics_NotifyNearbyLeaders(O *o, Q *p, float r) {
                 s8 i_;
                 s8 st_;
                 s32 k_;
-                if (!((CombatManager *)m)->x0) {
-                    r_ = &((CombatManager *)m)->ring;
+                if (!((CombatManager *)m)->active) {
+                    r_ = &(*(struct Ring *)&((CombatManager *)m)->ring);
                     for (k_ = 0; k_ < 10; k_++) { struct Slot *t_ = &r_->slot[k_];
                         if (t_->isfree == 0 && t_->type == 8) { t_->isfree = 1; t_->type = 1; t_->flag = 0; r_->live -= 1; break; } }
                 }
-                r_ = &((CombatManager *)m)->ring;
+                r_ = &(*(struct Ring *)&((CombatManager *)m)->ring);
                 RING_POST(m, 8, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
-                *(Q **)s = w;
+                *(Character **)s = w;
                 s->sender = 9;
                 s->flag = 1;
             }

@@ -10,27 +10,23 @@
    corpse_time: 8005c25c starts it at 0. order_count: length of the list at +0x14 that 8005cf8c walks; in_update brackets the 8005ce28 call. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct E {
-    char p0[0xc4]; int char_type; char pc8[0x22c - 0xc8]; float corpse_time; char p230[3]; B8 flags233; char p234[5]; B8 flags239; B8 flags23a;
-    char p23b[0x248 - 0x23b]; struct E *next_corpse; char p24c[0x604 - 0x24c]; struct E *prev_free; struct E *next_free;
-} E;
 struct Obj {
     char p[0x50];
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
     virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
     virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16();
-    virtual void Remove(E *);
+    virtual void Remove(Character *);
 };
 typedef struct M {
-    char p0[8]; E *characters; char pc[0x1c - 0xc]; int order_count; u8 in_update; char p21[0xa8 - 0x21]; Obj *kinds[0x55]; char p1fc[0x4a4 - 0x1fc];
-    short corpse_count; u16 reserved; char p4a8[2]; u16 max_active; u16 min_free; u16 active; char p4b0[8]; E *first_free; E *last_free; int free_count; E *first_corpse; E **corpse_link;
+    char p0[8]; Character *characters; char pc[0x1c - 0xc]; int order_count; u8 in_update; char p21[0xa8 - 0x21]; Obj *kinds[0x55]; char p1fc[0x4a4 - 0x1fc];
+    short corpse_count; u16 reserved; char p4a8[2]; u16 max_active; u16 min_free; u16 active; char p4b0[8]; Character *first_free; Character *last_free; int free_count; Character *first_corpse; Character **corpse_link;
 } M;
-extern "C" void Character_Deactivate(E *);
-extern "C" void Burns_RemoveCharacter(void *, E *);
+extern "C" void Character_Deactivate(Character *);
+extern "C" void Burns_RemoveCharacter(void *, Character *);
 extern "C" char D_803c8678[];
 extern "C" void ActiveCharacters_UpdatePhysics(M *);
 extern "C" void ActiveCharacters_ResolveWorldCollision(M *);
@@ -40,9 +36,9 @@ extern "C" void ActiveCharacters_UpdateSpawnedThisFrame(M *);
 static inline short room(M *m) { return (short)(m->max_active - m->min_free) - (short)m->active; }
 
 extern "C" void ActiveCharacters_Update(M *m) {
-    E *e;
+    Character *e;
     int n = 0;
-    E **pp;
+    Character **pp;
     if (m->first_corpse && (room(m) < 10 || m->first_corpse->flags23a.b4)) {
         pp = &m->first_corpse;
         while ((e = *pp) != 0) {

@@ -11,12 +11,12 @@
 /* ORIGINAL READS UNSET VALUE: f27 at 8008abe4: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 
-struct Pt {
+struct V4 {
     f32 x, y, z, w;
-    Pt() {}
-    Pt(const Pt &p) : x(p.x), y(p.y), z(p.z), w(p.w) {}
-    Pt(f32 px, f32 py, f32 pz) : x(px), y(py), z(pz) {}
-    Pt &operator=(const Pt &p)
+    V4() {}
+    V4(const V4 &p) : x(p.x), y(p.y), z(p.z), w(p.w) {}
+    V4(f32 px, f32 py, f32 pz) : x(px), y(py), z(pz) {}
+    V4 &operator=(const V4 &p)
     {
         x = p.x;
         y = p.y;
@@ -25,23 +25,18 @@ struct Pt {
         return *this;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Contact {
-    Pt at;
-    Pt *normal;
+    V4 at;
+    V4 *normal;
     f32 t;
     u16 x18;
     s16 x1a;
     u32 x1c;
 };
-struct Character {
-    char p0[0xa8];
-    f32 radius;
-};
-struct Walker {
-    char p0[0x78];
-    f32 step_up;
-    char p7c[0x8c - 0x7c];
-    Character *owner;
+/* functions of this file on the shared PathBody */
+struct Walker : PathBody {
     f32 radius() const { return owner->radius; }
 };
 struct Cell {
@@ -54,20 +49,20 @@ struct Stats {
 extern "C" {
 extern Stats D_8038f4f4;
 extern Cell (*sda_m7538)[40];
-u8 Grid_RayHits_v1(Cell (*grid)[40], const Pt *from, const Pt *dir, Contact *out, f32 r, int *steps);
-u8 HullSet_SweepExtra(Cell *cell, const Pt *from, const Pt *dir, Contact *out, f32 r);
+u8 Grid_RayHits_v1(Cell (*grid)[40], const V4 *from, const V4 *dir, Contact *out, f32 r, int *steps);
+u8 HullSet_SweepExtra(Cell *cell, const V4 *from, const V4 *dir, Contact *out, f32 r);
 }
 
-extern "C" u8 Path_SweepWithSteps(const Walker *w, const Pt *from, const Pt *to, int tries, Contact *out)
+extern "C" u8 Path_SweepWithSteps(const PathBody *w, const V4 *from, const V4 *to, int tries, Contact *out)
 {
-    Pt at = *from;
+    V4 at = *from;
     u8 hit = 0;
     int i = 0;
-    f32 r = w->radius();
+    f32 r = ((const Walker *)w)->radius();
     for (; i <= tries; i++) {
-        Pt d;
+        V4 d;
         int steps;
-        d = Pt(to->x - at.x, to->y - at.y, to->z - at.z);
+        d = V4(to->x - at.x, to->y - at.y, to->z - at.z);
         steps = 1;
         if (d.x * d.x + d.z * d.z > 1.0f) {
             hit = Grid_RayHits_v1(sda_m7538, &at, &d, out, r, &steps);
@@ -79,7 +74,7 @@ extern "C" u8 Path_SweepWithSteps(const Walker *w, const Pt *from, const Pt *to,
         if (!hit) break;
         if (!(out->normal->x * out->normal->x + out->normal->z * out->normal->z < 0.5f)) break;
         at = out->at;
-        at.y += w->step_up;
+        at.y += w->height;
     }
     return hit;
 }
