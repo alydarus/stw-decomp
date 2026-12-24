@@ -37,8 +37,8 @@ struct OwnEntity {
     V3 startPos;
     f32 startAngle;
     char p34[0x78 - 0x34];
-    u32 x78;
-    int x7c;
+    u32 spawn_trigger;
+    int spawner;
     ActorInfo *info;
     Character *actor;
     Order **items;
@@ -106,12 +106,12 @@ void Ent_CHARACTER_RespawnAt(OwnEntity *e, const V4 *p, f32 angle)
     Grid_DropPointToFloor(sda_m7538, &v);
     e->pos = v;
     Entity_set_enabled(e, 1);
-    e->x7c = 0;
+    e->spawner = 0;
     e->actor = ActiveCharacters_Activate(D_80358f58, e->info->type, &e->pos);
     Order *item = FindUnnamed(e);
     if (e->itemCount) Character_SetOrderQueue(e->actor, e->itemCount, e->items);
     e->actor->x558 = item;
     e->actor->x4 = e->id;
     Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(e->actor, e, &e->pos, hasState ? &state : 0);
-    if (e->x78) EntityManager_trigger(D_8035b330, e->x78, e);
+    if (e->spawn_trigger) EntityManager_trigger(D_8035b330, e->spawn_trigger, e);
 }

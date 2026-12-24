@@ -74,19 +74,19 @@ struct VT {
     virtual void v70();
 };
 /* the world at 8035b330: its clock at +0x40 */
-struct World { char x0[0x40]; float x40; };
+struct World { char x0[0x40]; float clock; };
 extern World D_8035B330;
 /* activates (800669d8), stores the request, start time and on-flag, then calls its virtual 70 */
-struct Nq : VT { char x4[0x34 - 4]; int x34; int x38; float x3c; char x40[8]; unsigned char x48; };
+struct Nq : VT { char x4[0x34 - 4]; int triggered_count; void *who; float start_time; char triggered[8]; unsigned char running; };
 extern "C" int Entity_is_enabled(void *);
 extern "C" void fn_80066840(void *);
 extern "C" void Ent_MULTIMANAGER_clear_triggered(void *);
-void Ent_MULTIMANAGER_Trigger(Nq *p, int a) {
+void Ent_MULTIMANAGER_Trigger(Nq *p, struct Entity *a) {
     if ((unsigned char)Entity_is_enabled(p) != 0) {
-        p->x38 = a;
-        p->x48 = 1;
-        p->x34 = 0;
-        p->x3c = D_8035B330.x40;
+        p->who = a;
+        p->running = 1;
+        p->triggered_count = 0;
+        p->start_time = D_8035B330.clock;
         Ent_MULTIMANAGER_clear_triggered(p);
         fn_80066840(p);
         p->v70();

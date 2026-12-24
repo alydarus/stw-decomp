@@ -24,45 +24,45 @@ struct PtrArray_80174414 {
 extern "C" void CharacterOrderArray_Alloc(PtrArray_80174414 *a, s32 n, s32 unused);
 struct Obj_80171e4c {
     u8 pad0[0x14];
-    V4_80171e4c x14;
-    V3_80171e4c x24;
-    f32 x30;
+    V4_80171e4c pos;
+    V3_80171e4c startPos;
+    f32 startAngle;
     s32 x34;
     s32 x38;
     s32 x3c;
     s32 x40[6];
     s32 x58[6];
-    u8 x70;
+    u8 alliance_group;
     u8 x71;
     u8 x72;
     u8 pad73;
     s32 x74;
-    s32 x78;
+    s32 spawn_trigger;
     u8 pad7c[4];
-    void *x80;
+    void *info;
     u8 pad84[4];
-    PtrArray_80174414 x88;
+    PtrArray_80174414 orders;
     u8 pad90;
-    u8 x91;
+    u8 not_with_group;    /* 80171c70 leaves it out */
 };
 extern "C" void Ent_CHARACTER_init(Obj_80171e4c *o, void *a, const V4_80171e4c *v, f32 f, s8 n, u8 b70, s32 x74, s32 b71,
                             s32 x78, s32 x34, s32 x38, u8 b91, s32 x3c, u8 b72, const V3_80171e4c *p, const s32 *t1,
                             const s32 *t2)
 {
-    o->x80 = a;
-    o->x14 = *v;
-    o->x24.set(p->x, p->y, p->z);
-    o->x30 = f;
+    o->info = a;
+    o->pos = *v;
+    o->startPos.set(p->x, p->y, p->z);
+    o->startAngle = f;
     o->x34 = x34;
     o->x38 = x38;
     o->x3c = x3c;
-    o->x70 = b70;
+    o->alliance_group = b70;
     o->x71 = b71;
     o->x72 = b72;
     o->x74 = x74;
-    CharacterOrderArray_Alloc(&o->x88, n, 0);
-    o->x78 = x78;
-    o->x91 = b91;
+    CharacterOrderArray_Alloc(&o->orders, n, 0);
+    o->spawn_trigger = x78;
+    o->not_with_group = b91;
     for (s8 i = 0; i < 6; i++) {
         o->x40[i] = t1[i];
         o->x58[i] = t2[i];

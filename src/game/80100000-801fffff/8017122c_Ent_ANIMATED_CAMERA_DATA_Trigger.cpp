@@ -77,9 +77,9 @@ struct O {
 };
 /* registers itself as the current one with three managers (their +0x3c, +0x24 and +0x20) */
 struct Single : O { char x4[0x28 - 4]; f32 x28; s32 x2c; f32 x30; };
-struct Mgr3c { char x0[0x3c]; O *x3c; };
-struct Mgr24 { char x0[0x24]; O *x24; };
-struct Mgr20 { char x0[0x20]; O *x20; };
+struct Mgr3c { char x0[0x3c]; O *camera_data; };
+struct Mgr24 { char x0[0x24]; O *camera_data; };
+struct Mgr20 { char x0[0x20]; O *camera_data; };
 extern Mgr3c D_803C2AC0;
 extern Mgr24 D_803C2B00;
 extern Mgr20 D_803C2B28;
@@ -89,9 +89,9 @@ extern "C" void Ent_ANIMATED_CAMERA_DATA_Trigger(Single *p) {
     p->x2c = 0;
     p->x30 = 0.0f;
     O *q = p;
-    D_803C2AC0.x3c = q;
-    D_803C2B00.x24 = q;
-    D_803C2B28.x20 = q;
+    D_803C2AC0.camera_data = q;
+    D_803C2B00.camera_data = q;
+    D_803C2B28.camera_data = q;
     fn_80066840(p);
     q->v70();
 }

@@ -3,14 +3,14 @@
 extern char D_8032C0F4[];
 extern char D_80316CF0[];
 /* destructor of the position marker entity: member at +0x88 (8017446c), then the base class; frees when asked */
-typedef struct PosMarker { const void *vtbl; u8 x4[4]; s32 x8; s32 xc; u8 x10[0x88 - 0x10]; u8 x88[4]; } PosMarker;
+typedef struct PosMarker { const void *vtbl; u8 x4[4]; s32 x8; s32 xc; u8 x10[0x88 - 0x10]; u8 orders[4]; } PosMarker;
 void CharacterOrderArray_Free(u8 *);
 void Memory_Free(PosMarker *);
 PosMarker *Ent_CHARACTER_dtor(PosMarker *m, s16 del) {
     if (m != NULL) {
         m->vtbl = D_8032C0F4;
-        if (m->x88 != 0) {
-            CharacterOrderArray_Free(m->x88);
+        if (m->orders != 0) {
+            CharacterOrderArray_Free(m->orders);
         }
         if (m != NULL) {
             m->vtbl = D_80316CF0;

@@ -4,17 +4,17 @@
 
 typedef struct {
     char p0[0x52];
-    s16 x52;
+    s16 max_health;
 } Object_x310_801720cc;
 typedef struct {
     char p0[0x310];
-    Object_x310_801720cc *x310;
+    Object_x310_801720cc *stats;
 } Object_x84_801720cc;
 typedef struct {
     char p0[0x84];
-    Object_x84_801720cc *x84;
+    Object_x84_801720cc *actor;
 } Object_801720cc;
 
 s16 Ent_CHARACTER_GetMaxHealth(Object_801720cc *p) {
-    return p->x84->x310->x52;
+    return p->actor->stats->max_health;
 }

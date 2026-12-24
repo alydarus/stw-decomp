@@ -5,10 +5,10 @@
 #include "match/ptr_array.h"
 
 typedef struct SpawnerSetup {
-    s32 count;
-    s32 x4, x8, xc, x10;
+    s32 count;          /* most that are alive */
+    s32 total_limit, batch, delay, first_mode;
     u32 *ids;
-    s32 x18;
+    s32 trigger;
 } SpawnerSetup;
 typedef struct SpawnerBase {
     char p0[0x20];
@@ -27,12 +27,12 @@ void SpawnerBase_init(SpawnerBase *spawner, const SpawnerSetup *setup) {
     int i;
     SpawnerSetup *own = &spawner->setup;
     own->count = setup->count;
-    own->x4 = setup->x4;
-    own->x8 = setup->x8;
-    own->xc = setup->xc;
-    own->x10 = setup->x10;
+    own->total_limit = setup->total_limit;
+    own->batch = setup->batch;
+    own->delay = setup->delay;
+    own->first_mode = setup->first_mode;
     own->ids = setup->ids;
-    own->x18 = setup->x18;
+    own->trigger = setup->trigger;
     IdSpan_Set(&spawner->ids, spawner->setup.ids, spawner->setup.count, 0);
     SpawnPointArray_Alloc(&spawner->points, spawner->setup.count, 0);
     fn_8003c820(&spawner->states, spawner->setup.count, 0);

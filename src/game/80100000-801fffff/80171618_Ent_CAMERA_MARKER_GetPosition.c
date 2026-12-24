@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x14];
-    int x14;
+    int pos;
 } Object_80171618;
 
 void *Ent_CAMERA_MARKER_GetPosition(Object_80171618 *p) {
-    return &p->x14;
+    return &p->pos;
 }
