@@ -2,5 +2,5 @@
 /* Virtual function: +0x44 of the class table 80331db0. */
 #include "match/ctx.h"
 typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x74]; Vec4 x74; } Obj_80331db0;
-Vec4 *LeashEye_GetTurnTargetDirection(Obj_80331db0 *self) { return &self->x74; }
+typedef struct { char p0[0x74]; Vec4 turn_to_target; } Obj_80331db0;
+Vec4 *LeashEye_GetTurnTargetDirection(Obj_80331db0 *self) { return &self->turn_to_target; }

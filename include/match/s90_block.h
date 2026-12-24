@@ -9,7 +9,7 @@ typedef struct S90 {
     f32 prev_target[4];
     f32 stiffness;              /* 0x14 and damping: 80167fb0 */
     f32 damping;
-    u8 x1c[4];
+    f32 epsilon;                /* 0x1c smallest step, and the distance at which it rests (80167fb0) */
     s32 level;                  /* 0x20 */
 } S90;
 

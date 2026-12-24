@@ -28,7 +28,7 @@ struct V4 : V3 {
 };
 struct Owner_801f26dc {
     u8 pad0[0x58];
-    void *x58;
+    void *focus;
 };
 struct Obj_801f26dc {
     u8 pad0[0x10];
@@ -57,7 +57,7 @@ extern "C" void LeashEye_place_on_ramp(Obj_801f26dc *o, f32 t)
     h += o->pivot_z;
     o->dist = d;
     o->height = h;
-    V3 *base = CameraFocus_GetPosition(o->owner->x58);
+    V3 *base = CameraFocus_GetPosition(o->owner->focus);
     V3 off;
     V3 *op = &off;
     op->set(o->dir.x * o->dist, o->dir.y * o->dist, o->dir.z * o->dist);

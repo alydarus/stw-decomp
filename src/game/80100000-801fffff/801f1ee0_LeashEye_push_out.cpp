@@ -45,7 +45,7 @@ struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V3 operator*(f32 k) const { return V3(x * k, y * k, z * k); } };
 struct Ch { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual u8 busy(f32); };
 struct St { virtual void a0(); virtual void a1(); virtual void a2(); virtual u8 busy(); };
-struct A { char p0[0x58]; Ch *focus; char p5c[4]; St *probe; f32 x64, x68, x6c, x70, x74, x78, x7c, x80; };
+struct A { char p0[0x58]; Ch *focus; char p5c[4]; St *probe; f32 fov, eye_x, eye_y, eye_z, eye_w, target_x, target_y, target_z; };
 extern "C" V3 *CameraFocus_GetPosition(Ch *);
 static inline void PushOut(V3 *p, const V3 *q, f32 r) {
     V3 dv(p->x - q->x, 0.0f, p->z - q->z);
@@ -70,8 +70,8 @@ void LeashEye::push_out(V3 *p) {
             A *a = camera;
             f32 d0;
             {
-                f32 dz = a->x70 - a->x80;
-                f32 dx = a->x68 - a->x78;
+                f32 dz = a->eye_z - a->target_z;
+                f32 dx = a->eye_x - a->target_x;
                 d0 = My_sqrtf(dx * dx + dz * dz);
             }
             if (d0 >= 6.04f) {
