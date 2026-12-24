@@ -19,13 +19,11 @@ struct V4 {
 };
 #define SHARED_OWN_V3
 #define SHARED_OWN_V4
-#include "include/shared/character.h"
+#include "match/gib.h"
 static inline V3 operator*(const V4 &v, f32 k) { return V3(v.x * k, v.y * k, v.z * k); }
-struct C4 { u8 r, g, b, a; };
+typedef GibColour C4;
 struct C3 { u8 r, g, b; };
-struct N8 { u32 a, b; };
-struct E { N8 x0; char p8[4]; C4 xc; char p10[4]; M44 x14; u8 x54; C4 x55; char p59[3]; float x5c, x60, x64, x68, x6c; V4 x70; V4 x80; };
-struct O { char p0[8]; E *x8; };
+typedef GibModel N8;
 extern "C" double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern "C" int sda_m6630;
@@ -96,7 +94,7 @@ static inline void xf(V4 *o, const M44 *m, const V4 *v) {
 }
 
 static inline void cp4(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
-static inline void setxc(E *e, C4 c) { e->xc.r = c.r; e->xc.g = c.g; e->xc.b = c.b; e->xc.a = c.a; }
+static inline void setxc(BodyGibPiece *e, C4 c) { e->colour.r = c.r; e->colour.g = c.g; e->colour.b = c.b; e->colour.a = c.a; }
 static inline void hit(Character *a, int b, V4 *v, C3 c) { if (Effects_IsNearCamera(sda_m69c0, &a->pos)) SpriteEffectsManager_StartBloodgushGib(sda_m6a54, a, b, v, 8, c); }
 static inline u8 same(const V4 *a, const M44 *m) {
     u8 r = 0;
@@ -122,8 +120,8 @@ static inline void nrm(V4 *o, const V4 *d) {
     o->z = p->z;
 }
 
-extern "C" void HydraGib_Start(O *o, Character *a, int b, float sc) {
-    /* ORIGINAL READS UNSET VALUE: pos.w / dir.w / pos2.w / dir2.w are never written but copied to e->x70.w / e->x80.w (DOL lfs 0x100 / 0xfc / 0xf8 / 0xf4 (r1), slots never stored; fix for PC port) */
+extern "C" void HydraGib_Start(BodyGib *o, Character *a, int b, float sc) {
+    /* ORIGINAL READS UNSET VALUE: pos.w / dir.w / pos2.w / dir2.w are never written but copied to e->pos.w / e->velocity.w (DOL lfs 0x100 / 0xfc / 0xf8 / 0xf4 (r1), slots never stored; fix for PC port) */
     V4 pos;
     V4 dir;
     V4 pos2;
@@ -137,16 +135,16 @@ extern "C" void HydraGib_Start(O *o, Character *a, int b, float sc) {
         float ang = 0.0f;
         float step = 6.2831855f / (float)(D_8030bd3c[k] + 1);
         for (j = 0; j < D_8030bd3c[k]; j++) {
-            E *e;
+            BodyGibPiece *e;
             V4 v;
             v.x = 0.0f;
             v.y = 0.0f;
             v.z = r;
             roty(&v, wrap(ang));
             xf(&pos, &m, &v);
-            cp4(&o->x8[i].x70, &pos);
-            e = &o->x8[i];
-            e->x60 = 7.0f * rnd() + 1.0f;
+            cp4(&o->pieces[i].pos, &pos);
+            e = &o->pieces[i];
+            e->scale = 7.0f * rnd() + 1.0f;
             dir = V3(1.0f, 1.0f, 1.0f);
             if (!same(&pos, &m)) {
                 V4 d;
@@ -161,10 +159,10 @@ extern "C" void HydraGib_Start(O *o, Character *a, int b, float sc) {
                 dir *= s;
             }
             dir = dir * sc;
-            cp4(&o->x8[i].x80, &dir);
-            o->x8[i].x6c = 0.99f;
-            e = &o->x8[i];
-            e->x5c = 2.0f + rnd();
+            cp4(&o->pieces[i].velocity, &dir);
+            o->pieces[i].drag = 0.99f;
+            e = &o->pieces[i];
+            e->life = 2.0f + rnd();
             rnd();
             {
                 C3 c3 = { 0x26, 0, 0 };
@@ -172,14 +170,14 @@ extern "C" void HydraGib_Start(O *o, Character *a, int b, float sc) {
                 col.r = c3.r;
                 col.g = c3.g;
                 col.b = c3.b;
-                e = &o->x8[i];
+                e = &o->pieces[i];
                 setxc(e, col);
-                o->x8[i].x55 = col;
-                e = &o->x8[i];
-                e->x68 = 2.0f * Rand(3.1415927f);
-                e = &o->x8[i];
-                e->x64 = 6.2831855f * (2.0f * rnd() + -1.0f);
-                o->x8[i].x54 = 0;
+                o->pieces[i].start_colour = col;
+                e = &o->pieces[i];
+                e->angle = 2.0f * Rand(3.1415927f);
+                e = &o->pieces[i];
+                e->spin = 6.2831855f * (2.0f * rnd() + -1.0f);
+                o->pieces[i].landed = 0;
                 i++;
                 ang += step;
                 if (k == 0) {
@@ -193,23 +191,23 @@ extern "C" void HydraGib_Start(O *o, Character *a, int b, float sc) {
         }
     }
     for (int n = 0; n < 10; n++) {
-        E *e;
+        BodyGibPiece *e;
         V4 v;
         float r;
-        { int t = Rng_range(&sda_m6630, 0x44, 0x47); o->x8[i].x0 = *Table_get_word(D_80359ce0 + 0x18, t); }
+        { int t = Rng_range(&sda_m6630, 0x44, 0x47); o->pieces[i].model = *Table_get_word(D_80359ce0 + 0x18, t); }
         r = rnd();
         v.x = 0.0f;
         v.y = 0.0f;
         v.z = r;
         roty(&v, wrap(Rand(6.2831855f)));
         xf(&pos2, &m, &v);
-        cp4(&o->x8[i].x70, &pos2);
-        e = &o->x8[i];
-        e->x60 = 1.0f + rnd();
-        e = &o->x8[i];
-        e->x64 = 6.2831855f * (0.62831855f * rnd() + -0.31415927f);
-        e = &o->x8[i];
-        e->x68 = 3.1415927f * Rand(2.0f);
+        cp4(&o->pieces[i].pos, &pos2);
+        e = &o->pieces[i];
+        e->scale = 1.0f + rnd();
+        e = &o->pieces[i];
+        e->spin = 6.2831855f * (0.62831855f * rnd() + -0.31415927f);
+        e = &o->pieces[i];
+        e->angle = 3.1415927f * Rand(2.0f);
         dir2 = V3(1.0f, 1.0f, 1.0f);
         if (!same(&pos2, &m)) {
             V4 d;
@@ -223,16 +221,16 @@ extern "C" void HydraGib_Start(O *o, Character *a, int b, float sc) {
             float s = 5.0f * rnd() + 5.0f;
             dir2 *= s;
         }
-        { V4 *q = &o->x8[i].x80; q->x = dir2.x * sc; q->y = dir2.y * sc; q->z = dir2.z * sc; q->w = dir2.w; }
-        o->x8[i].x6c = 0.99f;
+        { V4 *q = &o->pieces[i].velocity; q->x = dir2.x * sc; q->y = dir2.y * sc; q->z = dir2.z * sc; q->w = dir2.w; }
+        o->pieces[i].drag = 0.99f;
         rnd();
-        o->x8[i].x5c = 1.0f;
+        o->pieces[i].life = 1.0f;
         {
             C4 col = { 0x80, 0x80, 0x80, 0x80 };
-            o->x8[i].x55 = col;
-            setxc(&o->x8[i], col);
+            o->pieces[i].start_colour = col;
+            setxc(&o->pieces[i], col);
         }
-        o->x8[i].x54 = 0;
+        o->pieces[i].landed = 0;
         i++;
     }
 }
