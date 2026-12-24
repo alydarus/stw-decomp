@@ -52,10 +52,10 @@ float x68;
 };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(Own *, int);
-extern "C" int TextManager_FindText(char *, void *, int);
+extern "C" char *TextManager_FindText(char *, void *, int);
 extern void *sda_m6888;
 struct Ent_VOICEOVER : UpdateListEntity {
-    int o20, o24, o28; char *o2c;
+    int o20, o24; char *o28; char *o2c;
     bool o30;
     int o34;
     int o38, o3c;
