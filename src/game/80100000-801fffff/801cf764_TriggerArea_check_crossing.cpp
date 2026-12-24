@@ -8,7 +8,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 struct Nm { virtual char *name(); };
-struct Crowd { char p[0x1c]; Nm *x1c; };
+struct Crowd { char p[0x1c]; Nm *manager; };
 /* only the virtual functions of Character; its members are in the shared header */
 struct CharacterCalls {
     virtual char *name();
@@ -97,10 +97,10 @@ void TriggerArea::check_crossing(Character *b, u8 f) {
         if (!b->crowd) {
             return;
         }
-        if (!b->crowd->x1c) {
+        if (!b->crowd->manager) {
             return;
         }
-        if (sicmp(x34, b->crowd->x1c->name()) != 0) {
+        if (sicmp(x34, b->crowd->manager->name()) != 0) {
             return;
         }
         break;

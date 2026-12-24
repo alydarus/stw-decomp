@@ -9,7 +9,7 @@ typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct Gfx { char p0[8]; char input[0xcc - 8]; char materials[4]; } Gfx;
 typedef struct Sub { void *menu; } Sub;    /* MenuScreen */
 typedef struct Fe {
-    char p0[0xa4]; int leaving; Sub *screen; u8 materials_loaded; char pad[3]; int xb0; char pb4[4]; int answer, choice, choice2; char pc4[8];    /* 800ee928 */
+    char p0[0xa4]; int leaving; Sub *screen; u8 materials_loaded; char pad[3]; int input_lock; char pb4[4]; int answer, choice, choice2; char pc4[8];    /* 800ee928 */
     f32 stickX, stickY; char pd4; u8 repeated;
 } Fe;
 extern u8 sda_m6ff4;
@@ -117,7 +117,7 @@ void Frontend_open_section(Fe *fe) {
         fe->answer = 0;
         fe->choice = 0;
         fe->choice2 = 0;
-        fe->xb0 = -1;
+        fe->input_lock = -1;
         Frontend_ShowGameValues(fe);
         Frontend_ShowOptions(fe);
         Frontend_SetFakeInt(fe, 0x51, 2);

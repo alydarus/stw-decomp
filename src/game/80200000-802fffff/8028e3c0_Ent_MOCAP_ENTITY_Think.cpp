@@ -94,7 +94,7 @@ struct B {
     virtual void f94();
     char p4[0x10]; void *paths[4];
 };
-struct S { char p[0x14]; float x14; };
+struct S { char p[0x14]; float priority; };
 struct G { float x0; float x4; float pad[30]; };
 struct T {
     char p[0x24]; unsigned actor_ids[4]; void *paths[4]; C *sound;
@@ -168,7 +168,7 @@ extern "C" void Ent_MOCAP_ENTITY_Think(T *t) {
     }
     if (b) b->f94();
     if (sda_m6d8c) {
-        D_803a9268.x4 = sda_m6d8c->x14;
+        D_803a9268.x4 = sda_m6d8c->priority;
         MusicTrack_Play(sda_m6d8c);
     }
     t->f6 = 0;

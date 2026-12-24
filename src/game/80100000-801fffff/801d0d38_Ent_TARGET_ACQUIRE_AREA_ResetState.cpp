@@ -23,18 +23,18 @@ struct List {
 };
 struct Object {
     char p0[0x44];
-    List x44;
+    List characters;
     char p50[8];
     u8 x58;
-    Table x5c, x70;
+    Table targets, pursue_targets;
     char p84[0xc];
-    u8 x90;
+    u8 triggered;
 };
 
 extern "C" void Ent_TARGET_ACQUIRE_AREA_ResetState(Object *o) {
-    o->x90 = 0;
-    o->x5c.Clear();
-    o->x70.Clear();
+    o->triggered = 0;
+    o->targets.Clear();
+    o->pursue_targets.Clear();
     o->x58 = 1;
-    o->x44.Clear();
+    o->characters.Clear();
 }

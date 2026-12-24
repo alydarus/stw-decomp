@@ -6,8 +6,8 @@ typedef struct {
     char pad0[8];
     void *x8;
     void *xc;
-    char x10[0x58];
-    void *x68;
+    char store[0x58];
+    void *pages;
 } S801fe300;
 
 extern void *Spark_dtor(void *, s16);
@@ -24,9 +24,9 @@ void SparkEffects_free(S801fe300 *o) {
         Memory_Free(o->xc);
         o->xc = 0;
     }
-    if (o->x68) {
-        Memory_Free(o->x68);
-        o->x68 = 0;
+    if (o->pages) {
+        Memory_Free(o->pages);
+        o->pages = 0;
     }
-    SpriteStore_Free(o->x10);
+    SpriteStore_Free(o->store);
 }

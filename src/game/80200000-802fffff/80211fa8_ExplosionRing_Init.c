@@ -6,7 +6,7 @@ typedef struct S80211fa8 {
     char p0[0x10];
     s32 x10;
     char p14[0x20 - 0x14];
-    Pair_80211fa8 x20;
+    Pair_80211fa8 entry;
     char p28[0x30 - 0x28];
     u8 x30;
 } S80211fa8;
@@ -16,7 +16,7 @@ void ExplosionRing_Init(S80211fa8 *p, s32 v) {
     Pair_80211fa8 *r;
     p->x10 = v;
     r = Table_get_word(D_80359ce0 + 0x18, 0x40);
-    p->x20.a = r->a;
-    p->x20.b = r->b;
+    p->entry.a = r->a;
+    p->entry.b = r->b;
     p->x30 = 1;
 }

@@ -9,7 +9,7 @@
 
 typedef struct PowerState { char p0[0x1d]; u8 guard; } PowerState;
 typedef struct Weapon { char p0[0x24c]; Bits8 flags; } Weapon;
-typedef struct Move { char p0[0xfc]; Weapon *weapon; char p100[0x118 - 0x100]; f32 rate; char p11c[0x134 - 0x11c]; int x134; int kind; } Move;
+typedef struct Move { char p0[0xfc]; Weapon *weapon; char p100[0x118 - 0x100]; f32 rate; char p11c[0x134 - 0x11c]; int battle_mode_a; int kind; } Move;
 typedef struct Charge {
     char p0[4];
     f32 charge;
@@ -32,7 +32,7 @@ typedef struct Ctl {
     char p30[0x3c - 0x30];
     Character *target;
     char p40[0x64 - 0x40];
-    f32 x64;
+    f32 last_attack_time;
     char p68[2];
     u16 limit;
     char p6c[0x70 - 0x6c];
@@ -61,12 +61,12 @@ void SejanusSpecialModule_late_update(Ctl *o)
     Move *m = o->move;
     Character *p;
     if (m->kind == 8) {
-        o->x64 = 0.0f;
+        o->last_attack_time = 0.0f;
         ok = 0;
     } else {
         if (!(o->charge_state.charge > 0.0f)) {
             r = 1;
-            if (o->limit <= o->owner->health.hp && m->x134 == 6) r = 0;
+            if (o->limit <= o->owner->health.hp && m->battle_mode_a == 6) r = 0;
             ok = r;
         } else {
             p = o->owner;
@@ -78,11 +78,11 @@ void SejanusSpecialModule_late_update(Ctl *o)
             if (p->state30c.b1) {
                 o->charge_state.level = 0.0f;
                 ok = 0;
-                o->x64 = D_80360434[0];
+                o->last_attack_time = D_80360434[0];
             }
         } else if (p->state30c.b1) {
             ok = 0;
-            o->x64 = D_80360434[0];
+            o->last_attack_time = D_80360434[0];
         } else if (!ok) {
             Character *q = o->target;
             if (q && o->charge_state.level >= o->charge_state.need) {

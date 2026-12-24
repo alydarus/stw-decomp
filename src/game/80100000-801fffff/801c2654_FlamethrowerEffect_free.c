@@ -3,13 +3,13 @@
 typedef struct 
 {
   char p0[8];
-  void *x8;
-  void *xc;
+  void *items;
+  void *active;
   char p10[0xc];
-  int x1c;
-  char *x20;
-  void *x24;
-  void *x28;
+  int page_count;
+  char *pages;
+  void *used_bits;
+  void *quads;
 } O;
 extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
@@ -20,33 +20,33 @@ void __dt__10SpritePageFv(void);
 inline static void fn_801c2654_h(O *o, int z)
 {
   int i;
-  if (o->x8)
+  if (o->items)
   {
-    __destroy_new_array(o->x8, Flamethrower_dtor);
-    o->x8 = 0;
+    __destroy_new_array(o->items, Flamethrower_dtor);
+    o->items = 0;
   }
-  if (o->xc)
+  if (o->active)
   {
-    Memory_Free(o->xc);
-    o->xc = 0;
+    Memory_Free(o->active);
+    o->active = 0;
   }
-  for (i = z; i < o->x1c; i++)
-    SpriteManager_Free(D_8038b774, *((u16 *) ((o->x20 + (i * 8)) + 4)));
+  for (i = z; i < o->page_count; i++)
+    SpriteManager_Free(D_8038b774, *((u16 *) ((o->pages + (i * 8)) + 4)));
 
-  if (o->x20)
+  if (o->pages)
   {
-    __destroy_new_array(o->x20, __dt__10SpritePageFv);
-    o->x20 = 0;
+    __destroy_new_array(o->pages, __dt__10SpritePageFv);
+    o->pages = 0;
   }
-  if (o->x28)
+  if (o->quads)
   {
-    __destroy_new_array(o->x28, __dt__10SpritePageFv);
-    o->x28 = 0;
+    __destroy_new_array(o->quads, __dt__10SpritePageFv);
+    o->quads = 0;
   }
-  if (o->x24)
+  if (o->used_bits)
   {
-    Memory_Free(o->x24);
-    o->x24 = 0;
+    Memory_Free(o->used_bits);
+    o->used_bits = 0;
   }
 }
 

@@ -5,11 +5,11 @@ typedef struct {
     char p0[0x16c];
     Motion motion[0x50];
     char pb6c[4];
-    f32 xb70, xb74, xb78;
+    f32 corner_x, corner_y, corner_z;
     char pb7c[4];
-    f32 xb80, xb84, xb88;
+    f32 size_x, size_y, size_z;
     char pb8c[4];
-    f32 xb90, xb94, xb98;
+    f32 strength, far_sq, near_sq;
 } Item;
 void FlamethrowerParticle_ctor(void);
 void FlamethrowerParticle_dtor(void);
@@ -19,14 +19,14 @@ Item *Flamethrower_ctor(Item *item) {
     f32 zero;
     __construct_array(item->motion, FlamethrowerParticle_ctor, FlamethrowerParticle_dtor, sizeof(Motion), 0x50);
     zero = 0.0f;
-    item->xb70 = zero;
-    item->xb74 = zero;
-    item->xb78 = zero;
-    item->xb80 = zero;
-    item->xb84 = zero;
-    item->xb88 = zero;
-    item->xb98 = zero;
-    item->xb94 = zero;
-    item->xb90 = 1.0f;
+    item->corner_x = zero;
+    item->corner_y = zero;
+    item->corner_z = zero;
+    item->size_x = zero;
+    item->size_y = zero;
+    item->size_z = zero;
+    item->near_sq = zero;
+    item->far_sq = zero;
+    item->strength = 1.0f;
     return item;
 }

@@ -3,7 +3,7 @@
 #include "match/ptrpool.h"
 typedef struct S8020e994 {
     PtrPool pool;
-    char x10[4];
+    char store[4];
 } S8020e994;
 extern char FlashEffect_dtor[];
 s32 Memory_Free(void *);    /* heap free */
@@ -22,5 +22,5 @@ void FlashPool_Free(S8020e994 *self) {
         Memory_Free(q);
         self->pool.items = NULL;
     }
-    SpriteStore_Free(self->x10);
+    SpriteStore_Free(self->store);
 }
