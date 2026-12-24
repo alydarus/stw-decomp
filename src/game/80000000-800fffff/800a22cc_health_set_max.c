@@ -1,18 +1,8 @@
 /* health_set_max @ 800a22cc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 /* Names from health_generated.h and battlestats_generated.h (MAX_HEALTH). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Owner { char p0[0xc4]; int char_type; } Owner;
-typedef struct Health {
-    void *stats;
-    Owner *owner;
-    s16 x8;
-    s16 hp;
-    char pc[0x20 - 0xc];
-    f32 x20, x24;
-    char p28[0x35 - 0x28];
-    u8 x35, x36;
-} Health;
 /* tuning record of one character type; laid out like BattleStats */
 typedef struct TypeStats {
     char p0[0x28];

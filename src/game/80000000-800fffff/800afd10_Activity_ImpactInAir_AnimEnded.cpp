@@ -224,3 +224,8 @@ void Activity_ImpactInAir_AnimEnded(Knockdown *k) {
         break;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Actor, sizeof(Actor) == sizeof(Shared_Character));
+SAME_LAYOUT(Knockdown, AT(Knockdown, base, Shared_ActivityData, flags));

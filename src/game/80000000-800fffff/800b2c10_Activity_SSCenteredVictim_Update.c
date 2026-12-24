@@ -15,7 +15,7 @@
 
 typedef struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x3c - 0x31]; s8 weapon_bone; } AnimData;
 typedef struct Hold {
-    ActivityData base;
+    ActivityData activity;
     u8 done;
     u8 free_yaw;
     char p12[2];
@@ -56,18 +56,18 @@ void Activity_SSCenteredVictim_Update(Hold *h)
 {
     int anim_id;
     if (h->target->activity.data.id != 0x26 || h->target->anim.clip_id == 0x1a) h->done = 1;
-    anim_id = h->base.owner->anim.clip_id;
+    anim_id = h->activity.owner->anim.clip_id;
     if (!h->free_yaw) {
         f32 yaw = h->target->yaw;
         Character *o;
         yaw += 3.1415927f;
         yaw = wrap(yaw, 6.2831855f);
-        o = h->base.owner;
+        o = h->activity.owner;
         if (o->yaw != yaw) o->yaw_changed = 1;
         o->yaw = yaw;
     }
-    if ((u32)(anim_id - 0xd0) <= 2 || anim_id == 0xd3) h->base.flags.half.f6 = 1;
-    switch (h->base.flags.half.f6) {
+    if ((u32)(anim_id - 0xd0) <= 2 || anim_id == 0xd3) h->activity.flags.half.f6 = 1;
+    switch (h->activity.flags.half.f6) {
     case 0:
         break;
     case 1: {

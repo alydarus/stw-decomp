@@ -14,7 +14,7 @@ typedef unsigned int u32;
 extern "C" {
 void fn_800a276c(struct Group *, int);    /* empty */
 void fn_800a2548(struct Crowd *, s8 group);
-void Remove__5GroupFP7Fighter(struct Group *, Character *);
+void Remove__5GroupFP9Character(struct Group *, Character *);
 void SetLimit__5CrowdFv(struct Crowd *);
 }
 struct Group {
@@ -45,7 +45,7 @@ extern "C" void Tactics_LeaveGroup(Crowd *crowd, Character *fighter) {
         fn_800a2548(crowd, number);
         group->x4 = -1.0f;
     }
-    Remove__5GroupFP7Fighter(group, fighter);
+    Remove__5GroupFP9Character(group, fighter);
     if (crowd->count) crowd->count--;
     SetLimit__5CrowdFv(crowd);
     if (place < 16) group->Free(place);

@@ -9,34 +9,22 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/rot_y.h"
 
-struct V3 { f32 x, y, z; };
 
 struct V4 {
     f32 x, y, z, w;
     V4() {}
     V4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct Entry { u8 p0[0xc]; u16 count; };
 struct Skeleton { u8 p0[0xc]; Entry *anim_data[0x184]; };
-struct Navigator { u8 p0[0x94]; };
-struct Character {
-    u8 p0[0x14];
-    V3 pos;
-    u8 p20[0x50 - 0x20];
-    f32 yaw;
-    u8 p54[0xa8 - 0x54];
-    f32 reach;
-    u8 pac[0x188 - 0xac];
-    Skeleton *skeleton;
-    u8 p18c[0x450 - 0x18c];
-    Navigator nav;
-};
-struct Probe { u8 p0[4]; Character *owner; u8 p8[8]; int slot; };
+struct Probe { ActivityData base; int slot; };
 
 extern "C" {
 void AnimClip_SumRootMotion(const Entry *, V3 *, int, int);
-u8 Path_IsWalkBlocked(const Navigator *, const V4 *, const V4 *, s16, int, f32);
+u8 Path_IsWalkBlocked(const PathBody *, const V4 *, const V4 *, s16, int, f32);
 int Activity_ImpactInAir_HasRollSpace(Probe *o);
 }
 
@@ -46,11 +34,11 @@ int Activity_ImpactInAir_HasRollSpace(Probe *o)
     V4 at;
     int i = 6;
     i += o->slot;
-    Entry *e = o->owner->skeleton->anim_data[i];
+    Entry *e = o->base.owner->anim.skeleton->anim_data[i];
     AnimClip_SumRootMotion(e, &off, 0, e->count - 1);
-    rot_y(off, o->owner->yaw);
-    Character *c = o->owner;
+    rot_y(off, o->base.owner->yaw);
+    Character *c = o->base.owner;
     // ORIGINAL READS UNSET VALUE at 800b0aac (w).
     at = V4(c->pos.x + off.x, c->pos.y + off.y, c->pos.z + off.z);
-    return Path_IsWalkBlocked(&c->nav, 0, &at, -2, 1, c->reach) == 0 ? 1 : 0;
+    return Path_IsWalkBlocked(&c->path, 0, &at, -2, 1, c->radius) == 0 ? 1 : 0;
 }

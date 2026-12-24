@@ -79,3 +79,9 @@ void Activity_GetUp_Update(Faller *f) {
         if (figure->Up().Upright() == 0) figure->falling = 0;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Figure, AT(Figure, body, Shared_Character, anim.skeleton) && AT(Figure, matrix, Shared_Character, anim.bone_matrices) && AT(Figure, time, Shared_Character, anim.time) &&
+    AT(Figure, root, Shared_Character, anim.clip_id) && AT(Figure, ground, Shared_Character, ground_y) && AFTER(Figure, p228, Shared_Character, flags234));
+SAME_LAYOUT(Faller, AT(Faller, figure, Shared_ActivityData, owner));

@@ -16,23 +16,20 @@
 /* GC 800a894c..60 consumes slot +0x98 as a position; 800a8578 writes owner+0x5cc and 800a8620 reads cfg+0x67. Skeleton has 0x184 clip pointers; GC 8005de00 gives the Character stride. */
 /* Corrections reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
-struct V3 { f32 x, y, z; };
 #include "match/N1/vt.h"
 typedef unsigned char uchar;
 #include "include/skeleton_generated.h"
-struct Cfg { char p0[0x10]; f32 at010; char p14[0x68-0x14]; };
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct Anim { char p0[0x31]; u8 at031; };
 
-struct Chr { char p0[6]; u16 at006; char p8[0x14 - 8]; f32 at014; char p18[0x1c - 0x18]; f32 at01c;
-    char p20[0x50 - 0x20]; f32 at050; char p54[0x188 - 0x54]; Skeleton *at188; char p18c[0x198 - 0x18c];
-    f32 t1; char p19c[0x1ac - 0x19c]; int state; char p1b0[0x1c4 - 0x1b0]; u8 at1c4; char p1c5[0x310 - 0x1c5]; Cfg *at310; char p314[0xea0-0x314]; };
-struct Ac { char p0[4]; Chr *owner; char p8[0x10 - 8]; VO *at010; Chr *at014; u32 at018; int at01c; };
+struct Ac { ActivityData base; VO *at010; Character *at014; u32 at018; int at01c; };
 struct T0 { f32 x0; f32 x4; u8 x8; f32 xc, dt; };
 extern T0 D_80360434;
 extern "C" {
 double atan2(double y, double x);
 f32 fabsf_ptr(f32 *p);
-int Character_SetHeldMissile(Chr *o, int f);
+int Character_SetHeldMissile(Character *o, int f);
 void Act67_NpcAttack_ThrowKnife(Ac *a);
 }
 static inline int round_i(f32 x) {
@@ -40,39 +37,39 @@ static inline int round_i(f32 x) {
     return (int)(x - 0.5f);
 }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)round_i(a / 6.2831855f); }
-static inline bool clip_done(const Chr *o) {
-    Anim *an = (Anim *)o->at188->anim_data[o->state];
-    return o->t1 >= 0.05f * an->at031;
+static inline bool clip_done(const Character *o) {
+    Anim *an = (Anim *)o->anim.skeleton->anim_data[o->anim.clip_id];
+    return o->anim.time >= 0.05f * an->at031;
 }
-static inline void set_angle(Chr *o, f32 v) {
-    if (o->at050 != v) o->at1c4 = 1;
-    o->at050 = v;
+static inline void set_angle(Character *o, f32 v) {
+    if (o->yaw != v) o->yaw_changed = 1;
+    o->yaw = v;
 }
-static inline void delta(const Chr *from, const Chr *to, f32 *dx, f32 *dz) {
-    *dx = to->at014 - from->at014; *dz = to->at01c - from->at01c;
+static inline void delta(const Character *from, const Character *to, f32 *dx, f32 *dz) {
+    *dx = to->pos.x - from->pos.x; *dz = to->pos.z - from->pos.z;
 }
 extern "C" void Act67_NpcAttack_Update(Ac *a) {
-    Chr *o;
+    Character *o;
     bool ok;
     f32 dx, dz;
-    if (a->at014 != 0 && a->at018 != a->at014->at006) a->at014 = 0;
+    if (a->at014 != 0 && a->at018 != a->at014->uid) a->at014 = 0;
     if (a->at01c == 4) return;
     ok = true;
     if (a->at010 != 0) {
         const V3 *p;
-        o = a->owner;
+        o = a->base.owner;
         p = (const V3 *)a->at010->s36();
-        dx = p->x - o->at014; dz = p->z - o->at01c;
+        dx = p->x - o->pos.x; dz = p->z - o->pos.z;
     } else if (a->at014 != 0) {
-        delta(a->owner, a->at014, &dx, &dz);
+        delta(a->base.owner, a->at014, &dx, &dz);
     } else {
         ok = false;
     }
     if (ok) {
         f32 want = (f32)atan2(dx, dz);
-        f32 cur = a->owner->at050;
+        f32 cur = a->base.owner->yaw;
         f32 d = wrap(want - cur);
-        f32 step = a->owner->at310->at010 * D_80360434.x4;
+        f32 step = a->base.owner->health.stats->target_angular_velocity * D_80360434.x4;
         f32 n;
         if (fabsf_ptr(&d) > step) {
             if (d > step) n = cur + step;
@@ -80,11 +77,11 @@ extern "C" void Act67_NpcAttack_Update(Ac *a) {
         } else {
             n = cur + d;
         }
-        set_angle(a->owner, wrap(n));
+        set_angle(a->base.owner, wrap(n));
     }
     if (a->at01c == 0) {
-        if (clip_done(a->owner)) { Character_SetHeldMissile(a->owner, 0x40); a->at01c = 1; }
+        if (clip_done(a->base.owner)) { Character_SetHeldMissile(a->base.owner, 0x40); a->at01c = 1; }
     } else if (a->at01c == 2) {
-        if (clip_done(a->owner)) Act67_NpcAttack_ThrowKnife(a);
+        if (clip_done(a->base.owner)) Act67_NpcAttack_ThrowKnife(a);
     }
 }

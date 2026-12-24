@@ -19,7 +19,7 @@
 struct B8 { u8 b0:1, b1:1, b2:1, b3:1, :2, b6:1, :1; };
 struct Tgt { char p0[6]; u16 x6; char p8[0x14 - 0x8]; Vec4 v; };
 struct O {
-    ActivityData base;
+    ActivityData activity;
     Tgt *x10;
     u32 x14;
     float x18;
@@ -62,7 +62,7 @@ static inline void retarget(O *o) {
     if (!o->x10) {
         o->x1c = 0.5f * draw() + 0.5f;
         if (draw() > 0.5f) o->x1c = -o->x1c;
-    } else if ((o->x1c = norm(bearing(o->base.owner, o->x10->v) - o->base.owner->yaw)) < 0.0f) {
+    } else if ((o->x1c = norm(bearing(o->activity.owner, o->x10->v) - o->activity.owner->yaw)) < 0.0f) {
         o->x1c -= 0.5f * draw();
         if (o->x1c > -0.25f) o->x1c -= 0.3f;
     } else {
@@ -75,33 +75,33 @@ extern "C" void Activity_BurningRun_Update(O *o) {
     if (o->x10 && o->x14 != o->x10->x6) o->x10 = 0;
     if (o->h.obj && !o->h.valid()) {
         FxHandle_stop(&o->h);
-        FxHandle_play(&o->h, &(*(Vec4 *)&o->base.owner->pos));
+        FxHandle_play(&o->h, &(*(Vec4 *)&o->activity.owner->pos));
     }
     switch (o->x20) {
     case 1:
         return;
     case 0:
-        if (!o->base.owner->flags239.b6) {
+        if (!o->activity.owner->flags239.b6) {
             o->x20 = 2;
-            repeat(o->base.owner, 0);
-            o->base.flags.byte.hi.b2 = 1;
-            o->base.flags.byte.hi.b1 = 1;
+            repeat(o->activity.owner, 0);
+            o->activity.flags.byte.hi.b2 = 1;
+            o->activity.flags.byte.hi.b1 = 1;
             break;
         }
-        if (o->h.obj && o->h.valid()) FxHandle_update(&o->h, &(*(Vec4 *)&o->base.owner->pos));
+        if (o->h.obj && o->h.valid()) FxHandle_update(&o->h, &(*(Vec4 *)&o->activity.owner->pos));
         {
             bool done;
-            if (turning(o->base.owner)) {
-                if (o->x1c < 0.0f) face(o->base.owner, norm(o->base.owner->yaw - 20.0f * D_80360434[1]));
-                else face(o->base.owner, norm(o->base.owner->yaw + 20.0f * D_80360434[1]));
+            if (turning(o->activity.owner)) {
+                if (o->x1c < 0.0f) face(o->activity.owner, norm(o->activity.owner->yaw - 20.0f * D_80360434[1]));
+                else face(o->activity.owner, norm(o->activity.owner->yaw + 20.0f * D_80360434[1]));
             }
             if (o->x1c < 0.0f) {
                 o->x1c += o->x18 * D_80360434[1];
-                back(o->base.owner, o->base.owner->yaw, o->x18);
+                back(o->activity.owner, o->activity.owner->yaw, o->x18);
                 done = o->x1c >= 0.0f;
             } else {
                 o->x1c -= o->x18 * D_80360434[1];
-                ahead(o->base.owner, o->base.owner->yaw, o->x18);
+                ahead(o->activity.owner, o->activity.owner->yaw, o->x18);
                 done = o->x1c < 0.0f;
             }
             if (done) {

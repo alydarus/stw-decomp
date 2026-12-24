@@ -75,3 +75,14 @@ Activity_ArrowOnGround::Activity_ArrowOnGround(Own *o, Q *q) : Mid(o), x10(0) {
     if (o->char_type == 0) Character_RumbleLong(o);
     if (x10 && x10->xc4 == 0) Character_RumbleShort(x10);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Q, AT(Q, x6, Shared_Character, uid) && AT(Q, xc4, Shared_Character, char_type));
+SAME_LAYOUT(Own, AT(Own, char_type, Shared_Character, char_type) && AT(Own, anim, Shared_Character, anim) && AT(Own, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(Own, anim_frame, Shared_Character, anim.frame) && AT(Own, anim_time, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) &&
+    AT(Own, anim_loop_start, Shared_Character, anim.loop_start) && AT(Own, anim_loop_duration, Shared_Character, anim.loop_length) && AT(Own, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) &&
+    AT(Own, anim_id, Shared_Character, anim.clip_id) && AFTER(Own, anim_id, Shared_Character, anim.flags) && AFTER(Own, p1b1, Shared_Character, flags234) &&
+    AT(Own, p235, Shared_Character, flags235) && AFTER(Own, p235, Shared_Character, flags236) && AFTER(Own, p237, Shared_Character, flags308) &&
+    AFTER(Own, p309, Shared_Character, state30c));
+SAME_LAYOUT(Base_80311958, AT(Base_80311958, owner, Shared_ActivityData, owner) && AT(Base_80311958, id, Shared_ActivityData, id));

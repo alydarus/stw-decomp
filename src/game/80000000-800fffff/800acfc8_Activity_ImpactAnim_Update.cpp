@@ -30,6 +30,8 @@ struct V4 {
     V4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
     void RotateY(f32 ang);
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 inline void V4::RotateY(f32 ang)
 {
@@ -40,24 +42,9 @@ inline void V4::RotateY(f32 ang)
     z = x0 * -s + z * c;
 }
 
-struct Ch {
-    char p0[6];
-    u16 x6;
-    char p8[0x24 - 0x8];
-    V4 x24;
-    char p34[0x50 - 0x34];
-    f32 x50;
-    char p54[0x233 - 0x54];
-    u8 : 7, x233_01 : 1;
-    char p234[0x310 - 0x234];
-    char x310[0x104];
-    char p414[0x5d4 - 0x414];
-};
 
 struct O {
-    char p0[4];
-    Ch *x4;
-    char p8[0x10 - 0x8];
+    ActivityData base;
     char x10[0x10];
     u8 x20_80 : 1, x20_40 : 1, x20_20 : 1, : 5;
     char p21[3];
@@ -65,7 +52,7 @@ struct O {
     char p28[2];
     u16 x2a;
     char p2c[4];
-    Ch *x30;
+    Character *x30;
     u32 x34;
     u32 x38;
 };
@@ -74,31 +61,31 @@ struct T0 { f32 x0; f32 x4; f32 x8; };
 extern T0 D_80360434;
 
 extern "C" {
-void Character_TakeImpact(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx);
+void Character_TakeImpact(Character *c, u16 type, Character *src, u32 dmg, u8 fx);
 void fn_800a040c(char *o, void *b);
 void Activity_ImpactAnim_Update(O *o);
 }
 
 void Activity_ImpactAnim_Update(O *o)
 {
-    if (o->x30 && o->x34 != o->x30->x6) o->x30 = 0;
+    if (o->x30 && o->x34 != o->x30->uid) o->x30 = 0;
     if (o->x30 && o->x2a != 0xf) {
-        Character_TakeImpact(o->x30, o->x2a, o->x4, o->x38, 1);
+        Character_TakeImpact(o->x30, o->x2a, o->base.owner, o->x38, 1);
         o->x2a = 0xf;
     }
     if (o->x20_40) {
         o->x24 -= 10.0f * D_80360434.x4;
         if (o->x24 < 0.0f) {
             o->x20_40 = 0;
-            o->x4->x233_01 = 0;
+            o->base.owner->flags233.b7 = 0;
             return;
         }
         V4 v;
         if (o->x20_80) v = V4(0.0f, 0.0f, -o->x24);
         else v = V4(0.0f, 0.0f, o->x24);
-        v.RotateY(o->x4->x50);
-        o->x4->x24 = v;
+        v.RotateY(o->base.owner->yaw);
+        o->base.owner->vel = v;
     } else if (o->x20_20) {
-        fn_800a040c(o->x4->x310, o->x10);
+        fn_800a040c((char *)&o->base.owner->health, o->x10);
     }
 }

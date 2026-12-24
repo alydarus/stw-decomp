@@ -1,11 +1,10 @@
 /* 800a2310 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Tactics_SetOneHitKills */
 /* Gives the battle table of every Spartan weapon type (0, 0x50 to 0x54) the entry of the owner for moves 0x31 to 0x69. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 /* bits of battle_stats_bits.h */
 typedef struct { char p0[0x77]; u8 unblockable : 2; u8 explosive : 2; u8 uninterruptible : 2; u8 : 2; char p78[0x84 - 0x78]; } TypeStats;
-typedef struct { char p0[0xc4]; int char_type; } C;
-typedef struct { char p0[4]; C *owner; } Health;
 extern TypeStats D_803c2e54[];
 extern int battle_damage_table_deny(int, int);
 extern int battle_damage_table_impact(int, int);

@@ -22,6 +22,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#define SHARED_OWN_V4
 
 struct Flags236 {
     u8 b7 : 1;
@@ -31,24 +32,9 @@ struct Flags236 {
 };
 
 
-struct Char_800b07f4 {
-    u8 pad0[0x14];
-    V4 pos;
-    u8 pad24[0x236 - 0x24];
-    Flags236 x236;
-    u8 pad237[0x310 - 0x237];
-    Health health;
-    u8 pad450[0x570 - 0x450];
-    Char_800b07f4 **x570;
-    u8 pad574[0x580 - 0x574];
-    int x580;
-    u8 pad584[0x5a0 - 0x584];
-    f32 x5a0;
-    u8 p5a4[0xea0 - 0x5a4];
-};
 
 struct Act_800b07f4 {
-    ActivityData base; char p10[0x28 - 0x10];
+    ActivityData activity; char p10[0x28 - 0x10];
     u8 x28;
 };
 
@@ -56,16 +42,16 @@ extern "C" void fn_800a1a74(Health *h, u8 on, f32 f);
 
 extern "C" u8 FUN_800b07f4(Act_800b07f4 *a)
 {
-    Char_800b07f4 *owner = ((Char_800b07f4 *)a->base.owner);
+    Character *owner = ((Character *)a->activity.owner);
 
-    if (owner->x580 != 0) {
-        Char_800b07f4 *target = *owner->x570;
-        if (target != 0 && target->x236.b5) {
+    if (owner->nearby_count != 0) {
+        Character *target = *owner->nearby.items;
+        if (target != 0 && target->flags236.b2) {
             V4 d = owner->pos - target->pos;
             f32 r = (owner->x5a0 + target->x5a0) * 0.15f;
             if (r * r > d.mag2()) {
                 if (a->x28) {
-                    fn_800a1a74(&owner->health, 1, 2.0f);
+                    fn_800a1a74(&(*(Health *)&owner->health), 1, 2.0f);
                 }
                 a->x28 = 1;
             }

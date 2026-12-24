@@ -9,69 +9,41 @@
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct K { char p[8]; float duration; } K;
-typedef struct T { char p[0xc]; K *k[1]; } T;
+typedef struct Skeleton { char p[0xc]; K *k[1]; } Skeleton;
 typedef struct Mx { char p[8]; float zx; char pc[0xc]; float zy; char p1c[0xc]; float zz; } Mx;
-typedef struct Character {
-    char p[0xc4];
-    int char_type;
-    char pc8[0xe0 - 0xc8];
-    char anim[0x188 - 0xe0];
-    T *skeleton;
-    struct Mx *bone_matrices;
-    char p190[0x194 - 0x190];
-    int anim_frame;
-    float anim_time;
-    float anim_rate;
-    float anim_loop_start;
-    float anim_loop_duration;
-    int anim_loop_end_frame;
-    int anim_id;
-    struct F8 anim_flags;
-    char p1b1[0x234 - 0x1b1];
-    struct F8 flags234;
-    char p235[0x30c - 0x235];
-    struct F8 state30c;
-} Character;
-typedef struct V3 { float x, y, z; } V3;
-struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
-    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
-    a->anim_id = s;
-    a->anim_time = t;
-    a->anim_rate = r;
-    a->anim_frame = (int)(a->anim_time / 0.05f);
-    a->anim_flags.a0 = loop;
+    if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
+    a->anim.clip_id = s;
+    a->anim.time = t;
+    a->anim.speed = r;
+    a->anim.frame = (int)(a->anim.time / 0.05f);
+    a->anim.flags.b0 = loop;
     if (loop) {
-        a->anim_loop_start = a->anim_time;
-        a->anim_loop_end_frame = a->anim_frame + 2;
+        a->anim.loop_start = a->anim.time;
+        a->anim.loop_end_frame = a->anim.frame + 2;
         {
-            float d = 0.05f * (float)a->anim_loop_end_frame;
-            a->anim_loop_duration = d - a->anim_loop_start;
+            float d = 0.05f * (float)a->anim.loop_end_frame;
+            a->anim.loop_length = d - a->anim.loop_start;
         }
     }
-    MatrixBlock_StartClip(a->anim, a->anim);
+    MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-struct Activity {
-    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Character *owner;
-    int id;
-    virtual void v0();
-    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
-};
 struct Activity_LyingMarker : Activity { Activity_LyingMarker(Character *a); virtual void v0(); };
 Activity_LyingMarker::Activity_LyingMarker(Character *a) : Activity(a, 0x4a) {
     u8 t;
-    a->state30c.a6 = 1;
-    a->flags234.a1 = 1;
+    a->state30c.b6 = 1;
+    a->flags234.b1 = 1;
     f2 = 0;
     f1 = 0;
     f4 = 0;
     t = 0;
-    switch (a->anim_id) {
+    switch (a->anim.clip_id) {
     case 0x72: case 0x73:
     case 0x9f: case 0xa0: case 0xa1:
     case 0xa6: case 0xa7: case 0xa8:
@@ -80,14 +52,14 @@ Activity_LyingMarker::Activity_LyingMarker(Character *a) : Activity(a, 0x4a) {
         break;
     }
     if (!t) {
-        Mx *m = a->bone_matrices;
+        Mx *m = ((struct Mx *)a->anim.bone_matrices);
         int s;
         float dd[4];
-        V3c *v = (V3c *)dd;
-        *v = V3c(m->zx, m->zy, m->zz);
+        V3 *v = (V3 *)dd;
+        *v = V3(m->zx, m->zy, m->zz);
         s = (v->y > 0.0f) ? 0xb4 : 0xb5;
-        play(a, s, a->skeleton->k[s]->duration - 0.001f, 0.0f, 0);
+        play(a, s, a->anim.skeleton->k[s]->duration - 0.001f, 0.0f, 0);
     }
-    a->flags234.a1 = 1;
+    a->flags234.b1 = 1;
 }
 void use_d(Character *a) { new Activity_LyingMarker(a); }

@@ -220,3 +220,9 @@ void Radar::Update()
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Obj, AT(Obj, x6, Shared_Character, uid) && AT(Obj, x188, Shared_Character, anim.skeleton) && AT(Obj, x18c, Shared_Character, anim.bone_matrices) &&
+    AT(Obj, x31a, Shared_Character, health.hp));
+SAME_LAYOUT(PL, AT(PL, pos, Shared_Character, pos) && AT(PL, x50, Shared_Character, yaw));

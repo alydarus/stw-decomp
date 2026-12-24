@@ -70,3 +70,12 @@ void Act52_BowPutAway::AnimEnded() {
         break;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, frame, Shared_AnimPlayer, frame) && AT(AnimPlayer, time, Shared_AnimPlayer, time) && AT(AnimPlayer, speed, Shared_AnimPlayer, speed) &&
+    AT(AnimPlayer, loopStart, Shared_AnimPlayer, loop_start) && AT(AnimPlayer, loopEnd, Shared_AnimPlayer, loop_length) && AT(AnimPlayer, loopEndFrame, Shared_AnimPlayer, loop_end_frame) &&
+    AT(AnimPlayer, id, Shared_AnimPlayer, clip_id) && AT(AnimPlayer, flags, Shared_AnimPlayer, flags));
+SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT(Character, anim, Shared_Character, anim) && AT(Character, loaded_missile, Shared_Character, loaded));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, owner, Shared_ActivityData, owner) &&
+    AT(Activity, id, Shared_ActivityData, id));

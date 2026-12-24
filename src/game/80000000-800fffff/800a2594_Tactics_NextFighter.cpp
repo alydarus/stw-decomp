@@ -9,23 +9,21 @@
 /* GC 80128c30 passes Character+0x310, the next subobject starts at +0x450 (8003fb64), and 8005de00 gives the Character stride. GC 800a25cc..d4 walks the read-only array; Xbox 0xa19bb..ea stops at eight. */
 /* Corrections reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Ch { char p0[0x43c]; struct Ch *next; char p440[0xea0-0x440]; } Ch;
-typedef struct Slot { Ch *who; char p4[0x14 - 4]; } Slot;
-typedef struct Health { char p0[0x64]; Slot groups[8]; char p104[0x140-0x104]; } Health;
 
-extern "C" Ch *Tactics_NextFighter(const Health *h, u8 *cur, Ch *prev)
+extern "C" Character *Tactics_NextFighter(const Health *h, u8 *cur, Character *prev)
 {
     if (prev == 0) {
         *cur = 0;
     } else {
-        if (prev->next) {
-            return prev->next;
+        if (prev->health.group_next) {
+            return prev->health.group_next;
         }
         (*cur)++;
     }
     while (*cur < 8) {
-        Ch *who = ((const Slot *)((const char *)&h->groups + sizeof(Slot) * *cur))->who;
+        Character *who = ((const AttackGroup *)((const char *)&h->groups + sizeof(AttackGroup) * *cur))->leader;
         if (who) {
             return who;
         }

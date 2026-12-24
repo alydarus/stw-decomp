@@ -2,28 +2,28 @@
 /* Character fields from character_generated.h; loaded_missile is the mask 801b7344 reads to draw the missile in
  * hand (cleared after the shot). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct X { char p[8]; float flaming_arrows; } X;
-typedef struct O { char p[0xbc]; X *progress; char pc0[4]; int char_type; char pc8[0x5cc - 0xc8]; int loaded_missile; } O;
-typedef struct P { int x0; O *owner; } P;
-extern u8 PlayerProgress_HasArrowEffect(X *);
-extern void PlayerProgress_StartArrowEffect(X *, O *);
-extern void PlayerProgress_StopArrowEffect(X *);
+typedef struct PlayerProgress { char p[8]; float flaming_arrows; } PlayerProgress;
+typedef struct P { ActivityData base; } P;
+extern u8 PlayerProgress_HasArrowEffect(PlayerProgress *);
+extern void PlayerProgress_StartArrowEffect(PlayerProgress *, Character *);
+extern void PlayerProgress_StopArrowEffect(PlayerProgress *);
 static inline void body(P *p, u8 f) {
     u8 r;
-    if (p->owner->loaded_missile == 8) {
+    if (p->base.owner->loaded == 8) {
         u8 t = f;
-        if (p->owner->progress != 0) {
-            { float z = 0.0f; if (p->owner->progress->flaming_arrows != z) t = 1; }
+        if (p->base.owner->progress != 0) {
+            { float z = 0.0f; if (p->base.owner->progress->flaming_arrows != z) t = 1; }
         }
         if (t) f = 1;
     }
-    r = PlayerProgress_HasArrowEffect(p->owner->progress);
-    if (f && !r) PlayerProgress_StartArrowEffect(p->owner->progress, p->owner);
-    else if (!f && r) PlayerProgress_StopArrowEffect(p->owner->progress);
+    r = PlayerProgress_HasArrowEffect(p->base.owner->progress);
+    if (f && !r) PlayerProgress_StartArrowEffect(p->base.owner->progress, p->base.owner);
+    else if (!f && r) PlayerProgress_StopArrowEffect(p->base.owner->progress);
 }
 void fn_800a3464(P *p) {
-    if (p->owner != 0 && p->owner->char_type == 0) {
+    if (p->base.owner != 0 && p->base.owner->char_type == 0) {
         body(p, 0);
     }
 }

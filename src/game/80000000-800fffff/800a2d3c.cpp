@@ -91,3 +91,14 @@ extern "C" void fn_800a2d3c(CombatManager *o, Character *p) {
         s->flag = 1;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, alliance_group, Shared_Character, alliance_group));
+SAME_LAYOUT(Slot, AT(Slot, sender, Shared_MsgSlot, arg.sender) && AT(Slot, arg, Shared_MsgSlot, arg2.kind) && AT(Slot, isfree, Shared_MsgSlot, is_free) &&
+    AT(Slot, flag, Shared_MsgSlot, flag) && AT(Slot, type, Shared_MsgSlot, type) && AT(Slot, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(Slot) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(Ring, AT(Ring, slot, Shared_MsgRing, slot) && AT(Ring, pending, Shared_MsgRing, posted_types) && AT(Ring, live, Shared_MsgRing, live) &&
+    AT(Ring, write, Shared_MsgRing, write) && sizeof(Ring) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner) &&
+    AT(CombatManager, char_class, Shared_CombatManager, char_class) && AT(CombatManager, navigator, Shared_CombatManager, navigator));

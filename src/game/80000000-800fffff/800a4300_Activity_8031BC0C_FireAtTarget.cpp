@@ -19,13 +19,14 @@ struct W {
     virtual void v40(); virtual void v41(); virtual void *v42();
 };
 struct V4 { float x, y, z, w; void set(float a, float b, float c, float d) { x = a; y = b; z = c; w = d; } };
-struct M { float m[4][4]; };
-struct Q { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
-struct B { char p0[8]; float flaming_arrows; };
-extern "C" M D_8038b718;
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
+struct PlayerProgress { char p0[8]; float flaming_arrows; };
+extern "C" M44 D_8038b718;
 extern "C" const float sda2_m6b80; /* 0.0f */
-struct E {
-    char p0[0xbc]; B *progress; char pc0[0x188 - 0xc0]; Q *skeleton; M *bone_matrices;
+/* functions of this file on the shared Character */
+struct E : Character {
     u8 moving(float k) const {
         u8 r = 0;
         if (progress && progress->flaming_arrows != k) r = 1;
@@ -33,14 +34,14 @@ struct E {
     }
 };
 struct O {
-    char p0[4]; E *owner; char p8[0x14 - 8]; W **targets; int shots_done; char p1c[0x2d - 0x1c]; u8 x2d;
-    M *bone() {
+    ActivityData base; char p10[0x14 - 0x10]; W **targets; int shots_done; char p1c[0x2d - 0x1c]; u8 x2d;
+    M44 *bone() {
         int idx;
-        E *e = owner;
-        if (e->skeleton == 0) return &D_8038b718;
-        idx = e->skeleton->bone_map[9];
-        if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
-        return &e->bone_matrices[(u8)idx];
+        Character *e = base.owner;
+        if (e->anim.skeleton == 0) return &D_8038b718;
+        idx = e->anim.skeleton->bone_map[9];
+        if (idx >= e->anim.skeleton->bone_count) idx = e->anim.skeleton->bone_map[0];
+        return &e->anim.bone_matrices[(u8)idx];
     }
 };
 struct G { int x; char p[0x40]; };
@@ -49,8 +50,8 @@ extern G D_803c76ec;
 extern int D_802f56c0[5];
 extern s8 sda_m72a9;
 extern u8 sda_m72aa;
-void Arrows_LaunchAtBone(G *, V4 *, E *, void *, int, u8, u8 *, float);
-void Arrows_LaunchAtEntity(G *, V4 *, E *, W *, u8, u8 *, float);
+void Arrows_LaunchAtBone(G *, V4 *, Character *, void *, int, u8, u8 *, float);
+void Arrows_LaunchAtEntity(G *, V4 *, Character *, W *, u8, u8 *, float);
 void FireAtTarget__17Activity_8031BC0CFUi(O *o, int i);
 }
 void FireAtTarget__17Activity_8031BC0CFUi(O *o, int i) {
@@ -62,14 +63,14 @@ void FireAtTarget__17Activity_8031BC0CFUi(O *o, int i) {
     }
     if (++sda_m72aa == 5) sda_m72aa = 0;
     void *r = o->targets[i]->v42();
-    M *m = o->bone();
+    M44 *m = o->bone();
     q.set(m->m[0][3], m->m[1][3], m->m[2][3], w);
     if (r) {
         float k = sda2_m6b80;
-        Arrows_LaunchAtBone(&D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], o->owner->moving(k), &o->x2d, k);
+        Arrows_LaunchAtBone(&D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], ((const E *)o->base.owner)->moving(k), &o->x2d, k);
     } else {
         float k = sda2_m6b80;
-        Arrows_LaunchAtEntity(&D_803c76ec, &q, o->owner, o->targets[i], o->owner->moving(k), &o->x2d, k);
+        Arrows_LaunchAtEntity(&D_803c76ec, &q, o->base.owner, o->targets[i], ((const E *)o->base.owner)->moving(k), &o->x2d, k);
     }
     o->shots_done++;
 }

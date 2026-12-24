@@ -1,6 +1,7 @@
 /* 800c62b4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RoundTimer_Update */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* 800c62b4: round timer of the HUD: puts the timer sprite at the first screen anchor, shows its size, and prints the
    seconds left (yellow for the last ten). Xbox twin: default.xbe 0x1904d0, same statements in the same order.
@@ -12,8 +13,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct V3 { float x, y, z; };
-struct V4 { float x, y, z, w; };
 struct Vertex { float pos[3]; u32 color; };
 struct SpriteList {
     char *page; u16 x4; u16 row;
@@ -31,8 +30,7 @@ struct Timer { SpriteList *list; u32 slot; int width; u32 half; };
 struct Size { int w, h; };
 struct Color { u8 r, g, b, a; };
 struct Point { short x, y; };
-struct Game { char p[0x2c]; int timeLeft; };
-struct Match { char p[0xbc]; Game *game; char pc0[0x5f4 - 0xc0]; int state; };
+struct PlayerProgress { char p[0x2c]; int timeLeft; };
 struct Hud { char p[0x1c60]; float alpha; };
 /* shared header string tables; the linker kept only the strings, which open the file's pool at 0x802f6288 (as in 800d16a0) */
 static const char *pixelFormatName[18] = {
@@ -48,7 +46,7 @@ static const char *text[3] = { "UI spritelists", "|%s", "%+d" };
 extern "C" {
 extern Point D_8038d1b4[];
 extern struct { char p[0xc]; void *font; } D_80361bf8;
-extern Match *sda_m7708;
+extern Character *sda_m7708;
 extern Hud *sda_m7504;
 void Hide__17TextLine_800c6568Fv(Timer *);
 u8 PlayerProgress_GetKeys(void *);
@@ -65,7 +63,7 @@ void RoundTimer_Update(Timer *t) {
     u32 n = t->slot;
     int k = n - (n & ~15);
     SpriteList *list = listOf(t, n);
-    if (sda_m7708->state == 4) {
+    if (sda_m7708->weapon_kind == 4) {
         V4 pos;
         Color col;
         pos.z = 0.0f;
@@ -77,7 +75,7 @@ void RoundTimer_Update(Timer *t) {
         char buf[8];
         size.w = t->half;
         pos.x -= (float)(t->half >> 1);
-        short left = sda_m7708->game->timeLeft;
+        short left = sda_m7708->progress->timeLeft;
         if ((u32)left <= 10) setYellow(col, sda_m7504->alpha);
         else setWhite(col, sda_m7504->alpha);
         sprintf(buf, "%d", left);
@@ -90,6 +88,6 @@ void RoundTimer_Update(Timer *t) {
     u32 page = m >> 4;
     m -= m & ~15;
     next = t->list + page;
-    if (PlayerProgress_GetKeys(sda_m7708->game)) next->setSize(m, t->half, t->half);
+    if (PlayerProgress_GetKeys(sda_m7708->progress)) next->setSize(m, t->half, t->half);
     else next->setTexture(m, -1);
 }

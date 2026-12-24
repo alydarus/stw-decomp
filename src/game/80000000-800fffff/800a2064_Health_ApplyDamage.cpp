@@ -10,31 +10,9 @@
 /* Independent review (GPT-6.2 Astra): The external entry uses the unmangled Health symbol listed for 800a2064. */
 #include "match/ctx.h"
 #include "include/game_enums.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct BattleStats {
-    u8 pad0[0x52];
-    s16 max_health;
-};
-
-struct Character {
-    u8 pad0[6];
-    u16 uid;
-    u8 pad8[0xc4 - 0x8];
-    s32 char_type;
-    u8 padc8[0x5e4 - 0xc8];
-    Character *last_attacker; /* kept with its uid at +0x5e8 */
-    u32 last_attacker_uid;
-};
-
-struct Health {
-    BattleStats *stats;
-    Character *owner;
-    u8 pad8[2];
-    s16 hp;
-    u8 padc[0x3c - 0xc];
-    s32 mode;
-    u8 pad40[0x44 - 0x40];
-};
 
 struct DebugOpts {
     u8 pad0[0x5c];

@@ -5,6 +5,8 @@
 #include "match/ctx.h"
 /* from Ghidra + RING_POST macro ([FP-CODDOG2] rule 1) */
 #include "match/B/ringm.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f54d8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -26,88 +28,65 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
         i_ += 1; if (i_ == 10) i_ = 0; } while (i_ != st_); \
     Debug_Printf(MSG); fn_8007bb7c(); (SLOT) = NULL; \
     done_##SLOT:
-typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
-typedef struct BattleStats { char p0[0x71]; u8 preferred_pos_ref; } BattleStats;
 /* w6_types.h places the message ring at CombatManager +8. */
-struct CombatManager {
-    u8 x0;
-    char p1[7];
-    struct Ring ring;
-};
 
-typedef struct Fighter {
-    char p0[0x310];
-    BattleStats *stats;
-    char p314[0x320 - 0x314];
-    float dist_sq;
-    char p324[0x352 - 0x324];
-    B8 b352;
-    char p353[0x43c - 0x353];
-    struct Fighter *next;
-    char p440[0x445 - 0x440];
+typedef struct Group { Character *leader; int x4; float x8; int xc; u16 used; } Group;
+extern void Group_SwapNeighbours(Group *, Character *, Character *);
+Character *Group_Refresh(Group *o, int unused, u8 sel) {
+    Character *e = o->leader;
     u8 slot;
-    char p446[0x44c - 0x446];
-    B8 b44c;
-    char p44d[0x548 - 0x44d];
-    struct CombatManager *combat_mgr;
-} Fighter;
-typedef struct Group { Fighter *leader; int x4; float x8; int xc; u16 used; } Group;
-extern void Group_SwapNeighbours(Group *, Fighter *, Fighter *);
-Fighter *Group_Refresh(Group *o, int unused, u8 sel) {
-    Fighter *e = o->leader;
-    u8 slot;
-    Fighter *res;
+    Character *res;
     if (!e) return 0;
     slot = 1;
-    if (!e->b44c.b0) slot = 2;
+    if (!e->health.flags13c.b0) slot = 2;
     o->used = 0;
     res = 0;
     while (e) {
-        Fighter *next;
+        Character *next;
         u32 v;
-        if (sel && e->b352.b4) res = e;
-        next = e->next;
-        if ((e->dist_sq > o->x8 || o->x8 < 1.5f) && e->combat_mgr->x0) {
+        if (sel && e->health.flags42.b4) res = e;
+        next = e->health.group_next;
+        if ((e->health.dist_sq > o->x8 || o->x8 < 1.5f) && e->combat_mgr->active) {
             struct CombatManager *m = e->combat_mgr;
             struct Ring *r_;
             struct Slot *s;
             s8 i_;
             s8 st_;
             s32 k_;
-            r_ = &m->ring;
+            r_ = &(*(struct Ring *)&m->ring);
             RING_POSTP(m, 0x10, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
             *(int *)s = 0x20;
             s->flag = 1;
         }
         if (next) {
-            if (next->dist_sq < e->dist_sq) {
-                if (next->stats->preferred_pos_ref <= e->stats->preferred_pos_ref) {
+            if (next->health.dist_sq < e->health.dist_sq) {
+                if (next->health.stats->preferred_pos_ref <= e->health.stats->preferred_pos_ref) {
                     Group_SwapNeighbours(o, e, next);
                     e = next;
-                    next = next->next;
+                    next = next->health.group_next;
                 }
-            } else if (next->stats->preferred_pos_ref < e->stats->preferred_pos_ref) {
+            } else if (next->health.stats->preferred_pos_ref < e->health.stats->preferred_pos_ref) {
                 Group_SwapNeighbours(o, e, next);
                 e = next;
-                next = next->next;
+                next = next->health.group_next;
             }
         }
-        v = e->stats->preferred_pos_ref;
+        v = e->health.stats->preferred_pos_ref;
         if (slot < v && slot != 1) slot = v;
-        if (!e->b44c.b1) slot = 0x10;
-        if (slot != e->slot) {
+        if (!e->health.flags13c.b1) slot = 0x10;
+        if (slot != e->health.slot) {
             struct CombatManager *m = e->combat_mgr;
-            if (m->x0) {
+            if (m->active) {
                 struct Ring *r_;
                 struct Slot *s2;
                 s8 i_;
                 s8 st_;
                 s32 k_;
-                r_ = &m->ring;
+                r_ = &(*(struct Ring *)&m->ring);
                 RING_POSTP(m, 0x10000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s2)
                 s2->flag = 1;
             }
-            e->slot = slot;
+            e->health.slot = slot;
         }
         {
             int t = slot;

@@ -28,7 +28,7 @@ struct Anim {
     u8 frames;
 };
 struct Hold {
-    ActivityData base;
+    ActivityData activity;
     Character *grab;
     u32 serial;
     Bits8 f18;
@@ -71,7 +71,7 @@ void Activity_ArrowOnGround_Update(Hold *h)
 {
     if (h->grab != NULL && h->serial != h->grab->uid)
         h->grab = NULL;
-    Character *u = h->base.owner;
+    Character *u = h->activity.owner;
     if (u->flags233.b3)
         return;
     if (h->f18.b0) {

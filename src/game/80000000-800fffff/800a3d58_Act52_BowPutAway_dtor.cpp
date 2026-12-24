@@ -27,3 +27,7 @@ struct Act52_BowPutAway : Mid_8031bc48 {
     }
 };
 extern "C" Act52_BowPutAway *Act52_BowPutAway_dtor(Act52_BowPutAway *p) { p->Act52_BowPutAway::~Act52_BowPutAway(); return p; }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(O, AT(O, x, Shared_Character, progress) && AT(O, busy, Shared_Character, char_type) && AT(O, mode, Shared_Character, loaded));

@@ -6,53 +6,21 @@
  * 800a46e4; yaw_changed as in 80017ab8 (set when yaw is written with a new value). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 struct IT;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { float x, y, z, pad; } V3;
-typedef struct { float x, y, z, w; } V4;
+typedef struct { float x, y, z, pad; } OwnV3;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct { char p[8]; float duration; } AN;
-typedef struct { char p[4]; int bone_count; char p8[4]; AN *anim[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Q;
-typedef struct { F8 f0; char p1[7]; float flaming_arrows; char pc[0x2c - 0xc]; u32 arrows; } B;
-typedef struct {
-    char p0[0x14];
-    float pos_x, pos_y, pos_z;
-    char p20[0x50 - 0x20];
-    float yaw;
-    char p54[0xbc - 0x54];
-    B *progress;
-    char pc0[0xc4 - 0xc0];
-    int char_type;
-    char pc8[0xe0 - 0xc8];
-    char anim[0x188 - 0xe0];
-    Q *skeleton;
-    M *bone_matrices;
-    char p190[4];
-    int anim_frame;
-    float anim_time;
-    float anim_rate;
-    float anim_loop_start;
-    float anim_loop_duration;
-    int anim_loop_end_frame;
-    int anim_id;
-    F8 anim_flags;
-    char p1b1[0x1c4 - 0x1b1];
-    u8 yaw_changed;
-    char p1c5[0x5cc - 0x1c5];
-    int loaded_missile;
-} E;
+typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; AN *anim[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Skeleton;
+typedef struct PlayerProgress { Bits8 f0; char p1[7]; float flaming_arrows; char pc[0x2c - 0xc]; u32 arrows; } PlayerProgress;
 typedef struct { u16 hi : 6, st : 4, lo : 6; } ST;
 typedef struct {
-    ST flags;
-    char p2[2];
-    E *owner;
-    int id;
-    char pc[4];
+    ActivityData base;
     char pitch[4];
     IT **targets;
     u32 shots_done;
@@ -60,7 +28,7 @@ typedef struct {
     char p20[0x28 - 0x20];
     float shot_yaw;
     char x2c;
-    F8 f2d;
+    Bits8 f2d;
 } O;
 typedef struct { int a, b; } R;
 typedef struct { char p[0xa9]; u8 xa9; } GL;
@@ -77,16 +45,16 @@ extern "C" double cos(double);
 static inline float fsw(float a) { return cos(a); }
 extern "C" double sin(double);
 extern "C" double atan2(double, double);
-extern "C" void Character_SetBowPitch(void *, E *, V4 *);
-extern "C" void Arrows_LaunchWithVelocity(void *, V4 *, E *, V3 *, u8, void *);
-extern "C" void Arrows_LaunchAtBone(void *, V4 *, E *, void *, u32, u8, void *, float);
-extern "C" void Arrows_LaunchAtEntity(void *, V4 *, E *, void *, u8, void *, float);
+extern "C" void Character_SetBowPitch(void *, Character *, V4 *);
+extern "C" void Arrows_LaunchWithVelocity(void *, V4 *, Character *, OwnV3 *, u8, void *);
+extern "C" void Arrows_LaunchAtBone(void *, V4 *, Character *, void *, u32, u8, void *, float);
+extern "C" void Arrows_LaunchAtEntity(void *, V4 *, Character *, void *, u8, void *, float);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" void Character_SetHeldMissile(E *, int);
-extern "C" u8 PlayerProgress_HasArrowEffect(B *);
-extern "C" void PlayerProgress_StartArrowEffect(B *, E *);
-extern "C" void PlayerProgress_StopArrowEffect(B *);
+extern "C" void Character_SetHeldMissile(Character *, int);
+extern "C" u8 PlayerProgress_HasArrowEffect(PlayerProgress *);
+extern "C" void PlayerProgress_StartArrowEffect(PlayerProgress *, Character *);
+extern "C" void PlayerProgress_StopArrowEffect(PlayerProgress *);
 struct IT {
     virtual void v0();
     virtual void v1();
@@ -133,29 +101,29 @@ struct IT {
     virtual void *talk();
 };
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
-static inline M *getm(E *e) {
+static inline M *getm(Character *e) {
     int idx;
-    if (e->skeleton == 0) return &D_8038b718;
-    idx = e->skeleton->bone_map[9];
-    if (idx >= e->skeleton->bone_count) idx = e->skeleton->bone_map[0];
-    return &e->bone_matrices[(u8)idx];
+    if (e->anim.skeleton == 0) return &D_8038b718;
+    idx = e->anim.skeleton->bone_map[9];
+    if (idx >= e->anim.skeleton->bone_count) idx = e->anim.skeleton->bone_map[0];
+    return &((M *)e->anim.bone_matrices)[(u8)idx];
 }
-static inline M * getm__w1(E *e) { return getm(e); }
+static inline M * getm__w1(Character *e) { return getm(e); }
 
 static inline float yaw(V4 *d) { return (float)atan2(d->x, d->z); }
-static inline u8 moving(E *e) {
+static inline u8 moving(Character *e) {
     u8 r = 0;
     if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
     return r;
 }
-static inline u8 run8(E *e) {
+static inline u8 run8(Character *e) {
     u8 m = 0;
-    if (e->loaded_missile == 8) {
+    if (e->loaded == 8) {
         if (moving(e)) m = 1;
     }
     return m;
 }
-static inline u8 moving2(E *e, float k) {
+static inline u8 moving2(Character *e, float k) {
     u8 r = 0;
     if (e->progress && e->progress->flaming_arrows != k) r = 1;
     return r;
@@ -174,15 +142,15 @@ static inline void say(O *o, u32 i) {
     tick();
     r = o->targets[i]->talk();
     {
-        M *m = getm__w1(o->owner);
+        M *m = getm__w1(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (r) {
         float k = sda2_m6b80;
-        Arrows_LaunchAtBone(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtBone(D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], moving2(o->base.owner, k), &o->f2d, k);
     } else {
         float k = sda2_m6b80;
-        Arrows_LaunchAtEntity(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtEntity(D_803c76ec, &q, o->base.owner, o->targets[i], moving2(o->base.owner, k), &o->f2d, k);
     }
     o->shots_done++;
 }
@@ -192,15 +160,15 @@ static inline void say_w(O *o, u32 i, float w) {
     tick();
     r = o->targets[i]->talk();
     {
-        M *m = getm__w1(o->owner);
+        M *m = getm__w1(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (r) {
         float k = sda2_m6b80;
-        Arrows_LaunchAtBone(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtBone(D_803c76ec, &q, o->base.owner, r, D_802f56c0[sda_m72aa], moving2(o->base.owner, k), &o->f2d, k);
     } else {
         float k = sda2_m6b80;
-        Arrows_LaunchAtEntity(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtEntity(D_803c76ec, &q, o->base.owner, o->targets[i], moving2(o->base.owner, k), &o->f2d, k);
     }
     o->shots_done++;
 }
@@ -210,7 +178,7 @@ static inline void fire(O *o) {
     float k;
     float ang;
     float s, c;
-    V3 v;
+    OwnV3 v;
     V4 q;
     ang = o->shot_yaw;
     base = 4.0f;
@@ -224,10 +192,10 @@ static inline void fire(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->owner);
+        M *m = getm(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, moving(o->base.owner), &o->f2d);
     o->shots_done++;
 }
 static inline void fire_w(O *o) {
@@ -237,7 +205,7 @@ static inline void fire_w(O *o) {
     float s;
     float c;
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
-    V3 v;
+    OwnV3 v;
     V4 q;
     ang = o->shot_yaw;
     base = 4.0f;
@@ -251,22 +219,22 @@ static inline void fire_w(O *o) {
     v.x = v.x * s + v.z * c;
     v.z = k * -c + v.z * s;
     {
-        M *m = getm(o->owner);
+        M *m = getm(o->base.owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->base.owner, &v, moving(o->base.owner), &o->f2d);
     o->shots_done++;
 }
 
 
 void Activity_8031BC0C_Update(O *o)
 {
-    E *e;
-    switch (o->flags.st) {
+    Character *e;
+    switch (o->base.flags.half.f6) {
     case 0:
         break;
     case 1:
-        if (o->f2d.a3) {
+        if (o->f2d.b3) {
             IT *it = 0;
             float ang;
             if (o->shots_done < o->target_count) it = o->targets[o->shots_done];
@@ -274,67 +242,67 @@ void Activity_8031BC0C_Update(O *o)
                 float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */
                 V4 d;
                 float *p;
-                e = o->owner;
+                e = o->base.owner;
                 p = it->pos();
-                set4(&d, p[0] - e->pos_x, p[1] - e->pos_y, p[2] - e->pos_z, w);
+                set4(&d, p[0] - e->pos.x, p[1] - e->pos.y, p[2] - e->pos.z, w);
                 ang = yaw(&d);
-                Character_SetBowPitch(o->pitch, o->owner, &d);
+                Character_SetBowPitch(o->pitch, o->base.owner, &d);
             } else {
                 ang = o->shot_yaw;
             }
-            e = o->owner;
+            e = o->base.owner;
             if (e->yaw != ang) e->yaw_changed = 1;
             e->yaw = ang;
         }
         break;
     case 2:
-        if (o->id == 0x57) {
+        if (o->base.id == 0x57) {
             if (o->target_count != 0) { float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores a never-written saved FPR as the .w of the V4 position (fix for PC port) */ say_w(o, 0, w); }
             else fire_w(o);
-        } else if (o->id == 0x58) {
+        } else if (o->base.id == 0x58) {
             if (o->shots_done < o->target_count) say(o, o->shots_done);
             else fire(o);
         }
-        e = o->owner;
-        if (e->anim_flags.a0) ActorAnimView_CaptureBlendPose(e->anim);
-        e->anim_id = 0x6a;
-        e->anim_time = sda2_m6b80;
-        e->anim_rate = 1.5f;
-        e->anim_frame = (int)(e->anim_time / 0.05f);
-        e->anim_flags.a0 = 1;
-        e->anim_loop_start = e->anim_time;
-        e->anim_loop_end_frame = e->anim_frame + 2;
+        e = o->base.owner;
+        if (e->anim.flags.b0) ActorAnimView_CaptureBlendPose(&e->anim);
+        e->anim.clip_id = 0x6a;
+        e->anim.time = sda2_m6b80;
+        e->anim.speed = 1.5f;
+        e->anim.frame = (int)(e->anim.time / 0.05f);
+        e->anim.flags.b0 = 1;
+        e->anim.loop_start = e->anim.time;
+        e->anim.loop_end_frame = e->anim.frame + 2;
         {
-            float t = 0.05f * (float)e->anim_loop_end_frame;
-            e->anim_loop_duration = t - e->anim_loop_start;
+            float t = 0.05f * (float)e->anim.loop_end_frame;
+            e->anim.loop_length = t - e->anim.loop_start;
         }
-        MatrixBlock_StartClip(e->anim, e->anim);
-        o->owner->progress->f0.a1 = 0;
+        MatrixBlock_StartClip(&e->anim, &e->anim);
+        o->base.owner->progress->f0.b1 = 0;
         {
-            B *b = o->owner->progress;
+            PlayerProgress *b = o->base.owner->progress;
             u32 n = 1;
             if (b->arrows < n) n = b->arrows;
             b->arrows -= n;
         }
-        o->flags.st = 0;
+        o->base.flags.half.f6 = 0;
         break;
     case 3:
         break;
     }
-    e = o->owner;
-    if (e->anim_id == 0x6d) {
-        AN *a = e->skeleton->anim[e->anim_id];
-        if (e->anim_time > 0.02f) Character_SetHeldMissile(e, 8);
-        if (o->owner->anim_time > a->duration - 0.15f) o->owner->progress->f0.a1 = 1;
+    e = o->base.owner;
+    if (e->anim.clip_id == 0x6d) {
+        AN *a = e->anim.skeleton->anim[e->anim.clip_id];
+        if (e->anim.time > 0.02f) Character_SetHeldMissile(e, 8);
+        if (o->base.owner->anim.time > a->duration - 0.15f) o->base.owner->progress->f0.b1 = 1;
     }
     D_803a871c.xa9 = 1;
-    if (o->owner && o->owner->char_type == 0) {
+    if (o->base.owner && o->base.owner->char_type == 0) {
         u8 f;
         u8 r;
-        e = o->owner;
+        e = o->base.owner;
         f = run8(e);
         r = PlayerProgress_HasArrowEffect(e->progress);
-        if (f && !r) PlayerProgress_StartArrowEffect(o->owner->progress, o->owner);
-        else if (!f && r) PlayerProgress_StopArrowEffect(o->owner->progress);
+        if (f && !r) PlayerProgress_StartArrowEffect(o->base.owner->progress, o->base.owner);
+        else if (!f && r) PlayerProgress_StopArrowEffect(o->base.owner->progress);
     }
 }

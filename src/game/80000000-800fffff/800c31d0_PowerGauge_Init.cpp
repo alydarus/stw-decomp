@@ -1,6 +1,7 @@
 /* 800c31d0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PowerGauge_Init */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* 800c31d0: lays out a HUD bar in the sprite pages: the two end caps, the four copies of the middle piece, the marker and its two glow
    sprites, then the marker's radius and the shown level. Caller: 800bd888. Xbox twin: default.xbe 0x18f0b0, same statements in the same
@@ -18,21 +19,21 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef short s16;
-struct V4 { f32 x, y, z; u32 size; void set(f32 X, f32 Y, f32 Z) { x = X; y = Y; z = Z; } };
+struct OwnV4 { f32 x, y, z; u32 size; void set(f32 X, f32 Y, f32 Z) { x = X; y = Y; z = Z; } };
 struct C4 { u8 r, g, b, a; };
 struct Rc { u8 x0, y0, x1, y1; };
 struct Ang8 { u8 a; };
 extern "C" const Rc D_802f60a8[];
 #define GLYPHS ((Rc *)D_802f60a8)
 /* 16 quads */
-struct Block { V4 vertex[16]; Rc uv[16]; C4 colour[16]; Ang8 angle[16]; };
+struct Block { OwnV4 vertex[16]; Rc uv[16]; C4 colour[16]; Ang8 angle[16]; };
 struct Slot {
     Block *block; u16 n; u16 first;
     /* array accessors as in hud_marker_block.h */
     Rc *uvs() { return block->uv; }
     C4 *colours() { return block->colour; }
     Ang8 *angles() { return block->angle; }
-    V4 &pos(u32 j) { return (&block->vertex[first])[j]; }
+    OwnV4 &pos(u32 j) { return (&block->vertex[first])[j]; }
     C4 &color(u32 j) { return (&colours()[first])[j]; }
     Ang8 &angle(u32 j) { return (&angles()[first])[j]; }
     void setUv(u32 j, int x0, int y0, int x1, int y1) { Rc *q = (&uvs()[first]) + j; q->x0 = x0; q->y0 = y0; q->x1 = x1; q->y1 = y1; }
@@ -41,10 +42,9 @@ struct Slot {
     void setColor(u32 j, u8 r, u8 g, u8 b, u8 a) { C4 *q = &color(j); q->r = r; q->g = g; q->b = b; q->a = a; }
 };
 struct Pos { s16 x, y; };
-struct Match { char p[0xc0]; void *xc0; };
 extern "C" {
 extern Pos D_8038d1b4[];
-extern Match *sda_m7708;
+extern Character *sda_m7708;
 extern f32 sda_m7528;
 int PowerState_get_meter_threshold(void *);
 int PowerState_get_meter(void *);
@@ -167,9 +167,9 @@ void PowerGauge_Init(Row *o, Slot **tab, int first, u32 idx)
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
     o->x28 = sda_m7528;
     o->x18 = My_sqrtf((f32)(o->x14 * o->x14) / 2.0f);
-    o->x20 = PowerState_get_meter_threshold(sda_m7708->xc0);
+    o->x20 = PowerState_get_meter_threshold(((void *)sda_m7708->power));
     o->x1c = o->x20 * 4 / 3;
-    o->x24 = PowerState_get_meter(sda_m7708->xc0);
+    o->x24 = PowerState_get_meter(((void *)sda_m7708->power));
     if (o->x24 >= o->x20) { o->x30 = 0x20; o->x31 = 0x40; } else { o->x30 = 0; o->x31 = 0; }
     o->x32 = 0;
 }

@@ -130,3 +130,17 @@ Activity_DeathOnGround::Activity_DeathOnGround(Character *a, Character *other, u
     a->flags236.a2 = 0;
     a->flags236.a0 = 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Bm, AFTER(Bm, p, Shared_BattleStats, flags77));
+SAME_LAYOUT(Character, AT(Character, pos_x, Shared_Character, pos.x) && AT(Character, pos_z, Shared_Character, pos.z) && AT(Character, char_type, Shared_Character, char_type) &&
+    AT(Character, anim, Shared_Character, anim) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
+    AT(Character, anim_loop_start, Shared_Character, anim.loop_start) && AT(Character, anim_loop_duration, Shared_Character, anim.loop_length) && AT(Character, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) &&
+    AT(Character, anim_id, Shared_Character, anim.clip_id) && AT(Character, anim_flags, Shared_Character, anim.flags) && AT(Character, ground, Shared_Character, ground_y) &&
+    AT(Character, flags234, Shared_Character, flags234) && AT(Character, p235, Shared_Character, flags235) && AT(Character, flags236, Shared_Character, flags236) &&
+    AT(Character, flags308, Shared_Character, flags308) && AT(Character, state30c, Shared_Character, state30c) && AT(Character, stats, Shared_Character, health.stats));
+SAME_LAYOUT(O, AT(O, h, Shared_ActivityData, flags.all) && AT(O, owner, Shared_ActivityData, owner) && AT(O, id, Shared_ActivityData, id) &&
+    AT(O, xc, Shared_ActivityData, vtbl) && sizeof(O) == sizeof(Shared_ActivityData));
+SAME_LAYOUT(Root, AT(Root, owner, Shared_ActivityData, owner) && AT(Root, id, Shared_ActivityData, id));

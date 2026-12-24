@@ -8,13 +8,13 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Vec3 { float x, y, z; };
-struct Vec4 {
+struct V4 {
     float x, y, z, w;
     void Set(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
     void Set(float x_, float y_, float z_, float w_) { x = x_; y = y_; z = z_; w = w_; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Stream {
     u32 open;
     char p4[0x78 - 4];
@@ -27,7 +27,7 @@ struct Stream {
 struct Sound {
     u32 id;
     u32 started;
-    Bits x8;
+    Bits8 x8;
     char p9[3];
     Stream **stream;
 };
@@ -49,53 +49,18 @@ struct Skeleton {
     Motion *motion[0x186];
     u8 jointOf[0x24];
 };
-struct Actor {
-    char p0[0x14];
-    Vec3 pos;
-    float pos_w;
-    Vec4 speed;
-    char p34[0xe0 - 0x34];
-    char timer[0x188 - 0xe0];
-    Skeleton *skeleton;
-    Joint *joint;
-    char p190[4];
-    int frame;
-    float time;
-    float rate;
-    float loopFrom;
-    float loopTime;
-    int loopEnd;
-    int motion;
-    Bits anim_flags;
-    char p1b1[0x224 - 0x1b1];
-    float ground;
-    char p228[0x233 - 0x228];
-    Bits flags233;
-    Bits flags234;
-    char p235[0x23b - 0x235];
-    Bits x23b;
-    char p23c[0x31a - 0x23c];
-    short hp;
-    char p31c[0x34c - 0x31c];
-    int health_mode;
-    char p350[0x544 - 0x350];
-    void *order_next;
-};
 /* what knocked the actor down */
-struct Striker { char p0[6]; u16 id; };
 struct Knockdown {
-    char p0[4];
-    Actor *owner;
-    char p8[0x10 - 8];
+    ActivityData base;
     int firstMotion;
     int stage;
-    Striker *striker;
+    Character *striker;
     u32 strikerId;
     u16 blow;
     char p22[2];
     int blowArg;
     char p28;
-    Bits x29;
+    Bits8 x29;
     char p2a[2];
     Sound sound;
 };
@@ -105,35 +70,35 @@ extern float sda_m6dec;
 extern float sda_m7778;
 extern const float sda2_m6ab4;
 extern "C" {
-void FxHandle_update(Sound *, Vec3 *);
-void Character_TakeImpact(Striker *, u16, Actor *, int, int);
-void Character_SetAllianceGroupIfAlive(Actor *, int);
+void FxHandle_update(Sound *, V3 *);
+void Character_TakeImpact(Character *, u16, Character *, int, int);
+void Character_SetAllianceGroupIfAlive(Character *, int);
 u8 fn_80264810(Stream *);
 void FxHandle_stop(Sound *);
-void fn_8004f7a8(Actor *, Striker *);
-void Character_TakeFallDamage(Actor *, float);
+void fn_8004f7a8(Character *, Character *);
+void Character_TakeFallDamage(Character *, float);
 u8 fn_800b0448(Knockdown *);
 void Activity_ImpactInAir_GetUp(Knockdown *, int);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
-void fn_8004ab74(Actor *, Actor *);
-void *fn_8015e8dc(Actor *, int);
+void fn_8004ab74(Character *, Character *);
+void *fn_8015e8dc(Character *, int);
 void fn_801806ac(Sound *, void *);
-void FxHandle_play(Sound *, Vec3 *);
-void Character_ApplyDamage(Actor *, int, int, int);
+void FxHandle_play(Sound *, V3 *);
+void Character_ApplyDamage(Character *, int, int, int);
 void fn_80206810(void *);
-void SpriteEffectsManager_StartDust_80197648(void *, Vec4 *);
+void SpriteEffectsManager_StartDust_80197648(void *, V4 *);
 void Activity_ImpactInAir_Update(Knockdown *k);
 }
-static inline Joint *JointOf(Actor *a, int part) {
+static inline Joint *JointOf(Character *a, int part) {
     u8 n;
     s8 c;
-    if (a->skeleton == 0) return noJoint_8038cc50;
+    if (a->anim.skeleton == 0) return noJoint_8038cc50;
     c = part;
     n = c;
-    if (n < 0x23) n = a->skeleton->jointOf[n];
-    if (n >= a->skeleton->joints) n = a->skeleton->jointOf[0];
-    return &a->joint[n];
+    if (n < 0x23) n = a->anim.skeleton->jointOf[n];
+    if (n >= a->anim.skeleton->joints) n = a->anim.skeleton->jointOf[0];
+    return &((Joint *)a->anim.bone_matrices)[n];
 }
 static inline u8 JointNumber(Skeleton *s, int part) {
     u8 n;
@@ -145,9 +110,9 @@ static inline u8 JointNumber(Skeleton *s, int part) {
     if (n >= s->joints) n = s->jointOf[0];
     return n;
 }
-static inline const Joint *RootJoint(Actor *a) {
-    Joint *joint = a->joint;
-    return &joint[(s8)JointNumber(a->skeleton, 0)];
+static inline const Joint *RootJoint(Character *a) {
+    Joint *joint = ((Joint *)a->anim.bone_matrices);
+    return &joint[(s8)JointNumber(a->anim.skeleton, 0)];
 }
 /* whether the sound this activity started is still the one its stream plays */
 static inline u8 Playing(Sound *sound) {
@@ -164,44 +129,44 @@ static inline u8 Playing(Sound *sound) {
     }
     return 0;
 }
-static inline u8 IsHeld(const Actor *a) {
+static inline u8 IsHeld(const Character *a) {
     u8 held = 0;
-    if (a->health_mode == 2 || a->health_mode == 3) held = 1;
+    if (a->health.mode == 2 || a->health.mode == 3) held = 1;
     return held;
 }
 /* more up or down than sideways */
-static inline int MostlyUpright(Vec4 *v) {
+static inline int MostlyUpright(V4 *v) {
     float zz = v->z * v->z;
     float xx = v->x * v->x;
     float yy = v->y * v->y;
     return yy > xx + zz;
 }
 static inline float FrameTime(int frame) { return 0.05f * (float)frame; }
-static inline void Play(Actor *a, int motion, float from, float rate, u8 loop) {
-    if (a->anim_flags.b0) ActorAnimView_CaptureBlendPose(a->timer);
-    a->motion = motion;
-    a->time = from;
-    a->rate = rate;
-    a->frame = (int)(a->time / 0.05f);
-    a->anim_flags.b0 = loop;
+static inline void Play(Character *a, int motion, float from, float rate, u8 loop) {
+    if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
+    a->anim.clip_id = motion;
+    a->anim.time = from;
+    a->anim.speed = rate;
+    a->anim.frame = (int)(a->anim.time / 0.05f);
+    a->anim.flags.b0 = loop;
     if (loop) {
-        a->loopFrom = a->time;
-        a->loopEnd = a->frame + 2;
-        a->loopTime = FrameTime(a->loopEnd) - a->loopFrom;
+        a->anim.loop_start = a->anim.time;
+        a->anim.loop_end_frame = a->anim.frame + 2;
+        a->anim.loop_length = FrameTime(a->anim.loop_end_frame) - a->anim.loop_start;
     }
-    MatrixBlock_StartClip(a->timer, a->timer);
+    MatrixBlock_StartClip(&a->anim, &a->anim);
 }
-static inline bool DiesOnLanding(const Actor *a) { return a->x23b.b2; }
+static inline bool DiesOnLanding(const Character *a) { return a->flags23b.b2; }
 /* the actor touches the ground */
 static inline void Land(Knockdown *k, u8 hurt) {
-    Actor *a;
-    k->owner->flags233.b6 = 1;
-    k->owner->flags234.b0 = hurt;
-    a = k->owner;
+    Character *a;
+    k->base.owner->flags233.b6 = 1;
+    k->base.owner->flags234.b0 = hurt;
+    a = k->base.owner;
     hurt = (a->flags233.b1 && !a->flags233.b3) ? 1 : hurt;
     if (!hurt || k->x29.b1) {
         if (DiesOnLanding(a)) {
-            if (!k->striker) a->x23b.b2 = 0;
+            if (!k->striker) a->flags23b.b2 = 0;
             else fn_8004f7a8(a, k->striker);
         } else {
             Character_TakeFallDamage(a, 0.0f);
@@ -211,63 +176,63 @@ static inline void Land(Knockdown *k, u8 hurt) {
 /* one step of an actor that was knocked off its feet: flies, lands, slides and lies down */
 void Activity_ImpactInAir_Update(Knockdown *k) {
     float unset;
-    Vec4 standing;
-    Vec4 up;
-    if (k->striker && k->strikerId != k->striker->id) k->striker = 0;
-    if (k->sound.started) FxHandle_update(&k->sound, &k->owner->pos);
+    V4 standing;
+    V4 up;
+    if (k->striker && k->strikerId != k->striker->uid) k->striker = 0;
+    if (k->sound.started) FxHandle_update(&k->sound, &(*(V3 *)&k->base.owner->pos));
     if (k->striker && k->blow != 0xf) {
-        Character_TakeImpact(k->striker, k->blow, k->owner, k->blowArg, 1);
+        Character_TakeImpact(k->striker, k->blow, k->base.owner, k->blowArg, 1);
         k->blow = 0xf;
     }
     if (k->x29.b2) {
-        Character_SetAllianceGroupIfAlive(k->owner, 0x14);
+        Character_SetAllianceGroupIfAlive(k->base.owner, 0x14);
         k->x29.b1 = 1;
         k->x29.b2 = 0;
     }
     if (k->stage == 1) {
-        if (k->owner->pos.y - k->owner->ground < 0.0f) {
+        if (k->base.owner->pos.y - k->base.owner->ground_y < 0.0f) {
             if (k->sound.started && Playing(&k->sound)) FxHandle_stop(&k->sound);
             Land(k, 0);
             if (fn_800b0448(k)) {
                 Activity_ImpactInAir_GetUp(k, 1);
             } else {
                 int lying = k->firstMotion + 2;
-                Play(k->owner, lying, 0.0f, 1.0f, 1);
+                Play(k->base.owner, lying, 0.0f, 1.0f, 1);
                 k->stage = 2;
-                k->owner->flags234.b1 = 1;
+                k->base.owner->flags234.b1 = 1;
             }
-            fn_8004ab74(k->owner, k->owner);
-        } else if (k->owner->speed.y < sda_m6dec) {
-            if (!k->owner->flags233.b1 && !Playing(&k->sound) && !k->sound.started) {
-                fn_801806ac(&k->sound, fn_8015e8dc(k->owner, 0x12));
-                if (k->sound.started) FxHandle_play(&k->sound, &k->owner->pos);
+            fn_8004ab74(k->base.owner, k->base.owner);
+        } else if (k->base.owner->vel.y < sda_m6dec) {
+            if (!k->base.owner->flags233.b1 && !Playing(&k->sound) && !k->sound.started) {
+                fn_801806ac(&k->sound, fn_8015e8dc(k->base.owner, 0x12));
+                if (k->sound.started) FxHandle_play(&k->sound, &(*(V3 *)&k->base.owner->pos));
             }
-            if (k->owner->speed.y < 2.0f * sda_m7778) {
-                Actor *a = k->owner;
+            if (k->base.owner->vel.y < 2.0f * sda_m7778) {
+                Character *a = k->base.owner;
                 if (!IsHeld(a)) {
-                    if (!a->flags233.b1) Character_ApplyDamage(a, a->hp, 0, 1);
-                    fn_80206810(k->owner->order_next);
+                    if (!a->flags233.b1) Character_ApplyDamage(a, a->health.hp, 0, 1);
+                    fn_80206810(((void *)k->base.owner->order_next));
                 }
             }
         }
     }
     if (k->stage >= 2) {
         if (!k->x29.b0) {
-            const Joint *root = RootJoint(k->owner);
+            const Joint *root = RootJoint(k->base.owner);
             standing.Set(root->m[0][3], root->m[1][3], root->m[2][3], unset);
-            if (standing.y - k->owner->ground < 0.25f) {
+            if (standing.y - k->base.owner->ground_y < 0.25f) {
                 k->x29.b0 = 1;
                 SpriteEffectsManager_StartDust_80197648(sda_m6a54, &standing);
             }
         }
         {
-            Actor *a = k->owner;
+            Character *a = k->base.owner;
             if (a->flags233.b7) {
                 float x, y, z, w;
-                x = a->speed.x;
-                y = a->speed.y;
-                z = a->speed.z;
-                w = a->speed.w;
+                x = a->vel.x;
+                y = a->vel.y;
+                z = a->vel.z;
+                w = a->vel.w;
                 x *= 0.9f;
                 y *= sda2_m6ab4;
                 z *= 0.9f;
@@ -276,31 +241,31 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
                     a->flags233.b7 = 0;
                     z = y = x = sda2_m6ab4;
                 }
-                k->owner->speed.Set(x, y, z, w);
+                k->base.owner->vel.Set(x, y, z, w);
             }
         }
     }
     if (k->stage == 3) {
-        Actor *a = k->owner;
-        Motion *motion = a->skeleton->motion[a->motion];
+        Character *a = k->base.owner;
+        Motion *motion = a->anim.skeleton->motion[a->anim.clip_id];
         if (motion->kind == 2) {
-            if (a->time > 0.05f * motion->landFrame) {
+            if (a->anim.time > 0.05f * motion->landFrame) {
                 a->flags234.b1 = 0;
                 k->stage = 4;
             }
         } else {
-            float height = a->skeleton->motion[0]->bounds->height;
+            float height = a->anim.skeleton->motion[0]->bounds->height;
             Joint *root = JointOf(a, 0);
-            if (root->m[1][3] - a->ground > height / 2.0f) {
-                Vec4 *axis = &up;
-                axis->Set(a->joint->m[0][2], a->joint->m[1][2], a->joint->m[2][2]);
+            if (root->m[1][3] - a->ground_y > height / 2.0f) {
+                V4 *axis = &up;
+                axis->Set(((Joint *)a->anim.bone_matrices)->m[0][2], ((Joint *)a->anim.bone_matrices)->m[1][2], ((Joint *)a->anim.bone_matrices)->m[2][2]);
                 u8 upright = MostlyUpright(axis);
                 if (!upright) {
                     k->stage = 4;
-                    k->owner->flags234.b1 = 0;
+                    k->base.owner->flags234.b1 = 0;
                 }
             }
         }
     }
-    if (!k->owner->flags234.b0 && k->sound.started && Playing(&k->sound)) FxHandle_stop(&k->sound);
+    if (!k->base.owner->flags234.b0 && k->sound.started && Playing(&k->sound)) FxHandle_stop(&k->sound);
 }

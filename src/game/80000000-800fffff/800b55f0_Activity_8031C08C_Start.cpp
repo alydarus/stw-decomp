@@ -134,3 +134,12 @@ extern "C" void Activity_8031C08C_Start(S *s, u8 a, u8 c) {
     }
 }
 
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(B, AT(B, vel, Shared_Character, vel) && AT(B, phys_enabled, Shared_Character, phys_enabled) && AT(B, yaw, Shared_Character, yaw) &&
+    AT(B, anim, Shared_Character, anim) && AT(B, bone_matrices, Shared_Character, anim.bone_matrices) && AT(B, anim_frame, Shared_Character, anim.frame) &&
+    AT(B, anim_time, Shared_Character, anim.time) && AT(B, anim_rate, Shared_Character, anim.speed) && AT(B, anim_loop_start, Shared_Character, anim.loop_start) &&
+    AT(B, anim_loop_duration, Shared_Character, anim.loop_length) && AT(B, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) && AT(B, anim_id, Shared_Character, anim.clip_id) &&
+    AT(B, anim_flags, Shared_Character, anim.flags) && AT(B, flags233, Shared_Character, flags233) && AT(B, flags234, Shared_Character, flags234) &&
+    AT(B, p235, Shared_Character, flags235) && AT(B, flags236, Shared_Character, flags236) && AT(B, hang_time, Shared_Character, hang_time));
+SAME_LAYOUT(S, AT(S, x0, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));

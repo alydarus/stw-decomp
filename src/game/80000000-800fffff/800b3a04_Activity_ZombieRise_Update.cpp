@@ -20,7 +20,7 @@
 
 struct Tracker { u32 id; void *data; u8 flags; char p9[3]; void *link; };
 struct Act {
-    ActivityData base; char p10[0x14 - 0x10];
+    ActivityData activity; char p10[0x14 - 0x10];
     Tracker tracker;
 };
 
@@ -46,13 +46,13 @@ static inline M44 *bone_mtx(const Skeleton *sk, const Character *u, int n)
 
 void Activity_ZombieRise_Update(Act *a)
 {
-    FxHandle_update(&a->tracker, (&a->base.owner->pos.x));
-    Character *u = a->base.owner;
+    FxHandle_update(&a->tracker, (&a->activity.owner->pos.x));
+    Character *u = a->activity.owner;
     if (u->flags233.b1) {
-        a->base.flags.byte.hi.b2 = 1;
-        a->base.flags.byte.hi.b1 = 1;
-        if (!a->base.owner->flags233.b3) {
-            fn_80046ad0(a->base.owner);
+        a->activity.flags.byte.hi.b2 = 1;
+        a->activity.flags.byte.hi.b1 = 1;
+        if (!a->activity.owner->flags233.b3) {
+            fn_80046ad0(a->activity.owner);
         }
     } else if (u->anim.clip_id == 0xc9 && u->flags234.b1 && u->anim.time > 0.2f) {
         Skeleton *sk = u->anim.skeleton;
@@ -61,8 +61,8 @@ void Activity_ZombieRise_Update(Act *a)
         f32 g = u->ground_y;
         if (y1 >= g || y2 > g) {
             u->flags234.b1 = 0;
-            a->base.owner->flags236.b2 = 1;
-            a->base.owner->flags236.b5 = 1;
+            a->activity.owner->flags236.b2 = 1;
+            a->activity.owner->flags236.b5 = 1;
         }
     }
 }

@@ -17,7 +17,7 @@
 
 
 struct Task {
-    ActivityData base;
+    ActivityData activity;
     int state;
 };
 
@@ -37,19 +37,19 @@ static inline int clip_of(const Character *a)
 void Activity_8031C08C_Resume(Task *t)
 {
     t->state = 3;
-    Character *a = t->base.owner;
+    Character *a = t->activity.owner;
     if (a->anim.clip_id <= 0x24 && a->anim.clip_id > 0xa) {
         if (a->anim.clip_id >= 0x20)
             play(a, 0x20, 0.0f, 1.0f, 1);
         else
             play(a, 0, 0.0f, 1.0f, 1);
-        t->base.flags.byte.hi.b2 = 1;
-        t->base.flags.byte.hi.b1 = 1;
+        t->activity.flags.byte.hi.b2 = 1;
+        t->activity.flags.byte.hi.b1 = 1;
     } else if (clip_of(a) >= 0x11e && clip_of(a) <= 0x142) {
         play(a, 0, 0.0f, 1.0f, 1);
-        t->base.flags.byte.hi.b2 = 1;
-        t->base.flags.byte.hi.b1 = 1;
+        t->activity.flags.byte.hi.b2 = 1;
+        t->activity.flags.byte.hi.b1 = 1;
     } else {
-        play(a, t->base.owner->anim.clip_id, t->base.owner->anim.time, 1.0f, 0);
+        play(a, t->activity.owner->anim.clip_id, t->activity.owner->anim.time, 1.0f, 0);
     }
 }

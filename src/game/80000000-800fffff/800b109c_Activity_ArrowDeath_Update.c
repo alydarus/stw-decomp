@@ -7,7 +7,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; } Skeleton;
-typedef struct { ActivityData base; Character *target; unsigned int target_uid; } O;
+typedef struct { ActivityData activity; Character *target; unsigned int target_uid; } O;
 extern M44 D_8038cc50;
 extern void *sda_m7538;
 extern void Grid_SnapToHeightMap(void *, V4 *);
@@ -35,18 +35,18 @@ void Activity_ArrowDeath_Update(O *o) {
     M44 *m;
     if (o->target && o->target_uid != o->target->uid) o->target = 0;
     k = 0.25f;
-    switch (o->base.owner->char_type) {
+    switch (o->activity.owner->char_type) {
     case 7:
         k = 0.27000001072883606f;
     }
-    m = getm(o->base.owner, 0);
+    m = getm(o->activity.owner, 0);
     set4(&pos, m->m[0][3], y = m->m[1][3], m->m[2][3], w);
     Grid_SnapToHeightMap(sda_m7538, &pos);
-    if (!o->base.flags.byte.lo.b2) {
-        if (y < pos.y + k) o->base.flags.byte.lo.b2 = 1;
+    if (!o->activity.flags.byte.lo.b2) {
+        if (y < pos.y + k) o->activity.flags.byte.lo.b2 = 1;
     }
-    if (o->base.owner->anim.time >= 1.0f) {
-        Character *e = o->base.owner;
+    if (o->activity.owner->anim.time >= 1.0f) {
+        Character *e = o->activity.owner;
         if (chk(e)) {
             Character *t = o->target;
             if (t && t->aim_target == e) {
@@ -54,8 +54,8 @@ void Activity_ArrowDeath_Update(O *o) {
                 t->aim_target = 0;
             }
         } else {
-            o->base.flags.byte.hi.b1 = 1;
-            o->base.flags.byte.hi.b2 = 1;
+            o->activity.flags.byte.hi.b1 = 1;
+            o->activity.flags.byte.hi.b2 = 1;
         }
     }
 }

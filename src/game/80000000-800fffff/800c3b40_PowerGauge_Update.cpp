@@ -16,6 +16,7 @@
      neighbour 800c52c4 needs the same split at the same corner. So the split is inferred, not proven by a twin.
    - find() is the locator of corner 0, whose block and slot are not stepped afterwards (inferred, no out-of-line copy). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef signed char s8;
 typedef float f32;
@@ -43,8 +44,7 @@ struct Hd {
     void raw(u32 i, u32 v) { at(i)->size = v; }
     void hide(u32 i) { at(i)->size = -1; }
 };
-struct PL { char p[0xbc]; void *xbc; char p2[0x5f4 - 0xc0]; int x5f4; };
-extern "C" PL *sda_m7708;
+extern "C" Character *sda_m7708;
 extern "C" f32 sda_m7528;
 extern "C" f32 D_80360434[];
 extern "C" const C4 D_802f60a8[];
@@ -143,9 +143,9 @@ void PowerGauge::Update(u32 n) {
         NEXT h->raw(k, w);
         NEXT h->raw(k, w);
     }
-    switch (sda_m7708->x5f4) {
+    switch (sda_m7708->weapon_kind) {
     case 0:
-        r = PlayerProgress_IsWeaponEnabled(sda_m7708->xbc, sda_m7708->x5f4) ? &D_802f60a8[91] : &D_802f60a8[89];
+        r = PlayerProgress_IsWeaponEnabled(((void *)sda_m7708->progress), sda_m7708->weapon_kind) ? &D_802f60a8[91] : &D_802f60a8[89];
         rw = r->b - r->r + 1;
         rh = r->a - r->g + 1;
         break;
@@ -160,7 +160,7 @@ void PowerGauge::Update(u32 n) {
         rh = r->a - r->g + 1;
         break;
     case 4:
-        r = PlayerProgress_IsWeaponEnabled(sda_m7708->xbc, sda_m7708->x5f4) ? &D_802f60a8[94] : &D_802f60a8[92];
+        r = PlayerProgress_IsWeaponEnabled(((void *)sda_m7708->progress), sda_m7708->weapon_kind) ? &D_802f60a8[94] : &D_802f60a8[92];
         rw = r->b - r->r + 1;
         rh = r->a - r->g + 1;
         break;

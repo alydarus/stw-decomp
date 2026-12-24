@@ -37,3 +37,9 @@ int NextImpactLevel2Anim(Activity *o, u8 flag) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(BattleStats, AT(BattleStats, mullered_block_count, Shared_BattleStats, mullered_block_count) && AT(BattleStats, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count));
+SAME_LAYOUT(Character, AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, stats, Shared_Character, health.stats) && AT(Character, muller_count_a, Shared_Character, health.muller_count_a) &&
+    AT(Character, muller_count_b, Shared_Character, health.muller_count_b));

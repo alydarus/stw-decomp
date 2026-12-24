@@ -7,6 +7,7 @@
    (a plain C4 array gives addi 0x140/addi 3/stbx, 168 words). The scaled alpha is written as one
    expression (a C4 * local for the row gives 9 REG). Constants checked: 1.0, 0.05 and the u32 0x4330 double.
    80078a90 clears first. 80220adc builds the 0x198-byte sprite; the next array starts at +0x180. Xbox 197e49..63 writes 16 alphas from first. */
+#include "include/shared/character.h"
 typedef float f32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -25,7 +26,6 @@ struct Part {
     C4 *colours() { return &model->col[first]; }
 };
 struct Banner { void *text; f32 age; u8 shown; u8 pad9[3]; int handle; };
-struct Game { char p0[0xbc]; void *pad; };
 struct Unit { u8 raw[4]; };
 struct Scene {
     u8 gap0[0xd0];
@@ -62,7 +62,7 @@ struct Scene {
 };
 
 extern "C" {
-extern Game *sda_m7708;
+extern Character *sda_m7708;
 void Update__7RollersFv(Unit *);
 void TextPair_Update(Unit *);
 void Banner_Update(Banner *);
@@ -88,7 +88,7 @@ static inline void step_all(Scene *s, int a, int b, int c)
 {
     Update__5RadarFv(&s->actors);
     LifeBar_Update(&s->camera, a);
-    if (PlayerProgress_HasWeaponUpgrade(sda_m7708->pad))
+    if (PlayerProgress_HasWeaponUpgrade(((void *)sda_m7708->progress)))
         PowerBars_Update(&s->hud, b);
     Update__10PowerGaugeFUi(&s->menu, c);
     HealthBars_Update(&s->world);

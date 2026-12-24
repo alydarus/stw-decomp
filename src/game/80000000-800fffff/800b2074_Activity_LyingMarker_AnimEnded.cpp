@@ -5,65 +5,48 @@
 #include "match/ctx.h"
 typedef unsigned char uchar;
 #include "include/skeleton_generated.h"
+#include "include/shared/character.h"
 
 struct Clip { u8 pad0[8]; float length; };
-struct Playback {
-    char p0[0xa8];
-    Skeleton *skeleton;
-    char pac[8];
-    int frame;
-    float time, speed, mark, span;
-    int end_frame, state;
-    u8 looping : 1;
-};
-struct Character {
-    char p0[0xc4];
-    int kind;
-    char pc8[0xe0-0xc8];
-    Playback animation;
-    char p1b4[0x234-0x1b4];
-    u8 bit7 : 1, bit6 : 1;
-    char p235[0xea0-0x235];
-};
-struct Activity { u32 flags; Character *owner; char p8[8]; int x10; };
+struct OwnActivity { ActivityData base; int x10; };
 
-extern "C" void ActorAnimView_CaptureBlendPose(Playback *);
-extern "C" void MatrixBlock_StartClip(Playback *, Playback *);
+extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 
 static inline int current_state(const Character *owner)
 {
-    return owner->animation.state;
+    return owner->anim.clip_id;
 }
 
 static inline float clip_end(const Character *owner, int index)
 {
-    void *const *clips = owner->animation.skeleton->anim_data;
+    void *const *clips = owner->anim.skeleton->anim_data;
     return static_cast<const Clip *>(clips[index])->length - 0.001f;
 }
 
 static inline void play(Character *owner, int state, float time, float speed, int extra)
 {
-    if (owner->animation.looping)
-        ActorAnimView_CaptureBlendPose(&owner->animation);
-    owner->animation.state = state;
-    owner->animation.time = time;
-    owner->animation.speed = speed;
-    owner->animation.frame = (int)(owner->animation.time / 0.05f);
+    if (owner->anim.flags.b0)
+        ActorAnimView_CaptureBlendPose(&owner->anim);
+    owner->anim.clip_id = state;
+    owner->anim.time = time;
+    owner->anim.speed = speed;
+    owner->anim.frame = (int)(owner->anim.time / 0.05f);
     if (extra) {
-        owner->animation.looping = 1;
-        owner->animation.mark = owner->animation.time;
-        owner->animation.end_frame = owner->animation.frame + extra;
-        float end_time = 0.05f * (float)owner->animation.end_frame;
-        owner->animation.span = end_time - owner->animation.mark;
+        owner->anim.flags.b0 = 1;
+        owner->anim.loop_start = owner->anim.time;
+        owner->anim.loop_end_frame = owner->anim.frame + extra;
+        float end_time = 0.05f * (float)owner->anim.loop_end_frame;
+        owner->anim.loop_length = end_time - owner->anim.loop_start;
     } else {
-        owner->animation.looping = 0;
+        owner->anim.flags.b0 = 0;
     }
-    MatrixBlock_StartClip(&owner->animation, &owner->animation);
+    MatrixBlock_StartClip(&owner->anim, &owner->anim);
 }
 
-extern "C" void Activity_LyingMarker_AnimEnded(Activity *a)
+extern "C" void Activity_LyingMarker_AnimEnded(OwnActivity *a)
 {
-    Character *owner = a->owner;
-    float end = clip_end(owner, owner->animation.state);
+    Character *owner = a->base.owner;
+    float end = clip_end(owner, owner->anim.clip_id);
     play(owner, current_state(owner), end, 0.0f, 0);
 }
