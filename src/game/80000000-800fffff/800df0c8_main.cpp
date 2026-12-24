@@ -10,7 +10,7 @@ extern "C" void fn_8007d1b4(void *);
 extern "C" void System_ClosePaks(void *);
 extern "C" void LoadSections(void);
 extern "C" void *ParseCommandLine(int, int);
-/* Sections_Step returns a byte (80074d50); it is called until it reports 0 */
+/* only the low byte of what Sections_Step returns is tested; it is called until that is 0 */
 extern "C" int main(int argc, char **argv) {
     System_LoadResources(D_80365d8c, sda13_m70b0, sda13_m70ac);
     ParseCommandLine(sda13_m70b0, sda13_m70ac);
