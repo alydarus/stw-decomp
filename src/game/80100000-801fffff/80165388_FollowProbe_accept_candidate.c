@@ -3,10 +3,9 @@
  * GC 80165388 increments it and 801654a8 handles mode 0xf separately. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { float x, y, z; } V3;
-typedef struct { char p[0x64]; u32 mode; } O;
-u8 CameraProbe_IsBlocked(O *, const V3 *, const V3 *);
-int FollowProbe_accept_candidate(O *o, const V3 *a, const V3 *b) {
+#include "match/camera_state.h"
+u8 CameraProbe_IsBlocked(FollowProbe *, const V3 *, const V3 *);
+int FollowProbe_accept_candidate(FollowProbe *o, const V3 *a, const V3 *b) {
     float dd[4];
     V3 *d = (V3 *)dd;
     float xx, zz;
@@ -21,6 +20,6 @@ int FollowProbe_accept_candidate(O *o, const V3 *a, const V3 *b) {
         zz = dz * dz; xx = dx * dx;
     }
     if (xx + zz > 2.25f && !CameraProbe_IsBlocked(o, a, b)) return 1;
-    o->mode++;
+    o->tries++;
     return 0;
 }

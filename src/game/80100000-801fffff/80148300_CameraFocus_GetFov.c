@@ -2,11 +2,8 @@
    In the class table at 0x80323850 and 6 other tables. */
 #include "match/ctx.h"
 
-typedef struct {
-    char p0[0x18];
-    f32 fov;
-} Object_80148300;
+#include "match/camera_state.h"
 
-f32 CameraFocus_GetFov(Object_80148300 *p) {
+f32 CameraFocus_GetFov(CameraFocus *p) {
     return p->fov;
 }

@@ -6,5 +6,5 @@ void CameraShake_StartPresetNoPlace(Params38 *t, int preset) {
     f32 v[3];
     v[0] = 0.0f; v[1] = 0.0f; v[2] = 0.0f;
     CameraShake_StartPreset(t, preset, v);
-    t->x34 = -1.0f;
+    t->radius = -1.0f;
 }

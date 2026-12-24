@@ -143,7 +143,7 @@ struct Attacker {
     float replan_timer;
     float aggression_timer;
     char p58[0x60 - 0x58];
-    int write_only60;    /* set to 0 here and in 80142f44, never read (searched 80141be4 .. 80146000) */
+    int x60;    /* set to 0 here and in 80142f44, never read (searched 80141be4 .. 80146000) */
     Bits flags64;
     Bits flags65;
     char p66[0x6c - 0x66];
@@ -297,7 +297,7 @@ void MeleeModule_read_notes(Attacker *a) {
             }
             break;
         case 0x2000:
-            a->write_only60 = 0;
+            a->x60 = 0;
             if (a->soldier->melee_flag == 1) {
                 int k = a->soldier->battle_mode_a;
                 if (k == 1 || k == 2) {

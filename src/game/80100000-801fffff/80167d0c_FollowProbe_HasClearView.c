@@ -2,11 +2,8 @@
    In the class table at 0x80325134. */
 #include "match/ctx.h"
 
-typedef struct {
-    char p0[0x6e];
-    u8 has_clear_view;
-} Object_80167d0c;
+#include "match/camera_state.h"
 
-u8 FollowProbe_HasClearView(Object_80167d0c *p) {
+u8 FollowProbe_HasClearView(FollowProbe *p) {
     return p->has_clear_view;
 }

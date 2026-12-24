@@ -1,11 +1,10 @@
 /* CameraState_LeaveSpecialMode @ 80147070  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
 #include "match/ctx.h"
-typedef struct FlagWord { s8 on; u8 x1[3]; s32 value; } FlagWord;
-typedef struct Obj48 { u8 x0[0x40]; FlagWord normal_request; FlagWord special_request; } Obj48;
-void Take__11CameraStateFP11ModeRequest(Obj48 *, FlagWord *);
+#include "match/camera_state.h"
+void Take__11CameraStateFP11ModeRequest(CameraState *, ModeRequest *);
 
-void CameraState_LeaveSpecialMode(Obj48 *o) {
+void CameraState_LeaveSpecialMode(CameraState *o) {
     Take__11CameraStateFP11ModeRequest(o, &o->normal_request);
     o->special_request.on = 0;
-    o->special_request.value = 7;
+    o->special_request.mode = 7;
 }

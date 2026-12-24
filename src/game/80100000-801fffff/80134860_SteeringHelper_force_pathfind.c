@@ -5,7 +5,7 @@ void SteeringHelper_force_pathfind(SteeringHelper *s, void *unused) {
     Character *owner;
 
     if (s->manager->active != 0) {
-        s->x58 = 1;
+        s->pathfind_forced = 1;
         owner = s->owner;
         owner->flags23a.b2 = 0;
     }

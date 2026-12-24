@@ -1,13 +1,13 @@
 /* 80179060 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Pickup_stop_effects */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x18]; int k; char q[0xb0 - 0x1c]; u8 b0; char r[0x120 - 0xb1]; int s[3]; } O;
+#include "match/pickup.h"
 extern char *sda_m69c0, *sda_m6a54;
 extern void HighlightMarkers_Stop(char *, int *);
 extern void SpriteEffectsManager_RemoveEffect(char *, int *);
-void Pickup_stop_effects(O *o) {
+void Pickup_stop_effects(Pickup *o) {
     int i;
-    switch (o->k) {
+    switch (o->type) {
     case 10:
     case 11:
     case 12:
@@ -56,14 +56,14 @@ void Pickup_stop_effects(O *o) {
     case 57:
     case 58:
     case 59:
-        if (o->s[0] != -1) HighlightMarkers_Stop(sda_m69c0 + 0x1d8, &o->s[0]);
+        if (o->effect[0] != -1) HighlightMarkers_Stop(sda_m69c0 + 0x1d8, &o->effect[0]);
         break;
     case 0x21:
     case 0x22:
     default:
-        if (o->b0 != 0) {
+        if (o->is_orb != 0) {
             for (i = 0; i < 3; i++) {
-                if (o->s[i] != -1) SpriteEffectsManager_RemoveEffect(sda_m6a54, (int *)((char *)o->s + i * 4));
+                if (o->effect[i] != -1) SpriteEffectsManager_RemoveEffect(sda_m6a54, (int *)((char *)o->effect + i * 4));
             }
         }
         break;

@@ -2,11 +2,8 @@
    In the class table at 0x8032512c. */
 #include "match/ctx.h"
 
-typedef struct {
-    char p0[0x6c];
-    u8 was_blocked;
-} Object_80167cfc;
+#include "match/camera_state.h"
 
-u8 FollowProbe_WasBlocked(Object_80167cfc *p) {
+u8 FollowProbe_WasBlocked(FollowProbe *p) {
     return p->was_blocked;
 }

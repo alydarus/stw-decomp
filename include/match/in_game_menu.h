@@ -22,7 +22,7 @@ typedef struct InGameMenu {
     struct Menu *options_menu;          /* 0x10 */
     struct Menu *commands_menu;
     struct Menu *position_menu;         /* moves the picture on the television (800d5518) */
-    struct Menu *x1c;                   /* no lines, goes back to the options */
+    struct Menu *empty_menu;            /* no lines, goes back to the options (800d6060); nothing opens it */
     struct MenuItem *objective_text;    /* 0x20 */
     struct MenuItem *objectives;
     struct MenuItem *commands;
