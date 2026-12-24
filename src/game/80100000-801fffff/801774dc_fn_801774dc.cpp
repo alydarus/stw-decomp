@@ -16,6 +16,7 @@
 //CPP
 #include "match/ctx.h"
 #include "match/N1/vt.h"
+#include "include/shared/character.h"
 
 struct EntityManager {
     char p0[0x3c];
@@ -25,18 +26,7 @@ struct EntityManager {
 };
 
 /* entity: VO's vtable pointer at +0, uid at +6 (lhz at 801775a0/801775ec, Xbox movzx at 0x128576/0x1285b4) */
-struct Entity : VO {
-    char p4[2];
-    u16 uid;
-};
 
-struct Chr {
-    char p0[0x530];
-    s8 count;
-    char p531[3];
-    Entity **subs;
-    char p538[0xea0 - 0x538];
-};
 
 struct T8032c850 {
     char p0[0x14];
@@ -46,16 +36,16 @@ struct T8032c850 {
 extern EntityManager D_8035b330;
 extern char D_802fe560[];
 extern "C" int stricmp(char *str1, char *str2);
-extern "C" void Character_SetInvincible(Chr *c, int flag);
+extern "C" void Character_SetInvincible(Character *c, int flag);
 extern "C" void EntityManager_send_f68(EntityManager *m, int uid, T8032c850 *o);
-extern "C" Entity *Character_GetQueuedOrder(Chr *c, s8 i);
+extern "C" Entity *Character_GetQueuedOrder(Character *c, s8 i);
 extern "C" void EntityManager_trigger(EntityManager *m, int idx, Entity *e);
 
 extern "C" void fn_801774dc(T8032c850 *self, Entity *e) {
     char *name;
-    Chr *c;
+    Character *c;
     if (e == 0) return;
-    c = (Chr *)e->s42();
+    c = (Character *)((VO *)e)->s42();
     if (c == 0) return;
     name = D_8035b330.names + self->name;
     if (stricmp(name, D_802fe560 + 0x2e3) == 0) {
@@ -65,14 +55,9 @@ extern "C" void fn_801774dc(T8032c850 *self, Entity *e) {
     } else if (stricmp(name, D_802fe560 + 0x302) == 0) {
         EntityManager_send_f68(&D_8035b330, e->uid, self);
     } else {
-        for (u32 i = 0; i < c->count; i++) {
+        for (u32 i = 0; i < c->queue_count; i++) {
             Entity *sub = Character_GetQueuedOrder(c, i);
-            if (sub->s0() == name) EntityManager_trigger(&D_8035b330, sub->uid, e);
+            if (((VO *)sub)->s0() == name) EntityManager_trigger(&D_8035b330, sub->uid, e);
         }
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Entity, AT(Entity, uid, Shared_Entity, uid));
-SAME_LAYOUT(Chr, AT(Chr, count, Shared_Character, queue_count) && AT(Chr, subs, Shared_Character, queue) && sizeof(Chr) == sizeof(Shared_Character));

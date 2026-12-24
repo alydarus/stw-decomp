@@ -37,7 +37,6 @@
    Clip indices are also unchecked (801de7f0 and 801de8d4, Xbox 0x4346c). */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 
 struct V4 {
     f32 x, y, z, w;
@@ -51,6 +50,8 @@ struct V4 {
         return v.x * v.x + v.y * v.y + v.z * v.z;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 static inline f32 dist2(const V4 &a, const V4 &b)
 {
@@ -60,7 +61,7 @@ static inline f32 dist2(const V4 &a, const V4 &b)
     return dx * dx + dy * dy + dz * dz;
 }
 
-struct M44 {
+struct OwnM44 {
     f32 m[4][4];
     V4 pos() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
@@ -96,55 +97,26 @@ struct Skeleton {
     }
 };
 
-struct AnimPlayer {
-    char p0[0xa8];
-    Skeleton *skeleton;
-    M44 *bone_matrices;
-    char pb0[4];
-    int frame;
-    f32 time, rate, start, span;
-    int last_frame, clip_id;
-    Bits flags;
-};
 
 struct Character;
 
-struct ActFlags { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1; u16 state : 4, rest : 6; };
 
 enum ActivityId { ACTIVITY_45 = 0x45, ACTIVITY_NONE = -1 };
-struct Activity {
-    ActFlags flags;
-    Character *owner;
-    ActivityId id;
-    void *vtable;
-};
 
 extern "C" {
-extern M44 D_803cc428;
+extern OwnM44 D_803cc428;
 extern int D_80351b98[];
-void WeaponVolume_world_points_single(const int *kind, V4 *out, const M44 *m);
-void WeaponVolume_world_points(const int *kind, int bone, V4 *out, const M44 *m);
+void WeaponVolume_world_points_single(const int *kind, V4 *out, const OwnM44 *m);
+void WeaponVolume_world_points(const int *kind, int bone, V4 *out, const OwnM44 *m);
 }
 
-struct Character {
-    char p0[6];
-    u16 uid;
-    char p8[0x14 - 8];
-    V4 pos;
-    char p24[0xe0 - 0x24];
-    AnimPlayer anim;
-    char p1b4[0x24c - 0x1b4];
-    Activity activity;
-    char p25c[0x5d0 - 0x25c];
-    Bits flags5d0;
-    char p5d1[0x5f4 - 0x5d1];
-    int weapon_kind;
-
-    const M44 *bone_mtx(int bone) const
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
+    const OwnM44 *bone_mtx(int bone) const
     {
         if (!anim.skeleton)
             return &D_803cc428;
-        return &anim.bone_matrices[anim.skeleton->map(bone)];
+        return (const OwnM44 *)&anim.bone_matrices[anim.skeleton->map(bone)];
     }
     void weapon_points(V4 *out, int bone) const
     {
@@ -167,12 +139,12 @@ struct Character {
 
 struct Progress { f32 most; u8 steps; };
 
-struct Grab : Activity {
+struct Grab : ActivityData {
     char p10[8];
     Character *target;
     u32 target_uid;
     char p20[0x3a - 0x20];
-    Bits track;
+    Bits8 track;
     char p3b;
     Progress progress;
     char p44;
@@ -211,13 +183,13 @@ static inline void loop_anim(Character *c, int id, f32 rate)
         ActorAnimView_CaptureBlendPose(&c->anim);
     c->anim.clip_id = id;
     c->anim.time = 0.0f;
-    c->anim.rate = rate;
+    c->anim.speed = rate;
     c->anim.frame = (int)(c->anim.time / 0.05f);
     c->anim.flags.b0 = 1;
-    c->anim.start = c->anim.time;
-    c->anim.last_frame = c->anim.frame + 2;
-    f32 last = 0.05f * (f32)c->anim.last_frame;
-    c->anim.span = last - c->anim.start;
+    c->anim.loop_start = c->anim.time;
+    c->anim.loop_end_frame = c->anim.frame + 2;
+    f32 last = 0.05f * (f32)c->anim.loop_end_frame;
+    c->anim.loop_length = last - c->anim.loop_start;
     MatrixBlock_StartClip(&c->anim, &c->anim);
 }
 
@@ -231,9 +203,9 @@ extern "C" void Activity_803316E8_Update(Grab *t)
             t->track.b0 = 0;
     }
     clip = t->owner->anim.skeleton->anim_data[t->owner->anim.clip_id];
-    if (t->flags.state >= 4)
+    if (t->flags.half.f6 >= 4)
         SlowMotion_update_fade(&t->progress);
-    switch (t->flags.state) {
+    switch (t->flags.half.f6) {
     case 0:
         break;
     case 2:
@@ -251,8 +223,8 @@ extern "C" void Activity_803316E8_Update(Grab *t)
             SlowMotion_end_with_fade(&t->progress);
             if (t->target) {
                 V4 points[4];
-                t->owner->clip_weapon_points(points);
-                if (dist2(t->target->anim.bone_matrices->pos(), points[1]) < 2.25f) {
+                ((const CharacterFns *)t->owner)->clip_weapon_points(points);
+                if (dist2(((OwnM44 *)t->target->anim.bone_matrices)->pos(), points[1]) < 2.25f) {
                     Activity_803316E8_apply_hit(t);
                 } else {
                     CombatActivity_SetState4(t);
@@ -274,25 +246,25 @@ extern "C" void Activity_803316E8_Update(Grab *t)
     case 1:
         if (t->owner->anim.time >= clip->last) {
             Activity_803316E8_apply_hit(t);
-            t->flags.state = 8;
+            t->flags.half.f6 = 8;
         }
         break;
     case 7: {
         Character *target = t->target;
         if (target) {
-            ActivityId id = target->activity.id;
+            ActivityId id = (ActivityId)target->activity.data.id;
             if (id != ACTIVITY_45)
                 t->target = 0;
         }
         if (!t->target) {
             CombatActivity_SetState5(t);
             t->missed = 1;
-            t->flags.b2 = 1;
-            t->flags.b1 = 1;
+            t->flags.half.f2 = 1;
+            t->flags.half.f1 = 1;
             loop_anim(t->owner, 0x1a, 1.0f);
         } else if (t->owner->anim.time >= clip->last) {
             Character_DieFromFinisher(t->target, t->owner);
-            t->flags.state = 8;
+            t->flags.half.f6 = 8;
             t->owner->flags5d0.b3 = 0;
         }
         break;
@@ -301,14 +273,3 @@ extern "C" void Activity_803316E8_Update(Grab *t)
         break;
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, skeleton, Shared_AnimPlayer, skeleton) && AT(AnimPlayer, bone_matrices, Shared_AnimPlayer, bone_matrices) && AT(AnimPlayer, frame, Shared_AnimPlayer, frame) &&
-    AT(AnimPlayer, time, Shared_AnimPlayer, time) && AT(AnimPlayer, rate, Shared_AnimPlayer, speed) && AT(AnimPlayer, start, Shared_AnimPlayer, loop_start) &&
-    AT(AnimPlayer, span, Shared_AnimPlayer, loop_length) && AT(AnimPlayer, last_frame, Shared_AnimPlayer, loop_end_frame) && AT(AnimPlayer, clip_id, Shared_AnimPlayer, clip_id) &&
-    AT(AnimPlayer, flags, Shared_AnimPlayer, flags));
-SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id) &&
-    AT(Activity, vtable, Shared_ActivityData, vtbl) && sizeof(Activity) == sizeof(Shared_ActivityData));
-SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, pos, Shared_Character, pos) && AT(Character, anim, Shared_Character, anim) &&
-    AT(Character, activity, Shared_Character, activity) && AT(Character, flags5d0, Shared_Character, flags5d0) && AT(Character, weapon_kind, Shared_Character, weapon_kind));

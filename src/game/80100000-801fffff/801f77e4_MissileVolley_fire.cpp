@@ -67,21 +67,14 @@ struct V4 {
     V4 Cross(const V4 &o) const { return V4(y * o.z - z * o.y, z * o.x - x * o.z, x * o.y - y * o.x); }
     void Normalize() { *this *= 1.0f / Len(); }
 };
-struct M44 {
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct OwnM44 {
     f32 m[4][4];
     V4 Pos() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
-struct Skel { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
-struct Unit {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x58 - 0x24];
-    struct { f32 x, y, z; } previous;
-    char p64[0x188 - 0x64];
-    Skel *skeleton;
-    M44 *bone_matrices;
-};
-struct Attach { Unit *unit; int bone; };
+struct Skeleton { char p0[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
+struct Attach { Character *unit; int bone; };
 struct Throw {
     u8 x0[4];
     u8 active;
@@ -90,13 +83,13 @@ struct Throw {
     int count;
     f32 timer;
     V4 aim;
-    Unit *source;
+    Character *source;
     Attach target;
 };
 struct Tf { f32 v; Tf(f32 x) : v(x) {} };
 struct Tu { u32 v; Tu(u32 x) : v(x) {} };
 extern "C" {
-extern M44 D_803d593c;
+extern OwnM44 D_803d593c;
 struct Projectiles {
     char p0[0xa80];
     char part_801bbbdc[0x44];
@@ -109,18 +102,18 @@ void ProjectileEmitter_LaunchWithVelocity(void *, const V4 &pos, void *obj, cons
 void MissileVolley_fire(Throw *o);
 }
 /* bone lookup in two steps, as in exact 801f7644 */
-static inline u8 MapBone(const Skel *s, s8 bone) {
+static inline u8 MapBone(const Skeleton *s, s8 bone) {
     u8 idx = bone;
     if (bone < 0x23) idx = s->bone_map[bone];
     if (idx >= s->bone_count) idx = s->bone_map[0];
     return idx;
 }
-static inline M44 *BoneMatrix(Unit *u, int bone) {
-    if (!u->skeleton) return &D_803d593c;
-    return &u->bone_matrices[MapBone(u->skeleton, bone)];
+static inline OwnM44 *BoneMatrix(Character *u, int bone) {
+    if (!u->anim.skeleton) return &D_803d593c;
+    return (OwnM44 *)&u->anim.bone_matrices[MapBone(u->anim.skeleton, bone)];
 }
 /* the target and its bone are stored together (0x24, 0x28) and passed whole; 801f7644, which fills them, is exact with this too */
-static inline M44 *BoneMatrix(const Attach &a) { return BoneMatrix(a.unit, a.bone); }
+static inline OwnM44 *BoneMatrix(const Attach &a) { return BoneMatrix(a.unit, a.bone); }
 
 
 void MissileVolley_fire(Throw *o) {
@@ -130,15 +123,15 @@ void MissileVolley_fire(Throw *o) {
     f32 loSq = lo * lo;
     f32 hiSq = hi * hi;
     o->timer = first.v;
-    M44 *m = BoneMatrix(o->target);
+    OwnM44 *m = BoneMatrix(o->target);
     V4 to(m->m[0][3], m->m[1][3], m->m[2][3]);
     m = BoneMatrix(o->source, 9);
     V4 from = m->Pos(); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores an unwritten f4 to from.w at 801f797c (fix for PC port) */
     V4 d(to.x - from.x, to.y - from.y, to.z - from.z);
     f32 dist = My_sqrtf(d.FlatLenSq());
     dist *= 0.5f + Rng_float(&sda_m6630);
-    Unit *u = o->target.unit;
-    V4 v(u->pos.x - u->previous.x, u->pos.y - u->previous.y, u->pos.z - u->previous.z);
+    Character *u = o->target.unit;
+    V4 v(u->pos.x - u->prev_pos.x, u->pos.y - u->prev_pos.y, u->pos.z - u->prev_pos.z);
     f32 vsq = v.x * v.x + v.z * v.z;
     if (vsq < hiSq && vsq > loSq) {
         static Tf limit(0.1f);
@@ -166,8 +159,3 @@ void MissileVolley_fire(Throw *o) {
     ProjectileEmitter_LaunchWithVelocity(D_803c76ec.part_801bbbdc, from, o->source, dir, 1, 0);
     o->count++;
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Unit, AT(Unit, pos, Shared_Character, pos) && AT(Unit, previous, Shared_Character, prev_pos) && AT(Unit, skeleton, Shared_Character, anim.skeleton) &&
-    AT(Unit, bone_matrices, Shared_Character, anim.bone_matrices));

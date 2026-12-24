@@ -2,7 +2,7 @@
  * GC 80285e34 stores untouched f31 as d.w. GC 80285cb0..80285cb8 sets only xyz before 80285cec calls 80281a38.
  * GC 80285b28..80285b40 indexes anim_data directly. GC 80285bd4 and 80285c40 use signed bone indices.
  * GC 80285d44..80285d58 checks only the upper bound. GC 80285d98 divides by k and 80285e60 shifts by the group unguarded.
- * w6_types.h gives Character fields, Skeleton.bone_map and Health.mode (+0x310 + 0x3c), and game_enums.h gives CT_THE_SPARTAN. */
+ * w6_types.h gives Skeleton.bone_map, and game_enums.h gives CT_THE_SPARTAN. */
 //CPP
 #include "match/ctx.h"
 #include "include/game_enums.h"
@@ -41,13 +41,14 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct F8 { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct V3 { f32 x, y, z, q; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
+struct OwnV3 { f32 x, y, z, q; OwnV3() {} OwnV3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 typedef f32 Mtx[3][4];
 struct M64 { Mtx m; f32 pad[4]; };
 struct E;
-struct Q {
+struct Skeleton {
     u8 pad0[4];
     int bone_count;
     int file_count;
@@ -57,42 +58,8 @@ struct Q {
     u8 bone_map[0x23];
 };
 struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[7]; f32 v38; s8 b3c; };
-struct BC { char p[0x60]; f32 k[6][3]; char p2[8]; int w[6]; };
-struct C0;
-struct O {
-    char pad[0x14];
-    V3 pos;
-    char pad2[0xbc - 0x24];
-    BC *progress;
-    C0 *power;
-    int char_type;
-    char pad3[0x188 - 0xc8];
-    Q *skeleton;
-    M64 *bone_matrices;
-    char p190[0x198 - 0x190];
-    f32 anim_time;
-    char pad4[0x1ac - 0x19c];
-    int anim_id;
-    char p1b0[0x232 - 0x1b0];
-    u8 alliance_group;
-    F8 f233;
-    F8 f234;
-    char p235[0x24c - 0x235];
-    F8 f24c;
-    F8 f24d;
-    char p24e[0x310 - 0x24e];
-    struct Health { char pad[0x3c]; int mode; } health;
-    char pad5[0x5f4 - 0x350];
-    int weapon_kind;
-};
-struct T {
-    unsigned short a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, f:4;
-    unsigned short pad;
-    O *o;
-    char p8[8];
-    u8 b10;
-    u8 b11;
-};
+struct PlayerProgress { char p[0x60]; f32 k[6][3]; char p2[8]; int w[6]; };
+struct T { ActivityData base; u8 b10; u8 b11; };
 extern Mtx D_80454bc0;
 extern int D_80351b98[];
 extern u32 D_8038ca98[];
@@ -103,23 +70,23 @@ extern char D_803a871c[], D_8038d9e0[];
 extern "C" {
 void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
 void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
-void SpriteEffectsManager_StartDust_8019740c(void *, V3 *);
-void SpriteEffectsManager_StartImpact_80197bb0(void *, V3 *);
-void FUN_80281a38(void *, V3 *, int, int);
+void SpriteEffectsManager_StartDust_8019740c(void *, OwnV3 *);
+void SpriteEffectsManager_StartImpact_80197bb0(void *, OwnV3 *);
+void FUN_80281a38(void *, OwnV3 *, int, int);
 void fn_801472a8(void *, int);
-void Grid_FindCharactersInRadius(void *, V4 *, O **, u8 *, int, f32);
+void Grid_FindCharactersInRadius(void *, V4 *, Character **, u8 *, int, f32);
 f32 fabsf_ptr(const f32 &);
-void Character_notify_ai_of_hit(O *, O *, int);
-void Character_TakeBlast(f32, f32, f32, O *, V4 *, V3 *, int, O *, int);
-void fn_80020ed4(F8 *, V4 *, V3 *, int);
-void fn_80159b1c(int, V3 *);
-void PowerState_spend_rage(C0 *, int);
+void Character_notify_ai_of_hit(Character *, Character *, int);
+void Character_TakeBlast(f32, f32, f32, Character *, V4 *, OwnV3 *, int, Character *, int);
+void fn_80020ed4(ActivityData *, V4 *, OwnV3 *, int);
+void fn_80159b1c(int, V4 *);
+void PowerState_spend_rage(PowerState *, int);
 void SceneLighting_SetAlpha(void *, u8);
 void SceneLighting_RestoreColour(void *);
 }
-static inline Mtx *getm(O *o, int j) {
+static inline Mtx *getm(Character *o, int j) {
     Mtx *m;
-    Q *q = o->skeleton;
+    Skeleton *q = o->anim.skeleton;
     if (q == 0) {
         m = &D_80454bc0;
     } else {
@@ -127,18 +94,18 @@ static inline Mtx *getm(O *o, int j) {
         u8 idx = sj;
         if (sj < 0x23) idx = q->bone_map[sj];
         if (idx >= q->bone_count) idx = q->bone_map[0];
-        m = &o->bone_matrices[idx].m;
+        m = &((M64 *)o->anim.bone_matrices)[idx].m;
     }
     return m;
 }
-static inline void bone(O *o, f32 *mm) {
-    E *e = o->skeleton->anim_data[o->anim_id];
+static inline void bone(Character *o, f32 *mm) {
+    E *e = o->anim.skeleton->anim_data[o->anim.clip_id];
     int k = e->lo == 1 ? e->b3c : 0x3c;
     if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
     else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
 static inline unsigned ally(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
-static inline u8 held(O *q) {
+static inline u8 held(Character *q) {
     u8 c = 0;
     if (q->health.mode == 2 || q->health.mode == 3) c = 1;
     return c;
@@ -148,24 +115,24 @@ static inline void alpha(u8 v) {
     else SceneLighting_SetAlpha(D_8038d9e0, v);
 }
 extern "C" void fn_80285af4(T *t) {
-    O *o = t->o;
-    Q *bones = o->skeleton;
-    E *e = bones->anim_data[o->anim_id];
-    switch (t->f) {
+    Character *o = t->base.owner;
+    Skeleton *bones = o->anim.skeleton;
+    E *e = bones->anim_data[o->anim.clip_id];
+    switch (t->base.flags.half.f6) {
     case 2:
         break;
     case 0:
-        if (t->o->anim_time >= e->v38) {
-            O *list[50];
+        if (t->base.owner->anim.time >= e->v38) {
+            Character *list[50];
             f32 mm[16];
             V4 pos;
-            V3 v;
+            OwnV3 v;
             f32 w;   /* ORIGINAL READS UNSET VALUE: never written, stored to d.w below (fix for PC port) */
             f32 mk;
             V4 d;
-            V3 imp;
-            V3 a;
-            bone(t->o, mm);
+            OwnV3 imp;
+            OwnV3 a;
+            bone(t->base.owner, mm);
             {
                 int i;
                 char *world;
@@ -192,11 +159,11 @@ extern "C" void fn_80285af4(T *t) {
             t->b10 = 0;
             Grid_FindCharactersInRadius(sda13_m7538, &pos, list, &t->b10, 0x32, 10.0f);
             {
-                O *p = t->o;
+                Character *p = t->base.owner;
                 f32 k = 1.0f;
                 f32 inv, m = 100.0f;
                 if (p->char_type == CT_THE_SPARTAN) {
-                    BC *bc = p->progress;
+                    PlayerProgress *bc = p->progress;
                     int s = p->weapon_kind;
                     if (s >= 6) s = 0;
                     u8 g = bc->w[s];
@@ -214,32 +181,32 @@ extern "C" void fn_80285af4(T *t) {
                 v.y *= inv;
                 v.z *= inv;
             }
-            O *q;
+            Character *q;
             for (int i = 0; i < t->b10; i++) {
                 q = list[i];
-                if (q != t->o && !q->f234.a0 && !q->f233.a3) {
+                if (q != t->base.owner && !q->flags234.b0 && !q->flags233.b3) {
                     d = V4(q->pos.x - pos.x, q->pos.y - pos.y, q->pos.z - pos.z, w);
                     if (!(fabsf_ptr(d.y) > 2.0f)) {
-                        if (!ally(q->alliance_group, t->o->alliance_group) || held(q)) {
+                        if (!ally(q->alliance_group, t->base.owner->alliance_group) || held(q)) {
                             imp.x = 0.0f;
                             imp.y = 6.0f;
                             imp.z = 0.0f;
-                            q->f24c.a1 = 1;
-                            q->f24c.a4 = 1;
-                            q->f24d.a3 = 1;
-                            fn_80020ed4(&q->f24c, &pos, &imp, 0);
+                            q->activity.data.flags.byte.hi.b1 = 1;
+                            q->activity.data.flags.byte.hi.b4 = 1;
+                            q->activity.data.flags.byte.lo.b3 = 1;
+                            fn_80020ed4(&q->activity.data, &pos, &imp, 0);
                         } else {
                             f32 len = My_sqrtf(d.z * d.z + (d.x * d.x + d.y * d.y));
-                            Character_notify_ai_of_hit(q, t->o, 0);
-                            Character_TakeBlast(12.0f, len, mk, q, &pos, &v, 0, t->o, 0);
+                            Character_notify_ai_of_hit(q, t->base.owner, 0);
+                            Character_TakeBlast(12.0f, len, mk, q, &pos, &v, 0, t->base.owner, 0);
                         }
                     }
                 }
             }
             t->b11 = 0x10;
-            fn_80159b1c(0x76, &t->o->pos);
-            t->f = 1;
-            PowerState_spend_rage(t->o->power, 100);
+            fn_80159b1c(0x76, &t->base.owner->pos);
+            t->base.flags.half.f6 = 1;
+            PowerState_spend_rage(t->base.owner->power, 100);
         }
         break;
     case 1:

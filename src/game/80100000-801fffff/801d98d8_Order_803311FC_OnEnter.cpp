@@ -12,7 +12,7 @@ struct Order_803311FC {    /* vtable 0x803311FC */
     char p24[0x34];
     int state;
     int x5c;
-    Entity *target;
+    Character *target;
     void AimAtTarget();    /* 0x801d9564 */
     void OnEnter();           /* table slot */
 };

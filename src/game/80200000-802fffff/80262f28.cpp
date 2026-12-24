@@ -2,8 +2,6 @@
 //CPP
 #include "match/ctx.h"
 
-
-#include "match/ctx.h"
 /* 80262f28: beam / orbit / skeleton ribbon point update (S::x204 picks the shape), then fade-out timer that frees the 0x20 effect handles.
    DOL evidence: xba9c is loaded twice in a row (80263360 lfs f0, 80263370 lfs f19), hence the Phase() accessor next to the direct field;
    dir/d live in the stack frame and are reloaded, hence the V4 pointers.
@@ -60,14 +58,15 @@ struct V4 {
 };
 static inline f32 mag2(V4 *v) { return sq(v->x) + sq(v->y) + sq(v->z); }
 static inline f32 mag(V4 *v) { return My_sqrtf(mag2(v)); }
-typedef struct { float m[4][4]; } M44;
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 typedef struct { char p[0x30]; u8 hi : 1; u8 lo : 7; char p31[0xb]; s8 x3c; } T;
-typedef struct { char p[4]; int x4; char p8[4]; T *arr[0x40]; char p10c[0x624 - 0x10c]; u8 x624[0x24]; } X;
-typedef struct { char p[0x188]; X *x188; M44 *bone_matrices; char p190[0x1ac - 0x190]; int anim_id; char p1b0[0x5f4 - 0x1b0]; int weapon_kind; } E;
+struct Skeleton { char p[4]; int x4; char p8[4]; T *arr[0x40]; char p10c[0x624 - 0x10c]; u8 x624[0x24]; };
 typedef struct { char p[0x54]; int x54; char p58[4]; } P5c;
 typedef struct {
     V4 pt[0x20];
-    E *x200;
+    Character *x200;
     int x204;
     u8 x208;
     char p209[3];
@@ -107,7 +106,7 @@ int Rng_range(R *, int, int);
 double cos(double);
 double sin(double);
 }
-static inline M44 *getm(X *x, E *e, int v) {
+static inline M44 *getm(Skeleton *x, Character *e, int v) {
     u8 idx;
     s8 c;
     if (x == 0) return &D_8044985c;
@@ -115,7 +114,7 @@ static inline M44 *getm(X *x, E *e, int v) {
     idx = c;
     if (c < 0x23) idx = x->x624[c];
     if (idx >= x->x4) idx = x->x624[0];
-    return &e->bone_matrices[idx];
+    return &e->anim.bone_matrices[idx];
 }
 static inline V3 operator*(const M44 &m, const V3 &v) {
     return V3(v.x * m.m[0][0] + v.y * m.m[0][1] + v.z * m.m[0][2] + m.m[0][3],
@@ -134,8 +133,8 @@ extern "C" bool fn_80262f28(S *s, int unused, f32 dt) {
     if (s->x208 == 0) {
         switch (s->x204) {
         case 2: {
-            E *e = s->x200;
-            X *x = e->x188;
+            Character *e = s->x200;
+            Skeleton *x = e->anim.skeleton;
             M44 m;
             V4 dir, d;
             V4 *pd = &dir;
@@ -145,7 +144,7 @@ extern "C" bool fn_80262f28(S *s, int unused, f32 dt) {
             f32 len;
             V4 o;
             f32 step, old, k, dx, dy, dz;
-            T *t = x->arr[e->anim_id];
+            T *t = x->arr[e->anim.clip_id];
             if (t->lo == 1) v = t->x3c;
             else v = 0x3c;
             if (v == 0x3c) {
@@ -214,7 +213,7 @@ extern "C" bool fn_80262f28(S *s, int unused, f32 dt) {
                 if (ang > 3.1415927f) ang -= 6.2831855f;
                 p.y = D_8044989c[1] * (f32)cos(ang);
                 p.z = 0.0f;
-                s->pt[u] = s->x200->bone_matrices[12] * rotY(p, ang);
+                s->pt[u] = s->x200->anim.bone_matrices[12] * rotY(p, ang);
                 s->pt[u].w = p.w;   /* ORIGINAL READS UNSET VALUE: w never set (fix for PC port) */
             }
             break;
@@ -226,8 +225,8 @@ extern "C" bool fn_80262f28(S *s, int unused, f32 dt) {
                 l = D_8033e234[j];
                 int n;
                 for (n = 0; l[n + 1].bone != -1; n++) {
-                    M44 *ma = &s->x200->bone_matrices[l[n].bone];
-                    M44 *mb = &s->x200->bone_matrices[l[n + 1].bone];
+                    M44 *ma = &s->x200->anim.bone_matrices[l[n].bone];
+                    M44 *mb = &s->x200->anim.bone_matrices[l[n + 1].bone];
                     V3 pa = *ma * l[n].p;
                     V3 pb = *mb * l[n + 1].p;
                     V4 d;

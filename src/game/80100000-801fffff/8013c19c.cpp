@@ -15,18 +15,15 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct V3 { f32 x, y, z; } V3;
+struct V3 { float x, y, z; V3() {} V3(float a, float b, float c) { x = a; y = b; z = c; } };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
 typedef struct { char p0[0x118]; f32 frame_time; } B;
-typedef struct {
-    char p0[0x14]; f32 pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; f32 yaw; char p54[0x233 - 0x54]; F8 flags233;
-    char p234[0x24c - 0x234]; F8 flags24c; F8 flags24d; char p24e[0x350 - 0x24e]; u8 retaliate_level;
-} A;
 typedef struct { char p0[0x7c]; f32 goal_dist_sq; } D;
 typedef struct { char p0[0x2a]; u16 attack1_flags; char p2c[0x48 - 0x2c]; f32 attack1_range; char p4c[0x70 - 0x4c]; f32 attack1_impact_time; } X;
-typedef struct { char p0[0x24]; void *owner; char p28[0x3c - 0x28]; F8 order_flags; char p3d[0x54 - 0x3d]; char target_pos[0x74 - 0x54]; F8 flags74; char p75[0xac - 0x75]; int attack; f32 attack_impact_time; f32 attack_range_sq; char pb8[0xc8 - 0xb8]; u8 aim_mode; } C;
+typedef struct { char p0[0x24]; void *owner; char p28[0x3c - 0x28]; Bits8 order_flags; char p3d[0x54 - 0x3d]; char target_pos[0x74 - 0x54]; Bits8 flags74; char p75[0xac - 0x75]; int attack; f32 attack_impact_time; f32 attack_range_sq; char pb8[0xc8 - 0xb8]; u8 aim_mode; } C;
 typedef struct T {
-    char p0[0x28]; B *manager; A *host; C *navigator; D *steering; char p38[4]; A *target; char p40[0x74 - 0x40];
+    char p0[0x28]; B *manager; Character *host; C *navigator; D *steering; char p38[4]; Character *target; char p40[0x74 - 0x40];
     f32 move_timer; char p78[0x84 - 0x78]; f32 attack_timer; f32 turn_rate; f32 heading; f32 wanted_heading;
 } T;
 extern int sda_m6630;
@@ -36,7 +33,6 @@ static inline f32 frand(f32 a) { f32 r = Rng_float(&sda_m6630); return r * a; }
 static inline f32 frange(f32 lo, f32 w) { return lo + Rng_float(&sda_m6630) * w; }
 extern "C" X *AttackTable_get(void *);
 extern "C" void fn_8012a564(C *, u32, bool);
-struct D3 { float x, y, z; D3(float a, float b, float c) { x = a; y = b; z = c; } };
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -55,10 +51,10 @@ static inline void tick(T *t) {
     t->move_timer -= t->manager->frame_time;
     if (t->target) fn_801374a0(t);
 }
-static inline f32 angTo(A *to, A *from) { return (f32)atan2(to->pos_x - from->pos_x, to->pos_z - from->pos_z); }
+static inline f32 angTo(Character *to, Character *from) { return (f32)atan2(to->pos.x - from->pos.x, to->pos.z - from->pos.z); }
 extern "C" void fn_8013c19c(T *t) {
-    A *a = t->host;
-    if (a->flags233.a4) {
+    Character *a = t->host;
+    if (a->flags233.b4) {
         f32 ang, an, sn, w;
         if (t->wanted_heading > 3.1415927f || t->heading > 3.1415927f) {
             t->heading = a->yaw;
@@ -95,10 +91,10 @@ extern "C" void fn_8013c19c(T *t) {
             void *dst = cc->target_pos;
             f32 fz = z * -c + x * sn;
             f32 fx = z * sn + x * c;
-            A *p = t->host;
+            Character *p = t->host;
             V3 v;
             {
-                D3 w(p->pos_x + fx, p->pos_y + y, p->pos_z + fz);
+                V3 w(p->pos.x + fx, p->pos.y + y, p->pos.z + fz);
                 v.x = w.x;
                 v.y = w.y;
                 v.z = w.z;
@@ -108,34 +104,28 @@ extern "C" void fn_8013c19c(T *t) {
     } else {
         tick(t);
     }
-    if (!t->navigator->order_flags.a0) {
+    if (!t->navigator->order_flags.b0) {
         t->attack_timer -= t->manager->frame_time;
         if (t->attack_timer <= 0.0f) {
             f32 low, spread;
-            low = spread = 0.1f * (f32)t->host->retaliate_level;
+            low = spread = 0.1f * (f32)t->host->health.retaliate_level;
             t->attack_timer = 0.5f * low + frand(0.5f * spread);
             if (t->steering->goal_dist_sq < 400.0f && fn_8013c778(t)) {
-                A *q = t->host;
+                Character *q = t->host;
                 C *c;
                 X *x;
-                q->flags24c.a1 = 1;
-                q->flags24c.a4 = 1;
-                q->flags24d.a3 = 1;
+                q->activity.data.flags.half.f1 = 1;
+                q->activity.data.flags.half.f4 = 1;
+                q->activity.data.flags.half.f11 = 1;
                 c = t->navigator;
                 c->attack = 0x31;
                 x = AttackTable_get(c->owner);
                 setr(c, x->attack1_range, x->attack1_impact_time);
-                c->order_flags.a3 = 1;
+                c->order_flags.b3 = 1;
                 c->aim_mode = 1;
-                c->flags74.a7 = (x->attack1_flags >> 5) & 1;
-                fn_8012a564(t->navigator, 0xd, !t->host->flags233.a4);
+                c->flags74.b7 = (x->attack1_flags >> 5) & 1;
+                fn_8012a564(t->navigator, 0xd, !t->host->flags233.b4);
             }
         }
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(A, AT(A, pos_x, Shared_Character, pos.x) && AT(A, pos_y, Shared_Character, pos.y) && AT(A, pos_z, Shared_Character, pos.z) &&
-    AT(A, yaw, Shared_Character, yaw) && AT(A, flags233, Shared_Character, flags233) && AT(A, flags24c, Shared_Character, activity) &&
-    AT(A, flags24d, Shared_Character, activity.data.flags.byte.lo) && AT(A, retaliate_level, Shared_Character, health.retaliate_level));

@@ -28,75 +28,13 @@
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
+#include "include/shared/character.h"
 #undef MSL_INLINE
 
 namespace {
-struct Bits {
-    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
-};
 
 struct Hit;
 
-struct Msg {
-    Hit *from;
-    u8 kind;
-    char p5[3];
-    u8 isfree;
-    u8 flag;
-    u8 pa[2];
-    int type;
-    int listeners;
-};
-
-struct MsgRing {
-    Msg slot[10];
-    u32 pending;
-    u8 pad[9];
-    u8 live;
-    s8 write;
-};
-
-struct Body;
-
-struct Brain {
-    u8 on;
-    char p1[7];
-    MsgRing ring;
-    char pe0[0xfc - 0xe0];
-    Body *body;
-    char p100[4];
-    void *x104;
-    void *x108;
-};
-
-struct React {
-    Bits b0;
-    Bits b1;
-    char p2[6];
-    int state;
-    char p0c[0x84 - 0x0c];
-};
-
-struct Body {
-    char p0[0xc4];
-    int kind;
-    char pc8[0x234 - 0xc8];
-    Bits f234;
-    char p235[0x23a - 0x235];
-    Bits f23a;
-    char p23b[0x24c - 0x23b];
-    React react;
-    char p2d0[0x30c - 0x2d0];
-    Bits f30c;
-    char p30d[0x34c - 0x30d];
-    int mode34c;
-    char p350[0x548 - 0x350];
-    Brain *brain;
-    char p54c[0x5d0 - 0x54c];
-    Bits f5d0;
-};
-
-struct V4 { f32 x, y, z, w; };
 
 struct Hit {
     char p0[0x20];
@@ -106,7 +44,7 @@ struct Hit {
     char p3c[0x44 - 0x3c];
     f32 x44;
     char p48[4];
-    Bits opts;
+    Bits8 opts;
 };
 
 } // namespace
@@ -118,10 +56,10 @@ extern u8 sda_m7068[2];
 f32 Rng_float(int *seed);
 void fn_80134e9c(void *, Hit *, f32);
 void fn_80127128(void *);
-void fn_80020ed4(React *, const V4 &, f32 *, int);
-void fn_80020bdc(React *, const V4 &, int);
-void Character_KillToStone(Body *, Hit *, f32, f32);
-void Activities_StartRunScared(React *, const V4 &, f32, f32);
+void fn_80020ed4(ActivitySlot *, const V4 &, f32 *, int);
+void fn_80020bdc(ActivitySlot *, const V4 &, int);
+void Character_KillToStone(Character *, Hit *, f32, f32);
+void Activities_StartRunScared(ActivitySlot *, const V4 &, f32, f32);
 void Debug_Printf(const char *, ...);
 s32 fn_8007bb7c(void);
 }
@@ -143,9 +81,9 @@ static const char *earlierText[1] = {
 static inline void release(MsgRing *ring, int kind) {
     int n;
     for (n = 0; n < 10; n++) {
-        Msg *e = &ring->slot[n];
-        if (!e->isfree && e->type == kind) {
-            e->isfree = 1;
+        MsgSlot *e = &ring->slot[n];
+        if (!e->is_free && e->type == kind) {
+            e->is_free = 1;
             e->type = 1;
             e->flag = 0;
             ring->live -= 1;
@@ -154,26 +92,26 @@ static inline void release(MsgRing *ring, int kind) {
     }
 }
 
-static inline void tell(Hit *h, Body *b) {
+static inline void tell(Hit *h, Character *b) {
     f32 now = D_80360434[0];
     f32 rnd = Rng_float(&sda_m6630);
-    Brain *br = b->brain;
+    CombatManager *br = b->combat_mgr;
     f32 delay = 0.2f * rnd + (h->x38 - now);
-    if (!br->on)
+    if (!br->active)
         return;
-    if (br->body->kind == 0x10) {
+    if (br->owner->char_type == 0x10) {
         s8 at;
-        Msg *m;
+        MsgSlot *m;
         s8 first;
         MsgRing *ring = &br->ring;
-        if (ring->pending & 0x1000000) release(ring, 0x1000000);
-        ring->pending |= 0x1000000;
+        if (ring->posted_types & 0x1000000) release(ring, 0x1000000);
+        ring->posted_types |= 0x1000000;
         at = ring->write;
         first = at;
         do {
             m = &ring->slot[at];
-            if (m->isfree) {
-                m->isfree = 0;
+            if (m->is_free) {
+                m->is_free = 0;
                 m->flag = 0;
                 m->listeners = 0;
                 m->type = 0x1000000;
@@ -188,61 +126,61 @@ static inline void tell(Hit *h, Body *b) {
         fn_8007bb7c();
         m = 0; /* ring full: the original stores through the null slot below (see header) */
     post:
-        m->from = h;
-        m->kind = 0;
+        m->arg.sender = (struct Character *)(h);
+        m->arg2.on = 0;
         m->flag = 1;
     } else {
         u8 busy = 0;
         if (sda_m7068[1] || sda_m7068[0]) busy = 1;
         if (!busy) {
-            fn_80134e9c(br->x108, h, delay);
-            fn_80127128(br->x104);
+            fn_80134e9c(((void *)br->steering), h, delay);
+            fn_80127128(((void *)br->navigator));
         }
     }
 }
 
-static inline void flinch(Hit *h, Body *b) {
+static inline void flinch(Hit *h, Character *b) {
     f32 now;
-    b->react.b0.m40 = 1;
-    b->react.b0.m08 = 1;
-    b->react.b1.m10 = 1;
+    b->activity.data.flags.half.f1 = 1;
+    b->activity.data.flags.half.f4 = 1;
+    b->activity.data.flags.half.f11 = 1;
     now = D_80360434[0];
-    Activities_StartRunScared(&b->react, h->v20, h->x44 * h->x44, 0.2f * Rng_float(&sda_m6630) + (h->x38 - now));
+    Activities_StartRunScared(&b->activity, h->v20, h->x44 * h->x44, 0.2f * Rng_float(&sda_m6630) + (h->x38 - now));
 }
 
-static inline u8 mode8_or_bit10(Body *b) {
+static inline u8 mode8_or_bit10(Character *b) {
     u8 r = 0;
-    if (b->f5d0.m10 || b->mode34c == 8) r = 1;
+    if (b->flags5d0.b3 || b->health.mode == 8) r = 1;
     return r;
 }
 
-static inline u8 mode2_or_3_or_bit10(Body *b) {
+static inline u8 mode2_or_3_or_bit10(Character *b) {
     u8 r = 0;
-    if (b->f5d0.m10 || b->mode34c == 2 || b->mode34c == 3) r = 1;
+    if (b->flags5d0.b3 || b->health.mode == 2 || b->health.mode == 3) r = 1;
     return r;
 }
 
-extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Body *b, int mode, f32 range, f32 dist2) {
-    if (b->kind == 0x10) {
-        if (b->brain && mode != 1 && h->opts.m08) tell(h, b);
+extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Character *b, int mode, f32 range, f32 dist2) {
+    if (b->char_type == 0x10) {
+        if (b->combat_mgr && mode != 1 && h->opts.b4) tell(h, b);
         return;
     }
     if (mode == 2) {
-        if (b->kind != 0 && !b->f23a.m40 && dist2 < range * range) {
+        if (b->char_type != 0 && !b->flags23a.b1 && dist2 < range * range) {
             f32 shake[4];
-            React *rx;
+            ActivitySlot *rx;
             f32 d = sqrtf(dist2);
             f32 t;
             shake[0] = 0.0f;
             t = (range - d) / range;
-            rx = &b->react;
+            rx = &b->activity;
             shake[1] = 10.0f * t + 5.0f;
             shake[2] = 12.0f * t + 5.0f;
-            rx->b0.m40 = 1;
-            rx->b0.m08 = 1;
-            b->react.b1.m10 = 1;
-            if (t > 0.75f || b->f234.m80)
-                fn_80020ed4(&b->react, h->v20, shake, 1);
+            rx->data.flags.half.f1 = 1;
+            rx->data.flags.half.f4 = 1;
+            b->activity.data.flags.half.f11 = 1;
+            if (t > 0.75f || b->flags234.b0)
+                fn_80020ed4(&b->activity, h->v20, shake, 1);
             else
                 fn_80020bdc(rx, h->v20, 2);
         }
@@ -252,15 +190,15 @@ extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Body *b, int mode, f32 range, f
         if (dist2 < range * range) Character_KillToStone(b, h, dist2, h->x44);
         return;
     }
-    if (!b->brain) return;
+    if (!b->combat_mgr) return;
     if (mode8_or_bit10(b) || mode2_or_3_or_bit10(b)) {
-        if (b->react.state != 0x16) {
-            if (!b->f30c.m80 && !b->f234.m80) flinch(h, b);
+        if (b->activity.data.id != 0x16) {
+            if (!b->state30c.b0 && !b->flags234.b0) flinch(h, b);
             return;
         }
     }
-    if (mode == 0 && h->opts.m40 && dist2 < range * range && b->react.state != 0x16 && !b->f30c.m80 &&
-        !b->f30c.m40) {
+    if (mode == 0 && h->opts.b1 && dist2 < range * range && b->activity.data.id != 0x16 && !b->state30c.b0 &&
+        !b->state30c.b1) {
         f32 r = Rng_float(&sda_m6630);
         if (r < 0.3f)
             flinch(h, b);
@@ -268,17 +206,3 @@ extern "C" void Ent_MEDUSA_BLAST_HitBody(Hit *h, Body *b, int mode, f32 range, f
             tell(h, b);
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Msg, AT(Msg, from, Shared_MsgSlot, arg.sender) && AT(Msg, kind, Shared_MsgSlot, arg2.kind) && AT(Msg, isfree, Shared_MsgSlot, is_free) &&
-    AT(Msg, flag, Shared_MsgSlot, flag) && AT(Msg, type, Shared_MsgSlot, type) && AT(Msg, listeners, Shared_MsgSlot, listeners) &&
-    sizeof(Msg) == sizeof(Shared_MsgSlot));
-SAME_LAYOUT(MsgRing, AT(MsgRing, slot, Shared_MsgRing, slot) && AT(MsgRing, pending, Shared_MsgRing, posted_types) && AT(MsgRing, live, Shared_MsgRing, live) &&
-    AT(MsgRing, write, Shared_MsgRing, write) && sizeof(MsgRing) == sizeof(Shared_MsgRing));
-SAME_LAYOUT(Brain, AT(Brain, on, Shared_CombatManager, active) && AT(Brain, ring, Shared_CombatManager, ring) && AT(Brain, body, Shared_CombatManager, owner) &&
-    AT(Brain, x104, Shared_CombatManager, navigator) && AT(Brain, x108, Shared_CombatManager, steering));
-SAME_LAYOUT(React, AT(React, b1, Shared_ActivitySlot, data.flags.byte.lo) && AT(React, state, Shared_ActivitySlot, data.id) && sizeof(React) == sizeof(Shared_ActivitySlot));
-SAME_LAYOUT(Body, AT(Body, kind, Shared_Character, char_type) && AT(Body, f234, Shared_Character, flags234) && AT(Body, f23a, Shared_Character, flags23a) &&
-    AT(Body, react, Shared_Character, activity) && AT(Body, f30c, Shared_Character, state30c) && AT(Body, mode34c, Shared_Character, health.mode) &&
-    AT(Body, brain, Shared_Character, combat_mgr) && AT(Body, f5d0, Shared_Character, flags5d0));
