@@ -5,7 +5,7 @@
 
 typedef struct Item {
     u8 p0[0x24];
-    s32 handle;
+    int handle;
 } Item;
 typedef struct Pool {
     int cap;
@@ -14,8 +14,8 @@ typedef struct Pool {
     Item **arr;
 } Pool;
 extern void *sda13_m6a54;
-u8 SpriteEffectsManager_IsValidHandle(void *a, s32 b);
-void SpriteEffectsManager_StopEffect(void *a, void **b, s32 c);
+u8 SpriteEffectsManager_IsValidHandle(void *a, int b);
+void SpriteEffectsManager_StopEffect(void *a, int *b, int c);
 
 void PriestessSteams_Reset(Pool *s) {
     Item *o;
