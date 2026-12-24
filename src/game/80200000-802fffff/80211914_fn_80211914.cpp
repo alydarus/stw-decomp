@@ -68,7 +68,7 @@ struct O {
     }
 };
 
-extern "C" u8 fn_80211914(O *o, f32 dt) {
+extern "C" u8 fn_80211914(O *o, int unused, f32 dt) {
     if ((o->x14 -= dt) <= 0.0f) return 0;
     f32 t = o->x14 / 0.33f;
     o->x1c = o->x18 * (1.0f - t);

@@ -13,7 +13,7 @@ struct Y4c {
     f32 v68;
 };
 
-void fn_80257df8(struct Y4c *p)
+void fn_80257df8(struct Y4c *p, void *unused, const void *unused2)
 {
     if (p->a4 == 0)
         return;

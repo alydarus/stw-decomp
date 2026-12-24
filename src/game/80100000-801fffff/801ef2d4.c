@@ -27,7 +27,7 @@ typedef struct { char p[0x100]; E *first; } L;
 extern char *sda_m7538;
 extern u32 D_8038ca98[];
 extern void fn_80071c04(char *, V3 *, float, L **, int, u8 *);
-extern u8 fn_8005f108(char *, V3 *, V4 *, char *, int, int, float);
+extern u8 fn_8005f108(char *, V3 *, V4 *, float, char *, int, int);
 static inline u8 sees(E *me, E *q) {
     if (!((1 << me->alliance_group) & D_8038ca98[(u8)(signed char)q->alliance_group])) return 0;
     if (q->f23b.b4) return 0;
@@ -57,7 +57,7 @@ E *fn_801ef2d4(void *self, V3 *pos, E *me) {
             if (sees(me, q)) {
                 sub4(&d, q->pos.x - pos->x, q->pos.y - pos->y, q->pos.z - pos->z, w);
                 dist = d.x * d.x + d.y * d.y + d.z * d.z;
-                if (dist < best && !fn_8005f108(sda_m7538, pos, &d, hit, 1, 0, 0.0f)) {
+                if (dist < best && !fn_8005f108(sda_m7538, pos, &d, 0.0f, hit, 1, 0)) {
                     found = q;
                     best = dist;
                 }

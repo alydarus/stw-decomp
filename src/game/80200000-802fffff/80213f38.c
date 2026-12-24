@@ -11,7 +11,7 @@ static inline int rndi(float f) {
     if (f >= 0.0f) return 0.5f + f;
     return f - 0.5f;
 }
-void fn_80213f38(O *o, float d) {
+void fn_80213f38(O *o, int unused, float d) {
     float a, s, c;
     M44 *m;
     int i;

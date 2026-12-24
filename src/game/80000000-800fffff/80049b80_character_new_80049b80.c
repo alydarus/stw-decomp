@@ -28,7 +28,7 @@ static const char *const pre_802ebbf0[] = {
 extern char D_80315FC8[];
 void *fn_80268b30(int, char *, const char *, int, int);
 struct Array { void *data; int n; };
-void fn_80049b80(struct Array *a, int n)
+void fn_80049b80(struct Array *a, int n, const char *name)    /* name: every caller passes one in r5, or 0; not read here */
 {
     a->data = fn_80268b30(n << 2, D_80315FC8, "GC_HW2_Release_Prefix.h", 56, 4);
     a->n = n;

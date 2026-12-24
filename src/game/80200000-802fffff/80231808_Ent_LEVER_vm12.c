@@ -7,10 +7,10 @@ typedef struct S80231808 {
 extern char D_8035A138[];
 M2C_UNK Lighting_turn_off_light(M2C_UNK, u16);
 M2C_UNK Lighting_turn_on_light(M2C_UNK, u16);
-u8 fn_80066434();
+u8 fn_80066434(S80231808 *);
 
 void fn_80231808(S80231808 *arg0) {
-    if (fn_80066434() != 0) {
+    if (fn_80066434(arg0) != 0) {
         Lighting_turn_on_light(((s32)D_8035A138), arg0->light);
         return;
     }

@@ -28,7 +28,7 @@ static inline void hit(O *o, int a, int b, u32 c, int d, int e, int f) {
     fn_800bf40c(sda_m7504, a, b, f, c, d, e, 1);
     o->total += b;
 }
-void Score_fatality(O *o) {
+void Score_fatality(O *o, int experience, int max_health) {    /* the callers load r4 and r5 from the stats of the victim (8004b98c, 8004bec4, 80050614); not read here */
     o->fatalities++;
     if (o->fatalities < 10) o->fatality_score += Score_scale(o, 50);
     else if (o->fatalities < 20) o->fatality_score += Score_scale(o, 100);

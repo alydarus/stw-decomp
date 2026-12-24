@@ -1,7 +1,7 @@
 /* FUN_80134860 @ 80134860  EXACT GC/2.7 -O4,s (passthru ['bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "match/steering_helper.h"
-void fn_80134860(SteeringHelper *s) {
+void fn_80134860(SteeringHelper *s, void *unused) {
     AIChar *owner;
 
     if (s->manager->active != 0) {

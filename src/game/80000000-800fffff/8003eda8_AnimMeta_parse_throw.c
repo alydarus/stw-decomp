@@ -1611,7 +1611,7 @@ static inline void pain(O *o, char *s) {
     }
     o->pain_count = i;
 }
-void AnimMeta_parse_throw(O *o, char *s) {
+void AnimMeta_parse_throw(O *o, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int v;
     o->f30.a0 = 1;
     o->f30.n = 4;

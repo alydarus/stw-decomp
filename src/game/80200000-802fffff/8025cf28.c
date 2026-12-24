@@ -11,7 +11,7 @@ extern G *sda_m62a8;
 extern void *sda_m7538;
 extern void *sda_m6a54;
 extern void fn_80224024(void *, void *, float);
-extern void fn_800714f0(void *, void *, int, V3 *, int, int, int, float);
+extern void fn_800714f0(void *, void *, float, int, V3 *, int, int, int);
 extern int fn_802638ac(void *, int, float, int);
 extern u8 neg_minus_one(void *, int);
 extern void fn_80193f64(void *, int, int, float);
@@ -40,7 +40,7 @@ void fn_8025cf28(O *o) {
     V3 v;
     int k = sda_m62a8->xc8;
     set3(&v, 0.0f, 4.0f, 2.0f);
-    fn_800714f0(sda_m7538, o->x20, 0x64, &v, 1, k, 1, 10.0f);
+    fn_800714f0(sda_m7538, o->x20, 10.0f, 0x64, &v, 1, k, 1);
     }
     o->x3c = 1;
     g = sda_m62a8;

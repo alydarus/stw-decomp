@@ -21,7 +21,7 @@ typedef struct Obj {
     P4 *x38;
     u32 x3c;
 } Obj;
-void fn_800b71bc(P4 *);
+int fn_800b71bc(P4 *);
 typedef struct H { P4 pos; P4 *plane; float t; u16 x18; short x1a; u32 x1c; } H;
 
 static inline u8 boxhit(const Obj *o, const V3 *p, const V3 *d, float t) {

@@ -23,7 +23,7 @@ extern "C" Character *sda13_m7708;    /* the player's character */
 extern "C" void *fn_802049ac(void *, int);
 extern "C" void fn_801806ac(FxHandle *, void *);
 extern "C" void fn_80180b20(FxHandle *, const Vec4 *);
-extern "C" void fn_800404ac();
+extern "C" void fn_800404ac(void *);
 struct Character {
     char p0[0x14];
     Vec4 pos;
@@ -64,6 +64,6 @@ void Act6a_AnimImpactEffect::Update() {
                 fn_80180b20(&fx, &owner->pos);
             }
         }
-        if (owner->char_type == 0) fn_800404ac();
+        if (owner->char_type == 0) fn_800404ac(owner);
     }
 }

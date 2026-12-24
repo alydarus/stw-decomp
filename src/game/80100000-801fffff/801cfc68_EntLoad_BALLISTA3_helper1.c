@@ -17,7 +17,7 @@ typedef struct Trigger {
     char p3c[0x44 - 0x3c];
     TriggerRecord record;
 } Trigger;
-void fn_801cfc68(Trigger *trigger, const TriggerRecord *record) {
+void fn_801cfc68(Trigger *trigger, const TriggerRecord *record, int unused) {
     trigger->record.x0 = record->x0;
     trigger->record.triggerDelay = record->triggerDelay;
     trigger->record.removeDelay = record->removeDelay;

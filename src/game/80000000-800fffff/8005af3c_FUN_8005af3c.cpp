@@ -18,11 +18,11 @@ extern Heap D_8034df78;
 extern IndexArray sda_m6f78;
 extern "C" void fn_8003c450(Heap *, int);
 extern "C" void fn_8004029c(Character *);
-extern "C" void fn_80049c1c(ActiveCharacters *, int, int);
+extern "C" void fn_80049c1c(ActiveCharacters *, int, const char *);
 extern "C" void fn_8005b1c8(ActiveCharacters *);
-extern "C" void fn_8005dc74(IndexArray *, int, int);
-extern "C" void fn_8005dd10(IndexArray *, int, int);
-extern "C" void fn_8005ddac(CharacterArray *, int, int);
+extern "C" void fn_8005dc74(IndexArray *, int, const char *);
+extern "C" void fn_8005dd10(IndexArray *, int, const char *);
+extern "C" void fn_8005ddac(CharacterArray *, int, const char *);
 extern "C" void fn_8005af3c(ActiveCharacters *o, int first_free, u32 total) {
     o->size = total;
     o->reserved = first_free;

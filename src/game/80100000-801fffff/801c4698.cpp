@@ -56,7 +56,7 @@ extern double cos(double);
 extern double sin(double);
 extern f32 fabsf_ptr(f32 *);
 extern f32 sda2_m4e30, sda2_m4e28, sda2_m4e00, sda2_m4dfc;
-extern void fn_801b8c98(void *, V4 *, O *, Obj *, int, f32, int);
+extern void fn_801b8c98(void *, V4 *, O *, Obj *, int, int, f32);
 extern void fn_801b8d20(void *, V4 *, O *, VO *, int, f32);
 extern void fn_801b8dbc(void *, V4 *, O *, V4 *, int);
 }
@@ -113,7 +113,7 @@ extern "C" void fn_801c4698(S *s)
         g = s->target->tgt();
         if (g) {
             if (++cnt == 5) cnt = 0;
-            fn_801b8c98(D_803c76ec + 0x9c8, &ps, s->owner, g, D_80301e80[cnt], 0.0f, 0);
+            fn_801b8c98(D_803c76ec + 0x9c8, &ps, s->owner, g, D_80301e80[cnt], 0, 0.0f);
         } else if (s->target) {
             f32 z = sda2_m4e30;
             fn_801b8d20(D_803c76ec + 0x9c8, &ps, s->owner, s->target, bflag(s->owner, z), z);

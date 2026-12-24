@@ -124,7 +124,7 @@ extern float Rng_float(int *);
 extern int fn_802060c0(int *);
 extern double cos(double);
 extern double sin(double);
-extern u8 fn_8005f108(float r, void *g, V4 *p, V4 *d, Hit *h, void *k, int *out);
+extern u8 fn_8005f108(void *g, V4 *p, V4 *d, float r, Hit *h, void *k, int *out);
 extern int fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
 void fn_80201de8(O *o, A *a)
 {
@@ -189,7 +189,7 @@ void fn_80201de8(O *o, A *a)
       d.w = w;
     }
   }
-  if (fn_8005f108(sda2_m43ac, sda_m7538, (V4 *) (&a->x28), &d, &hit, (void *) 1, 0))
+  if (fn_8005f108(sda_m7538, (V4 *) (&a->x28), &d, sda2_m43ac, &hit, (void *) 1, 0))
   {
     a->x38 = hit.x0;
     a->x3c = hit.x4;

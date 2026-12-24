@@ -175,7 +175,7 @@ static inline void hitB(O *a, V4 *v, int n) {
     int i = idx2(a);
     if (fn_801ab124(sda_m69c0, &a->pos_x)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
 }
-void fn_80050680(O *a, O *b, u8 flag)
+void fn_80050680(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five callers load f1; not read here */
 {
     V4 v2;
     V4 vel;

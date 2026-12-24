@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 struct E { float x, y, z, w; E(); };
 /* the base order: constructor 0x8002ea68, vtable 0x803145BC. f_<address> is the function that table holds in the slot;
-   v29 (+7c) is the destructor and v35 (+94) is replaced by D1 */
+   v29 (+7c) is the destructor and v35 (+94) is replaced by D1_80323d34 */
 struct Order_803145bc {
     Order_803145bc(int, int);
     virtual void f_800666a4(); virtual void f_8002e550(); virtual void f_8002e554(); virtual void f_8002e558(); virtual void f_8002eb34();
@@ -20,6 +20,6 @@ struct Order_803145bc {
     char p4[0x88];
 };
 /* vtable 0x80323D34 */
-struct D1 : Order_803145bc { E arr[40]; float f[40]; u8 b[40]; D1() : Order_803145bc(0x3b, 0) { signed char i; for (i = 0; i < 40; i++) { arr[i].x = 0.0f; arr[i].y = 0.0f; arr[i].z = 0.0f; b[i] = 0; f[i] = 1.0f; } v35(); } virtual void v29(); /* 0x80156068 */ virtual void v35(); /* 0x8014c780 */ };
-struct D2_80323a9c : D1 { D2_80323a9c(); virtual void v29(); /* 0x801560fc */ };    /* its table has the v35 of D1 too */
+struct D1_80323d34 : Order_803145bc { E arr[40]; float f[40]; u8 b[40]; D1_80323d34() : Order_803145bc(0x3b, 0) { signed char i; for (i = 0; i < 40; i++) { arr[i].x = 0.0f; arr[i].y = 0.0f; arr[i].z = 0.0f; b[i] = 0; f[i] = 1.0f; } v35(); } virtual void v29(); /* 0x80156068 */ virtual void v35(); /* 0x8014c780 */ };
+struct D2_80323a9c : D1_80323d34 { D2_80323a9c(); virtual void v29(); /* 0x801560fc */ };    /* its table has the v35 of D1_80323d34 too */
 D2_80323a9c::D2_80323a9c() {}

@@ -32,7 +32,7 @@ extern "C" void fn_800bf40c(ScoreDisplay *, int, int, int, int, int, int, int);
 extern "C" void Hide__5ScoreFv(ScoreDisplay *);
 extern "C" void fn_800c0044(DigitSprites *);
 extern "C" void fn_800bfcec(DigitSprites *, u32, SpriteColour *, V4 *, int, int, f32);
-extern "C" u32 fn_800bffb4(f32, int);
+extern "C" u32 fn_800bffb4(int, f32);
 extern "C" void fn_80159cc4(int);
 extern "C" u32 __cvt_fp2unsigned(f32);
 static inline void Set3(V4 *p, f32 x, f32 y, f32 z) { p->x = x; p->y = y; p->z = z; }
@@ -216,11 +216,11 @@ extern "C" void fn_800be3e4(ScoreDisplay *score) {
     }
     if (score->count_state && score->label && score->label_text == -1) {
         if (score->count < 10) {
-            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(33.0f, 8)), 8.0f + (f32)score->y, 0.0f);
+            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(8, 33.0f)), 8.0f + (f32)score->y, 0.0f);
         } else if (score->count < 100) {
-            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(33.0f, 0x58)), 8.0f + (f32)score->y, 0.0f);
+            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(0x58, 33.0f)), 8.0f + (f32)score->y, 0.0f);
         } else {
-            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(33.0f, 0x378)), 8.0f + (f32)score->y, 0.0f);
+            Set3(&pos, 2.0f + (f32)(score->x + fn_800bffb4(0x378, 33.0f)), 8.0f + (f32)score->y, 0.0f);
         }
         {
             SpriteColour colour = { 0x80, 0x80, 0x80, 0 };

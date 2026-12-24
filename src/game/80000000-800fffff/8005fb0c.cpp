@@ -32,7 +32,7 @@ struct Cell { char p[0x110]; };
 extern "C" {
 u8 fn_80078e34(Walk *w, u32 *ix, u32 *iz);
 u8 fn_80078ef0(Walk *w, u32 *ix, u32 *iz);
-u8 fn_80088704(float r, Cell *c, const V3 *p, const V3 *d, Hit *hit, u8 k);
+u8 fn_80088704(Cell *c, const V3 *p, const V3 *d, Hit *hit, u8 k, float r);
 }
 static inline void Clamp(float &v) {
     if (v < 0.0f) v = 0.0f;
@@ -56,14 +56,14 @@ struct Grid {
     Cell cells[40][40];
     u8 Search(float r, const V3 *p, const V3 *d, Hit *hit, u8 k, int *steps, Walk &w, u32 &ix, u32 &iz, Hit &best,
               int &n, u8 &found, u8 &done) {
-        if (fn_80088704(r, &cells[ix][iz], p, d, hit, k)) {
+        if (fn_80088704(&cells[ix][iz], p, d, hit, k, r)) {
             best = *hit;
             found = 1;
         }
         while (!done) {
             n++;
             done = fn_80078ef0(&w, &ix, &iz);
-            if (fn_80088704(r, &cells[ix][iz], p, d, hit, k)) {
+            if (fn_80088704(&cells[ix][iz], p, d, hit, k, r)) {
                 if (hit->x14 < best.x14) best = *hit;
                 found = 1;
             }
@@ -76,7 +76,7 @@ struct Grid {
         return 0;
     }
 };
-extern "C" u8 fn_8005fb0c(float r, Grid *g, const V3 *p, const V3 *d, Hit *hit, u8 k, int *steps) {
+extern "C" u8 fn_8005fb0c(Grid *g, const V3 *p, const V3 *d, Hit *hit, u8 k, int *steps, float r) {
     Hit best;
     Walk w;
     u32 ix, iz;

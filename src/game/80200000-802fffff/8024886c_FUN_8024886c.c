@@ -4,7 +4,7 @@ typedef struct S8024886c {
     char p0[0x8];
     s32  x8;
 } S8024886c;
-s32 fn_800808b8();
+void fn_800808b8(s32, s32);
 void fn_8024886c(S8024886c *arg0) {
     s32 temp_r3;
     s32 var_r31;

@@ -11,13 +11,13 @@ typedef struct {
     char pb8c[4];
     f32 xb90, xb94, xb98;
 } Item;
-void D_801C3E38(void);
+void fn_801c3e38(void);
 void fn_801c3dfc(void);
 void __construct_array(Motion *, void (*)(void), void (*)(void), s32, s32);
 
 Item *fn_801c3d84(Item *item) {
     f32 zero;
-    __construct_array(item->motion, D_801C3E38, fn_801c3dfc, sizeof(Motion), 0x50);
+    __construct_array(item->motion, fn_801c3e38, fn_801c3dfc, sizeof(Motion), 0x50);
     zero = 0.0f;
     item->xb70 = zero;
     item->xb74 = zero;

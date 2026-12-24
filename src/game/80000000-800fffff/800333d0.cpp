@@ -70,7 +70,7 @@ extern "C" {
 extern float sda2_m7c40;
 extern void Entity_trigger_self(A *);
 extern void fn_800440ec(O *, int, int);
-extern u8 fn_800ed910__4WalkFP2V3biif(int *, char *, int, int, int, float);
+extern u8 fn_800ed910__4WalkFP2V3fbii(int *, char *, float, int, int, int);
 extern void fn_80021620(void *, int, char *, char *, float);
 extern void fn_80230ec4(P *);
 }
@@ -117,7 +117,7 @@ extern "C" void fn_800333d0(A *a) {
         }
         if (!a->owner->activity.b1) return;
         if (!a->owner->xb8()) {
-            if (!fn_800ed910__4WalkFP2V3biif(&a->owner->walk_activity, a->place, 1, 1, 0, sda2_m7c40)) return;
+            if (!fn_800ed910__4WalkFP2V3fbii(&a->owner->walk_activity, a->place, sda2_m7c40, 1, 1, 0)) return;
         }
         p = a->x88;
         id = 0x144;

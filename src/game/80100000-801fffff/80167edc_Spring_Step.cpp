@@ -6,7 +6,7 @@ struct SpringParams;
 struct Spring {
     unsigned char initialised, last_moved; unsigned char pad2[2];
     Vec4 prev_target;                       // +0x04
-    bool Integrate(float dt, float max_step, const SpringParams *p, const Vec4 &target, Vec4 *tprev, Vec4 *out, float *moved);   // 80167fb0
+    bool Integrate(const SpringParams *p, const Vec4 &target, Vec4 *tprev, Vec4 *out, float *moved, float dt, float max_step);   // 80167fb0
     void Step(float max_step, const SpringParams *p, const Vec4 &target, Vec4 *out);                                              // 80167edc
 };
 void Spring::Step(float max_step, const SpringParams *p, const Vec4 &target, Vec4 *out)
@@ -18,6 +18,6 @@ void Spring::Step(float max_step, const SpringParams *p, const Vec4 &target, Vec
         out->x = x; out->y = y; out->z = z; out->w = w;
         return;
     }
-    last_moved = Integrate(g_frame.frame_time, max_step, p, target, &prev_target, out, &moved);
+    last_moved = Integrate(p, target, &prev_target, out, &moved, g_frame.frame_time, max_step);
     prev_target = target;
 }

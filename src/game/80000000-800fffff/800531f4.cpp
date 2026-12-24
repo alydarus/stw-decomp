@@ -134,7 +134,7 @@ struct C {
     virtual void f76(B *, int, int, int);
 };
 struct O { char p[0xc4]; int char_type; char pc8[0x233 - 0xc8]; F8 flags233; char p234[0x53c - 0x234]; C *order_cur; char p540[0x5d0 - 0x540]; F8 flags5d0; };
-extern "C" void fn_8004c5d8(O *, int, int, B *, int, u8, int, int, F8 *, float);
+extern "C" u32 fn_8004c5d8(O *, int, int, B *, int, u8, int, int, F8 *, float);
 extern "C" void fn_800531f4(O *o, B *b);
 void fn_800531f4(O *o, B *b) {
     int t = o->char_type;

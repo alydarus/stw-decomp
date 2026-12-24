@@ -9,11 +9,11 @@ struct A { char p[0x38]; float x38; char v3c[0x68]; char va4[4]; char q[0x10c - 
 extern char D_8030daf8[], D_8033e328[];
 extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
-struct W { W(); void set(float, float, void *, void *, bool); char p[0x58]; };
+struct W { W(); void set(void *, void *, bool, float, float); char p[0x58]; };
 extern "C" W *fn_8026dedc(int u, A **pa) {
     A *a = *pa;
     bool f = a->x110;
     W *p = new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) W;
-    p->set(a->x38, a->x10c, a->v3c, a->va4, f);
+    p->set(a->v3c, a->va4, f, a->x38, a->x10c);
     return p;
 }

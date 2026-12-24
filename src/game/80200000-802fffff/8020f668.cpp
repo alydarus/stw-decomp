@@ -70,8 +70,8 @@ extern Random sda_m6630;
 extern f32 sda_m7c88;
 u8 fn_80066434(Thrower *);
 void Entity_set_enabled(Thrower *, int);
-void fn_80071d2c(f32, int, void *, int *, u8 *, int);
-void fn_801b8b74(void *, void *, Thrower *, int, f32, int, int);
+void fn_80071d2c(int, void *, int *, u8 *, int, f32);
+void fn_801b8b74(void *, void *, Thrower *, int, int, int, f32);
 void fn_801b8bfc(void *, void *, Thrower *, V4 *, int);
 void fn_8020468c(void *, int, void *);
 f32 Rng_float(void *);
@@ -88,9 +88,9 @@ u8 fn_8020f668(Thrower *p, f32 dt) {
             int target;
             f32 reach = (1.0f - p->left / p->life) * (p->farthest - p->nearest) + p->nearest;
             found = 0;
-            fn_80071d2c(reach, sda_m7538, p->at, &target, &found, 1);
+            fn_80071d2c(sda_m7538, p->at, &target, &found, 1, reach);
             if (found) {
-                fn_801b8b74(D_803c76ec + 0xde8, p->at, p, target, 0.0f, 0, 1);
+                fn_801b8b74(D_803c76ec + 0xde8, p->at, p, target, 0, 1, 0.0f);
                 fn_8020468c(D_803af484, 0x8a, p->at);
             } else {
                 f32 w;

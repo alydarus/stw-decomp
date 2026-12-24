@@ -67,7 +67,7 @@ extern "C" int Rage_is_active(void *);
 extern "C" int fn_800468e0(Fighter *, int, Target *, int);
 extern "C" void fn_800525c0(Fighter *, u16, Fighter *, V3 *, int);
 extern "C" void Character_notify_ai_of_hit(Fighter *, Target *, int);
-extern "C" void Light__5BurnsFP9Charactersfi(void *, Fighter *, f32, s16, Target *);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, Fighter *, s16, f32, Target *);
 
 extern "C" void fn_8004f044(Fighter *f, Target *t)
 {
@@ -105,5 +105,5 @@ extern "C" void fn_8004f044(Fighter *f, Target *t)
         }
         Character_notify_ai_of_hit(f, t, 0);
     }
-    Light__5BurnsFP9Charactersfi(D_803c8678, f, 5.0f, 10, t);
+    Light__5BurnsFP9Charactersfi(D_803c8678, f, 10, 5.0f, t);
 }

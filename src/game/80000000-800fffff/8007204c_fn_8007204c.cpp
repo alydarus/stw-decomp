@@ -119,7 +119,7 @@ struct Viewer {
 
 extern "C" {
 extern u32 D_8038ca98[];
-void fn_80071c04(void *, V3 *, Cell **, int, u8 *, f32);
+void fn_80071c04(void *, V3 *, f32, Cell **, int, u8 *);
 void fn_800724c8(HitList *, u8);
 u8 fn_8007252c(HitList *, Unit *, f32);
 Unit *fn_8005650c(Viewer *);
@@ -135,7 +135,7 @@ extern "C" void fn_8007204c(void *grid, V3 *from, Unit **out, u8 *count, int max
     f32 radius = range;
     range *= range;
     ncells = 0;
-    fn_80071c04(grid, from, cells, 0x19, &ncells, radius);
+    fn_80071c04(grid, from, radius, cells, 0x19, &ncells);
     fn_800724c8(&hits, (u8)max);
     Unit *focus = fn_8005650c(vw);
     if (focus) {

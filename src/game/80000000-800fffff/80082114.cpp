@@ -55,11 +55,11 @@ typedef struct Character {
 } Character;
 struct Activity_80082114;
 typedef Activity_80082114 O;
-struct Bs { u16 b0:1, b1:1, f2:1, f3:1, f4:1, f5:1, b6:5, f11:1, b12:4; Character *owner; int id;
+struct Base_80311958 { u16 b0:1, b1:1, f2:1, f3:1, f4:1, f5:1, b6:5, f11:1, b12:4; Character *owner; int id;
   virtual void v0();
-  Bs(Character *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
+  Base_80311958(Character *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
 };
-struct Activity_80082114 : Bs { int x10; f32 x14; int x18; int x1c; F8 f20; char p21[3]; int x24;
+struct Activity_80082114 : Base_80311958 { int x10; f32 x14; int x18; int x1c; F8 f20; char p21[3]; int x24;
   Activity_80082114(Character *a);
   virtual void v0();
 };
@@ -72,7 +72,7 @@ extern void fn_8007b3ec(void *);
 extern void FUN_800abb38(void *, void *);
 extern void fn_800825c4(O *);
 }
-Activity_80082114::Activity_80082114(Character *a) : Bs(a, 0x39) {
+Activity_80082114::Activity_80082114(Character *a) : Base_80311958(a, 0x39) {
     int n;
     f32 ang;
     f32 w; /* ORIGINAL READS UNSET VALUE: never written, stored to x24.w (fix for PC port) */

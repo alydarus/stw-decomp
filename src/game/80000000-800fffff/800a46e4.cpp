@@ -79,8 +79,8 @@ extern "C" double sin(double);
 extern "C" double atan2(double, double);
 extern "C" void fn_8000f84c(void *, E *, V4 *);
 extern "C" void fn_801b8a50(void *, V4 *, E *, V3 *, u8, void *);
-extern "C" void fn_801b86f8(void *, V4 *, E *, void *, u32, u8, void *);
-extern "C" void fn_801b87d4(void *, V4 *, E *, void *, u8, void *);
+extern "C" void fn_801b86f8(void *, V4 *, E *, void *, u32, u8, void *, float);
+extern "C" void fn_801b87d4(void *, V4 *, E *, void *, u8, void *, float);
 extern "C" void fn_8007b3ec(void *);
 extern "C" void FUN_800abb38(void *, void *);
 extern "C" void fn_800495f0(E *, int);
@@ -155,8 +155,7 @@ static inline u8 run8(E *e) {
     }
     return m;
 }
-static inline u8 moving2(E *e) {
-    float k = sda2_m6b80;
+static inline u8 moving2(E *e, float k) {
     u8 r = 0;
     if (e->progress && e->progress->flaming_arrows != k) r = 1;
     return r;
@@ -178,8 +177,13 @@ static inline void say(O *o, u32 i) {
         M *m = getm__w1(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    if (r) fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner), &o->f2d);
-    else fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner), &o->f2d);
+    if (r) {
+        float k = sda2_m6b80;
+        fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
+    } else {
+        float k = sda2_m6b80;
+        fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
+    }
     o->shots_done++;
 }
 static inline void say_w(O *o, u32 i, float w) {
@@ -191,8 +195,13 @@ static inline void say_w(O *o, u32 i, float w) {
         M *m = getm__w1(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    if (r) fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner), &o->f2d);
-    else fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner), &o->f2d);
+    if (r) {
+        float k = sda2_m6b80;
+        fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
+    } else {
+        float k = sda2_m6b80;
+        fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
+    }
     o->shots_done++;
 }
 static inline void fire(O *o) {

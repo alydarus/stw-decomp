@@ -12,12 +12,12 @@ struct Toggled {
     s32 x4c;
 };
 extern "C" {
-u8 fn_80066434(void);
+u8 fn_80066434(Toggled *);
 void fn_80066840(Toggled *);
 void Entity_remove_from_update_list(Toggled *);
 }
 extern "C" void fn_8017df9c(Toggled *p) {
-    if (fn_80066434() != 0) {
+    if (fn_80066434(p) != 0) {
         if (!p->a1) {
             p->a1 = 1;
             p->a2 = 1;

@@ -30,7 +30,7 @@ static inline u8 probe(void *o, V4 *s, V4 *c, V4 *out, float a) {
     return 0;
 }
 
-u8 fn_8005eb14(void *o, const V4 *p, V4 *q, V4 *out, float a, float b) {
+u8 fn_8005eb14(void *o, const V4 *p, V4 *q, V4 *out, V4 *push, float a, float b) {    /* push: both calls load r7 = r1+0x2c; not read here */
     V4 s;
     V4 c;
     s.z = p->z;

@@ -17,7 +17,7 @@ extern int sda_m7fe8;
 extern u16 *sda_m786c;
 extern u16 *sda_m7868;
 extern u16 sda_m78b8;
-Chunk *fn_8000795c(u16 n);
+Chunk *fn_8000795c(void);
 u32 fn_800071f0(void);
 void fn_800076c4(int size, u32 avail);
 
@@ -28,7 +28,7 @@ Chunk *fn_800078a0(u16 n)
     Chunk *c;
     u16 *p;
 
-    c = fn_8000795c(n);
+    c = fn_8000795c();
     len = n;
     need = len + 4;
     if (sda_m786c + sda_m7fe8 - sda_m7868 < need) {

@@ -7,7 +7,7 @@ M2C_UNK fn_80238dec(s32);
 M2C_UNK fn_80238e28(s32);
 M2C_UNK fn_80238e64(s32);
 
-int fn_80236a14(s32 arg0) {
+int fn_80236a14(s32 arg0, f32 unused) {
     u8 temp_r31;
 
     temp_r31 = fn_80237218(arg0);

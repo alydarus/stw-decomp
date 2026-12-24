@@ -34,12 +34,12 @@ struct M44 {
 
 /* elements with two inlined destructors: vtables 8031c328 (derived), 8031c3d0 (base). The base is abstract: its
  * table holds 0 in the destructor slot (+8), as CodeWarrior writes for a pure virtual. */
-struct Base {
-    virtual ~Base() = 0;
+struct Base_8031c3d0 {
+    virtual ~Base_8031c3d0() = 0;
     char p4[0x1c];
 };
-inline Base::~Base() {}
-struct Elem : Base {
+inline Base_8031c3d0::~Base_8031c3d0() {}
+struct Elem : Base_8031c3d0 {
     virtual ~Elem() {}
 };
 

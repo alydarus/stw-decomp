@@ -30,7 +30,7 @@ void fn_80201de8(O *, Voice *);
 float Random_float(void *);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
-void fn_800dfe78(float, void *, M44 *);
+void fn_800dfe78(void *, M44 *, float);
 u8 fn_80201a4c(O *, Voice *, u8);
 }
 static inline M44 *BoneMatrix(Unit *u, Skeleton *s, int id) {
@@ -64,7 +64,7 @@ u8 fn_80201a4c(O *o, Voice *v, u8 n) {
         } else {
             WeaponVolume_world_points(&u->weapon_kind, id, &m, BoneMatrix(u, t, D_80351b98[id]));
         }
-        fn_800dfe78(r, D_8038d9e0, &m);
+        fn_800dfe78(D_8038d9e0, &m, r);
         timer = 0.3f * r;
     }
     return o->x8;

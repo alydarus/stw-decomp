@@ -14,8 +14,8 @@ typedef struct E {
 typedef struct L { char p[4]; int x4; char p8[4]; E **xc; } L;
 char D_803e00c0[0x4c] = {0};
 C g0 = {0};
-C g1 = {0};
-C g2 = {0};
+static C g1 = {0};
+static C g2 = {0};
 C g3 = {0};
 extern char sda_m6630[8];
 extern void *sda_m6a54;
@@ -29,7 +29,7 @@ static inline C *pick(E *e) {
     if ((float)e->x20 > 0.0f) return &g3;
     return &g2;
 }
-void fn_8021c7bc(L *l, float dt) {
+void fn_8021c7bc(L *l, int unused, float dt) {
     int n;
     E *e;
     int i;

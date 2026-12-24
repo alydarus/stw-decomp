@@ -58,7 +58,7 @@ static inline u16 palloc(Pool *pl) {
 static inline void set3(V4 &v, float a, float b, float c) { v.x = a; v.y = b; v.z = c; }
 static inline void setLim(O *o, const V3 *v) { o->x28 = v->x; o->x2c = v->y; o->x30 = v->z; }
 static inline int gc(O *o) { int v = (u32)(o->x24 + 15) >> 4; return v; }
-extern "C" void fn_801a6be0(O *o, const float *p4, u8 a5, u16 a6, u16 a7, u32 a8, const P9 *p9, const W3 *p10, float *p11, O *p12, float f1, float f2) {
+extern "C" void fn_801a6be0(float v3c, float v38, O *o, const float *p4, u8 a5, u16 a6, u16 a7, u32 a8, const P9 *p9, const W3 *p10, float *p11, O *p12) {
     int cnt;
     u16 qx;
     u32 n;
@@ -86,8 +86,8 @@ extern "C" void fn_801a6be0(O *o, const float *p4, u8 a5, u16 a6, u16 a7, u32 a8
         v[0] = 1.0f;
         setLim(o, (V3 *)v);
     }
-    o->x38 = f2;
-    o->x3c = f1;
+    o->x38 = v38;
+    o->x3c = v3c;
     o->x40 = a6;
     o->x42 = a7;
     o->x44 = 0;

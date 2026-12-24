@@ -18,13 +18,13 @@ typedef struct Actbc {
     u8 loaded;
 } Actbc;
 void fn_8007b3ec(u8 *);
-void FUN_800abb38(u8 *, u8 *, s32);
+void FUN_800abb38(u8 *, u8 *);
 void fn_801da584(void);
 void fn_801aeeac(void);
 void fn_8015ea40(void);
 void fn_801da984(Actbc *);
 void Stop__17Activity_80331608Fv(Actbc *);
-void fn_801aed28(s32, u8 *, s32, void (*)(void), Actbc *, s32, s32);
+int fn_801aed28(s32, u8 *, s32, void (*)(void), Actbc *, s32, s32);
 void fn_801da5ec(Actbc *p) {
     AIChar *q;
     s32 base;
@@ -51,7 +51,7 @@ void fn_801da5ec(Actbc *p) {
             base = q->anim_frame;
             q->anim_frame_end = base + 2;
             q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
-            FUN_800abb38(q->anim, q->anim, base);
+            FUN_800abb38(q->anim, q->anim);
             if (p->load_done == 0) {
                 fn_801aed28(p->file, p->data, 0x8000, fn_801da584, p, 0, p->x14);
             } else {

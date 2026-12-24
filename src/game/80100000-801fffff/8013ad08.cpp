@@ -47,7 +47,7 @@ extern M44 D_803a8578;
 extern char D_80448bc0[];
 void fn_801374a0(O *);
 float fn_801b8ed8(void *, E *, W *, void *);
-void fn_8009f744(float, void *, E *);
+void fn_8009f744(void *, E *, float);
 void fn_8001f78c(void *);
 void fn_80136414(Y *, V4 *, V4 *, int);
 void Stop__10MoveModuleFv(Y *);
@@ -157,7 +157,7 @@ extern "C" void fn_8013ad08(O *o) {
             o->xbf.a0 = 0;
         } else if (d < 100.0f) {
             o->xbf.a0 = 0;
-            fn_8009f744(36.0f, o->x3c->x310, o->x2c);
+            fn_8009f744(o->x3c->x310, o->x2c, 36.0f);
         }
     }
     switch (o->x8c) {

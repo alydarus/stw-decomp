@@ -11,9 +11,9 @@ typedef struct {
     E10 x38[0x40];
     E4 x438[0x40];
 } T;
-void D_801FF694(void);
+void fn_801ff694(void);
 void fn_801ff658(void);
-void D_801FF654(void);
+void fn_801ff654(void);
 void fn_801ff618(void);
 void __construct_array(void *, void (*)(void), void (*)(void), s32, s32);
 
@@ -27,7 +27,7 @@ T *fn_801ff590(T *t) {
     t->x28 = zero;
     t->x2c = zero;
     t->x30 = zero;
-    __construct_array(t->x38, D_801FF694, fn_801ff658, sizeof(E10), 0x40);
-    __construct_array(t->x438, D_801FF654, fn_801ff618, sizeof(E4), 0x40);
+    __construct_array(t->x38, fn_801ff694, fn_801ff658, sizeof(E10), 0x40);
+    __construct_array(t->x438, fn_801ff654, fn_801ff618, sizeof(E4), 0x40);
     return t;
 }

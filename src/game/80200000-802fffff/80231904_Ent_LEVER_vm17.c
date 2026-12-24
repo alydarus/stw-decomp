@@ -6,10 +6,10 @@ typedef struct S80231904 {
 } S80231904;
 extern char D_8035A138[];
 M2C_UNK Lighting_turn_on_light(M2C_UNK, u16);
-u8 fn_80066434();
+u8 fn_80066434(S80231904 *);
 
 void fn_80231904(S80231904 *arg0) {
-    if (fn_80066434() != 0) {
+    if (fn_80066434(arg0) != 0) {
         Lighting_turn_on_light(((s32)D_8035A138), arg0->light);
     }
 }

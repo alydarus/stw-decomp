@@ -7,7 +7,7 @@ typedef struct S80224ec4 {
     void *xc;
 } S80224ec4;
 int fn_802246f4(int, f32);
-void fn_80224ec4(S80224ec4 *p, f32 f1) {
+void fn_80224ec4(S80224ec4 *p, int unused, f32 f1) {
     int i;
     for (i = 0; i < p->x4; i++) {
         if ((fn_802246f4(((int *)p->xc)[i], f1) & 0xff) == 0) {

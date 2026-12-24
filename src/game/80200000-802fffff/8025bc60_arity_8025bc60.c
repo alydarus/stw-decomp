@@ -8,7 +8,7 @@ struct Obj { char pad0[4]; struct Owner *owner; char pad8[4]; void *table; };
 struct Global { char pad0[0xf0]; u8 vf0; char padf1[0xb]; u8 vfc; };
 extern char D_8033DF68[];
 extern struct Global *sda13_m62a8;
-void __dt__8ActivityFv();
+void *__dt__8ActivityFv(struct Obj *, int);
 
 struct Obj *fn_8025bc60(struct Obj *obj)
 {

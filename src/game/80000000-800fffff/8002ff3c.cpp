@@ -96,7 +96,7 @@ extern int sda_m7030;
 extern const f32 sda2_m7c70, sda2_m7c78;
 extern "C" O *EntityManager_get_entity_mapped(char *, int);
 extern "C" void fn_80030330(S *);
-extern "C" u8 fn_800ed910__4WalkFP2V3biif(int *, V4 *, f32, int, int, int);
+extern "C" u8 fn_800ed910__4WalkFP2V3fbii(int *, V4 *, f32, int, int, int);
 extern "C" void fn_800ed2ec(int *, G *, O *, O *);
 extern "C" void fn_80048e18(G *, int);
 extern "C" void Entity_trigger_self(S *);
@@ -147,7 +147,7 @@ extern "C" void fn_8002ff3c(S *s)
         }
     }
     if (s->state == 1) {
-        if (fn_800ed910__4WalkFP2V3biif(&s->owner->walk_activity, &s->waypoint_pos, s->waypoint_heading, sda2_m7c70 == s->wait_time, s->move_style, s->end_activity))
+        if (fn_800ed910__4WalkFP2V3fbii(&s->owner->walk_activity, &s->waypoint_pos, s->waypoint_heading, sda2_m7c70 == s->wait_time, s->move_style, s->end_activity))
             s->state = 2;
     }
     if (s->state == 2) {

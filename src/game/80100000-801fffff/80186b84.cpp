@@ -16,7 +16,7 @@ void fn_8017e594(void *, char *);
 void fn_8017e3d4(float, float, float, float, float, void *, char *, u8, int, int);
 int fn_8017e52c(void *);
 void fn_8017eb98(void *, char *, u8);
-void fn_8017e9e0(float, float, float, float, float, void *, char *, u8, int, int, u8);
+void fn_8017e9e0(void *, char *, u8, float, float, float, float, float, int, int, u8);
 int fn_8017eb30(void *);
 void fn_8017f1a4(void *, char *, u8);
 void fn_8017ef58(void *, char *, u8, float, float, float, float, float, int, float, float, float, int, u8);
@@ -341,7 +341,7 @@ extern "C" int fn_80186b84(P *p, int arg)
                 if (p->x21d) {
                     p->x21d = 0;
                     strlen(p->x94);
-                    fn_8017e9e0(p->x1c, p->x1cc, p->x1d8, p->x1d4, p->x1dc, &D_803bf8b4[sda13_m6d08], p->x94, p->x28, p->x2a0, p->x2c, p->x7);
+                    fn_8017e9e0(&D_803bf8b4[sda13_m6d08], p->x94, p->x28, p->x1c, p->x1cc, p->x1d8, p->x1d4, p->x1dc, p->x2a0, p->x2c, p->x7);
                     sda13_m6e40.l[(tp->type - 0x7e) * sda13_m6e40.n].push(&D_803bf8b4[sda13_m6d08]);
                     sda13_m6d08++;
                     break;

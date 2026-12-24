@@ -20,8 +20,8 @@ struct Counters { char p0[0x13904]; u16 tests, x13906; };
 extern Counters D_8038f4f4;
 extern "C" {
 extern int sda_m7538;
-u8 fn_8005f5f8(f32, int, V4 *, V4 *, Hit *, int *);
-u8 fn_80086818(f32, int, V4 *, V4 *, Hit *);
+u8 fn_8005f5f8(int, V4 *, V4 *, Hit *, f32, int *);
+u8 fn_80086818(int, V4 *, V4 *, Hit *, f32);
 }
 /* 8008a5a4: 8008ab1c body with fixed 4 steps, hit counters and id filter */
 extern "C" u8 fn_8008a5a4(f32 k, const O *o, const V4 *from, const V4 *to, short a, short b, int *cnt, u8 sel) {
@@ -35,9 +35,9 @@ extern "C" u8 fn_8008a5a4(f32 k, const O *o, const V4 *from, const V4 *to, short
         V4 d = V4(to->x - c.x, to->y - c.y, to->z - c.z, w);
         flag = 1;
         if (d.x * d.x + d.z * d.z > 1.0f) {
-            r = fn_8005f5f8(k, sda_m7538, &c, &d, &out, &flag);
+            r = fn_8005f5f8(sda_m7538, &c, &d, &out, k, &flag);
         } else {
-            r = fn_80086818(k, sda_m7538 + ((u32)(int)(c.x + 320.0f) >> 4) * 0x2a80 + ((u32)(int)(c.z + 320.0f) >> 4) * 0x110, &c, &d, &out);
+            r = fn_80086818(sda_m7538 + ((u32)(int)(c.x + 320.0f) >> 4) * 0x2a80 + ((u32)(int)(c.z + 320.0f) >> 4) * 0x110, &c, &d, &out, k);
             break;
         }
         *cnt -= flag;

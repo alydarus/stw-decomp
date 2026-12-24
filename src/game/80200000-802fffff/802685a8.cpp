@@ -36,8 +36,8 @@ template <class T> struct Pool {
 struct A { int x; };
 struct B { int x, y; };
 struct Q { int a, b, c; Q(); };
-H g1(0x7fff);
-H g2(0x4000);
+static H g1(0x7fff);
+static H g2(0x4000);
 Pool<A> pa(8);
 Q qa[4];
 Pool<B> pb(8);

@@ -49,7 +49,7 @@ struct O {
     EntryArray subs;
 };
 
-extern "C" void fn_801a31d0(O *pool, u16 n)
+extern "C" void fn_801a31d0(O *pool, u16 n, const u8 *unused)
 {
     if (pool->ready) return;
     pool->pos = 0;

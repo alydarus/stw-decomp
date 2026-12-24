@@ -13,7 +13,7 @@ extern char D_8038d6b8[];
 extern char *sda_m69c0;
 extern void fn_8015e46c(Q *, int, int);
 extern void fn_8028f958(char *, Q *, s8);
-extern void fn_800de220(char *, V3 *, int, Q *, float);
+extern void fn_800de220(char *, V3 *, int, float, Q *);
 extern void fn_80206254(O *);
 static inline u8 gidx(Q *q, int c) {
     T *t = q->skeleton;
@@ -40,7 +40,7 @@ void fn_80206928(O *o) {
         fn_8028f958(sda_m69c0 + 0x54, o->x20, gidx(o->x20, 0));
         m = getm(o->x20, 0);
         set3(&p, m->m[0][3], m->m[1][3], m->m[2][3]);
-        fn_800de220(D_8038d6b8, &p, 5, o->x20, 5.0f);
+        fn_800de220(D_8038d6b8, &p, 5, 5.0f, o->x20);
         o->f54.a5 = 1;
         o->b58 = 1;
     }

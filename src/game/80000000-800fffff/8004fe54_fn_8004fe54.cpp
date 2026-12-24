@@ -23,7 +23,7 @@ extern Rnd D_80479650;
 extern "C" {
 void fn_8015a14c(int id, V3 *at, int c);
 f32 Rng_float(Rnd *rng);
-void fn_800214dc(HitActivity *a, Ch *from, f32 time, int amount, u8 down, u8 flag);
+void fn_800214dc(HitActivity *a, Ch *from, int amount, u8 down, u8 flag, f32 time);
 }
 
 extern "C" void fn_8004fe54(Ch *c, Ch *from, u8 heavy) {
@@ -62,6 +62,6 @@ extern "C" void fn_8004fe54(Ch *c, Ch *from, u8 heavy) {
     bool flag = c->f233.f01;
     HitActivity *act = &c->activity;
     act->set_0812();
-    fn_800214dc(act, from, time, amount, down, flag);
+    fn_800214dc(act, from, amount, down, flag, time);
 }
 

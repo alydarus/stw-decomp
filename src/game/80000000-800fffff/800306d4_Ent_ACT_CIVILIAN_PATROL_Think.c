@@ -89,7 +89,7 @@ extern u8 fn_801d29f4(void *, void *);
 extern u8 fn_801d2b98(void *, A *, A *);
 extern void EntityManager_trigger(char *, unsigned, A *);
 extern void fn_80030ecc(T *, A *);
-extern u8 fn_800edea0(char *, char *, f32, int);
+extern u8 fn_800edea0(char *, char *, int, f32);
 extern void fn_80030f30(T *);
 extern void FUN_80030f3c(T *);
 extern void fn_80030f24(T *);
@@ -226,7 +226,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
   switch (t->state)
   {
     case 3:
-      if (fn_800edea0(t->owner->walk, t->chat_pos, 1.0f, 0xe))
+      if (fn_800edea0(t->owner->walk, t->chat_pos, 0xe, 1.0f))
         fn_80030f30(t);
       break;
     case 2:

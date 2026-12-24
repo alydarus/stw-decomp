@@ -94,7 +94,7 @@ static inline void release(O *o)
     o->target_change = 1;
     o->target = 0;
 }
-extern "C" void fn_8012af04(O *o, u32 v) {
+extern "C" void fn_8012af04(O *o, u32 v, s32 unused) {
     if (v == o->owner->crowd->target_crowd) return;
     if (v == o->target_crowd) return;
     release(o);

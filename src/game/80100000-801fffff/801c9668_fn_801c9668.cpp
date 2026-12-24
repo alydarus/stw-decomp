@@ -88,7 +88,7 @@ void fn_80223d24(char *o, Character *c, f32 t);
 void fn_8015a14c(int id, V3 *at, int c);
 void fn_80046ad0(Character *c);
 void fn_80206810(Order *o);
-void fn_800714f0(void *o, V3 *at, int id, V4 *v, int n, Character *from, int m, f32 t);
+void fn_800714f0(void *o, V3 *at, f32 t, int id, V4 *v, int n, Character *from, int m);
 }
 struct O {
     char p0[4];
@@ -172,7 +172,7 @@ extern "C" void fn_801c9668(O *s) {
         v.x = 0.0f;
         v.y = 4.0f;
         v.z = 2.0f;
-        fn_800714f0(sda_m7538, at, 0x12c, &v, 1, s->actor->attacker(), 0, 10.0f);
+        fn_800714f0(sda_m7538, at, 10.0f, 0x12c, &v, 1, s->actor->attacker(), 0);
         break;
     }
     }

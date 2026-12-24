@@ -43,7 +43,7 @@ extern f32 D_80360434[];
 extern int sda_m6630;
 extern Pause sda_m7068;
 extern void *sda_m7708;
-void fn_800404ac(void *, f32);
+void fn_800404ac(void *);
 void fn_80040524(void *);
 void fn_80127128(char *);
 void fn_80134e9c(char *, Unit *, f32);
@@ -74,7 +74,7 @@ extern "C" void fn_80287854(S *s) {
     if (s->timer <= 0.0f) {
         s->timer = 0.33f;
         if (s->target.unit->busy() || s->owner->busy()) {
-            if (s->timeLeft > 1.5f) fn_800404ac(sda_m7708, s->timeLeft);
+            if (s->timeLeft > 1.5f) fn_800404ac(sda_m7708);
             else fn_80040524(sda_m7708);
         }
     }

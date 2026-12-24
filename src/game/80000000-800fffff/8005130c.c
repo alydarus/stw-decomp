@@ -122,7 +122,7 @@ static inline void Sq(float *px) {
     }
 }
 static inline void scl(V4 *o, V4 *v, f32 s, f32 w) { o->x = v->x * s; o->y = v->y * s; o->z = v->z * s; o->w = w; }
-void fn_8005130c(A *a, A *b)
+void fn_8005130c(A *a, A *b, int x)    /* x: 8004da30 is called with r5 = 0; not read here */
 {
     float v[20];
     V4 nn;

@@ -12,7 +12,7 @@ extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *__construct_new_array(void *, void *, void *, int, int);
 extern "C" void *fn_80268b30(int, const char *, const char *, int, int);
 extern "C" V8 *Table_get_word(void *, int);
-extern "C" void fn_80290b84(void);
+extern "C" void __ct__14Model_803407a8Fv(void);
 extern "C" void fn_80290e7c(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030ffc0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -30,7 +30,7 @@ extern "C" void fn_80290a9c(Obj *o, int a) {
         __destroy_new_array(o->arr, (void *)fn_80290e7c);
         o->arr = 0;
     }
-    o->arr = (El *)__construct_new_array(fn_80268b30(0x760, D_80340790, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)fn_80290b84, (void *)fn_80290e7c, 0x90, 0xd);
+    o->arr = (El *)__construct_new_array(fn_80268b30(0x760, D_80340790, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__14Model_803407a8Fv, (void *)fn_80290e7c, 0x90, 0xd);
     for (i = 0; i < 0xd; i++) {
         V8 *v = Table_get_word(g_x.f18, 0x41);
         o->arr[i].v = *v;

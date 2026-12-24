@@ -56,12 +56,12 @@ extern const float sda2_m796c;
 extern const float sda2_m7968;
 extern const float sda2_m7964;
 u8 hit_precheck_invulnerable(f32, Obj *, int *, Obj *, u8, u8);
-void fn_80051ffc(f32, Obj *, Obj *, int);
+void fn_80051ffc(Obj *, f32, Obj *, int);
 u8 attack_comes_from_front(Obj *, void *);
 u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
 void fn_800574e4(char *, int);
 void fn_801edaac(Cnt *, int);
-void fn_800e0204(f32, char *, V4 *);
+void fn_800e0204(char *, f32, V4 *);
 void fn_801ee590(char *, Obj *, int);
 void fn_8004090c(Obj *, Obj *, int);
 void Character_notify_ai_of_hit(Obj *, Obj *, int);
@@ -80,7 +80,7 @@ int fn_80049518(Obj *);
 void fn_800ccd04(char *, int, char *, int, int, int, int);
 void fn_800523a8(Obj *, void *, bool, int);
 void Activities_StartExplosiveDeath(Bits *, Obj *, int, int);
-void Light__5BurnsFP9Charactersfi(f32, char *, Obj *, int, Obj *);
+void Light__5BurnsFP9Charactersfi(char *, Obj *, int, f32, Obj *);
 void fn_801cebe0(Obj *);
 void fn_80058058(char *, int, int, int, int, int, int);
 void fn_8005815c(char *, u8, s16);
@@ -225,7 +225,7 @@ static inline int HitPoints(Obj *o, u16 dmg, int part, u8 crit, u8 raw, u32 &ret
     return hp;
 }
 static inline bool Held(Obj *o) { return o->b234.b7; }
-extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type, u8 p7, u8 p8, u8 p9, Bits *fl)
+extern "C" u32 fn_8004c5d8(Obj *o, void *dir, Obj *att, int p5, int type, u8 p7, u8 p8, u8 p9, Bits *fl, f32 f)
 {
     int res;
     V4 mv;
@@ -246,7 +246,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
 
     hard = Heavy(fl);
     if (hit_precheck_invulnerable(f, o, &res, att, p7, hard)) {
-        if (res == 1) fn_80051ffc(f, o, att, type);
+        if (res == 1) fn_80051ffc(o, f, att, type);
         return res;
     }
     if (IsPlayer(o)) {
@@ -262,7 +262,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
                 D_80448bc0.x74a++;
                 fn_800574e4(o->progress + 0x108, 5);
             }
-            fn_80051ffc(f, o, att, type);
+            fn_80051ffc(o, f, att, type);
             return b;
         }
     }
@@ -276,7 +276,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
             fn_801edaac(att->power, 100);
             mt = Bone(o, type);
             Origin(&mv, mt); mv.w = w;
-            fn_800e0204(1.0f, D_8038d9e0, &mv);
+            fn_800e0204(D_8038d9e0, 1.0f, &mv);
         }
         if (fl->b7) {
             Cnt *c;
@@ -358,7 +358,7 @@ extern "C" u32 fn_8004c5d8(f32 f, Obj *o, void *dir, Obj *att, int p5, int type,
     if (!dead && att) {
         Credit(o, att);
     }
-    if (p8) Light__5BurnsFP9Charactersfi(3.0f, D_803c8678, o, 0, att);
+    if (p8) Light__5BurnsFP9Charactersfi(D_803c8678, o, 0, 3.0f, att);
     ok = 0;
     if (!o->b5d0.b2 || (!front && !Bit0(o->b5d0))) ok = 1;
     if (dead) {

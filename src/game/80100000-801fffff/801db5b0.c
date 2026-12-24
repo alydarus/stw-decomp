@@ -59,7 +59,7 @@ void fn_80025504(Attack *);
 void fn_8002312c(Attack *);
 void fn_80023bec(Attack *);
 void fn_80025044(Attack *);
-void fn_801dbb80(Attack *, int);
+u8 fn_801dbb80(Attack *, int);
 void fn_80023c28(Attack *);
 void fn_80023c68(Attack *);
 

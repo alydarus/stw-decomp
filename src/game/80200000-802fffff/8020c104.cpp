@@ -11,7 +11,7 @@ extern "C" LS D_803d8a28[];
 extern "C" int D_80339670[3];
 extern "C" float sda_m7ca8, sda_m7ca4;
 extern "C" float sda_m7ca0, sda_m7c9c, sda_m7c98, sda_m7c94, sda_m7c90, sda_m7c8c;
-extern "C" void GXInitLightDistAttn(L *, int, float, float);
+extern "C" void GXInitLightDistAttn(L *, float, float, int);
 extern "C" float fn_8020c698(float *, float *, float *);
 extern "C" void GXInitLightColor(L *, C4);
 static inline int rndi(float q) {
@@ -32,10 +32,10 @@ static inline void docol(L *l, float *c, int i) {
     D_803d8a28[i].x1c = !(col.b | (col.r | col.g));
     GXInitLightColor(l, col);
     }
-extern "C" void fn_8020c104(int i, float *c) {
+extern "C" void fn_8020c104(int i, float *c, f32 range_sq) {
     L *l = &D_803daa28[i];
     int k;
-    GXInitLightDistAttn(l, 3, sda_m7ca8, sda_m7ca4);
+    GXInitLightDistAttn(l, sda_m7ca8, sda_m7ca4, 3);
     docol(l, c, i);
     clr(i);
 }

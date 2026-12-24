@@ -26,7 +26,7 @@ static inline void put(Ed *e, float x, float y, float z, float a) {
     ((A *)pa)->a = a;
     e->cnt++;
 }
-void fn_8022eb18(Ed *e, u32 flags, float w, float h) {
+void fn_8022eb18(Ed *e, float w, float h, u32 flags) {
     float x0, y, z0, hh, hw;
     float k, half;
     u8 i;

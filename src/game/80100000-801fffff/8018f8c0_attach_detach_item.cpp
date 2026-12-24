@@ -51,7 +51,7 @@ struct O {
 };
 extern char D_80361BF8[];
 extern "C" {
-u8 FUN_800669d8(void);
+u8 FUN_800669d8(char *);
 u8 fn_80191a08(char *);
 int fn_80191bc4(char *);
 int fn_80191bcc(char *);
@@ -60,7 +60,7 @@ void fn_800498c0(O *, char *, int);
 void fn_800498e8(O *);
 }
 extern "C" void fn_8018f8c0(char *p, O *o, u8 on) {
-    if (FUN_800669d8() != 0) {
+    if (FUN_800669d8(p) != 0) {
         if (o != 0) {
             if (on != 0) {
                 if (*(u8 *)(p + 0x1b1) == 0) {

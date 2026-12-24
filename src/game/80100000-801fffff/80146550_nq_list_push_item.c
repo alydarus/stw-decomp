@@ -31,7 +31,7 @@ struct Member {
 void fn_801465ec(Group *, Member *);
 void fn_8016bbd0(GroupLink *, Member *);
 
-void fn_80146550(Group *group, Member *item)
+void fn_80146550(Group *group, Member *item, int unused)
 {
     Group *old = item->list;
     if (old) {

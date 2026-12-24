@@ -14,7 +14,7 @@ struct C3_803301e8 : C2_8031b858 { int x20; int x24; int x28; int x2c; int x30; 
     C3_803301e8() { x20 = 0; x24 = 0; x3c = 0; x40 = 0; x34 = 0; x38 = 0; x28 = -1; x2c = -1; x30 = -1; } virtual ~C3_803301e8(); };
 struct P { int *a; u32 an; int *b; u32 bn; int c; };
 extern "C" int sda_m7b48;
-extern "C" void fn_80049c1c(void *, void *, int);
+extern "C" void fn_80049c1c(void *, void *, const char *);
 extern "C" void fn_8006b7dc(void *, void *, int);
 static inline void clr(P *p) { u32 i; p->c = 0; for (i = 0; i < p->an; i++) p->a[i] = 0; for (i = 0; i < p->bn; i++) p->b[i] = sda_m7b48; }
 static inline void pinit(P *p) { p->a = 0; p->an = 0; p->b = 0; p->bn = 0; clr(p); }

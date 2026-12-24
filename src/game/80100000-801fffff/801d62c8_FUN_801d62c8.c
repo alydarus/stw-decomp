@@ -1,7 +1,7 @@
 /* FUN_801d62c8 @ 801d62c8  EXACT GC/2.7 -O4,s (passthru [(0, 0), (0, 0), (0, 0), (0, 0), 'bitf']) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "include/ladder.h"
-void fn_80066840();
+void fn_80066840(void *);
 void fn_801d6424(Ladder *, Climber *, u8);
 s32 fn_801d81c8();
 u8 fn_801d820c(LadderUsers *, Climber *);

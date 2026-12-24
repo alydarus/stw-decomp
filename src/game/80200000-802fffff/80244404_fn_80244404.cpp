@@ -20,7 +20,7 @@ struct O_80244404 {
     V_80244404 vectors[8];
 };
 
-extern "C" u8 FUN_80244830(O_80244404 *, f32, u8, f32);
+extern "C" u8 FUN_80244830(O_80244404 *, f32, f32, u8);
 extern "C" void fn_802447d0(O_80244404 *);
 
 
@@ -34,7 +34,7 @@ extern "C" u8 fn_80244404(O_80244404 *o, u8 a, f32 t) {
         i++;
     }
     if (o->x0) {
-        if (!FUN_80244830(o, f, a, t)) {
+        if (!FUN_80244830(o, f, t, a)) {
             fn_802447d0(o);
         } else {
             ret = 1;

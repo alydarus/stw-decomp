@@ -43,7 +43,7 @@ extern "C" void *sda_m7308;
 extern "C" Mtx44 D_8038b178;
 extern "C" char D_8035a138[];
 extern "C" u8 fn_801ede04(PowerState *p);
-extern "C" void fn_80065f54(void *fx, f32 size, const V4 &pos, const Colour *colour, u8 priority, f32 t);
+extern "C" void fn_80065f54(void *fx, const V4 &pos, const Colour *colour, u8 priority, f32 size, f32 t);
 extern "C" void fn_80091770(void *menu, Mtx44 *m);
 extern "C" void idx_80091880(void *menu);
 extern "C" void fn_800e1fa8(void *p, int a);
@@ -77,7 +77,7 @@ extern "C" void fn_80090cfc(Screens *s, int page, void **main, void **side)
         V4 pos;
         pos = V4(m->m[0][3], m->m[1][3], m->m[2][3]);
         Colour colour(200.0f, 128.0f);
-        fn_80065f54(D_8035a138 + 0x106c, 7.0f, pos, &colour, 0x14, 0.0f);
+        fn_80065f54(D_8035a138 + 0x106c, pos, &colour, 0x14, 7.0f, 0.0f);
     }
     fn_80091770(s->menu, sda_m7708->bone_matrices);
     idx_80091880(s->menu);

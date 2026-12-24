@@ -1576,7 +1576,7 @@ static inline bool Find(const char *text, const char *key, int *v) {
     }
     return false;
 }
-extern "C" void fn_8003e7bc(Anim *a, char *text) {
+extern "C" void fn_8003e7bc(Anim *a, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int x, y;
     a->f30.f7 = 1;
     a->f30.v = 2;

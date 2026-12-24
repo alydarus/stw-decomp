@@ -13,10 +13,10 @@ typedef struct Obj8008f240 {
     u8 xc8[0x14];
     u8 xdc;
 } Obj8008f240;
-extern char D_8003F838[];
-int __construct_array(void *, void *, int, int, int);
+extern char fn_8003f838[];
+void __construct_array(void *, void *, int, int, int);
 Obj8008f240 *fn_8008f240(Obj8008f240 *obj) {
-    __construct_array(obj->x20, D_8003F838, 0, 12, 6);
+    __construct_array(obj->x20, fn_8003f838, 0, 12, 6);
     obj->m[3][0] = 0.0f;
     obj->m[3][1] = 0.0f;
     obj->m[3][2] = 0.0f;

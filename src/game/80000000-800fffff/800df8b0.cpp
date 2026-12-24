@@ -11,7 +11,7 @@ extern "C" T D_80360434;
 extern "C" void *sda13_m6d88;
 extern "C" void fn_800e19fc(void *);
 extern "C" void fn_8015be48(void *);
-extern "C" void fn_800df8b0(void) {
+extern "C" void fn_800df8b0(void *unused) {
     void *g;
     fn_800e19fc(D_8038d9e0.x1160);
     g = sda13_m6d88;

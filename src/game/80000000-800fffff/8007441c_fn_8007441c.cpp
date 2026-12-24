@@ -99,7 +99,7 @@ void fn_80081f48(void);
 f32 fn_8007d20c(void *, int);
 }
 
-extern "C" void fn_8007441c(void) {
+extern "C" void fn_8007441c(void *unused) {
     EntityManager_stop(&D_8035b330, 0);
     fn_80079444(&D_80365d8c.device.move);
     fn_80079448(&D_80365d8c.device.sticks.x28);

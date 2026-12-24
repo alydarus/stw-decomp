@@ -60,7 +60,7 @@ extern const float sda2_m3e7c;
 extern void fn_8021b468(S *, C4, float);
 extern void fn_8021b090(S *, C4, float);
 extern u8 fn_8021a9b0(S *);
-u8 fn_8021a5dc(S *s, u8 en)
+u8 fn_8021a5dc(S *s, u8 en, f32 unused)
 {
   int a;
   u8 r = 0;

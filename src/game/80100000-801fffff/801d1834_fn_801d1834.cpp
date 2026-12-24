@@ -50,7 +50,7 @@ extern Cue *sda_m6888;
 extern char *sda_m7504;
 extern f32 sda_m7528;
 extern Player *sda_m7708;
-extern "C" void Show__8MessagesFPCciUif(char *mixer, const char *track, int a, f32 t, int volume);
+extern "C" void Show__8MessagesFPCciUif(char *mixer, const char *track, int a, int volume, f32 t);
 extern "C" void Remove__8MessagesFPCci(char *mixer, const char *track, int a);
 extern "C" void fn_800c6d2c(char *list, Class_v80316cf0 *e);
 extern "C" void fn_800c6fdc(char *list, Class_v80316cf0 *e);
@@ -71,7 +71,7 @@ extern "C" void fn_801d1834(Cue *c)
     Ch *who;
     if (sda_m6888 == 0) {
         sda_m6888 = c;
-        Show__8MessagesFPCciUif(sda_m7504 + 0x1ac8, c->track, 1, (f32)c->frames * sda_m7528, c->volume);
+        Show__8MessagesFPCciUif(sda_m7504 + 0x1ac8, c->track, 1, c->volume, (f32)c->frames * sda_m7528);
         if (c->duck && c->source) fn_800c6d2c(sda_m7504 + 0x1f8, c->source);
     }
     if (sda_m6888 != c) return;

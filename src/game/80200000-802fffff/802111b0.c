@@ -12,7 +12,7 @@ typedef struct T {
 extern void *D_80314708[], *D_80316cf0[], *D_80339744[], *D_80316cc4[], *D_80316cd0[], *D_80339868[];
 extern M D_8034c0fc;
 extern signed char sda_m7939;
-extern void fn_80211430(void);
+extern void __ct__14Model_80339738Fv(void);
 extern void __dt__14Model_80339738Fv(void);
 extern void __construct_array(void *, void *, void *, int, int);
 static inline void initSub(Sub *s) {
@@ -48,8 +48,8 @@ T *__ct__15Effect_802111b0Fv(T *t) {
     t->x14 = D_80339744;
     initSub(&t->s1);
     initSub(&t->s2);
-    __construct_array(t->a1, fn_80211430, __dt__14Model_80339738Fv, 0x98, 4);
-    __construct_array(t->a2, fn_80211430, __dt__14Model_80339738Fv, 0x98, 0x14);
-    __construct_array(t->a3, fn_80211430, __dt__14Model_80339738Fv, 0x98, 0x14);
+    __construct_array(t->a1, __ct__14Model_80339738Fv, __dt__14Model_80339738Fv, 0x98, 4);
+    __construct_array(t->a2, __ct__14Model_80339738Fv, __dt__14Model_80339738Fv, 0x98, 0x14);
+    __construct_array(t->a3, __ct__14Model_80339738Fv, __dt__14Model_80339738Fv, 0x98, 0x14);
     return t;
 }

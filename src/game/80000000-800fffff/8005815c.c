@@ -14,7 +14,7 @@ extern int Score_unscale(O *, int);
 extern u32 Rng_range(R *, int, int);
 extern void fn_801cf390(int);
 extern void fn_800bf40c(void *, int, int, int, u32, u32, int, int);
-void fn_8005815c(O *o) {
+void fn_8005815c(O *o, u8 experience, s16 max_health) {    /* 8004cf68 loads r4 and r5 from the stats of the victim; not read here */
     u32 lim;
     u32 n;
     int r;

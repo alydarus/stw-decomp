@@ -13,7 +13,7 @@ extern "C" D D_803c8678;
 extern "C" void fn_800468e0(R *, int, int, int);
 extern "C" void fn_801bde3c(D *, R *);
 extern "C" void fn_800404ac(R *);
-extern "C" void fn_8004b000(E *, int);
+extern "C" void fn_8004b000(E *, E *);
 extern "C" void fn_8015e46c(E *, int, int);
 extern "C" void fn_80021b9c(F8 *);
 extern "C" void Activities_StartDeathStanding_v1(F8 *, E *, int);

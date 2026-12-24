@@ -64,17 +64,17 @@ struct Character {
 struct Cell { char p0[0x100]; Character *first; char p104[0x110 - 0x104]; };
 struct Grid { Cell cells[40][40]; };
 extern "C" {
-void fn_8004e974(Character *c, const V4 *from, const V4 *way, u8 loud, Character *by, u8 fades, f32 range, f32 distance, f32 damage);
+void fn_8004e974(f32 range, f32 distance, f32 damage, Character *c, const V4 *from, const V4 *way, u8 loud, Character *by, u8 fades);
 void fn_80020ed4(State *, const V4 *, V4 *, int);
 void fn_8006f200(Cell *, const V4 *, int, f32, f32);
 void fn_8006e74c(Cell *, const V4 *);
-void fn_800714f0(Grid *g, const V4 *p, u32 damage, const V4 *way, u8 loud, Character *by, u8 spare, f32 r);
+void fn_800714f0(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud, Character *by, u8 spare);
 }
 static inline void cell_of(f32 x, f32 z, u32 *ix, u32 *iz) {
     *ix = (u32)(int)(320.0f + x) >> 4;
     *iz = (u32)(int)(320.0f + z) >> 4;
 }
-void fn_800714f0(Grid *g, const V4 *p, u32 damage, const V4 *way, u8 loud, Character *by, u8 spare, f32 r) {
+void fn_800714f0(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud, Character *by, u8 spare) {
     V4 lo = *p - V4(r, 0.0f, r);
     if (lo.x < -319.0f) lo.x = -319.0f;
     if (lo.z < -319.0f) lo.z = -319.0f;
@@ -91,7 +91,7 @@ void fn_800714f0(Grid *g, const V4 *p, u32 damage, const V4 *way, u8 loud, Chara
                 f32 dist = (e->pos - *p).Length();
                 if (!e->flags233.b3 && dist < r) {
                     if (damage) {
-                        fn_8004e974(e, p, way, loud, by, 1, r, dist, damage);
+                        fn_8004e974(r, dist, damage, e, p, way, loud, by, 1);
                     } else {
                         State &s = e->activity;
                         s.x0.b1 = 1;

@@ -1,4 +1,4 @@
-/* 800ed910 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ed910__4WalkFP2V3biif */
+/* 800ed910 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ed910__4WalkFP2V3fbii */
 /* goal +0x4e8 and walking +0x4fb: the navigator at +0x450 as set by 8008cbc8; activity and activity_id: character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -57,9 +57,9 @@ struct Walk {
         if (x0 != now && x0 != 0xd3) changed = 1;
         return changed;
     }
-    u8 fn_800ed910(V3 *pos, bool stop, int kind, int arg, f32 f);
+    u8 fn_800ed910(V3 *pos, f32 f, bool stop, int kind, int arg);
 };
-u8 Walk::fn_800ed910(V3 *pos, bool stop, int kind, int arg, f32 f)
+u8 Walk::fn_800ed910(V3 *pos, f32 f, bool stop, int kind, int arg)
 {
     if (actor->airborne) return 0;
     if (Changed(actor->activity_id)) {

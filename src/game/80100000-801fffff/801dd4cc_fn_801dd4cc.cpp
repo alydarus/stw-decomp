@@ -66,7 +66,7 @@ extern "C" void fn_80023b50(Act *);
 extern "C" void fn_8002a10c(void *, Fighter *);
 #include "include/anim_play.h"
 
-extern "C" Act *__ct__17Activity_801dd4ccFP9Characterf(Act *o, Fighter *e)
+extern "C" Act *__ct__17Activity_801dd4ccFP9Characterf(Act *o, Fighter *e, f32 unused)
 {
     __ct__8ReactionFP9CharacteriP3HitPC5Place(o, e, 0x2c, 0, 0);
     fn_801dfb10(&o->timer);

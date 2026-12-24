@@ -50,7 +50,7 @@ extern void fn_80211f30(char *, V3 *, float);
 extern void fn_8021d4f4(char *, V3 *, int, int, int, V3 *);
 static inline void set3(V4 *o, f32 x, f32 y, f32 z) { f32 *f = &o->x; f[0] = x; f[1] = y; f[2] = z; }
 
-void fn_80223a84(int unused, const V3 *p, float f) {
+void fn_80223a84(int unused, const V3 *p, float f, int unused2) {
     int lvl;
     V4 q;
     V4 v;

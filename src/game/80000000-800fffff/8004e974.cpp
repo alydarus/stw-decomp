@@ -146,12 +146,12 @@ void fn_801cef68(Character *);
 void fn_801cf01c(Character *);
 int fn_800468e0(Character *, int, Character *, int);
 void Activities_StartExplosiveDeath(Activity *, Character *, int, u8);
-void Light__5BurnsFP9Charactersfi(float, void *, Character *, int, Character *);
+void Light__5BurnsFP9Charactersfi(void *, Character *, int, float, Character *);
 float Rng_float(int *);
 int fn_802060e0(int *);
 u16 fn_80052e80(u16);
 void fn_800529e0(Character *, u16, int, Vec4 *, int);
-void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by, u8 fades, float range, float distance, float damage);
+void fn_8004e974(float range, float distance, float damage, Character *c, int from, const Vec4 *way, u8 loud, Character *by, u8 fades);
 }
 static inline int TypeOf(const Character *c) { return c->type; }
 static inline u8 CannotExplode(Character *c) {
@@ -190,7 +190,7 @@ static inline void Explode(Character *c, Character *by, u8 airborne) {
 }
 static inline float LiftOf(const Character *c) { return c->stats->lift; }
 /* a blast reaches a character: damage by distance, then how it is thrown */
-void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by, u8 fades, float range, float distance, float damage) {
+void fn_8004e974(float range, float distance, float damage, Character *c, int from, const Vec4 *way, u8 loud, Character *by, u8 fades) {
     float nearness, force, hurt;
     bool killed;
     u16 impact;
@@ -228,7 +228,7 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
     if ((killed || nearness > 0.5f) && c->stats->explodes) {
         if (!CannotExplode(c)) {
             if (!c->flags234.b0) Explode(c, by, 0);
-            Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, by);
+            Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, by);
             killed = 1;
             hurt = c->health;
         }
@@ -268,12 +268,12 @@ void fn_8004e974(Character *c, int from, const Vec4 *way, u8 loud, Character *by
             }
             impact = 0x14;
             if (loud && fn_802060e0(&sda_m6630) < 50) {
-                if (killed) Light__5BurnsFP9Charactersfi(3.0f, D_803c8678, c, 0, by);
-                else Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, by);
+                if (killed) Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 3.0f, by);
+                else Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, by);
             }
         } else if (force > 0.2f) {
             impact = 2;
-            if (loud && fn_802060e0(&sda_m6630) < 30) Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, by);
+            if (loud && fn_802060e0(&sda_m6630) < 30) Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, by);
         } else {
             impact = 1;
         }

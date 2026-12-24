@@ -42,7 +42,7 @@ extern int sda_m7538;
 extern u8 sda_m7068[2];
 double cos(double);
 double sin(double);
-void fn_80071c04(int, V4 *, E **, int, u8 *, f32);
+void fn_80071c04(int, V4 *, f32, E **, int, u8 *);
 void fn_80134e9c(S108 *, void *, f32);
 void fn_80127128(void *);
 void fn_801cad60(O *o);
@@ -128,7 +128,7 @@ void fn_801cad60(O *o) {
             q.y = p.y + my;
             q.z = p.z + mz;
         }
-        fn_80071c04(sda_m7538, &q, list, 9, &cnt, 5.5f);
+        fn_80071c04(sda_m7538, &q, 5.5f, list, 9, &cnt);
         for (i = 0; i < cnt; i++) {
             E *e;
             for (e = list[i]->x100; e != 0; e = e->x61c) {

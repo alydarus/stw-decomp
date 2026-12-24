@@ -18,7 +18,7 @@ extern "C" W *EntityManager_get_entity_mapped(void *, unsigned);
 extern "C" int fn_80216f88(void *, int);
 extern "C" float fn_80216cf4(void *, V3 *, float);
 extern "C" float fn_80216f70(float);
-extern "C" void fn_80098fdc(O *, int, float *, float);
+extern "C" void fn_80098fdc(O *, int, float);
 extern "C" void fn_80099928(O *o) {
     if (!FUN_800669d8(o)) return;
     if (o->x1c != 0) return;
@@ -53,5 +53,5 @@ extern "C" void fn_80099928(O *o) {
     }
     o->x38 = o->x34 + fn_80216f70(3.5f);
     o->x30 = 2.0f + D_80360434[0];
-    fn_80098fdc(o, 3, D_80360434, o->x44);
+    fn_80098fdc(o, 3, o->x44);
 }

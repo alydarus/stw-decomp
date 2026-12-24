@@ -79,7 +79,7 @@ extern FrameTime D_80360434[];
 void fn_8007b3ec(Anim *a);
 void FUN_800abb38(Anim *a, Anim *b);
 double atan2(double y, double x);
-int fn_802638ac(Lights *lights, f32 t, int a, int layer);
+int fn_802638ac(Lights *lights, int a, f32 t, int layer);
 u8 neg_minus_one(void *fx, int id);
 void fn_80193f64(void *fx, int id, int colour, f32 t);
 void fn_80259338(Throw *t, int a, f32 shake);
@@ -138,7 +138,7 @@ extern "C" void Actc5_VictimThrownGog_update(Throw *t)
                 t->fade = 0.75f;
                 s = sda_m62a8;
                 if (s->group == -1) {
-                    s->group = fn_802638ac(&sda_m69c0->lights, -1.0f, 1, s->layer);
+                    s->group = fn_802638ac(&sda_m69c0->lights, 1, -1.0f, s->layer);
                     s->colour = 0;
                 }
                 s->active = 1;

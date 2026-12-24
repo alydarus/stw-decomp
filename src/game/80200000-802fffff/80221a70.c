@@ -20,7 +20,7 @@ static inline float mag2(const V4 *v) {
 }
 extern void fn_80196fd4(void *, const V3 *, float, float);
 extern void fn_80197304(void *, const V3 *);
-void fn_80221a70(char *o, const V3 *p) {
+void fn_80221a70(char *o, const V3 *p, const void *unused, int unused2) {
     if (D_804575a0[0] == 0) {
         V4 d;
         const CameraEye *c = &D_803849c8.eye;

@@ -1,4 +1,4 @@
-/* 801fce3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__9Vec4ArrayFUi */
+/* 801fce3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Allocate__9Vec4ArrayFUii */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +11,7 @@ struct Vec4 {
 struct Vec4Array {
     Vec4 *data;
     u32 size;
-    void Allocate(u32 n);
+    void Allocate(u32 n, int);
 };
 extern "C" char D_80337530[];    /* "fire_effects2.cpp" */
 extern "C" void *fn_80268b30(u32, const char *, const char *, int, int);
@@ -28,7 +28,7 @@ static const char *earlierText[3] = {
     "app_projectile", "app_torch", "app_smoke",
 };
 inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
-void Vec4Array::Allocate(u32 n) {
+void Vec4Array::Allocate(u32 n, int) {
     data = new Vec4[n];
     size = n;
 }

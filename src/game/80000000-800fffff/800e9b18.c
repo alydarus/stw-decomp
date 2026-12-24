@@ -17,7 +17,7 @@ extern void fn_80043c9c(E *, int);
 extern void Take__11CameraStateFP11ModeRequest(void *, void *);
 extern void Changed__9DebugMenuFv(O *);
 extern void Apply__9DebugMenuFv(O *);
-extern void strcpy(char *, const char *);
+extern char *strcpy(char *, const char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9f40
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {

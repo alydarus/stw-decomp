@@ -36,7 +36,7 @@ typedef u8 (*Cmp)(const E *, const E *);
 extern "C" u8 fn_8008c5d0(const E *, const E *);
 extern "C" void fn_8008d978(S *, E *, int, int, Cmp, int);
 
-extern "C" void fn_8008c534(void *a0, void *a1, void *a2, u32 a3, E *a4) {
+extern "C" void fn_8008c534(const void *a0, short a1, u8 a2, u32 a3, E *a4, int a5) {
     if (a3 >= 2) {
         S s;
         fn_8008d978(&s, a4, 0, a3 - 1, fn_8008c5d0, 12);

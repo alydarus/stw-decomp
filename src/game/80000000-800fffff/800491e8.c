@@ -12,8 +12,8 @@ typedef struct { char p[0x13908]; int v; } GG;
 extern M44 D_8034fec0;
 extern GG D_8038f4f4;
 extern void *sda_m7538;
-extern u8 fn_80060904(void *, V4 *, V4 *, int *, float);
-extern u8 fn_8005ffbc(void *, V4 *, V4 *, int, int *, float);
+extern u8 fn_80060904(void *, V4 *, V4 *, float, int *);
+extern u8 fn_8005ffbc(void *, V4 *, V4 *, int, float, int *);
 extern u8 fn_800863cc(void *, V4 *, V4 *, float);
 extern u8 fn_80085a68(void *, V4 *, V4 *, int, float);
 static inline M44 *getm(const Q *q) {
@@ -38,8 +38,8 @@ int fn_800491e8(const Q *o, const Q *t, u8 flag) {
     set4(&d, m2->m[0][3] - a.x, m2->m[1][3] - a.y, m2->m[2][3] - a.z, w2);
     n = 1;
     if (d.x * d.x + d.y * d.y + d.z * d.z > 1.0f) {
-        if (flag) r = fn_80060904(sda_m7538, &a, &d, &n, 0.1f);
-        else r = fn_8005ffbc(sda_m7538, &a, &d, 2, &n, 0.1f);
+        if (flag) r = fn_80060904(sda_m7538, &a, &d, 0.1f, &n);
+        else r = fn_8005ffbc(sda_m7538, &a, &d, 2, 0.1f, &n);
     } else {
         if (flag) r = fn_800863cc(o->cell, &a, &d, 0.1f);
         else r = fn_80085a68(o->cell, &a, &d, 2, 0.1f);

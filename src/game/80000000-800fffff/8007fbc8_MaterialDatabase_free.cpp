@@ -11,7 +11,7 @@ void fn_8023de64(void);
 void fn_80084b64(void);
 void fn_80268d78(void *);
 }
-extern "C" void MaterialDatabase_free(void) {
+extern "C" void MaterialDatabase_free(void *unused) {
     sda_m7430 = 0;
     sda_m7448 = 0;
     sda_m7438 = 0;

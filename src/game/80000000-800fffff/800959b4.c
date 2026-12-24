@@ -6,7 +6,7 @@ extern char D_803197c0[];
 extern char D_8031af98[];
 extern void fn_8008e79c(CharacterKind *);
 extern void idx_8020c7f8(SkinMesh *);
-extern void strcpy(char *, char *);
+extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *fn_8003b85c(void *, int, char *);

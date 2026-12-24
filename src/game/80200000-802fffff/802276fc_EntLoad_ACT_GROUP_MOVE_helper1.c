@@ -12,7 +12,7 @@ typedef struct S802276fc {
     s32 x2c;
     f32 x30;
 } S802276fc;
-void fn_802276fc(S802276fc *arg0, s32 arg1, s32 arg2, const char *arg3, s32 arg4, f32 farg0) {
+void fn_802276fc(S802276fc *arg0, s32 arg1, s32 arg2, const char *arg3, f32 farg0, s32 arg4) {
     arg0->x14 = (f32) M2C_CFIELD(arg3, f32 *, 0);
     arg0->x18 = (f32) M2C_CFIELD(arg3, f32 *, 4);
     arg0->x1c = (f32) M2C_CFIELD(arg3, f32 *, 8);

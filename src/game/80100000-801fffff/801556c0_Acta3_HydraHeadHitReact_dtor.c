@@ -14,7 +14,7 @@ typedef struct HitReactAct {
     u8 x10[8];
     s32 x18;
 } HitReactAct;
-void __dt__8ActivityFv(HitReactAct *, int, AIChar *);
+void *__dt__8ActivityFv(HitReactAct *, int);
 void fn_8014abe8(void *);
 void *fn_80155e18(void);
 void fn_80279bf4(s32, s32 *);
@@ -36,7 +36,7 @@ HitReactAct *fn_801556c0(HitReactAct *a) {
         fn_8014abe8(fn_80155e18());
         o2 = a->owner;
         o2->health.mode = 0;
-        __dt__8ActivityFv(a, 0, o2);
+        __dt__8ActivityFv(a, 0);
     }
     return a;
 }

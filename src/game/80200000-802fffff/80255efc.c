@@ -7,7 +7,7 @@ typedef struct { char p[0x234]; F8 f234; char p235[0x310 - 0x235]; Q *stats;    
 typedef struct { char p[0x588]; E **x588; char p58c[4]; float *x590; char p594[4]; int x598; } S;
 extern S *sda_m7708;
 extern u8 attacker_in_front_of(S *, E *, float);
-u8 fn_80255efc(void) {
+u8 fn_80255efc(void *unused) {
     int n;
     u8 r = 0;
     u8 cnt = 0;

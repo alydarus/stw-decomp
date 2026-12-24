@@ -42,7 +42,7 @@ extern "C" {
 extern char palettes_8038b774[];
 void fn_80078854(Sprites *, int, const char *);
 void fn_800a93c0(char *, Slot *, int);
-void fn_8005dd10(int **, int, int);
+void fn_8005dd10(int **, int, const char *);
 void fn_800d16a0(Sprites *s, int format);
 }
 void fn_800d16a0(Sprites *s, int format) {

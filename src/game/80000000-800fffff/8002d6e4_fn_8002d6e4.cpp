@@ -61,7 +61,7 @@ struct Ctl {
 extern "C" {
 extern Rec D_80385940[];
 extern Rec D_80385970[];
-u8 fn_80040be4(void);
+u8 fn_80040be4(void *);
 Fighter *fn_800543cc(Fighter *f, Vec4 *dir, u8 skip, Fighter **exclude, u8 count, f32 range);
 void fn_8001f504(Movement *m, Fighter *t, int k);
 void fn_8001f578(Movement *m, Vec4 *at, int k);
@@ -76,7 +76,7 @@ u8 fn_8002d6e4(Ctl *o)
     u8 ok;
     Fighter *t;
     IdList *l;
-    if (o->f->moves.state == 0x37 && !fn_80040be4()) {
+    if (o->f->moves.state == 0x37 && !fn_80040be4(o->f)) {
         l = o->brain->list;
         if (l->last >= 0) {
             int k = *l->ids;

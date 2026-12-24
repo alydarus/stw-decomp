@@ -25,8 +25,8 @@ struct Palette {
 };
 struct Plasmas { char x0[0x750]; Plasmas(); };   /* fn_80204168; the first of the three at 0x803d6c24 */
 /* shared header statics */
-Half g1(0x7fff);
-Half g2(0x4000);
+static Half g1(0x7fff);
+static Half g2(0x4000);
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
 static float sinTable[256];   /* 0x803d6824, filled elsewhere, read by 80200268 */

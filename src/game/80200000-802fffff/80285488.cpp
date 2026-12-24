@@ -50,7 +50,7 @@ void fn_8020468c(void *, int, void *);
 void fn_802856d4(T *, V4 *);
 s8 FUN_800e0354(void *, V4 *, C3 *, int, int, f32, f32);
 void fn_801edaac(void *, int);
-void fn_800e11c0(f32, f32, void *, V4 *, C3 *);
+void fn_800e11c0(void *, V4 *, C3 *, f32, f32);
 void fn_802849ec(B *, V4 *, V4 *);
 void fn_800e0794(void *, int);
 void fn_801edb70(void *);

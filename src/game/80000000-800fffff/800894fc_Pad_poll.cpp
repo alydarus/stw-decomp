@@ -32,7 +32,7 @@ extern s8 sda13_m738a;
 extern s8 sda13_m7384;
 void *memset(void *, int, int);
 void *memcpy(void *, const void *, int);
-u8 fn_8007964c(s32, const PadSet *);
+u8 fn_8007964c(s32);
 void OSResetSystem(s32, s32, s32);
 s32 OSGetResetButtonState(void);
 u32 OSGetTick(void);
@@ -101,7 +101,7 @@ void fn_800894fc(u8 clamp) {
             sda13_m7372 = 1;
         }
         z = (u32)(0x40 - *((u8 *)&D_80385940 + 6)) >> 31;
-        if (fn_8007964c(0, &D_80385940) != 0 || z == 0) {
+        if (fn_8007964c(0) != 0 || z == 0) {
             sda13_m7373 = 0;
             sda13_m7378 = sda13_m7380;
         } else if (sda13_m7378 != 0) {

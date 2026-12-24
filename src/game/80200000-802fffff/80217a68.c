@@ -6,7 +6,7 @@ typedef struct M { int x0; int x4; void *vt; u8 c[4]; u8 flag; char p11[3]; Mat 
 typedef struct MX { M m; char px[8]; } MX;
 typedef struct O { char p0[0x50]; M a, b; MX c, d; char x1b0[0x20]; char x1d0[0x568 - 0x1d0]; char x568[0x398]; } O;
 extern char D_80316cc4[], D_80316cd0[], D_80339918[], D_80339924[];
-extern char D_80217fcc[], D_80217ef4[], __dt__14Model_8033990CFv[], D_80217e1c[], fn_802179fc[];
+extern char fn_80217fcc[], __ct__14Model_8033990cFv[], __dt__14Model_8033990CFv[], __ct__14Model_80339918Fv[], fn_802179fc[];
 extern signed char sda_m7939;
 extern Mat D_8034c0fc;
 extern void __construct_array(void *, void *, void *, int, int);
@@ -35,8 +35,8 @@ O *__ct__15Effect_80217a68Fv(O *o) {
     o->c.m.vt = D_80339918;
     initM(&o->d.m);
     o->d.m.vt = D_80339924;
-    __construct_array(o->x1b0, D_80217fcc, 0, 8, 4);
-    __construct_array(o->x1d0, D_80217ef4, __dt__14Model_8033990CFv, 0x5c, 10);
-    __construct_array(o->x568, D_80217e1c, fn_802179fc, 0x5c, 10);
+    __construct_array(o->x1b0, fn_80217fcc, 0, 8, 4);
+    __construct_array(o->x1d0, __ct__14Model_8033990cFv, __dt__14Model_8033990CFv, 0x5c, 10);
+    __construct_array(o->x568, __ct__14Model_80339918Fv, fn_802179fc, 0x5c, 10);
     return o;
 }

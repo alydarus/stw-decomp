@@ -14,24 +14,24 @@ typedef struct ProjectileGroups {
     char xde8[1];
 } ProjectileGroups;
 
-void fn_801bad6c__FPc(char *);
-void fn_801baed8__FP1S(char *);
+void fn_801bad6c__FP12EmitterGroup(char *);
+void fn_801baed8__FP17ProjectileEmitter(char *);
 void fn_801baf30(char *);
-void fn_801baf88__FP1S(char *);
+void fn_801baf88__FP17ProjectileEmitter(char *);
 void fn_801bafe0(char *);
 void fn_801bb03c(char *);
 void fn_801bb098(char *);
-void fn_801bb0fc__FPc(char *);
+void fn_801bb0fc__FP12EmitterGroup(char *);
 void fn_801bb160(char *);
 
 void fn_801bad00(ProjectileGroups *groups) {
     fn_801bb160(groups->x0);
-    fn_801bb0fc__FPc(groups->x350);
+    fn_801bb0fc__FP12EmitterGroup(groups->x350);
     fn_801bb098(groups->x68c);
     fn_801bb03c(groups->x9c8);
     fn_801bafe0(groups->xde8);
-    fn_801baf88__FP1S(groups->xa08);
+    fn_801baf88__FP17ProjectileEmitter(groups->xa08);
     fn_801baf30(groups->xa50);
-    fn_801baed8__FP1S(groups->xa80);
-    fn_801bad6c__FPc(groups->xac4);
+    fn_801baed8__FP17ProjectileEmitter(groups->xa80);
+    fn_801bad6c__FP12EmitterGroup(groups->xac4);
 }

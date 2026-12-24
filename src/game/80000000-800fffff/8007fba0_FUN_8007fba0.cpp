@@ -9,4 +9,4 @@ struct Game {
     char pages[1];
 };
 extern "C" int fn_8007f714(void *pages, char *name);
-extern "C" s8 fn_8007fba0(Game *g, char *name) { return fn_8007f714(g->pages, name); }
+extern "C" s8 fn_8007fba0(Game *g, char *name, char *unused1, char *unused2, int unused3) { return fn_8007f714(g->pages, name); }

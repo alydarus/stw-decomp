@@ -3,7 +3,8 @@
 typedef long double f128;
 #define LDBL_MANT_DIG 53
 #define LDBL_MAX_EXP 1024
-#define LDBL_MAX DBL_MAX
+extern int __extended_max[];	/* 80478308: long double has its own copy, after __extended_min 80478300 */
+#define LDBL_MAX (*(double *)__extended_max)
 extern int __double_min[];
 #define LDBL_MIN (*(double *)__double_min)
 #define SHRT_MAX 32767

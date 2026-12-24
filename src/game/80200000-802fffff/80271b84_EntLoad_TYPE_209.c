@@ -6,7 +6,7 @@ extern char D_8033E328[];
 s32 __ct__11C0_8017430cFv(s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 fn_80271b84(void) {
+s32 fn_80271b84(void *loader, void *context) {
     s32 var_r0;
 
     var_r0 = fn_80268b30(0x14, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);

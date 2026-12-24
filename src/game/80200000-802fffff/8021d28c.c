@@ -96,7 +96,7 @@ inline static void bone(O *o, f32 *mm)
 
 extern const f32 sda2_m3de0;
 static inline void roty(V4 *v, f32 s, f32 co, f32 x0) { f32 z = v->z; v->x = v->x * s + z * co; v->z = x0 * -co + z * s; }
-int fn_8021d28c(C *c, u8 f)
+int fn_8021d28c(C *c, u8 f, f32 unused)
 {
   f32 dd[4];
   switch (c->x3c)

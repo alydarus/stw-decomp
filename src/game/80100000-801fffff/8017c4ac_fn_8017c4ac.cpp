@@ -36,7 +36,7 @@ extern "C" void *sda_m69c0;
 extern "C" Ob_8017c4ac *sda_m7708;
 extern "C" void fn_8017bd2c(O_8017c4ac *, V4_8017c4ac *);
 extern "C" void fn_80222464(void *, const V4_8017c4ac *, f32);
-extern "C" void fn_800404ac(void);
+extern "C" void fn_800404ac(void *);
 extern "C" void fn_8017c4ac(O_8017c4ac *o, u8 flag) {
     f32 th;
     o->x2c = -0.2f;
@@ -56,5 +56,5 @@ extern "C" void fn_8017c4ac(O_8017c4ac *o, u8 flag) {
         fn_8017bd2c(o, &t);
     }
     fn_80222464(sda_m69c0, &o->x0, 0.5f);
-    if (o->x24 == sda_m7708) fn_800404ac();
+    if (o->x24 == sda_m7708) fn_800404ac(o->x24);
 }

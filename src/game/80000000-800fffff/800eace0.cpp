@@ -139,15 +139,15 @@ double cos(double);
 void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
 void fn_8004bd64(Fighter *, int, Fighter *, int, int);
 void fn_80020ddc(Activity *, char *);
-void Light__5BurnsFP9Charactersfi(float, char *, Fighter *, int, int);
-void fn_801be180(float, char *, Fighter *, int, int);
-void fn_800214dc(float, Activity *, int, int, u8, u8);
+void Light__5BurnsFP9Charactersfi(char *, Fighter *, int, float, int);
+void fn_801be180(char *, Fighter *, int, float, int);
+void fn_800214dc(Activity *, int, int, u8, u8, float);
 void fn_800468e0(Fighter *, int, Fighter *, int);
 void fn_800404ac(Fighter *);
 void fn_80053c74(Fighter *);
 void fn_80206810(int);
-void fn_80223a84(float, int, Vec4 *, int);
-void fn_800714f0(int, Vec4 *, int, Vec4 *, int, int, int, float);
+void fn_80223a84(int, Vec4 *, float, int);
+void fn_800714f0(int, Vec4 *, float, int, Vec4 *, int, int, int);
 void fn_801eda30(int, int);
 void fn_801480b8(CameraControl *, Vec4 *, Vec4 *);
 void fn_80147e50(CameraControl *);
@@ -178,7 +178,7 @@ void fn_8023f32c(char *, char *);
 u32 EntityManager_get_scripted_master_count(char *);
 Spawner *EntityManager_get_scripted_master(char *, u32);
 void strncpy(char *, char *, int);
-void strcpy(char *, char *);
+char *strcpy(char *, char *);
 u8 fn_80066434(Spawner *);
 void Entity_set_enabled(Spawner *, int);
 }
@@ -288,13 +288,13 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->flags233.b1 && !IsBlocked(c)) Light__5BurnsFP9Charactersfi(10.0f, D_803c8678, c, 0, 0);
+        if (c && !c->flags233.b1 && !IsBlocked(c)) Light__5BurnsFP9Charactersfi(D_803c8678, c, 0, 10.0f, 0);
     }
     if (item == GasTarget && menu->on[GasTarget]) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->flags233.b1 && !IsBlocked(c)) fn_801be180(10.0f, D_803c8678, c, 0, 0);
+        if (c && !c->flags233.b1 && !IsBlocked(c)) fn_801be180(D_803c8678, c, 0, 10.0f, 0);
     }
     if (item == StoneTarget && menu->on[StoneTarget]) {
         Fighter *c;
@@ -304,7 +304,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             u8 hi = c->flags234.b0 != 0;
             u8 lo = c->flags233.b7 != 0;
             c->activity.Release();
-            fn_800214dc(5.0f, &menu->target->activity, 0, 3, hi, lo);
+            fn_800214dc(&menu->target->activity, 0, 3, hi, lo, 5.0f);
         }
     }
     if (item == GibTarget && menu->on[GibTarget]) {
@@ -326,11 +326,11 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         v.y = menu->place.y;
         v.z = menu->place.z;
         v.w = menu->place.w;
-        fn_80223a84(1.0f, sda13_m69c0 + 0x188, &v, 1);
+        fn_80223a84(sda13_m69c0 + 0x188, &v, 1.0f, 1);
         s.x = 2.0f;
         s.y = s.x;
         s.z = s.x;
-        fn_800714f0(sda13_m7538, &v, 500, &s, 1, 0, 0, 10.0f);
+        fn_800714f0(sda13_m7538, &v, 10.0f, 500, &s, 1, 0, 0);
         menu->wait = 10;
     }
     if (item == RefillNpcPower && menu->on[RefillNpcPower]) {

@@ -5,9 +5,8 @@ extern char D_803C7548[];
 extern char D_803C7588[];
 extern s16 sda13_m69b4;
 extern s16 sda13_m69b8;
-int __construct_array(int, int, int, int, int);
-int fn_801adb74(void) {
-    int c0;
+void __construct_array(int, int, int, int, int);
+void fn_801adb74(void) {
     sda13_m69b8 = 32767;
     sda13_m69b4 = 16384;
     (*(f32 *)D_803C7548) = (1.0f);
@@ -26,7 +25,6 @@ int fn_801adb74(void) {
     (*(f32 *)(D_803C7548 + 52)) = (-2000.0f);
     (*(f32 *)(D_803C7548 + 56)) = (0.0f);
     (*(f32 *)(D_803C7548 + 60)) = (1.0f);
-    c0 = __construct_array(((int)D_803C7588), ((int)fn_801adafc), 0, 32, 6);
-    return c0;
+    __construct_array(((int)D_803C7588), ((int)fn_801adafc), 0, 32, 6);
 }
 

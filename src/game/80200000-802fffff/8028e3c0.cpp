@@ -109,9 +109,9 @@ extern unsigned sda_m6044;
 extern S *sda_m6d8c;
 void fn_8015b354(int);
 B *fn_802264b8(void);
-unsigned char fn_802264c0(void);
+unsigned char fn_802264c0(B *);
 void fn_801aecb4(void);
-void fn_801aed28(int, int, int, void (*)(), T *, int, int);
+int fn_801aed28(int, int, int, void (*)(), T *, int, int);
 void fn_8028e7d4();
 void fn_801aeeac(void);
 void fn_8015ea40(void);
@@ -127,7 +127,7 @@ extern "C" void fn_8028e3c0(T *t) {
     if (t->f7 && t->f6) {
     fn_8015b354(1);
     b = fn_802264b8();
-    if (b == 0 || (b != 0 && !fn_802264c0())) {
+    if (b == 0 || (b != 0 && !fn_802264c0(b))) {
         fn_801aecb4();
         if (b) b->f94();
         sda_m6048 = 0;

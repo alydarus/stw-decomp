@@ -9,15 +9,15 @@ inline void operator delete(void *p) { fn_80268d78(p); }
 struct Ref { int n; };
 struct A { Ref *ref; ~A() { if (ref) ref->n--; } };
 struct X_8020e424 { void Release(); ~X_8020e424() { Release(); } };
-extern unsigned char gf; extern A *ga; extern X_8020e424 *gb;
+extern unsigned char gf; extern A *D_804789ac; extern X_8020e424 *D_804789a8;
 struct SharedTextures { int x; ~SharedTextures(); };
 SharedTextures::~SharedTextures() {
     if (gf) {
-        if (ga) {
-            delete ga;
-            ga = 0;
+        if (D_804789ac) {
+            delete D_804789ac;
+            D_804789ac = 0;
         }
-        delete gb;
+        delete D_804789a8;
         gf = 0;
     }
 }

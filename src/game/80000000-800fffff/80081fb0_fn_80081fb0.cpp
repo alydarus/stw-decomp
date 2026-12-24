@@ -1,9 +1,9 @@
 /* fn_80081fb0 @ 80081fb0  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
 struct Mat { float m[16]; };
-Mat gA;
+static Mat gA;
 Mat gB;
-char go1[0xe0 - 0x0 ];
-char go2[0x40];
+static char go1[0xe0 - 0x0 ];
+static char go2[0x40];
 extern short g1_80478890;
 extern short g2_80478894;
 extern Mat sA;

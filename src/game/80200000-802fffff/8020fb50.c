@@ -10,7 +10,7 @@ extern M D_803df854;
 extern void *sda_m6a54;
 typedef struct R8 { char p[8]; } R8;
 extern R8 sda_m6630;
-extern void fn_80210020(O *, float, float);
+extern void fn_80210020(float, float, O *);
 extern void fn_8020fed8(O *, float);
 extern void Entity_set_enabled(void *, int);
 extern u8 fn_8020f668(void *, float);
@@ -19,7 +19,7 @@ extern void fn_80194014(void *, int *, int);
 extern float Rng_float(void *);
 extern void fn_80197908(void *, V4 *, V3 *, M *, Fl *);
 
-int fn_8020fb50(O *o, float dt) {
+int fn_8020fb50(O *o, int unused, float dt) {
     switch (o->x4) {
     case 0:
         o->x8 -= dt;
@@ -30,7 +30,7 @@ int fn_8020fb50(O *o, float dt) {
         break;
     case 1: {
         float s = 0.6f * (1.0f - o->x8 / 0.8f) + 0.2f;
-        fn_80210020(o, 1.0f, 1.0f);
+        fn_80210020(1.0f, 1.0f, o);
         fn_8020fed8(o, s);
         o->x8 -= dt;
         if (o->x8 <= 0.0f) {
@@ -40,7 +40,7 @@ int fn_8020fb50(O *o, float dt) {
         break;
     }
     case 2:
-        fn_80210020(o, 1.0f, 1.0f);
+        fn_80210020(1.0f, 1.0f, o);
         fn_8020fed8(o, 0.8f);
         o->x8 -= dt;
         if (o->x8 <= 0.0f) {
@@ -60,7 +60,7 @@ int fn_8020fb50(O *o, float dt) {
         }
         break;
     case 3:
-        fn_80210020(o, 1.0f, 1.0f);
+        fn_80210020(1.0f, 1.0f, o);
         fn_8020fed8(o, 0.8f);
         if (!fn_8020f668(o->x14, dt)) {
             o->x8 = 0.5f;
@@ -69,13 +69,13 @@ int fn_8020fb50(O *o, float dt) {
         }
         break;
     case 4:
-        fn_80210020(o, 1.0f, o->x8 / 0.5f);
+        fn_80210020(1.0f, o->x8 / 0.5f, o);
         fn_8020fed8(o, 0.8f);
         o->x8 -= dt;
         if (o->x8 <= 0.0f) o->x4 = 5;
         break;
     case 5:
-        fn_80210020(o, 1.0f, 0.0f);
+        fn_80210020(1.0f, 0.0f, o);
         if (o->x0) return 0;
         break;
     }

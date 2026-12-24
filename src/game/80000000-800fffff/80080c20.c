@@ -50,7 +50,7 @@ static inline void setMode(int next) {
         sda_m744c = next;
     }
 }
-void fn_80080c20(void) {
+void fn_80080c20(void *unused) {
     if (D_803a64dc.x112 == 0) {
         Mtx m;
         GXSetChanCtrl(4, 0, 0, 1, 0, 0, 2);

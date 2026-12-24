@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 M2C_UNK fn_80211e90(s32, s32, f32);
 M2C_UNK fn_802129ac(s32, int, f32);
-M2C_UNK fn_80213f38(s32, s32, f32);
+void fn_80213f38(s32, s32, f32);
 M2C_UNK fn_80214eb0(s32, s32, f32);
-M2C_UNK fn_8021c7bc(s32, s32, f32);
+void fn_8021c7bc(s32, s32, f32);
 M2C_UNK fn_8021d178(s32, s32, f32);
 M2C_UNK fn_8021ef18(s32, s32, f32);
-M2C_UNK fn_8021fab0(s32, s32, f32);
-M2C_UNK fn_80280c48(s32, s32, f32);
-M2C_UNK fn_80291664(s32, s32, f32);
+void fn_8021fab0(s32, s32, f32);
+void fn_80280c48(s32, s32, f32);
+void fn_80291664(s32, s32, f32);
 
 void fn_801ab9c4(s32 arg0, s32 arg1, f32 farg0) {
     fn_802129ac(arg0, arg1, farg0);

@@ -1,4 +1,4 @@
-/* 80229214 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80229214 */
+/* 80229214 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80229214__9Ent_CHESTFv */
 //CPP
 #include "match/ctx.h"
 
@@ -32,11 +32,11 @@ void fn_8006a8f0(World *, Item *, char *, int, int, int, int, u16, int);
 void fn_800666e8(Item *, Item *);
 u8 fn_80229ae0(Item *);
 void fn_80066840(Item *);
-void fn_80229214(Item *o);
+void fn_80229214__9Ent_CHESTFv(Item *o);
 }
 static inline int HasEffect24(const Item *o) { return o->effect == 0x18; }
 static inline int HasEffect(const Item *o) { return o->effect != 0; }
-void fn_80229214(Item *o) {
+void fn_80229214__9Ent_CHESTFv(Item *o) {
     if (o->state == 2) {
         fn_80229b48(o, sda_m7c60);
         if (o->model) {

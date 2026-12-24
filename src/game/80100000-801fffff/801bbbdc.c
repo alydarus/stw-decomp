@@ -12,7 +12,7 @@ extern char D_8032f998[];
 extern char D_8032f9c0[];
 extern float sda2_m4fb8;
 extern float sda2_m5050;
-extern void fn_800da704(void);
+extern void __ct__13Tint_800da704Fv(void);
 extern void fn_801bb8b4(void);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
@@ -33,7 +33,7 @@ O *__ct__13Part_801bbbdcFv(O *o) {
     o->used = 0;
     o->sprites = 0;
     n = o->count;
-    o->sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->count; i++) {
     }
     o->vtbl = D_8032f998;
@@ -67,7 +67,7 @@ O *__ct__13Part_801bbbdcFv(O *o) {
     o->used2 = 0;
     o->sprites2 = 0;
     n = o->count2;
-    o->sprites2 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->sprites2 = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->count2; i++) {
     }
     o->next2 = 0;

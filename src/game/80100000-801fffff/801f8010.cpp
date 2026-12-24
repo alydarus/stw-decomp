@@ -54,7 +54,7 @@ extern Grid *sda_m7538;
 double atan2(double, double);
 double cos(double);
 double sin(double);
-unsigned char fn_8005f108(Grid *, float, V4 *, V4 *, Hit *, int, int);
+unsigned char fn_8005f108(Grid *, V4 *, V4 *, float, Hit *, int, int);
 void fn_801f8534(V4 *out, S *, V4 *p, V4 *q, Unit **hit);
 void fn_802014dc(void *, V4 *, V4 *, V4 *);
 void fn_802015dc(void *, V4 *, V4 *, V4 *);
@@ -101,7 +101,7 @@ void fn_801f8010(S *s, int a, V4 *eye, V4 *from, V4 *to) {
     V4 end(*to);
     D_803c76ec.Hit(eye, &end);
     d = *to - *eye;
-    if (fn_8005f108(sda_m7538, 0.0f, eye, &d, &hit, 1, 0)) end = hit.pos;
+    if (fn_8005f108(sda_m7538, eye, &d, 0.0f, &hit, 1, 0)) end = hit.pos;
     V4 stop;
     fn_801f8534(&stop, s, from, &end, &unit);
     end = stop;

@@ -128,7 +128,7 @@ static inline V3 rotY(const V4 &v, f32 a) {
 static inline V4 trans(const M44 *m) { return V4(m->m[0][3], m->m[1][3], m->m[2][3]); }
 static inline V3 pos(const M44 *m) { return V3(m->m[0][3], m->m[1][3], m->m[2][3]); }
 static inline M44 *boneMtx(E *e, const BP4 *b) { M44 *mb = e->bone_matrices; return &mb[(s8)bone(e->skeleton, b->bone)]; }
-extern "C" int fn_802746f4(S *s, f32 dt) {
+extern "C" int fn_802746f4(S *s, int unused, f32 dt) {
     int *p;
     int i;
     BP4 *nx;

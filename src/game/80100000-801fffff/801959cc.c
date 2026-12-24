@@ -10,7 +10,7 @@ typedef struct { char p[0x44]; } S;
 typedef struct { int a, b, c; } R3;
 typedef struct { char p[0x1f90]; void *bloodgush; } EffectTable;
 
-extern void __ct__4PartFP5ModelissifiRC4Vec4RC5ColorUcUciiii(S *, void *, int, u16, u16, int, float, int, V4 *, RGB, u8, u8, int, int, int, int);
+extern S *__ct__4PartFP5ModelissifiRC4Vec4RC5ColorUcUciiii(S *, void *, int, u16, u16, int, float, int, V4 *, RGB, u8, u8, int, int, int, int);
 extern void alloc__13Pool_801c06c4Fi(R3 *, void *, S *);
 void fn_801959cc(EffectTable *o, void *a, int b, V4 *c, short d, RGB h, u8 e, u8 f) {
     S s;

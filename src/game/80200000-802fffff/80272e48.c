@@ -24,14 +24,14 @@ typedef struct {
     int va4;
 } D;
 extern char D_80314708[], D_80316cf0[], D_8033e5e0[];
-extern void fn_80049c1c(Vec *, int, int);
+extern void fn_80049c1c(Vec *, int, const char *);
 static inline void clear(Vec *v) {
     u32 i;
     v->f = 1;
     v->n = 0;
     for (i = 0; i < v->cap; i++) v->d[i] = 0;
 }
-D *fn_80272e48(D *o, const V4 *p, int a, int b, int c, int d, int e, u8 f, float k1, float k2, float k3) {
+D *fn_80272e48(D *o, const V4 *p, float k1, float k2, int a, int b, int c, int d, float k3, int e, u8 f) {
     o->vt = D_80314708;
     o->vt = D_80316cf0;
     o->v4 = 0;

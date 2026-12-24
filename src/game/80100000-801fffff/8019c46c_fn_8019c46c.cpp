@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 struct U16Value { u16 value; U16Value(u16 v) : value(v) {} };
-U16Value a(0x7fff);
-U16Value b(0x4000);
+static U16Value a(0x7fff);
+static U16Value b(0x4000);
 struct Matrix44 {
     f32 m[16];
     Matrix44(f32 a0, f32 a1, f32 a2, f32 a3, f32 a4, f32 a5, f32 a6, f32 a7,
@@ -23,21 +23,21 @@ struct Vec4 {
     Vec4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     f32 Length() const { return My_sqrtf(x * x + y * y + z * z); }
 };
-Matrix44 matrix(1.0f, 0.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f, 0.0f,
+static Matrix44 matrix(1.0f, 0.0f, 0.0f, 0.0f,  0.0f, 1.0f, 0.0f, 0.0f,
                 0.0f, 0.0f, 1.0f, 0.0f,  0.0f, -2000.0f, 0.0f, 1.0f);
-Vec4 v1(0.0f, 1.0f, 0.0f);
-Vec4 v2(-1.0f, 1.0f, -1.0f);
-Vec4 v3(1.0f, 2.0f, 1.0f);
-f32 k0 = 1.0f / Vec4(0.0f, 12.0f, 6.0f).Length();
-f32 k1 = 1.0f / Vec4(0.0f, 25.0f, 10.0f).Length();
-f32 k2 = 1.0f / Vec4(0.0f, 40.0f, 25.0f).Length();
-f32 k3 = 1.0f / Vec4(0.0f, 60.0f, 35.0f).Length();
-f32 k4 = 1.0f / Vec4(0.0f, 80.0f, 45.0f).Length();
-f32 k5 = 1.0f / Vec4(0.0f, 120.0f, 65.0f).Length();
-f32 k6 = 1.0f / Vec4(0.0f, 6.0f, 8.0f).Length();
-f32 k7 = 1.0f / Vec4(0.0f, 10.0f, 15.0f).Length();
-f32 k8 = 1.0f / Vec4(0.0f, 25.0f, 30.0f).Length();
-f32 k9 = 1.0f / Vec4(0.0f, 50.0f, 60.0f).Length();
-f32 k10 = 1.0f / Vec4(0.0f, 60.0f, 75.0f).Length();
-f32 k11 = 1.0f / Vec4(0.0f, 80.0f, 100.0f).Length();
-f32 k12 = 9.82f * D_80478758 * D_80478758 * 0.125f;
+static Vec4 v1(0.0f, 1.0f, 0.0f);
+static Vec4 v2(-1.0f, 1.0f, -1.0f);
+static Vec4 v3(1.0f, 2.0f, 1.0f);
+static f32 k0 = 1.0f / Vec4(0.0f, 12.0f, 6.0f).Length();
+static f32 k1 = 1.0f / Vec4(0.0f, 25.0f, 10.0f).Length();
+static f32 k2 = 1.0f / Vec4(0.0f, 40.0f, 25.0f).Length();
+static f32 k3 = 1.0f / Vec4(0.0f, 60.0f, 35.0f).Length();
+static f32 k4 = 1.0f / Vec4(0.0f, 80.0f, 45.0f).Length();
+static f32 k5 = 1.0f / Vec4(0.0f, 120.0f, 65.0f).Length();
+static f32 k6 = 1.0f / Vec4(0.0f, 6.0f, 8.0f).Length();
+static f32 k7 = 1.0f / Vec4(0.0f, 10.0f, 15.0f).Length();
+static f32 k8 = 1.0f / Vec4(0.0f, 25.0f, 30.0f).Length();
+static f32 k9 = 1.0f / Vec4(0.0f, 50.0f, 60.0f).Length();
+static f32 k10 = 1.0f / Vec4(0.0f, 60.0f, 75.0f).Length();
+static f32 k11 = 1.0f / Vec4(0.0f, 80.0f, 100.0f).Length();
+static f32 k12 = 9.82f * D_80478758 * D_80478758 * 0.125f;

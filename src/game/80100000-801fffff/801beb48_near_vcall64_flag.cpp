@@ -11,11 +11,11 @@ struct Ent_SET_USE_TARGET {
     u32 state;
 };
 extern char D_8035B330[];
-extern "C" u8 fn_80066434(void);
+extern "C" u8 fn_80066434(Ent_SET_USE_TARGET *);
 extern "C" Class_v80316cf0 *EntityManager_get_entity_mapped(char *, u16);
 u8 fn_801beb48(Ent_SET_USE_TARGET *p, void *a) {
     u8 r = 0;
-    if (fn_80066434() != 0) {
+    if (fn_80066434(p) != 0) {
         if (EntityManager_get_entity_mapped(D_8035B330, p->x4)->vf108(a) != 0) {
             if (p->state == 0) r = 1;
         }

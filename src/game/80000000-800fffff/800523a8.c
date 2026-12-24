@@ -78,7 +78,7 @@ static inline C3 col(O *o) { return o->stats->gore_colour; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline float sq(float v) { return v * v; }
 extern const float sda_m7f58;
-void fn_800523a8(O *o, const V4 *p) {
+void fn_800523a8(O *o, const V4 *p, u8 dead, int type) {    /* 8004cdb4 is called with r5 and r6 loaded; not read here */
     V4 v;
     float dd[4];
     V4 *d = (V4 *)dd;

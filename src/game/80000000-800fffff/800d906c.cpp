@@ -18,7 +18,7 @@ typedef struct { B *parts; int count; } Sk;
 typedef struct { Q *rotations; V3 *positions; char p8[4]; u16 frame_count; } K;
 typedef struct { float m[16]; } M;
 typedef struct { Sk *skeleton; K *clip; char p8[0xc]; M *matrices; char p18[8]; int frame; float time; char p28[0x30]; char matrix[0x40]; u8 has_matrix; } P;
-extern "C" void fn_8007b79c(float t, Q *out, Q *a, Q b);
+extern "C" Q fn_8007b79c(const Q *a, Q b, float t);
 extern "C" void ToMatrix__4QuatCFP3M44(Q *q, M *m);
 extern "C" void fn_800da588(M *m, void *x);
 static inline V3 Lerp(const V3 &a, const V3 &b, float t) { return a + (b - a) * t; }
@@ -50,7 +50,7 @@ extern "C" void fn_800d906c(P *p) {
         Q o;
         B *b;
         M *m;
-        fn_8007b79c(t, &o, &qa[i], qb[i]);
+        o = fn_8007b79c(&qa[i], qb[i], t);
         q.x = o.x;
         q.y = o.y;
         q.z = o.z;

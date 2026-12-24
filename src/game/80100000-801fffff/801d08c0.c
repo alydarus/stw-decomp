@@ -8,7 +8,7 @@ typedef struct TargetAcquireArea { char p[0x44]; Guard **guards; unsigned x48; u
 typedef struct PursueArea { char p[0x38]; unsigned alliance_group; char p3c[0xc]; TargetAcquireArea *target_acquire_area; } PursueArea;
 typedef struct Character { char p[0x232]; char alliance_group; } Character;
 extern int D_8038ca98[];
-extern void fn_801e79a8(char *);
+extern int fn_801e79a8(char *, Character *);
 extern int FUN_801e7a20(char *, int);
 extern void fn_801d8b34(Order *, Character *, int);
 static inline void body(PursueArea *area, Character *c, int enter, int zero) {
@@ -16,7 +16,7 @@ static inline void body(PursueArea *area, Character *c, int enter, int zero) {
     TargetAcquireArea *acquire;
     if (((1 << (u8)area->alliance_group) & D_8038ca98[(u8)c->alliance_group]) != 0) {
         if ((u8)enter) {
-            fn_801e79a8(area->target_acquire_area->targets);
+            fn_801e79a8(area->target_acquire_area->targets, c);
         } else {
             acquire = area->target_acquire_area;
             if ((u8)FUN_801e7a20(acquire->targets, (int)c)) {

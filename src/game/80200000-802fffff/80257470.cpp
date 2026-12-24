@@ -9,7 +9,7 @@ struct H { char p[0x58]; W *x58; char p5c[4]; void *x60; };
 struct G { char p[0x20]; H *x20; };
 struct O { char p[4]; float x4; float x8; char pc[0x30 - 0xc]; G *x30; };
 extern "C" void *sda_m7538;
-extern "C" u8 fn_802575f4(O *, void *, const V4 *);
+extern "C" u8 fn_802575f4(O *);
 extern "C" u8 fn_80163224(void *, V4 *, V4 *, V4 *);
 extern "C" void fn_80071978(void *, V4 *, float *);
 extern "C" void fn_80257694(O *, void *, const V4 *, u8, V4 *, u8, V4 *);
@@ -23,7 +23,7 @@ void fn_80257470(O *o, void *a, const V4 *p) {
     V4 *q;
     u8 r1;
     u8 r2;
-    if (fn_802575f4(o, a, p)) return;
+    if (fn_802575f4(o)) return;
     q = o->x30->x20->x58->v20();
     t.x = q->x;
     t.y = q->y;

@@ -13,7 +13,7 @@ struct Activity {
         flags = __rlwimi(flags, 0, 4, 27, 27);
         owner = o; id = i;
     }
-    void Init(int a0, int a1, int a2);
+    void Init(int a0, int a1, u8 a2);
 };
 struct D_803117cc : Activity {
     virtual void d0();

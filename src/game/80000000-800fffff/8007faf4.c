@@ -8,7 +8,7 @@ extern unsigned sda13_m7438;
 
 extern unsigned strlen(char *);
 
-extern void strcpy(char *, char *);
+extern char *strcpy(char *, char *);
 
 extern int stricmp(char *, char *);
 

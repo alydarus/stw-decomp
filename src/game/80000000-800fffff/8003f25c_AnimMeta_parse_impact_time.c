@@ -1613,7 +1613,7 @@ static inline u8 getf(char *s, const char *key, float *v) {
     }
     return 0;
 }
-void AnimMeta_parse_impact_time(O *o, char *s) {
+void AnimMeta_parse_impact_time(O *o, char *s, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     int v;
     float f;
     float z;

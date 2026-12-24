@@ -44,7 +44,7 @@ extern "C" void *sda13_m6a54;
 extern "C" float sda13_m8000;
 extern "C" void fn_80193fbc(void *, int, int, int);
 extern "C" bool neg_minus_one(void *, int);
-extern "C" void Light__5BurnsFP9Charactersfi(void *, Unit *, float, int, Owner *);
+extern "C" void Light__5BurnsFP9Charactersfi(void *, Unit *, int, float, Owner *);
 extern "C" void fn_80275488(void *, int *);
 static inline void Show(int which, u8 bright) {
     Group &g = sda13_m69c0->At(which);
@@ -76,7 +76,7 @@ extern "C" void fn_801ee32c(Beam *o) {
                     Show(o->trail, bright);
                     shown = true;
                 }
-                Light__5BurnsFP9Charactersfi(D_803c8678, o->hit[i].Raw(), 3.0f, damage, o->owner);
+                Light__5BurnsFP9Charactersfi(D_803c8678, o->hit[i].Raw(), damage, 3.0f, o->owner);
                 o->hit[i].Clear();
             }
         }

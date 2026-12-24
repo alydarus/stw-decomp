@@ -26,7 +26,7 @@ inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0,
 /* constructor 80064450, no destructor */
 struct Item_80064450 { int x0[8]; Item_80064450(); };
 struct Array { Item_80064450 *p; int n; };
-extern "C" void BoxArray_Alloc(Array *a, int n) {
+extern "C" void BoxArray_Alloc(Array *a, int n, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
     a->p = new Item_80064450[n];
     a->n = n;
 }

@@ -74,7 +74,7 @@ extern int sda_m6630;
 void fn_801c8300(O *);
 void fn_800468e0(A *, int, int, int);
 void fn_801c8784(O *);
-void Light__5BurnsFP9Charactersfi(void *, A *, int, G *, f32);
+void Light__5BurnsFP9Charactersfi(void *, A *, int, f32, G *);
 f32 Rng_float(void *);
 void *fn_8015e8dc(A *, int);
 void fn_801806ac(int *, void *);
@@ -124,7 +124,7 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0),
             if (x2c) x30 = 7;
             else x30 = 7;
         } else {
-            Light__5BurnsFP9Charactersfi(D_803c8678, a, 0, g, 30.0f);
+            Light__5BurnsFP9Charactersfi(D_803c8678, a, 0, 30.0f, g);
             if (f && a->f233.a1) {
                 if (a->anim_id == 1 || a->anim_id == 2) x18 = 0.1f * Rng_float(&sda_m6630) + 0.05f;
                 else x18 = 0.25f * Rng_float(&sda_m6630) + 0.2f;

@@ -90,7 +90,7 @@ extern char *sda13_m7504;
 extern float sda13_m74b8;
 extern float sda13_m7ef8;
 extern "C" u32 strlen(const char *);
-extern "C" void FUN_800d17bc(char *, u8, const Vector4 &, u8, float);
+extern "C" void FUN_800d17bc(char *, u8, const Vector4 &, float, u8);
 /* ORIGINAL READS UNSET VALUE: Vector4(a, b, c) and Vector4(v) leave w unset, so the w of p + offset below is copied
    unset (DOL 0x80077a20 stfs f27, f27 is never written; fix for PC port: set w) */
 extern "C" u8 fn_8007774c(Font *o, const char *s, const Vector3 *pos, Run *out, float scale, float depth) {
@@ -134,7 +134,7 @@ extern "C" u8 fn_8007774c(Font *o, const char *s, const Vector3 *pos, Run *out, 
                 case 'A': case 'B': case 'C': case 'D': case 'E': case 'F': case 'G':
                 case 'H': case 'I': case 'J': case 'K': case 'L': case 'M': case 'N':
                     if (sda13_m7504 != 0)
-                        FUN_800d17bc(sda13_m7504 + 0xcbc, code - 'A', p + Vector4(scale / 2.0f, 0.0f, 0.0f), o->baseColour.a, scale);
+                        FUN_800d17bc(sda13_m7504 + 0xcbc, code - 'A', p + Vector4(scale / 2.0f, 0.0f, 0.0f), scale, o->baseColour.a);
                     p.x += scale;
                     break;
                 }

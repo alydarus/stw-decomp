@@ -94,7 +94,7 @@ extern u32 D_8038ca98[];
 double cos(double);
 double sin(double);
 void fn_80071c04(void *, const P_80071c04 *, f32, S_80071c04 **, int, u8 *);
-u8 fn_8005f108(void *, V4_801ca6f4 *, V4_801ca6f4 *, Hit_801ca6f4 *, int, int, f32);
+u8 fn_8005f108(void *, V4_801ca6f4 *, V4_801ca6f4 *, f32, Hit_801ca6f4 *, int, int);
 }
 static inline void rotY(V3_801ca6f4 *o, V3_801ca6f4 *v, f32 a) {
     f32 c = (f32)cos(a);
@@ -191,7 +191,7 @@ extern "C" u8 FUN_801ca6f4(E_801ca6f4 *self, f32 th, f32 ang, E_801ca6f4 *target
         d = V4_801ca6f4(dv.x, dv.y, dv.z);
         d.normalize();
         d *= range;
-        if (fn_8005f108(D_80478748, &p, &d, &hit, 1, 0, 0.5f)) {
+        if (fn_8005f108(D_80478748, &p, &d, 0.5f, &hit, 1, 0)) {
             f32 hd;
             hd = hit.x14 * range;
             if (hd * hd < dv.x * dv.x + dv.y * dv.y + dv.z * dv.z) {

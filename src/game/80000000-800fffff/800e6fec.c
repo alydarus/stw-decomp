@@ -13,7 +13,7 @@ typedef struct Q { char p0[0x2c]; P *x2c; } Q;
 typedef struct O { u8 x0; char p1[0xfc - 1]; P *xfc; char p100[4]; Q *x104; char p108[0x12c - 0x108]; int x12c; u8 x130; } O;
 extern char D_802f9958[];
 extern u32 D_8038ca98[];
-u8 fn_8012b22c(Q *, P *, float, int, int);
+u8 fn_8012b22c(Q *, P *, int, int, float);
 #define DECL(S) struct Ring *r_; struct Slot *S; s8 i_; s8 st_; s32 k_;
 void fn_800e6fec(O *o, P *p) {
     char *m = (char *)o;
@@ -29,7 +29,7 @@ void fn_800e6fec(O *o, P *p) {
     }
     if (!((1 << p->x232) & D_8038ca98[(unsigned char)o->xfc->x232])) {
         o->x130++;
-    } else if (p == o->x104->x2c || fn_8012b22c(o->x104, p, -1.0f, 0, 1)) {
+    } else if (p == o->x104->x2c || fn_8012b22c(o->x104, p, 0, 1, -1.0f)) {
         DECL(s2)
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 4, D_802f9958 + 0x586, s2)

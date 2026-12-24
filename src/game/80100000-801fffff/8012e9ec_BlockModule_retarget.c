@@ -11,7 +11,7 @@ typedef struct BlockModule {
     AIBits flags74;
     AIBits flags75;
 } BlockModule;
-void BlockModule_retarget(BlockModule *m, AIChar *c) {
+void BlockModule_retarget(BlockModule *m, AIChar *c, int unused) {
     f32 hx;
     f32 dx_new;
     f32 hz;

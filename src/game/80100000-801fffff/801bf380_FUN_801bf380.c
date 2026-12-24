@@ -16,7 +16,7 @@ typedef struct S_8035b330 {
 extern S_804575a0 D_804575A0;
 extern S_8035b330 D_8035B330;
 
-s32 fn_801bf380(void)
+s32 fn_801bf380(void *unused)
 {
     return D_804575A0.cur == D_8035B330.x3edc;
 }

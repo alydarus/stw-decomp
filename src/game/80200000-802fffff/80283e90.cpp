@@ -11,8 +11,8 @@ struct H {
 extern "C" void fn_801edb64(void *);
 struct B0 { int a; O *o; int b; };
 struct Activity_80311bc0 : B0 { virtual ~Activity_80311bc0(); };
-struct Mid : Activity_80311bc0 { ~Mid() {} };
-struct Der : Mid {
+struct Mid_8033fad4 : Activity_80311bc0 { ~Mid_8033fad4() {} };
+struct Der : Mid_8033fad4 {
     int x10, x14;
     H h;
     void f();

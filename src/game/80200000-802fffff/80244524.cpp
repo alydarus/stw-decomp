@@ -3,8 +3,8 @@
 /* Item of the "dirt plume" effect (type 0x18 in 80193aec; the files are dirt_plume_*.dat, 80243b78).
    sprite, pool: arguments of 80243b78. Pool fields as in 80243918, which sets them up; used is the bitmap. block: the number
    taken. quads: handles of its sixteen quads. Box is the record of 80081c08.
-   GC 8024456c stores the incoming f1 in the fourth lane (+0x164). 80243b78 passes the two array addresses
-   but does not set that lane explicitly. Preserve the existing f1 parameter without assigning it a meaning. */
+   GC 8024456c stores a never-written f1 in the fourth lane (+0x164): 80243b78 passes the two array addresses
+   and no float. */
 #include "match/ctx.h"
 
 /* Sets up a one-block tile holder: takes a block from pool p0, collects up to 16 tiles and loads the palette q0.
@@ -46,7 +46,8 @@ static inline u16 palloc(Pool *pl) {
     if (pl->used[pl->next] & (1 << (pl->next & 7))) pl->next = 0xffff;
     return found;
 }
-extern "C" void fn_80244524(T *t, Pool *p0, Q *q0, void *a, void *b, float f) {
+extern "C" void fn_80244524(T *t, Pool *p0, Q *q0, void *a, void *b) {
+    float w;    /* ORIGINAL READS UNSET VALUE: the only caller 80243b78 loads no float; the DOL stores a never-written f1 */
     u32 n;
     Q *q;
     int qx;
@@ -60,7 +61,7 @@ extern "C" void fn_80244524(T *t, Pool *p0, Q *q0, void *a, void *b, float f) {
     t->box.corner.x = 0.0f;
     t->box.corner.y = 0.0f;
     t->box.corner.z = 0.0f;
-    t->box.xc = f;
+    t->box.xc = w;
     t->box.extent.x = 0.0f;
     t->box.extent.y = 0.0f;
     t->box.extent.z = 0.0f;

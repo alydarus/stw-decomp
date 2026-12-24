@@ -17,7 +17,7 @@ extern void *sda_m7708;
 extern char *sda_m7504;
 extern "C" {
 X *fn_801b8050(void *);
-void fn_801b80b8(void *, void *, void *, const V4 *, V4 *, float);
+void fn_801b80b8(float, void *, void *, void *, const V4 *, V4 *);
 double atan2(double, double);
 void fn_801b7ddc(X *);
 void fn_80040aac(void *, void *, float);
@@ -27,7 +27,7 @@ extern "C" X *fn_801b782c(void *a, const V4 &p, G *obj, void *tgt, void *e, u8 b
     V4 loc;
     X *x = fn_801b8050(a);
     if (!x) return 0;
-    fn_801b80b8(a, tgt, e, &p, &loc, f);
+    fn_801b80b8(f, a, tgt, e, &p, &loc);
     void *t = tgt;
     if (f >= 0.75f) t = 0;
     x->pos = p;

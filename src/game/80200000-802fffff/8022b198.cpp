@@ -32,7 +32,7 @@ extern void fn_80222328(char *, void *);
 extern void fn_80222030(char *, void *);
 extern void fn_8015a14c(int, void *, int);
 extern void fn_80222f54(char *, void *, int, int, f32);
-extern void fn_800714f0(f32, void *, void *, int, V4 *, int, int, int);
+extern void fn_800714f0(void *, void *, f32, int, V4 *, int, int, int);
 extern void Entity_trigger_self(O *);
 extern void EntityManager_trigger(void *, void *, O *);
 extern void fn_8022b664(O *);
@@ -101,7 +101,7 @@ void fn_8022b198(O *o) {
             s.x = sda2_m3a60;
             s.y = 2.0f;
             s.z = 2.0f;
-            fn_800714f0(e->x10, sda_m7538, o->x24, e->xc, &s, 1, o->x9c, 0);
+            fn_800714f0(sda_m7538, o->x24, e->x10, e->xc, &s, 1, o->x9c, 0);
         }
         Entity_trigger_self(o);
         if (o->x64 && o->x98 == 0) EntityManager_trigger(D_8035b330, o->x64, o);

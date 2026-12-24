@@ -6,7 +6,7 @@ typedef struct { char p[0x203]; u8 b203; } GB;
 typedef struct { char p[0x7c]; int x7c; } GC;
 extern GA D_803a7ed0; extern GB D_80447ecc; extern GC D_8038d3c8;
 void fn_80089440(void);
-void fn_800404ac(void) {
+void fn_800404ac(void *character) {    /* the callers pass the character in r3; not read here */
     if (D_803a7ed0.b2c) {
         if (!D_80447ecc.b203) {
             u8 c = 0;

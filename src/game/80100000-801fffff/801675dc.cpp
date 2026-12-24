@@ -35,7 +35,11 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct V4 { f32 x, y, z, w; };
+struct V4 {
+    f32 x, y, z, w; /* ORIGINAL READS UNSET VALUE: never written, the fourth component of the vector */
+    V4() {}
+    V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
+};
 struct P { char p[0xa9]; unsigned char xa9; };
 struct O { char p[0x1c]; P *x1c; char p20[0x70 - 0x20]; V4 v; };
 extern f32 sda2_m5adc;
@@ -45,8 +49,8 @@ static inline bool small(f32 x) {
     if (x <= 0.01f && -0.01f <= x) r = true;
     return r;
 }
-extern "C" void fn_80167818(O *, f32, int, int, V4 *);
-extern "C" void fn_801675dc(O *o, f32 t, f32 u, f32 w, int a, int b, V4 *out) {
+extern "C" void fn_80167818(O *, f32, const V4 *, const V4 *, V4 *);
+extern "C" void fn_801675dc(O *o, f32 t, const V4 *a, const V4 *b, V4 *out) {
     if (t > 0.0f && !(small(o->v.x) && small(o->v.z))) {
         out->x = o->v.x;
         out->y = o->v.y;
@@ -65,9 +69,6 @@ extern "C" void fn_801675dc(O *o, f32 t, f32 u, f32 w, int a, int b, V4 *out) {
         out->z *= s;
         if (o->x1c->xa9) fn_80167818(o, t, a, b, out);
     } else {
-        out->x = 0.0f;
-        out->y = 0.0f;
-        out->z = 0.0f;
-        out->w = w;
+        *out = V4(0.0f, 0.0f, 0.0f);
     }
 }

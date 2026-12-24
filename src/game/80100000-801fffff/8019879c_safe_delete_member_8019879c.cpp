@@ -7,5 +7,5 @@ extern "C" void __destroy_new_array(int, void *);
 struct Inner { int a, b; unsigned h; ~Inner() { if (h != 0) { __destroy_new_array(h, fn_80197f18); h = 0; } } };
 struct Sub { Inner i; ~Sub() {} };
 struct V { virtual void f_800bc6f4(); };    /* the first slot of the shared interface; all 12 are in 80193f64 */
-struct T : V { /* vtable 0x803396CC */ int pad[3]; Sub m; ~T() {} };
-extern "C" T** fn_8019879c(T **pp) { if (*pp) delete *pp; *pp = 0; return pp; }
+struct T_803396cc : V { /* vtable 0x803396CC */ int pad[3]; Sub m; ~T_803396cc() {} };
+extern "C" T_803396cc** fn_8019879c(T_803396cc **pp) { if (*pp) delete *pp; *pp = 0; return pp; }

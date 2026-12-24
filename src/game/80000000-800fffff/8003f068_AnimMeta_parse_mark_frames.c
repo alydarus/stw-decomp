@@ -1596,7 +1596,7 @@ static inline u8 NextNumber(char **text, const char *key, u32 *value) {
     }
     return 0;
 }
-void AnimMeta_parse_mark_frames(Metadata *m, char *text) {
+void AnimMeta_parse_mark_frames(Metadata *m, char *text, int index) {    /* index: 8003cc60 passes the animation number in r5; not read here */
     Key *key;
     KeyTable keys;
     Mark found[11];

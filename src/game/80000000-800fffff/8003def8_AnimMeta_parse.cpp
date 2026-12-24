@@ -1636,7 +1636,7 @@ static inline bool Find(const char *text, const char *key, const char *fmt, void
     }
     return false;
 }
-extern "C" void AnimMeta_parse(Anim *a, char *text) {
+extern "C" void AnimMeta_parse(Anim *a, char *text, int index, int checks) {    /* 8003cc60 passes the animation number in r5 and 0 for ANIM_METADATA_NO_CHECKS, else 1, in r6; not read here */
     u8 x30 = 0;
     u8 x29 = 0;
     a->meta.f7 = 1;

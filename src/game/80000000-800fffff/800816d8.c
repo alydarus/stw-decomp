@@ -9,7 +9,7 @@ typedef struct { char p[0x40]; int x40; char q[0x88 - 0x44]; float near_z; float
 extern C sda2_m2144;
 extern float sda_m7ed0;
 extern float fn_8001bf60(float *, float *);
-extern void GXSetFog(void *, C, float, float, float, float);
+extern void GXSetFog(void *, float, float, float, float, C);
 void fn_800816d8(O *o, u8 flag) {
     C col;
     f32 f;
@@ -22,8 +22,8 @@ void fn_800816d8(O *o, u8 flag) {
     f = 45.254833f + (f32)o->x40;
     r = fn_8001bf60(&o->far_z, &f) - 45.254833f;
     if (flag) {
-        GXSetFog(o->fog_type, col, 0.0f, r * sda_m7ed0, o->near_z, o->far_z);
+        GXSetFog(o->fog_type, 0.0f, r * sda_m7ed0, o->near_z, o->far_z, col);
     } else {
-        GXSetFog(o->fog_type, col, 0.0f, r, o->near_z, o->far_z);
+        GXSetFog(o->fog_type, 0.0f, r, o->near_z, o->far_z, col);
     }
 }

@@ -115,7 +115,7 @@ float fabsf_ptr(float *);
 u8 fn_80048a60(Fighter *, Vec4 *, Vec4 *, float);
 int Character_TakeMeleeHit(Fighter *, Fighter *, int);
 void fn_801dded4(Swing *, Fighter *);
-int fn_801dda74(Swing *s);
+int fn_801dda74(Swing *s, int unused);
 }
 /* squared distance on the ground */
 static inline float GroundDistSq(const Vec4 &a, const Fighter *b) { float dz = a.z - b->z; float dx = a.x - b->x; return dx * dx + dz * dz; }
@@ -131,7 +131,7 @@ static inline Matrix *JointOf(Fighter *f, Skeleton *k, int id) {
     return &f->joint[slot];
 }
 /* hits everybody around the owner that the swing reaches */
-int fn_801dda74(Swing *s) {
+int fn_801dda74(Swing *s, int unused) {
     int any = 0;
     Vec4 facing;
     Vec4 from;

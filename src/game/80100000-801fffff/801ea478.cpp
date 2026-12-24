@@ -10,7 +10,7 @@ extern "C" void *fn_8001e6fc(unsigned long, void *);
 inline void *operator new(unsigned long n, void *place) { return fn_8001e6fc(n, place); }
 struct T { char p[0x2c]; T(void *); };
 extern "C" void fn_801eaea0(E *, int, int, int, float, float);
-extern "C" void fn_801ea478(void *p, int a, int b, float x, float y) {
+extern "C" void fn_801ea478(void *p, int a, float x, float y, int b) {
     E *e = (E *)(int)p;
     if (e->st != 0xab) {
         fn_8001e6c4(e);

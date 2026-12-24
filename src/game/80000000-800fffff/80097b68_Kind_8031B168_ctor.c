@@ -68,7 +68,7 @@ static const char *earlierText[33] = {
     "ENV.TM2",
     "DATA\\CHR_MDLS\\STONE\\STONE",
 };
-Kind_8031B168 *__ct__13Kind_8031B168Fiii(Kind_8031B168 *o, int k, int a) {
+Kind_8031B168 *__ct__13Kind_8031B168Fiii(Kind_8031B168 *o, int k, int a, int unused) {
     char *nm;
     char buf[0x100];
     char path[0x100];

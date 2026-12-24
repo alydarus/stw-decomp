@@ -97,7 +97,7 @@ inline static void ensure(Gm *g)
     }
     g->xe4 = 1;
 }
-A *fn_80258dac(A *s, Owner *o, T6 *t, s16 n)
+A *fn_80258dac(A *s, Owner *o, T6 *t, s16 n, f32 unused)
 {
     init0(s, o, 0, 1);
     s->id = 0xc5;

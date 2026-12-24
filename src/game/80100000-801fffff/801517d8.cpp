@@ -113,7 +113,7 @@ double cos(double);
 
 double sin(double);
 void fn_8006a8f0(DB3 *, A *, V4 *, int, int, int, int, int, V4 *);
-void fn_80247450(f32, void *, A *, int);
+int fn_80247450(void *, A *, int, f32);
 }
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(A *e, int id, u8 loop) {
@@ -331,7 +331,7 @@ tail:
             idx = t->x62a;
             if (idx >= t->x4) idx = t->x624[0];
         }
-        fn_80247450(1.0f, sda_m69c0->x44, a, (s8)idx);
+        fn_80247450(sda_m69c0->x44, a, (s8)idx, 1.0f);
     }
 }
 void use_d(A *a, u8 p3, u8 p4, s8 p5, int p6) { new D_80323a4c(a, p3, p4, p5, p6); }

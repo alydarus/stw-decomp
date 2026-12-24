@@ -2,7 +2,7 @@
 /* Names: count, slot[500] and effect[500] with type, id and system as in 80194014; the debug overlay 8019ad50 prints
    count as "Total handles in use : %d of %d" with 500. */
 /* The third argument stays in r5: no register moves before the bctrl, the caller 8027988c sets it, and the overrides of
-   slot 7 (800e36d4, 801c01d8) read it. */
+   slot 7 (800e36d4, 801c01d8) read it. The same holds for the float in f1. */
 //CPP
 #include "match/ctx.h"
 
@@ -10,7 +10,7 @@
  * vtables of this shape (0x8031c1e4 to 0x80342594), all of which override slot 4; every other slot that a
  * pool does not override points to the same empty default body, so each slot is named after the address
  * of that body, and slot 4 after its override in the first of them (0x8031c1e4). Arguments: the overrides
- * take the index inside the pool in r4; those of slots 7, 8 and 9 also read r5 (800e36d4, 801c01d8;
+ * take the index inside the pool in r4; those of slots 7, 8 and 9 also read r5 (800e36d4, 801c01d8, these two also f1;
  * 8019f46c, 801a3460; 802259c4). Slots 10 and 11 have no override; their extra arguments come from the
  * callers of 80193fbc (r5, r6 = 3) and 80193f64 (r5 = 0x28, f1). */
 struct V800bc6f4 {
@@ -21,7 +21,7 @@ struct V800bc6f4 {
     virtual void f_800b9b48(int);
     virtual void f_800bc704(int);
     virtual void f_800bc708(int);
-    virtual int f_800bc70c(int, int);
+    virtual int f_800bc70c(int, int, f32);
     virtual void f_800bc714(int, int);
     virtual void f_800bc718(int, int);
     virtual void f_800bc720(int, int, int);
@@ -43,11 +43,11 @@ struct EffectTable {
     Effect effect[500];
 };
 
-extern "C" int fn_80194284(EffectTable *table, int h, int a) {
+extern "C" int fn_80194284(EffectTable *table, int h, int a, f32 b) {
     if (h != -1) {
         int e = table->slot[h];
         if (e != -1) {
-            return table->effect[e].system->f_800bc70c(table->effect[e].id, a);
+            return table->effect[e].system->f_800bc70c(table->effect[e].id, a, b);
         }
     }
     return 0;

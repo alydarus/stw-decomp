@@ -16,7 +16,7 @@ extern void fn_801bc09c(void);
 extern void fn_801bb8b4(void);
 extern char D_8032f950[];
 extern float D_803c8514[16];
-extern void fn_800da704(void);
+extern void __ct__13Tint_800da704Fv(void);
 extern void fn_801bcf08(void);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
@@ -38,7 +38,7 @@ O *__ct__13Part_801bc0a0Fv(O *o) {
     o->pool.used = 0;
     o->pool.sprites = 0;
     n = o->pool.count;
-    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->pool.count; i++) {
     }
     o->emitter.count = 0x14;
@@ -46,7 +46,7 @@ O *__ct__13Part_801bc0a0Fv(O *o) {
     o->emitter.used = 0;
     o->emitter.sprites = 0;
     n = o->emitter.count;
-    o->emitter.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->emitter.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->emitter.count; i++) {
     }
     o->projectiles.vtbl = D_8032f998;
@@ -79,7 +79,7 @@ O *__ct__13Part_801bc0a0Fv(O *o) {
     o->pool3.used = 0;
     o->pool3.sprites = 0;
     n = o->pool3.count;
-    o->pool3.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->pool3.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->pool3.count; i++) {
     }
     o->next3 = 0;
@@ -88,7 +88,7 @@ O *__ct__13Part_801bc0a0Fv(O *o) {
     o->trail_pool.used = 0;
     o->trail_pool.sprites = 0;
     n = o->trail_pool.count;
-    o->trail_pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800da704, 0, 0x48, n);
+    o->trail_pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__13Tint_800da704Fv, 0, 0x48, n);
     for (i = 0; i < o->trail_pool.count; i++) {
     }
     o->trail_next = 0;
