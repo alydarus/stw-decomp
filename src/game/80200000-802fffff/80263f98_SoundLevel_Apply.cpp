@@ -5,7 +5,7 @@
 typedef unsigned int u32;
 struct Voice {
     char p0[0x58];
-    u32 bus;    /* low three bits: index into the table of 8 at 0x8044ab24 */
+    u32 level_index;    /* low three bits: index into the table of 8 at 0x8044ab24 */
     char p5c[0x2c];
 };
 struct Stream : Voice {
@@ -31,11 +31,11 @@ extern "C" void SoundLevel_Apply(Level *level) {
     int k = level - D_8044ab24;
     Stream *first = &D_80449aa0;    /* r5: addi at 0x80263fbc, used at 0x80263fc8 and 0x80263ffc */
     D_8033e250[k] = (3.0f * (f * f) + f) / 4.0f;
-    if (k == (first->bus & 7)) SoundVoice_ApplyLevel(first);
+    if (k == (first->level_index & 7)) SoundVoice_ApplyLevel(first);
     for (i = 0; i < 2; i++)
-        if (k == (D_80449b2c[i].bus & 7)) SoundVoice_ApplyLevel(&D_80449b2c[i]);
+        if (k == (D_80449b2c[i].level_index & 7)) SoundVoice_ApplyLevel(&D_80449b2c[i]);
     for (i = 0; i < 4; i++)
-        if (k == (D_80449c44[i].bus & 7)) SoundVoice_ApplyLevel(&D_80449c44[i]);
+        if (k == (D_80449c44[i].level_index & 7)) SoundVoice_ApplyLevel(&D_80449c44[i]);
     for (i = 0; i < 0x18; i++)
-        if (k == (D_80449e64[i].bus & 7)) SoundVoice_ApplyLevel(&D_80449e64[i]);
+        if (k == (D_80449e64[i].level_index & 7)) SoundVoice_ApplyLevel(&D_80449e64[i]);
 }

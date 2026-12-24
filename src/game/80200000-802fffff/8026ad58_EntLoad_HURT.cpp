@@ -52,13 +52,13 @@ struct Record {
     int x38;
     char p3c[0x4];
     int x40;
-    int x44;
-    int x48;
-    int x4c;
-    int x50;
+    int damage;
+    int interval;
+    int kind;
+    int who;
     char p54[0x4];
-    int x58;
-    int x5c;
+    int who_name;
+    int alliance;
 };
 struct EntityManager {
     char p0[0x38];
@@ -70,12 +70,12 @@ extern "C" L3_8033b640 *fn_8026ad58(EntityManager *self, Record **argp) {
     void *p = operator new(256, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033b640 *o = new (p) L3_8033b640;
     int loc[6];
-    loc[0] = s->x44;
-    loc[1] = s->x48;
-    loc[2] = s->x4c;
-    loc[3] = s->x50;
-    loc[4] = self->names + s->x58;
-    loc[5] = s->x5c;
+    loc[0] = s->damage;
+    loc[1] = s->interval;
+    loc[2] = s->kind;
+    loc[3] = s->who;
+    loc[4] = self->names + s->who_name;
+    loc[5] = s->alliance;
     Ent_HURT_init(o, loc, self->names);
     TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;

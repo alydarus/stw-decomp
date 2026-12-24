@@ -43,18 +43,18 @@ extern char D_8033E328[];
 extern "C" void Ent_ARTILLERY_init(Ent_ARTILLERY *, V *);
 struct Record {
     char p0[0x38];
-    int x38;
-    int x3c;
+    int origin_id;
+    int target_id;
     char p40[0x4];
-    int x44;
+    int blast_type;
 };
 extern "C" Ent_ARTILLERY *fn_8026d4bc(char *self, Record **argp) {
     Record *s = *argp;
     Ent_ARTILLERY *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARTILLERY;
     V v;
-    v.a = s->x38;
-    v.b = s->x3c;
-    v.c = s->x44;
+    v.a = s->origin_id;
+    v.b = s->target_id;
+    v.c = s->blast_type;
     Ent_ARTILLERY_init(o, &v);
     return o;
 }
