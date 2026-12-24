@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { float x, y, z, w; } V4;
 typedef struct { float x, y, z; } V3;
-typedef struct { V4 mn; V3 mx; } BB;
+typedef struct { V4 mn; V4 mx; } BB;    /* 80192254 stores all eight */
 typedef struct { u16 x0; char p2[2]; V3 *x4; char p8[4]; u8 xc; } MS;
 extern void PointCloud_GetBounds(MS *, BB *, int);
 extern const float sda2_m5528;

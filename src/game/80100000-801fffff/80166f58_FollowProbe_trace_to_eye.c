@@ -5,7 +5,7 @@ static inline void set3__(float *v, float a, float b, float c) { v[0] = a; v[1] 
 static inline void set4__(float *v, float a, float b, float c, float d) { v[0] = a; v[1] = b; v[2] = c; v[3] = d; }
 typedef unsigned char u8;
 #include "match/camera_state.h"
-typedef struct R { V4 v; V4 *p; int pad; short h; } R;
+typedef struct R { V4 v; V4 *p; float t; short h; short x1a; unsigned int x1c; } R;    /* the 0x20-byte contact that 8005f818 copies */
 extern u8 CameraProbe_RayNearestOrFarthest(FollowProbe *, void *, V4 *, R *, u8);
 u8 FollowProbe_trace_to_eye(FollowProbe *o, V4 *out, void *a, const V4 *b, u8 f) {
     R r;
