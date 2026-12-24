@@ -1,27 +1,20 @@
 /* Probe_ReactToSides @ 80257a54  EXACT with GC/2.7 -O4,s (variant bf) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "match/C/ctx_C.h"
-typedef struct S80257a54 {
-    char p0[0x4c];
-    BF8 x4c;
-    char p4d[0x17];
-    f32 x64;
-    f32 x68;
-} S80257a54;
-void Probe_ReactToSides(S80257a54 *arg0, char *arg1, char *arg2, u8 arg3, char *arg4, u8 arg5, void *unused) {
-    if ((arg3 == 0) || (arg5 == 0)) {
-        if (arg3 != 0) {
-            arg0->x4c.b4 = 1;
-            arg0->x4c.b5 = 0;
-            arg0->x64 = (f32) (-0.150000006f);
-            arg0->x68 = (f32) (0.5f);
+#include "match/camera_probe.h"
+/* turns away from the side that is blocked, when only one is */
+void Probe_ReactToSides(Probe *probe, void *target, const V4 *camera, u8 left_hit, void *left, u8 right_hit, void *right) {
+    if (left_hit == 0 || right_hit == 0) {
+        if (left_hit != 0) {
+            probe->flags.b4 = 1;
+            probe->flags.b5 = 0;
+            probe->side_speed = -0.15f;
+            probe->side_time = 0.5f;
             return;
         }
-        if (arg5 != 0) {
-            arg0->x4c.b4 = 1;
-            arg0->x4c.b5 = 0;
-            arg0->x64 = (f32) (0.150000006f);
-            arg0->x68 = (f32) (0.5f);
+        if (right_hit != 0) {
+            probe->flags.b4 = 1;
+            probe->flags.b5 = 0;
+            probe->side_speed = 0.15f;
+            probe->side_time = 0.5f;
         }
     }
 }

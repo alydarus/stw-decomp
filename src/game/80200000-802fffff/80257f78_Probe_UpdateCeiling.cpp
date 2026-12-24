@@ -9,7 +9,7 @@ typedef struct {
     unsigned char a : 1; unsigned char b : 1; unsigned char c : 1; unsigned char d : 1; unsigned char r4c : 4;
     unsigned char e : 1; unsigned char r4d : 7;
     char p4e[2];
-    float x50, x54, x58, x5c;
+    float height_step, height_sum, next_height_test, height_clear_at;
 } O;
 static inline unsigned char inside(const V3 *s, const V3 *c, float r) {
     if (s->x < c->x - r || s->x > c->x + r) return 0;
@@ -22,10 +22,10 @@ void Probe_UpdateCeiling(O *o, const V3 *p, const V3 *s) {
     if (o->c) switch (o->d) { case 0: {
         Q *q;
         o->a = o->b = 0;
-        o->x54 = 0.0f;
-        o->x50 = 0.0f;
-        o->x58 = 0.0f;
-        o->x5c = 0.0f;
+        o->height_sum = 0.0f;
+        o->height_step = 0.0f;
+        o->next_height_test = 0.0f;
+        o->height_clear_at = 0.0f;
         o->e = 0;
         q = o->q;
         V3 c = q->off * q->scl + *p;

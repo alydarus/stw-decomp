@@ -7,9 +7,9 @@
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
 struct W { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual V4 *v20(); };
-struct H { char p[0x58]; W *x58; char p5c[4]; void *x60; };
-struct G { char p[0x20]; H *x20; char p24[0x40 - 0x24]; float x40, x44, x48; };
-struct O { char p[0x30]; G *x30; };
+struct H { char p[0x58]; W *target; char p5c[4]; void *collision; };
+struct G { char p[0x20]; H *camera; char p24[0x40 - 0x24]; float dir_x, dir_y, dir_z; };
+struct O { char p[0x30]; G *orbit; };
 struct R1 { char p[0x28]; };
 struct R2 { char p[0x20]; };
 extern "C" u8 Probe_SkipSideTest(O *);
@@ -31,13 +31,13 @@ void Probe_TestSides(O *o, void *a, const V4 *p) {
     int k;
     V4 *q;
     if (Probe_SkipSideTest(o)) return;
-    q = o->x30->x20->x58->v20();
+    q = o->orbit->camera->target->v20();
     t = *q;
-    nx = -o->x30->x40;
-    y = o->x30->x44;
-    z = o->x30->x48;
+    nx = -o->orbit->dir_x;
+    y = o->orbit->dir_y;
+    z = o->orbit->dir_z;
     set4(&u, p->x + z, p->y + y, p->z + nx, w);
-    k = CameraProbe_TraceRecord(o->x30->x20->x60, &t, &u, &r1);
+    k = CameraProbe_TraceRecord(o->orbit->camera->collision, &t, &u, &r1);
     set4(&u, p->x - z, p->y - y, p->z - nx, w);
-    Probe_ReactToSides(o, a, p, k, &r1, CameraProbe_TraceRecord(o->x30->x20->x60, &t, &u, &r2), &r2);
+    Probe_ReactToSides(o, a, p, k, &r1, CameraProbe_TraceRecord(o->orbit->camera->collision, &t, &u, &r2), &r2);
 }

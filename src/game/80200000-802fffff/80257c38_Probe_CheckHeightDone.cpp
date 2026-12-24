@@ -16,45 +16,45 @@ struct V4 {
 };
 // k by reference: the DOL loads a.z (0x80257c64) before k (0x80257c68); by value the two loads change places
 inline V4 operator*(const V3 &a, const float &k) { return V4(a.x * k, a.y * k, a.z * k); }
-struct Body { char p0[0x60]; void *x60; };
-struct Owner { char p0[0x20]; Body *body; char p24[0x40 - 0x24]; V3 x40; V3 x4c; };
+struct Body { char p0[0x60]; void *collision; };
+struct Owner { char p0[0x20]; Body *body; char p24[0x40 - 0x24]; V3 pos_dir; V3 pos_rest; };
 struct O {
-    float x0, x4, x8;
+    float time, raise, lower;
     char pc[0x14 - 0xc];
-    float x14;
+    float clear_time;
     char p18[0x30 - 0x18];
     Owner *owner;
-    V3 x34;
-    float x40, x44, x48;
+    V3 saved_dir;
+    float saved_dir_w, saved_dist, saved_height;
     u8 a0 : 1, a1 : 1, a2 : 6;
     u8 d0 : 1, d1 : 7;
     char p4e[2];
-    float x50, x54, x58, x5c;
+    float height_step, height_sum, next_height_test, height_clear_at;
 };
 extern "C" u8 CameraProbe_TraceHits(void *, const V4 *, V4 *);
 extern "C" void Probe_CheckHeightDone(O *o, const V4 *p, const V4 *unused) {
     if (!o->a0 || !o->a1) return;
-    V4 s = o->x34 * o->x44 + *p;
-    s.y = o->x48 + p->y;
-    if (o->x54 > 0.0f) s.y -= o->x8;
-    else if (o->x54 < 0.0f) s.y += o->x4;
-    if (!CameraProbe_TraceHits(o->owner->body->x60, p, &s)) {
-        if (o->x0 >= o->x5c) {
+    V4 s = o->saved_dir * o->saved_dist + *p;
+    s.y = o->saved_height + p->y;
+    if (o->height_sum > 0.0f) s.y -= o->lower;
+    else if (o->height_sum < 0.0f) s.y += o->raise;
+    if (!CameraProbe_TraceHits(o->owner->body->collision, p, &s)) {
+        if (o->time >= o->height_clear_at) {
             o->a0 = o->a1 = 0;
-            o->x54 = 0.0f;
-            o->x50 = 0.0f;
-            o->x58 = 0.0f;
-            o->x5c = 0.0f;
+            o->height_sum = 0.0f;
+            o->height_step = 0.0f;
+            o->next_height_test = 0.0f;
+            o->height_clear_at = 0.0f;
             Owner *b = o->owner;
-            b->x40.x = o->x34.x;
-            b->x40.y = o->x34.y;
-            b->x40.z = o->x34.z;
-            b->x4c.x = o->x40;
-            b->x4c.y = o->x44;
-            b->x4c.z = o->x48;
+            b->pos_dir.x = o->saved_dir.x;
+            b->pos_dir.y = o->saved_dir.y;
+            b->pos_dir.z = o->saved_dir.z;
+            b->pos_rest.x = o->saved_dir_w;
+            b->pos_rest.y = o->saved_dist;
+            b->pos_rest.z = o->saved_height;
             o->d0 = 0;
         }
     } else {
-        o->x5c = o->x0 + o->x14;
+        o->height_clear_at = o->time + o->clear_time;
     }
 }
