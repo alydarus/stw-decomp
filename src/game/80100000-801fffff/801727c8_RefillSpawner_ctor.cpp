@@ -30,4 +30,4 @@ struct RefillSpawner : SpawnerBase {
 RefillSpawner::RefillSpawner() { }
 
 #include "match/as_ent_classes.h"
-SAME_SIZE(RefillSpawner, Shared_Ent_SPAWNER);
+SAME_SIZE(RefillSpawner, Shared_RefillSpawner);

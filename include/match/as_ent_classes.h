@@ -18,6 +18,7 @@
 #define Ent_CHARACTER Shared_Ent_CHARACTER
 #define Ent_CHARACTER_ZONE Shared_Ent_CHARACTER_ZONE
 #define Ent_SPAWNER Shared_Ent_SPAWNER
+#define RefillSpawner Shared_RefillSpawner
 #define Ent_MAN_COUNTER Shared_Ent_MAN_COUNTER
 #define Ent_HEALTH_MONITOR Shared_Ent_HEALTH_MONITOR
 #define Ent_BOSS_MONITOR Shared_Ent_BOSS_MONITOR
@@ -116,6 +117,7 @@
 #undef Ent_CHARACTER
 #undef Ent_CHARACTER_ZONE
 #undef Ent_SPAWNER
+#undef RefillSpawner
 #undef Ent_MAN_COUNTER
 #undef Ent_HEALTH_MONITOR
 #undef Ent_BOSS_MONITOR

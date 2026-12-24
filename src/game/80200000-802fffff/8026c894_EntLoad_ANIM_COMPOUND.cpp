@@ -58,7 +58,7 @@ extern "C" void *strlen(void *);
 extern "C" void Ent_ANIM_COMPOUND_Setup(void *, Desc *, void *);
 extern "C" Ent_ANIM_COMPOUND *EntLoad_ANIM_COMPOUND(T *self, S **argp) {
     S *s = *argp;
-    void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_ANIM_COMPOUND), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_ANIM_COMPOUND *o = new (p) Ent_ANIM_COMPOUND;
     bool b = s->placed != 0;
     int k = s->part_mode;
@@ -85,3 +85,11 @@ extern "C" Ent_ANIM_COMPOUND *EntLoad_ANIM_COMPOUND(T *self, S **argp) {
     else Ent_ANIM_COMPOUND_Setup(o, &d, 0);
     return o;
 }
+
+/* the same class as in the shared header */
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#define Ent_ANIM_COMPOUND Shared_Ent_ANIM_COMPOUND
+#include "match/ent_anim_compound.h"
+#undef Ent_ANIM_COMPOUND
+SAME_SIZE(Ent_ANIM_COMPOUND, Shared_Ent_ANIM_COMPOUND);

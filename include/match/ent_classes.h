@@ -92,7 +92,6 @@ typedef struct Ent_CHARACTER_ZONE {
     s8 x28;                         /* 80171890 */
 } Ent_CHARACTER_ZONE;               /* 0x2c bytes */
 
-/* Ent_SPAWNER and RefillSpawner differ in their functions only */
 typedef struct Ent_SPAWNER {
     ListedEntity base;
     u32 max_alive;                  /* 0x20 (8017315c) */
@@ -111,6 +110,8 @@ typedef struct Ent_SPAWNER {
     u32 tries;
     u32 timer;                      /* 0x60 */
 } Ent_SPAWNER;                      /* 0x64 bytes */
+/* other functions, the same members (constructor 801727c8) */
+typedef Ent_SPAWNER RefillSpawner;
 
 typedef struct Ent_MAN_COUNTER {
     ListedEntity base;
