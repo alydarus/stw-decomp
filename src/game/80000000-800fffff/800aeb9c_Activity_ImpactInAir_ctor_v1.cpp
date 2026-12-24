@@ -16,7 +16,7 @@ struct Activity_ImpactInAir : Mid {
     char p10[8]; Character *attacker; int attacker_uid; char p20[0x29 - 0x20]; u8 c0:1, c1:1; char p2a[2]; int x2c, x30; u8 d0:1, d1:1; int x38;
     Activity_ImpactInAir(Character *a, Character *b, const V4 *c, int d, int e, int f);
     virtual ~Activity_ImpactInAir(); virtual void Update();
-    void init(const V4 *, Character *, const V4 *, int, int, int);
+    void Start(const V4 *, Character *, const V4 *, int, int, int);
 };
 Activity_ImpactInAir::Activity_ImpactInAir(Character *a, Character *b, const V4 *c, int d, int e, int f) : Mid(a) {
     attacker = 0;
@@ -27,5 +27,5 @@ Activity_ImpactInAir::Activity_ImpactInAir(Character *a, Character *b, const V4 
     attacker = b;
     if (b) attacker_uid = b->uid;
     c0 = 0;
-    if (attacker) init(&attacker->pos, b, c, d, e, f); else init(0, b, c, d, e, f);
+    if (attacker) Start(&attacker->pos, b, c, d, e, f); else Start(0, b, c, d, e, f);
 }

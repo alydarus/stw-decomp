@@ -16,11 +16,11 @@ struct Activity_ArrowDeath : Mid {
     Character *x10; int x14;
     Activity_ArrowDeath(Character *a, Character *b, int c);
     virtual ~Activity_ArrowDeath(); virtual void Update();
-    void init(void *, int);
+    void Start(void *, int);
 };
 Activity_ArrowDeath::Activity_ArrowDeath(Character *a, Character *b, int c) : Mid(a, 0x43), x10(0) {
     x10 = b;
     if (b) x14 = b->uid;
-    if (x10) init(&x10->pos, c); else init(0, c);
+    if (x10) Start(&x10->pos, c); else Start(0, c);
     if (x10->char_type == 0) Character_RumbleShort(x10);
 }

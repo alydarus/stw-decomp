@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef float f32;
 struct Skeleton;
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-extern "C" void upd__13ActorAnimViewFv(AnimPlayer *r) {
+extern "C" void ResetClip__13ActorAnimViewFv(AnimPlayer *r) {
     if (r->skeleton) r->source = 0;
     r->frame = 0;
     r->time = 0.0f;

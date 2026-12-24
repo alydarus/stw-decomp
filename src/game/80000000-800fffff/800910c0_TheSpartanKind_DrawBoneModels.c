@@ -15,7 +15,7 @@ typedef struct {
 
 void ItemList_Draw(ItemList *);
 
-void vf64__14TheSpartanKindFv(TheSpartanKind *kind) {
+void DrawBoneModels__14TheSpartanKindFv(TheSpartanKind *kind) {
     if (kind->stone == 0) {
         ItemList_Draw(&kind->items);
     }

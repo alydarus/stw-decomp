@@ -18,7 +18,7 @@ typedef struct {
     Mtx mtx;    /* 0x2474 */
 } O;
 extern void DrawList_AddTransformed(Link *, char *);
-void vf64__11CrassusKindFv(O *o) {
+void DrawBoneModel__11CrassusKindFv(O *o) {
     if (o->skel != 0 && o->on != 0) {
         Bone bone = BONE_9;
         o->mtx = o->skel->bones[bone];

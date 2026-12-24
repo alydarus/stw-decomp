@@ -15,7 +15,7 @@ struct TheSpartanKind : CharacterKind {
     virtual void DrawShadow();    /* +58 0x80090fb8 */
     virtual void vf5c();    /* +5c 0x8009105c */
     virtual void UpdateAll();    /* +60 0x80090cd8 */
-    virtual void vf64();    /* +64 0x800910c0 */
+    virtual void DrawBoneModels();    /* +64 0x800910c0 */
 };
 
 void TheSpartanKind::vf50(Character *c) {

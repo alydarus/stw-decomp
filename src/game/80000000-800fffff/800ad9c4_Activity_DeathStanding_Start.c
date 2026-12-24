@@ -48,7 +48,7 @@ extern int NextDeathAnimBack(P *);
 extern void fn_8015e46c(A *, int, int);
 extern void Character_RumbleLong(void *);
 static inline u8 isb(A *a) { return a->b233 != 0; }
-void init__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, T *other, const int *idp) {
+void Start__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, T *other, const int *idp) {
     A *a;
     int f;
     int id;

@@ -66,7 +66,7 @@ extern void fn_8026137c(void *, u8, f32);
 extern void fn_802777c4(void *, u8, f32);
 extern void fn_8027aab0(void *, u8, f32);
 extern void fn_8027dcb0(void *, u8, f32);
-void upd__20SpriteEffectsManagerFUc(O *o, u8 paused) {
+void Update__20SpriteEffectsManagerFUc(O *o, u8 paused) {
     SpriteEffectsManager_UpdateDebugTexts(o);
     if (!paused) {
         u8 tick = 0;

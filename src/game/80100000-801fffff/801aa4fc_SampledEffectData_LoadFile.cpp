@@ -125,7 +125,7 @@ struct Boxes {
     Box &operator[](int i) { return item[i]; }
 };
 /* reads the samples of an effect; 0 when the file was made for another number of them */
-extern "C" int load__17SampledEffectDataFP10PackedFilePP3EntUs(SampledEffect *e, Stream *s, Track **track, u16 expected) {
+extern "C" int LoadFile__17SampledEffectDataFP10PackedFilePP3EntUs(SampledEffect *e, Stream *s, Track **track, u16 expected) {
     u16 indices;
     u16 samples;
     int i;

@@ -15,7 +15,7 @@ struct Activity_ImpactAnim : Mid {
     char p10[0x20]; int x30;
     Activity_ImpactAnim(Character *a, Character *b, unsigned short c, int d, int e);
     virtual ~Activity_ImpactAnim(); virtual void Update();
-    void init(V4 *, Character *, unsigned short, float *, int, int);
+    void Start(V4 *, Character *, unsigned short, float *, int, int);
 };
 Activity_ImpactAnim::Activity_ImpactAnim(Character *a, Character *b, unsigned short c, int d, int e) : Mid(a, 0x3d) {
     x30 = 0;
@@ -23,8 +23,8 @@ Activity_ImpactAnim::Activity_ImpactAnim(Character *a, Character *b, unsigned sh
         V4 v;
         if (b->flags5d1.b3) v = b->x5d4;
         else v = b->pos;
-        init(&v, b, c, 0, d, e);
+        Start(&v, b, c, 0, d, e);
     } else {
-        init(0, 0, c, 0, d, e);
+        Start(0, 0, c, 0, d, e);
     }
 }

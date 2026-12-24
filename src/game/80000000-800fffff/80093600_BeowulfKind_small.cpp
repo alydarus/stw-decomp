@@ -13,7 +13,7 @@ struct BeowulfKind : CharacterKind {
     virtual void Draw();    /* +54 0x80093398 */
     virtual void DrawShadow();    /* +58 0x800935e0 */
     virtual void UpdateAll();    /* +60 0x800932f4 */
-    virtual void vf64();    /* +64 0x80093320 */
+    virtual void DrawBoneModel();    /* +64 0x80093320 */
 };
 
 void BeowulfKind::vf5c() {}    /* 0x80093600 */

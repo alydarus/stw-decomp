@@ -14,9 +14,9 @@ struct Mid : Activity {
 struct Activity_DeathStanding : Mid {
     Activity_DeathStanding(Character *a, Character *s, const int *c);
     virtual ~Activity_DeathStanding(); virtual void Update();
-    void init(const V4 *, Character *, const int *);
+    void Start(const V4 *, Character *, const int *);
 };
 Activity_DeathStanding::Activity_DeathStanding(Character *a, Character *s, const int *c) : Mid(a) {
-    if (s) init(&s->pos, s, c);
-    else init(0, 0, c);
+    if (s) Start(&s->pos, s, c);
+    else Start(0, 0, c);
 }

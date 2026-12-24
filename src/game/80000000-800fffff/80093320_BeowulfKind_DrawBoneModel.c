@@ -17,7 +17,7 @@ typedef struct {
     u8 on;    /* 0x1a30 */
 } O;
 extern void DrawList_AddTransformed(Link *, char *);
-void vf64__11BeowulfKindFv(O *o) {
+void DrawBoneModel__11BeowulfKindFv(O *o) {
     if (o->skel != 0 && o->on != 0) {
         Bone bone = BONE_9;
         o->mtx = o->skel->bones[bone];

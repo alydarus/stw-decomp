@@ -28,7 +28,7 @@ typedef struct {
     C800e11c0 colour;
 } O800e11c0;
 
-void upd__5LightFP2V4P2C3ff(O800e11c0 *o, const V800e11c0 *v, const C800e11c0 *c, f32 a, f32 b) {
+void SetParameters__5LightFP2V4P2C3ff(O800e11c0 *o, const V800e11c0 *v, const C800e11c0 *c, f32 a, f32 b) {
     o->position.x0 = v->x0;
     o->position.x4 = v->x4;
     o->position.x8 = v->x8;

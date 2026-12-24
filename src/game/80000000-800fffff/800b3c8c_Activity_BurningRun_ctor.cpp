@@ -9,7 +9,7 @@ extern "C" void FxHandle_play(void *, void *);
 struct L { int a; unsigned int b; Bits8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
 struct Activity_BurningRun : Activity {
     Character *x10; int x14; char p18[0x20 - 0x18]; int x20; L l;
-    Activity_BurningRun(Character *o, Character *b); void go(); virtual void d0();
+    Activity_BurningRun(Character *o, Character *b); void PickTurn(); virtual void d0();
 };
 Activity_BurningRun::Activity_BurningRun(Character *o, Character *b) : Activity(o, 0xbe), x10(0) {
     o->state30c.b0 = 1;
@@ -28,7 +28,7 @@ Activity_BurningRun::Activity_BurningRun(Character *o, Character *b) : Activity(
             x20 = 0;
         }
         loop(o, 0x17);
-        go();
+        PickTurn();
     }
 }
 void use_d(Character *o, Character *b) { new Activity_BurningRun(o, b); }

@@ -95,7 +95,7 @@ static inline void play(Character *a, int id, f32 spd, u8 loop)
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
 
-extern "C" void init__19Activity_ImpactAnimFP2V4P9CharacterUsPfii(Pair *p, const V3 *pos, Character *tgt, u8 flags, const f32 *dir, u16 handle, int arg)
+extern "C" void Start__19Activity_ImpactAnimFP2V4P9CharacterUsPfii(Pair *p, const V3 *pos, Character *tgt, u8 flags, const f32 *dir, u16 handle, int arg)
 {
     f32 spd;
     f32 ang;

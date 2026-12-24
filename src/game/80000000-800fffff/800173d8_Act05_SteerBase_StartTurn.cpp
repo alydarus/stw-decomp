@@ -15,7 +15,7 @@ static inline int rndi(float q) {
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 struct Act05_SteerBase : Activity {
     float x10; char p14[4]; int x18; unsigned char x1c, x1d, x1e;
-    int pick();
+    int PickTurnAnim();
     void StartTurn();
 };
 void Act05_SteerBase::StartTurn() {
@@ -27,7 +27,7 @@ void Act05_SteerBase::StartTurn() {
     int st;
     st0 = owner->anim.clip_id;
     st = st0;
-    if (st0 < 3 || st0 > 10) st = pick();
+    if (st0 < 3 || st0 > 10) st = PickTurnAnim();
     {
         float tt[4]; V4 &t = *(V4 *)tt;
         float dd[4]; V4 &d = *(V4 *)dd;

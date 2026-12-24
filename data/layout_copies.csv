@@ -2,11 +2,11 @@ file,struct,class,reason
 80013134,Act00_FrameWait,Activity,shape
 80013134,Character,Character,name
 80016d34,Activity,Activity,name
-80016d34,Owner,Character,shape
+80016d34,Character,Character,name
 80016d34,Tm,AnimPlayer,listed
 80021b08,Activity,Activity,name
 8002385c,O,Character,listed
-80027518,Base,Activity,shape
+80027518,CombatActivity,Activity,shape
 80027518,H,Character,shape
 8002a824,Entity,Entity,name
 8002ccf4,A_8002ccf4,Character,listed
@@ -19,7 +19,6 @@ file,struct,class,reason
 8003ab74,Entity,Entity,name
 8003ae34,Entity,Entity,name
 8003c1e4,AnimPlayer,AnimPlayer,name
-8003fa74,M0e0,AnimPlayer,listed
 8004036c,Entity,Entity,name
 800405b0,BattleStats,BattleStats,name
 800405b0,Health,Health,name
@@ -63,7 +62,6 @@ file,struct,class,reason
 800aba84,MatrixBlock,AnimPlayer,listed
 800aba84,Skeleton,AnimPlayer,listed
 800acd9c,Activity,Activity,name
-800ad814,S,Character,listed
 800ad9c4,A,Character,shape
 800ad9c4,T,Character,listed
 800b0cf8,A,Character,shape
@@ -246,7 +244,7 @@ file,struct,class,reason
 80285af4,O,Character,shape
 80285af4,T,Activity,listed
 80287440,Activity,Activity,name
-80287440,Owner,Character,shape
+80287440,Character,Character,shape
 80287440,Tm,AnimPlayer,listed
 8028c148,Entity,Entity,name
 8028d008,Entity,Entity,name
@@ -259,6 +257,7 @@ include/include/character_hit_800468e0.h,Ch,Character,shape
 include/include/character_hit_800468e0.h,Health,Health,name
 include/include/dismount_801d7644.h,Rider,Character,shape
 include/include/game/combat_note_ring.h,CombatManager,CombatManager,name
+include/include/trigger_801cf764.h,Character,Character,name
 include/include/w6_types.h,Activity,Activity,name
 include/include/w6_types.h,AnimPlayer,AnimPlayer,name
 include/include/w6_types.h,BattleStats,BattleStats,name
@@ -269,10 +268,10 @@ include/include/w6_types.h,Health,Health,name
 include/include/w6_types.h,MsgSlot,MsgSlot,name
 include/match/CH/work/hdr_state.h,O,Character,shape
 include/match/FP/act1t/act1.h,Activity,Activity,name
-include/match/FP/act1t/act1.h,Owner,Character,shape
+include/match/FP/act1t/act1.h,Character,Character,name
 include/match/FP/fam11/act1f.h,Root,Activity,shape
 include/match/G2/act.h,Owner,Character,shape
 include/match/G2/act2.h,Activity,Activity,name
-include/match/G2/act2.h,Owner,Character,shape
+include/match/G2/act2.h,Character,Character,name
 include/match/character_kind_classes.h,Character,Character,name
 include/match/entity_dtor.h,Entity,Entity,name

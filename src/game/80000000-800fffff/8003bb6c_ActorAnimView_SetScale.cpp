@@ -15,7 +15,7 @@ struct OwnM44 {
 inline const OwnM44 &ident() { static OwnM44 id(1); return id; }
 /* functions of this file on the shared AnimPlayer */
 struct ActorAnimView : AnimPlayer {
-    void upd();
+    void ResetClip();
     void SetScale(float f);
 };
 extern "C" void Allocate__11MatrixBlockFP10AnimPlayer(AnimPlayer *, AnimPlayer *);
@@ -25,6 +25,6 @@ void ActorAnimView::SetScale(float f) {
     scale = f;
     (*(OwnM44 *)&matrix) = ident();
     matrix.m[1][1] = scale;
-    upd();
+    ResetClip();
     MatrixBlock_StartClip(this, this);
 }

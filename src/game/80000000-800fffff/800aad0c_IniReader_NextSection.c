@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { char name[0x180]; u8 b180; char p[0x1a0 - 0x181]; unsigned size, position; } O;
 extern void IniReader_ReadLine(O *, char *, int);
-int sect__9IniReaderFv(O *o) {
+int NextSection__9IniReaderFv(O *o) {
     char buf[0x400];
     o->b180 = 0;
     while (o->position != o->size) {

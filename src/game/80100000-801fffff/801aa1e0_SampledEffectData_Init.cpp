@@ -75,15 +75,15 @@ struct SampledEffectData {
     Array<u16> order;
     Array<Sample> user;
     Res *res;
-    u16 count(Ent **list, u8 ok);
-    u8 load(PackedFile *f, Ent **list, u16 n);
-    void mark(int i, Ent *e, u16 v);
+    u16 AddSystems(Ent **list, u8 ok);
+    u8 LoadFile(PackedFile *f, Ent **list, u16 n);
+    void SampleClip(int i, Ent *e, u16 v);
     void Init(Ent **list, Res *r, const char *name);
 
     /* an open file changes which entries count */
     u16 countIn(PackedFile *f, Ent **list, u8 &ok) {
         ok = f->isOpen();
-        u16 n = count(list, ok);
+        u16 n = AddSystems(list, ok);
         return n;
     }
     /* opens the sample file that belongs to name; ok tells whether there is one */
@@ -109,7 +109,7 @@ struct SampledEffectData {
     void markAll(Ent **list) {
         for (int i = 0; list[i]; i++) {
             u16 v = list[i]->samples;
-            if (v) mark(i, list[i], v);
+            if (v) SampleClip(i, list[i], v);
         }
     }
 };
@@ -132,7 +132,7 @@ void SampledEffectData::Init(Ent **list, Res *r, const char *name) {
         c = openList(f, name, list, ok);
         loaded = 0;
         if (ok) {
-            if (load(&f, list, c)) loaded = 1;
+            if (LoadFile(&f, list, c)) loaded = 1;
             Close__10PackedFileFv(&f);
         }
         if (!loaded) {

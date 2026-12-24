@@ -24,13 +24,13 @@ struct Activity_BlockImpact : Mid {
     Activity_BlockImpact(Character *owner, Character *target, int c, int d, int e);
     virtual ~Activity_BlockImpact();
     virtual void Update();
-    void init(const V4 *at, Character *target, int c, int d, int e);
+    void Start(const V4 *at, Character *target, int c, int d, int e);
 };
 
 Activity_BlockImpact::Activity_BlockImpact(Character *owner, Character *target, int c, int d, int e) : Mid(owner, 0x42), state(0)
 {
     if (target)
-        init(&target->pos, target, c, d, e);
+        Start(&target->pos, target, c, d, e);
     else
-        init(0, target, c, d, e);
+        Start(0, target, c, d, e);
 }

@@ -14,9 +14,9 @@ struct CS { char p0[0x34]; GXColor x34; };
 struct AU { char p0[0x203]; u8 x203; };
 struct DT { float x0, x4; u8 x8; char p9[3]; float xc, x10; };
 struct E750 { char p[0x750]; };
-struct EffectsManager { void upd(u8); };
-struct SpriteEffectsManager { void upd(u8); };
-struct WeaponTrails { char p[0x40]; void upd(u8); };
+struct EffectsManager { void Update(u8); };
+struct SpriteEffectsManager { void Update(u8); };
+struct WeaponTrails { char p[0x40]; void Update(u8); };
 struct G { char p0[0x230]; u8 x230; char p231[0x240 - 0x231]; float x240; };
 extern "C" {
 extern PS sda_m7068;
@@ -57,12 +57,12 @@ void ActiveCharacters_UpdateNeighbours(void *);
 void fn_80161eb4(void *);
 void ActiveCharacters_SeparateNeighbours(void *);
 void fn_80161fb8(void *);
-void upd__14EffectsManagerFUc(void *, u8);
-void upd__20SpriteEffectsManagerFUc(void *, u8);
+void Update__14EffectsManagerFUc(void *, u8);
+void Update__20SpriteEffectsManagerFUc(void *, u8);
 void fn_80200dbc(void *);
 void FUN_8028b648(void *);
 void CharacterKinds_CallTable2(void);
-void upd__12WeaponTrailsFUc(void *, u8);
+void Update__12WeaponTrailsFUc(void *, u8);
 void Projectiles_Update(void *);
 void fn_80080c20(void *);
 void fn_802556d0(void *);
@@ -147,8 +147,8 @@ extern "C" int Level_Update(G *g) {
         fn_80161eb4(D_803c1b50);
         ActiveCharacters_SeparateNeighbours(D_80358f58);
         fn_80161fb8(D_803c1b50);
-        { EffectsManager *p = sda_m69c0; p->upd(paused(s)); }
-        { SpriteEffectsManager *p = sda_m6a54; p->upd(paused(s)); }
+        { EffectsManager *p = sda_m69c0; p->Update(paused(s)); }
+        { SpriteEffectsManager *p = sda_m6a54; p->Update(paused(s)); }
         fn_80200dbc(&D_803d6c24[0]);
         fn_80200dbc(&D_803d6c24[1]);
         fn_80200dbc(&D_803d6c24[2]);
@@ -158,7 +158,7 @@ extern "C" int Level_Update(G *g) {
     mark(0, 0, 0);
     CharacterKinds_CallTable2();
     mark(255, 0, 0);
-    { WeaponTrails *p = &D_803c6124x; p->upd(active(s)); }
+    { WeaponTrails *p = &D_803c6124x; p->Update(active(s)); }
     if (!paused(s)) Projectiles_Update(D_803c76ec);
     fn_80080c20(D_80365d8c.xcc);
     mark(0, 255, 0);

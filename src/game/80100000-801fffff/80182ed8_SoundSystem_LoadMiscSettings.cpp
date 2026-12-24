@@ -54,11 +54,11 @@ class IniReader {
 public:
     IniReader(const char *name);
     ~IniReader();
-    u8 sect();
-    u8 line();
+    u8 NextSection();
+    u8 NextValue();
     char *key();
-    char *val();
-    char *next();
+    char *GetKey();
+    char *GetValue();
     char p[0x18c];
     u8 ok;
     char p18d[0x1b0 - 0x18d];
@@ -116,76 +116,76 @@ extern "C" void SoundSystem_LoadMiscSettings(void) {
     w = 0;
     h = 0;
     if (r.ok) {
-        while (r.sect()) {
-            while (r.line()) {
+        while (r.NextSection()) {
+            while (r.NextValue()) {
                 cpyup(buf, r.key());
                 if (strcmp(buf, "SOUND_CAMERA") == 0) {
-                    if (strcmp(r.val(), "SCALE") == 0) sda_m6ce4 = String_to_float(r.next());
+                    if (strcmp(r.GetKey(), "SCALE") == 0) sda_m6ce4 = String_to_float(r.GetValue());
                 }
                 if (strcmp(buf, "CHARACTER_SOUND") == 0) {
-                    if (strcmp(r.val(), "FALL_SPEED") == 0) {
-                        sda_m6df0 = String_to_float(r.next());
+                    if (strcmp(r.GetKey(), "FALL_SPEED") == 0) {
+                        sda_m6df0 = String_to_float(r.GetValue());
                         sda_m6dec = -My_sqrtf(-30.0f * (2.0f * sda_m6df0));
                     }
                 }
                 if (strcmp(buf, "GENERAL_SETTINGS") == 0) {
-                    if (strcmp(r.val(), "SOUND_ENABLED") == 0) {
-                        if (String_to_int(r.next())) sda_m6cbd = 1;
+                    if (strcmp(r.GetKey(), "SOUND_ENABLED") == 0) {
+                        if (String_to_int(r.GetValue())) sda_m6cbd = 1;
                         else sda_m6cbd = 0;
                     }
-                    if (strcmp(r.val(), "DO_WE_PLAY_MUSIC") == 0) sda_m6cdc = String_to_int(r.next());
-                    if (strcmp(r.val(), "DO_WE_PLAY_GRID") == 0) D_803a92b8.x0 = String_to_int(r.next());
-                    if (strcmp(r.val(), "SET_GC_VOLUME_ROLLOFF") == 0) String_to_float(r.next());
+                    if (strcmp(r.GetKey(), "DO_WE_PLAY_MUSIC") == 0) sda_m6cdc = String_to_int(r.GetValue());
+                    if (strcmp(r.GetKey(), "DO_WE_PLAY_GRID") == 0) D_803a92b8.x0 = String_to_int(r.GetValue());
+                    if (strcmp(r.GetKey(), "SET_GC_VOLUME_ROLLOFF") == 0) String_to_float(r.GetValue());
                     sda_m6cbe = 0;
-                    if (strcmp(r.val(), "GC_SFX_VOLUME") == 0) {
-                        fn_80159668(3, String_to_float(r.next()));
+                    if (strcmp(r.GetKey(), "GC_SFX_VOLUME") == 0) {
+                        fn_80159668(3, String_to_float(r.GetValue()));
                         sda_m6ce8 = fn_80159650(3);
                     }
-                    if (strcmp(r.val(), "GC_CUTSCENE_VOLUME") == 0) {
-                        fn_80159668(4, String_to_float(r.next()));
+                    if (strcmp(r.GetKey(), "GC_CUTSCENE_VOLUME") == 0) {
+                        fn_80159668(4, String_to_float(r.GetValue()));
                     }
-                    if (strcmp(r.val(), "GC_MUSIC_VOLUME") == 0) {
-                        fn_80159668(1, String_to_float(r.next()));
+                    if (strcmp(r.GetKey(), "GC_MUSIC_VOLUME") == 0) {
+                        fn_80159668(1, String_to_float(r.GetValue()));
                         sda_m6cf0 = fn_80159650(1);
                     }
-                    if (strcmp(r.val(), "GC_SPEECH_VOLUME") == 0) {
-                        fn_80159668(2, String_to_float(r.next()));
+                    if (strcmp(r.GetKey(), "GC_SPEECH_VOLUME") == 0) {
+                        fn_80159668(2, String_to_float(r.GetValue()));
                         sda_m6cec = fn_80159650(2);
                     }
-                    if (strcmp(r.val(), "GC_DOPPLER_SCALE") == 0) AXARTSet3DDopplerScale(String_to_float(r.next()));
-                    if (strcmp(r.val(), "GC_DISTANCE_SCALE") == 0) AXARTSet3DDistanceScale(String_to_float(r.next()));
-                    if (strcmp(r.val(), "GC_PITCH_SCALE") == 0) fn_80263f90(String_to_float(r.next()));
+                    if (strcmp(r.GetKey(), "GC_DOPPLER_SCALE") == 0) AXARTSet3DDopplerScale(String_to_float(r.GetValue()));
+                    if (strcmp(r.GetKey(), "GC_DISTANCE_SCALE") == 0) AXARTSet3DDistanceScale(String_to_float(r.GetValue()));
+                    if (strcmp(r.GetKey(), "GC_PITCH_SCALE") == 0) fn_80263f90(String_to_float(r.GetValue()));
                 }
                 if (strcmp(buf, "SPEECH") == 0) {
-                    if (strcmp(r.val(), "DO_WE_FADE_STREAMS") == 0) sda_m6ce0 = String_to_int(r.next());
-                    if (strcmp(r.val(), "GC_MUSIC_AND_AMBIENT_VOLUME") == 0) sda_m6cd8 = String_to_float(r.next());
-                    if (strcmp(r.val(), "FADE_IN_AMOUNT") == 0) sda_m6ccc = String_to_float(r.next());
-                    if (strcmp(r.val(), "FADE_OUT_AMOUNT") == 0) sda_m6cc8 = String_to_float(r.next());
+                    if (strcmp(r.GetKey(), "DO_WE_FADE_STREAMS") == 0) sda_m6ce0 = String_to_int(r.GetValue());
+                    if (strcmp(r.GetKey(), "GC_MUSIC_AND_AMBIENT_VOLUME") == 0) sda_m6cd8 = String_to_float(r.GetValue());
+                    if (strcmp(r.GetKey(), "FADE_IN_AMOUNT") == 0) sda_m6ccc = String_to_float(r.GetValue());
+                    if (strcmp(r.GetKey(), "FADE_OUT_AMOUNT") == 0) sda_m6cc8 = String_to_float(r.GetValue());
                 }
                 if (strcmp(buf, "SOUND_GRID") == 0) {
-                    if (strcmp(r.val(), "WIDTH") == 0) w = String_to_int(r.next());
-                    if (strcmp(r.val(), "HEIGHT") == 0) h = String_to_int(r.next());
-                    if (strcmp(r.val(), "SMALL_THRESHOLD") == 0) D_803a92b8.x1c = String_to_float(r.next());
-                    if (strcmp(r.val(), "MEDIUM_THRESHOLD") == 0) D_803a92b8.x20 = String_to_float(r.next());
-                    if (strcmp(r.val(), "LARGE_THRESHOLD") == 0) D_803a92b8.x24 = String_to_float(r.next());
-                    if (strcmp(r.val(), "NUMBER_OF_FRAMES_PER_UPDATE") == 0)
-                        D_803a92b8.x28 = (u32)(w * h) / String_to_int(r.next());
-                    if (strcmp(r.val(), "MAXIMUM_NUMBER_OF_CHARACTERS_PER_GRID_TO_CHECK") == 0) {
-                        D_803a92b8.x2c = String_to_int(r.next());
+                    if (strcmp(r.GetKey(), "WIDTH") == 0) w = String_to_int(r.GetValue());
+                    if (strcmp(r.GetKey(), "HEIGHT") == 0) h = String_to_int(r.GetValue());
+                    if (strcmp(r.GetKey(), "SMALL_THRESHOLD") == 0) D_803a92b8.x1c = String_to_float(r.GetValue());
+                    if (strcmp(r.GetKey(), "MEDIUM_THRESHOLD") == 0) D_803a92b8.x20 = String_to_float(r.GetValue());
+                    if (strcmp(r.GetKey(), "LARGE_THRESHOLD") == 0) D_803a92b8.x24 = String_to_float(r.GetValue());
+                    if (strcmp(r.GetKey(), "NUMBER_OF_FRAMES_PER_UPDATE") == 0)
+                        D_803a92b8.x28 = (u32)(w * h) / String_to_int(r.GetValue());
+                    if (strcmp(r.GetKey(), "MAXIMUM_NUMBER_OF_CHARACTERS_PER_GRID_TO_CHECK") == 0) {
+                        D_803a92b8.x2c = String_to_int(r.GetValue());
                         if (D_803a92b8.x2c == 0) D_803a92b8.x2c = 1000;
                     }
-                    if (strcmp(r.val(), "DURATION_OF_SAMPLES") == 0)
-                        { f32 t = String_to_float(r.next()); D_803a92b8.xe0 = t * sda_m8000; }
-                    if (strcmp(r.val(), "FADE_IN_AMOUNT") == 0) {
-                        D_803a92b8.xd8 = String_to_float(r.next());
+                    if (strcmp(r.GetKey(), "DURATION_OF_SAMPLES") == 0)
+                        { f32 t = String_to_float(r.GetValue()); D_803a92b8.xe0 = t * sda_m8000; }
+                    if (strcmp(r.GetKey(), "FADE_IN_AMOUNT") == 0) {
+                        D_803a92b8.xd8 = String_to_float(r.GetValue());
                         D_803a92b8.xd8 *= sda_m8000;
                     }
-                    if (strcmp(r.val(), "FADE_OUT_AMOUNT") == 0) {
-                        D_803a92b8.xdc = String_to_float(r.next());
+                    if (strcmp(r.GetKey(), "FADE_OUT_AMOUNT") == 0) {
+                        D_803a92b8.xdc = String_to_float(r.GetValue());
                         D_803a92b8.xdc *= sda_m8000;
                     }
-                    if (strcmp(r.val(), "NUMBER_OF_NODES") == 0) {
-                        D_803a92b8.xc = String_to_int(r.next());
+                    if (strcmp(r.GetKey(), "NUMBER_OF_NODES") == 0) {
+                        D_803a92b8.xc = String_to_int(r.GetValue());
                         SoundGrid_Init(&D_803a92b8, w, h);
                     }
                 }

@@ -51,13 +51,13 @@ int WString_CompactHeap(void);
 void LevelPak_Init(void);
 void __ct__9IniReaderFPCc(Parser *, const char *);
 char *key__9IniReaderFv(Parser *);
-char *val__9IniReaderFv(Parser *);
-char *next__9IniReaderFv(Parser *);
+char *GetKey__9IniReaderFv(Parser *);
+char *GetValue__9IniReaderFv(Parser *);
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
 int String_to_int(const char *);
-u8 line__9IniReaderFv(Parser *);
-u8 sect__9IniReaderFv(Parser *);
+u8 NextValue__9IniReaderFv(Parser *);
+u8 NextSection__9IniReaderFv(Parser *);
 Level *fn_80268b30(int, char *, const char *, int, int);
 Level *Level_ctor(Level *);
 Level *Frontend_ctor(Level *);
@@ -101,29 +101,29 @@ void LoadSections(void) {
     LevelPak_Init();
     __ct__9IniReaderFPCc(&p, "data\\sections.txt");
     if (p.open) {
-        while (sect__9IniReaderFv(&p)) {
+        while (NextSection__9IniReaderFv(&p)) {
             Game *game = &game_803a7b14;
             if (strcmp(key__9IniReaderFv(&p), "init") == 0) {
-                while (line__9IniReaderFv(&p)) {
-                    if (strcmp(val__9IniReaderFv(&p), "start_section") == 0) {
-                        strcpy(start, next__9IniReaderFv(&p));
-                    } else if (strcmp(val__9IniReaderFv(&p), "CHECKPOINT") == 0) {
-                        game->checkpoint = String_to_int(next__9IniReaderFv(&p));
+                while (NextValue__9IniReaderFv(&p)) {
+                    if (strcmp(GetKey__9IniReaderFv(&p), "start_section") == 0) {
+                        strcpy(start, GetValue__9IniReaderFv(&p));
+                    } else if (strcmp(GetKey__9IniReaderFv(&p), "CHECKPOINT") == 0) {
+                        game->checkpoint = String_to_int(GetValue__9IniReaderFv(&p));
                     }
                 }
             } else {
                 current = level = 0;
-                while (line__9IniReaderFv(&p)) {
-                    if (strcmp(val__9IniReaderFv(&p), "TYPE") == 0) {
+                while (NextValue__9IniReaderFv(&p)) {
+                    if (strcmp(GetKey__9IniReaderFv(&p), "TYPE") == 0) {
                         current = 0;
-                        if (strcmp(next__9IniReaderFv(&p), "STD_LEVEL") == 0) {
+                        if (strcmp(GetValue__9IniReaderFv(&p), "STD_LEVEL") == 0) {
                             level = fn_80268b30(0x244, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (level) level = Level_ctor(level);
                             current = level;
                             SetName(level, key__9IniReaderFv(&p));
                             Sections_Add(&levels_80361984, level);
                         } else {
-                            const char *type = next__9IniReaderFv(&p);
+                            const char *type = GetValue__9IniReaderFv(&p);
                             const char *end = "FNT_END";
                             if (strcmp(type, end) == 0) {
                                 level = fn_80268b30(0xd8, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
@@ -132,13 +132,13 @@ void LoadSections(void) {
                                 Sections_Add(&levels_80361984, level);
                             }
                         }
-                    } else if (strcmp(val__9IniReaderFv(&p), "PATH") == 0) {
-                        if (level) SetPath(level, next__9IniReaderFv(&p));
-                    } else if (strcmp(val__9IniReaderFv(&p), "SPARTAN") == 0) {
-                        char *value = next__9IniReaderFv(&p);
+                    } else if (strcmp(GetKey__9IniReaderFv(&p), "PATH") == 0) {
+                        if (level) SetPath(level, GetValue__9IniReaderFv(&p));
+                    } else if (strcmp(GetKey__9IniReaderFv(&p), "SPARTAN") == 0) {
+                        char *value = GetValue__9IniReaderFv(&p);
                         if (current) current->spartan = String_to_int(value);
-                    } else if (strcmp(val__9IniReaderFv(&p), "CHECKPOINT") == 0) {
-                        int value = String_to_int(next__9IniReaderFv(&p));
+                    } else if (strcmp(GetKey__9IniReaderFv(&p), "CHECKPOINT") == 0) {
+                        int value = String_to_int(GetValue__9IniReaderFv(&p));
                         if (current) game_803a7b14.checkpoint = value;
                     }
                 }

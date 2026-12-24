@@ -15,10 +15,10 @@ struct Activity_BlockImpact : Mid {
     int x10;
     Activity_BlockImpact(Character *a, const V4 *b, int c);
     virtual ~Activity_BlockImpact(); virtual void Update();
-    void init(const V4 *, Character *, int, int, int);
+    void Start(const V4 *, Character *, int, int, int);
 };
 Activity_BlockImpact::Activity_BlockImpact(Character *a, const V4 *b, int c) : Mid(a, 0x42) {
 
     x10 = 0;
-    init(b, 0, c, 0xf, 0);
+    Start(b, 0, c, 0xf, 0);
 }

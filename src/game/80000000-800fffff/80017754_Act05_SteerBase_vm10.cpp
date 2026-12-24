@@ -32,10 +32,10 @@ struct CharacterFns : Character {
 };
 struct Act05_SteerBase : Activity {
     virtual ~Act05_SteerBase();
-    int pick();    /* 0x8001782c */
+    int PickTurnAnim();    /* 0x8001782c */
     void AnimEnded();
 };
 void Act05_SteerBase::AnimEnded() {
-    int id = pick();
+    int id = PickTurnAnim();
     ((CharacterFns *)owner)->Play(id, 1.0f, true);
 }

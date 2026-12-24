@@ -17,7 +17,7 @@ struct T {
 struct C3 { u8 r, g, b; };
 struct TM { f32 a, dt, pad[2]; };
 extern TM D_80360434;
-struct Light { void upd(V4 *, C3 *, f32, f32); void kill(int); char d[0x100]; };
+struct Light { void SetParameters(V4 *, C3 *, f32, f32); void kill(int); char d[0x100]; };
 /* Same array access as 800e0354, which selects a free slot in this set. */
 template <class T, int N> struct Arr {
     T m[N];
@@ -34,7 +34,7 @@ void fn_8020468c(void *, int, void *);
 void fn_802856d4(T *, V4 *);
 s8 LightList_AddTemporary(void *, V4 *, C3 *, int, int, f32, f32);
 void PowerState_spend_rage(void *, int);
-void upd__5LightFP2V4P2C3ff(void *, V4 *, C3 *, f32, f32);
+void SetParameters__5LightFP2V4P2C3ff(void *, V4 *, C3 *, f32, f32);
 void fn_802849ec(B *, V4 *, V4 *);
 void Lights_TurnOff(void *, int);
 void PowerState_start_falling_objects(void *);
@@ -61,7 +61,7 @@ extern "C" void fn_80285488(T *t) {
         V4 w;
         t->v10 = t->v10 + D_80360434.dt;
         fn_802856d4(t, &v);
-        if (t->slot != -1) D_8038d9e0.entries[t->slot].upd(&v, &c, 10.0f, 8.0f * t->v10);
+        if (t->slot != -1) D_8038d9e0.entries[t->slot].SetParameters(&v, &c, 10.0f, 8.0f * t->v10);
         w.x = v.x;
         w.y = v.y;
         w.z = v.z;

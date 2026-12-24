@@ -23,7 +23,7 @@ static inline void playS(Character *o, int st, float sp) {
 struct Act20_Attack : Activity {
     virtual ~Act20_Attack();
     char p10[0x34 - 0x10]; unsigned char x34; char p35[0x6c - 0x35]; unsigned char x6c; char p6d[3]; Bits8 x70; char p71[3]; int x74;
-    int pick(int b);
+    int GetNextAnim(int b);
     void quit() {
         byte().hi.b2 = 1;
         byte().hi.b1 = 1;
@@ -46,7 +46,7 @@ void Act20_Attack::AnimEnded() {
     case 0x4b: case 0x4c: case 0x4d: case 0x4e: case 0x4f: case 0x50: case 0x51: case 0x52: case 0x53:
     case 0x54: case 0x55: case 0x56: case 0x57: case 0x58: case 0x59: case 0x5a: case 0x5b: case 0x5c:
     case 0x5d: case 0x5e: case 0x5f: case 0x60: case 0x61: {
-        int st = pick(x70.b0);
+        int st = GetNextAnim(x70.b0);
         if (st != 0x184) {
             Character *p = owner;
             playS(p, st, ((BattleStats *)p->health.stats)->attack_speed);

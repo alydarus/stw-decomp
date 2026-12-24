@@ -79,7 +79,7 @@ static inline void SetAnim(B *b, int id, f32 speed, int loop, f32 start) {
     }
     MatrixBlock_StartClip(&b->anim, &b->anim);
 }
-extern "C" void go__17Activity_8031C08CFPvPv(S *s, u8 a, u8 c) {
+extern "C" void Start__17Activity_8031C08CFPvPv(S *s, u8 a, u8 c) {
     f32 yaw, cs, speed;
     B *b = s->owner;
     if (b->anim_id >= 0xdf && b->anim_id <= 0xe5) {
