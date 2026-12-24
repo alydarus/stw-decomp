@@ -19,7 +19,7 @@ extern void fn_80194014(void *, int *, int);
 extern float Rng_float(void *);
 extern void fn_80197908(void *, V4 *, V3 *, M *, Fl *);
 
-int fn_8020fb50(O *o, float dt) {
+int fn_8020fb50(O *o, int unused, float dt) {
     switch (o->x4) {
     case 0:
         o->x8 -= dt;

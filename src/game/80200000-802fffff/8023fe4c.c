@@ -12,7 +12,7 @@ extern float fabsf_ptr(float *);
 extern void *fn_80240528(O *, u8);
 extern void fn_8023fa7c(O *, V4 *, V4 *, void *);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
-void fn_8023fe4c(O *o) {
+void fn_8023fe4c(O *o, void *box) {
     float dx;
     float dz;
     float a;

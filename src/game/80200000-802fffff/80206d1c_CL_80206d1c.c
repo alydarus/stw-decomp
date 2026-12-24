@@ -48,7 +48,7 @@ void fn_800e309c(void *, void *);
 void fn_800e7584(int);
 void fn_801465ec(int, void *);
 void fn_80204340(int, int, int);
-void fn_8027ff3c(int, int, f32, int);
+int fn_8027ff3c(int, int, f32, int);
 
 void fn_80206d1c(struct Obj *obj)
 {

@@ -51,7 +51,7 @@ extern "C" Band *sda_m62a8;
 extern "C" char *sda_m69c0;
 extern "C" f32 D_80360434[];
 extern "C" void fn_80066840(Trail *);
-extern "C" int fn_80213198(void *, f32, V4 *, int, int, f32);
+extern "C" int fn_80213198(void *, V4 *, int, int, f32, f32);
 
 static inline void record(Trail *t)
 {
@@ -86,7 +86,7 @@ static inline void record(Trail *t)
     }
     t->tick++;
     if (t->tick >= 4) {
-        fn_80213198(sda_m69c0 + 0x188, 1.0f, &t->pos, 6, 0, h);
+        fn_80213198(sda_m69c0 + 0x188, &t->pos, 6, 0, 1.0f, h);
         t->tick = 0;
     }
 }

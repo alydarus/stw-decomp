@@ -9,7 +9,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 s32 __ct__10C_8033ca34Fv(s32);
-M2C_UNK fn_802348b0(s32, s32, s32, s32, char *);
+void fn_802348b0(s32, s32, s32, s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_8026be80(S8026be80 *arg0, char **arg1) {
@@ -21,6 +21,6 @@ s32 fn_8026be80(S8026be80 *arg0, char **arg1) {
         var_r31 = __ct__10C_8033ca34Fv(var_r31);
     }
     temp_r7 = *arg1;
-    fn_802348b0(var_r31, arg0->x3c + M2C_FIELD(temp_r7, s32 *, 0x3C), arg0->x38 + M2C_FIELD(temp_r7, s32 *, 0x44), M2C_FIELD(temp_r7, s32 *, 0x48), temp_r7);
+    fn_802348b0(var_r31, arg0->x3c + M2C_FIELD(temp_r7, s32 *, 0x3C), arg0->x38 + M2C_FIELD(temp_r7, s32 *, 0x44), M2C_FIELD(temp_r7, s32 *, 0x48));
     return var_r31;
 }

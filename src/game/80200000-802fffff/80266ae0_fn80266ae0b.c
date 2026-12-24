@@ -13,7 +13,7 @@ extern Music D_8044e3c8;
 void Clear__12Blk_80267948Fv(char *p);
 void fn_802674b4(char *p, s32 *q);
 
-void fn_80266ae0(void) {
+void fn_80266ae0(void *unused) {
     s32 none;
 
     Clear__12Blk_80267948Fv(D_8044e3b4);

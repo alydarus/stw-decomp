@@ -14,7 +14,7 @@ struct T {
     u8 b80;
 };
 
-void fn_80257e38(struct T *t)
+void fn_80257e38(struct T *t, void *unused, const void *unused2)
 {
     if (t->a6) {
         if (t->a7) {

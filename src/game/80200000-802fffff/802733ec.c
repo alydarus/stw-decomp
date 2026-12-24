@@ -27,7 +27,7 @@ extern void GXFlush(void);
 static inline void cp3(V3 *d, V3 *s) { d->x = s->x; d->y = s->y; d->z = s->z; }
 static inline void cp(M *m, int z) { int i; for (i = z; i < m->x16; i++) cp3(&m->x4[i], &m->x4[m->x14 + i]); }
 static inline void calldl(u32 dl, u32 n) { *(volatile u8 *)0xcc008000 = 0x40; *(volatile u32 *)0xcc008000 = dl; *(volatile u32 *)0xcc008000 = n; }
-void fn_802733ec(M **a, char *mt, float *w) {
+void fn_802733ec(M **a, char *mt, float *w, int unused) {
     M *m = *a;
     int j;
     int i;

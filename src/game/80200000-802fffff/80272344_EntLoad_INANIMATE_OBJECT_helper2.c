@@ -4,7 +4,7 @@ typedef struct S80272344 {
     s32 x0;
     s32 x4;
 } S80272344;
-void fn_80272344(S80272344 *arg0, s32 arg1, s32 arg2) {
+void fn_80272344(S80272344 *arg0, s32 arg1, s32 arg2, s32 unused) {
     arg0->x0 = arg1;
     arg0->x4 = arg2;
 }

@@ -57,8 +57,8 @@ extern char D_803c76ec[];
 extern float Rng_float(R *);
 extern double cos(double);
 extern double sin(double);
-extern void fn_801b782c(void *, V4 *, E *, X *, int, int, int, float);
-extern void fn_801b7a48(void *, V4 *, E *, void *, int, int, float);
+extern void *fn_801b782c(void *, V4 *, E *, X *, int, int, int, float);
+extern void *fn_801b7a48(void *, V4 *, E *, void *, int, int, float);
 extern void fn_801b7c90(void *, V4 *, E *, V3 *, int, int);
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(E *e) {

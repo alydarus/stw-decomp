@@ -11,12 +11,12 @@ struct ActivitySlot {
 
 extern "C" void fn_8001e6c4(ActivitySlot *);
 extern "C" void *fn_8001e6fc(int size, ActivitySlot *);
-extern "C" void __ct__10D_80331868FP5Ownerff(void *, Character *);
+extern "C" void *__ct__10D_80331868FP5Owner(void *, Character *);
 
 extern "C" void fn_801ea624(ActivitySlot *slot) {
     fn_8001e6c4(slot);
     void *state = fn_8001e6fc(16, slot);
     if (state) {
-        __ct__10D_80331868FP5Ownerff(state, slot->owner);
+        __ct__10D_80331868FP5Owner(state, slot->owner);
     }
 }

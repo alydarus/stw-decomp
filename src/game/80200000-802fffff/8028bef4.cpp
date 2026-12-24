@@ -27,7 +27,7 @@ static C5 gc[5] = {
 typedef unsigned char u8;
 extern "C" void *fn_80268b30(unsigned long n, void *heap, const char *file, int line, int align);
 extern "C" void *__construct_new_array(void *block, void *ctor, void *dtor, unsigned long sz, unsigned long n);   /* __construct_new_array */
-extern "C" void *__construct_array(void *a, void *ctor, void *dtor, unsigned long sz, unsigned long n);
+extern "C" void __construct_array(void *a, void *ctor, void *dtor, unsigned long sz, unsigned long n);
 extern "C" void fn_800da704(void);   /* element constructors */
 extern "C" void fn_8005aec0(void);
 extern "C" char D_8033fc30[];

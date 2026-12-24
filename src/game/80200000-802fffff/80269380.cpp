@@ -4,7 +4,7 @@
 
 extern "C" char D_80453370[16][16];
 extern "C" char D_8030d848[];
-extern "C" void strcpy(char *, const char *);
+extern "C" char *strcpy(char *, const char *);
 static inline unsigned fn_idx0() { return 0; }
 extern "C" char *fn_80269380(unsigned v) {
     static unsigned idx = fn_idx0();

@@ -37,7 +37,7 @@ static const char *const pre_pool[] = {
 "\nReplay system: starting to save replay, checkpoint %d\n\n"
 };
 void fn_8007bad8(const char *, ...);
-void fn_8023ee14(ReplayController *);
+int fn_8023ee14(ReplayController *);
 void fn_8023ec8c(ReplayController *r) {
     fn_8007bad8("\nReplay system: saving replay to file\n\n");
     r->header->length = r->pos;

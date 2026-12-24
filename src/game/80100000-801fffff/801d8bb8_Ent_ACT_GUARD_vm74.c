@@ -17,7 +17,7 @@ typedef struct { char p0[0x20]; char orbit[4]; } Ent_FORMATION_AREA;
 typedef struct { char p[0x44]; char characters[0x4c - 0x44]; unsigned character_count; char p50[0x8c - 0x50]; Ent_FORMATION_AREA *formation_area; } Ent_TARGET_ACQUIRE_AREA;
 typedef struct { char p[0x20]; Character *owner; char p24[0x74 - 0x24]; Ent_TARGET_ACQUIRE_AREA *area; } Ent_ACT_GUARD;
 extern char D_8038f4f4[];
-extern void fn_801e7c14(void *, Character *);
+extern int fn_801e7c14(void *, Character *);
 extern void fn_801efe40(void *, Character *);
 extern void fn_800e786c(S *, int, int, int);
 extern void fn_800e309c(char *, void *);

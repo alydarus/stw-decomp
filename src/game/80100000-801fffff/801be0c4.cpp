@@ -36,7 +36,7 @@ extern Clock D_80360434;
 
 extern "C" void fn_8015e46c(Character *, int, int);
 
-extern "C" void fn_801be0c4(Burns *burns, Character *who)
+extern "C" void fn_801be0c4(Burns *burns, Character *who, f32 unused)
 {
     static float s = 0.33333f;
     for (int i = 0; i < burns->count; i++) {

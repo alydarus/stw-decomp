@@ -56,7 +56,7 @@ extern "C" void fn_8025cb50(Trail *, V4 *, f32);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" int fn_80213198(void *, f32, V4 *, int, int, f32);
+extern "C" int fn_80213198(void *, V4 *, int, int, f32, f32);
 
 static inline void record(Trail *t)
 {
@@ -91,7 +91,7 @@ static inline void record(Trail *t)
     }
     t->tick++;
     if (t->tick >= 4) {
-        fn_80213198(sda_m69c0 + 0x188, 1.0f, &t->pos, 6, 0, h);
+        fn_80213198(sda_m69c0 + 0x188, &t->pos, 6, 0, 1.0f, h);
         t->tick = 0;
     }
 }

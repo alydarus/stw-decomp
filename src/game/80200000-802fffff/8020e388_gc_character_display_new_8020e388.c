@@ -4,7 +4,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_80339688[];
 
 M2C_UNK fn_80084964(s32, char *);
-char *fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32 *);
+char *fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 void fn_8020e388(char *arg0, s32 arg1) {
     s32 *temp_r9;
@@ -17,7 +17,7 @@ void fn_8020e388(char *arg0, s32 arg1) {
     temp_r9 = M2C_FIELD(arg0, s32 **, 0);
     temp_r8 = *temp_r9;
     *temp_r9 = temp_r8 + 1;
-    temp_r3 = fn_80268b30(8, ((s32)D_80339688), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4, temp_r8, temp_r9);
+    temp_r3 = fn_80268b30(8, ((s32)D_80339688), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (temp_r3 != NULL) {
         if (arg0 != NULL) {
             var_r0 = M2C_FIELD(arg0, s32 **, 0);

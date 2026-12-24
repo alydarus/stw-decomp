@@ -25,7 +25,7 @@ static inline u8 upd(E *e, float dt) {
     setc(&e->c28, e->c10);
     return 1;
 }
-void fn_8021fab0(O *o, float dt) {
+void fn_8021fab0(O *o, int unused, float dt) {
     int i;
     for (i = 0; i < o->x4; i++) {
         if (!upd(o->xc[i], dt)) {

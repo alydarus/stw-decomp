@@ -5,8 +5,8 @@ M2C_UNK fn_802573a4(char *, s32, s32);
 M2C_UNK fn_80257adc(void *, s32);
 M2C_UNK fn_80257e8c(char *, s32, s32);
 M2C_UNK fn_80257f78(char *, s32, s32);
-M2C_UNK fn_802580b0(char *, s32, s32);
-M2C_UNK fn_80258190(char *, s32, s32);
+void fn_802580b0(char *, s32, s32);
+void fn_80258190(char *, s32, s32);
 
 void fn_802572e4(char *arg0, s32 arg1, s32 arg2) {
     char *temp_r4;

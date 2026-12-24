@@ -3,7 +3,7 @@
 typedef struct Src { float a, b, c, d, e; int f, g, h, i, j, k, l, m, n, o, p; u8 r; char pad[3]; int s; int t; } Src;
 typedef struct Dst { char p0[0x18]; float a, b, c, d, e; int f, g, h, i, j, k, l, m, n, o, p; u8 r; char pad[3]; int s; int t; char p1[0x48]; union { char name[0x20]; char name2[0x20]; }; } Dst;
 int strlen(const char *);
-void strcpy(char *, const char *);
+char *strcpy(char *, const char *);
 void fn_8018383c(char *, char *, int);
 void fn_8015f5c4(char *, char *);
 void fn_802319e8(Dst *d, const Src *s, const char *nm) {

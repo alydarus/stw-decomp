@@ -7,7 +7,7 @@ s32 __ct__11C0_80177854Fv(s32);
 void fn_80177918(s32, M2C_UNK *);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
-s32 fn_802717ac(void) {
+s32 fn_802717ac(void *loader, void *context) {
     M2C_UNK sp8;
     s32 var_r31;
 

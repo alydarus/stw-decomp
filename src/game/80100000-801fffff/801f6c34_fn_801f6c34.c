@@ -7,7 +7,7 @@ typedef struct { int x0; s16 x4; } E_801f6c34;
 typedef struct { E_801f6c34 x0[0x34]; } R_801f6c34;
 extern R_801f6c34 D_803cce48[0x55];
 
-void fn_801f6c34(void) {
+void fn_801f6c34(u8 *ready) {
     int i;
     for (i = 0; i < 0x55; i++) {
         R_801f6c34 *r = &D_803cce48[i];

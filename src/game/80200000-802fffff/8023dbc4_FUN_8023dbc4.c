@@ -11,7 +11,7 @@ typedef struct S8023dbc4 {
 } S8023dbc4;
 extern char D_8035B330[];
 M2C_UNK EntityManager_trigger(M2C_UNK, s32, S8023dbc4 *);
-void fn_8023dbc4(S8023dbc4 *self) {
+void fn_8023dbc4(S8023dbc4 *self, void *unused) {
     u32 n;
     n = self->x5c;
     if (n != 0U) {

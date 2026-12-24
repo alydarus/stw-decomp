@@ -32,7 +32,7 @@ extern char D_8033E2E8[];
 /* array header as in 80265eb0: data, two counters, capacity (8 when 0 is given); 4-byte entries */
 struct Array { int data; int v4; int v8; int capacity; int v10; };
 
-struct Array *fn_8026822c(void *self, unsigned capacity, int a5, int a6, int a7, int a8)
+struct Array *fn_8026822c(void *self, unsigned capacity)
 {
     struct Array *array = (struct Array *)self;
     int zero = 0;
@@ -40,6 +40,6 @@ struct Array *fn_8026822c(void *self, unsigned capacity, int a5, int a6, int a7,
     array->v8 = zero;
     array->capacity = capacity ? capacity : 8;
     array->v10 = zero;
-    array->data = fn_80268b30((array->capacity * 4 + 3) & 0xfffffffc, (int)D_8033E2E8, (int)"GC_HW2_Release_Prefix.h", 56, 4, a8);
+    array->data = fn_80268b30((array->capacity * 4 + 3) & 0xfffffffc, (int)D_8033E2E8, (int)"GC_HW2_Release_Prefix.h", 56, 4);
     return array;
 }

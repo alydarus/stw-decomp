@@ -8,7 +8,7 @@ typedef struct S80257a54 {
     f32 x64;
     f32 x68;
 } S80257a54;
-void fn_80257a54(S80257a54 *arg0, char *arg1, char *arg2, u8 arg3, char *arg4, u8 arg5) {
+void fn_80257a54(S80257a54 *arg0, char *arg1, char *arg2, u8 arg3, char *arg4, u8 arg5, void *unused) {
     if ((arg3 == 0) || (arg5 == 0)) {
         if (arg3 != 0) {
             arg0->x4c.b4 = 1;

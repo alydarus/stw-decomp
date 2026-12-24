@@ -28,7 +28,7 @@ extern "C" bool sda_m6b88;
 struct KT { char *p; u8 x4; char pad[3]; };
 extern "C" KT sda_m6ba8, sda_m6b98;
 extern "C" char D_80311618[];
-extern "C" void strcpy(char *, const char *);
+extern "C" char *strcpy(char *, const char *);
 extern "C" void strcat(char *, const char *);
 extern "C" void fn_800591c0(void);
 extern "C" u16 fn_800e8a78(KT *, char *);

@@ -16,7 +16,7 @@ typedef struct S8022d690 {
     s32 x54;
     s32 x58;
 } S8022d690;
-void fn_8022d690(S8022d690 *arg0, const char *arg1) {
+void fn_8022d690(S8022d690 *arg0, const char *arg1, int unused) {
     arg0->x44 = (s32) M2C_CFIELD(arg1, s32 *, 0);
     arg0->x48 = (s32) M2C_CFIELD(arg1, s32 *, 4);
     arg0->x4c = (s32) M2C_CFIELD(arg1, s32 *, 8);

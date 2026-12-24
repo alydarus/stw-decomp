@@ -106,7 +106,7 @@ static inline u8 TrigB(Pad *cur, int i) {
     if (cur[i].b10 && !D_80385940[i].b10) r = 1;
     return r;
 }
-void fn_801fdac0(const char *name) {
+void fn_801fdac0(const char *name, int unused) {
     char path[256];
     Sz sz;
     Inf inf;

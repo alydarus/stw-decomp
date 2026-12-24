@@ -29,7 +29,7 @@ static inline C *pick(E *e) {
     if ((float)e->x20 > 0.0f) return &g3;
     return &g2;
 }
-void fn_8021c7bc(L *l, float dt) {
+void fn_8021c7bc(L *l, int unused, float dt) {
     int n;
     E *e;
     int i;

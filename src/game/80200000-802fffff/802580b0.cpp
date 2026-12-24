@@ -21,7 +21,7 @@ struct VO {
 };
 struct O { char p[0x24]; float x24; char q[0x30 - 0x28]; VO *x30; char r[0x4c - 0x34]; u8 b0 : 4, f4 : 1, f5 : 1, f2 : 2; char s[0x64 - 0x4d]; float x64, x68; };
 static inline bool any(P *p) { bool r = false; if (p->a != 0 || p->b != 0) r = true; return r; }
-extern "C" void fn_802580b0(O *o) {
+extern "C" void fn_802580b0(O *o, void *unused, const void *unused2) {
     if (o->f4) {
         switch (o->f5) {
         case 0:

@@ -3,7 +3,7 @@
 #include "match/obj_80239138.h"
 s32 fn_802370e0(s32, float);
 /* 0x184 unless the character has animation 0x129 */
-s32 fn_802370a0(Obj_80239138 *self, float t) {
+s32 fn_802370a0(Obj_80239138 *self, float t, int unused) {
     s32 result;
     result = 0x184;
     if (self->character->skeleton->anim_data[0x129] != 0) {

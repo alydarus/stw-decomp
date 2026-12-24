@@ -8,7 +8,7 @@ extern "C" float Rng_float(int *);
 extern "C" u8 neg_minus_one(int, int);
 extern "C" void fn_80194014(int, int *, int);
 extern "C" int fn_80195414(int, int, int);
-extern "C" void fn_802469fc(L *l, float dt) {
+extern "C" void fn_802469fc(L *l, int unused, float dt) {
     int off; E *e; int i; i = 0; off = 0;
     for (; i < l->cnt; i++, off += 4) {
         e = *(E **)((char *)l->items + off);

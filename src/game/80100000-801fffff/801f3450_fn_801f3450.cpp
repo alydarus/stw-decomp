@@ -16,7 +16,7 @@ struct Obj801f3450 {
     char x24[2];
     unsigned char x26;
 };
-extern "C" void *fn__1OFfPvUc(Obj801f3450 *, int, int, float, float, float);
+extern "C" void *fn__1OFfPvUc(Obj801f3450 *, float, int, int);
 extern "C" unsigned char fn_801f38d4(Obj801f3450 *, int, Vec801f3450 *);
 extern "C" void fn_801f3450(Obj801f3450 *obj, int arg, Vec801f3450 *v) {
     int turns;
@@ -33,5 +33,5 @@ extern "C" void fn_801f3450(Obj801f3450 *obj, int arg, Vec801f3450 *v) {
     } else {
         turns = (int)(a / 6.2831855f - 0.5f);
     }
-    fn__1OFfPvUc(obj, arg, 0, -(6.2831855f * (float)turns - a), 6.2831855f, a);
+    fn__1OFfPvUc(obj, -(6.2831855f * (float)turns - a), arg, 0);
 }

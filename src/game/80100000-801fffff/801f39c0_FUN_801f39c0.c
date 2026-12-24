@@ -4,7 +4,7 @@
 void fn_801f3bb0(CameraOrbit *, f32);
 void fn_801f4ffc(s8 flags[4], s32 index, s8 value);
 
-s32 fn_801f39c0(CameraOrbit *orbit, f32 input, f32 dead_zone) {
+s32 fn_801f39c0(CameraOrbit *orbit, void *unused, void *unused2, f32 input, f32 dead_zone) {
     f32 zero;
     f32 amount;
     s32 result;

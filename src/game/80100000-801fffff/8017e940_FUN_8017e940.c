@@ -10,8 +10,8 @@ typedef struct VoiceSlot {
     s32 x10;
 } VoiceSlot;
 u8 fn_802668d4();
-u8 fn_802668e8();
-M2C_UNK fn_80266ae0();
+u8 fn_802668e8(s32, s32);
+void fn_80266ae0(s32);
 void fn_8017e940(VoiceSlot *arg0) {
     Voice *temp_r3;
     Voice *temp_r3_2;

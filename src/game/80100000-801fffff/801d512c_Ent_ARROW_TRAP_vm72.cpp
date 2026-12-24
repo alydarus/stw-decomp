@@ -30,9 +30,9 @@ struct Thing {
 struct Ent_ARROW_TRAP;
 extern "C" {
 void fn_801b86f8(void *, void *, Ent_ARROW_TRAP *, Body *, int kind, int, int, f32);
-void fn_801b782c(void *, void *, Ent_ARROW_TRAP *, Body *, int kind, int, int, f32);
+void *fn_801b782c(void *, void *, Ent_ARROW_TRAP *, Body *, int kind, int, int, f32);
 void fn_801b87d4(void *, void *, Ent_ARROW_TRAP *, Thing *, int, int, f32);
-void fn_801b7a48(void *, void *, Ent_ARROW_TRAP *, Thing *, int, int, f32);
+void *fn_801b7a48(void *, void *, Ent_ARROW_TRAP *, Thing *, int, int, f32);
 }
 /* The calls go through small methods of the effects object: in the second switch the DOL first builds the object's
    address in r7 and then adds 0x360 (0x801d5438, 0x801d5440 and 0x801d546c, 0x801d5474), as for an inlined

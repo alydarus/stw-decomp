@@ -3,7 +3,7 @@
 extern char D_80278C24[];
 extern char D_80278C20[];
 extern char D_80278C1C[];
-M2C_UNK __construct_array(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+void __construct_array(char *, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 char *fn_80278b78(char *arg0) {
     M2C_FIELD(arg0, s8 *, 0x14) = 0;

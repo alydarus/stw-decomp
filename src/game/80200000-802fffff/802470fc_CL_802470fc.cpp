@@ -23,7 +23,7 @@ static inline bool upd(E *e, float dt) {
     }
     return true;
 }
-extern "C" void fn_802470fc(L *l, float dt) {
+extern "C" void fn_802470fc(L *l, int unused, float dt) {
     E *e; int off; int i; int o2;
     for (i = 0; i < l->cnt; i++) {
         off = i * 4;

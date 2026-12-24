@@ -89,7 +89,7 @@ PackedFile *fn_8020e69c(PackedFile *, u16 *);
 void *fn_80268b30(u32, char *, char *, int, int);
 void fn_80268d78(void *);
 void DCFlushRange(void *, u32);
-void fn_8020c844(Mesh *o, char *file);
+void fn_8020c844(Mesh *o, char *file, int unused);
 }
 static inline PackedFile &operator>>(PackedFile &r, u16 &v) { return *fn_8020e69c(&r, &v); }
 static inline u16 Sw(u16 x) { return ((x << 8) & 0xff00) | ((x >> 8) & 0xff); }
@@ -133,7 +133,7 @@ static inline void Read(PackedFile &s, u8 &mi, u8 &ni, u16 &vi, u16 &ti) {
 
 
 static inline char *scpy(char *d, char *s) { char c; do { c = *s++; *d++ = c; } while (c != 0); return d; }
-void fn_8020c844(Mesh *o, char *file) {
+void fn_8020c844(Mesh *o, char *file, int unused) {
     char name[0x100];
 
     scpy(scpy(name, file) - 1, ".sam");

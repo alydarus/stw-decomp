@@ -78,7 +78,7 @@ extern float D_80360434[];
 extern char D_80447ecc[];
 extern char D_803d843c[];
 extern void fn_8007d1bc(char *);
-extern void fn_801aefe0(MemStat *);
+extern void fn_801aefe0(void);
 extern void fn_801efbec(void);
 extern void fn_800e80c8(int *);
 extern void fn_800e86e8(char *);
@@ -135,7 +135,7 @@ void fn_80073fb8(Level *level)
 {
   fn_8007d1bc(D_80365d8c);
   D_803a7b14.total = sda_m7708->pool->used + sda_m7708->pool->reserved;
-  fn_801aefe0(&D_803a7b14);
+  fn_801aefe0();
   fn_801efbec();
   fn_800e80c8(&sda_m7068);
   fn_800e86e8(D_803a3028);

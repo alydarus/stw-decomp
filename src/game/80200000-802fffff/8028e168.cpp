@@ -39,7 +39,7 @@ int sprintf(char *, const char *, ...);
 u32 strlen(const char *);
 void *fn_80268b30(int, const char *, const char *, int, int);
 char *strcpy(char *, const char *);
-void fn_801aecac(char *);
+int fn_801aecac(char *);
 }
 static inline void run(char *s) { PackedFile o; o.load(WStr(s).get()); o.Close(); fn_801aecac(s); }
 struct M {

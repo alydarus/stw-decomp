@@ -118,7 +118,7 @@ extern char sda_m6630[8];   /* random generator (small-data object: r13-relative
 extern char *sda_m69c0;     /* world */
 extern "C" {
 u8 fn_80085eb8(char *cell, V4 *from, V4 *delta, Hit *hit, int mode, f32 r);
-void fn_80213198(f32 a, f32 b, char *w, V4 *pos, int n, int f);
+int fn_80213198(char *w, V4 *pos, int n, int f, f32 a, f32 b);
 f32 Rng_float(char *rng);       /* random 0..1 */
 u32 Rng_range(char *rng, int lo, int hi);
 double cos(double);
@@ -190,7 +190,7 @@ extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
                         k = sda_m7b2c;
                         vel *= k;
                         p->vel = vel;
-                        fn_80213198(1.0f, 0.0f, sda_m69c0 + 0x188, &now, 4, 0);
+                        fn_80213198(sda_m69c0 + 0x188, &now, 4, 0, 1.0f, 0.0f);
                     } else if (hit.type == 4) {
                         /* solid: reverse, then scatter by two random turns of +-45 degrees */
                         f32 k = sda_m7b28;

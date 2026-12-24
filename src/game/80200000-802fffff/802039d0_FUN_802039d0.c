@@ -10,7 +10,7 @@ typedef struct Plasma {
     char p2b5[0x368 - 0x2b5];
     char pattern8[4];
 } Plasma;
-s32 fn_80203d30();
+void fn_80203d30(void *, s32, void *, u8);
 void fn_802039d0(Plasma *p, s32 arg1) {
     p->count = 8U;
     fn_80203d30(p->pattern8, arg1, p->bolt, p->count);

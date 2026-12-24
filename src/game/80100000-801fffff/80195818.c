@@ -11,7 +11,7 @@ typedef struct { char p[0xc]; } R;
 typedef struct { char p[0x1f90]; void *bloodgush; } EffectTable;
 extern int sda_m6630;
 extern int Rng_range(void *, int, int);
-extern void __ct__4PartFP5ModelissifiRC4Vec4RC5ColorUcUciiii(S *, void *, int, u16, u16, int, float, int, V4 *, C3 *, u8, u8, int, int, int, int);
+extern S *__ct__4PartFP5ModelissifiRC4Vec4RC5ColorUcUciiii(S *, void *, int, u16, u16, int, float, int, V4 *, C3 *, u8, u8, int, int, int, int);
 extern void alloc__13Pool_801c06c4Fi(R *, void *, S *);
 void fn_80195818(EffectTable *o, void *a, int b, V4 *v, short e, C3 col) {
     if (o->bloodgush != 0) {

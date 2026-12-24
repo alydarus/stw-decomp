@@ -9,7 +9,7 @@ extern char D_802fed08[];
 extern int fn_80185294(L *, const char *);
 extern void *fn_80268b30(int, void *, char *, int, int);
 extern int strlen(const char *);
-extern void strcpy(char *, const char *);
+extern char *strcpy(char *, const char *);
 static inline void ct(N *n, N *p) { n->x0 = 0; n->x4 = 0xffff; n->x8 = p; n->xc = 0; }
 int fn_80185118(L *l, const char *s) {
     int r = fn_80185294(l, s);
