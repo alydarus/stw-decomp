@@ -4,11 +4,8 @@
    saves the aim point and increments the count after the call to 801b7c90.
    character_generated.h and health_generated.h put health.flags42 at 0x310 + 0x42 = 0x352. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct {
-    char p0[0x352];
-    u8 flags42;
-} Character;
 
 typedef struct {
     char p0[4];
@@ -33,7 +30,7 @@ void MissileVolley_step(Throw *effect) {
     }
     if (effect->active) {
         u8 valid = 0;
-        u8 flags = effect->target->flags42;
+        u8 flags = WHOLE_BYTE(effect->target->health.flags42);
         f32 timer;
         if (((flags >> 6) & 1) && ((flags >> 5) & 1)) valid = 1;
         if (!valid) {

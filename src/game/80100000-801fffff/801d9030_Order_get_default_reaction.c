@@ -3,24 +3,9 @@
  * +0x310 and combat_mgr at +0x548. See health_generated.h for stats and battlestats_generated.h
  * for COMBAT_MODULE_SET and ARROW_BLOCK_SKILL. GC 801d908c and 801d90ac sign-extend the skill. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-typedef struct BattleStats {
-    char p0[0x59];
-    u8 combat_module_set;
-    char p5a[0x63 - 0x5a];
-    s8 arrow_block_skill;
-} BattleStats;
-
-typedef struct Health {
-    BattleStats *stats;
-} Health;
-
-typedef struct Character {
-    char p0[0x310];
-    Health health;
-    char p314[0x548 - 0x314];
-    struct CombatManager *combat_mgr;
-} Character;
 
 typedef struct Order {
     char p0[0x20];

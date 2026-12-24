@@ -3,45 +3,22 @@
  * character_generated.h for the flag bytes and health, and character_hit_800468e0.h
  * for attack_state (+0x310 + 0x38). Bit names give the GC masks. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Bits {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-} Bits;
-
-typedef struct Health {
-    char p0[0x38];
-    int attack_state;
-} Health;
-
-typedef struct Character {
-    char p0[0x233];
-    Bits flags233, flags234, flags235;
-    char p236[0x310 - 0x236];
-    Health health;
-    char p34c[0x5d0 - 0x34c];
-    Bits flags5d0;
-} Character;
-
-typedef struct Reaction {
-    char p0[4];
-    Character *owner;
-    int id;
-    void *vtbl;
-} Reaction;
 
 extern char D_80331724[];
-void __dt__10AttackBaseFv(Reaction *, int);
+void __dt__10AttackBaseFv(ActivityData *, int);
 
-Reaction *Activity_80331724_dtor(Reaction *reaction)
+ActivityData *Activity_80331724_dtor(ActivityData *reaction)
 {
     if (reaction) {
         Character *owner;
         reaction->vtbl = D_80331724;
         reaction->owner->health.attack_state = 0;
-        reaction->owner->flags235.b08 = 0;
+        reaction->owner->flags235.b4 = 0;
         owner = reaction->owner;
-        owner->flags5d0.b01 = owner->flags5d0.b04 = owner->flags5d0.b02 = 0;
-        reaction->owner->flags5d0.b08 = 0;
+        owner->flags5d0.b7 = owner->flags5d0.b5 = owner->flags5d0.b6 = 0;
+        reaction->owner->flags5d0.b4 = 0;
         __dt__10AttackBaseFv(reaction, 0);
     }
     return reaction;

@@ -10,7 +10,6 @@
 // 0x24(r1), 801eac18 0x34(r1), 801eacb0 0x14(r1)), 16 bytes apart, and never writes the fourth word (0x20, 0x30, 0x40).
 typedef unsigned char u8;
 typedef float f32;
-struct V3 { f32 x, y, z; };
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 static inline int fpclassifyf(f32 x) {
@@ -40,27 +39,20 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct V4 {
     f32 x, y, z, w;
     V4() {}
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}  // UNSET READ: w is never set, the DOL copies it (801ea8d8 stfs f0,0x40(r4); 801eabf8 fmr f9,f10)
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 static inline f32 Dot(const V4 &a, const V4 &b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 static inline void Scale(V3 *out, const V4 &v, f32 k) { out->x = v.x * k; out->y = v.y * k; out->z = v.z * k; }
 static inline void Sub(V3 *out, const V4 &a, const V4 &b) { out->x = a.x - b.x; out->y = a.y - b.y; out->z = a.z - b.z; }
 static inline V4 operator*(const V4 &v, const f32 &k) { return V4(v.x * k, v.y * k, v.z * k); }
 static inline f32 LenSq(const V4 &v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
 static inline f32 Distance(const V4 &a, const V4 &b) { V4 d; Sub((V3 *)&d, a, b); return My_sqrtf(LenSq(d)); }
-struct Actor {
-    char p0[0x14];
-    V4 pos;
-    V4 vel;
-    V4 grav;
-    char p44[0x233 - 0x44];
-    F8 f233;
-};
 struct Path {
     char p0[0x20];
     u8 dirty;
@@ -75,29 +67,26 @@ struct Path {
     void SetTime(f32 t) { time = t; dirty = 1; }
 };
 struct O {
-    F8 f0;
-    Actor *owner;
-    int id;
-    int vtbl;
+    ActivityData base;
     void *x10;
     f32 x14, x18, x1c, x20, x24;
-    F8 f28;
+    Bits8 f28;
 };
 extern "C" Path D_803cc81c;
 extern "C" f32 sda_m7cf8;
 extern "C" f32 sda_m7cf4;
 extern "C" f32 sda_m6794;
 extern "C" void Actab_Ladon171_set_course(O *o, int kind, const V4 *target, void *look, f32 unused, f32 speed) {
-    o->f0.a1 = 1;
-    o->f0.a2 = 0;
-    o->id = kind;
+    o->base.flags.byte.hi.b1 = 1;
+    o->base.flags.byte.hi.b2 = 0;
+    o->base.id = kind;
     o->x10 = look;
     o->x14 = 0.0f;
-    o->owner->grav = V4(0.0f, 0.0f, 0.0f);
+    o->base.owner->gravity = V4(0.0f, 0.0f, 0.0f);
     V4 vel(0.0f, 0.0f, 0.0f);
-    o->owner->f233.a6 = 0;
-    o->owner->f233.a7 = 0;
-    V4 d(target->x - o->owner->pos.x, target->y - o->owner->pos.y, target->z - o->owner->pos.z);
+    o->base.owner->flags233.b6 = 0;
+    o->base.owner->flags233.b7 = 0;
+    V4 d(target->x - o->base.owner->pos.x, target->y - o->base.owner->pos.y, target->z - o->base.owner->pos.z);
     f32 dist = My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
     V4 dir(0.0f, 0.0f, 0.0f);
     if (dist > 0.0f) {
@@ -108,8 +97,8 @@ extern "C" void Actab_Ladon171_set_course(O *o, int kind, const V4 *target, void
     f32 time = dist / speed;
     if (time < minTime) time = minTime;
     f32 rate = dist / time;
-    if (!o->f28.a3) {
-        V4 cur = o->owner->vel;
+    if (!o->f28.b3) {
+        V4 cur = o->base.owner->vel;
         vel = dir * rate;
         if (LenSq(cur) > 0.0f) {
             f32 curLen = My_sqrtf(LenSq(cur));
@@ -138,10 +127,10 @@ extern "C" void Actab_Ladon171_set_course(O *o, int kind, const V4 *target, void
     }
     sda_m6794 = 0.0f;
     D_803cc81c.SetX24(sda_m7cf4);
-    D_803cc81c.SetStart(o->owner->pos);
-    D_803cc81c.SetStartVel(o->owner->vel);
+    D_803cc81c.SetStart(o->base.owner->pos);
+    D_803cc81c.SetStartVel(o->base.owner->vel);
     D_803cc81c.SetEnd(*target);
     D_803cc81c.SetEndVel(vel);
     D_803cc81c.SetTime(time);
-    o->x18 = Distance(*target, o->owner->pos);
+    o->x18 = Distance(*target, o->base.owner->pos);
 }

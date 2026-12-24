@@ -5,16 +5,13 @@
  * GC 801d8670..84 selects target tracking (801d8698) when +0x54 is set,
  * otherwise the walk update (801d88e0). GC 801d88a4 switches back to walking. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct WalkTo {
     int action;
     int state;
 } WalkTo;
 
-typedef struct Character {
-    char p0[0x2d8];
-    WalkTo walker;
-} Character;
 
 typedef struct Order {
     char p0[0x20];
@@ -38,8 +35,8 @@ void Ent_ACT_GUARD_check_disengage(Order *order, void *target)
             order->track_target = 0;
             order->delay = 1.0f + Rng_float(&D_80479650);
             owner = order->owner;
-            owner->walker.action = 211;
-            owner->walker.state = 0;
+            owner->walk_activity = 211;
+            owner->walk_state = 0;
         }
     }
 }

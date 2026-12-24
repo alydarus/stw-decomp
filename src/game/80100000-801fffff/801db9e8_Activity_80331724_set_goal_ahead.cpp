@@ -60,3 +60,8 @@ extern "C" void Activity_80331724_set_goal_ahead(O *o)
     o->mode.b3 = 0;
     o->mode.b2 = 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(E, AT(E, target, Shared_Character, steer) && AT(E, state, Shared_Character, flags308) && AT(E, stance, Shared_Character, weapon_kind));
+SAME_LAYOUT(O, AT(O, owner, Shared_ActivityData, owner));

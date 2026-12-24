@@ -3,11 +3,8 @@
  * the target at +0x6c from the owner's combat manager (+0x548, character_generated.h).
  * GC 801d8bb8 calls 800e786c on the same manager with 0, 1, 0. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Character {
-    char p0[0x548];
-    struct CombatManager *combat_mgr;
-} Character;
 
 typedef struct Order {
     char p0[0x20];

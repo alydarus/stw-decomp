@@ -16,6 +16,8 @@ struct V4 {
         return V4(x + o.x, y + o.y, z + o.z);
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
 struct E;
 
@@ -31,14 +33,10 @@ struct G_804792c0 {
     O x94;
 };
 
-struct S_801f72c0 {
-    u8 x0[0x14];
-    V4 x14;
-};
 
 struct O_801f72c0 {
     u8 x0[0x24];
-    S_801f72c0 *x24;
+    Character *x24;
     u8 x28[0x30 - 0x28];
     V4 x30;
     s32 x40;
@@ -49,9 +47,9 @@ extern G_804792c0 *D_804792c0;
 int fn_80210c8c(O *o, const V4 *v);
 }
 
-extern "C" void Effect_801F7218_start(O_801f72c0 *o, s32 r4, S_801f72c0 *s) {
+extern "C" void Effect_801F7218_start(O_801f72c0 *o, s32 r4, Character *s) {
     if (o->x40 == -1) {
-        o->x30 = s->x14 + V4(0.0f, 2.0f, 0.0f);
+        o->x30 = s->pos + V4(0.0f, 2.0f, 0.0f);
         o->x40 = fn_80210c8c(&D_804792c0->x94, &o->x30);
         o->x24 = s;
     }

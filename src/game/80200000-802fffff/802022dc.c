@@ -1,14 +1,11 @@
 /* 802022dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_802022dc */
 /* ORIGINAL READS UNSET VALUE: f31 at 802024e0: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+/* notes on members, from the copy that stood here:
+ * Character +0x1ac animation id, indexes the clip table at +0x188 (CONTRIBUTING.md, animation id ruling; cf. 80237c50)
+ */
 typedef f32 Mtx[3][4];
-typedef struct 
-{
-  f32 x;
-  f32 y;
-  f32 z;
-  f32 w;
-} V4;
 typedef struct 
 {
   Mtx m;
@@ -22,25 +19,14 @@ typedef struct E0
   u8 pad2[0xc];
   s8 b3d;
 } E0;
-typedef struct 
+typedef struct Skeleton 
 {
   u8 pad0[4];
   int w4;
   int w8;
   E0 *a[(0x624 - 0xc) / 4];
   u8 map[0x23];
-} Q;
-typedef struct 
-{
-  char p0[0x188];
-  Q *q;
-  M64 *mats;
-  char p3[0x1ac - 0x190];
-  int anim;   /* animation id, indexes the clip table at +0x188 (CONTRIBUTING.md, animation id ruling; cf. 80237c50) */
-  char p4[0x5f4 - 0x1b0];
-  int s5f4;
-  int s5f8;
-} O;
+} Skeleton;
 typedef struct 
 {
   char p[0x28];
@@ -61,37 +47,37 @@ typedef struct
 typedef struct 
 {
   char p[4];
-  O *x4;
-  O *x8;
+  Character *x4;
+  Character *x8;
 } G;
 extern Mtx D_803d67d8;
 extern int D_80351c88[];
 extern int D_8033768c[];
 void ShieldVolume_world_points_single(int *, f32 *, Mtx *);
 void ShieldVolume_world_points(int *, int, f32 *, Mtx *);
-static inline u8 bidx(Q *t, int c) {
+static inline u8 bidx(Skeleton *t, int c) {
     u8 idx = (s8)c;
     if ((s8)c < 0x23) idx = t->map[(s8)c];
     if (idx >= t->w4) idx = t->map[0];
     return idx;
 }
 
-inline static Mtx *getm(O *o, int j)
+inline static Mtx *getm(Character *o, int j)
 {
-  if (o->q == 0) return &D_803d67d8;
-  return &o->mats[bidx(o->q, j)].m;
+  if (o->anim.skeleton == 0) return &D_803d67d8;
+  return &((M64 *)o->anim.bone_matrices)[bidx(o->anim.skeleton, j)].m;
 }
 
-inline static void bone(O *o, f32 *mm)
+inline static void bone(Character *o, f32 *mm)
 {
   E0 *e;
   int k;
-  e = o->q->a[o->anim];
+  e = o->anim.skeleton->a[o->anim.clip_id];
   k = (e->lo == 1) ? (e->b3d) : (8);
   if (k == 8)
-    ShieldVolume_world_points_single(&o->s5f4, mm, getm(o, D_80351c88[o->s5f8]));
+    ShieldVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351c88[o->second_volume_index]));
   else
-    ShieldVolume_world_points(&o->s5f4, k, mm, getm(o, D_80351c88[k]));
+    ShieldVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351c88[k]));
 }
 
 void fn_802022dc(G *g, f32 *out, E *arr, u8 n)

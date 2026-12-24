@@ -17,7 +17,7 @@
 
 typedef struct { char p0[0x30]; u8 hi : 1, kind : 7; char p31[0x3c - 0x31]; s8 bone; } En;
 
-typedef struct { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
+typedef struct { ActivityData activity; char p10[0x18 - 0x10]; Character *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
 extern int D_80351b98[];
 extern M44 D_803cc428;
 extern void WeaponVolume_world_points_single(const int *, V4 *, const M44 *);
@@ -51,7 +51,7 @@ u8 Activity_803316D4_test_hits(O *o)
     int hit_bone;
     if (o->fx.hits >= 5)
         return 0;
-    own = o->base.owner;
+    own = o->activity.owner;
     tab = own->anim.skeleton;
     ent = tab->anim_data[own->anim.clip_id];
     if (ent->kind == 1)
@@ -62,11 +62,11 @@ u8 Activity_803316D4_test_hits(O *o)
         WeaponVolume_world_points_single(&own->weapon_kind, points, bone_mtx(own, tab, D_80351b98[own->weapon_kind]));
     else
         WeaponVolume_world_points(&own->weapon_kind, bone, points, bone_mtx(own, tab, D_80351b98[bone]));
-    if (o->target && Character_HitTestWeapon(o->target, points, &hit_bone, o->base.owner)) {
+    if (o->target && Character_HitTestWeapon(o->target, points, &hit_bone, o->activity.owner)) {
         int res;
         HitList_Add(&o->fx, o->target);
         hit = 1;
-        res = Character_TakeMeleeHit(o->target, o->base.owner, 0);
+        res = Character_TakeMeleeHit(o->target, o->activity.owner, 0);
         if (res == 0)
             o->n_ok++;
         else if (res == 2)

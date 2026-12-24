@@ -11,30 +11,25 @@
  * steps or 50 hits, the one-shot flag +0xf4 triggers fn_8020182c once. The slot index advances (wraps 7 -> 0).
  * Xbox pair 0x102650: same sequence; there the slot helpers (GC SwarmSlot_hit_target, Swarm_prev_index, Swarm_next_index) are inline.
  * Callee names are the catalogue's, except 801ef7fc and 8020182c (catalogue names "a"/"act" are shared). */
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-struct V3 { float x, y, z; };
-struct V4 : V3 { float w; };
+struct OwnV4 : V3 { float w; };
 
-struct Ent {
-    char x0[6];
-    u16 uid;
-    char x8[0x584 - 8];
-};
 
 struct Me;
 
 struct Tgt {
-    V4 pos;
-    Ent *x10;
+    OwnV4 pos;
+    Character *x10;
     u32 entity_uid;
     u8 plasma_index;
     u8 b0 : 1;
     u8 b1 : 1;
     u8 b2 : 6;
-    Ent *get()
+    Character *get()
     {
         if (x10 && entity_uid != x10->uid)
             x10 = 0;
@@ -65,10 +60,10 @@ void SwarmSlot_validate(Tgt *t);
 void SwarmSlot_hit_target(Tgt *t, Me *me);
 u8 Swarm_prev_index(Swarm *o, u8 i);
 int Swarm_next_index(Swarm *o, u8 i);
-Ent *Swarm_find_first_target(Swarm *o, Ent *p, Me *me);
-void SwarmSlot_get_position(Tgt *t, V4 *out);
-Ent *Swarm_find_nearest_target(Swarm *o, V3 *pos, Me *me);
-void SwarmSlot_attach(Tgt *t, Ent *e, Me *me);
+Character *Swarm_find_first_target(Swarm *o, Character *p, Me *me);
+void SwarmSlot_get_position(Tgt *t, OwnV4 *out);
+Character *Swarm_find_nearest_target(Swarm *o, V3 *pos, Me *me);
+void SwarmSlot_attach(Tgt *t, Character *e, Me *me);
 void fn_801eebd0(Swarm *o);
 void fn_8015a14c(int a, V3 *p, int c);
 void fn_8020182c(Plasma *t);
@@ -86,11 +81,11 @@ extern "C" void Swarm_update(Swarm *o)
         u8 prev = Swarm_prev_index(o, o->index);
         if (!o->t[prev].get())
             o->t[prev].b0 = 0;
-        Ent *r;
+        Character *r;
         if (o->t[prev].x10) {
             r = Swarm_find_first_target(o, o->t[prev].x10, o->leader);
         } else {
-            V4 p;
+            OwnV4 p;
             SwarmSlot_get_position(&o->t[prev], &p);
             r = Swarm_find_nearest_target(o, &p, o->leader);
         }
@@ -101,7 +96,7 @@ extern "C" void Swarm_update(Swarm *o)
         } else {
             fn_801eebd0(o);
         }
-        V4 p2;
+        OwnV4 p2;
         SwarmSlot_get_position(&o->t[o->index], &p2);
         fn_8015a14c(0x41, &p2, 0);
         o->steps++;

@@ -14,8 +14,8 @@
  * constructor in 8014bad4 / 80149f08) and copied whole; the original stores never-set f31 at 0x802027b8. */
 /* Independent review (GPT-6.2 Astra): 802029a8..802029b4 indexes eight Character pointers at +8; 80202d28..80202d44 wraps the byte at +0x28 at eight. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct BoneMtx { f32 m[3][4]; f32 pad30[4]; } BoneMtx;
 
 typedef struct AnimData {
@@ -35,19 +35,6 @@ typedef struct Skeleton {
     u8 bone_map[0x23];
 } Skeleton;
 
-typedef struct Character {
-    u8 pad0[0x188];
-    Skeleton *skeleton;
-    BoneMtx *bone_matrices;
-    u8 pad190[0x1ac - 0x190];
-    s32 anim_id;
-    u8 pad1b0[0x233 - 0x1b0];
-    u8 x233_80 : 1;
-    u8 dead : 1;
-    u8 x233_3f : 6;
-    u8 pad234[0x5f4 - 0x234];
-    s32 weapon_kind;
-} Character;
 
 typedef struct Ent_802025b8 {
     u8 pad0[0x28];
@@ -93,7 +80,7 @@ static inline void V4_Copy(V4 *d, const V4 *s)
 
 static inline int IsDead(const Character *c)
 {
-    return c->dead;
+    return c->flags233.b1;
 }
 
 static inline BoneMtx *BoneMatrix(Character *c, int bone)
@@ -101,20 +88,20 @@ static inline BoneMtx *BoneMatrix(Character *c, int bone)
     s8 id;
     u8 idx;
 
-    if (c->skeleton == NULL)
+    if (c->anim.skeleton == NULL)
         return &D_803d67d8;
     id = bone; /* signed byte bone id, narrowed after the null test (extsb at 0x8020264c / 0x802026b8) */
     idx = id;
     if (id < 0x23)
-        idx = c->skeleton->bone_map[id];
-    if (idx >= c->skeleton->bone_count)
-        idx = c->skeleton->bone_map[0];
-    return &c->bone_matrices[idx];
+        idx = c->anim.skeleton->bone_map[id];
+    if (idx >= c->anim.skeleton->bone_count)
+        idx = c->anim.skeleton->bone_map[0];
+    return &((BoneMtx *)c->anim.bone_matrices)[idx];
 }
 
 static inline void WeaponPoints(Character *c, V4 *out)
 {
-    AnimData *a = c->skeleton->anim_data[c->anim_id];
+    AnimData *a = c->anim.skeleton->anim_data[c->anim.clip_id];
     s32 kind;
 
     if (a->format == 1)
@@ -137,7 +124,7 @@ extern "C" void fn_802025b8(O_802025b8 *o, f32 *out, Ent_802025b8 *arr, u8 n)
     for (i = 0; i < n; i++) {
         if (arr[i].x4c >= 0) {
             V4_Copy(&arr[i].x28, &pts[0]);
-            if (o->x8[i] != NULL && !o->x8[i]->x233_80 && !IsDead(o->x8[i])) {
+            if (o->x8[i] != NULL && !o->x8[i]->flags233.b0 && !IsDead(o->x8[i])) {
                 BoneMtx *m = BoneMatrix(o->x8[i], 6);
                 V4 t; /* t.w stays unset: see the header */
                 V4_Init(&t, m->m[0][3], m->m[1][3], m->m[2][3]);

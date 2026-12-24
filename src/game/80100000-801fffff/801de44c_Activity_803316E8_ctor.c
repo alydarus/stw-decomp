@@ -1,32 +1,31 @@
 /* 801de44c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_803316E8_ctor */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { char p[0x548]; void *x548; } Q;
-typedef struct { char p[6]; u16 h6; } B;
 typedef struct {
-    u8 c0 : 1, c1 : 1, c2 : 1, c3 : 5;
-    char p1[0xc - 1]; void *vt; char p2[0x18 - 0x10]; B *x18; int x1c; char p3[0x3a - 0x20];
+    ActivityData base; char p2[0x18 - 0x10]; Character *x18; int x1c; char p3[0x3a - 0x20];
     u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 4;
     char p4; char x3c[8]; u8 x44; u8 x45;
 } O;
 extern char D_803316e8[];
-extern void __ct__14CombatActivityFP5OwneriP1HPC2V4(O *, void *, int, B *, int);
+extern void __ct__14CombatActivityFP5OwneriP1HPC2V4(O *, void *, int, Character *, int);
 extern void SlowMotion_begin(void *);
 extern void Activity_803316E8_start_anim(O *);
 extern void Activity_803316E8_init_target(O *);
 extern void CombatManager_PostAttacked(void *, void *);
 extern void CombatActivity_SetState2(O *);
-O *Activity_803316E8_ctor(O *o, void *a, B *b) {
+O *Activity_803316E8_ctor(O *o, void *a, Character *b) {
     __ct__14CombatActivityFP5OwneriP1HPC2V4(o, a, 0x2e, b, 0);
     SlowMotion_begin(o->x3c);
-    o->vt = D_803316e8;
+    o->base.vtbl = D_803316e8;
     o->x18 = b;
-    if (b) o->x1c = b->h6;
+    if (b) o->x1c = b->uid;
     o->a0 = 1;
     o->a3 = 1;
-    o->c1 = 0;
-    o->c2 = 0;
+    o->base.flags.byte.hi.b1 = 0;
+    o->base.flags.byte.hi.b2 = 0;
     o->x44 = 0;
     o->x45 = 0;
     Activity_803316E8_start_anim(o);

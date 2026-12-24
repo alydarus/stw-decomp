@@ -42,8 +42,8 @@ static inline int rndi(f32 q) { if (q >= 0.0f) return (int)(0.5f + q); return (i
 static inline f32 wrap(f32 v, f32 p) { return v - p * (f32)rndi(v / p); }
 static inline f32 sq(f32 a) { return a * a; }
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
-struct M { f32 m[4][4]; };
-struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct T {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
     virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
@@ -56,22 +56,21 @@ struct T {
     virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35();
     virtual V4 *f98();
 };
-struct O {
-    char p0[0x24]; V4 vel; char p34[0x50 - 0x34]; f32 yaw; char p54[0x68 - 0x54]; M x68;
-    char pa8[0x1c4 - 0xa8]; u8 yaw_changed;
+/* functions of this file on the shared Character */
+struct O : Character {
     void setyaw(f32 y) {
         if (yaw != y) yaw_changed = 1;
         yaw = y;
     }
 };
 struct S {
-    F8 f0; char p1[3]; O *owner; char p8[8]; T *target; f32 time; char p18[4]; f32 x1c; f32 x20; f32 x24; F8 f28;
+    ActivityData base; T *target; f32 time; char p18[4]; f32 x1c; f32 x20; f32 x24; Bits8 f28;
 };
 struct D { char p[0x28]; f32 x28; };
 extern "C" {
 extern f32 D_80360434[];
 extern D D_803cc81c;
-extern M D_8034c0fc;
+extern M44 D_8034c0fc;
 extern signed char sda_m7939;
 extern f32 sda_m6794;
 double atan2(double, double);
@@ -117,7 +116,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     V4 b(0.0f, 0.0f, 0.0f), c(0.0f, 0.0f, 0.0f);
     bool near;
     f32 pitch, yaw, r, d;
-    M m;
+    M44 m;
     f32 *p1, *p2;
     if (s->f28.b2) {
         return;
@@ -127,7 +126,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     HermiteSegment_Evaluate(&D_803cc81c, &a, &s->time);
     FlightCurve_get_point(&D_803cc81c, &b, &s->time);
     pitch = 0.0f;
-    yaw = s->owner->yaw;
+    yaw = s->base.owner->yaw;
     if (s->target != 0 && (s->f28.b0 || (near && s->f28.b1))) {
         V4 *t;
         f32 dy, dz, dx;
@@ -235,15 +234,15 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     sda_m6794 = sda_m6794 + D_80360434[1];
     a.y += (f32)sin(wrap(2.0943952f * sda_m6794, 6.2831855f)) * 3.0f;
     SetMoveGoal__8ActivityFRC4Vec4(s, &a);
-    s->owner->x68 = m;
-    s->owner->vel = b;
-    s->owner->setyaw(s->x24);
+    s->base.owner->xform = m;
+    s->base.owner->vel = b;
+    ((O *)s->base.owner)->setyaw(s->x24);
     Actab_Ladon171_update_anim(s, near);
     if (near && s->f28.b1) {
         if (0.0f == d) {
-            s->f0.b2 = 1;
+            s->base.flags.byte.hi.b2 = 1;
         }
     } else if (near) {
-        s->f0.b2 = 1;
+        s->base.flags.byte.hi.b2 = 1;
     }
 }

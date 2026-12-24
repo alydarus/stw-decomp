@@ -70,3 +70,7 @@ u8 fn_80201a4c(O *o, Voice *v, u8 n) {
     return o->x8;
 }
 
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, AT(Unit, skel, Shared_Character, anim.skeleton) && AT(Unit, bones, Shared_Character, anim.bone_matrices) && AT(Unit, anim_id, Shared_Character, anim.clip_id) &&
+    AT(Unit, weapon_kind, Shared_Character, weapon_kind));

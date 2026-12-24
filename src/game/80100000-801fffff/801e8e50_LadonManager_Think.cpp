@@ -51,3 +51,8 @@ extern "C" void LadonManager_Think(Obj *o) {
         if (c && o->x24 == -1) o->x24 = fn_8027f0b0(&D_804792c0->x168, 1, c, -1.0f);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Chr, AT(Chr, char_type, Shared_Character, char_type) && AT(Chr, flags233, Shared_Character, flags233) && sizeof(Chr) == sizeof(Shared_Character));
+SAME_LAYOUT(Game, AT(Game, x254, Shared_Character, activity.data.id) && AT(Game, x352, Shared_Character, health.flags42));

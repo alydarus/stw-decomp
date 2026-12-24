@@ -1,14 +1,11 @@
 /* PowerState_record_hit @ 801ee2f0  EXACT GC/2.7 -O4,s -str pool (worker H2); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 801ee32c walks PowerState.hit[5] at +0x3c, checks each Unit serial (+6) and clears hits (+0x64). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Unit {
-    char p0[6];
-    u16 serial;
-} Unit;
 
 typedef struct Ref {
-    Unit *unit;
+    Character *unit;
     u32 serial;
 } Ref;
 
@@ -18,7 +15,7 @@ typedef struct PowerState {
     u8 hits;
 } PowerState;
 
-void PowerState_record_hit(PowerState *power, Unit *unit) {
+void PowerState_record_hit(PowerState *power, Character *unit) {
     u8 index = power->hits;
     Ref *hit;
 
@@ -28,7 +25,7 @@ void PowerState_record_hit(PowerState *power, Unit *unit) {
     hit = &power->hit[index];
     hit->unit = unit;
     if (unit) {
-        hit->serial = unit->serial;
+        hit->serial = unit->uid;
     }
     power->hits++;
 }

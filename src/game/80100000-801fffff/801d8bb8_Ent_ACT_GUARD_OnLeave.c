@@ -8,25 +8,23 @@
    and its formation area at +0x8c). owner: order +0x20.
    Character: +0x2d8 / +0x2dc the walk step of 800edea0 (activity it last saw, state), +0x450 path (8008ad54 is Path::SetActive), +0x548 combat manager. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { char p[0x74]; struct F8 x74; } P;
-typedef struct { char p[0x104]; P *x104; } S;
-typedef struct { char p[0x450]; char path[0x4c6 - 0x450]; struct F8 x4c6; struct F8 x4c7; char p4c8[0x4e0 - 0x4c8]; int x4e0; char p4e4[0x4fa - 0x4e4]; u8 x4fa; u8 x4fb; char p4fc[0x548 - 0x4fc]; S *combat_mgr; } Character;
+typedef struct TargetModule { char p[0x74]; struct Bits8 x74; } TargetModule;
 typedef struct { char p0[0x20]; char orbit[4]; } Ent_FORMATION_AREA;
 typedef struct { char p[0x44]; char characters[0x4c - 0x44]; unsigned character_count; char p50[0x8c - 0x50]; Ent_FORMATION_AREA *formation_area; } Ent_TARGET_ACQUIRE_AREA;
 typedef struct { char p[0x20]; Character *owner; char p24[0x74 - 0x24]; Ent_TARGET_ACQUIRE_AREA *area; } Ent_ACT_GUARD;
 extern char D_8038f4f4[];
 extern int CharacterList_Remove(void *, Character *);
 extern void Formation_remove_member(void *, Character *);
-extern void CombatManager_SetTarget(S *, int, int, int);
+extern void CombatManager_SetTarget(CombatManager *, int, int, int);
 extern void PathSlots_Release(char *, void *);
 extern void SetActive__4PathFb(void *, int);
 extern void Entity_remove_from_update_list(Ent_TARGET_ACQUIRE_AREA *);
 static inline void flag(Ent_ACT_GUARD *order, Character *q, int on, int off, int a, int b, int c) {
-    P *p = q->combat_mgr->x104;
-    p->x74.a1 = on;
-    p->x74.a2 = off;
+    TargetModule *p = q->combat_mgr->navigator;
+    p->x74.b1 = on;
+    p->x74.b2 = off;
     CombatManager_SetTarget(order->owner->combat_mgr, a, b, c);
 }
 void Ent_ACT_GUARD_OnLeave(Ent_ACT_GUARD *order) {
@@ -35,16 +33,16 @@ void Ent_ACT_GUARD_OnLeave(Ent_ACT_GUARD *order) {
     Formation_remove_member(order->area->formation_area->orbit, order->owner);
     flag(order, order->owner, 1, 0, 0, 1, 0);
     q = order->owner;
-    PathSlots_Release(D_8038f4f4, q->path);
-    q->x4fb = 0;
-    q->x4fa = 0;
-    SetActive__4PathFb(q->path, 0);
-    q->x4c6.a3 = 0;
-    q->x4c6.a6 = 0;
-    q->x4c6.a5 = 1;
-    q->x4c7.a0 = 0;
-    q->x4c6.a7 = 1;
-    q->x4c7.a1 = 0;
-    q->x4e0 = 0;
+    PathSlots_Release(D_8038f4f4, &q->path);
+    q->path.has_goal = 0;
+    q->path.xaa = 0;
+    SetActive__4PathFb(&q->path, 0);
+    q->path.flags76.b3 = 0;
+    q->path.flags76.b6 = 0;
+    q->path.flags76.b5 = 1;
+    q->path.flags77.b0 = 0;
+    q->path.flags76.b7 = 1;
+    q->path.flags77.b1 = 0;
+    q->path.target = 0;
     if (order->area->character_count == 0) Entity_remove_from_update_list(order->area);
 }

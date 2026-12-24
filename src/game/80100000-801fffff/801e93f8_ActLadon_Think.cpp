@@ -259,3 +259,9 @@ extern "C" void ActLadon_Think(ActLadon *o) {
     }
     o->previousState = o->state;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Lim, AT(Lim, max, Shared_BattleStats, max_health));
+SAME_LAYOUT(Character, AT(Character, v, Shared_Character, pos) && AT(Character, activity, Shared_Character, activity) && AT(Character, stats, Shared_Character, health.stats) &&
+    AT(Character, hp, Shared_Character, health.hp));

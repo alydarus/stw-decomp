@@ -1,10 +1,7 @@
 /* 80201de8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80201de8 */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 /* CL133: twin 802027f4 shape (nx/nz/y2 block before the adds); FPR colours set by declaration order (all floats at function level). */
-typedef struct 
-{
-  float m[4][4];
-} M44;
 typedef struct 
 {
   char p[0x30];
@@ -13,7 +10,7 @@ typedef struct
   char p31[0xb];
   s8 x3c;
 } T;
-typedef struct 
+typedef struct Skeleton 
 {
   char p[4];
   int x4;
@@ -21,33 +18,12 @@ typedef struct
   T *arr[0x40];
   char p10c[0x624 - 0x10c];
   u8 x624[0x24];
-} X;
-typedef struct 
-{
-  char p[0x188];
-  X *skeleton;
-  M44 *bone_matrices;
-  char p190[0x1ac - 0x190];
-  int anim_id;
-  char p1b0[0x5f4 - 0x1b0];
-  int weapon_kind;
-} E;
+} Skeleton;
 typedef struct 
 {
   char p[4];
-  E *x4;
+  Character *x4;
 } O;
-typedef struct 
-{
-  u8 a0 : 1;
-  u8 a1 : 1;
-  u8 a2 : 1;
-  u8 a3 : 1;
-  u8 a4 : 1;
-  u8 a5 : 1;
-  u8 a6 : 1;
-  u8 a7 : 1;
-} F8;
 typedef struct 
 {
   char p[0x28];
@@ -61,31 +37,31 @@ typedef struct
   float x44;
   float x48;
   int x4c;
-  F8 x50;
+  Bits8 x50;
 } A;
 extern M44 D_803d67d8;
 extern int D_80351b98[];
 extern void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 extern void WeaponVolume_world_points(int *, int, M44 *, M44 *);
-inline static M44 *getm(E *q, int v)
+inline static M44 *getm(Character *q, int v)
 {
   u8 idx;
   s8 c;
-  if (q->skeleton == 0)
+  if (q->anim.skeleton == 0)
     return &D_803d67d8;
   c = v;
   idx = c;
   if (c < 0x23)
-    idx = q->skeleton->x624[c];
-  if (idx >= q->skeleton->x4)
-    idx = q->skeleton->x624[0];
-  return &q->bone_matrices[idx];
+    idx = q->anim.skeleton->x624[c];
+  if (idx >= q->anim.skeleton->x4)
+    idx = q->anim.skeleton->x624[0];
+  return &q->anim.bone_matrices[idx];
 }
 
-inline static void body(E *e, M44 *m)
+inline static void body(Character *e, M44 *m)
 {
   int v;
-  T *t = e->skeleton->arr[e->anim_id];
+  T *t = e->anim.skeleton->arr[e->anim.clip_id];
   if (t->lo == 1)
     v = t->x3c;
   else
@@ -96,13 +72,6 @@ inline static void body(E *e, M44 *m)
     WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }
 
-typedef struct 
-{
-  float x;
-  float y;
-  float z;
-  float w;
-} V4;
 typedef struct 
 {
   float x0;
@@ -178,7 +147,7 @@ void fn_80201de8(O *o, A *a)
     a->x40 = pz + nz;
     a->x44 = w;
     a->x48 = 1.5f + rnd;
-    a->x50.a0 = 1;
+    a->x50.b0 = 1;
     {
       float dz = a->x40 - a->x30;
       float dy = a->x3c - a->x2c;

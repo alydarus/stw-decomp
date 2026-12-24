@@ -29,17 +29,15 @@ struct V4 {
     }
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct B8 {
     u8 : 3;
     u8 b3 : 1, b4 : 1, b5 : 1, b6 : 1; /* only these four are read or written here */
     u8 : 1;
 };
-struct BattleStats { char p[0x52]; s16 max_health; };
 struct Character;
-struct Health { BattleStats *stats; Character *owner; char p8[2]; s16 hp; };
-struct Character {
-    char p[0x14]; V4 pos; char p24[0x239 - 0x24]; B8 flags239; char p23a[0x310 - 0x23a]; Health health;
-};
 struct Gun : VO { char p4[2]; u16 uid; char p8[0x1c - 8]; u8 x1c; };
 struct Tgt : VO { char p4[0x20 - 4]; Character *owner; };
 struct O { char p[0x28]; Tgt *x28; void *x2c; Gun *x30; B8 flags; char p35[0xb98 - 0x35]; int xb98; f32 xb9c; f32 xba0; };

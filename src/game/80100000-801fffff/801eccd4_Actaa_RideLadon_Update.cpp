@@ -16,6 +16,7 @@ struct V4
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#define SHARED_OWN_V4
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 typedef struct Skeleton 
 {
@@ -26,7 +27,7 @@ typedef struct Skeleton
 } Skeleton;
 typedef struct 
 {
-  ActivityData base; char p10[0x14 - 0x10];
+  ActivityData activity; char p10[0x14 - 0x10];
   Character *x14;
   char p18[4];
   u8 x1c;
@@ -99,24 +100,24 @@ extern "C" void Actaa_RideLadon_Update(E *e)
   V4 *pp = &p;   /* p and q are accessed only through these pointers */
   V4 *pq = &q;
   if (e->x14->flags233.b1) {
-    Character_MarkInactive(e->base.owner);
+    Character_MarkInactive(e->activity.owner);
     return;
   }
   if (e->x14->flags239.b5) {
     V4 r;
     Character *o;
-    e->base.owner->flags239.b5 = 1;
+    e->activity.owner->flags239.b5 = 1;
     c = *Bone(e->x14, 6);
     c.m[0][3] = sda2_m4978;
     c.m[1][3] = sda2_m4978;
     c.m[2][3] = sda2_m4978;
-    e->base.owner->xform = c;
+    e->activity.owner->xform = c;
     if (!sda13_m7939) {
       Ident(&D_8034c0fc);
       sda13_m7939 = 1;
     }
     a = D_8034c0fc;
-    o = e->base.owner;
+    o = e->activity.owner;
     Pos(pp, Bone(o, 0));
     {
       V3 t;
@@ -136,9 +137,9 @@ extern "C" void Actaa_RideLadon_Update(E *e)
   } else {
     Character *o;
     float f;
-    e->base.owner->flags239.b5 = 0;
+    e->activity.owner->flags239.b5 = 0;
     f = e->x14->yaw;
-    o = e->base.owner;
+    o = e->activity.owner;
     if (o->yaw != f) o->yaw_changed = 1;
     o->yaw = f;
     Pos(&s, Bone(e->x14, 6));
@@ -151,17 +152,17 @@ extern "C" void Actaa_RideLadon_Update(E *e)
       sda13_m6740 = 10;
       sda13_m673c = 1;
     }
-    Pos(&v, Bone(e->base.owner, 9));
+    Pos(&v, Bone(e->activity.owner, 9));
     v.w = uw;
     if (e->x20) return;
-    if (Character_SetHeldMissile(e->base.owner, 0x20) != -1) {
-      fn_80204340(D_803af484, 0x8b, e->base.owner);
-      HomingFireballs_Launch(D_803c76ec + 0xac4, &v, e->base.owner, sda13_m7708);
+    if (Character_SetHeldMissile(e->activity.owner, 0x20) != -1) {
+      fn_80204340(D_803af484, 0x8b, e->activity.owner);
+      HomingFireballs_Launch(D_803c76ec + 0xac4, &v, e->activity.owner, sda13_m7708);
       e->x24--;
     }
     e->x1c = e->x24 != 0;
     e->x28 = sda13_m6740;
-    e->base.owner->loaded = 0;
+    e->activity.owner->loaded = 0;
   } else {
     e->x28--;
   }

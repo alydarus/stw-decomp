@@ -5,13 +5,8 @@
    owning character".
    owner: order +0x20. Character +0xc4 char_type, +0x24c activity. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct {
-    char p0[0xc4];
-    s32 char_type;
-    char pc8[0x24c - 0xc8];
-    u8 activity_flags;
-} Character;
 typedef struct {
     char p0[0x20];
     Character *owner;
@@ -22,7 +17,7 @@ extern void Ent_ACT_FIRE_ONE_ARROW_think_archer(Ent_ACT_FIRE_ONE_ARROW *order);
 
 void Ent_ACT_FIRE_ONE_ARROW_Think(Ent_ACT_FIRE_ONE_ARROW *order) {
     Character *owner = order->owner;
-    if ((owner->activity_flags >> 6U) & 1) {
+    if ((WHOLE_BYTE(owner->activity.data.flags.byte.hi) >> 6U) & 1) {
         if (owner->char_type == 0x23) {
             Ent_ACT_FIRE_ONE_ARROW_think_axe(order);
             return;

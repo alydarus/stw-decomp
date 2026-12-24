@@ -166,3 +166,8 @@ void MissileVolley_fire(Throw *o) {
     ProjectileEmitter_LaunchWithVelocity(D_803c76ec.part_801bbbdc, from, o->source, dir, 1, 0);
     o->count++;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, AT(Unit, pos, Shared_Character, pos) && AT(Unit, previous, Shared_Character, prev_pos) && AT(Unit, skeleton, Shared_Character, anim.skeleton) &&
+    AT(Unit, bone_matrices, Shared_Character, anim.bone_matrices));

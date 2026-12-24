@@ -8,6 +8,7 @@
    .sdata2 checked: 0.05f r2-0x4bb0, 0.6f r2-0x4ba0 (r2-0x4b98 is the u8-to-float bias).
    The indexed table starts at +0xc. Xbox 7512d uses the same stride. GC 801dfbbc reads the effect float; 801dfc78 updates level at +4. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct Move {
     char p0[0x30];
@@ -18,27 +19,11 @@ typedef struct Move {
     char p34[4];
     f32 length;
 } Move;
-typedef struct Moves { char p0[0xc]; Move *move[]; } Moves;
-typedef struct Body {
-    char p0[0x188];
-    Moves *moves;
-    char p18c[0xc];
-    f32 time;
-    char p19c[0x10];
-    int anim;
-    char p1b0[0x5d0 - 0x1b0];
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-    char p5d1[0x23];
-    int x5f4;
-} Body;
-typedef struct Tag { char p0[6]; u16 id; } Tag;
+typedef struct Skeleton { char p0[0xc]; Move *move[]; } Skeleton;
 typedef struct Effect { f32 peak; u8 level; } Effect;
 typedef struct Attack {
-    u16 b8000 : 1, done : 1, cancel : 1, b1c00 : 3, state : 4, b3f : 6;
-    char p2[2];
-    Body *body;
-    char p8[0x10];
-    Tag *target;
+    ActivityData base; char p10[0x18 - 0x10];
+    Character *target;
     u32 target_id;
     char p20[0x1a];
     u8 swing : 1, a40 : 1, a20 : 1, a10 : 1, a08 : 1, a04 : 1, a02 : 1, a01 : 1;
@@ -61,33 +46,33 @@ void CombatActivity_SetState5(Attack *a);
 
 static inline Move *cur_move(Attack *a)
 {
-    return a->body->moves->move[a->body->anim];
+    return a->base.owner->anim.skeleton->move[a->base.owner->anim.clip_id];
 }
 
 void Activity_803316FC_Update(Attack *a)
 {
     Move *m = cur_move(a);
-    if (a->target && a->target_id != a->target->id) a->target = 0;
-    if (a->state >= 4) SlowMotion_update_fade(&a->fx);
-    switch (a->state) {
+    if (a->target && a->target_id != a->target->uid) a->target = 0;
+    if (a->base.flags.half.f6 >= 4) SlowMotion_update_fade(&a->fx);
+    switch (a->base.flags.half.f6) {
     case 0:
         Activity_803316FC_turn_to_target(a);
         break;
     case 2:
         CombatActivity_StartWeaponTrail(a);
         if (a->swing) CombatActivity_FollowTarget(a);
-        if (a->body->time >= 0.05f * (f32)m->wind) {
+        if (a->base.owner->anim.time >= 0.05f * (f32)m->wind) {
             CombatActivity_SetState3(a);
             CombatActivity_PlaySwingSound(a);
         }
         break;
     case 3: {
         f32 len, t;
-        if (a->swing && a->state == 3) CombatActivity_FollowTarget(a);
+        if (a->swing && a->base.flags.half.f6 == 3) CombatActivity_FollowTarget(a);
         Activity_803316FC_test_hits(a, 0);
         len = m->length;
-        t = a->body->time;
-        if (a->body->time >= len) {
+        t = a->base.owner->anim.time;
+        if (a->base.owner->anim.time >= len) {
             CombatActivity_SetState4(a);
             SlowMotion_end_with_fade(&a->fx);
         } else {
@@ -97,19 +82,19 @@ void Activity_803316FC_Update(Attack *a)
     }
     case 4:
         Activity_803316FC_test_hits(a, 0);
-        if (a->body->time >= 0.05f * (f32)m->hold) {
-            Body *b = a->body;
-            b->b01 = b->b04 = b->b02 = 0;
+        if (a->base.owner->anim.time >= 0.05f * (f32)m->hold) {
+            Character *b = a->base.owner;
+            b->flags5d0.b7 = b->flags5d0.b5 = b->flags5d0.b6 = 0;
             CombatActivity_SetState5(a);
         }
         break;
     case 5:
-        if (a->body->time >= 0.05f * (f32)m->hold + 0.6f) a->done = 1;
+        if (a->base.owner->anim.time >= 0.05f * (f32)m->hold + 0.6f) a->base.flags.half.f1 = 1;
         break;
     case 6:
         if (++a->ticks > 3) {
-            a->cancel = 1;
-            a->done = 1;
+            a->base.flags.half.f2 = 1;
+            a->base.flags.half.f1 = 1;
         }
         break;
     case 8:

@@ -71,3 +71,7 @@ extern "C" void SwarmSlot_validate(Tgt *t)
     t->target = 0;
     t->attached = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent, sizeof(Ent) == sizeof(Shared_Character));

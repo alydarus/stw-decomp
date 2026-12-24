@@ -7,40 +7,32 @@
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 #include "match/ctx.h"
 #include "match/N1/vt.h"
+#include "include/shared/character.h"
 
-struct Flags8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Q;
-struct O {
-    char p0[0x233];
-    Flags8 f233;
-    char p234[0x53c - 0x234];
-    VO *order_cur;
-    char p540[0x554 - 0x540];
-    Q *x554;
-};
+struct Order;
 
-extern "C" void Character_SetOrder(O *o, Q *p, u8 f);
+extern "C" void Character_SetOrder(Character *o, Order *p, u8 f);
 
-static inline u32 top_flag(const O *o) { return o->f233.b0; }
+static inline u32 top_flag(const Character *o) { return o->flags233.b0; }
 
 struct Order_803311FC {
     char p0[0x20];
-    O *owner;
+    Character *owner;
     char p24[0x5c - 0x24];
-    Q *x5c;
+    Order *x5c;
     void resume_previous();
 };
 
 void Order_803311FC::resume_previous()
 {
-    O *o = owner;
+    Character *o = owner;
 
-    if (o != 0 && !o->f233.b1 && !top_flag(o)) {
+    if (o != 0 && !o->flags233.b1 && !top_flag(o)) {
         if (x5c != 0) {
             Character_SetOrder(o, x5c, 1);
-            owner->order_cur->s70();
+            ((VO *)owner->order_cur)->s70();
         } else {
-            Character_SetOrder(o, o->x554, 1);
+            Character_SetOrder(o, o->order_default, 1);
         }
     }
 }

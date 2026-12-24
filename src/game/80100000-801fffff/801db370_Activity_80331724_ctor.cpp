@@ -111,3 +111,12 @@ Activity_80331724::Activity_80331724(Character *o, Hit *hit, const Place *place,
         if (target && target->hand) CombatManager_PostAttacked(target->hand, o);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Anim, AT(Anim, frame, Shared_AnimPlayer, frame) && AT(Anim, time, Shared_AnimPlayer, time) && AT(Anim, speed, Shared_AnimPlayer, speed) &&
+    AT(Anim, loopStart, Shared_AnimPlayer, loop_start) && AT(Anim, loopLength, Shared_AnimPlayer, loop_length) && AT(Anim, loopEnd, Shared_AnimPlayer, loop_end_frame) &&
+    AT(Anim, clip, Shared_AnimPlayer, clip_id) && AT(Anim, flags, Shared_AnimPlayer, flags));
+SAME_LAYOUT(Character, AT(Character, team, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) && AT(Character, flags235, Shared_Character, flags235) &&
+    AT(Character, state30c, Shared_Character, state30c) && AT(Character, stats, Shared_Character, health.stats) && AT(Character, hand, Shared_Character, combat_mgr));
+SAME_LAYOUT(Activity, AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

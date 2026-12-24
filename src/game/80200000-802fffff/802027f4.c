@@ -322,3 +322,7 @@ void fn_802027f4(O *o, float sp, void *q, A *arr)
   }
 }
 
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(E, AT(E, skeleton, Shared_Character, anim.skeleton) && AT(E, bone_matrices, Shared_Character, anim.bone_matrices) && AT(E, anim_id, Shared_Character, anim.clip_id) &&
+    AT(E, weapon_kind, Shared_Character, weapon_kind));

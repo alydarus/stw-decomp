@@ -14,19 +14,9 @@
 /* Character vtable 803164dc: +0xb0 = 80049d40 returns this, +0xfc = 800405a8 loads the signed halfword at +0x31a. */
 #include "match/ctx.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
-struct Chr {
-    char p0[6];
-    u16 handle;
-    char p8[0x233 - 8];
-    u8 dead : 1, b40 : 1, b20 : 1, gone : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-    char p234[0x31a - 0x234];
-    s16 health;
-    char p31c[0x51c - 0x31c];
-    u32 team;
-    char p520[0xea0 - 0x520];
-};
-struct ChrList { char p0[8]; Chr *chr; char pc[4]; u32 count; };
+struct ChrList { char p0[8]; Character *chr; char pc[4]; u32 count; };
 struct EntityManager;
 struct Score { char p0[4]; };
 struct Hud { char p0[0x1f8]; Score score; };
@@ -61,10 +51,10 @@ extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
     if (fn_80066434(g)) {
         if (g->team) {
             for (u32 k = 0; k < D_80358f58.count; k++) {
-                Chr *c = &D_80358f58.chr[k];
-                if (!c->dead && !c->gone && c->health != 0 && g->team == c->team) {
+                Character *c = &D_80358f58.chr[k];
+                if (!c->flags233.b0 && !c->flags233.b3 && c->health.hp != 0 && g->team == c->crowd_key) {
                     if (g->count == g->max) break;
-                    g->ids[g->count] = c->handle;
+                    g->ids[g->count] = c->uid;
                     g->count++;
                 }
             }
@@ -72,8 +62,8 @@ extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
         for (u8 i = 0; i < g->count; i++) {
             Class_v80316cf0 *e = EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]);
             if (fn_80066434(e)) {
-                Chr *c = (Chr *)e->vf0b0();
-                if (!c || c->health != 0) {
+                Character *c = (Character *)e->vf0b0();
+                if (!c || c->health.hp != 0) {
                     add__1OFP3KeyUc(&sda_m7504->score, e, g->kind);
                     if (g->track) {
                         if (fn_80066434(e)) {

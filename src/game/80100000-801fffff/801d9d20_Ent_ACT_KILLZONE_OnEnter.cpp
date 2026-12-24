@@ -11,11 +11,9 @@
    ranged helper at +0x10c. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct { float x, y, z, w; } V4;
 struct Mgr { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *get(); };
-typedef struct { char p0[0x10c]; void *ranged_helper; } CombatManager;
-typedef struct { char p0[0x14]; float x, y, z, w; char p24[0x2d8 - 0x24]; int walk_activity; int walk_state; char p2e0[0x548 - 0x2e0]; CombatManager *combat_mgr; } Character;
 struct Order { char p0[0x20]; Character *owner; char p24[0x54 - 0x24]; };
 struct Listener { int s0; };
 struct Ent_ACT_KILLZONE : Order, Listener { void *killzone_id; int target_mode; int target_uid; void *marker_id; char p68[4]; V4 post; int target; void *killzone; };
@@ -39,10 +37,10 @@ extern "C" void Ent_ACT_KILLZONE_OnEnter(Ent_ACT_KILLZONE *order) {
         order->post.w = v->w;
     } else {
         Character *e = order->owner;
-        order->post.x = e->x;
-        order->post.y = e->y;
-        order->post.z = e->z;
-        order->post.w = e->w;
+        order->post.x = e->pos.x;
+        order->post.y = e->pos.y;
+        order->post.z = e->pos.z;
+        order->post.w = e->pos.w;
     }
     order->target = 0;
     if (order->owner && order->owner->combat_mgr && order->owner->combat_mgr->ranged_helper) fn_8012bebc(order->owner->combat_mgr->ranged_helper, order->target, 0, 0.0f);

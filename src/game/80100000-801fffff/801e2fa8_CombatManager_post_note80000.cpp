@@ -154,3 +154,13 @@ extern "C" void CombatManager_post_note80000(CombatManager *m, u8 value, u8 on)
         n->flag = 1;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Note, AT(Note, value, Shared_MsgSlot, arg.value) && AT(Note, on, Shared_MsgSlot, arg2.kind) && AT(Note, is_free, Shared_MsgSlot, is_free) &&
+    AT(Note, flag, Shared_MsgSlot, flag) && AT(Note, type, Shared_MsgSlot, type) && AT(Note, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(Note) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(NoteRing, AT(NoteRing, note, Shared_MsgRing, slot) && AT(NoteRing, posted, Shared_MsgRing, posted_types) && AT(NoteRing, live, Shared_MsgRing, live) &&
+    AT(NoteRing, write, Shared_MsgRing, write) && sizeof(NoteRing) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner));
+SAME_LAYOUT(Character, AT(Character, flags, Shared_Character, health.flags42));

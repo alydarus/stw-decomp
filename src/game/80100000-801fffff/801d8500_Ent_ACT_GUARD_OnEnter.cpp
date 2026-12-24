@@ -8,12 +8,14 @@
    Character: +0x2d8 / +0x2dc the walk step of 800edea0 (activity it last saw, state), +0x450 path (8008ad54 is Path::SetActive), +0x548 combat manager. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
-struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
-struct X { char p[0x74]; F8 f74; };
-struct Y { char p[0x104]; X *x104; };
-struct Character { virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44();  virtual u8 test(); char p4[0x2d8 - 4]; int walk_activity; int walk_state; char p2e0[0x450 - 0x2e0]; char path[0x4c6 - 0x450]; F8 f4c6; F8 f4c7; char p4c8[0x4e0 - 0x4c8]; int x4e0; char p4e4[0x4fa - 0x4e4]; u8 x4fa; u8 x4fb; char p4fc[0x548 - 0x4fc]; Y *combat_mgr; };
+struct TargetModule { char p[0x74]; Bits8 f74; };
+/* only the virtual functions of Character; its members are in the shared header */
+struct CharacterCalls {
+    virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9(); virtual void s10(); virtual void s11(); virtual void s12(); virtual void s13(); virtual void s14(); virtual void s15(); virtual void s16(); virtual void s17(); virtual void s18(); virtual void s19(); virtual void s20(); virtual void s21(); virtual void s22(); virtual void s23(); virtual void s24(); virtual void s25(); virtual void s26(); virtual void s27(); virtual void s28(); virtual void s29(); virtual void s30(); virtual void s31(); virtual void s32(); virtual void s33(); virtual void s34(); virtual void s35(); virtual void s36(); virtual void s37(); virtual void s38(); virtual void s39(); virtual void s40(); virtual void s41(); virtual void s42(); virtual void s43(); virtual void s44(); virtual u8 test();
+};
 struct Ent_TARGET_ACQUIRE_AREA { char p0[0x44]; char characters[0x48]; char *formation_area; };
 struct Ent_ACT_GUARD { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; u8 engaged; u8 at_first; char p56[2]; u8 awake; char p59[3]; float x5c; float x60; char p64[8]; int target; char p70[4]; Ent_TARGET_ACQUIRE_AREA *area; int state; };
 extern "C" char sda_m6630;
@@ -32,13 +34,13 @@ extern "C" void Ent_ACT_GUARD_OnEnter(Ent_ACT_GUARD *order) {
     order->engaged = 0;
     order->at_first = 1;
     order->target = 0;
-    if (order->owner->test()) order->awake = 0;
+    if (((CharacterCalls *)order->owner)->test()) order->awake = 0;
     CharacterList_Add(order->area->characters, order->owner);
     Formation_add_member(order->area->formation_area + 0x20, order->owner);
     {
-        X *x = order->owner->combat_mgr->x104;
-        x->f74.b = 0;
-        x->f74.c = 0;
+        TargetModule *x = order->owner->combat_mgr->navigator;
+        x->f74.b1 = 0;
+        x->f74.b2 = 0;
     }
     {
         Character *e = order->owner;
@@ -47,16 +49,16 @@ extern "C" void Ent_ACT_GUARD_OnEnter(Ent_ACT_GUARD *order) {
     }
     {
         Character *e = order->owner;
-        PathSlots_Release(D_8038f4f4, e->path);
-        e->x4fb = 0;
-        e->x4fa = 0;
-        SetActive__4PathFb(e->path, 0);
-        e->f4c6.d = 0;
-        e->f4c6.g = 0;
-        e->f4c6.f = 1;
-        e->f4c7.a = 0;
-        e->f4c6.h = 1;
-        e->f4c7.b = 0;
-        e->x4e0 = 0;
+        PathSlots_Release(D_8038f4f4, (char *)&e->path);
+        e->path.has_goal = 0;
+        e->path.xaa = 0;
+        SetActive__4PathFb((char *)&e->path, 0);
+        e->path.flags76.b3 = 0;
+        e->path.flags76.b6 = 0;
+        e->path.flags76.b5 = 1;
+        e->path.flags77.b0 = 0;
+        e->path.flags76.b7 = 1;
+        e->path.flags77.b1 = 0;
+        e->path.target = 0;
     }
 }

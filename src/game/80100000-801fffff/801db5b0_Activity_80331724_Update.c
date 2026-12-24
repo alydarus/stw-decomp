@@ -7,6 +7,7 @@
  * r2-0x4ba0 = 0.6f. Character +0x5f4 is weapon_kind (character_generated.h).
  * GC 801db5f0..600 indexes anim_data directly with anim_id, without a bounds check. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef struct Move {
     char p0[0x30];
@@ -22,30 +23,10 @@ typedef struct Skeleton {
     Move *anim_data[0x184];
 } Skeleton;
 
-typedef struct Character {
-    char p0[0x188];
-    Skeleton *skeleton;
-    char p18c[0x198 - 0x18c];
-    f32 anim_time;
-    char p19c[0x1ac - 0x19c];
-    int anim_id;
-    char p1b0[0x5d0 - 0x1b0];
-    u8 : 5, b04 : 1, b02 : 1, b01 : 1;
-    char p5d1[0x5f4 - 0x5d1];
-    int weapon_kind;
-} Character;
-
-typedef struct Tag {
-    char p0[6];
-    u16 uid;
-} Tag;
 
 typedef struct Attack {
-    u16 : 1, done : 1, cancel : 1, : 3, state : 4, : 6;
-    char p2[2];
-    Character *owner;
-    char p8[0x18 - 8];
-    Tag *target;
+    ActivityData base; char p10[0x18 - 0x10];
+    Character *target;
     u32 target_id;
     char p20[0x3a - 0x20];
     u8 swing : 1, : 7;
@@ -70,9 +51,9 @@ void Activity_80331724_Update(Attack *attack)
     if (attack->target && attack->target_id != attack->target->uid) {
         attack->target = NULL;
     }
-    move = attack->owner->skeleton->anim_data[attack->owner->anim_id];
+    move = attack->base.owner->anim.skeleton->anim_data[attack->base.owner->anim.clip_id];
     CombatActivity_CheckBlocked(attack);
-    switch (attack->state) {
+    switch (attack->base.flags.half.f6) {
     case 0:
         Activity_80331724_turn_to_target(attack);
         break;
@@ -84,37 +65,37 @@ void Activity_80331724_Update(Attack *attack)
         if (attack->swing) {
             CombatActivity_FollowTarget(attack);
         }
-        if (attack->owner->anim_time >= 0.05f * (f32)move->wind) {
+        if (attack->base.owner->anim.time >= 0.05f * (f32)move->wind) {
             CombatActivity_SetState3(attack);
             CombatActivity_PlaySwingSound(attack);
         }
         break;
     case 3:
-        if (attack->swing && attack->state == 3) {
+        if (attack->swing && attack->base.flags.half.f6 == 3) {
             CombatActivity_FollowTarget(attack);
         }
         Activity_80331724_test_hits(attack, 0);
-        if (attack->owner->anim_time >= move->length) {
+        if (attack->base.owner->anim.time >= move->length) {
             CombatActivity_SetState4(attack);
         }
         break;
     case 4:
-        if (attack->owner->anim_time >= 0.05f * (f32)move->hold) {
-            Character *owner = attack->owner;
-            owner->b01 = owner->b04 = owner->b02 = 0;
+        if (attack->base.owner->anim.time >= 0.05f * (f32)move->hold) {
+            Character *owner = attack->base.owner;
+            owner->flags5d0.b7 = owner->flags5d0.b5 = owner->flags5d0.b6 = 0;
             CombatActivity_SetState5(attack);
         }
         break;
     case 5:
-        if (move->format == 1 && attack->owner->weapon_kind != 2 &&
-            attack->owner->anim_time >= 0.05f * (f32)move->hold + 0.6f) {
-            attack->done = 1;
+        if (move->format == 1 && attack->base.owner->weapon_kind != 2 &&
+            attack->base.owner->anim.time >= 0.05f * (f32)move->hold + 0.6f) {
+            attack->base.flags.half.f1 = 1;
         }
         break;
     case 6:
         if (++attack->ticks > 3) {
-            attack->cancel = 1;
-            attack->done = 1;
+            attack->base.flags.half.f2 = 1;
+            attack->base.flags.half.f1 = 1;
         }
         break;
     case 7:

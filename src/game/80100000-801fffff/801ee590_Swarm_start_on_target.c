@@ -4,10 +4,9 @@
    Plasma ends at +0x750 in 80201748. 801ef498 draws the links on the second
    Plasma at 803d6c24 + 0x750. 801e8e50 walks the same character table. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 1; u8 e : 1; u8 f : 1; u8 g : 1; u8 h : 1; } B;
-typedef struct { char p[0x23b]; B b23b; char p23c[0xea0 - 0x23c]; } Character;
 typedef struct { char p[8]; Character *characters; char pc[4]; u32 count; } G;
 typedef struct { char p[0x1c]; } Tgt;
 typedef struct {
@@ -29,7 +28,7 @@ extern void SwarmSlot_init(Tgt *, int);
 extern void SwarmSlot_attach(Tgt *, Character *, Character *);
 static inline void clr(G *g, int z) {
     u32 i;
-    for (i = z; i < g->count; i++) g->characters[i].b23b.e = z;
+    for (i = z; i < g->count; i++) g->characters[i].flags23b.b4 = z;
 }
 void Swarm_start_on_target(Swarm *o, Character *target, Character *owner) {
     u8 j;

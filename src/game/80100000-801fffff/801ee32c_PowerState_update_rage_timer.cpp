@@ -83,3 +83,8 @@ extern "C" void PowerState_update_rage_timer(Beam *o) {
         o->hits = 0;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, AT(Unit, serial, Shared_Character, uid));
+SAME_LAYOUT(Owner, AT(Owner, stats, Shared_Character, progress) && AT(Owner, kind, Shared_Character, char_type));

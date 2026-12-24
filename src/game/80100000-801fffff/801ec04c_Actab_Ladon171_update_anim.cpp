@@ -28,7 +28,7 @@
 #undef MSL_INLINE
 
 struct A {
-    ActivityData base; char p10[0x18 - 0x10];
+    ActivityData activity; char p10[0x18 - 0x10];
     f32 x18; char p1c[0x28 - 0x1c];
     Bits8 x28;
 };
@@ -58,7 +58,7 @@ static inline void fn_x64980(Character *o, int st, f32 t, f32 speed, int k) {
 }
 
 void Actab_Ladon171_update_anim(A *a, u8 f) {
-    Character *o = a->base.owner;
+    Character *o = a->activity.owner;
     int st = o->anim.clip_id;
     f32 len = sqrtf(o->vel.x * o->vel.x + o->vel.y * o->vel.y + o->vel.z * o->vel.z);
     bool st14 = st == 0x14 || st == 0x15;
@@ -67,10 +67,10 @@ void Actab_Ladon171_update_anim(A *a, u8 f) {
     static f32 s6748 = c_40;
 
     if (f && a->x28.b3 && st14) {
-        fn_x64980(a->base.owner, 0x19, 0.0f, 1.0f, 10);
+        fn_x64980(a->activity.owner, 0x19, 0.0f, 1.0f, 10);
     } else if (len > s6750 && st0b && a->x18 > s6748) {
-        fn_x64980(a->base.owner, 0x13, 0.0f, 1.0f, 10);
+        fn_x64980(a->activity.owner, 0x13, 0.0f, 1.0f, 10);
     } else if (len < s6750 && st14) {
-        fn_x64980(a->base.owner, 0x19, 0.0f, 1.0f, 10);
+        fn_x64980(a->activity.owner, 0x19, 0.0f, 1.0f, 10);
     }
 }

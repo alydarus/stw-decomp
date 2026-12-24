@@ -10,37 +10,17 @@
  * index (rlwinm with the 0x3fc mask); both projected vectors are 4-float locals (slots 0x10 and 0x20). */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-typedef struct Tuning_801e6ba0 {
-    char p0[0x18];
-    f32 min_sway;
-} Tuning_801e6ba0;
-
-typedef struct Unit_801e6ba0 {
-    char p0[0x14];
-    f32 px, py, pz;
-    char p20[0x232 - 0x20];
-    u8 side;
-    char p233[0x310 - 0x233];
-    Tuning_801e6ba0 *tuning;
-    char p314[0x328 - 0x314];
-    f32 sway;
-    char p32c[0x570 - 0x32c];
-    struct Unit_801e6ba0 **nearby;
-    char p574[0x580 - 0x574];
-    int nearby_count;
-} Unit_801e6ba0;
 
 typedef struct Pair_801e6ba0 {
     char p0[0x2c];
-    Unit_801e6ba0 *self;
+    Character *self;
     char p30[0x3c - 0x30];
-    Unit_801e6ba0 *other;
+    Character *other;
 } Pair_801e6ba0;
 
-typedef struct Rel_801e6ba0 {
-    f32 x, y, z, w;
-} Rel_801e6ba0;
 
 extern u32 D_8038ca98[];
 extern f32 fabsf_ptr(void *p);
@@ -48,9 +28,9 @@ extern double atan2(double y, double x);
 extern double cos(double x);
 extern double sin(double x);
 
-static inline Unit_801e6ba0 *nearbyAt(Unit_801e6ba0 *u, u32 k)
+static inline Character *nearbyAt(Character *u, u32 k)
 {
-    return u->nearby[k];
+    return u->nearby.items[k];
 }
 
 u8 PriestessModule_is_way_clear(Pair_801e6ba0 *pr, u8 wide)
@@ -66,12 +46,12 @@ u8 PriestessModule_is_way_clear(Pair_801e6ba0 *pr, u8 wide)
     int i;
     int j;
 
-    lean = 1.0f - pr->other->sway;
-    if (fabsf_ptr(&lean) < pr->self->tuning->min_sway)
+    lean = 1.0f - pr->other->health.impact_eta;
+    if (fabsf_ptr(&lean) < pr->self->health.stats->min_impact_time_diff)
         return 0;
 
-    dz = pr->other->pz - pr->self->pz;
-    dx = pr->other->px - pr->self->px;
+    dz = pr->other->pos.z - pr->self->pos.z;
+    dx = pr->other->pos.x - pr->self->pos.x;
     ang = atan2(dx, dz);
     cos(ang);
     sin(ang);
@@ -84,11 +64,11 @@ u8 PriestessModule_is_way_clear(Pair_801e6ba0 *pr, u8 wide)
     side_x = -dx;
 
     for (i = 0; i < pr->self->nearby_count; i++) {
-        Unit_801e6ba0 *u = nearbyAt(pr->self, i);
-        if (((1 << u->side) & D_8038ca98[(u8)pr->self->side]) == 0) {
-            Rel_801e6ba0 rel;
-            f32 rz = u->pz - pr->self->pz;
-            f32 rx = u->px - pr->self->px;
+        Character *u = nearbyAt(pr->self, i);
+        if (((1 << u->alliance_group) & D_8038ca98[(u8)pr->self->alliance_group]) == 0) {
+            V4 rel;
+            f32 rz = u->pos.z - pr->self->pos.z;
+            f32 rx = u->pos.x - pr->self->pos.x;
             rel.x = rx * fwd + rz * dx;
             rel.y = 0.0f;
             rel.z = rx * side_x + rz * fwd;
@@ -98,12 +78,12 @@ u8 PriestessModule_is_way_clear(Pair_801e6ba0 *pr, u8 wide)
     }
 
     for (j = 0; j < pr->other->nearby_count; j++) {
-        Unit_801e6ba0 *me = pr->self;
-        Unit_801e6ba0 *u = nearbyAt(pr->other, j);
-        if (u != me && ((1 << u->side) & D_8038ca98[(u8)me->side]) == 0) {
-            Rel_801e6ba0 v;
-            f32 rz = u->pz - me->pz;
-            f32 rx = u->px - me->px;
+        Character *me = pr->self;
+        Character *u = nearbyAt(pr->other, j);
+        if (u != me && ((1 << u->alliance_group) & D_8038ca98[(u8)me->alliance_group]) == 0) {
+            V4 v;
+            f32 rz = u->pos.z - me->pos.z;
+            f32 rx = u->pos.x - me->pos.x;
             v.x = rx * fwd + rz * dx;
             v.y = 0.0f;
             v.z = rx * side_x + rz * fwd;

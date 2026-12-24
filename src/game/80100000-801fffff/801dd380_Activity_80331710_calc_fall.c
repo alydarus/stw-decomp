@@ -1,8 +1,8 @@
 /* 801dd380 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_80331710_calc_fall; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the entity uid as in character_generated.h; owner and id of the activity as in gc_types.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef float f32;
-typedef struct { float x, y, z, w; } V4;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 static inline f32 My_sqrtf(f32 x) {
@@ -35,14 +35,13 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef struct { char p[0x18]; float pos_y; char p1c[0x24 - 0x1c]; V4 v; } E;
-typedef struct { int x0; E *owner; char p8[0x70 - 8]; float x70; float x74; } O;
-extern void Character_TakeFallDamage(E *, float);
+typedef struct { ActivityData base; char p10[0x70 - 0x10]; float x70; float x74; } O;
+extern void Character_TakeFallDamage(Character *, float);
 static inline void set3(V4 *d, float x, float y, float z) {
     float w;    /* ORIGINAL READS UNSET VALUE: the only caller 801dc768 loads no float; the DOL stores a never-written f4 */
     d->x = x; d->y = y; d->z = z; d->w = w; }
 void Activity_80331710_calc_fall(O *o) {
     float v = o->x70;
-    set3(&o->owner->v, 0.0f, -30.0f * ((-v - My_sqrtf(v * v - -60.0f * (o->x74 - o->owner->pos_y))) / -30.0f) + o->x70, 0.0f);
-    Character_TakeFallDamage(o->owner, 0.0f);
+    set3(&o->base.owner->vel, 0.0f, -30.0f * ((-v - My_sqrtf(v * v - -60.0f * (o->x74 - o->base.owner->pos.y))) / -30.0f) + o->x70, 0.0f);
+    Character_TakeFallDamage(o->base.owner, 0.0f);
 }

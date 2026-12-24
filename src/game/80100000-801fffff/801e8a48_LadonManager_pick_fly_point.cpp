@@ -100,3 +100,7 @@ extern "C" int LadonManager_pick_fly_point(O *o, W4 *out) {
     out->w = o->xb94;
     return o->xb84;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(P, AT(P, x, Shared_Character, pos.x) && AT(P, y, Shared_Character, pos.y) && AT(P, z, Shared_Character, pos.z));

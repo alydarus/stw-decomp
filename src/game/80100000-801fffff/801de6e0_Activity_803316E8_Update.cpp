@@ -301,3 +301,14 @@ extern "C" void Activity_803316E8_Update(Grab *t)
         break;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, skeleton, Shared_AnimPlayer, skeleton) && AT(AnimPlayer, bone_matrices, Shared_AnimPlayer, bone_matrices) && AT(AnimPlayer, frame, Shared_AnimPlayer, frame) &&
+    AT(AnimPlayer, time, Shared_AnimPlayer, time) && AT(AnimPlayer, rate, Shared_AnimPlayer, speed) && AT(AnimPlayer, start, Shared_AnimPlayer, loop_start) &&
+    AT(AnimPlayer, span, Shared_AnimPlayer, loop_length) && AT(AnimPlayer, last_frame, Shared_AnimPlayer, loop_end_frame) && AT(AnimPlayer, clip_id, Shared_AnimPlayer, clip_id) &&
+    AT(AnimPlayer, flags, Shared_AnimPlayer, flags));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id) &&
+    AT(Activity, vtable, Shared_ActivityData, vtbl) && sizeof(Activity) == sizeof(Shared_ActivityData));
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, pos, Shared_Character, pos) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, activity, Shared_Character, activity) && AT(Character, flags5d0, Shared_Character, flags5d0) && AT(Character, weapon_kind, Shared_Character, weapon_kind));

@@ -89,3 +89,7 @@ void Beam_find_hit(V4 *out, void *a, V4 *p, V4 *q, Character **hit) {
     } while (cx != ex && cz != ez);
     *out = end;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, sizeof(Unit) == sizeof(Shared_Character));

@@ -6,10 +6,10 @@
    its Character. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct TargetCharacter { char p0[6]; u16 uid; char p8[0x31a - 8]; short hp; char p31c[0x352 - 0x31c]; u8 a : 1, b : 1, c : 1, d : 5; };
 struct V {
     virtual void s0();
     virtual void s1();
@@ -53,33 +53,31 @@ struct V {
     virtual void s39();
     virtual void s40();
     virtual void s41();
-    virtual TargetCharacter *f();
+    virtual Character *f();
 };
-struct Activity { char p0[8]; int id; };
-struct Character { char p[0x24c]; Activity activity; char q[0x5c0 - 0x258]; TargetCharacter *aim_target; int aim_target_uid; char r[0x5d0 - 0x5c8]; u8 z0 : 1, z1 : 7; };
 struct Ent_ACT_FIRE_ONE_ARROW { char p[0x20]; Character *owner; char q[0x58 - 0x24]; V *target; };
 extern "C" void Activities_StartAxeThrowRelease(void *, V *, float);
 extern "C" void Activities_StartAxeThrowReady(void *);
 extern "C" void fn_8002ebcc(Ent_ACT_FIRE_ONE_ARROW *);
 extern "C" void fn_800222e4(void *);
-static inline u8 chk(TargetCharacter *r) {
+static inline u8 chk(Character *r) {
     u8 ok = 0;
-    if (r->b && r->c) ok = 1;
+    if (r->health.flags42.b1 && r->health.flags42.b2) ok = 1;
     return ok;
 }
 extern "C" void Ent_ACT_FIRE_ONE_ARROW_think_axe(Ent_ACT_FIRE_ONE_ARROW *order) {
-    TargetCharacter *r = order->target->f();
+    Character *r = order->target->f();
     Character *p = order->owner;
-    Activity *activity;
-    p->z0 = 1;
+    ActivityData *activity;
+    p->flags5d0.b0 = 1;
     p->aim_target = r;
     if (r) p->aim_target_uid = r->uid;
     p = order->owner;
-    activity = &p->activity;
+    activity = &p->activity.data;
     switch (activity->id) {
     case 0x5e:
         if (r) {
-            if (r->hp == 0) break;
+            if (r->health.hp == 0) break;
             if (!chk(r)) break;
         }
         Activities_StartAxeThrowRelease(activity, order->target, 0.0f);

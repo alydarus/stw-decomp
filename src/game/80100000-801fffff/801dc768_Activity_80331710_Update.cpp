@@ -103,3 +103,8 @@ void Activity_80331710_Update(Act *a)
         break;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, sizeof(Unit) == sizeof(Shared_Character));
+SAME_LAYOUT(Act, AT(Act, base, Shared_ActivityData, flags));

@@ -3,14 +3,13 @@
    decrements left, checks the five hit references and releases glow and trail via
    the effects list. 801ee2f0 writes a unit pointer and its serial to each hit. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef float f32;
 typedef struct { u8 r, g, b, a; } C4;
 typedef struct { C4 c1; C4 c2; } CP;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-typedef struct { char p[0x239]; struct F8 flags239; } Character;
 typedef struct { Character *unit; u32 serial; } Ref;
 typedef struct {
     char p0[0x1a]; short power; u8 rage_mode; u8 guard; char p1e[2]; Character *owner; char p24[0x38 - 0x24];
@@ -46,7 +45,7 @@ static inline void mk(CP *d, const C4 *a, const C4 *b) {
 }
 void fn_801edfe8(PowerState *o) {
     int i;
-    if (o->owner->flags239.a6) Burns_Extinguish(D_803c8678, o->owner);
+    if (o->owner->flags239.b6) Burns_Extinguish(D_803c8678, o->owner);
     if (!sda_m6732) {
         mk(&sda_m6730, &sda2_m48b8, &sda2_m48b4);
         sda_m6732 = 1;

@@ -2,23 +2,16 @@
 /* Names: the character fields are named as in character_generated.h and health_generated.h. yaw_changed is set with
    every new yaw (8001001c). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct V3 { f32 x, y, z; } V3;
-typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct Trk { u8 *buf; u32 cnt; } Trk;
 typedef struct Anim { u32 n; Trk *trk; } Anim;
 typedef struct Pth { V4 *keys; V3 *pos; f32 x8; u16 xc; u16 xe; f32 x10, x14, x18, x1c; } Pth;
-typedef struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } Bits;
-typedef struct Sub { char pad[0x620]; u32 *x620; } Sub;
-typedef struct Obj {
-    char p0[0x24]; V4 vel; char p34[0x50 - 0x34]; f32 yaw; char p54[0xc4 - 0x54]; u32 char_type;
-    char pc8[0x188 - 0xc8]; Sub *skeleton; char p18c[0x1c4 - 0x18c]; u8 yaw_changed; char p1c5[0x233 - 0x1c5];
-    Bits b233; Bits b234; char p235; Bits b236; char p237[0x240 - 0x237]; u8 hang_time; char p241[0x30c - 0x241]; Bits b30c;
-} Obj;
-typedef struct Self { char p0[4]; Obj *obj; char p8[8]; int idx; char p14[4]; u8 *data; } Self;
+typedef struct Skeleton { char pad[0x620]; u32 *x620; } Skeleton;
+typedef struct Self { ActivityData base; int idx; char p14[4]; u8 *data; } Self;
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 enum { CUTSCENE_CLIP = 0x180 };    /* 801da5ec starts clip 0x180 + idx on the owner */
@@ -29,7 +22,7 @@ extern const float sda2_m4bf0;
 void memset(void *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(Self *, V3 *);
 int BattleTable_FindAnimFile(u32, int);
-void Character_SnapToGround(Obj *, V3 *, int);
+void Character_SnapToGround(Character *, V3 *, int);
 void __construct_array(void *, void *, int, int, int);
 int strncmp(char *, char *, int);
 int strlen(char *);
@@ -124,10 +117,10 @@ void Activity_80331608_start_chunk(Self *self)
         len = p[0x14];
         p += 0x18;
         if (n != 0) {
-            Obj *o = self->obj;
-            u32 *q = self->obj->skeleton->x620;
+            Character *o = self->base.owner;
+            u32 *q = self->base.owner->anim.skeleton->x620;
             u32 c = q ? *q : 0;
-            if (c == 0) o->skeleton->x620 = (u32 *)a;
+            if (c == 0) o->anim.skeleton->x620 = (u32 *)a;
         }
         if (len != 0) {
             if (strncmp("ANIM_METADATA_CUTSCENE", p, strlen("ANIM_METADATA_CUTSCENE")) == 0) {
@@ -153,23 +146,23 @@ void Activity_80331608_start_chunk(Self *self)
                 p++; k++;
                 do { k++; p++; } while (k < len);
             }
-            Character_SnapToGround(self->obj, (V3 *)&v, 0);
+            Character_SnapToGround(self->base.owner, (V3 *)&v, 0);
             {
-                Obj *o = self->obj;
-                o->b234.b7 = 1;
+                Character *o = self->base.owner;
+                o->flags234.b0 = 1;
                 o->hang_time = 0;
-                self->obj->b236.b5 = 0;
-                self->obj->b233.b0 = 0;
-                self->obj->b233.b1 = 0;
-                o = self->obj;
+                self->base.owner->flags236.b2 = 0;
+                self->base.owner->flags233.b7 = 0;
+                self->base.owner->flags233.b6 = 0;
+                o = self->base.owner;
                 /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores an unwritten FPR to x24.w (fix for PC port) */
                 o->vel.x = 0.0f; o->vel.y = 0.0f; o->vel.z = 0.0f; o->vel.w = w;
-                self->obj->b30c.b1 = 1;
+                self->base.owner->state30c.b6 = 1;
             }
             SetMoveGoal__8ActivityFRC4Vec4(self, (V3 *)&v);
-            self->obj->b233.b1 = 1;
+            self->base.owner->flags233.b6 = 1;
             {
-                Obj *o = self->obj;
+                Character *o = self->base.owner;
                 f32 still = 0.0f;
                 if (o->yaw != still) o->yaw_changed = 1;
                 o->yaw = still;
@@ -188,7 +181,7 @@ void Activity_80331608_start_chunk(Self *self)
             }
         }
         {
-            short id = BattleTable_FindAnimFile(self->obj->char_type, CUTSCENE_CLIP + self->idx);
+            short id = BattleTable_FindAnimFile(self->base.owner->char_type, CUTSCENE_CLIP + self->idx);
             b = sda13_m7790[id];
         }
         b->xe = flag & 1;

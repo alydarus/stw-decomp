@@ -18,13 +18,11 @@
    4) place the current link at the result. */
 #define INL_NO_RND
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct V3 { f32 x, y, z; };
-struct V4 { f32 x, y, z, w; };
 struct M {
     f32 m[4][4];
     M() {}
@@ -35,12 +33,10 @@ struct M {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct Tg { char p[0x14]; f32 pos_x, pos_y, pos_z; };
-struct T { char p[6]; u16 uid; };
-struct Tgt { char p[0x10]; T *unit; u32 serial; char p18; F8 flags; char p1a[2]; };
+struct Tgt { char p[0x10]; Character *unit; u32 serial; char p18; Bits8 flags; char p1a[2]; };
 struct Swarm {
     Tgt s[8];
-    Tg *owner;
+    Character *owner;
     u8 index;
     char pe5[3];
     u32 steps, hits;
@@ -48,7 +44,7 @@ struct Swarm {
     u8 active;
     char pf5[3];
     V4 normal;
-    F8 contactFlags;
+    Bits8 contactFlags;
 };
 struct Hit { V4 pos; V4 *n; char p14[0xc]; };
 extern "C" {
@@ -106,22 +102,22 @@ extern "C" void fn_801eebd0(Swarm *o)
     u8 prev = Swarm_prev_index(o, cur);
     u8 far;
     SwarmSlot_get_position(&o->s[cur], &p);
-    Tg *tg = o->owner;
+    Character *tg = o->owner;
     far = 0;
     V4 *r = &dir;    /* aim direction */
-    set4(&d, tg->pos_x - p.x, tg->pos_y - p.y, tg->pos_z - p.z, w);
+    set4(&d, tg->pos.x - p.x, tg->pos.y - p.y, tg->pos.z - p.z, w);
     if (LengthSq(&d) > 1600.0f) {
         Normalize(&d);
         far = 1;
         cp(r, &d);
     } else {
-        if (o->contactFlags.a0 && !o->contactFlags.a1) {
+        if (o->contactFlags.b0 && !o->contactFlags.b1) {
             cp(r, &o->normal);
         } else {
             SwarmSlot_get_position(&o->s[prev], &q);
             f32 &y = r->y;
             set4(r, p.x - q.x, p.y - q.y, p.z - q.z, w);
-            if (o->contactFlags.a1) y = fabsf_ptr(&y);
+            if (o->contactFlags.b1) y = fabsf_ptr(&y);
         }
         r->y *= 0.1f;
         /* written out here: this square root uses stack slot 0xc (0x801eeecc), the one inside Normalize() slot 8 (0x801eece8) */
@@ -150,8 +146,8 @@ extern "C" void fn_801eebd0(Swarm *o)
     v.x = 3.0f * Rng_float(&sda_m6630) - 1.5f;
     v.y = 0.5f * Rng_float(&sda_m6630) - 0.25f;
     Transform(m, &v);
-    o->contactFlags.a0 = 0;
-    o->contactFlags.a1 = 0;
+    o->contactFlags.b0 = 0;
+    o->contactFlags.b1 = 0;
     if (!far && Grid_RayNearestHit(sda_m7538, &p, &v, 0.0f, &hit, 1, 0)) {
         set4(&res, hit.pos.x, hit.pos.y, hit.pos.z, hit.pos.w);
         V4 *n = hit.n;
@@ -159,7 +155,7 @@ extern "C" void fn_801eebd0(Swarm *o)
         o->normal.y = n->y;
         o->normal.z = n->z;
         o->normal.w = n->w;
-        o->contactFlags.a0 = 1;
+        o->contactFlags.b0 = 1;
     } else {
         res.z = p.z + v.z;
         res.y = p.y + v.y;
@@ -171,10 +167,10 @@ extern "C" void fn_801eebd0(Swarm *o)
     f32 h = Grid_GetFloorHeight(sda_m7538, &t);
     if (h > res.y) {
         res.y = 0.5f + h;
-        o->contactFlags.a0 = 1;
-        o->contactFlags.a1 = 1;
+        o->contactFlags.b0 = 1;
+        o->contactFlags.b1 = 1;
     }
-    if (o->contactFlags.a0) {
+    if (o->contactFlags.b0) {
         fn_800e0028(D_8038d9e0, &res, Random_float(&sda_m662c));
         z.x = 0.0f;
         z.y = 0.0f;

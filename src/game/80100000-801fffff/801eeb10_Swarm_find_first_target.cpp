@@ -64,3 +64,10 @@ extern "C" T *Swarm_find_first_target(void *o, P *p, T *me)
     }
     return r;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(T, AT(T, x0, Shared_Character, vtbl) && AT(T, team, Shared_Character, alliance_group) && AFTER(T, team, Shared_Character, flags233) &&
+    AT(T, x235, Shared_Character, flags235) && AFTER(T, x235, Shared_Character, flags23b));
+SAME_LAYOUT(P, AT(P, x0, Shared_Character, vtbl) && AT(P, target, Shared_Character, nearby.items) && AT(P, x574, Shared_Character, nearby.room) &&
+    AT(P, count, Shared_Character, nearby_count));

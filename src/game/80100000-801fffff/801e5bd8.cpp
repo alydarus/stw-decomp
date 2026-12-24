@@ -1,6 +1,10 @@
 /* 801e5bd8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__6ChargeFi */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+/* notes on members, from the copy that stood here:
+ * Character +0x343 raised by every hit (8009f708)
+ */
 
 /* Array::operator[] returns a reference, as in the exact 8005cf8c, 80008d30 and 80070064.
    TargetList::At and ::Range are plain list getters by value, as who() and dst() on the same far list (+0x588, +0x590) in the exact 80128b64
@@ -9,7 +13,7 @@
    Xbox callee 0xc2da0 = 801e59d0. */
 /* A character that charges up and then joins a group order: counts the charge time, tests its targets,
    grows its gauge. True when one of its targets is in range. */
-struct Gauge {
+struct PowerState {
     char p0[0x18];
     short steps;
 };
@@ -29,27 +33,6 @@ struct TargetList {
     int count;
     float Range(int i) const { return range[i]; }
     Target *At(int i) const { return target[i]; }
-};
-struct Character {
-    char p0[0xc0];
-    Gauge *gauge;
-    int kind;
-    char pc8[0x188 - 0xc8];
-    Skeleton *skeleton;
-    char p18c[0x235 - 0x18c];
-    u8 x235a : 5, hurt : 1, x235b : 2;
-    u8 x236a : 4, free : 1, x236b : 3;
-    char p237[2];
-    u8 x239a : 4, hit : 1, x239b : 3;
-    u8 x23aa : 6, dead : 1, x23ab : 1;
-    char p23b[0x343 - 0x23b];
-    u8 hit_count;    /* raised by every hit (8009f708) */
-    char p344[0x570 - 0x344];
-    TargetList near;
-    char p584[4];
-    TargetList far;
-    char p59c[0x5d0 - 0x59c];
-    u8 x5d0a : 1, aiming : 1, firing : 1, charged : 1, x5d0b : 4;
 };
 /* group orders: 1 attack, 5 stand down */
 struct Squad {
@@ -78,7 +61,7 @@ extern char D_803af484[];    /* the sounds of this character */
 void fn_80204340(void *sounds, int which, Character *);
 int fn_8023b8bc(void *squads, Character *);    /* joins a squad */
 int fn_8021be10(void *flocks, Character *);    /* joins a flock */
-void PowerState_set_rage(Gauge *, int step);
+void PowerState_set_rage(PowerState *, int step);
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 struct Charge {
@@ -107,7 +90,7 @@ struct Charge {
         return yes;
     }
     void SetOrder(int order) {
-        switch (who->kind) {
+        switch (who->char_type) {
         case 0x11:
             sda_m69c0->squad[group].Order(order);
             break;
@@ -123,10 +106,10 @@ struct Charge {
 };
 u8 Charge::Update(int how) {
     u8 inRange = 0;
-    if (who->dead) on = 0;
+    if (who->flags23a.b6) on = 0;
     if (on) {
         if (group == -1) {
-            switch (who->kind) {
+            switch (who->char_type) {
             case 0x11:
                 group = fn_8023b8bc(sda_m69c0->squads, who);
                 break;
@@ -142,35 +125,35 @@ u8 Charge::Update(int how) {
                 fn_80204340(D_803af484, 1, who);
             }
             time = 0.0f;
-            who->hurt = 0;
-            who->hit = 0;
+            who->flags235.b5 = 0;
+            who->flags239.b4 = 0;
         }
         time += D_80360434.step;
         if (time > delay) {
             if (!started) {
-                who->skeleton->hitbox = 2.0f;
-                who->charged = 1;
-                who->hit_count = 0;
-                who->free = 0;
+                who->anim.skeleton->hitbox = 2.0f;
+                who->flags5d0.b3 = 1;
+                who->health.hit_count = 0;
+                who->flags236.b4 = 0;
                 started = 1;
             }
-            who->aiming = 1;
-            who->firing = 1;
+            who->flags5d0.b1 = 1;
+            who->flags5d0.b2 = 1;
             if (nearList) {
-                for (signed char i = 0; i < who->near.count; i++) inRange = InRange(inRange, who->near, i, how);
+                for (signed char i = 0; i < who->nearby_count; i++) inRange = InRange(inRange, (*(TargetList *)&who->nearby.items), i, how);
             } else {
-                for (signed char i = 0; i < who->far.count; i++) inRange = InRange(inRange, who->far, i, how);
+                for (signed char i = 0; i < who->enemy_count; i++) inRange = InRange(inRange, (*(TargetList *)&who->enemies.items), i, how);
             }
-            if (who->hurt || who->hit) {
-                who->hurt = 0;
-                who->hit = 0;
+            if (who->flags235.b5 || who->flags239.b4) {
+                who->flags235.b5 = 0;
+                who->flags239.b4 = 0;
                 SetOrder(1);
             }
         } else {
             gauge = full;
         }
     } else if (group != -1) {
-        switch (who->kind) {
+        switch (who->char_type) {
         case 0x11:
             sda_m69c0->squad[group].Order(5);
             group = -1;
@@ -184,26 +167,26 @@ u8 Charge::Update(int how) {
             group = -1;
             break;
         }
-        if (who->kind != 0x11) who->skeleton->hitbox = saved_hitbox;
-        who->charged = 0;
+        if (who->char_type != 0x11) who->anim.skeleton->hitbox = saved_hitbox;
+        who->flags5d0.b3 = 0;
         time = 0.0f;
         sounded = 0;
-        who->free = 1;
+        who->flags236.b4 = 1;
         started = 0;
         gauge = 0.0f;
-        who->aiming = 0;
-        who->firing = 0;
+        who->flags5d0.b1 = 0;
+        who->flags5d0.b2 = 0;
     }
     if (grows) {
         if (gauge < gaugeTime) gauge += D_80360434.step;
         else gauge = gaugeTime;
     }
-    if (who->gauge && shows) {
-        int steps = who->gauge->steps;
+    if (who->power && shows) {
+        int steps = who->power->steps;
         float at = (gauge * (float)steps) / gaugeTime;
         if (at < 0.0f) at = 0.0f;
         short step = Round(at);
-        PowerState_set_rage(who->gauge, step > steps ? steps : step);
+        PowerState_set_rage(who->power, step > steps ? steps : step);
     }
     return inRange;
 }

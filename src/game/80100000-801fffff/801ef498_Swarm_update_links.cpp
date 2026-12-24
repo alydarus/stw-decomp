@@ -12,23 +12,20 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 
-struct V3 { float x, y, z; };
 struct V4 {
     float x, y, z, w;
     bool operator==(const V4 &r) const { return x == r.x && y == r.y && z == r.z; }
     bool operator!=(const V4 &r) const { return !(*this == r); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Ent {
-    char x0[6];
-    u16 x6;
-};
 
 struct Me;
 
 struct Tgt {
     V4 pos;
-    Ent *entity;
+    Character *entity;
     u32 entity_uid;
     u8 plasma_index;
     u8 b0 : 1;

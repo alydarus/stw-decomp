@@ -9,8 +9,9 @@
 #include "match/ctx.h"
 
 #include "match/N1/vt.h"
+#include "include/shared/character.h"
 
-struct Navigator {
+struct TargetModule {
     char p0[0x2c];
     void *target;
     char p30[0x3c - 0x30];
@@ -19,17 +20,11 @@ struct Navigator {
     u32 handle;
 };
 
-struct CombatManager {
-    u8 queued;
-    CombatManager *next;
-    char p8[0x104 - 8];
-    Navigator *navigator;
-};
 
 extern "C" char D_8035b330[];
 extern "C" VO *EntityManager_get_entity_mapped(void *, u32);
 
-static inline void *get_target(Navigator *nav)
+static inline void *get_target(TargetModule *nav)
 {
     if (nav->by_handle) {
         if (nav->handle) {
@@ -40,20 +35,6 @@ static inline void *get_target(Navigator *nav)
     return nav->target;
 }
 
-struct Bits {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-};
-
-struct Character {
-    char p0[0xc4];
-    int char_type;
-    char pc8[0x24c - 0xc8];
-    Bits activity;
-    char p24d[0x30c - 0x24d];
-    Bits state30c;
-    char p30d[0x548 - 0x30d];
-    CombatManager *combat_mgr;
-};
 
 struct Reaction {
     char p0[0x20];
@@ -70,18 +51,18 @@ extern f32 D_80360434[];
 extern CombatManager *sda_m6c50;
 extern int D_80479650;
 void CombatManager_SetTarget(CombatManager *, int, int, int);
-void Activities_StartCombatReady(Bits *);
+void Activities_StartCombatReady(Bits8 *);
 f32 Rng_float(int *);
 void resume_previous__14Order_803311FCFv(Reaction *);
 }
 
 static inline void push(CombatManager *manager)
 {
-    if (!manager->queued) {
-        manager->next = sda_m6c50;
+    if (!manager->active) {
+        manager->x4 = sda_m6c50;
         sda_m6c50 = manager;
     }
-    manager->queued = 1;
+    manager->active = 1;
 }
 
 extern "C" void Order_803311FC_Think(Reaction *reaction)
@@ -89,7 +70,7 @@ extern "C" void Order_803311FC_Think(Reaction *reaction)
     switch (reaction->mode) {
     case 7:
     case 9: {
-        u8 bash = reaction->owner->state30c.b10;
+        u8 bash = reaction->owner->state30c.b3;
         if (bash) {
             reaction->timer = 0.0f;
         } else if (!bash) {
@@ -114,8 +95,8 @@ extern "C" void Order_803311FC_Think(Reaction *reaction)
         }
         if (!get_target(manager->navigator)) {
             Character *owner = reaction->owner;
-            Bits *flags = &owner->activity;
-            if ((flags->b20 || flags->b40) && owner->char_type != 0x1f) {
+            Bits8 *flags = &owner->activity.data.flags.byte.hi;
+            if ((flags->b2 || flags->b1) && owner->char_type != 0x1f) {
                 Activities_StartCombatReady(flags);
             }
             reaction->target = 0;
@@ -125,8 +106,8 @@ extern "C" void Order_803311FC_Think(Reaction *reaction)
         push(manager);
         if (reaction->mode == 6) {
             reaction->timer -= D_80360434[1];
-            if (reaction->owner->state30c.b80 || reaction->owner->state30c.b20 ||
-                reaction->owner->state30c.b10) {
+            if (reaction->owner->state30c.b0 || reaction->owner->state30c.b2 ||
+                reaction->owner->state30c.b3) {
                 f32 r = Rng_float(&D_80479650);
                 reaction->timer = 2.5f * r + 2.5f;
             }

@@ -12,21 +12,15 @@
    ORIGINAL READS UNSET VALUES: caller 801b2d08 stores untouched f31 as dir.w; 801ee768..6c copies it without using it in the norm. */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
+#include "include/shared/character.h"
 
-typedef struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Bits;
-typedef struct Unit {
-    char p0[0x23b];
-    Bits f23b;
-    char p23c[0xea0 - 0x23c];
-} Unit;
 typedef struct Units {
     char p0[8];
-    Unit *list;
+    Character *list;
     char pc[4];
     u32 count;
 } Units;
 typedef struct Slot { char p0[0x1c]; } Slot;
-typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct Squad {
     Slot slot[8];
     int leader;
@@ -54,7 +48,7 @@ void SwarmSlot_set_position(Slot *s, const V4 *position);
 static inline void unmark_units(void)
 {
     u32 i;
-    for (i = 0; i < D_80358f58.count; i++) D_80358f58.list[i].f23b.b08 = 0;
+    for (i = 0; i < D_80358f58.count; i++) D_80358f58.list[i].flags23b.b4 = 0;
 }
 
 void Swarm_start_at(Squad *q, const V4 *position, int leader, V4 *dir)

@@ -7,11 +7,9 @@
    the ride order (ET_ACT_RIDE_LADON, case 177, constructed by 801ea118). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
-struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
-struct F68 { u8 a : 1, b : 1, c : 1; bool d : 1; bool e : 1; u8 f : 1, g : 1, h : 1; };
-struct V4 { float x, y, z, w; };
 struct W {
     virtual void s0();
     virtual void s1();
@@ -57,24 +55,14 @@ struct W {
     virtual void s41();
      virtual int get();
 };
-struct Character {
-    char p[0x14];
-    V4 pos;
-    char p24[0x239 - 0x24];
-    F8 f239;
-    char p23a[0x24c - 0x23a];
-    char activity[4];
-    char p250[4];
-    int activityId;
-};
 struct ActRideLadon { char p[0x20]; Character *owner; };
-struct ActLadon { char p[0x20]; Character *owner; char p24[0x68 - 0x24]; F68 f68; char p69[3]; int damage; };
+struct ActLadon { char p[0x20]; Character *owner; char p24[0x68 - 0x24]; Bits8 f68; char p69[3]; int damage; };
 struct LadonManager {
     char p[0x28];
     ActLadon *ladon;
     ActRideLadon *rideLadon;
     char p30[4];
-    F8 f34;
+    Bits8 f34;
     char p35[0xb7c - 0x35];
     int messageType;
     char pb80[0xba8 - 0xb80];
@@ -89,23 +77,23 @@ extern "C" void Activities_StartActivity_80331868(char *);
 extern "C" void fn_8020468c(char *, int, V4 *);
 extern "C" void ActRideLadon_stop_action(ActRideLadon *);
 extern "C" void ActLadon_OnDamage(ActLadon *o, W *p) {
-    o->f68.d = sda_m7708->activityId != 0xbb;
-    if (o->f68.d) return;
-    if (o->f68.e) return;
-    if (o->owner->f239.g) return;
-    o->f68.e = !Character_ApplyDamage(o->owner, o->damage, p ? p->get() : 0, 0);
-    Activities_StopLadonMove(o->owner->activity);
-    if (o->f68.e) {
+    o->f68.b3 = sda_m7708->activity.data.id != 0xbb;
+    if (o->f68.b3) return;
+    if (o->f68.b4) return;
+    if (o->owner->flags239.b6) return;
+    o->f68.b4 = !Character_ApplyDamage(o->owner, o->damage, p ? p->get() : 0, 0);
+    Activities_StopLadonMove((char *)&o->owner->activity);
+    if (o->f68.b4) {
         LadonManager *g = sda_m6800;
         V4 v;
-        g->f34.a = 1;
+        g->f34.b0 = 1;
         v = g->rideLadon->owner->pos;
         fn_8020468c(D_803af484, 0x80, &v);
         g->messageArg = 0;
         g->messageType = 0;
-        g->f34.c = 1;
-        if (g->ladon) g->ladon->f68.c = 1;
+        g->f34.b2 = 1;
+        if (g->ladon) g->ladon->f68.b2 = 1;
         if (g->rideLadon) ActRideLadon_stop_action(g->rideLadon);
-        Activities_StartActivity_80331868(o->owner->activity);
+        Activities_StartActivity_80331868((char *)&o->owner->activity);
     }
 }

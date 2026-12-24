@@ -5,16 +5,15 @@
    ranged_helper: +0x10c of the object at Character +0x548; 8012bebc keeps the target, the time and the weight there. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 struct RangedHelper;
-struct CombatManager { char p0[0x10c]; RangedHelper *ranged_helper; };
-struct Character { char p0[0x548]; CombatManager *combat_mgr; };
 struct Ent_ACT_KILLZONE { char p0[0x20]; Character *owner; char p24[0x7c - 0x24]; Character *target; void *killzone; f32 *time; };
 extern "C" void fn_8012bebc(RangedHelper *helper, Character *target, f32 *time, f32 weight);
 
 extern "C" void notify__16Ent_ACT_KILLZONEFP9CharacterPff(Ent_ACT_KILLZONE *order, Character *target, f32 *time, f32 weight) {
     order->target = target;
-    if (order->owner && order->owner->combat_mgr && order->owner->combat_mgr->ranged_helper)
-        fn_8012bebc(order->owner->combat_mgr->ranged_helper, target, time, weight);
+    if (order->owner && order->owner->combat_mgr && ((RangedHelper *)order->owner->combat_mgr->ranged_helper))
+        fn_8012bebc(((RangedHelper *)order->owner->combat_mgr->ranged_helper), target, time, weight);
     order->time = time;
 }
