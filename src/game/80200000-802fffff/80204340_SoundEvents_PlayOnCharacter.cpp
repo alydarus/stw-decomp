@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* Plays the effect of a trigger entry at p: a sound (type 7) or a camera shot (type 3) picked at random
+/* Plays the effect of a trigger entry at p: a sound (type 7) or a camera stream (type 3) picked at random
    from the entry's row. Names are descriptive guesses; x.. names are offsets. */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -38,31 +38,20 @@ struct Table {
     u16 soundStride;
     Row *sounds;
     char pad8[2];
-    u16 shotStride;
-    Row *shots;
+    u16 streamStride;
+    Row *streams;
     Entry entries[1];
     Row &SoundRow(int k) { return sounds[k * soundStride]; }
-    Row &ShotRow(int k) { return shots[k * shotStride]; }
+    Row &StreamRow(int k) { return streams[k * streamStride]; }
 };
 /* whatever plays the effect; only its position is known */
-struct Shot { char p[0x18]; f32 distance; char p1c[4]; f32 x20; char p24[8]; f32 zoom; };
-struct Camera {
-    u32 id;
-    u8 active : 1, x4b1 : 1, held : 1, x4b3 : 5;
-    char p5[7];
-    Shot *shot;
-    int mode;
-    char p14[8];
-    f32 distance;
-    f32 x20;
-    f32 x24;
-};
-struct CameraManager { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Start(V4 *, Character *); int x4; Camera *camera; };
+#include "include/sound.h"
+struct Player { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Start(V4 *, Character *); int x4; SoundRecord *record; };
 extern "C" {
 int Rng_int(char *, int);    /* random number up to n */
 extern char sda13_m6630;
-extern Camera *sda_m6d7c;
-extern CameraManager *sda_m6d78;
+extern SoundRecord *sda_m6d7c;
+extern Player *sda_m6d78;
 extern Matrix D_8044ac18;    /* the view */
 extern f32 D_804782E0[16];
 void SoundSystem_StartPooled3D(void *, V4 *, Character *);    /* plays a sound at a position */
@@ -137,25 +126,25 @@ extern "C" void SoundEvents_PlayOnCharacter(Table *t, int idx, Character *p) {
             if (sound) SoundSystem_StartPooled3D(sound, &p->pos, p);
         } else if (e->type == 3) {
             int k = e->val;
-            int n = Rng_int(&sda13_m6630, t->ShotRow(k).count - 1);
-            Shot *shot = (Shot *)Find(t->ShotRow(k).head, n);
-            if (shot) {
+            int n = Rng_int(&sda13_m6630, t->StreamRow(k).count - 1);
+            SoundTrigger *stream = (SoundTrigger *)Find(t->StreamRow(k).head, n);
+            if (stream) {
                 V4 pos = p->pos;
-                int val = e->val;    /* loaded at 0x802044a8, before the store of active at 0x802044b8 */
-                sda_m6d7c->active = 1;
-                sda_m6d7c->id = val | 0xc0000000;
-                sda_m6d7c->held = 0;
-                sda_m6d7c->shot = shot;
-                sda_m6d7c->mode = 3;
-                sda_m6d7c->distance = shot->distance;
-                sda_m6d7c->x20 = shot->zoom;
-                sda_m6d7c->x24 = shot->x20;
-                if (shot->zoom != 0.0f) {
-                    f32 distance = shot->distance;
+                int val = e->val;    /* loaded at 0x802044a8, before the store of starts at 0x802044b8 */
+                sda_m6d7c->starts = 1;
+                sda_m6d7c->index = val | 0xc0000000;
+                sda_m6d7c->b2 = 0;
+                sda_m6d7c->sound = stream;
+                sda_m6d7c->group = 3;
+                sda_m6d7c->priority = stream->priority;
+                sda_m6d7c->falloff = stream->falloff;
+                sda_m6d7c->range_squared = stream->range_squared;
+                if (stream->falloff != 0.0f) {
+                    f32 priority = stream->priority;
                     f32 far = D_8044ac18.Position().DistanceTo(pos);
-                    sda_m6d7c->distance = distance - far * shot->zoom;
+                    sda_m6d7c->priority = priority - far * stream->falloff;
                 }
-                sda_m6d78->camera = sda_m6d7c;
+                sda_m6d78->record = sda_m6d7c;
                 sda_m6d78->Start(&pos, p);
             }
         }

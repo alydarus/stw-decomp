@@ -16,15 +16,7 @@ typedef struct { N *head; char p4[4]; u8 n; char p9[3]; } T;
 
 typedef struct { u16 h0; u16 h2; T *tab; } G;
 
-typedef struct { void *x0; char p4[0x82 - 4]; u16 delay; int owner_id; u32 sample; } R;
-
-typedef struct { R **x0; char p4[0xc]; u32 sample; } H4;
-
-typedef struct { R **x0; char p4[8]; u32 sample; } H8;
-
-typedef struct { char p0[0x14]; float x14; } NN;
-
-
+#include "include/sound.h"
 
 extern G sda_m6e48;
 
@@ -32,9 +24,9 @@ extern int sda_m6630;
 
 extern u8 sda_m6cbd;
 
-extern H4 *sda_m6d94;
+extern SoundTrigger *sda_m6d94;
 
-extern H8 *sda_m6d98;
+extern SoundTrigger2D *sda_m6d98;
 
 /* one entry for each sound stream, as in 8015c424 */
 extern float D_803a9268[5];
@@ -45,13 +37,13 @@ extern u32 D_803a9254[5];
 
 extern int Rng_int(void *, int);
 
-extern u8 fn_80264810(R *);
+extern u8 fn_80264810(SoundStream *);
 
-extern void SoundTrigger_Stop(H4 *);
+extern void SoundTrigger_Stop(SoundTrigger *);
 
-extern void SoundTrigger2D_Stop(H8 *);
+extern void SoundTrigger2D_Stop(SoundTrigger2D *);
 
-extern void SoundTrigger2D_Play(NN *);
+extern void SoundTrigger2D_Play(SoundTrigger2D *);
 
 static inline N *pick(N *n, int r) {
 
@@ -71,13 +63,13 @@ static inline N *pick(N *n, int r) {
 
 }
 
-static inline u8 play4(H4 *h, u8 r) {
+static inline u8 play4(SoundTrigger *h, u8 r) {
 
-    if (h->x0) {
+    if (h->channel) {
 
-        R *e = *h->x0;
+        SoundStream *e = h->channel->voice;
 
-        if (h->sample == e->sample && (e->delay != 0 || (e->x0 && fn_80264810(e)))) r = 1;
+        if (h->sample == e->stream && (e->delay != 0 || (e->ax && fn_80264810(e)))) r = 1;
 
     }
 
@@ -85,19 +77,19 @@ static inline u8 play4(H4 *h, u8 r) {
 
 }
 
-static inline u8 play8(H8 *h) {
+static inline u8 play8(SoundTrigger2D *h) {
 
     u8 r;
 
-    if (h->x0) {
+    if (h->channel) {
 
-        R *e = *h->x0;
+        SoundStream *e = h->channel->voice;
 
         r = 0;
 
-        if (h->sample == e->sample) {
+        if (h->sample == e->stream) {
 
-            if (e->delay != 0 || (e->x0 && fn_80264810(e))) r = 1;
+            if (e->delay != 0 || (e->ax && fn_80264810(e))) r = 1;
 
         }
 
@@ -109,16 +101,11 @@ static inline u8 play8(H8 *h) {
 
 typedef struct { float x, y, z, w; } V4;
 
-
-
-typedef struct { char p0[0x18]; float volume; } NB;
-
-extern H4 *sda_m6d90;
-
+extern SoundTrigger *sda_m6d90;
 
 extern V4 D_803af468;
 
-extern void Play__12SoundTriggerFRC6Vectori(NB *, V4 *, int);
+extern void Play__12SoundTriggerFRC6Vectori(SoundTrigger *, V4 *, int);
 
 void SoundSystem_PlayStreamAt(int k, V4 * __restrict v) {
 
@@ -152,19 +139,19 @@ void SoundSystem_PlayStreamAt(int k, V4 * __restrict v) {
 
         if (sda_m6d90) {
 
-            H4 *h = sda_m6d90;
+            SoundTrigger *h = sda_m6d90;
 
             u8 ok = 0;
 
-            if ((u8)(h->x0 ? 0 : ok) || play4(h, ok)) SoundTrigger_Stop(sda_m6d90);
+            if ((u8)(h->channel ? 0 : ok) || play4(h, ok)) SoundTrigger_Stop(sda_m6d90);
 
         }
 
-        sda_m6d90 = (H4 *)n;
+        sda_m6d90 = (SoundTrigger *)n;
 
         {
 
-        D_803a9268[4] = ((NB *)n)->volume;
+        D_803a9268[4] = ((SoundTrigger *)n)->priority;
 
         D_803a9240[4] = 0;
 
@@ -180,7 +167,7 @@ void SoundSystem_PlayStreamAt(int k, V4 * __restrict v) {
 
         }
 
-        Play__12SoundTriggerFRC6Vectori((NB *)n, v, 4);
+        Play__12SoundTriggerFRC6Vectori((SoundTrigger *)n, v, 4);
 
     }
 
