@@ -38,7 +38,7 @@ static const char *const pre_8030daf8[] = {
 };
 typedef unsigned long size_t;
 struct V3 { float x, y, z; };
-struct Q { char p[0xc]; V3 pos; char p18[0x44 - 0x18]; int x44; int x48; };
+struct Q { char p[0xc]; V3 pos; char p18[0x44 - 0x18]; int place; int kind; };
 extern char D_8033E328[];
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
@@ -65,6 +65,6 @@ extern "C" D_8033f2b8 *fn_8026d5e8(void *u, Q **pa) {
     v.x = a->pos.x;
     v.y = a->pos.y;
     v.z = a->pos.z;
-    sda_m6ee8->SetPlace(a->x48, a->x44, &v);
+    sda_m6ee8->SetPlace(a->kind, a->place, &v);
     return o;
 }

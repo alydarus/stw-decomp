@@ -47,8 +47,8 @@ struct Record {
     char p0[0x38];
     u32 count;
     Pair keys[10];
-    int x8c;
-    int x90;
+    int wrong_trigger;
+    int wait_for_all;
 };
 struct EntityManager {
     char p0[0x3c];
@@ -58,7 +58,7 @@ extern "C" Ent_KEY_SEQUENCE *fn_8026ce94(EntityManager *self, Record **argp) {
     Record *s = *argp;
     Ent_KEY_SEQUENCE *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_KEY_SEQUENCE;
     u32 i;
-    Ent_KEY_SEQUENCE_init(o, s->count, s->x8c, s->x90 == 1);
+    Ent_KEY_SEQUENCE_init(o, s->count, s->wrong_trigger, s->wait_for_all == 1);
     for (i = 0; i < s->count; i++)
         Ent_KEY_SEQUENCE_set_key(o, i, self->names + s->keys[i].name);
     return o;

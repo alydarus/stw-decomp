@@ -38,7 +38,7 @@ struct Setup {
     Vector4 pos;
     float offset_x, offset_y, offset_z;
     float yaw;
-    int user_kind, x2c, once, x34;
+    int user_kind, trigger_id, once, x34;
     bool has_lock;
     int lock_model;
     char *lock_clip, *sound_name;
@@ -57,7 +57,7 @@ struct Record {
     int user_kind;
     int p50;
     float offset_x, offset_y, offset_z;
-    int x60, once, has_lock, lock_model;
+    int trigger_id, once, has_lock, lock_model;
     int p70;
     int lock_clip;
 };
@@ -80,7 +80,7 @@ extern "C" Ent_LEVER *fn_8026a154(Loader *loader, Record **records) {
     s.offset_x = r->offset_x;
     s.offset_y = r->offset_y;
     s.offset_z = r->offset_z;
-    s.x2c = r->x60;
+    s.trigger_id = r->trigger_id;
     s.once = r->once;
     s.has_lock = r->has_lock != 0;
     s.lock_model = r->lock_model;

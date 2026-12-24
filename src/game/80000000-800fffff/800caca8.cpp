@@ -11,7 +11,7 @@
 
 typedef unsigned char u8;
 
-struct E { char p0[0x18]; float x18, x1c; char p20[0x34 - 0x20]; int x34; int x38; char p3c[0x48 - 0x3c]; u8 x48; char p49[0x14c - 0x49]; int x14c; };
+struct E { char p0[0x18]; float shown, target; char p20[0x34 - 0x20]; int text_width; int text_height; char p3c[0x48 - 0x3c]; u8 active; char p49[0x14c - 0x49]; int text_handle; };
 
 struct B { char p0[0x14]; float x14, x18; char p1c[0x40 - 0x1c]; u8 x40; char p41[0x78 - 0x41]; B() { x14 = 0.0f; } ~B(); };
 
@@ -19,7 +19,7 @@ struct A : B { A() { x18 = 0.0f; x40 = 0; } };
 
 extern "C" void CharArray_Allocate(void *, int, int);
 
-static inline void ie(E *e) { e->x34 = 200; e->x38 = 16; e->x18 = 0.0f; e->x1c = 0.0f; e->x48 = 0; e->x14c = -1; }
+static inline void ie(E *e) { e->text_width = 200; e->text_height = 16; e->shown = 0.0f; e->target = 0.0f; e->active = 0; e->text_handle = -1; }
 
 struct Partcd4 : A {
 

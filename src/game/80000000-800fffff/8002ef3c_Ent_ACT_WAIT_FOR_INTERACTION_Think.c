@@ -6,7 +6,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int x54; void *use_text; u8 shown; u8 offered; } O;
+typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int idle_kind; void *use_text; u8 shown; u8 offered; } O;
 extern Character *sda_m7708;
 extern char *sda_m7504;
 extern void *sda_m6888;
@@ -18,7 +18,7 @@ extern void Radar_UnmarkInteraction(char *, void *);
 void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
     Character *e;
     float dx, dy, dz, d;
-    if (o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1) Character_StartIdleIfNeeded(o->owner, o->x54);
+    if (o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1) Character_StartIdleIfNeeded(o->owner, o->idle_kind);
     e = o->owner;
     dz = sda_m7708->pos.z - e->pos.z;
     dy = sda_m7708->pos.y - e->pos.y;

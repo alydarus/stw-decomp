@@ -7,12 +7,12 @@
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 struct Order {
     char p0[0x54];
-    int x54;
-    int x58;
-    int x5c;
+    int place_id;
+    int trigger_id;
+    int new_type;
 };
 extern "C" void fn_80039614(Order *o, int a, int b, int c) {
-    o->x54 = a;
-    o->x58 = b;
-    o->x5c = c;
+    o->place_id = a;
+    o->trigger_id = b;
+    o->new_type = c;
 }

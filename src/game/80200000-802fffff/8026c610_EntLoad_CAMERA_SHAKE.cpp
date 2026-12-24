@@ -50,14 +50,14 @@ extern char D_8033E328[];
 extern "C" void Ent_CAMERA_SHAKE_init(void *, float, float);
 struct Record {
     char p0[0x38];
-    float x38;
-    float x3c;
+    float seconds;
+    float strength;
 };
 extern "C" Ent_CAMERA_SHAKE *fn_8026c610(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(28, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_CAMERA_SHAKE *o = new (p) Ent_CAMERA_SHAKE;
-    Ent_CAMERA_SHAKE_init(o, s->x38, s->x3c);
+    Ent_CAMERA_SHAKE_init(o, s->seconds, s->strength);
     return o;
 }
