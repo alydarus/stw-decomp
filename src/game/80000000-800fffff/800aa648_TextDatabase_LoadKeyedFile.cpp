@@ -15,7 +15,7 @@ typedef struct TextDatabase {
     KeyList *keys;
 } TextDatabase;
 extern char D_8031bc78[];
-extern void *fn_80268b30(int, char *, char *, int, int);
+extern void *Memory_Alloc(int, char *, char *, int, int);
 extern void memset(void *, int, int);              /* memset */
 extern void memcpy(void *, const void *, int);     /* memcpy */
 extern int strncmp(const char *, const char *, int);      /* strncmp */
@@ -48,7 +48,7 @@ static const char *earlierText[15] = {
     "GC_HW2_Release_Prefix.h",
     "Loading text database %s\n",
 };
-static inline void *Alloc(int size) { return fn_80268b30(size, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+static inline void *Alloc(int size) { return Memory_Alloc(size, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* the next c that does not stand in a comment, or 0 */
 static inline char *Find(char *p, char c) {
     u32 slashes = 0;

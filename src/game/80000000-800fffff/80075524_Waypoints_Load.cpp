@@ -72,8 +72,8 @@ struct Waypoint { V4 pos; Array<Link> links; short x18; char p1a[2]; int x1c;
 extern "C" {
 Level *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
-void *fn_80268b30(u32, char *, char *, int, int);
-void fn_80268d78(void *);
+void *Memory_Alloc(u32, char *, char *, int, int);
+void Memory_Free(void *);
 void *memcpy(void *, const void *, u32);
 void Debug_Printf(const char *, ...);
 void WaypointArray_alloc(Array<Waypoint> *, u32, const char *);
@@ -156,13 +156,13 @@ extern "C" void Waypoints_Load(void) {
         return;
     }
     {
-        u32 *p = (u32 *)fn_80268b30(sz, D_80317550, "a_star_load.cpp", 0xcd, 0x40);
+        u32 *p = (u32 *)Memory_Alloc(sz, D_80317550, "a_star_load.cpp", 0xcd, 0x40);
         void *buf = p;
         int total;
         file.Rewind();
         file.Read(p, sz);
         if (sz - off) {
-            sda_m7340 = fn_80268b30(sz - off, D_80317550, "a_star_load.cpp", 0xd5, 0x40);
+            sda_m7340 = Memory_Alloc(sz - off, D_80317550, "a_star_load.cpp", 0xd5, 0x40);
             memcpy(sda_m7340, (char *)p + off, sz - off);
         }
         count = p[3];
@@ -212,7 +212,7 @@ extern "C" void Waypoints_Load(void) {
             sda_m733c.data[i].Set(n, -1, 0.0f);
         }
         file.Close();
-        fn_80268d78(buf);
+        Memory_Free(buf);
         Debug_Printf("Memory usage for_waypoints : %d bytes\012", count * 0x20 + total * 0xc);
         CollisionGroups_DisableWaypoints(sda_m70d8);
         PathCaches_Clear();

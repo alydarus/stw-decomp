@@ -1,7 +1,7 @@
 /* __sinit_b_800858b4_cpp @ 800858b4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
  * Static initialiser of one C++ unit. Structural twin: 80293d74 (clean): the same two small-data shorts, 5:5:5:1 colour
  * table and 4x4 matrix. Here they share the unit .bss, so one base register reaches the matrix (+0x0) and the
- * colour table (+0x40); the unit's own 8-byte object (r13-0x73c0) has a destructor (FUN_80085a20), so the compiler
+ * colour table (+0x40); the unit's own 8-byte object (r13-0x73c0) has a destructor (WaypointAStarArray_dtor), so the compiler
  * registers it with __register_global_object, using a destructor-chain node it places at +0x4c.
  * GC .ctors entry 0x802ddfd4 points to 0x800858b4; the catalogue supplies the unit initialiser name.
  * GC 8007550c in 800754f0 addresses sda_m73c0 from another function.
@@ -36,7 +36,7 @@ struct Mtx44 {
     }
 };
 
-/* two words cleared by the constructor; FUN_80085a20 is the out-of-line destructor */
+/* two words cleared by the constructor; WaypointAStarArray_dtor is the out-of-line destructor */
 extern "C" void WaypointAStarArray_Free(struct O_804788c0 *);
 
 struct O_804788c0 {

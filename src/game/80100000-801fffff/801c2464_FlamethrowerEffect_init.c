@@ -13,9 +13,9 @@ extern char D_dtor[0x40];
 extern int stricmp(void *, char *);
 extern void FlamethrowerEffect_init_sprites(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, char *, int, int);
+extern void *Memory_Alloc(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void ctor_fields__12FlamethrowerFiPvPv(void *, int, char *, u8 *);
 extern void Flamethrower_ctor(void);
 extern void Flamethrower_dtor(void);
@@ -55,16 +55,16 @@ void FlamethrowerEffect_init(O *o, int key, const Cfg *cfg) {
         o->x8 = 0;
     }
     if (n) {
-        void *m = fn_80268b30(n * 0xbb0 + 0x10, D_8032fe08, D_80301ce0 + 0x181, 0x38, 4);
+        void *m = Memory_Alloc(n * 0xbb0 + 0x10, D_8032fe08, D_80301ce0 + 0x181, 0x38, 4);
         o->x8 = __construct_new_array(m, (char *)Flamethrower_ctor, Flamethrower_dtor, 0xbb0, n);
     }
     n2 = o->x4;
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     if (n2) {
-        o->xc = fn_80268b30(n2 * 4, D_8032fe08, D_80301ce0 + 0x181, 0x38, 4);
+        o->xc = Memory_Alloc(n2 * 4, D_8032fe08, D_80301ce0 + 0x181, 0x38, 4);
     }
     for (k = 0; k < o->x4; k++) {
         int sz;

@@ -17,11 +17,11 @@ struct S90 {
 
 struct CameraFollow;
 extern "C" {
-void fn_80163904(CameraFollow *, void *);
+void CameraFocus_SetTarget(CameraFollow *, void *);
 void fn_80163a2c(CameraFollow *, V4 *);
-void fn_80167e4c(S90 *, int);
-float fn_80163be0(CameraFollow *);
-void fn_80148514(void *, V4 *, float);
+void Spring_SetLevel(S90 *, int);
+float CameraFocus_GetTargetHeight(CameraFollow *);
+void CameraDeadZone_Reset(void *, V4 *, float);
 }
 
 struct CameraFollow {
@@ -48,7 +48,7 @@ struct CameraFollow {
 
 void CameraFollow::Start(void *target, float f) {
     x24 = V4(0.0f, 2.25f, 0.0f);
-    fn_80163904(this, target);
+    CameraFocus_SetTarget(this, target);
     fn_80163a2c(this, &x4);
     xb4 = x4c = x3c = x4;
     xc4 = 0.0f;
@@ -56,6 +56,6 @@ void CameraFollow::Start(void *target, float f) {
     x90.x0 = 1;
     x90.x1 = 0;
     x90.x4 = x4;
-    fn_80167e4c(&x90, 2);
-    fn_80148514(x5c, &x4, fn_80163be0(this));
+    Spring_SetLevel(&x90, 2);
+    CameraDeadZone_Reset(x5c, &x4, CameraFocus_GetTargetHeight(this));
 }

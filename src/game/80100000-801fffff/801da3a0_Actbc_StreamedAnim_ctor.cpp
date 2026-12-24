@@ -16,7 +16,7 @@ extern "C" char D_80311958[], D_80331608[];
 extern "C" void *sda_m6710;
 extern "C" void *D_803cc924[];
 extern "C" A *D_803cc944[];
-extern "C" int fn_80226548(void *, void *);
+extern "C" int Ent_PRELOAD_ANIM_STREAM_FindBuffer(void *, void *);
 static inline void init(O *o, A *a, int z, int one) {
     o->vtbl = (void *)D_80311958;
     o->h = __rlwimi(o->h, z, 13, 18, 18);
@@ -53,7 +53,7 @@ O *__ct__18Actbc_StreamedAnimFP9CharacterPvi(O *o, A *a, void *c, int d) {
     o->owner->f236.a6 = 1;
     o->x27 = o->owner->f5d0.a3 != 0;
     o->owner->f5d0.a3 = 1;
-    if (sda_m6710) o->slot = fn_80226548(sda_m6710, o->file);
+    if (sda_m6710) o->slot = Ent_PRELOAD_ANIM_STREAM_FindBuffer(sda_m6710, o->file);
     else o->slot = d;
     o->data = D_803cc924[o->slot];
     D_803cc944[o->slot] = o->owner;

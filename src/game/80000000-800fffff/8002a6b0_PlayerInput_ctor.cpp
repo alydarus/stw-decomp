@@ -1,6 +1,6 @@
 extern "C" {
-void __ct__14CharacterOrderFii(void *, int, int); void FxHandle_attach_by_id(void *, int, int); void init_if_ready_a(void *, int, int);
-void *fn_802049ac(void *, int); void fn_801806ac(void *, void *); void *fn_801596c4(int, int);
+void __ct__14CharacterOrderFii(void *, int, int); void FxHandle_attach_by_id(void *, int, int); void FxHandle2D_attach_by_id(void *, int, int);
+void *SoundEvents_PickSound(void *, int); void fn_801806ac(void *, void *); void *SoundTables_Pick(int, int);
 extern char D_80311BD8[]; extern char D_803AF484[];
 }
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
@@ -20,10 +20,10 @@ PlayerInput::PlayerInput() {
     mb9 = 1;
     mbc = 0.0f;
     FxHandle_attach_by_id(&l78, 0x3a, 0);
-    init_if_ready_a(&l98, 0x4d, 0);
-    void *p = fn_802049ac(D_803AF484, 0x16);
+    FxHandle2D_attach_by_id(&l98, 0x4d, 0);
+    void *p = SoundEvents_PickSound(D_803AF484, 0x16);
     if (p) fn_801806ac(&l88, p);
-    fn_801806ac(&la8, fn_801596c4(0x46, 0));
+    fn_801806ac(&la8, SoundTables_Pick(0x46, 0));
     mc0 = 0;
     mc4 = 0.0f;
 }

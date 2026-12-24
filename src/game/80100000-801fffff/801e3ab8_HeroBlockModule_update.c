@@ -9,7 +9,7 @@ extern PowerTask D_803cc540;
 extern D D_80360434;
 extern char sda_m6630[8];
 extern void CombatManager_PostAttacked(CombatManager *, Character *);
-extern void fn_8012d4b4(PowerBlockModule *);
+extern void BlockModule_update(PowerBlockModule *);
 extern float Rng_float(void *);
 extern void choose_state__11BlockModuleFv(PowerBlockModule *);
 void HeroBlockModule_update(PowerBlockModule *m) {
@@ -23,7 +23,7 @@ void HeroBlockModule_update(PowerBlockModule *m) {
     } else {
         m->activity_ce_seen = 0;
     }
-    fn_8012d4b4(m);
+    BlockModule_update(m);
     if (!D_803cc540.flags.b4) return;
     if (m->block.attacker == 0) {
         Character *t = m->block.base.navigator->target;

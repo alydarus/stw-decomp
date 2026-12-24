@@ -29,7 +29,7 @@ typedef struct Clock {
 extern Clock D_80360434;
 
 void SceneLighting_RestoreColour(SceneLighting *);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 
 void *SlowMotion_dtor(void *object, short release)
 {
@@ -40,7 +40,7 @@ void *SlowMotion_dtor(void *object, short release)
             SceneLighting_RestoreColour(&D_8038D9E0);
         }
         if (release > 0) {
-            fn_80268d78(object);
+            Memory_Free(object);
         }
     }
     return object;

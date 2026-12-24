@@ -44,8 +44,8 @@ extern char *Sections_GetCurrent(char *);
 extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);
 extern void CopyBytes(void *, void *, u32);
-extern char *fn_80268b30(u32, char *, char *, int, int);
-extern void fn_80268d78(void *);
+extern char *Memory_Alloc(u32, char *, char *, int, int);
+extern void Memory_Free(void *);
 extern u32 strlen(const char *);
 extern void InstancedGeometryArray_Alloc(O **, u32, char *);
 extern void BoxArray_Alloc(Q **, u32, char *);
@@ -98,7 +98,7 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
     { u32 hdr; rd(&st, &hdr, 4); size = (hdr >> 24) | (((hdr >> 8) & 0xff00) | ((hdr << 24) | ((hdr << 8) & 0xff0000))); }
     st.pos = st.base;
     if (st.pos < st.lo || st.end <= st.pos) vrefill(&st);
-    mem = fn_80268b30(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0x17b, 0x20);    /* "model_database.cpp" */
+    mem = Memory_Alloc(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0x17b, 0x20);    /* "model_database.cpp" */
     {
         u32 r = (u32)mem % sda2_m7258;
         if (r == 0) p = (u32 *)mem;
@@ -118,7 +118,7 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
     NameArray_Alloc(&t->x4, p[4], &D_802ec9e0[0x1fe]);    /* "instanced geometry master names" */
     EntityPointerArray_Alloc(t->pc, p[4], &D_802ec9e0[0x21e]);    /* "instanced geometry master entities" */
     fn_8003c820(t->p14, p[4], &D_802ec9e0[0x241]);    /* "instanced geometry master settings" */
-    t->x0 = fn_80268b30(p[3], D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
+    t->x0 = Memory_Alloc(p[3], D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     {
         char *d = t->x0;
         char *s = (char *)p + p[2];
@@ -177,5 +177,5 @@ extern "C" void ModelDatabase_LoadInstancedGeometry(T *t) {
             }
         }
     }
-    fn_80268d78(mem);
+    Memory_Free(mem);
 }

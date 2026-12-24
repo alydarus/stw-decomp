@@ -8,7 +8,7 @@ typedef struct Character Character;
 typedef struct TargetModule { char p0[0x2c]; Character *target; } TargetModule;
 
 extern char D_802F9958[];
-u8 fn_8012b22c(TargetModule *, Character *, u8, u8, f32);
+u8 TargetModule_can_attack(TargetModule *, Character *, u8, u8, f32);
 
 void fn_800e7404(CombatManager *manager, Character *character)
 {
@@ -20,7 +20,7 @@ void fn_800e7404(CombatManager *manager, Character *character)
         s32 k_;
 
         if (character != manager->navigator->target) {
-            if (!fn_8012b22c(manager->navigator, character, 0, 1, -1.0f))
+            if (!TargetModule_can_attack(manager->navigator, character, 0, 1, -1.0f))
                 return;
         }
 

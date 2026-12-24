@@ -6,7 +6,7 @@
 
 typedef unsigned int u32;
 extern "C" char D_80337530[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void Fire_ctor();
 extern "C" void Fire_dtor();
 extern "C" void __destroy_new_array(void *, void (*)());
@@ -22,7 +22,7 @@ static const char *pixelFormatName[18] = {
 };
 /* strings of earlier functions of this file, in pool order */
 static const char *effectName[3] = { "app_projectile", "app_torch", "app_smoke" };
-static inline void *Alloc(u32 size) { return fn_80268b30(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
+static inline void *Alloc(u32 size) { return Memory_Alloc(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
 struct Effect { char p0[1076]; };
 struct Array { void *data; };
 extern "C" void Alloc__7CellArrFi(Array *a, u32 n) {

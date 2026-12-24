@@ -58,9 +58,9 @@ extern "C" {
 extern Groups *sda_m69c0;
 extern Clock D_80360434;
 extern char D_803af484[];    /* the sounds of this character */
-void fn_80204340(void *sounds, int which, Character *);
-int fn_8023b8bc(void *squads, Character *);    /* joins a squad */
-int fn_8021be10(void *flocks, Character *);    /* joins a flock */
+void SoundEvents_PlayOnCharacter(void *sounds, int which, Character *);
+int SejanusShields_Start(void *squads, Character *);    /* joins a squad */
+int PriestessesDefending_Start(void *flocks, Character *);    /* joins a flock */
 void PowerState_set_rage(PowerState *, int step);
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
@@ -111,18 +111,18 @@ u8 Charge::Update(void *how) {
         if (group == -1) {
             switch (who->char_type) {
             case 0x11:
-                group = fn_8023b8bc(sda_m69c0->squads, who);
+                group = SejanusShields_Start(sda_m69c0->squads, who);
                 break;
             case 0x33:
-                group = fn_8023b8bc(sda_m69c0->squads, who);
+                group = SejanusShields_Start(sda_m69c0->squads, who);
                 break;
             case 0x1f:
-                group = fn_8021be10(sda_m69c0->flocks, who);
+                group = PriestessesDefending_Start(sda_m69c0->flocks, who);
                 break;
             }
             if (!sounded) {
                 sounded = 1;
-                fn_80204340(D_803af484, 1, who);
+                SoundEvents_PlayOnCharacter(D_803af484, 1, who);
             }
             time = 0.0f;
             who->flags235.b5 = 0;

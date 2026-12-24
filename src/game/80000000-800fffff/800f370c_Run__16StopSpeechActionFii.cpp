@@ -8,7 +8,7 @@ struct Action {
     void operator delete(void *);
 };
 
-extern "C" void fn_8015b354(int);
+extern "C" void SoundStreams_Stop(int);
 
 struct StopSpeechAction : Action {
     virtual ~StopSpeechAction();
@@ -16,7 +16,7 @@ struct StopSpeechAction : Action {
 };
 
 void StopSpeechAction::Run(void *a, void *b) {
-    fn_8015b354(2);
-    fn_8015b354(3);
+    SoundStreams_Stop(2);
+    SoundStreams_Stop(3);
     Action::Run(a, b);
 }

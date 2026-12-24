@@ -8,8 +8,8 @@ struct Cam {
     int mode; char pad4[0x3d - 4]; u8 f3d; char pad3e[0x58 - 0x3e]; A *a; B *b; C *c; char pad64[4]; V4 d68; V4 d78;
 };
 extern u8 D_803A64DC[];
-extern "C" f32 *fn_80163bd8(A *);
-extern "C" void fn_80166678();
+extern "C" f32 *CameraFocus_GetPosition(A *);
+extern "C" void CameraMode5_EditDebugAngle();
 extern "C" void LeashEye_draw_debug(B *);
 extern "C" void fn_80166504(Cam *t) {
     V4 sp8;
@@ -43,13 +43,13 @@ extern "C" void fn_80166504(Cam *t) {
         t->d68.w = b->q.w;
     }
     {
-        f32 *p = fn_80163bd8(t->a);
+        f32 *p = CameraFocus_GetPosition(t->a);
         t->d78.x = p[0];
         t->d78.y = p[1];
         t->d78.z = p[2];
         t->d78.w = p[3];
     }
-    fn_80166678();
+    CameraMode5_EditDebugAngle();
     if (t->mode == 5) {
         LeashEye_draw_debug(t->b);
     }

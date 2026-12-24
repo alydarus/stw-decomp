@@ -78,8 +78,8 @@ extern "C" float Rng_float(void *);
 extern "C" float fabsf_ptr(float *);
 extern "C" double cos(double);
 extern "C" double sin(double);
-extern "C" void Activity_8032FF3C_pick_turn_rate(O *);
-extern "C" void Activity_8032FF3C_push_from_others(O *, V4 *);
+extern "C" void Act64_Levitate_pick_turn_rate(O *);
+extern "C" void Act64_Levitate_push_from_others(O *, V4 *);
 extern "C" void hover_height__9HoverBaseFiPvii(O *, int, V4 *, int, int);
 inline static f32 My_sqrtf(f32 x)
 {
@@ -216,7 +216,7 @@ void Act64_Levitate_Update(O *o)
     if (o->x58.b)
     {
       o->x4c = 0.0f;
-      Activity_8032FF3C_pick_turn_rate(o);
+      Act64_Levitate_pick_turn_rate(o);
     }
     if (o->x50 > 0.0f)
     {
@@ -225,7 +225,7 @@ void Act64_Levitate_Update(O *o)
     else
     {
       o->x50 = 2.0f + 2.0f * Rng_float(&sda_m6630);
-      Activity_8032FF3C_pick_turn_rate(o);
+      Act64_Levitate_pick_turn_rate(o);
       o->x54 = 1.0f + Rng_float(&sda_m6630);
       o->x4c = 0.0f;
       if (o->x58.b)
@@ -316,7 +316,7 @@ void Act64_Levitate_Update(O *o)
     pos.y += my;
     pos.z += mz;
     if (!o->x58.b)
-      Activity_8032FF3C_push_from_others(o, &pos);
+      Act64_Levitate_push_from_others(o, &pos);
     e = o->owner;
     inv = D_80360434[1];
     inv = 1.0f / inv;

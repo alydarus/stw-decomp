@@ -6,7 +6,7 @@
 typedef unsigned long size_t;
 extern "C" {
 extern const char D_80316ce0[];    /* "lighting.cpp" */
-void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 }
 /* header string table; the linker kept only its strings, which open this file's pool at 0x802ecd88 */
 static const char *pixelFormatName[18] = {
@@ -21,7 +21,7 @@ static const char *earlierText[2] = {
     "static point lights",
     "flaming lights",
 };
-inline void *operator new[](size_t size) { return fn_80268b30(size, D_80316ce0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_80316ce0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* owned array: pointer and element count */
 template <class T> struct Array {
     T *data;

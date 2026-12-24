@@ -33,8 +33,8 @@ static const char *earlierText[14] = {
     "placed pickups",
 };
 extern char D_8032d600[];
-extern "C" void *fn_80268b30(size_t, void *, const char *, int, int);
-inline void *operator new[](size_t s) { return fn_80268b30(s, D_8032d600, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+extern "C" void *Memory_Alloc(size_t, void *, const char *, int, int);
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_8032d600, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };

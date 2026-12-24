@@ -23,8 +23,8 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 struct Vector3 { float x, y, z; };
 struct Vector4 {
     float x, y, z, w;

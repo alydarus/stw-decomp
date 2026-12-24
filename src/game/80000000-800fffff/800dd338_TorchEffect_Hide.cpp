@@ -1,5 +1,5 @@
 /* TorchEffect_Hide @ 800dd338  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a machine-tuned match)
- * Twin of idx_8020ecbc with the pool at +0x14: sets the current entry's id (+0xc of a 16-byte entry, index at +6) to -1
+ * Twin of FlashEffect_ReleaseSprite_a with the pool at +0x14: sets the current entry's id (+0xc of a 16-byte entry, index at +6) to -1
  * and calls fn_800dd51c(o) (published as taking only r3).
  * Grey decision: the id is written through an inline returning its address (same lever as 801a1e6c/8020ecbc). Evidence:
  * the DOL folds +0xc into the scaled index and stores with stwx (0x800dd358/0x800dd35c). */

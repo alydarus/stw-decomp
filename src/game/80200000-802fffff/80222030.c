@@ -5,12 +5,12 @@ typedef struct { float x, y, z, w; } V4;
 extern unsigned D_804575a0[];
 #include "match/camera.h"
 extern void *sda_m6a54;
-extern void fn_8021d4f4(void *, const V3 *, int, int, void *, void *);
-extern void SpriteEffectsManager_StartDust_8019735c(void *, const V3 *);
-extern void SpriteEffectsManager_StartImpact_80196db4(void *, const V3 *, float, float);
-extern void SpriteEffectsManager_StartImpact_80196f4c(void *, const V3 *, float, float);
-extern void SpriteEffectsManager_StartImpact_80196ec4(void *, const V3 *, float, float);
-extern void SpriteEffectsManager_StartImpact_80196e3c(void *, const V3 *, float, float);
+extern void WorldSparks_Start(void *, const V3 *, int, int, void *, void *);
+extern void SpriteEffectsManager_StartDustObjectHit(void *, const V3 *);
+extern void SpriteEffectsManager_StartImpactWood(void *, const V3 *, float, float);
+extern void SpriteEffectsManager_StartImpactDestructableKind3(void *, const V3 *, float, float);
+extern void SpriteEffectsManager_StartImpactStone(void *, const V3 *, float, float);
+extern void SpriteEffectsManager_StartImpactShieldDebris(void *, const V3 *, float, float);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline float mag2(const V4 *v) {
     float xx = v->x * v->x;
@@ -26,6 +26,6 @@ void fn_80222030(char *o, const V3 *p) {
         set3(pd, p->x - c->x, p->y - c->y, p->z - c->z);
         if (!(mag2(pd) < 1600.0f)) return;
     }
-    SpriteEffectsManager_StartImpact_80196f4c(sda_m6a54, p, 0.5f, 0.25f);
-    SpriteEffectsManager_StartDust_8019735c(sda_m6a54, p);
+    SpriteEffectsManager_StartImpactDestructableKind3(sda_m6a54, p, 0.5f, 0.25f);
+    SpriteEffectsManager_StartDustObjectHit(sda_m6a54, p);
 }

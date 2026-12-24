@@ -88,7 +88,7 @@ struct Jump : Activity {
     virtual void v0();
 };
 extern "C" {
-void fn_8015e46c(Character *, int, int);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
 void Tactics_PostNote40000(void *, int, int);
 }
 Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
@@ -101,7 +101,7 @@ Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
     f2 = 0;
     f1 = 0;
     a->vel = V4(p.x * 2.0f, 9.5f, p.z * 2.0f); /* ORIGINAL READS UNSET VALUE: w */
-    fn_8015e46c(a, 0x22, -1);
+    SoundSystem_PlayCharacterSound(a, 0x22, -1);
     if (a->skeleton->x448) {
         a->SetAnim(0x10f, 0.0f, 1.0f, 1);
         x10 = 0;

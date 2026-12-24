@@ -61,7 +61,7 @@ u8 PlayerInput_TryJumpAttack(PlayerInput *);
 u8 PlayerInput_TryShieldBash(PlayerInput *);
 u8 PlayerInput_UpdateDefence(PlayerInput *);
 u8 PlayerInput_TryJump(PlayerInput *);
-void fn_80159b1c(int sound, float *position);
+void SoundSystem_PlayStreamAt(int sound, float *position);
 void FxHandle_update(Effect *, float *position);    /* moves it */
 void FxHandle_play(Effect *, float *position);    /* starts it */
 void FxHandle_stop(Effect *);                     /* stops it */
@@ -130,7 +130,7 @@ void PlayerInput_Think(PlayerInput *in) {
         if (in->aura.kind && !in->aura.IsAlive()) FxHandle_play(&in->aura, (&in->player->pos.x));
     } else if (in->aura.kind && in->aura.IsAlive()) {
         FxHandle_stop(&in->aura);
-        fn_80159b1c(SOUND_AURA_END, (&in->player->pos.x));
+        SoundSystem_PlayStreamAt(SOUND_AURA_END, (&in->player->pos.x));
     }
     FxHandle_update(&in->aura, (&in->player->pos.x));
     PlayerInput_UpdateRunWalk(in);

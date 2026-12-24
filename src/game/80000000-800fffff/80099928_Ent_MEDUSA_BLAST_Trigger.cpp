@@ -15,9 +15,9 @@ extern "C" char D_8035b330[];
 extern "C" u8 Entity_is_enabled(O *);
 extern "C" void fn_80066840(O *);
 extern "C" W *EntityManager_get_entity_mapped(void *, unsigned);
-extern "C" int fn_80216f88(void *, int);
-extern "C" float fn_80216cf4(void *, V3 *, float);
-extern "C" float fn_80216f70(float);
+extern "C" int MedusaBeams_Alloc(void *, int);
+extern "C" float MedusaBeamEffect_StartRise(void *, V3 *, float);
+extern "C" float MedusaBeamEffect_GetBlastDelay(float);
 extern "C" void Ent_MEDUSA_BLAST_HitBodies(O *, int, float);
 extern "C" void Ent_MEDUSA_BLAST_Trigger(O *o) {
     if (!Entity_is_enabled(o)) return;
@@ -44,14 +44,14 @@ extern "C" void Ent_MEDUSA_BLAST_Trigger(O *o) {
         v.y = -120.0f;
         v.z = 16.0f;
         s = sda_m69c0;
-        i = fn_80216f88(s->x74, 0);
-        if (i != -1) r = fn_80216cf4(s->x8c + i * 0x900, &v, 3.0f);
+        i = MedusaBeams_Alloc(s->x74, 0);
+        if (i != -1) r = MedusaBeamEffect_StartRise(s->x8c + i * 0x900, &v, 3.0f);
         else r = -1.0f;
         o->x34 = t + r;
     } else {
         o->x34 = D_80360434[0];
     }
-    o->x38 = o->x34 + fn_80216f70(3.5f);
+    o->x38 = o->x34 + MedusaBeamEffect_GetBlastDelay(3.5f);
     o->x30 = 2.0f + D_80360434[0];
     Ent_MEDUSA_BLAST_HitBodies(o, 3, o->x44);
 }

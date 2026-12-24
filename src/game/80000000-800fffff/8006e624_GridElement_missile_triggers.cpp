@@ -37,7 +37,7 @@ struct World {
     char p0[0x88];
     List<Box> triggers;
 };
-extern "C" void Entity_803301E8_check_projectile(Thing *, Mover *, void *);
+extern "C" void TriggerArea_check_projectile(Thing *, Mover *, void *);
 /* tells every box the mover stands in about its owner */
 extern "C" void GridElement_missile_triggers(World *w, Mover *m) {
     f32 x = m->pos.x, y = m->pos.y, z = m->pos.z;
@@ -45,7 +45,7 @@ extern "C" void GridElement_missile_triggers(World *w, Mover *m) {
         Box *box = &w->triggers[i];
         if (box->Contains(x, y, z)) {
             void *who = m->owner->fb0();
-            if (who) Entity_803301E8_check_projectile(box->thing, m, who);
+            if (who) TriggerArea_check_projectile(box->thing, m, who);
         }
     }
 }

@@ -143,7 +143,7 @@ struct OwnEntity {
 extern "C" {
 extern char entities_8035b330[];
 void fn_80046ad0(Character *);
-u8 FUN_800b07f4(Knockdown *);
+u8 Activity_ImpactInAir_KeepAttackersBack(Knockdown *);
 void Activity_ImpactInAir_GetUp(Knockdown *, u8);
 void Tactics_ClearNegativeMullerCount(char *);
 OwnEntity *EntityManager_get_entity_mapped(char *, u32 id);
@@ -178,7 +178,7 @@ void Activity_ImpactInAir_AnimEnded(Knockdown *k) {
     case 0xa0:
     case 0xa7:
         k->sound.Stop();
-        if (FUN_800b07f4(k)) ((Actor *)k->base.owner)->Rewind();
+        if (Activity_ImpactInAir_KeepAttackersBack(k)) ((Actor *)k->base.owner)->Rewind();
         else Activity_ImpactInAir_GetUp(k, 0);
         break;
     case 0xa1:

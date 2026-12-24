@@ -41,12 +41,12 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
 struct L3_8033b640 : TriggerArea { char padz[0xbc]; L3_8033b640() {} virtual ~L3_8033b640(); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Entity_803301E8_set_x3c_x40(void *, int, int);
-extern "C" void fn_8022d690(void *, int *, int);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, int);
+extern "C" void Ent_HURT_init(void *, int *, int);
 struct Record {
     char p0[0x38];
     int x38;
@@ -76,7 +76,7 @@ extern "C" L3_8033b640 *fn_8026ad58(EntityManager *self, Record **argp) {
     loc[3] = s->x50;
     loc[4] = self->x3c + s->x58;
     loc[5] = s->x5c;
-    fn_8022d690(o, loc, self->x3c);
-    Entity_803301E8_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    Ent_HURT_init(o, loc, self->x3c);
+    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
     return o;
 }

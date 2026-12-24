@@ -11,5 +11,5 @@ struct SquadEntity {
 };
 extern char D_8035b330[];    /* the entity manager */
 extern "C" SquadManager *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
-extern "C" void fn_80233e14(SquadManager *, SquadEntity *);
-void SquadEntity::Register() { fn_80233e14(EntityManager_get_entity_mapped(D_8035b330, managerId), this); }
+extern "C" void SquadManager_AddActivity(SquadManager *, SquadEntity *);
+void SquadEntity::Register() { SquadManager_AddActivity(EntityManager_get_entity_mapped(D_8035b330, managerId), this); }

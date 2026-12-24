@@ -43,13 +43,13 @@ struct SpriteEffects;
 extern SpriteEffects *sda_m6a54;
 extern "C" {
 Missile *ProjectileEmitter_LaunchAtBone(MissilePool *, const Vec4 *at, Entity *owner, Character *target, int bone, u8, const u8 *flags, f32 spread);    /* aims at a bone */
-int fn_8020f3f0(void *effects, const void *owner, Missile *);    /* the effect for this owner */
+int CharactersFireballing_Launch(void *effects, const void *owner, Missile *);    /* the effect for this owner */
 int SpriteEffectsManager_StartFireball(SpriteEffects *, Missile *, int kind);    /* a new effect */
 }
 extern "C" void Fireballs_LaunchAtBone(MissileSystem *s, const Vec4 *at, Entity *owner, Character *target, int bone, u8 x, f32 spread) {
     Missile *m = ProjectileEmitter_LaunchAtBone(&s->pool, at, owner, target, bone, x, 0, spread);
     if (m) {
-        if (owner->GetCharacter()) m->effect = fn_8020f3f0(sda_m69c0->effectsF4, owner, m);
+        if (owner->GetCharacter()) m->effect = CharactersFireballing_Launch(sda_m69c0->effectsF4, owner, m);
         else m->effect = SpriteEffectsManager_StartFireball(sda_m6a54, m, 1);
     }
 }

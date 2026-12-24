@@ -16,7 +16,7 @@ struct Player { char p0[0x2e9]; u8 x2e9; };
 struct Character { char p0[0xbc]; Player *player; };
 extern Character *sda_m7708;
 extern "C" void PlayerProgress_AddSecret(Player *);    /* counts x2e9 up */
-extern "C" void fn_80159cc4(int sound);
+extern "C" void SoundSystem_Play2D(int sound);
 struct Ent_OBJECTIVE : Entity {    /* vtable 0x8033FC90, entity type 66 */
     char p14[0x1c];
     u8 state;
@@ -33,7 +33,7 @@ void Ent_OBJECTIVE::Trigger() {
     } else if (state == 0) {
         if (x34 == 1) PlayerProgress_AddSecret(sda_m7708->player);
         if (triggersNeeded && ++triggers != triggersNeeded) return;
-        fn_80159cc4(0x5e);
+        SoundSystem_Play2D(0x5e);
         state = 1;
         Deactivate();
         Entity_trigger_target(this, this);

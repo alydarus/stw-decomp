@@ -1,5 +1,0 @@
-/* fn_80290ee8 @ 80290ee8  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
-/* Element constructor or destructor passed to __construct_new_array in fn_802908c0. */
-#include "match/ctx.h"
-typedef struct { char p0[8]; int x8; } Elem_80290ee8;
-void fn_80290ee8(Elem_80290ee8 *self) { self->x8 = 0; }

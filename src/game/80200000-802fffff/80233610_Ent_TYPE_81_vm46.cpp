@@ -14,12 +14,12 @@ struct Shrine {
 extern "C" {
 u8 fn_80066434(Shrine *);       /* enabled? */
 void fn_80066840(Shrine *);     /* adds it to the list of active ones */
-void fn_802336ac(Shrine *);
+void Ent_SHRINE_SetUsedUp(Shrine *);
 }
 u8 *Shrine::Load(u8 *data) {
     left = *data++;
     left |= (u16)(*data++ << 8);
-    if (left == 0) fn_802336ac(this);
+    if (left == 0) Ent_SHRINE_SetUsedUp(this);
     else if (fn_80066434(this)) fn_80066840(this);
     return data;
 }

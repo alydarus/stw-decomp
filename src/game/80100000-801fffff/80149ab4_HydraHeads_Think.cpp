@@ -25,30 +25,30 @@ extern f32 D_80360434[3];
 extern char D_8035b330[];
 extern char D_802fbc98[];
 extern "C" u8 Entity_parent_allows(O *);
-extern "C" void fn_80149f08(O *);
-extern "C" void fn_8014a0e0(O *);
+extern "C" void HydraHeads_UpdateAttackSlots(O *);
+extern "C" void HydraHeads_UpdateRailcam(O *);
 extern "C" void fn_8014a9ec(O *, int);
-extern "C" void fn_8014a67c(O *);
-extern "C" void fn_8014a7b0(O *, int);
-extern "C" u8 fn_8014a944(O *);
+extern "C" void HydraHeads_SetAllFlailing(O *);
+extern "C" void HydraHeads_SendAllDown(O *, int);
+extern "C" u8 HydraHeads_NoneAttackingOrStraining(O *);
 extern "C" void fn_8014a830(O *);
 extern "C" u8 fn_8014a8a4(O *);
 extern "C" Entity *EntityManager_find_by_name(void *, char *, int);
 extern "C" void EntityManager_trigger(void *, int, O *);
-extern "C" void fn_8014e3a0(void *);
-extern "C" u8 fn_8014db4c(void *);
-extern "C" void fn_8014e918(void *);
-extern "C" u8 fn_8014a034(O *);
-extern "C" u8 fn_8014a238(O *);
-extern "C" u8 fn_8014a218(O *);
-extern "C" void fn_8014a258(O *);
-extern "C" void fn_8014b0d8(O *);
-extern "C" s8 fn_801495e8(O *);
+extern "C" void Ent_ACT_HYDRA_HEAD_raise(void *);
+extern "C" u8 Ent_ACT_HYDRA_HEAD_can_act(void *);
+extern "C" void HydraHeadEntity_start_breath_attack(void *);
+extern "C" u8 HydraHeads_TryMotherHeadAttack(O *);
+extern "C" u8 HydraHeads_IsMotherHeadBelow15(O *);
+extern "C" u8 HydraHeads_IsMotherHeadBelow30(O *);
+extern "C" void HydraHeads_TryHeadAttack(O *);
+extern "C" void HydraHeads_MoveHeads(O *);
+extern "C" s8 HydraHeads_PickAimTarget(O *);
 extern "C" f32 Rng_float(R *);
 void HydraHeads_Think(O *o) {
     if (!Entity_parent_allows(o)) return;
-    fn_80149f08(o);
-    fn_8014a0e0(o);
+    HydraHeads_UpdateAttackSlots(o);
+    HydraHeads_UpdateRailcam(o);
     switch (o->x38) {
     case 1:
         return;
@@ -56,13 +56,13 @@ void HydraHeads_Think(O *o) {
         fn_8014a9ec(o, 0);
         break;
     case 3:
-        fn_8014a67c(o);
+        HydraHeads_SetAllFlailing(o);
         break;
     case 0xd:
-        fn_8014a7b0(o, 0);
+        HydraHeads_SendAllDown(o, 0);
         break;
     case 6:
-        if (fn_8014a944(o)) {
+        if (HydraHeads_NoneAttackingOrStraining(o)) {
             fn_8014a830(o);
             o->x38 = 7;
         }
@@ -70,7 +70,7 @@ void HydraHeads_Think(O *o) {
     case 7:
         fn_8014a830(o);
         if (fn_8014a8a4(o)) {
-            fn_8014a7b0(o, 0);
+            HydraHeads_SendAllDown(o, 0);
             o->x38 = 8;
             o->x30 = 0.0f;
         }
@@ -81,27 +81,27 @@ void HydraHeads_Think(O *o) {
             Entity *p = EntityManager_find_by_name(D_8035b330, D_802fbc98 + 0x327, 1);
             if (p && !((EntityCalls *)p)->busy()) EntityManager_trigger(D_8035b330, p->uid, o);
             o->x38 = 9;
-            fn_8014e3a0(o->x34c);
+            Ent_ACT_HYDRA_HEAD_raise(o->x34c);
         }
         break;
     case 9:
         if (o->x350->activity.data.flags.half.f2) o->x38 = 0xa;
         break;
     case 0xb:
-        if (!fn_8014a944(o)) break;
+        if (!HydraHeads_NoneAttackingOrStraining(o)) break;
         o->x30 = 0.0f;
         o->x38 = 0xc;
     case 0xc:
         fn_8014a830(o);
         o->x30 += D_80360434[1];
         if (fn_8014a8a4(o) || o->x30 > 1.0f) {
-            fn_8014a7b0(o, 0);
+            HydraHeads_SendAllDown(o, 0);
             o->x38 = 0xa;
         }
         break;
     case 0xa:
-        fn_8014a7b0(o, 0);
-        if (fn_8014db4c(o->x34c)) {
+        HydraHeads_SendAllDown(o, 0);
+        if (Ent_ACT_HYDRA_HEAD_can_act(o->x34c)) {
             u8 n = o->x20e;
             u8 ok = 1;
             u8 i;
@@ -110,29 +110,29 @@ void HydraHeads_Think(O *o) {
                 if (q->activity.data.id == 0x94 && q->anim.clip_id != 0xe6) ok = 0;
             }
             if (ok) {
-                fn_8014e918(o->x34c);
+                HydraHeadEntity_start_breath_attack(o->x34c);
                 o->x38 = 0xd;
                 o->x20.b1 = 1;
             }
         }
         break;
     case 0xe:
-        if (!fn_8014a944(o)) break;
+        if (!HydraHeads_NoneAttackingOrStraining(o)) break;
         o->x30 = 0.0f;
         o->x38 = 0xf;
     case 0xf:
         fn_8014a830(o);
         o->x30 += D_80360434[1];
         if (fn_8014a8a4(o) || o->x30 > 1.0f) {
-            fn_8014a7b0(o, 0);
+            HydraHeads_SendAllDown(o, 0);
             o->x38 = 0x10;
         }
         break;
     case 0x10:
-        if (fn_8014a034(o)) o->x38 = 2;
+        if (HydraHeads_TryMotherHeadAttack(o)) o->x38 = 2;
         break;
     case 2:
-        if (o->x2e3 && fn_8014a238(o)) {
+        if (o->x2e3 && HydraHeads_IsMotherHeadBelow15(o)) {
             o->x2c = 0.0f;
             if (!o->x20.b1 && Rng_float(&sda_m6630) < 0.25f) {
                 o->x38 = 0xb;
@@ -141,7 +141,7 @@ void HydraHeads_Think(O *o) {
             o->x38 = 0xe;
             break;
         }
-        if (o->x2e3 && fn_8014a218(o) && o->x28 > 3) {
+        if (o->x2e3 && HydraHeads_IsMotherHeadBelow30(o) && o->x28 > 3) {
             o->x2c = 0.0f;
             o->x38 = 0xb;
             break;
@@ -150,15 +150,15 @@ void HydraHeads_Think(O *o) {
             o->x38 = 0xb;
             break;
         }
-        fn_8014a258(o);
+        HydraHeads_TryHeadAttack(o);
         break;
     case 4:
     case 5:
         break;
     }
-    fn_8014b0d8(o);
+    HydraHeads_MoveHeads(o);
     {
-        s8 i = fn_801495e8(o);
+        s8 i = HydraHeads_PickAimTarget(o);
         Character *p = o->x2ec[i];
         Character *g = sda_m7708;
         g->flags5d0.b0 = 1;

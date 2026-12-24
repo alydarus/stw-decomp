@@ -11,11 +11,11 @@ typedef struct {
 } Shrine;
 
 extern void fn_80066840(Shrine *);
-extern void fn_80233568(Shrine *);
+extern void Ent_SHRINE_UpdateCollision(Shrine *);
 
 void fn_802331e8(Shrine *shrine)
 {
-    fn_80233568(shrine);
+    Ent_SHRINE_UpdateCollision(shrine);
     if (shrine->timer)
         fn_80066840(shrine);
 }

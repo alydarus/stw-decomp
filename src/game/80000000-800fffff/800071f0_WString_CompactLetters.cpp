@@ -8,8 +8,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned long size_t;
 extern "C" char D_80311570[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" int fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" int Memory_Free(void *);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x802df2c0
    (a pointer table of it that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -20,7 +20,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 inline void *operator new(size_t, void *place) { return place; }
-inline void *Alloc(u32 size) { return fn_80268b30(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 size) { return Memory_Alloc(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* growing list, kept in blocks; same classes as in 800076c4 */
 template <class T> struct Pool;
 template <class T> struct Iterator {
@@ -67,7 +67,7 @@ template <class T> struct Stack {
     T *data; u32 cap; u32 size;
     T *AllocArray(u32 n) { u32 w = (n * sizeof(T) + 3) >> 2; return (T *)Alloc(w << 2); }
     Stack(u32 n) { cap = n ? n : 8; size = 0; data = AllocArray(cap); }
-    ~Stack() { while (size) size--; fn_80268d78(data); }
+    ~Stack() { while (size) size--; Memory_Free(data); }
     T *end() { return data + size; }
     void push(const T &v) {
         if (size == cap) {
@@ -76,12 +76,12 @@ template <class T> struct Stack {
             cap *= 2; size = 0;
             data = (T *)Alloc(w << 2);
             for (u32 i = 0; i < n; i++) new (&data[size++]) T(old[i]);
-            fn_80268d78(old);
+            Memory_Free(old);
         }
         new (&data[size++]) T(v);
     }
 };
-extern "C" void fn_8000a268(void *, void *);
+extern "C" void WString_SwapHandles(void *, void *);
 extern Pool<u16 *> D_8034c18c;
 extern u16 *sda_m7864;
 extern u16 *sda_m7868;
@@ -94,14 +94,14 @@ static inline void sift(u16 ***a, u32 root, u32 n) {
     for (k = root; (j = k * 2) <= n; k = j) {
         if (j != n && *a[j + 1] > *a[j]) j++;
         if (*a[k] >= *a[j]) break;
-        fn_8000a268(&a[j], &a[k]);
+        WString_SwapHandles(&a[j], &a[k]);
     }
 }
 
 static inline void sortHeap(u16 ***a, u32 n) {
     for (; n > 1; n--) {
         sift(a, 1, n);
-        fn_8000a268(&a[1], &a[n]);
+        WString_SwapHandles(&a[1], &a[n]);
     }
 }
 

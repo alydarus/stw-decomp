@@ -5,7 +5,7 @@
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 struct Item;
-extern "C" void fn_80245a84(Item *);
+extern "C" void CharacterBreathEffect_QueueSprites(Item *);
 /* made by 0x8024590c */
 struct CharacterBreathPool {
     char p0[4];
@@ -16,5 +16,5 @@ struct CharacterBreathPool {
     void QueueSprites();
 };
 void CharacterBreathPool::QueueSprites() {
-    for (u8 i = 0; i < count; i++) fn_80245a84(items[i]);
+    for (u8 i = 0; i < count; i++) CharacterBreathEffect_QueueSprites(items[i]);
 }

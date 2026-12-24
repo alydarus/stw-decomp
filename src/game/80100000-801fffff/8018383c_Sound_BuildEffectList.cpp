@@ -12,7 +12,7 @@ typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" {
 extern char D_8032e2c8[];    /* name of this file */
-void *fn_80268b30(int, void *, const char *, int, int);
+void *Memory_Alloc(int, void *, const char *, int, int);
 u32 strlen(const char *);         /* string length */
 int SoundNameList_Find(char *, char *);       /* number of a sound by name */
 }
@@ -65,7 +65,7 @@ static const char *earlierText[35] = {
     "Sound ram used: %d of a maximum %d.\n",
     "GC_HW2_Release_Prefix.h",
 };
-inline void *operator new(size_t s) { return fn_80268b30(s, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* script entries, one list per kind */
 struct ListA { u16 sound; char p2[0xc - 2]; ListA *next; };
 struct ListB { u16 sound; int value; u8 flag; char p9[0x10 - 9]; ListB *next; };

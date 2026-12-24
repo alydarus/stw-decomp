@@ -151,7 +151,7 @@ extern char *sda_m69c0;
 unsigned char fn_80066434(Ent_INANIMATE_OBJECT *);
 unsigned int Character_GetAttackDamage(Character *, short *, short *, void *);
 void Character_RumbleShort(Character *);
-void fn_80221ed0(char *, void *);
+void EffectsManager_StartInanimateObjectHit(char *, void *);
 }
 static inline int ok(Ent_INANIMATE_OBJECT *o, Character *t) {
     return (o->x20 == 0 && t->char_type == 0) || (o->x20 == 2 && t->char_type != 0) || o->x20 == 1;
@@ -189,7 +189,7 @@ unsigned char Ent_INANIMATE_OBJECT::TakeHit(B *b, unsigned char c, unsigned char
     if (k) v80(k, 0);
     if (k) {
         if (t && t->char_type == 0) Character_RumbleShort(t);
-        fn_80221ed0(sda_m69c0, e);
+        EffectsManager_StartInanimateObjectHit(sda_m69c0, e);
     }
     return 1;
 out:

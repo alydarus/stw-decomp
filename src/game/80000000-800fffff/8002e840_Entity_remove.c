@@ -52,7 +52,7 @@ static const char *const pre_802df928[] = {
 ".remove"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_remove(void *entity, int arg) {
-    fn_80066a28(entity, ".remove", arg);
+    Entity_LogEvent(entity, ".remove", arg);
 }

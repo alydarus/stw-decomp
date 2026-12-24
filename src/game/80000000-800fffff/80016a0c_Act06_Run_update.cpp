@@ -16,7 +16,7 @@ struct Act06_Run : Activity {
     virtual void AnimEnded();
 };
 extern "C" void Character_TurnStepSmooth(Character *, u8, f32);
-extern "C" void fn_8015a31c(Character *, int);
+extern "C" void SoundSystem_PlayFootstep(Character *, int);
 void Act06_Run::Update() {
     Character_TurnStepSmooth(owner, 0, 0.0f);
     if (owner->char_type == 0) {
@@ -29,6 +29,6 @@ void Act06_Run::Update() {
             now = 1;
             late = 1;
         }
-        if (now) fn_8015a31c(owner, 0);
+        if (now) SoundSystem_PlayFootstep(owner, 0);
     }
 }

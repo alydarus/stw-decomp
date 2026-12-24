@@ -71,7 +71,7 @@ struct O {
     char p0[0x10]; V4 pos; C *camera; char p24[4];
     Arm arm, pos_arm;    /* match/camera_orbit.h */
 };
-extern "C" u8 fn_80162fb4(W *, const V4 *, const V4 *, const V4 *, V4 *);
+extern "C" u8 CameraProbe_HitPlane(W *, const V4 *, const V4 *, const V4 *, V4 *);
 static inline f32 Clamp(f32 v, f32 lo, f32 hi) {
     if (v < lo) return lo;
     if (v > hi) return hi;
@@ -93,7 +93,7 @@ extern "C" f32 LeashEye_limit_turn_by_collision(const O *o, const V4 *p, const V
         b.dir.RotY(angle);
         V4 pc, hit2;
         b.At(*p, pc);   /* ORIGINAL READS UNSET VALUE: pc.w, copied from the V4(x,y,z) result (0x801f45dc stfs f29,0x90(r1); f29 never written) */
-        if (fn_80162fb4(o->camera->x60, p, &pc, &plane, &hit2)) {
+        if (CameraProbe_HitPlane(o->camera->x60, p, &pc, &plane, &hit2)) {
             f32 khit2 = dist / (o->pos - hit2).Mag();
             angle *= Clamp(khit2, 0.001f, 20.0f);
         }

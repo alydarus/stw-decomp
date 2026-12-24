@@ -10,7 +10,7 @@ extern S *sda_m74e0;
 extern void Frontend_SetFakeInt(S *, int, int);
 extern void Frontend_SetFakeBool(S *, int, int);
 extern void Frontend_SetTextLine(S *, u8, char *);
-extern void fn_800f4fa8(L *, E *);
+extern void SaveSlotInfo_Copy(L *, E *);
 extern int sprintf(char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -46,7 +46,7 @@ static inline void _lz0(u8 i) {
         E *e = &D_803c7588.e[i];
         char buf[0x20];
         L l;
-        fn_800f4fa8(&l, e);
+        SaveSlotInfo_Copy(&l, e);
         if (e->x10 && !e->x11) {
             Frontend_SetFakeInt(sda_m74e0, i + 5, 0);
             Frontend_SetFakeInt(sda_m74e0, i + 0xa, e->x18);

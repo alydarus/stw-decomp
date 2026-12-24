@@ -7,12 +7,12 @@
 typedef unsigned char u8;
 struct TargetModule { virtual void d(int); char p4[0x10]; void (*fp)(TargetModule *); };
 extern "C" int sda_m6c50;
-extern "C" void fn_80164538(void *, CombatManager *);
+extern "C" void CombatManagers_Remove(void *, CombatManager *);
 extern "C" void CombatManager_StopModules(CombatManager *);
 extern "C" void CombatManager_DeleteModules(CombatManager *);
 extern "C" CombatManager *CombatManager_dtor(CombatManager *o, int unused) {
     if (o) {
-        if (o->active) fn_80164538(&sda_m6c50, o);
+        if (o->active) CombatManagers_Remove(&sda_m6c50, o);
         if (!o->flags128.b1) {
             o->flags128.b1 = 1;
             CombatManager_StopModules(o);

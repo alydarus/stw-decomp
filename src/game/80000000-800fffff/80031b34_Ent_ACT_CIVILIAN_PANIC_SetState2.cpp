@@ -24,7 +24,7 @@ struct H {
         return false;
     }
 };
-extern "C" void *fn_8015e8dc(Character *, int);
+extern "C" void *SoundTables_PickCharacterSound(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 struct O { char p[0x20]; Character *owner; char q[0x6c - 0x24]; int state, prev_state; char r[0x78 - 0x74]; H h; };
@@ -33,7 +33,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState2(O *o) {
     o->state = 2;
     { Character *t = o->owner; t->walk_activity = 0xd3; t->walk_state = 0; }
     if (!o->h.valid()) {
-        void *r = fn_8015e8dc(o->owner, 0x34);
+        void *r = SoundTables_PickCharacterSound(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
             FxHandle_play(&o->h, &o->owner->pos);

@@ -7,7 +7,7 @@ extern char D_80325220[];
 extern char D_80331db0[];
 extern float sda_m7ce0;
 extern void Ramp_ctor(void *);
-extern void fn_8025712c(void *);
+extern void Probe_ctor(void *);
 extern void Ramp_set_angle(void *, float);
 extern void Ramp_set_by_x(void *, float, float, float);
 CameraOrbit *__ct__8LeashEyeFv(CameraOrbit *o) {
@@ -45,7 +45,7 @@ CameraOrbit *__ct__8LeashEyeFv(CameraOrbit *o) {
     o->x98 = 0;
     o->x99 = 0;
     Ramp_ctor(&o->pivot_x);
-    fn_8025712c(o->xec);
+    Probe_ctor(o->xec);
     o->wide = 0;
     o->x8c = o;
     Ramp_set_angle(&o->pivot_x, 0.7853982f);

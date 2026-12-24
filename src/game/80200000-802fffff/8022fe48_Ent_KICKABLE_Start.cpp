@@ -95,17 +95,17 @@ struct Ent_KICKABLE : UpdateListEntity {
     void Start();       /* +0x10 */
 };
 extern "C" {
-void fn_80230294(Ent_KICKABLE *);
-void fn_80230354(Ent_KICKABLE *);
-void fn_80230484(Ent_KICKABLE *, int state);
+void Ent_KICKABLE_StartFire(Ent_KICKABLE *);
+void Ent_KICKABLE_UpdatePosition(Ent_KICKABLE *);
+void Ent_KICKABLE_SetState(Ent_KICKABLE *, int state);
 }
 void Ent_KICKABLE::Start() {
-    fn_80230484(this, 0);
+    Ent_KICKABLE_SetState(this, 0);
     effect = -1;
     RigidBody_Reset(&D_8038d280.body[body]);
-    fn_80230354(this);
+    Ent_KICKABLE_UpdatePosition(this);
     effect = -1;
-    if (fn_80066434(this)) fn_80230294(this);
+    if (fn_80066434(this)) Ent_KICKABLE_StartFire(this);
     order->Reset();
     order->owner = 0;
 }

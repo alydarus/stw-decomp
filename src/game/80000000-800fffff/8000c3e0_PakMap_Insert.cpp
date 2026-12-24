@@ -44,8 +44,8 @@ static inline u32 khash(const K &key) {
 extern "C" E *PakMap_At(O *, u32);
 extern "C" void *gc_core_strings_new(u32);
 extern "C" void *gc_core_strings_placement_new(u32, void *);
-extern "C" void fn_8000d758(void *, const K *);
-extern "C" const char *fn_8000d750(const K *);
+extern "C" void PakKey_Assign(void *, const K *);
+extern "C" const char *PakKey_GetText(const K *);
 extern "C" void OwnedBuffer_dtor(H *);
 extern "C" int insert__6PakMapFRC3KeyRC5Where(O *o, const K &key, const V &v);
 static inline int put(O *o, u32 i, const K &key, const V &v) {
@@ -65,10 +65,10 @@ static inline void grow(O *o, u32 n) {
     o->tab = (E *)gc_core_strings_new((o->n * sizeof(E) + 3) & ~3);
     for (i = 0; i < o->n; i++) {
         void *q = gc_core_strings_placement_new(4, PakMap_At(o, i));
-        if (q) fn_8000d758(q, &o->empty);
+        if (q) PakKey_Assign(q, &o->empty);
     }
     for (; p != end; p++) {
-        if (fn_8000d750(&p->k) != fn_8000d750(&o->empty) && fn_8000d750(&p->k) != fn_8000d750(&o->del))
+        if (PakKey_GetText(&p->k) != PakKey_GetText(&o->empty) && PakKey_GetText(&p->k) != PakKey_GetText(&o->del))
             insert__6PakMapFRC3KeyRC5Where(o, p->k, p->v);
     }
     OwnedBuffer_dtor(&hh);

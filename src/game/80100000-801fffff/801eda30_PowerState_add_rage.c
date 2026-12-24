@@ -8,11 +8,11 @@ typedef struct PowerState {
     s16 power;
 } PowerState;
 
-void fn_80159cc4(s32);
+void SoundSystem_Play2D(s32);
 
 s32 PowerState_add_rage(PowerState *power, s32 amount) {
     if (power->power < power->max_power) {
-        fn_80159cc4(74);
+        SoundSystem_Play2D(74);
     }
     power->power += amount;
     if (power->power > power->max_power) {

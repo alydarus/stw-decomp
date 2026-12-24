@@ -73,8 +73,8 @@ extern "C" LadonManager *sda_m6800;
 extern "C" char D_803af484[];
 extern "C" int Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void Activities_StopLadonMove(char *);
-extern "C" void Activities_StartActivity_80331868(char *);
-extern "C" void fn_8020468c(char *, int, V4 *);
+extern "C" void Activities_StartLadonFlapImpact(char *);
+extern "C" void SoundEvents_PlayAt(char *, int, V4 *);
 extern "C" void ActRideLadon_stop_action(ActRideLadon *);
 extern "C" void ActLadon_OnDamage(ActLadon *o, W *p) {
     o->f68.b3 = sda_m7708->activity.data.id != 0xbb;
@@ -88,12 +88,12 @@ extern "C" void ActLadon_OnDamage(ActLadon *o, W *p) {
         V4 v;
         g->f34.b0 = 1;
         v = g->rideLadon->owner->pos;
-        fn_8020468c(D_803af484, 0x80, &v);
+        SoundEvents_PlayAt(D_803af484, 0x80, &v);
         g->messageArg = 0;
         g->messageType = 0;
         g->f34.b2 = 1;
         if (g->ladon) g->ladon->f68.b2 = 1;
         if (g->rideLadon) ActRideLadon_stop_action(g->rideLadon);
-        Activities_StartActivity_80331868((char *)&o->owner->activity);
+        Activities_StartLadonFlapImpact((char *)&o->owner->activity);
     }
 }

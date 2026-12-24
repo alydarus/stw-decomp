@@ -75,8 +75,8 @@ void fn_800dc7fc(void *);
 void fn_8006c844(void *, u32, char *);
 Disc *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
-char *fn_80268b30(u32, char *, char *, int, int);
-void fn_80268d78(char *);
+char *Memory_Alloc(u32, char *, char *, int, int);
+void Memory_Free(char *);
 int HullSet_Read(Cell *, char **);
 }
 extern char D_803115f0[];
@@ -144,7 +144,7 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
         Close__10PackedFileFv(&file);
         return;
     }
-    buf = fn_80268b30(sz, D_803174d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    buf = Memory_Alloc(sz, D_803174d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     p = buf;
     file.Read(buf, sz);
     max = -1;
@@ -181,6 +181,6 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     }
     Environment_link_hulls(o);
     fn_800dc7fc(&sda_m70d8);
-    fn_80268d78(buf);
+    Memory_Free(buf);
     Close__10PackedFileFv(&file);
 }

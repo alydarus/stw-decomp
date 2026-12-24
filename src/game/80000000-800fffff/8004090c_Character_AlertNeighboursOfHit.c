@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 extern u32 D_8038ca98[];
-extern void Order_803311FC_react(void *, Character *, int);
+extern void Order_Reaction_react(void *, Character *, int);
 inline static u32 tb(int k)
 {
   return D_8038ca98[(u8) k];
@@ -53,7 +53,7 @@ void Character_AlertNeighboursOfHit(Character *a, Character *b, int mode)
       if (idle(e)) continue;
       if (busy(e)) continue;
       if (e->flags236.b7) continue;
-      Order_803311FC_react(((void *)e->reaction_table), b, 4);
+      Order_Reaction_react(((void *)e->reaction_table), b, 4);
     }
   }
 }

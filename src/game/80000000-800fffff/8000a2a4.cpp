@@ -6,8 +6,8 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" void *__construct_new_array(void *, void (*)(), void *, int, int);
 extern "C" void __ct__8WideCharFv();
 extern "C" char D_80311570[];
@@ -20,8 +20,8 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static inline u32 al4w(u32 s) { u32 w = (s + 3) >> 2; return w * 4; }
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void *operator new(unsigned long s) { return fn_80268b30(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new(unsigned long s) { return Memory_Alloc(s, D_80311570, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct H { u16 v; H(u16 x) : v(x) {} };
 template <class E> struct Pool {
     E *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
@@ -52,7 +52,7 @@ void GrowBuffer(u32 n) {
     sda_m786c = (u16 *)Alloc(n * sizeof(u16));
     CopyBytes(sda_m786c, old, sda_m7fe8 * sizeof(u16));
     sda_m7fe8 = n;
-    fn_80268d78(old);
+    Memory_Free(old);
 }
 /* 0x8000810c: appends n in decimal */
 void AppendDecimal(WStr *out, u32 n) {

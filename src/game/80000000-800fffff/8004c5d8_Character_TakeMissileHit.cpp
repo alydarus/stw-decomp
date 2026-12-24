@@ -69,13 +69,13 @@ int Character_ApplyDamage(Obj *, int, Obj *, int);
 void Character_TakeSimpleDamage(Obj *, int, Obj *);
 void CountHit__7TacticsFP9Character(Cfg **, Obj *);
 void fn_80022860(Bits *, Obj *);
-void fn_8015e46c(Obj *, int, int);
+void SoundSystem_PlayCharacterSound(Obj *, int, int);
 void Speech_react_to_hit(Obj *);
 void Speech_say_line5_if_near(Obj *);
 void Speech_say_line6_if_near(Obj *);
-void fn_8004a1ac(Obj *, bool);
+void Character_AwardRescueXp(Obj *, bool);
 char *Ent_CHARACTER_NAME_OVERRIDE_find(Obj *);
-void fn_8016226c(char *, char *, int, u16);
+void CharacterNames_MakeName(char *, char *, int, u16);
 int fn_80049518(Obj *);
 void HealthBars_QueueHit(char *, void *, char *, int, int, int, int);
 void Character_SpawnBloodSpurt(Obj *, void *, bool, int);
@@ -319,27 +319,27 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
     if (p7 && att) Character_AlertNeighboursOfHit(o, att, 3);
     if (!o->b23a.b1) {
         if (!dead) {
-            fn_8015e46c(o, 0xf, -1);
+            SoundSystem_PlayCharacterSound(o, 0xf, -1);
             if (att) {
                 Credit(o, att);
             }
         } else {
-            fn_8015e46c(o, 0x2b, -1);
+            SoundSystem_PlayCharacterSound(o, 0x2b, -1);
             if (att) {
                 Speech_say_line6_if_near(att);
-                if (att->anim_id == 0x66) fn_8015e46c(o, 0x2f, -1);
-                else fn_8015e46c(o, 0x11, -1);
+                if (att->anim_id == 0x66) SoundSystem_PlayCharacterSound(o, 0x2f, -1);
+                else SoundSystem_PlayCharacterSound(o, 0x11, -1);
             } else {
-                fn_8015e46c(o, 0x11, -1);
+                SoundSystem_PlayCharacterSound(o, 0x11, -1);
             }
         }
     }
     if (att && IsPlayer(att)) {
         char *s;
-        fn_8004a1ac(o, dead);
+        Character_AwardRescueXp(o, dead);
         s = Ent_CHARACTER_NAME_OVERRIDE_find(o);
         if (s == 0) {
-            fn_8016226c(D_803c1e58, buf, o->char_type, o->x6);
+            CharacterNames_MakeName(D_803c1e58, buf, o->char_type, o->x6);
             s = buf;
         }
         HealthBars_QueueHit(sda13_m7504 + 0xcd4, o->spawner, s, fn_80049518(o), o->stats->max_health, sv, r);

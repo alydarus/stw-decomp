@@ -1,11 +1,11 @@
 /* SpriteEffectsManager_ctor @ 80192904  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern char fn_80197efc[];
+extern char SpriteEffect_ctor[];
 void __construct_array(char *, void *, void *, M2C_UNK, M2C_UNK);
 
 char *SpriteEffectsManager_ctor(char *arg0) {
     M2C_FIELD(arg0, s32 *, 4) = 0;
-    __construct_array(arg0 + 0x7DC, (fn_80197efc), 0, 0xC, 0x1F4);
+    __construct_array(arg0 + 0x7DC, (SpriteEffect_ctor), 0, 0xC, 0x1F4);
     M2C_FIELD(arg0, s32 *, 0x1F4C) = 0;
     M2C_FIELD(arg0, s32 *, 0x1F50) = 0;
     M2C_FIELD(arg0, s32 *, 0x1F54) = 0;

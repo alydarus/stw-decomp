@@ -41,9 +41,9 @@ extern Clock D_80360434;
 extern char *sda_m69c0;
 extern Random sda_m6630;
 u8 Rage_is_active(void *);
-int fn_80275374(char *, int, float, Character *, Flags8 *);    /* starts a sound */
+int CharacterFires_Start(char *, int, float, Character *, Flags8 *);    /* starts a sound */
 int Rng_int(Random *, int top);
-void *fn_8015e8dc(Character *, int);
+void *SoundTables_PickCharacterSound(Character *, int);
 void fn_801806ac(Link *, void *);
 void FxHandle_play(Link *, const void *);
 void Highlight_StartDarken(void *);
@@ -63,7 +63,7 @@ struct Burn {
     char p28[8];
     int Sound() { return sound; }
     void PickTone() { x1a = Rng_int(&sda_m6630, 8); }
-    void Light(Character *c) { fn_801806ac(&flame, fn_8015e8dc(c, 0x1d)); }
+    void Light(Character *c) { fn_801806ac(&flame, SoundTables_PickCharacterSound(c, 0x1d)); }
     void Place(const void *at) {
         if (flame.x4) FxHandle_play(&flame, at);
     }
@@ -137,7 +137,7 @@ void Burns::Light(Character *who, short time, float length, void *by) {
         none.b[5] = 0;
         none.b[6] = 0;
         none.b[7] = 0;
-        burn[count].SetSound(fn_80275374(sda_m69c0 + 0x134, 0, -1.0f, who, &none));
+        burn[count].SetSound(CharacterFires_Start(sda_m69c0 + 0x134, 0, -1.0f, who, &none));
     }
     if (burn[count].Sound() == -1) silent++;
     burn[count].SetWho(who);

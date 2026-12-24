@@ -3,7 +3,7 @@
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x803e03a8: colours first, matrix at +0xc).
  * This file adds a table of twelve {int, int} pairs at +0x4c (0x803e03f4), built at start-up from two-int
- * constructor temporaries (the DOL stores the 24 words one by one); FUN_8021df04 walks it in steps of 8 and passes the
+ * constructor temporaries (the DOL stores the 24 words one by one); StandardGib_Start walks it in steps of 8 and passes the
  * second word of each pair to 0x80062af0. The table has external linkage for its separately compiled reader at 8021df04. */
 #include "match/ctx.h"
 struct H16 {

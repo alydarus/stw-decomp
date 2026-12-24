@@ -8,8 +8,8 @@ typedef struct { char p[0x2a]; u16 x2a[10]; u8 x3e[10]; float x48[10]; float x70
 typedef struct { char p[0x2c]; Character *x2c; void *x30; char p34[0x64 - 0x34]; Bits8 f64; char p65[0x78 - 0x65]; u8 x78; Bits8 f79; u8 x7a; u8 x7b; char p7c[4]; float x80; float x84; float x88; s8 x8c; } O;
 extern char sda_m6630;
 extern float Rng_float(char *);
-extern void fn_80142738(O *, int);
-extern float fn_80144f04(void *, u8, T *);
+extern void MeleeModule_set_state(O *, int);
+extern float TargetModule_score_attack(void *, u8, T *);
 static inline u8 chk(u16 h) {
     u8 r;
     r = 0;
@@ -24,7 +24,7 @@ u8 fn_80145e98(O *o, T *t) {
     u8 neg;
     if (o->x78 == 1) {
         if (o->x2c->health.dist_sq < 25.0f && Rng_float(&sda_m6630) < 0.20000000298023224f) {
-            fn_80142738(o, 0x12);
+            MeleeModule_set_state(o, 0x12);
         }
         return 2;
     }
@@ -40,7 +40,7 @@ u8 fn_80145e98(O *o, T *t) {
         if (!o->f64.b5) goto fail;
         if (c != 9) goto fail;
     }
-    v = fn_80144f04(o->x30, c, t);
+    v = TargetModule_score_attack(o->x30, c, t);
     neg = v < 0.0f;
     if (neg) v = -v;
     if (!(v < o->x80) && o->x78 != 1) goto fail;

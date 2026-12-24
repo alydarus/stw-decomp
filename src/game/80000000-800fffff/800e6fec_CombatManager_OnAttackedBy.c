@@ -11,7 +11,7 @@ typedef float f32;
 typedef struct TargetModule { char p0[0x2c]; Character *x2c; } TargetModule;
 extern char D_802f9958[];
 extern u32 D_8038ca98[];
-u8 fn_8012b22c(TargetModule *, Character *, int, int, float);
+u8 TargetModule_can_attack(TargetModule *, Character *, int, int, float);
 #define DECL(S) struct Ring *r_; struct Slot *S; s8 i_; s8 st_; s32 k_;
 void CombatManager_OnAttackedBy(CombatManager *o, Character *p) {
     char *m = (char *)o;
@@ -27,7 +27,7 @@ void CombatManager_OnAttackedBy(CombatManager *o, Character *p) {
     }
     if (!((1 << p->alliance_group) & D_8038ca98[(unsigned char)o->owner->alliance_group])) {
         o->x130++;
-    } else if (p == o->navigator->x2c || fn_8012b22c(o->navigator, p, 0, 1, -1.0f)) {
+    } else if (p == o->navigator->x2c || TargetModule_can_attack(o->navigator, p, 0, 1, -1.0f)) {
         DECL(s2)
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 4, D_802f9958 + 0x586, s2)

@@ -24,12 +24,12 @@ struct Leash {
         moved = 1;
     }
 };
-extern "C" void fn_80168fc4(int *, Character *, Vec4 *, Vec4 *);
+extern "C" void LeashTurn_Update(int *, Character *, Vec4 *, Vec4 *);
 extern "C" u8 Attack__13Elem_801f38d4FP1PPv(Leash *, Character *, Vec4 *);
 extern "C" void fn_801f1b64(Leash *l, Character *c, Vec4 *to) {
     if (l->v38() && Attack__13Elem_801f38d4FP1PPv(l, c, to)) l->MoveEnd(*to);
     if (l->limit) {
-        fn_80168fc4(&l->limit, c, &l->end, to);
+        LeashTurn_Update(&l->limit, c, &l->end, to);
         l->MoveEnd(*to);
     }
 }

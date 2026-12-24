@@ -23,9 +23,9 @@ extern float sda2_m4acc;
 extern float sda2_m4b1c;
 extern void InfernusMeleeModule_read_notes(InfernusMeleeModule *);
 extern void InfernusMeleeModule_set_state(InfernusMeleeModule *, int);
-extern void fn_800a1d80(Health *, int);
+extern void Tactics_OrderLeaderToFlank(Health *, int);
 extern u8 is_fire_lane_clear(Character *, float, float, Character *, float *);
-extern void fn_80127174(void *);
+extern void TargetModule_request_no_target(void *);
 extern void Path_MoveTo(void *, void *, void *);
 extern float Rng_float(int *);
 /* the character's path (Path of 80136654) at +0x450; its byte +0xab says that the character has arrived */
@@ -40,7 +40,7 @@ void InfernusMeleeModule_update(InfernusMeleeModule *m) {
     if (MsgRing_Pump(m->base.manager, 6)) InfernusMeleeModule_read_notes(m);
     if (m->base.target != 0 && m->state != 0) {
         int k = m->base.host->health.group;
-        if (k < 8) fn_800a1d80(&m->base.target->health, k);
+        if (k < 8) Tactics_OrderLeaderToFlank(&m->base.target->health, k);
     }
     switch (m->state) {
     case 1:
@@ -77,7 +77,7 @@ void InfernusMeleeModule_update(InfernusMeleeModule *m) {
                     c = s->target;
                     if (c && c->flags23a.b3) {
                         s->flags66.b2 = 1;
-                        fn_80127174(s->navigator);
+                        TargetModule_request_no_target(s->navigator);
                     } else if (c && c->flags234.b0 && !IsOnLadder(c) && !c->flags5d1.b2) {
                         s->flags66.b3 = 1;
                     } else if (c) {

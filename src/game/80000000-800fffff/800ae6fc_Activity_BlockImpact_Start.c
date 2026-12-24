@@ -10,7 +10,7 @@ typedef struct S { Bits8 f0; char p1[3]; Character *owner; char p8[0x10 - 8]; Ch
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void Character_RumbleShort(Character *);
-extern void fn_8015a14c(int, float *, int);
+extern void SoundSystem_PlayAt(int, float *, int);
 extern double atan2(double, double);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(Character *e, int id, float start, float spd, u8 loop) {
@@ -44,7 +44,7 @@ void Start__20Activity_BlockImpactFPC2V4P9Characteriii(S *s, V3 *pos, Character 
         id = 0x9b;
         switch (e->char_type) {
         case 0: case 7:
-            if (e->anim.skeleton->battle_table != 0x50) fn_8015a14c(0x44, &e->pos.x, 0);
+            if (e->anim.skeleton->battle_table != 0x50) SoundSystem_PlayAt(0x44, &e->pos.x, 0);
         }
     }
     s->target = t;

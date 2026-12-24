@@ -2,8 +2,8 @@
 //CPP
 /* TextureFile::Release: frees the buffer at +4 and drops the counted reference at +8 (the count it points at goes down
    by one before the holder is freed). Called from the destructors 80097df8 and 8009868c. */
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct Ref {
     int *count;
     ~Ref() { if (count) --*count; }
@@ -16,7 +16,7 @@ struct TextureFile {
 };
 void TextureFile::Release() {
     if (buf) {
-        fn_80268d78(buf);
+        Memory_Free(buf);
         buf = 0;
     }
     if (ref) {

@@ -19,7 +19,7 @@ struct Order_803123c4 {
 extern "C" {
 extern char D_803af484[];       /* the sounds of the characters */
 void fn_80021a80(ActivityData *, Target *);
-void *fn_802049ac(void *, int);
+void *SoundEvents_PickSound(void *, int);
 void fn_801806ac(FxHandle *, void *);
 void FxHandle_play(FxHandle *, const V4 *);
 }
@@ -27,7 +27,7 @@ extern "C" void Order_PrayAtShrine_OnEnter(Order_803123c4 *o) {
     fn_80021a80(&o->owner->activity.data, o->target);
     static f32 scale = 2.0f;
     o->x58 = 0.15f * scale;
-    void *effect = fn_802049ac(D_803af484, 95);
+    void *effect = SoundEvents_PickSound(D_803af484, 95);
     if (effect) {
         fn_801806ac(&o->fx, effect);
         FxHandle_play(&o->fx, &o->owner->pos);

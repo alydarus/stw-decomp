@@ -16,6 +16,6 @@ struct Character {
     char p24[0x58 - 0x24];
     TriggerPosition prev;
 };
-extern "C" int Entity_803301E8_enabled_this_frame(TriggerArea *);
+extern "C" int TriggerArea_enabled_this_frame(TriggerArea *);
 
 #endif

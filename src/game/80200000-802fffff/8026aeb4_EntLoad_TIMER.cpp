@@ -38,10 +38,10 @@ static const char *const pre_8030daf8[] = {
 };
 struct Ent_TIMER { char pad0[48]; Ent_TIMER(); };
 struct V { float a, b; int c; };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_80176544(Ent_TIMER *, V *);
+extern "C" void Ent_TIMER_init(Ent_TIMER *, V *);
 struct Record {
     char p0[0x3c];
     float x3c;
@@ -55,6 +55,6 @@ extern "C" Ent_TIMER *fn_8026aeb4(char *self, Record **argp) {
     v.a = s->x3c;
     v.b = s->x40;
     v.c = s->x44;
-    fn_80176544(o, &v);
+    Ent_TIMER_init(o, &v);
     return o;
 }

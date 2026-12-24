@@ -5,7 +5,7 @@ extern unsigned char sda13_m6cbd;
 extern const float sda2_m5720;
 extern const float sda2_m5738;
 void memset(void *, int, int);
-void *fn_801596c4(int, int);
+void *SoundTables_Pick(int, int);
 typedef struct {
     unsigned char on : 1;
     unsigned char pad[0x13];
@@ -72,7 +72,7 @@ void SoundGrid_Reset(Mgr *m)
     for (i = 0x80; i < 0x9a; i++) {
         { int k = i - 0x80; m->x70[k] = sda2_m5738; }
         if (sda13_m6cbc == 0) {
-            e = fn_801596c4(i, 0);
+            e = SoundTables_Pick(i, 0);
             if (e) m->x70[i - 0x80] = *(float *)(e + 0x20);
             else m->x70[i - 0x80] = sda2_m5738;
         }

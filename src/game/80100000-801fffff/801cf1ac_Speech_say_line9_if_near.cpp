@@ -31,9 +31,9 @@ extern u32 sda_m68a8;
 extern Obj_801cf1ac *sda_m7708;
 extern f32 sda_m8000;
 extern u32 D_8038ca98[];
-u8 fn_8015b128(int);
-u8 fn_8015b440(int);
-void fn_8015e46c(Obj_801cf1ac *o, int sound, int type);
+u8 SoundStreams_IsPlaying(int);
+u8 SoundStreams_IsStarting(int);
+void SoundSystem_PlayCharacterSound(Obj_801cf1ac *o, int sound, int type);
 }
 
 static inline u32 pair_bit(u8 row, u8 col)
@@ -50,8 +50,8 @@ extern "C" void Speech_say_line9_if_near(Obj_801cf1ac *o)
     V3 d = o->pos - other->pos;
     if (d.mag2() <= 144.0f && !o->x233_40 && !pair_bit(o->alliance_group, other->alliance_group)) {
         sda_m68a8 = sda_m8000;
-        if (!fn_8015b128(3) && !fn_8015b440(3)) {
-            fn_8015e46c(o, 9, -1);
+        if (!SoundStreams_IsPlaying(3) && !SoundStreams_IsStarting(3)) {
+            SoundSystem_PlayCharacterSound(o, 9, -1);
         }
     }
 }

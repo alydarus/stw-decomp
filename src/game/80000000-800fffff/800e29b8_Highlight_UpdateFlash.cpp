@@ -19,7 +19,7 @@ extern "C" {
 extern Clock D_80360434;
 extern Light D_8035a138;
 extern void *sda_m7e64;
-void fn_8020c4f8(void *, V4 *);
+void AmbientSlots_SetColour(void *, V4 *);
 void Highlight_UpdateFlash(Fade *o);
 }
 static inline void set4(V4 *p, f32 x, f32 y, f32 z, f32 w) { p->x = x; p->y = y; p->z = z; p->w = w; }
@@ -47,5 +47,5 @@ void Highlight_UpdateFlash(Fade *o) {
     c = D_8035a138.ambient;
     set4(&d, o->colour.x - c.x, o->colour.y - c.y, o->colour.z - c.z, o->colour.w - c.w);
     set4(&c, c.x + d.x * t, c.y + d.y * t, c.z + d.z * t, c.w + d.w * t);
-    fn_8020c4f8(sda_m7e64, &c);
+    AmbientSlots_SetColour(sda_m7e64, &c);
 }

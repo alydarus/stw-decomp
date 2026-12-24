@@ -78,11 +78,11 @@ extern float D_80360434[];
 extern char D_80447ecc[];
 extern char D_803d843c[];
 extern void fn_8007d1bc(char *);
-extern void fn_801aefe0(void);
+extern void FileStream_OnLevelUnload(void);
 extern void AnimStream_reset(void);
 extern void DebugPause_Reset(int *);
-extern void fn_800e86e8(char *);
-extern void fn_800daec8(char *);
+extern void QaText_Reset(char *);
+extern void GameState_Unload(char *);
 extern void Projectiles_Reset(char *);
 extern void Reset__6PlasmaFv(Channel *);
 extern void Stop__9ParticlesFv(char *);
@@ -91,37 +91,37 @@ extern void Burns_Reset(char *);
 extern void SceneLighting_Reset(char *);
 extern void RigidBodies_Free(char *);
 extern void EffectSet_stop(char *);
-extern void fn_80162cbc(char *);
+extern void CharacterNames_Free(char *);
 extern void fn_8003d8f0(int *);
-extern void fn_80268a48(void);
-extern void fn_8024eb68(void);
+extern void Aram_ResetAnims(void);
+extern void Bling_FreeTextures(void);
 extern void Environment_reset_cells(void *);
 extern void WeaponTrails_Free(char *);
-extern void fn_80161de8(char *);
+extern void KindCharacterList_Clear(char *);
 extern void Environment_free_waypoint_indices(void *);
 extern void Waypoints_Free(void);
-extern void fn_80146f80(char *);
+extern void CameraState_Reset(char *);
 extern void Display_Free(void *);
 extern Environment *Environment_dtor(Environment *, s16);
-extern void fn_80125050(char *);
+extern void Level_FreeModels(char *);
 extern void TextManager_Free(char *);
 extern UserInterface *UserInterface_dtor(UserInterface *, s16);
 extern void Environment_free_collision_planes(void *);
 extern void TextManager_FreeDatabases(char *);
 extern void EffectsManager_Free(void *);
-extern void fn_80074834(void *, int);
+extern void EffectsManager_dtor(void *, int);
 extern void SpriteEffectsManager_Free(void *);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void PauseMenus_dtor(void *, int);
 extern void SpriteManager_FreeAll(char *);
-extern void fn_80255178(char *);
+extern void Hints_Clear(char *);
 extern void CharacterKinds_ClearCount(void);
-extern void fn_8003b2a4(void);
-extern void fn_801586a0(void);
+extern void BattleTables_Clear(void);
+extern void SoundSystem_Free(void);
 extern void fn_8023ea40(char *);
-extern void fn_80205f58(char *);
+extern void LoadLog_Free(char *);
 extern void Debug_Printf(char *, ...);
-extern void fn_80268f30(void);
+extern void Memory_PrintReport(void);
 static inline void clearAll(Entry *e)
 {
   int i;
@@ -135,11 +135,11 @@ void Level_Unload(Level *level)
 {
   fn_8007d1bc(D_80365d8c);
   D_803a7b14.total = sda_m7708->progress->used + sda_m7708->progress->reserved;
-  fn_801aefe0();
+  FileStream_OnLevelUnload();
   AnimStream_reset();
   DebugPause_Reset(&sda_m7068);
-  fn_800e86e8(D_803a3028);
-  fn_800daec8(D_8038d3c8);
+  QaText_Reset(D_803a3028);
+  GameState_Unload(D_8038d3c8);
   Projectiles_Reset(D_803c76ec);
   Reset__6PlasmaFv(&D_803d6c24[0]);
   Reset__6PlasmaFv(&D_803d6c24[1]);
@@ -150,23 +150,23 @@ void Level_Unload(Level *level)
   SceneLighting_Reset(D_8038d9e0);
   RigidBodies_Free(D_8038d280);
   EffectSet_stop(D_803d5988);
-  fn_80162cbc(D_803c1e58);
+  CharacterNames_Free(D_803c1e58);
   clearAll(D_803a314c);
 
   fn_8003d8f0(&sda_m7790);
-  fn_80268a48();
-  fn_8024eb68();
+  Aram_ResetAnims();
+  Bling_FreeTextures();
   Environment_reset_cells(sda_m7538);
   WeaponTrails_Free(D_803c6124);
-  fn_80161de8(D_803c1b50);
+  KindCharacterList_Clear(D_803c1b50);
   Environment_free_waypoint_indices(sda_m7538);
   Waypoints_Free();
-  fn_80146f80(D_803a871c);
+  CameraState_Reset(D_803a871c);
   Display_Free(sda_m7504);
   if (!level->keep)
   {
     Environment_dtor(sda_m7538, 1);
-    fn_80125050(D_803a8210);
+    Level_FreeModels(D_803a8210);
     TextManager_Free(D_80361bf8);
     UserInterface_dtor(sda_m7504, 1);
     sda_m7504 = 0;
@@ -177,20 +177,20 @@ void Level_Unload(Level *level)
     TextManager_FreeDatabases(D_80361bf8);
   }
   EffectsManager_Free(sda_m69c0);
-  fn_80074834(sda_m69c0, 1);
+  EffectsManager_dtor(sda_m69c0, 1);
   SpriteEffectsManager_Free(sda_m6a54);
   if (sda_m6a54)
-    fn_80268d78(sda_m6a54);
+    Memory_Free(sda_m6a54);
   PauseMenus_dtor(sda_m7500, 1);
   SpriteManager_FreeAll(D_8038b774);
-  fn_80255178(D_80448bc0);
+  Hints_Clear(D_80448bc0);
   CharacterKinds_ClearCount();
   D_80360434[0] = 0.0f;
-  fn_8003b2a4();
-  fn_801586a0();
+  BattleTables_Clear();
+  SoundSystem_Free();
   fn_8023ea40(D_80447ecc);
-  fn_80205f58(D_803d843c);
+  LoadLog_Free(D_803d843c);
   Debug_Printf("Memory usage after freeing level:\n");
-  fn_80268f30();
+  Memory_PrintReport();
 }
 

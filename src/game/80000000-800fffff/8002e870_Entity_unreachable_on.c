@@ -53,7 +53,7 @@ static const char *const pre_802df928[] = {
 ".unreachable_on"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_unreachable_on(void *entity, int arg) {
-    fn_80066a28(entity, ".unreachable_on", arg);
+    Entity_LogEvent(entity, ".unreachable_on", arg);
 }

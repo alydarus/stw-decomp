@@ -27,7 +27,7 @@ struct Handle {
 };
 extern "C" {
 void Rider_Update_callback(FrameTask *);
-void *fn_8015e8dc(Character *, int kind);    /* a sound of the character */
+void *SoundTables_PickCharacterSound(Character *, int kind);    /* a sound of the character */
 void fn_801806ac(Handle *, void *sound);     /* plays it */
 }
 struct Rider : FrameTask {    /* vtable 0x8032E478 */
@@ -48,7 +48,7 @@ Rider::Rider(Character *c) : FrameTask(c, Rider_Update_callback), x10(0.0f) {
     if (((Character *)owner)->char_type == 9) {
         x14 = 36;
     } else {
-        void *sound = fn_8015e8dc(c, 48);
+        void *sound = SoundTables_PickCharacterSound(c, 48);
         if (sound) fn_801806ac(&handle, sound);
         x14 = 4;
     }

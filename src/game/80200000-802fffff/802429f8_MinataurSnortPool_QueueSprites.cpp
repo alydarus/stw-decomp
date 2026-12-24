@@ -5,7 +5,7 @@
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 struct Item;
-extern "C" void fn_80242bc4(Item *);
+extern "C" void MinataurSnortEffect_QueueSprites(Item *);
 /* made by 0x80242a4c */
 struct MinataurSnortPool {
     char p0[4];
@@ -16,5 +16,5 @@ struct MinataurSnortPool {
     void QueueSprites();
 };
 void MinataurSnortPool::QueueSprites() {
-    for (u8 i = 0; i < count; i++) fn_80242bc4(items[i]);
+    for (u8 i = 0; i < count; i++) MinataurSnortEffect_QueueSprites(items[i]);
 }

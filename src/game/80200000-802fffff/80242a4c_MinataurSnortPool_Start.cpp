@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 struct Item { char p[0x20]; int id; };
 struct Effect { int type; int id; void *system; };
-extern "C" void fn_80242c2c(Item *, void *, void *);
+extern "C" void MinataurSnortEffect_Start(Item *, void *, void *);
 struct MinataurSnortPool {
     char p0[4];
     u8 capacity, count;
@@ -21,7 +21,7 @@ Effect MinataurSnortPool::Start(void *settings) {
     effect.id = 0;
     effect.system = 0;
     if (count < capacity) {
-        fn_80242c2c(active[count], settings, sprite);
+        MinataurSnortEffect_Start(active[count], settings, sprite);
         effect.id = active[count]->id;
         effect.system = this;
         effect.type = 0x1b;

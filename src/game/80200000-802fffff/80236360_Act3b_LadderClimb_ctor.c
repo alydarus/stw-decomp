@@ -9,9 +9,9 @@ typedef struct { struct Bits8 b; } OB;
 typedef struct { int x; char p[0x40]; } G;
 extern char D_80311958[], D_8033d0ec[];
 extern G D_803af484;
-extern u8 fn_80236504(O *);
-extern void fn_8023803c(O *);
-extern void fn_80204340(G *, int, Character *);
+extern u8 Act3b_LadderClimb_CheckClips(O *);
+extern void Act3b_LadderClimb_SetStartPoint(O *);
+extern void SoundEvents_PlayOnCharacter(G *, int, Character *);
 static inline void init(O *o, Character *a, int z, int one) {
     o->base.vtbl = D_80311958;
     o->base.flags.all = __rlwimi(o->base.flags.all, z, 13, 18, 18);
@@ -26,7 +26,7 @@ static inline void init(O *o, Character *a, int z, int one) {
 O *__ct__17Act3b_LadderClimbFP9CharacterPv(O *o, Character *a, void *p) {
     init(o, a, 0, 1);
     a->state30c.b4 = 1;
-    if (!fn_80236504(o)) return o;
+    if (!Act3b_LadderClimb_CheckClips(o)) return o;
     o->f48.b0 = 0;
     ((OB *)o)->b.b1 = 0;
     ((OB *)o)->b.b2 = 0;
@@ -42,13 +42,13 @@ O *__ct__17Act3b_LadderClimbFP9CharacterPv(O *o, Character *a, void *p) {
     o->x14 = a->vel.y;
     if (o->x14 > 9.999999747378752e-06f) {
         o->x38 = 0x11e;
-        fn_8023803c(o);
+        Act3b_LadderClimb_SetStartPoint(o);
     } else if (o->x14 < -9.999999747378752e-06f) {
         o->x38 = 0x11f;
-        fn_8023803c(o);
+        Act3b_LadderClimb_SetStartPoint(o);
     } else {
         o->x38 = 0x13e;
     }
-    if (a->char_type == 0) fn_80204340(&D_803af484, 0x60, a);
+    if (a->char_type == 0) SoundEvents_PlayOnCharacter(&D_803af484, 0x60, a);
     return o;
 }

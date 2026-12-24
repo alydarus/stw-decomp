@@ -3,7 +3,7 @@ struct TargetModule;
 struct SteeringHelper;
 struct CombatManager;
 struct Character;
-extern "C" { void fn_801460c0(); void fn_801460a0(); void fn_80146080(); void fn_80146060(); void fn_80146040();
+extern "C" { void MeleeModule_update_handler(); void MeleeModule_late_update_handler(); void MeleeModule_act_handler(); void MeleeModule_stop_handler(); void MeleeModule_reset_handler();
 struct TAB;
 }
 typedef void (*FP)();
@@ -14,7 +14,7 @@ struct Mgr { char pad[0x100]; int type; };
 struct TAB { char pad[0xc]; float f0c; };
 extern "C" TAB *AttackTable_get(Host *);
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
-    A_8031cd00() { f0 = fn_801460c0; z = fn_801460a0; f1 = fn_80146080; f2 = fn_80146060; f3 = fn_80146040; n = 5; } };
+    A_8031cd00() { f0 = MeleeModule_update_handler; z = MeleeModule_late_update_handler; f1 = MeleeModule_act_handler; f2 = MeleeModule_stop_handler; f3 = MeleeModule_reset_handler; n = 5; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct MeleeModule : B_8031ccf0 { int m44; float m48; float m4c; float m50; float m54; char pad58[12]; Bits f64; Bits f65; char pad66[2]; int m68; char pad6c[1]; unsigned char m6d; unsigned char m6e; char pad6f[1]; unsigned char m70; char pad71[3]; int m74; unsigned char m78; Bits f79; unsigned char m7a; unsigned char m7b; int m7c; float m80; char pad84[8]; unsigned char m8c; char pad8d[3]; int m90; 

@@ -52,9 +52,9 @@ struct LoadContext {
 
 extern "C" {
     extern char D_8033e328[], D_8030daf8[];
-    void *fn_80268b30(unsigned, char *, const char *, int, unsigned);
+    void *Memory_Alloc(unsigned, char *, const char *, int, unsigned);
     void *__ct__15Ent_LIGHTSOURCEFv(void *);
-    void fn_802316f4(void *, const InitData *);
+    void Ent_LIGHTSOURCE_init(void *, const InitData *);
 }
 
 extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
@@ -64,7 +64,7 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
     InitData data;
     float w;
 
-    entity = fn_80268b30(0x4c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    entity = Memory_Alloc(0x4c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (entity)
         entity = __ct__15Ent_LIGHTSOURCEFv(entity);
 
@@ -78,7 +78,7 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
     data.colour = Vec4((u8)record->red, (u8)record->green, (u8)record->blue, 128.0f);
     data.x2c = record->x44;
     data.flag30 = record->x1c != 0;
-    fn_802316f4(entity, &data);
+    Ent_LIGHTSOURCE_init(entity, &data);
 
     switch (data.kind) {
     case 0:

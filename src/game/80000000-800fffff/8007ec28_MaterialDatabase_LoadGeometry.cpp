@@ -37,7 +37,7 @@ extern char D_80318028[];
 extern int sda_m7424;
 extern Geometry *sda_m7428;
 extern char *sda_m7420, *sda_m741c, *sda_m7418, *sda_m7414, *sda_m7408, *sda_m7410, *sda_m740c;
-void *fn_80268b30(u32, char *, const char *, int, int);
+void *Memory_Alloc(u32, char *, const char *, int, int);
 void DCFlushRange(void *, u32);
 void MaterialDatabase_LoadGeometry(u8 **pp);
 }
@@ -53,7 +53,7 @@ static const char *pixelFormatName[18] = {
 static inline u32 Sw(u32 x) { return ((x & 0xff) << 24) | ((x & 0xff00) << 8) | ((x & 0xff0000) >> 8) | ((x & 0xff000000) >> 24); }
 static inline void Swap16(void *p) { *(u16 *)p = (*(u16 *)p & 0xff) << 8 | (*(u16 *)p >> 8 & 0xff); }
 static inline u32 Next(u32 **pp) { u32 *q = (*pp)++; *q = Sw(*q); return *q; }
-static inline char *Alloc(int size, int line) { return size ? (char *)fn_80268b30(size, D_80318028, "gc_material_database.cpp", line, 0x20) : 0; }
+static inline char *Alloc(int size, int line) { return size ? (char *)Memory_Alloc(size, D_80318028, "gc_material_database.cpp", line, 0x20) : 0; }
 
 void MaterialDatabase_LoadGeometry(u8 **pp)
 {
@@ -63,8 +63,8 @@ void MaterialDatabase_LoadGeometry(u8 **pp)
     int size2 = Next(&p);
     int size3 = Next(&p);
     sda_m7424 = Next(&p);
-    sda_m7428 = (Geometry *)fn_80268b30(sda_m7424 * sizeof(Geometry), D_80318028, "gc_material_database.cpp", 0x2a2, 0x20);
-    sda_m741c = sda_m7420 = size3 ? (char *)fn_80268b30(size3 * 8, D_80318028, "gc_material_database.cpp", 0x2a4, 0x20) : 0;
+    sda_m7428 = (Geometry *)Memory_Alloc(sda_m7424 * sizeof(Geometry), D_80318028, "gc_material_database.cpp", 0x2a2, 0x20);
+    sda_m741c = sda_m7420 = size3 ? (char *)Memory_Alloc(size3 * 8, D_80318028, "gc_material_database.cpp", 0x2a4, 0x20) : 0;
     sda_m7414 = sda_m7418 = Alloc(size2, 0x2a5);
     char *temp = sda_m7408 = Alloc(tempSize, 0x2a6);
     sda_m740c = sda_m7410 = Alloc(size1, 0x2a7);

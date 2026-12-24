@@ -37,8 +37,8 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" {
 void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
-void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
-void *fn_80268b30(int size, const char *file, const char *prefix, int line, int);
+void CharacterMesh_Draw(SkinnedMesh *, Matrix44 *bones, u8, u8);
+void *Memory_Alloc(int size, const char *file, const char *prefix, int line, int);
 void *__ct__10HydraHeadsFv(void *);
 void Reset__10HydraHeadsFv(void *);
 u8 fn_8014af84(void *, Character *);    /* 80094918 passes c, 8009491c sign-extends the result */
@@ -86,7 +86,7 @@ void HydraKind::Draw() {
                 if (c->flags233.b5) {
                     if (!c->flags23a.b6) {
                         if (!sda_m6ee8) {
-                            void *p = fn_80268b30(0x358, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                            void *p = Memory_Alloc(0x358, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (p) p = __ct__10HydraHeadsFv(p);
                             sda_m6ee8 = p;
                             Reset__10HydraHeadsFv(p);
@@ -98,7 +98,7 @@ void HydraKind::Draw() {
                                 bound[k] = 1;
                             }
                             CharacterLighting_Apply(&(*(Fade *)&c->highlights), 0);
-                            fn_8020a9b8(&mesh, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                            CharacterMesh_Draw(&mesh, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
                         }
                     } else {
                         anyStone = 1;
@@ -112,7 +112,7 @@ void HydraKind::Draw() {
             for (c = list.first; c; c = c->next_free) {
                 if (c->flags233.b5 && c->flags23a.b6) {
                     CharacterLighting_Apply(&(*(Fade *)&c->highlights), 0);
-                    fn_8020a9b8(&mesh, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                    CharacterMesh_Draw(&mesh, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
                 }
             }
         }

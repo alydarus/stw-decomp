@@ -119,7 +119,7 @@ struct Str {
     char *get() { return c_str__10UNI_STRINGFv(this); }
 };
 extern "C" {
-char *fn_80268b30(u32, char *, const char *, int, int);
+char *Memory_Alloc(u32, char *, const char *, int, int);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 }
@@ -147,7 +147,7 @@ void Parser::LoadEffectList(const char *directory) {
     file.Open(Str(path).get());
     if (!file.Ok()) return;
     n = file.end - file.start;
-    text = fn_80268b30(n + 1, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    text = Memory_Alloc(n + 1, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     file.Read(text, n);
     file.Close();
     for (pass = 1; pass <= 2; pass++) {

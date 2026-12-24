@@ -80,10 +80,10 @@ extern float sda2_m632c;
 extern float sda2_m6328;
 extern int Random_range(void *, int, int);
 extern void *V3_Set(float *, float, float, float);
-extern float fn_80100528(float);
+extern float Math_WrapAngle(float);
 extern void V2_Rotate(float *, float angle);
 extern int *SpriteBlock_GetColours(char *);
-extern void fn_80100134(int *, u8, u8, u8, int);
+extern void Colour_Set(int *, u8, u8, u8, int);
 extern Q16 *First__11SpriteBlockFv(char *);
 extern void fn_800ffb3c(Q16 *, void *);
 extern void SpriteVertex_SetWidth(Q16 *, u16);
@@ -92,7 +92,7 @@ extern int *SpriteBlock_GetUvs(char *);
 extern void SpriteUv_Set(int *, u8, u8, u8, u8);
 extern u8 *SpriteBlock_GetAngles(char *);
 extern void SetSpriteAngle(u8 *, u8);
-extern void fn_80100148(int *, u8);
+extern void Colour_SetAlpha(int *, u8);
 void EmitterWidget_Draw(O *o)
 {
   float v[4];
@@ -130,7 +130,7 @@ void EmitterWidget_Draw(O *o)
       o->py[i] = o->y;
       o->pangle[i] = 0;
       V3_Set(v, sda2_m635c, -((float) ((o->speed + Random_range(&sda_m662c, -o->speed_spread, o->speed_spread)) << 16)), sda2_m635c);
-      V2_Rotate(v, fn_80100528((sda2_m6314 * ((float) ((o->angle >> 16) + Random_range(&sda_m662c, -o->angle_spread, o->angle_spread)))) / sda2_m62f8));
+      V2_Rotate(v, Math_WrapAngle((sda2_m6314 * ((float) ((o->angle >> 16) + Random_range(&sda_m662c, -o->angle_spread, o->angle_spread)))) / sda2_m62f8));
       o->vx[i] = v[0] / ((float) ((u32) (o->full_time + o->fade_time)));
       o->vy[i] = v[1] / ((float) ((u32) (o->full_time + o->fade_time)));
       o->vangle[i] = ((sda2_m632c * (sda2_m6330 * ((float) (o->spin + Random_range(&sda_m662c, -o->spin_spread, o->spin_spread))))) / ((float) ((u32) (o->full_time + o->fade_time)))) / sda2_m6328;
@@ -150,7 +150,7 @@ void EmitterWidget_Draw(O *o)
       if (o->hidden == 0)
       {
         o->palpha[i] = o->alpha;
-        fn_80100134(SpriteBlock_GetColours(o->image->sheet->slots + (((o->sprite + i) >> 4) * 8)) + ((o->sprite + i) & 0xf), o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, 0);
+        Colour_Set(SpriteBlock_GetColours(o->image->sheet->slots + (((o->sprite + i) >> 4) * 8)) + ((o->sprite + i) & 0xf), o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, 0);
       }
       else
       {
@@ -180,7 +180,7 @@ void EmitterWidget_Draw(O *o)
       s8 = t->u;
       SpriteUv_Set(SpriteBlock_GetUvs(m) + k, s8, sa, (s8 + t->width) - 1, (sa + t->height) - 1);
       SetSpriteAngle(SpriteBlock_GetAngles(m) + k, o->pangle[i] / 0x10000);
-      fn_80100148(SpriteBlock_GetColours(m) + k, o->palpha[i] / 0xffff);
+      Colour_SetAlpha(SpriteBlock_GetColours(m) + k, o->palpha[i] / 0xffff);
     }
   }
 

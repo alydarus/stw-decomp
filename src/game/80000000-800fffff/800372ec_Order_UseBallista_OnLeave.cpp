@@ -39,7 +39,7 @@ void EffectSet_stop_beam(void *);
 void Ent_KILLZONE_remove_owner(void *, Character *);
 void fn_80020ddc(Bits8 *, void *);
 void Activities_StartBallistaGetOff(Bits8 *, Ct *);
-void fn_80147070(void *);
+void CameraState_LeaveSpecialMode(void *);
 int Ent_BALLISTA3_GetDismountText(Ct *);
 void Remove__8MessagesFiUii(void *, int, int, int);
 u8 fn_80264810(Q *);
@@ -83,7 +83,7 @@ void Order_UseBallista::OnLeave(void *a) {
         if (b->b1) Activities_StartBallistaGetOff(b, x5c);
     }
     if (x60) {
-        fn_80147070(D_803a871c);
+        CameraState_LeaveSpecialMode(D_803a871c);
         ((Bits8 *)x20->progress)->b2 = 0;
         Remove__8MessagesFiUii(sda_m7504 + 0x1ac8, Ent_BALLISTA3_GetDismountText(x5c), 0, 2);
     }

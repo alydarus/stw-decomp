@@ -37,7 +37,7 @@ typedef struct {
 
 extern char D_803A871C[];
 void SceneLighting_SetAlpha(SceneLighting *, u8);
-void fn_801472a8(void *, int);
+void CameraState_Shake(void *, int);
 
 void SlowMotion_end_with_fade(Effect *effect)
 {
@@ -45,7 +45,7 @@ void SlowMotion_end_with_fade(Effect *effect)
         D_80360434.flag = 0;
         D_80360434.scale = 1.0f;
         effect->alpha = 0x3c;
-        fn_801472a8(D_803A871C, 1);
+        CameraState_Shake(D_803A871C, 1);
         SceneLighting_SetAlpha(&D_8038D9E0, effect->alpha);
     }
 }

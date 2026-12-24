@@ -30,7 +30,7 @@ extern void *sda_m69c0;
 extern "C" void fn_8005cf30(M *);
 extern "C" void ActiveCharacters_Deactivate(M *, Character *, int, int);
 extern "C" void Debug_Printf(const char *, ...);
-extern "C" void fn_801abf00(void *, Character *);
+extern "C" void CharacterEffects_RemoveForCharacter(void *, Character *);
 static inline Character *unl(M *m, Character *t) {
     if (t->prev_free) t->prev_free->next_free = t->next_free;
     if (t->next_free) t->next_free->prev_free = t->prev_free;
@@ -81,6 +81,6 @@ extern "C" Character *ActiveCharacters_Activate(M *m, int type, const D *d) {
     }
     m->kinds[type]->Add(e);
     m->active++;
-    fn_801abf00(sda_m69c0, e);
+    CharacterEffects_RemoveForCharacter(sda_m69c0, e);
     return e;
 }

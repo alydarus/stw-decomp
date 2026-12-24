@@ -4,11 +4,11 @@
 typedef struct PlayerProgress { char p[0x2f4]; int handle; } PlayerProgress;
 typedef struct G5 { char p[0x134]; char pool[0x14]; } G5;
 extern G5 *sda13_m69c0;
-extern int fn_80275374(void *, int, float, void *, unsigned char *);
+extern int CharacterFires_Start(void *, int, float, void *, unsigned char *);
 void PlayerProgress_StartArrowEffect(PlayerProgress *s, void *a) {
     unsigned char v[8];
     if (s->handle == -1) {
         v[0] = 0; v[1] = 0; v[2] = 0; v[3] = 0; v[4] = 0; v[5] = 0; v[6] = 0; v[7] = 0;
-        s->handle = fn_80275374(sda13_m69c0->pool, 10, -1.0f, a, v);
+        s->handle = CharacterFires_Start(sda13_m69c0->pool, 10, -1.0f, a, v);
     }
 }

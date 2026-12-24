@@ -73,10 +73,10 @@ extern char D_803c8678[];
 extern int sda_m6630;
 void Actbf_ExplosiveDeath_find_target(O *);
 void Character_ApplyDamage(Character *, int, void *, int);
-void fn_801c8784(O *);
+void Actbf_ExplosiveDeath_join_group_21(O *);
 void Light__5BurnsFP9CharactersfPv(void *, Character *, int, f32, G *);
 f32 Rng_float(void *);
-void *fn_8015e8dc(Character *, int);
+void *SoundTables_PickCharacterSound(Character *, int);
 void fn_801806ac(int *, void *);
 void FxHandle_play(int *, void *);
 void ActorAnimView_CaptureBlendPose(void *);
@@ -113,7 +113,7 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Act
         u8 hurt = 0;
         if (a->f233.a1 && !a->f233.a3) hurt = 1;
         if (!hurt) Character_ApplyDamage(a, a->hp, 0, 0);
-        fn_801c8784(this);
+        Actbf_ExplosiveDeath_join_group_21(this);
         if (x2c) {
             f3 = 0;
             s = 0;
@@ -130,7 +130,7 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Act
                 else x18 = 0.25f * Rng_float(&sda_m6630) + 0.2f;
                 x30 = 4;
             } else {
-                fn_801806ac(&x34, fn_8015e8dc(a, 0x1e));
+                fn_801806ac(&x34, SoundTables_PickCharacterSound(a, 0x1e));
                 if (x38) FxHandle_play(&x34, a->x14);
                 if (f || a->stats->m == 2) {
                     x18 = 0.5f + Rng_float(&sda_m6630);

@@ -23,7 +23,7 @@ int stricmp(char* str1, char* str2)
 	return 0;
 }
 
-int strnicmp(char* str1, char* str2, int n)
+int __strnicmp(char* str1, char* str2, int n)
 {
 	s8 a_var;
 	s8 b_var;

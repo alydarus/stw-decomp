@@ -18,7 +18,7 @@ extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void __ct__9ModelTintFv(void);
 extern void __ct__8Matrix44Fv(void);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __construct_array(void *, void *, void *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803019b8
@@ -38,7 +38,7 @@ O *__ct__6KnivesFv(O *o) {
     o->pool.used = 0;
     o->pool.sprites = 0;
     n = o->pool.count;
-    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->pool.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->pool.count; i++) {
     }
     o->emitter.count = 0x14;
@@ -46,7 +46,7 @@ O *__ct__6KnivesFv(O *o) {
     o->emitter.used = 0;
     o->emitter.sprites = 0;
     n = o->emitter.count;
-    o->emitter.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->emitter.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->emitter.count; i++) {
     }
     o->projectiles.vtbl = D_8032f998;
@@ -57,7 +57,7 @@ O *__ct__6KnivesFv(O *o) {
     o->projectiles.size = 0x14;
     o->projectiles.life = 30.0f;
     o->projectiles.gravity = -7.0f;
-    o->projectiles.items = __construct_new_array(fn_80268b30(0x14 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, 0x78, 0x14);
+    o->projectiles.items = __construct_new_array(Memory_Alloc(0x14 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, 0x78, 0x14);
     for (i = 0; i < 0x14; i++) {
         o->projectiles.items[i].kind = 0;
         o->projectiles.items[i].effect = -1;
@@ -65,9 +65,9 @@ O *__ct__6KnivesFv(O *o) {
     }
     o->projectiles.vtbl = D_8032f9fc;
     {
-        R *r = (R *)fn_80268b30(4, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        R *r = (R *)Memory_Alloc(4, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (r) {
-            r->x0 = __construct_new_array(fn_80268b30(0xc8 * 0x10 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__20ProjectileTrailPointFv, 0, 0x10, 0xc8);
+            r->x0 = __construct_new_array(Memory_Alloc(0xc8 * 0x10 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__20ProjectileTrailPointFv, 0, 0x10, 0xc8);
         }
         o->vectors = r;
     }
@@ -79,7 +79,7 @@ O *__ct__6KnivesFv(O *o) {
     o->pool3.used = 0;
     o->pool3.sprites = 0;
     n = o->pool3.count;
-    o->pool3.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->pool3.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->pool3.count; i++) {
     }
     o->next3 = 0;
@@ -88,7 +88,7 @@ O *__ct__6KnivesFv(O *o) {
     o->trail_pool.used = 0;
     o->trail_pool.sprites = 0;
     n = o->trail_pool.count;
-    o->trail_pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->trail_pool.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->trail_pool.count; i++) {
     }
     o->trail_next = 0;

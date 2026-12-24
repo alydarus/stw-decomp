@@ -6,7 +6,7 @@
 extern "C" V4 D_803a8a1c;
 extern float sda_m7e24;
 struct Ar { char p[0xcc]; V4 v[0x10]; float f1cc[8]; float f1ec[8]; };
-extern "C" Ar *fn_80155e18(void);
+extern "C" Ar *HydraHeads_Get(void);
 struct Act9e_Hydra158 : Activity { signed char x10; Act9e_Hydra158(Character *o, signed char c); virtual void d0(); };
 Act9e_Hydra158::Act9e_Hydra158(Character *o, signed char c) : Activity(o, 0x9e) {
     o->state30c.b0 = 1;
@@ -27,7 +27,7 @@ Act9e_Hydra158::Act9e_Hydra158(Character *o, signed char c) : Activity(o, 0x9e) 
         y = o->pos.y;
         w = o->pos.w;
         signed char i = x10;
-        Ar *a = fn_80155e18();
+        Ar *a = HydraHeads_Get();
         a->v[i].x = x;
         a->v[i].y = y;
         a->v[i].z = z;

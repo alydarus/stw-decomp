@@ -12,7 +12,7 @@ struct Hint {
     virtual void Reset();
 };
 struct Hints;
-extern "C" void fn_8025561c(Hints *);
+extern "C" void Hints_CloseTip(Hints *);
 /* the hints on the screen; the halfwords from 0x740 on count what the player has done */
 struct Hints {
     char p0[0xc8];
@@ -80,5 +80,5 @@ void Hints::Reset() {
     xf5 = 0;
     xd8 = 0.0f;
     for (u8 i = 0; i < count; i++) hint[i]->Reset();
-    fn_8025561c(this);
+    Hints_CloseTip(this);
 }

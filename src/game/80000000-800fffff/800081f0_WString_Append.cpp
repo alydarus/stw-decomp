@@ -6,7 +6,7 @@
    dropped (a buffer whose count was already 0 lowers the free watermark r13-0x7864) and the temporary's handle is
    pushed on the release list D_8034c1ac. The list is a {items, cap, count} vector whose push_back/grow are member
    functions on the global: the DOL keeps the list address in r31 and rebuilds it with lis/addi for the item
-   stores, the same as the clean siblings 8000841c/800086bc. Allocation: fn_80268b30 with D_80311570 and the header
+   stores, the same as the clean siblings 8000841c/800086bc. Allocation: Memory_Alloc with D_80311570 and the header
    name at D_802df2c0 + 0x172, line 0x38, align 4; placement new keeps the null test.
    Grey areas, each with an A/B: the length is named in the condition (`len = b->len,` before the room test), since
    the DOL keeps it in the register used for the destination (unnamed: b/len colours swap, 7 REG; `(len = b->len)
@@ -29,8 +29,8 @@ extern "C" {
 extern char D_80311570[];
 extern char D_802df2c0[];
 extern Buf *sda_m7864;
-void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
-void fn_80268d78(void *p);
+void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
+void Memory_Free(void *p);
 }
 
 inline void *operator new(unsigned long, void *at) { return at; }
@@ -46,10 +46,10 @@ struct HandleList {
         u32 words = (cap * 2 * sizeof(Handle *) + 3) >> 2;
         cap *= 2;
         count = 0;
-        items = (Handle **)fn_80268b30(words * 4, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
+        items = (Handle **)Memory_Alloc(words * 4, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
         for (u32 i = 0; i < n; i++)
             new (&items[count++]) Handle *(old[i]);
-        fn_80268d78(old);
+        Memory_Free(old);
     }
     void push_back(Handle *const &h) {
         if (count == cap) grow();

@@ -14,7 +14,7 @@ struct O { virtual void d0(); virtual void d1(); virtual void d2(); virtual void
     float x4, x8, xc; char p10[0x24 - 0x10]; void **texts; int text_handle; u8 count; char p2d[3]; u8 *selected; };
 extern "C" G D_8035b330;
 extern "C" H D_80361bf8;
-extern "C" void fn_80159cc4(int);
+extern "C" void SoundSystem_Play2D(int);
 extern "C" void TextManager_RemoveText(H *, int, int);
 extern "C" int Font_PrintText(void *, void *, V4 *, T *, int *, int, int, float, float);
 extern "C" void MenuChoice_Right(O *o);
@@ -23,9 +23,9 @@ void MenuChoice_Right(O *o) {
     (*o->selected)++;
     if (*o->selected == o->count) {
         *o->selected = 0;
-        fn_80159cc4(0x5c);
+        SoundSystem_Play2D(0x5c);
     } else {
-        fn_80159cc4(0x5b);
+        SoundSystem_Play2D(0x5b);
     }
     T t = { 0, 100 };
     V4 p;

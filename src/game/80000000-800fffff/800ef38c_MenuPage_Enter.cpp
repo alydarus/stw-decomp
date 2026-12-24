@@ -22,11 +22,11 @@ struct WidgetList { char p[0x14]; WidgetIterator Begin() const; WidgetIterator E
 struct ActionList { char p[0x14]; ActionIterator Begin() const; ActionIterator End() const; };
 struct M { char p[8]; void *x8; void *xc; };
 struct O { char p[4]; WidgetList l4; ActionList l18; char p2c[0x68 - 0x2c]; M *x68; };
-extern "C" void fn_801018ac(void *, int);
+extern "C" void MenuPage_Leave(void *, int);
 extern "C" void Frontend_SetFakeBool(void *, int, int);
 extern "C" void *sda_m74e0;
 extern "C" void MenuPage_Enter(O *o, void *a) {
-    if (o->x68->xc != 0) fn_801018ac(o->x68->xc, 0);
+    if (o->x68->xc != 0) MenuPage_Leave(o->x68->xc, 0);
     o->x68->xc = o;
     o->x68->x8 = 0;
     for (WidgetIterator i = o->l4.Begin(); i.NotEqual(o->l4.End()); ++i) i.Get()->v7();

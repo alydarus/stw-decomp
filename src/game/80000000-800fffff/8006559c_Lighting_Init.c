@@ -48,18 +48,18 @@ extern s32 sda13_m6608;
 void Lighting_SetSceneLights(Lighting *, void *);
 void PointLights_init(PointLights *);
 void FlashLight_Init(SlotLight *);
-s32 fn_8020bb0c();              /* takes a free light */
-void fn_8020c0ac();
-s32 fn_8020c4a0();
+s32 HwLights_Alloc();              /* takes a free light */
+void HwLights_ClearSelection();
+s32 AmbientSlots_Alloc();
 
 void Lighting_Init(Lighting *l, void *arg1) {
     sda13_m6608 = 0;
-    fn_8020c0ac();
-    l->x0 = fn_8020bb0c();
-    l->x28 = fn_8020c4a0();
-    l->x40 = fn_8020c4a0();
-    l->x3c = fn_8020bb0c();
-    l->x44 = fn_8020bb0c();
+    HwLights_ClearSelection();
+    l->x0 = HwLights_Alloc();
+    l->x28 = AmbientSlots_Alloc();
+    l->x40 = AmbientSlots_Alloc();
+    l->x3c = HwLights_Alloc();
+    l->x44 = HwLights_Alloc();
     Lighting_SetSceneLights(l, arg1);
     PointLights_init(&l->point_lights);
     FlashLight_Init(&l->slot_light);

@@ -12,7 +12,7 @@ extern int sda_m7938;
 extern Mat D_8034c040;
 extern const P4 D_802de5d0;
 void System_InitOSAndVideo(void *);
-void fn_802688c0(void);
+void Aram_Init(void);
 void AXInit(void);
 void MIXInit(void);
 void AXARTInit(void);
@@ -34,7 +34,7 @@ void System_Init(void) {
     D_8034c040.m[4] = 0.0f; D_8034c040.m[5] = 1.0f; D_8034c040.m[6] = 0.0f; D_8034c040.m[7] = 0.0f;
     D_8034c040.m[8] = 0.0f; D_8034c040.m[9] = 0.0f; D_8034c040.m[10] = 1.0f; D_8034c040.m[11] = 0.0f;
     D_8034c040.m[12] = 0.0f; D_8034c040.m[13] = -2000.0f; D_8034c040.m[14] = 0.0f; D_8034c040.m[15] = 1.0f;
-    fn_802688c0();
+    Aram_Init();
     AXInit();
     MIXInit();
     AXARTInit();

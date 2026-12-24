@@ -11,7 +11,7 @@ extern double cos(double);
 extern double sin(double);
 extern void Tactics_PostNote40000(void *, int, int);
 extern void Tactics_AdvanceTimers(void *);
-extern void fn_800a040c(void *, void *);
+extern void Tactics_NotifyRoll(void *, void *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -27,7 +27,7 @@ void Act1e_Roll_Update(S *s) {
     } else {
         Tactics_AdvanceTimers(&s->base.owner->health);
     }
-    fn_800a040c(&s->base.owner->health, s->x20);
+    Tactics_NotifyRoll(&s->base.owner->health, s->x20);
     if (s->x30) {
         Character *p;
         float a, r, c, d, w, t, z;

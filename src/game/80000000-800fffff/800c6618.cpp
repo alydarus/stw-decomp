@@ -25,7 +25,7 @@ struct E { f32 t; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; Key *key; Key *o
 struct Tab { char p[0x18]; int x18; };
 extern "C" Tab D_80359ce0;
 extern "C" Uv *Table_get_word(int *, int);
-extern "C" void fn_80159cc4(int);
+extern "C" void SoundSystem_Play2D(int);
 struct L { E a[26]; E &operator[](int i) { return a[i]; } };
 struct O {
     Hd *x0; u32 x4; L e; int xa98; s16 xa9c, xa9e; u8 xaa0; f32 xaa4;
@@ -49,18 +49,18 @@ void O::add(Key *obj, u8 type) {
     e[n].b5 = 1;
     e[n].t = 10.0f;
     if (e[n].obj) {
-        if (e[n].obj->vbc()) { e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x15); c.set(0, 0x80, 0, 0x80); fn_80159cc4(0x51); }
-        else { e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x16); c.set(0x80, 0, 0, 0x80); fn_80159cc4(0x52); }
+        if (e[n].obj->vbc()) { e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x15); c.set(0, 0x80, 0, 0x80); SoundSystem_Play2D(0x51); }
+        else { e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x16); c.set(0x80, 0, 0, 0x80); SoundSystem_Play2D(0x52); }
     } else {
         if (e[n].key->ve4()) e[n].uv = *Table_get_word(&D_80359ce0.x18, 0x50);
         switch (type) {
-        case 1: c.set(0, 0x80, 0, 0x80); fn_80159cc4(0x51); break;
-        case 2: c.set(0x80, 0, 0, 0x80); fn_80159cc4(0x52); break;
-        case 3: c.set(0x80, 0x80, 0, 0x80); fn_80159cc4(0x53); break;
-        case 4: c.set(0x80, 0x80, 0, 0x80); fn_80159cc4(0x54); break;
-        case 5: c.set(0x80, 0x80, 0, 0x80); fn_80159cc4(0x55); break;
-        case 6: c.set(0, 0, 0x80, 0x80); fn_80159cc4(0x56); break;
-        default: c.set(0x80, 0, 0, 0x80); fn_80159cc4(0x52); break;
+        case 1: c.set(0, 0x80, 0, 0x80); SoundSystem_Play2D(0x51); break;
+        case 2: c.set(0x80, 0, 0, 0x80); SoundSystem_Play2D(0x52); break;
+        case 3: c.set(0x80, 0x80, 0, 0x80); SoundSystem_Play2D(0x53); break;
+        case 4: c.set(0x80, 0x80, 0, 0x80); SoundSystem_Play2D(0x54); break;
+        case 5: c.set(0x80, 0x80, 0, 0x80); SoundSystem_Play2D(0x55); break;
+        case 6: c.set(0, 0, 0x80, 0x80); SoundSystem_Play2D(0x56); break;
+        default: c.set(0x80, 0, 0, 0x80); SoundSystem_Play2D(0x52); break;
         }
     }
     u32 k = n * 2 + 0x1f;

@@ -98,9 +98,9 @@ struct Ent_KICKABLE : UpdateListEntity {
     int state;
     void minus();      /* +0x34 */
 };
-extern "C" void fn_802302fc(Ent_KICKABLE *);
+extern "C" void Ent_KICKABLE_StopFire(Ent_KICKABLE *);
 void Ent_KICKABLE::minus() {
     v150();
-    fn_802302fc(this);
+    Ent_KICKABLE_StopFire(this);
     D_8038d280.body[body].Finish();
 }

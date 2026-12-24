@@ -10,12 +10,12 @@ typedef struct O {
 typedef struct S { char p[0x168]; char x168[1]; } S;
 extern S *sda_m69c0;
 
-extern void fn_8027f11c(char *, int *);
+extern void LadonDecays_Remove(char *, int *);
 extern void fn_80066840(O *);
 void LadonManager_ResetState(O *o) {
     float k;
-    if (o->x24 != -1) fn_8027f11c(sda_m69c0->x168, &o->x24);
-    if (o->x20 != -1) fn_8027f11c(sda_m69c0->x168, &o->x20);
+    if (o->x24 != -1) LadonDecays_Remove(sda_m69c0->x168, &o->x24);
+    if (o->x20 != -1) LadonDecays_Remove(sda_m69c0->x168, &o->x20);
     o->x30 = 0;
     k = (0.0f);
     o->messageType = 0;

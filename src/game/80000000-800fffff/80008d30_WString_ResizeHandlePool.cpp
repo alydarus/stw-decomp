@@ -12,8 +12,8 @@
 typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" char D_80311570[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" int fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" int Memory_Free(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df2c0
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -24,11 +24,11 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 inline void *operator new(size_t, void *place) { return place; }
-inline void *Alloc(u32 size) { return fn_80268b30(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 size) { return Memory_Alloc(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 extern "C" {
-void fn_8000a290(void *, void *);              /* swaps two pointers */
-void fn_8000a27c(void *, void *);              /* swaps two numbers */
+void WString_SwapArrays(void *, void *);              /* swaps two pointers */
+void WString_SwapCounts(void *, void *);              /* swaps two numbers */
 void __dt__14Block_80009fbcFv(void *, int);                 /* destructor of a block */
 }
 
@@ -57,7 +57,7 @@ template <class T> struct Stack {
     }
     ~Stack() {
         while (size) size--;
-        fn_80268d78(data);
+        Memory_Free(data);
     }
     T &operator[](u32 i) { return data[i]; }
     T &back() { return data[size - 1]; }
@@ -70,7 +70,7 @@ template <class T> struct Stack {
             size = 0;
             data = (T *)Alloc(w << 2);
             for (u32 i = 0; i < n; i++) new (&data[size++]) T(old[i]);
-            fn_80268d78(old);
+            Memory_Free(old);
         }
         new (&data[size++]) T(v);
     }
@@ -79,9 +79,9 @@ template <class T> struct Stack {
         if (cap != 8 && size != cap) {
             Stack<T> t(size);
             for (u32 i = 0; i < size; i++) t.push(data[i]);
-            fn_8000a290(&data, &t.data);
-            fn_8000a27c(&cap, &t.cap);
-            fn_8000a27c(&size, &t.size);
+            WString_SwapArrays(&data, &t.data);
+            WString_SwapCounts(&cap, &t.cap);
+            WString_SwapCounts(&size, &t.size);
         }
     }
 };

@@ -22,9 +22,9 @@ extern Character *sda13_m7708;        /* the player */
 void CombatManager_PostShieldBashed(CombatManager *, Character *);
 void ScoreCounters_AddEvent(char *, int);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
-void fn_800a0bc4(Health *);
+void Tactics_NotifyShieldBash(Health *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-void fn_8015a14c(int, char *, int);
+void SoundSystem_PlayAt(int, char *, int);
 }
 /* activity numbers of the two reactions */
 enum ReactionId { LIGHT = 0x22, HARD = 0x21 };
@@ -79,10 +79,10 @@ Act21_ShieldBash::Act21_ShieldBash(Character *o, Hit *h, const V4 *v, int animat
     if (victim) {
         if (victim->combat_mgr) CombatManager_PostShieldBashed(victim->combat_mgr, o);
     } else if (isHard == 1) {
-        fn_800a0bc4(&o->health);
+        Tactics_NotifyShieldBash(&o->health);
     }
     loop(o, animation, o->health.stats->attack_speed);
-    if (o->power) fn_8015a14c(0x18, (char *)&o->pos, 0);
+    if (o->power) SoundSystem_PlayAt(0x18, (char *)&o->pos, 0);
     Begin();
     o->state30c.b1 = 1;
     if (flag) o->flags5d0.b1 = 1;

@@ -58,7 +58,7 @@ struct Entry_80066430 {
 };
 
 extern "C" int sda_m7580;
-extern "C" void fn_8020c060(int id);
+extern "C" void HwLights_Free(int id);
 
 struct Slot {
     u8 x0[0x24];
@@ -69,7 +69,7 @@ struct Slot {
     {
         if (counted) {
             sda_m7580--;
-            fn_8020c060(id);
+            HwLights_Free(id);
         }
     }
 };

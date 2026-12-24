@@ -45,7 +45,7 @@ extern f32 D_80360434[];
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void Character_Teleport(Character *, const V4 *, u8);
-int fn_8023c474(char *, const V4 *);
+int SejanusTeleports_Start(char *, const V4 *);
 void Actc1_Teleport_Update(Pickup *a);
 }
 
@@ -76,7 +76,7 @@ static inline void notify_at(const V4 *p)
         at.y = y;
         at.z = z;
     }
-    fn_8023c474(sda_m69c0 + 0xb4, &at);
+    SejanusTeleports_Start(sda_m69c0 + 0xb4, &at);
 }
 
 void Actc1_Teleport_Update(Pickup *a)

@@ -32,12 +32,12 @@ extern G7b D_803a7b14;
 extern CP *sda_m6030;
 extern f32 sda_m7020;
 extern f32 sda_m7e50;
-void fn_800dfbe8(void *);
+void SceneLighting_DisableBlur(void *);
 u8 EntityManager_get_entity_log(Lst *);
 u32 EntityManager_get_scripted_master_count(Lst *);
 Nm *EntityManager_get_scripted_master(Lst *, u32);
 u8 fn_80066434(Nm *);
-void fn_80205afc(Env *, void *);
+void SceneLightingState_GetCurrent(Env *, void *);
 u16 battle_damage_table_damage(int, int);
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
@@ -94,7 +94,7 @@ extern "C" void Build__9DebugMenuFv(O *o) {
         Env e;
         Env c;
         f32 px, py, pz, tx, ty, tz;
-        fn_800dfbe8(D_8038d9e0);
+        SceneLighting_DisableBlur(D_8038d9e0);
         q->xf2 = EntityManager_get_entity_log(&D_8035b330);
         o->x7b8 = D_8035b330.n;
         o->x7bc = D_80361984.xd0;
@@ -108,7 +108,7 @@ extern "C" void Build__9DebugMenuFv(O *o) {
         }
         for (n = 0; n < o->x7b8; n++) cpy(D_8031d160[n + 0x123], D_8035b330.v[n]->name());
         for (i = 0; i < o->x7bc; i++) cpy(D_8031d160[i + 0x145], D_80361984.x50[i]->s);
-        fn_80205afc(&e, D_803d837c);
+        SceneLightingState_GetCurrent(&e, D_803d837c);
         px = e.pos.x;
         py = e.pos.y;
         pz = e.pos.z;

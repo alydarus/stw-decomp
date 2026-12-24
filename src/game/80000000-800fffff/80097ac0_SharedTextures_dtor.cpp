@@ -3,8 +3,8 @@
 //CPP
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 struct Ref { int n; };
 struct A { Ref *ref; ~A() { if (ref) ref->n--; } };

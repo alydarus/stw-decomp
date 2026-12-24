@@ -11,9 +11,9 @@ typedef struct {
 
 extern char D_8032E498[];
 extern char D_802FF5B0[];
-void *fn_80268b30(s32, char *, char *, s32, s32);
+void *Memory_Alloc(s32, char *, char *, s32, s32);
 
 void BallistaArray_Allocate(BallistaArray *array, s32 count, const char *name) {
-    array->items = fn_80268b30(count * sizeof(*array->items), D_8032E498, D_802FF5B0 + 0x17c, 0x38, 4);
+    array->items = Memory_Alloc(count * sizeof(*array->items), D_8032E498, D_802FF5B0 + 0x17c, 0x38, 4);
     array->count = count;
 }

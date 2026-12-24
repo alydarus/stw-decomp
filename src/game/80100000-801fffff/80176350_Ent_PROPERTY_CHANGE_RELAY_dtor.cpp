@@ -1,7 +1,7 @@
 /* Ent_PROPERTY_CHANGE_RELAY_dtor @ 80176350  EXACT GC/2.7 -O4,s (dtor-fam) - worker B */
 //CPP
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
     virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();

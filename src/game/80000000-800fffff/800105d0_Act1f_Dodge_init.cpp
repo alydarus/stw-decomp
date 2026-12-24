@@ -24,18 +24,18 @@ struct Act1f_Dodge : Activity {
 extern char D_803af484[];
 extern char D_803c8678[];
 extern "C" void Burns_ExtinguishSoon(char *fx, Character *o, f32 t);
-extern "C" void fn_8015e46c(Character *o, int sound, int a);
-extern "C" void fn_80204340(char *fx, int id, Character *o);
+extern "C" void SoundSystem_PlayCharacterSound(Character *o, int sound, int a);
+extern "C" void SoundEvents_PlayOnCharacter(char *fx, int id, Character *o);
 
 static inline void cue_type7(Character *o)
 {
-    if (o->char_type == 7) fn_80204340(D_803af484, 0x85, o);
+    if (o->char_type == 7) SoundEvents_PlayOnCharacter(D_803af484, 0x85, o);
 }
 
 static inline void cue(Character *o)
 {
-    if (o->char_type == 7) fn_80204340(D_803af484, 0x85, o);
-    else fn_8015e46c(o, 0x2c, -1);
+    if (o->char_type == 7) SoundEvents_PlayOnCharacter(D_803af484, 0x85, o);
+    else SoundSystem_PlayCharacterSound(o, 0x2c, -1);
 }
 
 void Act1f_Dodge::init(u8 side, bool flag, int kind)
@@ -51,14 +51,14 @@ void Act1f_Dodge::init(u8 side, bool flag, int kind)
     switch (side) {
     case 2:
         switch (kind) {
-        case 1: anim = 0x27; fn_8015e46c(owner, 0x2c, -1); break;
+        case 1: anim = 0x27; SoundSystem_PlayCharacterSound(owner, 0x2c, -1); break;
         case 0: cue_type7(owner); anim = 0x2b; break;
         case 2: anim = 0x2f; break;
         }
         break;
     case 1:
         switch (kind) {
-        case 1: anim = 0x26; fn_8015e46c(owner, 0x2c, -1); break;
+        case 1: anim = 0x26; SoundSystem_PlayCharacterSound(owner, 0x2c, -1); break;
         case 0: cue_type7(owner); anim = 0x2a; break;
         case 2: anim = 0x2e; break;
         }

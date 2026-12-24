@@ -5,12 +5,12 @@
 #include "include/shared/character.h"
 
 
-s32 fn_80239250(const ActivityData *);
+s32 Act3b_LadderClimb_IsAttacking(const ActivityData *);
 
 s32 Ent_LADDER_is_attacking(void *unused, Character *character)
 {
     if (character->activity.data.id != 0x3b) {
         return 0;
     }
-    return fn_80239250(&character->activity.data);
+    return Act3b_LadderClimb_IsAttacking(&character->activity.data);
 }

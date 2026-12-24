@@ -22,7 +22,7 @@ struct CharacterBreathPool {
 
 };
 
-extern "C" void fn_80245a24(Item *);
+extern "C" void CharacterBreathEffect_Reset(Item *);
 
 static inline void body(CharacterBreathPool *p, int z) {
 
@@ -36,7 +36,7 @@ static inline void body(CharacterBreathPool *p, int z) {
 
     for (i = 0; (u8)i < n; i++) {
 
-        fn_80245a24(p->items[(u8)i]);
+        CharacterBreathEffect_Reset(p->items[(u8)i]);
 
         p->count = p->count - 1;
 

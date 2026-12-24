@@ -47,8 +47,8 @@ struct EffectSample { char p0[0x20]; EffectSample(); ~EffectSample(); };
 extern "C" {
 extern char D_8032eab8[];
 extern char *sda_m7d78;
-void *fn_80268b30(u32, char *, const char *, int, int);
-void fn_80268d78(void *);
+void *Memory_Alloc(u32, char *, const char *, int, int);
+void Memory_Free(void *);
 void __ct__10UNI_STRINGFPCc(Name *, char *);
 char *c_str__10UNI_STRINGFv(Name *);
 void __dt__10UNI_STRINGFv(Name *, int);
@@ -56,8 +56,8 @@ void Close__10PackedFileFv(PackedFile *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 }
-inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+inline void *operator new[](unsigned long size) { return Memory_Alloc(size, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 
 template <class E> struct Array {
     E *p;

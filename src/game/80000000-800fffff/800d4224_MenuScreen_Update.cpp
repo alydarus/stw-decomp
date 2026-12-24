@@ -85,7 +85,7 @@ extern Players D_80365d8c;
 extern Pad D_80385970[];
 extern Pad D_80385940[];
 extern Menus *sda_m7500;
-void fn_80159cc4(int);
+void SoundSystem_Play2D(int);
 }
 static inline u8 UpPressed(int pad) {
     u8 pressed = 0;
@@ -151,7 +151,7 @@ struct ListScreen {
     u8 direction;
     void GoBack() {
         if (back) {
-            fn_80159cc4(0x59);
+            SoundSystem_Play2D(0x59);
             Close();
             sda_m7500->open = back;
             back->Open();
@@ -272,7 +272,7 @@ extern "C" void MenuScreen_Update(ListScreen *screen) {
                 while (i >= 0 && !screen->items[i]->On()) i--;
             }
             if (i >= 0) {
-                fn_80159cc4(0x57);
+                SoundSystem_Play2D(0x57);
                 screen->current = i;
                 /* puts the marker beside the current item; an item without a marker hides it */
                 {
@@ -301,7 +301,7 @@ extern "C" void MenuScreen_Update(ListScreen *screen) {
                 while (i < screen->count && !screen->items[i]->On()) i++;
             }
             if (i < screen->count) {
-                fn_80159cc4(0x57);
+                SoundSystem_Play2D(0x57);
                 screen->current = i;
                 /* puts the marker beside the current item; an item without a marker hides it */
                 {
@@ -329,7 +329,7 @@ extern "C" void MenuScreen_Update(ListScreen *screen) {
     pad = FirstPad();
     if (YPressed(pad) || BPressed(pad)) {
         if (screen->current != screen->count) {
-            fn_80159cc4(0x58);
+            SoundSystem_Play2D(0x58);
             screen->items[screen->current]->Select();
         }
     } else if (APressed(pad) || StartPressed(pad)) {

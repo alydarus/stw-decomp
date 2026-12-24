@@ -6,13 +6,13 @@
 
 
 u8 Ent_LADDER_is_attacking(void *, Character *);
-u8 fn_801d7560(void *, Character *);
+u8 Ent_LADDER_is_user_getting_off(void *, Character *);
 
 Character *Ent_LADDER_choose_loser(void *ladder, Character *a, Character *b)
 {
     Character *selected = NULL;
 
-    if (!fn_801d7560(ladder, a) && !fn_801d7560(ladder, b)) {
+    if (!Ent_LADDER_is_user_getting_off(ladder, a) && !Ent_LADDER_is_user_getting_off(ladder, b)) {
         if (a->char_type == 0) {
             if (!Ent_LADDER_is_attacking(ladder, b)) {
                 selected = b;

@@ -18,18 +18,18 @@ typedef struct O {
 } O;
 extern char D_803d5988[], D_8035b330[];
 extern void *sda_m7708;
-void fn_801ea054(W *, f32);
+void ActLadon_on_message_4(W *, f32);
 void ActRideLadon_set_action(W *, int, int);
-void EffectSet_start_first(char *, Character *, void *);
+void EffectSet_start_bomb(char *, Character *, void *);
 It *EntityManager_get_entity_mapped(char *, u32);
 void EntityManager_trigger(char *, u16, void *);
-void fn_801f7188(char *, int);
+void EffectSet_set_volley_sweep(char *, int);
 void EffectSet_start_volley(char *, Character *, void *, int);
 void ActLadon_set_flag2(W *);
 void ActRideLadon_stop_action(W *);
 void EffectSet_stop_volley(char *);
-void EffectSet_stop_first(char *);
-void fn_8022748c(It *, int, int, u16, int);
+void EffectSet_stop_bomb(char *);
+void Ent_HEALTH_MONITOR_init(It *, int, int, u16, int);
 static inline u8 Busy(O *o) {
     return o->flags.b5 || o->flags.b3 || o->flags.b4;
 }
@@ -42,13 +42,13 @@ void LadonManager_handle_message(O *o, u32 type, u32 arg) {
         o->flags.b2 = 1;
         break;
     case 4:
-        if (!o->flags.b5 && !o->flags.b3 && !o->flags.b4 && o->act_ladon) fn_801ea054(o->act_ladon, (f32)arg);
+        if (!o->flags.b5 && !o->flags.b3 && !o->flags.b4 && o->act_ladon) ActLadon_on_message_4(o->act_ladon, (f32)arg);
         break;
     case 9:
         if (!o->flags.b5 && !o->flags.b3 && !o->flags.b4 && o->act_ride) ActRideLadon_set_action(o->act_ride, 0, 1);
         break;
     case 0xb:
-        if (!o->flags.b5 && !o->flags.b3 && !o->flags.b4 && o->act_ride) EffectSet_start_first(D_803d5988, o->act_ride->owner, sda_m7708);
+        if (!o->flags.b5 && !o->flags.b3 && !o->flags.b4 && o->act_ride) EffectSet_start_bomb(D_803d5988, o->act_ride->owner, sda_m7708);
         break;
     case 0xa:
         if (!o->flags.b5 && !o->flags.b3 && !o->flags.b4) {
@@ -58,7 +58,7 @@ void LadonManager_handle_message(O *o, u32 type, u32 arg) {
         break;
     case 0xc:
         if (!o->flags.b5 && !o->flags.b3 && !o->flags.b4 && o->act_ride) {
-            fn_801f7188(D_803d5988, 1);
+            EffectSet_set_volley_sweep(D_803d5988, 1);
             EffectSet_start_volley(D_803d5988, o->act_ride->owner, sda_m7708, 5);
         }
         break;
@@ -67,7 +67,7 @@ void LadonManager_handle_message(O *o, u32 type, u32 arg) {
             if (o->act_ladon) ActLadon_set_flag2(o->act_ladon);
             if (o->act_ride) ActRideLadon_stop_action(o->act_ride);
             EffectSet_stop_volley(D_803d5988);
-            EffectSet_stop_first(D_803d5988);
+            EffectSet_stop_bomb(D_803d5988);
             o->flags.b3 = 1;
         } else {
             o->flags.b3 = 0;
@@ -79,11 +79,11 @@ void LadonManager_handle_message(O *o, u32 type, u32 arg) {
         if (o->act_ladon) ActLadon_set_flag2(o->act_ladon);
         if (o->act_ride) ActRideLadon_stop_action(o->act_ride);
         EffectSet_stop_volley(D_803d5988);
-        EffectSet_stop_first(D_803d5988);
+        EffectSet_stop_bomb(D_803d5988);
         break;
     case 0xe: {
         It *p = EntityManager_get_entity_mapped(D_8035b330, arg);
-        if (p && o->act_ladon) fn_8022748c(p, o->act_ladon->owner->health.hp - 0x271, 1, o->act_ladon->owner->uid, 1);
+        if (p && o->act_ladon) Ent_HEALTH_MONITOR_init(p, o->act_ladon->owner->health.hp - 0x271, 1, o->act_ladon->owner->uid, 1);
         break;
     }
     case 0xf:

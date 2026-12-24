@@ -7,7 +7,7 @@
  * - phase 0: once the clip has run 0.05 * its +0x31 frames, calls Character_SetHeldMissile(owner, 0x40) and goes to phase 1;
  * - phase 2: the same check calls Act67_NpcAttack_ThrowKnife.
  * Evidence:
- * - The delta inline taking (from, to) gives target r4 / owner r3 as in Activity_8032FEB0_Update.
+ * - The delta inline taking (from, to) gives target r4 / owner r3 as in Actc3_PowerRecharge_Update.
  * - The DOL reloads the owner from +4 after the calls and stack stores, so it is read at each use, not kept in a
  *   local. The only local owner is the mover branch's (kept in r30 across the virtual call).
  * - The angle store goes through a setter inline (no reload between flag and store).

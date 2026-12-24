@@ -24,7 +24,7 @@ extern Array8 sda_m7348;
 extern void LadderIndexArray_alloc(Array8 *, u32, const char *);
 extern void Waypoints_ResolveLinker(u32, u32, u32);
 extern void Waypoints_ResolveLadders(void);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 static inline u32 Sw(u32 x) { return (x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x << 24); }
 static inline u32 Sw2(u32 x) { return (x << 24) | ((x << 8) & 0xff0000) | ((x >> 8) & 0xff00) | (x >> 24); }
 void Waypoints_LoadLinks(void) {
@@ -58,6 +58,6 @@ void Waypoints_LoadLinks(void) {
         }
     }
     Waypoints_ResolveLadders();
-    fn_80268d78(sda_m7340);
+    Memory_Free(sda_m7340);
     sda_m7340 = 0;
 }

@@ -20,7 +20,7 @@ extern const float sda2_m5cf4;
 extern const float sda2_m5d08;
 extern const float sda2_m5d88;
 extern const float sda2_m5d78;
-extern P *fn_80155e18(void);
+extern P *HydraHeads_Get(void);
 void Act97_Hydra151_Update(OwnActivity *act) {
     float t = act->time_left;
     if (t > sda2_m5dc0) {
@@ -37,7 +37,7 @@ void Act97_Hydra151_Update(OwnActivity *act) {
                 float z = D_803a8a1c.z - sda2_m5d24 * sda_m7e24;
                 float w = owner->pos.w;
                 s8 i = act->head;
-                P *p = fn_80155e18();
+                P *p = HydraHeads_Get();
                 p->v[i].x = x;
                 p->v[i].y = y;
                 p->v[i].z = z;
@@ -46,7 +46,7 @@ void Act97_Hydra151_Update(OwnActivity *act) {
                 p->b[i] = sda2_m5d08;
             } else {
                 s8 i = act->head;
-                P *p = fn_80155e18();
+                P *p = HydraHeads_Get();
                 if (i < 7) {
                     p->v[i].x = D_803a8a1c.x;
                     p->v[i].y = D_803a8a1c.y;

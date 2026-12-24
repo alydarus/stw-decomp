@@ -18,12 +18,12 @@ struct Ent_CHARACTER_GROUP {    /* vtable 0x8032C214 */
     u8 x30;
     void init(int a, int b, u32 n, int c, u8 d);
 };
-extern "C" void fn_801744b0(SpawnPointArray *, int n, const char *name);    /* allocates n entries */
+extern "C" void SpawnPointArray_Alloc(SpawnPointArray *, int n, const char *name);    /* allocates n entries */
 void Ent_CHARACTER_GROUP::init(int a, int b, u32 n, int c, u8 d) {
     x1c = a;
     x20 = b;
     pointCount = n;
     x28 = c;
     x30 = d;
-    fn_801744b0(&points, n, 0);
+    SpawnPointArray_Alloc(&points, n, 0);
 }

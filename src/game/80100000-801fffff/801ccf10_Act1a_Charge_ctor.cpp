@@ -29,8 +29,8 @@ struct Hd { int a; int b; Bits8 c; char p[3]; int d; };
 extern "C" V4 D_803ca9c4;
 extern "C" char D_803af484[];
 extern "C" int sda_m6630;
-extern "C" void fn_80204340(char *, int, Character *);
-extern "C" void *fn_8015e8dc(Character *, int);
+extern "C" void SoundEvents_PlayOnCharacter(char *, int, Character *);
+extern "C" void *SoundTables_PickCharacterSound(Character *, int);
 extern "C" void fn_801806ac(Hd *, void *);
 extern "C" void FxHandle_play(Hd *, V4 *);
 extern "C" float Rng_float(int *);
@@ -53,10 +53,10 @@ Act1a_Charge::Act1a_Charge(Character *o, Character *t, const Vec4 *v) : Activity
         x24 = t->uid;
     }
     if (o->char_type == 9) {
-        fn_80204340(D_803af484, 0x7e, o);
+        SoundEvents_PlayOnCharacter(D_803af484, 0x7e, o);
     }
     {
-        void *r = fn_8015e8dc(o, 0x30);
+        void *r = SoundTables_PickCharacterSound(o, 0x30);
         if (r) {
             fn_801806ac(&x28, r);
             FxHandle_play(&x28, &o->pos);

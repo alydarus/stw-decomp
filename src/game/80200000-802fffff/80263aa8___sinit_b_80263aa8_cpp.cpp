@@ -2,7 +2,7 @@
  * Static initialiser of this file's statics. Structural twin: __sinit_b_80012ae8_cpp of the earlier public revision
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x80449850: colours first, matrix at +0xc).
- * This file adds a vector at +0x4c (0x8044989c, used by FUN_8026238c and FUN_80262f28) and three tables of 0x14-byte
+ * This file adds a vector at +0x4c (0x8044989c, used by AresFire_Start and AresFire_Update) and three tables of 0x14-byte
  * {int, vector} records at +0x5c (7 entries), +0xe8 and +0x138 (4 entries each), each ending with id -1. All vectors
  * are three-float V4 temporaries copied into place, so every w is copied from a value that is never set (the DOL
  * stores f11, which the function never writes).

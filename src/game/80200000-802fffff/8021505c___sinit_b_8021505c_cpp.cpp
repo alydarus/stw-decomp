@@ -3,9 +3,9 @@
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x803dfba8: colours first, matrix at +0xc).
  * This file adds two 0x60-byte objects of the class of 80211644's object (+0x4c = 0x803dfbf4 and +0xac = 0x803dfc54,
- * both used by FUN_80214554 and fn_80214f50), which differ only in their two RGBA8 colours (const objects loaded from
+ * both used by MagicDust_Update and MagicDusts_Start), which differ only in their two RGBA8 colours (const objects loaded from
  * .sdata2 0x8047e330..0x8047e33c); the vectors are three-float V4 temporaries whose unset w is copied (the DOL stores
- * f5, never written). It also adds two small-data array holders, r13-0x65b0 and r13-0x65a8 ({count, data}: fn_80214450
+ * f5, never written). It also adds two small-data array holders, r13-0x65b0 and r13-0x65a8 ({count, data}: MagicDusts_Free
  * array-deletes the data, then clears data before count), whose constructor clears them in the same order.
  * GC .ctors entry 0x802de270 points to 0x8021505c; the catalogue supplies the unit initialiser name.
  * GC 802144b8 in 80214450 addresses sda_m65b0 from another function.

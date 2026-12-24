@@ -4,7 +4,7 @@ typedef struct Mg10 { char p[4]; int cnt; char q[4]; Sl10 *slots[8]; } Mg10;
 extern void __destroy_arr(void *, void *, int, int);
 extern void __dt__11SpriteAngleFv(void);
 extern void __dt__10SpriteRectFv(void);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 void SpriteManager_Free(Mg10 *m, int idx) {
     Sl10 *s;
     Sl10 **sp = (Sl10 **)((char *)m + idx * 4);
@@ -12,7 +12,7 @@ void SpriteManager_Free(Mg10 *m, int idx) {
     if (s) {
         __destroy_arr((char *)s + 0x180, (void *)__dt__11SpriteAngleFv, 1, 0x10);
         __destroy_arr((char *)s + 0x100, (void *)__dt__10SpriteRectFv, 4, 0x10);
-        fn_80268d78(s);
+        Memory_Free(s);
     }
     sp[3] = 0;
     m->cnt = m->cnt - 1;

@@ -8,7 +8,7 @@
 
 struct Item { char p0[0x20]; int index; };
 struct Effect { int type; int id; void *system; };
-extern "C" void fn_8027adac(Item *, void *, void *);
+extern "C" void HydrafireEffect_Start(Item *, void *, void *);
 struct HydrafirePool {
     int x0;
     u8 capacity;
@@ -25,7 +25,7 @@ Effect HydrafirePool::Start(void *arg) {
     effect.id = 0;
     effect.system = 0;
     if (count < capacity) {
-        fn_8027adac(active[count], arg, x2c);
+        HydrafireEffect_Start(active[count], arg, x2c);
         effect.id = active[count]->index;
         effect.system = this;
         effect.type = 0x1f;

@@ -12,6 +12,6 @@ struct HydraHeadEntity {    /* vtable 0x80323A9C */
     u8 x5c;
     void OnEnter();    /* vtable slot 0x124: put into the list of active entities */
 };
-extern "C" HydraHeads *fn_80155e18(void);
-extern "C" int fn_80149514(HydraHeads *, Character *, HydraHeadEntity *);
-void HydraHeadEntity::OnEnter() { x5c = fn_80149514(fn_80155e18(), character, this); }
+extern "C" HydraHeads *HydraHeads_Get(void);
+extern "C" int HydraHeads_AddMotherHead(HydraHeads *, Character *, HydraHeadEntity *);
+void HydraHeadEntity::OnEnter() { x5c = HydraHeads_AddMotherHead(HydraHeads_Get(), character, this); }

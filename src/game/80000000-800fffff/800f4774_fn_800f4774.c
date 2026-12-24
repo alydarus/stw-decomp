@@ -1,3 +1,0 @@
-/* fn_800f4774 @ 800f4774  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
-   In the class table at 0x803230f0 and 5 other tables. */
-void fn_800f4774(void) {}

@@ -15,7 +15,7 @@ extern const float sda2_m4784;
 extern const float sda2_m4780;
 extern const float sda2_m477c;
 extern const float sda2_m4778;
-extern void fn_80163bd8(void *);
+extern void CameraFocus_GetPosition(void *);
 extern void Ramp_set_angle(float *, float);
 extern void Ramp_set_by_length(float *, float, float, float);
 extern void LeashEye_apply_ramp(O *);
@@ -44,7 +44,7 @@ void LeashEye_edit_ramp_by_pad(O *o) {
         v = clamp(v, sda2_m477c, sda2_m4778);
         d = v - old;
     }
-    fn_80163bd8(o->camera->x58);
+    CameraFocus_GetPosition(o->camera->x58);
     if (sda2_m47d8 != d) {
         Ramp_set_angle(&o->pivot_x, v);
         Ramp_set_by_length(&o->pivot_x, o->pivot_x, o->pivot_z, o->xe8);

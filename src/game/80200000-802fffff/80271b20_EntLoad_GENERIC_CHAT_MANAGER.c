@@ -5,12 +5,12 @@ extern char D_8033E328[];
 
 void *__ct__24Ent_GENERIC_CHAT_MANAGERFv(void *);
 M2C_UNK Ent_GENERIC_CHAT_MANAGER_load_sounds(void *);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_80271b20(void *loader, void *context) {
     void *var_r31;
 
-    var_r31 = fn_80268b30(0x70, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x70, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
         var_r31 = __ct__24Ent_GENERIC_CHAT_MANAGERFv(var_r31);
     }

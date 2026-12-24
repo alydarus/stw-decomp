@@ -4,7 +4,7 @@
 
 #pragma exceptions off
 struct UNI_STRING { char p[4]; UNI_STRING(); };
-extern "C" void *fn_80268b30(int, char *, char *, int, int);
+extern "C" void *Memory_Alloc(int, char *, char *, int, int);
 extern "C" char D_80323258[], D_802fa548[];
 struct Base {
     int x0, x4, x8;
@@ -26,5 +26,5 @@ MenuActions::MenuActions() {
     x1c = 0;
     x20 = 8;
     x24 = 0;
-    x14 = (int *)fn_80268b30((x20 * 4 + 3) & ~3, D_80323258, D_802fa548 + 0x189, 0x38, 4);
+    x14 = (int *)Memory_Alloc((x20 * 4 + 3) & ~3, D_80323258, D_802fa548 + 0x189, 0x38, 4);
 }

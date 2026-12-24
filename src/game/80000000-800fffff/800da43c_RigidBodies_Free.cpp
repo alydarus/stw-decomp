@@ -9,12 +9,12 @@ struct E { int skeleton; int clip; X *body; int xc; void *x10; int matrices; cha
 struct P8 { char *p; int x4; };
 struct S64 { char p[0x64]; };
 struct O { E *bodies; int x4; void **names; int xc; P8 *skeletons; int x14; S64 *clips; int x1c; u32 body_count; u32 file_count; };
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void AnimClip_FreeData(S64 *);
-extern "C" void fn_800da92c(O *);
+extern "C" void RigidBodyArray_Free(O *);
 extern "C" void NameArray_Free(void ***);
-extern "C" void fn_800da86c(P8 **);
-extern "C" void fn_800da7b0(S64 **);
+extern "C" void RigidBodySkeletonArray_Free(P8 **);
+extern "C" void RigidBodyClipArray_Free(S64 **);
 extern "C" void RigidBodies_Free(O *o);
 void RigidBodies_Free(O *o) {
     E *e;
@@ -22,8 +22,8 @@ void RigidBodies_Free(O *o) {
     u32 j;
     for (i = 0; i < o->body_count; i++) {
         e = &o->bodies[i];
-        if (e->models) fn_80268d78(e->models - 0x10);
-        fn_80268d78(e->x10);
+        if (e->models) Memory_Free(e->models - 0x10);
+        Memory_Free(e->x10);
         e->skeleton = 0;
         e->clip = 0;
         if (e->body) {
@@ -34,13 +34,13 @@ void RigidBodies_Free(O *o) {
     }
     o->body_count = 0;
     for (j = 0; j < o->file_count; j++) {
-        fn_80268d78(o->names[j]);
-        if (o->skeletons[j].p) fn_80268d78(o->skeletons[j].p - 0x10);
+        Memory_Free(o->names[j]);
+        if (o->skeletons[j].p) Memory_Free(o->skeletons[j].p - 0x10);
         AnimClip_FreeData(&o->clips[j]);
     }
     o->file_count = 0;
-    fn_800da92c(o);
+    RigidBodyArray_Free(o);
     NameArray_Free(&o->names);
-    fn_800da86c(&o->skeletons);
-    fn_800da7b0(&o->clips);
+    RigidBodySkeletonArray_Free(&o->skeletons);
+    RigidBodyClipArray_Free(&o->clips);
 }

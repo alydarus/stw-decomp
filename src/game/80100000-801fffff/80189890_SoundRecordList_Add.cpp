@@ -29,8 +29,8 @@ typedef float f32;
 /* plain new of this file: memory name at 0x8032e2c8, 4-byte alignment */
 extern char D_8032e2c8[];
 extern int sda_m61a0;    /* alignment of the next memory blocks */
-extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
-inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8032e2c8, "GC_HW2_Release_Prefix.h", 51, 4); }
+extern "C" void *Memory_Alloc(u32 size, void *name, const char *file, int line, int align);
+inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2c8, "GC_HW2_Release_Prefix.h", 51, 4); }
 struct SoundRecord {    /* filled in by 0x80185384 */
     int x0;
     u8 x4a : 1, x4b : 1, x4c : 1, x4d : 1, x4e : 4;

@@ -76,7 +76,7 @@ extern "C" void fn_801f1b04(S *, In *, V4 *);
 extern "C" void LeashEye_update_turn(S *, In *, V4 *);
 extern "C" void fn_801f1b64(S *, In *, V4 *);
 extern "C" void LeashEye_hold_offset(S *, In *, V4 *);
-extern "C" void fn_802572e4(char *, In *, V4 *);
+extern "C" void Probe_Update(char *, In *, V4 *);
 extern "C" void LeashEye_update_debug_edit(S *);
 extern "C" void LeashEye_Update(S *s, const In *in, V4 *out) {
     u8 same;
@@ -122,7 +122,7 @@ extern "C" void LeashEye_Update(S *s, const In *in, V4 *out) {
     if (!s->f34() && !s->x20->ba8) fn_801f1b04(s, (In *)in, out);
     if (s->x20->ba8) LeashEye_update_turn(s, (In *)in, out);
     if (s->f34()) fn_801f1b64(s, (In *)in, out);
-    fn_802572e4(s->xec, (In *)in, out);
+    Probe_Update(s->xec, (In *)in, out);
     if (!s->b26 && s->x20->x60->f14()) s->b27 = 0;
     else if (s->b26) s->b27 = 1;
     LeashEye_hold_offset(s, (In *)in, out);

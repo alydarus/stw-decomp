@@ -80,9 +80,9 @@ extern "C" {
 extern char D_803af484[];    /* the sounds of this character */
 extern Clock D_80360434;
 extern void *sda_m6b50;
-void fn_80204340(void *sounds, int which, Model *);
-s8 fn_8017b990(void *, Model *, Target *, Vector *at);    /* fires; gives the shot */
-void fn_8017b954(void *, int shot, int left);            /* lets the shot go */
+void SoundEvents_PlayOnCharacter(void *sounds, int which, Model *);
+s8 Ent_NEG_PICKUP_new_shot(void *, Model *, Target *, Vector *at);    /* fires; gives the shot */
+void Ent_NEG_PICKUP_launch_shot(void *, int shot, int left);            /* lets the shot go */
 }
 enum { AIM, X1, WAIT, VOLLEY, DONE };
 struct HoverBase {
@@ -113,11 +113,11 @@ void Act63_PowerballVolley::Update() {
     case AIM: {
         Model *m = model;
         if (m->time >= 0.05f * (float)m->Playing()->fire) {
-            fn_80204340(D_803af484, 2, model);
+            SoundEvents_PlayOnCharacter(D_803af484, 2, model);
             const Matrix *bone = model->Bone(9);
             Vector at;
             at.Set(bone->m[0][3], bone->m[1][3], bone->m[2][3], w);
-            shot = fn_8017b990(k, model, target, &at);
+            shot = Ent_NEG_PICKUP_new_shot(k, model, target, &at);
             state = X1;
         }
         break;
@@ -134,20 +134,20 @@ void Act63_PowerballVolley::Update() {
         Animation *a = m->Playing();
         wait -= D_80360434.step;
         if (wait <= 0.0f) {
-            fn_80204340(D_803af484, 3, model);
-            fn_80204340(D_803af484, 4, model);
-            fn_8017b954(k, shot, left);
+            SoundEvents_PlayOnCharacter(D_803af484, 3, model);
+            SoundEvents_PlayOnCharacter(D_803af484, 4, model);
+            Ent_NEG_PICKUP_launch_shot(k, shot, left);
             left--;
             wait = interval;
             if (left != 0) {
                 const Matrix *bone = model->Bone(9);
                 Vector at;
                 at.Set(bone->m[0][3], bone->m[1][3], bone->m[2][3], w);
-                shot = fn_8017b990(k, model, target, &at);
+                shot = Ent_NEG_PICKUP_new_shot(k, model, target, &at);
             } else {
                 shot = -1;
                 state = DONE;
-                fn_80204340(D_803af484, 5, model);
+                SoundEvents_PlayOnCharacter(D_803af484, 5, model);
             }
         } else {
             m = model;

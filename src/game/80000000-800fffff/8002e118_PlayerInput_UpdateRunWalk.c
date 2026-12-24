@@ -7,7 +7,7 @@ typedef struct { char p[4]; u8 x4; char p5[0x18 - 5]; float dir_x, dir_y, dir_z;
 typedef struct { char p[0x51]; u8 x51; } G;
 typedef struct { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; Q *pad; } O;
 extern G D_803a64dc;
-extern void fn_800a22f0(char *, float);
+extern void Tactics_SetTypeRunSpeed(char *, float);
 extern u8 fn_80040be4(Character *);
 extern void fn_8001fd10(ActivityData *, V3 *);
 extern void fn_8001fca8(ActivityData *, V3 *);
@@ -21,8 +21,8 @@ void PlayerInput_UpdateRunWalk(O *o) {
         o->owner->flags235.b0 = 1;
         if (o->pad->x4) {
             u8 f;
-            if (D_803a64dc.x51) fn_800a22f0((char *)&o->owner->health, 3.0f);
-            else fn_800a22f0((char *)&o->owner->health, 1.100000023841858f);
+            if (D_803a64dc.x51) Tactics_SetTypeRunSpeed((char *)&o->owner->health, 3.0f);
+            else Tactics_SetTypeRunSpeed((char *)&o->owner->health, 1.100000023841858f);
             f = 0;
             if (fn_80040be4(o->owner)) f = 1;
             else if (o->pad->magnitude < 0.800000011920929f) f = 1;

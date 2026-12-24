@@ -14,5 +14,5 @@ struct RespawnEntity {    /* vtable 0x8032B9E0 */
 };
 extern char D_8035b330[];    /* the entity manager */
 extern "C" Ent_CHARACTER *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
-extern "C" void fn_80172270(Ent_CHARACTER *, const Vec4 *pos, f32 angle);    /* puts its character back into the world */
-void RespawnEntity::Trigger() { fn_80172270(EntityManager_get_entity_mapped(D_8035b330, pointId), &pos, angle); }
+extern "C" void Ent_CHARACTER_RespawnAt(Ent_CHARACTER *, const Vec4 *pos, f32 angle);    /* puts its character back into the world */
+void RespawnEntity::Trigger() { Ent_CHARACTER_RespawnAt(EntityManager_get_entity_mapped(D_8035b330, pointId), &pos, angle); }

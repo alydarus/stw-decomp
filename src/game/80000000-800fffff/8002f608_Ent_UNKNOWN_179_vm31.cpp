@@ -1,10 +1,10 @@
 /* 8002f608 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__10NamedOrderFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete[](void *p) { fn_80268d78(p); }
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete[](void *p) { Memory_Free(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned short u16;

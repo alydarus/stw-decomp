@@ -10,7 +10,7 @@ extern float D_803c8514[16];
 extern void __ct__9ModelTintFv(void);
 extern void __ct__8Matrix44Fv(void);
 extern void __ct__12ArrowEmitterFiUi(void *, int, int);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __construct_array(void *, void *, void *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803019b8
@@ -30,7 +30,7 @@ O *__ct__6ArrowsFv(O *o) {
     o->pool.used = 0;
     o->pool.sprites = 0;
     n = o->pool.count;
-    o->pool.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->pool.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->pool.count; i++) {
     }
     o->pool2.count = 2;
@@ -38,7 +38,7 @@ O *__ct__6ArrowsFv(O *o) {
     o->pool2.used = 0;
     o->pool2.sprites = 0;
     n = o->pool2.count;
-    o->pool2.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->pool2.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->pool2.count; i++) {
     }
     __ct__12ArrowEmitterFiUi(o->x20, 0, 0x28);
@@ -47,7 +47,7 @@ O *__ct__6ArrowsFv(O *o) {
     o->pool3.used = 0;
     o->pool3.sprites = 0;
     n = o->pool3.count;
-    o->pool3.sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->pool3.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->pool3.count; i++) {
     }
     o->next3 = 0;
@@ -56,7 +56,7 @@ O *__ct__6ArrowsFv(O *o) {
     o->trail_used = 0;
     o->trail_sprites = 0;
     n = o->trail_count;
-    o->trail_sprites = __construct_new_array(fn_80268b30(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->trail_sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->trail_count; i++) {
     }
     o->trail_next = 0;

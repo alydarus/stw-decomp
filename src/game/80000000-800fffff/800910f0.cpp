@@ -32,14 +32,14 @@ void __ct__13CharacterKindFv(void *);
 void SharedTextures_ctor(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
-void *fn_80268b30(int, char *, const char *, int, int);
-void fn_8020c844(CharacterMesh *, char *, int);
-void fn_8020e388(void *, char *);
+void *Memory_Alloc(int, char *, const char *, int, int);
+void CharacterMesh_Load(CharacterMesh *, char *, int);
+void CharacterTexture_Load(void *, char *);
 void __ct__8FileNameFiPCc(Outfit *, int, char *);
 u8 fn_8008e920(Outfit *, int, int, Choice *);
 void ItemList_Init(void *, Outfit *);
-void fn_802731e8(void *, char *);
-void fn_8009196c(void *, char *);
+void MorphTargets_Load(void *, char *);
+void CharacterMesh_LoadShadow(void *, char *);
 }
 struct CharacterMesh {
     char p[0x218];
@@ -61,7 +61,7 @@ static const char *operatorName[4] = { "+", "-", "*", "/" };
 /* text used by the function that comes before this one in the file, in pool order from 0x802f44a9 */
 static const char *earlierText[4] = { "standard", "shiney", "metallic", "shadow" };
 /* the memory version of new; its file and line come from the shared prefix header (arguments at 0x80091210) */
-inline void *operator new(unsigned long size) { return fn_80268b30(size, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(unsigned long size) { return Memory_Alloc(size, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* the textures of one part of the outfit */
 struct ModelSet {
     ModelSet();     /* 0x800989a8 */
@@ -77,32 +77,32 @@ struct ModelSet {
         if (c.standard) {
             strcpy(name, c.path);
             strcat(name, "standard");
-            fn_8020c844(&standard, name, 0);
+            CharacterMesh_Load(&standard, name, 0);
             on = 1;
         }
         if (c.second) {
             strcpy(name, c.path);
             strcat(name, "standard");
-            fn_8020c844(&second, name, 0);
+            CharacterMesh_Load(&second, name, 0);
             on = 1;
         }
         if (c.shiney) {
             gloss = c.shiney;
             strcpy(name, c.path);
             strcat(name, "shiney");
-            fn_8020c844(&shiney, name, 1);
+            CharacterMesh_Load(&shiney, name, 1);
             on = 1;
         }
         if (c.metallic) {
             strcpy(name, c.path);
             strcat(name, "metallic");
-            fn_8020c844(&metallic, name, 0);
+            CharacterMesh_Load(&metallic, name, 0);
             on = 1;
         }
         if (c.shadow && on) {
             strcpy(name, c.path);
             strcat(name, "shadow");
-            fn_8009196c(&shadow, name);
+            CharacterMesh_LoadShadow(&shadow, name);
         }
     }
 };
@@ -116,13 +116,13 @@ struct Skin {
         if (c.standard) {
             strcpy(name, c.path);
             strcat(name, "standard");
-            fn_8020c844(&standard, name, 0);
+            CharacterMesh_Load(&standard, name, 0);
         }
         if (c.shiney) {
             gloss = c.shiney;
             strcpy(name, c.path);
             strcat(name, "shiney");
-            fn_8020c844(&shiney, name, 1);
+            CharacterMesh_Load(&shiney, name, 1);
         }
     }
 };
@@ -188,14 +188,14 @@ Body::Body() {
     skin.Load(choice);
     strcpy(name, choice.path);
     strcat(name, "TEXTURE");
-    fn_8020e388(&files, name);
+    CharacterTexture_Load(&files, name);
     sda_m7310 = new TextureFile;
     strcpy(name, choice.path);
     strcat(name, "TEXTURE_EXTRAS");
-    fn_8020e388(sda_m7310, name);
+    CharacterTexture_Load(sda_m7310, name);
     strcpy(name, choice.path);
     strcat(name, "face");
-    fn_802731e8(&faces, name);
+    MorphTargets_Load(&faces, name);
     for (u32 i = 0; i < 8; i++) {
         if (fn_8008e920(&outfit, 0, i, &choice)) part[i].Load(choice);
     }

@@ -1,7 +1,7 @@
 /* 800e5020 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__7EmitterFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 
 struct LadonParticle {
     int x0[19];
@@ -16,6 +16,6 @@ struct Emitter {
     char p0[0x528];
     EntrySet entries;    /* its destructor is inlined: the null test of this + 0x528 at 0x800e503c */
     ~Emitter();
-    void operator delete(void *p) { fn_80268d78(p); }
+    void operator delete(void *p) { Memory_Free(p); }
 };
 Emitter::~Emitter() {}

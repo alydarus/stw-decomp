@@ -10,8 +10,8 @@
    x1c is not filled here either, the setup function copies it as it is (0x8027c3d0). */
 typedef unsigned char u8;
 extern "C" char D_8033e328[];
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -55,7 +55,7 @@ public:
     char p0[0x48];
     Ent_INTENSE_LIGHTSOURCE();    /* 0x8027c30c */
 };
-extern "C" void fn_8027c3d0(Ent_INTENSE_LIGHTSOURCE *, const Setup *);
+extern "C" void Ent_INTENSE_LIGHTSOURCE_init(Ent_INTENSE_LIGHTSOURCE *, const Setup *);
 extern "C" Ent_INTENSE_LIGHTSOURCE *fn_80270efc(void *, Record **record) {
     Record *r = *record;
     Ent_INTENSE_LIGHTSOURCE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_INTENSE_LIGHTSOURCE;
@@ -66,6 +66,6 @@ extern "C" Ent_INTENSE_LIGHTSOURCE *fn_80270efc(void *, Record **record) {
     s.x18.set(r->red, r->green, r->blue);
     s.x1b = true;
     s.x2c = r->x50;
-    fn_8027c3d0(o, &s);
+    Ent_INTENSE_LIGHTSOURCE_init(o, &s);
     return o;
 }

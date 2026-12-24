@@ -31,9 +31,9 @@ struct Entry {
 };
 extern "C" {
 extern u32 D_803a9240[];    /* for each sound group: the index of the stream it plays */
-u8 fn_8015b128(u32 group);
-u8 fn_8015b440(u32 group);
-void fn_8015b354(u32 group);
+u8 SoundStreams_IsPlaying(u32 group);
+u8 SoundStreams_IsStarting(u32 group);
+void SoundStreams_Stop(u32 group);
 }
 static inline u32 PlayingIndex(u32 group) { return D_803a9240[group]; }
 struct EffectF3 : Effect {    /* vtable 0x8032500C */
@@ -44,8 +44,8 @@ struct EffectF3 : Effect {    /* vtable 0x8032500C */
 void EffectF3::Stop() {
     requested = 0;
     if (entry) {
-        if (fn_8015b128(entry->group) || fn_8015b440(entry->group)) {
-            if (entry->index == PlayingIndex(entry->group)) fn_8015b354(entry->group);
+        if (SoundStreams_IsPlaying(entry->group) || SoundStreams_IsStarting(entry->group)) {
+            if (entry->index == PlayingIndex(entry->group)) SoundStreams_Stop(entry->group);
         }
     }
     if (next) next->Stop();

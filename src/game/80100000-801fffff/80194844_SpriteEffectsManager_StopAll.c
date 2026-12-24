@@ -12,32 +12,32 @@ typedef struct World {
 
 void SampledEffectPool_StopAll(void *s);
 void FreeAll__10SpritePoolFv(void *s);
-void fn_80288b84(void *s);
-void fn_80220244(void *s);
-void fn_80208b48(void *s);
+void PowerdustPool_StopAll(void *s);
+void MagicDustPool_StopAll(void *s);
+void DeathfogPool_StopAll(void *s);
 void PickupPool_StopAll(void *s);
 void TorchEffects_Reset(void *s);
 void ImpactPool_StopAll(void *s);
-void fn_80249678(void *s);
-void fn_8027ca44(void *s);
+void GassedPool_StopAll(void *s);
+void VaporisedPool_StopAll(void *s);
 void FireEffects_stop_all(void *s);
 void FireballPool_StopAll(void *s);
 void PriestessBallPool_StopAll(void *s);
-void fn_80293424(void *s);
+void PriestessSteamPool_StopAll(void *s);
 void stop_all__18FlamethrowerEffectFv(void *s);
 void LadonEffects_Reset(void *s);
 void BloodgushEffect_stop_all(void *s);
-void fn_80244250(void *s);
+void DirtPlumePool_StopAll(void *s);
 void SparkEffects_stop_all(void *s);
-void fn_8020e9fc(void *s);
-void fn_802256dc(void *s);
+void FlashPool_StopAll(void *s);
+void ShrinePool_StopAll(void *s);
 void StopAll__19CharacterBreathPoolFv(void *s);
 void StopAll__17MinataurSnortPoolFv(void *s);
-void fn_8024c6ec(void *s);
-void fn_80260a80(void *s);
-void fn_80276d98(void *s);
+void BangPool_StopAll(void *s);
+void AresFirePool_StopAll(void *s);
+void CharacterFirePool_StopAll(void *s);
 void StopAll__13HydrafirePoolFv(void *s);
-void fn_8027dc18(void *s);
+void LadonDecayPool_StopAll(void *s);
 void SpriteEffectsManager_RemoveDebugTexts(World *w);
 
 void SpriteEffectsManager_StopAll(World *w)
@@ -49,13 +49,13 @@ void SpriteEffectsManager_StopAll(World *w)
         FreeAll__10SpritePoolFv(w->sys[1]);
     }
     if (w->sys[2]) {
-        fn_80288b84(w->sys[2]);
+        PowerdustPool_StopAll(w->sys[2]);
     }
     if (w->sys[3]) {
-        fn_80220244(w->sys[3]);
+        MagicDustPool_StopAll(w->sys[3]);
     }
     if (w->sys[4]) {
-        fn_80208b48(w->sys[4]);
+        DeathfogPool_StopAll(w->sys[4]);
     }
     if (w->sys[5]) {
         PickupPool_StopAll(w->sys[5]);
@@ -70,13 +70,13 @@ void SpriteEffectsManager_StopAll(World *w)
         SparkEffects_stop_all(w->sys[18]);
     }
     if (w->sys[19]) {
-        fn_8020e9fc(w->sys[19]);
+        FlashPool_StopAll(w->sys[19]);
     }
     if (w->sys[8]) {
-        fn_80249678(w->sys[8]);
+        GassedPool_StopAll(w->sys[8]);
     }
     if (w->sys[9]) {
-        fn_8027ca44(w->sys[9]);
+        VaporisedPool_StopAll(w->sys[9]);
     }
     if (w->sys[10]) {
         FireEffects_stop_all(w->sys[10]);
@@ -88,7 +88,7 @@ void SpriteEffectsManager_StopAll(World *w)
         PriestessBallPool_StopAll(w->sys[12]);
     }
     if (w->sys[13]) {
-        fn_80293424(w->sys[13]);
+        PriestessSteamPool_StopAll(w->sys[13]);
     }
     if (w->sys[14]) {
         stop_all__18FlamethrowerEffectFv(w->sys[14]);
@@ -100,10 +100,10 @@ void SpriteEffectsManager_StopAll(World *w)
         BloodgushEffect_stop_all(w->sys[16]);
     }
     if (w->sys[17]) {
-        fn_80244250(w->sys[17]);
+        DirtPlumePool_StopAll(w->sys[17]);
     }
     if (w->sys[20]) {
-        fn_802256dc(w->sys[20]);
+        ShrinePool_StopAll(w->sys[20]);
     }
     if (w->sys[21]) {
         StopAll__19CharacterBreathPoolFv(w->sys[21]);
@@ -112,19 +112,19 @@ void SpriteEffectsManager_StopAll(World *w)
         StopAll__17MinataurSnortPoolFv(w->sys[22]);
     }
     if (w->sys[23]) {
-        fn_8024c6ec(w->sys[23]);
+        BangPool_StopAll(w->sys[23]);
     }
     if (w->sys[24]) {
-        fn_80260a80(w->sys[24]);
+        AresFirePool_StopAll(w->sys[24]);
     }
     if (w->sys[25]) {
-        fn_80276d98(w->sys[25]);
+        CharacterFirePool_StopAll(w->sys[25]);
     }
     if (w->sys[26]) {
         StopAll__13HydrafirePoolFv(w->sys[26]);
     }
     if (w->sys[27]) {
-        fn_8027dc18(w->sys[27]);
+        LadonDecayPool_StopAll(w->sys[27]);
     }
     SpriteEffectsManager_RemoveDebugTexts(w);
     w->x0 = 0.0f;

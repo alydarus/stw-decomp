@@ -82,18 +82,18 @@ extern SaveGame D_803a7b14;
 extern DebugMenu D_803a64dc;
 extern Clock D_80360434;
 extern u32 D_804575a0[];
-void fn_800dfb2c(void *);
+void SceneLighting_HideLetterbox(void *);
 void SceneLighting_Reset(Mission *);
 void SceneLighting_StartSlowDown(Mission *);
 void Stop__7DisplayFv(void *);
 void Character_Freeze(Player *, int);
-void fn_8015ab28(void);
+void SoundMixer_FadeOutSfxAndSpeech(void);
 char *TextManager_GetText(Texts *, int, int);
 void sprintf(char *, const char *, ...);
 int Font_PrintText(void *, char *, V4 *, TextBox *, Colour *, int, int, f32, f32);
 u8 HighScores_Insert(int);
-u8 fn_800dc514(u8 *, u8 *);
-void fn_80159668(int, f32);
+u8 MaxByteRef(u8 *, u8 *);
+void SoundMixer_SetVolume(int, f32);
 void EntityManager_change_level_by_name(EntityManager *, char *);
 f32 Score_GetTime(Score *);
 u8 PlayerProgress_GetSecrets(PlayerProgress *);
@@ -149,7 +149,7 @@ extern "C" void GameState_Update(GameState *game) {
         if (sda_m7508 != 0x1f) {
             if (D_8038d9e0.slow_down.active == 0) {
                 PadList *pads;
-                fn_800dfb2c(&D_8038d9e0);
+                SceneLighting_HideLetterbox(&D_8038d9e0);
                 SceneLighting_Reset(&D_8038d9e0);
                 SceneLighting_StartSlowDown(&D_8038d9e0);
                 Stop__7DisplayFv(sda_m7504);
@@ -157,7 +157,7 @@ extern "C" void GameState_Update(GameState *game) {
                 pads = D_80365d8c.game_pads;
                 if (pads->count > -1) pads->count--;
                 if (game->state == 3) {
-                    fn_8015ab28();
+                    SoundMixer_FadeOutSfxAndSpeech();
                     if (game->killed_effect && !game->killed_effect_played) {
                         v.x = 0.0f;
                         v.y = 0.0f;
@@ -192,7 +192,7 @@ extern "C" void GameState_Update(GameState *game) {
             pos.z = 0.0f;
             switch (game->state) {
             case 1:
-                fn_8015ab28();
+                SoundMixer_FadeOutSfxAndSpeech();
                 if (sda_m74e0) {
                     sprintf(title, TextManager_GetText(&D_80361bf8, MISSION_SUCCESS, 0));
                     game->title_text = Font_PrintText(D_80361bf8.font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
@@ -206,7 +206,7 @@ extern "C" void GameState_Update(GameState *game) {
                         u8 level;
                         u8 *last = &D_803a7ed0.last_level;
                         level = sda_m7508;
-                        *last = fn_800dc514(&level, last);
+                        *last = MaxByteRef(&level, last);
                         sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
                     }
                     D_803a7b14.checkpoint = 999;
@@ -221,7 +221,7 @@ extern "C" void GameState_Update(GameState *game) {
                 break;
             case 2: {
                 Texts *texts;
-                fn_8015ab28();
+                SoundMixer_FadeOutSfxAndSpeech();
                 sprintf(title, TextManager_GetText(&D_80361bf8, MISSION_FAILED, 0));
                 texts = &D_80361bf8;
                 game->title_text = Font_PrintText(texts->font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
@@ -250,9 +250,9 @@ extern "C" void GameState_Update(GameState *game) {
                 pos.y = 224.0f;
                 break;
             case 4:
-                fn_80159668(3, 0.0f);
-                fn_80159668(2, 0.0f);
-                fn_80159668(1, 0.0f);
+                SoundMixer_SetVolume(3, 0.0f);
+                SoundMixer_SetVolume(2, 0.0f);
+                SoundMixer_SetVolume(1, 0.0f);
                 EntityManager_change_level_by_name(&D_8035b330, "fe_main");
                 return;
             case 5:

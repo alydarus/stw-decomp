@@ -54,7 +54,7 @@ void fn_8001ea34(Activity *);
 void fn_80020ddc(Activity *, Vec4 *);
 double cos(double);
 double sin(double);
-void fn_8015e46c(void *, int, int);
+void SoundSystem_PlayCharacterSound(void *, int, int);
 int Character_ApplyDamage(Character *, int, Character *, int);
 void Character_TakeChargeWallDamage(Character *);
 }
@@ -115,7 +115,7 @@ void Character_TakeChargeWallDamage(Character *c) {
         int dmg = onVictim(c, c->GetAttackDamage(&impact, &deny_remap, c));
         bool dead = Character_ApplyDamage(c, dmg, 0, 0) == 0;
         if (dead) {
-            fn_8015e46c(c, 0x11, -1);
+            SoundSystem_PlayCharacterSound(c, 0x11, -1);
             c->activity.End();
             float angle = c->yaw;
             float co = (float)cos(angle);

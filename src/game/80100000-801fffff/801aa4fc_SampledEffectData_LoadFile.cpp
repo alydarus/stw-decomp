@@ -19,11 +19,11 @@ static const char *samplesFileName = "samples.dat";    /* 0x803011ca, the next s
 extern "C" {
 extern char D_8032eab8[];
 void CopyBytes(void *, void *, u32);
-void fn_80268d78(void *);
-void *fn_80268b30(u32, char *, const char *, int, int);
+void Memory_Free(void *);
+void *Memory_Alloc(u32, char *, const char *, int, int);
 }
-inline void *operator new[](size_t size) { return fn_80268b30(size, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 /* the data files are little endian */
 static inline u16 Swapped(u16 x) { return ((x << 8) & 0xff00) | ((x >> 8) & 0xff); }
 static inline void Swap(u16 &x) { x = ((x << 8) & 0xff00) | ((x >> 8) & 0xff); }

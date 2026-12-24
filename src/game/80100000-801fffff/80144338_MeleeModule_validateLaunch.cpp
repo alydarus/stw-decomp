@@ -17,12 +17,12 @@ extern char sda13_m6630;
 extern "C" {
 void Path_MoveTo(void *, void *, void *);
 TAB *AttackTable_get(Character *);
-void fn_80127174(void *);
-void fn_80142738(Mod *, int);
-void fn_80143e74(Mod *, int);
-int fn_80144774(Rec *);
-u8 fn_801448c0(Mod *, u8, f32);
-u8 fn_80144a10(Mod *);
+void TargetModule_request_no_target(void *);
+void MeleeModule_set_state(Mod *, int);
+void MeleeModule_roll_attack(Mod *, int);
+int TargetModule_classify_range(Rec *);
+u8 MeleeModule_can_hit_target_now(Mod *, u8, f32);
+u8 MeleeModule_launch(Mod *);
 f32 Rng_float(char *);
 }
 static inline u16 Info(TAB *t, u32 c) { u16 *p = (u16 *)t; return p[c + 0x15]; }
@@ -42,10 +42,10 @@ extern "C" int MeleeModule_validateLaunch(Mod *m) {
     f32 o;
     f32 junk;
     u8 cls;
-    if (fn_801448c0(m, (Info(AttackTable_get(m->host), cur) >> 5) & 1, m->x88) == 0) {
+    if (MeleeModule_can_hit_target_now(m, (Info(AttackTable_get(m->host), cur) >> 5) & 1, m->x88) == 0) {
         f32 v, s;
         if (m->x84 < 2.20000005f) {
-            fn_80143e74(m, 1);
+            MeleeModule_roll_attack(m, 1);
         }
         ResetSel(m);
         m->x90 = 0;
@@ -60,10 +60,10 @@ extern "C" int MeleeModule_validateLaunch(Mod *m) {
         s = v * Rng_float(&sda13_m6630);
         { f32 z = 0.0f; m->x4c = 0.5f * s + z; }
         m->x4c = 0.5f * v + m->x4c;
-        fn_80142738(m, 3);
+        MeleeModule_set_state(m, 3);
         return 0;
     }
-    if (m->state == 3 && fn_80144a10(m) == 0) {
+    if (m->state == 3 && MeleeModule_launch(m) == 0) {
         return 0;
     }
     o = m->x54;
@@ -88,7 +88,7 @@ extern "C" int MeleeModule_validateLaunch(Mod *m) {
         r->x3c.b3 = 1;
         r->x74.b7 = (Info(tab, idx) >> 5) & 1;
     }
-    cls = fn_80144774(m->rec);
+    cls = TargetModule_classify_range(m->rec);
     if (cls == 8) {
         Nav *n = m->nav;
         u8 v4;
@@ -107,7 +107,7 @@ extern "C" int MeleeModule_validateLaunch(Mod *m) {
             p = n->npc;
             if (p != 0 && p->flags23a.b3) {
                 n->x66.b2 = 1;
-                fn_80127174(n->host);
+                TargetModule_request_no_target(n->host);
             } else if (p != 0 && p->flags234.b0) {
                 u8 c = 0;
                 if ((u32)p->ladder != 0 && !p->flags56c.b2) {

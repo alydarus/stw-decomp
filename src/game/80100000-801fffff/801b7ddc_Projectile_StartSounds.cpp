@@ -34,8 +34,8 @@ struct Obj {
 };
 
 extern "C" {
-void fn_8015a14c(int msg, Obj *o, int arg);
-void fn_80159fc0(int msg, void *who);
+void SoundSystem_PlayAt(int msg, Obj *o, int arg);
+void SoundSystem_PlayWeaponSound(int msg, void *who);
 u8 fn_80264810(SoundStream *s);
 void FxHandle_stop(Sound *s);
 void Projectile_SetFlySound(Obj *o);
@@ -66,14 +66,14 @@ extern "C" void Projectile_StartSounds(Obj *o)
 {
     if (o->mode == 1) {
         if (o->target->GetCharacter()) {
-            if (o->f64.b20 || o->f64.b40) fn_8015a14c(0x21, o, 0);
-            else if (o->f64.b80) fn_8015a14c(0x20, o, 0);
-            else fn_8015a14c(0x1f, o, 0);
+            if (o->f64.b20 || o->f64.b40) SoundSystem_PlayAt(0x21, o, 0);
+            else if (o->f64.b80) SoundSystem_PlayAt(0x20, o, 0);
+            else SoundSystem_PlayAt(0x1f, o, 0);
         }
     } else if (o->mode == 4) {
-        fn_8015a14c(0x1e, o, 0);
+        SoundSystem_PlayAt(0x1e, o, 0);
     } else if (o->mode == 2 && o->target->GetCharacter()) {
-        fn_80159fc0(0x1b, o->target->GetCharacter());
+        SoundSystem_PlayWeaponSound(0x1b, o->target->GetCharacter());
     }
     if (o->sound.handle) {
         if (playing(&o->sound)) FxHandle_stop(&o->sound);

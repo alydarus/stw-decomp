@@ -16,9 +16,9 @@ extern char D_80300d30[0x200];
 extern int stricmp(void *, char *);
 extern void PriestessPagePool_Init(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, char *, int, int);
+extern void *Memory_Alloc(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void PriestessBall_Init(void *, int, char *, u8 *);
 extern void PriestessBall_ctor(void);
 extern void PriestessBall_dtor(void);
@@ -58,16 +58,16 @@ void PriestessBallPool_Init(O *o, int key, const Cfg *cfg) {
         o->xc = 0;
     }
     if (n) {
-        void *m = fn_80268b30(n * 0x1a98 + 0x10, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
+        void *m = Memory_Alloc(n * 0x1a98 + 0x10, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
         o->xc = __construct_new_array(m, (char *)PriestessBall_ctor, PriestessBall_dtor, 0x1a98, n);
     }
     n2 = o->x4;
     if (o->x10) {
-        fn_80268d78(o->x10);
+        Memory_Free(o->x10);
         o->x10 = 0;
     }
     if (n2) {
-        o->x10 = fn_80268b30(n2 * 4, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
+        o->x10 = Memory_Alloc(n2 * 4, D_8032ea10, D_80300d30 + 0x180, 0x38, 4);
     }
     for (k = 0; k < o->x4; k++) {
         PriestessBall_Init(o->xc + k * 0x1a98, k, o->x14, &o->x30);

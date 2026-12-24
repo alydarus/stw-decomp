@@ -11,9 +11,9 @@ typedef struct {
     E10 x38[0x40];
     E4 x438[0x40];
 } T;
-void fn_801ff694(void);
+void SparkParticle_ctor(void);
 void SparkParticle_dtor(void);
-void fn_801ff654(void);
+void SparkSlot_ctor(void);
 void SparkSlot_dtor(void);
 void __construct_array(void *, void (*)(void), void (*)(void), s32, s32);
 
@@ -27,7 +27,7 @@ T *Spark_ctor(T *t) {
     t->x28 = zero;
     t->x2c = zero;
     t->x30 = zero;
-    __construct_array(t->x38, fn_801ff694, SparkParticle_dtor, sizeof(E10), 0x40);
-    __construct_array(t->x438, fn_801ff654, SparkSlot_dtor, sizeof(E4), 0x40);
+    __construct_array(t->x38, SparkParticle_ctor, SparkParticle_dtor, sizeof(E10), 0x40);
+    __construct_array(t->x438, SparkSlot_ctor, SparkSlot_dtor, sizeof(E4), 0x40);
     return t;
 }

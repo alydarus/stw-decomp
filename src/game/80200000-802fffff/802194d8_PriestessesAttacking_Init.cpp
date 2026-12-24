@@ -1,8 +1,8 @@
 /* 802194d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__20PriestessesAttackingFi */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete[](void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete[](void *p) { Memory_Free(p); }
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -26,8 +26,8 @@ struct PriestessAttack {
     void setup(int i);
 };
 struct PriestessesAttacking { int x0; int x4; PriestessAttack *x8; PriestessAttack **xc; void Init(int n); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_80359ce0[];
 extern char D_80339930[];
 extern char D_80307400[];

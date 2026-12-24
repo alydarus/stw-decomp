@@ -21,7 +21,7 @@ u16 Impact_ToDeathImpact(u16);
 int Character_ApplyDamage(Character *, u32, Character *, int);
 u8 Character_TakeSimpleDamage(Character *, u32, Character *);
 void Score_fatality(char *, u8, int);
-void fn_8015e46c(Character *, int, int);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
 void Speech_react_to_hit(Character *);
 void Speech_say_line5_if_near(Character *);
 void Speech_say_line6_if_near(Character *);
@@ -65,19 +65,19 @@ extern "C" void Character_TakeImpact(Character *c, u16 type, Character *src, u32
     }
     if (!c->flags23a.b6) {
         if (!killed) {
-            fn_8015e46c(c, 0xf, -1);
+            SoundSystem_PlayCharacterSound(c, 0xf, -1);
             if (src) {
                 if (src == sda_m7708) Speech_react_to_hit(c);
                 else Speech_say_line5_if_near(src);
             }
         } else {
-            fn_8015e46c(c, 0x2b, -1);
+            SoundSystem_PlayCharacterSound(c, 0x2b, -1);
             if (src) {
                 Speech_say_line6_if_near(src);
-                if (src->anim.clip_id == 0x66) fn_8015e46c(c, 0x2f, -1);
-                else fn_8015e46c(c, 0x11, -1);
+                if (src->anim.clip_id == 0x66) SoundSystem_PlayCharacterSound(c, 0x2f, -1);
+                else SoundSystem_PlayCharacterSound(c, 0x11, -1);
             } else {
-                fn_8015e46c(c, 0x11, -1);
+                SoundSystem_PlayCharacterSound(c, 0x11, -1);
             }
         }
     }

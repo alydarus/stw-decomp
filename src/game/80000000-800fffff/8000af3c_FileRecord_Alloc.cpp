@@ -5,8 +5,8 @@
 
 
 typedef unsigned int u32;
-extern "C" void *fn_80268b30(u32, char *, char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, char *, char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" char D_803115d0[];
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -22,7 +22,7 @@ static const char *earlierText[2] = {
     "Do %d about the DVD\n",
     "Unknown DVD code %d\n",
 };
-static inline void *Allocate(u32 size) { return fn_80268b30(size, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+static inline void *Allocate(u32 size) { return Memory_Alloc(size, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* a growing array */
 template <class E> struct Array {
     E *item;
@@ -36,7 +36,7 @@ template <class E> struct Array {
         count = 0;
         item = (E *)Allocate(words << 2);
         for (u32 i = 0; i < kept; i++) item[count++] = old[i];
-        fn_80268d78(old);
+        Memory_Free(old);
     }
     void PushBack(const E &e) {
         if (count == room) Grow();
@@ -57,7 +57,7 @@ struct Entry {
     int bufferSize, streamOffset;
     Triple last;
     Entry() : buffer(0) { place.owner = 0; }
-    ~Entry() { if (buffer) fn_80268d78(buffer); }
+    ~Entry() { if (buffer) Memory_Free(buffer); }
 };
 struct FileRecord { char p0[0x48]; int streamOffset; };
 struct ItemPool {

@@ -80,14 +80,14 @@ extern World D_8035B330;
 struct Nq : VT { char x4[0x34 - 4]; int x34; int x38; float x3c; char x40[8]; unsigned char x48; };
 extern "C" int Entity_is_enabled(void *);
 extern "C" void fn_80066840(void *);
-extern "C" void fn_80174c70(void *);
+extern "C" void Ent_MULTIMANAGER_clear_triggered(void *);
 void Ent_MULTIMANAGER_Trigger(Nq *p, int a) {
     if ((unsigned char)Entity_is_enabled(p) != 0) {
         p->x38 = a;
         p->x48 = 1;
         p->x34 = 0;
         p->x3c = D_8035B330.x40;
-        fn_80174c70(p);
+        Ent_MULTIMANAGER_clear_triggered(p);
         fn_80066840(p);
         p->v70();
     }

@@ -17,7 +17,7 @@ typedef struct { char p[8]; Character *e; char q[4]; unsigned n; } Tb;
 extern Tb D_80358f58;
 
 extern char D_80455130[];
-extern void fn_8028509c(void *, Character *);
+extern void Fallers_SetOwner(void *, Character *);
 void PowerState_start_falling_objects(PowerState *o) {
     unsigned i;
     o->f7c.b1 = 1;
@@ -28,5 +28,5 @@ void PowerState_start_falling_objects(PowerState *o) {
     for (i = 0; i < D_80358f58.n; i++) {
         D_80358f58.e[i].flags23b.b5 = 1;
     }
-    fn_8028509c(D_80455130, o->owner);
+    Fallers_SetOwner(D_80455130, o->owner);
 }

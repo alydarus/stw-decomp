@@ -3,8 +3,8 @@
 /* Destructor of PointLight (0x2c bytes; arrays of them in 80066364): when the flag at +0x24 is set it calls
    800657d4 first; the deleting form frees the object (80268d78). */
 typedef unsigned char u8;
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct PointLight;
 extern "C" void PointLight_ReleaseId(PointLight *);
 struct PointLight {

@@ -16,7 +16,7 @@ struct OB { Bits8 b; };
 extern "C" char D_80311958[], D_8031c0a0[];
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" void fn_8015e46c(Character *, int, int);
+extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern "C" void Character_RumbleShort(Character *);
 static inline void init(O *o, Character *a, int z, int one, int n, char *vt) {
     o->xc = D_80311958;
@@ -51,7 +51,7 @@ extern "C" O *__ct__20Activity_GassedCowerFP9Character(O *o, Character *a) {
         a->anim.loop_length = d - a->anim.loop_start;
     }
     MatrixBlock_StartClip(&a->anim, &a->anim);
-    fn_8015e46c(a, 0xf, -1);
+    SoundSystem_PlayCharacterSound(a, 0xf, -1);
     if (((CharacterCalls *)a)->test()) Character_RumbleShort(a);
     return o;
 }

@@ -28,8 +28,8 @@ struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be swit
     virtual ~UpdateListEntity() {}    /* 0x8009a544 */
 };
 struct Pickup;
-extern "C" void fn_80268d78(void *);    /* frees memory */
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);    /* frees memory */
+inline void operator delete(void *p) { Memory_Free(p); }
 struct QueuedPickup {    /* a pickup that is still to be made, 0x38 bytes (0x8017a888) */
     int type;
     f32 x4[8];
@@ -39,16 +39,16 @@ struct QueuedPickup {    /* a pickup that is still to be made, 0x38 bytes (0x801
     u8 x34, x35;
 };
 extern "C" {
-void fn_8017d718(struct QueuedPickupPtrs *);
-void fn_8017d7d0(struct QueuedPickups *);
-void fn_8017d894(struct Pickups *);
-void fn_8017d938(struct PickupPtrs *);
+void QueuedPickupPtrArray_Free(struct QueuedPickupPtrs *);
+void QueuedPickupArray_Free(struct QueuedPickups *);
+void DynamicPickupArray_Free(struct Pickups *);
+void PlacedPickupArray_Free(struct PickupPtrs *);
 }
 /* arrays, each freed by a function of its own */
-struct PickupPtrs { Pickup **item; u32 count; ~PickupPtrs() { fn_8017d938(this); } };
-struct Pickups { Pickup *item; u32 count; ~Pickups() { fn_8017d894(this); } };
-struct QueuedPickups { QueuedPickup *item; u32 count; ~QueuedPickups() { fn_8017d7d0(this); } };
-struct QueuedPickupPtrs { QueuedPickup **item; u32 count; ~QueuedPickupPtrs() { fn_8017d718(this); } };
+struct PickupPtrs { Pickup **item; u32 count; ~PickupPtrs() { PlacedPickupArray_Free(this); } };
+struct Pickups { Pickup *item; u32 count; ~Pickups() { DynamicPickupArray_Free(this); } };
+struct QueuedPickups { QueuedPickup *item; u32 count; ~QueuedPickups() { QueuedPickupArray_Free(this); } };
+struct QueuedPickupPtrs { QueuedPickup **item; u32 count; ~QueuedPickupPtrs() { QueuedPickupPtrArray_Free(this); } };
 struct PickupManager : UpdateListEntity {    /* vtable 0x8032DF30 */
     PickupPtrs placed;
     Pickups dynamic;
@@ -60,7 +60,7 @@ struct PickupManager : UpdateListEntity {    /* vtable 0x8032DF30 */
     virtual void Trigger(EntityInterface *who); /* 0x8017a404 */
 };
 PickupManager::~PickupManager() {
-    fn_8017d938(&placed);
+    PlacedPickupArray_Free(&placed);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

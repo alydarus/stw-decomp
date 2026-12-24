@@ -7,7 +7,7 @@ typedef struct { float x, y, z, w; } V4;
 #include "match/camera_orbit.h"
 extern double cos(double);
 extern double sin(double);
-extern float fn_80147d30(float x, float k);
+extern float CameraStick_CubicCurve(float x, float k);
 extern float LeashEye_calc_turn_angle(CameraOrbit *o, const V3 *p, float f);
 static inline void rotY(V3 *v, float a) {
     float c, s, x;
@@ -27,7 +27,7 @@ void LeashEye_orbit(float t, CameraOrbit *o, const V3 *p, V4 *out) {
     float a;
     float dd[3];
     V3 *d = (V3 *)dd;
-    a = LeashEye_calc_turn_angle(o, p, fn_80147d30(t, 5.0f));
+    a = LeashEye_calc_turn_angle(o, p, CameraStick_CubicCurve(t, 5.0f));
     x = o->pos_arm.dir_x;
     c = (float)cos(a);
     s = (float)sin(a);

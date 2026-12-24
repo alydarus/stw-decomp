@@ -8,14 +8,14 @@ typedef struct {
 } WaypointArray;
 
 void WaypointArray_Free(WaypointArray *);    /* frees the data */
-void fn_80268d78(void *);    /* operator delete */
+void Memory_Free(void *);    /* operator delete */
 
 WaypointArray *WaypointArray_dtor(WaypointArray *array, s16 free_it)
 {
     if (array) {
         WaypointArray_Free(array);
         if (free_it > 0) {
-            fn_80268d78(array);
+            Memory_Free(array);
         }
     }
     return array;

@@ -14,9 +14,9 @@ extern "C" int WString_CompactHeap(void);
 extern "C" char *fn_80007678(int a);
 extern "C" u32 WString_TrimHandles(int a);
 extern "C" void Debug_Printf(const char *, ...);
-extern "C" void fn_80268f30(void);
-extern "C" void fn_8026918c(void);
-extern "C" char *fn_80269380(unsigned v);
+extern "C" void Memory_PrintReport(void);
+extern "C" void Memory_CheckFragmentation(void);
+extern "C" char *Memory_FormatNumber(unsigned v);
 extern "C" void fn_80269188(void);
 
 extern "C" void Sections_OnClose(Sys *sys, u8 quiet) {
@@ -32,11 +32,11 @@ extern "C" void Sections_OnClose(Sys *sys, u8 quiet) {
         for (;;) {}
     }
     Debug_Printf(&D_802ef4d8[0x2bd]);    /* "Memory check on close\n" */
-    fn_80268f30();
+    Memory_PrintReport();
     if (!quiet) {
-        fn_8026918c();
+        Memory_CheckFragmentation();
         if (sys->xd8 != 0) {
-            Debug_Printf(&D_802ef4d8[0x2d4], fn_80269380(sys->xd8), fn_80269380(0));    /* "Memory leak! Some memory has not been freed during closedown. Mem ..." */
+            Debug_Printf(&D_802ef4d8[0x2d4], Memory_FormatNumber(sys->xd8), Memory_FormatNumber(0));    /* "Memory leak! Some memory has not been freed during closedown. Mem ..." */
             Debug_Printf(&D_802ef4d8[0x344]);    /* "ps2malloc detailed report follows:\n" */
             fn_80269188();
             Debug_Printf(&D_802ef4d8[0x368]);    /* "The game is now in an infinite loop waiting for you to break into ..." */

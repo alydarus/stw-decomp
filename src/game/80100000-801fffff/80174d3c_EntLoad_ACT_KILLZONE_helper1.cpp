@@ -30,11 +30,11 @@ struct Relay {
     ByteArray triggered;
     void Init(int *handle, int n);
 };
-extern "C" void fn_80177bac(HandleSpan *, int *data, int n, const char *name);
+extern "C" void EntityIdSpan_Set(HandleSpan *, int *data, int n, const char *name);
 extern "C" void fn_8003c820(ByteArray *, int n, const char *name);
 extern "C" void fn_8006b7dc(IntArray *, int n, const char *name);
 void Relay::Init(int *handle, int n) {
-    fn_80177bac(&handles, handle, n, "relay handles");
+    EntityIdSpan_Set(&handles, handle, n, "relay handles");
     fn_8003c820(&activity, n, "relay activity flags");
     fn_8006b7dc(&frameCounts, n, "relay framecounts");
     fn_8003c820(&triggered, n, "relay triggered flags");

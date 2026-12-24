@@ -5,8 +5,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern "C" void fn_80268d78(void *);
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void Memory_Free(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void CopyBytes(void *, void *, u32);
 extern "C" u32 Random_next(u32 *);
 extern char D_803115d0[];
@@ -26,9 +26,9 @@ static const char *earlierText[2] = {
     "Unknown DVD code %d\n",
 };
 
-inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void operator delete(void *p) { fn_80268d78(p); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+inline void *operator new[](unsigned long n) { return Memory_Alloc(n, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void operator delete(void *p) { Memory_Free(p); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 /* the name a file is looked up by; converts to the text it points to (out of line copy: 0x8000d750) */
 struct Key { const char *text; Key() {} Key(const char *t) : text(t) {} operator const char *() const { return text; } };
 struct Where { u32 offset, size; Where() {} Where(u32 o, u32 s) : offset(o), size(s) {} };

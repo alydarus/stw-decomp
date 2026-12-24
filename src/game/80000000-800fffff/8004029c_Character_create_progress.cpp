@@ -14,7 +14,7 @@ extern "C" void Free__10FloatArrayFv(Meter *);
 extern "C" void PtrArray_Alloc_character_b(Meter *, int, const char *);
 extern "C" void PtrArray_Free_character_b(Meter *);
 extern "C" PlayerProgress *PlayerProgress_ctor(PlayerProgress *, Character *);
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ebbf0
    (a pointer table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -27,7 +27,7 @@ static const char *pixelFormatName[18] = {
 /* string of an earlier function of this file, in pool order */
 static const char *keyText = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 static inline PlayerProgress *NewProgress(Character *o) {
-    PlayerProgress *p = (PlayerProgress *)fn_80268b30(760, D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
+    PlayerProgress *p = (PlayerProgress *)Memory_Alloc(760, D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
     if (p) p = PlayerProgress_ctor(p, o);
     return p;
 }

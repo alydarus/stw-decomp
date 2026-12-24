@@ -58,16 +58,16 @@ extern Ch *sda_m7708;
 void Activities_StartMoveIntoPlace(ActivitySlot *act, const V4 *at, f32 k);
 void Entity_trigger_target(BloodGush *o, Ch *c);
 void SceneLighting_FadeOut(void *a, f32 k);
-void fn_800a1324(Health *combat);
+void Tactics_StopAttackers(Health *combat);
 void Ent_USE_PACKAGE_PrepareCamera(Gush *g);
-void fn_8028d178(Clip *c, int id);
+void Ent_CUTSCENE_SetPlayerWeapon(Clip *c, int id);
 void EntityManager_trigger(Game *g, int id, void *a);
 u8 UseClip_IsCurrentCutscene(Gush *g);
 void SceneLighting_FadeIn(void *a, f32 k);
-void Ent_USE_PACKAGE_Start(Gush *g);
+void Ent_USE_PACKAGE_StartShot(Gush *g);
 u8 Ent_USE_PACKAGE_IsFinished(Gush *g);
 void Ent_USE_PACKAGE_SetRemainingFromAnimation(Gush *g, Ch *c);
-void fn_80147070(void *a);
+void CameraState_LeaveSpecialMode(void *a);
 void Entity_set_enabled(BloodGush *o, int a);
 void Entity_remove_from_update_list(BloodGush *o);
 u8 fn_80066434(BloodGush *o);
@@ -89,10 +89,10 @@ extern "C" void Ent_SET_USE_TARGET_Think(BloodGush *o)
                     again = 1;
                 } else {
                     SceneLighting_FadeOut(D_8038d9e0, 0.0f);
-                    fn_800a1324(&o->victim->combat);
+                    Tactics_StopAttackers(&o->victim->combat);
                     Activities_StartMoveIntoPlace(&o->victim->activity, &o->gush->pos, o->gush->x40);
                     Ent_USE_PACKAGE_PrepareCamera(o->gush);
-                    fn_8028d178(g->clip, o->clip_id);
+                    Ent_CUTSCENE_SetPlayerWeapon(g->clip, o->clip_id);
                     EntityManager_trigger(&D_8035b330, g->clip->id, 0);
                     o->state = 2;
                 }
@@ -114,7 +114,7 @@ extern "C" void Ent_SET_USE_TARGET_Think(BloodGush *o)
                 } else {
                     a->remaining = a->duration;
                 }
-                Ent_USE_PACKAGE_Start(o->gush);
+                Ent_USE_PACKAGE_StartShot(o->gush);
                 Entity_trigger_target(o, o->victim);
                 o->state = 3;
             }
@@ -143,7 +143,7 @@ extern "C" void Ent_SET_USE_TARGET_Think(BloodGush *o)
                 break;
             }
             SceneLighting_FadeIn(D_8038d9e0, 0.25f);
-            fn_80147070(D_803a871c);
+            CameraState_LeaveSpecialMode(D_803a871c);
             o->state = 5;
             break;
         case 5:

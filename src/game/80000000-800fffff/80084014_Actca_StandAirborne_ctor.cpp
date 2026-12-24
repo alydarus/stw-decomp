@@ -18,7 +18,7 @@ static inline void play(Character *o, int st) {
 struct Rnd { int a, b; };
 extern Rnd gRnd;
 extern "C" float Rng_float(Rnd *);
-extern "C" void fn_80206810(void *);
+extern "C" void Order_Death_RequestGibs(void *);
 extern "C" void SnapToNearestWaypoint(V4 *);
 struct Actca_StandAirborne : Activity {
     unsigned char x10;
@@ -32,7 +32,7 @@ Actca_StandAirborne::Actca_StandAirborne(Character *o, const V4 *p) : Activity(o
     v = *p;
     x10 = 1;
     if (o->flags23a.b1) {
-        fn_80206810(o->order_next);
+        Order_Death_RequestGibs(o->order_next);
         byte().hi.b2 = 1;
         byte().hi.b1 = 1;
         return;

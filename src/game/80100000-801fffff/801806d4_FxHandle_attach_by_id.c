@@ -14,11 +14,11 @@ typedef struct {
 } Sound;
 
 extern u8 sda13_m6cbd;
-SoundDef *fn_801596c4(s32, s32);
+SoundDef *SoundTables_Pick(s32, s32);
 
 void FxHandle_attach_by_id(Sound *sound, s32 kind, s32 column) {
     if (sda13_m6cbd) {
-        sound->def = fn_801596c4(kind, column);
+        sound->def = SoundTables_Pick(kind, column);
         sound->channel = 0;
         sound->active = 0;
     }

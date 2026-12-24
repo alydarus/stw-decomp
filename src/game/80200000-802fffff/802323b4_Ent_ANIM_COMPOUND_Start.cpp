@@ -45,12 +45,12 @@ struct Ent_ANIM_COMPOUND {
     u8 state;
     void Start();       /* +0x10 */
 };
-extern "C" void fn_80232044(Ent_ANIM_COMPOUND *);
-extern "C" void fn_80232220(Ent_ANIM_COMPOUND *);
+extern "C" void Ent_ANIM_COMPOUND_UpdateParts(Ent_ANIM_COMPOUND *);
+extern "C" void Ent_ANIM_COMPOUND_UpdateCollision(Ent_ANIM_COMPOUND *);
 void Ent_ANIM_COMPOUND::Start() {
     state = 0;
-    fn_80232044(this);
-    fn_80232220(this);
+    Ent_ANIM_COMPOUND_UpdateParts(this);
+    Ent_ANIM_COMPOUND_UpdateCollision(this);
     if (hasBody) RigidBody_Reset(&D_8038d280.body[body]);
     if (hasBody2) RigidBody_Reset(&D_8038d280.body[body2]);
 }

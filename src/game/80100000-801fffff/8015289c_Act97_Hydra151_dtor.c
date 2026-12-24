@@ -12,8 +12,8 @@ extern char D_80323a4c[];
 extern V4 D_803a8a1c;
 extern float sda_m7e24;
 extern float sda_m7e28;
-extern struct G *fn_80155e18(void);
-extern void fn_8014a9a4(struct G *);
+extern struct G *HydraHeads_Get(void);
+extern void HydraHeads_OnHitEnded(struct G *);
 extern void __dt__8ActivityFv(struct OwnActivity *, int);
 struct OwnActivity *Act97_Hydra151_dtor(struct OwnActivity *p) {
     if (p != 0) {
@@ -27,7 +27,7 @@ struct OwnActivity *Act97_Hydra151_dtor(struct OwnActivity *p) {
         p->base.flags.byte.hi.b1 = 1;
         p->base.owner->flags233.b2 = 0;
         i = p->head;
-        g = fn_80155e18();
+        g = HydraHeads_Get();
         if (i < 7) {
             g->v[i].x = D_803a8a1c.x;
             g->v[i].y = D_803a8a1c.y;
@@ -44,7 +44,7 @@ struct OwnActivity *Act97_Hydra151_dtor(struct OwnActivity *p) {
             g->b[i] = 100.0f;
         }
         e = p->base.owner;
-        g = fn_80155e18();
+        g = HydraHeads_Get();
         for (k = 0; k < 7; k++) {
             if (g->e[k] == e) {
                 g->e[k] = 0;
@@ -52,7 +52,7 @@ struct OwnActivity *Act97_Hydra151_dtor(struct OwnActivity *p) {
                 break;
             }
         }
-        fn_8014a9a4(fn_80155e18());
+        HydraHeads_OnHitEnded(HydraHeads_Get());
         __dt__8ActivityFv(p, 0);
     }
     return p;

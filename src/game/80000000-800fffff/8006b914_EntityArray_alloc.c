@@ -41,9 +41,9 @@ typedef struct EntityArray {
     int count;
 } EntityArray;
 extern char D_80316E10[];    /* name of this file */
-extern void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+extern void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 /* name says what the memory is for; the release build does not use it */
 void EntityArray_alloc(EntityArray *a, int n, const char *name) {
-    a->data = fn_80268b30(n * 4, D_80316E10, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    a->data = Memory_Alloc(n * 4, D_80316E10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     a->count = n;
 }

@@ -12,7 +12,7 @@ extern "C" C4 sda13_m7ff0;
 extern "C" T D_80360434;
 extern "C" void *sda13_m6d88;
 extern "C" void Glow_Stop(void *);
-extern "C" void fn_8015be48(void *);
+extern "C" void RageMusic_Stop(void *);
 extern "C" void SlowDown_Start(void *);
 extern "C" void SceneLighting_StartSlowDown(O *o) {
     if (o->glow_active) {
@@ -21,7 +21,7 @@ extern "C" void SceneLighting_StartSlowDown(O *o) {
         sda13_m7ff0 = D_8038d9e0.c2;
         D_80360434.flag = 0;
         D_80360434.f = 1.0f;
-        if (sda13_m6d88) fn_8015be48(sda13_m6d88);
+        if (sda13_m6d88) RageMusic_Stop(sda13_m6d88);
     }
     SlowDown_Start(o->slowDown);
 }

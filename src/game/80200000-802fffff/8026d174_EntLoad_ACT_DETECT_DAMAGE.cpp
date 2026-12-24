@@ -38,8 +38,8 @@ static const char *const pre_8030daf8[] = {
 };
 struct CharacterOrder { CharacterOrder(int, int); virtual ~CharacterOrder(); };
 struct C_803127e8 : CharacterOrder { char pad[0x90]; C_803127e8() : CharacterOrder(35, 0) {  } virtual ~C_803127e8(); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void fn_80035c98(void *, int, int, float *);

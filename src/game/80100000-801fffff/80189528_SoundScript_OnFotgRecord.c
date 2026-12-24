@@ -77,9 +77,9 @@ extern int sda_m61a0;
 extern GroupTable sda_m6e30;
 extern int strcmp(const char *, const char *);
 extern unsigned long strlen(const char *);
-extern void fn_8017e9e0(Sound *, char *, u8, f32, f32, f32, f32, f32, int, int, u8);
-extern void fn_8017eb98(Sound *, char *, u8);
-extern void *fn_80268b30(unsigned long, void *, const char *, int, int);
+extern void SoundTrigger2D_Init(Sound *, char *, u8, f32, f32, f32, f32, f32, int, int, u8);
+extern void SoundTrigger2D_AddSample(Sound *, char *, u8);
+extern void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 
 static inline u8 isLow(char c)
 {
@@ -106,7 +106,7 @@ static inline void strup(char *s)
 
 static inline Link *alloc(void)
 {
-    return fn_80268b30(0xc, D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
+    return Memory_Alloc(0xc, D_8032e2c8, D_802fed08 + 0x451, 0x33, 4);
 }
 
 int SoundScript_OnFotgRecord(Entry *e, int r)
@@ -150,7 +150,7 @@ int SoundScript_OnFotgRecord(Entry *e, int r)
     if (e->have_sound) {
         e->have_sound = 0;
         strlen(e->file);
-        fn_8017e9e0(&D_803bf8b4[sda_m6d08], e->file, e->mode, e->volume, e->pitch, e->max_dist, e->min_dist, e->range, e->bank,
+        SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], e->file, e->mode, e->volume, e->pitch, e->max_dist, e->min_dist, e->range, e->bank,
                     e->flags, e->kind);
         snd = &D_803bf8b4[sda_m6d08];
         g = &sda_m6e30.groups[sda_m6cfc * sda_m6e30.stride];
@@ -182,7 +182,7 @@ int SoundScript_OnFotgRecord(Entry *e, int r)
         sda_m6d08++;
     } else {
         strlen(e->file);
-        fn_8017eb98(&D_803bf8b4[sda_m6d08 - 1], e->file, e->kind);
+        SoundTrigger2D_AddSample(&D_803bf8b4[sda_m6d08 - 1], e->file, e->kind);
     }
     return r;
 }

@@ -22,7 +22,7 @@ struct MinataurSnortPool {
 
 };
 
-extern "C" void fn_80242b64(Item *);
+extern "C" void MinataurSnortEffect_Reset(Item *);
 
 static inline void body(MinataurSnortPool *p, int z) {
 
@@ -36,7 +36,7 @@ static inline void body(MinataurSnortPool *p, int z) {
 
     for (i = 0; (u8)i < n; i++) {
 
-        fn_80242b64(p->items[(u8)i]);
+        MinataurSnortEffect_Reset(p->items[(u8)i]);
 
         p->count = p->count - 1;
 

@@ -49,7 +49,7 @@ static const char *const pre_802df928[] = {
 ".limit_down"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_limit_down(void *entity, int arg) {
-    fn_80066a28(entity, ".limit_down", arg);
+    Entity_LogEvent(entity, ".limit_down", arg);
 }

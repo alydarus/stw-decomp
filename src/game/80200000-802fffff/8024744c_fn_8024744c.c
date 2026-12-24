@@ -1,3 +1,3 @@
 /* fn_8024744c @ 8024744c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6) */
-/* Element constructor or destructor passed to __construct_new_array in fn_80246fac. */
+/* Element constructor or destructor passed to __construct_new_array in MinataurSnorts_Init. */
 void fn_8024744c(void) {}

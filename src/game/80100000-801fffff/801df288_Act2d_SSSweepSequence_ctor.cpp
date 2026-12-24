@@ -12,7 +12,7 @@ struct Act2d_SSSweepSequence : AttackBase {
     Act2d_SSSweepSequence(Character *o, float);
 };
 extern "C" void PowerMeter_lock_and_clear(void *);
-extern "C" void Activity_803316D4_choose_target(struct Act2d_SSSweepSequence *);
+extern "C" void Act2d_SSSweepSequence_choose_target(struct Act2d_SSSweepSequence *);
 Act2d_SSSweepSequence::Act2d_SSSweepSequence(Character *o, float) : AttackBase(o, 0x2d, 0, 0) {    /* 8001fb48 passes a float (f1), which is not read here */
     o->state30c.b1 = 1;
     ((BF *)this)->f6 = 0;
@@ -21,5 +21,5 @@ Act2d_SSSweepSequence::Act2d_SSSweepSequence(Character *o, float) : AttackBase(o
     PowerMeter_lock_and_clear(((struct C0 *)o->power));
     loop(o, 0x4a);
     x70 = 0;
-    Activity_803316D4_choose_target(this);
+    Act2d_SSSweepSequence_choose_target(this);
 }

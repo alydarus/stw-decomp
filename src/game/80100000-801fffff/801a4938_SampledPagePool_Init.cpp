@@ -25,10 +25,10 @@ extern "C" char D_8038b774[];
 extern "C" void __ct__10SpritePageFv(void);
 extern "C" void __dt__10SpritePageFv(void);
 extern "C" void __destroy_new_array(void *, void *);
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
-extern "C" void fn_80268d78(void *);
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+extern "C" void Memory_Free(void *);
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E {
     int x0; u16 x4; u16 x6;
     E &operator=(const E &o) { x0 = o.x0; x4 = o.x4; x6 = o.x6; return *this; }
@@ -44,7 +44,7 @@ struct AE {
 struct AB {
     u8 *p;
     void set(u32 c) {
-        if (p) { fn_80268d78(p); p = 0; }
+        if (p) { Memory_Free(p); p = 0; }
         if (c) p = (u8 *)Alloc(c);
     }
 };

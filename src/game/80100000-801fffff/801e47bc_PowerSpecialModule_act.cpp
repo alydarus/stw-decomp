@@ -15,7 +15,7 @@ extern int sda_m6630;
 f32 Rng_float(int *);
 void Activities_StartPowerAttackRadialSpear(ActivityData *);
 void Activities_StartPowerAttackCentered(ActivityData *, Character *);
-void fn_802556a0(void *, int);
+void Hints_SetBossSituation(void *, int);
 }
 #define MSG_RING_FULL &D_80302cc0[0x172]
 #include "match/message_ring.h"
@@ -34,7 +34,7 @@ extern "C" void PowerSpecialModule_act(PowerSpecialModule *m) {
     if (!m->uses_left && Rng_float(&sda_m6630) < 0.5f && m->base.host->health.hp < 0.75f * MaxHealth(m->base.host)) {
         m->last_use_time = D_80360434[0];
         Activities_StartPowerAttackRadialSpear(&m->base.host->activity.data);
-        fn_802556a0(D_80448bc0, 1);
+        Hints_SetBossSituation(D_80448bc0, 1);
     } else {
         m->last_use_time = D_80360434[0];
         Activities_StartPowerAttackCentered(&m->base.host->activity.data, m->base.target);
@@ -42,7 +42,7 @@ extern "C" void PowerSpecialModule_act(PowerSpecialModule *m) {
         msg->arg.value = 0x13;
         msg->arg2.on = 0;
         msg->flag = 1;
-        fn_802556a0(D_80448bc0, 1);
+        Hints_SetBossSituation(D_80448bc0, 1);
         if (m->uses_left) m->uses_left--;
     }
     m->flags.b0 = 0;

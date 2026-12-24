@@ -56,9 +56,9 @@ typedef struct
   float y_scale;
 } G;
 extern G *sda_m74e0;
-extern float fn_801001dc(float);
-extern float fn_801001bc(float, float);
-extern int fn_80100150(float);
+extern float Math_Sqrt(float);
+extern float Math_Atan2(float, float);
+extern int Math_RoundToByte(float);
 extern V3 *V3_Set(V3 *, float, float, float);
 extern S16 *First__11SpriteBlockFv(char *);
 extern S4 *SpriteBlock_GetUvs(char *);
@@ -69,7 +69,7 @@ extern void SpriteVertex_SetWidth(S16 *, u16);
 extern void SpriteVertex_SetHeight(S16 *, int);
 extern void SpriteUv_Set(S4 *, u8, u8, u8, u8);
 extern void SetSpriteAngle(u8 *, int);
-extern void fn_80100134(S4 *, u8, u8, u8, u8);
+extern void Colour_Set(S4 *, u8, u8, u8, u8);
 void LineWidget_Draw(O *o)
 {
   float x;
@@ -88,8 +88,8 @@ void LineWidget_Draw(O *o)
     return;
   x = (float) o->width;
   y = ((float) (-o->height)) * sda_m74e0->y_scale;
-  len = fn_801001dc((x * x) + (y * y)) / 65536.0f;
-  ang = fn_80100150((128.0f * fn_801001bc(x, y)) / 3.1415927f);
+  len = Math_Sqrt((x * x) + (y * y)) / 65536.0f;
+  ang = Math_RoundToByte((128.0f * Math_Atan2(x, y)) / 3.1415927f);
   e = (*o).sprite;
   idx = e & 0xf;
   base = ((char *) (*o->image).sheet->slots) + ((e >> 4) * 8);
@@ -101,6 +101,6 @@ void LineWidget_Draw(O *o)
   b = l->u;
   SpriteUv_Set(SpriteBlock_GetUvs(base) + idx, b, a, (l->u + (*(*o).image).width) - 1, (l->v + o->image->height) - 1);
   SetSpriteAngle(idx + SpriteBlock_GetAngles(base), ang);
-  fn_80100134(SpriteBlock_GetColours(base) + idx, o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
+  Colour_Set(SpriteBlock_GetColours(base) + idx, o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
 }
 

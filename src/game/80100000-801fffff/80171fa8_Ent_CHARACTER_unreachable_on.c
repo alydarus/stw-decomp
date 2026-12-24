@@ -1,0 +1,9 @@
+/* Ent_CHARACTER_unreachable_on @ 80171fa8  EXACT GC/2.7 -O4,s (hand) - worker B */
+#include "match/ctx.h"
+extern char D_80323258[];
+extern char D_802FA6D1[];
+void *Memory_Alloc(s32, char *, char *, s32, s32);
+typedef struct Obj84 { u8 x0[0x84]; void *x84; } Obj84;
+//@ 80171fa8 Ent_CHARACTER_unreachable_on
+void Character_SetInvincible(void *, s32);
+void Ent_CHARACTER_unreachable_on(Obj84 *p) { if (p->x84 != 0) Character_SetInvincible(p->x84, 1); }

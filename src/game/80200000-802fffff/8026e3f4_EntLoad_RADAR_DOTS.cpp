@@ -10,8 +10,8 @@ typedef unsigned long size_t;
 struct Q { char p[0x38]; int x38; char x3c[0xa4 - 0x3c]; int xa4; void *xa8; int xac; };
 extern char D_8033e328[];
 extern char D_8030daf8[];
-extern "C" void *fn_80268b30(unsigned long, void *, const char *, int, int);
-inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
+inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 struct Ent_RADAR_DOTS { Ent_RADAR_DOTS(int *, unsigned char, unsigned char, bool, void *); char d[0x44]; };
 extern "C" Ent_RADAR_DOTS *fn_8026e3f4(void *unused, Q **pp) {
     Q *q = *pp;

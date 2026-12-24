@@ -7,8 +7,8 @@ typedef struct EntityManager {
     char p0[0x3ee4];
     struct PickupManager *pickups;
 } EntityManager;
-extern u32 fn_8017b010(struct PickupManager *pickups, u32 handle);
+extern u32 PickupManager_NextPickup(struct PickupManager *pickups, u32 handle);
 
 u32 EntityManager_next_pickup(EntityManager *m, u32 handle) {
-    return fn_8017b010(m->pickups, handle);
+    return PickupManager_NextPickup(m->pickups, handle);
 }

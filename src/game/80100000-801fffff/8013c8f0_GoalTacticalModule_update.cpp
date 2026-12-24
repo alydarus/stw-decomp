@@ -25,30 +25,30 @@ struct GoalTacticalModule {
     short xbc;
     void update();
 };
-extern "C" void fn_8013caa8(GoalTacticalModule *);
-extern "C" void fn_80136abc(GoalTacticalModule *);
-extern "C" void fn_8013d894(GoalTacticalModule *, int);
+extern "C" void GoalTacticalModule_read_notes(GoalTacticalModule *);
+extern "C" void TacticalModule_read_notes(GoalTacticalModule *);
+extern "C" void GoalTacticalModule_set_state(GoalTacticalModule *, int);
 static inline signed char key(CombatManager *p, u32 mask) {
     p->ring.pump_mask = mask;
     return (p->ring.posted_types & mask) ? p->ring.live : 0;
 }
 void GoalTacticalModule::update() {
-    if (key(manager, 4)) fn_8013caa8(this);
+    if (key(manager, 4)) GoalTacticalModule_read_notes(this);
     if (xb4 > 0.0f) xb4 = xb4 - manager->frame_time;
     if (xb0 && !alive()) xb0 = 0;
-    if (key(manager, 0x040ba23a)) fn_80136abc(this);
+    if (key(manager, 0x040ba23a)) TacticalModule_read_notes(this);
     if (state <= 2) {
         if (xb0 == 0) {
             xac = xac - manager->frame_time;
             if (ready()) {
                 xb0 = pick();
-                if (xb0) fn_8013d894(this, 6);
+                if (xb0) GoalTacticalModule_set_state(this, 6);
             }
         } else if (ready()) {
-            fn_8013d894(this, 6);
+            GoalTacticalModule_set_state(this, 6);
         }
     } else if (xb0 == 0) {
-        fn_8013d894(this, 0);
+        GoalTacticalModule_set_state(this, 0);
     }
     if (target) x38 = xbc;
 }

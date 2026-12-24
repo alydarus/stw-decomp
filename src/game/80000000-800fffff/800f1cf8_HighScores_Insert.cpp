@@ -5,7 +5,7 @@
    is the loop index. At the first entry with a lower word it sets the byte at 0x80478c8d, moves the entries below
    down by one, stores fn_801008b4() in the byte and the value in the word, and returns 1; otherwise 0.
    Prototypes (grey area, issue #14):
-   - the element accessors fn_800f6f40 / fn_800f6f48 / fn_800f6f54 compute base + i, base + 3i, base + 4i and the
+   - the element accessors HighScoreLevels_At / HighScoreNames_At / HighScoreValues_At compute base + i, base + 3i, base + 4i and the
      results are dereferenced, so they return pointers (the catalogue lists s32); their index is unsigned: the DOL
      zero-extends the u8 j once for j - 1 and again for j (with an s32 index the match is lost);
    - the result is u8: 800db85c and 800dbb60 test its low byte (clrlwi.) and store it as a byte; 800d5fc0 passes 0
@@ -28,9 +28,9 @@ extern u32 D_80478c74;
 extern u8 D_80478c78;
 extern u8 D_80478c8d;
 
-u8 *fn_800f6f40(u8 *a, u32 i);
-u8 *fn_800f6f48(u8 *a, u32 i);
-u32 *fn_800f6f54(u32 *a, u32 i);
+u8 *HighScoreLevels_At(u8 *a, u32 i);
+u8 *HighScoreNames_At(u8 *a, u32 i);
+u32 *HighScoreValues_At(u32 *a, u32 i);
 int fn_801008b4(void);
 
 u8 HighScores_Insert(u32 score) {
@@ -38,17 +38,17 @@ u8 HighScores_Insert(u32 score) {
 
     D_80478c74 = score;
     for (D_80478c78 = 0; D_80478c78 < 7; D_80478c78++) {
-        if (D_80478c74 > *fn_800f6f54(D_803a7ed0.x30, D_80478c78)) {
+        if (D_80478c74 > *HighScoreValues_At(D_803a7ed0.x30, D_80478c78)) {
             D_80478c8d = 1;
             for (j = 6; j > D_80478c78; j--) {
-                fn_800f6f48(D_803a7ed0.x53, j)[0] = fn_800f6f48(D_803a7ed0.x53, j - 1)[0];
-                fn_800f6f48(D_803a7ed0.x53, j)[1] = fn_800f6f48(D_803a7ed0.x53, j - 1)[1];
-                fn_800f6f48(D_803a7ed0.x53, j)[2] = fn_800f6f48(D_803a7ed0.x53, j - 1)[2];
-                *fn_800f6f40(D_803a7ed0.x4c, j) = *fn_800f6f40(D_803a7ed0.x4c, j - 1);
-                *fn_800f6f54(D_803a7ed0.x30, j) = *fn_800f6f54(D_803a7ed0.x30, j - 1);
+                HighScoreNames_At(D_803a7ed0.x53, j)[0] = HighScoreNames_At(D_803a7ed0.x53, j - 1)[0];
+                HighScoreNames_At(D_803a7ed0.x53, j)[1] = HighScoreNames_At(D_803a7ed0.x53, j - 1)[1];
+                HighScoreNames_At(D_803a7ed0.x53, j)[2] = HighScoreNames_At(D_803a7ed0.x53, j - 1)[2];
+                *HighScoreLevels_At(D_803a7ed0.x4c, j) = *HighScoreLevels_At(D_803a7ed0.x4c, j - 1);
+                *HighScoreValues_At(D_803a7ed0.x30, j) = *HighScoreValues_At(D_803a7ed0.x30, j - 1);
             }
-            *fn_800f6f40(D_803a7ed0.x4c, D_80478c78) = fn_801008b4();
-            *fn_800f6f54(D_803a7ed0.x30, D_80478c78) = D_80478c74;
+            *HighScoreLevels_At(D_803a7ed0.x4c, D_80478c78) = fn_801008b4();
+            *HighScoreValues_At(D_803a7ed0.x30, D_80478c78) = D_80478c74;
             return 1;
         }
     }

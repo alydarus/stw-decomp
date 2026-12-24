@@ -2,9 +2,9 @@
 //CPP
 #include "match/ctx.h"
 
-extern "C" void fn_80268d78(void *);    /* frees memory */
-inline void operator delete(void *p) { fn_80268d78(p); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);    /* frees memory */
+inline void operator delete(void *p) { Memory_Free(p); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 struct Sample { int x0; Sample(); };
 struct SampledClip {
     char p0[0x40];

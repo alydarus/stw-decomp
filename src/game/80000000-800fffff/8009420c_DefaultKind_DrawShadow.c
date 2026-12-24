@@ -18,7 +18,7 @@ typedef struct DefaultKind {
 typedef struct LodMeshes LodMeshes;
 extern LodMeshes *D_8038b370[];
 extern int Character_GetShadowMatrix(Character *, float *matrix, u8 *nearby);
-extern void fn_8020e0b4(LodMeshes *, Matrix44 *bones, float *matrix, u8 nearby);
+extern void LodMeshes_DrawShadow(LodMeshes *, Matrix44 *bones, float *matrix, u8 nearby);
 
 void DrawShadow__11DefaultKindFv(DefaultKind *kind) {
     u8 nearby;
@@ -28,7 +28,7 @@ void DrawShadow__11DefaultKindFv(DefaultKind *kind) {
         for (c = kind->list.first; c; c = c->next_free) {
             if (c->flags233.b5) {
                 if (Character_GetShadowMatrix(c, matrix, &nearby) & 0xff) {
-                    fn_8020e0b4(D_8038b370[kind->type], ((Matrix44 *)c->anim.bone_matrices), matrix, nearby);
+                    LodMeshes_DrawShadow(D_8038b370[kind->type], ((Matrix44 *)c->anim.bone_matrices), matrix, nearby);
                 }
             }
         }

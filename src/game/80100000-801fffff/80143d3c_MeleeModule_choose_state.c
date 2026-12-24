@@ -2,7 +2,7 @@
 /* combat manager (character +0x548) fields named from the AI modules spec: +0x11c melee flag 0/1/2, +0x12c script override, +0x134/+0x138 battle modes A/B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-/* picks the next melee state through fn_80142738 (the state setter) */
+/* picks the next melee state through MeleeModule_set_state (the state setter) */
 typedef struct Flags80143d3c {
     u8 bit7 : 1, bit6 : 1, bit5 : 1, lo : 5;
 } Flags80143d3c;
@@ -41,7 +41,7 @@ typedef struct Melee80143d3c {
     u8 x66[2];
     int x68;
 } Melee80143d3c;
-int fn_80142738(Melee80143d3c *, int);
+int MeleeModule_set_state(Melee80143d3c *, int);
 static inline u8 IsBusy(Body80143d3c *body) {
     u8 busy = 1;
     if (!body->x24c.bit5) {
@@ -54,16 +54,16 @@ static inline u8 IsBusy(Body80143d3c *body) {
 void MeleeModule_choose_state(Melee80143d3c *m) {
     Actor80143d3c *actor;
     if (m->x3c == 0 || (m->x64 & 1)) {
-        fn_80142738(m, 1);
+        MeleeModule_set_state(m, 1);
         return;
     }
     if (m->x65.bit7) {
         switch (m->actor->script_override) {
         case 2:
-            fn_80142738(m, 2);
+            MeleeModule_set_state(m, 2);
             return;
         case 1:
-            fn_80142738(m, 7);
+            MeleeModule_set_state(m, 7);
             return;
         }
         m->x65.bit7 = 0;
@@ -71,22 +71,22 @@ void MeleeModule_choose_state(Melee80143d3c *m) {
     actor = m->actor;
     if (actor->melee_flag != 1) {
         if (m->x44 != 1) {
-            fn_80142738(m, 0);
+            MeleeModule_set_state(m, 0);
         }
         return;
     }
     if (m->target->x3c.bit7) {
-        fn_80142738(m, 9);
+        MeleeModule_set_state(m, 9);
         return;
     }
     if (m->host->x30c.bit7 && !IsBusy(actor->body)) {
-        fn_80142738(m, 10);
+        MeleeModule_set_state(m, 10);
         return;
     }
     if (m->x68 != 3) {
-        fn_80142738(m, m->x68);
+        MeleeModule_set_state(m, m->x68);
     } else {
-        fn_80142738(m, 3);
+        MeleeModule_set_state(m, 3);
     }
 }
 

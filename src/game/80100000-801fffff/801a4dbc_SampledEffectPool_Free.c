@@ -20,13 +20,13 @@ typedef struct {
 } O;
 extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 void SpriteManager_Free(void *, int);
 void __dt__15ParticleEmitterFv(void);
 void __dt__10SpritePageFv(void);
-void fn_801a7cf4(void);
-void fn_801a7cb8(void);
-static inline void del(void *p) { if (p) fn_80268d78((char *)p - 0x10); }
+void ParticleTime_dtor(void);
+void ParticleEmitterStateList_dtor(void);
+static inline void del(void *p) { if (p) Memory_Free((char *)p - 0x10); }
 inline static void body(O *o, int z)
 {
   E *e;
@@ -44,7 +44,7 @@ inline static void body(O *o, int z)
   }
   if (o->x18)
   {
-    fn_80268d78(o->x18);
+    Memory_Free(o->x18);
     o->x18 = 0;
   }
   for (i = z; i < o->x28; i++)
@@ -56,7 +56,7 @@ inline static void body(O *o, int z)
   }
   if (o->x30)
   {
-    fn_80268d78(o->x30);
+    Memory_Free(o->x30);
     o->x30 = 0;
   }
   if (o->x34)
@@ -70,13 +70,13 @@ inline static void body(O *o, int z)
     {
       e = &o->x44[i].e[j];
       del(e->x2c);
-      __destroy_new_array(e->x30, fn_801a7cf4);
+      __destroy_new_array(e->x30, ParticleTime_dtor);
     }
     o->x44[i].n = 0;
     del(o->x44[i].e);
     o->x44[i].e = 0;
   }
-  __destroy_new_array(o->x44, fn_801a7cb8);
+  __destroy_new_array(o->x44, ParticleEmitterStateList_dtor);
   o->x44 = 0;
   o->x40 = 0;
 }

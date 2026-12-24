@@ -21,7 +21,7 @@ extern char D_803a871c[];
 extern void *sda13_m7708;
 extern "C" {
 void PowerState_spend_rage(void *, int);
-void fn_801472a8(void *, int);
+void CameraState_Shake(void *, int);
 void Character_RumbleShort(void *);
 double atan2(double, double);
 u8 Rage_is_active(void *);
@@ -29,7 +29,7 @@ void PowerState_end_rage(void *);
 }
 struct D_8033fa34;
 extern "C" void fn_80287a78(D_8033fa34 *);
-extern "C" void fn_80287b88(D_8033fa34 *);
+extern "C" void Act2a_PowerAttackResist_StartEffects(D_8033fa34 *);
 static inline void Play(Character *o, int anim, float start_t) {
     if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
     o->anim.clip_id = anim;
@@ -65,10 +65,10 @@ D_8033fa34::D_8033fa34(Character *o, float f, Character *t) : Activity(o, 0x2a) 
     if (t) targetId = t->uid;
     x18 = 0.0f;
     x1c = f;
-    fn_801472a8(D_803a871c, 7);
+    CameraState_Shake(D_803a871c, 7);
     if (((CharacterCalls *)t)->v44() || ((CharacterCalls *)o)->v44()) Character_RumbleShort(sda13_m7708);
     Face(o, target);
     if (Rage_is_active(o->power)) PowerState_end_rage(o->power);
     fn_80287a78(this);
-    fn_80287b88(this);
+    Act2a_PowerAttackResist_StartEffects(this);
 }

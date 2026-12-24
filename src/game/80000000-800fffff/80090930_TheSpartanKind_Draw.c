@@ -59,12 +59,12 @@ extern int sda_m662c;             /* random seed */
 extern f32 D_8031b068[];          /* face weights */
 void TextureSet_Bind(void *, int);
 void TheSpartanKind_SelectHeldModels(TheSpartanKind *, int, ModelSet **, ModelSet **);
-void fn_8020a9b8(SkinMesh *, M44 *, int, int);
-void fn_8020b398(SkinMesh *, M44 *, u32, int, int);
+void CharacterMesh_Draw(SkinMesh *, M44 *, int, int);
+void CharacterMesh_DrawEnvMap(SkinMesh *, M44 *, u32, int, int);
 f32 *AnimClip_SampleByteTracks(FaceAnim *, f32);
 int Random_next(int *);
 f32 Random_float(int *);
-void fn_802733ec(FaceSet *, M44 *, f32 *, int);
+void MorphTargets_Draw(FaceSet *, M44 *, f32 *, int);
 
 static inline M44 *Bones(Character *c) { return c->anim.bone_matrices; }
 
@@ -100,10 +100,10 @@ void Draw__14TheSpartanKindFv(TheSpartanKind *kind) {
     face = kind->character->anim.skeleton->face_anim;
     has_face = kind->face_animated = (face ? face->count : 0) != 0;
     bones = Bones(kind->character);
-    if (kind->standard.count) fn_8020a9b8(&kind->standard, bones, 1, kind->face_animated);
-    if (kind->shiney.count) fn_8020a9b8(&kind->shiney, bones, 1, kind->face_animated);
+    if (kind->standard.count) CharacterMesh_Draw(&kind->standard, bones, 1, kind->face_animated);
+    if (kind->shiney.count) CharacterMesh_Draw(&kind->shiney, bones, 1, kind->face_animated);
     bones = Bones(kind->character);
-    if (kind->shiney.count) fn_8020b398(&kind->shiney, bones, (u32)(kind->gloss * 0xff) >> 7, 1, kind->face_animated);
+    if (kind->shiney.count) CharacterMesh_DrawEnvMap(&kind->shiney, bones, (u32)(kind->gloss * 0xff) >> 7, 1, kind->face_animated);
     if (kind->base.stone == 0) {
         texture = sda_m7310->ref;
         if (texture) TextureSet_Bind(texture->set, texture->index);
@@ -116,26 +116,26 @@ void Draw__14TheSpartanKindFv(TheSpartanKind *kind) {
             if (i < lim) D_8031b068[i] = src[i];
             else if (Random_next(&sda_m662c) % 50 == 0) D_8031b068[i] = Random_float(&sda_m662c);
         }
-        fn_802733ec(&kind->faces, Bones(kind->character), D_8031b068, 0);
+        MorphTargets_Draw(&kind->faces, Bones(kind->character), D_8031b068, 0);
     }
     if (main) {
         ModelSet *set = main;
         bones = kind->character->anim.bone_matrices;
-        if (set->standard.count) fn_8020a9b8(&set->standard, bones, 1, 0);
-        if (set->shiney.count) fn_8020a9b8(&set->shiney, bones, 1, 0);
-        if (set->second.count) fn_8020a9b8(&set->second, bones, 1, 0);
+        if (set->standard.count) CharacterMesh_Draw(&set->standard, bones, 1, 0);
+        if (set->shiney.count) CharacterMesh_Draw(&set->shiney, bones, 1, 0);
+        if (set->second.count) CharacterMesh_Draw(&set->second, bones, 1, 0);
         set = main;
         bones = kind->character->anim.bone_matrices;
-        if (set->shiney.count) fn_8020b398(&set->shiney, bones, (u32)(set->gloss * 0xff) >> 7, 1, 0);
+        if (set->shiney.count) CharacterMesh_DrawEnvMap(&set->shiney, bones, (u32)(set->gloss * 0xff) >> 7, 1, 0);
     }
     if (side) {
         ModelSet *set = side;
         side_bones = kind->character->anim.bone_matrices;
-        if (set->standard.count) fn_8020a9b8(&set->standard, side_bones, 1, 0);
-        if (set->shiney.count) fn_8020a9b8(&set->shiney, side_bones, 1, 0);
-        if (set->second.count) fn_8020a9b8(&set->second, side_bones, 1, 0);
+        if (set->standard.count) CharacterMesh_Draw(&set->standard, side_bones, 1, 0);
+        if (set->shiney.count) CharacterMesh_Draw(&set->shiney, side_bones, 1, 0);
+        if (set->second.count) CharacterMesh_Draw(&set->second, side_bones, 1, 0);
         set = side;
         side_bones = kind->character->anim.bone_matrices;
-        if (set->shiney.count) fn_8020b398(&set->shiney, side_bones, (u32)(set->gloss * 0xff) >> 7, 1, 0);
+        if (set->shiney.count) CharacterMesh_DrawEnvMap(&set->shiney, side_bones, (u32)(set->gloss * 0xff) >> 7, 1, 0);
     }
 }

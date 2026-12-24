@@ -37,7 +37,7 @@ struct PackedFile {
     int limit;
     int cur;
 };
-extern "C" int EntLoad_TYPE_85_helper1(const int *, const int *);
+extern "C" int MinIntRef(const int *, const int *);
 extern "C" int File_ReadUnaligned(char *, int, FileRecord *);
 extern "C" void CopyBytes(char *, u32, int);
 extern "C" int sda_m7fe0;
@@ -58,7 +58,7 @@ bool PackedFile_FillBuffer(PackedFile *file) {
             PackFile *source;
             char *buf;
             u32 want;
-            want = EntLoad_TYPE_85_helper1(&remaining, &sda_m7fe0);
+            want = MinIntRef(&remaining, &sda_m7fe0);
             source = file->record->pack;
             buf = file->record->buffer;
             if (source->cur + want >= source->end) {
@@ -75,7 +75,7 @@ bool PackedFile_FillBuffer(PackedFile *file) {
         }
     } else {
         int remaining = file->limit - file->cur;
-        bytesRead = File_ReadUnaligned(file->record->buffer, EntLoad_TYPE_85_helper1(&remaining, &sda_m7fdc), file->record);
+        bytesRead = File_ReadUnaligned(file->record->buffer, MinIntRef(&remaining, &sda_m7fdc), file->record);
     }
     file->record->streamOffset += bytesRead;
     {

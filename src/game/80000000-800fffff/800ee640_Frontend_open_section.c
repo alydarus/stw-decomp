@@ -30,10 +30,10 @@ extern void MainCamera_SetEye(Gfx *, V4 *);
 extern void MainCamera_SetTarget(Gfx *, V4 *);
 extern const u8 *Level_GetPath(Fe *);
 extern void LevelPak_LoadForPath(const u8 *);
-extern void fn_801aecb4(void), fn_801586a0(void), fn_8015aba0(void), Sound_LoadFrontend(void);
-extern void fn_8015ac98(void), fn_800ff33c(void), fn_801fdabc(void), MemoryCard_AllocateBuffers(void);
+extern void FileStream_Reset(void), SoundSystem_Free(void), fn_8015aba0(void), Sound_LoadFrontend(void);
+extern void SoundSystem_StopAll(void), fn_800ff33c(void), InternalMovie_Init(void), MemoryCard_AllocateBuffers(void);
 extern void SpriteManager_Init(void *);
-extern signed char fn_80080d4c(void *);
+extern signed char MaterialDatabase_GetMaterialCount(void *);
 extern void fn_800ff334(int);
 extern void GetCurrentLevelPath(void *, char *);
 extern char *strcat(char *, const void *);
@@ -41,15 +41,15 @@ extern void TextManager_Init(void *, int);
 extern char *LanguageName__5TextsFv(void *);
 extern u8 Renderer_LoadMaterials(Gfx *, char *, char *, char *, int);
 extern void fn_8007fc34(void *);
-extern void fn_800dfb4c(void *);
-extern void fn_800ff250(void *);
+extern void SceneLighting_ResetLetterbox(void *);
+extern void PadReader_Enable(void *);
 extern void *__nw__FUl(int);
-extern void *fn_800f434c(Fe *);
+extern void *GamePart_GetName(Fe *);
 extern Sub *__ct__1OFPc(void *, void *);
 extern void Frontend_ShowGameValues(Fe *), Frontend_ShowOptions(Fe *);
 extern void Frontend_SetFakeInt(Fe *, int, int);
 extern void MenuPage_Enter(void *, void *);
-extern void fn_80268f30(void), fn_801aefdc(void), fn_8018c32c(void);
+extern void Memory_PrintReport(void), FileStream_OnLevelLoaded(void), LevelPak_OnLevelLoaded(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -89,16 +89,16 @@ void Frontend_open_section(Fe *fe) {
     MainCamera_SetEye(&D_80365d8c, V3_Set(&v1, 0.0f, 0.0f, 0.0f));
     MainCamera_SetTarget(&D_80365d8c, V3_Set(&v2, 0.0f, 0.0f, 1.0f));
     LevelPak_LoadForPath(Level_GetPath(fe));
-    fn_801aecb4();
-    fn_801586a0();
+    FileStream_Reset();
+    SoundSystem_Free();
     fn_8015aba0();
     Sound_LoadFrontend();
-    fn_8015ac98();
+    SoundSystem_StopAll();
     fn_800ff33c();
-    fn_801fdabc();
+    InternalMovie_Init();
     MemoryCard_AllocateBuffers();
     SpriteManager_Init(D_8038b774);
-    fn_800ff334(fn_80080d4c(D_80365d8c.xcc));
+    fn_800ff334(MaterialDatabase_GetMaterialCount(D_80365d8c.xcc));
     GetCurrentLevelPath(D_80361984, b1);
     strcat(b1, "WORLD\\fe.mtl");
     GetCurrentLevelPath(D_80361984, b2);
@@ -108,10 +108,10 @@ void Frontend_open_section(Fe *fe) {
     strcat(strcat(b3, "text\\"), LanguageName__5TextsFv(D_80361bf8));
     fe->xac = Renderer_LoadMaterials(&D_80365d8c, b1, b2, b3, 1);
     fn_8007fc34(D_80365d8c.xcc);
-    fn_800dfb4c(D_8038d9e0);
-    fn_800ff250(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
+    SceneLighting_ResetLetterbox(D_8038d9e0);
+    PadReader_Enable(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
     p = __nw__FUl(0x778);
-    if (p) p = __ct__1OFPc(p, fn_800f434c(fe));
+    if (p) p = __ct__1OFPc(p, GamePart_GetName(fe));
     fe->xa8 = p;
     if (fe->xa8->x0) {
         fe->xb8 = 0;
@@ -126,7 +126,7 @@ void Frontend_open_section(Fe *fe) {
     } else {
         sda_m6ff4 = 0;
     }
-    fn_80268f30();
-    fn_801aefdc();
-    fn_8018c32c();
+    Memory_PrintReport();
+    FileStream_OnLevelLoaded();
+    LevelPak_OnLevelLoaded();
 }

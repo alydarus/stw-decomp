@@ -10,7 +10,7 @@ struct UNI_STRING { int p; UNI_STRING(const UNI_STRING &); ~UNI_STRING(); UNI_ST
 extern "C" u16 *c_str__10UNI_STRINGFv(const UNI_STRING *);
 extern "C" u16 len__10UNI_STRINGCFv(const UNI_STRING *);
 extern "C" u8 WString_Equals(const UNI_STRING *, const void *);
-extern "C" bool fn_8010112c(const UNI_STRING &, const UNI_STRING &);    /* a != b */
+extern "C" bool WString_NotEquals(const UNI_STRING &, const UNI_STRING &);    /* a != b */
 extern "C" void *gc_core_strings_placement_new(unsigned long, void *);
 inline void *operator new(unsigned long n, void *place) { return gc_core_strings_placement_new(n, place); }
 inline void *operator new(size_t, void *p, int) { return p; }
@@ -30,7 +30,7 @@ struct MenuPageTable {
     ents = (Ent *)gc_core_strings_new((size * sizeof(Ent) + 3) & ~3);
     for (u32 k = 0; k < size; k++) new (At(k)) UNI_STRING(empty);
     for (; b != e; b++) {
-        if (fn_8010112c(b->k, empty) && fn_8010112c(b->k, deleted)) insert(b->k, b->v);
+        if (WString_NotEquals(b->k, empty) && WString_NotEquals(b->k, deleted)) insert(b->k, b->v);
         b->k.~UNI_STRING();
     }
     OwnedBuffer_dtor(&old);

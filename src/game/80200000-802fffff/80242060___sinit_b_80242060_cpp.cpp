@@ -4,7 +4,7 @@
  * table (+0x40) and the unit's vectors (+0x4c onwards). The vectors are built in place by V4(x, y, z), so their w is not
  * written; the ones between +0x8c and +0xcc only have V4's empty default constructor and are not touched here.
  * The matrix and the vectors 0x80448254, 0x80448264, 0x804482d4, 0x804482e4 and 0x804482f4 are addressed directly by
- * other functions of the unit (for example fn_8023f574, fn_80240688, fn_802407b8, FUN_80240d68), as is the destination at 0x804482a4 in FUN_80240d68, so they have external
+ * other functions of the unit (for example MinotaurSpecial_GetArenaBox, MinotaurSpecial_LineAlongZ, MinotaurSpecial_LineAlongX, MinotaurSpecial_StartChargeNearVictim), as is the destination at 0x804482a4 in MinotaurSpecial_StartChargeNearVictim, so they have external
  * linkage; the other statics stay file-local. */
 /* 80134670 initializes steering +0x78 to 1. 80135100 passes move_mode == 1 to 800ecdbc. */
 #include "match/ctx.h"
@@ -50,16 +50,16 @@ static U16Obj sda_m6390(0x7fff);
 static U16Obj sda_m638c(0x4000);
 Mtx44 D_804481e8(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static Rgb5a1 D_80448228[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-/* fn_8023f574 reads the first two; the next two are read throughout fn_8024057c .. CL_80241944 */
+/* MinotaurSpecial_GetArenaBox reads the first two; the next two are read throughout MinotaurSpecial_LineFromSide .. CL_80241944 */
 static V4 D_80448234(112.0f, 0.0f, -64.0f);
 static V4 D_80448244(304.0f, 0.0f, 128.0f);
 V4 D_80448254(184.0f, 0.0f, 8.0f);
 V4 D_80448264(232.0f, 0.0f, 56.0f);
 static V4 D_80448274;
-/* fn_8023f574 copies a 0x20-byte pair of vectors to +0x9c */
+/* MinotaurSpecial_GetArenaBox copies a 0x20-byte pair of vectors to +0x9c */
 static V4 D_80448284;
 static V4 D_80448294;
-/* fn_8023fdc8 and FUN_80240d68 store a whole vector here */
+/* MinotaurSpecial_GoToStartPoint and MinotaurSpecial_StartChargeNearVictim store a whole vector here */
 V4 D_804482a4;
 static V4 D_804482b4(0.0f, 0.0f, 0.0f);
 static V4 D_804482c4(0.0f, 0.0f, 0.0f);
@@ -75,7 +75,7 @@ V4 D_804482f4(0.0f, 0.0f, 0.0f);
  * vector operators out of line: operator- 0x1ad760, operator* by a float passed by value 0x1ad7a0, operator+ 0x1ad720
  * and operator= 0x1ad6f0, on three separate file statics.
  * The vectors are file statics of this unit's .bss: the DOL reaches them from one base register holding 0x804481e8
- * (8023f66c) at +0x4c, +0x5c and +0x8c, the layout used by the unit's static initialiser 80242060 and by fn_8023f574.
+ * (8023f66c) at +0x4c, +0x5c and +0x8c, the layout used by the unit's static initialiser 80242060 and by MinotaurSpecial_GetArenaBox.
  * ORIGINAL READS UNSET VALUE: the three-float V4 constructor never sets w, so the w stored into D_80448274 (8023f724)
  * comes from a register that is never written; the Xbox does the same (0x1ad720 writes three lanes, 0x1ad6f0 copies
  * four). Fix for a PC port: set w.
@@ -114,16 +114,16 @@ extern void *D_8033d5b8[];
 extern G8038f4f4 D_8038f4f4;
 extern u8 sda_m638a;
 extern f32 sda_m7c1c;
-void fn_80242000(void);
-void fn_80242020(void);
-void fn_80242040(void);
+void MinotaurSpecial_Evaluate_callback(void);
+void MinotaurSpecial_RunState_callback(void);
+void MinotaurSpecial_ClearVictim_callback(void);
 void __ct__10GrabModuleFPvPviiiPFv_vPFv_vPFv_vPFv_vPFv_v(O *o, struct CombatManager *a, struct Character *b, struct TargetModule *c, struct SteeringHelper *d, int id, void (*f0)(void), void (*f1)(void), void (*f2)(void), int e,
                  int f);
 void GrabModule_SetState(O *o, u32 mode);
 }
 
 extern "C" O *__ct__21MinotaurSpecialModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper(O *o, struct CombatManager *a, struct Character *b, struct TargetModule *c, struct SteeringHelper *d) {
-    __ct__10GrabModuleFPvPviiiPFv_vPFv_vPFv_vPFv_vPFv_v(o, a, b, c, d, 0x17, fn_80242040, fn_80242020, fn_80242000, 0, 0);
+    __ct__10GrabModuleFPvPviiiPFv_vPFv_vPFv_vPFv_vPFv_v(o, a, b, c, d, 0x17, MinotaurSpecial_ClearVictim_callback, MinotaurSpecial_RunState_callback, MinotaurSpecial_Evaluate_callback, 0, 0);
     o->vt = D_8033d5b8;
     o->next_time = 0.0f;
     o->reach = 8.0f;

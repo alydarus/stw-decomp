@@ -72,7 +72,7 @@ extern char D_8035b330[];
 extern V D_8038b5dc;
 extern f32 sda_m7d10;
 extern "C" void CrassusTacticalModule_read_notes(CrassusTacticalModule *);
-extern "C" void fn_802556a0(void *, int);
+extern "C" void Hints_SetBossSituation(void *, int);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);
 extern "C" void EntityManager_trigger(void *, unsigned short, void *);
 extern "C" u8 PowerState_is_rage_full(PowerState *);
@@ -84,7 +84,7 @@ static inline f32 DistSq(const Character *a, const V *b) { V d; V *pd = &d; set3
 static inline int MaxHealth(const BattleStats *s) { return s->max_health; }
 extern "C" void CrassusTacticalModule_update(CrassusTacticalModule *m) {
     if (MsgRing_Pump(m->base.tactical.base.manager, 0x108080c)) CrassusTacticalModule_read_notes(m);
-    if (D_80448bc0.f.b2 && !m->base.tactical.base.host->power->rage_mode) fn_802556a0(&D_80448bc0, 0);
+    if (D_80448bc0.f.b2 && !m->base.tactical.base.host->power->rage_mode) Hints_SetBossSituation(&D_80448bc0, 0);
     {
         Stopwatch *q = m->stopwatch;
         if (q && q->running) {

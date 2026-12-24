@@ -23,26 +23,26 @@ struct EntityBase {
     virtual void OnMasterDisable();                           /* +020 8002e564: empty; Xbox ret */
     virtual void OnEnable(int);                        /* +024 8002e568: Xbox ret 4; the group override 801750e4 (int arg1) forwards the word to this slot of its members */
     virtual void OnDisable(int);                        /* +028 8002e56c: Xbox ret 4; the group override 80175164 (int arg1) forwards the word to this slot of its members */
-    virtual void toggle(int);                        /* +02c 8002e570: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void reset(int);                        /* +030 8002e5a0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void minus(int);                        /* +034 8002e5d0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void pf_on(int);                        /* +038 8002e600: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void pf_off(int);                        /* +03c 8002e630: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void pf_ab(int);                        /* +040 8002e660: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void pf_ba(int);                        /* +044 8002e690: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void ladder_on(int);                        /* +048 8002e6c0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void ladder_off(int);                        /* +04c 8002e6f0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void ladder_up(int);                        /* +050 8002e720: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void ladder_down(int);                        /* +054 8002e750: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void limit_up(int);                        /* +058 8002e780: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void limit_down(int);                        /* +05c 8002e7b0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void limiter_limit_up(int);                        /* +060 8002e7e0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void limiter_limit_down(int);                        /* +064 8002e810: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void remove(int);                        /* +068 8002e840: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void unreachable_on(int);                        /* +06c 8002e870: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void unreachable_off(int);                        /* +070 8002e8a0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void open(int);                        /* +074 8002e8d0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void close(int);                        /* +078 8002e900: Xbox ret 4; base passes the word on to FUN_80066a28 */
+    virtual void toggle(int);                        /* +02c 8002e570: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void reset(int);                        /* +030 8002e5a0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void minus(int);                        /* +034 8002e5d0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void pf_on(int);                        /* +038 8002e600: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void pf_off(int);                        /* +03c 8002e630: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void pf_ab(int);                        /* +040 8002e660: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void pf_ba(int);                        /* +044 8002e690: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void ladder_on(int);                        /* +048 8002e6c0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void ladder_off(int);                        /* +04c 8002e6f0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void ladder_up(int);                        /* +050 8002e720: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void ladder_down(int);                        /* +054 8002e750: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void limit_up(int);                        /* +058 8002e780: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void limit_down(int);                        /* +05c 8002e7b0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void limiter_limit_up(int);                        /* +060 8002e7e0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void limiter_limit_down(int);                        /* +064 8002e810: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void remove(int);                        /* +068 8002e840: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void unreachable_on(int);                        /* +06c 8002e870: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void unreachable_off(int);                        /* +070 8002e8a0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void open(int);                        /* +074 8002e8d0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void close(int);                        /* +078 8002e900: Xbox ret 4; base passes the word on to Entity_LogEvent */
     virtual ~EntityBase() = 0;                 /* +07c 00000000: pure destructor; 80316cf0 installs 8003ae8c */
 };
 struct EntityInterface : EntityBase {

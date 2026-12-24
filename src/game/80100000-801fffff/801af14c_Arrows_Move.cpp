@@ -62,7 +62,7 @@ struct Q { unsigned int x0; char p4[4]; unsigned int x8; E *xc; };
 struct TB { char p[0xbc]; float xbc, xc0, xc4, xc8; char pcc[0x100 - 0xcc]; };
 extern "C" TB D_8038d9e0[];
 struct O { char p[8]; int x8; E *xc; char p10[8]; P *x18; char p1c[0xc]; float x28; char p2c[4]; void *x30; Q *x34; };
-extern "C" void fn_801af70c(void *, P *, float);
+extern "C" void Arrows_UpdateTrails(void *, P *, float);
 extern "C" double asin(double);
 struct DT { float x0, x4; char p8[8]; };
 extern DT D_80360434;
@@ -72,7 +72,7 @@ extern "C" char *sda_m69c0;
 extern "C" void *sda_m6a54;
 extern "C" void FxHandle_update(char *, P *);
 extern "C" void ProjectileEmitter_UpdateCollisions(O *, int);
-extern "C" int fn_80214f50(char *, P *, int, float, float);
+extern "C" int MagicDusts_Start(char *, P *, int, float, float);
 extern "C" void ProjectileEmitter_AimAtPoint(O *, V4 *, P *, V4 *, float);
 extern "C" void Character_NotifyIncomingMissile(Ob *, int, float);
 extern "C" int SpriteEffectsManager_StartFireball(void *, P *, int);
@@ -222,6 +222,6 @@ extern "C" void Arrows_Move(O *o) {
         }
         if (p->x50) FxHandle_update(p->x4c, p);
     }
-    fn_801af70c(o->x30, o->x18, o->x28);
+    Arrows_UpdateTrails(o->x30, o->x18, o->x28);
     ProjectileEmitter_UpdateCollisions(o, 1);
 }

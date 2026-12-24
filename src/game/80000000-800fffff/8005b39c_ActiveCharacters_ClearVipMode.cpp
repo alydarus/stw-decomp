@@ -1,5 +1,5 @@
 /* ActiveCharacters_ClearVipMode @ 8005b39c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * GC 8028f208..210 in FUN_8028f1e0 passes 80358f58 and the mode. GC 80047100/10c tests the Character kind and the low byte of the second argument.
+ * GC 8028f208..210 in Cutscene_EndCurrent passes 80358f58 and the mode. GC 80047100/10c tests the Character kind and the low byte of the second argument.
  * GC 8005b3f8/404 and 8005b464/470 read the activity and death bits separately; 8005b43c/488 advances by 0xea0. Xbox 0x8e143/14c tests the two flags together.
  * GC 80316598/80316dac resolve slot +0xbc to 80040bb0/8002e4c0, which return 0/1. GC 8005b420/424 tests the low byte, as does Xbox 0x8e154/15a.
  * GC 8005b4bc/dc clears the player flag at +0x352 and writes 3 at +0x34c after the callbacks.

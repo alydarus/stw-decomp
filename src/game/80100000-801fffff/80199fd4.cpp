@@ -22,11 +22,11 @@ static const char *pixelFormatName[18] = {
 };
 extern "C" {
 extern char D_8032e8f8[];
-void *fn_80268b30(u32, char *, const char *, int, int);
-void fn_80268d78(void *);
+void *Memory_Alloc(u32, char *, const char *, int, int);
+void Memory_Free(void *);
 }
-inline void *operator new[](size_t size) { return fn_80268b30(size, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 template <class T> struct Array {
     T *item;
     void reserve(u32 n) {

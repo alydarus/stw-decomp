@@ -8,24 +8,24 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" {
-void *fn_80268b30(u32, char *, char *, int, int);
+void *Memory_Alloc(u32, char *, char *, int, int);
 u16 SoundNameList_FindOrAdd(void *, char *);
 int stricmp(char *, char *);
 void SoundScript_OnGlobalRecord(struct P *, int);
 void strlen(char *);
-void fn_8017e594(void *, char *);
-void fn_8017e3d4(float, float, float, float, float, void *, char *, u8, int, int);
-int fn_8017e52c(void *);
-void fn_8017eb98(void *, char *, u8);
-void fn_8017e9e0(void *, char *, u8, float, float, float, float, float, int, int, u8);
-int fn_8017eb30(void *);
-void fn_8017f1a4(void *, char *, u8);
-void fn_8017ef58(void *, char *, u8, float, float, float, float, float, int, float, float, float, int, u8);
-int fn_8017f13c(void *);
+void MusicTrack_AddFile(void *, char *);
+void MusicTrack_Init(float, float, float, float, float, void *, char *, u8, int, int);
+int MusicTrack_PickFile(void *);
+void SoundTrigger2D_AddSample(void *, char *, u8);
+void SoundTrigger2D_Init(void *, char *, u8, float, float, float, float, float, int, int, u8);
+int SoundTrigger2D_PickSample(void *);
+void SoundTrigger_AddSample(void *, char *, u8);
+void SoundTrigger_Init(void *, char *, u8, float, float, float, float, float, int, float, float, float, int, u8);
+int SoundTrigger_PickSample(void *);
 void SoundDef3D_AddSample(void *, char *, int, u8);
 void SoundDef3D_Init(float, float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int, float, float);
-void fn_8017fc88(void *, char *, int, u8);
-void fn_8017fb20(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
+void SoundDef2D_AddSample(void *, char *, int, u8);
+void SoundDef2D_Init(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
 struct E *SoundRecordList_Add(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];
@@ -83,7 +83,7 @@ static const char *earlierText[39] = {
     "game_sound_loading.cpp",
     "BLANK",
 };
-inline void *operator new(size_t s, char *f) { return fn_80268b30(s, f, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s, char *f) { return Memory_Alloc(s, f, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 template <class T> struct Node {
     T d; Node *prev; Node *next;
     Node(Node *p) : prev(p), next(0) {}
@@ -331,8 +331,8 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
                 e->b4 = p->x2bc != 0;
                 e->x24 = 0.0f;
                 strlen(p->x94);
-                fn_8017e3d4(e->x1c, e->x14, p->x1d8, p->x1d4, p->x1dc, &D_803c0d10[sda13_m6d00], p->x94, p->x28, p->x2a0, e->x8);
-                e->xc = fn_8017e52c(&D_803c0d10[sda13_m6d00]);
+                MusicTrack_Init(e->x1c, e->x14, p->x1d8, p->x1d4, p->x1dc, &D_803c0d10[sda13_m6d00], p->x94, p->x28, p->x2a0, e->x8);
+                e->xc = MusicTrack_PickFile(&D_803c0d10[sda13_m6d00]);
                 if (!p->x208[p->x22c]) {
                     e->x0 = sda13_m6d24++;
                     p->x1e8[p->x22c] = e->x0;
@@ -344,7 +344,7 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
                 sda13_m6d00++;
             } else {
                 strlen(p->x94);
-                fn_8017e594(&D_803c0d10[sda13_m6d00 - 1], p->x94);
+                MusicTrack_AddFile(&D_803c0d10[sda13_m6d00 - 1], p->x94);
             }
         } else if (p->x22c == 2) {
             if (p->x21d) {
@@ -364,8 +364,8 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
                 e->b4 = p->x2bc != 0;
                 e->x24 = 0.0f;
                 strlen(p->x94);
-                fn_8017e9e0(&D_803bf8b4[sda13_m6d08], p->x94, p->x28, e->x14, e->x14, p->x1d8, p->x1d4, p->x1dc, p->x2a0, e->x8, p->x7);
-                e->xc = fn_8017eb30(&D_803bf8b4[sda13_m6d08]);
+                SoundTrigger2D_Init(&D_803bf8b4[sda13_m6d08], p->x94, p->x28, e->x14, e->x14, p->x1d8, p->x1d4, p->x1dc, p->x2a0, e->x8, p->x7);
+                e->xc = SoundTrigger2D_PickSample(&D_803bf8b4[sda13_m6d08]);
                 if (!p->x208[p->x22c]) {
                     e->x0 = sda13_m6d20++;
                     p->x1e8[p->x22c] = e->x0;
@@ -377,7 +377,7 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
                 sda13_m6d08++;
             } else {
                 strlen(p->x94);
-                fn_8017eb98(&D_803bf8b4[sda13_m6d08 - 1], p->x94, p->x7);
+                SoundTrigger2D_AddSample(&D_803bf8b4[sda13_m6d08 - 1], p->x94, p->x7);
             }
         } else if (p->x22c == 4 || p->x22c == 3) {
             if (p->x21d) {
@@ -397,8 +397,8 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
                 e->b4 = p->x2bc != 0;
                 e->x24 = p->x18 * p->x18;
                 strlen(p->x94);
-                fn_8017ef58(&D_803b5e98[sda13_m6d04], p->x94, p->x28, p->x14, p->x18, p->x1c, p->x20, p->x1dc, p->x2a0, p->x1cc, p->x1d8, p->x1d4, p->x2c, p->x7);
-                e->xc = fn_8017f13c(&D_803b5e98[sda13_m6d04]);
+                SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->x94, p->x28, p->x14, p->x18, p->x1c, p->x20, p->x1dc, p->x2a0, p->x1cc, p->x1d8, p->x1d4, p->x2c, p->x7);
+                e->xc = SoundTrigger_PickSample(&D_803b5e98[sda13_m6d04]);
                 if (!p->x208[p->x22c]) {
                     e->x0 = sda13_m6d1c++;
                     p->x1e8[p->x22c] = e->x0;
@@ -410,7 +410,7 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
                 sda13_m6d04++;
             } else {
                 strlen(p->x94);
-                fn_8017f1a4(&D_803b5e98[sda13_m6d04 - 1], p->x94, p->x7);
+                SoundTrigger_AddSample(&D_803b5e98[sda13_m6d04 - 1], p->x94, p->x7);
             }
         }
     } else if (p->x22c == 7) {
@@ -443,7 +443,7 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
             int v;
             p->x21d = 0;
             strlen(p->x94);
-            fn_8017fb20(p->x24, p->x1c, p->x1c0, p->x1c4, p->x1c8, p->x1cc, p->x1dc, &D_803b55f4[sda13_m6d10], p->x94, p->x28, p->x2a0, p->x228, 0, p->x2c);
+            SoundDef2D_Init(p->x24, p->x1c, p->x1c0, p->x1c4, p->x1c8, p->x1cc, p->x1dc, &D_803b55f4[sda13_m6d10], p->x94, p->x28, p->x2a0, p->x228, 0, p->x2c);
             if (!p->x208[p->x22c] || p->x21b) {
                 DE *d;
                 d = sda13_m6d64.push();
@@ -461,7 +461,7 @@ extern "C" int SoundScript_OnLevelRecord(P *p, int arg)
             sda13_m6d10++;
         } else {
             strlen(p->x94);
-            fn_8017fc88(&D_803b55f4[sda13_m6d10 - 1], p->x94, 0, p->x228);
+            SoundDef2D_AddSample(&D_803b55f4[sda13_m6d10 - 1], p->x94, 0, p->x228);
         }
     }
     return 0;

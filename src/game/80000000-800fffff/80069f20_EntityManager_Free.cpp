@@ -21,14 +21,14 @@ extern "C" int sda_m6ac8;
 extern "C" {
 void EntityManager_log(O *, char *);
 void Entity_remove_from_update_list(N *);
-void fn_8028f0a0(char *);
+void Cutscene_ClearCurrent(char *);
 void Checkpoints_free(O *);
 void EntityPointerArray_Free(void *);
 void Free__10IndexArrayFv(void *);
 void PfLinkers_free(void *);
-void fn_80146250(void *);
+void SquadList_Free(void *);
 void EntityArray_free(void *);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 void Lighting_Clear(void *);
 void BallistaArray_Free(void *);
 void Clear__6ParserFv(void *);
@@ -49,7 +49,7 @@ extern "C" void EntityManager_Free(O *o) {
     o->b3ed3 = 0;
     EntityManager_log(o, &D_802edc2c[0x8f8]);    /* "Stopping entity system\n" */
     freeall(o->update_list);
-    fn_8028f0a0(D_804575a0);
+    Cutscene_ClearCurrent(D_804575a0);
     a3all(o, 0);
     o->first_free = o->loaded_count;
     for (i = o->first_free; i < o->loaded_count + 200; i++) o->xc[i] = 0;
@@ -58,7 +58,7 @@ extern "C" void EntityManager_Free(O *o) {
     EntityPointerArray_Free(o->masters);
     Free__10IndexArrayFv(o->ladder_handles);
     PfLinkers_free(o->pf_linkers);
-    fn_80146250(D_803a8674);
+    SquadList_Free(D_803a8674);
     {
         u32 n = o->loaded_count;
         while (n != 0) {
@@ -70,9 +70,9 @@ extern "C" void EntityManager_Free(O *o) {
         }
     }
     EntityArray_free(&o->xc);
-    fn_80268d78(o->data);
+    Memory_Free(o->data);
     o->data = 0;
-    fn_80268d78(o->names);
+    Memory_Free(o->names);
     o->names = 0;
     o->pickup_manager = 0;
     o->x3ed8 = 0;
@@ -88,7 +88,7 @@ extern "C" void EntityManager_Free(O *o) {
     fn_8006b3dc(o);
     o->x9 = 0;
     o->x8 = 0;
-    fn_80268d78(o->state);
+    Memory_Free(o->state);
     o->state = 0;
     o->first_free = 0;
     o->loaded_count = 0;

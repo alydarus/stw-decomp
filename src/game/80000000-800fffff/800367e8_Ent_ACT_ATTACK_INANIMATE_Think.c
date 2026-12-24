@@ -22,9 +22,9 @@ typedef struct {
 extern u8 Ent_ACT_ATTACK_INANIMATE_PickTarget(S *);
 extern void Entity_trigger_self(S *);
 extern void Character_SetOrder(Character *, void *, int);
-extern u8 fn_8022f76c(Q *);
+extern u8 Ent_INANIMATE_OBJECT_IsDelayOver(Q *);
 extern void fn_8001e9c0(ActivityData *, int, int);
-extern u8 fn_8022f000(Q *, V3 *, float *, void *);
+extern u8 Ent_INANIMATE_OBJECT_ReserveAttackPoint(Q *, V3 *, float *, void *);
 extern double cos(double);
 extern double sin(double);
 extern u8 Walk_StepToWaypoint(P2 *, V4 *, int, float);
@@ -59,7 +59,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
         return;
     }
     if (q->x34 == 0) {
-        if (fn_8022f76c(q)) {
+        if (Ent_INANIMATE_OBJECT_IsDelayOver(q)) {
             if (s->target == 0 && Ent_ACT_ATTACK_INANIMATE_PickTarget(s)) return;
             fin(s);
         } else {
@@ -75,7 +75,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
         if (!e->activity.data.flags.half.f1) return;
         h = e->anim.skeleton->attack1_anim->travel + e->anim.skeleton->attack1_anim->offset_z;
         if (s->b5c == 0) {
-            s->b5c = fn_8022f000(q, &s->slot_pos, &s->slot_yaw, e);
+            s->b5c = Ent_INANIMATE_OBJECT_ReserveAttackPoint(q, &s->slot_pos, &s->slot_yaw, e);
             if (s->b5c != 0) {
                 V4 t; V3 *pt;
                 float a = wrap(s->slot_yaw, 6.2831855f);

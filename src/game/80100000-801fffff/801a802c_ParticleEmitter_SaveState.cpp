@@ -55,13 +55,13 @@ struct P {
 };
 
 extern "C" char D_8032ea68[];
-extern "C" void *fn_80268b30(int, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(int, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, int, int);
-extern "C" void fn_801a7d30(void);
-extern "C" void fn_801a7cf4(void);
+extern "C" void ParticleTime_ctor(void);
+extern "C" void ParticleTime_dtor(void);
 extern "C" void __ct__4Vec4Fv(void);
 
-static inline void *Alloc(int n) { return fn_80268b30(n, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+static inline void *Alloc(int n) { return Memory_Alloc(n, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 static inline u32 Key(Slot *s) { return (u32)s->t << 16 | s->end; }
 
 extern "C" S34 ParticleEmitter_SaveState(P *p);
@@ -80,7 +80,7 @@ S34 ParticleEmitter_SaveState(P *p)
     b = p->cur;
     h = p->x3c;
     c = p->x44;
-    time = (Slot *)__construct_new_array(Alloc(n * 4 + 0x10), (void *)fn_801a7d30, (void *)fn_801a7cf4, 4, n);
+    time = (Slot *)__construct_new_array(Alloc(n * 4 + 0x10), (void *)ParticleTime_ctor, (void *)ParticleTime_dtor, 4, n);
     m = p->live;
     pos = (V4 *)__construct_new_array(Alloc(m * 16 + 0x10), (void *)__ct__4Vec4Fv, 0, 0x10, m);
 

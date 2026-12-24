@@ -1,8 +1,8 @@
 /* 80170aac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__10Ent_CAMERAFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -35,5 +35,5 @@ struct Ent_CAMERA : UpdateListEntity {    /* vtable 0x8032B770 */
     virtual void Trigger(EntityInterface *who);    /* 0x80170dc4 */
     virtual ~Ent_CAMERA();
 };
-extern "C" void fn_80171160(Ent_CAMERA *);    /* frees the info */
-Ent_CAMERA::~Ent_CAMERA() { fn_80171160(this); }
+extern "C" void Ent_CAMERA_free_settings(Ent_CAMERA *);    /* frees the info */
+Ent_CAMERA::~Ent_CAMERA() { Ent_CAMERA_free_settings(this); }

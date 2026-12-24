@@ -42,7 +42,7 @@ static const char *const pre_802df928[] = {
 ".pf_ab"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_pf_ab(void *entity, int arg) {
-    fn_80066a28(entity, ".pf_ab", arg);
+    Entity_LogEvent(entity, ".pf_ab", arg);
 }

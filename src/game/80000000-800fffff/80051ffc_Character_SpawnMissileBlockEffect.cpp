@@ -1,7 +1,7 @@
 /* Character_SpawnMissileBlockEffect @ 80051ffc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.3 Astra) */
 #include "match/ctx.h"
 /* Computes five world points; when the body (or its partner) has kind 0 it sends either the first point of a second
-   sample or a point `xA8` behind the body, turned by `ang` about y and moved to joint j, to fn_80221d78.
+   sample or a point `xA8` behind the body, turned by `ang` about y and moved to joint j, to EffectsManager_StartMissileBlockSparks.
    Evidence:
    - character_generated.h and skeleton_generated.h identify +0x5f4, +0x188, +0x18c and the 0x184 animation entries.
    - 8005ac40..54 forwards output and matrix pointers to 8005ac68. It reads r6 (8005ac98..d0) and writes
@@ -84,7 +84,7 @@ f64 sin(f64);
 f64 cos(f64);
 void ShieldVolume_world_points_single(const int *weapon_kind, f32 *out, const Mtx34 *m);
 void ShieldVolume_world_points(void *weapon_kind, int k, f32 *out, const Mtx34 *m);
-void fn_80221d78(char *sys, const V4 *at);
+void EffectsManager_StartMissileBlockSparks(char *sys, const V4 *at);
 void Character_SpawnMissileBlockEffect(Body *o, f32 ang, Body *p, s8 j);
 }
 
@@ -144,7 +144,7 @@ void Character_SpawnMissileBlockEffect(Body *o, f32 ang, Body *p, s8 j)
             Mtx34 *m = o->joint(j);
             at = rel + V4((*m)[0][3], (*m)[1][3], (*m)[2][3]);
         }
-        fn_80221d78(sda_m69c0, &at);
+        EffectsManager_StartMissileBlockSparks(sda_m69c0, &at);
     }
 }
 

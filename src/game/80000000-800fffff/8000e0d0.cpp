@@ -8,7 +8,7 @@
 typedef unsigned long size_t;
 typedef unsigned int u32;
 extern "C" char D_803115D0[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* header table of this file, at 0x80311588; its strings open the pool at 0x802df550 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -23,9 +23,9 @@ static void ReportDisc(int what, int code) {
     printf("Do %d about the DVD\n", what);
     printf("Unknown DVD code %d\n", code);
 }
-inline void *operator new(size_t s) { return fn_80268b30(s, D_803115D0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_803115D0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115D0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_803115D0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }

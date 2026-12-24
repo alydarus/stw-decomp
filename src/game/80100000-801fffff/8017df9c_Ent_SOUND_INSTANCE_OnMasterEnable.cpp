@@ -1,0 +1,33 @@
+/* Ent_SOUND_INSTANCE_OnMasterEnable @ 8017df9c  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
+//CPP
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+struct O { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); };
+/* toggles an entity on (80066840) or off (800668a0, after the part at +0x20 is told by its sixth virtual) */
+struct Toggled {
+    u8 x0[0x20];
+    O *x20;
+    u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
+    u8 x25[0x4c - 0x25];
+    s32 x4c;
+};
+extern "C" {
+u8 fn_80066434(Toggled *);
+void fn_80066840(Toggled *);
+void Entity_remove_from_update_list(Toggled *);
+}
+extern "C" void Ent_SOUND_INSTANCE_OnMasterEnable(Toggled *p) {
+    if (fn_80066434(p) != 0) {
+        if (!p->a1) {
+            p->a1 = 1;
+            p->a2 = 1;
+            p->x4c = 0;
+        }
+        fn_80066840(p);
+    } else {
+        p->a1 = 0;
+        p->a2 = 1;
+        if (p->x20 != 0) p->x20->v5();
+        Entity_remove_from_update_list(p);
+    }
+}

@@ -16,26 +16,26 @@ typedef struct Effects_188 {
     char m_priestess_steams[0x10];
 } Effects_188;
 
-void fn_80211824(void *);
-void fn_8021226c(void *);
-void fn_802136c0(void *);
-void fn_80214450(void *);
-void fn_8021c3d0(void *);
-void fn_8021ce88(void *);
-void fn_8021ed44(void *);
-void fn_8021f570(void *);
-void fn_802809d8(void *);
-void fn_802913f4(void *);
+void ExplosionRings_Free(void *);
+void WorldFires_Free(void *);
+void HighlightMarkers_Free(void *);
+void MagicDusts_Free(void *);
+void ShrineEffects_Free(void *);
+void WorldSparks_Free(void *);
+void ZombiesRising_Free(void *);
+void BloodPools_Free(void *);
+void Steams_Free(void *);
+void PriestessSteams_Free(void *);
 
 void WorldEffects_Free(Effects_188 *o) {
-    fn_8021226c(o->m_fires);
-    fn_8021f570(o->m_blood_pools);
-    fn_8021ed44(o->m_zombies_rising);
-    fn_80211824(o->m_explosion_rings);
-    fn_80214450(o->m_magic_dusts);
-    fn_802136c0(o->m_highlights);
-    fn_8021c3d0(o->m_shrines);
-    fn_8021ce88(o->m_sparks);
-    fn_802809d8(o->m_steams);
-    fn_802913f4(o->m_priestess_steams);
+    WorldFires_Free(o->m_fires);
+    BloodPools_Free(o->m_blood_pools);
+    ZombiesRising_Free(o->m_zombies_rising);
+    ExplosionRings_Free(o->m_explosion_rings);
+    MagicDusts_Free(o->m_magic_dusts);
+    HighlightMarkers_Free(o->m_highlights);
+    ShrineEffects_Free(o->m_shrines);
+    WorldSparks_Free(o->m_sparks);
+    Steams_Free(o->m_steams);
+    PriestessSteams_Free(o->m_priestess_steams);
 }

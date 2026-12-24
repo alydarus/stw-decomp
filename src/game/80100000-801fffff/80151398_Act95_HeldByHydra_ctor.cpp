@@ -10,7 +10,7 @@ struct Mt { float m[16]; };
 extern "C" Mt D_803a89d0;
 extern "C" char D_80358f58[], D_803af484[];
 extern "C" void ActiveCharacters_RumbleLong(void *);
-extern "C" void fn_80204340(void *, int, Character *);
+extern "C" void SoundEvents_PlayOnCharacter(void *, int, Character *);
 struct Skeleton { char p[4]; int n; char p8[0x624 - 8]; unsigned char x624; char p625[0x62a - 0x625]; unsigned char x62a; };
 static inline Mt *mat(Character *p) {
     Skeleton *s = p->anim.skeleton;
@@ -38,7 +38,7 @@ Act95_HeldByHydra::Act95_HeldByHydra(Character *o, Character *p) : Activity(o, 0
         d.x = o->pos.x - m->m[3];
         x18 = d;
     }
-    if (p->char_type == CT_HYDRA_MOTHERHEAD) fn_80204340(D_803af484, 0x7b, o);
-    else fn_80204340(D_803af484, 0x7c, o);
+    if (p->char_type == CT_HYDRA_MOTHERHEAD) SoundEvents_PlayOnCharacter(D_803af484, 0x7b, o);
+    else SoundEvents_PlayOnCharacter(D_803af484, 0x7c, o);
 }
 void use_d(Character *o, Character *p) { new Act95_HeldByHydra(o, p); }

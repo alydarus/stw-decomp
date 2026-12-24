@@ -1,8 +1,8 @@
 /* 8022c578 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__18Ent_FLAMMABLE_AREAFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
@@ -44,7 +44,7 @@ extern "C" {
 extern int sda13_m6a94;     /* how many paths exist */
 void PointerBuffer_dtor(void *);
 void Vec4Buffer_dtor(void *);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 }
 struct Path {
     short count;
@@ -61,7 +61,7 @@ struct Path {
 static inline void Destroy(Path *p) {
     if (p) {
         p->~Path();
-        fn_80268d78(p);
+        Memory_Free(p);
     }
 }
 /* vtable 0x8033b2c4 */

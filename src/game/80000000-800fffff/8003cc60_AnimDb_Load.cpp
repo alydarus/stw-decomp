@@ -109,7 +109,7 @@ struct Anim {
 struct Db { Anim **anims; u8 *refs; };
 void *operator new(size_t, const char *, const char *, int, int);
 extern "C" {
-void fn_80268d78(void *);
+void Memory_Free(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
 char *fn_802cd05c(const char *, const char *);
@@ -1759,7 +1759,7 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
                 CopyBytes(a->keys, buf, bones * 16);
                 CopyBytes(a->keys + (int)bones, buf + bones * 2, bones * 16);
                 a->x60 = Aram_Store(buf, bytes);
-                fn_80268d78(buf);
+                Memory_Free(buf);
             }
             a->x14.y = a->root[frames - 1].y - a->root[1].y;
             a->x10 = LengthXZ(a->x14);
@@ -1781,7 +1781,7 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
                 else if (fn_802cd05c(m, "ANIM_METADATA_NO_CHECKS")) AnimMeta_parse(a, m, idx, 0);
                 else if (fn_802cd05c(m, "ANIM_METADATA")) AnimMeta_parse(a, m, idx, 1);
                 if (fn_802cd05c(m, "SCALED")) { BattleStats *c = &D_803c2e54[cfg]; fn_8003f400(a, c->character_scale); }
-                fn_80268d78(m);
+                Memory_Free(m);
             }
             db->refs[idx]++;
         }

@@ -19,22 +19,22 @@ typedef struct SceneLighting {
     Glow glow;
 } SceneLighting;
 
-void fn_800e1a8c(Glow *);
-void fn_8024ee4c(void);
+void Glow_Apply(Glow *);
+void Bling_ResetColour(void);
 void Lights_GetGlareColour(Lights *, Color3 *);
-void fn_8024eeac(int, int, int);
+void Bling_AddColour(int, int, int);
 void SlowDown_Apply(SlowDown *);
 void Zoom_Apply(Zoom *);
 
 void SceneLighting_Apply(SceneLighting *scene) {
     Color3 color;
     if (scene->glow.active)
-        fn_800e1a8c(&scene->glow);
+        Glow_Apply(&scene->glow);
     else
-        fn_8024ee4c();
+        Bling_ResetColour();
 
     Lights_GetGlareColour(&scene->lights, &color);
-    fn_8024eeac(color.r, color.g, color.b);
+    Bling_AddColour(color.r, color.g, color.b);
     if (scene->slowDown.active)
         SlowDown_Apply(&scene->slowDown);
     if (scene->zoom.active)

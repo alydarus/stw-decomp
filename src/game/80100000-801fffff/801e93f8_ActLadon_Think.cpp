@@ -82,7 +82,7 @@ extern "C" void Activities_StartLadon171_v3(char *, V4 *, f32, f32, Character *)
 extern "C" void Activities_StartLadon171_v1(char *, V4 *, f32, f32, Character *);
 extern "C" void Activities_StartLadon171_v4(char *, V4 *, f32, f32, Character *);
 extern "C" void Activities_StartLadon171_v2(char *, V4 *, f32, f32);
-extern "C" void Activities_StartActivity_8033187C(char *, V4 *, f32);
+extern "C" void Activities_StartLadonFlapping(char *, V4 *, f32);
 static inline void cpy(V4 *d, const V4 *s) {
     d->x = s->x;
     d->y = s->y;
@@ -162,7 +162,7 @@ extern "C" void ActLadon_Think(ActLadon *o) {
         Activities_StartLadon171_v1(o->owner->activity, &t, 1.0f, 5.0f, sda_m7708);
         return;
     case 2:
-        Activities_StartActivity_8033187C(o->owner->activity, &t, 0.0f);
+        Activities_StartLadonFlapping(o->owner->activity, &t, 0.0f);
         return;
     case 3:
         Activities_StartLadon171_v4(o->owner->activity, &t, 1.0f, 80.0f, 0);
@@ -195,7 +195,7 @@ extern "C" void ActLadon_Think(ActLadon *o) {
         if (o->f68.b) {
             c = targetId(sda_m6800, o->currentNode);
             cpy(&vb, EntityManager_get_entity_mapped(D_8035b330, c)->pos());
-            Activities_StartActivity_8033187C(o->owner->activity, &vb, EntityManager_get_entity_mapped(D_8035b330, c)->speed());
+            Activities_StartLadonFlapping(o->owner->activity, &vb, EntityManager_get_entity_mapped(D_8035b330, c)->speed());
         }
         break;
     }

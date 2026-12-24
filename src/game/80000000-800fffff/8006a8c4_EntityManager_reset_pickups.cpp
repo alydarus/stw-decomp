@@ -6,7 +6,7 @@ struct EntityManager {
     char p0[0x3ee4];
     struct PickupManager *pickup_manager;
 };
-extern "C" void fn_8017a7d8(PickupManager *);
+extern "C" void PickupManager_Reset(PickupManager *);
 extern "C" void EntityManager_reset_pickups(EntityManager *m) {
-    if (m->pickup_manager) fn_8017a7d8(m->pickup_manager);
+    if (m->pickup_manager) PickupManager_Reset(m->pickup_manager);
 }

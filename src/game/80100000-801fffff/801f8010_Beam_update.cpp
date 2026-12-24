@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 /* two points beside *from, at right angles to the line from -> to, and the end of the line (Beam_update of the 801f8534 unit);
-   the three points go to fn_802014dc the first time and to fn_802015dc afterwards.
+   the three points go to Plasma_StartBeam the first time and to Plasma_UpdateBeam afterwards.
    Unset read: V4(x, y, z) leaves w unset, so d.w stores an unset value both times (DOL 0x801f8094 stfs f5 and 0x801f83bc
    stfs f28) and B(A) copies the unset A.w (DOL 0x801f81f4 lfs f0 0x48(r1), never stored).
    Hit is the 0x20 byte result Grid_RayNearestHit fills; its frame room is in the DOL (0x5c..0x7b, stwu -0x140). */
@@ -56,8 +56,8 @@ double cos(double);
 double sin(double);
 unsigned char Grid_RayNearestHit(Grid *, V4 *, V4 *, float, Hit *, int, void *);
 void Beam_find_hit(V4 *out, S *, V4 *p, V4 *q, Unit **hit);
-void fn_802014dc(void *, V4 *, V4 *, V4 *);
-void fn_802015dc(void *, V4 *, V4 *, V4 *);
+void Plasma_StartBeam(void *, V4 *, V4 *, V4 *);
+void Plasma_UpdateBeam(void *, V4 *, V4 *, V4 *);
 void Character_TakeBeamHit(Unit *, void *);
 void Beam_update(S *s, void *a, V4 *eye, V4 *from, V4 *to);
 }
@@ -108,10 +108,10 @@ void Beam_update(S *s, void *a, V4 *eye, V4 *from, V4 *to) {
 
     if (s->x0 == 0) {
         s->x0 = 1;
-        fn_802014dc(D_803d6c24, &p0, &p1, &end);
+        Plasma_StartBeam(D_803d6c24, &p0, &p1, &end);
         s->x4 = -1.0f;
     } else {
-        fn_802015dc(D_803d6c24, &p0, &p1, &end);
+        Plasma_UpdateBeam(D_803d6c24, &p0, &p1, &end);
     }
     if (s->x4 <= 0.0f) {
         if (unit != 0) Character_TakeBeamHit(unit, a);

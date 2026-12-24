@@ -9,10 +9,10 @@ extern void *D_803cc924[4];
 extern P *D_803cc934[4];
 extern char D_80331d90[];
 extern void *sda_m6710;
-extern void *fn_80268b30(u32, void *, char *, int, int);
+extern void *Memory_Alloc(u32, void *, char *, int, int);
 extern void memset(void *, int, u32);
 extern E *__construct_new_array(void *, void *, void *, int, int);
-extern void fn_8003f83c(void);
+extern void AnimStreamBuffer_ctor(void);
 extern void __dt__5OwnerFv(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803030f8
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -32,16 +32,16 @@ void AnimStream_init(void) {
     P *p;
     for (k = 0; k < 4; k++) {
         D_803cc944[k] = 0;
-        D_803cc924[k] = fn_80268b30(0x8000, D_80331d90, "anim_stream_resource.cpp", 0x22, 0x40);
+        D_803cc924[k] = Memory_Alloc(0x8000, D_80331d90, "anim_stream_resource.cpp", 0x22, 0x40);
         memset(D_803cc924[k], 0, 0x8000);
-        arr = __construct_new_array(fn_80268b30(0x70, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f83c, __dt__5OwnerFv, 8, 0xc);
-        b = fn_80268b30(0x30, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        arr = __construct_new_array(Memory_Alloc(0x70, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), AnimStreamBuffer_ctor, __dt__5OwnerFv, 8, 0xc);
+        b = Memory_Alloc(0x30, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (j = 0; j < 0xc; j++) {
             e = &arr[j];
             e->x4 = 0x78;
-            e->x0 = fn_80268b30(0x78, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            e->x0 = Memory_Alloc(0x78, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
         }
-        p = fn_80268b30(0xc, D_80331d90, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(0xc, D_80331d90, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             p->n = 0xc;
             p->a = arr;

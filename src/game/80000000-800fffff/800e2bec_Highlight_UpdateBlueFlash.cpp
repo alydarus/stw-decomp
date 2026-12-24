@@ -1,5 +1,5 @@
 /* Highlight_UpdateBlueFlash @ 800e2bec  EXACT GC/2.7 (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
- * fn_8020c4f8: GC 0x8020c4fc, 0x8020c544, 0x8020c588 and 0x8020c60c read four floats through r4; 0x8020c62c scales the slot in r3 by four.
+ * AmbientSlots_SetColour: GC 0x8020c4fc, 0x8020c544, 0x8020c588 and 0x8020c60c read four floats through r4; 0x8020c62c scales the slot in r3 by four.
  * GC 0x800e2cbc..0x800e2cc8 copies the four starting components to the output before interpolation, as does 0x800e27f8.
  */
 /* GC 800e2610 dispatches Highlight kinds 2 and 3 here. 800e29b8 uses the same colour, time, flags and ambient vector. */
@@ -31,7 +31,7 @@ typedef struct {
 extern "C" f32 D_80360434[];
 extern "C" Light D_8035a138;
 extern "C" s32 D_80477e1c;
-extern "C" void fn_8020c4f8(int index, const V4 *c);
+extern "C" void AmbientSlots_SetColour(int index, const V4 *c);
 
 extern "C" void Highlight_UpdateBlueFlash(Highlight *o) {
     f32 t;
@@ -57,5 +57,5 @@ extern "C" void Highlight_UpdateBlueFlash(Highlight *o) {
     c.y += d.y * t;
     c.z += d.z * t;
     c.w += d.w * t;
-    fn_8020c4f8(D_80477e1c, &c);
+    AmbientSlots_SetColour(D_80477e1c, &c);
 }

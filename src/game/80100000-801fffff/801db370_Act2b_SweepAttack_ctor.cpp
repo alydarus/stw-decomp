@@ -19,7 +19,7 @@ struct Stats;
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Anim *);
 void MatrixBlock_StartClip(Anim *, Anim *);
-void fn_800a0b60(Stats **);
+void Tactics_NotifySweepAttack(Stats **);
 void CombatActivity_SetState0(Activity *);
 void CombatActivity_SetState2(Activity *);
 void CombatManager_PostAttacked(void *, Character *);
@@ -104,7 +104,7 @@ Act2b_SweepAttack::Act2b_SweepAttack(Character *o, Character *hit, const V4 *pla
     o->anim.Play(clip, 0.0f, 1.0f, 2);
     if (turned) {
         CombatActivity_SetState0(this);
-        fn_800a0b60(&o->stats);
+        Tactics_NotifySweepAttack(&o->stats);
     } else {
         CombatActivity_SetState2(this);
         if (target && target->hand) CombatManager_PostAttacked(target->hand, o);

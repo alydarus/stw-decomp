@@ -13,7 +13,7 @@
 #include "include/shared/character.h"
 typedef struct { char p[0x20]; Character *owner; char p24[0x6c - 0x24]; float post_x; char p70[4]; float post_z; char p78[4]; void *target; void *killzone; int time; } Ent_ACT_KILLZONE;
 extern u8 Walk_StepToWaypoint(int *, float *, int, float);
-extern u8 fn_8012be0c(void *, int);
+extern u8 Shooting_update(void *, int);
 extern void Activities_StartGiveOrderToFire(ActivityData *, void **, int);
 void Ent_ACT_KILLZONE_Think(Ent_ACT_KILLZONE *order) {
     Character *owner = order->owner;
@@ -27,7 +27,7 @@ void Ent_ACT_KILLZONE_Think(Ent_ACT_KILLZONE *order) {
             else in = 1;
             if (in) {
                 if (owner->combat_mgr->ranged_helper != 0) {
-                    if (!fn_8012be0c(owner->combat_mgr->ranged_helper, 0)) order->owner->failed_count++;
+                    if (!Shooting_update(owner->combat_mgr->ranged_helper, 0)) order->owner->failed_count++;
                 } else {
                     ActivityData *f = &owner->activity.data;
                     if (f->flags.half.f2 && f->id != 0x60) Activities_StartGiveOrderToFire(f, &order->target, order->time);

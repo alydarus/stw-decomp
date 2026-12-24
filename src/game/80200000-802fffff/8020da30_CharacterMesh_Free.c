@@ -16,20 +16,20 @@ typedef struct S8020da30 {
     char p190[0x1a4 - 0x190];
     void *x1a4;
 } S8020da30;
-void fn_80268d78(void *);    /* heap free */
+void Memory_Free(void *);    /* heap free */
 /* frees every block this object holds */
 void Free__13CharacterMeshFv(S8020da30 *t) {
     int i;
-    if (t->x164) { fn_80268d78(t->x164); t->x164 = 0; }
-    if (t->x168) { fn_80268d78(t->x168); t->x168 = 0; }
-    for (i = 0; i < t->count; i++) fn_80268d78(t->xc4[i]);
+    if (t->x164) { Memory_Free(t->x164); t->x164 = 0; }
+    if (t->x168) { Memory_Free(t->x168); t->x168 = 0; }
+    for (i = 0; i < t->count; i++) Memory_Free(t->xc4[i]);
     t->count = 0;
     if (t->x16c) {
-        fn_80268d78(t->x170);
-        fn_80268d78(t->x178);
-        fn_80268d78(t->x18c);
-        fn_80268d78(t->x1a4);
-        fn_80268d78(t->x174);
+        Memory_Free(t->x170);
+        Memory_Free(t->x178);
+        Memory_Free(t->x18c);
+        Memory_Free(t->x1a4);
+        Memory_Free(t->x174);
     }
     t->x16c = 0;
 }

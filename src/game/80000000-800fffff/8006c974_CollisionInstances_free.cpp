@@ -2,9 +2,9 @@
    Evidence: frees the array at +0 of CollisionModel (8006c8bc), which 8006c124 allocates as "collision instances". */
 #include "match/ctx.h"
 struct V { void *data; int n; };
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void CollisionInstances_free(V *t) {
-    if (t->data) fn_80268d78(t->data);
+    if (t->data) Memory_Free(t->data);
     t->data = 0;
     t->n = 0;
 }

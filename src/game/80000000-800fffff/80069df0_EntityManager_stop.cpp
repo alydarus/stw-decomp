@@ -11,7 +11,7 @@ struct EntityManager { char p[0xc]; W **entities; u32 count; Entity *update_list
 extern "C" char D_804575a0[];
 extern "C" void EntityManager_log(EntityManager *, const char *);
 extern "C" void Entity_remove_from_update_list(Entity *);
-extern "C" void fn_8028f0a0(char *);
+extern "C" void Cutscene_ClearCurrent(char *);
 static inline void freeall(Entity *n) {
     while (n != 0) {
         Entity *nx = n->next;
@@ -25,7 +25,7 @@ extern "C" void EntityManager_stop(EntityManager *o, u8 keep) {
     o->flushing = 0;
     EntityManager_log(o, &D_802edc2c[0x8f8]);    /* "Stopping entity system\n" */
     freeall(o->update_list);
-    fn_8028f0a0(D_804575a0);
+    Cutscene_ClearCurrent(D_804575a0);
     for (i = 0; i < o->count; i++) {
         if (o->entities[i] != 0) o->entities[i]->v3();
     }

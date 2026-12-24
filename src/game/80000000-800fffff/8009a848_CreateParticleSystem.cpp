@@ -14,7 +14,7 @@ struct ParticleSystemParts {    /* made by 8009cc7c */
     Particle *particle;
 };
 extern "C" char D_8031baa8[];    /* "particle_system_parser.cpp" */
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f48f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -24,5 +24,5 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-inline void *operator new(unsigned long size) { return fn_80268b30(size, D_8031baa8, "GC_HW2_Release_Prefix.h", 51, 4); }
+inline void *operator new(unsigned long size) { return Memory_Alloc(size, D_8031baa8, "GC_HW2_Release_Prefix.h", 51, 4); }
 ParticleSystem *CreateParticleSystem(ParticleSystemParts *parts) { return new ParticleSystem(*parts->emitter, *parts->particle); }

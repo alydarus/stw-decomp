@@ -82,10 +82,10 @@ extern u8 D_80358f58[];
 extern T_803a7ed0 D_803a7ed0;
 extern f32 D_80360434[];
 T_8005cf7c *ActiveCharacters_GetPlayerStick(void *pads);
-f32 fn_80147d70(f32 v, f32 power);
+f32 CameraStick_FifthPowerCurve(f32 v, f32 power);
 f32 fabsf_ptr(f32 *v);
 void Update__11PushCounterFf(void *rumble, f32 amount);
-void *fn_801596c4(int id, int flags);
+void *SoundTables_Pick(int id, int flags);
 void fn_801806ac(S_f0 *h, void *sound);
 u8 fn_80264810(T_f0_c *s);
 void FxHandle_stop(S_f0 *h);
@@ -143,7 +143,7 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
     st = ActiveCharacters_GetPlayerStick(D_80358f58);
     dist = act->x5c->x148;
     if (st->x4 > 0.005f || st->x4 < -0.005f) {
-        dist = dist - fn_80147d70(st->x4, 6.0f);
+        dist = dist - CameraStick_FifthPowerCurve(st->x4, 6.0f);
         if (dist > 45.0f)
             dist = 45.0f;
         else if (dist < 15.0f)
@@ -164,7 +164,7 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
             Update__11PushCounterFf(act->xbc, tx);
     }
     if (act->x5c->x44 == 2 && act->xf0.x4 == 0)
-        fn_801806ac(&act->xf0, fn_801596c4(0x22, 0));
+        fn_801806ac(&act->xf0, SoundTables_Pick(0x22, 0));
 
     turned = 0;
     {

@@ -12,7 +12,7 @@ extern Colour sda_m7ff0;          /* colour that the screen fades with */
 extern void *sda_m6d88;
 extern const float sda2_m65c8;
 extern void Glow_Start(void *);
-extern void fn_8015bdfc(void *);
+extern void RageMusic_Start(void *);
 static inline void SetFade(const Colour *c) {
     sda_m7ff0.r = c->r;
     sda_m7ff0.g = c->g;
@@ -26,5 +26,5 @@ void SceneLighting_StartRage(void *unused) {
     Glow_Start(D_8038d9e0.overlay);
     D_80360434.paused = 1;
     D_80360434.scale = sda2_m65c8;
-    if (sda_m6d88) fn_8015bdfc(sda_m6d88);
+    if (sda_m6d88) RageMusic_Start(sda_m6d88);
 }

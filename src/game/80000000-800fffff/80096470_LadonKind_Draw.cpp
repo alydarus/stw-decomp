@@ -31,7 +31,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" {
 void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
-void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
+void CharacterMesh_Draw(SkinnedMesh *, Matrix44 *bones, u8, u8);
 }
 static inline void Bind(TextureRef *t) { if (t) TextureSet_Bind(t->set, t->index); }
 struct LadonKind : CharacterKind {
@@ -45,8 +45,8 @@ void LadonKind::Draw() {
     if (character && character->flags233.b5) {
         Bind(textures.texture);
         CharacterLighting_Apply(&(*(Fade *)&character->highlights), 0);
-        fn_8020a9b8(&mesh, ((Matrix44 *)character->anim.bone_matrices), 1, 0);
+        CharacterMesh_Draw(&mesh, ((Matrix44 *)character->anim.bone_matrices), 1, 0);
         Bind(wingTextures.texture);
-        fn_8020a9b8(&wingMesh, ((Matrix44 *)character->anim.bone_matrices), 1, 0);
+        CharacterMesh_Draw(&wingMesh, ((Matrix44 *)character->anim.bone_matrices), 1, 0);
     }
 }

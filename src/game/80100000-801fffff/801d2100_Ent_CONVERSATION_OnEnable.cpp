@@ -12,11 +12,11 @@ struct Ent_CONVERSATION : EntityInterface {
 extern char D_8035B330[];
 extern "C" u8 fn_80066434(Ent_CONVERSATION *);
 extern "C" void *EntityManager_get_entity_mapped(char *, int);
-extern "C" void fn_80174bd0(void *);
+extern "C" void Ent_MULTIMANAGER_cancel(void *);
 void Ent_CONVERSATION_OnEnable(Ent_CONVERSATION *p) {
     if (fn_80066434(p) == 0) {
         u32 current = p->current;
-        if (current != 0xffffffff) fn_80174bd0(EntityManager_get_entity_mapped(D_8035B330, current));
+        if (current != 0xffffffff) Ent_MULTIMANAGER_cancel(EntityManager_get_entity_mapped(D_8035B330, current));
         p->ResetState();
     }
 }

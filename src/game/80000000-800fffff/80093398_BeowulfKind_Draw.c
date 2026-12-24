@@ -69,8 +69,8 @@ extern Character *sda_m7708;      /* the player */
 void Draw__19SingleCharacterKindFv(BeowulfKind *);
 void TextureSet_Bind(void *, int);
 u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
-void fn_8020a9b8(SkinMesh *, M44 *, int, int);
-void fn_8020b398(SkinMesh *, M44 *, int, int, int);
+void CharacterMesh_Draw(SkinMesh *, M44 *, int, int);
+void CharacterMesh_DrawEnvMap(SkinMesh *, M44 *, int, int, int);
 
 static inline void Bind(TextureRef *texture) { if (texture) TextureSet_Bind(texture->set, texture->index); }
 static inline u8 HasPower(PowerState *power) {
@@ -108,14 +108,14 @@ void Draw__11BeowulfKindFv(BeowulfKind *kind) {
         M44 *bones;
         if (sda_m7010 != 3 && PlayerProgress_HasWeapon(sda_m7708->progress, 2)) return;
         bones = kind->single.character->anim.bone_matrices;
-        if (kind->axe.standard.count) fn_8020a9b8(&kind->axe.standard, bones, 1, 0);
-        if (kind->axe.shiney.count) fn_8020a9b8(&kind->axe.shiney, bones, 1, 0);
-        if (kind->axe.second.count) fn_8020a9b8(&kind->axe.second, bones, 1, 0);
+        if (kind->axe.standard.count) CharacterMesh_Draw(&kind->axe.standard, bones, 1, 0);
+        if (kind->axe.shiney.count) CharacterMesh_Draw(&kind->axe.shiney, bones, 1, 0);
+        if (kind->axe.second.count) CharacterMesh_Draw(&kind->axe.second, bones, 1, 0);
         if (kind->single.base.stone) return;
         Bind(sda_m72d4);
         bones = kind->single.character->anim.bone_matrices;
-        if (kind->axe.shiney.count) fn_8020b398(&kind->axe.shiney, bones, (u32)(kind->axe.gloss * 0xff) >> 7, 1, 0);
+        if (kind->axe.shiney.count) CharacterMesh_DrawEnvMap(&kind->axe.shiney, bones, (u32)(kind->axe.gloss * 0xff) >> 7, 1, 0);
         bones = kind->single.character->anim.bone_matrices;
-        if (kind->axe.metallic.count) fn_8020b398(&kind->axe.metallic, bones, 0xff, 1, 0);
+        if (kind->axe.metallic.count) CharacterMesh_DrawEnvMap(&kind->axe.metallic, bones, 0xff, 1, 0);
     }
 }

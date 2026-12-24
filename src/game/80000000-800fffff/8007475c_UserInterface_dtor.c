@@ -20,13 +20,13 @@ extern char __dt__9RadarSlotFv[];
 void Free__9PageArrayFv(char *);
 void __dt__5ScoreFv(char *, s32);
 void __dt__4PageFv(char *, s32);
-void fn_800c3194(char *, s32);
-void fn_800c4cf4(char *, s32);
+void PowerGauge_dtor(char *, s32);
+void RingTimer_dtor(char *, s32);
 void RoundTimer_dtor(char *, s32);
 void __dt__16StopwatchDisplayFv(char *, s32);
 void __dt__8TextListFv(char *, s32);
 void __dt__5ListsFv(char *, s32);
-void fn_80268d78(UserInterface *);
+void Memory_Free(UserInterface *);
 void __destroy_arr(void *, char *, s32, s32);
 
 UserInterface *UserInterface_dtor(UserInterface *ui, s16 del) {
@@ -46,12 +46,12 @@ UserInterface *UserInterface_dtor(UserInterface *ui, s16 del) {
                 __destroy_arr(lines, __dt__9RadarSlotFv, 0x68, 0x1a);
             }
         }
-        fn_800c3194(ui->x1c4, -1);
+        PowerGauge_dtor(ui->x1c4, -1);
         __dt__4PageFv(ui->x188, -1);
-        fn_800c4cf4(ui->xd0, -1);
+        RingTimer_dtor(ui->xd0, -1);
         __dt__5ScoreFv(ui->x0, -1);
         if (del > 0) {
-            fn_80268d78(ui);
+            Memory_Free(ui);
         }
     }
     return ui;

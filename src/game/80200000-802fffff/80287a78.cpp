@@ -23,14 +23,14 @@ struct LC {
     }
 };
 extern char *g_world;
-extern "C" int fn_80275374(void *, int, f32, Character *, LC *);
+extern "C" int CharacterFires_Start(void *, int, f32, Character *, LC *);
 extern "C" void fn_80287a78(T *t) {
     switch (t->base.owner->weapon_kind) {
     case 1: {
         static const RGBA ka = {0x64, 0x64, 0x96, 0x40};
         static const RGBA kb = {0x64, 0x64, 0xff, 0x60};
         static LC c(ka, kb);
-        t->ownerSlot = fn_80275374(g_world + 0x134, 9, -1.0f, t->base.owner, &c);
+        t->ownerSlot = CharacterFires_Start(g_world + 0x134, 9, -1.0f, t->base.owner, &c);
         break;
     }
     case 2:

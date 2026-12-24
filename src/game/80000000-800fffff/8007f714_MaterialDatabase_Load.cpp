@@ -61,8 +61,8 @@ typedef struct S20 { int a[8]; } S20;
 typedef struct H4 { int x0; u32 x4; } H4;
 typedef struct H { int x0; H4 *x4; S20 *x8; } H;
 extern "C" {
-void *fn_80268b30(u32, char *, const char *, int, int);
-void fn_80268d78(void *);
+void *Memory_Alloc(u32, char *, const char *, int, int);
+void Memory_Free(void *);
 void fn_80006ed4(int);
 void MaterialDatabase_load_layers(u8 **);
 void OSCheckActiveThreads(void);
@@ -125,7 +125,7 @@ extern "C" int MaterialDatabase_Load(void *self, char *name) {
     OpenFile(&f, name);
     buf = 0;
     if (f.IsOpen()) {
-        p = (u8 *)fn_80268b30(f.Size(), D_80318028, "gc_material_database.cpp", 0x416, 0x20);
+        p = (u8 *)Memory_Alloc(f.Size(), D_80318028, "gc_material_database.cpp", 0x416, 0x20);
         buf = p;
         f.Read(p, f.Size());
     }
@@ -166,7 +166,7 @@ extern "C" int MaterialDatabase_Load(void *self, char *name) {
     GXLoadTexObj(&D_803669c4[2], 2);
     GXLoadTexObj(&D_803669c4[3], 3);
     fn_80006ed4(0x6060);
-    fn_80268d78(p);
+    Memory_Free(p);
     fn_80006ed4(0x8000);
     fn_80006ed4(0x8000);
     if (fn_802cd05c(name, "fe_")) TextureSets_SetClampWrap();

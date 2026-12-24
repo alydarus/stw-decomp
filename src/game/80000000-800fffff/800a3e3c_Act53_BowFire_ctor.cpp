@@ -28,7 +28,7 @@ void PlayerProgress_StartSlowMotion(PlayerProgress *);
 void Character_TakeOutBow(Character *);
 struct Ob2 *Character_GetAimTarget(Character *);
 void Character_SetBowPitch(f32 *, Character *, V4 *);
-void fn_800dfe78(char *, V4 *, f32);
+void LightList_StartPowerFlash(char *, V4 *, f32);
 void fn_800e0204(char *, f32, V4 *);
 void Character_RumbleShort(Character *);
 }
@@ -136,7 +136,7 @@ Act53_BowFire::Act53_BowFire(Character *a, void *px14, unsigned int px1c, unsign
         set4(&q, m->tx, m->ty, m->tz, w);
     }
     if (f2c.b0) {
-        fn_800dfe78(D_8038d9e0, &q, 0.7f);
+        LightList_StartPowerFlash(D_8038d9e0, &q, 0.7f);
     } else if (f2c.b1) {
         fn_800e0204(D_8038d9e0, 0.7f, &q);
     }

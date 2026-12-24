@@ -17,7 +17,7 @@ struct B { char p0[0x14]; float x14, x18; char p1c[0x40 - 0x1c]; u8 x40; char p4
 
 struct A : B { A() { x18 = 0.0f; x40 = 0; } };
 
-extern "C" void fn_800d8978(void *, int, int);
+extern "C" void CharArray_Allocate(void *, int, int);
 
 static inline void ie(E *e) { e->x34 = 200; e->x38 = 16; e->x18 = 0.0f; e->x1c = 0.0f; e->x48 = 0; e->x14c = -1; }
 
@@ -37,7 +37,7 @@ Partcd4::Partcd4() {
 
     x7c = 0;
 
-    fn_800d8978(&x78, 3, 0);
+    CharArray_Allocate(&x78, 3, 0);
 
     ie(&e[0]);
 

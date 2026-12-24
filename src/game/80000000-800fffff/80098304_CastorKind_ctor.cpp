@@ -18,18 +18,18 @@ extern H *sda_m72d4;
 extern Z *sda_m72d8;
 extern void __ct__13CharacterKindFv(void *);
 extern void TextureSet_Load(char *, int **);
-extern void idx_8020e104(void *);
+extern void LodMeshes_ctor(void *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void *fn_80268b30(int, char *, const char *, int, int);
+extern void *Memory_Alloc(int, char *, const char *, int, int);
 extern void *__ct__8SkeletonFiPc(void *, int, char *);
-extern void fn_8020daf8(void *, char *, int);
-extern void fn_8020e388(void *, char *);
-extern void fn_802731e8(void *, char *);
+extern void LodMeshes_Load(void *, char *, int);
+extern void CharacterTexture_Load(void *, char *);
+extern void MorphTargets_Load(void *, char *);
 extern void __ct__13CharacterMeshFv(void *);
 extern void __dt__13CharacterMeshFv(void *);
 extern void __construct_array(void *, void *, void *, int, int);
-extern void fn_8020c844(void *, char *, int);
+extern void CharacterMesh_Load(void *, char *, int);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -96,20 +96,20 @@ inline M::M() {
         h = 0;
         TextureSet_Load(path, &h);
         (*h)++;
-        p = fn_80268b30(8, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(8, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             ((H *)p)->x0 = h;
             ((H *)p)->x4 = 0;
         }
         sda_m72d4 = (H *)p;
         strcpy(path, "DATA\\CHR_MDLS\\STONE\\STONE");
-        p = fn_80268b30(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             ((Z *)p)->x0 = 0;
             ((Z *)p)->x4 = 0;
         }
         sda_m72d8 = (Z *)p;
-        fn_8020e388(sda_m72d8, path);
+        CharacterTexture_Load(sda_m72d8, path);
         sda_m72db = 1;
     }
 }
@@ -122,7 +122,7 @@ inline O::O(int k, int a) {
     x34 = D_8031b168 + 0x20;
     x38 = D_8031b168 + 0x2c;
     x3c = D_8031b168 + 0x38;
-    idx_8020e104(x54);
+    LodMeshes_ctor(x54);
     xf38 = 0;
     xf3c = 0;
     xf4c = 0;
@@ -133,19 +133,19 @@ inline O::O(int k, int a) {
         strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
     strcat(buf, ".CAS");
-    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     x0 = p;
     strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
-    fn_8020daf8(x54, buf, 1);
+    LodMeshes_Load(x54, buf, 1);
     strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
-    fn_8020e388(&xf38, buf);
+    CharacterTexture_Load(&xf38, buf);
     xf48 = a;
     strcpy(buf, D_80318280[k]);
     strcat(buf, "face");
-    fn_802731e8(&xf4c, buf);
+    MorphTargets_Load(&xf4c, buf);
 }
 CastorKind::CastorKind(int k, int a, int) : O(k, a) {
     char buf3[0x100];
@@ -160,11 +160,11 @@ CastorKind::CastorKind(int k, int a, int) : O(k, a) {
     nm = D_80318280[14];
     strcpy(buf3, nm);
     strcat(buf3, "spear0");
-    fn_8020c844(xf5c[0], buf3, 0);
+    CharacterMesh_Load(xf5c[0], buf3, 0);
     strcpy(buf3, nm);
     strcat(buf3, "spear1");
-    fn_8020c844(xf5c[1], buf3, 0);
+    CharacterMesh_Load(xf5c[1], buf3, 0);
     strcpy(buf3, nm);
     strcat(buf3, "spear2");
-    fn_8020c844(xf5c[2], buf3, 0);
+    CharacterMesh_Load(xf5c[2], buf3, 0);
 }

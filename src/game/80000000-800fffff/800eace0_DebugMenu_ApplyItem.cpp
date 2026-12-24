@@ -132,9 +132,9 @@ extern u8 sda13_m7068;
 extern "C" {
 int DebugMenu_SyncLinkedItems(DebugMenu *, int, int);
 void Take__11CameraStateFP11ModeRequest(CameraControl *, char *);
-void fn_801470b0(CameraControl *);
+void CameraState_TakeRequest(CameraControl *);
 void Character_Unfreeze(void *);
-void fn_80163904(void *, Fighter *);
+void CameraFocus_SetTarget(void *, Fighter *);
 double cos(double);
 void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
 void Character_TakeImpact(Fighter *, int, Fighter *, int, int);
@@ -145,20 +145,20 @@ void Activities_StartTurnToStone(Activity *, int, int, u8, u8, float);
 void Character_ApplyDamage(Fighter *, int, Fighter *, int);
 void Character_RumbleShort(Fighter *);
 void Character_SpawnGibs(Fighter *);
-void fn_80206810(void *);
-void fn_80223a84(void *, Vec4 *, float, int);
+void Order_Death_RequestGibs(void *);
+void WorldEffects_StartScorpionExplosion(void *, Vec4 *, float, int);
 void Grid_Blast(void *, Vec4 *, float, int, Vec4 *, int, void *, int);
 void PowerState_add_rage(void *, int);
-void fn_801480b8(CameraControl *, Vec4 *, Vec4 *);
-void fn_80147e50(CameraControl *);
-void fn_80147db8(CameraControl *);
-void fn_8016d204(char *);
+void CameraState_ShowFixedView(CameraControl *, Vec4 *, Vec4 *);
+void CameraState_ShowPlayer(CameraControl *);
+void CameraState_StartFreeCamera(CameraControl *);
+void BattleConsts_Load(char *);
 void ActiveCharacters_UpdateTactics(char *);
 void Tactics_SetOneHitKills(Health *);
 u8 PlayerProgress_GetKeys(Keys *);
 void GridElement_enter_key_triggers(void *);
 void PlayerProgress_AddKey(Keys *);
-void fn_8007d26c(int, int);
+void Video_SetScreenOffset(int, int);
 int sprintf(char *, char *, ...);
 void Character_FlamingArrows(Fighter *);
 void Character_Invisible(Fighter *);
@@ -169,12 +169,12 @@ u8 DebugMenu_IsItemOnPage(DebugMenu *, int);
 void Display_Show(void *);
 void Stop__7DisplayFv(void *);
 void Character_SetInvincible(Fighter *, int);
-void fn_80254ff8(char *);
-void fn_8023f360(char *);
-void fn_8023f298(char *, char *, int);
-void fn_8023f2c4(char *, char *);
-void fn_8023f2f8(char *, char *);
-void fn_8023f32c(char *, char *);
+void Hints_ForgetAllShown(char *);
+void ReplayController_RequestStop(char *);
+void ReplayController_RequestSave(char *, char *, int);
+void ReplayController_RequestReplayWithChecks(char *, char *);
+void ReplayController_RequestReplay(char *, char *);
+void ReplayController_RequestReplay_b(char *, char *);
 u32 EntityManager_get_scripted_master_count(char *);
 Spawner *EntityManager_get_scripted_master(char *, u32);
 void strncpy(char *, char *, int);
@@ -226,14 +226,14 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         if (menu->on[FreeCamera]) {
             Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
-                fn_801470b0(&D_803a871c);
+                CameraState_TakeRequest(&D_803a871c);
                 if (GM->x234.b6) Character_Unfreeze(GM);
             }
         }
         menu->on[FreeCamera] = 0;
         DebugMenu_SyncLinkedItems(menu, FreeCamera, 1);
-        if (menu->on[CameraFollow] && menu->target) fn_80163904(D_803a871c.x58, ((DebugMenu *)D_803a64dc)->target);
-        else fn_80163904(D_803a871c.x58, sda13_m7708);
+        if (menu->on[CameraFollow] && menu->target) CameraFocus_SetTarget(D_803a871c.x58, ((DebugMenu *)D_803a64dc)->target);
+        else CameraFocus_SetTarget(D_803a871c.x58, sda13_m7708);
     }
     if (item == KeepReset) {
         menu->on[KeepReset] = 0;
@@ -314,7 +314,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             if (menu->target->flags233.b1) {
                 Character_RumbleShort(sda13_m7708);
                 Character_SpawnGibs(menu->target);
-                fn_80206810(menu->target->loot);
+                Order_Death_RequestGibs(menu->target->loot);
             }
         }
         menu->wait = 10;
@@ -326,7 +326,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         v.y = menu->place.y;
         v.z = menu->place.z;
         v.w = menu->place.w;
-        fn_80223a84(sda13_m69c0 + 0x188, &v, 1.0f, 1);
+        WorldEffects_StartScorpionExplosion(sda13_m69c0 + 0x188, &v, 1.0f, 1);
         s.x = 2.0f;
         s.y = s.x;
         s.z = s.x;
@@ -347,9 +347,9 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             t.z = a->z + b->z;
             t.y = a->y + b->y;
             t.x = a->x + b->x;
-            fn_801480b8(&D_803a871c, &D_803849c8.eye, &t);
+            CameraState_ShowFixedView(&D_803a871c, &D_803849c8.eye, &t);
         } else {
-            fn_80147e50(&D_803a871c);
+            CameraState_ShowPlayer(&D_803a871c);
         }
     }
     if (item == DebugLines) menu->x799 = menu->on[DebugLines];
@@ -357,11 +357,11 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[CameraFollow] = 0;
         DebugMenu_SyncLinkedItems(menu, FreeCamera, 1);
         if (menu->on[FreeCamera]) {
-            fn_80147db8(&D_803a871c);
+            CameraState_StartFreeCamera(&D_803a871c);
         } else {
             Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
             if (D_804575a0[0] == 0) {
-                fn_801470b0(&D_803a871c);
+                CameraState_TakeRequest(&D_803a871c);
                 if (GM->x234.b6) Character_Unfreeze(GM);
             }
         }
@@ -370,12 +370,12 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         if (menu->on[item]) {
             Tactics_SetOneHitKills(&sda13_m7708->health);
         } else {
-            fn_8016d204(D_803c2e54);
+            BattleConsts_Load(D_803c2e54);
             ActiveCharacters_UpdateTactics(D_80358f58);
         }
     }
     if (item == LoadBattleData) {
-        fn_8016d204(D_803c2e54);
+        BattleConsts_Load(D_803c2e54);
         ActiveCharacters_UpdateTactics(D_80358f58);
         menu->wait = 10;
     }
@@ -428,8 +428,8 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Capture8] = 0;
     }
     if (item == TimingBars) {
-        if (menu->on[item]) fn_8007d26c(10, 0);
-        else fn_8007d26c(0, 0);
+        if (menu->on[item]) Video_SetScreenOffset(10, 0);
+        else Video_SetScreenOffset(0, 0);
     }
     if (menu->on[SingleStep]) {
         sda13_m7068 = 0;
@@ -473,7 +473,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Moderate] = 0;
         menu->on[Normal] = 0;
         menu->on[Hard] = 0;
-        fn_8016d204(D_803c2e54);
+        BattleConsts_Load(D_803c2e54);
         ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == Moderate) {
@@ -482,7 +482,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Moderate] = 1;
         menu->on[Normal] = 0;
         menu->on[Hard] = 0;
-        fn_8016d204(D_803c2e54);
+        BattleConsts_Load(D_803c2e54);
         ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == Normal) {
@@ -491,7 +491,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Moderate] = 0;
         menu->on[Normal] = 1;
         menu->on[Hard] = 0;
-        fn_8016d204(D_803c2e54);
+        BattleConsts_Load(D_803c2e54);
         ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == Hard) {
@@ -500,7 +500,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         menu->on[Moderate] = 0;
         menu->on[Normal] = 0;
         menu->on[Hard] = 1;
-        fn_8016d204(D_803c2e54);
+        BattleConsts_Load(D_803c2e54);
         ActiveCharacters_UpdateTactics(D_80358f58);
     }
     if (item == SaveSelections) {
@@ -528,22 +528,22 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == TutorialReset) {
         menu->on[item] = 0;
-        fn_80254ff8(D_80448bc0);
+        Hints_ForgetAllShown(D_80448bc0);
     }
-    if (item == StopRecording) fn_8023f360(D_80447ecc);
+    if (item == StopRecording) ReplayController_RequestStop(D_80447ecc);
     if (!((u8 *)D_80447ecc)[0x20d]) {
         char *m = "MOVIE.LRF";
         if (item == StartRecording) {
-            fn_8023f298(D_80447ecc, m, sda13_m6030 ? sda13_m6030->x18 : -1);
+            ReplayController_RequestSave(D_80447ecc, m, sda13_m6030 ? sda13_m6030->x18 : -1);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayChecked) {
-            fn_8023f2c4(D_80447ecc, m);
+            ReplayController_RequestReplayWithChecks(D_80447ecc, m);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayUnchecked) {
-            fn_8023f2f8(D_80447ecc, m);
+            ReplayController_RequestReplay(D_80447ecc, m);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayToMovie) {
-            fn_8023f32c(D_80447ecc, m);
+            ReplayController_RequestReplay_b(D_80447ecc, m);
             menu->on[LevelHardReload] = 1;
         }
     }

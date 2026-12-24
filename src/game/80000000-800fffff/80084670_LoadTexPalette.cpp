@@ -59,7 +59,7 @@ void __dt__10PackedFileFv(F *, int);
 void __ct__10UNI_STRINGFPCc(Str *, const char *);
 char *c_str__10UNI_STRINGFv(Str *);
 void __dt__10UNI_STRINGFv(Str *, int);
-char *fn_80268b30(u32, char *, const char *, int, int);
+char *Memory_Alloc(u32, char *, const char *, int, int);
 void DCFlushRange(void *, u32);
 void OSPanic(const char *, int, const char *, ...);
 }
@@ -99,7 +99,7 @@ extern "C" void LoadTexPalette(O *o, const char *name) {
     __ct__10UNI_STRINGFPCc(&tmp, name);
     ((F *)fb)->open(c_str__10UNI_STRINGFv(&tmp), 0);
     __dt__10UNI_STRINGFv(&tmp, -1);
-    o->x0 = (H *)fn_80268b30((((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f, D_80318248, "gc_texture_file.cpp", 0x98, 0x20);
+    o->x0 = (H *)Memory_Alloc((((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f, D_80318248, "gc_texture_file.cpp", 0x98, 0x20);
     ((F *)fb)->Read(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
     DCFlushRange(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
     h = o->x0;

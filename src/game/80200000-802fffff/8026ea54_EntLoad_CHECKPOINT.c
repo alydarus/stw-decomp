@@ -12,14 +12,14 @@ typedef struct C C;
 extern char D_8033e328[], D_8030daf8[];
 extern G D_803a7b14;
 extern C *sda_m602c, *sda_m6030;
-extern C *fn_80268b30(int, void *, char *, int, int);
+extern C *Memory_Alloc(int, void *, char *, int, int);
 extern C *__ct__14Ent_CHECKPOINTFv(C *);
 extern void set__1XFRC4Info(C *, T *);
 C *fn_8026ea54(X *o, Y *y) {
     C *c;
     Q *a = y->x0;
     T t;
-    c = fn_80268b30(0x34, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    c = Memory_Alloc(0x34, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (c) c = __ct__14Ent_CHECKPOINTFv(c);
     t.a0 = o->x3c + a->x24;
     t.a4 = a->x38;

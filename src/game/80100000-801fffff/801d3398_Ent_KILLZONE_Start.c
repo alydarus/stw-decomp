@@ -15,10 +15,10 @@ typedef struct {
 extern s32 sda13_m6878;
 extern u8 fn_80066434(Ent_KILLZONE *killzone);
 extern void fn_80066840(Ent_KILLZONE *killzone);
-extern void Entity_803301E8_ResetState(Ent_KILLZONE *killzone);
+extern void TriggerArea_ResetState(Ent_KILLZONE *killzone);
 
 void Ent_KILLZONE_Start(Ent_KILLZONE *killzone) {
-    Entity_803301E8_ResetState(killzone);
+    TriggerArea_ResetState(killzone);
     killzone->countdown = sda13_m6878;
     if (fn_80066434(killzone) != 0) {
         fn_80066840(killzone);

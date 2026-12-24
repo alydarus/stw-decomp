@@ -60,25 +60,25 @@ static inline void Set(V3 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = 
 extern const f32 sda2_m79b8;
 extern f32 sda_m7774, sda_m7778;
 u8 Character_TakeSimpleDamage(O *, int, E *);
-void fn_8015e46c(O *, int, int);
+void SoundSystem_PlayCharacterSound(O *, int, int);
 void Character_ApplyDamage(O *, int, void *, int);
 void Character_SpawnGibs(O *);
-void fn_80206810(void *);
+void Order_Death_RequestGibs(void *);
 static inline void die(O *o, int n, int max) {
     if (n >= max && max != 0 && o) {
         switch (o->surface_type) {
         case 0: case 6:
-            fn_8015e46c(o, 0x14, -1);
+            SoundSystem_PlayCharacterSound(o, 0x14, -1);
             break;
         case 1: case 7:
-            fn_8015e46c(o, 0x14, -1);
+            SoundSystem_PlayCharacterSound(o, 0x14, -1);
             break;
         case 2: case 8:
-            fn_8015e46c(o, 0x14, -1);
+            SoundSystem_PlayCharacterSound(o, 0x14, -1);
             break;
         case 3: case 4: case 5: case 9: case 10:
         default:
-            fn_8015e46c(o, 0x14, -1);
+            SoundSystem_PlayCharacterSound(o, 0x14, -1);
             break;
         }
     }
@@ -120,12 +120,12 @@ int Character_TakeFallDamage(O *o, f32 h) {
     }
     if (n >= o->health_hp) {
         die(o, n, o->health_hp);
-        if (!o->e233) fn_8015e46c(o, 0x17, -1);
+        if (!o->e233) SoundSystem_PlayCharacterSound(o, 0x17, -1);
         if (o->a23a) o->a236 = 1;
         Character_ApplyDamage(o, n, 0, 1);
         if (o->char_type == 0x14 || o->char_type == 0x28 || o->char_type == 0x15) {
             if (o->f233) Character_SpawnGibs(o);
-            fn_80206810(o->order_next);
+            Order_Death_RequestGibs(o->order_next);
             return n;
         }
     } else {

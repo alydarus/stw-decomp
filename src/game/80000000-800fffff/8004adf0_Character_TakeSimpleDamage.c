@@ -3,7 +3,7 @@
    Character damage step: an activity 0x90 character dies at once (sound 0x42 at its position unless bit 0x40 of
    +0x233 is set); otherwise the hit goes through Character_ApplyDamage (skipped while bit 0x10 of +0x5d0 is set or the health
    state +0x34c is 2 or 3). At hp <= 0 it dies (sound only when the hp read before the hit was positive); else it
-   plays the attacker's sound (FUN_8015b070), credits whichever side has char_type 0 (Character_RumbleShort) and reports to the
+   plays the attacker's sound (Character_GetWeaponImpactColumn), credits whichever side has char_type 0 (Character_RumbleShort) and reports to the
    r13-0x69c0 object. On death of a non-zero char_type it clears the hurt timer +0x580, credits the attacker, may call
    fn_802229f4 and releases the next order (+0x544). Bits from the DOL masks (rlwinm/rlwimi); field names follow
    character_hit_800468e0.h (char_type +0xc4, health state +0x34c, orders +0x53c/+0x544, hurt_timer +0x580).
@@ -15,13 +15,13 @@
 typedef struct Order { char p0[0x54]; Bits8 flags; } Order;
 
 extern void *sda_m69c0;
-void fn_8015a14c(int sound, V3 *at, int how);
-int FUN_8015b070(Character *c);
+void SoundSystem_PlayAt(int sound, V3 *at, int how);
+int Character_GetWeaponImpactColumn(Character *c);
 void Character_RumbleShort(Character *c);
-void fn_802220e0(void *hud, Character *victim, Character *by);
+void EffectsManager_StartSimpleDamageHit(void *hud, Character *victim, Character *by);
 void Character_SetDeadAllianceGroup(Character *c);
 void fn_802229f4(void *hud, Character *c);
-void fn_80206810(Order *o);
+void Order_Death_RequestGibs(Order *o);
 int Character_ApplyDamage(Character *c, int dmg, Character *by, u8 force);
 
 static inline u8 cannot_be_hit(Character *c)
@@ -36,23 +36,23 @@ u8 Character_TakeSimpleDamage(Character *c, int dmg, Character *by)
     int before = c->health.hp;
     u8 killed = 0;
     if (c->activity.data.id == 0x90) {
-        if (!c->flags233.b1) fn_8015a14c(0x42, &(*(V3 *)&c->pos), 0);
+        if (!c->flags233.b1) SoundSystem_PlayAt(0x42, &(*(V3 *)&c->pos), 0);
         killed = 1;
     } else {
         if (!cannot_be_hit(c)) Character_ApplyDamage(c, dmg, by, 0);
         if (c->health.hp <= 0) {
             killed = 1;
-            if (before > 0) fn_8015a14c(0x42, &(*(V3 *)&c->pos), 0);
+            if (before > 0) SoundSystem_PlayAt(0x42, &(*(V3 *)&c->pos), 0);
         } else {
-            if (by) fn_8015a14c(FUN_8015b070(by), &(*(V3 *)&c->pos), 3);
+            if (by) SoundSystem_PlayAt(Character_GetWeaponImpactColumn(by), &(*(V3 *)&c->pos), 3);
             if (by && by->char_type == 0)
                 Character_RumbleShort(by);
             else if (c->char_type == 0)
                 Character_RumbleShort(c);
             if (by && !by->flags233.b0)
-                fn_802220e0(sda_m69c0, c, by);
+                EffectsManager_StartSimpleDamageHit(sda_m69c0, c, by);
             else
-                fn_802220e0(sda_m69c0, c, 0);
+                EffectsManager_StartSimpleDamageHit(sda_m69c0, c, 0);
         }
     }
     if (killed) {
@@ -66,7 +66,7 @@ u8 Character_TakeSimpleDamage(Character *c, int dmg, Character *by)
             }
             if (c->flags233.b5 && !c->flags233.b3 && !c->order_next->flags.b5 && !c->flags233.b0 && c->order_cur)
                 fn_802229f4(sda_m69c0, c);
-            fn_80206810(c->order_next);
+            Order_Death_RequestGibs(c->order_next);
         }
         return 1;
     }

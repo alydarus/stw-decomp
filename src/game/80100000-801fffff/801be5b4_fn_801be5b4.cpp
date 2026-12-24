@@ -2,7 +2,7 @@
  * Static initialiser (.ctors entry at 0x802de1a0, catalogued as fn_801be5b4). Structural twin: __sinit_b_80293d74_cpp
  * (0x80293d74, clean): two small-data halfwords (sda_m6920, sda_m691c), the 4x4 matrix with m[3][1] = -2000 at
  * 0x803c8620 (+0x0) and five RGB5A1 colours at 0x803c8660 (+0x40). It then constructs the 0x1fe8-byte target-slot
- * manager D_803c8678 (+0x58) and registers its destructor FUN_801bcf98 with __register_global_object (chain block at
+ * manager D_803c8678 (+0x58) and registers its destructor Burns_dtor with __register_global_object (chain block at
  * +0x4c). D_803c8678 builds 170 0x30-byte slots via __construct_array (slot constructor at 0x801bcf0c, no destructor)
  * and runs the reset method (0x801bcf2c, Xbox 0x000a3980, inlined here): Xbox sets bit 0x10 and clears mask 0x0f of
  * +0x1a (LSB-first), matching MWCC's 4-bit + 1-bit MSB-first bit-fields (0xf0 and 0x08).

@@ -13,12 +13,12 @@ extern G g_G;
 extern unsigned g_arr[];
 extern Character *g_Z;
 extern float g_f;
-extern "C" void fn_802562fc(S *, int);
+extern "C" void Tip_RaiseUseCount(S *, int);
 extern "C" u8 PlayerProgress_IsWeaponEnabled(void *, int);
 extern "C" u8 PowerState_is_rage_full(void *);
 int Tip_PowerBoth_CanShow(S *s) {
-    fn_802562fc(s, g_G.h75e);
-    fn_802562fc(s, g_G.h760);
+    Tip_RaiseUseCount(s, g_G.h75e);
+    Tip_RaiseUseCount(s, g_G.h760);
     if (s->m1c) return 0;
     if (g_arr[s->m10] >= 3) return 0;
     if (!g_G.b4) return 0;

@@ -31,14 +31,14 @@ extern G_80448bc0 D_80448bc0;
 extern Game *sda_m7708;
 extern Mgr *D_804792c0;
 extern "C" u8 Entity_parent_allows(Obj *o);
-extern "C" void FUN_801e84cc(Obj *o);
-extern "C" int fn_8027f0b0(Snd *s, int n, Chr *c, f32 vol);
+extern "C" void LadonManager_update_phase(Obj *o);
+extern "C" int LadonDecays_Start(Snd *s, int n, Chr *c, f32 vol);
 
 extern "C" void LadonManager_Think(Obj *o) {
     if (Entity_parent_allows(o) && !o->flags.f80) {
         o->flags.f04 = sda_m7708->x254 == 0xbb;
         D_80448bc0.x753.f40 = o->flags.f04;
-        FUN_801e84cc(o);
+        LadonManager_update_phase(o);
         u8 both = sda_m7708->x352_both();
         o->flags.f08 = !both;
         Chr *c = 0;
@@ -48,7 +48,7 @@ extern "C" void LadonManager_Think(Obj *o) {
                 break;
             }
         }
-        if (c && o->x24 == -1) o->x24 = fn_8027f0b0(&D_804792c0->x168, 1, c, -1.0f);
+        if (c && o->x24 == -1) o->x24 = LadonDecays_Start(&D_804792c0->x168, 1, c, -1.0f);
     }
 }
 

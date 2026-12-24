@@ -52,11 +52,11 @@ struct O {
 static inline void SetC(O *o, int r, int g, int b, int al) { o->x48 = r; o->x49 = g; o->x4a = b; o->x4b = al; }
 extern "C" f32 sda_m7f28;
 extern "C" double atan2(double, double);
-extern "C" void FUN_8020bba0(void *, int);
-extern "C" void fn_8020bd9c(void *, V4 *);
-extern "C" void fn_8020bebc(void *, V4 *);
-extern "C" void fn_8020bc78(void *, V4 *);
-extern "C" void fn_8020c4f8(void *, V4 *);
+extern "C" void HwLights_SetMode(void *, int);
+extern "C" void HwLights_SetDirection(void *, V4 *);
+extern "C" void HwLights_SetColour(void *, V4 *);
+extern "C" void HwLights_SetPosition(void *, V4 *);
+extern "C" void AmbientSlots_SetColour(void *, V4 *);
 
 extern "C" void Lighting_SetSceneLights(O *o, const A *a) {
     f32 w;
@@ -66,29 +66,29 @@ extern "C" void Lighting_SetSceneLights(O *o, const A *a) {
     o->x14 = atan2(o->x4.x, o->x4.z);
     o->x18 = V4(a->x20, a->x21, a->x22, 0.0f);
     SetC(o, a->x26, a->x27, a->x28, a->x29);
-    FUN_8020bba0(o->x0, 0);
-    fn_8020bd9c(o->x0, &d);
-    fn_8020bebc(o->x0, &o->x18);
-    fn_8020bc78(o->x0, &o->x4);
+    HwLights_SetMode(o->x0, 0);
+    HwLights_SetDirection(o->x0, &d);
+    HwLights_SetColour(o->x0, &o->x18);
+    HwLights_SetPosition(o->x0, &o->x4);
     o->x2c = V4(a->x23, a->x24, a->x25, 128.0f);
-    fn_8020c4f8(o->x28, &o->x2c);
+    AmbientSlots_SetColour(o->x28, &o->x2c);
     {
         V4 t(o->x2c.x, o->x2c.y, o->x2c.z, 0.0f);
-        fn_8020c4f8(o->x40, &t);
+        AmbientSlots_SetColour(o->x40, &t);
     }
     {
         V4 z(0.0f, 0.0f, 0.0f, 1e10f);
-        FUN_8020bba0(o->x3c, 0);
-        fn_8020bd9c(o->x3c, &d);
-        fn_8020bebc(o->x3c, &z);
-        fn_8020bc78(o->x3c, &o->x4);
+        HwLights_SetMode(o->x3c, 0);
+        HwLights_SetDirection(o->x3c, &d);
+        HwLights_SetColour(o->x3c, &z);
+        HwLights_SetPosition(o->x3c, &o->x4);
     }
     {
         V4 u(1.0f, 0.0f, 0.0f);
         V4 w(0.0f, 0.0f, 0.0f, 0.0f);
-        FUN_8020bba0(o->x44, 0);
-        fn_8020bd9c(o->x44, &u);
-        fn_8020bebc(o->x44, &w);
-        fn_8020bc78(o->x44, &o->x4);
+        HwLights_SetMode(o->x44, 0);
+        HwLights_SetDirection(o->x44, &u);
+        HwLights_SetColour(o->x44, &w);
+        HwLights_SetPosition(o->x44, &o->x4);
     }
 }

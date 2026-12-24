@@ -3,8 +3,8 @@
  * 0x80000 on or off (801e2fa8), 8 with kind 5 (a block, 800e78bc) drops the goal, 4 a hit (800e6fec) brings the use of the
  * power nearer while no blast entity is armed. Xbox 0x000b5200 has the same switch.
  * GC 801e113c preserves r4 and 801e116c/801e1174 store it as both payload fields; Xbox 0xb5200 uses the same event switch.
- * GC 801e0f4c calls fn_801e1190 at 801e1190; the callee reads +0x44 through r4.
- * GC 801e0f5c calls fn_801e1128 at 801e1128.
+ * GC 801e0f4c calls CrassusTacticalModule_on_blast at 801e1190; the callee reads +0x44 through r4.
+ * GC 801e0f5c calls CrassusTacticalModule_set_blast_goal at 801e1128.
  */
 #include "match/ctx.h"
 #include "match/boss_modules.h"
@@ -12,8 +12,8 @@
 
 extern "C" {
 
-extern void fn_801e1190(CrassusTacticalModule *, BlastEntity *);
-extern void fn_801e1128(CrassusTacticalModule *, BlastEntity *);
+extern void CrassusTacticalModule_on_blast(CrassusTacticalModule *, BlastEntity *);
+extern void CrassusTacticalModule_set_blast_goal(CrassusTacticalModule *, BlastEntity *);
 
 void CrassusTacticalModule_read_notes(CrassusTacticalModule *m) {
     MsgSlot *msg;
@@ -22,9 +22,9 @@ void CrassusTacticalModule_read_notes(CrassusTacticalModule *m) {
         switch (msg->type) {
         case 0x1000000:
             if (msg->arg2.on) {
-                fn_801e1190(m, msg->arg.blast);
+                CrassusTacticalModule_on_blast(m, msg->arg.blast);
             } else {
-                fn_801e1128(m, msg->arg.blast);
+                CrassusTacticalModule_set_blast_goal(m, msg->arg.blast);
             }
             break;
         case 0x80000:

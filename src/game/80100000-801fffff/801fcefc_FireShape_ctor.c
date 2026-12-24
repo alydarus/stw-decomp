@@ -8,7 +8,7 @@ typedef struct { u16 h0; char p2[2]; V3 *x4; u16 *x8; u8 bc; } O;
 extern char D_80337530[];
 extern char D_803039a0[];
 extern int sda_m6a94;
-extern void *fn_80268b30(int, char *, char *, int, int);
+extern void *Memory_Alloc(int, char *, char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, int);
 extern void __ct__4Vec3Fv(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803039a0
@@ -32,8 +32,8 @@ O *__ct__9FireShapeFUsPC2V4Uc(O *o, u16 n, const V4 *src, u8 f) {
     int k;
     o->h0 = n;
     k = o->h0;
-    o->x4 = __construct_new_array(fn_80268b30(k * 12 + 0x10, D_80337530, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4Vec3Fv, 0, 0xc, k);
-    o->x8 = fn_80268b30(o->h0 * 2, D_80337530, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    o->x4 = __construct_new_array(Memory_Alloc(k * 12 + 0x10, D_80337530, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4Vec3Fv, 0, 0xc, k);
+    o->x8 = Memory_Alloc(o->h0 * 2, D_80337530, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < o->h0; i++) {
         V3 *d = &o->x4[i];
         const V4 *s = &src[i];

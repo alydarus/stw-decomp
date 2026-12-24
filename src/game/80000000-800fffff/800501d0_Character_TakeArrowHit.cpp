@@ -51,12 +51,12 @@ extern char D_803af484[];
 extern f32 sda_m7704;
 extern Character *sda_m7708;
 
-extern "C" void fn_80204340(char *, int, Character *);
+extern "C" void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern "C" void fn_80021120(ActivitySlot *, const V3 *, int);
 extern "C" void CountX34__7TacticsFP9Character(Health *, Character *);
 extern "C" void Character_RumbleLong(Character *);
 extern "C" int Character_ApplyDamage(Character *, int, Character *, int);
-extern "C" void fn_8015e46c(Character *, int, int);
+extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern "C" void Speech_react_to_hit(Character *);
 extern "C" void Speech_say_line5_if_near(Character *);
 extern "C" void Speech_say_line6_if_near(Character *);
@@ -96,7 +96,7 @@ extern "C" void Character_TakeArrowHit(Character *a, Character *b, const V3 *con
             return;
     } else {
         v = v * 3;
-        fn_80204340(D_803af484, 7, a);
+        SoundEvents_PlayOnCharacter(D_803af484, 7, a);
         a->flags5d0.b3 = 0;
     }
     if ((heavy || a->flags5d0.b1) && !a->flags234.b0) {
@@ -116,10 +116,10 @@ extern "C" void Character_TakeArrowHit(Character *a, Character *b, const V3 *con
     }
     bool killed = h == 0;
     u16 kind = 2;
-    fn_80204340(D_803af484, 10, a);
+    SoundEvents_PlayOnCharacter(D_803af484, 10, a);
     if (!a->flags23a.b6) {
         if (!killed) {
-            fn_8015e46c(a, 0xf, -1);
+            SoundSystem_PlayCharacterSound(a, 0xf, -1);
             if (b) {
                 if (b == sda_m7708)
                     Speech_react_to_hit(a);
@@ -127,15 +127,15 @@ extern "C" void Character_TakeArrowHit(Character *a, Character *b, const V3 *con
                     Speech_say_line5_if_near(b);
             }
         } else {
-            fn_8015e46c(a, 0x2b, -1);
+            SoundSystem_PlayCharacterSound(a, 0x2b, -1);
             if (b) {
                 Speech_say_line6_if_near(b);
                 if (b->anim.clip_id == 0x66)
-                    fn_8015e46c(a, 0x2f, -1);
+                    SoundSystem_PlayCharacterSound(a, 0x2f, -1);
                 else
-                    fn_8015e46c(a, 0x11, -1);
+                    SoundSystem_PlayCharacterSound(a, 0x11, -1);
             } else {
-                fn_8015e46c(a, 0x11, -1);
+                SoundSystem_PlayCharacterSound(a, 0x11, -1);
             }
         }
     }

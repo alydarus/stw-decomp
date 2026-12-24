@@ -40,11 +40,11 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct Ent_SOUND_INSTANCE : UpdateListEntity { int m20; unsigned char g24_0:1, g24_1:1, g24_2:1, g24_3:1, g24_4:1, g24_5:1, g24_6:1, g24_7:1; int m28; Ent_SOUND_INSTANCE() { m20 = 0; g24_0 = 0; g24_1 = 0; m28 = 0; } virtual ~Ent_SOUND_INSTANCE(); char padz[0x24]; };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_8017dc94(void *, float *, int, int);
+extern "C" void Ent_SOUND_INSTANCE_init(void *, float *, int, int);
 extern "C" void SoundInstanceList_Add(int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
@@ -71,7 +71,7 @@ extern "C" Ent_SOUND_INSTANCE *fn_8026bb88(EntityManager *self, LoadContext *con
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    fn_8017dc94(o, loc, sum, 0);
+    Ent_SOUND_INSTANCE_init(o, loc, sum, 0);
     SoundInstanceList_Add(self->x3c + s->x3c, context->index);
     return o;
 }

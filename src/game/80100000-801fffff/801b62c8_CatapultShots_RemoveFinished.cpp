@@ -103,7 +103,7 @@ void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void FxHandle_stop(H *);
-void fn_8015a14c(int, O *, int);
+void SoundSystem_PlayAt(int, O *, int);
 void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 }
 static inline u8 Valid(H *h) {
@@ -169,7 +169,7 @@ extern "C" void CatapultShots_RemoveFinished(M *m) {
         if (Is34(st) || (u32)(st - 5) <= 1 || st == 7) {
             V3 v;
             Rel(m, o, pool);
-            fn_8015a14c(10, o, 0);
+            SoundSystem_PlayAt(10, o, 0);
             v.x = 2.0f;
             v.y = 2.0f;
             v.z = 2.0f;

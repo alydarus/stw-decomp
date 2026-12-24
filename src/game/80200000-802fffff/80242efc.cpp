@@ -51,9 +51,9 @@ extern void *sda_m7538;
 extern int sda_m6630;
 extern u32 sda2_m3648;
 void Grid_PutPointOnGround(void *, V4 *, V4 *);
-void fn_80243634(Part *);
-int fn_802435e4(Part *);
-int fn_80243598(Part *);
+void MinataurSnortParticle_ApplyDrag(Part *);
+int MinataurSnortParticle_StepAlpha(Part *);
+int MinataurSnortParticle_StepSize(Part *);
 f32 Rng_float(int *);
 int Rng_range(int *, int, int);
 double cos(double);
@@ -146,11 +146,11 @@ u8 O::update(f32 dt, u8 spawn)
                     *(u32 *)&s->b->pos[s->idx].w = 0xffffffffu;
                     count--;
                 } else {
-                    fn_80243634(pp);
+                    MinataurSnortParticle_ApplyDrag(pp);
                     c = (u8 *)s->b + (s->idx << 2);
-                    c[0x143] = c[0x143] + fn_802435e4(pp);
+                    c[0x143] = c[0x143] + MinataurSnortParticle_StepAlpha(pp);
                     hi = *(u32 *)&s->b->pos[s->idx].w >> 16;
-                    u.i = hi + fn_80243598(pp);
+                    u.i = hi + MinataurSnortParticle_StepSize(pp);
                     u.i = u.i | (u.i << 16);
                     s->b->pos[s->idx].w = u.f;
                 }

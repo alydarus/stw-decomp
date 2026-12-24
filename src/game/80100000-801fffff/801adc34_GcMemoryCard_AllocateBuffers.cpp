@@ -60,7 +60,7 @@ void __dt__10PackedFileFv(F *, int);
 void __ct__10UNI_STRINGFPCc(Str *, const char *);
 char *c_str__10UNI_STRINGFv(Str *);
 void __dt__10UNI_STRINGFv(Str *, int);
-char *fn_80268b30(u32, char *, const char *, int, int);
+char *Memory_Alloc(u32, char *, const char *, int, int);
 }
 extern char D_803115f0[];
 extern char D_8032ead8[];
@@ -69,8 +69,8 @@ static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->x10 = 0; ((F *)f)-
 extern "C" void GcMemoryCard_AllocateBuffers(void) {
     Str tmp;
     int fb[8];
-    sda_m6974 = fn_80268b30(0xa000, D_8032ead8, "gc_memory_card.cpp", 0x57, 0x20);
-    sda_m6988 = fn_80268b30(0x20000, D_8032ead8, "gc_memory_card.cpp", 0x58, 0x20);
+    sda_m6974 = Memory_Alloc(0xa000, D_8032ead8, "gc_memory_card.cpp", 0x57, 0x20);
+    sda_m6988 = Memory_Alloc(0x20000, D_8032ead8, "gc_memory_card.cpp", 0x58, 0x20);
     init(fb);
     __ct__10UNI_STRINGFPCc(&tmp, "save_game.tpl");
     ((F *)fb)->open(c_str__10UNI_STRINGFv(&tmp), 0);

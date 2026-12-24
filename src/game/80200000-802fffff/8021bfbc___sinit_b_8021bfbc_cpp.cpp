@@ -2,7 +2,7 @@
  * Static initialiser of this file's statics. Structural twin: __sinit_b_80012ae8_cpp of the earlier public revision
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x803dff48: colours first, matrix at +0xc).
- * This file adds the 0x60-byte global 0x803dff94 (+0x4c; fn_8021a5dc and fn_8021a9b0 use it, fn_802086cc reads its
+ * This file adds the 0x60-byte global 0x803dff94 (+0x4c; PriestessShield_Update and PriestessShield_UpdateBuildUp use it, DeathfogPool_Init reads its
  * +0x5c), set up by an inline default constructor. The Xbox counterpart 0x001f2980 shows the same: it builds a
  * three-float vector (20, 0.5, 20) with 0x001ad190, copies it into +0 through 0x001ad6f0, then stores the constants
  * field by field (6 and 20 as words, 0x10/0x80/0 as bytes, the same float at +0x10 and +0x24). On the GameCube the

@@ -9,7 +9,7 @@ typedef struct G G;
 extern char *sda_m69c0;
 extern Cell (*sda_m7538)[40];
 extern unsigned D_8038ca98[];
-extern void FUN_80281a38(char *, V3 *, int, int);
+extern void PowerDusts_Start(char *, V3 *, int, int);
 extern void Character_TakeImpact(Character *, int, Character *, int, int);
 
 static inline void set3(V4 *d, float x, float y, float z)
@@ -62,7 +62,7 @@ void HitCharactersInRadius(G *g, const V3 *p, int type, float r, Character *src)
 
     switch (type) {
     case 5:
-        FUN_80281a38(sda_m69c0 + 0x178, (V3 *)p, 1, 1);
+        PowerDusts_Start(sda_m69c0 + 0x178, (V3 *)p, 1, 1);
         dmg = 0x32;
         hit = 1;
         break;

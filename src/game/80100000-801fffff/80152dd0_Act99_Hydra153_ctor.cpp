@@ -13,10 +13,10 @@ typedef struct { char p[0x24]; Character *x24; char p28[0x2cc - 0x28]; u8 x2cc[8
 extern "C" int sda_m6630;
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" G *fn_80155e18(void);
+extern "C" G *HydraHeads_Get(void);
 extern "C" int Rng_int(int *, int);
-static inline C *getC(signed char i) { G *g = fn_80155e18(); int k = i; return g->x30c[k]; }
-static inline void clr(signed char i) { G *g = fn_80155e18(); g->x2cc[i] = 0; g->x2d4[i] = 0; }
+static inline C *getC(signed char i) { G *g = HydraHeads_Get(); int k = i; return g->x30c[k]; }
+static inline void clr(signed char i) { G *g = HydraHeads_Get(); g->x2cc[i] = 0; g->x2d4[i] = 0; }
 static inline void setState(Character *a, int s, int k) {
     if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
     a->anim.clip_id = s;
@@ -58,7 +58,7 @@ Act99_Hydra153::Act99_Hydra153(Character *a, u8 b, unsigned m) : Activity(a, 0x9
     a->vel.z = 0.0f;
     a->vel.w = w;
     a->flags233.b7 = 0;
-    if (m == 6 && a == fn_80155e18()->x24) {
+    if (m == 6 && a == HydraHeads_Get()->x24) {
         C *c;
         setState(a, 0xc4, 2);
         c = getC(x18);

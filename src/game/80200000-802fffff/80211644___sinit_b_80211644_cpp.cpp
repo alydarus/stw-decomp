@@ -2,7 +2,7 @@
  * Static initialiser of this file's statics. Structural twin: __sinit_b_80012ae8_cpp of the earlier public revision
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x803df808: colours first, matrix at +0xc).
- * This file adds the 0x60-byte object 0x803df854 (+0x4c; fn_8020fb50 reads its +0x48), of the same class as the two
+ * This file adds the 0x60-byte object 0x803df854 (+0x4c; Deathfog_Update reads its +0x48), of the same class as the two
  * objects of 8021505c: four vectors, four floats, two RGBA8 colours, four bytes and two halfwords, all passed to an
  * inline constructor. The vectors are three-float V4 temporaries, so each w is copied from a value that is never set
  * (the DOL stores f8, which the function never writes); the colours are const objects that the DOL loads as words from

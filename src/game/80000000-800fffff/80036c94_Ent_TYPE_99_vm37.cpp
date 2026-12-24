@@ -19,10 +19,10 @@ static inline void SetIdle(Character *c) {
     c->walk_activity = 211;
     c->walk_state = 0;
 }
-extern "C" void fn_8022f274(void *, int);
+extern "C" void Ent_INANIMATE_OBJECT_ReleaseAttackPoint(void *, int);
 extern "C" void fn_80036c94(Order_8031269c *o) {
     if (o->slot) {
-        fn_8022f274(o->user, o->slot);
+        Ent_INANIMATE_OBJECT_ReleaseAttackPoint(o->user, o->slot);
         if (o->owner) SetIdle(o->owner);
         o->slot = 0;
     }

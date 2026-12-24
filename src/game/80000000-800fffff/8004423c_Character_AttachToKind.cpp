@@ -8,7 +8,7 @@
  * 0x26, 0x27), with the CharacterType names of include/game_enums.h; MWCC folds the middle three into the single
  * unsigned compare of the DOL (80044358..60).
  * Callees as in data/signatures_800.csv (WeaponVolume_SetForType takes an unsigned second argument; Path_SetOwner two pointers);
- * reg_char_add (80161df4) receives the list at 803c1b50 and the character.
+ * KindCharacterList_Add (80161df4) receives the list at 803c1b50 and the character.
  * GC 800e8c04 and 8003c254 read Tm+0xa8, the pointer at Character+0x188; 8005a940/44 write both words at +0x5f4. Tm::set stores its handle at +0xdc in 8003c278 and loads Anim+0x61c in 8003c298.
  * GC 8008e904..18 clears ten animation slots then sets the byte at +0x28; 80091310/1c stores 4 in that byte. */
 /* Field names: character_generated.h; battle_table (skeleton_generated.h); radius (80041ecc: twice this is kept from
@@ -64,8 +64,8 @@ extern "C" {
 extern G D_80358f58;
 extern u8 D_803c1b50[];
 extern T98 D_803a314c[];
-void reg_char_add(void *list, O *o);
-void fn_800e8bf0(T98 *t, ActorAnimView *tm);
+void KindCharacterList_Add(void *list, O *o);
+void AttackTable_FillFromSkeleton(T98 *t, ActorAnimView *tm);
 void WeaponVolume_SetForType(int *k, unsigned int st);
 void Path_SetOwner(void *arg0, void *arg1);
 void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s);
@@ -75,7 +75,7 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     u8 n;
     o->f5d1.b0 = 0;
     if (p->z > D_80358f58.x4b0) {
-        reg_char_add(D_803c1b50, o);
+        KindCharacterList_Add(D_803c1b50, o);
     }
     o->x1c0 = t;
     n = o->x1c0->x28;
@@ -83,7 +83,7 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
         for (u8 i = 0; i <= n; i++) {
             if (o->x1c0->e[i]) {
                 o->anim.SetSkeleton(o->x1c0->e[i]);
-                fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
+                AttackTable_FillFromSkeleton(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
             }
         }
     }
@@ -110,7 +110,7 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     WeaponVolume_SetForType(o->weapon_kind, o->char_type);
     o->x5a0 = 0.35f + p->z;
     Path_SetOwner(o->path, o);
-    fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
+    AttackTable_FillFromSkeleton(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

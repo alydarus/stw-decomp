@@ -44,13 +44,13 @@ u16 battle_damage_table_damage(int table, int anim);  /* damage */
 u16 battle_damage_table_impact(int table, int anim);  /* impact */
 u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
 void Health_break_shield(HealthStats **, int);
-void fn_8015e46c(void *, int, int);
+void SoundSystem_PlayCharacterSound(void *, int, int);
 void Character_SpawnShieldDebris(Character *, Character *);
 int Character_ApplyDamage(Character *, int, Character *, int);
 void Activities_StartSSCenteredVictim(Activity *, Character *);
 void Character_RumbleShort(Character *);
 void Character_SpawnHitEffects(Character *, Character *, u8, float);
-void fn_8015a234(Character *, Character *);
+void SoundSystem_PlayMeleeHitSounds(Character *, Character *);
 int Character_TakeMeleeHit(Character *, Character *, int);
 u8 Character_TakeFinishingHit(Character *victim, Character *attacker);
 }
@@ -106,7 +106,7 @@ u8 Character_TakeFinishingHit(Character *victim, Character *attacker) {
                 victim->shield_strength = victim->shield_strength - 4000;
                 if (victim->shield_strength <= 0) {
                     Health_break_shield(&victim->stats, 0);
-                    fn_8015e46c(victim->health_owner, 0x20, -1);
+                    SoundSystem_PlayCharacterSound(victim->health_owner, 0x20, -1);
                 }
             }
             Character_SpawnShieldDebris(victim, attacker);
@@ -117,7 +117,7 @@ u8 Character_TakeFinishingHit(Character *victim, Character *attacker) {
         Activities_StartSSCenteredVictim(act, attacker);
         Character_RumbleShort(attacker);
         Character_SpawnHitEffects(victim, attacker, kill, dmg);
-        fn_8015a234(attacker, victim);
+        SoundSystem_PlayMeleeHitSounds(attacker, victim);
         return 1;
     }
     Character_TakeMeleeHit(victim, attacker, 0);

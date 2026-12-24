@@ -28,7 +28,7 @@ extern void clearerr(F *);
 extern void __begin_critical_region(int);
 extern void __end_critical_region(int);
 extern int __get_file_modes(const char *, Modes *);
-extern void fn_802c4c84(F *, Modes, char *, unsigned);
+extern void __init_file(F *, Modes, char *, unsigned);
 extern int __open_file(const char *, Modes, unsigned *);
 extern int fseek(F *, long, int);
 
@@ -71,7 +71,7 @@ static F *freopen(const char *name, const char *mode, F *file)
     fclose(file);
     clearerr(file);
     if (!__get_file_modes(mode, &modes)) return 0;
-    fn_802c4c84(file, modes, 0, 0x400);
+    __init_file(file, modes, 0, 0x400);
     if (__open_file(name, modes, &file->handle)) {
         file->mode.file_kind = 0;
         if (file->state.free_buffer) free(file->buffer);

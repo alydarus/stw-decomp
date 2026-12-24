@@ -38,13 +38,13 @@ struct O { char p0[0x58]; Fx *x58; Body *x5c; Snd *x60; };
 struct Db { char p0[0x40]; };
 extern "C" Db D_8035b330;
 extern "C" Kind *EntityManager_get_entity_mapped(Db *, int);
-extern "C" void fn_80146e08(O *, int);
+extern "C" void CameraState_ChangeMode(O *, int);
 void CameraState_SetUpShot(O *o, const T *t, const V4 *p, int k, int m)
 {
     V4 v = *p;
     if (m == 1 && k == 5)
         v = o->x5c->x10;
-    fn_80146e08(o, k);
+    CameraState_ChangeMode(o, k);
     if (k == 0)
         o->x5c->b84(t);
     Kind *q = EntityManager_get_entity_mapped(&D_8035b330, t->id);

@@ -18,15 +18,15 @@ typedef struct Effects {
 } Effects;
 
 extern Effects *sda13_m69c0;
-void fn_80275488(void *, s32 *);
+void CharacterFires_Remove(void *, s32 *);
 
 void PowerState_stop_rage(PowerState *power) {
     power->left = 0.0f;
     power->rage_mode = 0;
     if (power->trail != -1) {
-        fn_80275488(sda13_m69c0->list, &power->trail);
+        CharacterFires_Remove(sda13_m69c0->list, &power->trail);
     }
     if (power->glow != -1) {
-        fn_80275488(sda13_m69c0->list, &power->glow);
+        CharacterFires_Remove(sda13_m69c0->list, &power->glow);
     }
 }

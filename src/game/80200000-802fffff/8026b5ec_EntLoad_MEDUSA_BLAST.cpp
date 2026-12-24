@@ -4,7 +4,7 @@
  * builds have the same numbers (GC names: 8006901c). The function is now called fn_8026b5ec, the name 80067ad0
  * calls. */
 /* Entity type 51 loader factory (called by EntityManager_LoadPassOne case 51; Xbox partner 0x13e060).
-   Reads the spawn record *pp, allocates 0x54 bytes through the prefix-header allocator fn_80268b30
+   Reads the spawn record *pp, allocates 0x54 bytes through the prefix-header allocator Memory_Alloc
    (D_8033e328 = "entity_manager_load_pass_one.cpp", D_8030daf8 + 0x1c2 = "GC_HW2_Release_Prefix.h", line 0x33, align 4),
    runs the inlined four-level constructor chain when non-null, then calls Ent_MEDUSA_BLAST_init(o, s->x38, b) and returns o.
    DOL vtables written at 0x8026b698..0x8026b6f4:
@@ -73,11 +73,11 @@ struct Ent_MEDUSA_BLAST : UpdateListEntity {
 };
 
 extern char D_8033e328[], D_8030daf8[];
-extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
+extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" void Ent_MEDUSA_BLAST_init(Ent_MEDUSA_BLAST *o, int v, bool fl);
 
 inline void *operator new(unsigned long size, char *file, const char *name, int line, u32 align) {
-    return fn_80268b30(size, file, name, line, align);
+    return Memory_Alloc(size, file, name, line, align);
 }
 
 extern "C" Ent_MEDUSA_BLAST *fn_8026b5ec(void *, S **pp) {

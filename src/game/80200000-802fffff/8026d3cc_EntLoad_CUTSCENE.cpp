@@ -38,8 +38,8 @@ static const char *const pre_8030daf8[] = {
 };
 struct Ent_CUTSCENE { char pad0[0x48]; Ent_CUTSCENE(); };
 struct V { int a; bool b; int c, d; bool e; int f; V() { c = 0; d = 0; e = 1; } };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void fn_8028d0e0(Ent_CUTSCENE *, V *, void *, void *);
 struct Record {

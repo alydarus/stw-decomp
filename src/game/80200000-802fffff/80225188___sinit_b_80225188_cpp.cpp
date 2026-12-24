@@ -32,7 +32,7 @@ struct Mtx44 {
     }
 };
 
-/* FUN_80224b54 walks this table: x0 indexes the 0x40-byte bone matrices, x4 is passed to fn_80062af0 */
+/* SkeletalGib_Start walks this table: x0 indexes the 0x40-byte bone matrices, x4 is passed to fn_80062af0 */
 struct Pair_803e2ff4 {
     int x0;
     int x4;

@@ -5,17 +5,17 @@
 #include "match/boss_modules.h"
 
 extern "C" u8 attacker_in_front_of(Character *, Character *, f32);
-extern "C" void fn_8013ce10(PowerTacticalModule *);
-extern "C" void fn_8013d894(PowerTacticalModule *, int);
+extern "C" void GoalTacticalModule_act(PowerTacticalModule *);
+extern "C" void GoalTacticalModule_set_state(PowerTacticalModule *, int);
 extern "C" void PowerTacticalModule_act(PowerTacticalModule *m) {
     CombatModule *base = &m->base.tactical.base;
     if (base->target) {
         if (m->base.state <= 1 && base->target && base->target->health.attack_state == 1 &&
             attacker_in_front_of(base->target, base->host, 0.0f) &&
             !base->host->state30c.b3) {
-            fn_8013d894(m, 3);
+            GoalTacticalModule_set_state(m, 3);
         }
-        fn_8013ce10(m);
+        GoalTacticalModule_act(m);
         if (m->base.goal == 0) m->pickup = 0;
     }
 }

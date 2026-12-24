@@ -8,7 +8,7 @@ typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" {
 extern const char D_80316e10[];    /* name of this file */
-void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 }
 /* header string table; the linker kept only its strings, which open this file's pool at 0x802edc2c */
 static const char *pixelFormatName[18] = {
@@ -21,7 +21,7 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-inline void *operator new[](size_t size) { return fn_80268b30(size, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Squad {
     s32 x0;
     s32 x4;

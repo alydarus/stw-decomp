@@ -1,0 +1,15 @@
+/* SpriteEffectsManager_StartImpactExplosionMode3 @ 80196d2c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+//CPP
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+
+struct R { int w[11]; };
+struct C3 { unsigned char r, g, b; };
+struct V { float x, y, z, w; };
+struct S;
+struct O { char pad[0x1f6c]; S *s; };
+extern "C" R *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(R *, C3 *, const void *, int, V *, float, float, float);
+extern "C" void Add__10ImpactPoolFPvRC12ImpactConfig(S *, void *, R *);
+static const C3 kc = { 0x40, 0x40, 0x40 };
+static const char K5320[8] = { 0, 8, 0, 0, 0, 0, 0, 0 };
+extern "C" void SpriteEffectsManager_StartImpactExplosionMode3(O *o, void *a, float x, float y) { S *s = o->s; if (s) { R r; V v; v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; C3 c = kc; Add__10ImpactPoolFPvRC12ImpactConfig(s, a, __ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(&r, &c, K5320, 0, &v, y, x, 1.0f)); } }

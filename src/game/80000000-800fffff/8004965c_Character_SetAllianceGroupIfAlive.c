@@ -9,7 +9,7 @@ typedef unsigned int u32;
 typedef struct TargetModule { char p[0x24]; Character *owner; char p28[4]; Character *target; } TargetModule;
 extern u32 D_8038ca98[];
 extern void fn_800ab484(u32 *, int, int);
-extern void fn_8012aa80(TargetModule *, int, int, int);
+extern void TargetModule_request_target(TargetModule *, int, int, int);
 extern void Tactics_DropFriendlyTargets(char *);
 static inline u32 tb(u8 i) { return D_8038ca98[i]; }
 void Character_SetAllianceGroupIfAlive(Character *e, int t) {
@@ -24,7 +24,7 @@ void Character_SetAllianceGroupIfAlive(Character *e, int t) {
             }
             if (e->combat_mgr != 0 && e->combat_mgr->active != 0) {
                 TargetModule *r = e->combat_mgr->navigator;
-                if (r->target != 0 && !((1 << r->target->alliance_group) & tb((s8)r->owner->alliance_group))) fn_8012aa80(r, 0, 1, 0);
+                if (r->target != 0 && !((1 << r->target->alliance_group) & tb((s8)r->owner->alliance_group))) TargetModule_request_target(r, 0, 1, 0);
             }
             Tactics_DropFriendlyTargets((char *)&e->health);
         }

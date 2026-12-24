@@ -39,8 +39,8 @@ static const char *const pre_8030daf8[] = {
 
 extern char D_8033E328[];
 void *__ct__27Ent_AUTO_PICKUP_DROP_MARKERFiRC2V3fff(void *, int, void *);
-/* fn_80268b30: allocation with a tag, the source file name, the line and the alignment */
-void *fn_80268b30(int, void *, void *, int, int);
+/* Memory_Alloc: allocation with a tag, the source file name, the line and the alignment */
+void *Memory_Alloc(int, void *, void *, int, int);
 /* field names are address names; v3c..v44 is a 3-float vector */
 struct Src { char pad0[0x38]; int v38; f32 v3c, v40, v44; };
 
@@ -48,7 +48,7 @@ void *fn_8027039c(void *unused, struct Src **srcp)
 {
     struct { f32 x, y, z; } v;
     struct Src *src = *srcp;
-    void *obj = fn_80268b30(44, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *obj = Memory_Alloc(44, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     if (obj != 0) {
         v.x = src->v3c;
         v.y = src->v40;

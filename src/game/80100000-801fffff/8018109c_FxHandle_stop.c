@@ -9,7 +9,7 @@ typedef struct Q { unsigned int x0; char p4[0x78 - 4]; void *owner; char p7c[6];
 typedef struct { Q *voice; float x4; float x8; } P;
 typedef struct O { u32 sample; char p4[4]; B b8; char p9[3]; P *channel; } O;
 extern u8 fn_80264810(Q *);
-extern void fn_8026498c(Q *);
+extern void SoundVoice_Stop(Q *);
 static inline u8 own(Q *q, O *o, u32 id) {
     u8 r = 0;
     if (o == q->owner && id == q->sample) r = 1;
@@ -32,7 +32,7 @@ void FxHandle_stop(O *o) {
     if (o->channel) {
         if (own(o->channel->voice, o, o->sample) && o->b8.a) {
             if (active(o)) {
-                fn_8026498c(o->channel->voice);
+                SoundVoice_Stop(o->channel->voice);
                 o->channel->x8 = 0.0f;
             }
         }

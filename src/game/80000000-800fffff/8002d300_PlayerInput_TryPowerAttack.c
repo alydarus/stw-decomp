@@ -29,8 +29,8 @@ void Activities_StartPowerAttackRadialAxe(void *);
 void Activities_StartPowerAttackRadialTwin(void *);
 void PowerState_enter_rage_mode(void *);
 float Rng_float(void *);
-void fn_80134e9c(void *, void *, float);
-void fn_80127128(void *);
+void SteeringHelper_look_at(void *, void *, float);
+void TargetModule_suspend(void *);
 static inline int isS(int s) {
     if (s == 0x26 || s == 0x27 || s == 0x28 || s == 0xce || s == 0xcf || s == 0xd0 || s == 0xd1) return 1;
     return 0;
@@ -117,8 +117,8 @@ int PlayerInput_TryPowerAttack(O *o) {
                     u8 t = 0;
                     if (g[1] || sda_m7068[0]) t = 1; /* DOL: [1] through the hoisted pointer (r31), [0] sda-direct (lbz -0x7068(r13) at 0x8002d644) */
                     if (!t) {
-                        fn_80134e9c(rr->steering, w, v);
-                        fn_80127128(rr->navigator);
+                        SteeringHelper_look_at(rr->steering, w, v);
+                        TargetModule_suspend(rr->navigator);
                     }
                 }
             }

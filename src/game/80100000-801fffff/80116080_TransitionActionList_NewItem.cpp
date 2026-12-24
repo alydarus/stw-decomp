@@ -6,7 +6,7 @@
 #pragma exceptions off
 typedef unsigned long size_t;
 extern "C" char D_80323258[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -18,9 +18,9 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-inline void *operator new(size_t s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Base { int a, b, c; virtual void f(); Base() : a(0), b(0), c(0) {} };
 struct TransitionAction : Base { char x[4]; virtual void f(); TransitionAction() {} };
 template <class T> struct Pool {

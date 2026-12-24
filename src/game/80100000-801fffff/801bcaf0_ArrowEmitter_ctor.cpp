@@ -34,10 +34,10 @@ static const char *const pre_[] = {
 };
 
 
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void *fn_802c3214(void *, void *, void *, int, u32);
-inline void *operator new[](unsigned long s) { return fn_80268b30(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void *operator new(unsigned long s) { return fn_80268b30(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new[](unsigned long s) { return Memory_Alloc(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new(unsigned long s) { return Memory_Alloc(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct ModelTint { char p[0x48]; ModelTint(); };
 struct Projectile { char p[0x60]; int x60; char p64[0xc]; int x70; signed char x74; char p75[3]; Projectile(); };
 struct ProjectileTrailPoint { float x, y, z, w; ProjectileTrailPoint(); };

@@ -51,16 +51,16 @@ extern s8 sda_m7939;
 extern int sda_m6630;
 extern Character *sda_m7708;
 extern W *sda_m69c0;
-R *fn_80155e18(void);
+R *HydraHeads_Get(void);
 u8 Rage_is_active(void *);
 void fn_8014a9ec(R *, int);
-void fn_8014adc0(R *);
-void fn_8014ad6c(R *, u8);
-void fn_8014aef8(R *);
+void HydraHeads_DestroyAll(R *);
+void HydraHeads_DestroyHead(R *, u8);
+void HydraHeads_EndStrain(R *);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
-void fn_802556a0(char *, int);
-void fn_8020468c(char *, int, f32 *);
+void Hints_SetBossSituation(char *, int);
+void SoundEvents_PlayAt(char *, int, f32 *);
 void Character_ChangeType(Character *, int, int);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
@@ -71,7 +71,7 @@ double cos(double);
 
 double sin(double);
 void EntityManager_spawn_pickup(DB3 *, Character *, V4 *, int, int, void *, int, int, V4 *);
-int fn_80247450(void *, Character *, int, f32);
+int HydraGibs_Start(void *, Character *, int, f32);
 }
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(Character *e, int id, u8 loop) {
@@ -153,7 +153,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
     x18 = p5;
     c = x18;
     {
-        RQ *rq = (RQ *)((NP *)fn_80155e18() + c);
+        RQ *rq = (RQ *)((NP *)HydraHeads_Get() + c);
         Q *q = rq->q;
         done = 0;
         q->f54.b2 = 0;
@@ -166,12 +166,12 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
     if ((a->anim.clip_id == 0xc4 || Rage_is_active(((void *)sda_m7708->power))) && (sda_m7708->state30c.b1 || D_803a64dc.xc2)) f = 1;
     if (p4 && isA(a)) {
         n = 0;
-        fn_8014a9ec(fn_80155e18(), 1);
+        fn_8014a9ec(HydraHeads_Get(), 1);
         if (isB(a)) {
-            fn_8014adc0(fn_80155e18());
+            HydraHeads_DestroyAll(HydraHeads_Get());
         } else {
-            fn_8014ad6c(fn_80155e18(), x18);
-            fn_8014aef8(fn_80155e18());
+            HydraHeads_DestroyHead(HydraHeads_Get(), x18);
+            HydraHeads_EndStrain(HydraHeads_Get());
         }
         goto tail;
     }
@@ -200,7 +200,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
             n = 3;
             goto tail;
         }
-        fn_8014a9ec(fn_80155e18(), 0);
+        fn_8014a9ec(HydraHeads_Get(), 0);
         if (sda_m7708->anim.clip_id <= 0x34) {
             setanim(a, 0x80, 1);
         } else {
@@ -211,17 +211,17 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
         done = 1;
         if (!Rage_is_active(((void *)sda_m7708->power))) n = 6;
         if (!isA(a)) {
-            fn_802556a0(D_80448bc0, 1);
+            Hints_SetBossSituation(D_80448bc0, 1);
             if (a->char_type == CT_HYDRA) {
-                fn_8020468c(D_803af484, 0x6b, &a->pos.x);
+                SoundEvents_PlayAt(D_803af484, 0x6b, &a->pos.x);
                 Character_ChangeType(a, 0x44, 0);
             } else if (a->char_type == CT_HYDRA_MOTHERHEAD) {
                 Character_ChangeType(a, 0x27, 0);
-                fn_8020468c(D_803af484, 0x6c, &a->pos.x);
+                SoundEvents_PlayAt(D_803af484, 0x6c, &a->pos.x);
             }
         }
-        fn_8014aef8(fn_80155e18());
-        fn_8014a9ec(fn_80155e18(), 1);
+        HydraHeads_EndStrain(HydraHeads_Get());
+        fn_8014a9ec(HydraHeads_Get(), 1);
         setanim(a, 0x89, 0);
     }
 tail:
@@ -272,7 +272,7 @@ tail:
         y = a->pos.y;
         ww = a->pos.w;
         c = x18;
-        r = fn_80155e18();
+        r = HydraHeads_Get();
         r->xcc[c].x = x;
         r->xcc[c].y = y;
         r->xcc[c].z = z;
@@ -289,7 +289,7 @@ tail:
             idx = t->x62a;
             if (idx >= t->x4) idx = t->x624[0];
         }
-        fn_80247450(sda_m69c0->x44, a, (s8)idx, 1.0f);
+        HydraGibs_Start(sda_m69c0->x44, a, (s8)idx, 1.0f);
     }
 }
 void use_d(Character *a, u8 p3, u8 p4, s8 p5, int p6) { new Act97_Hydra151(a, p3, p4, p5, p6); }

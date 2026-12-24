@@ -13,7 +13,7 @@ struct UserArray {
     void Allocate(u32 n, int);
 };
 extern "C" char D_80330de0[];    /* "entity_classes_ladder.cpp" */
-extern "C" void *fn_80268b30(u32, const char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, const char *, const char *, int, int);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x80302248 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -29,7 +29,7 @@ static const char *earlierText[20] = {
     ".limit_down", ".limiter_limit_up", ".limiter_limit_down", ".remove", ".unreachable_on", ".unreachable_off",
     ".open", ".close",
 };
-inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_80330de0, "GC_HW2_Release_Prefix.h", 56, 4); }
+inline void *operator new[](unsigned long size) { return Memory_Alloc(size, D_80330de0, "GC_HW2_Release_Prefix.h", 56, 4); }
 void UserArray::Allocate(u32 n, int) {
     data = new LadderUser[n];
     size = n;

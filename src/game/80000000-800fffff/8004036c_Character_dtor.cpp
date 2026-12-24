@@ -1,8 +1,8 @@
 /* 8004036c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9CharacterFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 struct Character;
 struct Vec { int *p; int n; };
@@ -12,12 +12,12 @@ struct Combo { char p0[0x1f0]; ~Combo(); };
 extern "C" void Character_DeleteOrders(Character *);
 extern "C" void ReleaseOrderQueue__9CharacterFv(Character *);
 extern "C" void OrderArray_Clear(Vec *);
-extern "C" void fn_80049b70(Vec *);
+extern "C" void PtrArray_Clear_character(Vec *);
 extern "C" void Free__10FloatArrayFv(Vec *);
 extern "C" void PtrArray_Free_character_b(Vec *);
 /* four kinds of owned array, each with its own release function */
 struct VecA : Vec { ~VecA() { OrderArray_Clear(this); } };
-struct VecB : Vec { ~VecB() { fn_80049b70(this); } };
+struct VecB : Vec { ~VecB() { PtrArray_Clear_character(this); } };
 struct VecC : Vec { ~VecC() { PtrArray_Free_character_b(this); } };
 struct VecD : Vec { ~VecD() { Free__10FloatArrayFv(this); } };
 struct Targets { int x0; VecB x4; };

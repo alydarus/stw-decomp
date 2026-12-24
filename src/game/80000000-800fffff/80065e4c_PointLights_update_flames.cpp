@@ -25,7 +25,7 @@ struct PointLights {
 };
 
 extern "C" {
-void fn_8020bebc(int id, const Vec4 *colour);
+void HwLights_SetColour(int id, const Vec4 *colour);
 void PointLights_update_flames(PointLights *l);
 }
 
@@ -35,6 +35,6 @@ void PointLights_update_flames(PointLights *l) {
         l->flame_step[i] = l->flame_step[i] + 1;
         PointLight *light = &l->lights[i];
         Vec4 *colour = &l->flame_colours[l->flame_step[i]];
-        if (light->active) fn_8020bebc(light->id, colour);
+        if (light->active) HwLights_SetColour(light->id, colour);
     }
 }

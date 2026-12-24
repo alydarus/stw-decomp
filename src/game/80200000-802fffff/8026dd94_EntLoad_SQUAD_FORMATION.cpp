@@ -41,15 +41,15 @@ struct L1_80311d24 : EntityInterface { int m14, m18; unsigned char g1c_0:1, g1c_
 struct SquadAct : L1_80311d24 { int m20, m24; u8 m28; SquadAct() { m28 = 0; m24 = 0; } virtual ~SquadAct(); };
 struct L3_8033ef34 : SquadAct { char pad[0x30]; int m5c, m60, m64, m68; float m6c; int m70, m74; float m78;
   L3_8033ef34(int a, int b, int c, int d, int e, float f, int g, float i, int h) { m20 = a; m5c = b; m60 = c; m64 = d; m68 = e; m6c = f; m70 = g; m78 = i; m74 = h; } virtual ~L3_8033ef34(); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void EntLoad_UNKNOWN_116_helper1(void *, char *, char *);
+extern "C" void Ent_SQUAD_FORMATION_init(void *, char *, char *);
 extern "C" L3_8033ef34 *fn_8026dd94(char *self, char **argp) {
     char *s = *argp;
     void *p = operator new(124, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033ef34 *o = new (p) L3_8033ef34(*(int *)(s + 0x38), *(int *)(s + 0x3c), *(int *)(s + 0x40), *(int *)(s + 0x44), *(int *)(s + 0x48), *(float *)(s + 0x4c), *(int *)(s + 0x50), *(float *)(s + 0x54), *(int *)(s + 0x58));
-    EntLoad_UNKNOWN_116_helper1(o, s + 0x5c, s + 0x74);
+    Ent_SQUAD_FORMATION_init(o, s + 0x5c, s + 0x74);
     return o;
 }

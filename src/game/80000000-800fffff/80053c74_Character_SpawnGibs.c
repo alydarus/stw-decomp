@@ -4,12 +4,12 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 extern char *sda13_m69c0;
-extern int fn_80222874(void *, void *);
-extern int fn_802228c8(void *, void *);
+extern int EffectsManager_StartGibs(void *, void *);
+extern int EffectsManager_StartSkeletalGibs(void *, void *);
 typedef struct Order { char p[0x54]; u8 b0 : 6, b1 : 1, b2 : 1; } Order;
 int Character_SpawnGibs(Character *o) {
     if (o->order_next) o->order_next->b1 = 1;
     if (o->flags233.b0 || !o->order_cur) return -1;
-    if (o->kind_flags & 0x10) return fn_802228c8(sda13_m69c0, o);
-    return fn_80222874(sda13_m69c0, o);
+    if (o->kind_flags & 0x10) return EffectsManager_StartSkeletalGibs(sda13_m69c0, o);
+    return EffectsManager_StartGibs(sda13_m69c0, o);
 }

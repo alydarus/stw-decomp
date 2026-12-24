@@ -13,9 +13,9 @@ struct Ent_MOCAP_ENTITY : Entity {    /* vtable 0x803403DC, entity type 199 */
     u8 x48a : 1;
     void Start();
 };
-extern "C" void fn_8015a9b8();    /* sets three sound volumes */
+extern "C" void SoundMixer_EndMocap();    /* sets three sound volumes */
 void Ent_MOCAP_ENTITY::Start() {
     x48a = 0;
-    fn_8015a9b8();
+    SoundMixer_EndMocap();
     Entity_set_enabled(this, 0);
 }

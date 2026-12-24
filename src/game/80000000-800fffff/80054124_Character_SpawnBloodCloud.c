@@ -14,9 +14,9 @@ extern void *sda_m6a54;
 extern int sda_m6630;
 extern f32 Rng_float(int *);
 extern u8 Effects_IsNearCamera(void *, const V4 *);
-extern void SpriteEffectsManager_StartImpact_80197770(void *, V4 *, C3 *);
-extern void SpriteEffectsManager_StartBloodgush_801959cc(void *, const Character *, int, V4 *, s16, C3, int, int);
-extern void SpriteEffectsManager_StartBloodgush_801958f0(void *, const Character *, int, V4 *, int, C3, int, int);
+extern void SpriteEffectsManager_StartImpactBloodCloud(void *, V4 *, C3 *);
+extern void SpriteEffectsManager_StartBloodgushAlongMotion(void *, const Character *, int, V4 *, s16, C3, int, int);
+extern void SpriteEffectsManager_StartBloodgushColliding(void *, const Character *, int, V4 *, int, C3, int, int);
 static inline void set3(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void dustPos(V4 *v, f32 w)
@@ -49,13 +49,13 @@ static inline void hitA(void *e, const Character *a, V4 *v, s16 n)
 {
     C3 c = col(a);
     int i = idx2(a);
-    if (Effects_IsNearCamera(e, &a->pos)) SpriteEffectsManager_StartBloodgush_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
+    if (Effects_IsNearCamera(e, &a->pos)) SpriteEffectsManager_StartBloodgushAlongMotion(sda_m6a54, a, i, v, n, c, 0, 1);
 }
 static inline void hitB(void *e, const Character *a, V4 *v, int n)
 {
     C3 c = col(a);
     int i = idx2(a);
-    if (Effects_IsNearCamera(e, &a->pos)) SpriteEffectsManager_StartBloodgush_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
+    if (Effects_IsNearCamera(e, &a->pos)) SpriteEffectsManager_StartBloodgushColliding(sda_m6a54, a, i, v, n, c, 1, 0);
 }
 void Character_SpawnBloodCloud(void *e, const Character *o)
 {
@@ -70,7 +70,7 @@ void Character_SpawnBloodCloud(void *e, const Character *o)
             C3 c = col(o);
             M44 *m = bone(o);
             set3(&pos, m->m[0][3], m->m[1][3], m->m[2][3]);
-            SpriteEffectsManager_StartImpact_80197770(sda_m6a54, &pos, &c);
+            SpriteEffectsManager_StartImpactBloodCloud(sda_m6a54, &pos, &c);
         }
         hitA(e, o, &a, 6);
         hitB(e, o, &b, 10);

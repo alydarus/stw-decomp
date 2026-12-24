@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 struct Pair { char *x0; char *x4; };
-extern "C" void fn_80268d78(void *);
-static inline void FreeAligned(char *p) { if (p) fn_80268d78(p - 0x10); }
+extern "C" void Memory_Free(void *);
+static inline void FreeAligned(char *p) { if (p) Memory_Free(p - 0x10); }
 extern "C" void AnimClip_FreeData(Pair *p) {
     if (p->x4) {
         FreeAligned(p->x4);

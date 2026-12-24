@@ -23,8 +23,8 @@ extern "C" {
 void CharacterLighting_UpdateVisibility(O *, V4c *, int);
 u8 PointLight_Contains(void *, V4c *, int *);
 int Highlight_Update(void *, f32 *);
-void fn_8020bebc(int, V4c *);
-void fn_8020c0c4(int *, int, V4c *);
+void HwLights_SetColour(int, V4c *);
+void HwLights_Select(int *, int, V4c *);
 }
 static inline M44 *getm(E *q, int v) {
     u8 idx;
@@ -70,8 +70,8 @@ extern "C" void CharacterLighting_Apply(O *o, int a) {
     int r = Highlight_Update(o->x10, &z);
     for (; cnt < 3; cnt++) arr[cnt] = D_8035a138.x44;
     s.x = z * D_8035a138.x18; s.y = z * D_8035a138.x1c; s.z = z * D_8035a138.x20; s.w = D_8035a138.x24;
-    fn_8020bebc(D_8035a138.x0, &s);
-    fn_8020c0c4(arr, r, &p);
+    HwLights_SetColour(D_8035a138.x0, &s);
+    HwLights_Select(arr, r, &p);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

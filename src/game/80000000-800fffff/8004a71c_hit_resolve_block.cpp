@@ -13,12 +13,12 @@ typedef struct PowerState PowerState;
 extern "C" {
 extern u8 sda_m7068[2];
 void Health_break_shield(Health *h, int a);
-void fn_8015e46c(Character *c, int sound, int a);
+void SoundSystem_PlayCharacterSound(Character *c, int sound, int a);
 void Character_SpawnShieldDebris(Character *c, Character *by);
 void Character_SpawnBlockSparks(Character *c, Character *by);
 void CombatManager_PostBlocked(CombatManager *ai, int on);
-void fn_80134e9c(void *steering, Character *by, f32 k);
-void fn_80127128(void *navigator);
+void SteeringHelper_look_at(void *steering, Character *by, f32 k);
+void TargetModule_suspend(void *navigator);
 void Character_RumbleLong(Character *c);
 void Character_notify_ai_of_hit(Character *c, Character *by, int how);
 void fn_800210a4(ActivityData *a, Character *by, int impact, int x);
@@ -47,7 +47,7 @@ static inline void hit_shield(Character *c, u8 breakable, s16 dmg)
         c->health.shield_strength -= dmg;
         if (c->health.shield_strength <= 0) {
             Health_break_shield(&c->health, 0);
-            fn_8015e46c(c->health.owner, 0x20, -1);
+            SoundSystem_PlayCharacterSound(c->health.owner, 0x20, -1);
         }
     }
 }
@@ -72,8 +72,8 @@ extern "C" int hit_resolve_block(Character *victim, Character *by, void *at, int
                 u8 *dbg = sda_m7068;
                 bool skip = dbg[1] || sda_m7068[0];
                 if (!skip) {
-                    fn_80134e9c(ai->steering, by, 8.0f);
-                    fn_80127128(ai->navigator);
+                    SteeringHelper_look_at(ai->steering, by, 8.0f);
+                    TargetModule_suspend(ai->navigator);
                 }
             }
         }

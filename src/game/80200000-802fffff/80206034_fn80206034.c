@@ -20,7 +20,7 @@ extern s16 sda13_m6640;
 extern s16 sda13_m663c;
 extern T80205df0 D_803d843c;
 extern char D_803d8430[];
-extern T80205df0 *fn_80205d9c(T80205df0 *, s16);
+extern T80205df0 *LoadLog_dtor(T80205df0 *, s16);
 void *__register_global_object(void *obj, void *dtor, void *reg);
 
 void fn_80206034(void) {
@@ -30,5 +30,5 @@ void fn_80206034(void) {
     D_803d843c.x8.x4 = 0;
     D_803d843c.x0 = 0;
     D_803d843c.x1 = 0;
-    __register_global_object(&D_803d843c, fn_80205d9c, D_803d8430);
+    __register_global_object(&D_803d843c, LoadLog_dtor, D_803d8430);
 }

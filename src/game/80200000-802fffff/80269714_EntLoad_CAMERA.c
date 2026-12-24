@@ -4,18 +4,18 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *__ct__10Ent_CAMERAFv(void *);
-M2C_UNK fn_80170b30(void *, void *);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+M2C_UNK Ent_CAMERA_init(void *, void *);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_80269714(char *arg0, void **arg1) {
     void *var_r31;
     void *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = fn_80268b30(0x8C, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x8C, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
         var_r31 = __ct__10Ent_CAMERAFv(var_r31);
     }
-    fn_80170b30(var_r31, temp_r30);
+    Ent_CAMERA_init(var_r31, temp_r30);
     return var_r31;
 }

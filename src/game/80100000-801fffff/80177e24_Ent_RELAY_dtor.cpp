@@ -28,14 +28,14 @@ struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be swit
 extern "C" {
 void Clear__9ByteArrayFv(struct ByteArray *);
 void Free__10IndexArrayFv(struct IntArray *);
-void fn_80177bb8(struct IdArray *);
+void EntityIdSpan_Clear(struct IdArray *);
 }
 /* arrays of this class; each is emptied by a function of its own */
-struct IdArray { int *item; u32 count; ~IdArray() { fn_80177bb8(this); } };
+struct IdArray { int *item; u32 count; ~IdArray() { EntityIdSpan_Clear(this); } };
 struct ByteArray { u8 *item; u32 count; ~ByteArray() { Clear__9ByteArrayFv(this); } };
 struct IntArray { int *item; u32 count; ~IntArray() { Free__10IndexArrayFv(this); } };
-extern "C" void fn_80268d78(void *);    /* frees memory */
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);    /* frees memory */
+inline void operator delete(void *p) { Memory_Free(p); }
 struct Ent_RELAY : UpdateListEntity {    /* vtable 0x8032D3A8 */
     IdArray target;
     ByteArray x28;

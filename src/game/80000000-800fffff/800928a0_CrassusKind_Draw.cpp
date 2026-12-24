@@ -42,8 +42,8 @@ extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" of the Spartan */
 extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 void Draw__19SingleCharacterKindFv(void *);
 void TextureSet_Bind(void *, int);
-void fn_8020a9b8(SkinMesh *, M44 *, int, int);
-void fn_8020b398(SkinMesh *, M44 *, int, int, int);
+void CharacterMesh_Draw(SkinMesh *, M44 *, int, int);
+void CharacterMesh_DrawEnvMap(SkinMesh *, M44 *, int, int, int);
 }
 /* vtable 0x8031b648, 0x24b4 bytes */
 struct CrassusKind {
@@ -83,27 +83,27 @@ void CrassusKind::Draw() {
         if (extras->ref) TextureSet_Bind(extras->ref->set, extras->ref->index);
     }
     bones = character->anim.bone_matrices;
-    if (shield.standard.count) fn_8020a9b8(&shield.standard, bones, 1, 0);
-    if (shield.shiney.count) fn_8020a9b8(&shield.shiney, bones, 1, 0);
-    if (shield.second.count) fn_8020a9b8(&shield.second, bones, 1, 0);
+    if (shield.standard.count) CharacterMesh_Draw(&shield.standard, bones, 1, 0);
+    if (shield.shiney.count) CharacterMesh_Draw(&shield.shiney, bones, 1, 0);
+    if (shield.second.count) CharacterMesh_Draw(&shield.second, bones, 1, 0);
     if (!show_item) {
         bones = character->anim.bone_matrices;
-        if (sword.standard.count) fn_8020a9b8(&sword.standard, bones, 1, 0);
-        if (sword.shiney.count) fn_8020a9b8(&sword.shiney, bones, 1, 0);
-        if (sword.second.count) fn_8020a9b8(&sword.second, bones, 1, 0);
+        if (sword.standard.count) CharacterMesh_Draw(&sword.standard, bones, 1, 0);
+        if (sword.shiney.count) CharacterMesh_Draw(&sword.shiney, bones, 1, 0);
+        if (sword.second.count) CharacterMesh_Draw(&sword.second, bones, 1, 0);
     }
     if (!stone) {
         TextureRef *environment = sda_m72d4;
         if (environment) TextureSet_Bind(environment->set, environment->index);
         bones = character->anim.bone_matrices;
-        if (shield.shiney.count) fn_8020b398(&shield.shiney, bones, (u32)(shield.gloss * 0xff) >> 7, 1, 0);
+        if (shield.shiney.count) CharacterMesh_DrawEnvMap(&shield.shiney, bones, (u32)(shield.gloss * 0xff) >> 7, 1, 0);
         bones = character->anim.bone_matrices;
-        if (shield.metallic.count) fn_8020b398(&shield.metallic, bones, 0xff, 1, 0);
+        if (shield.metallic.count) CharacterMesh_DrawEnvMap(&shield.metallic, bones, 0xff, 1, 0);
         if (!show_item) {
             bones = character->anim.bone_matrices;
-            if (sword.shiney.count) fn_8020b398(&sword.shiney, bones, (u32)(sword.gloss * 0xff) >> 7, 1, 0);
+            if (sword.shiney.count) CharacterMesh_DrawEnvMap(&sword.shiney, bones, (u32)(sword.gloss * 0xff) >> 7, 1, 0);
             bones = character->anim.bone_matrices;
-            if (sword.metallic.count) fn_8020b398(&sword.metallic, bones, 0xff, 1, 0);
+            if (sword.metallic.count) CharacterMesh_DrawEnvMap(&sword.metallic, bones, 0xff, 1, 0);
         }
     }
 }

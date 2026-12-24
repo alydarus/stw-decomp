@@ -10,7 +10,7 @@ extern "C" {
 extern f32 sda2_m7310;
 extern f32 sda2_m730c;
 extern f32 sda2_m7308;
-u8 fn_8012b418(void *, Character *);
+u8 TargetModule_can_switch_to(void *, Character *);
 }
 
 static inline f32 inl_8005d634_b(Character *a, Character *b) {
@@ -61,7 +61,7 @@ extern "C" Character *ActiveCharacters_FindNearestTarget(L_8005d634 *l, Characte
         if (!e->flags233.b2) {
             f32 d = inl_8005d634_b(me, e);
             if (!(best <= d)) {
-                if (!me->combat_mgr || fn_8012b418(me->combat_mgr->navigator, e)) {
+                if (!me->combat_mgr || TargetModule_can_switch_to(me->combat_mgr->navigator, e)) {
                     best = d;
                     bo = e;
                 }
@@ -74,7 +74,7 @@ extern "C" Character *ActiveCharacters_FindNearestTarget(L_8005d634 *l, Characte
         if (!e->flags233.b2) {
             f32 d = inl_8005d634_b(me, e);
             if (!(best <= d)) {
-                if (!me->combat_mgr || fn_8012b418(me->combat_mgr->navigator, e)) {
+                if (!me->combat_mgr || TargetModule_can_switch_to(me->combat_mgr->navigator, e)) {
                     best = d;
                     bo = e;
                 }

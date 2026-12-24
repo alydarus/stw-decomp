@@ -37,7 +37,7 @@ static const char *const pre_802df928[] = {
 ".toggle"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_toggle(void *entity, int arg) {
-    fn_80066a28(entity, ".toggle", arg);
+    Entity_LogEvent(entity, ".toggle", arg);
 }

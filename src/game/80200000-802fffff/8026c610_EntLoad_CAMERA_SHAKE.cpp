@@ -43,11 +43,11 @@ struct Ent_CAMERA_SHAKE : EntityInterface {
     char padz[8];
     virtual ~Ent_CAMERA_SHAKE();
 };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_801711ac(void *, float, float);
+extern "C" void Ent_CAMERA_SHAKE_init(void *, float, float);
 struct Record {
     char p0[0x38];
     float x38;
@@ -58,6 +58,6 @@ extern "C" Ent_CAMERA_SHAKE *fn_8026c610(char *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(28, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_CAMERA_SHAKE *o = new (p) Ent_CAMERA_SHAKE;
-    fn_801711ac(o, s->x38, s->x3c);
+    Ent_CAMERA_SHAKE_init(o, s->x38, s->x3c);
     return o;
 }

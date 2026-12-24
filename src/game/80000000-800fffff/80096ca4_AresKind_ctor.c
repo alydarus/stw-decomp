@@ -16,14 +16,14 @@ extern f32 sda2_m6cb8, sda2_m6c90, sda2_m6ca8;
 extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern void __ct__13CharacterMeshFv(SkinMesh *);
-extern void fn_8020c844(SkinMesh *, char *, int);
-extern void fn_8020e388(void *, char *);
+extern void CharacterMesh_Load(SkinMesh *, char *, int);
+extern void CharacterTexture_Load(void *, char *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void *fn_80268b30(int, char *, char *, int, int);
+extern void *Memory_Alloc(int, char *, char *, int, int);
 extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern P2 *Table_get_word(void *, int);
-extern void fn_802582cc(void);
+extern void Ares_Create(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -117,30 +117,30 @@ AresKind *__ct__8AresKindFv(AresKind *o) {
     o->base.size[2] = 1.5f;
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "body_standard.CAS");
-    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "body_standard");
-    fn_8020c844(&o->body_standard, buf, 0);
+    CharacterMesh_Load(&o->body_standard, buf, 0);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "body_shiney");
-    fn_8020c844(&o->body_shiney, buf, 2);
+    CharacterMesh_Load(&o->body_shiney, buf, 2);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "extras_standard");
-    fn_8020c844(&o->extras_standard, buf, 0);
+    CharacterMesh_Load(&o->extras_standard, buf, 0);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "extras_shiney");
-    fn_8020c844(&o->extras_shiney, buf, 2);
+    CharacterMesh_Load(&o->extras_shiney, buf, 2);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "body");
-    fn_8020e388(&o->body, buf);
+    CharacterTexture_Load(&o->body, buf);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "extras");
-    fn_8020e388(&o->extras, buf);
+    CharacterTexture_Load(&o->extras, buf);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "shadow");
-    fn_8020c844(&o->shadow, buf, 0);
+    CharacterMesh_Load(&o->shadow, buf, 0);
     o->glow_on = 0;
     {
         P2 *r = Table_get_word(D_80359ce0 + 0x18, 0x2d);
@@ -148,6 +148,6 @@ AresKind *__ct__8AresKindFv(AresKind *o) {
         o->glow.list = r->b;
     }
     o->glow.x10 = 1;
-    fn_802582cc();
+    Ares_Create();
     return o;
 }

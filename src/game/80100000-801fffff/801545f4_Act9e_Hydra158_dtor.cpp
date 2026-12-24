@@ -3,7 +3,7 @@
  * resets the arena slot named by its byte at +0x10 and chains to the base destructor 80022bbc (Activity_base_dtor)
  * with zero, as its twin 80153440 does for the vtable 0x80323a24.
  * - GC 80154604 tests this, 8015460c..14 installs the vtable, 801546bc passes 0 to the base destructor.
- * - The slot byte is read before the call to the arena singleton fn_80155e18 (80154618) and sign-extended after it
+ * - The slot byte is read before the call to the arena singleton HydraHeads_Get (80154618) and sign-extended after it
  *   (80154620): s8 slot local passed to the reset.
  * - Slots 0..6 get the default four floats at 0x803a8a1c and the two floats at r13-0x7e24/-0x7e28; the others copy
  *   slot 15 and get 2 and 100. Each four-float copy is one float at a time through f0 (non-const source).
@@ -33,7 +33,7 @@ extern f32 sda_m7e24;
 extern f32 sda_m7e28;
 Act_801545f4 *__dt__8ActivityFv(Act_801545f4 *a, int del);
 }
-extern "C" Arena_801545f4 *fn_80155e18();
+extern "C" Arena_801545f4 *HydraHeads_Get();
 
 static inline void restore_slot(Arena_801545f4 *ar, s8 k)
 {
@@ -53,7 +53,7 @@ extern "C" Act_801545f4 *Act9e_Hydra158_dtor(Act_801545f4 *a)
     if (a != 0) {
         a->base.vtbl = D_803239d4;
         s8 k = a->head;
-        restore_slot(fn_80155e18(), k);
+        restore_slot(HydraHeads_Get(), k);
         __dt__8ActivityFv(a, 0);
     }
     return a;

@@ -13,10 +13,10 @@ struct O { char pad0[0xb4]; int index; };
 extern "C" T D_8038d280;
 extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(Q **);
-extern "C" void fn_80230484(O *, int);
+extern "C" void Ent_KICKABLE_SetState(O *, int);
 extern "C" void OnActionImpact__12Ent_KICKABLEFv(O *o) {
     E *e;
-    fn_80230484(o, 1);
+    Ent_KICKABLE_SetState(o, 1);
     e = &D_8038d280.tab[o->index];
     float w;
     RigidBody_Reset(e);

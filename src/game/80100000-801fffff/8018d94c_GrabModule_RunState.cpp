@@ -31,7 +31,7 @@ struct Operator {
 extern "C" {
 void GrabModule_StartGrab(Operator *);
 void GrabModule_StartFarAttack(Operator *);
-void fn_8018dcd0(Operator *);
+void GrabModule_StartAttack8(Operator *);
 }
 extern "C" void GrabModule_RunState(Operator *o) {
     switch (o->state) {
@@ -42,7 +42,7 @@ extern "C" void GrabModule_RunState(Operator *o) {
         GrabModule_StartFarAttack(o);
         break;
     case 5:
-        fn_8018dcd0(o);
+        GrabModule_StartAttack8(o);
         /* goes on as in state 3 */
     case 3:
         if (((Unit *)o->brain->unit)->Moving()) {

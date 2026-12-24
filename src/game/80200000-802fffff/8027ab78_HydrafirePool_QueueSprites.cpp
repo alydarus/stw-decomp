@@ -4,7 +4,7 @@
 
 typedef unsigned char u8;
 struct Sprite;
-extern "C" void fn_8027ad44(Sprite *);    /* gives the five parts of one back */
+extern "C" void HydrafireEffect_QueueSprites(Sprite *);    /* gives the five parts of one back */
 struct HydrafirePool {
     char p0[5];
     u8 count;
@@ -13,5 +13,5 @@ struct HydrafirePool {
     void QueueSprites();
 };
 void HydrafirePool::QueueSprites() {
-    for (u8 i = 0; i < count; i++) fn_8027ad44(sprite[i]);
+    for (u8 i = 0; i < count; i++) HydrafireEffect_QueueSprites(sprite[i]);
 }

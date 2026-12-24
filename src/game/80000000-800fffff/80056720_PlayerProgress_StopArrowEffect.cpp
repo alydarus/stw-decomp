@@ -14,7 +14,7 @@ struct Game {
     char pool[4];
 };
 extern Game *sda_m69c0;
-extern "C" void fn_802755d0(void *, int *);
+extern "C" void CharacterFires_Stop(void *, int *);
 extern "C" void PlayerProgress_StopArrowEffect(Progress *p) {
-    if (p->handle != -1) fn_802755d0(sda_m69c0->pool, &p->handle);
+    if (p->handle != -1) CharacterFires_Stop(sda_m69c0->pool, &p->handle);
 }

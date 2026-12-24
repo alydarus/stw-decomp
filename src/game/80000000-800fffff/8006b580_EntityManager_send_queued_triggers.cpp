@@ -52,7 +52,7 @@ extern "C" {
 extern Character *sda_m7708;
 extern Cutscene D_8038d3c8;
 u8 fn_800dc374(Cutscene *);
-void fn_8028ed08(UpdateObject *);
+void Ent_CHECKPOINT_Restore(UpdateObject *);
 }
 
 static inline void step(u32 &i) {
@@ -79,7 +79,7 @@ extern "C" void EntityManager_send_queued_triggers(Dispatch *d, UpdateObject *ar
         deliver(d, d->ids[d->head], d->values[d->head]);
         step(d->head);
     }
-    fn_8028ed08(arg);
+    Ent_CHECKPOINT_Restore(arg);
     d->deferring = 1;
     d->flushing = 0;
 }

@@ -21,7 +21,7 @@ struct CombatActivity {
 struct PowerAttackCenteredBase : CombatActivity { PowerAttackCenteredBase(Character *o, Character *a) : CombatActivity(o, 0x27, a, 0) {} virtual ~PowerAttackCenteredBase(); };
 struct Act27_PowerAttackCentered : PowerAttackCenteredBase { Act27_PowerAttackCentered(Character *o, Character *a); virtual ~Act27_PowerAttackCentered(); };
 extern "C" void PowerState_enter_rage_mode(void *);
-extern "C" void fn_802827e0(Act27_PowerAttackCentered *);
+extern "C" void Act27_PowerAttackCentered_StartWeaponEffects(Act27_PowerAttackCentered *);
 extern "C" void CombatActivity_SetState2(Act27_PowerAttackCentered *);
 extern "C" void CombatManager_PostAttacked(void *, Character *);
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
@@ -39,7 +39,7 @@ Act27_PowerAttackCentered::Act27_PowerAttackCentered(Character *o, Character *a)
     ownerSlot = -1;
     f4c = 0.0f;
     b50 = 0;
-    fn_802827e0(this);
+    Act27_PowerAttackCentered_StartWeaponEffects(this);
     CombatActivity_SetState2(this);
     if (victim && ((void *)victim->combat_mgr)) CombatManager_PostAttacked(((void *)victim->combat_mgr), o);
     play(o, ANIM_POWER_ATTACK_CENTERED_GENERIC, 0.0f, o->health.stats->attack_speed, 1);

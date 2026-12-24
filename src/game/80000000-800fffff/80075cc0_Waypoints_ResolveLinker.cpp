@@ -13,7 +13,7 @@ extern "C" List sda13_m733c;
 struct Cur { char p0[0x14]; int x14; Key *x18, *x1c; };
 extern "C" char D_8035b330[];
 extern "C" Cur *EntityManager_get_pf_linker(char *, int);
-extern "C" void fn_801777c4(Cur *, int);
+extern "C" void Ent_PF_LINKER_set_links(Cur *, int);
 extern "C" void Waypoints_ResolveLinker(int id, u32 a, u32 b) {
     Cur *c = EntityManager_get_pf_linker(D_8035b330, id);
     u32 pos = 0;
@@ -35,7 +35,7 @@ extern "C" void Waypoints_ResolveLinker(int id, u32 a, u32 b) {
         if (gotA && gotB) break;
         pos = end;
     }
-    fn_801777c4(c, c->x14);
+    Ent_PF_LINKER_set_links(c, c->x14);
 }
 
 

@@ -26,9 +26,9 @@ static const char *const pre_802ec560[] = {
 
 extern char D_80316AF8[];
 typedef struct { void *data; int count; } Array;
-void *fn_80268b30(int, char *, const char *, int, int);
+void *Memory_Alloc(int, char *, const char *, int, int);
 void Array8_Alloc_active_characters(Array *a, int count, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
-    void *data = fn_80268b30(count * 8, D_80316AF8, "GC_HW2_Release_Prefix.h", 56, 4);
+    void *data = Memory_Alloc(count * 8, D_80316AF8, "GC_HW2_Release_Prefix.h", 56, 4);
     a->data = data;
     a->count = count;
 }

@@ -16,11 +16,11 @@ extern char D_80359ce0[];
 extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern void __ct__13CharacterMeshFv(SkinMesh *);
-extern void fn_8020c844(SkinMesh *, char *, int);
-extern void fn_8020e388(void *, char *);
+extern void CharacterMesh_Load(SkinMesh *, char *, int);
+extern void CharacterTexture_Load(void *, char *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void *fn_80268b30(int, char *, char *, int, int);
+extern void *Memory_Alloc(int, char *, char *, int, int);
 extern void *__ct__8SkeletonFiPc(void *, int, char *);
 extern void __ct__8FileNameFiPCc(void *, int, char *);
 extern P2 *Table_get_word(void *, int);
@@ -123,18 +123,18 @@ NemesisKind *NemesisKind_ctor(NemesisKind *o) {
     suffix = D_803197c0 + 0xe00;
     strcat(buf, suffix);
     strcat(buf, ".cas");
-    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, suffix);
-    fn_8020c844(&o->standard, buf, 0);
+    CharacterMesh_Load(&o->standard, buf, 0);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, "shiney");
-    fn_8020c844(&o->shiney, buf, 1);
+    CharacterMesh_Load(&o->shiney, buf, 1);
     strcpy(buf, D_80318280 + (o->type << 6));
     strcat(buf, suffix);
-    fn_8020e388(&o->textures, buf);
+    CharacterTexture_Load(&o->textures, buf);
     __ct__8FileNameFiPCc(tmp.w, 0, D_80318280);
     choice = D_802f3fd8;
     strcpy(choice.path, D_80318280);
@@ -142,32 +142,32 @@ NemesisKind *NemesisKind_ctor(NemesisKind *o) {
     if (choice.standard) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "standard");
-        fn_8020c844(&o->spear.standard, sbuf, 0);
+        CharacterMesh_Load(&o->spear.standard, sbuf, 0);
         o->spear.on = 1;
     }
     if (choice.second) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "standard");
-        fn_8020c844(&o->spear.second, sbuf, 0);
+        CharacterMesh_Load(&o->spear.second, sbuf, 0);
         o->spear.on = 1;
     }
     if (choice.shiney) {
         o->spear.gloss = choice.shiney;
         strcpy(sbuf, choice.path);
         strcat(sbuf, "shiney");
-        fn_8020c844(&o->spear.shiney, sbuf, 1);
+        CharacterMesh_Load(&o->spear.shiney, sbuf, 1);
         o->spear.on = 1;
     }
     if (choice.metallic) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "metallic");
-        fn_8020c844(&o->spear.metallic, sbuf, 0);
+        CharacterMesh_Load(&o->spear.metallic, sbuf, 0);
         o->spear.on = 1;
     }
     if (choice.shadow && o->spear.on) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "shadow");
-        fn_8020c844(&o->spear.shadow, sbuf, 0);
+        CharacterMesh_Load(&o->spear.shadow, sbuf, 0);
     }
     o->show_item = 0;
     {

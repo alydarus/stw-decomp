@@ -16,9 +16,9 @@ extern void ImpactEffect_ctor(void);
 extern void __dt__12ImpactEffectFv(void);
 extern int stricmp(void *, char *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void ImpactEffect_Init(void *, u8, void *, u8 *);
@@ -35,7 +35,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "app_env",
 };
-static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void ImpactPool_Init(O *o, u16 key, const Cfg *cfg) {
     u32 cnt;
     Rec *recs;
@@ -80,15 +80,15 @@ void ImpactPool_Init(O *o, u16 key, const Cfg *cfg) {
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(fn_80268b30(n * 0x3dc + 0x10, D_8032e920, "GC_HW2_Release_Prefix.h", 0x38, 4), ImpactEffect_ctor, __dt__12ImpactEffectFv, 0x3dc, n);
+        o->x8 = __construct_new_array(Memory_Alloc(n * 0x3dc + 0x10, D_8032e920, "GC_HW2_Release_Prefix.h", 0x38, 4), ImpactEffect_ctor, __dt__12ImpactEffectFv, 0x3dc, n);
     }
     n2 = o->x4;
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     if (n2) {
-        o->xc = fn_80268b30(n2 * 4, D_8032e920, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->xc = Memory_Alloc(n2 * 4, D_8032e920, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->x4; k++) {
         int sz;

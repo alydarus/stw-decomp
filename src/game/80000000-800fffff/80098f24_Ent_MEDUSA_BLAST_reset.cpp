@@ -7,7 +7,7 @@ typedef unsigned char u8;
 struct EffectPool { char p0[0x10]; int size, used; };
 struct World { char p0[0x74]; EffectPool effects; };
 extern "C" World *sda_m69c0;
-extern "C" void fn_80217314(EffectPool *);
+extern "C" void MedusaBeams_StopAll(EffectPool *);
 struct Ent_MEDUSA_BLAST;
 extern "C" void Entity_remove_from_update_list(Ent_MEDUSA_BLAST *);
 struct Ent_MEDUSA_BLAST {    /* vtable 0x8031B72C */
@@ -21,7 +21,7 @@ struct Ent_MEDUSA_BLAST {    /* vtable 0x8031B72C */
 };
 void Ent_MEDUSA_BLAST::reset() {
     if (active) {
-        fn_80217314(&sda_m69c0->effects);
+        MedusaBeams_StopAll(&sda_m69c0->effects);
         Entity_remove_from_update_list(this);
     }
     ResetState();

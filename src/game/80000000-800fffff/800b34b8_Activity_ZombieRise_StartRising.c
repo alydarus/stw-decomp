@@ -17,9 +17,9 @@ extern int sda_m6630;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
 extern void Character_RumbleLong(Character *);
-extern void fn_80206810(void *);
-extern int fn_8021f290(char *, float *);
-extern void *fn_801596c4(int, int);
+extern void Order_Death_RequestGibs(void *);
+extern int ZombiesRising_Start(char *, float *);
+extern void *SoundTables_Pick(int, int);
 extern void fn_801806ac(unsigned int *, void *);
 extern u8 fn_80264810(Q *);
 extern void FxHandle_play(unsigned int *, float *);
@@ -76,10 +76,10 @@ void StartRising__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 fla
         if (e->flags233.b1) {
             setanim(e, 0xc9, 0.0f, 0.0f, 0);
             s->base.owner->flags236.b0 = 1;
-            fn_80206810(s->base.owner->order_next);
+            Order_Death_RequestGibs(s->base.owner->order_next);
             return;
         }
-        s->x10 = fn_8021f290(sda_m69c0 + 0x1a8, &e->pos.x);
+        s->x10 = ZombiesRising_Start(sda_m69c0 + 0x1a8, &e->pos.x);
         e = s->base.owner;
         v = e->anim.time - 2.0f;
         if (v < 0.0f) v = 0.0f;
@@ -89,9 +89,9 @@ void StartRising__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 fla
         if (v < f2t(e->anim.skeleton->a[e->anim.clip_id]->x31 + 0x14)) e->flags234.b1 = 1;
         return;
     }
-    s->x10 = fn_8021f290(sda_m69c0 + 0x1a8, &s->base.owner->pos.x);
+    s->x10 = ZombiesRising_Start(sda_m69c0 + 0x1a8, &s->base.owner->pos.x);
     if (s->x18 == 0) {
-        fn_801806ac(&s->x14, fn_801596c4(0x45, 0));
+        fn_801806ac(&s->x14, SoundTables_Pick(0x45, 0));
         if (s->x18 != 0) {
             if (!playing(s)) FxHandle_play(&s->x14, &s->base.owner->pos.x);
         }

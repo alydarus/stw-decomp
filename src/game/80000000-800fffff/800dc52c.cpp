@@ -43,9 +43,9 @@ static const char *unitText[9] = {
 };
 extern "C" {
 extern char D_8031cb88[];            /* heap */
-void *fn_80268b30(unsigned long, char *, const char *, int, int);
+void *Memory_Alloc(unsigned long, char *, const char *, int, int);
 }
-inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_8031cb88, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](unsigned long size) { return Memory_Alloc(size, D_8031cb88, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* constructor 800d1ad0, destructor 800dc428 */
 struct Image {
     char p0[0x28];

@@ -5,7 +5,7 @@
 
 #include "match/G3/act.h"
 extern char D_803af484[];
-extern "C" void fn_80204340(void *, int, Character *);
+extern "C" void SoundEvents_PlayOnCharacter(void *, int, Character *);
 struct Actc1_Teleport : Activity {
     void *x10; int x14; float x18; u8 x1c; int x20;
     virtual void d0();
@@ -25,6 +25,6 @@ Actc1_Teleport::Actc1_Teleport(Character *o, void *a, int b, float f) : Activity
     o->flags5d0.b3 = 1;
     x20 = 0;
     x1c = 0;
-    fn_80204340(D_803af484, 0x89, o);
+    SoundEvents_PlayOnCharacter(D_803af484, 0x89, o);
     o->state30c.b6 = 1;
 }

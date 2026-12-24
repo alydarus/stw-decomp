@@ -80,8 +80,8 @@ extern signed char sda_m72fc, sda_m72fa;
 extern u8 sda_m72fb;
 void TextureSet_Bind(void *, int);
 void CharacterLighting_Apply(void *, int);
-void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
-void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
+void CharacterMesh_Draw(SkinMesh *, Mtx44 *, int, int);
+void CharacterMesh_DrawEnvMap(SkinMesh *, Mtx44 *, int, int, int);
 u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
 
 void Draw__11NemesisKindFv(NemesisKind *kind) {
@@ -98,8 +98,8 @@ void Draw__11NemesisKindFv(NemesisKind *kind) {
             if (texture) TextureSet_Bind(texture->set, texture->index);
         }
         CharacterLighting_Apply(kind->character->lighting, 0);
-        fn_8020a9b8(&kind->standard, kind->character->bone_matrices, 1, 0);
-        fn_8020a9b8(&kind->shiney, kind->character->bone_matrices, 1, 0);
+        CharacterMesh_Draw(&kind->standard, kind->character->bone_matrices, 1, 0);
+        CharacterMesh_Draw(&kind->shiney, kind->character->bone_matrices, 1, 0);
         rage = 0;
         if (kind->base.stone == 0 && kind->character->power->rage_mode) rage = 1;
         guard = kind->character->power->guard;
@@ -129,16 +129,16 @@ void Draw__11NemesisKindFv(NemesisKind *kind) {
                 if (texture) TextureSet_Bind(texture->set, texture->index);
             }
             bones = kind->character->bone_matrices;
-            if (kind->spear.standard.count) fn_8020a9b8(&kind->spear.standard, bones, 1, 0);
-            if (kind->spear.shiney.count) fn_8020a9b8(&kind->spear.shiney, bones, 1, 0);
-            if (kind->spear.second.count) fn_8020a9b8(&kind->spear.second, bones, 1, 0);
+            if (kind->spear.standard.count) CharacterMesh_Draw(&kind->spear.standard, bones, 1, 0);
+            if (kind->spear.shiney.count) CharacterMesh_Draw(&kind->spear.shiney, bones, 1, 0);
+            if (kind->spear.second.count) CharacterMesh_Draw(&kind->spear.second, bones, 1, 0);
             if (kind->base.stone == 0) {
                 texture = sda_m72d4;
                 if (texture) TextureSet_Bind(texture->set, texture->index);
                 bones = kind->character->bone_matrices;
-                if (kind->spear.shiney.count) fn_8020b398(&kind->spear.shiney, bones, (u32)(kind->spear.gloss * 0xff) >> 7, 1, 0);
+                if (kind->spear.shiney.count) CharacterMesh_DrawEnvMap(&kind->spear.shiney, bones, (u32)(kind->spear.gloss * 0xff) >> 7, 1, 0);
                 bones = kind->character->bone_matrices;
-                if (kind->spear.metallic.count) fn_8020b398(&kind->spear.metallic, bones, 0xff, 1, 0);
+                if (kind->spear.metallic.count) CharacterMesh_DrawEnvMap(&kind->spear.metallic, bones, 0xff, 1, 0);
             }
         }
         if (kind->base.stone == 0) {
@@ -159,7 +159,7 @@ void Draw__11NemesisKindFv(NemesisKind *kind) {
             }
             texture = sda_m72d4;
             if (texture) TextureSet_Bind(texture->set, texture->index);
-            if (sda_m72fb) fn_8020b398(&kind->shiney, kind->character->bone_matrices, (u32)(sda_m7300 * 0xff) >> 7, 1, 0);
+            if (sda_m72fb) CharacterMesh_DrawEnvMap(&kind->shiney, kind->character->bone_matrices, (u32)(sda_m7300 * 0xff) >> 7, 1, 0);
         }
     }
 }

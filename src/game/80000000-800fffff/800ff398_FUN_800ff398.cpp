@@ -6,6 +6,6 @@ typedef unsigned char u8;
 struct Color { u8 r, g, b, a; };
 struct Camera;
 extern "C" Camera D_803849c8;
-extern "C" void fn_800ff42c(Camera *, int, int, Color);
+extern "C" void Camera_SetScreen(Camera *, int, int, Color);
 struct Game { void SetScreen(int a, int b, Color background); };
-void Game::SetScreen(int a, int b, Color background) { fn_800ff42c(&D_803849c8, a, b, background); }
+void Game::SetScreen(int a, int b, Color background) { Camera_SetScreen(&D_803849c8, a, b, background); }

@@ -26,17 +26,17 @@ struct RestartPoint {
     Entity *user;
 };
 extern "C" RestartPoint D_804575a0;
-extern "C" void fn_801471c8(CameraState *, ModeRequest *, int mode);
+extern "C" void CameraState_SetRequest(CameraState *, ModeRequest *, int mode);
 void CameraState::SetMode(int mode) {
-    fn_801471c8(this, &current, mode);
+    CameraState_SetRequest(this, &current, mode);
     if (!D_804575a0.checkpoint) {
         bool playing = mode == 5 || mode == 0 || mode == 1;
         if (playing) {
             special.wanted = 0;
             special.mode = 7;
-            fn_801471c8(this, &next, mode);
+            CameraState_SetRequest(this, &next, mode);
         }
         bool scripted = mode == 4 || mode == 8;
-        if (scripted) fn_801471c8(this, &special, mode);
+        if (scripted) CameraState_SetRequest(this, &special, mode);
     }
 }

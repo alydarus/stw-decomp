@@ -10,7 +10,7 @@ extern "C" C4 sda13_m7ff0;
 extern "C" T D_80360434;
 extern "C" void *sda13_m6d88;
 extern "C" void Glow_Stop(void *);
-extern "C" void fn_8015be48(void *);
+extern "C" void RageMusic_Stop(void *);
 extern "C" void SceneLighting_EndRage(void *unused) {
     void *g;
     Glow_Stop(D_8038d9e0.x1160);
@@ -19,5 +19,5 @@ extern "C" void SceneLighting_EndRage(void *unused) {
     sda13_m7ff0 = D_8038d9e0.c2;
     D_80360434.flag = 0;
     D_80360434.f = 1.0f;
-    if (g) fn_8015be48(g);
+    if (g) RageMusic_Stop(g);
 }

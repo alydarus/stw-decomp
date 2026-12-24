@@ -6,8 +6,8 @@
 
 typedef unsigned int u32;
 extern "C" char D_80337530[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803039a0
    (a pointer table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -19,11 +19,11 @@ static const char *pixelFormatName[18] = {
 };
 /* strings of earlier functions of this file, in pool order */
 static const char *effectName[3] = { "app_projectile", "app_torch", "app_smoke" };
-static inline void *Alloc(u32 size) { return fn_80268b30(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
+static inline void *Alloc(u32 size) { return Memory_Alloc(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
 struct Array { int *data; };
 extern "C" void Alloc__6PtrArrFi(Array *a, u32 n) {
     if (a->data) {
-        fn_80268d78(a->data);
+        Memory_Free(a->data);
         a->data = 0;
     }
     if (n) a->data = (int *)Alloc(n * sizeof(int));

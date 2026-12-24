@@ -1,7 +1,7 @@
 #include "include/shared/character.h"
 struct TargetModule;
 struct SteeringHelper;
-extern "C" { void fn_8013e900(); void fn_8013e920(); void fn_8013e940(); void fn_8013e960(); void fn_8013e980(); void fn_8013e9a0();
+extern "C" { void ZombieTacticalModule_frame_task_handler(); void ZombieTacticalModule_reset_handler(); void ZombieTacticalModule_stop_handler(); void ZombieTacticalModule_act_handler(); void ZombieTacticalModule_late_update_handler(); void ZombieTacticalModule_update_handler();
 float Rng_float(char *);
 extern char sda13_m6630;
 extern char D_8032369C[]; extern char D_80323690[]; }
@@ -11,7 +11,7 @@ extern Ent D_803A314C[];
 struct Node { Node *next; void *b; FP fn; char *vt; };
 extern Node *sda13_m7078;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
-    A_8031cd00() { f0 = fn_8013e9a0; z = fn_8013e980; f1 = fn_8013e960; f2 = fn_8013e940; f3 = fn_8013e920; n = 13; } };
+    A_8031cd00() { f0 = ZombieTacticalModule_update_handler; z = ZombieTacticalModule_late_update_handler; f1 = ZombieTacticalModule_act_handler; f2 = ZombieTacticalModule_stop_handler; f3 = ZombieTacticalModule_reset_handler; n = 13; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; float m68, m6c, m70, m74; int m78; Bits8 f7c; unsigned char m7d, m7e; char pad7f[1]; unsigned char m80;
@@ -32,7 +32,7 @@ struct ZombieTacticalModule : C_803236c8 { float m84; char pad88[4]; float m8c, 
     ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~ZombieTacticalModule(); };
 ZombieTacticalModule::ZombieTacticalModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : C_803236c8(a, b, c, d) {
     Node *p = &n94;
-    p->vt = D_8032369C; p->b = b; p->fn = fn_8013e900;
+    p->vt = D_8032369C; p->b = b; p->fn = ZombieTacticalModule_frame_task_handler;
     p->next = sda13_m7078; sda13_m7078 = p;
     p->vt = D_80323690;
     m84 = 8.0f * Rng_float(&sda13_m6630);

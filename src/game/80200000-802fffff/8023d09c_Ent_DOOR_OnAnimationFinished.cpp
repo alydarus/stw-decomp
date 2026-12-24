@@ -65,7 +65,7 @@ extern "C" {
 extern EntityManager D_8035b330;
 void Entity_remove_from_update_list(Ent_DOOR *);       /* takes it out of the list of active ones */
 void EntityManager_trigger(EntityManager *, int id, Ent_DOOR *by);       /* triggers an entity */
-void fn_8023d21c(Ent_DOOR *);
+void Ent_DOOR_UpdateCollision(Ent_DOOR *);
 }
 /* the motion has ended: turns the door over */
 /* called through the thunk 0x8023d87c (r3 - 0x20), which the compiler adds for the base class at +0x20 */
@@ -84,5 +84,5 @@ void Ent_DOOR::OnAnimationFinished() {
         if (!inside) Entity_remove_from_update_list(this);
     }
     forceClose = 0;
-    fn_8023d21c(this);
+    Ent_DOOR_UpdateCollision(this);
 }

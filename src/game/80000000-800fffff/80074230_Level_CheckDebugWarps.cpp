@@ -7,7 +7,7 @@ extern G g_game;
 extern O g_obj;
 extern "C" void GameState_GoToScene(O *, void *, int);
 extern "C" void GameState_Restart(O *, int);
-extern "C" void fn_801f8c00(void);
+extern "C" void Level_CountReload(void);
 extern "C" void Level_Restart(void *);
 extern "C" void Level_CheckDebugWarps(void *a) {
     unsigned i;
@@ -16,7 +16,7 @@ extern "C" void Level_CheckDebugWarps(void *a) {
             GameState_GoToScene(&g_obj, g_vec.p[i], 1);
     }
     if (g_game.f2e != 0) {
-        fn_801f8c00();
+        Level_CountReload();
         GameState_Restart(&g_obj, 1);
     }
     if (g_obj.s == 6)

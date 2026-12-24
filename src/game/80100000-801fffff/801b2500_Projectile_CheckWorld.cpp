@@ -102,14 +102,14 @@ extern void *sda13_m6a54;
 extern int sda13_m6948;
 extern char *sda13_m7538;
 extern char *sda13_m69c0;
-void fn_802237a8(void *, O *, int);
+void WorldEffects_StartSejanusFireballExplosion(void *, O *, int);
 extern "C" {
 u8 SpriteEffectsManager_IsValidHandle(void *, int);
 void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void FxHandle_stop(H *);
-void fn_8015a14c(int, O *, int);
+void SoundSystem_PlayAt(int, O *, int);
 void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 }
 static inline u8 Valid(H *h) {
@@ -159,10 +159,10 @@ struct Q {
 };
 extern "C" {
 u8 HullSet_SweepSkip2000(void *, float *, V4 *, Out *, int, float);
-void fn_80221e24(char *, O *);
-void fn_80221bcc(char *, O *);
-void fn_80221b38(char *, O *);
-void fn_80221cac(char *, O *);
+void EffectsManager_StartFireMissileHitSparks(char *, O *);
+void EffectsManager_StartArrowHitStone(char *, O *);
+void EffectsManager_StartArrowHitWood(char *, O *);
+void EffectsManager_StartArrowHitMetal(char *, O *);
 int SpriteEffectsManager_StartFireball(void *, O *, int);
 void Grid_GetHeight(void *, O *, float *);
 Q *GridElement_find_thing_at(void *, O *, int);
@@ -191,7 +191,7 @@ extern "C" void Projectile_CheckWorld(O *o, void *w) {
         o->state = 4;
         if (o->alt) {
             if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &o->effect, 1);
-            fn_80221e24(sda13_m69c0, o);
+            EffectsManager_StartFireMissileHitSparks(sda13_m69c0, o);
         }
         o->x = out.pos.x;
         o->y = out.pos.y;
@@ -201,30 +201,30 @@ extern "C" void Projectile_CheckWorld(O *o, void *w) {
             switch (out.x1c) {
             case 0:
             case 6:
-                fn_80221bcc(sda13_m69c0, o);
-                fn_8015a14c(0, o, 3);
+                EffectsManager_StartArrowHitStone(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 3);
                 o->state = 7;
                 break;
             case 1:
             case 7:
-                fn_80221b38(sda13_m69c0, o);
-                fn_8015a14c(0, o, 4);
+                EffectsManager_StartArrowHitWood(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 4);
                 break;
             case 2:
             case 8:
-                fn_80221cac(sda13_m69c0, o);
-                fn_8015a14c(0, o, 2);
+                EffectsManager_StartArrowHitMetal(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 2);
                 o->state = 7;
                 break;
             case 3:
             case 4:
             case 9:
-                fn_80221bcc(sda13_m69c0, o);
-                fn_8015a14c(0, o, 5);
+                EffectsManager_StartArrowHitStone(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 5);
                 break;
             case 10:
-                fn_80221bcc(sda13_m69c0, o);
-                fn_8015a14c(0, o, 5);
+                EffectsManager_StartArrowHitStone(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 5);
                 o->state = 7;
                 break;
             case 12:

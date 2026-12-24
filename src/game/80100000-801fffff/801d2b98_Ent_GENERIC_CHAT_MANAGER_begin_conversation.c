@@ -9,13 +9,13 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct { char p[0x20]; int pair_kind; int state; char p28[0x5c - 0x28]; Character *starter; int starter_uid; Character *responder; int responder_uid; } Ent_GENERIC_CHAT_MANAGER;
-extern u8 fn_8015b128(int);
-extern u8 fn_8015b440(int);
+extern u8 SoundStreams_IsPlaying(int);
+extern u8 SoundStreams_IsStarting(int);
 extern u8 fn_80066434(Character *);
 extern unsigned int D_804575a0[];
 static inline u8 busy(void)
 {
-  if (fn_8015b128(3) || fn_8015b440(3) || fn_8015b128(2) || fn_8015b440(2) || D_804575a0[0]) return 1;
+  if (SoundStreams_IsPlaying(3) || SoundStreams_IsStarting(3) || SoundStreams_IsPlaying(2) || SoundStreams_IsStarting(2) || D_804575a0[0]) return 1;
   return 0;
 }
 static inline void set_pair(Ent_GENERIC_CHAT_MANAGER *chat, Character *a, Character *b)

@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 void *Sections_GetCurrent(char *p);
 void *Level_GetPath(void *a);
-void fn_800ff2e0(char *q, void *v);
+void str_copy_end_b(char *q, void *v);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa2b8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -28,8 +28,8 @@ static const char *earlierText[6] = {
 
 void GetCurrentLevelPath(char *p, char *q) {
     if (Sections_GetCurrent(p) != 0) {
-        fn_800ff2e0(q, Level_GetPath(Sections_GetCurrent(p)));
+        str_copy_end_b(q, Level_GetPath(Sections_GetCurrent(p)));
     } else {
-        fn_800ff2e0(q, "");
+        str_copy_end_b(q, "");
     }
 }

@@ -37,10 +37,10 @@ static const char *const pre_8030daf8[] = {
 };
 struct Ent_ARTILLERY { char pad0[56]; Ent_ARTILLERY(); };
 struct V { int a, b, c; };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_80228514(Ent_ARTILLERY *, V *);
+extern "C" void Ent_ARTILLERY_init(Ent_ARTILLERY *, V *);
 struct Record {
     char p0[0x38];
     int x38;
@@ -55,6 +55,6 @@ extern "C" Ent_ARTILLERY *fn_8026d4bc(char *self, Record **argp) {
     v.a = s->x38;
     v.b = s->x3c;
     v.c = s->x44;
-    fn_80228514(o, &v);
+    Ent_ARTILLERY_init(o, &v);
     return o;
 }

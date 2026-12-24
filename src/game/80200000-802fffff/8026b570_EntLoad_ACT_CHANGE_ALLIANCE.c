@@ -10,18 +10,18 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *__ct__23Ent_ACT_CHANGE_ALLIANCEFv(void *);
-M2C_UNK fn_802289cc(void *, s32, u8, s32);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+M2C_UNK Ent_ACT_CHANGE_ALLIANCE_init(void *, s32, u8, s32);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_8026b570(char *arg0, S8026b570 **arg1) {
     void *var_r31;
     S8026b570 *temp_r5;
 
-    var_r31 = fn_80268b30(0x20, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x20, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__23Ent_ACT_CHANGE_ALLIANCEFv(var_r31);
     }
     temp_r5 = *arg1;
-    fn_802289cc(var_r31, temp_r5->x3c, (u8) temp_r5->x38, temp_r5->x40);
+    Ent_ACT_CHANGE_ALLIANCE_init(var_r31, temp_r5->x3c, (u8) temp_r5->x38, temp_r5->x40);
     return var_r31;
 }

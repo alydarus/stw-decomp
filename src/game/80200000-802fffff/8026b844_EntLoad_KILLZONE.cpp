@@ -41,11 +41,11 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct UpdateListEntity : EntityInterface { int m14, m18; u8 m1c; UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; } virtual ~UpdateListEntity(); };
 struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m3c, m40; TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; } virtual ~TriggerArea(); };
 struct Ent_KILLZONE : TriggerArea { char pad[0x18]; char b1[0x2a8]; int *p1; int n1; char b2[0x7f8]; int *p2; int n2; Ent_KILLZONE() { p1 = (int *)b1; n1 = 0; p2 = (int *)b2; n2 = 0; } virtual ~Ent_KILLZONE(); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void Entity_803301E8_set_x3c_x40(void *, int, int);
+extern "C" void TriggerArea_set_x3c_x40(void *, int, int);
 extern "C" int Alliance_GetGroupForType(char *, int, int);
 extern "C" void EntLoad_KILLZONE_helper1(void *, unsigned char, int, float);
 struct Record {
@@ -66,6 +66,6 @@ extern "C" Ent_KILLZONE *fn_8026b844(EntityManager *self, Record **argp) {
     void *p = operator new(0xb0c, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_KILLZONE *o = new (p) Ent_KILLZONE;
     EntLoad_KILLZONE_helper1(o, (unsigned char)Alliance_GetGroupForType((char *)0x8038ca98, s->x44, 0x55), s->x48, s->x4c);
-    Entity_803301E8_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
     return o;
 }

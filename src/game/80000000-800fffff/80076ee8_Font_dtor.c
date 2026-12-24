@@ -12,9 +12,9 @@ typedef struct Font {
     void *pages;
 } Font;
 extern char FontTable_dtor[];
-extern char fn_800789c8[];
+extern char FontSlot_dtor[];
 void Free__9PageArrayFv(void **);
-void fn_80268d78(Font *);
+void Memory_Free(Font *);
 void __destroy_arr(void *, char *, s32, s32);
 
 Font *__dt__4FontFv(Font *font, s16 del) {
@@ -27,10 +27,10 @@ Font *__dt__4FontFv(Font *font, s16 del) {
             __destroy_arr(font->records, FontTable_dtor, 0x194, 0x48);
         }
         if (font->slots != 0) {
-            __destroy_arr(font->slots, fn_800789c8, 8, 0x48);
+            __destroy_arr(font->slots, FontSlot_dtor, 8, 0x48);
         }
         if (del > 0) {
-            fn_80268d78(font);
+            Memory_Free(font);
         }
     }
     return font;

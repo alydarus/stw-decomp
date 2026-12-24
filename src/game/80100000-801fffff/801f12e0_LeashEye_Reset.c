@@ -40,7 +40,7 @@ typedef struct P { f32 x0, x4, x8, xc, x10; } P;
 extern void LeashEye_place_at_distance(CameraOrbit *, f32, void *, const P *);
 extern double sin(double);
 extern double cos(double);
-extern void fn_80167e4c(u8 *, int);
+extern void Spring_SetLevel(u8 *, int);
 extern void Reset__5ProbeFv(void *);
 
 static inline void set4(V4 *d, f32 x, f32 y, f32 z, f32 w) { d->x = x; d->y = y; d->z = z; d->w = w; }
@@ -76,7 +76,7 @@ void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t) {
     o->x9c[1] = o->pos_y;
     o->x9c[2] = o->pos_z;
     o->x9c[3] = o->pos_w;
-    fn_80167e4c(&o->x98, 2);
+    Spring_SetLevel(&o->x98, 2);
     o->x58 = 0;
     o->x5c = 1000.0f;
     o->x60 = 0.0f;

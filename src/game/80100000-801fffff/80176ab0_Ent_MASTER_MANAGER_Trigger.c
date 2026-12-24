@@ -1,0 +1,13 @@
+/* Ent_MASTER_MANAGER_Trigger @ 80176ab0  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+typedef struct T { char p[0x14]; int st; } T;
+void *Entity_get_target(T *); void Entity_set_enabled(void *, int); unsigned char fn_80066434(void *);
+void Ent_MASTER_MANAGER_Trigger(T *t) {
+  void *r = Entity_get_target(t);
+  switch (t->st) {
+  case 1: Entity_set_enabled(r, 1); break;
+  case 0: Entity_set_enabled(r, 0); break;
+  case 2: Entity_set_enabled(r, fn_80066434(r) == 0); break;
+  }
+}

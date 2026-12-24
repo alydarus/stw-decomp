@@ -1,7 +1,7 @@
 /* __sinit_b_802199c0_cpp @ 802199c0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
  * Static initialiser of one C++ unit. Structural twin: 80293d74 (clean): the same two small-data shorts, 5:5:5:1 colour
  * table and 4x4 matrix. Here they share the unit .bss, so one base register reaches the colour table (+0x0), the
- * matrix (+0xc) and the unit's 0x60-byte settings object (+0x4c, read by FUN_80218444), built by its constructor.
+ * matrix (+0xc) and the unit's 0x60-byte settings object (+0x4c, read by PriestessAttack_Update), built by its constructor.
  * ORIGINAL READS AN UNSET VALUE: the four vectors are copied from V4(x, y, z) temporaries whose w was never set (the DOL
  * stores f8, which nothing writes); a PC port should set w.
  * GC .ctors entry 0x802de278 points to 0x802199c0; the catalogue supplies the unit initialiser name.

@@ -11,7 +11,7 @@ struct Y {
 struct Z { char p[0x310]; Sub *sub; };
 extern float G434[8];
 extern char D_8035B330[];
-extern "C" void fn_80206254(Y *);
+extern "C" void Order_Death_Think(Y *);
 extern "C" void EntityManager_trigger(char *, int, Character *);
 extern "C" void Activities_StartExplosiveDeath(ActivityData *, Character *, int, int);    /* Activities_StartExplosiveDeath */
 inline void fire(Y *y, int p) {
@@ -23,7 +23,7 @@ inline void fire(Y *y, int p) {
 }
 void Order_DeathExplosive_Think(Y *y) {
     Character *x;
-    if (!((Z *)y->x)->sub->mode) { fn_80206254(y); return; }
+    if (!((Z *)y->x)->sub->mode) { Order_Death_Think(y); return; }
     y->f84 += G434[1];
     if (y->f5 && !y->x->x238) {
         if (y->r58) EntityManager_trigger(D_8035B330, y->r58->target_id, y->x);
@@ -40,5 +40,5 @@ void Order_DeathExplosive_Think(Y *y) {
         }
     }
     done:
-    fn_80206254(y);
+    Order_Death_Think(y);
 }

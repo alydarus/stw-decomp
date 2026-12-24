@@ -11,10 +11,10 @@ struct Screen {
 struct Menus { Screen *open; };
 struct Profile { char p0[0x20]; u8 volume; }; /* x20: volume of channel 3, as in 800f375c */
 extern "C" Profile D_803a7ed0;
-extern "C" void fn_80159668(int, f32);
+extern "C" void SoundMixer_SetVolume(int, f32);
 extern "C" void PauseMenus_Update(Menus *m) {
     if (m->open) {
-        fn_80159668(3, D_803a7ed0.volume / 255.0f);
+        SoundMixer_SetVolume(3, D_803a7ed0.volume / 255.0f);
         m->open->Draw();
     }
 }

@@ -6,7 +6,7 @@ static inline unsigned int al4w(unsigned int s) { unsigned int w = (s + 3) >> 2;
 typedef unsigned short u16;
 extern char D_8033e268[];
 extern char D_8030d168[];
-extern "C" void *fn_80268b30(unsigned, void *, char *, int, int);
+extern "C" void *Memory_Alloc(unsigned, void *, char *, int, int);
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct Mtx {
     float m[16];
@@ -21,7 +21,7 @@ struct SoundSampleList {
     void *x0; int x4; int x8; int xc; int x10;
     SoundSampleList(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
-        x0 = fn_80268b30(al4w(xc * 0x50), D_8033e268, D_8030d168 + 0x19b, 0x38, 4);
+        x0 = Memory_Alloc(al4w(xc * 0x50), D_8033e268, D_8030d168 + 0x19b, 0x38, 4);
     }
     ~SoundSampleList();
 };

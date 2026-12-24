@@ -8,8 +8,8 @@ typedef struct {
     char p0[0x1f5c];
     void *magicDust;
 } EffectTable;
-void fn_80220510(void *, const struct V3 *pos, const struct V3 *b, const void *c, void *d);
+void MagicDustPool_Start(void *, const struct V3 *pos, const struct V3 *b, const void *c, void *d);
 void SpriteEffectsManager_StartMagicDust(EffectTable *table, const struct V3 *pos, const struct V3 *b, const void *c, void *d) {
     void *pool = table->magicDust;
-    if (pool != 0) fn_80220510(pool, pos, b, c, d);
+    if (pool != 0) MagicDustPool_Start(pool, pos, b, c, d);
 }

@@ -45,8 +45,8 @@ struct Ent_NEG_PICKUP : UpdateListEntity {    /* vtable 0x8032DCE4 */
     virtual void OnEnable(); /* 0x8017b840 */ virtual void OnDisable(); /* 0x8017b87c */
 };
 extern Ent_NEG_PICKUP *sda13_m6b50;    /* the only one there is */
-extern "C" void fn_80268d78(void *);    /* frees memory */
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);    /* frees memory */
+inline void operator delete(void *p) { Memory_Free(p); }
 Ent_NEG_PICKUP::~Ent_NEG_PICKUP() {
     sda13_m6b50 = 0;
 }

@@ -5,7 +5,7 @@
  * stop, +0x4 = 0, flag cleared inside the block, +0xc = 0. Bit 0x80 of +0x8 is the first bit-field member.
  * GC 8018021c tests only the low byte of fn_80264810; 80264828/80264838 dereference the stream and read +0x146.
  * GC 80180218 calls fn_80264810 at 80264810.
- * GC 80180240 calls fn_8026498c at 8026498c; the callee clears two halfwords in the stream.
+ * GC 80180240 calls SoundVoice_Stop at 8026498c; the callee clears two halfwords in the stream.
  */
 #include "match/ctx.h"
 
@@ -31,7 +31,7 @@ struct O80180180 {
 };
 
 extern u8 fn_80264810(Q80180180 *);
-extern void fn_8026498c(Q80180180 *);
+extern void SoundVoice_Stop(Q80180180 *);
 
 static inline u8 chk_x78(Q80180180 *q, O80180180 *o, u32 id) {
     u8 r = 0;
@@ -66,7 +66,7 @@ void FxHandle2D_stop(O80180180 *o) {
     if (o->xc) {
         if (chk_x78(o->xc->x0, o, o->x0) && o->x8.b7) {
             if (chk_xc(o)) {
-                fn_8026498c(o->xc->x0);
+                SoundVoice_Stop(o->xc->x0);
                 o->xc->x4 = 0.0f;
                 o->x8.b7 = 0;
             }

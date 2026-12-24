@@ -2,9 +2,9 @@
 #include "match/ctx.h"
 extern char *sda13_m6988;
 extern void *sda13_m6974;
-M2C_UNK fn_80268d78(void *);
+M2C_UNK Memory_Free(void *);
 
 void GcMemoryCard_FreeBuffers(void) {
-    fn_80268d78(sda13_m6988);
-    fn_80268d78(sda13_m6974);
+    Memory_Free(sda13_m6988);
+    Memory_Free(sda13_m6974);
 }

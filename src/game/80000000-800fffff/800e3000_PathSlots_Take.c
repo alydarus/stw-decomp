@@ -6,13 +6,13 @@ typedef struct { char p[0x15ec]; } A;
 typedef struct { char p[0x960]; } B;
 typedef struct { s8 slot[10]; char pa[2]; A a[10]; B b[10]; } Pool;
 typedef struct { A *a; char x4[0x94 - 4]; s8 slot; } Walker;
-extern void fn_800e3100(void *, B *, int, int);
+extern void PathPoints_SetBuffer(void *, B *, int, int);
 s8 PathSlots_Take(Pool *pool, Walker *walker) {
     s8 i;
     for (i = 0; i < 10; i++) {
         if (pool->slot[i] == -1) {
             walker->a = &pool->a[i];
-            fn_800e3100(walker->x4, &pool->b[i], 0x12c, 0);
+            PathPoints_SetBuffer(walker->x4, &pool->b[i], 0x12c, 0);
             pool->slot[i] = i;
             walker->slot = i;
             return i;

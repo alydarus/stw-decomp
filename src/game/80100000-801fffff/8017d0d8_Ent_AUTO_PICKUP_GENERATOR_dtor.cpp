@@ -25,9 +25,9 @@ struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be swit
     u8 active;
     virtual ~UpdateListEntity() {}    /* 0x8009a544 */
 };
-extern "C" void fn_80268d78(void *);    /* frees memory */
-inline void operator delete(void *p) { fn_80268d78(p); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);    /* frees memory */
+inline void operator delete(void *p) { Memory_Free(p); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 struct Ent_AUTO_PICKUP_GENERATOR : UpdateListEntity {    /* vtable 0x8032DA98: triggers some of its targets now and then (0x8017d1a4) */
     EntityInterface **target;
     int *x24;

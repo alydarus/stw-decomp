@@ -42,13 +42,13 @@ extern struct { char p0[0xea0]; State xea0; } D_803d6c24;
 extern f32 D_8031b038[];
 void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Lighting *, int);
-void fn_80203a18(State *);
-void fn_80203aec(State *);
-int fn_8020e020(Display *, void *bone_matrices, const V4 *, u8 morphed, int);
+void Plasma_StartMedusaHair(State *);
+void Plasma_SetStopped(State *);
+int LodMeshes_Draw(Display *, void *bone_matrices, const V4 *, u8 morphed, int);
 f32 *AnimClip_SampleByteTracks(const MorphTrack *, f32 time);
 int Random_next(int *seed);
 f32 Random_float(int *seed);
-void fn_802733ec(MorphTargets *, void *bone_matrices, f32 *weight, int);
+void MorphTargets_Draw(MorphTargets *, void *bone_matrices, f32 *weight, int);
 }
 struct SingleCharacterKind : CharacterKind {    /* vtable 0x8031B168 */
     Display display;
@@ -76,12 +76,12 @@ void SingleCharacterKind::Draw() {
                 if (t) TextureSet_Bind(t->set, t->index);
             }
             CharacterLighting_Apply(&(*(Lighting *)&character->highlights), 0);
-            if (character->char_type == CT_MEDUSA) fn_80203a18(&D_803d6c24.xea0);
+            if (character->char_type == CT_MEDUSA) Plasma_StartMedusaHair(&D_803d6c24.xea0);
             c = character;
             morphed = 0;
             tracks = c->anim.skeleton->morph ? c->anim.skeleton->morph->count : 0;
             if (tracks) morphed = 1;
-            fn_8020e020(&display, c->anim.bone_matrices, &c->to_eye, morphed, 1);
+            LodMeshes_Draw(&display, c->anim.bone_matrices, &c->to_eye, morphed, 1);
             if (morphed) {
                 from = AnimClip_SampleByteTracks(character->anim.skeleton->morph, character->anim.time);
                 targets = face.count;
@@ -92,10 +92,10 @@ void SingleCharacterKind::Draw() {
                         D_8031b038[i] = Random_float(&sda_m662c);
                     }
                 }
-                fn_802733ec(&face, character->anim.bone_matrices, D_8031b038, 0);
+                MorphTargets_Draw(&face, character->anim.bone_matrices, D_8031b038, 0);
             }
         } else if (c->char_type == CT_MEDUSA) {
-            fn_80203aec(&D_803d6c24.xea0);
+            Plasma_SetStopped(&D_803d6c24.xea0);
         }
     }
 }

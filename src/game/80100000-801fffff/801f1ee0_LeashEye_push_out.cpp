@@ -3,7 +3,7 @@
 //CPP
 #include "match/ctx.h"
 
-// Keeps point p at least 6.05 away (in x and z) from the point that fn_80163bd8 returns.
+// Keeps point p at least 6.05 away (in x and z) from the point that CameraFocus_GetPosition returns.
 typedef unsigned char u8;
 typedef float f32;
 extern "C" double __frsqrte(double);
@@ -46,7 +46,7 @@ struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 struct Ch { virtual void a0(); virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5(); virtual void a6(); virtual void a7(); virtual u8 busy(f32); };
 struct St { virtual void a0(); virtual void a1(); virtual void a2(); virtual u8 busy(); };
 struct A { char p0[0x58]; Ch *x58; char p5c[4]; St *x60; f32 x64, x68, x6c, x70, x74, x78, x7c, x80; };
-extern "C" V3 *fn_80163bd8(Ch *);
+extern "C" V3 *CameraFocus_GetPosition(Ch *);
 static inline void PushOut(V3 *p, const V3 *q, f32 r) {
     V3 dv(p->x - q->x, 0.0f, p->z - q->z);
     f32 d = dv.LenXZ();
@@ -75,7 +75,7 @@ void LeashEye::push_out(V3 *p) {
                 d0 = My_sqrtf(dx * dx + dz * dz);
             }
             if (d0 >= 6.04f) {
-                V3 *q = fn_80163bd8(camera->x58);
+                V3 *q = CameraFocus_GetPosition(camera->x58);
                 PushOut(p, q, 6.05f);
             }
         }

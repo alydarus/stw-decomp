@@ -8,7 +8,7 @@ extern char D_8035a138[];
 extern void *sda_m7e64;
 
 extern void V4_Lerp(O *, T *, void *, O *, float);
-extern void fn_8020c4f8(void *, T *);
+extern void AmbientSlots_SetColour(void *, T *);
 void Highlight_UpdatePulse(O *o) {
     T t;
     if (o->b) {
@@ -27,5 +27,5 @@ void Highlight_UpdatePulse(O *o) {
         }
     }
     V4_Lerp(o, &t, D_8035a138 + 0x2c, o, o->f10 / (0.4f));
-    fn_8020c4f8(sda_m7e64, &t);
+    AmbientSlots_SetColour(sda_m7e64, &t);
 }

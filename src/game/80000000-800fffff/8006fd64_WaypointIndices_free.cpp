@@ -2,8 +2,8 @@
    Evidence: frees the array at +0 of a grid cell (8006cba4), which 80070064 allocates as "waypoint indices". */
 #include "match/ctx.h"
 struct V { char *data; int n; };
-extern "C" void fn_80268d78(void *);
-static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+extern "C" void Memory_Free(void *);
+static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 extern "C" void WaypointIndices_free(V *t) {
     if (t->data) { del(t->data); }
     t->data = 0;

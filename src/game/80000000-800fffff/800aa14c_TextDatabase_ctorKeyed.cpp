@@ -59,8 +59,8 @@ extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" void Debug_Printf(const void *, ...);
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" void *memcpy(void *, const void *, u32);
 extern "C" void TextDatabase_LoadKeyedFile(TextDatabase *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
@@ -97,7 +97,7 @@ static inline char *cpy(char *d, const char *s) {
 static inline void mk(char *d, const char *path, const char *name, const char *ext, const char *sfx) {
     cpy(cpy(cpy(cpy(cpy(d, path), name), "\\"), ext), sfx);
 }
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, (char *)pool, file, line, align); }
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, (char *)pool, file, line, align); }
 inline void *operator new[](unsigned long s) { return operator new(s, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline char *TextDatabase::Convert(u16 *text, u32 n, int len, int language) {
     char *out;
@@ -179,7 +179,7 @@ TextDatabase::TextDatabase(int *a, int sel, const char *ext) {
             buf[1 + n] = 0;
             Close__10PackedFileFv(&f);
             this->x18 = Convert((u16 *)buf, n, n2, this->x0);
-            fn_80268d78(buf);
+            Memory_Free(buf);
             TextDatabase_LoadKeyedFile(this, this->x18);
         }
     }

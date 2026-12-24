@@ -8,7 +8,7 @@ typedef struct { u32 n; E *tab; int x8; u32 empty; u32 deleted; } O;
 typedef struct { E *p; } H;
 extern char D_803115d0[];
 extern char D_802df550[];
-extern E *fn_80268b30(u32, void *, char *, int, int);
+extern E *Memory_Alloc(u32, void *, char *, int, int);
 extern void insert__6PakMapFRC3KeyRC5Where(O *, E *, u32 *);
 extern void OwnedBuffer_dtor(H *);
 void resize__6PakMapFUi(O *o, u32 n) {
@@ -23,7 +23,7 @@ void resize__6PakMapFUi(O *o, u32 n) {
     p = old;
     end = old + o->n;
     o->n = n;
-    o->tab = fn_80268b30((o->n * sizeof(E) + 3) & ~3, D_803115d0, D_802df550 + 0x19c, 0x38, 4);
+    o->tab = Memory_Alloc((o->n * sizeof(E) + 3) & ~3, D_803115d0, D_802df550 + 0x19c, 0x38, 4);
     for (i = 0; i < o->n; i++) {
         e = &o->tab[i];
         if (e) e->x0 = o->empty;

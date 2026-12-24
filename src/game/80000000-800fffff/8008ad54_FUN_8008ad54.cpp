@@ -5,7 +5,7 @@
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
-extern "C" void fn_800a10f8(void *);
+extern "C" void Tactics_DropOwnTarget(void *);
 /* functions of this file on the shared PathBody */
 struct Path : PathBody {
     void SetActive(bool on);
@@ -13,5 +13,5 @@ struct Path : PathBody {
 void Path::SetActive(bool on) {
     flags76.b4 = on;
     if (on == true)
-        fn_800a10f8(&owner->health);
+        Tactics_DropOwnTarget(&owner->health);
 }

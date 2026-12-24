@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 extern char D_803115d0[];
-extern "C" void *fn_80268b30(int, const char *, const char *, int, int);
+extern "C" void *Memory_Alloc(int, const char *, const char *, int, int);
 struct X { void *buf; int a, b, cap, d; };
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -24,6 +24,6 @@ extern "C" X *FileRecordPool_BlockListInit(X *self, unsigned n) {
     self->b = 0;
     self->cap = n ? n : 8;
     self->d = 0;
-    self->buf = fn_80268b30((self->cap * 0x58 + 3) & ~3, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    self->buf = Memory_Alloc((self->cap * 0x58 + 3) & ~3, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     return self;
 }

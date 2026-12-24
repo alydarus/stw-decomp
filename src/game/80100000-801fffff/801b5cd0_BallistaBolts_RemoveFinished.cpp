@@ -199,7 +199,7 @@ extern char *sda13_m7538;
 
 extern char *sda13_m69c0;
 
-extern "C" void fn_80223a84(void *, O *, float, int);
+extern "C" void WorldEffects_StartScorpionExplosion(void *, O *, float, int);
 
 extern "C" {
 
@@ -213,7 +213,7 @@ u8 fn_80264810(R *);
 
 void FxHandle_stop(H *);
 
-void fn_8015a14c(int, O *, int);
+void SoundSystem_PlayAt(int, O *, int);
 
 void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 
@@ -347,9 +347,9 @@ extern "C" void BallistaBolts_RemoveFinished(M *m) {
 
             if (o->alt) {
 
-                fn_8015a14c(10, o, 0);
+                SoundSystem_PlayAt(10, o, 0);
 
-                fn_80223a84(sda13_m69c0 + 0x188, o, (u8)(o->state == 3), 1);
+                WorldEffects_StartScorpionExplosion(sda13_m69c0 + 0x188, o, (u8)(o->state == 3), 1);
 
                 v.x = 2.0f;
 

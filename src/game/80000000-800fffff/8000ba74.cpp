@@ -8,11 +8,11 @@
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned char u8;
-extern "C" void *fn_80268b30(u32, char *, char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, char *, char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" char D_803115d0[], D_802df550[];
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115d0, D_802df550 + 0x19c, 0x38, 4); }
-inline void operator delete(void *p) { fn_80268d78(p); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_803115d0, D_802df550 + 0x19c, 0x38, 4); }
+inline void operator delete(void *p) { Memory_Free(p); }
 struct PackFile;
 struct FileRecord {
     char p0[0x34];
@@ -32,7 +32,7 @@ template <class E> struct Vec {
         n = 0;
         arr = (E *)Alloc(w << 2);
         for (u32 i = 0; i < on; i++) arr[n++] = old[i];
-        fn_80268d78(old);
+        Memory_Free(old);
     }
     void push(const E &t) {
         if (n == cap) grow();

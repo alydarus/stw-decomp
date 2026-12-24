@@ -52,7 +52,7 @@ struct CombatManager {
     }
 };
 extern "C" {
-Module *fn_80125414(void *, CombatManager *, Character *);
+Module *TargetModule_ctor(void *, CombatManager *, Character *);
 Module *fn_80134670(void *, CombatManager *, Character *, Module *);
 void CombatManager_DeleteModules(CombatManager *);
 void Build__13CombatManagerFv(CombatManager *);
@@ -64,7 +64,7 @@ void CombatManager_Init(CombatManager *o, Character *e) {
     o->char_class = o->owner->char_type;
     if (o->navigator) delete o->navigator;
     p = e->arena()->alloc(0xd0);
-    if (p) p = fn_80125414(p, o, o->owner);
+    if (p) p = TargetModule_ctor(p, o, o->owner);
     o->navigator = (Module *)p;
     if (o->steering) delete o->steering;
     p = e->arena()->alloc(0xc0);

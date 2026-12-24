@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 typedef struct PowerBars { char p0[0x34]; int x34, x38; } PowerBars;
-void fn_800d8978(int *, int, int);
+void CharArray_Allocate(int *, int, int);
 
 PowerBars *__ct__9PowerBarsFv(PowerBars *part) {
     part->x34 = 0;
     part->x38 = 0;
-    fn_800d8978(&part->x34, 3, 0);
+    CharArray_Allocate(&part->x34, 3, 0);
     return part;
 }

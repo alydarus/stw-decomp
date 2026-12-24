@@ -94,7 +94,7 @@ extern char D_80359ce0[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int stricmp(const char *, const char *);
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void CopyBytes(void *, const void *, u32);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void Allocate__12PointerArrayFUii(V *, int, int);
@@ -138,7 +138,7 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
         char *p;
         u32 len;
         len = s1.x10 - s1.xc;
-        o->x0 = (char *)fn_80268b30(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->x0 = (char *)Memory_Alloc(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
         rdn(&s1, o->x0, len);
         Close__10PackedFileFv(&s1);
         first = 1;
@@ -179,7 +179,7 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
         u8 first;
         int pass;
         char *q, *p;
-        o->x10 = (char *)fn_80268b30(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->x10 = (char *)Memory_Alloc(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
         rdn(&s2, o->x10, len);
         Close__10PackedFileFv(&s2);
         first = 1;
@@ -235,7 +235,7 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
         int pass;
         u32 len;
         len = s3.x10 - s3.xc;
-        o->x8 = (char *)fn_80268b30(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->x8 = (char *)Memory_Alloc(1 + len, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x38, 4);
         rdn(&s3, o->x8, len);
         Close__10PackedFileFv(&s3);
         first = 1;

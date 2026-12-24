@@ -108,14 +108,14 @@ void Camera_update_view_matrix(Game *);
 f32 Time_GetFrameLength(Game *, int);
 void MovieAction_Update();
 void TextManager_Draw(void *);
-u8 fn_801fdfec();
+u8 InternalMovie_BlocksMemoryCard();
 void MemoryCard_Poll();
 void Action_RunAfterSpeech();
-void fn_80080908(Picture *, int);
-void fn_80080c20(Picture *);
-void fn_800ffa20(Game *);
-void fn_8015ea40();
-void fn_800ffa00(void *);
+void Renderer_DrawOpaquePass(Picture *, int);
+void Renderer_DrawBlendedPass(Picture *);
+void System_ClearDrawLists(Game *);
+void SoundSystem_Update();
+void System_DrawOverlays(void *);
 }
 struct Frontend {
     char p0[0xa4];
@@ -221,7 +221,7 @@ bool Frontend::Update() {
         TextManager_Draw(D_80361bf8);
         D_8038b774.End();
     }
-    if (!fn_801fdfec()) {
+    if (!InternalMovie_BlocksMemoryCard()) {
         MemoryCard_Poll();
         if (answer) {
             if (answerDelay) answerDelay--;
@@ -233,12 +233,12 @@ bool Frontend::Update() {
         }
     }
     Action_RunAfterSpeech();
-    fn_80080908(&D_80365d8c.picture, 0);
-    fn_80080c20(&D_80365d8c.picture);
-    fn_800ffa20(&D_80365d8c);
-    fn_8015ea40();
+    Renderer_DrawOpaquePass(&D_80365d8c.picture, 0);
+    Renderer_DrawBlendedPass(&D_80365d8c.picture);
+    System_ClearDrawLists(&D_80365d8c);
+    SoundSystem_Update();
     Profiler_MarkRgb(0xff, 0xff, 0xff);
-    fn_800ffa00(D_80365d8c.x2);
+    System_DrawOverlays(D_80365d8c.x2);
     Profiler_MarkRgb(0xff, 0, 0);
     Time_GetFrameLength(&D_80365d8c, 1);
     return leaving == 0;

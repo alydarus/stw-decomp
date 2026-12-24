@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 struct UNI_STRING {
     char *text;
     ~UNI_STRING();    /* 0x80007fb4 */
@@ -13,7 +13,7 @@ struct Widget {
     UNI_STRING name;
     int x84[0x1a];
     virtual ~Widget() {}
-    void operator delete(void *p) { fn_80268d78(p); }
+    void operator delete(void *p) { Memory_Free(p); }
 };
 struct EmitterWidget : Widget {
     int xf0[12];
@@ -32,16 +32,16 @@ struct EmitterWidget : Widget {
 };
 EmitterWidget::~EmitterWidget() {
     if (x120) {
-        fn_80268d78(x120);
-        fn_80268d78(x124);
-        fn_80268d78(x128);
-        fn_80268d78(x12c);
-        fn_80268d78(x130);
-        fn_80268d78(x134);
-        fn_80268d78(x138);
-        fn_80268d78(x13c);
-        fn_80268d78(x140);
-        fn_80268d78(x144);
+        Memory_Free(x120);
+        Memory_Free(x124);
+        Memory_Free(x128);
+        Memory_Free(x12c);
+        Memory_Free(x130);
+        Memory_Free(x134);
+        Memory_Free(x138);
+        Memory_Free(x13c);
+        Memory_Free(x140);
+        Memory_Free(x144);
         x120 = 0;
     }
 }

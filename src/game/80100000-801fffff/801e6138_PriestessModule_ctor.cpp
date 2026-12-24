@@ -5,15 +5,15 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-extern "C" { void fn_801e7668(); void PriestessModule_stop_handler(); void PriestessModule_act_handler(); void PriestessModule_frame_handler(); void PriestessModule_update_handler();
-void *fn_802049ac(void *, int);
+extern "C" { void PriestessModule_reset_handler(); void PriestessModule_stop_handler(); void PriestessModule_act_handler(); void PriestessModule_late_update_handler(); void PriestessModule_update_handler();
+void *SoundEvents_PickSound(void *, int);
 void fn_801806ac(H *, void *);
 void PriestessModule_init(void *);
 extern char D_803AF484[]; extern char D_803317D8[]; }
 typedef void (*FP)();
 /* Module base (vtable 8031cd00) and combat-module base (8031ccf0) as in match/combat_module.h, with their constructors */
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP update_cb; FP late_update_cb; FP run_cb; FP release_cb; FP reset_cb; int module_index;
-    A_8031cd00() { update_cb = PriestessModule_update_handler; late_update_cb = PriestessModule_frame_handler; run_cb = PriestessModule_act_handler; release_cb = PriestessModule_stop_handler; reset_cb = fn_801e7668; module_index = 16; } };
+    A_8031cd00() { update_cb = PriestessModule_update_handler; late_update_cb = PriestessModule_late_update_handler; run_cb = PriestessModule_act_handler; release_cb = PriestessModule_stop_handler; reset_cb = PriestessModule_reset_handler; module_index = 16; } };
 struct B_8031ccf0 : A_8031cd00 { int alt_id; int a24; CombatManager *manager; Character *host; TargetModule *navigator; SteeringHelper *steering; short priority; unsigned char c3a; Character *target; int a40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; manager = a; host = b; navigator = c; steering = d; c3a = 1; target = 0; a40 = 0; priority = 0; } virtual ~B_8031ccf0(); };
 struct PriestessModule : B_8031ccf0 { float home_pos[4]; float hit_pos[4]; float grab_timer, attack_timer, grab_chance; Charge charge; signed char hit_count; Bits8 flags; H sound; H charge_sound;
@@ -27,9 +27,9 @@ PriestessModule::PriestessModule(CombatManager *a, Character *b, TargetModule *c
     sound.p = 0; charge_sound.id = 0; charge_sound.obj = 0;
     charge_sound.f0 = 0;
     charge_sound.p = 0;
-    void *p = fn_802049ac(D_803AF484, 8);
+    void *p = SoundEvents_PickSound(D_803AF484, 8);
     if (p) fn_801806ac(&sound, p);
-    p = fn_802049ac(D_803AF484, 0);
+    p = SoundEvents_PickSound(D_803AF484, 0);
     if (p) fn_801806ac(&charge_sound, p);
     PriestessModule_init(this);
     priority = 100;

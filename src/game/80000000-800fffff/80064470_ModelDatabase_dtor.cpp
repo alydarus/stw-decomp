@@ -1,10 +1,10 @@
 /* 80064470 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__13ModelDatabaseFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete[](void *p) { fn_80268d78(p); }
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete[](void *p) { Memory_Free(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 /* Destructor of the model database at 80359ce0 (registered by the static initialiser 8006422c, whose classes these
    are): 800632a0 releases the models, then the members are destroyed. */

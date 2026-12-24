@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 struct Item { char p[0x24]; int id; };
 struct Effect { int type; int id; void *system; };
-extern "C" void fn_80245ac4(Item *, void *, void *);
+extern "C" void CharacterBreathEffect_Start(Item *, void *, void *);
 struct CharacterBreathPool {
     char p0[4];
     u8 capacity, count;
@@ -21,7 +21,7 @@ Effect CharacterBreathPool::Start(void *settings) {
     effect.id = 0;
     effect.system = 0;
     if (count < capacity) {
-        fn_80245ac4(active[count], settings, sprite);
+        CharacterBreathEffect_Start(active[count], settings, sprite);
         effect.id = active[count]->id;
         effect.system = this;
         effect.type = 0x1a;

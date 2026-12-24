@@ -17,8 +17,8 @@ struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual 
 struct Ent_GENERIC_CHAT_MANAGER { char p[0x24]; int state; char p28[0x40 - 0x28]; Sound **male_chat; Sound **female_chat; char p48[0x54 - 0x48]; u32 male_chat_count; u32 female_chat_count; };
 extern "C" u32 D_804575a0[];
 extern "C" char sda_m6630;
-extern "C" u8 fn_8015b128(int);
-extern "C" u8 fn_8015b440(int);
+extern "C" u8 SoundStreams_IsPlaying(int);
+extern "C" u8 SoundStreams_IsStarting(int);
 extern "C" u8 fn_80066434(Character *);
 extern "C" int Rng_int(char *, int);
 extern "C" void Debug_Printf(const char *, ...);
@@ -46,7 +46,7 @@ static const char *earlierText[10] = {
 };
 static inline u8 busy() {
     u8 r;
-    if (fn_8015b128(3) || fn_8015b440(3) || fn_8015b128(2) || fn_8015b440(2) || D_804575a0[0]) r = 1;
+    if (SoundStreams_IsPlaying(3) || SoundStreams_IsStarting(3) || SoundStreams_IsPlaying(2) || SoundStreams_IsStarting(2) || D_804575a0[0]) r = 1;
     else r = 0;
     return r;
 }

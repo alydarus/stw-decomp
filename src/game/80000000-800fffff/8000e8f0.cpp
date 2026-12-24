@@ -6,8 +6,8 @@
 
 typedef unsigned int u32;
 typedef unsigned short u16;
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" char D_803115d0[];
 /* header table, in this file's data at 0x80311588; its strings open the pool at 0x802df550 */
 static const char *pixelFormatName[18] = {
@@ -24,11 +24,11 @@ static void ReportDisc(int what, int code) {
     printf("Unknown DVD code %d\n", code);
 }
 static inline u32 al4w(u32 s) { u32 w = (s + 3) >> 2; return w * 4; }
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct M12 { int w[12]; };
 struct V3 { int x, y, z; V3() : x(0), y(0), z(0) {} };
-struct Entry { M12 m; int x30, x34, x38, x3c; void *x40; int x44, x48; V3 v; Entry() : x40(0) { x34 = 0; } ~Entry() { if (x40) fn_80268d78(x40); } };
+struct Entry { M12 m; int x30, x34, x38, x3c; void *x40; int x44, x48; V3 v; Entry() : x40(0) { x34 = 0; } ~Entry() { if (x40) Memory_Free(x40); } };
 struct T;
 template <class E> struct Pool {
     E *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
@@ -55,7 +55,7 @@ template <class E> struct Vec {
         n = 0;
         arr = (E *)Alloc((cap * sizeof(E) + 3) & ~3);
         for (u32 i = 0; i < on; i++) arr[n++] = old[i];
-        fn_80268d78(old);
+        Memory_Free(old);
     }
     void push(const E &t) {
         if (n == cap) grow();

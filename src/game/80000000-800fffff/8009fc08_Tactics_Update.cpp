@@ -75,7 +75,7 @@ extern "C" {
 extern float D_80360434[3];
 extern float sda_m7ea4;
 extern void Tactics_PostNote40000(O *, int, int);
-extern void fn_800a05a8(O *);
+extern void Tactics_NotifyLongBlock(O *);
 extern u8 Path_ClipMove(void *, float *, V4 *, float *);
 extern void OpenPlace__7TacticsFUcf(O *, u8, float);
 extern void Tactics_RefreshAllGroups(O *);
@@ -125,7 +125,7 @@ void Tactics_Update(O *o)
     o->x1c = o->x1c + dt;
     if (o->x1c > 3.0f) {
       o->x1c = 2.0f;
-      fn_800a05a8(o);
+      Tactics_NotifyLongBlock(o);
     }
   } else {
     o->x1c = 0.0f;

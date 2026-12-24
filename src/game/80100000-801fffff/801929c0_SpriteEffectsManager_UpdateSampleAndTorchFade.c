@@ -11,8 +11,8 @@ typedef struct {
     void *torch;
 } EffectTable;
 void SampledEffectPool_UpdateFade(void *sample);
-void fn_800dd6a4(void *torch);
+void TorchEffects_UpdateFade(void *torch);
 void SpriteEffectsManager_UpdateSampleAndTorchFade(EffectTable *table) {
     if (table->sample != 0) SampledEffectPool_UpdateFade(table->sample);
-    if (table->torch != 0) fn_800dd6a4(table->torch);
+    if (table->torch != 0) TorchEffects_UpdateFade(table->torch);
 }

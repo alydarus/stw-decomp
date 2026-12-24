@@ -23,9 +23,9 @@ extern char sda_m662c;
 extern M44 D_80350938;
 extern char D_8038d9e0[];
 extern u16 battle_damage_table_damage(int, int);
-extern void fn_8015e46c(Character *, int, int);
+extern void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern float Random_float(void *);
-extern void fn_800e0028(void *, V3 *, float);
+extern void LightList_StartPowerHitFlash(void *, V3 *, float);
 extern void Character_TakeMeleeHit(Character *, Character *, int);
 extern void Character_ApplyDamage(Character *, int, Character *, int);
 extern void Character_RumbleLong(Character *);
@@ -87,7 +87,7 @@ void Character_TakePowerAttackHit(Character *a, Character *b)
     else
       v <<= 2;
     if (v >= hp)
-      fn_8015e46c(a, 0x10, -1);
+      SoundSystem_PlayCharacterSound(a, 0x10, -1);
     if (a->flags233.b5)
     {
       M44 *m;
@@ -99,7 +99,7 @@ void Character_TakePowerAttackHit(Character *a, Character *b)
         float x, y, z;
         z = m->m[2][3]; y = m->m[1][3]; x = m->m[0][3];
         p.x = x; p.y = y; p.z = z;
-        fn_800e0028(D_8038d9e0, &p, r);
+        LightList_StartPowerHitFlash(D_8038d9e0, &p, r);
       }
     }
     Character_TakeMeleeHit(a, b, 0);

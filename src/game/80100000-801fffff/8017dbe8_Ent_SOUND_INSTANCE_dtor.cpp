@@ -24,8 +24,8 @@ struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be swit
     u8 active;
     virtual ~UpdateListEntity() {}    /* 0x8009a544 */
 };
-extern "C" void fn_80268d78(void *);    /* frees memory */
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);    /* frees memory */
+inline void operator delete(void *p) { Memory_Free(p); }
 struct Model {
     virtual ~Model();    /* the other virtual functions are left out */
 };

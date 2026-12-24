@@ -35,10 +35,10 @@ static const char *const pre_[] = {
 };
 extern "C" char D_8032e728[];
 extern "C" char D_80361984[];
-extern "C" void *fn_80268b30(size_t, char *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
-inline void *operator new(size_t s) { return fn_80268b30(s, D_8032e728, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void *Memory_Alloc(size_t, char *, const char *, int, int);
+extern "C" void Memory_Free(void *);
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_8032e728, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void operator delete(void *p) { Memory_Free(p); }
 extern "C" char *strcat(char *, const char *);
 static inline void scpy(char *d, const char *s) { while ((*d++ = *s++) != 0) ; }
 
@@ -105,32 +105,32 @@ extern "C" {
 void SampledEffectPool_Init(E00 *o, u16 key, SampledEffectData *lib, struct D44 *d);
 void SpriteEffectsManager_ResetDebugTexts(struct EffectTable *o);
 void DustEffects_Init(E01 *o, u16 key, const Cfg *cfg);
-void fn_802887c8(E02 *o, u16 key, const Cfg *cfg);
-void fn_8021ff90(E03 *o, u16 key, const Cfg *cfg);
-void fn_802086cc(E04 *o, u16 key, const Cfg *cfg);
+void PowerdustPool_Init(E02 *o, u16 key, const Cfg *cfg);
+void MagicDustPool_Init(E03 *o, u16 key, const Cfg *cfg);
+void DeathfogPool_Init(E04 *o, u16 key, const Cfg *cfg);
 void PickupPool_Init(E05 *o, u16 key, const Cfg *cfg);
 void TorchEffects_Init(E06 *o, u16 key, const Cfg *cfg);
 void ImpactPool_Init(E07 *o, u16 key, const Cfg *cfg);
 void SparkEffects_init(E08 *o, u16 key, const Cfg *cfg);
-void fn_8020e748(E09 *o, u16 key, const Cfg *cfg);
-void fn_80249718(E10 *o, u16 key, const Cfg *cfg);
-void fn_8027c6e0(E11 *o, u16 key, const Cfg *cfg);
+void FlashPool_Init(E09 *o, u16 key, const Cfg *cfg);
+void GassedPool_Init(E10 *o, u16 key, const Cfg *cfg);
+void VaporisedPool_Init(E11 *o, u16 key, const Cfg *cfg);
 void init__11FireEffectsFUsPC4List(E12 *o, u16 key, const Cfg *cfg);
 void FireballPool_Init(E14 *o, u32 key, const Cfg *cfg);
 void PriestessBallPool_Init(E16 *o, int key, const Cfg *cfg);
-void fn_80293170(E17 *o, u16 key, const Cfg *cfg);
+void PriestessSteamPool_Init(E17 *o, u16 key, const Cfg *cfg);
 void FlamethrowerEffect_init(E19 *o, int key, const Cfg *cfg);
 void LadonEffects_Init(E20 *o, int key, const Cfg *cfg);
 void BloodgushEffect_init(E22 *o, int key, const Cfg *cfg);
-void fn_80243b78(E24 *o, u16 key, const Cfg *cfg);
-void fn_80225420(E25 *o, u16 key, const Cfg *cfg);
-void fn_80245448(E26 *o, int key, const Cfg *cfg);
-void fn_80242578(E27 *o, int key, const Cfg *cfg);
-void fn_8024c3e8(E28 *o, u16 key, const Cfg *cfg);
-void fn_80260b20(AresFirePool *o, u16 key, const Cfg *cfg);
-void fn_80276e3c(E30 *o, u16 key, const Cfg *cfg);
-void fn_8027a6f8(E31 *o, int key, const Cfg *cfg);
-void fn_8027d904(E32 *o, u16 key, const Cfg *cfg);
+void DirtPlumePool_Init(E24 *o, u16 key, const Cfg *cfg);
+void ShrinePool_Init(E25 *o, u16 key, const Cfg *cfg);
+void CharacterBreathPool_Init(E26 *o, int key, const Cfg *cfg);
+void MinataurSnortPool_Init(E27 *o, int key, const Cfg *cfg);
+void BangPool_Init(E28 *o, u16 key, const Cfg *cfg);
+void AresFirePool_Init(AresFirePool *o, u16 key, const Cfg *cfg);
+void CharacterFirePool_Init(E30 *o, u16 key, const Cfg *cfg);
+void HydrafirePool_Init(E31 *o, int key, const Cfg *cfg);
+void LadonDecayPool_Init(E32 *o, u16 key, const Cfg *cfg);
 }
 
 struct D44 { char p0[0x14]; Cfg cfg; };
@@ -200,15 +200,15 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
             break;
         case 2:
             o->powerdust = new E02;
-            fn_802887c8(o->powerdust, key, cfg);
+            PowerdustPool_Init(o->powerdust, key, cfg);
             break;
         case 3:
             o->magicDust = new E03;
-            fn_8021ff90(o->magicDust, key, cfg);
+            MagicDustPool_Init(o->magicDust, key, cfg);
             break;
         case 4:
             o->deathfog = new E04;
-            fn_802086cc(o->deathfog, key, cfg);
+            DeathfogPool_Init(o->deathfog, key, cfg);
             break;
         case 5:
             o->pickup = new E05;
@@ -228,19 +228,19 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
             break;
         case 9:
             o->flash = new E09;
-            fn_8020e748(o->flash, key, cfg);
+            FlashPool_Init(o->flash, key, cfg);
             break;
         case 30:
             o->characterFire = new E30;
-            fn_80276e3c(o->characterFire, key, cfg);
+            CharacterFirePool_Init(o->characterFire, key, cfg);
             break;
         case 10:
             o->gassed = new E10;
-            fn_80249718(o->gassed, key, cfg);
+            GassedPool_Init(o->gassed, key, cfg);
             break;
         case 11:
             o->vaporised = new E11;
-            fn_8027c6e0(o->vaporised, key, cfg);
+            VaporisedPool_Init(o->vaporised, key, cfg);
             break;
         case 12:
             o->fire = new E12;
@@ -248,7 +248,7 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
             break;
         case 29:
             o->aresFire = new AresFirePool;
-            fn_80260b20(o->aresFire, key, cfg);
+            AresFirePool_Init(o->aresFire, key, cfg);
             break;
         case 14:
             o->fireball = new E14;
@@ -260,7 +260,7 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
             break;
         case 17:
             o->priestessSteam = new E17;
-            fn_80293170(o->priestessSteam, key, cfg);
+            PriestessSteamPool_Init(o->priestessSteam, key, cfg);
             break;
         case 19:
             o->flamethrower = new E19;
@@ -276,31 +276,31 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
             break;
         case 24:
             o->dirtPlume = new E24;
-            fn_80243b78(o->dirtPlume, key, cfg);
+            DirtPlumePool_Init(o->dirtPlume, key, cfg);
             break;
         case 25:
             o->shrine = new E25;
-            fn_80225420(o->shrine, key, cfg);
+            ShrinePool_Init(o->shrine, key, cfg);
             break;
         case 26:
             o->characterBreath = new E26;
-            fn_80245448(o->characterBreath, key, cfg);
+            CharacterBreathPool_Init(o->characterBreath, key, cfg);
             break;
         case 27:
             o->minataurSnort = new E27;
-            fn_80242578(o->minataurSnort, key, cfg);
+            MinataurSnortPool_Init(o->minataurSnort, key, cfg);
             break;
         case 28:
             o->bang = new E28;
-            fn_8024c3e8(o->bang, key, cfg);
+            BangPool_Init(o->bang, key, cfg);
             break;
         case 31:
             o->hydrafire = new E31;
-            fn_8027a6f8(o->hydrafire, key, cfg);
+            HydrafirePool_Init(o->hydrafire, key, cfg);
             break;
         case 32:
             o->ladonDecay = new E32;
-            fn_8027d904(o->ladonDecay, key, cfg);
+            LadonDecayPool_Init(o->ladonDecay, key, cfg);
             break;
         }
     }

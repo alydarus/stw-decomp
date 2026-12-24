@@ -14,10 +14,10 @@ extern "C" {
 extern int sda_m6fe8;
 extern int sda_m6fec;
 extern Action *sda_m6ff0;    /* waits for the sound */
-u8 fn_8015b128(int);
+u8 SoundStreams_IsPlaying(int);
 }
 extern "C" void Action_RunAfterSpeech() {
-    if (sda_m6ff0 && !fn_8015b128(1)) {
+    if (sda_m6ff0 && !SoundStreams_IsPlaying(1)) {
         Action *action = sda_m6ff0;
         sda_m6ff0 = 0;
         action->Run(sda_m6fec, sda_m6fe8);

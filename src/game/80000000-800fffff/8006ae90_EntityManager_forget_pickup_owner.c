@@ -6,8 +6,8 @@ typedef struct EntityManager {
     char p0[0x3ee4];
     struct PickupManager *pickups;
 } EntityManager;
-extern void fn_8017ae44(struct PickupManager *pickups, void *owner);
+extern void PickupManager_ForgetOwner(struct PickupManager *pickups, void *owner);
 
 void EntityManager_forget_pickup_owner(EntityManager *m, void *owner) {
-    fn_8017ae44(m->pickups, owner);
+    PickupManager_ForgetOwner(m->pickups, owner);
 }

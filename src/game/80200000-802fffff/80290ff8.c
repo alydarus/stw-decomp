@@ -4,11 +4,11 @@ typedef struct { char gpr; char fpr; char reserved[2]; char* input_arg_area; cha
 typedef __va_list va_list;
 #define va_start(ap, fmt) ((void)fmt, __builtin_va_info(&ap))
 int vsprintf(char *buf, const char *fmt, va_list ap);
-void fn_80290f08(short *x, short *y, char *s);
+void DebugFont_DrawString(short *x, short *y, char *s);
 void fn_80290ff8(short x, short y, const char *fmt, ...) {
     char buf[0x100];
     va_list ap;
     va_start(ap, fmt);
     vsprintf(buf, fmt, ap);
-    fn_80290f08(&x, &y, buf);
+    DebugFont_DrawString(&x, &y, buf);
 }

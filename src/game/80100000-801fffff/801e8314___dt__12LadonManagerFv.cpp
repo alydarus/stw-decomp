@@ -4,8 +4,8 @@
    801e81f4 installs 80331c60, with 801e8314 at +0x7c. */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 typedef unsigned char u8;
 typedef unsigned short u16;

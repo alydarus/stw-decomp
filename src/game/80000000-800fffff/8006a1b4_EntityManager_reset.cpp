@@ -132,7 +132,7 @@ struct EntityManager {
 extern char D_803d837c[];
 extern "C" {
 void EntityManager_log(EntityManager *, const char *);    /* empty in this build */
-void fn_8020599c(void *);
+void SceneLightingState_Reset(void *);
 }
 extern "C" void EntityManager_reset(EntityManager *m) {
     EntityManager_log(m, "Resetting entity system\n");
@@ -142,5 +142,5 @@ extern "C" void EntityManager_reset(EntityManager *m) {
     m->in_tick = 0;
     m->clock = 0.0f;
     m->frames = 0;
-    fn_8020599c(D_803d837c);
+    SceneLightingState_Reset(D_803d837c);
 }

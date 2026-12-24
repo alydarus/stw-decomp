@@ -1,8 +1,8 @@
 /* MeleeModule_state_flank_b @ 80142d60  EXACT GC/2.7 -O4,s (passthru [(1, 0), (1, 0)]) - worker B */
 #include "match/ctx.h"
 #include "match/melee_module.h"
-void fn_80142738(MeleeModule *, int);
-void fn_80143e74(MeleeModule *, void *);
+void MeleeModule_set_state(MeleeModule *, int);
+void MeleeModule_roll_attack(MeleeModule *, void *);
 
 s32 fn_80142d60(MeleeModule *m) {
     u8 go;
@@ -20,11 +20,11 @@ s32 fn_80142d60(MeleeModule *m) {
         go = 0;
     }
     if (go != 0) {
-        fn_80142738(m, 8);
+        MeleeModule_set_state(m, 8);
         return 1;
     }
     if (m->replan_timer <= 0.0f) {
-        fn_80143e74(m, 0);
+        MeleeModule_roll_attack(m, 0);
     }
     return 0;
 }

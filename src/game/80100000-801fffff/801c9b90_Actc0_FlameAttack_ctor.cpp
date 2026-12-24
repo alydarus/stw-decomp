@@ -5,7 +5,7 @@
 #include "match/G3/act.h"
 struct M { int a, b; Bits8 f; int c; M() : a(0), b(0) { f.b0 = 0; c = 0; } };
 extern char *sda13_m69c0;
-extern "C" int fn_8021d4f4(void *, void *, int, int, Character *, V3 *);
+extern "C" int WorldSparks_Start(void *, void *, int, int, Character *, V3 *);
 struct Actc0_FlameAttack : Activity {
     Character *x10; int x14; int x18, x1c, x20; float x24; char p28[4]; int x2c; M m;
     virtual void d0();
@@ -27,5 +27,5 @@ Actc0_FlameAttack::Actc0_FlameAttack(Character *o, Character *r) : Activity(o, 0
     v.x = 0.0f;
     v.y = 0.0f;
     v.z = 0.0f;
-    x20 = fn_8021d4f4(sda13_m69c0 + 0x1f8, &o->pos, 0x13, -1, o, &v);
+    x20 = WorldSparks_Start(sda13_m69c0 + 0x1f8, &o->pos, 0x13, -1, o, &v);
 }

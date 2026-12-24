@@ -45,26 +45,26 @@ struct EntityPositionInterface {
     virtual void slot_020();                           /* +020 8002e564: empty; Xbox ret */
     virtual void slot_024(int);                        /* +024 8002e568: Xbox ret 4; the group override 801750e4 (int arg1) forwards the word to this slot of its members */
     virtual void slot_028(int);                        /* +028 8002e56c: Xbox ret 4; the group override 80175164 (int arg1) forwards the word to this slot of its members */
-    virtual void slot_02c(int);                        /* +02c 8002e570: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_030(int);                        /* +030 8002e5a0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_034(int);                        /* +034 8002e5d0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_038(int);                        /* +038 8002e600: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_03c(int);                        /* +03c 8002e630: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_040(int);                        /* +040 8002e660: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_044(int);                        /* +044 8002e690: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_048(int);                        /* +048 8002e6c0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_04c(int);                        /* +04c 8002e6f0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_050(int);                        /* +050 8002e720: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_054(int);                        /* +054 8002e750: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_058(int);                        /* +058 8002e780: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_05c(int);                        /* +05c 8002e7b0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_060(int);                        /* +060 8002e7e0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_064(int);                        /* +064 8002e810: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_068(int);                        /* +068 8002e840: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_06c(int);                        /* +06c 8002e870: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_070(int);                        /* +070 8002e8a0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_074(int);                        /* +074 8002e8d0: Xbox ret 4; base passes the word on to FUN_80066a28 */
-    virtual void slot_078(int);                        /* +078 8002e900: Xbox ret 4; base passes the word on to FUN_80066a28 */
+    virtual void slot_02c(int);                        /* +02c 8002e570: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_030(int);                        /* +030 8002e5a0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_034(int);                        /* +034 8002e5d0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_038(int);                        /* +038 8002e600: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_03c(int);                        /* +03c 8002e630: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_040(int);                        /* +040 8002e660: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_044(int);                        /* +044 8002e690: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_048(int);                        /* +048 8002e6c0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_04c(int);                        /* +04c 8002e6f0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_050(int);                        /* +050 8002e720: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_054(int);                        /* +054 8002e750: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_058(int);                        /* +058 8002e780: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_05c(int);                        /* +05c 8002e7b0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_060(int);                        /* +060 8002e7e0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_064(int);                        /* +064 8002e810: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_068(int);                        /* +068 8002e840: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_06c(int);                        /* +06c 8002e870: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_070(int);                        /* +070 8002e8a0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_074(int);                        /* +074 8002e8d0: Xbox ret 4; base passes the word on to Entity_LogEvent */
+    virtual void slot_078(int);                        /* +078 8002e900: Xbox ret 4; base passes the word on to Entity_LogEvent */
     virtual ~EntityPositionInterface();                     /* +07c 8003ae8c: destructor (deleting flag in r4) */
     virtual EntityPositionInterface *slot_080(int);            /* +080 8002e45c: returns this; Xbox mov eax,ecx / ret 4 */
     virtual EntityPositionInterface *slot_084();               /* +084 8002e458: returns this; Xbox mov eax,ecx / ret */

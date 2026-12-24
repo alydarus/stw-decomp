@@ -58,16 +58,16 @@ char *strcpy(char *, const char *);
 int String_to_int(const char *);
 u8 NextValue__9IniReaderFv(Parser *);
 u8 NextSection__9IniReaderFv(Parser *);
-Level *fn_80268b30(int, char *, const char *, int, int);
+Level *Memory_Alloc(int, char *, const char *, int, int);
 Level *Level_ctor(Level *);
 Level *Frontend_ctor(Level *);
 void Sections_Add(LevelList *, Level *);
 void *Sections_Find(LevelList *, char *);
 void Sections_Queue(LevelList *, void *);
 void fn_800aac44(Parser *);
-void fn_801f6c10(void);
-void fn_801580e0(void);
-float fn_80159650(int);
+void BattleTables_Init(void);
+void SoundSystem_Init(void);
+float SoundMixer_GetVolume(int);
 void MemoryCard_Init(const char *);
 void AnimStream_init(void);
 void fn_8018c234(void);
@@ -117,7 +117,7 @@ void LoadSections(void) {
                     if (strcmp(GetKey__9IniReaderFv(&p), "TYPE") == 0) {
                         current = 0;
                         if (strcmp(GetValue__9IniReaderFv(&p), "STD_LEVEL") == 0) {
-                            level = fn_80268b30(0x244, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                            level = Memory_Alloc(0x244, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (level) level = Level_ctor(level);
                             current = level;
                             SetName(level, key__9IniReaderFv(&p));
@@ -126,7 +126,7 @@ void LoadSections(void) {
                             const char *type = GetValue__9IniReaderFv(&p);
                             const char *end = "FNT_END";
                             if (strcmp(type, end) == 0) {
-                                level = fn_80268b30(0xd8, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                                level = Memory_Alloc(0xd8, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                                 if (level) level = Frontend_ctor(level);
                                 SetName(level, key__9IniReaderFv(&p));
                                 Sections_Add(&levels_80361984, level);
@@ -150,12 +150,12 @@ void LoadSections(void) {
         }
         fn_800aac44(&p);
     }
-    fn_801f6c10();
-    fn_801580e0();
-    options_803a7ed0.r = (u8)Round(15.0f * fn_80159650(3)) * 0x11;
-    options_803a7ed0.g = (u8)Round(15.0f * fn_80159650(1)) * 0x11;
-    options_803a7ed0.b = (u8)Round(15.0f * fn_80159650(2)) * 0x11;
-    options_803a7ed0.a = (u8)Round(15.0f * fn_80159650(4)) * 0x11;
+    BattleTables_Init();
+    SoundSystem_Init();
+    options_803a7ed0.r = (u8)Round(15.0f * SoundMixer_GetVolume(3)) * 0x11;
+    options_803a7ed0.g = (u8)Round(15.0f * SoundMixer_GetVolume(1)) * 0x11;
+    options_803a7ed0.b = (u8)Round(15.0f * SoundMixer_GetVolume(2)) * 0x11;
+    options_803a7ed0.a = (u8)Round(15.0f * SoundMixer_GetVolume(4)) * 0x11;
     MemoryCard_Init("DATA\\GENERIC_GRAPHICS\\MemCard\\");
     AnimStream_init();
     fn_8018c234();

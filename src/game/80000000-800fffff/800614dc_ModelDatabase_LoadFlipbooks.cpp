@@ -43,8 +43,8 @@ char *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 void CopyBytes(void *, void *, u32);
-char *fn_80268b30(u32, char *, char *, int, int);
-void fn_80268d78(void *);
+char *Memory_Alloc(u32, char *, char *, int, int);
+void Memory_Free(void *);
 void FlipbookArray_Alloc(Set *, u32, char *);
 void ByteSwapMatrix(Mesh *);
 void Flipbook_Init(Obj *, Mesh *, char *);
@@ -112,7 +112,7 @@ extern "C" void ModelDatabase_LoadFlipbooks(Set *t) {
     size = ((size & 0xff) << 24) | ((size & 0xff00) << 8) | ((size & 0xff0000) >> 8) | ((size & 0xff000000) >> 24);
     st.pos = st.base;
     if (st.pos < st.lo || st.end <= st.pos) vrefill(&st);
-    mem = fn_80268b30(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0x61, 0x20);    /* "model_database.cpp" */
+    mem = Memory_Alloc(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0x61, 0x20);    /* "model_database.cpp" */
     p = (u32 *)align(mem);
     rd(&st, p, size);
     st.Close();
@@ -144,5 +144,5 @@ extern "C" void ModelDatabase_LoadFlipbooks(Set *t) {
     for (u32 k = 0; k < n; k++, e++) {
         if (e->big) t->big[j++] = &t->objs[k];
     }
-    fn_80268d78(mem);
+    Memory_Free(mem);
 }

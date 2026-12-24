@@ -7,8 +7,8 @@ typedef struct {
     char p0[0x1f84];
     void *priestessSteam;
 } EffectTable;
-void fn_80293778(void *, const void *a, const void *b);
+void PriestessSteamPool_Start(void *, const void *a, const void *b);
 void SpriteEffectsManager_StartPriestessSteam(EffectTable *table, const void *a, const void *b) {
     void *pool = table->priestessSteam;
-    if (pool != 0) fn_80293778(pool, a, b);
+    if (pool != 0) PriestessSteamPool_Start(pool, a, b);
 }

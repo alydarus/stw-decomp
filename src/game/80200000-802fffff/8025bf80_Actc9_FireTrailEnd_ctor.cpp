@@ -20,8 +20,8 @@ struct Level {
 extern Band *sda13_m62a8;
 extern Level *sda13_m69c0;
 extern char D_80448bc0[];
-extern "C" int fn_802638ac(void *, int, float, Character *);
-extern "C" void fn_802556a0(void *, int);
+extern "C" int AresFires_Start(void *, int, float, Character *);
+extern "C" void Hints_SetBossSituation(void *, int);
 struct Actc9_FireTrailEnd : Activity {
     virtual void d0();
     Actc9_FireTrailEnd(Character *o);
@@ -36,10 +36,10 @@ Actc9_FireTrailEnd::Actc9_FireTrailEnd(Character *o) : Activity(o, 0xc9) {
     {
         Band *g = sda13_m62a8;
         if (g->effect2.id == -1) {
-            g->effect2.id = fn_802638ac(sda13_m69c0->effects, 2, -1.0f, g->leader);
+            g->effect2.id = AresFires_Start(sda13_m69c0->effects, 2, -1.0f, g->leader);
             g->effect2.countdown = 0;
         }
         g->effect2.on = 1;
-        fn_802556a0(D_80448bc0, 1);
+        Hints_SetBossSituation(D_80448bc0, 1);
     }
 }

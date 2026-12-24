@@ -25,9 +25,9 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 extern "C" {
 extern const char D_80317500[];    /* name of this file */
-void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 }
-inline void *operator new(size_t size) { return fn_80268b30(size, D_80317500, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t size) { return Memory_Alloc(size, D_80317500, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* writes how long each step of loading took */
 struct LoadLog {
     char p0[0x10];    /* size not known */
@@ -137,59 +137,59 @@ extern InGameMenu *sda_m7500;
 extern void *sda_m602c;
 extern int sda_m6ff8;
 void LoadingBar_Init();
-void fn_8023e9d4(void *);
-int fn_8023ebc4(void *);
-void fn_80206090(Random *, int seed);
+void ReplayController_StartRequested(void *);
+int ReplayController_GetRandomSeed(void *);
+void Rng_seed(Random *, int seed);
 void LevelPak_LoadForPath(void *);
 void SpriteManager_Init(void *);
-void fn_80124ff0(void *);
-void fn_8016d204(void *);
+void Level_LoadModels(void *);
+void BattleConsts_Load(void *);
 void Environment_load_collision(Environment *);
 void Font_CreateSpriteLists(Font *);
-void fn_801aecb4();
-void fn_801586a0();
+void FileStream_Reset();
+void SoundSystem_Free();
 void fn_8015aba0();
 void Sound_LoadLevel();
 void AnimStream_reset();
 void WeaponTrails_Init(void *);
-void fn_80161de8(void *);
+void KindCharacterList_Clear(void *);
 void RigidBodies_Load(void *);
 void Environment_load_waypoint_indices(Environment *);
 void Waypoints_Load();
 void fn_80006ed4(int);
 void ActiveCharacters_StartLevel(void *);
 void Waypoints_LoadLinks();
-void fn_802550a4(void *);
+void Hints_Load(void *);
 void Burns_Reset(void *);
 void Projectiles_Reset(void *);
 void EffectSet_reset(void *);
-void fn_8015abc0();
-void fn_8015ac98();
-void fn_80146854(void *);
+void SoundSystem_FreeScriptLists();
+void SoundSystem_StopAll();
+void CameraState_Init(void *);
 void SceneLighting_Init(void *);
 void EntityManager_start(void *);
 void EntityManager_send_queued_triggers(void *, void *);
 void DebugMenu_Init(void *);
-void fn_8024ebfc();
-void fn_80268f30();
-void fn_8018c32c();
+void Bling_AllocTextures();
+void Memory_PrintReport();
+void LevelPak_OnLevelLoaded();
 void LevelPak_Close();
-void fn_801aefdc();
+void FileStream_OnLevelLoaded();
 void Level_FinishLoad(Level *);
 }
 void Level::Load() {
     LoadingBar_Init();
-    fn_8023e9d4(D_80447ecc);
-    fn_80206090(&sda_m6630, fn_8023ebc4(D_80447ecc));
+    ReplayController_StartRequested(D_80447ecc);
+    Rng_seed(&sda_m6630, ReplayController_GetRandomSeed(D_80447ecc));
     D_803d843c.Mark("Start of level loading");
     D_803d843c.Mark("Hard reload checkpoint");
     LevelPak_LoadForPath(x24);
     SpriteManager_Init(D_8038b774);
     D_803d843c.Mark("After sprite manager init");
     if (!reloaded) {
-        fn_80124ff0(D_803a8210);
+        Level_LoadModels(D_803a8210);
         D_803d843c.Mark("After loading level display data");
-        fn_8016d204(D_803c2e54);
+        BattleConsts_Load(D_803c2e54);
         D_803d843c.Mark("After battle data init");
         sda_m7538 = new Environment;
         D_803d843c.Mark("After loading environment");
@@ -205,15 +205,15 @@ void Level::Load() {
     }
     PageSet &pages = D_80365d8c.pages;
     sda_m7504->SetPages(pages.Find("ui_page1"), pages.Find("ui_page2"), pages.Find("ui_page3"));
-    fn_801aecb4();
-    fn_801586a0();
+    FileStream_Reset();
+    SoundSystem_Free();
     fn_8015aba0();
     Sound_LoadLevel();
     D_803d843c.Mark("After loading level SFX");
     AnimStream_reset();
     D_803a314c.Reset();
     WeaponTrails_Init(D_803c6124);
-    fn_80161de8(D_803c1b50);
+    KindCharacterList_Clear(D_803c1b50);
     D_803d843c.Mark("After setting up weapon trails");
     RigidBodies_Load(D_8038d280);
     D_803d843c.Mark("After initialising big anims");
@@ -229,14 +229,14 @@ void Level::Load() {
     D_803d843c.Mark("After active characters initialised");
     Waypoints_LoadLinks();
     D_803d843c.Mark("After initialising entity-related waypoints");
-    fn_802550a4(D_80448bc0);
+    Hints_Load(D_80448bc0);
     D_803d843c.Mark("After loading tutorial manager");
     Burns_Reset(D_803c8678);
     Projectiles_Reset(D_803c76ec);
     EffectSet_reset(D_803d5988);
-    fn_8015abc0();
-    fn_8015ac98();
-    fn_80146854(D_803a871c);
+    SoundSystem_FreeScriptLists();
+    SoundSystem_StopAll();
+    CameraState_Init(D_803a871c);
     SceneLighting_Init(D_8038d9e0);
     EntityManager_start(D_8035b330);
     sda_m7504->Start();
@@ -246,12 +246,12 @@ void Level::Load() {
     if (sda_m602c) EntityManager_send_queued_triggers(D_8035b330, sda_m602c);
     D_80365d8c.counter->loads++;
     DebugMenu_Init(D_803a64dc);
-    fn_8024ebfc();
-    fn_80268f30();
+    Bling_AllocTextures();
+    Memory_PrintReport();
     D_803d843c.Mark("After entire level loaded");
     D_803d843c.Finish();
-    fn_8018c32c();
+    LevelPak_OnLevelLoaded();
     LevelPak_Close();
-    fn_801aefdc();
+    FileStream_OnLevelLoaded();
     Level_FinishLoad(this);
 }

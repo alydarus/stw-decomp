@@ -18,12 +18,12 @@ struct FakeInt {
     virtual void Set(u8 v);    /* 0x800f501c */
 };
 extern "C" f32 sda_m6cec;
-extern "C" void fn_80159668(int channel, f32 volume);
+extern "C" void SoundMixer_SetVolume(int channel, f32 volume);
 struct IntSpeechVolume : FakeInt {
     virtual void Set(u8 v);
 };
 void IntSpeechVolume::Set(u8 v) {
     FakeInt::Set(v);
     sda_m6cec = v / 255.0f;
-    fn_80159668(2, sda_m6cec);
+    SoundMixer_SetVolume(2, sda_m6cec);
 }

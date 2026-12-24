@@ -66,7 +66,7 @@ f32 Rng_float(void *);
 double cos(double);
 double sin(double);
 extern char *sda_m69c0;
-int fn_8020f3f0(void *, void *, Out *);
+int CharactersFireballing_Launch(void *, void *, Out *);
 }
 static inline f32 sinf(f32 a) { return cos(a); }
 static inline f32 cosf(f32 a) { return sin(a); }
@@ -91,6 +91,6 @@ extern "C" void HomingFireballs_Launch(char *self, V4 *p, Q *q, Character *r)
     /* ORIGINAL READS UNSET VALUE: w is never set, o->x10.w stored from saved f27 (fix for PC port) */
     o->vel.w = w;
     if (o) {
-        o->effect = fn_8020f3f0(sda_m69c0 + 0xf4, q->vb0(), o);
+        o->effect = CharactersFireballing_Launch(sda_m69c0 + 0xf4, q->vb0(), o);
     }
 }

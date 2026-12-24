@@ -2,7 +2,7 @@
    Shape from the Xbox partner 0x75db0: two flags cleared at the start (the returned u8 r and has), then either
    the type-2 branch (Character_SetHeldMissile with 0x100 or 8, then Character_GetAimTarget and the virtual at +0x98, d = position - pos)
    or, when x5c0 is set, d = x5c0->pos - pos (operator- 0x1ad760 on the Xbox); the switch on xc4 (0, 0xe, 0xf, 0x37)
-   with the two x198 thresholds and fn_8015a31c; fn_802d1ea0(d.x, d.z) into Act1c_ReadyMove_TurnTo when has; the closing type-2 block.
+   with the two x198 thresholds and SoundSystem_PlayFootstep; fn_802d1ea0(d.x, d.z) into Act1c_ReadyMove_TurnTo when has; the closing type-2 block.
    The earlier drafts sat at 84.8 with only register colours wrong. Two things fixed them: r declared before has
    (the DOL clears r in r31 first), and the else branch reading x4 through the local A *a, declared at the top with
    the other locals (with o->x4 written twice, x4 and x5c0 swap r3/r4; a block-scope a moves the callee-saved
@@ -38,11 +38,11 @@ extern "C" {
 extern G D_803a871c;
 int Character_SetHeldMissile(Character *, int);
 VO *Character_GetAimTarget(Character *);
-void fn_8015a31c(Character *, u8);
+void SoundSystem_PlayFootstep(Character *, u8);
 f64 atan2(f64, f64);
 u8 Act1c_ReadyMove_TurnTo(O *, f32);
-void fn_80147f40(G *, f32);
-void fn_800a3464(O *);
+void CameraState_SetAimHeading(G *, f32);
+void BowActivity_UpdateArrowEffect(O *);
 }
 
 extern "C" void Act1c_ReadyMove_Update(O *o) {
@@ -84,7 +84,7 @@ extern "C" void Act1c_ReadyMove_Update(O *o) {
                 o->x1a = 1;
             }
             if (hit) {
-                fn_8015a31c(o->base.owner, 1);
+                SoundSystem_PlayFootstep(o->base.owner, 1);
             }
             break;
         }
@@ -94,9 +94,9 @@ extern "C" void Act1c_ReadyMove_Update(O *o) {
     }
     if (o->x14 == 2 && o->base.owner->char_type == 0) {
         if (r) {
-            fn_80147f40(&D_803a871c, o->base.owner->yaw);
+            CameraState_SetAimHeading(&D_803a871c, o->base.owner->yaw);
         }
         D_803a871c.xa9 = 1;
     }
-    fn_800a3464(o);
+    BowActivity_UpdateArrowEffect(o);
 }

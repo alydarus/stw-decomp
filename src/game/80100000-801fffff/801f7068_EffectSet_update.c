@@ -12,10 +12,10 @@ typedef struct EffectSet {
     Beam *x8;
 } EffectSet;
 
-void Effect_801F7218_update(SejanusBomb *);
+void SejanusBomb_update(SejanusBomb *);
 void MissileVolley_update(Throw *);
 
 void EffectSet_update(EffectSet *set) {
-    Effect_801F7218_update(set->x0);
+    SejanusBomb_update(set->x0);
     MissileVolley_update(set->x4);
 }

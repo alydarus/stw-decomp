@@ -23,8 +23,8 @@ struct Mgr { char p0[0x168]; struct EffectPool effects; };
 extern struct Mgr *sda_m69c0;
 extern char D_803d5988[];
 extern void EffectSet_stop_volley(void *);
-extern void EffectSet_stop_first(void *);
-extern void fn_8027f11c(void *, int *);
+extern void EffectSet_stop_bomb(void *);
+extern void LadonDecays_Remove(void *, int *);
 void ActLadon_OnLeave(ActLadon *o) {
     LadonManager *g;
     o->a = 0;
@@ -34,7 +34,7 @@ void ActLadon_OnLeave(ActLadon *o) {
     g->c = 1;
     g->ladon = 0;
     EffectSet_stop_volley(D_803d5988);
-    EffectSet_stop_first(D_803d5988);
-    if (g->handles[1] != -1) fn_8027f11c(&sda_m69c0->effects, &g->handles[1]);
-    if (g->handles[0] != -1) fn_8027f11c(&sda_m69c0->effects, &g->handles[0]);
+    EffectSet_stop_bomb(D_803d5988);
+    if (g->handles[1] != -1) LadonDecays_Remove(&sda_m69c0->effects, &g->handles[1]);
+    if (g->handles[0] != -1) LadonDecays_Remove(&sda_m69c0->effects, &g->handles[0]);
 }

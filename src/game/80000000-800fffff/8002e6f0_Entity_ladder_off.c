@@ -45,7 +45,7 @@ static const char *const pre_802df928[] = {
 ".ladder_off"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_ladder_off(void *entity, int arg) {
-    fn_80066a28(entity, ".ladder_off", arg);
+    Entity_LogEvent(entity, ".ladder_off", arg);
 }

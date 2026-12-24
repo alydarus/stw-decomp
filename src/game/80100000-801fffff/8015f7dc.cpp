@@ -323,9 +323,9 @@ GodEvent D_80324cac[28] = {
     { "BLANK", -1 },
 };
 
-extern "C" void *fn_80268b30(u32 size, const char *owner, const char *file, int line, int align);
+extern "C" void *Memory_Alloc(u32 size, const char *owner, const char *file, int line, int align);
 /* the game's array new (first DOL call at 8015f954) */
-inline void *operator new[](unsigned long n) { return fn_80268b30(n, fileName, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](unsigned long n) { return Memory_Alloc(n, fileName, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 /* singly linked list that owns its nodes */
 template <class N> struct List {

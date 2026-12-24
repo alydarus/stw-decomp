@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 /* a growing list of pointers; a full block is followed by a bigger one. Five classes have the same code. */
 struct SoundStreamList {
     void **data;

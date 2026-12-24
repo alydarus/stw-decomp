@@ -20,10 +20,10 @@ struct Table {
 extern u8 sda13_m7f96;         /* the mark of an empty place */
 extern "C" {
 void Clear__9ByteArrayFv(void *);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 }
 static inline void Free(Array *a) {
-    fn_80268d78(a->data);
+    Memory_Free(a->data);
     a->data = 0;
     a->x4 = 0;
     a->x8 = 0;

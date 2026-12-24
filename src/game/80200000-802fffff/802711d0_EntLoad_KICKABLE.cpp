@@ -12,7 +12,7 @@
    "GC_HW2_Release_Prefix.h" with line 51 (and 548 pass line 56, new[]), which only a function inside that header gives. */
 typedef unsigned char u8;
 extern "C" char D_8033e328[];
-extern "C" void *fn_80268b30(unsigned long size, const char *pool, const char *file, int line, int align);
+extern "C" void *Memory_Alloc(unsigned long size, const char *pool, const char *file, int line, int align);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -26,7 +26,7 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 inline void *operator new(unsigned long size) {
-    return fn_80268b30(size, D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
+    return Memory_Alloc(size, D_8033e328, "GC_HW2_Release_Prefix.h", 51, 4);
 }
 struct Vector3 { float x, y, z; };
 struct Vector4 {

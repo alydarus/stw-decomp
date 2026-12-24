@@ -31,7 +31,7 @@ extern M44 D_80350938;
 extern void *sda_m69c0;
 extern void ShieldVolume_world_points_single(int *, float *, M44 *);
 extern void ShieldVolume_world_points(int *, int, float *, M44 *);
-extern void fn_80222b20(void *, float *, V4 *);
+extern void EffectsManager_StartHitSparks(void *, float *, V4 *);
 
 inline static f32 My_sqrtf(f32 x)
 {
@@ -143,5 +143,5 @@ void Character_SpawnShieldSparks(Character *a, Character *b, int x)    /* x: 800
     else k = 8;
     if (k == 8) ShieldVolume_world_points_single(&b->weapon_kind, v, getm(b, tb, D_80351c88[b->second_volume_index]));
     else ShieldVolume_world_points(&b->weapon_kind, k, v, getm(b, tb, D_80351c88[k]));
-    fn_80222b20(sda_m69c0, v, &nn);
+    EffectsManager_StartHitSparks(sda_m69c0, v, &nn);
 }

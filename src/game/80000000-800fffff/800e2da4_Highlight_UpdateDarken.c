@@ -13,7 +13,7 @@ typedef struct { char p[0x2c]; V4 ambient; } Light;
 extern Clock D_80360434;
 extern Light D_8035a138;
 extern int sda_m7e64;
-extern void fn_8020c4f8(int, const V4 *);
+extern void AmbientSlots_SetColour(int, const V4 *);
 static inline void lerp(V4 *d, V4 *a, V4 *b, float t) {
     float w, z, y, x;
     w = b->w - a->w;
@@ -47,6 +47,6 @@ float Highlight_UpdateDarken(Highlight *o) {
         c.z = o->colour.z;
         c.w = o->colour.w;
     }
-    fn_8020c4f8(sda_m7e64, &c);
+    AmbientSlots_SetColour(sda_m7e64, &c);
     return 1.0f - 0.8f * t;
 }

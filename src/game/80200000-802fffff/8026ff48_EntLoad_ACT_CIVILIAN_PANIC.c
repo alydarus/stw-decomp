@@ -19,13 +19,13 @@ s32 fn_8002ecd4(void *, void *, void *);
 void *__ct__10D_80313a10Fv(void *);
 s32 Ent_ACT_CIVILIAN_PANIC_init(void *, s32);
 s32 EntityZone_add_entity(void *, void *);
-void *fn_80268b30(s32, void *, void *, s32, s32);
+void *Memory_Alloc(s32, void *, void *, s32, s32);
 void *fn_8026ff48(S8026ff48 *arg0, S8026ff48b **arg1) {
     char *var_r31;
     S8026ff48b *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = fn_80268b30(0x88, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x88, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__10D_80313a10Fv(var_r31);
     }

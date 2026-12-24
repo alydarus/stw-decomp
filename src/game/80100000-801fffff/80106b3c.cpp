@@ -18,12 +18,12 @@ static const char *pixelFormatName[18] = {
 static const char *operatorName[10] = {"<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/"};
 extern "C" {
 extern const char D_80323258[];    /* "fe_menu.cpp" */
-void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 }
 inline void *operator new(size_t, void *place) { return place; }
 /* memory in whole words */
 inline void *Allocate(u32 bytes) {
-    return fn_80268b30((bytes + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    return Memory_Alloc((bytes + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
 }
 /* not a table in the game: the texts of the functions before this one, as they lie in the pool from 0x802fa6d1 on */
 static const char *message[6] = {
@@ -73,9 +73,9 @@ struct TokenPool {
 struct Script;
 extern "C" {
 u8 Load__6ScriptFPCc(Script *, void *);
-u8 FUN_801081d4(Script *);
-u8 FUN_8010a758(Script *);
-u8 FUN_8010e688(Script *);
+u8 Script_CreateObjects(Script *);
+u8 Script_CheckKeywords(Script *);
+u8 Script_FillObjects(Script *);
 u8 Init__1XFv(Script *);
 u8 MenuScreen_PreloadMedia(Script *);
 }
@@ -96,7 +96,7 @@ Script::Script(void *a, void *file)
       name3(7, UNI_STRING(), UNI_STRING(" ")), name4(7, UNI_STRING(), UNI_STRING(" ")), name5(7, UNI_STRING(), UNI_STRING(" ")),
       name6(7, UNI_STRING(), UNI_STRING(" ")), name7(31, UNI_STRING(), UNI_STRING(" ")), name8(1000, UNI_STRING(), UNI_STRING(" ")),
       name9(127, UNI_STRING(), UNI_STRING(" ")), pool(14000), xf0(0), xf4(0), xf8(0), xfc(0) {
-    if (!Load__6ScriptFPCc(this, file) || !FUN_801081d4(this) || !FUN_8010a758(this) || !FUN_8010e688(this) ||
+    if (!Load__6ScriptFPCc(this, file) || !Script_CreateObjects(this) || !Script_CheckKeywords(this) || !Script_FillObjects(this) ||
         !Init__1XFv(this) || !MenuScreen_PreloadMedia(this))
         x0 = 0;
 }

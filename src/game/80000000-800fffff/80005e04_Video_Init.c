@@ -47,8 +47,8 @@ u32 OSInitAlloc(u32, u32, int);
 int OSCreateHeap(u32, u32);
 void OSSetCurrentHeap(int);
 void VIConfigure(RM *);
-void fn_80268ac0(void);
-void *fn_80268b30(u32, char *, const char *, int, int);
+void Memory_Init(void);
+void *Memory_Alloc(u32, char *, const char *, int, int);
 void *GXInit(void *, u32);
 void GXSetViewport(float, float, float, float, float, float);
 void GXSetScissor(u32, u32, u32, u32);
@@ -64,9 +64,9 @@ void GXSetDispCopyGamma(int);
 void VISetNextFrameBuffer(u32);
 void VIFlush(void);
 void VIWaitForRetrace(void);
-void fn_80290fe4(u32, u32);
+void DebugFont_SetScreenSize(u32, u32);
 void GXSetCopyClear(GXC, u32);
-void fn_80290ff0(u32);
+void DebugFont_SetFrameBuffer(u32);
 void fn_802910a4(int);
 void DCFlushRange(u32, u32);
 void VISetBlack(int);
@@ -165,8 +165,8 @@ void Video_Init(void) {
     OSSetArenaLo(arenaLo);
     initmem();
     VIConfigure(sda_m7ff8);
-    fn_80268ac0();
-    sda_m7928 = fn_80268b30(0x80000, D_80311420, &D_802de600[0x189], 0x1da, 0x20);    /* "gc_link_first.cpp" */
+    Memory_Init();
+    sda_m7928 = Memory_Alloc(0x80000, D_80311420, &D_802de600[0x189], 0x1da, 0x20);    /* "gc_link_first.cpp" */
     sda_m7924 = GXInit(sda_m7928, 0x80000);
     GXSetViewport(0.0f, 0.0f, sda_m7ff8->fbWidth, sda_m7ff8->efbHeight, 0.0f, 1.0f);
     GXSetScissor(0, 0, sda_m7ff8->fbWidth, sda_m7ff8->efbHeight);
@@ -200,15 +200,15 @@ void Video_Init(void) {
     } else {
         GXSetViewport(0.0f, 0.0f, sda_m7ff8->fbWidth, sda_m7ff8->efbHeight, 0.0f, 1.0f);
     }
-    fn_80290fe4(sda_m7ff8->fbWidth, (u16)(((u16)sda_m7ff8->fbWidth + 15) & ~15) * sda_m7ff8->xfbHeight * 2);
+    DebugFont_SetScreenSize(sda_m7ff8->fbWidth, (u16)(((u16)sda_m7ff8->fbWidth + 15) & ~15) * sda_m7ff8->xfbHeight * 2);
     {
         GXC black = { 0, 0, 0, 0 };
         GXSetCopyClear(black, 0xffffff);
     }
     GXCopyDisp(sda_m7930, 1);
-    fn_80290ff0(sda_m7934);
+    DebugFont_SetFrameBuffer(sda_m7934);
     fn_802910a4(7);
-    fn_80290ff0(sda_m7930);
+    DebugFont_SetFrameBuffer(sda_m7930);
     fn_802910a4(7);
     DCFlushRange(0x80000000, 0x3000000);
     VISetBlack(0);

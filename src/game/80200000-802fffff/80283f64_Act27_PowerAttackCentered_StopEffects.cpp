@@ -10,8 +10,8 @@ extern Gx g_x_8038d9e0;
 extern W *sda13_m69c0;
 extern "C" void Stop__9ParticlesFv(void *);
 extern "C" void Lights_TurnOff(void *, int);
-extern "C" void fn_802755d0(void *, void *);
-extern "C" void fn_80200fe8(void *);
+extern "C" void CharacterFires_Stop(void *, void *);
+extern "C" void Plasma_EndStabPower(void *);
 extern "C" void StopEffects__25Act27_PowerAttackCenteredFv(O *o) {
     switch (o->base.owner->weapon_kind) {
     case 0:
@@ -23,12 +23,12 @@ extern "C" void StopEffects__25Act27_PowerAttackCenteredFv(O *o) {
         }
         break;
     case 1:
-        fn_802755d0(sda13_m69c0->sub, &o->ownerSlot);
+        CharacterFires_Stop(sda13_m69c0->sub, &o->ownerSlot);
         if (o->victimSlot != -1)
-            fn_802755d0(sda13_m69c0->sub, &o->victimSlot);
+            CharacterFires_Stop(sda13_m69c0->sub, &o->victimSlot);
         break;
     case 3:
-        fn_80200fe8(D_803d6c24);
+        Plasma_EndStabPower(D_803d6c24);
         break;
     }
 }

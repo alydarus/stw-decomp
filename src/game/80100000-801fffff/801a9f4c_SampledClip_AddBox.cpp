@@ -20,11 +20,11 @@ static const char *pixelFormatName[18] = {
 static const char *samplesFileName = "samples.dat"; /* 0x803011ca, the next string of the pool */
 extern "C" {
 extern char D_8032eab8[];
-void *fn_80268b30(u32 size, void *heap, const char *file, int line, int align);
-void fn_80268d78(void *);
+void *Memory_Alloc(u32 size, void *heap, const char *file, int line, int align);
+void Memory_Free(void *);
 }
-inline void *operator new[](size_t size) { return fn_80268b30(size, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 
 struct Vec4 {
     f32 x, y, z, w;

@@ -36,7 +36,7 @@ struct Owner {
 extern "C" Character *Group_Refresh(Slot *, u8 i, int);
 extern "C" void fn_800a2548(Owner *, s8 i);
 extern "C" void Tactics_FlagGroup(Owner *, s8 i, Character *);
-extern "C" void fn_800e7694(void *, void *, int);
+extern "C" void CombatManager_LeaveMelee(void *, void *, int);
 
 inline Character *RefreshSlot(Owner *o, s8 i)
 {
@@ -59,7 +59,7 @@ extern "C" void Tactics_RefreshAllGroups(Owner *o)
         if (found != 0 && (best == 0 || found->dist_sq > best->dist_sq)) best = found;
     }
     if (best != 0) {
-        if (o->c40) fn_800e7694(best->id, o->x4, 1);
+        if (o->c40) CombatManager_LeaveMelee(best->id, o->x4, 1);
         else o->x128 = best;
     }
     o->x44 = 0;

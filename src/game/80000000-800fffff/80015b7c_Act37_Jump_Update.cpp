@@ -29,14 +29,14 @@ struct GP { char p[0x1c]; float x, y, z; };
 extern GP gGP;
 extern void *gSnd;
 extern float gSd, gSe;
-extern "C" void SpriteEffectsManager_StartDust_801974e8(void *, V4 *);
+extern "C" void SpriteEffectsManager_StartDustThud(void *, V4 *);
 extern "C" void Character_TakeFallDamage(Character *, float);
 extern "C" void fn_8004aae0(Character *, Character *);
 extern "C" void FxHandle_stop(H *);
 extern "C" void FxHandle_play(H *, V4 *);
 extern "C" void FxHandle_update(H *, V4 *);
 extern "C" void Character_ApplyDamage(Character *, int, void *, int);
-extern "C" void fn_80206810(void *);
+extern "C" void Order_Death_RequestGibs(void *);
 extern "C" double atan2(double, double);
 static inline float sqf(float a) { return a * a; }
 #define XC4(o) (*(int *)((char *)(o) + 0xc4))
@@ -71,7 +71,7 @@ void Act37_Jump::Update() {
     ty = p.y - gGP.y;
     tz = p.z - gGP.z;
                 d.x = tx; d.y = ty; d.z = tz;
-                if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) SpriteEffectsManager_StartDust_801974e8(gSnd, &p);
+                if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) SpriteEffectsManager_StartDustThud(gSnd, &p);
             }
             Character_TakeFallDamage(owner, 0.0f);
             fn_8004aae0(owner, owner);
@@ -106,7 +106,7 @@ void Act37_Jump::Update() {
                     unsigned char c = X34C(q) == 2 || X34C(q) == 3;
                     if (!c) {
                         if (!q->flags233.b1) Character_ApplyDamage(q, X31A(q), 0, 1);
-                        fn_80206810(((void *)owner->order_next));
+                        Order_Death_RequestGibs(((void *)owner->order_next));
                     }
                 }
             }

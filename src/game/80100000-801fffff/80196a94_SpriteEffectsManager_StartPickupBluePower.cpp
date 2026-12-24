@@ -1,0 +1,62 @@
+/* 80196a94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_StartPickupBluePower; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+//CPP
+#include "match/ctx.h"
+
+/* pickup (+0x1f64): 80192a3c builds it as effect type 5, which 80193aec names "pickup"; the debug overlay
+   8019ad50 prints its counts as "Pickups", and its loader 801a181c is in "pickup_effects.cpp". */
+/* Starts an effect and puts it into the first free slot of the effect table.
+   The effect comes back by value: PickupPool_Start builds it on its own stack and copies it to the address in r3.
+   Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
+   Array has operator[]: the original adds the index to the table first and keeps 0xc and 0x7dc apart, as in 80194014.
+   name has the size used in 801956f0, which ends the same way. */
+struct Vec4 { float x, y, z, w; };
+struct Effect { int type; int id; void *system; };
+struct Slot { int index; };
+template <class T, int N> struct Array {
+    T item[N];
+    T &operator[](int i) {
+        return item[i];
+    }
+};
+struct EffectTable {
+    int x0;
+    int x4;
+    int count;
+    Array<Slot, 500> slot;
+    Array<Effect, 500> effect;
+    char p1f4c[0x1f64 - 0x1f4c];
+    void *pickup;
+    int FreeSlot();
+    int Add(const Effect *e);
+};
+extern "C" Effect PickupPool_Start(void *, const void *, const Vec4 *, int);
+/* writes the name of the effect type into the buffer */
+extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
+inline int EffectTable::FreeSlot() {
+    int i = 0;
+    while (i < 500 && slot[i].index != -1) i++;
+    return i;
+}
+inline int EffectTable::Add(const Effect *e) {
+    char name[0x100];
+    SpriteEffectsManager_GetTypeName(this, e, name);
+    int i = FreeSlot();
+    if (i < 500) {
+        Effect *to = &effect[count];
+        to->id = e->id;
+        to->system = e->system;
+        to->type = e->type;
+        slot[i].index = count;
+        count++;
+        return i;
+    }
+    return -1;
+}
+extern "C" int SpriteEffectsManager_StartPickupBluePower(EffectTable *o, const void *owner, const Vec4 *at) {
+    if (o->pickup && 500 - o->count >= 1) {
+        const Effect &e = PickupPool_Start(o->pickup, owner, at, 2);
+        if (e.system) return o->Add(&e);
+    }
+    return -1;
+}
+

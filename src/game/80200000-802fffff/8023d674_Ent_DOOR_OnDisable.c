@@ -1,0 +1,16 @@
+/* Ent_DOOR_OnDisable @ 8023d674  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+typedef struct S8023d674 {
+    char p0[0xa2];
+    s8 xa2;
+    char pa3[0x1];
+    f32 xa4;
+} S8023d674;
+extern f32 sda13_m7c30;
+M2C_UNK fn_80066840(void *);
+
+void Ent_DOOR_OnDisable(S8023d674 *arg0) {
+    arg0->xa2 = 1;
+    arg0->xa4 = (f32) sda13_m7c30;
+    fn_80066840(arg0);
+}

@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 typedef struct SlowDown { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; } SlowDown;
-void FUN_8024efac(f32, f32, f32);
+void Bling_ScaleColour(f32, f32, f32);
 
 void SlowDown_Apply(SlowDown *effect) {
     f32 grey = 255.0f * effect->pos / effect->end;
-    FUN_8024efac(grey, grey, grey);
+    Bling_ScaleColour(grey, grey, grey);
 }

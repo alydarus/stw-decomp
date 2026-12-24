@@ -34,7 +34,7 @@ extern void FlipbookArray_Free(Array *);
 extern void FlipbookPointerArray_Free(Array *);
 extern void EntryArray_Free_model_database(Array *);
 extern void RigidBodyEntryArray_Free(Array *);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void NameArray_Free(Array *);
 extern void EntityPointerArray_Free(Array *);
 extern void Clear__9ByteArrayFv(Array *);
@@ -51,7 +51,7 @@ void ModelDatabase_Free(ModelDatabase *db) {
     db->entryCount = 0;
     db->rigidBodyCount = 0;
     if (db->masterNameText) {
-        fn_80268d78(db->masterNameText);
+        Memory_Free(db->masterNameText);
         db->masterNameText = 0;
     }
     NameArray_Free(&db->masterNames);
@@ -67,7 +67,7 @@ void ModelDatabase_Free(ModelDatabase *db) {
     NameArray_Free(&sda_m7598);
     EntityPointerArray_Free(&sda_m7590);
     if (db->levelFile) {
-        fn_80268d78(db->levelFile);
+        Memory_Free(db->levelFile);
         db->levelFile = 0;
     }
     Free__11EffectArrayFv(&db->spriteMaterialIndices);

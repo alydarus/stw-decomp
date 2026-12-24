@@ -8,23 +8,23 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" {
-void *fn_80268b30(u32, char *, char *, int, int);
+void *Memory_Alloc(u32, char *, char *, int, int);
 u16 SoundNameList_FindOrAdd(void *, char *);
 int stricmp(char *, char *);
 int strlen(char *);
-void fn_8017e594(void *, char *);
-void fn_8017e3d4(float, float, float, float, float, void *, char *, u8, int, int);
-int fn_8017e52c(void *);
-void fn_8017eb98(void *, char *, u8);
-void fn_8017e9e0(void *, char *, u8, float, float, float, float, float, int, int, u8);
-int fn_8017eb30(void *);
-void fn_8017f1a4(void *, char *, u8);
-void fn_8017ef58(void *, char *, u8, float, float, float, float, float, int, float, float, float, int, u8);
-int fn_8017f13c(void *);
+void MusicTrack_AddFile(void *, char *);
+void MusicTrack_Init(float, float, float, float, float, void *, char *, u8, int, int);
+int MusicTrack_PickFile(void *);
+void SoundTrigger2D_AddSample(void *, char *, u8);
+void SoundTrigger2D_Init(void *, char *, u8, float, float, float, float, float, int, int, u8);
+int SoundTrigger2D_PickSample(void *);
+void SoundTrigger_AddSample(void *, char *, u8);
+void SoundTrigger_Init(void *, char *, u8, float, float, float, float, float, int, float, float, float, int, u8);
+int SoundTrigger_PickSample(void *);
 void SoundDef3D_AddSample(void *, char *, int, u8);
 void SoundDef3D_Init(float, float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int, float, float);
-void fn_8017fc88(void *, char *, int, u8);
-void fn_8017fb20(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
+void SoundDef2D_AddSample(void *, char *, int, u8);
+void SoundDef2D_Init(float, float, float, float, float, float, float, void *, char *, u8, int, u8, int, int);
 struct E *SoundRecordList_Add(void *);
 }
 extern char D_8032e2c8[], D_802fed08[];
@@ -82,9 +82,9 @@ static const char *earlierText[39] = {
     "game_sound_loading.cpp",
     "BLANK",
 };
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 
-inline void *operator new(size_t s, char *f) { return fn_80268b30(s, f, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s, char *f) { return Memory_Alloc(s, f, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 template <class T> struct Node {
     T d; Node *prev; Node *next;
     Node(Node *p) : prev(p), next(0) {}
@@ -94,7 +94,7 @@ template <class T> struct List {
     void clear() {
         while (head) {
             tail = head->next;
-            fn_80268d78(head);
+            Memory_Free(head);
             head = tail;
         }
         head = 0;
@@ -125,7 +125,7 @@ template <class T> struct BList {
     void clear() {
         while (head) {
             tail = head->next;
-            fn_80268d78(head);
+            Memory_Free(head);
             head = tail;
         }
         head = 0;
@@ -209,7 +209,7 @@ struct TE { char *name; u32 type; u32 sub; };
 extern TE D_80324238[];
 struct B30 { char p[0x30]; };
 struct B34 { char p[0x34]; };
-struct B44 { char p0[5]; u8 b7 : 1, r5 : 7; u8 x6; char p7; Node<void *> *head; Node<void *> *tail; char p10[0x44 - 0x10]; void reset() { b7 = 0; while (head) { tail = head->next; fn_80268d78(head); head = tail; } head = 0; tail = 0; x6 = 0; } };
+struct B44 { char p0[5]; u8 b7 : 1, r5 : 7; u8 x6; char p7; Node<void *> *head; Node<void *> *tail; char p10[0x44 - 0x10]; void reset() { b7 = 0; while (head) { tail = head->next; Memory_Free(head); head = tail; } head = 0; tail = 0; x6 = 0; } };
 struct B38 { BList<void *> l; char p[0x38 - 0xc]; };
 struct B38b { Node<void *> *head; Node<void *> *tail; u8 n; char p[0x38 - 9]; };
 struct B2C { List<void *> l; u8 x8; u8 b7 : 1, b6 : 1, r : 6; char p[0x2c - 0xa]; void reset() { x8 = 0; b6 = 0; l.clear(); } };
@@ -226,7 +226,7 @@ struct GE { u8 used; char p1[3]; int type; int id; short arg; char pe[2]; };
 struct G { Tbl t0; Tbl t1; GE e[(0x910 - 0x10) / 0x10]; int c910; int c914; };
 extern G D_803af484;
 extern int sda13_m6b18;
-extern "C" u8 fn_8017f290(B44 *, B44 *);
+extern "C" u8 SoundTrigger_Equals(B44 *, B44 *);
 extern "C" char *strcpy(char *, char *);
 extern "C" u8 SoundDef3D_Equals(void *, void *);
 extern "C" int strcmp(char *, char *);
@@ -258,7 +258,7 @@ template <class T> inline void freel(T *&h, T *&t)
 {
     while (h) {
         t = h->next;
-        fn_80268d78(h);
+        Memory_Free(h);
         h = t;
     }
 }
@@ -307,7 +307,7 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
                 BList<void *> *l;
                 if (n) {
                     for (j = n - 2; j >= 0; j--) {
-                        if (fn_8017f290(&D_803b5e98[j], &D_803b5e98[i])) {
+                        if (SoundTrigger_Equals(&D_803b5e98[j], &D_803b5e98[i])) {
                             D_803b5e98[i].b7 = 0;
                             freel(D_803b5e98[i].head, D_803b5e98[i].tail);
                             D_803b5e98[i].head = 0;
@@ -412,7 +412,7 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
         if (!found) {
             SN2 *t;
             t = sda13_m6cb0l.push();
-            t->name = (char *)fn_80268b30(strlen(p->xf8) + 1, D_8032e2c8, "game_sound_loading.cpp", 0xc9a, 4);
+            t->name = (char *)Memory_Alloc(strlen(p->xf8) + 1, D_8032e2c8, "game_sound_loading.cpp", 0xc9a, 4);
             strcpy(t->name, p->xf8);
             t->x4 = k;
             p->x228 = k;
@@ -445,7 +445,7 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
             p->x21d = 0;
             strlen(p->x94);
             D_803b5e98[sda13_m6d04].reset();
-            fn_8017ef58(&D_803b5e98[sda13_m6d04], p->x94, p->x28, p->x14, p->x18, p->x1c, p->x20, p->x1dc, p->x2a0, p->x1cc, p->x1d8, p->x1d4, p->x2c, p->x7);
+            SoundTrigger_Init(&D_803b5e98[sda13_m6d04], p->x94, p->x28, p->x14, p->x18, p->x1c, p->x20, p->x1dc, p->x2a0, p->x1cc, p->x1d8, p->x1d4, p->x2c, p->x7);
             if (s1c) {
                 if (!p->x208[p->x22c]) {
                     D_803af484.c914++;
@@ -460,7 +460,7 @@ extern "C" int SoundScript_OnCharacterRecord(P *p, int arg)
             sda13_m6d04++;
         } else {
             strlen(p->x94);
-            fn_8017f1a4(&D_803b5e98[sda13_m6d04 - 1], p->x94, p->x7);
+            SoundTrigger_AddSample(&D_803b5e98[sda13_m6d04 - 1], p->x94, p->x7);
         }
         break;
     }

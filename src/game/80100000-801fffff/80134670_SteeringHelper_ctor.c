@@ -5,9 +5,9 @@
 #include "match/steering_helper.h"
 extern const void *const D_8031CD00[];    /* vtable of the Module base */
 extern const void *const D_8031CD10[];
-void fn_8013676c(void);
-void fn_8013674c(void);
-void fn_8013672c(void);
+void SteeringHelper_update_handler(void);
+void SteeringHelper_stop_handler(void);
+void SteeringHelper_reset_handler(void);
 
 static inline void CopyPosition(f32 *to, const f32 *from) {
     to[0] = from[0];
@@ -20,9 +20,9 @@ SteeringHelper *fn_80134670(SteeringHelper *s, struct CombatManager *manager, Ch
     s->vtbl = D_8031CD00;
     s->update_cb = 0;
     s->late_update_cb = 0;
-    s->run_cb = fn_8013676c;
-    s->release_cb = fn_8013674c;
-    s->reset_cb = fn_8013672c;
+    s->run_cb = SteeringHelper_update_handler;
+    s->release_cb = SteeringHelper_stop_handler;
+    s->reset_cb = SteeringHelper_reset_handler;
     s->module_index = 0x1b;
     s->vtbl = D_8031CD10;
     s->owner = owner;

@@ -25,7 +25,7 @@ typedef struct Watch {
 
 extern "C" {
 extern char D_803af484[];
-void fn_80204340(void *queue, int msg, Character *a);
+void SoundEvents_PlayOnCharacter(void *queue, int msg, Character *a);
 void Actb7_Throw_HurtVictim(Watch *w);
 
 }
@@ -34,7 +34,7 @@ extern "C" void UpdatePainFrames__11Actb7_ThrowFv(Watch *w)
     const PainFrames *st;
     s8 i;
     if (w->base.owner->char_type == CT_GIGANTES_BOSS && !w->announced) {
-        fn_80204340(D_803af484, 0x82, w->base.owner);
+        SoundEvents_PlayOnCharacter(D_803af484, 0x82, w->base.owner);
         w->announced = 1;
     }
     st = static_cast<const PainFrames *>(w->base.owner->anim.skeleton->anim_data[w->base.owner->anim.clip_id]);

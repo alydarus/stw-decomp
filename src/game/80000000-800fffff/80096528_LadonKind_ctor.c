@@ -9,10 +9,10 @@ extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void __ct__13CharacterMeshFv(SkinMesh *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void *fn_80268b30(int, char *, const char *, int, int);
+extern void *Memory_Alloc(int, char *, const char *, int, int);
 extern void *__ct__8SkeletonFiPc(void *, int, char *);
-extern void fn_8020c844(SkinMesh *, char *, int);
-extern void fn_8020e388(void *, char *);
+extern void CharacterMesh_Load(SkinMesh *, char *, int);
+extern void CharacterTexture_Load(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -63,20 +63,20 @@ LadonKind *LadonKind_ctor(LadonKind *o) {
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
     strcat(buf, ".CAS");
-    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
-    fn_8020c844(&o->mesh, buf, 0);
+    CharacterMesh_Load(&o->mesh, buf, 0);
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, "wings");
-    fn_8020c844(&o->wing_mesh, buf, 0);
+    CharacterMesh_Load(&o->wing_mesh, buf, 0);
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
-    fn_8020e388(&o->textures, buf);
+    CharacterTexture_Load(&o->textures, buf);
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, "wings");
-    fn_8020e388(&o->wing_textures, buf);
+    CharacterTexture_Load(&o->wing_textures, buf);
     return o;
 }

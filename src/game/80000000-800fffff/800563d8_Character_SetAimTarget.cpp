@@ -9,7 +9,7 @@ struct G { unsigned v; char p[0xc]; };
 extern "C" G D_804575a0;
 extern "C" void Highlight_StopPulse(char *);
 extern "C" void fn_800e26b4(char *);
-extern "C" void fn_8015a14c(int, int, int);
+extern "C" void SoundSystem_PlayAt(int, int, int);
 extern "C" void Character_SetAimTarget(Character *o, W *n) {
     if (((W *)o->x5f0) != 0) {
         X *x = ((W *)o->x5f0)->v42();
@@ -27,7 +27,7 @@ extern "C" void Character_SetAimTarget(Character *o, W *n) {
             W *w = ((W *)o->x5f0)->v43();
             if (w != 0) {
                 w->v86()->v77();
-                if (D_804575a0.v == 0) fn_8015a14c(0x40, w->v36(), 0);
+                if (D_804575a0.v == 0) SoundSystem_PlayAt(0x40, w->v36(), 0);
             }
         }
     }

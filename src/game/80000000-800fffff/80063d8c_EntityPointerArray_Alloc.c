@@ -15,9 +15,9 @@ static const char *const unitText[] = {
 typedef struct Entity Entity;
 typedef struct EntityPointerArray { Entity **data; int count; } EntityPointerArray;
 extern char D_80316CB0[];    /* memory name of the unit */
-extern void *fn_80268b30(u32 size, char *name, const char *file, int line, int align);
+extern void *Memory_Alloc(u32 size, char *name, const char *file, int line, int align);
 void EntityPointerArray_Alloc(EntityPointerArray *array, int count, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
-    Entity **data = (Entity **)fn_80268b30(count * sizeof(Entity *), D_80316CB0, "GC_HW2_Release_Prefix.h", 56, 4);
+    Entity **data = (Entity **)Memory_Alloc(count * sizeof(Entity *), D_80316CB0, "GC_HW2_Release_Prefix.h", 56, 4);
     array->data = data;
     array->count = count;
 }

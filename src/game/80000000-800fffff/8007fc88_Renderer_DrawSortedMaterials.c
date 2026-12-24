@@ -62,12 +62,12 @@ extern void GXSetTevKColorSel(int, int);
 extern void GXSetTevKAlphaSel(int, int);
 extern void GXSetTevKColor(int, Col *);
 extern void GXCallDisplayList(int, int);
-extern void fn_80268f30(void);
+extern void Memory_PrintReport(void);
 extern void __register_global_object(Pan *, void *, char *);
 extern void __dt__4LineFv(void);
-extern int fn_80268954(void);
-extern int fn_80268944(void);
-extern int fn_80268934(void);
+extern int Aram_GetFreeBytes(void);
+extern int Aram_GetAnimBytes(void);
+extern int Aram_GetSoundBytes(void);
 extern void DebugLine_Print(Pan *, const char *, ...);
 extern void InternalMovie_setup_gx(void);
 extern void GXLoadTexMtxImm(char *, int, int);
@@ -220,7 +220,7 @@ void Renderer_DrawSortedMaterials(void) {
     }
     if (D_803a64dc.x116) {
         D_803a64dc.x116 = 0;
-        fn_80268f30();
+        Memory_PrintReport();
     }
     if (D_803a64dc.x117) {
         if (!sda_m7400) {
@@ -245,7 +245,7 @@ void Renderer_DrawSortedMaterials(void) {
             __register_global_object(p, __dt__4LineFv, D_803846e4);
             sda_m7400 = 1;
         }
-        DebugLine_Print(&D_803846f0, "ARAM - Used: %dK (Audio: %dK, Anims: %dK) Free: %dK", fn_80268934() / 1024 + fn_80268944() / 1024, fn_80268934() / 1024, fn_80268944() / 1024, fn_80268954() / 1024);
+        DebugLine_Print(&D_803846f0, "ARAM - Used: %dK (Audio: %dK, Anims: %dK) Free: %dK", Aram_GetSoundBytes() / 1024 + Aram_GetAnimBytes() / 1024, Aram_GetSoundBytes() / 1024, Aram_GetAnimBytes() / 1024, Aram_GetFreeBytes() / 1024);
     }
     if (D_803a64dc.x118) D_803a64dc.x118 = 0;
     if (D_803a64dc.x119) {

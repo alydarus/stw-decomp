@@ -50,7 +50,7 @@ extern "C" {
 u16 battle_damage_table_damage(int table, int anim);  /* damage */
 u16 battle_damage_table_impact(int table, int anim);  /* impact */
 u8 battle_damage_table_deny(int table, int anim);  /* deny remap */
-void fn_8015e46c(void *, int, int);
+void SoundSystem_PlayCharacterSound(void *, int, int);
 int Character_ApplyDamage(Character *, int, Character *, int);
 u8 Character_TakeSimpleDamage(Character *, int, Character *);
 void Activities_StartExplosiveDeath(Activity *, Character *, int, int);
@@ -150,7 +150,7 @@ void Character_TakeChargeHit(Character *victim, Character *attacker, u16 flags) 
     } else {
         bool dead = Character_ApplyDamage(victim, dmg, attacker, 0) == 0;
         if (dead) {
-            fn_8015e46c(victim, 0x11, -1);
+            SoundSystem_PlayCharacterSound(victim, 0x11, -1);
             impact = 7;
             if (flags & 0x30) impact = (flags & 0x30) | 7;
         } else if (!CannotReact(victim) && !(victim->flags5d0.b5 && (attacker_in_front_of(victim, attacker, 0.0f) || victim->flags5d0.b7))) {
@@ -160,7 +160,7 @@ void Character_TakeChargeHit(Character *victim, Character *attacker, u16 flags) 
             victim->flags235.b5 = 1;
         }
         if (victim->state30c.b0) CountAttack__7TacticsFP9Character(&victim->stats, attacker);
-        else fn_8015e46c(attacker, 0x2d, -1);
+        else SoundSystem_PlayCharacterSound(attacker, 0x2d, -1);
     }
     if (!deny_remap && !victim->flags234.b0)
         impact = impact >= 9 ? impact

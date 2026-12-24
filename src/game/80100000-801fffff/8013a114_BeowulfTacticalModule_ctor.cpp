@@ -1,7 +1,7 @@
 #include "include/shared/character.h"
 struct TargetModule;
 struct SteeringHelper;
-extern "C" { void fn_8013e860(); void fn_8013e880(); void fn_8013e8a0(); void fn_8013e8c0(); void fn_8013e8e0();
+extern "C" { void BeowulfTacticalModule_reset_handler(); void BeowulfTacticalModule_stop_handler(); void BeowulfTacticalModule_act_handler(); void BeowulfTacticalModule_late_update_handler(); void BeowulfTacticalModule_update_handler();
 int sprintf(char *, const char *, ...);
 void *EntityManager_find_by_name(void *, char *, int);
 extern char D_8035B330[]; }
@@ -32,7 +32,7 @@ extern Ent D_803A314C[];
 struct Gb { char pad[0x753]; Bits8 f; };
 extern Gb D_80448BC0;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP f0; FP z; FP f1; FP f2; FP f3; int n;
-    A_8031cd00() { f0 = fn_8013e8e0; z = fn_8013e8c0; f1 = fn_8013e8a0; f2 = fn_8013e880; f3 = fn_8013e860; n = 14; } };
+    A_8031cd00() { f0 = BeowulfTacticalModule_update_handler; z = BeowulfTacticalModule_late_update_handler; f1 = BeowulfTacticalModule_act_handler; f2 = BeowulfTacticalModule_stop_handler; f3 = BeowulfTacticalModule_reset_handler; n = 14; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct C_803236c8 : B_8031ccf0 { char pad44[0x10]; float m54, m58, m5c; char pad60[4]; int m64; float m68, m6c, m70, m74; int m78; Bits8 f7c; unsigned char m7d, m7e; char pad7f[1]; unsigned char m80;

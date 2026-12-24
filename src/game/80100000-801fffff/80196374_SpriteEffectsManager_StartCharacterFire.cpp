@@ -5,7 +5,7 @@
 /* characterFire (+0x1fb4): 80192a3c builds it as effect type 30, which 80193aec names "character fire"; the debug overlay
    8019ad50 prints its counts as "character fire", and its loader 80276e3c is in "character_fire.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
-   The effect comes back by value: fn_802772dc builds it on its own stack and copies it to the address in r3.
+   The effect comes back by value: CharacterFirePool_Start builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
    Array has operator[]: the original adds the index to the table first and keeps 0xc and 0x7dc apart, as in 80194014.
    name has the size used in 801956f0, which ends the same way. */
@@ -28,7 +28,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect fn_802772dc(void *, int, const void *, const void *);
+extern "C" Effect CharacterFirePool_Start(void *, int, const void *, const void *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -53,7 +53,7 @@ inline int EffectTable::Add(const Effect *e) {
 }
 extern "C" int SpriteEffectsManager_StartCharacterFire(EffectTable *o, int a, const void *b, const void *c) {
     if (o->characterFire && 500 - o->count >= 1) {
-        const Effect &e = fn_802772dc(o->characterFire, a, b, c);
+        const Effect &e = CharacterFirePool_Start(o->characterFire, a, b, c);
         if (e.system) return o->Add(&e);
     }
     return -1;

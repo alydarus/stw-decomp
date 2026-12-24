@@ -5,7 +5,7 @@ typedef struct S8027339c {
     char x4[0x4];
     s32 x8;
 } S8027339c;
-s32 fn_80268d78(void *);
+s32 Memory_Free(void *);
 void *Release__6HandleFv(char *);
 
 void Free__12MorphTargetsFv(S8027339c *arg0) {
@@ -14,7 +14,7 @@ void Free__12MorphTargetsFv(S8027339c *arg0) {
     arg0->x8 = 0;
     temp_r3 = arg0->x0;
     if (temp_r3 != 0U) {
-        fn_80268d78(temp_r3);
+        Memory_Free(temp_r3);
         arg0->x0 = 0U;
     }
     Release__6HandleFv(arg0->x4);

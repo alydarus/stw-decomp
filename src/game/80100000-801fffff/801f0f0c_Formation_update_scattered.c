@@ -10,8 +10,8 @@ typedef struct { E **members; u32 capacity; char p8[0x74]; float radius; } O;
 extern Rn sda_m6630;
 extern u8 Formation_is_settled(O *);
 extern u8 Formation_update_grid(O *);
-extern void fn_802060c0(Rn *);
-extern void fn_80206090(Rn *, int);
+extern void Rng_next(Rn *);
+extern void Rng_seed(Rn *, int);
 extern int Rng_int(Rn *, int);
 extern float Rng_float(Rn *);
 u8 Formation_update_scattered(O *o) {
@@ -21,8 +21,8 @@ u8 Formation_update_scattered(O *o) {
     int sg;
     if (Formation_is_settled(o)) return 1;
     if (Formation_update_grid(o)) {
-        fn_802060c0(&sda_m6630);
-        fn_80206090(&sda_m6630, sda_m6630.s);
+        Rng_next(&sda_m6630);
+        Rng_seed(&sda_m6630, sda_m6630.s);
         i = 0;
         off = 0;
         for (; i < o->capacity; i++, off += 4) {

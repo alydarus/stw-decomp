@@ -2,9 +2,9 @@
    Evidence: frees the array at +0x18 of the entity manager (80066bb4, 8006901c), which 80067368 allocates as "entity types". */
 #include "match/ctx.h"
 struct V { void *data; int n; };
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void EntityTypes_free(V *t) {
-    if (t->data) fn_80268d78(t->data);
+    if (t->data) Memory_Free(t->data);
     t->data = 0;
     t->n = 0;
 }

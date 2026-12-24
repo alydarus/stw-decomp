@@ -3,7 +3,7 @@
 typedef unsigned char u8;
 typedef struct { char p[0x58]; int x58; } E;
 typedef struct { char p[0x38]; int x38; char q[0x20e - 0x3c]; u8 n; char r[2]; u8 b211; char s[0x2dc - 0x212]; u8 f[0x30]; E *e[0x20]; } O;
-extern void fn_8014aa84(O *);
+extern void HydraHeads_RaiseNextHead(O *);
 static inline void mark(O *o, unsigned z) {
     unsigned i = z;
     for (; i < o->n; i++) {
@@ -18,5 +18,5 @@ void fn_8014a9ec(O *o, u8 flag) {
         o->x38 = 5;
         return;
     }
-    fn_8014aa84(o);
+    HydraHeads_RaiseNextHead(o);
 }

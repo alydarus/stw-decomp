@@ -27,7 +27,7 @@ extern G D_80358f58;
 extern Character *sda_m7708;    /* the player */
 extern "C" {
 void GridElement_character_killed(void *, Character *);
-void fn_8016419c(void *);
+void CombatManager_Reset(void *);
 void Character_SetAllianceGroup(Character *, int);
 void Character_ClearUseObject(Character *);
 void Highlight_StartDarken(void *);
@@ -42,7 +42,7 @@ void Character::Kill(Character *killer) {
     health = 0;
     GridElement_character_killed(body, this);
     if (f23a.b0) {
-        if (effect) fn_8016419c(effect);
+        if (effect) CombatManager_Reset(effect);
         return;
     }
     if (!killer && f239.b1 && Target(this) == sda_m7708) {

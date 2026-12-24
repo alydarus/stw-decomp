@@ -10,14 +10,14 @@ struct EntityManager {
 };
 extern char sda_m6ac8[8];    /* pointer and count */
 extern "C" {
-void fn_8017b13c(void *);
+void PickupManager_Draw(void *);
 void UseMarkers_Draw(void);
-void fn_801f73cc(void);
+void SpinningModels_Draw(void);
 void BallistaArray_Draw(void *);
 }
 extern "C" void EntityManager_Draw(EntityManager *m) {
-    if (m->pickup_manager) fn_8017b13c(m->pickup_manager);
+    if (m->pickup_manager) PickupManager_Draw(m->pickup_manager);
     UseMarkers_Draw();
-    fn_801f73cc();
+    SpinningModels_Draw();
     BallistaArray_Draw(sda_m6ac8);
 }

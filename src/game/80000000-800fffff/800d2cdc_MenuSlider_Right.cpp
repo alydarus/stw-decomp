@@ -39,12 +39,12 @@ struct MenuSlider {
     Hd *slot(u32 &k) { k += x18; u32 q = k >> 4; k -= q * 16; return &x14[q]; }
     void Right();
 };
-extern "C" void fn_8017fec0(void *);
+extern "C" void FxHandle2D_play(void *);
 void MenuSlider::Right()
 {
     if (*x24 < x28) {
         *x24 += x29;
-        if (x40) fn_8017fec0(x3c);
+        if (x40) FxHandle2D_play(x3c);
     }
     if (*x24 > x28) *x24 = x28;
     u32 k = 5;

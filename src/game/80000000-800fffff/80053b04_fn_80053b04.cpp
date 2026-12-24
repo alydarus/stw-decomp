@@ -19,7 +19,7 @@
 extern void *D_804792c0;
 extern "C" {
 int Character_ApplyDamage(Ch *victim, int amount, Ch *from, bool force);
-void fn_8015e46c(Ch *c, u32 snd, int type);
+void SoundSystem_PlayCharacterSound(Ch *c, u32 snd, int type);
 void Character_SpawnBloodCloud(void *e, const Ch *c);
 void Activities_StartDeathStanding_v1(HitActivity *t, Ch *from, const int *b);
 }
@@ -32,11 +32,11 @@ extern "C" int fn_80053b04(Ch *victim, Ch *from) {
     }
     if (Character_ApplyDamage(victim, amount, from, false) == 0) {
         if (victim->health.stats->f7a.can_be_beheaded) {
-            fn_8015e46c(victim, 0x21, -1);
+            SoundSystem_PlayCharacterSound(victim, 0x21, -1);
             victim->f233.f08 = 1;
             Character_SpawnBloodCloud(D_804792c0, victim);
         } else {
-            fn_8015e46c(victim, 0x10, -1);
+            SoundSystem_PlayCharacterSound(victim, 0x10, -1);
         }
         HitActivity *act = &victim->activity;
         act->set_0812();

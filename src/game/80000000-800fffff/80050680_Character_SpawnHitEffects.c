@@ -89,14 +89,14 @@ extern void Highlight_StartFlash(char *);
 extern f32 Rng_float(int *);
 extern void Character_SpawnGibs(O *);
 extern void Character_SpawnGibsVariant(O *);
-extern void fn_80206810(void *);
+extern void Order_Death_RequestGibs(void *);
 extern double cos(double);
 extern double sin(double);
-extern void fn_802223d8(void *, float *, C3 *);
+extern void EffectsManager_StartSkeletalHit(void *, float *, C3 *);
 extern void Character_SpawnBloodCloud(void *, O *);
 extern u8 Effects_IsNearCamera(void *, float *);
-extern void SpriteEffectsManager_StartBloodgush_801959cc(void *, O *, int, V4 *, s16, C3, int, int);
-extern void SpriteEffectsManager_StartBloodgush_801958f0(void *, O *, int, V4 *, int, C3, int, int);
+extern void SpriteEffectsManager_StartBloodgushAlongMotion(void *, O *, int, V4 *, s16, C3, int, int);
+extern void SpriteEffectsManager_StartBloodgushColliding(void *, O *, int, V4 *, int, C3, int, int);
 static inline float sq(float v) { return v * v; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void dustPos(V4 *v, float w) {
@@ -168,12 +168,12 @@ static inline C3 col(O *o) { return o->stats->gore_colour; }
 static inline void hitA(O *a, V4 *v, s16 n) {
     C3 c = col(a);
     int i = idx2(a);
-    if (Effects_IsNearCamera(sda_m69c0, &a->pos_x)) SpriteEffectsManager_StartBloodgush_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
+    if (Effects_IsNearCamera(sda_m69c0, &a->pos_x)) SpriteEffectsManager_StartBloodgushAlongMotion(sda_m6a54, a, i, v, n, c, 0, 1);
 }
 static inline void hitB(O *a, V4 *v, int n) {
     C3 c = col(a);
     int i = idx2(a);
-    if (Effects_IsNearCamera(sda_m69c0, &a->pos_x)) SpriteEffectsManager_StartBloodgush_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
+    if (Effects_IsNearCamera(sda_m69c0, &a->pos_x)) SpriteEffectsManager_StartBloodgushColliding(sda_m6a54, a, i, v, n, c, 1, 0);
 }
 void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five callers load f1; not read here */
 {
@@ -228,7 +228,7 @@ void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five
         case 0x40: {
             if (flag && (b->weapon_kind == 2 || a->char_type == 0x14 || a->char_type == 0x15)) {
                 Character_SpawnGibs(a);
-                fn_80206810(a->order_next);
+                Order_Death_RequestGibs(a->order_next);
                 return;
             }
             kind = 6;
@@ -240,7 +240,7 @@ void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five
         case 0x66:
             if (flag && a->stats->flags_7a.b1) {
                 Character_SpawnGibsVariant(a);
-                fn_80206810(a->order_next);
+                Order_Death_RequestGibs(a->order_next);
                 return;
             }
         case 0x45: case 0x48: case 0x49: case 0x4a:
@@ -275,7 +275,7 @@ void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five
         C3 c = sda2_m7924;
         Mtx *m = bone(a);
         set3(&p, m->m[3], m->m[7], m->m[11]);
-        fn_802223d8(sda_m69c0, &p.x, &c);
+        EffectsManager_StartSkeletalHit(sda_m69c0, &p.x, &c);
         return;
     }
     if (spec) {

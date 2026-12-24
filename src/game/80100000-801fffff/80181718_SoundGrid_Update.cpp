@@ -47,13 +47,13 @@ extern char D_8035b330[];
 extern void memset(void *, int, int);
 extern f32 fabsf_ptr(f32 *);
 extern VObj *EntityManager_get_entity_mapped(char *, void *);
-extern void *fn_801596c4(int, int);
+extern void *SoundTables_Pick(int, int);
 extern void fn_801806ac(C *, void *);
 extern void FxHandle_update(C *, V4 *);
 extern void FxHandle_play(C *, V4 *);
 extern void FxHandle_stop(C *);
 extern void SoundGrid_MergeArea(Cell *, u32, Cell *, W *);
-extern void fn_802647ec(Obj *);
+extern void SoundVoice_ApplyLevel(Obj *);
 extern u8 fn_80264810(Obj *);
 extern int __cvt_fp2unsigned(f32);
 }
@@ -93,12 +93,12 @@ static inline void ResetCell(Cell *cl, u32 x, u32 z) {
     }
 }
 static inline void Attach(C *c, B *b, V4 *v, u32 *pe) {
-    fn_801806ac(c, fn_801596c4(b->x1c, 0));
+    fn_801806ac(c, SoundTables_Pick(b->x1c, 0));
     FxHandle_play(c, v);
     if (c->xc) {
         Obj *o = *c->xc;
         o->x5c = 0.0f;
-        fn_802647ec(o);
+        SoundVoice_ApplyLevel(o);
     }
     *pe = b->x1c;
 }
@@ -524,7 +524,7 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                             if (nv < mx) nv = mx;
                         }
                         o->x5c = nv;
-                        fn_802647ec(o);
+                        SoundVoice_ApplyLevel(o);
                         FxHandle_update(c, &v);
                     }
                     if (d->xc) {
@@ -532,11 +532,11 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                         f32 t = o->x5c - d->x4->x34 / w->xdc;
                         if (t > 0.0f) {
                             o->x5c = t;
-                            fn_802647ec(o);
+                            SoundVoice_ApplyLevel(o);
                             FxHandle_update(d, &v);
                         } else {
                             o->x5c = 0.0f;
-                            fn_802647ec(o);
+                            SoundVoice_ApplyLevel(o);
                             FxHandle_stop(d);
                         }
                     }
@@ -546,14 +546,14 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                         f32 t = o->x5c - c->x4->x34 / w->xdc;
                         if (t <= 0.0f) {
                             o->x5c = 0.0f;
-                            fn_802647ec(o);
+                            SoundVoice_ApplyLevel(o);
                             FxHandle_stop(c);
                             *pe = 0;
                             b->x14 = b->x18 = -10000.0f;
                             b->x24 = 0;
                         } else {
                             o->x5c = t;
-                            fn_802647ec(o);
+                            SoundVoice_ApplyLevel(o);
                             FxHandle_update(c, &v);
                         }
                     }
@@ -562,12 +562,12 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                         f32 t = o->x5c - d->x4->x34 / w->xdc;
                         if (t <= 0.0f) {
                             o->x5c = 0.0f;
-                            fn_802647ec(o);
+                            SoundVoice_ApplyLevel(o);
                             FxHandle_stop(d);
                             *pe = 0;
                         } else {
                             o->x5c = t;
-                            fn_802647ec(o);
+                            SoundVoice_ApplyLevel(o);
                             FxHandle_update(d, &v);
                         }
                     }

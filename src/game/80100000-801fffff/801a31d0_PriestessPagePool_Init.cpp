@@ -13,10 +13,10 @@ extern "C" const char D_80300d30[];
 extern "C" char D_8038b774[];
 extern "C" void __ct__10SpritePageFv(void *, int);
 extern "C" void *__dt__10SpritePageFv(void *, s16);
-extern "C" void *fn_80268b30(u32 size, const char *file, const char *name, int line, u32 align);
-extern "C" void fn_80268d78(void *p);
+extern "C" void *Memory_Alloc(u32 size, const char *file, const char *name, int line, u32 align);
+extern "C" void Memory_Free(void *p);
 
-inline void *Alloc(u32 size) { return fn_80268b30(size, D_8032ea10, D_80300d30 + 0x180, 0x38, 4); }
+inline void *Alloc(u32 size) { return Memory_Alloc(size, D_8032ea10, D_80300d30 + 0x180, 0x38, 4); }
 
 struct Entry {
     void *buffer;
@@ -35,7 +35,7 @@ struct EntryArray {
 struct ByteArray {
     u8 *p;
     void set(u32 n) {
-        if (p) { fn_80268d78(p); p = 0; }
+        if (p) { Memory_Free(p); p = 0; }
         if (n) p = (u8 *)Alloc(n);
     }
 };

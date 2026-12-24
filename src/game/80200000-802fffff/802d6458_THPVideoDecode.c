@@ -38,7 +38,7 @@ extern void fn_802d71e8(void);
 extern u8 __THPReadQuantizationTable(void);
 extern u8 __THPReadScaneHeader(void);
 extern void __THPSetupBuffers(void);
-extern void fn_802d7488(void *, void *, void *);
+extern void __THPDecompressYUV(void *, void *, void *);
 
 s32 THPVideoDecode(void *file, void *tileY, void *tileU, void *tileV, void *work) {
     u8 all_done, status;
@@ -94,7 +94,7 @@ next_marker:
         if (all_done) break;
     }
     __THPSetupBuffers();
-    fn_802d7488(tileY, tileU, tileV);
+    __THPDecompressYUV(tileY, tileU, tileV);
     return 0;
 _err_no_input:
     return 25;

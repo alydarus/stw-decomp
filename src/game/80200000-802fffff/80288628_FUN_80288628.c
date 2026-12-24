@@ -7,7 +7,7 @@ typedef struct Node { int x0, x4; void *vtbl; } Node;
 typedef struct Spark { u8 pad0[0x14]; Node glow; } Spark;
 extern char D_80316CD0[];
 extern char D_80316CC4[];
-void fn_80268d78(void *);
+void Memory_Free(void *);
 
 Spark *__dt__5SparkFv(Spark *self, s16 dealloc) {
     if (self != NULL) {
@@ -18,7 +18,7 @@ Spark *__dt__5SparkFv(Spark *self, s16 dealloc) {
             }
         }
         if (dealloc > 0) {
-            fn_80268d78(self);
+            Memory_Free(self);
         }
     }
     return self;

@@ -19,9 +19,9 @@ struct Ent_CHARACTER_GROUP {    /* vtable 0x8032C214 */
     u32 pointCount;
     void SpawnAll();
 };
-extern "C" void fn_80172138(Ent_CHARACTER *);
+extern "C" void Ent_CHARACTER_spawn_default(Ent_CHARACTER *);
 void Ent_CHARACTER_GROUP::SpawnAll() {
     for (u32 i = 0; i < pointCount; i++) {
-        if (!points.data[i]->x91) fn_80172138(points.data[i]);
+        if (!points.data[i]->x91) Ent_CHARACTER_spawn_default(points.data[i]);
     }
 }

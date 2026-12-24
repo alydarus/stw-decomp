@@ -5,7 +5,7 @@
 
 extern "C" void EntityManager_Free(void *);
 extern "C" void EntityPointerArray_Free(void *);
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void PfLinkers_free(void *);
 extern "C" void Free__10IndexArrayFv(void *);
 extern "C" void EntityTypes_free(void *);
@@ -16,7 +16,7 @@ struct M0c { char p[0xc]; ~M0c() { EntityArray_free(this); } };
 struct M18 { char p[8]; ~M18() { EntityTypes_free(this); } };
 struct M20 { char p[8]; ~M20() { Free__10IndexArrayFv(this); } };
 struct M28 { char p[8]; ~M28() { PfLinkers_free(this); } };
-struct Arr { void *p; int a; unsigned n; ~Arr() { while (n != 0) n--; fn_80268d78(p); } };
+struct Arr { void *p; int a; unsigned n; ~Arr() { while (n != 0) n--; Memory_Free(p); } };
 struct Parser { char p[0x2c]; ~Parser(); };
 struct B { char p[8]; ~B() { EntityPointerArray_Free(this); } };
 struct EntityManager : Base {
@@ -32,6 +32,6 @@ struct EntityManager : Base {
     B b3f3c;
     B b3f44;
     ~EntityManager();
-    void operator delete(void *p) { fn_80268d78(p); }
+    void operator delete(void *p) { Memory_Free(p); }
 };
 EntityManager::~EntityManager() { EntityManager_Free(this); }

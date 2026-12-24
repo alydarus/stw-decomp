@@ -3,9 +3,9 @@
 #include "include/shared/character.h"
 extern void *sda_m7708;
 extern char D_803af484[];
-extern unsigned fn_8015b00c(void *);
-extern void fn_80159fc0(int, void *);
-extern void fn_80204340(void *, int, void *);
+extern unsigned Character_GetWeaponSoundClass(void *);
+extern void SoundSystem_PlayWeaponSound(int, void *);
+extern void SoundEvents_PlayOnCharacter(void *, int, void *);
 static inline int snd1(unsigned k) {
     int v;
     switch (k) {
@@ -19,10 +19,10 @@ static inline int snd1(unsigned k) {
     return v;
 }
 void CombatActivity_PlaySwingSound(ActivityData *o) {
-    unsigned k = fn_8015b00c(((void *)o->owner));
+    unsigned k = Character_GetWeaponSoundClass(((void *)o->owner));
     void *p = ((void *)o->owner);
     if (p != sda_m7708) {
-        fn_80159fc0(snd1(k), p);
+        SoundSystem_PlayWeaponSound(snd1(k), p);
     } else {
         int v;
         switch ((int)k) {
@@ -31,6 +31,6 @@ void CombatActivity_PlaySwingSound(ActivityData *o) {
         case 6: v = 0x40; break;
         default: v = 0x3e; break;
         }
-        fn_80204340(D_803af484, v, (p));
+        SoundEvents_PlayOnCharacter(D_803af484, v, (p));
     }
 }

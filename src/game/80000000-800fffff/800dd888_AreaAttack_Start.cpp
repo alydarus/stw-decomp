@@ -1,8 +1,8 @@
 /* AreaAttack_Start @ 800dd888  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair)
  * Xbox pair 0xd6360, same steps: set the flag bits at +0x3c, copy the position, store the type at +0x38 and
  * the defaults of +0x24/+0x28/+0x20; then by type: 1 copies the second vector to +0x10, sets new values and, with a
- * count, calls fn_80204340 (table D_803af484, entry 0x1c, player sda_m7708) and adds count/20 to +0x24; 0 and 2 set
- * +0x24 to count/25 with a floor of 3 (0 also calls fn_80204340); 3 copies the vector; 5 clears the top bit. Last, it
+ * count, calls SoundEvents_PlayOnCharacter (table D_803af484, entry 0x1c, player sda_m7708) and adds count/20 to +0x24; 0 and 2 set
+ * +0x24 to count/25 with a floor of 3 (0 also calls SoundEvents_PlayOnCharacter); 3 copies the vector; 5 clears the top bit. Last, it
  * clears +0x1b0/+0x1b1 and, with a target, stores it with its id (+0x6) and +0x232 and hands it to AreaAttack_MarkHit (inline on
  * Xbox, where the list sits at other offsets). Replaces the published version, which needed optimisation pragmas.
  * Grey decisions: the clamp uses the field directly (800ddae0/e4 store and reload it); the target is stored by an inline with its own null test (the DOL
@@ -37,7 +37,7 @@ struct O {
 extern "C" {
 extern Tab D_803af484;
 extern Player *sda_m7708;
-void fn_80204340(Tab *t, int idx, Player *p);
+void SoundEvents_PlayOnCharacter(Tab *t, int idx, Player *p);
 void AreaAttack_MarkHit(O *p, void *a);
 }
 
@@ -68,14 +68,14 @@ extern "C" void AreaAttack_Start(O *o, const V4 *a, Character *p, int type, V4 *
         o->x28 = 18.0f;
         o->x20 = 2.5f;
         if (n) {
-            fn_80204340(&D_803af484, 0x1c, sda_m7708);
+            SoundEvents_PlayOnCharacter(&D_803af484, 0x1c, sda_m7708);
             o->x24 += n / 20.0f;
         }
         break;
     case 0:
         if (n) {
             o->x24 = n / 25.0f;
-            fn_80204340(&D_803af484, 0x1c, sda_m7708);
+            SoundEvents_PlayOnCharacter(&D_803af484, 0x1c, sda_m7708);
             if (o->x24 < 3.0f) o->x24 = 3.0f;
         }
         o->b2 = 0;

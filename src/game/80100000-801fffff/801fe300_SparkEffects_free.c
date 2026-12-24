@@ -1,5 +1,5 @@
 /* SparkEffects_free @ 801fe300  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; names reset to offsets/addresses: Claude Sonnet 5.5; review and fixes: GPT-6.1 Sol) */
-/* Adapted from structural twin 80208ac8 (src/game/80200000-802fffff/80208ac8_FUN_80208ac8.c). */
+/* Adapted from structural twin 80208ac8 (src/game/80200000-802fffff/80208ac8_DeathfogPool_Free.c). */
 #include "match/ctx.h"
 
 typedef struct {
@@ -12,7 +12,7 @@ typedef struct {
 
 extern void *Spark_dtor(void *, s16);
 extern void __destroy_new_array(void *, void *(*)(void *, s16));
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void SpriteStore_Free(void *);
 
 void SparkEffects_free(S801fe300 *o) {
@@ -21,11 +21,11 @@ void SparkEffects_free(S801fe300 *o) {
         o->x8 = 0;
     }
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     if (o->x68) {
-        fn_80268d78(o->x68);
+        Memory_Free(o->x68);
         o->x68 = 0;
     }
     SpriteStore_Free(o->x10);

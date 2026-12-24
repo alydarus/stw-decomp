@@ -7,7 +7,7 @@
 extern int sda_m6630;
 extern "C" {
 float Rng_float(int *);
-void PriestessModule_stop(PriestessIdleModule *);
+void PriestessModule_reset(PriestessIdleModule *);
 void Activities_StartLevitate_v2(ActivityData *, Character *, float *, float *, int);
 void Activities_StartPowerDrain(ActivityData *, void *);
 void Activities_StartSuckPower(ActivityData *, Character *);
@@ -15,7 +15,7 @@ void Activities_StartLevitate_v1(ActivityData *, Character *, float *, int);
 u8 PriestessModule_is_way_clear(PriestessIdleModule *, u8);
 void Activities_StartLevitate_v3(ActivityData *, Character *, float *);
 void Activities_StartPowerballVolley(ActivityData *, Character *, int);
-void fn_80136414(SteeringHelper *, float *, float *, int);
+void SteeringHelper_set_goals(SteeringHelper *, float *, float *, int);
 void PriestessModule_act(PriestessIdleModule *m);
 }
 /* ends the running activity */
@@ -45,7 +45,7 @@ void PriestessModule_act(PriestessIdleModule *m) {
     Character *me;
     Character *target = m->base.target;
     if (target == 0) {
-        PriestessModule_stop(m);
+        PriestessModule_reset(m);
         return;
     }
     me = m->base.host;
@@ -116,7 +116,7 @@ void PriestessModule_act(PriestessIdleModule *m) {
     } else if (!me->state30c.b1) {
         m->flags.b1 = 1;
     }
-    fn_80136414(m->base.steering, &m->base.host->pos.x, &m->base.host->pos.x, 0);
+    SteeringHelper_set_goals(m->base.steering, &m->base.host->pos.x, &m->base.host->pos.x, 0);
     m->base.steering->flags65.b6 = 1;
     m->base.steering->radius = 2.0f;
     m->base.host->flags236.b5 = 1;

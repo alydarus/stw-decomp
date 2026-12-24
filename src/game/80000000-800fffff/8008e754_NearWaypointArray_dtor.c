@@ -8,14 +8,14 @@ typedef struct {
 } NearWaypointArray;
 
 void WaypointIndexBlock_Free(NearWaypointArray *);    /* frees the data */
-void fn_80268d78(void *);    /* operator delete */
+void Memory_Free(void *);    /* operator delete */
 
 NearWaypointArray *NearWaypointArray_dtor(NearWaypointArray *array, s16 free_it)
 {
     if (array) {
         WaypointIndexBlock_Free(array);
         if (free_it > 0) {
-            fn_80268d78(array);
+            Memory_Free(array);
         }
     }
     return array;

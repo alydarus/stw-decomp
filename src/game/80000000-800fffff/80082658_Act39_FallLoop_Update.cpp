@@ -49,15 +49,15 @@ extern void *sda_m6a54;
 extern float sda_m6dec;
 extern float sda_m7778;
 extern "C" {
-void SpriteEffectsManager_StartDust_801974e8(void *, V4 *);
+void SpriteEffectsManager_StartDustThud(void *, V4 *);
 void Character_TakeFallDamage(Character *, float);
-void fn_8015e46c(Character *, int, int);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
 void FxHandle_stop(Sound *);
 void FxHandle_update(Sound *, V3 *);
 void FxHandle_play(Sound *, V3 *);
 u8 fn_80264810(Stream *);
 void Character_ApplyDamage(Character *, int, void *, int);
-void fn_80206810(void *);
+void Order_Death_RequestGibs(void *);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 float fabsf_ptr(float *);
@@ -128,7 +128,7 @@ void Act39_FallLoop_Update(Thrown *t) {
                 float unset;
                 Joint *foot = &((Joint *)a->anim.bone_matrices)[3];
                 dust.Set(foot->m[0][3], foot->m[1][3], foot->m[2][3], unset);
-                SpriteEffectsManager_StartDust_801974e8(sda_m6a54, &dust);
+                SpriteEffectsManager_StartDustThud(sda_m6a54, &dust);
             }
         }
         r = 0;
@@ -150,7 +150,7 @@ void Act39_FallLoop_Update(Thrown *t) {
             case 3: case 4: case 9: case 10: scream = 0x14; break;
             }
         }
-        fn_8015e46c(t->base.owner, scream, -1);
+        SoundSystem_PlayCharacterSound(t->base.owner, scream, -1);
         if (t->sound.started) FxHandle_stop(&t->sound);
         a = t->base.owner;
         r = 0;
@@ -187,7 +187,7 @@ void Act39_FallLoop_Update(Thrown *t) {
             a = t->base.owner;
             if (!IsHeld(a)) {
                 if (!a->flags233.b1) Character_ApplyDamage(a, a->health.hp, 0, 1);
-                fn_80206810(((void *)t->base.owner->order_next));
+                Order_Death_RequestGibs(((void *)t->base.owner->order_next));
             }
         }
         t->base.owner->state30c.b0 = 1;

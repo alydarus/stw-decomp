@@ -70,9 +70,9 @@ struct Voice {
     void *sample;
 };
 extern "C" {
-void fn_802647ec(Voice *);
+void SoundVoice_ApplyLevel(Voice *);
 void SlideVolumeTo__5VoiceFff(Voice *, float, float);
-void fn_80267e38(Voice *, void *sample, int);
+void SoundStream_Play(Voice *, void *sample, int);
 }
 struct Channel {
     Voice *voice;
@@ -89,7 +89,7 @@ struct Sample {
 };
 struct Random { int state; };
 extern "C" {
-int fn_802060e0(Random *);           /* 0 to 99 */
+int Rng_percent(Random *);           /* 0 to 99 */
 int Rng_int(Random *, int top);  /* 0 to top */
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
@@ -159,7 +159,7 @@ void SoundTrigger::Play(const Vector &at, int kind) {
             u8 go;
             u8 c = chance;
             if (c == 100) go = 1;
-            else if (c >= fn_802060e0(&sda_m6630)) go = 1;
+            else if (c >= Rng_percent(&sda_m6630)) go = 1;
             else go = 0;
             if (go) {
                 Voice *voice = 0;
@@ -189,15 +189,15 @@ void SoundTrigger::Play(const Vector &at, int kind) {
                     voice->x74 = My_sqrtf(x20);
                     voice->x64 = 0.0f;
                     voice->x5c = x34;
-                    fn_802647ec(voice);
+                    SoundVoice_ApplyLevel(voice);
                     voice->x58 = x30;
-                    fn_802647ec(voice);
+                    SoundVoice_ApplyLevel(voice);
                     voice->priority = Round(priority);
                     Adjust(channel, x40, x34);
                     voice->at = at;
                     void *id = chosen;
                     voice->sample = id;
-                    if (voice->priority == 0) fn_80267e38(voice, id, 0);
+                    if (voice->priority == 0) SoundStream_Play(voice, id, 0);
                 }
             }
         }

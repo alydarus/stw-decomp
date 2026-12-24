@@ -6,9 +6,9 @@
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
-extern "C" void fn_800a1324(Health *);
+extern "C" void Tactics_StopAttackers(Health *);
 extern "C" void Character_SetVipMode(Character *c) {
     c->health.flags42.b1 = 0;
     c->health.mode = BM_VIP;
-    fn_800a1324(&c->health);
+    Tactics_StopAttackers(&c->health);
 }

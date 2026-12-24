@@ -30,7 +30,7 @@ struct FileRecord {
     PackedFile *pack;
     int packOffset;
 };
-extern "C" u32 EntLoad_TYPE_85_helper1(const u32 *, const u32 *);
+extern "C" u32 MinIntRef(const u32 *, const u32 *);
 extern "C" u32 File_ReadUnaligned(char *, u32, FileRecord *);
 extern "C" void CopyBytes(char *, u32, u32);
 extern "C" u32 PackedFile_Read(PackedFile *file, char *dst, u32 n);
@@ -47,7 +47,7 @@ u32 PackedFile_Read(PackedFile *file, char *dst, u32 n) {
         u32 avail, want;
         avail = file->v5() ? file->end - file->cur : 0;
         want = n;
-        bytesRead = EntLoad_TYPE_85_helper1(&want, &avail);
+        bytesRead = MinIntRef(&want, &avail);
         CopyBytes(dst, file->begin, bytesRead);
         file->cur += bytesRead;
         return bytesRead;

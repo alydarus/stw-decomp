@@ -2,7 +2,7 @@
  * Xbox pair 0x595d0: copies the colour at +0x116c to +0x1170 (Xbox +0x15d0 -> +0x15d4), clears five bytes, hands the
  * colour to the global at r13-0x7ff0 (the Xbox packs it as a D3D ARGB word from bytes 3,0,1,2 at 0x59602..0x59622,
  * hence r,g,b,a), calls 8024ee4c (Xbox 0x1988c0) and LightList_Reset with this (Xbox 0x5962f, ecx = esi), resets the
- * subobjects at +0x112c and +0x114c (inline on the Xbox), clears +0x1168 and calls fn_8024ff04.
+ * subobjects at +0x112c and +0x114c (inline on the Xbox), clears +0x1168 and calls Bling_DisableBlur.
  * The colour is copied byte by byte, as the DOL does (lbz/stb per channel): a field-wise operator=. */
 /* slowDown, zoom and glow as in SceneLighting of 800df4d4. */
 #include "match/ctx.h"
@@ -27,11 +27,11 @@ struct O {
 };
 
 extern "C" extern Rgba sda_m7ff0;
-extern "C" void fn_8024ee4c(void);
+extern "C" void Bling_ResetColour(void);
 extern "C" void LightList_Reset(O *o);
 extern "C" void SlowDown_Reset(void *arg0);
 extern "C" void Zoom_Reset(void *arg0);
-extern "C" void fn_8024ff04(void);
+extern "C" void Bling_DisableBlur(void);
 
 extern "C" void SceneLighting_Reset(O *o)
 {
@@ -42,10 +42,10 @@ extern "C" void SceneLighting_Reset(O *o)
     o->x1186 = 0;
     o->x1187 = 0;
     sda_m7ff0 = o->colour;
-    fn_8024ee4c();
+    Bling_ResetColour();
     LightList_Reset(o);
     SlowDown_Reset(o->slowDown);
     Zoom_Reset(o->zoom);
     o->glow_active = 0;
-    fn_8024ff04();
+    Bling_DisableBlur();
 }

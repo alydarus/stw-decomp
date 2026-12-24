@@ -18,7 +18,7 @@ struct H16 {
 #include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/NMWException.h"
 
 struct DT;
-extern "C" DT *fn_800730dc(DT *, short);
+extern "C" DT *FrameTime_dtor(DT *, short);
 static DestructorChain D_80360428;
 
 struct DT {
@@ -34,7 +34,7 @@ struct DT {
         x0 = 0.0f;
         x4 = 1.0f / 60.0f;
         x10 = 1.0f / 60.0f;
-        __register_global_object(this, reinterpret_cast<void *>(fn_800730dc), &D_80360428);
+        __register_global_object(this, reinterpret_cast<void *>(FrameTime_dtor), &D_80360428);
     }
 };
 

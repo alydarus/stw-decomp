@@ -22,8 +22,8 @@ typedef struct {
 extern G D_80358f58;
 struct Plasma { char data[0x750]; };
 extern struct Plasma D_803d6c24[];
-extern void fn_80201748(void *);
-extern int fn_8020192c(void *);
+extern void Plasma_StartSwarmLinks(void *);
+extern int Plasma_AllocBolt(void *);
 extern void SwarmSlot_init(Tgt *, int);
 extern void SwarmSlot_attach(Tgt *, Character *, Character *);
 static inline void clr(G *g, int z) {
@@ -40,8 +40,8 @@ void Swarm_start_on_target(Swarm *o, Character *target, Character *owner) {
     o->index = 0;
     o->owner = owner;
     x = &D_803d6c24[1];
-    fn_80201748(x);
-    for (j = 0; j < 8; j++) SwarmSlot_init(&o->e[j], fn_8020192c(x));
+    Plasma_StartSwarmLinks(x);
+    for (j = 0; j < 8; j++) SwarmSlot_init(&o->e[j], Plasma_AllocBolt(x));
     SwarmSlot_attach(&o->e[o->index], target, o->owner);
     o->index++;
     o->timer = 0.0f;

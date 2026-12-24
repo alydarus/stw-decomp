@@ -4,7 +4,7 @@
 
 typedef float f32;
 
-void fn_801001fc(f32 *, f32 *, f32);
+void Math_SinCos(f32 *, f32 *, f32);
 
 f32 *V2_Rotate(f32 *p, f32 farg0) {
 
@@ -14,7 +14,7 @@ f32 *V2_Rotate(f32 *p, f32 farg0) {
 
     f32 a = p[0];
 
-    fn_801001fc(&s, &c, farg0);
+    Math_SinCos(&s, &c, farg0);
 
     p[0] = p[0] * c - p[1] * s;
 

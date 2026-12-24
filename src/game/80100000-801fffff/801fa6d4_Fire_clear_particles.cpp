@@ -1,6 +1,6 @@
 /* Fire_clear_particles @ 801fa6d4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra, clean rewrite of a machine-tuned match)
  * Xbox pair 0x3ea70 (fire_effects2.cpp, unrolled there; the Xbox elements are larger): it releases the pool slot held
- * by every element of three 8-element arrays (slot id = -1, the same release as fn_80249fa8) and clears +0x34..+0x3c.
+ * by every element of three 8-element arrays (slot id = -1, the same release as GassedEffect_ReleaseSprites) and clears +0x34..+0x3c.
  * Grey decision: each array is read through a char * view of its base. Evidence: in all three loops the DOL adds the
  * running offset to the object and then loads the array displacement (0x801fa6e4/0x801fa6ec, 0x801fa718/0x801fa720,
  * 0x801fa74c/0x801fa754); plain indexing folds it into addi plus lwzx. */

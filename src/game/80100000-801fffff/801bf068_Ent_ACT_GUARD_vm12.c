@@ -11,10 +11,10 @@ typedef struct Ent_SET_USE_TARGET {
 } Ent_SET_USE_TARGET;
 
 void Entity_remove_from_update_list(Ent_SET_USE_TARGET *);
-void Entity_803301E8_reset(Ent_SET_USE_TARGET *);
+void TriggerArea_reset(Ent_SET_USE_TARGET *);
 
 void fn_801bf068(Ent_SET_USE_TARGET *target) {
-    Entity_803301E8_reset(target);
+    TriggerArea_reset(target);
     target->state = 0;
     target->victim = 0;
     Entity_remove_from_update_list(target);

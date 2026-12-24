@@ -24,13 +24,13 @@ extern World D_8035b330;
 extern char sda_m7c60[4], sda_m7c5c[4];
 extern char sda_m6630[4];
 extern int sda_m64c0;
-void fn_80229b48(Item *, char *);
-void fn_801780bc(void *, char *);
+void Ent_CHEST_SetState(Item *, char *);
+void Pickup_SetPosition(void *, char *);
 void Entity_set_enabled(void *, int);
 int Rng_range(char *, int, int);
 void EntityManager_spawn_pickup(World *, Item *, char *, int, int, void *, int, u16, void *);
 void Entity_trigger_target(Item *, Item *);
-u8 fn_80229ae0(Item *);
+u8 Ent_CHEST_CanCloseAgain(Item *);
 void fn_80066840(Item *);
 void OnAnimationFinished__9Ent_CHESTFv(Item *o);
 }
@@ -38,9 +38,9 @@ static inline int HasEffect24(const Item *o) { return o->effect == 0x18; }
 static inline int HasEffect(const Item *o) { return o->effect != 0; }
 void OnAnimationFinished__9Ent_CHESTFv(Item *o) {
     if (o->state == 2) {
-        fn_80229b48(o, sda_m7c60);
+        Ent_CHEST_SetState(o, sda_m7c60);
         if (o->model) {
-            fn_801780bc(o->model, o->position);
+            Pickup_SetPosition(o->model, o->position);
             Entity_set_enabled(o->model, 1);
         } else if (HasEffect24(o)) {
             u8 done = 0;
@@ -58,11 +58,11 @@ void OnAnimationFinished__9Ent_CHESTFv(Item *o) {
             EntityManager_spawn_pickup(&D_8035b330, o, o->position, o->effect, 10, 0, 0, o->number, 0);
         }
         Entity_trigger_target(o, o);
-        if (fn_80229ae0(o)) {
+        if (Ent_CHEST_CanCloseAgain(o)) {
             o->time = D_8035b330.time;
             fn_80066840(o);
         }
     } else {
-        fn_80229b48(o, sda_m7c5c);
+        Ent_CHEST_SetState(o, sda_m7c5c);
     }
 }

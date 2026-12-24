@@ -39,8 +39,8 @@ extern char *Sections_GetCurrent(char *);
 extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);
 extern void CopyBytes(void *, void *, u32);
-extern char *fn_80268b30(u32, char *, char *, int, int);
-extern void fn_80268d78(void *);
+extern char *Memory_Alloc(u32, char *, char *, int, int);
+extern void Memory_Free(void *);
 extern void EntryArray_Alloc_model_database(T *, u32, char *);
 extern void RigidBodyEntryArray_Alloc(char **, u32, char *);
 extern void RigidBodyEntry_Init(char *, R *, char *, u32, u32);
@@ -101,7 +101,7 @@ extern "C" void ModelDatabase_LoadRigidBodies(T *t) {
     { u32 hdr; rd(&st, &hdr, 4); size = (hdr >> 24) | (((hdr >> 8) & 0xff00) | ((hdr << 24) | ((hdr << 8) & 0xff0000))); }
     st.pos = st.base;
     if (st.pos < st.lo || st.end <= st.pos) vrefill(&st);
-    mem = fn_80268b30(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0xe4, 0x20);    /* "model_database.cpp" */
+    mem = Memory_Alloc(size + 0x10, D_80316cb0, &D_802ec9e0[0x1b2], 0xe4, 0x20);    /* "model_database.cpp" */
     {
         u32 r = (u32)mem % sda2_m7258;
         if (r == 0) p = (u32 *)mem;
@@ -133,5 +133,5 @@ extern "C" void ModelDatabase_LoadRigidBodies(T *t) {
             RigidBodyEntry_Init(t->xc + j * 0x10, r, ent(r->x100), r->x100, r->x104);
         }
     }
-    fn_80268d78(mem);
+    Memory_Free(mem);
 }

@@ -21,7 +21,7 @@ extern Ch *sda_m7708;
 struct Rnd { u32 seed; };
 extern Rnd D_80479650;
 extern "C" {
-void fn_8015a14c(int id, V3 *at, int c);
+void SoundSystem_PlayAt(int id, V3 *at, int c);
 f32 Rng_float(Rnd *rng);
 void Activities_StartTurnToStone(HitActivity *a, Ch *from, int amount, u8 down, u8 flag, f32 time);
 }
@@ -32,7 +32,7 @@ extern "C" void Character_TurnToStone(Ch *c, Ch *from, u8 heavy) {
     u8 down;
     if (c->f233.f80 || c->is_dead())
         return;
-    fn_8015a14c(0x43, &c->pos, 0);
+    SoundSystem_PlayAt(0x43, &c->pos, 0);
     if (c->char_type == 0x3f || c->char_type == 0x48) {
         c->order_cur->OnDamage(from, 0, 7, 0);
         return;

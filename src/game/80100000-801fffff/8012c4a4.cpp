@@ -9,7 +9,7 @@ struct SteeringHelper;
 typedef unsigned char u8;
 typedef unsigned long size_t;
 typedef void (*F)();
-extern "C" void fn_8012d07c(), fn_8012d09c(), fn_8012d0bc(), fn_8012d0dc();    /* the four handlers stored below */
+extern "C" void RangedModule_reset_handler(), RangedModule_stop_handler(), RangedModule_act_handler(), RangedModule_update_handler();    /* the four handlers stored below */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fad60
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -34,7 +34,7 @@ struct Q { int target; Character *owner; int shotCountdown; char pc[8]; u8 x14, 
     virtual ~Q(); int x1c;
     Q(Character *w) { owner = w; target = 0; float f = 0.1f * (float)owner->stats->missile_rof; if (f > 0.0f) shotCountdown = Rng_int(&sda_m6630, (int)(sda_m8000 * f)) + 1; else shotCountdown = 0; useShotParam = 0; x14 = 0; x16 = 0; } };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
-struct M { F update_cb; int late_update_cb; F run_cb, release_cb, reset_cb; int module_index; M() { update_cb = fn_8012d0dc; late_update_cb = 0; run_cb = fn_8012d0bc; release_cb = fn_8012d09c; reset_cb = fn_8012d07c; module_index = 0x16; } };
+struct M { F update_cb; int late_update_cb; F run_cb, release_cb, reset_cb; int module_index; M() { update_cb = RangedModule_update_handler; late_update_cb = 0; run_cb = RangedModule_act_handler; release_cb = RangedModule_stop_handler; reset_cb = RangedModule_reset_handler; module_index = 0x16; } };
 struct B_8031ccf0 : A_8031cd00, M {
     int x20; int x24; CombatManager *manager; Character *host; TargetModule *navigator; SteeringHelper *steering; short priority; u8 x3a; int target, x40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }

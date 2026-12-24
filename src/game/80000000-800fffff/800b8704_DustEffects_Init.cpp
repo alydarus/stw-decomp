@@ -23,15 +23,15 @@ extern char D_8031c1d0[];
 extern int sda13_m6630;
 extern T8 sda13_m7198, sda13_m71a0, sda13_m71b8, sda13_m71c0, sda13_m71c8, sda13_m71d0, sda13_m71d8, sda13_m71e0,
     sda13_m71e8, sda13_m71f0, sda13_m71f8, sda13_m7200, sda13_m7208, sda13_m7210, sda13_m7218, sda13_m7220, sda13_m7228, sda13_m7230;
-void fn_800bc5c8(void);
-void fn_800bc5cc(void);
+void DustParticle_ctor(void);
+void DustParticle_dtor(void);
 void __ct__4Vec4Fv(void *);
 int stricmp(void *, char *);
 void __as__13Elem_800bc6a8FRC13Elem_800bc6a8(void *, Rec *);
 void __destroy_new_array(void *, void *);
-void *fn_80268b30(u32, char *, char *, int, int);
+void *Memory_Alloc(u32, char *, char *, int, int);
 void *__construct_new_array(void *, void *, void *, int, u32);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 void Add__8NeedListFRC1E(M *, L *);
 void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 void fn_800b9c28(void *, void *, void *);
@@ -56,7 +56,7 @@ static const char *earlierText[1] = {
     "app_smoke",
 };
 
-static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     int off;
     u32 cnt;
@@ -102,19 +102,19 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     o->x48 = (u32)(o->x4 + 15) >> 4;
     n = o->x4;
     if (o->x8) {
-        __destroy_new_array(o->x8, fn_800bc5cc);
+        __destroy_new_array(o->x8, DustParticle_dtor);
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = (char *)__construct_new_array(fn_80268b30(n * 0x20 + 0x10, D_8031c1d0, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_800bc5c8, fn_800bc5cc, 0x20, n);
+        o->x8 = (char *)__construct_new_array(Memory_Alloc(n * 0x20 + 0x10, D_8031c1d0, "GC_HW2_Release_Prefix.h", 0x38, 4), DustParticle_ctor, DustParticle_dtor, 0x20, n);
     }
     n2 = o->x4;
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     if (n2) {
-        o->xc = (void **)fn_80268b30(n2 * 4, D_8031c1d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->xc = (void **)Memory_Alloc(n2 * 4, D_8031c1d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->x4; k++) {
         j = k;

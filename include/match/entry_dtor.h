@@ -15,7 +15,7 @@ typedef struct StaticModel {
 extern const char D_80316CC4[];
 extern const char D_80316CD0[];
 
-void fn_80268d78(void *block);    /* heap free */
+void Memory_Free(void *block);    /* heap free */
 
 static inline void Item_800641cc_dtor(StaticModel *e) {
     if (e != NULL) {

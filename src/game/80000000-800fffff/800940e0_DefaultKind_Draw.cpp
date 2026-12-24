@@ -38,7 +38,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" {
 void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
-int fn_8020e020(LodMeshes *, Matrix44 *bones, const V4 *to_eye, int, bool);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
+int LodMeshes_Draw(LodMeshes *, Matrix44 *bones, const V4 *to_eye, int, bool);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
 extern TextureFile *D_8038b21c[];
 extern LodMeshes *D_8038b370[];
 }
@@ -59,7 +59,7 @@ void DefaultKind::Draw() {
                     bound = 1;
                 }
                 CharacterLighting_Apply(&(*(Fade *)&c->highlights), 0);
-                fn_8020e020(D_8038b370[type], ((Matrix44 *)c->anim.bone_matrices), &c->to_eye, (u8)(c->health.flags42.b0 != 0), !c->flags23a.b6);
+                LodMeshes_Draw(D_8038b370[type], ((Matrix44 *)c->anim.bone_matrices), &c->to_eye, (u8)(c->health.flags42.b0 != 0), !c->flags23a.b6);
             }
         }
     }

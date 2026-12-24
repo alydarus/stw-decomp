@@ -44,7 +44,7 @@ struct V4 {
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
 
-/* 16 floats with no constructor: Init__1OFi copies a matrix into it and fn_80213f38 rebuilds it */
+/* 16 floats with no constructor: Init__1OFi copies a matrix into it and HighlightMarkers_Update rebuilds it */
 struct M16 {
     f32 m[4][4];
 };
@@ -54,7 +54,7 @@ static U16Obj sda_m65c4(0x4000);
 static Rgb5a1 D_803dfa20[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static Mtx44 D_803dfa2c(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 M16 D_803dfa6c;
-/* fn_80213838 reads this table */
+/* HighlightMarker_Start reads this table */
 V4 D_803dfaac[3] = {
     V4(0.6632251f, 0.41887906f, 0.0f),
     V4(0.8377581f, 5.2185345f, 2.2165682f),

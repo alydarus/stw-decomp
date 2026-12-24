@@ -1,8 +1,8 @@
 /* MeleeModule_update @ 80142698  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/melee_module.h"
-void fn_80142804(MeleeModule *);
-void fn_80143060(MeleeModule *);
+void MeleeModule_run_state(MeleeModule *);
+void MeleeModule_read_notes(MeleeModule *);
 
 void fn_80142698(MeleeModule *m) {
     f32 t;
@@ -18,7 +18,7 @@ void fn_80142698(MeleeModule *m) {
         answer = 0;
     }
     if ((s8)answer != 0) {
-        fn_80143060(m);
+        MeleeModule_read_notes(m);
     }
     c2 = m->base.manager;
     if (c2->melee_flag == 1) {
@@ -29,5 +29,5 @@ void fn_80142698(MeleeModule *m) {
     } else {
         m->attack_timer = 0.0f;
     }
-    fn_80142804(m);
+    MeleeModule_run_state(m);
 }

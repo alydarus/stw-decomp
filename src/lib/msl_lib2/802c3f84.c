@@ -1,4 +1,4 @@
-/* 802c3f84 EXACT GC/2.7 -O4,p -use_lmw_stmw on -common off -str reuse,readonly -inline auto - worker CH (g) func fn_802c3f84 from smLIB2_802c3f84.c */
+/* 802c3f84 EXACT GC/2.7 -O4,p -use_lmw_stmw on -common off -str reuse,readonly -inline auto - worker CH (g) func allocate_from_fixed_pools from smLIB2_802c3f84.c */
 //@ 802c3f84 lib2
 typedef struct FixBlock {
     struct FixBlock *prev_;
@@ -20,8 +20,8 @@ typedef struct __mem_pool_obj {
     FixStart fix_start[6];
 } __mem_pool_obj;
 static const unsigned long fix_pool_sizes[] = {4, 12, 20, 36, 52, 68};
-extern void *fn_802c44e8(__mem_pool_obj *, unsigned long, unsigned long *);
-extern void *fn_802c45c0(__mem_pool_obj *, unsigned long);
+extern void *soft_allocate_from_var_pools(__mem_pool_obj *, unsigned long, unsigned long *);
+extern void *allocate_from_var_pools(__mem_pool_obj *, unsigned long);
 static inline unsigned long msize_inline(void *ptr) {
     if (!(*(unsigned long *)((char *)ptr - 4) & 1)) {
         return (*(FixBlock **)((char *)ptr - 4))->client_size_;
@@ -56,7 +56,7 @@ static inline void FixBlock_construct(FixBlock *ths, FixBlock *prev, FixBlock *n
     ths->start_ = (FixSubBlock *)chunk;
     ths->n_allocated_ = 0;
 }
-void *fn_802c3f84(__mem_pool_obj *pool_obj, unsigned long size) {
+void *allocate_from_fixed_pools(__mem_pool_obj *pool_obj, unsigned long size) {
     unsigned long i = 0;
     FixSubBlock *p;
     FixStart *fs;
@@ -76,7 +76,7 @@ void *fn_802c3f84(__mem_pool_obj *pool_obj, unsigned long size) {
         }
         nsave = n;
         while (n >= 10) {
-            newblock = fn_802c44e8(pool_obj, n * (fix_pool_sizes[i] + sizeof(FixSubBlock *)) + sizeof(FixBlock), &size_received);
+            newblock = soft_allocate_from_var_pools(pool_obj, n * (fix_pool_sizes[i] + sizeof(FixSubBlock *)) + sizeof(FixBlock), &size_received);
             if (newblock != 0) {
                 break;
             }
@@ -87,7 +87,7 @@ void *fn_802c3f84(__mem_pool_obj *pool_obj, unsigned long size) {
             }
         }
         if (newblock == 0 && n < nsave) {
-            newblock = fn_802c45c0(pool_obj, nsave * (fix_pool_sizes[i] + sizeof(FixSubBlock *)) + sizeof(FixBlock));
+            newblock = allocate_from_var_pools(pool_obj, nsave * (fix_pool_sizes[i] + sizeof(FixSubBlock *)) + sizeof(FixBlock));
             if (newblock == 0) {
                 return 0;
             }

@@ -19,14 +19,14 @@ void *__ct__10D_80313778Fv(void *);
 M2C_UNK fn_8002ecd4(void *, char *, char *);
 M2C_UNK Ent_ACT_USE_init(void *, s32);
 M2C_UNK EntityZone_add_entity(void *, void *);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_8026a618(S8026a618 *arg0, S8026a618b **arg1) {
     void *var_r31;
     S8026a618b *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = fn_80268b30(0x60, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x60, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__10D_80313778Fv(var_r31);
     }

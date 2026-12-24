@@ -1,6 +1,6 @@
 /* Acta0_Hydra160_Update @ 80154e0c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    AI-generated. Clean rewrite of the catalogued source. Aims the
-   owner's entity at the point held at +0x1bc of the object returned by fn_80155e18: the offset from the entity's
+   owner's entity at the point held at +0x1bc of the object returned by HydraHeads_Get: the offset from the entity's
    position (+0x14) is stored as its direction at +0x24, or a zero vector when the squared distance is below 4.0;
    then bit 0x04 of the flags at +0x236 is set.
    - Grey calls, both with DOL evidence: (1) the target is copied whole to a stack Direction4 that is never read back
@@ -21,12 +21,12 @@ struct V4 {
 #include "include/shared/character.h"
 typedef unsigned char u8;
 struct R { char p0[0x1bc]; V4 v; };
-extern "C" R *fn_80155e18();
+extern "C" R *HydraHeads_Get();
 extern "C" void Acta0_Hydra160_Update(ActivityData *o);
 void Acta0_Hydra160_Update(ActivityData *o)
 {
     Character *e = o->owner;
-    R *r = fn_80155e18();
+    R *r = HydraHeads_Get();
     V4 tgt;
     V4 *t = &tgt;
     *t = r->v;

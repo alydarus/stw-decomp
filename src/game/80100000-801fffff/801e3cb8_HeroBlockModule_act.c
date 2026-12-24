@@ -4,9 +4,9 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-void fn_8012f3d0(BlockModule *);
+void BlockModule_act(BlockModule *);
 
 void HeroBlockModule_act(PowerBlockModule *module) {
-    fn_8012f3d0(&module->block);
+    BlockModule_act(&module->block);
     module->block.next_time = 0.0f;
 }

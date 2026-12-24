@@ -34,8 +34,8 @@ extern u32 sda_m662c;
 extern char D_8038d9e0[];
 extern M44 D_803cc888;
 f32 Random_float(u32 *seed);
-void fn_800e0028(void *, Vec4 *, float);
-void Activities_StartFrazzedByPower(ActivitySlot *, Character *, float);
+void LightList_StartPowerHitFlash(void *, Vec4 *, float);
+void Activities_StartFrazzledByPower(ActivitySlot *, Character *, float);
 }
 
 inline static M44 *bone(Character *a)
@@ -66,12 +66,12 @@ extern "C" void SwarmSlot_attach(O *o, Character *a, Character *p)
         o->entity_uid = a->uid;
     o->entity->flags23b.b4 = 1;
     ((S24c &)o->entity->activity).set_bits();
-    Activities_StartFrazzedByPower(&o->entity->activity, p, 1.0f);
+    Activities_StartFrazzledByPower(&o->entity->activity, p, 1.0f);
     if (o->entity->flags233.b5) {
         f32 t = Random_float(&sda_m662c);
         Vec4 v;
         Pos(&v, bone(o->entity));
-        fn_800e0028(D_8038d9e0, &v, t);
+        LightList_StartPowerHitFlash(D_8038d9e0, &v, t);
     }
     o->flags.b1 = 1;
     o->flags.b0 = 1;

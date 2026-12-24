@@ -1,7 +1,7 @@
 /* LoadLog_Mark @ 80205df0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
  * The catalogue names this function only `fn`; it is written here under the usual fn_<address> name.
  * Appends a named mark to a 50-entry table of {name, time, delta} (12 bytes) and prints the entry. On the first
- * call it sets the started byte, allocates the table through fn_80205f98 (50 entries), stores fn_80269130() at +4
+ * call it sets the started byte, allocates the table through LoadLogEntries_Alloc (50 entries), stores Memory_GetFreeBytes() at +4
  * and fills and prints entry 0. A set byte at +1 turns the whole function off.
  * Shape from the Xbox counterpart 0xf80a0: a method on the object (this in ecx), the table allocated with
  * 0x258 = 50 * 12 bytes and 50 stored at +0xc, and each entry printed by the method 0xf8030 with its index (pushed
@@ -38,8 +38,8 @@ struct T80205df0 {
 };
 
 extern char D_80305e70[];
-extern "C" void memory_log_new_80205f98(A80205df0 *a, int n, char *name);
-extern "C" int fn_80269130(void);
+extern "C" void LoadLogEntries_Alloc(A80205df0 *a, int n, char *name);
+extern "C" int Memory_GetFreeBytes(void);
 extern "C" int sprintf(char *s, const char *format, ...);
 
 inline void T80205df0::xf8030(u32 i) {
@@ -53,8 +53,8 @@ extern "C" void Mark__7LoadLogFPCc(T80205df0 *o, char *name) {
     }
     if (o->x0 == 0) {
         o->x0 = 1;
-        memory_log_new_80205f98(&o->x8, 50, D_80305e70 + 0x18c);
-        o->x4 = fn_80269130();
+        LoadLogEntries_Alloc(&o->x8, 50, D_80305e70 + 0x18c);
+        o->x4 = Memory_GetFreeBytes();
         o->x8[0].x4 = 0;
         o->x8[0].x0 = D_80305e70 + 0x1a3;
         o->x8[0].x8 = 0;

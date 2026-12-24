@@ -25,14 +25,14 @@ static const char *const pre_[] = {
 "GC_HW2_Release_Prefix.h"
 };
 extern "C" char D_8032ea68[];
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void __destroy_new_array(void *, void *);
-extern "C" void fn_801a81f8(void);
-extern "C" void fn_801a7cb8(void);
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+extern "C" void ParticleEmitterStateList_ctor(void);
+extern "C" void ParticleEmitterStateList_dtor(void);
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E { int a, b; };
-static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_801a81f8, (void *)fn_801a7cb8, 8, c); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)ParticleEmitterStateList_ctor, (void *)ParticleEmitterStateList_dtor, 8, c); }
 struct MidFlowList { int n; E *d; void Push(const E &v); };
 void MidFlowList::Push(const E &v) {
     E *tmp = 0;
@@ -40,13 +40,13 @@ void MidFlowList::Push(const E &v) {
     if (d) {
         tmp = newarr(n);
         for (i = 0; i < n; i++) tmp[i] = d[i];
-        __destroy_new_array(d, (void *)fn_801a7cb8);
+        __destroy_new_array(d, (void *)ParticleEmitterStateList_dtor);
     }
     d = newarr(n + 1);
     i = 0;
     if (tmp) {
         for (; i < n; i++) d[i] = tmp[i];
-        __destroy_new_array(tmp, (void *)fn_801a7cb8);
+        __destroy_new_array(tmp, (void *)ParticleEmitterStateList_dtor);
     }
     d[i] = v;
     n++;

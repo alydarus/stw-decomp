@@ -58,12 +58,12 @@ extern float sda13_m8000;
 extern const float sda2_m5708; // 0.0f; DOL compare loads it as an operand (literal 0.0f is commuted)
 void memset(void *, int, int);
 void SoundScript_Read(void *, void *, int);
-void *fn_80268b30(u32, char *, const char *, int, int);
+void *Memory_Alloc(u32, char *, const char *, int, int);
 int __cvt_fp2unsigned(float);
 int sprintf(char *, const char *, ...);
 char *strcpy(char *, const char *);
 u32 strlen(const char *);
-int fn_802d2168(const char *, const char *, u32);
+int strnicmp(const char *, const char *, u32);
 int stricmp(const char *, const char *);
 }
 
@@ -150,7 +150,7 @@ static inline void reset(State *s)
 
 static inline void mkname(char *d, char *s)
 {
-    if (fn_802d2168(s, "\\PACK\\", strlen("\\PACK\\")) == 0)
+    if (strnicmp(s, "\\PACK\\", strlen("\\PACK\\")) == 0)
         sprintf(d, "\\%s%s", D_803afdf4, s + strlen("\\PACK\\"));
     else
         strcpy(d, s);
@@ -161,7 +161,7 @@ static inline Node *newnode(Node *prev)
     int save = sda13_m61a0;
     Node *n;
     sda13_m61a0 = 0x20;
-    n = (Node *)fn_80268b30(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    n = (Node *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (n) {
         n->name = 0;
         n->x4 = 0xff;
@@ -177,7 +177,7 @@ static inline Node *newtail(void)
     int save = sda13_m61a0;
     Node *n;
     sda13_m61a0 = 0x20;
-    n = (Node *)fn_80268b30(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    n = (Node *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (n) {
         Node *p = sda13_m6cb0.tail;
         n->name = 0;
@@ -296,7 +296,7 @@ extern "C" void SoundScript_Parse(void *in, CB cb, int ctx)
                     sda13_m6cb0.tail = n;
                 }
                 n = sda13_m6cb0.tail;
-                n->name = (char *)fn_80268b30(strlen(name) + 1, D_8032e2c8, "game_sound_loading.cpp", 0x427, 4);
+                n->name = (char *)Memory_Alloc(strlen(name) + 1, D_8032e2c8, "game_sound_loading.cpp", 0x427, 4);
                 strcpy(n->name, name);
                 n->x4 = i;
             }

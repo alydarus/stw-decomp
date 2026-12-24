@@ -19,7 +19,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" char D_803C6124[];
 extern "C" char D_803A912C[];
-extern "C" void fn_8015bd38(void *, Character *);
+extern "C" void QueueSet_RemoveCharacter(void *, Character *);
 extern "C" void WeaponTrails_StopTemporary(void *, Character *);
 struct SingleCharacterKind : CharacterKind {
     char p54[0xef4];
@@ -29,7 +29,7 @@ struct SingleCharacterKind : CharacterKind {
     void Remove(Character *c);    /* vtable slot +0x4c */
 };
 void SingleCharacterKind::Remove(Character *c) {
-    fn_8015bd38(D_803A912C, character);
+    QueueSet_RemoveCharacter(D_803A912C, character);
     character = 0;
     if (group) WeaponTrails_StopTemporary(D_803C6124, c);
 }

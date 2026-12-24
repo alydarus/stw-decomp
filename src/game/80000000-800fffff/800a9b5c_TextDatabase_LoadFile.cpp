@@ -44,8 +44,8 @@ extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
-extern "C" char *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" char *Memory_Alloc(u32, char *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" void *Convert__12TextDatabaseFPUsii(O *, char *, u32, int);
 extern "C" void TextDatabase_ParseEntries(O *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
@@ -73,7 +73,7 @@ static const char *earlierText[13] = {
     "DATA\\TEXT\\",
     "\\",
 };
-inline char *Alloc(u32 s) { return fn_80268b30(s, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline char *Alloc(u32 s) { return Memory_Alloc(s, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 extern "C" void TextDatabase_LoadFile(O *o, char *name) {
     T tmp;
     u8 ok;
@@ -94,6 +94,6 @@ extern "C" void TextDatabase_LoadFile(O *o, char *name) {
         Close__10PackedFileFv(&f);
     }
     o->x18 = Convert__12TextDatabaseFPUsii(o, buf, n + 2, o->x0);
-    fn_80268d78(buf);
+    Memory_Free(buf);
     TextDatabase_ParseEntries(o, o->x18);
 }

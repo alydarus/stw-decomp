@@ -33,10 +33,10 @@ struct CastorKind : SingleCharacterKind {    /* vtable 0x8031B100 */
     virtual void Draw();                 /* +54 */
     virtual ~CastorKind();               /* +44 0x8009868c */
 };
-extern "C" void fn_8020a9b8(Mesh *, void *bone_matrices, int, int);
+extern "C" void CharacterMesh_Draw(Mesh *, void *bone_matrices, int, int);
 void CastorKind::Draw() {
     if (character) {
         SingleCharacterKind::Draw();
-        if (character->flags233.b2) fn_8020a9b8(&spear[0], character->bone_matrices, 1, 0);
+        if (character->flags233.b2) CharacterMesh_Draw(&spear[0], character->bone_matrices, 1, 0);
     }
 }

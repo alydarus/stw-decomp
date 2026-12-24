@@ -31,8 +31,8 @@ void WeaponVolume_world_points_single(int *, V4 *, M44 *);
 void WeaponVolume_world_points(int *, int, V4 *, M44 *);
 void ShieldVolume_world_points_single(int *, V4 *, M44 *);
 void ShieldVolume_world_points(int *, int, V4 *, M44 *);
-void fn_800e0268(char *, V4 *);
-void fn_80222624(void *, V4 *, int);
+void LightList_StartSparkFlash(char *, V4 *);
+void EffectsManager_StartBlockSparks(void *, V4 *, int);
 static inline M44 *bone(Character *o, int id) {
     Skeleton *sk = o->anim.skeleton;
     if (sk == 0) return &D_80350938;
@@ -83,7 +83,7 @@ void Character_SpawnBlockSparks(Character *a, Character *b) {
             }
         }
         p = &aa[k];
-        fn_800e0268(D_8038d9e0, p);
-        fn_80222624(sda_m69c0, p, b->weapon_kind);
+        LightList_StartSparkFlash(D_8038d9e0, p);
+        EffectsManager_StartBlockSparks(sda_m69c0, p, b->weapon_kind);
     }
 }

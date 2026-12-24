@@ -9,11 +9,11 @@ typedef struct SceneLighting {
 } SceneLighting;
 
 extern Color sda13_m7ff0;
-void fn_8024fef8(Color *);
+void Bling_EnableBlur(Color *);
 
 void fn_800dfb8c(SceneLighting *scene) {
     Color color = { 0x96, 0x96, 0x96, 0x80 };
-    fn_8024fef8(&color);
+    Bling_EnableBlur(&color);
     sda13_m7ff0.r = scene->base.r;
     sda13_m7ff0.g = scene->base.g;
     sda13_m7ff0.b = scene->base.b;

@@ -12,11 +12,11 @@ typedef struct Channel {
 } Channel;
 
 extern Channel D_803d6c24[3];
-void fn_8020182c(Channel *);
+void Plasma_StopSwarmLinks(Channel *);
 
 void Swarm_stop(Squad *squad) {
     if (squad->active) {
-        fn_8020182c(&D_803d6c24[1]);
+        Plasma_StopSwarmLinks(&D_803d6c24[1]);
         squad->active = 0;
     }
 }

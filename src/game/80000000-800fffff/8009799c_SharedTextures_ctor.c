@@ -12,8 +12,8 @@ extern char D_8031af98[];
 extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
 extern void TextureSet_Load(char *, R **);
-extern void *fn_80268b30(int, char *, char *, int, int);
-extern void fn_8020e388(Q *, char *);
+extern void *Memory_Alloc(int, char *, char *, int, int);
+extern void CharacterTexture_Load(Q *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -58,7 +58,7 @@ static const char *earlierText[30] = {
     "1",
     "2",
 };
-static inline void *nw(int n) { return fn_80268b30(n, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+static inline void *nw(int n) { return Memory_Alloc(n, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 void *SharedTextures_ctor(void *o) {
     if (sda_m72db == 0) {
         char buf[0x100];
@@ -83,7 +83,7 @@ void *SharedTextures_ctor(void *o) {
             q->x4 = 0;
         }
         sda_m72d8 = q;
-        fn_8020e388(q, buf);
+        CharacterTexture_Load(q, buf);
         sda_m72db = 1;
     }
     return o;

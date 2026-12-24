@@ -37,10 +37,10 @@ struct UpdateListEntity : Entity {    /* vtable 0x8031B858; can be switched on a
 extern "C" {
 void Clear__9ByteArrayFv(struct ByteArray *);
 void Free__10IndexArrayFv(struct IntArray *);
-void fn_80177bb8(struct IdArray *);
+void EntityIdSpan_Clear(struct IdArray *);
 }
 /* arrays of this class; each is emptied by a function of its own */
-struct IdArray { int *item; u32 count; ~IdArray() { fn_80177bb8(this); } };
+struct IdArray { int *item; u32 count; ~IdArray() { EntityIdSpan_Clear(this); } };
 struct ByteArray { u8 *item; u32 count; ~ByteArray() { Clear__9ByteArrayFv(this); } };
 struct IntArray { int *item; u32 count; ~IntArray() { Free__10IndexArrayFv(this); } };
 struct Ent_RELAY : UpdateListEntity {    /* vtable 0x8032D3A8 */
@@ -57,14 +57,14 @@ extern "C" {
 void fn_80066840(Entity *);    /* switches an entity on */
 void Entity_remove_from_update_list(Entity *);    /* switches it off */
 u8 Entity_is_enabled(Entity *);      /* enabled, with its parents */
-void fn_80175be4(Ent_RELAY *);
-void fn_80175c84(Ent_RELAY *);
+void Ent_RELAY_roll_delays(Ent_RELAY *);
+void Ent_RELAY_flush_pending(Ent_RELAY *);
 }
 void Ent_RELAY::Trigger(Entity *by) {
     if (Entity_is_enabled(this)) {
-        if (active) fn_80175c84(this);
+        if (active) Ent_RELAY_flush_pending(this);
         Entity_remove_from_update_list(this);
-        fn_80175be4(this);
+        Ent_RELAY_roll_delays(this);
         who = by;
         fn_80066840(this);
         Activated();

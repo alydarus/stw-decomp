@@ -9,8 +9,8 @@ extern char D_8035b330[];
 extern void Entity_trigger_self(O *);
 extern void RigidBody_Reset(E *);
 extern void EntityManager_trigger(void *, void *, O *);
-extern void fn_80232044(O *);
-extern void fn_80232220(O *);
+extern void Ent_ANIM_COMPOUND_UpdateParts(O *);
+extern void Ent_ANIM_COMPOUND_UpdateCollision(O *);
 void OnAnimationFinished__17Ent_ANIM_COMPOUNDFv(O *o) {
     switch (o->b98) {
     case 1:
@@ -26,6 +26,6 @@ void OnAnimationFinished__17Ent_ANIM_COMPOUNDFv(O *o) {
 
         break;
     }
-    fn_80232044(o);
-    fn_80232220(o);
+    Ent_ANIM_COMPOUND_UpdateParts(o);
+    Ent_ANIM_COMPOUND_UpdateCollision(o);
 }

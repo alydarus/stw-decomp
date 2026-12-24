@@ -59,8 +59,8 @@ extern "C" void Entity_trigger_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" u8 fn_80264810(H *);
 extern "C" void FxHandle_play(unsigned int *, char *);
-extern "C" u8 fn_80233294(K *);
-extern "C" void fn_802332a4(K *, Character *);
+extern "C" u8 Ent_SHRINE_HasPower(K *);
+extern "C" void Ent_SHRINE_GivePower(K *, Character *);
 extern "C" void Activities_StopPray(ActivityData *);
 extern "C" void fn_80021a80(ActivityData *, K *);
 inline static void inl(Order *a)
@@ -111,13 +111,13 @@ extern "C" void Order_PrayAtShrine_Think(Order *a)
       r = 0;
       if (D_80385940[i].f0.b5 && D_80385970[i].f0.b5) r = 1;
     } else r = 0;
-    if (!r || !fn_80233294(a->x54) || !a->x54->x108(a->x20)) {
+    if (!r || !Ent_SHRINE_HasPower(a->x54) || !a->x54->x108(a->x20)) {
       ActivityData *s = &a->x20->activity.data;
       if (s->id == 0x6b) Activities_StopPray(s);
       inl(a);
     } else {
       if (a->x58 < sda2_m7c70) {
-        fn_802332a4(a->x54, a->x20);
+        Ent_SHRINE_GivePower(a->x54, a->x20);
         a->x58 = sda2_m7bc0;
       }
       {

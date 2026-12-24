@@ -142,17 +142,17 @@ int fn_802c9f14(char *, const char *, ...);
 void __ct__10UNI_STRINGFPCc(Str *, char *);
 char *c_str__10UNI_STRINGFv(Str *);
 void __dt__10UNI_STRINGFv(Str *, int);
-void *fn_80268b30(int, char *, const char *, int, int);
-int fn_80268d78(void *);
+void *Memory_Alloc(int, char *, const char *, int, int);
+int Memory_Free(void *);
 void SoundScript_Parse(u8 *, void *, int);
 void SoundScript_OnGlobalRecord(void);
 void SoundScript_LoadFotg(void);
 void fn_8015bbb8(char *);
 void fn_801885f4(void);
 void fn_801887ec(void);
-void fn_8017fda0(A10 *, int, int);
+void FxHandle2D_attach_by_id(A10 *, int, int);
 void fn_8015bdc8(void);
-void *fn_8015bf18(void *);
+void *WeaponReverbs_ctor(void *);
 void fn_8015bf40(void *);
 }
 
@@ -168,7 +168,7 @@ static inline u8 loadbin(char *path, u8 *&out) {
     __dt__10UNI_STRINGFv(&s, -1);
     if (r) {
         int n = f.eof - f.base;
-        out = (u8 *)fn_80268b30(n, D_8032e2c8, "game_sound_loading.cpp", 0x9c8, 4);
+        out = (u8 *)Memory_Alloc(n, D_8032e2c8, "game_sound_loading.cpp", 0x9c8, 4);
         memset(out, 0, n);
         f.read(out, n);
         return 1;
@@ -198,7 +198,7 @@ extern "C" void SoundScript_LoadCharacter(int id) {
                     D_803af484.x918[id] = id;
                     SoundScript_Parse(bin, (void *)SoundScript_OnCharacterRecord, id);
                 }
-                if (bin) fn_80268d78(bin);
+                if (bin) Memory_Free(bin);
                 return;
             }
             e++;

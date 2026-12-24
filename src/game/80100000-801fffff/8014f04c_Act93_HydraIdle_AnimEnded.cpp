@@ -10,11 +10,11 @@ struct Act93_HydraIdle : Activity {    /* vtable 0x80323A88 */
     virtual void Update();
     virtual void AnimEnded();
 };
-extern "C" u8 fn_8014f0a4(Act93_HydraIdle *, int);    /* changes to the idle animation; 0 when it is the current one */
+extern "C" u8 Act93_HydraIdle_start_clip(Act93_HydraIdle *, int);    /* changes to the idle animation; 0 when it is the current one */
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);    /* starts the animation */
 /* plays the idle animation again */
 void Act93_HydraIdle::AnimEnded() {
-    if (!fn_8014f0a4(this, 0)) {
+    if (!Act93_HydraIdle_start_clip(this, 0)) {
         Character *c = owner;
         c->anim.time = 0.0f;
         c->anim.frame = 0;

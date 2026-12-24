@@ -55,7 +55,7 @@ extern char *strcpy(char *, const char *);
 extern u32 strlen(const char *);
 extern int sprintf(char *, const char *, ...);
 extern void CopyBytes(void *, void *, u32);
-extern char *fn_80268b30(u32, char *, char *, int, int);
+extern char *Memory_Alloc(u32, char *, char *, int, int);
 extern void Mark__7LoadLogFPCc(char *, char *);
 extern s8 Renderer_LoadMaterials(char *, char *, char *, char *, int);
 extern void ModelDatabase_LoadStaticModels(void *, int);
@@ -68,7 +68,7 @@ extern void fn_8003c820(void *, u32, char *);
 extern void NameArray_Alloc(void *, u32, char *);
 extern void EntityPointerArray_Alloc(void *, u32, char *);
 extern void StaticGeometryNode_Relocate(M *, char *, char *);
-extern void fn_80080d58(M *);
+extern void MaterialDatabase_FreeLoadBuffer(M *);
 }
 /* unit .rodata ahead of this function's own names: grey table (DOL 802ec908) and the file names of the sibling loaders (802ec980..802ec9bb) */
 struct Colour { u8 r, g, b, a; };
@@ -142,7 +142,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     n = ((n & 0xff) << 24) | ((n & 0xff00) << 8) | ((n & 0xff0000) >> 8) | ((n & 0xff000000) >> 24);
     f1.pos = f1.base;
     if (f1.pos < f1.lo || f1.end <= f1.pos) vrefill(&f1);
-    m->x4 = fn_80268b30(n + 0x10, D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
+    m->x4 = Memory_Alloc(n + 0x10, D_80316cb0, &D_802ec9e0[0x264], 0x38, 4);    /* "GC_HW2_Release_Prefix.h" */
     {
         void *mem = align(m->x4);
         p = (char *)mem;
@@ -206,5 +206,5 @@ extern "C" void ModelDatabase_Load(M *m) {
         }
     }
     StaticGeometryNode_Relocate(m, m->x0, p);
-    fn_80080d58(m);
+    MaterialDatabase_FreeLoadBuffer(m);
 }

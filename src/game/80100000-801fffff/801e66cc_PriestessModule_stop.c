@@ -1,0 +1,7 @@
+/* PriestessModule_stop @ 801e66cc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+M2C_UNK PriestessModule_reset(void *);
+
+void PriestessModule_stop(void *t) {
+    PriestessModule_reset(t);
+}

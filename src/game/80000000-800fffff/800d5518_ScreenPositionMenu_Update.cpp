@@ -34,7 +34,7 @@ extern Pad D_80385970[];    /* the pads now */
 extern Pad D_80385940[];    /* the pads one frame ago */
 extern Video D_803a7ed0;
 extern Menus *sda_m7500;
-void fn_8007d26c(int, int);
+void Video_SetScreenOffset(int, int);
 }
 /* the screen that moves the picture on the television */
 struct PositionScreen {
@@ -208,22 +208,22 @@ extern "C" void ScreenPositionMenu_Update(PositionScreen *screen) {
     sda_m7500->stickY = D_80385970[FirstPad()].y / -56.0f;
     if (up && D_803a7ed0.y > -10) {
         D_803a7ed0.y--;
-        fn_8007d26c(D_803a7ed0.x, D_803a7ed0.y);
+        Video_SetScreenOffset(D_803a7ed0.x, D_803a7ed0.y);
     } else if (down && D_803a7ed0.y < 10) {
         D_803a7ed0.y++;
-        fn_8007d26c(D_803a7ed0.x, D_803a7ed0.y);
+        Video_SetScreenOffset(D_803a7ed0.x, D_803a7ed0.y);
     } else if (left && D_803a7ed0.x > -10) {
         D_803a7ed0.x--;
-        fn_8007d26c(D_803a7ed0.x, D_803a7ed0.y);
+        Video_SetScreenOffset(D_803a7ed0.x, D_803a7ed0.y);
     } else if (right && D_803a7ed0.x < 10) {
         D_803a7ed0.x++;
-        fn_8007d26c(D_803a7ed0.x, D_803a7ed0.y);
+        Video_SetScreenOffset(D_803a7ed0.x, D_803a7ed0.y);
     }
     pad = FirstPad();
     if (APressed(pad) || StartPressed(pad)) {
         D_803a7ed0.x = screen->oldX;
         D_803a7ed0.y = screen->oldY;
-        fn_8007d26c(D_803a7ed0.x, D_803a7ed0.y);
+        Video_SetScreenOffset(D_803a7ed0.x, D_803a7ed0.y);
         screen->GoBack();
     } else if (YPressed(pad) || BPressed(pad)) {
         screen->GoBack();

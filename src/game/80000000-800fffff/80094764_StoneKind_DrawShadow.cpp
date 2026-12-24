@@ -29,7 +29,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" {
 int Character_GetShadowMatrix(Character *, f32 *matrix, u8 *nearby);
-void fn_8020e0b4(LodMeshes *, Matrix44 *bones, f32 *matrix, u8 nearby);
+void LodMeshes_DrawShadow(LodMeshes *, Matrix44 *bones, f32 *matrix, u8 nearby);
 extern LodMeshes *D_8038b370[];    /* one set for each type */
 }
 struct StoneKind : CharacterKind {
@@ -44,7 +44,7 @@ void StoneKind::DrawShadow() {
         for (Character *c = list.first; c; c = c->next_free) {
             if (c->flags233.b5) {
                 if (Character_GetShadowMatrix(c, matrix, &nearby) & 0xff) {
-                    fn_8020e0b4(D_8038b370[c->anim.skeleton->battle_table], ((Matrix44 *)c->anim.bone_matrices), matrix, nearby);
+                    LodMeshes_DrawShadow(D_8038b370[c->anim.skeleton->battle_table], ((Matrix44 *)c->anim.bone_matrices), matrix, nearby);
                 }
             }
         }

@@ -107,7 +107,7 @@ struct Parser {
 extern "C" {
 int sscanf(const char *, const char *, ...);
 int stricmp(const char *, const char *);
-int fn_802d2168(const char *, const char *, unsigned long);    /* the DOL calls 802d2168 here (a thunk to 802c8c6c), not MSL strncmp */
+int strnicmp(const char *, const char *, unsigned long);    /* the DOL calls 802d2168 here (a thunk to 802c8c6c), not MSL strncmp */
 unsigned long strlen(const char *);
 }
 void Parser::ReadEmitter(char *src, Emitter *p)
@@ -163,7 +163,7 @@ void Parser::ReadEmitter(char *src, Emitter *p)
         } else if (stricmp(buf, "using_worldwind") == 0) {
             sscanf(src, " %d", &c);
             p->using_worldwind = c != 0;
-        } else if (fn_802d2168(buf, "start_mid_flow", strlen("start_mid_flow")) == 0) {
+        } else if (strnicmp(buf, "start_mid_flow", strlen("start_mid_flow")) == 0) {
             sscanf(src, " %d", &d);
             p->start_mid_flow = d != 0;
         } else if (stricmp(buf, "local_wind") == 0) {

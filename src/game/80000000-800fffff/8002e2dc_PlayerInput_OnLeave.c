@@ -8,11 +8,11 @@ typedef struct S_804575a0 { void *cur; char p4[8]; } S_804575a0;
 extern S_804575a0 D_804575A0;
 extern char D_803A871C[];
 void Score_StopClock(char *score);
-void fn_80146df4(char *);
+void CameraState_DropSpecialMode(char *);
 
 void PlayerInput_OnLeave(Order *o) {
     Score_StopClock(o->owner->progress->score);
     if (D_804575A0.cur != 0) {
-        fn_80146df4(D_803A871C);
+        CameraState_DropSpecialMode(D_803A871C);
     }
 }

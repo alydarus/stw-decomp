@@ -20,7 +20,7 @@ struct Act28_PowerAttackCenteredAxe : PowerAttackCenteredBase { Act28_PowerAttac
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 #include "include/anim_play.h"
-extern "C" void fn_80159b1c(int, float *);
+extern "C" void SoundSystem_PlayStreamAt(int, float *);
 extern "C" void CombatManager_PostAttacked(void *, Character *);
 extern "C" void PowerState_enter_rage_mode(void *);
 Act28_PowerAttackCenteredAxe::Act28_PowerAttackCenteredAxe(Character *e, Character *c) : PowerAttackCenteredBase(e, c) {
@@ -31,7 +31,7 @@ Act28_PowerAttackCenteredAxe::Act28_PowerAttackCenteredAxe(Character *e, Charact
     u0.f.b2 = 0;
     play(e, ANIM_POWER_ATTACK_CENTERED_GENERIC, 0.0f, 1.0f, 1);
     u0.h.h4 = 0;
-    fn_80159b1c(0x75, (&e->pos.x));
+    SoundSystem_PlayStreamAt(0x75, (&e->pos.x));
     x44 = 0x80;
     x45 = 0;
     if (victim && victim->combat_mgr) CombatManager_PostAttacked(victim->combat_mgr, e);

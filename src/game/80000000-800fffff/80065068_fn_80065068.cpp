@@ -7,7 +7,7 @@
  * and +0x64).
  * GC .ctors entry 0x802ddf6c points to 0x80065068; the catalogue supplies the unit initialiser name.
  * GC 8003c7f4 passes this to Array_Free_skeleton; 8003c88c reads the owned pointer and 8003c8a0..8003c8a4 clear both fields.
- * GC 80064060..80064080 and 80064000..80064020 release x0 with fn_80268d78 and clear x0/x4; all three destructors then test the deletion flag.
+ * GC 80064060..80064080 and 80064000..80064020 release x0 with Memory_Free and clear x0/x4; all three destructors then test the deletion flag.
  * GC 8006511c lis r3, -0x7ffc references __dt__10T_804786e0Fv.
  * GC 800651c8 lis r3, -0x7ffa references __dt__10T_804786e8Fv.
  * GC 800651ec lis r3, -0x7ffa references __dt__10T_804786f0Fv.
@@ -40,7 +40,7 @@ struct M44 {
 };
 
 extern "C" void Clear__9ByteArrayFv(struct T_804786e0 *);
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 
 struct T_804786e0 {
     void *x0;
@@ -54,7 +54,7 @@ struct T_804786e8 {
     int x4;
     T_804786e8() : x0(0), x4(0) {}
     ~T_804786e8() {
-        if (x0) fn_80268d78(x0);
+        if (x0) Memory_Free(x0);
         x0 = 0;
         x4 = 0;
     }
@@ -65,7 +65,7 @@ struct T_804786f0 {
     int x4;
     T_804786f0() : x0(0), x4(0) {}
     ~T_804786f0() {
-        if (x0) fn_80268d78(x0);
+        if (x0) Memory_Free(x0);
         x0 = 0;
         x4 = 0;
     }

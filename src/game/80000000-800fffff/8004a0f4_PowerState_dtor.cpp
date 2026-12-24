@@ -2,8 +2,8 @@
 //CPP
 /* Destructor of the objects built by 801ed858 (the static initialiser 80049e88 registers it): destroys the eight
    records at +0x80 (destructor 8004a170) and the five at +0x3c (destructor 80014400); the deleting form frees (80268d78). */
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct CharacterRef {
     char p[8];
     ~CharacterRef();

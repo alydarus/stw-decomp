@@ -12,37 +12,37 @@ typedef struct Level {
 } Level;
 extern char D_80361bf8[];         /* the sound player */
 extern void TextManager_RemoveText(char *, int, int);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 /* free what a manager holds */
 extern void SampledEffectData_Free(Part *),
             SampledEffectPool_Free(Part *),
             DustEffects_Free(Part *),
-            fn_80288a80(Part *),
-            fn_802201dc(Part *),
-            fn_80208ac8(Part *),
+            PowerdustPool_Free(Part *),
+            MagicDustPool_Free(Part *),
+            DeathfogPool_Free(Part *),
             PickupPool_Free(Part *),
             TorchEffects_Free(Part *),
             ImpactPool_Free(Part *),
             SparkEffects_free(Part *),
-            fn_8020e994(Part *),
-            fn_8024996c(Part *),
-            fn_8027c974(Part *),
+            FlashPool_Free(Part *),
+            GassedPool_Free(Part *),
+            VaporisedPool_Free(Part *),
             FireEffects_free(Part *),
             FireballPool_Free(Part *),
             PriestessBallPool_Free(Part *),
-            fn_802933bc(Part *),
+            PriestessSteamPool_Free(Part *),
             FlamethrowerEffect_free(Part *),
             LadonEffects_Free(Part *),
             BloodgushEffect_free(Part *),
-            fn_8024415c(Part *),
-            fn_80225674(Part *),
-            fn_80245638(Part *),
-            fn_80242768(Part *),
-            fn_8024c684(Part *),
-            fn_80260dd4(Part *),
-            fn_802770f0(Part *),
-            fn_8027a8e8(Part *),
-            fn_8027db98(Part *);
+            DirtPlumePool_Free(Part *),
+            ShrinePool_Free(Part *),
+            CharacterBreathPool_Free(Part *),
+            MinataurSnortPool_Free(Part *),
+            BangPool_Free(Part *),
+            AresFirePool_Free(Part *),
+            CharacterFirePool_Free(Part *),
+            HydrafirePool_Free(Part *),
+            LadonDecayPool_Free(Part *);
 /* delete a manager and clear the pointer to it */
 extern void safe_delete_SampledData(Part **),
             safe_delete_SamplePool(Part **),
@@ -79,34 +79,34 @@ void SpriteEffectsManager_Free(Level *level) {
     if (level->part[0]) SampledEffectData_Free(level->part[0]);
     if (level->part[1]) SampledEffectPool_Free(level->part[1]);
     if (level->part[2]) DustEffects_Free(level->part[2]);
-    if (level->part[3]) fn_80288a80(level->part[3]);
-    if (level->part[4]) fn_802201dc(level->part[4]);
-    if (level->part[5]) fn_80208ac8(level->part[5]);
+    if (level->part[3]) PowerdustPool_Free(level->part[3]);
+    if (level->part[4]) MagicDustPool_Free(level->part[4]);
+    if (level->part[5]) DeathfogPool_Free(level->part[5]);
     if (level->part[6]) PickupPool_Free(level->part[6]);
     if (level->part[7]) TorchEffects_Free(level->part[7]);
     if (level->part[8]) ImpactPool_Free(level->part[8]);
     if (level->part[19]) SparkEffects_free(level->part[19]);
-    if (level->part[20]) fn_8020e994(level->part[20]);
-    if (level->part[9]) fn_8024996c(level->part[9]);
-    if (level->part[10]) fn_8027c974(level->part[10]);
+    if (level->part[20]) FlashPool_Free(level->part[20]);
+    if (level->part[9]) GassedPool_Free(level->part[9]);
+    if (level->part[10]) VaporisedPool_Free(level->part[10]);
     if (level->part[11]) FireEffects_free(level->part[11]);
     if (level->part[12]) FireballPool_Free(level->part[12]);
     if (level->part[13]) PriestessBallPool_Free(level->part[13]);
-    if (level->part[14]) fn_802933bc(level->part[14]);
+    if (level->part[14]) PriestessSteamPool_Free(level->part[14]);
     if (level->part[15]) FlamethrowerEffect_free(level->part[15]);
     if (level->part[16]) LadonEffects_Free(level->part[16]);
     if (level->part[17]) BloodgushEffect_free(level->part[17]);
-    if (level->part[18]) fn_8024415c(level->part[18]);
-    if (level->part[21]) fn_80225674(level->part[21]);
-    if (level->part[22]) fn_80245638(level->part[22]);
-    if (level->part[23]) fn_80242768(level->part[23]);
-    if (level->part[24]) fn_8024c684(level->part[24]);
-    if (level->part[25]) fn_80260dd4(level->part[25]);
-    if (level->part[26]) fn_802770f0(level->part[26]);
-    if (level->part[27]) fn_8027a8e8(level->part[27]);
-    if (level->part[28]) fn_8027db98(level->part[28]);
+    if (level->part[18]) DirtPlumePool_Free(level->part[18]);
+    if (level->part[21]) ShrinePool_Free(level->part[21]);
+    if (level->part[22]) CharacterBreathPool_Free(level->part[22]);
+    if (level->part[23]) MinataurSnortPool_Free(level->part[23]);
+    if (level->part[24]) BangPool_Free(level->part[24]);
+    if (level->part[25]) AresFirePool_Free(level->part[25]);
+    if (level->part[26]) CharacterFirePool_Free(level->part[26]);
+    if (level->part[27]) HydrafirePool_Free(level->part[27]);
+    if (level->part[28]) LadonDecayPool_Free(level->part[28]);
     if (level->buffer) {
-        fn_80268d78(level->buffer);
+        Memory_Free(level->buffer);
         level->buffer = 0;
     }
     safe_delete_SampledData(&level->part[0]);

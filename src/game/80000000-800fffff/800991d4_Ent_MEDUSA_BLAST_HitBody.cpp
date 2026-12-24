@@ -54,8 +54,8 @@ extern f32 D_80360434[];
 extern int sda_m6630;
 extern u8 sda_m7068[2];
 f32 Rng_float(int *seed);
-void fn_80134e9c(void *, Hit *, f32);
-void fn_80127128(void *);
+void SteeringHelper_look_at(void *, Hit *, f32);
+void TargetModule_suspend(void *);
 void fn_80020ed4(ActivitySlot *, const V4 &, f32 *, int);
 void fn_80020bdc(ActivitySlot *, const V4 &, int);
 void Character_KillToStone(Character *, Hit *, f32, f32);
@@ -133,8 +133,8 @@ static inline void tell(Hit *h, Character *b) {
         u8 busy = 0;
         if (sda_m7068[1] || sda_m7068[0]) busy = 1;
         if (!busy) {
-            fn_80134e9c(((void *)br->steering), h, delay);
-            fn_80127128(((void *)br->navigator));
+            SteeringHelper_look_at(((void *)br->steering), h, delay);
+            TargetModule_suspend(((void *)br->navigator));
         }
     }
 }

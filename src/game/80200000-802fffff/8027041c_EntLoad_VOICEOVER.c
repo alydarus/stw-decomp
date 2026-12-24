@@ -4,12 +4,12 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *__ct__13Ent_VOICEOVERFP3OwnPC1S(void *, void *, void *);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_8027041c(void *arg0, void **arg1) {
     void *var_r0;
 
-    var_r0 = fn_80268b30(0x5C, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r0 = Memory_Alloc(0x5C, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r0 != 0) {
         var_r0 = __ct__13Ent_VOICEOVERFP3OwnPC1S(var_r0, arg0, *arg1);
     }

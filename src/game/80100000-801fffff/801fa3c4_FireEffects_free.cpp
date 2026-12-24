@@ -11,7 +11,7 @@
 extern int sda13_m6a94;
 extern "C" void Vec4Buffer_dtor(void *list);
 extern "C" void PointerBuffer_dtor(void *list);
-extern "C" void fn_80268d78(void *p);
+extern "C" void Memory_Free(void *p);
 extern "C" void SpriteStore_Free(void *set);
 
 struct Slot;
@@ -35,7 +35,7 @@ struct Track {
 static inline void destroy(Track *t)
 {
     if (t) t->clear();
-    fn_80268d78(t);
+    Memory_Free(t);
 }
 struct Set { char d[0x88 - 0x14]; };
 struct Anim {
@@ -53,7 +53,7 @@ extern "C" void FireEffects_free(Anim *a)
         a->slots = 0;
     }
     if (a->buffer) {
-        fn_80268d78(a->buffer);
+        Memory_Free(a->buffer);
         a->buffer = 0;
     }
     SpriteStore_Free(&a->set);

@@ -60,16 +60,16 @@ extern float sda_m7704;
 extern Hud *sda_m7504;
 extern "C" {
 extern u8 D_803c1e58[];
-void fn_8015e46c(Character *, int, int);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
 int Character_ApplyDamage(Character *, int, Character *, int);
 void Speech_react_to_hit(Character *);
 void Speech_say_line5_if_near(Character *);
 void Speech_say_line6_if_near(Character *);
 int Character_SpawnGibs(Character *);
-void fn_80206810(void *);
-void fn_8004a1ac(Character *c, u8 killed);
+void Order_Death_RequestGibs(void *);
+void Character_AwardRescueXp(Character *c, u8 killed);
 void *Ent_CHARACTER_NAME_OVERRIDE_find(Character *c);
-void fn_8016226c(void *table, void *name, int type, int id);
+void CharacterNames_MakeName(void *table, void *name, int type, int id);
 int fn_80049518(Character *c);
 void HealthBars_QueueHit(void *target, void *a, void *name, int c, int maxHealth, int before, int after);
 void Character_SpawnWallHitDust(Character *, const V3 *);
@@ -95,17 +95,17 @@ static inline int ScaleDamage(Character *c, int damage) {
 static inline void CryOut(Character *c) {
     if (c) {
         switch (c->ground_surface) {
-        case 0: case 6: fn_8015e46c(c, 0x14, -1); break;
-        case 1: case 7: fn_8015e46c(c, 0x14, -1); break;
-        case 2: case 8: fn_8015e46c(c, 0x14, -1); break;
-        case 3: case 4: case 5: case 9: case 10: default: fn_8015e46c(c, 0x14, -1); break;
+        case 0: case 6: SoundSystem_PlayCharacterSound(c, 0x14, -1); break;
+        case 1: case 7: SoundSystem_PlayCharacterSound(c, 0x14, -1); break;
+        case 2: case 8: SoundSystem_PlayCharacterSound(c, 0x14, -1); break;
+        case 3: case 4: case 5: case 9: case 10: default: SoundSystem_PlayCharacterSound(c, 0x14, -1); break;
         }
     }
 }
 /* a character that was flung hits a wall or the ground: the harder, the more damage */
 int Character_TakeWallImpactDamage(Character *c, V3 *speed) {
     int damage;
-    fn_8015e46c(c, 0x1c, -1);
+    SoundSystem_PlayCharacterSound(c, 0x1c, -1);
     if (!c->flags235.b7) return 0;
     bool immune = c->flags5d0.b3 || c->health.mode == 2 || c->health.mode == 3;
     if (immune) damage = 0;
@@ -129,34 +129,34 @@ int Character_TakeWallImpactDamage(Character *c, V3 *speed) {
         Character_ApplyDamage(c, damage, ((CharacterFns *)c)->Attacker(), 1);
         if (!c->flags23a.b6) {
             if (!killed) {
-                fn_8015e46c(c, 0xf, -1);
+                SoundSystem_PlayCharacterSound(c, 0xf, -1);
                 if (c) {
                     if (c == sda_m7708) Speech_react_to_hit(c);
                     else Speech_say_line5_if_near(c);
                 }
             } else {
-                fn_8015e46c(c, 0x2b, -1);
+                SoundSystem_PlayCharacterSound(c, 0x2b, -1);
                 if (c) {
                     Speech_say_line6_if_near(c);
-                    if (c->anim.clip_id == 0x66) fn_8015e46c(c, 0x2f, -1);
-                    else fn_8015e46c(c, 0x11, -1);
+                    if (c->anim.clip_id == 0x66) SoundSystem_PlayCharacterSound(c, 0x2f, -1);
+                    else SoundSystem_PlayCharacterSound(c, 0x11, -1);
                 } else {
-                    fn_8015e46c(c, 0x11, -1);
+                    SoundSystem_PlayCharacterSound(c, 0x11, -1);
                 }
             }
         }
         if (killed && c->char_type == 0x15) {
             if (c->flags233.b5) Character_SpawnGibs(c);
-            fn_80206810(c->order_next);
+            Order_Death_RequestGibs(c->order_next);
         }
         if (((CharacterFns *)c)->Attacker() == sda_m7708) {
             ((CharacterCalls *)c)->ShowHealth();
             short after = c->health.hp;
-            fn_8004a1ac(c, killed);
+            Character_AwardRescueXp(c, killed);
             void *name = Ent_CHARACTER_NAME_OVERRIDE_find(c);
             u8 buffer[0x100];
             if (!name) {
-                fn_8016226c(D_803c1e58, buffer, c->char_type, c->uid);
+                CharacterNames_MakeName(D_803c1e58, buffer, c->char_type, c->uid);
                 name = buffer;
             }
             HealthBars_QueueHit(sda_m7504->target, c->spawner, name, fn_80049518(c), c->health.stats->max_health, before, after);

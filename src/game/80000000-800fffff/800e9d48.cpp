@@ -33,9 +33,9 @@ extern char D_803d837c[];         /* the scene */
 extern u8 sda_m7068[2];
 extern f32 sda_m7020;
 extern f32 sda_m7e50;
-void fn_800e828c(u8 *);
-void fn_80205afc(Scene *, void *);    /* reads the scene settings */
-void fn_80205b78(void *, Scene *);    /* sets them */
+void DebugPause_CloseMenus(u8 *);
+void SceneLightingState_GetCurrent(Scene *, void *);    /* reads the scene settings */
+void SceneLightingState_SetCurrent(void *, Scene *);    /* sets them */
 int sprintf(char *, const char *, ...);    /* 0x802c9f14 */
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9f40
@@ -196,7 +196,7 @@ void DebugMenu::Update() {
         Scene c;
         Scene e;
         int d;
-        fn_80205afc(&e, D_803d837c);
+        SceneLightingState_GetCurrent(&e, D_803d837c);
         c.pos.x = e.pos.x;
         c.pos.y = e.pos.y;
         c.pos.z = e.pos.z;
@@ -238,13 +238,13 @@ void DebugMenu::Update() {
         case 0x8c: sda_m7020 += d; break;
         case 0x8d: sda_m7e50 += d / 1000.0f; break;
         }
-        fn_80205b78(D_803d837c, &c);
+        SceneLightingState_SetCurrent(D_803d837c, &c);
         /* show the new values */
         {
             Scene now;
             Scene shown;
             f32 px, py, pz, tx, ty, tz;
-            fn_80205afc(&now, D_803d837c);
+            SceneLightingState_GetCurrent(&now, D_803d837c);
             px = now.pos.x;
             py = now.pos.y;
             pz = now.pos.z;
@@ -279,7 +279,7 @@ void DebugMenu::Update() {
         Draw(sel);
     } else if (changed[0x3c] != 0) {
         changed[item] = 0;
-        fn_800e828c(sda_m7068);
+        DebugPause_CloseMenus(sda_m7068);
     }
     if (redraw != 0) Draw(sel);
 }

@@ -3,8 +3,8 @@
    801f63b8 allocates +20/+28/+30 with labels at 803036ab/bd/d0: radar pulse times, timers and targets. */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 typedef unsigned char u8;
 typedef unsigned short u16;

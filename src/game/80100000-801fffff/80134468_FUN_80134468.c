@@ -1,7 +1,0 @@
-/* FUN_80134468 @ 80134468  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-M2C_UNK fn_80133edc();
-
-void fn_80134468(void) {
-    fn_80133edc();
-}

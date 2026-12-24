@@ -7,12 +7,12 @@ typedef struct { void *a[10]; u8 x28; } C;
 typedef struct { char p0[0x24]; void *arr[0x20]; u32 kind_count; C *kinds[0x55]; int per_kind[0x55]; } O;
 extern char D_80316af8[];
 extern char D_8034df78[];
-extern void *fn_80268b30(int, char *, const char *, int, int);
+extern void *Memory_Alloc(int, char *, const char *, int, int);
 extern void *__ct__4BodyFv(void *);
 extern void *NemesisKind_ctor(void *);
 extern void *CrassusKind_ctor(void *);
 extern void *BeowulfKind_ctor(void *);
-extern void *Kind_8031B578_ctor(void *, int, int);
+extern void *DefaultKind_ctor(void *, int, int);
 extern void *__ct__9StoneKindFi(void *, int);
 extern void *HydraKind_ctor(void *, int);
 extern void *DummyCollisionKind_ctor(void *, int, int);
@@ -39,7 +39,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "GC_HW2_Release_Prefix.h",
 };
-#define new_(n) fn_80268b30(n, D_80316af8, "GC_HW2_Release_Prefix.h", 0x33, 4)
+#define new_(n) Memory_Alloc(n, D_80316af8, "GC_HW2_Release_Prefix.h", 0x33, 4)
 void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
     void *p;
     u32 k;
@@ -67,7 +67,7 @@ void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
         break;
     case 32:
         p = new_(0x6c);
-        if (p) p = Kind_8031B578_ctor(p, 0x20, 0);
+        if (p) p = DefaultKind_ctor(p, 0x20, 0);
         o->arr[o->kind_count] = p;
         break;
     case 26:
@@ -117,12 +117,12 @@ void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
         break;
     case 47:
         p = new_(0x6c);
-        if (p) p = Kind_8031B578_ctor(p, type, 0xa);
+        if (p) p = DefaultKind_ctor(p, type, 0xa);
         o->arr[o->kind_count] = p;
         break;
     case 41:
         p = new_(0x6c);
-        if (p) p = Kind_8031B578_ctor(p, type, 4);
+        if (p) p = DefaultKind_ctor(p, type, 4);
         o->arr[o->kind_count] = p;
         break;
     case 15: case 18: case 78:
@@ -152,12 +152,12 @@ void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
         break;
     case 12: case 13: case 20: case 23: case 24: case 31: case 33: case 34: case 35: case 36: case 37: case 40: case 46: case 48: case 70: case 71: case 74: case 75:
         p = new_(0x6c);
-        if (p) p = Kind_8031B578_ctor(p, type, 0);
+        if (p) p = DefaultKind_ctor(p, type, 0);
         o->arr[o->kind_count] = p;
         break;
     default:
         p = new_(0x6c);
-        if (p) p = Kind_8031B578_ctor(p, type, 0);
+        if (p) p = DefaultKind_ctor(p, type, 0);
         o->arr[o->kind_count] = p;
         break;
     }

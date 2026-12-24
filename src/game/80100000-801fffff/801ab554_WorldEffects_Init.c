@@ -31,16 +31,16 @@ typedef struct Effects_188 {
     char m_priestess_steams[0x10];
 } Effects_188;
 extern void Debug_Printf(const char *, ...);
-extern void fn_80212870(char *, u16);
-extern void fn_8021ede0(char *, u16);
-extern void fn_8021f974(char *, u16);
-extern void fn_80211d54(char *, u16);
-extern void fn_80214aa4(char *, u16);
+extern void WorldFires_Init(char *, u16);
+extern void ZombiesRising_Init(char *, u16);
+extern void BloodPools_Init(char *, u16);
+extern void ExplosionRings_Init(char *, u16);
+extern void MagicDusts_Init(char *, u16);
 extern void Init__16HighlightMarkersFi(char *, u16);
-extern void fn_8021c4c0(char *, u16);
-extern void fn_8021d030(char *, u16);
-extern void fn_80280b08(char *, u16);
-extern void fn_80291524(char *, u16);
+extern void ShrineEffects_Init(char *, u16);
+extern void WorldSparks_Init(char *, u16);
+extern void Steams_Init(char *, u16);
+extern void PriestessSteams_Init(char *, u16);
 extern const float sda2_m5084;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803011f0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -77,25 +77,25 @@ static const char *earlierText[22] = {
     "\nm_power_dusts %fK\n",
 };
 static inline void body(EffectCounts *a, Effects_188 *o) {
-    fn_80212870(o->m_fires, a->groundfires);
+    WorldFires_Init(o->m_fires, a->groundfires);
     Debug_Printf("\nm_fires %fK\n", sda2_m5084);
-    fn_8021ede0(o->m_zombies_rising, a->zombierise);
+    ZombiesRising_Init(o->m_zombies_rising, a->zombierise);
     Debug_Printf("\nm_zombies_rising %fK\n", sda2_m5084);
-    fn_8021f974(o->m_blood_pools, a->bloodpools);
+    BloodPools_Init(o->m_blood_pools, a->bloodpools);
     Debug_Printf("\nm_blood_pools %fK\n", sda2_m5084);
-    fn_80211d54(o->m_explosion_rings, a->explosionrings);
+    ExplosionRings_Init(o->m_explosion_rings, a->explosionrings);
     Debug_Printf("\nm_explosion_rings %fK\n", sda2_m5084);
-    fn_80214aa4(o->m_magic_dusts, a->magicdust);
+    MagicDusts_Init(o->m_magic_dusts, a->magicdust);
     Debug_Printf("\nm_magic_dusts %fK\n", sda2_m5084);
     Init__16HighlightMarkersFi(o->m_highlights, a->objhighlights);
     Debug_Printf("\nm_highlights %fK\n", sda2_m5084);
-    fn_8021c4c0(o->m_shrines, a->shrines);
+    ShrineEffects_Init(o->m_shrines, a->shrines);
     Debug_Printf("\nm_shrines %fK\n", sda2_m5084);
-    fn_8021d030(o->m_sparks, a->sparks);
+    WorldSparks_Init(o->m_sparks, a->sparks);
     Debug_Printf("\nm_sparks %fK\n", sda2_m5084);
-    fn_80280b08(o->m_steams, a->steam);
+    Steams_Init(o->m_steams, a->steam);
     Debug_Printf("\nm_steams %fK\n", sda2_m5084);
-    fn_80291524(o->m_priestess_steams, a->priestesssteam);
+    PriestessSteams_Init(o->m_priestess_steams, a->priestesssteam);
     Debug_Printf("\nm_priestess_steams %fK\n", sda2_m5084);
 }
 void WorldEffects_Init(Effects_188 *o, const EffectCounts *a) { body((EffectCounts *)a, o); }

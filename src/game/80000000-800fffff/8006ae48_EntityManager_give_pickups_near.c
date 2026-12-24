@@ -11,8 +11,8 @@ typedef struct EntityManager {
     PickupManager *pickup_manager;
 } EntityManager;
 
-void fn_8017acd8(PickupManager *, Entity *who, const Vec4 *at, int lowest, int highest, f32 reach);
+void PickupManager_GiveNear(PickupManager *, Entity *who, const Vec4 *at, int lowest, int highest, f32 reach);
 
 void EntityManager_give_pickups_near(EntityManager *m, Entity *who, const Vec4 *at, int lowest, int highest, f32 reach) {
-    fn_8017acd8(m->pickup_manager, who, at, lowest, highest, reach);
+    PickupManager_GiveNear(m->pickup_manager, who, at, lowest, highest, reach);
 }

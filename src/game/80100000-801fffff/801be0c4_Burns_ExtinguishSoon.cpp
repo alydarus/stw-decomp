@@ -34,7 +34,7 @@ typedef struct Burns {
 typedef struct Clock { float now, step, x8; } Clock;
 extern Clock D_80360434;
 
-extern "C" void fn_8015e46c(Character *, int, int);
+extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
 
 extern "C" void Burns_ExtinguishSoon(Burns *burns, Character *who, f32 unused)
 {
@@ -47,7 +47,7 @@ extern "C" void Burns_ExtinguishSoon(Burns *burns, Character *who, f32 unused)
             H *flame = &burn->flame;
             if (flame->obj)
                 FxHandle_stop(flame);
-            fn_8015e46c(burn->who, 0x1f, -1);
+            SoundSystem_PlayCharacterSound(burn->who, 0x1f, -1);
             return;
         }
     }

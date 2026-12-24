@@ -79,10 +79,10 @@ extern "C" f32 sda_m7528;
 extern "C" f32 sda_m7fd8;
 extern "C" void Tactics_PostNote40000(void *, int, int);
 extern "C" void Burns_ExtinguishSoon(void *, Character *, f32);
-extern "C" void fn_8015e46c(Character *, int, int);
+extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" void fn_800a040c(void *, V4 *);
+extern "C" void Tactics_NotifyRoll(void *, V4 *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
@@ -139,7 +139,7 @@ Leap2::Leap2(Character *c, Character *t, f32) : Activity(c, 30) {
     c->flags233.b7 = 1;
     c->phys_enabled = 0;
     if (c->flags239.b6) Burns_ExtinguishSoon(D_803c8678, c, 0.5f);
-    fn_8015e46c(c, 0x2c, -1);
+    SoundSystem_PlayCharacterSound(c, 0x2c, -1);
     if (wrap(Heading(c) - c->yaw, 6.2831855f) > 0.0f) dir = 0;
     if (dir) setanim(c, 0x26, 1);
     else setanim(c, 0x27, 1);

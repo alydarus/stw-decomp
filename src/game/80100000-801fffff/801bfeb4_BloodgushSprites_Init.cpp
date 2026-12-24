@@ -26,15 +26,15 @@ struct Handle { Block *block; u16 page; u16 slot; };
 struct SpritePage : Handle { SpritePage(); ~SpritePage(); };
 struct Owner { char p0[0x14]; u16 texture; };
 struct Sprites { u8 ready; int x4; short x8; int count; SpritePage *blocks; u8 *used; SpritePage *quads; };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
-inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
+inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8032FDB8[];
 extern char G_8038B774[];
 extern "C" void SpriteSheet_GetFrameRect(Owner *, int, u8 *);
 extern "C" void SpriteManager_NewKeySet(char *, SpritePage *);
 extern "C" void Set__8ItemListFii(char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void BloodgushSprites_Init(Sprites *t, int amount, const Owner *owner) {
     u8 colour[4];
     u32 size;
@@ -54,7 +54,7 @@ extern "C" void BloodgushSprites_Init(Sprites *t, int amount, const Owner *owner
         if (t->quads) { delete[] t->quads; t->quads = 0; }
         if (size) t->quads = new (D_8032FDB8, "GC_HW2_Release_Prefix.h", 0x38, 4) SpritePage[size];
         size = (int)(t->count + 7) >> 3;
-        if (t->used) { fn_80268d78(t->used); t->used = 0; }
+        if (t->used) { Memory_Free(t->used); t->used = 0; }
         if (size) t->used = (u8 *)operator new(size, D_8032FDB8, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
         quad = 0;

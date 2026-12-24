@@ -37,9 +37,9 @@ extern char *strchr(const char *, int);
 extern char *strcat(char *, const char *);
 extern void LoadingBar_Update(void);
 extern void TEXGetPalette(H **, char *);
-extern char *fn_80268b30(u32, char *, char *, int, int);
+extern char *Memory_Alloc(u32, char *, char *, int, int);
 extern char *strrchr(const char *, int);
-extern int fn_802d2168(const char *, const char *, int);
+extern int strnicmp(const char *, const char *, int);
 extern void TEXGetGXTexObjFromPalette(H *, char *, u32);
 extern char *fn_802cd05c(const char *, const char *);
 extern void GXInitTexObjWrapMode(char *, int, int);
@@ -59,8 +59,8 @@ u32 TextureSet_Load(char *name, T **out) {
     TEXGetPalette(&(*out)->x4, buf);
     fn_80269028();
     LoadingBar_Update();
-    (*out)->x8 = fn_80268b30((*out)->x4->x4 << 5, D_80318248, "GC_HW2_Release_Prefix.h", 0x38, 4);
-    if ((p = strrchr(buf, '\\')) != 0 && fn_802d2168(p, "\\env", 4) == 0) {
+    (*out)->x8 = Memory_Alloc((*out)->x4->x4 << 5, D_80318248, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    if ((p = strrchr(buf, '\\')) != 0 && strnicmp(p, "\\env", 4) == 0) {
         (*out)->xc = 7;
     } else {
         (*out)->xc = 5;

@@ -9,9 +9,9 @@ struct Module {
     void operator delete(void *) {}    /* the DOL has no delete test: the module lies in the character */
 };
 struct TargetModule;
-extern "C" void fn_80126404(TargetModule *);    /* lets go of the opponent */
+extern "C" void TargetModule_drop_target(TargetModule *);    /* lets go of the opponent */
 /* vtable 0x80323488 */
 struct TargetModule : Module {
     virtual ~TargetModule();
 };
-TargetModule::~TargetModule() { fn_80126404(this); }
+TargetModule::~TargetModule() { TargetModule_drop_target(this); }

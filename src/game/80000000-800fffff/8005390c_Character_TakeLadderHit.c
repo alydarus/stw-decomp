@@ -29,8 +29,8 @@ typedef struct A {
     char xe50[4];
 } A;
 extern B *sda_m7708;
-extern void fn_8015a234(B *, A *);
-extern void fn_8015e46c(A *, int, int);
+extern void SoundSystem_PlayMeleeHitSounds(B *, A *);
+extern void SoundSystem_PlayCharacterSound(A *, int, int);
 extern void Speech_react_to_hit(A *);
 extern void Speech_say_line5_if_near(B *);
 extern void CountAttack__7TacticsFP9Character(void *, B *);
@@ -46,9 +46,9 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
     a->last_attacker = b;
     if (b) a->last_attacker_uid = b->x6;
     if (a->flags233.a1) return;
-    fn_8015a234(b, a);
+    SoundSystem_PlayMeleeHitSounds(b, a);
     if (!a->flags23a.a6) {
-        fn_8015e46c(a, 0xf, -1);
+        SoundSystem_PlayCharacterSound(a, 0xf, -1);
         if (b) {
             if (b == sda_m7708) Speech_react_to_hit(a);
             else Speech_say_line5_if_near(b);

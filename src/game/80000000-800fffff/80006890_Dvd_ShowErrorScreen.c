@@ -17,14 +17,14 @@ extern int sda_m6ff8;
 extern u8 sda_m738a;
 extern char *D_80311488[5][9];
 int DVDGetDriveStatus(void);
-void fn_802667e0(void);
-void fn_80264b54(void);
+void MusicStream_Pause(void);
+void SoundVoices_Pause(void);
 void VISetNextFrameBuffer(void *fb);
 void VIFlush(void);
 void VIWaitForRetrace(void);
-void fn_8026683c(void);
-void fn_80264d08(void);
-void fn_80290ff0(void *fb);
+void MusicStream_Resume(void);
+void SoundVoices_Resume(void);
+void DebugFont_SetFrameBuffer(void *fb);
 void fn_802910a4(int colour);
 u32 strlen(const char *s);
 void fn_80290ff8(s16 x, s16 y, const char *fmt, ...);
@@ -44,8 +44,8 @@ void Dvd_ShowErrorScreen(void)
     case -1: case 4: case 5: case 6: case 11: break;
     default: return;
     }
-    fn_802667e0();
-    fn_80264b54();
+    MusicStream_Pause();
+    SoundVoices_Pause();
     msg = 0;
     for (;;) {
         switch (status) {
@@ -59,11 +59,11 @@ void Dvd_ShowErrorScreen(void)
             else VISetNextFrameBuffer(sda_m7934);
             VIFlush();
             VIWaitForRetrace();
-            fn_8026683c();
-            fn_80264d08();
+            MusicStream_Resume();
+            SoundVoices_Resume();
             return;
         }
-        fn_80290ff0(sda_m792c);
+        DebugFont_SetFrameBuffer(sda_m792c);
         fn_802910a4(7);
         for (y = 5; *msg; y += 2) {
             char line[256] = "";

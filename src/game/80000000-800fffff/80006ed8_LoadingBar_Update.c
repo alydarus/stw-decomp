@@ -11,9 +11,9 @@ extern u16 *sda_m7934;
 extern RM *sda_m7ff8;
 extern OSTime OSGetTime(void);   /* OSGetTime */
 extern int OSGetConsoleSimulatedMemSize(void);
-extern int fn_80269130(void);
-extern int fn_80268934(void);
-extern int fn_80268944(void);
+extern int Memory_GetFreeBytes(void);
+extern int Aram_GetSoundBytes(void);
+extern int Aram_GetAnimBytes(void);
 extern void DCFlushRange(void *, int);
 static inline void bar(int y) {
     int j;
@@ -33,9 +33,9 @@ void LoadingBar_Update(void) {
     if (t == sda_m78c8) return;
     sda_m78c8 = t;
     n = OSGetConsoleSimulatedMemSize();
-    n = n - fn_80269130();
-    n = n + fn_80268934();
-    n = n + fn_80268944();
+    n = n - Memory_GetFreeBytes();
+    n = n + Aram_GetSoundBytes();
+    n = n + Aram_GetAnimBytes();
     lim = n / 0x30 >> 11;
     y = sda_m7ff8->x6 - 0x20;
     for (i = 0; i < 8 && sda_m78cc <= lim; i++) {

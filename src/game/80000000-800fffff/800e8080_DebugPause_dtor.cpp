@@ -2,9 +2,9 @@
 //CPP
 /* Destructor of DebugPause (the static initialiser or array code of its user registers this address). The deleting
    form frees the object (80268d78). */
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void DebugPause_Reset(struct DebugPause *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+inline void operator delete(void *p) { Memory_Free(p); }
 struct DebugPause {
     ~DebugPause();
 };

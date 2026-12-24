@@ -1,9 +1,9 @@
 /* Character_SpawnHeadSparks @ 800515fc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GLM-5.3-Flash)
    Clean rewrite of a machine-tuned match. Header reviewed and revised by GPT-6.3 Astra.
    GC passes the translation selected by bone slot 3 of e and the normalised difference a->pos - e->pos
-   to fn_80222b20 (800517e4). The receiver is loaded from r13-0x69c0 (800517bc).
+   to EffectsManager_StartHitSparks (800517e4). The receiver is loaded from r13-0x69c0 (800517bc).
    Xbox 0xce0d0 (a in ecx, e on the stack) calls 0x1ad760, 0x1ad8f0 and 0x155380 at 0xce143, 0xce14a and 0xce15f.
-   - Types, bone() and trans() follow the published 8005363c, which calls fn_80222b20 the same way. Character offsets
+   - Types, bone() and trans() follow the published 8005363c, which calls EffectsManager_StartHitSparks the same way. Character offsets
      follow character_generated.h. Skel shows only the first four slots of bone_map (skeleton_generated.h, +0x624).
      mag2(), len() and normalize() follow the published 8016ae84.
    - unit() is our name for the normalised copy. Xbox 0x1ad8f0 copies xyz to the stack, keeps w in ecx, scales xyz
@@ -50,13 +50,13 @@ struct Character {
 };
 
 extern void *D_804792c0;
-extern "C" void fn_80222b20(void *, V4 *, V4 *);
+extern "C" void EffectsManager_StartHitSparks(void *, V4 *, V4 *);
 
 extern "C" void Character_SpawnHeadSparks(Character *a, Character *e)
 {
     V4 at = e->bone(3)->trans();
     V4 dir = (a->pos - e->pos).unit();
-    fn_80222b20(D_804792c0, &at, &dir);
+    EffectsManager_StartHitSparks(D_804792c0, &at, &dir);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

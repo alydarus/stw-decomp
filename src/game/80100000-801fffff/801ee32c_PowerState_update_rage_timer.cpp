@@ -42,15 +42,15 @@ extern "C" char D_803c8678[];
 extern "C" Effects *sda13_m69c0;
 extern "C" void *sda13_m6a54;
 extern "C" float sda13_m8000;
-extern "C" void fn_80193fbc(void *, int, int, int);
+extern "C" void SpriteEffectsManager_PulseEffect(void *, int, int, int);
 extern "C" bool SpriteEffectsManager_IsValidHandle(void *, int);
 extern "C" void Light__5BurnsFP9CharactersfPv(void *, Unit *, int, float, Owner *);
-extern "C" void fn_80275488(void *, int *);
+extern "C" void CharacterFires_Remove(void *, int *);
 static inline void Show(int which, u8 bright) {
     Group &g = sda13_m69c0->At(which);
     for (int i = 0; i < 32; i++) {
         if (!SpriteEffectsManager_IsValidHandle(sda13_m6a54, g.part[i])) break;
-        fn_80193fbc(sda13_m6a54, g.part[i], bright, 3);
+        SpriteEffectsManager_PulseEffect(sda13_m6a54, g.part[i], bright, 3);
     }
 }
 extern "C" void PowerState_update_rage_timer(Beam *o) {
@@ -58,8 +58,8 @@ extern "C" void PowerState_update_rage_timer(Beam *o) {
     if (o->Left() <= 0.0f) {
         o->left = 0.0f;
         o->active = 0;
-        if (o->trail != -1) fn_80275488(sda13_m69c0->list, &o->trail);
-        if (o->glow != -1) fn_80275488(sda13_m69c0->list, &o->glow);
+        if (o->trail != -1) CharacterFires_Remove(sda13_m69c0->list, &o->trail);
+        if (o->glow != -1) CharacterFires_Remove(sda13_m69c0->list, &o->glow);
     } else {
         bool shown = false;
         float power = 1.0f;

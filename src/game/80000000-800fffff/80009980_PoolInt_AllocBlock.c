@@ -11,5 +11,5 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern char D_80311570[];
-extern void *fn_80268b30(unsigned int, char *, const char *, int, int);
-void *PoolInt_AllocBlock(void *self, unsigned int n) { unsigned int s = n * 4; unsigned int w = (s + 3) >> 2; return fn_80268b30(w * 4, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+extern void *Memory_Alloc(unsigned int, char *, const char *, int, int);
+void *PoolInt_AllocBlock(void *self, unsigned int n) { unsigned int s = n * 4; unsigned int w = (s + 3) >> 2; return Memory_Alloc(w * 4, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }

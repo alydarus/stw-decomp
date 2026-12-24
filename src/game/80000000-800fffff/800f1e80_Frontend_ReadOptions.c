@@ -47,13 +47,13 @@ extern int sda_m6ff8;
 extern u8 sda_m6ff3;
 u8 Frontend_GetFakeInt(O *o, int k);
 u8 Frontend_GetFakeBool(O *o, int k);
-u8 *fn_800f6f48(u8 *a, int i);
-u8 *fn_800f6f40(u8 *a, int i);
+u8 *HighScoreNames_At(u8 *a, int i);
+u8 *HighScoreLevels_At(u8 *a, int i);
 u8 *fn_800f6f70(u8 *a, int i);
 u8 *fn_800f6f68(u8 *a, int i);
 u8 *fn_800f6f60(u8 *a, int i);
-static inline void setPad(unsigned int row, int n, u8 v) { fn_800f6f48(D_803a7ed0.x53, row)[n] = v; }
-static inline void setPad4(unsigned int row, u8 v) { fn_800f6f40(D_803a7ed0.x4c, row)[0] = v; }
+static inline void setPad(unsigned int row, int n, u8 v) { HighScoreNames_At(D_803a7ed0.x53, row)[n] = v; }
+static inline void setPad4(unsigned int row, u8 v) { HighScoreLevels_At(D_803a7ed0.x4c, row)[0] = v; }
 static inline void setA(unsigned int i, u8 v) { *fn_800f6f70(D_803a7ed0.x69, i) = v; }
 static inline void setB(unsigned int i, u8 v) { *fn_800f6f68(D_803a7ed0.x82, i) = v; }
 static inline void setC(unsigned int i, u8 v) { *fn_800f6f60(D_803a7ed0.xac, i) = v; }

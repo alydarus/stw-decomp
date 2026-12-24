@@ -5,25 +5,25 @@
 
 typedef unsigned int u32;
 extern "C" {
-void fn_80268d78(void *);
+void Memory_Free(void *);
 /* each frees one kind of array and sets pointer and count to zero */
-void fn_8006fc94(void *);
-void fn_8006fca4(void *);
-void fn_8006fcb4(void *);
-void fn_8006fcc4(void *);
+void GridTriggers_Clear_b(void *);
+void GridTriggers_Clear_a(void *);
+void GridBoxes_Clear(void *);
+void GridCylinders_Clear(void *);
 void PlaneArray_free(void *);
 void Free__10SoundArrayFv(void *);
 void WaypointIndices_free(void *);
 }
-inline void operator delete(void *p) { fn_80268d78(p); }
+inline void operator delete(void *p) { Memory_Free(p); }
 #define ARRAY(name, Free) struct name { void *data; u32 count; ~name() { Free(this); } }
 ARRAY(ArrayA, WaypointIndices_free);
 ARRAY(ArrayB, Free__10SoundArrayFv);
 ARRAY(ArrayC, PlaneArray_free);
-ARRAY(ArrayD, fn_8006fcc4);
-ARRAY(ArrayE, fn_8006fcb4);
-ARRAY(ArrayF, fn_8006fca4);
-ARRAY(ArrayG, fn_8006fc94);
+ARRAY(ArrayD, GridCylinders_Clear);
+ARRAY(ArrayE, GridBoxes_Clear);
+ARRAY(ArrayF, GridTriggers_Clear_a);
+ARRAY(ArrayG, GridTriggers_Clear_b);
 struct GridElement : ArrayA {
     char p8[0x28 - 0x8];
     ArrayB x28;

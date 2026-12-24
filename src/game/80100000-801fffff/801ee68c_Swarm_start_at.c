@@ -40,8 +40,8 @@ typedef struct Channel {
 } Channel;
 
 extern Channel D_803d6c24[3];
-void fn_80201748(Channel *pool);
-int fn_8020192c(Channel *pool);
+void Plasma_StartSwarmLinks(Channel *pool);
+int Plasma_AllocBolt(Channel *pool);
 void SwarmSlot_init(Slot *s, int resource_index);
 void SwarmSlot_set_position(Slot *s, const V4 *position);
 
@@ -63,8 +63,8 @@ void Swarm_start_at(Squad *q, const V4 *position, int leader, V4 *dir)
     q->used = 0;
     q->leader = leader;
     pool = &D_803d6c24[1];
-    fn_80201748(pool);
-    for (j = 0; j < 8; j++) SwarmSlot_init(&q->slot[j], fn_8020192c(pool));
+    Plasma_StartSwarmLinks(pool);
+    for (j = 0; j < 8; j++) SwarmSlot_init(&q->slot[j], Plasma_AllocBolt(pool));
     q->dir.x = dir->x;
     q->dir.y = dir->y;
     q->dir.z = dir->z;

@@ -7,7 +7,7 @@
 #include "match/G3/act.h"
 extern Character *sda13_m7708;
 extern char D_803af484[];
-extern "C" void fn_80204340(void *, int, Character *);
+extern "C" void SoundEvents_PlayOnCharacter(void *, int, Character *);
 struct Acta3_HydraBreath : Activity {
     float x10; u8 x14; char p15[3]; int x18; u8 x1c, x1d; char p1e[2]; V4 v;
     virtual void d0();
@@ -37,5 +37,5 @@ Acta3_HydraBreath::Acta3_HydraBreath(Character *o) : Activity(o, 0xa3) {
     o->flags233.b6 = 1;
     o->flags233.b7 = 0;
     o->health.mode = 0;
-    fn_80204340(D_803af484, 0x77, o);
+    SoundEvents_PlayOnCharacter(D_803af484, 0x77, o);
 }

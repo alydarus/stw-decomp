@@ -3,12 +3,12 @@
    8000da38. The count goes down to 0 one element at a time, then the data and the object are freed. */
 #include "match/ctx.h"
 struct Array { void *data; u32 capacity; u32 count; };
-void fn_80268d78(void *);
+void Memory_Free(void *);
 struct Array *__dt__12Vec_800093e8Fv(struct Array *p, s16 f) {
     if (p != 0) {
         while (p->count != 0) { p->count--; }
-        fn_80268d78(p->data);
-        if (f > 0) fn_80268d78(p);
+        Memory_Free(p->data);
+        if (f > 0) Memory_Free(p);
     }
     return p;
 }

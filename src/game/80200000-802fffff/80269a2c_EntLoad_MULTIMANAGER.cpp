@@ -37,8 +37,8 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct Ent_MULTIMANAGER { char pad[0x4c]; Ent_MULTIMANAGER(); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Alloc__12MultiManagerFi(Ent_MULTIMANAGER *, u32);
 extern "C" void Add__12MultiManagerFfi(Ent_MULTIMANAGER *, float, int);

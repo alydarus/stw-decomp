@@ -47,13 +47,13 @@ struct Ent_NEG_PICKUP : UpdateListEntity {    /* vtable 0x8032DCE4 */
 };
 struct World { char p0[0x104]; char shotEffects[4]; };
 extern World *sda13_m69c0;
-extern "C" void CL_80219838(void *effects, int *effect);    /* ends an effect */
+extern "C" void PriestessesAttacking_Stop(void *effects, int *effect);    /* ends an effect */
 void Ent_NEG_PICKUP::ResetState() {
     for (s8 i = 0; i < 6; i++) {
         shot[i].ready = 0;
         shot[i].flying = 0;
         shot[i].age = 0.0f;
         shot[i].x30d = 1;
-        if (shot[i].effect != -1) CL_80219838(sda13_m69c0->shotEffects, &shot[i].effect);
+        if (shot[i].effect != -1) PriestessesAttacking_Stop(sda13_m69c0->shotEffects, &shot[i].effect);
     }
 }

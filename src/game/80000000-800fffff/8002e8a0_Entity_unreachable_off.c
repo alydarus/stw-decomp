@@ -54,7 +54,7 @@ static const char *const pre_802df928[] = {
 ".unreachable_off"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_unreachable_off(void *entity, int arg) {
-    fn_80066a28(entity, ".unreachable_off", arg);
+    Entity_LogEvent(entity, ".unreachable_off", arg);
 }

@@ -2,7 +2,7 @@
  * Static initialiser of this file's statics. Structural twin: __sinit_b_80012ae8_cpp of the earlier public revision
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x804576c8: colours first, matrix at +0xc).
- * This file adds a table of twelve {int, int} pairs at +0x4c (0x80457714, read by FUN_8028f9c8), built at start-up
+ * This file adds a table of twelve {int, int} pairs at +0x4c (0x80457714, read by GigantesGib_Start), built at start-up
  * from two-int constructor temporaries; the code is the same as 8021eaac, whose file has the same table. The table has external linkage for the separately compiled reader. */
 #include "match/ctx.h"
 struct H16 {

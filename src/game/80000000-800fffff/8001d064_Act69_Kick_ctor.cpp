@@ -23,7 +23,7 @@ struct P { char p[0x28]; f32 offset_z; char p2c[0x38 - 0x2c]; f32 impact_time; }
 struct Skeleton { char p[0xc]; P *xc[1]; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" void fn_80204340(void *, int, struct Character *);
+extern "C" void SoundEvents_PlayOnCharacter(void *, int, struct Character *);
 extern "C" void ActorAnimView_GetRootMotion(void *, V4 *, f32);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -79,7 +79,7 @@ Act69_Kick::Act69_Kick(Character *o, int st, S *s, const V4 &v, f32 ang) : Activ
     ((Own *)o)->start(st, 0.0f);
     o->flags236.b5 = 1;
     o->flags23a.b5 = 0;
-    if (o->char_type == 0) fn_80204340(D_803af484, 0x5e, o);
+    if (o->char_type == 0) SoundEvents_PlayOnCharacter(D_803af484, 0x5e, o);
     {
         V4 t;
         P *p = o->anim.skeleton->xc[o->anim.clip_id];

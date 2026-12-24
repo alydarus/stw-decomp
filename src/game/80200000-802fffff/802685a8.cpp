@@ -23,13 +23,13 @@ static const char *emuStreamStateName[5] = {
     "EMU_STREAM_STATE_NOT_PLAYING", "EMU_STREAM_STATE_CACHING", "EMU_STREAM_STATE_PLAYING",
     "EMU_STREAM_STATE_PLAYED", "EMU_STREAM_STATE_FAILED",
 };
-extern "C" void *fn_80268b30(unsigned, void *, char *, int, int);
+extern "C" void *Memory_Alloc(unsigned, void *, char *, int, int);
 struct H { u16 v; H(u16 x) : v(x) {} };
 template <class T> struct Pool {
     T *x0; int x4; int x8; int xc; int x10;
     Pool(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
-        x0 = (T *)fn_80268b30(al4w(xc * sizeof(T)), D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        x0 = (T *)Memory_Alloc(al4w(xc * sizeof(T)), D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
 };
 struct A { int x; };

@@ -9,7 +9,7 @@ typedef struct { int k; V4 v; V4 w; int c; u8 b30; char p31[3]; int e; void *a; 
 typedef struct { char p[0x3ee4]; void *pickup_manager; u16 pickup_health; } EntityManager;
 extern u8 D_803c2e54[];
 extern float sda2_m71d8;
-extern int fn_8017abe0(void *, S *, void *, int);
+extern int PickupManager_SpawnPickup(void *, S *, void *, int);
 int EntityManager_spawn_pickup(EntityManager *o, void *a, const V4 *v, int k, int c, void *f, u8 d, int e, const V4 *w) {
     S s;
     if (!o->pickup_manager) return 0;
@@ -36,5 +36,5 @@ int EntityManager_spawn_pickup(EntityManager *o, void *a, const V4 *v, int k, in
         s.w.z = t;
     }
     if (k >= 1 && k <= 3) o->pickup_health += D_803c2e54[k + 0x2cdc];
-    return fn_8017abe0(o->pickup_manager, &s, f, w != 0);
+    return PickupManager_SpawnPickup(o->pickup_manager, &s, f, w != 0);
 }

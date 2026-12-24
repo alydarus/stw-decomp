@@ -85,7 +85,7 @@ extern const f32 sda2_m7c70, sda2_m7c78;
 extern "C" O *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Ent_ACT_PATROL_StartWait(Order *);
 extern "C" u8 StepToPoint__4WalkFP2V3fbii(int *, V4 *, f32, int, int, int);
-extern "C" void fn_800ed2ec(int *, Character *, O *, O *);
+extern "C" void Walk_TriggerLadderBetween(int *, Character *, O *, O *);
 extern "C" void Character_StartIdle(Character *, int);
 extern "C" void Entity_trigger_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
@@ -145,7 +145,7 @@ extern "C" void Ent_ACT_PATROL_Think(Order *s)
             s->state = 3;
     }
     if (s->state == 3) {
-        fn_800ed2ec(&sda_m7030, s->owner, s->waypoint, s->next_waypoint);
+        Walk_TriggerLadderBetween(&sda_m7030, s->owner, s->waypoint, s->next_waypoint);
         s->state = 4;
     }
     if (s->state == 4) {

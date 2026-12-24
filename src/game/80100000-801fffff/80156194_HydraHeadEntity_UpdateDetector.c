@@ -1,0 +1,3 @@
+/* HydraHeadEntity_UpdateDetector @ 80156194  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   In the class table at 0x80323bd8. */
+void HydraHeadEntity_UpdateDetector(void) {}

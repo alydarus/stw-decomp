@@ -13,13 +13,13 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *__ct__13Ent_PF_LINKERFv(void *);
-void *fn_80268b30(s32, void *, void *, s32, s32);
+void *Memory_Alloc(s32, void *, void *, s32, s32);
 char *fn_8026fc34(char *arg0, S8026fc34a *arg1) {
     char *var_r4;
     S8026fc34b *temp_r31;
 
     temp_r31 = arg1->x0;
-    var_r4 = fn_80268b30(0x20, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r4 = Memory_Alloc(0x20, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r4 != 0) {
         var_r4 = __ct__13Ent_PF_LINKERFv(var_r4);
     }

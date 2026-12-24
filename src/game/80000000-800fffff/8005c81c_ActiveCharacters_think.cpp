@@ -16,7 +16,7 @@ extern RGBA sda2_m7340;
 struct ActiveCharacters { char p[8]; Character *characters; char pc[4]; u32 count; void think(); };
 extern "C" void Character_think(Character *);
 extern "C" void Profiler_Mark(RGBA *, int);
-extern "C" void fn_80164564(void);
+extern "C" void CombatManagers_Update(void);
 void ActiveCharacters::think() {
     u32 i;
     if (sda13_m75f4 == 0) {
@@ -35,7 +35,7 @@ void ActiveCharacters::think() {
         c.b = 255;
         Profiler_Mark(&c, 0);
     }
-    fn_80164564();
+    CombatManagers_Update();
     {
         RGBA c = sda2_m7340;
         c.r = 0;

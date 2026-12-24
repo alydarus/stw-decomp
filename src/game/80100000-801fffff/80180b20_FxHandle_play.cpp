@@ -121,11 +121,11 @@ struct Sound {
 extern u8 sda_m6cbd;
 extern Matrix D_8044ac18;
 extern "C" {
-int fn_802060e0(void *);
+int Rng_percent(void *);
 float Rng_float(void *);
-void fn_802647ec(Voice *);
-Channel *fn_8015f37c(float);
-void fn_8026488c(Voice *, int);
+void SoundVoice_ApplyLevel(Voice *);
+Channel *SoundVoices_Claim3D(float);
+void SoundVoice_Play(Voice *, int);
 void FxHandle_play(Sound *s, const Vec4 *position);
 }
 static inline int RoundToInt(float q) { return q >= 0.0f ? (int)(q + 0.5f) : (int)(q - 0.5f); }
@@ -134,7 +134,7 @@ static inline float Distance(const Vec4 *to) { return D_8044ac18.Position().Dist
 static inline u8 Chance(u8 percent) {
     u8 yes;
     if (percent == 100) yes = 1;
-    else if (percent >= fn_802060e0(&sda_m6630)) yes = 1;
+    else if (percent >= Rng_percent(&sda_m6630)) yes = 1;
     else yes = 0;
     return yes;
 }
@@ -157,7 +157,7 @@ void FxHandle_play(Sound *s, const Vec4 *position) {
                 else volume = s->def->volume;
                 if (s->channel) {
                     if (!StillPlays(s, s->sample)) {
-                        s->channel = fn_8015f37c(volume);
+                        s->channel = SoundVoices_Claim3D(volume);
                         fresh = 1;
                     } else {
                         fresh = 0;
@@ -165,7 +165,7 @@ void FxHandle_play(Sound *s, const Vec4 *position) {
                     if (s->channel) voice = s->channel->voice;
                 } else {
                     fresh = 1;
-                    s->channel = fn_8015f37c(volume);
+                    s->channel = SoundVoices_Claim3D(volume);
                     if (s->channel) voice = s->channel->voice;
                 }
                 if (voice) {
@@ -176,7 +176,7 @@ void FxHandle_play(Sound *s, const Vec4 *position) {
                         voice->x70 = s->def->x10;
                         voice->range = Sqrt(s->def->rangeSquared);
                         voice->bus = s->def->bus;
-                        fn_802647ec(voice);
+                        SoundVoice_ApplyLevel(voice);
                         voice->priority = RoundToInt(s->def->priority);
                         if (s->def->pitch.low == none && s->def->pitch.high == none) voice->pitch = none;
                         else {
@@ -186,20 +186,20 @@ void FxHandle_play(Sound *s, const Vec4 *position) {
                         }
                         if (s->def->reverb.low == none) {
                             voice->reverb = s->def->reverb.high;
-                            fn_802647ec(voice);
+                            SoundVoice_ApplyLevel(voice);
                         } else {
                             {
                                 float span = s->def->reverb.high - s->def->reverb.low;
                                 span *= Rng_float(&sda_m6630);
                                 voice->reverb = s->def->reverb.low + span;
                             }
-                            fn_802647ec(voice);
+                            SoundVoice_ApplyLevel(voice);
                         }
                     }
                     voice->position = *position;
                     voice->sample = s->sample;
                     voice->owner = s;
-                    fn_8026488c(voice, voice->sample);
+                    SoundVoice_Play(voice, voice->sample);
                     s->x8.b0 = 1;
                 }
             }

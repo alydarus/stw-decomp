@@ -19,10 +19,10 @@ extern char D_80448bc0[];
 extern float sda2_m4b34, sda2_m4ae8, sda2_m4ae4, sda2_m4ae0, sda2_m4b28, sda2_m4b1c, sda2_m4b2c, sda2_m4b30;
 extern float Ent_MEDUSA_BLAST_GetTimeLeft(BlastEntity *);
 extern void Activities_StartPowerRecharge(ActivityData *, Character *, int);
-extern void fn_80136414(SteeringHelper *, V *, V *, int);
+extern void SteeringHelper_set_goals(SteeringHelper *, V *, V *, int);
 extern void Activities_StartPowerAttackCentered(ActivityData *, Character *);
-extern void fn_802556a0(char *, int);
-extern void fn_8013ce10(CrassusTacticalModule *);
+extern void Hints_SetBossSituation(char *, int);
+extern void GoalTacticalModule_act(CrassusTacticalModule *);
 extern void CombatManager_post_note80000(CombatManager *, int, int);
 
 void CrassusTacticalModule_act(CrassusTacticalModule *m) {
@@ -64,7 +64,7 @@ void CrassusTacticalModule_act(CrassusTacticalModule *m) {
                 q->activity.data.flags.half.f11 = 1;
             }
             m->base.goal_radius = sda2_m4b2c;
-            fn_80136414(m->base.tactical.base.steering, m->blast->GetPosition(), m->blast->GetPosition(), 0);
+            SteeringHelper_set_goals(m->base.tactical.base.steering, m->blast->GetPosition(), m->blast->GetPosition(), 0);
         }
     } else {
         Character *p;
@@ -77,14 +77,14 @@ void CrassusTacticalModule_act(CrassusTacticalModule *m) {
             if (!a->flags.half.f2 && !a->flags.half.f1) ok = 0;
             if (ok) {
                 Activities_StartPowerAttackCentered(&p->activity.data, m->base.tactical.base.target);
-                fn_802556a0(D_80448bc0, 0);
+                Hints_SetBossSituation(D_80448bc0, 0);
             }
         }
         if (m->place_count == 0) {
-            fn_8013ce10(m);
+            GoalTacticalModule_act(m);
         } else {
             if (m->base.state == 6) CombatManager_post_note80000(m->base.tactical.base.manager, 8, 0);
-            fn_8013ce10(m);
+            GoalTacticalModule_act(m);
         }
     }
 }

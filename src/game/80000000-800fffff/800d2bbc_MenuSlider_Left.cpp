@@ -1,5 +1,5 @@
 /* MenuSlider_Left @ 800d2bbc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; no Xbox partner)
-   AI-generated. HUD counter step: lowers the shared counter *x24 by x29 (calling fn_8017fec0 on x3c while x40 is
+   AI-generated. HUD counter step: lowers the shared counter *x24 by x29 (calling FxHandle2D_play on x3c while x40 is
    set) or clears it, then places the label entry of slot x18 + 5: position (x4 + (n / 2 + x38), x8, xc) and the
    packed word (n << 16) | x2c, with n = counter * x30 / x28.
    Slot addressing as in the HUD siblings 800ca670 / 800c1c0c / 800d17bc (slot q-form): q = k >> 4 is the
@@ -21,12 +21,12 @@ struct O {
     u8 *x24; u8 x28; u8 x29; char p2a[2]; u32 x2c; u32 x30; char p34[4]; u32 x38; char x3c[4]; u32 x40;
     Hd *blk(u32 b) { return &x14[b]; }
 };
-extern "C" void fn_8017fec0(void *);
+extern "C" void FxHandle2D_play(void *);
 extern "C" void MenuSlider_Left(O *o);
 void MenuSlider_Left(O *o)
 {
     if (*o->x24 > o->x29) {
-        if (o->x40) fn_8017fec0(o->x3c);
+        if (o->x40) FxHandle2D_play(o->x3c);
         *o->x24 -= o->x29;
     } else {
         *o->x24 = 0;

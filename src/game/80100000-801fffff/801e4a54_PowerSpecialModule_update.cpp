@@ -1,7 +1,7 @@
 /* 801e4a54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PowerSpecialModule_update; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* update of the special module of POWER: heals twice what was gained since the last frame, answers the power of the target,
    and asks for the use of its own power (flags.b3 of the power task).
-   IsInState()/CanAct() follow the Is234()/Cant() bool idiom of 80135100.cpp: the DOL materialises the bit test as a bool
+   IsInState()/CanAct() follow the Is234()/Cant() bool idiom of 80135100_SteeringHelper_move.cpp: the DOL materialises the bit test as a bool
    (rlwinm; addic -1; subfe; clrlwi. at 0x801e500c), which MWCC keeps only when the inline gets a member expression, not a named pointer.
    IsPowerUp() is true when either control byte is set (DOL bne at 0x801e502c to li 1 at 0x801e5038). */
 //CPP
@@ -27,7 +27,7 @@ extern int sda_m6630;
 void Health_Add(Health *, s16);
 u8 Rage_is_active(PowerState *);
 u8 PowerState_is_rage_full(PowerState *);
-void fn_802556a0(G *, int);
+void Hints_SetBossSituation(G *, int);
 void PowerSpecialModule_read_notes(PowerSpecialModule *);
 int Rng_int(int *, int);
 }
@@ -50,7 +50,7 @@ extern "C" void PowerSpecialModule_update(PowerSpecialModule *m) {
     Character *host = m->base.host;
     if (last < host->health.hp) Health_Add(&host->health, (s16)((host->health.hp - last) * 2));
     m->last_hp = m->base.host->health.hp;
-    if (D_80448bc0.x753.b2 && m->base.host->power->rage_mode == 0 && !Rage_is_active(m->base.host->power)) fn_802556a0(&D_80448bc0, 0);
+    if (D_80448bc0.x753.b2 && m->base.host->power->rage_mode == 0 && !Rage_is_active(m->base.host->power)) Hints_SetBossSituation(&D_80448bc0, 0);
     if (Rage_is_active(m->base.host->power)) m->uses_left = 4;
     if (MsgRing_Pump(m->base.manager, 2)) PowerSpecialModule_read_notes(m);
     if (m->base.target == 0) {

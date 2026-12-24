@@ -12,7 +12,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 extern char D_80311570[];
-void *fn_80268b30(u32 size, char *type, const char *file, int line, int align);
+void *Memory_Alloc(u32 size, char *type, const char *file, int line, int align);
 void *__nw__FUl(u32 size) {
-    return fn_80268b30(size, D_80311570, "GC_HW2_Release_Prefix.h", 51, 4);
+    return Memory_Alloc(size, D_80311570, "GC_HW2_Release_Prefix.h", 51, 4);
 }

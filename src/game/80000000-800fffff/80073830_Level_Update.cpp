@@ -40,32 +40,32 @@ extern AU D_80447ecc;
 extern DT D_80360434;
 long long OSGetTime(void);   /* OSGetTime: OSTime is signed (the DOL divides with __div2i) */
 void Dvd_ShowErrorScreen(void);
-void fn_80080908(void *, int);
-void fn_80124c84(void *, int);
+void Renderer_DrawOpaquePass(void *, int);
+void Level_UpdateHeroDisplay(void *, int);
 void Lighting_Update(void *);
 void SceneLighting_Update(void *);
 void SceneLighting_Apply(void *);
 void CharacterLighting_EndFrame(void);
-void *fn_8023ebe4(void *);
+void *ReplayController_GetPad(void *);
 void Update_pads(void *, void *);
-void fn_8023ea44(void *);
+void ReplayController_RecordPad(void *);
 void Profiler_Mark(GXColor *, int);
 void CharacterKinds_CallTable0(void);
 void CharacterKinds_CallTable1(void);
 void RigidBodies_Update(void *);
 void ActiveCharacters_UpdateNeighbours(void *);
-void fn_80161eb4(void *);
+void KindCharacterList_BeginSeparation(void *);
 void ActiveCharacters_SeparateNeighbours(void *);
-void fn_80161fb8(void *);
+void KindCharacterList_EndSeparation(void *);
 void Update__14EffectsManagerFUc(void *, u8);
 void Update__20SpriteEffectsManagerFUc(void *, u8);
-void fn_80200dbc(void *);
-void FUN_8028b648(void *);
+void Plasma_Update(void *);
+void Particles_Update(void *);
 void CharacterKinds_CallTable2(void);
 void Update__12WeaponTrailsFUc(void *, u8);
 void Projectiles_Update(void *);
-void fn_80080c20(void *);
-void fn_802556d0(void *);
+void Renderer_DrawBlendedPass(void *);
+void Hints_Update(void *);
 void PathSlots_StartFrame(void *);
 void EntityManager_Update(void *);
 void Burns_Update(void *);
@@ -78,13 +78,13 @@ void GameState_Update(void *);
 void fn_80074654(void);
 void Level_CheckDebugWarps(G *);
 u8 Level_CheckLevelChange(G *);
-void fn_8015ea40(void);
-void fn_8023ea84(void *);
-void fn_8023eae0(void *);
-void fn_8016598c(void *);
+void SoundSystem_Update(void);
+void ReplayController_SyncRandom(void *);
+void ReplayController_NextFrame(void *);
+void CameraState_Update(void *);
 void Camera_update_view_matrix(void *);
 void call_pool_init(void);
-void fn_80124b18(void *);
+void Level_DrawObjects(void *);
 void Frame_DrawOverlays(void);
 float Time_GetFrameLength(void *, int);
 }
@@ -113,9 +113,9 @@ extern "C" int Level_Update(G *g) {
         last.n = t;
         Dvd_ShowErrorScreen();
     }
-    fn_80080908(D_80365d8c.xcc, 1);
+    Renderer_DrawOpaquePass(D_80365d8c.xcc, 1);
     if (!paused(s = &sda_m7068)) {
-        fn_80124c84(D_803a8210, 0);
+        Level_UpdateHeroDisplay(D_803a8210, 0);
         Lighting_Update(D_8035a138);
         SceneLighting_Update(D_8038d9e0);
         SceneLighting_Apply(D_8038d9e0);
@@ -127,15 +127,15 @@ extern "C" int Level_Update(G *g) {
             sda_m7ff0.b = c.b;
             sda_m7ff0.a = c.a;
         }
-        fn_80124c84(D_803a8210, 1);
+        Level_UpdateHeroDisplay(D_803a8210, 1);
     }
     if (s->x1) {
         SceneLighting_Update(D_8038d9e0);
         SceneLighting_Apply(D_8038d9e0);
     }
     CharacterLighting_EndFrame();
-    Update_pads(&D_80365d8c, fn_8023ebe4(&D_80447ecc));
-    fn_8023ea44(&D_80447ecc);
+    Update_pads(&D_80365d8c, ReplayController_GetPad(&D_80447ecc));
+    ReplayController_RecordPad(&D_80447ecc);
     mark(255, 0, 0);
     CharacterKinds_CallTable0();
     mark(200, 100, 100);
@@ -144,15 +144,15 @@ extern "C" int Level_Update(G *g) {
     if (!paused(s)) {
         RigidBodies_Update(D_8038d280);
         ActiveCharacters_UpdateNeighbours(D_80358f58);
-        fn_80161eb4(D_803c1b50);
+        KindCharacterList_BeginSeparation(D_803c1b50);
         ActiveCharacters_SeparateNeighbours(D_80358f58);
-        fn_80161fb8(D_803c1b50);
+        KindCharacterList_EndSeparation(D_803c1b50);
         { EffectsManager *p = sda_m69c0; p->Update(paused(s)); }
         { SpriteEffectsManager *p = sda_m6a54; p->Update(paused(s)); }
-        fn_80200dbc(&D_803d6c24[0]);
-        fn_80200dbc(&D_803d6c24[1]);
-        fn_80200dbc(&D_803d6c24[2]);
-        FUN_8028b648(D_80455eec);
+        Plasma_Update(&D_803d6c24[0]);
+        Plasma_Update(&D_803d6c24[1]);
+        Plasma_Update(&D_803d6c24[2]);
+        Particles_Update(D_80455eec);
     }
     mark(0, 255, 0);
     mark(0, 0, 0);
@@ -160,10 +160,10 @@ extern "C" int Level_Update(G *g) {
     mark(255, 0, 0);
     { WeaponTrails *p = &D_803c6124x; p->Update(active(s)); }
     if (!paused(s)) Projectiles_Update(D_803c76ec);
-    fn_80080c20(D_80365d8c.xcc);
+    Renderer_DrawBlendedPass(D_80365d8c.xcc);
     mark(0, 255, 0);
     mark(0, 0, 0);
-    fn_802556d0(D_80448bc0);
+    Hints_Update(D_80448bc0);
     mark(0, 255, 0);
     if (!paused(s)) {
         PathSlots_StartFrame(D_8038f4f4);
@@ -187,13 +187,13 @@ extern "C" int Level_Update(G *g) {
         g->x230 = 0;
         return 0;
     }
-    fn_8015ea40();
-    fn_8023ea84(&D_80447ecc);
-    fn_8023eae0(&D_80447ecc);
-    fn_8016598c(D_803a871c);
+    SoundSystem_Update();
+    ReplayController_SyncRandom(&D_80447ecc);
+    ReplayController_NextFrame(&D_80447ecc);
+    CameraState_Update(D_803a871c);
     Camera_update_view_matrix(&D_80365d8c);
     call_pool_init();
-    fn_80124b18(D_803a8210);
+    Level_DrawObjects(D_803a8210);
     mark(0, 0, 255);
     Frame_DrawOverlays();
     if ((D_803a64dc.xf4 && !paused(s)) || D_80447ecc.x203) sda_m7920 = 1;

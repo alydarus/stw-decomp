@@ -12,7 +12,7 @@ struct E { int x0; int x4, x8; E() { x0 = 0; } };
 extern "C" int sda_m61a0;
 extern "C" U8 sda_m784c, sda_m7848;
 extern "C" char D_803115d0[];
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 struct PackedFile { char p[0x20]; PackedFile(); ~PackedFile(); };
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -39,7 +39,7 @@ inline NB::NB() {
     set(sda_m784c, sda_m7848);
     x30 = 0;
     x34 = -1;
-    { u32 i; x28 = (E *)fn_80268b30((x24 * 0xc + 3) & ~3, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); for (i = 0; i < x24; i++) new (&x28[i]) E; }
+    { u32 i; x28 = (E *)Memory_Alloc((x24 * 0xc + 3) & ~3, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); for (i = 0; i < x24; i++) new (&x28[i]) E; }
     x38 = 0;
 }
 extern "C" N *PakList_PushBack(struct L *l);
@@ -49,7 +49,7 @@ N *PakList_PushBack(L *l) {
         int save = sda_m61a0;
         N *n;
         sda_m61a0 = 0x20;
-        n = (N *)fn_80268b30(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        n = (N *)Memory_Alloc(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         new (n) N(l->last);
         sda_m61a0 = save;
         l->last->next = n;
@@ -58,7 +58,7 @@ N *PakList_PushBack(L *l) {
         int save = sda_m61a0;
         N *n;
         sda_m61a0 = 0x20;
-        n = (N *)fn_80268b30(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        n = (N *)Memory_Alloc(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         new (n) N(0);
         sda_m61a0 = save;
         l->first = n;

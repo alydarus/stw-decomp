@@ -8,7 +8,7 @@ extern void Free__13CharacterMeshFv(void *);
 extern void Release__11TextureFileFv(void *);
 extern void __dt__13CharacterMeshFv(void *, int);
 extern void __dt__14SharedTexturesFv(void *, int);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void Free__12MorphTargetsFv(void *);
 extern void __dt__12MorphTargetsFv(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
@@ -26,13 +26,13 @@ TheSpartanKind *TheSpartanKind_dtor(TheSpartanKind *o, short f) {
         if (sda_m7310 != 0) {
             p = sda_m7310;
             Release__11TextureFileFv(p);
-            fn_80268d78(p);
+            Memory_Free(p);
         }
         if ((q = o->environment) != 0) {
             if (q != 0) {
                 int *r = *q;
                 if (r != 0) *r = *r - 1;
-                fn_80268d78(q);
+                Memory_Free(q);
             }
             o->environment = 0;
         }
@@ -61,7 +61,7 @@ TheSpartanKind *TheSpartanKind_dtor(TheSpartanKind *o, short f) {
         if (o != 0) {
             SetVtable(&o->base, D_80316c4c);
         }
-        if (f > 0) fn_80268d78(o);
+        if (f > 0) Memory_Free(o);
     }
     return o;
 }

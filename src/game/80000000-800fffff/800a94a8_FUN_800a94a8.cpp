@@ -10,5 +10,5 @@ struct ItemList {
     Item *items[1200]; /* cleared by 0x800a90cc */
     void Handle(const Message *m);
 };
-extern "C" void fn_80220b9c(Item *);
-void ItemList::Handle(const Message *m) { fn_80220b9c(items[m->slot]); }
+extern "C" void SpriteDrawList_Add(Item *);
+void ItemList::Handle(const Message *m) { SpriteDrawList_Add(items[m->slot]); }

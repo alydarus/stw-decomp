@@ -28,7 +28,7 @@ enum ActivityId { ACTIVITY_NONE = -1, ACTIVITY_0 };
 extern "C" {
 extern int sda_m7030;
 void Character_StartMoveByGait(Character *, int, V3 *, f32);
-int fn_800ecf7c(int *, Character *, V3 *, bool, f32);
+int Walk_FollowPath(int *, Character *, V3 *, bool, f32);
 void fn_8001e79c(ActivityData *, int);
 void Activities_StartSteerBase_v2(ActivityData *, f32, int);
 void Character_StartIdle(Character *, int);
@@ -60,7 +60,7 @@ u8 Walk::StepToPoint(V3 *pos, f32 f, bool stop, int kind, int arg)
         state = 1;
     }
     if (state == 1) {
-        int r = fn_800ecf7c(&sda_m7030, actor, pos, kind == 1 || kind == 8 || kind == 10, 0.0f);
+        int r = Walk_FollowPath(&sda_m7030, actor, pos, kind == 1 || kind == 8 || kind == 10, 0.0f);
         if (r == 1) state = 2;
         else if (r == 2) state = 0;
     }

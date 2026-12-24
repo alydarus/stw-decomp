@@ -25,19 +25,19 @@ typedef struct O {
 } O;
 extern M D_803debd8;
 extern int sda_m65f8;
-void fn_80268d78(void *);
+void Memory_Free(void *);
 static inline void rel(M *m) {
     int j;
-    if (m->x164) { fn_80268d78(m->x164); m->x164 = 0; }
-    if (m->x168) { fn_80268d78(m->x168); m->x168 = 0; }
-    for (j = 0; j < m->n; j++) fn_80268d78(m->a[j]);
+    if (m->x164) { Memory_Free(m->x164); m->x164 = 0; }
+    if (m->x168) { Memory_Free(m->x168); m->x168 = 0; }
+    for (j = 0; j < m->n; j++) Memory_Free(m->a[j]);
     m->n = 0;
     if (m->x16c) {
-        fn_80268d78(m->x170);
-        fn_80268d78(m->x178);
-        fn_80268d78(m->x18c);
-        fn_80268d78(m->x1a4);
-        fn_80268d78(m->x174);
+        Memory_Free(m->x170);
+        Memory_Free(m->x178);
+        Memory_Free(m->x18c);
+        Memory_Free(m->x1a4);
+        Memory_Free(m->x174);
     }
     m->x16c = 0;
 }

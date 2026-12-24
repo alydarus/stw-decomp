@@ -7,9 +7,9 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 /* destructor of the soldiers' idle talk; what the sound lists hold is told by the names that 801d2664 looks up:
    MaleMaleConvStart%d, MaleMaleConvEnd%d, ... MaleGenChat%d, FemaleGenChat%d */
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 struct Sound { virtual ~Sound(); };
 struct Object {    /* Entity layout (vtables 0x80316CF0, 0x8031B858): 29 functions, the first destructor comes at +7c */
     virtual void Update(); virtual void f0C(); virtual void f10(); virtual void f14();

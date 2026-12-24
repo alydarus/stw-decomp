@@ -2,8 +2,8 @@
 //CPP
 /* Destructor of CharacterTexture, a holder that releases its buffer and counted reference through TextureFile::Release
    (8020e424); arrays of two of them sit in the object destroyed by 8009786c. The deleting form frees it (80268d78). */
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct TextureFile {
     int x0;
     void *buf;

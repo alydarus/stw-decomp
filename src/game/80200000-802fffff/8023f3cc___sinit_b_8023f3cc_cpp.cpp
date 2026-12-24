@@ -24,15 +24,15 @@ static const char *compressed_pixel_format_names[4] = {
 static char D_8033d540[] = "replayable_controller.cpp";
 static const char *operator_names[10] = { "<", ">", "=", "<=", ">=", "!=", "+", "-", "*", "/" };
 
-extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
-extern "C" void fn_80268d78(void *p);
+extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
+extern "C" void Memory_Free(void *p);
 extern "C" void Debug_Printf(const char *fmt, ...);
 
-inline void *operator new(unsigned long size) { return fn_80268b30(size, D_8033d540, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_8033d540, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new(unsigned long size) { return Memory_Alloc(size, D_8033d540, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new[](unsigned long size) { return Memory_Alloc(size, D_8033d540, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
-inline void operator delete[](void *p) { fn_80268d78(p); }
-inline void operator delete(void *p) { fn_80268d78(p); }
+inline void operator delete[](void *p) { Memory_Free(p); }
+inline void operator delete(void *p) { Memory_Free(p); }
 
 struct U16Obj {
     u16 v;
@@ -100,8 +100,8 @@ ReplayController::ReplayController() {
     x210 = 0;
     x21c = 0;
     x22c = new Frame;
-    x210 = (u8 *)fn_80268b30(0, D_8033d540, "replayable_controller.cpp", 0xc1, 0x40);
-    x21c = (u8 *)fn_80268b30(0, D_8033d540, "replayable_controller.cpp", 0xc2, 0x40);
+    x210 = (u8 *)Memory_Alloc(0, D_8033d540, "replayable_controller.cpp", 0xc1, 0x40);
+    x21c = (u8 *)Memory_Alloc(0, D_8033d540, "replayable_controller.cpp", 0xc2, 0x40);
     Debug_Printf("\nReplay system: allocating replay buffer of %d bytes and validation buffer of %d bytes\n\n", 0, 0);
 }
 

@@ -12,7 +12,7 @@ StaticModel *__dt__15WorldFireSpriteFv(StaticModel *self, s16 flags) {
         self->vtbl = D_803398BC;
         Entry_800640a4_dtor(self);
         if (flags > 0) {
-            fn_80268d78(self);
+            Memory_Free(self);
         }
     }
     return self;

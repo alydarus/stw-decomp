@@ -9,11 +9,11 @@ typedef unsigned char u8;
 typedef short s16;
 struct Order;
 struct Pool { char p0[0x4c4]; Character *first_corpse; };
-extern "C" void fn_80206810(Order *);
+extern "C" void Order_Death_RequestGibs(Order *);
 extern "C" void ActiveCharacters_WakeCorpsesOnPlatform(Pool *o, int id) {
     Character *next;
     for (Character *c = o->first_corpse; c; c = next) {
         next = c->next_corpse;
-        if (c->flags233.b3 && id == c->platform) fn_80206810(c->order_next);
+        if (c->flags233.b3 && id == c->platform) Order_Death_RequestGibs(c->order_next);
     }
 }

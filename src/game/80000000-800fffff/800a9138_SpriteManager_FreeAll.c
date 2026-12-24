@@ -4,13 +4,13 @@
 typedef unsigned char u8;
 extern char __dt__11SpriteAngleFv[], __dt__10SpriteRectFv[];
 extern void __destroy_arr(void *, void *, int, int);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 typedef struct Batch { u8 x0, open; char p2[2]; u32 x4; u32 count; SpriteBlock *blocks[8]; } Batch;
 static inline void Free(SpriteBlock *p) {
     if (p) {
         __destroy_arr(p->angle, __dt__11SpriteAngleFv, 1, 0x10);
         __destroy_arr(p->uv, __dt__10SpriteRectFv, 4, 0x10);
-        fn_80268d78(p);
+        Memory_Free(p);
     }
 }
 void SpriteManager_FreeAll(Batch *batch) {

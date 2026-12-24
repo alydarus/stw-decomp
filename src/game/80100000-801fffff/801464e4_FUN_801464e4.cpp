@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 struct Character;
 /* fighters that act together: 0x20 bytes, fields from 80146550 and 80146658 */
 struct Squad {
@@ -18,7 +18,7 @@ struct Squad {
     void *x1c;
     Squad();
 };
-inline void operator delete[](void *p) { fn_80268d78(p); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 struct SquadArray {
     Squad *data;
     u32 size;
@@ -34,6 +34,6 @@ struct SquadList {
     SquadArray squads;
     u32 used;
     ~SquadList();
-    void operator delete(void *p) { fn_80268d78(p); }
+    void operator delete(void *p) { Memory_Free(p); }
 };
 SquadList::~SquadList() {}

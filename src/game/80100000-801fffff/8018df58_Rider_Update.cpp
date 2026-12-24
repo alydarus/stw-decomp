@@ -53,7 +53,7 @@ extern f32 sda_m7528;
 extern f32 sda_m7da0;
 extern char *sda_m7538;
 extern "C" {
-void fn_8015a31c(Character *, u8);
+void SoundSystem_PlayFootstep(Character *, u8);
 s32 fn_80264810(char **);
 void FxHandle_play(H *, const V4 *);
 void FxHandle_stop(H *);
@@ -99,7 +99,7 @@ extern "C" void Rider_Update(O *o) {
             o->fb0.b1 = 1;
             changed = 1;
         }
-        if (changed) fn_8015a31c(o->x4, 0);
+        if (changed) SoundSystem_PlayFootstep(o->x4, 0);
     }
     if (o->x4->char_type != 9) {
         if (o->x4->anim.clip_id >= 19 && o->x4->anim.clip_id <= 24) {
@@ -114,7 +114,7 @@ extern "C" void Rider_Update(O *o) {
                     o->fb0.b1 = 1;
                     changed = 1;
                 }
-                if (changed) fn_8015a31c(o->x4, 0);
+                if (changed) SoundSystem_PlayFootstep(o->x4, 0);
             }
         } else {
             if (o->x20.x4) FxHandle_stop(&o->x20);

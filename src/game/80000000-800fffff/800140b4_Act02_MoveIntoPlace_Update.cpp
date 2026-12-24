@@ -12,7 +12,7 @@ struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
 struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
 struct Character;
 extern "C" char D_803A871C[];
-extern "C" void fn_80146df4(char *);
+extern "C" void CameraState_DropSpecialMode(char *);
 extern "C" void Character_Teleport(Character *, const V4 *, u8);
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
@@ -28,7 +28,7 @@ struct Act02_MoveIntoPlace : Activity {
     void Update();
 };
 void Act02_MoveIntoPlace::Update() {
-    if (owner->char_type == 0) fn_80146df4(D_803A871C);
+    if (owner->char_type == 0) CameraState_DropSpecialMode(D_803A871C);
     Character_Teleport(owner, &targetPos, 0);
     owner->flags234.b0 = 0;
     owner->flags236.b5 = 1;

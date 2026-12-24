@@ -9,11 +9,11 @@ struct Squad {
     s32 x1c;
     Squad();
 };
-extern "C" void fn_80146658(Squad *);
+extern "C" void Squad_Reset(Squad *);
 
 Squad::Squad() {
     x0 = 0;
-    fn_80146658(this);
+    Squad_Reset(this);
     x4 = 0;
     x1c = 0;
 }

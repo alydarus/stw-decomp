@@ -36,12 +36,12 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct Ent_INANIMATE_OBJECT { char pad0[0x190]; Ent_INANIMATE_OBJECT(); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void fn_8022e6a8(Ent_INANIMATE_OBJECT *, float *, int, int, int, int, char *, char *, int, int, void *);
-extern "C" void fn_8022e97c(Ent_INANIMATE_OBJECT *, float, float, float);
-extern "C" void fn_8022eb18(Ent_INANIMATE_OBJECT *, float, float, int);
+extern "C" void Ent_INANIMATE_OBJECT_Setup(Ent_INANIMATE_OBJECT *, float *, int, int, int, int, char *, char *, int, int, void *);
+extern "C" void Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(Ent_INANIMATE_OBJECT *, float, float, float);
+extern "C" void Ent_INANIMATE_OBJECT_MakeBoxAttackPoints(Ent_INANIMATE_OBJECT *, float, float, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -76,8 +76,8 @@ extern "C" Ent_INANIMATE_OBJECT *fn_8026d2cc(EntityManager *self, Record **argp)
     loc[0] = s->pos.x;
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
-    fn_8022e6a8(o, loc, s->x3c, s->x40, s->xb8, s->x5c, s->x8c, s->x64, s->xb4, s->x60, self->x3c + s->x24);
-    if (s->x38 != 0) fn_8022e97c(o, s->x44, s->x54, s->x58);
-    else fn_8022eb18(o, s->x44, s->x4c, s->x50);
+    Ent_INANIMATE_OBJECT_Setup(o, loc, s->x3c, s->x40, s->xb8, s->x5c, s->x8c, s->x64, s->xb4, s->x60, self->x3c + s->x24);
+    if (s->x38 != 0) Ent_INANIMATE_OBJECT_MakeRoundAttackPoints(o, s->x44, s->x54, s->x58);
+    else Ent_INANIMATE_OBJECT_MakeBoxAttackPoints(o, s->x44, s->x4c, s->x50);
     return o;
 }

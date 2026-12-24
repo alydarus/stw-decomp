@@ -274,12 +274,12 @@ struct QueueSet {    /* constructor in 0x8015f7dc, destructor 0x8015bb28 */
     AnimSounds castor, pollux, elektra, spartan;
     void Load();
 };
-extern "C" void fn_80204c28(AnimSounds *, const char *name);
-extern "C" void fn_80204d8c(AnimSounds *);
+extern "C" void AnimSounds_Load(AnimSounds *, const char *name);
+extern "C" void AnimSounds_SetForPlayer(AnimSounds *);
 void QueueSet::Load() {
-    fn_80204c28(&castor, "CASTOR");
-    fn_80204c28(&pollux, "POLLUX");
-    fn_80204c28(&elektra, "ELEKTRA");
-    fn_80204c28(&spartan, "SPARTAN");
-    fn_80204d8c(&spartan);
+    AnimSounds_Load(&castor, "CASTOR");
+    AnimSounds_Load(&pollux, "POLLUX");
+    AnimSounds_Load(&elektra, "ELEKTRA");
+    AnimSounds_Load(&spartan, "SPARTAN");
+    AnimSounds_SetForPlayer(&spartan);
 }

@@ -57,7 +57,7 @@ File *Sections_GetCurrent(char *);
 int sprintf(char *, const char *, ...);
 void Sound_BuildEffectList(char *, void *, void *);
 void fn_8015f5c4(void *, char *);
-void *fn_80268b30(u32, void *, const char *, int, int);
+void *Memory_Alloc(u32, void *, const char *, int, int);
 void RigidBody_Reset(RigidBody *);
 void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *x9c, void *xa0, const M44 *mat);
 }
@@ -70,7 +70,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-static inline void *Alloc(u32 n, const char *file, int line) { return fn_80268b30(n, D_8031cb78, file, line, 4); }
+static inline void *Alloc(u32 n, const char *file, int line) { return Memory_Alloc(n, D_8031cb78, file, line, 4); }
 inline void *operator new[](size_t n) { return Alloc(n, "GC_HW2_Release_Prefix.h", 0x38); }
 static inline void Copy(char *d, const char *s)
 {

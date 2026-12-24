@@ -5,9 +5,9 @@
 
 typedef struct TargetModule TargetModule;
 
-void fn_8012aa80(TargetModule *, u32, u8, u8);
+void TargetModule_request_target(TargetModule *, u32, u8, u8);
 
 void CombatManager_SetTarget(CombatManager *manager, u32 id, u8 a, u8 b)
 {
-    fn_8012aa80(manager->navigator, id, a, b);
+    TargetModule_request_target(manager->navigator, id, a, b);
 }

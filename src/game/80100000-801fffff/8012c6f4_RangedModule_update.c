@@ -5,7 +5,7 @@
 typedef struct RangedModule {
     CombatModule base;
 } RangedModule;
-void fn_8012c770(RangedModule *);
+void RangedModule_read_notes(RangedModule *);
 void fn_8012cac8(RangedModule *);
 
 void fn_8012c6f4(RangedModule *m) {
@@ -20,7 +20,7 @@ void fn_8012c6f4(RangedModule *m) {
         fire = 0;
     }
     if ((s8)fire != 0) {
-        fn_8012c770(m);
+        RangedModule_read_notes(m);
     }
     if (m->base.target == 0) {
         m->base.priority = 0;

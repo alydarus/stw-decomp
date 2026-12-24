@@ -11,9 +11,9 @@ struct Plasmas {
     Plasma first, second, third;
 };
 extern "C" Plasmas D_803d6c24;
-extern "C" void fn_80201678(Plasma *);    /* ends it */
+extern "C" void Plasma_Stop(Plasma *);    /* ends it */
 struct Beam { u8 on; f32 x4; };           /* from 801f8010 */
 extern "C" void Beam_stop(Beam *b) {
-    fn_80201678(&D_803d6c24.first);
+    Plasma_Stop(&D_803d6c24.first);
     b->on = 0;
 }

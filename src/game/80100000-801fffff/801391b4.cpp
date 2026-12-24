@@ -7,11 +7,11 @@ struct TargetModule;
 struct SteeringHelper;
 typedef unsigned char u8;
 typedef void (*F)();
-extern "C" void fn_8013e840(), fn_8013e820(), fn_8013e800(), fn_8013e7e0(), fn_8013e7c0();
+extern "C" void AssassinTacticalModule_update_handler(), AssassinTacticalModule_late_update_handler(), AssassinTacticalModule_act_handler(), AssassinTacticalModule_stop_handler(), AssassinTacticalModule_reset_handler();
 struct Tb { char p[0x18]; float max_range; char q[0x98 - 0x1c]; };
 extern Tb D_803a314c[];
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
-struct M { F update_cb, late_update_cb, run_cb, release_cb, reset_cb; int module_index; M() { update_cb = fn_8013e840; late_update_cb = fn_8013e820; run_cb = fn_8013e800; release_cb = fn_8013e7e0; reset_cb = fn_8013e7c0; module_index = 8; } };
+struct M { F update_cb, late_update_cb, run_cb, release_cb, reset_cb; int module_index; M() { update_cb = AssassinTacticalModule_update_handler; late_update_cb = AssassinTacticalModule_late_update_handler; run_cb = AssassinTacticalModule_act_handler; release_cb = AssassinTacticalModule_stop_handler; reset_cb = AssassinTacticalModule_reset_handler; module_index = 8; } };
 struct B_8031ccf0 : A_8031cd00, M {
     int x20; int x24; CombatManager *manager; Character *host; TargetModule *navigator; SteeringHelper *steering; short priority; u8 x3a; int target, x40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }

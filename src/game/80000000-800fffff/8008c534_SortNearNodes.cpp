@@ -33,12 +33,12 @@ struct S {
 
 typedef u8 (*Cmp)(const E *, const E *);
 
-extern "C" u8 fn_8008c5d0(const E *, const E *);
+extern "C" u8 NearNode_Less(const E *, const E *);
 extern "C" void SortItems(S *, E *, int, int, Cmp, int);
 
 extern "C" void SortNearNodes(const void *a0, short a1, u8 a2, u32 a3, E *a4, int a5) {
     if (a3 >= 2) {
         S s;
-        SortItems(&s, a4, 0, a3 - 1, fn_8008c5d0, 12);
+        SortItems(&s, a4, 0, a3 - 1, NearNode_Less, 12);
     }
 }

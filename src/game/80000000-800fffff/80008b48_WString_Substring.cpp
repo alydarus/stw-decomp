@@ -12,8 +12,8 @@ extern "C" C *sda_m7864;
 extern "C" u16 sda_m78b8;
 extern "C" char D_80311570[];
 extern "C" char D_802df2c0[];
-extern "C" A **fn_80268b30(u32, void *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" A **Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 inline void *operator new(unsigned long, void *p) { return p; }
 static inline void grow(Vec *v) {
     u32 w = (v->cap * 2 * sizeof(A *) + 3) >> 2;
@@ -22,9 +22,9 @@ static inline void grow(Vec *v) {
     u32 i;
     v->cap *= 2;
     v->n = 0;
-    D_8034c1ac.data = fn_80268b30(w << 2, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
+    D_8034c1ac.data = Memory_Alloc(w << 2, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
     for (i = 0; i < n; i++) new (&D_8034c1ac.data[v->n++]) A *(old[i]);
-    fn_80268d78(old);
+    Memory_Free(old);
 }
 static inline void push(Vec *v, A *const &x) {
     if (v->n == v->cap) grow(v);

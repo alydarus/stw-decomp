@@ -30,15 +30,15 @@ struct MedusaBeamEffect { char p0[0x900]; };
 /* MedusaBeamEffect: constructor 80217a68, destructor 80217844, stride 0x900 at the call site.
    0x80216f88 hands out the next unused one and returns its number, -1 when all are in use; 0x80217314 takes all back */
 struct EffectPool { char p0[0x10]; int size, used; MedusaBeamEffect *items; MedusaBeamEffect **order; };
-extern "C" int fn_80216f88(EffectPool *, int);
-extern "C" f32 fn_80216e04(MedusaBeamEffect *, const V4 *at, Character *, f32 lo, f32 hi);
+extern "C" int MedusaBeams_Alloc(EffectPool *, int);
+extern "C" f32 MedusaBeamEffect_StartBlast(MedusaBeamEffect *, const V4 *at, Character *, f32 lo, f32 hi);
 struct World {
     char p0[0x74];
     EffectPool effects;
     /* 80099928 has the same steps, with the -1 */
     f32 StartEffect(const V4 *at, Character *c, f32 lo, f32 hi) {
-        int i = fn_80216f88(&effects, 0);
-        if (i != -1) return fn_80216e04(&effects.items[i], at, c, lo, hi);
+        int i = MedusaBeams_Alloc(&effects, 0);
+        if (i != -1) return MedusaBeamEffect_StartBlast(&effects.items[i], at, c, lo, hi);
         return -1.0f;
     }
 };
@@ -67,7 +67,7 @@ extern Character *sda_m7708;    /* the player */
 extern Character *sda_m6838;
 extern signed char sda_m72c4;
 extern f32 sda_m72c8;
-void fn_8020468c(void *, int, V4 *at);
+void SoundEvents_PlayAt(void *, int, V4 *at);
 void Ent_MEDUSA_BLAST_HitBodies(Ent_MEDUSA_BLAST *, int mode, f32 range);
 void ActiveCharacters_RumbleLong(void *);
 void Entity_remove_from_update_list(Ent_MEDUSA_BLAST *);    /* takes it out of the update list */
@@ -85,7 +85,7 @@ void Ent_MEDUSA_BLAST::Think() {
         }
     }
     if (!flags4c.b0 && D_80360434[0] > tick_time) {
-        fn_8020468c(D_803af484, 0x81, &position);
+        SoundEvents_PlayAt(D_803af484, 0x81, &position);
         tick_time = 1.0f + D_80360434[0];
         Ent_MEDUSA_BLAST_HitBodies(this, 0, radius);
     }

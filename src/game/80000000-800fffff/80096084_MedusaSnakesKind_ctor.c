@@ -6,13 +6,13 @@ extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern void __ct__13CharacterKindFv(CharacterKind *);
-extern void idx_8020e104(LodMeshes *);
+extern void LodMeshes_ctor(LodMeshes *);
 extern char *strcpy(char *, const char *);
 extern void strcat(char *, const char *);
-extern void *fn_80268b30(int, void *, const char *, int, int);
+extern void *Memory_Alloc(int, void *, const char *, int, int);
 extern void *__ct__8SkeletonFiPc(void *, int, char *);
-extern void fn_8020daf8(LodMeshes *, char *, int);
-extern void fn_8020e388(void *, char *);
+extern void LodMeshes_Load(LodMeshes *, char *, int);
+extern void CharacterTexture_Load(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -51,7 +51,7 @@ MedusaSnakesKind *MedusaSnakesKind_ctor(MedusaSnakesKind *o, int a) {
     SetVtable(&o->base, D_8031b308);
     o->textures.file = 0;
     o->textures.buffer = 0;
-    idx_8020e104(&o->meshes);
+    LodMeshes_ctor(&o->meshes);
     o->type = a;
     o->list.last = 0;
     o->list.first = 0;
@@ -59,15 +59,15 @@ MedusaSnakesKind *MedusaSnakesKind_ctor(MedusaSnakesKind *o, int a) {
     strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);
     strcat(buf, D_803197c0[CT_MEDUSA_SNAKES]);
     strcat(buf, "2.CAS");
-    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, CT_MEDUSA_SNAKES, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);
     strcat(buf, D_803197c0[CT_MEDUSA_SNAKES]);
-    fn_8020daf8(&o->meshes, buf, 0);
+    LodMeshes_Load(&o->meshes, buf, 0);
     strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);
     strcat(buf, D_803197c0[CT_MEDUSA_SNAKES]);
-    fn_8020e388(&o->textures, buf);
+    CharacterTexture_Load(&o->textures, buf);
     o->base.size[0] = 0.01f;
     o->base.size[1] = 0.01f;
     o->base.size[2] = 0.01f;

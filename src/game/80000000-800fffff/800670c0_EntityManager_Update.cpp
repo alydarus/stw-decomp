@@ -64,7 +64,7 @@ extern Task *D_8035f280[];
 extern "C" {
 u8 fn_800dc374(char *);
 void think__16ActiveCharactersFv(char *);
-void fn_802052c0(char *);
+void SceneLightingState_Update(char *);
 void EntityManager_Update(Scheduler *o);
 }
 
@@ -104,5 +104,5 @@ void EntityManager_Update(Scheduler *o)
     }
     o->running = 1;
     o->idle = 0;
-    fn_802052c0(D_803d837c);
+    SceneLightingState_Update(D_803d837c);
 }

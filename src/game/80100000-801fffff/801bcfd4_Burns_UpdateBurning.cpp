@@ -67,11 +67,11 @@ struct S_m69c0 {
 
 struct T0 { float x0; float x4; float x8; };
 extern "C" {
-extern T0 D_80360434;  /* Same time fields as FUN_80240d68. */
+extern T0 D_80360434;  /* Same time fields as MinotaurSpecial_StartChargeNearVictim. */
 extern S_m69c0 *sda_m69c0;
 void Burns_StopBurningEffects(T *, E *);
 void Burns_RemoveAt(T *, int *);
-int fn_80275374(S_134 *, int, float, Character *, void *);
+int CharacterFires_Start(S_134 *, int, float, Character *, void *);
 void Activities_StartDodge(ActivityData *, int, void *, int, int);
 void Activities_StartExplosiveDeath(ActivityData *, void *, int, int);
 void Activities_StartBurningRun(ActivityData *, void *);
@@ -97,7 +97,7 @@ extern "C" unsigned char Burns_UpdateBurning(T *t, E *e, int idx)
         buf[5] = 0;
         buf[6] = 0;
         buf[7] = 0;
-        e->sound = fn_80275374(&sda_m69c0->x134, 0, -1.0f, e->a, buf);
+        e->sound = CharacterFires_Start(&sda_m69c0->x134, 0, -1.0f, e->a, buf);
         if (e->sound == -1) {
             if (e->start < D_80360434.x0 - 0.5f) {
                 Burns_StopBurningEffects(t, e);

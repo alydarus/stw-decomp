@@ -1,5 +1,5 @@
-/* Small-data object r13-0x64a0 (0x804792e0): a pointer to the six-entry table 0x8033ac10 and its count. fn_8022b8ac stores the
-   two fields (the third argument is ignored), FUN_8022b900 clears them; the static initialiser 8022b71c in master defines the
+/* Small-data object r13-0x64a0 (0x804792e0): a pointer to the six-entry table 0x8033ac10 and its count. DestructableTypes_ctor stores the
+   two fields (the third argument is ignored), DestructableTypes_Clear clears them; the static initialiser 8022b71c in master defines the
    object and 8022aa94 reads the first word. Names are addresses; no field or type name is guessed.
    AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra. */
 #ifndef TABLE_804792E0_H
@@ -15,16 +15,16 @@ struct T_804792e0 {
     ~T_804792e0();
 };
 
-extern "C" void fn_8022b8ac(T_804792e0 *o, E_8033ac10 *p, int n, int x8);
+extern "C" void DestructableTypes_ctor(T_804792e0 *o, E_8033ac10 *p, int n, int x8);
 
-extern "C" void FUN_8022b900(T_804792e0 *);
+extern "C" void DestructableTypes_Clear(T_804792e0 *);
 
 inline T_804792e0::T_804792e0(E_8033ac10 *entries, int count) {
-    fn_8022b8ac(this, entries, count, 0);
+    DestructableTypes_ctor(this, entries, count, 0);
 }
 
 inline T_804792e0::~T_804792e0() {
-    FUN_8022b900(this);
+    DestructableTypes_Clear(this);
 }
 
 extern T_804792e0 sda_m64a0;

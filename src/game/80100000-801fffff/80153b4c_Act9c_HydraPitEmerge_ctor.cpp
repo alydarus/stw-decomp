@@ -16,13 +16,13 @@ extern "C" int Rng_int(int *, int);
 extern "C" float Rng_float(int *);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" M *fn_80155e18(void);
+extern "C" M *HydraHeads_Get(void);
 struct Act9c_HydraPitEmerge;
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Act9c_HydraPitEmerge *, V4 *);
-extern "C" void fn_80204340(void *, int, Character *);
+extern "C" void SoundEvents_PlayOnCharacter(void *, int, Character *);
 static inline s8 find(Character *p) {
     s8 i;
-    M *m = fn_80155e18();
+    M *m = HydraHeads_Get();
     for (i = 0; i <= 7; i++) {
         if (m->x2ec[i] == p) return i;
     }
@@ -60,14 +60,14 @@ Act9c_HydraPitEmerge::Act9c_HydraPitEmerge(Character *p) : Activity(p, 0x9c) {
     {
         V4 v;
         i = find(p);
-        m = fn_80155e18();
+        m = HydraHeads_Get();
         v.x = m->x14c[(u8)i].x;
         v.y = m->x14c[(u8)i].y;
         v.z = m->x14c[(u8)i].z;
         v.w = m->x14c[(u8)i].w;
         SetMoveGoal__8ActivityFRC4Vec4(this, &v);
     }
-    fn_80204340(D_803af484, 0x76, p);
+    SoundEvents_PlayOnCharacter(D_803af484, 0x76, p);
     p->vel.x = 0.0f;
     p->vel.y = 0.0f;
     p->vel.z = 0.0f;

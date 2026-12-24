@@ -54,7 +54,7 @@ void Character_MarkInactive(Character *);
 int Character_SetHeldMissile(Character *, int);
 void Matrix_multiply(M44 *, M44 *, M44 *);
 void HomingFireballs_Launch(void *, V4 *, Character *, void *);
-void fn_80204340(void *, int, Character *);
+void SoundEvents_PlayOnCharacter(void *, int, Character *);
 }
 inline static M44 *Bone(Character *o, int k)
 {
@@ -156,7 +156,7 @@ extern "C" void Actaa_RideLadon_Update(E *e)
     v.w = uw;
     if (e->x20) return;
     if (Character_SetHeldMissile(e->activity.owner, 0x20) != -1) {
-      fn_80204340(D_803af484, 0x8b, e->activity.owner);
+      SoundEvents_PlayOnCharacter(D_803af484, 0x8b, e->activity.owner);
       HomingFireballs_Launch(D_803c76ec + 0xac4, &v, e->activity.owner, sda13_m7708);
       e->x24--;
     }

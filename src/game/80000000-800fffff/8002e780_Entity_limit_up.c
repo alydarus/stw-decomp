@@ -48,7 +48,7 @@ static const char *const pre_802df928[] = {
 ".limit_up"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_limit_up(void *entity, int arg) {
-    fn_80066a28(entity, ".limit_up", arg);
+    Entity_LogEvent(entity, ".limit_up", arg);
 }

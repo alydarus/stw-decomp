@@ -30,9 +30,9 @@ typedef struct {
     void *data;
     int count;
 } ByteArray;
-void *fn_80268b30(int, void *, const char *, int, int);
+void *Memory_Alloc(int, void *, const char *, int, int);
 void fn_8003c820(ByteArray *a, int count, const char *name) {    /* name: every caller passes one in r5 ("SSSM flags", ...) or 0; not read here */
-    void *data = fn_80268b30(count, D_80314788, "GC_HW2_Release_Prefix.h", 56, 4);
+    void *data = Memory_Alloc(count, D_80314788, "GC_HW2_Release_Prefix.h", 56, 4);
     a->data = data;
     a->count = count;
 }

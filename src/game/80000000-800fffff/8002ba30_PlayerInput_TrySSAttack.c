@@ -17,10 +17,10 @@ extern u8 Pad_BowTriggerHeld(int);
 extern u8 PowerState_is_meter_over_threshold(void *);
 extern void *Character_FindEnemyInDirection(Character *, void *, int, void *, int, float);
 extern void Activities_StartSSCenteredAttack(Bits8 *, void *);
-extern int fn_8015b00c(Character *);
+extern int Character_GetWeaponSoundClass(Character *);
 extern void StartCentre__13WeaponReverbsFi(void *, int);
 extern void StartRadius__13WeaponReverbsFi(void *, int);
-extern void fn_80204340(char *, int, Character *);
+extern void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern void Activities_StartSSSweepSequence(Bits8 *, float);
 extern void Activities_StartSSSweepAttack(Bits8 *, float);
 static inline u8 chkA(Q **p) {
@@ -66,23 +66,23 @@ u8 PlayerInput_TrySSAttack(S *s) {
                         t->activity.data.flags.half.f11 = 1;
                     }
                     Activities_StartSSCenteredAttack(&s->owner->activity.data.flags.byte.hi, h);
-                                        if ((m = sda_m6d84) != 0) StartCentre__13WeaponReverbsFi(m, fn_8015b00c(s->owner));
-                    switch (fn_8015b00c(s->owner)) {
+                                        if ((m = sda_m6d84) != 0) StartCentre__13WeaponReverbsFi(m, Character_GetWeaponSoundClass(s->owner));
+                    switch (Character_GetWeaponSoundClass(s->owner)) {
                     case 1:
-                        fn_80204340(D_803af484, 0x1e, s->owner);
-                        fn_80204340(D_803af484, 0x1f, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x1e, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x1f, s->owner);
                         break;
                     case 2:
-                        fn_80204340(D_803af484, 0x26, s->owner);
-                        fn_80204340(D_803af484, 0x27, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x26, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x27, s->owner);
                         break;
                     case 5:
-                        fn_80204340(D_803af484, 0x2e, s->owner);
-                        fn_80204340(D_803af484, 0x2f, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x2e, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x2f, s->owner);
                         break;
                     case 6:
-                        fn_80204340(D_803af484, 0x36, s->owner);
-                        fn_80204340(D_803af484, 0x37, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x36, s->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x37, s->owner);
                         break;
                     }
                     return 1;
@@ -91,27 +91,27 @@ u8 PlayerInput_TrySSAttack(S *s) {
             }
             if (chkB(s->pad)) {
                 void *m;
-                        if ((m = sda_m6d84) != 0) StartRadius__13WeaponReverbsFi(m, fn_8015b00c(s->owner));
-            switch (fn_8015b00c(s->owner)) {
+                        if ((m = sda_m6d84) != 0) StartRadius__13WeaponReverbsFi(m, Character_GetWeaponSoundClass(s->owner));
+            switch (Character_GetWeaponSoundClass(s->owner)) {
             case 1:
-                fn_80204340(D_803af484, 0x23, s->owner);
-                fn_80204340(D_803af484, 0x24, s->owner);
-                fn_80204340(D_803af484, 0x25, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x23, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x24, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x25, s->owner);
                 break;
             case 2:
-                fn_80204340(D_803af484, 0x2b, s->owner);
-                fn_80204340(D_803af484, 0x2c, s->owner);
-                fn_80204340(D_803af484, 0x2d, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x2b, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x2c, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x2d, s->owner);
                 break;
             case 5:
-                fn_80204340(D_803af484, 0x33, s->owner);
-                fn_80204340(D_803af484, 0x34, s->owner);
-                fn_80204340(D_803af484, 0x35, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x33, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x34, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x35, s->owner);
                 break;
             case 6:
-                fn_80204340(D_803af484, 0x3b, s->owner);
-                fn_80204340(D_803af484, 0x3c, s->owner);
-                fn_80204340(D_803af484, 0x3d, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x3b, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x3c, s->owner);
+                SoundEvents_PlayOnCharacter(D_803af484, 0x3d, s->owner);
                 break;
             }
             if (f) {

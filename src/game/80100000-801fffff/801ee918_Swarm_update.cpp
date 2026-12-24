@@ -7,8 +7,8 @@
  * out (<= 0) it is reset to 0.04, the current slot is released (SwarmSlot_hit_target), the previous slot's handle is validated (dead:
  * attach flag cleared) and a new entity is searched from it (Swarm_find_first_target) or from its position (SwarmSlot_get_position +
  * Swarm_find_nearest_target); a hit is attached to the current slot (SwarmSlot_attach, flag cleared, hit count++), a miss calls
- * fn_801eebd0. Then the current position is reported (8015a14c with 0x41), the step count goes up and, past 100
- * steps or 50 hits, the one-shot flag +0xf4 triggers fn_8020182c once. The slot index advances (wraps 7 -> 0).
+ * Swarm_add_wander_link. Then the current position is reported (8015a14c with 0x41), the step count goes up and, past 100
+ * steps or 50 hits, the one-shot flag +0xf4 triggers Plasma_StopSwarmLinks once. The slot index advances (wraps 7 -> 0).
  * Xbox pair 0x102650: same sequence; there the slot helpers (GC SwarmSlot_hit_target, Swarm_prev_index, Swarm_next_index) are inline.
  * Callee names are the catalogue's, except 801ef7fc and 8020182c (catalogue names "a"/"act" are shared). */
 #include "include/shared/character.h"
@@ -64,9 +64,9 @@ Character *Swarm_find_first_target(Swarm *o, Character *p, Me *me);
 void SwarmSlot_get_position(Tgt *t, OwnV4 *out);
 Character *Swarm_find_nearest_target(Swarm *o, V3 *pos, Me *me);
 void SwarmSlot_attach(Tgt *t, Character *e, Me *me);
-void fn_801eebd0(Swarm *o);
-void fn_8015a14c(int a, V3 *p, int c);
-void fn_8020182c(Plasma *t);
+void Swarm_add_wander_link(Swarm *o);
+void SoundSystem_PlayAt(int a, V3 *p, int c);
+void Plasma_StopSwarmLinks(Plasma *t);
 void Swarm_update_links(Swarm *o);
 }
 
@@ -94,14 +94,14 @@ extern "C" void Swarm_update(Swarm *o)
             o->b108 = 0;
             o->hits++;
         } else {
-            fn_801eebd0(o);
+            Swarm_add_wander_link(o);
         }
         OwnV4 p2;
         SwarmSlot_get_position(&o->t[o->index], &p2);
-        fn_8015a14c(0x41, &p2, 0);
+        SoundSystem_PlayAt(0x41, &p2, 0);
         o->steps++;
         if ((o->steps > 100 || o->hits > 50) && o->active) {
-            fn_8020182c(&D_803d6c24[1]);
+            Plasma_StopSwarmLinks(&D_803d6c24[1]);
             o->active = 0;
         }
         o->index = Swarm_next_index(o, o->index);

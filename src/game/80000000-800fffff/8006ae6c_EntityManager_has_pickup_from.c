@@ -10,8 +10,8 @@ typedef struct EntityManager {
     PickupManager *pickup_manager;
 } EntityManager;
 
-int fn_8017ad70(PickupManager *, Entity *who, void *second);
+int PickupManager_HasPickupFrom(PickupManager *, Entity *who, void *second);
 
 int EntityManager_has_pickup_from(EntityManager *m, Entity *who, void *second) {
-    return fn_8017ad70(m->pickup_manager, who, second);
+    return PickupManager_HasPickupFrom(m->pickup_manager, who, second);
 }

@@ -13,8 +13,8 @@ extern TE D_80385940[];
 extern char D_803af484[];
 extern u8 Pad_ShieldTriggerHeld(int);
 extern Character *Character_FindDownedEnemy(Character *, char *, float);
-extern int fn_8015b00c(Character *);
-extern void fn_80204340(char *, int, Character *);
+extern int Character_GetWeaponSoundClass(Character *);
+extern void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern void Activities_StartAttackTarget(struct Bits8 *, Character *, int, int);
 static inline u8 ok(Q *q) {
     u8 r;
@@ -40,12 +40,12 @@ u8 PlayerInput_TryFinishingAttack(O *o) {
                 x = Character_FindDownedEnemy(o->owner, q->dir, 10.0f);
                 if (x) {
                     if (x->char_type == 0x15) snd = 0x4b;
-                    switch (fn_8015b00c(o->owner)) {
+                    switch (Character_GetWeaponSoundClass(o->owner)) {
                     case 5:
-                        if (snd != 0x4b) fn_80204340(D_803af484, 0x14, o->owner);
+                        if (snd != 0x4b) SoundEvents_PlayOnCharacter(D_803af484, 0x14, o->owner);
                         break;
                     default:
-                        fn_80204340(D_803af484, 0x13, o->owner);
+                        SoundEvents_PlayOnCharacter(D_803af484, 0x13, o->owner);
                         break;
                     }
                     Activities_StartAttackTarget(&o->owner->activity.data.flags.byte.hi, x, snd, 0);

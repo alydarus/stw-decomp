@@ -47,11 +47,11 @@ struct L1_8033f3dc : EntityInterface {
     char padz[3];
     virtual ~L1_8033f3dc();
 };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_80176b38(void *, int, int, int);
+extern "C" void Ent_SET_CONTROL_init(void *, int, int, int);
 struct Record {
     char p0[0x3c];
     int x3c;
@@ -67,6 +67,6 @@ extern "C" L1_8033f3dc *fn_8026b1ac(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(36, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L1_8033f3dc *o = new (p) L1_8033f3dc;
-    fn_80176b38(o, s->x44, self->x38 + s->x3c, s->x40);
+    Ent_SET_CONTROL_init(o, s->x44, self->x38 + s->x3c, s->x40);
     return o;
 }

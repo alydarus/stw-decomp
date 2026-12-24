@@ -11,7 +11,7 @@ extern s8 sda_m7939;
 extern char D_80318280[];
 extern char D_80359ce0[];
 extern void __ct__13CharacterMeshFv(SkinMesh *);
-extern void fn_8020c844(SkinMesh *, char *, int);
+extern void CharacterMesh_Load(SkinMesh *, char *, int);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
 extern void __ct__8FileNameFiPCc(void *, int, char *);
@@ -112,32 +112,32 @@ BeowulfKind *BeowulfKind_ctor(BeowulfKind *o) {
     if (choice.standard) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "standard");
-        fn_8020c844(&o->axe.standard, sbuf, 0);
+        CharacterMesh_Load(&o->axe.standard, sbuf, 0);
         o->axe.on = 1;
     }
     if (choice.second) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "standard");
-        fn_8020c844(&o->axe.second, sbuf, 0);
+        CharacterMesh_Load(&o->axe.second, sbuf, 0);
         o->axe.on = 1;
     }
     if (choice.shiney) {
         o->axe.gloss = choice.shiney;
         strcpy(sbuf, choice.path);
         strcat(sbuf, "shiney");
-        fn_8020c844(&o->axe.shiney, sbuf, 1);
+        CharacterMesh_Load(&o->axe.shiney, sbuf, 1);
         o->axe.on = 1;
     }
     if (choice.metallic) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "metallic");
-        fn_8020c844(&o->axe.metallic, sbuf, 0);
+        CharacterMesh_Load(&o->axe.metallic, sbuf, 0);
         o->axe.on = 1;
     }
     if (choice.shadow && o->axe.on) {
         strcpy(sbuf, choice.path);
         strcat(sbuf, "shadow");
-        fn_8020c844(&o->axe.shadow, sbuf, 0);
+        CharacterMesh_Load(&o->axe.shadow, sbuf, 0);
     }
     {
         P2 *r = Table_get_word(D_80359ce0 + 0x18, 0x27);

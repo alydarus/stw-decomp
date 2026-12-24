@@ -130,8 +130,8 @@ extern "C" char *c_str__10UNI_STRINGFv(Str *);
 extern "C" void __dt__10UNI_STRINGFv(Str *, int);
 extern "C" int sscanf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
-extern "C" void *fn_80268b30(int, char *, const char *, int, int);
-extern "C" int fn_80268d78(void *);
+extern "C" void *Memory_Alloc(int, char *, const char *, int, int);
+extern "C" int Memory_Free(void *);
 extern "C" void Debug_Printf(const char *, ...);
 extern "C" void *CreateParticleSystem__FP19ParticleSystemParts(C *);
 extern "C" void ReadEmitter__6ParserFPcP7Emitter(O *, char *, P *);
@@ -195,7 +195,7 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
         switch (state) {
         case 2:
             if (sscanf(q, "%d", &cnt) == 1) {
-                C *nc = (C *)fn_80268b30(0xc, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                C *nc = (C *)Memory_Alloc(0xc, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                 if (nc) {
                     nc->p = 0;
                     nc->q = 0;
@@ -211,7 +211,7 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
         case 4:
             if (sscanf(q, "%s", key) == 1) {
                 if (stricmp(key, "EMITTER") == 0) {
-                    P *np = (P *)fn_80268b30(0x78, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                    P *np = (P *)Memory_Alloc(0x78, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                     if (np) {
                         np->view = 0;
                         np->v54 = 0.0f;
@@ -239,7 +239,7 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
                     smp = np;
                     state = 5;
                 } else if (stricmp(key, "PARTICLE") == 0) {
-                    Q *nq = (Q *)fn_80268b30(0xe4, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                    Q *nq = (Q *)Memory_Alloc(0xe4, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                     if (nq) {
                         nq->x8 = 0.0f;
                         nq->x10 = 0;
@@ -310,12 +310,12 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
     }
     ret = CreateParticleSystem__FP19ParticleSystemParts(c);
     if (c) {
-        if (c->p) fn_80268d78(c->p);
+        if (c->p) Memory_Free(c->p);
         if (c->q) {
             Q *z = c->q;
-            if (z) fn_80268d78(z);
+            if (z) Memory_Free(z);
         }
-        fn_80268d78(c);
+        Memory_Free(c);
     }
     __dt__10PackedFileFv((F *)fb, -1);
     return ret;

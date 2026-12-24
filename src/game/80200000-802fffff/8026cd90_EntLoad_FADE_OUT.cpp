@@ -10,12 +10,12 @@ typedef struct { u8 r, g, b; } C3;
 typedef struct { char p[0x38]; float x38; int x3c; int x40; int x44; } Q;
 extern char D_8033e328[];
 extern char D_8030daf8[];
-extern "C" void *fn_80268b30(int, void *, void *, int, int);
+extern "C" void *Memory_Alloc(int, void *, void *, int, int);
 extern "C" void *__ct__12Ent_FADE_OUTFPCUcf(void *, C3, float);
 extern "C" void *fn_8026cd90(void *unused, Q **pp) {
     Q *q = *pp;
     C3 c = { (u8)q->x3c, (u8)q->x40, (u8)q->x44 };
-    void *m = fn_80268b30(0x1c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    void *m = Memory_Alloc(0x1c, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (m) m = __ct__12Ent_FADE_OUTFPCUcf(m, c, q->x38);
     return m;
 }

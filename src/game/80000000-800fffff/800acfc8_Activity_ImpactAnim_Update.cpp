@@ -1,6 +1,6 @@
 /* Activity_ImpactAnim_Update @ 800acfc8  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5) */
 /* Shape from the Xbox partner 0x84a40 (found as the only Xbox function calling both partners of Character_TakeImpact, 0xd09b0,
- * and fn_800a040c, 0xa0f00):
+ * and Tactics_NotifyRoll, 0xa0f00):
  * - drop the target when its id at 6 no longer matches; one call to Character_TakeImpact (target, type, owner, amount, 1),
  *   then type = 0xf;
  * - countdown at 0x24 by 10 * frame time; below zero clears two flags and returns;
@@ -13,9 +13,9 @@
  * The original reads unset values: v.w is never set and the DOL stores it (stfs f27, 0x30; f27 is saved and never
  *   written), as the Xbox copies all 16 bytes.
  * Character_TakeImpact takes the target and the owner as the same type (its exact source, Ch); Ch here is as large as that
- *   function reads (a byte at 0x5d0). fn_800a040c reads eight list heads at 0x64 + 0x14 * j of its first argument,
+ *   function reads (a byte at 0x5d0). Tactics_NotifyRoll reads eight list heads at 0x64 + 0x14 * j of its first argument,
  *   hence the block at 0x310 is declared with those eight 0x14-byte entries (0x104 bytes).
- * D_80360434 has the type it has in 8017bed0_fn_8017bed0.cpp.
+ * D_80360434 has the type it has in 8017bed0_NegPickupShot_test_wall.cpp.
  * Review: cosf/sinf come from the MSL_C header instead of local copies, and the 0x310 block is 0x104 bytes, as in
  *   80055c1c, whose callee Tactics_NotifyAttackersInvisible reads the same eight list heads. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
@@ -62,7 +62,7 @@ extern T0 D_80360434;
 
 extern "C" {
 void Character_TakeImpact(Character *c, u16 type, Character *src, u32 dmg, u8 fx);
-void fn_800a040c(char *o, void *b);
+void Tactics_NotifyRoll(char *o, void *b);
 void Activity_ImpactAnim_Update(O *o);
 }
 
@@ -86,6 +86,6 @@ void Activity_ImpactAnim_Update(O *o)
         v.RotateY(o->base.owner->yaw);
         o->base.owner->vel = v;
     } else if (o->x20_20) {
-        fn_800a040c((char *)&o->base.owner->health, o->x10);
+        Tactics_NotifyRoll((char *)&o->base.owner->health, o->x10);
     }
 }

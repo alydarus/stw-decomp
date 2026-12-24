@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 struct Buffer { char *data; };
-extern "C" void fn_80268d78(void *);
-static inline void FreeAligned(char *p) { if (p) fn_80268d78(p - 0x10); }
+extern "C" void Memory_Free(void *);
+static inline void FreeAligned(char *p) { if (p) Memory_Free(p - 0x10); }
 extern "C" Buffer *Vec4Buffer_dtor(Buffer *b) {
     if (b->data) FreeAligned(b->data);
     b->data = 0;

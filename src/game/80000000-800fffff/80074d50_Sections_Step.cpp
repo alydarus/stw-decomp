@@ -22,8 +22,8 @@ struct Sections {
 extern "C" Section *Sections_GetQueued(Sections *, int);
 extern "C" void Sections_OnOpen(Sections *, int);
 extern "C" void Sections_OnClose(Sections *, int);
-extern "C" void fn_800894e0(void);
-extern "C" void fn_800894ec(void);
+extern "C" void Loading_Begin(void);
+extern "C" void Loading_End(void);
 extern "C" void fn_8007d1b8(void *);
 extern "C" void fn_8007d1b4(void *);
 extern "C" void WString_TrimHandles(int);
@@ -44,10 +44,10 @@ int Sections_Step(Sections *o) {
             break;
         case 1:
             Sections_OnOpen(o, o->current->v1c());
-            fn_800894e0();
+            Loading_Begin();
             o->current->vC();
             fn_8007d1b8(D_80365d8c);
-            fn_800894ec();
+            Loading_End();
             o->state = 2;
             break;
         case 2:

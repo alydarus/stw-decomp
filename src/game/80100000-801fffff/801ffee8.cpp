@@ -26,10 +26,10 @@ static const char *const pre_[] = {
 "GC_HW2_Release_Prefix.h"
 };
 extern "C" char D_80337680[];
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void __ct__9ModelTintFv(void);
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 enum { ARRAY_HEADER = 0x10 };    /* room new[] takes in front of an array with constructors */
 struct ModelTint { char p[0x48]; ModelTint(); };
 struct PlasmaBolt { char p[0x54]; PlasmaBolt(); };

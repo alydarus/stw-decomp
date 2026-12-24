@@ -14,7 +14,7 @@ extern char D_8035B330[];
 
 void fn_80066840(void *);
 s32 FxHandle_play(void *, void *);
-s32 fn_80229b48(void *, void *);
+s32 Ent_CHEST_SetState(void *, void *);
 void OnActionImpact__9Ent_CHESTFv(S80229570 *arg0) {
     void *temp_r3;
 
@@ -23,10 +23,10 @@ void OnActionImpact__9Ent_CHESTFv(S80229570 *arg0) {
         if (temp_r3 != 0U) {
             FxHandle_play(temp_r3, (arg0->x24));
         }
-        fn_80229b48(arg0, (&sda13_m7c54));
+        Ent_CHEST_SetState(arg0, (&sda13_m7c54));
         arg0->x100 = (f32) (*(f32 *)(D_8035B330 + 64));
         fn_80066840(arg0);
         return;
     }
-    fn_80229b48(arg0, (&sda13_m7c50));
+    Ent_CHEST_SetState(arg0, (&sda13_m7c50));
 }

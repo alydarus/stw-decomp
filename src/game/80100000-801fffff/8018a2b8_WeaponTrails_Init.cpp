@@ -9,7 +9,7 @@ typedef signed char s8;
 typedef unsigned int u32;
 typedef unsigned long size_t;
 extern "C" char D_8032e410[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ff2a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -19,7 +19,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-inline void *operator new(size_t s) { return fn_80268b30(s, D_8032e410, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_8032e410, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
 struct Vec4 { char d[0x10]; Vec4(); };
 struct WeaponTrailPathPart { char d[0x6c]; WeaponTrailPathPart(); };

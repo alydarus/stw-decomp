@@ -7,10 +7,10 @@ struct O { virtual void v0(); };
 extern O *D_803595d0[];
 extern int sda_m75c0;    /* index of the entry being run */
 extern u8 sda_m75c2;     /* number of entries */
-extern "C" void fn_8020a0ac();
+extern "C" void CharacterMesh_UpdateViewTexMatrix();
 extern "C" void fn_8020a188();
 extern "C" void CharacterKinds_CallTable1() {
-    fn_8020a0ac();
+    CharacterMesh_UpdateViewTexMatrix();
     for (sda_m75c0 = 0; sda_m75c0 < sda_m75c2; sda_m75c0++) D_803595d0[sda_m75c0]->v0();
     fn_8020a188();
 }

@@ -5,8 +5,8 @@
 #include "include/shared/character.h"
 
 typedef unsigned char u8;
-extern "C" void fn_800a0e7c(Health *);
+extern "C" void Tactics_DropInvincibleTargets(Health *);
 extern "C" void Character_SetInvincible(Character *c, int on) {
     c->flags23a.b3 = on;
-    fn_800a0e7c(&c->health);
+    Tactics_DropInvincibleTargets(&c->health);
 }

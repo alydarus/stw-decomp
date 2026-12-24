@@ -11,13 +11,13 @@ typedef struct SingleCharacterKind {
     Character *character;    /* only one at a time */
 } SingleCharacterKind;
 extern int Character_GetShadowMatrix(Character *, float *matrix, unsigned char *near);
-extern void fn_8020e0b4(Display *, void *bone_matrices, float *matrix, int near);
+extern void LodMeshes_DrawShadow(Display *, void *bone_matrices, float *matrix, int near);
 void DrawShadow__19SingleCharacterKindFv(SingleCharacterKind *kind) {
     unsigned char near;
     float matrix[19];
     if (kind->character && kind->character->flags233.b5) {
         if (Character_GetShadowMatrix(kind->character, matrix, &near) & 0xff) {
-            fn_8020e0b4(&kind->display, kind->character->anim.bone_matrices, matrix, near);
+            LodMeshes_DrawShadow(&kind->display, kind->character->anim.bone_matrices, matrix, near);
         }
     }
 }

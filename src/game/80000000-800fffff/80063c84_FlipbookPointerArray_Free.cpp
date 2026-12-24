@@ -2,9 +2,9 @@
  * Name: 800632a0 calls it on +0x178 of 80359ce0, the array 800614dc allocates with the text "thinking flipbooks". */
 #include "match/ctx.h"
 struct V { void *data; int n; };
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void FlipbookPointerArray_Free(V *t) {
-    if (t->data) fn_80268d78(t->data);
+    if (t->data) Memory_Free(t->data);
     t->data = 0;
     t->n = 0;
 }

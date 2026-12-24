@@ -11,7 +11,7 @@ extern char D_80455130[0x40];
 extern "C" void Reset__7FallersFv(void *);
 extern "C" void PowerState_stop_rage(void *);
 extern "C" void PowerMeter_clear(void *);
-extern "C" void init_if_ready_a(void *, int, int);
+extern "C" void FxHandle2D_attach_by_id(void *, int, int);
 extern "C" void Swarm_stop(void *);
 struct PowerState {
     char p0[0x18]; short x18; short x1a; u8 x1c; char p1d[7]; char x24[4]; char p28[0xc]; float x34; char p38[0x44]; B8 f7c; char p7d[3]; char x80[4];
@@ -27,7 +27,7 @@ void PowerState::reset() {
     }
     PowerState_stop_rage(this);
     PowerMeter_clear(this);
-    init_if_ready_a(x24, 0x4b, 0);
+    FxHandle2D_attach_by_id(x24, 0x4b, 0);
     Swarm_stop(x80);
 }
 

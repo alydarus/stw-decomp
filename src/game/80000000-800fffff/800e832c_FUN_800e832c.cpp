@@ -29,7 +29,7 @@ void Display_Show(Display *);
 void fn_800db564(GameState *);
 void DebugMenu_Close(DebugMenu *);
 void PauseMenus_Close(Menus *);
-void fn_800dfbe8(Mission *);
+void SceneLighting_DisableBlur(Mission *);
 }
 /* stops the game for the debug menu */
 struct DebugPause {
@@ -45,7 +45,7 @@ void DebugPause::Resume() {
         fn_800db564(&D_8038d3c8);
         DebugMenu_Close(&D_803a64dc);
         PauseMenus_Close(sda_m7500);
-        fn_800dfbe8(&D_8038d9e0);
+        SceneLighting_DisableBlur(&D_8038d9e0);
         paused = 0;
     }
 }

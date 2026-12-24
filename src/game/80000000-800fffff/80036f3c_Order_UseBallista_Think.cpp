@@ -76,8 +76,8 @@ void Entity_trigger_self(GrabState *g);
 void Character_SetOrder(Fighter *f, void *target, u8 flag);
 void Activities_StartBallistaGetOn(React *r, Class_v8032e4c4 *v);
 void Activities_StartBallistaUse(React *r, Class_v8032e4c4 *v);
-void fn_80146d5c(char *fx, Fighter *f, Class_v8032e4c4 *v);
-void fn_80167e4c(Shout *s, int n);
+void CameraState_StartBallista(char *fx, Fighter *f, Class_v8032e4c4 *v);
+void Spring_SetLevel(Shout *s, int n);
 void Order_UseBallista_UpdatePlayer(GrabState *g);
 void Order_UseBallista_UpdateAI(GrabState *g);
 u8 Ent_BALLISTA3_IsEmpty(Class_v8032e4c4 *v);
@@ -129,12 +129,12 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
         if (state_of(r) == 0xb9 && r->flags.f20) {
             Activities_StartBallistaUse(r, g->victim);
             if (g->x60) {
-                fn_80146d5c(D_803a871c, g->fighter, g->victim);
+                CameraState_StartBallista(D_803a871c, g->fighter, g->victim);
                 Class_v8032e4c4 *v = g->victim;
                 g->shout.kind = 1;
                 g->shout.x99 = 0;
                 g->shout.pos = v->pos;
-                fn_80167e4c(&g->shout, 4);
+                Spring_SetLevel(&g->shout, 4);
                 g->pace.set(0.25f, 0.15f * sda_m7528);
                 g->xcc = (int)(g->pace.len / g->pace.step);
                 if (g->xcc < 0) g->xcc = 0;

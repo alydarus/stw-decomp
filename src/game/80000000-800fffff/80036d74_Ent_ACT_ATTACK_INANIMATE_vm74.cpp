@@ -13,10 +13,10 @@ struct Ent_ACT_ATTACK_INANIMATE {
     void *user;
     u8 slot;
 };
-extern "C" void fn_8022f274(void *, int);
+extern "C" void Ent_INANIMATE_OBJECT_ReleaseAttackPoint(void *, int);
 extern "C" void Ent_ACT_ATTACK_INANIMATE_vm74(Ent_ACT_ATTACK_INANIMATE *o) {
     if (o->slot) {
-        fn_8022f274(o->user, o->slot);
+        Ent_INANIMATE_OBJECT_ReleaseAttackPoint(o->user, o->slot);
         o->slot = 0;
     }
 }

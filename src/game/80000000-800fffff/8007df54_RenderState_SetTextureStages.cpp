@@ -4,7 +4,7 @@
 
 /* Sets up the texture stages for render mode 1-24 (jump table at 0x80318138).
    M44 is a class over Matrix: rot is the base-class pointer. The DOL keeps that pointer in its own register across two calls
-   (addi r31, r1, 0xac at 0x8007e840, used at 0x8007e888); fn_8020b398 does the same (0x8020b5a8). */
+   (addi r31, r1, 0xac at 0x8007e840, used at 0x8007e888); CharacterMesh_DrawEnvMap does the same (0x8020b5a8). */
 extern "C" {
 #include "match/ctx.h"
 typedef struct { u8 r, g, b, a; } GXColor;

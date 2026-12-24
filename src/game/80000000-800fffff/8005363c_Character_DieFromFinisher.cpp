@@ -5,7 +5,7 @@
       the whole-vector copy is what keeps pos.y/x224 in f1/f4 (a plain pos.y store gives f0/f1), then x180 = the
       difference and StartDeathStanding; 2: StartDeathOnGround; 0: s.set(0, 10, 20) (0x1ad160), the translation of
       bones 3 and 2 of the attacker's skeleton (index byte at +0x627/+0x626, fallback +0x624, identity matrix when there
-      is no skeleton), d = a - b (0x1ad760) and fn_80222b20; otherwise s.set(0, 4, 24). Then v(0, 0, 1) (0x1ad190),
+      is no skeleton), d = a - b (0x1ad760) and EffectsManager_StartHitSparks; otherwise s.set(0, 4, 24). Then v(0, 0, 1) (0x1ad190),
       v.rotY(attacker yaw) (0x1ada20), v = pos - v and StartImpactInAir(&v, &s, 1).
    The mode is read once into a local (the DOL keeps it in r6 for the three tests). The activity pointer local serves
    the flag stores and the mode-2 call: the DOL computes it into r3 before the first test (the stores fold it into
@@ -58,7 +58,7 @@ extern "C" void Character_SpawnBloodCloud(void *, Character *);
 extern "C" void Activities_StartDeathStanding_v1(ActivityData *, Character *, const int *);
 extern "C" void fn_80021034(ActivityData *, Character *, int);
 extern "C" void fn_80020ed4(ActivityData *, V4 *, V4 *, int);
-extern "C" void fn_80222b20(void *, V4 *, V4 *);
+extern "C" void EffectsManager_StartHitSparks(void *, V4 *, V4 *);
 
 extern "C" void Character_DieFromFinisher(Character *o, Character *q) {
     V4 s;
@@ -91,7 +91,7 @@ extern "C" void Character_DieFromFinisher(Character *o, Character *q) {
         s.set(0.0f, 10.0f, 20.0f);
         V4 a = ((const CharacterFns *)q)->bone(3)->trans();
         V4 d = a - ((const CharacterFns *)q)->bone(2)->trans();
-        fn_80222b20(D_804792c0, &a, &d);
+        EffectsManager_StartHitSparks(D_804792c0, &a, &d);
     } else {
         s.set(0.0f, 4.0f, 24.0f);
     }

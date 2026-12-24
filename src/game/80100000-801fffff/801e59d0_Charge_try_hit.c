@@ -10,7 +10,7 @@ typedef struct { char p[0xac]; Squad *squad; char pb0[0x11c - 0xb0]; Flock *floc
 extern Groups *sda_m69c0;
 extern struct { f32 now; f32 step; char pad[0x10]; } D_80360434;
 extern char D_803af484[];
-extern void fn_80204340(void *, int, Character *);
+extern void SoundEvents_PlayOnCharacter(void *, int, Character *);
 extern void Character_TakeImpact(Character *, int, Character *, int, int);
 /* the way from the owner to the target against the way the target has gone since the frame before */
 static inline f32 Dot(Character *t, Character *owner) {
@@ -36,8 +36,8 @@ u8 Test__6ChargeFP6TargetPvf(Charge *charge, Character *t, Character *wanted, f3
         if (ok) {
             if (t == wanted) r = 1;
             if (t->char_type == CT_THE_SPARTAN) charge->next_hit_time = 1.5f + D_80360434.now;
-            fn_80204340(D_803af484, 6, t);
-            fn_80204340(D_803af484, 0x8c, t);
+            SoundEvents_PlayOnCharacter(D_803af484, 6, t);
+            SoundEvents_PlayOnCharacter(D_803af484, 0x8c, t);
             Character_TakeImpact(t, 4, charge->owner, 0x14, 1);
             charge->owner->flags235.b5 = 0;
             charge->owner->flags239.b4 = 0;

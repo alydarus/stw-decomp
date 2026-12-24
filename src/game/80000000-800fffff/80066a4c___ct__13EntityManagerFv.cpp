@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" char D_80316e10[];
 extern "C" char D_802edc2c[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -22,7 +22,7 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Vec {
     int *data; u32 cap; u32 n;
     Vec() : cap(8), n(0) { data = (int *)Alloc((cap * 4 + 3) & ~3); }

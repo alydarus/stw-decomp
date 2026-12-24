@@ -1,10 +1,10 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
-extern "C" { void fn_8026039c(); void fn_802603bc(); void fn_802603dc(); void fn_802603fc(); void fn_8026041c();
+extern "C" { void AresSpecialModule_reset_handler(); void AresSpecialModule_stop_handler(); void AresSpecialModule_act_handler(); void AresSpecialModule_late_update_handler(); void AresSpecialModule_update_handler();
 int sprintf(char *, const char *, ...);
 void *EntityManager_find_by_name(void *, char *, int);
-float fn_8025f3dc(void *);
-void fn_8025d628(void *);
+float AresSpecialModule_get_phase_time(void *);
+void AresSpecialModule_clear_priority(void *);
 extern char D_8035B330[]; }
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -41,7 +41,7 @@ extern Pl *sda13_m62a8;
 extern unsigned char sda13_m627a;
 struct TargetModule; struct SteeringHelper;
 struct A_8031cd00 { virtual ~A_8031cd00(); int p4; FP v0; FP z; FP v1; FP v2; FP v3; int n;
-    A_8031cd00() { v0 = fn_8026041c; z = fn_802603fc; v1 = fn_802603dc; v2 = fn_802603bc; v3 = fn_8026039c; n = 16; } };
+    A_8031cd00() { v0 = AresSpecialModule_update_handler; z = AresSpecialModule_late_update_handler; v1 = AresSpecialModule_act_handler; v2 = AresSpecialModule_stop_handler; v3 = AresSpecialModule_reset_handler; n = 16; } };
 struct B_8031ccf0 : A_8031cd00 { int p20; int a24; CombatManager *a28; Character *a2c; TargetModule *a30; SteeringHelper *a34; short s38; unsigned char c3a; int a3c, a40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { a24 = 0; a28 = a; a2c = b; a30 = c; a34 = d; c3a = 1; a3c = 0; a40 = 0; s38 = 0; } virtual ~B_8031ccf0(); };
 struct AresSpecialModule : B_8031ccf0 { float m44; char pad48[4]; float m4c; int m50; char pad54[4]; int m58, m5c, m60, m64; void *arr68[5]; Bits8 v7c; char pad7d[3]; int m80;
@@ -84,7 +84,7 @@ AresSpecialModule::AresSpecialModule(CombatManager *a, Character *b, TargetModul
     m50 = a2c->health.stats->max_health;
     m64 = z;
     v7c.b3 = 0; v7c.b4 = 0; v7c.b6 = 0;
-    m44 = fn_8025f3dc(this);
+    m44 = AresSpecialModule_get_phase_time(this);
     m5c = m58;
-    fn_8025d628(this);
+    AresSpecialModule_clear_priority(this);
 }

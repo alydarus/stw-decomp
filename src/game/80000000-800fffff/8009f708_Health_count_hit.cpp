@@ -9,12 +9,12 @@ typedef unsigned char u8;
 typedef float f32;
 struct Character;
 struct CombatManager;
-extern "C" void fn_800a2d3c(CombatManager *, Character *);
+extern "C" void CombatManager_PostHitBy(CombatManager *, Character *);
 /* functions of this file on the shared Health */
 struct Tactics : Health {
     void CountHit(Character *by);
 };
 void Tactics::CountHit(Character *by) {
     hit_count++;
-    if (owner->combat_mgr) fn_800a2d3c(owner->combat_mgr, by);
+    if (owner->combat_mgr) CombatManager_PostHitBy(owner->combat_mgr, by);
 }

@@ -8,7 +8,7 @@
 #include "match/ctx.h"
 /* a destructor written out in C: the member objects at +0x70, +0x5c and +0x44 are destroyed (each with the
    this != 0 checks of an inlined destructor), then the base class tables are put back in turn, and the
-   object is freed (fn_80268d78) when the flag is positive */
+   object is freed (Memory_Free) when the flag is positive */
 typedef struct Handle801d0c48 {
     int x0;
     int x4;
@@ -39,7 +39,7 @@ extern char D_803301E8[];
 extern char D_80330458[];
 void PtrArray_Free_character_b(List801d0c48 *);
 void Free__10IndexArrayFv(Handle801d0c48 *);
-void fn_80268d78(Ent_TARGET_ACQUIRE_AREA *);
+void Memory_Free(Ent_TARGET_ACQUIRE_AREA *);
 static inline void Slot_dtor(Slot801d0c48 *slot) {
     if (slot != 0) {
         if (&slot->handle != 0) {
@@ -72,7 +72,7 @@ Ent_TARGET_ACQUIRE_AREA *Ent_TARGET_ACQUIRE_AREA_dtor(Ent_TARGET_ACQUIRE_AREA *o
             }
         }
         if (flags > 0) {
-            fn_80268d78(obj);
+            Memory_Free(obj);
         }
     }
     return obj;

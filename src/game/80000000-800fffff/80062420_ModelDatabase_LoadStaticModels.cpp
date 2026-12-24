@@ -47,15 +47,15 @@ extern char *strcat(char *, const char *);
 extern char *strcpy(char *, const char *);
 extern int sprintf(char *, const char *, ...);
 extern void CopyBytes(void *, void *, u32);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
-extern void fn_80268d78(void *);
-extern void fn_8023dedc(char *);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
+extern void Memory_Free(void *);
+extern void TerrainPatches_Init(char *);
 extern void StaticModelArray_Alloc(Models *, u32, const char *);
-extern void fn_8023e3e8(Mesh *, char *, int, Record *);
+extern void StaticModel_BuildDisplayList(Mesh *, char *, int, Record *);
 extern void Mark__7LoadLogFPCc(char *, const char *);
 void ModelDatabase_LoadStaticModels(Models *m, int lang);
 }
-inline void *operator new[](unsigned long n) { return fn_80268b30(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](unsigned long n) { return Memory_Alloc(n, D_80316cb0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec9e0
    (a copy of the pointer table that survived: 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -124,9 +124,9 @@ void ModelDatabase_LoadStaticModels(Models *m, int lang)
     sprintf(full, "%s%s", name, lanFile);
     PackedFile names;
     if (!OpenFile(&names, full)) return;
-    char *text = (char *)fn_80268b30(names.Size(), D_80316cb0, "model_database.cpp", 0x248, 0x20);
+    char *text = (char *)Memory_Alloc(names.Size(), D_80316cb0, "model_database.cpp", 0x248, 0x20);
     rd(&names, text, names.Size());
-    fn_8023dedc(text + 4);
+    TerrainPatches_Init(text + 4);
     names.Close();
     PackedFile st;
     if (!OpenFile(&st, path)) return;
@@ -159,13 +159,13 @@ void ModelDatabase_LoadStaticModels(Models *m, int lang)
         r->x4 = Sw(r->x4);
         r->xa = Sh(r->xa);
         *(u16 *)&r->slot = Sh(*(u16 *)&r->slot);
-        fn_8023e3e8(&m->mesh[i], data, lang, r);
+        StaticModel_BuildDisplayList(&m->mesh[i], data, lang, r);
         if (r->slot >= 0) m->slot[r->slot] = &m->mesh[i];
     }
-    fn_80268d78(m->data);
+    Memory_Free(m->data);
     if (h->special != 0xffffffff) m->special = &m->mesh[h->special];
-    fn_80268d78(headerMem);
-    fn_80268d78(recordMem);
-    fn_80268d78(text);
+    Memory_Free(headerMem);
+    Memory_Free(recordMem);
+    Memory_Free(text);
     Mark__7LoadLogFPCc(D_803d843c, "after initialising all models");
 }

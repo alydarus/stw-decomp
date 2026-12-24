@@ -8,9 +8,9 @@ extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void __ct__13CharacterMeshFv(SkinMesh *);
 extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
-extern void *fn_80268b30(int, char *, char *, int, int);
+extern void *Memory_Alloc(int, char *, char *, int, int);
 extern void *__ct__8SkeletonFiPc(void *, int, char *);
-extern void fn_8020c844(SkinMesh *, char *, int);
+extern void CharacterMesh_Load(SkinMesh *, char *, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -50,12 +50,12 @@ DummyCollisionKind *DummyCollisionKind_ctor(DummyCollisionKind *o, int k, int a)
     strcpy(buf, D_80318280 + k * 64);
     strcat(buf, D_803197c0 + k * 64);
     strcat(buf, ".cas");
-    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280 + k * 64);
     strcat(buf, D_803197c0 + k * 64);
-    fn_8020c844(&o->mesh, buf, 0);
+    CharacterMesh_Load(&o->mesh, buf, 0);
     o->base.size[0] = 1.84f;
     o->base.size[1] = 3.68f;
     o->base.size[2] = 2.5f;

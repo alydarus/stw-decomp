@@ -2,12 +2,12 @@
 /* GC 800aba84 allocates both buffers and sets the row count. 800abe0c gives the stream fields. 800abb38 posts the ARQRequest at +0x20, so +0x38 (request[6]) is its length (dolphin/ar.h). */
 #include "include/shared/anim_player.h"
 
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 
 void fn_800aba20(AnimPlayer *block)
 {
     if (block->rows[0]) {
-        fn_80268d78(block->rows[0]);
+        Memory_Free(block->rows[0]);
         block->rows[0] = 0;
         block->rows[1] = 0;
     }

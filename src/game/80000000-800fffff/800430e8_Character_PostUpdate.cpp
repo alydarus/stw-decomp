@@ -7,7 +7,7 @@
    - The flags are MSB-first bitfields at +0x234/+0x236 (Xbox +0x20c bit 0 / +0x20e bit 1).
    - The definition keeps the catalogue symbol of this row (f__1TFv: class T, method f).
    - 800433fc is catalogued under the symbol fn, which 86 rows share, so it is called by its address name, as the
-     published 801488dc calls fn_80163be0 (catalogue symbol b). Its reference body takes the same object (+0x233, +0x5cc).
+     published 801488dc calls CameraFocus_GetTargetHeight (catalogue symbol b). Its reference body takes the same object (+0x233, +0x5cc).
    - 80055648 is called by its unique catalogue symbol Character_UpdatePlayer; the other callees are named fn_<addr> in the catalogue. */
 typedef unsigned char u8;
 

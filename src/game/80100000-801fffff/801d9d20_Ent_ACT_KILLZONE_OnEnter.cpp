@@ -21,7 +21,7 @@ extern "C" {
 extern char D_8035b330[];
 extern void *EntityManager_get_entity_mapped(void *, void *);
 extern void Ent_KILLZONE_add_link(void *, Character *, Listener *);
-extern void fn_8012bebc(void *, void *, int, float);
+extern void Shooting_set_target_with_timer(void *, void *, int, float);
 }
 extern "C" void Ent_ACT_KILLZONE_OnEnter(Ent_ACT_KILLZONE *order) {
     if (order->killzone_id) {
@@ -43,7 +43,7 @@ extern "C" void Ent_ACT_KILLZONE_OnEnter(Ent_ACT_KILLZONE *order) {
         order->post.w = e->pos.w;
     }
     order->target = 0;
-    if (order->owner && order->owner->combat_mgr && order->owner->combat_mgr->ranged_helper) fn_8012bebc(order->owner->combat_mgr->ranged_helper, order->target, 0, 0.0f);
+    if (order->owner && order->owner->combat_mgr && order->owner->combat_mgr->ranged_helper) Shooting_set_target_with_timer(order->owner->combat_mgr->ranged_helper, order->target, 0, 0.0f);
     {
         Character *e = order->owner;
         e->walk_activity = 0xd3;

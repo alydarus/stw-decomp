@@ -11,7 +11,7 @@ extern float D_80360434[];
 #define F(T, off) (*(T *)((char *)m + m->n * 0x30 + off))
 extern char *sda_m69c0;
 extern void Burns_Extinguish(M *, Character *);
-extern int fn_8024a568(void *, Character *);
+extern int CharactersGassed_Start(void *, Character *);
 void Burns_StartGassed(M *m, Character *p, short s, float f, int c) {
     int k = 21.0f + s;
     int i;
@@ -30,7 +30,7 @@ void Burns_StartGassed(M *m, Character *p, short s, float f, int c) {
         }
         return;
     }
-    F(int, 0x14) = fn_8024a568(sda_m69c0 + 0xc4, p);
+    F(int, 0x14) = CharactersGassed_Start(sda_m69c0 + 0xc4, p);
     if (F(int, 0x14) == -1) m->silent++;
     F(Character *, 0x0) = p;
     F(float, 0x10) = D_80360434[0];

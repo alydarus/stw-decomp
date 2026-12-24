@@ -23,7 +23,7 @@ typedef struct Entity {
 extern char D_8033E5E0[];
 extern char D_80316CF0[];
 void PtrArray_Free_character_b(Array_80049c74 *);
-void fn_80268d78(void *ptr);
+void Memory_Free(void *ptr);
 
 Entity *fn_80272488(Entity *entity, s16 deleting) {
     if (entity != NULL) {
@@ -37,7 +37,7 @@ Entity *fn_80272488(Entity *entity, s16 deleting) {
             entity->xc = 0;
         }
         if (deleting > 0) {
-            fn_80268d78(entity);
+            Memory_Free(entity);
         }
     }
     return entity;

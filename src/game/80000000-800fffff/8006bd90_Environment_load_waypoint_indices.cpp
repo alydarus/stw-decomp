@@ -65,8 +65,8 @@ void __dt__10UNI_STRINGFv(Str *, int);
 void Environment_free_waypoint_indices(Grid *);
 Disc *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
-char *fn_80268b30(u32, char *, char *, int, int);
-void fn_80268d78(char *);
+char *Memory_Alloc(u32, char *, char *, int, int);
+void Memory_Free(char *);
 int GridElement_read_waypoint_indices(Cell *, char **);
 void PathfinderSortPad_alloc(void *, int, char *);
 }
@@ -102,7 +102,7 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
         return;
     }
     n += 4;
-    p = fn_80268b30(n, D_803174d0, &D_802ee728[0x18a], 0xd1, 0x40);    /* "environment_load.cpp" */
+    p = Memory_Alloc(n, D_803174d0, &D_802ee728[0x18a], 0xd1, 0x40);    /* "environment_load.cpp" */
     buf = p;
     file.Rewind();
     file.Read(p, n);
@@ -115,6 +115,6 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
         }
     }
     PathfinderSortPad_alloc(&sda_m7354, max, &D_802ee728[0x19f]);    /* "pathfinder sort pad" */
-    fn_80268d78(buf);
+    Memory_Free(buf);
     Close__10PackedFileFv(&file);
 }

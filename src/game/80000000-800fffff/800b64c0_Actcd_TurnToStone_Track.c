@@ -9,7 +9,7 @@ extern TM D_80360434;
 extern void Tactics_PostNote40000(void *, int, int);
 extern void Character_TakeSimpleDamage(Character *, int, void *);
 extern void Restore__17Actcd_TurnToStoneFv(O *);
-extern void Activity_8031C08C_Resume(O *);
+extern void Actcd_TurnToStone_Resume(O *);
 static inline u8 chk(Character *e) {
     u8 r = 0;
     if (e->flags233.b1 && !e->flags233.b3) r = 1;
@@ -39,7 +39,7 @@ void Track__17Actcd_TurnToStoneFv(O *o) {
         o->x14 = o->x14 - D_80360434.dt;
         if (o->base.owner->health.hp <= o->x20 - o->x1c || o->x14 <= 0.0f) {
             Restore__17Actcd_TurnToStoneFv(o);
-            Activity_8031C08C_Resume(o);
+            Actcd_TurnToStone_Resume(o);
         }
     }
 }

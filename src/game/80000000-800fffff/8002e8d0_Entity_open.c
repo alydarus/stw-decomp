@@ -55,7 +55,7 @@ static const char *const pre_802df928[] = {
 ".open"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_open(void *entity, int arg) {
-    fn_80066a28(entity, ".open", arg);
+    Entity_LogEvent(entity, ".open", arg);
 }

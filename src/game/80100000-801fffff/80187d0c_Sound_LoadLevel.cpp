@@ -136,8 +136,8 @@ int sprintf(char *, const char *, ...);
 void __ct__10UNI_STRINGFPCc(Str *, char *);
 char *c_str__10UNI_STRINGFv(Str *);
 void __dt__10UNI_STRINGFv(Str *, int);
-void *fn_80268b30(int, char *, const char *, int, int);
-int fn_80268d78(void *);
+void *Memory_Alloc(int, char *, const char *, int, int);
+int Memory_Free(void *);
 void SoundScript_Parse(u8 *, void *, int);
 void SoundScript_OnGlobalRecord(void);
 void SoundScript_LoadLevel(void);
@@ -146,9 +146,9 @@ void Load__8QueueSetFv(char *);
 void fn_801885f4(void);
 void SoundScript_LoadCharacter(u32);
 void fn_801887ec(void);
-void init_if_ready_a(A10 *, int, int);
+void FxHandle2D_attach_by_id(A10 *, int, int);
 void Load__9RageMusicFv(void *);
-void *fn_8015bf18(void *);
+void *WeaponReverbs_ctor(void *);
 void Load__13WeaponReverbsFv(void *);
 }
 
@@ -164,7 +164,7 @@ static inline u8 loadbin(char *path, u8 *&out) {
     __dt__10UNI_STRINGFv(&s, -1);
     if (r) {
         int n = f.eof - f.base;
-        out = (u8 *)fn_80268b30(n, D_8032e2c8, "game_sound_loading.cpp", 0x9c8, 4);
+        out = (u8 *)Memory_Alloc(n, D_8032e2c8, "game_sound_loading.cpp", 0x9c8, 4);
         memset(out, 0, n);
         f.read(out, n);
         return 1;
@@ -214,7 +214,7 @@ extern "C" void Sound_LoadLevel(void) {
         sda_m6cbc = 0;
         if (loadbin(path2, bin)) SoundScript_Parse(bin, (void *)SoundScript_OnGlobalRecord, 0);
         else sda_m6cbc = 1;
-        if (bin) fn_80268d78(bin);
+        if (bin) Memory_Free(bin);
         SoundScript_LoadLevel();
         SoundScript_LoadFotg();
         Load__8QueueSetFv(D_803a912c);
@@ -232,7 +232,7 @@ extern "C" void Sound_LoadLevel(void) {
         }
         fn_801887ec();
         {
-            A10 *a = (A10 *)fn_80268b30(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+            A10 *a = (A10 *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) {
                 a->x0 = 0;
                 a->x4 = 0;
@@ -240,10 +240,10 @@ extern "C" void Sound_LoadLevel(void) {
                 a->xc = 0;
             }
             sda_m6c94 = a;
-            init_if_ready_a(a, 0x63, 0);
+            FxHandle2D_attach_by_id(a, 0x63, 0);
         }
         {
-            A8 *a = (A8 *)fn_80268b30(8, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+            A8 *a = (A8 *)Memory_Alloc(8, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) {
                 a->x0 = 0;
                 a->x4 = 0;
@@ -252,8 +252,8 @@ extern "C" void Sound_LoadLevel(void) {
         }
         Load__9RageMusicFv(sda_m6d88);
         {
-            void *a = fn_80268b30(0x20, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
-            if (a) a = fn_8015bf18(a);
+            void *a = Memory_Alloc(0x20, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+            if (a) a = WeaponReverbs_ctor(a);
             sda_m6d84 = a;
             Load__13WeaponReverbsFv(a);
         }

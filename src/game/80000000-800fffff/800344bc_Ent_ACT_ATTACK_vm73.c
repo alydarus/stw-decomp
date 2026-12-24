@@ -25,7 +25,7 @@ extern R *EntityManager_get_entity_mapped(char *, int);
 extern void Debug_Printf(char *, ...);
 extern void fn_8007bb7c(void);
 extern void CombatManager_SetTarget(CombatManager *, int, int, int);
-extern void fn_800e7890(CombatManager *, u32, int, int);
+extern void CombatManager_SetTargetCrowd(CombatManager *, u32, int, int);
 extern void SetBattleMode__20CombatManagerMethodsFii(CombatManager *, int, int);
 
 static inline E *alloc(Q *q) {
@@ -101,7 +101,7 @@ void Ent_ACT_ATTACK_vm73(O *o) {
         if (o->kind != 4) {
             CombatManager_SetTarget(ch, o->target, 0, 1);
         } else if (o->target_squad) {
-            fn_800e7890(ch, o->target_squad, 0, 1);
+            CombatManager_SetTargetCrowd(ch, o->target_squad, 0, 1);
         }
     } else {
         TargetModule *p2 = ch->navigator;

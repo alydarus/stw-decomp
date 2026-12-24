@@ -19,7 +19,7 @@ struct Handle {
 struct Ob { char p0[0x14]; u16 tex; };
 struct T { u8 ready; int pos; s16 cursor; int count; Handle *entries; u8 *used; Handle *subs; };
 
-extern "C" void *fn_80268b30(u32, const char *, const char *, int, u32);
+extern "C" void *Memory_Alloc(u32, const char *, const char *, int, u32);
 extern "C" void *__dt__10SpritePageFv(void *, s16);
 extern "C" void __ct__10SpritePageFv(void *, int);
 extern const char D_8031cc00[];
@@ -28,7 +28,7 @@ extern char D_8038b774[];
 extern "C" void SpriteSheet_GetFrameRect(const Ob *o, int a, u8 *uv);
 extern "C" void SpriteManager_NewKeySet(char *src, Handle *out);
 extern "C" void Set__8ItemListFii(char *src, int id, int tex);
-extern "C" void fn_80268d78(void *p);
+extern "C" void Memory_Free(void *p);
 
 extern "C" void LadonEffects_InitSprites(T *t, int n, const Ob *o)
 {
@@ -49,16 +49,16 @@ extern "C" void LadonEffects_InitSprites(T *t, int n, const Ob *o)
         c = t->count;
         if (t->entries) { __destroy_new_array(t->entries, (ConstructorDestructor)__dt__10SpritePageFv); t->entries = 0; }
         if (c) t->entries = (Handle *)__construct_new_array(
-            fn_80268b30(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
+            Memory_Alloc(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
             (ConstructorDestructor)__ct__10SpritePageFv, (ConstructorDestructor)__dt__10SpritePageFv, sizeof(Handle), c);
         c = t->count << 4;
         if (t->subs) { __destroy_new_array(t->subs, (ConstructorDestructor)__dt__10SpritePageFv); t->subs = 0; }
         if (c) t->subs = (Handle *)__construct_new_array(
-            fn_80268b30(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
+            Memory_Alloc(c * sizeof(Handle) + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4),
             (ConstructorDestructor)__ct__10SpritePageFv, (ConstructorDestructor)__dt__10SpritePageFv, sizeof(Handle), c);
         c = (int)(t->count + 7) >> 3;
-        if (t->used) { fn_80268d78(t->used); t->used = 0; }
-        if (c) t->used = (u8 *)fn_80268b30(c, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
+        if (t->used) { Memory_Free(t->used); t->used = 0; }
+        if (c) t->used = (u8 *)Memory_Alloc(c, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
         for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
         k = 0;
         for (int i = 0; i < t->count; i++) {

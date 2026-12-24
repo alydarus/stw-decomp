@@ -1,8 +1,8 @@
 /* 800e25a0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9HighlightFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 typedef unsigned char u8;
 typedef float f32;
@@ -16,11 +16,11 @@ struct Highlight {
     ~Highlight();
 };
 extern int sda_m7e64;    /* light set, -1 = none */
-extern "C" int fn_8020c4a0();
-extern "C" void fn_8020c4e4(int);
+extern "C" int AmbientSlots_Alloc();
+extern "C" void AmbientSlots_Free(int);
 Highlight::~Highlight() {
     if (sda_m7e64 != -1) {
-        fn_8020c4e4(sda_m7e64);
+        AmbientSlots_Free(sda_m7e64);
         sda_m7e64 = -1;
     }
 }

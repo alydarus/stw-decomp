@@ -2,14 +2,14 @@
    Rewrite of a machine-tuned match. Weapon switch of the player: when the activity at +0x24c has flag 0x40, its kind
    (+0x8) is 10, 0, 0x1b or 3 and the byte +0x1c of the object at +0xc0 is clear, each of two newly pressed buttons
    restarts the stand-hold activity (and Activities_StartDefenceReady when the kind is then 0x1b) and calls Character_NextWeapon or Character_PrevWeapon;
-   if the weapon kind at +0x5f4 changed, fn_80204340 is called on D_803af484 with 0x41..0x44 by kind.
+   if the weapon kind at +0x5f4 changed, SoundEvents_PlayOnCharacter is called on D_803af484 with 0x41..0x44 by kind.
    Xbox partner 0x98cc0 has the same blocks, with the two button tests in line as bit tests of the input object.
    Button tests: pad tables D_80385970 (current) and D_80385940 (previous) as in the published 8016a910, pressed =
    set now and not before, written as bool helpers like the ones there (named the same way). The pad index comes from
    the input object at +0x58, whose +0x4 is negative when no pad is assigned.
    The activity pointer is taken again after the activity restarts (the DOL recomputes it from +0x20 before reading
    the kind and passing it on; the Xbox also reloads +0x20 once after the call for both uses).
-   fn_80204340 takes the table type of its own source (Tab *), so D_803af484 is declared as that table; the pad
+   SoundEvents_PlayOnCharacter takes the table type of its own source (Tab *), so D_803af484 is declared as that table; the pad
    table types take the names of the published 8016a910 (S_80385940, S_bf1_80385940).
    8003fd30 and 8001e694 put the owner at slot+0x80; 80032fc4 reads the independent field at Character+0x2d0.
    Both weapon selectors also write one word at Character+0x5f8 (80056208 and 800562d0). */
@@ -47,7 +47,7 @@ typedef struct PowerState {
     u8 rage_mode;
 } PowerState;
 
-/* pos_x..pos_w as in include/include/character_generated.h: fn_80204340 reads +0x14..+0x20 of its third argument
+/* pos_x..pos_w as in include/include/character_generated.h: SoundEvents_PlayOnCharacter reads +0x14..+0x20 of its third argument
    (80204474..802044a0) and passes +0x14 on (802043f0) */
 
 typedef struct O_8002b7f4 {
@@ -62,7 +62,7 @@ void fn_80022afc(ActivitySlot *a);
 void Activities_StartDefenceReady(ActivitySlot *a);
 void Character_NextWeapon(Character *c);
 void Character_PrevWeapon(Character *c);
-void fn_80204340(Tab *t, int id, Character *c);
+void SoundEvents_PlayOnCharacter(Tab *t, int id, Character *c);
 }
 
 static inline u8 fn_b7_80385970(In_8002b7f4 *in) {
@@ -121,17 +121,17 @@ extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
         if (changed && old != o->owner->weapon_kind) {
             switch (o->owner->weapon_kind) {
             case 0:
-                fn_80204340(&D_803af484, 0x41, o->owner);
+                SoundEvents_PlayOnCharacter(&D_803af484, 0x41, o->owner);
                 break;
             case 3:
             case 5:
-                fn_80204340(&D_803af484, 0x42, o->owner);
+                SoundEvents_PlayOnCharacter(&D_803af484, 0x42, o->owner);
                 break;
             case 1:
-                fn_80204340(&D_803af484, 0x43, o->owner);
+                SoundEvents_PlayOnCharacter(&D_803af484, 0x43, o->owner);
                 break;
             case 2:
-                fn_80204340(&D_803af484, 0x44, o->owner);
+                SoundEvents_PlayOnCharacter(&D_803af484, 0x44, o->owner);
                 break;
             }
         }

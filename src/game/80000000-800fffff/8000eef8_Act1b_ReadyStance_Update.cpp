@@ -25,8 +25,8 @@ extern "C" f32 D_80360434[];
 extern "C" void Act1b_ReadyStance_GetBowAim(S *, V4 *, u8 *);
 extern "C" double atan2(double, double);
 extern "C" f32 fabsf_ptr(f32 *);
-extern "C" void fn_80147f40(M *, f32);
-extern "C" void fn_800a3464(S *);
+extern "C" void CameraState_SetAimHeading(M *, f32);
+extern "C" void BowActivity_UpdateArrowEffect(S *);
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(0.5f + t) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
 static inline f32 adiff(f32 a, f32 b) { return wrap(a - b); }
@@ -74,9 +74,9 @@ extern "C" void Act1b_ReadyStance_Update(S *s) {
     }
     if (s->x10 == 2 && s->base.owner->char_type == 0) {
         if (turned) {
-            fn_80147f40(&D_803a871c, s->base.owner->yaw);
+            CameraState_SetAimHeading(&D_803a871c, s->base.owner->yaw);
         }
         D_803a871c.xa9 = 1;
     }
-    fn_800a3464(s);
+    BowActivity_UpdateArrowEffect(s);
 }

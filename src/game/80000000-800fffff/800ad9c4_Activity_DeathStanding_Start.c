@@ -36,7 +36,7 @@ extern int NextHeadChopDeathAnimFront(Q *);
 extern int NextHeadChopDeathAnimBack(Q *);
 extern int NextDeathAnimFront(P *);
 extern int NextDeathAnimBack(P *);
-extern void fn_8015e46c(Character *, int, int);
+extern void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern void Character_RumbleLong(void *);
 static inline u8 isb(Character *a) { return a->flags233.b4 != 0; }
 void Start__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, Character *other, const int *idp) {
@@ -70,7 +70,7 @@ void Start__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, Characte
         if (go) {
             if ((u8)f) {
                 id = NextHeadChopDeathAnimFront(&p->x10);
-                fn_8015e46c(p->base.owner, 0x21, -1);
+                SoundSystem_PlayCharacterSound(p->base.owner, 0x21, -1);
             } else {
                 id = NextDeathAnimFront(p);
             }
@@ -78,7 +78,7 @@ void Start__22Activity_DeathStandingFPC2V4P9CharacterPCi(P *p, V3 *pos, Characte
         } else {
             if ((u8)f) {
                 id = NextHeadChopDeathAnimBack(&p->x10);
-                fn_8015e46c(p->base.owner, 0x21, -1);
+                SoundSystem_PlayCharacterSound(p->base.owner, 0x21, -1);
             } else {
                 id = NextDeathAnimBack(p);
             }

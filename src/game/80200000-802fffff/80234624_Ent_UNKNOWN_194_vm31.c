@@ -12,7 +12,7 @@ Entity *fn_80234624(Entity *self, s16 flags) {
         self->vtbl = D_8033C8F0;
         Entity_dtor(self);
         if (flags > 0) {
-            fn_80268d78(self);
+            Memory_Free(self);
         }
     }
     return self;

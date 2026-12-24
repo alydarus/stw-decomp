@@ -16,7 +16,7 @@ typedef struct RadarSlot {
 
 extern char D_80316CD0[];
 extern char D_80316CC4[];
-M2C_UNK fn_80268d78(RadarSlot *);
+M2C_UNK Memory_Free(RadarSlot *);
 
 RadarSlot *__dt__9RadarSlotFv(RadarSlot *arg0, s16 arg1) {
     if (arg0 != NULL) {
@@ -27,7 +27,7 @@ RadarSlot *__dt__9RadarSlotFv(RadarSlot *arg0, s16 arg1) {
             }
         }
         if (arg1 > 0) {
-            fn_80268d78(arg0);
+            Memory_Free(arg0);
         }
     }
     return arg0;

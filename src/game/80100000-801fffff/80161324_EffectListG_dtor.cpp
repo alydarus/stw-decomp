@@ -1,8 +1,8 @@
 /* EffectListG_dtor @ 80161324  EXACT GC/2.7 -O4,s (list-fam) - worker B */
 //CPP
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
+extern "C" void Memory_Free(void *);
 struct N { char pad[8]; N *next; };
 struct EffectListG { N *head; N *cur; ~EffectListG(); };
-EffectListG::~EffectListG() { while (head != 0) { cur = head->next; fn_80268d78(head); head = cur; } head = 0; cur = 0; }
+EffectListG::~EffectListG() { while (head != 0) { cur = head->next; Memory_Free(head); head = cur; } head = 0; cur = 0; }

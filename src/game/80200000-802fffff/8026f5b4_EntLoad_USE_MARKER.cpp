@@ -37,11 +37,11 @@ static const char *const pre_8030daf8[] = {
 "GC_HW2_Release_Prefix.h"
 };
 struct Ent_USE_MARKER { char pad0[0xb4]; Ent_USE_MARKER(); };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_USE_MARKER_init(Ent_USE_MARKER *, float *, float);
-extern "C" void Entity_803301E8_set_x3c_x40(Ent_USE_MARKER *, int, int);
+extern "C" void TriggerArea_set_x3c_x40(Ent_USE_MARKER *, int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -64,6 +64,6 @@ extern "C" Ent_USE_MARKER *fn_8026f5b4(EntityManager *self, Record **argp) {
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
     Ent_USE_MARKER_init(o, loc, s->x44);
-    Entity_803301E8_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
     return o;
 }

@@ -99,13 +99,13 @@ extern int sda13_m6948;
 extern char *sda13_m7538;
 extern char *sda13_m69c0;
 extern "C" {
-void fn_802237a8(void *, O *, bool);
+void WorldEffects_StartSejanusFireballExplosion(void *, O *, bool);
 u8 SpriteEffectsManager_IsValidHandle(void *, int);
 void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void FxHandle_stop(H *);
-void fn_8015a14c(int, O *, int);
+void SoundSystem_PlayAt(int, O *, int);
 void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 }
 static inline u8 Valid(H *h) {
@@ -167,8 +167,8 @@ extern "C" void SejanusFireballs_RemoveFinished(M *m) {
         if (Is34(st) || st == 5 || st == 6 || st == 7) {
             V3 v;
             Rel(m, o, pool);
-            fn_8015a14c(0x13, o, 0);
-            fn_802237a8(sda13_m69c0 + 0x188, o, o->state == 3);
+            SoundSystem_PlayAt(0x13, o, 0);
+            WorldEffects_StartSejanusFireballExplosion(sda13_m69c0 + 0x188, o, o->state == 3);
             v.x = 2.0f;
             v.y = 2.0f;
             v.z = 2.0f;

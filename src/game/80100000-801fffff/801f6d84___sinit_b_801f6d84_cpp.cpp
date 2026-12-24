@@ -2,8 +2,8 @@
  * Static initialiser of this file's statics. Structural twin: __sinit_b_80012ae8_cpp of the earlier public revision
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x803ccdf0: matrix, colours at +0x40). This file
- * also defines the small-data object r13-0x66d0 (0x804795b0), used by fn_801f6c34 / fn_801f6cac through the
- * callbacks at 0x801f6c10 and 0x8003b2a4: its constructor clears the byte at +0 and its destructor, FUN_801f6ee8
+ * also defines the small-data object r13-0x66d0 (0x804795b0), used by BattleTables_ClearRows / BattleTables_SetUp through the
+ * callbacks at 0x801f6c10 and 0x8003b2a4: its constructor clears the byte at +0 and its destructor, BattleTables_dtor
  * (compiled from the same class, 17 words, also exact), clears it again. The destructor is registered with
  * __register_global_object and the compiler's chain block lands at +0x4c of the base.
  * GC .ctors entry 0x802de214 points to 0x801f6d84; the catalogue supplies the unit initialiser name.

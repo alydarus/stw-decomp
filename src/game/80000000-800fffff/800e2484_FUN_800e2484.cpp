@@ -22,10 +22,10 @@ struct Highlights {
     ~Highlights();
 };
 extern int sda_m7e68;    /* light set, -1 = none */
-extern "C" int fn_8020c4a0();
-extern "C" void fn_8020c4e4(int);
+extern "C" int AmbientSlots_Alloc();
+extern "C" void AmbientSlots_Free(int);
 Highlights::Highlights(void *m) : model(m) {
-    if (sda_m7e68 == -1) sda_m7e68 = fn_8020c4a0();
+    if (sda_m7e68 == -1) sda_m7e68 = AmbientSlots_Alloc();
     x4 = 0;
     x5 = 1;
 }

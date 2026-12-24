@@ -38,7 +38,7 @@ static const char *const pre_802df928[] = {
 ".reset"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_reset(void *entity, int arg) {
-    fn_80066a28(entity, ".reset", arg);
+    Entity_LogEvent(entity, ".reset", arg);
 }

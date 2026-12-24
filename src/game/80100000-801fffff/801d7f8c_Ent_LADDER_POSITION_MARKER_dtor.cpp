@@ -3,8 +3,8 @@
    8006901c holds "ET_LADDER_POSITION_MARKER" for the same number, and so does the Xbox build.
    Destructor: slot +0x7c of that vtable. */
 //CPP
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
     virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();

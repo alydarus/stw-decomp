@@ -47,11 +47,11 @@ struct Ent_CAPACITOR : EntityInterface {
     Ent_CAPACITOR() { m14 = 1; m18 = 1; m1c = 0; m20 = 3; m24 = 0; }
     virtual ~Ent_CAPACITOR();
 };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_80175cf8(void *, int, int, int);
+extern "C" void Ent_CAPACITOR_init(void *, int, int, int);
 struct Record {
     char p0[0x38];
     int x38;
@@ -63,6 +63,6 @@ extern "C" Ent_CAPACITOR *fn_8026a6b0(char *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_CAPACITOR *o = new (p) Ent_CAPACITOR;
-    fn_80175cf8(o, s->x38, s->x40, s->x3c);
+    Ent_CAPACITOR_init(o, s->x38, s->x40, s->x3c);
     return o;
 }

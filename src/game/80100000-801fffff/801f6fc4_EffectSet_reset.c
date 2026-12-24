@@ -14,9 +14,9 @@ typedef struct EffectSet {
 
 struct Beam { u8 on; f32 x4; };
 
-void Effect_801F7218_clear(SejanusBomb *);
+void SejanusBomb_clear(SejanusBomb *);
 
 void EffectSet_reset(EffectSet *set) {
-    Effect_801F7218_clear(set->x0);
+    SejanusBomb_clear(set->x0);
     set->x8->on = 0;
 }

@@ -22,7 +22,7 @@ extern G1 D_8035b330;
 extern G2 D_803c2e54;
 int Character_GetAttackDamage(Character *, short *, short *, void *);
 void Character_RumbleShort(Character *);
-unsigned int fn_802060e0(void *);
+unsigned int Rng_percent(void *);
 void EntityManager_throw_pickup(void *, void *, void *, int, int, int, int);
 }
 struct Ent_DESTRUCTABLE {
@@ -71,13 +71,13 @@ u8 Ent_DESTRUCTABLE::TakeHit(Src *s, u8 b, u8 a) {
     if (x34 == 0) {
         SetBreakDelay(e, 0.0f);
         if (a && ((u8 *)sda_m64a0)[x44 * 0x1c + 0xa]) x98 = 1;
-        if (x44 == 1 && fn_802060e0(&sda_m6630) < 50) {
+        if (x44 == 1 && Rng_percent(&sda_m6630) < 50) {
             int k = 0;
-            if ((f32)(sda_m7708->health.hp + D_8035b330.x3ee8) < (f32)D_803c2e54.x2d1c && (int)fn_802060e0(&sda_m6630) < 50) {
+            if ((f32)(sda_m7708->health.hp + D_8035b330.x3ee8) < (f32)D_803c2e54.x2d1c && (int)Rng_percent(&sda_m6630) < 50) {
                 k = 1;
-            } else if ((int)fn_802060e0(&sda_m6630) < 50) {
+            } else if ((int)Rng_percent(&sda_m6630) < 50) {
                 k = 7;
-            } else if ((int)fn_802060e0(&sda_m6630) < 5) {
+            } else if ((int)Rng_percent(&sda_m6630) < 5) {
                 k = 10;
             }
             if (k) EntityManager_throw_pickup(&D_8035b330, this, x48, k, 10, 1, 0);

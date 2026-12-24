@@ -15,7 +15,7 @@ typedef enum { ANIM_NONE = -1, ANIM_0 } AnimId;
 typedef struct { int last_id; int state; Character *actor; } S;
 extern char sda_m7030;
 extern "C" void Character_StartMoveByAct(Character *, int, V3 *, float);
-extern "C" int fn_800ecf7c(void *, Character *, V3 *, int, float);
+extern "C" int Walk_FollowPath(void *, Character *, V3 *, int, float);
 static inline u8 inbox(V3 *c, V3 *p, float k) {
     if (p->x < c->x - k || p->x > c->x + k) return 0;
     if (p->y < c->y - k || p->y > c->y + k) return 0;
@@ -40,7 +40,7 @@ extern "C" u8 Walk_StepToWaypoint(S *s, V3 *p, int q, float f) {
         s->state = 1;
     }
     if (s->state == 1) {
-        int k = fn_800ecf7c(&sda_m7030, s->actor, p, 1, f);
+        int k = Walk_FollowPath(&sda_m7030, s->actor, p, 1, f);
         if (k == 1) s->state = 4;
         else if (k == 2) s->state = 0;
     }

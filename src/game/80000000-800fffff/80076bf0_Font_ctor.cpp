@@ -68,8 +68,8 @@ typedef struct O {
 } O;
 extern char D_802efb18[];
 extern char D_8038b774[];
-extern "C" char fn_80078a04[];
-extern "C" char fn_800789c8[];
+extern "C" char FontSlot_ctor[];
+extern "C" char FontSlot_dtor[];
 extern "C" char __ct__5TableFv[];
 extern "C" char FontTable_dtor[];
 extern "C" char *strcpy(char *, const char *);
@@ -97,7 +97,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     case 5: o->ext[0] = 0; break;
     default: strcpy(o->ext, &D_802efb18[0x1b0]); break;    /* " " */
     }
-    __construct_array(o->slots, fn_80078a04, fn_800789c8, 8, 0x48);
+    __construct_array(o->slots, FontSlot_ctor, FontSlot_dtor, 8, 0x48);
     __construct_array(o->records.s, __ct__5TableFv, FontTable_dtor, 0x194, 0x48);
     o->pages = 0;
     o->x7624 = 0;

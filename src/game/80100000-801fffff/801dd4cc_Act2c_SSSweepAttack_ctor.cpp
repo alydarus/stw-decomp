@@ -4,7 +4,7 @@
    vtable, fighter flags, 0x1011d0 (GC 801edfd4) on +0xc0, then V4 v(0, 0, 7) (0x1ad190), v.rot_y(aim yaw or heading)
    (0x1ada20), v += pos (0x1ad260), target = v (0x1ad6f0); flags; clip 0x48 from 0 at speed 1, looping (Xbox
    0x64980); 0x6f740 (GC 80023b50); the rider hook at link +0x548 (GC 8002a10c).
-   - rot_y is the Xbox V4 method inline, as in Activity_80331724_set_goal_ahead (the 0.0 y of v stays in f30 across cos / sin,
+   - rot_y is the Xbox V4 method inline, as in Act2b_SweepAttack_set_goal_ahead (the 0.0 y of v stays in f30 across cos / sin,
      801dd55c; the target's w is v's unset w, stfs f29, 801dd5ec).
    - The clip start is play() of include/anim_play.h (approved header, byte copy).
    - .sdata2 (checked by hand): 0.0f r2-0x4bb8, 7.0f r2-0x4b4c, 1.0f r2-0x4bb4, 0.05f r2-0x4bb0,

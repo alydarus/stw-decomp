@@ -24,12 +24,12 @@ extern H sda_m71a8;
 extern H sda_m71a0;
 extern H sda_m7198;
 extern void __destroy_new_array(void *, void *);
-extern void fn_800bc5cc(void);
-extern void fn_80268d78(void *);
+extern void DustParticle_dtor(void);
+extern void Memory_Free(void *);
 extern void SpriteStore_Free(void *);
 static inline void rel(H *h) {
     if (h->p) {
-        if (h->p) fn_80268d78(h->p - 0x10);
+        if (h->p) Memory_Free(h->p - 0x10);
         h->p = 0;
         h->n = 0;
         sda_m6a98--;
@@ -37,11 +37,11 @@ static inline void rel(H *h) {
 }
 void DustEffects_Free(O *o) {
     if (o->x8) {
-        __destroy_new_array(o->x8, fn_800bc5cc);
+        __destroy_new_array(o->x8, DustParticle_dtor);
         o->x8 = 0;
     }
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     SpriteStore_Free(o->x10);

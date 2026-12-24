@@ -87,7 +87,7 @@ extern "C" {
 extern float sda_m8000;
 extern char D_8033e328[];
 int __cvt_fp2unsigned(float);
-void *fn_80268b30(int, char *, const char *, int, int);
+void *Memory_Alloc(int, char *, const char *, int, int);
 Q *__ct__13RefillSpawnerFv(void *);
 Q *__ct__11Ent_SPAWNERFv(void *);
 extern "C" Q *fn_80269904(O *o, P **pp);
@@ -119,13 +119,13 @@ extern "C" Q *fn_80269904(O *o, P **pp) {
     q = 0;
     switch (t) {
     case 0: {
-        void *m = fn_80268b30(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        void *m = Memory_Alloc(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (m) m = __ct__13RefillSpawnerFv(m);
         q = (Q *)m;
         break;
     }
     case 1: {
-        void *m = fn_80268b30(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        void *m = Memory_Alloc(0x64, D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (m) m = __ct__11Ent_SPAWNERFv(m);
         q = (Q *)m;
         break;

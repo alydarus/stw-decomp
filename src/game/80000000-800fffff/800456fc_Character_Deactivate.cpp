@@ -103,9 +103,9 @@ extern "C" {
 void Character_ClearUseObject(Character *c);
 void Character_RemoveFromTriggers(Character *c);
 void Tactics_PostNote800000(Health *h);
-void fn_80161e30(void *o, Character *c);
+void KindCharacterList_Remove(void *o, Character *c);
 void fn_8001e808(HitActivity *a, int frames);
-void fn_8015e9a4(Character *c);
+void SoundSystem_StopCharacterVoice(Character *c);
 void PathSlots_Release(char *t, S450 *o);
 void SetActive__4PathFb(S450 *o, u8 on);
 void Character_SetAllianceGroup(Character *c, int group);
@@ -115,7 +115,7 @@ CombatManager *CombatManager_dtor(CombatManager *m, int flag);
 void WeaponTrails_StopTemporary(void *o, Character *c);
 void WeaponTrails_Stop(void *o, Character *c);
 void reset__10PowerStateFv(PowerState *p);
-void fn_801465ec(void *o, Character *c);
+void Squad_RemoveCharacter(void *o, Character *c);
 void EntityManager_forget_pickup_owner(void *o, Character *c);
 void Character_MarkInactive(Character *c);
 }
@@ -172,14 +172,14 @@ extern "C" void Character_Deactivate(Character *c) {
     Character_RemoveFromTriggers(c);
     Tactics_PostNote800000(&c->health);
     if (c->f23b.f80)
-        fn_80161e30(D_803c1b50, c);
+        KindCharacterList_Remove(D_803c1b50, c);
     act = &c->activity;
     act->set_0812();
     c->f234.f80 = 0;
     c->f233.f01 = 0;
     c->f234.f02 = 0;
     fn_8001e808(act, -1);
-    fn_8015e9a4(c);
+    SoundSystem_StopCharacterVoice(c);
     if (c->order_cur) {
         c->order_cur->OnLeave(c, 0);
         c->order_cur->ResetState();
@@ -223,7 +223,7 @@ extern "C" void Character_Deactivate(Character *c) {
     }
     c->power = 0;
     if (c->squad)
-        fn_801465ec(c->squad, c);
+        Squad_RemoveCharacter(c->squad, c);
     if (c->f23b.f02)
         EntityManager_forget_pickup_owner(D_8035b330, c);
     Character_MarkInactive(c);

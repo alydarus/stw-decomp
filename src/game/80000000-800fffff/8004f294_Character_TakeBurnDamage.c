@@ -19,7 +19,7 @@ extern Tuning D_803c2e54;
 extern f32 sda_m7704;
 int Character_ApplyDamage(Character *c, int dmg, Character *by, u8 force);
 void Character_StartImpactReaction(Character *c, int anim, void *a, V3 *dir, int b);
-void fn_8015e46c(Character *c, int sound, int a);
+void SoundSystem_PlayCharacterSound(Character *c, int sound, int a);
 void Character_RumbleShort(Character *c);
 void Character_RumbleLong(Character *c);
 
@@ -68,7 +68,7 @@ void Character_TakeBurnDamage(Character *c, s16 dmg, Character *by, u8 fire)
             Character_StartImpactReaction(c, 0xa, 0, &dir, 0x23);
             return;
         }
-        fn_8015e46c(c, 0x11, -1);
+        SoundSystem_PlayCharacterSound(c, 0x11, -1);
         Character_StartImpactReaction(c, 8, 0, &dir, 0x23);
         return;
     }

@@ -62,8 +62,8 @@ inline void TextIterator::Next() {
     }
 }
 struct WideChar { u16 code; WideChar(); };
-extern "C" void *fn_80268b30(unsigned long, char *, const char *, int, int);
-inline void *operator new[](unsigned long n, char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, char *, const char *, int, int);
+inline void *operator new[](unsigned long n, char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern "C" {
 extern u32 sda_m7fe8;
 extern u16 *sda_m786c;
@@ -72,7 +72,7 @@ extern u16 *sda_m7864;
 extern TextBlock D_8034c18c;
 extern char D_80311570[];
 void CopyBytes(void *, void *, u32);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 int WString_ResizeLetterHeap(u32 letters, int slack);
 }
 /* gives the text store room for this many letters and moves every text pointer along */
@@ -89,6 +89,6 @@ int WString_ResizeLetterHeap(u32 letters, int slack) {
     }
     sda_m7864 = (u16 *)((char *)sda_m7864 + moved);
     sda_m7868 = (u16 *)((char *)sda_m7868 + moved);
-    if (old) fn_80268d78((char *)old - 0x10);
+    if (old) Memory_Free((char *)old - 0x10);
     return 1;
 }

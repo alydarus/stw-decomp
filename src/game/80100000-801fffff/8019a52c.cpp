@@ -25,25 +25,25 @@ static const char *const pre_[] = {
 "GC_HW2_Release_Prefix.h"
 };
 extern "C" char D_8032e8f8[];
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void __destroy_new_array(void *, void *);
-extern "C" void fn_8019a8ac(void);
-extern "C" void fn_8019a8bc(void);
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+extern "C" void PageUse_ctor(void);
+extern "C" void PageUse_dtor(void);
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E { u32 key; int val; };
 struct AE {
     E *p;
     void set(u32 c) {
-        if (p) { __destroy_new_array(p, (void *)fn_8019a8bc); p = 0; }
-        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)fn_8019a8ac, (void *)fn_8019a8bc, 8, c);
+        if (p) { __destroy_new_array(p, (void *)PageUse_dtor); p = 0; }
+        if (c) p = (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)PageUse_ctor, (void *)PageUse_dtor, 8, c);
     }
 };
 struct AB {
     char *p;
     void set(u32 c) {
-        if (p) { fn_80268d78(p); p = 0; }
+        if (p) { Memory_Free(p); p = 0; }
         if (c) p = (char *)Alloc(c);
     }
 };

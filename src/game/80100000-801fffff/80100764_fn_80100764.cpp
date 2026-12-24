@@ -10,10 +10,10 @@ extern short g1_80478c68;
 extern short g2_80478c6c;
 extern "C" void fn_8010056c(short *, int);
 extern "C" void __ct__3M44Fffffffffffffffff(void *, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float, float);
-extern "C" void *fn_80101270(void *, int, int, int);
-extern "C" void *fn_801011dc(void *, int, int, int);
-extern "C" void fn_801011ec(void *, void *);
-extern "C" void fn_80101158(void *, void *);
+extern "C" void *ColourBGRA_ctor(void *, int, int, int);
+extern "C" void *ColourBGR_ctor(void *, int, int, int);
+extern "C" void RGB5A1_FromBGRA(void *, void *);
+extern "C" void RGB5A1_FromBGR(void *, void *);
 extern "C" void SaveGame_InitDefaults(void *);
 extern "C" void SaveConfig_InitDefaults(void *);
 extern "C" void fn_80100764(void) {
@@ -21,11 +21,11 @@ extern "C" void fn_80100764(void) {
     fn_8010056c(&g1_80478c68, 0x7fff);
     fn_8010056c(&g2_80478c6c, 0x4000);
     __ct__3M44Fffffffffffffffff(&gm, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-    fn_801011ec(&gc[0], fn_80101270(c0, 0, 255, 0));
-    fn_801011ec(&gc[1], fn_80101270(c1, 255, 0, 0));
-    fn_801011ec(&gc[2], fn_80101270(c2, 0, 0, 255));
-    fn_801011ec(&gc[3], fn_80101270(c3, 255, 255, 0));
-    fn_80101158(&gc[4], fn_801011dc(c4, 255, 255, 255));
+    RGB5A1_FromBGRA(&gc[0], ColourBGRA_ctor(c0, 0, 255, 0));
+    RGB5A1_FromBGRA(&gc[1], ColourBGRA_ctor(c1, 255, 0, 0));
+    RGB5A1_FromBGRA(&gc[2], ColourBGRA_ctor(c2, 0, 0, 255));
+    RGB5A1_FromBGRA(&gc[3], ColourBGRA_ctor(c3, 255, 255, 0));
+    RGB5A1_FromBGR(&gc[4], ColourBGR_ctor(c4, 255, 255, 255));
     SaveGame_InitDefaults(go1);
     SaveConfig_InitDefaults(go2);
 }

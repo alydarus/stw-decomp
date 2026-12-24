@@ -17,11 +17,11 @@ struct FakeInt {
     int key;
     virtual void Set(u8 v);    /* 0x800f501c */
 };
-extern "C" void fn_80159668(int channel, f32 volume);
+extern "C" void SoundMixer_SetVolume(int channel, f32 volume);
 struct IntCutsceneVolume : FakeInt {
     virtual void Set(u8 v);
 };
 void IntCutsceneVolume::Set(u8 v) {
     FakeInt::Set(v);
-    fn_80159668(4, v / 255.0f);
+    SoundMixer_SetVolume(4, v / 255.0f);
 }

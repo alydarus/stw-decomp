@@ -3,7 +3,7 @@ typedef struct E22 { char p[4]; void *x4; void *x8; char q[4]; } E22;
 extern E22 D_80384bc8[];
 extern unsigned sda13_m73d0;
 extern int sda13_m6550;
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void fn_80269024(void);
 extern void fn_80269028(void);
 void TextureSets_FreeAll(void) {
@@ -13,9 +13,9 @@ void TextureSets_FreeAll(void) {
     int off = 0;
     for (i = 0; i < sda13_m73d0; i++) {
         pp = (void **)((char *)D_80384bc8 + i * 16);
-        fn_80268d78(pp[2]);
+        Memory_Free(pp[2]);
         fn_80269024();
-        fn_80268d78(*++pp);
+        Memory_Free(*++pp);
         *pp = (void *)z;
         fn_80269028();
     }

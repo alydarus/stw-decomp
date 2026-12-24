@@ -26,7 +26,7 @@ typedef struct {
 
 extern char D_8038b774[];
 extern "C" void __destroy_new_array(void *, void *(*)(void *, s16));
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void SpriteManager_Free(void *, int);
 extern "C" void *__dt__7EmitterFv(void *, s16);
 extern "C" void *__dt__10SpritePageFv(void *, s16);
@@ -46,7 +46,7 @@ extern "C" void LadonEffects_Free(S800e38f8 *o) {
         o->x8 = 0;
     }
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     x20_i1(o);
@@ -59,7 +59,7 @@ extern "C" void LadonEffects_Free(S800e38f8 *o) {
         o->x28 = 0;
     }
     if (o->x24) {
-        fn_80268d78(o->x24);
+        Memory_Free(o->x24);
         o->x24 = 0;
     }
 }

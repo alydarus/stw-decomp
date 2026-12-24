@@ -1,0 +1,7 @@
+/* Ent_RELAY_Stop @ 80174e80  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+M2C_UNK Entity_remove_from_update_list(void *);
+
+void Ent_RELAY_Stop(void *e) {
+    Entity_remove_from_update_list(e);
+}

@@ -30,12 +30,12 @@ struct C { char p0[0x54]; Bits8 b54; char p55[0x3d4 - 0x55]; void *x3d4; };
 struct D { char p0[0x254]; int x254; };
 struct G { char p0[0xcc]; V4 xcc[15]; V4 x1bc; float x1cc[8]; float x1ec[8]; char p20c[0x2ec - 0x20c]; D *x2ec[8]; C *x30c[8]; };
 struct O { ActivityData base; char p10[0x20 - 0x10]; Character *x20; u32 x24; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; };
-extern "C" G *fn_80155e18(void);
+extern "C" G *HydraHeads_Get(void);
 extern "C" void FxHandle_stop(H *);
 extern "C" void *ScaleDamageForDifficulty(Character *, Character *, int);
 extern "C" void Character_ApplyDamage(void *, void *, Character *, int);
 extern "C" void fn_80020e54(void *, Character *, V3 *, int);
-extern "C" void fn_8014abe8(G *);
+extern "C" void HydraHeads_RaiseAllHeads(G *);
 extern "C" void __dt__8ActivityFv(O *, int);
 extern "C" char D_80323a74[];
 extern "C" V4 D_803a8a1c;
@@ -57,7 +57,7 @@ extern "C" O *Act94_Hydra148_dtor(O *o) {
         if (o->x20 && o->x24 != o->x20->uid) o->x20 = 0;
         {
             s8 i = o->x38;
-            G *g = fn_80155e18();
+            G *g = HydraHeads_Get();
             C *c = (&g->x30c[0])[i];
             c->b54.b2 = 1;
             c->b54.b3 = 1;
@@ -66,7 +66,7 @@ extern "C" O *Act94_Hydra148_dtor(O *o) {
         }
         {
             s8 i = o->x38;
-            G *g = fn_80155e18();
+            G *g = HydraHeads_Get();
             if (i < 7) {
                 g->xcc[i].x = D_803a8a1c.x;
                 g->xcc[i].y = D_803a8a1c.y;
@@ -85,7 +85,7 @@ extern "C" O *Act94_Hydra148_dtor(O *o) {
         }
         {
             void *p = sda_m7708;
-            G *g = fn_80155e18();
+            G *g = HydraHeads_Get();
             s8 i;
             for (i = 0; i < 7; i++) {
                 G *h = (G *)((char *)g + i * 4);
@@ -115,7 +115,7 @@ extern "C" O *Act94_Hydra148_dtor(O *o) {
             fn_80020e54((char *)o->x20 + 0x24c, o->base.owner, &v, 0);
         }
         o->base.owner->health.attack_state = 0;
-        if (special(o->base.owner)) fn_8014abe8(fn_80155e18());
+        if (special(o->base.owner)) HydraHeads_RaiseAllHeads(HydraHeads_Get());
         __dt__8ActivityFv(o, 0);
     }
     return o;

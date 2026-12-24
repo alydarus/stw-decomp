@@ -18,7 +18,7 @@ extern void __ct__13CharacterMeshFv(SkinMesh *);
 extern void __ct__8FileNameFiPCc(void *, int, char *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void fn_8020c844(SkinMesh *, char *, int);
+extern void CharacterMesh_Load(SkinMesh *, char *, int);
 extern I2 *Table_get_word(char *, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -95,64 +95,64 @@ CrassusKind *CrassusKind_ctor(CrassusKind *p) {
     if (choice.standard) {
         strcpy(a, choice.path);
         strcat(a, "standard");
-        fn_8020c844(&p->shield.standard, a, 0);
+        CharacterMesh_Load(&p->shield.standard, a, 0);
         p->shield.on = 1;
     }
     if (choice.second) {
         strcpy(a, choice.path);
         strcat(a, "standard");
-        fn_8020c844(&p->shield.second, a, 0);
+        CharacterMesh_Load(&p->shield.second, a, 0);
         p->shield.on = 1;
     }
     if (choice.shiney) {
         p->shield.gloss = choice.shiney;
         strcpy(a, choice.path);
         strcat(a, "shiney");
-        fn_8020c844(&p->shield.shiney, a, 1);
+        CharacterMesh_Load(&p->shield.shiney, a, 1);
         p->shield.on = 1;
     }
     if (choice.metallic) {
         strcpy(a, choice.path);
         strcat(a, "metallic");
-        fn_8020c844(&p->shield.metallic, a, 0);
+        CharacterMesh_Load(&p->shield.metallic, a, 0);
         p->shield.on = 1;
     }
     if (choice.shadow && p->shield.on) {
         strcpy(a, choice.path);
         strcat(a, "shadow");
-        fn_8020c844(&p->shield.shadow, a, 0);
+        CharacterMesh_Load(&p->shield.shadow, a, 0);
     }
     strcpy(choice.path, D_80318280);
     strcat(choice.path, "sword\\variation_2\\");
     if (choice.standard) {
         strcpy(b, choice.path);
         strcat(b, "standard");
-        fn_8020c844(&p->sword.standard, b, 0);
+        CharacterMesh_Load(&p->sword.standard, b, 0);
         p->sword.on = 1;
     }
     if (choice.second) {
         strcpy(b, choice.path);
         strcat(b, "standard");
-        fn_8020c844(&p->sword.second, b, 0);
+        CharacterMesh_Load(&p->sword.second, b, 0);
         p->sword.on = 1;
     }
     if (choice.shiney) {
         p->sword.gloss = choice.shiney;
         strcpy(b, choice.path);
         strcat(b, "shiney");
-        fn_8020c844(&p->sword.shiney, b, 1);
+        CharacterMesh_Load(&p->sword.shiney, b, 1);
         p->sword.on = 1;
     }
     if (choice.metallic) {
         strcpy(b, choice.path);
         strcat(b, "metallic");
-        fn_8020c844(&p->sword.metallic, b, 0);
+        CharacterMesh_Load(&p->sword.metallic, b, 0);
         p->sword.on = 1;
     }
     if (choice.shadow && p->sword.on) {
         strcpy(b, choice.path);
         strcat(b, "shadow");
-        fn_8020c844(&p->sword.shadow, b, 0);
+        CharacterMesh_Load(&p->sword.shadow, b, 0);
     }
     sda_m730c = &p->sword.on;
     sda_m7308 = &p->shield.on;

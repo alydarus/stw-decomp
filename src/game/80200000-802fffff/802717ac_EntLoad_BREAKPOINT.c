@@ -4,17 +4,17 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *__ct__14Ent_BREAKPOINTFv(void *);
-void fn_80177918(void *, M2C_UNK *);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+void Ent_BREAKPOINT_init(void *, M2C_UNK *);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_802717ac(void *loader, void *context) {
     M2C_UNK sp8;
     void *var_r31;
 
-    var_r31 = fn_80268b30(0x18, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x18, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
         var_r31 = __ct__14Ent_BREAKPOINTFv(var_r31);
     }
-    fn_80177918(var_r31, &sp8);
+    Ent_BREAKPOINT_init(var_r31, &sp8);
     return var_r31;
 }

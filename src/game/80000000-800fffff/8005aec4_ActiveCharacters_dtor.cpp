@@ -2,8 +2,8 @@
 //CPP
 /* Destructor of the object at 80358f58 (registered by the static initialiser 8005dee0): 8005b090 clears it, then the
    three owned buffers at +0x14, +8 and +0 are released (8005dd68, 8005de24, 80049c74); the deleting form frees it. */
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct ActiveCharacters;
 struct Buf_80049c74;
 struct Buf_8005de24;

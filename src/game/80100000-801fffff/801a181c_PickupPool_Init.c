@@ -15,20 +15,20 @@ typedef struct { char p0[4]; int x4; int x8; int xc; int x10; char *x14; char *x
 extern const K sda2_m51b8;
 extern char D_8032e9c0[];
 extern char D_80300b98[];
-extern void fn_801a3010(void);
+extern void PickupGlow_ctor(void);
 extern void PickupGlow_dtor(void);
 extern void PickupTrail_ctor(void);
 extern void PickupTrail_dtor(void);
 extern int stricmp(void *, char *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void PickupTrail_Init(void *, int, void *, u8 *);
 extern void PickupGlow_Init(void *, int, void *, u8 *);
-static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
     u32 cnt;
     Rec *recs;
@@ -80,15 +80,15 @@ void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
         o->x14 = 0;
     }
     if (n) {
-        o->x14 = __construct_new_array(fn_80268b30(n * 0x5c + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), fn_801a3010, PickupGlow_dtor, 0x5c, n);
+        o->x14 = __construct_new_array(Memory_Alloc(n * 0x5c + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupGlow_ctor, PickupGlow_dtor, 0x5c, n);
     }
     n2 = o->x4;
     if (o->x1c) {
-        fn_80268d78(o->x1c);
+        Memory_Free(o->x1c);
         o->x1c = 0;
     }
     if (n2) {
-        o->x1c = fn_80268b30(n2 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
+        o->x1c = Memory_Alloc(n2 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
     }
     n3 = o->x8;
     if (o->x18) {
@@ -96,15 +96,15 @@ void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
         o->x18 = 0;
     }
     if (n3) {
-        o->x18 = __construct_new_array(fn_80268b30(n3 * 0x1e0 + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupTrail_ctor, PickupTrail_dtor, 0x1e0, n3);
+        o->x18 = __construct_new_array(Memory_Alloc(n3 * 0x1e0 + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupTrail_ctor, PickupTrail_dtor, 0x1e0, n3);
     }
     n4 = o->x8;
     if (o->x20) {
-        fn_80268d78(o->x20);
+        Memory_Free(o->x20);
         o->x20 = 0;
     }
     if (n4) {
-        o->x20 = fn_80268b30(n4 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
+        o->x20 = Memory_Alloc(n4 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
     }
     for (j = 0; j < o->x8; j++) {
         PickupTrail_Init(o->x18 + j * 0x1e0, j, o->x24, &o->rec.a0);

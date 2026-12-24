@@ -1,0 +1,68 @@
+/* 80124b18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Level_DrawObjects */
+#include "match/ctx.h"
+typedef unsigned char u8;
+extern char sda2_m62ac;
+extern char sda2_m62b0;
+extern void *sda_m7504;
+extern void *sda_m7500;
+extern void *sda_m69c0;
+extern void *sda_m6a54;
+extern char D_803c76ec[], D_8038d280[], D_8035b330[], D_8038d9e0[], D_80455eec[], D_80455130[];
+/* three 0x750-byte objects in a row, each set up by 80200268 */
+typedef struct { char b[0x750]; } Obj750;
+extern Obj750 D_803d6c24[3];
+extern char D_8038d6b8[], D_8038b774[], D_80361bf8[], D_80359ce0[];
+typedef struct { char p[0xc]; char xc[0x4c]; u8 x58; } G1;
+typedef struct { char p[0x8b]; u8 x8b; } G2;
+extern G1 D_804550c8;
+extern G2 D_803a64dc;
+extern void Profiler_Mark(void *, int);
+extern void Projectiles_Draw(void *);
+extern void RigidBodies_Draw(void *);
+extern void EntityManager_Draw(void *);
+extern void Display_DrawModels(void *);
+extern void SceneLighting_DrawLights(void *);
+extern void Plasma_Draw(void *);
+extern void Particles_Draw(void *);
+extern void EffectsManager_Draw(void *);
+extern void DrawList_AddTransformed(void *, void *);
+extern void Fallers_Draw(void *);
+extern void Clouds_Draw(void *);
+extern void CharacterKinds_CallTable4(void);
+extern void AreaAttacks_Draw(void *);
+extern void Reset__8RendererFv(void *);
+extern void Begin__8RendererFv(void *);
+extern void SpriteEffectsManager_QueueSprites(void *);
+extern void DrawSprites__7DisplayFv(void *);
+extern void PauseMenus_DrawSprites(void *);
+extern void TextManager_Draw(void *);
+extern void End__8RendererFv(void *);
+extern void ModelDatabase_Draw(void *);
+void Level_DrawObjects(void *o) {
+    Profiler_Mark(&sda2_m62ac, 0);
+    Projectiles_Draw(D_803c76ec);
+    RigidBodies_Draw(D_8038d280);
+    EntityManager_Draw(D_8035b330);
+    Display_DrawModels(sda_m7504);
+    SceneLighting_DrawLights(D_8038d9e0);
+    Plasma_Draw(&D_803d6c24[0]);
+    Plasma_Draw(&D_803d6c24[1]);
+    Plasma_Draw(&D_803d6c24[2]);
+    Particles_Draw(D_80455eec);
+    EffectsManager_Draw(sda_m69c0);
+    if (D_804550c8.x58) DrawList_AddTransformed(&D_804550c8, D_804550c8.xc);
+    Fallers_Draw(D_80455130);
+    Clouds_Draw(o);
+    CharacterKinds_CallTable4();
+    AreaAttacks_Draw(D_8038d6b8);
+    Reset__8RendererFv(D_8038b774);
+    Begin__8RendererFv(D_8038b774);
+    SpriteEffectsManager_QueueSprites(sda_m6a54);
+    Reset__8RendererFv(D_8038b774);
+    DrawSprites__7DisplayFv(sda_m7504);
+    PauseMenus_DrawSprites(sda_m7500);
+    TextManager_Draw(D_80361bf8);
+    End__8RendererFv(D_8038b774);
+    if (!D_803a64dc.x8b) ModelDatabase_Draw(D_80359ce0);
+    Profiler_Mark(&sda2_m62b0, 0);
+}

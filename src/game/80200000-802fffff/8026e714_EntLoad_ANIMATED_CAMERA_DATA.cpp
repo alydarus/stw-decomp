@@ -51,8 +51,8 @@ struct Ent_ANIMATED_CAMERA_DATA : UpdateListEntity {
     char padz[12];
     virtual ~Ent_ANIMATED_CAMERA_DATA();
 };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void init__24Ent_ANIMATED_CAMERA_DATAFPii(void *, int, int);

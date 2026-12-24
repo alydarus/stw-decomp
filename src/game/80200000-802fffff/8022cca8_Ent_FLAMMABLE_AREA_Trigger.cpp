@@ -16,11 +16,11 @@ extern "C" u8 Entity_is_enabled(S *);
 extern "C" void fn_80066840(S *);
 extern "C" void *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" void fn_8015a14c(int, float *, int);
+extern "C" void SoundSystem_PlayAt(int, float *, int);
 extern "C" void FxHandle_attach_by_id(int *, int, int);
 extern "C" void FxHandle_play(int *, float *);
-extern "C" void fn_80213304(char *, int);
-extern "C" int fn_80213198(char *, float *, int, void *, float, float);
+extern "C" void WorldFires_Stop(char *, int);
+extern "C" int WorldFires_Start(char *, float *, int, void *, float, float);
 void Ent_FLAMMABLE_AREA_Trigger(S *s) {
     if (Entity_is_enabled(s)) {
         if (!s->b1c || s->b7c) {
@@ -31,14 +31,14 @@ void Ent_FLAMMABLE_AREA_Trigger(S *s) {
                 Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, s->m58), 1);
                 Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, s->m5c), 1);
                 Entity_set_enabled(EntityManager_get_entity_mapped(D_8035B330, s->m60), 1);
-                fn_8015a14c(0x3c, &s->pos44, 0);
+                SoundSystem_PlayAt(0x3c, &s->pos44, 0);
                 if (!s->cc) FxHandle_attach_by_id(&s->c8, 0x3d, 0);
                 if (s->cc) FxHandle_play(&s->c8, &s->pos44);
                 if (s->m78 != -1) {
-                    fn_80213304(g_69c0->sub, s->m78);
+                    WorldFires_Stop(g_69c0->sub, s->m78);
                     s->m78 = -1;
                 }
-                s->m74 = fn_80213198(g_69c0->sub, &s->pos44, 5, 0, -1.0f, 0.0f);
+                s->m74 = WorldFires_Start(g_69c0->sub, &s->pos44, 5, 0, -1.0f, 0.0f);
                 if (s->b84) {
                     Ent *e = &tbl.e[s->m80];
                     e->b54 = 0;

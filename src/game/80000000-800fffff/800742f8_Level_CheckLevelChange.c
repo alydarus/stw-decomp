@@ -9,33 +9,33 @@ typedef struct { char p[0x230]; u8 reloaded; } Level;
 extern G D_803a64dc;
 extern T D_80361984;
 extern H D_803a7b14;
-extern void fn_801f8c00(void);
+extern void Level_CountReload(void);
 extern void Sections_Queue(T *, void *);
 extern void *Sections_Get(T *, char *);
-extern void fn_8028ece4(void);
+extern void Checkpoint_ClearAll(void);
 int Level_CheckLevelChange(Level *o) {
     int i;
     if (D_803a64dc.a.x4b) {
         o->reloaded = 0;
-        fn_801f8c00();
+        Level_CountReload();
         Sections_Queue(&D_80361984, o);
         D_803a7b14.x1c = 999;
-        fn_8028ece4();
+        Checkpoint_ClearAll();
         return 1;
     }
     if (D_803a64dc.a.x4a) {
         o->reloaded = 1;
-        fn_801f8c00();
+        Level_CountReload();
         Sections_Queue(&D_80361984, o);
         return 1;
     }
     for (i = 0x145; i < 0x166; i++) {
         if (D_803a64dc.b.k[i]) {
             o->reloaded = 0;
-            fn_801f8c00();
+            Level_CountReload();
             Sections_Queue(&D_80361984, Sections_Get(&D_80361984, D_80361984.x50[(unsigned)(i - 0x145)] + 4));
             D_803a7b14.x1c = 999;
-            fn_8028ece4();
+            Checkpoint_ClearAll();
             return 1;
         }
     }

@@ -1,6 +1,6 @@
-/* 802dd920 EXACT GC/1.2.5n -O4,p -proc gekko - worker CH (g) func fn_802dd920 from t802dd920.c */
+/* 802dd920 EXACT GC/1.2.5n -O4,p -proc gekko - worker CH (g) func THPInit from t802dd920.c */
 extern void OSRegisterVersion(const char *);
-asm int fn_802dd920(void) {
+asm int THPInit(void) {
     nofralloc
     mflr r0
     lis r4, -0x7fb9

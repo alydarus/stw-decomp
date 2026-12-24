@@ -15,8 +15,8 @@ struct Projectile {
 struct Emitter { char p0[0x18]; Projectile *list; };
 struct EffectManager { char p0[0x188]; char blasts[4]; };
 extern "C" EffectManager *sda_m69c0;
-extern "C" void fn_8015a14c(int, Projectile *, int);
-extern "C" void fn_80222f54(void *, Projectile *, int, int, float);
+extern "C" void SoundSystem_PlayAt(int, Projectile *, int);
+extern "C" void WorldEffects_StartExplosion(void *, Projectile *, int, int, float);
 extern "C" void HomingFireballs_HitByLine(Emitter *o, V4 *a, V4 *b);
 void HomingFireballs_HitByLine(Emitter *o, V4 *a, V4 *b) {
     float ax, ay, az, dx, dy, dz, nx, ny, nz;
@@ -48,13 +48,13 @@ void HomingFireballs_HitByLine(Emitter *o, V4 *a, V4 *b) {
         py = ey - qy;
         px = ex - qx;
         if (px * px + py * py + pz * pz < s) {
-            fn_8015a14c(0x13, e, 0);
+            SoundSystem_PlayAt(0x13, e, 0);
             e->state = 7;
             b->x = e->x;
             b->y = e->y;
             b->z = e->z;
             b->w = e->w;
-            fn_80222f54(sda_m69c0->blasts, e, 2, 2, 1.0f);
+            WorldEffects_StartExplosion(sda_m69c0->blasts, e, 2, 2, 1.0f);
         }
     }
 }

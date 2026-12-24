@@ -18,7 +18,7 @@ extern u8 sda_m7f97;
 extern char D_80314788[];
 extern u8 PoseCache_IsSecondRowType(O *, u32);
 extern void fn_8003c820(u8 **, u32, const char *);
-extern char *fn_80268b30(u32, void *, const char *, int, int);
+extern char *Memory_Alloc(u32, void *, const char *, int, int);
 extern void ZeroBytes(char *, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802dfea0
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -52,12 +52,12 @@ void PoseCache_Alloc(O *o, u32 a) {
     k = o->firstCount * o->firstSize;
     n = k + o->restCount * o->restSize;
     sz = n << 6;
-    o->matrices = fn_80268b30(sz, D_80314788, "skeleton.cpp", 0x3a0, 0x40);
+    o->matrices = Memory_Alloc(sz, D_80314788, "skeleton.cpp", 0x3a0, 0x40);
     ZeroBytes(o->matrices, sz);
     o->firstMatrices = o->matrices;
     o->restMatrices = o->matrices + (k << 6);
     sz2 = n << 4;
-    o->vectors = fn_80268b30(sz2, D_80314788, "skeleton.cpp", 0x3a9, 0x40);
+    o->vectors = Memory_Alloc(sz2, D_80314788, "skeleton.cpp", 0x3a9, 0x40);
     ZeroBytes(o->vectors, sz2);
     o->firstVectors = o->vectors;
     o->restVectors = o->vectors + (k << 4);

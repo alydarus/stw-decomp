@@ -1,8 +1,8 @@
 /* MeleeModule_state_wait @ 80142c18  EXACT GC/2.7 -O4,s (passthru [(1, 0), (0, 0), (0, 0), (0, 0)]) - worker B */
 #include "match/ctx.h"
 #include "match/melee_module.h"
-void fn_80142738(MeleeModule *, int);
-void fn_80143e74(MeleeModule *, void *);
+void MeleeModule_set_state(MeleeModule *, int);
+void MeleeModule_roll_attack(MeleeModule *, void *);
 
 s32 fn_80142c18(MeleeModule *m) {
     u8 go;
@@ -11,9 +11,9 @@ s32 fn_80142c18(MeleeModule *m) {
     t = m->base.target;
     if (t->flags234.b1) {
         if (m->replan_timer <= 0.0f) {
-            fn_80143e74(m, NULL);
+            MeleeModule_roll_attack(m, NULL);
         }
-        fn_80142738(m, 0xB);
+        MeleeModule_set_state(m, 0xB);
         goto done;
     }
     if (m->attack_timer <= m->x48) {
@@ -26,11 +26,11 @@ s32 fn_80142c18(MeleeModule *m) {
         go = 0;
     }
     if (go != 0) {
-        fn_80142738(m, 7);
+        MeleeModule_set_state(m, 7);
         return 1;
     }
     if (m->replan_timer <= 0.0f) {
-        fn_80143e74(m, 0);
+        MeleeModule_roll_attack(m, 0);
     }
 done:
     return 0;

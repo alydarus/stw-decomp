@@ -75,14 +75,14 @@ struct CameraState {
     }
     void Take(ModeRequest *request);
 };
-extern "C" void fn_80146e44(CameraState *, int mode);
-extern "C" const Vec4 *fn_80163bd8(FocusControl *);
+extern "C" void CameraState_SetControllers(CameraState *, int mode);
+extern "C" const Vec4 *CameraFocus_GetPosition(FocusControl *);
 void CameraState::Take(ModeRequest *request) {
     if (request->wanted && request->mode != mode) {
         Ask(&current, request->mode);
-        fn_80146e44(this, request->mode);
+        CameraState_SetControllers(this, request->mode);
         focus->Start();
-        target = *fn_80163bd8(focus);
+        target = *CameraFocus_GetPosition(focus);
         eye = eyeControl->eye;
         eyeControl->SetEye(&eye);
     }

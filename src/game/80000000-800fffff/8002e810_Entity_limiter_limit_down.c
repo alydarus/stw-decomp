@@ -51,7 +51,7 @@ static const char *const pre_802df928[] = {
 ".limiter_limit_down"
 };
 
-void fn_80066a28(void *, const char *, int);
+void Entity_LogEvent(void *, const char *, int);
 void Entity_limiter_limit_down(void *entity, int arg) {
-    fn_80066a28(entity, ".limiter_limit_down", arg);
+    Entity_LogEvent(entity, ".limiter_limit_down", arg);
 }

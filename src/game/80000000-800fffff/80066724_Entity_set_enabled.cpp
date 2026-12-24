@@ -14,7 +14,7 @@ extern "C" {
 extern EntityManager D_8035b330;
 bool fn_80066434(Entity *);    /* enabled, and all its parents too */
 void *EntityManager_get_entity_mapped(EntityManager *, int id);
-void fn_80176b80(void *set_control, Entity *, int enabled);
+void Ent_SET_CONTROL_OnMemberEnabled(void *set_control, Entity *, int enabled);
 void Entity_set_enabled(Entity *e, int enabled);
 }
 
@@ -23,7 +23,7 @@ void Entity_set_enabled(Entity *e, int enabled) {
     e->ent_flags.b0 = enabled;
     u16 id = e->set_control_id;
     if (id != 0) {
-        fn_80176b80(EntityManager_get_entity_mapped(&D_8035b330, id), e, enabled);
+        Ent_SET_CONTROL_OnMemberEnabled(EntityManager_get_entity_mapped(&D_8035b330, id), e, enabled);
     }
     bool now = fn_80066434(e);
     if (was != now) {

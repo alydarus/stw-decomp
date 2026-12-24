@@ -57,58 +57,58 @@ extern "C" char D_80359ce0[];
 extern Ent_VOICEOVER D_8035b330;
 extern G2 D_80358f58;
 extern int sda13_m6ac8;
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" Ent *EntityManager_get_entity_mapped(Ent_VOICEOVER *, u32);
-extern "C" void fn_8017a878(void *, int, Ent *);
+extern "C" void PickupManager_set_placed(void *, int, Ent *);
 extern "C" void Ent_ACT_CIVILIAN_PANIC_ResolveEntity(void *);
-extern "C" void fn_80176854(Ent *);
+extern "C" void Ent_MASTER_resolve(Ent *);
 extern "C" int Parser_FindEffect(Sub *, void *);
-extern "C" void fn_80234ac0(Ent *, u16);
-extern "C" void fn_8022e830(Ent *);
-extern "C" void fn_80233e38(Ent *, u32);
+extern "C" void Ent_SAMPLED_EFFECT_Prepare(Ent *, u16);
+extern "C" void Ent_INANIMATE_OBJECT_ResolveLinks(Ent *);
+extern "C" void SquadManager_AttachSquad(Ent *, u32);
 extern "C" void Ent_BALLISTA3_CreateRigidBody(Ent *);
 extern "C" void BallistaArray_Set(int *, int, Ent *);
-extern "C" void fn_8017d360(Ent *, Ent *);
-extern "C" void fn_80234abc(Ent *);
+extern "C" void Ent_AUTO_PICKUP_GENERATOR_add_marker(Ent *, Ent *);
+extern "C" void Ent_GENERIC_CHAT_MANAGER_ResolveLinks(Ent *);
 extern "C" void ModelDatabase_ResolveMasters(void *);
 extern "C" void Ent_USE_PACKAGE_InitCameraRequest(void);
 extern "C" void EntityTypes_free(u32 **);
 extern "C" void Ent_ACT_USE_ResolveEntity(Ent *);
 extern "C" void Register__11SquadEntityFv(Ent *);
 extern "C" void Init__12CameraEntityFv(Ent *);
-extern "C" void fn_80174dc4(Ent *);
-extern "C" void fn_8017791c(Ent *);
-extern "C" void fn_8017b2a0(Ent *);
+extern "C" void Ent_RELAY_resolve_targets(Ent *);
+extern "C" void Ent_BREAKPOINT_resolve(Ent *);
+extern "C" void Ent_DROP_PICKUP_resolve(Ent *);
 extern "C" void Ent_SET_USE_TARGET_ResolveMarker(Ent *);
 extern "C" void Ent_USE_PACKAGE_ResolveLinks(Ent *);
 extern "C" void Ent_FORMATION_AREA_resolve(Ent *);
 extern "C" void Ent_TARGET_ACQUIRE_AREA_resolve(Ent *);
 extern "C" void Ent_PURSUE_AREA_resolve(Ent *);
 extern "C" void resolve__13Ent_VOICEOVERFv(Ent *);
-extern "C" void fn_801d2910(Ent *);
+extern "C" void Ent_GENERIC_CHAT_MANAGER_resolve(Ent *);
 extern "C" void Ent_LADDER_POSITION_MARKER_resolve(Ent *);
 extern "C" void Ent_ACT_GUARD_resolve(Ent *);
 extern "C" void Ent_ACT_FIRE_ONE_ARROW_resolve(Ent *);
-extern "C" void fn_801f5954(Ent *);
-extern "C" void fn_801f64ac(Ent *);
-extern "C" void fn_80227730(Ent *);
-extern "C" void fn_80227b1c(Ent *);
-extern "C" void fn_80228530(Ent *);
-extern "C" void fn_802289dc(Ent *);
+extern "C" void Ent_STOPWATCH_resolve(Ent *);
+extern "C" void Ent_RADAR_PULSE_resolve(Ent *);
+extern "C" void Ent_POSITION_MARKER_ApplyNodeId(Ent *);
+extern "C" void Ent_ANIMATION_CreateBody(Ent *);
+extern "C" void Ent_ARTILLERY_ResolveLinks(Ent *);
+extern "C" void Ent_ACT_CHANGE_ALLIANCE_ResolveLinks(Ent *);
 extern "C" void ResolveLinks__9Ent_CHESTFv(Ent *);
-extern "C" void fn_8022c88c(Ent *);
-extern "C" void fn_8022e1b4(Ent *);
-extern "C" void fn_8022fc78(Ent *);
-extern "C" void fn_80230a0c(Ent *);
-extern "C" void fn_80231760(Ent *);
-extern "C" void fn_80231b2c(Ent *);
-extern "C" void fn_80232c6c(Ent *);
-extern "C" void fn_80234710(Ent *);
-extern "C" void fn_802352b8(Ent *);
-extern "C" void fn_80235a34(Ent *);
-extern "C" void fn_80235da8(Ent *);
-extern "C" void fn_8023d010(Ent *);
+extern "C" void Ent_FLAMMABLE_AREA_CreateBody(Ent *);
+extern "C" void Ent_IGNITE_AREA_ResolveLinks(Ent *);
+extern "C" void Ent_KICKABLE_CreateBody(Ent *);
+extern "C" void Ent_LEVER_CreateBody(Ent *);
+extern "C" void Ent_LIGHTSOURCE_CreateLight(Ent *);
+extern "C" void Ent_ANIM_COMPOUND_ResolveLinks(Ent *);
+extern "C" void Ent_SHRINE_ResolveLinks(Ent *);
+extern "C" void Ent_WORLDSPAWN_ANIM_ResolveLinks(Ent *);
+extern "C" void Ent_TORCH_CreateLights(Ent *);
+extern "C" void Ent_ACT_TOGGLE_VIP_ResolveLinks(Ent *);
+extern "C" void Ent_ACT_TOGGLE_INVINCIBILITY_ResolveLinks(Ent *);
+extern "C" void Ent_DOOR_CreateBodies(Ent *);
 extern "C" void fn_802512b0(Ent *);
 inline void *operator new(unsigned long, void *p) { return p; }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802edc2c
@@ -154,11 +154,11 @@ static const char *earlierText[28] = {
     "ladder handles",
     "pf linkers",
 };
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Vec {
     Ent **data; u32 cap; u32 n;
     Vec() : cap(8), n(0) { data = (Ent **)Alloc((cap * 4 + 3) & ~3); }
-    ~Vec() { while (n != 0) n--; fn_80268d78(data); }
+    ~Vec() { while (n != 0) n--; Memory_Free(data); }
 };
 static inline void grow(Vec *v) {
     u32 w = (v->cap * 2 * sizeof(Ent *) + 3) >> 2;
@@ -169,7 +169,7 @@ static inline void grow(Vec *v) {
     v->n = 0;
     v->data = (Ent **)Alloc(w << 2);
     for (i = 0; i < n; i++) new (&v->data[v->n++]) Ent *(old[i]);
-    fn_80268d78(old);
+    Memory_Free(old);
 }
 static inline void push(Vec *v, Ent *const &x) {
     if (v->n == v->cap) grow(v);
@@ -193,11 +193,11 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             name = "ET_PICKUP";
             e = EntityManager_get_entity_mapped(o, i);
             e->x54 = D_80358f58.x8;
-            fn_8017a878(o->pickup_manager, npick++, e);
+            PickupManager_set_placed(o->pickup_manager, npick++, e);
             break;
         case 0x5:
             name = "ET_POSITION_MARKER";
-            fn_80227730(EntityManager_get_entity_mapped(o, i));
+            Ent_POSITION_MARKER_ApplyNodeId(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x4e:
             name = "ET_LADDER_POSITION_MARKER";
@@ -216,7 +216,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0xf:
             name = "ET_RELAY";
-            fn_80174dc4(EntityManager_get_entity_mapped(o, i));
+            Ent_RELAY_resolve_targets(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xb5:
             name = "ET_USE_PACKAGE";
@@ -233,7 +233,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
         case 0x23:
             name = "ET_MASTER";
             e = EntityManager_get_entity_mapped(o, i);
-            fn_80176854(e);
+            Ent_MASTER_resolve(e);
             if (e->x18) o->scripted_masters[nm1++] = e;
             o->masters[nm2++] = e;
             break;
@@ -247,7 +247,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0x2e:
             name = "ET_ACT_CHANGE_ALLIANCE";
-            fn_802289dc(EntityManager_get_entity_mapped(&D_8035b330, i));
+            Ent_ACT_CHANGE_ALLIANCE_ResolveLinks(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0x37:
             name = "ET_ACT_KILLZONE";
@@ -258,21 +258,21 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0x38:
             name = "ET_ANIMATION";
-            fn_80227b1c(EntityManager_get_entity_mapped(o, i));
+            Ent_ANIMATION_CreateBody(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x12:
             name = "ET_LEVER";
-            fn_80230a0c(EntityManager_get_entity_mapped(o, i));
+            Ent_LEVER_CreateBody(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x3c:
             name = "ET_SAMPLED_EFFECT";
             e = EntityManager_get_entity_mapped(o, i);
             push(&v, e);
-            fn_80234ac0(e, Parser_FindEffect(&o->particle_parser, e->x14));
+            Ent_SAMPLED_EFFECT_Prepare(e, Parser_FindEffect(&o->particle_parser, e->x14));
             break;
         case 0x3f:
             name = "ET_TORCH";
-            fn_802352b8(EntityManager_get_entity_mapped(o, i));
+            Ent_TORCH_CreateLights(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x47:
             name = "ET_ACT_GUARD";
@@ -292,37 +292,37 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0x4f:
             name = "ET_ACT_TOGGLE_INVINCIBILITY";
-            fn_80235da8(EntityManager_get_entity_mapped(&D_8035b330, i));
+            Ent_ACT_TOGGLE_INVINCIBILITY_ResolveLinks(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0xba:
             name = "ET_ACT_TOGGLE_VIP";
-            fn_80235a34(EntityManager_get_entity_mapped(&D_8035b330, i));
+            Ent_ACT_TOGGLE_VIP_ResolveLinks(EntityManager_get_entity_mapped(&D_8035b330, i));
             break;
         case 0x50:
             name = "ET_SNOW";
             break;
         case 0x51:
             name = "ET_ANIM_COMPOUND";
-            fn_80231b2c(EntityManager_get_entity_mapped(o, i));
+            Ent_ANIM_COMPOUND_ResolveLinks(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x68:
             name = "ET_HYDRA_TARGET";
             break;
         case 0x64:
             name = "ET_INANIMATE_OBJECT";
-            fn_8022e830(EntityManager_get_entity_mapped(o, i)->vb4()->v15c());
+            Ent_INANIMATE_OBJECT_ResolveLinks(EntityManager_get_entity_mapped(o, i)->vb4()->v15c());
             break;
         case 0x66:
             name = "ET_ARTILLERY";
-            fn_80228530(EntityManager_get_entity_mapped(o, i));
+            Ent_ARTILLERY_ResolveLinks(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x75:
             name = "ET_STOPWATCH";
-            fn_801f5954(EntityManager_get_entity_mapped(o, i));
+            Ent_STOPWATCH_resolve(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x77:
             name = "ET_RADAR_PULSE";
-            fn_801f64ac(EntityManager_get_entity_mapped(o, i));
+            Ent_RADAR_PULSE_resolve(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x80:
             name = "ET_ACT_FIRE_ONE_ARROW";
@@ -342,7 +342,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0x6f:
             name = "ET_SQUAD_MANAGER";
-            fn_80233e38(EntityManager_get_entity_mapped(o, i), i);
+            SquadManager_AttachSquad(EntityManager_get_entity_mapped(o, i), i);
             break;
         case 0x74:
             name = "ET_SQUAD_FORMATION";
@@ -402,7 +402,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0x86:
             name = "ET_DROP_PICKUP";
-            fn_8017b2a0(EntityManager_get_entity_mapped(o, i));
+            Ent_DROP_PICKUP_resolve(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x88:
             name = "ET_CHECKPOINT";
@@ -410,15 +410,15 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0x95:
             name = "ET_LIGHTSOURCE";
-            fn_80231760(EntityManager_get_entity_mapped(o, i));
+            Ent_LIGHTSOURCE_CreateLight(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x99:
             name = "ET_IGNITE_AREA";
-            fn_8022e1b4(EntityManager_get_entity_mapped(o, i));
+            Ent_IGNITE_AREA_ResolveLinks(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x9a:
             name = "ET_FLAMMABLE_AREA";
-            fn_8022c88c(EntityManager_get_entity_mapped(o, i));
+            Ent_FLAMMABLE_AREA_CreateBody(EntityManager_get_entity_mapped(o, i));
             break;
         case 0x98:
             name = "ET_CHEST";
@@ -434,7 +434,7 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             name = "ET_AUTO_PICKUP_DROP_MARKER";
             e = EntityManager_get_entity_mapped(o, i);
             f = EntityManager_get_entity_mapped(&D_8035b330, e->x28);
-            fn_8017d360(f, e);
+            Ent_AUTO_PICKUP_GENERATOR_add_marker(f, e);
             e->x14 = f->x2c;
             break;
         case 0xad:
@@ -443,23 +443,23 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0xbf:
             name = "ET_SHRINE";
-            fn_80232c6c(EntityManager_get_entity_mapped(o, i));
+            Ent_SHRINE_ResolveLinks(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc2:
             name = "ET_WORLDSPAWN_ANIM";
-            fn_80234710(EntityManager_get_entity_mapped(o, i));
+            Ent_WORLDSPAWN_ANIM_ResolveLinks(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc3:
             name = "ET_KICKABLE";
-            fn_8022fc78(EntityManager_get_entity_mapped(o, i));
+            Ent_KICKABLE_CreateBody(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc6:
             name = "ET_DOOR";
-            fn_8023d010(EntityManager_get_entity_mapped(o, i));
+            Ent_DOOR_CreateBodies(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xc9:
             name = "ET_BREAKPOINT";
-            fn_8017791c(EntityManager_get_entity_mapped(o, i));
+            Ent_BREAKPOINT_resolve(EntityManager_get_entity_mapped(o, i));
             break;
         case 0xca:
             name = "ET_ACT_HURT";
@@ -471,12 +471,12 @@ extern "C" void EntityManager_LoadPassTwo(Ent_VOICEOVER *o) {
             break;
         case 0xd0:
             name = "ET_GENERIC_CHAT_MANAGER";
-            fn_801d2910(EntityManager_get_entity_mapped(o, i));
+            Ent_GENERIC_CHAT_MANAGER_resolve(EntityManager_get_entity_mapped(o, i));
             break;
         }
         if (name) EntityManager_get_entity_mapped(o, i);
     }
-    for (i = 0; i < v.n; i++) fn_80234abc(v.data[i]);
+    for (i = 0; i < v.n; i++) Ent_GENERIC_CHAT_MANAGER_ResolveLinks(v.data[i]);
     ModelDatabase_ResolveMasters(D_80359ce0);
     Ent_USE_PACKAGE_InitCameraRequest();
     EntityTypes_free(&o->types);

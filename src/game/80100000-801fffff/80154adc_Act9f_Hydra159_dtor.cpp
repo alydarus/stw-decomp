@@ -19,10 +19,10 @@ extern "C" char D_803239c0[];
 extern "C" G D_80448bc0;
 extern "C" V4 D_803a8a1c;
 extern "C" float sda_m7e24, sda_m7e28;
-extern "C" void fn_802556a0(G *, int);
+extern "C" void Hints_SetBossSituation(G *, int);
 extern "C" void Character_ChangeType(Character *, int, int);
 extern "C" void Character_SetAllianceGroup(Character *, int);
-extern "C" T *fn_80155e18(void);
+extern "C" T *HydraHeads_Get(void);
 extern "C" void __dt__8ActivityFv(OwnActivity *, int);
 static inline u8 chk(int k) {
     return k == 0x44 || k == 0x27;
@@ -40,13 +40,13 @@ OwnActivity *Act9f_Hydra159_dtor(OwnActivity *o) {
         o->base.owner->health.mode = 0;
         e = o->base.owner;
         if (chk(e->char_type)) {
-            fn_802556a0(&D_80448bc0, 0);
+            Hints_SetBossSituation(&D_80448bc0, 0);
             if (e->char_type == 0x44) Character_ChangeType(e, 1, 0);
             else if (e->char_type == 0x27) Character_ChangeType(e, 0x43, 0);
         }
         Character_SetAllianceGroup(o->base.owner, 9);
         i = o->head;
-        t = fn_80155e18();
+        t = HydraHeads_Get();
         if (i < 7) {
             t->v[i].x = D_803a8a1c.x;
             t->v[i].y = D_803a8a1c.y;

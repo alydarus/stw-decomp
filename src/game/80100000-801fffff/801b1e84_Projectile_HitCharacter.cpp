@@ -35,12 +35,12 @@ extern P40 *sda_m7708;
 extern "C" {
 u8 fn_80264810(R *);
 void FxHandle_stop(H *);
-void fn_8015a14c(int, O *, int);
+void SoundSystem_PlayAt(int, O *, int);
 u8 Character_IsPointInSphere(P40 *, V4 *);
 u8 fn_801b24c0(O *, P40 *);
 u8 Character_IsPointNearRomanPriest(P40 *, Sg *, int, u8, int *);
 u8 Character_HitTestPoints(P40 *, Sg *, int, int *, u8, float);
-void fn_80159fc0(int, P40 *);
+void SoundSystem_PlayWeaponSound(int, P40 *);
 int Character_TakeMissileHitFrom(P40 *, Character *, int, u8, bool, float, Bits8 *);
 int Character_TakeMissileHitObject(P40 *, float, P40 *, int, u8, bool);
 void FxHandle_attach_by_id(H *, int, int);
@@ -92,10 +92,10 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
     if (first & Character_IsPointNearRomanPriest(e, s, 2, hit, &k)) okv = 1;
     else okv = Character_HitTestPoints(e, s, 2, &k, hit, 0.0f);
     if (okv) {
-    if (o->kind == 1 || (o->kind == 2 || o->kind == 3) || o->kind == 4) fn_80159fc0(0, e);
+    if (o->kind == 1 || (o->kind == 2 || o->kind == 3) || o->kind == 4) SoundSystem_PlayWeaponSound(0, e);
     if (c) {
         Character *g = o->owner->g();
-        if (e == sda_m7708 && o->kind == 1 && o->alt) fn_8015a14c(0x49, o, 0);
+        if (e == sda_m7708 && o->kind == 1 && o->alt) SoundSystem_PlayAt(0x49, o, 0);
         if (g) {
             Bits8 fl;
             /* the game clears the four bits twice: 0x801b1fb8..0x801b1ff0, then 0x801b1ff8..0x801b2020 */
@@ -144,7 +144,7 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
                 o->state = 2;
                 FxHandle_attach_by_id(&o->sound, 0x2a, 0);
                 if (o->sound.range) FxHandle_play(&o->sound, o);
-                fn_8015a14c(0x48, o, 0);
+                SoundSystem_PlayAt(0x48, o, 0);
             } else {
                 o->state = 1;
                 FxHandle_attach_by_id(&o->sound, 0x26, 0);

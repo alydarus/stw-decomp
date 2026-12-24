@@ -10,8 +10,8 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef unsigned long size_t;
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" char D_803115d0[];
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
    (a copy of the pointer table that survived: 0x80325728) */
@@ -29,7 +29,7 @@ static const char *earlierText[3] = {
     "GC_HW2_Release_Prefix.h",    /* 8000a760 allocates first */
 };
 
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 struct FR { char p0[0x34]; u32 length; char p38[4]; int position; char *buffer; u32 buffer_size; int buffered; struct PK *pack; int pack_start; int pack_end; };
 struct PackedFile {
@@ -107,7 +107,7 @@ static inline void push(PackedFile *o) {
         D_8034da9c.n = 0;
         D_8034da9c.data = (FR **)Alloc(w << 2);
         for (u32 i = 0; i < on; i++) D_8034da9c.data[D_8034da9c.n++] = old[i];
-        fn_80268d78(old);
+        Memory_Free(old);
     }
     D_8034da9c.data[D_8034da9c.n++] = o->x0;
     o->x0 = 0;
@@ -186,7 +186,7 @@ u8 PackedFile::Open(const u16 *wname) {
             x0->buffered = 0;
             if (x0->buffer == 0 || x0->buffer_size < 0x800) {
                 if (x0->buffer) {
-                    fn_80268d78(x0->buffer);
+                    Memory_Free(x0->buffer);
                 }
                 x0->buffer_size = 0x800;
                 x0->buffer = (char *)Alloc(x0->buffer_size);
@@ -245,7 +245,7 @@ u8 PackedFile::Open(const u16 *wname) {
     x0->buffered = 0;
     if (x0->buffer == 0 || x0->buffer_size < 0x800) {
         if (x0->buffer) {
-            fn_80268d78(x0->buffer);
+            Memory_Free(x0->buffer);
         }
         x0->buffer_size = 0x800;
         int sv = sda_m61a0;

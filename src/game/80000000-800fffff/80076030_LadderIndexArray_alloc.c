@@ -41,9 +41,9 @@ typedef struct Array8 {
 } Array8;
 
 extern char D_80317550[];
-void *fn_80268b30(u32, const char *, const char *, int, int);
+void *Memory_Alloc(u32, const char *, const char *, int, int);
 void LadderIndexArray_alloc(Array8 *a0, u32 a1, const char *name) {
-    void *c0 = fn_80268b30((a1 << 3), D_80317550, "GC_HW2_Release_Prefix.h", 56, 4);
+    void *c0 = Memory_Alloc((a1 << 3), D_80317550, "GC_HW2_Release_Prefix.h", 56, 4);
     a0->data = c0;
     a0->count = a1;
 }

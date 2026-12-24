@@ -30,7 +30,7 @@ extern "C" char *sda_m69c0;
 extern "C" void *sda_m6a54;
 extern "C" void FxHandle_update(char *, P *);
 extern "C" void ProjectileEmitter_UpdateCollisions(O *, int);
-extern "C" int fn_80214f50(char *, P *, int, float, float);
+extern "C" int MagicDusts_Start(char *, P *, int, float, float);
 extern "C" void ProjectileEmitter_AimAtPoint(O *, V4 *, P *, V4 *, float);
 extern "C" void Character_NotifyIncomingMissile(Ob *, int, float);
 extern "C" int SpriteEffectsManager_StartFireball(void *, P *, int);
@@ -76,7 +76,7 @@ extern "C" void Axes_Move(O *o) {
         } else if (p->x68 == 1 || p->x68 == 2) {
             V4 q;
             V4 r;
-            fn_80214f50(sda_m69c0 + 0x1c8, p, 0, 0.0f, 0.0f);
+            MagicDusts_Start(sda_m69c0 + 0x1c8, p, 0, 0.0f, 0.0f);
             {
                 V3 *ps = p->x44->pos();
                 float k = 0.0f;

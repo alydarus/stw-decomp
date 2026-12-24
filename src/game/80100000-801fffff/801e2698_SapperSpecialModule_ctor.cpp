@@ -5,10 +5,10 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 
-extern "C" void fn_801e2d04(), fn_801e2d24(), fn_801e2d44(), fn_801e2d64();    /* the four handlers stored below */
+extern "C" void SapperSpecialModule_reset_handler(), SapperSpecialModule_stop_handler(), SapperSpecialModule_act_handler(), SapperSpecialModule_update_handler();    /* the four handlers stored below */
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 typedef void (*Handler)();
-struct M { Handler update_cb; int late_update_cb; Handler run_cb, release_cb, reset_cb; int module_index; M() { update_cb = fn_801e2d64; late_update_cb = 0; run_cb = fn_801e2d44; release_cb = fn_801e2d24; reset_cb = fn_801e2d04; module_index = 0x18; } };
+struct M { Handler update_cb; int late_update_cb; Handler run_cb, release_cb, reset_cb; int module_index; M() { update_cb = SapperSpecialModule_update_handler; late_update_cb = 0; run_cb = SapperSpecialModule_act_handler; release_cb = SapperSpecialModule_stop_handler; reset_cb = SapperSpecialModule_reset_handler; module_index = 0x18; } };
 struct B_8031ccf0 : A_8031cd00, M {
     int alt_id; int x24; CombatManager *manager; Character *host; TargetModule *navigator; SteeringHelper *steering; short priority; u8 x3a; Character *target; int x40;
     B_8031ccf0(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) { x24 = 0; manager = a; host = b; navigator = c; steering = d; x3a = 1; target = 0; x40 = 0; priority = 0; }

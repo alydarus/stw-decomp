@@ -5,18 +5,18 @@ typedef struct E { char p0[0x14]; char x14[4]; } E;
 typedef struct G { int x; char p[0x40]; } G;
 extern E *sda_m7708;
 extern G D_803af484;
-extern int FUN_8015b070(const E *);
-extern int fn_8015b00c(const E *);
-extern void fn_8015a14c(u32, char *, u32);
-extern void fn_80204340(G *, int, E *);
+extern int Character_GetWeaponImpactColumn(const E *);
+extern int Character_GetWeaponSoundClass(const E *);
+extern void SoundSystem_PlayAt(u32, char *, u32);
+extern void SoundEvents_PlayOnCharacter(G *, int, E *);
 void Character_PlayWeaponClashSound(const E *a, E *b)
 {
     if (b) {
         u32 j = 0xffffffff;
         u32 k = 0xffffffff;
         if (a != sda_m7708 && b != sda_m7708) {
-            FUN_8015b070(a);
-            switch (fn_8015b00c(a)) {
+            Character_GetWeaponImpactColumn(a);
+            switch (Character_GetWeaponSoundClass(a)) {
             case 1:
             case 2: k = 6; break;
             case 5: k = 7; break;
@@ -25,10 +25,10 @@ void Character_PlayWeaponClashSound(const E *a, E *b)
             case 8: j = 7; break;
             case 9: j = 8; break;
             }
-            if (j != 0xffffffff && k != 0xffffffff) fn_8015a14c(j, b->x14, k);
+            if (j != 0xffffffff && k != 0xffffffff) SoundSystem_PlayAt(j, b->x14, k);
         } else {
-            int t = fn_8015b00c(sda_m7708);
-            int u = fn_8015b00c(a != sda_m7708 ? a : b);
+            int t = Character_GetWeaponSoundClass(sda_m7708);
+            int u = Character_GetWeaponSoundClass(a != sda_m7708 ? a : b);
             int s, r;
             switch (t) {
             case 2: s = 0x4b; break;
@@ -56,7 +56,7 @@ void Character_PlayWeaponClashSound(const E *a, E *b)
             case 2:
             default: r = s; break;
             }
-            fn_80204340(&D_803af484, r, sda_m7708);
+            SoundEvents_PlayOnCharacter(&D_803af484, r, sda_m7708);
         }
     }
 }

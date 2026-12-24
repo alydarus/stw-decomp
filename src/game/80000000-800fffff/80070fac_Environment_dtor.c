@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 extern char __dt__11GridElementFv[];
 M2C_UNK Environment_free_cells(void *);
-M2C_UNK fn_80268d78(void *);
+M2C_UNK Memory_Free(void *);
 M2C_UNK __destroy_arr(void *, void *, M2C_UNK, M2C_UNK);
 
 void *Environment_dtor(void *arg0, s16 arg1) {
@@ -11,7 +11,7 @@ void *Environment_dtor(void *arg0, s16 arg1) {
         Environment_free_cells(arg0);
         __destroy_arr(arg0, (__dt__11GridElementFv), 0x110, 0x640);
         if (arg1 > 0) {
-            fn_80268d78(arg0);
+            Memory_Free(arg0);
         }
     }
     return arg0;

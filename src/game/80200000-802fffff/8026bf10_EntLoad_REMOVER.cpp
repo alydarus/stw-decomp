@@ -50,11 +50,11 @@ struct Ent_REMOVER : UpdateListEntity {
     Ent_REMOVER() { m20 = 0; m24 = 0.0f; }
     virtual ~Ent_REMOVER();
 };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_80176c6c(void *, int);
+extern "C" void Ent_REMOVER_init(void *, int);
 struct Record {
     char p0[0x38];
     int x38;
@@ -64,6 +64,6 @@ extern "C" Ent_REMOVER *fn_8026bf10(char *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_REMOVER *o = new (p) Ent_REMOVER;
-    fn_80176c6c(o, s->x38);
+    Ent_REMOVER_init(o, s->x38);
     return o;
 }

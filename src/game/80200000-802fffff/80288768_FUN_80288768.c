@@ -6,7 +6,7 @@
 typedef struct Node { int x0, x4; void *vtbl; } Node;
 extern char D_80316CD0[];
 extern char D_80316CC4[];
-void fn_80268d78(void *);
+void Memory_Free(void *);
 
 Node *__dt__4GlowFv(Node *self, s16 dealloc) {
     if (self != NULL) {
@@ -17,7 +17,7 @@ Node *__dt__4GlowFv(Node *self, s16 dealloc) {
             }
         }
         if (dealloc > 0) {
-            fn_80268d78(self);
+            Memory_Free(self);
         }
     }
     return self;

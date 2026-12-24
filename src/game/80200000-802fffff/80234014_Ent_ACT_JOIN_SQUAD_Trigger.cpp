@@ -7,13 +7,13 @@ struct E { char pad0[0x28]; int v28; char pad2c[4]; void *v30; };
 struct T { char pad0[0x14]; int v14; int v18; };
 extern char D_8035b330[];
 extern "C" Vt *EntityManager_get_entity_mapped(char *, int);
-extern "C" void fn_80146550(void *, int, int);
+extern "C" void Squad_AddCharacter(void *, int, int);
 extern "C" void Entity_trigger_self(T *);
 void Ent_ACT_JOIN_SQUAD_Trigger(T *t) {
     int p = EntityManager_get_entity_mapped(D_8035b330, t->v14)->v42();
     if (p) {
         E *e = (E *)EntityManager_get_entity_mapped(D_8035b330, t->v18);
-        fn_80146550(e->v30, p, 0);
+        Squad_AddCharacter(e->v30, p, 0);
         e->v28 = 1;
     }
     Entity_trigger_self(t);

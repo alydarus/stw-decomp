@@ -20,8 +20,8 @@ static const char *earlierText[8] = {
 };
 /* array new of this file: memory name at r13 - 0x7e90, 4-byte alignment */
 extern "C" char sda_m7e90[8];
-extern "C" void *fn_80268b30(u32 size, void *name, const char *file, int line, int align);
-inline void *operator new[](unsigned long n) { return fn_80268b30(n, sda_m7e90, "GC_HW2_Release_Prefix.h", 56, 4); }
+extern "C" void *Memory_Alloc(u32 size, void *name, const char *file, int line, int align);
+inline void *operator new[](unsigned long n) { return Memory_Alloc(n, sda_m7e90, "GC_HW2_Release_Prefix.h", 56, 4); }
 struct Array { int *p; int n; };
 extern "C" void IntArray_Allocate(Array *a, int n, const char *name) {
     a->p = new int[n];

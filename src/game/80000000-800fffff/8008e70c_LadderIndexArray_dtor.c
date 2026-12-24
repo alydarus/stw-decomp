@@ -8,14 +8,14 @@ typedef struct {
 } LadderIndexArray;
 
 void LadderIndexArray_Free(LadderIndexArray *);    /* frees the data */
-void fn_80268d78(void *);    /* operator delete */
+void Memory_Free(void *);    /* operator delete */
 
 LadderIndexArray *LadderIndexArray_dtor(LadderIndexArray *array, s16 free_it)
 {
     if (array) {
         LadderIndexArray_Free(array);
         if (free_it > 0) {
-            fn_80268d78(array);
+            Memory_Free(array);
         }
     }
     return array;

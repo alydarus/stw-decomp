@@ -1,8 +1,8 @@
 /* 80156c34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__8EffectE6Fv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 /* Deleting destructor: releases the pooled handle at 0x8 if the pool still knows it, then the base class deletes the object at 0x4.
    Two vtable stores (0x80156c58, 0x80156ce0), the second null test of this (0x80156cd0) and the delete-flag test (0x80156d08) are the compiler's own destructor code. */

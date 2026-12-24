@@ -15,36 +15,36 @@ extern char D_8031c2f0[];    /* a volume */
 extern char D_8031c26c[];    /* Menu */
 extern char D_8031c258[];    /* the screen that moves the picture */
 extern char D_8038b774[];
-extern void fn_80268d78(void *);                      /* operator delete */
-extern void fn_800d8934(MenuLines *);
+extern void Memory_Free(void *);                      /* operator delete */
+extern void IntArray_Free(MenuLines *);
 extern void SpriteManager_Free(void *, unsigned short);      /* gives a sprite block back */
 extern void Free__9PageArrayFv(SpriteSlot **);
 static inline void DeleteItem(MenuItem *item, char *vtable) {
     if (item != 0) {
         item->vtable = vtable;
         if (item != 0) item->vtable = D_8031c3d0;
-        fn_80268d78(item);
+        Memory_Free(item);
     }
 }
 static inline void DeleteMenu(Menu *screen) {
     if (screen != 0) {
         screen->vtable = D_8031c26c;
-        fn_80268d78(screen);
+        Memory_Free(screen);
     }
 }
 static inline void DeletePositionMenu(Menu *screen) {
     if (screen != 0) {
         screen->vtable = D_8031c258;
         if (screen != 0) screen->vtable = D_8031c26c;
-        fn_80268d78(screen);
+        Memory_Free(screen);
     }
 }
 static inline void DeleteListBox(MenuListBox *box) {
     if (box != 0) {
         box->vtable = D_8031c280;
-        if (&box->lines != 0) fn_800d8934(&box->lines);
+        if (&box->lines != 0) IntArray_Free(&box->lines);
         if (box != 0) box->vtable = D_8031c3d0;
-        fn_80268d78(box);
+        Memory_Free(box);
     }
 }
 InGameMenu *PauseMenus_dtor(InGameMenu *menu, short free_it) {
@@ -99,12 +99,12 @@ InGameMenu *PauseMenus_dtor(InGameMenu *menu, short free_it) {
         for (i = 0; i < menu->sprite_count; i++) SpriteManager_Free(D_8038b774, menu->sprites[i].x4);
         Free__9PageArrayFv(&menu->sprites);
         if (&menu->sprites != 0) Free__9PageArrayFv(&menu->sprites);
-        if (&menu->options_lines != 0) fn_800d8934(&menu->options_lines);
-        if (&menu->exit_lines != 0) fn_800d8934(&menu->exit_lines);
-        if (&menu->restart_lines != 0) fn_800d8934(&menu->restart_lines);
-        if (&menu->commands_lines != 0) fn_800d8934(&menu->commands_lines);
-        if (&menu->pause_lines != 0) fn_800d8934(&menu->pause_lines);
-        if (free_it > 0) fn_80268d78(menu);
+        if (&menu->options_lines != 0) IntArray_Free(&menu->options_lines);
+        if (&menu->exit_lines != 0) IntArray_Free(&menu->exit_lines);
+        if (&menu->restart_lines != 0) IntArray_Free(&menu->restart_lines);
+        if (&menu->commands_lines != 0) IntArray_Free(&menu->commands_lines);
+        if (&menu->pause_lines != 0) IntArray_Free(&menu->pause_lines);
+        if (free_it > 0) Memory_Free(menu);
     }
     return menu;
 }

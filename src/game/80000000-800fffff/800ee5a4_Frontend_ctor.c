@@ -4,10 +4,10 @@
 
 typedef struct Level { char *vtable; char p4[0xa8 - 4]; int xa8; } Level;    /* 800de878 */
 extern char D_80323238[];
-void fn_800f43e4(Level *);
+void GamePart_ctor(Level *);
 
 Level *Frontend_ctor(Level *level) {
-    fn_800f43e4(level);
+    GamePart_ctor(level);
     level->vtable = D_80323238;
     level->xa8 = 0;
     return level;

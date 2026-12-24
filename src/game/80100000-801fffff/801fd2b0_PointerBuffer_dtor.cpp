@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 struct Buffer { void *data; };
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" Buffer *PointerBuffer_dtor(Buffer *b) {
-    if (b->data) fn_80268d78(b->data);
+    if (b->data) Memory_Free(b->data);
     b->data = 0;
     return b;
 }

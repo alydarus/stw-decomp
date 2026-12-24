@@ -14,7 +14,7 @@ struct Vec4Array {
     void Allocate(u32 n, int);
 };
 extern "C" char D_80337530[];    /* "fire_effects2.cpp" */
-extern "C" void *fn_80268b30(u32, const char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, const char *, const char *, int, int);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x803039a0 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -27,7 +27,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[3] = {
     "app_projectile", "app_torch", "app_smoke",
 };
-inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
+inline void *operator new[](unsigned long size) { return Memory_Alloc(size, D_80337530, "GC_HW2_Release_Prefix.h", 56, 4); }
 void Vec4Array::Allocate(u32 n, int) {
     data = new Vec4[n];
     size = n;

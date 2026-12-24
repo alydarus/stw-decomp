@@ -54,7 +54,7 @@ extern int Parser_LoadTextureList(void *, char *);
 extern void LoadEffectRequirements__6ParserFPvPCc(void *, u16 *, char *);
 extern void LoadEffectList__6ParserFPCc(void *, char *);
 extern u32 Parser_GetEffectCount(void *);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *Get__6ParserFi(void *, u32);
 extern void *Parser_LoadEffect(void *, void *, char *, int *);
 extern void EffectRequirements_ToPoolSizes(S18 *, SC *);
@@ -62,7 +62,7 @@ extern void *EffectsManager_ctor(void *);
 extern void EffectsManager_Init(void *, SC *);
 extern void *SpriteEffectsManager_ctor(void *);
 extern void SpriteEffectsManager_Init(void *, S18 *);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 static inline void scpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0) {
     }
@@ -94,7 +94,7 @@ void EntityManager_LoadEffects(T *t) {
     fill(arr);
     LoadEffectRequirements__6ParserFPvPCc(t->particle_parser, arr, buf);
     LoadEffectList__6ParserFPCc(t->particle_parser, buf);
-    list = fn_80268b30((Parser_GetEffectCount(t->particle_parser) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    list = Memory_Alloc((Parser_GetEffectCount(t->particle_parser) + 1) * 4, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4);
     cnt = 0;
     for (k = 0; k < Parser_GetEffectCount(t->particle_parser); k++) {
         void *id = Get__6ParserFi(t->particle_parser, k);
@@ -106,16 +106,16 @@ void EntityManager_LoadEffects(T *t) {
     sc.arr = arr;
     sc.x = t->particle_parser;
     EffectRequirements_ToPoolSizes(&s18, &sc);
-    p = fn_80268b30(0x228, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x228, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = EffectsManager_ctor(p);
     sda_m69c0 = p;
     EffectsManager_Init(p, &sc);
-    p = fn_80268b30(0x20c0, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x20c0, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = SpriteEffectsManager_ctor(p);
     sda_m6a54 = p;
     SpriteEffectsManager_Init(p, &s18);
     for (i = 0; i < cnt; i++) {
-        if (list[i]) fn_80268d78(list[i]);
+        if (list[i]) Memory_Free(list[i]);
     }
-    fn_80268d78(list);
+    Memory_Free(list);
 }

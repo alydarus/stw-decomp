@@ -2,8 +2,8 @@
 //CPP
 /* Destructor of the 24 settings records built by the static initialiser 800bc724 (it registers this address with each
    record). The destructor is empty; the deleting form frees the record (80268d78). */
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct EffectSettings {
     ~EffectSettings();
 };

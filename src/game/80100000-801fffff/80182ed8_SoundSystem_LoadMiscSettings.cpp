@@ -87,11 +87,11 @@ extern Grid D_803a92b8;
 int strcmp(const char *, const char *);
 int String_to_int(const char *);
 f32 String_to_float(const char *);
-void fn_80159668(int channel, float volume);
-f32 fn_80159650(int);
+void SoundMixer_SetVolume(int channel, float volume);
+f32 SoundMixer_GetVolume(int);
 void AXARTSet3DDopplerScale(f32);
 void AXARTSet3DDistanceScale(f32);
-void fn_80263f90(f32);
+void SoundVoice_SetPitchScale(f32);
 void SoundGrid_Init(Grid *, int, int);
 }
 static inline u8 islow(char c) {
@@ -138,23 +138,23 @@ extern "C" void SoundSystem_LoadMiscSettings(void) {
                     if (strcmp(r.GetKey(), "SET_GC_VOLUME_ROLLOFF") == 0) String_to_float(r.GetValue());
                     sda_m6cbe = 0;
                     if (strcmp(r.GetKey(), "GC_SFX_VOLUME") == 0) {
-                        fn_80159668(3, String_to_float(r.GetValue()));
-                        sda_m6ce8 = fn_80159650(3);
+                        SoundMixer_SetVolume(3, String_to_float(r.GetValue()));
+                        sda_m6ce8 = SoundMixer_GetVolume(3);
                     }
                     if (strcmp(r.GetKey(), "GC_CUTSCENE_VOLUME") == 0) {
-                        fn_80159668(4, String_to_float(r.GetValue()));
+                        SoundMixer_SetVolume(4, String_to_float(r.GetValue()));
                     }
                     if (strcmp(r.GetKey(), "GC_MUSIC_VOLUME") == 0) {
-                        fn_80159668(1, String_to_float(r.GetValue()));
-                        sda_m6cf0 = fn_80159650(1);
+                        SoundMixer_SetVolume(1, String_to_float(r.GetValue()));
+                        sda_m6cf0 = SoundMixer_GetVolume(1);
                     }
                     if (strcmp(r.GetKey(), "GC_SPEECH_VOLUME") == 0) {
-                        fn_80159668(2, String_to_float(r.GetValue()));
-                        sda_m6cec = fn_80159650(2);
+                        SoundMixer_SetVolume(2, String_to_float(r.GetValue()));
+                        sda_m6cec = SoundMixer_GetVolume(2);
                     }
                     if (strcmp(r.GetKey(), "GC_DOPPLER_SCALE") == 0) AXARTSet3DDopplerScale(String_to_float(r.GetValue()));
                     if (strcmp(r.GetKey(), "GC_DISTANCE_SCALE") == 0) AXARTSet3DDistanceScale(String_to_float(r.GetValue()));
-                    if (strcmp(r.GetKey(), "GC_PITCH_SCALE") == 0) fn_80263f90(String_to_float(r.GetValue()));
+                    if (strcmp(r.GetKey(), "GC_PITCH_SCALE") == 0) SoundVoice_SetPitchScale(String_to_float(r.GetValue()));
                 }
                 if (strcmp(buf, "SPEECH") == 0) {
                     if (strcmp(r.GetKey(), "DO_WE_FADE_STREAMS") == 0) sda_m6ce0 = String_to_int(r.GetValue());

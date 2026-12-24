@@ -15,7 +15,7 @@
    - Emitter starts with a sprite pool: the updates count at +8 and write sprites through +0xc, list at +0x18, gravity at +0x28.
    - The empty loop over the sprites is in the DOL after every pool (801bb3b4: mtctr, cmplwi, ble, bdnz on itself). */
 typedef unsigned char u8; typedef signed char s8; typedef short s16; typedef unsigned short u16; typedef unsigned int u32; typedef float f32;
-extern "C" void *fn_80268b30(u32, const char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, const char *, const char *, int, int);
 /* the same table of names stands at the start of many files of the game (see 8026f790) */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -25,8 +25,8 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static char fileName[] = "projectiles.cpp";
-inline void *operator new(unsigned long n) { return fn_80268b30(n, fileName, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-inline void *operator new[](unsigned long n) { return fn_80268b30(n, fileName, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new(unsigned long n) { return Memory_Alloc(n, fileName, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new[](unsigned long n) { return Memory_Alloc(n, fileName, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 
 struct V4 {
     f32 x, y, z, w;
@@ -223,8 +223,8 @@ void FxHandle_stop(Sound *);
 void FxHandle_attach_by_id(Sound *, int, int);
 void FxHandle_play(Sound *, const V4 *);
 void ProjectileEmitter_UpdateCollisions(Emitter *, int);
-void fn_8015a14c(int, Projectile *, int);
-void fn_80222f54(void *, Projectile *, int, int, f32);
+void SoundSystem_PlayAt(int, Projectile *, int);
+void WorldEffects_StartExplosion(void *, Projectile *, int, int, f32);
 double fn_802d1e80(double);
 double fn_802d17a8(double);
 double fn_802d1d10(double);
@@ -624,13 +624,13 @@ void Emitter_801b0f8c::Hit(V4 *a, V4 *b) {
         py = ey - qy;
         px = ex - qx;
         if (px * px + py * py + pz * pz < s) {
-            fn_8015a14c(0x13, e, 0);
+            SoundSystem_PlayAt(0x13, e, 0);
             e->state = 7;
             b->x = e->pos.x;
             b->y = e->pos.y;
             b->z = e->pos.z;
             b->w = e->pos.w;
-            fn_80222f54(sda13_m69c0->x188, e, 2, 2, 1.0f);
+            WorldEffects_StartExplosion(sda13_m69c0->x188, e, 2, 2, 1.0f);
         }
     }
 }
@@ -702,10 +702,10 @@ struct Target {
 };
 extern "C" {
 u8 HullSet_SweepSkip2000(void *, V4 *, V4 *, Out *, int, float);
-void fn_80221e24(World *, Projectile *);
-void fn_80221bcc(World *, Projectile *);
-void fn_80221b38(World *, Projectile *);
-void fn_80221cac(World *, Projectile *);
+void EffectsManager_StartFireMissileHitSparks(World *, Projectile *);
+void EffectsManager_StartArrowHitStone(World *, Projectile *);
+void EffectsManager_StartArrowHitWood(World *, Projectile *);
+void EffectsManager_StartArrowHitMetal(World *, Projectile *);
 int SpriteEffectsManager_StartFireball(void *, Projectile *, int);
 void Grid_GetHeight(void *, Projectile *, float *);
 Target *GridElement_find_thing_at(void *, Projectile *, int);
@@ -734,7 +734,7 @@ extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
         o->state = 4;
         if (o->alt) {
             if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &o->effect, 1);
-            fn_80221e24(sda13_m69c0, o);
+            EffectsManager_StartFireMissileHitSparks(sda13_m69c0, o);
         }
         o->pos.x = out.pos.x;
         o->pos.y = out.pos.y;
@@ -744,30 +744,30 @@ extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
             switch (out.x1c) {
             case 0:
             case 6:
-                fn_80221bcc(sda13_m69c0, o);
-                fn_8015a14c(0, o, 3);
+                EffectsManager_StartArrowHitStone(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 3);
                 o->state = 7;
                 break;
             case 1:
             case 7:
-                fn_80221b38(sda13_m69c0, o);
-                fn_8015a14c(0, o, 4);
+                EffectsManager_StartArrowHitWood(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 4);
                 break;
             case 2:
             case 8:
-                fn_80221cac(sda13_m69c0, o);
-                fn_8015a14c(0, o, 2);
+                EffectsManager_StartArrowHitMetal(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 2);
                 o->state = 7;
                 break;
             case 3:
             case 4:
             case 9:
-                fn_80221bcc(sda13_m69c0, o);
-                fn_8015a14c(0, o, 5);
+                EffectsManager_StartArrowHitStone(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 5);
                 break;
             case 10:
-                fn_80221bcc(sda13_m69c0, o);
-                fn_8015a14c(0, o, 5);
+                EffectsManager_StartArrowHitStone(sda13_m69c0, o);
+                SoundSystem_PlayAt(0, o, 5);
                 o->state = 7;
                 break;
             case 12:

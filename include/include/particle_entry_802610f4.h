@@ -1,4 +1,4 @@
-/* AI-generated. Shared particle entry used by fn_802610f4 and fn_8026125c.
+/* AI-generated. Shared particle entry used by AresFirePool_Stop and AresFireEffect_Start.
    Both read host+0xc and pass the handle to 8019a768. Its lookup at 8019a7c0
    reads the bank at +4/+0xc and the handle id at +4. The two release loops and
    the final clears match at 80261124..802611b8 and 8026128c..80261320. */

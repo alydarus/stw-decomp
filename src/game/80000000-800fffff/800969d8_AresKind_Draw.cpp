@@ -34,8 +34,8 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 extern "C" {
 void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
-void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
-void fn_8020b398(SkinnedMesh *, Matrix44 *bones, int, u8, u8);
+void CharacterMesh_Draw(SkinnedMesh *, Matrix44 *bones, u8, u8);
+void CharacterMesh_DrawEnvMap(SkinnedMesh *, Matrix44 *bones, int, u8, u8);
 }
 extern TextureFile *sda_m72d8;
 extern TextureRef *sda_m72d4;
@@ -62,19 +62,19 @@ void AresKind::Draw() {
                     Bind(textures.texture);
                 }
                 CharacterLighting_Apply(&(*(Fade *)&c->highlights), 0);
-                fn_8020a9b8(&bodyStandard, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
-                fn_8020a9b8(&bodyShiney, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                CharacterMesh_Draw(&bodyStandard, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                CharacterMesh_Draw(&bodyShiney, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
                 if (!drawAsStone) Bind(extraTextures.texture);
-                fn_8020a9b8(&extrasStandard, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
-                fn_8020a9b8(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                CharacterMesh_Draw(&extrasStandard, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
+                CharacterMesh_Draw(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), 1, 0);
                 if (!drawAsStone) {
                     u32 scaledValue = i == 0 ? 0xff : 0x80;
                     Bind(sda_m72d4);
                     Bind(textures.texture);
                     scaledValue = scaledValue * 0xff >> 7;
-                    fn_8020b398(&bodyShiney, ((Matrix44 *)c->anim.bone_matrices), scaledValue, 1, 0);
+                    CharacterMesh_DrawEnvMap(&bodyShiney, ((Matrix44 *)c->anim.bone_matrices), scaledValue, 1, 0);
                     Bind(extraTextures.texture);
-                    fn_8020b398(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), scaledValue, 1, 0);
+                    CharacterMesh_DrawEnvMap(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), scaledValue, 1, 0);
                     if (i == 0) {
                         /* 80096b84-80096b9c initializes this static once, with no later read here. */
                         static int s = 1000;
@@ -83,7 +83,7 @@ void AresKind::Draw() {
                         while (n > 0) {
                             u32 v = n;
                             if ((u32)n > 0xff) v = 0xff;
-                            fn_8020b398(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), v * 0xff >> 7, 1, 0);
+                            CharacterMesh_DrawEnvMap(&extrasShiney, ((Matrix44 *)c->anim.bone_matrices), v * 0xff >> 7, 1, 0);
                             n -= 0xff;
                         }
                     }

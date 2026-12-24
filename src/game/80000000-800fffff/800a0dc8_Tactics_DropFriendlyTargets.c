@@ -6,7 +6,7 @@
 
 typedef struct TargetModule { char p0[0x24]; struct Character *owner; char p28[4]; struct Character *target; } TargetModule;
 extern unsigned D_8038ca98[];
-void fn_8012aa80(TargetModule *, int, int, int);
+void TargetModule_request_target(TargetModule *, int, int, int);
 
 /* same helper as ally() in 8012bb0c: the group arrives as int and is used as a byte */
 static inline unsigned IsHostile(int group, int other) { return (1 << other) & D_8038ca98[(u8)group]; }
@@ -22,7 +22,7 @@ void Tactics_DropFriendlyTargets(Health *health) {
                 if (module->target) {
                     Character *owner = module->owner;
                     Character *target = module->target;
-                    if (!IsHostile(owner->alliance_group, target->alliance_group)) fn_8012aa80(module, 0, 1, 0);
+                    if (!IsHostile(owner->alliance_group, target->alliance_group)) TargetModule_request_target(module, 0, 1, 0);
                 }
             }
         }

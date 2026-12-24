@@ -17,7 +17,7 @@ struct Level {
 };
 extern Band *sda_m62a8;
 extern Level *sda_m69c0;
-extern "C" void fn_80263a28(void *effects, int id);
+extern "C" void AresFires_FadeOut(void *effects, int id);
 struct Actc6_SpawnClones : Activity {    /* vtable 0x8033DF90, constructor 0x8025a6e0 */
     int effect;    /* -1: none */
     virtual void Update();    /* 0x8025ab54 */
@@ -30,7 +30,7 @@ Actc6_SpawnClones::~Actc6_SpawnClones() {
     if (owner == sda_m62a8->leader) {
         sda_m62a8->effect1On = 0;
     } else if (effect != -1) {
-        fn_80263a28(sda_m69c0->effects, effect);
+        AresFires_FadeOut(sda_m69c0->effects, effect);
         effect = -1;
     }
 }

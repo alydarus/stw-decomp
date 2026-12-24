@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 struct S { void *vt; int a; int b; int c; };
 extern "C" char D_80312E64[], D_803145BC[], D_80311D24[], D_80316CF0[];
-extern "C" void fn_80268d78(S *);
+extern "C" void Memory_Free(S *);
 extern "C" S *fn_8003a6a4(S *t, short f) {
     if (t) {
         t->vt = D_80312E64;
@@ -17,7 +17,7 @@ extern "C" S *fn_8003a6a4(S *t, short f) {
                 }
             }
         }
-        if (f > 0) fn_80268d78(t);
+        if (f > 0) Memory_Free(t);
     }
     return t;
 }

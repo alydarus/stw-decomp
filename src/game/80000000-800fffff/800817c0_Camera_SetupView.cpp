@@ -51,7 +51,7 @@ extern "C" void GXSetFog(void *, f32, f32, f32, f32, C);
 extern "C" void Frustum_Set(void *, V3, V3, V3, f32, f32, f32, f32, V2 *, V2 *);
 extern "C" void Camera_SetClearColour(O *);
 extern "C" double atan2(double, double);
-extern "C" void fn_8020b89c(void);
+extern "C" void HwLights_UpdateViewSpace(void);
 static inline void draw(O *o) { C col; f32 f; f32 r; *(u32 *)&col = *(const u32 *)&sda2_m2144; col.r = o->c94; col.g = o->c95; col.b = o->c96; col.a = o->c97; f = 45.254833f + (f32)o->x40; r = min_float(&o->x8c, &f) - 45.254833f; GXSetFog(o->x98, 0.0f, r, o->x88, o->x8c, col); }
 static inline f32 sq(f32 x) { return x * x; }
 static inline f32 len3(V4 *v) { return My_sqrtf(sq(v->x) + sq(v->y) + sq(v->z)); }
@@ -97,5 +97,5 @@ extern "C" void Camera_SetupView(O *o) {
     draw(o);
     o->xa0 = 1;
     o->x0 = (f32)atan2(o->x2c - o->x1c, o->x34 - o->x24);
-    fn_8020b89c();
+    HwLights_UpdateViewSpace();
 }

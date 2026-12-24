@@ -29,13 +29,13 @@ struct Fallers {
     Faller item[10];
     u8 Update();
 };
-extern "C" void fn_80284d90(Faller *, Character *owner);
+extern "C" void Faller_Update(Faller *, Character *owner);
 u8 Fallers::Update() {
     active = 0;
     for (s8 i = 0; i < 10; i++) {
         if (item[i].active) {
             active = 1;
-            fn_80284d90(&item[i], owner);
+            Faller_Update(&item[i], owner);
         }
     }
     return active;

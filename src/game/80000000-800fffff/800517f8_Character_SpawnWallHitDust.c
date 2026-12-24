@@ -10,8 +10,8 @@ typedef struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[6];
 extern void *sda_m69c0;
 extern void *sda_m6a54;
 extern u8 Effects_IsNearCamera(void *, float *);
-extern void SpriteEffectsManager_StartBloodgush_801958f0(void *, Character *, int, V4 *, int, C3, int, int);
-extern void SpriteEffectsManager_StartDust_801974e8(void *, V4 *);
+extern void SpriteEffectsManager_StartBloodgushColliding(void *, Character *, int, V4 *, int, C3, int, int);
+extern void SpriteEffectsManager_StartDustThud(void *, V4 *);
 static inline u8 idx(Character *o) {
     u8 i;
     if (o->anim.skeleton == 0) return 0;
@@ -23,7 +23,7 @@ static inline C3 col(Character *o) { return (*(C3 *)&o->health.stats->gore_colou
 static inline void hit(Character *o, V4 *a) {
     C3 c = col(o);
     int i = (s8)idx(o);
-    if (Effects_IsNearCamera(sda_m69c0, &o->pos.x)) SpriteEffectsManager_StartBloodgush_801958f0(sda_m6a54, o, i, a, 4, c, 1, 0);
+    if (Effects_IsNearCamera(sda_m69c0, &o->pos.x)) SpriteEffectsManager_StartBloodgushColliding(sda_m6a54, o, i, a, 4, c, 1, 0);
 }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void off4(V4 *v, Character *o, float a, float b, float w) {
@@ -43,5 +43,5 @@ void Character_SpawnWallHitDust(Character *o, const V4 *p) {
     a.z = 0.0f;
     hit(o, &a);
     off4(&d, o, 0.0f, 1.0f, w);
-    SpriteEffectsManager_StartDust_801974e8(sda_m6a54, &d);
+    SpriteEffectsManager_StartDustThud(sda_m6a54, &d);
 }

@@ -4,7 +4,7 @@
 
 #include "match/FP/bitf1t/act1a.h"
 struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
-extern "C" void *fn_8015e8dc(Character *, int);
+extern "C" void *SoundTables_PickCharacterSound(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 extern "C" unsigned char Rage_is_active(void *);
@@ -28,7 +28,7 @@ Act47_FrazzledByPower::Act47_FrazzledByPower(Character *o, Character *b, float f
     x1c = f;
     ((HF *)this)->h6 = 0;
     {
-        void *r = fn_8015e8dc(o, 0x12);
+        void *r = SoundTables_PickCharacterSound(o, 0x12);
         if (r) {
             fn_801806ac(&l, r);
             if (l.b) FxHandle_play(&l, &o->pos);

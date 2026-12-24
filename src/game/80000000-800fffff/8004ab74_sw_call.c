@@ -4,15 +4,15 @@
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
 /* surface_type: 80042258 stores the surface of the ground hit there */
-void fn_8015e46c(Character *, int, int);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
 void fn_8004ab74(void *a, Character *c) { if (c) { switch (c->ground_surface) {
     case 0:
-    case 6: fn_8015e46c(c, 0x18, -1); break;
+    case 6: SoundSystem_PlayCharacterSound(c, 0x18, -1); break;
     case 1:
-    case 7: fn_8015e46c(c, 0x1a, -1); break;
+    case 7: SoundSystem_PlayCharacterSound(c, 0x1a, -1); break;
     case 2:
-    case 8: fn_8015e46c(c, 0x1b, -1); break;
+    case 8: SoundSystem_PlayCharacterSound(c, 0x1b, -1); break;
     case 3:
     case 4:
     case 9:
-    case 10: fn_8015e46c(c, 0x19, -1); break; } } }
+    case 10: SoundSystem_PlayCharacterSound(c, 0x19, -1); break; } } }

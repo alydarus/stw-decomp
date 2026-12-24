@@ -59,9 +59,9 @@ struct V4 { f32 x, y, z, w; };
 struct SkeletonBone { f32 x, y, z, w; int x10; u8 x14; SkeletonBone(); void SetPos(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } };
 struct Skeleton { SkeletonBone *bodies; int count; int refs; char pc[0x624 - 0xc]; u8 map[0x23]; };
 struct Rec { f32 x, y, z; u32 parent; };
-extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
-inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
-extern "C" void fn_8003c8bc(PackedFile *, Rec *);
+extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
+inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
+extern "C" void PackedFile_ReadBoneRecord(PackedFile *, Rec *);
 extern char D_80314788[];
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -122,7 +122,7 @@ extern "C" void Skeleton_LoadBns(Skeleton *o, char *name) {
     int j;
     for (j = 0; j < o->count; j++) {
         Rec r;
-        fn_8003c8bc(&file, &r);
+        PackedFile_ReadBoneRecord(&file, &r);
         SwapIn((u32 *)&r.x);
         SwapIn((u32 *)&r.y);
         SwapIn((u32 *)&r.z);

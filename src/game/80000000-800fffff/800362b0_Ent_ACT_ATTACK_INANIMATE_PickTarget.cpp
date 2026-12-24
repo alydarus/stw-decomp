@@ -68,7 +68,7 @@ struct Skeleton { char p0[0xd0]; D0 *attack1_anim; };
 struct O { char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
 
 extern E *sda13_m6450;
-extern "C" u8 fn_8022f000(E *, V4 *, float *, Character *);
+extern "C" u8 Ent_INANIMATE_OBJECT_ReserveAttackPoint(E *, V4 *, float *, Character *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 
@@ -109,7 +109,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
     if (best) {
         if (best != o->object) {
             o->object = best;
-            o->slot = fn_8022f000(o->object, &o->slot_pos, &o->slot_yaw, o->owner);
+            o->slot = Ent_INANIMATE_OBJECT_ReserveAttackPoint(o->object, &o->slot_pos, &o->slot_yaw, o->owner);
             float h = o->owner->anim.skeleton->attack1_anim->travel + o->owner->anim.skeleton->attack1_anim->offset_z;
             if (o->slot) {
                 float a = wrap(o->slot_yaw);
@@ -147,7 +147,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
         }
         if (best) {
         o->object = best;
-        o->slot = fn_8022f000(o->object, &o->slot_pos, &o->slot_yaw, o->owner);
+        o->slot = Ent_INANIMATE_OBJECT_ReserveAttackPoint(o->object, &o->slot_pos, &o->slot_yaw, o->owner);
         {
             float a = wrap(o->slot_yaw);
             V4 v(0.0f, 0.0f, 5.0f); V4 *pv = &v;

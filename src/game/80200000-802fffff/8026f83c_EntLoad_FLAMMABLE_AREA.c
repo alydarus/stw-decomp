@@ -1,0 +1,36 @@
+/* 8026f83c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_FLAMMABLE_AREA */
+#include "match/ctx.h"
+typedef struct { float x, y, z, w; } V4;
+typedef struct { V4 pos; int t; int a, b, c, d, e; } S;
+typedef struct { char p[0xc]; float px, py, pz; char p18[0x20]; void *x38; char p3c[4]; int x40; float f44; char p48[4]; int x4c; int x50; int x54; int x58; int x5c; } P;
+typedef struct { char p[0x38]; int x38; int x3c; } O;
+extern char D_8033e328[], D_8030daf8[];
+extern void *Memory_Alloc(int, char *, char *, int, int);
+extern void *__ct__18Ent_FLAMMABLE_AREAFv(void *);
+extern int __cvt_fp2unsigned(float);
+extern void Ent_FLAMMABLE_AREA_Setup(void *, S *);
+extern void TriggerArea_set_x3c_x40(void *, void *, int);
+void *EntLoad_FLAMMABLE_AREA(O *o, const P **pp) {
+    void *x;
+    const P *p = *pp;
+    float w;
+    S s;
+    x = Memory_Alloc(0xd8, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    if (x) x = __ct__18Ent_FLAMMABLE_AREAFv(x);
+    {
+        float y = p->py, z = p->pz, x0 = p->px;
+        s.pos.x = x0;
+        s.pos.y = y;
+        s.pos.z = z;
+    }
+    s.pos.w = w;
+    s.t = __cvt_fp2unsigned(p->f44);
+    s.a = p->x54;
+    s.b = p->x5c;
+    s.c = p->x58;
+    s.d = p->x50;
+    s.e = o->x3c + p->x4c;
+    Ent_FLAMMABLE_AREA_Setup(x, &s);
+    TriggerArea_set_x3c_x40(x, p->x38, o->x38 + p->x40);
+    return x;
+}

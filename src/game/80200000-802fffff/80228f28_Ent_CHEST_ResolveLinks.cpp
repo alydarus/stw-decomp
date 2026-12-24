@@ -70,11 +70,11 @@ struct Heap {
     int x[4];
 };
 
-extern "C" void *fn_80268b30(unsigned long, Heap *, const char *, int, int);
+extern "C" void *Memory_Alloc(unsigned long, Heap *, const char *, int, int);
 
 inline void *operator new(unsigned long size, Heap *heap, const char *file, int line, int align)
 {
-    return fn_80268b30(size, heap, file, line, align);
+    return Memory_Alloc(size, heap, file, line, align);
 }
 
 /* helper created on demand, 0x10 bytes */
@@ -136,14 +136,14 @@ struct Ent_CHEST : B0, B1 {
     void ResolveLinks();
 };
 
-extern "C" u8 fn_80229acc(Ent_CHEST *);
-extern "C" u8 fn_80229ae0(Ent_CHEST *);
+extern "C" u8 Ent_CHEST_IsTrapped(Ent_CHEST *);
+extern "C" u8 Ent_CHEST_CanCloseAgain(Ent_CHEST *);
 
 void Ent_CHEST::ResolveLinks()
 {
     xe0 = &D_80359ce0.slots[slot];
     xec = EntityManager_get_entity_mapped(D_8035b330, xcc);
-    if (fn_80229acc(this)) {
+    if (Ent_CHEST_IsTrapped(this)) {
         helper = new (&D_8033a788, D_80308b20 + 0x172, 0x33, 4) Helper;
         FxHandle_attach_by_id(helper, 0x3b, 0);
     }
@@ -151,7 +151,7 @@ void Ent_CHEST::ResolveLinks()
     m.SetRotY(rot_y);
     m.Translate(&pos);
     xe4 = RigidBodies_Create(D_8038d280, xc0, xbc, 4, this, xec, &m);
-    if (fn_80229ae0(this)) {
+    if (Ent_CHEST_CanCloseAgain(this)) {
         xf0 = EntityManager_get_entity_mapped(D_8035b330, xd0);
         xe8 = RigidBodies_Create(D_8038d280, xc8, xc4, 4, this, xf0, &m);
     }

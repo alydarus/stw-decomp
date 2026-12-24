@@ -7,7 +7,7 @@
 
 extern "C" {
 typedef void (*FP)();
-void fn_801e53d0(); void HeroBlockModule_act_handler(); void HeroBlockModule_update_handler(); void HeroBlockModule_stop_handler();
+void HeroBlockModule_reset_handler(); void HeroBlockModule_act_handler(); void HeroBlockModule_update_handler(); void HeroBlockModule_stop_handler();
 extern char D_803317AC[];
 void __ct__11BlockModuleFiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(PowerBlockModule *, CombatManager *, Character *, TargetModule *, SteeringHelper *, int, FP, FP, FP, FP, FP);
 float Rng_float(char *);
@@ -15,7 +15,7 @@ extern char sda13_m6630;
 extern PowerTask D_803CC540;
 extern PowerTask *sda13_m7078;
 PowerBlockModule *__ct__16PowerBlockModuleFP13CombatManagerP9CharacterP12TargetModuleP14SteeringHelper(PowerBlockModule *m, CombatManager *manager, Character *host, TargetModule *navigator, SteeringHelper *steering) {
-    __ct__11BlockModuleFiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(m, manager, host, navigator, steering, 17, fn_801e53d0, HeroBlockModule_act_handler, HeroBlockModule_update_handler, 0, HeroBlockModule_stop_handler);
+    __ct__11BlockModuleFiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(m, manager, host, navigator, steering, 17, HeroBlockModule_reset_handler, HeroBlockModule_act_handler, HeroBlockModule_update_handler, 0, HeroBlockModule_stop_handler);
     m->block.base.vtbl = D_803317AC;
     Character *o = m->block.base.host;
     D_803CC540.owner = o;

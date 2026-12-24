@@ -3,7 +3,7 @@
    with 80268d78 when it is set and zero the data and count words) and then frees and clears each of the five blocks at
    +0x0..+0x10. The destructor 8009a8e4 calls it, and so does 80069f20. The release helper is for readability only: five
    plain ifs give the same code. */
-extern "C" void fn_80268d78(void *p);
+extern "C" void Memory_Free(void *p);
 struct EntryArray {
     void *data;
     int count;
@@ -23,7 +23,7 @@ struct Parser {
 static inline void release(void *&p)
 {
     if (p) {
-        fn_80268d78(p);
+        Memory_Free(p);
         p = 0;
     }
 }

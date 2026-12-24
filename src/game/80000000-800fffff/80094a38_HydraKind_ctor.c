@@ -11,12 +11,12 @@ extern void SharedTextures_ctor(void *);
 extern void __ct__13CharacterMeshFv(SkinMesh *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
-extern void *fn_80268b30(int, char *, const char *, int, int);
+extern void *Memory_Alloc(int, char *, const char *, int, int);
 extern void *__ct__8SkeletonFiPc(void *, int, char *);
-extern void fn_8020c844(SkinMesh *, char *, int);
-extern void fn_8020e388(void *, char *);
+extern void CharacterMesh_Load(SkinMesh *, char *, int);
+extern void CharacterTexture_Load(void *, char *);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
-extern void fn_80098998(void);
+extern void CharacterTexture_ctor(void);
 extern void __dt__16CharacterTextureFv(void);
 extern int sprintf(char *, const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
@@ -70,21 +70,21 @@ HydraKind *HydraKind_ctor(HydraKind *o, int k) {
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
     strcat(buf, ".CAS");
-    p = fn_80268b30(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
-    fn_8020c844(&o->mesh, buf, 0);
+    CharacterMesh_Load(&o->mesh, buf, 0);
     if (sda_m72f0 == 0) {
-        sda_m72f0 = __construct_new_array(fn_80268b30(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)fn_80098998, __dt__16CharacterTextureFv, 0xc, 5);
+        sda_m72f0 = __construct_new_array(Memory_Alloc(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)CharacterTexture_ctor, __dt__16CharacterTextureFv, 0xc, 5);
         for (i = 0; i < 4; i++) {
             sprintf(buf, "%sTYPE%d", D_80318280[1], i + 1);
-            fn_8020e388(sda_m72f0 + i * 0xc, buf);
+            CharacterTexture_Load(sda_m72f0 + i * 0xc, buf);
         }
         strcpy(buf, D_80318280[0x43]);
         strcat(buf, D_803197c0[0x43]);
-        fn_8020e388(sda_m72f0 + 0x30, buf);
+        CharacterTexture_Load(sda_m72f0 + 0x30, buf);
     }
     return o;
 }

@@ -52,12 +52,12 @@ struct Ent_ANIM_COMPOUND {
     u8 state;
     u8 *Load(u8 *data);     /* +0x8c */
 };
-extern "C" void fn_80232044(Ent_ANIM_COMPOUND *);
-extern "C" void fn_80232220(Ent_ANIM_COMPOUND *);
+extern "C" void Ent_ANIM_COMPOUND_UpdateParts(Ent_ANIM_COMPOUND *);
+extern "C" void Ent_ANIM_COMPOUND_UpdateCollision(Ent_ANIM_COMPOUND *);
 u8 *Ent_ANIM_COMPOUND::Load(u8 *data) {
     state = data[0];
     if (state == 2 && hasBody) D_8038d280.body[body].Finish();
-    fn_80232044(this);
-    fn_80232220(this);
+    Ent_ANIM_COMPOUND_UpdateParts(this);
+    Ent_ANIM_COMPOUND_UpdateCollision(this);
     return data + 1;
 }

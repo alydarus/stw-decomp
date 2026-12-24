@@ -41,7 +41,7 @@ struct World { char p0[0xe4]; char effectsE4[0x10]; char effectsF4[4]; };    /* 
 extern World *sda_m69c0;
 extern "C" {
 Missile *ProjectileEmitter_LaunchWithVelocity(MissilePool *, const Vec4 *at, Entity *owner, const Vec4 *speed, u8, const u8 *flags);    /* flies straight on */
-int fn_8020f3f0(void *effects, const void *owner, Missile *);    /* the effect for this owner */
+int CharactersFireballing_Launch(void *effects, const void *owner, Missile *);    /* the effect for this owner */
 }
 extern "C" void Fireballs_LaunchStationary(MissileSystem *s, const Vec4 *at, Entity *owner) {
     Vec4 speed;
@@ -50,7 +50,7 @@ extern "C" void Fireballs_LaunchStationary(MissileSystem *s, const Vec4 *at, Ent
     speed.z = 0.0f;
     /* ORIGINAL READS UNSET VALUE: speed.w is never set, 0x801b7c90 copies it into the missile (fix for PC port) */
     Missile *m = ProjectileEmitter_LaunchWithVelocity(&s->pool, at, owner, &speed, 0, 0);
-    if (m) m->effect = fn_8020f3f0(sda_m69c0->effectsF4, owner->GetCharacter(), m);
+    if (m) m->effect = CharactersFireballing_Launch(sda_m69c0->effectsF4, owner->GetCharacter(), m);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

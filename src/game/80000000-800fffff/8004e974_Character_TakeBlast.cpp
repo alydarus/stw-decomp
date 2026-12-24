@@ -103,8 +103,8 @@ extern Character *sda_m7708;
 extern int sda_m6630;
 extern "C" {
 void Character_TakeSimpleDamage(Character *, int, Character *);
-void fn_80204340(void *, int, Character *);
-void fn_8015e46c(Character *, int, int);
+void SoundEvents_PlayOnCharacter(void *, int, Character *);
+void SoundSystem_PlayCharacterSound(Character *, int, int);
 void Speech_react_to_hit(Character *);
 void Speech_say_line5_if_near(Character *);
 void Speech_say_line6_if_near(Character *);
@@ -112,7 +112,7 @@ int Character_ApplyDamage(Character *, int, Character *, int);
 void Activities_StartExplosiveDeath(ActivityData *, Character *, int, u8);
 void Light__5BurnsFP9CharactersfPv(void *, Character *, int, float, Character *);
 float Rng_float(int *);
-int fn_802060e0(int *);
+int Rng_percent(int *);
 u16 Impact_ToDeathImpact(u16);
 void Character_StartImpactReactionFrom(Character *, u16, void *, V4 *, int);
 void Character_TakeBlast(float range, float distance, float damage, Character *c, void *from, const V4 *way, u8 loud, Character *by, u8 fades);
@@ -176,13 +176,13 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
     if (c->activity.data.id == 0x3f) return;
     if (TypeOf(c) == 0x39 || TypeOf(c) == 0x4c) return;
     if (c->char_type == 0x35) {
-        fn_80204340(D_803af484, 0x8f, c);
+        SoundEvents_PlayOnCharacter(D_803af484, 0x8f, c);
         static u32 blastDamage = 250;
         hurt = blastDamage;
     }
     if (c->char_type == 0x3f || c->char_type == 0x48) {
         if (!c->flags23a.b6) {
-            fn_8015e46c(c, 0xf, -1);
+            SoundSystem_PlayCharacterSound(c, 0xf, -1);
             ShowHit(c, by);
         }
         c->order_cur->TakeHit(by, (int)hurt, 0, 0);
@@ -199,16 +199,16 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
     }
     if (!c->flags23a.b6) {
         if (!killed) {
-            fn_8015e46c(c, 0xf, -1);
+            SoundSystem_PlayCharacterSound(c, 0xf, -1);
             ShowHit(c, by);
         } else {
-            fn_8015e46c(c, 0x2b, -1);
+            SoundSystem_PlayCharacterSound(c, 0x2b, -1);
             if (by) {
                 Speech_say_line6_if_near(by);
-                if (by->anim.clip_id == 0x66) fn_8015e46c(c, 0x2f, -1);
-                else fn_8015e46c(c, 0x11, -1);
+                if (by->anim.clip_id == 0x66) SoundSystem_PlayCharacterSound(c, 0x2f, -1);
+                else SoundSystem_PlayCharacterSound(c, 0x11, -1);
             } else {
-                fn_8015e46c(c, 0x11, -1);
+                SoundSystem_PlayCharacterSound(c, 0x11, -1);
             }
         }
     }
@@ -231,13 +231,13 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
                 push.y = 160.0f * (nearness * (16.0f * Rng_float(&sda_m6630))) * LiftOf(c) + push.y;
             }
             impact = 0x14;
-            if (loud && fn_802060e0(&sda_m6630) < 50) {
+            if (loud && Rng_percent(&sda_m6630) < 50) {
                 if (killed) Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 3.0f, by);
                 else Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, by);
             }
         } else if (force > 0.2f) {
             impact = 2;
-            if (loud && fn_802060e0(&sda_m6630) < 30) Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, by);
+            if (loud && Rng_percent(&sda_m6630) < 30) Light__5BurnsFP9CharactersfPv(D_803c8678, c, 0, 10.0f, by);
         } else {
             impact = 1;
         }

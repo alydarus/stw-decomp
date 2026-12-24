@@ -14,10 +14,10 @@ struct Highlight {
     ~Highlight();
 };
 extern int sda_m7e64;    /* light set, -1 = none */
-extern "C" int fn_8020c4a0();
-extern "C" void fn_8020c4e4(int);
+extern "C" int AmbientSlots_Alloc();
+extern "C" void AmbientSlots_Free(int);
 Highlight::Highlight() {
     flags.b0 = 0;
     kind = 6;
-    if (sda_m7e64 == -1) sda_m7e64 = fn_8020c4a0();
+    if (sda_m7e64 == -1) sda_m7e64 = AmbientSlots_Alloc();
 }

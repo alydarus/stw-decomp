@@ -17,8 +17,8 @@ extern void *sda_m6a54;
 extern const RGB sda2_m3c30;
 extern const RGBA sda2_m3c2c;
 extern u8 Effects_IsNearCamera(void *, void *);
-extern void SpriteEffectsManager_StartImpact_80197884(void *, const V3 *, RGB *);
-extern int fn_80224f5c(char *, Character *, RGBA *, f32);
+extern void SpriteEffectsManager_StartImpactSkeletal(void *, const V3 *, RGB *);
+extern int SkeletalGibs_Start(char *, Character *, RGBA *, f32);
 static inline Mtx *getm(Character *o, Skeleton *q, int j) {
     Mtx *m;
 
@@ -49,7 +49,7 @@ static inline void trig(const V3 *p, RGB *c) {
         set3(pd, p->x - k->x, p->y - k->y, p->z - k->z);
         if (!(mag2(pd) < 1600.0f)) return;
     }
-    SpriteEffectsManager_StartImpact_80197884(sda_m6a54, p, c);
+    SpriteEffectsManager_StartImpactSkeletal(sda_m6a54, p, c);
 }
 int fn_802229f4(char *o, Character *e) {
     if (Effects_IsNearCamera(o, &e->pos)) {
@@ -63,7 +63,7 @@ int fn_802229f4(char *o, Character *e) {
         setv(&pos, (*m)[0][3], (*m)[1][3], (*m)[2][3]);
         trig(&pos, &c);
         w = sda2_m3c2c;
-        return fn_80224f5c(o + 0x24, e, &w, 1.0f);
+        return SkeletalGibs_Start(o + 0x24, e, &w, 1.0f);
     }
     return -1;
 }

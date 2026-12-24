@@ -28,7 +28,7 @@ struct H {
         return false;
     }
 };
-extern "C" void *fn_8015e8dc(Character *, int);
+extern "C" void *SoundTables_PickCharacterSound(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 extern float sda2_m7c40;
@@ -76,7 +76,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Wander *o) {
         ch->walk_state = 0;
     }
     if (!o->marker.valid()) {
-        void *r = fn_8015e8dc(o->who, 0x34);
+        void *r = SoundTables_PickCharacterSound(o->who, 0x34);
         if (r) {
             fn_801806ac(&o->marker, r);
             FxHandle_play(&o->marker, &o->who->pos.x);

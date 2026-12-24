@@ -15,9 +15,9 @@ extern void FireballEffect_ctor(void);
 extern void FireballEffect_dtor(void);
 extern int stricmp(void *, char *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void FireballEffect_Init(void *, u8, void *, Rec *);
@@ -27,7 +27,7 @@ static const char *const pre_[] = {
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "app_fire", "app_smoke", "GC_HW2_Release_Prefix.h"
 };
-static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void FireballPool_Init(O *o, u32 key, const Cfg *cfg) {
     int off;
     u32 cnt;
@@ -77,15 +77,15 @@ void FireballPool_Init(O *o, u32 key, const Cfg *cfg) {
         o->xc = 0;
     }
     if (n) {
-        o->xc = __construct_new_array(fn_80268b30(n * 0x374 + 0x10, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4), FireballEffect_ctor, FireballEffect_dtor, 0x374, n);
+        o->xc = __construct_new_array(Memory_Alloc(n * 0x374 + 0x10, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4), FireballEffect_ctor, FireballEffect_dtor, 0x374, n);
     }
     n2 = o->x4;
     if (o->x10) {
-        fn_80268d78(o->x10);
+        Memory_Free(o->x10);
         o->x10 = 0;
     }
     if (n2) {
-        o->x10 = fn_80268b30(n2 * 4, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->x10 = Memory_Alloc(n2 * 4, D_8032e970, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (q = 0; (kk = q) < o->x4; q++) {
         int sz;

@@ -1,6 +1,6 @@
 /* LeashEye_place_on_ramp @ 801f26dc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
  * Places the object around its anchor: dist (+0x50) and height (+0x54) grow linearly with t from +0xbc/+0xc4 at
- * rates +0xd8/+0xd4; the anchor comes from fn_80163bd8 (returns its argument + 4) on the owner's +0x58; the
+ * rates +0xd8/+0xd4; the anchor comes from CameraFocus_GetPosition (returns its argument + 4) on the owner's +0x58; the
  * position (+0x10) is anchor + dir * dist across, anchor.y + height up.
  * Unset read the original made: f31 is saved in the prologue and never written, but stored into pos.w
  * (0x801f277c): `pos = V4(x, y, z)` copies the 3-argument temporary's unset w. The scaled direction is built in a
@@ -47,7 +47,7 @@ struct Obj_801f26dc {
     f32 dir_z;
     f32 dir_x;
 };
-extern "C" V3 *fn_80163bd8(void *);
+extern "C" V3 *CameraFocus_GetPosition(void *);
 
 extern "C" void LeashEye_place_on_ramp(Obj_801f26dc *o, f32 t)
 {
@@ -57,7 +57,7 @@ extern "C" void LeashEye_place_on_ramp(Obj_801f26dc *o, f32 t)
     h += o->pivot_z;
     o->dist = d;
     o->height = h;
-    V3 *base = fn_80163bd8(o->owner->x58);
+    V3 *base = CameraFocus_GetPosition(o->owner->x58);
     V3 off;
     V3 *op = &off;
     op->set(o->dir.x * o->dist, o->dir.y * o->dist, o->dir.z * o->dist);

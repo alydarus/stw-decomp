@@ -61,21 +61,21 @@ struct Chest : UpdateListEntity {
     int state;
     virtual void Trigger(Entity *by);
 };
-extern "C" u8 fn_80229ae0(Chest *);     /* xb0 == 8 */
-extern "C" void fn_802297c8(Chest *);
+extern "C" u8 Ent_CHEST_CanCloseAgain(Chest *);     /* xb0 == 8 */
+extern "C" void Ent_CHEST_StartClosing(Chest *);
 void Chest::Trigger(Entity *by) {
     if (!Entity_is_enabled(this)) return;
     if (state == 1) {
         Character *c;
         if (by && (c = by->AsCharacter()) != 0) {
-            if (!fn_80229ae0(this)) Character_ClearUseObject(c);
+            if (!Ent_CHEST_CanCloseAgain(this)) Character_ClearUseObject(c);
             order->Reset();
             order->owner = c;
             Character_SetOrder(c, order, 1);
         } else {
             v18c();
         }
-    } else if (fn_80229ae0(this) && state == 3) {
-        fn_802297c8(this);
+    } else if (Ent_CHEST_CanCloseAgain(this) && state == 3) {
+        Ent_CHEST_StartClosing(this);
     }
 }

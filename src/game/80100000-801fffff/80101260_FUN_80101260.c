@@ -1,6 +1,0 @@
-/* FUN_80101260 @ 80101260  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "match/color_bgra.h"
-u8 fn_80101260(ColorBGRA *c) {
-    return c->g;
-}

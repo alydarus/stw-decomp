@@ -14,10 +14,10 @@ struct Lighting {
 };
 extern "C" {
 void PointLights_free(Lists *);    /* empties the lists */
-void fn_8020c4e4(int id);
+void AmbientSlots_Free(int id);
 }
 extern "C" void Lighting_Clear(Lighting *l) {
     PointLights_free(&l->lists);
-    fn_8020c4e4(l->x28);
-    fn_8020c4e4(l->x40);
+    AmbientSlots_Free(l->x28);
+    AmbientSlots_Free(l->x40);
 }

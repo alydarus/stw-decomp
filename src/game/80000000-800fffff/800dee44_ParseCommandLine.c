@@ -13,11 +13,11 @@ extern int sda_m6ff8;
 extern void *Sections_Get(void *, char *);
 extern void Sections_Queue(void *, void *);
 extern int String_to_int(char *);
-extern void fn_800e8708(void *);
+extern void QaText_Enable(void *);
 extern void EntityManager_set_entity_log(void *, int);
-extern void fn_8023f298(void *, char *, int);
-extern void fn_8023f2c4(void *, char *);
-extern void fn_8023f32c(void *, char *);
+extern void ReplayController_RequestSave(void *, char *, int);
+extern void ReplayController_RequestReplayWithChecks(void *, char *);
+extern void ReplayController_RequestReplay_b(void *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9458
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -71,17 +71,17 @@ void ParseCommandLine(int argc, char **argv) {
             sda_m6ff8 = String_to_int(argv[i + 1]);
             i++;
         } else if (strcmp(s, "-qa") == 0) {
-            fn_800e8708(D_803a3028);
+            QaText_Enable(D_803a3028);
         } else if (strcmp(s, "-entlog") == 0) {
             EntityManager_set_entity_log(D_8035b330, 1);
         } else if (strcmp(s, "-savereplay") == 0) {
-            fn_8023f298(D_80447ecc, argv[i + 1], D_803a7b14.x1c);
+            ReplayController_RequestSave(D_80447ecc, argv[i + 1], D_803a7b14.x1c);
             i++;
         } else if (strcmp(s, "-loadreplay") == 0) {
-            fn_8023f2c4(D_80447ecc, argv[i + 1]);
+            ReplayController_RequestReplayWithChecks(D_80447ecc, argv[i + 1]);
             i++;
         } else if (strcmp(s, "-makemovie") == 0) {
-            fn_8023f32c(D_80447ecc, argv[i + 1]);
+            ReplayController_RequestReplay_b(D_80447ecc, argv[i + 1]);
             i++;
         } else if (strcmp(s, "-howard") == 0) {
             D_803a64dc.x7ac = 1;

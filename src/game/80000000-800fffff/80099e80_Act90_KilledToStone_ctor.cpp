@@ -22,9 +22,9 @@ extern char D_8031b718[];
 extern char D_80358f58[];
 extern R D_8038b59c;
 extern int sda_m6630;
-extern "C" void fn_8015a14c(int, void *, int);
+extern "C" void SoundSystem_PlayAt(int, void *, int);
 extern "C" void Character_SetVipMode(Character *);
-extern "C" void fn_800a1324(void *);
+extern "C" void Tactics_StopAttackers(void *);
 extern "C" void Character_SetAllianceGroupIfAlive(Character *, int);
 extern "C" void ActiveCharacters_TurnToStone(void *, Character *);
 extern "C" float fabsf_ptr(float *);
@@ -46,7 +46,7 @@ Act90_KilledToStone::Act90_KilledToStone(Character *p) : Activity(p, 0x90) {
     R *r;
     f2 = 0;
     f1 = 0;
-    fn_8015a14c(0x43, &p->pos, 0);
+    SoundSystem_PlayAt(0x43, &p->pos, 0);
     p->flags236.b2 = 1;
     p->flags236.b5 = 1;
     p->state30c.b6 = 1;
@@ -65,7 +65,7 @@ Act90_KilledToStone::Act90_KilledToStone(Character *p) : Activity(p, 0x90) {
     x1c = p->char_type;
     if (p->char_type == 0) {
         Character_SetVipMode(p);
-        fn_800a1324(&p->health);
+        Tactics_StopAttackers(&p->health);
     } else if (p->flags233.b1) {
         Character_SetAllianceGroupIfAlive(p, 0x15);
     }

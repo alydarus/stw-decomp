@@ -13,7 +13,7 @@ extern SE D_8038d9e0[];
 extern World *g_world;
 void SceneLighting_RestoreColour(void *);
 void SceneLighting_SetAlpha(void *, int);
-void FUN_80281a38(void *, void *, int, int);
+void PowerDusts_Start(void *, void *, int, int);
 void fn_8028801c(T *t) {
     switch (t->base.owner->weapon_kind) {
     case 0:
@@ -32,7 +32,7 @@ void fn_8028801c(T *t) {
             t->timer = t->timer - D_80360434.dt;
             if (t->timer <= 0.0f) {
                 t->v32 = 1;
-                FUN_80281a38(g_world->v178, t->target->v14, 0, 0);
+                PowerDusts_Start(g_world->v178, t->target->v14, 0, 0);
             }
         }
         break;

@@ -15,9 +15,9 @@ extern void Spark_ctor(void);
 extern void Spark_dtor(void);
 extern int stricmp(void *, char *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void Spark_init_sprites(void *, int, void *, Rec *);
@@ -27,7 +27,7 @@ static const char *const pre_[] = {
 "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3",
 "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "app_glowballs", "GC_HW2_Release_Prefix.h"
 };
-static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void SparkEffects_init(O *o, u16 key, const Cfg *cfg) {
     int off;
     u32 cnt;
@@ -74,11 +74,11 @@ void SparkEffects_init(O *o, u16 key, const Cfg *cfg) {
     o->x64 = o->x4 * 4;
     n3 = o->x64;
     if (o->x68) {
-        fn_80268d78(o->x68);
+        Memory_Free(o->x68);
         o->x68 = 0;
     }
     if (n3) {
-        o->x68 = fn_80268b30(n3 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->x68 = Memory_Alloc(n3 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     n = o->x4;
     if (o->x8) {
@@ -86,15 +86,15 @@ void SparkEffects_init(O *o, u16 key, const Cfg *cfg) {
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(fn_80268b30(n * 0x538 + 0x10, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4), Spark_ctor, Spark_dtor, 0x538, n);
+        o->x8 = __construct_new_array(Memory_Alloc(n * 0x538 + 0x10, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4), Spark_ctor, Spark_dtor, 0x538, n);
     }
     n2 = o->x4;
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     if (n2) {
-        o->xc = fn_80268b30(n2 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->xc = Memory_Alloc(n2 * 4, D_803375d8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (q = 0; q < (int)o->x4; q++) {
         Spark_init_sprites(o->x8 + q * 0x538, q, o->x10, o->slot);

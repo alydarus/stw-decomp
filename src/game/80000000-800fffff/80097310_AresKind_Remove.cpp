@@ -25,7 +25,7 @@ struct Band {
     int x0[50];
     Character *leader;
 };
-extern "C" void fn_80258528(Band *);    /* ends the three effect slots at +0xdc, +0xe8, +0xf4 */
+extern "C" void Ares_RemoveEffects(Band *);    /* ends the three effect slots at +0xdc, +0xe8, +0xf4 */
 extern "C" Band *sda_m62a8;
 struct AresKind : CharacterKind {    /* vtable 0x8031B238 */
     char p54[0xa90];
@@ -38,7 +38,7 @@ void AresKind::Remove(Character *c) {
     Band *band = sda_m62a8;
     if (band->leader == c) {
         band->leader = 0;
-        fn_80258528(band);
+        Ares_RemoveEffects(band);
     }
     for (int i = 0; i < 5; i++) {
         if (character[i] == c) {

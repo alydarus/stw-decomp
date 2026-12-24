@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 extern char sda13_m70d8;
 void GridElement_free_collision_planes(char *p);
-void fn_800dc800(char *p);
+void CollisionGroups_Free(char *p);
 void Environment_free_collision_planes(char *p) {
     u32 i;
     u32 j;
@@ -12,5 +12,5 @@ void Environment_free_collision_planes(char *p) {
             GridElement_free_collision_planes(p + i * 0x2a80 + j * 0x110);
         }
     }
-    fn_800dc800(&sda13_m70d8);
+    CollisionGroups_Free(&sda13_m70d8);
 }

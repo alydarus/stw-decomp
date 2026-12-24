@@ -9,7 +9,7 @@
  *  - O: the DOL copies the 4 colour bytes after x14/x18; copying them in the init list gives 162 words.
  * Constants (colours at r2-0x2ae0/-0x2adc/-0x2ad8, 0.9/0.99/36.0) are the values in the DOL's .sdata2 (ruling #6). */
 /* Review (GPT-6.2 Astra): GC 80289890/80289924/8028999c take the same destructor, 802896d0; the address-qualified type gives this unit its own destructor symbol.
-   On the deleting path 802896f0 calls the game deallocator fn_80268d78 with the object pointer.
+   On the deleting path 802896f0 calls the game deallocator Memory_Free with the object pointer.
    80289898/9c initialise the first pair in order +4/+0; 802898c8..dc copy the colour after +0x14/+0x18. */
 #include "match/ctx.h"
 
@@ -43,7 +43,7 @@ struct P {
 struct Col {
     u8 r, g, b, a;
 };
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 struct O_802896d0 {
     u8 x0;
     u16 x2, x4, x6, x8;
@@ -57,7 +57,7 @@ struct O_802896d0 {
         x10 = col;
     }
     ~O_802896d0();
-    static void operator delete(void *p) { fn_80268d78(p); }
+    static void operator delete(void *p) { Memory_Free(p); }
 };
 
 O_802896d0::~O_802896d0() {}

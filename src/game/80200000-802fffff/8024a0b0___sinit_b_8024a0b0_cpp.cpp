@@ -2,7 +2,7 @@
  * Static initialiser of this file's statics. Structural twin: __sinit_b_80012ae8_cpp of the earlier public revision
  * (clean there): two halfwords in small data, a 4x4 matrix (identity with m[3][1] = -2000) through a 16-float inline
  * constructor and a table of five RGB5A1 colours (shared .bss base 0x80448600: matrix, colours at +0x40).
- * This file adds two 0x28-byte objects (+0x4c = 0x8044864c and +0x74 = 0x80448674; fn_802495e8 takes both) built by an
+ * This file adds two 0x28-byte objects (+0x4c = 0x8044864c and +0x74 = 0x80448674; GassedParticle_Start takes both) built by an
  * inline constructor. The RGBA8 colour is passed by value: the DOL copies the const objects at .sdata2 0x8047ee78 and
  * 0x8047ee7c to the stack and then copies the four bytes into +6..+9. The constructor's statements follow the DOL's
  * store order (+0x18, +0x1c, +0x20, +0x24, then +0x10, +0x14).

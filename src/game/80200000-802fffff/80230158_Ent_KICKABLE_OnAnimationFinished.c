@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 M2C_UNK Entity_trigger_target(void *, void *);
 M2C_UNK Entity_remove_from_update_list(void *);
-M2C_UNK fn_802302fc(void *);
+M2C_UNK Ent_KICKABLE_StopFire(void *);
 
 void OnAnimationFinished__12Ent_KICKABLEFv(void *arg0) {
-    fn_802302fc(arg0);
+    Ent_KICKABLE_StopFire(arg0);
     Entity_trigger_target(arg0, arg0);
     Entity_remove_from_update_list(arg0);
 }

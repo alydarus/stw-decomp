@@ -36,13 +36,13 @@ struct FollowProbe {
     int state;
     void check_view(void *target);
 };
-extern "C" void fn_801649a8(FollowProbe *, void *, const Vec3 *);    /* walks towards the point */
-extern "C" void fn_80164ba8(FollowProbe *, void *, const Vec3 *);    /* waits */
+extern "C" void FollowProbe_wait_for_view(FollowProbe *, void *, const Vec3 *);    /* walks towards the point */
+extern "C" void FollowProbe_start_search_if_blocked(FollowProbe *, void *, const Vec3 *);    /* waits */
 void FollowProbe::check_view(void *target) {
     const Vec3 *destination = unit->body->Destination();
     if (unit->brain->v34()) {
-        if (unit->brain->v50()) fn_801649a8(this, target, destination);
+        if (unit->brain->v50()) FollowProbe_wait_for_view(this, target, destination);
     } else {
-        fn_80164ba8(this, target, destination);
+        FollowProbe_start_search_if_blocked(this, target, destination);
     }
 }

@@ -10,8 +10,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned long size_t;
 extern "C" char D_80311570[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" int fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" int Memory_Free(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df2c0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -22,7 +22,7 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 inline void *operator new(size_t, void *place) { return place; }
-inline void *Alloc(u32 size) { return fn_80268b30(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 size) { return Memory_Alloc(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* growing list, kept in blocks; same classes as in 800076c4 */
 template <class T> struct Pool;
 template <class T> struct Iterator {
@@ -81,7 +81,7 @@ template <class T> struct Stack {
             cap *= 2; size = 0;
             data = (T *)Alloc(w << 2);
             for (u32 i = 0; i < n; i++) new (&data[size++]) T(old[i]);
-            fn_80268d78(old);
+            Memory_Free(old);
         }
         new (&data[size++]) T(v);
     }

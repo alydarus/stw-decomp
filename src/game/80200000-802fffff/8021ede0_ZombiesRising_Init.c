@@ -1,0 +1,41 @@
+/* 8021ede0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ZombiesRising_Init */
+#include "match/ctx.h"
+typedef unsigned int u32;
+typedef struct { int x0; int x4; char p[0x18]; } E;
+typedef struct { char p[4]; int arr[1]; } B4;
+typedef struct { u32 x0; int x4; void *x8; E **xc; } O;
+extern char D_803399f0[0x40];
+extern char D_80307c18[0x200];
+extern void __destroy_new_array(void *, void *);
+extern void *Memory_Alloc(u32, char *, char *, int, int);
+extern void *__construct_new_array(void *, char *, void *, int, u32);
+extern void Memory_Free(void *);
+extern void ZombieRiseEffect_ctor(void);
+extern void ZombieRiseEffect_dtor(void);
+static inline void seti(E *e, int i) { e->x4 = i; }
+void ZombiesRising_Init(O *o, u32 n) {
+    int i;
+    o->x0 = n;
+    o->x4 = 0;
+    n = o->x0;
+    if (o->x8) {
+        __destroy_new_array(o->x8, ZombieRiseEffect_dtor);
+        o->x8 = 0;
+    }
+    if (n) {
+        void *m = Memory_Alloc(n * 0x20 + 0x10, D_803399f0, D_80307c18 + 0x172, 0x38, 4);
+        o->x8 = __construct_new_array(m, (char *)ZombieRiseEffect_ctor, ZombieRiseEffect_dtor, 0x20, n);
+    }
+    n = o->x0;
+    if (o->xc) {
+        Memory_Free(o->xc);
+        o->xc = 0;
+    }
+    if (n) {
+        o->xc = Memory_Alloc(n * 4, D_803399f0, D_80307c18 + 0x172, 0x38, 4);
+    }
+    for (i = 0; i < (int)o->x0; i++) {
+        *(int *)((char *)((B4 *)o->x8)->arr + i * sizeof(E)) = i;
+        o->xc[i] = &((E *)o->x8)[i];
+    }
+}

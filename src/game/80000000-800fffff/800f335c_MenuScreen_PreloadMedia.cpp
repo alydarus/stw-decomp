@@ -77,8 +77,8 @@ struct Script {
 };
 
 extern "C" void Sound_BuildEffectList(char *, Effect **, unsigned int *);
-extern "C" int fn_801aecac(char *);
-extern "C" void fn_8015abc0();
+extern "C" int FileStream_Preload(char *);
+extern "C" void SoundSystem_FreeScriptLists();
 
 extern "C" int MenuScreen_PreloadMedia(Script *script) {
     for (LevelEntry1Iterator it = script->screen->stream.begin(); it != script->screen->stream.end(); ++it) {
@@ -95,9 +95,9 @@ extern "C" int MenuScreen_PreloadMedia(Script *script) {
     }
     for (LevelEntry4Iterator it = script->screen->movies.begin(); it != script->screen->movies.end(); ++it) {
         if (!(*it)->stop) {
-            fn_801aecac((*it)->name);
+            FileStream_Preload((*it)->name);
         }
     }
-    fn_8015abc0();
+    SoundSystem_FreeScriptLists();
     return 1;
 }

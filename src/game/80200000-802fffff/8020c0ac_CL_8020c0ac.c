@@ -1,8 +1,0 @@
-/* CL_8020c0ac @ 8020c0ac  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
-#include "match/ctx.h"
-extern int D_8033967c[3];
-void fn_8020c0ac(void) {
-    D_8033967c[0] = -1;
-    D_8033967c[1] = -1;
-    D_8033967c[2] = -1;
-}

@@ -21,19 +21,19 @@ struct MovieAction : Action {
 extern "C" {
 extern void *sda_m6f84;
 extern MovieAction *sda_m6f88;    /* the one that plays */
-void fn_8015b354(int);
-void fn_8015ea40();
-void fn_801fdfe8();
-u8 fn_801fdff8();
+void SoundStreams_Stop(int);
+void SoundSystem_Update();
+void InternalMovie_Stop();
+u8 InternalMovie_IsPlaying();
 }
 void MovieAction::Run(void *a, void *b) {
-    fn_8015b354(1);
-    fn_8015ea40();
+    SoundStreams_Stop(1);
+    SoundSystem_Update();
     if (x92 == 1) {
-        fn_801fdfe8();
+        InternalMovie_Stop();
         sda_m6f88 = 0;
     } else {
-        if (fn_801fdff8()) fn_801fdfe8();
+        if (InternalMovie_IsPlaying()) InternalMovie_Stop();
         sda_m6f88 = this;
     }
     if (wait) {

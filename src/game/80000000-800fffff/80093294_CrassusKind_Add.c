@@ -8,8 +8,8 @@
 typedef struct Character Character;
 typedef struct CrassusKind CrassusKind;
 
-void Kind_8031B168_Add(CrassusKind *kind, Character *c);
+void SingleCharacterKind_Add(CrassusKind *kind, Character *c);
 
 void CrassusKind_Add(CrassusKind *kind, Character *c) {
-    Kind_8031B168_Add(kind, c);
+    SingleCharacterKind_Add(kind, c);
 }

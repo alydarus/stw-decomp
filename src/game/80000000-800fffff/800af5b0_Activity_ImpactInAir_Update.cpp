@@ -75,19 +75,19 @@ void Character_TakeImpact(Character *, u16, Character *, int, int);
 void Character_SetAllianceGroupIfAlive(Character *, int);
 u8 fn_80264810(Stream *);
 void FxHandle_stop(Sound *);
-void fn_8004f7a8(Character *, Character *);
+void Character_TakeKnockdownDamage(Character *, Character *);
 void Character_TakeFallDamage(Character *, float);
-u8 fn_800b0448(Knockdown *);
+u8 Activity_ImpactInAir_CanGetUp(Knockdown *);
 void Activity_ImpactInAir_GetUp(Knockdown *, int);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 void fn_8004ab74(Character *, Character *);
-void *fn_8015e8dc(Character *, int);
+void *SoundTables_PickCharacterSound(Character *, int);
 void fn_801806ac(Sound *, void *);
 void FxHandle_play(Sound *, V3 *);
 void Character_ApplyDamage(Character *, int, void *, int);
-void fn_80206810(void *);
-void SpriteEffectsManager_StartDust_80197648(void *, V4 *);
+void Order_Death_RequestGibs(void *);
+void SpriteEffectsManager_StartDustImpactInAir(void *, V4 *);
 void Activity_ImpactInAir_Update(Knockdown *k);
 }
 static inline Joint *JointOf(Character *a, int part) {
@@ -167,7 +167,7 @@ static inline void Land(Knockdown *k, u8 hurt) {
     if (!hurt || k->x29.b1) {
         if (DiesOnLanding(a)) {
             if (!k->striker) a->flags23b.b2 = 0;
-            else fn_8004f7a8(a, k->striker);
+            else Character_TakeKnockdownDamage(a, k->striker);
         } else {
             Character_TakeFallDamage(a, 0.0f);
         }
@@ -193,7 +193,7 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
         if (k->base.owner->pos.y - k->base.owner->ground_y < 0.0f) {
             if (k->sound.started && Playing(&k->sound)) FxHandle_stop(&k->sound);
             Land(k, 0);
-            if (fn_800b0448(k)) {
+            if (Activity_ImpactInAir_CanGetUp(k)) {
                 Activity_ImpactInAir_GetUp(k, 1);
             } else {
                 int lying = k->firstMotion + 2;
@@ -204,14 +204,14 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
             fn_8004ab74(k->base.owner, k->base.owner);
         } else if (k->base.owner->vel.y < sda_m6dec) {
             if (!k->base.owner->flags233.b1 && !Playing(&k->sound) && !k->sound.started) {
-                fn_801806ac(&k->sound, fn_8015e8dc(k->base.owner, 0x12));
+                fn_801806ac(&k->sound, SoundTables_PickCharacterSound(k->base.owner, 0x12));
                 if (k->sound.started) FxHandle_play(&k->sound, &(*(V3 *)&k->base.owner->pos));
             }
             if (k->base.owner->vel.y < 2.0f * sda_m7778) {
                 Character *a = k->base.owner;
                 if (!IsHeld(a)) {
                     if (!a->flags233.b1) Character_ApplyDamage(a, a->health.hp, 0, 1);
-                    fn_80206810(((void *)k->base.owner->order_next));
+                    Order_Death_RequestGibs(((void *)k->base.owner->order_next));
                 }
             }
         }
@@ -222,7 +222,7 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
             standing.Set(root->m[0][3], root->m[1][3], root->m[2][3], unset);
             if (standing.y - k->base.owner->ground_y < 0.25f) {
                 k->x29.b0 = 1;
-                SpriteEffectsManager_StartDust_80197648(sda_m6a54, &standing);
+                SpriteEffectsManager_StartDustImpactInAir(sda_m6a54, &standing);
             }
         }
         {

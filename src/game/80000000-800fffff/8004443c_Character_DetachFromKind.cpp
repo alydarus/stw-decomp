@@ -5,7 +5,7 @@
 
 typedef unsigned char u8;
 extern "C" char D_803c1b50[];
-extern "C" void fn_80161e30(void *, Character *);
+extern "C" void KindCharacterList_Remove(void *, Character *);
 extern "C" void Character_DetachFromKind(Character *c) {
-    if (c->flags23b.b0) fn_80161e30(D_803c1b50, c);
+    if (c->flags23b.b0) KindCharacterList_Remove(D_803c1b50, c);
 }

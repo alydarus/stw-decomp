@@ -23,10 +23,10 @@ extern void PowerState_start_guard(PowerState *);
 extern u8 Pad_PowerButtonHeld(int);
 extern u8 PlayerProgress_IsWeaponEnabled(void *, int);
 extern u8 fn_80264810(V *);
-extern void fn_8015a14c(int, void *, int);
+extern void SoundSystem_PlayAt(int, void *, int);
 extern void FxHandle_play(Snd *, void *);
 extern void FxHandle_stop(Snd *);
-extern void fn_8017fec0(Snd *);
+extern void FxHandle2D_play(Snd *);
 extern void FxHandle_update(Snd *, void *);
 static inline u8 vok(Snd *s) {
     if (s->xc) {
@@ -66,7 +66,7 @@ void PlayerInput_UpdatePowerCharge(O *o) {
             o->power_armed = 1;
             st = playing(&o->s78);
             if (!st && o->flags_b8.b0) {
-                fn_8015a14c(0x39, &o->owner->pos, 0);
+                SoundSystem_PlayAt(0x39, &o->owner->pos, 0);
                 FxHandle_play(&o->s78, &o->owner->pos);
             }
             o->flags_b8.b0 = 0;
@@ -75,7 +75,7 @@ void PlayerInput_UpdatePowerCharge(O *o) {
             if (st) FxHandle_stop(&o->s78);
             st = vok(&o->s98);
             if (!st && o->flags_b8.b0) {
-                fn_8017fec0(&o->s98);
+                FxHandle2D_play(&o->s98);
                 o->flags_b8.b0 = 0;
             }
         }

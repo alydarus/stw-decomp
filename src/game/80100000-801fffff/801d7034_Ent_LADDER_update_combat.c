@@ -27,7 +27,7 @@ static inline u8 get(LadderUser *user, Character **out)
     return 1;
 }
 
-extern u8 fn_80239250(const ActivityData *);
+extern u8 Act3b_LadderClimb_IsAttacking(const ActivityData *);
 extern int Ent_LADDER_test_attack(Ladder *, Character *, ActivityData *, u32);
 extern int fn_801d72d0(Ladder *, Character *);
 extern int Ent_LADDER_apply_hit(Ladder *, Character *, Character *, u8);
@@ -40,7 +40,7 @@ void Ent_LADDER_update_combat(Ladder *ladder)
     for (i = 0; i < ladder->count; i++) {
         if (get(&ladder->users[i], &character)) {
             ActivityData *activity = &character->activity.data;
-            if (fn_80239250(activity)) {
+            if (Act3b_LadderClimb_IsAttacking(activity)) {
                 Ent_LADDER_test_attack(ladder, character, activity, i);
             } else {
                 fn_801d72d0(ladder, character);

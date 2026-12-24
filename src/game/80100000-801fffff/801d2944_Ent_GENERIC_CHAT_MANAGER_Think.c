@@ -34,14 +34,14 @@ static const char *earlierText[9] = {
     "FemaleGenChat%d",
 };
 
-extern u8 fn_8015b128(int);
-extern u8 fn_8015b440(int);
+extern u8 SoundStreams_IsPlaying(int);
+extern u8 SoundStreams_IsStarting(int);
 extern void Ent_GENERIC_CHAT_MANAGER_play_end(Ent_GENERIC_CHAT_MANAGER *chat);
 extern void Debug_Printf(const char *, ...);
 
 void Ent_GENERIC_CHAT_MANAGER_Think(Ent_GENERIC_CHAT_MANAGER *chat) {
-    if (fn_8015b128(3)) return;
-    if (fn_8015b440(3)) return;
+    if (SoundStreams_IsPlaying(3)) return;
+    if (SoundStreams_IsStarting(3)) return;
     if (chat->state == 1) {
         chat->state = 0;
     } else if (chat->state == 3) {

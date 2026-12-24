@@ -34,7 +34,7 @@ struct Mtx44 {
 };
 
 /* the unit's own object: 8028ec88 and 8028ed08 pass it to Character_SaveSnapshot / Character_RestoreSnapshot, which fill +0x0 .. +0x6b;
-   the constructor only clears the first word (FUN_8028ecd4 clears it again later) */
+   the constructor only clears the first word (Checkpoint_ClearSceneSave clears it again later) */
 struct O_80457414 {
     u32 x0;
     char p4[0x6c - 0x4];

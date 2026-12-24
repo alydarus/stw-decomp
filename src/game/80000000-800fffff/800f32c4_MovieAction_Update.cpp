@@ -21,10 +21,10 @@ extern "C" {
 extern void *sda_m6f84;
 extern MovieAction *sda_m6f88;    /* the one that plays */
 void InternalMovie_play(char *name, int);
-u8 fn_801fdff8();
+u8 InternalMovie_IsPlaying();
 }
 extern "C" void MovieAction_Update() {
-    if (sda_m6f88 && !fn_801fdff8()) {
+    if (sda_m6f88 && !InternalMovie_IsPlaying()) {
         InternalMovie_play(sda_m6f88->name, sda_m6f88->wait);
         if (sda_m6f88->wait) {
             if (sda_m6f88->next) {

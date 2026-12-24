@@ -54,13 +54,13 @@ extern "C" {
 int stricmp(const char *, const char *);
 u32 strlen(const char *s);
 char *strcpy(char *d, const char *s);
-void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
+void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 void SpriteSheet_Init(Entry *o, const S *r);
 }
 extern "C" u8 Parser_ReadTextureInfo(void *self, char *name, S *out);
 
 static inline char *alloc_8009c72c(u32 size) {
-    return (char *)fn_80268b30(size, D_8031baa8, D_802f48f0 + 0x172, 0x38, 4);
+    return (char *)Memory_Alloc(size, D_8031baa8, D_802f48f0 + 0x172, 0x38, 4);
 }
 
 extern "C" char *Parser_AddTexture(Parser *p, char *name) {

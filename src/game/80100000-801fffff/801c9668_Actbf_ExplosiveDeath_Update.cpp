@@ -84,10 +84,10 @@ void Actbf_ExplosiveDeath_run_wild(Actbf_ExplosiveDeath *o);
 f32 Rng_float(Rnd *rng);
 int Rng_int(Rnd *rng, int n);
 int Character_ApplyDamage(Character *c, int amount, Character *from, bool force);
-void fn_80223d24(char *o, Character *c, f32 t);
-void fn_8015a14c(int id, V3 *at, int c);
+void WorldEffects_StartCharacterExplosion(char *o, Character *c, f32 t);
+void SoundSystem_PlayAt(int id, V3 *at, int c);
 void fn_80046ad0(Character *c);
-void fn_80206810(Order *o);
+void Order_Death_RequestGibs(Order *o);
 void Grid_Blast(void *o, V3 *at, f32 t, int id, V4 *v, int n, Character *from, int m);
 }
 struct Actbf_ExplosiveDeath {
@@ -156,8 +156,8 @@ extern "C" void Actbf_ExplosiveDeath_Update(Actbf_ExplosiveDeath *s) {
     case 8:
         Rng_float(&D_80479650);
         Rng_int(&D_80479650, 2);
-        fn_80223d24(sda_m69c0 + 0x188, s->actor, 10.0f);
-        fn_8015a14c(0xb, &s->actor->pos, 0);
+        WorldEffects_StartCharacterExplosion(sda_m69c0 + 0x188, s->actor, 10.0f);
+        SoundSystem_PlayAt(0xb, &s->actor->pos, 0);
         play(s->actor, 0xc9, 0.0f, 0.0f, 0);
         s->state = 9;
         break;
@@ -166,7 +166,7 @@ extern "C" void Actbf_ExplosiveDeath_Update(Actbf_ExplosiveDeath *s) {
         V3 *at;
         fn_80046ad0(s->actor);
         s->actor->order_next->f54.f10 = 0;
-        fn_80206810(s->actor->order_next);
+        Order_Death_RequestGibs(s->actor->order_next);
         s->state = 10;
         at = &s->actor->pos;
         v.x = 0.0f;

@@ -7,12 +7,12 @@
 typedef unsigned char u8;
 struct Order;
 extern "C" void Character_SpawnGibs(Character *);
-extern "C" void fn_8015e46c(Character *, int, int);
-extern "C" void fn_80206810(Order *);
+extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
+extern "C" void Order_Death_RequestGibs(Order *);
 extern "C" void Character_Gib(Character *c, Character *) {    /* the callers load r4: another character (800ae118) or 0; not read here */
     if (c->flags233.b5) {
-        fn_8015e46c(c, 47, -1);
+        SoundSystem_PlayCharacterSound(c, 47, -1);
         Character_SpawnGibs(c);
     }
-    fn_80206810(c->order_next);
+    Order_Death_RequestGibs(c->order_next);
 }

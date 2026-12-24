@@ -42,9 +42,9 @@ extern u8 sda_m6ff3;
 void Frontend_SetFakeInt(Frontend *, int, u8);
 void Frontend_SetFakeBool(Frontend *, int, u8);
 void Frontend_SetScoreText(Frontend *, u8, char *);
-int *fn_800f6f54(void *, int);
-u8 *fn_800f6f48(void *, int);
-u8 *fn_800f6f40(void *, int);
+int *HighScoreValues_At(void *, int);
+u8 *HighScoreNames_At(void *, int);
+u8 *HighScoreLevels_At(void *, int);
 u8 *fn_800f6f70(void *, u8);
 u8 *fn_800f6f68(void *, u8);
 u8 *fn_800f6f60(void *, u8);
@@ -66,8 +66,8 @@ static const char *earlierText[11] = {
     "Loading level %s\n", "EXIT", "fake_bool", "UI",
 };
 static inline void sendRow(Frontend *o, int base, unsigned int row, u8 v) { Frontend_SetFakeInt(o, row + base, v); }
-static inline u8 *pad(int row) { return fn_800f6f48(D_803a7ed0.x53, row); }
-static inline u8 *pad4(int row) { return fn_800f6f40(D_803a7ed0.x4c, row); }
+static inline u8 *pad(int row) { return HighScoreNames_At(D_803a7ed0.x53, row); }
+static inline u8 *pad4(int row) { return HighScoreLevels_At(D_803a7ed0.x4c, row); }
 extern "C" void Frontend_ShowOptions(Frontend *o) {
     u8 i;
     char buf[0x20];
@@ -89,7 +89,7 @@ extern "C" void Frontend_ShowOptions(Frontend *o) {
     Frontend_SetFakeInt(o, 0x55, D_803a7ed0.x2b);
     Frontend_SetFakeInt(o, 0x56, D_803a7ed0.x2c);
     for (i = 0; i < 7; i++) {
-        sprintf(buf, "%d", *fn_800f6f54(D_803a7ed0.x30, i));
+        sprintf(buf, "%d", *HighScoreValues_At(D_803a7ed0.x30, i));
         Frontend_SetScoreText(o, i, buf);
         sendRow(o, 0x33, i, pad(i)[0]);
         sendRow(o, 0x3a, i, pad(i)[1]);

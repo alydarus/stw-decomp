@@ -14,7 +14,7 @@ extern "C" void __ct__11SpritePlaceFv();
 struct Sheet { char x0[16][16]; char x100[16][4]; char p140[0x40]; char x180[16]; int x190; char p194[4]; };
 extern "C" void SetKind__6KeySetFi(Sheet *, int);
 extern "C" void fn_80220b94(Sheet *);
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 extern "C" void __construct_array(void *, void (*)(), void (*)(), u32, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f5710
    (a pointer table that survived: 0x80325728) */
@@ -27,7 +27,7 @@ static const char *pixelFormatName[18] = {
 };
 struct O { int x0; u32 count; u32 most; Sheet *sheet[1]; };
 static inline Sheet *NewSheet() {
-    Sheet *s = (Sheet *)fn_80268b30(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
+    Sheet *s = (Sheet *)Memory_Alloc(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
     if (s) {
         __construct_array(s->x0, __ct__11SpritePlaceFv, 0, 16, 16);
         __construct_array(s->x100, __ct__10SpriteRectFv, __dt__10SpriteRectFv, 4, 16);

@@ -1,7 +1,7 @@
 /* 801251dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__9ModelPairFv */
 //CPP
 #include "match/ctx.h"
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 
 /* vtables 0x80316cc4 (base) and 0x80316cd0; destructor 800640a4 */
 struct StaticModel {
@@ -21,6 +21,6 @@ struct ModelPair {
     ModelSlot x0;
     StaticModelInstance x5c;
     ~ModelPair();
-    void operator delete(void *p) { fn_80268d78(p); }
+    void operator delete(void *p) { Memory_Free(p); }
 };
 ModelPair::~ModelPair() {}

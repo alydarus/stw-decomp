@@ -13,7 +13,7 @@ O_8021fe5c *__dt__9BloodPoolFv(O_8021fe5c *self, s16 flags) {
     if (self != NULL) {
         Entry_800640a4_dtor(&self->entry);
         if (flags > 0) {
-            fn_80268d78(self);
+            Memory_Free(self);
         }
     }
     return self;

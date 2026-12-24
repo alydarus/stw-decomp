@@ -18,7 +18,7 @@ extern int WString_CompactHeap(void);
 extern int fn_80007678(int);
 extern int WString_TrimHandles(int);
 extern void Debug_Printf(const char *, ...);
-extern void fn_80268f30(void), fn_8026918c(void), fn_80269184(void);
+extern void Memory_PrintReport(void), Memory_CheckFragmentation(void), fn_80269184(void);
 void Sections_OnOpen(O *o, u8 f) {
     u8 ok;
     unsigned r;
@@ -28,9 +28,9 @@ void Sections_OnOpen(O *o, u8 f) {
     if (!ok) { Debug_Printf("Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n"); for (;;) {} }
     else if (r != 1) { Debug_Printf("Couldn't compress UNI_STRING handle table to minimum size of 1 - Gil\n"); for (;;) {} }
     else Debug_Printf("Memory check on open:\n");
-    fn_80268f30();
+    Memory_PrintReport();
     if (!f) {
-        fn_8026918c();
+        Memory_CheckFragmentation();
         o->memAtStartup = 0;
     }
     fn_80269184();

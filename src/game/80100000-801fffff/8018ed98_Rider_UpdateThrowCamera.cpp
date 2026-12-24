@@ -19,7 +19,7 @@ struct G { char p[0x3d]; u8 x3d; char p3e[0x58 - 0x3e]; void *x58; W *x5c; };
 struct O { char p0[4]; Character *x4; char p8[0xb0 - 8]; u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1; };
 extern "C" char D_803a871c[];
 extern "C" Character *sda_m7708;
-extern "C" void fn_80163904(void *, Character *);
+extern "C" void CameraFocus_SetTarget(void *, Character *);
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 static inline f32 wrap(f32 a) { a = 3.1415927f + a; return a - 6.2831855f * rnd(a / 6.2831855f); }
 static inline bool isx(Character *m) { bool r = 0; if (m->activity.data.id == 0x3e && m->flags234.b0) r = 1; return r; }
@@ -32,7 +32,7 @@ extern "C" void Rider_UpdateThrowCamera(O *o) {
             o->f10 = 1;
             o->f20 = 0;
             o->f04 = 1;
-            fn_80163904(((G *)D_803a871c)->x58, o->x4);
+            CameraFocus_SetTarget(((G *)D_803a871c)->x58, o->x4);
             y = o->x4;
             o->f08 = ((G *)D_803a871c)->x5c->go((&y->pos.x), wrap(y->yaw));
             if (!o->f08) ((G *)D_803a871c)->x3d = 1;
@@ -49,14 +49,14 @@ extern "C" void Rider_UpdateThrowCamera(O *o) {
             if (g->x3d == 0) {
                 o->f10 = 0;
                 if (o->f04) {
-                    fn_80163904(g->x58, sda_m7708);
+                    CameraFocus_SetTarget(g->x58, sda_m7708);
                     o->f04 = 0;
                 }
             } else {
                 bool c = sda_m7708->activity.data.id == 0xb8;
                 if (!c) {
                     if (o->f04) {
-                        fn_80163904(g->x58, sda_m7708);
+                        CameraFocus_SetTarget(g->x58, sda_m7708);
                         o->f04 = 0;
                     }
                     c = isx(sda_m7708);

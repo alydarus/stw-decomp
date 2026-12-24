@@ -9,7 +9,7 @@ extern D D_803849c8;
 extern Character *sda_m7708;
 extern void *sda_m6a54;
 extern double atan2(double, double);
-extern void SpriteEffectsManager_StartDust_80197514(void *, V4 *);
+extern void SpriteEffectsManager_StartDustTurn(void *, V4 *);
 static inline float sq(float v) { return v * v; }
 static inline void set3(V3 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 static inline void set4(V4 *d, float x, float y, float z, float w) { d->x = x; d->y = y; d->z = z; d->w = w; }
@@ -34,7 +34,7 @@ void Character_FaceSteerPoint(Character *o) {
         t.y = p->y;
         t.z = p->z;
         t.w = p->w;
-        SpriteEffectsManager_StartDust_80197514(sda_m6a54, &t);
+        SpriteEffectsManager_StartDustTurn(sda_m6a54, &t);
     }
     }
     o->yaw = a;

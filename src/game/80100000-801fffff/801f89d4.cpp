@@ -32,8 +32,8 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static char thisFile[] = "special_weapons.cpp";
-extern "C" void *fn_80268b30(unsigned long n, void *file, const char *header, int line, int align);
-inline void *operator new(unsigned long n) { return fn_80268b30(n, thisFile, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+extern "C" void *Memory_Alloc(unsigned long n, void *file, const char *header, int line, int align);
+inline void *operator new(unsigned long n) { return Memory_Alloc(n, thisFile, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct Range { float f; char x4[0x40]; Range() : f(2.5f) {} };
 struct Node;
 extern "C" Node *sda13_m66b8;

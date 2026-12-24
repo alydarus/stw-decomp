@@ -17,7 +17,7 @@ typedef struct Orbit {
     Pivot pivot;
 } Orbit;
 
-f32 fn_80147d30(f32 p, f32 k);
+f32 CameraStick_CubicCurve(f32 p, f32 k);
 f32 Ramp_step(const Pivot *pv, f32 *x, f32 *z, f32 step);
 
 static inline void set_pos(Orbit *o, f32 x, f32 z)
@@ -45,7 +45,7 @@ static inline f32 approach(f32 cur, f32 target, f32 step, f32 *rest)
 
 void LeashEye_step_along_ramp(Orbit *o, f32 p)
 {
-    f32 step = fn_80147d30(p, 7.5f);
+    f32 step = CameraStick_CubicCurve(p, 7.5f);
     f32 x = o->x;
     f32 z = o->z;
     f32 dx, dz;

@@ -13,7 +13,7 @@ typedef struct
 } O;
 extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
-void fn_80268d78(void *);
+void Memory_Free(void *);
 void SpriteManager_Free(void *, int);
 void Bloodgush_dtor(void);
 void __dt__10SpritePageFv(void);
@@ -27,7 +27,7 @@ inline static void fn_801c03f8_h(O *o, int z)
   }
   if (o->xc)
   {
-    fn_80268d78(o->xc);
+    Memory_Free(o->xc);
     o->xc = 0;
   }
   for (i = z; i < o->x1c; i++)
@@ -45,7 +45,7 @@ inline static void fn_801c03f8_h(O *o, int z)
   }
   if (o->x24)
   {
-    fn_80268d78(o->x24);
+    Memory_Free(o->x24);
     o->x24 = 0;
   }
 }

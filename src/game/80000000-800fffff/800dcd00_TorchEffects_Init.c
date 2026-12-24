@@ -16,9 +16,9 @@ extern void __ct__4PathFv(void);
 extern void __dt__4PathFv(void);
 extern int stricmp(void *, char *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void TorchEffect_Init(void *, u8, void *, u16);
@@ -35,7 +35,7 @@ static const char *pixelFormatName[18] = {
 static const char *earlierText[1] = {
     "app_torch",
 };
-static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
+static inline void del(char *p) { if (p) Memory_Free(p - 0x10); }
 void TorchEffects_Init(O *o, u16 key, const Cfg *cfg) {
     u32 cnt;
     Rec *recs;
@@ -80,15 +80,15 @@ void TorchEffects_Init(O *o, u16 key, const Cfg *cfg) {
         o->x8 = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(fn_80268b30(n * 0x4c + 0x10, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4PathFv, __dt__4PathFv, 0x4c, n);
+        o->x8 = __construct_new_array(Memory_Alloc(n * 0x4c + 0x10, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__4PathFv, __dt__4PathFv, 0x4c, n);
     }
     n2 = o->x4;
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     if (n2) {
-        o->xc = fn_80268b30(n2 * 4, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->xc = Memory_Alloc(n2 * 4, D_8031cba0, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     for (k = 0; k < o->x4; k++) {
         int sz;

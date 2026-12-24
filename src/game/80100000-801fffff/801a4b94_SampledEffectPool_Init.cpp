@@ -18,11 +18,11 @@ static const char *pixelFormatName[18] = {
 };
 extern "C" {
 extern char D_8032ea68[];
-void *fn_80268b30(u32, char *, const char *, int, int);
-void fn_80268d78(void *);
+void *Memory_Alloc(u32, char *, const char *, int, int);
+void Memory_Free(void *);
 }
-inline void *operator new[](size_t size) { return fn_80268b30(size, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 /* this constructor leaves w unset; the DOL copies f31 as it came in into every knot: stfs at 0x801a4d7c */
 struct Vec4 {
     float x, y, z, w;

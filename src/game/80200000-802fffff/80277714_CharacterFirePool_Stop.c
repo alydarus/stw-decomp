@@ -1,0 +1,7 @@
+/* CharacterFirePool_Stop @ 80277714  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+M2C_UNK CharacterFirePool_StopElement(void *, int);
+
+void CharacterFirePool_Stop(void *o, int idx) {
+    CharacterFirePool_StopElement(o, idx);
+}

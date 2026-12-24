@@ -11,8 +11,8 @@ extern Vec D_8034c1ac;
 extern S *sda_m7864;
 extern char D_80311570[];
 extern char D_802df2c0[];
-extern "C" void *fn_80268b30(u32, char *, char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, char *, char *, int, int);
+extern "C" void Memory_Free(void *);
 static inline void push(Vec *v, H **h) {
     H **p;
     if (v->size == v->cap) {
@@ -22,12 +22,12 @@ static inline void push(Vec *v, H **h) {
         u32 i;
         v->cap *= 2;
         v->size = 0;
-        v->data = (H **)fn_80268b30(w << 2, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
+        v->data = (H **)Memory_Alloc(w << 2, D_80311570, D_802df2c0 + 0x172, 0x38, 4);
         for (i = 0; i < n; i++) {
             p = &v->data[v->size++];
             if (p) *p = old[i];
         }
-        fn_80268d78(old);
+        Memory_Free(old);
     }
     p = &v->data[v->size++];
     if (p) *p = *h;

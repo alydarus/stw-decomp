@@ -103,8 +103,8 @@ void Ent_BALLISTA3_SetFireHeld(Class_v8032e4c4 *v, bool on);
 u8 Ent_BALLISTA3_CanFire(Class_v8032e4c4 *v);
 void Ent_BALLISTA3_Fire(Class_v8032e4c4 *v);
 void FxHandle_update(Sound *s, const V4 *at);
-void fn_8015a14c(int kind, const V4 *at, int variant);
-void *fn_801596c4(int kind, int col);
+void SoundSystem_PlayAt(int kind, const V4 *at, int variant);
+void *SoundTables_Pick(int kind, int col);
 void fn_801806ac(Sound *s, void *id);
 u8 fn_80264810(Stream *s);
 void FxHandle_stop(Sound *s);
@@ -213,12 +213,12 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
         FxHandle_update(&g->xf0, &g->fighter->pos);
     }
     if (pad_01_new(*pad) && Ent_BALLISTA3_CanFire(g->victim) && g->victim->x44 == 2) {
-        fn_8015a14c(0x23, &g->fighter->pos, 0);
+        SoundSystem_PlayAt(0x23, &g->fighter->pos, 0);
         g->x100 = 0.2f + D_80360434[0];
     }
     if (pad_01_held(*pad) && Ent_BALLISTA3_CanFire(g->victim)) {
         if (g->victim->x44 == 2) {
-            if (g->xd0.x4 == 0) fn_801806ac(&g->xd0, fn_801596c4(0x24, 0));
+            if (g->xd0.x4 == 0) fn_801806ac(&g->xd0, SoundTables_Pick(0x24, 0));
             if (g->xd0.x4 != 0 && !playing(&g->xd0) && D_80360434[0] >= g->x100) {
                 g->x100 = 0.0f;
                 FxHandle_stop(&g->xd0);
@@ -246,7 +246,7 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
             EffectSet_stop_beam(D_803d5988);
             if (playing(&g->xd0)) FxHandle_stop(&g->xd0);
             if (pad_01_held(*pad) && !Ent_BALLISTA3_CanFire(g->victim)) {
-                if (g->xe0.x4 == 0) fn_801806ac(&g->xe0, fn_801596c4(0x25, 0));
+                if (g->xe0.x4 == 0) fn_801806ac(&g->xe0, SoundTables_Pick(0x25, 0));
                 if (g->xe0.x4 != 0 && !playing(&g->xe0)) FxHandle_play(&g->xe0, &g->fighter->pos);
             }
         }

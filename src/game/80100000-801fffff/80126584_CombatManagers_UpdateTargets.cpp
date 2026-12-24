@@ -14,10 +14,10 @@ struct CombatManagers {
     Body *first;
     void UpdateTargets();
 };
-extern "C" void fn_801265e4(TargetModule *);
-extern "C" void fn_80129ac0(TargetModule *);
+extern "C" void TargetModule_update(TargetModule *);
+extern "C" void TargetModule_update_goal(TargetModule *);
 void CombatManagers::UpdateTargets() {
     Body *b;
-    for (b = first; b; b = b->next) fn_801265e4(b->targets);
-    for (b = first; b; b = b->next) fn_80129ac0(b->targets);
+    for (b = first; b; b = b->next) TargetModule_update(b->targets);
+    for (b = first; b; b = b->next) TargetModule_update_goal(b->targets);
 }

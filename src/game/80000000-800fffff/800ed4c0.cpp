@@ -24,7 +24,7 @@ struct Turn;
 extern "C" {
 extern int sda_m7030;
 void Character_StartMoveByAct(Character *, int action, V3 *to, float speed);    /* starts a move */
-int fn_800ecf7c(int *, Character *, V3 *to, int far, float speed);  /* 1 arrived, 2 lost */
+int Walk_FollowPath(int *, Character *, V3 *to, int far, float speed);  /* 1 arrived, 2 lost */
 void fn_8001e79c(struct ActivityData *, int);
 void Activities_StartSteerBase_v2(struct ActivityData *, float heading, int);
 float fabsf_ptr(float *);    /* absolute value */
@@ -88,7 +88,7 @@ u8 WalkTo::Step(V3 *to, int how, float heading, float near, float far) {
         state = WALKING;
     }
     if (state == WALKING) {
-        int r = fn_800ecf7c(&sda_m7030, who, to, distance > 4.0f, speed);
+        int r = Walk_FollowPath(&sda_m7030, who, to, distance > 4.0f, speed);
         if (r == 1) state = TURN;
         else if (r == 2) state = START;
     }

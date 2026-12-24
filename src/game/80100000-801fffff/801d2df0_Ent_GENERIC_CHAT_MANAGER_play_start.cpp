@@ -18,8 +18,8 @@ struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual 
 struct Ent_GENERIC_CHAT_MANAGER { char p[0x20]; int pair_kind; int state; Sound **male_male_start; char p2c[4]; Sound **male_female_start; char p34[4]; Sound **female_female_start; char p3c[0x48 - 0x3c]; u32 male_male_count; u32 male_female_count; u32 female_female_count; char p54[0x5c - 0x54]; Character *starter; u32 starter_uid; char p64[0x6c - 0x64]; u8 start_pending; };
 extern "C" u32 D_804575a0[];
 extern "C" char sda_m6630;
-extern "C" u8 fn_8015b128(int);
-extern "C" u8 fn_8015b440(int);
+extern "C" u8 SoundStreams_IsPlaying(int);
+extern "C" u8 SoundStreams_IsStarting(int);
 extern "C" int Rng_int(char *, int);
 extern "C" void Debug_Printf(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98
@@ -47,7 +47,7 @@ static const char *earlierText[11] = {
 };
 static inline u8 busy() {
     u8 r;
-    if (fn_8015b128(3) || fn_8015b440(3) || fn_8015b128(2) || fn_8015b440(2) || D_804575a0[0]) r = 1;
+    if (SoundStreams_IsPlaying(3) || SoundStreams_IsStarting(3) || SoundStreams_IsPlaying(2) || SoundStreams_IsStarting(2) || D_804575a0[0]) r = 1;
     else r = 0;
     return r;
 }

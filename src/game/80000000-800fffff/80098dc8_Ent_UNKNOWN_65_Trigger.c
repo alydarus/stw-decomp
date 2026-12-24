@@ -13,8 +13,8 @@ typedef struct MedusaBeamEffect { char p0[0x900]; } MedusaBeamEffect;
 typedef struct EffectPool { char p0[0x10]; int size, used; MedusaBeamEffect *items; MedusaBeamEffect **order; } EffectPool;
 typedef struct World { char p0[0x74]; EffectPool effects; } World;
 extern World *sda_m69c0;
-extern int fn_80216f88(EffectPool *, int);
-extern f32 fn_80216cf4(MedusaBeamEffect *, const Vec4 *at, f32 time);
+extern int MedusaBeams_Alloc(EffectPool *, int);
+extern f32 MedusaBeamEffect_StartRise(MedusaBeamEffect *, const Vec4 *at, f32 time);
 void fn_80098dc8(void) {
     Vec4 at;
     World *world;
@@ -23,6 +23,6 @@ void fn_80098dc8(void) {
     at.y = -120.0f;
     at.z = 16.0f;
     world = sda_m69c0;
-    i = fn_80216f88(&world->effects, 0);
-    if (i != -1) fn_80216cf4(&world->effects.items[i], &at, 3.0f);
+    i = MedusaBeams_Alloc(&world->effects, 0);
+    if (i != -1) MedusaBeamEffect_StartRise(&world->effects.items[i], &at, 3.0f);
 }

@@ -24,30 +24,30 @@ typedef struct Effects {
     char m_power_dusts[0x10];
 } Effects;
 
-void fn_80210e9c(void *);
-void fn_80216930(void *);
-void fn_802198c0(void *);
-void fn_8021a588(void *);
-void fn_8021dacc(void *);
-void fn_802246a0(void *);
-void fn_8023a044(void *);
-void fn_8023bf24(void *);
-void fn_80248818(void *);
-void fn_80281b8c(void *);
-void fn_802907fc(void *);
-void fn_80292a78(void *);
+void Deathfogs_Draw(void *);
+void MedusaBeams_Draw(void *);
+void PriestessesAttacking_Draw(void *);
+void PriestessesDefending_Draw(void *);
+void StandardGibs_Draw(void *);
+void SkeletalGibs_Draw(void *);
+void SejanusShields_Draw(void *);
+void SejanusTeleports_Draw(void *);
+void HydraGibs_Draw(void *);
+void PowerDusts_Draw(void *);
+void GigantesGibs_Draw(void *);
+void InfernusGibs_Draw(void *);
 
 void CharacterEffects_Draw(Effects *o) {
-    fn_8021a588(o->m_priestesses_defending);
-    fn_802198c0(o->m_priestesses_attacking);
-    fn_80216930(o->m_medusa_beams);
-    fn_80210e9c(o->m_deathfogs);
-    fn_8023a044(o->m_sejanus_shields);
-    fn_8023bf24(o->m_sejanus_teleports);
-    fn_8021dacc(o->standardgibs);
-    fn_80248818(o->m_hydra_gibs);
-    fn_802907fc(o->m_giganties_gibs);
-    fn_80292a78(o->m_infernus_gibs);
-    fn_802246a0(o->m_skeletal_gibs);
-    fn_80281b8c(o->m_power_dusts);
+    PriestessesDefending_Draw(o->m_priestesses_defending);
+    PriestessesAttacking_Draw(o->m_priestesses_attacking);
+    MedusaBeams_Draw(o->m_medusa_beams);
+    Deathfogs_Draw(o->m_deathfogs);
+    SejanusShields_Draw(o->m_sejanus_shields);
+    SejanusTeleports_Draw(o->m_sejanus_teleports);
+    StandardGibs_Draw(o->standardgibs);
+    HydraGibs_Draw(o->m_hydra_gibs);
+    GigantesGibs_Draw(o->m_giganties_gibs);
+    InfernusGibs_Draw(o->m_infernus_gibs);
+    SkeletalGibs_Draw(o->m_skeletal_gibs);
+    PowerDusts_Draw(o->m_power_dusts);
 }

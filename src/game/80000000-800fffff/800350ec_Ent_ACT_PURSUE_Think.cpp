@@ -10,7 +10,7 @@
      at 80035190, addi r30 at 80035194); plain field reads into locals give 52 colour differences.
    - Callee shapes (#14): Ent_ACT_PURSUE_CheckTargetMoved, Path_IsWalkBlocked and Path_Follow return a byte (clrlwi. at 800351a4, 800351e0,
      800352ac). GC 80035190 sign-extends the region from the field into the word passed to both calls;
-     the goal region is explicitly narrowed at 80035274 for fn_80089b18.
+     the goal region is explicitly narrowed at 80035274 for Path_RequestKeepTarget.
    - V4 copies are float lfs/stfs (user operator=). Constants read in .sdata2: 0.1 (r2-0x7bd4), 1.0 (r2-0x7c40),
      4000.0 (r2-0x7bd8), 2000.0 (r2-0x7bd0). */
 /* Class: the loader switch of 80067ad0 sends entity type 42 to 8026b3d8, which builds this class (vtable
@@ -71,7 +71,7 @@ EntityInterface *EntityManager_get_entity_mapped(char *mgr, int id);
 u8 Ent_ACT_PURSUE_CheckTargetMoved(Chase *c, const V4 *p, int region);
 void fn_8001e79c(ActivitySlot *a, int frames);
 u8 Path_IsWalkBlocked(PathBody *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
-void fn_80089b18(PathBody *nav, int a, V4 *goal, s16 region, void *b);
+void Path_RequestKeepTarget(PathBody *nav, int a, V4 *goal, s16 region, void *b);
 u8 Path_SkipReachablePoint(PathBody *nav, int *acc);
 u8 Path_Follow(PathBody *nav, V4 *seen, f32 r);
 void Activities_StartMove10_Run(ActivitySlot *a, const V4 &v, f32 r);
@@ -105,7 +105,7 @@ extern "C" void Ent_ACT_PURSUE_Think(Chase *c) {
     } else {
         if (c->replan || !c->pawn->path.busy) {
             c->replan = 0;
-            fn_80089b18(&c->pawn->path, 5, &c->goal, c->goal_region, 0);
+            Path_RequestKeepTarget(&c->pawn->path, 5, &c->goal, c->goal_region, 0);
         }
         if (c->pawn->path.busy) {
             Path_SkipReachablePoint(&c->pawn->path, 0);

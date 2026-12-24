@@ -21,13 +21,13 @@ extern char D_8033E328[];
 s32 fn_8002ecd4(void *, void *, void *);
 s32 EntityZone_add_entity(void *, void *);
 void *Ent_ACT_KILLZONE_ctor(void *, s32, s32, s32, s32);
-void *fn_80268b30(s32, void *, void *, s32, s32);
+void *Memory_Alloc(s32, void *, void *, s32, s32);
 char *fn_8026b99c(S8026b99c *arg0, S8026b99cb **arg1) {
     char *var_r31;
     S8026b99cb *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = fn_80268b30(0x88, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x88, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = Ent_ACT_KILLZONE_ctor(var_r31, temp_r30->x7c, temp_r30->x70, temp_r30->x74, temp_r30->x78);
     }

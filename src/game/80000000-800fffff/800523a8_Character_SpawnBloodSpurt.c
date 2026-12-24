@@ -64,7 +64,7 @@ inline static f32 My_sqrtf(f32 x)
 extern void *sda_m69c0;
 extern void *sda_m6a54;
 extern u8 Effects_IsNearCamera(void *, float *);
-extern void SpriteEffectsManager_StartBloodgush_801958f0(void *, Character *, int, V4 *, int, C3, int, int);
+extern void SpriteEffectsManager_StartBloodgushColliding(void *, Character *, int, V4 *, int, C3, int, int);
 static inline u8 idx(Character *o) {
     u8 i;
     if (o->anim.skeleton == 0) return 0;
@@ -102,5 +102,5 @@ void Character_SpawnBloodSpurt(Character *o, const V4 *p, u8 dead, int type) {  
     set4(&v, d->x * k, d->y * k, d->z * k, w);
     c = col(o);
     i = idx2(o);
-    if (Effects_IsNearCamera(sda_m69c0, &o->pos.x)) SpriteEffectsManager_StartBloodgush_801958f0(sda_m6a54, o, i, &v, 4, c, 1, 0);
+    if (Effects_IsNearCamera(sda_m69c0, &o->pos.x)) SpriteEffectsManager_StartBloodgushColliding(sda_m6a54, o, i, &v, 4, c, 1, 0);
 }

@@ -38,8 +38,8 @@ extern World *sda_m69c0;
 extern char D_803af484[];       /* plays voices */
 extern char sda_m6630;          /* random numbers */
 extern float sda_m8000;
-void *fn_80291920(void *obstacles, V4 *position, int, Character *, V3 *velocity, float);
-void fn_80204340(char *, int voice, Character *);
+void *PriestessSteams_Start(void *obstacles, V4 *position, int, Character *, V3 *velocity, float);
+void SoundEvents_PlayOnCharacter(char *, int voice, Character *);
 float Rng_float(char *);      /* from 0 to 1 */
 double atan2(double, double);     /* atan2 */
 }
@@ -55,7 +55,7 @@ struct Moving : Activity {
         radius = 0.4f;
         x20 = 0.0f;
         V3 still(0.0f, 0.0f, 0.0f);
-        obstacle = fn_80291920(sda_m69c0->obstacles, &a->pos, 0, a, &still, -1.0f);
+        obstacle = PriestessSteams_Start(sda_m69c0->obstacles, &a->pos, 0, a, &still, -1.0f);
     }
     virtual ~Moving();
     void SetRadius(float r) {
@@ -73,7 +73,7 @@ struct Act64_Levitate : Moving {
     Act64_Levitate(Character *a, Character *by, V3 *v, const V4 *from, u8 hit, u8 keepSpeed);
     virtual ~Act64_Levitate();
 };
-extern "C" void Activity_8032FF3C_try_idle_variant(Act64_Levitate *);
+extern "C" void Act64_Levitate_try_idle_variant(Act64_Levitate *);
 extern "C" u8 fn_801c6190(Act64_Levitate *, int animation);
 Act64_Levitate::Act64_Levitate(Character *a, Character *by, V3 *v, const V4 *from, u8 hit, u8 keepSpeed) : Moving(a, 0x64) {
     int animation;
@@ -90,7 +90,7 @@ Act64_Levitate::Act64_Levitate(Character *a, Character *by, V3 *v, const V4 *fro
     restart = 1;
     moving = 0;
     if (hit) {
-        fn_80204340(D_803af484, 9, a);
+        SoundEvents_PlayOnCharacter(D_803af484, 9, a);
         a->flags234.b0 = 1;
         animation = 0x35;
         moving = keepSpeed;
@@ -118,7 +118,7 @@ Act64_Levitate::Act64_Levitate(Character *a, Character *by, V3 *v, const V4 *fro
         }
     }
     if (restart) ((Animation &)a->anim).Loop(animation, 1.0f);
-    else if (!hit) Activity_8032FF3C_try_idle_variant(this);
+    else if (!hit) Act64_Levitate_try_idle_variant(this);
     angle = 0.0f;
     turn = 0.0f;
     x50 = 0.0f;

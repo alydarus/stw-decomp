@@ -5,11 +5,11 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 extern "C" {
-void fn_80268d78(void *);
+void Memory_Free(void *);
 void Release__11TextureFileFv(void *);
 void Free__9LodMeshesFv(void *);
 }
-inline void operator delete(void *p) { fn_80268d78(p); }
+inline void operator delete(void *p) { Memory_Free(p); }
 struct Interface1 { virtual void a() = 0; };
 struct Interface2 { virtual void a() = 0; };
 struct Interface3 { virtual void a() = 0; };

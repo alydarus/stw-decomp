@@ -12,9 +12,9 @@ typedef struct {
 
 extern char D_8035B330[];
 extern struct Entity *EntityManager_get_entity_mapped(void *manager, int id);
-extern void fn_80227730(Ent_LADDER_POSITION_MARKER *marker);
+extern void Ent_POSITION_MARKER_ApplyNodeId(Ent_LADDER_POSITION_MARKER *marker);
 
 void Ent_LADDER_POSITION_MARKER_resolve(Ent_LADDER_POSITION_MARKER *marker) {
-    fn_80227730(marker);
+    Ent_POSITION_MARKER_ApplyNodeId(marker);
     marker->entity = EntityManager_get_entity_mapped(D_8035B330, marker->entity_id);
 }

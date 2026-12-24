@@ -10,7 +10,7 @@
  *   0x8031b858 -> Entity
  *   0x803301e8 -> 0x8031b858 -> Entity
  *   0x8033a0b0 -> Entity                (80227784; 80272aa0 derives from it)
- * fn_80268d78 is the heap free that the deleting destructors call when the flag is positive. */
+ * Memory_Free is the heap free that the deleting destructors call when the flag is positive. */
 #ifndef MATCH_ENTITY_DTOR_H
 #define MATCH_ENTITY_DTOR_H
 
@@ -30,7 +30,7 @@ extern const char D_8031B858[];
 extern const char D_803301E8[];
 extern const char D_8033A0B0[];
 
-void fn_80268d78(void *block);    /* heap free */
+void Memory_Free(void *block);    /* heap free */
 
 /* 8003ae8c */
 static inline void Entity_dtor(Entity *e) {

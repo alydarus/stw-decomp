@@ -22,13 +22,13 @@ extern char D_80311e48[];      /* "activities.cpp" */
 extern "C" {
 void memset(void *, int, int);
 void Sound_BuildEffectList(const char *, void *, void *);
-void *fn_80268b30(int size, const char *pool, const char *file, int line, int align);
+void *Memory_Alloc(int size, const char *pool, const char *file, int line, int align);
 char *strcpy(char *, const char *);
 int strlen(const char *);
 }
 extern "C" void fn_8002f6f4(NamedOrder *o, const char *name) {
     int length = strlen(name);
-    o->name = (char *)fn_80268b30(length + 1, D_80311e48, "activities.cpp", 2555, 4);
+    o->name = (char *)Memory_Alloc(length + 1, D_80311e48, "activities.cpp", 2555, 4);
     memset(o->name, 0, length + 1);
     strcpy(o->name, name);
     Sound_BuildEffectList(name, &o->script, 0);

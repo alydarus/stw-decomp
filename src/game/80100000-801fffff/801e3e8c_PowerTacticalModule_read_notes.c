@@ -5,7 +5,7 @@
 #include "match/message_ring.h"
 
 extern float sda2_m4a98, sda2_m4a74;
-void fn_8013d894(PowerTacticalModule *, int);
+void GoalTacticalModule_set_state(PowerTacticalModule *, int);
 u8 attacker_in_front_of(Character *, Character *, float);
 
 void PowerTacticalModule_read_notes(PowerTacticalModule *m) {
@@ -15,20 +15,20 @@ void PowerTacticalModule_read_notes(PowerTacticalModule *m) {
         case 0x20:
             if (msg->arg2.on == 0 && msg->arg.range > sda2_m4a98) {
                 msg->arg.range = sda2_m4a74;
-                if (m->base.state <= 1) fn_8013d894(m, 2);
+                if (m->base.state <= 1) GoalTacticalModule_set_state(m, 2);
             }
             break;
         case 8:
             if (msg->arg2.kind <= 2 && m->base.state <= 2) {
                 Character *target = m->base.tactical.base.target;
                 if (target && target->health.attack_state == 1 && target && attacker_in_front_of(target, m->base.tactical.base.host, sda2_m4a98) && !m->base.tactical.base.host->state30c.b3)
-                    fn_8013d894(m, 3);
+                    GoalTacticalModule_set_state(m, 3);
             }
             break;
         case 0x2000:
             if (m->base.tactical.base.manager->melee_flag != 1) {
                 msg->arg.range = sda2_m4a74;
-                if (m->base.state <= 1) fn_8013d894(m, 2);
+                if (m->base.state <= 1) GoalTacticalModule_set_state(m, 2);
             }
             break;
         }

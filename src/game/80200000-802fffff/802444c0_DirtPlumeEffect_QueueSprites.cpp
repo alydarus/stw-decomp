@@ -9,8 +9,8 @@ struct Vec4 { f32 x, y, z, w; };
 struct DirtPlumeEffect;
 extern "C" {
 u8 DistanceFade_Update(const f32 *radius, const Vec4 *center, const Vec4 *at);
-u8 fn_80244744(DirtPlumeEffect *);
-void fn_80244790(DirtPlumeEffect *);
+u8 DirtPlumeEffect_IsInView(DirtPlumeEffect *);
+void DirtPlumeEffect_QueueBlock(DirtPlumeEffect *);
 }
 struct DirtPlumeEffect {
     u8 on;
@@ -21,5 +21,5 @@ struct DirtPlumeEffect {
     void QueueSprites(const Vec4 *at);
 };
 void DirtPlumeEffect::QueueSprites(const Vec4 *at) {
-    if (DistanceFade_Update(&radius, &center, at) && on && fn_80244744(this)) fn_80244790(this);
+    if (DistanceFade_Update(&radius, &center, at) && on && DirtPlumeEffect_IsInView(this)) DirtPlumeEffect_QueueBlock(this);
 }

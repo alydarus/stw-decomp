@@ -4,7 +4,7 @@
 
 typedef unsigned int u32;
 extern "C" const char D_80323258[];    /* "fe_menu.cpp" */
-extern "C" void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+extern "C" void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -25,7 +25,7 @@ struct ActionList {
     u32 room;
     u32 count;
     Action **AllocArray(u32 n) {
-        return (Action **)fn_80268b30((n * sizeof(Action *) + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        return (Action **)Memory_Alloc((n * sizeof(Action *) + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     ActionList();
 };

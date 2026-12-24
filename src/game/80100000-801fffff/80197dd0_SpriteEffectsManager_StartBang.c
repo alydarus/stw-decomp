@@ -9,8 +9,8 @@ typedef struct {
     char p0[0x1fac];
     void *bang;
 } EffectTable;
-void fn_8024ca60(void *, const struct V3 *pos, int a);
+void BangPool_Start(void *, const struct V3 *pos, int a);
 void SpriteEffectsManager_StartBang(EffectTable *table, const struct V3 *pos, int a) {
     void *pool = table->bang;
-    if (pool != 0) fn_8024ca60(pool, pos, a);
+    if (pool != 0) BangPool_Start(pool, pos, a);
 }

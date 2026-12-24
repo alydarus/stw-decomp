@@ -3,8 +3,8 @@
  * Vtable 0x80323e80 holds this function at +0x7c (destructor). The table is stored by the constructor 0x8014c408, whose only
  * caller 0x8026d788 is case 106 of the entity loader switch at 0x80067ad0 (table 0x80316e24). */
 //CPP
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
     virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();

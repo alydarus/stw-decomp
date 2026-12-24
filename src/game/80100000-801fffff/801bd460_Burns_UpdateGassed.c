@@ -25,7 +25,7 @@ extern f32 D_80360434[];
 extern char *sda_m69c0;
 extern void Burns_StopGassedEffects(O *, T *);
 extern void Burns_RemoveAt(O *, int *);
-extern int fn_8024a568(char *, Character *);
+extern int CharactersGassed_Start(char *, Character *);
 extern void Character_TakeBurnDamage(Character *, int, void *, int);
 extern void Activities_StartGassedCower(struct Bits8 *);
 extern void FxHandle_update(char *, char *);
@@ -47,7 +47,7 @@ int Burns_UpdateGassed(O *o, T *t, int a)
   }
   if ((-1) == t->sound)
   {
-    t->sound = fn_8024a568(0xc4 + sda_m69c0, t->who);
+    t->sound = CharactersGassed_Start(0xc4 + sda_m69c0, t->who);
     if (t->sound == (-1))
     {
       if (t->start < (D_80360434[0] - 0.5f))

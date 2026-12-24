@@ -16,26 +16,26 @@ typedef struct Effects_188 {
     char m_priestess_steams[0x10];
 } Effects_188;
 
-void fn_802118a0(void *);
-void fn_80212338(void *);
-void fn_8021373c(void *);
-void fn_80214534(void *);
-void fn_8021c464(void *);
-void fn_8021cf78(void *);
-void fn_8021edc0(void *);
-void fn_8021f5ec(void *);
-void fn_80280a8c(void *);
+void ExplosionRings_Reset(void *);
+void WorldFires_Reset(void *);
+void HighlightMarkers_Reset(void *);
+void MagicDusts_Reset(void *);
+void ShrineEffects_Reset(void *);
+void WorldSparks_Reset(void *);
+void ZombiesRising_Reset(void *);
+void BloodPools_Reset(void *);
+void Steams_Reset(void *);
 void fn_802914a8(void *);
 
 void WorldEffects_Reset(Effects_188 *o) {
-    fn_80212338(o->m_fires);
-    fn_8021f5ec(o->m_blood_pools);
-    fn_8021edc0(o->m_zombies_rising);
-    fn_802118a0(o->m_explosion_rings);
-    fn_80214534(o->m_magic_dusts);
-    fn_8021373c(o->m_highlights);
-    fn_8021c464(o->m_shrines);
-    fn_8021cf78(o->m_sparks);
-    fn_80280a8c(o->m_steams);
+    WorldFires_Reset(o->m_fires);
+    BloodPools_Reset(o->m_blood_pools);
+    ZombiesRising_Reset(o->m_zombies_rising);
+    ExplosionRings_Reset(o->m_explosion_rings);
+    MagicDusts_Reset(o->m_magic_dusts);
+    HighlightMarkers_Reset(o->m_highlights);
+    ShrineEffects_Reset(o->m_shrines);
+    WorldSparks_Reset(o->m_sparks);
+    Steams_Reset(o->m_steams);
     fn_802914a8(o->m_priestess_steams);
 }

@@ -4,7 +4,7 @@
 
 struct Entity;
 extern char D_8038d9e0[];
-extern "C" void fn_800dfb4c(char *);
+extern "C" void SceneLighting_ResetLetterbox(char *);
 /* the last checkpoint reached; the one object is at 0x804575a0 */
 struct RestartPoint {
     Entity *checkpoint;
@@ -14,7 +14,7 @@ struct RestartPoint {
 };
 void RestartPoint::Reset() {
     checkpoint = 0;
-    fn_800dfb4c(D_8038d9e0);
+    SceneLighting_ResetLetterbox(D_8038d9e0);
     x4 = 6;
     user = 0;
 }

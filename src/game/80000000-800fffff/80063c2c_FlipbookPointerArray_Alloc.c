@@ -15,9 +15,9 @@ static const char *const unitText[] = {
 typedef struct Flipbook Flipbook;
 typedef struct FlipbookPointerArray { Flipbook **data; int count; } FlipbookPointerArray;
 extern char D_80316CB0[];    /* memory name of the unit */
-extern void *fn_80268b30(u32 size, char *name, const char *file, int line, int align);
+extern void *Memory_Alloc(u32 size, char *name, const char *file, int line, int align);
 void FlipbookPointerArray_Alloc(FlipbookPointerArray *array, int count, const char *name) {    /* name: every caller passes one in r5, or 0; not read here */
-    Flipbook **data = (Flipbook **)fn_80268b30(count * sizeof(Flipbook *), D_80316CB0, "GC_HW2_Release_Prefix.h", 56, 4);
+    Flipbook **data = (Flipbook **)Memory_Alloc(count * sizeof(Flipbook *), D_80316CB0, "GC_HW2_Release_Prefix.h", 56, 4);
     array->data = data;
     array->count = count;
 }

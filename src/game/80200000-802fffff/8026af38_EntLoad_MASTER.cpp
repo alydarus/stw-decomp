@@ -3,8 +3,8 @@
  * record at u->x0, allocate 0x24 bytes (operator new 0x1b8d09) and run the constructor 0x129a10 only when the block is
  * not null, then the name (s->x38 + record->x3c), the value at +0x40 and the flag record->x44 == 1 kept as a byte
  * (Xbox [ebp-9]); with the flag set, 0x133c30 (GC EntityManager_apply_master_options) and u->scripted_masters++; always u->masters++; finally the init call
- * 0x129220 (GC Ent_ACT_JOIN_SQUAD_init) with u->x4->x28, the three values, and the new object is returned.
- * The allocation is the prefix-header helper as in 8027d904: fn_80268b30 with D_8033e328, the header name at
+ * 0x129220 (GC Ent_MASTER_init) with u->x4->x28, the three values, and the new object is returned.
+ * The allocation is the prefix-header helper as in 8027d904: Memory_Alloc with D_8033e328, the header name at
  * D_8030daf8 + 0x1c2 and line 0x33. The 0x24-byte object: Ent3_ctor_80176724 writes up to +0x20 and returns it
  * (8026af84 keeps r3); new_Ent3 is that new-expression written with the catalogue names (operator new, then the
  * constructor on a non-null block, its result kept: Xbox temporaries [ebp-0x18]/[ebp-0x20]). S and U are the type
@@ -25,13 +25,13 @@ struct U { Rec *x0; Sq *x4; char p8[0x58 - 8]; int scripted_masters; int masters
 
 extern char D_8033e328[];
 extern char D_8030daf8[];
-extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
+extern "C" void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
 extern "C" Ent3 *__ct__10Ent_MASTERFv(Ent3 *e);
 extern "C" void EntityManager_apply_master_options(S *s, Rec *r);
-extern "C" void Ent_ACT_JOIN_SQUAD_init(Ent3 *e, s32 arg1, s32 arg2, s32 arg3, bool flag);
+extern "C" void Ent_MASTER_init(Ent3 *e, s32 arg1, s32 arg2, s32 arg3, bool flag);
 
 static inline void *alloc_8026af38(u32 size) {
-    return fn_80268b30(size, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    return Memory_Alloc(size, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
 }
 
 /* new Ent3: operator new, then the constructor on a non-null block (Xbox 0x13a511..0x13a538) */
@@ -52,6 +52,6 @@ extern "C" Ent3 *fn_8026af38(S *s, U *u) {
         u->scripted_masters++;
     }
     u->masters++;
-    Ent_ACT_JOIN_SQUAD_init(e, u->x4->x28, name, value, one);
+    Ent_MASTER_init(e, u->x4->x28, name, value, one);
     return e;
 }

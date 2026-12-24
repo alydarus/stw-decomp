@@ -14,9 +14,9 @@ extern "C" {
 extern void *sda_m62a8;
 void fn_80021120(ActivitySlot *a, f32 *at, int mode);
 void PowerState_spend_rage(PowerState *p, int cost);
-void fn_802585cc(void *fx, int id);
+void Ares_FlareEffect0(void *fx, int id);
 void Health_break_shield(Health *h, int a);
-void fn_8015e46c(Character *c, int sound, int a);
+void SoundSystem_PlayCharacterSound(Character *c, int sound, int a);
 void Character_SpawnShieldDebris(Character *c, Character *by);
 void CountHit__7TacticsFP9Character(Health *h, Character *by);
 void Character_notify_ai_of_hit(Character *c, Character *by, int how);
@@ -44,7 +44,7 @@ static inline void hit_shield(Character *c, u8 breakable, int dmg)
         c->health.shield_strength -= dmg;
         if (c->health.shield_strength <= 0) {
             Health_break_shield(&c->health, 0);
-            fn_8015e46c(c->health.owner, 0x20, -1);
+            SoundSystem_PlayCharacterSound(c->health.owner, 0x20, -1);
         }
     }
 }
@@ -56,7 +56,7 @@ extern "C" bool character_missile_block_check(Character *c, f32 *at, Character *
         set_0812(&c->activity);
         fn_80021120(&c->activity, at, 1);
         if (shooter && heavy) PowerState_spend_rage(shooter->power, 100);
-        if (sda_m62a8) fn_802585cc(sda_m62a8, 0x28);
+        if (sda_m62a8) Ares_FlareEffect0(sda_m62a8, 0x28);
         return true;
     }
     if (!heavy && c->health.stats->flags7b.b0 && c->health.mode != 6 && !ignores_hits(c)) {

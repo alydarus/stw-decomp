@@ -9,7 +9,7 @@ struct Q { virtual void a0(); virtual void a1(); virtual void a2(); virtual void
 struct Pp { virtual void b0(); virtual void b1(); virtual void b2(); virtual void b3(); virtual void b4(); virtual void b5(); virtual void b6(); virtual void b7(); virtual void b8(); virtual void b9(); virtual void b10(); virtual void b11(); virtual void b12(); virtual void b13(); virtual void b14(); virtual void b15(); virtual void b16(); virtual void b17(); virtual void b18(); virtual void b19(); virtual void b20(); virtual void b21(); virtual void b22(); virtual void b23(); virtual void b24(); virtual void b25(); virtual void b26(); virtual void b27(); virtual void b28(); virtual void b29(); virtual void b30(); virtual void b31(); virtual void b32(); virtual void b33(); virtual void b34(); virtual void b35(); virtual void b36(); virtual void b37(); virtual void b38(); virtual void b39(); virtual void b40(); virtual void b41(); virtual void b42(); virtual Q *q(); };
 struct PlayerProgress { char pad[0x20]; float f; unsigned char flag; char pad2[0xd0 - 0x25]; char sub[4]; };
 extern "C" void PlayerProgress_UpdateTimers(PlayerProgress *); extern "C" void Character_ClearVipMode(Character *, int); extern "C" void Character_AlertIdleEnemies(Character *); extern "C" void Score_update(void *); extern "C" void PowerState_update(void *);
-extern "C" void fn_8022af2c(void *); extern "C" void Character_UpdateUsePrompt(Character *);
+extern "C" void Ent_DESTRUCTABLE_UpdateAimPulse(void *); extern "C" void Character_UpdateUsePrompt(Character *);
 static inline bool chk(PlayerProgress *z) { bool b = false; if (z->flag) { if (z->f <= 0.0f) b = true; } return b; }
 extern "C" void Character_UpdatePlayer(Character *o) {
     PlayerProgress_UpdateTimers(o->progress);
@@ -17,6 +17,6 @@ extern "C" void Character_UpdatePlayer(Character *o) {
     Character_AlertIdleEnemies(o);
     Score_update(o->progress->sub);
     PowerState_update(o->power);
-    if (((Pp *)o->x5f0)) { Q *q = ((Pp *)o->x5f0)->q(); if (q) { fn_8022af2c(q->q160()); } }
+    if (((Pp *)o->x5f0)) { Q *q = ((Pp *)o->x5f0)->q(); if (q) { Ent_DESTRUCTABLE_UpdateAimPulse(q->q160()); } }
     Character_UpdateUsePrompt(o);
 }

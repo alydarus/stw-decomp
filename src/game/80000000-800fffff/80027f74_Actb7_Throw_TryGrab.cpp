@@ -14,7 +14,7 @@
  * Actb7_Throw_TurnSideways: GC 0x80027fc0..0x80027fd4 passes the activity and comparison result; 0x80029658 tests its low byte.
  * CombatActivity_FollowTarget: GC 0x80027fdc passes the activity and 0x8002315c reads its owner at +4.
  * fn_802d1ea0: GC 0x800280c8..0x800280d0 passes dx and dz; 0x802d1eac forwards them to 0x802cf290, which saves f2/f1 as doubles.
- * fn_8015e46c: GC 0x80028464..0x8002846c supplies sound 0x2e and type -1; 0x8015e4a8 reads the default type from the owner.
+ * SoundSystem_PlayCharacterSound: GC 0x80028464..0x8002846c supplies sound 0x2e and type -1; 0x8015e4a8 reads the default type from the owner.
  * clr_set: GC 0x800287a4 passes the activity; 0x800288f0 reads its target at +0x18.
  * GC 0x80028484..0x800284a8 holds one target pointer for three flag stores; Xbox 0x725d3/0x725da holds the owner across the flag and angle stores.
  */
@@ -67,7 +67,7 @@ double atan2(double, double);
 s32 Rng_int(u32 *seed, s32 n);
 void ActorAnimView_CaptureBlendPose(N *p);
 void MatrixBlock_StartClip(N *p, N *q);
-void fn_8015e46c(O *o, u32 snd0, int type);
+void SoundSystem_PlayCharacterSound(O *o, u32 snd0, int type);
 void Activities_StartThrown(S24c *t, O *p1, int p2, int p3);
 void Actb7_Throw_HurtVictim(A *p);
 }
@@ -156,7 +156,7 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
                 V3 c = v[0] - s->x4->pos;
                 if (magXZ2(a) < 0.64000005f || magXZ2(b) <= 1.21f * magXZ2(c)) {
                     int u;
-                    fn_8015e46c(s->x4, 0x2e, -1);
+                    SoundSystem_PlayCharacterSound(s->x4, 0x2e, -1);
                     s->x0_6 = 2;
                     {
                         O *q = s->x18;

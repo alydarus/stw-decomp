@@ -14,9 +14,9 @@ extern char D_dtor[0x40];
 extern int stricmp(void *, char *);
 extern void LadonEffects_InitSprites(char *, int, u8 *);
 extern void __destroy_new_array(void *, void *);
-extern void *fn_80268b30(u32, char *, char *, int, int);
+extern void *Memory_Alloc(u32, char *, char *, int, int);
 extern void *__construct_new_array(void *, char *, void *, int, u32);
-extern void fn_80268d78(void *);
+extern void Memory_Free(void *);
 extern void Init__12LadonEmitterFiPvPv(void *, int, char *, u8 *);
 extern void __ct__7EmitterFv(void);
 extern void __dt__7EmitterFv(void);
@@ -56,16 +56,16 @@ void LadonEffects_Init(O *o, int key, const Cfg *cfg) {
         o->x8 = 0;
     }
     if (n) {
-        void *m = fn_80268b30(n * 0x5fb0 + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
+        void *m = Memory_Alloc(n * 0x5fb0 + 0x10, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
         o->x8 = __construct_new_array(m, (char *)__ct__7EmitterFv, __dt__7EmitterFv, 0x5fb0, n);
     }
     n2 = o->x4;
     if (o->xc) {
-        fn_80268d78(o->xc);
+        Memory_Free(o->xc);
         o->xc = 0;
     }
     if (n2) {
-        o->xc = fn_80268b30(n2 * 4, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
+        o->xc = Memory_Alloc(n2 * 4, D_8031cc00, D_802f97c0 + 0x17a, 0x38, 4);
     }
     for (k = 0; k < o->x4; k++) {
         int sz;

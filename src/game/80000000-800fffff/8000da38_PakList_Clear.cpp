@@ -5,10 +5,10 @@
 #include "match/ctx.h"
 
 typedef unsigned int u32;
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);    /* allocates memory */
-extern "C" void fn_80268d78(void *);    /* frees memory */
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);    /* allocates memory */
+extern "C" void Memory_Free(void *);    /* frees memory */
 extern "C" char D_803115d0[];
-inline void operator delete(void *p) { fn_80268d78(p); }
+inline void operator delete(void *p) { Memory_Free(p); }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802df550
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -37,9 +37,9 @@ template <class E> struct Vec {
         u32 on = n;
         cap *= 2;
         n = 0;
-        arr = (E *)fn_80268b30(w << 2, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        arr = (E *)Memory_Alloc(w << 2, D_803115d0, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (u32 i = 0; i < on; i++) arr[n++] = old[i];
-        fn_80268d78(old);
+        Memory_Free(old);
     }
     void push(const E &t) {
         if (n == cap) grow();

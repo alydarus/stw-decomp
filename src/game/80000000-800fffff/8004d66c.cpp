@@ -19,11 +19,11 @@ extern Character *g_player;
 extern unsigned char D_803d6c24[];
 extern "C" bool Rage_is_active(void *power);
 extern "C" void Character_RumbleLong(Character *c);
-extern "C" void fn_8015e46c(Character *c, int id, int arg);
+extern "C" void SoundSystem_PlayCharacterSound(Character *c, int id, int arg);
 extern "C" void Speech_react_to_hit(Character *c);
 extern "C" void Speech_say_line5_if_near(Character *c);
 extern "C" void PowerState_record_hit(void *power, Character *c);
-extern "C" void fn_8015a234(Character *a, Character *b);
+extern "C" void SoundSystem_PlayMeleeHitSounds(Character *a, Character *b);
 extern "C" bool attack_comes_from_front(Character *victim, void *pt);
 extern "C" void ScoreCounters_AddEvent(void *s, int k);
 extern "C" void Character_RumbleShort(Character *c);
@@ -31,9 +31,9 @@ extern "C" bool Character_TakeSimpleDamage(Character *c, int dmg, Character *by)
 extern "C" int Character_ApplyDamage(Character *c, int dmg, Character *by, int force);
 extern "C" void Character_SpawnShieldSparks(Character *v, Character *a, int x);
 extern "C" void Character_SpawnHeadSparks(Character *v, Character *a);
-extern "C" void fn_80159fc0(int k, Character *v);
+extern "C" void SoundSystem_PlayWeaponSound(int k, Character *v);
 extern "C" void fn_800210a4(void *act, Character *a, int k, int t);
-extern "C" void fn_8020100c(void *t, Character *a, Character *b);
+extern "C" void Plasma_StartShieldBolt(void *t, Character *a, Character *b);
 extern "C" void PowerState_spend_rage(void *power, int v);
 extern "C" void Character_SpawnBlockSparks(Character *v, Character *a);
 extern "C" void Tactics_CountHitTaken(Health *h, int k, Character *a);
@@ -55,7 +55,7 @@ static inline void EndActivity(Character *c) {
 /* the voice of the one that was hit, and the mark on the screen */
 static inline void ShowHit(Character *hit, Character *by) {
     if (!FB(hit->flags23a)->b02) {
-        fn_8015e46c(hit, 0xf, -1);
+        SoundSystem_PlayCharacterSound(hit, 0xf, -1);
         if (by) {
             if (by == g_player) Speech_react_to_hit(hit);
             else Speech_say_line5_if_near(by);
@@ -71,7 +71,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
             if (self->char_type == 0) Character_RumbleLong(self);
             ShowHit(a, self);
             PowerState_record_hit(self->power, a);
-            fn_8015a234(a, self);
+            SoundSystem_PlayMeleeHitSounds(a, self);
             return true;
         }
     }
@@ -80,7 +80,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
         if (!shielded) {
             PowerState_record_hit(a->power, self);
             ShowHit(self, a);
-            fn_8015a234(a, self);
+            SoundSystem_PlayMeleeHitSounds(a, self);
         }
     }
     return false;
@@ -136,7 +136,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
     p[2] = 0.0f;
     if (a->char_type == 0 || self->char_type == 0) Character_SpawnShieldSparks(self, a, 0);
     if (a->char_type == 0 && ((int *)a->anim.skeleton)[0x61c / 4] == 0x54) Character_SpawnHeadSparks(self, a);
-    fn_80159fc0(5, self);
+    SoundSystem_PlayWeaponSound(5, self);
     ShowHit(self, a);
     {
         unsigned short blow;
@@ -154,11 +154,11 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     p[2] = z;
                     imp = 0x15;
                     Tactics_CountHitTaken(&self->health, 3, a);
-                    fn_8020100c(D_803d6c24, a, self);
+                    Plasma_StartShieldBolt(D_803d6c24, a, self);
                 } else {
                     EndActivity(self);
                     fn_800210a4(&self->activity, a, 4, 0x32);
-                    fn_8020100c(D_803d6c24, self, a);
+                    Plasma_StartShieldBolt(D_803d6c24, self, a);
                     PowerState_spend_rage(self->power, 100);
                     return;
                 }

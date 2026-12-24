@@ -58,7 +58,7 @@ double sin(double);
 void Character_AddAirControl(Character *, V4 *);
 void FxHandle_stop(void *);
 void FxHandle_play(void *, V4 *);
-void fn_80204340(char *, int, Character *);
+void SoundEvents_PlayOnCharacter(char *, int, Character *);
 void PlayerInput_UpdatePowerCharge(Control *);
 void PlayerInput_SwitchWeapon(Control *);
 void PlayerInput_UpdateMovement(Control *c);
@@ -179,7 +179,7 @@ void PlayerInput_UpdateMovement(Control *c) {
                 power->x0.b6 = 0;
                 FxHandle_stop(c->shield);
                 if (c->flags_b8.b1) {
-                    fn_80204340(D_803af484, 0x17, c->fighter);
+                    SoundEvents_PlayOnCharacter(D_803af484, 0x17, c->fighter);
                     c->flags_b8.b1 = 0;
                 }
             } else if (!c->flags_b8.b1) {

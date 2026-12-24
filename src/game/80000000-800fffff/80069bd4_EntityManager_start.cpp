@@ -41,7 +41,7 @@ extern Character *D_80478578;
 void EntityManager_log(EntityManager *m, const char *s);
 void KillzoneLinks_clear(void);
 void Reset__12RestartPointFv(S_804575a0 *p);
-void fn_8020599c(S_803d837c *p);
+void SceneLightingState_Reset(S_803d837c *p);
 u8 fn_800dc374(S_8038d3c8 *p);
 }
 
@@ -121,7 +121,7 @@ extern "C" void EntityManager_start(EntityManager *m) {
             m->entities[i]->Start();
         }
     }
-    fn_8020599c(&D_803d837c);
+    SceneLightingState_Reset(&D_803d837c);
     m->flush();
     m->defer();
 }

@@ -22,7 +22,7 @@ struct HydrafirePool {
 
 };
 
-extern "C" void fn_8027ace4(Item *);
+extern "C" void HydrafireEffect_Reset(Item *);
 
 static inline void body(HydrafirePool *p, int z) {
 
@@ -36,7 +36,7 @@ static inline void body(HydrafirePool *p, int z) {
 
     for (i = 0; (u8)i < n; i++) {
 
-        fn_8027ace4(p->items[(u8)i]);
+        HydrafireEffect_Reset(p->items[(u8)i]);
 
         p->count = p->count - 1;
 

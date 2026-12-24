@@ -9,9 +9,9 @@ struct G2 { u8 a, b; };
 extern G2 sda13_m7068;
 extern "C" {
 void fn_80163a2c(CF *, f32 *);
-void fn_80148548(char *, f32 *);
+void CameraDeadZone_Apply(char *, f32 *);
 void Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(char *, f32, V4 *, f32 *, V4 *);
-void fn_80148bc0(CF *, f32);
+void CameraFollow_update_predicted_point(CF *, f32);
 }
 static inline bool Dbg() { return sda13_m7068.b || sda13_m7068.a; }
 extern "C" void fn_80148a10(CF *t) {
@@ -32,7 +32,7 @@ extern "C" void fn_80148a10(CF *t) {
         out.z = p[2];
         out.w = p[3];
     } else {
-        fn_80148548(t->dead, p);
+        CameraDeadZone_Apply(t->dead, p);
         Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(t->spring, -1.0f, &t->pos, p, &out);
     }
     eps = 0.001f;
@@ -48,5 +48,5 @@ extern "C" void fn_80148a10(CF *t) {
     if (!same) {
         t->pos = out;
     }
-    fn_80148bc0(t, 0.175f);
+    CameraFollow_update_predicted_point(t, 0.175f);
 }

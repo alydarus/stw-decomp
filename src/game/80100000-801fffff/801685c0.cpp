@@ -7,7 +7,7 @@
  * objects in order. Each object's class comes from the vtables its constructor stores (base first, then its own), the
  * virtual lists from those tables (80325334: 11 entries, the second pure; 80325220: 44; 8032530c: 8).
  * Camera layout: pos, dist, minDist .. yaw as in 80169f04, which is OrbitCamera::v0.
- * fn_80148514 takes a third parameter, a float: it stores f1 at 8014852c.
+ * CameraDeadZone_Reset takes a third parameter, a float: it stores f1 at 8014852c.
  * ORIGINAL READS UNSET VALUE: the w of its vector argument (read at 80148530) is never set at 8016866c-80168674 and
  * 80168978-80168980.
  * Other names are guesses or the address of the vtable.
@@ -42,10 +42,10 @@ struct Track {
         x1c = 0.3f;
     }
 };
-extern "C" void fn_80148514(Track *t, const V4 &v, f32 x18);
+extern "C" void CameraDeadZone_Reset(Track *t, const V4 &v, f32 x18);
 inline Track::Track() : x0(0.0f), x4(0.0f), x8(-1.0f), xc(0.0f), x10(0.0f), x14(-1.0f), camera(0)
 {
-    fn_80148514(this, V4(0.0f, 0.0f, 0.0f), 0.0f);
+    CameraDeadZone_Reset(this, V4(0.0f, 0.0f, 0.0f), 0.0f);
 }
 
 /* part of three of the objects: +0x90, +0x3c and +0x70 */

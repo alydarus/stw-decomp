@@ -22,9 +22,9 @@ typedef struct PointLights {
     u16 fixed_used;
 } PointLights;
 extern s32 sda13_m7580;         /* how many lights are active */
-void FUN_8020c060(s32 id);
+void HwLights_Free(s32 id);
 
 void PointLight_ReleaseId(PointLight *light) {
     sda13_m7580--;
-    FUN_8020c060(light->id);
+    HwLights_Free(light->id);
 }

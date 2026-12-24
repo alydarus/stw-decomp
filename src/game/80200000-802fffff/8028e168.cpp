@@ -37,11 +37,11 @@ void memset(void *, int, u32);
 char *LevelPak_GetName(void);
 int sprintf(char *, const char *, ...);
 u32 strlen(const char *);
-void *fn_80268b30(int, const char *, const char *, int, int);
+void *Memory_Alloc(int, const char *, const char *, int, int);
 char *strcpy(char *, const char *);
-int fn_801aecac(char *);
+int FileStream_Preload(char *);
 }
-static inline void run(char *s) { PackedFile o; o.load(UNI_STRING(s).c_str()); o.Close(); fn_801aecac(s); }
+static inline void run(char *s) { PackedFile o; o.load(UNI_STRING(s).c_str()); o.Close(); FileStream_Preload(s); }
 struct M {
     char pad[0x20]; int x20; void *x24[4]; char *x34[4]; Str x44;
     void load(P *p);
@@ -59,7 +59,7 @@ void M::load(P *p) {
             memset(buf, 0, 200);
             sprintf(buf, "DATA\\ENV\\%s\\CUTSCENE\\%s", LevelPak_GetName(), p->names[i]);
             n = strlen(buf);
-            x34[i] = (char *)fn_80268b30(n + 1, D_803403c0, "entity_classes_mocap.cpp", 0x49, 4);
+            x34[i] = (char *)Memory_Alloc(n + 1, D_803403c0, "entity_classes_mocap.cpp", 0x49, 4);
             memset(x34[i], 0, n + 1);
             strcpy(x34[i], buf);
             {
@@ -67,7 +67,7 @@ void M::load(P *p) {
                 PackedFile o;
                 o.load(UNI_STRING(s).c_str());
                 o.Close();
-                fn_801aecac(x34[i]);
+                FileStream_Preload(x34[i]);
             } 
         }
     }

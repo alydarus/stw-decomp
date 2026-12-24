@@ -25,11 +25,11 @@ static const char *const pre_[] = {
 "GC_HW2_Release_Prefix.h"
 };
 extern "C" char D_8032ea68[];
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
-extern "C" void fn_80268d78(void *);
-extern "C" void fn_801a8000(void);
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+extern "C" void Memory_Free(void *);
+extern "C" void ParticleEmitterState_ctor(void);
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E {
     short a, b, c; float x8, xc, x10, x14, x18, x1c, x20; int x24; float x28; int x2c, x30;
     E &operator=(const E &o) {
@@ -37,8 +37,8 @@ struct E {
         x24 = o.x24; x28 = o.x28; x2c = o.x2c; x30 = o.x30; return *this;
     }
 };
-static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 0x34 + 0x10), (void *)fn_801a8000, 0, 0x34, c); }
-static inline void delarr(E *p) { if (p) fn_80268d78((char *)p - 0x10); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 0x34 + 0x10), (void *)ParticleEmitterState_ctor, 0, 0x34, c); }
+static inline void delarr(E *p) { if (p) Memory_Free((char *)p - 0x10); }
 struct ParticleEmitterStateList { int n; E *d; void Push(const E &v); };
 void ParticleEmitterStateList::Push(const E &v) {
     E *tmp = 0;

@@ -1,0 +1,12 @@
+/* Ent_MEDUSA_BLAST_GetPosition @ 8009a678  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+   In the class table at 0x8031b7c4. */
+#include "match/ctx.h"
+
+typedef struct {
+    char p0[0x20];
+    int x20;
+} Object_8009a678;
+
+void *Ent_MEDUSA_BLAST_GetPosition(Object_8009a678 *p) {
+    return &p->x20;
+}

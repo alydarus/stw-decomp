@@ -80,10 +80,10 @@ extern "C" f32 sda_m7528;
 extern "C" f32 sda_m7fd8;
 extern "C" void Tactics_PostNote40000(void *, int, int);
 extern "C" void Burns_ExtinguishSoon(void *, Character *, f32);
-extern "C" void fn_8015e46c(Character *, int, int);
+extern "C" void SoundSystem_PlayCharacterSound(Character *, int, int);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" void fn_800a040c(void *, V4 *);
+extern "C" void Tactics_NotifyRoll(void *, V4 *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
@@ -122,7 +122,7 @@ Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)
     dir = dir_;
     Tactics_PostNote40000(&c->health, 1, 1);
     if (c->flags239.b6) Burns_ExtinguishSoon(D_803c8678, c, 0.5f);
-    fn_8015e46c(c, 0x2c, -1);
+    SoundSystem_PlayCharacterSound(c, 0x2c, -1);
     if (dir_) setanim(c, 0x26, 1);
     else setanim(c, 0x27, 1);
     c->flags233.b7 = 1;
@@ -162,6 +162,6 @@ Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)
         f32 inv = 1.0f / anim(c)->len;
         c->vel = o * inv;
     }
-    fn_800a040c(&c->health, &dst);
+    Tactics_NotifyRoll(&c->health, &dst);
 }
 void use_d(Character *c, Character *t, u8 d, f32 a) { new Act1e_RollAround(c, t, d, a); }

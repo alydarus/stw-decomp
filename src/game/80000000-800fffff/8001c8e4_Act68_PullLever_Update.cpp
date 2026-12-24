@@ -40,7 +40,7 @@ void ActorAnimView_CaptureBlendPose(Tm *);
 void MatrixBlock_StartClip(Tm *, Tm *);
 void AnimClip_SumRootMotion(Anim *, V3 *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(void *, V3 *);
-void fn_8015e46c(Owner *, int, int);
+void SoundSystem_PlayCharacterSound(Owner *, int, int);
 double cos(double);
 double sin(double);
 double __frsqrte(double);
@@ -155,7 +155,7 @@ void Act68_PullLever::Update() {
         loop(owner, x10);
         x3c->kick();
         x43 = 1;
-        fn_8015e46c(owner, 0xe, -1);
+        SoundSystem_PlayCharacterSound(owner, 0xe, -1);
     }
     if (!x41) {
         f32 to = x34;

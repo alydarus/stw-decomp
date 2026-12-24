@@ -7,11 +7,11 @@
 
 typedef unsigned char u8;
 typedef float f32;
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 extern "C" void Release__11TextureFileFv(void *);
 extern "C" void Free__13CharacterMeshFv(void *);
-extern "C" void fn_80258328(void);    /* frees the band that 802582cc makes */
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Ares_Delete(void);    /* frees the band that 802582cc makes */
+inline void operator delete(void *p) { Memory_Free(p); }
 struct Character;
 struct ModelTable { struct Skeleton *model[10]; u8 x28; };
 struct Interface1 { virtual void a() = 0; };
@@ -72,5 +72,5 @@ AresKind::~AresKind() {
     body.Release();
     extras.Release();
     shadow.mesh.Free();
-    fn_80258328();
+    Ares_Delete();
 }

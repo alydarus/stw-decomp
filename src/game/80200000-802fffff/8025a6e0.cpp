@@ -18,9 +18,9 @@ extern "C" Mg *sda_m69c0;
 extern "C" void *sda_m6a54;
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" int fn_802638ac(void *, int, f32, Character *);
+extern "C" int AresFires_Start(void *, int, f32, Character *);
 extern "C" u8 SpriteEffectsManager_IsValidHandle(void *, void *);
-extern "C" void fn_80193f64(void *, void *, int, f32);
+extern "C" void SpriteEffectsManager_BoostEffect(void *, void *, int, f32);
 static inline void play(Character *a, int s, f32 t, f32 r, u8 loop)
 {
     if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
@@ -42,7 +42,7 @@ static inline void play(Character *a, int s, f32 t, f32 r, u8 loop)
 static inline void ensure(Gm *g)
 {
     if (g->xe8 == -1) {
-        g->xe8 = fn_802638ac(sda_m69c0->x124, 0, -1.0f, g->xc8);
+        g->xe8 = AresFires_Start(sda_m69c0->x124, 0, -1.0f, g->xc8);
         g->xec = 0;
     }
     g->xf0 = 1;
@@ -58,7 +58,7 @@ static inline void setn(Gm *g, int n)
         for (i = 0; i < 0x20; i++) {
             if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4)))))
                 return;
-            fn_80193f64(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4))), k, 2.5f);
+            SpriteEffectsManager_BoostEffect(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4))), k, 2.5f);
         }
     }
 }
@@ -96,7 +96,7 @@ Actc6_SpawnClones::Actc6_SpawnClones(Character *o, u8 c) : Activity(o, 0xc6) {
         o->flags236.b2 = 1;
         o->flags236.b5 = 0;
         x15 = 1;
-        x10 = fn_802638ac(sda_m69c0->x124, 0, -1.0f, o);
+        x10 = AresFires_Start(sda_m69c0->x124, 0, -1.0f, o);
     }
     x14 = 0;
 }

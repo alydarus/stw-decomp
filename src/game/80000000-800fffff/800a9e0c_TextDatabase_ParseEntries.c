@@ -6,7 +6,7 @@ typedef unsigned int u32;
 typedef struct { char p[0x10]; char *x10; char **x14; char p18[4]; char *x1c; char **x20; int x24; } T;
 extern char D_802f59a0[];
 extern char D_8031bc78[];
-extern void *fn_80268b30(u32, char *, const char *, int, int);
+extern void *Memory_Alloc(u32, char *, const char *, int, int);
 extern char *Find__4TextFPcc(T *, char *, int);
 extern void memcpy(void *, void *, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
@@ -43,10 +43,10 @@ void TextDatabase_ParseEntries(T *o, char *str) {
         char *s, *e;
         int k;
         if (!(u8)cnt) {
-            o->x10 = fn_80268b30(la, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
-            o->x14 = fn_80268b30(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
-            o->x1c = fn_80268b30(lb, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
-            o->x20 = fn_80268b30(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->x10 = Memory_Alloc(la, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->x14 = Memory_Alloc(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->x1c = Memory_Alloc(lb, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
+            o->x20 = Memory_Alloc(n * 4, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4);
             o->x24 = n;
         }
         n = 0;

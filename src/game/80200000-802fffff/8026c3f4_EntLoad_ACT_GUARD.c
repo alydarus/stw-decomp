@@ -22,14 +22,14 @@ s32 fn_8002ecd4(void *, void *, void *);
 s32 EntityZone_add_entity(void *, void *);
 void *Ent_ACT_GUARD_ctor(void *);
 s32 Ent_ACT_GUARD_init(void *, s32, s32, s32, s32, s32, s32);
-void *fn_80268b30(s32, void *, void *, s32, s32);
+void *Memory_Alloc(s32, void *, void *, s32, s32);
 void *fn_8026c3f4(S8026c3f4 *arg0, S8026c3f4b **arg1) {
     s32 temp_r0;
     s32 temp_r5;
     char *var_r30;
     S8026c3f4b *temp_r29;
 
-    var_r30 = fn_80268b30(0x80, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r30 = Memory_Alloc(0x80, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r30 != 0) {
      var_r30 = Ent_ACT_GUARD_ctor(var_r30);
     }

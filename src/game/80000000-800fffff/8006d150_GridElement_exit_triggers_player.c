@@ -9,7 +9,7 @@ typedef struct { void *owner; V3 min, max; } B;
 typedef struct { void *owner; float lo, hi; } H;
 typedef struct { char p[0x68]; B *boxes; u32 box_count; H *bands; u32 band_count; } O;
 extern void check_crossing__11TriggerAreaFP9CharacterUc(void *, void *, int);
-extern u8 Entity_803301E8_enabled_this_frame(void *);
+extern u8 TriggerArea_enabled_this_frame(void *);
 static inline u8 inBoxP(B *b, V3 *p) {
     u8 r = 0;
     if (b->min.x <= p->x && p->x <= b->max.x && b->min.z <= p->z && p->z <= b->max.z && b->min.y <= p->y && p->y <= b->max.y) r = 1;

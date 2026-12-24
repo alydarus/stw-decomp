@@ -12,11 +12,11 @@ extern char sda_m6630;
 extern u8 D_803caaec[];
 extern u8 D_803cab44[];
 extern u32 D_8038ca98[];
-extern int fn_802060e0(void *);
+extern int Rng_percent(void *);
 extern u32 __cvt_fp2unsigned(float);
-extern u8 fn_8015b128(int);
-extern u8 fn_8015b440(int);
-extern void fn_8015e46c(Character *, int, int);
+extern u8 SoundStreams_IsPlaying(int);
+extern u8 SoundStreams_IsStarting(int);
+extern void SoundSystem_PlayCharacterSound(Character *, int, int);
 static inline void clr(Character **c, int z) {
     int i;
     for (i = z; i < 6; i++) c[i] = (Character *)z;
@@ -26,7 +26,7 @@ static inline Character *pick(Character **c) {
     for (k = 0; k < 6; k++) {
         Character *e;
         e = c[k];
-        if (e && fn_802060e0(&sda_m6630) < D_803cab44[k]) return e;
+        if (e && Rng_percent(&sda_m6630) < D_803cab44[k]) return e;
     }
     return 0;
 }
@@ -35,7 +35,7 @@ static inline void act(const Character *e) {
     if (e) {
     b = e->alliance_group;
     sda_m68a8 = __cvt_fp2unsigned(sda_m8000);
-    if (!(D_8038ca98[b] & (1 << sda_m7708->alliance_group)) && !fn_8015b128(3) && !fn_8015b440(3)) fn_8015e46c(((Character *)e), 10, -1);
+    if (!(D_8038ca98[b] & (1 << sda_m7708->alliance_group)) && !SoundStreams_IsPlaying(3) && !SoundStreams_IsStarting(3)) SoundSystem_PlayCharacterSound(((Character *)e), 10, -1);
     }
 }
 void Speech_react_to_hit(Character *self) {

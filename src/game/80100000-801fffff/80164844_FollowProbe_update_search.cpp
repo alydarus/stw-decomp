@@ -36,14 +36,14 @@ struct FollowProbe {
     int state;
     void update_search(void *target);
 };
-extern "C" void fn_80164c38(FollowProbe *, void *);
+extern "C" void FollowProbe_try_new_eye(FollowProbe *, void *);
 extern "C" void check_view__11FollowProbeFPv(FollowProbe *, void *);
 void FollowProbe::update_search(void *target) {
     if (unit->brain->v30()) {
         state = 1;
         if (unit->brain->v3c()) unit->brain->v74();
     } else if (state != 1) {
-        fn_80164c38(this, target);
+        FollowProbe_try_new_eye(this, target);
     } else {
         check_view__11FollowProbeFPv(this, target);
     }

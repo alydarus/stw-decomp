@@ -1,5 +1,5 @@
-/* ent_7slots.h - the object with seven slots reset by 80149234 / 8014930c (built by EntLoad_UNKNOWN_94 8026d004 and
- * EntLoad_UNKNOWN_200 8027171c; its class name is not known). Its parts sit in the tables at +0x2ec (characters:
+/* ent_7slots.h - the object with seven slots reset by 80149234 / 8014930c (built by EntLoad_ACT_HYDRA_HEAD 8026d004 and
+ * EntLoad_HYDRA_MESSAGE 8027171c; its class name is not known). Its parts sit in the tables at +0x2ec (characters:
  * 8014a8a4 reads char_type) and +0x30c (children with a state word at +0x58: 8014a7b0, 8014a830, 8014a944), counted
  * by +0x20e and switched on by +0x2dc. +0x350 is the character that owns it (8014a218, 8014a600 read its health). */
 #ifndef MATCH_ENT_7SLOTS_H

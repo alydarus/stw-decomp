@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char D_80323258[];
 extern char D_802FA6D1[];
-void *fn_80268b30(s32, char *, char *, s32, s32);
+void *Memory_Alloc(s32, char *, char *, s32, s32);
 //@ 801ab6e4 EffectsManager_Free
 void CharacterEffects_Free(char *);
 void WorldEffects_Free(char *);

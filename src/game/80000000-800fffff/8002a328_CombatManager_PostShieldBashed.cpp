@@ -28,7 +28,7 @@ struct Nav_3c {
     u8 : 3;
 };
 
-/* Navigator (CombatManager +0x104, built by fn_80125414, 0xd0 bytes): +0x2c target, +0x3c bit 0x08 = target held
+/* Navigator (CombatManager +0x104, built by TargetModule_ctor, 0xd0 bytes): +0x2c target, +0x3c bit 0x08 = target held
  * by handle, +0x98 that handle (80125ba4 compares it with a character's uid). */
 struct TargetModule {
     u8 pad0[0x2c];

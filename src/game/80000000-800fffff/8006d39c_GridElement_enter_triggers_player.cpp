@@ -48,7 +48,7 @@ extern "C" void GridElement_enter_triggers_player(Zone *z, Character *m)
         if (b->contains(now)) {
             if (!b->contains(prev))
                 b->trig->check_crossing(m, 1);
-            else if ((u8)Entity_803301E8_enabled_this_frame(b->trig))
+            else if ((u8)TriggerArea_enabled_this_frame(b->trig))
                 b->trig->check_crossing(m, 1);
         }
     }
@@ -57,7 +57,7 @@ extern "C" void GridElement_enter_triggers_player(Zone *z, Character *m)
         if (n->contains(now.y)) {
             if (!n->contains(prev.y))
                 n->trig->check_crossing(m, 1);
-            else if ((u8)Entity_803301E8_enabled_this_frame(n->trig))
+            else if ((u8)TriggerArea_enabled_this_frame(n->trig))
                 n->trig->check_crossing(m, 1);
         }
     }

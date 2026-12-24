@@ -13,7 +13,7 @@ typedef struct R
 } R;
 extern R sda_m6630;
 extern int Rng_range(R *, int, int);
-extern void *fn_80268b30(int, void *, char *, int, int);
+extern void *Memory_Alloc(int, void *, char *, int, int);
 extern char D_8032eab8[];
 extern char D_80301058[];
 typedef struct E
@@ -74,7 +74,7 @@ static inline E *newE(u32 n)
 {
   E *a = 0;
   if (n)
-    a = fn_80268b30(n * sizeof(E), D_8032eab8, D_80301058 + 0x17e, 0x38, 4);
+    a = Memory_Alloc(n * sizeof(E), D_8032eab8, D_80301058 + 0x17e, 0x38, 4);
   return a;
 }
 static inline u8 eq4(Q *p, Q *q)

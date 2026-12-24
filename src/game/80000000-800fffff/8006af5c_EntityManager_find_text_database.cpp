@@ -12,8 +12,8 @@ extern "C" char D_80316e10[];
 extern "C" void *D_80361bf8[4];
 extern "C" void *__ct__12TextDatabaseFPvPci(void *, void *, char *, int);
 extern "C" int sda_m7f08;
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
-extern "C" void fn_80268d78(void *);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
+extern "C" void Memory_Free(void *);
 extern "C" int stricmp(const char *, const char *);
 extern "C" int TextManager_AddDatabase(void **, void *);
 extern "C" char D_802edc2c[];    /* "globals" at +0x929 */
@@ -29,8 +29,8 @@ static const char *pixelFormatName[18] = {
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 static const char *headerVerse = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline void *New(u32 s) { return fn_80268b30(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *New(u32 s) { return Memory_Alloc(s, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 struct TextDatabase {
     char p[0x28];
     TextDatabase(void *a, char *b, int c);
@@ -47,7 +47,7 @@ struct Vec {
             n = 0;
             data = (int *)Alloc((cap * 4 + 3) & ~3);
             for (i = 0; i < old; i++) data[n++] = od[i];
-            fn_80268d78(od);
+            Memory_Free(od);
         }
         data[n++] = v;
     }

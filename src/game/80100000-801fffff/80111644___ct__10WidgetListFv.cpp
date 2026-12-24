@@ -4,7 +4,7 @@
 
 typedef unsigned int u32;
 extern "C" const char D_80323258[];    /* "fe_menu.cpp" */
-extern "C" void *fn_80268b30(u32 size, const char *file, const char *header, int line, int);
+extern "C" void *Memory_Alloc(u32 size, const char *file, const char *header, int line, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -25,7 +25,7 @@ struct WidgetList {
     u32 room;
     u32 count;
     Widget **AllocArray(u32 n) {
-        return (Widget **)fn_80268b30((n * sizeof(Widget *) + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        return (Widget **)Memory_Alloc((n * sizeof(Widget *) + 3) & ~3, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     WidgetList();
 };

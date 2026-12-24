@@ -9,14 +9,14 @@ extern char D_8033E328[];
 
 void *__ct__12SquadManagerFv(void *);
 M2C_UNK Init__12SquadManagerFi(void *, s32);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_8026da60(char *arg0, S8026da60 **arg1) {
     void *var_r31;
     S8026da60 *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = fn_80268b30(0x40, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x40, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__12SquadManagerFv(var_r31);
     }

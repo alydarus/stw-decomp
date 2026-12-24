@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 // variant 3:  / for (u32 i = 0; i < 4; i++) { 
-extern "C" void fn_80268d78(void *);
+extern "C" void Memory_Free(void *);
 struct V { virtual ~V(); };
 struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -22,10 +22,10 @@ struct Ent_MOCAP_ENTITY : UpdateListEntity {
     void *arr[4];
     V *v;
     virtual void f10(); /* 0x8028e2f0 */ virtual void f14(); /* 0x8028e338 */ virtual void Trigger(EntityInterface *who); /* 0x8028e35c */ virtual void f1C(); /* 0x8028e604 */ virtual void f20(); /* 0x8028e624 */ virtual void OnEnable(); /* 0x8028e644 */ virtual void OnDisable(); /* 0x8028e664 */ virtual ~Ent_MOCAP_ENTITY();
-    void operator delete(void *p) { fn_80268d78(p); }
+    void operator delete(void *p) { Memory_Free(p); }
 };
 Ent_MOCAP_ENTITY::~Ent_MOCAP_ENTITY() {
     if (sda13_m6040 == this) sda13_m6040 = 0;
     if (v) delete v;
-    for (u32 i = 0; i < 4; i++) { if (arr[i]) { fn_80268d78(arr[i]); arr[i] = 0; } }
+    for (u32 i = 0; i < 4; i++) { if (arr[i]) { Memory_Free(arr[i]); arr[i] = 0; } }
 }

@@ -64,7 +64,7 @@ struct S_80155e18 {
 extern "C" M44 D_803a89d0;
 extern "C" s32 D_80351b98[];
 extern "C" Character *D_80478578;
-extern "C" S_80155e18 *fn_80155e18(void);
+extern "C" S_80155e18 *HydraHeads_Get(void);
 extern "C" void WeaponVolume_world_points_single(const s32 *kind, V4 *out, const M44 *m);
 extern "C" void WeaponVolume_world_points(const s32 *kind, s32 key, V4 *out, const M44 *m);
 /* returns a float that this caller ignores; the goal is read as four floats */
@@ -87,7 +87,7 @@ static inline M44 *bone_matrix(Character *c, s32 bone) {
 extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
     if (t->x14 != 6)
         return;
-    S_80155e18 *g = fn_80155e18();
+    S_80155e18 *g = HydraHeads_Get();
     if (t->base.owner != g->x24)
         return;
     Character *c = D_80478578;

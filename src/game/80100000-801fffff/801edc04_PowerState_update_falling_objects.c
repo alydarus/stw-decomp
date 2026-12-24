@@ -24,13 +24,13 @@ extern G D_80358f58;
 extern Fallers D_80455130;
 extern u32 D_8038ca98[];
 extern char sda_m6630;
-extern u8 fn_802850a4(Fallers *);
+extern u8 Fallers_HasFreeSlot(Fallers *);
 extern float Rng_float(char *);
 extern void Drop__7FallersFP9Character(Fallers *, Character *);
 extern u8 Update__7FallersFv(Fallers *);
 void PowerState_update_falling_objects(PowerState *o) {
     o->delay = o->delay - D_80360434.step;
-    if (o->delay <= 0.0f && !o->f7c.b0 && fn_802850a4(&D_80455130)) {
+    if (o->delay <= 0.0f && !o->f7c.b0 && Fallers_HasFreeSlot(&D_80455130)) {
         Character *e;
         u8 found = 0;
         G *g = &D_80358f58;

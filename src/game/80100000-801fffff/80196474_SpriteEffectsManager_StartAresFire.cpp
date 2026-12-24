@@ -5,7 +5,7 @@
 /* aresFire (+0x1fb0): 80192a3c builds it as effect type 29, which 80193aec names "ares fire"; the debug overlay
    8019ad50 prints its counts as "Ares fire", and its loader 80260b20 is in "ares_fire_effect.cpp". */
 /* Starts an effect and puts it into the first free slot of the effect table.
-   The effect comes back by value: fn_80260f34 builds it on its own stack and copies it to the address in r3.
+   The effect comes back by value: AresFirePool_Start builds it on its own stack and copies it to the address in r3.
    Add() is one function of the table: the same code ends 24 starters between 80194d78 and 80197dfc.
    Array has operator[]: the original adds the index to the table first and keeps 0xc and 0x7dc apart, as in 80194014.
    name has the size used in 801956f0, which ends the same way. */
@@ -32,7 +32,7 @@ struct EffectTable {
     int FreeSlot();
     int Add(const Effect *e);
 };
-extern "C" Effect fn_80260f34(void *, const Vec4 &, int, const Vec4 *);
+extern "C" Effect AresFirePool_Start(void *, const Vec4 &, int, const Vec4 *);
 /* writes the name of the effect type into the buffer */
 extern "C" void SpriteEffectsManager_GetTypeName(EffectTable *, const Effect *, char *);
 inline int EffectTable::FreeSlot() {
@@ -57,7 +57,7 @@ inline int EffectTable::Add(const Effect *e) {
 }
 extern "C" int SpriteEffectsManager_StartAresFire(EffectTable *o, int kind, const Vec4 *target) {
     if (o->aresFire && 500 - o->count >= 1) {
-        const Effect &e = fn_80260f34(o->aresFire, Vec4(0.0f, 0.0f, 0.0f), kind, target);
+        const Effect &e = AresFirePool_Start(o->aresFire, Vec4(0.0f, 0.0f, 0.0f), kind, target);
         if (e.system) return o->Add(&e);
     }
     return -1;

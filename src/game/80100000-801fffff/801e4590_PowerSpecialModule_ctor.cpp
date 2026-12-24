@@ -11,7 +11,7 @@
 #include "include/game_enums.h"
 
 typedef void (*Handler)();
-extern "C" void fn_801e5490(), PowerSpecialModule_stop_handler(), PowerSpecialModule_act_handler(), PowerSpecialModule_update_handler();    /* the four handlers stored below */
+extern "C" void PowerSpecialModule_reset_handler(), PowerSpecialModule_stop_handler(), PowerSpecialModule_act_handler(), PowerSpecialModule_update_handler();    /* the four handlers stored below */
 extern "C" float Rng_float(void *);
 extern int sda_m6630;
 extern PowerTask D_803cc540;
@@ -24,7 +24,7 @@ extern Flags D_80448bc0;
 /* the frame marks of an animation, 0.05 s each (801cc26c) */
 struct AnimData { char p0[0x31]; u8 hold; u8 full; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
-struct M { Handler update_cb; int late_update_cb; Handler run_cb, release_cb, reset_cb; int module_index; M() { update_cb = PowerSpecialModule_update_handler; late_update_cb = 0; run_cb = PowerSpecialModule_act_handler; release_cb = PowerSpecialModule_stop_handler; reset_cb = fn_801e5490; module_index = 0x13; } };
+struct M { Handler update_cb; int late_update_cb; Handler run_cb, release_cb, reset_cb; int module_index; M() { update_cb = PowerSpecialModule_update_handler; late_update_cb = 0; run_cb = PowerSpecialModule_act_handler; release_cb = PowerSpecialModule_stop_handler; reset_cb = PowerSpecialModule_reset_handler; module_index = 0x13; } };
 struct B_8031ccf0 : A_8031cd00, M {
     int alt_id;
     int x24;

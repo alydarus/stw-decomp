@@ -27,8 +27,8 @@ extern M44 D_80350938;
 extern void *sda_m69c0;
 extern void ShieldVolume_world_points_single(int *, float *, M44 *);
 extern void ShieldVolume_world_points(int *, int, float *, M44 *);
-extern void fn_80222590(void *, float *, C3 *);
-extern void fn_802224fc(void *, float *, C3 *);
+extern void EffectsManager_StartShieldDebrisSmall(void *, float *, C3 *);
+extern void EffectsManager_StartShieldDebris(void *, float *, C3 *);
 static inline M44 *getm(Character *q, Skeleton *t, int c) {
     u8 idx;
     if (t == 0) return &D_80350938;
@@ -63,6 +63,6 @@ void Character_SpawnShieldDebris(Character *o, Character *p) {
         c.g = 0x2e;
         c.b = 0x22;
     }
-    if (!o->health.flags42.b0) fn_80222590(sda_m69c0, v, &c);
-    else fn_802224fc(sda_m69c0, v, &c);
+    if (!o->health.flags42.b0) EffectsManager_StartShieldDebrisSmall(sda_m69c0, v, &c);
+    else EffectsManager_StartShieldDebris(sda_m69c0, v, &c);
 }

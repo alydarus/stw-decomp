@@ -12,14 +12,14 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *fn_801706a8(void *, s32, s32, s32, s32);
-void *fn_80268b30(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *fn_8026dc30(char *arg0, S8026dc30 **arg1) {
     void *var_r0;
     S8026dc30 *temp_r31;
 
     temp_r31 = *arg1;
-    var_r0 = fn_80268b30(0x68, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r0 = Memory_Alloc(0x68, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r0 != 0) {
      var_r0 = fn_801706a8(var_r0, temp_r31->x84, temp_r31->x70, temp_r31->x74, temp_r31->x78);
     }

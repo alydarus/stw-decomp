@@ -4,9 +4,9 @@
 
 
 typedef unsigned int u32;
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
-inline void operator delete[](void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
+inline void operator delete[](void *p) { Memory_Free(p); }
 /* owned array: pointer and element count */
 template <class T> struct Array {
     T *data;

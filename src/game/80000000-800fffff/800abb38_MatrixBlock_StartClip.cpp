@@ -1,7 +1,7 @@
 /* MatrixBlock_StartClip @ 800abb38  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, from an earlier draft with the const predicate)
  * Anim stream start (8003bec0..8003bec8 passes the anim player twice). The ARQ path is specific to GC.
  * post_x20 is the ARQ posting sequence also seen in the matched sibling MatrixBlock_UpdateStream (mask test, min of the two counts
- * through EntLoad_TYPE_85_helper1, rounded size, Profiler_AramTransferStarted, ARQPostRequest with MatrixBlock_TransferDone). x0[2] and x1a[2]
+ * through MinIntRef, rounded size, Profiler_AramTransferStarted, ARQPostRequest with MatrixBlock_TransferDone). x0[2] and x1a[2]
  * are arrays as MatrixBlock_UpdateStream indexes them (lwzx/lhz with slot*4, slot*2).
  * Grey-area call 1: the read-only animation entry lookup uses the id after the range check. Evidence: GC 0x800abb60
  * reloads +0xcc for the table index after the test's load at 0x800abb4c, with no store in between; a plain read
@@ -20,7 +20,7 @@
 struct Clip { V4 *x0; char p4[0xc - 4]; u16 xc; char pe[0x60 - 0xe]; u32 x60; };
 
 extern "C" {
-s32 EntLoad_TYPE_85_helper1(s32 *a, s32 *b);
+s32 MinIntRef(s32 *a, s32 *b);
 void Profiler_AramTransferStarted(void);
 void MatrixBlock_TransferDone(u32 req); /* ARQCallback shape; catalogue: (int) */
 }
@@ -33,7 +33,7 @@ static inline void post_x20(AnimPlayer *s, int k, int o, int n)
     }
     s32 left = s->source->xc - s->first[k];
     s32 cap = s->capacity + 1;
-    int m = EntLoad_TYPE_85_helper1(&cap, &left);
+    int m = MinIntRef(&cap, &left);
     u16 w = s->stride;
     int size = w * m;
     u32 src = s->source->x60 + w * s->first[k];

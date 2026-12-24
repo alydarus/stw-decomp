@@ -13,12 +13,12 @@ extern char D_80361984[];
 extern void fn_8007d1bc(void *);
 extern void strncpy(char *, const char *, int);
 extern void Debug_Printf(const char *, ...);
-extern void fn_801aefe0(void);
+extern void FileStream_OnLevelUnload(void);
 extern void MemoryCard_FreeBuffers(void);
 extern void Frontend_ReadGameValues(O *);
 extern void Frontend_ReadOptions(O *);
 extern void *GetPadReader__11InputDeviceFv(void *);
-extern void fn_800ff274(void *);
+extern void PadReader_Disable(void *);
 extern void Begin__15SpriteBatchListFv(It *, void *);
 extern void __ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
 extern Item *__rf__19SpriteBatchIteratorFv(It *);
@@ -31,8 +31,8 @@ extern void MenuScreen_dtor(L *, int);
 extern void TextManager_Free(void *);
 extern void MaterialDatabase_free(void *);
 extern void SpriteManager_FreeAll(void *);
-extern void fn_801586a0(void);
-extern void fn_801fdff4(void);
+extern void SoundSystem_Free(void);
+extern void InternalMovie_Shutdown(void);
 extern void LevelPak_Close(void);
 extern int strcmp(const char *, const char *);
 extern void *Sections_Get(void *, char *);
@@ -68,11 +68,11 @@ void Frontend_Close(O *o) {
     fn_8007d1bc(&D_80365d8c);
     strncpy(name, o->name, 0x100);
     Debug_Printf("Loading level %s\n", name);
-    fn_801aefe0();
+    FileStream_OnLevelUnload();
     MemoryCard_FreeBuffers();
     Frontend_ReadGameValues(o);
     Frontend_ReadOptions(o);
-    fn_800ff274(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
+    PadReader_Disable(GetPadReader__11InputDeviceFv(D_80365d8c.x8));
     if (o->level) {
         Begin__15SpriteBatchListFv(&b, o->level->items);
         for (__ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &b); End__15SpriteBatchListFv(&e, o->level->items), __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {
@@ -84,8 +84,8 @@ void Frontend_Close(O *o) {
     TextManager_Free(D_80361bf8);
     MaterialDatabase_free(D_80365d8c.materials);
     SpriteManager_FreeAll(D_8038b774);
-    fn_801586a0();
-    fn_801fdff4();
+    SoundSystem_Free();
+    InternalMovie_Shutdown();
     LevelPak_Close();
     if (strcmp(name, "EXIT") != 0) Sections_Queue(D_80361984, Sections_Get(D_80361984, name));
 }

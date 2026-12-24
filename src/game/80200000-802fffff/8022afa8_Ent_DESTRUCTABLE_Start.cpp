@@ -5,8 +5,8 @@ extern "C" void Flipbook_Restart(void *);
 extern "C" void Flipbook_Pause(void *);
 extern "C" unsigned char fn_80066434(char *);
 extern "C" void Entity_set_enabled(char *, int);
-extern "C" void fn_8022b634(char *);
-extern "C" void fn_8022b664(char *);
+extern "C" void Ent_DESTRUCTABLE_EnableCollision(char *);
+extern "C" void Ent_DESTRUCTABLE_DisableCollision(char *);
 void Ent_DESTRUCTABLE_Start(char *arg0) {
     *(int *)(arg0 + 0x34) = *(int *)(sda13_m64a0 + *(int *)(arg0 + 0x44) * 0x1c);
     char *t4 = sda13_m64a0;
@@ -20,6 +20,6 @@ void Ent_DESTRUCTABLE_Start(char *arg0) {
     if (t3 != 0) t3->s5();
     Entity_set_enabled(arg0, 1);
     *(float *)(arg0 + 0x90) = 0.0f;
-    if (fn_80066434(arg0) != 0) { fn_8022b634(arg0); return; }
-    fn_8022b664(arg0);
+    if (fn_80066434(arg0) != 0) { Ent_DESTRUCTABLE_EnableCollision(arg0); return; }
+    Ent_DESTRUCTABLE_DisableCollision(arg0);
 }

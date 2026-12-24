@@ -91,7 +91,7 @@ extern u8 D_803c2e54[];
 extern Character *sda_m7708;
 extern char sda_m6630;
 extern f32 Rng_float(char *);
-extern int fn_8017a888(void *, Ev *);
+extern int PickupManager_QueuePickup(void *, Ev *);
 extern double cos(double);
 extern double sin(double);
 }
@@ -140,5 +140,5 @@ extern "C" int EntityManager_throw_pickup(Mgr *m, void *a, const V4 *p, int type
         ev.dir.y = 0.75f;
         ev.dir.z = 0.0f;
     }
-    return fn_8017a888(m->pickup_manager, &ev);
+    return PickupManager_QueuePickup(m->pickup_manager, &ev);
 }

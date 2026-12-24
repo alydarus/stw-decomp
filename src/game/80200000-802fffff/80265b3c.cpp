@@ -8,7 +8,7 @@
 typedef unsigned long size_t;
 typedef unsigned int u32;
 extern "C" char D_8033E268[];
-extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x8030d168 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",
@@ -25,11 +25,11 @@ void *LoadSampleBank(char *table, char *data, const char *name, u32 size) {
     strcat(strcat(table, name), ".spt");
     strcpy(data, "s_cache/");
     strcat(strcat(data, name), ".spd");
-    return fn_80268b30(size, D_8033E268, "gc_lg_snd_samples.cpp", 0xff, 0x20);
+    return Memory_Alloc(size, D_8033E268, "gc_lg_snd_samples.cpp", 0xff, 0x20);
 }
-inline void *operator new(size_t s) { return fn_80268b30(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x33, 4); }
+inline void *operator new(size_t s) { return Memory_Alloc(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return fn_80268b30(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8033E268, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 template <class T> struct Pool {
     T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
     T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }

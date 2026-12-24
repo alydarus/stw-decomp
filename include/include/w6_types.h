@@ -96,7 +96,7 @@ struct CombatManager {
     void * mod_special; /* 0x0f8 [D] ranged module (0x16) / boss special */
     struct Character * owner; /* 0x0fc [D]  */
     int char_class; /* 0x100 [D] owner->char_type */
-    void * navigator; /* 0x104 [D] FUN_80125414, 0xd0 bytes */
+    void * navigator; /* 0x104 [D] TargetModule_ctor, 0xd0 bytes */
     void * steering; /* 0x108 [D] FUN_80134670, 0xc0 bytes */
     void * ranged_helper; /* 0x10c [D]  */
     uchar _pad_110[0x8];

@@ -33,7 +33,7 @@ extern "C" void Hide__5ScoreFv(ScoreDisplay *);
 extern "C" void SpriteRun_Hide(DigitSprites *);
 extern "C" void SpriteRun_WriteNumber(DigitSprites *, u32, SpriteColour *, V4 *, int, int, f32);
 extern "C" u32 GetNumberWidth(int, f32);
-extern "C" void fn_80159cc4(int);
+extern "C" void SoundSystem_Play2D(int);
 extern "C" u32 __cvt_fp2unsigned(f32);
 static inline void Set3(V4 *p, f32 x, f32 y, f32 z) { p->x = x; p->y = y; p->z = z; }
 static inline void Off(V4 *p, f32 x, f32 y) { f32 ny = p->y + y; f32 nx = p->x + x; p->y = ny; p->x = nx; }
@@ -272,7 +272,7 @@ extern "C" void ScoreDisplay_Update(ScoreDisplay *score) {
         }
         if (score->to_add != 0) {
             int step;
-            fn_80159cc4(0x50);
+            SoundSystem_Play2D(0x50);
             step = score->to_add / 10;
             if (step == 0) {
                 if (score->to_add > 0) step = 1;

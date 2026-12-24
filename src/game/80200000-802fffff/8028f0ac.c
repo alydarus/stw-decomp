@@ -17,23 +17,23 @@ typedef struct { char pad[0x20]; int x20; char pad2[8]; int x2c; char pad3[4]; s
 typedef struct { P *p; } S;
 void ActiveCharacters_SetVipMode(G *, int);
 void Character_Freeze(void *, int);
-void fn_8028f2d4(S *, int);
+void Cutscene_SetPlayerWeapon(S *, int);
 void EffectSet_stop(void *);
 void Projectiles_Reset(void *);
 void Character_ClearRageAndInvisible(void *);
 void EntityManager_reset_pickups(void *);
-void fn_80217314(void *);
+void MedusaBeams_StopAll(void *);
 void ActiveCharacters_ForceFrameWait(G *, int);
 void Reset__6PlasmaFv(void *);
 void Stop__9ParticlesFv(void *);
 void Burns_RemoveAll(void *);
-void fn_800dfb0c(void *);
+void SceneLighting_ShowLetterbox(void *);
 void Hide__7DisplayFv(void *);
 void fn_8028f0ac(S *s, P *p) {
     s->p = p;
     ActiveCharacters_SetVipMode(&D_80358f58, p->x20);
     Character_Freeze(D_80358f58.o, p->kind == 2);
-    fn_8028f2d4(s, p->x2c);
+    Cutscene_SetPlayerWeapon(s, p->x2c);
     EffectSet_stop(D_803d5988);
     Projectiles_Reset(D_803c76ec);
     switch (p->kind) {
@@ -41,7 +41,7 @@ void fn_8028f0ac(S *s, P *p) {
     case 2:
         Character_ClearRageAndInvisible(D_80358f58.o);
         EntityManager_reset_pickups(D_8035b330);
-        fn_80217314(g_world->x74);
+        MedusaBeams_StopAll(g_world->x74);
         ActiveCharacters_ForceFrameWait(&D_80358f58, 1);
         Reset__6PlasmaFv(&D_803d6c24[0]);
         Reset__6PlasmaFv(&D_803d6c24[1]);
@@ -50,7 +50,7 @@ void fn_8028f0ac(S *s, P *p) {
         Burns_RemoveAll(D_803c8678);
         break;
     }
-    if (D_803a64dc.b65 == 0) fn_800dfb0c(D_8038d9e0);
+    if (D_803a64dc.b65 == 0) SceneLighting_ShowLetterbox(D_8038d9e0);
     Hide__7DisplayFv(sda13_m7504);
 }
 

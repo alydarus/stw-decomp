@@ -98,14 +98,14 @@ extern void *sda13_m6a54;
 extern int sda13_m6948;
 extern int sda13_m7538;
 extern char *sda13_m69c0;
-void fn_802237a8(void *, O *, int);
+void WorldEffects_StartSejanusFireballExplosion(void *, O *, int);
 extern "C" {
 u8 SpriteEffectsManager_IsValidHandle(void *, int);
 void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
 u8 fn_80264810(R *);
 void FxHandle_stop(H *);
-void fn_8015a14c(int, O *, int);
+void SoundSystem_PlayAt(int, O *, int);
 void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 }
 static inline u8 Valid(H *h) {

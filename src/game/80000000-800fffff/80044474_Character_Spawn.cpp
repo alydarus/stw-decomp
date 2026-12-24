@@ -286,7 +286,7 @@ extern Cell (*sda_m7538)[40];
 extern u8 sda_m7f80[5];
 extern T_804799d8 *sda_m62a8;
 
-void fn_80146284(void *o, Character *c, bool first, u32 arg);
+void SquadList_AddCharacter(void *o, Character *c, bool first, u32 arg);
 u8 CharacterType_SpawnsAtOwnPosition(Character *c, int type);
 void CellLink_Remove(CellLink *link);
 void CellLink_Insert(CellLink *link, Cell *cell);
@@ -297,13 +297,13 @@ void Character_SetInvincible(Character *c, int on);
 void PowerState_set_owner(PowerState *p, Character *c);
 void reset__10PowerStateFv(PowerState *p);
 void PowerState_clear_rage(PowerState *p);
-void fn_802039d0(void *o, Character *c);
+void Plasma_InitMedusaHair(void *o, Character *c);
 CharacterOrderState *__ct__13Order_DefaultFv(void *p);
 CombatManager *CombatManager_ctor(void *p);
 void CombatManager_Init(CombatManager *m, Character *c);
 Order_8002a6b0 *__ct__11PlayerInputFv(void *p);
 CharacterOrderState *__ct__14Order_ReactionFPv(void *p, Character *c);
-void Character_CreateDefaultOrder(Character *c);
+void Character_CreateDeathOrder(Character *c);
 void fn_8001e79c(Activity *a, int frames);
 void ActorAnimView_RestartClip0(void *anim);
 void AttachedProjectiles_DetachOwner(void *o, Character *c);
@@ -312,7 +312,7 @@ void Character_SetTypeClass(Character *c, u32 type);
 void PlayerProgress_Reset(PlayerProgress *p, Character *c);
 void Character_SetDefaultWeapon(Character *c);
 void Character_RestoreSnapshot(Character *c, const void *saved);
-int fn_8028d568(u32 id);
+int WeaponKind_FromSetting(u32 id);
 void Character_HideWeapon(Character *c);
 void Character_SetWeapon(Character *c, int weapon);
 void Character_SetAllianceGroup(Character *c, int group);
@@ -396,7 +396,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     x1f8 = V4(data->x10);
     yaw = wrap_angle(data->yaw);
     f234.f04 = data->x5d;
-    if (data->x20) fn_80146284(D_803a8674, this, data->x24 == 1, data->x20);
+    if (data->x20) SquadList_AddCharacter(D_803a8674, this, data->x24 == 1, data->x20);
     {
         CharacterType type = (CharacterType)from->info->char_type;
         D_80358f58.per_type[type]++;
@@ -519,7 +519,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         power = 0;
         break;
     }
-    if (char_type == CT_MEDUSA) fn_802039d0(D_803d6c24 + 0xea0, this);
+    if (char_type == CT_MEDUSA) Plasma_InitMedusaHair(D_803d6c24 + 0xea0, this);
     f23a.f80 = char_type == CT_ROMAN_ZOMBIE_WARRIOR;
     if (!x540) {
         CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x60);
@@ -528,7 +528,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     }
     x540->owner = this;
     x540->ResetState();
-    Character_CreateDefaultOrder(this);
+    Character_CreateDeathOrder(this);
     if (health.stats->combat_module_set) {
         CombatManager *m = (CombatManager *)modules.alloc(0x140);
         if (m) m = CombatManager_ctor(m);
@@ -613,7 +613,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         }
         int id = D_804575a0.get_x2c();
         if (id) {
-            int weapon = fn_8028d568(id);
+            int weapon = WeaponKind_FromSetting(id);
             if (weapon == 0x3c)
                 Character_HideWeapon(this);
             else

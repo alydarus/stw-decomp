@@ -15,12 +15,12 @@ typedef unsigned short u16;
 struct Picks {
     int x0, x4, x8, xc, x10, x14, x18, x1c, x20, x24, x28, x2c, x30, x34, x38, x3c;
 };
-extern "C" void fn_80268d78(void *);
-inline void operator delete[](void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete[](void *p) { Memory_Free(p); }
 /* what SampledEffectData_MakePicks returns through a hidden pointer (addi r3,r1,8 at 801a8a5c) */
-extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
+extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
 extern "C" char D_8032eab8[];
-inline void *operator new[](unsigned long s) { return fn_80268b30(s, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](unsigned long s) { return Memory_Alloc(s, D_8032eab8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct PickTable {
     Picks *item;
     PickTable(const PickTable &t) : item(t.item) {}

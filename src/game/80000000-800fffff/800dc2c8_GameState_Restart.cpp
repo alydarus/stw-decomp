@@ -7,19 +7,19 @@ typedef unsigned char u8;
 struct GameState { char p0[0x7c]; int state; char p80[4]; void *scene; };
 extern void *sda_m602c;
 extern void *sda_m6030;
-extern "C" void fn_8028ecd4();
-extern "C" void fn_8028ece4();
+extern "C" void Checkpoint_ClearSceneSave();
+extern "C" void Checkpoint_ClearAll();
 extern "C" void GameState_Restart(GameState *m, u8 restart) {
     m->state = 6;
     if (restart) {
-        fn_8028ece4();
+        Checkpoint_ClearAll();
         sda_m6030 = 0;
         m->scene = sda_m602c;
     } else if (sda_m6030) {
-        fn_8028ecd4();
+        Checkpoint_ClearSceneSave();
         m->scene = sda_m6030;
     } else {
-        fn_8028ece4();
+        Checkpoint_ClearAll();
         m->scene = sda_m602c;
     }
 }

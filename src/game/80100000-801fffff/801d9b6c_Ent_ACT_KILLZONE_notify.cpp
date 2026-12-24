@@ -9,11 +9,11 @@
 
 struct RangedHelper;
 struct Ent_ACT_KILLZONE { char p0[0x20]; Character *owner; char p24[0x7c - 0x24]; Character *target; void *killzone; f32 *time; };
-extern "C" void fn_8012bebc(RangedHelper *helper, Character *target, f32 *time, f32 weight);
+extern "C" void Shooting_set_target_with_timer(RangedHelper *helper, Character *target, f32 *time, f32 weight);
 
 extern "C" void notify__16Ent_ACT_KILLZONEFP9CharacterPff(Ent_ACT_KILLZONE *order, Character *target, f32 *time, f32 weight) {
     order->target = target;
     if (order->owner && order->owner->combat_mgr && ((RangedHelper *)order->owner->combat_mgr->ranged_helper))
-        fn_8012bebc(((RangedHelper *)order->owner->combat_mgr->ranged_helper), target, time, weight);
+        Shooting_set_target_with_timer(((RangedHelper *)order->owner->combat_mgr->ranged_helper), target, time, weight);
     order->time = time;
 }

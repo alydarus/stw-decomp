@@ -80,7 +80,7 @@ struct G7504 {
 
 extern "C" {
 extern G7504 *sda_m7504;
-s32 EntLoad_TYPE_85_helper1(const s32 &a, const s32 &b);
+s32 MinIntRef(const s32 &a, const s32 &b);
 void EntLoad_TYPE_85_helper2(f32 a, f32 b, f32 c, f32 d);
 void EntLoad_TYPE_85_helper3(void *p, u8 on);
 }
@@ -95,7 +95,7 @@ extern "C" void *fn_8026cb98(Self *self, Ctx *ctx)
     ctx->x8b.set(rec->x5c, rec->x60, rec->x64);
     ctx->x8e.set(rec->x68, rec->x6c, rec->x70, rec->x74);
     ctx->x98.set(rec->x8c, rec->x90, rec->x94, 0x80);
-    ctx->x94 = EntLoad_TYPE_85_helper1((s32)rec->x88, 1000);
+    ctx->x94 = MinIntRef((s32)rec->x88, 1000);
     ctx->x9c.set(rec->x98, rec->x9c, rec->xa0, rec->xa4);
     rec->xb0 *= 1600.0f;
     EntLoad_TYPE_85_helper2(rec->xac, rec->xb0, rec->xb4, rec->xb8);

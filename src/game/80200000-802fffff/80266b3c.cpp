@@ -21,13 +21,13 @@ static const char *pixelFormatName[18] = {
 /* earlier function of this file (0x8026622c), shortened to the file name it builds: ".adp" comes first in the string pool */
 extern "C" char *strcat(char *, const char *);
 char *StreamFileName(char *out, const char *name) { return strcat(strcat(out, name), ".adp"); }
-extern "C" void *fn_80268b30(unsigned, void *, char *, int, int);
+extern "C" void *Memory_Alloc(unsigned, void *, char *, int, int);
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct MusicTrackList {
     void *x0; int x4; int x8; int xc; int x10;
     MusicTrackList(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
-        x0 = fn_80268b30(al4w(xc * 0x84), D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        x0 = Memory_Alloc(al4w(xc * 0x84), D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     ~MusicTrackList();
 };
@@ -35,7 +35,7 @@ struct MusicQueue {
     void *x0; int x4; int x8; int xc; int x10;
     MusicQueue(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
-        x0 = fn_80268b30(al4w(xc * 4), D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        x0 = Memory_Alloc(al4w(xc * 4), D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
     ~MusicQueue();
 };

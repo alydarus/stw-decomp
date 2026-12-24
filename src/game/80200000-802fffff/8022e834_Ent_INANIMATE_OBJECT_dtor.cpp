@@ -1,7 +1,7 @@
 /* Ent_INANIMATE_OBJECT_dtor @ 8022e834  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
-extern "C" void fn_80268d78(void *);
-inline void operator delete(void *p) { fn_80268d78(p); }
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 struct HittableObject {    /* Entity, vtable 0x80316CF0: 29 functions (+8..+78) come before the destructor (+7c) */
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
     virtual void f18(); virtual void f1C(); virtual void f20(); virtual void f24();

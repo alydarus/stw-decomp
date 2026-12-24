@@ -85,7 +85,7 @@ extern void SpriteUv_Set(E4 *, u8, u8, u8, u8);
 extern u8 *SpriteBlock_GetAngles(E8 *);
 extern void SetSpriteAngle(u8 *, u8);
 extern E4 *SpriteBlock_GetColours(E8 *);
-extern void fn_80100134(E4 *, u8, u8, u8, u8);
+extern void Colour_Set(E4 *, u8, u8, u8, u8);
 void SliderWidget_Draw(O *o, O *other)
 {
   P *p;
@@ -112,5 +112,5 @@ void SliderWidget_Draw(O *o, O *other)
   x = p->u;
   SpriteUv_Set(&SpriteBlock_GetUvs(&p->sheet->slots[s >> 4])[s & 0xf], x, y, x + p->width - 1, y + p->height - 1);
   SetSpriteAngle(&SpriteBlock_GetAngles(&p->sheet->slots[s >> 4])[s & 0xf], ((o->angle / 360) << 8) / 0x10000);
-  fn_80100134(&SpriteBlock_GetColours(&p->sheet->slots[s >> 4])[s & 0xf], o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
+  Colour_Set(&SpriteBlock_GetColours(&p->sheet->slots[s >> 4])[s & 0xf], o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
 }

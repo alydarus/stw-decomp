@@ -11,7 +11,7 @@ struct Skeleton { char p0[4]; int joints; char p8[0x624 - 8]; u8 slot[0x24]; };
 struct Effects { int x0; };
 struct Game { char p0[0xf4]; Effects xf4; };
 extern Game *sda_m69c0;
-extern "C" int fn_8020f344(Effects *, Character *, int joint); /* stores the whole word: 0x8020f3ac */
+extern "C" int CharactersFireballing_StartOnBone(Effects *, Character *, int joint); /* stores the whole word: 0x8020f3ac */
 /* number of the joint that carries body part id */
 static inline s8 JointOf(Character *c, int id) {
     u8 slot;
@@ -26,6 +26,6 @@ static inline s8 JointOf(Character *c, int id) {
 }
 extern "C" int Character_SetHeldMissile(Character *c, int kind) {
     c->loaded = kind;
-    if (kind == 32) return fn_8020f344(&sda_m69c0->xf4, c, JointOf(c, 9));
+    if (kind == 32) return CharactersFireballing_StartOnBone(&sda_m69c0->xf4, c, JointOf(c, 9));
     return -1;
 }

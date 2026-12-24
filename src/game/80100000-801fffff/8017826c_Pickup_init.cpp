@@ -28,7 +28,7 @@ extern "C" float sda_m7df0;
 extern "C" char D_80359ce0[];
 extern "C" int *Table_get_word(void *, int);
 extern "C" void Entity_set_enabled(O *, int);
-extern "C" void fn_8017940c(O *, u32, int);
+extern "C" void Pickup_attract_part(O *, u32, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 extern "C" void init__6PickupFP4Desc(O *o, const Def &d) {
     o->type = d.type;

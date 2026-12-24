@@ -11,9 +11,9 @@
 struct VoicePool { char p0[0x14]; };
 struct EffectManager { char p0[0x134]; VoicePool voices; };
 extern "C" void Character_TakeBurnDamage(Character *, int, void *, int);
-extern "C" void fn_80206810(void *);
-extern "C" int fn_8027571c(void *, Character *);
-extern "C" void fn_802755d0(void *, int *);
+extern "C" void Order_Death_RequestGibs(void *);
+extern "C" int CharacterFires_FindIndex(void *, Character *);
+extern "C" void CharacterFires_Stop(void *, int *);
 extern EffectManager *sda13_m69c0;
 struct Burn {
     Character *who;
@@ -33,12 +33,12 @@ struct Burns {
     void stopE(Burn *e, int f) {
         Character *o = e->who;
         if (!o->flags233.b1 && o->health.stats->flags78.b2) Character_TakeBurnDamage(o, o->health.hp, e->by, f);
-        if (e->who->char_type == 0x15) fn_80206810(((void *)e->who->order_next));
+        if (e->who->char_type == 0x15) Order_Death_RequestGibs(((void *)e->who->order_next));
         if (e->sound == -1) silent--;
         else {
             EffectManager *g = sda13_m69c0;
-            int r = fn_8027571c(&g->voices, e->who);
-            fn_802755d0(&g->voices, &r);
+            int r = CharacterFires_FindIndex(&g->voices, e->who);
+            CharacterFires_Stop(&g->voices, &r);
             e->sound = -1;
         }
         e->who->flags239.b6 = 0;
