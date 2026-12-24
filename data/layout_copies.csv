@@ -1220,7 +1220,7 @@ file,struct,class,reason
 8007441c,Player,Character,listed
 80078ef0,Walk,Health,shape
 8007ab60,AnimPlayer,AnimPlayer,name
-80082114,Bs,Activity,shape
+80082114,Base_80311958,Activity,shape
 80082114,Character,Character,name
 8008246c,Activity,Activity,name
 8008246c,Character,Character,name
