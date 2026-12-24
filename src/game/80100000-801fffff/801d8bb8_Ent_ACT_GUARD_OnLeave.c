@@ -10,7 +10,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct TargetModule { char p[0x74]; struct Bits8 x74; } TargetModule;
+typedef struct TargetModule { char p[0x74]; struct Bits8 flags74; } TargetModule;
 typedef struct { char p0[0x20]; char orbit[4]; } Ent_FORMATION_AREA;
 typedef struct { char p[0x44]; char characters[0x4c - 0x44]; unsigned character_count; char p50[0x8c - 0x50]; Ent_FORMATION_AREA *formation_area; } Ent_TARGET_ACQUIRE_AREA;
 typedef struct { char p[0x20]; Character *owner; char p24[0x74 - 0x24]; Ent_TARGET_ACQUIRE_AREA *area; } Ent_ACT_GUARD;
@@ -23,8 +23,8 @@ extern void SetActive__4PathFb(void *, int);
 extern void Entity_remove_from_update_list(Ent_TARGET_ACQUIRE_AREA *);
 static inline void flag(Ent_ACT_GUARD *order, Character *q, int on, int off, int a, int b, int c) {
     TargetModule *p = q->combat_mgr->navigator;
-    p->x74.b1 = on;
-    p->x74.b2 = off;
+    p->flags74.b1 = on;
+    p->flags74.b2 = off;
     CombatManager_SetTarget(order->owner->combat_mgr, a, b, c);
 }
 void Ent_ACT_GUARD_OnLeave(Ent_ACT_GUARD *order) {

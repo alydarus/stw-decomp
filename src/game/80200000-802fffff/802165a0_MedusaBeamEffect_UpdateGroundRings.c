@@ -36,8 +36,8 @@ typedef struct TE
 typedef struct T
 {
   char p[0x3c];
-  int x3c;
-  V4 x40;
+  int wait;
+  V4 pos;
   char p50[0x574 - 0x50];
   E e[10];
 } T;
@@ -71,7 +71,7 @@ void MedusaBeamEffect_UpdateGroundRings(T *t, f32 dt)
       {
         t->e[i].tm = 0.0f;
         t->e[i].on = 0;
-        t->x3c--;
+        t->wait--;
         continue;
       }
       sc = 10.0f * (1.0f - tm);
@@ -126,10 +126,10 @@ void MedusaBeamEffect_UpdateGroundRings(T *t, f32 dt)
         e->col.b = c2.b;
         e->col.a = c2.a;
       }
-      p.x = t->x40.x;
-      p.y = t->x40.y;
-      p.z = t->x40.z;
-      p.w = t->x40.w;
+      p.x = t->pos.x;
+      p.y = t->pos.y;
+      p.z = t->pos.z;
+      p.w = t->pos.w;
       p.y += 1.0f;
       Grid_PutPointOnGround(sda_m7538, &p, out);
       p.y += 1.0f;

@@ -14,7 +14,7 @@ struct Skeleton {
     char p8[0x624 - 0x8];
     u8 bone_map;
     char p625[0x62a - 0x625];
-    u8 x62a;
+    u8 bone_map6;
 };
 /* functions of this file on the shared ActivitySlot */
 struct S24c : ActivitySlot {
@@ -43,7 +43,7 @@ inline static M44 *bone(Character *a)
     u8 k;
     if (!a->anim.skeleton)
         return &D_803cc888;
-    k = a->anim.skeleton->x62a;
+    k = a->anim.skeleton->bone_map6;
     if (k >= a->anim.skeleton->bone_count)
         k = a->anim.skeleton->bone_map;
     return a->anim.bone_matrices + k;

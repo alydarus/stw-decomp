@@ -29,8 +29,8 @@
 
 struct A {
     ActivityData activity; char p10[0x18 - 0x10];
-    f32 x18; char p1c[0x28 - 0x1c];
-    Bits8 x28;
+    f32 distance; char p1c[0x28 - 0x1c];
+    Bits8 f28;
 };
 
 extern "C" {
@@ -66,9 +66,9 @@ void Actab_Ladon171_update_anim(A *a, u8 f) {
     static f32 s6750 = c_20;
     static f32 s6748 = c_40;
 
-    if (f && a->x28.b3 && st14) {
+    if (f && a->f28.b3 && st14) {
         fn_x64980(a->activity.owner, 0x19, 0.0f, 1.0f, 10);
-    } else if (len > s6750 && st0b && a->x18 > s6748) {
+    } else if (len > s6750 && st0b && a->distance > s6748) {
         fn_x64980(a->activity.owner, 0x13, 0.0f, 1.0f, 10);
     } else if (len < s6750 && st14) {
         fn_x64980(a->activity.owner, 0x19, 0.0f, 1.0f, 10);

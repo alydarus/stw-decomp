@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
 struct Q { virtual void t0(); virtual void t1(); virtual void t2(); virtual void t3(); virtual void t4(); virtual void t5();  virtual u8 chk(void *, V4 *, float); };
-struct R { char p[0x60]; Q *x60; };
+struct R { char p[0x60]; Q *probe; };
 extern "C" double sin(double);
 extern "C" double cos(double);
 struct LeashEye {
@@ -37,7 +37,7 @@ u8 LeashEye::turn_to_heading(float a, void *t, u8 f) {
     dir(&v, t, &out);
     ok = 1;
     if (f) {
-        if (!camera->x60->chk(t, &out, 2.7f)) ok = 0;
+        if (!camera->probe->chk(t, &out, 2.7f)) ok = 0;
     }
     if (ok) {
         go(&out, t, 2, 1);

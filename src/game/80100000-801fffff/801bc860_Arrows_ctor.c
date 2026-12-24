@@ -4,7 +4,7 @@
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { u32 count; int kind; int used; void *sprites; } P;
-typedef struct { P pool; P pool2; char x20[0x58 - 0x20]; P pool3; int next3; u32 trail_count; int trail_kind; int trail_used; void *trail_sprites; int trail_next; char trail_mtx[0x40 * 10]; } O;
+typedef struct { P pool; P pool2; char emitter[0x58 - 0x20]; P pool3; int next3; u32 trail_count; int trail_kind; int trail_used; void *trail_sprites; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void __ct__9ModelTintFv(void);
@@ -41,7 +41,7 @@ O *__ct__6ArrowsFv(O *o) {
     o->pool2.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
     for (i = 0; i < o->pool2.count; i++) {
     }
-    __ct__12ArrowEmitterFiUi(o->x20, 0, 0x28);
+    __ct__12ArrowEmitterFiUi(o->emitter, 0, 0x28);
     o->pool3.count = 10;
     o->pool3.kind = 0;
     o->pool3.used = 0;

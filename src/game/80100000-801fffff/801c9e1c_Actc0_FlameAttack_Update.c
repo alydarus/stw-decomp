@@ -8,7 +8,7 @@ typedef struct { u32 stream; char p4[0x78 - 4]; void *owner; char p7c[0x82 - 0x7
 typedef struct { u32 id; u32 range; Bits8 flags; char p9[3]; Q **voice; } H;
 typedef struct { char p0[0x32]; u8 flame_from, flame_to; } R;    /* frames (0.05 s) of the clip between which the flame burns */
 typedef struct Skeleton { char p0[0xc]; R *anim_data[1]; } Skeleton;
-typedef struct { ActivityData base; Character *target; u32 target_uid; int flamethrower; int steam; int sparks; float time; char x28[4]; int step; H sound; } O;
+typedef struct { ActivityData base; Character *target; u32 target_uid; int flamethrower; int steam; int sparks; float time; char reach[4]; int step; H sound; } O;
 typedef struct { float x0, x4, x8, xc, x10; } DT;
 extern DT D_80360434;
 extern char D_803af484[];
@@ -87,7 +87,7 @@ void Actc0_FlameAttack_Update(O *o) {
             break;
         }
         o->time += D_80360434.x4;
-        if (o->time > 0.333f && fabsf_ptr(&t) < 0.7853982f && is_fire_lane_clear(o->base.owner, 0.925f, tgt, o->target, o->x28)) {
+        if (o->time > 0.333f && fabsf_ptr(&t) < 0.7853982f && is_fire_lane_clear(o->base.owner, 0.925f, tgt, o->target, o->reach)) {
             if (o->sound.range == 0) {
                 void *s = SoundEvents_PickSound(D_803af484, 0x11);
                 if (s) fn_801806ac(&o->sound, s);
@@ -111,7 +111,7 @@ void Actc0_FlameAttack_Update(O *o) {
             break;
         }
         o->time += D_80360434.x4;
-        if (is_fire_lane_clear(o->base.owner, 0.9f, tgt, o->target, o->x28)) {
+        if (is_fire_lane_clear(o->base.owner, 0.9f, tgt, o->target, o->reach)) {
             setang(o->base.owner, k);
         } else if (o->time > 0.5f) {
             delta = wrap(tgt - o->base.owner->yaw);

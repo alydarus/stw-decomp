@@ -14,7 +14,7 @@ struct AlphaTab { u8 b[16]; u8 &at(int i) { return b[i]; } };
 struct X { Pt pt[16]; int w[16]; ColTab col; AlphaTab b; };
 struct H { X *x0; char p4[2]; u16 h6; };
 struct S { s8 c; };
-struct O { char *x0; char p4[4]; S s; char p9[0x24 - 9]; H *x24; };
+struct O { char *x0; char p4[4]; S s; char p9[0x24 - 9]; H *sprite; };
 extern "C" {
 void PageTable_RemoveUse(char *, H *);
 int FlashParticle_StepAlpha(S *);
@@ -23,19 +23,19 @@ int FlashParticle_StepSize(S *);
 int FlashEffect_Update(O *o);
 }
 int FlashEffect_Update(O *o) {
-    if (*(u32 *)&o->x24->x0->pt[o->x24->h6].w != 0xffffffff) {
+    if (*(u32 *)&o->sprite->x0->pt[o->sprite->h6].w != 0xffffffff) {
         S *s = &o->s;
         if (--s->c <= 0) {
-            *(u32 *)&o->x24->x0->pt[o->x24->h6].w = 0xffffffff;
-            PageTable_RemoveUse(o->x0 + 0xc, o->x24);
+            *(u32 *)&o->sprite->x0->pt[o->sprite->h6].w = 0xffffffff;
+            PageTable_RemoveUse(o->x0 + 0xc, o->sprite);
             return 0;
         }
-        o->x24->x0->col.at(o->x24->h6).a += FlashParticle_StepAlpha(s);
-        o->x24->x0->b.at(o->x24->h6) += FlashParticle_StepSpin(s);
+        o->sprite->x0->col.at(o->sprite->h6).a += FlashParticle_StepAlpha(s);
+        o->sprite->x0->b.at(o->sprite->h6) += FlashParticle_StepSpin(s);
         int step = FlashParticle_StepSize(s);
-        short v = step + (*(u32 *)&o->x24->x0->pt[o->x24->h6].w >> 16);
+        short v = step + (*(u32 *)&o->sprite->x0->pt[o->sprite->h6].w >> 16);
         int k = v | (v << 16);
-        *(float *)&o->x24->x0->pt[o->x24->h6].w = *(float *)&k;
+        *(float *)&o->sprite->x0->pt[o->sprite->h6].w = *(float *)&k;
         return 1;
     }
     return 0;

@@ -10,7 +10,7 @@ typedef struct { Buf *x0; u16 h4; u16 h6; } T;
 typedef struct { char p[0x18]; char *x18; char q[0x20 - 0x1c]; } E;
 typedef struct { char p[8]; E *x8; } B;
 typedef struct { char p[0x14]; u16 h14; } Cc;
-typedef struct { B *x0; int x4; int x8; u16 h[64]; char p[0xcc - 0x8c]; T *t[64]; char q[0x1dc - 0x1cc]; int x1dc; } O;
+typedef struct { B *x0; int x4; int x8; u16 h[64]; char p[0xcc - 0x8c]; T *t[64]; char q[0x1dc - 0x1cc]; void *followed; } O;
 extern void SpriteSheet_GetFrameRect(void *, int, C *);
 extern u32 SpriteStore_AllocSprite(B *, u16);
 void PickupTrail_Init(O *o, int a, B *b, Cc *c) {
@@ -19,7 +19,7 @@ void PickupTrail_Init(O *o, int a, B *b, Cc *c) {
     u32 i;
     o->x0 = b;
     o->x4 = a;
-    o->x1dc = 0;
+    o->followed = 0;
     o->x8 = 0;
     col.r = 0;
     col.g = 0;

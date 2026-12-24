@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x18c]; char *bone_matrices; } Y;
-typedef struct { char p[8]; int x8; Y *xc; V4 *x10; } X;
+typedef struct { char p[8]; int x8; Y *xc; V4 *follow; } X;
 typedef struct { char p[4]; int n; char p8[4]; X **tab; } O;
 extern int sda_m6630;
 extern void *sda_m6a54;
@@ -18,8 +18,8 @@ void CharactersFireballing_Update(O *o) {
         x = o->tab[i];
         if (Rng_range(&sda_m6630, 0, 10) == 0) {
             V4 t;
-            if (x->x10) {
-                const V4 *s = x->x10;
+            if (x->follow) {
+                const V4 *s = x->follow;
                 pt = &t;
                 t.x = s->x;
                 t.y = s->y;

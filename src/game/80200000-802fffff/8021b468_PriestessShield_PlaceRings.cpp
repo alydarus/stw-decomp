@@ -13,7 +13,7 @@ struct MI : M {
     }
 };
 struct E { char p0[0xc]; Col c; int x10; M m; f32 x54, x58, x5c, x60; int x64, st; };
-struct O { E e[9]; f32 x3cc; char p3d0[0x3e8 - 0x3d0]; f32 x3e8, x3ec, x3f0, x3f4, t, dt; int x400, n; };
+struct O { E e[9]; f32 rise; char p3d0[0x3e8 - 0x3d0]; f32 pos_x, pos_y, pos_z, pos_w, t, dt; int x400, n; };
 struct Kt { f32 v0, v4, v8, vc, v10; int x14, x18; u8 b1c, b1d; char p1e[2]; f32 v20, v24, v28, v2c, v30, v34, v38, v3c, v40, v44, v48, x4c, x50, x54, x58, x5c; };
 extern "C" Kt D_803dff94;
 extern "C" double sin(double);
@@ -37,10 +37,10 @@ void PriestessShield_PlaceRings(O *o, Col cin, f32 f)
     M m;
     int i;
     f32 r = (f - D_803dff94.v20) / (D_803dff94.v24 - D_803dff94.v20);
-    o->x3cc = o->x3cc + (r * (D_803dff94.x50 - D_803dff94.x4c) + D_803dff94.x4c);
-    if (o->x3cc >= D_803dff94.x54) o->x3cc -= D_803dff94.x54;
+    o->rise = o->rise + (r * (D_803dff94.x50 - D_803dff94.x4c) + D_803dff94.x4c);
+    if (o->rise >= D_803dff94.x54) o->rise -= D_803dff94.x54;
     for (i = 0; i < 9; i++) {
-        f32 ph = D_803dff94.x54 * (f32)i + o->x3cc;
+        f32 ph = D_803dff94.x54 * (f32)i + o->rise;
         f32 a;
         c = cin;
         a = 3.1415927f * (ph / D_803dff94.v10);
@@ -55,12 +55,12 @@ void PriestessShield_PlaceRings(O *o, Col cin, f32 f)
             m = id;
         }
         f32 w = f * (f32)sin(a) - D_803dff94.v20;
-        f32 b = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->x3cc / D_803dff94.x54));
+        f32 b = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->rise / D_803dff94.x54));
         f32 lo = D_803dff94.v28;
         f32 sy = b * (D_803dff94.v2c - lo) + lo;
         f32 sx = (w * r + D_803dff94.v20) * (1.0f - D_803dff94.v30 * b);
         Scale(&m, sx, sy, sx);
-        TransV(&m, *(V3 *)&o->x3e8 + V3(0.0f, ph, 0.0f));
+        TransV(&m, *(V3 *)&o->pos_x + V3(0.0f, ph, 0.0f));
         SetC(&o->e[i], c);
         o->e[i].m = m;
     }

@@ -44,8 +44,8 @@ struct V4 {
 struct P_80202dd4 {
     V4 x0;
     u8 pad10[0x38 - 0x10];
-    f32 x38;
-    f32 x3c;
+    f32 yaw;
+    f32 pitch;
 };
 
 struct E_80202dd4 {
@@ -68,8 +68,8 @@ extern "C" void PlasmaPattern3_PlaceBolts(T_80202dd4 *self, f32 *out, E_80202dd4
     for (int i = 0; i < n; i++) {
         if (arr[i].x4c >= 0) {
             V4 v(0.0f, 0.0f, -self->x8[i]);
-            v.rotX(self->x4->x3c);
-            v.rotY(self->x4->x38);
+            v.rotX(self->x4->pitch);
+            v.rotY(self->x4->yaw);
             arr[i].x28 = self->x4->x0;
             arr[i].x38 = self->x4->x0 + v;
         }

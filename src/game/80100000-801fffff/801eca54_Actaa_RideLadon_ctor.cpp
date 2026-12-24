@@ -8,10 +8,10 @@
 struct V4c { float x, y, z, w; V4c(float a, float b, float c, float d) : x(a), y(b), z(c), w(d) {} };
 struct Mt { float m[16]; };
 extern "C" Mt D_803cc7d0;
-struct Skeleton { char p[4]; int n; char p8[0x624 - 8]; unsigned char bone_map; char p625[0x62a - 0x625]; unsigned char x62a; };
+struct Skeleton { char p[4]; int n; char p8[0x624 - 8]; unsigned char bone_map; char p625[0x62a - 0x625]; unsigned char bone_map6; };
 static inline Mt *mat(Character *p) {
     if (!p->anim.skeleton) return &D_803cc7d0;
-    unsigned char i = p->anim.skeleton->x62a;
+    unsigned char i = p->anim.skeleton->bone_map6;
     if (i >= p->anim.skeleton->n) i = p->anim.skeleton->bone_map;
     return &((Mt *)p->anim.bone_matrices)[i];
 }
