@@ -1,4 +1,4 @@
-/* fn_800df0c8 @ 800df0c8  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* main @ 800df0c8  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
 extern char D_80360000[];
 extern char D_80361984[];
 extern char D_80365d8c[];
