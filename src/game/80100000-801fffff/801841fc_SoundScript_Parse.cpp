@@ -1,60 +1,12 @@
 /* 801841fc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundScript_Parse */
 //CPP
 #include "match/ctx.h"
-
+#include "include/sound.h"
 
 /* a sound bank of the scripts and its number */
 typedef struct Node { char *name; u8 index; struct Node *prev; struct Node *next; } Node;
 typedef struct List { Node *head; Node *tail; } List;
-/* What the parser 801841fc has read so far of a sound script (DATA\SOUND\SCRIPTS); every operation sets one member.
-   section_count is 28 in Archimedes.BIN, which has 28 names, and so on in all 91 scripts. sfx_bank and stream_bank hold
-   names such as "...\SFX_ARCHIMEDES" and "...\STM_ARCHIMEDES"; reverb is OUTDOORS, DUNGEONS and the like in the script
-   and 0xff here. priority decides which voice is given up (8015f37c), volume is the level (802647ec), delay and the fades
-   are frames (802643a0, 80264de8). */
-typedef struct State {
-    u8 x0, x1, x2, done, x4, x5, x6, x7;
-    int x8;
-    int section;
-    u32 section_count;
-    f32 min_distance, max_distance;
-    f32 priority;
-    f32 falloff;            /* of the priority, for each unit away from the camera */
-    f32 doppler;
-    int chance;               /* percent */
-    u32 flags;                /* 0x100 loops, 0x1000 doppler, 0x2000 moves along */
-    char name[100];
-    char file[100];
-    char sfx_bank[100];
-    char stream_bank[100];
-    f32 pitch_low, pitch_high, volume_low, volume;
-    f32 x1d0;          /* set to 1, never read */
-    f32 fade_out, fade_in, delay;
-    u32 moves;
-    u32 x1e4;                 /* value of operation 11; not known what it means */
-    int last_index[8];        /* for each kind: the entry made last */
-    u8 has_index[8];
-    u8 stop_group[8];         /* stops what plays in this group */
-    u8 new_section, new_sfx_bank, new_stream_bank, new_entry, new_kind, new_settings;
-    char p21e[2];
-    int sfx_banks, stream_banks;
-    int bank;
-    u32 kind;                 /* 0 and 1 music, 2 stream, 3 and 4 stream at a place, 6 sample, 7 sample at a place */
-    u32 enabled;
-    u32 loop;
-    u8 has_instance, instance_on;
-    char instance[0x2a0 - 0x23a];   /* name of a SOUND_INSTANCE entity */
-    int x2a0;                 /* value of operation 42, 0 for music and menu sounds; not known what it means */
-    u32 has_reverb;
-    u32 x2a8;                 /* value of operation 43, which no script uses */
-    u8 reverb;
-    char p2ad[3];
-    int reverb_time;
-    u8 reverb_timed;
-    u8 load_bank, load_bank_index, unload_bank, unload_bank_index;
-    char p2b9[3];
-    u32 no_fade;
-} State;
-typedef int (*CB)(State *, int);
+typedef int (*CB)(ScriptState *, int);
 
 extern "C" {
 extern char D_8032e2c8[];
@@ -143,7 +95,7 @@ static const char *const pre_802fed08[] = {
 "\\%s%s",
 "game_sound_loading.cpp",
 };
-static inline void reset(State *s)
+static inline void reset(ScriptState *s)
 {
     u8 k = s->x0;
     memset(s, 0, 0x2c0);
@@ -219,7 +171,7 @@ extern "C" void SoundScript_Parse(void *in, CB cb, int ctx)
     char buf[100];
     char name[100];
     char b20[100];
-    State st;
+    ScriptState st;
     int sfxBanks = 0;
     int streamBanks = 0;
     u8 done = 0;

@@ -194,4 +194,51 @@ typedef struct SoundRecord {
     f32 range_squared;
     struct SoundRecord *prev, *next;
 } SoundRecord;
+
+/* what the parser 801841fc has read so far of a script; every operation sets one member. sfx_bank and stream_bank hold names such as
+ * "...\SFX_ARCHIMEDES" and "...\STM_ARCHIMEDES", reverb is OUTDOORS, DUNGEONS and the like in the script and 0xff here */
+typedef struct ScriptState {
+    u8 x0, x1, x2, done, x4, x5, x6, x7;
+    int x8;
+    int section;
+    u32 section_count;
+    f32 min_distance, max_distance;
+    f32 priority;
+    f32 falloff;            /* of the priority, for each unit away from the camera */
+    f32 doppler;
+    int chance;               /* percent */
+    u32 flags;                /* 0x100 loops, 0x1000 doppler, 0x2000 moves along */
+    char name[100];
+    char file[100];
+    char sfx_bank[100];
+    char stream_bank[100];
+    f32 pitch_low, pitch_high, volume_low, volume;
+    f32 x1d0;          /* set to 1, never read */
+    f32 fade_out, fade_in, delay;
+    u32 moves;
+    u32 x1e4;                 /* value of operation 11; not known what it means */
+    int last_index[8];        /* for each kind: the entry made last */
+    u8 has_index[8];
+    u8 stop_group[8];         /* stops what plays in this group */
+    u8 new_section, new_sfx_bank, new_stream_bank, new_entry, new_kind, new_settings;
+    char p21e[2];
+    int sfx_banks, stream_banks;
+    u8 bank;
+    char p229[3];
+    u32 kind;                 /* 0 and 1 music, 2 stream, 3 and 4 stream at a place, 6 sample, 7 sample at a place */
+    u32 enabled;
+    u32 loop;
+    u8 has_instance, instance_on;
+    char instance[0x2a0 - 0x23a];   /* name of a SOUND_INSTANCE entity */
+    int x2a0;                 /* value of operation 42, 0 for music and menu sounds; not known what it means */
+    u32 has_reverb;
+    u32 x2a8;                 /* value of operation 43, which no script uses */
+    u8 reverb;
+    char p2ad[3];
+    int reverb_time;
+    u8 reverb_timed;
+    u8 load_bank, load_bank_index, unload_bank, unload_bank_index;
+    char p2b9[3];
+    u32 no_fade;
+} ScriptState;
 #endif

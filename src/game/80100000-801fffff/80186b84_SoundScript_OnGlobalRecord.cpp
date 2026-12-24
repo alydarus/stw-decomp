@@ -180,55 +180,6 @@ struct ReverbEntry { u16 name; u8 b7 : 1, b6 : 1, timed : 1, r : 5; u8 reverb; i
 struct InstanceEntry { u16 name; int instance; u8 on; InstanceEntry() : name(0xffff), on(0) {} };
 struct SampleEntry { u16 name; int kind; int index; SampleEntry() : name(0xffff), kind(0xffff), index(0) {} };
 struct SN { char *name; u16 x4; char p6[6]; SN *next; };
-/* What the parser 801841fc has read so far of a sound script (DATA\SOUND\SCRIPTS); every operation sets one member.
-   section_count is 28 in Archimedes.BIN, which has 28 names, and so on in all 91 scripts. sfx_bank and stream_bank hold
-   names such as "...\SFX_ARCHIMEDES" and "...\STM_ARCHIMEDES"; reverb is OUTDOORS, DUNGEONS and the like in the script
-   and 0xff here. priority decides which voice is given up (8015f37c), volume is the level (802647ec), delay and the fades
-   are frames (802643a0, 80264de8). */
-struct ScriptState {
-    u8 x0, x1, x2, done, x4, x5, x6, x7;
-    int x8;
-    int section;
-    u32 section_count;
-    float min_distance, max_distance;
-    float priority;
-    float falloff;            /* of the priority, for each unit away from the camera */
-    float doppler;
-    int chance;               /* percent */
-    u32 flags;                /* 0x100 loops, 0x1000 doppler, 0x2000 moves along */
-    char name[100];
-    char file[100];
-    char sfx_bank[100];
-    char stream_bank[100];
-    float pitch_low, pitch_high, volume_low, volume;
-    float x1d0;          /* set to 1, never read */
-    float fade_out, fade_in, delay;
-    u32 moves;
-    u32 x1e4;                 /* value of operation 11; not known what it means */
-    int last_index[8];        /* for each kind: the entry made last */
-    u8 has_index[8];
-    u8 stop_group[8];         /* stops what plays in this group */
-    u8 new_section, new_sfx_bank, new_stream_bank, new_entry, new_kind, new_settings;
-    char p21e[2];
-    int sfx_banks, stream_banks;
-    u8 bank;
-    char p229[3];
-    u32 kind;                 /* 0 and 1 music, 2 stream, 3 and 4 stream at a place, 6 sample, 7 sample at a place */
-    u32 enabled;
-    u32 loop;
-    u8 has_instance, instance_on;
-    char instance[0x2a0 - 0x23a];   /* name of a SOUND_INSTANCE entity */
-    int x2a0;                 /* value of operation 42, 0 for music and menu sounds; not known what it means */
-    u32 has_reverb;
-    u32 x2a8;                 /* value of operation 43, which no script uses */
-    u8 reverb;
-    char p2ad[3];
-    int reverb_time;
-    u8 reverb_timed;
-    u8 load_bank, load_bank_index, unload_bank, unload_bank_index;
-    char p2b9[3];
-    u32 no_fade;
-};
 extern int sda13_m6db8;
 extern List<ReverbEntry> sda13_m6d54;
 extern List<InstanceEntry> sda13_m6d2c;
