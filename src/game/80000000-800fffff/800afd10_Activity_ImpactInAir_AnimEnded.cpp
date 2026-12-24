@@ -44,7 +44,7 @@ struct Sound : FxHandle {
     }
 };
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
-struct TargetModule { char p0[0x3c]; Bits8 x3c; char p3d[0x98 - 0x3d]; u32 entityId; };
+struct TargetModule { char p0[0x3c]; Bits8 order_flags; char p3d[0x98 - 0x3d]; u32 entityId; };
 /* functions of this file on the shared Character */
 struct Actor : Character {
     static float FrameTime(int f) { return 0.05f * (float)f; }
@@ -182,7 +182,7 @@ void Activity_ImpactInAir_AnimEnded(Knockdown *k) {
             CombatManager *brain = k->base.owner->combat_mgr;
             if (brain && brain->active) {
                 TargetModule *prop = brain->navigator;
-                if (prop->x3c.b4 && prop->entityId) {
+                if (prop->order_flags.b4 && prop->entityId) {
                     OwnEntity *e = EntityManager_get_entity_mapped(entities_8035b330, prop->entityId);
                     e->v42();
                 }

@@ -110,7 +110,7 @@ void Ent_CHARACTER_RespawnAt(OwnEntity *e, const V4 *p, f32 angle)
     e->actor = ActiveCharacters_Activate(D_80358f58, e->info->type, &e->pos);
     Order *item = FindUnnamed(e);
     if (e->itemCount) Character_SetOrderQueue(e->actor, e->itemCount, e->items);
-    e->actor->x558 = item;
+    e->actor->first_order = item;
     e->actor->x4 = e->id;
     Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(e->actor, e, &e->pos, hasState ? &state : 0);
     if (e->spawn_trigger) EntityManager_trigger(D_8035b330, e->spawn_trigger, e);

@@ -8,11 +8,8 @@ struct Skeleton {
     int streamed_clip; /* 0x620 clip of a streamed cutscene, 0 = none: set by 801da984, cleared by 801da75c and the constructor */
     uchar bone_map[0x23]; /* 0x624 [D] 35 bone remap/attach bytes (identity at load, overridden by the optional name map) */
     uchar _pad_647[0x1];
-    int cfg_648; /* 0x648 [I] 5 */
-    int cfg_64c; /* 0x64c [I] 6 */
-    int cfg_650; /* 0x650 [I] 4 */
-    int cfg_654; /* 0x654 [I] 0 */
+    int hit_bone[4]; /* 0x648 [I] 5, 6, 4, 0: the bones a blow is tested against, hitbox_cfg holds their radii (80047eac) */
     float hitbox_cfg[8]; /* 0x658 [I] per-type constants (0.5/0.25 default; Beowulf/Minotaur 0.6/0.4; types 0x31-0x33 0.9/0.7/1.0; dummies 0/1.84/2.76) */
-    uchar cfg_678; /* 0x678 [I] 4 */
+    uchar hit_bone_count; /* 0x678 [I] 4 */
     uchar _pad_679[0x3];
 };

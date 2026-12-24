@@ -6,7 +6,7 @@
 struct V3 { f32 x, y, z; };
 struct P { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(V3 *, int); };
 struct S30 { P *p; };
-struct T { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int); char pad[0x14]; int x18; u32 character_limit; int x20; int x24; int x28; int x2c; S30 s30; };
+struct T { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(int); char pad[0x14]; int x18; u32 character_limit; int characters_kept_free; int path_budget; int target_budget; int walk_budget; S30 s30; };
 struct G { char pad[0x4a8]; u16 h4a8; u16 h4aa; u16 h4ac; char pad2[0x10]; };
 extern G D_80358f58;
 struct H { char pad[0x1390e]; u16 a; u16 b; u16 c; char pad2[0x10]; };
@@ -50,13 +50,13 @@ extern "C" void Ent_CHECKPOINT_Restore(T *t) {
     }
     {
         u32 a = t->character_limit;
-        int b = t->x20;
+        int b = t->characters_kept_free;
         if (a) D_80358f58.h4aa = a;
         else D_80358f58.h4aa = D_80358f58.h4a8;
         D_80358f58.h4ac = b;
     }
     {
-        u16 a, b, c; a = t->x24; c = t->x2c; b = t->x28;
+        u16 a, b, c; a = t->path_budget; c = t->walk_budget; b = t->target_budget;
         D_8038f4f4.a = a < 20 ? 20 : a;
         D_8038f4f4.c = b < 5 ? 5 : b;
         D_8038f4f4.b = c < 5 ? 5 : c;

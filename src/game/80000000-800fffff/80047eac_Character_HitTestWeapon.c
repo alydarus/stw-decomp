@@ -3,7 +3,7 @@
    (800473c8 scales the matrix by it). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-typedef struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; int x648[4]; float hitbox_cfg[4]; char p668[0x10]; s8 x678; char p679[7]; int x680; } Skeleton;
+typedef struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; int hit_bone[4]; float hitbox_cfg[4]; char p668[0x10]; s8 hit_bone_count; char p679[7]; int body_hit_bone; } Skeleton;
 extern M44 D_8034fec0;
 extern float sda13_m7f74;
 extern f32 D_804782E0[];
@@ -72,8 +72,8 @@ u8 Character_HitTestWeapon(Character *o, M44 *mt, int *out, Character *o2)
     Skeleton *q;
     int j;
     int n;
-    for (i = 0; i < o->anim.skeleton->x678; i++) {
-        M44 *m = getm(o, o->anim.skeleton->x648[(s8)i]);
+    for (i = 0; i < o->anim.skeleton->hit_bone_count; i++) {
+        M44 *m = getm(o, o->anim.skeleton->hit_bone[(s8)i]);
         set4(&s[i], m->m[0][3], m->m[1][3], m->m[2][3], r);
         d[i] = o->anim.skeleton->hitbox_cfg[(s8)i] * o->scale;
     }
@@ -84,7 +84,7 @@ u8 Character_HitTestWeapon(Character *o, M44 *mt, int *out, Character *o2)
         s8 cnt;
         int k;
         q = o->anim.skeleton;
-        cnt = q->x678;
+        cnt = q->hit_bone_count;
         for (k = 0; k < cnt; k++) {
             float dx, dy, dz, rr;
             dy = s[k].y - pts[j].y;
@@ -92,7 +92,7 @@ u8 Character_HitTestWeapon(Character *o, M44 *mt, int *out, Character *o2)
             dz = s[k].z - pts[j].z;
             rr = d[k] + (&t.x)[j];
             if (dx * dx + dy * dy + dz * dz < rr * rr) {
-                *out = q->x648[(s8)k];
+                *out = q->hit_bone[(s8)k];
                 return 1;
             }
         }
@@ -139,7 +139,7 @@ u8 Character_HitTestWeapon(Character *o, M44 *mt, int *out, Character *o2)
             dz = mz - p->z;
             dx = mx - p->x;
             if (dx * dx + dy * dy + dz * dz < rad) {
-                *out = o->anim.skeleton->x680;
+                *out = o->anim.skeleton->body_hit_bone;
                 return 1;
             }
         }

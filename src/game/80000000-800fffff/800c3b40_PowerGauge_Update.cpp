@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-/* 800c3b40: round gauge widget: moves the shown value x24 towards n, fades the glow (x30, x31, x32), then posts the glow
+/* 800c3b40: round gauge widget: moves the shown value level towards n, fades the glow (glow, glow_size, flash), then posts the glow
    vertices, the sprite for the current weapon and the arc corners for the first / second / third / last quarter.
    No Xbox twin. Vertex class, uv(const C4 &) and the byte setter are those of the exact siblings 800d2194 and 800c723c.
    Evidence for the grey-area forms:
@@ -52,19 +52,19 @@ extern "C" u8 PlayerProgress_IsWeaponEnabled(void *, int);
 extern "C" double sin(double);
 extern "C" double cos(double);
 struct PowerGauge {
-    Hd *x0; u32 x4; Hd *x8; u32 xc; s16 x10, x12; u32 x14; f32 x18; u32 x1c, x20, x24; f32 x28; u32 x2c; s8 x30, x31; u8 x32;
+    Hd *slot; u32 idx; Hd *x8; u32 xc; s16 x10, x12; u32 piece_width; f32 radius; u32 full_level, threshold, level; f32 step_time; u32 glow_width; s8 glow, glow_size; u8 flash;
     /* block and slot of vertex i of this widget */
-    Hd *find(u32 i, u32 &k) { i += x4; k = i - (i >> 4) * 16; return &x0[i >> 4]; }
-    Hd *first(u32 &k, u8 a) { k = x4 + 6; u32 q = k >> 4; k -= q * 16; Hd *h = &x0[q]; h->rgba(k, 0x80, 0x80, 0x80, a); return h; }
+    Hd *find(u32 i, u32 &k) { i += idx; k = i - (i >> 4) * 16; return &slot[i >> 4]; }
+    Hd *first(u32 &k, u8 a) { k = idx + 6; u32 q = k >> 4; k -= q * 16; Hd *h = &slot[q]; h->rgba(k, 0x80, 0x80, 0x80, a); return h; }
     void Update(u32 n);
 };
 static inline int rnd(f32 x) { if (x >= 0.0f) return (int)(0.5f + x); return (int)(x - 0.5f); }
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
 #define NEXT if (++k == 16) { k = 0; h++; }
-#define FRAC (x24 << 8) / x1c
-#define AT(N) k = x4 + (N); q = k >> 4; k -= q * 16; h = &x0[q];
-#define VERT(M) h->pos(k, x, y); h->size(k, x14, x14); h->mtx(k, M); h->copy(k, col);
-#define VERT1(M) h1->pos(k1, x, y); h1->size(k1, x14, x14); h1->mtx(k1, M); h1->rgba(k1, col);
+#define FRAC (level << 8) / full_level
+#define AT(N) k = idx + (N); q = k >> 4; k -= q * 16; h = &slot[q];
+#define VERT(M) h->pos(k, x, y); h->size(k, piece_width, piece_width); h->mtx(k, M); h->copy(k, col);
+#define VERT1(M) h1->pos(k1, x, y); h1->size(k1, piece_width, piece_width); h1->mtx(k1, M); h1->rgba(k1, col);
 void PowerGauge::Update(u32 n) {
     bool was;
     u8 a;
@@ -73,70 +73,70 @@ void PowerGauge::Update(u32 n) {
     u32 q;
     const C4 *r;
     int rw, rh;
-    if (n > x1c) n = x1c;
-    cur = x24;
-    was = cur < x20;
+    if (n > full_level) n = full_level;
+    cur = level;
+    was = cur < threshold;
     if (cur > n) {
-        if (cur > n + 500) x24 = cur - 500;
-        else x24 = n;
+        if (cur > n + 500) level = cur - 500;
+        else level = n;
     } else if (cur != n) {
-        x32 = 0x20;
-        x24 = n;
+        flash = 0x20;
+        level = n;
     }
-    if (x32 > 2) x32 -= 2;
-    else x32 = 0;
+    if (flash > 2) flash -= 2;
+    else flash = 0;
     C4 col = { 0, 0, 0, 0x80 };
-    col.r = (x32 * 3 >> 1) + 80;
-    col.g = x32 * 4;
-    col.b = x32 * 4;
-    if (n >= x20) {
+    col.r = (flash * 3 >> 1) + 80;
+    col.g = flash * 4;
+    col.b = flash * 4;
+    if (n >= threshold) {
         if (was) {
-            if (x30 > 0) x30 = -x30;
-            else if (x30 == 0) x30 = -1;
-            if (x31 > 0) x31 = -x31;
-            else if (x31 == 0) x31 = -1;
+            if (glow > 0) glow = -glow;
+            else if (glow == 0) glow = -1;
+            if (glow_size > 0) glow_size = -glow_size;
+            else if (glow_size == 0) glow_size = -1;
         }
-        if (x30 < 0) {
-            if (x30 > -0x3f) {
-                x30 -= 2;
-                if (x30 < -0x3f) x30 = -0x3f;
-                a = -x30 * 4;
+        if (glow < 0) {
+            if (glow > -0x3f) {
+                glow -= 2;
+                if (glow < -0x3f) glow = -0x3f;
+                a = -glow * 4;
             } else {
-                x30 = 0x3d;
-                a = x30 * 4;
+                glow = 0x3d;
+                a = glow * 4;
             }
-        } else if (x30 > 0x20) {
-            x30 -= 2;
-            if (x30 < 0x20) x30 = 0x20;
-            a = x30 * 4;
+        } else if (glow > 0x20) {
+            glow -= 2;
+            if (glow < 0x20) glow = 0x20;
+            a = glow * 4;
         } else {
-            x30 = -0x22;
+            glow = -0x22;
             a = 0x90;
         }
-        if (x31 < 0) {
-            x31 -= 1;
-            if (x31 <= -0x18) x31 = 0x18;
-        } else if (x31 > 0x10) {
-            x31 -= 1;
+        if (glow_size < 0) {
+            glow_size -= 1;
+            if (glow_size <= -0x18) glow_size = 0x18;
+        } else if (glow_size > 0x10) {
+            glow_size -= 1;
         }
     } else {
-        if (x30 < 0) x30 = -x30;
-        if (x30 > 0) {
-            x30 -= 1;
-            a = x30 * 4;
+        if (glow < 0) glow = -glow;
+        if (glow > 0) {
+            glow -= 1;
+            a = glow * 4;
         } else {
             a = 0;
         }
-        if (x31 < 0) x31 = -x31;
-        if (x31 != 0) x31 -= 1;
+        if (glow_size < 0) glow_size = -glow_size;
+        if (glow_size != 0) glow_size -= 1;
     }
     h = first(k, a);
-    if (x31 < 0) w = x2c * -x31 >> 4;
-    else w = x2c * x31 >> 4;
+    if (glow_size < 0) w = glow_width * -glow_size >> 4;
+    else w = glow_width * glow_size >> 4;
     w = w | w << 16;
-    x28 -= D_80360434[1];
-    if (x28 < 0.0f) {
-        x28 = sda_m7528;
+    step_time -= D_80360434[1];
+    if (step_time < 0.0f) {
+        step_time = sda_m7528;
         NEXT h->raw(k, w); h->add(k, 1);
         NEXT h->raw(k, w); h->add(k, -1);
     } else {
@@ -179,24 +179,24 @@ void PowerGauge::Update(u32 n) {
     x8->uv(xc, *r);
     x8->raw(xc, rw << 16 | rh);
     f32 ang, s, c, half, x, y;
-    ang = wrap(3.1415927f * (2.0f * (0.125f + (f32)x24 / (f32)x1c)));
-    s = x18 * (f32)sin(ang);
-    c = x18 * (f32)cos(ang);
-    half = (f32)(x14 >> 1);
-    if (x24 < x1c >> 2) {
+    ang = wrap(3.1415927f * (2.0f * (0.125f + (f32)level / (f32)full_level)));
+    s = radius * (f32)sin(ang);
+    c = radius * (f32)cos(ang);
+    half = (f32)(piece_width >> 1);
+    if (level < full_level >> 2) {
         x = (f32)x10 - c; y = (f32)x12 - s;
         { u32 k1; Hd *h1 = find(0, k1); VERT1(FRAC) }
         AT(2) h->hide(k);
         NEXT h->hide(k);
         NEXT h->hide(k);
-    } else if (x24 < x1c >> 1) {
+    } else if (level < full_level >> 1) {
         x = (f32)x10 + half; y = (f32)x12 - half;
         { u32 k1; Hd *h1 = find(0, k1); VERT1(0x40) }
         x = (f32)x10 - c; y = (f32)x12 - s;
         AT(2) VERT(FRAC)
         NEXT h->hide(k);
         NEXT h->hide(k);
-    } else if (x24 < x1c * 3 >> 2) {
+    } else if (level < full_level * 3 >> 2) {
         x = (f32)x10 + half; y = (f32)x12 - half;
         { u32 k1; Hd *h1 = find(0, k1); VERT1(0x40) }
         x = (f32)x10 + half; y = (f32)x12 + half;

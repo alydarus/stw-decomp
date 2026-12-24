@@ -254,7 +254,7 @@ extern int sda13_m6ac8;
 struct Cell { char p[0x110]; };
 extern Cell (*sda13_m7538)[40];
 struct BF { u8 a : 1, b : 1, c : 6; };
-struct Ent { char p0[4]; u16 x4; u16 x6; char p8[4]; u32 xc; u16 x10; BF f12; };
+struct Ent { char p0[4]; u16 x4; u16 x6; char p8[4]; u32 xc; u16 set_control_id; BF f12; };
 struct Hdr { char p[0x14]; u32 n; char p18[4]; int reserved_count; };
 struct Src { int *data; Hdr *hdr; };
 struct O { char p0[8]; u8 x8; char p9[3]; Ent **xc; char p10[8]; int *types; char p1c[4]; char ladder_handles[8]; char pf_linkers[8]; char p30[0x3ee4 - 0x30]; void *pickup_manager; char p3ee8[0x3f3c - 0x3ee8]; char scripted_masters[8]; char masters[8]; };
@@ -508,7 +508,7 @@ extern "C" void EntityManager_LoadPassOne(O *p, Src *s)
             Entity_set_name(o, e[9]);
             o->x6 = i;
             o->xc = e[11];
-            o->x10 = e[12];
+            o->set_control_id = e[12];
         }
         p->xc[i] = o;
         ctx.cur = (int *)((char *)ctx.cur + *e);

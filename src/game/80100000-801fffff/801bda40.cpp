@@ -20,7 +20,7 @@ struct Character {
     char pc8[0x233 - 0xc8];
     u8 x233a : 1, big : 1, x233b : 6;
     char p234[5];
-    u8 x239a : 6, burning : 1, x239b : 1;
+    u8 x239a : 6, burning : 1, gassed : 1;
     u8 x23aa : 6, gone : 1, x23ab : 1;
     char p23b[0x310 - 0x23b];
     BattleStats *type;
@@ -108,7 +108,7 @@ void Burns::Light(Character *who, short time, float length, void *by) {
         scream = 0;
         spread = 0;
     }
-    if (who->x239b) Spread(who);
+    if (who->gassed) Spread(who);
     if (who->burning) {
         for (i = 0; i < count; i++) {
             Burn *b = &burn[i];

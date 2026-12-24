@@ -25,11 +25,11 @@ typedef struct Cfg {
     char p0[4]; f32 mass; char p8[0x40 - 8]; u16 impact_level_remap[9]; s16 max_health; char p54[0x63 - 0x54]; s8 arrow_block_skill; char p64[4];
     u8 missile_damage; u8 missile_defence; char p6a[0x76 - 0x6a]; u8 experience; Bits2 b77; Bits b78; char p79; Bits b7a; Bits b7b;
 } Cfg;
-typedef struct Sk { char p0[0x60]; f32 x60[6][3]; char pa8[8]; int xb0[6]; } Sk;
+typedef struct Sk { char p0[0x60]; f32 damage_scale[6][3]; char pa8[8]; int weapon_tier[6]; } Sk;
 struct Obj;
 typedef struct Tbl { char p0[4]; int x4; char p8[4]; AnimClip *anim_data[0x100]; char p[0x624 - 0x40c]; u8 bone_map[0x40]; } Tbl;
 typedef struct Mtx { f32 m[16]; } Mtx;
-typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; void *x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
+typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; void *owner; char p24[0x80 - 0x24]; char swarm[4]; } Cnt;
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual void v46(); virtual void v47(); virtual void v48(); virtual void v49(); virtual void v50(); virtual void v51(); virtual void v52(); virtual void v53(); virtual void v54(); virtual void v55(); virtual void v56(); virtual void v57(); virtual void v58(); virtual void v59(); virtual int vf8();
     char p4[2]; u16 uid; char p8[0xbc - 8]; char *progress; Cnt *power; int char_type; void *spawner; char pcc[0x188 - 0xcc];
@@ -96,9 +96,9 @@ static inline StatId Clamp(StatId i) { if (i >= NSTAT) return ST0; return i; }
 static inline f32 Stat(Sk *s, StatId i) {
     u8 j;
     i = Clamp(i);
-    j = s->xb0[i];
+    j = s->weapon_tier[i];
     if (j >= 3) j = 0;
-    return s->x60[i][j];
+    return s->damage_scale[i][j];
 }
 static inline u32 Calc(Obj *a, u32 base, u8 b6, u8 b7) {
     f32 m = Stat((Sk *)a->progress, ST4);
@@ -283,7 +283,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
             if (o->b233.b6 || o->b234.b7) return 3;
             c = att->power;
             if (c->power >= 100) {
-                Swarm_start_on_target(c->x80, o, c->x20);
+                Swarm_start_on_target(c->swarm, o, c->owner);
                 PowerState_spend_rage(c, 100);
             }
             if (p7 && att) {

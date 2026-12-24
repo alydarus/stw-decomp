@@ -75,7 +75,7 @@ struct Skeleton {
     char p8[0x624 - 8];
     u8 slot[0x24];
     char p648[0x680 - 0x648];
-    int x680;
+    int body_hit_bone;
 };
 struct Reach { float squared[4]; };
 extern Reach D_802ebbe0;
@@ -148,7 +148,7 @@ u8 Character_HitTestShield(Character *f, const PointRow &points, int *hit) {
                 dy = middle.y - p->y;
                 dx = middle.x - p->x;
                 if (dx * dx + dy * dy + dz * dz < most) {
-                    *hit = f->anim.skeleton->x680;
+                    *hit = f->anim.skeleton->body_hit_bone;
                     return 1;
                 }
             }

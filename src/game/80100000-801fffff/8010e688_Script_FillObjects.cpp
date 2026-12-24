@@ -176,7 +176,7 @@ struct FrameList { Frame *data; FrameList *next, *prev; unsigned int room, count
 /* something on a menu page; positions, sizes, angle and colour are 16.16 fixed point (80102478, 800ef4bc) */
 struct Widget {
     int homeX, homeY;    /* 80105cb8 resets a widget to them */
-    int x, y, x10;
+    int x, y, z;
     char p14[0x2c - 0x14];
     int width, height;
     union {
@@ -543,9 +543,9 @@ extern "C" int Script_FillObjects(Script *script)
                                 script->widget->angle = 0;
                             }
                             if (cnt__10StringListCFv(words) > 8 && StringList_IsInt16At(words, 8)) {
-                                WString_ToSignedInt(StringList_At(words, 8), &script->widget->x10);
+                                WString_ToSignedInt(StringList_At(words, 8), &script->widget->z);
                             } else {
-                                script->widget->x10 = 0;
+                                script->widget->z = 0;
                             }
                             unsigned short slot = (*found)->page->slots;
                             script->widget->textures[3]->page->slots = slot;
@@ -585,10 +585,10 @@ extern "C" int Script_FillObjects(Script *script)
                                 script->widget->angle = 0;
                             }
                             if (cnt__10StringListCFv(words) > (unsigned short)next && StringList_IsInt16At(words, (unsigned short)next)) {
-                                WString_ToSignedInt(StringList_At(words, (unsigned short)next), &script->widget->x10);
+                                WString_ToSignedInt(StringList_At(words, (unsigned short)next), &script->widget->z);
                                 next = next + 1;
                             } else {
-                                script->widget->x10 = 0;
+                                script->widget->z = 0;
                             }
                             while (cnt__10StringListCFv(words) >= (unsigned short)next + 2 && fn_801238ac(&script->textures, StringList_At(words, (unsigned short)next)) != 0 && StringList_IsInt16At(words, (unsigned short)next + 1)) {
                                 Texture **found = fn_801238ac(&script->textures, StringList_At(words, (unsigned short)next));
@@ -661,9 +661,9 @@ extern "C" int Script_FillObjects(Script *script)
                                 script->widget->angle = 0;
                             }
                             if (cnt__10StringListCFv(words) > 11 && StringList_IsInt16At(words, 11)) {
-                                WString_ToSignedInt(StringList_At(words, 11), &script->widget->x10);
+                                WString_ToSignedInt(StringList_At(words, 11), &script->widget->z);
                             } else {
-                                script->widget->x10 = 0;
+                                script->widget->z = 0;
                             }
                             script->widget->slots[0] = script->widget->textures[0]->page->slots;
                             Page *sheet = script->widget->textures[0]->page;
@@ -738,9 +738,9 @@ extern "C" int Script_FillObjects(Script *script)
                                 script->widget->angle = 0;
                             }
                             if (cnt__10StringListCFv(words) > 13 && StringList_IsInt16At(words, 13)) {
-                                WString_ToSignedInt(StringList_At(words, 13), &script->widget->x10);
+                                WString_ToSignedInt(StringList_At(words, 13), &script->widget->z);
                             } else {
-                                script->widget->x10 = 0;
+                                script->widget->z = 0;
                             }
                             script->widget->slots[0] = script->widget->textures[0]->page->slots;
                             Page *sheet = script->widget->textures[0]->page;

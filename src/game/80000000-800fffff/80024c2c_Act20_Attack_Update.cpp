@@ -54,7 +54,7 @@ struct Attack {
     u32 tgtId;
     char p20[0x3a - 0x20];
     B8 f3a;
-    u8 x3b;
+    u8 ticks;
     char p3c[0x70 - 0x3c];
     B8 f70;
     char p71[3];
@@ -97,7 +97,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
         if (!(a->blow_flags & 0x100) && a->f3a.b0 && a->tgt) {
             Character *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
-                if (a->x3b > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
+                if (a->ticks > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
                     SetState6_Recoil__14CombatActivityFv(a);
                     return;
                 }
@@ -141,7 +141,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     case 8:
         break;
     case 6:
-        if (++a->x3b > 3) {
+        if (++a->ticks > 3) {
             ((B8 *)a)->b2 = 1;
             ((B8 *)a)->b1 = 1;
         }

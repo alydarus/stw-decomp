@@ -17,7 +17,7 @@ struct Ob {
 
 struct N {
     char p0[8];
-    int x, y, x10;
+    int x, y, z;
     int dx, dy, x1c;
     int targetX, targetY, x28;
     int width, height, angle;

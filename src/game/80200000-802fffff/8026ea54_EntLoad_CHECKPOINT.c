@@ -3,10 +3,10 @@
  * "ET_CHECKPOINT". checkpoints: 80067ad0 passes this counter with the text "checkpoints". */
 #include "match/ctx.h"
 typedef unsigned int u32;
-typedef struct { char p[0x24]; int name; char p28[0x10]; u32 number; int character_limit; int x40; int x44; int x48; int x4c; } Q;
+typedef struct { char p[0x24]; int name; char p28[0x10]; u32 number; int character_limit; int characters_kept_free; int path_budget; int target_budget; int walk_budget; } Q;
 typedef struct { Q *record; char p4[0x38]; u32 first_checkpoint; char p40[0xc]; int checkpoints; } Y;
 typedef struct { char p[0x3c]; int names; } X;
-typedef struct { int name; u32 number; int character_limit; int ac; int b0; int b4; int b8; } T;
+typedef struct { int name; u32 number; int character_limit; int characters_kept_free; int path_budget; int target_budget; int walk_budget; } T;
 typedef struct { char p[0x1c]; u32 checkpoint; } G;
 typedef struct C C;
 extern char D_8033e328[], D_8030daf8[];
@@ -24,10 +24,10 @@ C *fn_8026ea54(X *o, Y *y) {
     t.name = o->names + a->name;
     t.number = a->number;
     t.character_limit = a->character_limit;
-    t.ac = a->x40;
-    t.b0 = a->x44;
-    t.b4 = a->x48;
-    t.b8 = a->x4c;
+    t.characters_kept_free = a->characters_kept_free;
+    t.path_budget = a->path_budget;
+    t.target_budget = a->target_budget;
+    t.walk_budget = a->walk_budget;
     init__14Ent_CHECKPOINTFRC4Info(c, &t);
     if (a->number == D_803a7b14.checkpoint) {
         y->first_checkpoint = 0;

@@ -44,7 +44,7 @@ typedef struct GameState {
     char pa4[4];
     Effect *killed_effect;    /* "GENERIC_PLAYER_KILLED" (800dae90) */
     u8 killed_effect_played;
-    u8 xad;
+    u8 no_end_screen;
 } GameState;
 typedef struct { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; } SlowDown;    /* 800e18a4 */
 typedef struct { char p[0x112c]; SlowDown slow_down; } Mission;
@@ -174,7 +174,7 @@ extern "C" void GameState_Update(GameState *game) {
         }
         sda_m7068[1] = 1;
         g = &D_80365d8c;
-        if (game->xad == 0 && game->title_text == -1) {
+        if (game->no_end_screen == 0 && game->title_text == -1) {
             EntityManager *entities;
             if (sda_m7508 == 0x1f) {
                 PadList *pads;
