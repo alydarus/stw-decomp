@@ -77,7 +77,7 @@ struct Cam {
     virtual f32 ang();
 };
 /* functions of this file on the shared Character */
-struct Actor : Character {
+struct CharacterFns : Character {
     int State() const { return alliance_group; }
     bool Dead() const { return flags233.b1; }
 };
@@ -111,9 +111,9 @@ extern "C" void Ent_EARTHQUAKE_Trigger(Ent_EARTHQUAKE *t) {
     for (u32 i = 0; i < D_80358f58.count; i++) {
         Character *a = &D_80358f58[i];
         u32 hit;
-        if (((const Actor *)a)->Dead()) continue;
+        if (((const CharacterFns *)a)->Dead()) continue;
         if (a->flags233.b0) continue;
-        if (((const Actor *)a)->State() == 9) continue;
+        if (((const CharacterFns *)a)->State() == 9) continue;
         if (a->char_type == 0x11) continue;
         hit = 0;
         if (t->mode == 3) {
@@ -163,4 +163,4 @@ extern "C" void Ent_EARTHQUAKE_Trigger(Ent_EARTHQUAKE *t) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Actor, sizeof(Actor) == sizeof(Shared_Character));
+SAME_LAYOUT(CharacterFns, sizeof(CharacterFns) == sizeof(Shared_Character));

@@ -35,7 +35,7 @@ extern char D_802fb8f8[];
 /* File-local views. The diagnostic pool differs across translation units.
    8007bb7c..80 returns 1. Both return types follow signatures_800.csv. */
 namespace {
-struct Fighter;
+struct Character;
 
 struct Note {
     u8 b0;
@@ -101,7 +101,7 @@ struct CombatManager {
     char p0[8];
     NoteRing ring;
     char pe0[0xfc - 0xe0];
-    Fighter *owner;
+    Character *owner;
     char p100[0x11c - 0x100];
     int melee_flag;
     char p120[4];

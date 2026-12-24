@@ -38,7 +38,7 @@ struct Stats {
 };
 
 struct Link {
-    Fighter *who;
+    Character *who;
     char p4[0xf];
     u8 on : 1;
 };
@@ -69,17 +69,17 @@ struct HealthView {
     }
 };
 
-struct Fighter {
+struct Character {
     char p0[0x310];
     HealthView health;
     char p42c[0x548 - 0x42c];
     CombatManager *mgr;
 
-    Fighter *partner(s8 i);
+    Character *partner(s8 i);
 };
 
-static inline Fighter *peer(const Fighter *f, s8 i) { return f->health.link[i].who; }
-inline Fighter *Fighter::partner(s8 i)
+static inline Character *peer(const Character *f, s8 i) { return f->health.link[i].who; }
+inline Character *Character::partner(s8 i)
 {
     Link *l = health.link;
     return l[i].on ? peer(this, i) : 0;
@@ -88,9 +88,9 @@ inline Fighter *Fighter::partner(s8 i)
 struct PositionalModule {
     char p0[0x28];
     CombatManager *mgr;
-    Fighter *self;
+    Character *self;
     char p30[0xc];
-    Fighter *foe;
+    Character *foe;
     char p40[8];
     u8 ready : 1;
     u8 scan : 1;
@@ -98,15 +98,15 @@ struct PositionalModule {
 
 } // namespace
 
-extern "C" u8 Tactics_IsInFirstPlace(HealthView *g, Fighter *f);
-extern "C" void CombatManager_LeaveMelee(CombatManager *m, Fighter *f, u8 n);
+extern "C" u8 Tactics_IsInFirstPlace(HealthView *g, Character *f);
+extern "C" void CombatManager_LeaveMelee(CombatManager *m, Character *f, u8 n);
 
 extern "C" void PositionalModule_try_take_melee_slot(PositionalModule *w)
 {
-    Fighter *pick = 0;
+    Character *pick = 0;
     w->ready = 0;
     if (w->foe && (Tactics_IsInFirstPlace(&w->foe->health, w->self) || w->mgr->script_override == 1)) {
-        Fighter *f = w->foe;
+        Character *f = w->foe;
         if (f->health.count < f->health.melee_limit) {
             w->ready = 1;
         } else if (w->scan) {
@@ -114,7 +114,7 @@ extern "C" void PositionalModule_try_take_melee_slot(PositionalModule *w)
             f32 v;
             f32 top = 0.0f;
             for (s8 i = 0; i < 8; i++) {
-                Fighter *m = w->foe->partner(i);
+                Character *m = w->foe->partner(i);
                 if (m && (mb = m->mgr) != 0 && m->health.stats->battle_priority <= w->self->health.stats->battle_priority) {
                     v = mb->time_in_flag;
                     if (top < v) {
@@ -141,4 +141,4 @@ SAME_LAYOUT(Stats, AT(Stats, battle_priority, Shared_BattleStats, battle_priorit
 SAME_LAYOUT(Link, AT(Link, who, Shared_AttackGroup, leader) && AFTER(Link, p4, Shared_AttackGroup, flags) && sizeof(Link) == sizeof(Shared_AttackGroup));
 SAME_LAYOUT(HealthView, AT(HealthView, stats, Shared_Health, stats) && AT(HealthView, melee_limit, Shared_Health, melee_limit) && AT(HealthView, entries, Shared_Health, melee) &&
     AT(HealthView, link, Shared_Health, groups) && AT(HealthView, count, Shared_Health, token_count));
-SAME_LAYOUT(Fighter, AT(Fighter, health, Shared_Character, health) && AT(Fighter, mgr, Shared_Character, combat_mgr));
+SAME_LAYOUT(Character, AT(Character, health, Shared_Character, health) && AT(Character, mgr, Shared_Character, combat_mgr));

@@ -88,7 +88,8 @@ struct Stats {
 };
 struct Skeleton { char p0[0x61c]; int battleTable; };
 struct Character {
-    char p0[0xc4];
+    char p0[0xc0];
+    void *power;
     int type;
     char pc8[0x188 - 0xc8];
     Skeleton *skeleton;
@@ -109,13 +110,12 @@ struct Character {
     int mode;
     u8 retaliate_level;
 };
-struct Owner { char p0[0xc0]; void *power; };    /* the same Character, as the manager uses it */
 struct CombatManager {
     u8 active;
     char p1[7];
     MessageRing ring;
     char pe0[0xfc - 0xe0];
-    Owner *owner;
+    Character *owner;
     int char_class;
     void *navigator;
     void *steering;
@@ -401,11 +401,10 @@ void MeleeModule_read_notes(MeleeModule *a) {
 SAME_LAYOUT(Stats, AT(Stats, mullered_block_count, Shared_BattleStats, mullered_block_count) && AT(Stats, block_skill, Shared_BattleStats, block_skill) && AT(Stats, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) &&
     AT(Stats, dodge_skill, Shared_BattleStats, dodge_skill) && AFTER(Stats, p67, Shared_BattleStats, flags77) && AT(Stats, p78, Shared_BattleStats, flags78) &&
     AT(Stats, flags_79, Shared_BattleStats, flags79) && AT(Stats, flags_7a, Shared_BattleStats, flags7a));
-SAME_LAYOUT(Character, AT(Character, type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, activity, Shared_Character, activity) &&
+SAME_LAYOUT(Character, AT(Character, power, Shared_Character, power) && AT(Character, type, Shared_Character, char_type) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, activity, Shared_Character, activity) &&
     AT(Character, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Character, activityId, Shared_Character, activity.data.id) && AT(Character, stats, Shared_Character, health.stats) &&
     AT(Character, time_since_clash, Shared_Character, health.time_since_clash) && AT(Character, muller_count_a, Shared_Character, health.muller_count_a) && AT(Character, muller_count_b, Shared_Character, health.muller_count_b) &&
     AT(Character, muller_count_c, Shared_Character, health.muller_count_c) && AT(Character, mode, Shared_Character, health.mode) && AT(Character, retaliate_level, Shared_Character, health.retaliate_level));
-SAME_LAYOUT(Owner, AT(Owner, power, Shared_Character, power));
 SAME_LAYOUT(CombatManager, AT(CombatManager, active, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner) &&
     AT(CombatManager, char_class, Shared_CombatManager, char_class) && AT(CombatManager, navigator, Shared_CombatManager, navigator) && AT(CombatManager, steering, Shared_CombatManager, steering) &&
     AT(CombatManager, melee_flag, Shared_CombatManager, melee_flag) && AT(CombatManager, battle_mode_a, Shared_CombatManager, battle_mode_a));

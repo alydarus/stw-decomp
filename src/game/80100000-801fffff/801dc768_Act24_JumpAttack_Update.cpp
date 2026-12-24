@@ -1,7 +1,7 @@
 /* Act24_JumpAttack_Update @ 801dc768  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Per-frame update of a unit action: drops a stale target reference, puts the unit into the
    falling state when hp - damage <= 0 (restarts animation 0x115 at 0.05 s per frame), then for states 2/3/4
-   compares the animation time with the marks of the current stage. Unit/stage layout as in 801cc26c.
+   compares the animation time with the marks of the current stage. CharacterFns/stage layout as in 801cc26c.
    - The word at +0xc4 is the character type, compared with 0 (THE_SPARTAN). CharacterType follows the keyword
      records at 803271ec (CONTRIBUTING.md, rulings); that the field and the local have the enum type is inferred.
      MWCC then loads the type before the stage index, as the DOL does (index r0, type r4); with int the two swap.
@@ -13,7 +13,7 @@
 #include "match/anim_clip.h"
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; };
 /* functions of this file on the shared Character */
-struct Unit : Character {
+struct CharacterFns : Character {
     AnimClip *cur_stage() { return anim.skeleton->anim_data[anim.clip_id]; }
 };
 struct Act {
@@ -41,7 +41,7 @@ void Act24_JumpAttack_Update(Act *a)
         a->ref = 0;
     Character *u = a->base.owner;
     CharacterType type = (CharacterType)u->char_type;
-    AnimClip *s = ((Unit *)u)->cur_stage();
+    AnimClip *s = ((CharacterFns *)u)->cur_stage();
     if (type == CT_THE_SPARTAN)
         CombatActivity_DropTargetKeepGoal(a);
     CombatActivity_CheckBlocked(a);
@@ -106,5 +106,5 @@ void Act24_JumpAttack_Update(Act *a)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Unit, sizeof(Unit) == sizeof(Shared_Character));
+SAME_LAYOUT(CharacterFns, sizeof(CharacterFns) == sizeof(Shared_Character));
 SAME_LAYOUT(Act, AT(Act, base, Shared_ActivityData, flags));

@@ -1,7 +1,7 @@
 /* TargetModule_drop_target @ 80126404  EXACT GC/2.7 - gama20000 (AI-generated: Gemini 4 Carbon, reworked by Claude Opus 5.5, header reviewed by Codex); polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Release the current target (+0x2c), save it at +0x30 and clear +0x2c.
  * GC call sites: 801254c4, 80125654, 801257ec, 801259bc. Xbox counterpart: 0xc6110.
- * Fighter and Brain follow the 801271a0 excerpt in context/801265e4.md. At310 is a local view starting at
+ * CharacterFns and Brain follow the 801271a0 excerpt in context/801265e4.md. At310 is a local view starting at
  * Character::health (character_generated.h). health_generated.h only covers the first 0x44 bytes.
  * GC 80126494..98 passes target+0x310 to 800a1580. Xbox 0xc6159..5f passes target+0x3a0 to 0xa1fb0.
  * lower_attacker_num models Xbox 0xc5e70 (called at 0xc617c with ECX = target+0x3a0). It subtracts or clears the
@@ -38,7 +38,7 @@ struct At520 {
 };
 
 /* functions of this file on the shared Character */
-struct Fighter : Character {
+struct CharacterFns : Character {
     Character *get_rival() const { return health.rival; }
     At520 *get_crowd() { return (At520 *)crowd; }
     At310 *get_health() { return (At310 *)&health; }
@@ -46,10 +46,10 @@ struct Fighter : Character {
 
 struct Brain {
     char pad0[0x24];
-    Fighter *owner;
+    CharacterFns *owner;
     char pad28[4];
-    Fighter *target;
-    Fighter *prev_target;
+    CharacterFns *target;
+    CharacterFns *prev_target;
     char pad34[4];
     f32 scan_timer;
     char pad3c[4];

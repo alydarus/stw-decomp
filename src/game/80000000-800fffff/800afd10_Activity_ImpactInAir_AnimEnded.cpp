@@ -46,7 +46,7 @@ struct Sound : FxHandle {
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
 struct TargetModule { char p0[0x3c]; Bits8 order_flags; char p3d[0x98 - 0x3d]; u32 entityId; };
 /* functions of this file on the shared Character */
-struct Actor : Character {
+struct CharacterFns : Character {
     static float FrameTime(int f) { return 0.05f * (float)f; }
     void Play(int m, float from, float r, u8 loop) {
         if (anim.flags.b0) ActorAnimView_CaptureBlendPose(&anim);
@@ -143,30 +143,30 @@ void Activity_ImpactInAir_AnimEnded(Knockdown *k) {
     switch (a->anim.clip_id) {
     case 0x9d:
     case 0xa4:
-        ((Actor *)a)->Play(k->firstMotion + 1, 0.0f, 1.0f, 1);
+        ((CharacterFns *)a)->Play(k->firstMotion + 1, 0.0f, 1.0f, 1);
         k->stage = 1;
         break;
     case 0x9e:
     case 0xa5:
-        ((Actor *)a)->Rewind();
+        ((CharacterFns *)a)->Rewind();
         break;
     case 0x9f:
     case 0xa6:
         a->flags236.b2 = 0;
         k->sound.Stop();
         a = k->base.owner;
-        if (((const Actor *)a)->LiesStill()) {
+        if (((const CharacterFns *)a)->LiesStill()) {
             float end = CurrentMotion(a)->length - 0.001f;
-            ((Actor *)a)->Play(a->anim.clip_id, end, 0.0f, 0);
+            ((CharacterFns *)a)->Play(a->anim.clip_id, end, 0.0f, 0);
             fn_80046ad0(k->base.owner);
         } else {
-            ((Actor *)a)->Play(k->firstMotion + 3, 0.0f, 1.0f, 1);
+            ((CharacterFns *)a)->Play(k->firstMotion + 3, 0.0f, 1.0f, 1);
         }
         break;
     case 0xa0:
     case 0xa7:
         k->sound.Stop();
-        if (Activity_ImpactInAir_KeepAttackersBack(k)) ((Actor *)k->base.owner)->Rewind();
+        if (Activity_ImpactInAir_KeepAttackersBack(k)) ((CharacterFns *)k->base.owner)->Rewind();
         else Activity_ImpactInAir_GetUp(k, 0);
         break;
     case 0xa1:
@@ -201,19 +201,19 @@ void Activity_ImpactInAir_AnimEnded(Knockdown *k) {
                 }
             }
         }
-        ((Actor *)k->base.owner)->Play(0x1a, 0.0f, 1.0f, 1);
+        ((CharacterFns *)k->base.owner)->Play(0x1a, 0.0f, 1.0f, 1);
         break;
     case 0xa2:
     case 0xa9:
-        ((Actor *)a)->Rewind();
+        ((CharacterFns *)a)->Rewind();
         break;
     default:
-        ((Actor *)a)->Rewind();
+        ((CharacterFns *)a)->Rewind();
         break;
     }
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Actor, sizeof(Actor) == sizeof(Shared_Character));
+SAME_LAYOUT(CharacterFns, sizeof(CharacterFns) == sizeof(Shared_Character));
 SAME_LAYOUT(Knockdown, AT(Knockdown, base, Shared_ActivityData, flags));

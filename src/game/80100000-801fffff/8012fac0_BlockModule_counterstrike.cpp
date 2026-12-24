@@ -32,7 +32,7 @@ namespace {
 
 typedef struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; } Bits;
 
-typedef struct Style {
+typedef struct BattleStats {
     char pad0[0x5e];
     u8 counterstrike_action;
     char pad5f;
@@ -42,9 +42,9 @@ typedef struct Style {
     char pad63[0x79 - 0x63];
     Bits f79;
     Bits f7a;
-} Style;
+} BattleStats;
 
-typedef struct Fighter {
+typedef struct Character {
     char pad0[0x234];
     Bits f234;
     Bits f235;
@@ -54,7 +54,7 @@ typedef struct Fighter {
     char pad24e[0x30c - 0x24e];
     Bits f30c;
     char pad30d[0x310 - 0x30d];
-    Style *style;
+    BattleStats *style;
     char pad314[0x33c - 0x314];
     f32 muller_time_left;
     s8 muller_count_a;
@@ -63,7 +63,7 @@ typedef struct Fighter {
     u8 counterstrike_hits;
     char pad345[0x34c - 0x345];
     int mode;
-} Fighter;
+} Character;
 
 
 typedef struct Swing {
@@ -79,7 +79,7 @@ typedef struct Mover {
     char pad0[0x24];
     void *table;
     char pad28[0x2c - 0x28];
-    Fighter *target;
+    Character *target;
     char pad30[0x3c - 0x30];
     Bits f3c;
     char pad3d[0x74 - 0x3d];
@@ -95,10 +95,10 @@ typedef struct Mover {
 typedef struct BlockModule {
     char pad0[0x28];
     CombatManager *arena;
-    Fighter *self;
+    Character *self;
     Mover *mover;
     char pad34[0x44 - 0x34];
-    Fighter *foe;
+    Character *foe;
     char pad48[0x4c - 0x48];
     f32 block_time_left;
     f32 delay;
@@ -122,7 +122,7 @@ extern "C" void choose_state__11BlockModuleFv(BlockModule *b);
 extern "C" void BlockModule_shield_bash(BlockModule *b);
 extern "C" Swing *AttackTable_get(void *table);
 extern "C" void TargetModule_start_attack(Mover *m, u32 ev, u8 on);
-extern "C" void TargetModule_start_attack_on(Mover *m, int ev, Fighter *f);
+extern "C" void TargetModule_start_attack_on(Mover *m, int ev, Character *f);
 
 static inline void stand_down(BlockModule *b)
 {
@@ -154,7 +154,7 @@ static inline void stand_down(BlockModule *b)
     }
 }
 
-static inline u8 style_flag(Style *s)
+static inline u8 style_flag(BattleStats *s)
 {
     u8 on = 0;
     if (s->f79.b01 || s->f7a.b80)
@@ -162,15 +162,15 @@ static inline u8 style_flag(Style *s)
     return on;
 }
 
-static inline int has_24c_08(const Fighter *f)
+static inline int has_24c_08(const Character *f)
 {
     return f->flags24c.b08;
 }
 
 extern "C" void BlockModule_counterstrike(BlockModule *b)
 {
-    Fighter *self;
-    Style *style;
+    Character *self;
+    BattleStats *style;
     u8 pick;
     CombatManager *arena;
 
@@ -233,7 +233,7 @@ extern "C" void BlockModule_counterstrike(BlockModule *b)
     case 2:
     case 4: {
         u8 engaged = 1;
-        Fighter *owner = arena->owner;
+        Character *owner = arena->owner;
         if (!owner->flags24c.b20 && !owner->flags24c.b40)
             engaged = 0;
         if (!engaged && !b->self->f30c.b80)
@@ -274,10 +274,10 @@ extern "C" void BlockModule_counterstrike(BlockModule *b)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Style, AT(Style, counterstrike_action, Shared_BattleStats, counterstrike_action) && AT(Style, pad5f, Shared_BattleStats, taunt_interval) && AT(Style, block_skill, Shared_BattleStats, block_skill) &&
-    AT(Style, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) && AT(Style, block_up_time, Shared_BattleStats, block_up_time) && AT(Style, f79, Shared_BattleStats, flags79) &&
-    AT(Style, f7a, Shared_BattleStats, flags7a));
-SAME_LAYOUT(Fighter, AT(Fighter, f234, Shared_Character, flags234) && AT(Fighter, f235, Shared_Character, flags235) && AT(Fighter, flags24c, Shared_Character, activity) &&
-    AT(Fighter, flags24d, Shared_Character, activity.data.flags.byte.lo) && AT(Fighter, f30c, Shared_Character, state30c) && AT(Fighter, style, Shared_Character, health.stats) &&
-    AT(Fighter, muller_time_left, Shared_Character, health.muller_time_left) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
-    AT(Fighter, counterstrike_hits, Shared_Character, health.counterstrike_hits) && AT(Fighter, mode, Shared_Character, health.mode));
+SAME_LAYOUT(BattleStats, AT(BattleStats, counterstrike_action, Shared_BattleStats, counterstrike_action) && AT(BattleStats, pad5f, Shared_BattleStats, taunt_interval) && AT(BattleStats, block_skill, Shared_BattleStats, block_skill) &&
+    AT(BattleStats, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count) && AT(BattleStats, block_up_time, Shared_BattleStats, block_up_time) && AT(BattleStats, f79, Shared_BattleStats, flags79) &&
+    AT(BattleStats, f7a, Shared_BattleStats, flags7a));
+SAME_LAYOUT(Character, AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) && AT(Character, flags24c, Shared_Character, activity) &&
+    AT(Character, flags24d, Shared_Character, activity.data.flags.byte.lo) && AT(Character, f30c, Shared_Character, state30c) && AT(Character, style, Shared_Character, health.stats) &&
+    AT(Character, muller_time_left, Shared_Character, health.muller_time_left) && AT(Character, muller_count_a, Shared_Character, health.muller_count_a) && AT(Character, muller_count_b, Shared_Character, health.muller_count_b) &&
+    AT(Character, counterstrike_hits, Shared_Character, health.counterstrike_hits) && AT(Character, mode, Shared_Character, health.mode));
