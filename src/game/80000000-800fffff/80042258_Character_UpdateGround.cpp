@@ -4,7 +4,7 @@
    returning a new vector, so p.w is never written and e->pos = p copies it as the DOL does), then grid->xacad0(&p) (0xacad0, which calls
    0x19080 = (u32)(int)(320 + c) >> 4 for x and z), y = p.y, p.y -= 0.01f, e->pos = p. Success path: q = e->x58; q.y = e->pos.y; e->pos = q
    (Xbox copies +0x70 with y replaced). Helpers x19080/xacad0 are named after their Xbox addresses.
-   Hit is the 0x20-byte output of fn_80086d28 (float read at +4, V4 * at +0x10, s16 at +0x18/+0x1a, int at +0x1c; same size as the
+   Hit is the 0x20-byte output of HullSet_SweepVertical (float read at +4, V4 * at +0x10, s16 at +0x18/+0x1a, int at +0x1c; same size as the
    H output struct in the 8004279c context). The function-local static float at 0x80478540 (guard byte 0x80478544) is initialised
    to 0.8f and not read here; it is written as a plain local static (TECHNIQUES CL24b) and named after its address.
    CellLink_MoveTo reads 16 bytes of e+0x610 and fn_80089a94 reads up to +0x77 of e+0x450. pos (+0x14) as in include/include;
@@ -74,7 +74,7 @@ extern "C" {
 extern void *D_80478748;
 extern void *sda_m7708;
 Cell *Grid_GetHeightAndNormal(Grid *, const V3 *, void *, f32 *);
-u8 fn_80086d28(void *, V4_80042258 *, V4_80042258 *, Hit_80042258 *, int, f32);
+u8 HullSet_SweepVertical(void *, V4_80042258 *, V4_80042258 *, Hit_80042258 *, int, f32);
 void CellLink_MoveTo(char *, char *);
 u8 Character_CanFallTo(E_80042258 *, V4_80042258 *, int *, f32);
 void fn_80089a94(void *);
@@ -111,11 +111,11 @@ extern "C" u8 Character_UpdateGround(E_80042258 *e) {
     e->ceiling_y = 3.4028235e38f;
     if (e == sda_m7708 && e->f234.a0 && e->activity_id == 0x24) {
         V4_80042258 d2(0.0f, 1.0f, 0.0f);
-        if (fn_80086d28(g, &a, &d2, &hit, 2, 0.0f)) {
+        if (HullSet_SweepVertical(g, &a, &d2, &hit, 2, 0.0f)) {
             e->ceiling_y = hit.x0.y;
         }
     }
-    r = fn_80086d28(g, &a, &d, &hit, 3, 0.0f);
+    r = HullSet_SweepVertical(g, &a, &d, &hit, 3, 0.0f);
     if (r) {
         y = hit.x0.y;
         t = hit.x1c;

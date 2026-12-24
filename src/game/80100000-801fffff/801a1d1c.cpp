@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 struct Item { int v; };
-extern "C" void fn_801a2d54(Item *, int);
-extern "C" void fn_801a27cc(Item *, int);
+extern "C" void PickupGlow_Update(Item *, int);
+extern "C" void PickupTrail_Update(Item *, int);
 struct T_801a1d1c { char p[0xc]; int n1; int n2; char p14[8]; Item **l1; Item **l2; void f(int a); };
 void T_801a1d1c::f(int a) {
     int i;
-    for (i = 0; i < n1; i++) fn_801a2d54(l1[i], a);
-    for (i = 0; i < n2; i++) fn_801a27cc(l2[i], a);
+    for (i = 0; i < n1; i++) PickupGlow_Update(l1[i], a);
+    for (i = 0; i < n2; i++) PickupTrail_Update(l2[i], a);
 }

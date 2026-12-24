@@ -1,11 +1,11 @@
 /* TorchEffects_Update @ 800dd04c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a near/pragma-steered match)
- * For each of the owner's +0x5 entities (+0xc): when fn_80199c64 accepts the entity's +0x40/+0x4 against the vector
+ * For each of the owner's +0x5 entities (+0xc): when DistanceFade_Update accepts the entity's +0x40/+0x4 against the vector
  * at 0x803849c8+0x1c, TorchEffect_Animate(entity, c, &owner+0x2c) runs; otherwise byte 3 of row +0x6 of the 4-byte rows at
  * +0x140 of the entity's +0x14 block is cleared.
  * Grey decision: the rows are reached through a char * view of their base. Evidence: the DOL adds the scaled row to
  * the block pointer and stores with the +0x143 displacement (add at 0x800dd0d4, stb 0x143 at 0x800dd0d8); plain
  * indexing gives addi +0x143 plus stbx.
- * Shape notes: fn_80199c64 returns an int; the caller tests its low byte at 0x800dd098. v declared before q and q assigned
+ * Shape notes: DistanceFade_Update returns an int; the caller tests its low byte at 0x800dd098. v declared before q and q assigned
  * first gives the DOL registers. */
 /* GC 80199c8c..80199d0c reads two thresholds and writes the result in the first float; Xbox 0x5a59e..a5 tests al and 0x5a5c9 clears byte 0x143+4*row. */
 /* Corrections reviewed by GPT-6.2 Astra. */
@@ -36,7 +36,7 @@ typedef struct Owner {
 typedef struct Cam { char p0[0x1c]; V3 at01c; } Cam;
 
 extern Cam D_803849c8;
-extern "C" int fn_80199c64(Params *p, const V3 *u, const V3 *v);
+extern "C" int DistanceFade_Update(Params *p, const V3 *u, const V3 *v);
 extern "C" void TorchEffect_Animate(Ent *e, u8 c, void *q);
 
 extern "C" void TorchEffects_Update(Owner *o, u8 c)
@@ -49,7 +49,7 @@ extern "C" void TorchEffects_Update(Owner *o, u8 c)
     v = &D_803849c8.at01c;
 
     for (i = 0; i < o->count; i++) {
-        if ((u8)fn_80199c64(&o->ents[i]->at040, &o->ents[i]->at004, v)) {
+        if ((u8)DistanceFade_Update(&o->ents[i]->at040, &o->ents[i]->at004, v)) {
             TorchEffect_Animate(o->ents[i], c, q);
         } else {
             ((u8 *)&o->ents[i]->at014->block->colors)[sizeof(Row) * o->ents[i]->at014->row + 3] = 0;

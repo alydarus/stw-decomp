@@ -78,11 +78,11 @@ struct O_80311690 : M_8031bc48 {
     virtual ~O_80311690();
 };
 extern "C" {
-u8 fn_8001001c(O_80311690 *, f32);
-int fn_800102f4(O_80311690 *, f32);
+u8 Act1c_ReadyMove_TurnTo(O_80311690 *, f32);
+int Act1c_ReadyMove_PickAnim(O_80311690 *, f32);
 void Character_TakeOutBow(Character *);
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 static inline int rndi(f32 q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -99,7 +99,7 @@ static inline void setState(Character *p, int s, f32 k) {
     p->anim_time_prev = p->anim_time;
     p->anim_frame_end = p->anim_frame + 2;
     { f32 e = 0.05f * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    FUN_800abb38(p->anim, p->anim);
+    MatrixBlock_StartClip(p->anim, p->anim);
 }
 O_80311690::O_80311690(Character *a, int type, u8 c, f32 ang) : M_8031bc48(a, type) {
     int st;
@@ -115,12 +115,12 @@ O_80311690::O_80311690(Character *a, int type, u8 c, f32 ang) : M_8031bc48(a, ty
     x14 = type;
     if (x14 == 1) {
         a->f5d0.a1 = 1;
-        if (a->char_type == 0 && a->aim_target == 0) fn_8001001c(this, ang);
+        if (a->char_type == 0 && a->aim_target == 0) Act1c_ReadyMove_TurnTo(this, ang);
     } else if (x14 == 2) {
         Character_TakeOutBow(a);
         a->progress->a1 = 1;
     }
-    st = fn_800102f4(this, wrap(ang - a->yaw, 6.2831855f));
+    st = Act1c_ReadyMove_PickAnim(this, wrap(ang - a->yaw, 6.2831855f));
     d = V4(0.0f, 0.0f, a->stats->xc);
     p = a->skeleton->xc[st];
     k = 1.0f;

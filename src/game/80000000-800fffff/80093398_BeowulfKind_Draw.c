@@ -78,12 +78,12 @@ extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 extern int sda_m7010;
 extern Character *sda_m7708;      /* the player */
 void Draw__13Kind_8031B168Fv(BeowulfKind *);
-void fn_800845c0(void *, int);
+void TextureSet_Bind(void *, int);
 u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
 
-static inline void Bind(TextureRef *texture) { if (texture) fn_800845c0(texture->set, texture->index); }
+static inline void Bind(TextureRef *texture) { if (texture) TextureSet_Bind(texture->set, texture->index); }
 static inline u8 HasPower(PowerState *power) {
     u8 rage = power->rage_mode;
     u8 guard = power->guard;

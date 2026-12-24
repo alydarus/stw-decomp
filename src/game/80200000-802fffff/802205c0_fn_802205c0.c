@@ -20,10 +20,10 @@ typedef struct {
 } Puff;
 
 extern int sda_m6630;
-void fn_80192404(Animation *anim, const Style *s, const V3 *scale, const u8 *flags);
-void fn_8019a710(Bank *bank, Handle *h);
+void SpriteStyle_Randomise(Animation *anim, const Style *s, const V3 *scale, const u8 *flags);
+void PageTable_AddUse(Bank *bank, Handle *h);
 int Rng_range(int *seed, int lo, int hi);
-void fn_8019a8f8(const void *node, u32 chan, UVRect *rect);
+void SpriteSheet_GetFrameRect(const void *node, u32 chan, UVRect *rect);
 
 static inline UVRect *uv_at(Rects16 *a, u32 k) { return &a->m[k]; }
 static inline u8 *col_at(u8 (*a)[16][4], u32 k) { return (*a)[k]; }
@@ -42,7 +42,7 @@ void fn_802205c0(Puff *o, const V3 *p, const V3 *scale, const Style *s, const u8
     o->spin.y = q->spin.y;
     o->spin.z = q->spin.z;
     o->spin.w = q->spin.w;
-    fn_80192404(&o->anim, s, scale, flags);
+    SpriteStyle_Randomise(&o->anim, s, scale, flags);
     col = col_at(&o->h->buf->col, o->h->idx);
     col[0] = o->anim.col[0];
     col[1] = o->anim.col[1];
@@ -57,7 +57,7 @@ void fn_802205c0(Puff *o, const V3 *p, const V3 *scale, const Style *s, const u8
     }
     *n = o->anim.size;
     *n = (*n << 16) | *n;
-    fn_8019a710(&o->group->bank, o->h);
+    PageTable_AddUse(&o->group->bank, o->h);
     w_of(o->h)->f = packed.f;
     {
         u8 r = Rng_range(&sda_m6630, 0, 0xff);
@@ -67,6 +67,6 @@ void fn_802205c0(Puff *o, const V3 *p, const V3 *scale, const Style *s, const u8
         *tag_at(&((TaggedBuffer *)o->h->buf)->tag, o->h->idx) = r;
         node = o->node;
         h = o->h;
-        fn_8019a8f8(node, Rng_range(&sda_m6630, lo, hi), uv_at(&h->buf->x100, h->idx));
+        SpriteSheet_GetFrameRect(node, Rng_range(&sda_m6630, lo, hi), uv_at(&h->buf->x100, h->idx));
     }
 }

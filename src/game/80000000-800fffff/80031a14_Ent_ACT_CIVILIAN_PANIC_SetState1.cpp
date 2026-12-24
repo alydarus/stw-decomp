@@ -26,7 +26,7 @@ struct H {
 struct TT { char p0[0x14]; char pos[0x10]; char p24[0x2d8 - 0x24]; int walk_activity, walk_state; };
 extern "C" void *fn_8015e8dc(TT *, int);
 extern "C" void fn_801806ac(void *, void *);
-extern "C" void fn_80180b20(void *, void *);
+extern "C" void FxHandle_play(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
 extern "C" int Rng_int(void *, int);
@@ -40,7 +40,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState1(O *o) {
         void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
-            fn_80180b20(&o->h, o->owner->pos);
+            FxHandle_play(&o->h, o->owner->pos);
         }
     }
 }

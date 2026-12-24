@@ -46,9 +46,9 @@ extern "C" {
 extern Clock D_80360434;
 extern Matrix D_8038b59c;
 extern Other *sda_m7708;
-void fn_800a0798(void *, int, int);
+void Tactics_PostNote40000(void *, int, int);
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 void fn_80046ad0(Actor *);
 u8 Character_TakeSimpleDamage(Actor *, int, void *);
 f32 fabsf_ptr(const f32 *);
@@ -99,7 +99,7 @@ struct Actor {
             anim_loop_end_frame = anim_frame + 2;
             anim_loop_duration = FrameTime(anim_loop_end_frame) - anim_loop_start;
         }
-        FUN_800abb38(stream, stream);
+        MatrixBlock_StartClip(stream, stream);
     }
 };
 struct O {
@@ -115,7 +115,7 @@ extern "C" void Act90_KilledToStone_Update(O *o);
 void Act90_KilledToStone_Update(O *o)
 {
     if (o->timer <= 0.0f) {
-        fn_800a0798(o->actor->x310, 1, 1);
+        Tactics_PostNote40000(o->actor->x310, 1, 1);
         o->timer = 2.0f;
     } else {
         o->timer -= D_80360434.dt;

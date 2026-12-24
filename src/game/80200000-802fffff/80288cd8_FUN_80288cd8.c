@@ -3,8 +3,8 @@
 #include "match/ctx.h"
 
 typedef struct Sys { u8 pad0[0x10]; u8 x10[1]; } Sys;
-void fn_80199f00(void *);
+void SpriteStore_QueuePages(void *);
 
 void fn_80288cd8(Sys *s) {
-    fn_80199f00(s->x10);
+    SpriteStore_QueuePages(s->x10);
 }

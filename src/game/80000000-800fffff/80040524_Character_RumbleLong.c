@@ -5,13 +5,13 @@ typedef struct { char p[0x2c]; u8 b2c; } GA;
 typedef struct { char p[0x203]; u8 b203; } GB;
 typedef struct { char p[0x7c]; int x7c; } GC;
 extern GA D_803a7ed0; extern GB D_80447ecc; extern GC D_8038d3c8;
-void fn_800893dc(void);
+void Rumble_StartHalfSecond(void);
 void Character_RumbleLong(void *character) {    /* the callers pass the character in r3; not read here */
     if (D_803a7ed0.b2c) {
         if (!D_80447ecc.b203) {
             u8 c = 0;
             if (D_8038d3c8.x7c != 0 && D_8038d3c8.x7c != 6) c = 1;
-            switch (c) { case 0: fn_800893dc(); }
+            switch (c) { case 0: Rumble_StartHalfSecond(); }
         }
     }
 }

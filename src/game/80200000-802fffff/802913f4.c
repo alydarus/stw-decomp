@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 struct S { int pad0; int n; void *f8; void *arr; };
 extern int sda13_m6a54;
-void fn_80194014(int, int *, int);
-u8 neg_minus_one(int, int);
+void SpriteEffectsManager_StopEffect(int, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(int, int);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void (*)());
 void fn_80291c24();
@@ -11,7 +11,7 @@ void fn_802913f4(struct S *p) {
     int *e; int i;
     for (i = 0; i < p->n; i++) {
         e = ((int **)p->arr)[i];
-        if (neg_minus_one(sda13_m6a54, e[9])) fn_80194014(sda13_m6a54, &e[9], 1);
+        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e[9])) SpriteEffectsManager_StopEffect(sda13_m6a54, &e[9], 1);
     }
     p->n = 0;
     if (p->f8) { __destroy_new_array(p->f8, fn_80291c24); p->f8 = 0; }

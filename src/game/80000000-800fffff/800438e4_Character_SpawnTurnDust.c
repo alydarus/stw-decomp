@@ -12,8 +12,8 @@ extern char sda_m6630;
 extern void *sda_m6a54;
 extern float fabsf_ptr(float *);
 extern int Rng_range(void *, int, int);
-extern void fn_80197514(void *, V4 *);
-extern void fn_80197228(void *, V4 *);
+extern void SpriteEffectsManager_StartDust_80197514(void *, V4 *);
+extern void SpriteEffectsManager_StartDust_80197228(void *, V4 *);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 void Character_SpawnTurnDust(O *o, float f) {
     V4 a;
@@ -42,6 +42,6 @@ void Character_SpawnTurnDust(O *o, float f) {
     c.y = p->y;
     c.z = p->z;
     c.w = p->w;
-    if (!flag) fn_80197514(sda_m6a54, &c);
-    else fn_80197228(sda_m6a54, &c);
+    if (!flag) SpriteEffectsManager_StartDust_80197514(sda_m6a54, &c);
+    else SpriteEffectsManager_StartDust_80197228(sda_m6a54, &c);
 }

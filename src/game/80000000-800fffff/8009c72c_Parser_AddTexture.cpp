@@ -2,7 +2,7 @@
  * Xbox pair 0xfbb10 (the array methods inline there): add a named entry to the 0x1c-byte entry array at +0x14
  * unless an entry already has that name (stricmp, Xbox 0x1ba26d; returns null); copy the name into a new block, build
  * a temporary array one entry larger, copy the old entries, parse the new entry (Parser_ReadTextureInfo) and set it from the
- * parsed record (fn_8019a9bc, Xbox 0x16d150) with the copied name, then make the array at +0x14 a copy of the
+ * parsed record (SpriteSheet_Init, Xbox 0x16d150) with the copied name, then make the array at +0x14 a copy of the
  * temporary one (free, allocate, copy each entry with a new index) and return the name.
  * The array methods are the catalogue's: particle_system_parser_new_8009f058 allocates count * 0x1c bytes and sets
  * data/count; fn_8009f0b0 frees the data and clears both words. The temporary array is released again at scope exit:
@@ -55,7 +55,7 @@ int stricmp(const char *, const char *);
 u32 strlen(const char *s);
 char *strcpy(char *d, const char *s);
 void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
-void fn_8019a9bc(Entry *o, const S *r);
+void SpriteSheet_Init(Entry *o, const S *r);
 }
 extern "C" u8 Parser_ReadTextureInfo(void *self, char *name, S *out);
 
@@ -75,7 +75,7 @@ extern "C" char *Parser_AddTexture(Parser *p, char *name) {
     for (i = 0; i < p->x14.count; i++) tmp.data[i] = p->x14.data[i];
     S rec;
     Parser_ReadTextureInfo(p, copy, &rec);
-    fn_8019a9bc(&tmp.data[i], &rec);
+    SpriteSheet_Init(&tmp.data[i], &rec);
     Entry *e = &tmp.data[i];
     e->name = copy;
     Clear__10EntryArrayFv(&p->x14);

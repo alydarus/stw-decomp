@@ -18,7 +18,7 @@ struct Activity {
 };
 
 extern "C" void ActorAnimView_CaptureBlendPose(ActorAnimView *);
-extern "C" void FUN_800abb38(ActorAnimView *, ActorAnimView *);
+extern "C" void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
 #include "include/anim_play.h"
 
 extern "C" void fn_80284828(Activity *activity)

@@ -40,7 +40,7 @@ struct Action {
     int state;
     char p5c[0x68 - 0x5c]; Part *part[5];
 };
-extern "C" void fn_8001fbcc(Bits *, Owner *, Part *);
+extern "C" void Activities_StartThrow(Bits *, Owner *, Part *);
 extern "C" void fn_8025dc34(Action *o);
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 void fn_8025dc34(Action *o) {
@@ -68,7 +68,7 @@ void fn_8025dc34(Action *o) {
         Part *t = o->part[farthest];
         o->state = 0xe;
         o->owner->f5d0.b4 = 1;
-        fn_8001fbcc(&o->owner->f24c, o->enemy, t);
+        Activities_StartThrow(&o->owner->f24c, o->enemy, t);
     } else {
         o->order = 0;
         o->state = 2;

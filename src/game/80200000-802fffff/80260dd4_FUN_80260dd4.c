@@ -14,7 +14,7 @@ typedef struct {
 void *fn_80261bf4(void *, s16);
 void __destroy_new_array(void *, void *(*)(void *, s16));
 void fn_80268d78(void *);
-void fn_80199f24(void *);
+void SpriteStore_Free(void *);
 
 void fn_80260dd4(Pool *pool)
 {
@@ -26,5 +26,5 @@ void fn_80260dd4(Pool *pool)
         fn_80268d78(pool->live);
         pool->live = NULL;
     }
-    fn_80199f24(pool->host);
+    SpriteStore_Free(pool->host);
 }

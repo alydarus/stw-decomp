@@ -84,16 +84,16 @@ extern char D_8035b330[];
 extern A *sda_m7708;
 extern f32 sda_m77c0;
 extern int sda_m6630;
-extern u8 fn_801d3184(void *);
-extern u8 fn_801d29f4(void *, void *);
-extern u8 fn_801d2b98(void *, A *, A *);
+extern u8 Ent_GENERIC_CHAT_MANAGER_is_busy(void *);
+extern u8 Ent_GENERIC_CHAT_MANAGER_play_one_liner(void *, void *);
+extern u8 Ent_GENERIC_CHAT_MANAGER_begin_conversation(void *, A *, A *);
 extern void EntityManager_trigger(char *, unsigned, A *);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState5(T *, A *);
 extern u8 Walk_StepToWaypoint(char *, char *, int, f32);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState2(T *);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState4(T *);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState6(T *);
-extern void fn_8001fe58(S *, f32, int);
+extern void Activities_StartSteerBase_v2(S *, f32, int);
 extern int Rng_range(int *, int, int);
 extern void fn_8001e9c0(S *, int, int);
 extern void Ent_ACT_CIVILIAN_PATROL_SetState0(T *);
@@ -163,7 +163,7 @@ inline static u8 tryo(T *o, T *t, A *a)
     Ent_ACT_CIVILIAN_PATROL_WalkToTarget(o, a);
     if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(o))
     {
-      t->chatting = (o->chatting = fn_801d2b98(o->chat_manager, o->owner, a));
+      t->chatting = (o->chatting = Ent_GENERIC_CHAT_MANAGER_begin_conversation(o->chat_manager, o->owner, a));
     }
     r = 1;
   }
@@ -177,7 +177,7 @@ static inline void say(T *t)
 {
         if ((D_80360434[0] > (30.0f + sda_m77c0)) && near(t))
         {
-          t->chatting = fn_801d29f4(t->chat_manager, t->owner);
+          t->chatting = Ent_GENERIC_CHAT_MANAGER_play_one_liner(t->chat_manager, t->owner);
           if (t->chatting)
             sda_m77c0 = D_80360434[0];
         }
@@ -208,7 +208,7 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
   S *s;
   if (t->chatting)
   {
-    t->chatting = fn_801d3184(t->chat_manager);
+    t->chatting = Ent_GENERIC_CHAT_MANAGER_is_busy(t->chat_manager);
   }
   a = t->owner;
   if (!busy(a))
@@ -232,14 +232,14 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
     case 2:
       s = &t->owner->s;
       if (s->x8 != 5)
-        fn_8001fe58(s, t->chat_heading, 0);
+        Activities_StartSteerBase_v2(s, t->chat_heading, 0);
       else if (s->f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState4(t);
       break;
     case 5:
       s = &t->owner->s;
       if (s->x8 != 5)
-        fn_8001fe58(s, t->chat_heading, 0);
+        Activities_StartSteerBase_v2(s, t->chat_heading, 0);
       else if (s->f0.a2)
         Ent_ACT_CIVILIAN_PATROL_SetState6(t);
       break;

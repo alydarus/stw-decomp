@@ -20,7 +20,7 @@ typedef struct T {
 } T;
 extern void fn_80127bf0(T *, int);
 extern void fn_801296a8(T *, int);
-extern void fn_8008c880(void *, void *, int);
+extern void Path_MoveTo(void *, void *, int);
 
 static inline void pick(T *t) {
     if (t->owner->crowd) t->target_crowd = t->owner->crowd->target_crowd;
@@ -61,7 +61,7 @@ static inline void g(R *r) {
             } else if (p && p->flags234.b0 && !busy(p) && !p->flags5d1.b2) {
                 r->flags66.b3 = 1;
             } else if (p) {
-                fn_8008c880(r->owner->path, a, (int)(r->target));
+                Path_MoveTo(r->owner->path, a, (int)(r->target));
             }
         }
     }

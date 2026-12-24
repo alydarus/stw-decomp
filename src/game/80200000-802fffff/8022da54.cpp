@@ -11,7 +11,7 @@ struct D { char p[0x40]; };
 struct O { char p[0x44]; int x44; char p48[4]; int x4c; char p50[0x60 - 0x50]; R *x60[4]; };
 extern "C" D D_803c8678;
 extern "C" void Character_ApplyDamage(R *, int, int, int);
-extern "C" void fn_801bde3c(D *, R *);
+extern "C" void Burns_Restart(D *, R *);
 extern "C" void Character_RumbleShort(R *);
 extern "C" void Character_Gib(E *, E *);
 extern "C" void fn_8015e46c(E *, int, int);
@@ -41,11 +41,11 @@ void fn_8022da54(O *o, int i) {
     case 0:
     case 1:
         Character_ApplyDamage(e, o->x44, 0, 1);
-        fn_801bde3c(&D_803c8678, o->x60[i]);
+        Burns_Restart(&D_803c8678, o->x60[i]);
         break;
     case 2:
         Character_ApplyDamage(e, o->x44, 0, 1);
-        fn_801bde3c(&D_803c8678, o->x60[i]);
+        Burns_Restart(&D_803c8678, o->x60[i]);
         break;
     }
     if (e->v44()) Character_RumbleShort(e);

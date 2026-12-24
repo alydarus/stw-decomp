@@ -18,11 +18,11 @@ struct Owner {
     B8 anim_flags;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 static inline void rewind(Owner *o) {
     o->anim_time = 0.0f;
     o->anim_frame = 0;
-    FUN_800abb38(&o->anim, &o->anim);
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 static inline void loop(Owner *o, int st) {
     if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
@@ -34,7 +34,7 @@ static inline void loop(Owner *o, int st) {
     o->anim_time_prev = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->anim_frame_err = e - o->anim_time_prev; }
-    FUN_800abb38(&o->anim, &o->anim);
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 struct Activity {
     unsigned short flags;

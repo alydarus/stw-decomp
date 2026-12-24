@@ -39,7 +39,7 @@ struct O {
 extern "C" {
 extern A *sda_m7708;
 extern float sda2_m6298, sda2_m6240, sda2_m6218, sda2_m6214;
-void fn_800a1580(void *, A *);
+void Tactics_LeaveGroup(void *, A *);
 void fn_801288a8(O *);
 void fn_801283a0(O *);
 void fn_80128ea0(O *);
@@ -72,7 +72,7 @@ void fn_80128000(O *o) {
             o->flags74.a2 = 0;
         }
         if (o->target) {
-            fn_800a1580(&o->target->stats, o->owner);
+            Tactics_LeaveGroup(&o->target->stats, o->owner);
             t = o->target;
             u32 had = t->attacker_num_sum;
             if (had > (u32)o->owner->stats->effective_attacker_num) t->attacker_num_sum = had - o->owner->stats->effective_attacker_num;

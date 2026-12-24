@@ -13,9 +13,9 @@ typedef struct Order {
     u32 sound;
 } Order;
 void Activities_StopPray(Activity *);
-void fn_8018109c(char *);
+void FxHandle_stop(char *);
 void Order_PrayAtShrine_OnLeave(Order *o) {
     Activity *a = &o->owner->activity;
     if (a->id == 0x6b) Activities_StopPray(a);
-    if (o->sound != 0) fn_8018109c(o->sound_link);
+    if (o->sound != 0) FxHandle_stop(o->sound_link);
 }

@@ -44,10 +44,10 @@ extern int D_803a922c[];
 extern u8 D_803afe30[];
 extern float sda2_m5cb0;
 extern void fn_80263f98(void *);
-extern void fn_801cedcc(void);
+extern void Announcer_enable(void);
 extern void fn_80265338(void);
 extern void fn_8015bc78(void *);
-extern void fn_8018157c(void *);
+extern void SoundGrid_Reset(void *);
 extern void fn_8026498c(char *);
 extern void fn_802653b0(void);
 extern void fn_8017e940(void *);
@@ -91,7 +91,7 @@ void fn_8015ac98(void) {
     sda_m6dba = 0;
     sda_m6dbb = 0;
     save();
-    fn_801cedcc();
+    Announcer_enable();
     sda_m6dbb = 0;
     sda_m6cf0 = D_8044ab24[1].value;
     sda_m6cec = D_8044ab24[2].value;
@@ -103,7 +103,7 @@ void fn_8015ac98(void) {
     }
     fn_8015bc78(D_803a912c);
     sda_m6c9c = 0;
-    fn_8018157c(D_803a92b8);
+    SoundGrid_Reset(D_803a92b8);
     for (i = 0; i < 0x18; i++) fn_8026498c(sda_m6db4[i]->x0);
     for (i = 0; i < 4; i++) fn_8026498c(sda_m6dac[i]->x0);
     clr();

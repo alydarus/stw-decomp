@@ -34,7 +34,7 @@ struct Playback {
 };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Playback *a);
-void FUN_800abb38(Playback *a, const Playback *b);
+void MatrixBlock_StartClip(Playback *a, const Playback *b);
 double atan2(double y, double x);
 extern FrameTime D_80360434;
 }
@@ -63,7 +63,7 @@ struct Ch {
         playback.end_frame = playback.frame + 2;
         f32 end = 0.05f * (f32)playback.end_frame;
         playback.length = end - playback.start;
-        FUN_800abb38(&playback, &playback);
+        MatrixBlock_StartClip(&playback, &playback);
     }
 };
 

@@ -20,14 +20,14 @@ extern "C" inline u8 fn_80066434(N80066434 *node) {
     return node->x12_0;
 }
 
-extern "C" u8 fn_80066998(N80066434 *n) {
+extern "C" u8 Entity_parent_allows(N80066434 *n) {
     if (n->xc && !fn_80066434(n->xc)) {
         return 0;
     }
     return 1;
 }
 
-extern "C" int fn_800665b0(const N80066434 *n) {
+extern "C" int Entity_is_parent_enabled(const N80066434 *n) {
     int r = 0;
     if (!n->xc || fn_80066434(n->xc)) {
         r = 1;

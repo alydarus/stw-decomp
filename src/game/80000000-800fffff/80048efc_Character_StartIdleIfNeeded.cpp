@@ -22,8 +22,8 @@ void fn_8001e8e4(Activity *, int);
 void fn_8001e950(Activity *, int, int);
 void fn_8001ec7c(Activity *, int);
 void fn_8001ece4(Activity *, int);
-void fn_8001edc4(Activity *);
-void fn_8001ee28(Activity *);
+void Activities_StartCombatReady(Activity *);
+void Activities_StartDefenceReady(Activity *);
 void Activities_StartHide(Activity *, f32);
 }
 /* starts the wanted activity unless one of that kind is already running */
@@ -33,10 +33,10 @@ extern "C" void Character_StartIdleIfNeeded(Character *c, u32 wanted) {
         if (c->activity.id != 0) fn_8001e79c(&c->activity, -1);
         break;
     case 1:
-        if (c->activity.id != 27) fn_8001edc4(&c->activity);
+        if (c->activity.id != 27) Activities_StartCombatReady(&c->activity);
         break;
     case 2:
-        if (c->activity.id != 27) fn_8001ee28(&c->activity);
+        if (c->activity.id != 27) Activities_StartDefenceReady(&c->activity);
         break;
     case 3:
         if (c->activity.id != 11) fn_8001ec7c(&c->activity, -1);

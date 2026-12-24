@@ -14,7 +14,7 @@ extern char D_8038d9e0[];
 extern O *sda_m6b70;
 extern void Entity_remove_from_update_list(O *);
 extern void EntityManager_trigger(void *, void *, O *);
-extern void fn_800666e8(O *, O *);
+extern void Entity_trigger_target(O *, O *);
 extern void SceneLighting_FadeIn(void *, float);
 extern void fn_801470b0(G *);
 static inline u8 chk(O *o, float t, u8 *f) {
@@ -51,7 +51,7 @@ void fn_80170e74(O *o) {
     if (o->x38 != D_8035b330.x44) o->x34 += *(float *)(D_80360434 + 4);
     if (chk(o, o->x50, &o->x54)) EntityManager_trigger(&D_8035b330, o->x20->x64, o);
     if (chk(o, o->x40, &o->x44)) {
-        fn_800666e8(o, o);
+        Entity_trigger_target(o, o);
         o->x5c = 1;
     }
     if (sda_m6b70 != o) {

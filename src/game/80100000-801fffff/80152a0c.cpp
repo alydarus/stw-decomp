@@ -15,7 +15,7 @@ static inline void loopSp(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct D_80323a38 : Activity {
     u8 x10;

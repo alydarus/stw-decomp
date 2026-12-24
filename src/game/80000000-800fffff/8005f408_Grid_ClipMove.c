@@ -1,5 +1,5 @@
 /* Grid_ClipMove @ 8005f408  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5; independent final review: GPT-6.1 Sol)
- * Rewritten from its structural twin 800606e4 (src/game/80000000-800fffff/800606e4.c), in the earlier public revision e42a817. */
+ * Rewritten from its structural twin 800606e4 (src/game/80000000-800fffff/800606e4_Grid_RayHits_v2.c), in the earlier public revision e42a817. */
 #include "match/ctx.h"
 typedef struct { float x0, x4, x8; } V8005f408;
 typedef struct { float x0, x4, x8, xc, x10, x14, x18, x1c; char x20[0x24]; } B8005f408;

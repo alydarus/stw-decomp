@@ -8,8 +8,8 @@ typedef unsigned int u32;
 typedef struct T { char p0[0x14]; char pos[0x10]; char p24[0xc4 - 0x24]; int char_type; char pc8[0x5b8 - 0xc8]; u8 drop_types[4]; u32 drop_count; } T;
 extern struct { char p[0x2d20]; u32 x2d20; } D_803c2e54;
 extern char D_8035b330[];
-extern void fn_8006a9e4(void *, T *, void *, int, u32, int, int);
-extern void fn_8006a8f0(void *, T *, void *, int, u32, int, int, int, int);
+extern void EntityManager_throw_pickup(void *, T *, void *, int, u32, int, int);
+extern void EntityManager_spawn_pickup(void *, T *, void *, int, u32, int, int, int, int);
 void Character_AddDeathDrop(T *t, int v, u32 arg) {
     u8 cur;
     u8 free = 4;
@@ -63,13 +63,13 @@ void Character_AddDeathDrop(T *t, int v, u32 arg) {
     } else {
         switch (v) {
         case 1: case 2: case 3: case 7: case 8: case 9:
-            fn_8006a9e4(D_8035b330, t, t->pos, v, D_803c2e54.x2d20, t->char_type == CT_ROMAN_PRIEST, 0);
+            EntityManager_throw_pickup(D_8035b330, t, t->pos, v, D_803c2e54.x2d20, t->char_type == CT_ROMAN_PRIEST, 0);
             break;
         case 10: case 11: case 12: case 13: case 14: case 15:
-            fn_8006a8f0(D_8035b330, t, t->pos, v, D_803c2e54.x2d20, 0, 1, 0, 0);
+            EntityManager_spawn_pickup(D_8035b330, t, t->pos, v, D_803c2e54.x2d20, 0, 1, 0, 0);
             break;
         default:
-            fn_8006a8f0(D_8035b330, t, t->pos, v, arg, 0, 1, 0, 0);
+            EntityManager_spawn_pickup(D_8035b330, t, t->pos, v, arg, 0, 1, 0, 0);
             break;
         }
     }

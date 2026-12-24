@@ -12,7 +12,7 @@ struct O { E *bodies; int x4; void **names; int xc; P8 *skeletons; int x14; S64 
 extern "C" void fn_80268d78(void *);
 extern "C" void AnimClip_FreeData(S64 *);
 extern "C" void fn_800da92c(O *);
-extern "C" void fn_80063e80(void ***);
+extern "C" void NameArray_Free(void ***);
 extern "C" void fn_800da86c(P8 **);
 extern "C" void fn_800da7b0(S64 **);
 extern "C" void RigidBodies_Free(O *o);
@@ -40,7 +40,7 @@ void RigidBodies_Free(O *o) {
     }
     o->file_count = 0;
     fn_800da92c(o);
-    fn_80063e80(&o->names);
+    NameArray_Free(&o->names);
     fn_800da86c(&o->skeletons);
     fn_800da7b0(&o->clips);
 }

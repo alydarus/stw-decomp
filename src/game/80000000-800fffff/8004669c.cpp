@@ -26,7 +26,7 @@ struct G { char p[0x350]; int x350[1]; };
 extern G D_80358f58;
 extern Character *sda_m7708;    /* the player */
 extern "C" {
-void fn_8006f624(void *, Character *);
+void GridElement_character_killed(void *, Character *);
 void fn_8016419c(void *);
 void Character_SetAllianceGroup(Character *, int);
 void Character_ClearUseObject(Character *);
@@ -40,7 +40,7 @@ void Character::Kill(Character *killer) {
     f233.b1 = 1;
     f23a.b1 = 1;
     health = 0;
-    fn_8006f624(body, this);
+    GridElement_character_killed(body, this);
     if (f23a.b0) {
         if (effect) fn_8016419c(effect);
         return;

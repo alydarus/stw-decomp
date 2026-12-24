@@ -50,7 +50,7 @@ extern void fn_80237fa4(T *, V4 *);
 extern u8 fn_80237ef8(T *, int *);
 extern u8 fn_80239728(T *, int);
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
+extern void MatrixBlock_StartClip(void *, void *);
 void fn_8023788c(T *t, V3 *pos) {
     f32 az, ax;
     f32 sp, st;
@@ -107,7 +107,7 @@ void fn_8023788c(T *t, V3 *pos) {
                 f32 m = 0.05000000074505806f * (f32)p->anim_frame_end;
                 p->anim_frame_err = m - p->anim_time_prev;
             }
-            FUN_800abb38(p->xe0, p->xe0);
+            MatrixBlock_StartClip(p->xe0, p->xe0);
         }
     }
 }

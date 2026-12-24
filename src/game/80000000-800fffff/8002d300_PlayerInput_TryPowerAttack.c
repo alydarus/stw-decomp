@@ -26,13 +26,13 @@ extern void *sda_m7708;
 extern float sda2_m7c9c;
 extern float sda2_m7c98;
 void *Character_FindEnemyForPowerAttack(A *, void *, float);
-void fn_8001f84c(void *, void *);
-void fn_8001f5ec(void *, void *);
-void fn_8001f7ec(void *);
-void fn_8001f72c(void *);
-void fn_8001f78c(void *);
-void fn_8001f6cc(void *);
-void fn_801edb58(void *);
+void Activities_StartPowerAttackCentered_v2(void *, void *);
+void Activities_StartPowerAttackCentered(void *, void *);
+void Activities_StartPowerAttackRadialSpear(void *);
+void Activities_StartPowerAttackRadialSword(void *);
+void Activities_StartPowerAttackRadialAxe(void *);
+void Activities_StartPowerAttackRadialTwin(void *);
+void PowerState_enter_rage_mode(void *);
 float Rng_float(void *);
 void fn_80134e9c(void *, void *, float);
 void fn_80127128(void *);
@@ -82,25 +82,25 @@ int PlayerInput_TryPowerAttack(O *o) {
             void *r = Character_FindEnemyForPowerAttack(a, m->dir, sda2_m7c9c);
             if (r) {
                 if (f) SetBusy(o->owner);
-                if (mode == 2) fn_8001f84c(&o->owner->activity_flags, r);
-                else fn_8001f5ec(&o->owner->activity_flags, r);
+                if (mode == 2) Activities_StartPowerAttackCentered_v2(&o->owner->activity_flags, r);
+                else Activities_StartPowerAttackCentered(&o->owner->activity_flags, r);
             }
             return 1;
         }
         if (chk2(m)) {
             if (f) SetBusy(a);
             if (mode == 1) {
-                fn_8001f7ec(&o->owner->activity_flags);
+                Activities_StartPowerAttackRadialSpear(&o->owner->activity_flags);
                 o->flags_b8.a2 = 0;
             } else if (mode == 0) {
-                fn_801edb58(o->owner->power);
-                fn_8001f72c(&o->owner->activity_flags);
+                PowerState_enter_rage_mode(o->owner->power);
+                Activities_StartPowerAttackRadialSword(&o->owner->activity_flags);
             } else if (mode == 2) {
-                fn_801edb58(o->owner->power);
-                fn_8001f78c(&o->owner->activity_flags);
+                PowerState_enter_rage_mode(o->owner->power);
+                Activities_StartPowerAttackRadialAxe(&o->owner->activity_flags);
             } else {
-                fn_801edb58(o->owner->power);
-                fn_8001f6cc(&o->owner->activity_flags);
+                PowerState_enter_rage_mode(o->owner->power);
+                Activities_StartPowerAttackRadialTwin(&o->owner->activity_flags);
             }
             return 1;
         }

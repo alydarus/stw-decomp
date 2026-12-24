@@ -5,9 +5,9 @@
 struct Cell;
 struct CellLink { struct Character *self; struct Cell *cell; struct Character *prev; struct Character *next; };
 struct Character { char p0[0x610]; struct CellLink link; };
-void fn_8006f934(struct Cell *, struct Character *, int, int);
+void GridElement_alliance_changing(struct Cell *, struct Character *, int, int);
 
 void Character_NotifyAllianceChanging(struct Character *c, int a, int b)
 {
-    fn_8006f934(c->link.cell, c, a, b);
+    GridElement_alliance_changing(c->link.cell, c, a, b);
 }

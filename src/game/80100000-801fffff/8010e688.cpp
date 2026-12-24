@@ -250,13 +250,13 @@ extern char D_80365d8c[];
 extern "C" void fn_80007d68(String *, const char *);
 extern "C" void __as__7WStringFRC7WString(String *, const String *);
 extern "C" void __ct__10UNI_STRINGFRC10UNI_STRING(String *, const String *);
-extern "C" void fn_80007fb4(String *, int);
-extern "C" void FUN_800081a0(const String *, unsigned int *);    /* reads a number without sign */
-extern "C" void fn_800081f0(String *, const String *);
+extern "C" void WString_dtor(String *, int);
+extern "C" void WString_ToInt(const String *, unsigned int *);    /* reads a number without sign */
+extern "C" void WString_Append(String *, const String *);
 extern "C" void cat(String *, const String *, const String *);
 extern "C" void fn_800088c0(unsigned short *, const String *, int);    /* one character */
 extern "C" const unsigned short *fn_80008ab0(const String *);
-extern "C" unsigned int fn_800f6cf4(const StringList *);    /* number of words */
+extern "C" unsigned int StringList_Count(const StringList *);    /* number of words */
 extern "C" unsigned char fn_801067fc(const StringList *, int);    /* at least so many words? */
 extern "C" unsigned char fn_80106834(const StringList *, int);
 extern "C" unsigned char fn_8010691c(const StringList *, int);
@@ -273,7 +273,7 @@ extern "C" void fn_80123060(LineIterator *, const LineIterator *);
 extern "C" void fn_801123e8(LineIterator *, LineList *);
 extern "C" void fn_80112424(LineIterator *);
 extern "C" void begin__4ListCFv(WidgetIterator *, WidgetList *);
-extern "C" void fn_800ffef8(WidgetIterator *, const WidgetIterator *);
+extern "C" void ActionIterator_Copy(WidgetIterator *, const WidgetIterator *);
 extern "C" void fn_800ffde0(WidgetIterator *, WidgetList *);
 extern "C" void __pp__14ActionIteratorFv(WidgetIterator *);
 
@@ -284,8 +284,8 @@ extern "C" void fn_80112214(Menu *, Widget *);
 extern "C" Frame *fn_80112204(Frame *, Texture *, int, int);
 struct S8;    /* the 8 bytes of a Frame */
 template <class T> struct Pool { T *alloc(const T &v); };    /* written out at 8011f568 */
-extern "C" unsigned int fn_800ff1b8(const FrameList *);
-extern "C" Frame *fn_800ff20c(FrameList *, int);
+extern "C" unsigned int FlipbookFrameList_Count(const FrameList *);
+extern "C" Frame *FlipbookFrameList_At(FrameList *, int);
 extern "C" int Find__7PageSetFPCc(const void *, const char *);
 
 extern "C" Widget **fn_8011fab4(NameTable *, const String *);
@@ -386,14 +386,14 @@ extern "C" int FUN_8010e688(Script *script)
         script->line = it.line->number;
         words = &it.line->words;
         fn_80007d68(&text, "\r\n");
-        for (word = 0; count = fn_800f6cf4(words), (unsigned short)word < count; word = word + 1) {
+        for (word = 0; count = StringList_Count(words), (unsigned short)word < count; word = word + 1) {
             fn_80007d68(&space, " ");
             cat(&spaced, chunkidx(words, word & 0xffff), &space);
-            fn_800081f0(&text, &spaced);
-            fn_80007fb4(&spaced, -1);
-            fn_80007fb4(&space, -1);
+            WString_Append(&text, &spaced);
+            WString_dtor(&spaced, -1);
+            WString_dtor(&space, -1);
         }
-        if (fn_800f6cf4(words) != 0) {
+        if (StringList_Count(words) != 0) {
             if (fn_80124890(chunkidx(words, 0), "/" "/") == 0) {
                 if (fn_80124890(chunkidx(words, 0), "ITEMS") == 0) {
                     if (fn_80124890(chunkidx(words, 0), "BOOL")) {
@@ -403,13 +403,13 @@ extern "C" int FUN_8010e688(Script *script)
                         if (fn_801067fc(words, 3) && fn_80106834(words, 2)) {
                             __as__7WStringFRC7WString(&flag->name, chunkidx(words, 1));
                             flag->Set(fn_80124890(chunkidx(words, 2), "true"));
-                            if (3 < fn_800f6cf4(words)) {
+                            if (3 < StringList_Count(words)) {
                                 __ct__10UNI_STRINGFRC10UNI_STRING(&boolNumber, chunkidx(words, 3));
                                 flag->key = fn_80106488(&boolNumber);
-                                fn_80007fb4(&boolNumber, -1);
+                                WString_dtor(&boolNumber, -1);
                             }
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "INT")) {
@@ -420,14 +420,14 @@ extern "C" int FUN_8010e688(Script *script)
                             __as__7WStringFRC7WString(&number->name, chunkidx(words, 1));
                             __ct__10UNI_STRINGFRC10UNI_STRING(&intValue, chunkidx(words, 2));
                             number->value = fn_80106488(&intValue);
-                            fn_80007fb4(&intValue, -1);
-                            if (3 < fn_800f6cf4(words)) {
+                            WString_dtor(&intValue, -1);
+                            if (3 < StringList_Count(words)) {
                                 __ct__10UNI_STRINGFRC10UNI_STRING(&intNumber, chunkidx(words, 3));
                                 number->key = fn_80106488(&intNumber);
-                                fn_80007fb4(&intNumber, -1);
+                                WString_dtor(&intNumber, -1);
                             }
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "MENU")) {
@@ -439,12 +439,12 @@ extern "C" int FUN_8010e688(Script *script)
                         script->buttons = &menu->buttons;
                         if (fn_801067fc(words, 2)) {
                             __as__7WStringFRC7WString(&menu->name, chunkidx(words, 1));
-                            for (word = 2; count = fn_800f6cf4(words), (word & 0xffff) < count; word = word + 1) {
+                            for (word = 2; count = StringList_Count(words), (word & 0xffff) < count; word = word + 1) {
                                 unsigned short k = word;
                                 Items **items = fn_8011f94c(&script->items, chunkidx(words, k));
                                 if (items) {
                                     begin__4ListCFv(&firstMember, &(*items)->widgets);
-                                    fn_800ffef8(&member, &firstMember);
+                                    ActionIterator_Copy(&member, &firstMember);
                                     while (fn_800ffde0(&endMember, &(*items)->widgets), member.widget != endMember.widget) {
                                         fn_80112214(menu, *member.widget);
                                         __pp__14ActionIteratorFv(&member);
@@ -454,13 +454,13 @@ extern "C" int FUN_8010e688(Script *script)
                                     if (widget) {
                                         fn_80112214(menu, *widget);
                                     } else {
-                                        fn_80007fb4(&text, -1);
+                                        WString_dtor(&text, -1);
                                         return 0;
                                     }
                                 }
                             }
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "FONT")) {
@@ -478,7 +478,7 @@ extern "C" int FUN_8010e688(Script *script)
                             fn_80124734(pageFile, fn_80008ab0(&page->name));
                             page->id = Find__7PageSetFPCc(D_80365d8c + 0xcc, pageFile);
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "TEXTURE")) {
@@ -489,7 +489,7 @@ extern "C" int FUN_8010e688(Script *script)
                             __as__7WStringFRC7WString(&texture->name, chunkidx(words, 1));
                             Page **sheet = fn_80123c08(&script->pages, chunkidx(words, 2));
                             if (sheet == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             texture->page = *sheet;
@@ -506,7 +506,7 @@ extern "C" int FUN_8010e688(Script *script)
                             fn_80124758(chunkidx(words, 6), &height);
                             texture->height = (short)height;
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "SPRITE")) {
@@ -518,7 +518,7 @@ extern "C" int FUN_8010e688(Script *script)
                             __as__7WStringFRC7WString(&script->widget->name, chunkidx(words, 1));
                             Texture **found = fn_801238ac(&script->textures, chunkidx(words, 2));
                             if (found == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             Texture *texture = *found;
@@ -536,13 +536,13 @@ extern "C" int FUN_8010e688(Script *script)
                             script->widget->width = script->widget->width << 0x10;
                             fn_80124758(chunkidx(words, 6), &script->widget->height);
                             script->widget->height = script->widget->height << 0x10;
-                            if (fn_800f6cf4(words) > 7 && fn_80106974(words, 7)) {
+                            if (StringList_Count(words) > 7 && fn_80106974(words, 7)) {
                                 fn_80124758(chunkidx(words, 7), &script->widget->angle);
                                 script->widget->angle = script->widget->angle << 0x10;
                             } else {
                                 script->widget->angle = 0;
                             }
-                            if (fn_800f6cf4(words) > 8 && fn_80106974(words, 8)) {
+                            if (StringList_Count(words) > 8 && fn_80106974(words, 8)) {
                                 fn_80124758(chunkidx(words, 8), &script->widget->x10);
                             } else {
                                 script->widget->x10 = 0;
@@ -555,7 +555,7 @@ extern "C" int FUN_8010e688(Script *script)
                             script->widget->slots[0] = slot;
                             (*found)->page->slots = (*found)->page->slots + 1;
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "FLIPBOOK")) {
@@ -577,20 +577,20 @@ extern "C" int FUN_8010e688(Script *script)
                             fn_80124758(chunkidx(words, 5), &script->widget->height);
                             unsigned int next = 6;
                             script->widget->height = script->widget->height << 0x10;
-                            if (fn_800f6cf4(words) > 6 && fn_80106974(words, 6)) {
+                            if (StringList_Count(words) > 6 && fn_80106974(words, 6)) {
                                 fn_80124758(chunkidx(words, 6), &script->widget->angle);
                                 next = 7;
                                 script->widget->angle = script->widget->angle << 0x10;
                             } else {
                                 script->widget->angle = 0;
                             }
-                            if (fn_800f6cf4(words) > (unsigned short)next && fn_80106974(words, (unsigned short)next)) {
+                            if (StringList_Count(words) > (unsigned short)next && fn_80106974(words, (unsigned short)next)) {
                                 fn_80124758(chunkidx(words, (unsigned short)next), &script->widget->x10);
                                 next = next + 1;
                             } else {
                                 script->widget->x10 = 0;
                             }
-                            while (fn_800f6cf4(words) >= (unsigned short)next + 2 && fn_801238ac(&script->textures, chunkidx(words, (unsigned short)next)) != 0 && fn_80106974(words, (unsigned short)next + 1)) {
+                            while (StringList_Count(words) >= (unsigned short)next + 2 && fn_801238ac(&script->textures, chunkidx(words, (unsigned short)next)) != 0 && fn_80106974(words, (unsigned short)next + 1)) {
                                 Texture **found = fn_801238ac(&script->textures, chunkidx(words, (unsigned short)next));
                                 time = 0;
                                 fn_80124758(chunkidx(words, (unsigned short)next + 1), &time);
@@ -600,17 +600,17 @@ extern "C" int FUN_8010e688(Script *script)
                                 ((Pool<S8> *)&flipbook->frames)->alloc(*(const S8 *)fn_80112204(&frame, texture, ticks, sheet->slots++));
                                 next = next + 2;
                             }
-                            if (fn_800ff1b8(&flipbook->frames) == 0) {
-                                fn_80007fb4(&text, -1);
+                            if (FlipbookFrameList_Count(&flipbook->frames) == 0) {
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
-                            Texture *firstTexture = fn_800ff20c(&flipbook->frames, 0)->texture;
+                            Texture *firstTexture = FlipbookFrameList_At(&flipbook->frames, 0)->texture;
                             script->widget->textures[3] = firstTexture;
                             script->widget->textures[2] = firstTexture;
                             script->widget->textures[1] = firstTexture;
                             script->widget->textures[0] = firstTexture;
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "BUTTON")) {
@@ -622,25 +622,25 @@ extern "C" int FUN_8010e688(Script *script)
                             __as__7WStringFRC7WString(&script->widget->name, chunkidx(words, 1));
                             Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[0] = *texture;
                             texture = fn_801238ac(&script->textures, chunkidx(words, 3));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[1] = *texture;
                             texture = fn_801238ac(&script->textures, chunkidx(words, 4));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[2] = *texture;
                             texture = fn_801238ac(&script->textures, chunkidx(words, 5));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[3] = *texture;
@@ -654,13 +654,13 @@ extern "C" int FUN_8010e688(Script *script)
                             script->widget->width = script->widget->width << 0x10;
                             fn_80124758(chunkidx(words, 9), &script->widget->height);
                             script->widget->height = script->widget->height << 0x10;
-                            if (fn_800f6cf4(words) > 10 && fn_80106974(words, 10)) {
+                            if (StringList_Count(words) > 10 && fn_80106974(words, 10)) {
                                 fn_80124758(chunkidx(words, 10), &script->widget->angle);
                                 script->widget->angle = script->widget->angle << 0x10;
                             } else {
                                 script->widget->angle = 0;
                             }
-                            if (fn_800f6cf4(words) > 11 && fn_80106974(words, 11)) {
+                            if (StringList_Count(words) > 11 && fn_80106974(words, 11)) {
                                 fn_80124758(chunkidx(words, 11), &script->widget->x10);
                             } else {
                                 script->widget->x10 = 0;
@@ -678,7 +678,7 @@ extern "C" int FUN_8010e688(Script *script)
                             sheet = script->widget->textures[3]->page;
                             sheet->slots = sheet->slots + 1;
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "SLIDER")) {
@@ -694,25 +694,25 @@ extern "C" int FUN_8010e688(Script *script)
                             __as__7WStringFRC7WString(&script->widget->name, chunkidx(words, 1));
                             Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[0] = *texture;
                             texture = fn_801238ac(&script->textures, chunkidx(words, 3));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[1] = *texture;
                             texture = fn_801238ac(&script->textures, chunkidx(words, 4));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[2] = *texture;
                             texture = fn_801238ac(&script->textures, chunkidx(words, 5));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[3] = *texture;
@@ -731,13 +731,13 @@ extern "C" int FUN_8010e688(Script *script)
                             fn_801244b8(&sliderValueKey, -1);
                             fn_80124758(chunkidx(words, 11), &slider->stepX);
                             fn_80124758(chunkidx(words, 12), &slider->stepY);
-                            if (fn_800f6cf4(words) > 12 && fn_80106974(words, 12)) {
+                            if (StringList_Count(words) > 12 && fn_80106974(words, 12)) {
                                 fn_80124758(chunkidx(words, 12), &script->widget->angle);
                                 script->widget->angle = script->widget->angle << 0x10;
                             } else {
                                 script->widget->angle = 0;
                             }
-                            if (fn_800f6cf4(words) > 13 && fn_80106974(words, 13)) {
+                            if (StringList_Count(words) > 13 && fn_80106974(words, 13)) {
                                 fn_80124758(chunkidx(words, 13), &script->widget->x10);
                             } else {
                                 script->widget->x10 = 0;
@@ -755,7 +755,7 @@ extern "C" int FUN_8010e688(Script *script)
                             sheet = script->widget->textures[3]->page;
                             sheet->slots = sheet->slots + 1;
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "LABEL")) {
@@ -767,7 +767,7 @@ extern "C" int FUN_8010e688(Script *script)
                             int line = script->pools->texts->IndexOf(textName);
                             label->text = script->pools->texts->texts[line];
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "NUM")) {
@@ -779,7 +779,7 @@ extern "C" int FUN_8010e688(Script *script)
                         if (fn_801067fc(words, 6)) {
                             FakeInt **counter = fn_80122ef8(&script->ints, chunkidx(words, 2));
                             if (counter == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             num->counter = *counter;
@@ -787,7 +787,7 @@ extern "C" int FUN_8010e688(Script *script)
                             script->widget->x = script->widget->x << 0x10;
                             fn_80124758(chunkidx(words, 4), &num->y);
                             script->widget->y = script->widget->y << 0x10;
-                            if (fn_800f6cf4(words) > 8) {
+                            if (StringList_Count(words) > 8) {
                                 fn_80124758(chunkidx(words, 5), &num->width);
                                 script->widget->width = script->widget->width << 0x10;
                                 fn_80124758(chunkidx(words, 6), &num->height);
@@ -808,11 +808,11 @@ extern "C" int FUN_8010e688(Script *script)
                                 num->align = 7;
                             }
                             if (3 < num->font) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "TEXT")) {
@@ -826,12 +826,12 @@ extern "C" int FUN_8010e688(Script *script)
                             Label **label = fn_80120450(&script->labels, chunkidx(words, 2));
                             FakeInt **counter = fn_80122ef8(&script->ints, chunkidx(words, 2));
                             if ((label == 0) && (counter == 0)) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             textWidget->labels[0] = label ? *label : 0;
                             textWidget->counters[0] = counter ? *counter : 0;
-                            if (fn_800f6cf4(words) > 10) {
+                            if (StringList_Count(words) > 10) {
                                 label = fn_80120450(&script->labels, chunkidx(words, 3));
                                 counter = fn_80122ef8(&script->ints, chunkidx(words, 3));
                                 textWidget->labels[1] = label ? *label : 0;
@@ -855,7 +855,7 @@ extern "C" int FUN_8010e688(Script *script)
                                 fn_80124758(chunkidx(words, 9), &textWidget->height);
                                 script->widget->height = script->widget->height << 0x10;
                                 fn_80124758(chunkidx(words, 10), &textWidget->font);
-                                if (fn_800f6cf4(words) > 11 && fn_80106974(words, 11)) {
+                                if (StringList_Count(words) > 11 && fn_80106974(words, 11)) {
                                     fn_80124758(chunkidx(words, 11), &textWidget->align);
                                 } else {
                                     textWidget->align = 5;
@@ -872,7 +872,7 @@ extern "C" int FUN_8010e688(Script *script)
                                 fn_80124758(chunkidx(words, 6), &textWidget->height);
                                 script->widget->height = script->widget->height << 0x10;
                                 fn_80124758(chunkidx(words, 7), &textWidget->font);
-                                if (fn_800f6cf4(words) > 8 && fn_80106974(words, 8)) {
+                                if (StringList_Count(words) > 8 && fn_80106974(words, 8)) {
                                     fn_80124758(chunkidx(words, 8), &textWidget->align);
                                 } else {
                                     textWidget->align = 5;
@@ -882,11 +882,11 @@ extern "C" int FUN_8010e688(Script *script)
                                 textWidget->align = 5;
                             }
                             if (3 < textWidget->font) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "LINE")) {
@@ -898,7 +898,7 @@ extern "C" int FUN_8010e688(Script *script)
                         if (fn_801067fc(words, 7)) {
                             Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             script->widget->textures[0] = *texture;
@@ -916,7 +916,7 @@ extern "C" int FUN_8010e688(Script *script)
                             fn_80124758(chunkidx(words, 6), &lineWidget->height);
                             script->widget->height = script->widget->height << 0x10;
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "EMITTER")) {
@@ -928,7 +928,7 @@ extern "C" int FUN_8010e688(Script *script)
                         if (fn_801067fc(words, 0x14)) {
                             Texture **texture = fn_801238ac(&script->textures, chunkidx(words, 2));
                             if (texture == 0) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
                             emitter->textures[0] = *texture;
@@ -962,21 +962,21 @@ extern "C" int FUN_8010e688(Script *script)
                             if (emitter->spinSpread < 0) {
                                 emitter->spinSpread = -emitter->spinSpread;
                             }
-                            FUN_800081a0(chunkidx(words, 15), &emitter->lifeTime);
-                            FUN_800081a0(chunkidx(words, 0x10), &emitter->fadeTime);
+                            WString_ToInt(chunkidx(words, 15), &emitter->lifeTime);
+                            WString_ToInt(chunkidx(words, 0x10), &emitter->fadeTime);
                             fn_80124758(chunkidx(words, 0x11), &emitter->timeSpread);
                             if (emitter->timeSpread < 0) {
                                 emitter->timeSpread = -emitter->timeSpread;
                             }
                             if ((emitter->lifeTime < emitter->timeSpread) || (emitter->fadeTime < emitter->timeSpread)) {
-                                fn_80007fb4(&text, -1);
+                                WString_dtor(&text, -1);
                                 return 0;
                             }
-                            FUN_800081a0(chunkidx(words, 0x12), &emitter->count);
+                            WString_ToInt(chunkidx(words, 0x12), &emitter->count);
                             if (emitter->count == 0) {
                                 emitter->count = 1;
                             }
-                            FUN_800081a0(chunkidx(words, 0x13), &emitter->burst);
+                            WString_ToInt(chunkidx(words, 0x13), &emitter->burst);
                             if (emitter->burst == 0) {
                                 emitter->burst = 1;
                             }
@@ -1009,52 +1009,52 @@ extern "C" int FUN_8010e688(Script *script)
                             }
                             }
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "UP")) {
                         if (FUN_8010c1ec(script, &script->buttons->up, words, 1)  == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "DOWN")) {
                         if (FUN_8010c1ec(script, &script->buttons->down, words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "LEFT")) {
                         if (FUN_8010c1ec(script, &script->buttons->left, words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "RIGHT")) {
                         if (FUN_8010c1ec(script, &script->buttons->right, words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "TRIANGLE")) {
                         if (FUN_8010c1ec(script, &script->buttons->triangle ,words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "CROSS")) {
                         if (FUN_8010c1ec(script, &script->buttons->cross, words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "SQUARE")) {
                         if (FUN_8010c1ec(script, &script->buttons->square, words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "CIRCLE") ) {
                         if (FUN_8010c1ec(script, &script->buttons->circle, words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "START" )) {
                         if (FUN_8010c1ec(script, &script->buttons->start, words, 1) == 0) {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "ACTIONS")) {
@@ -1064,26 +1064,26 @@ extern "C" int FUN_8010e688(Script *script)
                         script->actionList = &actions->list;
                         if (fn_801067fc(words, 2)) {
                             __as__7WStringFRC7WString(&actions->name, chunkidx(words, 1));
-                            for (word = 2; count = fn_800f6cf4(words), (unsigned short)word < count; word = word + 1) {
+                            for (word = 2; count = StringList_Count(words), (unsigned short)word < count; word = word + 1) {
                                 void *action = fn_8012335c(&script->names, chunkidx(words, word & 0xffff));
                                 if (action == 0) {
-                                    fn_80007fb4(&text, -1);
+                                    WString_dtor(&text, -1);
                                     return 0;
                                 }
                                 ((Pool_80111b1c<int> *)&actions->list)->alloc(*(const int *)action);
                             }
                         } else {
-                            fn_80007fb4(&text, -1);
+                            WString_dtor(&text, -1);
                             return 0;
                         }
                     } else if (FUN_8010c1ec(script, fn_80111704__12Blk_80111a94Fv(script->actionList), words, 0) == 0) {
-                        fn_80007fb4(&text, -1);
+                        WString_dtor(&text, -1);
                         return 0;
                     }
                 }
             }
         }
-        fn_80007fb4(&text, -1);
+        WString_dtor(&text, -1);
         fn_80112424(&it);
     }
     return 1;

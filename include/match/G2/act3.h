@@ -23,7 +23,7 @@ struct Owner {
     void *last_attacker;    /* 0x5e4 (character_generated.h) */
 };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);        /* stop */
-extern "C" void FUN_800abb38(Tm *, Tm *);    /* start */
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);    /* start */
 struct Activity {
     unsigned short flags;
     Owner *owner; int id;
@@ -45,12 +45,12 @@ static inline void play(Owner *o, int st) {
     o->t2 = 1.0f;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void rewind(Owner *o) {
     o->t1 = 0.0f;
     o->n = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void loopS(Owner *o, int st, float sp) {
     if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
@@ -62,7 +62,7 @@ static inline void loopS(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct Rnd { int a, b; };
 extern Rnd gRnd;
@@ -82,5 +82,5 @@ static inline void loop(Owner *o, int st) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }

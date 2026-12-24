@@ -62,7 +62,7 @@ extern "C" int sda_m6630;
 extern "C" u32 sda2_m6480;
 extern "C" u8 LadonParticle_StepAlpha(RingParticle *);
 extern "C" short LadonParticle_StepSize(RingParticle *);
-extern "C" void fn_8019a8f8(void *, int, u32 *);
+extern "C" void SpriteSheet_GetFrameRect(void *, int, u32 *);
 extern "C" int Rng_range(int *, int, int);
 extern "C" float Rng_float(int *);
 extern "C" double cos(double);
@@ -212,7 +212,7 @@ extern "C" u8 LadonEmitter_UpdateSecondPool(Emitter *emitter, u8 step_frame, flo
                 *spawned_slot->Depths() = turn;
             }
             spawned_slot->Colours()->Set(col.r, green, blue, alpha);
-            fn_8019a8f8(texture, 3, spawned_slot->Rects());
+            SpriteSheet_GetFrameRect(texture, 3, spawned_slot->Rects());
             if (++emitter->next1 >= 0x130) emitter->next1 = 0x50;
         }
     }

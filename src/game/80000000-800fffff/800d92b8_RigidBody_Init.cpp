@@ -55,7 +55,7 @@ extern s8 sda_m7939;
 extern int sda_m7100;
 File *Sections_GetCurrent(char *);
 int sprintf(char *, const char *, ...);
-void fn_8018383c(char *, void *, int);
+void Sound_BuildEffectList(char *, void *, int);
 void fn_8015f5c4(void *, char *);
 void *fn_80268b30(u32, void *, const char *, int, int);
 void RigidBody_Reset(RigidBody *);
@@ -105,7 +105,7 @@ void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, int x4, int x30,
     if (Sections_GetCurrent(D_80361984)) Copy(dir, Sections_GetCurrent(D_80361984)->name);
     else Copy(dir, "");
     sprintf(path, "%sWORLD\\%s", dir, name);
-    fn_8018383c(path, o->body, 0);
+    Sound_BuildEffectList(path, o->body, 0);
     fn_8015f5c4(o->body, name);
     if (mat) {
         o->matrix = *mat;

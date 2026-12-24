@@ -28,7 +28,7 @@ extern u8 sda_m7304;
 extern int sda_m730c;
 extern int sda_m7308;
 extern TextureFile *sda_m7310;
-void fn_8008e79c(void *);
+void CharacterKind_ctor(void *);
 void SharedTextures_ctor(void *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
@@ -136,7 +136,7 @@ struct BodyBase {
     char p4c[4];
     char *x50;
     BodyBase() {
-        fn_8008e79c(this);
+        CharacterKind_ctor(this);
         SharedTextures_ctor(this + 1);
         x50 = D_8031b098;
         x2c = D_8031b098 + 8;

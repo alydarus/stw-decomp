@@ -62,7 +62,7 @@ extern Rnd sda13_m6630;
 extern void *sda13_m6a54;
 extern int Rng_range(Rnd *, int, int);
 extern f32 Rng_float(Rnd *);
-extern void fn_801976f8(void *, V4 *, V4 *);
+extern void SpriteEffectsManager_StartImpact_801976f8(void *, V4 *, V4 *);
 extern double cos(double);
 extern double sin(double);
 }
@@ -88,7 +88,7 @@ extern "C" void fn_8021ef84(O *o, u8 on, f32 unused) {
                 V4 r(vx * c + vz * s, 0.0f, vx * -s + vz * c);
                 V4 pos(o->x8 + r.x, o->xc + r.y, o->x10 + r.z, rw); /* ORIGINAL READS UNSET VALUE: rw is never set; the DOL stores the never-written saved f31 to pos.w (fix for PC port) */
                 V4 n = (V4(0.0f, 0.5f, 0.0f) + r).norm(); /* ORIGINAL READS UNSET VALUE: the sum temp's w is never set (3-arg ctor); the DOL loads it from the stack and stores it to n.w (fix for PC port) */
-                fn_801976f8(sda13_m6a54, &pos, &n);
+                SpriteEffectsManager_StartImpact_801976f8(sda13_m6a54, &pos, &n);
             }
             o->x1c--;
         }

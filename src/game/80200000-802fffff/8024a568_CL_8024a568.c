@@ -3,8 +3,8 @@
 typedef struct E { int idx; int h; unsigned k; } E;
 typedef struct L { int cap; int cnt; E *arr; E **items; } L;
 extern int D_8047922c;
-u8 neg_minus_one(int, int);
-int fn_8019667c(int, unsigned);
+u8 SpriteEffectsManager_IsValidHandle(int, int);
+int SpriteEffectsManager_StartGassed(int, unsigned);
 static inline u8 has(L *l, unsigned id) {
     int i;
     for (i = 0; i < l->cnt; i++) {
@@ -18,8 +18,8 @@ int fn_8024a568(L *l, unsigned id) {
     if (l->cnt < l->cap) {
         if (!has(l, id)) {
             e = l->items[l->cnt];
-            e->h = fn_8019667c(D_8047922c, id);
-            ok = neg_minus_one(D_8047922c, e->h);
+            e->h = SpriteEffectsManager_StartGassed(D_8047922c, id);
+            ok = SpriteEffectsManager_IsValidHandle(D_8047922c, e->h);
             if (ok) e->k = id;
             if (ok) { int c = l->cnt; l->cnt = c + 1; return l->items[c]->idx; }
         }

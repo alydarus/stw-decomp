@@ -44,12 +44,12 @@ extern "C" s8 sda13_m72e2;
 extern "C" TextureFile *sda13_m72d8;
 extern "C" TextureRef *sda13_m72d4;
 extern "C" {
-void fn_800845c0(TextureSet *, int index);
+void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void fn_8020b398(SkinnedMesh *, Matrix44 *bones, int, u8, u8);
 }
-static inline void Bind(TextureRef *t) { if (t) fn_800845c0(t->set, t->index); }
+static inline void Bind(TextureRef *t) { if (t) TextureSet_Bind(t->set, t->index); }
 struct MinotaurKind : CharacterKind {
     TextureFile textures;
     SkinnedMesh mesh, shineyMesh, shadowMesh;    /* files MINO, "shiney" and "shadow" (80095504) */

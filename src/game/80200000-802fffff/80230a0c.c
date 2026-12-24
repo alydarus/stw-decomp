@@ -51,7 +51,7 @@ typedef struct
 } N;
 extern double sin(double);
 extern double cos(double);
-extern void fn_8018383c(int, char *, int);
+extern void Sound_BuildEffectList(int, char *, int);
 extern void fn_8015f5c4(char *, int);
 extern int RigidBodies_Create(char *, int, int, int, void *, int, M44 *);
 extern void *fn_80268b30(unsigned, char *, char *, int, int);
@@ -98,7 +98,7 @@ void fn_80230a0c(O *o)
       pc[i] += o->x40 * pd[i];
     }
   }
-  fn_8018383c(o->x74, o->x90, 0);
+  Sound_BuildEffectList(o->x74, o->x90, 0);
   fn_8015f5c4(o->x90, o->x74);
   {
     int k = o->xc;

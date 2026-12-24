@@ -32,7 +32,7 @@ struct Activity {
 };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 /* same inline as in 80082658 */
 static inline f32 FrameTime(int frame) { return 0.05f * (f32)frame; }
@@ -48,6 +48,6 @@ static inline void Play(Actor *a, int motion, int loop) {
         a->loopEnd = a->frame + 2;
         a->loopTime = FrameTime(a->loopEnd) - a->loopFrom;
     }
-    FUN_800abb38(a->timer, a->timer);
+    MatrixBlock_StartClip(a->timer, a->timer);
 }
 extern "C" void fn_80084370(Activity *p) { Play(p->owner, 0, 0); }

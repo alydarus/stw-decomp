@@ -26,9 +26,9 @@ struct Slot { int x0; u8 number; };
 typedef void (*CardDone)(int result);
 extern "C" {
 extern SaveGame D_803a7b14;
-void fn_800f25a4(Screen *);    /* Screen to save game */
-void fn_800f30f8(int result);
-void fn_801ad4c0(int slot, SaveGame *, CardDone);
+void Frontend_ReadGameValues(Screen *);    /* Screen to save game */
+void MemoryCard_ActionDone(int result);
+void MemoryCard_SaveGame(int slot, SaveGame *, CardDone);
 }
 static inline void Wait(Action *action, int a, int b) {
     sda_m74e0->answer = action;
@@ -44,6 +44,6 @@ struct SaveAction : Action {
 };
 void SaveAction::Run(int a, int b) {
     Wait(next, a, b);
-    fn_800f25a4(sda_m74e0);
-    fn_801ad4c0(slot->number, &D_803a7b14, fn_800f30f8);
+    Frontend_ReadGameValues(sda_m74e0);
+    MemoryCard_SaveGame(slot->number, &D_803a7b14, MemoryCard_ActionDone);
 }

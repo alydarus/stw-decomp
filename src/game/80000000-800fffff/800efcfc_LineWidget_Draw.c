@@ -59,16 +59,16 @@ extern G *sda_m74e0;
 extern float fn_801001dc(float);
 extern float fn_801001bc(float, float);
 extern int fn_80100150(float);
-extern V3 *fn_800ff4b8(V3 *, float, float, float);
-extern S16 *fn_800ffa88(char *);
-extern S4 *fn_800ffae4(char *);
-extern u8 *fn_800ffabc(char *);
-extern S4 *fn_800ffa9c(char *);
+extern V3 *V3_Set(V3 *, float, float, float);
+extern S16 *SpriteBlock_GetVertices(char *);
+extern S4 *SpriteBlock_GetUvs(char *);
+extern u8 *SpriteBlock_GetAngles(char *);
+extern S4 *SpriteBlock_GetColours(char *);
 extern void fn_800ffb3c(S16 *, V3 *);
-extern void fn_800ffb1c(S16 *, u16);
-extern void fn_800ffafc(S16 *, int);
-extern void fn_800ffad0(S4 *, u8, u8, u8, u8);
-extern void fn_800ffab4(u8 *, int);
+extern void SpriteVertex_SetWidth(S16 *, u16);
+extern void SpriteVertex_SetHeight(S16 *, int);
+extern void SpriteUv_Set(S4 *, u8, u8, u8, u8);
+extern void SetSpriteAngle(u8 *, int);
 extern void fn_80100134(S4 *, u8, u8, u8, u8);
 void LineWidget_Draw(O *o)
 {
@@ -93,14 +93,14 @@ void LineWidget_Draw(O *o)
   e = (*o).sprite;
   idx = e & 0xf;
   base = ((char *) (*o->image).sheet->slots) + ((e >> 4) * 8);
-  fn_800ffb3c(fn_800ffa88(base) + idx, fn_800ff4b8(&v, ((float) (o->x + (o->width / 2))) / 65536.0f, sda_m74e0->y_scale * (((float) ((*o).y + (o->height / 2))) / 65536.0f), 0.0f));
-  fn_800ffb1c(fn_800ffa88(base) + idx, (*o->image).width);
-  fn_800ffafc(fn_800ffa88(base) + idx, len);
+  fn_800ffb3c(SpriteBlock_GetVertices(base) + idx, V3_Set(&v, ((float) (o->x + (o->width / 2))) / 65536.0f, sda_m74e0->y_scale * (((float) ((*o).y + (o->height / 2))) / 65536.0f), 0.0f));
+  SpriteVertex_SetWidth(SpriteBlock_GetVertices(base) + idx, (*o->image).width);
+  SpriteVertex_SetHeight(SpriteBlock_GetVertices(base) + idx, len);
   l = o->image;
   a = l->v;
   b = l->u;
-  fn_800ffad0(fn_800ffae4(base) + idx, b, a, (l->u + (*(*o).image).width) - 1, (l->v + o->image->height) - 1);
-  fn_800ffab4(idx + fn_800ffabc(base), ang);
-  fn_80100134(fn_800ffa9c(base) + idx, o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
+  SpriteUv_Set(SpriteBlock_GetUvs(base) + idx, b, a, (l->u + (*(*o).image).width) - 1, (l->v + o->image->height) - 1);
+  SetSpriteAngle(idx + SpriteBlock_GetAngles(base), ang);
+  fn_80100134(SpriteBlock_GetColours(base) + idx, o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
 }
 

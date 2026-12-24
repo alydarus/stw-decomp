@@ -98,7 +98,7 @@ struct BIG { char d[0x106c]; char x106c[0x10]; };
 extern BIG D_8035a138;
 extern "C" {
 void fn_8028bbe0(void *, V4 *, f32);
-void fn_80065f54(void *, V4 *, V4 *, int, f32, f32);
+void FlashLight_Start(void *, V4 *, V4 *, int, f32, f32);
 int fn_80275374(void *, int, f32, O *, LC *);
 void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
 void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
@@ -136,7 +136,7 @@ extern "C" void fn_80287b88(T *t) {
         fn_8028bbe0(D_80455eec, &a, t->f1c);
         {
             V4 c(200.0f, 200.0f, 250.0f, 128.0f);
-            fn_80065f54(D_8035a138.x106c, &a, &c, 0x1e, 15.0f, 1.5f);
+            FlashLight_Start(D_8035a138.x106c, &a, &c, 0x1e, 15.0f, 1.5f);
         }
         break;
     }

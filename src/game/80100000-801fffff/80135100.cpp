@@ -37,7 +37,7 @@ extern "C" {
 u8 fn_80134ec8(O *);
 void fn_80135e3c(O *, E *);
 void fn_80127174(void *);
-void fn_8008c880(void *, V4 *, E *);
+void Path_MoveTo(void *, V4 *, E *);
 int fn_800ecdbc(float, void *, E *, V4 *, bool, E *, float, bool);
 void Stop__10MoveModuleFv(O *);
 u8 fn_80135ffc(O *, u8);
@@ -115,7 +115,7 @@ static inline void Retarget(O *o) {
                 return;
             }
         }
-        if (t) fn_8008c880(o->owner->path, p, t);
+        if (t) Path_MoveTo(o->owner->path, p, t);
     }
 }
 static inline void Cancel(struct Ring *r, int type) {

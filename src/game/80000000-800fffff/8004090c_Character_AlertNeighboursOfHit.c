@@ -39,7 +39,7 @@ typedef struct E
   int neighbour_count;
 } E;
 extern u32 D_8038ca98[];
-extern void fn_801d90c4(void *, E *, int);
+extern void Order_803311FC_react(void *, E *, int);
 inline static u32 tb(int k)
 {
   return D_8038ca98[(u8) k];
@@ -88,7 +88,7 @@ void Character_AlertNeighboursOfHit(E *a, E *b, int mode)
       if (idle(e)) continue;
       if (busy(e)) continue;
       if (e->f236.a7) continue;
-      fn_801d90c4(e->reaction_table, b, 4);
+      Order_803311FC_react(e->reaction_table, b, 4);
     }
   }
 }

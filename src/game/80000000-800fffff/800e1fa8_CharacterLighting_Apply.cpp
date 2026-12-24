@@ -21,7 +21,7 @@ extern M44 D_8038f464;
 extern char *sda_m7538;
 extern "C" {
 void CharacterLighting_UpdateVisibility(O *, V4c *, int);
-u8 fn_80065804(void *, V4c *, int *);
+u8 PointLight_Contains(void *, V4c *, int *);
 int Highlight_Update(void *, f32 *);
 void fn_8020bebc(int, V4c *);
 void fn_8020c0c4(int *, int, V4c *);
@@ -59,14 +59,14 @@ extern "C" void CharacterLighting_Apply(O *o, int a) {
         int i;
         if (n) {
             for (i = 0; i < n; i++) {
-                if (fn_80065804(D_8035a138.x4c + 0x2c * l[i], &p, &t)) {
+                if (PointLight_Contains(D_8035a138.x4c + 0x2c * l[i], &p, &t)) {
                     arr[cnt++] = t;
                     break;
                 }
             }
         }
     }
-    if (fn_80065804(D_8035a138.x106c, &p, &t)) arr[cnt++] = t;
+    if (PointLight_Contains(D_8035a138.x106c, &p, &t)) arr[cnt++] = t;
     int r = Highlight_Update(o->x10, &z);
     for (; cnt < 3; cnt++) arr[cnt] = D_8035a138.x44;
     s.x = z * D_8035a138.x18; s.y = z * D_8035a138.x1c; s.z = z * D_8035a138.x20; s.w = D_8035a138.x24;

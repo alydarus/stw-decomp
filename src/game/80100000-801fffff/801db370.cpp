@@ -19,7 +19,7 @@ struct Anim;
 struct Stats;
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Anim *);
-void FUN_800abb38(Anim *, Anim *);
+void MatrixBlock_StartClip(Anim *, Anim *);
 void fn_800a0b60(Stats **);
 void CombatActivity_SetState0(Activity *);
 void CombatActivity_SetState2(Activity *);
@@ -52,7 +52,7 @@ struct Anim {
         } else {
             flags.b0 = 0;
         }
-        FUN_800abb38(this, this);
+        MatrixBlock_StartClip(this, this);
     }
 };
 struct Character {

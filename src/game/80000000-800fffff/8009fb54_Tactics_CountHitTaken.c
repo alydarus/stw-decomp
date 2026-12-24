@@ -18,7 +18,7 @@ struct Tactics {
     signed char muller_count_a;
     unsigned char muller_count_b;
 };
-extern void fn_800a0798(struct Tactics *, int, int);
+extern void Tactics_PostNote40000(struct Tactics *, int, int);
 extern void CombatManager_OnAttackedBy(struct CombatManager *, struct Character *);
 void Tactics_CountHitTaken(struct Tactics *t, int amount, struct Character *by) {
     if (t->owner->type != 0) {
@@ -27,6 +27,6 @@ void Tactics_CountHitTaken(struct Tactics *t, int amount, struct Character *by) 
     }
     t->x2c = t->x28;
     t->muller_count_b = t->muller_count_b + 1;
-    fn_800a0798(t, 0, 1);
+    Tactics_PostNote40000(t, 0, 1);
     if (t->owner->combat_mgr) CombatManager_OnAttackedBy(t->owner->combat_mgr, by);
 }

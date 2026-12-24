@@ -13,12 +13,12 @@ struct Skeleton {
     Matrix *bone;
 };
 struct Trail;
-extern "C" void fn_800808b8(Trail *, char *);
+extern "C" void DrawList_AddTransformed(Trail *, char *);
 struct Trail {
     char p0[0xc];
     char xc[8];
     Matrix at;
-    void Update() { fn_800808b8(this, xc); }
+    void Update() { DrawList_AddTransformed(this, xc); }
 };
 /* one trail for each of eight fixed bones */
 struct Trails {

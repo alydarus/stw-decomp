@@ -66,7 +66,7 @@ struct Base_8031c1b8 : Root {
 };
 struct D_8031c17c : Base_8031c1b8 { D_8031c17c(Character *a, Character *other, u8 flag); virtual ~D_8031c17c(); };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
     if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
@@ -82,7 +82,7 @@ static inline void play(Character *a, int s, float t, float r, u8 loop) {
             a->anim_loop_duration = d - a->anim_loop_start;
         }
     }
-    FUN_800abb38(a->anim, a->anim);
+    MatrixBlock_StartClip(a->anim, a->anim);
 }
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(O *, V3 *);

@@ -11,7 +11,7 @@ struct Stats { char p0[0x2c]; f32 attack_speed; };
 struct Unit { char p0[0xc4]; int char_type; char pc8[0x18]; char anim[0xb4]; int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_time_prev; f32 anim_frame_err; int anim_frame_end; int anim_id; Bits anim_flags; char p1b1[0x82]; Bits flags233; char p234[0xdc]; Stats *stats; };
 struct O { u16 x0_10 : 6, x0_6 : 4, x0_0 : 6; char p2[2]; Unit *x4; char p8[0x10]; Unit *target; char p1c[0x18]; u8 hit_count; char p35[3]; u8 landed; u8 blocked; char p3a[0x32]; u8 x6c; char p6d[3]; Bits flags70; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
     if (u->anim_flags.b7) ActorAnimView_CaptureBlendPose(u->anim);
@@ -25,7 +25,7 @@ static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
         u->anim_frame_end = u->anim_frame + 2;
         u->anim_frame_err = FrameTime(u->anim_frame_end) - u->anim_time_prev;
     }
-    FUN_800abb38(u->anim, u->anim);
+    MatrixBlock_StartClip(u->anim, u->anim);
 }
 extern "C" void Act20_Attack_StartLinkedAnim(O *o) {
     if (o->target && o->target->flags233.b6) return;

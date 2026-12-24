@@ -14,7 +14,7 @@ struct O : VO {
 extern "C" void *EntityManager_get_entity_mapped(void *mgr, u32 id);
 extern "C" u32 strlen(const char *s);
 extern "C" u32 max_u32(u32 *minimum, u32 *key);
-extern "C" void fn_8018383c(char *name, Base **head, u32 *out);
+extern "C" void Sound_BuildEffectList(char *name, Base **head, u32 *out);
 extern "C" void fn_8015f5c4(Base **head, char *name);
 extern char D_8035b330[];
 extern f32 D_80477c80;
@@ -26,7 +26,7 @@ void O::f() {
         u32 key = (u32)(0.05f * (f32)strlen(name));
         x54 = (u32)(D_80477c80 * (f32)max_u32(&D_80477f5c, &key));
     }
-    fn_8018383c(x2c, &x48, 0);
+    Sound_BuildEffectList(x2c, &x48, 0);
     fn_8015f5c4(&x48, x2c);
     x20 = x34;
     s35();

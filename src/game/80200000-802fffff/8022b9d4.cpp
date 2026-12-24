@@ -111,7 +111,7 @@ extern "C" {
 extern ActorList D_80358f58;
 extern char D_8035b330[], D_803a871c[];
 extern int sda_m6630;
-u8 fn_80066998(Smash *);
+u8 Entity_parent_allows(Smash *);
 int Rng_int(int *, int);
 void fn_80146df4(char *);
 void Character_StartImpactReactionFrom(Actor *, int, Vec4 *, Vec4 *, int);
@@ -120,7 +120,7 @@ void fn_801472a8(char *, int);
 }
 static inline bool Shielded(const Actor *a) { return a->x564 != 0 && !a->x56c.b2; }
 extern "C" void fn_8022b9d4(Smash *t) {
-    if (!fn_80066998(t)) return;
+    if (!Entity_parent_allows(t)) return;
     Cam *cam = EntityManager_get_entity_mapped(D_8035b330, t->camera);
     const Vec4 eye = *cam->pos();
     Vec4 at = eye;

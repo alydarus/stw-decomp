@@ -77,7 +77,7 @@ struct Brain {
 extern "C" {
 void fn_8013a940(Brain *);
 void fn_80136abc(Brain *);
-void fn_801eda98(PowerState *, short);
+void PowerState_set_rage(PowerState *, short);
 void fn_8013a504(Brain *b);
 }
 /* a message replaces an older one of its kind; written as a macro because the DOL keeps the locals of every use
@@ -127,7 +127,7 @@ void fn_8013a504(Brain *b) {
     if (power && b->step == 0) {
         int now = (int)(100.0f * b->time / (b->limit - 2.0f));
         if (now > power->max_power) now = power->max_power;
-        if (power->power < now) fn_801eda98(power, now);
+        if (power->power < now) PowerState_set_rage(power, now);
     }
     if (b->mailbox->ring.Waiting(0x40ba23a)) fn_80136abc(b);
     if (b->target == 0) {

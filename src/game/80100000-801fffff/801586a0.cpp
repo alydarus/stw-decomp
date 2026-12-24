@@ -113,8 +113,8 @@ void __dt__13WeaponReverbsFv(void *, int);
 void fn_8015bc34(void *);
 void fn_802041d4(void *);
 void fn_8015f5c8(void);
-void fn_801852f4(void *);
-void fn_801ceacc(void);
+void SoundNameList_DeleteAll(void *);
+void SpeechGroups_init(void);
 }
 
 extern "C" void fn_801586a0(void) {
@@ -215,7 +215,7 @@ extern "C" void fn_801586a0(void) {
         sda13_m6d08 = 0;
         sda13_m6d04 = 0;
         sda13_m6d00 = 0;
-        fn_801852f4(sda13_m6d6c);
+        SoundNameList_DeleteAll(sda13_m6d6c);
         sda13_m6d64.clear();
         sda13_m6d5c.clear();
         sda13_m6d54.clear();
@@ -227,5 +227,5 @@ extern "C" void fn_801586a0(void) {
     } else {
         fn_80265384();
     }
-    fn_801ceacc();
+    SpeechGroups_init();
 }

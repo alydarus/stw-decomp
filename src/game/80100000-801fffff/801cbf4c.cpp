@@ -7,7 +7,7 @@ typedef unsigned short u16;
 typedef float f32;
 struct Q { char p[6]; u16 x6; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 struct Own {
     char p0[0xe0]; char xe0[0x194 - 0xe0];
     int x194; f32 x198; f32 x19c; f32 x1a0; f32 x1a4; int x1a8; int x1ac;
@@ -24,7 +24,7 @@ struct Own {
         x1a0 = x198;
         x1a8 = x194 + 2;
         f32 e = 0.05f * (f32)x1a8; x1a4 = e - x1a0;
-        FUN_800abb38(xe0, xe0);
+        MatrixBlock_StartClip(xe0, xe0);
     }
 };
 struct Base_80311958 {

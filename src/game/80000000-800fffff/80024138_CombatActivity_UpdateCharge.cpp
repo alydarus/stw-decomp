@@ -53,7 +53,7 @@ struct S310 { char p[0x2c]; f32 attack_speed; };
 struct K { char p[4]; f32 x4; char p8[8]; };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 extern K D_80360434;
 }
 struct Own {
@@ -80,7 +80,7 @@ struct Own {
         anim_frame_end = anim_frame + n;
         f32 t = 0.05f * (f32)anim_frame_end;
         anim_frame_err = t - anim_time_prev;
-        FUN_800abb38(anim, anim);
+        MatrixBlock_StartClip(anim, anim);
     }
     void StartOnce(int s, f32 d, f32 e) {
         if (k.a0) ActorAnimView_CaptureBlendPose(anim);
@@ -89,7 +89,7 @@ struct Own {
         anim_rate = e;
         anim_frame = (int)(anim_time / 0.05f);
         k.a0 = 0;
-        FUN_800abb38(anim, anim);
+        MatrixBlock_StartClip(anim, anim);
     }
 };
 static inline An *canim(const Own *o) { return o->skeleton->arr[o->anim_id]; }

@@ -3,7 +3,7 @@
  * 8027a8e8, 801c03f8, 80245638 and 80242768 repeat the same release sequence, with the type-specific destructor for +8.
  * The loop is written as an inline here. Its original source boundary is inferred. Reviewed by GPT-6.2 Astra.
  * Callee contracts: 80268d78 takes the block to free (void *, as in its source); 802c2f6c is
- * __destroy_new_array with the destructor address, as in the published 801aa160; fn_800a9508 is 800a9508 (table, index). */
+ * __destroy_new_array with the destructor address, as in the published 801aa160; SpriteManager_Free is 800a9508 (table, index). */
 #include "match/ctx.h"
 
 /* 8-byte entry: id at +0x4 (lhzx at i*8 + 4). */
@@ -27,16 +27,16 @@ typedef struct {
 extern char D_8038b774[];
 extern "C" void __destroy_new_array(void *, void *(*)(void *, s16));
 extern "C" void fn_80268d78(void *);
-extern "C" void fn_800a9508(void *, int);
+extern "C" void SpriteManager_Free(void *, int);
 extern "C" void *__dt__7EmitterFv(void *, s16);
 extern "C" void *__dt__13Page_80074914Fv(void *, s16);
 
-/* Hands every entry's id at +0x4 to fn_800a9508 on the table at 0x8038b774. */
+/* Hands every entry's id at +0x4 to SpriteManager_Free on the table at 0x8038b774. */
 static inline void x20_i1(S800e38f8 *o) {
     int i;
 
     for (i = 0; i < o->x1c; i++) {
-        fn_800a9508(D_8038b774, o->x20[i].x4);
+        SpriteManager_Free(D_8038b774, o->x20[i].x4);
     }
 }
 

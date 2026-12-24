@@ -25,7 +25,7 @@ typedef struct A {
 } A;
 typedef struct O { char p[4]; A *owner; char p8[8]; int x10; int x14; } O;
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
+extern void MatrixBlock_StartClip(void *, void *);
 static inline void play(A *a, int s, float t, float r, u8 loop) {
     if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
@@ -41,7 +41,7 @@ static inline void play(A *a, int s, float t, float r, u8 loop) {
             a->anim_loop_duration = d - a->anim_loop_start;
         }
     }
-    FUN_800abb38(a->anim, a->anim);
+    MatrixBlock_StartClip(a->anim, a->anim);
 }
 void Activity_ImpactInAir_GetUp(O *o, u8 c) {
     o->owner->flags236.a2 = 1;

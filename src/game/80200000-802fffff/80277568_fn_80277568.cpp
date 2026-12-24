@@ -2,7 +2,7 @@
    AI-generated. Clean rewrite of the catalogued source (no byte-offset pointer arithmetic). Initialises an
    effect: stores its id (+0xe), clears +0x10 and the six packed fields of the halfword at +0x1e, then binds
    four channels (0x20 bytes each from +0x20) to pool items: channels 0 and 1 with the definition's key at
-   +0x14, channels 2 and 3 with the keys at +0x30 and +0x4c. Each bind obtains a handle using the same fn_8019a390 as 800b9c28 and decodes it (8019a390) into
+   +0x14, channels 2 and 3 with the keys at +0x30 and +0x4c. Each bind obtains a handle using the same SpriteStore_AllocSprite as 800b9c28 and decodes it (8019a390) into
    the item, clears the channel byte at +0x1a and tags the item's record as unused (-1).
    - 80277014/802770a4 give the effect a 0xa0 stride. Its constructor 80278b78 builds two 0x20-byte
      channels at +0x20, then one each at +0x60/+0x80; their item pointers start at channel+0x10.
@@ -17,7 +17,7 @@
 #include "match/ctx.h"
 
 struct Pool;
-extern "C" u32 FUN_8019a390(Pool *p, int key);
+extern "C" u32 SpriteStore_AllocSprite(Pool *p, int key);
 
 struct Rec { f32 x, y, z; int tag; };
 struct Item {
@@ -46,7 +46,7 @@ struct Chan {
 };
 static inline void bind(Chan *c, Pool *p, u16 id)
 {
-    c->item = p->find(FUN_8019a390(p, id));
+    c->item = p->find(SpriteStore_AllocSprite(p, id));
     c->active = 0;
     c->item->tag() = -1;
 }

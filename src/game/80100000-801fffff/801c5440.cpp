@@ -34,7 +34,7 @@ struct Skeleton {
 extern "C" {
 extern Matrix D_803ca968;    /* the identity */
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 struct Model {
     char p0[0x14];
@@ -71,7 +71,7 @@ struct Model {
             float end = 0.05f * (float)loopFrame;
             loopLength = end - loopStart;
         }
-        FUN_800abb38(player, player);
+        MatrixBlock_StartClip(player, player);
     }
 };
 struct Target { char p0[6]; u16 id; };

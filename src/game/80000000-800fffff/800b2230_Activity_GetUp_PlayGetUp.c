@@ -37,7 +37,7 @@ typedef struct Fall {
 } Fall;
 
 void ActorAnimView_CaptureBlendPose(Playback *t);
-void FUN_800abb38(Playback *t, Playback *from);
+void MatrixBlock_StartClip(Playback *t, Playback *from);
 
 static inline void set_anim(Ch *c, int id)
 {
@@ -52,7 +52,7 @@ static inline void set_anim(Ch *c, int id)
     c->playback.next_frame = c->playback.start_frame + 2;
     next_time = 0.05f * (f32)c->playback.next_frame;
     c->playback.anim_frac = next_time - c->playback.anim_pos;
-    FUN_800abb38(&c->playback, &c->playback);
+    MatrixBlock_StartClip(&c->playback, &c->playback);
 }
 
 void Activity_GetUp_PlayGetUp(Fall *f)

@@ -44,13 +44,13 @@ struct Entity_80339F80 {
 };
 
 extern "C" char D_8035b330[];
-extern "C" u8 FUN_800669d8(Entity_80339F80 *);
+extern "C" u8 Entity_is_enabled(Entity_80339F80 *);
 extern "C" Entity *EntityManager_get_entity_mapped(void *, int);
 extern "C" void EntityManager_trigger(void *, int, Entity_80339F80 *);
 extern "C" void Entity_remove_from_update_list(Entity_80339F80 *);
 
 extern "C" void fn_802274c4(Entity_80339F80 *entity) {
-    if (FUN_800669d8(entity)) {
+    if (Entity_is_enabled(entity)) {
         Character *character = EntityManager_get_entity_mapped(D_8035b330, entity->entityId)->v42();
         if (character && !character->flags233High) {
             int hp = character->hp;

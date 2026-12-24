@@ -7,7 +7,7 @@ struct Tm { char d[0x10]; };
 struct Character { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int n; float x198; float x19c; float x1a0; float x1a4; int n2; int state;
     unsigned char b7 : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity {
     unsigned short flags;
@@ -41,5 +41,5 @@ D_8032ff8c::D_8032ff8c(Character *o, int x) : Activity(o, 0x61) {
     o->x1a0 = o->x198;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->x1a4 = e - o->x1a0; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }

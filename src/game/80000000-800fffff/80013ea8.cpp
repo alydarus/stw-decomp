@@ -6,7 +6,7 @@
 extern void *sda_m7538;
 extern "C" char D_803c8678[];
 extern "C" void Grid_DropPointToFloor(void *, V4 *);
-extern "C" void fn_801bdeac(void *, Owner *);
+extern "C" void Burns_Extinguish(void *, Owner *);
 struct D_8031177c : Activity { V4 v; float x20; D_8031177c(Owner *o, const V4 *p, float f); virtual void d0(); };
 D_8031177c::D_8031177c(Owner *o, const V4 *p, float f) : Activity(o, 2) {
     o->f30c.b6 = 1;
@@ -23,6 +23,6 @@ D_8031177c::D_8031177c(Owner *o, const V4 *p, float f) : Activity(o, 2) {
     o->f233.b7 = 0;
     o->f236.b6 = 1;
     if (o->state != 0) loop(o, 0);
-    if (o->f239.b6) fn_801bdeac(D_803c8678, o);
+    if (o->f239.b6) Burns_Extinguish(D_803c8678, o);
 }
 void use_d(Owner *o, const V4 *p, float f) { new D_8031177c(o, p, f); }

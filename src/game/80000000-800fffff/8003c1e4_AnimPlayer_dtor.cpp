@@ -8,8 +8,8 @@ struct AnimPlayer {
     ~AnimPlayer();
 };
 extern "C" void fn_8003c238(void);
-extern "C" void fn_800ab9d8(AnimPlayer *, short);
+extern "C" void MatrixBlock_dtor(AnimPlayer *, short);
 AnimPlayer::~AnimPlayer() {
     fn_8003c238();
-    fn_800ab9d8(this, -1);
+    MatrixBlock_dtor(this, -1);
 }

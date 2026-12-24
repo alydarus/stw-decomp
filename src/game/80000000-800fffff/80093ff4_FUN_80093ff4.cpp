@@ -35,7 +35,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" char D_803C6124[];
-extern "C" void fn_8018a99c(void *, Character *);
+extern "C" void WeaponTrails_StopTemporary(void *, Character *);
 struct Kind_8031B578 : CharacterKind {
     char p54[0x4];
     CharacterList list;
@@ -45,5 +45,5 @@ struct Kind_8031B578 : CharacterKind {
 };
 void Kind_8031B578::Remove(Character *c) {
     list.Remove(c);
-    if (group) fn_8018a99c(D_803C6124, c);
+    if (group) WeaponTrails_StopTemporary(D_803C6124, c);
 }

@@ -33,7 +33,7 @@ extern int sda_m662c;
 extern u8 sda_m70a1;
 extern "C" float Random_float(int *);
 extern "C" void M44_PreMultiply(M44 *, void *);
-extern "C" void fn_800808b8(E *, C4 *);
+extern "C" void DrawList_AddTransformed(E *, C4 *);
 
 static inline void scale(M44 *m, float x, float y, float z) {
     m->m[0] = x; m->m[5] = y; m->m[10] = z; m->m[15] = 1.0f;
@@ -70,5 +70,5 @@ extern "C" void Light_Draw(O *o, void *p, float dt)
         o->e[sda_m70a1].setCol(c);
     }
     o->e[sda_m70a1].m = m;
-    fn_800808b8(&o->e[sda_m70a1], &o->e[sda_m70a1].col);
+    DrawList_AddTransformed(&o->e[sda_m70a1], &o->e[sda_m70a1].col);
 }

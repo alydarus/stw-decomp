@@ -78,7 +78,7 @@ void Display_Show(void *);
 void Hide__7DisplayFv(void *);
 void fn_8015b354(int);
 void fn_80159da8(int);
-Sh *fn_8006a260(void *, const char *, int);
+Sh *EntityManager_find_by_name(void *, const char *, int);
 void EntityManager_trigger(void *, u16, int);
 }
 static inline void quit(O *o) {
@@ -228,7 +228,7 @@ extern "C" void fn_802556d0(O *o) {
         if (ty == 8) lim = 22.5f;
         if (sp || o->xd4 > lim) {
             if (ty == 0x22 && !o->xf6) {
-                Sh *s = fn_8006a260(&D_8035b330, D_8030c6c0 + 0x1fc, 1);
+                Sh *s = EntityManager_find_by_name(&D_8035b330, D_8030c6c0 + 0x1fc, 1);
                 if (s && !s->done()) EntityManager_trigger(&D_8035b330, s->x6, 0);
                 o->xd0 = best;
                 o->xf6 = 1;

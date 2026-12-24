@@ -12,7 +12,7 @@ extern char D_8033df68[];
 extern G *sda_m62a8;
 extern char *sda_m69c0;
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
+extern void MatrixBlock_StartClip(void *, void *);
 extern int fn_802638ac(void *, int, float, int);
 O *fn_8025ba00(O *o, P *p, Q *q) {
     G *g;
@@ -41,7 +41,7 @@ O *fn_8025ba00(O *o, P *p, Q *q) {
     p->anim_time_prev = p->anim_time;
     p->anim_frame_end = p->anim_frame + 2;
     { float e = 0.05f * (float)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    FUN_800abb38(p->xe0, p->xe0);
+    MatrixBlock_StartClip(p->xe0, p->xe0);
     o->x18 = 0;
     o->x19 = 0;
     p->flags5d0.a4 = 1;

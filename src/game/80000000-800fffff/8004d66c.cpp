@@ -20,9 +20,9 @@ extern unsigned char D_803d6c24[];
 extern "C" bool Rage_is_active(void *power);
 extern "C" void Character_RumbleLong(Character *c);
 extern "C" void fn_8015e46c(Character *c, int id, int arg);
-extern "C" void fn_801cee08(Character *c);
-extern "C" void fn_801cef68(Character *c);
-extern "C" void fn_801ee2f0(void *power, Character *c);
+extern "C" void Speech_react_to_hit(Character *c);
+extern "C" void Speech_say_line5_if_near(Character *c);
+extern "C" void PowerState_record_hit(void *power, Character *c);
 extern "C" void fn_8015a234(Character *a, Character *b);
 extern "C" bool attack_comes_from_front(Character *victim, void *pt);
 extern "C" void ScoreCounters_AddEvent(void *s, int k);
@@ -34,7 +34,7 @@ extern "C" void Character_SpawnHeadSparks(Character *v, Character *a);
 extern "C" void fn_80159fc0(int k, Character *v);
 extern "C" void fn_800210a4(void *act, Character *a, int k, int t);
 extern "C" void fn_8020100c(void *t, Character *a, Character *b);
-extern "C" void fn_801edaac(void *power, int v);
+extern "C" void PowerState_spend_rage(void *power, int v);
 extern "C" void Character_SpawnBlockSparks(Character *v, Character *a);
 extern "C" void Tactics_CountHitTaken(Health *h, int k, Character *a);
 extern "C" void CountX34__7TacticsFP9Character(Health *h, Character *a);
@@ -57,8 +57,8 @@ static inline void ShowHit(Character *hit, Character *by) {
     if (!FB(hit->flags23a)->b02) {
         fn_8015e46c(hit, 0xf, -1);
         if (by) {
-            if (by == g_player) fn_801cee08(hit);
-            else fn_801cef68(by);
+            if (by == g_player) Speech_react_to_hit(hit);
+            else Speech_say_line5_if_near(by);
         }
     }
 }
@@ -70,7 +70,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
         if (!shielded) {
             if (self->char_type == 0) Character_RumbleLong(self);
             ShowHit(a, self);
-            fn_801ee2f0(self->power, a);
+            PowerState_record_hit(self->power, a);
             fn_8015a234(a, self);
             return true;
         }
@@ -78,7 +78,7 @@ static inline bool RageTurnsHit(Character *self, Character *a) {
     if (a->power && Rage_is_active(a->power)) {
         bool shielded = FB(self->flags5d0)->b20 || PowerModeRuns(self);
         if (!shielded) {
-            fn_801ee2f0(a->power, self);
+            PowerState_record_hit(a->power, self);
             ShowHit(self, a);
             fn_8015a234(a, self);
         }
@@ -159,7 +159,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     EndActivity(self);
                     fn_800210a4(&self->activity, a, 4, 0x32);
                     fn_8020100c(D_803d6c24, self, a);
-                    fn_801edaac(self->power, 100);
+                    PowerState_spend_rage(self->power, 100);
                     return;
                 }
             } else {
@@ -171,7 +171,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     EndActivity(self);
                     fn_800210a4(&self->activity, a, 4, 0);
                     Character_SpawnBlockSparks(self, a);
-                    fn_801edaac(self->power, 100);
+                    PowerState_spend_rage(self->power, 100);
                     return;
                 }
                 if (!air && FB(self->flags5d0)->b40 && front) {
@@ -202,7 +202,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     EndActivity(self);
                     fn_800210a4(&self->activity, a, 4, 0);
                     Character_SpawnBlockSparks(self, a);
-                    fn_801edaac(self->power, 100);
+                    PowerState_spend_rage(self->power, 100);
                     return;
                 }
                 imp = 3;

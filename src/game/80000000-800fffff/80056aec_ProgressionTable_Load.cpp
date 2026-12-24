@@ -92,7 +92,7 @@ extern "C" int stricmp(const char *, const char *);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
-extern "C" void fn_80007fb4(T *, int);
+extern "C" void WString_dtor(T *, int);
 extern "C" C *Sections_GetCurrent(char *);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 static inline void scpy(char *d, const char *s) {
@@ -121,7 +121,7 @@ extern "C" void ProgressionTable_Load(O *o) {
     PackedFile f;
     fn_80007d68(&tmp, path);
     f.Open(fn_80008ab0(&tmp));
-    fn_80007fb4(&tmp, -1);
+    WString_dtor(&tmp, -1);
     while (f.next != f.eof) {
         char line[128] = "";
         char *p = line;

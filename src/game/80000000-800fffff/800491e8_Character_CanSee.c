@@ -12,10 +12,10 @@ typedef struct { char p[0x13908]; int v; } GG;
 extern M44 D_8034fec0;
 extern GG D_8038f4f4;
 extern void *sda_m7538;
-extern u8 fn_80060904(void *, V4 *, V4 *, float, int *);
+extern u8 Grid_RayBlockedBothSides(void *, V4 *, V4 *, float, int *);
 extern u8 Grid_RayBlocked(void *, V4 *, V4 *, int, float, int *);
-extern u8 fn_800863cc(void *, V4 *, V4 *, float);
-extern u8 fn_80085a68(void *, V4 *, V4 *, int, float);
+extern u8 HullSet_SweepTestExtra(void *, V4 *, V4 *, float);
+extern u8 HullSet_SweepTest(void *, V4 *, V4 *, int, float);
 static inline M44 *getm(const Q *q) {
     u8 idx;
     if (q->skeleton == 0) return &D_8034fec0;
@@ -38,11 +38,11 @@ int Character_CanSee(const Q *o, const Q *t, u8 flag) {
     set4(&d, m2->m[0][3] - a.x, m2->m[1][3] - a.y, m2->m[2][3] - a.z, w2);
     n = 1;
     if (d.x * d.x + d.y * d.y + d.z * d.z > 1.0f) {
-        if (flag) r = fn_80060904(sda_m7538, &a, &d, 0.1f, &n);
+        if (flag) r = Grid_RayBlockedBothSides(sda_m7538, &a, &d, 0.1f, &n);
         else r = Grid_RayBlocked(sda_m7538, &a, &d, 2, 0.1f, &n);
     } else {
-        if (flag) r = fn_800863cc(o->cell, &a, &d, 0.1f);
-        else r = fn_80085a68(o->cell, &a, &d, 2, 0.1f);
+        if (flag) r = HullSet_SweepTestExtra(o->cell, &a, &d, 0.1f);
+        else r = HullSet_SweepTest(o->cell, &a, &d, 2, 0.1f);
     }
     D_8038f4f4.v += n;
     return r == 0;

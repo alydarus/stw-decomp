@@ -4,7 +4,7 @@ typedef struct { float x, y, z, w; } V4;
 typedef struct { V4 v0; V4 v10; char p20[4]; void *x24; void *x28; void *x2c; float f30; int x34; int x38; int x3c; } O;
 extern void *sda_m6a54;
 
-extern void *fn_80197dfc(void *, O *, int, V4 *);
+extern void *SpriteEffectsManager_StartSparks(void *, O *, int, V4 *);
 void fn_8021d580(O *o, const V4 *a, int b, int c, int d, const V4 *e) {
     o->v10.x = e->x;
     o->v10.y = e->y;
@@ -18,9 +18,9 @@ void fn_8021d580(O *o, const V4 *a, int b, int c, int d, const V4 *e) {
     o->f30 = (0.0f);
     o->x38 = d;
     o->x3c = b;
-    o->x24 = fn_80197dfc(sda_m6a54, o, b, &o->v10);
+    o->x24 = SpriteEffectsManager_StartSparks(sda_m6a54, o, b, &o->v10);
     if (b == 0xc || b == 0x14) {
-        o->x28 = fn_80197dfc(sda_m6a54, o, b, &o->v10);
-        o->x2c = fn_80197dfc(sda_m6a54, o, b, &o->v10);
+        o->x28 = SpriteEffectsManager_StartSparks(sda_m6a54, o, b, &o->v10);
+        o->x2c = SpriteEffectsManager_StartSparks(sda_m6a54, o, b, &o->v10);
     }
 }

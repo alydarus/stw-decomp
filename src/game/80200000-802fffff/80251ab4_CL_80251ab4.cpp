@@ -15,7 +15,7 @@ extern Zz *g_Z;
 extern float g_f;
 extern "C" void fn_802562fc(S *, int);
 extern "C" u8 PlayerProgress_IsWeaponEnabled(int, int);
-extern "C" u8 fn_801edb18(int);
+extern "C" u8 PowerState_is_rage_full(int);
 int fn_80251ab4(S *s) {
     fn_802562fc(s, g_G.h75e);
     fn_802562fc(s, g_G.h760);
@@ -24,7 +24,7 @@ int fn_80251ab4(S *s) {
     if (!g_G.b4) return 0;
     if (g_G.h740 < 0xf) return 0;
     if (!PlayerProgress_IsWeaponEnabled(g_Z->m_bc, g_Z->m_5f4)) return 0;
-    if (!fn_801edb18(g_Z->m_c0)) { s->m14 = 0; return 0; }
+    if (!PowerState_is_rage_full(g_Z->m_c0)) { s->m14 = 0; return 0; }
     s->m14++;
     if ((float)s->m14 < 60.0f * g_f) return 0;
     return g_G.a2;

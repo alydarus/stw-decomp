@@ -11,7 +11,7 @@ struct Z : ZB { virtual void v0(); virtual void v1(); virtual void v2(); virtual
 struct Y6 { char p[0xc4]; int char_type; };
 struct X6 { char p[0xa8]; Z *kinds[0x55]; };
 extern "C" void Character_DetachFromKind(Y6 *);
-extern "C" void fn_8008e85c(Z *);
+extern "C" void CharacterKind_SetStone(Z *);
 extern "C" void ActiveCharacters_TurnToStone(X6 *active, Y6 *y) {
     Z *z = active->kinds[y->char_type];
     if (z->flag) {
@@ -19,6 +19,6 @@ extern "C" void ActiveCharacters_TurnToStone(X6 *active, Y6 *y) {
         Character_DetachFromKind(y);
         active->kinds[CT_STONE_CHARACTER]->v18(y);
     } else {
-        fn_8008e85c(z);
+        CharacterKind_SetStone(z);
     }
 }

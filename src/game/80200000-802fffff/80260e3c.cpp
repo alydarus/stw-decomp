@@ -16,7 +16,7 @@ struct VertexBlock {
 };
 /* where free blocks go back to */
 struct BlockPool;
-extern "C" void fn_8019a768(BlockPool *, VertexBlock *);
+extern "C" void PageTable_RemoveUse(BlockPool *, VertexBlock *);
 struct Renderer {
     char p0[0xc];
     char pool[4];
@@ -51,14 +51,14 @@ extern "C" void fn_80260e3c(Display *display) {
     for (int i = 0; i < 4; i++) {
         Sprite &s = display->icon[i];
         if (s.IsOpen()) {
-            fn_8019a768(display->renderer->Pool(), display->icon[i].block);
+            PageTable_RemoveUse(display->renderer->Pool(), display->icon[i].block);
             s.Close();
         }
     }
     for (int i = 0; i < 1; i++) {
         Sprite &s = display->frame[i];
         if (s.IsOpen()) {
-            fn_8019a768(display->renderer->Pool(), display->frame[i].block);
+            PageTable_RemoveUse(display->renderer->Pool(), display->frame[i].block);
             s.Close();
         }
     }

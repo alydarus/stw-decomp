@@ -16,7 +16,7 @@ static inline void loop4(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 4;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct D_803118f4 : Activity { unsigned char x10, x11; D_803118f4(Owner *o, const V4 *p); virtual void d0(); };
 D_803118f4::D_803118f4(Owner *o, const V4 *p) : Activity(o, 6) {

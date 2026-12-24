@@ -3,7 +3,7 @@
    position there. ground_normal / ground_y: 800461a8 stores the normal and height of the ground hit at +0x1c8 / +0x224. */
 #include "match/ctx.h"
 /* Where the line from a unit to the camera eye (+0x1d8) meets the ground plane (normal +0x1c8, through the unit's position): hands the
-   plane, scaled so that its constant is 1, to fn_80065618. *out = the hit is near (below 1500) and bit b1 is clear.
+   plane, scaled so that its constant is 1, to Lighting_GetShadowMatrix. *out = the hit is near (below 1500) and bit b1 is clear.
    The w of the plane is read unset by the original too (stored at 80047bb4 from f31, which nothing in the function loads before). */
 typedef float f32;
 extern double __frsqrte(double);
@@ -79,7 +79,7 @@ typedef struct T
 } T;
 extern char D_8035a138[];
 extern f32 fabsf_ptr(void *);
-extern void fn_80065618(void *, void *, V4 *);
+extern void Lighting_GetShadowMatrix(void *, void *, V4 *);
 
 int Character_GetShadowMatrix(T *t, void *a, u8 *out) {
     f32 ow; /* never set: the original copies an unset f31 into o.w */
@@ -115,7 +115,7 @@ int Character_GetShadowMatrix(T *t, void *a, u8 *out) {
                 { f32 pz = t->ground_normal.z * ik, py = t->ground_normal.y * ik, px = t->ground_normal.x * ik;
                 o.w = ow;
                 o.z = pz; o.x = px; o.y = py; }
-                fn_80065618(D_8035a138, a, &o);
+                Lighting_GetShadowMatrix(D_8035a138, a, &o);
                 if (r < 1500.0f && !t->flags233.b1) {
                     *out = 1;
                     return 1;

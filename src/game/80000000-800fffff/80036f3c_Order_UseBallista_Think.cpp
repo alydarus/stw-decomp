@@ -8,7 +8,7 @@
      0x80316cf0 in every slot it does not override, so the victim is declared as a subclass of Class_v80316cf0.
      The shared entity interface records the slot evidence: each slot is named by its offset and commented
      with the body the DOL installs there and the Xbox argument count (ret N). Only +0x108 is called here. The other direct calls use the exports of their reference objects.
-   - fn_80191a08 is declared u8: its result is tested with clrlwi. at 80037140 (#14 ruling).
+   - Ent_BALLISTA3_IsEmpty is declared u8: its result is tested with clrlwi. at 80037140 (#14 ruling).
    - 80021980 reads the activity owner at +0x80. 80167e50 writes shout+0x20. 8047a740/44 hold 0.15f and 0.25f.
    - 80146d5c and 80037584 keep address names: their catalogue labels (a, f__1AFv) are shared by several functions. */
 /* Field names: progress (character_generated.h); order_default (80044474). */
@@ -80,7 +80,7 @@ void fn_80146d5c(char *fx, Fighter *f, Class_v8032e4c4 *v);
 void fn_80167e4c(Shout *s, int n);
 void Order_UseBallista_UpdatePlayer(GrabState *g);
 void Order_UseBallista_UpdateAI(GrabState *g);
-u8 fn_80191a08(Class_v8032e4c4 *v);
+u8 Ent_BALLISTA3_IsEmpty(Class_v8032e4c4 *v);
 }
 
 static inline int state_of(const React *r) { return r->state; }
@@ -153,7 +153,7 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
                 Order_UseBallista_UpdatePlayer(g);
             else
                 Order_UseBallista_UpdateAI(g);
-            if (fn_80191a08(g->victim) || (g->fighter && !g->victim->vf108(g->fighter))) g->release();
+            if (Ent_BALLISTA3_IsEmpty(g->victim) || (g->fighter && !g->victim->vf108(g->fighter))) g->release();
         } else {
             g->state = 1;
         }

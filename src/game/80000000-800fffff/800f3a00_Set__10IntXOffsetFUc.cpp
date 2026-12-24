@@ -20,7 +20,7 @@ struct Frontend {
 
 extern "C" Frontend *sda13_m74e0;
 extern "C" char D_80365d8c[];
-extern "C" void fn_800ffa40(char *, short, short);
+extern "C" void SetScreenOffset(char *, short, short);
 
 struct IntXOffset : FakeInt {
     virtual void Set(unsigned char v);
@@ -30,6 +30,6 @@ void IntXOffset::Set(unsigned char v) {
     FakeInt::Set(v);
     MenuScreen *screen = sda13_m74e0->screen;
     if (screen) {
-        fn_800ffa40(D_80365d8c + 6, 10 - v, 10 - screen->yOffset.value);
+        SetScreenOffset(D_80365d8c + 6, 10 - v, 10 - screen->yOffset.value);
     }
 }

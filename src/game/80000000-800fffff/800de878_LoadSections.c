@@ -46,18 +46,18 @@ extern Options options_803a7ed0;
 extern char heap_8031cbf0[];
 void Debug_Printf(const char *, ...);
 int fn_80007678(int);
-int fn_80008d10(int);
-int fn_800071d0(void);
-void fn_8018c228(void);
+int WString_TrimHandles(int);
+int WString_CompactHeap(void);
+void LevelPak_Init(void);
 void __ct__1TFi(Parser *, const char *);
 char *fn_800aafe8(Parser *);
-char *fn_800aafec(Parser *);
-char *fn_800aaff4(Parser *);
+char *IniReader_GetKey(Parser *);
+char *IniReader_GetValue(Parser *);
 int strcmp(const char *, const char *);
 char *strcpy(char *, const char *);
 int String_to_int(const char *);
-u8 fn_800aadc8(Parser *);
-u8 fn_800aad0c(Parser *);
+u8 IniReader_NextValue(Parser *);
+u8 IniReader_NextSection(Parser *);
 Level *fn_80268b30(int, char *, const char *, int, int);
 Level *Level_ctor(Level *);
 Level *Frontend_ctor(Level *);
@@ -68,8 +68,8 @@ void fn_800aac44(Parser *);
 void fn_801f6c10(void);
 void fn_801580e0(void);
 float fn_80159650(int);
-void fn_801ad3a8(const char *);
-void fn_801efa70(void);
+void MemoryCard_Init(const char *);
+void AnimStream_init(void);
 void fn_8018c234(void);
 void __dt__10T_800aac94Fv(Parser *, int);
 static inline void CopyName(char *to, u32 size, const char *from) {
@@ -88,7 +88,7 @@ void LoadSections(void) {
     u32 handles;
     Debug_Printf("LEGEND BUILD %d\n", 209);
     packed = fn_80007678(0x4000) != 0;
-    handles = fn_80008d10(1);
+    handles = WString_TrimHandles(1);
     if (!packed) {
         Debug_Printf("Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n");
         for (;;) ;
@@ -97,33 +97,33 @@ void LoadSections(void) {
         Debug_Printf("Couldn't compress UNI_STRING handle table to minimum size of 1 - Gil\n");
         for (;;) ;
     }
-    Debug_Printf("UNI_STRING::gc() returns %d\n", fn_800071d0());
-    fn_8018c228();
+    Debug_Printf("UNI_STRING::gc() returns %d\n", WString_CompactHeap());
+    LevelPak_Init();
     __ct__1TFi(&p, "data\\sections.txt");
     if (p.open) {
-        while (fn_800aad0c(&p)) {
+        while (IniReader_NextSection(&p)) {
             Game *game = &game_803a7b14;
             if (strcmp(fn_800aafe8(&p), "init") == 0) {
-                while (fn_800aadc8(&p)) {
-                    if (strcmp(fn_800aafec(&p), "start_section") == 0) {
-                        strcpy(start, fn_800aaff4(&p));
-                    } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
-                        game->checkpoint = String_to_int(fn_800aaff4(&p));
+                while (IniReader_NextValue(&p)) {
+                    if (strcmp(IniReader_GetKey(&p), "start_section") == 0) {
+                        strcpy(start, IniReader_GetValue(&p));
+                    } else if (strcmp(IniReader_GetKey(&p), "CHECKPOINT") == 0) {
+                        game->checkpoint = String_to_int(IniReader_GetValue(&p));
                     }
                 }
             } else {
                 current = level = 0;
-                while (fn_800aadc8(&p)) {
-                    if (strcmp(fn_800aafec(&p), "TYPE") == 0) {
+                while (IniReader_NextValue(&p)) {
+                    if (strcmp(IniReader_GetKey(&p), "TYPE") == 0) {
                         current = 0;
-                        if (strcmp(fn_800aaff4(&p), "STD_LEVEL") == 0) {
+                        if (strcmp(IniReader_GetValue(&p), "STD_LEVEL") == 0) {
                             level = fn_80268b30(0x244, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (level) level = Level_ctor(level);
                             current = level;
                             SetName(level, fn_800aafe8(&p));
                             Sections_Add(&levels_80361984, level);
                         } else {
-                            const char *type = fn_800aaff4(&p);
+                            const char *type = IniReader_GetValue(&p);
                             const char *end = "FNT_END";
                             if (strcmp(type, end) == 0) {
                                 level = fn_80268b30(0xd8, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
@@ -132,13 +132,13 @@ void LoadSections(void) {
                                 Sections_Add(&levels_80361984, level);
                             }
                         }
-                    } else if (strcmp(fn_800aafec(&p), "PATH") == 0) {
-                        if (level) SetPath(level, fn_800aaff4(&p));
-                    } else if (strcmp(fn_800aafec(&p), "SPARTAN") == 0) {
-                        char *value = fn_800aaff4(&p);
+                    } else if (strcmp(IniReader_GetKey(&p), "PATH") == 0) {
+                        if (level) SetPath(level, IniReader_GetValue(&p));
+                    } else if (strcmp(IniReader_GetKey(&p), "SPARTAN") == 0) {
+                        char *value = IniReader_GetValue(&p);
                         if (current) current->spartan = String_to_int(value);
-                    } else if (strcmp(fn_800aafec(&p), "CHECKPOINT") == 0) {
-                        int value = String_to_int(fn_800aaff4(&p));
+                    } else if (strcmp(IniReader_GetKey(&p), "CHECKPOINT") == 0) {
+                        int value = String_to_int(IniReader_GetValue(&p));
                         if (current) game_803a7b14.checkpoint = value;
                     }
                 }
@@ -156,8 +156,8 @@ void LoadSections(void) {
     options_803a7ed0.g = (u8)Round(15.0f * fn_80159650(1)) * 0x11;
     options_803a7ed0.b = (u8)Round(15.0f * fn_80159650(2)) * 0x11;
     options_803a7ed0.a = (u8)Round(15.0f * fn_80159650(4)) * 0x11;
-    fn_801ad3a8("DATA\\GENERIC_GRAPHICS\\MemCard\\");
-    fn_801efa70();
+    MemoryCard_Init("DATA\\GENERIC_GRAPHICS\\MemCard\\");
+    AnimStream_init();
     fn_8018c234();
     __dt__10T_800aac94Fv(&p, -1);
 }

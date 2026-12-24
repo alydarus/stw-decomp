@@ -26,7 +26,7 @@ extern "C" Entity *EntityManager_get_entity_mapped(void *manager, int id);    /*
 extern "C" u8 fn_80066434(AnimSoundEntity *);      /* is the entity switched on */
 extern "C" void fn_80066840(AnimSoundEntity *);    /* puts the entity into the list of active ones */
 extern "C" void Entity_remove_from_update_list(AnimSoundEntity *);    /* takes it out of the list */
-extern "C" void fn_801cedc0(void);
+extern "C" void Announcer_disable(void);
 inline void AnimSoundEntity::FindActor() {
     if (!flags.b5) actor = EntityManager_get_entity_mapped(D_8035b330, actorId)->GetActor();
 }
@@ -34,7 +34,7 @@ void AnimSoundEntity::EnabledChanged() {
     if (fn_80066434(this)) {
         FindActor();
         fn_80066840(this);
-        if (flags.b4) fn_801cedc0();
+        if (flags.b4) Announcer_disable();
     } else {
         actor = 0;
         Entity_remove_from_update_list(this);

@@ -31,11 +31,11 @@ typedef struct O {
 } O;
 extern int D_8033f70c[];
 extern u8 fn_802779c0(E *, void *, void *, int, void *, float);
-extern void fn_8019a768(void *, H *);
+extern void PageTable_RemoveUse(void *, H *);
 typedef struct { char p0[0x30]; H *x30; char p34[6]; u8 x3a; } S2;
 static inline void rel(O *o, S2 *s, int z, int m) {
     if (s->x3a) {
-        fn_8019a768(o->x20, s->x30);
+        PageTable_RemoveUse(o->x20, s->x30);
         s->x3a = z;
         *(int *)(s->x30->x0 + s->x30->x6 * 16 + 0xc) = m;
     }

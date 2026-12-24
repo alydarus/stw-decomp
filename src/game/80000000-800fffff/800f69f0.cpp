@@ -7,7 +7,7 @@
 
 
 
-extern "C" void fn_800f6a30(void *, const int *);
+extern "C" void StringList_copy_ctor(void *, const int *);
 
 struct O { int x0; char x4[4]; };
 
@@ -15,7 +15,7 @@ extern "C" O *__ct__13Elem_800f69f0Fi(O *o, const int *p) {
 
     o->x0 = p[0];
 
-    fn_800f6a30(o->x4, p + 1);
+    StringList_copy_ctor(o->x4, p + 1);
 
     return o;
 

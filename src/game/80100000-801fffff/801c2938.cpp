@@ -15,7 +15,7 @@ struct Ret {
     Pool_801c2938 *pool;
 };
 
-extern "C" void fn_801c2b18(Item *, int, void *);
+extern "C" void Flamethrower_start(Item *, int, void *);
 
 struct Pool_801c2938 {
     char pad[4];
@@ -36,7 +36,7 @@ Ret Pool_801c2938::alloc(int arg) {
     result.index = 0;
     result.pool = 0;
     if (count < cap) {
-        fn_801c2b18(items[count], arg, config);
+        Flamethrower_start(items[count], arg, config);
         result.index = items[count]->index;
         result.pool = this;
         result.type = 0x13;

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/ai_character.h"
 void ActorAnimView_CaptureBlendPose(u8 *);
-void FUN_800abb38(u8 *, u8 *);
+void MatrixBlock_StartClip(u8 *, u8 *);
 void fn_80154504(AIActivity *p) {
     AIChar *q = p->owner;
     s32 base;
@@ -16,7 +16,7 @@ void fn_80154504(AIActivity *p) {
     base = q->anim_frame;
     q->anim_frame_end = base + 2;
     q->anim_frame_err = (f32)(0.05f * (f32)q->anim_frame_end) - q->anim_time_prev;
-    FUN_800abb38(q->anim, q->anim);
+    MatrixBlock_StartClip(q->anim, q->anim);
     p->flags.b2 = 1;
     p->flags.b1 = 1;
 }

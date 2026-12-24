@@ -99,9 +99,9 @@ extern "C" void CountX34__7TacticsFP9Character(HitState *, Fighter *);
 extern "C" void Character_RumbleLong(Fighter *);
 extern "C" int Character_ApplyDamage(Fighter *, int, Fighter *, int);
 extern "C" void fn_8015e46c(Fighter *, int, int);
-extern "C" void fn_801cee08(Fighter *);
-extern "C" void fn_801cef68(Fighter *);
-extern "C" void fn_801cf01c(Fighter *);
+extern "C" void Speech_react_to_hit(Fighter *);
+extern "C" void Speech_say_line5_if_near(Fighter *);
+extern "C" void Speech_say_line6_if_near(Fighter *);
 extern "C" u16 Impact_ToDeathImpact(u16);
 extern "C" void Score_fatality(void *, int, int);
 extern "C" void fn_800e7404(void *, Fighter *);
@@ -164,14 +164,14 @@ extern "C" void Character_TakeArrowHit(Fighter *a, Fighter *b, const V3 *contact
             fn_8015e46c(a, 0xf, -1);
             if (b) {
                 if (b == sda_m7708)
-                    fn_801cee08(a);
+                    Speech_react_to_hit(a);
                 else
-                    fn_801cef68(b);
+                    Speech_say_line5_if_near(b);
             }
         } else {
             fn_8015e46c(a, 0x2b, -1);
             if (b) {
-                fn_801cf01c(b);
+                Speech_say_line6_if_near(b);
                 if (b->anim_id == 0x66)
                     fn_8015e46c(a, 0x2f, -1);
                 else

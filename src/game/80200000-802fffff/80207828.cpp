@@ -103,7 +103,7 @@ extern char *sda_m69c0;
 extern "C" {
 void Kill__9CharacterFP9Character(Fighter *, Attacker *);
 void fn_80046ad0(Fighter *);
-void fn_800a0f10(char *);
+void Tactics_PostNote800000(char *);
 void PathSlots_Release(char *, Combo *);
 void SetActive__4PathFb(Combo *, int);
 void CombatManager_StopModules(void *);
@@ -162,7 +162,7 @@ void fn_80207828(Knockdown *k) {
             k->fighter->flags23a.b0 = 0;
             Kill__9CharacterFP9Character(k->fighter, k->fighter->LastAttacker());
             if (k->x54.b5) fn_80046ad0(k->fighter);
-            fn_800a0f10(k->fighter->target);
+            Tactics_PostNote800000(k->fighter->target);
             StopCombo(k->fighter);
             if (k->fighter->brain) CombatManager_StopModules(k->fighter->brain);
             LeaveSquad(k->fighter);

@@ -60,7 +60,7 @@ struct NeedList {
 struct SpriteList { void reserve(int n); void Add(Page_80074914 *s); };
 extern char pictures_8038b774[];
 extern "C" {
-void fn_800a92fc(void *, Page_80074914 *);
+void SpriteManager_NewKeySet(void *, Page_80074914 *);
 void Set__8ItemListFii(void *, u16, u32);
 }
 struct SpriteStore {
@@ -73,7 +73,7 @@ struct SpriteStore {
 };
 inline void SpriteStore::LoadPage(int i, int j, u32 key, int &n, const NeedList &list) {
     Page_80074914 *s = &group.item[i].sprite.item[j * 16];
-    fn_800a92fc(pictures_8038b774, s);
+    SpriteManager_NewKeySet(pictures_8038b774, s);
     all.Add(s);
     group.item[i].pageNumber.item[j] = s->page;
     Set__8ItemListFii(pictures_8038b774, s->page, key);

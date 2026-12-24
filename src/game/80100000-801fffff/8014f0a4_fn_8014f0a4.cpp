@@ -40,7 +40,7 @@ extern Rng sda_m6630;
 extern "C" {
 f32 Rng_float(Rng *r);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
-void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
+void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 int fn_8014f0a4(Act *a, int unused);
 }
 
@@ -58,7 +58,7 @@ static inline void loop_clip(Character *c, AnimId id, int hold)
     c->anim.loop_start = c->anim.time;
     c->anim.loop_end_frame = c->anim.frame + hold;
     c->anim.loop_duration = frames_to_time(c->anim.loop_end_frame) - c->anim.loop_start;
-    FUN_800abb38(&c->anim, &c->anim);
+    MatrixBlock_StartClip(&c->anim, &c->anim);
 }
 
 int fn_8014f0a4(Act *a, int unused)

@@ -1,7 +1,7 @@
 /* PlayerInput_SwitchWeapon @ 8002b7f4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, GPT-6.2 Astra; from the DOL and the Xbox build)
    Rewrite of a machine-tuned match. Weapon switch of the player: when the activity at +0x24c has flag 0x40, its kind
    (+0x8) is 10, 0, 0x1b or 3 and the byte +0x1c of the object at +0xc0 is clear, each of two newly pressed buttons
-   restarts the stand-hold activity (and fn_8001ee28 when the kind is then 0x1b) and calls Character_NextWeapon or Character_PrevWeapon;
+   restarts the stand-hold activity (and Activities_StartDefenceReady when the kind is then 0x1b) and calls Character_NextWeapon or Character_PrevWeapon;
    if the weapon kind at +0x5f4 changed, fn_80204340 is called on D_803af484 with 0x41..0x44 by kind.
    Xbox partner 0x98cc0 has the same blocks, with the two button tests in line as bit tests of the input object.
    Button tests: pad tables D_80385970 (current) and D_80385940 (previous) as in the published 8016a910, pressed =
@@ -44,7 +44,7 @@ typedef struct Flags_8002b7f4 {
 
 typedef struct Ch_8002b7f4 Ch_8002b7f4;
 
-/* the 0x84-byte activity slot at Character+0x24c: fn_8001ee28 reads its vtable pointer at +0xc (8001ee40) and the
+/* the 0x84-byte activity slot at Character+0x24c: Activities_StartDefenceReady reads its vtable pointer at +0xc (8001ee40) and the
    owner at +0x80 (8001ee5c); the owner is Character+0x2cc, the next Character field is at +0x2d0 */
 typedef struct Act_8002b7f4 {
     Flags_8002b7f4 x0;
@@ -83,7 +83,7 @@ typedef struct O_8002b7f4 {
 
 extern "C" {
 void fn_80022afc(Act_8002b7f4 *a);
-void fn_8001ee28(Act_8002b7f4 *a);
+void Activities_StartDefenceReady(Act_8002b7f4 *a);
 void Character_NextWeapon(Ch_8002b7f4 *c);
 void Character_PrevWeapon(Ch_8002b7f4 *c);
 void fn_80204340(Tab *t, int id, Ch_8002b7f4 *c);
@@ -128,7 +128,7 @@ extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
             fn_80022afc(&o->owner->activity);
             a = &o->owner->activity;
             if (a->x8 == 0x1b) {
-                fn_8001ee28(a);
+                Activities_StartDefenceReady(a);
             }
             Character_NextWeapon(o->owner);
             changed = 1;
@@ -137,7 +137,7 @@ extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
             fn_80022afc(&o->owner->activity);
             a = &o->owner->activity;
             if (a->x8 == 0x1b) {
-                fn_8001ee28(a);
+                Activities_StartDefenceReady(a);
             }
             Character_PrevWeapon(o->owner);
             changed = 1;

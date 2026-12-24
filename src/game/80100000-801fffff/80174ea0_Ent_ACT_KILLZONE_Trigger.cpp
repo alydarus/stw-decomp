@@ -36,13 +36,13 @@ struct Entity_8031B858 : Entity {    /* vtable 0x8031B858; can be switched on an
 };
 extern "C" {
 void Array_Free_skeleton(struct ByteArray *);
-void fn_8006b834(struct IntArray *);
+void IndexArray_Free(struct IntArray *);
 void fn_80177bb8(struct IdArray *);
 }
 /* arrays of this class; each is emptied by a function of its own */
 struct IdArray { int *item; u32 count; ~IdArray() { fn_80177bb8(this); } };
 struct ByteArray { u8 *item; u32 count; ~ByteArray() { Array_Free_skeleton(this); } };
-struct IntArray { int *item; u32 count; ~IntArray() { fn_8006b834(this); } };
+struct IntArray { int *item; u32 count; ~IntArray() { IndexArray_Free(this); } };
 struct Entity_8032D3A8 : Entity_8031B858 {    /* vtable 0x8032D3A8 */
     IdArray target;
     ByteArray x28;
@@ -56,12 +56,12 @@ struct Entity_8032D3A8 : Entity_8031B858 {    /* vtable 0x8032D3A8 */
 extern "C" {
 void fn_80066840(Entity *);    /* switches an entity on */
 void Entity_remove_from_update_list(Entity *);    /* switches it off */
-u8 FUN_800669d8(Entity *);      /* enabled, with its parents */
+u8 Entity_is_enabled(Entity *);      /* enabled, with its parents */
 void fn_80175be4(Entity_8032D3A8 *);
 void fn_80175c84(Entity_8032D3A8 *);
 }
 void Entity_8032D3A8::Trigger(Entity *by) {
-    if (FUN_800669d8(this)) {
+    if (Entity_is_enabled(this)) {
         if (active) fn_80175c84(this);
         Entity_remove_from_update_list(this);
         fn_80175be4(this);

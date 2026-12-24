@@ -24,7 +24,7 @@ typedef struct O {
 } O;
 extern char D_803d5988[];
 extern char sda_m6630;
-extern u8 fn_801f7044(void *);
+extern u8 EffectSet_is_first_free(void *);
 extern void fn_801f7188(void *, int);
 extern void Activities_StartBombOrRapidFire(void *, A *, int);
 extern float Rng_float(void *);
@@ -38,7 +38,7 @@ void fn_8024b1b0(O *o) {
     o->choice = 0;
     d2 = dx * dx + dz * dz;
     if (o->manager->battle_mode_a == 3) {
-        if (d2 > 225.0f && fn_801f7044(D_803d5988)) o->choice = 1;
+        if (d2 > 225.0f && EffectSet_is_first_free(D_803d5988)) o->choice = 1;
     } else if (o->manager->battle_mode_a == 4 || o->manager->battle_mode_a == 8) {
         o->choice = 2;
     } else {
@@ -46,7 +46,7 @@ void fn_8024b1b0(O *o) {
         else if (d2 > 1600.0f) o->choice = 1;
         else if (Rng_float(&sda_m6630) < 0.5f) o->choice = 1;
         else o->choice = 2;
-        if (o->choice == 1 && !fn_801f7044(D_803d5988)) o->choice = 2;
+        if (o->choice == 1 && !EffectSet_is_first_free(D_803d5988)) o->choice = 2;
     }
     if (o->choice) {
         fn_801f7188(D_803d5988, o->manager->battle_mode_a == 8);

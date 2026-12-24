@@ -10,7 +10,7 @@ typedef struct Owner {
 } Owner;
 typedef struct A { unsigned short a : 6, f : 4, r : 6; Owner *owner; int id; void *vt; u8 x10, x11; char p12[2]; Owner *x14; } A;
 extern void ActorAnimView_CaptureBlendPose(Tm *);
-extern void FUN_800abb38(Tm *, Tm *);
+extern void MatrixBlock_StartClip(Tm *, Tm *);
 extern float D_80360434[];
 
 static inline void loop(Owner *o, int st) {
@@ -23,7 +23,7 @@ static inline void loop(Owner *o, int st) {
     o->anim_loop_start = o->anim_time;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->anim_loop_duration = e - o->anim_loop_start; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void play3(Owner *o, int st, float time, float speed) {
     if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->tm);
@@ -32,12 +32,12 @@ static inline void play3(Owner *o, int st, float time, float speed) {
     o->anim_rate = speed;
     o->n = (int)(o->anim_time / 0.05f);
     o->anim_flags.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void rewind(Owner *o) {
     o->anim_time = 0.0f;
     o->n = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 
 void Activity_SSCenteredVictim_AnimEnded(A *s) {

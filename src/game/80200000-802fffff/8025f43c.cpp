@@ -37,10 +37,10 @@ extern char D_8035b330[];
 extern World D_803cc540;
 int Debug_Printf(const char *, ...);
 void fn_8007bb7c(void);
-void fn_8006ae48(void *, Unit *, char *, int, int, f32);
+void EntityManager_give_pickups_near(void *, Unit *, char *, int, int, f32);
 void fn_8025fd10(Boss *);
-void fn_801eda98(Anim *, int);
-void fn_800a0798(void *, int, int);
+void PowerState_set_rage(Anim *, int);
+void Tactics_PostNote40000(void *, int, int);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030cb48 */
 static const char *pixelFormatName[18] = {
@@ -58,7 +58,7 @@ static inline void goState(Boss *s, int n) {
 }
 static inline void setState(Boss *s, int n) {
     s->x60 = lastState(s);
-    fn_800a0798(&s->x3c->health, 0, 1);
+    Tactics_PostNote40000(&s->x3c->health, 0, 1);
     s->x58 = n;
 }
 static inline s8 poll(MsgQueue *q, u32 types) {
@@ -145,10 +145,10 @@ static inline void release(Boss *s) {
 }
 
 extern "C" int fn_8025f43c(Boss *s) {
-    fn_8006ae48(D_8035b330, s->x2c, s->x30 + 0x54, 0x22, 0x22, 10.0f);
+    EntityManager_give_pickups_near(D_8035b330, s->x2c, s->x30 + 0x54, 0x22, 0x22, 10.0f);
     if (poll(&s->x28->q, 0x10000e)) fn_8025fd10(s);
     Anim *a = s->x2c->xc0;
-    if (a && a->x1a < a->x18) fn_801eda98(a, a->x18);
+    if (a && a->x1a < a->x18) PowerState_set_rage(a, a->x18);
     if (s->x3c == 0) {
         s->x38 = 0;
         return 1;

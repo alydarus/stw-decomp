@@ -15,7 +15,7 @@ struct Vec4 { float x, y, z, w; };
 struct Blender { char p0[16]; };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Blender *);
-void FUN_800abb38(Blender *, Blender *);
+void MatrixBlock_StartClip(Blender *, Blender *);
 }
 struct Animation {
     Blender blender;
@@ -36,7 +36,7 @@ struct Animation {
         loopFrame = frame + 2;
         float end = 0.05f * (float)loopFrame;
         loopLength = end - loopStart;
-        FUN_800abb38(&blender, &blender);
+        MatrixBlock_StartClip(&blender, &blender);
     }
 };
 struct Character {
@@ -103,7 +103,7 @@ struct Thrown : Moving {
     Thrown(Character *a, Character *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSpeed);
     virtual ~Thrown();
 };
-extern "C" void fn_801c61b4(Thrown *);
+extern "C" void Activity_8032FF3C_try_idle_variant(Thrown *);
 extern "C" u8 fn_801c6190(Thrown *, int animation);
 Thrown::Thrown(Character *a, Character *by, Vec3 *v, const Vec4 *from, u8 hit, u8 keepSpeed) : Moving(a, 0x64) {
     int animation;
@@ -148,7 +148,7 @@ Thrown::Thrown(Character *a, Character *by, Vec3 *v, const Vec4 *from, u8 hit, u
         }
     }
     if (restart) a->animation.Loop(animation, 1.0f);
-    else if (!hit) fn_801c61b4(this);
+    else if (!hit) Activity_8032FF3C_try_idle_variant(this);
     angle = 0.0f;
     turn = 0.0f;
     x50 = 0.0f;

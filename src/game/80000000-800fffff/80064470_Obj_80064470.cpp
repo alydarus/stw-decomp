@@ -8,7 +8,7 @@ inline void operator delete(void *p) { fn_80268d78(p); }
 
 /* Destructor of the model database at 80359ce0 (registered by the static initialiser 8006422c, whose classes these
    are): 800632a0 releases the models, then the members are destroyed. */
-extern "C" void fn_800632a0(void *models);
+extern "C" void ModelDatabase_Free(void *models);
 
 /* owned array: pointer and element count */
 template <class T> struct Array {
@@ -93,4 +93,4 @@ struct Obj_80064470 {
     Group x198;
     ~Obj_80064470();
 };
-Obj_80064470::~Obj_80064470() { fn_800632a0(this); }
+Obj_80064470::~Obj_80064470() { ModelDatabase_Free(this); }

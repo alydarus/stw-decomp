@@ -1,5 +1,5 @@
 /* StaticGeometryNode_Relocate @ 80063398  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Name: called by fn_80062b00 (80062b00) on the root of MODELS.AAB with the address of the loaded file: turns offsets into pointers and indices into pointers to static models (12 bytes, +0x18) and flipbooks (0x68 bytes, +0x170). */
+ * Name: called by ModelDatabase_Load (80062b00) on the root of MODELS.AAB with the address of the loaded file: turns offsets into pointers and indices into pointers to static models (12 bytes, +0x18) and flipbooks (0x68 bytes, +0x170). */
 #include "match/ctx.h"
 typedef struct StaticModel { char p0[0xc]; } StaticModel;
 typedef struct Flipbook { char p0[0x68]; } Flipbook;

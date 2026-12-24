@@ -100,8 +100,8 @@ extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void Allocate__12PointerArrayFUii(V *, int, int);
 extern "C" void Allocate__10EntryArrayFUiPCc(E **, u32, const char *);
 extern "C" u8 Parser_ReadTextureInfo(O *, char *, T *);
-extern "C" void fn_8019a9bc(E *, T *);
-extern "C" u16 fn_80063714(void *, u8);
+extern "C" void SpriteSheet_Init(E *, T *);
+extern "C" u16 ModelDatabase_GetSpriteMaterial(void *, u8);
 static inline void rdn(PackedFile *f, char *dst, u32 len) {
     if (f->cur + len >= f->end) {
         u32 rem = f->end - f->cur;
@@ -292,9 +292,9 @@ extern "C" int Parser_LoadTextureList(O *o, char *name) {
         u32 u;
         for (u = 0; u < o->n; u++) {
             Parser_ReadTextureInfo(o, o->v[u].name, &tmp);
-            fn_8019a9bc(&o->v[u], &tmp);
+            SpriteSheet_Init(&o->v[u], &tmp);
             e = &o->v[u];
-            e->x14 = fn_80063714(D_80359ce0, u);
+            e->x14 = ModelDatabase_GetSpriteMaterial(D_80359ce0, u);
             if (o->v[u].x14 < best) {
                 best = o->v[u].x14;
             }

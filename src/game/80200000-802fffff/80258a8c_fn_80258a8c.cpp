@@ -40,7 +40,7 @@ struct Tab_m62a8 {
 extern "C" {
 extern M D_8035b330;
 extern Tab_m62a8 *sda_m62a8;
-int fn_8006a8f0(M *, O *, const V4 *, int, int, O *, u8, int, const V4 *);
+int EntityManager_spawn_pickup(M *, O *, const V4 *, int, int, O *, u8, int, const V4 *);
 void fn_80258be8(Activity *, int);
 void fn_80258a8c(O *o) {
     if (o->xc4 == 52) return;
@@ -51,7 +51,7 @@ void fn_80258a8c(O *o) {
         sda_m62a8->add(o);
     } else {
         V4 v(0.0f, 0.5f, 0.0f);
-        fn_8006a8f0(&D_8035b330, o, &o->x14, 34, 10, o, 1, 0, &v);
+        EntityManager_spawn_pickup(&D_8035b330, o, &o->x14, 34, 10, o, 1, 0, &v);
     }
 }
 }

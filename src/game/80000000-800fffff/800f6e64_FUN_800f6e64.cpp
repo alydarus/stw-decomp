@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 struct V { void *data; struct V *p; };
 extern "C" void clear__10StringListFv(V *);
-extern "C" void fn_800f6ecc(V *, void *);
+extern "C" void StringList_FreeData(V *, void *);
 extern "C" void fn_800f43c4(V *);
 extern "C" V *__dt__10StringListFv(V *t, short f);
 extern "C" V *__dt__10StringListFv(V *t, short f) {
     if (t) {
         clear__10StringListFv(t);
         if (t->p) __dt__10StringListFv(t->p, 1);
-        fn_800f6ecc(t, t->data);
+        StringList_FreeData(t, t->data);
         if (f > 0) fn_800f43c4(t);
     }
     return t;

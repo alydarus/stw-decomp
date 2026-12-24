@@ -11,10 +11,10 @@ typedef struct E { char p[0xc4]; int char_type; char pc8[0xe0 - 0xc8];
 typedef struct S { u16 h0 : 6, h6 : 4, h10 : 6; char p2[2]; E *x4; char p8[0x3a - 8]; F8 f3a; } S;
 extern char D_803c6124[];
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
-extern void fn_800a03f4(void *);
-extern void fn_8018a870(char *, E *);
-extern void fn_8018a99c(char *, E *);
+extern void MatrixBlock_StartClip(void *, void *);
+extern void Tactics_ClearMullerCounts(void *);
+extern void WeaponTrails_Stop(char *, E *);
+extern void WeaponTrails_StopTemporary(char *, E *);
 extern void Character_RumbleShort(E *);
 static inline float f2t(int n) { return 0.05f * (float)n; }
 static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
@@ -29,7 +29,7 @@ static inline void setanim(E *e, int id, float start, float spd, u8 loop) {
         e->anim_frame_end = e->anim_frame + 2;
         e->anim_frame_err = f2t(e->anim_frame_end) - e->anim_time_prev;
     }
-    FUN_800abb38(e->anim, e->anim);
+    MatrixBlock_StartClip(e->anim, e->anim);
 }
 /* the original reads byte 0x239 again for the clear (second lbz at 0x80025fb0), as 800ae048 does with 0x234:
    accessor with a const pointer */
@@ -58,14 +58,14 @@ int CombatActivity_CheckBlocked(S *s) {
         }
         s->h6 = 5;
         s->x4->f235.a4 = 0;
-        fn_800a03f4(s->x4->health);
+        Tactics_ClearMullerCounts(s->x4->health);
         s->x4->attack_state = 0;
         s->f3a.a0 = 0;
         e = s->x4;
         e->f5d1.a1 = 0;
         if (e->f5d1.a0) {
-            if (e->char_type) fn_8018a99c(D_803c6124, e);
-            else fn_8018a870(D_803c6124, e);
+            if (e->char_type) WeaponTrails_StopTemporary(D_803c6124, e);
+            else WeaponTrails_Stop(D_803c6124, e);
         }
         e = s->x4;
         if (e->char_type == 0) {

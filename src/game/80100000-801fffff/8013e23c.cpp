@@ -43,7 +43,7 @@ struct Attack {
     char p30[0x94 - 0x30];
     u8 b80 : 1, b40 : 1, b20 : 1, second : 1, first : 1;
 };
-extern "C" u8 fn_8008a36c(void *navigator, int from, const V4 *to, int region, int d, f32 radius);
+extern "C" u8 Path_IsWalkBlocked(void *navigator, int from, const V4 *to, int region, int d, f32 radius);
 extern "C" void fn_8001f080(void *player, u8 kind, int b, int c, int d, f32 angle);
 
 extern "C" u8 fn_8013e23c(Attack *o, f32 angle)
@@ -62,7 +62,7 @@ extern "C" u8 fn_8013e23c(Attack *o, f32 angle)
     move.y = 0.0f;
     move.rotY(angle);
     V4 place = o->owner->pos + move;
-    if (fn_8008a36c(o->owner->navigator, 0, &place, -2, 1, o->owner->Radius())) return 0;
+    if (Path_IsWalkBlocked(o->owner->navigator, 0, &place, -2, 1, o->owner->Radius())) return 0;
     fn_8001f080(o->owner->player, kind, 0, 1, 1, angle);
     return 1;
 }

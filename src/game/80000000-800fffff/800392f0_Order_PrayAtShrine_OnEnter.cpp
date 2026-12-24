@@ -30,7 +30,7 @@ extern char D_803af484[];       /* the sounds of the characters */
 void fn_80021a80(ActivitySlot *, Target *);
 void *fn_802049ac(void *, int);
 void fn_801806ac(FxHandle *, void *);
-void fn_80180b20(FxHandle *, const Vec4 *);
+void FxHandle_play(FxHandle *, const Vec4 *);
 }
 extern "C" void Order_PrayAtShrine_OnEnter(Order_803123c4 *o) {
     fn_80021a80(&o->owner->activity, o->target);
@@ -39,6 +39,6 @@ extern "C" void Order_PrayAtShrine_OnEnter(Order_803123c4 *o) {
     void *effect = fn_802049ac(D_803af484, 95);
     if (effect) {
         fn_801806ac(&o->fx, effect);
-        fn_80180b20(&o->fx, &o->owner->pos);
+        FxHandle_play(&o->fx, &o->owner->pos);
     }
 }

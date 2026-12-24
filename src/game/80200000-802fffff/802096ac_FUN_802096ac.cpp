@@ -27,7 +27,7 @@ struct M {
 };
 struct Q { f32 x0, x4, x8, xc, x10, x14; GXColor x18; u8 x1c; char p1d[3]; };
 extern "C" int fn_80209f3c(Q *p);
-extern "C" void fn_8019a768(char *p, M *m);
+extern "C" void PageTable_RemoveUse(char *p, M *m);
 
 
 struct T {
@@ -74,7 +74,7 @@ extern "C" void FUN_802096ac(T *t, unsigned int i, f32 dt)
             Vtx *e = &m->x0->v[m->x6];
             if (e->w.i != 0xffffffff) {
                 e->w.i = -1;
-                fn_8019a768(t->x20 + 0xc, m);
+                PageTable_RemoveUse(t->x20 + 0xc, m);
             }
         } else {
             n |= (n >> 2) << 16;

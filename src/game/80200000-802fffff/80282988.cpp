@@ -8,7 +8,7 @@ typedef unsigned int u32;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 struct Vec4 {
     float x, y, z, w;
@@ -48,7 +48,7 @@ struct Fighter {
         rate = r;
         frame = (int)(time / 0.05f);
         x1b0.b0 = loop;
-        FUN_800abb38(timer, timer);
+        MatrixBlock_StartClip(timer, timer);
     }
     Motion *Current() {
         Motion *m = motions->motion[motion];
@@ -146,13 +146,13 @@ void CombatActivity_FollowTarget(Strike *);
 void CombatActivity_SetState3(Strike *);
 void CombatActivity_SetState4(Strike *);
 u8 fn_80282f1c(Strike *);
-u8 fn_801edb18(Power *);
+u8 PowerState_is_rage_full(Power *);
 u8 PlayerProgress_IsWeaponEnabled(void *, int);
 u8 fn_80282320(Strike *, float *, u8 *);
 void Activities_StartFrazzedByPower(Bits *, Fighter *, float);
 void fn_8001f654(Bits *, Fighter *, float);
 void fn_802830ec(Strike *);
-void fn_801edaac(Power *, int);
+void PowerState_spend_rage(Power *, int);
 void Character_TakePowerAttackHit(Victim *, Fighter *);
 void fn_8028396c(Strike *);
 void fn_80283760(Strike *);
@@ -181,7 +181,7 @@ struct HitTest {
         v = s->victim;
         guards = hits;
         if (v->x5d0.b1 && v->power) guards = 1;
-        if (guards && fn_801edb18(v->power)) open = 1;
+        if (guards && PowerState_is_rage_full(v->power)) open = 1;
         if (open && PlayerProgress_IsWeaponEnabled(s->victim->brain, s->victim->x5f4)) hits = 1;
     }
     void Plain(Strike *s) {
@@ -260,7 +260,7 @@ void fn_80282988(Strike *s) {
                         }
                         s->holding = 1;
                         fn_802830ec(s);
-                        fn_801edaac(s->owner->power, 100);
+                        PowerState_spend_rage(s->owner->power, 100);
                     }
                 }
             } else {

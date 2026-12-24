@@ -77,12 +77,12 @@ extern "C" double cos(double);
 static inline float fsw(float a) { return cos(a); }
 extern "C" double sin(double);
 extern "C" double atan2(double, double);
-extern "C" void fn_8000f84c(void *, E *, V4 *);
-extern "C" void fn_801b8a50(void *, V4 *, E *, V3 *, u8, void *);
-extern "C" void fn_801b86f8(void *, V4 *, E *, void *, u32, u8, void *, float);
-extern "C" void fn_801b87d4(void *, V4 *, E *, void *, u8, void *, float);
+extern "C" void Character_SetBowPitch(void *, E *, V4 *);
+extern "C" void Arrows_LaunchWithVelocity(void *, V4 *, E *, V3 *, u8, void *);
+extern "C" void Arrows_LaunchAtBone(void *, V4 *, E *, void *, u32, u8, void *, float);
+extern "C" void Arrows_LaunchAtEntity(void *, V4 *, E *, void *, u8, void *, float);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void Character_SetHeldMissile(E *, int);
 extern "C" u8 PlayerProgress_HasArrowEffect(B *);
 extern "C" void PlayerProgress_StartArrowEffect(B *, E *);
@@ -179,10 +179,10 @@ static inline void say(O *o, u32 i) {
     }
     if (r) {
         float k = sda2_m6b80;
-        fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtBone(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
     } else {
         float k = sda2_m6b80;
-        fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtEntity(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
     }
     o->shots_done++;
 }
@@ -197,10 +197,10 @@ static inline void say_w(O *o, u32 i, float w) {
     }
     if (r) {
         float k = sda2_m6b80;
-        fn_801b86f8(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtBone(D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], moving2(o->owner, k), &o->f2d, k);
     } else {
         float k = sda2_m6b80;
-        fn_801b87d4(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
+        Arrows_LaunchAtEntity(D_803c76ec, &q, o->owner, o->targets[i], moving2(o->owner, k), &o->f2d, k);
     }
     o->shots_done++;
 }
@@ -227,7 +227,7 @@ static inline void fire(O *o) {
         M *m = getm(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
     o->shots_done++;
 }
 static inline void fire_w(O *o) {
@@ -254,7 +254,7 @@ static inline void fire_w(O *o) {
         M *m = getm(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->owner, &v, moving(o->owner), &o->f2d);
     o->shots_done++;
 }
 
@@ -278,7 +278,7 @@ void fn_800a46e4(O *o)
                 p = it->pos();
                 set4(&d, p[0] - e->pos_x, p[1] - e->pos_y, p[2] - e->pos_z, w);
                 ang = yaw(&d);
-                fn_8000f84c(o->pitch, o->owner, &d);
+                Character_SetBowPitch(o->pitch, o->owner, &d);
             } else {
                 ang = o->shot_yaw;
             }
@@ -308,7 +308,7 @@ void fn_800a46e4(O *o)
             float t = 0.05f * (float)e->anim_loop_end_frame;
             e->anim_loop_duration = t - e->anim_loop_start;
         }
-        FUN_800abb38(e->anim, e->anim);
+        MatrixBlock_StartClip(e->anim, e->anim);
         o->owner->progress->f0.a1 = 0;
         {
             B *b = o->owner->progress;

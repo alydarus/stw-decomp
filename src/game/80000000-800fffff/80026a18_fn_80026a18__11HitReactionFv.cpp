@@ -80,15 +80,15 @@ struct HitReaction {
 
 extern "C" {
 extern char D_803c6124[];
-void fn_8018a99c(void *o, Character *c);
-void fn_8018a870(void *o, Character *c);
-void fn_800a03f4(Health *h);
+void WeaponTrails_StopTemporary(void *o, Character *c);
+void WeaponTrails_Stop(void *o, Character *c);
+void Tactics_ClearMullerCounts(Health *h);
 void Character_RumbleShort(Character *c);
 void CombatActivity_FollowTarget(HitReaction *a);
 void Act21_ShieldBash_SpawnEffect(HitReaction *a);
 void Act21_ShieldBash_HitTargets(HitReaction *a);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
-void FUN_800abb38(AnimPlayer *s, AnimPlayer *a);
+void MatrixBlock_StartClip(AnimPlayer *s, AnimPlayer *a);
 }
 
 inline void AnimPlayer::start(int id, f32 time, f32 rate, int frames)
@@ -107,14 +107,14 @@ inline void AnimPlayer::start(int id, f32 time, f32 rate, int frames)
     } else {
         anim_flags.f80 = 0;
     }
-    FUN_800abb38(this, this);
+    MatrixBlock_StartClip(this, this);
 }
 
 inline void HitReaction::set_state_5()
 {
     state = 5;
     owner->flags235.f08 = 0;
-    fn_800a03f4(&owner->health);
+    Tactics_ClearMullerCounts(&owner->health);
     owner->health.attack_state = 0;
 }
 
@@ -154,9 +154,9 @@ void HitReaction::fn_80026a18()
         c->flags5d1.f40 = 0;
         if (c->flags5d1.f80) {
             if (c->char_type != CT_THE_SPARTAN)
-                fn_8018a99c(D_803c6124, c);
+                WeaponTrails_StopTemporary(D_803c6124, c);
             else
-                fn_8018a870(D_803c6124, c);
+                WeaponTrails_Stop(D_803c6124, c);
         }
         Character *q = owner;
         if (q->char_type == CT_THE_SPARTAN) {

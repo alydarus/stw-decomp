@@ -12,7 +12,7 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 struct Player;
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Player *);
-void FUN_800abb38(Player *, Player *);
+void MatrixBlock_StartClip(Player *, Player *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
 struct Player {
@@ -35,7 +35,7 @@ struct Player {
             blendEnd = frames + 2;
             blendLength = FrameTime(blendEnd) - blendStart;
         }
-        FUN_800abb38(this, this);
+        MatrixBlock_StartClip(this, this);
     }
 };
 struct Held { char p0[0x54]; F8 f54; };

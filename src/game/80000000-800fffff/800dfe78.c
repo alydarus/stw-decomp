@@ -36,7 +36,7 @@ struct G_8035a138 {
 
 extern struct G_8035a138 D_8035a138;
 extern void Lights_StartAt(Lights *, void *, C3 *, int, u8, int, float, float, float);
-extern void fn_80065f54(S21 *, void *, V4 *, int, float, float);
+extern void FlashLight_Start(S21 *, void *, V4 *, int, float, float);
 
 void fn_800dfe78(LightList *list, void *p, float t) {
     C3 c = { 0x80, 0x80, 0xff };
@@ -49,5 +49,5 @@ void fn_800dfe78(LightList *list, void *p, float t) {
     v.w = 128.0f;
     s = 30.0f * t;
     if (s > 15.0f) s = 15.0f;
-    fn_80065f54(&D_8035a138.x106c, p, &v, 0x1e, s, 0.05f);
+    FlashLight_Start(&D_8035a138.x106c, p, &v, 0x1e, s, 0.05f);
 }

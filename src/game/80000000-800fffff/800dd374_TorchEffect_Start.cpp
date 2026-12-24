@@ -18,7 +18,7 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 X, f32 Y, f32 Z) { x = X; y = Y; z = 
 struct C4 { u8 r, g, b, a; };
 struct Ang8 { u8 a; };
 struct Slot;
-extern "C" void fn_8019a710(void *, Slot *);
+extern "C" void PageTable_AddUse(void *, Slot *);
 struct Bank { char p0[0xc]; int xc; };
 /* 16 quads */
 struct Block { V4 vertex[16]; u32 uv[16]; C4 colour[16]; u8 angle[16]; };
@@ -40,8 +40,8 @@ struct Pickup {
 extern "C" {
 extern Hit D_803849c8;
 extern int sda_m6630;
-int fn_80199c64(void *, V3 *, void *);
-void fn_8019a710(void *, Slot *);
+int DistanceFade_Update(void *, V3 *, void *);
+void PageTable_AddUse(void *, Slot *);
 int Rng_range(int *, int, int);
 void *TorchEffect_Start(Pickup *o, const V3 *p, f32 scale);
 }
@@ -50,7 +50,7 @@ static inline f32 bits(const u32 &v) { return *(const f32 *)&v; }
 void *TorchEffect_Start(Pickup *o, const V3 *p, f32 scale)
 {
     o->pos = *p;
-    fn_80199c64(&o->x40, &o->pos, &D_803849c8.vol);
+    DistanceFade_Update(&o->x40, &o->pos, &D_803849c8.vol);
     o->lo = V4(o->pos.x - 4.0f, o->pos.y - 4.0f, o->pos.z - 4.0f);
     o->size.x = 8.0f;
     o->size.y = 8.0f;
@@ -60,7 +60,7 @@ void *TorchEffect_Start(Pickup *o, const V3 *p, f32 scale)
     u32 wh = w << 16 | w;
     Slot *s = o->slot;
     for (u32 i = 0; i < 1; i++) {
-        fn_8019a710(&o->bank->xc, s);
+        PageTable_AddUse(&o->bank->xc, s);
         s->setColor(i, col.r, col.g, col.b, col.a);
         s->pos(i).set(o->pos);
         s->pos(i).w = bits(wh);

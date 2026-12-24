@@ -36,7 +36,7 @@ struct D { char p0[0x254]; int x254; };
 struct G { char p0[0xcc]; V4 xcc[15]; V4 x1bc; float x1cc[8]; float x1ec[8]; char p20c[0x2ec - 0x20c]; D *x2ec[8]; C *x30c[8]; };
 struct O { BA b0; char p1[3]; A *x4; char p8[4]; void *xc; char p10[0x20 - 0x10]; X *x20; u32 x24; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; };
 extern "C" G *fn_80155e18(void);
-extern "C" void fn_8018109c(H *);
+extern "C" void FxHandle_stop(H *);
 extern "C" void *ScaleDamageForDifficulty(X *, A *, int);
 extern "C" void Character_ApplyDamage(void *, void *, A *, int);
 extern "C" void fn_80020e54(void *, A *, V3 *, int);
@@ -55,7 +55,7 @@ static inline bool special(A *a) {
 extern "C" O *Act94_Hydra148_dtor(O *o) {
     if (o) {
         o->xc = D_80323a74;
-        if (o->h.valid()) fn_8018109c(&o->h);
+        if (o->h.valid()) FxHandle_stop(&o->h);
         o->x4->b233.b6 = 1;
         o->b0.b2 = 1;
         o->b0.b1 = 1;

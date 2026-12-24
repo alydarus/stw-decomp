@@ -38,7 +38,7 @@ extern R sda_m6630;
 extern double atan2(double, double);
 extern float fabsf_ptr(float *);
 extern float Rng_float(R *);
-extern void fn_8001fdd8(void *, V3 *, int, float);
+extern void Activities_StartSteerBase_v1(void *, V3 *, int, float);
 static inline int rndi(float v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 0.5f); }
 void fn_80135cc4(Steering *o, V3 *p) {
     Character *e = o->owner;
@@ -58,7 +58,7 @@ void fn_80135cc4(Steering *o, V3 *p) {
                 q->activityFlags.a4 = 1;
                 q->activityFlags2.a3 = 1;
             }
-            fn_8001fdd8(&o->owner->activityFlags, p, 0x1a, 0.25f * Rng_float(&sda_m6630));
+            Activities_StartSteerBase_v1(&o->owner->activityFlags, p, 0x1a, 0.25f * Rng_float(&sda_m6630));
         }
     }
 }

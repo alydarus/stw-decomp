@@ -21,7 +21,7 @@ struct Owner {
     union { void *x544, *order_next; }; union { void *x548, *combat_mgr; }; char pad7c[0x5b4 - 0x54c]; union { void *x5b4, *attack_target; }; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 /* As in 801517d8 and 801c5c08, initialisers update the 16-bit flag word.
    Assignments in the derived constructor bodies access individual bytes. */
 struct Activity {
@@ -41,12 +41,12 @@ static inline void play(Owner *o, int st) {
     o->t2 = 1.0f;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void rewind(Owner *o) {
     o->t1 = 0.0f;
     o->n = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void loopS(Owner *o, int st, float sp) {
     if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
@@ -58,7 +58,7 @@ static inline void loopS(Owner *o, int st, float sp) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct Rnd { int a, b; };
 extern Rnd gRnd;
@@ -78,5 +78,5 @@ static inline void loop(Owner *o, int st) {
     o->t3 = o->t1;
     o->n2 = o->n + 2;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }

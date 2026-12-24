@@ -36,7 +36,7 @@ struct Mid_80311bac : Base {
 struct X_80311b5c : Mid_80311bac { X_80311b5c(Owner *o, Owner *h, Tg *t); virtual ~X_80311b5c(); };
 extern "C" double atan2(double, double);
 extern "C" float fabsf_ptr(float *);
-extern "C" void fn_8001fc3c(B8 *, Owner *, int, int);
+extern "C" void Activities_StartThrown(B8 *, Owner *, int, int);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -77,7 +77,7 @@ X_80311b5c::X_80311b5c(Owner *o, Owner *h, Tg *t) : Mid_80311bac(o, h) {
             q->activity_flags.b1 = 1;
             q->activity_flags.b4 = 1;
             q->activity_flags2.b3 = 1;
-            fn_8001fc3c(&x->x18->activity_flags, x->owner, 0, 1);
+            Activities_StartThrown(&x->x18->activity_flags, x->owner, 0, 1);
         }
     }
 }

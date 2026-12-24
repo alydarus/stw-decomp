@@ -7,7 +7,7 @@ typedef struct O { char p[0x3c]; void *x3c; char p40[0x11c - 0x40]; int x11c; ch
 extern char sda_m6630;
 extern int Rng_int(void *, int);
 extern void fn_8023f990(O *);
-extern void fn_8018d94c(O *);
+extern void GrabModule_RunState(O *);
 extern void fn_8023f9cc(O *);
 extern void Wait__5ChaseFv(O *);
 extern void FUN_80240d68(O *);
@@ -22,7 +22,7 @@ void fn_8023f830(O *o) {
         switch (o->x128) {
         case 1:
             fn_8023f990(o);
-            fn_8018d94c(o);
+            GrabModule_RunState(o);
             break;
         case 2:
             fn_8023f9cc(o);
@@ -43,7 +43,7 @@ void fn_8023f830(O *o) {
             break;
         case 6:
             FUN_80240d68(o);
-            if ((int)o->x128 == 6) fn_8018d94c(o);
+            if ((int)o->x128 == 6) GrabModule_RunState(o);
             break;
         case 7:
             fn_80240c34(o);
@@ -56,11 +56,11 @@ void fn_8023f830(O *o) {
             fn_80241658(o);
             break;
         case 10:
-            fn_8018d94c(o);
+            GrabModule_RunState(o);
             break;
         }
     } while (again);
     } else {
-        fn_8018d94c(o);
+        GrabModule_RunState(o);
     }
 }

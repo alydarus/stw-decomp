@@ -73,7 +73,7 @@ struct Brain {
 } // namespace
 
 extern "C" {
-void fn_800a1580(At310 *o, Fighter *f);
+void Tactics_LeaveGroup(At310 *o, Fighter *f);
 void fn_80126404(Brain *o);
 }
 
@@ -91,7 +91,7 @@ void fn_80126404(Brain *o)
         o->f74.b20 = 0;
     }
     if (o->target) {
-        fn_800a1580(&o->target->health, o->owner);
+        Tactics_LeaveGroup(&o->target->health, o->owner);
         o->target->health.lower_attacker_num(o->owner->health.stats->effective_attacker_num);
         o->f74.b02 = 1;
         o->scan_timer = 0.0f;

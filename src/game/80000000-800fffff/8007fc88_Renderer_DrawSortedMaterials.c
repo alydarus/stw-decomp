@@ -47,7 +47,7 @@ extern void GXSetZCompLoc(u8);
 extern void GXSetZMode(u8, int, u8);
 extern void GXSetZScaleOffset(float, float);
 extern void GXLoadTexObj(void *, int);
-extern void fn_800816d8(char *, int);
+extern void Camera_SetFog(char *, int);
 extern int GXGetTexObjFmt(void *);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
@@ -69,7 +69,7 @@ extern int fn_80268954(void);
 extern int fn_80268944(void);
 extern int fn_80268934(void);
 extern void DebugLine_Print(Pan *, const char *, ...);
-extern void fn_801fd340(void);
+extern void InternalMovie_setup_gx(void);
 extern void GXLoadTexMtxImm(char *, int, int);
 extern void GXSetTexCoordGen2(int, int, int, int, int, int);
 extern void GXSetCurrentMtx(int);
@@ -156,7 +156,7 @@ void Renderer_DrawSortedMaterials(void) {
         if (i == sda_m7edc) {
             GXSetCullMode(1);
             sda_m7458 = 0;
-            fn_800816d8(D_803849c8, 1);
+            Camera_SetFog(D_803849c8, 1);
         }
         if (*pv && GXGetTexObjFmt(*pv) == 1) {
             GXSetAlphaCompare(7, 0, 0, 7, 0);
@@ -216,7 +216,7 @@ void Renderer_DrawSortedMaterials(void) {
             GXCallDisplayList(pr->x0, pr->x4);
             n = n->x0;
         } while (n);
-        if (i == sda_m7edc) fn_800816d8(D_803849c8, 0);
+        if (i == sda_m7edc) Camera_SetFog(D_803849c8, 0);
     }
     if (D_803a64dc.x116) {
         D_803a64dc.x116 = 0;
@@ -253,7 +253,7 @@ void Renderer_DrawSortedMaterials(void) {
         sda_m7458 = 0;
         sda_m7454 = 0;
         settex(0);
-        fn_801fd340();
+        InternalMovie_setup_gx();
         GXLoadTexMtxImm(D_80318074, 0x1e, 1);
         GXSetTexCoordGen2(0, 1, 4, 0x1e, 0, 0x7d);
         GXSetCurrentMtx(0);

@@ -19,8 +19,8 @@ struct A {
     char p4[2];
     u16 x6;
 };
-extern "C" int fn_801d7e64(A *);
-extern "C" int fn_801d7e2c(A *);
+extern "C" int Ent_LADDER_get_back_node(A *);
+extern "C" int Ent_LADDER_get_there_node(A *);
 extern "C" void EntityManager_trigger(void *, u16, void *);
 extern "C" char D_8035b330[];
 extern "C" int fn_800ed2ec(void *, void *, A *, A *);
@@ -31,8 +31,8 @@ int fn_800ed2ec(void *x, void *y, A *a, A *b) {
     c = a->vF4();
     if (c) {
         bool ok = 0;
-        if (a->v98()->x4 > c->v98()->x4 && b->v98()->x4 < c->v98()->x4) ok = fn_801d7e64(c) != -1;
-        else if (a->v98()->x4 < c->v98()->x4 && b->v98()->x4 > c->v98()->x4) ok = fn_801d7e2c(c) != -1;
+        if (a->v98()->x4 > c->v98()->x4 && b->v98()->x4 < c->v98()->x4) ok = Ent_LADDER_get_back_node(c) != -1;
+        else if (a->v98()->x4 < c->v98()->x4 && b->v98()->x4 > c->v98()->x4) ok = Ent_LADDER_get_there_node(c) != -1;
         if (ok) {
             EntityManager_trigger(D_8035b330, a->vF4()->x6, y);
             return 1;

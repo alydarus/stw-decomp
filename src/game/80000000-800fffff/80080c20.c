@@ -22,7 +22,7 @@ extern void RenderState_SetTextureStages(int);
 extern void PSMTXConcat(Mtx, Mtx, Mtx);
 extern void GXLoadPosMtxImm(Mtx, u32);                              /* GXLoadPosMtxImm */
 extern void fn_80080474(void);
-extern void fn_80088c8c(char *, int);
+extern void Profiler_Mark(char *, int);
 extern void fn_80220c58(void);
 
 /* Sends the wanted material state when it is not the last one sent. */
@@ -59,7 +59,7 @@ void fn_80080c20(void *unused) {
         PSMTXConcat(D_803848a8, D_803180a4, m);
         GXLoadPosMtxImm(m, 0);
         fn_80080474();
-        fn_80088c8c(&sda2_m6f2c, 0);
+        Profiler_Mark(&sda2_m6f2c, 0);
     }
     fn_80220c58();
 }

@@ -46,9 +46,9 @@ struct A {
 struct Mgr { O *arr; int pad[4]; };
 extern "C" Mgr D_8038d280;
 extern "C" int sda_m70d8;
-extern "C" void fn_80061198(E0 *);
-extern "C" void fn_800611d4(E0 *);
-extern "C" void fn_8006120c(E0 *, int);
+extern "C" void Flipbook_Restart(E0 *);
+extern "C" void Flipbook_Pause(E0 *);
+extern "C" void Flipbook_Advance(E0 *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void RigidBody_Reset(O *);
 extern "C" void fn_8015f5b0(Obj **);
@@ -74,8 +74,8 @@ extern "C" void fn_80229b70(A *a) {
     case 1:
     case 5:
         a->xe0->x65 = 1;
-        fn_80061198(a->xe0);
-        fn_800611d4(a->xe0);
+        Flipbook_Restart(a->xe0);
+        Flipbook_Pause(a->xe0);
         Entity_set_enabled(a->xec, 0);
         if (a->xb0 == 8) Entity_set_enabled(a->xf0, 0);
         break;
@@ -89,9 +89,9 @@ extern "C" void fn_80229b70(A *a) {
         Entity_set_enabled(a->xec, 0);
         if (a->xb0 == 8) Entity_set_enabled(a->xf0, 0);
         a->xe0->x65 = 1;
-        fn_80061198(a->xe0);
-        fn_800611d4(a->xe0);
-        fn_8006120c(a->xe0, 1);
+        Flipbook_Restart(a->xe0);
+        Flipbook_Pause(a->xe0);
+        Flipbook_Advance(a->xe0, 1);
         break;
     case 4:
         a->xe0->x65 = 0;

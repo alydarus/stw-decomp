@@ -45,7 +45,7 @@ struct Link {
         return alive;
     }
 };
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Bolt { char p0[0x50]; Bits flags; char p51[3]; };
 struct Pattern { virtual void v08(); };
 /* the pattern classes are named after their offsets in Plasma */
@@ -77,7 +77,7 @@ struct Plasma {
     Link sound;
     int target;    /* the object whose +0x14 position the sound follows (80200dbc); cleared with the sound */
     void StopSound() {
-        if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
+        if (sound.kind && sound.IsAlive()) FxHandle_stop(&sound);
         target = 0;
     }
 };

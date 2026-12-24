@@ -9,7 +9,7 @@ extern void *sda_m6a54;
 extern float sda2_m4130, sda2_m4134, sda2_m4138;
 extern int Rng_range(void *, int, int);
 extern float Rng_float(void *);
-extern void fn_80196fd4(void *, V4 *, float, float);
+extern void SpriteEffectsManager_StartImpact_80196fd4(void *, V4 *, float, float);
 void fn_8020f254(O *o) {
     X *x;
     V4 *pt;
@@ -34,7 +34,7 @@ void fn_8020f254(O *o) {
                 t.y = y;
                 t.z = z;
             }
-            fn_80196fd4(sda_m6a54, pt, sda2_m4138, sda2_m4130 * Rng_float(&sda_m6630) + sda2_m4134);
+            SpriteEffectsManager_StartImpact_80196fd4(sda_m6a54, pt, sda2_m4138, sda2_m4130 * Rng_float(&sda_m6630) + sda2_m4134);
         }
     }
 }

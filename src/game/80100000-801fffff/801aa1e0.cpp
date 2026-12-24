@@ -51,7 +51,7 @@ void *fn_80268b30(u32, char *, const char *, int, int);
 void fn_80268d78(void *);
 void fn_80007d68(Name *, char *);
 char *fn_80008ab0(Name *);
-void fn_80007fb4(Name *, int);
+void WString_dtor(Name *, int);
 void Close__10PackedFileFv(PackedFile *);
 char *strcpy(char *, const char *);
 char *strcat(char *, const char *);
@@ -94,7 +94,7 @@ struct X {
         strcat(path, sda_m7d78);
         fn_80007d68(&tmp, path);
         f.open(fn_80008ab0(&tmp), 0);
-        fn_80007fb4(&tmp, -1);
+        WString_dtor(&tmp, -1);
         return countIn(&f, list, ok);
     }
     void makeParts(u16 n) {

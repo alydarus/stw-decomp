@@ -21,7 +21,7 @@ struct Character {
     void *order_next; void *combat_mgr; char pad7c[0x5b4 - 0x54c]; void *x5b4; char pad7d[0x5d0 - 0x5b8]; B8 f5d0; B8 f5d1;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
     Character *owner; int id;
@@ -39,7 +39,7 @@ static inline void Play(Character *o, int anim, float start_t, int ahead) {
     o->n2 = o->n + ahead;
     float end = 0.05f * (float)o->n2;
     o->anim_frame_err = end - o->anim_time_prev;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct B8i { bool b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Hd { int a; int b; B8 c; char p[3]; int d; };
@@ -49,7 +49,7 @@ extern "C" int sda_m6630;
 extern "C" void fn_80204340(char *, int, Character *);
 extern "C" void *fn_8015e8dc(Character *, int);
 extern "C" void fn_801806ac(Hd *, void *);
-extern "C" void fn_80180b20(Hd *, Vec4 *);
+extern "C" void FxHandle_play(Hd *, Vec4 *);
 extern "C" float Rng_float(int *);
 struct D_8032fe9c : Activity {
     Vec4 x10; Character *x20; int x24; Hd x28; int x38; float x3c; float x40; int x44; B8i x48;
@@ -76,7 +76,7 @@ D_8032fe9c::D_8032fe9c(Character *o, Character *t, const Vec4 *v) : Activity(o, 
         void *r = fn_8015e8dc(o, 0x30);
         if (r) {
             fn_801806ac(&x28, r);
-            fn_80180b20(&x28, &o->v);
+            FxHandle_play(&x28, &o->v);
         }
     }
     x48.b1 = 0;

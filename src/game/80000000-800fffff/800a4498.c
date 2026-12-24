@@ -19,7 +19,7 @@ extern char D_803c76ec[];
 extern float Rng_float(R *);
 extern double cos(double);
 extern double sin(double);
-extern void fn_801b8a50(void *, V4 *, E *, V3 *, u8, char *);
+extern void Arrows_LaunchWithVelocity(void *, V4 *, E *, V3 *, u8, char *);
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(E *e) {
     int idx;
@@ -60,6 +60,6 @@ void f4498__12Der_8031bc0cFv(O *o) {
         M *m = getm(o->owner);
         set4(&q, m->tx, m->ty, m->tz, w);
     }
-    fn_801b8a50(D_803c76ec, &q, o->owner, &v, moving(o->owner), o->x2d);
+    Arrows_LaunchWithVelocity(D_803c76ec, &q, o->owner, &v, moving(o->owner), o->x2d);
     o->shots_done++;
 }

@@ -6,8 +6,8 @@ typedef unsigned char u8;
 extern int sda13_m6a54;
 typedef struct { char p[0x208]; u8 f; char q[0x218 - 0x209]; int e[0x20]; char r[0xbae0 - 0x298]; } B;
 typedef struct { char p[8]; B *x8; } O;
-extern u8 neg_minus_one(int, int);
-extern void fn_80194014(int, void *, int);
+extern u8 SpriteEffectsManager_IsValidHandle(int, int);
+extern void SpriteEffectsManager_StopEffect(int, void *, int);
 static inline void scan(O *o, int idx) {
     int *pe;
     B *b = (B *)((char *)o->x8 + idx * 0xbae0);
@@ -15,8 +15,8 @@ static inline void scan(O *o, int idx) {
     b->f = 1;
     for (i = 0; i < 0x20; i++) {
         pe = (int *)((char *)b->e + i * 4);
-        if (!neg_minus_one(sda13_m6a54, *pe)) return;
-        fn_80194014(sda13_m6a54, pe, 1);
+        if (!SpriteEffectsManager_IsValidHandle(sda13_m6a54, *pe)) return;
+        SpriteEffectsManager_StopEffect(sda13_m6a54, pe, 1);
     }
 }
 void fn_80263a28(O *o, int idx) {

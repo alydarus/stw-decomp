@@ -53,7 +53,7 @@ void CombatManager_PostShieldBashed(Character *, Character *);
 void ScoreCounters_AddEvent(char *, int);
 void ActorAnimView_CaptureBlendPose(Pose *);
 void fn_800a0bc4(Walk **);
-void FUN_800abb38(Pose *, Pose *);
+void MatrixBlock_StartClip(Pose *, Pose *);
 void fn_8015a14c(int, char *, int);
 }
 struct Activity {
@@ -83,7 +83,7 @@ static inline void loop(Character *o, int animation, float rate) {
     o->start = o->time;
     o->endFrame = o->frame + 2;
     o->end = seconds(o->endFrame) - o->start;
-    FUN_800abb38(&o->pose, &o->pose);
+    MatrixBlock_StartClip(&o->pose, &o->pose);
 }
 static inline bool hard(int animation) { return (animation == 0x62 || animation == 0x64) ? true : false; }
 struct HitReaction : HitBase {

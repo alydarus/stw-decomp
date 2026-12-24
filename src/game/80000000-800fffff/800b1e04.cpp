@@ -37,7 +37,7 @@ typedef struct Character {
 typedef struct V3 { float x, y, z; } V3;
 struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
     if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
@@ -53,7 +53,7 @@ static inline void play(Character *a, int s, float t, float r, u8 loop) {
             a->anim_loop_duration = d - a->anim_loop_start;
         }
     }
-    FUN_800abb38(a->anim, a->anim);
+    MatrixBlock_StartClip(a->anim, a->anim);
 }
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;

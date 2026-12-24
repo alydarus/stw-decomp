@@ -19,7 +19,7 @@ struct O { char p[8]; char x8[4]; u32 xc; int x10; char order[0x24 - 0x14]; W *x
 };
 extern "C" {
 void ActiveCharacters_FreeCorpses(O *);
-void fn_80069f20(char *);
+void EntityManager_Free(char *);
 void CharacterArray_Free(char *);
 void PtrArray_Free_active_characters(char *);
 void PtrArray_Free_character_b(O *);
@@ -34,7 +34,7 @@ void ActiveCharacters_Free(O *o);
 void ActiveCharacters_Free(O *o) {
     ActiveCharacters_FreeCorpses(o);
     o->h4ae = 0;
-    fn_80069f20(D_8035b330);
+    EntityManager_Free(D_8035b330);
     if (o->xc != 0) {
         CharacterArray_Free(o->x8);
         PtrArray_Free_active_characters(o->order);

@@ -11,7 +11,7 @@ static inline void loopN(Owner *o, int st, int k) {
     o->t3 = o->t1;
     o->n2 = o->n + k;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 static inline void playS(Owner *o, int st, float sp) {
     if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
@@ -20,7 +20,7 @@ static inline void playS(Owner *o, int st, float sp) {
     o->t2 = sp;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 /* hydra-node table (fn_80155e18) */
 struct NX { char p[0x54]; B8 f54; };

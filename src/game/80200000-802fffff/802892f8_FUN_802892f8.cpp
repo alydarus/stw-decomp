@@ -4,7 +4,7 @@
    GC 0x802893a4..0x802893c8 and Xbox 0x149c2c..0x149c63 preserve x/z across the floor test and write xyz.
    GC 0x802894c8/0x8028954c narrow to a byte. The handle builder stops at 16 (0x8019a2bc..0x8019a2c8);
    0x802892c8..0x802892e0 writes flags at +0x180 and colours at +0x140.
-   dec_first takes the handle as its second argument: it forwards r4 at 0x8019a77c and 0x8019a7d0 reads its key at +4 (Xbox 0x3c7c4 pushes the handle). */
+   PageTable_RemoveUse takes the handle as its second argument: it forwards r4 at 0x8019a77c and 0x8019a7d0 reads its key at +4 (Xbox 0x3c7c4 pushes the handle). */
 #include "refs/tp/libs/dolphin/include/dolphin/gx/GXStruct.h"
 #include "include/game/inl_shared.h"
 #include "include/gc_types.h"
@@ -43,7 +43,7 @@ struct P {
     u16 x20, x22;
 };
 
-extern "C" void fn_8019a768(char *, H *);
+extern "C" void PageTable_RemoveUse(char *, H *);
 
 extern "C" u8 FUN_802892f8(P *p, u8 flag, char *o, f32 dt) {
     PV *pos = &p->x10->x0->pos[p->x10->x6];
@@ -106,7 +106,7 @@ extern "C" u8 FUN_802892f8(P *p, u8 flag, char *o, f32 dt) {
         pos->w = r | (q << 16);
     } else if (p->x1d == 0) {
         pos->w = -1;
-        fn_8019a768(o + 0xc, p->x10);
+        PageTable_RemoveUse(o + 0xc, p->x10);
         return 0;
     }
     return 1;

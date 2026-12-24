@@ -6,13 +6,13 @@ typedef struct {
     u8 b0 : 1, : 7;
 } Character;
 
-void FUN_8008e874(LadonKind *, int, f32 *);
+void CharacterKind_GetScale(LadonKind *, int, f32 *);
 void Character_AttachToKind(Character *, LadonKind *, int, f32 *, f32);
 
 void fn_8009687c(LadonKind *kind, Character *character) {
     f32 scale;
     kind->character = character;
-    FUN_8008e874(kind, kind->type, &scale);
+    CharacterKind_GetScale(kind, kind->type, &scale);
     Character_AttachToKind(kind->character, kind, kind->type, kind->base.size, scale);
     ((Character *)kind->character)->b0 = 0;
 }

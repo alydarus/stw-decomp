@@ -17,10 +17,10 @@
    - The DOL tests char_type != 1 twice (0x80035f70..0x80035f78); the Xbox build folds it into one compare.
    Grey-area calls (CONTRIBUTING "Rulings"):
    - Class_v80316cf0 / Class_v803145bc: the entity interface read from the DOL vtables 0x80316cf0 and 0x803145bc (Xbox
-     0x281d80 / 0x293d00), each slot with the body the DOL installs; same list as fn_801c8300. Called here on
+     0x281d80 / 0x293d00), each slot with the body the DOL installs; same list as Actbf_ExplosiveDeath_find_target. Called here on
      Character+0x53c: +0x138, +0x13c, +0x144 (virtual calls through r12, which a function-pointer table does not give).
    - Callee shapes (#14): fn_80036020 returns a byte (only caller tests clrlwi. at 0x80035d28; Xbox test al,al);
-     Character_GetAimTarget returns a pointer (compared unsigned with the owner at 0x80035f38); fn_8001eba0/fn_8001ec10 receive
+     Character_GetAimTarget returns a pointer (compared unsigned with the owner at 0x80035f38); Activities_StartFollowHostBone/Activities_StartFollowEntity receive
      the Activity, an entity and the address of this+0x68 and forward them to fn_80014214; they read the owner word
      at Activity+0x80 (Character+0x2cc). 
    Review evidence: Slot +0x138 forwards r5 to Character_ApplyDamage (s16) at 8002ec94..9c. The caller loads the last argument from the Character field at 80035e5c. */
@@ -95,8 +95,8 @@ extern "C" {
 u8 fn_80036020(O *o);
 void Character_SetAllianceGroup(Character *c, int t);
 void Character_MarkInactive(Character *c);
-void fn_8001eba0(Activity *t, Character *p1, int p2, char *p3);
-void fn_8001ec10(Activity *t, void *p1, char *p2);
+void Activities_StartFollowHostBone(Activity *t, Character *p1, int p2, char *p3);
+void Activities_StartFollowEntity(Activity *t, void *p1, char *p2);
 Character *Character_GetAimTarget(Character *c);
 }
 
@@ -139,7 +139,7 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
             }
             if (o->owner->activity.id != 0x8f) {
                 o->owner->activity.set_0812();
-                fn_8001eba0(&o->owner->activity, o->character, o->x64, o->place);
+                Activities_StartFollowHostBone(&o->owner->activity, o->character, o->x64, o->place);
             }
         }
         if (Character_GetAimTarget(sda_m7708) == o->owner) {
@@ -153,7 +153,7 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
         o->x8c = o->owner->health.x33;
         if (o->owner->activity.id != 0x8f) {
             o->owner->activity.set_0812();
-            fn_8001ec10(&o->owner->activity, o->object, o->place);
+            Activities_StartFollowEntity(&o->owner->activity, o->object, o->place);
         }
     }
 }

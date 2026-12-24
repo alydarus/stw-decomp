@@ -29,7 +29,7 @@ void Activity_80331608::Stop() {
         o->t2 = 1.0f;
         o->n = (int)(o->t1 / 0.05f);
         o->f1b0.b0 = 0;
-        FUN_800abb38(&o->tm, &o->tm);
+        MatrixBlock_StartClip(&o->tm, &o->tm);
     }
     {
         V4 v;

@@ -13,12 +13,12 @@ extern "C" {
 extern float sda_m7fa0;
 extern double atan2(double, double);
 extern float fabsf_ptr(float *);
-extern void fn_80191868(S5c *);
-extern void fn_8019188c(S5c *);
-extern void fn_801918b0(S5c *);
-extern void fn_801918e4(S5c *);
-extern u8 fn_80191a50(S5c *);
-extern void fn_80191a80(S5c *);
+extern void Ent_BALLISTA3_TurnYawDown(S5c *);
+extern void Ent_BALLISTA3_TurnYawUp(S5c *);
+extern void Ent_BALLISTA3_TurnPitchUp(S5c *);
+extern void Ent_BALLISTA3_TurnPitchDown(S5c *);
+extern u8 Ent_BALLISTA3_CanFire(S5c *);
+extern void Ent_BALLISTA3_Fire(S5c *);
 extern void Order_UseBallista_Fire(O *, V4 *);
 extern double __frsqrte(double);
 extern f32 D_804782E0[16];
@@ -93,12 +93,12 @@ extern "C" void Order_UseBallista_UpdateAI(O *o) {
         p = WRAP(pit);
     }
     if (fabsf_ptr(&a) > 0.017453292f) {
-        if (a < 0.0f) fn_80191868(o->x5c);
-        else fn_8019188c(o->x5c);
+        if (a < 0.0f) Ent_BALLISTA3_TurnYawDown(o->x5c);
+        else Ent_BALLISTA3_TurnYawUp(o->x5c);
     } else if (fabsf_ptr(&p) > 0.017453292f) {
-        if (p > 0.0f) fn_801918e4(o->x5c);
-        else fn_801918b0(o->x5c);
-    } else if (fn_80191a50(o->x5c)) {
+        if (p > 0.0f) Ent_BALLISTA3_TurnPitchDown(o->x5c);
+        else Ent_BALLISTA3_TurnPitchUp(o->x5c);
+    } else if (Ent_BALLISTA3_CanFire(o->x5c)) {
         if (!o->x8c || *o->x8c <= 1.0f) {
             V4 n;
             float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-set saved f28 to n.w (stfs f28 0x24(r1)) (fix for PC port) */
@@ -106,7 +106,7 @@ extern "C" void Order_UseBallista_UpdateAI(O *o) {
             nrm(&n);
             scl(&n, sda_m7fa0);
             Order_UseBallista_Fire(o, &n);
-            fn_80191a80(o->x5c);
+            Ent_BALLISTA3_Fire(o->x5c);
         }
     }
 }

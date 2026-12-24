@@ -103,8 +103,8 @@ extern char D_803a871c[], D_8038d9e0[];
 extern "C" {
 void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
 void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
-void fn_8019740c(void *, V3 *);
-void fn_80197bb0(void *, V3 *);
+void SpriteEffectsManager_StartDust_8019740c(void *, V3 *);
+void SpriteEffectsManager_StartImpact_80197bb0(void *, V3 *);
 void FUN_80281a38(void *, V3 *, int, int);
 void fn_801472a8(void *, int);
 void Grid_FindCharactersInRadius(void *, V4 *, O **, u8 *, int, f32);
@@ -113,7 +113,7 @@ void Character_notify_ai_of_hit(O *, O *, int);
 void Character_TakeBlast(f32, f32, f32, O *, V4 *, V3 *, int, O *, int);
 void fn_80020ed4(F8 *, V4 *, V3 *, int);
 void fn_80159b1c(int, V3 *);
-void fn_801edaac(C0 *, int);
+void PowerState_spend_rage(C0 *, int);
 void SceneLighting_SetAlpha(void *, u8);
 void SceneLighting_RestoreColour(void *);
 }
@@ -184,8 +184,8 @@ extern "C" void fn_80285af4(T *t) {
                 a.y = my + one;
                 a.z = mz + zero;
                 world = g_world;
-                fn_8019740c(g_effects, &a);
-                for (i = 0; i < 2; i++) fn_80197bb0(g_effects, &a);
+                SpriteEffectsManager_StartDust_8019740c(g_effects, &a);
+                for (i = 0; i < 2; i++) SpriteEffectsManager_StartImpact_80197bb0(g_effects, &a);
                 FUN_80281a38(world + 0x178, &a, 0, 1);
             }
             fn_801472a8(D_803a871c, 6);
@@ -239,7 +239,7 @@ extern "C" void fn_80285af4(T *t) {
             t->b11 = 0x10;
             fn_80159b1c(0x76, &t->o->pos);
             t->f = 1;
-            fn_801edaac(t->o->power, 100);
+            PowerState_spend_rage(t->o->power, 100);
         }
         break;
     case 1:

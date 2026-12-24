@@ -18,7 +18,7 @@ struct Set {
 struct GG { char p[0x54]; float f; unsigned char c; };
 extern GG D_804550c8;
 extern Set D_8038d9e0;
-extern "C" void fn_801edb64(void *);
+extern "C" void PowerState_leave_rage_mode(void *);
 extern "C" void Lights_TurnOff(void *, unsigned char);
 
 struct B0 { int a; O *o; int b; };
@@ -30,7 +30,7 @@ struct Mid_8033fa98 : Activity {
     virtual void key();
     ~Mid_8033fa98() {
         o->invulnerable = 0;
-        fn_801edb64(o->power);
+        PowerState_leave_rage_mode(o->power);
         float z = 0.0f;
         o->a5 = 0;
         D_804550c8.f = z;

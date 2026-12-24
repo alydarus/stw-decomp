@@ -49,8 +49,8 @@ extern G D_803c76ec;
 extern int D_802f56c0[5];
 extern s8 sda_m72a9;
 extern u8 sda_m72aa;
-void fn_801b86f8(G *, V4 *, E *, void *, int, u8, u8 *, float);
-void fn_801b87d4(G *, V4 *, E *, W *, u8, u8 *, float);
+void Arrows_LaunchAtBone(G *, V4 *, E *, void *, int, u8, u8 *, float);
+void Arrows_LaunchAtEntity(G *, V4 *, E *, W *, u8, u8 *, float);
 void f4300__12Der_8031bc0cFUi(O *o, int i);
 }
 void f4300__12Der_8031bc0cFUi(O *o, int i) {
@@ -66,10 +66,10 @@ void f4300__12Der_8031bc0cFUi(O *o, int i) {
     q.set(m->m[0][3], m->m[1][3], m->m[2][3], w);
     if (r) {
         float k = sda2_m6b80;
-        fn_801b86f8(&D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], o->owner->moving(k), &o->x2d, k);
+        Arrows_LaunchAtBone(&D_803c76ec, &q, o->owner, r, D_802f56c0[sda_m72aa], o->owner->moving(k), &o->x2d, k);
     } else {
         float k = sda2_m6b80;
-        fn_801b87d4(&D_803c76ec, &q, o->owner, o->targets[i], o->owner->moving(k), &o->x2d, k);
+        Arrows_LaunchAtEntity(&D_803c76ec, &q, o->owner, o->targets[i], o->owner->moving(k), &o->x2d, k);
     }
     o->shots_done++;
 }

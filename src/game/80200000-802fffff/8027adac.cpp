@@ -26,7 +26,7 @@ typedef struct T {
 } T;
 extern "C" char D_8038b774[];
 extern "C" void Set__8ItemListFii(void *, int, int);
-extern "C" void fn_8019a8f8(Q *, int, char *);
+extern "C" void SpriteSheet_GetFrameRect(Q *, int, char *);
 static inline u16 palloc(Pool *pl) {
     u16 found = 0xffff;
     if (pl->x8 != 0xffff) {
@@ -89,7 +89,7 @@ extern "C" void fn_8027adac(T *t, D d, Q *q0) {
             {
                 char *pp = (char *)t->x30[n]->x0;
                 pp += t->x30[n]->x6 * 4;
-                fn_8019a8f8(q, 0, pp + 0x100);
+                SpriteSheet_GetFrameRect(q, 0, pp + 0x100);
             }
             n++;
         }

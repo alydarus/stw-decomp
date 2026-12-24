@@ -57,7 +57,7 @@ int x10;
 extern "C" {
 extern const f32 sda2_m6ab4, sda2_m6ac0, sda2_m6aa4;
 void ActorAnimView_CaptureBlendPose(int *);
-void FUN_800abb38(int *, int *);
+void MatrixBlock_StartClip(int *, int *);
 u8 HasEnded__17Activity_8031C08CFv(S *);
 double cos(double);
 double sin(double);
@@ -77,7 +77,7 @@ static inline void SetAnim(B *b, int id, f32 speed, int loop, f32 start) {
         b->anim_loop_end_frame = b->anim_frame + 2;
         b->anim_loop_duration = FrameT(b->anim_loop_end_frame) - b->anim_loop_start;
     }
-    FUN_800abb38(&b->anim, &b->anim);
+    MatrixBlock_StartClip(&b->anim, &b->anim);
 }
 extern "C" void Activity_8031C08C_Start(S *s, u8 a, u8 c) {
     f32 yaw, cs, speed;

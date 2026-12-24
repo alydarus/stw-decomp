@@ -15,7 +15,7 @@ extern int sda_m61a0;
 extern int stricmp(const char *, const char *);
 extern char *strcpy(char *, const char *);
 extern int sprintf(char *, const char *, ...);
-extern void fn_8018383c(char *, unsigned int *, int);
+extern void Sound_BuildEffectList(char *, unsigned int *, int);
 extern AnimSound *fn_80268b30(int, char *, char *, int, int);
 static inline void init(AnimSound *n, AnimSound *prev) {
     n->effects = 0;
@@ -52,7 +52,7 @@ void fn_80173bb8(AnimSoundEntity *o, int a, char *name) {
     for (i = 0; i < 0x184; i++) {
         sprintf(buf2, "%s_%s", buf, D_8031c408[i]);
         if (stricmp("GIG_WARRIOR_ANIM_ATTACK19", buf2) == 0 && flag) sprintf(buf2, "GIG_BOSS_ANIM_ATTACK19");
-        fn_8018383c(buf2, &h, 0);
+        Sound_BuildEffectList(buf2, &h, 0);
         if (h) {
             if (o->sounds.tail) {
                 int save = sda_m61a0;

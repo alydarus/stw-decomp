@@ -13,7 +13,7 @@ extern int sda_m7538;
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *__ct__15Entity_8032C0F4Fv(void *);
 extern void Grid_DropPointToFloor(int, V4 *);
-extern int fn_800ab310(char *, int, int);
+extern int Alliance_GetGroupForType(char *, int, int);
 extern void fn_80171e4c(void *, int, V4 *, float, int, int, int, int, int, int, int, int, int, int, V4 *, char *, char *);
 extern void fn_80171c60(int, int, void *);
 void *fn_802695ac(void *self, L *l) {
@@ -32,7 +32,7 @@ void *fn_802695ac(void *self, L *l) {
     a.w = b.w;
     a.y += 0.25f;
     Grid_DropPointToFloor(sda_m7538, &a);
-    fn_80171e4c(p, l->x14, &a, d->x18, (signed char)d->x3c, fn_800ab310(D_8038ca98, d->x40, d->x38), d->x94, d->x44 == 1, d->x54, d->x58, d->x5c, d->x4c == 1, d->x50, d->x90 == 1, &b, d->x60, d->x78);
+    fn_80171e4c(p, l->x14, &a, d->x18, (signed char)d->x3c, Alliance_GetGroupForType(D_8038ca98, d->x40, d->x38), d->x94, d->x44 == 1, d->x54, d->x58, d->x5c, d->x4c == 1, d->x50, d->x90 == 1, &b, d->x60, d->x78);
     fn_80171c60(l->x14, l->x18++, p);
     return p;
 }

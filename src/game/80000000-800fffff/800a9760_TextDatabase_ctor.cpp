@@ -37,12 +37,12 @@ extern char D_80361984[];
 extern char D_802f59a0[];
 extern "C" void fn_80007d68(String *, char *);
 extern "C" char *fn_80008ab0(String *);
-extern "C" void fn_80007fb4(String *, int);
+extern "C" void WString_dtor(String *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" Disc *Sections_GetCurrent(char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" void fn_800a9b5c(Text *, char *);
+extern "C" void TextDatabase_LoadFile(Text *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -105,12 +105,12 @@ extern "C" Text *__ct__12TextDatabaseFPvPci(Text *o, int sel, char *ext, u8 flag
             PackedFile f;
             fn_80007d68(&tmp, full);
             ok = f.OpenRead(fn_80008ab0(&tmp));
-            fn_80007fb4(&tmp, -1);
+            WString_dtor(&tmp, -1);
             if (ok) Close__10PackedFileFv(&f);    /* close */
         }
     }
     o->language = sel;
     MakeName(full, path, D_8031bc8c[o->language], ext, sfx);
-    fn_800a9b5c(o, full);
+    TextDatabase_LoadFile(o, full);
     return o;
 }

@@ -18,7 +18,7 @@ extern char D_8035b330[];
 extern void fn_8025866c(G *);
 extern void fn_802586cc(G *);
 extern void fn_80258434(G *);
-extern void fn_8006a9e4(char *, E *, V4 *, int, int, int, int);
+extern void EntityManager_throw_pickup(char *, E *, V4 *, int, int, int, int);
 extern int Rng_int(int *, int);
 static inline short maxhp(P *p) { return p->stats->max_health; }
 static inline E *pop(void) {
@@ -52,7 +52,7 @@ void fn_802600b4(T *t) {
         if (e->xc4 == 2) {
             V4 v;
             v.x = e->pos.x; v.y = e->pos.y; v.z = e->pos.z; v.w = e->pos.w;
-            fn_8006a9e4(D_8035b330, e, &v, 10, 10, 0, 0);
+            EntityManager_throw_pickup(D_8035b330, e, &v, 10, 10, 0, 0);
         }
         p = 0;
         switch (e->xc4) {
@@ -73,7 +73,7 @@ void fn_802600b4(T *t) {
             if (Rng_int(&sda_m6630, 100) < p) {
                 V4 v;
                 v.x = e->pos.x; v.y = e->pos.y; v.z = e->pos.z; v.w = e->pos.w;
-                fn_8006a9e4(D_8035b330, e, &v, 1, 10, 0, 0);
+                EntityManager_throw_pickup(D_8035b330, e, &v, 1, 10, 0, 0);
             }
         }
     }

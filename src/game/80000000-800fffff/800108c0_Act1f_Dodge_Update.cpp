@@ -83,13 +83,13 @@ struct T_4 {
 extern "C" {
 extern void *sda_m7538;
 void ActorAnimView_CaptureBlendPose(S_e0 *a);
-void FUN_800abb38(S_e0 *a, S_e0 *from);
+void MatrixBlock_StartClip(S_e0 *a, S_e0 *from);
 double sin(double);
 double cos(double);
 double atan2(double, double);
-u8 fn_8008a36c(void *probe, int a, V *at, int b, int c, f32 h);
+u8 Path_IsWalkBlocked(void *probe, int a, V *at, int b, int c, f32 h);
 int Character_PathCheck(T_4 *w, int a, V *at, f32 h);
-u8 fn_800601dc(void *world, V *from, V *dir, int a, int b, f32 r);
+u8 Grid_SegmentIsBlocked(void *world, V *from, V *dir, int a, int b, f32 r);
 }
 extern f32 sda_m751c;
 
@@ -135,7 +135,7 @@ static inline void update_xe0(T_4 *w, int id, f32 rate)
         f32 end = 0.05f * (f32)w->anim.loop_end_frame;
         w->anim.loop_duration = end - w->anim.loop_start;
     }
-    FUN_800abb38(&w->anim, &w->anim);
+    MatrixBlock_StartClip(&w->anim, &w->anim);
 }
 
 struct O_800108c0 {
@@ -182,7 +182,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             }
             probe = activity->x4->pos + d;
             if (activity->x24 != 0 && activity->x24->vf0b0() != 0 && ((T_4 *)activity->x24->vf0b0())->char_type == 0) {
-                if (fn_8008a36c(activity->x4->path, 0, &probe, -2, 1, activity->x4->radius)) {
+                if (Path_IsWalkBlocked(activity->x4->path, 0, &probe, -2, 1, activity->x4->radius)) {
                     res = 1;
                     repeat = 1;
                 } else {
@@ -191,7 +191,7 @@ extern "C" void Act1f_Dodge_Update(O_800108c0 *activity)
             } else if (d.x * d.x + d.z * d.z < 25.0f) {
                 res = Character_PathCheck(activity->x4, 0, &probe, activity->x4->radius);
             } else {
-                if (fn_800601dc(sda_m7538, &activity->x4->pos, &d, 2, 0, 0.0f))
+                if (Grid_SegmentIsBlocked(sda_m7538, &activity->x4->pos, &d, 2, 0, 0.0f))
                     res = 1;
                 else
                     res = 0;

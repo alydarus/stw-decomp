@@ -1,7 +1,7 @@
 /* Activity_ZombieRise_Update @ 800b3a04  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * GC 800b3a04 passes the tracker at Activity +0x14 and the owner position to 8018072c, which accesses tracker fields at +4, +8 and +0xc.
    AI-generated. Clean rewrite of the catalogued activity step (no casts to padding views, no act3.h).
-   Updates the activity's tracker at +0x14 from the owner's position (fn_8018072c). If the owner's
+   Updates the activity's tracker at +0x14 from the owner's position (FxHandle_update). If the owner's
    bit 0x40 of +0x233 is set, the activity sets its own flags 0x20 and 0x40 and, unless bit 0x10 of +0x233
    is set, calls fn_80046ad0 on the owner. Otherwise, in state 0xc9 with bit 0x40 of +0x234 set and more
    than 0.2 s in the state, it compares the height (m[1][3]) of bone matrices 3 and 15 with the ground
@@ -49,7 +49,7 @@ struct Act {
 
 extern "C" {
 extern M44 D_8038cc50;
-void fn_8018072c(Tracker *dst, const f32 *pos);
+void FxHandle_update(Tracker *dst, const f32 *pos);
 void fn_80046ad0(Unit *u);
 void Activity_ZombieRise_Update(Act *a);
 }
@@ -69,7 +69,7 @@ static inline M44 *bone_mtx(const Skeleton *sk, const Unit *u, int n)
 
 void Activity_ZombieRise_Update(Act *a)
 {
-    fn_8018072c(&a->tracker, a->owner->pos);
+    FxHandle_update(&a->tracker, a->owner->pos);
     Unit *u = a->owner;
     if (u->f233.m40) {
         a->flags.m20 = 1;

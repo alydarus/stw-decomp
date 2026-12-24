@@ -36,7 +36,7 @@ extern u8 fn_8022f000(Q *, V3 *, float *, void *);
 extern double cos(double);
 extern double sin(double);
 extern u8 Walk_StepToWaypoint(P2 *, V4 *, int, float);
-extern void fn_8001f218(S24 *, V3 *, int, int);
+extern void Activities_StartAttackPoint(S24 *, V3 *, int, int);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); }
 static inline void fin(S *s) {
@@ -108,7 +108,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
         }
         if (s->b5c != 0) {
             if (Walk_StepToWaypoint(&s->owner->walk, &s->stand_pos, 0x10, 1.0f)) {
-                fn_8001f218(&s->owner->s24c, &s->slot_pos, 0x31, 0);
+                Activities_StartAttackPoint(&s->owner->s24c, &s->slot_pos, 0x31, 0);
             }
         } else if (Walk_StepToWaypoint(&s->owner->walk, &s->stand_pos, 0x10, h)) {
             S24 *p = &s->owner->s24c;

@@ -19,16 +19,16 @@ typedef struct {
 } EntityManager;
 
 extern EntityManager D_8035b330;
-extern void fn_801cfc08(Ent_KILLZONE *killzone);
+extern void Entity_803301E8_OnEnable(Ent_KILLZONE *killzone);
 extern u8 fn_80066434(Ent_KILLZONE *killzone);
-extern void fn_801d3b78(Ent_KILLZONE *killzone, Character *target);
+extern void Ent_KILLZONE_clear_link_targets(Ent_KILLZONE *killzone, Character *target);
 extern void fn_80066840(Ent_KILLZONE *killzone);
 
 void Ent_KILLZONE_OnEnable(Ent_KILLZONE *killzone) {
-    fn_801cfc08(killzone);
+    Entity_803301E8_OnEnable(killzone);
     if (fn_80066434(killzone)) {
         while (killzone->target_count) killzone->target_count--;
-        fn_801d3b78(killzone, 0);
+        Ent_KILLZONE_clear_link_targets(killzone, 0);
         killzone->enable_frame = D_8035b330.frame;
         fn_80066840(killzone);
     }

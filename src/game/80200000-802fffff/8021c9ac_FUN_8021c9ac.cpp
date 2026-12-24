@@ -7,8 +7,8 @@ typedef unsigned char u8;
 struct Effects;
 extern "C" {
 extern Effects *sda13_m6a54;
-void fn_80194014(Effects *, int *handle, u8 now);
-u8 neg_minus_one(Effects *, int handle);      /* still running? */
+void SpriteEffectsManager_StopEffect(Effects *, int *handle, u8 now);
+u8 SpriteEffectsManager_IsValidHandle(Effects *, int handle);      /* still running? */
 }
 struct EffectLight {
     char p0[0x14];
@@ -24,7 +24,7 @@ extern "C" void fn_8021ca20(EffectLightList *, int *id);
 /* stops the effect of a light, then gives the light back */
 extern "C" void fn_8021c9ac(EffectLightList *list, int *id) {
     EffectLight *l = &list->light[*id];
-    if (neg_minus_one(sda13_m6a54, l->effect)) fn_80194014(sda13_m6a54, &l->effect, 1);
+    if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, l->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &l->effect, 1);
     fn_8021ca20(list, id);
     *id = -1;
 }

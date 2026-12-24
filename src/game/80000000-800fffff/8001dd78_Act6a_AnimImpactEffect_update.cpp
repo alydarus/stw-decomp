@@ -22,7 +22,7 @@ extern "C" char D_803AF484[];
 extern "C" Character *sda13_m7708;    /* the player's character */
 extern "C" void *fn_802049ac(void *, int);
 extern "C" void fn_801806ac(FxHandle *, void *);
-extern "C" void fn_80180b20(FxHandle *, const Vec4 *);
+extern "C" void FxHandle_play(FxHandle *, const Vec4 *);
 extern "C" void Character_RumbleShort(void *);
 struct Character {
     char p0[0x14];
@@ -61,7 +61,7 @@ void Act6a_AnimImpactEffect::Update() {
             void *effect = fn_802049ac(D_803AF484, 18);
             if (effect) {
                 fn_801806ac(&fx, effect);
-                fn_80180b20(&fx, &owner->pos);
+                FxHandle_play(&fx, &owner->pos);
             }
         }
         if (owner->char_type == 0) Character_RumbleShort(owner);

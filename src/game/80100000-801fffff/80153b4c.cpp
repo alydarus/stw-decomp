@@ -17,7 +17,7 @@ extern "C" int sda_m6630;
 extern "C" int Rng_int(int *, int);
 extern "C" float Rng_float(int *);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" M *fn_80155e18(void);
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
@@ -65,7 +65,7 @@ D_803239fc::D_803239fc(P *p) : Activity(p, 0x9c) {
     p->anim_rate = 1.0f + s;
     p->anim_frame = p->anim_time / 0.05f;
     p->anim_flags.a0 = 0;
-    FUN_800abb38(p->xe0, p->xe0);
+    MatrixBlock_StartClip(p->xe0, p->xe0);
     {
         V4 v;
         i = find(p);

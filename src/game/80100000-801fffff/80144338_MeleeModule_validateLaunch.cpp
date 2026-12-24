@@ -18,7 +18,7 @@ struct Mod {
 };
 extern char sda13_m6630;
 extern "C" {
-void fn_8008c880(void *, void *, void *);
+void Path_MoveTo(void *, void *, void *);
 TAB *AttackTable_get(Host *);
 void fn_80127174(void *);
 void fn_80142738(Mod *, int);
@@ -124,7 +124,7 @@ extern "C" int MeleeModule_validateLaunch(Mod *m) {
             } else {
             blk31:
                 if (p != 0) {
-                    fn_8008c880(n->p24 + 0x450, a2, p);
+                    Path_MoveTo(n->p24 + 0x450, a2, p);
                 }
             }
         }

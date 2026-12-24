@@ -9,7 +9,7 @@ typedef struct { int x0; E *x4; } O;
 extern G *sda_m62a8;
 extern double atan2(double, double);
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
+extern void MatrixBlock_StartClip(void *, void *);
 void fn_8025c1f0(O *o) {
     float a;
     E *p;
@@ -37,7 +37,7 @@ void fn_8025c1f0(O *o) {
             p->anim_frame_end = n + 2;
             d = 0.05f * p->anim_frame_end;
             p->anim_frame_err = d - p->anim_time_prev;
-            FUN_800abb38(p->xe0, p->xe0);
+            MatrixBlock_StartClip(p->xe0, p->xe0);
         }
     }
 }

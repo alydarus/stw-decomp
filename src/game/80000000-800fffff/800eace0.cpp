@@ -140,7 +140,7 @@ void Character_notify_ai_of_hit(Fighter *, Fighter *, int);
 void Character_TakeImpact(Fighter *, int, Fighter *, int, int);
 void fn_80020ddc(Activity *, char *);
 void Light__5BurnsFP9Charactersfi(char *, Fighter *, int, float, int);
-void fn_801be180(char *, Fighter *, int, float, int);
+void Burns_StartGassed(char *, Fighter *, int, float, int);
 void Activities_StartTurnToStone(Activity *, int, int, u8, u8, float);
 void Character_ApplyDamage(Fighter *, int, Fighter *, int);
 void Character_RumbleShort(Fighter *);
@@ -148,15 +148,15 @@ void Character_SpawnGibs(Fighter *);
 void fn_80206810(int);
 void fn_80223a84(int, Vec4 *, float, int);
 void Grid_Blast(int, Vec4 *, float, int, Vec4 *, int, int, int);
-void fn_801eda30(int, int);
+void PowerState_add_rage(int, int);
 void fn_801480b8(CameraControl *, Vec4 *, Vec4 *);
 void fn_80147e50(CameraControl *);
 void fn_80147db8(CameraControl *);
 void fn_8016d204(char *);
 void ActiveCharacters_UpdateTactics(char *);
-void fn_800a2310(Health *);
+void Tactics_SetOneHitKills(Health *);
 u8 PlayerProgress_GetKeys(Keys *);
-void fn_8006cfc0(int);
+void GridElement_enter_key_triggers(int);
 void PlayerProgress_AddKey(Keys *);
 void fn_8007d26c(int, int);
 int sprintf(char *, char *, ...);
@@ -294,7 +294,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         Fighter *c;
         menu->wait = 10;
         c = menu->target;
-        if (c && !c->flags233.b1 && !IsBlocked(c)) fn_801be180(D_803c8678, c, 0, 10.0f, 0);
+        if (c && !c->flags233.b1 && !IsBlocked(c)) Burns_StartGassed(D_803c8678, c, 0, 10.0f, 0);
     }
     if (item == StoneTarget && menu->on[StoneTarget]) {
         Fighter *c;
@@ -335,7 +335,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == RefillNpcPower && menu->on[RefillNpcPower]) {
         menu->wait = 10;
-        if (menu->target && menu->target->brain && !menu->target->flags233.b1 && menu->target->power) fn_801eda30(menu->target->power, 1000);
+        if (menu->target && menu->target->brain && !menu->target->flags233.b1 && menu->target->power) PowerState_add_rage(menu->target->power, 1000);
     }
     if (item == FixedCamera) {
         menu->on[FreeCamera] = 0;
@@ -368,7 +368,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == OneHitKills) {
         if (menu->on[item]) {
-            fn_800a2310(&sda13_m7708->health);
+            Tactics_SetOneHitKills(&sda13_m7708->health);
         } else {
             fn_8016d204(D_803c2e54);
             ActiveCharacters_UpdateTactics(D_80358f58);
@@ -379,12 +379,12 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         ActiveCharacters_UpdateTactics(D_80358f58);
         menu->wait = 10;
     }
-    if (item == RefillPower) fn_801eda30(sda13_m7708->power, 1000);
+    if (item == RefillPower) PowerState_add_rage(sda13_m7708->power, 1000);
     if (item == GiveKey) {
         Fighter *c;
         menu->wait = 10;
         c = sda13_m7708;
-        if (!PlayerProgress_GetKeys(c->keys)) fn_8006cfc0(c->level);
+        if (!PlayerProgress_GetKeys(c->keys)) GridElement_enter_key_triggers(c->level);
         PlayerProgress_AddKey(c->keys);
     }
     if (item == MoreArrows) {

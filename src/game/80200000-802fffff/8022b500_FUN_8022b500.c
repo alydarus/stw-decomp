@@ -34,12 +34,12 @@ struct EntityManager {
 
 extern struct EffectManager *sda13_m69c0;
 extern struct EntityManager D_8035B330;
-void fn_8018109c(struct Sound *);
+void FxHandle_stop(struct Sound *);
 void fn_8021d654(struct EffectPool *, int *);
 
 void fn_8022b500(struct Entity_8033ACB8 *entity) {
     if (entity->sound) {
-        fn_8018109c(entity->sound);
+        FxHandle_stop(entity->sound);
     }
     if (entity->effectIndex != -1) {
         fn_8021d654(&sda13_m69c0->effects, &entity->effectIndex);

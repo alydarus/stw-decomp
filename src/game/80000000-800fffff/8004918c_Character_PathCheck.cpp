@@ -11,8 +11,8 @@ struct Path { char p0[0x8c]; struct Character *owner; };
 struct Character { char p0[0x450]; Path path; };
 struct World { char p0[0x13906]; u16 x13906; char p13908[0x8]; u16 x13910; };
 extern World D_8038f4f4;
-extern "C" u8 fn_8008a36c(const Path *, const V4 *, const EndPoint *, s16, int, f32);
+extern "C" u8 Path_IsWalkBlocked(const Path *, const V4 *, const EndPoint *, s16, int, f32);
 extern "C" int Character_PathCheck(Character *c, const V4 *from, const EndPoint *to, f32 h) {
     if (D_8038f4f4.x13906 >= D_8038f4f4.x13910) return 2;
-    return fn_8008a36c(&c->path, from, to, -2, 1, h) ? 1 : 0;
+    return Path_IsWalkBlocked(&c->path, from, to, -2, 1, h) ? 1 : 0;
 }

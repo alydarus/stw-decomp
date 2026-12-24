@@ -14,7 +14,7 @@ extern Rnd sda13_m6630;
 extern void *sda13_m6a54;
 extern "C" int Rng_range(Rnd *, int, int);
 extern "C" f32 Rng_float(Rnd *);
-extern "C" void fn_801971fc(void *, V4 *, V3 *);
+extern "C" void SpriteEffectsManager_StartDust_801971fc(void *, V4 *, V3 *);
 extern "C" u8 fn_80280d0c(T *t, f32 dt) {
     if ((t->f28 = t->f28 - dt) <= 0.0f) {
         switch (t->x34) {
@@ -47,7 +47,7 @@ extern "C" u8 fn_80280d0c(T *t, f32 dt) {
             vel.x = 0.0f;
             vel.y = vy;
             vel.z = 0.0f;
-            fn_801971fc(sda13_m6a54, &out, &vel);
+            SpriteEffectsManager_StartDust_801971fc(sda13_m6a54, &out, &vel);
         }
         }
     }

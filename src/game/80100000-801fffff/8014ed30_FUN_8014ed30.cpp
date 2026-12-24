@@ -10,16 +10,16 @@ typedef struct ActivitySlot {
     struct Character *activity_owner;
 } ActivitySlot;
 
-extern "C" void fn_8001e6c4(ActivitySlot *);
-extern "C" void *fn_8001e6fc(int size, ActivitySlot *);
+extern "C" void Activities_Destroy(ActivitySlot *);
+extern "C" void *Activities_placement_new(int size, ActivitySlot *);
 extern "C" void __ct__23Acta3_HydraHeadHitReactFP5Owner(void *, struct Character *);
 
 extern "C" void fn_8014ed30(ActivitySlot *slot)
 {
     void *state;
 
-    fn_8001e6c4(slot);
-    state = fn_8001e6fc(48, slot);
+    Activities_Destroy(slot);
+    state = Activities_placement_new(48, slot);
     if (state)
         __ct__23Acta3_HydraHeadHitReactFP5Owner(state, slot->activity_owner);
 }

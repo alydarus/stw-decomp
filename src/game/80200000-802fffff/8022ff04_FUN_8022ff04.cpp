@@ -57,7 +57,7 @@ struct Character : Entity_8031B858 {
 };
 extern "C" {
 extern EntityManager D_8035b330;
-u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
+u8 Entity_is_enabled(Entity *);       /* it and its parents are enabled */
 void fn_80066840(Entity *);     /* adds it to the list of active ones */
 void EntityManager_trigger(EntityManager *, int id, Entity *by);     /* triggers an entity */
 void Character_SetOrder(Character *, Order *, u8);     /* gives it the order */
@@ -80,7 +80,7 @@ struct InanimateObject : Entity_8031B858 {
     virtual void Trigger(Entity *by);
 };
 void InanimateObject::Trigger(Entity *by) {
-    if (FUN_800669d8(this) && state == 0) {
+    if (Entity_is_enabled(this) && state == 0) {
         Character *c;
         fn_80066840(this);
         EntityManager_trigger(&D_8035b330, x5c, this);

@@ -1,9 +1,9 @@
 /* fn_8022a6a8__FP1T1S @ 8022a6a8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Sets up a destructable from its description S (taken by value, as the catalogue's mangled name says): copies S
  * to +0x40, calls FUN_8022a3cc on its position, puts the position raised by half of S.x20 at +0x7c, prepares the
- * model S.x0 (FUN_80061198, FUN_800611d4, +0x66 = 0, +0x58 = 1), sets +0x3c to -1 and registers the class name
- * chosen by S.x4 (fn_8018383c); the explosive kinds (2 and 4) first allocate a 16-byte object at +0xa0, which
- * init_if_ready_b then initialises.
+ * model S.x0 (Flipbook_Restart, Flipbook_Pause, +0x66 = 0, +0x58 = 1), sets +0x3c to -1 and registers the class name
+ * chosen by S.x4 (Sound_BuildEffectList); the explosive kinds (2 and 4) first allocate a 16-byte object at +0xa0, which
+ * FxHandle_attach_by_id then initialises.
  * Shape from the Xbox counterpart 0x11d100:
  * - S is copied by an operator= (0x11cd70); on the GameCube it is inlined member by member (lfs/stfs for the
  *   floats, lbz/stb for +0x28), which a member V4 with its own operator= gives;
@@ -17,7 +17,7 @@
  *   _CRATE +0x187, _EXPLOSIVE_BUCKET +0x1b2, _HI_EX_BARREL +0x1d0, _POWDER_KEG +0x1ea), as other published files do.
  * Xbox 0x11d16a..0x11d1a7 re-reads the model pointer at +0xc0 (GC +0x8c) for each of its four steps (two calls
  *   0x43f10/0x43f50 on the model, then +0x8e = 0 and +0x80 = 1), as the GC does with +0x8c.
- * Callees use their catalogue symbols (FUN_8022a3cc, FUN_80061198, FUN_800611d4, init_if_ready_b).
+ * Callees use their catalogue symbols (FUN_8022a3cc, Flipbook_Restart, Flipbook_Pause, FxHandle_attach_by_id).
  * Unset read (original): the three-float constructor leaves w unwritten, and GC 8022a77c stores f31, never set in
  *   the body (the prologue only saves it), at +0x88 = w of the raised position.
  * The half is written `/ 2.0f`, which MWCC turns into the multiply by 0.5 (r2 - 0x3a5c); `* 0.5f` loads the two
@@ -69,11 +69,11 @@ struct T {
 extern char D_80308d80[];
 extern char D_8033abf0[];
 extern "C" void fn_8022a3cc(T *t, V4 *v, int n);
-extern "C" void fn_80061198(G *g);
-extern "C" void fn_800611d4(G *g);
-extern "C" void fn_8018383c(char *name, T_38 **head, u32 *out);
+extern "C" void Flipbook_Restart(G *g);
+extern "C" void Flipbook_Pause(G *g);
+extern "C" void Sound_BuildEffectList(char *name, T_38 **head, u32 *out);
 extern "C" void *fn_80268b30(u32 size, char *file, const char *name, int line, u32 align);
-extern "C" void init_if_ready_b(R *r, int a, int b);
+extern "C" void FxHandle_attach_by_id(R *r, int a, int b);
 
 inline void *operator new(unsigned long size, char *file, const char *name, int line, u32 align) {
     return fn_80268b30(size, file, name, line, align);
@@ -84,31 +84,31 @@ extern "C" void fn_8022a6a8(T *t, const S *s) {
     fn_8022a3cc(t, &t->x40.x8, 1);
     t->x7c = t->x40.x8 + V4(0.0f, t->x40.x20 / 2.0f, 0.0f);
     t->x8c = t->x40.x0;
-    fn_80061198(t->x8c);
-    fn_800611d4(t->x8c);
+    Flipbook_Restart(t->x8c);
+    Flipbook_Pause(t->x8c);
     t->x8c->x66 = 0;
     t->x8c->x58 = 1;
     t->x3c = -1;
     switch (t->x40.x4) {
     case 0:
-        fn_8018383c(D_80308d80 + 0x172, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x172, &t->x38, 0);
         break;
     case 1:
-        fn_8018383c(D_80308d80 + 0x187, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x187, &t->x38, 0);
         break;
     case 2:
         t->xa0 = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
-        fn_8018383c(D_80308d80 + 0x1b2, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x1b2, &t->x38, 0);
         break;
     case 3:
-        fn_8018383c(D_80308d80 + 0x1d0, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x1d0, &t->x38, 0);
         break;
     case 4:
         t->xa0 = new (D_8033abf0, D_80308d80 + 0x19a, 0x33, 4) R;
-        fn_8018383c(D_80308d80 + 0x1ea, &t->x38, 0);
+        Sound_BuildEffectList(D_80308d80 + 0x1ea, &t->x38, 0);
         break;
     }
     if (t->xa0) {
-        init_if_ready_b(t->xa0, 0x3b, 0);
+        FxHandle_attach_by_id(t->xa0, 0x3b, 0);
     }
 }

@@ -74,12 +74,12 @@ struct O {
 extern "C" {
 extern float D_80360434[3];
 extern float sda_m7ea4;
-extern void fn_800a0798(O *, int, int);
+extern void Tactics_PostNote40000(O *, int, int);
 extern void fn_800a05a8(O *);
-extern u8 fn_8008a818(void *, float *, V4 *, float *);
+extern u8 Path_ClipMove(void *, float *, V4 *, float *);
 extern void OpenPlace__7TacticsFUcf(O *, u8, float);
-extern void fn_800a0130(O *);
-extern void fn_800a006c(O *, s8, int);
+extern void Tactics_RefreshAllGroups(O *);
+extern void Tactics_RefreshGroup(O *, s8, int);
 void Tactics_Update(O *o);
 }
 inline static float dir(u8 k)
@@ -110,7 +110,7 @@ void Tactics_Update(O *o)
     }
     lim = 0.1f * (float)o->x40;
     if (o->x20 >= lim && (o->x20 > 1.75f * lim || v < lim))
-      fn_800a0798(o, 0, 0);
+      Tactics_PostNote40000(o, 0, 0);
   } else {
     o->x20 = 0.0f;
   }
@@ -143,7 +143,7 @@ void Tactics_Update(O *o)
         ring(&off, k, 1.5f + o->sl[k].x8);
         { V4 *ap = &a->at; set3(&p, ap->x + off.x, ap->y + off.y, ap->z + off.z); }
         p.w = w;
-        if (fn_8008a818(o->x4->x450, o->x4->pos(), &p, &out.x) == 0) {
+        if (Path_ClipMove(o->x4->x450, o->x4->pos(), &p, &out.x) == 0) {
           k = o->x44;
           float r = 1.0f + o->sl[k].x8;
           if (r > 10.0f) OpenPlace__7TacticsFUcf(o, k, 2000.0f);
@@ -163,8 +163,8 @@ void Tactics_Update(O *o)
     }
   }
   if (o->x11c) {
-    if (!o->x128 || o->x120.b1) fn_800a0130(o);
-    else fn_800a006c(o, (s8)o->x44, 0);
+    if (!o->x128 || o->x120.b1) Tactics_RefreshAllGroups(o);
+    else Tactics_RefreshGroup(o, (s8)o->x44, 0);
   }
   o->x44++;
   if ((int)o->x44 >= 8) o->x44 = 0;

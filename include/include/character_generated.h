@@ -55,7 +55,7 @@ struct Character {
     uchar flags23a; /* 0x23a [D] 0x02 = simple damage path (dummy / destructible: Character_TakeSimpleDamage) */
     uchar _pad_23b[0x11];
     Activity activity; /* 0x24c [D] POLYMORPHIC in-place slot, 0x80 bytes: current activity object (see activity.h) */
-    struct Character * activity_owner; /* 0x2cc [D] written by FUN_8001e67c */
+    struct Character * activity_owner; /* 0x2cc [D] written by Activities_InitSlot */
     void * carried_object; /* 0x2d0 [I]  */
     uchar _pad_2d4[0x10];
     float steer[4]; /* 0x2e4 [D] steering target vec4 (activities 5/6/7) */
@@ -73,7 +73,7 @@ struct Character {
     struct Order * order_next; /* 0x544 [I]  */
     struct CombatManager * combat_mgr; /* 0x548 [D] AI manager (AI_MODULES.md) */
     uchar _pad_54c[0x14];
-    void * reaction_table; /* 0x560 [D] squad reaction slots (FUN_801d8fa4) */
+    void * reaction_table; /* 0x560 [D] squad reaction slots (Order_set_reaction) */
     uchar _pad_564[0x1c];
     int hurt_timer; /* 0x580 [I] zeroed on death */
     uchar _pad_584[0x4c];

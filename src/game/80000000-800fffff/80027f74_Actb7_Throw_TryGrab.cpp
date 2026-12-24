@@ -2,9 +2,9 @@
  * fn_801ee234: all 24 direct GC calls to 0x801ee234 test bits 0..7 of the result; Xbox 0x724c7 tests AL.
  * fn_80206120: GC 0x8020612c forwards the seed and bound to 0x8007c1dc, which updates *r3 and returns the signed quotient in r3.
  * fn_8005ab3c: GC 0x80028060 passes owner+0x5f4; 0x8005ab20 loads the word from the same receiver before forwarding it at 0x8005ab28.
- * fn_8001fc3c: GC 0x8001fc50 saves incoming r4, 0x8001fc84 restores it into r5, and 0x80029944 reads +6 from that object.
+ * Activities_StartThrown: GC 0x8001fc50 saves incoming r4, 0x8001fc84 restores it into r5, and 0x80029944 reads +6 from that object.
  * ActorAnimView_CaptureBlendPose: GC 0x800281f4 passes owner+0xe0; 0x8007b3ec reads +0xb8 from that animation object.
- * FUN_800abb38: GC 0x800abb48 saves r3, 0x800abb4c reads +0xcc from r4, and 0x800abb64 defines r5 before use.
+ * MatrixBlock_StartClip: GC 0x800abb48 saves r3, 0x800abb4c reads +0xcc from r4, and 0x800abb64 defines r5 before use.
  * Xbox 0x7249a and 0x725b7 call the bone lookup and animation start. GC 0x80028028..0x8002803c uses signed and unsigned forms of the bone index.
  * GC 0x80028064 passes the stack point buffer; 0x8005ab64 selects a 64-byte entry and 0x8005ab6c sets a three-point loop.
  * GC 0x8002827c..0x80028284 rounds the product to single precision before the subtraction.
@@ -66,9 +66,9 @@ u8 Rage_is_active(char *p);
 double atan2(double, double);
 s32 Rng_int(u32 *seed, s32 n);
 void ActorAnimView_CaptureBlendPose(N *p);
-void FUN_800abb38(N *p, N *q);
+void MatrixBlock_StartClip(N *p, N *q);
 void fn_8015e46c(O *o, u32 snd0, int type);
-void fn_8001fc3c(S24c *t, O *p1, int p2, int p3);
+void Activities_StartThrown(S24c *t, O *p1, int p2, int p3);
 void Actb7_Throw_HurtVictim(A *p);
 }
 
@@ -94,7 +94,7 @@ static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
         f32 end = 0.05f * o->anim.loop_end_frame;
         o->anim.loop_duration = end - o->anim.loop_start;
     }
-    FUN_800abb38(&o->anim, &o->anim);
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 
 extern "C" void Actb7_Throw_TryGrab(A *s)
@@ -188,7 +188,7 @@ extern "C" void Actb7_Throw_TryGrab(A *s)
                         u = 0;
                         break;
                     }
-                    fn_8001fc3c(&s->x18->activity, s->x4, 1, u);
+                    Activities_StartThrown(&s->x18->activity, s->x4, 1, u);
                     s->x5c = s->x18->health_mode;
                     {
                         if (s->x4->anim.clip_id == 0x44) {

@@ -25,8 +25,8 @@ extern "C" void fn_80078a88(void *, int);
 extern const char D_8031cc00[];
 extern const char D_802f97c0[];
 extern char D_8038b774[];
-extern "C" void fn_8019a8f8(const Ob *o, int a, u8 *uv);
-extern "C" void fn_800a92fc(char *src, Handle *out);
+extern "C" void SpriteSheet_GetFrameRect(const Ob *o, int a, u8 *uv);
+extern "C" void SpriteManager_NewKeySet(char *src, Handle *out);
 extern "C" void Set__8ItemListFii(char *src, int id, int tex);
 extern "C" void fn_80268d78(void *p);
 
@@ -42,7 +42,7 @@ extern "C" void LadonEffects_InitSprites(T *t, int n, const Ob *o)
         uv[1] = 0;
         uv[2] = 255;
         uv[3] = 255;
-        fn_8019a8f8(o, 0, uv);
+        SpriteSheet_GetFrameRect(o, 0, uv);
         t->count = (n & 0xffff) * 0x13;
         t->pos = 0;
         t->cursor = 0;
@@ -62,7 +62,7 @@ extern "C" void LadonEffects_InitSprites(T *t, int n, const Ob *o)
         for (int i = 0; i < ((t->count + 7) >> 3); i++) t->used[i] = 0;
         k = 0;
         for (int i = 0; i < t->count; i++) {
-            fn_800a92fc(D_8038b774, &t->entries[i]);
+            SpriteManager_NewKeySet(D_8038b774, &t->entries[i]);
             for (int j = 0; (u32)j < 16 && (u32)k < (u32)(t->count << 4); j++) {
                 Handle *s = &t->entries[i];
                 Handle e;

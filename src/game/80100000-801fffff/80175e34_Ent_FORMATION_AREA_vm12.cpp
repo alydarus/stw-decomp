@@ -8,11 +8,11 @@ struct VT {
 };
 extern "C" {
 M2C_UNK Entity_set_enabled(char **, s32);
-s32 fn_800667dc(char **);
+s32 Entity_is_start_enabled(char **);
 
 void fn_80175e34(char **arg0) {
     ((VT *)arg0)->v2();
-    Entity_set_enabled(arg0, fn_800667dc(arg0));
+    Entity_set_enabled(arg0, Entity_is_start_enabled(arg0));
 }
 
 }

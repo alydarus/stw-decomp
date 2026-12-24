@@ -33,7 +33,7 @@ struct Ent_SET_USE_TARGET : Entity_8031B858 {    /* vtable 0x8032FC7C */
     virtual void f34(Entity *who);
 };
 extern char D_8035b330[];    /* the entity manager */
-extern "C" void fn_80067038(void *manager, int id, Entity *who);
+extern "C" void EntityManager_send_f34(void *manager, int id, Entity *who);
 void Ent_SET_USE_TARGET::f34(Entity *who) {
-    fn_80067038(D_8035b330, x4, who);
+    EntityManager_send_f34(D_8035b330, x4, who);
 }

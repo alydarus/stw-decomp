@@ -37,7 +37,7 @@ struct Link {
         return alive;
     }
 };
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Character;
 struct Bolt { char p0[0x50]; Bits flags; char p51[3]; };
 struct Pattern { virtual void v08(); };
@@ -68,6 +68,6 @@ struct Plasma {
     void StopSound();    /* also inline in 0x80200ee4 and the functions after it */
 };
 void Plasma::StopSound() {
-    if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
+    if (sound.kind && sound.IsAlive()) FxHandle_stop(&sound);
     x74c = 0;
 }

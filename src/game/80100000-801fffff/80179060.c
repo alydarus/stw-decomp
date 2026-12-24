@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef struct { char p[0x18]; int k; char q[0xb0 - 0x1c]; u8 b0; char r[0x120 - 0xb1]; int s[3]; } O;
 extern char *sda_m69c0, *sda_m6a54;
 extern void CL_80214174(char *, int *);
-extern void fn_80193e28(char *, int *);
+extern void SpriteEffectsManager_RemoveEffect(char *, int *);
 void fn_80179060(O *o) {
     int i;
     switch (o->k) {
@@ -63,7 +63,7 @@ void fn_80179060(O *o) {
     default:
         if (o->b0 != 0) {
             for (i = 0; i < 3; i++) {
-                if (o->s[i] != -1) fn_80193e28(sda_m6a54, (int *)((char *)o->s + i * 4));
+                if (o->s[i] != -1) SpriteEffectsManager_RemoveEffect(sda_m6a54, (int *)((char *)o->s + i * 4));
             }
         }
         break;

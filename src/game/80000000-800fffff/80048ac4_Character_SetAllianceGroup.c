@@ -13,7 +13,7 @@ typedef struct { char p[0xc4]; int char_type; char pc8[0x231 - 0xc8]; u8 previou
 extern unsigned D_8038ca98[];
 extern void fn_800ab484(unsigned *, u8, u8);
 extern void fn_8012aa80(Navigator *, int, int, int);
-extern void fn_800a0dc8(void *);
+extern void Tactics_DropFriendlyTargets(void *);
 static inline unsigned hostile(int a, int b) { return (1 << a) & D_8038ca98[(u8)b]; }
 void Character_SetAllianceGroup(O *o, int t) {
     CombatManager *p;
@@ -28,5 +28,5 @@ void Character_SetAllianceGroup(O *o, int t) {
     if (p != 0 && p->x0 != 0 && p->navigator->target != 0) {
         if (!hostile(p->navigator->target->alliance_group, p->navigator->owner->alliance_group)) fn_8012aa80(p->navigator, 0, 1, 0);
     }
-    fn_800a0dc8(o->health);
+    Tactics_DropFriendlyTargets(o->health);
 }

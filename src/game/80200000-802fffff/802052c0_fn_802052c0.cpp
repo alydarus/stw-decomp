@@ -9,7 +9,7 @@
    V4 w is never set: operator+ 0x1ad720 writes three lanes, and the copies 0x1ad6f0 and 0x1446a0 move four, so the key copy
    reads it unset on both builds (operator= copies four lanes, as the final x38 = x6c shows).
    fn_80205a88 never reads its first argument (its exact source names it int u); the DOL passes o there (mr r3, r30), so it is
-   declared as O802052c0 *. On Xbox there is no such call: 0x1447a0 itself calls 0x47f00 (= fn_8006521c) on a global.
+   declared as O802052c0 *. On Xbox there is no such call: 0x1447a0 itself calls 0x47f00 (= Lighting_SetSceneLights) on a global.
    EntityManager is opaque here, as in fn_801283a0; EntityManager_trigger at 0x80066f40. D_804792c0 is unsigned (cmplwi).
    Other names are offsets/addresses. */
 #define INL_NO_SQRT
@@ -53,7 +53,7 @@ extern u32 D_804792c0;
 extern void *D_8047922c;
 extern EntityManager D_8035b330;
 void fn_80205a88(O802052c0 *, I_802052c0 *);
-void fn_801929c0(void *);
+void SpriteEffectsManager_UpdateSampleAndTorchFade(void *);
 void EntityManager_trigger(EntityManager *, int, int);
 }
 
@@ -91,7 +91,7 @@ extern "C" void fn_802052c0(O802052c0 *o) {
         k.x2c = o->x38.x2c + rndi(t * ((f32)o->x6c.x2c - (f32)o->x38.x2c));
         k.x30 = lerp(o->x38.x30, o->x6c.x30, t);
         fn_80205a88(o, &k);
-        if (k.x2c != o->x38.x2c && D_804792c0 != 0) fn_801929c0(D_8047922c);
+        if (k.x2c != o->x38.x2c && D_804792c0 != 0) SpriteEffectsManager_UpdateSampleAndTorchFade(D_8047922c);
         o->xa8++;
         if (o->xa8 > n) {
             o->x38 = o->x6c;

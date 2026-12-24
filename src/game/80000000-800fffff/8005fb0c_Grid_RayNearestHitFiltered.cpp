@@ -32,7 +32,7 @@ struct Cell { char p[0x110]; };
 extern "C" {
 u8 GridWalk_Start(Walk *w, u32 *ix, u32 *iz);
 u8 GridWalk_Next(Walk *w, u32 *ix, u32 *iz);
-u8 fn_80088704(Cell *c, const V3 *p, const V3 *d, Hit *hit, u8 k, float r);
+u8 HullSet_SweepSkip8000(Cell *c, const V3 *p, const V3 *d, Hit *hit, u8 k, float r);
 }
 static inline void Clamp(float &v) {
     if (v < 0.0f) v = 0.0f;
@@ -56,14 +56,14 @@ struct Grid {
     Cell cells[40][40];
     u8 Search(float r, const V3 *p, const V3 *d, Hit *hit, u8 k, int *steps, Walk &w, u32 &ix, u32 &iz, Hit &best,
               int &n, u8 &found, u8 &done) {
-        if (fn_80088704(&cells[ix][iz], p, d, hit, k, r)) {
+        if (HullSet_SweepSkip8000(&cells[ix][iz], p, d, hit, k, r)) {
             best = *hit;
             found = 1;
         }
         while (!done) {
             n++;
             done = GridWalk_Next(&w, &ix, &iz);
-            if (fn_80088704(&cells[ix][iz], p, d, hit, k, r)) {
+            if (HullSet_SweepSkip8000(&cells[ix][iz], p, d, hit, k, r)) {
                 if (hit->x14 < best.x14) best = *hit;
                 found = 1;
             }

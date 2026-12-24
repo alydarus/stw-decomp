@@ -1,5 +1,5 @@
 /* fn_8008d9cc @ 8008d9cc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Also defines FUN_8008d978 @ 8008d978 (21 words, exact), the unit's sort entry point and the only caller.
+ * Also defines SortItems @ 8008d978 (21 words, exact), the unit's sort entry point and the only caller.
  * Classic median-of-three quicksort with a cut-off (as in Weiss' textbook): 8008e33c picks the pivot and parks it
  * at hi - 1, the two scans use the caller's compare, and runs shorter than `cutoff` are left to the insertion sort
  * 8008e274, which the entry point runs over the whole range afterwards (8008d9b0: count = hi + 1).
@@ -33,9 +33,9 @@ struct S {
 typedef u8 (*Cmp)(const E *, const E *);
 
 E fn_8008e33c(S *s, E *a, int lo, int hi, Cmp cmp);
-extern "C" void fn_8008e274(S *s, E *a, int n, Cmp cmp);
+extern "C" void InsertionSortItems(S *s, E *a, int n, Cmp cmp);
 
-extern "C" inline void fn_8008e1e4(S *s, E *a, const int &i, const int &j) {
+extern "C" inline void SwapItems(S *s, E *a, const int &i, const int &j) {
     s->spare = a[i];
     a[i] = a[j];
     a[j] = s->spare;
@@ -52,15 +52,15 @@ extern "C" inline void fn_8008d9cc(S *s, E *a, int lo, int hi, Cmp cmp, const in
             }
             if (i >= j)
                 break;
-            fn_8008e1e4(s, a, i, j);
+            SwapItems(s, a, i, j);
         }
-        fn_8008e1e4(s, a, i, hi - 1);
+        SwapItems(s, a, i, hi - 1);
         fn_8008d9cc(s, a, lo, i - 1, cmp, cutoff);
         fn_8008d9cc(s, a, i + 1, hi, cmp, cutoff);
     }
 }
 
-extern "C" void FUN_8008d978(S *s, E *a, int lo, int hi, Cmp cmp, int cutoff) {
+extern "C" void SortItems(S *s, E *a, int lo, int hi, Cmp cmp, int cutoff) {
     fn_8008d9cc(s, a, lo, hi, cmp, cutoff);
-    fn_8008e274(s, a, hi + 1, cmp);
+    InsertionSortItems(s, a, hi + 1, cmp);
 }

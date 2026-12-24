@@ -22,13 +22,13 @@ typedef struct Pool {
     char pages[4];
 } Pool;
 
-void fn_8019a768(char *pages, Page *page);
+void PageTable_RemoveUse(char *pages, Page *page);
 
 static inline u32 *SlotW(Page *page) { return &page->sprites[page->slot].w; }
 
 void fn_80293720(Particle *particle, Pool *pool) {
     if (*SlotW(particle->page) != 0xffffffff) {
         *SlotW(particle->page) = -1;
-        fn_8019a768(pool->pages, particle->page);
+        PageTable_RemoveUse(pool->pages, particle->page);
     }
 }

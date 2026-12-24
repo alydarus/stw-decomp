@@ -20,12 +20,12 @@ struct Tm {
     void upd();
     void setX(float f);
 };
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 void Tm::setX(float f) {
     prep(this);
     xa4 = f;
     m40 = ident();
     m40.m[5] = xa4;
     upd();
-    FUN_800abb38(this, this);
+    MatrixBlock_StartClip(this, this);
 }

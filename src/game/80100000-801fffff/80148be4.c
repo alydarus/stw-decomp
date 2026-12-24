@@ -22,7 +22,7 @@ extern char *sda_m7538;
 typedef struct CL { char d[0x110]; } CL;
 extern u8 fn_80085eb8(void *, const V4 *, V4 *, R *, int, float);
 extern void Grid_GetHeight(void *, V4 *, float *);
-extern u8 fn_80086d28(void *, V4 *, V4 *, R *, int, float);
+extern u8 HullSet_SweepVertical(void *, V4 *, V4 *, R *, int, float);
 static inline void set3(V4 *d, float x, float y, float z) { d->x = x; d->y = y; d->z = z; }
 void fn_80148be4(T *t, const V4 *p, float dt)
 {
@@ -79,7 +79,7 @@ void fn_80148be4(T *t, const V4 *p, float dt)
     {
         unsigned jx = (int)(320.0f + t->xb4.x);
         unsigned jz = (int)(320.0f + t->xb4.z);
-        if (fn_80086d28(&((CL (*)[40])sda_m7538)[jx >> 4][jz >> 4], &t->xb4, &v2, &r, 3, 0.0f)) {
+        if (HullSet_SweepVertical(&((CL (*)[40])sda_m7538)[jx >> 4][jz >> 4], &t->xb4, &v2, &r, 3, 0.0f)) {
             t->xb4.y = r.p.y + w;
         }
     }

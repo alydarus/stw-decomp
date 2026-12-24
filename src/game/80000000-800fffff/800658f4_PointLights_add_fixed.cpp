@@ -25,7 +25,7 @@ struct PointLights {
 };
 
 extern "C" {
-void fn_80065b7c(PointLights *l, int index, const Vec4 *position, f32 range);
+void PointLights_AddToGrid(PointLights *l, int index, const Vec4 *position, f32 range);
 u16 PointLights_add_fixed(PointLights *l, const Vec4 *position, const Vec4 *colour, f32 range);
 }
 
@@ -43,7 +43,7 @@ u16 PointLights_add_fixed(PointLights *l, const Vec4 *position, const Vec4 *colo
     light->colour.w = colour->w;
     light->active = 0;
     index = l->flaming_count + l->fixed_used;
-    fn_80065b7c(l, index, position, range);
+    PointLights_AddToGrid(l, index, position, range);
     l->fixed_used++;
     return index;
 }

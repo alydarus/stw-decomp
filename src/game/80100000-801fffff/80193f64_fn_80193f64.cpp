@@ -1,5 +1,5 @@
 /* fn_80193f64 @ 80193f64  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
- * Rewritten from its structural twin 80194284 (src/game/80100000-801fffff/80194284_call_slot_method.cpp),
+ * Rewritten from its structural twin 80194284 (src/game/80100000-801fffff/80194284_SpriteEffectsManager_IsPointInEffect.cpp),
  * in the earlier public revision e42a817. Calls slot 11 (vtable offset 0x34) of the pool that owns the handle;
  * the wrapper passes its trailing arguments on unchanged (no register moved before the bctrl). */
 /* Names: count, slot[500] and effect[500] with type, id and system as in 80194014; the debug overlay 8019ad50 prints

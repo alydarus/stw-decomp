@@ -53,7 +53,7 @@ static const char *modelDatabaseText[] = {
     "static geometry master settings", "static geometry master names", "static geometry master entities",
 };
 
-extern "C" void fn_800632a0(void *models);
+extern "C" void ModelDatabase_Free(void *models);
 extern "C" void strncpy(char *dst, const char *src, u32 n);
 
 /* owned array: pointer and element count */

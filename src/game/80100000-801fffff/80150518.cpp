@@ -14,7 +14,7 @@ static inline void loopN(Owner *o, int st, int k) {
     o->t3 = o->t1;
     o->n2 = o->n + k;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct X { char p[0x54]; B8 f54; };
 struct V { float x, y, z, w; };
@@ -26,7 +26,7 @@ extern float sda13_m7e28;
 struct OwnerX { char p[0x348]; int x348; };
 struct A1 : Activity { char p10[0x28 - 0x10]; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; A1(); };
 extern "C" void fn_80150518(A1 *a) {
-    if (a->h.valid()) fn_8018109c(&a->h);
+    if (a->h.valid()) FxHandle_stop(&a->h);
     loopN(a->owner, 0x1f, 5);
     ((OwnerX *)a->owner)->x348 = 0;
     {

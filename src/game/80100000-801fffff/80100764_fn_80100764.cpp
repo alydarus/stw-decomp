@@ -14,8 +14,8 @@ extern "C" void *fn_80101270(void *, int, int, int);
 extern "C" void *fn_801011dc(void *, int, int, int);
 extern "C" void fn_801011ec(void *, void *);
 extern "C" void fn_80101158(void *, void *);
-extern "C" void fn_801adb28(void *);
-extern "C" void fn_801ad90c(void *);
+extern "C" void SaveGame_InitDefaults(void *);
+extern "C" void SaveConfig_InitDefaults(void *);
 extern "C" void fn_80100764(void) {
     char c0[4], c1[4], c2[4], c3[4], c4[4];
     fn_8010056c(&g1_80478c68, 0x7fff);
@@ -26,6 +26,6 @@ extern "C" void fn_80100764(void) {
     fn_801011ec(&gc[2], fn_80101270(c2, 0, 0, 255));
     fn_801011ec(&gc[3], fn_80101270(c3, 255, 255, 0));
     fn_80101158(&gc[4], fn_801011dc(c4, 255, 255, 255));
-    fn_801adb28(go1);
-    fn_801ad90c(go2);
+    SaveGame_InitDefaults(go1);
+    SaveConfig_InitDefaults(go2);
 }

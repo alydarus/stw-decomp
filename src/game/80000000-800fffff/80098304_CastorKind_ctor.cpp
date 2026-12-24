@@ -16,8 +16,8 @@ extern char D_8031af98[];
 extern u8 sda_m72db;
 extern H *sda_m72d4;
 extern Z *sda_m72d8;
-extern void fn_8008e79c(void *);
-extern void fn_80084964(char *, int **);
+extern void CharacterKind_ctor(void *);
+extern void TextureSet_Load(char *, int **);
 extern void idx_8020e104(void *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
@@ -94,7 +94,7 @@ inline M::M() {
         strcpy(path, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
         strcat(path, "ENV.TM2");
         h = 0;
-        fn_80084964(path, &h);
+        TextureSet_Load(path, &h);
         (*h)++;
         p = fn_80268b30(8, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {

@@ -8,11 +8,11 @@ typedef struct S802279b4 {
     u8 x20;
 } S802279b4;
 extern char D_8038CA98[];
-M2C_UNK fn_800ab4d8(M2C_UNK, u8, s32);
+M2C_UNK AllianceGroups_SetLimit(M2C_UNK, u8, s32);
 
 void fn_802279b4(S802279b4 *arg0) {
     arg0->x1c = (s32) (arg0->x1c + 1);
     if ((u8) arg0->x20 != 0) {
-        fn_800ab4d8(((s32)D_8038CA98), arg0->x14, arg0->x1c);
+        AllianceGroups_SetLimit(((s32)D_8038CA98), arg0->x14, arg0->x1c);
     }
 }

@@ -51,9 +51,9 @@ int Character_ApplyDamage(Ch *, u32, Ch *, int);
 u8 Character_TakeSimpleDamage(Ch *, u32, Ch *);
 void Score_fatality(char *, u8, int);
 void fn_8015e46c(Ch *, int, int);
-void fn_801cee08(Ch *);
-void fn_801cef68(Ch *);
-void fn_801cf01c(Ch *);
+void Speech_react_to_hit(Ch *);
+void Speech_say_line5_if_near(Ch *);
+void Speech_say_line6_if_near(Ch *);
 void Character_SpawnHitEffects(Ch *, Ch *, bool, f32);
 void Character_StartImpactReaction(Ch *, u16, Ch *, V3 *, int);
 }
@@ -96,13 +96,13 @@ extern "C" void Character_TakeImpact(Ch *c, u16 type, Ch *src, u32 dmg, u8 fx)
         if (!killed) {
             fn_8015e46c(c, 0xf, -1);
             if (src) {
-                if (src == sda_m7708) fn_801cee08(c);
-                else fn_801cef68(src);
+                if (src == sda_m7708) Speech_react_to_hit(c);
+                else Speech_say_line5_if_near(src);
             }
         } else {
             fn_8015e46c(c, 0x2b, -1);
             if (src) {
-                fn_801cf01c(src);
+                Speech_say_line6_if_near(src);
                 if (src->anim_id == 0x66) fn_8015e46c(c, 0x2f, -1);
                 else fn_8015e46c(c, 0x11, -1);
             } else {

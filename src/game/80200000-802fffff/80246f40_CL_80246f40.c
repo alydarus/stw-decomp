@@ -7,12 +7,12 @@ typedef struct S80246f40 {
     void *xc;
 } S80246f40;
 extern int sda13_m6a54;
-void fn_80193e28(int, int);
+void SpriteEffectsManager_RemoveEffect(int, int);
 void fn_80246f40(S80246f40 *p) {
     char *e; int z = 0; int i;
     for (i = z; i < p->x4; i++) {
         e = ((char **)p->xc)[i];
-        fn_80193e28(sda13_m6a54, (int)(e + 0xc));
+        SpriteEffectsManager_RemoveEffect(sda13_m6a54, (int)(e + 0xc));
         *(int *)(e + 0x10) = z;
     }
     p->x4 = 0;

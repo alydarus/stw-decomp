@@ -31,8 +31,8 @@ typedef struct A {
 extern B *sda_m7708;
 extern void fn_8015a234(B *, A *);
 extern void fn_8015e46c(A *, int, int);
-extern void fn_801cee08(A *);
-extern void fn_801cef68(B *);
+extern void Speech_react_to_hit(A *);
+extern void Speech_say_line5_if_near(B *);
 extern void CountAttack__7TacticsFP9Character(void *, B *);
 extern void Character_notify_ai_of_hit(A *, B *, int);
 extern void Highlight_StartFlash(void *);
@@ -50,8 +50,8 @@ void Character_TakeLadderHit(A *a, B *b, C *c, u8 f6, u8 f7) {
     if (!a->flags23a.a6) {
         fn_8015e46c(a, 0xf, -1);
         if (b) {
-            if (b == sda_m7708) fn_801cee08(a);
-            else fn_801cef68(b);
+            if (b == sda_m7708) Speech_react_to_hit(a);
+            else Speech_say_line5_if_near(b);
         }
     }
     CountAttack__7TacticsFP9Character(a->health, b);

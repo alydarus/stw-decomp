@@ -35,12 +35,12 @@ struct Entity {
 };
 
 extern "C" u8 fn_80066434(char *);
-extern "C" Entity *fn_80066610(char *);
+extern "C" Entity *Entity_get_target(char *);
 
 int fn_8022e1f0(char *self, int arg) {
     int result = 0;
     if (fn_80066434(self) && !reinterpret_cast<Entity_8033B798 *>(self)->triggered) {
-        if (fn_80066610(self)->s64(arg)) result = 1;
+        if (Entity_get_target(self)->s64(arg)) result = 1;
     }
     return result;
 }

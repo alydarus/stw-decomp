@@ -3,19 +3,19 @@
  * visits +0x154 before +0. The unsigned item loops free each pointer, then the code clears the slot
  * and all later aliases in the same array. The two counters have different scopes (r26 and r27).
  * Both paths repeat a null check before releasing the array and the list (80162d54..68, 80162ddc..f0).
- * FUN_80063e80 uses the catalogue name and the V * parameter from signatures_800.csv. At 80063e94..ac
+ * NameArray_Free uses the catalogue name and the V * parameter from signatures_800.csv. At 80063e94..ac
  * it frees the pointer at +0 and clears +0 and +4. The callers here index +0 as an array of pointers. */
 #include "match/ctx.h"
 
 typedef struct V { void **data; int n; } V;
 typedef struct O { V *x0[85]; V *x154[85]; } O;
 
-void fn_80063e80(V *t);
+void NameArray_Free(V *t);
 void fn_80268d78(void *);
 
 static inline void destroy(V *v) {
     if (v) {
-        fn_80063e80(v);
+        NameArray_Free(v);
         fn_80268d78(v);
     }
 }

@@ -23,8 +23,8 @@ extern M D_803e2f14[];
 extern void *sda_m6a54;
 extern void WeaponVolume_world_points_single(int *, V4 *, M *);
 extern void WeaponVolume_world_points(int *, int, V4 *, M *);
-extern void fn_80197cb8(void *, V4 *, f32, f32);
-extern void fn_80197388(void *, V3 *);
+extern void SpriteEffectsManager_StartImpact_80197cb8(void *, V4 *, f32, f32);
+extern void SpriteEffectsManager_StartDust_80197388(void *, V3 *);
 static inline M *bone(T *t, const A *a, int v) {
     u8 k;
     if (t == 0) return D_803e2f14;
@@ -79,6 +79,6 @@ void fn_802220e0(int unused, A *p, A *a) {
             m.w = w;
         }
     }
-    fn_80197cb8(sda_m6a54, &m, 0.2f, 0.3f);
-    fn_80197388(sda_m6a54, &p->x14);
+    SpriteEffectsManager_StartImpact_80197cb8(sda_m6a54, &m, 0.2f, 0.3f);
+    SpriteEffectsManager_StartDust_80197388(sda_m6a54, &p->x14);
 }

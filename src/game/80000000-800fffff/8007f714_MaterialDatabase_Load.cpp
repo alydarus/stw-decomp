@@ -54,7 +54,7 @@ struct WStr { char *p; };
 extern "C" {
 void fn_80007d68(WStr *, const char *);
 char *fn_80008ab0(WStr *);
-void fn_80007fb4(WStr *, int);
+void WString_dtor(WStr *, int);
 void Debug_Printf(const char *, ...);
 }
 typedef struct S20 { int a[8]; } S20;
@@ -68,11 +68,11 @@ void MaterialDatabase_load_layers(u8 **);
 void OSCheckActiveThreads(void);
 void MaterialDatabase_LoadGeometry(u8 **);
 void MaterialDatabase_LoadMaterials(u8 **);
-int fn_80080d84(int *, int *);
-void fn_80084964(char *, H **);
+int MaxIntRef(int *, int *);
+void TextureSet_Load(char *, H **);
 void GXLoadTexObj(S20 *, int);
 char *fn_802cd05c(const char *, const char *);
-void fn_80084530(void);
+void TextureSets_SetClampWrap(void);
 }
 extern char D_80318028[];
 extern u8 D_803671c4[];
@@ -111,7 +111,7 @@ static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
-    fn_80007fb4(&s, -1);
+    WString_dtor(&s, -1);
 }
 extern "C" int MaterialDatabase_Load(void *self, char *name) {
     char path[0x200];
@@ -151,11 +151,11 @@ extern "C" int MaterialDatabase_Load(void *self, char *name) {
     a = rfind(path, '\\');
     b = rfind(path, '/');
     {
-        int k = fn_80080d84(&a, &b);
+        int k = MaxIntRef(&a, &b);
         if (k != -1) scpy(path + k + 1, "textures.tpl");
     }
     h = 0;
-    fn_80084964(path, &h);
+    TextureSet_Load(path, &h);
     {
         H4 *c = h->x4;
         u32 i;
@@ -169,6 +169,6 @@ extern "C" int MaterialDatabase_Load(void *self, char *name) {
     fn_80268d78(p);
     fn_80006ed4(0x8000);
     fn_80006ed4(0x8000);
-    if (fn_802cd05c(name, "fe_")) fn_80084530();
+    if (fn_802cd05c(name, "fe_")) TextureSets_SetClampWrap();
     return 0;
 }

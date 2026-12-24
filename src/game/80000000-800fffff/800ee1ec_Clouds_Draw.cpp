@@ -2,7 +2,7 @@
    AI-generated. While on, builds the spinner's matrix: a copy of the static identity, uniform scale, a turn
    about x by the spinner angle and about y by a global angle, advances the angle by 0.001 * rate and wraps it
    into one turn (2*pi times the rounded quotient), adds the origin offset to the translation column and stores
-   the matrix before handing the object to fn_800808b8.
+   the matrix before handing the object to DrawList_AddTransformed.
    Evidence: the guarded 16-store init of 8034c0fc behind the r13 byte flag is the shared matrix and guard
    also accessed at 80095d8c; the 64-byte copies are struct assignments (lwz/lwzu loop x8); the scale writes
    m33 before and after the other 15 elements in the DOL's column order. Rows 1/2 sit in r30/r29 across cos/sin
@@ -56,7 +56,7 @@ extern f32 sda_m7e4c;
 extern f32 sda_m701c;
 extern f32 sda_m7020;
 extern Origin D_803849c8;
-void fn_800808b8(Spin *s, int *k);
+void DrawList_AddTransformed(Spin *s, int *k);
 void Clouds_Draw(Spin *s);
 }
 
@@ -110,5 +110,5 @@ void Clouds_Draw(Spin *s)
     m.m[1][3] += sda_m7020;
     m.m[2][3] += D_803849c8.z;
     s->mtx = m;
-    fn_800808b8(s, &s->xc);
+    DrawList_AddTransformed(s, &s->xc);
 }

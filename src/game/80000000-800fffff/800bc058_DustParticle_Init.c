@@ -80,7 +80,7 @@ typedef struct
 } X;
 extern float sda_m7524;
 extern char sda_m6630;
-extern void fn_8019a710(int *, E *);
+extern void PageTable_AddUse(int *, E *);
 extern u8 Rng_range(void *, int, int);
 inline static void setcol(u8 *d, C4 c, u8 f)
 {
@@ -109,7 +109,7 @@ inline static void init(O *o, const P *p, V3 *pos)
 void DustParticle_Init(O *o, const T *t, V3 pos, P p, X *x)
 {
   u32 c;
-  fn_8019a710(&x->xc, o->x14);
+  PageTable_AddUse(&x->xc, o->x14);
   c = p.x6;
   init(o, &p, &pos);
   c |= c << 16;

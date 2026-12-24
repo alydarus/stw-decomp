@@ -16,11 +16,11 @@ typedef struct {
     Mtx mtx;    /* 0x19f0 */
     u8 on;    /* 0x1a30 */
 } O;
-extern void fn_800808b8(Link *, char *);
+extern void DrawList_AddTransformed(Link *, char *);
 void BeowulfKind_DrawBoneModel(O *o) {
     if (o->skel != 0 && o->on != 0) {
         Bone bone = BONE_9;
         o->mtx = o->skel->bones[bone];
-        fn_800808b8(&o->head, o->xc);
+        DrawList_AddTransformed(&o->head, o->xc);
     }
 }

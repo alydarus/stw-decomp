@@ -9,7 +9,7 @@ extern "C" {
 extern int sda13_m7504;
 void Order_UseBallista_SetTarget(int, int, int, int, int);
 void Show__8MessagesFiUiiUif(int, int, int, int, int, f32);
-int fn_80191bec(int);
+int Ent_BALLISTA3_GetDismountText(int);
 }
 /* An order with a grab object (+0x5c); 80038f24 gets the same object (its owner is +0x20). The two offsets of the
    copy loop stay live into the call of slot 44 (r5/r6 in the DOL), so they are passed on as the lifter found them. */
@@ -45,7 +45,7 @@ extern "C" void Order_UseBallista_OnEnter(Order *o, Order *from) {
     o->taken = o->owner->v44((int)from, offHalf, offWord);
     if (o->taken != 0) {
         Order_UseBallista_SetTarget((int)o, (int)o->owner, 0, 1, 0);
-        Show__8MessagesFiUiiUif(sda13_m7504 + 6856, fn_80191bec(o->x5c), 0, 2, 0, 0.0f);
+        Show__8MessagesFiUiiUif(sda13_m7504 + 6856, Ent_BALLISTA3_GetDismountText(o->x5c), 0, 2, 0, 0.0f);
         o->x88 = 0.0f;
     }
     o->x80 = 0;

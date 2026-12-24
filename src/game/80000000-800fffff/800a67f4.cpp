@@ -12,7 +12,7 @@ struct Character {
     int anim_frame_end, anim_id;
     unsigned char looping : 1, b6 : 7; char pad3[0x30c - 0x1b1]; unsigned char c0 : 5, c5 : 1, c6 : 2; };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 struct BF { unsigned char a : 1, f6 : 1, f5 : 1, c : 5; };
 struct Activity {
     unsigned short flags;
@@ -44,5 +44,5 @@ D_8031bba8::D_8031bba8(Character *o) : Activity(o, 0x5e) {
     o->loop_start = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->loop_duration = e - o->loop_start; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }

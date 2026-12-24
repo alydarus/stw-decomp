@@ -12,8 +12,8 @@ typedef struct {
     SpriteStore store;
 } TwinkleEffect;
 
-void fn_80199f00(SpriteStore *store);
+void SpriteStore_QueuePages(SpriteStore *store);
 
 void fn_8022038c(TwinkleEffect *list) {
-    fn_80199f00(&list->store);
+    SpriteStore_QueuePages(&list->store);
 }

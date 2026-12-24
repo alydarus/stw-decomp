@@ -45,12 +45,12 @@ extern Grid *sda_m7538;
 extern float sda_m7b70;
 extern char D_804494e8[];    /* the bone of a unit that holds nothing */
 extern char D_8035b330[];
-int fn_8006a8f0(void *, Unit *, const void *, int, int, Unit *, u8, int, const void *);
+int EntityManager_spawn_pickup(void *, Unit *, const void *, int, int, Unit *, u8, int, const void *);
 u8 fn_802596e8(Ring *, int kind);
 char *fn_80043ff4(void *, u32);
 void Character_SetOrder(void *, void *, u8);
-void fn_8001e6c4(void *);
-u32 fn_8001e6fc(int, void *);
+void Activities_Destroy(void *);
+u32 Activities_placement_new(int, void *);
 void *__ct__10D_8033dfa4FP5OwnerUc(u32, void *, u8);
 void fn_80022bb8(void *, int);
 int fn_80259338(Ring *ring, u8 countOnly, float r);
@@ -104,15 +104,15 @@ int fn_80259338(Ring *ring, u8 countOnly, float r) {
                                 body->a1 = 1;
                                 body->a4 = 1;
                                 body[1].a3 = 1;
-                                fn_8001e6c4(body);
-                                u32 q = fn_8001e6fc(0x18, u->flags24c);
+                                Activities_Destroy(body);
+                                u32 q = Activities_placement_new(0x18, u->flags24c);
                                 if (q) __ct__10D_8033dfa4FP5OwnerUc(q, u->activity_owner, 1);
                                 fn_80022bb8(u->flags24c, 0);
                                 Bone *bone = WeaponBone(ring->owner);
                                 from = bone->Column(3);
                                 dir = bone->Column(2);
                                 dir *= sda_m7b70;
-                                fn_8006a8f0(D_8035b330, ring->owner, &from, 0x21, 0xa, u, 1, 0, &dir);
+                                EntityManager_spawn_pickup(D_8035b330, ring->owner, &from, 0x21, 0xa, u, 1, 0, &dir);
                                 if (++ring->hits >= ring->maxHits) {
                                     ring->done = 1;
                                     return found;

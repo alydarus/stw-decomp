@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 /* 80128b64: picks a new target for an AI fighter: keeps the current one when it is in range and free, else searches twice
-   through fn_800a2594 (far band first, then the near one), else walks the candidate list backwards.
+   through Tactics_NextFighter (far band first, then the near one), else walks the candidate list backwards.
    who() and dst() read entry i of the two parallel lists. */
 typedef struct 
 {
@@ -45,7 +45,7 @@ typedef struct
   char p28[4];
   Ch *target;
 } A;
-extern "C" Ch *fn_800a2594(L *l, u8 *st, Ch *c);
+extern "C" Ch *Tactics_NextFighter(L *l, u8 *st, Ch *c);
 extern "C" u8 fn_8012b0ac(A *a, Ch *c, float r);
 extern "C" void fn_80125968(A *a, Ch *c, int k, float f);
 inline static u8 full(A *a, Ch *c)
@@ -78,7 +78,7 @@ extern "C" int fn_80128b64(A *a)
   p = 0;
   do
   {
-    p = fn_800a2594(&a->owner->health, &st, p);
+    p = Tactics_NextFighter(&a->owner->health, &st, p);
     if (!p)
       break;
     if (p != a->target && fn_8012b0ac(a, p, 144.0f) && p->dist_sq > 36.0f && p->dist_sq < 100.0f && !full(a, p))
@@ -92,7 +92,7 @@ extern "C" int fn_80128b64(A *a)
   p = 0;
   do
   {
-    p = fn_800a2594(&a->owner->health, &st, p);
+    p = Tactics_NextFighter(&a->owner->health, &st, p);
     if (!p)
       break;
     if (p != a->target && fn_8012b0ac(a, p, 144.0f) && p->dist_sq > 9.0f && p->dist_sq < 100.0f && !full(a, p))

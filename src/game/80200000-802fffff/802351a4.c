@@ -9,7 +9,7 @@ typedef struct { char p[0x20]; E *x20; A4 x24; AX x2c; char x34[8]; char x3c[8];
 extern char D_8030a650[];
 extern void Allocate__9Vec4ArrayFUii(A4 *, unsigned, int);
 extern void entity_classes_torch_new_80235768(AX *, unsigned, int);
-extern void init_if_ready_b(X *, int, int);
+extern void FxHandle_attach_by_id(X *, int, int);
 extern void fn_800706f4(void *, int, char *);
 extern void PtrArray_Alloc_active_characters(void *, unsigned, char *);
 static inline void cp(V4 *d, V4 s) { d->x = s.x; d->y = s.y; d->z = s.z; d->w = s.w; }
@@ -21,7 +21,7 @@ void fn_802351a4(O *o, const V4 *src, E *x, unsigned n) {
     entity_classes_torch_new_80235768(&o->x2c, n, 0);
     for (i = 0; i < n; i++) {
         { V4 *d = &o->x24.p[i]; const V4 *s = &src[i]; d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
-        init_if_ready_b(&o->x2c.p[i], 0x3e, 0);
+        FxHandle_attach_by_id(&o->x2c.p[i], 0x3e, 0);
     }
     k = 0;
     for (i = 0; i < n; i++) {

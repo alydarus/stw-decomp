@@ -6,16 +6,16 @@ typedef struct { u8 pad[0x24]; int x24; u8 pad28[0x10]; } E80291a18;
 typedef struct { int x0; int x4; E80291a18 *x8; E80291a18 **xc; } S80291a18;
 
 extern void *D_8047922c;
-extern u8 neg_minus_one(void *, int);
-extern void fn_80194014(void *, int *, u8);
+extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
+extern void SpriteEffectsManager_StopEffect(void *, int *, u8);
 
 void fn_80291a18(S80291a18 *l, int *ip) {
     E80291a18 *e = &l->x8[*ip];
     int i;
     E80291a18 **a;
     E80291a18 *t;
-    if (neg_minus_one(D_8047922c, e->x24)) {
-        fn_80194014(D_8047922c, &e->x24, 1);
+    if (SpriteEffectsManager_IsValidHandle(D_8047922c, e->x24)) {
+        SpriteEffectsManager_StopEffect(D_8047922c, &e->x24, 1);
     }
     for (i = 0; i < l->x4; i++) {
         if (l->xc[i] == e) {

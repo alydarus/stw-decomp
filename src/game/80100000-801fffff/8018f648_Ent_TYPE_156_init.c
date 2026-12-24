@@ -30,10 +30,10 @@ extern struct {
     Node *nodes;
 } D_80359CE0;
 
-void fn_8018f6e8(BallistaDesc *, const BallistaDesc *);
+void Ent_BALLISTA3_CopyRecord(BallistaDesc *, const BallistaDesc *);
 
 void fn_8018f648(Ballista3 *ballista, const BallistaDesc *desc) {
-    fn_8018f6e8(&ballista->desc, desc);
+    Ent_BALLISTA3_CopyRecord(&ballista->desc, desc);
     ballista->base = &D_80359CE0.nodes[ballista->desc.baseIndex];
     ballista->spin = &D_80359CE0.nodes[ballista->desc.spinIndex];
     ballista->tilt = &D_80359CE0.nodes[ballista->desc.tiltIndex];

@@ -11,10 +11,10 @@ typedef struct Entity_80340148 {
 } Entity_80340148;
 
 void fn_8015f5c4(Effect **, const char *);
-void fn_8018383c(const char *, Effect **, int);
+void Sound_BuildEffectList(const char *, Effect **, int);
 
 void fn_8028d7f4(Entity_80340148 *e, int v, int unused) {
     e->x18 = v;
-    fn_8018383c("MISSION_FAILED", &e->effect, 0);
+    Sound_BuildEffectList("MISSION_FAILED", &e->effect, 0);
     fn_8015f5c4(&e->effect, "MISSION_FAILED");
 }

@@ -7,7 +7,7 @@ struct Tm { char d[0x10]; };
 struct E { char pad[0xe0]; Tm tm; char pad2[0x194 - 0xf0]; int anim_frame; float anim_time; float anim_rate; char pad3[0x1ac - 0x1a0]; int anim_id; unsigned char looping : 1, b6 : 7; char pad4[0x23a - 0x1b1]; unsigned char x0 : 6, flag : 1, x1 : 1; };
 struct B0 { int a; E *e; int b; };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 extern "C" void Restore__17Activity_8031C08CFv(void *);
 struct Activity : B0 { virtual ~Activity(); virtual void v1() = 0; virtual void v2() = 0; };    /* vtable 0x8031BC48: both 0 */
 struct Der_8031c08c : Activity {
@@ -24,7 +24,7 @@ struct Der_8031c08c : Activity {
             c->anim_time = time;
             c->anim_rate = 1.0f;
             c->anim_frame = (int)(c->anim_time / 0.05f);
-            c->looping = 0; FUN_800abb38(&c->tm, &c->tm);
+            c->looping = 0; MatrixBlock_StartClip(&c->tm, &c->tm);
         }
     }
 };

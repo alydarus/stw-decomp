@@ -9,7 +9,7 @@ typedef struct { F f0; F f1; char p2[0x108 - 2]; Track track; } P;
 typedef struct { char p[0xbc]; P *progress; char pc0[0x310 - 0xc0]; char health[0x44]; } Q;
 typedef struct { char p0[4]; Q *owner; char p8[0x3a - 8]; F f3a; } O;
 extern void ScoreCounters_SetAction(Track *, int);
-extern void fn_800a0798(void *, int, int);
+extern void Tactics_PostNote40000(void *, int, int);
 int Act20_Attack_Begin(O *o, int k) {
     if (!o->f3a.e) {
         if (!o->owner->progress->f0.f) {
@@ -19,7 +19,7 @@ int Act20_Attack_Begin(O *o, int k) {
     ScoreCounters_SetAction(&o->owner->progress->track, 0xf);
     if (k == 0x40 || k == 0x4b) {
         o->f3a.d = 0;
-        fn_800a0798(o->owner->health, 0, 1);
+        Tactics_PostNote40000(o->owner->health, 0, 1);
     }
     o->owner->progress->f1.a = 0;
     return k;

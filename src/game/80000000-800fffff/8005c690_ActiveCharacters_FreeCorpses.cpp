@@ -39,7 +39,7 @@ struct O { char p[8]; E *characters; char pc[0xa8 - 0xc]; W *kinds[0x55]; char p
 extern "C" {
 extern char D_803c8678[];
 void Character_Deactivate(E *);
-void fn_801bd950(char *, E *);
+void Burns_RemoveCharacter(char *, E *);
 void ActiveCharacters_FreeCorpses(O *o);
 }
 void ActiveCharacters_FreeCorpses(O *o) {
@@ -50,7 +50,7 @@ void ActiveCharacters_FreeCorpses(O *o) {
         o->corpse_count--;
         k = e->char_type;
         Character_Deactivate(e);
-        fn_801bd950(D_803c8678, e);
+        Burns_RemoveCharacter(D_803c8678, e);
         if (!e->flags239.a2) o->active--;
         o->kinds[k]->Remove(e);
         if ((unsigned)(e - o->characters) >= o->reserved) {

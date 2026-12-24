@@ -16,12 +16,12 @@ struct Hd {
 };
 struct Bank { char p0[0xc]; int xc; };
 struct O { Bank *bank; char p4[0x10]; Hd *slot; void release(); };
-extern "C" void fn_8019a768(int *, Hd *);
+extern "C" void PageTable_RemoveUse(int *, Hd *);
 void O::release() {
     for (u32 i = 0; i < 1; i++) {
         if (slot->word(i) != 0xffffffff) {
             slot->word(i, 0xffffffff);
-            fn_8019a768(&bank->xc, slot);
+            PageTable_RemoveUse(&bank->xc, slot);
         }
     }
 }

@@ -66,7 +66,7 @@ extern void WeaponVolume_world_points_single(Ani *, M44 *, M44 *);
 extern void WeaponVolume_world_points(Ani *, int, M44 *, M44 *);
 extern void SetMoveGoal__8ActivityFRC4Vec4(A *, V4 *);
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
+extern void MatrixBlock_StartClip(void *, void *);
 inline static void init0(A *s, Owner *o, int z, int one)
 {
     u16 *h = (u16 *)s;
@@ -119,7 +119,7 @@ inline static void play(Owner *a, int s, f32 t, f32 r, u8 loop)
             a->anim_loop_duration = d - a->anim_loop_start;
         }
     }
-    FUN_800abb38(a->anim, a->anim);
+    MatrixBlock_StartClip(a->anim, a->anim);
 }
 A *__ct__17Activity_800b2828FP9CharacterP9Character(A *s, Owner *o, Owner *t)
 {

@@ -1,7 +1,7 @@
 /* near2_8017cd40 @ 8017cd40  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, clean rewrite of a nearauto match)
  * Xbox pair 0x12ae40. Sound stop: it clears the two state bits of +0x30 (Xbox clears both with one and 0xfc), releases
  * the handle at +0x38 through the manager at sda13_m69c0 (+0x104) and, if the voice at +0x3c is still streaming,
- * stops it (fn_8018109c). On Xbox the streaming test works from the voice itself (this = +0x3c, flag at +8, stream
+ * stops it (FxHandle_stop). On Xbox the streaming test works from the voice itself (this = +0x3c, flag at +8, stream
  * pointer at +0xc), as here. The voice and its id are passed to the ownership test as arguments, which is why the DOL
  * loads both before the first comparison (0x8017cdb0/0x8017cdb4).
  * Grey decision: SoundStream_is_active keeps its published s32 return type; the DOL tests only the low byte
@@ -32,7 +32,7 @@ typedef struct Sound {
 extern Mgr *sda13_m69c0;
 extern "C" void CL_80219838(void *handles, int *h);
 extern "C" s32 fn_80264810(Stream *s);
-extern "C" void fn_8018109c(Voice *v);
+extern "C" void FxHandle_stop(Voice *v);
 
 static inline u8 stream_owned(Stream *st, Voice *v, u32 id)
 {
@@ -65,6 +65,6 @@ extern "C" void near2_8017cd40(Sound *s)
         CL_80219838(sda13_m69c0->handles, &s->handle);
     }
     if (voice_streaming(&s->voice)) {
-        fn_8018109c(&s->voice);
+        FxHandle_stop(&s->voice);
     }
 }

@@ -4,7 +4,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 s32 __ct__10D_803305acFv(s32);
-M2C_UNK fn_801d2664(s32);
+M2C_UNK Ent_GENERIC_CHAT_MANAGER_load_sounds(s32);
 s32 fn_80268b30(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 s32 fn_80271b20(void *loader, void *context) {
@@ -14,6 +14,6 @@ s32 fn_80271b20(void *loader, void *context) {
     if (var_r31 != 0) {
         var_r31 = __ct__10D_803305acFv(var_r31);
     }
-    fn_801d2664(var_r31);
+    Ent_GENERIC_CHAT_MANAGER_load_sounds(var_r31);
     return var_r31;
 }

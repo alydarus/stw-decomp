@@ -10,7 +10,7 @@ typedef struct {
     void **active;
     char store[0x1c];
 } Pool;
-void fn_80199f00(char *);
+void SpriteStore_QueuePages(char *);
 void fn_8024c828(Pool *pool) {
-    fn_80199f00(pool->store);
+    SpriteStore_QueuePages(pool->store);
 }

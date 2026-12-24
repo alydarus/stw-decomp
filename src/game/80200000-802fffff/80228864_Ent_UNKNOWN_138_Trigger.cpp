@@ -58,7 +58,7 @@ struct EntityManager {
 };
 extern "C" {
 extern EntityManager D_8035b330;
-u8 fn_80066998(Entity *);       /* its parents are enabled */
+u8 Entity_parent_allows(Entity *);       /* its parents are enabled */
 Entity *EntityManager_get_entity_mapped(EntityManager *, int id);
 }
 /* vtable 0x8033a548 */
@@ -68,7 +68,7 @@ struct ResponseTrigger : Entity {
     void Trigger();     /* +0x18 */
 };
 void ResponseTrigger::Trigger() {
-    if (!fn_80066998(this)) return;
+    if (!Entity_parent_allows(this)) return;
     Responder *s = EntityManager_get_entity_mapped(&D_8035b330, target)->vb4();
     if (s) {
         Response *t = s->v15c();

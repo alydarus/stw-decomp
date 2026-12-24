@@ -24,7 +24,7 @@ struct Character {
     B8 state30c;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 static inline void loop(Character *o, int st) {
     if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
     o->anim_id = st;
@@ -35,7 +35,7 @@ static inline void loop(Character *o, int st) {
     o->anim_time_prev = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->anim_frame_err = e - o->anim_time_prev; }
-    FUN_800abb38(&o->anim, &o->anim);
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 struct Activity {
     unsigned short flags;

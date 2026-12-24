@@ -8,7 +8,7 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern W *sda_m7538;
 extern f32 fabsf_ptr(f32 *);
-extern u8 fn_800601dc(W *, V3 *, V4 *, int, int, f32);
+extern u8 Grid_SegmentIsBlocked(W *, V3 *, V4 *, int, int, f32);
 static inline f32 My_sqrtf(f32 x) {
     const double _half = .5;
     const double _three = 3.0;
@@ -100,5 +100,5 @@ int Grid_CanCameraSee(void * __restrict unused, V3 * __restrict a, const V3 * __
         fabsf_ptr(&t3);
     }
 done:
-    return !fn_800601dc(sda_m7538, a, &d, 1, 0, 0.0f);
+    return !Grid_SegmentIsBlocked(sda_m7538, a, &d, 1, 0, 0.0f);
 }

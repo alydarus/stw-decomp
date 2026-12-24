@@ -17,11 +17,11 @@ typedef struct {
     int x8;
     E802934bc **xc;
     u8 pad10[0xc];
-    /* dec_first and its callees read +0, +4, +8 and +0xc of this object */
+    /* PageTable_RemoveUse and its callees read +0, +4, +8 and +0xc of this object */
     U8019a768 x1c;
 } S802934bc;
 extern u8 fn_80293a18__FP1PUcf(E802934bc *, u8, f32);
-extern void fn_8019a768(U8019a768 *, H80288e44 *);
+extern void PageTable_RemoveUse(U8019a768 *, H80288e44 *);
 static inline u32 *H80288e44_xc(H80288e44 *h) {
     return &h->x0[h->x6].xc;
 }
@@ -35,7 +35,7 @@ void fn_802934bc(S802934bc *p, u8 a, f32 b) {
             e = p->xc[i];
             if (*H80288e44_xc(e->x14) != 0xffffffffu) {
                 *H80288e44_xc(e->x14) = 0xffffffffu;
-                fn_8019a768(&p->x1c, e->x14);
+                PageTable_RemoveUse(&p->x1c, e->x14);
             }
             if (p->x6 != i) {
                 E802934bc *t = p->xc[p->x6];

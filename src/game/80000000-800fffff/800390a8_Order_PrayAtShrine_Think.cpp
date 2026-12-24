@@ -94,7 +94,7 @@ struct A
 extern "C" void Entity_trigger_self(A *);
 extern "C" void Character_SetOrder(O *, int, int);
 extern "C" u8 fn_80264810(H *);
-extern "C" void fn_80180b20(unsigned int *, char *);
+extern "C" void FxHandle_play(unsigned int *, char *);
 extern "C" u8 fn_80233294(K *);
 extern "C" void fn_802332a4(K *, O *);
 extern "C" void Activities_StopPray(S24c *);
@@ -136,7 +136,7 @@ extern "C" void Order_PrayAtShrine_Think(A *a)
         if (h->active || (h->x0 && fn_80264810(h))) ok = 1;
       }
     } else ok = 0;
-    if (!ok) fn_80180b20(&a->x5c, a->x20->pos);
+    if (!ok) FxHandle_play(&a->x5c, a->x20->pos);
   }
   a->x58 -= D_80360434[1];
   {

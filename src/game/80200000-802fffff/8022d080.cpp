@@ -9,13 +9,13 @@ struct M { char p[0xc]; float xc; char p10[0xc]; float x1c; char p20[0xc]; float
 struct E { char p[8]; W *x8; u8 bc; char pd[7]; M *x14; char p18[0x54 - 0x18]; u8 b54; u8 b55; char p56[0x64 - 0x56]; float x64; char p68[0xc]; float x74; char p78[0xc]; float x84; char p88[0x98 - 0x88]; u8 b98; };
 struct O { char p[0x80]; int x80; u8 b84; };
 extern "C" E *D_8038d280[];
-extern "C" void fn_801cfc08(O *);
+extern "C" void Entity_803301E8_OnEnable(O *);
 extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(W **);
 static inline void set(V4 *p, float x, float y, float z, float w) { p->x = x; p->y = y; p->z = z; p->w = w; }
 extern "C" void fn_8022d080(O *o) {
     float w;
-    fn_801cfc08(o);
+    Entity_803301E8_OnEnable(o);
     if (o->b84) {
         E *e = (E *)((char *)D_8038d280[0] + o->x80 * 0xa4);
         RigidBody_Reset(e);

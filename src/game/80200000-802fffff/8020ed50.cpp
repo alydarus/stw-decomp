@@ -16,7 +16,7 @@ struct H { X *x0; char p4[2]; u16 h6; };
 struct S { s8 c; };
 struct O { char *x0; char p4[4]; S s; char p9[0x24 - 9]; H *x24; };
 extern "C" {
-void fn_8019a768(char *, H *);
+void PageTable_RemoveUse(char *, H *);
 int fn_8020ee80(S *);
 int fn_8020eef4(S *);
 int fn_8020ef44(S *);
@@ -27,7 +27,7 @@ int fn_8020ed50(O *o) {
         S *s = &o->s;
         if (--s->c <= 0) {
             *(u32 *)&o->x24->x0->pt[o->x24->h6].w = 0xffffffff;
-            fn_8019a768(o->x0 + 0xc, o->x24);
+            PageTable_RemoveUse(o->x0 + 0xc, o->x24);
             return 0;
         }
         o->x24->x0->col.at(o->x24->h6).a += fn_8020ee80(s);

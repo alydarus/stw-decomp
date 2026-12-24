@@ -3,7 +3,7 @@
 typedef struct E { int idx; int h; unsigned k; } E;
 typedef struct L { int p0; int cnt; E *arr; E **items; } L;
 extern int D_8047922c;
-void fn_80193e28(int, int *);
+void SpriteEffectsManager_RemoveEffect(int, int *);
 static inline int find(L *l, unsigned id) {
     int i;
     for (i = 0; i < l->cnt; i++) {
@@ -17,7 +17,7 @@ int fn_8024a734(L *l, unsigned id) {
     E *e;
     if (ix != -1) {
         e = &l->arr[ix];
-        fn_80193e28(D_8047922c, &e->h);
+        SpriteEffectsManager_RemoveEffect(D_8047922c, &e->h);
         e->k = 0;
         return 1;
     }

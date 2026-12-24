@@ -18,12 +18,12 @@ struct Activity {
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
 struct Sound { u32 id, started; };
-extern "C" void fn_8018109c(Sound *);    /* stops the sound */
+extern "C" void FxHandle_stop(Sound *);    /* stops the sound */
 struct Act39_ShieldAction : Activity {    /* vtable 0x80318234, destructor 0x8008317c */
     int x10, x14;
     Sound sound;
     virtual ~Act39_ShieldAction() {
-        if (sound.started) fn_8018109c(&sound);
+        if (sound.started) FxHandle_stop(&sound);
     }
 };
 struct Act46_ShieldBash : Act39_ShieldAction {    /* vtable 0x80318220 */

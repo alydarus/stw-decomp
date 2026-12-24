@@ -9,7 +9,7 @@ typedef struct { int x0; int x4; char p8[4]; E **xc; } O;
 extern void *sda_m6a54;
 extern C4 sda2_m40e8;
 extern void fn_80159b1c(int, V4 *);
-extern int fn_8019705c(void *, const V4 *);
+extern int SpriteEffectsManager_StartDeathfog(void *, const V4 *);
 static inline void init(E *e, const V4 *v, int z) {
     int i;
     C4 c;
@@ -32,7 +32,7 @@ int fn_80210c8c(O *o, const V4 *v) {
     if (o->x4 < o->x0) {
         E *e = o->xc[o->x4];
         fn_80159b1c(0x72, &e->v1b48);
-        e->xc = fn_8019705c(sda_m6a54, v);
+        e->xc = SpriteEffectsManager_StartDeathfog(sda_m6a54, v);
         init(e, v, 0);
         e->xbc = 0.0f;
         e->x11c = 0.0f;

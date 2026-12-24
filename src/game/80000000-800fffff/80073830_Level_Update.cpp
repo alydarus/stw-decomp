@@ -39,37 +39,37 @@ extern CS D_803d837c;
 extern AU D_80447ecc;
 extern DT D_80360434;
 long long OSGetTime(void);   /* OSGetTime: OSTime is signed (the DOL divides with __div2i) */
-void fn_80006890(void);
+void Dvd_ShowErrorScreen(void);
 void fn_80080908(void *, int);
 void fn_80124c84(void *, int);
-void fn_800656f4(void *);
+void Lighting_Update(void *);
 void SceneLighting_Update(void *);
 void SceneLighting_Apply(void *);
 void CharacterLighting_EndFrame(void);
 int fn_8023ebe4(void *);
 void Update_pads(void *, int);
 void fn_8023ea44(void *);
-void fn_80088c8c(GXColor *, int);
-void fn_80060d64(void);
-void fn_80060dc4(void);
+void Profiler_Mark(GXColor *, int);
+void CharacterKinds_CallTable0(void);
+void CharacterKinds_CallTable1(void);
 void RigidBodies_Update(void *);
 void ActiveCharacters_UpdateNeighbours(void *);
 void fn_80161eb4(void *);
 void ActiveCharacters_SeparateNeighbours(void *);
 void fn_80161fb8(void *);
-void fn_801ab764(void *, u8);
-void fn_8019433c(void *, u8);
+void EffectsManager_Update(void *, u8);
+void SpriteEffectsManager_Update(void *, u8);
 void fn_80200dbc(void *);
 void FUN_8028b648(void *);
-void fn_80060e38(void);
-void fn_8018a250(void *, u8);
-void fn_801bad00(void *);
+void CharacterKinds_CallTable2(void);
+void WeaponTrails_Update(void *, u8);
+void Projectiles_Update(void *);
 void fn_80080c20(void *);
 void fn_802556d0(void *);
 void PathSlots_StartFrame(void *);
-void fn_800670c0(void *);
-void fn_801bd890(void *);
-void fn_801f7068(void *);
+void EntityManager_Update(void *);
+void Burns_Update(void *);
+void EffectSet_update(void *);
 void AreaAttack_Update(void *);
 void ActiveCharacters_UpdateActivities(void *);
 void ActiveCharacters_Update(void *);
@@ -85,7 +85,7 @@ void fn_8016598c(void *);
 void Camera_update_view_matrix(void *);
 void call_pool_init(void);
 void fn_80124b18(void *);
-void fn_80081f48(void);
+void Frame_DrawOverlays(void);
 float Time_GetFrameLength(void *, int);
 }
 static inline u8 paused(PS *s) {
@@ -103,7 +103,7 @@ static inline void mark(u8 r, u8 g, u8 b) {
     c.r = r;
     c.g = g;
     c.b = b;
-    fn_80088c8c(&c, 0);
+    Profiler_Mark(&c, 0);
 }
 extern "C" int Level_Update(G *g) {
     static TI last;
@@ -111,12 +111,12 @@ extern "C" int Level_Update(G *g) {
     u32 t = OSGetTime() / (*(u32 *)0x800000f8 / 4);
     if (t != last.n) {
         last.n = t;
-        fn_80006890();
+        Dvd_ShowErrorScreen();
     }
     fn_80080908(D_80365d8c.xcc, 1);
     if (!paused(s = &sda_m7068)) {
         fn_80124c84(D_803a8210, 0);
-        fn_800656f4(D_8035a138);
+        Lighting_Update(D_8035a138);
         SceneLighting_Update(D_8038d9e0);
         SceneLighting_Apply(D_8038d9e0);
     } else {
@@ -137,9 +137,9 @@ extern "C" int Level_Update(G *g) {
     Update_pads(&D_80365d8c, fn_8023ebe4(&D_80447ecc));
     fn_8023ea44(&D_80447ecc);
     mark(255, 0, 0);
-    fn_80060d64();
+    CharacterKinds_CallTable0();
     mark(200, 100, 100);
-    fn_80060dc4();
+    CharacterKinds_CallTable1();
     mark(50, 50, 50);
     if (!paused(s)) {
         RigidBodies_Update(D_8038d280);
@@ -156,10 +156,10 @@ extern "C" int Level_Update(G *g) {
     }
     mark(0, 255, 0);
     mark(0, 0, 0);
-    fn_80060e38();
+    CharacterKinds_CallTable2();
     mark(255, 0, 0);
     { M3 *p = &D_803c6124x; p->upd(active(s)); }
-    if (!paused(s)) fn_801bad00(D_803c76ec);
+    if (!paused(s)) Projectiles_Update(D_803c76ec);
     fn_80080c20(D_80365d8c.xcc);
     mark(0, 255, 0);
     mark(0, 0, 0);
@@ -167,9 +167,9 @@ extern "C" int Level_Update(G *g) {
     mark(0, 255, 0);
     if (!paused(s)) {
         PathSlots_StartFrame(D_8038f4f4);
-        fn_800670c0(&D_8035b330);
-        fn_801bd890(D_803c8678);
-        fn_801f7068(D_803d5988);
+        EntityManager_Update(&D_8035b330);
+        Burns_Update(D_803c8678);
+        EffectSet_update(D_803d5988);
         mark(0, 255, 0);
         AreaAttack_Update(D_8038d6b8);
         mark(50, 190, 50);
@@ -195,7 +195,7 @@ extern "C" int Level_Update(G *g) {
     call_pool_init();
     fn_80124b18(D_803a8210);
     mark(0, 0, 255);
-    fn_80081f48();
+    Frame_DrawOverlays();
     if ((D_803a64dc.xf4 && !paused(s)) || D_80447ecc.x203) sda_m7920 = 1;
     mark(255, 255, 255);
     g->x240 = Time_GetFrameLength(&D_80365d8c, 1);

@@ -5,9 +5,9 @@ typedef unsigned int u32;
 typedef struct { int x0; float f[8]; int x24; u8 x28; int x2c; int x30; u8 x34; u8 x35; } E;
 typedef struct { char p[0x38]; E **x38; char q[0x44 - 0x3c]; u32 x44; u32 x48; } O;
 extern void *sda_m6a54;
-extern u8 fn_8019676c(void *);
+extern u8 SpriteEffectsManager_HasFreePickupEffect(void *);
 int fn_8017a888(O *o, const E *e) {
-    if (fn_8019676c(sda_m6a54) && o->x48 + o->x44 < 20) {
+    if (SpriteEffectsManager_HasFreePickupEffect(sda_m6a54) && o->x48 + o->x44 < 20) {
         E *d = o->x38[o->x48];
         d->x0 = e->x0;
         d->f[0] = e->f[0];

@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 extern char D_803A871C[];
 typedef struct Ent75 { u8 x0[0x14]; f32 x14; f32 x18; } Ent75;
-u8 FUN_800669d8(Ent75 *);
+u8 Entity_is_enabled(Ent75 *);
 void fn_801472f0(void *, f32, f32, f32);
 void fn_801711b8(Ent75 *e) {
-    if (FUN_800669d8(e) != 0) {
+    if (Entity_is_enabled(e) != 0) {
         fn_801472f0(D_803A871C, e->x14, e->x18, -1.0f);
     }
 }

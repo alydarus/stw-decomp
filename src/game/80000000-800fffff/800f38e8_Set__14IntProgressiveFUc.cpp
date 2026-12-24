@@ -7,7 +7,7 @@ struct FakeInt {
     virtual void Set(unsigned char);
 };
 
-extern "C" void fn_80005ca0(int);
+extern "C" void Video_SetProgressive(int);
 
 struct IntProgressive : FakeInt {
     virtual void Set(unsigned char v);
@@ -16,10 +16,10 @@ struct IntProgressive : FakeInt {
 void IntProgressive::Set(unsigned char v) {
     switch (v) {
     case 0:
-        fn_80005ca0(0);
+        Video_SetProgressive(0);
         break;
     case 1:
-        fn_80005ca0(1);
+        Video_SetProgressive(1);
         break;
     }
     FakeInt::Set(v);

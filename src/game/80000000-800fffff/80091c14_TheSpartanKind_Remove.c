@@ -4,12 +4,12 @@
 #include "match/character_kind.h"
 
 extern char D_803C6124[];
-void FUN_8018a790(char *, void *character);
+void WeaponTrails_Release(char *, void *character);
 
 void TheSpartanKind_Remove(TheSpartanKind *kind, void *character) {
     kind->character = 0;
     if (kind->colour_entry != 0) {
-        FUN_8018a790(D_803C6124, character);
+        WeaponTrails_Release(D_803C6124, character);
         kind->colour_entry = 0;
     }
 }

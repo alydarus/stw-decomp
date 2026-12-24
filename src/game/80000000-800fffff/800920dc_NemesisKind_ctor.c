@@ -13,7 +13,7 @@ extern char D_803197c0[];
 extern char D_8031af98[];
 extern ModelChoice D_802f3fd8;
 extern char D_80359ce0[];
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern void idx_8020c7f8(SkinMesh *);
 extern void fn_8020c844(SkinMesh *, char *, int);
@@ -75,7 +75,7 @@ NemesisKind *NemesisKind_ctor(NemesisKind *o) {
     char sbuf[0x80];
     char *suffix;
     void *p;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SharedTextures_ctor(&o->textures);
     SetVtable(&o->base, D_8031b6b0);
     o->textures.file = 0;

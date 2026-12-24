@@ -75,13 +75,13 @@ extern "C" char FontTable_dtor[];
 extern "C" char *strcpy(char *, const char *);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" char *fn_80008ab0(T *);
-extern "C" void fn_80007fb4(T *, int);
+extern "C" void WString_dtor(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void __construct_array(void *, char *, char *, int, int);
 extern "C" void PageArray_Alloc(void *, int, int);
-extern "C" void fn_800a93c0(char *, char *, int);
+extern "C" void SpriteManager_NewKeySetOfKind(char *, char *, int);
 /* loads the pages of the font */
-static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) fn_800a93c0(D_8038b774, p->pages + i * 8, p->textureId); }
+static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) SpriteManager_NewKeySetOfKind(D_8038b774, p->pages + i * 8, p->textureId); }
 extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) {
     u32 i;
     o->id = a;
@@ -110,7 +110,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     strcpy(buf, name);
     fn_80007d68(&tmp, name);
     f.OpenRead(fn_80008ab0(&tmp));
-    fn_80007fb4(&tmp, -1);
+    WString_dtor(&tmp, -1);
     f.Read(o->widths, 0x200);
     Close__10PackedFileFv(&f);
     PageArray_Alloc(&o->pages, 0x39, 0);

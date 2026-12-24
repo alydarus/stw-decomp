@@ -14,8 +14,8 @@ typedef struct Item {
     int xc;
 } Item;
 extern s32 sda13_m6a54;
-u8 fn_80194284(s32, s32, void *, f32);
+u8 SpriteEffectsManager_IsPointInEffect(s32, s32, void *, f32);
 
 u8 fn_8027988c(Item *item, void *point, f32 radius) {
-    return fn_80194284(sda13_m6a54, item->handle, point, radius);
+    return SpriteEffectsManager_IsPointInEffect(sda13_m6a54, item->handle, point, radius);
 }

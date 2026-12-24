@@ -21,19 +21,19 @@ typedef struct {
 
 extern void *sda13_m6a54;
 extern u8 fn_80066434(SampledEffect *);
-extern u8 fn_800667dc(SampledEffect *);
+extern u8 Entity_is_start_enabled(SampledEffect *);
 extern void fn_8015a14c(int, const void *, int);
-extern void fn_80180b20(Sound *, const Vec4 *);
-extern int fn_80195060(void *, const Vec4 *, int, int, PointList *, int);
+extern void FxHandle_play(Sound *, const Vec4 *);
+extern int SpriteEffectsManager_StartSampledEffect(void *, const Vec4 *, int, int, PointList *, int);
 
 void fn_80234b04(SampledEffect *effect)
 {
     if (fn_80066434(effect) && effect->handle == -1) {
         if (effect->sound) {
             fn_8015a14c(0x3c, &effect->position, 0);
-            fn_80180b20(effect->sound, &effect->position);
+            FxHandle_play(effect->sound, &effect->position);
         }
-        effect->handle = fn_80195060(sda13_m6a54, &effect->position, effect->effectId,
-                                     effect->stripIndex, effect->points, !fn_800667dc(effect));
+        effect->handle = SpriteEffectsManager_StartSampledEffect(sda13_m6a54, &effect->position, effect->effectId,
+                                     effect->stripIndex, effect->points, !Entity_is_start_enabled(effect));
     }
 }

@@ -14,9 +14,9 @@ struct O { char p0[0x44]; int x44; char p48[4]; int x4c; char p50[0xc]; int x5c;
 extern char D_803c8678[];
 extern "C" {
 void Light__5BurnsFP9Charactersfi(void *, X *, int, float, int);
-void fn_801be180(void *, X *, int, float, int);
+void Burns_StartGassed(void *, X *, int, float, int);
 void Character_ApplyDamage(X *, int, int, int);
-void fn_801bde3c(void *, X *);
+void Burns_Restart(void *, X *);
 void Character_RumbleShort(X *);
 void Character_Gib(X *, X *);
 void fn_8015e46c(X *, int, int);
@@ -50,17 +50,17 @@ extern "C" void fn_8022dbd8(O *o, X *k) {
     o->xb0[idx] = 0.0f;
     o->x5c++;
     if (o->x4c == 1) Light__5BurnsFP9Charactersfi(D_803c8678, o->x60[idx], 0, 6.0f, 0);
-    if (o->x4c == 2) fn_801be180(D_803c8678, o->x60[idx], 0, 6.0f, 0);
+    if (o->x4c == 2) Burns_StartGassed(D_803c8678, o->x60[idx], 0, 6.0f, 0);
     x = o->x60[idx];
     switch (o->x4c) {
     case 0:
     case 1:
         Character_ApplyDamage(x, o->x44, 0, 1);
-        fn_801bde3c(D_803c8678, o->x60[idx]);
+        Burns_Restart(D_803c8678, o->x60[idx]);
         break;
     case 2:
         Character_ApplyDamage(x, o->x44, 0, 1);
-        fn_801bde3c(D_803c8678, o->x60[idx]);
+        Burns_Restart(D_803c8678, o->x60[idx]);
         break;
     }
     if (x->fb8()) Character_RumbleShort(x);

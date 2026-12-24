@@ -6,7 +6,7 @@ extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern char *sda_m72f0;
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern void idx_8020c7f8(SkinMesh *);
 extern char *strcpy(char *, const char *);
@@ -56,7 +56,7 @@ HydraKind *HydraKind_ctor(HydraKind *o, int k) {
     char buf[0x100];
     void *p;
     int i;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SharedTextures_ctor(&o->list.first);
     SetVtable(&o->base, D_8031b4a8);
     o->list.last = 0;

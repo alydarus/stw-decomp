@@ -31,8 +31,8 @@ struct Activity {
 };
 extern char D_803c6124[];
 extern "C" {
-void fn_8018a870(void *, Character *);
-void fn_8018a99c(void *, Character *);
+void WeaponTrails_Stop(void *, Character *);
+void WeaponTrails_StopTemporary(void *, Character *);
 }
 /* vtable 80311bc0 */
 struct Activity_80311bc0 : Activity {
@@ -42,8 +42,8 @@ Activity_80311bc0::~Activity_80311bc0() {
     Character *c = owner;
     c->flags5d1.b6 = 0;
     if (c->flags5d1.b7) {
-        if (c->character != 0) fn_8018a99c(D_803c6124, c);
-        else fn_8018a870(D_803c6124, c);
+        if (c->character != 0) WeaponTrails_StopTemporary(D_803c6124, c);
+        else WeaponTrails_Stop(D_803c6124, c);
     }
     owner->attack_target = 0;
     owner->flags235.b3 = 0;

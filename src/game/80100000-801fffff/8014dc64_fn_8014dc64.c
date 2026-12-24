@@ -39,7 +39,7 @@ typedef struct Fade {
 extern f32 D_80360434[3];
 extern void *sda_m69c0;
 extern char D_80448bc0[];
-void fn_801ab838(void *hud, Ch *c, int level);
+void EffectsManager_ExplodeAtBone(void *hud, Ch *c, int level);
 Squad *fn_80155e18(void);
 void child_list_update(Squad *s, u8 a);
 void fn_802556a0(void *snd, int a);
@@ -84,7 +84,7 @@ void fn_8014dc64(Fade *f)
     f->step_time = 0.15f;
     if (!is_type_a(f->ch)) f->level -= 2;
     else f->level -= 2;
-    fn_801ab838(sda_m69c0, f->ch, f->level);
+    EffectsManager_ExplodeAtBone(sda_m69c0, f->ch, f->level);
     reset_from(f, 0);
     level = f->level;
     if (level < 4) {

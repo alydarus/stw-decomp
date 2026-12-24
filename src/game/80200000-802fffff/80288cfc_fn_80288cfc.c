@@ -1,6 +1,6 @@
 /* fn_80288cfc @ 80288cfc  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; review and fixes: Claude Opus 5.5); polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * GC 80288d0c..80288d1c indexes sprites at stride 0x24 without a bounds check.
- * Rewritten from its structural twin 801fe548 (src/game/80100000-801fffff/801fe548.c), in the earlier public revision e42a817.
+ * Rewritten from its structural twin 801fe548 (src/game/80100000-801fffff/801fe548_SparkEffects_remove.c), in the earlier public revision e42a817.
  * Slot 4 override in one of the 24 pool vtables of the 0x8031cbb4 family: releases entry idx through
  * fn_80288e44, then takes it out of the live list items[0..used) by swapping with the last one. The list loop is an
  * inlined function: 802935c8 contains the same loop after its inlined release, and written in place the loop

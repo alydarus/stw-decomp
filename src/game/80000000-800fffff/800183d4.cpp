@@ -57,7 +57,7 @@ extern f32 sda_m7fc8;
 extern void *g_player;
 extern "C" float fabsf_ptr(float *);
 extern "C" double atan2(double, double);
-extern "C" void fn_8001bf00(f32 *, f32 *, f32 *);
+extern "C" void clamp_float(f32 *, f32 *, f32 *);
 struct Ent;
 struct Rig { char p0[0xc]; Ent *anims[0x184]; };     /* skeleton_generated.h */
 struct Ent {
@@ -195,7 +195,7 @@ void A_800183d4::Update() {
                 static f32 k = 0.5f;
                 if (x30 - x2c < 0.01f) x38 += D_80360434[1];
                 else x38 -= D_80360434[1];
-                fn_8001bf00(&x38, &sda_m7fc8, &k);
+                clamp_float(&x38, &sda_m7fc8, &k);
                 if (x38 >= k && g_player != target(owner)) {
                     x18 = *OX(owner, 0x578, f32 *);
                     x18 += 0.01f;

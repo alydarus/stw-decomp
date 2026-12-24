@@ -16,6 +16,6 @@ struct B {
     char p24[0x58 - 0x24];
     TriggerPosition prev;
 };
-extern "C" int fn_801cf734(A *);
+extern "C" int Entity_803301E8_enabled_this_frame(A *);
 
 #endif

@@ -1,6 +1,6 @@
-/* G3 handle model: H::valid() (801b9f98 family); release = fn_8018109c */
+/* G3 handle model: H::valid() (801b9f98 family); release = FxHandle_stop */
 struct H;
-extern "C" void fn_8018109c(H *);
+extern "C" void FxHandle_stop(H *);
 extern "C" u8 fn_80264810(void *);
 struct Q {
     u32 w0; char p[0x74]; H *owner; char pad[6]; u16 h82; u32 id;
@@ -20,4 +20,4 @@ struct H {
         return false;
     }
 };
-static inline void rel(H *h) { if (h->obj && h->valid()) fn_8018109c(h); }
+static inline void rel(H *h) { if (h->obj && h->valid()) FxHandle_stop(h); }

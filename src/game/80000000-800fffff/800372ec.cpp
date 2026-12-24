@@ -35,17 +35,17 @@ extern char D_803a871c[];
 extern float sda2_m7c70;
 extern char *sda_m7504;
 void *SceneLighting_RestoreColour(void *);
-void fn_80191f9c(float);
-void fn_801f71f4(void *);
-void fn_801d3dcc(void *, Pl *);
+void BallistaCamera_SetPullBack(float);
+void EffectSet_stop_beam(void *);
+void Ent_KILLZONE_remove_owner(void *, Pl *);
 void fn_80020ddc(BF *, int);
 void Activities_StartBallistaGetOff(BF *, Ct *);
 void fn_80147070(void *);
-int fn_80191bec(Ct *);
+int Ent_BALLISTA3_GetDismountText(Ct *);
 void Remove__8MessagesFiUii(void *, int, int, int);
 u8 fn_80264810(Q *);
-void fn_8018109c(H *);
-void fn_801911f4(Ct *, int);
+void FxHandle_stop(H *);
+void Ent_BALLISTA3_Dismount(Ct *, int);
 }
 static inline u8 valid(H *h) {
     if (!h->x8.b0) return 0;
@@ -65,11 +65,11 @@ void A::upd(int a) {
     Pl *p;
     if (x60) {
         SceneLighting_RestoreColour(D_8038d9e0);
-        fn_80191f9c(sda2_m7c70);
+        BallistaCamera_SetPullBack(sda2_m7c70);
     }
-    if (x5c->x44 == 2) fn_801f71f4(D_803d5988);
+    if (x5c->x44 == 2) EffectSet_stop_beam(D_803d5988);
     if (x70) {
-        fn_801d3dcc(x70, x20);
+        Ent_KILLZONE_remove_owner(x70, x20);
         x70 = 0;
         x64 = 0;
     }
@@ -86,10 +86,10 @@ void A::upd(int a) {
     if (x60) {
         fn_80147070(D_803a871c);
         x20->progress->b2 = 0;
-        Remove__8MessagesFiUii(sda_m7504 + 0x1ac8, fn_80191bec(x5c), 0, 2);
+        Remove__8MessagesFiUii(sda_m7504 + 0x1ac8, Ent_BALLISTA3_GetDismountText(x5c), 0, 2);
     }
-    if (xd0.x4 && valid(&xd0)) fn_8018109c(&xd0);
-    if (xf0.x4 && valid(&xf0)) fn_8018109c(&xf0);
-    fn_801911f4(x5c, a);
+    if (xd0.x4 && valid(&xd0)) FxHandle_stop(&xd0);
+    if (xf0.x4 && valid(&xf0)) FxHandle_stop(&xf0);
+    Ent_BALLISTA3_Dismount(x5c, a);
     w35();
 }

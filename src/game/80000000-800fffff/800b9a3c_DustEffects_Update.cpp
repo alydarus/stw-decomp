@@ -27,12 +27,12 @@ struct ItemList {
     char p10[0xc];
     char pool[4];
 };
-extern "C" void fn_8019a768(void *pool, Block *);
+extern "C" void PageTable_RemoveUse(void *pool, Block *);
 extern "C" u8 DustParticle_Update(Item *, void *, f32);
 inline void Item::Release(void *pool) {
     if (block->Live()) {
         block->Free();
-        fn_8019a768(pool, block);
+        PageTable_RemoveUse(pool, block);
     }
 }
 extern "C" void DustEffects_Update(ItemList *o, void *arg, f32 dt) {

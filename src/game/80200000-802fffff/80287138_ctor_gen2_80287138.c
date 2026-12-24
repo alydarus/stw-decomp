@@ -17,7 +17,7 @@ typedef struct Act { int x0; Character *owner; int x8; void *vtbl; } Act;
 extern char D_8033FA5C[];
 extern char D_8033FAD4[];
 extern char D_8038D9E0[];
-void fn_801edb64(PowerState *);
+void PowerState_leave_rage_mode(PowerState *);
 void SceneLighting_RestoreColour(char *);
 void __dt__17Activity_80311bc0Fv(Act *, int);
 
@@ -25,10 +25,10 @@ Act *fn_80287138(Act *p) {
     if (p != 0) {
         p->vtbl = D_8033FA5C;
         p->owner->invulnerable = 0;
-        fn_801edb64(p->owner->power);
+        PowerState_leave_rage_mode(p->owner->power);
         SceneLighting_RestoreColour(D_8038D9E0);
         p->owner->f236_04 = 0;
-        fn_801edb64(p->owner->power);
+        PowerState_leave_rage_mode(p->owner->power);
         if (p != 0) {
             p->vtbl = D_8033FAD4;
             __dt__17Activity_80311bc0Fv(p, 0);

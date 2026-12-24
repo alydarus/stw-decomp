@@ -57,12 +57,12 @@ typedef struct M_8002ccf4 { C2_8002ccf4 *x0; u8 x4; char p5[0x18 - 5]; V4_8002cc
 typedef struct O_8002ccf4 { char p0[0x20]; A_8002ccf4 *owner; char p24[0x54 - 0x24]; int attack_buffer; M_8002ccf4 *pad; char p5c[0x77 - 0x5c]; u8 power_armed; char p78[0xb8 - 0x78]; F8_8002ccf4 flags_b8; } O_8002ccf4;
 
 
-extern "C" void fn_8001f110(void *, void *, int, int);
-extern "C" void fn_8001f218(void *, void *, int, int);
-extern "C" void fn_8001f298(void *, int, int);
-extern "C" void fn_8001f914(void *, void *, int);
-extern "C" void fn_8001f990(void *, void *, int);
-extern "C" void fn_8001fa0c(void *, int);
+extern "C" void Activities_StartAttackTarget(void *, void *, int, int);
+extern "C" void Activities_StartAttackPoint(void *, void *, int, int);
+extern "C" void Activities_StartAttackNoTarget(void *, int, int);
+extern "C" void Activities_StartSweepAttackTarget(void *, void *, int);
+extern "C" void Activities_StartSweepAttackPoint(void *, void *, int);
+extern "C" void Activities_StartSweepAttackNoTarget(void *, int);
 extern "C" f32 PlayerInput_GetAttackRange(O_8002ccf4 *);
 extern "C" int PlayerInput_NextAttackAnim(O_8002ccf4 *, int);
 extern "C" void *Character_FindAttackTarget(A_8002ccf4 *, V4_8002ccf4 *, u8, u8 *, V4_8002ccf4 *, f32);
@@ -123,12 +123,12 @@ extern "C" u8 PlayerInput_TryAttack(O_8002ccf4 *o) {
             id = PlayerInput_NextAttackAnim(o, mode);
             r = Character_FindAttackTarget(o->owner, &p, 1, &hit, &out, t);
             if (r) {
-                if (mode == 0) fn_8001f110(&o->owner->activity_flags, r, id, 0);
-                else fn_8001f914(&o->owner->activity_flags, r, id);
+                if (mode == 0) Activities_StartAttackTarget(&o->owner->activity_flags, r, id, 0);
+                else Activities_StartSweepAttackTarget(&o->owner->activity_flags, r, id);
             } else if (hit) {
                 o->owner->progress->a5 = 1;
-                if (mode == 0) fn_8001f218(&o->owner->activity_flags, &out, 0x61, 0);
-                else fn_8001f990(&o->owner->activity_flags, &out, id);
+                if (mode == 0) Activities_StartAttackPoint(&o->owner->activity_flags, &out, 0x61, 0);
+                else Activities_StartSweepAttackPoint(&o->owner->activity_flags, &out, id);
             } else if (noRun) {
                 o->attack_buffer = 4;
                 return 0;
@@ -137,16 +137,16 @@ extern "C" u8 PlayerInput_TryAttack(O_8002ccf4 *o) {
                 if (n->x4) {
                     V4_8002ccf4 q = o->owner->pos + n->dir * 10.0f;
                     if (mode == 0) {
-                        fn_8001f218(&o->owner->activity_flags, &q, id, 0);
+                        Activities_StartAttackPoint(&o->owner->activity_flags, &q, id, 0);
                     } else {
                         o->flags_b8.a2 = 0;
-                        fn_8001f990(&o->owner->activity_flags, &q, id);
+                        Activities_StartSweepAttackPoint(&o->owner->activity_flags, &q, id);
                     }
                 } else if (mode == 0) {
-                    fn_8001f298(&o->owner->activity_flags, id, 0);
+                    Activities_StartAttackNoTarget(&o->owner->activity_flags, id, 0);
                 } else {
                     o->flags_b8.a2 = 0;
-                    fn_8001fa0c(&o->owner->activity_flags, id);
+                    Activities_StartSweepAttackNoTarget(&o->owner->activity_flags, id);
                 }
             }
             o->attack_buffer = 4;

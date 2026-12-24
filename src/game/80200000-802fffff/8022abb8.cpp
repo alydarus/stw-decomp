@@ -24,7 +24,7 @@ extern G2 D_803c2e54;
 int Character_GetAttackDamage(Ent *, short *, short *, int);
 void Character_RumbleShort(Ent *);
 unsigned int fn_802060e0(void *);
-void fn_8006a9e4(void *, void *, void *, int, int, int, int);
+void EntityManager_throw_pickup(void *, void *, void *, int, int, int, int);
 }
 struct Obj {
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
@@ -81,7 +81,7 @@ u8 Obj::Do(Src *s, u8 b, u8 a) {
             } else if ((int)fn_802060e0(&sda_m6630) < 5) {
                 k = 10;
             }
-            if (k) fn_8006a9e4(&D_8035b330, this, x48, k, 10, 1, 0);
+            if (k) EntityManager_throw_pickup(&D_8035b330, this, x48, k, 10, 1, 0);
         }
     }
     return 1;

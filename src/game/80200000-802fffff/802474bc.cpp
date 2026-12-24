@@ -36,8 +36,8 @@ extern "C" char D_80359ce0[];
 extern "C" f32 Rng_float(int *);
 extern "C" int Rng_range(int *, int, int);
 extern "C" N8 *Table_get_word(void *, int);
-extern "C" u8 fn_801ab124(char *, V4 *);
-extern "C" void fn_80195818(char *, A *, int, V4 *, short, C3);
+extern "C" u8 Effects_IsNearCamera(char *, V4 *);
+extern "C" void SpriteEffectsManager_StartBloodgush_80195818(char *, A *, int, V4 *, short, C3);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
@@ -96,7 +96,7 @@ static inline void xf(V4 *o, const M44 *m, const V4 *v) {
 
 static inline void cp4(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 static inline void setxc(E *e, C4 c) { e->xc.r = c.r; e->xc.g = c.g; e->xc.b = c.b; e->xc.a = c.a; }
-static inline void hit(A *a, int b, V4 *v, C3 c) { if (fn_801ab124(sda_m69c0, &a->x14)) fn_80195818(sda_m6a54, a, b, v, 8, c); }
+static inline void hit(A *a, int b, V4 *v, C3 c) { if (Effects_IsNearCamera(sda_m69c0, &a->x14)) SpriteEffectsManager_StartBloodgush_80195818(sda_m6a54, a, b, v, 8, c); }
 static inline u8 same(const V4 *a, const M44 *m) {
     u8 r = 0;
     if (a->x == m->m[0][3] && a->y == m->m[1][3] && a->z == m->m[2][3]) r = 1;

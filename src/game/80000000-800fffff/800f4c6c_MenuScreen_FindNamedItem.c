@@ -1,0 +1,32 @@
+/* 800f4c6c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MenuScreen_FindNamedItem */
+#include "match/ctx.h"
+typedef struct { char b[20]; } It;
+typedef struct { char b[4]; } Str;
+typedef struct { char p0[0x354]; char list[4]; } O;
+extern void NamedItemList_Begin(It *r, void *l);
+extern void NamedItemIterator_Copy(It *d, It *s);
+extern void fn_800f6688(It *r, void *l);
+extern unsigned char NamedItemIterator_NotEqual(It *a, It *b);
+extern void WString_FromUInt(Str *s, void *k);
+extern void *fn_800f67a0(It *a);
+extern unsigned char WString_Equals(Str *s, void *k);
+extern void WString_dtor(Str *s, int f);
+extern void __pp__17NamedItemIteratorFv(It *a);
+extern void *NamedItemIterator_Get(It *a);
+void *MenuScreen_FindNamedItem(O *o, void *key) {
+    It it;
+    It b;
+    It e;
+    Str s;
+    unsigned char r;
+    NamedItemList_Begin(&b, o->list);
+    NamedItemIterator_Copy(&it, &b);
+    while (fn_800f6688(&e, o->list), NamedItemIterator_NotEqual(&it, &e)) {
+        WString_FromUInt(&s, key);
+        r = WString_Equals(&s, fn_800f67a0(&it));
+        WString_dtor(&s, -1);
+        if (r) return NamedItemIterator_Get(&it);
+        __pp__17NamedItemIteratorFv(&it);
+    }
+    return 0;
+}

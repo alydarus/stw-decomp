@@ -78,16 +78,16 @@ extern f32 sda2_m635c;
 extern f32 sda2_m632c;
 extern f32 sda2_m6328;
 extern u8 fn_80100150(f32);
-extern void *fn_800ff4b8(L *, f32, f32, f32);
-extern E16 *fn_800ffa88(E8 *);
+extern void *V3_Set(L *, f32, f32, f32);
+extern E16 *SpriteBlock_GetVertices(E8 *);
 extern void fn_800ffb3c(E16 *, void *);
-extern void fn_800ffb1c(E16 *, u16);
-extern void fn_800ffafc(E16 *, int);
-extern E4 *fn_800ffae4(E8 *);
-extern void fn_800ffad0(E4 *, u8, u8, u8, u8);
-extern u8 *fn_800ffabc(E8 *);
-extern void fn_800ffab4(u8 *, u8);
-extern E4 *fn_800ffa9c(E8 *);
+extern void SpriteVertex_SetWidth(E16 *, u16);
+extern void SpriteVertex_SetHeight(E16 *, int);
+extern E4 *SpriteBlock_GetUvs(E8 *);
+extern void SpriteUv_Set(E4 *, u8, u8, u8, u8);
+extern u8 *SpriteBlock_GetAngles(E8 *);
+extern void SetSpriteAngle(u8 *, u8);
+extern E4 *SpriteBlock_GetColours(E8 *);
 extern void fn_80100134(E4 *, u8, u8, u8, u8);
 void SpriteWidget_Draw(O *o, O *other)
 {
@@ -101,13 +101,13 @@ void SpriteWidget_Draw(O *o, O *other)
     return;
   p = (o == other) ? (o->alternate ? o->selected_alternate_image : o->selected_image) : (o->alternate ? o->alternate_image : o->image);
   s = (o == other) ? (o->alternate ? o->selected_alternate_sprite : o->selected_sprite) : (o->alternate ? o->alternate_sprite : o->sprite);
-  fn_800ffb3c(&fn_800ffa88(&p->sheet->slots[s >> 4])[s & 0xf], fn_800ff4b8(&loc, (f32) (o->x + o->width / 2) / 65536.0f,
+  fn_800ffb3c(&SpriteBlock_GetVertices(&p->sheet->slots[s >> 4])[s & 0xf], V3_Set(&loc, (f32) (o->x + o->width / 2) / 65536.0f,
                   sda_m74e0->y_scale * ((f32) (o->y + o->height / 2) / 65536.0f), sda2_m635c));
-  fn_800ffb1c(&fn_800ffa88(&p->sheet->slots[s >> 4])[s & 0xf], o->width / 0x10000);
-  fn_800ffafc(&fn_800ffa88(&p->sheet->slots[s >> 4])[s & 0xf], ((f32) (o->height / 0x10000)) * sda_m74e0->y_scale);
+  SpriteVertex_SetWidth(&SpriteBlock_GetVertices(&p->sheet->slots[s >> 4])[s & 0xf], o->width / 0x10000);
+  SpriteVertex_SetHeight(&SpriteBlock_GetVertices(&p->sheet->slots[s >> 4])[s & 0xf], ((f32) (o->height / 0x10000)) * sda_m74e0->y_scale);
   y = p->v;
   x = p->u;
-  fn_800ffad0(&fn_800ffae4(&p->sheet->slots[s >> 4])[s & 0xf], x, y, x + p->width - 1, y + p->height - 1);
-  fn_800ffab4(&fn_800ffabc(&p->sheet->slots[s >> 4])[s & 0xf], fn_80100150(sda2_m632c * (f32) o->angle / sda2_m6328 / 65536.0f));
-  fn_80100134(&fn_800ffa9c(&p->sheet->slots[s >> 4])[s & 0xf], o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
+  SpriteUv_Set(&SpriteBlock_GetUvs(&p->sheet->slots[s >> 4])[s & 0xf], x, y, x + p->width - 1, y + p->height - 1);
+  SetSpriteAngle(&SpriteBlock_GetAngles(&p->sheet->slots[s >> 4])[s & 0xf], fn_80100150(sda2_m632c * (f32) o->angle / sda2_m6328 / 65536.0f));
+  fn_80100134(&SpriteBlock_GetColours(&p->sheet->slots[s >> 4])[s & 0xf], o->red / 0xffff, o->green / 0xffff, o->blue / 0xffff, o->alpha / 0xffff);
 }

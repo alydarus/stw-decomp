@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 /* Entity type 66 (vtable 8033fc90): field names as in its Trigger 8028c3ac and Save 8028cdf8 (state, triggersNeeded,
-   triggers); script +0x38 as in 8002f6f4 (fn_8018383c fills it from a name); ten entity ids +0x3c..+0x60. */
+   triggers); script +0x38 as in 8002f6f4 (Sound_BuildEffectList fills it from a name); ten entity ids +0x3c..+0x60. */
 typedef struct Script Script;
 typedef struct Entity_8033FC90 {
     u8 p0[0x20];
@@ -24,7 +24,7 @@ extern u8 sda13_m6ffc;
 extern char D_8033FC48[];
 
 void fn_8015f5c4(Script **, const char *);
-void fn_8018383c(const char *, Script **, int);
+void Sound_BuildEffectList(const char *, Script **, int);
 void *fn_80268b30(int size, const char *pool, const char *file, int line, int align);
 
 /* Set-up of entity type 66 from its level record; with x34 == 1 it adds its trigger count (at least 1) to the byte
@@ -58,6 +58,6 @@ void fn_8028c208(Entity_8033FC90 *e, int a1, int a2, const char *name, u32 a4, u
     e->targets[7] = target7;
     e->targets[8] = target8;
     e->targets[9] = target9;
-    fn_8018383c(name, &e->script, 0);
+    Sound_BuildEffectList(name, &e->script, 0);
     fn_8015f5c4(&e->script, name);
 }

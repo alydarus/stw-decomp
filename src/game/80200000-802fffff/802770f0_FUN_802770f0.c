@@ -23,7 +23,7 @@ typedef struct Pool {
 void fn_80278c28(void);
 void fn_80268d78(void *ptr);
 void __destroy_new_array(void *array, void (*dtor)(void));
-void fn_80199f24(Host *host);
+void SpriteStore_Free(Host *host);
 
 void fn_802770f0(Pool *pool) {
     if (pool->items != NULL) {
@@ -34,5 +34,5 @@ void fn_802770f0(Pool *pool) {
         fn_80268d78(pool->active);
         pool->active = NULL;
     }
-    fn_80199f24(&pool->host);
+    SpriteStore_Free(&pool->host);
 }

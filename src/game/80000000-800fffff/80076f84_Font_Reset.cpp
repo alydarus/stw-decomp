@@ -1,7 +1,7 @@
 /* Font_Reset @ 80076f84  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Resets the manager: clears +0x8 of each of the 0x48 entries (0x194 bytes, from +0x480), zeroes +0x238, +0x23c,
  * +0x762c and +0x7628, fills the 0x48 eight-byte slots at +0x240 with an empty slot (second word -1), then passes the
- * u16 at +0x4 of each of the 57 eight-byte records at +0x7620 to fn_800a9508 (0x800a9508) with the batch D_8038b774 (the same
+ * u16 at +0x4 of each of the 57 eight-byte records at +0x7620 to SpriteManager_Free (0x800a9508) with the batch D_8038b774 (the same
  * records and batch as the published TextManager_Draw).
  * Unset read the original made: the empty slot's first word is never written; the DOL loads it from the stack at
  * 0x80076fc8 (8(r1), no store before) and copies it into every slot (0x80076fec). The slot is a named local written
@@ -56,7 +56,7 @@ struct B_8038b774 {
 };
 
 extern "C" B_8038b774 D_8038b774;
-extern "C" void fn_800a9508(B_8038b774 *b, u16 id);
+extern "C" void SpriteManager_Free(B_8038b774 *b, u16 id);
 
 extern "C" void Font_Reset(Mgr_80076f84 *m)
 {
@@ -74,5 +74,5 @@ extern "C" void Font_Reset(Mgr_80076f84 *m)
     for (i = 0; i < 0x48; i++)
         m->slots[i] = empty;
     for (i = 0; i < 0x39; i++)
-        fn_800a9508(&D_8038b774, m->recs[i].x4);
+        SpriteManager_Free(&D_8038b774, m->recs[i].x4);
 }

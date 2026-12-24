@@ -12,12 +12,12 @@ struct Obj { virtual ~Obj(); };
 struct Handle;
 struct Pool { void *x0; char p4[0x74]; Handle *x78; char p7c[6]; u16 x82; unsigned x84; bool Has(Handle *h, unsigned key); };
 extern "C" u8 fn_80264810(Pool *);
-extern "C" void fn_80180180(Handle *);
+extern "C" void FxHandle2D_stop(Handle *);
 struct Handle { unsigned key; int x4, x8; Pool **pool; bool IsMine(); };
 inline bool Pool::Has(Handle *h, unsigned key) { return h == x78 && key == x84 && (x82 != 0 || (x0 != 0 && fn_80264810(this))); }
 inline bool Handle::IsMine() { return pool ? (*pool)->Has(this, key) : false; }
 struct Effect {    /* vtable 0x803250D4, destructor 0x801565e8 */
     virtual ~Effect() { if (x4) delete x4; } Obj *x4; };
 struct fn_80156c34 : Effect { Handle x8; virtual ~fn_80156c34(); };
-fn_80156c34::~fn_80156c34() { if (x8.IsMine()) fn_80180180(&x8); }
+fn_80156c34::~fn_80156c34() { if (x8.IsMine()) FxHandle2D_stop(&x8); }
 

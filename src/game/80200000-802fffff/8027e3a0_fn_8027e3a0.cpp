@@ -2,7 +2,7 @@
    AI-generated. Steps one particle whose handle is live (bit 0x40000000 of +0x18): position += velocity * dt in
    its buffer slot; with spin, the angle advances (wrapping above 255) and is rounded into the slot's byte at
    +0x180, the velocity is damped in x/z by 0.9 and pulled down by 9.82 * g; when the life runs out the slot word
-   is set to 0xffffffff and the handle is returned to the pool through dec_first (8019a768).
+   is set to 0xffffffff and the handle is returned to the pool through PageTable_RemoveUse (8019a768).
    - Buffer types as in the matched particle functions (slots of 16 bytes with the word at +0xc, bytes at +0x180).
    - New velocity = v - V3(0, 9.82 * g, 0) built by value: the DOL puts each result in a register of the subtracted
      vector (x into g's, y into the product's, z into the 0.0's); subtracting in place keeps them in v's registers.
@@ -61,7 +61,7 @@ struct System {
 
 extern "C" {
 extern f32 sda_m7524;
-void fn_8019a768(char *bank, Entry *e);
+void PageTable_RemoveUse(char *bank, Entry *e);
 }
 
 static inline Entry *entry_of(u32 h) { return (Entry *)(h & ~0x40000000); }
@@ -87,7 +87,7 @@ extern "C" int fn_8027e3a0(Particle *p, u8 spin, System *s, f32 dt)
                 Slot *q = &f->buf->slot[f->idx];
                 if (q->w != 0xffffffff) {
                     q->w = 0xffffffff;
-                    fn_8019a768(s->bank, f);
+                    PageTable_RemoveUse(s->bank, f);
                 }
                 p->handle &= ~0x40000000;
             }

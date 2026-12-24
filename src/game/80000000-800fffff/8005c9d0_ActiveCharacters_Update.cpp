@@ -30,7 +30,7 @@ typedef struct M {
     short corpse_count; u16 reserved; char p4a8[2]; u16 max_active; u16 min_free; u16 active; char p4b0[8]; E *first_free; E *last_free; int free_count; E *first_corpse; E **corpse_link;
 } M;
 extern "C" void Character_Deactivate(E *);
-extern "C" void fn_801bd950(void *, E *);
+extern "C" void Burns_RemoveCharacter(void *, E *);
 extern "C" char D_803c8678[];
 extern "C" void ActiveCharacters_UpdatePhysics(M *);
 extern "C" void ActiveCharacters_ResolveWorldCollision(M *);
@@ -57,7 +57,7 @@ extern "C" void ActiveCharacters_Update(M *m) {
             m->corpse_count--;
             id = e->char_type;
             Character_Deactivate(e);
-            fn_801bd950(D_803c8678, e);
+            Burns_RemoveCharacter(D_803c8678, e);
             if (!e->flags239.b2) m->active--;
             m->kinds[id]->Remove(e);
             if ((unsigned)(((char *)e - (char *)m->characters) / 0xea0) >= m->reserved) {

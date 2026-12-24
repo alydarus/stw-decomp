@@ -11,7 +11,7 @@ double cos(double);
 double sin(double);
 float fabsf_ptr(float *);
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 static inline int RoundToInt(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
@@ -87,7 +87,7 @@ struct Fighter {
         start = time;
         end = frame + 2;
         length = FrameTime(end) - start;
-        FUN_800abb38(joints, joints);
+        MatrixBlock_StartClip(joints, joints);
     }
     float Heading() const { return heading; }
     void SetHeading(float a) {

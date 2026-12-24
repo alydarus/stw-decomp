@@ -14,10 +14,10 @@ struct Block {
 };
 struct FreeList { int x0, x4, x8; int blocks; };
 struct Spark { FreeList *list; int x4[8]; Block *block; };
-extern "C" void fn_8019a768(int *, Block *);
+extern "C" void PageTable_RemoveUse(int *, Block *);
 extern "C" void fn_8020ecf8(Spark *s) {
     if (s->block->Current()->state != 0xffffffff) {
         s->block->Current()->state = 0xffffffff;
-        fn_8019a768(&s->list->blocks, s->block);
+        PageTable_RemoveUse(&s->list->blocks, s->block);
     }
 }

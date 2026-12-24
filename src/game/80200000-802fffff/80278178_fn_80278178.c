@@ -5,7 +5,7 @@
    The two GC steps share the movement; only 0x80278178 advances the phase and writes the four atlas coordinates. */
 #include "include/game/particle.h"
 
-void fn_8019a8f8(const void *table, int n, UVRect *out);
+void SpriteSheet_GetFrameRect(const void *table, int n, UVRect *out);
 int fn_80278178(Spark *s, V3 *push, const void *table, u8 full, f32 lift, f32 dt);
 
 static inline UVRect *rect_at(Rects16 *a, u32 k) { return &a->m[k]; }
@@ -29,7 +29,7 @@ int fn_80278178(Spark *s, V3 *push, const void *table, u8 full, f32 lift, f32 dt
         if (s->phase > 0xf00)
             s->phase -= 0xf00;
         h = s->h;
-        fn_8019a8f8(table, s->phase >> 8, rect_at(&h->buf->x100, h->idx));
+        SpriteSheet_GetFrameRect(table, s->phase >> 8, rect_at(&h->buf->x100, h->idx));
     }
     return 1;
 }

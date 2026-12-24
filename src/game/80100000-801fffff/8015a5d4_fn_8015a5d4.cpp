@@ -34,7 +34,7 @@ extern Mark D_803a8c10[24];
 extern Cam D_8044ac18;
 u8 fn_80264810(Chain *);
 void fn_801806ac(Link *, void *);
-void fn_80180b20(Link *, const V4 *);
+void FxHandle_play(Link *, const V4 *);
 }
 static inline int next_slot(int i) { return (u32)i < 24 ? i : 0; }
 extern "C" void fn_8015a5d4(void *what, const V4 *at, void *owner) {
@@ -80,7 +80,7 @@ extern "C" void fn_8015a5d4(void *what, const V4 *at, void *owner) {
             }
             if (!yes) {
                 fn_801806ac(&m->link, what);
-                fn_80180b20(&m->link, at);
+                FxHandle_play(&m->link, at);
                 m->pos.x = at->x;
                 m->pos.y = at->y;
                 m->pos.z = at->z;
@@ -91,7 +91,7 @@ extern "C" void fn_8015a5d4(void *what, const V4 *at, void *owner) {
             }
         } else {
             fn_801806ac(&m->link, what);
-            fn_80180b20(&m->link, at);
+            FxHandle_play(&m->link, at);
             m->pos.x = at->x;
             m->pos.y = at->y;
             m->pos.z = at->z;

@@ -48,7 +48,7 @@ extern f32 D_80360434[];
 extern Voice D_8038d9e0[];
 extern char D_80455130[];
 void ActorAnimView_CaptureBlendPose(N *p);
-void FUN_800abb38(N *p, N *q);
+void MatrixBlock_StartClip(N *p, N *q);
 void fn_8028509c(char *arg0, s32 arg1);
 void DropGently__7FallersFP5Actor(int r3, int r4);
 int Update__7FallersFv(int r3);
@@ -67,7 +67,7 @@ static inline void restart(Ent *e, int st, f32 t, f32 speed, int k) {
         f32 v = 0.05f * (f32)e->xe0.xc8;
         e->xe0.xc4 = v - e->xe0.xc0;
     }
-    FUN_800abb38(&e->xe0, &e->xe0);
+    MatrixBlock_StartClip(&e->xe0, &e->xe0);
 }
 
 static inline int state_of(const Ent *e) { return e->xe0.xcc; }

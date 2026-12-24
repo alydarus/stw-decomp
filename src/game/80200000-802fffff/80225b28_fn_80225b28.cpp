@@ -1,8 +1,8 @@
 /* fn_80225b28 @ 80225b28  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; review and fixes: GPT-6.2 Astra; from the DOL)
    AI-generated. Starts an emitter at *p: resets its counters (x10 = 1, both timers from the table D_80339b84),
-   registers it with fn_80199c64, sets an 8x8x8 box whose corner is p - 4, and for both particle handles: a random
-   spin byte, re-links the handle (fn_8019a710), writes colour cols[kind] (green or blue) and the position with
-   w = 0, a random byte at x180 and hands the slot word at x100 to fn_8019a8f8 on channel 3. Returns x2c.
+   registers it with DistanceFade_Update, sets an 8x8x8 box whose corner is p - 4, and for both particle handles: a random
+   spin byte, re-links the handle (PageTable_AddUse), writes colour cols[kind] (green or blue) and the position with
+   w = 0, a random byte at x180 and hands the slot word at x100 to SpriteSheet_GetFrameRect on channel 3. Returns x2c.
    Rewrite of the old source without its optimisation pragma (same behaviour including the unset box.w).
    Same particle buffer types as 8024d398 / 801a2d54.
    Constants checked in the DOL .sdata2: 4.0 (r2-0x3b38), 8.0 (r2-0x3b34), 0.0 (r2-0x3b50); the colour table
@@ -38,10 +38,10 @@ extern "C" {
 extern char D_803849c8[];
 extern f32 D_80339b84[];
 extern int sda_m6630;
-int fn_80199c64(void *, const Vec3 *, const void *);
-void fn_8019a710(char *, Handle *);
+int DistanceFade_Update(void *, const Vec3 *, const void *);
+void PageTable_AddUse(char *, Handle *);
 int Rng_range(int *, int, int);
-void fn_8019a8f8(const void *, u32, u32 *);
+void SpriteSheet_GetFrameRect(const void *, u32, u32 *);
 int fn_80225b28(Emitter *o, const Vec3 *p, int kind, int a);
 }
 int fn_80225b28(Emitter *o, const Vec3 *p, int kind, int a)
@@ -55,7 +55,7 @@ int fn_80225b28(Emitter *o, const Vec3 *p, int kind, int a)
     o->x14 = 0;
     o->x10 = 1;
     o->x18 = o->x1c = D_80339b84[o->x10];
-    fn_80199c64(o->x68, &o->at, D_803849c8 + 0x1c);
+    DistanceFade_Update(o->x68, &o->at, D_803849c8 + 0x1c);
     o->box = BoxCorner(o->at.x - 4.0f, o->at.y - 4.0f, o->at.z - 4.0f);
     o->size.x = 8.0f;
     o->size.y = 8.0f;
@@ -67,13 +67,13 @@ int fn_80225b28(Emitter *o, const Vec3 *p, int kind, int a)
     for (i = 0; i < 2; i++) {
         o->spin[i] = (u8)Rng_range(&sda_m6630, 0, 0xff);
         e = o->h[i];
-        fn_8019a710(o->x44 + 0xc, e);
+        PageTable_AddUse(o->x44 + 0xc, e);
         e->set_col(c);
         e->set_pos(&o->at);
         e->buf->pos[e->idx].w = 0.0f;
         u8 r = Rng_range(&sda_m6630, 0, 0xff);
         e->buf->x180[e->idx] = r;
-        fn_8019a8f8(l, 3, &e->buf->x100[e->idx]);
+        SpriteSheet_GetFrameRect(l, 3, &e->buf->x100[e->idx]);
     }
     return o->x2c;
 }

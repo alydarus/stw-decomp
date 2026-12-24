@@ -36,7 +36,7 @@ struct Probe { u8 p0[4]; Character *owner; u8 p8[8]; int slot; };
 
 extern "C" {
 void AnimClip_SumRootMotion(const Entry *, V3 *, int, int);
-u8 fn_8008a36c(const Navigator *, const V4 *, const V4 *, s16, int, f32);
+u8 Path_IsWalkBlocked(const Navigator *, const V4 *, const V4 *, s16, int, f32);
 int Activity_ImpactInAir_HasRollSpace(Probe *o);
 }
 
@@ -52,5 +52,5 @@ int Activity_ImpactInAir_HasRollSpace(Probe *o)
     Character *c = o->owner;
     // ORIGINAL READS UNSET VALUE at 800b0aac (w).
     at = V4(c->pos.x + off.x, c->pos.y + off.y, c->pos.z + off.z);
-    return fn_8008a36c(&c->nav, 0, &at, -2, 1, c->reach) == 0 ? 1 : 0;
+    return Path_IsWalkBlocked(&c->nav, 0, &at, -2, 1, c->reach) == 0 ? 1 : 0;
 }

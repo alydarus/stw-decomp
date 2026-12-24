@@ -17,14 +17,14 @@ struct Reaction {
 };
 extern char D_803c6124[];
 extern "C" {
-void fn_8018a804(void *, Character *, int);
-void fn_8018a8d4(void *, Character *, int);
+void WeaponTrails_Start(void *, Character *, int);
+void WeaponTrails_StartTemporary(void *, Character *, int);
 }
 extern "C" void CombatActivity_StartWeaponTrail(Reaction *r) {
     Character *c = r->owner;
     if (!c->flags5d1.b6 && c->flags5d1.b7) {
-        if (c->character != 0) fn_8018a8d4(D_803c6124, c, 60);
-        else fn_8018a804(D_803c6124, c, 60);
+        if (c->character != 0) WeaponTrails_StartTemporary(D_803c6124, c, 60);
+        else WeaponTrails_Start(D_803c6124, c, 60);
         c->flags5d1.b6 = 1;
     }
 }

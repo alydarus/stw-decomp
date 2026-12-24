@@ -59,7 +59,7 @@ extern "C" int sda_m6630;
 extern "C" {
 void fn_8027674c(const Key *a, const Key *b, State *s, C4 *c, const Flags *fl);
 int Rng_range(int *seed, int lo, int hi);
-void fn_8019a8f8(const void *node, u32 chan, UVRect *data);
+void SpriteSheet_GetFrameRect(const void *node, u32 chan, UVRect *data);
 void fn_80276b24(Particle *o, const V3 *v, const void *node, const Keys *k, const Flags *fl);
 }
 
@@ -77,7 +77,7 @@ void fn_80276b24(Particle *o, const V3 *v, const void *node, const Keys *k, cons
     o->size = s.size;
     Slot *sl = o->slot;
     u32 chan = Rng_range(&sda_m6630, 0, 2);
-    fn_8019a8f8(node, chan, &sl->blk->data[sl->idx]);
+    SpriteSheet_GetFrameRect(node, chan, &sl->blk->data[sl->idx]);
     o->slot->blk->set_col(o->slot->idx, &c);
     o->slot->blk->set_pos(o->slot->idx, v);
     o->slot->w() = 0.0f;

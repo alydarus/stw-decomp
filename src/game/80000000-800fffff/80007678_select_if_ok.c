@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char *sda13_m7fe8;
-int fn_800071f0(void);
-u8 fn_800076c4(int, int);
-char *fn_80007678(int a) { char *g = sda13_m7fe8; u8 ok = fn_800076c4(a, fn_800071f0()); return (char *)((int)g & -(int)(ok != 0)); }
+int WString_CompactLetters(void);
+u8 WString_ResizeLetterHeap(int, int);
+char *fn_80007678(int a) { char *g = sda13_m7fe8; u8 ok = WString_ResizeLetterHeap(a, WString_CompactLetters()); return (char *)((int)g & -(int)(ok != 0)); }

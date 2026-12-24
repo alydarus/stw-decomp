@@ -32,9 +32,9 @@ extern "C" Gm *sda_m62a8;
 extern "C" Mg *sda_m69c0;
 extern "C" void *sda_m6a54;
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" int fn_802638ac(void *, int, f32, Owner *);
-extern "C" u8 neg_minus_one(void *, void *);
+extern "C" u8 SpriteEffectsManager_IsValidHandle(void *, void *);
 extern "C" void fn_80193f64(void *, void *, int, f32);
 static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop)
 {
@@ -52,7 +52,7 @@ static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop)
             a->anim_frame_err = d - a->anim_time_prev;
         }
     }
-    FUN_800abb38(a->xe0, a->xe0);
+    MatrixBlock_StartClip(a->xe0, a->xe0);
 }
 static inline void ensure(Gm *g)
 {
@@ -71,7 +71,7 @@ static inline void setn(Gm *g, int n)
         int i;
         int k = g->xec;
         for (i = 0; i < 0x20; i++) {
-            if (!neg_minus_one(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4)))))
+            if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4)))))
                 return;
             fn_80193f64(sda_m6a54, *((void **)(((char *)&b->v) + (i * 4))), k, 2.5f);
         }

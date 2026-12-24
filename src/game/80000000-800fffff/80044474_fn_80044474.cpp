@@ -294,9 +294,9 @@ void Character_SnapToGround(Character *c, V4 *p, bool f);
 void ActorAnimView_ResetClip(void *anim);
 void Tactics_Reset(Health *h);
 void Character_SetInvincible(Character *c, int on);
-void fn_801ed924(PowerState *p, Character *c);
+void PowerState_set_owner(PowerState *p, Character *c);
 void f__10T_801ed9a8Fv(PowerState *p);
-void fn_801edaa0(PowerState *p);
+void PowerState_clear_rage(PowerState *p);
 void fn_802039d0(void *o, Character *c);
 CharacterOrderState *__ct__10D_80314470Fv(void *p);
 CombatManager *CombatManager_ctor(void *p);
@@ -306,7 +306,7 @@ CharacterOrderState *__ct__10D_803311fcFi(void *p, Character *c);
 void Character_CreateDefaultOrder(Character *c);
 void fn_8001e79c(Activity *a, int frames);
 void ActorAnimView_RestartClip0(void *anim);
-void fn_801b77f0(void *o, Character *c);
+void AttachedProjectiles_DetachOwner(void *o, Character *c);
 void Character_SetTypeFlags(Character *c, u32 type);
 void Character_SetTypeClass(Character *c, u32 type);
 void PlayerProgress_Reset(PlayerProgress *p, Character *c);
@@ -316,7 +316,7 @@ int fn_8028d568(u32 id);
 void Character_HideWeapon(Character *c);
 void Character_SetWeapon(Character *c, int weapon);
 void Character_SetAllianceGroup(Character *c, int group);
-void arr_801d8fa4(CharacterOrderState *o, int i, int kind, int value);
+void Order_set_reaction(CharacterOrderState *o, int i, int kind, int value);
 void Character_Teleport(Character *c, const V4 *p, bool f);
 void Character_SetVipMode(Character *c);
 }
@@ -335,7 +335,7 @@ static inline PowerState *take_power(Character *c)
     for (i = 0; i < 5; i++) {
         if (sda_m7f80[i] == 0) {
             sda_m7f80[i] = 1;
-            fn_801ed924(&D_803500b0[i], c);
+            PowerState_set_owner(&D_803500b0[i], c);
             return &D_803500b0[i];
         }
     }
@@ -509,7 +509,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         power->max_power = 100;
         break;
     case CT_THE_SPARTAN:
-        fn_801ed924(&D_8034ff18, this);
+        PowerState_set_owner(&D_8034ff18, this);
         power = &D_8034ff18;
         power->max_power = progress->max_power;
         f__10T_801ed9a8Fv(power);
@@ -583,10 +583,10 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         f236.f20 = 1;
     }
     carried_object = 0;
-    fn_801b77f0(D_803c76ec + 0x6c, this);
-    fn_801b77f0(D_803c76ec + 0x3a8, this);
-    fn_801b77f0(D_803c76ec + 0x6e4, this);
-    fn_801b77f0(D_803c76ec + 0xb04, this);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0x6c, this);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0x3a8, this);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0x6e4, this);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0xb04, this);
     f5d0.f10 = 0;
     last_attacker = 0;
     f5d1.f10 = 0;
@@ -598,7 +598,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
     }
     if (power) {
         f__10T_801ed9a8Fv(power);
-        if (!full_power) fn_801edaa0(power);
+        if (!full_power) PowerState_clear_rage(power);
     }
     if (saved) Character_RestoreSnapshot(this, saved);
     if (char_type == CT_THE_SPARTAN) {
@@ -631,7 +631,7 @@ void Character::fn_80044474(Class_v8032c0f4 *from, const Init *data, const void 
         break;
     }
     if (reaction_table) {
-        for (s8 i = 0; i < 6; i++) arr_801d8fa4(reaction_table, i, data->reaction_kind[i], data->reaction_value[i]);
+        for (s8 i = 0; i < 6; i++) Order_set_reaction(reaction_table, i, data->reaction_kind[i], data->reaction_value[i]);
     }
     set_order(x558, 1);
     if (!f234.f10) Character_Teleport(this, &at, !f234.f80);

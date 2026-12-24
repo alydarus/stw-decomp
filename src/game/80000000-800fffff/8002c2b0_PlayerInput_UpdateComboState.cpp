@@ -59,7 +59,7 @@ extern "C" {
 u8 fn_80040be4(Character *);
 u8 Pad_BowTriggerHeld(int);
 u8 Pad_ShieldTriggerHeld(int);
-u8 fn_801ede04(void *);
+u8 PowerState_is_meter_over_threshold(void *);
 }
 enum { STATE_READY = 0, STATE_NO_PAD = 4 };
 extern "C" void PlayerInput_UpdateComboState(PlayerInput *in) {
@@ -77,5 +77,5 @@ extern "C" void PlayerInput_UpdateComboState(PlayerInput *in) {
     } else {
         in->state = STATE_NO_PAD;
     }
-    if (Pad_BowTriggerHeld(*(*in->pad)->map) && fn_801ede04(in->owner->combat)) in->state = STATE_NO_PAD;
+    if (Pad_BowTriggerHeld(*(*in->pad)->map) && PowerState_is_meter_over_threshold(in->owner->combat)) in->state = STATE_NO_PAD;
 }

@@ -9,10 +9,10 @@ typedef struct { char p[0x218]; float push_x; float push_z; char p220[0x235 - 0x
 extern char D_8038f4f4[];
 extern void PathSlots_Release(void *, void *);
 extern void SetActive__4PathFb(void *, int);
-extern u8 fn_8008cd7c(void *, B *, float);
+extern u8 Path_Update(void *, B *, float);
 extern void Character_UpdateOrStartMove(E *, int, B *, int, float);
 extern void Character_ClearStuckTimers(E *);
-extern void fn_8008c880(void *, int, int);
+extern void Path_MoveTo(void *, int, int);
 int fn_800ecdbc(float f, int a, E *e, int b, int c, int d, float lim, u8 flag) {
     int r = 0;
     B buf;
@@ -29,7 +29,7 @@ int fn_800ecdbc(float f, int a, E *e, int b, int c, int d, float lim, u8 flag) {
             e->f4c6.a7 = 1;
             e->f4c7.a1 = 0;
             e->x4e0 = 0;
-        } else if (fn_8008cd7c(e->navigator, &buf, 0.1f)) {
+        } else if (Path_Update(e->navigator, &buf, 0.1f)) {
             float g;
             int k = e->activity_id;
             if (e->last_point) {
@@ -46,7 +46,7 @@ int fn_800ecdbc(float f, int a, E *e, int b, int c, int d, float lim, u8 flag) {
         } else if (e->f235.a3 || e->f23a.a2 || e->push_x > lim || e->push_z > lim) {
             e->f23a.a2 = 0;
             Character_ClearStuckTimers(e);
-            if (flag) fn_8008c880(e->navigator, b, d);
+            if (flag) Path_MoveTo(e->navigator, b, d);
             else r = 2;
         }
     }

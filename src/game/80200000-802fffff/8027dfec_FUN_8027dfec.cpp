@@ -10,7 +10,7 @@ struct Entry { int x0; int x4; int x8; u32 xc; };
 struct Ref { Entry *table; u16 x4; u16 index; };
 struct Host { char p0[0xc]; char bank[0x10]; };
 struct Item { char p0[0x50]; u32 ref; };
-extern "C" void fn_8019a768(char *, Ref *);
+extern "C" void PageTable_RemoveUse(char *, Ref *);
 /* ref holds a Ref pointer with bit 30 set as a marker */
 extern "C" void fn_8027dfec(Item *item, Host *host) {
     if (item->ref & 0x40000000) {
@@ -18,7 +18,7 @@ extern "C" void fn_8027dfec(Item *item, Host *host) {
         Entry *entry = &ref->table[ref->index];
         if (entry->xc != 0xffffffff) {
             entry->xc = 0xffffffff;
-            fn_8019a768(host->bank, ref);
+            PageTable_RemoveUse(host->bank, ref);
         }
         item->ref &= ~0x40000000;
     }

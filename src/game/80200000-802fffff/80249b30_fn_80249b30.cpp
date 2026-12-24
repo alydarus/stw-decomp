@@ -24,8 +24,8 @@ struct Slot {
 };
 struct Pool { char p0[0x14]; int owner; char p18[8]; const N *node; M *mgr; char p28[4]; Arr<Slot, 32> slot; };
 extern "C" {
-u32 FUN_8019a390(M *, u16);
-void fn_8019a8f8(const N *, u32, UVRect *);
+u32 SpriteStore_AllocSprite(M *, u16);
+void SpriteSheet_GetFrameRect(const N *, u32, UVRect *);
 void fn_80249b30(Pool *o, int owner, M *m, const N *n);
 }
 static inline TE *ent(M *m, u32 id) { return &m->x8[id >> 16].tab[id & 0xffff]; }
@@ -36,9 +36,9 @@ void fn_80249b30(Pool *o, int owner, M *m, const N *n)
     o->node = n;
     o->mgr = m;
     for (int i = 0; i < 32; i++) {
-        u32 id = FUN_8019a390(o->mgr, k);
+        u32 id = SpriteStore_AllocSprite(o->mgr, k);
         TE *e = ent(m, id);
-        fn_8019a8f8(n, 0, &e->p->data[e->x6]);
+        SpriteSheet_GetFrameRect(n, 0, &e->p->data[e->x6]);
         o->slot[i].bind(ent(o->mgr, id));
     }
 }

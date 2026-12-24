@@ -38,7 +38,7 @@ struct Link {
         return alive;
     }
 };
-extern "C" void fn_8018109c(Link *);     /* stops it */
+extern "C" void FxHandle_stop(Link *);     /* stops it */
 /* vtable 80316cf0 */
 struct Entity {
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -81,9 +81,9 @@ struct PlayerInput : Order_803145bc {
     static void operator delete(void *) {}      /* no delete test in the DOL (0x8002aa48), unlike Entity (8003ae8c) and Order (8002e3e8) */
 };
 PlayerInput::~PlayerInput() {
-    if (x78.IsAlive()) fn_8018109c(&x78);
-    if (x88.IsAlive()) fn_8018109c(&x88);
-    if (aura.IsAlive()) fn_8018109c(&aura);
+    if (x78.IsAlive()) FxHandle_stop(&x78);
+    if (x88.IsAlive()) FxHandle_stop(&x88);
+    if (aura.IsAlive()) FxHandle_stop(&aura);
     xb8.b6 = 0;
     if (Character_GetAimTarget(owner)) Character_ClearAimTarget(owner);
 }

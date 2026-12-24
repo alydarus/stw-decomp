@@ -25,7 +25,7 @@ void fn_800591bc(void *);
 void __ct__10HighlightsFPv(void *, void *);
 void SetActive__4PathFb(void *, int);
 void Stop__4PathFv(void *);
-void fn_8001e67c(void *, void *);
+void Activities_InitSlot(void *, void *);
 void Tactics_Init(void *, void *);
 void CellLink_Insert(void *, void *);
 void PtrArray_Alloc_character_b(void *, int, const char *);
@@ -211,7 +211,7 @@ Character::Character() : xc4(0x55) {
     f234.a0 = 0;
     hang_time = 0;
     xc8 = 0;
-    fn_8001e67c(m24c, this);
+    Activities_InitSlot(m24c, this);
     m0e0.xe8.x = 0.0f;
     m0e0.xe8.y = 1.0f;
     m0e0.xe8.z = 0.0f;

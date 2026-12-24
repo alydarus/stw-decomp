@@ -1,6 +1,6 @@
 /* Character_ApplyDamage @ 800468e0  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    Applies damage to a Character's Health. Xbox partner 0xaa530 (thiscall, ret 0xc) has the same flow: hit reaction
-   below 100 hp (fn_801cf1ac), stat counter of the attacker or of the player character, then on the killing blow
+   below 100 hp (Speech_say_line9_if_near), stat counter of the attacker or of the player character, then on the killing blow
    kill(by), leave the current order (Xbox +0x12c = GC +0x134) and switch to the pending one through the order switch
    0xa5410, which GC inlines (set_order); a non-fatal hit at 0 hp only marks the victim dead.
    Evidence and grey-area calls:
@@ -20,7 +20,7 @@
 extern Ch *sda_m7708;
 extern "C" {
 s16 Health_ApplyDamage(Health *self, s16 damage, Ch *by, bool force);
-void fn_801cf1ac(Ch *c);
+void Speech_say_line9_if_near(Ch *c);
 void ScoreCounters_AddEvent(StatCounters *o, u32 e);
 }
 
@@ -28,7 +28,7 @@ extern "C" int Character_ApplyDamage(Ch *c, int amount, Ch *from, bool force) {
     int before = c->health.hp;
     int hp = Health_ApplyDamage(&c->health, amount, from, force);
     if (hp <= 100 && hp != 0 && from)
-        fn_801cf1ac(c);
+        Speech_say_line9_if_near(c);
     if (from && from == sda_m7708)
         ScoreCounters_AddEvent(&sda_m7708->progress->counters, 0);
     else if (c->char_type == 0)

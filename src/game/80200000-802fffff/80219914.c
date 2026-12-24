@@ -15,21 +15,21 @@ typedef struct {
     E a[10];
     E c[4];
 } O;
-extern void fn_800808b8(void *, void *);
+extern void DrawList_AddTransformed(void *, void *);
 void fn_80219914(O *o) {
     int i;
-    fn_800808b8(o->x28, o->x34);
-    fn_800808b8(o->x7c, o->x88);
+    DrawList_AddTransformed(o->x28, o->x34);
+    DrawList_AddTransformed(o->x7c, o->x88);
     for (i = 0; i < 4; i++) {
         E *e = (E *)((char *)o->c + i * sizeof(E));
-        fn_800808b8(e, e->xc);
+        DrawList_AddTransformed(e, e->xc);
     }
     for (i = 0; i < 10; i++) {
         E *e = (E *)((char *)o->a + i * sizeof(E));
         if (e->x94) {
-            fn_800808b8(e, e->xc);
+            DrawList_AddTransformed(e, e->xc);
             e = (E *)((char *)o->b + i * sizeof(E));
-            fn_800808b8(e, e->xc);
+            DrawList_AddTransformed(e, e->xc);
         }
     }
 }

@@ -46,7 +46,7 @@ extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_801cfc58(void *, int, int);
+extern "C" void Entity_803301E8_set_x3c_x40(void *, int, int);
 typedef struct S8027007cb {
     char p0[0x38];
     int  x38;
@@ -59,6 +59,6 @@ extern "C" L3_80330320 *fn_8027007c(S8027007c *self, S8027007cb **argp) {
     S8027007cb *s = *argp;
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_80330320 *o = new (p) L3_80330320(s->x48, s->x44);
-    fn_801cfc58(o, s->x38, self->x38 + s->x40);
+    Entity_803301E8_set_x3c_x40(o, s->x38, self->x38 + s->x40);
     return o;
 }

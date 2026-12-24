@@ -8,7 +8,7 @@ struct E { V3 p; char pc[4]; V3 v; int x1c; };
 struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct O { char p[0x160]; V3 mn; char q[4]; V3 mx; char r[0x233 - 0x17c]; BF f233; };
 extern "C" char D_803849c8[];
-extern "C" void fn_80081c08(void *, E *, unsigned);
+extern "C" void View_ClassifyBoxes(void *, E *, unsigned);
 extern "C" u8 Character_TestVisible(O *o) {
     float ax, ay, az, bx, by, bz;
     ax = o->mn.x; ay = o->mn.y; az = o->mn.z;
@@ -18,6 +18,6 @@ extern "C" u8 Character_TestVisible(O *o) {
     E e;
     e.p = V3(ax, ay, az);
     e.v = V3(bx - ax, by - ay, bz - az);
-    fn_80081c08(D_803849c8, &e, 1);
+    View_ClassifyBoxes(D_803849c8, &e, 1);
     if (e.x1c >= 3) { o->f233.b5 = 1; return 1; } o->f233.b5 = 0; return 0;
 }

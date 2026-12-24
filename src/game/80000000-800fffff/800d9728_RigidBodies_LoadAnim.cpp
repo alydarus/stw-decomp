@@ -55,7 +55,7 @@ struct WStr { char *p; };
 extern "C" {
 void fn_80007d68(WStr *, const char *);
 char *fn_80008ab0(WStr *);
-void fn_80007fb4(WStr *, int);
+void WString_dtor(WStr *, int);
 }
 struct V3 { f32 x, y, z; };
 /* track point (constructor 8003f838) and key (constructor 8003f81c), as in 8003cc60 */
@@ -144,7 +144,7 @@ static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
-    fn_80007fb4(&s, -1);
+    WString_dtor(&s, -1);
 }
 static inline u32 Swap(u32 n) { return (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24); }
 static inline void SwapIn(u32 *p) { *p = ((*p & 0xff000000) >> 24) | ((*p & 0xff0000) >> 8) | ((*p & 0xff00) << 8) | ((*p & 0xff) << 24); }

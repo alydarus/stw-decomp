@@ -37,8 +37,8 @@ extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *fn_80268b30(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 int TextManager_FindText(void *, int, int);
-void fn_801d5c54(D_80330f20 *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, int);
-void fn_801cfc58(D_80330f20 *, int, int);
+void Ent_LADDER_init(D_80330f20 *, const Vec4 &, const Vec4 &, const Vec4 &, const Vec4 &, float, float, float, int, int, int, int);
+void Entity_803301E8_set_x3c_x40(D_80330f20 *, int, int);
 D_80330f20 *fn_8026b290(Loader *o, Ref *ref);
 }
 inline void *operator new(unsigned long n) { return fn_80268b30(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
@@ -52,8 +52,8 @@ D_80330f20 *fn_8026b290(Loader *o, Ref *ref) {
     int u = TextManager_FindText(D_80361bf8, o->x3c + d->x7c, id);
     float f = d->x80;
     float g = d->x84;
-    fn_801d5c54(x, a, d->x60, b, c, d->x18, f, g, d->x44, ref->count, d->x6c, u);
-    fn_801cfc58(x, d->x38, o->x38 + d->x40);
+    Ent_LADDER_init(x, a, d->x60, b, c, d->x18, f, g, d->x44, ref->count, d->x6c, u);
+    Entity_803301E8_set_x3c_x40(x, d->x38, o->x38 + d->x40);
     ref->count++;
     return x;
 }

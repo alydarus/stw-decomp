@@ -4,7 +4,7 @@
 
 struct O { char p0[8]; void *x8; void *xc; char x10[4]; };
 extern "C" void __dt__4PathFv();
-extern "C" void fn_80199f24(void *);
+extern "C" void SpriteStore_Free(void *);
 extern "C" void fn_80268d78(void *);
 extern "C" void __destroy_new_array(void *, void (*)());
 extern "C" void TorchEffects_Free(O *o) {
@@ -16,5 +16,5 @@ extern "C" void TorchEffects_Free(O *o) {
         fn_80268d78(o->xc);
         o->xc = 0;
     }
-    fn_80199f24(o->x10);
+    SpriteStore_Free(o->x10);
 }

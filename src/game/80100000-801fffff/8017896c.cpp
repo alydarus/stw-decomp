@@ -84,18 +84,18 @@ extern char *sda_m69c0;
 extern const float sda2_m5814, sda2_m5810;
 extern "C" void fn_8015a14c(int, V4 *, int);
 extern "C" void fn_80159cc4(int);
-extern "C" void fn_800a22a0(X310 **, int);
+extern "C" void Health_Add(X310 **, int);
 extern "C" void fn_80021b08(void *);
 extern "C" void fn_800e2b00(void *);
 extern "C" void Highlight_StartBlueFlash(void *);
 extern "C" void fn_80159b1c(int, V4 *);
 extern "C" void fn_80204340(char *, int, O *);
-extern "C" void fn_801eda30(XC *, u8);
+extern "C" void PowerState_add_rage(XC *, u8);
 extern "C" void fn_80258a8c(O *);
 extern "C" void Character_FlamingArrows(O *);
 extern "C" void Character_RagePickup(O *);
 extern "C" u8 PlayerProgress_GetKeys(XB *);
-extern "C" void fn_8006cfc0(void *);
+extern "C" void GridElement_enter_key_triggers(void *);
 extern "C" void PlayerProgress_AddKey(XB *);
 extern "C" void Character_Invisible(O *);
 extern "C" void Character_StartTimer3(O *);
@@ -124,7 +124,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
                     if (o == sda_m7708 && o->hp + T(s->x18) >= o->stats->max_health) fn_80159cc4(0x4e);
                 }
                 {
-                    fn_800a22a0(&o->stats, (short)T(s->x18));
+                    Health_Add(&o->stats, (short)T(s->x18));
                     fn_80021b08(o->x24c);
                     fn_800e2b00(o->xe50);
                 }
@@ -140,7 +140,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
                 if (o == sda_m7708 && o->power->power + T(s->x18) >= o->power->max_power) fn_80159cc4(0x4c);
             }
             {
-                fn_801eda30(o->power, T(s->x18));
+                PowerState_add_rage(o->power, T(s->x18));
                 fn_80021b08(o->x24c);
                 Highlight_StartBlueFlash(o->xe50);
             }
@@ -171,7 +171,7 @@ extern "C" void fn_8017896c(S *s, Ent *e) {
             break;
         case 24:
             fn_80159b1c(0x6d, &o->x14);
-            if (!PlayerProgress_GetKeys(o->xbc)) fn_8006cfc0(o->x614);
+            if (!PlayerProgress_GetKeys(o->xbc)) GridElement_enter_key_triggers(o->x614);
             PlayerProgress_AddKey(o->xbc);
             break;
         case 25:

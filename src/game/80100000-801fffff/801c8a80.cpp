@@ -108,9 +108,9 @@ char p8[8];
 };
 extern "C" {
 u8 fn_80264810(X *);
-void fn_8018072c(Hd *, void *);
+void FxHandle_update(Hd *, void *);
 double atan2(double, double);
-void fn_8008cbc8(void *, V3 *, int);
+void Path_SetGoal(void *, V3 *, int);
 extern K D_80360434;
 }
 static inline u8 valid(Hd *t) {
@@ -139,7 +139,7 @@ static inline f32 wrap(f32 a) {
 return a - 6.2831855f * rnd(a / 6.2831855f);
 }
 struct O;
-extern "C" void fn_801c90f8(O *);
+extern "C" void Actbf_ExplosiveDeath_next_target(O *);
 struct O {
     char p0[4];
     Y *owner;
@@ -156,7 +156,7 @@ void O::Turn() {
     V3 *t;
     f32 dx, dz, d;
     if (trail.p) {
-        if (valid(&trail)) fn_8018072c(&trail, (char *)&owner->pos_x);
+        if (valid(&trail)) FxHandle_update(&trail, (char *)&owner->pos_x);
     }
     y = owner;
     t = target->pos();
@@ -176,13 +176,13 @@ void O::Turn() {
     a->yaw = d; }
     if (dx * dx + dz * dz < 9.0f) {
         target->stop();
-        fn_801c90f8(this);
+        Actbf_ExplosiveDeath_next_target(this);
     } else {
         u8 b;
         b = 0;
         if (owner->flags235.a2 || owner->flags235.a3) b = 1;
         if (b) {
-            fn_8008cbc8(owner->path, target->pos(), 0);
+            Path_SetGoal(owner->path, target->pos(), 0);
             state = 2;
         }
     }

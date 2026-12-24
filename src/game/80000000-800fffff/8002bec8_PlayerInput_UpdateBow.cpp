@@ -52,7 +52,7 @@ extern void *sda_m7538;
 u8 Rage_is_active(PowerState *power);
 u8 Pad_BowButtonHeld(int button);
 u8 Pad_BowTriggerHeld(int button);
-u8 fn_801ede04(PowerState *power);
+u8 PowerState_is_meter_over_threshold(PowerState *power);
 void fn_80021cc4(Activity *a);
 void Activities_StartBowPutAway(Activity *a);
 Target *Character_GetAimTarget(Ch *c);
@@ -62,8 +62,8 @@ void Activities_StartBowFire53(Activity *a, Target **targets, u8 n, int b);
 void Activities_StartBowFire56(Activity *a, Target **targets, u8 n, int b);
 void Activities_StartBowFire58(Activity *a, Target **targets, u8 n, int b);
 void Activities_StartBowFire54(Activity *a, Target **targets, u8 n, int b);
-void fn_801edfd4(PowerState *power);
-void fn_801edfc8(PowerState *power);
+void PowerMeter_lock_and_clear(PowerState *power);
+void PowerMeter_unlock(PowerState *power);
 void Grid_FindEnemiesInCone(void *sys, V4 *at, Target **targets, u8 *out, u8 n, Ch *c, f32 r);
 void PlayerProgress_FlagArrowEffect(Progress *p);
 void Activities_StartBowMove(Activity *a, int b, f32 t);
@@ -110,7 +110,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                 s->f5c.a0 = 1;
             } else {
                 rage = 0;
-                if (Pad_BowTriggerHeld(*s->input->pad->x0) && fn_801ede04(s->owner->power)) rage = 1;
+                if (Pad_BowTriggerHeld(*s->input->pad->x0) && PowerState_is_meter_over_threshold(s->owner->power)) rage = 1;
                 if (pressed_a(&s->input->pad)) {
                     Target *t = Character_GetAimTarget(s->owner);
                     found = 0;
@@ -121,9 +121,9 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                     if (s->locked) {
                         Activities_StartBowFire55(&s->owner->activity, s->targets, found, 1);
                     } else if (rage) {
-                        fn_801edfd4(s->owner->power);
+                        PowerMeter_lock_and_clear(s->owner->power);
                         Activities_StartBowFire57(&s->owner->activity, s->targets, found, 5);
-                        fn_801edfc8(s->owner->power);
+                        PowerMeter_unlock(s->owner->power);
                     } else {
                         Activities_StartBowFire53(&s->owner->activity, s->targets, found, 1);
                     }
@@ -150,9 +150,9 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                         at = e->pos;
                         Grid_FindEnemiesInCone(sda_m7538, &at, s->targets, &out, n, s->owner, 25.0f);
                         if (rage) {
-                            fn_801edfd4(s->owner->power);
+                            PowerMeter_lock_and_clear(s->owner->power);
                             Activities_StartBowFire58(&s->owner->activity, s->targets, out, n);
-                            fn_801edfc8(s->owner->power);
+                            PowerMeter_unlock(s->owner->power);
                         } else {
                             Activities_StartBowFire54(&s->owner->activity, s->targets, out, n);
                         }

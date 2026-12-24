@@ -18,7 +18,7 @@ extern char D_8035b330[];
 extern char D_8038ca98[];
 extern char D_802fe2b0[];
 u8 ActiveCharacters_HasFree(void *, int);
-u8 fn_800ab524(void *, u8);
+u8 AllianceGroups_IsLimitReached(void *, u8);
 void Entity_set_enabled(P *, int);
 C *ActiveCharacters_Activate(void *, void *, void *);
 int strcmp(const char *, const char *);
@@ -61,7 +61,7 @@ static inline u8 spawn(A *a) {
     if (!ActiveCharacters_HasFree(D_80358f58, 1)) return 0;
     i = firstFree(a);
     p = a->x44[i];
-    if (!fn_800ab524(D_8038ca98, p->x70)) {
+    if (!AllianceGroups_IsLimitReached(D_8038ca98, p->x70)) {
     Entity_set_enabled(p, 1);
     p->x7c = a;
     p->x84 = ActiveCharacters_Activate(D_80358f58, p->x80->x1c, p->x14);

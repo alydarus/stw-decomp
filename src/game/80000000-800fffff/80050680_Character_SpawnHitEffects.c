@@ -94,9 +94,9 @@ extern double cos(double);
 extern double sin(double);
 extern void fn_802223d8(void *, float *, C3 *);
 extern void Character_SpawnBloodCloud(void *, O *);
-extern u8 fn_801ab124(void *, float *);
-extern void fn_801959cc(void *, O *, int, V4 *, s16, C3, int, int);
-extern void fn_801958f0(void *, O *, int, V4 *, int, C3, int, int);
+extern u8 Effects_IsNearCamera(void *, float *);
+extern void SpriteEffectsManager_StartBloodgush_801959cc(void *, O *, int, V4 *, s16, C3, int, int);
+extern void SpriteEffectsManager_StartBloodgush_801958f0(void *, O *, int, V4 *, int, C3, int, int);
 static inline float sq(float v) { return v * v; }
 static inline void set4(V4 *v, float x, float y, float z, float w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void dustPos(V4 *v, float w) {
@@ -168,12 +168,12 @@ static inline C3 col(O *o) { return o->stats->gore_colour; }
 static inline void hitA(O *a, V4 *v, s16 n) {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(sda_m69c0, &a->pos_x)) fn_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
+    if (Effects_IsNearCamera(sda_m69c0, &a->pos_x)) SpriteEffectsManager_StartBloodgush_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
 }
 static inline void hitB(O *a, V4 *v, int n) {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(sda_m69c0, &a->pos_x)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
+    if (Effects_IsNearCamera(sda_m69c0, &a->pos_x)) SpriteEffectsManager_StartBloodgush_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
 }
 void Character_SpawnHitEffects(O *a, O *b, u8 flag, f32 dmg)    /* dmg: all five callers load f1; not read here */
 {

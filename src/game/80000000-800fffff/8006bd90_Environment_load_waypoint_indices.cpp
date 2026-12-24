@@ -61,7 +61,7 @@ void fn_8000ba74(PackedFile *, int);
 void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
-void fn_80007fb4(Str *, int);
+void WString_dtor(Str *, int);
 void Environment_free_waypoint_indices(Grid *);
 Disc *Sections_GetCurrent(char *);
 char *strcat(char *, const char *);
@@ -94,7 +94,7 @@ extern "C" void Environment_load_waypoint_indices(Grid *o) {
     PackedFile file;
     fn_80007d68(&tmp, path);
     file.OpenRead(fn_80008ab0(&tmp));
-    fn_80007fb4(&tmp, -1);
+    WString_dtor(&tmp, -1);
     file.Read(&n, 4);
     n = (n << 24) | ((n << 8) & 0xff0000) | ((n >> 8) & 0xff00) | (n >> 24);
     if (n == 0) {

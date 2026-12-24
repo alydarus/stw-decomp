@@ -25,7 +25,7 @@ struct Stream {
     char p0[8];
     V4 *frames;
     char pc[8];
-    volatile u16 ready; // VOLATILE-OK: the ARAM callback fn_800ab958 sets it when a transfer ends 0x800ab984
+    volatile u16 ready; // VOLATILE-OK: the ARAM callback MatrixBlock_TransferDone sets it when a transfer ends 0x800ab984
     char p16[0x40 - 0x16];
     f32 root[4][4];
     char p80[0xa0 - 0x80];

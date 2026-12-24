@@ -57,7 +57,7 @@ struct V4 {
 };
 typedef struct { char p[0x44]; int x44; char p48[0x174 - 0x48]; char x174[0x1b8 - 0x174]; int x1b8; } S5c;
 typedef struct { char p[0x5c]; S5c *x5c; u8 x60; char p61[0x78 - 0x61]; int x78; char p7c[0x88 - 0x7c]; float x88; } O;
-extern "C" void fn_801b7c90(void *, void *, int, V4 *, int, int);
+extern "C" void ProjectileEmitter_LaunchWithVelocity(void *, void *, int, V4 *, int, int);
 extern "C" void Order_UseBallista_Fire(O *o, const V4 *p) {
     V4 v = *p;
     if (o->x88 > 0.01f) {
@@ -69,10 +69,10 @@ extern "C" void Order_UseBallista_Fire(O *o, const V4 *p) {
     }
     switch (o->x5c->x44) {
     case 0:
-        fn_801b7c90(D_803c76ec + 0xa08, o->x5c->x174 + o->x5c->x1b8 * 16, o->x78, &v, 1, 0);
+        ProjectileEmitter_LaunchWithVelocity(D_803c76ec + 0xa08, o->x5c->x174 + o->x5c->x1b8 * 16, o->x78, &v, 1, 0);
         break;
     case 1:
-        fn_801b7c90(D_803c76ec + 0xa08, o->x5c->x174 + o->x5c->x1b8 * 16, o->x78, &v, 0, 0);
+        ProjectileEmitter_LaunchWithVelocity(D_803c76ec + 0xa08, o->x5c->x174 + o->x5c->x1b8 * 16, o->x78, &v, 0, 0);
         break;
     }
 }

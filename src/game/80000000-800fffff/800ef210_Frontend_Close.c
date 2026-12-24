@@ -14,12 +14,12 @@ extern void fn_8007d1bc(void *);
 extern void strncpy(char *, const char *, int);
 extern void Debug_Printf(const char *, ...);
 extern void fn_801aefe0(void);
-extern void fn_801ad828(void);
-extern void fn_800f25a4(O *);
-extern void fn_800f1e80(O *);
+extern void MemoryCard_FreeBuffers(void);
+extern void Frontend_ReadGameValues(O *);
+extern void Frontend_ReadOptions(O *);
 extern void *fn_800ff5f0(void *);
 extern void fn_800ff274(void *);
-extern void fn_800f62c8(It *, void *);
+extern void SpriteBatchList_Begin(It *, void *);
 extern void __ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
 extern Item *__rf__19SpriteBatchIteratorFv(It *);
 extern void __destroy_new_array(void *, void *);
@@ -27,13 +27,13 @@ extern void __dt__13Page_80074914Fv(void);
 extern void __pp__19SpriteBatchIteratorFv(It *);
 extern void fn_800f6154(It *, void *);
 extern u8 __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(It *, It *);
-extern void fn_800f3fa0(L *, int);
+extern void MenuScreen_dtor(L *, int);
 extern void TextManager_Free(void *);
 extern void MaterialDatabase_free(void *);
-extern void fn_800a9138(void *);
+extern void SpriteManager_FreeAll(void *);
 extern void fn_801586a0(void);
 extern void fn_801fdff4(void);
-extern void fn_8018c33c(void);
+extern void LevelPak_Close(void);
 extern int strcmp(const char *, const char *);
 extern int Sections_Get(void *, char *);
 extern void Sections_Queue(void *, int);
@@ -69,23 +69,23 @@ void Frontend_Close(O *o) {
     strncpy(name, o->name, 0x100);
     Debug_Printf("Loading level %s\n", name);
     fn_801aefe0();
-    fn_801ad828();
-    fn_800f25a4(o);
-    fn_800f1e80(o);
+    MemoryCard_FreeBuffers();
+    Frontend_ReadGameValues(o);
+    Frontend_ReadOptions(o);
     fn_800ff274(fn_800ff5f0(D_80365d8c.x8));
     if (o->level) {
-        fn_800f62c8(&b, o->level->items);
+        SpriteBatchList_Begin(&b, o->level->items);
         for (__ct__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &b); fn_800f6154(&e, o->level->items), __ne__19SpriteBatchIteratorFRC19SpriteBatchIterator(&it, &e); __pp__19SpriteBatchIteratorFv(&it)) {
             __destroy_new_array(__rf__19SpriteBatchIteratorFv(&it)->data, __dt__13Page_80074914Fv);
         }
-        fn_800f3fa0(o->level, 1);
+        MenuScreen_dtor(o->level, 1);
         o->level = 0;
     }
     TextManager_Free(D_80361bf8);
     MaterialDatabase_free(D_80365d8c.materials);
-    fn_800a9138(D_8038b774);
+    SpriteManager_FreeAll(D_8038b774);
     fn_801586a0();
     fn_801fdff4();
-    fn_8018c33c();
+    LevelPak_Close();
     if (strcmp(name, "EXIT") != 0) Sections_Queue(D_80361984, Sections_Get(D_80361984, name));
 }

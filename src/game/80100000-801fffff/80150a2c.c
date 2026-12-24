@@ -38,13 +38,13 @@ extern char D_803af484[];
 extern int sda_m6630;
 extern const f32 sda2_m5dc0, sda2_m5db8, sda2_m5d38;
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 u8 fn_8014f584(O *);
 u8 fn_80150f00(O *);
 void fn_80150518(O *);
 void fn_8020468c(char *, int, void *);
-void fn_8018109c(int *);
-void fn_80180b20(int *, void *);
+void FxHandle_stop(int *);
+void FxHandle_play(int *, void *);
 int Rng_int(int *, int);
 static inline void setState(A *p, int s, int n) {
     if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->xe0);
@@ -56,17 +56,17 @@ static inline void setState(A *p, int s, int n) {
     p->anim_time_prev = p->anim_time;
     p->anim_frame_end = p->anim_frame + n;
     { f32 e = sda2_m5d38 * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    FUN_800abb38(p->xe0, p->xe0);
+    MatrixBlock_StartClip(p->xe0, p->xe0);
 }
 static inline void stop(A *p) {
     p->anim_time = sda2_m5dc0;
     p->anim_frame = 0;
-    FUN_800abb38(p->xe0, p->xe0);
+    MatrixBlock_StartClip(p->xe0, p->xe0);
 }
 static inline void attach(O *o) {
     if (o->x40) {
-        fn_8018109c(&o->x3c);
-        fn_80180b20(&o->x3c, o->x4->x14);
+        FxHandle_stop(&o->x3c);
+        FxHandle_play(&o->x3c, o->x4->x14);
     }
 }
 void fn_80150a2c(O *o) {

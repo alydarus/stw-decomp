@@ -78,7 +78,7 @@ extern Character *sda_m7708;      /* the player */
 extern int sda_m7300;             /* gloss of the shiney layer, set to 200 once */
 extern signed char sda_m72fc, sda_m72fa;
 extern u8 sda_m72fb;
-void fn_800845c0(void *, int);
+void TextureSet_Bind(void *, int);
 void CharacterLighting_Apply(void *, int);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
@@ -92,10 +92,10 @@ void NemesisKind_Draw(NemesisKind *kind) {
     if (kind->character && kind->character->visible) {
         if (kind->base.stone) {
             texture = sda_m72d8->ref;
-            if (texture) fn_800845c0(texture->set, texture->index);
+            if (texture) TextureSet_Bind(texture->set, texture->index);
         } else {
             texture = kind->textures.ref;
-            if (texture) fn_800845c0(texture->set, texture->index);
+            if (texture) TextureSet_Bind(texture->set, texture->index);
         }
         CharacterLighting_Apply(kind->character->lighting, 0);
         fn_8020a9b8(&kind->standard, kind->character->bone_matrices, 1, 0);
@@ -126,7 +126,7 @@ void NemesisKind_Draw(NemesisKind *kind) {
         } else if (sda_m7010 == 3 || !PlayerProgress_HasWeapon(sda_m7708->progress, 1)) {
             if (kind->base.stone == 0) {
                 texture = sda_m7310->ref;
-                if (texture) fn_800845c0(texture->set, texture->index);
+                if (texture) TextureSet_Bind(texture->set, texture->index);
             }
             bones = kind->character->bone_matrices;
             if (kind->spear.standard.count) fn_8020a9b8(&kind->spear.standard, bones, 1, 0);
@@ -134,7 +134,7 @@ void NemesisKind_Draw(NemesisKind *kind) {
             if (kind->spear.second.count) fn_8020a9b8(&kind->spear.second, bones, 1, 0);
             if (kind->base.stone == 0) {
                 texture = sda_m72d4;
-                if (texture) fn_800845c0(texture->set, texture->index);
+                if (texture) TextureSet_Bind(texture->set, texture->index);
                 bones = kind->character->bone_matrices;
                 if (kind->spear.shiney.count) fn_8020b398(&kind->spear.shiney, bones, (u32)(kind->spear.gloss * 0xff) >> 7, 1, 0);
                 bones = kind->character->bone_matrices;
@@ -152,13 +152,13 @@ void NemesisKind_Draw(NemesisKind *kind) {
             }
             if (kind->base.stone) {
                 texture = sda_m72d8->ref;
-                if (texture) fn_800845c0(texture->set, texture->index);
+                if (texture) TextureSet_Bind(texture->set, texture->index);
             } else {
                 texture = kind->textures.ref;
-                if (texture) fn_800845c0(texture->set, texture->index);
+                if (texture) TextureSet_Bind(texture->set, texture->index);
             }
             texture = sda_m72d4;
-            if (texture) fn_800845c0(texture->set, texture->index);
+            if (texture) TextureSet_Bind(texture->set, texture->index);
             if (sda_m72fb) fn_8020b398(&kind->shiney, kind->character->bone_matrices, (u32)(sda_m7300 * 0xff) >> 7, 1, 0);
         }
     }

@@ -1,13 +1,13 @@
 /* fn_8021ddc4 @ 8021ddc4  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
  * Xbox pair 0x1601c0, same steps: damp the velocity at +0x64 by 0.97 in x and z and pull y down by 9.82
  * times the global at sda -0x7528; add velocity * dt to the position at +0x54 (Xbox operator* 0x1ad7a0 and +=
- * 0x1ad260); build a scale matrix from +0x78 (fn_801bcda0, Xbox 0x1ac120), scale its three axes by +0x74 (Xbox
+ * 0x1ad260); build a scale matrix from +0x78 (Matrix_from_euler, Xbox 0x1ac120), scale its three axes by +0x74 (Xbox
  * 0x1aae50, inline here), add the position to the translation and store the matrix at +0x14; store the flag at +0xf.
  * Grey decisions: the GC matrix is the Xbox one transposed (the axis scale runs down columns and the translation is
  * the last column), so the scale walks the first three rows by column through row pointers; the pointers are
  * declared before they are assigned because the colouring follows the declaration order and the instruction order
  * follows the assignments (row 1, row 2, row 0 in the DOL). The velocity is copied, changed in place and stored
- * back, as the Xbox does. fn_801bcda0 is the catalogue's "fn", a shared catalogue symbol. */
+ * back, as the Xbox does. Matrix_from_euler is the catalogue's "fn", a shared catalogue symbol. */
 #include "match/ctx.h"
 
 struct V3 {
@@ -45,7 +45,7 @@ struct O {
 };
 
 extern "C" f32 sda_m7528;
-extern "C" M44 *fn_801bcda0(M44 *m, f32 a, f32 b, f32 c); /* catalogue name "fn", shared across entries */
+extern "C" M44 *Matrix_from_euler(M44 *m, f32 a, f32 b, f32 c); /* catalogue name "fn", shared across entries */
 
 extern "C" void fn_8021ddc4(O *o, u8 flag, f32 dt) {
     V3 v = o->x64;
@@ -55,7 +55,7 @@ extern "C" void fn_8021ddc4(O *o, u8 flag, f32 dt) {
     o->x64 = v;
     o->x54 += v * dt;
     M44 m;
-    fn_801bcda0(&m, o->x78, o->x78, o->x78);
+    Matrix_from_euler(&m, o->x78, o->x78, o->x78);
     m.scale3(o->x74);
     m.m[0][3] += o->x54.x;
     m.m[1][3] += o->x54.y;

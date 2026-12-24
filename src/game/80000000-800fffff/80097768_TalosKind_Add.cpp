@@ -12,8 +12,8 @@ extern "C" char D_80358f58[];
 extern "C" char D_803c6124[];
 extern "C" void Character_AttachToKind(Character *, TalosKind *, int, f32 *, f32);
 extern "C" void ActiveCharacters_ReleaseCorpse(void *, Character *);
-extern "C" void FUN_8008e874(TalosKind *, int, f32 *);
-extern "C" void fn_8018a4c8(void *, Character *, int);
+extern "C" void CharacterKind_GetScale(TalosKind *, int, f32 *);
+extern "C" void WeaponTrails_SetCharacterColour(void *, Character *, int);
 extern "C" void TalosKind_Add(TalosKind *o, Character *c) {
     f32 scale[3];
     if (o->character && o->character->flags233.b4) {
@@ -21,10 +21,10 @@ extern "C" void TalosKind_Add(TalosKind *o, Character *c) {
         o->character = 0;
     }
     o->character = c;
-    FUN_8008e874(o, o->type, scale);
+    CharacterKind_GetScale(o, o->type, scale);
     Character_AttachToKind(o->character, o, o->type, o->size, scale[0]);
     if (o->group) {
-        fn_8018a4c8(D_803c6124, c, o->group);
+        WeaponTrails_SetCharacterColour(D_803c6124, c, o->group);
     } else {
         c->flags5d1.b7 = 0;
     }

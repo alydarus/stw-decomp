@@ -15,10 +15,10 @@ struct Block {
 };
 struct FreeList { int x0, x4, x8; int blocks; };
 struct Sprite { int x0[4]; Block *block; int x14[4]; void Release(FreeList *list); };
-extern "C" void fn_8019a768(int *, Block *);
+extern "C" void PageTable_RemoveUse(int *, Block *);
 void Sprite::Release(FreeList *list) {
     if (block->Current()->state != 0xffffffff) {
         block->Current()->state = 0xffffffff;
-        fn_8019a768(&list->blocks, block);
+        PageTable_RemoveUse(&list->blocks, block);
     }
 }

@@ -6,7 +6,7 @@
  * controller, or once the counter +0x4c reached 20 and neither controller slot +0x20 nor +0x24 answers, disable this
  * entity (Entity_set_enabled(this, 0), then Entity_trigger_self); otherwise the controller's slot +0x18 gets the
  * vector first and the counter counts up.
- * Controller class: the initialiser 8017dc94 passes &this->x20 to the factory fn_8018383c (bl at 8017dce0), which
+ * Controller class: the initialiser 8017dc94 passes &this->x20 to the factory Sound_BuildEffectList (bl at 8017dce0), which
  * builds only classes whose destructors end on the base vtable 0x803250d4 (8 slots; e.g. 8015739c stores 80324f94
  * then 803250d4). The base bodies fix the slots this file does not call: +0x08 801565e8 is the deleting destructor
  * (destroys the child at +4 through its +0x08 with 1, deletes when the short flag is positive); +0x0c 80156560

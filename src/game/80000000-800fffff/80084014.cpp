@@ -21,7 +21,7 @@ struct Character {
     void *order_next;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 static inline void play(Character *o, int st) {
     if (o->anim_flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
     o->anim_id = st;
@@ -29,13 +29,13 @@ static inline void play(Character *o, int st) {
     o->anim_rate = 1.0f;
     o->anim_frame = (int)(o->anim_time / 0.05f);
     o->anim_flags.b0 = 0;
-    FUN_800abb38(&o->anim, &o->anim);
+    MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 struct Rnd { int a, b; };
 extern Rnd gRnd;
 extern "C" float Rng_float(Rnd *);
 extern "C" void fn_80206810(void *);
-extern "C" void fn_8008d014(Vec4 *);
+extern "C" void SnapToNearestWaypoint(Vec4 *);
 struct Activity {
     unsigned short flags;
     Character *owner;
@@ -70,7 +70,7 @@ D_803181f8::D_803181f8(Character *o, const Vec4 *p) : Activity(o, 0xca) {
         return;
     }
     {
-        fn_8008d014(&v);
+        SnapToNearestWaypoint(&v);
         v.x += 0.1f - 0.2f * Rng_float(&gRnd);
         v.z += 0.1f - 0.2f * Rng_float(&gRnd);
         play(o, 0);

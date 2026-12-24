@@ -1,5 +1,5 @@
 extern "C" {
-void __ct__14Order_803145bcFii(void *, int, int); void init_if_ready_b(void *, int, int); void init_if_ready_a(void *, int, int);
+void __ct__14Order_803145bcFii(void *, int, int); void FxHandle_attach_by_id(void *, int, int); void init_if_ready_a(void *, int, int);
 void *fn_802049ac(void *, int); void fn_801806ac(void *, void *); void *fn_801596c4(int, int);
 extern char D_80311BD8[]; extern char D_803AF484[];
 }
@@ -19,7 +19,7 @@ Obj::Obj() {
     fb8.b0 = 1; fb8.b1 = 0; fb8.b2 = 1;
     mb9 = 1;
     mbc = 0.0f;
-    init_if_ready_b(&l78, 0x3a, 0);
+    FxHandle_attach_by_id(&l78, 0x3a, 0);
     init_if_ready_a(&l98, 0x4d, 0);
     void *p = fn_802049ac(D_803AF484, 0x16);
     if (p) fn_801806ac(&l88, p);

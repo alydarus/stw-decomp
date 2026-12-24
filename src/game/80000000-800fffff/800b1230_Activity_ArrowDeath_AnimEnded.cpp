@@ -6,7 +6,7 @@
  * Grey decisions: the state passed to the restart goes through a const reader, as in the reviewed sibling 800b2074
  * (the DOL loads +0x1ac for the clip index and again for the store, with no write between; the Xbox reads it twice
  * too). The entity is read through +0x4 at each use (a named local swaps the entity and state registers). The anim
- * object at +0xe0 and the two timer calls follow 800b2074 and 80027f74 (ActorAnimView_CaptureBlendPose and FUN_800abb38 take it). */
+ * object at +0xe0 and the two timer calls follow 800b2074 and 80027f74 (ActorAnimView_CaptureBlendPose and MatrixBlock_StartClip take it). */
 /* Review (GPT-6.2 Astra): 800b1290/12a4 read the state twice from the loaded entity. 8003b870..8003b8a0 initialise Skeleton::anim_data (388 entries). fn_80046ad0 writes Character+0x5cc at 80046b1c. */
 #include "match/ctx.h"
 #include "include/gc_types.h"
@@ -33,7 +33,7 @@ struct O {
 
 extern "C" {
 void ActorAnimView_CaptureBlendPose(N *p);
-void FUN_800abb38(N *p, N *q);
+void MatrixBlock_StartClip(N *p, N *q);
 void fn_80046ad0(Ent *p);
 }
 
@@ -44,7 +44,7 @@ static inline void restart(Ent *e, int st, f32 t) {
     e->xe0.xbc = 0.0f;
     e->xe0.xb4 = (int)(e->xe0.xb8 / 0.05f);
     e->xe0.xd0.b0 = 0;
-    FUN_800abb38(&e->xe0, &e->xe0);
+    MatrixBlock_StartClip(&e->xe0, &e->xe0);
 }
 
 static inline int state_of(const Ent *e) { return e->xe0.xcc; }

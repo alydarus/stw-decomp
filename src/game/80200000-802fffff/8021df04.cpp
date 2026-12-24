@@ -79,8 +79,8 @@ extern f32 D_804782E0[16];
 float Rng_float(int *);
 N8 *Table_get_word(void *, int);
 void fn_8021dc70(Part *, V4 *, V3 *, C4 *, float, float);
-u8 fn_801ab124(void *, const void *);
-void fn_80195818(void *, const P *, int, V3 *, int, C3);
+u8 Effects_IsNearCamera(void *, const void *);
+void SpriteEffectsManager_StartBloodgush_80195818(void *, const P *, int, V3 *, int, C3);
 double __frsqrte(double);
 }
 static inline f32 My_sqrtf(f32 x) {
@@ -149,7 +149,7 @@ static inline C3 col(const P *p) { return p->stats->x3c; }
 static inline void hit(const P *p, int id, V4 *v, V3 *e, float k, int n) {
     C3 c = col(p);
     set3((V3 *)v, e->x * k, e->y * k, e->z * k);
-    if (fn_801ab124(sda_m69c0, p->x14)) fn_80195818(sda_m6a54, p, id, (V3 *)v, n, c);
+    if (Effects_IsNearCamera(sda_m69c0, p->x14)) SpriteEffectsManager_StartBloodgush_80195818(sda_m6a54, p, id, (V3 *)v, n, c);
 }
 static inline E *bone(const P *p, int i) { return &p->bone_matrices[i]; }
 static inline void stepTo(V3 *d, const V3 *a, const V3 *b, float k, float &x, float &y, float &z) { sub3(d, a, b); z = d->z * k; y = d->y * k; x = d->x * k; }

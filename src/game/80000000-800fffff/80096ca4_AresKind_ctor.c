@@ -13,7 +13,7 @@ extern char D_80318280[];
 extern char D_8031af98[];
 extern char D_80359ce0[];
 extern f32 sda2_m6cb8, sda2_m6c90, sda2_m6ca8;
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern void idx_8020c7f8(SkinMesh *);
 extern void fn_8020c844(SkinMesh *, char *, int);
@@ -69,7 +69,7 @@ AresKind *__ct__8AresKindFv(AresKind *o) {
     char buf[0x100];
     void *p;
     int i;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SharedTextures_ctor(&o->body);
     SetVtable(&o->base, D_8031b238);
     o->body.file = 0;

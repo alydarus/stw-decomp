@@ -14,7 +14,7 @@ typedef struct { char p[0xc4]; int char_type; char pc8[0x231 - 0xc8]; u8 previou
 extern u32 D_8038ca98[];
 extern void fn_800ab484(u32 *, int, int);
 extern void fn_8012aa80(Navigator *, int, int, int);
-extern void fn_800a0dc8(char *);
+extern void Tactics_DropFriendlyTargets(char *);
 static inline u32 tb(u8 i) { return D_8038ca98[i]; }
 void Character_SetAllianceGroupIfAlive(E *e, int t) {
     if (!e->flags233.a3) {
@@ -30,7 +30,7 @@ void Character_SetAllianceGroupIfAlive(E *e, int t) {
                 Navigator *r = e->combat_mgr->navigator;
                 if (r->target != 0 && !((1 << r->target->alliance_group) & tb(r->owner->alliance_group))) fn_8012aa80(r, 0, 1, 0);
             }
-            fn_800a0dc8(e->health);
+            Tactics_DropFriendlyTargets(e->health);
         }
     }
 }

@@ -123,7 +123,7 @@ f32 Rng_float(char *rng);       /* random 0..1 */
 u32 Rng_range(char *rng, int lo, int hi);
 double cos(double);
 double sin(double);
-void fn_8019a8f8(int fx, u32 f, u8 *uv);
+void SpriteSheet_GetFrameRect(int fx, u32 f, u8 *uv);
 }
 void fn_8027bea0(f32 *v);
 extern "C" u8 fn_8027be34(P *p);
@@ -307,7 +307,7 @@ extern "C" u8 fn_8027b080(E *e, f32 dt, u8 tick) {
             setPos(x, cur.x, cur.y, cur.z);
             setUV(x, &uv);
             setFlag(x, 0);
-            fn_8019a8f8(e->fx, big, (u8 *)uvs(x));
+            SpriteSheet_GetFrameRect(e->fx, big, (u8 *)uvs(x));
             e->last = e->next;
             if (++e->next >= 0x50) e->next = 0;
             cur.x += step.x;

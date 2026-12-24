@@ -22,7 +22,7 @@ struct World { char p0[0x18c]; Entry *rigidBodies; int x190; int rigidBodyCount;
 extern "C" {
 extern World D_80359ce0;
 void fn_800da8b8(Array<RigidBody> *, int, const char *);
-void fn_80063e28(Array<char *> *, int, const char *);
+void NameArray_Alloc(Array<char *> *, int, const char *);
 void fn_800da7fc(Array<Skeleton> *, int, const char *);
 void fn_800da978(Array<AnimData> *, int, const char *);
 void RigidBodies_LoadAnim(Manager *, char *);
@@ -48,7 +48,7 @@ static const char *earlierText[5] = {
 void RigidBodies_Load(Manager *m) {
     int n = D_80359ce0.rigidBodyCount;
     fn_800da8b8(&m->bodies, n, "rigid body animations");
-    fn_80063e28(&m->names, n, "rigid body anim name list");
+    NameArray_Alloc(&m->names, n, "rigid body anim name list");
     fn_800da7fc(&m->skeletons, n, "rigid body skeletons");
     fn_800da978(&m->anims, n, "rigid body animation data");
     for (u32 i = 0; i < n; i++) RigidBodies_LoadAnim(m, D_80359ce0.rigidBodies[i].name);

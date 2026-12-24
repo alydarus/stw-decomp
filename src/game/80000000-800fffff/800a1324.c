@@ -10,7 +10,7 @@ typedef struct P {
 } P;
 typedef struct { P *head; char pad[0x10]; } L;
 typedef struct { char p[4]; Q *q; char p2[0x64 - 8]; L l[8]; } O;
-extern void fn_8001edc4(void *);
+extern void Activities_StartCombatReady(void *);
 void fn_800a1324(O *o) {
     int i;
     for (i = 0; i < 8; i++) {
@@ -25,7 +25,7 @@ void fn_800a1324(O *o) {
                 p->f5d0.a = 1;
                 p->x5c0 = q;
                 if (q != 0) p->x5c4 = q->s;
-                fn_8001edc4(&p->f24c);
+                Activities_StartCombatReady(&p->f24c);
             }
             p = p->next;
         }

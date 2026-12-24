@@ -17,7 +17,7 @@ struct V3 {
 struct P { float x, y, z; u32 c; };
 struct T { char *x0; u16 x4; u16 x6; };
 struct O { float x0, x4, x8, xc; T *x10; float x14; u8 x18, x19, x1a, x1b; short x1c; u16 x1e; };
-extern "C" void fn_8019a8f8(void *, int, int *);
+extern "C" void SpriteSheet_GetFrameRect(void *, int, int *);
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -50,7 +50,7 @@ int fn_80278458(O *o, const V3 *v, void *out, u8 flag, float s) {
         if (--o->x19 == 0) return 0;
         o->x1e += 0x8000;
         if (o->x1e > 0xf00) o->x1e -= 0xf00;
-        { T *m = o->x10; fn_8019a8f8(out, o->x1e >> 8, (int *)(m->x0 + 0x100) + m->x6); }
+        { T *m = o->x10; SpriteSheet_GetFrameRect(out, o->x1e >> 8, (int *)(m->x0 + 0x100) + m->x6); }
     }
     return 1;
 }

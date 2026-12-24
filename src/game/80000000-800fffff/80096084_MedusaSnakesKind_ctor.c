@@ -5,7 +5,7 @@ extern char D_8031b308[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void idx_8020e104(LodMeshes *);
 extern char *strcpy(char *, const char *);
 extern void strcat(char *, const char *);
@@ -47,7 +47,7 @@ static const char *earlierText[16] = {
 MedusaSnakesKind *MedusaSnakesKind_ctor(MedusaSnakesKind *o, int a) {
     char buf[0x108];
     void *p;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SetVtable(&o->base, D_8031b308);
     o->textures.file = 0;
     o->textures.buffer = 0;

@@ -1,7 +1,7 @@
 /* Ent_ACT_CIVILIAN_PANIC_SetState3 @ 80031c20  EXACT GC/2.7 -O4,s -str pool (without -relax_pointers) - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued pseudo-C (gotos, raw offsets). Saves the old value of +0x6c in
    +0x70, sets it to 3 and stores 1.0f + the int returned by fn_80206120 at +0x74 (constant 1.0f checked in
-   .sdata2 at r2-0x7c40). Then, when +0x7c is set, calls fn_8018109c(&o->x78) if the inline predicate holds: one
+   .sdata2 at r2-0x7c40). Then, when +0x7c is set, calls FxHandle_stop(&o->x78) if the inline predicate holds: one
    int result kept in r30 across the call to 80264810 (li r30,0 on every false path, clrlwi. at 80031cfc = u8
    return). The null-pointer else is laid out last (beq 80031cf8) and the identifier at +0x78 is read before
    the first compare (lwz r5 at 80031cac), so it is a local.
@@ -38,7 +38,7 @@ typedef struct O {
 extern int sda_m6630;
 int Rng_int(int *state, int maximum);
 u8 fn_80264810(Node *n);
-void fn_8018109c(Link *l);
+void FxHandle_stop(Link *l);
 static inline u8 is_linked(O *o)
 {
     int r;
@@ -61,7 +61,7 @@ void Ent_ACT_CIVILIAN_PANIC_SetState3(O *o)
     o->timer = 1.0f + (f32)Rng_int(&sda_m6630, 3);
     if (o->sound_link.x4) {
         if (is_linked(o)) {
-            fn_8018109c(&o->sound_link);
+            FxHandle_stop(&o->sound_link);
         }
     }
 }

@@ -43,7 +43,7 @@ extern struct Actor *sda13_m7708;
 void fn_80046ad0(int);
 void Character_SpawnGibs(int);
 void SetActive__4PathFb(void *, int);
-void fn_800a0f10(int);
+void Tactics_PostNote800000(int);
 void PathSlots_Release(void *, void *);
 void CombatManager_StopModules(int);
 void fn_801465ec(int, void *);
@@ -53,7 +53,7 @@ int fn_8027ff3c(int, int, f32, int);
 void fn_802074c0(struct Obj *obj)
 {
     struct Actor *actor;
-    fn_800a0f10((int)obj->actor->v310);
+    Tactics_PostNote800000((int)obj->actor->v310);
     actor = obj->actor;
     PathSlots_Release(D_8038F4F4, actor->v450);
     actor->v4fb = 0;

@@ -27,7 +27,7 @@ extern char D_8035b330[];
 extern "C" G *EntityManager_get_entity_mapped(char *, unsigned int);
 extern "C" {
 void CombatManager_SetTarget(A *, int, int, int);
-void fn_8001edc4(F8 *);
+void Activities_StartCombatReady(F8 *);
 void Entity_trigger_self(O *);
 void Character_SetOrder(C *, int, int);
 }
@@ -76,7 +76,7 @@ extern "C" void Ent_ACT_ATTACK_Think(O *o) {
     }
     if (flag) {
         C *c;
-        fn_8001edc4(&o->owner->f24c);
+        Activities_StartCombatReady(&o->owner->f24c);
         o->f1c.a1 = 0;
         c = o->owner;
         if (o->squad_filter) c->f239.a3 = 1;

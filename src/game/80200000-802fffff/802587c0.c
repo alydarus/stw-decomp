@@ -21,7 +21,7 @@ double cos(double);
 double sin(double);
 void Character_Teleport(Unit *, V4 *, int);
 void fn_8001e79c(BF *, int);
-void fn_8001edc4(BF *);
+void Activities_StartCombatReady(BF *);
 void fn_80206860(void *);
 void fn_80258c44(BF *, int);
 void Character_AddDeathDrop(Unit *, int, int);
@@ -67,6 +67,6 @@ void fn_802587c0(Spawn *s) {
         addslot(sda13_m62a8, s->u);
         Character_AddDeathDrop(s->u, 0x22, 10);
     } else if (s->u->activity_flags.on) {
-        fn_8001edc4(&s->u->activity_flags);
+        Activities_StartCombatReady(&s->u->activity_flags);
     }
 }

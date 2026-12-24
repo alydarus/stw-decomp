@@ -4,11 +4,11 @@ typedef unsigned char u8;
 extern char sda13_m6630;
 extern char D_8035b330[];
 typedef struct { char p[0x14]; unsigned x14; int *x18; char q[0x20 - 0x1c]; int x20; unsigned x24; } O;
-extern u8 FUN_800669d8(O *);
+extern u8 Entity_is_enabled(O *);
 extern int Rng_int(void *, int);
 extern void EntityManager_trigger(void *, int, void *);
 void fn_8017733c(O *o, void *a) {
-    if (FUN_800669d8(o)) {
+    if (Entity_is_enabled(o)) {
         int v = 0;
         unsigned idx;
         switch (o->x20) {

@@ -12,7 +12,7 @@ struct O { char p[0x1c]; u8 x1c; char p1d[3]; V4 v20; float x30; float x34; floa
 extern "C" float D_80360434[];
 extern "C" S *sda_m69c0;
 extern "C" char D_8035b330[];
-extern "C" u8 FUN_800669d8(O *);
+extern "C" u8 Entity_is_enabled(O *);
 extern "C" void fn_80066840(O *);
 extern "C" W *EntityManager_get_entity_mapped(void *, unsigned);
 extern "C" int fn_80216f88(void *, int);
@@ -20,7 +20,7 @@ extern "C" float fn_80216cf4(void *, V3 *, float);
 extern "C" float fn_80216f70(float);
 extern "C" void Ent_MEDUSA_BLAST_HitBodies(O *, int, float);
 extern "C" void Ent_MEDUSA_BLAST_Trigger(O *o) {
-    if (!FUN_800669d8(o)) return;
+    if (!Entity_is_enabled(o)) return;
     if (o->x1c != 0) return;
     fn_80066840(o);
     if (o->x3c) {

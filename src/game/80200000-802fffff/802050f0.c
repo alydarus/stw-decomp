@@ -12,7 +12,7 @@ typedef struct { float sun_pos[4]; float sun_target[4]; LightColours colours; u3
 typedef struct { LightingParams params; u32 base; } LightingSetup;
 typedef struct { LightingSetup initial; LightingParams current; } SceneLightingState;
 extern char D_8035a138[];
-extern void fn_8006559c(void *, SceneLightingState *);
+extern void Lighting_Init(void *, SceneLightingState *);
 extern void fn_80205a4c(SceneLightingState *, LightingParams *);
 static inline void copy_params(LightingParams *d, LightingParams *s) {
     d->sun_pos[0] = s->sun_pos[0];
@@ -34,7 +34,7 @@ static inline void copy_params(LightingParams *d, LightingParams *s) {
 void fn_802050f0(SceneLightingState *o, LightingSetup a) {
     copy_params(&o->initial.params, &a.params);
     o->initial.base = a.base;
-    fn_8006559c(D_8035a138, o);
+    Lighting_Init(D_8035a138, o);
     fn_80205a4c(o, &o->initial.params);
     copy_params(&o->current, &o->initial.params);
 }

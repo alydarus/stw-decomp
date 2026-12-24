@@ -14,7 +14,7 @@ extern "C" void Character_NotifyAllianceChanged(Unit *, int, int);
 extern "C" void Character_SetAllianceGroup(Unit *, int);
 extern "C" void Entity_trigger_self(O *);
 extern "C" Obj *EntityManager_get_entity_mapped(void *, int);
-extern "C" int fn_800ab310(void *, int, int);
+extern "C" int Alliance_GetGroupForType(void *, int, int);
 extern "C" void fn_802289e0(O *o) {
     Obj *obj = EntityManager_get_entity_mapped(D_8035b330, o->x14);
     if (!obj) return;
@@ -23,7 +23,7 @@ extern "C" void fn_802289e0(O *o) {
     if (u->x233_1) return;
     if (o->x1c && o->x1c != u->x51c) return;
     int old = u->alliance_group;
-    int now = fn_800ab310(D_8038ca98, o->x18, u->xc4);
+    int now = Alliance_GetGroupForType(D_8038ca98, o->x18, u->xc4);
     Character_NotifyAllianceChanging(u, old, now);
     Character_SetAllianceGroup(u, now);
     Character_NotifyAllianceChanged(u, old, now);

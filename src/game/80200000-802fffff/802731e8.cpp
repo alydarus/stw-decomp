@@ -57,7 +57,7 @@ extern "C" {
 void __dt__10PackedFileFv(F *, int);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
-void fn_80007fb4(Str *, int);
+void WString_dtor(Str *, int);
 char *fn_80268b30(u32, char *, const char *, int, int);
 }
 extern char D_803115f0[];
@@ -78,7 +78,7 @@ extern "C" void fn_802731e8(O *o, const char *name) {
     init(fb);
     fn_80007d68(&tmp, path);
     ((F *)fb)->open(fn_80008ab0(&tmp), 0);
-    fn_80007fb4(&tmp, -1);
+    WString_dtor(&tmp, -1);
     h = (H *)fn_80268b30(((F *)fb)->x10 - (int)((F *)fb)->xc, D_8033f620, "gc_morph_targets.cpp", 0x57, 0x20);
     ((F *)fb)->Read(h, ((F *)fb)->x10 - (int)((F *)fb)->xc);
     h->x0 += (u32)h;

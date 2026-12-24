@@ -8,7 +8,7 @@ typedef unsigned short u16;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 struct Stats { char p0[0x2c]; float speed; };
 struct Mesh { char p0[0x108]; char effects[4]; };
@@ -48,7 +48,7 @@ struct Character {
         loopEnd = frame + 2;
         float end = 0.05f * (float)loopEnd;
         loopTime = end - loopFrom;
-        FUN_800abb38(timer, timer);
+        MatrixBlock_StartClip(timer, timer);
     }
 };
 struct Activity {

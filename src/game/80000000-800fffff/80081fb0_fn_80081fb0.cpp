@@ -10,8 +10,8 @@ extern Mat sA;
 extern Mat sB;
 extern char sda13_m7939;
 extern char sda13_m793a;
-extern "C" void fn_8008f240(void *);
-extern "C" void fn_8008104c(void *);
+extern "C" void Frustum_ctor(void *);
+extern "C" void Camera_SetDefaults(void *);
 extern "C" void fn_80081fb0(void) {
     g1_80478890 = 0x7fff;
     g2_80478894 = 0x4000;
@@ -31,6 +31,6 @@ extern "C" void fn_80081fb0(void) {
         sda13_m793a = 1;
     }
     gB = sB;
-    fn_8008f240(go1 + 0);
-    fn_8008104c(go2);
+    Frustum_ctor(go1 + 0);
+    Camera_SetDefaults(go2);
 }

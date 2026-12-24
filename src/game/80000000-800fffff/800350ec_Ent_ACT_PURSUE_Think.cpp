@@ -5,10 +5,10 @@
    Evidence and grey-area calls (CONTRIBUTING "Rulings"):
    - The entity lookup result is called through slot +0xb0 (DOL lwz r12,0xb0(r12) at 80035154; the Xbox calls
      [edx+0xa8] at 0x95214, the same slot without the 8-byte header); the slots before it are the entity base
-     interface 0x80316cf0 (same list as fn_801c8300), declared only, so this unit emits no vtable.
+     interface 0x80316cf0 (same list as Actbf_ExplosiveDeath_find_target), declared only, so this unit emits no vtable.
    - pos and region are read through small Entity accessors: the DOL keeps both in callee-saved registers (lha r29
      at 80035190, addi r30 at 80035194); plain field reads into locals give 52 colour differences.
-   - Callee shapes (#14): Ent_ACT_PURSUE_CheckTargetMoved, fn_8008a36c and fn_8008a274 return a byte (clrlwi. at 800351a4, 800351e0,
+   - Callee shapes (#14): Ent_ACT_PURSUE_CheckTargetMoved, Path_IsWalkBlocked and Path_Follow return a byte (clrlwi. at 800351a4, 800351e0,
      800352ac). GC 80035190 sign-extends the region from the field into the word passed to both calls;
      the goal region is explicitly narrowed at 80035274 for fn_80089b18.
    - V4 copies are float lfs/stfs (user operator=). Constants read in .sdata2: 0.1 (r2-0x7bd4), 1.0 (r2-0x7c40),
@@ -87,10 +87,10 @@ extern char D_8035b330[];
 Class_v80316cf0 *EntityManager_get_entity_mapped(char *mgr, int id);
 u8 Ent_ACT_PURSUE_CheckTargetMoved(Chase *c, const V4 *p, int region);
 void fn_8001e79c(ChaseActivity *a, int frames);
-u8 fn_8008a36c(Navigator *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
+u8 Path_IsWalkBlocked(Navigator *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
 void fn_80089b18(Navigator *nav, int a, V4 *goal, s16 region, int b);
-u8 fn_8008b4f4(Navigator *nav, int *acc);
-u8 fn_8008a274(Navigator *nav, V4 *seen, f32 r);
+u8 Path_SkipReachablePoint(Navigator *nav, int *acc);
+u8 Path_Follow(Navigator *nav, V4 *seen, f32 r);
 void Activities_StartMove10_Run(ChaseActivity *a, const V4 &v, f32 r);
 }
 
@@ -116,7 +116,7 @@ extern "C" void Ent_ACT_PURSUE_Think(Chase *c) {
         fn_8001e79c(&c->pawn->react, -1);
         return;
     }
-    if (!fn_8008a36c(&c->pawn->nav, 0, pos, reg, 1, c->pawn->reach)) {
+    if (!Path_IsWalkBlocked(&c->pawn->nav, 0, pos, reg, 1, c->pawn->reach)) {
         c->seen = *pos;
         c->aim(*pos, reg);
     } else {
@@ -125,8 +125,8 @@ extern "C" void Ent_ACT_PURSUE_Think(Chase *c) {
             fn_80089b18(&c->pawn->nav, 5, &c->goal, c->goal_region, 0);
         }
         if (c->pawn->nav.busy) {
-            fn_8008b4f4(&c->pawn->nav, 0);
-            if (!fn_8008a274(&c->pawn->nav, &c->seen, 0.1f)) c->aim(*pos, reg);
+            Path_SkipReachablePoint(&c->pawn->nav, 0);
+            if (!Path_Follow(&c->pawn->nav, &c->seen, 0.1f)) c->aim(*pos, reg);
         }
     }
     if (c->pawn->push_x > 1.0f || c->pawn->push_z > 1.0f) {

@@ -25,8 +25,8 @@ void Lights_TurnOff(void *, int);
 void fn_802755d0(void *, s32 *);
 void fn_80222f54(void *, V4 *, int, int, f32);
 void SceneLighting_RestoreColour(void *);
-void fn_8019740c(void *, V3 *);
-void fn_80197bb0(void *, V3 *);
+void SpriteEffectsManager_StartDust_8019740c(void *, V3 *);
+void SpriteEffectsManager_StartImpact_80197bb0(void *, V3 *);
 void fn_80200fe8(void *);
 }
 extern "C" void fn_80288158(T *t) {
@@ -52,8 +52,8 @@ extern "C" void fn_80288158(T *t) {
         V3 *q;
         SceneLighting_RestoreColour(&D_8038d9e0);
         q = &t->p10->pos;
-        fn_8019740c(sda13_m6a54, q);
-        for (i = 0; i < 2; i++) fn_80197bb0(sda13_m6a54, q);
+        SpriteEffectsManager_StartDust_8019740c(sda13_m6a54, q);
+        for (i = 0; i < 2; i++) SpriteEffectsManager_StartImpact_80197bb0(sda13_m6a54, q);
         break;
     }
     case 3:

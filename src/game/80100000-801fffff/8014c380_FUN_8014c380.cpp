@@ -16,11 +16,11 @@ struct Object_80323fb8 {
     int number;
     Character *inside;
 };
-extern "C" u8 FUN_800669d8(Object_80323fb8 *);
+extern "C" u8 Entity_is_enabled(Object_80323fb8 *);
 extern "C" HydraPlan *fn_80155e18();
 /* a character touches the object: it is remembered, or forgotten when there already was one */
 extern "C" void fn_8014c380(Object_80323fb8 *o, Character *c, u8 tell) {
-    if (!FUN_800669d8(o)) return;
+    if (!Entity_is_enabled(o)) return;
     if (!c) return;
     if (c && !c->flags233.b1) {    /* c is tested twice in the DOL (0x8014c3ac, 0x8014c3b0), as in 8014c514 */
         if (o->inside) o->inside = 0;

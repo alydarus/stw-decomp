@@ -37,7 +37,7 @@ struct Link {
         return alive;
     }
 };
-extern "C" void fn_8018109c(Link *);     /* stops it */
+extern "C" void FxHandle_stop(Link *);     /* stops it */
 /* class not known: no vtable holds this function, so it is named after it */
 struct Order_80031944 {
     char p0[0x6c - 0x0];
@@ -51,5 +51,5 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState0(Order_80031944 *o) {
     o->prev_state = o->state;
     o->state = 0;
     Entity_trigger_self(o);
-    if (o->sound_link.kind && o->sound_link.IsAlive()) fn_8018109c(&o->sound_link);
+    if (o->sound_link.kind && o->sound_link.IsAlive()) FxHandle_stop(&o->sound_link);
 }

@@ -21,7 +21,7 @@ struct Tm {
     void base();
     Tm *init();
 };
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 Tm *Tm::init() {
     base();
     xa8 = 0;
@@ -36,7 +36,7 @@ Tm *Tm::init() {
     fd0.b0 = 0;
     x1a4 = 0.0f;
     state = 0;
-    if (xa8) FUN_800abb38(this, this);
+    if (xa8) MatrixBlock_StartClip(this, this);
     m3c = ident();
     fd0.b2 = 0;
     xa0 = 0.0f;

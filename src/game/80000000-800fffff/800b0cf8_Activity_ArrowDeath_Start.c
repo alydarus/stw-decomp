@@ -13,7 +13,7 @@ typedef struct { u8 b80 : 1; u8 r : 7; } B1;
 typedef struct { u8 x0; B1 x1; } Q;
 typedef struct { u8 z0 : 1; u8 b40 : 1; u8 b20 : 1; u8 b10 : 1; u8 z1 : 4; char p1[3]; A *a; } P;
 extern void ActorAnimView_CaptureBlendPose(Sub *);
-extern void FUN_800abb38(Sub *, Sub *);
+extern void MatrixBlock_StartClip(Sub *, Sub *);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); }
 static inline float f2t(int f) { return 0.05f * (float)f; }
@@ -30,12 +30,12 @@ A *a, int id, int loop) {
         a->end = a->frames + 2;
         a->len = f2t(a->end) - a->t2;
     }
-    FUN_800abb38(&a->anim, &a->anim);
+    MatrixBlock_StartClip(&a->anim, &a->anim);
 }
 static inline void stopanim(A *a) {
     a->t = 0.0f;
     a->frames = 0;
-    FUN_800abb38(&a->anim, &a->anim);
+    MatrixBlock_StartClip(&a->anim, &a->anim);
 }
 typedef struct { float x, y, z; } V3;
 extern double atan2(double, double);

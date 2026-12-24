@@ -17,11 +17,11 @@ typedef struct {
     char xc[0x8];    /* 0xb0c */
     Mtx mtx;    /* 0xb14 */
 } O;
-extern void fn_800808b8(Link *, char *);
+extern void DrawList_AddTransformed(Link *, char *);
 void AresKind_DrawBoneModel(O *o) {
     if (o->skel != 0 && o->on != 0) {
         Bone bone = BONE_12;
         o->mtx = o->skel->bones[bone];
-        fn_800808b8(&o->head, o->xc);
+        DrawList_AddTransformed(&o->head, o->xc);
     }
 }

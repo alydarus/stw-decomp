@@ -141,13 +141,13 @@ struct Sender {
 };
 } // namespace
 
-extern "C" void fn_801e2fa8(CombatManager *m, u8 arg, u8 on);
+extern "C" void CombatManager_post_note80000(CombatManager *m, u8 arg, u8 on);
 
 extern "C" void fn_80226d60(Sender *s, Character *c, u8 on)
 {
     if (c != 0 && c->combat_mgr != 0) {
         if (s->mode == 0)
-            fn_801e2fa8(c->combat_mgr, s->arg, on);
+            CombatManager_post_note80000(c->combat_mgr, s->arg, on);
         else if (s->mode == 1)
             c->combat_mgr->post(s->value, on);
     }

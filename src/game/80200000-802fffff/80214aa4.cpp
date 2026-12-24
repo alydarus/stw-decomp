@@ -37,7 +37,7 @@ extern "C" void fn_802152c0(void);
 extern "C" void fn_802152fc(void);
 extern "C" void fn_8005aec0(void);
 extern "C" void fn_80215054(P *, int);
-extern "C" void FUN_80192334(void *, int, V4 *);
+extern "C" void PointCloud_Init(void *, int, V4 *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 struct S8 { int a, b; };
@@ -90,7 +90,7 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
             }
             r[j] = *t;
         }
-        FUN_80192334(&sda_m65b0, 16, r);
+        PointCloud_Init(&sda_m65b0, 16, r);
     }
     {
         V4 tv;
@@ -113,6 +113,6 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
             }
             r[m] = *t;
         }
-        FUN_80192334(&sda_m65a8, 16, r);
+        PointCloud_Init(&sda_m65a8, 16, r);
     }
 }

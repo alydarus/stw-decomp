@@ -21,7 +21,7 @@ struct LV { f32 x, y, z; };
 struct R { char p0[0x28]; f32 offset_z; char p2c[0xc]; f32 impact_time; };
 struct RT { char p0[0xc]; R *e[1]; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void ActorAnimView_GetRootMotion(void *, LV *, f32);
 extern "C" double atan2(double, double);
 extern "C" double cos(double);
@@ -65,7 +65,7 @@ struct Character {
         anim_frame_end = anim_frame + 2;
         f32 tt = 0.05f * (f32)anim_frame_end;
         anim_frame_err = tt - anim_time_prev;
-        FUN_800abb38(anim, anim);
+        MatrixBlock_StartClip(anim, anim);
     }
 };
 struct Base_80311958 {

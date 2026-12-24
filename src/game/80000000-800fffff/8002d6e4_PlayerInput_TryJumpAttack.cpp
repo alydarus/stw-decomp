@@ -63,8 +63,8 @@ extern Rec D_80385940[];
 extern Rec D_80385970[];
 u8 fn_80040be4(void *);
 Fighter *Character_FindEnemyInDirection(Fighter *f, Vec4 *dir, u8 skip, Fighter **exclude, u8 count, f32 range);
-void fn_8001f504(Movement *m, Fighter *t, int k);
-void fn_8001f578(Movement *m, Vec4 *at, int k);
+void Activities_StartJumpAttackTarget(Movement *m, Fighter *t, int k);
+void Activities_StartJumpAttackPoint(Movement *m, Vec4 *at, int k);
 u8 PlayerInput_TryJumpAttack(Ctl *o);
 }
 
@@ -103,13 +103,13 @@ u8 PlayerInput_TryJumpAttack(Ctl *o)
             f->moves.move0.a4 = 1;
             f->moves.move1.a3 = 1;
             if (t) {
-                fn_8001f504(&o->f->moves, t, 0x41);
+                Activities_StartJumpAttackTarget(&o->f->moves, t, 0x41);
             } else {
                 Fighter *g = o->f;
                 Vec4 at;
                 at = g->pos;
                 at.y = g->ground;
-                fn_8001f578(&g->moves, &at, 0x41);
+                Activities_StartJumpAttackPoint(&g->moves, &at, 0x41);
             }
             return 1;
         }

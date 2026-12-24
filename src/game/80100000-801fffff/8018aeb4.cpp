@@ -15,7 +15,7 @@ struct Seg {
     V4 from;
     char p3c[0x6c - 0x3c];
 };
-extern "C" void fn_8018af80(Seg *, V4 *, f32 *);
+extern "C" void HermiteSegment_Evaluate(Seg *, V4 *, f32 *);
 struct P {
     Seg segments[12];
     int count;
@@ -35,7 +35,7 @@ int P::fn_8018aeb4(V4 *out, f32 *tp)
     for (int k = 0; k < count; k++) {
         q = &segments[i];
         if (q->start <= *tp && q->end >= *tp) {
-            ::fn_8018af80(q, out, tp);
+            ::HermiteSegment_Evaluate(q, out, tp);
             return 1;
         }
         if (--i < 0) i = n - 1;

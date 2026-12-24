@@ -17,7 +17,7 @@ typedef struct {
 extern float D_80360434[];
 extern u8 HullSet_ContainsPoint(void *, V3 *, int, float);
 extern void Activities_StartWallImpact(struct F8 *, V4 *);
-extern void fn_800a1898(void *, V4 *);
+extern void Tactics_BlockPlacesOpposite(void *, V4 *);
 extern void fn_80089a44(void *, V4 *);
 static inline void set3(V3 *v, float x, float y, float z) {
     v->x = x;
@@ -44,7 +44,7 @@ void Character_OnWallContact(A *o, V4 *p) {
         }
         o->f235.a2 = 1;
     }
-    fn_800a1898(o->health, p);
+    Tactics_BlockPlacesOpposite(o->health, p);
     o->v1e8.x = p->x;
     o->v1e8.y = p->y;
     o->v1e8.z = p->z;

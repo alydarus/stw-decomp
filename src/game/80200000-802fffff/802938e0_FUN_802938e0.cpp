@@ -41,7 +41,7 @@ struct Pool { char p0[0xc]; char pages[4]; };
 extern "C" {
 extern f32 sda_m7524;    // square of the time of one frame (stored at 0x8007302c)
 extern char sda_m6630;
-void fn_8019a710(char *, Page *);
+void PageTable_AddUse(char *, Page *);
 u8 Rng_range(void *, int, int);    // random number in a range
 }
 struct Particle {
@@ -73,7 +73,7 @@ static inline void SetColour(Colour *d, Colour c, u8 hidden) {
     d->a = c.a;
 }
 extern "C" void fn_802938e0(Particle *o, const Target *t, const Vector3 *pos, Params p, Pool *pool) {
-    fn_8019a710(pool->pages, o->page);
+    PageTable_AddUse(pool->pages, o->page);
     o->target = t;
     o->Init(p, *pos);
     Sprite *sprite = o->page->Sprites();

@@ -57,7 +57,7 @@ struct P { V4 a; V4 b; bool c; float d; int e; float f, g; int h, i, j, k, l, m,
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(char *, int);
 extern "C" int TextManager_FindText(char *, int, int);
-extern "C" void fn_801cfc58(void *, int, int);
+extern "C" void Entity_803301E8_set_x3c_x40(void *, int, int);
 struct T { char p[0x38]; int x38; int x3c; };
 extern "C" L3_8032fc7c *fn_8026a3e8(T *self, S **argp) {
     S *s = *argp;
@@ -86,6 +86,6 @@ extern "C" L3_8032fc7c *fn_8026a3e8(T *self, S **argp) {
     void *p = operator new(0xb0, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8032fc7c *o = new (p) L3_8032fc7c;
     o->set(&d);
-    fn_801cfc58(o, s->x38, self->x38 + s->x40);
+    Entity_803301E8_set_x3c_x40(o, s->x38, self->x38 + s->x40);
     return o;
 }

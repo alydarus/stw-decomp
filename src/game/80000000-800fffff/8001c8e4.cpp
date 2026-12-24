@@ -37,7 +37,7 @@ struct Obj {
 };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Tm *);
-void FUN_800abb38(Tm *, Tm *);
+void MatrixBlock_StartClip(Tm *, Tm *);
 void AnimClip_SumRootMotion(Anim *, V3 *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(void *, V3 *);
 void fn_8015e46c(Owner *, int, int);
@@ -106,7 +106,7 @@ static inline void loop(Owner *o, int st) {
     o->anim_time_prev = o->anim_time;
     o->n2 = o->n + 2;
     { f32 e = 0.05f * (f32)o->n2; o->anim_frame_err = e - o->anim_time_prev; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct Activity {
     unsigned short flags;

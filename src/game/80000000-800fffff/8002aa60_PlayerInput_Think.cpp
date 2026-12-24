@@ -77,10 +77,10 @@ u8 PlayerInput_TryShieldBash(PlayerInput *);
 u8 PlayerInput_UpdateDefence(PlayerInput *);
 u8 PlayerInput_TryJump(PlayerInput *);
 void fn_80159b1c(int sound, float *position);
-void fn_8018072c(Effect *, float *position);    /* moves it */
-void fn_80180b20(Effect *, float *position);    /* starts it */
-void fn_8018109c(Effect *);                     /* stops it */
-u8 fn_801edda8(void *combat);
+void FxHandle_update(Effect *, float *position);    /* moves it */
+void FxHandle_play(Effect *, float *position);    /* starts it */
+void FxHandle_stop(Effect *);                     /* stops it */
+u8 PowerState_is_guard_active(void *combat);
 u8 Rage_is_active(void *combat);
 u8 fn_80264810(Body *);
 void PlayerInput_Think(PlayerInput *in);
@@ -125,7 +125,7 @@ void PlayerInput_Think(PlayerInput *in) {
     if (PlayerInput_TryUse(in)) return;
     PlayerInput_UpdateComboState(in);
     PlayerInput_UpdateTargets(in);
-    if (fn_801edda8(in->player->combat)) {
+    if (PowerState_is_guard_active(in->player->combat)) {
         PlayerInput_UpdateDefence(in);
         return;
     }
@@ -142,11 +142,11 @@ void PlayerInput_Think(PlayerInput *in) {
     if (PlayerInput_UpdateDefence(in)) return;
     if (PlayerInput_TryJump(in)) return;
     if (Rage_is_active(in->player->combat)) {
-        if (in->aura.kind && !in->aura.IsAlive()) fn_80180b20(&in->aura, in->player->position);
+        if (in->aura.kind && !in->aura.IsAlive()) FxHandle_play(&in->aura, in->player->position);
     } else if (in->aura.kind && in->aura.IsAlive()) {
-        fn_8018109c(&in->aura);
+        FxHandle_stop(&in->aura);
         fn_80159b1c(SOUND_AURA_END, in->player->position);
     }
-    fn_8018072c(&in->aura, in->player->position);
+    FxHandle_update(&in->aura, in->player->position);
     PlayerInput_UpdateRunWalk(in);
 }

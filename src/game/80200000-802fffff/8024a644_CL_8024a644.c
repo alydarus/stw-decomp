@@ -3,10 +3,10 @@
 typedef struct E { int a; int h; int c; } E;
 typedef struct L { int p0; int cnt; E *arr; E **items; } L;
 extern int D_8047922c;
-void fn_80194014(int, int *, int);
+void SpriteEffectsManager_StopEffect(int, int *, int);
 void fn_8024a644(L *l, int idx) {
     E *e = &l->arr[idx]; int i; E **a; E *t;
-    fn_80194014(D_8047922c, &e->h, 1);
+    SpriteEffectsManager_StopEffect(D_8047922c, &e->h, 1);
     for (i = 0; i < l->cnt; i++) {
         if (l->items[i] == e) {
             l->cnt--;

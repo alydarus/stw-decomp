@@ -4,7 +4,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-/* a box and how the view sees it: 0 not at all; fn_80081c08 works it out */
+/* a box and how the view sees it: 0 not at all; View_ClassifyBoxes works it out */
 struct Box {
     float corner[3];
     int x0c;
@@ -23,11 +23,11 @@ struct PartSwitches {
 extern "C" {
 extern PartSwitches sda_m75a0;
 extern char gx_80365d8c[];
-void FUN_8008042c(char *, int list, int size);
-void fn_800808b8(Batch *, Figure *);
+void DrawList_Add(char *, int list, int size);
+void DrawList_AddTransformed(Batch *, Figure *);
 }
-inline void Draw(Scenery *s) { FUN_8008042c(gx_80365d8c + 0xcc, s->list, s->size); }
-inline void Draw(Figure *f) { if (f->batch) fn_800808b8(f->batch, f); }
+inline void Draw(Scenery *s) { DrawList_Add(gx_80365d8c + 0xcc, s->list, s->size); }
+inline void Draw(Figure *f) { if (f->batch) DrawList_AddTransformed(f->batch, f); }
 /* things that are always drawn */
 template <class T> struct DrawList {
     u32 count;

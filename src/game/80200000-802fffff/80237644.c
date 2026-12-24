@@ -8,7 +8,7 @@ typedef struct { char p0[0xe0]; char xe0[0xb4]; int anim_frame; float anim_time;
 typedef struct { char p0[4]; void *x4; } O;
 extern u8 fn_80239728(O *, int);
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
+extern void MatrixBlock_StartClip(void *, void *);
 void fn_80237644(O *o, int a, int b, float f) {
     float k = 1.0f;
     E *e;
@@ -33,5 +33,5 @@ void fn_80237644(O *o, int a, int b, float f) {
     } else {
         e->anim_flags.a = 0;
     }
-    FUN_800abb38(e->xe0, e->xe0);
+    MatrixBlock_StartClip(e->xe0, e->xe0);
 }

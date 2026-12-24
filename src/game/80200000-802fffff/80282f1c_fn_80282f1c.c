@@ -1,9 +1,9 @@
 /* fn_80282f1c @ 80282f1c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (literal 2.0f instead of an extern .sdata2 variable).
    Without a target (+0x18) returns 0. Otherwise computes the owner's (+0x4) weapon points as
-   fn_801df59c does (WeaponVolume_world_points_single / WeaponVolume_world_points through the bone-map lookup, fallback matrix 0x80454bc0 without a
+   Activity_803316D4_test_hits does (WeaponVolume_world_points_single / WeaponVolume_world_points through the bone-map lookup, fallback matrix 0x80454bc0 without a
    table) and returns 1 when the first point is within squared distance 2 of the target's bone-0 matrix.
-   - The lookup inline takes the bone as int and sign-extends it once (extsb, 80282fa4), as in fn_801df59c.
+   - The lookup inline takes the bone as int and sign-extends it once (extsb, 80282fa4), as in Activity_803316D4_test_hits.
    - The squared distance: dy is loaded and subtracted first (80283088..94), dx then dz, summed dx dy dz.
    - Two separate li r3,0 (802830cc, 802830d4): `return 0` inside the target branch and again after it; an
      early `if (!o->other) return 0;` merges them (6 OP).

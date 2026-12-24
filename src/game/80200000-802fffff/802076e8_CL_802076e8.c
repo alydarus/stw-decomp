@@ -32,12 +32,12 @@ typedef struct O80338364 {
 } O80338364;
 
 extern char D_8035B330[];
-void fn_8006a260(char *, char *, int);
+void EntityManager_find_by_name(char *, char *, int);
 char *strcat(char *, const char *);
 char *strcpy(char *, const char *);
 void fn_802076e8(O80338364 *t) {
     char loc[56];
     strcpy(loc, t->name);
     strcat(loc, "_mark");
-    fn_8006a260(D_8035B330, loc, 1);
+    EntityManager_find_by_name(D_8035B330, loc, 1);
 }

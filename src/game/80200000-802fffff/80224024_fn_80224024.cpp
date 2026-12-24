@@ -38,10 +38,10 @@ extern f32 *D_80339b10[3];
 extern char D_8038d9e0[];
 extern void *sda_m6a54;
 extern char *sda_m69c0;
-void fn_80197dd0(void *fx, const V4 *p, int k);
-void fn_80197598(void *fx, const V4 *p);
+void SpriteEffectsManager_StartBang(void *fx, const V4 *p, int k);
+void SpriteEffectsManager_StartDust_80197598(void *fx, const V4 *p);
 int fn_80211f30(char *o, const V4 &p, f32 speed);
-void fn_80196b90(void *fx, const V4 *p, f32 a, f32 b);
+void SpriteEffectsManager_StartImpact_80196b90(void *fx, const V4 *p, f32 a, f32 b);
 f32 Rng_float(Rnd_80224024 *r);
 extern Rnd_80224024 sda_m6630;
 void fn_800e0124(char *o, const V4 &p, f32 t);
@@ -75,13 +75,13 @@ extern "C" void fn_80224024(void *receiver, const V4 *p, f32 speed) {
     switch (camera_distance_band(p, 2)) {
     case 2:
     case 3:
-        fn_80197dd0(sda_m6a54, p, 2);
+        SpriteEffectsManager_StartBang(sda_m6a54, p, 2);
     case 0:
-        fn_80197598(sda_m6a54, p);
+        SpriteEffectsManager_StartDust_80197598(sda_m6a54, p);
     case 1:
         fn_800e0124(D_8038d9e0, *p + V4(0.0f, 1.0f / 3.0f, 0.0f), 1.0f / 3.0f);
         fn_80211f30(sda_m69c0 + 0x1b8, *p + V4(0.0f, 1.0f, 0.0f), speed);
-        fn_80196b90(sda_m6a54, p, Rng_float(&sda_m6630) + 1.0f, Rng_float(&sda_m6630) * 0.2f + 0.4f);
+        SpriteEffectsManager_StartImpact_80196b90(sda_m6a54, p, Rng_float(&sda_m6630) + 1.0f, Rng_float(&sda_m6630) * 0.2f + 0.4f);
         emit_burst(p, 2);
         break;
     }

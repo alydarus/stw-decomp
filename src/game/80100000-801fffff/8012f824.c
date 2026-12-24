@@ -11,8 +11,8 @@ typedef struct T { char p0[0x2c]; P *host; char *navigator; S34 *steering; char 
 extern float D_80360434[3];
 extern int sda_m6630;
 extern float Rng_float(int *);
-extern void fn_8001f390(BF *, P *, char *, int, int);
-extern void fn_800a0798(void *, int, int);
+extern void Activities_StartShieldBashFull(BF *, P *, char *, int, int);
+extern void Tactics_PostNote40000(void *, int, int);
 extern void Navigator_set_flag3c(char *, int);
 extern void Stop__11BlockModuleFv(T *);
 void fn_8012f824(T *t) {
@@ -35,10 +35,10 @@ void fn_8012f824(T *t) {
         p->flags24d.b3 = 1;
         t->steering->flags65.b6 = 1;
         p = t->host;
-        if (!p->stats->flags_79.b7 || p->flags352.b0) fn_8001f390(&p->flags24c, t->attacker, t->navigator + 0x64, 0x65, 1);
-        else fn_8001f390(&p->flags24c, t->attacker, t->navigator + 0x64, 0x63, 1);
+        if (!p->stats->flags_79.b7 || p->flags352.b0) Activities_StartShieldBashFull(&p->flags24c, t->attacker, t->navigator + 0x64, 0x65, 1);
+        else Activities_StartShieldBashFull(&p->flags24c, t->attacker, t->navigator + 0x64, 0x63, 1);
         if (t->flags75.b1) t->flags75.b1 = 0;
-        fn_800a0798(&t->attacker->stats, 1, 1);
+        Tactics_PostNote40000(&t->attacker->stats, 1, 1);
         Navigator_set_flag3c(t->navigator, 1);
     }
     t->block_time_left = 0.0f;

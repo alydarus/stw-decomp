@@ -12,7 +12,7 @@ extern void *sda_m7504;
 extern int Score_scale(O *, int);
 extern int Score_unscale(O *, int);
 extern u32 Rng_range(R *, int, int);
-extern void fn_801cf390(int);
+extern void Announcer_play_for_score(int);
 extern void ScoreDisplay_Show(void *, int, int, int, u32, u32, int, int);
 void Score_BowKill(O *o, u8 experience, s16 max_health) {    /* 8004cf68 loads r4 and r5 from the stats of the victim; not read here */
     u32 lim;
@@ -28,7 +28,7 @@ void Score_BowKill(O *o, u8 experience, s16 max_health) {    /* 8004cf68 loads r
     if (n % 10 == 0) {
         r = Score_scale(o, Score_unscale(o, o->bow_score));
         lim = o->grade * 25;
-        if (Rng_range(&sda_m6630, 0, 100) < lim) fn_801cf390(XP_BOW);
+        if (Rng_range(&sda_m6630, 0, 100) < lim) Announcer_play_for_score(XP_BOW);
         id = o->grade + XP_BOW;
         if (id == XP_KILLS) id = o->grade + XP_KILLS;
         if (id == XP_HEAD_SHOT) id = o->grade + XP_HEAD_SHOT;

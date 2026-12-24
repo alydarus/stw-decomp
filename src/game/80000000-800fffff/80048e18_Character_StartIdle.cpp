@@ -8,7 +8,7 @@ extern "C" void fn_8001e8e4(char *, int);
 extern "C" void fn_8001e950(char *, int, int);
 extern "C" void fn_8001ec7c(char *, int);
 extern "C" void fn_8001ece4(char *, int);
-extern "C" void fn_8001edc4(char *);
-extern "C" void fn_8001ee28(char *);
+extern "C" void Activities_StartCombatReady(char *);
+extern "C" void Activities_StartDefenceReady(char *);
 extern "C" void Activities_StartHide(char *, f32);
-extern "C" void Character_StartIdle(char *p, u32 x) { switch (x) { case 0: fn_8001e79c(p + 588, -1); break; case 1: fn_8001edc4(p + 588); break; case 2: fn_8001ee28(p + 588); break; case 3: fn_8001ec7c(p + 588, -1); break; case 4: fn_8001ece4(p + 588, -1); break; case 5: Activities_StartHide(p + 588, 1.0f); break; case 6: fn_8001e950(p + 588, 0, 0); break; case 7: fn_8001e8e4(p + 588, -1); break; case 8: fn_8001e79c(p + 588, -1); break; case 11: fn_8001e79c(p + 588, -1); break; case 9: case 10: default: fn_8001e79c(p + 588, -1); break; } }
+extern "C" void Character_StartIdle(char *p, u32 x) { switch (x) { case 0: fn_8001e79c(p + 588, -1); break; case 1: Activities_StartCombatReady(p + 588); break; case 2: Activities_StartDefenceReady(p + 588); break; case 3: fn_8001ec7c(p + 588, -1); break; case 4: fn_8001ece4(p + 588, -1); break; case 5: Activities_StartHide(p + 588, 1.0f); break; case 6: fn_8001e950(p + 588, 0, 0); break; case 7: fn_8001e8e4(p + 588, -1); break; case 8: fn_8001e79c(p + 588, -1); break; case 11: fn_8001e79c(p + 588, -1); break; case 9: case 10: default: fn_8001e79c(p + 588, -1); break; } }

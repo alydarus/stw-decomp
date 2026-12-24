@@ -11,13 +11,13 @@ typedef struct {
     u8 engaged;
 } Ent_ACT_GUARD;
 
-extern void fn_801d8698(Ent_ACT_GUARD *order);
-extern void fn_801d88e0(Ent_ACT_GUARD *order);
+extern void Ent_ACT_GUARD_think_engaged(Ent_ACT_GUARD *order);
+extern void Ent_ACT_GUARD_think_idle(Ent_ACT_GUARD *order);
 
 void Ent_ACT_GUARD_Think(Ent_ACT_GUARD *order) {
     if (order->engaged != 0) {
-        fn_801d8698(order);
+        Ent_ACT_GUARD_think_engaged(order);
         return;
     }
-    fn_801d88e0(order);
+    Ent_ACT_GUARD_think_idle(order);
 }

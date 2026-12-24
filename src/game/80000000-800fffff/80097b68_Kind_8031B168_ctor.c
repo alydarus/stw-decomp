@@ -11,8 +11,8 @@ extern char D_8031af98[];
 extern u8 sda_m72db;
 extern H *sda_m72d4;
 extern Z *sda_m72d8;
-extern void fn_8008e79c(CharacterKind *);
-extern void fn_80084964(char *, int **);
+extern void CharacterKind_ctor(CharacterKind *);
+extern void TextureSet_Load(char *, int **);
 extern void idx_8020e104(LodMeshes *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
@@ -74,12 +74,12 @@ Kind_8031B168 *__ct__13Kind_8031B168Fiii(Kind_8031B168 *o, int k, int a, int unu
     char path[0x100];
     int *h;
     void *p;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     if (!sda_m72db) {
         strcpy(path, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
         strcat(path, "ENV.TM2");
         h = 0;
-        fn_80084964(path, &h);
+        TextureSet_Load(path, &h);
         (*h)++;
         p = fn_80268b30(8, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {

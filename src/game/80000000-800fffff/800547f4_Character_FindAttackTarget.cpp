@@ -57,7 +57,7 @@ typedef struct
   float y;
   float z;
 } V3;
-extern "C" u8 fn_8006ec9c(void *, O *, float, float, V3 *, int, float *);
+extern "C" u8 GridElement_find_attackable(void *, O *, float, float, V3 *, int, float *);
 extern "C" E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r);
 E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
 {
@@ -144,7 +144,7 @@ E *Character_FindAttackTarget(O *o, V3 *dir, u8 chk, u8 *out, int xa, float r)
       res = e;
     }
   }
-  *out = fn_8006ec9c(o->cell, o, best, r, dir, xa, &loc);
+  *out = GridElement_find_attackable(o->cell, o, best, r, dir, xa, &loc);
   if (*out != 0)
     res = 0;
   return res;

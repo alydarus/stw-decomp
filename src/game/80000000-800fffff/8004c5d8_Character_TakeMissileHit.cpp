@@ -60,9 +60,9 @@ void Character_SpawnMissileBlockEffect(Obj *, f32, Obj *, int);
 u8 attack_comes_from_front(Obj *, void *);
 u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
 void ScoreCounters_AddEvent(char *, int);
-void fn_801edaac(Cnt *, int);
+void PowerState_spend_rage(Cnt *, int);
 void fn_800e0204(char *, f32, V4 *);
-void fn_801ee590(char *, Obj *, int);
+void Swarm_start_on_target(char *, Obj *, int);
 void Character_AlertNeighboursOfHit(Obj *, Obj *, int);
 void Character_notify_ai_of_hit(Obj *, Obj *, int);
 int Character_ApplyDamage(Obj *, int, Obj *, int);
@@ -70,18 +70,18 @@ void Character_TakeSimpleDamage(Obj *, int, Obj *);
 void CountHit__7TacticsFP9Character(Cfg **, Obj *);
 void fn_80022860(Bits *, Obj *);
 void fn_8015e46c(Obj *, int, int);
-void fn_801cee08(Obj *);
-void fn_801cef68(Obj *);
-void fn_801cf01c(Obj *);
+void Speech_react_to_hit(Obj *);
+void Speech_say_line5_if_near(Obj *);
+void Speech_say_line6_if_near(Obj *);
 void fn_8004a1ac(Obj *, bool);
-char *fn_801f5454(Obj *);
+char *Ent_CHARACTER_NAME_OVERRIDE_find(Obj *);
 void fn_8016226c(char *, char *, int, u16);
 int fn_80049518(Obj *);
 void HealthBars_QueueHit(char *, int, char *, int, int, int, int);
 void Character_SpawnBloodSpurt(Obj *, void *, bool, int);
 void Activities_StartExplosiveDeath(Bits *, Obj *, int, int);
 void Light__5BurnsFP9Charactersfi(char *, Obj *, int, f32, Obj *);
-void fn_801cebe0(Obj *);
+void Speech_react_to_kill(Obj *);
 void Score_AddXp(char *, int, int, int, int, int, int);
 void Score_BowKill(char *, u8, s16);
 int Rng_int(char *, int);
@@ -139,8 +139,8 @@ static inline int Round(f32 x) {
 }
 
 static inline void Credit(Obj *o, Obj *by) {
-    if (by == sda13_m7708) fn_801cee08(o);
-    else fn_801cef68(by);
+    if (by == sda13_m7708) Speech_react_to_hit(o);
+    else Speech_say_line5_if_near(by);
 }
 static inline Bits *Mark(Obj *o) {
     Bits *p = o->b24c;
@@ -193,7 +193,7 @@ static inline void Penalty(Obj *o, Obj *by, int why) {
 static inline void Kill(Obj *o, Obj *by, int hp, u8 hit, int part) {
     if (hp != 0 && by) {
         if (by->char_type == 0) {
-            fn_801cebe0(o);
+            Speech_react_to_kill(o);
             if (hit) {
                 if (part == 6) {
                     char *q = by->progress + 0xd0;
@@ -204,7 +204,7 @@ static inline void Kill(Obj *o, Obj *by, int hp, u8 hit, int part) {
                 if (Elite(o)) Penalty(o, by, 0x16); else Penalty(o, by, 0x15);
             }
         } else {
-            fn_801cf01c(by);
+            Speech_say_line6_if_near(by);
         }
     }
 }
@@ -273,7 +273,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
     } else if (att) {
         u8 b6 = fl->b6; dmg = Damage(att, b6, fl->b7); if (b6) {
             Mtx *mt;
-            fn_801edaac(att->power, 100);
+            PowerState_spend_rage(att->power, 100);
             mt = Bone(o, type);
             Origin(&mv, mt); mv.w = w;
             fn_800e0204(D_8038d9e0, 1.0f, &mv);
@@ -283,8 +283,8 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
             if (o->b233.b6 || o->b234.b7) return 3;
             c = att->power;
             if (c->power >= 100) {
-                fn_801ee590(c->x80, o, c->x20);
-                fn_801edaac(c, 100);
+                Swarm_start_on_target(c->x80, o, c->x20);
+                PowerState_spend_rage(c, 100);
             }
             if (p7 && att) {
                 Push(o, att);
@@ -326,7 +326,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
         } else {
             fn_8015e46c(o, 0x2b, -1);
             if (att) {
-                fn_801cf01c(att);
+                Speech_say_line6_if_near(att);
                 if (att->anim_id == 0x66) fn_8015e46c(o, 0x2f, -1);
                 else fn_8015e46c(o, 0x11, -1);
             } else {
@@ -337,7 +337,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, int p5, int
     if (att && IsPlayer(att)) {
         char *s;
         fn_8004a1ac(o, dead);
-        s = fn_801f5454(o);
+        s = Ent_CHARACTER_NAME_OVERRIDE_find(o);
         if (s == 0) {
             fn_8016226c(D_803c1e58, buf, o->char_type, o->x6);
             s = buf;

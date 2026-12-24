@@ -113,11 +113,11 @@ struct Leap : Activity {
 extern "C" char D_803c8678[];
 extern "C" f32 sda_m7528;
 extern "C" f32 sda_m7fd8;
-extern "C" void fn_800a0798(void *, int, int);
-extern "C" void fn_801be0c4(void *, Character *, f32);
+extern "C" void Tactics_PostNote40000(void *, int, int);
+extern "C" void Burns_ExtinguishSoon(void *, Character *, f32);
 extern "C" void fn_8015e46c(Character *, int, int);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void fn_800a040c(void *, V4 *);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -140,7 +140,7 @@ static inline void setanim(Character *c, int id, int loop) {
         c->anim_frame_end = c->anim_frame + 2;
         c->anim_frame_err = f2t(c->anim_frame_end) - c->anim_time_prev;
     }
-    FUN_800abb38(c->anim, c->anim);
+    MatrixBlock_StartClip(c->anim, c->anim);
 }
 Leap::Leap(Character *c, Character *t, u8 dir_, f32 ang) : Activity(c, 30) {
     has = 0;
@@ -155,8 +155,8 @@ Leap::Leap(Character *c, Character *t, u8 dir_, f32 ang) : Activity(c, 30) {
         has = 1;
     }
     dir = dir_;
-    fn_800a0798(c->health, 1, 1);
-    if (c->flags239.b1) fn_801be0c4(D_803c8678, c, 0.5f);
+    Tactics_PostNote40000(c->health, 1, 1);
+    if (c->flags239.b1) Burns_ExtinguishSoon(D_803c8678, c, 0.5f);
     fn_8015e46c(c, 0x2c, -1);
     if (dir_) setanim(c, 0x26, 1);
     else setanim(c, 0x27, 1);

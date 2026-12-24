@@ -24,7 +24,7 @@ extern u32 sda_m7e80;
 
 void PageArray_Alloc(void *, u32, const char *);
 
-void fn_800a93c0(void *, SpriteSlot *, void *);
+void SpriteManager_NewKeySetOfKind(void *, SpriteSlot *, void *);
 
 void OverlaySprites_Create(void *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f6288
@@ -97,7 +97,7 @@ void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, voi
 
     for (i = 0; i < sda_m7e88; i++) {
 
-        fn_800a93c0(D_8038b774, &o->sprites[i], a);
+        SpriteManager_NewKeySetOfKind(D_8038b774, &o->sprites[i], a);
 
         for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 
@@ -105,7 +105,7 @@ void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, voi
 
     for (; i < sda_m7e88 + sda_m7e84; i++) {
 
-        fn_800a93c0(D_8038b774, &o->sprites[i], b);
+        SpriteManager_NewKeySetOfKind(D_8038b774, &o->sprites[i], b);
 
         for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 
@@ -113,7 +113,7 @@ void SetPages__13UserInterfaceFP4PageP4PageP4Page(UserInterface *o, void *a, voi
 
     for (; i < sda_m7e80 + (sda_m7e88 + sda_m7e84); i++) {
 
-        fn_800a93c0(D_8038b774, &o->sprites[i], c);
+        SpriteManager_NewKeySetOfKind(D_8038b774, &o->sprites[i], c);
 
         for (j = 0; j < 16; j++) { SpriteSlot *e = &o->sprites[i]; SpriteVertexAt(e, j)->size = -1; }
 

@@ -1,5 +1,5 @@
 /* fn_8027d904 @ 8027d904  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon and GPT-6.1 Sol, earlier draft; rewrite: Claude Opus 5.5)
- * Rewritten from its structural twins 801fe014 (src/game/80100000-801fffff/801fe014.c) and 802887c8
+ * Rewritten from its structural twins 801fe014 (src/game/80100000-801fffff/801fe014_SparkEffects_init.c) and 802887c8
  * (src/game/80200000-802fffff/802887c8.c), in the earlier public revision e42a817.
  * Evidence: every fn_80268b30 call here passes the prefix-header name at D_8030e940 + 0x17a and line 0x38, i.e. one
  * allocation helper expanded at each site (alloc_8027d904); the release-and-clear sequence for x4c and xc is the same

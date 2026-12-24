@@ -6,16 +6,16 @@ typedef struct ActivitySlot {
     char p0[0x80];
     s32 owner;
 } ActivitySlot;
-void fn_8001e6c4(ActivitySlot *);
+void Activities_Destroy(ActivitySlot *);
 s32 fn_80258dac(s32, s32, s32, s32, f32);
-u32 fn_8001e6fc(M2C_UNK, ActivitySlot *);
+u32 Activities_placement_new(M2C_UNK, ActivitySlot *);
 void fn_80022bb8(ActivitySlot *, int);
 
 void fn_80258b74(ActivitySlot *arg0, s32 arg1, s32 arg2, f32 farg0) {
     u32 temp_r3;
 
-    fn_8001e6c4(arg0);
-    temp_r3 = fn_8001e6fc(0x3C, arg0);
+    Activities_Destroy(arg0);
+    temp_r3 = Activities_placement_new(0x3C, arg0);
     if (temp_r3 != 0U) {
         fn_80258dac((s32) temp_r3, arg0->owner, arg1, arg2, farg0);
     }

@@ -67,10 +67,10 @@ typedef struct
 } Em;
 extern int sda_m662c;
 extern int Random_range(int *, int, int);
-extern void fn_800ff4b8(V3 *, float, float, float);
+extern void V3_Set(V3 *, float, float, float);
 extern float fn_80100528(float);
-extern void fn_800ff4c8(V3 *, float angle);
-extern E4 *fn_800ffa9c(char *);
+extern void V2_Rotate(V3 *, float angle);
+extern E4 *SpriteBlock_GetColours(char *);
 extern void fn_80100134(E4 *, u8, u8, u8, u8);
 /* Emitter switch: on start resets every particle to wait; when running, a particle whose time ran out gets a new
    random direction, spin and colour (fn_80100134); when switched off, all particles are cleared and spaced out. */
@@ -105,8 +105,8 @@ void EmitterWidget_SetHidden(Em *s, u8 on)
           V3 v;
           int r;
           r = Random_range(&sda_m662c, -s->speed_spread, s->speed_spread);
-          fn_800ff4b8(&v, 0.0f, -((float) ((s->speed + r) << 16)), 0.0f);
-          fn_800ff4c8(&v, fn_80100528((((float) ((s->angle >> 16) + Random_range(&sda_m662c, -s->angle_spread, s->angle_spread))) * 3.1415927f) / 180.0f));
+          V3_Set(&v, 0.0f, -((float) ((s->speed + r) << 16)), 0.0f);
+          V2_Rotate(&v, fn_80100528((((float) ((s->angle >> 16) + Random_range(&sda_m662c, -s->angle_spread, s->angle_spread))) * 3.1415927f) / 180.0f));
           s->vx[i] = v.x / ((float) (s->full_time + s->fade_time));
           s->vy[i] = v.y / ((float) (s->full_time + s->fade_time));
           s->vangle[i] = (((65536.0f * ((float) (s->spin + Random_range(&sda_m662c, -s->spin_spread, s->spin_spread)))) * 256.0f) / ((float) (s->full_time + s->fade_time))) / 360.0f;
@@ -125,7 +125,7 @@ void EmitterWidget_SetHidden(Em *s, u8 on)
           {
             s->palpha[i] = s->fade_left[i] * s->fade_step[i];
           }
-          fn_80100134(fn_800ffa9c(s->image->sheet->slots + (((s->sprite + i) / 16) * 8)) + ((s->sprite + i) % 16), s->red / 0xffff, s->green / 0xffff, s->blue / 0xffff, 0);
+          fn_80100134(SpriteBlock_GetColours(s->image->sheet->slots + (((s->sprite + i) / 16) * 8)) + ((s->sprite + i) % 16), s->red / 0xffff, s->green / 0xffff, s->blue / 0xffff, 0);
         }
         else
         {

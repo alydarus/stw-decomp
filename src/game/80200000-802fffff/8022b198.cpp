@@ -22,11 +22,11 @@ extern E *sda_m64a0;
 extern f32 sda2_m3a60, sda2_m3a5c;
 extern char *sda_m69c0;
 extern void *sda_m7538;
-extern u8 fn_80066998(O *);
-extern void fn_8018072c(void *, void *);
-extern void fn_8006a8f0(void *, O *, V4 *, int, int, int, int, int, int);
+extern u8 Entity_parent_allows(O *);
+extern void FxHandle_update(void *, void *);
+extern void EntityManager_spawn_pickup(void *, O *, V4 *, int, int, int, int, int, int);
 extern void Entity_remove_from_update_list(O *);
-extern void fn_800611e0(void *, u8);
+extern void Flipbook_PlayOnce(void *, u8);
 extern void fn_80221f80(char *, void *);
 extern void fn_80222328(char *, void *);
 extern void fn_80222030(char *, void *);
@@ -46,8 +46,8 @@ void fn_8022b198(O *o) {
     V4 p;
     V4 s;
     f32 half = 0.5f;
-    if (!fn_80066998(o)) return;
-    if (o->xa0) fn_8018072c(o->xa0, o->x24);
+    if (!Entity_parent_allows(o)) return;
+    if (o->xa0) FxHandle_update(o->xa0, o->x24);
     o->x90 += D_80360434[1];
     if (o->x99 && o->x90 > half + o->x94) {
         {
@@ -60,7 +60,7 @@ void fn_8022b198(O *o) {
                 Set(&p, x, y, z);
                 }
                 }
-                fn_8006a8f0(D_8035b330, o, &p, o->x78, 10, 0, 1, 0, 0);
+                EntityManager_spawn_pickup(D_8035b330, o, &p, o->x78, 10, 0, 1, 0, 0);
             }
             Entity_remove_from_update_list(o);
             return;
@@ -69,7 +69,7 @@ void fn_8022b198(O *o) {
     if (!o->x99 && o->x90 >= o->x94) {
         int k;
         E *e;
-        fn_800611e0(o->x8c, o->x68);
+        Flipbook_PlayOnce(o->x8c, o->x68);
         e = &sda_m64a0[o->x44];
         if (e->x9 == 0 && o->x98 == 0) {
             switch (e->x4) {

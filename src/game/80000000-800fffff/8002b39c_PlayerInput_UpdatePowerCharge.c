@@ -22,16 +22,16 @@ typedef struct O {
     char p0[0x20]; A *owner; char p24[0x58 - 0x24]; Q **pad; char p5c[0x77 - 0x5c]; u8 power_armed; Snd s78, s88, s98;
     char pa8[0xb8 - 0xa8]; BF flags_b8;
 } O;
-extern u8 fn_801edb18(C0 *);
-extern void fn_801edb4c(C0 *);
+extern u8 PowerState_is_rage_full(C0 *);
+extern void PowerState_start_guard(C0 *);
 extern u8 Pad_PowerButtonHeld(int);
 extern u8 PlayerProgress_IsWeaponEnabled(void *, int);
 extern u8 fn_80264810(V *);
 extern void fn_8015a14c(int, void *, int);
-extern void fn_80180b20(Snd *, void *);
-extern void fn_8018109c(Snd *);
+extern void FxHandle_play(Snd *, void *);
+extern void FxHandle_stop(Snd *);
 extern void fn_8017fec0(Snd *);
-extern void fn_8018072c(Snd *, void *);
+extern void FxHandle_update(Snd *, void *);
 static inline u8 vok(Snd *s) {
     if (s->xc) {
         V *v = *s->xc;
@@ -61,22 +61,22 @@ void PlayerInput_UpdatePowerCharge(O *o) {
     u8 st;
     u8 k;
     o->power_armed = 0;
-    st = fn_801edb18(o->owner->power);
+    st = PowerState_is_rage_full(o->owner->power);
     k = 0;
     if (o->owner->activity_id == 0x20 || o->owner->activity_id == 0x2b) k = 1;
     if ((o->owner->activity_flags.b1 || k) && Pad_PowerButtonHeld(*(*o->pad)->x0) && PlayerProgress_IsWeaponEnabled(o->owner->progress, o->owner->weapon_kind)) {
         if (st) {
-            fn_801edb4c(o->owner->power);
+            PowerState_start_guard(o->owner->power);
             o->power_armed = 1;
             st = playing(&o->s78);
             if (!st && o->flags_b8.b0) {
                 fn_8015a14c(0x39, o->owner->pos, 0);
-                fn_80180b20(&o->s78, o->owner->pos);
+                FxHandle_play(&o->s78, o->owner->pos);
             }
             o->flags_b8.b0 = 0;
         } else {
             st = playing(&o->s78);
-            if (st) fn_8018109c(&o->s78);
+            if (st) FxHandle_stop(&o->s78);
             st = vok(&o->s98);
             if (!st && o->flags_b8.b0) {
                 fn_8017fec0(&o->s98);
@@ -87,11 +87,11 @@ void PlayerInput_UpdatePowerCharge(O *o) {
         o->owner->power->guard = 0;
         o->flags_b8.b0 = 1;
         st = playing(&o->s78);
-        if (st) fn_8018109c(&o->s78);
+        if (st) FxHandle_stop(&o->s78);
     }
     st = playing(&o->s78);
-    if (st) fn_8018072c(&o->s78, o->owner->pos);
-    if (o->s88.x4) fn_8018072c(&o->s88, o->owner->pos);
+    if (st) FxHandle_update(&o->s78, o->owner->pos);
+    if (o->s88.x4) FxHandle_update(&o->s88, o->owner->pos);
     {
         if (released(*o->pad)) o->flags_b8.b2 = 1;
     }

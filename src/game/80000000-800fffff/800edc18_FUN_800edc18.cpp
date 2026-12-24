@@ -43,7 +43,7 @@ extern int sda_m7030;
 void Character_StartMoveByGait(Actor *, int, V3 *, f32);
 int fn_800ed0f0(int *, Actor *, V3 *, bool, f32);
 void fn_8001e79c(Anim *, int);
-void fn_8001fe58(Anim *, f32, int);
+void Activities_StartSteerBase_v2(Anim *, f32, int);
 void Character_StartIdle(Actor *, int);
 }
 struct Walk {
@@ -83,7 +83,7 @@ u8 Walk::StepTo(V3 *pos, bool stop, int kind, int arg, f32 f)
         } else {
             Actor *a = actor;
             if (f > 9999.0f) fn_8001e79c(&a->activity, -1);
-            else if (a->activity.x0_20) fn_8001fe58(&a->activity, f, 0);
+            else if (a->activity.x0_20) Activities_StartSteerBase_v2(&a->activity, f, 0);
             state = 3;
         }
     }

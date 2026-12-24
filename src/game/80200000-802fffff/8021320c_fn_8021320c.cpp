@@ -1,7 +1,7 @@
 /* fn_8021320c @ 8021320c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    AI-generated. Clean rewrite of the catalogued source (no zero parameter, no byte-offset pointer cast). When flag
-   is set, walks the ten words at +0xb0 of entry k (0x3a58 bytes each) while fn_80194268 accepts the word and
-   passes its address to fn_80193e28; then removes entry k from the pointer list at +0xc (count at +4) by swapping
+   is set, walks the ten words at +0xb0 of entry k (0x3a58 bytes each) while SpriteEffectsManager_IsValidHandle accepts the word and
+   passes its address to SpriteEffectsManager_RemoveEffect; then removes entry k from the pointer list at +0xc (count at +4) by swapping
    it with the last one. The table is Arr<int, 10> (add e,i*4 then lwz 0xb0 at 80213248); the loop sits in an
    inline over the entry, which gives the shared zero (mr r30,r29 at 80213238). The predicate returns a 32-bit 0/1 at 80194268..74;
    80213254 tests its low byte, and 80193f4c resets the referenced handle to -1. */
@@ -17,18 +17,18 @@ struct O { int x0; int n; E *x8; E **xc; };
 }
 extern "C" {
 extern void *sda_m6a54;
-int neg_minus_one(void *s, int id);
-void fn_80193e28(void *s, int *id);
+int SpriteEffectsManager_IsValidHandle(void *s, int id);
+void SpriteEffectsManager_RemoveEffect(void *s, int *id);
 void fn_8021320c(O *o, int k, u8 flag);
 }
 static inline void release_handles(E *e)
 {
     for (int i = 0; i < 10; i++) {
         int *h = &e->handles[i];
-        if (!(u8)neg_minus_one(sda_m6a54, *h)) {
+        if (!(u8)SpriteEffectsManager_IsValidHandle(sda_m6a54, *h)) {
             break;
         }
-        fn_80193e28(sda_m6a54, h);
+        SpriteEffectsManager_RemoveEffect(sda_m6a54, h);
     }
 }
 void fn_8021320c(O *o, int k, u8 flag)

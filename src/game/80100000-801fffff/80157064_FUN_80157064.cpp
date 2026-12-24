@@ -44,7 +44,7 @@ struct Handle {
     bool IsPlaying();
 };
 extern "C" u8 fn_80264810(Voice *);
-extern "C" void fn_8018109c(Handle *);    /* stops the sound and frees the handle */
+extern "C" void FxHandle_stop(Handle *);    /* stops the sound and frees the handle */
 inline bool Voice::IsUsedBy(Handle *h, u32 k) {
     return h == user && k == key && (x82 != 0 || (x0 != 0 && fn_80264810(this)));
 }
@@ -64,5 +64,5 @@ struct EffectE7 : Effect {    /* vtable 0x80324FBC */
 
 };
 EffectE7::~EffectE7() {
-    if (handle.IsPlaying()) fn_8018109c(&handle);
+    if (handle.IsPlaying()) FxHandle_stop(&handle);
 }

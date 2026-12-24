@@ -13,11 +13,11 @@ struct LadonMessage {
 };
 
 extern struct LadonManager *sda13_m6800;
-u8 fn_80066998(struct LadonMessage *);
-void fn_801e8f80(struct LadonManager *, u32, u32);
+u8 Entity_parent_allows(struct LadonMessage *);
+void LadonManager_handle_message(struct LadonManager *, u32, u32);
 
 void Ent_LADON_MESSAGE_Trigger(struct LadonMessage *message) {
-    if (fn_80066998(message)) {
-        fn_801e8f80(sda13_m6800, message->type, message->arg);
+    if (Entity_parent_allows(message)) {
+        LadonManager_handle_message(sda13_m6800, message->type, message->arg);
     }
 }

@@ -33,7 +33,7 @@ struct H {
 struct Character { char p[0x14]; float x, y, z; char p20[0x50 - 0x20]; float heading; char p54[0x2d8 - 0x54]; int walk_activity, walk_state; };
 extern "C" void *fn_8015e8dc(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
-extern "C" void fn_80180b20(void *, void *);
+extern "C" void FxHandle_play(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
 extern "C" int Rng_int(void *, int);    /* random number up to n */
@@ -83,7 +83,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Wander *o) {
         void *r = fn_8015e8dc(o->who, 0x34);
         if (r) {
             fn_801806ac(&o->marker, r);
-            fn_80180b20(&o->marker, &o->who->x);
+            FxHandle_play(&o->marker, &o->who->x);
         }
     }
 }

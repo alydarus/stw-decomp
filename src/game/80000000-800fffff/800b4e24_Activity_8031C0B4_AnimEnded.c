@@ -11,9 +11,9 @@ typedef struct A {
 typedef struct X { void *x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; int x84; } X;
 typedef struct T { F8 x0; char p1[3]; A *owner; char p8[0x24 - 8]; int x24; void *x28; F8 x2c; char p2d[3]; X **x30; } T;
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38();
+extern void MatrixBlock_StartClip();
 extern u8 fn_80264810(X *);
-extern void fn_8018109c(void *);
+extern void FxHandle_stop(void *);
 static inline void setState(A *a, int s) {
     if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = s;
@@ -27,7 +27,7 @@ static inline void setState(A *a, int s) {
         float e = 0.05f * (float)a->anim_loop_end_frame;
         a->anim_loop_duration = e - a->anim_loop_start;
     }
-    FUN_800abb38(a->anim, a->anim);
+    MatrixBlock_StartClip(a->anim, a->anim);
 }
 static inline u8 valid(T *t) {
     u8 r;
@@ -52,7 +52,7 @@ void Activity_8031C0B4_AnimEnded(T *t) {
     case 0xc4:
         a->anim_time = 0.0f;
         a->anim_frame = 0;
-        FUN_800abb38(a->anim, a->anim);
+        MatrixBlock_StartClip(a->anim, a->anim);
         break;
     case 0xc5:
     case 0xc6:
@@ -61,7 +61,7 @@ void Activity_8031C0B4_AnimEnded(T *t) {
         if (a->char_type != 0x19) setState(a, 0x1a);
         else setState(a, 0xe6);
         if (t->x28) {
-            if (valid(t)) fn_8018109c(&t->x24);
+            if (valid(t)) FxHandle_stop(&t->x24);
         }
         t->x0.a2 = 1;
         t->x0.a1 = 1;
@@ -70,7 +70,7 @@ void Activity_8031C0B4_AnimEnded(T *t) {
     case 0xe6:
         a->anim_time = 0.0f;
         a->anim_frame = 0;
-        FUN_800abb38(a->anim, a->anim);
+        MatrixBlock_StartClip(a->anim, a->anim);
         break;
     }
 }

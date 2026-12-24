@@ -25,7 +25,7 @@ typedef struct {
     char p40[0x68 - 0x40];
     float weight;
 } TacticalModule;
-extern float fn_800a174c(Tactics *, u8, u8, Character *);
+extern float Tactics_GetPlaceDistance(Tactics *, u8, u8, Character *);
 extern float fabsf_ptr(float *);
 static inline u8 step(u8 cur, u8 tgt) {
     u8 delta = (tgt - cur) & 7;
@@ -42,7 +42,7 @@ u8 fn_801380ac(TacticalModule *o, u8 cur, u8 tgt, float rangeSq) {
             float r;
             i = step(i, tgt);
             if (o->body->tactics.place[i].distance * o->body->tactics.place[i].distance <= rangeSq) return 0;
-            r = fn_800a174c(&o->body->tactics, i, 1, o->owner);
+            r = Tactics_GetPlaceDistance(&o->body->tactics, i, 1, o->owner);
             if (o->body->tactics.place[i].taken & 1) {
                 float t = o->weight - r;
                 if (fabsf_ptr(&t) < 1.5f) return 0;

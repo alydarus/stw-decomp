@@ -119,7 +119,7 @@ void fn_80242020(void);
 void fn_80242040(void);
 void __ct__10C_8032e484FiiiiiPFv_vPFv_vPFv_vPFv_vPFv_v(O *o, int a, int b, int c, int d, int id, void (*f0)(void), void (*f1)(void), void (*f2)(void), int e,
                  int f);
-void fn_8018d4f4(O *o, u32 mode);
+void GrabModule_SetState(O *o, u32 mode);
 }
 
 extern "C" O *__ct__21MinotaurSpecialModuleFP13CombatManagerP9Characterii(O *o, int a, int b, int c, int d) {
@@ -131,7 +131,7 @@ extern "C" O *__ct__21MinotaurSpecialModuleFP13CombatManagerP9Characterii(O *o, 
     o->count = 0;
     o->flags.b3 = 0;
     sda_m638a = 1;
-    fn_8018d4f4(o, 4);
+    GrabModule_SetState(o, 4);
     o->steering->move_mode = 0;
     D_80448274 = (D_80448244 - D_80448234) * sda_m7c1c + D_80448234;
     D_8038f4f4.x1390e = 0x1e;

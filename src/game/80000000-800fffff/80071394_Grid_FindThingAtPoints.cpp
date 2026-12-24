@@ -1,8 +1,8 @@
 /* Grid_FindThingAtPoints @ 80071394  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra)
    Rewrite of a machine-tuned match. For each of three 16-byte points, finds the grid cell under it (320 added to x and
    z, converted to an integer and divided by 16; 40 x 40 cells of 0x110 bytes, as in Grid_GetHeight of the same unit) and
-   asks fn_8006e838 for an object there. The first hit is returned and its point index is written to out.
-   fn_8006e838 is a C++ function: the catalogue symbol fn_8006e838__FP1OP1Pf gives the classes O (the cell) and P (the
+   asks GridElement_find_thing_near for an object there. The first hit is returned and its point index is written to out.
+   GridElement_find_thing_near is a C++ function: the catalogue symbol fn_8006e838__FP1OP1Pf gives the classes O (the cell) and P (the
    point) and a float; it reads x, y and z of the point and returns an object pointer or 0, which this function passes
    on. The point stride is 0x10 in the DOL.
    Three parameters (signatures_800.csv: Grid_FindThingAtPoints(char *, unsigned *, V4 *)): the only caller 800266b0 passes the grid
@@ -24,7 +24,7 @@ struct Grid {
 
 struct X;
 
-extern "C" X *fn_8006e838(O *cell, P *p, f32 r);
+extern "C" X *GridElement_find_thing_near(O *cell, P *p, f32 r);
 
 extern "C" X *Grid_FindThingAtPoints(Grid *g, u32 *out, P *v) {
     u32 i;
@@ -32,7 +32,7 @@ extern "C" X *Grid_FindThingAtPoints(Grid *g, u32 *out, P *v) {
     for (i = 0; i < 3; i++) {
         u32 cx = (s32)(320.0f + v[i].x);
         u32 cz = (s32)(320.0f + v[i].z);
-        X *hit = fn_8006e838(&g->cells[cx >> 4][cz >> 4], &v[i], 0.0f);
+        X *hit = GridElement_find_thing_near(&g->cells[cx >> 4][cz >> 4], &v[i], 0.0f);
         if (hit != NULL) {
             *out = i;
             return hit;

@@ -5,9 +5,9 @@
 struct Cell;
 struct CellLink { struct Character *self; struct Cell *cell; struct Character *prev; struct Character *next; };
 struct Character { char p0[0x610]; struct CellLink link; };
-void fn_8006f7ac(struct Cell *, struct Character *);
+void GridElement_character_removed(struct Cell *, struct Character *);
 
 void Character_RemoveFromTriggers(struct Character *c)
 {
-    fn_8006f7ac(c->link.cell, c);
+    GridElement_character_removed(c->link.cell, c);
 }

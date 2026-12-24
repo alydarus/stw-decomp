@@ -76,7 +76,7 @@ void CombatActivity_PlaySwingSound(Attack *);
 void Act20_Attack_HitGroundSlamArea(Attack *);
 u8 Test__4BlowFUc(Attack *, u8);
 void Act20_Attack_StartLinkedAnim(Attack *);
-void fn_800a03f4(Stats **);
+void Tactics_ClearMullerCounts(Stats **);
 }
 
 extern "C" void Act20_Attack_Update(Attack *a)
@@ -133,7 +133,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
             if (a->owner->t1 >= (f32)w->end * 0.05f) {
                 a->fl.h6 = 5;
                 a->owner->f235.b4 = 0;
-                fn_800a03f4(&a->owner->stats);
+                Tactics_ClearMullerCounts(&a->owner->stats);
                 a->owner->attack_state = 0;
             }
             a->f70.b0 |= Test__4BlowFUc(a, a->x78);

@@ -34,7 +34,7 @@ struct Pool_801c2748 {
     void clear();
 };
 
-extern "C" void fn_801c2a50(Item *);
+extern "C" void Flamethrower_clear_particles(Item *);
 
 static inline void body(Pool_801c2748 *pool, int zero) {
     int i;
@@ -42,7 +42,7 @@ static inline void body(Pool_801c2748 *pool, int zero) {
     int j, k;
 
     for (i = 0; (u8)i < count; i++) {
-        fn_801c2a50(pool->items[(u8)i]);
+        Flamethrower_clear_particles(pool->items[(u8)i]);
         pool->count--;
     }
     for (j = 0; (u8)j < pool->cap; j++) {

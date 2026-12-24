@@ -13,7 +13,7 @@ typedef struct { char p[0x1c]; V3 v; } G;
 typedef struct { char p[0xa8]; V4 position; V3 direction; char pc4[4]; F8 flags; char pc9[0xfc - 0xc9]; int kind; } O;
 extern "C" G D_803849c8;
 extern "C" float sda_m7e74;
-extern "C" int near2_80081bb4(G *, V4 *);
+extern "C" int View_ClassifyPoint(G *, V4 *);
 struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} };
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 extern "C" void Light_TestFrustum(O *o) {
@@ -25,7 +25,7 @@ extern "C" void Light_TestFrustum(O *o) {
         D3 t(D_803849c8.v.x + s.x, D_803849c8.v.y + s.y, D_803849c8.v.z + s.z);
         *(D3 *)&o->position = t;
     }
-    r = near2_80081bb4(&D_803849c8, &o->position);
+    r = View_ClassifyPoint(&D_803849c8, &o->position);
     if (r == 4) {
         o->flags.a3 = 1;
         o->flags.a5 = 1;

@@ -12,10 +12,10 @@ typedef struct {
 } Entry;
 
 extern void *sda13_m6a54;
-void fn_80194278(void *table, int *handle);
+void SpriteEffectsManager_ClearHandle(void *table, int *handle);
 
 void fn_8021c668(Entry *entry, int index)
 {
     entry->index = index;
-    fn_80194278(sda13_m6a54, &entry->handle);
+    SpriteEffectsManager_ClearHandle(sda13_m6a54, &entry->handle);
 }

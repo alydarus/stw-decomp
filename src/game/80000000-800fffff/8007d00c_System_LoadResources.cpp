@@ -12,11 +12,11 @@ extern "C" u16 OSGetFontEncode();
 extern "C" u8 OSGetLanguage();
 extern "C" void Open_sections_txt();
 struct Str { Str(const char *); ~Str(); char *get(); };
-extern "C" int fn_8000a760(char *, int);
+extern "C" int Pak_Open(char *, int);
 extern "C" void PadInputs_Init(void *);
-extern "C" void fn_80088fec();
+extern "C" void Profiler_InstallDrawSyncCallback();
 extern "C" void GXSetDispCopyGamma(int);
-extern "C" void fn_80088c2c();
+extern "C" void Profiler_StartFrame();
 extern "C" void System_LoadResources(O *o, int unused1, int unused2) {
     sda_m6ff8 = 8;
     if (OSGetFontEncode() == 1) {
@@ -33,10 +33,10 @@ extern "C" void System_LoadResources(O *o, int unused1, int unused2) {
     Open_sections_txt();
     {
         Str s(&D_802f3608[0x1d4]);    /* "gendata.pak" */
-        sda_m7464 = fn_8000a760(s.get(), 0);
+        sda_m7464 = Pak_Open(s.get(), 0);
     }
     PadInputs_Init(&o->x8);
-    fn_80088fec();
+    Profiler_InstallDrawSyncCallback();
     GXSetDispCopyGamma(0);
-    fn_80088c2c();
+    Profiler_StartFrame();
 }

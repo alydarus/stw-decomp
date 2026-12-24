@@ -41,7 +41,7 @@ bool Character_IsFacingPoint(Ent *, V3 *, f32);
 bool Walk_StepToWaypoint(int *, V3 *, int, f32);
 f32 Rng_float(int *);
 int Rng_int(int *, int);
-void fn_8018072c(char *, V3 *);
+void FxHandle_update(char *, V3 *);
 double cos(double);
 double sin(double);
 }
@@ -68,7 +68,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
 {
     u8 f;
     f32 w;   /* ORIGINAL READS UNSET VALUE: never written; set4(&o->tgt, .., w) stores it (DOL stfs f31, 0x68(r31), f31 only saved / restored) (fix for PC port) */
-    if (o->sound) fn_8018072c(o->sound_link, &o->ent->pos);
+    if (o->sound) FxHandle_update(o->sound_link, &o->ent->pos);
     f = 0;
     {
         u8 b = o->ent->activity.b0;

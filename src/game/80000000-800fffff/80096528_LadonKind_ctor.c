@@ -5,7 +5,7 @@ extern char D_8031b2a0[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void idx_8020c7f8(SkinMesh *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
@@ -50,7 +50,7 @@ static const char *earlierText[20] = {
 LadonKind *LadonKind_ctor(LadonKind *o) {
     char buf[0x100];
     void *p;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SetVtable(&o->base, D_8031b2a0);
     o->textures.file = 0;
     o->textures.buffer = 0;

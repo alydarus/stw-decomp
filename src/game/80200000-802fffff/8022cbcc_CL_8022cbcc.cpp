@@ -6,7 +6,7 @@ struct E { char p0[8]; VT0 *obj; char pc[0x48]; u8 b54, b55; char p56[0x4e]; };
 extern "C" {
 extern char D_8038D280[];
 extern char *sda13_m69c0;
-void fn_8018109c(char *);
+void FxHandle_stop(char *);
 void fn_8021320c(char *, int, int);
 void fn_80213304(char *, int);
 }
@@ -23,7 +23,7 @@ struct T_8022cbcc {
 extern "C" void fn_8022cbcc(T_8022cbcc *t) {
     int h;
     E *e;
-    fn_8018109c(t->xc8);
+    FxHandle_stop(t->xc8);
     h = t->x78;
     if (h != -1) {
         fn_80213304(sda13_m69c0 + 392, h);

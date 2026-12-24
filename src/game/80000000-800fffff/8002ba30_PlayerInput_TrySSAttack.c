@@ -16,15 +16,15 @@ extern void *sda_m6d84;
 extern float sda2_m7cc0;
 extern float sda2_m7cf8;
 extern u8 Pad_BowTriggerHeld(int);
-extern u8 fn_801ede04(int);
+extern u8 PowerState_is_meter_over_threshold(int);
 extern void *Character_FindEnemyInDirection(E *, void *, int, int, int, float);
-extern void fn_8001fb64(F8 *, void *);
+extern void Activities_StartSSCenteredAttack(F8 *, void *);
 extern int fn_8015b00c(E *);
 extern void StartCentre__13WeaponReverbsFi(void *, int);
 extern void StartRadius__13WeaponReverbsFi(void *, int);
 extern void fn_80204340(char *, int, E *);
-extern void fn_8001faf4(F8 *, float);
-extern void fn_8001fa84(F8 *, float);
+extern void Activities_StartSSSweepSequence(F8 *, float);
+extern void Activities_StartSSSweepAttack(F8 *, float);
 static inline u8 chkA(Q **p) {
     u8 r;
 
@@ -56,7 +56,7 @@ u8 PlayerInput_TrySSAttack(S *s) {
     if (e->activity_id == 0x20 || e->activity_id == 0x2b) f = 1;
     if (e->f24c.a1 || f) {
         if (s->f5c.a0) return 0;
-        if (Pad_BowTriggerHeld(*(*s->pad)->x0) && fn_801ede04(s->owner->power)) {
+        if (Pad_BowTriggerHeld(*(*s->pad)->x0) && PowerState_is_meter_over_threshold(s->owner->power)) {
             if (chkA(s->pad)) {
                 h = Character_FindEnemyInDirection(s->owner, s->direction, 1, 0, 0, sda2_m7cc0);
                 if (h) {
@@ -67,7 +67,7 @@ u8 PlayerInput_TrySSAttack(S *s) {
                         t->f24c.a4 = 1;
                         t->f24d.a3 = 1;
                     }
-                    fn_8001fb64(&s->owner->f24c, h);
+                    Activities_StartSSCenteredAttack(&s->owner->f24c, h);
                                         if ((m = sda_m6d84) != 0) StartCentre__13WeaponReverbsFi(m, fn_8015b00c(s->owner));
                     switch (fn_8015b00c(s->owner)) {
                     case 1:
@@ -123,8 +123,8 @@ u8 PlayerInput_TrySSAttack(S *s) {
                 t->f24d.a3 = 1;
             }
             e = s->owner;
-            if (e->weapon_kind == 3) fn_8001faf4(&e->f24c, sda2_m7cf8);
-            else fn_8001fa84(&e->f24c, sda2_m7cf8);
+            if (e->weapon_kind == 3) Activities_StartSSSweepSequence(&e->f24c, sda2_m7cf8);
+            else Activities_StartSSSweepAttack(&e->f24c, sda2_m7cf8);
             return 1;
             }
         }

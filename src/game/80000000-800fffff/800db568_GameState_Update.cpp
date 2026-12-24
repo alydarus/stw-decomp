@@ -91,10 +91,10 @@ void fn_8015ab28(void);
 char *TextManager_GetText(Texts *, int, int);
 void sprintf(char *, const char *, ...);
 int Font_PrintText(void *, char *, V4 *, TextBox *, Colour *, int, int, f32, f32);
-u8 fn_800f1cf8(int);
+u8 HighScores_Insert(int);
 u8 fn_800dc514(u8 *, u8 *);
 void fn_80159668(int, f32);
-void fn_8006b310(EntityManager *, char *);
+void EntityManager_change_level_by_name(EntityManager *, char *);
 f32 Score_GetTime(Score *);
 u8 PlayerProgress_GetSecrets(PlayerProgress *);
 void GameState_Restart(GameState *, int);
@@ -198,7 +198,7 @@ extern "C" void GameState_Update(GameState *game) {
                     game->title_text = Font_PrintText(D_80361bf8.font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
                     if (sda_m7010 == 3) {
                         PlayerProgress *progress = sda_m7708->progress;
-                        u8 high_score = fn_800f1cf8(progress->score.total + progress->score.pending);
+                        u8 high_score = HighScores_Insert(progress->score.total + progress->score.pending);
                         sda_m70e3 = high_score;
                         if (high_score) sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
                         else sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_RETRY_NGC, 0));
@@ -240,7 +240,7 @@ extern "C" void GameState_Update(GameState *game) {
                 game->title_text = Font_PrintText(D_80361bf8.font, title, &pos, &box, &colour, 0, 2, 24.0f, 0.0f);
                 if (sda_m7010 == 3) {
                     PlayerProgress *progress = sda_m7708->progress;
-                    u8 high_score = fn_800f1cf8(progress->score.total + progress->score.pending);
+                    u8 high_score = HighScores_Insert(progress->score.total + progress->score.pending);
                     sda_m70e3 = high_score;
                     if (high_score) sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
                     else sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_RETRY_NGC, 0));
@@ -253,11 +253,11 @@ extern "C" void GameState_Update(GameState *game) {
                 fn_80159668(3, 0.0f);
                 fn_80159668(2, 0.0f);
                 fn_80159668(1, 0.0f);
-                fn_8006b310(&D_8035b330, "fe_main");
+                EntityManager_change_level_by_name(&D_8035b330, "fe_main");
                 return;
             case 5:
                 D_803a7b14.checkpoint = 999;
-                fn_8006b310(entities, game->next_level);
+                EntityManager_change_level_by_name(entities, game->next_level);
                 return;
             }
             if (sda_m7010 == 3 || D_803a64dc.x109) {
@@ -325,14 +325,14 @@ extern "C" void GameState_Update(GameState *game) {
             if (sda_m74e0) {
                 if (sda_m7010 == 3) {
                     if (sda_m70e3) {
-                        fn_8006b310(&D_8035b330, "fe_main");
+                        EntityManager_change_level_by_name(&D_8035b330, "fe_main");
                         return;
                     }
                     GameState_Restart(game, 1);
                     return;
                 }
                 if (game->state == 1) {
-                    fn_8006b310(&D_8035b330, "fe_main");
+                    EntityManager_change_level_by_name(&D_8035b330, "fe_main");
                     return;
                 }
                 GameState_Restart(game, 0);

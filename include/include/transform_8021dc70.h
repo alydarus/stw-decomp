@@ -23,7 +23,7 @@ typedef struct O {
     f32 x74;
     f32 x78;
 } O;
-M44 *fn_801bcda0(M44 *m, f32 x, f32 y, f32 z);
+M44 *Matrix_from_euler(M44 *m, f32 x, f32 y, f32 z);
 static inline void set_colour(O *o, C4 v)
 {
     o->col.r = v.r;

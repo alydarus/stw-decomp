@@ -63,10 +63,10 @@ typedef union
   u32 u32;
 } PPCWGPipe;
 extern volatile PPCWGPipe GXWGFifo;
-void fn_80006d58(int);
+void GP_SetHangWatch(int);
 void fn_80081278(void *);
 void fn_8020b89c(void);
-void fn_80088c8c(const char *, int);
+void Profiler_Mark(const char *, int);
 void RenderState_SetTevMode(int);
 void RenderState_SetTextureStages(int);
 void PSMTXConcat(char *, char *, char *);
@@ -117,7 +117,7 @@ void fn_80080908(void *unused1, int unused2)
   if (sda_m73ff)
   {
     sda_m73ff = 0;
-    fn_80006d58(2);
+    GP_SetHangWatch(2);
   }
   fn_80081278(D_803849c8);
   fn_8020b89c();
@@ -130,7 +130,7 @@ void fn_80080908(void *unused1, int unused2)
   {
     sda_m73fc = sda_m742c;
   }
-  fn_80088c8c(sda2_m6f30, 0);
+  Profiler_Mark(sda2_m6f30, 0);
   if (D_803a64dc.x111 == 0)
   {
     char buf[0x30];
@@ -138,7 +138,7 @@ void fn_80080908(void *unused1, int unused2)
     PSMTXConcat(D_803848a8, D_803180a4, buf);
     GXLoadPosMtxImm(buf, 0);
     Renderer_DrawSortedMaterials();
-    fn_80088c8c(sda2_m6f2c, 0);
+    Profiler_Mark(sda2_m6f2c, 0);
   }
   if (D_803a64dc.x113 == 0)
   {
@@ -189,7 +189,7 @@ void fn_80080908(void *unused1, int unused2)
 
     }
 
-    fn_80088c8c(sda2_m6f28, 0);
+    Profiler_Mark(sda2_m6f28, 0);
   }
   fn_8026902c();
 }

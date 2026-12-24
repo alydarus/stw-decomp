@@ -48,7 +48,7 @@ struct DebugMenu {
 extern "C" {
 void fn_80007d68(String *, char *);
 char *fn_80008ab0(String *);
-void fn_80007fb4(String *, int);
+void WString_dtor(String *, int);
 int sprintf(char *, const char *, ...);
 void *memcpy(void *, const void *, unsigned long);    /* 0x800054f4 */
 int atoi(char *);    /* 0x802ce480 */
@@ -122,7 +122,7 @@ void DebugMenu::Load() {
     sprintf(path, "debug_menu.sav");
     fn_80007d68(&s, path);
     file.OpenRead(fn_80008ab0(&s));
-    fn_80007fb4(&s, -1);
+    WString_dtor(&s, -1);
     memcpy(before, changed, 0x122);
     ReadNumber(&file, count);
     if ((unsigned)atoi(count) != 0x122) return;

@@ -6,12 +6,12 @@
 
 struct Text { u16 refs, len, cap, chars[1]; };
 struct Handle { Text *text; };
-extern "C" Handle *fn_800078a0(u16 len); /* takes a block for len characters */
+extern "C" Handle *WString_AllocBuffer(u16 len); /* takes a block for len characters */
 struct UNI_STRING {
     Handle *handle;
     UNI_STRING(u16 len);
 };
 
 UNI_STRING::UNI_STRING(u16 len) {
-    handle = fn_800078a0(len);
+    handle = WString_AllocBuffer(len);
 }

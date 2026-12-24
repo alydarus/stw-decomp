@@ -17,7 +17,7 @@ static inline void resume(Owner *o) {
     o->t2 = t2;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 D_8033dfa4::D_8033dfa4(Owner *o, unsigned char f) : Activity(o, 0xc6) {
     o->f30c.b6 = 1;

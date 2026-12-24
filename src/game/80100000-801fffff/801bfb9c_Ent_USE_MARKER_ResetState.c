@@ -1,0 +1,9 @@
+/* Ent_USE_MARKER_ResetState @ 801bfb9c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+#include "match/ctx.h"
+M2C_UNK Entity_remove_from_update_list(s32);
+M2C_UNK Entity_803301E8_ResetState(s32);
+
+void Ent_USE_MARKER_ResetState(s32 arg0) {
+    Entity_803301E8_ResetState(arg0);
+    Entity_remove_from_update_list(arg0);
+}

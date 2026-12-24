@@ -5,7 +5,7 @@
      x, y, z only), rotation about y (0x1ada20: t = x, cos, sin, x = x*c + z*s, z = z*c - s*t), y from the pass
      index, the 0.75 / 1.25 scaling, then 0x45030 (GC 8024d398) and 0x16c970 (GC 8019a710) for each element.
    Externs as the binary shows (issue #14): Rng_float(int *): 0x80206100 passes r3 to 0x8007c188 and returns f1
-     (Xbox 0x107b50 takes the seed in ecx); inc_first(char *, Em *): 0x8019a710 keeps r4 into 0x8019a7c0;
+     (Xbox 0x107b50 takes the seed in ecx); PageTable_AddUse(char *, Em *): 0x8019a710 keeps r4 into 0x8019a7c0;
      fn_8024d398's second argument is this function's `a`, copied as the V3 of the element's slot.
    Unset read the original made: the DOL saves f24 (8024cb58) and never writes it, but stores it into v.w on every
      pass (8024ce3c); `v = V4(...)` copies the temporary's unset w. Copy-initialisation elides that store.
@@ -63,7 +63,7 @@ extern f32 D_80479958, D_8047995c, D_80479960, D_80479964, D_80479968, D_8047996
 extern f32 D_80479970, D_80479974, D_80479978, D_8047997c, D_80479980, D_80479984;
 f32 Rng_float(int *seed);
 void fn_8024d398(Pt *o, const V3 *v, const V3 *p, const C4 *c, void *q);
-void fn_8019a710(char *p, Em *e);
+void PageTable_AddUse(char *p, Em *e);
 }
 
 extern "C" void fn_8024cb14(S *o, const V3 *a, int type, const P *p, void *e) {
@@ -126,6 +126,6 @@ extern "C" void fn_8024cb14(S *o, const V3 *a, int type, const P *p, void *e) {
         }
         Pt *t = &o->pts[i];
         fn_8024d398(t, a, &v, &col, e);
-        fn_8019a710(o->x8 + 0xc, t->em());
+        PageTable_AddUse(o->x8 + 0xc, t->em());
     }
 }

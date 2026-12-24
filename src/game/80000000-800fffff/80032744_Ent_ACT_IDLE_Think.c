@@ -64,12 +64,12 @@ float fabsf_ref(const float *);
 void Character_TurnBy(Actor *, float, float);
 void fn_8001ec7c(Motion *, int);
 void fn_8001ece4(Motion *, int);
-void fn_8001edc4(Motion *);
-void fn_8001ee28(Motion *);
+void Activities_StartCombatReady(Motion *);
+void Activities_StartDefenceReady(Motion *);
 void fn_8001e874(Motion *, int, int);
 void Entity_trigger_self(FaceActor *);
 void Character_SetOrder(Actor *, int, int);
-void fn_8001fdd8(Motion *, Vec4 *, int, float);
+void Activities_StartSteerBase_v1(Motion *, Vec4 *, int, float);
 static inline void Set(Vec4 *v, float x, float y, float z) {
     v->x = x;
     v->y = y;
@@ -156,13 +156,13 @@ void Ent_ACT_IDLE_Think(FaceActor *t) {
                     a = t->actor;
                     a->stepping = 0;
                     a->step = 0;
-                    fn_8001edc4(&t->actor->motion);
+                    Activities_StartCombatReady(&t->actor->motion);
                     break;
                 case 2:
                     a = t->actor;
                     a->stepping = 0;
                     a->step = 0;
-                    fn_8001ee28(&t->actor->motion);
+                    Activities_StartDefenceReady(&t->actor->motion);
                     break;
                 default:
                     fn_8001e874(&t->actor->motion, -1, t->style);
@@ -186,12 +186,12 @@ void Ent_ACT_IDLE_Think(FaceActor *t) {
         if (t->actor->motion.moving || t->actor->motion.stopping) {
             Vec4 p;
             Set(&p, t->actor->pos.x + t->offset.x, t->actor->pos.y + t->offset.y, a->pos.z + t->offset.z);
-            fn_8001fdd8(&t->actor->motion, &p, 0, 0.0f);
+            Activities_StartSteerBase_v1(&t->actor->motion, &p, 0, 0.0f);
             t->time = 0.0f;
         } else if (a->motion.moving || t->actor->motion.stopping) {
             Vec4 p;
             Set(&p, t->actor->pos.x + t->offset.x, t->actor->pos.y + t->offset.y, t->actor->pos.z + t->offset.z);
-            fn_8001fdd8(&t->actor->motion, &p, 0, 0.0f);
+            Activities_StartSteerBase_v1(&t->actor->motion, &p, 0, 0.0f);
             t->time = 0.0f;
         }
     }

@@ -24,7 +24,7 @@ extern void *__ct__8AresKindFv(void *);
 extern void *__ct__9TalosKindFii(void *, int, int);
 extern void *__ct__13Kind_8031B168Fiii(void *, int, int, int);
 extern void *__ct__10CastorKindFiii(void *, int, int, int);
-extern void fn_80060c50(void *);
+extern void CharacterKinds_Register(void *);
 extern void PoseCache_AddSkeletonType(char *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ec560
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -163,7 +163,7 @@ void ActiveCharacters_AddKind(O *o, u32 type, int flag) {
     }
     o->kinds[type] = o->arr[o->kind_count];
     o->per_kind[type] = flag;
-    fn_80060c50(o->arr[o->kind_count]);
+    CharacterKinds_Register(o->arr[o->kind_count]);
     o->kind_count++;
     for (k = 0; k < o->kinds[type]->x28; k++) PoseCache_AddSkeletonType(D_8034df78, o->kinds[type]->a[(u8)k]);
 }

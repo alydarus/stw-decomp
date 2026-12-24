@@ -21,7 +21,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" char D_803c6124[];
-extern "C" void fn_8018a99c(void *, Character *);
+extern "C" void WeaponTrails_StopTemporary(void *, Character *);
 struct TalosKind : CharacterKind {    /* vtable 0x8031B1D0 */
     Character *character;    /* only one at a time */
     int type;
@@ -31,5 +31,5 @@ struct TalosKind : CharacterKind {    /* vtable 0x8031B1D0 */
 };
 void TalosKind::Remove(Character *c) {
     character = 0;
-    if (group) fn_8018a99c(D_803c6124, c);
+    if (group) WeaponTrails_StopTemporary(D_803c6124, c);
 }

@@ -19,10 +19,10 @@ struct Reaction {
     char p2[0x4 - 0x2];
     Character *owner;
 };
-extern "C" void fn_800a03f4(void *);
+extern "C" void Tactics_ClearMullerCounts(void *);
 extern "C" void CombatActivity_SetState5(Reaction *r) {
     r->state = 5;
     r->owner->flags235.b3 = 0;
-    fn_800a03f4(r->owner->health);
+    Tactics_ClearMullerCounts(r->owner->health);
     r->owner->attack_state = 0;
 }

@@ -8,7 +8,7 @@ typedef struct Item_8020f004 {
     int xc;
 } Item_8020f004;
 extern int sda13_m6a54;
-void fn_80193e28(int, int *);
+void SpriteEffectsManager_RemoveEffect(int, int *);
 void fn_80268d78(void *);           /* heap free */
 void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_8020f628(void);
@@ -16,7 +16,7 @@ void fn_8020f004(PtrPool *p) {
     Item_8020f004 *e; int z = 0; int i;
     for (i = z; i < p->count; i++) {
         e = p->items[i];
-        fn_80193e28(sda13_m6a54, &e->handle);
+        SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->handle);
         e->xc = z;
     }
     p->count = 0;

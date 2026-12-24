@@ -34,7 +34,7 @@ double atan2(f32, f32);
 double cos(double);
 double sin(double);
 Mgr *EntityManager_get_entity_mapped(char *, int id);
-Ent *fn_8006ec58(Cell *, u32);
+Ent *GridElement_get_thing(Cell *, u32);
 void Grid_GetCellsInRadius(int, V3 *, f32, Cell **, int, u8 *);
 }
 static inline f32 My_sqrtf(f32 x) {
@@ -146,7 +146,7 @@ extern "C" Ent *Character_FindAimTarget(Ent *ent, Ent *self, int mode, f32 ang)
         }
         if (mode != 4) {
             int k = 0;
-            for (Ent *node = fn_8006ec58(list[i], 0); node; node = fn_8006ec58(list[i], ++k)) {
+            for (Ent *node = GridElement_get_thing(list[i], 0); node; node = GridElement_get_thing(list[i], ++k)) {
                 o = node->v160();
                 if (o) {
                     if (((HasProgress(ent) && o->v138()) || o->v134()) && o != self) {

@@ -21,10 +21,10 @@ struct Character { char p0[0x239]; Bits flags239; char p23a[0x3ca]; Character *p
 struct ActiveCharacters { char p0[0x8]; Character *characters; char pc[0x9c]; Kind *kinds[0x55]; char p1fc[0x4a4 - 0x1fc]; s16 x4a4; u16 reserved; char p4a8[0x6]; u16 active; char p4b0[0x8]; Character *first_free; Character *last_free; int free_count; };
 extern "C" char D_803c8678[];
 extern "C" void Character_Deactivate(Character *);
-extern "C" void fn_801bd950(void *, Character *);
+extern "C" void Burns_RemoveCharacter(void *, Character *);
 extern "C" void ActiveCharacters_Deactivate(ActiveCharacters *o, Character *c, int type, u8 release) {
     Character_Deactivate(c);
-    fn_801bd950(D_803c8678, c);
+    Burns_RemoveCharacter(D_803c8678, c);
     if (!c->flags239.b5) o->active--;
     o->kinds[type]->Remove(c);
     if (release && (u32)(c - o->characters) >= o->reserved) {

@@ -12,13 +12,13 @@ extern void *sda_m7504;
 extern int Score_scale(O *, int);
 extern int Score_unscale(O *, int);
 extern u32 Rng_range(void *, int, int);
-extern void fn_801cf390(u32);
+extern void Announcer_play_for_score(u32);
 extern void ScoreDisplay_Show(void *, int, int, int, u32, int, int, int);
 static inline void hit(O *o, int a, int b, u32 c, int d, int e, int f) {
     u32 lim;
     b = Score_scale(o, b);
     lim = o->grade * 25;
-    if (Rng_range(&sda_m6630, 0, 100) < lim) fn_801cf390(c);
+    if (Rng_range(&sda_m6630, 0, 100) < lim) Announcer_play_for_score(c);
     if (c == XP_BOW) c = o->grade + XP_BOW;
     if (c == XP_KILLS) c = o->grade + XP_KILLS;
     if (c == XP_HEAD_SHOT) c = o->grade + XP_HEAD_SHOT;

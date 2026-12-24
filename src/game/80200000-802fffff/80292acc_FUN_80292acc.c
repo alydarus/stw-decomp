@@ -13,14 +13,14 @@ typedef struct Effect {
     u8 p0[8];
     Part *parts;
 } Effect;
-void fn_800808b8(Part *, u8 *);
+void DrawList_AddTransformed(Part *, u8 *);
 
 void fn_80292acc(Effect *e) {
     int i;
     for (i = 0; i < 13; i++) {
         Part *p = &e->parts[i];
         if (p->x5c > 0.0f) {
-            fn_800808b8(p, p->xc);
+            DrawList_AddTransformed(p, p->xc);
         }
     }
 }

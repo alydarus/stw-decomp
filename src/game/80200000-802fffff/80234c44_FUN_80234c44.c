@@ -5,12 +5,12 @@ typedef struct S80234c44 {
     char x18[0x1c];
     void *x34;
 } S80234c44;
-s32 fn_8018072c(char *, s32);
+s32 FxHandle_update(char *, s32);
 void fn_80234c44(S80234c44 *arg0) {
     char *temp_r3;
 
     temp_r3 = arg0->x34;
     if (temp_r3 != NULL) {
-        fn_8018072c(temp_r3, (s32) (arg0->x18));
+        FxHandle_update(temp_r3, (s32) (arg0->x18));
     }
 }

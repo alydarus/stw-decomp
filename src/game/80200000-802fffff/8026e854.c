@@ -9,7 +9,7 @@ extern C *fn_80268b30(int, void *, char *, int, int);
 extern C *__ct__11C1_801d0f68Fv(C *);
 extern int EntityManager_find_text_database(X *, int);
 extern int TextManager_FindText(void *, char *, int);
-extern void fn_801d108c(C *, int, int, char *, int);
+extern void Ent_INFOTEXT_LABELLED_init(C *, int, int, char *, int);
 static inline int eq(char *p, char *t) {
     while (*p && *p == *t) {
         p++;
@@ -28,6 +28,6 @@ C *fn_8026e854(X *o, Q **pa) {
     r = EntityManager_find_text_database(o, a->x3c);
     name = o->x3c + a->x44;
     r = TextManager_FindText(D_80361bf8, name, r);
-    fn_801d108c(c, r, a->x4c, name, eq(name, D_8030daf8 + 0x222));
+    Ent_INFOTEXT_LABELLED_init(c, r, a->x4c, name, eq(name, D_8030daf8 + 0x222));
     return c;
 }

@@ -10,15 +10,15 @@ struct Activity_801df288 : Base {
     virtual void d0();
     Activity_801df288(Owner *o);
 };
-extern "C" void fn_801edfd4(void *);
-extern "C" void fn_801df770(struct Activity_801df288 *);
+extern "C" void PowerMeter_lock_and_clear(void *);
+extern "C" void Activity_803316D4_choose_target(struct Activity_801df288 *);
 Activity_801df288::Activity_801df288(Owner *o) : Base(o, 0x2d, 0, 0) {
     o->f30c.b1 = 1;
     ((BF *)this)->f6 = 0;
     ((BF *)this)->f5 = 0;
     o->f5d0.b3 = 1;
-    fn_801edfd4(o->xc0);
+    PowerMeter_lock_and_clear(o->xc0);
     loop(o, 0x4a);
     x70 = 0;
-    fn_801df770(this);
+    Activity_803316D4_choose_target(this);
 }

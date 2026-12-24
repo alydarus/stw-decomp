@@ -25,10 +25,10 @@ extern T D_80385940[];
 extern T D_80385970[];
 extern u8 fn_80040be4(A *);
 extern u8 Pad_ShieldTriggerHeld(int);
-extern u8 fn_801edda8(void *);
+extern u8 PowerState_is_guard_active(void *);
 extern void fn_8001ef88(S *, void *, float);
-extern void fn_8001ee8c(S *, int, float);
-extern void fn_8001ee28(S *);
+extern void Activities_StartDefenceMove(S *, int, float);
+extern void Activities_StartDefenceReady(S *);
 u8 PlayerInput_UpdateDefence(O *o) {
     A *a;
     u8 f;
@@ -43,7 +43,7 @@ u8 PlayerInput_UpdateDefence(O *o) {
         o->xc4 = 0.0f;
     }
     if (o->owner->activity.b.b1 || f) {
-        if (Pad_ShieldTriggerHeld(*o->pad->x0->x0) || fn_801edda8(o->owner->power)) {
+        if (Pad_ShieldTriggerHeld(*o->pad->x0->x0) || PowerState_is_guard_active(o->owner->power)) {
             u8 g;
             HH *hh;
             H *h;
@@ -67,10 +67,10 @@ u8 PlayerInput_UpdateDefence(O *o) {
                 return 1;
             }
             if (hh->x4) {
-                fn_8001ee8c(&o->owner->activity, 0, o->heading);
+                Activities_StartDefenceMove(&o->owner->activity, 0, o->heading);
                 return 1;
             }
-            { S *s = &o->owner->activity; if (s->x8 != 0x1b) fn_8001ee28(s); }
+            { S *s = &o->owner->activity; if (s->x8 != 0x1b) Activities_StartDefenceReady(s); }
             return 1;
         }
     }

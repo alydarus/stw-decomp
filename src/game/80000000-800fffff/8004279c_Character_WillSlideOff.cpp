@@ -27,8 +27,8 @@
    Both GC callers pass an unused second float, 0.25f in f2 (80042770/80 and 800432f0/80043314).
    Argument order and byte return follow the published 800431b0 (80043318 tests the low byte). Xbox 0xa72c0
    leaves [ebp+0xc] unused. GC f1 is the limit (80042808), r4 and r5 are h and v.
-   Eight direct calls test only the low byte of fn_80086d28 (e.g. 80042c6c and 8007121c), hence u8 instead of int.
-   Callees: Grid_GetHeightAndNormal (grid pointer at 0x80478748, declared as in 8017bed0), fn_80086d28 (the caller tests its result
+   Eight direct calls test only the low byte of HullSet_SweepVertical (e.g. 80042c6c and 8007121c), hence u8 instead of int.
+   Callees: Grid_GetHeightAndNormal (grid pointer at 0x80478748, declared as in 8017bed0), HullSet_SweepVertical (the caller tests its result
    as a byte; the hit record is the 0x20 bytes the callee writes: point at 0, plane pointer at 0x10) and fn_80012ad0.
    Constants 0.0001, sqrt(1/2) (both speed tests), 80, 3, 0.5 and 320 are the Xbox ones. */
 #include "match/ctx.h"
@@ -69,14 +69,14 @@ struct A {
     char p350[0xe70 - 0x350];
     V4 slide_vel;
 };
-/* as written by fn_80086d28 */
+/* as written by HullSet_SweepVertical */
 struct H { V4 x0; V4 *x10; f32 x14; u16 x18; s16 x1a; u32 x1c; };
 struct T0 { f32 x0; f32 x4; f32 x8; };
 extern "C" {
 extern T0 D_80360434;
 extern void *D_80478748;
 void *Grid_GetHeightAndNormal(void *g, const V4 *p, void *a, f32 *h);
-u8 fn_80086d28(void *c, const V4 *p, const V4 *d, H *hit, int face, f32 t);
+u8 HullSet_SweepVertical(void *c, const V4 *p, const V4 *d, H *hit, int face, f32 t);
 f32 fabsf_ptr(f32 *p);
 }
 
@@ -102,7 +102,7 @@ extern "C" u8 Character_WillSlideOff(const A *o, f32 *h, V4 *v, f32 lim, f32) {
         q.y += 0.5f;
         V4 d(0.0f, *h - q.y, 0.0f);
         H hit;
-        if (fn_80086d28(cell, &q, &d, &hit, 3, 0.0f)) {
+        if (HullSet_SweepVertical(cell, &q, &d, &hit, 3, 0.0f)) {
             *h = hit.x0.y;
             *v = *hit.x10;
         }

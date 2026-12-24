@@ -3,11 +3,11 @@
  * (inlined on Xbox); pick animation 0x1f or 0x1d when +0x38 falls outside the band (+0x34 -/+ half the radius)
  * squared; hand over again when +0x4c passes 0.5; otherwise, unless the flag is set, store at +0x3c the wrapped
  * heading from the entity at +0x4 (+0x2e4/+0x2ec) to the vector returned by slot 36 of +0x20, less +0x2c, and pick
- * 0x1e or 0x1c by its sign against 0.1. A new animation different from +0x4->+0x1ac goes to fn_8001b9c8.
+ * 0x1e or 0x1c by its sign against 0.1. A new animation different from +0x4->+0x1ac goes to Act4f_CircleTarget_PlayMove.
  * Replaces the published version, which needed an optimisation pragma.
  * Grey decisions: 8001b2fc loads the centre and 8001b300 halves the radius.
  * FUN_8001bbc0 is declared with the object
- * pointer (the catalogue says int r3; r3 is the object at all three calls, issue #14). fn_8001b9c8 gets a float before the integer arguments
+ * pointer (the catalogue says int r3; r3 is the object at all three calls, issue #14). Act4f_CircleTarget_PlayMove gets a float before the integer arguments
  * (GC 8001b440 loads 0.0 into f1; Xbox 0x7ee18..0x7ee20 pushes 1, new state, old state, then 0). Slot 36 (+0x98) returns the
  * vector, cast from the VO char* slot. */
 /* Field names: anim_id, stats (character_generated.h); steer_x, steer_y, steer_z (800436a0: heading to steer and the
@@ -48,7 +48,7 @@ struct O {
 extern "C" {
 f64 atan2(f64, f64);
 int PlayIdle__17Activity_80311818Fv(O *o);
-void fn_8001b9c8(O *o, f32 t, int st, int s, u8 c);
+void Act4f_CircleTarget_PlayMove(O *o, f32 t, int st, int s, u8 c);
 }
 static inline f32 atan2f(f32 y, f32 x) { return atan2(y, x); }
 
@@ -81,7 +81,7 @@ extern "C" int TryNext__17Activity_80311818FUc(O *o, u8 f) {
             return PlayIdle__17Activity_80311818Fv(o);
     }
     if (anim != o->x4->anim_id) {
-        fn_8001b9c8(o, 0.0f, o->x4->anim_id, anim, 1);
+        Act4f_CircleTarget_PlayMove(o, 0.0f, o->x4->anim_id, anim, 1);
         return 1;
     }
     return 0;

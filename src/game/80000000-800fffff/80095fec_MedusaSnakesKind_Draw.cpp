@@ -41,7 +41,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 struct LodMeshes { char p0[0xee4]; };    /* 0x80093cb4 allocates one with this size */
 struct TextureSet;
 struct TextureRef { TextureSet *set; int index; };
-extern "C" void fn_800845c0(TextureSet *, int index);
+extern "C" void TextureSet_Bind(TextureSet *, int index);
 extern "C" void CharacterLighting_Apply(Fade *, int);
 extern "C" int fn_8020e020(LodMeshes *, Matrix44 *bones, const Vec4 *to_eye, int, bool);    /* 800940e0 passes the inverse of bit 1 at +0x23a */
 struct MedusaSnakesKind : CharacterKind {
@@ -54,7 +54,7 @@ struct MedusaSnakesKind : CharacterKind {
 };
 void MedusaSnakesKind::Draw() {
     if (list.count) {
-        if (texture) fn_800845c0(texture->set, texture->index);
+        if (texture) TextureSet_Bind(texture->set, texture->index);
         for (Character *c = list.first; c; c = c->next) {
             if (c->flags233.b2) {
                 CharacterLighting_Apply(&c->fade, 0);

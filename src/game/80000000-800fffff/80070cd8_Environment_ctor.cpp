@@ -40,7 +40,7 @@ extern "C" char *strcat(char *, const char *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" void fn_80007d68(T *, char *);
 extern "C" void *fn_80008ab0(T *);
-extern "C" void fn_80007fb4(T *, int);
+extern "C" void WString_dtor(T *, int);
 extern "C" C *Sections_GetCurrent(char *);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" void fn_80205df0(void *, const char *);
@@ -53,7 +53,7 @@ struct Environment {
     Environment();
     void all(PackedFile &f) { int j, i; for (i = 0; i < 40; i++) for (j = 0; j < 40; j++) arr[i][j].load(&f); }
 };
-extern "C" void fn_8006c0a8(Environment *);    /* loads the collision planes, finds the highest cell */
+extern "C" void Environment_load_collision(Environment *);    /* loads the collision planes, finds the highest cell */
 Environment::Environment() {
     char ext[] = "\\LAND.HMP";
     char full[0x100];
@@ -69,11 +69,11 @@ Environment::Environment() {
     PackedFile f;
     fn_80007d68(&tmp, full);
     f.Open(fn_80008ab0(&tmp));
-    fn_80007fb4(&tmp, -1);
+    WString_dtor(&tmp, -1);
     all(f);
     Close__10PackedFileFv(&f);
     }
     fn_80205df0(D_803d843c, "after loading terrain patches");
-    fn_8006c0a8(this);
+    Environment_load_collision(this);
     fn_80205df0(D_803d843c, "after loading 3D collision data");
 }

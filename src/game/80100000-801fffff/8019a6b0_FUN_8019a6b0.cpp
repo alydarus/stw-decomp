@@ -6,9 +6,9 @@ typedef unsigned short u16;
 struct Key { int x0; u16 number; };
 struct KeyUse { int uses; const Key *key; };
 struct KeyTable { int x0; KeyUse *item; int x8; int count; };
-extern "C" int fn_8019a7c0(KeyTable *, const Key *);    /* its place in the table, or -1 */
+extern "C" int PageTable_Find(KeyTable *, const Key *);    /* its place in the table, or -1 */
 extern "C" void Add__10SpriteListFP13Page_80074914(KeyTable *t, const Key *key) {
-    if (fn_8019a7c0(t, key) < 0) {
+    if (PageTable_Find(t, key) < 0) {
         KeyUse *use = &t->item[t->count];
         use->key = key;
         use->uses = 0;

@@ -127,7 +127,7 @@ extern "C" void __ct__10PackedFileFv(F *);
 extern "C" void __dt__10PackedFileFv(F *, int);
 extern "C" void fn_80007d68(Str *, char *);
 extern "C" char *fn_80008ab0(Str *);
-extern "C" void fn_80007fb4(Str *, int);
+extern "C" void WString_dtor(Str *, int);
 extern "C" int sscanf(char *, const char *, ...);
 extern "C" int stricmp(const char *, const char *);
 extern "C" void *fn_80268b30(int, char *, const char *, int, int);
@@ -165,7 +165,7 @@ extern "C" int Parser_ParseEffectFile(O *o, char *name, void *arg) {
     __ct__10PackedFileFv((F *)fb);
     fn_80007d68(&s, name);
     r = ((F *)fb)->open(fn_80008ab0(&s), 0);
-    fn_80007fb4(&s, -1);
+    WString_dtor(&s, -1);
     if (!r) {
         __dt__10PackedFileFv((F *)fb, -1);
         return 0;

@@ -102,7 +102,7 @@ extern char D_8035b330[];
 extern "C" {
 void Character_ClearUseObject(Character *c);
 void Character_RemoveFromTriggers(Character *c);
-void fn_800a0f10(Health *h);
+void Tactics_PostNote800000(Health *h);
 void fn_80161e30(void *o, Character *c);
 void fn_8001e808(HitActivity *a, int frames);
 void fn_8015e9a4(Character *c);
@@ -112,11 +112,11 @@ void Character_SetAllianceGroup(Character *c, int group);
 void CellLink_Remove(char *o);
 void OrderArray_Clear(CharacterOrderState ***v);
 CombatManager *CombatManager_dtor(CombatManager *m, int flag);
-void fn_8018a99c(void *o, Character *c);
-void fn_8018a870(void *o, Character *c);
+void WeaponTrails_StopTemporary(void *o, Character *c);
+void WeaponTrails_Stop(void *o, Character *c);
 void f__10T_801ed9a8Fv(PowerState *p);
 void fn_801465ec(void *o, Character *c);
-void fn_8006ae90(void *o, Character *c);
+void EntityManager_forget_pickup_owner(void *o, Character *c);
 void Character_MarkInactive(Character *c);
 }
 
@@ -170,7 +170,7 @@ extern "C" void Character_Deactivate(Character *c) {
 
     Character_ClearUseObject(c);
     Character_RemoveFromTriggers(c);
-    fn_800a0f10(&c->health);
+    Tactics_PostNote800000(&c->health);
     if (c->f23b.f80)
         fn_80161e30(D_803c1b50, c);
     act = &c->activity;
@@ -210,9 +210,9 @@ extern "C" void Character_Deactivate(Character *c) {
     c->f5d1.f40 = 0;
     if (c->f5d1.f80) {
         if (c->char_type != 0)
-            fn_8018a99c(D_803c6124, c);
+            WeaponTrails_StopTemporary(D_803c6124, c);
         else
-            fn_8018a870(D_803c6124, c);
+            WeaponTrails_Stop(D_803c6124, c);
     }
     c->anim.set(0);
     if (c->power) {
@@ -225,7 +225,7 @@ extern "C" void Character_Deactivate(Character *c) {
     if (c->squad)
         fn_801465ec(c->squad, c);
     if (c->f23b.f02)
-        fn_8006ae90(D_8035b330, c);
+        EntityManager_forget_pickup_owner(D_8035b330, c);
     Character_MarkInactive(c);
 }
 

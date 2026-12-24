@@ -24,9 +24,9 @@ extern int sda_m77d0;
 extern float sda2_m7cc0;
 extern u8 Pad_ShieldTriggerHeld(int);
 extern void *Character_FindEnemyInDirection(E *, void *, int, int, int, float);
-extern void fn_8001f410(F8 *, V4 *, int, int);
-extern void fn_8001f314(F8 *, void *, int, int);
-extern void fn_8001f48c(F8 *, int, int);
+extern void Activities_StartShieldBashPoint(F8 *, V4 *, int, int);
+extern void Activities_StartShieldBashTarget(F8 *, void *, int, int);
+extern void Activities_StartShieldBashNoTarget(F8 *, int, int);
 /* pad tables: D_80385970 = buttons held this frame, D_80385940 = last frame (bit a7 = attack A, a6 = attack C) */
 static inline u8 PressedA(Q **pad) {
     u8 r;
@@ -51,8 +51,8 @@ static inline u8 PressedC(Q **pad) {
     return r;
 }
 static inline void Play(S *s, void *at, int id) {
-    if (at) fn_8001f314(&s->owner->f24c, at, id, 1);
-    else fn_8001f48c(&s->owner->f24c, id, 1);
+    if (at) Activities_StartShieldBashTarget(&s->owner->f24c, at, id, 1);
+    else Activities_StartShieldBashNoTarget(&s->owner->f24c, id, 1);
 }
 /* move id for the chosen attack: 0x63 for A, 0x62 otherwise; built in r0 and copied to r31 (mr r31, r0 at 0x8002dba8) */
 static inline u32 AttackSound(int which) {
@@ -114,7 +114,7 @@ u8 PlayerInput_TryShieldBash(S *s) {
             p.y = pos.y;
             p.z = pos.z;
             p.w = pos.w; /* ORIGINAL READS UNSET VALUE: pos.w is never written, f31 stored at 0x8002dc38 (DOL 8002dc38; fix for PC port) */
-            fn_8001f410(&t->f24c, &p, id, 1);
+            Activities_StartShieldBashPoint(&t->f24c, &p, id, 1);
         } else Play(s, at, id);
     } else Play(s, at, id);
     return 1;

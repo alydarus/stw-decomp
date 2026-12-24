@@ -139,13 +139,13 @@ extern "C" {
 extern u8 D_803c1e58[];
 void fn_8015e46c(Character *, int, int);
 int Character_ApplyDamage(Character *, int, Character *, int);
-void fn_801cee08(Character *);
-void fn_801cef68(Character *);
-void fn_801cf01c(Character *);
+void Speech_react_to_hit(Character *);
+void Speech_say_line5_if_near(Character *);
+void Speech_say_line6_if_near(Character *);
 int Character_SpawnGibs(Character *);
 void fn_80206810(void *);
 void fn_8004a1ac(Character *c, u8 killed);
-void *fn_801f5454(Character *c);
+void *Ent_CHARACTER_NAME_OVERRIDE_find(Character *c);
 void fn_8016226c(void *table, void *name, int type, int id);
 int fn_80049518(Character *c);
 void HealthBars_QueueHit(void *target, int a, void *name, int c, int maxHealth, int before, int after);
@@ -208,13 +208,13 @@ int Character_TakeWallImpactDamage(Character *c, Vec3 *speed) {
             if (!killed) {
                 fn_8015e46c(c, 0xf, -1);
                 if (c) {
-                    if (c == sda_m7708) fn_801cee08(c);
-                    else fn_801cef68(c);
+                    if (c == sda_m7708) Speech_react_to_hit(c);
+                    else Speech_say_line5_if_near(c);
                 }
             } else {
                 fn_8015e46c(c, 0x2b, -1);
                 if (c) {
-                    fn_801cf01c(c);
+                    Speech_say_line6_if_near(c);
                     if (c->motion == 0x66) fn_8015e46c(c, 0x2f, -1);
                     else fn_8015e46c(c, 0x11, -1);
                 } else {
@@ -230,7 +230,7 @@ int Character_TakeWallImpactDamage(Character *c, Vec3 *speed) {
             c->ShowHealth();
             short after = c->health;
             fn_8004a1ac(c, killed);
-            void *name = fn_801f5454(c);
+            void *name = Ent_CHARACTER_NAME_OVERRIDE_find(c);
             u8 buffer[0x100];
             if (!name) {
                 fn_8016226c(D_803c1e58, buffer, c->type, c->id);

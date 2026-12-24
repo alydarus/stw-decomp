@@ -15,10 +15,10 @@ extern Mtx D_80350938;
 extern void *sda_m6a54;
 extern int sda_m6630;
 extern f32 Rng_float(int *);
-extern u8 fn_801ab124(void *, const V4 *);
-extern void fn_80197770(void *, V4 *, C3 *);
-extern void fn_801959cc(void *, const O *, int, V4 *, s16, C3, int, int);
-extern void fn_801958f0(void *, const O *, int, V4 *, int, C3, int, int);
+extern u8 Effects_IsNearCamera(void *, const V4 *);
+extern void SpriteEffectsManager_StartImpact_80197770(void *, V4 *, C3 *);
+extern void SpriteEffectsManager_StartBloodgush_801959cc(void *, const O *, int, V4 *, s16, C3, int, int);
+extern void SpriteEffectsManager_StartBloodgush_801958f0(void *, const O *, int, V4 *, int, C3, int, int);
 static inline void set3(V4 *v, f32 x, f32 y, f32 z) { v->x = x; v->y = y; v->z = z; }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline void dustPos(V4 *v, f32 w)
@@ -51,20 +51,20 @@ static inline void hitA(void *e, const O *a, V4 *v, s16 n)
 {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(e, &a->pos)) fn_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
+    if (Effects_IsNearCamera(e, &a->pos)) SpriteEffectsManager_StartBloodgush_801959cc(sda_m6a54, a, i, v, n, c, 0, 1);
 }
 static inline void hitB(void *e, const O *a, V4 *v, int n)
 {
     C3 c = col(a);
     int i = idx2(a);
-    if (fn_801ab124(e, &a->pos)) fn_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
+    if (Effects_IsNearCamera(e, &a->pos)) SpriteEffectsManager_StartBloodgush_801958f0(sda_m6a54, a, i, v, n, c, 1, 0);
 }
 void Character_SpawnBloodCloud(void *e, const O *o)
 {
     V4 a;
     V4 b;
     f32 w; /* ORIGINAL READS UNSET VALUE */
-    if (fn_801ab124(e, &o->pos)) {
+    if (Effects_IsNearCamera(e, &o->pos)) {
         dustPos(&a, w);
         dustVel(&b, w);
         {
@@ -72,7 +72,7 @@ void Character_SpawnBloodCloud(void *e, const O *o)
             C3 c = col(o);
             Mtx *m = bone(o);
             set3(&pos, m->m[0][3], m->m[1][3], m->m[2][3]);
-            fn_80197770(sda_m6a54, &pos, &c);
+            SpriteEffectsManager_StartImpact_80197770(sda_m6a54, &pos, &c);
         }
         hitA(e, o, &a, 6);
         hitB(e, o, &b, 10);

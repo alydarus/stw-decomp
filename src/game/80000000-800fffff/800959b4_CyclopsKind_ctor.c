@@ -4,7 +4,7 @@ extern char D_8031b370[];
 extern char D_80318280[];
 extern char D_803197c0[];
 extern char D_8031af98[];
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void idx_8020c7f8(SkinMesh *);
 extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
@@ -47,7 +47,7 @@ static const char *earlierText[18] = {
 CyclopsKind *CyclopsKind_ctor(CyclopsKind *o) {
     char buf[0xf8];
     void *p;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SetVtable(&o->base, D_8031b370);
     idx_8020c7f8(&o->mesh);
     o->textures.file = 0;

@@ -9,8 +9,8 @@ struct Path { char p0[0x8c]; struct Character *owner; };
 struct Character { char p0[0x450]; Path path; };
 struct World { char p0[0x13906]; u16 x13906; char p13908[0x8]; u16 x13910; };
 extern World D_8038f4f4;
-extern "C" u8 fn_8008a920(const Path *, const Character *);
+extern "C" u8 Path_IsCharacterBlocked(const Path *, const Character *);
 extern "C" int Character_PathTo(Character *c, const Character *target) {
     if (D_8038f4f4.x13906 >= D_8038f4f4.x13910) return 2;
-    return fn_8008a920(&c->path, target) ? 1 : 0;
+    return Path_IsCharacterBlocked(&c->path, target) ? 1 : 0;
 }

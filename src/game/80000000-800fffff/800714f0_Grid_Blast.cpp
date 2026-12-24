@@ -66,8 +66,8 @@ struct Grid { Cell cells[40][40]; };
 extern "C" {
 void Character_TakeBlast(f32 range, f32 distance, f32 damage, Character *c, const V4 *from, const V4 *way, u8 loud, Character *by, u8 fades);
 void fn_80020ed4(State *, const V4 *, V4 *, int);
-void fn_8006f200(Cell *, const V4 *, int, f32, f32);
-void fn_8006e74c(Cell *, const V4 *);
+void GridElement_blast(Cell *, const V4 *, int, f32, f32);
+void GridElement_blast_triggers(Cell *, const V4 *);
 void Grid_Blast(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud, Character *by, u8 spare);
 }
 static inline void cell_of(f32 x, f32 z, u32 *ix, u32 *iz) {
@@ -102,8 +102,8 @@ void Grid_Blast(Grid *g, const V4 *p, f32 r, u32 damage, const V4 *way, u8 loud,
                     }
                 }
             }
-            fn_8006f200(&g->cells[i][j], p, 0, r, damage);
-            fn_8006e74c(&g->cells[i][j], p);
+            GridElement_blast(&g->cells[i][j], p, 0, r, damage);
+            GridElement_blast_triggers(&g->cells[i][j], p);
         }
     }
 }

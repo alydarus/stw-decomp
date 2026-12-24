@@ -56,7 +56,7 @@ typedef struct Brain {
     Crowd *target_crowd; int mode; char pa8[0xc8 - 0xa8]; u8 aim_mode; u8 default_aim_mode;
 } Brain;
 extern "C" char D_8035b330[];
-extern "C" void fn_800a1580(void *, Fighter *);
+extern "C" void Tactics_LeaveGroup(void *, Fighter *);
 extern "C" u8 fn_8012b22c(Brain *, Fighter *, int, int, float);
 extern "C" void fn_80125968(Brain *, Fighter *, int, float);
 extern "C" u8 fn_800a1a44(Stats **);
@@ -126,7 +126,7 @@ static inline void DropTarget(Brain *o) {
         o->flags74.a2 = 0;
     }
     if (o->target) {
-        fn_800a1580(&o->target->stats, o->owner);
+        Tactics_LeaveGroup(&o->target->stats, o->owner);
         t = o->target;
         if (t->attacker_num_sum > (u32)o->owner->stats->effective_attacker_num) t->attacker_num_sum = t->attacker_num_sum - o->owner->stats->effective_attacker_num;
         else t->attacker_num_sum = 0;

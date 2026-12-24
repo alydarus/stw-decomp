@@ -12,12 +12,12 @@ typedef struct StringList {
     u32 count;
 } StringList;
 
-extern void fn_80007fb4(String *, s32);
+extern void WString_dtor(String *, s32);
 
 void clear__10StringListFv(StringList *list) {
     while (list->count) {
         --list->count;
-        fn_80007fb4(&list->data[list->count], -1);
+        WString_dtor(&list->data[list->count], -1);
     }
     if (list->next) {
         clear__10StringListFv(list->next);

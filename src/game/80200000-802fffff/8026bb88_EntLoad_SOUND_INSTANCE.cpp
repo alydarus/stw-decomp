@@ -45,7 +45,7 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void fn_8017dc94(void *, float *, int, int);
-extern "C" void fn_80183708(int, int);
+extern "C" void SoundInstanceList_Add(int, int);
 struct Vec3 { float x, y, z; };
 struct Record {
     char p0[0xc];
@@ -72,6 +72,6 @@ extern "C" L2_8032e180 *fn_8026bb88(EntityManager *self, LoadContext *context) {
     loc[1] = s->pos.y;
     loc[2] = s->pos.z;
     fn_8017dc94(o, loc, sum, 0);
-    fn_80183708(self->x3c + s->x3c, context->index);
+    SoundInstanceList_Add(self->x3c + s->x3c, context->index);
     return o;
 }

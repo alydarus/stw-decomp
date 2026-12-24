@@ -26,7 +26,7 @@ extern "C" void fn_800894e0(void);
 extern "C" void fn_800894ec(void);
 extern "C" void fn_8007d1b8(void *);
 extern "C" void fn_8007d1b4(void *);
-extern "C" void fn_80008d10(int);
+extern "C" void WString_TrimHandles(int);
 extern "C" void fn_80007678(int);
 extern "C" char D_80365d8c[];
 extern "C" int Sections_Step(Sections *o);
@@ -59,7 +59,7 @@ int Sections_Step(Sections *o) {
         case 4:
             fn_8007d1b4(D_80365d8c);
             o->current->v18();
-            fn_80008d10(1);
+            WString_TrimHandles(1);
             fn_80007678(0x4000);
             Sections_OnClose(o, o->current->v1c());
             o->state = 0;

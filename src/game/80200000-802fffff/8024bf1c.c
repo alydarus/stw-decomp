@@ -8,18 +8,18 @@ typedef struct { char pad0[0x24c]; B v24c; B v24d; char pad24e[0x254 - 0x24e]; i
 typedef struct { char pad0[0x2c]; P *character; char pad30[0x54 - 0x30]; float v54; char pad58[0x70 - 0x58]; B v70; char pad71[0x7c - 0x71]; char v7c[0x14]; float value; float limit; } O;
 extern G D_80448bc0;
 extern char D_803d5988[];
-extern void fn_801e5888(void *);
+extern void Charge_stop(void *);
 extern void fn_801f7188(void *, int);
-extern void fn_801f7194(void *);
-extern void fn_801f7164(void *);
+extern void EffectSet_stop_first(void *);
+extern void EffectSet_stop_volley(void *);
 extern void fn_8001e79c(void *, int);
 void fn_8024bf1c(O *o) {
     P *character;
     D_80448bc0.v753.a1 = 0;
-    fn_801e5888(o->v7c);
+    Charge_stop(o->v7c);
     fn_801f7188(D_803d5988, 0);
-    fn_801f7194(D_803d5988);
-    fn_801f7164(D_803d5988);
+    EffectSet_stop_first(D_803d5988);
+    EffectSet_stop_volley(D_803d5988);
     o->value += o->limit;
     if (o->value > o->limit)
         o->value = o->limit;

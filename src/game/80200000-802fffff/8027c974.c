@@ -7,7 +7,7 @@ extern int sda13_m6a98;
 void __destroy_new_array(void *, void *);
 void fn_8027d5d8(void);
 void fn_80268d78(void *);
-void fn_80199f24(void *);
+void SpriteStore_Free(void *);
 typedef struct { int a, b; void *p8; void *pc; char s10[0x10]; } S;
 static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
 static inline void clr(Arr *a) {
@@ -27,7 +27,7 @@ void fn_8027c974(S *s) {
         fn_80268d78(s->pc);
         s->pc = 0;
     }
-    fn_80199f24(s->s10);
+    SpriteStore_Free(s->s10);
     clr(&sda13_m613c);
     clr(&sda13_m6134);
 }

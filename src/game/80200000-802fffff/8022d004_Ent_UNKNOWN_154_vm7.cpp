@@ -9,9 +9,9 @@ struct Entity {
     virtual void Start();       /* +0x10 */
 };
 extern "C" u8 fn_80066434(Entity *);        /* enabled? */
-extern "C" void fn_801cfbc4(Entity *);      /* the same function of the base class, vtable 0x803301e8 */
+extern "C" void Entity_803301E8_OnMasterEnable(Entity *);      /* the same function of the base class, vtable 0x803301e8 */
 /* vtable 0x8033b2c4, +0x1c */
 extern "C" void fn_8022d004(Entity *area) {
-    fn_801cfbc4(area);
+    Entity_803301E8_OnMasterEnable(area);
     if (fn_80066434(area)) area->Start();
 }

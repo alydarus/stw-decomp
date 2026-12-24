@@ -2,7 +2,7 @@
  * Static initialiser (.ctors entry at 0x802ddf6c, catalogued as fn_80065068). Structural twin: __sinit_b_80293d74_cpp
  * (0x80293d74, clean): two small-data halfwords (sda_m75a8, sda_m75a4), five RGB5A1 colours at 0x80359fa8 (+0x0) and
  * the 4x4 matrix with m[3][1] = -2000 at 0x80359fb4 (+0xc). It then constructs the three two-word list/map holders in
- * small data (sda_m75a0, sda_m7598, sda_m7590, used across FUN_80062b00 .. fn_80064cbc) and registers their out-of-line
+ * small data (sda_m75a0, sda_m7598, sda_m7590, used across ModelDatabase_Load .. fn_80064cbc) and registers their out-of-line
  * destructors (PoseCache_dtor, FUN_80064044, FUN_80063fe4) with __register_global_object (chain blocks at +0x4c, +0x58
  * and +0x64).
  * GC .ctors entry 0x802ddf6c points to 0x80065068; the catalogue supplies the unit initialiser name.

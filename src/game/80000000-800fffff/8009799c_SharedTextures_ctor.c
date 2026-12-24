@@ -11,7 +11,7 @@ extern char D_802f4320[];
 extern char D_8031af98[];
 extern char *strcpy(char *, char *);
 extern void strcat(char *, char *);
-extern void fn_80084964(char *, R **);
+extern void TextureSet_Load(char *, R **);
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void fn_8020e388(Q *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
@@ -68,7 +68,7 @@ void *SharedTextures_ctor(void *o) {
         strcpy(buf, "DATA\\GENERIC_GRAPHICS\\TEXTURES\\");
         strcat(buf, "ENV.TM2");
         h = 0;
-        fn_80084964(buf, &h);
+        TextureSet_Load(buf, &h);
         h->x0++;
         p = nw(8);
         if (p != 0) {

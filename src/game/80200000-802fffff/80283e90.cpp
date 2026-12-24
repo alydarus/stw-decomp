@@ -8,7 +8,7 @@ struct H {
     O *p; u32 id;
     bool ok() { if (p == 0) return false; if (id != p->h6) { p = 0; return false; } return true; }
 };
-extern "C" void fn_801edb64(void *);
+extern "C" void PowerState_leave_rage_mode(void *);
 struct B0 { int a; O *o; int b; };
 struct Activity_80311bc0 : B0 { virtual ~Activity_80311bc0(); };
 struct Mid_8033fad4 : Activity_80311bc0 { ~Mid_8033fad4() {} };
@@ -17,7 +17,7 @@ struct Der : Mid_8033fad4 {
     H h;
     void f();
     ~Der() {
-        fn_801edb64(o->c0);
+        PowerState_leave_rage_mode(o->c0);
         o->f5d0.a3 = 0;
         f();
         if (h.ok()) h.p->f5d0.a3 = 0;

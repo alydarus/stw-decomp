@@ -12,8 +12,8 @@ extern "C" char D_80358f58[];
 extern "C" char D_803c6124[];
 extern "C" void Character_AttachToKind(Character *, Kind_8031B168 *, int, f32 *, f32);
 extern "C" void ActiveCharacters_ReleaseCorpse(void *, Character *);
-extern "C" void FUN_8008e874(Kind_8031B168 *, int, f32 *);
-extern "C" void fn_8018a4c8(void *, Character *, int);
+extern "C" void CharacterKind_GetScale(Kind_8031B168 *, int, f32 *);
+extern "C" void WeaponTrails_SetCharacterColour(void *, Character *, int);
 extern "C" char D_803a912c[];
 extern "C" void fn_8015bcbc(void *, Character *);
 extern "C" void Kind_8031B168_Add(Kind_8031B168 *o, Character *c) {
@@ -23,10 +23,10 @@ extern "C" void Kind_8031B168_Add(Kind_8031B168 *o, Character *c) {
         o->character = 0;
     }
     o->character = c;
-    FUN_8008e874(o, o->type, scale);
+    CharacterKind_GetScale(o, o->type, scale);
     Character_AttachToKind(c, o, o->type, o->size, scale[0]);
     if (o->group) {
-        fn_8018a4c8(D_803c6124, c, o->group);
+        WeaponTrails_SetCharacterColour(D_803c6124, c, o->group);
     } else {
         c->flags5d1.b7 = 0;
     }

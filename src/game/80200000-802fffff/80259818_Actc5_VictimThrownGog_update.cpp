@@ -2,7 +2,7 @@
 // AI-generated. Clean rewrite of the catalogued permuter-mutated source (no new_var chains, no raw casts, no
 // inline taking the loop start as a parameter).
 // Victim thrown by Gog: restarts anim 0x9a once (bit 0x04 of +0x235), faces the thrower, then fades the screen
-// to 0.75 and lights the effect group (colour 0x28, 2.5 s each id until neg_minus_one fails); after that it shakes
+// to 0.75 and lights the effect group (colour 0x28, 2.5 s each id until SpriteEffectsManager_IsValidHandle fails); after that it shakes
 // (fn_80259338) in 10-unit steps up to 80.
 // Evidence (grey): `add r27,group,i*4` + `lwz 0x218(r27)` = Arr<int,N>::operator[] member, the recurring index
 // shape of 8022f000/8008d79c/8019fa44; plain `g->ids[i]` or a const accessor gives addi +0x218 + lwzx (3 OP).
@@ -77,10 +77,10 @@ extern World *sda_m69c0;
 extern void *sda_m6a54;
 extern FrameTime D_80360434[];
 void ActorAnimView_CaptureBlendPose(Anim *a);
-void FUN_800abb38(Anim *a, Anim *b);
+void MatrixBlock_StartClip(Anim *a, Anim *b);
 double atan2(double y, double x);
 int fn_802638ac(Lights *lights, int a, f32 t, int layer);
-u8 neg_minus_one(void *fx, int id);
+u8 SpriteEffectsManager_IsValidHandle(void *fx, int id);
 void fn_80193f64(void *fx, int id, int colour, f32 t);
 void fn_80259338(Throw *t, int a, f32 shake);
 }
@@ -102,7 +102,7 @@ static inline void fade_group(Screen *s)
     int i;
     int colour = s->colour;
     for (i = 0; i < 0x20; i++) {
-        if (!neg_minus_one(sda_m6a54, g->ids[i])) return;
+        if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, g->ids[i])) return;
         fn_80193f64(sda_m6a54, g->ids[i], colour, 2.5f);
     }
 }
@@ -124,7 +124,7 @@ extern "C" void Actc5_VictimThrownGog_update(Throw *t)
             f32 end = 0.05f * (f32)c->anim.end_frame;
             c->anim.length = end - c->anim.start;
         }
-        FUN_800abb38(&c->anim, &c->anim);
+        MatrixBlock_StartClip(&c->anim, &c->anim);
         t->victim->f235.b04 = 0;
     }
     set_yaw(t->victim, yaw_to(t->thrower, t->victim));

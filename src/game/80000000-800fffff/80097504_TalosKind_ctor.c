@@ -5,7 +5,7 @@ extern char D_8031b1d0[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern void idx_8020c7f8(SkinMesh *);
 extern void __dt__13Grid_8020d9e8Fv(void *);
@@ -19,7 +19,7 @@ extern void *Skeleton_ctor(void *, int, char *);
 extern void fn_8020c844(SkinMesh *, char *, int);
 extern void fn_8020e388(void *, char *);
 extern void __ct__8FileNameFiPCc(char *, int, char *);
-extern void fn_8008ea34(char *, void *);
+extern void DisplayAttributes_Load(char *, void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f4320
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -68,7 +68,7 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     char buf2[0x110];
     char buf[0x100];
     void *p;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SharedTextures_ctor(&o->character);
     SetVtable(&o->base, D_8031b1d0);
     __construct_array(o->mesh, idx_8020c7f8, __dt__13Grid_8020d9e8Fv, 0x218, 2);
@@ -100,7 +100,7 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     fn_8020e388(&o->textures[1], buf);
     __ct__8FileNameFiPCc(buf2, k, D_80318280[k]);
     strcpy(o->path, D_80318280[k]);
-    fn_8008ea34(buf2, o->x6c0);
+    DisplayAttributes_Load(buf2, o->x6c0);
     o->group = a;
     return o;
 }

@@ -16,10 +16,10 @@ struct P { char p[0x14]; V3 pos; char p20[0xc4 - 0x20]; int char_type; };
 struct O { char p[0xa8]; W *kinds[0x55]; };
 extern "C" void *sda_m6a54;
 extern "C" const float sda2_m7330, sda2_m7320;
-extern "C" void fn_80197464(void *, V3 *);
-extern "C" void fn_80197d44(void *, V3 *);
+extern "C" void SpriteEffectsManager_StartDust_80197464(void *, V3 *);
+extern "C" void SpriteEffectsManager_StartImpact_80197d44(void *, V3 *);
 extern "C" void Character_DetachFromKind(P *);
-extern "C" void fn_8008e868(W *);
+extern "C" void CharacterKind_ClearStone(W *);
 static inline void set(V3 *v, float x, float y, float z) { v->x = x; v->y = y; v->z = z; }
 extern "C" void ActiveCharacters_RestoreFromStone(O *o, P *p, int k) {
     V3 *v;
@@ -28,12 +28,12 @@ extern "C" void ActiveCharacters_RestoreFromStone(O *o, P *p, int k) {
         v = &p->pos;
         V3 t;
         float zz;
-        fn_80197464(sda_m6a54, v);
+        SpriteEffectsManager_StartDust_80197464(sda_m6a54, v);
         zz = v->z + sda2_m7330;
         set(&t, v->x + sda2_m7330, v->y + sda2_m7320, zz);
-        fn_80197d44(sda_m6a54, &t);
+        SpriteEffectsManager_StartImpact_80197d44(sda_m6a54, &t);
         o->kinds[CT_STONE_CHARACTER]->f17(p);
         Character_DetachFromKind(p);
         slot[42]->f18(p);
-    } else fn_8008e868(o->kinds[p->char_type]);
+    } else CharacterKind_ClearStone(o->kinds[p->char_type]);
 }

@@ -12,7 +12,7 @@ struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} }
 struct M18c { char p[8]; f32 zx; char pc[0xc]; f32 zy; char p1c[0xc]; f32 zz; };
 struct Q { char p[6]; u16 x6; char p8[0xc4 - 8]; int xc4; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 struct Own; extern "C" void Character_RumbleLong(Own *);
 extern "C" void Character_RumbleShort(void *);
 struct Own {
@@ -39,7 +39,7 @@ struct Own {
         anim_loop_end_frame = anim_frame + 2;
         f32 tt = 0.05f * (f32)anim_loop_end_frame;
         anim_loop_duration = tt - anim_loop_start;
-        FUN_800abb38(anim, anim);
+        MatrixBlock_StartClip(anim, anim);
     }
 };
 struct Base_80311958 {

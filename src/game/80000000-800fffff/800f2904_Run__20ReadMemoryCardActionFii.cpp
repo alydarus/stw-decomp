@@ -23,8 +23,8 @@ struct Screen {
 extern "C" Screen *sda_m74e0;
 typedef void (*CardDone)(int result);
 extern "C" {
-void fn_800f2e90(int result);
-void fn_801ad3c8(CardDone);
+void MemoryCard_ShowSlots(int result);
+void MemoryCard_ReadHeaders(CardDone);
 }
 static inline void Wait(Action *action, int a, int b) {
     sda_m74e0->answer = action;
@@ -39,5 +39,5 @@ struct ReadMemoryCardAction : Action {
 };
 void ReadMemoryCardAction::Run(int a, int b) {
     Wait(next, a, b);
-    fn_801ad3c8(fn_800f2e90);
+    MemoryCard_ReadHeaders(MemoryCard_ShowSlots);
 }

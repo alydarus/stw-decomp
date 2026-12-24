@@ -23,7 +23,7 @@ struct Reader {
     int current;
     Bits flags;
 };
-extern "C" void FUN_800abb38(Reader *, Reader *);
+extern "C" void MatrixBlock_StartClip(Reader *, Reader *);
 extern "C" void ActorAnimView_ResetClip(Reader *r) {
     if (r->set) r->x10 = 0;
     r->frame = 0;
@@ -32,5 +32,5 @@ extern "C" void ActorAnimView_ResetClip(Reader *r) {
     r->flags.b7 = 0;
     r->loop_duration = 0.0f;
     r->current = 0;
-    if (r->set) FUN_800abb38(r, r);
+    if (r->set) MatrixBlock_StartClip(r, r);
 }

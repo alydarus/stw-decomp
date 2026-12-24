@@ -8,7 +8,7 @@ typedef signed char s8;
 struct Blender { char p0[16]; };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Blender *);
-void FUN_800abb38(Blender *, Blender *);
+void MatrixBlock_StartClip(Blender *, Blender *);
 }
 /* animation player of an actor */
 struct Animation {
@@ -30,7 +30,7 @@ struct Animation {
         loopFrame = frame + 2;
         float end = 0.05f * (float)loopFrame;
         loopLength = end - loopStart;
-        FUN_800abb38(&blender, &blender);
+        MatrixBlock_StartClip(&blender, &blender);
     }
 };
 struct Character {

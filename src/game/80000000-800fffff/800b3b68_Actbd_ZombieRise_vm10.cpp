@@ -16,7 +16,7 @@ struct AnimPlayer {
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
-extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
 /* a stream of the sound system and the link of the object that started a sound on it */
 struct Link;
@@ -29,7 +29,7 @@ struct Stream {
     u32 id;
 };
 extern "C" u8 fn_80264810(Stream *);
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Link {
     u32 id;
     u32 kind;    /* 0: none */
@@ -73,7 +73,7 @@ struct Character {
             anim.loopEndFrame = anim.frame + 2;
             anim.loopEnd = FrameTime(anim.loopEndFrame) - anim.loopStart;
         }
-        FUN_800abb38(&anim, &anim);
+        MatrixBlock_StartClip(&anim, &anim);
     }
 };
 struct Activity {    /* destructor 0x80022bbc */

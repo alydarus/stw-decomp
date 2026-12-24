@@ -88,10 +88,10 @@ void Update__11PushCounterFf(void *rumble, f32 amount);
 int fn_801596c4(int id, int flags);
 void fn_801806ac(S_f0 *h, int sound);
 u8 fn_80264810(T_f0_c *s);
-void fn_8018109c(S_f0 *h);
-void fn_80180b20(S_f0 *h, Point4 *at);
-void fn_80190a3c(T_5c *cam, Point4 *out, f32 pitch, f32 yaw);
-void fn_80190c80(T_5c *cam, Point4 *at, f32 *pitch, f32 *yaw);
+void FxHandle_stop(S_f0 *h);
+void FxHandle_play(S_f0 *h, Point4 *at);
+void Ent_BALLISTA3_GetAimPoint(T_5c *cam, Point4 *out, f32 pitch, f32 yaw);
+void Ent_BALLISTA3_GetAngles(T_5c *cam, Point4 *at, f32 *pitch, f32 *yaw);
 }
 
 #define TWO_PI 6.2831855f
@@ -174,7 +174,7 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
     }
     if (fabsf_ptr(&ty) > 1.1920929e-07f) {
         if (act->xf0.x4 != 0 && !test_xf0(&act->xf0))
-            fn_80180b20(&act->xf0, &act->x20->x14);
+            FxHandle_play(&act->xf0, &act->x20->x14);
         static f32 D_804784c4 = 2.0f;
         {
             f32 g = ty * D_804784c4;
@@ -189,7 +189,7 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
     }
     if (fabsf_ptr(&tx) > 1.1920929e-07f) {
         if (act->xf0.x4 != 0 && !test_xf0(&act->xf0))
-            fn_80180b20(&act->xf0, &act->x20->x14);
+            FxHandle_play(&act->xf0, &act->x20->x14);
         static f32 D_804784cc = 1.0f;
         {
             f32 g = tx * D_804784cc;
@@ -208,11 +208,11 @@ extern "C" void Order_UseBallista_AimWithStick(O_80037ec8 *act)
     act->x5c->x114 = pitch;
     act->x5c->x118 = yaw;
     if (act->x5c->x44 == 2 && turned == 0 && act->xf0.x4 != 0 && test_xf0(&act->xf0))
-        fn_8018109c(&act->xf0);
+        FxHandle_stop(&act->xf0);
 
-    fn_80190a3c(act->x5c, &orbit, pitch, yaw);
+    Ent_BALLISTA3_GetAimPoint(act->x5c, &orbit, pitch, yaw);
     at = orbit;
-    fn_80190c80(act->x5c, &at, &lookP, &lookY);
+    Ent_BALLISTA3_GetAngles(act->x5c, &at, &lookP, &lookY);
     act->x5c->x10c = lookP;
     act->x5c->x110 = lookY;
 }

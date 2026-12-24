@@ -57,7 +57,7 @@ struct MI {
 extern "C" int sda_m6630;
 extern "C" u32 sda2_m64a8;
 extern "C" u8 LadonParticle_StepAlpha(RingParticle *);
-extern "C" void fn_8019a8f8(void *, int, u32 *);
+extern "C" void SpriteSheet_GetFrameRect(void *, int, u32 *);
 extern "C" int Rng_range(int *, int, int);
 extern "C" float Rng_float(int *);
 extern "C" double cos(double);
@@ -191,7 +191,7 @@ u8 LadonEmitter_UpdateFirstPool(Emitter *emitter, u8 step_frame, float dt) {
             v->z = spawned->origin.z;
         }
         { int rv = Rng_range(&sda_m6630, 0, 0xff); u8 *b = (u8 *)spawned_slot->block; b += spawned_slot->first; b[0x180] = rv; }
-        fn_8019a8f8(texture, 0, &Uvs(spawned_slot)[spawned_slot->first]);
+        SpriteSheet_GetFrameRect(texture, 0, &Uvs(spawned_slot)[spawned_slot->first]);
         {
             u8 *cb = (u8 *)spawned_slot->block;
             cb += spawned_slot->first * 4;

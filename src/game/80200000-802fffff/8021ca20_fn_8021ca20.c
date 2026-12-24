@@ -23,16 +23,16 @@ typedef struct {
 } Pool;
 
 extern void *D_8047922c;
-int neg_minus_one(void *table, int handle);
-void fn_80193e28(void *table, int *handle);
+int SpriteEffectsManager_IsValidHandle(void *table, int handle);
+void SpriteEffectsManager_RemoveEffect(void *table, int *handle);
 
 void fn_8021ca20(Pool *pool, int *index)
 {
     Entry *entry = &pool->entries[*index];
     int i;
 
-    if ((u8)neg_minus_one(D_8047922c, entry->handle)) {
-        fn_80193e28(D_8047922c, &entry->handle);
+    if ((u8)SpriteEffectsManager_IsValidHandle(D_8047922c, entry->handle)) {
+        SpriteEffectsManager_RemoveEffect(D_8047922c, &entry->handle);
     }
     for (i = 0; i < pool->count; i++) {
         if (pool->ptrs[i] == entry) {

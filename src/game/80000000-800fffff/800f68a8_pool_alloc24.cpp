@@ -4,8 +4,8 @@
 #include "match/A/ctx_A.h"
 
 typedef unsigned long size_t;
-extern "C" void *fn_8000a1c0(unsigned long, void *);
-inline void *operator new(unsigned long n, void *place) { return fn_8000a1c0(n, place); }
+extern "C" void *gc_core_strings_placement_new(unsigned long, void *);
+inline void *operator new(unsigned long n, void *place) { return gc_core_strings_placement_new(n, place); }
 void *operator new(size_t);
 struct Elem_800f69f0 { Elem_800f69f0(int); char d[24]; };
 struct Pool_800f68a8 { Elem_800f69f0 *base; Pool_800f68a8 *next; Pool_800f68a8 *owner; unsigned cap; unsigned cnt; Pool_800f68a8(int); Elem_800f69f0 *alloc(int); };

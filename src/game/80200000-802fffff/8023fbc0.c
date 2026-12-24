@@ -27,7 +27,7 @@ extern s8 sda_m6388;
 extern u8 sda_m6389;
 extern void fn_802403c8(O *, V4 *, V4 *);
 extern int fn_802404b4(O *, V4 *, V4 *, V4 *);
-extern void fn_8018d4f4(O *, int);
+extern void GrabModule_SetState(O *, int);
 extern void fn_802408e4(O *, V4 *, V4 *, V4 *, int, int, void *);
 extern void fn_8024057c(O *, V4 *, V4 *, V4 *, int, void *);
 extern u8 fn_80241714(O *, V4 *, V4 *, int);
@@ -43,8 +43,8 @@ void fn_8023fbc0(O *o, void *p) {
     fn_802403c8(o, &a28, &o->x2c->x14);
     r2c = fn_802404b4(o, &a28, &D_80448254, &D_80448264);
     if (o->x120 <= D_80360434.x0) ok = 1;
-    if (o->x2c->x320 < 49.0f) fn_8018d4f4(o, 0);
-    else fn_8018d4f4(o, 0);
+    if (o->x2c->x320 < 49.0f) GrabModule_SetState(o, 0);
+    else GrabModule_SetState(o, 0);
     if (!sda_m6388) {
         sda_m6389 = 1;
         sda_m6388 = 1;

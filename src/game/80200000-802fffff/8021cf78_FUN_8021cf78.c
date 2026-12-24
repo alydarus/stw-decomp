@@ -6,15 +6,15 @@ typedef struct Item_8021cf78 {
     int handle[3];    /* each checked with 80194268 (valid handle) before it is released */
 } Item_8021cf78;
 extern int sda13_m6a54;
-u8 neg_minus_one(int, int);
-void fn_80193e28(int, int *);
+u8 SpriteEffectsManager_IsValidHandle(int, int);
+void SpriteEffectsManager_RemoveEffect(int, int *);
 void fn_8021cf78(PtrPool *p) {
     Item_8021cf78 *e; int i;
     for (i = 0; i < p->count; i++) {
         e = p->items[i];
-        if (neg_minus_one(sda13_m6a54, e->handle[0]) != 0) fn_80193e28(sda13_m6a54, &e->handle[0]);
-        if (neg_minus_one(sda13_m6a54, e->handle[1]) != 0) fn_80193e28(sda13_m6a54, &e->handle[1]);
-        if (neg_minus_one(sda13_m6a54, e->handle[2]) != 0) fn_80193e28(sda13_m6a54, &e->handle[2]);
+        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->handle[0]) != 0) SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->handle[0]);
+        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->handle[1]) != 0) SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->handle[1]);
+        if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, e->handle[2]) != 0) SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->handle[2]);
     }
     p->count = 0;
 }

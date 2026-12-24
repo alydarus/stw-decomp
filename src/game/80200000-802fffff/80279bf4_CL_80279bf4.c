@@ -1,13 +1,13 @@
 /* CL_80279bf4 @ 80279bf4  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 #include "match/ctx.h"
 extern int D_8047922c;
-u8 fn_80194268(int, int);
-void fn_80194014(int, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(int, int);
+void SpriteEffectsManager_StopEffect(int, int *, int);
 typedef struct E { int a; int b; int h; int c; } E;
 typedef struct L { int p0; int cnt; E *arr; E **items; } L;
 void fn_80279bf4(L *l, int *ip) {
     E *e = &l->arr[*ip]; int i; E **a; E *t;
-    fn_80194014(D_8047922c, &e->h, 1);
+    SpriteEffectsManager_StopEffect(D_8047922c, &e->h, 1);
     for (i = 0; i < l->cnt; i++) {
         if (l->items[i] == e) {
             l->cnt--;

@@ -39,7 +39,7 @@ extern "C" void Grid_Blast(void *, V3 *, float, int, V3 *, int, int, int);
 extern "C" void Entity_remove_from_update_list(Ent_BALLISTA3 *);
 extern "C" void *EntityManager_get_entity_mapped(D *, int);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" void fn_8018fe78(Ent_BALLISTA3 *);
+extern "C" void Ent_BALLISTA3_UpdateLinkedEntity(Ent_BALLISTA3 *);
 void Ent_BALLISTA3::Trigger(Entity *) {
     V3 t;
     if (hidden) return;
@@ -60,5 +60,5 @@ void Ent_BALLISTA3::Trigger(Entity *) {
     }
     /* GC 8018fe10-14 indexes the byte from the table base. */
     if (xf4) *((u8 *)D_80359ce0.x170 + xf8 * sizeof(F) + 0x65) = 0;
-    fn_8018fe78(this);
+    Ent_BALLISTA3_UpdateLinkedEntity(this);
 }

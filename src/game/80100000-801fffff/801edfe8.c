@@ -29,7 +29,7 @@ extern CP sda_m6724;
 struct Effects { char p0[0x134]; int list[3]; };
 extern struct Effects *sda_m69c0;
 extern char D_803c8678[];
-extern void fn_801bdeac(char *, Character *);
+extern void Burns_Extinguish(char *, Character *);
 extern int fn_80275374(int *, int, f32, Character *, CP *);
 extern void fn_80159cc4(int);
 static inline void mk(CP *d, const C4 *a, const C4 *b) {
@@ -46,7 +46,7 @@ static inline void mk(CP *d, const C4 *a, const C4 *b) {
 }
 void fn_801edfe8(PowerState *o) {
     int i;
-    if (o->owner->flags239.a6) fn_801bdeac(D_803c8678, o->owner);
+    if (o->owner->flags239.a6) Burns_Extinguish(D_803c8678, o->owner);
     if (!sda_m6732) {
         mk(&sda_m6730, &sda2_m48b8, &sda2_m48b4);
         sda_m6732 = 1;

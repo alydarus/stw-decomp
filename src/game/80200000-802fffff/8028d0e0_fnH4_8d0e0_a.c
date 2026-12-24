@@ -34,7 +34,7 @@ typedef struct CutsceneRecord {
     u8 p11[3];
     s32 kind;
 } CutsceneRecord;
-void fn_8018383c(const char *name, Effect **out, s32 z);
+void Sound_BuildEffectList(const char *name, Effect **out, s32 z);
 void fn_8015f5c4(Effect **e, const char *name);
 
 void fn_8028d0e0(Cutscene *o, const CutsceneRecord *src, const char *start, const char *end) {
@@ -44,8 +44,8 @@ void fn_8028d0e0(Cutscene *o, const CutsceneRecord *src, const char *start, cons
     o->x2c = src->xc;
     o->x30 = src->x10;
     o->kind = src->kind;
-    fn_8018383c(start, &o->start_effect, 0);
-    fn_8018383c(end, &o->end_effect, 0);
+    Sound_BuildEffectList(start, &o->start_effect, 0);
+    Sound_BuildEffectList(end, &o->end_effect, 0);
     fn_8015f5c4(&o->start_effect, start);
     fn_8015f5c4(&o->end_effect, end);
 }

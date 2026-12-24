@@ -3,9 +3,9 @@
 /* Destructor of L_8000d9f0 (the static initialiser or array code of its user registers this address). The deleting
    form frees the object (80268d78). */
 extern "C" void fn_80268d78(void *);
-extern "C" void fn_8000da38(struct L_8000d9f0 *);
+extern "C" void PakList_Clear(struct L_8000d9f0 *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct L_8000d9f0 {
     ~L_8000d9f0();
 };
-L_8000d9f0::~L_8000d9f0() { fn_8000da38(this); }
+L_8000d9f0::~L_8000d9f0() { PakList_Clear(this); }

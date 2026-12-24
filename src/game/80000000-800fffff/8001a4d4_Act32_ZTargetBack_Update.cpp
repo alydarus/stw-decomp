@@ -26,7 +26,7 @@ struct Owner {
 };
 struct Act32_ZTargetBack { Bits flags; char p1[3]; Owner *owner; char p8[8]; Vec4 at; void Update(); };
 extern "C" void ActorAnimView_CaptureBlendPose(Anim *tm);
-extern "C" void FUN_800abb38(Anim *tm, Anim *from);
+extern "C" void MatrixBlock_StartClip(Anim *tm, Anim *from);
 extern "C" double atan2(double y, double x);
 extern f32 D_80478768;
 static inline f32 cur_of(const Owner *o) { return o->yaw; }
@@ -48,7 +48,7 @@ static inline void loop_from(Owner *o, int st, float start, int extra)
         float e = 0.05f * (float)o->tm.n2;
         o->tm.t4 = e - o->tm.t3;
     }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 void Act32_ZTargetBack::Update() {
     Owner *o = owner;

@@ -51,7 +51,7 @@ extern u8 sda_m7eb0;
 extern TextureFile *sda_m7310;    /* "TEXTURE_EXTRAS" of the Spartan */
 extern TextureRef *sda_m72d4;     /* "ENV.TM2" */
 void Draw__13Kind_8031B168Fv(void *);
-void fn_800845c0(void *, int);
+void TextureSet_Bind(void *, int);
 void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
 }
@@ -90,7 +90,7 @@ void CrassusKind::Draw() {
     }
     if (!stone) {
         TextureFile *extras = sda_m7310;
-        if (extras->ref) fn_800845c0(extras->ref->set, extras->ref->index);
+        if (extras->ref) TextureSet_Bind(extras->ref->set, extras->ref->index);
     }
     bones = character->bone_matrices;
     if (shield.standard.count) fn_8020a9b8(&shield.standard, bones, 1, 0);
@@ -104,7 +104,7 @@ void CrassusKind::Draw() {
     }
     if (!stone) {
         TextureRef *environment = sda_m72d4;
-        if (environment) fn_800845c0(environment->set, environment->index);
+        if (environment) TextureSet_Bind(environment->set, environment->index);
         bones = character->bone_matrices;
         if (shield.shiney.count) fn_8020b398(&shield.shiney, bones, (u32)(shield.gloss * 0xff) >> 7, 1, 0);
         bones = character->bone_matrices;

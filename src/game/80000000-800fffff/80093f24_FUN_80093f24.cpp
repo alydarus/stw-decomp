@@ -41,10 +41,10 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     u8 x4c, x4d;
     virtual ~CharacterKind();
 };
-extern "C" void FUN_8008e874(ModelTable *, int type, f32 *scale);
+extern "C" void CharacterKind_GetScale(ModelTable *, int type, f32 *scale);
 extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
 extern "C" char D_803C6124[];
-extern "C" void fn_8018a4c8(void *, Character *, int);
+extern "C" void WeaponTrails_SetCharacterColour(void *, Character *, int);
 struct Kind_8031B578 : CharacterKind {
     char p54[0x4];
     CharacterList list;
@@ -55,10 +55,10 @@ struct Kind_8031B578 : CharacterKind {
 void Kind_8031B578::Add(Character *c) {
     f32 scale;
     list.Add(c);
-    FUN_8008e874(this, type, &scale);
+    CharacterKind_GetScale(this, type, &scale);
     Character_AttachToKind(c, this, type, size, scale);
     if (group) {
-        fn_8018a4c8(D_803C6124, c, group);
+        WeaponTrails_SetCharacterColour(D_803C6124, c, group);
     } else {
         c->flags5d1.b7 = 0;
     }

@@ -44,7 +44,7 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" {
-void fn_800845c0(TextureSet *, int index);
+void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void *fn_80268b30(int size, const char *file, const char *prefix, int line, int);
@@ -103,7 +103,7 @@ void HydraKind::Draw() {
                         if (k == (s8)fn_8014af84(sda_m6ee8, c)) {
                             if (!bound[k]) {
                                 TextureRef *t = sda_m72f0[k].texture;
-                                if (t) fn_800845c0(t->set, t->index);
+                                if (t) TextureSet_Bind(t->set, t->index);
                                 bound[k] = 1;
                             }
                             CharacterLighting_Apply(&c->fade, 0);
@@ -117,7 +117,7 @@ void HydraKind::Draw() {
         }
         if (anyStone) {
             TextureRef *t = sda_m72d8->texture;
-            if (t) fn_800845c0(t->set, t->index);
+            if (t) TextureSet_Bind(t->set, t->index);
             for (c = list.first; c; c = c->next) {
                 if (c->flags233.b2 && c->flags23a.b1) {
                     CharacterLighting_Apply(&c->fade, 0);

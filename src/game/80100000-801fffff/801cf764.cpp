@@ -14,8 +14,8 @@ struct B {
     char p31c[0x520 - 0x31c]; X520 *squad;
 };
 extern "C" {
-u8 fn_80066998(void *);
-u8 FUN_800669d8(void *);
+u8 Entity_parent_allows(void *);
+u8 Entity_is_enabled(void *);
 u8 fn_80040be4(B *);
 u8 Character_IsFriendOfPlayer(B *);
 u8 PlayerProgress_GetKeys(void *);
@@ -48,7 +48,7 @@ struct A {
     void check(B *b, u8 f);
 };
 void A::check(B *b, u8 f) {
-    if (!fn_80066998(this)) {
+    if (!Entity_parent_allows(this)) {
         return;
     }
     if (b->hp == 0) {
@@ -119,7 +119,7 @@ void A::check(B *b, u8 f) {
             return;
         }
     }
-    if (!FUN_800669d8(this)) {
+    if (!Entity_is_enabled(this)) {
         return;
     }
     if ((int)x30 == 10) {

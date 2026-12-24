@@ -46,7 +46,7 @@ struct Camera {
 extern "C" {
 extern EntityManager D_8035b330;
 extern Character *sda13_m7708;      /* the player */
-Camera *fn_8006a260(EntityManager *, const char *name, int);
+Camera *EntityManager_find_by_name(EntityManager *, const char *name, int);
 }
 /* vtable 0x8033da40; one of the list that 0x80255260 goes through */
 struct Hint {
@@ -58,6 +58,6 @@ struct Hint {
 bool Hint::CanShow() {
     if (shown) return false;
     if (sda13_m7708->Health() > 50) return false;
-    Camera *c = fn_8006a260(&D_8035b330, "_MM_end_of_tutorial_shrine_camera", 1);
+    Camera *c = EntityManager_find_by_name(&D_8035b330, "_MM_end_of_tutorial_shrine_camera", 1);
     return c && !c->IsDone();
 }

@@ -13,7 +13,7 @@ typedef struct A {
 } A;
 typedef struct O { BF x0; char p1[3]; A *owner; char p8[0x18 - 8]; BF x18; } O;
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
+extern void MatrixBlock_StartClip(void *, void *);
 extern void fn_80046ad0(A *);
 static inline void setState(A *a, int s, float d, float e, int loop) {
     if (a->anim_flags.b0) ActorAnimView_CaptureBlendPose(a->anim);
@@ -29,7 +29,7 @@ static inline void setState(A *a, int s, float d, float e, int loop) {
         t = 0.05f * (float)a->anim_loop_end_frame;
         a->anim_loop_duration = t - a->anim_loop_start;
     }
-    FUN_800abb38(a->anim, a->anim);
+    MatrixBlock_StartClip(a->anim, a->anim);
 }
 void Activity_ArrowOnGround_AnimEnded(O *o) {
     A *a = o->owner;
@@ -64,7 +64,7 @@ void Activity_ArrowOnGround_AnimEnded(O *o) {
         case 0x1a:
             a->anim_time = 0.0f;
             a->anim_frame = 0;
-            FUN_800abb38(a->anim, a->anim);
+            MatrixBlock_StartClip(a->anim, a->anim);
             break;
         }
     }

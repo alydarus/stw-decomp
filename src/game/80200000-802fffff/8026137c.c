@@ -9,7 +9,7 @@ typedef struct { char p[0xc]; char xc[4]; } H;
 typedef struct { int x0; u16 x4; u16 x6; char p8[0x20 - 8]; S s[5]; char pc0[0xc8 - 0xc0]; H *xc8; char pcc[0xd4 - 0xcc]; } E;
 typedef struct { char p[0x20]; S s; } ES;
 typedef struct { int x0; int x4; int x8; E *xc; E **x10; } O;
-extern void fn_8019a768(char *, T *);
+extern void PageTable_RemoveUse(char *, T *);
 extern u8 fn_802617dc(E *, int, float);
 static inline void rel(E *e, int z) {
     ES *s;
@@ -17,14 +17,14 @@ static inline void rel(E *e, int z) {
     for (i = z; i < 4; i++) {
         s = (ES *)((S *)e + i);
         if (s->s.x6) {
-            fn_8019a768(e->xc8->xc, s->s.p);
+            PageTable_RemoveUse(e->xc8->xc, s->s.p);
             s->s.x6 = z;
             s->s.p->x0[s->s.p->x6].w = -1;
         }
     }
     for (i = 4; i < 5; i++) {
         if (e->s[i].x6) {
-            fn_8019a768(e->xc8->xc, e->s[i].p);
+            PageTable_RemoveUse(e->xc8->xc, e->s[i].p);
             e->s[i].x6 = 0;
             e->s[i].p->x0[e->s[i].p->x6].w = -1;
         }

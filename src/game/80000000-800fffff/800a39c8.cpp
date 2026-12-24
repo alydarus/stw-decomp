@@ -19,7 +19,7 @@ struct Character {
     B8 state30c;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 struct Activity {
     unsigned short f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
     Character *owner; int id;
@@ -36,7 +36,7 @@ static inline void loop(Character *o, int id) {
     o->loop_start = o->anim_time;
     o->anim_frame_end = o->anim_frame + 2;
     { float e = 0.05f * (float)o->anim_frame_end; o->loop_duration = e - o->loop_start; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 
 struct M1 : Activity { M1(Character *o, int i) : Activity(o, i) {} virtual ~M1(); virtual void d1(); };

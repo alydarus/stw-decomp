@@ -48,11 +48,11 @@ extern char D_8038d9e0[];
 extern u8 D_803a64dc[];
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 void PlayerProgress_StartSlowMotion(B *);
 void Character_TakeOutBow(Character *);
 struct Ob2 *Character_GetAimTarget(Character *);
-void fn_8000f84c(f32 *, Character *, V4 *);
+void Character_SetBowPitch(f32 *, Character *, V4 *);
 void fn_800dfe78(char *, V4 *, f32);
 void fn_800e0204(char *, f32, V4 *);
 void Character_RumbleShort(Character *);
@@ -100,7 +100,7 @@ static inline void setState(Character *p, int s, int n) {
     p->anim_loop_start = p->anim_time;
     p->anim_loop_end_frame = p->anim_frame + n;
     { f32 e = 0.05f * (f32)p->anim_loop_end_frame; p->anim_loop_duration = e - p->anim_loop_start; }
-    FUN_800abb38(p->anim, p->anim);
+    MatrixBlock_StartClip(p->anim, p->anim);
 }
 static inline void set4(V4 *v, f32 x, f32 y, f32 z, f32 w) { v->x = x; v->y = y; v->z = z; v->w = w; }
 static inline M *getm(Character *e) {
@@ -160,7 +160,7 @@ Der_8031bc0c::Der_8031bc0c(Character *a, int px14, unsigned int px1c, unsigned i
         if (r) {
             V3 *v = r->f98();
             set4(&d, v->x - a->pos_x, v->y - a->pos_y, v->z - a->pos_z, w);
-            fn_8000f84c(&pitch, a, &d);
+            Character_SetBowPitch(&pitch, a, &d);
         }
     }
     {

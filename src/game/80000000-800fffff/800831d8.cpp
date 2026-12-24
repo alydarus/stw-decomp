@@ -53,7 +53,7 @@ extern "C" {
 
 extern f32 sda13_m8000;
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 double cos(double);
 double sin(double);
 double atan2(double, double);
@@ -98,7 +98,7 @@ static inline void setState(Character *p, int s) {
     p->anim_loop_start = p->anim_time;
     p->anim_loop_end_frame = p->anim_frame + 2;
     { f32 e = 0.05f * (f32)p->anim_loop_end_frame; p->anim_loop_duration = e - p->anim_loop_start; }
-    FUN_800abb38(p->anim, p->anim);
+    MatrixBlock_StartClip(p->anim, p->anim);
 }
 static inline void s234(Character *a) { a->flags234.a0 = 1; a->hang_time = 0; }
 static inline void s233(Character *a) { a->flags233.a6 = 0; a->flags233.a7 = 1; }

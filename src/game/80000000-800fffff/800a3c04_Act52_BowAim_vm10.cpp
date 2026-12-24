@@ -10,7 +10,7 @@ struct AnimPlayer {
     char p0[0xb4];
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
-extern "C" void FUN_800abb38(AnimPlayer *, AnimPlayer *);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern "C" void Character_PutAwayBow(Character *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
@@ -33,12 +33,12 @@ struct Character {
             anim.loopEndFrame = anim.frame + 2;
             anim.loopEnd = FrameTime(anim.loopEndFrame) - anim.loopStart;
         }
-        FUN_800abb38(&anim, &anim);
+        MatrixBlock_StartClip(&anim, &anim);
     }
     void RestartAnim() {
         anim.time = 0.0f;
         anim.frame = 0;
-        FUN_800abb38(&anim, &anim);
+        MatrixBlock_StartClip(&anim, &anim);
     }
 };
 struct Activity {

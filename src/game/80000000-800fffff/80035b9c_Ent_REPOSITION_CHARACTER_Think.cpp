@@ -67,12 +67,12 @@ static inline void Finish(Ent_REPOSITION_CHARACTER *o) {
 }
 extern char D_8035b330[];
 extern "C" {
-void fn_8001eb28(Activity *, Place *, f32);
+void Activities_StartMoveIntoPlace(Activity *, Place *, f32);
 Actor *EntityManager_get_entity_mapped(void *, int);
 }
 extern "C" void Ent_REPOSITION_CHARACTER_Think(Ent_REPOSITION_CHARACTER *o) {
     if (!o->entity) o->entity = EntityManager_get_entity_mapped(D_8035b330, o->target);
     o->owner->activity.Restart();
-    fn_8001eb28(&o->owner->activity, o->entity->v36(), o->x5c);
+    Activities_StartMoveIntoPlace(&o->owner->activity, o->entity->v36(), o->x5c);
     Finish(o);
 }

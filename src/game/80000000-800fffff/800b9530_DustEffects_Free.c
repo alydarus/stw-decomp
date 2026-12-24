@@ -26,7 +26,7 @@ extern H sda_m7198;
 extern void __destroy_new_array(void *, void *);
 extern void fn_800bc5cc(void);
 extern void fn_80268d78(void *);
-extern void fn_80199f24(void *);
+extern void SpriteStore_Free(void *);
 static inline void rel(H *h) {
     if (h->p) {
         if (h->p) fn_80268d78(h->p - 0x10);
@@ -44,7 +44,7 @@ void DustEffects_Free(O *o) {
         fn_80268d78(o->xc);
         o->xc = 0;
     }
-    fn_80199f24(o->x10);
+    SpriteStore_Free(o->x10);
     rel(&sda_m7230);
     rel(&sda_m7228);
     rel(&sda_m7220);

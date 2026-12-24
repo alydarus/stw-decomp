@@ -37,7 +37,7 @@ extern f32 *D_80339b10[3];
 extern char D_8038d9e0[];
 extern void *sda_m6a54;
 extern char *sda_m69c0;
-void fn_80197dd0(void *fx, const V4 *p, int k);
+void SpriteEffectsManager_StartBang(void *fx, const V4 *p, int k);
 void fn_800e0124(char *o, const V4 &p, f32 t);
 s32 fn_8021d4f4(char *o, const V4 *p, int a, int b, int c, const V4 &v);
 }
@@ -69,7 +69,7 @@ extern "C" void fn_802237a8(void *receiver, const V4 *p, bool flag) {
     switch (camera_distance_band(p, 0)) {
     case 2:
     case 3:
-        fn_80197dd0(sda_m6a54, p, 6);
+        SpriteEffectsManager_StartBang(sda_m6a54, p, 6);
     case 0:
     case 1:
         fn_800e0124(D_8038d9e0, *p + V4(0.0f, 0.0f, 0.0f), 0.0f);

@@ -15,7 +15,7 @@ typedef struct Character {
 } Character;
 typedef struct Act { int x0; Character *owner; } Act;
 extern const f32 sda2_m2bcc;
-void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
+void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 
 void fn_8028738c(Act *p) {
     Character *o = p->owner;
@@ -23,7 +23,7 @@ void fn_8028738c(Act *p) {
     case 0:
         o->anim_time = sda2_m2bcc;
         o->anim_frame = 0;
-        FUN_800abb38(&o->anim, &o->anim);
+        MatrixBlock_StartClip(&o->anim, &o->anim);
         break;
     }
 }

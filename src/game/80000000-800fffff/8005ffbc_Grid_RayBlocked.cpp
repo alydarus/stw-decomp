@@ -28,7 +28,7 @@ struct Walk_8005ffbc {
 extern "C" {
 u8 GridWalk_Start(Walk_8005ffbc *w, u32 *row, u32 *col);
 u8 GridWalk_Next(Walk_8005ffbc *w, u32 *row, u32 *col);
-u8 fn_80085a68(Cell_8005ffbc *c, const V3 *p, const V3 *d, int face, f32 r);
+u8 HullSet_SweepTest(Cell_8005ffbc *c, const V3 *p, const V3 *d, int face, f32 r);
 }
 
 static inline void into_grid(f32 &v) {
@@ -55,14 +55,14 @@ extern "C" u8 Grid_RayBlocked(Cell_8005ffbc (*grid)[40], const V3 *p, const V3 *
     into_grid(w.ez);
     tested = 1;
     last = GridWalk_Start(&w, &row, &col);
-    if (fn_80085a68(&grid[row][col], p, d, face, r)) {
+    if (HullSet_SweepTest(&grid[row][col], p, d, face, r)) {
         if (out) *out = tested;
         return 1;
     }
     while (!last) {
         tested++;
         last = GridWalk_Next(&w, &row, &col);
-        if (fn_80085a68(&grid[row][col], p, d, face, r)) {
+        if (HullSet_SweepTest(&grid[row][col], p, d, face, r)) {
             if (out) *out = tested;
             return 1;
         }

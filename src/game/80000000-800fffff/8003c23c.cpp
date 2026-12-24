@@ -27,7 +27,7 @@ struct Tm {
     void prep(Tm *);
     void set(Anim *a);
 };
-extern "C" void FUN_800abb38(Tm *, Tm *);
+extern "C" void MatrixBlock_StartClip(Tm *, Tm *);
 void Tm::set(Anim *a) {
     if (xa8 == a) return;
     PoseCache_ReleaseSlot(&gRes, xdc);
@@ -48,6 +48,6 @@ void Tm::set(Anim *a) {
                 *d = ident();
             }
         }
-        FUN_800abb38(this, this);
+        MatrixBlock_StartClip(this, this);
     }
 }

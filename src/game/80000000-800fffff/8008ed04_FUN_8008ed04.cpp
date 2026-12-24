@@ -7,8 +7,8 @@ struct FileName {
     char name[1];    /* longer in the users: 0x118 bytes in 0x80092bc4 */
     FileName(int keep, const char *from);
 };
-extern "C" void fn_8008ed4c(FileName *);    /* changes the copied name in place */
+extern "C" void FileName_LoadVariations(FileName *);    /* changes the copied name in place */
 FileName::FileName(int keep, const char *from) {
     strcpy(name, from);
-    if (keep == 0) fn_8008ed4c(this);
+    if (keep == 0) FileName_LoadVariations(this);
 }

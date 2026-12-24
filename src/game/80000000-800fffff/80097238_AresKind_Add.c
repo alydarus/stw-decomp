@@ -6,10 +6,10 @@ typedef struct { char p[0xc8]; void *leader; } Band;
 extern Band *sda_m62a8;
 extern float sda2_m6c88;
 extern char D_803c6124[];
-extern void FUN_8008e874(AresKind *, int, float *);
+extern void CharacterKind_GetScale(AresKind *, int, float *);
 extern void Reset__4BandFv(Band *);
 extern void Character_AttachToKind(void *, AresKind *, int, f32 *, float);
-extern void fn_8018a4c8(void *, void *, int);
+extern void WeaponTrails_SetCharacterColour(void *, void *, int);
 void AresKind_Add(AresKind *o, void *character) {
     int i;
     float scale;
@@ -21,7 +21,7 @@ void AresKind_Add(AresKind *o, void *character) {
             break;
         }
     }
-    FUN_8008e874(o, o->type, &scale);
+    CharacterKind_GetScale(o, o->type, &scale);
     band = sda_m62a8;
     if (band->leader == 0) {
         Reset__4BandFv(band);
@@ -29,5 +29,5 @@ void AresKind_Add(AresKind *o, void *character) {
     }
     if (character == sda_m62a8->leader) scale = sda2_m6c88;
     Character_AttachToKind(character, o, o->type, o->base.size, scale);
-    fn_8018a4c8(D_803c6124, character, 2);
+    WeaponTrails_SetCharacterColour(D_803c6124, character, 2);
 }

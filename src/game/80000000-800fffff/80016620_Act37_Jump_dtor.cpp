@@ -16,8 +16,8 @@ struct AnimPlayer {
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
 struct FxHandle;
-extern "C" void fn_8018109c(FxHandle *);
-struct FxHandle { int x0; void *effect; void Stop() { if (effect) fn_8018109c(this); } };
+extern "C" void FxHandle_stop(FxHandle *);
+struct FxHandle { int x0; void *effect; void Stop() { if (effect) FxHandle_stop(this); } };
 struct Character {
     char p0[0x14];
     Vec4 pos;

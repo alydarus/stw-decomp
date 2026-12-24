@@ -91,7 +91,7 @@ struct O {
 extern "C" {
 extern struct T0 { float x0, x4, x8; } D_80360434;
 extern void ActorAnimView_GetRootMotion(Animation *, V4 *, float);
-extern void fn_800abe0c(Animation *, Animation *);
+extern void MatrixBlock_UpdateStream(Animation *, Animation *);
 extern double cos(double);
 extern double sin(double);
 extern void Character_UpdatePush(O *);
@@ -99,7 +99,7 @@ extern void Character_UpdatePush(O *);
 static inline void xa4940(O *o) {
     o->anim.x194 = (int)(o->anim.x198 / 0.05f);
     if (o->anim.f1b0.m80 && o->anim.x198 > o->anim.x1a0 + o->anim.x1a4) o->anim.f1b0.m80 = 0;
-    fn_800abe0c(&o->anim, &o->anim);
+    MatrixBlock_UpdateStream(&o->anim, &o->anim);
 }
 void fn_80041c88(O *, float);
 extern "C" void Character_UpdatePhysics(O *o) {

@@ -15,15 +15,15 @@ typedef struct {
 } Character;
 
 extern char D_803c76ec[];
-extern void fn_801b77f0(void *, Character *);
+extern void AttachedProjectiles_DetachOwner(void *, Character *);
 
 void Character_MarkInactive(Character *c) {
     c->flags233.b7 = 1;
     c->flags233.b4 = 1;
     c->uid = 0;
     c->hurt_timer = 0;
-    fn_801b77f0(D_803c76ec + 0x6c, c);
-    fn_801b77f0(D_803c76ec + 0x3a8, c);
-    fn_801b77f0(D_803c76ec + 0x6e4, c);
-    fn_801b77f0(D_803c76ec + 0xb04, c);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0x6c, c);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0x3a8, c);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0x6e4, c);
+    AttachedProjectiles_DetachOwner(D_803c76ec + 0xb04, c);
 }

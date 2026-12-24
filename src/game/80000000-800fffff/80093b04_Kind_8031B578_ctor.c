@@ -9,7 +9,7 @@ extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern u8 sda_m72f3;
-extern void fn_8008e79c(CharacterKind *);
+extern void CharacterKind_ctor(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern char *strcpy(char *, const char *);
 extern char *strcat(char *, const char *);
@@ -58,7 +58,7 @@ void *use_spad(int i) { if (i == 0) return spad; if (i == 1) return CNT; if (i =
 Kind_8031B578 *Kind_8031B578_ctor(Kind_8031B578 *o, int k, int a) {
     char buf[0x100];
     void *p;
-    fn_8008e79c(&o->base);
+    CharacterKind_ctor(&o->base);
     SharedTextures_ctor(&o->x54);
     SetVtable(&o->base, D_8031b578);
     o->x54 = 0;

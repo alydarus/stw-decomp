@@ -35,7 +35,7 @@ static const char *const pre_[] = {
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void fn_8003f838(void);
-extern void fn_80192058(V4 *, M *, int, int);
+extern void PointCloud_CentreAndGetOrigin(V4 *, M *, int, int);
 extern int stricmp(const char *, const char *);
 extern void *fn_801596c4(int, int);
 extern void fn_801806ac(T *, void *);
@@ -66,7 +66,7 @@ void fn_802348b0(O *o, char *name, V4 *pts, u16 n) {
     o->x38 = m;
     {
         V4 t;
-        fn_80192058(&t, o->x38, 4, 1);
+        PointCloud_CentreAndGetOrigin(&t, o->x38, 4, 1);
         o->x18.x = t.x;
         o->x18.y = t.y;
         o->x18.z = t.z;

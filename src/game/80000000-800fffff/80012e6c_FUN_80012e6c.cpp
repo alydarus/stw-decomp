@@ -17,7 +17,7 @@ extern "C" {
 extern int sda_m6630;
 f32 Rng_float(int *);
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
 struct Actor {
@@ -48,7 +48,7 @@ struct Actor {
             anim_frame_end = anim_frame + 2;
             anim_frame_err = FrameTime(anim_frame_end) - anim_time_prev;
         }
-        FUN_800abb38(stream, stream);
+        MatrixBlock_StartClip(stream, stream);
     }
 };
 struct O {
@@ -70,7 +70,7 @@ struct O {
     u8 x39;
 };
 extern "C" {
-void fn_80012d64(O *, s8, int *, int *);
+void Act00_FrameWait_GetIdleAnimRange(O *, s8, int *, int *);
 void Init__8ActivityFiiUc(O *o, int a, int k, u8 f);
 }
 static inline f32 Spread(f32 r) { return r - 2.0f * r * Rng_float(&sda_m6630); }
@@ -90,7 +90,7 @@ void Init__8ActivityFiiUc(O *o, int a, int k, u8 f)
     if (f) id = 7;
     o->x2c = id;
     o->x8 = f ? 1 : 0;
-    fn_80012d64(o, o->x2c, &lo, &hi);
+    Act00_FrameWait_GetIdleAnimRange(o, o->x2c, &lo, &hi);
     switch (o->x2c) {
     case 1: o->x34 = 0x1a; break;
     case 2: o->x34 = 0x1a; break;

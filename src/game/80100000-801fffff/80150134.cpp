@@ -48,7 +48,7 @@ static inline void loopN(Owner *o, int st, int k) {
     o->t3 = o->t1;
     o->n2 = o->n + k;
     { float e = 0.05f * (float)o->n2; o->t4 = e - o->t3; }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct X { char p[0x54]; B8 f54; };
 struct G { char p[0x20]; B8 f20; char p1[0x30c - 0x21]; X *x30c[1]; char p2[0x354 - 0x310]; int x354; };
@@ -56,12 +56,12 @@ extern "C" G *fn_80155e18(void);
 struct S24c { char p[0x80]; void *x80; };
 struct Ow { char p[0x24c]; B8 f24c; B8 f24d; char p2[2]; };
 struct R { char p[6]; u16 x6; };
-extern "C" void fn_8001e6c4(void *);
-extern "C" void *fn_8001e6fc(unsigned long, void *);
-inline void *operator new(unsigned long n, void *place) { return fn_8001e6fc(n, place); }
+extern "C" void Activities_Destroy(void *);
+extern "C" void *Activities_placement_new(unsigned long, void *);
+inline void *operator new(unsigned long n, void *place) { return Activities_placement_new(n, place); }
 struct NS { char p[0x28]; NS(void *, Owner *); };
 extern char D_8035b330[];
-extern "C" R *fn_8006a260(void *, const char *, int);
+extern "C" R *EntityManager_find_by_name(void *, const char *, int);
 extern "C" void EntityManager_trigger(void *, u16, G *);
 struct OwnerC { char p[0xc4]; int xc4; };
 struct A1 : Activity { float v10[4]; Ow *x20; char p24[4]; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; A1(); };
@@ -74,7 +74,7 @@ static inline void setx(s8 k) {
 }
 extern "C" void fn_80150134(A1 *a) {
     setx(a->x38);
-    if (a->h.valid()) fn_8018109c(&a->h);
+    if (a->h.valid()) FxHandle_stop(&a->h);
     {
         int st = Rng_int(&gRnd, 2) + 0x3b;
         loopN(a->owner, st, 5);
@@ -88,7 +88,7 @@ extern "C" void fn_80150134(A1 *a) {
     {
         Owner *ow = a->owner;
         S24c *s = (S24c *)&a->x20->f24c;
-        fn_8001e6c4(s);
+        Activities_Destroy(s);
         new (s) NS(s->x80, ow);
     }
     {
@@ -106,10 +106,10 @@ extern "C" void fn_80150134(A1 *a) {
         R *r;
         bool b = ow->xc4 == 0x43 || ow->xc4 == 0x27;
         if (b) {
-            r = fn_8006a260(D_8035b330, "_MM_HYDRA_FIXCAM-FAR", 1);
+            r = EntityManager_find_by_name(D_8035b330, "_MM_HYDRA_FIXCAM-FAR", 1);
             g->x354 = 2;
         } else {
-            r = fn_8006a260(D_8035b330, "_MM_HYDRA_FIXCAM-MED", 1);
+            r = EntityManager_find_by_name(D_8035b330, "_MM_HYDRA_FIXCAM-MED", 1);
             g->x354 = 1;
         }
         EntityManager_trigger(D_8035b330, r->x6, g);

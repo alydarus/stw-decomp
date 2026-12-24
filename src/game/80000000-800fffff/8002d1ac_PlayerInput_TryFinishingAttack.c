@@ -17,7 +17,7 @@ extern u8 Pad_ShieldTriggerHeld(int);
 extern X *Character_FindDownedEnemy(A *, char *, float);
 extern int fn_8015b00c(A *);
 extern void fn_80204340(char *, int, A *);
-extern void fn_8001f110(struct F8 *, X *, int, int);
+extern void Activities_StartAttackTarget(struct F8 *, X *, int, int);
 static inline u8 ok(Q *q) {
     u8 r;
     E *e = q->x0;
@@ -50,7 +50,7 @@ u8 PlayerInput_TryFinishingAttack(O *o) {
                         fn_80204340(D_803af484, 0x13, o->owner);
                         break;
                     }
-                    fn_8001f110(&o->owner->f24c, x, snd, 0);
+                    Activities_StartAttackTarget(&o->owner->f24c, x, snd, 0);
                     o->attack_buffer = 4;
                     return 1;
                 }

@@ -27,8 +27,8 @@ extern char D_8035b330[];
 extern "C" {
 int EntityManager_get_ladder_handle(char *, int);
 void fn_80075fe4(u16, u16, int *);
-void fn_801d7d60(T *, int);
-int fn_801d7df0(T *, u16);
+void Ent_LADDER_set_open(T *, int);
+int Ent_LADDER_is_open_from(T *, u16);
 }
 extern "C" T *EntityManager_get_entity_mapped(char *, int);
 
@@ -45,9 +45,9 @@ extern "C" void Waypoints_ResolveLadders(void) {
             fn_80075fe4(e->b, e->a, &back);
             t->x9c = there;
             t->xa0 = back;
-            fn_801d7d60(t, t->x98);
-            int openA = fn_801d7df0(t, e->a);
-            u8 openB = fn_801d7df0(t, e->b);
+            Ent_LADDER_set_open(t, t->x98);
+            int openA = Ent_LADDER_is_open_from(t, e->a);
+            u8 openB = Ent_LADDER_is_open_from(t, e->b);
             sda_m733c.p[e->a].f1a.a1 = openA;
             sda_m733c.p[e->b].f1a.a1 = openB;
             sda_m733c.p[e->a].f1a.a2 = openA;

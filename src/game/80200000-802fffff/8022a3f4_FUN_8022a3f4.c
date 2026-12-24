@@ -4,13 +4,13 @@ typedef struct S8022a3f4 {
     char p0[0x34];
     u32 x34;
 } S8022a3f4;
-u8 fn_80066998();
+u8 Entity_parent_allows();
 
 s32 fn_8022a3f4(S8022a3f4 *arg0) {
     s32 var_r31;
 
     var_r31 = 0;
-    if ((fn_80066998() != 0) && ((u32) arg0->x34 != 0U)) {
+    if ((Entity_parent_allows() != 0) && ((u32) arg0->x34 != 0U)) {
         var_r31 = 1;
     }
     return var_r31;

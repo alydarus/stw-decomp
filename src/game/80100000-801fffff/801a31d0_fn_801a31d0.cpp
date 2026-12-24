@@ -23,7 +23,7 @@ struct Entry {
     u16 kind;
     u16 sub;
 };
-extern "C" void fn_800a92fc(void *src, Entry *out);
+extern "C" void SpriteManager_NewKeySet(void *src, Entry *out);
 
 struct EntryArray {
     Entry *p;
@@ -61,7 +61,7 @@ extern "C" void fn_801a31d0(O *pool, u16 n, const u8 *unused)
     for (u32 i = 0; i < (pool->count + 7) >> 3; i++) pool->used.p[i] = 0;
     u32 k = 0;
     for (u32 i = 0; i < pool->count; i++) {
-        fn_800a92fc(D_8038b774, &pool->entries.p[i]);
+        SpriteManager_NewKeySet(D_8038b774, &pool->entries.p[i]);
         Entry *s; void *buffer; Entry *d; u16 kind; u32 j;
         for (j = 0; j < 16 && k < pool->count * 16; j++) {
             s = &pool->entries.p[i];

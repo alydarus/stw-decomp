@@ -1,0 +1,16 @@
+/* 801edaac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PowerState_spend_rage */
+//CPP
+#include "match/ctx.h"
+
+typedef unsigned char u8;
+typedef short s16;
+/* Character +0xc0 (power_state.h); guard stays on while 100 power are left (801edb18) */
+struct PowerState { char p0[0x1a]; s16 power; u8 rage_mode, guard; };
+extern "C" void fn_80159cc4(int);
+extern "C" u8 PowerState_is_rage_full(PowerState *);
+extern "C" void PowerState_spend_rage(PowerState *state, int cost) {
+    fn_80159cc4(75);
+    state->power -= cost;
+    if (state->power < 0) state->power = 0;
+    if (state->guard) state->guard = PowerState_is_rage_full(state);
+}

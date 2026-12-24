@@ -17,7 +17,7 @@ struct Ret {
 };
 
 struct Params;
-extern "C" void fn_801c0a20(Item *, const Params *, void *);
+extern "C" void Bloodgush_start(Item *, const Params *, void *);
 
 struct Pool_801c06c4 {
     char pad[4];
@@ -38,7 +38,7 @@ Ret Pool_801c06c4::alloc(int arg) {
     result.index = 0;
     result.pool = 0;
     if (count < cap) {
-        fn_801c0a20(items[count], reinterpret_cast<const Params *>(arg), config);
+        Bloodgush_start(items[count], reinterpret_cast<const Params *>(arg), config);
         result.index = items[count]->index;
         result.pool = this;
         result.type = 0x16;

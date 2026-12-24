@@ -25,7 +25,7 @@ char p[0x2a];
 u8 x2a;
 };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void *Character_GetAimTarget(struct Character *);
 extern "C" void Character_TakeOutBow(struct Character *);
 extern "C" G8 *ActiveCharacters_GetPlayerStick(void *);
@@ -87,7 +87,7 @@ u8 s1 : 1;
         anim_frame_end = anim_frame + 2;
         f32 tt = 0.05f * (f32)anim_frame_end;
         anim_frame_err = tt - anim_time_prev;
-        FUN_800abb38(anim, anim);
+        MatrixBlock_StartClip(anim, anim);
     }
 };
 enum Id { ID_A = 0x1b, ID_B = 0x1c };

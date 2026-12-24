@@ -141,9 +141,9 @@ extern "C" {
 void Character_TakeSimpleDamage(Character *, int, Character *);
 void fn_80204340(void *, int, Character *);
 void fn_8015e46c(Character *, int, int);
-void fn_801cee08(Character *);
-void fn_801cef68(Character *);
-void fn_801cf01c(Character *);
+void Speech_react_to_hit(Character *);
+void Speech_say_line5_if_near(Character *);
+void Speech_say_line6_if_near(Character *);
 int Character_ApplyDamage(Character *, int, Character *, int);
 void Activities_StartExplosiveDeath(Activity *, Character *, int, u8);
 void Light__5BurnsFP9Charactersfi(void *, Character *, int, float, Character *);
@@ -177,8 +177,8 @@ static inline u8 CannotReact(Character *c) {
 /* the mark on the screen */
 static inline void ShowHit(Character *c, Character *by) {
     if (by) {
-        if (by == sda_m7708) fn_801cee08(c);
-        else fn_801cef68(by);
+        if (by == sda_m7708) Speech_react_to_hit(c);
+        else Speech_say_line5_if_near(by);
     }
 }
 static inline void Explode(Character *c, Character *by, u8 airborne) {
@@ -240,7 +240,7 @@ void Character_TakeBlast(float range, float distance, float damage, Character *c
         } else {
             fn_8015e46c(c, 0x2b, -1);
             if (by) {
-                fn_801cf01c(by);
+                Speech_say_line6_if_near(by);
                 if (by->motion == 0x66) fn_8015e46c(c, 0x2f, -1);
                 else fn_8015e46c(c, 0x11, -1);
             } else {

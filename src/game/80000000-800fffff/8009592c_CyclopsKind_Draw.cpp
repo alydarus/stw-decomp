@@ -34,11 +34,11 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" {
-void fn_800845c0(TextureSet *, int index);
+void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
 void fn_8020a9b8(SkinnedMesh *, Matrix44 *bones, u8, u8);
 }
-static inline void Bind(TextureRef *t) { if (t) fn_800845c0(t->set, t->index); }
+static inline void Bind(TextureRef *t) { if (t) TextureSet_Bind(t->set, t->index); }
 struct CyclopsKind : CharacterKind {
     Character *character;    /* only one at a time */
     SkinnedMesh mesh;

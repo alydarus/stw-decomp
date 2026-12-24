@@ -42,8 +42,8 @@ extern "C" void *sda_m730c;
 extern "C" void *sda_m7308;
 extern "C" Mtx44 D_8038b178;
 extern "C" char D_8035a138[];
-extern "C" u8 fn_801ede04(PowerState *p);
-extern "C" void fn_80065f54(void *fx, const V4 &pos, const Colour *colour, u8 priority, f32 size, f32 t);
+extern "C" u8 PowerState_is_meter_over_threshold(PowerState *p);
+extern "C" void FlashLight_Start(void *fx, const V4 &pos, const Colour *colour, u8 priority, f32 size, f32 t);
 extern "C" void ItemList_SetBones(void *menu, Mtx44 *m);
 extern "C" void ItemList_HideAll(void *menu);
 extern "C" void CharacterLighting_Apply(void *p, int a);
@@ -68,7 +68,7 @@ extern "C" void TheSpartanKind_SelectHeldModels(Screens *s, int page, void **mai
     u8 n = p->active;
     u8 ok;
     u8 on;
-    on = fn_801ede04(p);
+    on = PowerState_is_meter_over_threshold(p);
     ok = 1;
     if (n == 0 && !on) ok = 0;
     if (n) {
@@ -77,7 +77,7 @@ extern "C" void TheSpartanKind_SelectHeldModels(Screens *s, int page, void **mai
         V4 pos;
         pos = V4(m->m[0][3], m->m[1][3], m->m[2][3]);
         Colour colour(200.0f, 128.0f);
-        fn_80065f54(D_8035a138 + 0x106c, pos, &colour, 0x14, 7.0f, 0.0f);
+        FlashLight_Start(D_8035a138 + 0x106c, pos, &colour, 0x14, 7.0f, 0.0f);
     }
     ItemList_SetBones(s->menu, sda_m7708->bone_matrices);
     ItemList_HideAll(s->menu);

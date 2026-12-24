@@ -17,7 +17,7 @@ extern "C" GameState D_8038d3c8;
 extern "C" void PauseMenus_Close(Menus *);
 extern "C" void GameState_Restart(GameState *, u8);
 extern "C" void GameState_RequestQuit(GameState *);
-extern "C" void fn_800f1cf8(int);
+extern "C" void HighScores_Insert(int);
 extern "C" void fn_800d5fc0() {
     if (sda_m74e0) {
         PauseMenus_Close(sda_m7500);
@@ -25,7 +25,7 @@ extern "C" void fn_800d5fc0() {
             if (D_803a7b14.x1c == 999 && sda_m602c) D_803a7b14.x1c = sda_m602c->x18;
             sda_m7010 = 2;
         } else if (sda_m7010 == 3) {
-            fn_800f1cf8(0);
+            HighScores_Insert(0);
         }
         GameState_RequestQuit(&D_8038d3c8);
     } else {

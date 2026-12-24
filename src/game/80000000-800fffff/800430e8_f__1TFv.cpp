@@ -18,10 +18,10 @@ void Character_UpdateFalling(T_800430e8 *t);
 void Character_DrawHeldMissile(T_800430e8 *t);
 void Tactics_Update(void *p);
 void Character_UpdatePlayer(T_800430e8 *t);
-void fn_8006d150(O *o, T_800430e8 *t);
-void fn_8006d39c(O *o, T_800430e8 *t);
-void fn_8006dbcc(O *o, T_800430e8 *t);
-void fn_8006de18(O *o, T_800430e8 *t);
+void GridElement_exit_triggers_player(O *o, T_800430e8 *t);
+void GridElement_enter_triggers_player(O *o, T_800430e8 *t);
+void GridElement_exit_triggers(O *o, T_800430e8 *t);
+void GridElement_enter_triggers(O *o, T_800430e8 *t);
 }
 
 struct V4 {
@@ -72,12 +72,12 @@ void T_800430e8::f()
     Tactics_Update(x310);
     if (xc4 == 0) {
         Character_UpdatePlayer(this);
-        fn_8006d150(x60c, this);
-        fn_8006dbcc(x60c, this);
-        fn_8006d39c(x614, this);
-        fn_8006de18(x614, this);
+        GridElement_exit_triggers_player(x60c, this);
+        GridElement_exit_triggers(x60c, this);
+        GridElement_enter_triggers_player(x614, this);
+        GridElement_enter_triggers(x614, this);
     } else {
-        fn_8006dbcc(x60c, this);
-        fn_8006de18(x614, this);
+        GridElement_exit_triggers(x60c, this);
+        GridElement_enter_triggers(x614, this);
     }
 }

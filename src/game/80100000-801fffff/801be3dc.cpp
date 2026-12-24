@@ -26,7 +26,7 @@ struct Burn {
     int over;
     H flame;
 };
-extern "C" void fn_80180b20(H *, void *);
+extern "C" void FxHandle_play(H *, void *);
 
 struct Burns {
     Burn burn[170];
@@ -38,21 +38,21 @@ struct Burns {
     {
         Burn *removed = &burn[index];
         if (removed->flame.obj)
-            fn_8018109c(&removed->flame);
+            FxHandle_stop(&removed->flame);
 
         int last;
         for (int j = index; j < (last = count - 1); j++) {
             Burn *next = &burn[j + 1];
             if (next->flame.obj)
-                fn_8018109c(&next->flame);
+                FxHandle_stop(&next->flame);
             Burn *dest = &burn[j];
             *dest = *next;
             if (dest->flame.obj && dest->over == 0)
-                fn_80180b20(&dest->flame, dest->who->at);
+                FxHandle_play(&dest->flame, dest->who->at);
         }
         H *tail = &burn[last].flame;
         if (tail->obj)
-            fn_8018109c(&burn[index].flame);
+            FxHandle_stop(&burn[index].flame);
         count--;
     }
 };
@@ -71,7 +71,7 @@ struct World {
 };
 
 extern struct World *sda13_m69c0;
-extern "C" void fn_801abeac(struct S_801abeac *, Character *);
+extern "C" void CharacterEffects_StopGassed(struct S_801abeac *, Character *);
 
 extern "C" void Spread__5BurnsFP9Character(Burns *burns, Character *who)
 {
@@ -81,10 +81,10 @@ extern "C" void Spread__5BurnsFP9Character(Burns *burns, Character *who)
             if (burn->sound == -1)
                 burns->silent--;
             else
-                fn_801abeac(&sda13_m69c0->x4, burn->who);
+                CharacterEffects_StopGassed(&sda13_m69c0->x4, burn->who);
             burn->who->b7 = 0;
             if (burn->flame.obj)
-                fn_8018109c(&burn->flame);
+                FxHandle_stop(&burn->flame);
             burns->removeAt(i);
             return;
         }

@@ -6,7 +6,7 @@
 struct Bx { char p[6]; unsigned short x6; };
 extern "C" int fn_8015e8dc(Owner *, int);
 extern "C" void fn_801806ac(void *, int);
-extern "C" void fn_80180b20(void *, void *);
+extern "C" void FxHandle_play(void *, void *);
 struct L { int a; unsigned int b; B8 f; char p[3]; int c; L() : a(0), b(0) { f.b0 = 0; c = 0; } };
 struct D_8031c0c8 : Activity {
     Bx *x10; int x14; char p18[0x20 - 0x18]; int x20; L l;
@@ -15,7 +15,7 @@ struct D_8031c0c8 : Activity {
 D_8031c0c8::D_8031c0c8(Owner *o, Bx *b) : Activity(o, 0xbe), x10(0) {
     o->f30c.b0 = 1;
     fn_801806ac(&l, fn_8015e8dc(o, 0x1e));
-    if (l.b) fn_80180b20(&l, &o->v);
+    if (l.b) FxHandle_play(&l, &o->v);
     f2 = 0;
     f1 = 0;
     f3 = 1;

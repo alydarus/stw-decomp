@@ -4,11 +4,11 @@ typedef struct N { char p[8]; struct N *n8; char pc[4]; struct N *n10; } N;
 typedef struct { N *h; N *t; } L;
 extern int sda_m6d6c;
 extern L sda_m6d44, sda_m6d2c, sda_m6d64;
-extern void fn_801852f4(void *);
+extern void SoundNameList_DeleteAll(void *);
 extern void fn_80268d78(void *);
 extern void fn_80265498(void);
 void fn_8015abc0(void) {
-    fn_801852f4(&sda_m6d6c);
+    SoundNameList_DeleteAll(&sda_m6d6c);
     while (sda_m6d44.h) {
         sda_m6d44.t = sda_m6d44.h->n8;
         fn_80268d78(sda_m6d44.h);

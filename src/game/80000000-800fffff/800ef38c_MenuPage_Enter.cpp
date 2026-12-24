@@ -15,7 +15,7 @@ template <class T> struct L { char p[0x14]; It<T> begin(); It<T> end(); };
 struct M { char p[8]; void *x8; void *xc; };
 struct O { char p[4]; L<A> l4; L<B> l18; char p2c[0x68 - 0x2c]; M *x68; };
 extern "C" void fn_801018ac(void *, int);
-extern "C" void fn_800f4438(void *, int, int);
+extern "C" void Frontend_SetFakeBool(void *, int, int);
 extern "C" void *sda_m74e0;
 extern "C" void MenuPage_Enter(O *o, void *a) {
     if (o->x68->xc != 0) fn_801018ac(o->x68->xc, 0);
@@ -23,5 +23,5 @@ extern "C" void MenuPage_Enter(O *o, void *a) {
     o->x68->x8 = 0;
     for (It<A> i = o->l4.begin(); i != o->l4.end(); ++i) (*i)->v7();
     for (It<B> j = o->l18.begin(); j != o->l18.end(); ++j) (*j)->v1(a, 0);
-    fn_800f4438(sda_m74e0, 6, 0);
+    Frontend_SetFakeBool(sda_m74e0, 6, 0);
 }

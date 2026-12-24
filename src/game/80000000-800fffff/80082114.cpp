@@ -67,10 +67,10 @@ extern "C" {
 extern f32 sda_m8000;
 extern double cos(double);
 extern double sin(double);
-extern void fn_8008246c(O *);
+extern void Activity_SetVelocityFromMovement(O *);
 extern void ActorAnimView_CaptureBlendPose(void *);
-extern void FUN_800abb38(void *, void *);
-extern void fn_800825c4(O *);
+extern void MatrixBlock_StartClip(void *, void *);
+extern void Act39_FallLoop_Begin(O *);
 }
 Activity_80082114::Activity_80082114(Character *a) : Base_80311958(a, 0x39) {
     int n;
@@ -104,10 +104,10 @@ Activity_80082114::Activity_80082114(Character *a) : Base_80311958(a, 0x39) {
             a->vel.z = zero * -c + d * s;
             a->vel.w = w;
         } else {
-            fn_8008246c(this);
+            Activity_SetVelocityFromMovement(this);
         }
     } else {
-        fn_8008246c(this);
+        Activity_SetVelocityFromMovement(this);
     }
     if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
     a->anim_id = 0x112;
@@ -125,6 +125,6 @@ Activity_80082114::Activity_80082114(Character *a) : Base_80311958(a, 0x39) {
     } else {
         a->anim_flags.a0 = 0;
     }
-    FUN_800abb38(a->anim, a->anim);
-    fn_800825c4(this);
+    MatrixBlock_StartClip(a->anim, a->anim);
+    Act39_FallLoop_Begin(this);
 }

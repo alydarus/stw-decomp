@@ -17,7 +17,7 @@ typedef struct Character {
 typedef struct Act { int x0; Character *owner; int x8; void *vtbl; } Act;
 extern char D_8033FA84[];
 extern char D_8038D9E0[];
-void fn_801edb64(PowerState *);
+void PowerState_leave_rage_mode(PowerState *);
 void SceneLighting_RestoreColour(char *);
 void __dt__8ActivityFv(Act *, int);
 
@@ -25,7 +25,7 @@ Act *fn_802861cc(Act *p) {
     if (p != 0) {
         p->vtbl = D_8033FA84;
         p->owner->invulnerable = 0;
-        fn_801edb64(p->owner->power);
+        PowerState_leave_rage_mode(p->owner->power);
         SceneLighting_RestoreColour(D_8038D9E0);
         p->owner->f236_04 = 0;
         __dt__8ActivityFv(p, 0);

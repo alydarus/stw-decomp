@@ -24,7 +24,7 @@ extern "C" V3 D_80448878;
 extern "C" char sda_m6630;
 extern "C" float Rng_float(char *);
 extern "C" int Rng_range(char *, int, int);
-extern "C" void fn_8019a8f8(void *, int, int *);
+extern "C" void SpriteSheet_GetFrameRect(void *, int, int *);
 static inline void lerp(V3 *out, const V3 *a, const V3 *b, float t) { const V3 &d = *b - *a; *out = *a + d * t; }
 void fn_8024d7a4(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q) {
     H *h;
@@ -39,7 +39,7 @@ void fn_8024d7a4(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q) {
     o->p.y = p->y;
     o->p.z = p->z;
     o->full_size = 1.5f * (float)(u16)k;
-    { int *w = h->x0->w; fn_8019a8f8(q, 0, w + h->h6); }
+    { int *w = h->x0->w; SpriteSheet_GetFrameRect(q, 0, w + h->h6); }
     h->x0->v[h->h6].p = V3(v->x, v->y, v->z);
     ((u32 *)h->x0->v)[h->h6 * 4 + 3] = k;
     h->x0->b[h->h6] = Rng_range(&sda_m6630, 0, 0xff);

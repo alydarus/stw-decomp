@@ -38,7 +38,7 @@ struct Link {
         return alive;
     }
 };
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Activity {    /* destructor 0x80022bbc */
     Bits flags; u8 x1[3];
     Character *owner;
@@ -56,5 +56,5 @@ struct Activity_8032FF00 : Activity {    /* vtable 0x8032FF00, constructor 0x801
     virtual ~Activity_8032FF00();
 };
 Activity_8032FF00::~Activity_8032FF00() {
-    if (sound.kind && sound.IsAlive()) fn_8018109c(&sound);
+    if (sound.kind && sound.IsAlive()) FxHandle_stop(&sound);
 }

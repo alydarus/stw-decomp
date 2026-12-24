@@ -7,7 +7,7 @@
    through a const inline (plain: 182 words, on the compare: 2 REG). The turn test is two compares
    (blt/ble against 7), a one-element range, written with named bounds.
    The calls at 80018118, 80018174 and 80018200 target 80012ad0, 8007b3ec and 800abb38.
-   The timer passed at owner+0xe0 is read up to +0xd0 in FUN_800abb38. 8003b890..a0 clears 0x184 clip pointers. */
+   The timer passed at owner+0xe0 is read up to +0xd0 in MatrixBlock_StartClip. 8003b890..a0 clears 0x184 clip pointers. */
 typedef float f32;
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -33,7 +33,7 @@ struct Owner {
 };
 
 extern "C" void ActorAnimView_CaptureBlendPose(Tm *);
-extern "C" void FUN_800abb38(Tm *from, Tm *to);
+extern "C" void MatrixBlock_StartClip(Tm *from, Tm *to);
 extern "C" float fabsf_ptr(float *);
 extern "C" float sda_m7520;
 
@@ -52,7 +52,7 @@ static inline void play_loop(Owner *o, int anim, f32 rate)
         f32 end = 0.05f * (f32)o->tm.loop_end;
         o->tm.loop_len = end - o->tm.loop_start;
     }
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 
 struct Activity {

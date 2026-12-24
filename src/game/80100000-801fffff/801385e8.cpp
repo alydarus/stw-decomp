@@ -23,7 +23,7 @@ typedef struct {
     char p68[8]; float max_dist; char p74[0x7d - 0x74]; u8 wanted_group; u8 next_group; u8 ring_slot; F8 f80;
 } O;
 extern "C" {
-float fn_800a174c(S *, u8, u8, C *);
+float Tactics_GetPlaceDistance(S *, u8, u8, C *);
 void fn_801377d8(O *, float stepLength);
 void fn_8013e40c(V3 *, u8, float, float);
 void fn_80136414(D *, const V3 *, const V3 *, int);
@@ -51,7 +51,7 @@ static inline float spd(u8 k) {
 extern "C" void fn_801385e8(O *o) {
     S *s = &o->target->s;
     if ((s->b118 == 1 && (o->wanted_group == o->navigator->directionOctant || (int)o->f80.st == 1)) || (int)o->f80.st == 8) {
-        fn_801377d8(o, fn_800a174c(s, o->wanted_group, o->host->slot, o->host));
+        fn_801377d8(o, Tactics_GetPlaceDistance(s, o->wanted_group, o->host->slot, o->host));
     } else {
         unsigned int nv;
         u8 cur;
@@ -97,8 +97,8 @@ extern "C" void fn_801385e8(O *o) {
             m = a;
             if (a > c) m = c;
         }
-        if (o->ring_slot == 1) r = fn_800a174c(s, o->wanted_group, o->ring_slot, o->host);
-        else r = fn_800a174c(s, o->next_group, o->ring_slot, o->host);
+        if (o->ring_slot == 1) r = Tactics_GetPlaceDistance(s, o->wanted_group, o->ring_slot, o->host);
+        else r = Tactics_GetPlaceDistance(s, o->next_group, o->ring_slot, o->host);
         k = o->ring_slot;
         f = spd(k);
         lim = 0;

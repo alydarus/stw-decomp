@@ -55,7 +55,7 @@ struct WStr { char *p; };
 extern "C" {
 void fn_80007d68(WStr *, const char *);
 char *fn_80008ab0(WStr *);
-void fn_80007fb4(WStr *, int);
+void WString_dtor(WStr *, int);
 }
 struct Level { char p0[0x24]; char name[1]; };
 struct Link { int to; f32 cost; int c; };
@@ -79,7 +79,7 @@ void Debug_Printf(const char *, ...);
 void WaypointArray_alloc(Array<Waypoint> *, u32, const char *);
 void WaypointAStarArray_alloc(Array<Element> *, u32, const char *);
 void CollisionGroups_DisableWaypoints(void *);
-void fn_8008d3a4(void);
+void PathCaches_Clear(void);
 }
 extern char D_80361984[];
 extern char D_80317550[];
@@ -125,7 +125,7 @@ static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
     fn_80007d68(&s, path);
     f->Open(fn_80008ab0(&s), 0);
-    fn_80007fb4(&s, -1);
+    WString_dtor(&s, -1);
 }
 static inline Waypoint *GetWaypoint(int i) { return &sda_m733c.data[i]; }
 static inline u32 Sw(u32 x) { return ((x & 0xff) << 24) | ((x & 0xff00) << 8) | ((x & 0xff0000) >> 8) | ((x & 0xff000000) >> 24); }
@@ -215,6 +215,6 @@ extern "C" void Waypoints_Load(void) {
         fn_80268d78(buf);
         Debug_Printf("Memory usage for_waypoints : %d bytes\012", count * 0x20 + total * 0xc);
         CollisionGroups_DisableWaypoints(sda_m70d8);
-        fn_8008d3a4();
+        PathCaches_Clear();
     }
 }

@@ -72,8 +72,8 @@ double atan2(double, double);
 double cos(double);
 double sin(double);
 void Character_AddAirControl(Fighter *, Vec4 *);
-void fn_8018109c(void *);
-void fn_80180b20(void *, Vec4 *);
+void FxHandle_stop(void *);
+void FxHandle_play(void *, Vec4 *);
 void fn_80204340(char *, int, Fighter *);
 void PlayerInput_UpdatePowerCharge(Control *);
 void PlayerInput_SwitchWeapon(Control *);
@@ -193,14 +193,14 @@ void PlayerInput_UpdateMovement(Control *c) {
         if (power->x0.b6) {
             if (!HeldDown(c->stick)) {
                 power->x0.b6 = 0;
-                fn_8018109c(c->shield);
+                FxHandle_stop(c->shield);
                 if (c->flags_b8.b1) {
                     fn_80204340(D_803af484, 0x17, c->fighter);
                     c->flags_b8.b1 = 0;
                 }
             } else if (!c->flags_b8.b1) {
                 c->flags_b8.b1 = 1;
-                fn_80180b20(c->shield, &c->fighter->position);
+                FxHandle_play(c->shield, &c->fighter->position);
             }
         }
     }

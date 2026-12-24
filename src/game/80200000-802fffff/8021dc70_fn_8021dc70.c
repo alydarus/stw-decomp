@@ -7,7 +7,7 @@ void fn_8021dc70(O *o, V4 a, V3 b, C4 c, f32 k, f32 s)
 {
     M44 m;
     store_transform_inputs(o, &a, &b, k, s);
-    fn_801bcda0(&m, s, s, s);
+    Matrix_from_euler(&m, s, s, s);
     scale_rows(&m, k);
     store_matrix_and_colour(o, &m, &a, &c);
 }

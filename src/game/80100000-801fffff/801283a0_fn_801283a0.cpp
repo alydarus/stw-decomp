@@ -123,7 +123,7 @@ extern void *D_80478748;
 VO *EntityManager_get_entity_mapped(EntityManager *, u32);
 bool fn_8012b0ac(T_801283a0 *, Character_801283a0 *, f32);
 void fn_80125968(T_801283a0 *, Character_801283a0 *, s32, f32);
-void fn_801cf0d0(Character_801283a0 *);
+void Speech_say_line8_if_near(Character_801283a0 *);
 void Grid_GetCellsInRadius(void *, const P_80071c04 *, f32, S_80071c04 **, s32, u8 *);
 bool fn_8012b22c(T_801283a0 *, Character_801283a0 *, s32, s32, f32);
 }
@@ -165,7 +165,7 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
                         if (d <= 0.0f) {
                             Character_801283a0 *q = self->owner;
                             fn_80125968(self, c, 1, V4_801283a0(cx - q->pos.x, c->pos.y - q->pos.y, cz - q->pos.z).magXZ2());
-                            fn_801cf0d0(self->owner);
+                            Speech_say_line8_if_near(self->owner);
                             return;
                         }
                         if (d < 0.75f && !r[1]) {
@@ -181,17 +181,17 @@ extern "C" void fn_801283a0(T_801283a0 *self) {
         }
         if (r[0]) {
             fn_80125968(self, r[0], 1, (r[0]->pos - self->owner->pos).magXZ2());
-            fn_801cf0d0(self->owner);
+            Speech_say_line8_if_near(self->owner);
             return;
         }
         if (r[1]) {
             fn_80125968(self, r[1], 1, (r[1]->pos - self->owner->pos).magXZ2());
-            fn_801cf0d0(self->owner);
+            Speech_say_line8_if_near(self->owner);
             return;
         }
         if (r[2]) {
             fn_80125968(self, r[2], 1, (r[2]->pos - self->owner->pos).magXZ2());
-            fn_801cf0d0(self->owner);
+            Speech_say_line8_if_near(self->owner);
             return;
         }
     }

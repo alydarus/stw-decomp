@@ -24,14 +24,14 @@ typedef struct Cell { char b[0x110]; } Cell;
 typedef Cell Row[40];
 extern Row *sda_m7538;
 extern void Character_SnapToGround(O *, V4 *, u8);
-extern void fn_8006d630(void *, O *, V4 *, const V4 *);
-extern void fn_8006e0ac(void *, O *, V4 *, const V4 *);
-extern void fn_8006d83c(void *, O *, V4 *, const V4 *);
-extern void fn_8006e2b8(void *, O *, V4 *, const V4 *);
+extern void GridElement_exit_triggers_player_at(void *, O *, V4 *, const V4 *);
+extern void GridElement_exit_triggers_at(void *, O *, V4 *, const V4 *);
+extern void GridElement_enter_triggers_player_at(void *, O *, V4 *, const V4 *);
+extern void GridElement_enter_triggers_at(void *, O *, V4 *, const V4 *);
 extern void CellLink_MoveTo(void *, void *);
 extern void CellLink_Insert(void *, void *);
-extern void fn_8006da6c(void *, O *, const V4 *);
-extern void fn_8006e4c4(void *, O *, const V4 *);
+extern void GridElement_touch_triggers_player(void *, O *, const V4 *);
+extern void GridElement_touch_triggers(void *, O *, const V4 *);
 extern void CharacterLighting_Reset(void *);
 static inline void save(O *o) {
     o->prev_pos.x = o->pos.x;
@@ -95,11 +95,11 @@ void Character_Teleport(O *o, const V4 *p, u8 k) {
         o->pos.w = t.w;
         if (!D_803a64dc.x61) {
             void *g;
-            if (o->char_type == 0) fn_8006d630(o->prev_cell, o, &o->prev_pos, p);
-            fn_8006e0ac(o->prev_cell, o, &o->prev_pos, p);
+            if (o->char_type == 0) GridElement_exit_triggers_player_at(o->prev_cell, o, &o->prev_pos, p);
+            GridElement_exit_triggers_at(o->prev_cell, o, &o->prev_pos, p);
             g = o->cell;
-            if (o->char_type == 0) fn_8006d83c(g, o, &o->prev_pos, p);
-            fn_8006e2b8(g, o, &o->prev_pos, p);
+            if (o->char_type == 0) GridElement_enter_triggers_player_at(g, o, &o->prev_pos, p);
+            GridElement_enter_triggers_at(g, o, &o->prev_pos, p);
         }
     } else {
         Cell *cell;
@@ -116,8 +116,8 @@ void Character_Teleport(O *o, const V4 *p, u8 k) {
         cell = &sda_m7538[gx][gz];
         if (o->cell) CellLink_MoveTo(o->cell_link, cell);
         else CellLink_Insert(o->cell_link, cell);
-        if (o->char_type == 0) fn_8006da6c(cell, o, p);
-        fn_8006e4c4(cell, o, p);
+        if (o->char_type == 0) GridElement_touch_triggers_player(cell, o, p);
+        GridElement_touch_triggers(cell, o, p);
     }
     save(o);
     CharacterLighting_Reset(o->xe40);

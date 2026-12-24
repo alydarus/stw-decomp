@@ -16,7 +16,7 @@ struct AnimPlayer {
     int frame; f32 time, speed, loopStart, loopEnd; int loopEndFrame; int id; Bits flags;
 };
 struct FxHandle;
-extern "C" void fn_8018109c(FxHandle *);
+extern "C" void FxHandle_stop(FxHandle *);
 struct FxHandle { int x0; void *effect; };
 struct Character {
     char p0[0x14];
@@ -46,6 +46,6 @@ struct Act6a_AnimImpactEffect : Activity {    /* vtable 0x8031191C */
     virtual ~Act6a_AnimImpactEffect();
 };
 Act6a_AnimImpactEffect::~Act6a_AnimImpactEffect() {
-    if (fx.effect) fn_8018109c(&fx);
+    if (fx.effect) FxHandle_stop(&fx);
     owner->flags236.b2 = 0;
 }

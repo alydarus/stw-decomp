@@ -14,17 +14,17 @@ static const char *const pre_802ef4d8[] = {
 };
 typedef unsigned char u8;
 typedef struct { char p[0xd8]; int memAtStartup; } O;
-extern int fn_800071d0(void);
+extern int WString_CompactHeap(void);
 extern int fn_80007678(int);
-extern int fn_80008d10(int);
+extern int WString_TrimHandles(int);
 extern void Debug_Printf(const char *, ...);
 extern void fn_80268f30(void), fn_8026918c(void), fn_80269184(void);
 void Sections_OnOpen(O *o, u8 f) {
     u8 ok;
     unsigned r;
-    fn_800071d0();
+    WString_CompactHeap();
     ok = fn_80007678(0x4000) != 0;
-    r = fn_80008d10(1);
+    r = WString_TrimHandles(1);
     if (!ok) { Debug_Printf("Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n"); for (;;) {} }
     else if (r != 1) { Debug_Printf("Couldn't compress UNI_STRING handle table to minimum size of 1 - Gil\n"); for (;;) {} }
     else Debug_Printf("Memory check on open:\n");

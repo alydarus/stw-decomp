@@ -4,7 +4,7 @@
  * base + ((cell << 4) + 0xc) with lwzx/stwx, the same sequence that 802935c8 and the out-of-line 80288e44 contain;
  * written as a plain expression (in place, with an index or record-pointer local) the base and offset registers
  * come out swapped or an add appears. The pointer is reloaded for the call because the store may alias it.
- * store at +0x20 points to an object whose member at +0xc is the 0x10-byte table dec_first works on (80288cfc passes
+ * store at +0x20 points to an object whose member at +0xc is the 0x10-byte table PageTable_RemoveUse works on (80288cfc passes
  * the same member as fn_80288e44's second argument + 0xc). */
 /* GC 8019a77c forwards the handle in r4 to 8019a7c0, which reads its page at 8019a7d0.
    GC 80199fd4 defines SpriteId.page/cell and SpriteStore.all. 80208d98 fills 120 handles at +0x1104.
@@ -22,7 +22,7 @@ typedef struct {
     SpriteId *handles[120];
 } Field;
 
-void fn_8019a768(SpriteList *, SpriteId *);
+void PageTable_RemoveUse(SpriteList *, SpriteId *);
 
 static inline u32 *slot_state(SpriteId *handle) {
     return &handle->data[handle->cell].state;
@@ -33,7 +33,7 @@ void fn_802093b4(Field *field) {
     for (i = 0; i < 120; i++) {
         if (*slot_state(field->handles[i]) != 0xffffffffu) {
             *slot_state(field->handles[i]) = 0xffffffffu;
-            fn_8019a768(&field->store->all, field->handles[i]);
+            PageTable_RemoveUse(&field->store->all, field->handles[i]);
         }
     }
 }

@@ -88,9 +88,9 @@ extern M44 D_803c5e9c;
 extern f32 fabsf_ptr(f32 *);
 extern void FUN_80179114(O *);
 extern void Entity_set_enabled(O *, int);
-extern void fn_80193e28(void *, int *);
-extern void fn_8019415c(void *, int);
-extern void fn_801941b4(void *, int);
+extern void SpriteEffectsManager_RemoveEffect(void *, int *);
+extern void SpriteEffectsManager_StartPickupTrail(void *, int);
+extern void SpriteEffectsManager_StopPickupTrail(void *, int);
 }
 static inline M44 *getm(E *q) {
     if (!q->skeleton) return &D_803c5e9c;
@@ -102,10 +102,10 @@ static inline void mark(O *o, int i, u32 b) {
     E *t = o->x54;
     if (t) t->f6 = 1;
     if (!(o->xb2 & b))
-        fn_8019415c(sda_m6a54, o->x120[i]);
+        SpriteEffectsManager_StartPickupTrail(sda_m6a54, o->x120[i]);
     o->xb2 |= b;
 }
-static inline void Stop(O *o, u32 i) { int *w = o->x120; fn_80193e28(sda_m6a54, w + i); o->x14 &= ~(1 << i); }
+static inline void Stop(O *o, u32 i) { int *w = o->x120; SpriteEffectsManager_RemoveEffect(sda_m6a54, w + i); o->x14 &= ~(1 << i); }
 static inline bool StopAll(O *o, bool keep) {
     for (u32 i = 0; i < 3; i++) {
         u32 b = 1 << i;
@@ -193,7 +193,7 @@ extern "C" void fn_801797d8(O *o) {
             o->x1c = o->pos[0];
             u32 n;
             for (n = 0; n < 3; n++) {
-                if (o->x120[n] != -1) fn_801941b4(sda_m6a54, o->x120[n]);
+                if (o->x120[n] != -1) SpriteEffectsManager_StopPickupTrail(sda_m6a54, o->x120[n]);
             }
         }
     }

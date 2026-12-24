@@ -4,7 +4,7 @@
    vtable, fighter flags, 0x1011d0 (GC 801edfd4) on +0xc0, then V4 v(0, 0, 7) (0x1ad190), v.rot_y(aim yaw or heading)
    (0x1ada20), v += pos (0x1ad260), target = v (0x1ad6f0); flags; clip 0x48 from 0 at speed 1, looping (Xbox
    0x64980); 0x6f740 (GC 80023b50); the rider hook at link +0x548 (GC 8002a10c).
-   - rot_y is the Xbox V4 method inline, as in fn_801db9e8 (the 0.0 y of v stays in f30 across cos / sin,
+   - rot_y is the Xbox V4 method inline, as in Activity_80331724_set_goal_ahead (the 0.0 y of v stays in f30 across cos / sin,
      801dd55c; the target's w is v's unset w, stfs f29, 801dd5ec).
    - The clip start is play() of include/anim_play.h (approved header, byte copy).
    - .sdata2 (checked by hand): 0.0f r2-0x4bb8, 7.0f r2-0x4b4c, 1.0f r2-0x4bb4, 0.05f r2-0x4bb0,
@@ -58,10 +58,10 @@ struct Act {
 };
 extern "C" char D_803316fc[];
 extern "C" Act *__ct__8ReactionFP9CharacteriP3HitPC5Place(Act *, Fighter *, int, int, int);
-extern "C" void fn_801dfb10(f32 *);
-extern "C" void fn_801edfd4(FighterState *);
+extern "C" void SlowMotion_begin(f32 *);
+extern "C" void PowerMeter_lock_and_clear(FighterState *);
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
-extern "C" void FUN_800abb38(AnimPlayer *a, AnimPlayer *b);
+extern "C" void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 extern "C" void CombatActivity_SetState2(Act *);
 extern "C" void CombatManager_PostAttacked(void *, Fighter *);
 #include "include/anim_play.h"
@@ -69,11 +69,11 @@ extern "C" void CombatManager_PostAttacked(void *, Fighter *);
 extern "C" Act *__ct__17Activity_801dd4ccFP9Characterf(Act *o, Fighter *e, f32 unused)
 {
     __ct__8ReactionFP9CharacteriP3HitPC5Place(o, e, 0x2c, 0, 0);
-    fn_801dfb10(&o->timer);
+    SlowMotion_begin(&o->timer);
     o->vtbl = D_803316fc;
     e->state30c.b1 = 1;
     e->flags235.b5 = 0;
-    fn_801edfd4(e->control);
+    PowerMeter_lock_and_clear(e->control);
     e->flags5d0.b3 = 1;
     e->flags23b.b3 = 1;
     V4 v(0.0f, 0.0f, 7.0f);

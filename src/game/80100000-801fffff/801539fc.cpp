@@ -11,7 +11,7 @@ static inline void playS(Owner *o, int st, float sp) {
     o->t2 = 1.0f + sp;
     o->n = (int)(o->t1 / 0.05f);
     o->f1b0.b0 = 0;
-    FUN_800abb38(&o->tm, &o->tm);
+    MatrixBlock_StartClip(&o->tm, &o->tm);
 }
 struct OwnerX { char p[0x34c]; int x34c; };
 extern "C" void Character_SetAllianceGroup(Owner *, int);

@@ -7,12 +7,12 @@ typedef struct S80235424 {
     u32 x38;
 } S80235424;
 struct E { int a; u32 f4; int c; int d; };
-void fn_8018072c(struct E *, struct E *);
+void FxHandle_update(struct E *, struct E *);
 void fn_80235424(S80235424 *t) {
     u32 i;
     for (i = 0; i < t->x38; i++) {
         if ((*(struct E **)(t->x2c))[i].f4 != 0) {
-            fn_8018072c(&(*(struct E **)(t->x2c))[i], &(*(struct E **)(t->x24))[i]);
+            FxHandle_update(&(*(struct E **)(t->x2c))[i], &(*(struct E **)(t->x24))[i]);
         }
     }
 }

@@ -29,7 +29,7 @@ extern void fn_80268d78(void *);
 extern void add__1VFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void fn_8027cc6c(void *, void *, u8 *);
-extern void FUN_80192334(void *, int, V3 *);
+extern void PointCloud_Init(void *, int, V3 *);
 static inline void del(char *p) { if (p) fn_80268d78(p - 0x10); }
 void fn_8027c6e0(O *o, u16 key, const Cfg *cfg) {
     u32 cnt;
@@ -98,14 +98,14 @@ void fn_8027c6e0(O *o, u16 key, const Cfg *cfg) {
         a.x = sda2_m2ce0;
         a.y = sda2_m2cdc;
         a.z = sda2_m2ce0;
-        FUN_80192334(&sda_m613c, 1, &a);
+        PointCloud_Init(&sda_m613c, 1, &a);
     }
     {
         V3 a;
         a.x = sda2_m2ce0;
         a.y = sda2_m2cdc;
         a.z = sda2_m2ce0;
-        FUN_80192334(&sda_m6134, 1, &a);
+        PointCloud_Init(&sda_m6134, 1, &a);
     }
     if (m.q) {
         del(m.q);

@@ -27,7 +27,7 @@ struct Stream {
     u32 id;
 };
 extern "C" u8 fn_80264810(Stream *);
-extern "C" void fn_8018109c(Link *);    /* stops it */
+extern "C" void FxHandle_stop(Link *);    /* stops it */
 struct Link {
     u32 id;
     u32 kind;    /* 0: none */
@@ -81,6 +81,6 @@ struct Activity_8031C0B4 : Activity {    /* vtable 0x8031C0B4 */
     virtual ~Activity_8031C0B4();
 };
 Activity_8031C0B4::~Activity_8031C0B4() {
-    if (link.kind && link.IsAlive()) fn_8018109c(&link);
+    if (link.kind && link.IsAlive()) FxHandle_stop(&link);
     owner->flags236.b2 = 0;
 }

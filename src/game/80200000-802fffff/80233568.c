@@ -20,13 +20,13 @@ typedef struct {
 } Shrine;
 
 extern int sda_m70d8;
-extern u8 fn_800665b0(Shrine *);
+extern u8 Entity_is_parent_enabled(Shrine *);
 extern void CollisionGroups_EnableRange(void *, int, u32);
 extern void CollisionGroups_DisableRange(void *, int, u32);
 
 void fn_80233568(Shrine *shrine)
 {
-    if (fn_800665b0(shrine)) {
+    if (Entity_is_parent_enabled(shrine)) {
         if (shrine->timer != 0) {
             CollisionGroups_EnableRange(&sda_m70d8, shrine->timerRunning.first, shrine->timerRunning.count);
             CollisionGroups_DisableRange(&sda_m70d8, shrine->timerExpired.first, shrine->timerExpired.count);

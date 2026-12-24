@@ -43,7 +43,7 @@ extern f32 *D_80339b10[3];
 extern char D_8038d9e0[];
 extern void *sda_m6a54;
 extern char *sda_m69c0;
-extern void fn_80197dd0(void *, V3 *, int);
+extern void SpriteEffectsManager_StartBang(void *, V3 *, int);
 extern void fn_800e0124(char *, V3 *, float);
 extern const f32 sda2_m3bec, sda2_m3c10;
 extern void fn_80211f30(char *, V3 *, float);
@@ -75,7 +75,7 @@ void fn_80223a84(int unused, const V3 *p, float f, int unused2) {
     switch (lvl) {
     case 2:
     case 3:
-        fn_80197dd0(sda_m6a54, (V3 *)p, 6);
+        SpriteEffectsManager_StartBang(sda_m6a54, (V3 *)p, 6);
     case 0:
     case 1: {
         f32 ox = 0.0f, oy = 0.0f, oz = 0.0f; { f32 qz = p->z + oz; f32 qx = p->x + ox; f32 qy = p->y + oy; q.x = qx; q.y = qy; q.z = qz; }

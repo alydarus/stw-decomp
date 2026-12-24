@@ -45,7 +45,7 @@ struct Ch {
 extern "C" {
 extern void *sda_m62a8;
 void fn_80021120(Activity *a, f32 *at, int mode);
-void fn_801edaac(PowerState *p, int cost);
+void PowerState_spend_rage(PowerState *p, int cost);
 void fn_802585cc(void *fx, int id);
 void Health_break_shield(Health *h, int a);
 void fn_8015e46c(Ch *c, int sound, int a);
@@ -87,7 +87,7 @@ extern "C" bool character_missile_block_check(Ch *c, f32 *at, Ch *shooter, bool 
     if (c->power && c->power->guard && c->char_type == 0x34) {
         set_0812(&c->activity);
         fn_80021120(&c->activity, at, 1);
-        if (shooter && heavy) fn_801edaac(shooter->power, 100);
+        if (shooter && heavy) PowerState_spend_rage(shooter->power, 100);
         if (sda_m62a8) fn_802585cc(sda_m62a8, 0x28);
         return true;
     }

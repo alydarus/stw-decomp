@@ -7,7 +7,7 @@ typedef struct { char p0[0x233]; F8 x233; char p234[0x310 - 0x234]; char x310[0x
 typedef struct { char p0[4]; E *x4; char p8[0xc]; float x14; float x18; int x1c; int x20; } O;
 typedef struct { float t; float dt; float pad[2]; } TM;
 extern TM D_80360434;
-extern void fn_800a0798(void *, int, int);
+extern void Tactics_PostNote40000(void *, int, int);
 extern void Character_TakeSimpleDamage(E *, int, int);
 extern void Restore__17Activity_8031C08CFv(O *);
 extern void Activity_8031C08C_Resume(O *);
@@ -20,7 +20,7 @@ void Track__17Activity_8031C08CFv(O *o) {
     u8 ok;
     E *e;
     if (o->x18 <= 0.0f) {
-        fn_800a0798(o->x4->x310, 1, 1);
+        Tactics_PostNote40000(o->x4->x310, 1, 1);
         o->x18 = 1.0f;
     } else {
         o->x18 = o->x18 - D_80360434.dt;

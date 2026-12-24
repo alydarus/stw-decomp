@@ -5,7 +5,7 @@ typedef struct { int pad0; int st; } T;
 typedef struct { int a, b; O *o; int c[8]; } G;
 extern G D_8035df58;
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
+void MatrixBlock_StartClip(void *, void *);
 #define BODY(o) \
             if (o->fl.a0) ActorAnimView_CaptureBlendPose(&o->x); \
             o->st = 0; \
@@ -16,4 +16,4 @@ void FUN_800abb38(void *, void *);
             o->f1a0 = o->f198; \
             o->i1a8 = o->i194 + 2; \
             o->f1a4 = (f32)(0.05f * (f32)o->i1a8) - o->f1a0; \
-            FUN_800abb38(&o->x, &o->x);
+            MatrixBlock_StartClip(&o->x, &o->x);

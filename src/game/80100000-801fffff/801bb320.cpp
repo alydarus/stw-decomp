@@ -218,11 +218,11 @@ double __frsqrte(double);
 extern f32 D_804782E0[];
 extern s8 sda13_m6940;
 extern f32 sda13_m6944;
-void fn_8018072c(Sound *, const V4 *);
-void fn_8018109c(Sound *);
-void fn_801806d4(Sound *, int, int);
-void fn_80180b20(Sound *, const V4 *);
-void fn_801b1948(Emitter *, int);
+void FxHandle_update(Sound *, const V4 *);
+void FxHandle_stop(Sound *);
+void FxHandle_attach_by_id(Sound *, int, int);
+void FxHandle_play(Sound *, const V4 *);
+void ProjectileEmitter_UpdateCollisions(Emitter *, int);
 void fn_8015a14c(int, Projectile *, int);
 void fn_80222f54(void *, Projectile *, int, int, f32);
 double fn_802d1e80(double);
@@ -290,9 +290,9 @@ void Emitter_801aff4c::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
+        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
     }
-    fn_801b1948(this, 1);
+    ProjectileEmitter_UpdateCollisions(this, 1);
 }
 /* 801b017c */
 void Emitter_801b017c::Update() {
@@ -325,9 +325,9 @@ void Emitter_801b017c::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
+        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
     }
-    fn_801b1948(this, 1);
+    ProjectileEmitter_UpdateCollisions(this, 1);
 }
 /* 801b03ac */
 void Emitter_801b03ac::Update() {
@@ -384,9 +384,9 @@ void Emitter_801b03ac::Update() {
         }
         sprites[used].m = m;
         used++;
-        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
+        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
     }
-    fn_801b1948(this, 1);
+    ProjectileEmitter_UpdateCollisions(this, 1);
 }
 /* 801b075c */
 void Emitter_801b075c::Update()
@@ -422,28 +422,28 @@ void Emitter_801b075c::Update()
             if (!(to->mag2() < s->sound.range->radius))
                 continue;
             if (s->sound.range && s->sound.playing())
-                fn_8018109c(&s->sound);
+                FxHandle_stop(&s->sound);
             if (s->sound2 && s->sound2->range && s->sound2->playing())
-                fn_8018109c(s->sound2);
+                FxHandle_stop(s->sound2);
             s->landed = 0;
             s->landed = 1;
             if (s->kind == 1) {
                 if (!s->alt)
-                    fn_801806d4(&s->sound, 0x26, 0);
+                    FxHandle_attach_by_id(&s->sound, 0x26, 0);
                 else
-                    fn_801806d4(&s->sound, 0x27, 0);
+                    FxHandle_attach_by_id(&s->sound, 0x27, 0);
             }
-            fn_80180b20(&s->sound, &s->pos);
+            FxHandle_play(&s->sound, &s->pos);
             if (s->sound2)
-                fn_80180b20(s->sound2, &s->pos);
+                FxHandle_play(s->sound2, &s->pos);
         } else {
             if (s->sound.range)
-                fn_8018072c(&s->sound, &s->pos);
+                FxHandle_update(&s->sound, &s->pos);
             if (s->sound2 && s->sound2->range)
-                fn_8018072c(s->sound2, &s->pos);
+                FxHandle_update(s->sound2, &s->pos);
         }
     }
-    fn_801b1948(this, 0);
+    ProjectileEmitter_UpdateCollisions(this, 0);
 }
 /* 801b0b8c */
 void Emitter_801b0b8c::Update() {
@@ -506,9 +506,9 @@ void Emitter_801b0b8c::Update() {
         }
         sprites[used].m = m;
         used++;
-        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
+        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
     }
-    fn_801b1948(this, 1);
+    ProjectileEmitter_UpdateCollisions(this, 1);
 }
 /* 801b0f8c */
 void Emitter_801b0f8c::Update() {
@@ -589,9 +589,9 @@ void Emitter_801b0f8c::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
+        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
     }
-    fn_801b1948(this, 1);
+    ProjectileEmitter_UpdateCollisions(this, 1);
 }
 /* 801b153c */
 void Emitter_801b0f8c::Hit(V4 *a, V4 *b) {
@@ -665,9 +665,9 @@ void Emitter_801b1718::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) fn_8018072c(&p->sound, &p->pos);
+        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
     }
-    fn_801b1948(this, 0);
+    ProjectileEmitter_UpdateCollisions(this, 0);
 }
 /* Nothing builds this kind any more (no code in the DOL uses its table 0x8032f9a4), so the linker dropped its constructor.
    It stood here: the base class table, which only a constructor needs, comes first of all tables (0x8032f998). */
@@ -675,8 +675,8 @@ Emitter_801b1718::Emitter_801b1718(int n, int k, int size_, f32 life_, f32 gravi
 extern int sda13_m6a54;
 extern int sda13_m7538;
 extern "C" {
-u8 fn_80194268(int, int);
-void fn_80194014(int, int *, int);
+u8 SpriteEffectsManager_IsValidHandle(int, int);
+void SpriteEffectsManager_StopEffect(int, int *, int);
 }
 /* 801b2500 */
 static inline u8 Is34(int s) {
@@ -701,16 +701,16 @@ struct Target {
     virtual u8 h(Owner *, int, int, Projectile *);
 };
 extern "C" {
-u8 fn_800876a8(int, V4 *, V4 *, Out *, int, float);
+u8 HullSet_SweepSkip2000(int, V4 *, V4 *, Out *, int, float);
 void fn_80221e24(World *, Projectile *);
 void fn_80221bcc(World *, Projectile *);
 void fn_80221b38(World *, Projectile *);
 void fn_80221cac(World *, Projectile *);
-int fn_80194e68(int, Projectile *, int);
+int SpriteEffectsManager_StartFireball(int, Projectile *, int);
 void Grid_GetHeight(int, Projectile *, float *);
-Target *fn_8006ea44(int, Projectile *, int);
-void fn_801ee68c(void *, V4 *, int, V4 *);
-void fn_801edaac(GX *, int);
+Target *GridElement_find_thing_at(int, Projectile *, int);
+void Swarm_start_at(void *, V4 *, int, V4 *);
+void PowerState_spend_rage(GX *, int);
 }
 static inline u8 Get(Arr *a, int i) {
     u8 r;
@@ -719,21 +719,21 @@ static inline u8 Get(Arr *a, int i) {
     return r;
 }
 static inline void Drop(Projectile *o) {
-    if (o->sound.range && o->sound.playing()) fn_8018109c(&o->sound);
-    if (o->sound2 && o->sound2->range && o->sound2->playing()) fn_8018109c(o->sound2);
+    if (o->sound.range && o->sound.playing()) FxHandle_stop(&o->sound);
+    if (o->sound2 && o->sound2->range && o->sound2->playing()) FxHandle_stop(o->sound2);
     o->landed = 0;
 }
-extern "C" void fn_801b2500(Projectile *o, int w) {
+extern "C" void Projectile_CheckWorld(Projectile *o, int w) {
     float f;
     V4 d;
     V4 t;
     Out out;
     d = V4(o->pos.x - o->prev.x, o->pos.y - o->prev.y, o->pos.z - o->prev.z);
-    if (fn_800876a8(w, &o->prev, &d, &out, 1, 0.0f)) {
+    if (HullSet_SweepSkip2000(w, &o->prev, &d, &out, 1, 0.0f)) {
         Drop(o);
         o->state = 4;
         if (o->alt) {
-            if (fn_80194268(sda13_m6a54, o->effect)) fn_80194014(sda13_m6a54, &o->effect, 1);
+            if (SpriteEffectsManager_IsValidHandle(sda13_m6a54, o->effect)) SpriteEffectsManager_StopEffect(sda13_m6a54, &o->effect, 1);
             fn_80221e24(sda13_m69c0, o);
         }
         o->pos.x = out.pos.x;
@@ -774,7 +774,7 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
                 o->state = 0;
                 o->pos = o->prev + d;
                 o->alt = 1;
-                if (o->effect == -1) o->effect = fn_80194e68(sda13_m6a54, o, 2);
+                if (o->effect == -1) o->effect = SpriteEffectsManager_StartFireball(sda13_m6a54, o, 2);
                 break;
             case 13:
                 o->state = 0;
@@ -815,7 +815,7 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
         }
     }
     if (o->state == 0) {
-        Target *p = fn_8006ea44(w, o, o->alt);
+        Target *p = GridElement_find_thing_at(w, o, o->alt);
         if (p) {
             if (p->h(o->owner, 1, o->alt, o)) o->state = 7;
             if (o->unit && o->owner->g()) {
@@ -838,8 +838,8 @@ extern "C" void fn_801b2500(Projectile *o, int w) {
         t = V4(o->prev.x - o->pos.x, o->prev.y - o->pos.y, o->prev.z - o->pos.z);
         g = pp->power;
         if (g->power >= 100) {
-            fn_801ee68c(g->swarm, &o->prev, g->owner, &t);
-            fn_801edaac(g, 100);
+            Swarm_start_at(g->swarm, &o->prev, g->owner, &t);
+            PowerState_spend_rage(g, 100);
         }
     }
 }

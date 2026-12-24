@@ -20,7 +20,7 @@ struct T8028f3f0 {
 
 extern "C" S_80358f58 D_80358f58;
 extern "C" void ActorAnimView_CaptureBlendPose(ActorAnimView *);
-extern "C" void FUN_800abb38(ActorAnimView *, ActorAnimView *);
+extern "C" void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
 #include "include/anim_play.h"
 
 extern "C" void fn_8028f4f8(T8028f3f0 *, int);

@@ -10,9 +10,9 @@ struct PackedFile {
     virtual u8 fill(); virtual void seek();
 };
 struct P;
-extern "C" void fn_80063e80(P *);
+extern "C" void NameArray_Free(P *);
 extern "C" void fn_80268d78(void *);
-struct P { char **data; u32 n; P() : data(0), n(0) {} ~P() { fn_80063e80(this); } static void operator delete(void *p) { fn_80268d78(p); } };
+struct P { char **data; u32 n; P() : data(0), n(0) {} ~P() { NameArray_Free(this); } static void operator delete(void *p) { fn_80268d78(p); } };
 struct S { P *a; char p4[0x150]; P *b; };
 struct G { char p[0x1fc]; u32 x[0x55]; };
 extern "C" char D_80325100[];
@@ -21,8 +21,8 @@ extern "C" char *D_8031bc8c[];
 extern "C" G D_80358f58;
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
-extern "C" void fn_80063e28(P *, int, const char *);
-extern "C" void fn_80063e80(P *);
+extern "C" void NameArray_Alloc(P *, int, const char *);
+extern "C" void NameArray_Free(P *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" int sscanf(const char *, const char *, ...);
 extern "C" u32 strlen(const char *);
@@ -120,7 +120,7 @@ extern "C" void fn_80162370(void *self) {
                     ((P *)m)->n = 0;
                 }
                 a = b;
-                fn_80063e28(b, n, 0);
+                NameArray_Alloc(b, n, 0);
                 int k = 0;
                 for (;;) {
                     char *q = line;
@@ -169,7 +169,7 @@ extern "C" void fn_80162370(void *self) {
                     ((P *)m)->data = 0;
                     ((P *)m)->n = 0;
                 }
-                fn_80063e28(b, n2, 0);
+                NameArray_Alloc(b, n2, 0);
                 int k = 0;
                 for (;;) {
                     q = line;

@@ -26,7 +26,7 @@ struct H {
 struct TT { char p0[0x14]; char pos[0x10]; char p24[0x2d8 - 0x24]; int walk_activity, walk_state; };
 extern "C" void *fn_8015e8dc(TT *, int);
 extern "C" void fn_801806ac(void *, void *);
-extern "C" void fn_80180b20(void *, void *);
+extern "C" void FxHandle_play(void *, void *);
 struct O { char p[0x20]; TT *owner; char q[0x6c - 0x24]; int state, prev_state; char r[0x78 - 0x74]; H h; };
 extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState2(O *o) {
     o->prev_state = o->state;
@@ -36,7 +36,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState2(O *o) {
         void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
-            fn_80180b20(&o->h, o->owner->pos);
+            FxHandle_play(&o->h, o->owner->pos);
         }
     }
 }

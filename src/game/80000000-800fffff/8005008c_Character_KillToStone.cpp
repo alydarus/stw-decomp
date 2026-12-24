@@ -1,6 +1,6 @@
 /* Character_KillToStone @ 8005008c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL)
    AI-generated. Fighter reaction step (same fighter layout as 800501d0): nothing when dead; for kind 0x10 hands
-   the AI to fn_801e2a90; while stunned (falling, or mode 2/3) only a kind-0 falling fighter goes on, with the
+   the AI to CombatManager_post_note1000000; while stunned (falling, or mode 2/3) only a kind-0 falling fighter goes on, with the
    falling bit cleared; kinds 0x19/0x1a/0x12 stop; a knocked fighter (falling or mode 8) gets mode 0; when
    Character_ApplyDamage reports no health left, sets the three flinch bits at +0x24c and starts it (Activities_StartKilledToStone).
    The falling bit is read once (800500cc) and reused for the kind-0 test (80050100), so it is passed to the
@@ -44,7 +44,7 @@ struct Fighter {
 };
 
 extern "C" {
-void fn_801e2a90(void *ai, void *blast);
+void CombatManager_post_note1000000(void *ai, void *blast);
 int Character_ApplyDamage(Fighter *a, int health, Fighter *b, int k);
 void Activities_StartKilledToStone(Flinch *f);
 void Character_KillToStone(Fighter *a, void *blast, float dist2, float range);    /* the callers load f1 and f2 (80099588, 80099db8); not read here */
@@ -65,7 +65,7 @@ void Character_KillToStone(Fighter *a, void *blast, float, float)
     if (a->dead)
         return;
     if (a->char_type == 0x10) {
-        fn_801e2a90(a->ai, blast);
+        CombatManager_post_note1000000(a->ai, blast);
         return;
     }
     u8 fall = a->falling;

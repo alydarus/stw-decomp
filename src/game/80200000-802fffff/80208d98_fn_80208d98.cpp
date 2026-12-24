@@ -42,23 +42,23 @@ struct O {
     int x1304;
 };
 
-extern "C" u32 FUN_8019a390(Q *q, int key);
-extern "C" void fn_8019a8f8(const void *t, int n, int *out);
+extern "C" u32 SpriteStore_AllocSprite(Q *q, int key);
+extern "C" void SpriteSheet_GetFrameRect(const void *t, int n, int *out);
 
 extern "C" void fn_80208d98(O *o, int a, Q *q, const R *r, int b) {
     u32 i;
     int k = r->x14;
     o->x20 = q;
     for (i = 0; i < 0x50; i++) {
-        o->x24[i] = FUN_8019a390(q, k);
+        o->x24[i] = SpriteStore_AllocSprite(q, k);
         o->x1104[i] = q->get(o->x24[i]);
-        fn_8019a8f8(r, 0, &o->x1104[i]->buf->x100[o->x1104[i]->idx]);
+        SpriteSheet_GetFrameRect(r, 0, &o->x1104[i]->buf->x100[o->x1104[i]->idx]);
     }
     k = r->x30;
     for (; i < 0x78; i++) {
-        o->x24[i] = FUN_8019a390(q, k);
+        o->x24[i] = SpriteStore_AllocSprite(q, k);
         o->x1104[i] = q->get(o->x24[i]);
-        fn_8019a8f8(r->x1c, 3, &o->x1104[i]->buf->x100[o->x1104[i]->idx]);
+        SpriteSheet_GetFrameRect(r->x1c, 3, &o->x1104[i]->buf->x100[o->x1104[i]->idx]);
     }
     o->x12e4 = V4(0.0f, 0.0f, 0.0f);
     o->x12f4.x = 0.0f;

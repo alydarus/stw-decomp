@@ -28,7 +28,7 @@ struct Character {
 struct Activity { u32 flags; Character *owner; char p8[8]; int x10; };
 
 extern "C" void ActorAnimView_CaptureBlendPose(Playback *);
-extern "C" void FUN_800abb38(Playback *, Playback *);
+extern "C" void MatrixBlock_StartClip(Playback *, Playback *);
 
 static inline int current_state(const Character *owner)
 {
@@ -58,7 +58,7 @@ static inline void play(Character *owner, int state, float time, float speed, in
     } else {
         owner->animation.looping = 0;
     }
-    FUN_800abb38(&owner->animation, &owner->animation);
+    MatrixBlock_StartClip(&owner->animation, &owner->animation);
 }
 
 extern "C" void Activity_LyingMarker_AnimEnded(Activity *a)

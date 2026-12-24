@@ -14,7 +14,7 @@ struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; }
 struct S1e8 { char p[8]; f32 x8; };
 struct S188 { char p[0x1e8]; S1e8 *x1e8; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" float Rng_float(void *);
 extern "C" void Character_SetAllianceGroup(void *, int);
 extern "C" int sda_m6630;
@@ -53,7 +53,7 @@ struct Own {
         anim_frame_end = anim_frame + n;
         f32 t = 0.05f * (f32)anim_frame_end;
         anim_frame_err = t - anim_time_prev;
-        FUN_800abb38(xe0, xe0);
+        MatrixBlock_StartClip(xe0, xe0);
     }
 };
 struct Base_80311958 {

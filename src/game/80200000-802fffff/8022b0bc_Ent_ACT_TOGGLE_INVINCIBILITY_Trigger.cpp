@@ -48,7 +48,7 @@ struct EntityManager {
 };
 extern "C" {
 extern EntityManager D_8035b330;
-u8 FUN_800669d8(Entity *);       /* it and its parents are enabled */
+u8 Entity_is_enabled(Entity *);       /* it and its parents are enabled */
 void Entity_set_enabled(Entity *, u8 on);      /* Entity_set_enabled */
 void EntityManager_trigger(EntityManager *, int id, Entity *by);     /* triggers an entity */
 void fn_80066840(Entity *);     /* adds it to the list of active ones */
@@ -77,7 +77,7 @@ inline void Entity_8033ACB8::Take(Character *by) {
     Update();
 }
 void Entity_8033ACB8::Trigger(Entity *by) {
-    if (FUN_800669d8(this) && x34) {
+    if (Entity_is_enabled(this) && x34) {
         Character *c = by ? by->AsCharacter() : 0;
         taker = c;
         Take(c);

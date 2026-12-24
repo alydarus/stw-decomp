@@ -8,7 +8,7 @@ typedef float f32;
 struct Vec4 { f32 x, y, z, w; };
 struct Flash;
 extern "C" {
-u8 fn_80199c64(const f32 *radius, const Vec4 *center, const Vec4 *at);
+u8 DistanceFade_Update(const f32 *radius, const Vec4 *center, const Vec4 *at);
 u8 fn_80244744(Flash *);
 void fn_80244790(Flash *);
 }
@@ -21,5 +21,5 @@ struct Flash {
     void Hit(const Vec4 *at);
 };
 void Flash::Hit(const Vec4 *at) {
-    if (fn_80199c64(&radius, &center, at) && on && fn_80244744(this)) fn_80244790(this);
+    if (DistanceFade_Update(&radius, &center, at) && on && fn_80244744(this)) fn_80244790(this);
 }

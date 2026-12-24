@@ -16,9 +16,9 @@ extern void GXSetVtxDesc(int, int);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void fn_80220e98(O *);
 extern void fn_8024ff10(void);
-extern void fn_80081ce0(int, int, int, int);
+extern void Screen_FillColour(int, int, int, int);
 extern void fn_8008154c(char *);
-extern void fn_80081620(char *);
+extern void Camera_RestorePerspective(char *);
 extern void memset(void *, int, int);
 static inline void walk(int f) {
     O **a = lbl_803e05c0; unsigned *b = lbl_803e1560; unsigned *c = lbl_803e2500;
@@ -46,7 +46,7 @@ void fn_80220c58(void) {
     }
     if (D_803a64dc.xda == 0) fn_8024ff10();
     if (sda2_m3cc0 != sda_m654c) {
-        fn_80081ce0(0, 0, 0, (int)(sda2_m3cbc * sda_m654c));
+        Screen_FillColour(0, 0, 0, (int)(sda2_m3cbc * sda_m654c));
     }
     fn_8008154c(D_803849c8);
     GXClearVtxDesc();
@@ -63,5 +63,5 @@ void fn_80220c58(void) {
     }
     memset(lbl_803e2500, -1, 0x140);
     sda_m7c68 = 0;
-    fn_80081620(D_803849c8);
+    Camera_RestorePerspective(D_803849c8);
 }

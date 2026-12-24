@@ -1,6 +1,6 @@
 extern "C" { void fn_8026039c(); void fn_802603bc(); void fn_802603dc(); void fn_802603fc(); void fn_8026041c();
 int sprintf(char *, const char *, ...);
-void *fn_8006a260(void *, char *, int);
+void *EntityManager_find_by_name(void *, char *, int);
 float fn_8025f3dc(void *);
 void fn_8025d628(void *);
 extern char D_8035B330[]; }
@@ -30,7 +30,7 @@ struct Gb { char pad[0x753]; Bits f; };
 extern Gb D_80448BC0;
 struct G { char pad[0x14]; float v14, v18; char pad1c[8]; float v24, v28, v2c; char pad30[8]; float v38; };
 extern G D_803CC540;
-extern "C" void fn_801e3810(G *); extern "C" void fn_801e37b8(G *);
+extern "C" void Rage_roll_limit(G *); extern "C" void Rage_roll_value(G *);
 struct Sub { char pad[0x52]; short s52; };
 struct Own { virtual const char *name(); char pad4[0x231]; Bits v235; char pad236[0xda]; Sub *s310; };
 struct Pl { char pad[0xc8]; Own *c8; };
@@ -51,11 +51,11 @@ C_8033e1b0::C_8033e1b0(int a, Own *b, int c, int d) : B_8031ccf0(a, b, c, d) {
     static float s3 = 0.225f;
     D_803CC540.v14 = s0;
     D_803CC540.v18 = s1;
-    fn_801e3810(&D_803CC540);
+    Rage_roll_limit(&D_803CC540);
     D_803CC540.v24 = s2;
     D_803CC540.v28 = s3;
     D_803CC540.v38 = 0.0f;
-    fn_801e37b8(&D_803CC540);
+    Rage_roll_value(&D_803CC540);
     D_803CC540.v2c = 1.0f;
     int z = 0;
     a2c->v235.b7 = z;
@@ -66,7 +66,7 @@ C_8033e1b0::C_8033e1b0(int a, Own *b, int c, int d) : B_8031ccf0(a, b, c, d) {
         for (char i = 0; i < 5; i++) {
             char buf[0x40];
             sprintf(buf, "%s_m%d", a2c->name(), i + 1);
-            arr68[i] = fn_8006a260(D_8035B330, buf, 1);
+            arr68[i] = EntityManager_find_by_name(D_8035B330, buf, 1);
             v7c.b1 = v7c.b1 | (arr68[i] != 0);
         }
         D_80448BC0.f.b1 = 1;

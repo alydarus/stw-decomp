@@ -46,8 +46,8 @@ extern "C" {
 extern Pos D_8038d1b4[];
 extern Match *sda_m7708;
 extern f32 sda_m7528;
-int fn_801ede28(void *);
-int fn_801ede20(void *);
+int PowerState_get_meter_threshold(void *);
+int PowerState_get_meter(void *);
 }
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
@@ -167,9 +167,9 @@ void PowerGauge_Init(Row *o, Slot **tab, int first, u32 idx)
     s->setColor(j, 0x80, 0x80, 0x80, 0x80);
     o->x28 = sda_m7528;
     o->x18 = My_sqrtf((f32)(o->x14 * o->x14) / 2.0f);
-    o->x20 = fn_801ede28(sda_m7708->xc0);
+    o->x20 = PowerState_get_meter_threshold(sda_m7708->xc0);
     o->x1c = o->x20 * 4 / 3;
-    o->x24 = fn_801ede20(sda_m7708->xc0);
+    o->x24 = PowerState_get_meter(sda_m7708->xc0);
     if (o->x24 >= o->x20) { o->x30 = 0x20; o->x31 = 0x40; } else { o->x30 = 0; o->x31 = 0; }
     o->x32 = 0;
 }

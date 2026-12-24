@@ -29,7 +29,7 @@ struct Task {
 
 extern "C" {
 void ActorAnimView_CaptureBlendPose(ActorAnimView *);
-void FUN_800abb38(ActorAnimView *, ActorAnimView *);
+void MatrixBlock_StartClip(ActorAnimView *, ActorAnimView *);
 void Activity_8031C08C_Resume(Task *t);
 }
 

@@ -6,7 +6,7 @@ typedef unsigned char u8;
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 struct PointLight;
-extern "C" void fn_800657d4(PointLight *);
+extern "C" void PointLight_ReleaseId(PointLight *);
 struct PointLight {
     char p0[0x24];
     u8 x24;
@@ -14,5 +14,5 @@ struct PointLight {
     ~PointLight();
 };
 PointLight::~PointLight() {
-    if (x24) fn_800657d4(this);
+    if (x24) PointLight_ReleaseId(this);
 }

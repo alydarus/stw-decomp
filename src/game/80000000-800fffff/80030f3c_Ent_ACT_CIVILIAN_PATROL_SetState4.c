@@ -3,7 +3,7 @@
 /* Xbox pair 0x91110 (thiscall): the same fields sit 0x10 higher there (+0xc4, +0xcc, +0xd0, +0xac, +0xa8).
  * fn_80206120(Rnd *, int): GC 80206120 forwards r3/r4 to 8007c1dc, which advances the seed word at +0 and
  * returns an int in [0, max]; Xbox 0x107b60 takes the generator in ecx and 0x3c on the stack, result in eax.
- * fn_801d2df0 takes the object read at +0xc0 (Xbox 0x1225c0 gets +0xd0 in ecx). */
+ * Ent_GENERIC_CHAT_MANAGER_play_start takes the object read at +0xc0 (Xbox 0x1225c0 gets +0xd0 in ecx). */
 #include "match/ctx.h"
 
 typedef struct Rnd {
@@ -30,13 +30,13 @@ typedef struct Obj {
 extern T0 D_80360434;
 extern f32 sda_m77c0;
 extern Rnd sda_m6630;
-extern void fn_801d2df0(void *p);
+extern void Ent_GENERIC_CHAT_MANAGER_play_start(void *p);
 extern int Rng_int(Rnd *r, int max);
 
 void Ent_ACT_CIVILIAN_PATROL_SetState4(Obj *self) {
     self->state = 4;
     if (self->chatting != 0) {
-        fn_801d2df0(self->chat_manager);
+        Ent_GENERIC_CHAT_MANAGER_play_start(self->chat_manager);
         self->x9c = 0;
         sda_m77c0 = D_80360434.x0;
     } else {

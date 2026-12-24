@@ -8,7 +8,7 @@ typedef struct Sys { u8 pad0[4]; u16 cap; u16 n; Item *items; Item **arr; u8 x10
 void fn_80293d38(void);
 void fn_80268d78(void *);
 void __destroy_new_array(void *, void *);
-void fn_80199f24(u8 *);
+void SpriteStore_Free(u8 *);
 
 void fn_802933bc(Sys *s) {
     if (s->items != NULL) {
@@ -19,5 +19,5 @@ void fn_802933bc(Sys *s) {
         fn_80268d78(s->arr);
         s->arr = NULL;
     }
-    fn_80199f24(s->x10);
+    SpriteStore_Free(s->x10);
 }

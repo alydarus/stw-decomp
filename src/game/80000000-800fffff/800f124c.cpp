@@ -30,9 +30,9 @@ void TextManager_RemoveText(TextPrinter *, int text, int font);    /* takes a te
 Font *fn_80100574(TextPrinter *, int font);
 int Font_PrintText(Font *, const char *, Vector *at, Extent *, Colour *, int align, int, float size, float);
 char *Font_FindLineEnd(Font *, char *, u32 width, u32 *, float size);    /* where the next line starts */
-void fn_800ff4b8(Vector *, float x, float y, float z);
-String *fn_800f4c6c(void *, int number);
-void fn_800f4438(Screen *, int, int);
+void V3_Set(Vector *, float x, float y, float z);
+String *MenuScreen_FindNamedItem(void *, int number);
+void Frontend_SetFakeBool(Screen *, int, int);
 void Font_SetVerticalClip(float top, float bottom);    /* texts are cut off outside these lines */
 void Font_ResetVerticalClip();
 }
@@ -105,7 +105,7 @@ void Label::Draw(Label *chosen) {
             StringNumber *n = NumberFor(chosen);
             if (!n) n = number[0];
             if (shownNumber != n->number) {
-                String *found = fn_800f4c6c(strings, n->number);
+                String *found = MenuScreen_FindNamedItem(strings, n->number);
                 if (found) {
                     shownNumber = n->number;
                     text = found->text;
@@ -129,7 +129,7 @@ void Label::Draw(Label *chosen) {
             }
             half = size / 2.0f;
             Vector at;
-            fn_800ff4b8(&at, x / 65536 + 2, sda_m74e0->scaleY * (y / 65536 + half), 0.0f);
+            V3_Set(&at, x / 65536 + 2, sda_m74e0->scaleY * (y / 65536 + half), 0.0f);
             Colour colour = {0, 0, 0, 0};
             colour.r = red / 65536;
             colour.g = green / 65536;
@@ -146,7 +146,7 @@ void Label::Draw(Label *chosen) {
             if (tall > box.height) {
                 /* too long for the box: scrolls */
                 Remove();
-                fn_800f4438(sda_m74e0, 6, 1);
+                Frontend_SetFakeBool(sda_m74e0, 6, 1);
                 char *all = text;
                 Font_SetVerticalClip(1.0f + (at.y - half), at.y + box.height - half - 2.0f);
                 scrolled += sda_m74e0->scroll;

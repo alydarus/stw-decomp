@@ -120,7 +120,7 @@ struct Brain {
 extern "C" {
 extern char D_8035b330[];
 Thing *EntityManager_get_entity_mapped(char *, void *);
-void fn_800a1580(Stats **, Fighter *);
+void Tactics_LeaveGroup(Stats **, Fighter *);
 u8 fn_800a1a44(Stats **);
 void fn_801271a0(Brain *);
 u8 fn_80129a84(Brain *, Fighter *);
@@ -167,7 +167,7 @@ static inline void DropTarget(Brain *o) {
         o->flags74.a2 = 0;
     }
     if (o->target) {
-        fn_800a1580(&o->target->stats, o->owner);
+        Tactics_LeaveGroup(&o->target->stats, o->owner);
         t = o->target;
         if (t->attacker_num_sum > (u32)o->owner->stats->effective_attacker_num) t->attacker_num_sum = t->attacker_num_sum - o->owner->stats->effective_attacker_num;
         else t->attacker_num_sum = 0;

@@ -8,7 +8,7 @@ extern int sda_m7430, sda_m7438, sda_m7448;    /* counts */
 extern void *sda_m7408, *sda_m7414, *sda_m741c, *sda_m7428;
 extern "C" {
 void fn_8023de64(void);
-void fn_80084b64(void);
+void TextureSets_FreeAll(void);
 void fn_80268d78(void *);
 }
 extern "C" void MaterialDatabase_free(void *unused) {
@@ -20,5 +20,5 @@ extern "C" void MaterialDatabase_free(void *unused) {
     if (sda_m741c) fn_80268d78(sda_m741c);
     if (sda_m7414) fn_80268d78(sda_m7414);
     if (sda_m7408) fn_80268d78(sda_m7408);
-    fn_80084b64();
+    TextureSets_FreeAll();
 }

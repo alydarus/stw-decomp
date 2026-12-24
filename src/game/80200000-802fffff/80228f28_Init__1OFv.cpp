@@ -101,7 +101,7 @@ extern "C" SlotTables D_80359ce0;
 extern "C" char D_8035b330[];
 extern "C" char D_8038d280[];
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
-extern "C" void init_if_ready_b(Helper *, int, int);
+extern "C" void FxHandle_attach_by_id(Helper *, int, int);
 
 struct B0 {
     char p0[0x40];
@@ -145,7 +145,7 @@ void O::Init()
     xec = EntityManager_get_entity_mapped(D_8035b330, xcc);
     if (fn_80229acc(this)) {
         helper = new (&D_8033a788, D_80308b20 + 0x172, 0x33, 4) Helper;
-        init_if_ready_b(helper, 0x3b, 0);
+        FxHandle_attach_by_id(helper, 0x3b, 0);
     }
     Ident(&m);
     m.SetRotY(rot_y);

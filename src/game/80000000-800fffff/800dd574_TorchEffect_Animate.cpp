@@ -17,7 +17,7 @@ struct H {
 struct P { char p0[0x14]; H *x14; char p18[4]; f32 x1c; char p20[0x40 - 0x20]; f32 x40; };
 struct Tex { u8 p0[8]; u16 x8; f32 xc, x10; };
 
-extern "C" void fn_8019a8f8(const Tex *, u16, C4 *);
+extern "C" void SpriteSheet_GetFrameRect(const Tex *, u16, C4 *);
 
 extern "C" void TorchEffect_Animate(P *o, u8 a, const Tex *tex)
 {
@@ -28,7 +28,7 @@ extern "C" void TorchEffect_Animate(P *o, u8 a, const Tex *tex)
         o->x1c += step;
         int frame = rndi(o->x1c) & 15;
         C4 *uv = h->x0->uv;
-        fn_8019a8f8(tex, frame, uv + h->x6);
+        SpriteSheet_GetFrameRect(tex, frame, uv + h->x6);
         h->colp()->a = alpha;
     }
 }

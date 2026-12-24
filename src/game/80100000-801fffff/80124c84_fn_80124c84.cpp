@@ -1,5 +1,5 @@
 /* fn_80124c84 @ 80124c84  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * Low-health cue: reports the hero's health, stance and FUN_801ede20 level to Display_Update, silences the cue at
+ * Low-health cue: reports the hero's health, stance and PowerState_get_meter level to Display_Update, silences the cue at
  * +0xb0 while D_804575a0 is owned or the menu state is open, and when health is at or below a fifth of the
  * maximum (+0x310 -> +0x52) starts or refreshes the cue unless it is blocked (health 0, owner, menu, sda_m7068).
  * Prototypes: SoundStream_is_active returns a byte (clrlwi. after each call, 0x80124d6c); the last argument of
@@ -105,9 +105,9 @@ extern void *sda_m7504;
 extern Hero_80124c84 *sda_m7708;
 extern Lock_80124c84 sda_m7068;
 
-extern "C" s32 fn_801ede20(Body_80124c84 *b);
+extern "C" s32 PowerState_get_meter(Body_80124c84 *b);
 extern "C" void Display_Update(void *t, int a, int b, int c, u8 skip);
-extern "C" void fn_80180180(Cue_80124c84 *c);
+extern "C" void FxHandle2D_stop(Cue_80124c84 *c);
 extern "C" void fn_8017fec0(Cue_80124c84 *c);
 extern "C" void near2_8017fdf8(Cue_80124c84 *c);
 extern "C" void init_if_ready_a(Cue_80124c84 *c, s32 a, s32 b);
@@ -127,11 +127,11 @@ extern "C" void fn_80124c84(Owner_80124c84 *o, u8 skip)
     Hero_80124c84 *h = D_80358f58.hero;
     u32 hp = h->health;
     s16 stance = h->body->stance;
-    s32 lv = fn_801ede20(h->body);
+    s32 lv = PowerState_get_meter(h->body);
     Display_Update(sda_m7504, hp, stance, lv, skip);
     if (D_804575a0.owner || menuOpen()) {
         if (o->cue.voice && o->cue.playing())
-            fn_80180180(&o->cue);
+            FxHandle2D_stop(&o->cue);
     }
     Stamina_80124c84 *st = sda_m7708->stamina;
     s16 now = sda_m7708->health;
@@ -140,7 +140,7 @@ extern "C" void fn_80124c84(Owner_80124c84 *o, u8 skip)
     if (now <= low) {
         if (hp == 0) {
             if (o->cue.voice && o->cue.playing())
-                fn_80180180(&o->cue);
+                FxHandle2D_stop(&o->cue);
         } else if (!D_804575a0.owner && !menuOpen() && !locked()) {
             if (o->cue.voice) {
                 if (!o->cue.playing())
@@ -155,6 +155,6 @@ extern "C" void fn_80124c84(Owner_80124c84 *o, u8 skip)
         }
     } else {
         if (o->cue.voice && o->cue.playing())
-            fn_80180180(&o->cue);
+            FxHandle2D_stop(&o->cue);
     }
 }

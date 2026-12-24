@@ -4,8 +4,8 @@ typedef unsigned char u8;
 typedef struct { char p[0x204]; int x204; char p208[0x218 - 0x208]; int handles[32];    /* released while valid: 80194268 tests, 80193e28 releases */ char rest[0x2a0 - 0x298]; } E;
 typedef struct { int x0; int x4; E *x8; E **xc; } O;
 extern void *sda_m6a54;
-extern u8 neg_minus_one(void *, int);
-extern void fn_80193e28(void *, int *);
+extern u8 SpriteEffectsManager_IsValidHandle(void *, int);
+extern void SpriteEffectsManager_RemoveEffect(void *, int *);
 static inline void rel(O *o, int idx, int z) {
     int *p;
     E *e;
@@ -13,8 +13,8 @@ static inline void rel(O *o, int idx, int z) {
     e = &o->x8[idx];
     for (; i < 32; i++) {
         p = &((int *)e->handles)[i];
-        if (!neg_minus_one(sda_m6a54, *p)) break;
-        fn_80193e28(sda_m6a54, p);
+        if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *p)) break;
+        SpriteEffectsManager_RemoveEffect(sda_m6a54, p);
     }
     e->x204 = 3;
 }

@@ -12,7 +12,7 @@ struct Entity_8033ACB8 {
 };
 
 extern char D_8033ACB8[];
-void fn_8018109c(struct Sound *);
+void FxHandle_stop(struct Sound *);
 void __dt__15Entity_8033AA88Fv(void *, s16);
 void fn_80268d78(void *);
 
@@ -20,7 +20,7 @@ struct Entity_8033ACB8 *fn_8022a518(struct Entity_8033ACB8 *entity, s16 release)
     if (entity) {
         entity->vtable = D_8033ACB8;
         if (entity->sound) {
-            fn_8018109c(entity->sound);
+            FxHandle_stop(entity->sound);
             fn_80268d78(entity->sound);
             entity->sound = NULL;
         }

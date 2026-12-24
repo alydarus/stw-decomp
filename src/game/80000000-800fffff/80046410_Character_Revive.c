@@ -19,8 +19,8 @@ typedef struct O {
 typedef struct G { char p[0x350]; int per_type[1]; } G;
 extern G D_80358f58;
 extern void Character_SetHeldMissile(O *, int);
-extern void fn_8006da6c(void *, O *, void *);
-extern void fn_8006e4c4(void *, O *, void *);
+extern void GridElement_touch_triggers_player(void *, O *, void *);
+extern void GridElement_touch_triggers(void *, O *, void *);
 extern void Tactics_Reset(P **);
 extern void Character_SetAllianceGroup(O *, u8);
 void Character_Revive(O *o) {
@@ -43,8 +43,8 @@ void Character_Revive(O *o) {
         if (o->flags23a.a0) {
             o->health_hp = o->stats->max_health;
             t = o->cell;
-            if (o->char_type == 0) fn_8006da6c(t, o, o->pos);
-            fn_8006e4c4(t, o, o->pos);
+            if (o->char_type == 0) GridElement_touch_triggers_player(t, o, o->pos);
+            GridElement_touch_triggers(t, o, o->pos);
             return;
         }
         Tactics_Reset(&o->stats);
@@ -75,7 +75,7 @@ void Character_Revive(O *o) {
         o->wall_time = 0.0f;
         o->slope_time = 0.0f;
         t = o->cell;
-        if (o->char_type == 0) fn_8006da6c(t, o, o->pos);
-        fn_8006e4c4(t, o, o->pos);
+        if (o->char_type == 0) GridElement_touch_triggers_player(t, o, o->pos);
+        GridElement_touch_triggers(t, o, o->pos);
     }
 }

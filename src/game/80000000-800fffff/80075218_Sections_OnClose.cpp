@@ -10,9 +10,9 @@
 
 struct Sys { char p0[0xd8]; u32 xd8; };
 extern char D_802ef4d8[];
-extern "C" int fn_800071d0(void);
+extern "C" int WString_CompactHeap(void);
 extern "C" char *fn_80007678(int a);
-extern "C" u32 fn_80008d10(int a);
+extern "C" u32 WString_TrimHandles(int a);
 extern "C" void Debug_Printf(const char *, ...);
 extern "C" void fn_80268f30(void);
 extern "C" void fn_8026918c(void);
@@ -20,9 +20,9 @@ extern "C" char *fn_80269380(unsigned v);
 extern "C" void fn_80269188(void);
 
 extern "C" void Sections_OnClose(Sys *sys, u8 quiet) {
-    fn_800071d0();
+    WString_CompactHeap();
     u8 ok = fn_80007678(0x4000) != 0;
-    u32 st = fn_80008d10(1);
+    u32 st = WString_TrimHandles(1);
     if (!ok) {
         Debug_Printf(&D_802ef4d8[0x21f]);    /* "Couldn't compress UNI_STRING table to minimum size of 16K - Gil\n" */
         for (;;) {}

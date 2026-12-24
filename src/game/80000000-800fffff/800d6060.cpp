@@ -36,7 +36,7 @@ extern void fn_800d5e48(void), fn_800d5ef8(void), fn_800d5f50(void), fn_800d5fc0
 /* the lines of a menu, with the constructor and destructor that belong to it (800d88e0, 800d8934) */
 struct OwnedLines : MenuLines { OwnedLines() { items = 0; count = 0; } ~OwnedLines(); };
 extern "C" void IntArray_Allocate(MenuLines *, int, const char *);
-extern "C" void fn_800a93c0(char *, SpriteSlot *, int);
+extern "C" void SpriteManager_NewKeySetOfKind(char *, SpriteSlot *, int);
 /* a menu: the screen it goes back to, its lines (800d3bdc); PositionMenu: 800d4f24 */
 struct Menu { char p0[4]; SpriteSlot *slot; u32 index; char pc[0x2c - 0xc]; Menu(Menu *back, MenuItem **items, u8 count); };
 struct PositionMenu : Menu { char p2c[0x34 - 0x2c]; PositionMenu(Menu *back); };
@@ -89,7 +89,7 @@ static inline void Next(u32 &slot, u32 &sprite) { if (++sprite == 0x10) { slot =
 static inline void CreateSprites(InGameMenu *menu, int page) {
     PageArray_Alloc(&menu->sprites, 3, "in game menu spritelists");
     for (u8 i = 0; i < menu->sprite_count; i++) {
-        fn_800a93c0(D_8038b774, &menu->sprites[i], page);
+        SpriteManager_NewKeySetOfKind(D_8038b774, &menu->sprites[i], page);
         for (u8 k = 0; k < 16; k++) {
             SpriteSlot &slot = menu->sprites[i];
             (slot.block->vertex + slot.first)[k].size = -1;

@@ -1,5 +1,5 @@
 /* fn_80197efc @ 80197efc  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
-   Its address is taken at 0x80192930, in SpriteEffectsManager_reset. */
+   Its address is taken at 0x80192930, in SpriteEffectsManager_ctor. */
 #include "match/ctx.h"
 
 typedef struct {

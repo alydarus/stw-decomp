@@ -35,7 +35,7 @@ static const char *const pre_8030daf8[] = {
 };
 struct C_803306d8 { char pad0[0x20]; C_803306d8(); };
 struct V { int a, b; };
-extern "C" void fn_801d1ed0(C_803306d8 *, V *);
+extern "C" void Ent_CONVERSATION_init(C_803306d8 *, V *);
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_8033E328[];
@@ -50,6 +50,6 @@ extern "C" C_803306d8 *fn_80270a04(char *self, S80270a04 **argp) {
     V v;
     v.a = s->x38;
     v.b = s->x3c;
-    fn_801d1ed0(o, &v);
+    Ent_CONVERSATION_init(o, &v);
     return o;
 }

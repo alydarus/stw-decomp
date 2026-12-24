@@ -8,7 +8,7 @@
    Glyphs are cut at the top edge (sda13_m74b8) and the bottom edge (sda13_m7ef8). Returns 0 when the pages are full.
    TexRect: default constructor 0x800a96cc (0, 0, 0xff, 0xff) and empty destructor 0x80078a4c, which lies in the code of
    this unit. The 16 rectangles at +0x100 of a sprite block use both (800a91e4, 800a9138). The colours at +0x140 have neither.
-   fn_800a9590 returns the rectangle by value: its address is passed first, in r3, before the font (r4) and the number
+   Atlas_GetCellRect returns the rectangle by value: its address is passed first, in r3, before the font (r4) and the number
    (r5, u32 as in the matched 800a9590). So the default constructor does not run here, as the DOL shows.
    Index() is the accessor of the sprite number, used at both places outside Font that read it. */
 typedef signed char s8;
@@ -59,7 +59,7 @@ struct Page {
     u8 *Depths() { return Block()->Depths() + first; }
 };
 struct Font;
-extern "C" TexRect fn_800a9590(const Font *, u32);
+extern "C" TexRect Atlas_GetCellRect(const Font *, u32);
 struct Font {
     char p0[0x24];
     char space;
@@ -141,7 +141,7 @@ extern "C" u8 Font_WriteLine(Font *o, const char *s, const Vector3 *pos, Run *ou
                 s += 2;
             } else {
                 float w = o->Width(c, scale);
-                TexRect cut = fn_800a9590(o, (u8)(*s++ - 0x20));
+                TexRect cut = Atlas_GetCellRect(o, (u8)(*s++ - 0x20));
                 u32 i = o->Index();
                 colours[i] = o->colour;
                 Vector4 at = p + Vector4(0.5f * w, o->Height(c, scale), 0.0f);

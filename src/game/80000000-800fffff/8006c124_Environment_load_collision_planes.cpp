@@ -64,9 +64,9 @@ void fn_8000ba74(PackedFile *, int);
 void Close__10PackedFileFv(PackedFile *);
 void fn_80007d68(Str *, const char *);
 char *fn_80008ab0(Str *);
-void fn_80007fb4(Str *, int);
+void WString_dtor(Str *, int);
 void Environment_free_collision_planes(Grid *);
-void fn_8006c684(Grid *);
+void Environment_link_hulls(Grid *);
 void fn_8006b7dc(void *, u32, char *);
 void fn_8006c740(void *, int, char *);
 void fn_8006c6e8(void *, int, char *);
@@ -131,7 +131,7 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
     PackedFile file;
     fn_80007d68(&tmp, path);
     file.OpenRead(fn_80008ab0(&tmp));
-    fn_80007fb4(&tmp, -1);
+    WString_dtor(&tmp, -1);
     file.Read(&ver, 4);
     ver = Swap(ver);
     if (ver != 2) {
@@ -179,7 +179,7 @@ extern "C" void Environment_load_collision_planes(Grid *o) {
             m++;
         }
     }
-    fn_8006c684(o);
+    Environment_link_hulls(o);
     fn_800dc7fc(&sda_m70d8);
     fn_80268d78(buf);
     Close__10PackedFileFv(&file);

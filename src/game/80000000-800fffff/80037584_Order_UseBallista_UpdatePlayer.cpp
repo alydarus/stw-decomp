@@ -10,7 +10,7 @@
  * Called from 8003712c inside the published 80036f3c.
  * - Pad tests: the same inlined block six times (first 800375c0..80037614): record x4 < 0 = no pad, *x0 = pad number times
  *   the 12-byte records of D_80385970 (this frame) and D_80385940 (last frame). The published 8002bec8 has the same block.
- * - The pad helpers return bool: 80037688 passes the 0/1 to fn_80191a78 with no clrlwi, and 80191a78 only stores that byte
+ * - The pad helpers return bool: 80037688 passes the 0/1 to Ent_BALLISTA3_SetFireHeld with no clrlwi, and 80191a78 only stores that byte
  *   at +0x1b2.
  * - playing(): "is this sound handle still live", expanded three times; same body as in the published 80037ec8.
  * - release(): the block at the end is the one of the published 80036f3c (flag +0x1c, owner +0x239, 800666ac, 800440ec).
@@ -97,26 +97,26 @@ extern char D_803d5988[];
 extern SceneLighting D_8038d9e0;
 extern void *sda_m7538;
 void Order_UseBallista_AimWithStick(GrabState *g);
-u8 fn_801919c4(Class_v8032e4c4 *v);
-void fn_8019194c(Class_v8032e4c4 *v);
-void fn_80191a78(Class_v8032e4c4 *v, bool on);
-u8 fn_80191a50(Class_v8032e4c4 *v);
-void fn_80191a80(Class_v8032e4c4 *v);
-void fn_8018072c(Sound *s, const V4 *at);
+u8 Ent_BALLISTA3_HasLoad(Class_v8032e4c4 *v);
+void Ent_BALLISTA3_StartReload(Class_v8032e4c4 *v);
+void Ent_BALLISTA3_SetFireHeld(Class_v8032e4c4 *v, bool on);
+u8 Ent_BALLISTA3_CanFire(Class_v8032e4c4 *v);
+void Ent_BALLISTA3_Fire(Class_v8032e4c4 *v);
+void FxHandle_update(Sound *s, const V4 *at);
 void fn_8015a14c(int kind, const V4 *at, int variant);
 int fn_801596c4(int kind, int col);
 void fn_801806ac(Sound *s, int id);
 u8 fn_80264810(Stream *s);
-void fn_8018109c(Sound *s);
-void fn_80180b20(Sound *s, const V4 *at);
+void FxHandle_stop(Sound *s);
+void FxHandle_play(Sound *s, const V4 *at);
 int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out);
 void Order_UseBallista_Fire(GrabState *g, const V4 *d);
-void fn_801f71d0(char *o, Fighter *f, const V4 *start, const V4 *from, const V4 *to);
-void fn_801f71f4(char *o);
+void EffectSet_update_beam(char *o, Fighter *f, const V4 *start, const V4 *from, const V4 *to);
+void EffectSet_stop_beam(char *o);
 void Character_RumbleShort(Fighter *f);
 void SceneLighting_SetAlpha(SceneLighting *l, u8 alpha);
 void SceneLighting_RestoreColour(SceneLighting *l);
-void fn_80191f9c(f32 t);
+void BallistaCamera_SetPullBack(f32 t);
 void Entity_trigger_self(GrabState *g);
 void Character_SetOrder(Fighter *f, void *target, u8 flag);
 void Order_UseBallista_UpdatePlayer(GrabState *g);
@@ -205,24 +205,24 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
     if (g->fighter->f234.f02) return;
     Order_UseBallista_AimWithStick(g);
     PadInput **pad = g->fighter->progress->input;
-    if (pad_08_new(*pad) && fn_801919c4(g->victim)) fn_8019194c(g->victim);
-    fn_80191a78(g->victim, pad_01_held(*pad));
+    if (pad_08_new(*pad) && Ent_BALLISTA3_HasLoad(g->victim)) Ent_BALLISTA3_StartReload(g->victim);
+    Ent_BALLISTA3_SetFireHeld(g->victim, pad_01_held(*pad));
     if (g->victim->x44 == 2) {
-        fn_8018072c(&g->xd0, &g->fighter->pos);
-        fn_8018072c(&g->xe0, &g->fighter->pos);
-        fn_8018072c(&g->xf0, &g->fighter->pos);
+        FxHandle_update(&g->xd0, &g->fighter->pos);
+        FxHandle_update(&g->xe0, &g->fighter->pos);
+        FxHandle_update(&g->xf0, &g->fighter->pos);
     }
-    if (pad_01_new(*pad) && fn_80191a50(g->victim) && g->victim->x44 == 2) {
+    if (pad_01_new(*pad) && Ent_BALLISTA3_CanFire(g->victim) && g->victim->x44 == 2) {
         fn_8015a14c(0x23, &g->fighter->pos, 0);
         g->x100 = 0.2f + D_80360434[0];
     }
-    if (pad_01_held(*pad) && fn_80191a50(g->victim)) {
+    if (pad_01_held(*pad) && Ent_BALLISTA3_CanFire(g->victim)) {
         if (g->victim->x44 == 2) {
             if (g->xd0.x4 == 0) fn_801806ac(&g->xd0, fn_801596c4(0x24, 0));
             if (g->xd0.x4 != 0 && !playing(&g->xd0) && D_80360434[0] >= g->x100) {
                 g->x100 = 0.0f;
-                fn_8018109c(&g->xd0);
-                fn_80180b20(&g->xd0, &g->fighter->pos);
+                FxHandle_stop(&g->xd0);
+                FxHandle_play(&g->xd0, &g->fighter->pos);
             }
         }
         V4 hit;
@@ -236,25 +236,25 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
             Order_UseBallista_Fire(g, &d);
         } else {
             V4 from = g->victim->x174[g->victim->x1b8];
-            fn_801f71d0(D_803d5988, g->fighter, &start, &from, &hit);
+            EffectSet_update_beam(D_803d5988, g->fighter, &start, &from, &hit);
         }
-        fn_80191a80(g->victim);
+        Ent_BALLISTA3_Fire(g->victim);
         Character_RumbleShort(g->fighter);
     } else {
         g->x100 = 0.0f;
         if (g->victim->x44 == 2) {
-            fn_801f71f4(D_803d5988);
-            if (playing(&g->xd0)) fn_8018109c(&g->xd0);
-            if (pad_01_held(*pad) && !fn_80191a50(g->victim)) {
+            EffectSet_stop_beam(D_803d5988);
+            if (playing(&g->xd0)) FxHandle_stop(&g->xd0);
+            if (pad_01_held(*pad) && !Ent_BALLISTA3_CanFire(g->victim)) {
                 if (g->xe0.x4 == 0) fn_801806ac(&g->xe0, fn_801596c4(0x25, 0));
-                if (g->xe0.x4 != 0 && !playing(&g->xe0)) fn_80180b20(&g->xe0, &g->fighter->pos);
+                if (g->xe0.x4 != 0 && !playing(&g->xe0)) FxHandle_play(&g->xe0, &g->fighter->pos);
             }
         }
     }
     u8 alpha = 0x80 - (int)(4.0f * (128.0f * g->x84));
     if (alpha > 0x80) alpha = 0x80;
     SceneLighting_SetAlpha(&D_8038d9e0, alpha);
-    fn_80191f9c(4.0f * g->x84);
+    BallistaCamera_SetPullBack(4.0f * g->x84);
     if (g->x80) {
         g->x84 += 8.0f * D_80360434[1];
         if (g->x84 > 0.1f) g->x80 = 0;

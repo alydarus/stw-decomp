@@ -5,19 +5,19 @@ typedef struct E { bool flag; char p[3]; float t; int pad; int h; int k; } E;
 typedef struct L { int p0; int cnt; int p1; E **items; } L;
 extern int g1_; extern int D_8047922c;
 extern "C" float Rng_float(int *);
-extern "C" u8 neg_minus_one(int, int);
-extern "C" void fn_80194014(int, int *, int);
-extern "C" int fn_801952e8(int, int);
+extern "C" u8 SpriteEffectsManager_IsValidHandle(int, int);
+extern "C" void SpriteEffectsManager_StopEffect(int, int *, int);
+extern "C" int SpriteEffectsManager_StartMinataurSnort(int, int);
 static inline bool upd(E *e, float dt) {
     e->t -= dt;
     if (e->t <= 0.0f) {
         if (e->flag) {
             e->t = 0.5f * Rng_float(&g1_) + 2.0f;
-            if (neg_minus_one(D_8047922c, e->h)) fn_80194014(D_8047922c, &e->h, 1);
+            if (SpriteEffectsManager_IsValidHandle(D_8047922c, e->h)) SpriteEffectsManager_StopEffect(D_8047922c, &e->h, 1);
             return false;
         } else {
             e->t = 0.049999997f * Rng_float(&g1_) + 0.2f;
-            e->h = fn_801952e8(D_8047922c, e->k);
+            e->h = SpriteEffectsManager_StartMinataurSnort(D_8047922c, e->k);
             e->flag = !e->flag;
         }
     }

@@ -2,11 +2,11 @@
  * No close twin; written from the binary. When bits 0x40 and 0x04 of +0x3c are set, a local angle (r13-0x70c0) is
  * lowered by 0.2 and wrapped to one turn (wrap() from the shared include/game/inl_shared.h), and a scale/translate
  * matrix (scale +0x20 on x and z, position +0x0, +0x4 + 1, +0x8) is copied to +0x54 and +0xa8, each followed by
- * fn_800808b8 on the pair before it (+0x40/+0x4c, +0x94/+0xa0). The angle is built on first use behind a guard byte
+ * DrawList_AddTransformed on the pair before it (+0x40/+0x4c, +0x94/+0xa0). The angle is built on first use behind a guard byte
  * (r13-0x70bc), which only a C++ local static with a dynamic initialiser gives, so it is a small class with a
  * constructor and the file is C++ (the old file was C and wrote the guard by hand).
  * GC 800808b8 uses its first input as a read-only source; each call passes both member addresses immediately preceding a matrix.
- * GC 800de1b8 calls fn_800808b8 at 800808b8.
+ * GC 800de1b8 calls DrawList_AddTransformed at 800808b8.
  */
 #include "match/ctx.h"
 #include "include/game/inl_shared.h"
@@ -43,7 +43,7 @@ struct S_sda_m70c0 {
     S_sda_m70c0() { x0 = 0.0f; }
 };
 
-extern "C" void fn_800808b8(const void *a, void *b);
+extern "C" void DrawList_AddTransformed(const void *a, void *b);
 
 extern "C" void AreaAttack_Draw(O_800de05c *o) {
     if (o->b3c_40 && o->b3c_04) {
@@ -68,8 +68,8 @@ extern "C" void AreaAttack_Draw(O_800de05c *o) {
         mt.e[1][3] += y;
         mt.e[2][3] += o->x8;
         o->x54 = mt;
-        fn_800808b8(o->x40, o->x4c);
+        DrawList_AddTransformed(o->x40, o->x4c);
         o->xa8 = mt;
-        fn_800808b8(o->x94, o->xa0);
+        DrawList_AddTransformed(o->x94, o->xa0);
     }
 }

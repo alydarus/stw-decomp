@@ -23,6 +23,6 @@ static inline void play(ActorType *e, int id, f32 start, f32 spd, u8 loop)
         e->anim.loop_end_frame = e->anim.frame + 2;
         e->anim.loop_duration = frame_time(e->anim.loop_end_frame) - e->anim.loop_start;
     }
-    FUN_800abb38(&e->anim, &e->anim);
+    MatrixBlock_StartClip(&e->anim, &e->anim);
 }
 #endif

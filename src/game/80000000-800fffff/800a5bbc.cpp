@@ -69,12 +69,12 @@ extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
 extern "C" f32 Rng_float(int *);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
-extern "C" void fn_8000f84c(f32 *, Owner *, V4 *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
+extern "C" void Character_SetBowPitch(f32 *, Owner *, V4 *);
 extern "C" u8 fn_80066434(T *);
-extern "C" void fn_801b86f8(char *, V4 *, Owner *, Owner *, int, int, int, f32);
-extern "C" void fn_801b87d4(char *, V4 *, Owner *, T *, int, int, f32);
-extern "C" void fn_801b8a50(char *, V4 *, Owner *, V4 *, int, int);
+extern "C" void Arrows_LaunchAtBone(char *, V4 *, Owner *, Owner *, int, int, int, f32);
+extern "C" void Arrows_LaunchAtEntity(char *, V4 *, Owner *, T *, int, int, f32);
+extern "C" void Arrows_LaunchWithVelocity(char *, V4 *, Owner *, V4 *, int, int);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
@@ -136,7 +136,7 @@ static inline void play(Owner *a, int s, f32 t, f32 r, u8 loop) {
             a->anim_loop_duration = d - a->anim_loop_start;
         }
     }
-    FUN_800abb38(a->anim, a->anim);
+    MatrixBlock_StartClip(a->anim, a->anim);
 }
 static inline int moving(Owner *o) {
     int r = 0;
@@ -223,7 +223,7 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
         V3 *p = t->pos();
         set(&d, p->x - o->pos_x, p->y - o->pos_y, p->z - o->pos_z);
         d.w = w;
-        fn_8000f84c(&pitch, o, &d);
+        Character_SetBowPitch(&pitch, o, &d);
     }
     {
         M44 *m = bone(o, 9);
@@ -235,12 +235,12 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
             char *tb = D_803c76ec;
             int *kp = &D_802f56d4[sda_m72a8];
             f32 sp = add + x14;
-            fn_801b86f8(tb, &pos, o, target, *kp, moving(o), 0, sp);
+            Arrows_LaunchAtBone(tb, &pos, o, target, *kp, moving(o), 0, sp);
         }
     } else if (t && fn_80066434(t)) {
         {
             f32 sp = x14;
-            fn_801b87d4(D_803c76ec, &pos, o, t, moving(o), 0, sp);
+            Arrows_LaunchAtEntity(D_803c76ec, &pos, o, t, moving(o), 0, sp);
         }
     } else {
         dir.x = 0.0f;
@@ -248,7 +248,7 @@ D_8031bbd0::D_8031bbd0(Owner *o, T *t, f32 f) : Activity(o, 0x5c) {
         dir.z = 30.0f;
         w = o->yaw;
         rot(&dir.x, &dir.z, w);
-        fn_801b8a50(D_803c76ec, &pos, o, &dir, moving(o), 0);
+        Arrows_LaunchWithVelocity(D_803c76ec, &pos, o, &dir, moving(o), 0);
     }
 }
 void use_d(Owner *o, T *t, f32 f) { new D_8031bbd0(o, t, f); }

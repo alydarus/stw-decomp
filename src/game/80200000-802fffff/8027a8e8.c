@@ -16,7 +16,7 @@ typedef struct
 extern char D_8038b774[];
 void __destroy_new_array(void *, void *);
 void fn_80268d78(void *);
-void fn_800a9508(void *, int);
+void SpriteManager_Free(void *, int);
 void fn_8027c170(void);
 void __dt__13Page_80074914Fv(void);
 inline static void fn_8027a8e8_h(O *o, int z)
@@ -33,7 +33,7 @@ inline static void fn_8027a8e8_h(O *o, int z)
     o->vc = 0;
   }
   for (i = z; i < o->count; i++)
-    fn_800a9508(D_8038b774, ((u16 *)(o->v20 + i * 8))[2]);
+    SpriteManager_Free(D_8038b774, ((u16 *)(o->v20 + i * 8))[2]);
 
   if (o->v20)
   {

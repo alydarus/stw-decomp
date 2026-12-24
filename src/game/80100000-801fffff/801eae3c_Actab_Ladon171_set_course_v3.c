@@ -1,0 +1,6 @@
+/* Actab_Ladon171_set_course_v3 @ 801eae3c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+#include "match/ctx.h"
+#include "match/A/ctx_A.h"
+struct Q { char pad[0x28]; u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
+void Actab_Ladon171_set_course(struct Q *, int, int, int, f32 unused, f32 speed);
+void Actab_Ladon171_set_course_v3(struct Q *p, int a, int b, int c, f32 unused, f32 speed) { p->a0 = 0; p->a1 = (c != 0); p->a3 = 1; p->a2 = 0; Actab_Ladon171_set_course(p, a, b, c, unused, speed); }

@@ -18,7 +18,7 @@ int sprintf(char *buf, const char *fmt, ...);
 char *strcpy(char *d, const char *s);
 void *memset(void *d, int c, u32 n);
 void *fn_80268b30(u32 size, char *heap, const char *file, int line, u32 align);
-char *fn_8018c330(void);
+char *LevelPak_GetName(void);
 int fn_801aecac(const char *path);
 extern char D_803085e0[];
 extern char D_80339bc8[];
@@ -28,7 +28,7 @@ void fn_8022634c(Cut *c, const char *name, int slot) {
         u32 n;
         memset(buf, 0, sizeof(buf));
         c->count++;
-        sprintf(buf, D_803085e0 + 0x172, fn_8018c330(), name);
+        sprintf(buf, D_803085e0 + 0x172, LevelPak_GetName(), name);
         n = strlen(buf);
         c->path[slot] = static_cast<char *>(
             fn_80268b30(n + 1, D_80339bc8, D_803085e0 + 0x18a, 0x4d, 4));

@@ -113,9 +113,9 @@ extern R sda_m6630;
 extern f32 sda_m7b60;
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);
-void fn_80194278(void *, int *);
-int fn_80196474(void *, int, V4 *);
-u8 neg_minus_one(void *, int);
+void SpriteEffectsManager_ClearHandle(void *, int *);
+int SpriteEffectsManager_StartAresFire(void *, int, V4 *);
+u8 SpriteEffectsManager_IsValidHandle(void *, int);
 f32 Rng_float(R *);
 int Rng_range(R *, int, int);
 }
@@ -153,7 +153,7 @@ extern "C" u8 fn_8026238c(S *s, int mode, E *o, f32 w0) {
         s->pt[i].w = w0;
     }
     for (i = 0; i < 0x20; i++) {
-        fn_80194278(sda_m6a54, (int *)s->x218 + i);
+        SpriteEffectsManager_ClearHandle(sda_m6a54, (int *)s->x218 + i);
     }
     switch (s->x204) {
     case 2:
@@ -165,7 +165,7 @@ extern "C" u8 fn_8026238c(S *s, int mode, E *o, f32 w0) {
             f32 step = ((m.Row(0) - org).Length() - 0.125f) / 16.0f;
             for (u = 0; u < 0x10; u++) {
                 s->pt[u] = org + dir * (s->xba9c + step * (f32)(int)u);
-                s->x218[u] = fn_80196474(sda_m6a54, 2, &s->pt[u]);
+                s->x218[u] = SpriteEffectsManager_StartAresFire(sda_m6a54, 2, &s->pt[u]);
             }
             s->xba9c = 0.0f;
             for (u = 0; u < 0x10; u++) {
@@ -186,7 +186,7 @@ extern "C" u8 fn_8026238c(S *s, int mode, E *o, f32 w0) {
             v.y = D_8044989c[1] * (f32)cos(ang);
             v.RotY(ang);
             s->pt[u] = s->x200->bone_matrices[12] * v;
-            s->x218[u] = fn_80196474(sda_m6a54, 1, &s->pt[u]);
+            s->x218[u] = SpriteEffectsManager_StartAresFire(sda_m6a54, 1, &s->pt[u]);
         }
         s->xba98 = -3.1415927f;
         break;
@@ -211,14 +211,14 @@ extern "C" u8 fn_8026238c(S *s, int mode, E *o, f32 w0) {
                 }
             }
             for (int k = 0; k < 0xc; k++) {
-                s->x218[k] = fn_80196474(sda_m6a54, 0, &s->pt[k]);
+                s->x218[k] = SpriteEffectsManager_StartAresFire(sda_m6a54, 0, &s->pt[k]);
             }
             break;
         }
     }
 
 
-    for (s->x214 = 0; neg_minus_one(sda_m6a54, ((int *)s->x218)[s->x214]); s->x214++) {
+    for (s->x214 = 0; SpriteEffectsManager_IsValidHandle(sda_m6a54, ((int *)s->x218)[s->x214]); s->x214++) {
     }
-    return neg_minus_one(sda_m6a54, s->x218[0]);
+    return SpriteEffectsManager_IsValidHandle(sda_m6a54, s->x218[0]);
 }

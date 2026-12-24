@@ -29,12 +29,12 @@ struct GP { char p[0x1c]; float x, y, z; };
 extern GP gGP;
 extern void *gSnd;
 extern float gSd, gSe;
-extern "C" void fn_801974e8(void *, V4 *);
+extern "C" void SpriteEffectsManager_StartDust_801974e8(void *, V4 *);
 extern "C" void Character_TakeFallDamage(Owner *, float);
 extern "C" void fn_8004aae0(Owner *, Owner *);
-extern "C" void fn_8018109c(H *);
-extern "C" void fn_80180b20(H *, V4 *);
-extern "C" void fn_8018072c(H *, V4 *);
+extern "C" void FxHandle_stop(H *);
+extern "C" void FxHandle_play(H *, V4 *);
+extern "C" void FxHandle_update(H *, V4 *);
 extern "C" void Character_ApplyDamage(Owner *, int, int, int);
 extern "C" void fn_80206810(void *);
 extern "C" double atan2(double, double);
@@ -70,11 +70,11 @@ void Act37_Jump::Update() {
     ty = p.y - gGP.y;
     tz = p.z - gGP.z;
                 d.x = tx; d.y = ty; d.z = tz;
-                if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) fn_801974e8(gSnd, &p);
+                if (sqf(d.x) + sqf(d.y) + sqf(d.z) < 900.0f) SpriteEffectsManager_StartDust_801974e8(gSnd, &p);
             }
             Character_TakeFallDamage(owner, 0.0f);
             fn_8004aae0(owner, owner);
-            if (h.obj) fn_8018109c(&h);
+            if (h.obj) FxHandle_stop(&h);
             {
                 Owner *q = owner;
                 unsigned char ok = q->f233.b1 && !q->f233.b3;
@@ -95,9 +95,9 @@ void Act37_Jump::Update() {
             if (XC4(owner) == 0) owner->progress->b4 = 0;
         } else if (o->v24.y < gSd) {
             if (!h.valid()) {
-                if (h.obj) fn_80180b20(&h, &owner->v);
+                if (h.obj) FxHandle_play(&h, &owner->v);
             } else if (h.obj && h.valid()) {
-                fn_8018072c(&h, &owner->v);
+                FxHandle_update(&h, &owner->v);
             }
             {
                 Owner *q = owner;

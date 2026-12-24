@@ -55,7 +55,7 @@ typedef struct {
 extern "C" void fn_80125968(T *, E *, int, f32);
 extern "C" u8 fn_8012b0ac(T *, E *, f32);
 extern "C" u8 fn_8012b22c(T *, E *, int, int, f32);
-extern "C" u8 fn_800a1884(void *, int);
+extern "C" u8 Tactics_IsInFirstPlace(void *, int);
 extern "C" f32 Rng_float(void *);
 extern int sda_m6630;
 static inline int rnd(f32 x) {
@@ -121,7 +121,7 @@ extern "C" void fn_801296a8(T *t, u8 flag) {
         c = t->target;
         if (!c) return;
         if (!c->flags430.b0) return;
-        if (fn_800a1884(&t->owner->m, (int)(t->target))) return;
+        if (Tactics_IsInFirstPlace(&t->owner->m, (int)(t->target))) return;
     }
     best = Pick(t->ownerOctant, &t->owner->m);
     if (best && best != t->target && best->crowd == t->target_crowd && fn_8012b22c(t, best, 1, 1, best->m.dist_sq)) {

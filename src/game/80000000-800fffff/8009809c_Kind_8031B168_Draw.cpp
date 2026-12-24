@@ -56,7 +56,7 @@ extern Texture *sda_m72d8;    /* the stone texture */
 extern int sda_m662c;    /* random generator */
 extern struct { char p0[0xea0]; State xea0; } D_803d6c24;
 extern f32 D_8031b038[];
-void fn_800845c0(TextureSet *, int index);
+void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Lighting *, int);
 void fn_80203a18(State *);
 void fn_80203aec(State *);
@@ -86,10 +86,10 @@ void Kind_8031B168::Draw() {
             u32 i;
             if (x4d) {
                 TextureRef *t = sda_m72d8->ref;
-                if (t) fn_800845c0(t->set, t->index);
+                if (t) TextureSet_Bind(t->set, t->index);
             } else {
                 TextureRef *t = texture.ref;
-                if (t) fn_800845c0(t->set, t->index);
+                if (t) TextureSet_Bind(t->set, t->index);
             }
             CharacterLighting_Apply(&character->lighting, 0);
             if (character->char_type == CT_MEDUSA) fn_80203a18(&D_803d6c24.xea0);

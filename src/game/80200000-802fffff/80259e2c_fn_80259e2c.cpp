@@ -51,7 +51,7 @@ extern "C" {
 extern f32 D_80360434[];
 extern char D_803c8678[];
 void ActorAnimView_CaptureBlendPose(Animation *);
-void FUN_800abb38(Animation *, Animation *);
+void MatrixBlock_StartClip(Animation *, Animation *);
 void Light__5BurnsFP9Charactersfi(void *, Actor *, s16, f32, Actor *);
 void Character_AddDeathDrop(Actor *, int, u32);
 }
@@ -73,7 +73,7 @@ static inline void play(Actor *act, int id)
     act->anim.start = act->anim.time;
     act->anim.end = act->anim.frame + 2;
     act->anim.length = frames_to_time(act->anim.end) - act->anim.start;
-    FUN_800abb38(&act->anim, &act->anim);
+    MatrixBlock_StartClip(&act->anim, &act->anim);
 }
 
 extern "C" void fn_80259e2c(Task *task)

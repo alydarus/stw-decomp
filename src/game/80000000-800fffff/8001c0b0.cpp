@@ -23,7 +23,7 @@ struct V4 {
 struct P { char p[0x28]; f32 offset_z; char p2c[0x38 - 0x2c]; f32 impact_time; };
 struct PT { char p[0xc]; P *xc[3]; void *x18; void *x1c; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
-extern "C" void FUN_800abb38(void *, void *);
+extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void AnimClip_SumRootMotion(P *, V4 *, int, int);
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -113,7 +113,7 @@ struct Own {
         anim_frame_end = anim_frame + 2;
         f32 tt = 0.05f * (f32)anim_frame_end;
         anim_frame_err = tt - anim_time_prev;
-        FUN_800abb38(anim, anim);
+        MatrixBlock_StartClip(anim, anim);
     }
 };
 struct Obj {

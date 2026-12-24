@@ -29,8 +29,8 @@ typedef struct Pool {
     Item **active;
 } Pool;
 extern char *sda_m6a54;
-extern u8 neg_minus_one(char *, unsigned);
-extern void fn_80193e28(char *, unsigned *);
+extern u8 SpriteEffectsManager_IsValidHandle(char *, unsigned);
+extern void SpriteEffectsManager_RemoveEffect(char *, unsigned *);
 static inline int find(Pool *pool, void *owner) {
     int i;
     for (i = 0; i < pool->count; i++) {
@@ -49,8 +49,8 @@ int fn_8027575c(Pool *pool, void *owner) {
         for (i = 0; i < 0x20; i++) {
             unsigned *handles = item->handles;
             unsigned *handle = &handles[i];
-            if (!neg_minus_one(sda_m6a54, *handle)) break;
-            fn_80193e28(sda_m6a54, handle);
+            if (!SpriteEffectsManager_IsValidHandle(sda_m6a54, *handle)) break;
+            SpriteEffectsManager_RemoveEffect(sda_m6a54, handle);
         }
         item->u.state = 3;
         return 1;

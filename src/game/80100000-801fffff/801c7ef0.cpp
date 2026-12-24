@@ -71,18 +71,18 @@ typedef Act801c7ef0 O;
 extern "C" {
 extern char D_803c8678[];
 extern int sda_m6630;
-void fn_801c8300(O *);
+void Actbf_ExplosiveDeath_find_target(O *);
 void Character_ApplyDamage(A *, int, int, int);
 void fn_801c8784(O *);
 void Light__5BurnsFP9Charactersfi(void *, A *, int, f32, G *);
 f32 Rng_float(void *);
 void *fn_8015e8dc(A *, int);
 void fn_801806ac(int *, void *);
-void fn_80180b20(int *, void *);
+void FxHandle_play(int *, void *);
 void ActorAnimView_CaptureBlendPose(void *);
-void FUN_800abb38(void *, void *);
-void fn_8008cbc8(void *, int, int);
-void fn_801c87d0(O *);
+void MatrixBlock_StartClip(void *, void *);
+void Path_SetGoal(void *, int, int);
+void Actbf_ExplosiveDeath_pick_turn(O *);
 }
 static inline void setState(A *p, int s) {
     if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->anim);
@@ -94,7 +94,7 @@ static inline void setState(A *p, int s) {
     p->anim_time_prev = p->anim_time;
     p->anim_frame_end = p->anim_frame + 2;
     { f32 e = 0.05f * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
-    FUN_800abb38(p->anim, p->anim);
+    MatrixBlock_StartClip(p->anim, p->anim);
 }
 Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0), x34(0), x38(0) {
     f3c.a0 = 0;
@@ -109,7 +109,7 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0),
     if (a->f233.a3) {
         x30 = 10;
     } else {
-        fn_801c8300(this);
+        Actbf_ExplosiveDeath_find_target(this);
         u8 hurt = 0;
         if (a->f233.a1 && !a->f233.a3) hurt = 1;
         if (!hurt) Character_ApplyDamage(a, a->hp, 0, 0);
@@ -131,7 +131,7 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0),
                 x30 = 4;
             } else {
                 fn_801806ac(&x34, fn_8015e8dc(a, 0x1e));
-                if (x38) fn_80180b20(&x34, a->x14);
+                if (x38) FxHandle_play(&x34, a->x14);
                 if (f || a->stats->m == 2) {
                     x18 = 0.5f + Rng_float(&sda_m6630);
                 } else {
@@ -142,12 +142,12 @@ Act801c7ef0::Act801c7ef0(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0),
                 if (x18 > 0.0f) {
                     setState(a, 0x17);
                     if (x2c) {
-                        fn_8008cbc8(a->path, x2c->f98(), 0);
+                        Path_SetGoal(a->path, x2c->f98(), 0);
                         x30 = 2;
                     } else {
                         x30 = 0;
                     }
-                    fn_801c87d0(this);
+                    Actbf_ExplosiveDeath_pick_turn(this);
                     a->order_next->f54.a3 = 1;
                 } else {
                     x18 = 0.25f * Rng_float(&sda_m6630);

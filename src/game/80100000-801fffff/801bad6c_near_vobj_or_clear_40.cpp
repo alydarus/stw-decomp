@@ -6,14 +6,14 @@ struct EmitterGroup {
     ProjectileEmitter emitter;
     char trail[1];              /* the Trail of 801badd0 */
 };
-extern "C" void fn_801b6da8(EmitterGroup *);
-extern "C" void fn_801badd0(void *);
+extern "C" void HomingFireballs_RemoveFinished(EmitterGroup *);
+extern "C" void AttachedProjectiles_UpdateMatrices(void *);
 void fn_801bad6c(EmitterGroup *p) {
     if (p->emitter.list != 0) {
         p->emitter.Update();
-        fn_801b6da8(p);
+        HomingFireballs_RemoveFinished(p);
     } else {
         p->emitter.used = 0;
     }
-    fn_801badd0(p->trail);
+    AttachedProjectiles_UpdateMatrices(p->trail);
 }

@@ -68,7 +68,7 @@ struct Lever : Entity_8031B858 {
     f32 x8c;
     Sound *sound;
 };
-extern "C" void fn_800666e8(Entity *, Entity *);
+extern "C" void Entity_trigger_target(Entity *, Entity *);
 /* called through the thunk 0x80231618 (r3 - 0x24): a virtual function of the base class at +0x24, left out above */
 extern "C" void fn_80231204__9Ent_LEVERFv(Lever *l) {
     l->busy = 0;
@@ -77,6 +77,6 @@ extern "C" void fn_80231204__9Ent_LEVERFv(Lever *l) {
         if (l->user && l->kind == 1) l->user->AsCharacter();
     } else if (l->x7c) {
         l->uses++;
-        fn_800666e8(l, l);
+        Entity_trigger_target(l, l);
     }
 }

@@ -35,9 +35,9 @@ struct Pickup : Entity {    /* vtable 0x8032E05C, 0x13c bytes, constructor 0x801
     char pe4[0x58];
     virtual u8 *Save(u8 *to, int *left);
 };
-extern "C" u8 fn_800665a4(Entity *);    /* the enabled bit */
+extern "C" u8 Entity_is_self_enabled(Entity *);    /* the enabled bit */
 u8 *Pickup::Save(u8 *to, int *left) {
     (*left)--;
-    *to = fn_800665a4(this);
+    *to = Entity_is_self_enabled(this);
     return to + 1;
 }

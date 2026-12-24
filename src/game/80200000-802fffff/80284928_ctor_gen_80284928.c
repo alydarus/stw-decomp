@@ -15,14 +15,14 @@ typedef struct Character {
 } Character;
 typedef struct Act { int x0; Character *owner; int x8; void *vtbl; } Act;
 extern char D_8033FAAC[];
-void fn_801edb64(PowerState *);
+void PowerState_leave_rage_mode(PowerState *);
 void __dt__8ActivityFv(Act *, int);
 
 Act *fn_80284928(Act *p) {
     if (p != 0) {
         p->vtbl = D_8033FAAC;
         p->owner->invulnerable = 0;
-        fn_801edb64(p->owner->power);
+        PowerState_leave_rage_mode(p->owner->power);
         __dt__8ActivityFv(p, 0);
     }
     return p;

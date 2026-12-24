@@ -27,7 +27,7 @@ typedef struct O { T *bodies; char p4[0x20 - 4]; u32 body_count; } O;
 extern s8 sda_m70f8;
 extern u32 sda_m70fc;
 extern u8 fn_80066434(void *);
-extern void fn_800808b8(V3 *, X48 *);
+extern void DrawList_AddTransformed(V3 *, X48 *);
 static inline u8 upd(T *t) {
     V3 *v;
     int j;
@@ -44,7 +44,7 @@ static inline u8 upd(T *t) {
         (*(V4 *)((char *)&t->models[j].m + 32)).x *= 16.0f;
         (*(V4 *)((char *)&t->models[j].m + 32)).y *= 16.0f;
         (*(V4 *)((char *)&t->models[j].m + 32)).z *= 16.0f;
-        fn_800808b8(&v[j], &t->models[j]);
+        DrawList_AddTransformed(&v[j], &t->models[j]);
     }
     return 1;
 }
