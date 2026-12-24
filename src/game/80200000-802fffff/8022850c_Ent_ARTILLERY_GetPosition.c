@@ -2,5 +2,5 @@
 /* Virtual function: +0x98 of the class table 8033a428 (Ent_ARTILLERY). */
 #include "match/ctx.h"
 typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x20]; Vec4 x20; } Ent_ARTILLERY;
-Vec4 *Ent_ARTILLERY_GetPosition(Ent_ARTILLERY *self) { return &self->x20; }
+typedef struct { char p0[0x20]; Vec4 pos; } Ent_ARTILLERY;
+Vec4 *Ent_ARTILLERY_GetPosition(Ent_ARTILLERY *self) { return &self->pos; }

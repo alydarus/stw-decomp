@@ -5,7 +5,7 @@ typedef struct { char p[8]; float f8; } E;
 typedef struct { char p[0x10]; } X;
 typedef struct { V4 *p; int n; } A4;
 typedef struct { X *p; int n; } AX;
-typedef struct { char p[0x20]; E *x20; A4 x24; AX x2c; char x34[8]; char x3c[8]; } O;
+typedef struct { char p[0x20]; E *lights; A4 points; AX sounds; char effects[8]; char light_ids[8]; } O;
 extern char D_8030a650[];
 extern void Allocate__9Vec4ArrayFUii(A4 *, unsigned, int);
 extern void SoundHandleArray_Alloc(AX *, unsigned, int);
@@ -16,17 +16,17 @@ static inline void cp(V4 *d, V4 s) { d->x = s.x; d->y = s.y; d->z = s.z; d->w = 
 void Ent_TORCH_Setup(O *o, const V4 *src, E *x, unsigned n) {
     unsigned i;
     int k;
-    o->x20 = x;
-    Allocate__9Vec4ArrayFUii(&o->x24, n, 0);
-    SoundHandleArray_Alloc(&o->x2c, n, 0);
+    o->lights = x;
+    Allocate__9Vec4ArrayFUii(&o->points, n, 0);
+    SoundHandleArray_Alloc(&o->sounds, n, 0);
     for (i = 0; i < n; i++) {
-        { V4 *d = &o->x24.p[i]; const V4 *s = &src[i]; d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
-        FxHandle_attach_by_id(&o->x2c.p[i], 0x3e, 0);
+        { V4 *d = &o->points.p[i]; const V4 *s = &src[i]; d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
+        FxHandle_attach_by_id(&o->sounds.p[i], 0x3e, 0);
     }
     k = 0;
     for (i = 0; i < n; i++) {
-        if (o->x20[i].f8 > 0.1f) k++;
+        if (o->lights[i].f8 > 0.1f) k++;
     }
-    fn_800706f4(o->x3c, k, D_8030a650 + 0x172);
-    PtrArray_Alloc_active_characters(o->x34, n, D_8030a650 + 0x186);
+    fn_800706f4(o->light_ids, k, D_8030a650 + 0x172);
+    PtrArray_Alloc_active_characters(o->effects, n, D_8030a650 + 0x186);
 }
