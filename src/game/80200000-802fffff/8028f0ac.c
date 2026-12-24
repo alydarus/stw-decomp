@@ -8,12 +8,12 @@ extern E750 D_803d6c24[3];
 extern char D_803d5988[], D_803c76ec[], D_8035b330[], D_80455eec[], D_803c8678[], D_8038d9e0[];
 typedef struct { char pad[0x65]; u8 b65; char pad2[0x20]; } H;
 extern H D_803a64dc;
-typedef struct GWorld { u8 p0[0x74]; u8 x74[1]; } GWorld;
+typedef struct GWorld { u8 p0[0x74]; u8 medusa_beams[1]; } GWorld;
 extern GWorld *g_world;
 extern void *sda13_m7504;
 /* P is the cutscene entity of 8028d224 (kind +0x34: 0, 1, 2); S is the current cutscene D_804575a0, which 8028d47c
    passes here. */
-typedef struct { char pad[0x20]; int x20; char pad2[8]; int x2c; char pad3[4]; s32 kind; } P;
+typedef struct { char pad[0x20]; int vip_mode; char pad2[8]; int player_weapon; char pad3[4]; s32 kind; } P;
 typedef struct { P *p; } S;
 void ActiveCharacters_SetVipMode(G *, int);
 void Character_Freeze(void *, int);
@@ -31,9 +31,9 @@ void SceneLighting_ShowLetterbox(void *);
 void Hide__7DisplayFv(void *);
 void fn_8028f0ac(S *s, P *p) {
     s->p = p;
-    ActiveCharacters_SetVipMode(&D_80358f58, p->x20);
+    ActiveCharacters_SetVipMode(&D_80358f58, p->vip_mode);
     Character_Freeze(D_80358f58.o, p->kind == 2);
-    Cutscene_SetPlayerWeapon(s, p->x2c);
+    Cutscene_SetPlayerWeapon(s, p->player_weapon);
     EffectSet_stop(D_803d5988);
     Projectiles_Reset(D_803c76ec);
     switch (p->kind) {
@@ -41,7 +41,7 @@ void fn_8028f0ac(S *s, P *p) {
     case 2:
         Character_ClearRageAndInvisible(D_80358f58.o);
         EntityManager_reset_pickups(D_8035b330);
-        MedusaBeams_StopAll(g_world->x74);
+        MedusaBeams_StopAll(g_world->medusa_beams);
         ActiveCharacters_ForceFrameWait(&D_80358f58, 1);
         Reset__6PlasmaFv(&D_803d6c24[0]);
         Reset__6PlasmaFv(&D_803d6c24[1]);

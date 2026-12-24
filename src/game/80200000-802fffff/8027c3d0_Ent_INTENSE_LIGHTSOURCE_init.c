@@ -1,36 +1,34 @@
 /* Ent_INTENSE_LIGHTSOURCE_init @ 8027c3d0  EXACT with GC/2.7 -O4,s (variant cfield) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "match/C/ctx_C.h"
-typedef struct S8027c3d0 {
-    char p0[0x14];
-    f32 x14;
-    f32 x18;
-    f32 x1c;
-    f32 x20;
-    f32 x24;
-    f32 x28;
-    u16 x2c;
-    u8 x2e;
-    u8 x2f;
-    f32 x30;
-    f32 x34;
-    f32 x38;
-    f32 x3c;
-    s32 x40;
-} S8027c3d0;
-void Ent_INTENSE_LIGHTSOURCE_init(S8027c3d0 *arg0, const char *arg1) {
-    arg0->x14 = (f32) M2C_CFIELD(arg1, f32 *, 0);
-    arg0->x18 = (f32) M2C_CFIELD(arg1, f32 *, 4);
-    arg0->x1c = (f32) M2C_CFIELD(arg1, f32 *, 8);
-    arg0->x20 = (f32) M2C_CFIELD(arg1, f32 *, 0xC);
-    arg0->x24 = (f32) M2C_CFIELD(arg1, f32 *, 0x10);
-    arg0->x28 = (f32) M2C_CFIELD(arg1, f32 *, 0x14);
-    arg0->x2c = (u16) M2C_CFIELD(arg1, u16 *, 0x18);
-    arg0->x2e = (u8) M2C_CFIELD(arg1, u8 *, 0x1A);
-    arg0->x2f = (u8) M2C_CFIELD(arg1, u8 *, 0x1B);
-    arg0->x30 = (f32) M2C_CFIELD(arg1, f32 *, 0x1C);
-    arg0->x34 = (f32) M2C_CFIELD(arg1, f32 *, 0x20);
-    arg0->x38 = (f32) M2C_CFIELD(arg1, f32 *, 0x24);
-    arg0->x3c = (f32) M2C_CFIELD(arg1, f32 *, 0x28);
-    arg0->x40 = (s32) M2C_CFIELD(arg1, s32 *, 0x2C);
+#include "include/shared/entity.h"
+/* a light with a glow of its own, for the list 8038d9e0; the fields are the arguments of Light_InitFixed (800e0fc0) */
+typedef struct IntenseLightSetup {
+    V4 pos;
+    f32 size;               /* 0x10 */
+    f32 width_scale;        /* 0x14 */
+    u16 red_green;          /* 0x18 */
+    u8 blue;
+    u8 no_x1c;              /* 0x1b x1c is not given to the light */
+    V4 x1c;
+    int kind;               /* 0x2c */
+} IntenseLightSetup;
+typedef struct Ent_INTENSE_LIGHTSOURCE {
+    Entity entity;
+    IntenseLightSetup setup;    /* 0x14 */
+    u8 light;               /* 0x44 its number */
+} Ent_INTENSE_LIGHTSOURCE;
+void Ent_INTENSE_LIGHTSOURCE_init(Ent_INTENSE_LIGHTSOURCE *self, const IntenseLightSetup *setup) {
+    self->setup.pos.x = setup->pos.x;
+    self->setup.pos.y = setup->pos.y;
+    self->setup.pos.z = setup->pos.z;
+    self->setup.pos.w = setup->pos.w;
+    self->setup.size = setup->size;
+    self->setup.width_scale = setup->width_scale;
+    self->setup.red_green = setup->red_green;
+    self->setup.blue = setup->blue;
+    self->setup.no_x1c = setup->no_x1c;
+    self->setup.x1c.x = setup->x1c.x;
+    self->setup.x1c.y = setup->x1c.y;
+    self->setup.x1c.z = setup->x1c.z;
+    self->setup.x1c.w = setup->x1c.w;
+    self->setup.kind = setup->kind;
 }

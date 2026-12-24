@@ -36,19 +36,19 @@ struct Rgb {
 };
 struct Setup {
     Vector4 pos;
-    float x10, x14;
+    float size, width_scale;
     Rgb x18;
-    bool x1b;
+    bool no_x1c;
     Vector4 x1c;
-    int x2c;
+    int kind;
 };
 struct Record {
     char p0[0xc];
     Vector3 pos;
     char p18[0x3c - 0x18];
-    float x3c, x40;
+    float width_scale, size;
     int red, green, blue;
-    int x50;
+    int kind;
 };
 class Ent_INTENSE_LIGHTSOURCE {
 public:
@@ -61,11 +61,11 @@ extern "C" Ent_INTENSE_LIGHTSOURCE *fn_80270efc(void *, Record **record) {
     Ent_INTENSE_LIGHTSOURCE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_INTENSE_LIGHTSOURCE;
     Setup s;
     s.pos = r->pos;
-    s.x10 = r->x40;
-    s.x14 = r->x3c;
+    s.size = r->size;
+    s.width_scale = r->width_scale;
     s.x18.set(r->red, r->green, r->blue);
-    s.x1b = true;
-    s.x2c = r->x50;
+    s.no_x1c = true;
+    s.kind = r->kind;
     Ent_INTENSE_LIGHTSOURCE_init(o, &s);
     return o;
 }

@@ -27,11 +27,11 @@ struct Vec4 {
 struct InitData {
     Vec4 position;
     bool flag10;
-    float x14;
+    float yaw;
     int kind;
     Vec4 colour;
-    float x2c;
-    u8 flag30;
+    float range;
+    u8 enabled;
 };
 
 struct Record {
@@ -40,14 +40,14 @@ struct Record {
     int enabled;
     char p20[0x18];
     unsigned red, green, blue;
-    float x44;
+    float range;
     int x48, kind;
 };
 
 struct LoadContext {
     Record *record;
     char p4[0x5c];
-    int count60, count64;
+    int fixed_lights, flaming_lights;
 };
 
 extern "C" {
@@ -73,20 +73,20 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
     float x = record->x;
     data.position = Vec4(x, y, z, w);
     data.flag10 = record->x48 == 1;
-    data.x14 = record->yaw;
+    data.yaw = record->yaw;
     data.kind = record->kind;
     data.colour = Vec4((u8)record->red, (u8)record->green, (u8)record->blue, 128.0f);
-    data.x2c = record->x44;
-    data.flag30 = record->enabled != 0;
+    data.range = record->range;
+    data.enabled = record->enabled != 0;
     Ent_LIGHTSOURCE_init(entity, &data);
 
     switch (data.kind) {
     case 0:
     case 1:
-        ++ctx->count64;
+        ++ctx->flaming_lights;
         break;
     case 2:
-        ++ctx->count60;
+        ++ctx->fixed_lights;
         break;
     }
     return entity;

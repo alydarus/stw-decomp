@@ -6,7 +6,7 @@
 
 typedef struct Cutscene {
     u8 p0[0x20];
-    u32 x20;
+    u32 vip_mode;
 } Cutscene;
 typedef struct CurrentCutscene {
     Cutscene *cutscene;
@@ -29,7 +29,7 @@ void Cutscene_RestorePlayerWeapon(CurrentCutscene *);
 void Cutscene_EndCurrent(CurrentCutscene *c, Cutscene *t) {
     AnimStream_stop_all();
     c->cutscene = NULL;
-    ActiveCharacters_ClearVipMode(&D_80358F58, t->x20);
+    ActiveCharacters_ClearVipMode(&D_80358F58, t->vip_mode);
     Character_Unfreeze(D_80358F58.player);
     if (Cutscene_ChangesPlayerWeapon(c, t) != 0) {
         Cutscene_RestorePlayerWeapon(c);

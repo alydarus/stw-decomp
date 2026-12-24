@@ -1,31 +1,34 @@
 /* Ent_LIGHTSOURCE_CreateLight @ 80231760  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-typedef struct S80231760 {
-    char p0[0x14];
-    char x14[0x18];
-    s32 x2c;
-    char x30[0x10];
-    f32 x40;
-    char p44[0x4];
-    s16 x48;
-} S80231760;
-extern char D_8035A138[];
-s16 Lighting_AddRandomColourLight(void *, char *, f32);
-s16 Lighting_add_fixed_light(void *, char *, char *, f32);
+#include "include/shared/entity.h"
+/* the light an entity makes of its level record (8026f3d4) */
+typedef struct LightSourceSetup {
+    V4 pos;
+    u8 x10;
+    f32 yaw;                /* 0x14 */
+    int kind;               /* 0x18 0, 1 a flaming light, 2 one of fixed colour (80231760) */
+    V4 colour;              /* 0x1c */
+    f32 range;              /* 0x2c */
+    u8 enabled;             /* 0x30 */
+} LightSourceSetup;
+typedef struct Ent_LIGHTSOURCE {
+    Entity entity;
+    LightSourceSetup setup; /* 0x14 */
+    u16 light;              /* 0x48 its number in the scene lighting */
+} Ent_LIGHTSOURCE;
+extern char D_8035A138[];    /* scene lighting */
+u16 Lighting_AddRandomColourLight(void *, const V4 *pos, f32 range);
+u16 Lighting_add_fixed_light(void *, const V4 *pos, const V4 *colour, f32 range);
 
-void Ent_LIGHTSOURCE_CreateLight(S80231760 *arg0) {
-    s32 temp_r0;
-
-    temp_r0 = arg0->x2c;
-    switch (temp_r0) {
+void Ent_LIGHTSOURCE_CreateLight(Ent_LIGHTSOURCE *self) {
+    switch (self->setup.kind) {
     case 0:
-        arg0->x48 = Lighting_AddRandomColourLight((D_8035A138), arg0->x14, arg0->x40);
+        self->light = Lighting_AddRandomColourLight(D_8035A138, &self->setup.pos, self->setup.range);
         return;
     case 1:
-        arg0->x48 = Lighting_AddRandomColourLight((D_8035A138), arg0->x14, arg0->x40);
+        self->light = Lighting_AddRandomColourLight(D_8035A138, &self->setup.pos, self->setup.range);
         return;
     case 2:
-        arg0->x48 = Lighting_add_fixed_light((D_8035A138), arg0->x14, arg0->x30, arg0->x40);
+        self->light = Lighting_add_fixed_light(D_8035A138, &self->setup.pos, &self->setup.colour, self->setup.range);
         return;
     }
 }

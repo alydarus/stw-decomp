@@ -8,11 +8,11 @@
 typedef struct Effect Effect;
 typedef struct Cutscene {
     u8 p0[0x20];
-    u32 x20;
+    u32 vip_mode;
     u8 can_skip;
     u8 p25[3];
-    u32 x28;
-    u32 x2c;
+    u32 start_target;
+    u32 player_weapon;
     u8 x30;
     u8 p31[3];
     s32 kind;
@@ -25,11 +25,11 @@ typedef struct Cutscene {
     f32 skip_time;
 } Cutscene;
 typedef struct CutsceneRecord {
-    u32 x0;
+    u32 vip_mode;
     u8 can_skip;
     u8 p5[3];
-    u32 x8;
-    u32 xc;
+    u32 start_target;
+    u32 player_weapon;
     u8 x10;
     u8 p11[3];
     s32 kind;
@@ -38,10 +38,10 @@ void Sound_BuildEffectList(const char *name, Effect **out, void *z);
 void fn_8015f5c4(Effect **e, const char *name);
 
 void fn_8028d0e0(Cutscene *o, const CutsceneRecord *src, const char *start, const char *end) {
-    o->x20 = src->x0;
+    o->vip_mode = src->vip_mode;
     o->can_skip = src->can_skip;
-    o->x28 = src->x8;
-    o->x2c = src->xc;
+    o->start_target = src->start_target;
+    o->player_weapon = src->player_weapon;
     o->x30 = src->x10;
     o->kind = src->kind;
     Sound_BuildEffectList(start, &o->start_effect, 0);

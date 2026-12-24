@@ -9,11 +9,11 @@
 typedef struct Effect Effect;
 typedef struct Cutscene {
     u8 p0[0x20];
-    u32 x20;
+    u32 vip_mode;
     u8 can_skip;
     u8 p25[3];
-    u32 x28;
-    u32 x2c;
+    u32 start_target;
+    u32 player_weapon;
     u8 x30;
     u8 p31[3];
     s32 kind;
@@ -42,7 +42,7 @@ void Ent_CUTSCENE_Begin(Cutscene *o) {
     fn_8015f5a8(&o->start_effect);
     o->effect_waiting = 1;
     o->skip_time = 1.5f + D_80360434[0];
-    if (o->x28 != 0) {
-        EntityManager_trigger(D_8035B330, o->x28, o);
+    if (o->start_target != 0) {
+        EntityManager_trigger(D_8035B330, o->start_target, o);
     }
 }
