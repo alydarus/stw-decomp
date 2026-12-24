@@ -1,4 +1,5 @@
 /* 800b8704 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DustEffects_Init */
+/* Field names: sheet: what 800b9c28 hands to SpriteSheet_GetFrameRect; material: its +0x14, set in 8009be6c; page_count: pages of 16 sprites */
 //CPP
 #include "match/ctx.h"
 
@@ -16,7 +17,7 @@ struct K { char *name; int x4; };
 struct L { int a; int b; };
 struct M { int p; char *q; };
 struct T8 { int n; void *p; };
-struct O { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char x10[0x1c]; char x2c[0x14]; u16 x40; char p42[6]; u32 x48; };
+struct O { char p0[4]; u16 x4; u16 x6; char *x8; void **xc; char sprites[0x1c]; char sheet[0x14]; u16 material; char p42[6]; u32 page_count; };
 extern "C" {
 extern const K sda2_m6a28;
 extern char D_8031c1d0[];
@@ -87,19 +88,19 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     kp = &sda2_m6a28;
     for (; i < cnt; i++, off += 0x1c) {
         if (stricmp(((Rec *)((char *)recs + off))->a4, kp->name) == 0) {
-            __as__13Elem_800bc6a8FRC13Elem_800bc6a8(o->x2c, (Rec *)((char *)cfg->recs + off));
+            __as__13Elem_800bc6a8FRC13Elem_800bc6a8(o->sheet, (Rec *)((char *)cfg->recs + off));
             break;
         }
     }
     m.q = 0;
     m.p = 0;
-    l.a = o->x40;
+    l.a = o->material;
     l.b = key * sda2_m6a28.x4;
     Add__8NeedListFRC1E(&m, &l);
-    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
+    Fill__11SpriteStoreFRC8NeedList(o->sprites, &m);
     o->x6 = 0;
     o->x4 = key;
-    o->x48 = (u32)(o->x4 + 15) >> 4;
+    o->page_count = (u32)(o->x4 + 15) >> 4;
     n = o->x4;
     if (o->x8) {
         __destroy_new_array(o->x8, DustParticle_dtor);
@@ -119,7 +120,7 @@ extern "C" void DustEffects_Init(O *o, u16 key, const Cfg *cfg) {
     for (k = 0; k < o->x4; k++) {
         j = k;
         sz = j * 0x20;
-        fn_800b9c28(o->x8 + sz, o->x10, o->x2c);
+        fn_800b9c28(o->x8 + sz, o->sprites, o->sheet);
         o->xc[j] = o->x8 + sz;
     }
     __construct_array(a1, __ct__4Vec4Fv, 0, 0x10, 0x10);

@@ -1,4 +1,5 @@
 /* Score_update @ 80058a28  EXACT GC/2.7 - gama20000 (AI-assisted: Claude Opus 5.5) */
+/* Field names: the four records r: level runs down by decay a second, counts from threshold on and stops at maximum */
 /* Field names: combo_hits, combo_score, combo_shown, combo_time, fast_kill_time, fatality_score, grade, total
    (800585ec); enemy_count (8005d27c / 8005d87c: nearest first). */
 /* Name (gama20000, PR 200): the frame routine 80055648 calls this at 800556c0 on progress +0xd0; it advances the timers by the frame step. */
@@ -10,17 +11,17 @@ typedef float f32;
 struct T0 { float x0; float x4; float x8; };
 struct Character;
 struct Activity_80058a28 { ActivityData base; char data[0x70]; };
-struct R_80058a28 { int x0; f32 x4; f32 x8; f32 xc; f32 x10; };
+struct R_80058a28 { int id; f32 level; f32 decay; f32 threshold; f32 maximum; };
 struct M_80058a28 {
     int x0;
     char p4[0x170 - 4];
     R_80058a28 r[4];
-    f32 x1c0;
-    int x1c4;
-    f32 x1c8;
-    f32 x1cc;
-    int x1d0;
-    int x1d4;
+    f32 clock;
+    int best_grade;
+    f32 grade_time;
+    f32 ratio;
+    int hits;
+    int chain;
 };
 struct S_80058a28 {
     char p0[4]; int x4; char p8[4]; int xc; char p10[4]; int fatality_score; u32 combo_hits; int combo_score; f32 combo_time; f32 fast_kill_time; char p28[8];
@@ -74,24 +75,24 @@ static inline void pick(S_80058a28 *s, f32 dt) {
     R_80058a28 *e;
     int best;
     int i;
-    best = s->m.x1c4;
+    best = s->m.best_grade;
     if (static_cast<Character *>(sda_m7708)->enemy_count > 0) {
         rr = s->m.r;
         for (i = 0; i < 4; i++) {
             e = &rr[i];
-            e->x4 = e->x4 - e->x8 * dt;
-            if (e->x4 > e->x10) e->x4 = e->x10;
-            if (e->x4 < 0.0f) e->x4 = 0.0f;
-            if (e->x4 > e->xc) best = i;
+            e->level = e->level - e->decay * dt;
+            if (e->level > e->maximum) e->level = e->maximum;
+            if (e->level < 0.0f) e->level = 0.0f;
+            if (e->level > e->threshold) best = i;
         }
     }
-    if (best != s->m.x1c4) {
-        if (best > s->m.x1c4) {
-            s->m.x1c4 = best;
-            s->m.x1c8 = 0.0f;
-        } else if (s->m.x1c8 > 5.0f) {
-            s->m.x1c4 = best;
-            s->m.x1c8 = 0.0f;
+    if (best != s->m.best_grade) {
+        if (best > s->m.best_grade) {
+            s->m.best_grade = best;
+            s->m.grade_time = 0.0f;
+        } else if (s->m.grade_time > 5.0f) {
+            s->m.best_grade = best;
+            s->m.grade_time = 0.0f;
         }
     }
 }
@@ -102,13 +103,13 @@ void Score_update(S_80058a28 *s) {
     if (D_804575a0[0] == 0) {
         int r = rankof(static_cast<Character *>(sda_m7708));
         dt = D_80360434.x4;
-        s->m.x1c0 += dt;
-        s->m.x1c8 += dt;
-        s->m.x1cc += dt;
+        s->m.clock += dt;
+        s->m.grade_time += dt;
+        s->m.ratio += dt;
         if (r != s->m.x0) ScoreCounters_SetAction(&s->m, r);
         pick(s, dt);
     }
-    v = s->m.x1c4;
+    v = s->m.best_grade;
     if (s->grade < v) s->grade = v;
     if (s->grade > v) s->grade = v;
     s->combo_time -= D_80360434.x4;
