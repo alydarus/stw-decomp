@@ -4,12 +4,14 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+
+/* a sprite sheet: SpriteSheet_GetFrameRect 8019a8f8 divides by columns, SpriteStore_AllocSprite 8019a390 looks for the key */
+typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 x16; u16 x18; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
-typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; char *x8; void **xc; char x10[0x1c]; u8 x2c; char q2d[3]; void *x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; char p46[2]; u32 x48; } O;
+typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; char *pool; void **item; char sprites[0x1c]; Rec sheet; char p46[2]; u32 page_count; } O;
 extern const K sda2_m4150;
 extern char D_803396b8[];
 extern void FlashEffect_ctor(void);
@@ -51,52 +53,52 @@ void FlashPool_Init(O *o, u16 key, const Cfg *cfg) {
     i = 0;
     kp = &sda2_m4150;
     for (; i < cnt; i++) {
-        if (stricmp(recs[i].a4, kp->name) == 0) {
+        if (stricmp(recs[i].name, kp->name) == 0) {
             Rec *r = &cfg->recs[i];
-            o->x2c = r->a0;
-            o->x30 = r->a4;
-            o->x34 = r->a8;
-            o->x36 = r->aa;
-            o->x38 = r->ac;
-            o->x3c = r->a10;
-            o->x40 = r->a14;
-            o->x42 = r->a16;
-            o->x44 = r->a18;
+            o->sheet.x0 = r->x0;
+            o->sheet.name = r->name;
+            o->sheet.columns = r->columns;
+            o->sheet.rows = r->rows;
+            o->sheet.cell_u = r->cell_u;
+            o->sheet.cell_v = r->cell_v;
+            o->sheet.key = r->key;
+            o->sheet.x16 = r->x16;
+            o->sheet.x18 = r->x18;
             break;
         }
     }
     m.q = 0;
     m.p = 0;
-    l.a = o->x40;
+    l.a = o->sheet.key;
     l.b = key * sda2_m4150.x4;
     Add__8NeedListFRC1E(&m, &l);
-    Fill__11SpriteStoreFRC8NeedList(o->x10, &m);
-    o->x5 = 0;
-    o->x4 = key;
-    o->x48 = (u32)(o->x4 + 15) >> 4;
-    n = o->x4;
-    if (o->x8) {
-        __destroy_new_array(o->x8, FlashEffect_dtor);
-        o->x8 = 0;
+    Fill__11SpriteStoreFRC8NeedList(o->sprites, &m);
+    o->used = 0;
+    o->capacity = key;
+    o->page_count = (u32)(o->capacity + 15) >> 4;
+    n = o->capacity;
+    if (o->pool) {
+        __destroy_new_array(o->pool, FlashEffect_dtor);
+        o->pool = 0;
     }
     if (n) {
-        o->x8 = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_803396b8, "GC_HW2_Release_Prefix.h", 0x38, 4), FlashEffect_ctor, FlashEffect_dtor, 0x48, n);
+        o->pool = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_803396b8, "GC_HW2_Release_Prefix.h", 0x38, 4), FlashEffect_ctor, FlashEffect_dtor, 0x48, n);
     }
-    n2 = o->x4;
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    n2 = o->capacity;
+    if (o->item) {
+        Memory_Free(o->item);
+        o->item = 0;
     }
     if (n2) {
-        o->xc = Memory_Alloc(n2 * 4, D_803396b8, "GC_HW2_Release_Prefix.h", 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_803396b8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    for (k = 0; k < o->x4; k++) {
+    for (k = 0; k < o->capacity; k++) {
         int sz;
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x18 at 0x8020e91c) */
         sz = j * 0x48;
-        FlashEffect_Init(o->x8 + sz, o->x10, &o->x2c);
-        o->xc[j] = o->x8 + sz;
+        FlashEffect_Init(o->pool + sz, o->sprites, &o->sheet);
+        o->item[j] = o->pool + sz;
     }
     if (m.q) {
         del(m.q);

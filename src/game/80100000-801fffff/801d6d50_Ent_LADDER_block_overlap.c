@@ -8,8 +8,8 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef float f32;
-typedef struct Pt { char p0[0x28]; f32 x28; } Pt;
-typedef struct Skeleton { char p0[0x4d4]; Pt *x4d4; char p4d8[0x4ec - 0x4d8]; Pt *x4ec; } Skeleton;
+typedef struct Pt { char p0[0x28]; f32 move_z; } Pt;
+typedef struct Skeleton { char p0[0x4d4]; Pt *clip_132; char p4d8[0x4ec - 0x4d8]; Pt *clip_138; } Skeleton;
 int Ent_LADDER_block_overlap(void *t, Character *a, Character *b)
 {
     u8 hit_a = 0;

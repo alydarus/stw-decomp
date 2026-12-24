@@ -37,9 +37,9 @@ struct Emitter {
     char pc[0x26 - 0xc];
     s16 count;
     char p28[0x3c - 0x28];
-    f32 x3c;
+    f32 pause_left;
     char p40[4];
-    s16 x44;
+    s16 emitted;
     char p46[0x52 - 0x46];
     Arr<Pair, 16> pairs;
     char p92[2];
@@ -55,8 +55,8 @@ extern "C" void ParticleEmitter_LoadState(Emitter *em, int which, Table *tab, Pa
     Def *def = &tab->defs[which];
     em->count = def->count;
     em->xa = def->x2;
-    em->x3c = def->x28;
-    em->x44 = def->x4;
+    em->pause_left = def->x28;
+    em->emitted = def->x4;
     par->f[0] = def->f[0];
     par->f[1] = def->f[1];
     par->f[2] = def->f[2];

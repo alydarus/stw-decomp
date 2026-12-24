@@ -3,9 +3,11 @@
 #include "match/ctx.h"
 #include "match/ctx.h"
 #include "match/ctx.h"
-typedef struct { u8 a0; char p1[3]; void *a4; u16 a8; u16 aa; float ac; float a10; u16 a14; u16 a16; u16 a18; char p1a[2]; } Rec;
+
+/* a sprite sheet: SpriteSheet_GetFrameRect 8019a8f8 divides by columns, SpriteStore_AllocSprite 8019a390 looks for the key */
+typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 x16; u16 x18; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
-typedef struct { char p0[4]; u8 x4; u8 x5; char p6[2]; void *x8; void *xc; char x10[0x1c]; u8 x2c; char q2d[3]; void *x30; u16 x34; u16 x36; float x38; float x3c; u16 x40; u16 x42; u16 x44; } O;
+typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; void *pool; void *item; char sprites[0x1c]; Rec sheet; } O;
 extern char *sda13_m7d60;
 extern char D_8032fdb8[0x40];
 extern char D_80301b48[0x200];
@@ -32,46 +34,46 @@ void BloodgushEffect_init(O *o, int key, const Cfg *cfg) {
     i = 0;
     pn = &sda13_m7d60;
     for (; i < cnt; i++) {
-        if (stricmp(recs[i].a4, *pn) == 0) {
+        if (stricmp(recs[i].name, *pn) == 0) {
             Rec *r = &cfg->recs[i];
-            o->x2c = r->a0;
-            o->x30 = r->a4;
-            o->x34 = r->a8;
-            o->x36 = r->aa;
-            o->x38 = r->ac;
-            o->x3c = r->a10;
-            o->x40 = r->a14;
-            o->x42 = r->a16;
-            o->x44 = r->a18;
+            o->sheet.x0 = r->x0;
+            o->sheet.name = r->name;
+            o->sheet.columns = r->columns;
+            o->sheet.rows = r->rows;
+            o->sheet.cell_u = r->cell_u;
+            o->sheet.cell_v = r->cell_v;
+            o->sheet.key = r->key;
+            o->sheet.x16 = r->x16;
+            o->sheet.x18 = r->x18;
             break;
         }
     }
-    BloodgushSprites_Init(o->x10, key, &o->x2c);
-    o->x5 = 0;
-    o->x4 = key;
-    n = o->x4;
-    if (o->x8) {
-        __destroy_new_array(o->x8, Bloodgush_dtor);
-        o->x8 = 0;
+    BloodgushSprites_Init(o->sprites, key, &o->sheet);
+    o->used = 0;
+    o->capacity = key;
+    n = o->capacity;
+    if (o->pool) {
+        __destroy_new_array(o->pool, Bloodgush_dtor);
+        o->pool = 0;
     }
     if (n) {
         void *m = Memory_Alloc(n * 0x9d0 + 0x10, D_8032fdb8, D_80301b48 + 0x17c, 0x38, 4);
-        o->x8 = __construct_new_array(m, (char *)Bloodgush_ctor, Bloodgush_dtor, 0x9d0, n);
+        o->pool = __construct_new_array(m, (char *)Bloodgush_ctor, Bloodgush_dtor, 0x9d0, n);
     }
-    n2 = o->x4;
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    n2 = o->capacity;
+    if (o->item) {
+        Memory_Free(o->item);
+        o->item = 0;
     }
     if (n2) {
-        o->xc = Memory_Alloc(n2 * 4, D_8032fdb8, D_80301b48 + 0x17c, 0x38, 4);
+        o->item = Memory_Alloc(n2 * 4, D_8032fdb8, D_80301b48 + 0x17c, 0x38, 4);
     }
-    for (k = 0; k < o->x4; k++) {
+    for (k = 0; k < o->capacity; k++) {
         int sz;
         int j;
         j = k; /* the DOL widens k once and indexes with it (clrlwi r27, r25, 0x18 at 0x801c039c) */
         sz = j * 0x9d0;
-        Bloodgush_init_sprites((char *)o->x8 + sz, j, o->x10, &o->x2c);
-        ((void **)o->xc)[j] = (char *)o->x8 + sz;
+        Bloodgush_init_sprites((char *)o->pool + sz, j, o->sprites, &o->sheet);
+        ((void **)o->item)[j] = (char *)o->pool + sz;
     }
 }

@@ -3,16 +3,16 @@
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
-typedef struct { char p[0x10]; u16 x10; u16 x12; s16 x14; s16 x16; } O;
+typedef struct { char p[0x10]; u16 size; u16 end_size; s16 life; s16 left; } O;
 extern double sin(double);
 u32 FlamethrowerParticle_size(O *o, u32 flags, float k) {
-    s16 lim = o->x14 - (o->x14 >> 4);
-    u32 v = o->x10;
+    s16 lim = o->life - (o->life >> 4);
+    u32 v = o->size;
     int w;
-    if (o->x16 <= lim) {
-        float g = sin(1.5707963705062866f * (1.0f - (float)o->x16 / (float)lim));
-        float d = o->x12 - o->x10;
-        v = o->x10 + (int)(d * g);
+    if (o->left <= lim) {
+        float g = sin(1.5707963705062866f * (1.0f - (float)o->left / (float)lim));
+        float d = o->end_size - o->size;
+        v = o->size + (int)(d * g);
     }
     w = (float)v - 0.75f * (float)v * k;
     if (flags & 1) {

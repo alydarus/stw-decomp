@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct O { ActivityData base; Character *target; char p14[0x28 - 0x14]; float x28, x2c, x30; char p34[0x44 - 0x34]; float x44, x48; char p4c[4]; float x50; char p54[4]; Bits8 f58; } O;
+typedef struct O { ActivityData base; Character *target; char p14[0x28 - 0x14]; float goal_x, goal_y, goal_z; char p34[0x44 - 0x34]; float angle, turn; char p4c[4]; float time_left; char p54[4]; Bits8 f58; } O;
 extern char sda_m6630;
 extern float Rng_float(void *);
 extern double atan2(double, double);
@@ -14,15 +14,15 @@ void Act64_Levitate_pick_turn_rate(O *o) {
         dx = t->pos.x - o->base.owner->pos.x;
         dz = t->pos.z - o->base.owner->pos.z;
     } else {
-        dx = o->x28 - o->base.owner->pos.x;
-        dz = o->x30 - o->base.owner->pos.z;
+        dx = o->goal_x - o->base.owner->pos.x;
+        dz = o->goal_z - o->base.owner->pos.z;
     }
     if (o->f58.b1 || dx * dx + dz * dz > 225.0f) {
-        a = (float)atan2(dx, dz) - o->x44;
-    if (o->f58.b1 && a > 0.7853982f) o->x50 = -1.0f;
-    if (a < -0.3926991f) o->x48 = -0.09817477f - 0.5f * (0.0625f * (3.1415927f * Rng_float(&sda_m6630)));
-    else if (a > 0.3926991f) o->x48 = 0.5f * (0.0625f * (3.1415927f * Rng_float(&sda_m6630))) + 0.09817477f;
+        a = (float)atan2(dx, dz) - o->angle;
+    if (o->f58.b1 && a > 0.7853982f) o->time_left = -1.0f;
+    if (a < -0.3926991f) o->turn = -0.09817477f - 0.5f * (0.0625f * (3.1415927f * Rng_float(&sda_m6630)));
+    else if (a > 0.3926991f) o->turn = 0.5f * (0.0625f * (3.1415927f * Rng_float(&sda_m6630))) + 0.09817477f;
     } else {
-        o->x48 = 0.0625f * (3.1415927f * (2.0f * Rng_float(&sda_m6630))) - 0.19634955f;
+        o->turn = 0.0625f * (3.1415927f * (2.0f * Rng_float(&sda_m6630))) - 0.19634955f;
     }
 }

@@ -4,8 +4,8 @@
 typedef struct { u8 r, g, b, a; } C8;
 typedef struct { f32 m[4][4]; } M44;
 typedef struct E {
-    char p0[0x1c]; u8 x1c; char p1d[0x44 - 0x1d]; char x44[0x50 - 0x44]; C8 x50; char p54[4]; M44 x58;
-    f32 x98, x9c, xa0; char pa4[4]; u8 xa8; char pa9[3]; f32 xac; struct E *xb0;
+    char p0[0x1c]; u8 active; char p1d[0x44 - 0x1d]; char model[0x50 - 0x44]; C8 colour; char p54[4]; M44 matrix;
+    f32 x, y, z; char pa4[4]; u8 visible; char pa9[3]; f32 scale; struct E *next;
 } E;
 extern f32 sda_m6904;
 extern f32 sda2_m4f38;
@@ -19,7 +19,7 @@ static inline int rnd(float x) {
     return (int)(x - 0.5f);
 }
 #define WRAP(x) ((x) - 6.2831855f * (float)rnd((x) / 6.2831855f))
-static inline void setc(E *e, C8 c) { e->x50.r = c.r; e->x50.g = c.g; e->x50.b = c.b; e->x50.a = c.a; }
+static inline void setc(E *e, C8 c) { e->colour.r = c.r; e->colour.g = c.g; e->colour.b = c.b; e->colour.a = c.a; }
 void UseMarkers_Draw(void) {
     M44 m;
     C8 col;
@@ -37,14 +37,14 @@ void UseMarkers_Draw(void) {
     r3 = m.m[3];
     r2 = m.m[2];
     r1 = m.m[1];
-    for (e = sda_m6908; e; e = e->xb0) {
-        if (e->x1c && Entity_is_enabled(e) && e->xa8) {
+    for (e = sda_m6908; e; e = e->next) {
+        if (e->active && Entity_is_enabled(e) && e->visible) {
             f32 x, c, s;
             f32 a = sda_m6904;
             int j;
-            m.m[0][0] = e->xac;
+            m.m[0][0] = e->scale;
             m.m[1][1] = 1.0f;
-            m.m[2][2] = e->xac;
+            m.m[2][2] = e->scale;
             m.m[3][3] = 1.0f;
             m.m[1][0] = m.m[2][0] = m.m[3][0] = 0.0f;
             m.m[0][1] = m.m[2][1] = m.m[3][1] = 0.0f;
@@ -58,14 +58,14 @@ void UseMarkers_Draw(void) {
                 r2[j] = c * r2[j] - x * s;
             }
             for (j = 0; j < 4; j++) {
-                m.m[0][j] += e->x98 * r3[j];
-                r1[j] += e->x9c * r3[j];
-                r2[j] += e->xa0 * r3[j];
+                m.m[0][j] += e->x * r3[j];
+                r1[j] += e->y * r3[j];
+                r2[j] += e->z * r3[j];
             }
-            col.a = e->xa8;
+            col.a = e->visible;
             setc(e, col);
-            e->x58 = m;
-            DrawList_AddTransformed(e->x44, &e->x50);
+            e->matrix = m;
+            DrawList_AddTransformed(e->model, &e->colour);
         }
     }
 }

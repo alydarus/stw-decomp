@@ -16,7 +16,7 @@ struct M {
     }
 };
 struct V4 { float x, y, z, w; };
-struct O { V4 v; char p10[4]; float x14, x18, x1c; char p20[0xc]; C4 x2c; char p30[4]; M x34; };
+struct O { V4 v; char p10[4]; float time_left, end_size, size; char p20[0xc]; C4 colour; char p30[4]; M matrix; };
 static inline void rot(float *row1, float *row2, float s, float c) {
     for (int j = 0; j < 4; j++) {
         float a = row1[j];
@@ -25,13 +25,13 @@ static inline void rot(float *row1, float *row2, float s, float c) {
     }
 }
 extern "C" void ExplosionRing_Start(O *o, const V4 &q, float f) {
-    o->x18 = f;
+    o->end_size = f;
     o->v = q;
-    o->x1c = 1.0f;
-    o->x14 = 0.33f;
+    o->size = 1.0f;
+    o->time_left = 0.33f;
     static M ident(1.0f);
     M m = ident;
-    float sc = o->x1c;
+    float sc = o->size;
     m.m[0][0] = sc;
     m.m[1][1] = sc;
     m.m[2][2] = sc;
@@ -49,9 +49,9 @@ extern "C" void ExplosionRing_Start(O *o, const V4 &q, float f) {
     m.m[1][3] += o->v.y;
     m.m[2][3] += o->v.z;
     C4 k = {0x80, 0x80, 0x80, 0x80};
-    o->x2c.r = k.r;
-    o->x2c.g = k.g;
-    o->x2c.b = k.b;
-    o->x2c.a = k.a;
-    o->x34 = m;
+    o->colour.r = k.r;
+    o->colour.g = k.g;
+    o->colour.b = k.b;
+    o->colour.a = k.a;
+    o->matrix = m;
 }
