@@ -3,15 +3,11 @@
  * fields are set by 80176b38, only called from 8026b1ac, which 80067ad0 runs for type 40 = ET_SET_CONTROL (Xbox type switch at 0x136277, entry 0x28 at 0x138831, case 0x13685f, text 0x2a59bc).
  * enabled: the bit all "enabled" tests read (80066434). */
 #include "match/ctx.h"
+#include "include/shared/entity.h"
 
-struct Entity {
-    /* the virtual functions are named after their table offsets */
-    virtual int v08(); virtual int v0c(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1c(); virtual int v20();
-    virtual int OnEnable(int);     /* +0x24 */
-    virtual int OnDisable(int);    /* +0x28 */
-    char p4[0x10 - 0x4];
-    u16 set_control_id;    /* number of an ET_SET_CONTROL entity, or 0 */
-    u8 enabled : 1;
+/* only the virtual functions of Entity; its members are in the shared header */
+struct EntityCalls {
+    virtual int v08(); virtual int v0c(); virtual int v10(); virtual int v14(); virtual int v18(); virtual int v1c(); virtual int v20(); virtual int OnEnable(int); virtual int OnDisable(int);
 };
 struct EntityManager;
 extern "C" {
@@ -24,14 +20,14 @@ void Entity_set_enabled(Entity *e, int enabled);
 
 void Entity_set_enabled(Entity *e, int enabled) {
     bool was = fn_80066434(e);
-    e->enabled = enabled;
+    e->ent_flags.b0 = enabled;
     u16 id = e->set_control_id;
     if (id != 0) {
         fn_80176b80(EntityManager_get_entity_mapped(&D_8035b330, id), e, enabled);
     }
     bool now = fn_80066434(e);
     if (was != now) {
-        if (now) e->OnEnable(0);
-        else e->OnDisable(0);
+        if (now) ((EntityCalls *)e)->OnEnable(0);
+        else ((EntityCalls *)e)->OnDisable(0);
     }
 }

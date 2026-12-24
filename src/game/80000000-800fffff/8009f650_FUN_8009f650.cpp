@@ -4,6 +4,7 @@
    MULLERED_BLOCK_COUNT and TOTALLY_MULLERED_BLOCK_COUNT. battle_table (skeleton +0x61c) is the battle-table handle of
    skeleton_generated.h. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
@@ -12,34 +13,22 @@ struct Skeleton {
     int battle_table;
 };
 struct CombatManager;
-struct Character {
-    char p0[0xc4];
-    int type;
-    char pc8[0xc0];
-    Skeleton *skeleton;
-    char p18c[0x3bc];
-    CombatManager *combat_mgr;
-};
 extern "C" void CombatManager_OnAttackedBy(CombatManager *, Character *);
-struct Tactics {
-    char p0[0x4];
-    Character *owner;
-    char p8[0x20];
-    f32 x28, x2c;
-    u8 muller_count_a, muller_count_b, muller_count_c, x33, x34;    /* counters */
+/* functions of this file on the shared Health */
+struct Tactics : Health {
     void CountAttack(Character *by);
 };
-extern "C" void Tactics_CheckTotallyMullered(Tactics *);
+extern "C" void Tactics_CheckTotallyMullered(Health *);
 void Tactics::CountAttack(Character *by) {
     muller_count_c++;
     Tactics_CheckTotallyMullered(this);
-    if (by && by->type == 0 && by->skeleton->battle_table == 83) {
+    if (by && by->char_type == 0 && by->anim.skeleton->battle_table == 83) {
         muller_count_a++;
         muller_count_b++;
     }
     muller_count_a++;
     muller_count_b++;
-    x2c = x28;
-    x34 = 0;
+    muller_time_left = x28;
+    counterstrike_hits = 0;
     if (owner->combat_mgr) CombatManager_OnAttackedBy(owner->combat_mgr, by);
 }

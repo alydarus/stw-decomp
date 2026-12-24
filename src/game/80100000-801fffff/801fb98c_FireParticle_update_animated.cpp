@@ -29,3 +29,9 @@ u8 FireParticle_update_animated(G2c *o, const Vec3 *p, Tex *tex, u8 active, f32 
     return 1;
 }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, data, Shared_AnimPlayer, rows));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivitySlot, data.flags.all) && AT(Activity, pad2, Shared_ActivitySlot, data.x2) && AT(Activity, owner, Shared_ActivitySlot, data.owner) &&
+    AT(Activity, id, Shared_ActivitySlot, data.id) && AT(Activity, vtbl, Shared_ActivitySlot, data.vtbl));

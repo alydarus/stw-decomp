@@ -253,3 +253,16 @@ extern "C" void Order_803311FC_react(Reaction *a, Character *b, int k) {
     }
     Order_trigger_target(a, arg);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Slot, AT(Slot, sender, Shared_MsgSlot, arg.sender) && AT(Slot, arg, Shared_MsgSlot, arg2.kind) && AT(Slot, isfree, Shared_MsgSlot, is_free) &&
+    AT(Slot, flag, Shared_MsgSlot, flag) && AT(Slot, type, Shared_MsgSlot, type) && AT(Slot, listeners, Shared_MsgSlot, listeners) &&
+    sizeof(Slot) == sizeof(Shared_MsgSlot));
+SAME_LAYOUT(Ring, AT(Ring, slot, Shared_MsgRing, slot) && AT(Ring, pending, Shared_MsgRing, posted_types) && AT(Ring, live, Shared_MsgRing, live) &&
+    AT(Ring, write, Shared_MsgRing, write) && sizeof(Ring) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, navigator, Shared_CombatManager, navigator));
+SAME_LAYOUT(Stats, AT(Stats, x63, Shared_BattleStats, arrow_block_skill));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) &&
+    AT(Character, stats, Shared_Character, health.stats) && AT(Character, f352, Shared_Character, health.flags42) && AT(Character, order_cur, Shared_Character, order_cur) &&
+    AT(Character, combat_mgr, Shared_Character, combat_mgr));

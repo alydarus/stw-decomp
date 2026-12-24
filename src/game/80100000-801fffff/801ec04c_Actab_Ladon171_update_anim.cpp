@@ -24,51 +24,42 @@
 
 #define MSL_INLINE inline
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
+#include "include/shared/character.h"
 #undef MSL_INLINE
 
-struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct V4 { f32 x, y, z, w; };
-struct N {
-    char p0[0xb4];
-    int xb4; f32 xb8; f32 xbc; f32 xc0; f32 xc4; int xc8; int xcc; B8 xd0; char pd1[3];
-};
-struct O {
-    char p0[0x24]; V4 vel; char p34[0xe0 - 0x34];
-    N anim;
-};
 struct A {
-    u16 x0; O *owner; int id; void *vtbl; char p10[0x18 - 0x10];
+    ActivityData base; char p10[0x18 - 0x10];
     f32 x18; char p1c[0x28 - 0x1c];
-    B8 x28;
+    Bits8 x28;
 };
 
 extern "C" {
-void ActorAnimView_CaptureBlendPose(N *p);
-void MatrixBlock_StartClip(N *p, N *q);
+void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
+void MatrixBlock_StartClip(AnimPlayer *p, AnimPlayer *q);
 void Actab_Ladon171_update_anim(A *a, u8 f);
 }
 
 const f32 c_20 = 20.0f;
 const f32 c_40 = 40.0f;
 
-static inline void fn_x64980(O *o, int st, f32 t, f32 speed, int k) {
-    if (o->anim.xd0.b0) ActorAnimView_CaptureBlendPose(&o->anim);
-    o->anim.xcc = st;
-    o->anim.xb8 = t;
-    o->anim.xbc = speed;
-    o->anim.xb4 = (int)(o->anim.xb8 / 0.05f);
+static inline void fn_x64980(Character *o, int st, f32 t, f32 speed, int k) {
+    if (o->anim.flags.b0) ActorAnimView_CaptureBlendPose(&o->anim);
+    o->anim.clip_id = st;
+    o->anim.time = t;
+    o->anim.speed = speed;
+    o->anim.frame = (int)(o->anim.time / 0.05f);
     if (k) {
-        o->anim.xd0.b0 = 1;
-        o->anim.xc0 = o->anim.xb8;
-        o->anim.xc8 = o->anim.xb4 + k;
-        { f32 e = 0.05f * (f32)o->anim.xc8; o->anim.xc4 = e - o->anim.xc0; }
+        o->anim.flags.b0 = 1;
+        o->anim.loop_start = o->anim.time;
+        o->anim.loop_end_frame = o->anim.frame + k;
+        { f32 e = 0.05f * (f32)o->anim.loop_end_frame; o->anim.loop_length = e - o->anim.loop_start; }
     }
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 
 void Actab_Ladon171_update_anim(A *a, u8 f) {
-    O *o = a->owner;
-    int st = o->anim.xcc;
+    Character *o = a->base.owner;
+    int st = o->anim.clip_id;
     f32 len = sqrtf(o->vel.x * o->vel.x + o->vel.y * o->vel.y + o->vel.z * o->vel.z);
     bool st14 = st == 0x14 || st == 0x15;
     bool st0b = st == 0xb;
@@ -76,10 +67,10 @@ void Actab_Ladon171_update_anim(A *a, u8 f) {
     static f32 s6748 = c_40;
 
     if (f && a->x28.b3 && st14) {
-        fn_x64980(a->owner, 0x19, 0.0f, 1.0f, 10);
+        fn_x64980(a->base.owner, 0x19, 0.0f, 1.0f, 10);
     } else if (len > s6750 && st0b && a->x18 > s6748) {
-        fn_x64980(a->owner, 0x13, 0.0f, 1.0f, 10);
+        fn_x64980(a->base.owner, 0x13, 0.0f, 1.0f, 10);
     } else if (len < s6750 && st14) {
-        fn_x64980(a->owner, 0x19, 0.0f, 1.0f, 10);
+        fn_x64980(a->base.owner, 0x19, 0.0f, 1.0f, 10);
     }
 }

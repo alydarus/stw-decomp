@@ -72,3 +72,10 @@ Character::~Character() {
     if (xbc) delete xbc;
     if (xc0) xc0 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, xbc, Shared_Character, progress) && AT(Character, xc0, Shared_Character, power) && AT(Character, xe0, Shared_Character, anim) &&
+    AT(Character, x450, Shared_Character, path) && AT(Character, x534, Shared_Character, queue) && AT(Character, x570, Shared_Character, nearby) &&
+    AT(Character, x578, Shared_Character, nearby_dist2) && AT(Character, x588, Shared_Character, enemies) && AT(Character, x590, Shared_Character, enemy_dist2) &&
+    AT(Character, xe40, Shared_Character, highlights));

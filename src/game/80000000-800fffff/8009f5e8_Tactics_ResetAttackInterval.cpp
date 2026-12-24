@@ -3,15 +3,11 @@
    The stats fields are named after the keywords that fill them (include/include/battlestats_generated.h; the texts are in
    the keyword table of the DOL). */
 #include "match/ctx.h"
+#include "include/shared/health.h"
+#include "include/shared/battle_stats.h"
 
-struct BattleStats {
-    char p0[0x5a];
-    u8 attack_interval_time;    /* ATTACK_INTERVAL_TIME */
-};
-struct Tactics {
-    BattleStats *stats;
-    char p4[0x40 - 0x4];
-    u8 attack_interval;
+/* functions of this file on the shared Health */
+struct Tactics : Health {
     void ResetAttackInterval();
 };
-void Tactics::ResetAttackInterval() { attack_interval = stats->attack_interval_time; }
+void Tactics::ResetAttackInterval() { retaliate_level = stats->attack_interval_time; }

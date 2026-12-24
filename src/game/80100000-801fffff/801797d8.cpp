@@ -51,31 +51,22 @@ struct V4 {
     V4 &operator*=(const f32 &k) { x *= k; y *= k; z *= k; return *this; }
     f32 &operator[](int i) { if (i == 0) return x; if (i == 1) return y; return z; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline V4 operator*(const V4 &a, f32 s) { return V4(a.x * s, a.y * s, a.z * s); }
-struct M44 { f32 m[4][4]; };
-struct X { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24];
+struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24];
     u8 Map() const { int n = x624[6]; if (n >= x4) n = x624[0]; return n; }
 };
-struct E {
-    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04();
-    virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09();
-    virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14();
-    virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19();
-    virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24();
-    virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
-    virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
-    virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39();
-    virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
-    virtual u8 busy();
-    char p4[0x188 - 4]; X *skeleton; M44 *bone_matrices; char p190[0x23b - 0x190];
-    u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1;
+/* only the virtual functions of Character; its members are in the shared header */
+struct CharacterCalls {
+    virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05(); virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual u8 busy();
 };
 struct O {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
-    virtual void hit(E *e);
+    virtual void hit(Character *e);
     char p4[0x14 - 4]; u8 x14; char p15[0x1c - 0x15]; V4 x1c; char p2c[0x3c - 0x2c]; u32 x3c; char p40[0x50 - 0x40];
-    u32 x50; E *x54; char p58[0xb1 - 0x58]; u8 xb1; u8 xb2; char pb3; V4 pos[3]; V4 vel[3]; f32 x114[3]; int x120[3];
+    u32 x50; Character *x54; char p58[0xb1 - 0x58]; u8 xb1; u8 xb2; char pb3; V4 pos[3]; V4 vel[3]; f32 x114[3]; int x120[3];
     V4 &Pos(int i) { return pos[i]; }
 };
 extern "C" {
@@ -92,15 +83,15 @@ extern void SpriteEffectsManager_RemoveEffect(void *, int *);
 extern void SpriteEffectsManager_StartPickupTrail(void *, int);
 extern void SpriteEffectsManager_StopPickupTrail(void *, int);
 }
-static inline M44 *getm(E *q) {
-    if (!q->skeleton) return &D_803c5e9c;
-    return &q->bone_matrices[q->skeleton->Map()];
+static inline M44 *getm(Character *q) {
+    if (!q->anim.skeleton) return &D_803c5e9c;
+    return &q->anim.bone_matrices[q->anim.skeleton->Map()];
 }
 static inline f32 Abs(f32 &a) { return fabsf_ptr(&a); }
 static inline u32 Bit(int n) { return 1 << n; }
 static inline void mark(O *o, int i, u32 b) {
-    E *t = o->x54;
-    if (t) t->f6 = 1;
+    Character *t = o->x54;
+    if (t) t->flags23b.b6 = 1;
     if (!(o->xb2 & b))
         SpriteEffectsManager_StartPickupTrail(sda_m6a54, o->x120[i]);
     o->xb2 |= b;
@@ -165,7 +156,7 @@ extern "C" void fn_801797d8(O *o) {
                 }
             } else if (!o->xb1) {
                 if (d.x < 3.0f && d.y < 3.0f && d.z < 3.0f) mark(o, i, b);
-                else if (!o->x54->busy()) mark(o, i, b);
+                else if (!((CharacterCalls *)o->x54)->busy()) mark(o, i, b);
                 V4 at = o->x1c;
                 V4 me = o->Pos(i);
                 V4 kick;

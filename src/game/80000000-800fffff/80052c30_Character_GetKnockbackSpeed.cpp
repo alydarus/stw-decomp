@@ -1,6 +1,8 @@
 /* 80052c30 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_GetKnockbackSpeed */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 /* Damage factor by attack kind (low six bits of *flags); bits 0x40 / 0x80 of *flags are set from the victim's scaled strength.
    Evidence:
@@ -28,28 +30,13 @@ struct PlayerProgress {
         return damage[slot][lv];
     }
 };
-struct BattleStats { char p0[4]; f32 mass; };
-struct Health { BattleStats *stats; char p4[6]; s16 hp; };
-struct Flags8 { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
 struct Skeleton { char p0[0x61c]; int battle_table; };
-struct Ch {
-    char p0[0xbc];
-    PlayerProgress *progress;
-    char pc0[4];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    Skeleton *skeleton;
-    char p18c[0x310 - 0x18c];
-    Health health;
-    char p31c[0x5d0 - 0x31c];
-    Flags8 f5d0;
-};
 static inline int scale_damage(const PlayerProgress *progress, int amount, SdkS32 slot) {
     return (int)(amount * progress->hit_damage(slot));
 }
 extern "C" u16 battle_damage_table_damage(int table, int id);
 
-extern "C" f32 Character_GetKnockbackSpeed(Ch *victim, Ch *from, u16 *flags) {
+extern "C" f32 Character_GetKnockbackSpeed(Character *victim, Character *from, u16 *flags) {
     u8 heavy = 0;
     f32 factor;
     switch (*flags & 0x3f) {
@@ -73,13 +60,13 @@ extern "C" f32 Character_GetKnockbackSpeed(Ch *victim, Ch *from, u16 *flags) {
         return factor;
     }
     if (from) {
-        int amount = battle_damage_table_damage(from->skeleton->battle_table, 0x31);
+        int amount = battle_damage_table_damage(from->anim.skeleton->battle_table, 0x31);
         if (from->char_type == 0) amount = scale_damage(from->progress, amount, 0);
-        if (amount * 3 > victim->health.hp && !victim->f5d0.f40) {
+        if (amount * 3 > victim->health.hp && !victim->flags5d0.b1) {
             if (heavy) *flags |= 0x80;
             else *flags |= 0x40;
         }
-        if (amount * 7 > victim->health.hp && !victim->f5d0.f40 && heavy) *flags |= 0x40;
+        if (amount * 7 > victim->health.hp && !victim->flags5d0.b1 && heavy) *flags |= 0x40;
     }
     int excess = (int)(victim->health.stats->mass - 30.0f - from->health.stats->mass);
     if (excess < 0) factor -= 0.1f * excess;

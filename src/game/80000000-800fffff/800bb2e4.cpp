@@ -46,7 +46,7 @@ inline static f32 My_sqrtf(f32 x)
         return x;
     }
 }
-struct V4;
+struct OwnV4;
 struct V3 {
     f32 x, y, z;
     V3() {}
@@ -54,47 +54,48 @@ struct V3 {
     V3 operator-(const V3 &v) const { return V3(x - v.x, y - v.y, z - v.z); }
     void set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; }
 };
-struct V4 : V3 {
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+struct OwnV4 : V3 {
     f32 w;
-    V4() {}
-    V4(f32 a, f32 b, f32 c) : V3(a, b, c) {}
-    V4(const V3 &v) : V3(v) {}
-    V4(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; }   /* ORIGINAL READS UNSET VALUE: copies w even when it was never set (fix for PC port) */
+    OwnV4() {}
+    OwnV4(f32 a, f32 b, f32 c) : V3(a, b, c) {}
+    OwnV4(const V3 &v) : V3(v) {}
+    OwnV4(const OwnV4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; }   /* ORIGINAL READS UNSET VALUE: copies w even when it was never set (fix for PC port) */
     f32 len() const { return My_sqrtf(x * x + y * y + z * z); }
-    V4 &operator*=(const f32 &k) { x *= k; y *= k; z *= k; return *this; }
-    V4 &nrm() { *this *= 1.0f / len(); return *this; }
-    V4 norm() const { return V4(*this).nrm(); }
-    V4 operator*(const f32 &k) const { return V4(x * k, y * k, z * k); }
+    OwnV4 &operator*=(const f32 &k) { x *= k; y *= k; z *= k; return *this; }
+    OwnV4 &nrm() { *this *= 1.0f / len(); return *this; }
+    OwnV4 norm() const { return OwnV4(*this).nrm(); }
+    OwnV4 operator*(const f32 &k) const { return OwnV4(x * k, y * k, z * k); }
 };
-struct M4 { f32 m[4][4]; V4 trans() const { return V4(m[0][3], m[1][3], m[2][3]); } };
+struct M4 { f32 m[4][4]; OwnV4 trans() const { return OwnV4(m[0][3], m[1][3], m[2][3]); } };
 struct H { int n; V3 *p; V3 &operator[](int i) { return p[i]; } };
-struct Cnt { char p0[4]; int n; };
-struct O { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; Cnt *skeleton; M4 *bone_matrices; };
-struct E { char p0[4]; u16 max; u16 cnt; void *pad8; void **xc; char x10[4]; inline void emit(const V4 &base, const struct Src &s); };
+struct Skeleton { char p0[4]; int n; };
+struct E { char p0[4]; u16 max; u16 cnt; void *pad8; void **xc; char x10[4]; inline void emit(const OwnV4 &base, const struct Src &s); };
 extern "C" H sda_m71c0;
 extern "C" H sda_m71b8;
 extern "C" f32 sda_m7e98;
 struct Cf0 { u8 a; u16 b; u16 c; f32 d; int e; f32 f; u8 g; Cf0() {} Cf0(const Cf0 &s) : a(s.a), b(s.b), c(s.c), d(s.d), e(s.e), f(s.f), g(s.g) {} };
 struct Src { Cf0 cfg; H *pos; H *dir; Src(const Cf0 &c, H *a, H *b) : cfg(c), pos(a), dir(b) {} };
 extern "C" Cf0 D_8038d084;
-extern "C" void DustParticle_Init(void *, V4 *, V4 *, const Src *, void *);
-inline void E::emit(const V4 &base, const Src &s) {
+extern "C" void DustParticle_Init(void *, OwnV4 *, OwnV4 *, const Src *, void *);
+inline void E::emit(const OwnV4 &base, const Src &s) {
     for (int i = 0, n = s.dir->n; n != 0 && cnt < max; n--, i++) {
-        V4 p = base;
+        OwnV4 p = base;
         if (s.pos) { V3 v = s.pos->p[i]; p.x += v.x; p.y += v.y; p.z += v.z; }   /* offset copied first: DOL loads all three parts (0x800bb5ac-b4) before the adds */
-        V4 dir = s.dir->p[i];
+        OwnV4 dir = s.dir->p[i];
         DustParticle_Init(xc[cnt], &p, &dir, &s, x10);
         cnt++;
     }
 }
-extern "C" void fn_800bb2e4(E *e, const O *o);
-void fn_800bb2e4(E *e, const O *o) {
-    sda_m71b8.n = o->skeleton->n;
-    sda_m71c0.n = o->skeleton->n;
-    for (int i = 0; i < o->skeleton->n; i++) {
-        V4 d = o->bone_matrices[i].trans() - o->pos;
+extern "C" void fn_800bb2e4(E *e, const Character *o);
+void fn_800bb2e4(E *e, const Character *o) {
+    sda_m71b8.n = o->anim.skeleton->n;
+    sda_m71c0.n = o->anim.skeleton->n;
+    for (int i = 0; i < o->anim.skeleton->n; i++) {
+        OwnV4 d = ((M4 *const)o->anim.bone_matrices)[i].trans() - (*(OwnV4 *)&o->pos);
         sda_m71c0.p[i] = d;
         sda_m71b8.p[i] = d.norm() * sda_m7e98;
     }
-    e->emit(o->pos, Src(D_8038d084, &sda_m71c0, &sda_m71b8));
+    e->emit((*(OwnV4 *)&o->pos), Src(D_8038d084, &sda_m71c0, &sda_m71b8));
 }

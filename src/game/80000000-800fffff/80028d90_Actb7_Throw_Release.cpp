@@ -28,25 +28,12 @@ struct V4 {
     void normalize() { f32 inv = 1.0f / sqrtf(z * z + (x * x + y * y)); x *= inv; y *= inv; z *= inv; }
     f32 dot(const V4 &b) const { return x * b.x + y * b.y + z * b.z; }
 };
-struct Flags { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Activity { Flags f0; Flags f1; char p2[6]; int x8; char pc[0x80 - 0xc]; };
-struct P {
-    char p0[6];
-    u16 x6;
-    char p8[0xc];
-    V4 pos;
-    char p24[0x5c - 0x24];
-    f32 x5c;
-    char p60[0x24c - 0x60];
-    Activity activity;
-    P *activity_owner;
-    char p2d0[0x34c - 0x2d0];
-    int health_mode;
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 #include "include/entity_iface_803145bc.h"
 struct A {
-    char p0[0x18];
-    P *p;
+    ActivityData base; char p10[0x18 - 0x10];
+    Character *p;
     unsigned int x1c;
     char p20[0x4c - 0x20];
     Class_v80316cf0 *obj;
@@ -56,10 +43,10 @@ struct A {
 };
 struct B { char p0[4]; f32 x4, x8; };
 extern "C" void Actb7_Throw_PredictTarget(A *a, V4 *t, B *b);
-extern "C" void fn_80020ed4(Activity *s, V4 *v, B *b, int z);
+extern "C" void fn_80020ed4(ActivityData *s, V4 *v, B *b, int z);
 static inline u8 valid(A *a) {
     if (a->p == 0) return 0;
-    if (a->x1c != a->p->x6) {
+    if (a->x1c != a->p->uid) {
         a->p = 0;
         return 0;
     }
@@ -67,15 +54,15 @@ static inline u8 valid(A *a) {
 }
 extern "C" void Actb7_Throw_Release(A *a, B *b) {
     if (!valid(a)) return;
-    a->p->health_mode = a->x5c;
-    if (a->p->activity.x8 != 0xb8) return;
+    a->p->health.mode = a->x5c;
+    if (a->p->activity.data.id != 0xb8) return;
     {
-        P *q = a->p;
-        q->activity.f0.b6 = 1;
-        q->activity.f0.b3 = 1;
-        q->activity.f1.b4 = 1;
+        Character *q = a->p;
+        q->activity.data.flags.half.f1 = 1;
+        q->activity.data.flags.half.f4 = 1;
+        q->activity.data.flags.half.f11 = 1;
     }
-    V4 v(a->x50, a->p->x5c, a->x54);
+    V4 v(a->x50, a->p->prev_pos.y, a->x54);
     if (a->obj != 0 && a->obj->vf0dc()) {
         if (a->obj->vf0b0() == 0) a->obj = 0;
     }
@@ -96,5 +83,5 @@ extern "C" void Actb7_Throw_Release(A *a, B *b) {
             if (k < 0.75f * b->x8) b->x4 = k;
         }
     }
-    fn_80020ed4(&a->p->activity, &v, b, 0);
+    fn_80020ed4(&a->p->activity.data, &v, b, 0);
 }

@@ -10,6 +10,7 @@
    - grey area: the clear path uses x0/x4 as segment and slot without the >> 4 split, exactly as the DOL does
      (lwz 0(r3)/4(r3), no rlwinm); k is read before s (declared after it, as the DOL colours r7/r6). */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
+#include "include/shared/character.h"
 
 struct Vtx {
     f32 x, y, z;
@@ -36,16 +37,8 @@ struct Strip {
 static inline Seg *blk(Strip *s) { return &s->x0[s->x4 >> 4]; }
 static inline u32 blk_first(Strip *s) { return (s->x4 >> 4) * 16; }
 
-struct Bits {
-    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
-};
 
-struct Game {
-    u8 p0[0xbc];
-    Bits *xbc;
-};
-
-extern "C" Game *sda_m7708;
+extern "C" Character *sda_m7708;
 
 struct Quad : Strip {
     u32 x8;
@@ -54,7 +47,7 @@ struct Quad : Strip {
 
 extern "C" void Crosshair_Update(Quad *o)
 {
-    if (sda_m7708->xbc->m20) {
+    if (((Bits8 *)sda_m7708->progress)->b2) {
         u32 k = o->x4 - blk_first(o);
         Seg *s = blk(o);
         SetCol(s, k, (o->x8 << 16) | o->xc);

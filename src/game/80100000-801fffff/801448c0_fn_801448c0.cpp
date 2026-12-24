@@ -6,37 +6,17 @@
    GC 0x8012bb0c also reads the nearby list and count from its arguments. The absolute-value call
    at 0x8014498c uses the C symbol exported by the 0x80012ad0 reference object. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
-struct Settings {
-    u8 pad0[0x18];
-    f32 range;
-    u8 pad1c[0x5b - 0x1c];
-    u8 limit;
-};
 
-struct Entity {
-    u8 pad0[0x310];
-    Settings *settings;
-    u8 pad314[0x328 - 0x314];
-    f32 x328;
-    u8 pad32c[0x334 - 0x32c];
-    f32 x334;
-    u8 pad338[0x340 - 0x338];
-    s8 counter;
-    u8 pad341[0x350 - 0x341];
-    u8 x350, x351;
-    u8 b7 : 1, b6 : 1, b5 : 1;
-
-    u8 pad353[0x570 - 0x353];
-    Entity **nearby;
-    u8 pad574[0x580 - 0x574];
-    int nearby_count;
-
-    u8 limit() const { return settings->limit; }
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
+    u8 limit() const { return health.stats->max_muller_count; }
     u8 enabled() const
     {
         u8 on = 0;
-        if (b6 && b5)
+        if (health.flags42.b1 && health.flags42.b2)
             on = 1;
         return on;
     }
@@ -44,33 +24,33 @@ struct Entity {
 
 struct Ctl {
     u8 pad0[0x2c];
-    Entity *owner;
+    Character *owner;
     u8 pad30[0x3c - 0x30];
-    Entity *target;
+    Character *target;
 };
 
-extern "C" u8 fn_8012bb0c(Entity *, const Entity *);
+extern "C" u8 fn_8012bb0c(Character *, const Character *);
 extern "C" f32 fabsf_ptr(f32 *);
 
-static inline f32 range_scale(Entity *t)
+static inline f32 range_scale(Character *t)
 {
-    if (t && t->x334 > 0.1f * t->x350)
+    if (t && t->health.x24 > 0.1f * t->health.retaliate_level)
         return 0.25f;
     return 1.0f;
 }
 
 extern "C" u8 fn_801448c0(Ctl *c, u8 check, f32 value)
 {
-    if (!c->target->enabled())
+    if (!((const CharacterFns *)c->target)->enabled())
         return 0;
-    if (c->target->counter >= c->owner->limit())
+    if (c->target->health.muller_count_a >= ((const CharacterFns *)c->owner)->limit())
         return 0;
     if (check && !fn_8012bb0c(c->owner, c->target))
         return 0;
-    if (c->owner->settings->range <= 0.0f)
+    if (c->owner->health.stats->min_impact_time_diff <= 0.0f)
         return 1;
-    f32 d = value - c->target->x328;
+    f32 d = value - c->target->health.impact_eta;
     f32 dist = fabsf_ptr(&d);
-    f32 range = c->owner->settings->range;
+    f32 range = c->owner->health.stats->min_impact_time_diff;
     return dist > range * range_scale(c->target);
 }
