@@ -24,7 +24,7 @@ s32 MeleeModule_state_target_down(MeleeModule *p) {
             MeleeModule_roll_attack(p, 0);
         }
     } else {
-        if (!((TargetModule *)p->base.navigator)->flags74.b4) {
+        if (!p->base.navigator->flags74.b4) {
             if (p->replan_timer <= 0.0f) MeleeModule_roll_attack(p, 0);
         } else {
             MeleeModule_set_state(p, 7);

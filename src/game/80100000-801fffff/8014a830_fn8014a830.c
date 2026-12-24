@@ -1,14 +1,14 @@
 /* fn8014a830 @ 8014a830  EXACT GC/2.7 -O4,s -str pool (worker H3) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-#include "match/ent_7slots.h"
+#include "match/hydra_heads.h"
 /* every part in use whose state is not 8 gets state 7 (8014ccc4) */
-void Ent_ACT_HYDRA_HEAD_set_state(Ent7Child *e, s32 v);
-void fn_8014a830(Ent7Slots *p) {
+void Ent_ACT_HYDRA_HEAD_set_state(HydraHead *e, s32 v);
+void fn_8014a830(HydraHeads *p) {
     u32 i;
-    for (i = 0; i < p->x20e; i++) {
-        if (p->x2dc[i] != 0) {
-            Ent7Child *e = p->x30c[i];
+    for (i = 0; i < p->head_count; i++) {
+        if (p->raised[i] != 0) {
+            HydraHead *e = p->head_entity[i];
             if (e->state != 8) {
                 Ent_ACT_HYDRA_HEAD_set_state(e, 7);
             }

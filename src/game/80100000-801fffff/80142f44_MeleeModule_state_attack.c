@@ -3,7 +3,7 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct {
-    char p[0x3c]; Character *target; char p40[0x4c - 0x40]; float attack_timer; float replan_timer; char p54[0x60 - 0x54]; int write_only60;    /* never read, see 80143060 */
+    char p[0x3c]; Character *target; char p40[0x4c - 0x40]; float attack_timer; float replan_timer; char p54[0x60 - 0x54]; int x60;    /* never read, see 80143060 */
     char p64[0x78 - 0x64];
     u8 select_state; Bits8 flags79; u8 walk_pos; u8 chosen_attack; int walk_dir; float best_score; char p84[4]; float attack_impact_time; char p8c[4]; int launched_attack;
 } O;
@@ -28,7 +28,7 @@ void MeleeModule_state_attack(O *o) {
         switch (MeleeModule_select_attack(o)) {
         case 1:
             if (o->attack_timer <= o->attack_impact_time) {
-                o->write_only60 = 0;
+                o->x60 = 0;
                 MeleeModule_set_state(o, 8);
                 break;
             }

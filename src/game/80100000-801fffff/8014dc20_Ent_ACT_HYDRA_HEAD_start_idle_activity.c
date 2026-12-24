@@ -1,11 +1,11 @@
 /* Ent_ACT_HYDRA_HEAD_start_idle_activity @ 8014dc20  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-#include "match/ent_7slots.h"
+#include "match/hydra_heads.h"
 #include "include/game_enums.h"
 void Activities_StartHydraIdle(ActivityData *, u8);
 void Activities_StartHydra160(ActivityData *);
 
-void Ent_ACT_HYDRA_HEAD_start_idle_activity(Ent7Child *e) {
+void Ent_ACT_HYDRA_HEAD_start_idle_activity(HydraHead *e) {
     Character *h;
 
     h = e->host;

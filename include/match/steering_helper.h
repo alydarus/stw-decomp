@@ -34,7 +34,7 @@ typedef struct SteeringHelper {
     f32 path_goal[4];
     AIChar *target;             /* 0x50 80136414 looks at its state before it walks */
     s32 x54;
-    s8 x58;
+    s8 pathfind_forced;         /* 0x58 by 80134860; 80135100 clears it when it takes a new path */
     u8 x59[3];
     void *look_target;          /* 0x5c an entity: 8004a71c passes a character, 800991d4 a blast */
     s32 direction;

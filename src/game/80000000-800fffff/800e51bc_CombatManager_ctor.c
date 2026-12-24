@@ -10,7 +10,7 @@ typedef struct {
     E e[10];
     u8 xd8; char pd9[3]; u8 cursor, live, write; char pdf;
     int modules[7];
-    int owner; char p100[4]; int navigator; int steering; int ranged_helper; int power_task; BF flags114; char p115[7]; int melee_flag; char p120[4]; f32 time_in_flag; BF flags128; char p129[3]; int script_override; u8 friendly_blows; char p131[3]; int battle_mode_a; int battle_mode_b;
+    int owner; char p100[4]; int navigator; int steering; int ranged_helper; int power_task; BF flags114; char p115[7]; int melee_flag; char p120[4]; f32 time_in_flag; BF flags128; char p129[3]; int script_override; u8 x130; char p131[3]; int battle_mode_a; int battle_mode_b;
 } O;
 extern char MsgSlot_ctor[];
 void __construct_array(void *, void *, void *, int, int);
@@ -31,7 +31,7 @@ static inline O *init(O *o, int z) {
     o->flags128.b5 = 0;
     o->flags128.b6 = 0;
     o->script_override = 0;
-    o->friendly_blows = 0;
+    o->x130 = 0;
     o->battle_mode_a = 0;
     o->battle_mode_b = 0;
     for (k = 0; k < 7; k++) o->modules[k] = 0;
