@@ -17,7 +17,7 @@ typedef struct T {
     char p4[0x14 - 4];
     M44 *matrices;
     X48 *models;
-    C1 *x1c;
+    C1 *model_set;
     char p20[0x54 - 0x20];
     u8 visible;
     char p55[0xa0 - 0x55];
@@ -32,7 +32,7 @@ static inline u8 upd(T *t) {
     V3 *v;
     int j;
     if (t->owner && !fn_80066434(t->owner)) return 0;
-    v = t->x1c->assets;
+    v = t->model_set->assets;
     for (j = 0; j < t->skeleton->count; j++) {
         t->models[j].m = t->matrices[j];
         (*(V4 *)((char *)&t->models[j].m + 0)).x *= 16.0f;

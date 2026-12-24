@@ -38,22 +38,22 @@ static inline f32 My_sqrtf(f32 x) {
 typedef struct V3 { f32 x, y, z; } V3;
 typedef struct V4 { f32 x, y, z, w; } V4;
 typedef struct BF { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } BF;
-typedef struct Pad { u8 x0; BF x1; char p2[10]; } Pad;
+typedef struct Pad { u8 x0; BF buttons; char p2[10]; } Pad;
 extern Pad D_80385970[4];
 extern Pad D_80385940[4];
-typedef struct G { char p[0xa4]; int **xa4; } G;
+typedef struct G { char p[0xa4]; int **first_pad; } G;
 extern G D_80365d8c;
-typedef struct Q { char p[4]; f32 x4, x8, xc, x10; } Q;
-typedef struct C { char p[0x58]; Q *x58; } C;
-typedef struct O { char p[0x10]; f32 x10, x14, x18, x1c; C *x20; } O;
-typedef struct P { char p[0xc]; f32 xc, x10; } P;
+typedef struct Q { char p[4]; f32 x, y, z, w; } Q;    /* camera focus */
+typedef struct C { char p[0x58]; Q *focus; } C;    /* camera state */
+typedef struct O { char p[0x10]; f32 x, y, z, w; C *state; } O;
+typedef struct P { char p[0xc]; f32 forward, sideways; } P;
 extern char D_80358f58[];
 extern P *ActiveCharacters_GetPlayerStick(void *);
 extern f32 CameraStick_CubicCurve(f32, f32);
-static inline u8 held4(int i) { u8 r = 0; if (D_80385970[i].x1.b4 && D_80385940[i].x1.b4) r = 1; return r; }
-static inline u8 held5(int i) { u8 r = 0; if (D_80385970[i].x1.b5 && D_80385940[i].x1.b5) r = 1; return r; }
-static inline u8 pr2(int i) { u8 r = 0; if (D_80385970[i].x1.b2 && !D_80385940[i].x1.b2) r = 1; return r; }
-static inline u8 pr1(int i) { u8 r = 0; if (D_80385970[i].x1.b1 && !D_80385940[i].x1.b1) r = 1; return r; }
+static inline u8 held4(int i) { u8 r = 0; if (D_80385970[i].buttons.b4 && D_80385940[i].buttons.b4) r = 1; return r; }
+static inline u8 held5(int i) { u8 r = 0; if (D_80385970[i].buttons.b5 && D_80385940[i].buttons.b5) r = 1; return r; }
+static inline u8 pr2(int i) { u8 r = 0; if (D_80385970[i].buttons.b2 && !D_80385940[i].buttons.b2) r = 1; return r; }
+static inline u8 pr1(int i) { u8 r = 0; if (D_80385970[i].buttons.b1 && !D_80385940[i].buttons.b1) r = 1; return r; }
 static inline void add3(V4 *o, f32 x, f32 y, f32 z) {
     o->x += x;
     o->y += y;
@@ -67,10 +67,10 @@ static inline V3 mk(f32 x, f32 y, f32 z) {
     return r;
 }
 static inline void set4(Q *q, f32 a, f32 b, f32 c, f32 d) {
-    q->x4 = a;
-    q->x8 = b;
-    q->xc = c;
-    q->x10 = d;
+    q->x = a;
+    q->y = b;
+    q->z = c;
+    q->w = d;
 }
 static inline f32 dz_(f32 v) {
     if (v > 0.1f || v < -0.1f) v = CameraStick_CubicCurve(v, 2.0f);
@@ -80,13 +80,13 @@ void FreeEye_Update(O *o, V3 t, V4 *out) {
     f32 mx, dx, dy, dz, nx, ny, nz, w, fw, sd, up, len, inv;
     P *p;
     int i;
-    out->x = o->x10;
-    out->y = o->x14;
-    out->z = o->x18;
-    out->w = o->x1c;
-    dz = t.z - o->x18;
-    dy = t.y - o->x14;
-    dx = t.x - o->x10;
+    out->x = o->x;
+    out->y = o->y;
+    out->z = o->z;
+    out->w = o->w;
+    dz = t.z - o->z;
+    dy = t.y - o->y;
+    dx = t.x - o->x;
     ny = 0.0f;
     len = My_sqrtf(dx * dx + ny * ny + dz * dz);
     inv = 1.0f / len;
@@ -95,12 +95,12 @@ void FreeEye_Update(O *o, V3 t, V4 *out) {
     nz = dz * inv;
     mx = -nx;
     p = ActiveCharacters_GetPlayerStick(D_80358f58);
-    fw = p->xc;
-    sd = p->x10;
+    fw = p->forward;
+    sd = p->sideways;
     up = 0.0f;
-    if (p->xc > 0.005f || p->xc < -0.005f) fw = CameraStick_CubicCurve(p->xc, 8.0f);
+    if (p->forward > 0.005f || p->forward < -0.005f) fw = CameraStick_CubicCurve(p->forward, 8.0f);
     if (sd > 0.005f || sd < -0.005f) sd = CameraStick_CubicCurve(sd, 8.0f);
-    i = **D_80365d8c.xa4;
+    i = **D_80365d8c.first_pad;
     if (held4(i)) up = 0.08f;
     else if (held5(i)) up = -0.08f;
     if (pr2(i)) {
@@ -120,5 +120,5 @@ void FreeEye_Update(O *o, V3 t, V4 *out) {
         add3(out, d, e, f);
     }
     out->y += up;
-    set4(o->x20->x58, out->x + dx, out->y + dy, out->z + dz, w);
+    set4(o->state->focus, out->x + dx, out->y + dy, out->z + dz, w);
 }

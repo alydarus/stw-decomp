@@ -6,8 +6,8 @@
    hit (activity bit 0x0800), then marks the hit with the same three bits as HitActivity::set_0812 of
    character_hit_800468e0.h (0x4000, 0x0800, 0x0010). It then asks Path_IsCharacterBlocked (fighters whose BattleStats +0x77
    low bit is set) or Character_PathTo for the attack result: 2 stops, 0 runs MeleeModule_request_attack, 1 steps the state machine at
-   +0x30. Finally set_mode(3) and the next timer = delay + 0.5 * scale * (Rng_float + 1), scale = 0.1 * skill (+0x350)
-   or 1.0 when the target's guard (+0x334) is above its own 0.1 * skill; a pending combo (+0x78) is reset.
+   +0x30. Finally set_mode(3) and the next attack_timer = delay + 0.5 * scale * (Rng_float + 1), scale = 0.1 * skill (+0x350)
+   or 1.0 when the target's guard (+0x334) is above its own 0.1 * skill; a pending select_state (+0x78) is reset.
    The DOL reads +0x24c again before the bit stores: the pending-hit test is a reader over `const Activity *`; with the bit read in place the reread and the dead branch of the else-return go (136 words).
    Constants checked in .sdata2: 0.0f r2-0x5f34, 0.1f r2-0x5f50, 1.0f r2-0x5f4c, 0.5f r2-0x5f48, 1e30f r2-0x5f30. */
 /* 8020610c forwards r3 to 8007c188, which updates the 32-bit RNG seed at 80479650. */
@@ -25,22 +25,22 @@ typedef struct Melee {
     char p34[8];
     Character *target;
     char p40[0xc];
-    f32 timer;
-    f32 x50;
+    f32 attack_timer;
+    f32 replan_timer;
     char p54[0x65 - 0x54];
-    Bits8 f65;
+    Bits8 flags65;
     char p66[0x6f - 0x66];
-    u8 x6f;
+    u8 last_attack;
     char p70[8];
-    u8 combo;
-    Bits8 f79;
-    u8 x7a, x7b;
-    int x7c;
-    f32 x80;
+    u8 select_state;
+    Bits8 flags79;
+    u8 walk_pos, chosen_attack;
+    int walk_dir;
+    f32 best_score;
     char p84[4];
     f32 delay;
     char p8c[4];
-    int x90;
+    int launched_attack;
 } Melee;
 
 extern int sda_m6630;
@@ -79,14 +79,14 @@ void MeleeModule_act(Melee *m)
         if (!m->squad->leader->activity.data.flags.half.f1) busy = 0;
     }
     if (!busy) {
-        if (m->f65.b2 && m->self->state30c.b0 && hit_pending(&m->self->activity.data)) {
+        if (m->flags65.b2 && m->self->state30c.b0 && hit_pending(&m->self->activity.data)) {
             Character *f = m->self;
             set_0812(&f->activity.data);
         } else {
             return;
         }
     }
-    m->f65.b2 = 0;
+    m->flags65.b2 = 0;
     {
         Character *self = m->self;
         Character *target = m->target;
@@ -100,21 +100,21 @@ void MeleeModule_act(Melee *m)
         MeleeModule_request_attack(m);
     else if (res == 1)
         TargetModule_request_retarget(m->sm);
-    m->x50 = 0.0f;
+    m->replan_timer = 0.0f;
     MeleeModule_set_state(m, 3);
     scale = 0.1f * (f32)m->self->health.retaliate_level;
     delay = m->delay;
     if (m->target && m->target->health.x24 > 0.1f * (f32)m->target->health.retaliate_level) scale = 1.0f;
-    m->timer = 0.5f * (scale * Rng_float(&sda_m6630)) + delay;
-    m->timer = 0.5f * scale + m->timer;
-    if (m->combo) {
-        m->x7a = 0;
-        m->x7b = 0;
-        m->f79.b4 = 0;
-        m->x80 = 1e30f;
-        m->combo = 0;
-        m->x7c = 0;
+    m->attack_timer = 0.5f * (scale * Rng_float(&sda_m6630)) + delay;
+    m->attack_timer = 0.5f * scale + m->attack_timer;
+    if (m->select_state) {
+        m->walk_pos = 0;
+        m->chosen_attack = 0;
+        m->flags79.b4 = 0;
+        m->best_score = 1e30f;
+        m->select_state = 0;
+        m->walk_dir = 0;
     }
-    m->x90 = 0;
-    m->x6f = 0xff;
+    m->launched_attack = 0;
+    m->last_attack = 0xff;
 }

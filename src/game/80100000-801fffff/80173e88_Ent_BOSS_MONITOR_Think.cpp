@@ -7,8 +7,8 @@
 typedef unsigned char u8;
 struct Character;
 struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void v3(char *, Character *); virtual void v4(char *); virtual void v5(); virtual u8 v6(); };
-struct N { W *x0; int x4; char p8[4]; N *xc; };
-struct O { char p[0x20]; Character *x20; Bits8 f24; char p25[7]; W *x2c; N *x30; char p34[4]; int x38; int x3c; };
+struct N { W *effects; int animation; char p8[4]; N *next; };    /* AnimSound of 80173bb8 */
+struct O { char p[0x20]; Character *actor; Bits8 flags24; char p25[7]; W *playing; N *sounds; char p34[4]; int last_clip; int wait; };
 extern "C" Character *sda_m7708;
 extern "C" void *D_8031c408[];
 extern "C" u8 Ent_BOSS_MONITOR_is_new_clip(O *);
@@ -16,31 +16,31 @@ extern "C" void fn_8015f5bc(void *);
 extern "C" void FindActor__15AnimSoundEntityFv(O *);
 extern "C" void Ent_BOSS_MONITOR_Think(O *o);
 void Ent_BOSS_MONITOR_Think(O *o) {
-    if (o->x3c > 0) {
-        o->x3c--;
+    if (o->wait > 0) {
+        o->wait--;
         return;
     }
-    if (o->f24.b0) o->x20 = sda_m7708;
-    if (o->x20) {
+    if (o->flags24.b0) o->actor = sda_m7708;
+    if (o->actor) {
         if (Ent_BOSS_MONITOR_is_new_clip(o)) {
             N *n;
-            o->x38 = o->x20->anim.clip_id;
-            o->f24.b1 = 1;
-            fn_8015f5bc(D_8031c408[o->x38]);
-            if (o->x2c && o->x2c->v6()) o->x2c->v5();
-            o->x2c = 0;
-            for (n = o->x30; n; n = n->xc) {
-                if (o->x38 == n->x4) {
-                    o->x2c = n->x0;
+            o->last_clip = o->actor->anim.clip_id;
+            o->flags24.b1 = 1;
+            fn_8015f5bc(D_8031c408[o->last_clip]);
+            if (o->playing && o->playing->v6()) o->playing->v5();
+            o->playing = 0;
+            for (n = o->sounds; n; n = n->next) {
+                if (o->last_clip == n->animation) {
+                    o->playing = n->effects;
                     break;
                 }
             }
-            if (o->x2c) o->x2c->v3((char *)&o->x20->pos, o->x20);
+            if (o->playing) o->playing->v3((char *)&o->actor->pos, o->actor);
         }
-        if (o->x2c) o->x2c->v4((char *)&o->x20->pos);
-        if (o->x20->anim.time >= 0.10000000149011612f) o->f24.b1 = 0;
+        if (o->playing) o->playing->v4((char *)&o->actor->pos);
+        if (o->actor->anim.time >= 0.10000000149011612f) o->flags24.b1 = 0;
     } else {
         FindActor__15AnimSoundEntityFv(o);
     }
-    o->x3c = 3;
+    o->wait = 3;
 }

@@ -16,7 +16,8 @@ struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c) : x(a), y(b)
 static inline V4 operator*(const V4 &a, int n) { float k = (float)n; return V4(a.x * k, a.y * k, a.z * k); }
 typedef struct { float now, dt; int flag; float xc, x10; } GameClock;
 typedef struct { u8 p[0x28]; u8 x28; } T_803a7b14;
-typedef struct { float x0, x4, x8, xc; float x10, x14, x18; float x1c; void *x20; Character *x24; float x28; float x2c; } O;
+typedef struct { V4 pos; V4 vel; void *shooter; Character *target; float age; float hit_time;    /* below 0 it cannot hit: -0.2 after a deflection (8017c4ac) */
+} O;
 extern GameClock D_80360434;
 extern T_803a7b14 D_803a7b14;
 extern float sda_m7dd4;
@@ -46,35 +47,35 @@ extern "C" void NegPickupShot_test_target(O *p, V4 *v) {
     y = v->y;
     x = v->x;
     z = v->z;
-    if (x * p->x10 + y * p->x14 + z * p->x18 < 0.0f) return;
-    if ((WHOLE_BYTE(p->x24->state30c) >> 6) & 1) {
+    if (x * p->vel.x + y * p->vel.y + z * p->vel.z < 0.0f) return;
+    if ((WHOLE_BYTE(p->target->state30c) >> 6) & 1) {
         if (x * x + y * y + z * z > 1.5f) return;
-        a = (float)atan2(p->x10, p->x18) - p->x24->yaw;
+        a = (float)atan2(p->vel.x, p->vel.z) - p->target->yaw;
         r = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
-        front = attack_comes_from_front(p->x24, p);
-        if (fabsf_ptr(&r) > 1.5707964f && front && ((WHOLE_BYTE(p->x24->state30c) >> 6) & 1) &&
-            (p->x24->health.attack_state > 1 || D_803a7b14.x28 == 0)) {
-            if (p->x24->anim.clip_id == 0x62) {
+        front = attack_comes_from_front(p->target, p);
+        if (fabsf_ptr(&r) > 1.5707964f && front && ((WHOLE_BYTE(p->target->state30c) >> 6) & 1) &&
+            (p->target->health.attack_state > 1 || D_803a7b14.x28 == 0)) {
+            if (p->target->anim.clip_id == 0x62) {
                 NegPickupShot_deflect(p, 1);
-            } else if (Character_IsFacingPoint(p->x24, p, 0.5f)) {
+            } else if (Character_IsFacingPoint(p->target, p, 0.5f)) {
                 NegPickupShot_deflect(p, 0);
             }
             return;
         }
     }
     if (v->x * v->x + v->y * v->y + v->z * v->z > 1.0f) return;
-    if (p->x2c < 0.0f) return;
-    if ((WHOLE_BYTE(p->x24->state30c) >> 5) & 1) return;
-    pts[0].x = p->x0;
-    pts[0].y = p->x4;
-    pts[0].z = p->x8;
-    pts[0].w = p->xc;
+    if (p->hit_time < 0.0f) return;
+    if ((WHOLE_BYTE(p->target->state30c) >> 5) & 1) return;
+    pts[0].x = p->pos.x;
+    pts[0].y = p->pos.y;
+    pts[0].z = p->pos.z;
+    pts[0].w = p->pos.w;
     dt = D_80360434.dt;
     s = sda_m7dd4;
     for (i = 1; i < 4; i++) {
-        { V4 r = *(V4 *)&p->x0 - *(V4 *)&p->x10 * s * dt * i; pts[i].x = r.x; pts[i].y = r.y; pts[i].z = r.z; }
+        { V4 r = p->pos - p->vel * s * dt * i; pts[i].x = r.x; pts[i].y = r.y; pts[i].z = r.z; }
         /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written f31 to pts[i].w (fix for PC port) */
         pts[i].w = w;
     }
-    if (Character_HitTestPoints(p->x24, pts, 4, &tmp, 0, 0.5f)) NegPickupShot_hit_character(p, p->x20, p->x24);
+    if (Character_HitTestPoints(p->target, pts, 4, &tmp, 0, 0.5f)) NegPickupShot_hit_character(p, p->shooter, p->target);
 }

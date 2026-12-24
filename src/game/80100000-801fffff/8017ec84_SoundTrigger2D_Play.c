@@ -6,32 +6,32 @@ typedef unsigned int u32;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct C {
     char p[0x58];
-    int x58;
-    float x5c;
+    int flags;
+    float volume;
     char p60[4];
     float x64;
     char p68[0x82 - 0x68];
-    u16 x82;
+    u16 delay;
     char p84[4];
-    void *x88;
+    void *sample;
 } C;
-typedef struct V { C *x0; float x4; } V;
-typedef struct N { void *x0; char p4[4]; struct N *x8; } N;
+typedef struct V { C *stream; float priority; } V;
+typedef struct N { void *sample; char p4[4]; struct N *next; } N;
 typedef struct O {
-    V *x0;
-    N *x4;
+    V *voice;
+    N *first;
     char p8[4];
-    void *xc;
-    u8 x10;
-    struct F8 x11;
-    u8 x12;
+    void *sample;
+    u8 samples;
+    struct F8 flags11;
+    u8 chance;
     char p13;
-    float x14;
-    int x18;
-    float x1c;
+    float priority;
+    int flags;
+    float volume;
     char p20[8];
-    float x28;
-    float x2c;
+    float fade_in;
+    float delay;
 } O;
 extern u8 sda_m6cbd;
 extern u8 sda_m6dba;
@@ -48,8 +48,8 @@ static inline int rnd(float x) {
 }
 static inline void *pick(N *n, int idx) {
     int k;
-    for (k = 0; n != 0; n = n->x8, k++) {
-        if (k == idx) return n->x0;
+    for (k = 0; n != 0; n = n->next, k++) {
+        if (k == idx) return n->sample;
     }
     return 0;
 }
@@ -59,39 +59,39 @@ static inline u8 roll(u8 ch) {
     return 0;
 }
 static inline C *chan(V *v) {
-    if (v) return v->x0;
+    if (v) return v->stream;
     return (C *)v;
 }
-static inline void setp(V *v, float a, float b) { if (v) FadeTo__5VoiceFff(v->x0, a, b); }
+static inline void setp(V *v, float a, float b) { if (v) FadeTo__5VoiceFff(v->stream, a, b); }
 void SoundTrigger2D_Play(O *o) {
-    if (sda_m6cbd && !sda_m6dba && o->x10) {
-        if (roll(o->x12)) {
+    if (sda_m6cbd && !sda_m6dba && o->samples) {
+        if (roll(o->chance)) {
             C *c = 0;
-            float f = o->x14;
-            o->xc = pick(o->x4, Rng_int(sda_m6630, o->x10 - 1));
-            if (o->x0) {
-                if (o->xc != o->x0->x0->x88) o->x0 = SoundVoices_ClaimSpeech(f);
-                if (o->x0) c = o->x0->x0;
+            float f = o->priority;
+            o->sample = pick(o->first, Rng_int(sda_m6630, o->samples - 1));
+            if (o->voice) {
+                if (o->sample != o->voice->stream->sample) o->voice = SoundVoices_ClaimSpeech(f);
+                if (o->voice) c = o->voice->stream;
             } else {
-                o->x0 = SoundVoices_ClaimSpeech(f);
-                if (o->x0) c = o->x0->x0;
+                o->voice = SoundVoices_ClaimSpeech(f);
+                if (o->voice) c = o->voice->stream;
             }
             if (c != 0) {
-                o->x0->x4 = f;
+                o->voice->priority = f;
                 c->x64 = 0.0f;
-                c->x5c = o->x1c;
+                c->volume = o->volume;
                 SoundVoice_ApplyLevel(c);
-                c->x58 = o->x18;
+                c->flags = o->flags;
                 SoundVoice_ApplyLevel(c);
-                c->x82 = rnd(o->x2c);
-                setp(o->x0, o->x28, o->x1c);
+                c->delay = rnd(o->delay);
+                setp(o->voice, o->fade_in, o->volume);
                 {
-                    void *id = o->xc;
-                    c->x88 = id;
-                    if (c->x82 == 0) SoundStream_Play(c, id, 1);
+                    void *id = o->sample;
+                    c->sample = id;
+                    if (c->delay == 0) SoundStream_Play(c, id, 1);
                 }
             }
         }
-        o->x11.a0 = 1;
+        o->flags11.a0 = 1;
     }
 }

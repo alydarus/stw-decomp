@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x4c];
-    int x4c;
+    int last_target_point;
 } Object_80148fac;
 
 void *CameraFollow_GetLastTargetPoint(Object_80148fac *p) {
-    return &p->x4c;
+    return &p->last_target_point;
 }

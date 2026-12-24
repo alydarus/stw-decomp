@@ -22,8 +22,8 @@ struct O {
     char p0[0x112c]; char slowDown[0x114c - 0x112c];
     char zoom[0x1168 - 0x114c]; u8 glow_active;
     char p1169[0x116c - 0x1169]; Rgba base_colour; Rgba colour;
-    u8 x1174; u8 x1175;
-    char p1176[0x1185 - 0x1176]; u8 x1185; u8 x1186; u8 x1187;
+    u8 pulsing; u8 returning;
+    char p1176[0x1185 - 0x1176]; u8 flashing; u8 fadingIn; u8 fadingOut;
 };
 
 extern "C" extern Rgba sda_m7ff0;
@@ -36,11 +36,11 @@ extern "C" void Bling_DisableBlur(void);
 extern "C" void SceneLighting_Reset(O *o)
 {
     o->colour = o->base_colour;
-    o->x1174 = 0;
-    o->x1175 = 0;
-    o->x1185 = 0;
-    o->x1186 = 0;
-    o->x1187 = 0;
+    o->pulsing = 0;
+    o->returning = 0;
+    o->flashing = 0;
+    o->fadingIn = 0;
+    o->fadingOut = 0;
     sda_m7ff0 = o->colour;
     Bling_ResetColour();
     LightList_Reset(o);

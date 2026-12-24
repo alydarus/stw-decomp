@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x6f];
-    u8 x6f;
+    u8 trace_requested;
 } Object_80167cf4;
 
 void FollowProbe_RequestTrace(Object_80167cf4 *p, int a) {
-    p->x6f = a;
+    p->trace_requested = a;
 }

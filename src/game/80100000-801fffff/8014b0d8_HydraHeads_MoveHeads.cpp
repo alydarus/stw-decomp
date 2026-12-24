@@ -66,7 +66,7 @@ static inline V4 operator-(const Vec4 &position, const V4 &origin) {
 
 extern "C" M44 D_803a89d0;
 
-struct S_chr_8014b0d8 : Character {
+struct HydraHead : Character {
     u8 type_44_or_27() const {
         u8 r = 0;
         if (char_type == CT_HYDRA_HEADLESS_NECK || char_type == CT_HYDRA_MOTHERHEAD_HEADLESS_NECK) {
@@ -99,35 +99,35 @@ struct S_chr_8014b0d8 : Character {
     }
 };
 
-struct T_8014b0d8 {
+struct HydraHeads {
     u8 pad0[0x20e];
-    u8 x20e;
+    u8 head_count;
     u8 pad20f[0x2cc - 0x20f];
-    u8 x2cc[8];
-    u8 x2d4[8];
-    u8 x2dc[8];
+    u8 push_on[8];
+    u8 pull_on[8];
+    u8 raised[8];
     u8 pad2e4[0x2ec - 0x2e4];
-    S_chr_8014b0d8 *x2ec[8];
+    HydraHead *head[8];
     u8 pad30c[0x350 - 0x30c];
-    S_chr_8014b0d8 *x350;
+    HydraHead *mother;
     u8 pad354[4];
 };
 
 
 extern "C" {
 extern Character *sda_m7708;
-void HydraHeads_BeginHeadPush(T_8014b0d8 *o, s8 i, V4 *out, V4 **tab);
-void HydraHeads_ApplyHeadPush(T_8014b0d8 *o, s8 i, V4 *d);
-void HydraHeads_RepelHeads(T_8014b0d8 *o, S_chr_8014b0d8 *a, V4 *ra, S_chr_8014b0d8 *b, V4 *rb);
-void HydraHeads_AvoidArrows(T_8014b0d8 *o, s8 i, V4 *out);
-void HydraHeads_PullHeadToGoal(T_8014b0d8 *o, s8 i, S_chr_8014b0d8 *c, V4 *out);
-void HydraHeads_ClearLineToPlayer(T_8014b0d8 *o, S_chr_8014b0d8 *a, S_chr_8014b0d8 *b, V4 *out);
+void HydraHeads_BeginHeadPush(HydraHeads *o, s8 i, V4 *out, V4 **tab);
+void HydraHeads_ApplyHeadPush(HydraHeads *o, s8 i, V4 *d);
+void HydraHeads_RepelHeads(HydraHeads *o, HydraHead *a, V4 *ra, HydraHead *b, V4 *rb);
+void HydraHeads_AvoidArrows(HydraHeads *o, s8 i, V4 *out);
+void HydraHeads_PullHeadToGoal(HydraHeads *o, s8 i, HydraHead *c, V4 *out);
+void HydraHeads_ClearLineToPlayer(HydraHeads *o, HydraHead *a, HydraHead *b, V4 *out);
 }
 
 const bool c_true = true;
 const f32 c_5 = 5.0f;
 
-extern "C" void HydraHeads_MoveHeads(T_8014b0d8 *o) {
+extern "C" void HydraHeads_MoveHeads(HydraHeads *o) {
     V4 *res[8];
     V4 buf[8];
     static bool s6ee4 = c_true;
@@ -135,50 +135,50 @@ extern "C" void HydraHeads_MoveHeads(T_8014b0d8 *o) {
         s6ee4 = false;
         return;
     }
-    for (s8 i = 0; i < o->x20e; i++) {
-        if (o->x2dc[i] && o->x2ec[i]) {
+    for (s8 i = 0; i < o->head_count; i++) {
+        if (o->raised[i] && o->head[i]) {
             HydraHeads_BeginHeadPush(o, i, buf, res);
         }
     }
-    if (o->x2dc[7]) {
+    if (o->raised[7]) {
         HydraHeads_BeginHeadPush(o, 7, buf, res);
     }
-    for (s8 i = 0; i < o->x20e; i++) {
-        if (o->x2dc[i] && o->x2ec[i]) {
-            HydraHeads_RepelHeads(o, o->x2ec[i], res[i], o->x350, 0);
-            if (!o->x2ec[i]->type_44_or_27()) {
+    for (s8 i = 0; i < o->head_count; i++) {
+        if (o->raised[i] && o->head[i]) {
+            HydraHeads_RepelHeads(o, o->head[i], res[i], o->mother, 0);
+            if (!o->head[i]->type_44_or_27()) {
                 HydraHeads_AvoidArrows(o, i, res[i]);
             }
-            for (s8 j = i + 1; j < o->x20e; j++) {
-                if (o->x2dc[j] && o->x2ec[j]) {
-                    HydraHeads_RepelHeads(o, o->x2ec[i], res[i], o->x2ec[j], res[j]);
+            for (s8 j = i + 1; j < o->head_count; j++) {
+                if (o->raised[j] && o->head[j]) {
+                    HydraHeads_RepelHeads(o, o->head[i], res[i], o->head[j], res[j]);
                 }
             }
-            for (s8 j = 0; j < o->x20e; j++) {
-                if (o->x2dc[j] && o->x2ec[j] && j != i && o->x2ec[i]->activity.data.id == 0x94 &&
-                    o->x2ec[i]->anim.clip_id != 0x1d) {
-                    HydraHeads_ClearLineToPlayer(o, o->x2ec[i], o->x2ec[j], res[j]);
+            for (s8 j = 0; j < o->head_count; j++) {
+                if (o->raised[j] && o->head[j] && j != i && o->head[i]->activity.data.id == 0x94 &&
+                    o->head[i]->anim.clip_id != 0x1d) {
+                    HydraHeads_ClearLineToPlayer(o, o->head[i], o->head[j], res[j]);
                 }
             }
         }
-        for (s8 j = 0; j < o->x20e; j++) {
-            if (o->x2dc[j] && o->x2ec[j] && o->x2d4[j]) {
-                HydraHeads_PullHeadToGoal(o, j, o->x2ec[j], res[j]);
+        for (s8 j = 0; j < o->head_count; j++) {
+            if (o->raised[j] && o->head[j] && o->pull_on[j]) {
+                HydraHeads_PullHeadToGoal(o, j, o->head[j], res[j]);
             }
         }
     }
-    for (s8 i = 0; i < o->x20e; i++) {
-        if (o->x2cc[i] && o->x2dc[i]) {
+    for (s8 i = 0; i < o->head_count; i++) {
+        if (o->push_on[i] && o->raised[i]) {
             HydraHeads_ApplyHeadPush(o, i, buf);
         }
     }
-    if (o->x2dc[7] && !o->x350->type_44_or_27() && res[7]) {
-        HydraHeads_PullHeadToGoal(o, 7, o->x350, res[7]);
+    if (o->raised[7] && !o->mother->type_44_or_27() && res[7]) {
+        HydraHeads_PullHeadToGoal(o, 7, o->mother, res[7]);
         HydraHeads_ApplyHeadPush(o, 7, buf);
     }
 }
 
-extern "C" void HydraHeads_ClearLineToPlayer(T_8014b0d8 *o, S_chr_8014b0d8 *a, S_chr_8014b0d8 *b, V4 *out) {
+extern "C" void HydraHeads_ClearLineToPlayer(HydraHeads *o, HydraHead *a, HydraHead *b, V4 *out) {
     if (!out) {
         return;
     }
@@ -223,4 +223,4 @@ extern "C" void HydraHeads_ClearLineToPlayer(T_8014b0d8 *o, S_chr_8014b0d8 *a, S
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(S_chr_8014b0d8, sizeof(S_chr_8014b0d8) == sizeof(Shared_Character));
+SAME_LAYOUT(HydraHead, sizeof(HydraHead) == sizeof(Shared_Character));

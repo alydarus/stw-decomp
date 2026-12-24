@@ -19,29 +19,29 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 
-struct T_80149f08 {
+struct HydraHeads {
     u8 pad0[0x24];
-    Character *x24;
+    Character *strained_head;
     u8 pad28[0x5c - 0x28];
-    V4 x5c[7];
+    V4 places[7];
     u8 padcc[0x214 - 0xcc];
-    Character *x214[7];
-    Character *x230[7];
+    Character *attacker[7];
+    Character *occupant[7];
 };
 
 extern "C" f32 fabsf_ptr(f32 *arg0);
 
-extern "C" void HydraHeads_UpdateAttackSlots(T_80149f08 *o) {
+extern "C" void HydraHeads_UpdateAttackSlots(HydraHeads *o) {
     s8 i;
     for (i = 0; i < 7; i++) {
-        if (o->x214[i] && o->x214[i]->activity.data.id != 0x94 && o->x214[i] != o->x24) o->x214[i] = 0;
-        if (o->x230[i] && !o->x214[i]) {
-            if (o->x230[i]->activity.data.id == 0xa5) {
-                o->x230[i] = 0;
+        if (o->attacker[i] && o->attacker[i]->activity.data.id != 0x94 && o->attacker[i] != o->strained_head) o->attacker[i] = 0;
+        if (o->occupant[i] && !o->attacker[i]) {
+            if (o->occupant[i]->activity.data.id == 0xa5) {
+                o->occupant[i] = 0;
             } else {
-                Character *c = o->x230[i];
-                V4 d = V4(c->pos.x - o->x5c[i].x, c->pos.y - o->x5c[i].y, c->pos.z - o->x5c[i].z);
-                if (d.z > 7.0f || fabsf_ptr(&d.x) > 7.0f || d.z < -70.0f) o->x230[i] = 0;
+                Character *c = o->occupant[i];
+                V4 d = V4(c->pos.x - o->places[i].x, c->pos.y - o->places[i].y, c->pos.z - o->places[i].z);
+                if (d.z > 7.0f || fabsf_ptr(&d.x) > 7.0f || d.z < -70.0f) o->occupant[i] = 0;
             }
         }
     }

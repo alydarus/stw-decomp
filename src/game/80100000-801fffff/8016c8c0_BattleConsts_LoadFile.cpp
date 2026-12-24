@@ -8,8 +8,8 @@ typedef unsigned short u16;
 typedef short s16;
 /* stream buffer base; PackedFile adds the vtable after it (vptr at 0x1c) */
 struct Buf {
-    char p0[8]; char *x8; char pc[4]; char *x10; char *x14; char p18[4];
-    bool eof() const { return x14 == x10; }
+    char p0[8]; char *end; char pc[4]; char *limit; char *cur; char p18[4];    /* match/textfile.h */
+    bool eof() const { return cur == limit; }
 };
 struct PackedFile : Buf {
     PackedFile();
@@ -53,8 +53,8 @@ static const char *earlierText[1] = {
 };
 
 static inline char get(PackedFile *s) {
-    if (s->x14 == s->x8 && !s->fill()) return -1;
-    return *s->x14++;
+    if (s->cur == s->end && !s->fill()) return -1;
+    return *s->cur++;
 }
 static inline u8 isid0(char c) {
     unsigned short r;

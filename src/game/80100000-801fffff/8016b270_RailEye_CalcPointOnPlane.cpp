@@ -44,16 +44,16 @@ struct W {
     virtual void slot27(); virtual void slot28(); virtual void slot29(); virtual void slot30(); virtual void slot31(); virtual void slot32(); virtual void slot33(); virtual void slot34(); virtual void slot35();
     virtual V4 *pos();
 };
-struct N { char p[0x24]; V4 x24; };
-struct A { char p[0x58]; N *x58; };
-struct O { char p[0x20]; A *x20; V4 x24; V4 x34; W *x44; W *x48; char p4c[0x60 - 0x4c]; Plane x60; };
+struct N { char p[0x24]; V4 target_offset; };    /* camera focus */
+struct A { char p[0x58]; N *focus; };    /* camera state */
+struct O { char p[0x20]; A *state; V4 rail_start; V4 rail_end; W *plane_entity; W *target; char p4c[0x60 - 0x4c]; Plane plane; };
 extern "C" void RailEye_ClosestPointOnRail(const V4 *, const V4 *, const V4 *, V4 *);
 extern "C" void RailEye_CalcPointOnPlane(O *o, int b, V4 *out);
 void RailEye_CalcPointOnPlane(O *o, int b, V4 *out)
 {
     V4 v;
-    N *n = o->x20->x58;
-    V4 a = *o->x48->pos() + n->x24;
-    V4 *q = o->x44->pos();
-    if (o->x60.hit(*q, a - *q, &v, 0.0f)) RailEye_ClosestPointOnRail(&o->x24, &o->x34, &v, out);
+    N *n = o->state->focus;
+    V4 a = *o->target->pos() + n->target_offset;
+    V4 *q = o->plane_entity->pos();
+    if (o->plane.hit(*q, a - *q, &v, 0.0f)) RailEye_ClosestPointOnRail(&o->rail_start, &o->rail_end, &v, out);
 }

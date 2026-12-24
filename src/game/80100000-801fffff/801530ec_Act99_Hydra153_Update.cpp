@@ -53,12 +53,12 @@ struct Skeleton {
 
 struct T_801530ec {
     ActivityData base; char p10[0x14 - 0x10];
-    s32 x14;
+    s32 strain_kind;
 };
 
 struct S_80155e18 {
     u8 pad0[0x24];
-    Character *x24;
+    Character *strained_head;
 };
 
 extern "C" M44 D_803a89d0;
@@ -85,10 +85,10 @@ static inline M44 *bone_matrix(Character *c, s32 bone) {
 }
 
 extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
-    if (t->x14 != 6)
+    if (t->strain_kind != 6)
         return;
     S_80155e18 *g = HydraHeads_Get();
-    if (t->base.owner != g->x24)
+    if (t->base.owner != g->strained_head)
         return;
     Character *c = D_80478578;
     AnimData *ah = c->anim.skeleton->anim_data[c->anim.clip_id];

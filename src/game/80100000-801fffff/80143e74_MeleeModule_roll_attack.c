@@ -6,12 +6,12 @@ typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef float f32;
-typedef struct T { char p0[0x20]; u8 x20[10]; u16 x2a[10]; char p3e[0x48 - 0x3e]; f32 x48[10]; } T;
+typedef struct T { char p0[0x20]; u8 chance[10]; u16 flags[10]; char p3e[0x48 - 0x3e]; f32 range[10]; } T;    /* attack table, match/ai_character.h; chance in percent */
 typedef struct B { char p0[0x65]; u8 a : 5; u8 f : 1; u8 b : 2; } B;
-typedef struct C { char p0[0xc5]; u8 xc5; } C;
+typedef struct C { char p0[0xc5]; u8 directionOctant; } C;
 typedef struct O {
-    char p0[0x28]; CombatManager *x28; Character *x2c; C *x30; B *x34; char p38[4]; Character *x3c;
-    char p40[0x10]; f32 x50; char p54[0x8c - 0x54]; s8 x8c;
+    char p0[0x28]; CombatManager *manager; Character *host; C *navigator; B *steering; char p38[4]; Character *target;
+    char p40[0x10]; f32 replan_timer; char p54[0x8c - 0x54]; s8 rolled_attack;
 } O;
 extern int sda_m6630;
 extern int Rng_int(int *, int);
@@ -74,32 +74,32 @@ void MeleeModule_roll_attack(O *o, u8 flag) {
     int r;
     u8 i;
     f32 d;
-    if (o->x50 <= sda2_m5f34) {
-        o->x34->f = 0;
+    if (o->replan_timer <= sda2_m5f34) {
+        o->steering->f = 0;
         best = -1;
-        t = AttackTable_get(o->x2c);
+        t = AttackTable_get(o->host);
         r = Rng_int(&sda_m6630, 100);
         for (i = 0; r >= 0 && i < 10; i++) {
-            if (r <= t->x20[i] && !isbad(t->x2a[i]) && (t->x2a[i] & 2) != 2) {
+            if (r <= t->chance[i] && !isbad(t->flags[i]) && (t->flags[i] & 2) != 2) {
                 best = i;
                 r = -1;
             } else {
-                r -= t->x20[i];
+                r -= t->chance[i];
             }
         }
         if (best >= 0) {
-            d = t->x48[best];
-            if (d < o->x3c->health.groups[o->x30->xc5].distance) {
+            d = t->range[best];
+            if (d < o->target->health.groups[o->navigator->directionOctant].distance) {
                 if (!flag || d > sda2_m5f14) {
-                    MsgRing *q = &o->x28->ring;
+                    MsgRing *q = &o->manager->ring;
                     MsgSlot *s;
                     if (q->posted_types & 0x80) qfree(q, 0x80);
                     q->posted_types |= 0x80;
                     s = qalloc(q, 0x80);
                     s->arg.range = d;
                     s->flag = 1;
-                    o->x8c = best;
-                    o->x50 = sda2_m5f4c + Rng_int(&sda_m6630, 2);
+                    o->rolled_attack = best;
+                    o->replan_timer = sda2_m5f4c + Rng_int(&sda_m6630, 2);
                 }
             }
         }

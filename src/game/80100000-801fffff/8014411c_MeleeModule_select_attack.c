@@ -13,7 +13,7 @@
 #include "include/shared/character.h"
 typedef struct { char p0[0xb0]; float time; char pb4[0xc8 - 0xb4]; u8 mode; } Target;
 typedef struct { u8 x0; u8 needed; char p2[2]; float time; char rest[0x98 - 8]; } Ev;
-typedef struct { char p[0x2c]; Character *feed; Target *target; char p34[0x4c - 0x34]; float x4c; char p50[0x78 - 0x50]; u8 stage; Bits8 f79; u8 count; u8 x7b; int x7c; float x80; char p84[4]; float x88; char p8c[4]; int x90; } Combo;
+typedef struct { char p[0x2c]; Character *feed; Target *target; char p34[0x4c - 0x34]; float attack_timer; char p50[0x78 - 0x50]; u8 stage; Bits8 flags79; u8 count; u8 chosen_attack; int walk_dir; float best_score; char p84[4]; float attack_impact_time; char p8c[4]; int launched_attack; } Combo;
 extern Ev *AttackTable_get(Character *);
 extern int MeleeModule_walk_ascending(Combo *, Ev *);
 extern void flags_init(Combo *, int);
@@ -37,7 +37,7 @@ int MeleeModule_select_attack(Combo *o) {
             if (res == 2)
                 return 2;
             if (o->stage == 1) {
-                if (o->f79.b3) {
+                if (o->flags79.b3) {
                     o->target->time = ev->time;
                     if (o->target->mode != 3) o->target->mode = 2;
                 }
@@ -45,20 +45,20 @@ int MeleeModule_select_attack(Combo *o) {
             }
             o->count++;
             if (o->count >= ev->needed) {
-                if (o->f79.b4) {
+                if (o->flags79.b4) {
                     o->stage = 3;
                     break;
                 }
                 if (o->stage) {
                     o->count = 0;
-                    o->x7b = 0;
-                    o->f79.b4 = 0;
-                    o->x80 = 1e30f;
+                    o->chosen_attack = 0;
+                    o->flags79.b4 = 0;
+                    o->best_score = 1e30f;
                     o->stage = 0;
-                    o->x7c = 0;
+                    o->walk_dir = 0;
                 }
-                o->x90 = 0;
-            } else if (!left && o->f79.b4 && !res && o->x80 <= 1.1f && o->f79.b3 && o->x4c <= o->x88) {
+                o->launched_attack = 0;
+            } else if (!left && o->flags79.b4 && !res && o->best_score <= 1.1f && o->flags79.b3 && o->attack_timer <= o->attack_impact_time) {
                 o->stage = 3;
                 break;
             }

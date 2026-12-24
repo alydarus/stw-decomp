@@ -4,30 +4,27 @@
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #include "include/shared/character.h"
-typedef struct { int x0; int x4; u8 a; u8 b; char pa[2]; int c; int d; } E;
-typedef struct { E e[10]; int xc8; char pcc[0xd5 - 0xcc]; u8 xd5; s8 xd6; } Q;
-typedef struct { char p0[8]; Q q; char pe0[0xfc - 0xe0]; Character *xfc; char p100[0x11c - 0x100]; int melee_flag; char p120[0x12c - 0x120]; int script_override; } A;
-typedef struct { char p0[0x3c]; Bits8 x3c; } C;
+typedef struct { char p0[0x3c]; Bits8 order_flags; } TargetModule;    /* match/target_module.h */
 typedef struct {
     char p0[0x28];
-    A *manager;
+    CombatManager *manager;
     Character *host;
-    C *x30;
+    TargetModule *navigator;
     char p34[8];
-    unsigned int x3c;
+    Character *target;
     char p40[4];
-    int x44;
+    int state;
     char p48[4];
-    float x4c;
-    float x50;
+    float attack_timer;
+    float replan_timer;
     char p54[0x64 - 0x54];
-    Bits8 x64;
-    Bits8 x65;
+    Bits8 flags64;
+    Bits8 flags65;
     char p66[2];
-    int x68;
-} S;
+    int return_state;
+} MeleeModule;
 extern char D_802fbac8[];
-extern void MeleeModule_set_state(S *, int);
+extern void MeleeModule_set_state(MeleeModule *, int);
 extern float sda2_m5f34;
 extern float sda2_m5f38;
 extern float sda2_m5f4c;
@@ -39,15 +36,15 @@ static inline u8 ok(Character *p)
     return 0;
 }
 
-static inline void pick(S *s)
+static inline void pick(MeleeModule *s)
 {
-    s->x50 = 0.0f;
-    s->x68 = 3;
-    if (s->x3c == 0 || s->x64.b7) {
+    s->replan_timer = 0.0f;
+    s->return_state = 3;
+    if (s->target == 0 || s->flags64.b7) {
         MeleeModule_set_state(s, 1);
         return;
     }
-    if (s->x65.b0) {
+    if (s->flags65.b0) {
         switch (s->manager->script_override) {
         case 2:
             MeleeModule_set_state(s, 2);
@@ -56,20 +53,20 @@ static inline void pick(S *s)
             MeleeModule_set_state(s, 7);
             return;
         }
-        s->x65.b0 = 0;
+        s->flags65.b0 = 0;
     }
     if (s->manager->melee_flag != 1) {
-        if (s->x44 != 1) MeleeModule_set_state(s, 0);
+        if (s->state != 1) MeleeModule_set_state(s, 0);
         return;
     }
-    if (s->x30->x3c.b0) {
+    if (s->navigator->order_flags.b0) {
         MeleeModule_set_state(s, 9);
         return;
     }
     if (s->host->state30c.b0) {
         Character *p;
         u8 t;
-        p = s->manager->xfc;
+        p = s->manager->owner;
         t = 1;
         if (!p->activity.data.flags.half.f2) {
             if (!p->activity.data.flags.half.f1) t = 0;
@@ -79,43 +76,43 @@ static inline void pick(S *s)
             return;
         }
     }
-    if (s->x68 != 3) MeleeModule_set_state(s, s->x68);
+    if (s->return_state != 3) MeleeModule_set_state(s, s->return_state);
     else MeleeModule_set_state(s, 3);
 }
 
-static inline void flag(Q *q, int f)
+static inline void flag(MsgRing *q, int f)
 {
     int i;
-    if (q->xc8 & f) {
+    if (q->posted_types & f) {
         for (i = 0; i < 10; i++) {
-            if (q->e[i].a == 0 && q->e[i].c == f) {
-                q->e[i].a = 1;
-                q->e[i].c = 1;
-                q->e[i].b = 0;
-                q->xd5--;
+            if (q->slot[i].is_free == 0 && q->slot[i].type == f) {
+                q->slot[i].is_free = 1;
+                q->slot[i].type = 1;
+                q->slot[i].flag = 0;
+                q->live--;
                 break;
             }
         }
     }
-    q->xc8 |= f;
+    q->posted_types |= f;
 }
 
-static inline E *take(Q *q)
+static inline MsgSlot *take(MsgRing *q)
 {
     s8 j, st;
-    j = q->xd6;
+    j = q->write;
     st = j;
     do {
-        E *e;
-        e = &q->e[j];
-        if (e->a) {
-            e->a = 0;
-            e->b = 0;
-            e->d = 0;
-            e->c = 0x4000;
-            q->xd5++;
-            q->xd6 = j + 1;
-            if (q->xd6 == 10) q->xd6 = 0;
+        MsgSlot *e;
+        e = &q->slot[j];
+        if (e->is_free) {
+            e->is_free = 0;
+            e->flag = 0;
+            e->listeners = 0;
+            e->type = 0x4000;
+            q->live++;
+            q->write = j + 1;
+            if (q->write == 10) q->write = 0;
             return e;
         }
         j++;
@@ -126,24 +123,24 @@ static inline E *take(Q *q)
     return 0;
 }
 
-void MeleeModule_state_post_second_bash(S *s)
+void MeleeModule_state_post_second_bash(MeleeModule *s)
 {
     if (!(s->host->state30c.b3)) pick(s);
-    if (s->x4c <= 0.25f) {
+    if (s->attack_timer <= 0.25f) {
         char *m;
         struct Ring *r_;
         struct Slot *t;
         s8 i_;
         s8 st_;
         s32 k_;
-        if (s->x50 <= 0.0f) pick(s);
+        if (s->replan_timer <= 0.0f) pick(s);
         m = (char *)s->manager;
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 0x4000, D_802fbac8 + 0x172, t)
-        *(int *)t = s->x3c;
+        *(Character **)t = s->target;
         t->sender = 1;
         t->flag = 1;
-        s->x50 = 1.0f;
+        s->replan_timer = 1.0f;
         MeleeModule_set_state(s, 0xf);
     }
 }

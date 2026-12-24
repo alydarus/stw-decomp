@@ -15,7 +15,7 @@ struct CameraInfo {    /* see 0x80170b30 */
     char p0[0xc];
     Vec3 pos;
     char p18[0x58 - 0x18];
-    f32 x58, x5c, x60;
+    f32 end_time, fade_out_time, timed_trigger_time;
     char p64[4];
     int targetId;
     char p6c[0x88 - 0x6c];
@@ -27,7 +27,7 @@ struct CameraEntity {    /* vtable 0x8032B770 */
     CameraInfo *info;
     Vec4 pos;
     char p34[0x40 - 0x34];
-    f32 x40, x44, x48, x4c, x50, x54;
+    f32 end_time, x44, fade_out_time, x4c, timed_trigger_time, x54;    /* 80170e74 */
     Entity *target;
     char p5c[2];
     u8 x5e;
@@ -37,9 +37,9 @@ extern char D_8035b330[];    /* the entity manager */
 extern "C" Entity *EntityManager_get_entity_mapped(void *manager, int id);    /* finds an entity */
 void CameraEntity::Init() {
     pos = Vec4(info->pos);
-    x40 = info->x58;
-    x48 = info->x5c;
-    x50 = info->x60;
+    end_time = info->end_time;
+    fade_out_time = info->fade_out_time;
+    timed_trigger_time = info->timed_trigger_time;
     target = EntityManager_get_entity_mapped(D_8035b330, info->targetId);
     x5e = info->x88 != 0;
 }

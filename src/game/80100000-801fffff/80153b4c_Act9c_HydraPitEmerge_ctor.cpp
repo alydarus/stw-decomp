@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
-typedef struct M { char p0[0x14c]; V4 x14c[8]; char p1cc[0x120]; Character *x2ec[8]; } M;
+typedef struct M { char p0[0x14c]; V4 head_pos[8]; char p1cc[0x120]; Character *head[8]; } M;
 extern "C" char D_803af484[];
 extern "C" int sda_m6630;
 extern "C" int Rng_int(int *, int);
@@ -24,7 +24,7 @@ static inline s8 find(Character *p) {
     s8 i;
     M *m = HydraHeads_Get();
     for (i = 0; i <= 7; i++) {
-        if (m->x2ec[i] == p) return i;
+        if (m->head[i] == p) return i;
     }
     return 0;
 }
@@ -61,10 +61,10 @@ Act9c_HydraPitEmerge::Act9c_HydraPitEmerge(Character *p) : Activity(p, 0x9c) {
         V4 v;
         i = find(p);
         m = HydraHeads_Get();
-        v.x = m->x14c[(u8)i].x;
-        v.y = m->x14c[(u8)i].y;
-        v.z = m->x14c[(u8)i].z;
-        v.w = m->x14c[(u8)i].w;
+        v.x = m->head_pos[(u8)i].x;
+        v.y = m->head_pos[(u8)i].y;
+        v.z = m->head_pos[(u8)i].z;
+        v.w = m->head_pos[(u8)i].w;
         SetMoveGoal__8ActivityFRC4Vec4(this, &v);
     }
     SoundEvents_PlayOnCharacter(D_803af484, 0x76, p);

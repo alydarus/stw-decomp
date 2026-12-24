@@ -5,8 +5,8 @@
 typedef struct CombatModule5c {
     CombatModule base;
     u8 x44[0x58 - 0x44];
-    f32 x58;
-    f32 x5c;
+    f32 think_timer;
+    f32 flank_timer;
 } CombatModule5c;
 void PositionalModule_choose_state(CombatModule5c *);
 void PositionalModule_clear_melee_flag(CombatModule5c *);
@@ -21,8 +21,8 @@ void PositionalModule_set_target(CombatModule5c *m, Character *c) {
         if (m->base.target != 0) {
             PositionalModule_clear_melee_flag(m);
             zero = 0.0f;
-            m->x58 = zero;
-            m->x5c = zero;
+            m->think_timer = zero;
+            m->flank_timer = zero;
         }
         PositionalModule_choose_state(m);
     }

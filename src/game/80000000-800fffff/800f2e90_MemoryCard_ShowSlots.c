@@ -1,9 +1,9 @@
 /* 800f2e90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MemoryCard_ShowSlots */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct { char p[0x10]; u8 x10, x11, x12, x13, x14, x15, x16, x17, x18; char p19[3]; int x1c; } E;
-typedef struct { E e[5]; char pa0[0x10]; u8 xb0, xb1; } G;
-typedef struct { char p[0xc6]; u8 xc6; } S;
+typedef struct { char p[0x10]; u8 used, x11, damaged, hour, min, day, month, year, level; char p19[3]; int checkpoint; } E;    /* 801ad4c0 */
+typedef struct { E e[5]; char pa0[0x10]; u8 config_used, xb1; } G;
+typedef struct { char p[0xc6]; u8 answerReady; } S;    /* 800ee928 */
 typedef struct { char b[0x28]; } L;
 extern G D_803c7588;
 extern S *sda_m74e0;
@@ -47,13 +47,13 @@ static inline void _lz0(u8 i) {
         char buf[0x20];
         L l;
         SaveSlotInfo_Copy(&l, e);
-        if (e->x10 && !e->x11) {
+        if (e->used && !e->x11) {
             Frontend_SetFakeInt(sda_m74e0, i + 5, 0);
-            Frontend_SetFakeInt(sda_m74e0, i + 0xa, e->x18);
-            Frontend_SetFakeBool(sda_m74e0, i, e->x1c != 999);
-            sprintf(buf, "%d:%02d %d/%d/2%.3d", e->x13, e->x14, e->x16, e->x15, e->x17);
+            Frontend_SetFakeInt(sda_m74e0, i + 0xa, e->level);
+            Frontend_SetFakeBool(sda_m74e0, i, e->checkpoint != 999);
+            sprintf(buf, "%d:%02d %d/%d/2%.3d", e->hour, e->min, e->month, e->day, e->year);
             Frontend_SetTextLine(sda_m74e0, i, buf);
-        } else if (e->x12) {
+        } else if (e->damaged) {
             Frontend_SetFakeInt(sda_m74e0, i + 5, 2);
             Frontend_SetFakeInt(sda_m74e0, i + 0xa, 0);
             Frontend_SetFakeBool(sda_m74e0, i, 0);
@@ -70,11 +70,11 @@ void MemoryCard_ShowSlots(u8 a) {
     u8 i;
     Frontend_SetFakeInt(sda_m74e0, 4, a);
     _lz0(0);
-    if (D_803c7588.xb0) {
+    if (D_803c7588.config_used) {
         if (D_803c7588.xb1) Frontend_SetFakeInt(sda_m74e0, 0xf, 2);
         else Frontend_SetFakeInt(sda_m74e0, 0xf, 0);
     } else {
         Frontend_SetFakeInt(sda_m74e0, 0xf, 1);
     }
-    sda_m74e0->xc6 = 1;
+    sda_m74e0->answerReady = 1;
 }

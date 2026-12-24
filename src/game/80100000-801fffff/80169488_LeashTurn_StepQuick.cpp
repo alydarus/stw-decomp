@@ -46,16 +46,16 @@ static inline f32 My_sqrtf(f32 x) {
 struct V4 { f32 x, y, z, w; };
 struct V3 { f32 x, y, z; };
 struct Vo { virtual void d0(); virtual void d1(); virtual void f(int); };
-struct P { char p[0x60]; Vo *x60; char p64[0xa8 - 0x64]; unsigned char xa8; };
+struct P { char p[0x60]; Vo *probe; char p64[0xa8 - 0x64]; unsigned char aim_requested; };    /* camera state */
 struct Ob {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7();
     virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15();
     virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23();
     virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31();
     virtual void g(V4 *); virtual void d33(); virtual void h(V4 *);
-    char p4[0x20 - 4]; P *x20;
+    char p4[0x20 - 4]; P *state;
 };
-struct S { int dir; f32 step, left, turned, angle; unsigned char done; char p15[0x34 - 0x15]; Ob *x34; };
+struct S { int dir; f32 step, left, turned, angle; unsigned char done; char p15[0x34 - 0x15]; Ob *owner; };
 extern "C" float D_80360434[];
 extern "C" char D_803c2c18[];
 extern "C" float fn_80168450(void *, float, float);
@@ -75,8 +75,8 @@ extern "C" void LeashTurn_StepQuick(S *o, const V3 *a, const V3 *b, V4 *out) {
         V4 diff;
         V4 *d = &diff;    /* centre to object */
         f32 v;
-        P *p = o->x34->x20;
-        if (p->xa8) p->x60->f(1);
+        P *p = o->owner->state;
+        if (p->aim_requested) p->probe->f(1);
         v = fn_80168450(D_803c2c18, o->left, D_80360434[1]);
         {
             f32 lim = 0.01f + o->step;
@@ -104,8 +104,8 @@ extern "C" void LeashTurn_StepQuick(S *o, const V3 *a, const V3 *b, V4 *out) {
         r.x = (f32)sin(o->angle);
         r.y = 0.0f;
         r.z = (f32)cos(o->angle);
-        o->x34->g(&r);
-        o->x34->h(&r);
+        o->owner->g(&r);
+        o->owner->h(&r);
         {
             V4 t;
             r.x *= len;

@@ -13,17 +13,17 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-typedef struct T { char p0[0x3c]; Bits8 b3c; } T;
-typedef struct O { char p0[0x28]; CombatManager *manager; Character *host; T *x30; char p34[0x3c - 0x34]; void *x3c; char p40[4]; int x44; char p48[0x50 - 0x48]; float x50; char p54[0x64 - 0x54]; Bits8 b64; Bits8 b65; char p66[2]; int x68; } O;
+typedef struct T { char p0[0x3c]; Bits8 order_flags; } T;    /* match/target_module.h */
+typedef struct O { char p0[0x28]; CombatManager *manager; Character *host; T *navigator; char p34[0x3c - 0x34]; Character *target; char p40[4]; int state; char p48[0x50 - 0x48]; float replan_timer; char p54[0x64 - 0x54]; Bits8 flags64; Bits8 flags65; char p66[2]; int return_state; } O;
 extern void MeleeModule_set_state(O *, int);
 void MeleeModule_state_post_bash(O *o) {
-    if (o->x50 <= 0.0f) {
-        o->x50 = 0.0f;
-        o->x68 = 3;
-        if (!o->x3c || o->b64.b7) {
+    if (o->replan_timer <= 0.0f) {
+        o->replan_timer = 0.0f;
+        o->return_state = 3;
+        if (!o->target || o->flags64.b7) {
             MeleeModule_set_state(o, 1);
         } else {
-            if (o->b65.b0) {
+            if (o->flags65.b0) {
                 switch (o->manager->script_override) {
                 case 2:
                     MeleeModule_set_state(o, 2);
@@ -32,12 +32,12 @@ void MeleeModule_state_post_bash(O *o) {
                     MeleeModule_set_state(o, 7);
                     goto end;
                 }
-                o->b65.b0 = 0;
+                o->flags65.b0 = 0;
             }
             if (o->manager->melee_flag != 1) {
-                if (o->x44 != 1) MeleeModule_set_state(o, 0);
+                if (o->state != 1) MeleeModule_set_state(o, 0);
             } else {
-                if (o->x30->b3c.b0) {
+                if (o->navigator->order_flags.b0) {
                     MeleeModule_set_state(o, 9);
                 } else {
                     if (o->host->state30c.b0) {
@@ -49,7 +49,7 @@ void MeleeModule_state_post_bash(O *o) {
                             goto end;
                         }
                     }
-                    if (o->x68 != 3) MeleeModule_set_state(o, o->x68);
+                    if (o->return_state != 3) MeleeModule_set_state(o, o->return_state);
                     else MeleeModule_set_state(o, 3);
                 }
             }
@@ -65,10 +65,10 @@ end:
         s32 k_;
         r_ = (struct Ring *)(m + 8);
         RING_POST(m, 0x4000, "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n", s)
-        *(void **)s = o->x3c;
+        *(Character **)s = o->target;
         s->sender = 2;
         s->flag = 1;
-        o->x50 = 1.0f;
+        o->replan_timer = 1.0f;
         MeleeModule_set_state(o, 0xd);
     }
 }

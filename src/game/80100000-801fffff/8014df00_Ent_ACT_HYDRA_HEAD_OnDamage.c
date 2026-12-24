@@ -4,22 +4,17 @@
 typedef struct M
 {
   char pad0[0x34];
-  int x34;
+  int hit_head;
   char pad1[0x30c - 0x38];
-  void *x30c[8];
+  void *head_entity[8];
 } M;
 typedef struct A
 {
   char pad0[0x20];
-  Character *x20;
+  Character *host;
   char pad1[0x5c - 0x24];
-  s8 x5c;
+  s8 slot;
 } A;
-typedef struct Q
-{
-  char pad0[0x370];
-  void *x370;
-} Q;
 extern M *HydraHeads_Get(void);
 extern void Ent_ACT_HYDRA_HEAD_start_hit_reaction(void *, int, int, int);
 extern void ActiveCharacters_RumbleShort(void *);
@@ -38,17 +33,17 @@ inline static u8 isx(Character *o)
 
 inline static void act(A *a, int u, int v, int x)
 {
-  int i = a->x5c;
+  int i = a->slot;
   M *m = HydraHeads_Get();
-  Ent_ACT_HYDRA_HEAD_start_hit_reaction(m->x30c[i], u, v, x);
-  m->x34 = i;
+  Ent_ACT_HYDRA_HEAD_start_hit_reaction(m->head_entity[i], u, v, x);
+  m->hit_head = i;
   ActiveCharacters_RumbleShort(D_80358f58);
   CameraState_Shake(D_803a871c, 3);
   ActiveCharacters_RumbleLong(D_80358f58);
 }
 
-inline static Character *geto(A *a) { Character *o = a->x20; return o; }
-void Ent_ACT_HYDRA_HEAD_OnDamage(A *a, int unused, int x, int k, Q *q)
+inline static Character *geto(A *a) { Character *o = a->host; return o; }
+void Ent_ACT_HYDRA_HEAD_OnDamage(A *a, int unused, int x, int k, Character *q)
 {
   Character *o = geto(a);
   if (o->health.mode == 2)
@@ -69,7 +64,7 @@ void Ent_ACT_HYDRA_HEAD_OnDamage(A *a, int unused, int x, int k, Q *q)
   }
   else
   {
-    void *p = q->x370;
+    void *p = q->health.last_hitter;
     switch (k)
     {
       case 0:

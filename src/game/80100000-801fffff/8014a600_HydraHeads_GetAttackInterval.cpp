@@ -11,13 +11,13 @@
    Both values come through accessors: the DOL keeps them in r4 and r5 in call order (0x8014a624, 0x8014a628). */
 typedef unsigned char u8;
 typedef short s16;
-struct O { char p[0x350]; Character *x350; };
+struct O { char p[0x350]; Character *mother; };
 extern "C" Character *sda_m7708;
 extern "C" u8 Rage_is_active(void *);
 static inline s16 cur(Character *t) { return t->health.hp; }
 static inline s16 most(Character *t) { return t->health.stats->max_health; }
 extern "C" float HydraHeads_GetAttackInterval(O *o) {
-    float f = cur(o->x350) / most(o->x350);
+    float f = cur(o->mother) / most(o->mother);
     if (Rage_is_active(((void *)sda_m7708->power))) f = 1.0f;
     return 2.0f * f + 2.0f;
 }

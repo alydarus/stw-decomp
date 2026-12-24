@@ -58,9 +58,9 @@ struct Watch {
     char p40[8];
     u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
     char p49[7];
-    u8 x50, x51;
+    u8 sent_flanking, flanking;    /* 80140b84 */
     char p52[6];
-    f32 x58, x5c;
+    f32 think_timer, flank_timer;    /* combat_module.h */
 };
 
 } // namespace
@@ -76,11 +76,11 @@ extern "C" void PositionalModule_leave_target(Watch *w)
             PositionalModule_hand_over_melee_slot(w, 1, 0);
             w->foe->health.remove(w->self);
         }
-        w->x5c = 3.0f * Rng_float(&sda_m6630) + 2.0f;
+        w->flank_timer = 3.0f * Rng_float(&sda_m6630) + 2.0f;
     }
     w->b02 = 0;
-    w->x50 = 0;
-    w->x51 = 0;
+    w->sent_flanking = 0;
+    w->flanking = 0;
     w->mgr->set_melee_flag(0, 0);
-    w->x58 = 0.0f;
+    w->think_timer = 0.0f;
 }

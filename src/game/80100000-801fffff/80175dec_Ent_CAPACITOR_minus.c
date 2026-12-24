@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 #include "match/entity_base.h"
 /* counts +0x1c down when the entity fires */
-typedef struct FormationArea { EntBase base; s32 x14; s32 x18; u32 x1c; s32 x20; s32 x24; } FormationArea;
+typedef struct FormationArea { EntBase base; s32 start_limit; s32 limit; u32 count; s32 mode; s32 limit_entity; } FormationArea;
 u8 Entity_is_enabled(FormationArea *);
 void Ent_CAPACITOR_minus(FormationArea *e) {
     u32 n;
     if (Entity_is_enabled(e) != 0) {
-        n = e->x1c;
+        n = e->count;
         if (n != 0U) {
-            e->x1c = n - 1;
+            e->count = n - 1;
         }
     }
 }

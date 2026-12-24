@@ -18,9 +18,9 @@ struct OwnM44 {
     f32 m[4][4];
     V4 column(int i) const { return V4(m[0][i], m[1][i], m[2][i]); }
 };
-struct Bones { char p[4]; int x4; char p8[0x624-8]; u8 x624[35]; };
+struct Bones { char p[4]; int bone_count; char p8[0x624-8]; u8 bone_map[35]; };
 struct OwnEntity { char p0[0x188]; Bones *skeleton; OwnM44 *bone_matrices; };
-struct O { ActivityData base; OwnEntity *x10; };
+struct O { ActivityData base; OwnEntity *holder; };
 
 extern "C" {
 extern OwnM44 D_803a89d0;
@@ -33,8 +33,8 @@ f32 SetMoveGoal__8ActivityFRC4Vec4(O *, const V4 &);
 static inline u8 bone_index(const Bones *table, int value) {
     s8 bone = value;
     u8 idx = bone;
-    if (bone < 35) idx = table->x624[bone];
-    if (idx >= table->x4) idx = table->x624[0];
+    if (bone < 35) idx = table->bone_map[bone];
+    if (idx >= table->bone_count) idx = table->bone_map[0];
     return idx;
 }
 static inline const OwnM44 &matrix(const OwnEntity *q, int value) {
@@ -47,7 +47,7 @@ extern "C" void Act95_HeldByHydra_Update(O *o) {
         sda_m6ea0 = 16;
         sda_m6e9c = 1;
     }
-    OwnM44 m = matrix(o->x10, sda_m6ea0);
+    OwnM44 m = matrix(o->holder, sda_m6ea0);
     V4 pos = m.column(3);
     if (!sda_m6e94) {
         sda_m6e94 = 1;

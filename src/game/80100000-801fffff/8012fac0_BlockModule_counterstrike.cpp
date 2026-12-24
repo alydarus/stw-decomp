@@ -56,7 +56,7 @@ typedef struct Fighter {
     char pad30d[0x310 - 0x30d];
     Style *style;
     char pad314[0x33c - 0x314];
-    f32 x33c;
+    f32 muller_time_left;
     s8 muller_count_a;
     s8 muller_count_b;
     char pad342[0x344 - 0x342];
@@ -207,7 +207,7 @@ extern "C" void BlockModule_counterstrike(BlockModule *b)
         self = b->self;
         self->muller_count_a = 0;
         self->muller_count_b = 0;
-        self->x33c = 0.0f;
+        self->muller_time_left = 0.0f;
         b->block_time_left = 0.0f;
         block_up_time = b->self->style->block_up_time;
         base = D_80360434[0];
@@ -279,5 +279,5 @@ SAME_LAYOUT(Style, AT(Style, counterstrike_action, Shared_BattleStats, counterst
     AT(Style, f7a, Shared_BattleStats, flags7a));
 SAME_LAYOUT(Fighter, AT(Fighter, f234, Shared_Character, flags234) && AT(Fighter, f235, Shared_Character, flags235) && AT(Fighter, flags24c, Shared_Character, activity) &&
     AT(Fighter, flags24d, Shared_Character, activity.data.flags.byte.lo) && AT(Fighter, f30c, Shared_Character, state30c) && AT(Fighter, style, Shared_Character, health.stats) &&
-    AT(Fighter, x33c, Shared_Character, health.muller_time_left) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
+    AT(Fighter, muller_time_left, Shared_Character, health.muller_time_left) && AT(Fighter, muller_count_a, Shared_Character, health.muller_count_a) && AT(Fighter, muller_count_b, Shared_Character, health.muller_count_b) &&
     AT(Fighter, counterstrike_hits, Shared_Character, health.counterstrike_hits) && AT(Fighter, mode, Shared_Character, health.mode));

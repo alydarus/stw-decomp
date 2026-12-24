@@ -2,8 +2,8 @@
    In the class table at 0x80323058 and 7 other tables. */
 #include "match/ctx.h"
 
-typedef struct { char p0[0x38]; u32 x38, x3c; } Object;
+typedef struct { char p0[0x38]; u32 step_width, step_height; } Object;
 
 extern "C" bool Widget_IsResizing(Object *o) {
-    return (o->x38 | o->x3c) != 0;
+    return (o->step_width | o->step_height) != 0;
 }

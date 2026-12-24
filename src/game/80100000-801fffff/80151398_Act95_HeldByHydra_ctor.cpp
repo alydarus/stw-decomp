@@ -11,12 +11,12 @@ extern "C" Mt D_803a89d0;
 extern "C" char D_80358f58[], D_803af484[];
 extern "C" void ActiveCharacters_RumbleLong(void *);
 extern "C" void SoundEvents_PlayOnCharacter(void *, int, Character *);
-struct Skeleton { char p[4]; int n; char p8[0x624 - 8]; unsigned char x624; char p625[0x62a - 0x625]; unsigned char x62a; };
+struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; unsigned char bone_map[7]; };
 static inline Mt *mat(Character *p) {
     Skeleton *s = p->anim.skeleton;
     if (!s) return &D_803a89d0;
-    unsigned char i = s->x62a;
-    if (i >= s->n) i = s->x624;
+    unsigned char i = s->bone_map[6];
+    if (i >= s->bone_count) i = s->bone_map[0];
     return &((Mt *)p->anim.bone_matrices)[i];
 }
 struct Act95_HeldByHydra : Activity { Character *x10; int x14; V4 x18; Act95_HeldByHydra(Character *o, Character *p); virtual void d0(); };

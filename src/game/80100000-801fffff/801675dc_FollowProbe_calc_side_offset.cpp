@@ -40,8 +40,8 @@ struct V4 {
     V4() {}
     V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
 };
-struct P { char p[0xa9]; unsigned char xa9; };
-struct O { char p[0x1c]; P *x1c; char p20[0x70 - 0x20]; V4 v; };
+struct P { char p[0xa9]; unsigned char use_side_offset; };
+struct O { char p[0x1c]; P *state; char p20[0x70 - 0x20]; V4 v; };
 extern f32 sda2_m5adc;
 extern f32 sda2_m5ad8;
 static inline bool small(f32 x) {
@@ -67,7 +67,7 @@ extern "C" void FollowProbe_calc_side_offset(O *o, f32 t, const V4 *a, const V4 
         out->x *= s;
         out->y *= s;
         out->z *= s;
-        if (o->x1c->xa9) FollowProbe_fit_side_offset(o, t, a, b, out);
+        if (o->state->use_side_offset) FollowProbe_fit_side_offset(o, t, a, b, out);
     } else {
         *out = V4(0.0f, 0.0f, 0.0f);
     }

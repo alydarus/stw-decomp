@@ -14,13 +14,13 @@ Pt pos;
 } G;
 typedef struct {
 char p[0x70];
-u8 b70;
+u8 alliance_group;
 } T8;
 typedef struct {
 void **vt;
 char p[0xc4 - 4];
 int kind;
-T8 *xc8;
+T8 *spawner;
 } Tg;
 typedef struct {
 void **vt;
@@ -40,7 +40,7 @@ Pt pos;
 } Sub;
 typedef struct {
     char p0[0x80];
-Ob *x80;
+Ob *target_object;
 char p84[0xc8 - 0x84];
 u8 bc8;
 char pc9[0x218 - 0xc9];
@@ -54,11 +54,7 @@ u8 b608;
     char p609[0x714 - 0x609];
 Sub sub;
 char p750[0x864 - 0x750];
-    Ob *x864;
-Ob *x868;
-Ob *x86c;
-Ob *x870;
-Ob *x874;
+    Ob *objects[5];
 u8 start;
 u8 cnt;
 char p87a[2];
@@ -185,14 +181,14 @@ void HealthBars_QueueHit(Hud *h, Ob *obj, const char *text, u8 col, int a, int b
             return;
         }
     }
-    if (obj == h->x864 || obj == h->x868 || obj == h->x86c || obj == h->x870 || obj == h->x874 || obj == h->x80) {
+    if (obj == h->objects[0] || obj == h->objects[1] || obj == h->objects[2] || obj == h->objects[3] || obj == h->objects[4] || obj == h->target_object) {
         return;
     }
     if (t) {
         if (c) {
             sel = ((VC1 *)(t))->f() ? 1 : 2;
         } else {
-            sel = ((1 << t->xc8->b70) & mask(sda_m7708->alliance_group)) ? 2 : 1;
+            sel = ((1 << t->spawner->alliance_group) & mask(sda_m7708->alliance_group)) ? 2 : 1;
         }
     } else {
         sel = 2;

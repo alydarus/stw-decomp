@@ -32,18 +32,18 @@ struct Q {
     Page *pages;
     Item *lookup(u32 handle) { return pages[handle >> 16].item(handle & 0xffff); }
 };
-struct G { char p0[0xc]; f32 xc; };
+struct G { char p0[0xc]; f32 fade_far; };
 struct O {
     Q *q;
     char p4[0xc];
-    int x10;
-    Item *x14;
-    u16 x18;
+    int index;
+    Item *slot;
+    u16 handle;
     char p1a[6];
-    V4 x20;
-    f32 x30, x34, x38;
+    V4 low;    /* box around it, 800dd374 */
+    f32 size_x, size_y, size_z;
     char p3c[4];
-    V3 x40;
+    V3 fade;    /* share, far and near distance squared, 80199c64 */
 };
 
 extern G D_803849c8;
@@ -53,17 +53,17 @@ extern "C" void TorchEffect_Init(O *o, int a, Q *q, u32 key);
 void TorchEffect_Init(O *o, int a, Q *q, u32 key)
 {
     o->q = q;
-    o->x10 = a;
-    o->x14 = q->lookup(o->x18 = SpriteStore_AllocSprite(q, key));
-    f32 r = D_803849c8.xc;
+    o->index = a;
+    o->slot = q->lookup(o->handle = SpriteStore_AllocSprite(q, key));
+    f32 r = D_803849c8.fade_far;
     V3 lim;
     V3 *l = &lim;
     l->y = (20.0f + r) * (20.0f + r);
     l->z = r * r;
     l->x = 1.0f;
-    o->x40 = *l;
-    o->x20 = V4(0.0f, 0.0f, 0.0f);
-    o->x30 = 0.0f;
-    o->x34 = 0.0f;
-    o->x38 = 0.0f;
+    o->fade = *l;
+    o->low = V4(0.0f, 0.0f, 0.0f);
+    o->size_x = 0.0f;
+    o->size_y = 0.0f;
+    o->size_z = 0.0f;
 }

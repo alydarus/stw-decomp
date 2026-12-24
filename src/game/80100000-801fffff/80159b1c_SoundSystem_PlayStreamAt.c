@@ -16,17 +16,15 @@ typedef struct { N *head; char p4[4]; u8 n; char p9[3]; } T;
 
 typedef struct { u16 h0; u16 h2; T *tab; } G;
 
-typedef struct { void *x0; char p4[0x82 - 4]; u16 x82; int x84; u32 x88; } R;
+typedef struct { void *x0; char p4[0x82 - 4]; u16 delay; int owner_id; u32 sample; } R;
 
-typedef struct { R **x0; char p4[0xc]; u32 x10; } H4;
+typedef struct { R **x0; char p4[0xc]; u32 sample; } H4;
 
-typedef struct { R **x0; char p4[8]; u32 xc; } H8;
+typedef struct { R **x0; char p4[8]; u32 sample; } H8;
 
 typedef struct { char p0[0x14]; float x14; } NN;
 
-typedef struct { int x0; int x4; int x8; char pc[8]; } Z;
 
-typedef struct { int x0; int x4; float x8; char pc[8]; } ZF;
 
 extern G sda_m6e48;
 
@@ -38,11 +36,12 @@ extern H4 *sda_m6d94;
 
 extern H8 *sda_m6d98;
 
-extern ZF D_803a9268;
+/* one entry for each sound stream, as in 8015c424 */
+extern float D_803a9268[5];
 
-extern Z D_803a9240;
+extern u32 D_803a9240[5];
 
-extern Z D_803a9254;
+extern u32 D_803a9254[5];
 
 extern int Rng_int(void *, int);
 
@@ -78,7 +77,7 @@ static inline u8 play4(H4 *h, u8 r) {
 
         R *e = *h->x0;
 
-        if (h->x10 == e->x88 && (e->x82 != 0 || (e->x0 && fn_80264810(e)))) r = 1;
+        if (h->sample == e->sample && (e->delay != 0 || (e->x0 && fn_80264810(e)))) r = 1;
 
     }
 
@@ -96,9 +95,9 @@ static inline u8 play8(H8 *h) {
 
         r = 0;
 
-        if (h->xc == e->x88) {
+        if (h->sample == e->sample) {
 
-            if (e->x82 != 0 || (e->x0 && fn_80264810(e))) r = 1;
+            if (e->delay != 0 || (e->x0 && fn_80264810(e))) r = 1;
 
         }
 
@@ -110,15 +109,12 @@ static inline u8 play8(H8 *h) {
 
 typedef struct { float x, y, z, w; } V4;
 
-typedef struct { int x0, x4, x8, xc; float x10; } YF;
 
-typedef struct { int x0, x4, x8, xc, x10; } Y;
 
-typedef struct { char p0[0x18]; float x18; } NB;
+typedef struct { char p0[0x18]; float volume; } NB;
 
 extern H4 *sda_m6d90;
 
-extern Y D_803a9268b;
 
 extern V4 D_803af468;
 
@@ -168,11 +164,11 @@ void SoundSystem_PlayStreamAt(int k, V4 * __restrict v) {
 
         {
 
-        ((YF *)&D_803a9268)->x10 = ((NB *)n)->x18;
+        D_803a9268[4] = ((NB *)n)->volume;
 
-        ((Y *)&D_803a9240)->x10 = 0;
+        D_803a9240[4] = 0;
 
-        ((Y *)&D_803a9254)->x10 = 0;
+        D_803a9254[4] = 0;
 
         D_803af468.x = v->x;
 

@@ -19,29 +19,29 @@ struct Part;
 
 struct O {
     char x0[0x24];
-    Ent *x24;
+    Ent *strained_head;
     char x28[0x20e - 0x28];
-    u8 x20e;
+    u8 head_count;
     char x20f[0x2dc - 0x20f];
-    u8 x2dc[8];
+    u8 raised[8];
     char x2e4[8];
-    Ent *x2ec[8];
-    Part *x30c[8];
+    Ent *head[8];
+    Part *head_entity[8];
     char x32c[0x20];
-    Part *x34c;
+    Part *mother_entity;
 };
 
 extern "C" void Ent_ACT_HYDRA_HEAD_start_strain(Part *p, int b);
 
 extern "C" void HydraHeads_StartStrain(O *o, Ent *a, int b)
 {
-    o->x24 = a;
-    for (u32 i = 0; i < o->x20e; i++) {
-        if (o->x2dc[i] && !o->x2ec[i]->excludedType())
-            Ent_ACT_HYDRA_HEAD_start_strain(o->x30c[i], b);
+    o->strained_head = a;
+    for (u32 i = 0; i < o->head_count; i++) {
+        if (o->raised[i] && !o->head[i]->excludedType())
+            Ent_ACT_HYDRA_HEAD_start_strain(o->head_entity[i], b);
     }
-    if (o->x2dc[7])
-        Ent_ACT_HYDRA_HEAD_start_strain(o->x34c, b);
+    if (o->raised[7])
+        Ent_ACT_HYDRA_HEAD_start_strain(o->mother_entity, b);
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x5c];
-    u8 x5c;
+    u8 cross_count;
 } Object_8014c508;
 
 void Ent_HYDRA_BATTLEMENT_vm3(Object_8014c508 *p) {
-    p->x5c = 0;
+    p->cross_count = 0;
 }

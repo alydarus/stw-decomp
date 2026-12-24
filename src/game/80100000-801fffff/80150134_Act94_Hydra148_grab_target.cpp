@@ -51,7 +51,7 @@ static inline void loopN(Character *o, int st, int k) {
     MatrixBlock_StartClip(&o->anim, &o->anim);
 }
 struct X { char p[0x54]; Bits8 f54; };
-struct G { char p[0x20]; Bits8 f20; char p1[0x30c - 0x21]; X *x30c[1]; char p2[0x354 - 0x310]; int x354; };
+struct G { char p[0x20]; Bits8 f20; char p1[0x30c - 0x21]; X *head_entity[8]; char p2[0x354 - 0x32c]; int railcam; };
 extern "C" G *HydraHeads_Get(void);
 extern "C" void Activities_Destroy(void *);
 extern "C" void *Activities_placement_new(unsigned long, void *);
@@ -60,30 +60,30 @@ struct Act95_HeldByHydra { char p[0x28]; Act95_HeldByHydra(Character *, Characte
 extern char D_8035b330[];
 extern "C" Entity *EntityManager_find_by_name(void *, const char *, int);
 extern "C" void EntityManager_trigger(void *, u16, G *);
-struct A1 : Activity { float v10[4]; Character *x20; char p24[4]; int x28; char p2c[0x38 - 0x2c]; s8 x38; char p39[3]; H h; A1(); };
+struct A1 : Activity { float v10[4]; Character *target; char p24[4]; int step; char p2c[0x38 - 0x2c]; s8 head_index; char p39[3]; H h; A1(); };
 static inline void setx(s8 k) {
-    G *g = (G *)((char *)HydraHeads_Get() + k * 4);
-    X *x = g->x30c[0];
+    G *g = HydraHeads_Get();
+    X *x = g->head_entity[k];
     x->f54.b2 = 0;
     x->f54.b3 = 1;
     x->f54.b4 = 0;
 }
 extern "C" void Act94_Hydra148_grab_target(A1 *a) {
-    setx(a->x38);
+    setx(a->head_index);
     if (a->h.valid()) FxHandle_stop(&a->h);
     {
         int st = Rng_int(&gRnd, 2) + 0x3b;
         loopN(a->owner, st, 5);
     }
     {
-        Character *o = a->x20;
+        Character *o = a->target;
         o->activity.data.flags.half.f1 = 1;
         o->activity.data.flags.half.f4 = 1;
         o->activity.data.flags.half.f11 = 1;
     }
     {
         Character *ow = a->owner;
-        ActivitySlot *s = (ActivitySlot *)&a->x20->activity.data.flags.byte.hi;
+        ActivitySlot *s = (ActivitySlot *)&a->target->activity.data.flags.byte.hi;
         Activities_Destroy(s);
         new (s) Act95_HeldByHydra(s->character, ow);
     }
@@ -94,7 +94,7 @@ extern "C" void Act94_Hydra148_grab_target(A1 *a) {
         a->v10[2] = ow->pos.z;
         a->v10[3] = ow->pos.w;
     }
-    a->x28 = 6;
+    a->step = 6;
     {
         Character *ow = a->owner;
         G *g = HydraHeads_Get();
@@ -103,10 +103,10 @@ extern "C" void Act94_Hydra148_grab_target(A1 *a) {
         bool b = ow->char_type == 0x43 || ow->char_type == 0x27;
         if (b) {
             r = EntityManager_find_by_name(D_8035b330, "_MM_HYDRA_FIXCAM-FAR", 1);
-            g->x354 = 2;
+            g->railcam = 2;
         } else {
             r = EntityManager_find_by_name(D_8035b330, "_MM_HYDRA_FIXCAM-MED", 1);
-            g->x354 = 1;
+            g->railcam = 1;
         }
         EntityManager_trigger(D_8035b330, r->uid, g);
     }

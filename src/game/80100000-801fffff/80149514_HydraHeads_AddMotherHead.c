@@ -3,15 +3,15 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { char p[0x20]; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; char p21[0x1bc - 0x21]; V4 v1bc; char p1cc[0x20c - 0x1cc]; u8 b20c; char p20d[0x2bc - 0x20d]; float f2bc, f2c0, f2c4; char p2c8[0x2d3 - 0x2c8]; u8 b2d3; char p2d4[7]; u8 b2db; char p2dc[7]; u8 b2e3; u8 b2e4[0x24]; Character *x308; char p30c[0x1c]; void *x328; char p32c[0x20]; void *x34c; Character *x350; } O;
+typedef struct { char p[0x20]; u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; char p21[0x1bc - 0x21]; V4 v1bc; char p1cc[0x20c - 0x1cc]; u8 b20c; char p20d[0x2bc - 0x20d]; float f2bc, f2c0, f2c4; char p2c8[0x2d3 - 0x2c8]; u8 b2d3; char p2d4[7]; u8 b2db; char p2dc[7]; u8 b2e3; u8 b2e4[0x24]; Character *mother_head; char p30c[0x1c]; void *mother_head_entity; char p32c[0x20]; void *mother_entity; Character *mother; } O;
 
 extern void HydraHeads_ResetHeadGoal(O *, int);
 int HydraHeads_AddMotherHead(O *o, Character *e, void *a) {
     float w;
-    o->x34c = a;
-    o->x350 = e;
-    o->x308 = e;
-    o->x328 = a;
+    o->mother_entity = a;
+    o->mother = e;
+    o->mother_head = e;
+    o->mother_head_entity = a;
     o->b2e4[o->b20c] = 4;
     o->v1bc.x = e->pos.x;
     o->v1bc.y = e->pos.y;

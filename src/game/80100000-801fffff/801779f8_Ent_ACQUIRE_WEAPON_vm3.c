@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x18];
-    u8 x18;
+    u8 given;
 } Object_801779f8;
 
 void Ent_ACQUIRE_WEAPON_vm3(Object_801779f8 *p) {
-    p->x18 = 0;
+    p->given = 0;
 }

@@ -3,7 +3,7 @@
 /* Reset of a per-type table: 0x166 byte flags from +0x28 cleared and 0x166 ids from +0x1f0 set to -1 (one counted
  * loop), 0x18 words from +0x190 cleared, +0x790/+0x794 cleared; one flag chosen by the mode byte +0x28 of the
  * global at 803a7b14 (0/1/2/other -> the flags at +0x46/+0x45/+0x44/+0x43); three flags copied from the bytes
- * +0x7ac/+0x7ad; +0x799/+0x797 cleared. The flags are written as table entries (index = offset - 0x28). No Xbox
+ * howard / ian; +0x799/+0x797 cleared. The flags are written as table entries (index = offset - 0x28). No Xbox
  * pair. */
 typedef unsigned char u8;
 
@@ -23,12 +23,12 @@ struct O {
     int x790;
     u8 x794;
     char x795[2];
-    u8 x797;
+    u8 wanted;
     char x798;
     u8 x799;
     char x79a[0x12];
-    u8 x7ac;
-    u8 x7ad;
+    u8 howard;    /* command line words, 800dee44 */
+    u8 ian;
 };
 
 extern "C" void DebugMenu_Init(O *o)
@@ -49,9 +49,9 @@ extern "C" void DebugMenu_Init(O *o)
         o->on[0x44 - 0x28] = 1;
     else
         o->on[0x43 - 0x28] = 1;
-    o->on[0x103 - 0x28] = o->x7ac;
-    o->on[0x5c - 0x28] = o->x7ad;
-    o->on[0x5d - 0x28] = o->x7ad;
+    o->on[0x103 - 0x28] = o->howard;
+    o->on[0x5c - 0x28] = o->ian;
+    o->on[0x5d - 0x28] = o->ian;
     o->x799 = 0;
-    o->x797 = 0;
+    o->wanted = 0;
 }

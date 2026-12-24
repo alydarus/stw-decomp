@@ -4,11 +4,11 @@
 
 typedef struct {
     char p0[0x28];
-    int x28;
-    u8 x2c;
+    int position;
+    u8 all_right;
 } Object_80176ed0;
 
 void Ent_KEY_SEQUENCE_Start(Object_80176ed0 *p) {
-    p->x28 = 0;
-    p->x2c = 1;
+    p->position = 0;
+    p->all_right = 1;
 }

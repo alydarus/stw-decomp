@@ -5,7 +5,7 @@
 
 typedef unsigned int u32;
 struct X { virtual ~X(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void v5(); };
-struct E { int skeleton; int clip; X *body; int xc; void *x10; int matrices; char *models; char p1c[0xa4 - 0x1c]; };
+struct E { int skeleton; int clip; X *body; int xc; void *matrix_block; int matrices; char *models; char p1c[0xa4 - 0x1c]; };
 struct P8 { char *p; int x4; };
 struct S64 { char p[0x64]; };
 struct O { E *bodies; int x4; void **names; int xc; P8 *skeletons; int x14; S64 *clips; int x1c; u32 body_count; u32 file_count; };
@@ -23,7 +23,7 @@ void RigidBodies_Free(O *o) {
     for (i = 0; i < o->body_count; i++) {
         e = &o->bodies[i];
         if (e->models) Memory_Free(e->models - 0x10);
-        Memory_Free(e->x10);
+        Memory_Free(e->matrix_block);
         e->skeleton = 0;
         e->clip = 0;
         if (e->body) {

@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct S {
-    char p0[8]; char *x8; char pc[4]; char *x10; char *x14; char p18[4];
+    char p0[8]; char *end; char pc[4]; char *limit; char *cur; char p18[4];    /* match/textfile.h */
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual u8 fill();
 };
 struct KT { int x0; };
@@ -17,8 +17,8 @@ extern "C" int atoi(char *);
 extern "C" void OSPanic(const char *, int, const char *, ...);
 extern "C" u16 NameHashTable_Find(KT *, char *);
 static inline char get(S *s) {
-    if (s->x14 == s->x8 && !s->fill()) return -1;
-    return *s->x14++;
+    if (s->cur == s->end && !s->fill()) return -1;
+    return *s->cur++;
 }
 static inline u8 isid0(char c) {
     u8 r = 0;
@@ -35,7 +35,7 @@ static inline char *word(void *a, S *s, u8 cm, u8 *ok) {
     char c;
     sda_m6b88 = 0;
     *p = get(s);
-    while (s->x14 != s->x10) {
+    while (s->cur != s->limit) {
         if (*p == '#') {
             p = D_803c5b88;
             if (!cm) {
@@ -43,14 +43,14 @@ static inline char *word(void *a, S *s, u8 cm, u8 *ok) {
                 return 0;
             }
             if (!sda_m6b88) {
-                while (s->x14 != s->x10 && get(s) != '\n') {}
+                while (s->cur != s->limit && get(s) != '\n') {}
             }
         }
         if (isid0(*p)) break;
         *p = get(s);
     }
     if (ok) *ok = 1;
-    while (s->x14 != s->x10) {
+    while (s->cur != s->limit) {
         if (!isid(*p)) break;
         p++;
         *p = get(s);
@@ -68,7 +68,7 @@ static inline int num(void *a, S *s, u8 cm, u8 *ok) {
     char c;
     sda_m6b88 = 0;
     *p = get(s);
-    while (s->x14 != s->x10) {
+    while (s->cur != s->limit) {
         if (*p == '#') {
             p = D_803c5b88;
             if (!cm) {
@@ -76,14 +76,14 @@ static inline int num(void *a, S *s, u8 cm, u8 *ok) {
                 return -1;
             }
             if (!sda_m6b88) {
-                while (s->x14 != s->x10 && get(s) != '\n') {}
+                while (s->cur != s->limit && get(s) != '\n') {}
             }
         }
         if (isnum(*p)) break;
         *p = get(s);
     }
     if (ok) *ok = 1;
-    while (s->x14 != s->x10) {
+    while (s->cur != s->limit) {
         if (!isnum(*p)) break;
         p++;
         *p = get(s);
@@ -95,7 +95,7 @@ static inline int kw(void *a, S *s, u8 cm, u8 *ok) {
     char *w;
     do {
         w = word(a, s, cm, ok);
-    } while (*w == 0 && s->x14 != s->x10);
+    } while (*w == 0 && s->cur != s->limit);
     if (!cm && !*ok) return -1;
     if (*w == 0) return -1;
     return (u16)NameHashTable_Find(&sda_m6ba8, w);
@@ -134,7 +134,7 @@ void strpad_fn(void) {
     sink("battle.txt"); /* 0x18f */
     sink("Time taken to load battle_data: %d\012"); /* 0x19a */
 }
-struct O { char p0[0x2cdc]; u8 x2cdc[0x3f]; u8 x2d1b; short x2d1c; char p2d1e[2]; int x2d20; u8 x2d24; };
+struct O { char p0[0x2cdc]; u8 pickup_value[0x3f]; u8 attack_rage_addition; short max_health_for_pickups; char p2d1e[2]; int standard_pickup_drop_duration; u8 assert_on_load; };    /* the names are the keywords 0xb3 .. 0xb7 of the table at 803257ac */
 static inline void setk(O *o, u16 k, S *s) {
     u8 *d = (u8 *)o + k;
     d[0x2cdc] = num(o, s, 1, 0);
@@ -162,26 +162,26 @@ extern "C" void BattleConsts_ReadGlobals(O *o, S *s) {
                 break;
             }
         case 0xb4:
-            o->x2d1b = rnum(o, s);
+            o->attack_rage_addition = rnum(o, s);
             break;
         case 0xb5:
-            o->x2d1c = rnum(o, s);
+            o->max_health_for_pickups = rnum(o, s);
             break;
         case 0xb6:
-            o->x2d20 = rnum(o, s);
+            o->standard_pickup_drop_duration = rnum(o, s);
             break;
         case 0xb7:
-            o->x2d24 = rkey(o, s) != 0;
+            o->assert_on_load = rkey(o, s) != 0;
             break;
         case 0xb8:
             ver = rnum(o, s);
             break;
         }
         if (!sda_m6b88) {
-            while (s->x14 != s->x10 && get(s) != '\n') {
+            while (s->cur != s->limit && get(s) != '\n') {
             }
         }
-        if (s->x14 == s->x10) {
+        if (s->cur == s->limit) {
             if (ver != 7) {
                 OSPanic("battle_consts.cpp", 0x820, "Morv or Ric - you're loading the wrong battle.txt - make sure you get the latest from Andy");
             }

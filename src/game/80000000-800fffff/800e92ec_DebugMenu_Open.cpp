@@ -12,13 +12,13 @@ class Nm { public: virtual char *name(); };
 struct Lst { Nm **v; u32 n; int x8; int xc; };
 struct NE { int x0; char s[1]; };
 struct G361 { char p[0x50]; NE *x50[0x20]; u32 xd0; };
-struct CP { char p[0x18]; int x18; };
+struct CP { char p[0x18]; int number; };
 struct G58 { char p[8]; Character *x8; };
 struct G7b { char p[0x28]; u8 x28; };
 struct O {
-    char p0[0x28]; u8 x28[0x7b0 - 0x28]; u32 x7b0; char p7b4[4]; u32 x7b8; u32 x7bc; char p7c0[0x7c8 - 0x7c0]; int x7c8;
+    char p0[0x28]; u8 on[0x7b0 - 0x28]; u32 first_spawn; char p7b4[4]; u32 entity_count; u32 section_count; char p7c0[0x7c8 - 0x7c0]; int bone;    /* on: one byte for each item of 8031d160 */
 };
-struct O2 { char p0[0xf2]; u8 xf2; char pf3[0x795 - 0xf3]; u8 x795; u8 x796; u8 x797; u8 x798; };
+struct O2 { char p0[0xf2]; u8 entity_log; char pf3[0x795 - 0xf3]; u8 ready; u8 x796; u8 wanted; u8 redraw;    /* redraw: 800e9d48 */ };
 extern "C" {
 extern char D_8031d160[][64];
 extern char D_802f9f40[];
@@ -81,9 +81,9 @@ static inline void cpy(char *d, const char *s) {
 }
 extern "C" void Build__9DebugMenuFv(O *o) {
     O2 *q = (O2 *)o;
-    q->x797 = 1;
-    if (q->x795 == 0) {
-        q->x795 = 1;
+    q->wanted = 1;
+    if (q->ready == 0) {
+        q->ready = 1;
     } else {
         u32 k;
         Nm *p;
@@ -95,19 +95,19 @@ extern "C" void Build__9DebugMenuFv(O *o) {
         Env c;
         f32 px, py, pz, tx, ty, tz;
         SceneLighting_DisableBlur(D_8038d9e0);
-        q->xf2 = EntityManager_get_entity_log(&D_8035b330);
-        o->x7b8 = D_8035b330.n;
-        o->x7bc = D_80361984.xd0;
+        q->entity_log = EntityManager_get_entity_log(&D_8035b330);
+        o->entity_count = D_8035b330.n;
+        o->section_count = D_80361984.xd0;
         for (i = 0x122; i < 0x166; i++) strcpy(D_8031d160[i], "");
         cpy(D_8031d160[0x122], "Back");
         cpy(D_8031d160[0x144], "Back");
         if (sda_m6030 != 0) {
-            sprintf(D_8031d160[0xe6], "checkpoint: %d", sda_m6030->x18);
+            sprintf(D_8031d160[0xe6], "checkpoint: %d", sda_m6030->number);
         } else {
             cpy(D_8031d160[0xe6], "No checkpoint");
         }
-        for (n = 0; n < o->x7b8; n++) cpy(D_8031d160[n + 0x123], D_8035b330.v[n]->name());
-        for (i = 0; i < o->x7bc; i++) cpy(D_8031d160[i + 0x145], D_80361984.x50[i]->s);
+        for (n = 0; n < o->entity_count; n++) cpy(D_8031d160[n + 0x123], D_8035b330.v[n]->name());
+        for (i = 0; i < o->section_count; i++) cpy(D_8031d160[i + 0x145], D_80361984.x50[i]->s);
         SceneLightingState_GetCurrent(&e, D_803d837c);
         px = e.pos.x;
         py = e.pos.y;
@@ -139,42 +139,42 @@ extern "C" void Build__9DebugMenuFv(O *o) {
         sprintf(D_8031d160[0x8b] + 0xd, "%d", c.l.sh.a);
         sprintf(D_8031d160[0x8c] + 0xd, "%.02f", sda_m7020);
         sprintf(D_8031d160[0x8d] + 0xd, "%.03f", sda_m7e50);
-        j = o->x7b0;
+        j = o->first_spawn;
         for (k = 0x10c; k < 0x120 && j < EntityManager_get_scripted_master_count(&D_8035b330); k++) {
             p = EntityManager_get_scripted_master(&D_8035b330, j++);
             strncpy(d = D_8031d160[k], p->name(), 0x28);
             d[0x28] = 0;
-            o->x28[k] = fn_80066434(p);
+            o->on[k] = fn_80066434(p);
         }
         for (; k < 0x120; k++) {
             strcpy(D_8031d160[k], "");
-            o->x28[k] = 0;
+            o->on[k] = 0;
         }
         for (i = 0; i < 0x14; i++) {
         }
-        for (i = 0x1b; i < 0x1f; i++) o->x28[i] = 0;
+        for (i = 0x1b; i < 0x1f; i++) o->on[i] = 0;
         if (D_803a7b14.x28 == 0) {
-            o->x28[0x1e] = 1;
+            o->on[0x1e] = 1;
         } else if (D_803a7b14.x28 == 1) {
-            o->x28[0x1d] = 1;
+            o->on[0x1d] = 1;
         } else if (D_803a7b14.x28 == 2) {
-            o->x28[0x1c] = 1;
+            o->on[0x1c] = 1;
         } else {
-            o->x28[0x1b] = 1;
+            o->on[0x1b] = 1;
         }
         if (battle_damage_table_damage(0, 0x31) > 500) {
-            o->x28[0x2b] = 1;
+            o->on[0x2b] = 1;
         } else {
-            o->x28[0x2b] = 0;
+            o->on[0x2b] = 0;
         }
         {
             u8 r = 0;
             if (!D_80358f58.x8->health.flags42.b1 || !D_80358f58.x8->health.flags42.b2) r = 1;
-            o->x28[0x3a] = r;
+            o->on[0x3a] = r;
         }
-        o->x28[0x4c] = o->x28[0x3a];
-        o->x7c8 = 0;
-        sprintf(D_8031d160[0x71], "Cross on Bone '%s' (%d)", D_8031cd20[o->x7c8], o->x7c8);
-        q->x798 = 1;
+        o->on[0x4c] = o->on[0x3a];
+        o->bone = 0;
+        sprintf(D_8031d160[0x71], "Cross on Bone '%s' (%d)", D_8031cd20[o->bone], o->bone);
+        q->redraw = 1;
     }
 }

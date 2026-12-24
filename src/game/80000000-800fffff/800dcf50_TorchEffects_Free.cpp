@@ -2,19 +2,19 @@
 //CPP
 #include "match/ctx.h"
 
-struct O { char p0[8]; void *x8; void *xc; char x10[4]; };
+struct O { char p0[8]; void *effects; void *slots; char sprites[4]; };
 extern "C" void __dt__4PathFv();
 extern "C" void SpriteStore_Free(void *);
 extern "C" void Memory_Free(void *);
 extern "C" void __destroy_new_array(void *, void (*)());
 extern "C" void TorchEffects_Free(O *o) {
-    if (o->x8) {
-        __destroy_new_array(o->x8, __dt__4PathFv);
-        o->x8 = 0;
+    if (o->effects) {
+        __destroy_new_array(o->effects, __dt__4PathFv);
+        o->effects = 0;
     }
-    if (o->xc) {
-        Memory_Free(o->xc);
-        o->xc = 0;
+    if (o->slots) {
+        Memory_Free(o->slots);
+        o->slots = 0;
     }
-    SpriteStore_Free(o->x10);
+    SpriteStore_Free(o->sprites);
 }

@@ -21,14 +21,14 @@ struct V3 {
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 inline V3 operator*(const V3 &a, float k) { return V3(a.x * k, a.y * k, a.z * k); }
-typedef struct Skeleton { char p0[4]; int x4; char p8[0x61c]; u8 x624; char p625[5]; u8 x62a; } Skeleton;
+typedef struct Skeleton { char p0[4]; int bone_count; char p8[0x61c]; u8 bone_map[7]; } Skeleton;
 
 static inline u8 bones(Character *c) {
     Skeleton *s = c->anim.skeleton;
     u8 n;
     if (s == 0) return 0;
-    n = s->x62a;
-    if (n >= s->x4) n = s->x624;
+    n = s->bone_map[6];
+    if (n >= s->bone_count) n = s->bone_map[0];
     return n;
 }
 

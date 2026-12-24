@@ -6,7 +6,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 #define D9(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3(); virtual void n##4(); virtual void n##5(); virtual void n##6(); virtual void n##7(); virtual void n##8(); virtual void n##9();
 struct W { D9(a) D9(b) D9(c) D9(d) virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual void e4(); virtual void e5(); virtual void e6(); virtual void e7(); virtual void e8(); virtual u8 f(); };
-struct O { char p0[0x14]; u32 x14; int *x18; int x1c; int x20; u32 x24; };
+struct O { char p0[0x14]; u32 count; int *ids; int x1c; int mode; u32 next; };
 struct Mg { int a[4]; };
 extern Mg D_8035b330;
 extern char sda_m6630;
@@ -20,20 +20,20 @@ extern "C" void Ent_MULTI_TRIGGER_GetMapped(O *o) {
     {
     u32 i;
     i = 0;
-    for (; i < o->x14; i++) {
-        if (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->x18 + i * 4)))) EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->x18 + i * 4))->f();
+    for (; i < o->count; i++) {
+        if (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->ids + i * 4)))) EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->ids + i * 4))->f();
     }
     }
 
     do {
-        switch (o->x20) {
+        switch (o->mode) {
         case 0:
-            { u32 c = o->x24; k = c; o->x24 = (c + 1) % o->x14; }
+            { u32 c = o->next; k = c; o->next = (c + 1) % o->count; }
             break;
         case 1:
             k = Rng_int(&sda_m6630, o->x1c - 1);
             break;
         }
-    } while (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, o->x18[k])) && !EntityManager_get_entity_raw(&D_8035b330, o->x18[k])->f());
-    EntityManager_get_entity_mapped(&D_8035b330, o->x18[k]);
+    } while (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, o->ids[k])) && !EntityManager_get_entity_raw(&D_8035b330, o->ids[k])->f());
+    EntityManager_get_entity_mapped(&D_8035b330, o->ids[k]);
 }

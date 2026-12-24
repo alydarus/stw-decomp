@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x3c]; Vec4 x3c, x4c; } Object;
+typedef struct { char p0[0x3c]; Vec4 target_point, last_target_point; } Object;
 
 u8 CameraFollow_IsTargetStill(Object *o, f32 r) {
-    if (o->x4c.x < o->x3c.x - r || o->x4c.x > o->x3c.x + r) return 0;
-    if (o->x4c.y < o->x3c.y - r || o->x4c.y > o->x3c.y + r) return 0;
-    if (o->x4c.z < o->x3c.z - r || o->x4c.z > o->x3c.z + r) return 0;
+    if (o->last_target_point.x < o->target_point.x - r || o->last_target_point.x > o->target_point.x + r) return 0;
+    if (o->last_target_point.y < o->target_point.y - r || o->last_target_point.y > o->target_point.y + r) return 0;
+    if (o->last_target_point.z < o->target_point.z - r || o->last_target_point.z > o->target_point.z + r) return 0;
     return 1;
 }

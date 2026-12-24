@@ -37,33 +37,33 @@ struct HydraChr : Character {
     }
 };
 
-struct S_8014cbe8 {
+struct HeadEntity {
     u8 pad0[0x20];
-    HydraChr *x20;
+    HydraChr *host;
     u8 pad24[0x58 - 0x24];
-    s32 x58;
+    s32 state;
     u8 pad5c[0x78 - 0x5c];
-    f32 x78;
+    f32 time_left;
 };
 
 extern "C" {
-void Ent_ACT_HYDRA_HEAD_set_state(S_8014cbe8 *t, int n);
-void Ent_ACT_HYDRA_HEAD_dodge_arrow(S_8014cbe8 *self);
+void Ent_ACT_HYDRA_HEAD_set_state(HeadEntity *t, int n);
+void Ent_ACT_HYDRA_HEAD_dodge_arrow(HeadEntity *self);
 }
 
-extern "C" void Ent_ACT_HYDRA_HEAD_dodge_arrow(S_8014cbe8 *self) {
-    if (self->x20->type_43_or_27()) {
+extern "C" void Ent_ACT_HYDRA_HEAD_dodge_arrow(HeadEntity *self) {
+    if (self->host->type_43_or_27()) {
         return;
     }
-    if (self->x20->type_44_or_27()) {
+    if (self->host->type_44_or_27()) {
         return;
     }
-    if (self->x58 >= 10) {
+    if (self->state >= 10) {
         return;
     }
-    if (self->x20->bone6_mtx()->m[2][3] > -144.0f) {
+    if (self->host->bone6_mtx()->m[2][3] > -144.0f) {
         Ent_ACT_HYDRA_HEAD_set_state(self, 9);
-        self->x78 = 1.5f;
+        self->time_left = 1.5f;
     }
 }
 

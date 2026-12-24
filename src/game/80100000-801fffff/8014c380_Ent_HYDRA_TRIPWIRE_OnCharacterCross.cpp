@@ -7,7 +7,7 @@
 typedef unsigned char u8;
 struct HydraPlan {
     char p0[0x3c];
-    u8 x3c;
+    u8 place;
 };
 /* vtable 0x80323fb8 */
 struct Object_80323fb8 {
@@ -26,6 +26,6 @@ extern "C" void Ent_HYDRA_TRIPWIRE_OnCharacterCross(Object_80323fb8 *o, Characte
         else o->inside = c;
         int number = o->number;
         HydraPlan *plan = HydraHeads_Get();
-        if (tell) plan->x3c = number - 1;
+        if (tell) plan->place = number - 1;
     }
 }

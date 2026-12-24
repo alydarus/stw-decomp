@@ -80,10 +80,10 @@ struct E {
     virtual void v68();
     virtual void v69();
     virtual void tick();
-    char p4[0x14 - 4]; u8 x14; char p15[3]; int x18; char p1c[0xb0 - 0x1c]; u8 xb0; char pb1[0x120 - 0xb1]; int x120[3];
+    char p4[0x14 - 4]; u8 parts; char p15[3]; int type; char p1c[0xb0 - 0x1c]; u8 is_orb; char pb1[0x120 - 0xb1]; int effect[3];
     char p12c[0x13c - 0x12c];
 };
-struct O { char p[0x20]; E **x20; u32 x24; E *x28; u32 x2c; char p30[0x44 - 0x30]; u32 x44; };
+struct O { char p[0x20]; E **placed; u32 placed_count; E *dynamic; u32 dynamic_count; char p30[0x44 - 0x30]; u32 live_count; };
 extern "C" {
 extern E *sda_m7708;
 extern char *sda_m69c0;
@@ -97,13 +97,13 @@ extern void PickupManager_FreeSlot(O *, u32);
 }
 static inline int ok(int *h) { return *h != -1; }
 static inline void stop(E *e) {
-    if (e->x14) {
-        switch (e->x18) {
+    if (e->parts) {
+        switch (e->type) {
         case 10: case 11: case 12: case 13: case 14: case 15: case 16: case 17: case 18: case 19: case 20: case 21: case 22: case 23: case 24: case 25: case 26: case 27: case 28: case 29: case 30: case 31: case 32: case 35: case 36: case 37: case 38: case 39: case 40: case 41: case 42: case 43: case 44: case 45: case 46: case 47: case 48: case 49: case 50: case 51: case 52: case 53: case 54: case 55: case 56: case 57: case 58: case 59:
-            if (e->x120[0] != -1) HighlightMarkers_Stop(sda_m69c0 + 0x1d8, &e->x120[0]);
+            if (e->effect[0] != -1) HighlightMarkers_Stop(sda_m69c0 + 0x1d8, &e->effect[0]);
             break;
         default:
-            if (e->xb0) {
+            if (e->is_orb) {
                 int i;
                 for (i = 0; i < 3; i++) {
                     int *s = (int *)e + i;
@@ -125,41 +125,41 @@ extern "C" void PickupManager_Think(O *o) {
     py = ((Character *)pl)->pos.y;
     pz = ((Character *)pl)->pos.z;
     /* first list: touch the player when within 1.3 on x and z and 3.0 on y */
-    for (i = 0; i < o->x24; i++) {
-        if (o->x20[i]) {
-            if (fn_80066434(o->x20[i])) {
-                o->x20[i]->tick();
-                if (!o->x20[i]->xb0) {
-                    V3 *p = o->x20[i]->pos();
+    for (i = 0; i < o->placed_count; i++) {
+        if (o->placed[i]) {
+            if (fn_80066434(o->placed[i])) {
+                o->placed[i]->tick();
+                if (!o->placed[i]->is_orb) {
+                    V3 *p = o->placed[i]->pos();
                     a = px - p->x;
                     if (fabsf_ptr(&a) <= 1.3f) {
                         b = pz - p->z;
                         if (fabsf_ptr(&b) <= 1.3f) {
                             c = py - p->y;
-                            if (fabsf_ptr(&c) <= 3.0f) o->x20[i]->touch(sda_m7708);
+                            if (fabsf_ptr(&c) <= 3.0f) o->placed[i]->touch(sda_m7708);
                         }
                     }
                 }
             } else {
-                E *e = o->x20[i];
+                E *e = o->placed[i];
                 stop(e);
             }
         }
     }
     PickupManager_SpawnQueued(o);
-    /* second list: at most x44 live entries; a touch (radius 1.5 on x/z, 3.0 on y) removes the entry */
+    /* second list: at most live_count live entries; a touch (radius 1.5 on x/z, 3.0 on y) removes the entry */
     {
         u32 n, lim, i;
-        lim = o->x44;
+        lim = o->live_count;
         n = 0;
-        for (i = 0; i < o->x2c; i++) {
-            if (fn_80066434(&o->x28[i])) {
+        for (i = 0; i < o->dynamic_count; i++) {
+            if (fn_80066434(&o->dynamic[i])) {
                 n++;
-                o->x28[i].tick();
-                if (!fn_80066434(&o->x28[i])) {
+                o->dynamic[i].tick();
+                if (!fn_80066434(&o->dynamic[i])) {
                     PickupManager_FreeSlot(o, i);
-                } else if (!o->x28[i].xb0) {
-                    V3 *p = o->x28[i].pos();
+                } else if (!o->dynamic[i].is_orb) {
+                    V3 *p = o->dynamic[i].pos();
                     {
                         f32 dy, dz;
                         dz = pz - p->z;
@@ -172,14 +172,14 @@ extern "C" void PickupManager_Think(O *o) {
                     if (pd->x * pd->x + pd->z * pd->z < 2.25f) {
                         t = pd->y;
                         if (fabsf_ptr(&t) < 3.0f) {
-                            o->x28[i].touch(sda_m7708);
+                            o->dynamic[i].touch(sda_m7708);
                             PickupManager_FreeSlot(o, i);
                         }
                     }
                 }
                 if (n >= lim) break;
             } else {
-                E *e = &o->x28[i];
+                E *e = &o->dynamic[i];
                 stop(e);
             }
         }

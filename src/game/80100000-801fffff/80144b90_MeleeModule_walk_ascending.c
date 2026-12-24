@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/melee_module.h"
 /* +0x74 if set, else 2 when the point's +0x10 squared is beyond the host health +0x10, else 1 */
-typedef struct MeleePoint { u8 x0[0x10]; f32 x10; } MeleePoint;
+typedef struct MeleePoint { u8 x0[0x10]; f32 average_range; } MeleePoint;    /* the attack table, 800e8bf0 */
 s32 MeleeModule_walk_ascending(MeleeModule *m, MeleePoint *p) {
     f32 d;
     s32 v;
@@ -11,7 +11,7 @@ s32 MeleeModule_walk_ascending(MeleeModule *m, MeleePoint *p) {
     if (v != 0) {
         return v;
     }
-    d = p->x10;
+    d = p->average_range;
     if ((d * d) > m->base.host->health.dist_sq) {
         return 2;
     }

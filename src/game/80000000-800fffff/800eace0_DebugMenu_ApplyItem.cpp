@@ -97,7 +97,7 @@ struct DebugMenu {
     Fighter *target;
     u8 hasTarget;
     char p795[4];
-    u8 x799;
+    u8 debugLines;
     char p79a[2];
     Vec4 place;
     char p7ac[4];
@@ -107,15 +107,15 @@ struct DebugMenu {
     char p7c4[4];
     u32 bone;
 };
-struct Game { char p0[0x234]; Bits x234; char p235[0x34c - 0x235]; int damage; };
+struct Game { char p0[0x234]; Bits flags234; char p235[0x34c - 0x235]; int damage; };
 struct MenuText { char text[0x40]; };
 struct Spawner { virtual char *Name(); };
-struct Part5c { char p0[0x10]; char x10[4]; };
+struct EyeControl { char p0[0x10]; char eye[0x10]; };    /* 80148324 */
 /* camera controller at 803a871c, only what is used here */
-struct CameraControl { char p0[0x50]; char x50[8]; void *x58; Part5c *x5c; };
+struct CameraControl { char p0[0x50]; char request[8]; void *focus; EyeControl *eyeControl; };
 struct Camera { char p0[0x1c]; Vec4 eye; char p2c[0x74 - 0x2c]; Vec4 x74; };    /* eye as in match/camera.h */
 struct World { char p0[8]; Game *player; };    /* 80358f58 */
-struct Replay { char p0[0x18]; int x18; };
+struct Checkpoint { char p0[0x18]; int number; };    /* "checkpoint: %d", 800e92ec */
 extern char D_80358f58[], D_803a64dc[], D_803c8678[], D_803c2e54[];
 extern CameraControl D_803a871c;
 extern Camera D_803849c8;
@@ -125,7 +125,7 @@ extern char D_8031cd20[][0x1f];
 extern u32 D_804575a0[];
 extern Fighter *sda13_m7708;
 extern char *sda13_m69c0; extern char *sda13_m7538; extern char *sda13_m7504;
-extern Replay *sda13_m6030;
+extern Checkpoint *sda13_m6030;
 extern float sda13_m7e08;
 extern u8 sda13_m65fa;
 extern u8 sda13_m7068;
@@ -224,16 +224,16 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item == CameraFollow) {
         if (menu->on[FreeCamera]) {
-            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
+            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.request);
             if (D_804575a0[0] == 0) {
                 CameraState_TakeRequest(&D_803a871c);
-                if (GM->x234.b6) Character_Unfreeze(GM);
+                if (GM->flags234.b6) Character_Unfreeze(GM);
             }
         }
         menu->on[FreeCamera] = 0;
         DebugMenu_SyncLinkedItems(menu, FreeCamera, 1);
-        if (menu->on[CameraFollow] && menu->target) CameraFocus_SetTarget(D_803a871c.x58, ((DebugMenu *)D_803a64dc)->target);
-        else CameraFocus_SetTarget(D_803a871c.x58, sda13_m7708);
+        if (menu->on[CameraFollow] && menu->target) CameraFocus_SetTarget(D_803a871c.focus, ((DebugMenu *)D_803a64dc)->target);
+        else CameraFocus_SetTarget(D_803a871c.focus, sda13_m7708);
     }
     if (item == KeepReset) {
         menu->on[KeepReset] = 0;
@@ -281,7 +281,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
         c = menu->target;
         if (c && !c->flags233.b1 && !IsBlocked(c)) {
             c->activity.Release();
-            fn_80020ddc(&menu->target->activity, D_803a871c.x5c->x10);
+            fn_80020ddc(&menu->target->activity, D_803a871c.eyeControl->eye);
         }
     }
     if (item == BurnTarget && menu->on[BurnTarget]) {
@@ -352,17 +352,17 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
             CameraState_ShowPlayer(&D_803a871c);
         }
     }
-    if (item == DebugLines) menu->x799 = menu->on[DebugLines];
+    if (item == DebugLines) menu->debugLines = menu->on[DebugLines];
     if (item == FreeCamera) {
         menu->on[CameraFollow] = 0;
         DebugMenu_SyncLinkedItems(menu, FreeCamera, 1);
         if (menu->on[FreeCamera]) {
             CameraState_StartFreeCamera(&D_803a871c);
         } else {
-            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.x50);
+            Take__11CameraStateFP11ModeRequest(&D_803a871c, D_803a871c.request);
             if (D_804575a0[0] == 0) {
                 CameraState_TakeRequest(&D_803a871c);
-                if (GM->x234.b6) Character_Unfreeze(GM);
+                if (GM->flags234.b6) Character_Unfreeze(GM);
             }
         }
     }
@@ -534,7 +534,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     if (!((u8 *)D_80447ecc)[0x20d]) {
         char *m = "MOVIE.LRF";
         if (item == StartRecording) {
-            ReplayController_RequestSave(D_80447ecc, m, sda13_m6030 ? sda13_m6030->x18 : -1);
+            ReplayController_RequestSave(D_80447ecc, m, sda13_m6030 ? sda13_m6030->number : -1);
             menu->on[LevelHardReload] = 1;
         } else if (item == ReplayChecked) {
             ReplayController_RequestReplayWithChecks(D_80447ecc, m);
@@ -579,4 +579,4 @@ SAME_LAYOUT(Fighter, AT(Fighter, keys, Shared_Character, progress) && AT(Fighter
     AT(Fighter, flags234, Shared_Character, flags234) && AT(Fighter, p235, Shared_Character, flags235) && AT(Fighter, flags236, Shared_Character, flags236) &&
     AT(Fighter, activity, Shared_Character, activity) && AT(Fighter, health, Shared_Character, health) && AT(Fighter, brain, Shared_Character, order_cur) &&
     AT(Fighter, loot, Shared_Character, order_next) && AT(Fighter, level, Shared_Character, link.cell));
-SAME_LAYOUT(Game, AT(Game, x234, Shared_Character, flags234) && AT(Game, damage, Shared_Character, health.mode));
+SAME_LAYOUT(Game, AT(Game, flags234, Shared_Character, flags234) && AT(Game, damage, Shared_Character, health.mode));

@@ -43,12 +43,12 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 extern "C" void fn_8002f6f4(D_80313f40 *, char *);
 extern "C" void fn_8002ecd4(D_80313f40 *, char *, char *);
-extern "C" void EntityZone_add_entity(int, D_80313f40 *);
+extern "C" void EntityZone_add_entity(void *, D_80313f40 *);
 extern "C" D_80313f40 *EntLoad_ACT_ANIM_STREAM(S802707a8 *self, char **argp) {
     char *s = *argp;
     D_80313f40 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80313f40;
     fn_8002f6f4(o, s + 0x70);
-    EntityZone_add_entity(((int *)self->xc)[*(int *)(s + 0x38)], o);
+    EntityZone_add_entity(((void **)self->xc)[*(int *)(s + 0x38)], o);
     fn_8002ecd4(o, s + 0x40, s + 0x58);
     return o;
 }

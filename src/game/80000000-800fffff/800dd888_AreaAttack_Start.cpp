@@ -18,20 +18,20 @@ struct Tab;
 struct Player;
 
 struct O {
-    V4 x0;
-    V4 x10;
-    f32 x20;
-    f32 x24;
-    f32 x28;
-    Character *x2c;
-    int x30;
-    int x34;
-    int x38;
+    V4 position;
+    V4 direction;
+    f32 radius;
+    f32 limit;
+    f32 speed;
+    Character *owner;
+    int owner_uid;
+    int alliance_group;
+    int type;
     u8 b0 : 1, b1 : 1, b2 : 1;
     u8 b3 : 1, b4 : 1, b5 : 1;
     char p3d[0x1b0 - 0x3d];
-    u8 x1b0;
-    u8 x1b1;
+    u8 hit_count;       /* length of the list at +0xe8 (800ddf58) */
+    u8 landed_count;    /* melee hits that returned 2 (800ddb6c) */
 };
 
 extern "C" {
@@ -42,41 +42,41 @@ void AreaAttack_MarkHit(O *p, void *a);
 }
 
 static inline void set_target(O *o, Character *p) {
-    o->x2c = p;
+    o->owner = p;
     if (p)
-        o->x30 = p->uid;
+        o->owner_uid = p->uid;
 }
 
 extern "C" void AreaAttack_Start(O *o, const V4 *a, Character *p, int type, V4 *b, u16 n) {
     o->b1 = 1;
-    o->x0 = *a;
-    o->x38 = type;
+    o->position = *a;
+    o->type = type;
     o->b3 = 0;
-    o->x24 = 9.0f;
+    o->limit = 9.0f;
     o->b2 = 1;
     o->b0 = 1;
     o->b4 = 0;
-    o->x28 = 18.0f;
-    o->x20 = 0.5f;
+    o->speed = 18.0f;
+    o->radius = 0.5f;
     o->b5 = 0;
-    switch (o->x38) {
+    switch (o->type) {
     case 1:
         o->b3 = 1;
-        o->x10 = *b;
-        o->x24 = 3.5f;
+        o->direction = *b;
+        o->limit = 3.5f;
         o->b2 = 0;
-        o->x28 = 18.0f;
-        o->x20 = 2.5f;
+        o->speed = 18.0f;
+        o->radius = 2.5f;
         if (n) {
             SoundEvents_PlayOnCharacter(&D_803af484, 0x1c, sda_m7708);
-            o->x24 += n / 20.0f;
+            o->limit += n / 20.0f;
         }
         break;
     case 0:
         if (n) {
-            o->x24 = n / 25.0f;
+            o->limit = n / 25.0f;
             SoundEvents_PlayOnCharacter(&D_803af484, 0x1c, sda_m7708);
-            if (o->x24 < 3.0f) o->x24 = 3.0f;
+            if (o->limit < 3.0f) o->limit = 3.0f;
         }
         o->b2 = 0;
         o->b4 = 1;
@@ -84,12 +84,12 @@ extern "C" void AreaAttack_Start(O *o, const V4 *a, Character *p, int type, V4 *
         break;
     case 3:
         o->b3 = 1;
-        o->x10 = *b;
+        o->direction = *b;
         break;
     case 2:
         if (n) {
-            o->x24 = n / 25.0f;
-            if (o->x24 < 3.0f) o->x24 = 3.0f;
+            o->limit = n / 25.0f;
+            if (o->limit < 3.0f) o->limit = 3.0f;
         }
         o->b5 = 1;
         break;
@@ -97,13 +97,13 @@ extern "C" void AreaAttack_Start(O *o, const V4 *a, Character *p, int type, V4 *
         o->b0 = 0;
         break;
     }
-    o->x1b0 = 0;
-    o->x1b1 = 0;
+    o->hit_count = 0;
+    o->landed_count = 0;
     if (p) {
         set_target(o, p);
-        o->x34 = o->x2c->alliance_group;
-        AreaAttack_MarkHit(o, o->x2c);
+        o->alliance_group = o->owner->alliance_group;
+        AreaAttack_MarkHit(o, o->owner);
     } else {
-        o->x2c = 0;
+        o->owner = 0;
     }
 }

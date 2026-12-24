@@ -8,16 +8,16 @@ extern Assets D_80359CE0;
 Asset *Table_get_word(void *, s32 n);
 typedef struct Object_8038d6b8 {
     char p0[0x40];
-    Asset x40;
+    Asset model1;
     char p48[0x94 - 0x48];
-    Asset x94;
+    Asset model2;
 } Object_8038d6b8;
 
 void AreaAttack_LoadModels(Object_8038d6b8 *o) {
     Asset *asset = Table_get_word(D_80359CE0.list, 0x31);
-    o->x40.value = asset->value;
-    o->x40.list = asset->list;
+    o->model1.value = asset->value;
+    o->model1.list = asset->list;
     asset = Table_get_word(D_80359CE0.list, 0x32);
-    o->x94.value = asset->value;
-    o->x94.list = asset->list;
+    o->model2.value = asset->value;
+    o->model2.list = asset->list;
 }

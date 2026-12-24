@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; };
 struct A;
-struct O { int x0; char p4[0x60 - 4]; A *x60; char p64[0x88 - 0x64]; V4 v88; V4 v98; };
+struct O { int mode; char p4[0x60 - 4]; A *probe; char p64[0x88 - 0x64]; V4 target_offset; V4 eye_offset; };
 extern "C" const float sda2_m5e10;
 extern "C" const float sda2_m5e0c;
 extern "C" V4 CameraProbe_MoveOneUnit(A *, V4 *, V4 *, u8);
@@ -24,20 +24,20 @@ static inline void add3(V4 *r, const V4 *d) {
 }
 extern "C" void CameraState_ApplyOffsets(const O *o, V4 *pos, V4 *rot);
 void CameraState_ApplyOffsets(const O *o, V4 *pos, V4 *rot) {
-    if (o->x0 == 5) {
-        if (!isZero(&o->v98)) {
+    if (o->mode == 5) {
+        if (!isZero(&o->eye_offset)) {
             V4 t;
             V4 a;
-            t = CameraProbe_MoveOneUnit(o->x60, pos, rot, 1);
+            t = CameraProbe_MoveOneUnit(o->probe, pos, rot, 1);
             a.x = t.x;
             a.y = t.y;
             a.z = t.z;
             a.w = t.w;
-            a.x += o->v98.x;
-            a.y += o->v98.y;
-            a.z += o->v98.z;
-            *pos = CameraProbe_MoveOneUnit(o->x60, &a, rot, 0);
+            a.x += o->eye_offset.x;
+            a.y += o->eye_offset.y;
+            a.z += o->eye_offset.z;
+            *pos = CameraProbe_MoveOneUnit(o->probe, &a, rot, 0);
         }
-        add3(rot, &o->v88);
+        add3(rot, &o->target_offset);
     }
 }

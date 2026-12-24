@@ -102,7 +102,8 @@ struct Sl {
     char p14c[4];
 };
 struct XC { char c[0x100]; };
-struct E { int x0, x4, x8; XC xc; int x10c; u8 x110; char p111[0x118 - 0x111]; };
+/* a target whose bar waits its turn (800ccd04) */
+struct Entry { X *obj; int high, low, value; XC name; int colour; u8 letter; };
 struct T {
     CBlk *slot;
     int index;
@@ -121,9 +122,11 @@ struct T {
     X *obj[5];
     u8 first;
     u8 count;
-    char p87a[6];
-    E e[4];
+    char p87a[2];
+    Entry entry[5];
 };
+/* the object seen from one of its entries on: the original adds first * 0x118 to the object itself */
+struct FromEntry { char p0[0x87c]; Entry entry; };
 struct G { int x0; int x4; int pad[4]; };
 extern G D_8038d1b4;
 extern char D_80361bf8[];
@@ -140,7 +143,8 @@ void Gauge_Update(T *);
 void PowerBars_Update(char *, short);
 }
 static inline void clr(Blk *b, unsigned i) { (&b->el[b->base])[i].d = -1; }
-static inline void clr2(Blk *b, unsigned i) { char *e = (char *)b->el; *(int *)(e + b->base * 16 + i * 16 + 0xc) = -1; }
+static inline El *Vertices(Blk *b) { return b->el; }
+static inline void clr2(Blk *b, unsigned i) { int *size = &(&Vertices(b)[b->base])[i].d; *size = -1; }
 static inline void setp(Sl *s, U2 p) {
     s->pos.a = p.s.a;
     s->pos.b = p.s.b;
@@ -225,7 +229,7 @@ extern "C" void HealthBars_Update(T *t) {
             if (t->sl[4].active) {
                 p.s.b += 0x1a;
             }
-            { char *e = (char *)t + t->first * 0x118; HealthBar_Show(&t->sl[5], (XC *)(e + 0x88c), *(int *)(e + 0x98c), *(u8 *)(e + 0x990), *(int *)(e + 0x880), *(int *)(e + 0x884), *(int *)(e + 0x888)); }
+            { FromEntry *e = (FromEntry *)((char *)t + t->first * sizeof(Entry)); HealthBar_Show(&t->sl[5], &e->entry.name, e->entry.colour, e->entry.letter, e->entry.high, e->entry.low, e->entry.value); }
             setp(&t->sl[5], p);
             Layout__9HealthBarFv(&t->sl[5]);
         } else {

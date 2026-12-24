@@ -2,11 +2,10 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char pad[0x20]; char *x20; int x24; } W;
-typedef struct { char pad[0x20]; char *x20; char *x24; u8 x30_pad[8]; } It0;
-typedef struct { char pad[0x20]; char *x20; char *x24; int x28; int x2c; u8 x30; u8 x31; u8 x32; u8 x33; u8 x34; } It;
-typedef struct { int x0; It **x4; u32 x8; W *xc; int x10; char x14[0x14]; W x28; W x50; } O;
-typedef struct { char pad[0x24]; void *x24; } M;
+typedef struct { char pad[0x20]; char *right_text; int x24; } W;    /* MenuTextPair */
+typedef struct { char pad[0x20]; char *count_text; char *text; int x28; int key; u8 state; u8 x31; u8 needed; u8 done; u8 kind; } It;    /* kind and key: 800db0b0 */
+typedef struct { int x0; It **entries; u32 size; W *lines; int x10; char empty_line[0x14]; W heading; W second_heading; } O;
+typedef struct { char pad[0x24]; void *objectives_box; } M;
 extern M *sda_m7500;
 extern char D_80361bf8[];
 void MenuScrollBox_Clear(void *);
@@ -45,35 +44,35 @@ void Objectives_FillMenu(O *o) {
     u8 f2 = 1;
     u32 i;
     It *it;
-    MenuScrollBox_Clear(sda_m7500->x24);
-    for (i = 0; i < o->x8; i++) {
-        it = o->x4[i];
+    MenuScrollBox_Clear(sda_m7500->objectives_box);
+    for (i = 0; i < o->size; i++) {
+        it = o->entries[i];
         if (!it) return;
-        if (it->x34 == 0 && f1) {
+        if (it->kind == 0 && f1) {
             f1 = 0;
-            MenuTextPair_SetText(&o->x28, TextManager_GetText(D_80361bf8, 0x5c, 0));
-            o->x28.x20 = TextManager_GetText(D_80361bf8, 0x5d, 0);
-            MenuScrollBox_AddItem(sda_m7500->x24, &o->x28);
-            MenuScrollBox_AddItem(sda_m7500->x24, o->x14);
-        } else if (it->x34 == 1 && f2) {
+            MenuTextPair_SetText(&o->heading, TextManager_GetText(D_80361bf8, 0x5c, 0));
+            o->heading.right_text = TextManager_GetText(D_80361bf8, 0x5d, 0);
+            MenuScrollBox_AddItem(sda_m7500->objectives_box, &o->heading);
+            MenuScrollBox_AddItem(sda_m7500->objectives_box, o->empty_line);
+        } else if (it->kind == 1 && f2) {
             f2 = 0;
-            MenuTextPair_SetText(&o->x50, TextManager_GetText(D_80361bf8, 0x128, 0));
-            o->x50.x20 = TextManager_GetText(D_80361bf8, 0x5d, 0);
-            MenuScrollBox_AddItem(sda_m7500->x24, o->x14);
-            MenuScrollBox_AddItem(sda_m7500->x24, &o->x50);
-            MenuScrollBox_AddItem(sda_m7500->x24, o->x14);
+            MenuTextPair_SetText(&o->second_heading, TextManager_GetText(D_80361bf8, 0x128, 0));
+            o->second_heading.right_text = TextManager_GetText(D_80361bf8, 0x5d, 0);
+            MenuScrollBox_AddItem(sda_m7500->objectives_box, o->empty_line);
+            MenuScrollBox_AddItem(sda_m7500->objectives_box, &o->second_heading);
+            MenuScrollBox_AddItem(sda_m7500->objectives_box, o->empty_line);
         }
-        MenuTextPair_SetText(&o->xc[i], it->x24);
-        if (it->x32) {
-            sprintf(it->x20, "%d/%d", it->x33, it->x32);
-            o->xc[i].x20 = it->x20;
-        } else if (it->x30 == 1) {
-            o->xc[i].x20 = TextManager_GetText(D_80361bf8, 0x62, 0);
-        } else if (it->x30 == 2) {
-            o->xc[i].x20 = TextManager_GetText(D_80361bf8, 0x63, 0);
+        MenuTextPair_SetText(&o->lines[i], it->text);
+        if (it->needed) {
+            sprintf(it->count_text, "%d/%d", it->done, it->needed);
+            o->lines[i].right_text = it->count_text;
+        } else if (it->state == 1) {
+            o->lines[i].right_text = TextManager_GetText(D_80361bf8, 0x62, 0);
+        } else if (it->state == 2) {
+            o->lines[i].right_text = TextManager_GetText(D_80361bf8, 0x63, 0);
         } else {
-            o->xc[i].x20 = TextManager_GetText(D_80361bf8, 0x64, 0);
+            o->lines[i].right_text = TextManager_GetText(D_80361bf8, 0x64, 0);
         }
-        MenuScrollBox_AddItem(sda_m7500->x24, &o->xc[i]);
+        MenuScrollBox_AddItem(sda_m7500->objectives_box, &o->lines[i]);
     }
 }

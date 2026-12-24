@@ -16,9 +16,9 @@
 
 struct Arena_801545f4 {
     char pad0[0xcc];
-    V4 xcc[16];
-    f32 x1cc[8];
-    f32 x1ec[8];
+    V4 goal[16];
+    f32 goal_radius[8];
+    f32 goal_limit[8];
 };
 
 struct Act_801545f4 {
@@ -38,13 +38,13 @@ extern "C" Arena_801545f4 *HydraHeads_Get();
 static inline void restore_slot(Arena_801545f4 *ar, s8 k)
 {
     if (k < 7) {
-        ar->xcc[k] = D_803a8a1c;
-        ar->x1cc[k] = sda_m7e24;
-        ar->x1ec[k] = sda_m7e28;
+        ar->goal[k] = D_803a8a1c;
+        ar->goal_radius[k] = sda_m7e24;
+        ar->goal_limit[k] = sda_m7e28;
     } else {
-        ar->xcc[k] = ar->xcc[15];
-        ar->x1cc[k] = 2.0f;
-        ar->x1ec[k] = 100.0f;
+        ar->goal[k] = ar->goal[15];
+        ar->goal_radius[k] = 2.0f;
+        ar->goal_limit[k] = 100.0f;
     }
 }
 

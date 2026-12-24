@@ -101,11 +101,11 @@ struct Mailbox : CombatManager {
 struct Brain {
     char p0[0x24]; Character *owner; Mailbox *manager; Character *target; Character *prev_target; char p34[4]; float scan_timer; Bits8 order_flags; char p3d[3]; int target_change;
     char p44[0x74 - 0x44]; Bits8 flags74; char p75[0x80 - 0x75]; Character *named_target; u32 named_target_uid; Character *oldTarget; u32 oldTargetId; char p90[0x98 - 0x90];
-    void *wantedId; u8 wanted_check_count; u8 wanted_force; Crowd *target_crowd; int mode; int saved_mode; char pac[0xb8 - 0xac]; int target_frames; char pbc[0xc6 - 0xbc]; u8 ownerOctant; char pc7; u8 aim_mode;
+    u32 wantedId; u8 wanted_check_count; u8 wanted_force; Crowd *target_crowd; int mode; int saved_mode; char pac[0xb8 - 0xac]; int target_frames; char pbc[0xc6 - 0xbc]; u8 ownerOctant; char pc7; u8 aim_mode;
 };
 extern "C" {
 extern char D_8035b330[];
-Thing *EntityManager_get_entity_mapped(char *, void *);
+Thing *EntityManager_get_entity_mapped(char *, u32 id);
 void Tactics_LeaveGroup(Health *, Character *);
 u8 Tactics_IsCrowded(Health *);
 void TargetModule_read_notes(Brain *);
@@ -240,7 +240,7 @@ static inline Character *OrderTarget(Brain *o) {
 }
 void TargetModule_update(Brain *o) {
     if (o->named_target_uid) {
-        if (!o->named_target) o->named_target = EntityManager_get_entity_mapped(D_8035b330, (void *)o->named_target_uid)->owner();
+        if (!o->named_target) o->named_target = EntityManager_get_entity_mapped(D_8035b330, o->named_target_uid)->owner();
         if (!o->named_target || o->named_target_uid != o->named_target->uid) {
             o->named_target = 0;
             o->named_target_uid = 0;

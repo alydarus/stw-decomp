@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x14];
-    u8 x14;
+    u8 selectable;
 } Object_800d88d8;
 
 u8 MenuButton_IsSelectable(Object_800d88d8 *p) {
-    return p->x14;
+    return p->selectable;
 }

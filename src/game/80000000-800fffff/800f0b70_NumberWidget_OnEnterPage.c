@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0xfc];
-    int xfc;
+    int printed;
 } Object_800f0b70;
 
 void NumberWidget_OnEnterPage(Object_800f0b70 *p) {
-    p->xfc = -1;
+    p->printed = -1;
 }

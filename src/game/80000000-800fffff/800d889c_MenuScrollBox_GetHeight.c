@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x1c];
-    int x1c;
+    int height;
 } Object_800d889c;
 
 int MenuScrollBox_GetHeight(Object_800d889c *p) {
-    return p->x1c;
+    return p->height;
 }

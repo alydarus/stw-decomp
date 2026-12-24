@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x1c];
-    int x1c;
+    int count;
 } Object_80177e1c;
 
 int Ent_CAPACITOR_GetCount(Object_80177e1c *p) {
-    return p->x1c;
+    return p->count;
 }

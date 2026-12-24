@@ -7,7 +7,7 @@ typedef struct VoiceSlot {
     u8 x4;
     u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1;
     u8 x6[0x10 - 6];
-    void *x10;
+    void *sample;
 } VoiceSlot;
 u8 MusicStream_IsCurrentTrack();
 u8 MusicStream_IsPlaying(void *, void *);
@@ -18,10 +18,10 @@ void MusicTrack_Stop(VoiceSlot *arg0) {
     u8 var_r3;
     temp_r3 = arg0->voice;
     if (temp_r3 != NULL) {
-        if (MusicStream_IsCurrentTrack(temp_r3->x0, arg0->x10) != 0) {
+        if (MusicStream_IsCurrentTrack(temp_r3->x0, arg0->sample) != 0) {
             temp_r3_2 = arg0->voice;
             if (temp_r3_2 != NULL) {
-                var_r3 = MusicStream_IsPlaying(temp_r3_2->x0, arg0->x10);
+                var_r3 = MusicStream_IsPlaying(temp_r3_2->x0, arg0->sample);
             } else {
                 var_r3 = 0;
             }

@@ -7,11 +7,11 @@ typedef struct {
 } Object_x24_800d2184;
 typedef struct {
     char p0[0x24];
-    Object_x24_800d2184 *x24;
+    Object_x24_800d2184 *value;
     char p28[0x2];
-    u8 x2a;
+    u8 old_value;
 } Object_800d2184;
 
 void MenuSlider_Cancel(Object_800d2184 *p) {
-    p->x24->x0 = p->x2a;
+    p->value->x0 = p->old_value;
 }

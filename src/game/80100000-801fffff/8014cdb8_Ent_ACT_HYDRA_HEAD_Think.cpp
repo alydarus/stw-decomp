@@ -27,41 +27,41 @@ struct Actor {
     char pc8[0x1b8 - 0xc8];
     Vec4 *trail;
     char p1bc[0x239 - 0x1bc];
-    Bits x239;
+    Bits flags239;
     char p23a[0x24c - 0x23a];
     Bits activity;
     Bits activity2;
     char p24e[0x254 - 0x24e];
     int activityId;
     char p258[0xe50 - 0x258];
-    char xe50[4];
+    char highlight[4];
 };
 /* what is shared by all that are led */
 struct Plan {
     char p0[0x24];
-    Actor *speaker;
+    Actor *strained_head;
     char p28[0x38 - 0x28];
-    int x38;
+    int phase;    /* state of HydraHeads_Think (80149ab4) */
     char p3c[0x2dc - 0x3c];
-    u8 reached[0x30c - 0x2dc];
-    void *x30c[8];
-    void *x32c[8];
+    u8 raised[0x30c - 0x2dc];
+    void *head_entity[8];
+    void *severed_head[8];
 };
-struct PlaceFlag { char p0[0x2dc]; u8 reached; };
+struct PlaceFlag { char p0[0x2dc]; u8 raised; };
 /* leads one fighter through the level; state says what it is doing now */
 struct Guide {
     char p0[0x20];
     Actor *actor;
     char p24[0x54 - 0x24];
-    Bits x54;
+    Bits flags54;
     char p55[3];
     int state;
     u8 place;
     char p5d[3];
-    int x60;
+    int hit_damage;
     char p64[0x78 - 0x64];
     f32 timeLeft;
-    f32 x7c;
+    f32 step_time;
     f32 waited;
     char p84[0x8c - 0x84];
     Vec4 point[40];
@@ -115,7 +115,7 @@ static inline void SetVec(Vec3 *v, f32 x, f32 y, f32 z) {
     v->z = z;
 }
 static inline int ActivityId(const Actor *a) { return a->activityId; }
-static inline bool Told(const Actor *a) { return a->x239.b0; }
+static inline bool Told(const Actor *a) { return a->flags239.b0; }
 static inline bool Ending(const Actor *a) { return a->activity.b1; }
 static inline bool Ended(const Actor *a) { return a->activity.b2; }
 static inline u8 IsFirstKind(Actor *a) {
@@ -156,16 +156,16 @@ static inline Joint *JointOf(Figure *f, int part) {
 }
 /* clears b0 and keeps the mark on the other fighter in step */
 static inline void TellOther(Guide *guide, int no) {
-    guide->x54.b0 = no;
+    guide->flags54.b0 = no;
     {
         Actor *other = guide->other;
         if (other) {
             u8 tell = 1;
             if (guide->actor->type != 0x44 && guide->actor->type != 0x27) tell = no;
             if (!Told(other)) {
-                if (tell) other->x239.b0 = 1;
+                if (tell) other->flags239.b0 = 1;
             } else if (!tell) {
-                other->x239.b0 = 0;
+                other->flags239.b0 = 0;
             }
         }
     }
@@ -174,13 +174,13 @@ static inline void TellOther(Guide *guide, int no) {
 void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
     Actor *a;
     {
-        u8 on = guide->x54.b0;
-        if (on && !guide->x54.b1) {
-            fn_800e26b4(guide->actor->xe50);
-            guide->x54.b1 = 1;
-        } else if (!on && guide->x54.b1) {
-            Highlight_StopPulse(guide->actor->xe50);
-            guide->x54.b1 = 0;
+        u8 on = guide->flags54.b0;
+        if (on && !guide->flags54.b1) {
+            fn_800e26b4(guide->actor->highlight);
+            guide->flags54.b1 = 1;
+        } else if (!on && guide->flags54.b1) {
+            Highlight_StopPulse(guide->actor->highlight);
+            guide->flags54.b1 = 0;
         }
     }
     TellOther(guide, 0);
@@ -192,16 +192,16 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
         if (a->activityId != 0xa5) {
             if (!Ending(a)) EndActivity(a);
             Activities_StartHydra165(&guide->actor->activity, guide->place);
-            guide->x54.b2 = 0;
-            guide->x54.b3 = 0;
-            guide->x54.b4 = 0;
+            guide->flags54.b2 = 0;
+            guide->flags54.b3 = 0;
+            guide->flags54.b4 = 0;
         }
         break;
     case 12:
-        if (IsFirstKind(guide->actor) || HydraHeads_Get()->x38 < 6) {
-            guide->x54.b2 = 0;
-            guide->x54.b3 = 0;
-            guide->x54.b4 = 0;
+        if (IsFirstKind(guide->actor) || HydraHeads_Get()->phase < 6) {
+            guide->flags54.b2 = 0;
+            guide->flags54.b3 = 0;
+            guide->flags54.b4 = 0;
             EndActivity(guide->actor);
             Activities_StartHydraPitEmerge(&guide->actor->activity);
             Ent_ACT_HYDRA_HEAD_set_state(guide, 0xb);
@@ -213,10 +213,10 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
             if (Ended(a)) {
                 int i = PlaceNumber(guide);
                 PlaceFlag *reach = (PlaceFlag *)((u8 *)HydraHeads_Get() + i);
-                reach->reached = 1;
-                guide->x54.b2 = 0;
-                guide->x54.b3 = 0;
-                guide->x54.b4 = 0;
+                reach->raised = 1;
+                guide->flags54.b2 = 0;
+                guide->flags54.b3 = 0;
+                guide->flags54.b4 = 0;
                 Activities_StartHydraPitEmerge(&guide->actor->activity);
                 Ent_ACT_HYDRA_HEAD_set_state(guide, 0xb);
             }
@@ -235,23 +235,23 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
         break;
     case 10:
         ActiveCharacters_RumbleLong(D_80358f58);
-        Ent_ACT_HYDRA_HEAD_start_hit_reaction(guide, 0, 0, guide->x60);
+        Ent_ACT_HYDRA_HEAD_start_hit_reaction(guide, 0, 0, guide->hit_damage);
         break;
     case 3:
         a = guide->actor;
         if (Ended(a)) {
             if (IsSecondKind(a)) {
-                guide->x54.b2 = 0;
-                guide->x54.b3 = 1;
-                guide->x54.b4 = 0;
+                guide->flags54.b2 = 0;
+                guide->flags54.b3 = 1;
+                guide->flags54.b4 = 0;
                 Activities_StartHydra158(&guide->actor->activity, guide->place);
                 guide->state = 0x10;
             } else {
                 Ent_ACT_HYDRA_HEAD_start_idle_activity(guide);
-                guide->x54.b2 = 1;
-                guide->x54.b3 = 1;
-                guide->x54.b4 = 0;
-                guide->x54.b5 = 0;
+                guide->flags54.b2 = 1;
+                guide->flags54.b3 = 1;
+                guide->flags54.b4 = 0;
+                guide->flags54.b5 = 0;
                 guide->state = 1;
             }
         }
@@ -294,7 +294,7 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
         Plan *plan;
         a = guide->actor;
         if (a->activityId != 0x99 && a->activityId != 0x98) busy = 0;
-        if (ActivityId(a) == 0x99 && (plan = HydraHeads_Get(), guide->actor == plan->speaker)) {
+        if (ActivityId(a) == 0x99 && (plan = HydraHeads_Get(), guide->actor == plan->strained_head)) {
             Ent_ACT_HYDRA_HEAD_set_state(guide, 5);
         } else if (busy || Ent_ACT_HYDRA_HEAD_can_act(guide) || (Ended(guide->actor) && guide->actor->activityId != 0x9b)) {
             EndActivity(guide->actor);
@@ -304,7 +304,7 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
     }
     case 9:
         guide->timeLeft = guide->timeLeft - D_80360434.step;
-        if (guide->timeLeft <= 0.0f && HydraHeads_Get()->speaker == 0) {
+        if (guide->timeLeft <= 0.0f && HydraHeads_Get()->strained_head == 0) {
             Ent_ACT_HYDRA_HEAD_set_state(guide, 0xd);
         } else {
             a = guide->actor;
@@ -315,15 +315,15 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
         }
         break;
     case 16:
-        guide->x54.b2 = 0;
-        guide->x54.b3 = 1;
-        guide->x54.b4 = 0;
+        guide->flags54.b2 = 0;
+        guide->flags54.b3 = 1;
+        guide->flags54.b4 = 0;
         if (Ended(guide->actor)) {
             u8 place = guide->place;
             Plan *plan = HydraHeads_Get();
             Hints_SetBossSituation(D_80448bc0, 0);
-            HydraSeveredHead_start_regrow(plan->x32c[(s8)place]);
-            Ent_ACT_HYDRA_HEAD_start_head_regrow(plan->x30c[(s8)place]);
+            HydraSeveredHead_start_regrow(plan->severed_head[(s8)place]);
+            Ent_ACT_HYDRA_HEAD_start_head_regrow(plan->head_entity[(s8)place]);
             Ent_ACT_HYDRA_HEAD_set_state(guide, 0x11);
         }
         break;
@@ -335,9 +335,9 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
         break;
     case 1:
         if (IsSecondKind(guide->actor)) {
-            guide->x54.b2 = 0;
-            guide->x54.b3 = 1;
-            guide->x54.b4 = 0;
+            guide->flags54.b2 = 0;
+            guide->flags54.b3 = 1;
+            guide->flags54.b4 = 0;
             guide->state = 0x10;
             break;
         }
@@ -366,7 +366,7 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
         static Switch trailOn(1);
         if (guide->state == 0x13) {
             Ent_ACT_HYDRA_HEAD_update_destruction(guide);
-        } else if ((guide->x54.b2 || guide->x54.b3) && trailOn.on) {
+        } else if ((guide->flags54.b2 || guide->flags54.b3) && trailOn.on) {
             Joint *head;
             Vec3 pos;
             guide->leader = sda_m7708;
@@ -384,5 +384,5 @@ void Ent_ACT_HYDRA_HEAD_Think(Guide *guide) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Figure, AT(Figure, skeleton, Shared_Character, anim.skeleton) && AT(Figure, joint, Shared_Character, anim.bone_matrices));
-SAME_LAYOUT(Actor, AT(Actor, type, Shared_Character, char_type) && AT(Actor, trail, Shared_Character, anim.xd8) && AT(Actor, x239, Shared_Character, flags239) &&
+SAME_LAYOUT(Actor, AT(Actor, type, Shared_Character, char_type) && AT(Actor, trail, Shared_Character, anim.xd8) && AT(Actor, flags239, Shared_Character, flags239) &&
     AT(Actor, activity, Shared_Character, activity) && AT(Actor, activity2, Shared_Character, activity.data.flags.byte.lo) && AT(Actor, activityId, Shared_Character, activity.data.id));

@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x84];
-    int x84;
+    struct Character *actor;
 } Object_801720dc;
 
-int Ent_CHARACTER_GetCharacter(Object_801720dc *p) {
-    return p->x84;
+struct Character *Ent_CHARACTER_GetCharacter(Object_801720dc *p) {
+    return p->actor;
 }

@@ -15,29 +15,29 @@ struct F8
 typedef struct 
 {
   u8 x0;
-  u8 x1;
+  u8 count;
   char p2[0x2a - 2];
-  u16 x2a[10];
-  u8 x3e[10];
-  float x48[10];
-  float x70[10];
+  u16 flags[10];
+  u8 order[10];
+  float range[10];
+  float impact_time[10];
 } T;
 typedef struct 
 {
   char p[0x30];
-  void *x30;
+  void *targets;
   char p34[0x64 - 0x34];
-  struct F8 f64;
+  struct F8 flags64;
   char p65[0x78 - 0x65];
-  u8 x78;
-  struct F8 f79;
-  u8 x7a;
-  u8 x7b;
+  u8 select_state;
+  struct F8 flags79;
+  u8 walk_pos;
+  u8 chosen_attack;
   char p7c[4];
-  float x80;
-  float x84;
-  float x88;
-  s8 x8c;
+  float best_score;
+  float attack_range;
+  float attack_impact_time;
+  s8 rolled_attack;
 } O;
 extern float TargetModule_score_attack(void *, u8, T *);
 inline static u8 chk(u16 h)
@@ -53,23 +53,23 @@ u8 MeleeModule_try_attack_ascending(O *o, T *t)
   u8 k;
   float d;
   u8 neg;
-  o->f79.a2 = 1;
-  if (o->x78 == 1)
+  o->flags79.a2 = 1;
+  if (o->select_state == 1)
   {
-    k = o->x8c;
+    k = o->rolled_attack;
   }
   else
   {
-    u8 c = t->x3e[o->x7a];
+    u8 c = t->order[o->walk_pos];
     k = c;
-    if (c == o->x8c)
+    if (c == o->rolled_attack)
     {
-      k = t->x3e[0];
+      k = t->order[0];
     }
   }
-  if (chk(t->x2a[k]))
+  if (chk(t->flags[k]))
   {
-    if (!o->f64.a5)
+    if (!o->flags64.a5)
     {
       goto fail;
     }
@@ -78,20 +78,20 @@ u8 MeleeModule_try_attack_ascending(O *o, T *t)
       goto fail;
     }
   }
-  d = TargetModule_score_attack(o->x30, k, t);
+  d = TargetModule_score_attack(o->targets, k, t);
   neg = d < 0.0f;
   if (neg)
   {
     d = -d;
   }
-  if ((d < o->x80) || (o->x78 == 1))
+  if ((d < o->best_score) || (o->select_state == 1))
   {
-    o->x80 = d;
-    o->x7b = k;
-    o->f79.a3 = neg;
-    o->f79.a4 = 1;
-    o->x84 = t->x48[k];
-    o->x88 = t->x70[k];
+    o->best_score = d;
+    o->chosen_attack = k;
+    o->flags79.a3 = neg;
+    o->flags79.a4 = 1;
+    o->attack_range = t->range[k];
+    o->attack_impact_time = t->impact_time[k];
     if (d < 1.0000100135803223f)
     {
       return 1;

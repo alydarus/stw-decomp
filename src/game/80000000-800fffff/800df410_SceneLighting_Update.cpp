@@ -24,7 +24,7 @@ struct SceneLighting {
     u32 flashTime;
     u8 flashUp;
     u8 flashing;
-    u8 x1186, x1187;
+    u8 fadingIn, fadingOut;
 };
 extern "C" void SceneLighting_UpdateFade(SceneLighting *);
 extern "C" void SceneLighting_UpdatePulse(SceneLighting *);
@@ -38,7 +38,7 @@ extern "C" void SceneLighting_Update(SceneLighting *l) {
     if (l->pulsing) SceneLighting_UpdatePulse(l);
     if (l->returning) SceneLighting_UpdateReturn(l);
     if (l->flashing) SceneLighting_UpdateFlash(l);
-    if (l->x1186 || l->x1187) SceneLighting_UpdateFade(l);
+    if (l->fadingIn || l->fadingOut) SceneLighting_UpdateFade(l);
     LightList_Update(l);
     if (l->slowDown.active) SlowDown_Update(&l->slowDown);
     if (l->zoom.active) Zoom_Update(&l->zoom);

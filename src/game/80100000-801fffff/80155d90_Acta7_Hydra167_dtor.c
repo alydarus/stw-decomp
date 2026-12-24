@@ -7,7 +7,7 @@ extern char D_80323970[];
 typedef struct Act14 {
     ActivityData activity;
     u8 x10[4];
-    f32 x14;
+    f32 full_scale;
 } Act14;
 void Character_SetAllianceGroup(Character *, int);
 void __dt__8ActivityFv(Act14 *, int);
@@ -16,7 +16,7 @@ Act14 *Acta7_Hydra167_dtor(Act14 *p) {
         p->activity.vtbl = D_80323970;
         p->activity.owner->flags233.b6 = 1;
         p->activity.owner->flags236.b5 = 0;
-        p->activity.owner->scale = p->x14;
+        p->activity.owner->scale = p->full_scale;
         Character_SetAllianceGroup(p->activity.owner, 9);
         __dt__8ActivityFv(p, 0);
     }

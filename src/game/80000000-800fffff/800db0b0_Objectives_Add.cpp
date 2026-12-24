@@ -8,7 +8,7 @@
    up to its size x8: the first empty slot ends the search, and an insertion drops the last entry. */
 #include "match/ctx.h"
 struct E { char p0[0x24]; void *text; char p28[4]; u32 key; char p30[4]; u8 kind; };
-struct G { char p0[0x20]; void *x20; };
+struct G { char p0[0x20]; void *caption; };
 struct L { E *front; E **entries; u32 size; };
 extern "C" {
 extern G *sda_m7500;
@@ -19,7 +19,7 @@ extern "C" void Objectives_Add(L *l, E *e) {
     if (e->kind == 2) {
         if (l->front && l->front != e) Entity_set_enabled(l->front, 0);
         l->front = e;
-        MenuCaption_SetText(sda_m7500->x20, e->text);
+        MenuCaption_SetText(sda_m7500->caption, e->text);
         return;
     }
     if (e->kind == 0) {

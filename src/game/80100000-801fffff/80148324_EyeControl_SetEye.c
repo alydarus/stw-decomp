@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x10]; Vec4 x10; } Object;
+typedef struct { char p0[0x10]; Vec4 eye; } Object;
 
 void EyeControl_SetEye(Object *o, const Vec4 *v) {
-    o->x10.x = v->x;
-    o->x10.y = v->y;
-    o->x10.z = v->z;
-    o->x10.w = v->w;
+    o->eye.x = v->x;
+    o->eye.y = v->y;
+    o->eye.z = v->z;
+    o->eye.w = v->w;
 }

@@ -14,20 +14,20 @@ struct A {
 };
 struct O {
     char p0[0x14];
-    int x14;
-    u32 x18;
-    u32 x1c;
-    u32 x20;
-    u32 x24;
-    u32 x28;
-    int x2c;
-    int x30;
-    int x34;
-    int x38;
-    int x3c;
-    int x40;
-    u32 x44;
-    u32 x48;
+    int pickup_type;
+    u32 first_uses;             /* so many uses only fire first_trigger */
+    u32 max_uses;
+    u32 chance;                 /* percent */
+    u32 min_drops;
+    u32 max_drops;
+    int first_trigger;
+    int use_trigger;
+    int last_use_trigger;
+    int no_drop_trigger;
+    int drop_trigger;
+    int last_drop_trigger;
+    u32 uses;
+    u32 drops;
 };
 extern "C" u8 Entity_is_enabled(O *);
 extern "C" void EntityManager_trigger(void *, int, O *);
@@ -37,18 +37,18 @@ extern "C" char D_8035b330[];
 extern "C" char sda_m6630;
 extern "C" void Ent_PICKUP_RANDOMISER_Trigger(O *o, A *a);
 void Ent_PICKUP_RANDOMISER_Trigger(O *o, A *a) {
-    if (Entity_is_enabled(o) && o->x44 < o->x1c) {
-        o->x44++;
-        if (o->x44 <= o->x18) {
-            EntityManager_trigger(D_8035b330, o->x2c, o);
+    if (Entity_is_enabled(o) && o->uses < o->max_uses) {
+        o->uses++;
+        if (o->uses <= o->first_uses) {
+            EntityManager_trigger(D_8035b330, o->first_trigger, o);
             return;
         }
-        EntityManager_trigger(D_8035b330, o->x30, o);
-        if (o->x44 == o->x1c) EntityManager_trigger(D_8035b330, o->x34, o);
-        if (o->x48 < o->x28) {
+        EntityManager_trigger(D_8035b330, o->use_trigger, o);
+        if (o->uses == o->max_uses) EntityManager_trigger(D_8035b330, o->last_use_trigger, o);
+        if (o->drops < o->max_drops) {
             u8 hit = 0;
-            if (Rng_percent(&sda_m6630) < o->x20) hit = 1;
-            else if (o->x48 < o->x24 && o->x24 - o->x48 > o->x1c - o->x44) hit = 1;
+            if (Rng_percent(&sda_m6630) < o->chance) hit = 1;
+            else if (o->drops < o->min_drops && o->min_drops - o->drops > o->max_uses - o->uses) hit = 1;
             if (hit) {
                 V4 v;
                 V4 *p = a->vA0();
@@ -56,12 +56,12 @@ void Ent_PICKUP_RANDOMISER_Trigger(O *o, A *a) {
                 v.y = p->y;
                 v.z = p->z;
                 v.w = p->w;
-                EntityManager_spawn_pickup(D_8035b330, a, &v, o->x14, 0, 0, 0, 0, 0);
-                o->x48++;
-                EntityManager_trigger(D_8035b330, o->x3c, o);
-                if (o->x48 == o->x28) EntityManager_trigger(D_8035b330, o->x40, o);
+                EntityManager_spawn_pickup(D_8035b330, a, &v, o->pickup_type, 0, 0, 0, 0, 0);
+                o->drops++;
+                EntityManager_trigger(D_8035b330, o->drop_trigger, o);
+                if (o->drops == o->max_drops) EntityManager_trigger(D_8035b330, o->last_drop_trigger, o);
             } else {
-                EntityManager_trigger(D_8035b330, o->x38, o);
+                EntityManager_trigger(D_8035b330, o->no_drop_trigger, o);
             }
         }
     }

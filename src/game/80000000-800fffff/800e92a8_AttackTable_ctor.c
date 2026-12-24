@@ -2,7 +2,7 @@
    Its address is taken at 0x800e91fc, in __sinit_b_800e9140_cpp. */
 #include "match/ctx.h"
 
-typedef struct { u8 x0, x1, x2; char p3[0x20 - 3]; u8 x20[10]; u16 x2a[10]; } Object;
+typedef struct { u8 x0, x1, x2; char p3[0x20 - 3]; u8 chance[10]; u16 flags[10]; } Object;
 
 void __ct__11AttackTableFv(Object *o) {
     s8 i;
@@ -10,7 +10,7 @@ void __ct__11AttackTableFv(Object *o) {
     o->x1 = 0;
     o->x2 = 0;
     for (i = 0; i < 10; i++) {
-        o->x20[i] = 0;
-        o->x2a[i] = 0;
+        o->chance[i] = 0;
+        o->flags[i] = 0;
     }
 }

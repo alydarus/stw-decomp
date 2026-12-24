@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0xb4];
-    int xb4;
+    int predicted_point;
 } Object_80148fb4;
 
 void *CameraFollow_GetPredictedTargetPoint(Object_80148fb4 *p) {
-    return &p->xb4;
+    return &p->predicted_point;
 }

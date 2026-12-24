@@ -3,17 +3,17 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef struct { char p[8]; Character *x8; } G;
-typedef struct { char p[0x14]; unsigned x14; u8 b18; } O;
+typedef struct { char p[0x14]; unsigned weapon; u8 given; } O;
 extern G D_80358f58;
 extern u8 sda_m7304, sda_m7eb0;
 extern void PlayerProgress_EnableWeapon(void *, int);
 u8 *Ent_ACQUIRE_WEAPON_Load(O *o, u8 *p) {
     Character *x;
-    o->b18 = *p != 0;
-    if (o->b18) {
-        o->b18 = 1;
+    o->given = *p != 0;
+    if (o->given) {
+        o->given = 1;
         x = D_80358f58.x8;
-        switch (o->x14) {
+        switch (o->weapon) {
         case 2:
             sda_m7304 = 1;
             sda_m7eb0 = 0;

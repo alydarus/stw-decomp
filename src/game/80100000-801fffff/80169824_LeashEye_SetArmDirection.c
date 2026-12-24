@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 typedef struct { f32 x, y, z, w; } Vec4;
-typedef struct { char p0[0x28]; Vec4 x28; } Object;
+typedef struct { char p0[0x28]; Vec4 arm_direction; } Object;
 
 void LeashEye_SetArmDirection(Object *o, const Vec4 *v) {
-    o->x28.x = v->x;
-    o->x28.y = v->y;
-    o->x28.z = v->z;
-    o->x28.w = v->w;
+    o->arm_direction.x = v->x;
+    o->arm_direction.y = v->y;
+    o->arm_direction.z = v->z;
+    o->arm_direction.w = v->w;
 }

@@ -76,13 +76,13 @@ struct O {
     virtual void v70();
 };
 /* the world at 8035b330: its clock at +0x40 */
-struct World { char x0[0x40]; f32 x40; };
+struct World { char x0[0x40]; f32 clock; };
 extern World D_8035B330;
 /* stamps the start time (+0x24), activates, then its virtual 70 */
-struct Timed : O { char x4[0x24 - 4]; f32 x24; };
+struct Timed : O { char x4[0x24 - 4]; f32 start; };
 extern "C" void fn_80066840(Timed *);
 extern "C" void Ent_REMOVER_Trigger(Timed *p) {
-    p->x24 = D_8035B330.x40;
+    p->start = D_8035B330.clock;
     fn_80066840(p);
     p->v70();
 }

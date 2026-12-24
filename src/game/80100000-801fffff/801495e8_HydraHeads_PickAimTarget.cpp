@@ -40,18 +40,16 @@ struct V3 {
 
 struct Skeleton {
     u8 x0[4];
-    int x4;
+    int bone_count;
     u8 x8[0x624 - 8];
-    u8 x624;
-    u8 x625[5];
-    u8 x62a;
+    u8 bone_map[7];
 };
 
 
-struct Holder {
+struct HydraHeads {
     u8 x0[0x2dc];
-    u8 x2dc[16];
-    Character *x2ec[8];
+    u8 raised[16];
+    Character *head[8];
 };
 
 
@@ -66,9 +64,9 @@ static inline Mtx44 *pose_of(Character *o)
     u8 k;
     if (o->anim.skeleton == 0)
         return &D_803a89d0;
-    k = o->anim.skeleton->x62a;
-    if (k >= o->anim.skeleton->x4)
-        k = o->anim.skeleton->x624;
+    k = o->anim.skeleton->bone_map[6];
+    if (k >= o->anim.skeleton->bone_count)
+        k = o->anim.skeleton->bone_map[0];
     return &((Mtx44 *)o->anim.bone_matrices)[k];
 }
 
@@ -83,15 +81,15 @@ static inline f32 facing(Character *o)
     return fabsf_ptr(&t);
 }
 
-extern "C" s8 HydraHeads_PickAimTarget(Holder *h)
+extern "C" s8 HydraHeads_PickAimTarget(HydraHeads *h)
 {
     s8 best_i;
     s8 i;
     f32 best = 0.0f;
     best_i = -1;
     for (i = 0; i <= 7; i++) {
-        if (h->x2dc[i] && h->x2ec[i]->activity.data.id == 0x94) {
-            f32 f = facing(h->x2ec[i]);
+        if (h->raised[i] && h->head[i]->activity.data.id == 0x94) {
+            f32 f = facing(h->head[i]);
             if (f > best) {
                 best = f;
                 best_i = i;
@@ -102,8 +100,8 @@ extern "C" s8 HydraHeads_PickAimTarget(Holder *h)
         return best_i;
     best_i = 0;
     for (s8 j = 0; j <= 7; j++) {
-        if (h->x2dc[j]) {
-            f32 f = facing(h->x2ec[j]);
+        if (h->raised[j]) {
+            f32 f = facing(h->head[j]);
             if (f > best) {
                 best = f;
                 best_i = j;

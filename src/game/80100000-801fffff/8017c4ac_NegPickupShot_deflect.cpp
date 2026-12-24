@@ -1,6 +1,6 @@
 /* NegPickupShot_deflect @ 8017c4ac  EXACT GC/2.7 - gama20000 (AI-assisted: Xbox vector recovery: Claude Opus 5.5)
    Xbox partner 0x12ab60 (tier B). The Xbox body calls len() (0x1ad980) and drops the result (fstp st0): that is the dead
-   fcmpu of the inlined sqrt the old draft could only keep with `if (mag(&o->x10) > 0.0f) th = th;`. Then
+   fcmpu of the inlined sqrt the old draft could only keep with `if (mag(&o->vel) > 0.0f) th = th;`. Then
    d = x20->x14 - x24->x14 (0x1ad760), d.normalize(); v.normalize() (0x1ad8b0 x2), t = V4(0, 0, 1) (0x1ad190),
    t.rotY(x24->x50) (0x1ada20), d.dot(t) > th (0x1ad4d0), v = d * k (0x1ad7a0 + 0x1ad6f0; the DOL stores the never-set
    w of that temporary) or v *= k (0x1ad2e0) and NegPickupShot_reflect(o, &t). operator*= takes
@@ -31,7 +31,7 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 struct BF_8017c4ac { u8 b0_3 : 4; u8 b4 : 1; u8 b5_7 : 3; };
-struct O_8017c4ac { V4 x0; V4 x10; Character *x20; Character *x24; char p28[4]; f32 x2c; BF_8017c4ac x30; };
+struct O_8017c4ac { V4 pos; V4 vel; Character *shooter; Character *target; char p28[4]; f32 hit_time; BF_8017c4ac flags30; };
 extern "C" f32 sda_m7de4;
 extern "C" void *sda_m69c0;
 extern "C" Character *sda_m7708;
@@ -40,22 +40,22 @@ extern "C" void fn_80222464(void *, const V4 *, f32);
 extern "C" void Character_RumbleShort(void *);
 extern "C" void NegPickupShot_deflect(O_8017c4ac *o, u8 flag) {
     f32 th;
-    o->x2c = -0.2f;
-    o->x30.b4 = 1;
+    o->hit_time = -0.2f;
+    o->flags30.b4 = 1;
     th = flag ? 0.2f : 0.707f;
-    o->x10.len();
-    V4 d = o->x20->pos - o->x24->pos;
+    o->vel.len();
+    V4 d = o->shooter->pos - o->target->pos;
     f32 k = sda_m7de4;
     d.normalize();
-    o->x10.normalize();
+    o->vel.normalize();
     V4 t(0.0f, 0.0f, 1.0f);
-    t.rotY(o->x24->yaw);
+    t.rotY(o->target->yaw);
     if (d.dot(t) > th) {
-        o->x10 = d * k;
+        o->vel = d * k;
     } else {
-        o->x10 *= k;
+        o->vel *= k;
         NegPickupShot_reflect(o, &t);
     }
-    fn_80222464(sda_m69c0, &o->x0, 0.5f);
-    if (o->x24 == sda_m7708) Character_RumbleShort(o->x24);
+    fn_80222464(sda_m69c0, &o->pos, 0.5f);
+    if (o->target == sda_m7708) Character_RumbleShort(o->target);
 }

@@ -7,7 +7,7 @@ typedef unsigned int u32;
 typedef struct { u32 v; char p[0x40]; } GG;
 extern GG D_804575a0;
 extern Character *sda_m7708;
-typedef struct { char p[0x20]; struct Bits8 f20; char p21[0x38 - 0x21]; int x38; char p3c[0x354 - 0x3c]; int x354; } O;
+typedef struct { char p[0x20]; struct Bits8 f20; char p21[0x38 - 0x21]; int state; char p3c[0x354 - 0x3c]; int railcam; } O;
 extern char D_8035b330[];
 extern char D_802fbc98[];
 extern Entity *EntityManager_find_by_name(void *, char *, int);
@@ -18,12 +18,12 @@ void HydraHeads_UpdateRailcam(O *o) {
     Entity *t;
     if (D_804575a0.v == 0) {
         if (o->f20.b2 && !sda_m7708->flags234.b0) o->f20.b2 = 0;
-        k = o->x354;
+        k = o->railcam;
         if (!o->f20.b2) {
             if (HydraHeads_IsMotherHeadBelow15(o)) {
                 k = 1;
             } else {
-                switch (o->x38) {
+                switch (o->state) {
                 case 0xc:
                 case 0xd:
                 case 0xf:
@@ -36,7 +36,7 @@ void HydraHeads_UpdateRailcam(O *o) {
                 }
             }
         }
-        if (k != o->x354) {
+        if (k != o->railcam) {
             switch (k) {
             case 0:
                 t = EntityManager_find_by_name(D_8035b330, D_802fbc98 + 0x36e, 1);
@@ -46,7 +46,7 @@ void HydraHeads_UpdateRailcam(O *o) {
                 break;
             }
             EntityManager_trigger(D_8035b330, t->uid, o);
-            o->x354 = k;
+            o->railcam = k;
         }
     }
 }

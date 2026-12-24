@@ -3,52 +3,53 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { int a; u32 b; } Pr;
-typedef struct { void *x0; int x4; char p8[8]; V4 x10; Pr x20; float x28; char p2c[4]; float x30; u8 x34; char p35[3]; } Snd;
-typedef struct { Snd s[6]; u8 x150, x151; } O;
-typedef struct { char p0[0xc]; void *xc; char p10[0x10]; } SM;
-typedef struct { char p0[0x65]; u8 x65; char p66[0x1a]; } GS;
-typedef struct { char p0[0x3ee0]; int x3ee0; char p3ee4[0x1c]; } GT;
-extern SM D_80361bf8;
-extern GS D_803a64dc;
-extern GT D_8035b330;
-void TextManager_RemoveText(SM *, int, int);
+typedef struct { int width; u32 height; } Extent;
+typedef struct { char *text; int handle; char p8[8]; V4 pos; Extent box; float size; char p2c[4]; float scroll; u8 shown; char p35[3]; } MessageLine;
+typedef struct { MessageLine line[6]; u8 started, paused; } Messages;
+typedef struct Font Font;
+typedef struct { char p0[0xc]; Font *font; char p10[0x10]; } TextManager;
+typedef struct { char p0[0x65]; u8 toggle_ui; char p66[0x1a]; } DebugMenu;
+typedef struct { char p0[0x3ee0]; int text_colour; char p3ee4[0x1c]; } EntityManager;
+extern TextManager D_80361bf8;
+extern DebugMenu D_803a64dc;
+extern EntityManager D_8035b330;
+void TextManager_RemoveText(TextManager *, int, int);
 void Font_SetVerticalClip(float, float);
-int Font_PrintText(void *, void *, V4 *, Pr *, int *, int, int, float, float);
+int Font_PrintText(Font *, char *, V4 *, Extent *, int *, int, int, float, float);
 void Font_ResetVerticalClip(void);
-static inline void play(Snd *e) {
+static inline void show(MessageLine *e) {
     V4 v;
-    Pr p;
+    Extent p;
     int w;
-    e->x34 = 1;
-    if (e->x4 != -1) {
-        TextManager_RemoveText(&D_80361bf8, e->x4, 0);
-        e->x4 = -1;
+    e->shown = 1;
+    if (e->handle != -1) {
+        TextManager_RemoveText(&D_80361bf8, e->handle, 0);
+        e->handle = -1;
     }
-    if (e->x0 && e->x34 && !D_803a64dc.x65) {
+    if (e->text && e->shown && !D_803a64dc.toggle_ui) {
         float h;
         float hk = 0.5f;
-        v.x = e->x10.x;
-        v.y = e->x10.y;
-        v.z = e->x10.z;
-        v.w = e->x10.w;
-        h = e->x28 * hk;
-        Font_SetVerticalClip(1.0f + (v.y - h), v.y + (float)e->x20.b - h - 2.0f);
-        w = D_8035b330.x3ee0;
-        p = e->x20;
-        v.y -= e->x30;
-        p.b = 0x1e0;
-        e->x4 = Font_PrintText(D_80361bf8.xc, e->x0, &v, &p, &w, 0, 2, e->x28, 0.0f);
+        v.x = e->pos.x;
+        v.y = e->pos.y;
+        v.z = e->pos.z;
+        v.w = e->pos.w;
+        h = e->size * hk;
+        Font_SetVerticalClip(1.0f + (v.y - h), v.y + (float)e->box.height - h - 2.0f);
+        w = D_8035b330.text_colour;
+        p = e->box;
+        v.y -= e->scroll;
+        p.height = 0x1e0;
+        e->handle = Font_PrintText(D_80361bf8.font, e->text, &v, &p, &w, 0, 2, e->size, 0.0f);
         Font_ResetVerticalClip();
     }
 }
-void Start__8MessagesFv(O *o) {
-    play(&o->s[0]);
-    play(&o->s[1]);
-    play(&o->s[2]);
-    play(&o->s[3]);
-    play(&o->s[4]);
-    play(&o->s[5]);
-    o->x150 = 1;
-    o->x151 = 0;
+void Start__8MessagesFv(Messages *messages) {
+    show(&messages->line[0]);
+    show(&messages->line[1]);
+    show(&messages->line[2]);
+    show(&messages->line[3]);
+    show(&messages->line[4]);
+    show(&messages->line[5]);
+    messages->started = 1;
+    messages->paused = 0;
 }

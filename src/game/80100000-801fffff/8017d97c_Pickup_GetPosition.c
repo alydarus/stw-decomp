@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x1c];
-    int x1c;
+    int pos;
 } Object_8017d97c;
 
 void *Pickup_GetPosition(Object_8017d97c *p) {
-    return &p->x1c;
+    return &p->pos;
 }

@@ -33,13 +33,13 @@ struct B {
     virtual void v27();
     virtual void v28();
 };
-struct A { char p[0x14]; unsigned int x14; };
+struct A { char p[0x14]; unsigned int change; };
 extern "C" {
 void Entity_set_enabled(B *, int);
 unsigned char fn_80066434(B *);
 }
 extern "C" void Ent_PROPERTY_CHANGE_apply(A *a, int u, B *b) {
-    switch (a->x14) {
+    switch (a->change) {
     case 0: Entity_set_enabled(b, 1); break;
     case 1: Entity_set_enabled(b, 0); break;
     case 2:

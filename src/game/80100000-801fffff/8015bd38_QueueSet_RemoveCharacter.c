@@ -4,9 +4,9 @@
 #include "include/game_enums.h"
 /* forgets Castor, Pollux or Elektra (see 8015bcbc) */
 typedef struct BossParts {
-    u8 x0[0x1c];
-    u8 x1c[0x1c];
-    u8 x38[0x1c];
+    u8 castor_sounds[0x1c];
+    u8 pollux_sounds[0x1c];
+    u8 elektra_sounds[0x1c];
     u8 x54[0x70 - 0x54];
     Character *castor;
     Character *pollux;
@@ -19,15 +19,15 @@ void QueueSet_RemoveCharacter(BossParts *b, Character *c) {
         switch (c->char_type) {
         case CT_CASTOR:
             b->castor = 0;
-            AnimSounds_SetCharacter(b->x0, NULL);
+            AnimSounds_SetCharacter(b->castor_sounds, NULL);
             return;
         case CT_POLLUX:
             b->pollux = 0;
-            AnimSounds_SetCharacter(b->x1c, 0);
+            AnimSounds_SetCharacter(b->pollux_sounds, 0);
             return;
         case CT_ELEKTRA:
             b->elektra = 0;
-            AnimSounds_SetCharacter(b->x38, 0);
+            AnimSounds_SetCharacter(b->elektra_sounds, 0);
             break;
         }
     }

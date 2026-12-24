@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x58];
-    int x58;
+    int spawned_total;
 } Object_80172758;
 
 void SpawnerBase_ResetState(Object_80172758 *p) {
-    p->x58 = 0;
+    p->spawned_total = 0;
 }

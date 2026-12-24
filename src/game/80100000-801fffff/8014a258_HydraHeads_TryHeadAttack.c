@@ -14,7 +14,7 @@ typedef struct { char p[0x188]; Skeleton *skeleton; Mtx *bone; } Part;
 typedef struct { f32 x, y, z; int w; } Place;
 typedef struct {
     char p0[0x2c]; f32 time; char p30[0xc]; s8 place; char p3d[0x5c - 0x3d]; Place places[(0x20e - 0x5c) / 16];
-    char pad[(0x20e - 0x5c) % 16]; u8 parts; char p20f[0x214 - 0x20f]; void *x214[7]; char p230[0x2dc - 0x230];
+    char pad[(0x20e - 0x5c) % 16]; u8 parts; char p20f[0x214 - 0x20f]; void *attacker[7]; char p230[0x2dc - 0x230];
     u8 ready[0x10]; Part *part[8]; void *weapon[8]; char p32c[0x350 - 0x32c]; Character *owner;
 } Boss;
 /* the object seen from one of its places on: the original adds cur * 16 to the object itself (8014a3e4) and 0x5c only for the
@@ -49,7 +49,7 @@ void HydraHeads_TryHeadAttack(Boss *t) {
     f32 best;
     if (t->owner->health.hp > most(t->owner) >> 1) {
         for (i = 0; i < 7; i++) {
-            if (t->x214[i]) any = 1;
+            if (t->attacker[i]) any = 1;
         }
     }
     if (any) return;

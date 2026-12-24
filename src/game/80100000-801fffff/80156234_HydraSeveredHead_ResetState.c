@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x69];
-    u8 x69;
+    u8 regrowing;
 } Object_80156234;
 
 void HydraSeveredHead_ResetState(Object_80156234 *p) {
-    p->x69 = 0;
+    p->regrowing = 0;
 }

@@ -7,11 +7,11 @@ typedef unsigned char u8;
 struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c) : x(a), y(b), z(c) {} };
 /* Hit of 8005f818, 0x20 bytes */
 struct H { V4 v; V4 *x10; float x14; short x18, x1a; unsigned int x1c; };
-struct A { char p[0x18]; float x18; };
+struct A { char p[0x18]; float radius; };
 extern "C" void *sda_m7538;
 extern "C" V4 CameraProbe_MoveOneUnit(A *, void *, const V4 *, int);
 extern "C" u8 Grid_RayFarthestHit(void *, const V4 *, V4 *, H *, void *, float);
-static inline bool ray(A *a, const V4 *p, float tx, float ty, float tz, H *h) { V4 d(tx - p->x, ty - p->y, tz - p->z); return Grid_RayFarthestHit(sda_m7538, p, &d, h, 0, a->x18) != 0; }
+static inline bool ray(A *a, const V4 *p, float tx, float ty, float tz, H *h) { V4 d(tx - p->x, ty - p->y, tz - p->z); return Grid_RayFarthestHit(sda_m7538, p, &d, h, 0, a->radius) != 0; }
 extern "C" bool FollowProbe_TraceToPoint(A *a, const V4 *p, void *b, V4 *out, V4 *nrm);
 bool FollowProbe_TraceToPoint(A *a, const V4 *p, void *b, V4 *out, V4 *nrm) {
     V4 t;

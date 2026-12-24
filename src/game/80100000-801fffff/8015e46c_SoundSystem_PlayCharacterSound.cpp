@@ -53,7 +53,7 @@ struct Character { char p0[0x14]; V4 pos; char p24[0xc4 - 0x24]; int type; char 
         int k = skeleton->headBone; if (k >= skeleton->count) k = skeleton->rootBone; return bone[(u8)k];
     }
 };
-struct Sound { char p[0x18]; f32 volume; f32 x1c; f32 x20; char p24[0x2c - 0x24]; f32 falloff; char p30[0x38 - 0x30]; f32 x38; };
+struct Sound { char p[0x18]; f32 volume; f32 x1c; f32 range_squared; char p24[0x2c - 0x24]; f32 falloff; char p30[0x38 - 0x30]; f32 stream_full_volume; };    /* 8017ef58 */
 struct Node { Sound *sound; int x4; Node *next; };
 struct List { Node *first; int x4; u8 count; u8 Count() const { return count; } Node *First() const { return first; } };
 struct Entry { List list; };
@@ -68,7 +68,7 @@ struct Table { u16 x0; u16 columns; Entry *entry;
         return 0;
     }
 };
-struct Request { u32 id; u8 b80 : 1, b40 : 1, b20 : 1; char p5[0xc - 5]; Sound *sound; int x10; f32 x14; char p18[4]; f32 volume; f32 x20; f32 x24; };
+struct Request { u32 id; u8 b80 : 1, b40 : 1, b20 : 1; char p5[0xc - 5]; Sound *sound; int stream; f32 stream_volume; char p18[4]; f32 volume; f32 falloff; f32 range_squared; };
 struct Player { virtual void d0(); virtual void d1(); virtual void d2(); virtual void Play(const V4 *, const Character *); int x4; Request *request; };
 extern "C" u8 sda13_m6cbd;
 extern "C" Table sda13_m6e20, sda13_m6e28;
@@ -101,11 +101,11 @@ extern "C" void SoundSystem_PlayCharacterSound(const Character *c, u32 snd0, int
         sda13_m6d7c->b20 = 0;
         sda13_m6d7c->b80 = 1;
         sda13_m6d7c->sound = s;
-        sda13_m6d7c->x10 = 3;
+        sda13_m6d7c->stream = 3;
         sda13_m6d7c->volume = s->volume;
-        sda13_m6d7c->x20 = s->falloff;
-        sda13_m6d7c->x14 = s->x38;
-        sda13_m6d7c->x24 = s->x20;
+        sda13_m6d7c->falloff = s->falloff;
+        sda13_m6d7c->stream_volume = s->stream_full_volume;
+        sda13_m6d7c->range_squared = s->range_squared;
         if (s->falloff != 0.0f) {
             f32 v = s->volume; f32 len = D_8044ac18.Position().Distance(pos); sda13_m6d7c->volume = v - len * s->falloff;
         }

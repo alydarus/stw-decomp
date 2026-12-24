@@ -4,16 +4,16 @@
 
 typedef struct {
     char p0[0x114];
-    int x114;
-    int x118;
-    f32 x11c;
+    int text;    /* names: 800f124c */
+    int shown_number;
+    f32 scrolled;
     char p120[0x4];
-    int x124;
+    int printed;
 } Object_800f10bc;
 
 void TextWidget_OnEnterPage(Object_800f10bc *p) {
-    p->x11c = 0.0f;
-    p->x124 = -1;
-    p->x114 = 0;
-    p->x118 = -1;
+    p->scrolled = 0.0f;
+    p->printed = -1;
+    p->text = 0;
+    p->shown_number = -1;
 }

@@ -1,5 +1,6 @@
 /* Ent_CAPACITOR_Trigger @ 80175d24  EXACT GC/2.7 -O4,s (hand-size+1(blr beyond index size)) - worker B */
 //CPP
+struct Entity;
 struct VT {
     virtual unsigned v0();
     virtual unsigned v1();
@@ -64,25 +65,25 @@ struct VT {
 extern char D_8035B330[];
 extern "C" int Entity_is_enabled(void *);
 extern "C" VT *EntityManager_get_entity_mapped(char *, unsigned);
-extern "C" void Entity_trigger_target(void *, int);
+extern "C" void Entity_trigger_target(void *, Entity *who);
 extern "C" void Entity_set_enabled(void *, int);
 /* counter: counts activations (+0x1c) up to the count of the object +0x24 (its virtual 58) or +0x18; at the end
  * fires and then by mode +0x20 switches off (0), restarts (1) or stays (2) */
-struct Counter { char x0[0x18]; unsigned x18; unsigned x1c; int x20; unsigned x24; };
-void Ent_CAPACITOR_Trigger(Counter *p, int a) {
+struct Counter { char x0[0x18]; unsigned limit; unsigned count; int mode; unsigned limit_entity; };
+void Ent_CAPACITOR_Trigger(Counter *p, Entity *who) {
     if ((unsigned char)Entity_is_enabled(p) != 0) {
         unsigned n;
         unsigned cur;
-        if (p->x24 != 0) n = EntityManager_get_entity_mapped(D_8035B330, p->x24)->v58();
-        else n = p->x18;
-        cur = p->x1c;
+        if (p->limit_entity != 0) n = EntityManager_get_entity_mapped(D_8035B330, p->limit_entity)->v58();
+        else n = p->limit;
+        cur = p->count;
         if (cur != n) {
-            p->x1c = cur + 1;
+            p->count = cur + 1;
             if (cur + 1 == n) {
-                Entity_trigger_target(p, a);
-                switch (p->x20) {
+                Entity_trigger_target(p, who);
+                switch (p->mode) {
                 case 0: Entity_set_enabled(p, 0); break;
-                case 1: p->x1c = 0; break;
+                case 1: p->count = 0; break;
                 case 2: break;
                 }
             }

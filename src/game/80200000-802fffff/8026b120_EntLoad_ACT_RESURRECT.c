@@ -9,7 +9,7 @@ extern char D_8033E328[];
 
 void *__ct__17Ent_ACT_RESURRECTFv(void *);
 M2C_UNK fn_8002ecd4(void *, char *, char *);
-M2C_UNK EntityZone_add_entity(s32, void *);
+M2C_UNK EntityZone_add_entity(void *, void *);
 void *Memory_Alloc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
 
 void *EntLoad_ACT_RESURRECT(S8026b120 *arg0, char **arg1) {
@@ -21,7 +21,7 @@ void *EntLoad_ACT_RESURRECT(S8026b120 *arg0, char **arg1) {
     if (var_r31 != 0) {
         var_r31 = __ct__17Ent_ACT_RESURRECTFv(var_r31);
     }
-    EntityZone_add_entity((*(s32 *)((arg0->xc + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);
+    EntityZone_add_entity((*(void **)((arg0->xc + (M2C_FIELD(temp_r30, s32 *, 0x38) * 4)))), var_r31);
     fn_8002ecd4(var_r31, temp_r30 + 0x40, temp_r30 + 0x58);
     return var_r31;
 }

@@ -8,7 +8,7 @@ extern char D_80323998[];
 typedef struct HitReactAct {
     ActivityData activity;
     u8 x10[8];
-    s32 x18;
+    s32 fire;
 } HitReactAct;
 void *__dt__8ActivityFv(HitReactAct *, int);
 void HydraHeads_RaiseAllHeads(void *);
@@ -26,8 +26,8 @@ HitReactAct *Acta3_HydraBreath_dtor(HitReactAct *a) {
         o->flags233.b7 = 0;
         a->activity.flags.byte.hi.b2 = 1;
         a->activity.flags.byte.hi.b1 = 1;
-        if (a->x18 != -1) {
-            Hydrafires_Stop(sda13_m69c0 + 0x158, &a->x18);
+        if (a->fire != -1) {
+            Hydrafires_Stop(sda13_m69c0 + 0x158, &a->fire);
         }
         HydraHeads_RaiseAllHeads(HydraHeads_Get());
         o2 = a->activity.owner;

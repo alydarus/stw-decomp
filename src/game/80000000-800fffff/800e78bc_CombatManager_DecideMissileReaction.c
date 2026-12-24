@@ -2,14 +2,14 @@
 #include "match/ctx.h"
 #include "match/B/ringm.h"
 #include "include/shared/combat_manager.h"
-typedef struct CombatModule { char p0[0x1c]; int x1c; int x20; } CombatModule;
+typedef struct CombatModule { char p0[0x1c]; int module_index; int alt_id; } CombatModule;
 extern char D_802f9958[];
 extern u8 DodgeModule_decide_missile_dodge(CombatModule *, void *);
 extern u8 BlockModule_decide_missile_block(CombatModule *, void *);
 static inline CombatModule *chk(CombatModule *c, int k) {
     if (c) {
         u8 b = 0;
-        if (c->x1c == k || c->x20 == k) b = 1;
+        if (c->module_index == k || c->alt_id == k) b = 1;
         if (b) return c;
     }
     return 0;

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0x10]; V4 v10; V4 v20; float x30; } O;
+typedef struct { char p[0x10]; V4 to_dir; V4 dir; float share; } O;
 extern void LookAt_interpolate(V3 *, O *, V3 *, V4 *, V4 *, V4 *, float);
 void CameraBlend_SetLookAtShare(O *o, float f) {
     V3 t;
@@ -11,13 +11,13 @@ void CameraBlend_SetLookAtShare(O *o, float f) {
     t.y = 0.0f;
     t.z = 0.0f;
     if (f >= 1.0f) {
-        o->x30 = 1.0f;
-        o->v20.x = o->v10.x;
-        o->v20.y = o->v10.y;
-        o->v20.z = o->v10.z;
-        o->v20.w = o->v10.w;
+        o->share = 1.0f;
+        o->dir.x = o->to_dir.x;
+        o->dir.y = o->to_dir.y;
+        o->dir.z = o->to_dir.z;
+        o->dir.w = o->to_dir.w;
     } else {
-        LookAt_interpolate(&t, o, &t, &o->v10, &q, &o->v20, f);
-        o->x30 = f;
+        LookAt_interpolate(&t, o, &t, &o->to_dir, &q, &o->dir, f);
+        o->share = f;
     }
 }

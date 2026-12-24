@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct N { struct N *next; int x4; void (*cb)(struct N *); } N;
-typedef struct CombatModule { char p[8]; void (*f8)(struct CombatModule *); int xc; void (*f10)(struct CombatModule *); char p14[0x38 - 0x14]; short x38; } CombatModule;
+typedef struct CombatModule { char p[8]; void (*f8)(struct CombatModule *); int xc; void (*f10)(struct CombatModule *); char p14[0x38 - 0x14]; short priority; } CombatModule;
 typedef struct { CombatManager *x0; } O;
 typedef struct { char p[0x13904]; u16 a; char p6[0x1390c - 0x13906]; u16 c; char pe[0x13912 - 0x1390e]; u16 b; } BIG;
 extern N *sda_m7078;
@@ -26,9 +26,9 @@ static inline CombatModule *pick(CombatManager *e) {
     int k;
     for (k = 0; k < 7; k++) {
         CombatModule *s = *(CombatModule **)((char *)e->modules + k * 4);
-        if (s && s->x38 > max) {
+        if (s && s->priority > max) {
             best = s;
-            max = s->x38;
+            max = s->priority;
         }
     }
     return best;

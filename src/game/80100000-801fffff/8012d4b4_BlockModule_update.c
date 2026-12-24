@@ -9,7 +9,7 @@ typedef float f32;
 typedef struct Y {
     u16 p0[3]; u16 uid; char p8[0x14 - 8]; f32 pos_x, pos_y, pos_z; char p20[0xc4 - 0x20]; int char_type;
     char pc8[0x254 - 0xc8]; int activity_id; char p258[0x30c - 0x258]; u8 f80 : 1, f40 : 1, f20 : 1;
-    char p30d[0x5fd - 0x30d]; u8 x5fd;
+    char p30d[0x5fd - 0x30d]; u8 incoming_missiles;    /* 80040aac, 801b2d58 */
 } Y;
 typedef struct O {
     char p0[0x28]; CombatManager *manager; Y *host; char p30[0x44 - 0x30]; Y *attacker; u32 attacker_uid; f32 block_time_left; f32 next_time;
@@ -65,7 +65,7 @@ void BlockModule_update(O *o) {
     case 0:
         return;
     }
-    if (o->last_guard_time > D_80360434[0] - 0.5f && o->host->x5fd) o->last_guard_time = D_80360434[0];
+    if (o->last_guard_time > D_80360434[0] - 0.5f && o->host->incoming_missiles) o->last_guard_time = D_80360434[0];
     h = o->attacker;
     ok = isf(h);
     if (o->last_guard_time > D_80360434[0] - 0.5f && ok && h->char_type == 0) {

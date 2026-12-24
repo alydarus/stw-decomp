@@ -28,23 +28,23 @@ struct RigidBody {
     Desc *skeleton;
     void *clip;
     char body[8];
-    char *x10;
+    char *matrix_block;    /* as allocated; matrices is the first 64-byte boundary in it */
     M44 *matrices;
     ModelTint *models;
-    char *x1c;
+    char *model_set;
     char p20[0x2c - 0x20];
-    int x2c;
+    int model_index;
     int mode;
     char p34[0x58 - 0x34];
     M44 matrix;
     u8 has_matrix;
     char p99[3];
-    void *x9c;
+    void *listener;    /* told at the end, 800d8e54 */
     void *owner;
 };
 struct World {
     char p0[0x18c];
-    char *x18c;
+    char *model_sets;
 };
 extern "C" {
 extern World D_80359ce0;
@@ -59,7 +59,7 @@ void Sound_BuildEffectList(char *, void *, void *);
 void fn_8015f5c4(void *, char *);
 void *Memory_Alloc(u32, void *, const char *, int, int);
 void RigidBody_Reset(RigidBody *);
-void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *x9c, void *xa0, const M44 *mat);
+void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *listener, void *xa0, const M44 *mat);
 }
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x802f8e48
    (a pointer table of the same 18 names survived, at 0x80325728) */
@@ -89,17 +89,17 @@ static inline const M44 &Identity()
     }
     return D_8034c0fc;
 }
-void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *x9c, void *xa0, const M44 *mat)
+void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x30, void *listener, void *xa0, const M44 *mat)
 {
     char path[0x100];
     char dir[0x104]; /* size from the DOL frame, 800d92b8 */
     int i;
     o->skeleton = d;
     o->clip = x4;
-    o->x2c = idx;
-    o->x1c = D_80359ce0.x18c + o->x2c * 16;
+    o->model_index = idx;
+    o->model_set = D_80359ce0.model_sets + o->model_index * 16;
     o->mode = x30;
-    o->x9c = x9c;
+    o->listener = listener;
     o->owner = xa0;
     o->has_matrix = 0;
     if (Sections_GetCurrent(D_80361984)) Copy(dir, Sections_GetCurrent(D_80361984)->name);
@@ -114,8 +114,8 @@ void RigidBody_Init(RigidBody *o, int idx, char *name, Desc *d, void *x4, int x3
         o->matrix = Identity();
     }
     int size = o->skeleton->count * sizeof(M44) + 0x3f;
-    o->x10 = (char *)Alloc(size, "rigid_body.cpp", 0x16f);
-    o->matrices = (M44 *)(((u32)o->x10 + 0x3f) & ~0x3f);
+    o->matrix_block = (char *)Alloc(size, "rigid_body.cpp", 0x16f);
+    o->matrices = (M44 *)(((u32)o->matrix_block + 0x3f) & ~0x3f);
     sda_m7100 += size;
     for (int i = 0; i < o->skeleton->count; i++) {
         M44 &m = o->matrices[i];
