@@ -8,7 +8,7 @@
  * GC 8017fd84 stores the item at +4 and 8017fee8..8017fef4 dereferences it. Table::pick follows 801596c4 and 8015e8dc.
  * GC 802060ec and 8020612c forward the seed and, for the latter, a bound to 8007c150 and 8007c1dc.
  * GC 8015ecd8..8015ed04 copies a 64-byte result from a temporary. GC 8016071c saves the destination in r31.
- * GC 8015ed1c forms g before either copy (8015ed80 and 8015edf8). The same x61 byte is tested at 8015ed24 and 8015ed50.
+ * GC 8015ed1c forms g before either copy (8015ed80 and 8015edf8). The same debug_free_camera byte is tested at 8015ed24 and 8015ed50.
  * GC 8015ed94..8015edb4 scales xyz about a point. Only xyz are set at 8015ee30..8015ee38, and 80181754..80181758 use x,z.
  * GC 8015ee9c forms the link before the tests. Matched 8015a5d4 also uses a local for tests and the member for both calls.
  * GC reuses r27 at 8015ef28 and 8015ef68. Xbox recomputes at 0x2260d and reuses at 0x2273b. The reference spelling is inferred.
@@ -39,34 +39,37 @@ struct V3 {
 #include "include/shared/character.h"
 
 struct Voice {
-    void *x0;
+    void *ax;            /* its AX voice, 0: silent */
     char p4[0x58];
-    f32 x5c;
+    f32 volume;
     char p60[0x18];
-    void *x78;
+    void *owner;
     char p7c[6];
-    u16 x82;
-    u32 x84;
-    u32 x88;
+    u16 delay;
+    union {
+        u32 owner_id;    /* one of a handle: the id of the handle */
+        u32 state;       /* a stream: 1 = still being prepared (8015b440) */
+    };
+    u32 stream_sample;
 };
 struct Ref { Voice *voice; };
 
 extern "C" u8 fn_80264810(Voice *);
 
 struct Link {
-    u32 x0;
-    void *x4;
+    u32 id;
+    void *sound;
     u8 on : 1;
     Ref *ref;
 
-    Link() { x0 = 0; x4 = 0; on = 0; ref = 0; }
+    Link() { id = 0; sound = 0; on = 0; ref = 0; }
     u8 playing() {
         if (ref) {
             Voice *v = ref->voice;
-            u32 id = x0;
+            u32 id = this->id;
             u8 r = 0;
-            if (this == v->x78 && id == v->x84 &&
-                (v->x82 != 0 || (v->x0 != 0 && fn_80264810(v)))) r = 1;
+            if (this == v->owner && id == v->owner_id &&
+                (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
             return r;
         }
         return 0;
@@ -77,10 +80,10 @@ struct Link {
             r = 0;
         } else if (ref) {
             Voice *v = ref->voice;
-            u32 id = x0;
+            u32 id = this->id;
             r = 0;
-            if (this == v->x78 && id == v->x84 &&
-                (v->x82 != 0 || (v->x0 != 0 && fn_80264810(v)))) r = 1;
+            if (this == v->owner && id == v->owner_id &&
+                (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
         } else {
             r = 0;
         }
@@ -92,13 +95,13 @@ struct Mark { V4 pos; Link link; Character *owner; };
 struct Stream4 {
     Ref *ref;
     char p4[0xc];
-    u32 x10;
+    u32 sample;
     u8 active() { return ref ? false : false; }
     u8 playing() {
         u8 r = 0;
         if (ref) {
             Voice *v = ref->voice;
-            if (x10 == v->x88 && (v->x82 != 0 || (v->x0 != 0 && fn_80264810(v)))) r = 1;
+            if (sample == v->stream_sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
         }
         return r;
     }
@@ -106,16 +109,16 @@ struct Stream4 {
 struct Stream8 {
     Ref *ref;
     char p4[8];
-    u32 xc;
+    u32 sample;
     char p10[4];
-    f32 x14;
-    u8 active() { return ref ? ref->voice->x84 == 1 : false; }
+    f32 priority;
+    u8 active() { return ref ? ref->voice->state == 1 : false; }
     u8 playing() {
         u8 r;
         if (ref) {
             Voice *v = ref->voice;
             r = 0;
-            if (xc == v->x88 && (v->x82 != 0 || (v->x0 != 0 && fn_80264810(v)))) r = 1;
+            if (sample == v->stream_sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
         } else {
             r = 0;
         }
@@ -128,9 +131,9 @@ struct Flags7068 {
     u8 x1;
     u8 any() const { u8 r = 0; if (x1 || x0) r = 1; return r; }
 };
-struct Slot { void *x0; };
+struct Slot { void *voice; };
 struct Obj1c { char p0[0x1c]; };
-struct Opts { char p0[0x61]; u8 x61; };
+struct Opts { char p0[0x61]; u8 debug_free_camera; };    /* the debug menu: byte 0x28 + i for item i of the texts at 8031d160 */
 struct State { char p0[0xd0]; u32 xd0; };
 
 extern "C" int Rng_int(int *, int);
@@ -227,7 +230,7 @@ static inline void play_80159da8(int k) {
             SoundTrigger2D_Stop(sda_m6d98);
         }
         sda_m6d98 = s;
-        D_803a9268[2] = s->x14;
+        D_803a9268[2] = s->priority;
         D_803a9240[2] = 0;
         D_803a9254[2] = 0;
         SoundTrigger2D_Play(s);
@@ -249,18 +252,18 @@ extern "C" void SoundSystem_Update(void) {
             if (sda_m6c9c) sda_m6c9c--;
             if (sda_m6c94) {
                 if (CameraShake_IsActive(D_803a871c)) {
-                    if (sda_m6c94->x4) {
+                    if (sda_m6c94->sound) {
                         if (!sda_m6c94->playing()) FxHandle2D_play(sda_m6c94);
                         FxHandle2D_update(sda_m6c94);
                     }
                 } else if (sda_m6c94->playing()) {
                     Voice *v = sda_m6c94->ref->voice;
-                    f32 vol = v->x5c;
+                    f32 vol = v->volume;
                     vol -= 0.01f;
                     if (vol <= 0.0f) {
                         FxHandle2D_stop(sda_m6c94);
                     } else {
-                        v->x5c = vol;
+                        v->volume = vol;
                         SoundVoice_ApplyLevel(v);
                     }
                     Link link;
@@ -274,10 +277,10 @@ extern "C" void SoundSystem_Update(void) {
             mm = fn_80160700(D_80384868);
             M44 *g = &D_8044ac18;
             tr = V3(mm.m[0][3], mm.m[1][3], mm.m[2][3]);
-            if (D_803a64dc.x61) {
+            if (D_803a64dc.debug_free_camera) {
                 sda_m6c88 = 1;
                 sda_m7e10 = 0;
-            } else if (sda_m6c88 && !D_803a64dc.x61) {
+            } else if (sda_m6c88 && !D_803a64dc.debug_free_camera) {
                 sda_m6c88 = 0;
                 sda_m7e10 = 1;
             }
@@ -329,8 +332,8 @@ extern "C" void SoundSystem_Update(void) {
                 LgSnd_Pause();
                 if (D_80448bc0.xd0 && sda_m7068.x1) play_80159da8(0x7e);
             } else {
-                for (u32 j = 0; j < 24; j++) SoundVoice_Stop(sda_m6db4[j]->x0);
-                for (u32 k = 0; k < 4; k++) SoundVoice_Stop(sda_m6dac[k]->x0);
+                for (u32 j = 0; j < 24; j++) SoundVoice_Stop(sda_m6db4[j]->voice);
+                for (u32 k = 0; k < 4; k++) SoundVoice_Stop(sda_m6dac[k]->voice);
             }
         }
         LgSnd_Update();

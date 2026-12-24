@@ -26,33 +26,33 @@ typedef V4 Pos;
 
 
 typedef struct Snd {            /* low-level voice */
-    u32 x0;
+    u32 ax;                     /* its AX voice, 0: silent */
     char p4[0x58];
-    f32 x5c;
+    f32 volume;
     char p60[0x22];
-    u16 x82;
-    int x84;
-    void *x88;
+    u16 delay;
+    int state;
+    void *sample;
 } Snd;
 
-typedef struct H { Snd *x0; } H;
+typedef struct H { Snd *voice; } H;
 
 typedef struct S {              /* stream slot */
     H *q;
     char p4[8];
-    void *xc;
-    void *x10;
-    f32 x14;
-    f32 x18;                    /* full volume */
-    f32 x1c;                    /* current volume */
-    f32 x20;                    /* start volume */
-    f32 x24;                    /* fade time */
+    void *sample2D;             /* the variant that plays: SoundTrigger2D (8017ec84), */
+    void *sample;               /* MusicTrack and SoundTrigger */
+    f32 priority;
+    f32 volume3D;               /* at the place itself */
+    f32 track_volume;           /* current volume */
+    f32 track_full_volume;      /* start volume */
+    f32 track_fade_out;         /* fade time to the stop; +0x28 is the one at the start (8017ec84) */
     char p28[4];
-    f32 x2c;                    /* distance roll-off */
+    f32 falloff;                /* distance roll-off */
     char p30[4];
-    f32 x34;
+    f32 stream_volume;
     char p38[4];
-    f32 x3c;
+    f32 stream_fade_out;
 } S;
 
 typedef struct Cue {            /* returned by the request object */
@@ -63,10 +63,10 @@ typedef struct Cue {            /* returned by the request object */
     u8 nofade : 1;
     u8 f4 : 4;
     char p5[7];
-    u32 xc;
+    u32 sound;                  /* 8015e46c */
     char p10[0xc];
-    f32 x1c;                    /* volume */
-    f32 x20;                    /* roll-off */
+    f32 volume;                 /* volume */
+    f32 falloff;                /* roll-off */
 } Cue;
 
 struct Req {
@@ -89,7 +89,7 @@ extern Lis *sda_m6ca4;
 extern Lis *sda_m6ca0;
 extern u8 sda_m6cf8[5];
 extern R sda_m6630;
-typedef struct Node { S *x0; int x4; struct Node *x8; } Node;
+typedef struct Node { S *source; int x4; struct Node *next; } Node;
 typedef struct Ent { Node *first; int x4; u8 cnt; } Ent;
 typedef struct Tbl { u16 x0; u16 stride; Ent *e; } Tbl;
 extern Tbl sda_m6e08;
@@ -167,11 +167,11 @@ static inline bool qplay(S *s, int cue)
 {
     bool r;
     if (s->q) {
-        Snd *v = s->q->x0;
+        Snd *v = s->q->voice;
         void *id;
         r = false;
-        id = cue ? s->xc : s->x10;
-        if (id == v->x88 && (v->x82 != 0 || (v->x0 != 0 && fn_80264810(v))))
+        id = cue ? s->sample2D : s->sample;
+        if (id == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v))))
             r = true;
         return r;
     }
@@ -184,16 +184,16 @@ static inline bool active(int k)
     if (sda_m6cbd != 0) {
         switch (k) {
         case 0:
-            if (sda_m6d9c) return sda_m6d9c->q ? MusicStream_IsPreparing(sda_m6d9c->q->x0) : false;
+            if (sda_m6d9c) return sda_m6d9c->q ? MusicStream_IsPreparing(sda_m6d9c->q->voice) : false;
             break;
         case 1:
-            if (sda_m6d8c) return sda_m6d8c->q ? MusicStream_IsPreparing(sda_m6d8c->q->x0) : false;
+            if (sda_m6d8c) return sda_m6d8c->q ? MusicStream_IsPreparing(sda_m6d8c->q->voice) : false;
             break;
         case 4:
             if (sda_m6d90) return sda_m6d90->q ? false : false;
             break;
         case 2:
-            if (sda_m6d98) return sda_m6d98->q ? sda_m6d98->q->x0->x84 == 1 : false;
+            if (sda_m6d98) return sda_m6d98->q ? sda_m6d98->q->voice->state == 1 : false;
             break;
         case 3:
             if (sda_m6d94) return sda_m6d94->q ? false : false;
@@ -209,10 +209,10 @@ static inline bool playing(int k)
     if (sda_m6cbd != 0) {
         switch (k) {
         case 0:
-            if (sda_m6d9c) return sda_m6d9c->q ? MusicStream_IsPlaying(sda_m6d9c->q->x0, sda_m6d9c->x10) : false;
+            if (sda_m6d9c) return sda_m6d9c->q ? MusicStream_IsPlaying(sda_m6d9c->q->voice, sda_m6d9c->sample) : false;
             return false;
         case 1:
-            if (sda_m6d8c) return sda_m6d8c->q ? MusicStream_IsPlaying(sda_m6d8c->q->x0, sda_m6d8c->x10) : false;
+            if (sda_m6d8c) return sda_m6d8c->q ? MusicStream_IsPlaying(sda_m6d8c->q->voice, sda_m6d8c->sample) : false;
             return false;
         case 4:
             if (sda_m6d90 && qplay(sda_m6d90, 0)) return true;
@@ -232,24 +232,24 @@ static inline f32 curvol(int k)
     if (sda_m6cbd != 0) {
         switch (k) {
         case 0:
-            if (sda_m6d9c && (sda_m6d9c->q ? MusicStream_IsPlaying(sda_m6d9c->q->x0, sda_m6d9c->x10) : false))
-                return sda_m6d9c->q ? MusicStream_GetVolume(sda_m6d9c->q->x0) : sda_m6d9c->x1c;
+            if (sda_m6d9c && (sda_m6d9c->q ? MusicStream_IsPlaying(sda_m6d9c->q->voice, sda_m6d9c->sample) : false))
+                return sda_m6d9c->q ? MusicStream_GetVolume(sda_m6d9c->q->voice) : sda_m6d9c->track_volume;
             break;
         case 1:
-            if (sda_m6d8c && (sda_m6d8c->q ? MusicStream_IsPlaying(sda_m6d8c->q->x0, sda_m6d8c->x10) : false))
-                return sda_m6d8c->q ? MusicStream_GetVolume(sda_m6d8c->q->x0) : sda_m6d8c->x1c;
+            if (sda_m6d8c && (sda_m6d8c->q ? MusicStream_IsPlaying(sda_m6d8c->q->voice, sda_m6d8c->sample) : false))
+                return sda_m6d8c->q ? MusicStream_GetVolume(sda_m6d8c->q->voice) : sda_m6d8c->track_volume;
             break;
         case 2:
             if (sda_m6d98 && qplay(sda_m6d98, 1))
-                return sda_m6d98->q ? sda_m6d98->q->x0->x5c : sda_m6d98->x1c;
+                return sda_m6d98->q ? sda_m6d98->q->voice->volume : sda_m6d98->track_volume;
             break;
         case 3:
             if (sda_m6d94 && qplay(sda_m6d94, 0))
-                return sda_m6d94->q ? 0.0f : sda_m6d94->x34;
+                return sda_m6d94->q ? 0.0f : sda_m6d94->stream_volume;
             break;
         case 4:
             if (sda_m6d90 && qplay(sda_m6d90, 0))
-                return sda_m6d90->q ? 0.0f : sda_m6d90->x34;
+                return sda_m6d90->q ? 0.0f : sda_m6d90->stream_volume;
             break;
         }
     }
@@ -261,24 +261,24 @@ static inline f32 fadetime(int k)
     if (sda_m6cbd != 0) {
         switch (k) {
         case 0:
-            if (sda_m6d9c && (sda_m6d9c->q ? MusicStream_IsPlaying(sda_m6d9c->q->x0, sda_m6d9c->x10) : false))
-                return sda_m6d9c->x24;
+            if (sda_m6d9c && (sda_m6d9c->q ? MusicStream_IsPlaying(sda_m6d9c->q->voice, sda_m6d9c->sample) : false))
+                return sda_m6d9c->track_fade_out;
             break;
         case 1:
-            if (sda_m6d8c && (sda_m6d8c->q ? MusicStream_IsPlaying(sda_m6d8c->q->x0, sda_m6d8c->x10) : false))
-                return sda_m6d8c->x24;
+            if (sda_m6d8c && (sda_m6d8c->q ? MusicStream_IsPlaying(sda_m6d8c->q->voice, sda_m6d8c->sample) : false))
+                return sda_m6d8c->track_fade_out;
             break;
         case 2:
             if (sda_m6d98 && qplay(sda_m6d98, 1))
-                return sda_m6d98->x24;
+                return sda_m6d98->track_fade_out;
             break;
         case 3:
             if (sda_m6d94 && qplay(sda_m6d94, 0))
-                return sda_m6d94->x3c;
+                return sda_m6d94->stream_fade_out;
             break;
         case 4:
             if (sda_m6d90 && qplay(sda_m6d90, 0))
-                return sda_m6d90->x3c;
+                return sda_m6d90->stream_fade_out;
             break;
         }
     }
@@ -290,19 +290,19 @@ static inline void fadeto(int k, f32 t)
     if (sda_m6cbd != 0) {
         switch (k) {
         case 0:
-            if (sda_m6d9c && sda_m6d9c->q) MusicStream_FadeTo(sda_m6d9c->q->x0, t, 0.0f);
+            if (sda_m6d9c && sda_m6d9c->q) MusicStream_FadeTo(sda_m6d9c->q->voice, t, 0.0f);
             break;
         case 1:
-            if (sda_m6d8c && sda_m6d8c->q) MusicStream_FadeTo(sda_m6d8c->q->x0, t, 0.0f);
+            if (sda_m6d8c && sda_m6d8c->q) MusicStream_FadeTo(sda_m6d8c->q->voice, t, 0.0f);
             break;
         case 2:
-            if (sda_m6d98 && sda_m6d98->q) FadeTo__5VoiceFff(sda_m6d98->q->x0, t, 0.0f);
+            if (sda_m6d98 && sda_m6d98->q) FadeTo__5VoiceFff(sda_m6d98->q->voice, t, 0.0f);
             break;
         case 3:
-            if (sda_m6d94 && sda_m6d94->q) SlideVolumeTo__5VoiceFff(sda_m6d94->q->x0, t, 0.0f);
+            if (sda_m6d94 && sda_m6d94->q) SlideVolumeTo__5VoiceFff(sda_m6d94->q->voice, t, 0.0f);
             break;
         case 4:
-            if (sda_m6d90 && sda_m6d90->q) SlideVolumeTo__5VoiceFff(sda_m6d90->q->x0, t, 0.0f);
+            if (sda_m6d90 && sda_m6d90->q) SlideVolumeTo__5VoiceFff(sda_m6d90->q->voice, t, 0.0f);
             break;
         }
     }
@@ -369,8 +369,8 @@ static inline S *Pick(Tbl *t, int row, int col)
     int i = 0;
     while (n) {
         if (i == r)
-            return n->x0;
-        n = n->x8;
+            return n->source;
+        n = n->next;
         i++;
     }
     return 0;
@@ -385,9 +385,9 @@ static inline void playvariant(int slot, u32 id)
             if (sda_m6cdc != 0) {
                 S *s = Pick(&sda_m6e08, id, 0);
                 sda_m6d8c = s;
-                s->x1c = s->x20;
+                s->track_volume = s->track_full_volume;
                 if (s->q)
-                    MusicStream_SetVolume(s->q->x0, s->x1c);
+                    MusicStream_SetVolume(s->q->voice, s->track_volume);
                 MusicTrack_Prepare(sda_m6d8c, 1000000.0f);
             }
             break;
@@ -417,7 +417,7 @@ void SoundStreams_Update(void)
         }
         SoundTrigger_Update(sda_m6d94, &D_803af458);
     } else if (sda_m6d98 && (qplay(sda_m6d98, 1) ||
-                             (sda_m6d98->q ? sda_m6d98->q->x0->x84 == 1 : false))) {
+                             (sda_m6d98->q ? sda_m6d98->q->voice->state == 1 : false))) {
         listen = 0;
     }
     if (listen && sda_m6cc0 == 0) {
@@ -448,9 +448,9 @@ void SoundStreams_Update(void)
         if (i == 3) {
             if (sda_m6d94 && qplay(sda_m6d94, 0) && sda_m6ca4)
             {
-                f32 full = sda_m6d94->x18;
+                f32 full = sda_m6d94->volume3D;
                 f32 d = camdist(&D_803af458);
-                D_803a9268[i] = full - d * sda_m6d94->x2c;
+                D_803a9268[i] = full - d * sda_m6d94->falloff;
             }
             else
                 D_803a9268[i] = 0.0f;
@@ -458,9 +458,9 @@ void SoundStreams_Update(void)
         if (i == 4) {
             if (sda_m6d90 && (qplay(sda_m6d90, 0) || (sda_m6d90->q ? false : false)))
             {
-                f32 full = sda_m6d90->x18;
+                f32 full = sda_m6d90->volume3D;
                 f32 d = camdist(&D_803af468);
-                D_803a9268[i] = full - d * sda_m6d90->x2c;
+                D_803a9268[i] = full - d * sda_m6d90->falloff;
             }
             else
                 D_803a9268[i] = 0.0f;
@@ -472,9 +472,9 @@ void SoundStreams_Update(void)
         c = rq->info();
         change = 0;
         if (i == 3 || i == 4)
-            vol = c->x1c - camdist(&D_803a90bc[i]) * c->x20;
+            vol = c->volume - camdist(&D_803a90bc[i]) * c->falloff;
         else
-            vol = c->x1c;
+            vol = c->volume;
         if (c->force)
             change = 1;
         if (c->isnew) {
@@ -482,11 +482,11 @@ void SoundStreams_Update(void)
                 if ((c->loop && !active(i)) || !playing(i))
                     change = 1;
             }
-            if (c->xc == D_803a9254[i]) {
+            if (c->sound == D_803a9254[i]) {
                 if ((c->loop && !active(i)) || !playing(i))
                     change = 1;
             }
-            if (c->x0 != D_803a9240[i] && c->xc != D_803a9254[i])
+            if (c->x0 != D_803a9240[i] && c->sound != D_803a9254[i])
                 change = 1;
         }
         retrig = 0;
@@ -552,7 +552,7 @@ void SoundStreams_Update(void)
                     SoundStreams_Play(c->x0, i, &D_803a90bc[i]);
             }
             D_803a9240[i] = c->x0;
-            D_803a9254[i] = c->xc;
+            D_803a9254[i] = c->sound;
             D_803a9218[i] = c;
             D_803a9268[i] = D_803a9290[i];
             D_803a922c[i] = D_803a910c[i];
