@@ -110,7 +110,7 @@ void PlayerInput_Think(PlayerInput *in) {
     if (PlayerInput_TryUse(in)) return;
     PlayerInput_UpdateComboState(in);
     PlayerInput_UpdateTargets(in);
-    if (PowerState_is_guard_active(((void *)in->player->power))) {
+    if (PowerState_is_guard_active(in->player->power)) {
         PlayerInput_UpdateDefence(in);
         return;
     }
@@ -126,7 +126,7 @@ void PlayerInput_Think(PlayerInput *in) {
     if (in->player->activity.data.flags.half.f1) in->combo = 0;
     if (PlayerInput_UpdateDefence(in)) return;
     if (PlayerInput_TryJump(in)) return;
-    if (Rage_is_active(((void *)in->player->power))) {
+    if (Rage_is_active(in->player->power)) {
         if (in->aura.kind && !in->aura.IsAlive()) FxHandle_play(&in->aura, (&in->player->pos.x));
     } else if (in->aura.kind && in->aura.IsAlive()) {
         FxHandle_stop(&in->aura);

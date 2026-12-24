@@ -60,7 +60,7 @@ void PlayerInput_UpdatePowerCharge(O *o) {
     st = PowerState_is_rage_full(o->owner->power);
     k = 0;
     if (o->owner->activity.data.id == 0x20 || o->owner->activity.data.id == 0x2b) k = 1;
-    if ((o->owner->activity.data.flags.half.f1 || k) && Pad_PowerButtonHeld(*(*o->pad)->x0) && PlayerProgress_IsWeaponEnabled(((void *)o->owner->progress), o->owner->weapon_kind)) {
+    if ((o->owner->activity.data.flags.half.f1 || k) && Pad_PowerButtonHeld(*(*o->pad)->x0) && PlayerProgress_IsWeaponEnabled(o->owner->progress, o->owner->weapon_kind)) {
         if (st) {
             PowerState_start_guard(o->owner->power);
             o->power_armed = 1;

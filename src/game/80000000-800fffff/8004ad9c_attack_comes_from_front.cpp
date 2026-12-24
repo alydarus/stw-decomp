@@ -8,8 +8,9 @@
 
 typedef unsigned char u8;
 typedef float f32;
-extern "C" int Character_IsFacingPoint(Character *, Character *, f32);
-extern "C" int attack_comes_from_front(Character *c, Character *from) {
+extern "C" int Character_IsFacingPoint(Character *, const V3 *, f32);
+/* from: a point; 8004b050 and 8004d66c pass the position of the attacker (+0x14), 8017c1a8 a missile, which begins with its position */
+extern "C" int attack_comes_from_front(Character *c, const V3 *from) {
     if (c->health.stats->flags7a.b1 && c->flags5d0.b1 && !c->state30c.b1) return 1;
     return Character_IsFacingPoint(c, from, 0.0f);
 }

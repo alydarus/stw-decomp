@@ -28,7 +28,7 @@ static inline void save(Character *o) {
     o->prev_pos.y = o->pos.y;
     o->prev_pos.z = o->pos.z;
     o->prev_pos.w = o->pos.w;
-    o->x60c = (struct Cell *)(((void *)o->link.cell));
+    o->x60c = (struct Cell *)(o->link.cell);
 }
 static inline void reset2(Character *o, int z) {
     o->attack_target = (struct Character *)(z);
@@ -85,9 +85,9 @@ void Character_Teleport(Character *o, const V4 *p, u8 k) {
         o->pos.w = t.w;
         if (!D_803a64dc.x61) {
             void *g;
-            if (o->char_type == 0) GridElement_exit_triggers_player_at(((void *)o->x60c), o, &o->prev_pos, p);
-            GridElement_exit_triggers_at(((void *)o->x60c), o, &o->prev_pos, p);
-            g = ((void *)o->link.cell);
+            if (o->char_type == 0) GridElement_exit_triggers_player_at(o->x60c, o, &o->prev_pos, p);
+            GridElement_exit_triggers_at(o->x60c, o, &o->prev_pos, p);
+            g = o->link.cell;
             if (o->char_type == 0) GridElement_enter_triggers_player_at(g, o, &o->prev_pos, p);
             GridElement_enter_triggers_at(g, o, &o->prev_pos, p);
         }
@@ -104,7 +104,7 @@ void Character_Teleport(Character *o, const V4 *p, u8 k) {
         gx = (unsigned)(int)(kk + o->pos.x) >> 4;
         gz = (unsigned)(int)(kk + o->pos.z) >> 4;
         cell = &sda_m7538[gx][gz];
-        if (((void *)o->link.cell)) CellLink_MoveTo(&o->link, cell);
+        if (o->link.cell) CellLink_MoveTo(&o->link, cell);
         else CellLink_Insert(&o->link, cell);
         if (o->char_type == 0) GridElement_touch_triggers_player(cell, o, p);
         GridElement_touch_triggers(cell, o, p);

@@ -146,8 +146,8 @@ extern "C" void Character_TakeArrowHit(Character *a, Character *b, const V3 *con
             kind = Impact_ToDeathImpact(kind);
             if (kind == 10 && b->char_type == 0)
                 Score_fatality(b->progress->bar, a->health.stats->experience, a->health.stats->max_health);
-        } else if (((void *)a->combat_mgr)) {
-            fn_800e7404(((void *)a->combat_mgr), b);
+        } else if (a->combat_mgr) {
+            fn_800e7404(a->combat_mgr, b);
         }
     } else {
         kind = 9;

@@ -16,7 +16,7 @@ extern "C" void Character_UpdatePlayer(Character *o) {
     if (chk(o->progress)) { Character_ClearVipMode(o, 1); o->progress->flag = 0; }
     Character_AlertIdleEnemies(o);
     Score_update(o->progress->sub);
-    PowerState_update(((void *)o->power));
+    PowerState_update(o->power);
     if (((Pp *)o->x5f0)) { Q *q = ((Pp *)o->x5f0)->q(); if (q) { fn_8022af2c(q->q160()); } }
     Character_UpdateUsePrompt(o);
 }

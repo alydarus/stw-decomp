@@ -42,7 +42,7 @@ extern "C" void Character_TakeFireDamage(Character *f, Character *t)
     u8 r;
     if (f->flags233.b1 || ((const Fighter *)f)->busy() || f->state30c.b2)
         return;
-    if (((void *)f->power) && (u8)Rage_is_active(((void *)f->power)))
+    if (f->power && (u8)Rage_is_active(f->power))
         return;
     if (!f->flags239.b6 && !f->health.stats->flags78.b3) {
         int n;

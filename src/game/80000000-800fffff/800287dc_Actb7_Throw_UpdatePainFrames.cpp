@@ -5,9 +5,10 @@
  */
 #include "match/ctx.h"
 
-#include "include/w6_types.h"
+#include "include/shared/character.h"
 #include "include/game_enums.h"
 
+struct Skeleton { char p0[0xc]; const void *anim_data[0x184]; };    /* skeleton_generated.h */
 struct PainFrames {
     char p0[0x32];
     u8 count;
@@ -15,9 +16,8 @@ struct PainFrames {
     u8 x37;
 };
 typedef struct Watch {
-    char p0[4];
-    Character *actor;
-    char p8[0x18 - 8]; Character *target; char p1c[0x58 - 0x1c];
+    ActivityData base;
+    char p10[0x18 - 0x10]; Character *target; char p1c[0x58 - 0x1c];
     u8 reached;
     char p59[0x60 - 0x59];
     u8 announced : 1;
@@ -33,20 +33,16 @@ extern "C" void Actb7_Throw_UpdatePainFrames(Watch *w)
 {
     const PainFrames *st;
     s8 i;
-    if (w->actor->char_type == CT_GIGANTES_BOSS && !w->announced) {
-        fn_80204340(D_803af484, 0x82, w->actor);
+    if (w->base.owner->char_type == CT_GIGANTES_BOSS && !w->announced) {
+        fn_80204340(D_803af484, 0x82, w->base.owner);
         w->announced = 1;
     }
-    st = static_cast<const PainFrames *>(w->actor->skeleton->anim_data[w->actor->anim_id]);
+    st = static_cast<const PainFrames *>(w->base.owner->anim.skeleton->anim_data[w->base.owner->anim.clip_id]);
     for (i = 0; i < st->count; i++) {
         u8 bit = 1u << i;
-        if ((w->reached & bit) == 0 && w->actor->anim_time >= 0.05f * st->frame[(u8)i]) {
+        if ((w->reached & bit) == 0 && w->base.owner->anim.time >= 0.05f * st->frame[(u8)i]) {
             w->reached |= bit;
             Actb7_Throw_HurtVictim(w);
         }
     }
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Watch, AT(Watch, actor, Shared_ActivityData, owner));

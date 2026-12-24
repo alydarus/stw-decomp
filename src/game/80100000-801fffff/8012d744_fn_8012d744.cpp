@@ -12,122 +12,9 @@
  * The branch at 8012d958 targets fn_8012ed40. */
 /* GC 8005de00 gives the character stride; 80073078..88 and the distinct base in 8007496c bound the clock. Reviewed by GPT-6.2 Astra. */
 #include "match/ctx.h"
-
-/* 0x14-byte queued event */
-typedef struct {
-    union { void *p; int i; } payload;   /* payload */
-    union { int i; u8 b; } value;      /* value */
-    u8 is_free;                          /* 1 once used */
-    u8 flag;
-    char pa[2];
-    int type;                         /* kind (one bit) */
-    u32 listeners;                        /* bits of the readers that have had it */
-} Ev;
-
-/* ring of ten events */
-typedef struct {
-    Ev ring[10];
-    int posted_types;
-    u32 pump_mask;                        /* kinds accepted */
-    u32 pump_bit;                        /* bit of the current reader */
-    s8 ring_cursor;                         /* read position */
-    u8 ring_live;                         /* count */
-    s8 ring_write;                         /* write position */
-} EvQ;
-
-typedef struct { char p0[8]; EvQ queue; } CombatManager;
-
-static inline u32 evq_accepts(EvQ *q, u32 kind) {
-    kind = q->pump_mask & kind;
-    return kind;
-}
-
-/* advance the read position; 0 once it meets the write position */
-static inline u8 evq_step(EvQ *q) {
-    if (++q->ring_cursor == 10) {
-        q->ring_cursor = 0;
-    }
-    return q->ring_cursor != q->ring_write;
-}
-
-/* this reader has had the event already: mark it used (kind 1) and drop it from the count */
-static inline void evq_retire(EvQ *q, Ev *ev) {
-    ev->is_free = 1;
-    ev->type = 1;
-    ev->flag = 0;
-    q->ring_live--;
-}
-
-/* from the read position, the next unused event this reader has not had and whose kind is accepted */
-static inline Ev *evq_find(EvQ *q) {
-    u8 again;
-
-    do {
-        Ev *ev;
-
-        again = 0;
-        while (q->ring[q->ring_cursor].is_free) {
-            if (!evq_step(q)) {
-                return 0;
-            }
-        }
-        ev = &q->ring[q->ring_cursor];
-        if (ev->listeners & q->pump_bit) {
-            again = 1;
-            evq_retire(q, ev);
-        } else {
-            ev->listeners |= q->pump_bit;
-            if (!evq_accepts(q, q->ring[q->ring_cursor].type)) {
-                again = 1;
-                if (!evq_step(q)) {
-                    return 0;
-                }
-            }
-        }
-    } while (again);
-    return &q->ring[q->ring_cursor];
-}
-
-static inline Ev *evq_first(EvQ *q, u32 bit) {
-    q->ring_cursor = q->ring_write;
-    q->pump_bit = bit;
-    return evq_find(q);
-}
-
-static inline Ev *evq_next(EvQ *q) {
-    if (!evq_step(q)) {
-        return 0;
-    }
-    return evq_find(q);
-}
-
-/* flag byte, first field = bit 0x80 */
-typedef struct {
-    u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1;
-    u8 b3 : 1, b2 : 1, b1 : 1, b0 : 1;
-} F8;
-
-struct Attacker {
-    char p0[0x254];
-    int activityId;
-};
-
-/* battle record of 0x84 bytes (8009f578..8009f580, indexed from 0x803c2e54 and stored at Health+0); the bit names come from
- * include/include/battle_stats_bits.h: BS_CAN_BASH = +0x79 mask 0x01, BS_CAN_KICK = +0x7a mask 0x80 */
-typedef struct {
-    char p0[0x79];
-    struct { u8 : 7; u8 can_bash : 1; } flags79;
-    struct { u8 can_kick : 1; u8 : 7; } flags7a;
-    char p7b[0x84 - 0x7b];
-} BattleStats;
-
-/* the character (0xea0 bytes, constructed by __construct_new_array at 8005de00); its Health starts at +0x310
- * with the battle record pointer; the callees read up to +0x352 (8012ed5c) */
-typedef struct {
-    char p0[0x310];
-    BattleStats *stats;
-    char p314[0xea0 - 0x314];
-} Character;
+#include "match/message_ring.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 typedef struct {
     char p0[0x1c];
@@ -140,7 +27,7 @@ typedef struct {
     char p54[0x68 - 0x54];
     f32 lastType4Arg5Time;
     char p6c[0x74 - 0x6c];
-    F8 flags;
+    Bits8 flags;
     char p75;
     u8 wanted_octant;
 } BlockModule;
@@ -151,65 +38,65 @@ extern Clock D_80360434;
 
 extern "C" void Reset__11BlockModuleFv(BlockModule *);
 extern "C" void Stop__11BlockModuleFv(BlockModule *);
-extern "C" void fn_8012e6ac(BlockModule *, void *, int);
-extern "C" void fn_8012e348(BlockModule *, void *);
-extern "C" void fn_8012ed40(BlockModule *, void *, int);
+extern "C" void fn_8012e6ac(BlockModule *, Character *, int);
+extern "C" void fn_8012e348(BlockModule *, Character *);
+extern "C" void fn_8012ed40(BlockModule *, Character *, int);
 
-static inline int activityId(Attacker *t) {
-    return t->activityId;
+static inline int activityId(Character *attacker) {
+    return attacker->activity.data.id;
 }
 
-static inline u8 can_bash_or_kick(BattleStats *s) {
+static inline u8 can_bash_or_kick(BattleStats *s) { /* battle_stats_bits.h: BS_CAN_BASH, BS_CAN_KICK */
     u8 r = 0;
 
-    if (s->flags79.can_bash || s->flags7a.can_kick) {
+    if (s->flags79.b7 || s->flags7a.b0) {
         r = 1;
     }
     return r;
 }
 
 extern "C" void fn_8012d744(BlockModule *o) {
-    Ev *e;
+    MsgSlot *message;
 
-    for (e = evq_first(&o->manager->queue, 1 << o->moduleId); e != 0; e = evq_next(&o->manager->queue)) {
-        switch (e->type) {
+    for (message = MsgRing_First(&o->manager->ring, 1 << o->moduleId); message != 0; message = MsgRing_Next(&o->manager->ring)) {
+        switch (message->type) {
         case 0x1000:
             Reset__11BlockModuleFv(o);
             Stop__11BlockModuleFv(o);
             break;
         case 8:
-            switch (e->value.i) {
+            switch (message->arg2.kind) {
             case 0:
             case 1:
             case 2:
             case 4:
-                fn_8012e6ac(o, e->payload.p, e->value.i);
+                fn_8012e6ac(o, message->arg.sender, message->arg2.kind);
                 break;
             case 6:
-                if (!o->flags.b4) {
+                if (!o->flags.b3) {
                     break;
                 }
                 /* fall through */
             case 5:
-                fn_8012e348(o, e->payload.p);
+                fn_8012e348(o, message->arg.sender);
                 break;
             }
             break;
         case 0x4000:
-            fn_8012ed40(o, e->payload.p, e->value.i);
+            fn_8012ed40(o, message->arg.sender, message->arg2.kind);
             break;
         case 0x80000:
-            if (can_bash_or_kick(o->owner->stats)) {
-                o->flags.b1 = e->value.b;
-                o->wanted_octant = e->payload.i;
+            if (can_bash_or_kick(o->owner->health.stats)) {
+                o->flags.b6 = message->arg2.on;
+                o->wanted_octant = message->arg.value;
             }
             break;
         case 4:
-            if (e->payload.p != 0 && e->value.i <= 2 && activityId(static_cast<Attacker *>(e->payload.p)) == 0x24) {
+            if (message->arg.sender != 0 && message->arg2.kind <= 2 && activityId(message->arg.sender) == 0x24) {
                 Reset__11BlockModuleFv(o);
                 Stop__11BlockModuleFv(o);
             }
-            if (e->value.i == 5) {
+            if (message->arg2.kind == 5) {
                 o->lastType4Arg5Time = D_80360434.now;
             }
             o->next_time = 0.0f;

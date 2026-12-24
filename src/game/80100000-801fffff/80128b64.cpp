@@ -30,7 +30,7 @@ inline static u8 full(A *a, Character *c)
 }
 
 static inline Character *who(A *a, int i) { return a->owner->enemies.items[i]; }
-static inline float dst(A *a, int i) { return ((float *)a->owner->enemy_dist2.items)[i]; }
+static inline float dst(A *a, int i) { return a->owner->enemy_dist2.items[i]; }
 extern "C" int fn_80128b64(A *a)
 {
   Character *p;

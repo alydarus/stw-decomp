@@ -64,7 +64,7 @@ u8 Character_TakeSimpleDamage(Character *c, int dmg, Character *by)
                 c->kill_flag = 1;
                 c->flags239.b1 = 1;
             }
-            if (c->flags233.b5 && !c->flags233.b3 && !c->order_next->flags.b5 && !c->flags233.b0 && ((void *)c->order_cur))
+            if (c->flags233.b5 && !c->flags233.b3 && !c->order_next->flags.b5 && !c->flags233.b0 && c->order_cur)
                 fn_802229f4(sda_m69c0, c);
             fn_80206810(c->order_next);
         }

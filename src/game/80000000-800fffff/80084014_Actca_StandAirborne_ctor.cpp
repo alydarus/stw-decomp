@@ -32,7 +32,7 @@ Actca_StandAirborne::Actca_StandAirborne(Character *o, const V4 *p) : Activity(o
     v = *p;
     x10 = 1;
     if (o->flags23a.b1) {
-        fn_80206810(((void *)o->order_next));
+        fn_80206810(o->order_next);
         byte().hi.b2 = 1;
         byte().hi.b1 = 1;
         return;

@@ -17,7 +17,7 @@ void Kind_8031B168_DrawShadow(Kind_8031B168 *kind) {
     float matrix[19];
     if (kind->character && kind->character->flags233.b5) {
         if (Character_GetShadowMatrix(kind->character, matrix, &near) & 0xff) {
-            fn_8020e0b4(&kind->display, ((void *)kind->character->anim.bone_matrices), matrix, near);
+            fn_8020e0b4(&kind->display, kind->character->anim.bone_matrices, matrix, near);
         }
     }
 }

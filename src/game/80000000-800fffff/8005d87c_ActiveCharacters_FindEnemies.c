@@ -18,7 +18,7 @@ extern float fabsf_ptr(float *);
 static inline Character *ent(ActiveCharacters *o, u8 k) { return o->sorted[k]; }
 static inline u8 push(Character *e, float v, int id) {
     if (e->enemy_count == e->enemy_max) return 0;
-    ((float *)e->enemy_dist2.items)[e->enemy_count] = v;
+    e->enemy_dist2.items[e->enemy_count] = v;
     { int n = e->enemy_count++; ((int *)e->enemies.items)[n] = id; }
     return 1;
 }

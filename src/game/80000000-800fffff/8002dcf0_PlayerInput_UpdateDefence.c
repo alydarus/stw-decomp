@@ -40,7 +40,7 @@ u8 PlayerInput_UpdateDefence(O *o) {
         o->xc4 = 0.0f;
     }
     if (o->owner->activity.data.flags.half.f1 || f) {
-        if (Pad_ShieldTriggerHeld(*o->pad->x0->x0) || PowerState_is_guard_active(((void *)o->owner->power))) {
+        if (Pad_ShieldTriggerHeld(*o->pad->x0->x0) || PowerState_is_guard_active(o->owner->power)) {
             u8 g;
             HH *hh;
             H *h;
@@ -60,7 +60,7 @@ u8 PlayerInput_UpdateDefence(O *o) {
                 g = 0;
             }
             if (g) {
-                fn_8001ef88(&o->owner->activity.data, ((void *)o->owner->aim_target), 0.0f);
+                fn_8001ef88(&o->owner->activity.data, o->owner->aim_target, 0.0f);
                 return 1;
             }
             if (hh->x4) {

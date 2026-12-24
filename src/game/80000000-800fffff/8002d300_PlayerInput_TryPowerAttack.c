@@ -88,13 +88,13 @@ int PlayerInput_TryPowerAttack(O *o) {
                 Activities_StartPowerAttackRadialSpear(&o->owner->activity.data.flags.byte.hi);
                 o->flags_b8.b2 = 0;
             } else if (mode == 0) {
-                PowerState_enter_rage_mode(((void *)o->owner->power));
+                PowerState_enter_rage_mode(o->owner->power);
                 Activities_StartPowerAttackRadialSword(&o->owner->activity.data.flags.byte.hi);
             } else if (mode == 2) {
-                PowerState_enter_rage_mode(((void *)o->owner->power));
+                PowerState_enter_rage_mode(o->owner->power);
                 Activities_StartPowerAttackRadialAxe(&o->owner->activity.data.flags.byte.hi);
             } else {
-                PowerState_enter_rage_mode(((void *)o->owner->power));
+                PowerState_enter_rage_mode(o->owner->power);
                 Activities_StartPowerAttackRadialTwin(&o->owner->activity.data.flags.byte.hi);
             }
             return 1;
@@ -113,12 +113,12 @@ int PlayerInput_TryPowerAttack(O *o) {
                 float v = 0.4f * Rng_float(&sda_m6630) + 0.4f;
                 void *w = sda_m7708;
                 CombatManager *rr = Member(o->owner, i)->combat_mgr;
-                if (rr->active != 0 && ((void *)rr->owner->power) == 0) {
+                if (rr->active != 0 && rr->owner->power == 0) {
                     u8 t = 0;
                     if (g[1] || sda_m7068[0]) t = 1; /* DOL: [1] through the hoisted pointer (r31), [0] sda-direct (lbz -0x7068(r13) at 0x8002d644) */
                     if (!t) {
-                        fn_80134e9c(((void *)rr->steering), w, v);
-                        fn_80127128(((void *)rr->navigator));
+                        fn_80134e9c(rr->steering, w, v);
+                        fn_80127128(rr->navigator);
                     }
                 }
             }

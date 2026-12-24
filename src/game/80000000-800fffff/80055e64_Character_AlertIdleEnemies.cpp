@@ -37,7 +37,7 @@ extern "C" void Character_AlertIdleEnemies(Character *o) {
     float *py = &v.y;
     float w;
     for (u32 i = 0; i < o->nearby_count; i++) {
-        if (((float *)o->nearby_dist2.items)[i] >= lim) break;
+        if (o->nearby_dist2.items[i] >= lim) break;
         e = o->nearby.items[i];
         if (!e->flags235.b1) continue;
         if (!e->activity.data.flags.half.f1) continue;
@@ -57,7 +57,7 @@ extern "C" void Character_AlertIdleEnemies(Character *o) {
         if (fabsf_ptr(py) <= 4.0f) {
             float d = wrap((float)atan2(pv->x, pv->z) - e->yaw, 6.2831855f);
             if (fabsf_ptr(&d) < 1.5707964f) Character_notify_ai_of_hit(e, o, 1);
-            else if (((float *)o->nearby_dist2.items)[i] < 16.0f && !fn_80040be4(o)) Character_notify_ai_of_hit(e, o, 1);
+            else if (o->nearby_dist2.items[i] < 16.0f && !fn_80040be4(o)) Character_notify_ai_of_hit(e, o, 1);
         }
     }
 }
