@@ -2,7 +2,8 @@
 //CPP
 #include "match/ctx.h"
 
-/* Plays one sound of a sound trigger: picks a sample at random, sets the volume from the distance to the camera.
+/* Plays one sound of a sound trigger: picks a sample at random, sets its priority from the distance to the camera.
+   Names: the voice as in 80264100 and 802643a0, the trigger as SoundTrigger_Init 8017ef58 fills it from the script parser 801841fc.
    CameraDistance works through two named pointers because the DOL keeps the camera point and the difference in
    memory (stores to 0x20(r1) from 0x8017f708 and to 0x10(r1) from 0x8017f728). */
 typedef unsigned char u8;
@@ -57,15 +58,15 @@ struct Matrix { float m[4][4]; };
 struct Voice {
     char p0[0x48];
     Vector at;
-    int x58;
-    float x5c;
+    int flags;
+    float volume;
     char p60[4];
-    float x64;
+    float pitch;
     char p68[8];
-    float x70;
-    float x74;
+    float min_distance;
+    float range;
     char p78[0x82 - 0x78];
-    u16 priority;
+    u16 delay;    /* frames until the start */
     char p84[4];
     void *sample;
 };
@@ -76,7 +77,7 @@ void SoundStream_Play(Voice *, void *sample, int);
 }
 struct Channel {
     Voice *voice;
-    float volume;
+    float priority;
 };
 /* a channel may be missing */
 static inline void Adjust(Channel *c, float a, float b) {
@@ -132,16 +133,16 @@ struct SoundTrigger {
     char pc[4];
     void *chosen;
     int type;
-    float volume;
-    char p1c[4];
-    float x20;
-    float x24;
     float priority;
-    float falloff;
-    int x30;
-    float x34;
+    char p1c[4];
+    float range_sq;
+    float min_distance;
+    float delay;
+    float falloff;    /* of the priority */
+    int flags;
+    float volume;
     char p38[8];
-    float x40;
+    float fade_in;    /* frames */
     void *Pick(int n) {
         Sample *s = sample;
         int i = 0;
@@ -163,10 +164,10 @@ void SoundTrigger::Play(const Vector &at, int kind) {
             else go = 0;
             if (go) {
                 Voice *voice = 0;
-                float loud;
+                float rank;
                 chosen = Pick(Rng_int(&sda_m6630, samples - 1));
-                if (0.0f != falloff) loud = volume - falloff * CameraDistance(at);
-                else loud = volume;
+                if (0.0f != falloff) rank = priority - falloff * CameraDistance(at);
+                else rank = priority;
                 if (channel) {
                     /* the DOL has this block twice, for a held channel and for none (0x8017f82c and 0x8017f878) */
                     type = kind;
@@ -184,20 +185,20 @@ void SoundTrigger::Play(const Vector &at, int kind) {
                     if (channel) voice = channel->voice;
                 }
                 if (voice) {
-                    channel->volume = loud;
-                    voice->x70 = x24;
-                    voice->x74 = My_sqrtf(x20);
-                    voice->x64 = 0.0f;
-                    voice->x5c = x34;
+                    channel->priority = rank;
+                    voice->min_distance = min_distance;
+                    voice->range = My_sqrtf(range_sq);
+                    voice->pitch = 0.0f;
+                    voice->volume = volume;
                     SoundVoice_ApplyLevel(voice);
-                    voice->x58 = x30;
+                    voice->flags = flags;
                     SoundVoice_ApplyLevel(voice);
-                    voice->priority = Round(priority);
-                    Adjust(channel, x40, x34);
+                    voice->delay = Round(delay);
+                    Adjust(channel, fade_in, volume);
                     voice->at = at;
                     void *id = chosen;
                     voice->sample = id;
-                    if (voice->priority == 0) SoundStream_Play(voice, id, 0);
+                    if (voice->delay == 0) SoundStream_Play(voice, id, 0);
                 }
             }
         }
