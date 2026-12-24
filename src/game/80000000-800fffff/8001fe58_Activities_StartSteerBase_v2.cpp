@@ -9,9 +9,9 @@ struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
 struct Owner;
-struct Act05_SteerBase : Activity { Act05_SteerBase(Character *, void *, float); virtual ~Act05_SteerBase(); };    /* constructor 0x80017290 */
-extern "C" void Activities_StartSteerBase_v2(ActivitySlot *slot, f32 x, void *a) {
+struct Act05_SteerBase : Activity { Act05_SteerBase(Character *, int, float); virtual ~Act05_SteerBase(); };    /* constructor 0x80017290 */
+extern "C" void Activities_StartSteerBase_v2(ActivitySlot *slot, f32 x, int anim) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Act05_SteerBase(slot->character, a, x);
+    new (slot->storage) Act05_SteerBase(slot->character, anim, x);
     fn_80022bb8(slot->storage, 0);
 }

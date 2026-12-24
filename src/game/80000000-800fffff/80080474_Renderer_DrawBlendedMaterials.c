@@ -72,9 +72,9 @@ typedef struct H
 } H;
 typedef struct TT
 {
-  int x0;
+  void *positions;    /* 6 bytes each */
   char p4[0xc];
-  int x10;
+  void *colours;      /* 4 bytes each */
   char p14[4];
   u8 x18;
   char p19;
@@ -105,7 +105,7 @@ extern void GXLoadTexObj(S32 *, int);
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxAttrFmt(int, int, int, int, int);
 extern void GXSetVtxDesc(int, int);
-extern void GXSetArray(int, int, int);
+extern void GXSetArray(int, const void *, int);
 extern void PSMTXConcat(void *, void *, void *);
 extern void GXLoadPosMtxImm(void *, int);
 extern void RenderState_SetTevMode(int);
@@ -138,14 +138,14 @@ void Renderer_DrawBlendedMaterials(void)
   u32 i;
   for (i = 0; i < sda_m7434; i++)
   {
-    Mat *mt;
     ME *me;
     L *l;
     S32 **pt;
-    u32 tex0;
+    Mat *mt;
+    void *positions;
     u16 id;
     TT *t;
-    unsigned long tex1;
+    void *colours;
     id = D_idx[i];
     l = D_80367224[id].x0;
     if (0 == l)
@@ -195,22 +195,22 @@ void Renderer_DrawBlendedMaterials(void)
     {
       t = &sda_m7428[((*pt) - D_arr) - 4];
     }
-    tex1 = (t->x1a) ? (t->x10) : (0);
-    tex0 = (t->x18) ? (t->x0) : (0);
+    colours = (t->x1a) ? (t->colours) : (0);
+    positions = (t->x18) ? (t->positions) : (0);
     GXClearVtxDesc();
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
-    GXSetVtxDesc(9, (tex0) ? (3) : (1));
-    if (tex0)
+    GXSetVtxDesc(9, (positions) ? (3) : (1));
+    if (positions)
     {
-      GXSetArray(9, (int)tex0, 6);
+      GXSetArray(9, positions, 6);
     }
     GXSetVtxAttrFmt(0, 0xb, 0, 0, 0);
     GXSetVtxDesc(0xb, 1);
     GXSetVtxAttrFmt(0, 0xd, 1, 3, 0);
-    GXSetVtxDesc(0xd, (tex1) ? (3) : (1));
-    if (tex1)
+    GXSetVtxDesc(0xd, (colours) ? (3) : (1));
+    if (colours)
     {
-      GXSetArray(0xd, tex1, 4);
+      GXSetArray(0xd, colours, 4);
     }
     do
     {

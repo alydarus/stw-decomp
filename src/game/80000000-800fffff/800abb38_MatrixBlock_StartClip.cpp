@@ -22,7 +22,7 @@ struct Clip { V4 *x0; char p4[0xc - 4]; u16 xc; char pe[0x60 - 0xe]; u32 x60; };
 extern "C" {
 s32 MinIntRef(s32 *a, s32 *b);
 void Profiler_AramTransferStarted(void);
-void MatrixBlock_TransferDone(u32 req); /* ARQCallback shape; catalogue: (int) */
+void MatrixBlock_TransferDone(u32 req);    /* the ARQRequest; ar.h declares the callback with u32 */
 }
 
 static inline void post_x20(AnimPlayer *s, int k, int o, int n)
@@ -37,11 +37,11 @@ static inline void post_x20(AnimPlayer *s, int k, int o, int n)
     u16 w = s->stride;
     int size = w * m;
     u32 src = s->source->x60 + w * s->first[k];
-    u32 dst = (u32)s->rows[k];
+    V4 *dst = s->rows[k];
     if (size > 0) {
         size = (size + 0x3ff) & ~0x3ff;
         Profiler_AramTransferStarted();
-        ARQPostRequest((ARQRequest *)s->request, (u32)s, 1, 0, src, dst, size, MatrixBlock_TransferDone);
+        ARQPostRequest((ARQRequest *)s->request, (u32)s, 1, 0, src, (u32)dst, size, MatrixBlock_TransferDone);
     } else {
         s->ready = 0xffff;
     }

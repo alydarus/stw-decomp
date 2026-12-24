@@ -20,7 +20,7 @@ typedef struct S
 typedef struct O
 {
   char pad0[0x3c];
-  int base;
+  const char *base;
 } O;
 typedef struct C C;
 extern char D_8033e328[];
@@ -29,18 +29,18 @@ extern char D_80361bf8[];
 extern C *Memory_Alloc(int, void *, char *, int, int);
 extern C *__ct__13Ent_OBJECTIVEFv(C *);
 extern int EntityManager_find_text_database(O *, int);
-extern int TextManager_FindText(void *, int, int);
-extern void Ent_OBJECTIVE_init(C *, int, int, int, int, int, u8, int, int, int, int, int, int, int, int, int, int);
-static inline int at(O *o, int x) { return o->base + x; }
-static inline int look(O *o, int x, int b) { return TextManager_FindText(D_80361bf8, at(o, x), b); }
+extern char *TextManager_FindText(void *, const char *, int);
+extern void Ent_OBJECTIVE_init(C *, int, char *, const char *, char *, int, u8, int, int, int, int, int, int, int, int, int, int);
+static inline const char *at(O *o, int x) { return o->base + x; }
+static inline char *look(O *o, int x, int b) { return TextManager_FindText(D_80361bf8, at(o, x), b); }
 C *EntLoad_OBJECTIVE(O *o, S **pp)
 {
   C *c;
   S *s;
   u8 f;
-  int k;
+  char *k;
   int b;
-  int p;
+  const char *p;
   s = *pp;
   c = Memory_Alloc(0x64, D_8033e328, &D_8030daf8[0x1c2], 0x33, 4);
   if (c) c = __ct__13Ent_OBJECTIVEFv(c);

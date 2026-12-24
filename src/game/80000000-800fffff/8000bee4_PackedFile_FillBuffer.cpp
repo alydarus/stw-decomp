@@ -6,11 +6,11 @@
 typedef unsigned int u32;
 struct PackFile {
     char p0[4];
-    u32 begin;
-    u32 end;
-    u32 base;
+    char *begin;
+    char *end;
+    char *base;
     char p10[4];
-    u32 cur;
+    char *cur;
     char p18[4];
     virtual void v0();
     virtual void v1();
@@ -33,13 +33,13 @@ struct PackedFile {
     FileRecord *record;
     char *begin;
     char *end;
-    int base;
-    int limit;
-    int cur;
+    char *base;    /* the place in memory that offset 0 of the file would have */
+    char *limit;
+    char *cur;
 };
 extern "C" int MinIntRef(const int *, const int *);
 extern "C" int File_ReadUnaligned(char *, int, FileRecord *);
-extern "C" void CopyBytes(char *, u32, int);
+extern "C" void CopyBytes(char *, const char *, int);
 extern "C" int sda_m7fe0;
 extern "C" int sda_m7fdc;
 extern "C" bool PackedFile_FillBuffer(PackedFile *file);
@@ -48,7 +48,7 @@ bool PackedFile_FillBuffer(PackedFile *file) {
     PackFile *pack = file->record->pack;
     if (pack) {
         bool ok;
-        pack->cur = file->record->packOffset + (file->cur - file->base) + pack->base;
+        pack->cur = pack->base + (file->record->packOffset + (file->cur - file->base));
         if (pack->cur < pack->begin || pack->end <= pack->cur) ok = pack->v6();
         else ok = true;
         if (!ok) return false;
@@ -79,11 +79,11 @@ bool PackedFile_FillBuffer(PackedFile *file) {
     }
     file->record->streamOffset += bytesRead;
     {
-        int shift = file->cur - (int)file->record->buffer;
+        int shift = file->cur - file->record->buffer;
         file->limit -= shift;
         file->base -= shift;
     }
-    file->begin = (char *)(file->cur = (int)file->record->buffer);
+    file->begin = file->cur = file->record->buffer;
     file->end = file->begin + bytesRead;
     return bytesRead != 0;
 }

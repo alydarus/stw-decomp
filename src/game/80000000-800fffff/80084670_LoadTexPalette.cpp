@@ -1,12 +1,13 @@
 /* 80084670 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LoadTexPalette */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/uintptr.h"
 
 typedef unsigned short u16;
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" void *CopyBytes(void *, const void *, u32);
-struct F { int x0; char *x4; char *end; char *xc; int x10; char *cur; u8 x18; char p19[3];
+struct F { int x0; char *x4; char *end; char *base; char *limit; char *cur; u8 x18; char p19[3];
     virtual void v0();
     virtual u8 open(char *, int);
     virtual void v2();
@@ -27,7 +28,7 @@ struct F { int x0; char *x4; char *end; char *xc; int x10; char *cur; u8 x18; ch
         }
     }
     void Rewind() {
-        cur = xc;
+        cur = base;
         if (cur < x4 || end <= cur) v7();
     }
 };
@@ -66,9 +67,9 @@ void OSPanic(const char *, int, const char *, ...);
 extern char D_803115f0[];
 extern char D_80318248[];
 extern char D_802f3a00[];
-static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->x10 = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
-struct A { char p[8]; u32 x8; char p0c[0x23 - 0xc]; u8 x23; };
-struct B { char p[2]; u8 x2; char p3[5]; u32 x8; };
+static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->limit = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
+struct A { char p[8]; char *data; char p0c[0x23 - 0xc]; u8 x23; };
+struct B { char p[2]; u8 x2; char p3[5]; char *data; };
 struct P { A *a; B *b; };
 struct H { u32 x0; u32 x4; P *x8; };
 struct O { H *x0; };
@@ -76,16 +77,16 @@ static inline void fix(H *h) {
     u16 i;
     for (i = 0; i < h->x4; i++) {
         if (h->x8[i].a) {
-            h->x8[i].a = (A *)((u32)h + (u32)h->x8[i].a);
+            h->x8[i].a = (A *)((char *)h + (uintptr)h->x8[i].a);
             if (!h->x8[i].a->x23) {
-                h->x8[i].a->x8 = (u32)h + h->x8[i].a->x8;
+                h->x8[i].a->data = (char *)h + (uintptr)h->x8[i].a->data;
                 h->x8[i].a->x23 = 1;
             }
         }
         if (h->x8[i].b) {
-            h->x8[i].b = (B *)((u32)h + (u32)h->x8[i].b);
+            h->x8[i].b = (B *)((char *)h + (uintptr)h->x8[i].b);
             if (!h->x8[i].b->x2) {
-                h->x8[i].b->x8 = (u32)h + h->x8[i].b->x8;
+                h->x8[i].b->data = (char *)h + (uintptr)h->x8[i].b->data;
                 h->x8[i].b->x2 = 1;
             }
         }
@@ -99,12 +100,12 @@ extern "C" void LoadTexPalette(O *o, const char *name) {
     __ct__10UNI_STRINGFPCc(&tmp, name);
     ((F *)fb)->open(c_str__10UNI_STRINGFv(&tmp), 0);
     __dt__10UNI_STRINGFv(&tmp, -1);
-    o->x0 = (H *)Memory_Alloc((((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f, D_80318248, "gc_texture_file.cpp", 0x98, 0x20);
-    ((F *)fb)->Read(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
-    DCFlushRange(o->x0, (((F *)fb)->x10 - (int)((F *)fb)->xc + 0x1f) & ~0x1f);
+    o->x0 = (H *)Memory_Alloc((((F *)fb)->limit - ((F *)fb)->base + 0x1f) & ~0x1f, D_80318248, "gc_texture_file.cpp", 0x98, 0x20);
+    ((F *)fb)->Read(o->x0, (((F *)fb)->limit - ((F *)fb)->base + 0x1f) & ~0x1f);
+    DCFlushRange(o->x0, (((F *)fb)->limit - ((F *)fb)->base + 0x1f) & ~0x1f);
     h = o->x0;
     if (h->x0 != 0x20af30) OSPanic("gc_texture_file.cpp", 0x52, "invalid version number for texture palette");
-    h->x8 = (P *)((u32)h->x8 + (u32)h);
+    h->x8 = (P *)((uintptr)h->x8 + (uintptr)h);
     fix(h);
     __dt__10PackedFileFv((F *)fb, -1);
 }
