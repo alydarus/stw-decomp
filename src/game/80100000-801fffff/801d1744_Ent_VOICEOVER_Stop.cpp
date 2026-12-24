@@ -46,3 +46,8 @@ extern "C" void Radar_UnmarkSpeaker(int *, Entity *);
 extern "C" void Ent_VOICEOVER_Stop(VoiceOver *v) {
     if (sda_m6888 == v && v->show_speaker && v->speaker) Radar_UnmarkSpeaker(&sda_m7504->speaker_slots, v->speaker);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
+    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AT(Entity, flags12, Shared_Entity, ent_flags));

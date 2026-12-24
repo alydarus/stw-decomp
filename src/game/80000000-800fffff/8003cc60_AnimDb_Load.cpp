@@ -3,6 +3,7 @@
    animations and reference counts (set up by 8003f8ec). Load: reads DATA/ANIMS/<name>.ANM into the table. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/battle_stats.h"
 
 /* DOL evidence for the unusual spots:
    +0x374 addi r21,r1,0x34 / +0x3b8 lwz r12,0x1c(r21): only the flags read keeps the file address in a register = pointer local p in ReadHeader
@@ -62,7 +63,6 @@ void fn_80007d68(WStr *, const char *);
 char *fn_80008ab0(WStr *);
 void WString_dtor(WStr *, int);
 }
-struct V3 { f32 x, y, z; };
 static inline void operator+=(V3 &a, const V3 &b) {
     a.x += b.x;
     a.y += b.y;
@@ -107,7 +107,6 @@ struct Anim {
     }
 };
 struct Db { Anim **anims; u8 *refs; };
-struct Cfg { char p[0x7c]; f32 scale; char p80[4]; };
 void *operator new(size_t, const char *, const char *, int, int);
 extern "C" {
 void fn_80268d78(void *);
@@ -130,7 +129,7 @@ void fn_8003f400(Anim *, f32);
 extern char D_803147e0[];
 extern char **sda_m7788;     /* animation names */
 extern int sda_m61a0;        /* heap alignment */
-extern Cfg D_803c2e54[];
+extern BattleStats D_803c2e54[];
 extern f32 D_804782E0[16];
 static const char *const pre_[] = {
 "PIXEL_FORMAT_555 ",
@@ -1781,7 +1780,7 @@ extern "C" Anim *AnimDb_Load(Db *db, short idx, int cfg) {
                 else if (fn_802cd05c(m, "ANIM_METADATA_GET_OFF_LADDER")) AnimMeta_parse_get_off_ladder(a, m, idx);
                 else if (fn_802cd05c(m, "ANIM_METADATA_NO_CHECKS")) AnimMeta_parse(a, m, idx, 0);
                 else if (fn_802cd05c(m, "ANIM_METADATA")) AnimMeta_parse(a, m, idx, 1);
-                if (fn_802cd05c(m, "SCALED")) { Cfg *c = &D_803c2e54[cfg]; fn_8003f400(a, c->scale); }
+                if (fn_802cd05c(m, "SCALED")) { BattleStats *c = &D_803c2e54[cfg]; fn_8003f400(a, c->character_scale); }
                 fn_80268d78(m);
             }
             db->refs[idx]++;

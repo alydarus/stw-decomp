@@ -46,12 +46,13 @@ struct V4 {
     }
     f32 Len() const { return My_sqrtf(LenSq()); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/path_body.h"
 struct Link { s16 from, to; f32 cost; };
 struct Heap { u32 n; Link e[1]; };
 struct Edge { int to; f32 cost; u8 open; };
 struct Node { V4 pos; char p10[0x1a - 0x10]; u8 b80 : 1, b7f : 7; char p1b[0x20 - 0x1b]; };
 struct Mark { char p0[0x2c]; };
-struct Path { Heap *heap; char p4[0x40 - 4]; V4 start; V4 goal; };
 struct Stats { char p0[0x13904]; u16 count; };
 
 extern "C" {
@@ -61,31 +62,31 @@ extern Node *sda_m733c;
 Link PathQueue_PopCheapest(Heap *);
 void PathMark_ClearOpen(Mark *);
 f32 PathMark_GetCost(Mark *);
-u8 Path_IsGoalNode(Path *, s16);
-void Path_BuildFromNode(Path *, s16);
-Edge *fn_80085450(Path *, s16);
+u8 Path_IsGoalNode(PathBody *, s16);
+void Path_BuildFromNode(PathBody *, s16);
+Edge *fn_80085450(PathBody *, s16);
 u8 PathMark_IsClosed(Mark *);
 u8 PathMark_IsOpen(Mark *);
-int PathQueue_FindNode(Path *, s16, Link *);
+int PathQueue_FindNode(PathBody *, s16, Link *);
 void Set__6ValuesFf(Mark *, f32);
 void PathMark_SetOpen(Mark *);
-u8 Path_PushLink(Path *, Link *);
+u8 Path_PushLink(PathBody *, Link *);
 void PathQueue_SiftUp(Heap *, Link *, int);
 void PathMark_SetClosed(Mark *);
-u8 fn_800853b0(Path *, Link *);
-u8 Path_BuildToNearest(Path *);
-int Path_StepSearch(Path *o, int *steps);
+u8 fn_800853b0(PathBody *, Link *);
+u8 Path_BuildToNearest(PathBody *);
+int Path_StepSearch(PathBody *o, int *steps);
 }
 static inline Node *GetNode(int i) { return &sda_m733c[i]; }
 static inline Mark *GetMark(int i) { return &sda_m73c0[i]; }
 static inline bool IsEmpty(Heap *h) { return h->n == 0; }
 
-int Path_StepSearch(Path *o, int *steps)
+int Path_StepSearch(PathBody *o, int *steps)
 {
     u8 full = 0;
     // the DOL keeps the empty test as a value (cntlzw / rlwinm. at 800851e8); with ! it is one word shorter
-    while (IsEmpty(o->heap) == false) {
-        Link cur = PathQueue_PopCheapest(o->heap);
+    while (IsEmpty(((Heap *)o->x0)) == false) {
+        Link cur = PathQueue_PopCheapest(((Heap *)o->x0));
         f32 base = 0.0f;
         if (cur.to != -1) {
             PathMark_ClearOpen(GetMark(cur.to));
@@ -119,7 +120,7 @@ int Path_StepSearch(Path *o, int *steps)
                     break;
                 }
             } else {
-                PathQueue_SiftUp(o->heap, &next, slot);
+                PathQueue_SiftUp(((Heap *)o->x0), &next, slot);
             }
         }
         if (cur.to != -1) PathMark_SetClosed(GetMark(cur.to));

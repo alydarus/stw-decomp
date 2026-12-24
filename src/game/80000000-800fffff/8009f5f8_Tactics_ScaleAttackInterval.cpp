@@ -4,11 +4,8 @@
    The stats fields are named after the keywords that fill them (include/include/battlestats_generated.h; the texts are in
    the keyword table of the DOL). */
 #include "match/ctx.h"
+#include "include/shared/battle_stats.h"
 
-struct BattleStats {
-    char p0[0x5a];
-    u8 attack_interval_time;    /* ATTACK_INTERVAL_TIME */
-};
 struct Tactics {
     BattleStats *stats;
     char p4[0x40 - 0x4];

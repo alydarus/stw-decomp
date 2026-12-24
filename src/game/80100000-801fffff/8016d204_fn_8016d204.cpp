@@ -1,6 +1,7 @@
 /* 8016d204 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8016d204 */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/battle_stats.h"
 
 /* Loads battle.txt: registers the name tables of battle_consts.cpp, clears a field of every record, then reads the file.
    The whole .data section is the DOL's, in its order: pixelFormatName 0x80325728, constFile 0x80325770 (its text names
@@ -405,11 +406,10 @@ static Name attackName[63] = {
     { "", 0, false },
 };
 extern "C" NameTable sda_m6ba8, sda_m6ba0, sda_m6b98, sda_m6b90;
-struct Battle { char p0[0x80]; u16 x80; char p82[2]; };    /* 0x84 bytes each */
 extern "C" void NameHashTable_Init(NameTable *, Name *);
-extern "C" void fn_8016c8c0(Battle *, const char *);
+extern "C" void fn_8016c8c0(BattleStats *, const char *);
 extern "C" void Debug_Printf(const char *, ...);
-extern "C" void fn_8016d204(Battle *battle) {
+extern "C" void fn_8016d204(BattleStats *battle) {
     static bool registered = false;
     if (!registered) {
         NameHashTable_Init(&sda_m6ba8, valueName);
@@ -419,7 +419,7 @@ extern "C" void fn_8016d204(Battle *battle) {
         registered = true;
     }
     for (signed char i = 0; i < 0x57; i++)
-        battle[(u16)i].x80 = 0;    /* the index is taken as u16: clrlwi at 0x8016d294 */
+        battle[(u16)i].keyword_count = 0;    /* the index is taken as u16: clrlwi at 0x8016d294 */
     fn_8016c8c0(battle, "battle.txt");
     Debug_Printf("Time taken to load battle_data: %d\n", 0);
 }

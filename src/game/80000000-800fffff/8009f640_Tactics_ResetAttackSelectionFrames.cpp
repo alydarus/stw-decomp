@@ -3,11 +3,8 @@
    The stats fields are named after the keywords that fill them (include/include/battlestats_generated.h; the texts are in
    the keyword table of the DOL). */
 #include "match/ctx.h"
+#include "include/shared/battle_stats.h"
 
-struct BattleStats {
-    char p0[0x75];
-    u8 attack_selection_num_frames;    /* ATTACK_SELECTION_NUM_FRAMES */
-};
 struct Tactics {
     BattleStats *stats;
     char p4[0x41 - 0x4];

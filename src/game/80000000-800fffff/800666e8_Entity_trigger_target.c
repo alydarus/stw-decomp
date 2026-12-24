@@ -2,16 +2,13 @@
  * EntityManager_trigger (80066f40) on the entity whose number is at +4, with the caller's entity as the argument; Entity_trigger_self (800666ac) does
  * the same with the entity itself as the argument. */
 #include "match/ctx.h"
+#include "include/shared/entity.h"
 
-typedef struct Entity {
-    void *vtable;
-    u16 target_id;
-} Entity;
 typedef struct EntityManager EntityManager;
 
 extern EntityManager D_8035b330;
 void EntityManager_trigger(EntityManager *, u32 id, void *who);
 
 void Entity_trigger_target(const Entity *e, void *who) {
-    if (e->target_id != 0) EntityManager_trigger(&D_8035b330, e->target_id, who);
+    if (e->id != 0) EntityManager_trigger(&D_8035b330, e->id, who);
 }

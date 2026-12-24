@@ -1,10 +1,10 @@
 /* 800e8bf0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e8bf0 */
 #include "match/ctx.h"
-typedef struct { char p[0x2c]; float x2c; char p30[0x7c - 0x30]; float x7c; char p80[4]; } G;
+#include "include/shared/battle_stats.h"
+#include "include/shared/anim_player.h"
 typedef struct { char p[8]; float x8; char pc[0x28 - 0xc]; float x28; char p2c[0x30 - 0x2c]; u8 b30h : 1; u8 b30 : 7; char p31[0x34 - 0x31]; float x34; float x38; } X;
 typedef struct { char p[0x38]; float x38; } P;
-typedef struct { char p[0xc]; X *xc[0x50]; char p14c[0x15c - 0x14c]; P *x15c; char p160[0x61c - 0x160]; int x61c; } A;
-typedef struct { char p[0xa8]; A *xa8; } T;
+typedef struct Skeleton { char p[0xc]; X *xc[0x50]; char p14c[0x15c - 0x14c]; P *x15c; char p160[0x61c - 0x160]; int x61c; } Skeleton;
 typedef struct {
     u8 b0;
     u8 b1;
@@ -23,22 +23,22 @@ typedef struct {
     float x48[10];
     float x70[10];
 } S;
-extern G D_803c2e54[];
-void fn_800e8bf0(S *s, T *t) {
+extern BattleStats D_803c2e54[];
+void fn_800e8bf0(S *s, AnimPlayer *t) {
     float tmp[10]; /* ORIGINAL READS UNSET VALUE: tmp[j] is read (s->x10 += tmp[j], x48[j] = tmp[j]) without being set when h2a&0x20 and id is not 0x38/0x39 (that path also reads p->x38 with p = 0) (fix for PC port) */
     float cnt;
-    G *g;
+    BattleStats *g;
     float *pa, *pb;
     short i;
     if (s->b0) return;
     {
-        int k = t->xa8->x61c;
+        int k = t->skeleton->x61c;
         s->x1c = k;
         s->b0 = 1;
         s->b1 = 0;
         g = &D_803c2e54[k];
-        pa = &g->x7c;
-        pb = &g->x2c;
+        pa = &g->character_scale;
+        pb = &g->attack_speed;
     }
     s->x4 = 0.0f;
     s->x10 = 0.0f;
@@ -49,7 +49,7 @@ void fn_800e8bf0(S *s, T *t) {
         X *x;
         s->b3e[j] = 0xff;
         id = j + 0x31;
-        x = t->xa8->xc[id];
+        x = t->skeleton->xc[id];
         if (x) {
             if (s->h2a[j] != 1) {
                 if (x->b30 == 1) {
@@ -63,7 +63,7 @@ void fn_800e8bf0(S *s, T *t) {
                             tmp[j] = 5.5f;
                         case 0x39:
                             *(float *)((char *)tmp + j * sizeof(float)) = 9.0f;
-                            p = t->xa8->x15c;
+                            p = t->skeleton->x15c;
                         }
                         s->x70[j] += p->x38;
                     } else if (x->b30 == 1) {

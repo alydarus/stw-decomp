@@ -4,32 +4,26 @@
  * At 800665b8 the const node supplies +0xc before LR is saved; 800665c8/dc materialise the integer result.
  * 80066998 returns 0/1; all 24 direct callers test the low byte (e.g. 800669f0). Both callers are real retail bodies. */
 #include "match/ctx.h"
+#include "include/shared/entity.h"
 
-struct N80066434 {
-    char p0[0xc];
-    N80066434 *xc;
-    char p10[2];
-    u8 x12_0 : 1;
 
-};
-
-extern "C" inline u8 fn_80066434(N80066434 *node) {
-    if (node->xc && !fn_80066434(node->xc)) {
+extern "C" inline u8 fn_80066434(Entity *node) {
+    if (node->parent && !fn_80066434(node->parent)) {
         return 0;
     }
-    return node->x12_0;
+    return node->ent_flags.b0;
 }
 
-extern "C" u8 Entity_parent_allows(N80066434 *n) {
-    if (n->xc && !fn_80066434(n->xc)) {
+extern "C" u8 Entity_parent_allows(Entity *n) {
+    if (n->parent && !fn_80066434(n->parent)) {
         return 0;
     }
     return 1;
 }
 
-extern "C" int Entity_is_parent_enabled(const N80066434 *n) {
+extern "C" int Entity_is_parent_enabled(const Entity *n) {
     int r = 0;
-    if (!n->xc || fn_80066434(n->xc)) {
+    if (!n->parent || fn_80066434(n->parent)) {
         r = 1;
     }
     return r;

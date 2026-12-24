@@ -15,6 +15,7 @@
    the DOL. Entry is read both as fields and as two words (union, compiler-specific in C++): the DOL swaps two words
    (0x8008d838-854, 0x8008d1d0-1ec). */
 #include "match/ctx.h"
+#include "include/shared/path_body.h"
 
 struct Path_8008d79c {
     s16 m[25];
@@ -40,17 +41,6 @@ struct Cache_8008d79c {
     s16 top;
 };
 
-struct Walker_8008d79c {
-    char p0[0xc];
-    Path_8008d79c path;
-    char p3e[0x62 - 0x3e];
-    s16 x62;
-    s16 x64;
-    s16 x66;
-    s16 x68;
-    s16 x6a;
-    u8 x6c;
-};
 
 extern "C" Cache_8008d79c *D_80477dc4;
 
@@ -84,7 +74,7 @@ static inline Entry_8008d79c *lookup(Cache_8008d79c *c, int x, int y, u32 home) 
     return e;
 }
 
-static inline int load_cached(s16 a, s16 b, Walker_8008d79c *q) {
+static inline int load_cached(s16 a, s16 b, PathBody *q) {
     Cache_8008d79c *t = D_80477dc4;
     int hash = 7 * b + a;
     Entry_8008d79c *e = lookup(t, a, b, hash & 0x3ff);
@@ -96,18 +86,18 @@ static inline int load_cached(s16 a, s16 b, Walker_8008d79c *q) {
     q->x64 = a;
     q->x66 = b;
     q->x68 = -1;
-    q->x6c = 1;
+    q->busy = 1;
     q->x6a = n;
-    q->path[0] = a;
+    (*(Path_8008d79c *)&q->waypoints)[0] = a;
     int m = n - 1;
-    q->path[m] = b;
+    (*(Path_8008d79c *)&q->waypoints)[m] = b;
     for (int j = 1; j < n - 1; j++) {
-        q->path[j] = t->data[base];
+        (*(Path_8008d79c *)&q->waypoints)[j] = t->data[base];
         base++;
     }
     return 1;
 }
 
-extern "C" bool PathCache_Load(s16 a, s16 b, Walker_8008d79c *q) {
+extern "C" bool PathCache_Load(s16 a, s16 b, PathBody *q) {
     return load_cached(a, b, q) == 1;
 }

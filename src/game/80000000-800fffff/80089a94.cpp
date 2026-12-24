@@ -1,33 +1,28 @@
 /* 80089a94 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80089a94 */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/path_body.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
-struct Pad {
-    char p0[0x62];
-    s16 left;
-    char p64[6];
-    s16 right;
-    char p6c[0x76 - 0x6c];
-    u8 a0 : 1, on : 1, a2 : 1, a3 : 1, a4 : 1, leftHeld : 1, leftDown : 1, rightHeld : 1;
-    u8 rightDown : 1;
-    int IsOn() const { return on; }
-    int IsLeftHeld() const { return leftHeld; }
-    int IsRightHeld() const { return rightHeld; }
-    int IsLeftDown() const { return leftDown; }
-    int IsRightDown() const { return rightDown; }
+/* functions of this file on the shared PathBody */
+struct Pad : PathBody {
+    int IsOn() const { return flags76.b1; }
+    int IsLeftHeld() const { return flags76.b5; }
+    int IsRightHeld() const { return flags76.b7; }
+    int IsLeftDown() const { return flags76.b6; }
+    int IsRightDown() const { return flags77.b0; }
 };
-extern "C" void fn_80089a94(Pad *p);
-void fn_80089a94(Pad *p) {
-    if (p->IsOn() && p->IsLeftHeld()) {
-        p->leftDown = !p->left;
-        p->leftHeld = !p->IsLeftDown();
+extern "C" void fn_80089a94(PathBody *p);
+void fn_80089a94(PathBody *p) {
+    if (((const Pad *)p)->IsOn() && ((const Pad *)p)->IsLeftHeld()) {
+        p->flags76.b6 = !p->x62;
+        p->flags76.b5 = !((const Pad *)p)->IsLeftDown();
     }
-    if (p->IsOn() && p->IsRightHeld()) {
-        p->rightDown = !p->right;
-        p->rightHeld = !p->IsRightDown();
+    if (((const Pad *)p)->IsOn() && ((const Pad *)p)->IsRightHeld()) {
+        p->flags77.b0 = !p->x6a;
+        p->flags76.b7 = !((const Pad *)p)->IsRightDown();
     }
 }

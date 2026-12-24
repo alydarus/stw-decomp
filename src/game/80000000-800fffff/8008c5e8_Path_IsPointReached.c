@@ -5,21 +5,10 @@
    2*r on x and z and within 1.0 on y (a->y + 1.0 against b->y); x/z near but y far calls Path_SetGoal(path, &path->goalPosition, 0);
    x/z far returns bit 0x20 of +0x76. Constants checked in .sdata2: 2.0f (r2-0x6d44), 1.0f (r2-0x6d78).
    8008cbc8 reads its second argument at +0, +4, +8 and +0xc, stores those four floats in the owner, and writes owner+0xb0. It uses the low byte of r5.  */
+#include "include/shared/path_body.h"
 typedef unsigned char u8;
 typedef float f32;
-typedef struct B8 {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-} B8;
-typedef struct V3 { f32 x, y, z; } V3;
-typedef struct V4 { f32 x, y, z, w; } V4;
-typedef struct Path {
-    char p0[0x76];
-    B8 f76;
-    char p77[0x98 - 0x77];
-    V4 goalPosition;
-    char pa8[0xb4 - 0xa8];
-} Path;
-void Path_SetGoal(Path *path, const V4 *p, u8 n);
+void Path_SetGoal(PathBody *path, const V4 *p, u8 n);
 static inline u8 near(f32 x, f32 c, f32 k)
 {
     u8 t = 0;
@@ -36,7 +25,7 @@ static inline u8 near_xz(const V3 *a, const V3 *b, f32 k)
     }
     return hit;
 }
-u8 Path_IsPointReached(Path *path, const V3 *a, const V3 *b, f32 r)
+u8 Path_IsPointReached(PathBody *path, const V3 *a, const V3 *b, f32 r)
 {
     u8 res = 0;
     f32 k = 2.0f * r;
@@ -44,9 +33,9 @@ u8 Path_IsPointReached(Path *path, const V3 *a, const V3 *b, f32 r)
         if (near(1.0f + a->y, b->y, 1.0f)) {
             res = 1;
         } else {
-            Path_SetGoal(path, &path->goalPosition, 0);
+            Path_SetGoal(path, &path->goal_position, 0);
         }
-    } else if (path->f76.b20) {
+    } else if (path->flags76.b2) {
         res = 1;
     }
     return res;

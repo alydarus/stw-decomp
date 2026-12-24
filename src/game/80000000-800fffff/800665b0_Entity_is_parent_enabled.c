@@ -2,11 +2,8 @@
  * parent at +0xc: the loader 80067ad0 turns the entity number there into a pointer. 80066434 reads the bit Entity_set_enabled stores, for the
  * entity and its parents. True without a parent. */
 #include "match/ctx.h"
+#include "include/shared/entity.h"
 
-typedef struct Entity {
-    char p0[0xc];
-    struct Entity *parent;
-} Entity;
 
 extern u8 fn_80066434(Entity *);    /* enabled, and all its parents too */
 

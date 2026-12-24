@@ -51,3 +51,8 @@ struct Ent_BALLISTA3 : Entity_803301E8 {    /* vtable 0x8032E4C4 */
 Ent_BALLISTA3::~Ent_BALLISTA3() {
     delete child;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Entity, id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
+    AT(Entity, parent, Shared_Entity, parent) && AT(Entity, x10, Shared_Entity, set_control_id) && AFTER(Entity, x10, Shared_Entity, ent_flags));

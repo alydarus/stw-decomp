@@ -15,6 +15,8 @@ struct V3 {
     V3() {}
     V3(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
 };
+#define SHARED_OWN_V3
+#include "include/shared/path_body.h"
 
 struct Near {
     u16 id;
@@ -26,10 +28,6 @@ struct Point {
     char pc[0x14];
 };
 
-struct Obj {
-    char p0[0x76];
-    u8 x76;
-};
 
 struct Stats {
     char p0[0x13904];
@@ -43,9 +41,9 @@ extern "C" void *sda_m7538;
 extern "C" Stats D_8038f4f4;
 extern "C" u8 Grid_RayBlockedBothSides(void *, const V3 *, const V3 *, f32, int *);
 
-extern "C" int Path_FindReachableGoalNode(Obj *o, const V3 *origin, const V3 *p, int *budget, f32 r)
+extern "C" int Path_FindReachableGoalNode(PathBody *o, const V3 *origin, const V3 *p, int *budget, f32 r)
 {
-    if (sda_m734c && (o->x76 & 1))
+    if (sda_m734c && (WHOLE_BYTE(o->flags76) & 1))
         return sda_m7354[0].id;
     for (u32 i = 0; i < sda_m734c; i++) {
         Near *n = &sda_m7354[i];

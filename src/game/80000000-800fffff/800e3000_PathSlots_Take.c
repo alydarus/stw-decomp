@@ -20,3 +20,7 @@ s8 PathSlots_Take(Pool *pool, Walker *walker) {
     }
     return -1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Walker, AT(Walker, a, Shared_PathBody, x0) && AT(Walker, x4, Shared_PathBody, x4) && AT(Walker, slot, Shared_PathBody, x94));

@@ -11,30 +11,20 @@
  * GC 8008e8b0 calls fn_80206100 at 80206100.
  */
 #include "match/ctx.h"
+#include "include/shared/battle_stats.h"
 
 extern "C" {
 
-typedef struct {
-    u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1;
-    u8 b3 : 1, b2 : 1, b1 : 1, b0 : 1;
-} F8;
 
 /* 0x84-byte entry */
-typedef struct {
-    char p0[0x7c];
-    f32 x7c;
-    char p80[2];
-    F8 x82;
-    char p83[0x84 - 0x83];
-} E8008e874;
 
-extern E8008e874 D_803c2e54[];
+extern BattleStats D_803c2e54[];
 extern s32 D_80479650;
 extern f32 Rng_float(s32 *seed);
 
 void CharacterKind_GetScale(void *o, int i, f32 *out) {
-    *out = D_803c2e54[i].x7c;
-    if (D_803c2e54[i].x82.b7) {
+    *out = D_803c2e54[i].character_scale;
+    if (D_803c2e54[i].flags82.b0) {
         *out *= 1.0f + 2.0f * (0.05f * Rng_float(&D_80479650)) - 0.05f;
     }
 }

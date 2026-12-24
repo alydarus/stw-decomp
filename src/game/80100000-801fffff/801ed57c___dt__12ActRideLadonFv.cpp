@@ -23,3 +23,8 @@ struct Order_803145bc : Order { virtual void Trigger(Entity *who); /* 0x8002eb34
     virtual ~Order_803145bc() {} };
 struct ActRideLadon : Order_803145bc { virtual ~ActRideLadon(); };
 ActRideLadon::~ActRideLadon() {}
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, id, Shared_Entity, id) && AT(Entity, x6, Shared_Entity, uid) && AT(Entity, x8, Shared_Entity, x8) &&
+    AT(Entity, parent, Shared_Entity, parent));

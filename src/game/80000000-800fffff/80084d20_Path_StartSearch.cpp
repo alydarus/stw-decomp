@@ -50,12 +50,13 @@ struct V4 {
     }
     f32 Len() const { return My_sqrtf(LenSq()); }
 };
+#define SHARED_OWN_V4
+#include "include/shared/path_body.h"
 struct Link { s16 from, to; f32 cost; };
-struct Path { char p0[0x40]; V4 start; V4 goal; };
 
-extern "C" void Path_PushLink(Path *, Link *);
+extern "C" void Path_PushLink(PathBody *, Link *);
 
-extern "C" void Path_StartSearch(Path *o, V4 *__restrict a, V4 *__restrict b)
+extern "C" void Path_StartSearch(PathBody *o, V4 *__restrict a, V4 *__restrict b)
 {
     Link first;
 

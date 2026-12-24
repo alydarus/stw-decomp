@@ -6,10 +6,8 @@
  * The 16-byte local starts at sp+8, the output at sp+0x18 (8008c73c/54). The callee reads xyz at 800b74dc/f4 and 800b750c through its published const V3 *.
  * D_80478748 is void * as in 801283a0; the hit has a final word at +0x1c (800b77c4) and its signed result is read at 8008c7ac.  */
 #include "match/ctx.h"
+#include "include/shared/path_body.h"
 
-struct V3 {
-    f32 x, y, z;
-};
 
 struct V4_8008c704 : V3 {
     f32 w;
@@ -40,10 +38,6 @@ struct G_8038f4f4 {
     u16 x1390c;
 };
 
-struct Path {
-    char p[0x78];
-    f32 height;
-};
 
 extern "C" {
 extern G_8038f4f4 D_8038f4f4;
@@ -56,7 +50,7 @@ static inline void x19080(f32 x, f32 z, u32 *ix, u32 *iz) {
     *iz = (u32)(int)(320.0f + z) >> 4;
 }
 
-extern "C" s16 Path_FindArea(const Path *o, const V3 *p) {
+extern "C" s16 Path_FindArea(const PathBody *o, const V3 *p) {
     D_8038f4f4.x13904++;
     V4_8008c704 v(p->x, p->y - (o->height + 0.5f), p->z);
     u32 ix;

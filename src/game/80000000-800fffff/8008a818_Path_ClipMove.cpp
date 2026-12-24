@@ -11,14 +11,15 @@ struct V4 {
     V4(const V4 &o) : x(o.x), y(o.y), z(o.z), w(o.w) {}
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/path_body.h"
 struct Hit { V4 p; V4 *n; };
-struct Path { char p[0x78]; f32 height; };
 extern "C" {
-u8 Path_SweepWithSteps(const Path *path, const V4 *from, const V4 *to, int n, Hit *out);
+u8 Path_SweepWithSteps(const PathBody *path, const V4 *from, const V4 *to, int n, Hit *out);
 u8 IsSlopeWalkable(V4 *a, V4 *b);
 }
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
-extern "C" u8 Path_ClipMove(const Path *path, const V4 *pp, V4 q, V4 *out)
+extern "C" u8 Path_ClipMove(const PathBody *path, const V4 *pp, V4 q, V4 *out)
 {
     Hit h;
     V4 a;

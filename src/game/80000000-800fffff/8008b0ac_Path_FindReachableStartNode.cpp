@@ -13,10 +13,11 @@ struct V3 {
     V3(float a, float b, float c) { x = a; y = b; z = c; }
 };
 struct V4 { float x, y, z, w; void set(float a, float b, float c) { x = a; y = b; z = c; } };
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "include/shared/path_body.h"
 struct T { u16 id; char p2[2]; float x4; };
 struct P { V4 v; V4 x10; };
-struct F8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct O { char p0[0x76]; F8 x76; };
 struct DD { char p0[0x13904]; u16 x3904; };
 extern "C" {
 extern u32 sda_m734c;
@@ -26,10 +27,10 @@ extern void *sda_m7538;
 extern DD D_8038f4f4;
 extern const float sda2_m6d50; /* 10000.0f */
 u8 Grid_RayBlockedBothSides(void *, V4 *, V4 *, float, int *);
-int Path_FindReachableStartNode(O *o, V4 *p, int u, int *budget, float r, short unused);
+int Path_FindReachableStartNode(PathBody *o, V4 *p, int u, int *budget, float r, short unused);
 }
-int Path_FindReachableStartNode(O *o, V4 *p, int u, int *budget, float r, short unused) {
-    if (sda_m734c && o->x76.b5) return sda_m7354->id;
+int Path_FindReachableStartNode(PathBody *o, V4 *p, int u, int *budget, float r, short unused) {
+    if (sda_m734c && o->flags76.b5) return sda_m7354->id;
     float lim = sda2_m6d50;
     V3 from(p->x, p->y, p->z);
     for (u32 i = 0; i < sda_m734c; i++) {

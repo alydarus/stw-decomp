@@ -23,3 +23,7 @@ Entity::~Entity() {
     x8 = 0;
     xc = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, AT(Entity, x4, Shared_Entity, id) && AT(Entity, x8, Shared_Entity, x8) && AT(Entity, xc, Shared_Entity, parent));

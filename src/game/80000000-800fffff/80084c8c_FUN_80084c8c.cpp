@@ -1,14 +1,14 @@
 /* 80084c8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Reset__4PathFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/path_body.h"
 
 typedef short s16;
-struct Path {
-    char p0[0x62];
-    s16 x62, x64, x66, x68, x6a;
-    void Reset();    /* called by 0x80089ff8 */
+/* functions of this file on the shared PathBody */
+struct Path : PathBody {
+    void Reset();
 };
-extern "C" void Path_ClearSearch(Path *);
+extern "C" void Path_ClearSearch(PathBody *);
 void Path::Reset() {
     x64 = -1;
     x66 = -1;
