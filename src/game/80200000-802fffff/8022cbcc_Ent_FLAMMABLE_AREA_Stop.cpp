@@ -12,30 +12,30 @@ void WorldFires_Stop(char *, int);
 }
 struct T_8022cbcc {
     char p0[0x74];
-    int x74;    /* id in the pool at r13-0x69c0 +0x188 (80213198 hands these out), -1: none */
-    int x78;    /* the same */
+    int fire;    /* id in the pool at r13-0x69c0 +0x188 (80213198 hands these out), -1: none */
+    int start_fire;    /* the same */
     char p7c[4];
-    int x80;    /* index into the table at D_8038D280 */
-    u8 x84;
+    int body;    /* index into the table at D_8038D280 */
+    u8 has_body;
     char p85[0xc8 - 0x85];
-    char xc8[4];    /* handle stopped with 8018109c */
+    char sound[4];    /* handle stopped with 8018109c */
 };
 extern "C" void Ent_FLAMMABLE_AREA_Stop(T_8022cbcc *t) {
     int h;
     E *e;
-    FxHandle_stop(t->xc8);
-    h = t->x78;
+    FxHandle_stop(t->sound);
+    h = t->start_fire;
     if (h != -1) {
         WorldFires_Stop(sda13_m69c0 + 392, h);
-        t->x78 = -1;
+        t->start_fire = -1;
     }
-    h = t->x74;
+    h = t->fire;
     if (h != -1) {
         WorldFires_Remove(sda13_m69c0 + 392, h, 1);
-        t->x74 = -1;
+        t->fire = -1;
     }
-    if (t->x84) {
-        e = &(*(E **)D_8038D280)[t->x80];
+    if (t->has_body) {
+        e = &(*(E **)D_8038D280)[t->body];
         e->b54 = 0;
         e->b55 = 0;
         if (e->obj) {
