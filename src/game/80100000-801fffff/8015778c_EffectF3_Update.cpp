@@ -3,6 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
+#include "include/sound.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -51,7 +52,6 @@ struct V4 {
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 
 struct M { char p0[0xc]; float x; char p10[0xc]; float y; char p20[0xc]; float z; };    /* camera matrix, position in the last column */
-struct X { int id; char p4[4]; u32 flags; char pc[4]; u32 stream; char p14[8]; float volume; float falloff; float range_squared; };    /* 8015c424, 8015e46c */
 struct Node { char p0[8]; Node *next; };
 struct Slot { Node *head; int x4; u8 cnt; };
 struct SD { u16 x0; u16 x2; Slot *x4; };
@@ -60,7 +60,7 @@ struct L { virtual void d0(); virtual void d1(); virtual void d2(); virtual void
 struct T {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
     virtual void d6(); virtual u8 f24();
-    L *x4; X *x8; u8 xc;
+    L *x4; SoundRecord *x8; u8 xc;
 };
 
 extern "C" M D_8044ac18;
@@ -79,12 +79,12 @@ extern "C" void SoundStreams_Stop(u32);
 
 static inline V4 campos(const M *m) { return V4(m->x, m->y, m->z); }
 
-static inline int get_id(X *x) { int r = x->id; return r; }
+static inline int get_id(SoundRecord *x) { int r = x->index; return r; }
 extern "C" void EffectF3_Update(T *t, V4 *__restrict pos)
 {
-    X *x = t->x8;
-    u32 k = x->stream;
-    if (x->stream == 4 && t->xc && (x->flags & 0x100)) {
+    SoundRecord *x = t->x8;
+    u32 k = x->group;
+    if (x->group == 4 && t->xc && (x->flags & 0x100)) {
         M *m = &D_8044ac18;
         V4 c; V4 *pc = &c; c.x = m->x; c.y = m->y; c.z = m->z;
         V4 d = c - *pos; V4 *pd = &d;
@@ -103,12 +103,12 @@ extern "C" void EffectF3_Update(T *t, V4 *__restrict pos)
             V4 d2 = c2 - *pos; V4 *pd2 = &d2;
             float len = sqrtf_(d2.len2());
             float b = D_803a9268[k];
-            float a = t->x8->volume - t->x8->falloff * len;
+            float a = t->x8->priority - t->x8->falloff * len;
             if (!t->f24()) {
                 u8 sel = 0;
                 if (!SoundStreams_IsPlaying(k) && !SoundStreams_IsStarting(k)) {
                     if (D_803a9290[k] <= a) sel = 1;
-                } else if (a >= b && t->x8->id != D_803a9240[k]) {
+                } else if (a >= b && t->x8->index != D_803a9240[k]) {
                     if (D_803a9290[k] <= a) sel = 1;
                 }
                 if (sel) {

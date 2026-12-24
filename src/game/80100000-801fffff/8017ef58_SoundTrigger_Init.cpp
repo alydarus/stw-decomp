@@ -8,69 +8,50 @@
    through subfe without clrlwi, i.e. a `bool` bit-field (a u8 bit-field adds clrlwi). 80186334..64 supplies the name, eight floats and a final byte in r8
    unused here. 80267e10..18 writes the loaded sample ID through the slot pointer it returns. */
 #include "match/ctx.h"
+#define SOUND_BIT bool    /* the DOL stores the comparison without a mask */
+#include "include/sound.h"
 
 extern "C" {
 extern u8 sda_m6cbd;
 extern char D_8032e2b0[];
 extern char D_802feb78[];
 void *Memory_Alloc(u32 size, char *file, const char *name, int line, u32 align);
-int *SoundStream_Load(const char *name);
+void *SoundStream_Load(const char *name);
 }
 
-struct Link {
-    int *sample;
-    Link *prev;
-    Link *next;
-    Link(int *s, Link *p) : sample(s), prev(p), next(0) {}
-    void *operator new(unsigned long size) { return Memory_Alloc(size, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4); }
+/* a node from the heap of this file */
+struct NewNode : SampleNode {
+    NewNode(void *s, SampleNode *p) : SampleNode(s, p) {}
+    void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4); }
 };
-
-struct Track {
-    char p0[4];
-    u8 slot;
-    bool b80 : 1, b40 : 1, active : 1;
-    u8 b1f : 5;
-    u8 count;
-    char p7;
-    Link *head;
-    Link *tail;
-    char p10[8];
-    f32 volume;
-    char p1c[4];
-    f32 range_squared, near_range, delay, falloff;
-    int flags;
-    f32 stream_volume, stream_full_volume, fade_out, fade_in;    /* delay and fades in frames (801841fc) */
-
-    void push(int *sample) {
-        if (tail) {
-            Link *n = new Link(sample, tail);
-            tail->next = n;
-            tail = n;
-        } else {
-            Link *n = new Link(sample, 0);
-            head = n;
-            tail = n;
-        }
-        count++;
+static inline void Append(SoundTrigger *to, void *sample) {
+    if (to->last) {
+        SampleNode *n = new NewNode(sample, to->last);
+        to->last->next = n;
+        to->last = n;
+    } else {
+        SampleNode *n = new NewNode(sample, 0);
+        to->first = n;
+        to->last = n;
     }
-};
-
-extern "C" void SoundTrigger_Init(Track *t, const char *name, u8 slot, f32 a, f32 b, f32 c, f32 d, f32 e,
-                            int on, f32 f, f32 g, f32 h, int w, u8) {
+    to->samples++;
+}
+extern "C" void SoundTrigger_Init(SoundTrigger *t, const char *name, u8 chance, f32 min_distance, f32 max_distance, f32 priority, f32 falloff, f32 delay,
+                            int x2a0, f32 volume, f32 fade_in, f32 fade_out, int flags, u8) {
     if (sda_m6cbd) {
-        t->count = 0;
-        t->push(SoundStream_Load(name));
-        t->range_squared = b * b;
-        t->near_range = a;
-        t->falloff = d;
-        t->volume = c;
-        t->slot = slot;
-        t->stream_volume = f;
-        t->stream_full_volume = f;
-        t->flags = w;
-        t->fade_in = g;
-        t->fade_out = h;
-        t->delay = e;
-        t->active = on != 0;
+        t->samples = 0;
+        Append(t, SoundStream_Load(name));
+        t->range_squared = max_distance * max_distance;
+        t->min_distance = min_distance;
+        t->falloff = falloff;
+        t->priority = priority;
+        t->chance = chance;
+        t->volume = volume;
+        t->full_volume = volume;
+        t->flags = flags;
+        t->fade_in = fade_in;
+        t->fade_out = fade_out;
+        t->delay = delay;
+        t->b2 = x2a0 != 0;
     }
 }

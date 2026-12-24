@@ -27,10 +27,10 @@ typedef struct State {
     char sfx_bank[100];
     char stream_bank[100];
     f32 pitch_low, pitch_high, volume_low, volume;
-    f32 unused1d0;          /* set to 1, never read */
+    f32 x1d0;          /* set to 1, never read */
     f32 fade_out, fade_in, delay;
     u32 moves;
-    u32 op11;                 /* value of operation 11; not known what it means */
+    u32 x1e4;                 /* value of operation 11; not known what it means */
     int last_index[8];        /* for each kind: the entry made last */
     u8 has_index[8];
     u8 stop_group[8];         /* stops what plays in this group */
@@ -43,9 +43,9 @@ typedef struct State {
     u32 loop;
     u8 has_instance, instance_on;
     char instance[0x2a0 - 0x23a];   /* name of a SOUND_INSTANCE entity */
-    int op42;                 /* value of operation 42, 0 for music and menu sounds; not known what it means */
+    int x2a0;                 /* value of operation 42, 0 for music and menu sounds; not known what it means */
     u32 has_reverb;
-    u32 op43;                 /* value of operation 43, which no script uses */
+    u32 x2a8;                 /* value of operation 43, which no script uses */
     u8 reverb;
     char p2ad[3];
     int reverb_time;
@@ -152,7 +152,7 @@ static inline void reset(State *s)
     s->doppler = 0.0f;
     s->chance = 100;
     s->volume = 1.0f;
-    s->unused1d0 = 1.0f;
+    s->x1d0 = 1.0f;
     s->falloff = 0.0f;
 }
 
@@ -410,7 +410,7 @@ extern "C" void SoundScript_Parse(void *in, CB cb, int ctx)
             else st.flags &= ~0x1000;
             break;
         case 11:
-            SoundScript_Read(&st.op11, &in, 4);
+            SoundScript_Read(&st.x1e4, &in, 4);
             break;
         case 12:
             SoundScript_Read(&st.volume, &in, 4);
@@ -476,10 +476,10 @@ extern "C" void SoundScript_Parse(void *in, CB cb, int ctx)
             st.reverb = 0xff;
             break;
         case 42:
-            SoundScript_Read(&st.op42, &in, 4);
+            SoundScript_Read(&st.x2a0, &in, 4);
             break;
         case 43:
-            SoundScript_Read(&st.op43, &in, 4);
+            SoundScript_Read(&st.x2a8, &in, 4);
             ctx = cb(&st, ctx);
             break;
         case 33:

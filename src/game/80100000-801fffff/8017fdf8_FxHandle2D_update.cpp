@@ -5,52 +5,31 @@
  * GC 8018013c..80180150 copies the sample id from the voice to +0x84 and passes it to 8026488c, as in 8017cd40. */
 /* GC 80264828 follows the voice pointer and 80264838 reads +0x146; all 221 direct calls test the low byte, including the call/test at 8017fe60/8017fe64. */
 #include "match/ctx.h"
+#include "include/sound.h"
 
-/* E: stream (the callee FxHandle2D_play reads it up to +0x84); D: sound definition (read up to +0x28) */
-typedef struct E {
-    char *data;
-    u8 p4[0x78 - 4];
-    struct O *owner;
-    u8 p7c[0x82 - 0x7c];
-    u16 delay;
-    u32 owner_id;
-} E;
-typedef struct EH { E *value; f32 x4; } EH;
-typedef struct D {
-    u8 p0[0x10];
-    int flags;
-    f32 x14[6];
-} D;
-typedef struct O {
-    u32 id;
-    D *definition;
-    u8 streamed : 1;
-    u8 r : 7;
-    u8 p9[3];
-    EH *stream;
-} O;
+/* SoundVoice: stream (the callee FxHandle2D_play reads it up to +0x84); D: sound definition (read up to +0x28) */
 
 extern "C" u8 sda_m6cbd;
-extern "C" u8 fn_80264810(char **);
-extern "C" void FxHandle2D_play(O *o);
+extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" void FxHandle2D_play(FxHandle2D *o);
 
-static inline u8 busy(E *e, O *o, u32 id) {
+static inline u8 busy(SoundVoice *e, FxHandle2D *o, void *id) {
     u8 r = 0;
-    if (o == e->owner && id == e->owner_id && (e->delay != 0 || (e->data != 0 && fn_80264810(&e->data)))) {
+    if (o == e->owner && id == e->sample && (e->delay != 0 || (e->ax != 0 && fn_80264810(e)))) {
         r = 1;
     }
     return r;
 }
 
-extern "C" void FxHandle2D_update(O *o) {
+extern "C" void FxHandle2D_update(FxHandle2D *o) {
     if (sda_m6cbd == 0) {
         return;
     }
-    if (o->stream != 0) {
-        if (!busy(o->stream->value, o, o->id)) {
-            o->stream = 0;
+    if (o->channel != 0) {
+        if (!busy(o->channel->voice, o, o->sample)) {
+            o->channel = 0;
         }
-    } else if (o->streamed && (o->definition->flags & 0x10000) && (o->definition->flags & 0x100)) {
+    } else if (o->active && (o->def->flags & 0x10000) && (o->def->flags & 0x100)) {
         FxHandle2D_play(o);
     }
 }

@@ -1,6 +1,7 @@
 /* 8017fc88 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundDef2D_AddSample */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 /* header string tables; only their strings were kept, they open this file's pool at 0x802feb78 */
 static const char *pixelFormatName[18] = {
@@ -15,34 +16,23 @@ typedef unsigned int u32;
 extern char D_8032e2b0[];
 extern "C" void *Memory_Alloc(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2b0, "GC_HW2_Release_Prefix.h", 51, 4); }
-struct SampleNode {
-    void *sample;
-    SampleNode *prev, *next;
-    SampleNode(void *s, SampleNode *p) : sample(s), prev(p), next(0) {}
-};
-struct SampleList {
-    SampleNode *first, *last;
-    void Add(void *sample) {
-        if (last) {
-            SampleNode *n = new SampleNode(sample, last);
-            last->next = n;
-            last = n;
-        } else {
-            SampleNode *n = new SampleNode(sample, 0);
-            first = n;
-            last = n;
-        }
-    }
-};
 extern u8 sda_m6cbd;    /* there is sound */
-struct Stream_8017fb20 {    /* more fields follow, see 0x8017fb20 */
-    SampleList list;
-    u8 samples;
-};
 extern "C" void *SoundSample_Load(const char *file, int);    /* loads a sample */
-extern "C" void SoundDef2D_AddSample(Stream_8017fb20 *s, const char *file, int unused1, u8 unused2) {
+/* the same code in all five AddSample functions */
+template <class T> static inline void Add(T *to, void *sample) {
+    if (to->last) {
+        SampleNode *n = new SampleNode(sample, to->last);
+        to->last->next = n;
+        to->last = n;
+    } else {
+        SampleNode *n = new SampleNode(sample, 0);
+        to->first = n;
+        to->last = n;
+    }
+}
+extern "C" void SoundDef2D_AddSample(SoundDef2D *s, const char *file, int unused1, u8 unused2) {
     if (sda_m6cbd) {
-        s->list.Add(SoundSample_Load(file, 0));
+        Add(s, SoundSample_Load(file, 0));
         s->samples++;
     }
 }

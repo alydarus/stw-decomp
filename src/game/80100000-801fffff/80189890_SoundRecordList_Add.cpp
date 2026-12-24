@@ -31,28 +31,23 @@ extern char D_8032e2c8[];
 extern int sda_m61a0;    /* alignment of the next memory blocks */
 extern "C" void *Memory_Alloc(u32 size, void *name, const char *file, int line, int align);
 inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2c8, "GC_HW2_Release_Prefix.h", 51, 4); }
-struct SoundRecord {    /* filled in by 0x80185384 */
-    int x0;
-    u8 x4a : 1, x4b : 1, x4c : 1, x4d : 1, x4e : 4;
-    u16 name;
-    int x8, xc, x10;
-    f32 x14, x18, x1c, x20, x24;
-    SoundRecord *prev, *next;
-    SoundRecord(SoundRecord *p) {
-        x0 = 0;
-        x4a = 0;
-        x4b = 0;
-        x4c = 0;
-        x4d = 0;
+#include "include/sound.h"
+struct NewRecord : SoundRecord {
+    NewRecord(SoundRecord *p) {
+        index = 0;
+        starts = 0;
+        force = 0;
+        b2 = 0;
+        no_fade = 0;
         name = 0;
-        x8 = 0;
-        xc = 0;
-        x10 = 0;
-        x14 = 0.0f;
-        x18 = 0.0f;
-        x1c = 0.0f;
-        x20 = 0.0f;
-        x24 = 0.0f;
+        flags = 0;
+        sound = 0;
+        group = 0;
+        volume = 0.0f;
+        fade_out = 0.0f;
+        priority = 0.0f;
+        falloff = 0.0f;
+        range_squared = 0.0f;
         prev = p;
         next = 0;
     }
@@ -62,14 +57,14 @@ extern "C" SoundRecord *SoundRecordList_Add(RecordList *l) {    /* adds an empty
     if (l->last) {
         int old = sda_m61a0;
         sda_m61a0 = 32;
-        SoundRecord *n = new SoundRecord(l->last);
+        SoundRecord *n = new NewRecord(l->last);
         sda_m61a0 = old;
         l->last->next = n;
         l->last = n;
     } else {
         int old = sda_m61a0;
         sda_m61a0 = 32;
-        SoundRecord *n = new SoundRecord(0);
+        SoundRecord *n = new NewRecord(0);
         sda_m61a0 = old;
         l->first = n;
         l->last = n;

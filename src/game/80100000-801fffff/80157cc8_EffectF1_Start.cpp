@@ -1,7 +1,7 @@
 /* EffectF1_Start @ 80157cc8  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed and amended with GPT-6.2 Astra); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
  * Vtable 0x80324f6c holds this function at +0x14.
  * Choices tied to the DOL:
- * - the table read and the vector write are inline accessors: the game loads the least volume into f1, the float
+ * - the table read and the vector write are inline accessors: the game loads the least priority into f1, the float
  *   return register (fcmpo f0,f1 at 80157d60), and computes the D_803a90bc index once for all four floats (one lwz
  *   of the group at 80157dc8, stfsx then add) while every other table store reloads it;
  * - the vector is const: the game loads its four floats before the four stores (80157db0..e8);
@@ -12,6 +12,7 @@
  * Virtual layout and its evidence: see the header of 801572ec. */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -29,29 +30,20 @@ struct Effect {    /* vtable 0x803250D4 */
     virtual u8 IsPlaying();
     Effect *next;
 };
-/* script entry of the effect (ListF of 0x8018383c); field names as in 0x80157420 */
-struct Entry {
-    u32 index;    /* row of the stream table, used at 0x801577fc */
-    u8 b0 : 1, always : 1;
-    char p5[0x10 - 5];
-    u32 group;
-    char p14[0x1c - 0x14];
-    f32 volume, fade, rangeSq;
-};
 struct Vec4 { f32 x, y, z, w; };
 extern "C" {
-extern f32 D_803a9268[];    /* for each sound group: the least volume */
-extern f32 D_803a9290[];    /* the loudest sound so far */
+extern f32 D_803a9268[];    /* for each sound group: the least priority */
+extern f32 D_803a9290[];    /* the highest priority so far */
 extern Effect *D_803a910c[];    /* its effect */
 extern Vec4 D_803a90bc[];    /* its place */
 extern u8 sda_m6cf8[5];
 u8 SoundStreams_IsPlaying(u32 group);
 u8 SoundStreams_IsStarting(u32 group);
 }
-static inline f32 LeastVolume(u32 group) { return D_803a9268[group]; }
+static inline f32 LeastPriority(u32 group) { return D_803a9268[group]; }
 static inline void SetPlace(u32 group, const Vec4 &pos) { D_803a90bc[group] = pos; }
 struct EffectF1 : Effect {    /* vtable 0x80324F6C */
-    Entry *entry;
+    SoundRecord *entry;
 };
 extern "C" void EffectF1_Start(EffectF1 *o, const Vec4 &pos, void *owner) {
     if (o->entry) {
@@ -59,17 +51,17 @@ extern "C" void EffectF1_Start(EffectF1 *o, const Vec4 &pos, void *owner) {
         if (!SoundStreams_IsPlaying(o->entry->group) && !SoundStreams_IsStarting(o->entry->group)) {
             set = 1;
         }
-        if ((SoundStreams_IsPlaying(o->entry->group) || SoundStreams_IsStarting(o->entry->group)) && o->entry->volume >= LeastVolume(o->entry->group)) {
+        if ((SoundStreams_IsPlaying(o->entry->group) || SoundStreams_IsStarting(o->entry->group)) && o->entry->priority >= LeastPriority(o->entry->group)) {
             set = 1;
         }
-        if (o->entry->always) {
+        if (o->entry->force) {
             set = 1;
         }
         if (set == 1) {
             D_803a910c[o->entry->group] = o;
             SetPlace(o->entry->group, pos);
             sda_m6cf8[o->entry->group] = 0;
-            D_803a9290[o->entry->group] = o->entry->volume;
+            D_803a9290[o->entry->group] = o->entry->priority;
         }
     }
     if (o->next) o->next->v14(pos, owner);

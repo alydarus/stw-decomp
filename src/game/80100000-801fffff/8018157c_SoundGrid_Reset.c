@@ -1,11 +1,11 @@
 /* 8018157c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundGrid_Reset; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 #include "match/ctx.h"
+#include "include/sound.h"
 extern unsigned char sda13_m6cbc;
 extern unsigned char sda13_m6cbd;
 extern const float sda2_m5720;
 extern const float sda2_m5738;
 void memset(void *, int, int);
-typedef struct { char p0[0x20]; float priority; } SoundDef3D;    /* SoundDef3D_Init 8018027c */
 SoundDef3D *SoundTables_Pick(int, int);
 /* Names: as in SoundGrid_Update 80181718 */
 typedef struct {

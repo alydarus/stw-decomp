@@ -5,6 +5,7 @@
  * The DOL guards the initial node stores and then installs the returned pointer. 801896c8..d8 prepares five float and six
  * integer/pointer registers for sound setup. The kind byte in r8 is unused by this GC callee. */
 #include "match/ctx.h"
+#include "include/sound.h"
 
 /* sound group name -> id table, ended by id -1 */
 typedef struct {
@@ -12,13 +13,8 @@ typedef struct {
     int id;
 } GroupName;
 
-/* registered sound, 0x34 bytes */
-typedef struct {
-    char p0[0x34];
-} Sound;
-
 typedef struct Link {
-    Sound *snd;
+    SoundTrigger2D *snd;
     struct Link *prev;
     struct Link *next;
 } Link;
@@ -43,19 +39,19 @@ typedef struct {
     char p4[3];
     u8 kind;
     char p8[8];
-    u32 abort;
+    u32 section_count;
     char p14[8];
-    f32 volume;
+    f32 priority;    /* names from here as in the parser 801841fc */
     char p20[8];
-    int mode;
+    int chance;
     int flags;
     char group[0x94 - 0x30];
     char file[0x1cc - 0x94];
-    f32 pitch;
+    f32 volume;
     char p1d0[4];
-    f32 min_dist;
-    f32 max_dist;
-    f32 range;
+    f32 fade_out;
+    f32 fade_in;
+    f32 delay;
     char p1e0[0x218 - 0x1e0];
     u8 have_group;
     u8 skip1;
@@ -64,11 +60,11 @@ typedef struct {
     u8 skip3;
     u8 have_sound;
     char p21e[0x2a0 - 0x21e];
-    int bank;
+    int x2a0;
 } Entry;
 
 extern GroupName D_80324cac[];
-extern Sound D_803bf8b4[];
+extern SoundTrigger2D D_803bf8b4[];
 extern unsigned char D_8032e2c8[];
 extern const char D_802fed08[];
 extern int sda_m6cfc;
@@ -77,8 +73,8 @@ extern int sda_m61a0;
 extern GroupTable sda_m6e30;
 extern int strcmp(const char *, const char *);
 extern unsigned long strlen(const char *);
-extern void SoundTrigger2D_Init(Sound *, char *, u8, f32, f32, f32, f32, f32, int, int, u8);
-extern void SoundTrigger2D_AddSample(Sound *, char *, u8);
+extern void SoundTrigger2D_Init(SoundTrigger2D *, char *, u8, f32, f32, f32, f32, f32, int, int, u8);
+extern void SoundTrigger2D_AddSample(SoundTrigger2D *, char *, u8);
 extern void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 
 static inline u8 isLow(char c)
@@ -111,14 +107,14 @@ static inline Link *alloc(void)
 
 int SoundScript_OnFotgRecord(Entry *e, int r)
 {
-    Sound *snd;
+    SoundTrigger2D *snd;
     Group *g;
     GroupName *t;
     Link *n;
     int save;
 
-    if (e->abort) {
-        e->abort = 0;
+    if (e->section_count) {
+        e->section_count = 0;
         return r;
     }
     if (e->skip)
@@ -150,7 +146,7 @@ int SoundScript_OnFotgRecord(Entry *e, int r)
     if (e->have_sound) {
         e->have_sound = 0;
         strlen(e->file);
-        SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], e->file, e->mode, e->volume, e->pitch, e->max_dist, e->min_dist, e->range, e->bank,
+        SoundTrigger2D_Init(&D_803bf8b4[sda_m6d08], e->file, e->chance, e->priority, e->volume, e->fade_in, e->fade_out, e->delay, e->x2a0,
                     e->flags, e->kind);
         snd = &D_803bf8b4[sda_m6d08];
         g = &sda_m6e30.groups[sda_m6cfc * sda_m6e30.stride];

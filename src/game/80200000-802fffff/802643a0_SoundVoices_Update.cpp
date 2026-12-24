@@ -9,44 +9,28 @@ typedef unsigned short u16;
  * Every voice is addressed in place as table[i] and the delay is an ordinary field; no accessor, reference or local pointer.
  * The one-entry table D_80449aa0 is walked with a loop like its neighbours: 802649f4 and 80264b54 do the same over the same
  * four tables (1, 2, 4, 0x18 entries), and the DOL keeps the address of its delay in r28 (802643d8), stores through it
- * (802643f0) and reads it again (80264408), as for the other tables. Field and helper names are ours. */
+ * (802643f0) and reads it again (80264408), as for the other tables. Helper names are ours. */
 struct AxVoice { char p0[0x146]; u16 state; };
-struct Voice {
-    AxVoice *ax;        /* 0: silent */
-    char sound[0x1c];
-    float bearing, elevation, gain, doppler;
-    int updated;
-    char p34[0x14];
-    float pan;
-    char p4c[0x10];
-    float volume;
-    float range, velocity;
-    char p68[0x14];
-    float volumeStep;
-    u16 steps;          /* left of the fade */
-    u16 delay;          /* frames until the start */
-    void *next;
-};
-struct Stream : Voice { void *x88; };
+#include "include/sound.h"
 extern "C" {
 extern float sda_m7b58;
-void SoundStream_Play(Stream *, void *, int);
-void SoundVoice_Play(Voice *, void *);
-void SoundVoice_ApplyLevel(Voice *);
-void SoundVoice_UpdatePosition(Voice *);
+void SoundStream_Play(SoundStream *, void *, int);
+void SoundVoice_Play(SoundVoice *, void *);
+void SoundVoice_ApplyLevel(SoundVoice *);
+void SoundVoice_UpdatePosition(SoundVoice *);
 int OSDisableInterrupts(void);          /* OSDisableInterrupts */
 void OSRestoreInterrupts(int);          /* OSRestoreInterrupts */
 void AXARTRemoveSound(void *);       /* AXARTRemoveSound */
-void AXFreeVoice(AxVoice *);    /* AXFreeVoice */
+void AXFreeVoice(void *);    /* AXFreeVoice */
 void SoundVoices_Update(void);
 }
-Stream D_80449aa0[1];
-Stream D_80449b2c[2];
-Voice D_80449c44[4];
-Voice D_80449e64[0x18];
+SoundStream D_80449aa0[1];
+SoundStream D_80449b2c[2];
+SoundVoice D_80449c44[4];
+SoundVoice D_80449e64[0x18];
 static inline float Abs(float f) { return (float)__fabs(f); }
 /* the same block is in 8026488c */
-static inline void stop(Voice *v) {
+static inline void stop(SoundVoice *v) {
     int lock = OSDisableInterrupts();
     if (v->ax) {
         AXARTRemoveSound(v->sound);
@@ -55,40 +39,40 @@ static inline void stop(Voice *v) {
     }
     OSRestoreInterrupts(lock);
 }
-static inline void countdown(Stream *s, int positional) {
+static inline void countdown(SoundStream *s, int positional) {
     if (s->delay) {
-        if (--s->delay == 0) SoundStream_Play(s, s->x88, positional);
+        if (--s->delay == 0) SoundStream_Play(s, s->stream, positional);
     }
 }
-static inline void countdown(Voice *v) {
+static inline void countdown(SoundVoice *v) {
     if (v->delay) {
-        if (--v->delay == 0) SoundVoice_Play(v, v->next);
+        if (--v->delay == 0) SoundVoice_Play(v, v->sample);
     }
 }
-static inline void fade(Voice *v) {
+static inline void fade(SoundVoice *v) {
     if (v->steps) {
         --v->steps;
-        v->volume += v->volumeStep;
+        v->volume += v->volume_step;
         if (Abs(v->volume) < 0.001f) v->volume = 0.0f;
         SoundVoice_ApplyLevel(v);
     }
 }
-static inline void refresh2d(Voice *v, const float &scale) {
+static inline void refresh2d(SoundVoice *v, const float &scale) {
     if (v->ax) {
-        if (v->ax->state) {
-            v->bearing = -v->pan;
+        if (((AxVoice *)v->ax)->state) {
+            v->bearing = -v->place.x;
             v->elevation = 0.0f;
-            v->gain = v->range > 0.0f ? scale / v->range : 1000.0f;
-            v->doppler = sda_m7b58 * v->velocity;
+            v->attenuation = v->level > 0.0f ? scale / v->level : 1000.0f;
+            v->pitch_shift = sda_m7b58 * v->pitch;
             v->updated = 1;
         } else {
             stop(v);
         }
     }
 }
-static inline void refresh3d(Voice *v) {
+static inline void refresh3d(SoundVoice *v) {
     if (v->ax) {
-        if (v->ax->state) SoundVoice_UpdatePosition(v);
+        if (((AxVoice *)v->ax)->state) SoundVoice_UpdatePosition(v);
         else stop(v);
     }
 }

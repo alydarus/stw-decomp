@@ -3,6 +3,7 @@
  */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -20,39 +21,22 @@ struct Effect {    /* vtable 0x803250D4 */
     virtual u8 IsPlaying();
     Effect *next;
 };
-typedef struct _AXVPB AXVPB;
-struct Sound;
 /* field names as in 0x80180b20; +0 is what AXAcquireVoice returns at 0x8026488c */
-struct Voice {
-    AXVPB *axVoice;
-    char p4[0x78 - 4];
-    Sound *owner;
-    char p7c[0x82 - 0x7c];
-    u16 priority;
-    u32 sample;
-};
-struct Channel { Voice *voice; };
-struct Sound {
-    u32 sample;
-    struct SoundDef *def;
-    u8 active : 1;
-    Channel *channel;
-};
-extern "C" u8 fn_80264810(Voice *);    /* SoundStream_is_active */
+extern "C" u8 fn_80264810(SoundVoice *);    /* SoundStream_is_active */
 struct C_80324fbc : Effect {    /* vtable 0x80324FBC */
-    Sound sound;
+    FxHandle sound;
     int row;    /* 801568d8 and 80156d30 multiply this by the column count */
 };
-static inline u8 Busy(Voice *v, Sound *s, u32 sample) {
+static inline u8 Busy(SoundVoice *v, FxHandle *s, void *sample) {
     u8 r = 0;
-    if (s == v->owner && sample == v->sample && (v->priority != 0 || (v->axVoice != 0 && fn_80264810(v)))) r = 1;
+    if (s == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
     return r;
 }
-static inline u8 Valid(Sound *s) {
+static inline u8 Valid(FxHandle *s) {
     if (s->channel) return Busy(s->channel->voice, s, s->sample);
     return 0;
 }
-static inline u8 Playing(Sound *s) {
+static inline u8 Playing(FxHandle *s) {
     if (!s->active) return 0;
     return Valid(s);
 }

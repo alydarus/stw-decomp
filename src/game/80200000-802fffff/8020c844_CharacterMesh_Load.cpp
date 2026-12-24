@@ -7,7 +7,7 @@
  *   plus 3 header bytes per strip and 3 for the triangle list, rounded up to 32. The compiler takes the vertex size out of both
  *   products; this gives the DOL's sum nidx + (2 * nstrip + 2 * ntri) at 0x8020cc28..0x8020cc30. No Xbox twin (file text gc_character_display).
  * - IsOpen(): the DOL calls it through the vtable of the local reader (0x8020c8ac..), so the call is made through a pointer.
- * - &o->groupWord[m] / &o->stripCount[m] are kept as references: the DOL holds both addresses in r23/r22 across the reads (0x8020d6f4, 0x8020d708).
+ * - &o->x182[m] / &o->stripCount[m] are kept as references: the DOL holds both addresses in r23/r22 across the reads (0x8020d6f4, 0x8020d708).
  * - The 0x8164c8c0 check with x++ / x-- is in the DOL (0x8020cccc). */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -71,7 +71,7 @@ struct Mesh {
     S2 *blendTexCoords;
     u32 matrixCount;             /* highest bone of a blended vertex + 1 */
     char p180[2];
-    u16 groupWord[5];            /* first word of each group in the file; the drawing code does not read it */
+    u16 x182[5];            /* first word of each group in the file; the drawing code does not read it */
     BlendVertex *vertices[4];
     u16 stripCount[4];
     u16 *stripLengths[4];
@@ -254,8 +254,8 @@ void CharacterMesh_Load(Mesh *o, char *file, int unused) {
         for (int m = 0; m < o->groupCount; m++) {
             o->vertices[m] = pb;
             o->stripLengths[m] = pi;
-            s >> o->groupWord[m] >> o->stripCount[m] >> bx;
-            { u16 &ra = o->groupWord[m]; ra = Sw(o->groupWord[m]); }
+            s >> o->x182[m] >> o->stripCount[m] >> bx;
+            { u16 &ra = o->x182[m]; ra = Sw(o->x182[m]); }
             { u16 &rb = o->stripCount[m]; rb = Sw(o->stripCount[m]); }
             SWAP16(bx);
             read__1SFPvi(&s, o->stripLengths[m], o->stripCount[m] * 2);

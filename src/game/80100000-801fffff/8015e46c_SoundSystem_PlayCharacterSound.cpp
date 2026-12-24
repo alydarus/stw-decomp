@@ -53,14 +53,14 @@ struct Character { char p0[0x14]; V4 pos; char p24[0xc4 - 0x24]; int type; char 
         int k = skeleton->headBone; if (k >= skeleton->count) k = skeleton->rootBone; return bone[(u8)k];
     }
 };
-struct Sound { char p[0x18]; f32 volume; f32 x1c; f32 range_squared; char p24[0x2c - 0x24]; f32 falloff; char p30[0x38 - 0x30]; f32 stream_full_volume; };    /* 8017ef58 */
-struct Node { Sound *sound; int x4; Node *next; };
+#include "include/sound.h"
+struct Node { SoundTrigger *sound; int x4; Node *next; };
 struct List { Node *first; int x4; u8 count; u8 Count() const { return count; } Node *First() const { return first; } };
 struct Entry { List list; };
 extern "C" int sda13_m6630;
 extern "C" int Rng_int(int *, int);
 struct Table { u16 x0; u16 columns; Entry *entry;
-    Sound *Pick(int row, int col) {
+    SoundTrigger *Pick(int row, int col) {
         int r = Rng_int(&sda13_m6630, entry[row * columns + col].list.Count() - 1);
         Node *n = entry[row * columns + col].list.First();
         int i = 0;
@@ -68,13 +68,12 @@ struct Table { u16 x0; u16 columns; Entry *entry;
         return 0;
     }
 };
-struct Request { u32 id; u8 b80 : 1, b40 : 1, b20 : 1; char p5[0xc - 5]; Sound *sound; int stream; f32 stream_volume; char p18[4]; f32 volume; f32 falloff; f32 range_squared; };
-struct Player { virtual void d0(); virtual void d1(); virtual void d2(); virtual void Play(const V4 *, const Character *); int x4; Request *request; };
+struct Player { virtual void d0(); virtual void d1(); virtual void d2(); virtual void Play(const V4 *, const Character *); int x4; SoundRecord *request; };
 extern "C" u8 sda13_m6cbd;
 extern "C" Table sda13_m6e20, sda13_m6e28;
-extern "C" Request *sda13_m6d7c;
+extern "C" SoundRecord *sda13_m6d7c;
 extern "C" Player *sda13_m6d78;
-extern "C" void SoundSystem_StartPooled3D(Sound *, const V4 *, const Character *);
+extern "C" void SoundSystem_StartPooled3D(SoundTrigger *, const V4 *, const Character *);
 
 // snd: the DOL copies the incoming id (r4) into r31 only after the enable-flag test (mr r31,r4 at +0x24) and still
 // compares the incoming r4 at +0xcc, so the id that may be replaced by 0xd is a separate local copy.
@@ -95,24 +94,24 @@ extern "C" void SoundSystem_PlayCharacterSound(const Character *c, u32 snd0, int
         if (sda13_m6e20.Pick(t, 0xd)) snd = 0xd;
     }
     if (snd < 0xf) {
-        Sound *s = sda13_m6e20.Pick(t, snd);
+        SoundTrigger *s = sda13_m6e20.Pick(t, snd);
         if (!s) return;
-        sda13_m6d7c->id = 0x80000000 | ((t << 16) + snd);
-        sda13_m6d7c->b20 = 0;
-        sda13_m6d7c->b80 = 1;
+        sda13_m6d7c->index = 0x80000000 | ((t << 16) + snd);
+        sda13_m6d7c->b2 = 0;
+        sda13_m6d7c->starts = 1;
         sda13_m6d7c->sound = s;
-        sda13_m6d7c->stream = 3;
-        sda13_m6d7c->volume = s->volume;
+        sda13_m6d7c->group = 3;
+        sda13_m6d7c->priority = s->priority;
         sda13_m6d7c->falloff = s->falloff;
-        sda13_m6d7c->stream_volume = s->stream_full_volume;
+        sda13_m6d7c->volume = s->full_volume;
         sda13_m6d7c->range_squared = s->range_squared;
         if (s->falloff != 0.0f) {
-            f32 v = s->volume; f32 len = D_8044ac18.Position().Distance(pos); sda13_m6d7c->volume = v - len * s->falloff;
+            f32 v = s->priority; f32 len = D_8044ac18.Position().Distance(pos); sda13_m6d7c->priority = v - len * s->falloff;
         }
         sda13_m6d78->request = sda13_m6d7c;
         sda13_m6d78->Play(&pos, c);
     } else {
-        Sound *s = sda13_m6e28.Pick(t, snd - 0xf);
+        SoundTrigger *s = sda13_m6e28.Pick(t, snd - 0xf);
         if (s) SoundSystem_StartPooled3D(s, &pos, c);
     }
 }

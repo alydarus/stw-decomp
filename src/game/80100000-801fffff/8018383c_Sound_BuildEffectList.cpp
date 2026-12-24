@@ -1,6 +1,7 @@
 /* 8018383c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Sound_BuildEffectList */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 /* Builds the list of sound effects that a named sound has: one effect for every script entry with its number.
    The effect class names are not known; they are named after the script lists they come from.
@@ -71,7 +72,6 @@ struct ListA { u16 sound; char p2[0xc - 2]; ListA *next; };
 struct ListB { u16 sound; int value; u8 flag; char p9[0x10 - 9]; ListB *next; };
 struct ListC { u16 sound; u8 value; char p3[8 - 3]; ListC *next; };
 struct ListE { u16 sound; int kind; int value; char pc[0x10 - 0xc]; ListE *next; };
-struct ListF { char p0[6]; u16 sound; char p8[0x10 - 8]; int kind; char p14[0x2c - 0x14]; ListF *next; };
 struct ListG { u16 sound; u8 on : 1; char p3[8 - 3]; ListG *next; };
 struct Effect {
     virtual void f0();
@@ -96,9 +96,9 @@ struct EffectE7 : Effect {
     EffectE7() { x8 = 0; xc = 0; f = 0; x14 = 0; value = 0; }
     virtual void f0();
 };
-struct EffectF1 : Effect { ListF *entry; EffectF1() { entry = 0; } virtual void f0(); };
-struct EffectF2 : Effect { ListF *entry; EffectF2() { entry = 0; } virtual void f0(); };
-struct EffectF3 : Effect { ListF *entry; u8 xc; EffectF3() { entry = 0; xc = 0; } virtual void f0(); };
+struct EffectF1 : Effect { SoundRecord *entry; EffectF1() { entry = 0; } virtual void f0(); };
+struct EffectF2 : Effect { SoundRecord *entry; EffectF2() { entry = 0; } virtual void f0(); };
+struct EffectF3 : Effect { SoundRecord *entry; u8 xc; EffectF3() { entry = 0; xc = 0; } virtual void f0(); };
 extern "C" {
 extern u8 sda_m6cbd;    /* sound is on */
 extern ListA *sda_m6d54;
@@ -106,7 +106,7 @@ extern ListB *sda_m6d2c;
 extern ListE *sda_m6d64;
 extern ListC *sda_m6d4c;
 extern ListC *sda_m6d3c;
-extern ListF *sda_m6d5c;
+extern SoundRecord *sda_m6d5c;
 extern ListG *sda_m6d44;
 extern char sda_m6d6c;    /* the sound names */
 }
@@ -131,7 +131,7 @@ extern "C" void Sound_BuildEffectList(char *name, Effect **head, u32 *on) {
         ListE *e = sda_m6d64;
         ListC *d = sda_m6d4c;
         ListC *c = sda_m6d3c;
-        ListF *f = sda_m6d5c;
+        SoundRecord *f = sda_m6d5c;
         ListG *g = sda_m6d44;
         int r = SoundNameList_Find(&sda_m6d6c, name);
         if ((u16)r != 0xffff) {
@@ -165,8 +165,8 @@ extern "C" void Sound_BuildEffectList(char *name, Effect **head, u32 *on) {
                 }
             }
             for (; f; f = f->next) {
-                if ((u16)r == f->sound) {
-                    switch (f->kind) {
+                if ((u16)r == f->name) {
+                    switch (f->group) {
                     case 0:
                         break;
                     case 1:
