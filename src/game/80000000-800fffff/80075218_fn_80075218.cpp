@@ -10,7 +10,7 @@
 
 struct Sys { char p0[0xd8]; u32 xd8; };
 extern char D_802ef4d8[];
-extern "C" void fn_800071d0(void);
+extern "C" int fn_800071d0(void);
 extern "C" char *fn_80007678(int a);
 extern "C" u32 fn_80008d10(int a);
 extern "C" void fn_8007bad8(const char *, ...);

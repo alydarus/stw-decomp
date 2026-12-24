@@ -79,6 +79,7 @@
 800701d4	203	register	f2 read at 80070238, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80000000-800fffff/800701d4.cpp
 80070ae8	119	register	f10 read at 80070b98, not a parameter register, never written before the read	src/game/80000000-800fffff/80070ae8_fn_80070ae8.cpp
 800714f0	236	register	f31 read at 80071810, saved register, never written in the function	src/game/80000000-800fffff/800714f0.cpp
+800729fc	272	register	f3 read at 80072a70, no parameter of the function; 2 of 3 direct callers leave the register alone, 800e122c uses it only as its own temporary (800e1278)	src/game/80000000-800fffff/800729fc.c
 8007441c	142	register	f31 read at 80074570, saved register, never written in the function	src/game/80000000-800fffff/8007441c_fn_8007441c.cpp
 80076bf0	190	stack	The empty slot is built in memory through a pointer, as the DOL does: its first word is never set and is read from the stack (lwz 0xc(r1) at 0x80076e74; store of -1 to 0x10(r1) at 0x80076e88).	src/game/80000000-800fffff/80076bf0_Font_ctor.cpp
 8007774c	475	register	f27 read at 80077a20, saved register, never written in the function	src/game/80000000-800fffff/8007774c.cpp
@@ -128,6 +129,7 @@
 800c911c	315	stack	ORIGINAL READS UNSET VALUE: 800c95d0 passes tp at sp+0x14 with w at sp+0x20 unset; 800780bc reads it.	src/game/80000000-800fffff/800c911c_FUN_800c911c.cpp
 800c9608	66	stack	ORIGINAL READS UNSET VALUE: 800c96f4 passes pos at sp+0x14 with w at sp+0x20 unset; 800780bc reads it.	src/game/80000000-800fffff/800c9608_fn_800c9608.cpp
 800ca670	379	stack	ORIGINAL READS UNSET VALUE: 800cac40 passes t at sp+0x14 with w at sp+0x20 unset; 800780bc reads it.	src/game/80000000-800fffff/800ca670_fn_800ca670.cpp
+800cd48c	666	register	f4 read at 800cd540, no parameter of the function; 6 of 7 direct callers leave the register alone, 801d1bf0 uses it only as its own temporary (801d1cbc)	src/game/80000000-800fffff/800cd48c.c
 800d0ec8	251	register	f31 read at 800d0ffc, saved register, never written in the function	src/game/80000000-800fffff/800d0ec8_fn_800d0ec8.cpp
 800d1374	153	register	f31 read at 800d1474, saved register, never written in the function	src/game/80000000-800fffff/800d1374_fn_800d1374.cpp
 800d2194	616	register	f31 read at 800d231c, saved register, never written in the function	src/game/80000000-800fffff/800d2194.cpp
@@ -176,6 +178,7 @@
 80153b4c	153	register	f30 read at 80153d88, saved register, never written in the function	src/game/80100000-801fffff/80153b4c.cpp
 80154e0c	53	register	f31 read at 80154e94, saved register, never written in the function	src/game/80100000-801fffff/80154e0c_Acta0_Hydra160_Update.cpp
 80155ba8	107	register	f31 read at 80155cb0, saved register, never written in the function	src/game/80100000-801fffff/80155ba8.c
+8015bdfc	19	register	f1 read at 8015be40, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80100000-801fffff/8015bdfc_FUN_8015bdfc.c
 8015be48	52	register	f31 read at 8015bef8, saved register, never written in the function	src/game/80100000-801fffff/8015be48.cpp
 8015e46c	284	register	f3 read at 8015e510, no parameter of the function; 102 of 111 direct callers leave the register alone	src/game/80100000-801fffff/8015e46c.cpp
 80162fb4	110	register	f31 read at 801630dc, saved register, never written in the function	src/game/80100000-801fffff/80162fb4_fn_80162fb4.cpp
@@ -184,6 +187,7 @@
 801660fc	258	register	f4 read at 8016630c, no parameter of the function; 1 of 1 direct callers leave the register alone; f31 read at 80166460, saved register, never written in the function	src/game/80100000-801fffff/801660fc_FUN_801660fc.cpp
 80166e64	61	stack	ORIGINAL READS UNSET VALUES: 80163790..98 and 801637b8..c0 return only xyz; 80166f04/1c copies the unwritten w.	src/game/80100000-801fffff/80166e64_fn_80166e64.cpp
 80167280	215	register	f1 read at 801672c4, no parameter of the function; 0 of 1 direct callers leave the register alone; f2 read at 80167524, no parameter of the function; 1 of 1 direct callers leave the register alone; f31 read at 80167548, saved register, never written in the function	src/game/80100000-801fffff/80167280_fn_80167280.cpp
+801675dc	143	register	f3 read at 80167804 (path from the branch at 801675f0), no parameter of the function; the only direct caller 80167280 uses it only as its own temporary (80167510)	src/game/80100000-801fffff/801675dc.cpp
 80167fb0	296	register	f31 read at 80168398, saved register, never written in the function	src/game/80100000-801fffff/80167fb0.cpp
 801685c0	359	stack	V4(x,y,z) ctor leaves .w unset: the temporary built at 0x8016866c-80168674 and 0x80168978-80168980 is passed to fn_80148514, which copies its w (0x80148530 lfs f0 0xc(r4)); marked in the file (PACE1218ar) | ORIGINAL READS UNSET VALUE: the w of its vector argument (read at 80148530) is never set at 8016866c-80168674 and * 8016897	src/game/80100000-801fffff/801685c0.cpp
 80168ce8	183	register	f6 read at 80168d70, no parameter of the function; 2 of 2 direct callers leave the register alone	src/game/80100000-801fffff/80168ce8.cpp
@@ -276,6 +280,7 @@
 801d5e4c	33	register	r31 read at 801d5eac, saved register, never written in the function	src/game/80100000-801fffff/801d5e4c_fn_801d5e4c.cpp
 801d7644	125	stack	ORIGINAL READS UNSET VALUES: the call at 801d7754 supplies no float; 801d7bd0 stores incoming f2 as rider+0x30.	src/game/80100000-801fffff/801d7644_fn_801d7644.c
 801d7b84	22	register	f2 read at 801d7bd0, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80100000-801fffff/801d7b84_vel_set.c
+801d7bdc	39	register	f2 read at 801d7c38, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80100000-801fffff/801d7bdc_setup_shot_dir.c
 801d820c	17	stack	Entry+8 skipped by the constructor, copied into the table at 801d8248 (PR 168; Xbox 0x125f3f) | * Xbox 0x125f3f..0x125f43 copies the unset value from a local reserved at 0x125ee4 and never written.	src/game/80100000-801fffff/801d820c_fn_801d820c.cpp
 801da984	538	register	f31 read at 801dac20, saved register, never written in the function	src/game/80100000-801fffff/801da984.c
 801db9e8	102	register	f29 read at 801dbaf4, saved register, never written in the function	src/game/80100000-801fffff/801db9e8_fn_801db9e8.cpp
@@ -283,6 +288,7 @@
 801dc50c	151	register	f31 read at 801dc670, saved register, never written in the function	src/game/80100000-801fffff/801dc50c.c
 801dca60	173	register	f5 read at 801dcb50, no parameter of the function; 2 of 2 direct callers leave the register alone; f31 read at 801dcbe0, saved register, never written in the function	src/game/80100000-801fffff/801dca60.c
 801dcd14	40	register	f7 read at 801dcd70, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80100000-801fffff/801dcd14.cpp
+801dd380	83	register	f4 read at 801dd4b0, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80100000-801fffff/801dd380.c
 801dd4cc	164	register	f29 read at 801dd5ec, saved register, never written in the function	src/game/80100000-801fffff/801dd4cc_fn_801dd4cc.cpp
 801dda74	280	register	f31 read at 801ddb34, saved register, never written in the function	src/game/80100000-801fffff/801dda74.cpp
 801de6e0	343	stack	w of the V4 difference: 801de77c reads sp+0x24, 801de7bc copies it to sp+0x14, unused after (PR 169) | ORIGINAL READS AN UNSET VALUE (CONTRIBUTING "Unset reads"): the three-float constructor leaves w unset; 801de77c reads it at sp+0x24 and 801de7bc copies it to sp+0x14. It is not used after that.	src/game/80100000-801fffff/801de6e0_fn_801de6e0.cpp
@@ -303,6 +309,7 @@
 801ee68c	144	stack	ORIGINAL READS UNSET VALUES: caller 801b2d08 stores untouched f31 as dir.w; 801ee768..6c copies it without using it in the norm.	src/game/80100000-801fffff/801ee68c_fn_801ee68c.c
 801eebd0	449	register	f31 read at 801eec70, saved register, never written in the function	src/game/80100000-801fffff/801eebd0.cpp
 801ef2d4	113	register	f30 read at 801ef408, saved register, never written in the function	src/game/80100000-801fffff/801ef2d4.c
+801ef5e0	35	register	f3 read at 801ef640, no parameter of the function; 2 of 3 direct callers leave the register alone, 801eebd0 uses it only as its own temporary (801eed64)	src/game/80100000-801fffff/801ef5e0.c
 801ef86c	51	register	f3 read at 801ef920, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80100000-801fffff/801ef86c_FUN_801ef86c.cpp
 801f0628	146	register	f28 read at 801f07ac, saved register, never written in the function	src/game/80100000-801fffff/801f0628_FUN_801f0628.cpp
 801f0870	154	register	f28 read at 801f0a14, saved register, never written in the function	src/game/80100000-801fffff/801f0870_FUN_801f0870.cpp
@@ -386,6 +393,7 @@
 80232440	149	register	f31 read at 80232508, saved register, never written in the function	src/game/80200000-802fffff/80232440.cpp
 80236728	124	stack	ORIGINAL READS UNSET VALUES: 802368d0 supplies no float; 80237330 stores residual f1 as actor+0x30.	src/game/80200000-802fffff/80236728_fn_80236728.c
 80236b1c	157	register	f31 read at 80236c38, saved register, never written in the function	src/game/80200000-802fffff/80236b1c.cpp
+80237278	54	register	f1 read at 80237330, no parameter of the function; 2 of 2 direct callers leave the register alone	src/game/80200000-802fffff/80237278.c
 80237fa4	38	register	f3 read at 80237fe0, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80200000-802fffff/80237fa4_CL_80237fa4.c
 8023824c	519	register	f30 read at 80238934, saved register, never written in the function	src/game/80200000-802fffff/8023824c.cpp
 8023ba70	140	register	f28 read at 8023bc18, saved register, never written in the function	src/game/80200000-802fffff/8023ba70___sinit_b_8023ba70_cpp.cpp
@@ -401,6 +409,7 @@
 80242af8	27	register	f4 read at 80242b40, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80200000-802fffff/80242af8.cpp
 80242c2c	159	register	f5 read at 80242ccc, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80200000-802fffff/80242c2c.cpp
 80242efc	423	stack	q->p0.vel.w = v.w: v.w never written (DOL lfs f0, 0x60(r1) of an unset stack slot) | ORIGINAL READS UNSET VALUE: v.w never written (DOL lfs f0, 0x60(r1)); fix for PC port q->life = lf;	src/game/80200000-802fffff/80242efc.cpp
+80244524	115	register	f1 read at 8024456c, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80200000-802fffff/80244524.cpp
 80244830	241	register	f28 read at 80244a38, saved register, never written in the function	src/game/80200000-802fffff/80244830_FUN_80244830.cpp
 802459b8	27	register	f4 read at 80245a00, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80200000-802fffff/802459b8.cpp
 80245ac4	166	register	f5 read at 80245b6c, no parameter of the function; 1 of 1 direct callers leave the register alone	src/game/80200000-802fffff/80245ac4.cpp

@@ -12,6 +12,6 @@ extern "C" u8 fn_80261578(Wave *, Vec3 *, const WaveMesh *, u8, f32, f32);
 struct WaveModel {
     WaveMesh *mesh;
     Wave wave;
-    void Move(Vec3 *to, u8 flag, f32 a, f32 b);
+    u8 Move(Vec3 *to, u8 flag, f32 a, f32 b);
 };
-void WaveModel::Move(Vec3 *to, u8 flag, f32 a, f32 b) { fn_80261578(&wave, to, mesh, flag, a, b); }
+u8 WaveModel::Move(Vec3 *to, u8 flag, f32 a, f32 b) { return fn_80261578(&wave, to, mesh, flag, a, b); }
