@@ -1,16 +1,15 @@
 /* SingleCharacterKind_ctor @ 80097b68  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19SingleCharacterKindFiii */
 /* Name (gama20000, PR 180): constructor that installs the class table 8031b168; 8005bacc passes a third argument in r6, which the body does not read. */
 #include "match/character_kind.h"
+#include "match/skeleton.h"
 typedef unsigned char u8;
-typedef struct { int *x0; int x4; } H;
-typedef struct { int x0, x4; } Z;
 extern char D_8031b168[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
 extern u8 sda_m72db;
-extern H *sda_m72d4;
-extern Z *sda_m72d8;
+extern TextureRef *sda_m72d4;
+extern TextureFile *sda_m72d8;
 extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void TextureSet_Load(char *, int **);
 extern void LodMeshes_ctor(LodMeshes *);
@@ -81,17 +80,17 @@ SingleCharacterKind *__ct__19SingleCharacterKindFiii(SingleCharacterKind *o, int
         h = 0;
         TextureSet_Load(path, &h);
         (*h)++;
-        p = Memory_Alloc(8, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(sizeof(TextureRef), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
-            ((H *)p)->x0 = h;
-            ((H *)p)->x4 = 0;
+            ((TextureRef *)p)->set = h;
+            ((TextureRef *)p)->index = 0;
         }
         sda_m72d4 = p;
         strcpy(path, "DATA\\CHR_MDLS\\STONE\\STONE");
-        p = Memory_Alloc(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(sizeof(TextureFile), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
-            ((Z *)p)->x0 = 0;
-            ((Z *)p)->x4 = 0;
+            ((TextureFile *)p)->file = 0;
+            ((TextureFile *)p)->buffer = 0;
         }
         sda_m72d8 = p;
         CharacterTexture_Load(sda_m72d8, path);
@@ -110,7 +109,7 @@ SingleCharacterKind *__ct__19SingleCharacterKindFiii(SingleCharacterKind *o, int
     strcpy(buf, nm);
     strcat(buf, D_803197c0[k]);
     strcat(buf, ".CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, nm);

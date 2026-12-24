@@ -49,7 +49,7 @@ N *PakList_PushBack(L *l) {
         int save = sda_m61a0;
         N *n;
         sda_m61a0 = 0x20;
-        n = (N *)Memory_Alloc(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        n = (N *)Memory_Alloc(sizeof(N), D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         new (n) N(l->last);
         sda_m61a0 = save;
         l->last->next = n;
@@ -58,7 +58,7 @@ N *PakList_PushBack(L *l) {
         int save = sda_m61a0;
         N *n;
         sda_m61a0 = 0x20;
-        n = (N *)Memory_Alloc(0x44, D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        n = (N *)Memory_Alloc(sizeof(N), D_803115d0, "GC_HW2_Release_Prefix.h", 0x33, 4);
         new (n) N(0);
         sda_m61a0 = save;
         l->first = n;

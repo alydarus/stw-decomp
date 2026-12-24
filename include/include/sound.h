@@ -72,7 +72,7 @@ typedef struct SoundStream { SOUND_VOICE_MEMBERS void *stream; /* 0x88 */ } Soun
 #endif
 
 typedef struct SoundChannel { SoundVoice *voice; f32 priority; } SoundChannel;
-typedef struct SoundChannel3D { SoundVoice *voice; f32 x4; f32 priority; } SoundChannel3D;
+typedef struct SoundChannel3D { SoundVoice *voice; u8 x4; /* its number (801580e0) */ f32 priority; } SoundChannel3D;
 typedef struct SoundStreamChannel { SoundStream *voice; f32 priority; } SoundStreamChannel;
 typedef struct MusicChannel { struct MusicStream *stream; f32 priority; } MusicChannel;
 

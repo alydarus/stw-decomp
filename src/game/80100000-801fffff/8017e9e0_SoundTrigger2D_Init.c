@@ -18,12 +18,12 @@ void SoundTrigger2D_Init(SoundTrigger2D *l, void *key, u8 chance, float priority
     l->samples = 0;
     n = SoundStream_Load(key);
     if (l->last != 0) {
-        e = (SampleNode *)Memory_Alloc(0xc, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
+        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
         if (e) ct(e, n, l->last);
         l->last->next = e;
         l->last = e;
     } else {
-        e = (SampleNode *)Memory_Alloc(0xc, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
+        e = (SampleNode *)Memory_Alloc(sizeof(SampleNode), D_8032e2b0, D_802feb78 + 0x172, 0x33, 4);
         if (e) ct(e, n, 0);
         l->first = e;
         l->last = e;

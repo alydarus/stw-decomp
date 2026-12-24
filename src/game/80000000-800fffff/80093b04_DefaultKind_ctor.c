@@ -1,8 +1,8 @@
 /* 80093b04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DefaultKind_ctor */
 #include "match/character_kind.h"
+#include "match/skeleton.h"
 typedef unsigned char u8;
 typedef struct { char p[0x4c]; u8 cnt[0x55]; char pa1[3]; void *a[0x55]; void *b[0x55]; } G;
-typedef struct { int x0, x4; } Z;
 extern char D_8031b578[];
 extern char D_8038b178[];
 extern char D_80318280[][64];
@@ -80,22 +80,22 @@ DefaultKind *DefaultKind_ctor(DefaultKind *o, int k, int a) {
     strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
     strcat(buf, "2.CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
     if (!CNT[o->type]) {
         strcpy(buf, D_80318280[k]);
         strcat(buf, D_803197c0[k]);
-        p = Memory_Alloc(0xee4, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(sizeof(LodMeshes), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) p = LodMeshes_ctor(p);
         ARB[o->type] = p;
         LodMeshes_Load(ARB[o->type], buf, 0);
         strcpy(buf, D_80318280[k]);
         strcat(buf, D_803197c0[k]);
-        p = Memory_Alloc(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(sizeof(TextureFile), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
-            ((Z *)p)->x0 = 0;
-            ((Z *)p)->x4 = 0;
+            ((TextureFile *)p)->file = 0;
+            ((TextureFile *)p)->buffer = 0;
         }
         ARA[o->type] = p;
         CharacterTexture_Load(ARA[o->type], buf);

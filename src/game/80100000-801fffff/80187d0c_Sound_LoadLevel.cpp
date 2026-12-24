@@ -113,6 +113,7 @@ struct PackedFile {
 typedef struct Str { char *p; } Str;
 struct BF { u8 b7 : 1; u8 r : 7; };
 #include "include/sound.h"
+#include "match/weapon_reverbs.h"
 typedef struct A8 { int x0, x4; } A8;
 
 extern char D_803af43c[];
@@ -232,7 +233,7 @@ extern "C" void Sound_LoadLevel(void) {
         }
         fn_801887ec();
         {
-            FxHandle2D *a = (FxHandle2D *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+            FxHandle2D *a = (FxHandle2D *)Memory_Alloc(sizeof(FxHandle2D), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) {
                 a->sample = 0;
                 a->def = 0;
@@ -243,7 +244,7 @@ extern "C" void Sound_LoadLevel(void) {
             FxHandle2D_attach_by_id(a, 0x63, 0);
         }
         {
-            A8 *a = (A8 *)Memory_Alloc(8, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+            A8 *a = (A8 *)Memory_Alloc(sizeof(A8), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) {
                 a->x0 = 0;
                 a->x4 = 0;
@@ -252,7 +253,7 @@ extern "C" void Sound_LoadLevel(void) {
         }
         Load__9RageMusicFv(sda_m6d88);
         {
-            void *a = Memory_Alloc(0x20, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+            void *a = Memory_Alloc(sizeof(WeaponReverbs), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) a = WeaponReverbs_ctor(a);
             sda_m6d84 = a;
             Load__13WeaponReverbsFv(a);

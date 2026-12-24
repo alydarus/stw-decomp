@@ -6,6 +6,7 @@
    bone_matrices, flags233: character_generated.h. fade: 800e21d8 works on this object. */
 //CPP
 #include "match/ctx.h"
+#include "match/hydra_heads.h"
 #include "include/shared/character.h"
 /* notes on members, from the copy that stood here:
  * Character +0xe40 800e21d8
@@ -86,7 +87,7 @@ void HydraKind::Draw() {
                 if (c->flags233.b5) {
                     if (!c->flags23a.b6) {
                         if (!sda_m6ee8) {
-                            void *p = Memory_Alloc(0x358, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                            void *p = Memory_Alloc(sizeof(HydraHeads), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (p) p = __ct__10HydraHeadsFv(p);
                             sda_m6ee8 = p;
                             Reset__10HydraHeadsFv(p);

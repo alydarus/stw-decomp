@@ -1,26 +1,12 @@
 /* SpriteEffectsManager_ctor @ 80192904  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-/* Names: the members as in SpriteEffectsManager_Init 80192a3c. deathfog, hydrafire and ladonDecay are left out here. */
-typedef struct {
-    int type;
-    int id;
-    void *system;
-} Effect;
-typedef struct {
-    f32 x0;
-    int x4;
-    int count;
-    int slot[500];
-    Effect effect[500];
-    void *sampledData;
-    void *sample, *dust, *powerdust, *magicDust, *deathfog, *pickup, *torch, *impact, *gassed, *vaporised, *fire, *fireball, *priestessBall, *priestessSteam;
-    void *flamethrower, *ladon, *bloodgush, *dirtPlume, *sparks, *flash, *shrine, *characterBreath, *minataurSnort, *bang, *aresFire, *characterFire, *hydrafire, *ladonDecay;
-} SpriteEffectsManager;
+#include "match/effects_managers.h"
+/* deathfog, hydrafire and ladonDecay are left out here. */
 extern char SpriteEffect_ctor[];
 void __construct_array(void *, void *, void *, int, int);
 SpriteEffectsManager *SpriteEffectsManager_ctor(SpriteEffectsManager *table) {
     table->x4 = 0;
-    __construct_array(table->effect, SpriteEffect_ctor, 0, sizeof(Effect), 500);
+    __construct_array(table->effect, SpriteEffect_ctor, 0, sizeof(SpriteEffect), 500);
     table->sampledData = 0;
     table->sample = 0;
     table->dust = 0;

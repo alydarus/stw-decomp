@@ -65,6 +65,11 @@ typedef struct {
     void *character;
 } SingleCharacterKind;
 
+typedef struct {    /* CT_CASTOR, vtable 0x8031b100, constructor 80098304 */
+    SingleCharacterKind single;
+    SkinMesh spears[3];    /* "spear0" to "spear2" */
+} CastorKind;
+
 typedef struct {    /* CT_THE_SPARTAN, vtable 0x8031b098, constructor 800910f0 */
     CharacterKind base;
     ModelSet parts[8];
@@ -111,6 +116,7 @@ typedef struct {    /* every type without a class of its own, vtable 0x8031b578 
     CharacterList list;
     int type, group;
 } DefaultKind;
+typedef DefaultKind StoneKind;    /* CT_STONE_CHARACTER, vtable 0x8031b510: adds no members (800942a0, 0x6c bytes at 8005b5ac) */
 
 typedef struct {    /* CT_HYDRA*, vtable 0x8031b4a8 */
     CharacterKind base;
@@ -178,8 +184,7 @@ typedef struct {    /* CT_TALOS, vtable 0x8031b1d0 */
     SkinMesh third_mesh;
     TextureFile textures[2];
     int group;
-    char display_attributes[4];    /* filled by DisplayAttributes_Load (80097504) */
-    char path[0x40];
+    ModelChoice display_attributes;    /* filled by DisplayAttributes_Load (80097504, 8008ea34) */
 } TalosKind;
 
 /* the class table and the five interface tables behind it (the same helper as in the destructors, 800925ac) */

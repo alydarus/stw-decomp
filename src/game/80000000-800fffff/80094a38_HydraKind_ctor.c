@@ -1,11 +1,13 @@
 /* 80094a38 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HydraKind_ctor */
 #include "match/character_kind.h"
+#include "match/new_array.h"
+#include "match/skeleton.h"
 typedef unsigned int u32;
 extern char D_8031b4a8[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
-extern char *sda_m72f0;
+extern TextureFile *sda_m72f0;    /* "TYPE1" to "TYPE4" and the mother head */
 extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern void __ct__13CharacterMeshFv(SkinMesh *);
@@ -70,21 +72,21 @@ HydraKind *HydraKind_ctor(HydraKind *o, int k) {
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
     strcat(buf, ".CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, o->type, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[o->type]);
     strcat(buf, D_803197c0[o->type]);
     CharacterMesh_Load(&o->mesh, buf, 0);
     if (sda_m72f0 == 0) {
-        sda_m72f0 = __construct_new_array(Memory_Alloc(0x4c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)CharacterTexture_ctor, __dt__16CharacterTextureFv, 0xc, 5);
+        sda_m72f0 = __construct_new_array(Memory_Alloc(5 * sizeof(TextureFile) + ARRAY_HEADER, D_8031af98, "GC_HW2_Release_Prefix.h", 0x38, 4), (char *)CharacterTexture_ctor, __dt__16CharacterTextureFv, sizeof(TextureFile), 5);
         for (i = 0; i < 4; i++) {
             sprintf(buf, "%sTYPE%d", D_80318280[1], i + 1);
-            CharacterTexture_Load(sda_m72f0 + i * 0xc, buf);
+            CharacterTexture_Load(&sda_m72f0[i], buf);
         }
         strcpy(buf, D_80318280[0x43]);
         strcat(buf, D_803197c0[0x43]);
-        CharacterTexture_Load(sda_m72f0 + 0x30, buf);
+        CharacterTexture_Load(&sda_m72f0[4], buf);
     }
     return o;
 }

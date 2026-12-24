@@ -121,7 +121,7 @@ static inline Node *newnode(Node *prev)
     int save = sda13_m61a0;
     Node *n;
     sda13_m61a0 = 0x20;
-    n = (Node *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    n = (Node *)Memory_Alloc(sizeof(Node), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (n) {
         n->name = 0;
         n->index = 0xff;
@@ -137,7 +137,7 @@ static inline Node *newtail(void)
     int save = sda13_m61a0;
     Node *n;
     sda13_m61a0 = 0x20;
-    n = (Node *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    n = (Node *)Memory_Alloc(sizeof(Node), D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (n) {
         Node *p = sda13_m6cb0.tail;
         n->name = 0;
