@@ -10,14 +10,14 @@ typedef unsigned int u32;
 struct N { char p[0xc]; u16 xc; char pe[0x30 - 0xe]; u8 x30; u8 x31; };
 struct Skeleton { char p[0xc]; N *n[0x100]; };
 struct W { virtual int v8(); int x4; char p8[0x50 - 8]; float x50; };
-struct G { char p[0xc8]; W *xc8; Character *xcc; };
+struct G { char p[0xc8]; W *xc8; Entity *xcc; };
 struct D { char p[0x40]; };
 struct O { ActivityData base; char p10[0x14 - 0x10]; u8 x14; u8 x15; u8 x16; };
 extern "C" G *sda_m62a8;
 extern "C" D D_8035b330;
 extern "C" char D_8030c8d0[];
 extern "C" int sprintf(char *, const char *, ...);
-extern "C" Character *EntityManager_find_by_name(D *, char *, int);
+extern "C" Entity *EntityManager_find_by_name(D *, char *, int);
 extern "C" void EntityManager_trigger(D *, u16, Character *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030c8d0
    (a pointer table of the same 18 names survived, at 0x80325728) */
