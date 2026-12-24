@@ -51,12 +51,12 @@ struct Ent {
 
 struct Cfg {
     char p0[0x14];
-    f32 x14;
+    f32 drag;    /* the three in the order of SparkParticle_update (801ff408) */
     u32 max;
     char p1c[4];
-    f32 x20;
+    f32 weight;
     char p24[4];
-    f32 x28;
+    f32 fade_scale;
 };
 
 struct Clock {
@@ -104,7 +104,7 @@ extern "C" u8 Spark_update(Pack *p, int *cnt, int unused, f32 dt) {
         Row *r = &p->rows[i];
         if (SPRITE_REF_IS_USED(r->link)) {
             (*cnt)++;
-            if (SparkParticle_update(r, p->cfg->x28, p->cfg->x14, p->cfg->x20, p->pool, dt, p->clock->now)) {
+            if (SparkParticle_update(r, p->cfg->fade_scale, p->cfg->drag, p->cfg->weight, p->pool, dt, p->clock->now)) {
                 Ent **d = &p->slot_at(i);
                 u8 kind = r->ent()->info().bits.type;
                 (*d)->point().pos = r->ent()->point().pos;
