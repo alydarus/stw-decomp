@@ -41,7 +41,7 @@ public:
 };
 typedef struct TargetModule {
     char p0[0x1c]; int module_index; char p20[4]; Character *owner; CombatManager *manager; Character *target; Character *prev_target; int announced_target; float scan_timer; Bits8 order_flags; char p3d[3]; int target_change;
-    char p44[0x74 - 0x44]; Bits8 flags74; char p75[0x7c - 0x75]; float oldTargetTime; char p80[0x88 - 0x80]; u32 oldTarget; char p8c[0x98 - 0x8c]; void *wantedId; char p9c[4];
+    char p44[0x74 - 0x44]; Bits8 flags74; char p75[0x7c - 0x75]; float oldTargetTime; char p80[0x88 - 0x80]; void *oldTarget; char p8c[0x98 - 0x8c]; u32 wantedId; char p9c[4];
     Crowd *target_crowd; int mode; char pa8[0xc8 - 0xa8]; u8 aim_mode; u8 default_aim_mode;
 } TargetModule;
 extern "C" char D_8035b330[];
@@ -50,7 +50,7 @@ extern "C" u8 TargetModule_can_attack(TargetModule *, Character *, int, int, flo
 extern "C" void TargetModule_set_target(TargetModule *, Character *, int, float);
 extern "C" u8 Tactics_IsCrowded(Health *);
 extern "C" void TargetModule_request_free_target(TargetModule *);
-extern "C" Thing *EntityManager_get_entity_mapped(char *, void *);
+extern "C" Thing *EntityManager_get_entity_mapped(char *, u32);
 #define RING_POSTN(MGR, TYPE, MSG, SLOT) \
     r_->pending |= (TYPE); i_ = r_->write; st_ = i_; \
     do { (SLOT) = &r_->slot[i_]; \
