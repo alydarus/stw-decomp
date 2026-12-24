@@ -1,6 +1,7 @@
 /* 802731e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MorphTargets_Load */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/uintptr.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -81,10 +82,10 @@ extern "C" void MorphTargets_Load(O *o, const char *name) {
     __dt__10UNI_STRINGFv(&tmp, -1);
     h = (H *)Memory_Alloc(((F *)fb)->x10 - (int)((F *)fb)->xc, D_8033f620, "gc_morph_targets.cpp", 0x57, 0x20);
     ((F *)fb)->Read(h, ((F *)fb)->x10 - (int)((F *)fb)->xc);
-    h->x0 += (u32)h;
-    h->x4 += (u32)h;
-    h->x8 += (u32)h;
-    h->xc += (u32)h;
+    h->x0 += (uintptr)h;
+    h->x4 += (uintptr)h;
+    h->x8 += (uintptr)h;
+    h->xc += (uintptr)h;
     o->x0 = h;
     o->x8 = o->x0->x13;
     __dt__10PackedFileFv((F *)fb, -1);

@@ -17,30 +17,30 @@ typedef struct S
   int v60;
   int a[9];
 } S;
-typedef struct O
+typedef struct EntityManager
 {
   char pad0[0x3c];
-  int base;
-} O;
+  char *names;    /* names block of the entity file (80067368) */
+} EntityManager;
 typedef struct C C;
 extern char D_8033e328[];
 extern char D_8030daf8[];
 extern char D_80361bf8[];
 extern C *Memory_Alloc(int, void *, char *, int, int);
 extern C *__ct__13Ent_OBJECTIVEFv(C *);
-extern int EntityManager_find_text_database(O *, int);
-extern int TextManager_FindText(void *, int, int);
-extern void Ent_OBJECTIVE_init(C *, int, int, int, int, int, u8, int, int, int, int, int, int, int, int, int, int);
-static inline int at(O *o, int x) { return o->base + x; }
-static inline int look(O *o, int x, int b) { return TextManager_FindText(D_80361bf8, at(o, x), b); }
-C *EntLoad_OBJECTIVE(O *o, S **pp)
+extern int EntityManager_find_text_database(EntityManager *, int);
+extern char *TextManager_FindText(void *, const char *name, int database);
+extern void Ent_OBJECTIVE_init(C *, int, char *text, const char *name, char *, int, u8, int, int, int, int, int, int, int, int, int, int);
+static inline char *at(EntityManager *o, int x) { return o->names + x; }
+static inline char *look(EntityManager *o, int x, int b) { return TextManager_FindText(D_80361bf8, at(o, x), b); }
+C *EntLoad_OBJECTIVE(EntityManager *o, S **pp)
 {
   C *c;
   S *s;
   u8 f;
-  int k;
+  char *k;
   int b;
-  int p;
+  char *p;
   s = *pp;
   c = Memory_Alloc(0x64, D_8033e328, &D_8030daf8[0x1c2], 0x33, 4);
   if (c) c = __ct__13Ent_OBJECTIVEFv(c);

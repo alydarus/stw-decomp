@@ -12,8 +12,8 @@ typedef struct {
     SpriteStore store;
 } ShrineEffects;
 
-s32 ShrineGlow_dtor(s32, s16);
-void __destroy_new_array(void *block, s32 (*dtor)(s32, s16));
+void *ShrineGlow_dtor(void *glow, s16 flags);
+void __destroy_new_array(void *block, void *(*dtor)(void *, s16));
 void Memory_Free(void *ptr);
 void SpriteStore_Free(SpriteStore *store);
 

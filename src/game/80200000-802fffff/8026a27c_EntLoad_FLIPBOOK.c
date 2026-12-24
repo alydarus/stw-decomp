@@ -11,18 +11,18 @@ extern char D_80359CE0[];
 extern char D_8033E328[];
 
 void *__ct__12Ent_FLIPBOOKFv(void *);
-M2C_UNK Ent_FLIPBOOK_init(void *, s32, s32, s32);
-void *Memory_Alloc(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK Ent_FLIPBOOK_init(void *, char *, s32, s32);
+void *Memory_Alloc(u32 size, char *pool, const char *file, int line, u32 align);
 
 void *EntLoad_FLIPBOOK(char *arg0, S8026a27c **arg1) {
     void *var_r31;
     S8026a27c *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = Memory_Alloc(0x18, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x18, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__12Ent_FLIPBOOKFv(var_r31);
     }
-    Ent_FLIPBOOK_init(var_r31, (*(s32 *)(D_80359CE0 + 368)) + (temp_r30->x38 * 0x68), temp_r30->x40, temp_r30->x3c == 1);
+    Ent_FLIPBOOK_init(var_r31, (*(char **)(D_80359CE0 + 368)) + (temp_r30->x38 * 0x68), temp_r30->x40, temp_r30->x3c == 1);
     return var_r31;
 }

@@ -10,13 +10,13 @@ extern char D_8033E328[];
 s32 fn_8002ecd4(void *, s32, s32);
 void *__ct__10D_803130fcFv(void *);
 s32 EntityZone_add_entity(s32, void *);
-void *Memory_Alloc(s32, s32, s32, s32, s32);
+void *Memory_Alloc(u32 size, char *pool, const char *file, int line, u32 align);
 char *EntLoad_ACTIVITY_SPAWN_ZOMBIE(S8027048c *arg0, char **arg1) {
     char *var_r31;
     char *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = Memory_Alloc(0x5C, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(0x5C, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (var_r31 != 0) {
         var_r31 = __ct__10D_803130fcFv(var_r31);
     }

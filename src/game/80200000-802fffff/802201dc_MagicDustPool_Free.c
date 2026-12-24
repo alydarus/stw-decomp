@@ -12,8 +12,8 @@ typedef struct {
     SpriteStore store;
 } TwinkleEffect;
 
-s32 MagicDustEffect_dtor(s32, s16);
-void __destroy_new_array(void *block, s32 (*dtor)(s32, s16));
+void *MagicDustEffect_dtor(void *effect, s16 flags);
+void __destroy_new_array(void *block, void *(*dtor)(void *, s16));
 void Memory_Free(void *ptr);
 void SpriteStore_Free(SpriteStore *store);
 

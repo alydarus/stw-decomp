@@ -26,7 +26,7 @@ struct O801ab838 {
     char x188[4];
 };
 
-extern "C" void WorldEffects_StartExplosion(int unused, const V3 *p, long t, int mode, f32 f);
+extern "C" void WorldEffects_StartExplosion(void *unused, const V3 *p, long t, int mode, f32 f);
 extern "C" s32 HydraGibs_Start(char *list, const Character *q, s32 idx, f32 f);
 
 extern "C" void EffectsManager_ExplodeAtBone(O801ab838 *o, const Character *q, int idx) {
@@ -35,6 +35,6 @@ extern "C" void EffectsManager_ExplodeAtBone(O801ab838 *o, const Character *q, i
     pos.x = m.m[0][3];
     pos.y = m.m[1][3];
     pos.z = m.m[2][3];
-    WorldEffects_StartExplosion(reinterpret_cast<int>(o->x188), &pos, 8, 0, 1.0f);
+    WorldEffects_StartExplosion(o->x188, &pos, 8, 0, 1.0f);
     HydraGibs_Start(o->x44, q, idx, 4.0f);
 }

@@ -57,6 +57,7 @@ struct Matrix {
     Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
 };
 struct Sound;
+struct Sample;    /* sound table entry, as in SoundVoice_Play (8026488c) */
 struct Voice {
     char p0[0x48];
     Vec4 position;
@@ -71,7 +72,7 @@ struct Voice {
     Sound *owner;
     char p7c[0x82 - 0x7c];
     short priority;
-    u32 sample;
+    Sample *sample;
 };
 struct Channel { Voice *voice; float x4; float volume; };
 template <class T> struct List {
@@ -94,7 +95,7 @@ struct Range {
 };
 /* what a sound is made from; the ranges are picked from at random */
 struct SoundDef {
-    List<int> samples;
+    List<Sample *> samples;
     char p4[4];
     u8 sampleCount;
     char p9;
@@ -109,10 +110,10 @@ struct SoundDef {
     float falloff;
     Range pitch;
     Range reverb;
-    int Pick() const { return samples.At(Rng_int(&sda_m6630, sampleCount - 1)); }
+    Sample *Pick() const { return samples.At(Rng_int(&sda_m6630, sampleCount - 1)); }
 };
 struct Sound {
-    u32 sample;
+    Sample *sample;
     SoundDef *def;
     Bits x8;
     char p9[3];
@@ -125,7 +126,7 @@ int Rng_percent(void *);
 float Rng_float(void *);
 void SoundVoice_ApplyLevel(Voice *);
 Channel *SoundVoices_Claim3D(float);
-void SoundVoice_Play(Voice *, int);
+void SoundVoice_Play(Voice *, Sample *);
 void FxHandle_play(Sound *s, const Vec4 *position);
 }
 static inline int RoundToInt(float q) { return q >= 0.0f ? (int)(q + 0.5f) : (int)(q - 0.5f); }
@@ -138,7 +139,7 @@ static inline u8 Chance(u8 percent) {
     else yes = 0;
     return yes;
 }
-static inline u8 StillPlays(Sound *s, u32 sample) {
+static inline u8 StillPlays(Sound *s, Sample *sample) {
     Voice *voice = s->channel->voice;
     u8 is = 0;
     if (s == voice->owner && sample == voice->sample) is = 1;

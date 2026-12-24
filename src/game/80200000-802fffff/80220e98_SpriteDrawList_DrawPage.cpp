@@ -72,7 +72,7 @@ struct M44 {
 /* texture slot table (0x14 bytes each) */
 struct TexSlot {
     void *pal;
-    int obj;
+    void *obj;    /* GXTexObj */
     char p8[0xc];
 };
 union WGPipe {
@@ -91,7 +91,7 @@ struct Cam { char p0[0x1c]; V3 pos; };
 extern Cam D_803849c8;          /* camera (position at 0x1c) */
 struct Gfx { char p0[0x114]; u8 off; };
 extern Gfx D_803a64dc;          /* off = drawing disabled */
-extern u32 sda_m6550;           /* last loaded texture */
+extern void *sda_m6550;           /* last loaded texture */
 extern u32 sda_m6548, sda_m7c64; /* texture slot range drawn here */
 extern int sda_m744c;           /* current TEV mode */
 extern void *sda_m7458;
@@ -99,7 +99,7 @@ extern f32 sda_m7c70, sda_m7c6c; /* fade start / end, in sprite sizes */
 extern "C" {
 double cos(double);
 double sin(double);
-void GXLoadTexObj(int obj, int map);
+void GXLoadTexObj(void *obj, int map);
 void RenderState_SetTevMode(int);
 void RenderState_SetTextureStages(int mode);
 void RenderState_apply(void *pal);
@@ -184,14 +184,14 @@ extern "C" void SpriteDrawList_DrawPage(Pg *pg) {
     }
     if (n == 0) return;
     {
-        u32 obj = D_803662e4[pg->tex].obj;
+        void *obj = D_803662e4[pg->tex].obj;
         if (obj != sda_m6550) {
             sda_m6550 = obj;
             GXLoadTexObj(obj, 6);
         }
     }
     if ((u32)pg->tex < sda_m6548 || (u32)pg->tex > sda_m7c64) return;
-    if (D_803671c4[(int)(sda_m6550 - (int)D_803669c4) / 32]) tevmode(4);
+    if (D_803671c4[((char *)sda_m6550 - D_803669c4) / 32]) tevmode(4);
     else tevmode(3);
     RenderState_apply(D_803662e4[pg->tex].pal);
     sda_m7458 = 0;

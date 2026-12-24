@@ -14,7 +14,6 @@ extern void Character_TakeImpact(Character *, int, void *, int, int);
 static inline O *body(O *o, int z) {
     if (o != 0) {
         int off;
-        int zero;
         T *t;
         int i;
         o->vp = D_8033e1b0;
@@ -23,11 +22,10 @@ static inline O *body(O *o, int z) {
             t = (T *)sda_m62a8;
             i = z;
             off = i;
-            zero = i;
             for (; i < 0x32; i++, off += 4) {
                 Character *e = t->e[i];
                 if (e != 0 && !e->flags233.b3) Character_TakeImpact(e, 8, ((TT *)t)->xc8, e->health.hp, 0);
-                t->e[i] = (Character *)zero;
+                t->e[i] = 0;
             }
         }
         if (o != 0) {
