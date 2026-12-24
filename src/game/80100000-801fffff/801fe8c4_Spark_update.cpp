@@ -13,6 +13,7 @@
    from the source and writes a full destination byte; unsigned char addresses that byte.
    The spawn target at 801fea28 is the unsourced catalogue entry Spark_emit. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 template <class T, int N> struct Arr {
     T m[N];
@@ -65,8 +66,8 @@ struct Clock {
 
 struct Row {
     char p0[0xc];
-    u32 link;
-    Ent *ent() { return (Ent *)(link & ~0x40000000); }
+    SpriteRef link;
+    Ent *ent() { return SPRITE_REF_GET(Ent, link); }
 };
 
 struct Pack {
@@ -101,7 +102,7 @@ extern "C" u8 Spark_update(Pack *p, int *cnt, int unused, f32 dt) {
     n = *cnt = 0;
     for (i = 0; i < 32; i++) {
         Row *r = &p->rows[i];
-        if (r->link & 0x40000000) {
+        if (SPRITE_REF_IS_USED(r->link)) {
             (*cnt)++;
             if (SparkParticle_update(r, p->cfg->x28, p->cfg->x14, p->cfg->x20, p->pool, dt, p->clock->now)) {
                 Ent **d = &p->slot_at(i);

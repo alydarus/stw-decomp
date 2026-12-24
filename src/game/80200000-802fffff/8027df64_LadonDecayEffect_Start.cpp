@@ -1,6 +1,7 @@
 /* 8027df64 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LadonDecayEffect_Start */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 /* Starts one puff: stores its position, then starts its smoke particles (an array of one).
    Evidence: the puffs are 0x54 bytes apart (8027dcb0, 8027dc18), so the particle at 0x38 (0x1c bytes, 8027e064) ends the puff.
@@ -9,7 +10,7 @@
 template <class T, int N> struct Arr { T a[N]; T &operator[](int i) { return a[i]; } };
 struct V3 { f32 x, y, z; };
 struct V4 { f32 x, y, z, w; };
-struct Smoke { int life; f32 spin; f32 shade; V3 vel; u32 handle; };
+struct Smoke { int life; f32 spin; f32 shade; V3 vel; SpriteRef handle; };
 struct Puff {
     V4 pos;
     char p10[4];
