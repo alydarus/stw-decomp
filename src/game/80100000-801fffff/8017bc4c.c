@@ -4,9 +4,9 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { char p[0x20]; Character *x20; Character *x24; } O;
-typedef struct Cell { char p0[0x100]; Character *first; } Cell;    /* cell of the collision grid, as in 80071d2c */
 extern void *sda_m7538;
 extern u32 D_8038ca98[];
+typedef struct Cell { char p[0x100]; Character *first; } Cell;    /* cell of the collision grid, as in 80071d2c */
 extern void Grid_GetCellsInRadius(void *, O *, float, Cell **, int, u8 *);
 extern void fn_8017c050(O *, Character *);
 extern void fn_8017c0e8(O *, Character *);
