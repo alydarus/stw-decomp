@@ -29,7 +29,7 @@ struct O {
     Character *target;
 };
 extern "C" {
-void Actb7_Throw_PredictTarget(O *, V3 *, void *);
+void Actb7_Throw_PredictTarget(O *, V4 *, void *);
 double atan2(double, double);
 void AimAtTarget__11Actb7_ThrowFP2V4(O *o, void *k);
 }
@@ -37,7 +37,7 @@ static inline int Round(f32 v) { return v >= 0.0f ? (int)(0.5f + v) : (int)(v - 
 static inline f32 Wrap(f32 a) { return a - 6.2831855f * (f32)Round(a / 6.2831855f); }
 void AimAtTarget__11Actb7_ThrowFP2V4(O *o, void *k)
 {
-    V3 v;
+    V4 v;
     Actb7_Throw_PredictTarget(o, &v, k);
     f32 a = atan2(v.x - o->target->pos.x, v.z - o->target->pos.z);
     Character *e = o->base.owner;

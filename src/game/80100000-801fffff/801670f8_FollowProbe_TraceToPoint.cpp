@@ -5,7 +5,8 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 struct V4 { float x, y, z, w; V4() {} V4(float a, float b, float c) : x(a), y(b), z(c) {} };
-struct H { V4 v; V4 *x10; };
+/* Hit of 8005f818, 0x20 bytes */
+struct H { V4 v; V4 *x10; float x14; short x18, x1a; unsigned int x1c; };
 struct A { char p[0x18]; float x18; };
 extern "C" void *sda_m7538;
 extern "C" V4 CameraProbe_MoveOneUnit(A *, void *, const V4 *, int);

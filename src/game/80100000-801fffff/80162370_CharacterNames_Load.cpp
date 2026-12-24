@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
+struct UNI_STRING { void *buffer; UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 struct PackedFile {
     char p0[4]; char *beg; char *end; char *base; char *fend; char *cur; char p18[4];
     PackedFile(); ~PackedFile(); void Close();

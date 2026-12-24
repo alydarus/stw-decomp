@@ -2,7 +2,8 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { float x, y, z, w; } V4;
-typedef struct { char p[0x10]; V4 *h; } R;
+/* HullHit of 800b84dc, 0x20 bytes */
+typedef struct { char p[0x10]; V4 *h; float t; char p18[8]; } R;
 extern float sda2_m72b8;
 extern u8 HullSet_PushOut(void *, V4 *, R *, int, void *, float);
 extern void Plane_PushPointOutFlat(V4 *, V4 *, V4 *, float);

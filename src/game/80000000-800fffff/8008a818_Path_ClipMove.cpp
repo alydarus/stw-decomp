@@ -13,7 +13,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/path_body.h"
-struct Hit { V4 p; V4 *n; };
+/* the 0x20-byte contact that 8008ab1c fills */
+struct Hit { V4 p; V4 *n; f32 t; unsigned short x18; short x1a; unsigned int x1c; };
 extern "C" {
 u8 Path_SweepWithSteps(const PathBody *path, const V4 *from, const V4 *to, int n, Hit *out);
 u8 IsSlopeWalkable(V4 *a, V4 *b);

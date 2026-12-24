@@ -43,7 +43,7 @@ extern "C" T *Actb7_Throw_dtor(T *t) {
         t->base.vtbl = D_80311b5c;
         t->base.owner->flags5d0.b4 = 0;
         if (valid(t) && t->base.flags.half.f6 == 2) {
-            u32 v[2];
+            float v[3];    /* 80029264 stores three floats */
             GetVelocity__11Actb7_ThrowFP2V4i(t, v, 0);
             Release__11Actb7_ThrowFP2V4(t, v);
             if (get(t->base.owner)) {

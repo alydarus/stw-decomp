@@ -19,7 +19,7 @@ struct PackedFile {
     virtual void v20();
     virtual void refill();
 };
-struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); void *buffer; };
 typedef struct Ext { int a, b, c; } Ext;
 typedef struct P2 { int a, b; } P2;
 typedef struct A54 { P2 p; char pad[0x54 - 8]; } A54;

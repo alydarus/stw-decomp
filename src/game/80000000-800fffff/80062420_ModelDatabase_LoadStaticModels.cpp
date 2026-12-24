@@ -28,7 +28,7 @@ struct PackedFile {
         if (pos < lo || end <= pos) refill();
     }
 };
-struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); int x0; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); void *buffer; };
 struct Level { char p0[0x24]; char name[1]; };
 struct Mesh { char p[0xc]; };
 struct Header { u32 size, x4, count, special, x10; };

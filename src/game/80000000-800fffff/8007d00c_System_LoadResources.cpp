@@ -11,7 +11,7 @@ extern "C" char D_802f3608[];
 extern "C" u16 OSGetFontEncode();
 extern "C" u8 OSGetLanguage();
 extern "C" void Open_sections_txt();
-struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
+struct UNI_STRING { void *buffer; UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 extern "C" void *Pak_Open(char *, int);
 extern "C" void PadInputs_Init(void *);
 extern "C" void Profiler_InstallDrawSyncCallback();

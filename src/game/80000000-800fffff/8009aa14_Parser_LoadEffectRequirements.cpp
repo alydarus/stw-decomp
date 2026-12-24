@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
+struct UNI_STRING { void *buffer; UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 struct PackedFile { char p[0x1c]; PackedFile(); ~PackedFile(); void Close(); virtual void s0(); virtual u8 open(char *, int); };
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);

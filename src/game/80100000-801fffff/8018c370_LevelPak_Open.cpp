@@ -3,7 +3,7 @@
 extern char D_802FF430[];
 extern char D_803C6268[];
 extern void *sda13_m6ae8;
-struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
+struct UNI_STRING { void *buffer; UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 extern "C" void Pak_Close(void *);
 extern "C" int sprintf(char *, const char *, ...);
 extern "C" void *Pak_Open(char *, int);
