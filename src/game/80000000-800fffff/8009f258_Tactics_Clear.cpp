@@ -58,7 +58,7 @@ struct Health_8009f258 {
     s32 member_count;
     char pad120[4];
     s32 attacker_num_sum, rival, group_next, group_prev;
-    u8 group, x135;
+    u8 group, slot_index;
     char pad136[2];
     s32 group_owner;
     Bits8 f13c;
@@ -106,7 +106,7 @@ void Tactics_Clear(Health_8009f258 *h) {
     }
     h->group_owner = 0;
     h->group = 8;
-    h->x135 = 0;
+    h->slot_index = 0;
     h->f13c.m80 = 0;
     h->f13c.m40 = 0;
     h->f42.m08 = 0;
@@ -138,5 +138,5 @@ SAME_LAYOUT(Health_8009f258, AT(Health_8009f258, char_type, Shared_Health, char_
     AT(Health_8009f258, slot, Shared_Health, groups) && AT(Health_8009f258, last_pos, Shared_Health, last_pos) && AT(Health_8009f258, block_time_left, Shared_Health, block_time_left) &&
     AT(Health_8009f258, token_count, Shared_Health, token_count) && AT(Health_8009f258, flagged_groups, Shared_Health, flagged_groups) && AT(Health_8009f258, member_count, Shared_Health, member_count) &&
     AT(Health_8009f258, attacker_num_sum, Shared_Health, attacker_num_sum) && AT(Health_8009f258, rival, Shared_Health, rival) && AT(Health_8009f258, group_next, Shared_Health, group_next) &&
-    AT(Health_8009f258, group_prev, Shared_Health, group_prev) && AT(Health_8009f258, group, Shared_Health, group) && AT(Health_8009f258, x135, Shared_Health, slot) &&
+    AT(Health_8009f258, group_prev, Shared_Health, group_prev) && AT(Health_8009f258, group, Shared_Health, group) && AT(Health_8009f258, slot_index, Shared_Health, slot) &&
     AT(Health_8009f258, group_owner, Shared_Health, group_owner) && AT(Health_8009f258, f13c, Shared_Health, flags13c) && sizeof(Health_8009f258) == sizeof(Shared_Health));

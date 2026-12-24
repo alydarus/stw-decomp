@@ -1,4 +1,5 @@
 /* 800a91e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteManager_AddDefaultSheet */
+/* Field names: places, rects, angles: named by the element constructors; kind: SetKind takes the same value */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +12,7 @@ extern "C" void __dt__11SpriteAngleFv();
 extern "C" void __ct__11SpriteAngleFv();
 extern "C" void __ct__10SpriteRectFv();
 extern "C" void __ct__11SpritePlaceFv();
-struct Sheet { char x0[16][16]; char x100[16][4]; char p140[0x40]; char x180[16]; int x190; char p194[4]; };
+struct Sheet { char places[16][16]; char rects[16][4]; char p140[0x40]; char angles[16]; int kind; char p194[4]; };
 extern "C" void SetKind__6KeySetFi(Sheet *, int);
 extern "C" void fn_80220b94(Sheet *);
 extern "C" void *Memory_Alloc(u32, void *, const char *, int, int);
@@ -29,10 +30,10 @@ struct O { int x0; u32 count; u32 most; Sheet *sheet[1]; };
 static inline Sheet *NewSheet() {
     Sheet *s = (Sheet *)Memory_Alloc(sizeof(Sheet), D_8031bc60, "GC_HW2_Release_Prefix.h", 51, 4);
     if (s) {
-        __construct_array(s->x0, __ct__11SpritePlaceFv, 0, 16, 16);
-        __construct_array(s->x100, __ct__10SpriteRectFv, __dt__10SpriteRectFv, 4, 16);
-        __construct_array(s->x180, __ct__11SpriteAngleFv, __dt__11SpriteAngleFv, 1, 16);
-        s->x190 = 0x7fffffff;
+        __construct_array(s->places, __ct__11SpritePlaceFv, 0, 16, 16);
+        __construct_array(s->rects, __ct__10SpriteRectFv, __dt__10SpriteRectFv, 4, 16);
+        __construct_array(s->angles, __ct__11SpriteAngleFv, __dt__11SpriteAngleFv, 1, 16);
+        s->kind = 0x7fffffff;
     }
     return s;
 }

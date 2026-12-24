@@ -68,8 +68,8 @@ extern char D_803115f0[];
 extern char D_80318248[];
 extern char D_802f3a00[];
 static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->limit = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
-struct A { char p[8]; char *data; char p0c[0x23 - 0xc]; u8 x23; };
-struct B { char p[2]; u8 x2; char p3[5]; char *data; };
+struct A { char p[8]; char *data; char p0c[0x23 - 0xc]; u8 relocated; };
+struct B { char p[2]; u8 relocated; char p3[5]; char *data; };
 struct P { A *a; B *b; };
 struct H { u32 x0; u32 x4; P *x8; };
 struct O { H *x0; };
@@ -78,16 +78,16 @@ static inline void fix(H *h) {
     for (i = 0; i < h->x4; i++) {
         if (h->x8[i].a) {
             h->x8[i].a = (A *)((char *)h + (uintptr)h->x8[i].a);
-            if (!h->x8[i].a->x23) {
+            if (!h->x8[i].a->relocated) {
                 h->x8[i].a->data = (char *)h + (uintptr)h->x8[i].a->data;
-                h->x8[i].a->x23 = 1;
+                h->x8[i].a->relocated = 1;
             }
         }
         if (h->x8[i].b) {
             h->x8[i].b = (B *)((char *)h + (uintptr)h->x8[i].b);
-            if (!h->x8[i].b->x2) {
+            if (!h->x8[i].b->relocated) {
                 h->x8[i].b->data = (char *)h + (uintptr)h->x8[i].b->data;
-                h->x8[i].b->x2 = 1;
+                h->x8[i].b->relocated = 1;
             }
         }
     }

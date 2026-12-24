@@ -1,4 +1,5 @@
 /* 80073830 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Level_Update */
+/* Field names: kept: 8007490c returns it; frame_length: Time_GetFrameLength */
 //CPP
 #include "match/ctx.h"
 
@@ -17,7 +18,7 @@ struct E750 { char p[0x750]; };
 struct EffectsManager { void Update(u8); };
 struct SpriteEffectsManager { void Update(u8); };
 struct WeaponTrails { char p[0x40]; void Update(u8); };
-struct G { char p0[0x230]; u8 x230; char p231[0x240 - 0x231]; float x240; };
+struct G { char p0[0x230]; u8 kept; char p231[0x240 - 0x231]; float frame_length; };
 extern "C" {
 extern PS sda_m7068;
 extern GXColor sda_m7ff0;
@@ -184,7 +185,7 @@ extern "C" int Level_Update(G *g) {
     Level_CheckDebugWarps(g);
     if (Level_CheckLevelChange(g)) return 0;
     if (D_8035b330.xa) {
-        g->x230 = 0;
+        g->kept = 0;
         return 0;
     }
     SoundSystem_Update();
@@ -198,7 +199,7 @@ extern "C" int Level_Update(G *g) {
     Frame_DrawOverlays();
     if ((D_803a64dc.xf4 && !paused(s)) || D_80447ecc.x203) sda_m7920 = 1;
     mark(255, 255, 255);
-    g->x240 = Time_GetFrameLength(&D_80365d8c, 1);
+    g->frame_length = Time_GetFrameLength(&D_80365d8c, 1);
     mark(0, 0, 0);
     if (!paused(s)) {
         DT *d = &D_80360434;

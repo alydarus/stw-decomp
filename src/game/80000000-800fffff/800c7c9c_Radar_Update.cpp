@@ -54,7 +54,7 @@ struct M44 { f32 m[4][4];
 #define V(n) virtual void v##n();
 #define V8(n) V(n##0) V(n##1) V(n##2) V(n##3) V(n##4) V(n##5) V(n##6) V(n##7)
 struct Key { V8(0) V8(1) V8(2) V8(3) V(40) V(41) V(42) V(43) virtual V3 *v98(); V8(5) V8(6) V(70) V(71) virtual u8 ve4(); u16 p4; u16 x6; };
-struct Anim { int x0; int x4; char p8[0x624 - 8]; u8 x624; char p625[5]; u8 x62a; };
+struct Anim { int x0; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
 struct Obj { char p0[6]; u16 uid; char p8[0x188 - 8]; Anim *skeleton; M44 *bone_matrices; char p190[0x31a - 0x190]; s16 hp; };
 struct E { f32 t; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; Key *key; Obj *obj; char p10[0x28 - 0x10]; M44 m; };
 struct Cam { f32 ang; char p4[0x18]; Vec pos; };
@@ -104,8 +104,8 @@ static inline int rnd(f32 x) { if (x >= 0.0f) return (int)(0.5f + x); return (in
 static inline f32 wrap(f32 a) { return a - 6.2831855f * (f32)rnd(a / 6.2831855f); }
 static inline M44 *mat(const Obj *o) {
     if (o->skeleton == 0) return &D_8038d168;
-    u8 i = o->skeleton->x62a;
-    if (i >= o->skeleton->x4) i = o->skeleton->x624;
+    u8 i = o->skeleton->bone_map[6];
+    if (i >= o->skeleton->bone_count) i = o->skeleton->bone_map[0];
     return &o->bone_matrices[i];
 }
 #define NEXT if (++k == 16) { k = 0; h++; }

@@ -6,6 +6,7 @@
  * finally the inlined intermediate destructor (GC 0x800b0988 tests this again, as 80022bbc does at its start).
  * Grey-area call: the flags23b 0x20 test is a const predicate. Evidence: GC 0x800b0970 reloads +0x23b to clear the bit
  * right after the test's load at 0x800b0958 with no store in between; a plain bit test reuses the byte. */
+/* Field names: striker, flags29 and the sound as in 800af5b0 */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
@@ -13,12 +14,12 @@
 typedef struct Activity_800b08c0 {
     ActivityData base;
     u8 pad10[0x18 - 0x10];
-    void *x18;
+    void *striker;
     u8 pad1c[0x29 - 0x1c];
-    Bits8 x29;
+    Bits8 flags29;
     u8 pad2a[2];
-    u8 x2c[4];
-    void *x30;
+    u8 sound[4];
+    void *sound_def;
 } Activity_800b08c0;
 
 extern u8 D_8031c154[];
@@ -50,21 +51,21 @@ Activity_800b08c0 *Activity_ImpactInAir_dtor(Activity_800b08c0 *a)
         Character *c;
 
         a->base.vtbl = D_8031c154;
-        if (a->x30 != NULL)
-            FxHandle_stop(a->x2c);
+        if (a->sound_def != NULL)
+            FxHandle_stop(a->sound);
         a->base.owner->flags234.b1 = 0;
         c = a->base.owner;
         c->flags233.b6 = 1;
         c->flags233.b7 = 0;
         a->base.owner->flags236.b5 = 0;
-        if (a->x29.b1)
+        if (a->flags29.b1)
             Character_TakeFallDamage(a->base.owner, 0.0f);
         c = a->base.owner;
         if (flag23b_20(c)) {
-            if (a->x18 == NULL)
+            if (a->striker == NULL)
                 c->flags23b.b2 = 0;
             else
-                Character_TakeKnockdownDamage(c, a->x18);
+                Character_TakeKnockdownDamage(c, a->striker);
         }
         dtor_8031c1b8(a);
     }

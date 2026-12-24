@@ -1,4 +1,5 @@
 /* 800c723c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Radar_Init */
+/* Field names: the four corner sprites meet at the centre; radius: the width of a corner less 5; shown: 800c6610 sets it for the entity of type 85 */
 //CPP
 #include "match/ctx.h"
 
@@ -35,7 +36,7 @@ extern "C" P2 *Table_get_word(void *, int);
 struct P2 { u32 a, b; };
 inline void nuv(Hd *&h, u32 &k, int r, int g, int b, int a) { if (++k == 16) { k = 0; h++; } h->uv(k, r, g, b, a); }
 struct E { char p0[0xc]; u8 b7 : 1; u8 b6 : 1; u8 b5 : 1; u8 rest : 5; char pd[3]; u32 x10; u32 x14; char p18[4]; P2 x1c; char p24[0x68 - 0x24]; void init() { x10 = 0; x14 = 0; b7 = 0; b6 = 0; b5 = 0; x1c = *Table_get_word(D_80359ce0 + 0x18, 0x15); } };
-struct Q { Hd *x0; u32 x4; char p8[0xa98 - 8]; u32 xa98; s16 xa9c; s16 xa9e; u8 xaa0; Hd *blk(u32 b) { return &x0[b]; } };
+struct Q { Hd *x0; u32 x4; char p8[0xa98 - 8]; u32 radius; s16 centre_x; s16 centre_y; u8 shown; Hd *blk(u32 b) { return &x0[b]; } };
 struct S2 { s16 x, y; };
 extern "C" const C4 D_802f60a8[];
 extern "C" S2 D_8038d1b4[];
@@ -57,29 +58,29 @@ void Radar_Init(Q *q, Hd **p, int idx, u32 n)
     u32 k;
     q->x0 = *p + idx;
     q->x4 = n;
-    if (q->xaa0) {
+    if (q->shown) {
         u32 w, ht;
         f32 hw, x, y;
         C4 *c0 = (C4 *)&D_802f60a8[34];
         w = c0->b - c0->r + 1;
         ht = c0->a - c0->g + 1;
         S2 *sp = &D_8038d1b4[2];
-        q->xa9c = sp->x + w;
-        q->xa9e = sp->y - ht;
-        q->xa98 = w - 5;
-        x = (f32)q->xa9c - (hw = (f32)w * sda2_m68cc);
-        y = (f32)(q->xa9e - (ht >> 1));
+        q->centre_x = sp->x + w;
+        q->centre_y = sp->y - ht;
+        q->radius = w - 5;
+        x = (f32)q->centre_x - (hw = (f32)w * sda2_m68cc);
+        y = (f32)(q->centre_y - (ht >> 1));
         h = first(q, k, c0, x, y, w, ht);
-        x = (f32)q->xa9c + hw;
-        y = (f32)(q->xa9e - (ht >> 1));
+        x = (f32)q->centre_x + hw;
+        y = (f32)(q->centre_y - (ht >> 1));
         if (++k == 16) { k = 0; h++; }
         h->vert(k, c0->b, c0->g, c0->r, c0->a, x, y, w, ht);
-        x = (f32)q->xa9c + hw;
-        y = (f32)(q->xa9e + (ht >> 1));
+        x = (f32)q->centre_x + hw;
+        y = (f32)(q->centre_y + (ht >> 1));
         if (++k == 16) { k = 0; h++; }
         h->vert(k, c0->b, c0->a, c0->r, c0->g, x, y, w, ht);
-        x = (f32)q->xa9c - hw;
-        y = (f32)(q->xa9e + (ht >> 1));
+        x = (f32)q->centre_x - hw;
+        y = (f32)(q->centre_y + (ht >> 1));
         if (++k == 16) { k = 0; h++; }
         h->vert(k, c0->r, c0->a, c0->b, c0->g, x, y, w, ht);
 
@@ -120,8 +121,8 @@ void Radar_Init(Q *q, Hd **p, int idx, u32 n)
         cc = &D_802f60a8[29];
         w2 = cc->b - cc->r + 1;
         h2 = cc->a - cc->g + 1;
-        x = (f32)q->xa9c;
-        y = (f32)q->xa9e;
+        x = (f32)q->centre_x;
+        y = (f32)q->centre_y;
         nuv(hb, k, cc->r, cc->g, cc->b, cc->a);
         hb->pos(k, x, y);
         hb->at(k)->size = (w2 << 16) | h2;

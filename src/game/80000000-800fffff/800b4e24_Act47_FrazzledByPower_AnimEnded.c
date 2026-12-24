@@ -1,11 +1,12 @@
 /* 800b4e24 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act47_FrazzledByPower_AnimEnded */
+/* Field names: the sound: sample, def, active, channel (801806ac); the stream: link, active, id as in 80037584 */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct X { void *x0; char p4[0x78 - 4]; void *x78; char p7c[0x82 - 0x7c]; u16 x82; int x84; } X;
-typedef struct T { ActivityData base; char p10[0x24 - 0x10]; int x24; void *x28; Bits8 x2c; char p2d[3]; X **x30; } T;
+typedef struct X { void *x0; char p4[0x78 - 4]; void *link; char p7c[0x82 - 0x7c]; u16 active; int id; } X;
+typedef struct T { ActivityData base; char p10[0x24 - 0x10]; int sample; void *def; Bits8 sound_flags; char p2d[3]; X **channel; } T;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip();
 extern u8 fn_80264810(X *);
@@ -27,15 +28,15 @@ static inline void setState(Character *a, int s) {
 }
 static inline u8 valid(T *t) {
     u8 r;
-    if (!t->x2c.b0) {
+    if (!t->sound_flags.b0) {
         r = 0;
-    } else if (t->x30) {
-        X *x = *t->x30;
-        void *p = &t->x24;
-        unsigned v = t->x24;
+    } else if (t->channel) {
+        X *x = *t->channel;
+        void *p = &t->sample;
+        unsigned v = t->sample;
         r = 0;
-        if (p == x->x78 && v == x->x84) {
-            if (x->x82 != 0 || (x->x0 && fn_80264810(x))) r = 1;
+        if (p == x->link && v == x->id) {
+            if (x->active != 0 || (x->x0 && fn_80264810(x))) r = 1;
         }
     } else {
         r = 0;
@@ -56,8 +57,8 @@ void Act47_FrazzledByPower_AnimEnded(T *t) {
     case 0xc8:
         if (a->char_type != 0x19) setState(a, 0x1a);
         else setState(a, 0xe6);
-        if (t->x28) {
-            if (valid(t)) FxHandle_stop(&t->x24);
+        if (t->def) {
+            if (valid(t)) FxHandle_stop(&t->sample);
         }
         t->base.flags.byte.hi.b2 = 1;
         t->base.flags.byte.hi.b1 = 1;

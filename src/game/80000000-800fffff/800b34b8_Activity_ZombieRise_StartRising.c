@@ -1,4 +1,6 @@
 /* 800b34b8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func StartRising__19Activity_ZombieRiseFP9CharacterUc */
+/* Field names: the sound: sample, def, active, channel (801806ac); the stream: link, active, id as in 80037584;
+   rising: the handle of ZombiesRising_Start; frame_not_laying: "FRAME_NOT_LAYING" of the clip (8003e7bc) */
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h,
  * battlestats_generated.h; yaw_changed as in 80017ab8 (set when yaw is written with a new value). */
 #include "match/ctx.h"
@@ -6,12 +8,13 @@
 #include "include/shared/battle_stats.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[0x31]; u8 x31; } AN;
+typedef struct { char p[0x31]; u8 frame_not_laying; } AN;
 typedef struct Skeleton { char p[0xc]; AN *a[1]; } Skeleton;
-typedef struct Q { unsigned int x0; char p4[0x78 - 4]; unsigned int *x78; char p7c[0x82 - 0x7c]; u16 x82; unsigned int x84; } Q;
-typedef struct S { ActivityData base; int x10; unsigned int x14; unsigned int x18; Bits8 f1c; char p1d[3];
-    Q **x20; } S;
-extern char *sda_m69c0;
+typedef struct Q { unsigned int x0; char p4[0x78 - 4]; unsigned int *link; char p7c[0x82 - 0x7c]; u16 active; unsigned int id; } Q;
+typedef struct S { ActivityData base; int rising; unsigned int sample; unsigned int def; Bits8 sound_flags; char p1d[3];
+    Q **channel; } S;
+typedef struct Effects { char p0[0x1a8]; char rising_zombies[4]; } Effects;    /* 800b3954 */
+extern Effects *sda_m69c0;
 extern Character *sda_m7708;
 extern int sda_m6630;
 extern void ActorAnimView_CaptureBlendPose(void *);
@@ -51,15 +54,15 @@ static inline void setang(Character *e, float v) {
 static inline u8 qplay(Q *q, unsigned int *id) {
     unsigned int v = *id;
     u8 r = 0;
-    if (id == q->x78 && v == q->x84) {
-        if (q->x82 != 0 || (q->x0 != 0 && fn_80264810(q))) r = 1;
+    if (id == q->link && v == q->id) {
+        if (q->active != 0 || (q->x0 != 0 && fn_80264810(q))) r = 1;
     }
     return r;
 }
 static inline u8 playing(S *s) {
     u8 r;
-    if (!s->f1c.b0) r = 0;
-    else if (s->x20) r = qplay(*s->x20, &s->x14);
+    if (!s->sound_flags.b0) r = 0;
+    else if (s->channel) r = qplay(*s->channel, &s->sample);
     else r = 0;
     return r;
 }
@@ -79,21 +82,21 @@ void StartRising__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 fla
             Order_Death_RequestGibs(s->base.owner->order_next);
             return;
         }
-        s->x10 = ZombiesRising_Start(sda_m69c0 + 0x1a8, &e->pos.x);
+        s->rising = ZombiesRising_Start(sda_m69c0->rising_zombies, &e->pos.x);
         e = s->base.owner;
         v = e->anim.time - 2.0f;
         if (v < 0.0f) v = 0.0f;
         e->health.hp = e->health.stats->max_health;
         setanim(s->base.owner, 0xc9, v, 1.0f, 1);
         e = s->base.owner;
-        if (v < f2t(e->anim.skeleton->a[e->anim.clip_id]->x31 + 0x14)) e->flags234.b1 = 1;
+        if (v < f2t(e->anim.skeleton->a[e->anim.clip_id]->frame_not_laying + 0x14)) e->flags234.b1 = 1;
         return;
     }
-    s->x10 = ZombiesRising_Start(sda_m69c0 + 0x1a8, &s->base.owner->pos.x);
-    if (s->x18 == 0) {
-        fn_801806ac(&s->x14, SoundTables_Pick(0x45, 0));
-        if (s->x18 != 0) {
-            if (!playing(s)) FxHandle_play(&s->x14, &s->base.owner->pos.x);
+    s->rising = ZombiesRising_Start(sda_m69c0->rising_zombies, &s->base.owner->pos.x);
+    if (s->def == 0) {
+        fn_801806ac(&s->sample, SoundTables_Pick(0x45, 0));
+        if (s->def != 0) {
+            if (!playing(s)) FxHandle_play(&s->sample, &s->base.owner->pos.x);
         }
     }
     s->base.owner->state30c.b5 = 1;
