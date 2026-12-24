@@ -1,36 +1,51 @@
 /* SpriteEffectsManager_ctor @ 80192904  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+/* Names: the members as in SpriteEffectsManager_Init 80192a3c. deathfog, hydrafire and ladonDecay are left out here. */
+typedef struct {
+    int type;
+    int id;
+    void *system;
+} Effect;
+typedef struct {
+    f32 x0;
+    int x4;
+    int count;
+    int slot[500];
+    Effect effect[500];
+    void *sampledData;
+    void *sample, *dust, *powerdust, *magicDust, *deathfog, *pickup, *torch, *impact, *gassed, *vaporised, *fire, *fireball, *priestessBall, *priestessSteam;
+    void *flamethrower, *ladon, *bloodgush, *dirtPlume, *sparks, *flash, *shrine, *characterBreath, *minataurSnort, *bang, *aresFire, *characterFire, *hydrafire, *ladonDecay;
+} EffectTable;
 extern char SpriteEffect_ctor[];
-void __construct_array(char *, void *, void *, M2C_UNK, M2C_UNK);
-
-char *SpriteEffectsManager_ctor(char *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    __construct_array(arg0 + 0x7DC, (SpriteEffect_ctor), 0, 0xC, 0x1F4);
-    M2C_FIELD(arg0, s32 *, 0x1F4C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F50) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F54) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F58) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F5C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F64) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F68) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F6C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F98) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F9C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FA0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F70) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F74) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F78) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F7C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F80) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F84) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F88) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F8C) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F90) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1F94) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FA4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FA8) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FAC) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FB0) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1FB4) = 0;
-    return arg0;
+void __construct_array(void *, void *, void *, int, int);
+EffectTable *SpriteEffectsManager_ctor(EffectTable *table) {
+    table->x4 = 0;
+    __construct_array(table->effect, SpriteEffect_ctor, 0, sizeof(Effect), 500);
+    table->sampledData = 0;
+    table->sample = 0;
+    table->dust = 0;
+    table->powerdust = 0;
+    table->magicDust = 0;
+    table->pickup = 0;
+    table->torch = 0;
+    table->impact = 0;
+    table->sparks = 0;
+    table->flash = 0;
+    table->shrine = 0;
+    table->gassed = 0;
+    table->vaporised = 0;
+    table->fire = 0;
+    table->fireball = 0;
+    table->priestessBall = 0;
+    table->priestessSteam = 0;
+    table->flamethrower = 0;
+    table->ladon = 0;
+    table->bloodgush = 0;
+    table->dirtPlume = 0;
+    table->characterBreath = 0;
+    table->minataurSnort = 0;
+    table->bang = 0;
+    table->aresFire = 0;
+    table->characterFire = 0;
+    return table;
 }

@@ -1,10 +1,15 @@
 /* LoadLog_Free @ 80205f58  EXACT with GC/2.7 -O4,s (variant ints) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-M2C_UNK LoadLogEntries_Free(void *);
-
-void LoadLog_Free(char *arg0) {
-    LoadLogEntries_Free(arg0 + 8);
-    M2C_FIELD(arg0, s8 *, 0) = 0;
-    M2C_FIELD(arg0, s8 *, 1) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
+typedef struct {
+    u8 x0, x1;
+    char p2[8 - 2];
+    char entries[8];
+    s32 count;    /* LoadLog_Mark 80205df0 */
+} LoadLog;
+void LoadLogEntries_Free(void *);
+void LoadLog_Free(LoadLog *log) {
+    LoadLogEntries_Free(log->entries);
+    log->x0 = 0;
+    log->x1 = 0;
+    log->count = 0;
 }
