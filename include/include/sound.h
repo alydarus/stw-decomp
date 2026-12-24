@@ -161,6 +161,10 @@ typedef struct MusicTrack {     /* 0x30 bytes, 803c0d10 */
     f32 delay;
 } MusicTrack;
 
+/* a cell of the tables that map a kind and a column to sounds (SoundTables_Pick 801596c4); its nodes hold definitions */
+typedef struct SoundTableCell { SampleNode *first, *last; u8 count; } SoundTableCell;
+typedef struct SoundTable { u16 rows, columns; SoundTableCell *cells; } SoundTable;
+
 /* a sound in use: definition, sample and the channel it plays on */
 typedef struct FxHandle {
     void *sample;
