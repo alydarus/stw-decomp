@@ -1,4 +1,48 @@
 /* GrabModule_SetState @ 8018d4f4  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
-#include "match/ctx.h"
-#include "match/A/ctx_A.h"
-void GrabModule_SetState(char *p, u32 x) { *(u32 *)(p + 0x11c) = x; switch (x) { case 0: *(int *)(p + 0xf8) = 0; *(s16 *)(p + 0x38) = 0; *(int *)(p + 0x5c) = 0; break; case 1: *(s16 *)(p + 0x38) = 0x64; break; case 5: *(s16 *)(p + 0x38) = 0x64; break; case 2: *(s16 *)(p + 0x38) = 0x64; break; case 3: *(int *)(p + 0xf8) = 0; *(s16 *)(p + 0x38) = 0x64; break; case 4: *(s16 *)(p + 0x38) = 0; *(int *)(p + 0xf8) = 0; break; case 7: *(s16 *)(p + 0x38) = 0x2d; *(int *)(p + 0xf8) = 0; break; case 6: *(s16 *)(p + 0x38) = 0x2d; *(int *)(p + 0xf8) = 0; break; } }
+#include "include/shared/types.h"
+/* names as in 8018cbd4 and match/minotaur_special.h, which is built on it */
+typedef struct GrabModule {
+    char p0[0x38];
+    s16 priority;               /* 0x38 */
+    char p3a[0x5c - 0x3a];
+    int x5c;
+    char p60[0xf8 - 0x60];
+    void *victim;               /* 0xf8 */
+    char pfc[0x11c - 0xfc];
+    u32 mode;                   /* 0x11c */
+} GrabModule;
+void GrabModule_SetState(GrabModule *grab, u32 mode) {
+    grab->mode = mode;
+    switch (mode) {
+    case 0:
+        grab->victim = 0;
+        grab->priority = 0;
+        grab->x5c = 0;
+        break;
+    case 1:
+        grab->priority = 100;
+        break;
+    case 5:
+        grab->priority = 100;
+        break;
+    case 2:
+        grab->priority = 100;
+        break;
+    case 3:
+        grab->victim = 0;
+        grab->priority = 100;
+        break;
+    case 4:
+        grab->priority = 0;
+        grab->victim = 0;
+        break;
+    case 7:
+        grab->priority = 45;
+        grab->victim = 0;
+        break;
+    case 6:
+        grab->priority = 45;
+        grab->victim = 0;
+        break;
+    }
+}

@@ -1,31 +1,37 @@
 /* CharacterTexture_Load @ 8020e388  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
+#include "include/shared/types.h"
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo\000.sam\000failed to load %s\012\000gc_character_display.cpp\0000\0001\0002\0003\0004\000.tpl\000DATA\\CHR_MDLS\\low_lod_shadow";
+typedef struct CountedRef { int *count; int x4; } CountedRef;
+typedef struct CharacterTexture {
+    int *count;                 /* 0x00 users of the loaded file */
+    void *buffer;
+    CountedRef *ref;            /* names as in 8020e424 */
+} CharacterTexture;
 extern char D_80339688[];
 
-M2C_UNK TextureSet_Load(void *, char *);
-char *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
+void TextureSet_Load(void *, CharacterTexture *);
+void *Memory_Alloc(int, void *, void *, int, int);
 
-void CharacterTexture_Load(char *arg0, void *arg1) {
-    s32 *temp_r9;
-    s32 *var_r0;
-    s32 temp_r8;
-    char *temp_r3;
+void CharacterTexture_Load(CharacterTexture *texture, void *set) {
+    int *count;
+    int *held;
+    int users;
+    CountedRef *ref;
 
-    TextureSet_Load(arg1, arg0);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_r9 = M2C_FIELD(arg0, s32 **, 0);
-    temp_r8 = *temp_r9;
-    *temp_r9 = temp_r8 + 1;
-    temp_r3 = Memory_Alloc(8, (D_80339688), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
-    if (temp_r3 != NULL) {
-        if (arg0 != NULL) {
-            var_r0 = M2C_FIELD(arg0, s32 **, 0);
+    TextureSet_Load(set, texture);
+    texture->buffer = 0;
+    count = texture->count;
+    users = *count;
+    *count = users + 1;
+    ref = Memory_Alloc(8, D_80339688, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    if (ref != NULL) {
+        if (texture != NULL) {
+            held = texture->count;
         } else {
-            var_r0 = NULL;
+            held = NULL;
         }
-        M2C_FIELD(temp_r3, s32 **, 0) = var_r0;
-        M2C_FIELD(temp_r3, s32 *, 4) = 0;
+        ref->count = held;
+        ref->x4 = 0;
     }
-    M2C_FIELD(arg0, char **, 8) = temp_r3;
+    texture->ref = ref;
 }

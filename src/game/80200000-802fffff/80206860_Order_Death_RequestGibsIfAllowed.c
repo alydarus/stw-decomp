@@ -1,15 +1,15 @@
 /* Order_Death_RequestGibsIfAllowed @ 80206860  EXACT with GC/2.7 -O4,s (variant bf) - auto: m2c draft, rebuild/tools/match_batch.py */
-#include "match/ctx.h"
-#include "match/C/ctx_C.h"
-typedef struct S80206860 {
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
+typedef struct Order_Death {
     char p0[0x20];
-    void *x20;
+    Character *owner;           /* 0x20 */
     char p24[0x30];
-    BF8 x54;
-} S80206860;
-void Order_Death_RequestGibsIfAllowed(S80206860 *arg0) {
-    if (!(((u8) M2C_FIELD(M2C_FIELD(arg0->x20, char **, 0x310), u8 *, 0x77) >> 4U) & 3)) {
-        arg0->x54.b5 = 1;
-        arg0->x54.b4 = 0;
+    Bits8 flags54;
+} Order_Death;
+void Order_Death_RequestGibsIfAllowed(Order_Death *order) {
+    if (!((*(u8 *)&order->owner->health.stats->flags77 >> 4U) & 3)) {
+        order->flags54.b5 = 1;
+        order->flags54.b4 = 0;
     }
 }
