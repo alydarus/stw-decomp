@@ -2,13 +2,14 @@
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { char *data; u16 x4; u16 base; } Blk;
+typedef struct { char vertex[16][16]; u32 uv[16]; } SpriteBlock;
+typedef struct { SpriteBlock *data; u16 x4; u16 base; } Blk;
 typedef Blk *Row[8];
 typedef struct { char p[8]; Row *x8; } Tb;
 typedef struct { char p[0x14]; u16 x14; } Q;
 typedef struct { char p[0x14]; int x14; float x18, x1c, x20, x24, x28, x2c, x30; char p34[0x50 - 0x34]; Blk *x50; } O;
 extern u32 SpriteStore_AllocSprite(Tb *, u16);
-extern void SpriteSheet_GetFrameRect(const Q *, u32, char *);
+extern void SpriteSheet_GetFrameRect(const Q *, u32, u32 *);
 static inline Blk *blk(Tb *t, u32 h) { int j = 6; return &t->x8[h >> 16][j][h & 0xffff]; }
 void LadonDecayEffect_Init(O *o, int a, Tb *t, const Q *q)
 {
@@ -20,7 +21,7 @@ void LadonDecayEffect_Init(O *o, int a, Tb *t, const Q *q)
         Blk *b;
         ia[i] = SpriteStore_AllocSprite(t, q->x14);
         b = blk(t, ia[i]);
-        { char *c = b->data; c += b->base << 2; SpriteSheet_GetFrameRect(q, (i & 1) + 4, c + 0x100); }
+        SpriteSheet_GetFrameRect(q, (i & 1) + 4, &((u32 *)b->data->uv)[b->base]);
     }
     o->x50 = blk(t, ia[0]);
     o->x18 = 0.0f; o->x1c = 0.0f; o->x20 = 0.0f; o->x24 = w; o->x28 = 0.0f; o->x2c = 0.0f; o->x30 = 0.0f;

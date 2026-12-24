@@ -2,6 +2,7 @@
 #include "match/ctx.h"
 extern double cos(double);
 extern double sin(double);
+typedef float Row[4];
 float *Matrix_RotateY(float *m, float a) {
     float c, s;
     int i;
@@ -9,8 +10,8 @@ float *Matrix_RotateY(float *m, float a) {
     s = sin(a);
     for (i = 0; i < 4; i++) {
         float x = m[i];
-        m[i] = x * c + s * *(float *)((char *)m + i * 4 + 0x20);
-        *(float *)((char *)m + i * 4 + 0x20) = c * *(float *)((char *)m + i * 4 + 0x20) - x * s;
+        m[i] = x * c + s * ((Row *)m)[2][i];
+        ((Row *)m)[2][i] = c * ((Row *)m)[2][i] - x * s;
     }
     return m;
 }

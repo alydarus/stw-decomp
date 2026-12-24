@@ -1,43 +1,29 @@
 /* Ent_HYDRA_TRIPWIRE_ctor @ 8014c1c4  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
-extern char D_80310000[];
-extern char D_80314708[];
-extern char D_80316cf0[];
-extern char D_8031b858[];
-extern char D_80320000[];
-extern char D_80323fb8[];
-extern char D_80330000[];
-extern char D_803301e8[];
-extern "C" void *Ent_HYDRA_TRIPWIRE_ctor(char *obj, int arg) {
-    *(int *)((char *)obj + 0) = (int)D_80314708;
-    *(int *)((char *)obj + 0) = (int)D_80316cf0;
-    *(unsigned short *)((char *)obj + 4) = 0;
-    *(unsigned short *)((char *)obj + 6) = 0;
-    *(int *)((char *)obj + 8) = 0;
-    *(int *)((char *)obj + 12) = 0;
-    *(unsigned short *)((char *)obj + 16) = 0;
-    int bits = *(unsigned char *)((char *)obj + 18);
-    *(unsigned char *)((char *)obj + 18) = __rlwimi(bits, 1, 7, 0x18, 0x18);
-    int bits2 = *(unsigned char *)((char *)obj + 18);
-    *(unsigned char *)((char *)obj + 18) = __rlwimi(bits2, 1, 6, 0x19, 0x19);
-    *(int *)((char *)obj + 0) = (int)D_8031b858;
-    *(unsigned char *)((char *)obj + 28) = 0;
-    *(int *)((char *)obj + 24) = 0;
-    *(int *)((char *)obj + 20) = 0;
-    *(int *)((char *)obj + 0) = (int)D_803301e8;
-    *(int *)((char *)obj + 32) = 0;
-    *(int *)((char *)obj + 36) = 0;
-    *(int *)((char *)obj + 60) = 0;
-    *(int *)((char *)obj + 64) = 0;
-    *(int *)((char *)obj + 52) = 0;
-    *(int *)((char *)obj + 56) = 0;
-    *(int *)((char *)obj + 40) = -1;
-    *(int *)((char *)obj + 44) = -1;
-    *(int *)((char *)obj + 48) = -1;
-    *(int *)((char *)obj + 0) = (int)D_80323fb8;
-    *(int *)((char *)obj + 44) = 2;
-    *(int *)((char *)obj + 40) = 2;
-    *(int *)((char *)obj + 48) = 0;
-    *(int *)((char *)obj + 68) = arg;
-    *(int *)((char *)obj + 72) = 0;
-    return obj;
-}
+/* Written with the classes of the other areas (80226c28). */
+struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
+struct EntityInterface : EntityBase {
+    short a, b;
+    int c, d;
+    short e;
+    unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
+    EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; }
+    virtual ~EntityInterface();
+};
+struct UpdateListEntity : EntityInterface {
+    int m14, m18;
+    unsigned char m1c;
+    UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
+    virtual ~UpdateListEntity();
+};
+struct TriggerArea : UpdateListEntity {
+    int m20, m24, m28, m2c, m30, m34, m38, m3c, m40;
+    TriggerArea() { m20 = 0; m24 = 0; m3c = 0; m40 = 0; m34 = 0; m38 = 0; m28 = -1; m2c = -1; m30 = -1; }
+    virtual ~TriggerArea();
+};
+struct Ent_HYDRA_TRIPWIRE : TriggerArea {
+    int number;         /* 0x44 */
+    void *inside;       /* 0x48 the character that crossed it (8014c380) */
+    Ent_HYDRA_TRIPWIRE(int number);
+    virtual ~Ent_HYDRA_TRIPWIRE();
+};
+Ent_HYDRA_TRIPWIRE::Ent_HYDRA_TRIPWIRE(int n) { m2c = 2; m28 = 2; m30 = 0; number = n; inside = 0; }

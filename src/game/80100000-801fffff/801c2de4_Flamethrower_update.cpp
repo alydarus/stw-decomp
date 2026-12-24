@@ -228,7 +228,7 @@ static inline void setPos(Mesh *m, f32 x, f32 y, f32 z) {
 }
 static inline void setUV(Mesh *m, const u32 *uv) { *(f32 *) &m->b->v[m->idx].c = *(const f32 *) uv; }
 static inline void setFlag(Mesh *m, u8 f) { m->b->flags()[m->idx] = f; }
-static inline u32 *uvs(Mesh *m) { u8 *b = (u8 *) m->b; b += m->idx << 2; return (u32 *) (b + 0x100); }
+static inline u32 *uvs(Mesh *m) { return &((u32 *)m->b->frame)[m->idx]; }
 static inline Vtx *at(Buf *b, int i) { Vtx *v = b->v; v += i; return v; }
 static inline void age(Mesh *m, P *p, u32 i, u32 *uv) {
   f32 t = (f32) p->left / (f32) p->life;    /* life left, 1 -> 0 */

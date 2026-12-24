@@ -267,7 +267,7 @@ after_react:
         return 1;
     }
     if (self->char_type == 0x15 && self->anim.clip_id == 0xc9
-        && self->anim.time < 0.05f * (float)((AnimEnt *)((int *)((char *)self->anim.skeleton + 0xc))[self->anim.clip_id])->rise_frames) {
+        && self->anim.time < 0.05f * (float)((AnimEnt *)self->anim.skeleton->anim_data[self->anim.clip_id])->rise_frames) {
         Character_ApplyDamage(self, dmg, a, 0);
         EndActivity(self);
         fn_80022860(&self->activity, a);

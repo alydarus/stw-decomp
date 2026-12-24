@@ -8,5 +8,5 @@ typedef struct S802647ec {
 } S802647ec;
 extern f32 D_8033E250[8];
 void SoundVoice_ApplyLevel(S802647ec *voice) {
-    voice->levelled_volume = voice->volume * *(f32 *)((char *)D_8033E250 + ((voice->level_index * 4) & 0x1C));
+    voice->levelled_volume = voice->volume * D_8033E250[voice->level_index & 7];
 }

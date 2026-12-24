@@ -23,7 +23,8 @@ static const char *const pre_p[] = {
 };
 
 typedef struct Tex { char p[0x20]; } Tex;
-extern struct Gx { char p[0xc]; Tex t[5]; } gx;
+typedef struct Gx { char p[0xc]; Tex t[5]; } Gx;
+extern char gx[];
 extern char D_8033D7C0[];
 extern void *m62f0, *m62ec, *m62e8, *m62e4, *m62e0;
 extern u16 hh;
@@ -37,22 +38,22 @@ void GXInitTexObjLOD(Tex *obj, int minf, int magf, float minlod, float maxlod, f
 /* 8024ebfc: gc_bling.cpp - allocate the bloom render textures */
 void Bling_AllocTextures(void)
 {
-    char *p = (char *)&gx;
+    Gx *p = (Gx *)gx;
     u32 sz;
     hh = gp->efbHeight;
     sz = GXGetTexBufferSize(0x100, hh / 2, 4, 0, 0);
     m62f0 = Memory_Alloc(sz, D_8033D7C0, "gc_bling.cpp", 0x53, 0x20);
-    GXInitTexObj((Tex *)(p + 0xc), m62f0, 0x100, hh / 2, 4, 0, 0, 0);
-    GXInitTexObjLOD((Tex *)(p + 0xc), 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+    GXInitTexObj(&p->t[0], m62f0, 0x100, hh / 2, 4, 0, 0, 0);
+    GXInitTexObjLOD(&p->t[0], 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     sz = GXGetTexBufferSize(0x80, hh / 2, 4, 0, 0);
     m62ec = Memory_Alloc(sz, D_8033D7C0, "gc_bling.cpp", 0x5d, 0x20);
-    GXInitTexObj((Tex *)(p + 0x2c), m62ec, 0x80, hh / 2, 4, 0, 0, 0);
+    GXInitTexObj(&p->t[1], m62ec, 0x80, hh / 2, 4, 0, 0, 0);
     m62e8 = Memory_Alloc(sz, D_8033D7C0, "gc_bling.cpp", 0x5f, 0x20);
-    GXInitTexObj((Tex *)(p + 0x4c), m62e8, 0x80, hh / 2, 4, 0, 0, 0);
+    GXInitTexObj(&p->t[2], m62e8, 0x80, hh / 2, 4, 0, 0, 0);
     sz = GXGetTexBufferSize(0x80, hh / 4, 4, 0, 0);
     m62e4 = Memory_Alloc(sz, D_8033D7C0, "gc_bling.cpp", 0x6a, 0x20);
-    GXInitTexObj((Tex *)(p + 0x6c), m62e4, 0x80, hh / 4, 4, 0, 0, 0);
+    GXInitTexObj(&p->t[3], m62e4, 0x80, hh / 4, 4, 0, 0, 0);
     sz = GXGetTexBufferSize(0x40, hh / 8, 4, 0, 0);
     m62e0 = Memory_Alloc(sz, D_8033D7C0, "gc_bling.cpp", 0x6e, 0x20);
-    GXInitTexObj((Tex *)(p + 0x8c), m62e0, 0x40, hh / 8, 4, 0, 0, 0);
+    GXInitTexObj(&p->t[4], m62e0, 0x40, hh / 8, 4, 0, 0, 0);
 }
