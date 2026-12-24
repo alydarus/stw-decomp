@@ -23,9 +23,6 @@ struct Effect {    /* vtable 0x803250D4 */
 };
 /* field names as in 0x80180b20; +0 is what AXAcquireVoice returns at 0x8026488c */
 extern "C" u8 fn_80264810(SoundVoice *);    /* SoundStream_is_active */
-struct SoundNode { SoundDef3D *value; SoundNode *prev; SoundNode *next; };
-struct SoundList { SoundNode *head; SoundNode *tail; u8 count; };
-struct SoundTable { u16 rows, columns; SoundList *lists; };
 extern "C" {
 extern SoundTable sda_m6df8;
 extern int sda_m6630;    /* random number state */
@@ -33,10 +30,10 @@ int Rng_int(void *, int);
 void fn_801806ac(FxHandle *, SoundDef3D *);    /* FxHandle_attach */
 void FxHandle_play(FxHandle *, const Vec4 &);
 }
-static inline SoundDef3D *At(SoundNode *n, int k) {
+static inline SoundDef3D *At(SampleNode *n, int k) {
     int i = 0;
     while (n) {
-        if (i == k) return n->value;
+        if (i == k) return (SoundDef3D *)n->sample;
         n = n->next;
         i++;
     }
@@ -50,8 +47,8 @@ struct C_80324fbc : Effect {    /* vtable 0x80324FBC */
 };
 static inline void Play(C_80324fbc *o, const Vec4 &pos, Actor * owner, SoundTable *t) {
     int row = o->row;
-    int k = Rng_int(&sda_m6630, ((u8 *)t->lists)[row * t->columns * 0xc + 8] - 1);
-    SoundDef3D *def = At(t->lists[row * t->columns].head, k);
+    int k = Rng_int(&sda_m6630, ((u8 *)t->cells)[row * t->columns * 0xc + 8] - 1);
+    SoundDef3D *def = At(t->cells[row * t->columns].first, k);
     if (def) {
         fn_801806ac(&o->sound, def);
         if (owner) FxHandle_play(&o->sound, owner->pos);

@@ -22,9 +22,6 @@ struct Effect {    /* vtable 0x803250D4 */
 };
 /* field names as in 0x80180b20; +0 is what AXAcquireVoice returns at 0x8026488c */
 extern "C" u8 fn_80264810(SoundVoice *);    /* SoundStream_is_active */
-struct SoundNode { SoundDef2D *value; SoundNode *prev; SoundNode *next; };
-struct SoundList { SoundNode *head; SoundNode *tail; u8 count; };
-struct SoundTable { u16 rows, columns; SoundList *lists; };
 extern "C" {
 extern SoundTable sda_m6e00;
 extern int sda_m6630;    /* random number state */
@@ -32,10 +29,10 @@ int Rng_int(void *, int);
 void FxHandle2D_attach(FxHandle2D *, SoundDef2D *);
 void FxHandle2D_play(FxHandle2D *);
 }
-static inline SoundDef2D *At(SoundNode *n, int k) {
+static inline SoundDef2D *At(SampleNode *n, int k) {
     int i = 0;
     while (n) {
-        if (i == k) return n->value;
+        if (i == k) return (SoundDef2D *)n->sample;
         n = n->next;
         i++;
     }
@@ -47,8 +44,8 @@ struct C_80324fe4 : Effect {    /* vtable 0x80324FE4 */
 };
 static inline void Play(C_80324fe4 *o, const Vec4 &pos, void * owner, SoundTable *t) {
     int row = o->row;
-    int k = Rng_int(&sda_m6630, ((u8 *)t->lists)[row * t->columns * 0xc + 8] - 1);
-    SoundDef2D *def = At(t->lists[row * t->columns].head, k);
+    int k = Rng_int(&sda_m6630, ((u8 *)t->cells)[row * t->columns * 0xc + 8] - 1);
+    SoundDef2D *def = At(t->cells[row * t->columns].first, k);
     if (def) {
         FxHandle2D_attach(&o->sound, def);
         FxHandle2D_play(&o->sound);
