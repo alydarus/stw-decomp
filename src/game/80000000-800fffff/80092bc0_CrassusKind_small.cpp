@@ -13,7 +13,7 @@ struct CrassusKind : CharacterKind {
     virtual void Draw();    /* +54 0x800928a0 */
     virtual void DrawShadow();    /* +58 0x80092ba0 */
     virtual void UpdateAll();    /* +60 0x800927fc */
-    virtual void DrawBoneModel();    /* +64 0x80092828 */
+    virtual void vf64();    /* +64 0x80092828 */
 };
 
 void CrassusKind::vf5c() {}    /* 0x80092bc0 */

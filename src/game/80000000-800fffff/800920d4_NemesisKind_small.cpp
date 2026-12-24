@@ -15,7 +15,7 @@ struct NemesisKind : CharacterKind {
     virtual void Add(Character *);    /* +48 0x80092778 */
     virtual void Draw();    /* +54 0x80091d1c */
     virtual void UpdateAll();    /* +60 0x80091c78 */
-    virtual void DrawBoneModel();    /* +64 0x80091ca4 */
+    virtual void vf64();    /* +64 0x80091ca4 */
 };
 
 void NemesisKind::Remove(Character *c) {

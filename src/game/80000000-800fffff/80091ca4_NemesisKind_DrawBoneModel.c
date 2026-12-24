@@ -18,7 +18,7 @@ typedef struct {
     Mtx mtx;    /* 0x1148 */
 } O;
 extern void DrawList_AddTransformed(Link *, char *);
-void DrawBoneModel__11NemesisKindFv(O *o) {
+void vf64__11NemesisKindFv(O *o) {
     if (o->skel != 0 && o->on != 0) {
         Bone bone = BONE_9;
         o->mtx = o->skel->bones[bone];

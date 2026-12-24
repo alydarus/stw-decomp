@@ -13,7 +13,7 @@ struct AresKind : CharacterKind {
     virtual void Draw();    /* +54 0x800969d8 */
     virtual void DrawShadow();    /* +58 0x80096c10 */
     virtual void UpdateAll();    /* +60 0x80096900 */
-    virtual void DrawBoneModel();    /* +64 0x80096960 */
+    virtual void vf64();    /* +64 0x80096960 */
 };
 
 void AresKind::vf5c() {}    /* 0x80096ca0 */
