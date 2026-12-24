@@ -31,11 +31,11 @@ public:
 };
 struct Record {
     char p0[0x38];
-    int x38, x3c;
+    int target, x3c;
 };
 extern "C" Ent_DAMAGE *fn_8026ebc4(void *, Record **record) {
     Record *r = *record;
     Ent_DAMAGE *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_DAMAGE;
-    o->setup(r->x38, r->x3c);
+    o->setup(r->target, r->x3c);
     return o;
 }

@@ -48,11 +48,11 @@ struct Setup {
 struct Record {
     char p0[0xc];
     Vector3 pos;
-    float x18;
+    float yaw;
     char p1c[0x38 - 0x1c];
     int x38;
     char p3c[8];
-    int x44;
+    int clip;
     int p48;
     int x4c;
     int p50;
@@ -69,9 +69,9 @@ extern "C" Ent_KICKABLE *fn_802711d0(Loader *loader, Record **record) {
     Ent_KICKABLE *o = new Ent_KICKABLE;
     Setup s;
     s.pos = r->pos;
-    s.x10 = r->x18;
+    s.x10 = r->yaw;
     s.x14 = r->x4c;
-    s.x18 = loader->strings + r->x44;
+    s.x18 = loader->strings + r->clip;
     s.x1c = r->x38;
     s.x20 = 0;
     s.x20 = r->x54;

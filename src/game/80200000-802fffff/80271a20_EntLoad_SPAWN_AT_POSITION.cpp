@@ -37,7 +37,7 @@ struct Setup {
 struct Record {
     char p0[0xc];
     Vector3 pos;
-    float x18;
+    float yaw;
     char p1c[0x38 - 0x1c];
     int x38;
 };
@@ -53,7 +53,7 @@ extern "C" Ent_SPAWN_AT_POSITION *fn_80271a20(void *, Record **record) {
     Setup s;
     s.x0 = r->x38;
     s.pos = r->pos;
-    s.x14 = r->x18;
+    s.x14 = r->yaw;
     o->init(s);
     return o;
 }

@@ -62,8 +62,8 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x38];
-    int x38;
-    int x3c;
+    int data;
+    int names;
 };
 extern "C" L3_8033b640 *fn_8026ad58(EntityManager *self, Record **argp) {
     Record *s = *argp;
@@ -74,9 +74,9 @@ extern "C" L3_8033b640 *fn_8026ad58(EntityManager *self, Record **argp) {
     loc[1] = s->x48;
     loc[2] = s->x4c;
     loc[3] = s->x50;
-    loc[4] = self->x3c + s->x58;
+    loc[4] = self->names + s->x58;
     loc[5] = s->x5c;
-    Ent_HURT_init(o, loc, self->x3c);
-    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    Ent_HURT_init(o, loc, self->names);
+    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }

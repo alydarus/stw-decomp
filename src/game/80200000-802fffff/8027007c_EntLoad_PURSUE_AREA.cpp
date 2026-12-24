@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct S8027007c {
     char p0[0x38];
-    int x38;
+    int data;
 } S8027007c;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
@@ -59,6 +59,6 @@ extern "C" L3_80330320 *EntLoad_PURSUE_AREA(S8027007c *self, S8027007cb **argp) 
     S8027007cb *s = *argp;
     void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_80330320 *o = new (p) L3_80330320(s->x48, s->x44);
-    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }

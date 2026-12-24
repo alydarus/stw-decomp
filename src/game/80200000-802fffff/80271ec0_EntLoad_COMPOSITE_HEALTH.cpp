@@ -46,22 +46,22 @@ extern "C" void fn_8002ecd4(Ent_COMPOSITE_HEALTH *, char *, char *);
 extern "C" void EntityZone_add_entity(void *, Ent_COMPOSITE_HEALTH *);
 typedef struct S80271ec0b {
     char p0[0x38];
-    int  x38;
+    int  zone;
     char p3c[0x4];
-    char x40[0x18];
-    char x58[0x18];
-    int  x70;
-    int  x74;
-    int  x78;
-    int  x7c;
-    int  x80;
+    char reaction_codes[0x18];
+    char reaction_params[0x18];
+    int  entity1;
+    int  entity2;
+    int  entity3;
+    int  entity4;
+    int  entity5;
 } S80271ec0b;
 extern "C" Ent_COMPOSITE_HEALTH *EntLoad_COMPOSITE_HEALTH(S80271ec0 *self, S80271ec0b **argp) {
     S80271ec0b *s = *argp;
     Ent_COMPOSITE_HEALTH *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_COMPOSITE_HEALTH;
-    Ent_COMPOSITE_HEALTH_init(o, s->x70, s->x74, s->x78, s->x7c, s->x80);
-    void *d = ((void **)self->xc)[s->x38];
-    fn_8002ecd4(o, s->x40, s->x58);
+    Ent_COMPOSITE_HEALTH_init(o, s->entity1, s->entity2, s->entity3, s->entity4, s->entity5);
+    void *d = ((void **)self->xc)[s->zone];
+    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
     EntityZone_add_entity(d, o);
     return o;
 }

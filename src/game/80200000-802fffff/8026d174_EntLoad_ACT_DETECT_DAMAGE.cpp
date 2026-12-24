@@ -46,16 +46,16 @@ extern "C" void fn_80035c98(void *, int, int, float *);
 extern "C" void EntityZone_add_entity(void *, void *);
 struct Record {
     char p0[0x38];
-    int x38;
-    int x3c;
+    int zone;
+    int target_id;
     int x40;
-    float x44;
-    float x48;
-    float x4c;
+    float x;
+    float y;
+    float z;
 };
 struct EntityManager {
     char p0[0xc];
-    void **xc;
+    void **entities;
 };
 extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
     Record *s = *argp;
@@ -63,11 +63,11 @@ extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
     C_803127e8 *o = new (p) C_803127e8;
     float loc[3];
     float x, y, z;
-    z = s->x4c;
-    y = s->x48;
-    x = s->x44;
+    z = s->z;
+    y = s->y;
+    x = s->x;
     loc[0] = x; loc[1] = y; loc[2] = z;
-    fn_80035c98(o, s->x3c, s->x40, loc);
-    EntityZone_add_entity(self->xc[s->x38], o);
+    fn_80035c98(o, s->target_id, s->x40, loc);
+    EntityZone_add_entity(self->entities[s->zone], o);
     return o;
 }

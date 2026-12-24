@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef struct S802714e8 {
     char p0[0x3c];
-    int x3c;
+    int names;
 } S802714e8;
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
@@ -45,10 +45,10 @@ extern char D_8033E328[];
 extern "C" void Ent_DOOR_Setup(Ent_DOOR *, V *);
 typedef struct S802714e8b {
     char p0[0xc];
-    f32  xc;
-    f32  x10;
-    f32  x14;
-    f32  x18;
+    f32  x;
+    f32  y;
+    f32  z;
+    f32  yaw;
     char p1c[0x1c];
     int  x38;
     char p3c[0x4];
@@ -67,12 +67,12 @@ extern "C" Ent_DOOR *EntLoad_DOOR(S802714e8 *self, S802714e8b **argp) {
     Ent_DOOR *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_DOOR;
     V v;
     float x, y, z;
-    y = s->x10; z = s->x14; x = s->xc;
+    y = s->y; z = s->z; x = s->x;
     v.a = x; v.b = y; v.c = z;
-    v.d = s->x18;
-    v.e = self->x3c + s->x40;
+    v.d = s->yaw;
+    v.e = self->names + s->x40;
     v.f = s->x44;
-    v.g = self->x3c + s->x58;
+    v.g = self->names + s->x58;
     v.h = s->x5c;
     v.i = s->x48;
     v.j = s->x4c;

@@ -40,16 +40,16 @@ extern char D_8033E328[];
 extern "C" void Ent_PROXIMITY_MONITOR_init(Ent_PROXIMITY_MONITOR *, int, int, float, float, int, int);
 typedef struct S80270ad4 {
     char p0[0x38];
-    int  x38;
-    int  x3c;
-    f32  x40;
-    f32  x44;
-    int  x48;
-    int  x4c;
+    int  first_id;
+    int  second_id;
+    f32  distance;
+    f32  margin;
+    int  near_target;
+    int  far_target;
 } S80270ad4;
 extern "C" Ent_PROXIMITY_MONITOR *EntLoad_PROXIMITY_MONITOR(char *self, S80270ad4 **argp) {
     S80270ad4 *s = *argp;
     Ent_PROXIMITY_MONITOR *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_PROXIMITY_MONITOR;
-    Ent_PROXIMITY_MONITOR_init(o, s->x38, s->x3c, s->x40, s->x44, s->x48, s->x4c);
+    Ent_PROXIMITY_MONITOR_init(o, s->first_id, s->second_id, s->distance, s->margin, s->near_target, s->far_target);
     return o;
 }

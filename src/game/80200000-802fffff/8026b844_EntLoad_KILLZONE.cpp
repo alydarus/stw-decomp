@@ -53,19 +53,19 @@ struct Record {
     int x38;
     char p3c[0x4];
     int x40;
-    int x44;
+    int alliance;
     int x48;
     float x4c;
 };
 struct EntityManager {
     char p0[0x38];
-    int x38;
+    int data;
 };
 extern "C" Ent_KILLZONE *fn_8026b844(EntityManager *self, Record **argp) {
     Record *s = *argp;
     void *p = operator new(0xb0c, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_KILLZONE *o = new (p) Ent_KILLZONE;
-    EntLoad_KILLZONE_helper1(o, (unsigned char)Alliance_GetGroupForType((char *)0x8038ca98, s->x44, 0x55), s->x48, s->x4c);
-    TriggerArea_set_x3c_x40(o, s->x38, self->x38 + s->x40);
+    EntLoad_KILLZONE_helper1(o, (unsigned char)Alliance_GetGroupForType((char *)0x8038ca98, s->alliance, 0x55), s->x48, s->x4c);
+    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
     return o;
 }

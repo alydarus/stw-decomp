@@ -69,11 +69,11 @@ struct Record {
     char p0[0xc];
     Vector3 pos;
     char p18[0x38 - 0x18];
-    float x38;
-    int x3c;
+    float interval;
+    int kind;
 };
 extern "C" Ent_ARROW_TRAP *fn_8026e47c(void *, Record **record) {
     Record *r = *record;
     Vector4 pos(r->pos);
-    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARROW_TRAP(pos, r->x38, r->x3c);
+    return new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ARROW_TRAP(pos, r->interval, r->kind);
 }

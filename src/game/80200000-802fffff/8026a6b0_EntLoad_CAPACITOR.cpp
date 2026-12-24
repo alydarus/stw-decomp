@@ -54,15 +54,15 @@ extern char D_8033E328[];
 extern "C" void Ent_CAPACITOR_init(void *, int, int, int);
 struct Record {
     char p0[0x38];
-    int x38;
-    int x3c;
-    int x40;
+    int needed;
+    int start_count;
+    int when_full;
 };
 extern "C" Ent_CAPACITOR *fn_8026a6b0(char *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_CAPACITOR *o = new (p) Ent_CAPACITOR;
-    Ent_CAPACITOR_init(o, s->x38, s->x40, s->x3c);
+    Ent_CAPACITOR_init(o, s->needed, s->when_full, s->start_count);
     return o;
 }

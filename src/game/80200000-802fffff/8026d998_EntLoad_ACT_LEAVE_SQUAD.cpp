@@ -43,16 +43,16 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 extern char D_8033E328[];
 struct Record {
     char p0[0x38];
-    int x38;
-    int x3c;
+    int character_id;
+    int squad_id;
 };
 extern "C" C_8033c344 *fn_8026d998(char *self, Record **argp) {
     int a, b; Record *s;
     C_8033c344 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) C_8033c344;
     s = *argp;
 
-    a = s->x3c;
-    b = s->x38;
+    a = s->squad_id;
+    b = s->character_id;
     o->g = b;
     o->h = a;
     return o;

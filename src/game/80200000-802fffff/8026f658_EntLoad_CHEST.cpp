@@ -38,7 +38,7 @@ extern "C" u8 fn_80177ee4(int);    /* returns x >= 0x23; the caller tests the lo
 struct Setup {
     Vector4 pos;
     float x10, x14;
-    int x18, x1c, x20;
+    int x18, pickup, x20;
     char *x24;
     int x28;
     char *x2c;
@@ -47,14 +47,14 @@ struct Setup {
 struct Record {
     char p0[0xc];
     Vector3 pos;
-    float x18;
+    float yaw;
     char p1c[0x44 - 0x1c];
     float x44;
     int x48;
     int p4c;
     int x50, x54, x58, x5c;
     int p60;
-    int x64, x68, x6c, x70;
+    int pickup, x68, x6c, x70;
     int p74;
     int x78, x7c, x80;
 };
@@ -69,11 +69,11 @@ extern "C" Ent_CHEST *fn_8026f658(Loader *loader, Record **record) {
     Ent_CHEST *o = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_CHEST;
     Setup s;
     s.pos = r->pos;
-    s.x10 = r->x18;
+    s.x10 = r->yaw;
     s.x14 = r->x44;
     s.x18 = r->x5c;
-    s.x1c = r->x64;
-    if (fn_80177ee4(s.x1c)) sda13_m6ffc++;
+    s.pickup = r->pickup;
+    if (fn_80177ee4(s.pickup)) sda13_m6ffc++;
     s.x20 = r->x48;
     s.x24 = loader->strings + r->x50;
     s.x28 = r->x54;

@@ -36,8 +36,8 @@ struct InitData {
 
 struct Record {
     char p0[0xc];
-    float x, y, z, x18;
-    int x1c;
+    float x, y, z, yaw;
+    int enabled;
     char p20[0x18];
     unsigned red, green, blue;
     float x44;
@@ -73,11 +73,11 @@ extern "C" void *fn_8026f3d4(void *, LoadContext *ctx)
     float x = record->x;
     data.position = Vec4(x, y, z, w);
     data.flag10 = record->x48 == 1;
-    data.x14 = record->x18;
+    data.x14 = record->yaw;
     data.kind = record->kind;
     data.colour = Vec4((u8)record->red, (u8)record->green, (u8)record->blue, 128.0f);
     data.x2c = record->x44;
-    data.flag30 = record->x1c != 0;
+    data.flag30 = record->enabled != 0;
     Ent_LIGHTSOURCE_init(entity, &data);
 
     switch (data.kind) {

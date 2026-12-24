@@ -39,11 +39,11 @@ static const char *const pre_8030daf8[] = {
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct L1_8033f3dc : EntityInterface {
-    char pad14[4];
+    int m14;
     int m18;
     int m1c;
     unsigned char m20;
-    L1_8033f3dc() { m18 = 0; m1c = 0; *(int *)((char *)this + 0x14) = 2; m20 = 0; }
+    L1_8033f3dc() { m18 = 0; m1c = 0; m14 = 2; m20 = 0; }
     char padz[3];
     virtual ~L1_8033f3dc();
 };
@@ -54,19 +54,19 @@ extern char D_8033E328[];
 extern "C" void Ent_SET_CONTROL_init(void *, int, int, int);
 struct Record {
     char p0[0x3c];
-    int x3c;
-    int x40;
-    int x44;
+    int targets;
+    int target_count;
+    int mode;
 };
 struct EntityManager {
     char p0[0x38];
-    int x38;
+    int data;
 };
 extern "C" L1_8033f3dc *fn_8026b1ac(EntityManager *self, Record **argp) {
 
     Record *s = *argp;
     void *p = operator new(36, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L1_8033f3dc *o = new (p) L1_8033f3dc;
-    Ent_SET_CONTROL_init(o, s->x44, self->x38 + s->x3c, s->x40);
+    Ent_SET_CONTROL_init(o, s->mode, self->data + s->targets, s->target_count);
     return o;
 }

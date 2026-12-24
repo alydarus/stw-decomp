@@ -9,12 +9,12 @@
 struct V3 { f32 x, y, z; };
 struct Effect { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(V3 *, int); };
 struct S30 { Effect *effect; };
-struct Ent_CHECKPOINT { char pad[0x18]; int x18; u32 x1c; int x20; int x24; int x28; int x2c; S30 s30; };
+struct Ent_CHECKPOINT { char pad[0x18]; int number; u32 character_limit; int x20; int x24; int x28; int x2c; S30 s30; };
 struct G { char pad[0x4a8]; u16 h4a8; u16 h4aa; u16 h4ac; char pad2[0x10]; };
 extern G D_80358f58;
 struct H { char pad[0x1390e]; u16 a; u16 b; u16 c; char pad2[0x10]; };
 extern H D_8038f4f4;
-struct K { char pad[0x1c]; int x1c; char pad1[0x34c - 0x20]; char x34c[0x6c]; char pad2[0xc]; };
+struct K { char pad[0x1c]; int checkpoint; char pad1[0x34c - 0x20]; char snapshot[0x6c]; char pad2[0xc]; };
 extern K D_803a7b14;
 extern Ent_CHECKPOINT *sda13_m6030;
 extern char *sda13_m7504;
@@ -38,11 +38,11 @@ extern "C" void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t) {
         v.z = v.y = v.x = 0.0f;
         t->s30.effect->v3(&v, 0);
     }
-    Character_SaveSnapshot(sda13_m7708, D_803a7b14.x34c);
-    D_803a7b14.x34c[0x65] = 0;
+    Character_SaveSnapshot(sda13_m7708, D_803a7b14.snapshot);
+    D_803a7b14.snapshot[0x65] = 0;
     EntityManager_save_state(D_8035b330, 0);
     {
-        u32 a = t->x1c;
+        u32 a = t->character_limit;
         int b = t->x20;
         if (a) D_80358f58.h4aa = a;
         else D_80358f58.h4aa = D_80358f58.h4a8;
@@ -54,5 +54,5 @@ extern "C" void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t) {
         D_8038f4f4.c = b < 5 ? 5 : b;
         D_8038f4f4.b = c < 5 ? 5 : c;
     }
-    D_803a7b14.x1c = t->x18;
+    D_803a7b14.checkpoint = t->number;
 }

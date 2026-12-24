@@ -44,7 +44,7 @@ extern char D_8033E328[];
 extern "C" void fn_8028d0e0(Ent_CUTSCENE *, V *, void *, void *);
 struct Record {
     char p0[0x24];
-    u32 x24;
+    u32 name;
     char p28[0x10];
     int x38;
     int x3c;
@@ -60,7 +60,7 @@ struct Record {
 };
 struct EntityManager {
     char p0[0x3c];
-    char *x3c;
+    char *names;
     char p40[0x3e9c];
     Ent_CUTSCENE * x3edc;
 };
@@ -74,7 +74,7 @@ extern "C" Ent_CUTSCENE *fn_8026d3cc(EntityManager *self, Record **argp) {
     v.d = s->x60;
     v.e = s->x64 == 1;
     v.f = s->x38;
-    fn_8028d0e0(o, &v, self->x3c + s->x50, self->x3c + s->x58);
-    if (s->x24 == 0) self->x3edc = o;
+    fn_8028d0e0(o, &v, self->names + s->x50, self->names + s->x58);
+    if (s->name == 0) self->x3edc = o;
     return o;
 }
