@@ -11,7 +11,7 @@ typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 struct V4 { float x, y, z, w; };
 struct W { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *v98(); virtual void e0(); virtual void e1(); virtual void e2(); virtual void e3(); virtual f32 vac(); };
-struct Character { char p[0x239]; F8 f239; char p23a[0x24c - 0x23a]; F8 f24c; char p24d[0x2d0 - 0x24d]; unsigned carried_object; int x2d4; char walk[0x53c - 0x2d8]; void *order_cur; char p540[0x554 - 0x540]; void *order_default; };
+struct Character { char p[0x239]; F8 f239; char p23a[0x24c - 0x23a]; F8 f24c; char p24d[0x2d0 - 0x24d]; unsigned carried_object; int text; char walk[0x53c - 0x2d8]; void *order_cur; char p540[0x554 - 0x540]; void *order_default; };
 struct O { char p[0x1c]; F8 f1c; char p1d[3]; Character *owner; char p24[0x50 - 0x24]; unsigned squad_filter; int x54; W *target; char p5c; u8 ready; };
 extern "C" u8 Walk_StepToWaypoint(void *, V4 *, int, f32);
 extern "C" void Character_SetUseObject(Character *, W *, void *);
@@ -54,5 +54,5 @@ void Ent_ACT_USE_Think(O *o) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Character, AT(Character, f239, Shared_Character, flags239) && AT(Character, f24c, Shared_Character, activity) && AT(Character, carried_object, Shared_Character, carried_object) &&
-    AT(Character, x2d4, Shared_Character, text) && AT(Character, walk, Shared_Character, walk_activity) && AT(Character, order_cur, Shared_Character, order_cur) &&
+    AT(Character, text, Shared_Character, text) && AT(Character, walk, Shared_Character, walk_activity) && AT(Character, order_cur, Shared_Character, order_cur) &&
     AT(Character, order_default, Shared_Character, order_default));

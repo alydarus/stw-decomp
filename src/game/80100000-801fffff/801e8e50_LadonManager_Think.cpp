@@ -18,8 +18,8 @@ struct Chr { char p0[0xc4]; int char_type; char pc8[0x233 - 0xc8]; Bits flags233
 struct Tab { char p0[8]; Chr *x8; char pc[4]; u32 x10; };
 struct Game {
     char p0[0x254]; int activity_id;
-    char p258[0x352 - 0x258]; Bits x352;
-    u8 x352_both() const { return x352.f40 && x352.f20; }
+    char p258[0x352 - 0x258]; Bits flags42;
+    u8 x352_both() const { return flags42.f40 && flags42.f20; }
 };
 struct G_80448bc0 { char p0[0x753]; Bits x753; };
 struct Snd { char p0[0x10]; };
@@ -55,4 +55,4 @@ extern "C" void LadonManager_Think(Obj *o) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Chr, AT(Chr, char_type, Shared_Character, char_type) && AT(Chr, flags233, Shared_Character, flags233) && sizeof(Chr) == sizeof(Shared_Character));
-SAME_LAYOUT(Game, AT(Game, activity_id, Shared_Character, activity.data.id) && AT(Game, x352, Shared_Character, health.flags42));
+SAME_LAYOUT(Game, AT(Game, activity_id, Shared_Character, activity.data.id) && AT(Game, flags42, Shared_Character, health.flags42));

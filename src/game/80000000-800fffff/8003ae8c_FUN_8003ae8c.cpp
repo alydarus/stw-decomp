@@ -16,14 +16,14 @@ struct EntityInterface {
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
     virtual ~EntityInterface();
-    u16 x4;     /* a halfword: sth 0x8003331c, lhz in 800341b4 */
-    int x8, xc;
+    u16 target_id;     /* a halfword: sth 0x8003331c, lhz in 800341b4 */
+    int x8, parent;
 };
 EntityInterface::~EntityInterface() {
     x8 = 0;
-    xc = 0;
+    parent = 0;
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, x4, Shared_Entity, target_id) && AT(EntityInterface, x8, Shared_Entity, x8) && AT(EntityInterface, xc, Shared_Entity, parent));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, x8, Shared_Entity, x8) && AT(EntityInterface, parent, Shared_Entity, parent));

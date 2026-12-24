@@ -12,7 +12,7 @@ typedef signed char s8;
 typedef unsigned int u32;
 
 struct T {
-    char x0[0x232];
+    char vtbl[0x232];
     u8 team;
     u8 b233_0 : 1;
     u8 dead : 1;
@@ -20,16 +20,16 @@ struct T {
     u8 b234_0 : 1;
     u8 b234_1 : 1;
     u8 b234_2 : 6;
-    char x235[6];
+    char flags235[6];
     u8 b23b_0 : 4;
     u8 untargetable : 1;
     u8 b23b_5 : 3;
 };
 
 struct P {
-    char x0[0x570];
+    char vtbl[0x570];
     T **target;
-    char x574[0xc];
+    char room[0xc];
     int count;
     T *get(int i) { return target[i]; }
 };
@@ -67,7 +67,7 @@ extern "C" T *Swarm_find_first_target(void *o, P *p, T *me)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(T, AT(T, x0, Shared_Character, vtbl) && AT(T, team, Shared_Character, alliance_group) && AFTER(T, team, Shared_Character, flags233) &&
-    AT(T, x235, Shared_Character, flags235) && AFTER(T, x235, Shared_Character, flags23b));
-SAME_LAYOUT(P, AT(P, x0, Shared_Character, vtbl) && AT(P, target, Shared_Character, nearby.items) && AT(P, x574, Shared_Character, nearby.room) &&
+SAME_LAYOUT(T, AT(T, vtbl, Shared_Character, vtbl) && AT(T, team, Shared_Character, alliance_group) && AFTER(T, team, Shared_Character, flags233) &&
+    AT(T, flags235, Shared_Character, flags235) && AFTER(T, flags235, Shared_Character, flags23b));
+SAME_LAYOUT(P, AT(P, vtbl, Shared_Character, vtbl) && AT(P, target, Shared_Character, nearby.items) && AT(P, room, Shared_Character, nearby.room) &&
     AT(P, count, Shared_Character, nearby_count));

@@ -9,7 +9,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0x50]; float yaw; char p54[0x234 - 0x54]; struct F8 f234; char p235; struct F8 f236; char p237[0x240 - 0x237]; u8 hang_time; char p241[0x5d0 - 0x241]; struct F8 f5d0; } A;
-struct OV { u16 h; char p2[2]; void *x4; int x8; virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); };
+struct OV { u16 h; char p2[2]; void *owner; int id; virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); };
 struct O { u16 h; char p2[2]; A *owner; int id; void *vtbl; int slot; int file_offset; void *data; void *file; u8 load_done, finish, loaded, x23, x24, x25, x26, x27; float x28; };
 typedef struct { struct F8 b; } OB;
 extern "C" char D_80311958[], D_80331608[];
@@ -65,4 +65,4 @@ O *__ct__18Actbc_StreamedAnimFP9CharacterPvi(O *o, A *a, void *c, int d) {
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(A, AT(A, yaw, Shared_Character, yaw) && AT(A, f234, Shared_Character, flags234) && AT(A, p235, Shared_Character, flags235) &&
     AT(A, f236, Shared_Character, flags236) && AT(A, hang_time, Shared_Character, hang_time) && AT(A, f5d0, Shared_Character, flags5d0));
-SAME_LAYOUT(OV, AT(OV, h, Shared_ActivityData, flags.all) && AT(OV, x4, Shared_ActivityData, owner) && AT(OV, x8, Shared_ActivityData, id));
+SAME_LAYOUT(OV, AT(OV, h, Shared_ActivityData, flags.all) && AT(OV, owner, Shared_ActivityData, owner) && AT(OV, id, Shared_ActivityData, id));

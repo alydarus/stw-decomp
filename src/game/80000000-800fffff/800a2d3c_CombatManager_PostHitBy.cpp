@@ -40,7 +40,7 @@ struct Ring {
 };
 
 struct CombatManager {
-    u8 x0;
+    u8 active;
     char p1[7];
     Ring ring;
     char pad[0xfc - 8 - sizeof(Ring)];
@@ -59,7 +59,7 @@ extern "C" void CombatManager_SetTarget(CombatManager *, u16, int, int);
 extern "C" void CombatManager_PostHitBy(CombatManager *o, Character *p) {
     Navigator *r;
     void *x;
-    if (!o->x0) {
+    if (!o->active) {
         struct Ring *r_;
         s32 k_;
         r_ = &o->ring;
@@ -100,5 +100,5 @@ SAME_LAYOUT(Slot, AT(Slot, sender, Shared_MsgSlot, arg.sender) && AT(Slot, arg, 
     sizeof(Slot) == sizeof(Shared_MsgSlot));
 SAME_LAYOUT(Ring, AT(Ring, slot, Shared_MsgRing, slot) && AT(Ring, pending, Shared_MsgRing, posted_types) && AT(Ring, live, Shared_MsgRing, live) &&
     AT(Ring, write, Shared_MsgRing, write) && sizeof(Ring) == sizeof(Shared_MsgRing));
-SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner) &&
+SAME_LAYOUT(CombatManager, AT(CombatManager, active, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner) &&
     AT(CombatManager, char_class, Shared_CombatManager, char_class) && AT(CombatManager, navigator, Shared_CombatManager, navigator));

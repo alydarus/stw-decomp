@@ -57,13 +57,13 @@ void MatrixBlock_StartClip(void *, void *);
 extern K D_80360434;
 }
 struct Own {
-    char p0[6]; u16 x6; char p8[0x14 - 8]; f32 x, y, z; char p20[4]; V4 vel; char p34[0xc4 - 0x34]; int char_type; char pc8[0xe0 - 0xc8];
+    char p0[6]; u16 uid; char p8[0x14 - 8]; f32 x, y, z; char p20[4]; V4 vel; char p34[0xc4 - 0x34]; int char_type; char pc8[0xe0 - 0xc8];
     char anim[0x188 - 0xe0]; Tb *skeleton; char p18c[0x194 - 0x18c];
     int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_time_prev; f32 anim_frame_err; int anim_frame_end; int anim_id;
     F8 k; char p1b1[0x233 - 0x1b1]; F8 flags233; char p234; F8 flags235; char p236[0x310 - 0x236]; S310 *stats;
     char p314[0x5e4 - 0x314]; Own *last_attacker; u32 last_attacker_uid;
     void CheckTarget() {
-        if (last_attacker && last_attacker_uid != last_attacker->x6) last_attacker = 0;
+        if (last_attacker && last_attacker_uid != last_attacker->uid) last_attacker = 0;
     }
     Own *GetTarget() {
         CheckTarget();
@@ -95,14 +95,14 @@ struct Own {
 static inline An *canim(const Own *o) { return o->skeleton->arr[o->anim_id]; }
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline void Diff(V4 *d, Own *a, Own *b) { set3(d, a->x - b->x, a->y - b->y, a->z - b->z); }
-struct T { F8 f0; char p1[3]; Own *x4; char p8[0x3c - 8]; f32 resume_time; f32 resume_wait; int resume_anim; F8 resume_flags;
-    Own *Owner() { return x4; }
+struct T { F8 f0; char p1[3]; Own *owner; char p8[0x3c - 8]; f32 resume_time; f32 resume_wait; int resume_anim; F8 resume_flags;
+    Own *Owner() { return owner; }
 };
 static inline void Tick(T *t) {
     t->resume_wait += D_80360434.x4;
     static f32 s2 = 0.083333336f;
     if (t->resume_wait >= s2) {
-        Own *me = t->x4;
+        Own *me = t->owner;
         f32 spd = me->stats->attack_speed;
         me->Start(t->resume_anim, t->resume_time, spd, 1);
         t->resume_flags.a0 = 0;
@@ -113,7 +113,7 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
     Own *me;
     int st;
     if (t->f0.a2 || t->f0.a1) return;
-    o = t->x4;
+    o = t->owner;
     st = o->char_type;
     if (st == 9 || st == 0x34 || (u32)(st - 0xe) <= 1 || st == 0x37) {
         o->flags235.a5 = 0;
@@ -122,12 +122,12 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
     if (o->flags235.a5) {
         if (o->GetTarget()) {
             V4 d;
-            t->x4->flags233.a7 = 1;
+            t->owner->flags233.a7 = 1;
             Own *me;
             Own *tg;
             o = t->Owner();
             o->CheckTarget();
-            me = t->x4;
+            me = t->owner;
             tg = o->last_attacker;
             Diff(&d, me, tg);
             if (d.x * d.x + d.z * d.z > 1.0f) {
@@ -139,7 +139,7 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
             d.y = 0.0f;
             {
                 static f32 s = 7.0f;
-                d.x *= s; d.y *= s; d.z *= s; t->x4->vel = d;
+                d.x *= s; d.y *= s; d.z *= s; t->owner->vel = d;
             }
         }
     } else if (o->flags233.a7) {
@@ -155,26 +155,26 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
             v.z = 0.0f;
             o->flags233.a7 = 0;
         }
-        t->x4->vel = v;
+        t->owner->vel = v;
     }
-    o = t->x4;
+    o = t->owner;
     if (o->flags235.a5) {
         if (!t->resume_flags.a0) {
             An *a = canim(o);
             if (o->anim_frame + 2 < a->xc) {
                 t->resume_anim = o->anim_id;
                 t->resume_flags.a0 = 1;
-                t->resume_time = t->x4->anim_time;
+                t->resume_time = t->owner->anim_time;
                 t->resume_wait = 0.0f;
                 st = t->resume_anim;
                 if (st != 0x49) {
-                    me = t->x4;
+                    me = t->owner;
                     me->Start(0x9c, 0.0f, 1.0f, 8);
                 } else if (t->resume_time < 0.1f) {
-                    me = t->x4;
+                    me = t->owner;
                     me->Start(st, 0.0f, me->stats->attack_speed, 2);
                 } else {
-                    me = t->x4;
+                    me = t->owner;
                     if (me->anim_frame < a->xc - 2) {
                         me->Start(st, t->resume_time - 0.1f, me->stats->attack_speed, 2);
                     } else {
@@ -184,7 +184,7 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
                 }
             }
         }
-        t->x4->flags235.a5 = 0;
+        t->owner->flags235.a5 = 0;
         return;
     }
     if (t->resume_flags.a0) Tick(t);
@@ -193,7 +193,7 @@ extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(S310, AT(S310, attack_speed, Shared_BattleStats, attack_speed));
-SAME_LAYOUT(Own, AT(Own, x6, Shared_Character, uid) && AT(Own, x, Shared_Character, pos.x) && AT(Own, y, Shared_Character, pos.y) &&
+SAME_LAYOUT(Own, AT(Own, uid, Shared_Character, uid) && AT(Own, x, Shared_Character, pos.x) && AT(Own, y, Shared_Character, pos.y) &&
     AT(Own, z, Shared_Character, pos.z) && AT(Own, vel, Shared_Character, vel) && AT(Own, char_type, Shared_Character, char_type) &&
     AT(Own, anim, Shared_Character, anim) && AT(Own, skeleton, Shared_Character, anim.skeleton) && AT(Own, anim_frame, Shared_Character, anim.frame) &&
     AT(Own, anim_time, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) && AT(Own, anim_time_prev, Shared_Character, anim.loop_start) &&
@@ -201,4 +201,4 @@ SAME_LAYOUT(Own, AT(Own, x6, Shared_Character, uid) && AT(Own, x, Shared_Charact
     AT(Own, k, Shared_Character, anim.flags) && AT(Own, flags233, Shared_Character, flags233) && AT(Own, p234, Shared_Character, flags234) &&
     AT(Own, flags235, Shared_Character, flags235) && AT(Own, stats, Shared_Character, health.stats) && AT(Own, last_attacker, Shared_Character, last_attacker) &&
     AT(Own, last_attacker_uid, Shared_Character, last_attacker_uid));
-SAME_LAYOUT(T, AT(T, f0, Shared_ActivityData, flags) && AT(T, x4, Shared_ActivityData, owner));
+SAME_LAYOUT(T, AT(T, f0, Shared_ActivityData, flags) && AT(T, owner, Shared_ActivityData, owner));

@@ -9,18 +9,18 @@
 typedef unsigned char u8;
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase {
-    unsigned short id, x6;
+    unsigned short id, uid;
     void *x8;
     EntityInterface *parent;
-    unsigned short x10;
+    unsigned short set_control_id;
     u8 f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1;
 
     EntityInterface() {
         id = 0;
-        x6 = 0;
+        uid = 0;
         x8 = 0;
         parent = 0;
-        x10 = 0;
+        set_control_id = 0;
         f0 = 1;
         f1 = 1;
     }
@@ -71,5 +71,5 @@ LadonManager::LadonManager() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
-    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AFTER(EntityInterface, x10, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AFTER(EntityInterface, set_control_id, Shared_Entity, ent_flags));

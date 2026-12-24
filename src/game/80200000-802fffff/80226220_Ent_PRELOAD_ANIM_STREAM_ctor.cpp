@@ -14,12 +14,12 @@ public:
 /* vtable 0x80316cf0 */
 class EntityInterface : public EntityBase {
 public:
-    u16 x4, x6;
+    u16 target_id, uid;
     void *x8;
     EntityInterface *parent;
-    u16 x10;
+    u16 set_control_id;
     u8 x12a : 1, x12b : 1, x12c : 6;
-    EntityInterface() : x4(0), x6(0), x8(0), parent(0), x10(0) { x12a = 1; x12b = 1; }
+    EntityInterface() : target_id(0), uid(0), x8(0), parent(0), set_control_id(0) { x12a = 1; x12b = 1; }
     virtual void v0();
 };
 /* vtable 0x80339bf0 */
@@ -44,5 +44,5 @@ Ent_PRELOAD_ANIM_STREAM::Ent_PRELOAD_ANIM_STREAM() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, x4, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
-    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AFTER(EntityInterface, x10, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AFTER(EntityInterface, set_control_id, Shared_Entity, ent_flags));

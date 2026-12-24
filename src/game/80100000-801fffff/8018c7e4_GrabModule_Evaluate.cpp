@@ -10,9 +10,9 @@ struct Bits {
 
 struct Def {
     char p0[0x5c];
-    s8 x5c;
+    s8 mullered_block_count;
     char p5d[4];
-    s8 x61;
+    s8 totally_mullered_block_count;
 };
 
 struct Slot {
@@ -33,7 +33,7 @@ struct Stats {
 
 struct Foe {
     char p0[0xc4];
-    int xc4;
+    int char_type;
     char pc8[0x234 - 0xc8];
     Bits f234;
     char p235[0x30c - 0x235];
@@ -49,14 +49,14 @@ struct Anim {
 
 struct Owner {
     char p0[0xd0];
-    u32 xd0;
-    int xd4;
+    u32 posted_types;
+    int pump_mask;
     char pd8[5];
-    u8 xdd;
+    u8 live;
     char pde[0xfc - 0xde];
-    Anim *xfc;
+    Anim *owner;
     char p100[0x18];
-    f32 x118;
+    f32 frame_time;
 };
 
 struct Ctl {
@@ -68,7 +68,7 @@ struct Ctl {
 
 struct Ref {
     char p0[6];
-    u16 x6;
+    u16 uid;
 };
 
 struct AI {
@@ -104,7 +104,7 @@ static inline u8 ref_ok(AI *a)
 {
     if (a->xf8 == 0)
         return 0;
-    if (a->xfc != a->xf8->x6) {
+    if (a->xfc != a->xf8->uid) {
         a->xf8 = 0;
         return 0;
     }
@@ -113,7 +113,7 @@ static inline u8 ref_ok(AI *a)
 
 static inline s8 pending(Owner *o)
 {
-    return (o->xd0 & 4) ? o->xdd : 0;
+    return (o->posted_types & 4) ? o->live : 0;
 }
 
 static inline f32 slot_t(const Stats *st, u8 i)
@@ -139,7 +139,7 @@ static inline u8 busy(Anim *an)
 
 static inline bool full(Stats *st)
 {
-    if (st->a >= st->def->x5c || st->b >= st->def->x61)
+    if (st->a >= st->def->mullered_block_count || st->b >= st->def->totally_mullered_block_count)
         return true;
     return false;
 }
@@ -152,7 +152,7 @@ extern "C" void GrabModule_Evaluate(AI *a)
     if (!ref_ok(a) && (a->x11c == 1 || a->x11c == 2))
         GrabModule_SetState(a, 0);
     o = a->x28;
-    o->xd4 = 4;
+    o->pump_mask = 4;
     if (pending(o))
         GrabModule_ReadNotes(a);
     for (i = 0; (int)i < 8; i++) {
@@ -167,25 +167,25 @@ extern "C" void GrabModule_Evaluate(AI *a)
     } else if (a->f114.b1) {
         a->f114.b1 = 0;
     }
-    a->x108 -= a->x28->x118;
+    a->x108 -= a->x28->frame_time;
     if (a->x11c != 1) {
-        if (a->x2c->xc4 == 9 && full(&a->x2c->st) && a->x2c->f30c.b0 && !a->x2c->f234.b0)
+        if (a->x2c->char_type == 9 && full(&a->x2c->st) && a->x2c->f30c.b0 && !a->x2c->f234.b0)
             a->x11c = 0;
     }
     if (a->x11c != 0)
         return;
-    if (busy(a->x28->xfc)) {
+    if (busy(a->x28->owner)) {
         if (a->x118 >= a->x116) {
             a->x100 = 0;
             GrabModule_ChooseVictim(a, true);
-        } else if (a->x2c->xc4 == 9 && a->x2c->st.dist < 25.0f) {
+        } else if (a->x2c->char_type == 9 && a->x2c->st.dist < 25.0f) {
             GrabModule_ChooseVictim(a, full(&a->x2c->st) || Rng_float(&sda_m6630) < 0.25f);
         }
         if (a->xf8 == 0 && a->f114.b3 && a->x30->x2c != 0)
             fn_8018d3fc(a);
         if (a->xf8 == 0 && a->f114.b2 && a->x108 <= 0.0f && a->x30->x2c != 0)
             GrabModule_TryFarTarget(a);
-    } else if (a->x2c->xc4 == 9 && full(&a->x2c->st) && a->x2c->f30c.b0 && !a->x2c->f234.b0 &&
+    } else if (a->x2c->char_type == 9 && full(&a->x2c->st) && a->x2c->f30c.b0 && !a->x2c->f234.b0 &&
                a->x2c->st.dist < 25.0f) {
         GrabModule_ChooseVictim(a, true);
     }
@@ -193,12 +193,12 @@ extern "C" void GrabModule_Evaluate(AI *a)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Def, AT(Def, x5c, Shared_BattleStats, mullered_block_count) && AT(Def, x61, Shared_BattleStats, totally_mullered_block_count));
+SAME_LAYOUT(Def, AT(Def, mullered_block_count, Shared_BattleStats, mullered_block_count) && AT(Def, totally_mullered_block_count, Shared_BattleStats, totally_mullered_block_count));
 SAME_LAYOUT(Stats, AT(Stats, def, Shared_Health, stats) && AT(Stats, dist, Shared_Health, dist_sq) && AT(Stats, a, Shared_Health, muller_count_a) &&
     AT(Stats, b, Shared_Health, muller_count_b));
-SAME_LAYOUT(Foe, AT(Foe, xc4, Shared_Character, char_type) && AT(Foe, f234, Shared_Character, flags234) && AT(Foe, f30c, Shared_Character, state30c) &&
+SAME_LAYOUT(Foe, AT(Foe, char_type, Shared_Character, char_type) && AT(Foe, f234, Shared_Character, flags234) && AT(Foe, f30c, Shared_Character, state30c) &&
     AT(Foe, st, Shared_Character, health));
 SAME_LAYOUT(Anim, AT(Anim, f24c, Shared_Character, activity));
-SAME_LAYOUT(Owner, AT(Owner, xd0, Shared_CombatManager, ring.posted_types) && AT(Owner, xd4, Shared_CombatManager, ring.pump_mask) && AT(Owner, xdd, Shared_CombatManager, ring.live) &&
-    AT(Owner, xfc, Shared_CombatManager, owner) && AT(Owner, x118, Shared_CombatManager, frame_time));
-SAME_LAYOUT(Ref, AT(Ref, x6, Shared_Character, uid));
+SAME_LAYOUT(Owner, AT(Owner, posted_types, Shared_CombatManager, ring.posted_types) && AT(Owner, pump_mask, Shared_CombatManager, ring.pump_mask) && AT(Owner, live, Shared_CombatManager, ring.live) &&
+    AT(Owner, owner, Shared_CombatManager, owner) && AT(Owner, frame_time, Shared_CombatManager, frame_time));
+SAME_LAYOUT(Ref, AT(Ref, uid, Shared_Character, uid));

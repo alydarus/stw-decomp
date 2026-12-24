@@ -16,10 +16,10 @@ struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are 
     virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
     virtual void f78();
     virtual ~EntityInterface() { x8 = 0; parent = 0; }    /* 0x8003ae8c */
-    u16 x4, x6;
+    u16 target_id, uid;
     int x8;
     EntityInterface *parent;
-    u16 x10;
+    u16 set_control_id;
     u8 enabled : 1, x12 : 7;
 };
 struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be switched on and off */
@@ -54,5 +54,5 @@ Ent_BALLISTA3::~Ent_BALLISTA3() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(EntityInterface, AT(EntityInterface, x4, Shared_Entity, target_id) && AT(EntityInterface, x6, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
-    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, x10, Shared_Entity, set_control_id) && AFTER(EntityInterface, x10, Shared_Entity, ent_flags));
+SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
+    AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AFTER(EntityInterface, set_control_id, Shared_Entity, ent_flags));

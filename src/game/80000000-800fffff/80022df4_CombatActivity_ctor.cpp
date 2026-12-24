@@ -7,7 +7,7 @@
 #include "match/FP/act1t/act1.h"
 struct HF { unsigned short h0 : 6, h6 : 4, h10 : 6; };
 struct HX { char p[0x658]; float hitbox_radius0; };
-struct H { char p[6]; unsigned short x6; char p8[0x188 - 8]; HX *skeleton; };
+struct H { char p[6]; unsigned short uid; char p8[0x188 - 8]; HX *skeleton; };
 struct CombatActivity : Activity {
     float x10; float x14; H *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; B8 x3a; unsigned char x3b;
     CombatActivity(Character *o, int id, Character *target, const V4 *v); virtual void d0();
@@ -25,7 +25,7 @@ CombatActivity::CombatActivity(Character *o, int id, Character *target, const V4
         x14 = 0.0f;
     }
     x18 = h;
-    if (h) x1c = h->x6;
+    if (h) x1c = h->uid;
     if (v) {
         o->v2e4.x = v->x;
         o->v2e4.y = v->y;
@@ -56,4 +56,4 @@ void use_d(Character *o, int id, Character *h, const V4 *v) { new CombatActivity
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(H, AT(H, x6, Shared_Character, uid) && AT(H, skeleton, Shared_Character, anim.skeleton));
+SAME_LAYOUT(H, AT(H, uid, Shared_Character, uid) && AT(H, skeleton, Shared_Character, anim.skeleton));

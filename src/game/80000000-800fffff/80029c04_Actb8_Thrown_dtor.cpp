@@ -16,9 +16,9 @@ struct Character {
     Bits flags5d0;
 };
 struct Activity {
-    int x0;
+    int flags;
     Character *owner;
-    int x8;
+    int id;
     virtual ~Activity();
     static void operator delete(void *) {}      /* activities live inside the character: no free in the DOL */
 };
@@ -38,4 +38,4 @@ Actb8_Thrown::~Actb8_Thrown() {
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Character, AT(Character, flags233, Shared_Character, flags233) && AT(Character, flags234, Shared_Character, flags234) && AT(Character, flags236, Shared_Character, flags236) &&
     AT(Character, flags5d0, Shared_Character, flags5d0));
-SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

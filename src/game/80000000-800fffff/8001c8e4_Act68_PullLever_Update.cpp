@@ -25,7 +25,7 @@ struct VB {
 };
 struct Owner : VB {
     char p4[0x14 - 4]; V3 pos; char p20[0x50 - 0x20]; f32 yaw; char p54[0xe0 - 0x54];
-    Tm tm; char pf0[0x184 - 0xf0]; f32 x184; ATab *skeleton; char p18c[0x194 - 0x18c];
+    Tm tm; char pf0[0x184 - 0xf0]; f32 scale; ATab *skeleton; char p18c[0x194 - 0x18c];
     int n; f32 anim_time; f32 anim_rate; f32 anim_time_prev; f32 anim_frame_err; int n2; int state; B8 anim_flags;
     char p1b1[0x1c4 - 0x1b1]; u8 yawChanged; char p1c5[0x236 - 0x1c5]; B8 flags236; char p237[3]; B8 flags23a;
     char p23b[0x2e4 - 0x23b]; V4 v2e4; char p2f4[0x308 - 0x2f4]; B8 flags308; char p309[3]; B8 state30c;
@@ -183,7 +183,7 @@ void Act68_PullLever::Update() {
 SAME_LAYOUT(Tm, AT(Tm, d, Shared_AnimPlayer, rows));
 SAME_LAYOUT(Lim, AT(Lim, target_angular_velocity, Shared_BattleStats, target_angular_velocity));
 SAME_LAYOUT(Owner, AT(Owner, pos, Shared_Character, pos) && AT(Owner, yaw, Shared_Character, yaw) && AT(Owner, tm, Shared_Character, anim) &&
-    AT(Owner, x184, Shared_Character, anim.scale) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, n, Shared_Character, anim.frame) &&
+    AT(Owner, scale, Shared_Character, anim.scale) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, n, Shared_Character, anim.frame) &&
     AT(Owner, anim_time, Shared_Character, anim.time) && AT(Owner, anim_rate, Shared_Character, anim.speed) && AT(Owner, anim_time_prev, Shared_Character, anim.loop_start) &&
     AT(Owner, anim_frame_err, Shared_Character, anim.loop_length) && AT(Owner, n2, Shared_Character, anim.loop_end_frame) && AT(Owner, state, Shared_Character, anim.clip_id) &&
     AT(Owner, anim_flags, Shared_Character, anim.flags) && AT(Owner, yawChanged, Shared_Character, yaw_changed) && AT(Owner, flags236, Shared_Character, flags236) &&

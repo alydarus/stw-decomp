@@ -41,7 +41,7 @@ struct Navigator {
     int mode;
 };
 struct CombatManager {
-    u8 x0;
+    u8 active;
     char p1[7];
     Ring ring;
     char pe0[0x104 - 0xe0];
@@ -261,7 +261,7 @@ SAME_LAYOUT(Slot, AT(Slot, sender, Shared_MsgSlot, arg.sender) && AT(Slot, arg, 
     sizeof(Slot) == sizeof(Shared_MsgSlot));
 SAME_LAYOUT(Ring, AT(Ring, slot, Shared_MsgRing, slot) && AT(Ring, pending, Shared_MsgRing, posted_types) && AT(Ring, live, Shared_MsgRing, live) &&
     AT(Ring, write, Shared_MsgRing, write) && sizeof(Ring) == sizeof(Shared_MsgRing));
-SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, navigator, Shared_CombatManager, navigator));
+SAME_LAYOUT(CombatManager, AT(CombatManager, active, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, navigator, Shared_CombatManager, navigator));
 SAME_LAYOUT(Stats, AT(Stats, arrow_block_skill, Shared_BattleStats, arrow_block_skill));
 SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) &&
     AT(Character, stats, Shared_Character, health.stats) && AT(Character, f352, Shared_Character, health.flags42) && AT(Character, order_cur, Shared_Character, order_cur) &&

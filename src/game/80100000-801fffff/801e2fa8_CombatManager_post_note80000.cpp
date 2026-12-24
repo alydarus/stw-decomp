@@ -110,7 +110,7 @@ struct NoteRing {
 };
 
 struct CombatManager {
-    u8 x0;
+    u8 active;
     char p1[7];
     NoteRing ring;
     char pe0[0xfc - 0xe0];
@@ -139,7 +139,7 @@ struct Character {
 
 extern "C" void CombatManager_post_note80000(CombatManager *m, u8 value, u8 on)
 {
-    if (m->x0 == 0)
+    if (m->active == 0)
         m->drop(NOTE_80000);
     if (!m->owner->flags.b80) {
         NoteRing *r = &m->ring;
@@ -162,5 +162,5 @@ SAME_LAYOUT(Note, AT(Note, value, Shared_MsgSlot, arg.value) && AT(Note, on, Sha
     sizeof(Note) == sizeof(Shared_MsgSlot));
 SAME_LAYOUT(NoteRing, AT(NoteRing, note, Shared_MsgRing, slot) && AT(NoteRing, posted, Shared_MsgRing, posted_types) && AT(NoteRing, live, Shared_MsgRing, live) &&
     AT(NoteRing, write, Shared_MsgRing, write) && sizeof(NoteRing) == sizeof(Shared_MsgRing));
-SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner));
+SAME_LAYOUT(CombatManager, AT(CombatManager, active, Shared_CombatManager, active) && AT(CombatManager, ring, Shared_CombatManager, ring) && AT(CombatManager, owner, Shared_CombatManager, owner));
 SAME_LAYOUT(Character, AT(Character, flags, Shared_Character, health.flags42));

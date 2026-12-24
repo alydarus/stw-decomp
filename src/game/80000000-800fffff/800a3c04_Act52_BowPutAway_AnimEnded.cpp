@@ -42,7 +42,7 @@ struct Character {
     }
 };
 struct Activity {
-    Bits flags; u8 x1[3];
+    Bits flags; u8 flags_lo[3];
     Character *owner;
     int id;
     virtual ~Activity();
@@ -77,5 +77,5 @@ SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, frame, Shared_AnimPlayer, frame) && AT(An
     AT(AnimPlayer, loopStart, Shared_AnimPlayer, loop_start) && AT(AnimPlayer, loopEnd, Shared_AnimPlayer, loop_length) && AT(AnimPlayer, loopEndFrame, Shared_AnimPlayer, loop_end_frame) &&
     AT(AnimPlayer, id, Shared_AnimPlayer, clip_id) && AT(AnimPlayer, flags, Shared_AnimPlayer, flags));
 SAME_LAYOUT(Character, AT(Character, progress, Shared_Character, progress) && AT(Character, anim, Shared_Character, anim) && AT(Character, loaded_missile, Shared_Character, loaded));
-SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo) && AT(Activity, owner, Shared_ActivityData, owner) &&
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, flags_lo, Shared_ActivityData, flags.byte.lo) && AT(Activity, owner, Shared_ActivityData, owner) &&
     AT(Activity, id, Shared_ActivityData, id));
