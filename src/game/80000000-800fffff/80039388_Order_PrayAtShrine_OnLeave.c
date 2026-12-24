@@ -3,8 +3,7 @@
    link). */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-typedef struct Activity { char p0[8]; s32 id; } Activity;       /* the slot at +0x24c of a character */
-typedef struct Character { char p0[0x24c]; Activity activity; } Character;
+#include "include/shared/character.h"
 typedef struct Order {
     char p0[0x20];
     Character *owner;
@@ -12,10 +11,10 @@ typedef struct Order {
     char sound_link[4];         /* 8018109c stops the sound of the link, as in 80031944 */
     u32 sound;
 } Order;
-void Activities_StopPray(Activity *);
+void Activities_StopPray(ActivityData *);
 void FxHandle_stop(char *);
 void Order_PrayAtShrine_OnLeave(Order *o) {
-    Activity *a = &o->owner->activity;
+    ActivityData *a = &o->owner->activity.data;
     if (a->id == 0x6b) Activities_StopPray(a);
     if (o->sound != 0) FxHandle_stop(o->sound_link);
 }

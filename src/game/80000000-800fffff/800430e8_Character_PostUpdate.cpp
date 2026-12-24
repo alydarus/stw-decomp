@@ -81,3 +81,9 @@ void Character::PostUpdate()
         GridElement_enter_triggers(x614, this);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, x14, Shared_Character, pos) && AT(Character, xc4, Shared_Character, char_type) && AT(Character, x224, Shared_Character, ground_y) &&
+    AFTER(Character, p228, Shared_Character, flags234) && AT(Character, x235, Shared_Character, flags235) && AFTER(Character, x235, Shared_Character, flags236) &&
+    AT(Character, x310, Shared_Character, health) && AT(Character, x60c, Shared_Character, x60c) && AT(Character, x614, Shared_Character, link.cell));

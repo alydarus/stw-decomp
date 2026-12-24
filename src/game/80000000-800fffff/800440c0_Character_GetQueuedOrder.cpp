@@ -2,11 +2,11 @@
    queue_n / queue as in 800456fc and 80044474. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef signed char s8;
 struct Order;
-struct Character { char p0[0x530]; s8 queue_n; char p531[0x3]; Order **queue; };
 extern "C" Order *Character_GetQueuedOrder(Character *c, s8 i) {
-    if (i >= c->queue_n) return 0;
+    if (i >= c->queue_count) return 0;
     return c->queue[i];
 }

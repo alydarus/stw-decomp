@@ -23,50 +23,33 @@ struct V4 {
     f32 x, y, z, w;
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Bits {
-    u8 m80 : 1, m40 : 1, m20 : 1, m10 : 1, m08 : 1, m04 : 1, m02 : 1, m01 : 1;
-};
 
-struct Entity {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x222 - 0x24];
-    s16 region;
-    int get_region() const { return region; }
+/* functions of this file on the shared Character */
+struct CharacterFns : Character {
+    int get_region() const { return area; }
     V4 *get_pos() { return &pos; }
 };
 
 /* The get-position override 8003b11c returns this+0x14; 8008b4f4 reads the same
    position and region. Xbox 95358..66 passes both cached values to the first test.
    GC 800200a0 reads activity+0x80 and 80089b18 reads navigator+0x90. */
-struct ChaseActivity { Bits flags; char p1[0x80 - 1]; void *owner; };
-struct Navigator { char p0[0x6c]; u8 busy; char p6d[0x90 - 0x6d]; void *x90; };
-struct Pawn {
-    char p0[0xa8];
-    f32 reach;
-    char pac[0x218 - 0xac];
-    f32 push_x;
-    f32 push_z;
-    char p220[0x24c - 0x220];
-    ChaseActivity react;
-    char p2d0[0x450 - 0x2d0];
-    Navigator nav;
-};
 
 struct World {
     char p0[8];
-    Entity *player;
+    Character *player;
 };
 
 struct Chase {
     char p0[0x20];
-    Pawn *pawn;
+    Character *pawn;
     char p24[0x60 - 0x24];
     int mode;
     int id;
-    Entity *cached;
-    Entity *target;
+    Character *cached;
+    Character *target;
     int goal_region;
     V4 goal;
     V4 seen;
@@ -86,19 +69,19 @@ extern World D_80358f58;
 extern char D_8035b330[];
 Class_v80316cf0 *EntityManager_get_entity_mapped(char *mgr, int id);
 u8 Ent_ACT_PURSUE_CheckTargetMoved(Chase *c, const V4 *p, int region);
-void fn_8001e79c(ChaseActivity *a, int frames);
-u8 Path_IsWalkBlocked(Navigator *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
-void fn_80089b18(Navigator *nav, int a, V4 *goal, s16 region, int b);
-u8 Path_SkipReachablePoint(Navigator *nav, int *acc);
-u8 Path_Follow(Navigator *nav, V4 *seen, f32 r);
-void Activities_StartMove10_Run(ChaseActivity *a, const V4 &v, f32 r);
+void fn_8001e79c(ActivitySlot *a, int frames);
+u8 Path_IsWalkBlocked(PathBody *nav, const V4 *a, const V4 *b, int region, int d, f32 reach);
+void fn_80089b18(PathBody *nav, int a, V4 *goal, s16 region, int b);
+u8 Path_SkipReachablePoint(PathBody *nav, int *acc);
+u8 Path_Follow(PathBody *nav, V4 *seen, f32 r);
+void Activities_StartMove10_Run(ActivitySlot *a, const V4 &v, f32 r);
 }
 
 inline void Chase::update_target()
 {
     if (!cached) {
         if (mode == 1)
-            target = (Entity *)EntityManager_get_entity_mapped(D_8035b330, id)->vf0b0();
+            target = (Character *)EntityManager_get_entity_mapped(D_8035b330, id)->vf0b0();
         else if (mode == 0)
             target = D_80358f58.player;
         cached = target;
@@ -107,35 +90,35 @@ inline void Chase::update_target()
 
 extern "C" void Ent_ACT_PURSUE_Think(Chase *c) {
     u8 busy = 0;
-    if (c->pawn->react.flags.m20 || c->pawn->react.flags.m40) busy = 1;
+    if (c->pawn->activity.data.flags.half.f2 || c->pawn->activity.data.flags.half.f1) busy = 1;
     if (!busy) return;
     c->update_target();
-    V4 *pos = c->target->get_pos();
-    int reg = c->target->get_region();
+    V4 *pos = ((CharacterFns *)c->target)->get_pos();
+    int reg = ((const CharacterFns *)c->target)->get_region();
     if (!Ent_ACT_PURSUE_CheckTargetMoved(c, pos, reg)) {
-        fn_8001e79c(&c->pawn->react, -1);
+        fn_8001e79c(&c->pawn->activity, -1);
         return;
     }
-    if (!Path_IsWalkBlocked(&c->pawn->nav, 0, pos, reg, 1, c->pawn->reach)) {
+    if (!Path_IsWalkBlocked(&c->pawn->path, 0, pos, reg, 1, c->pawn->radius)) {
         c->seen = *pos;
         c->aim(*pos, reg);
     } else {
-        if (c->replan || !c->pawn->nav.busy) {
+        if (c->replan || !c->pawn->path.busy) {
             c->replan = 0;
-            fn_80089b18(&c->pawn->nav, 5, &c->goal, c->goal_region, 0);
+            fn_80089b18(&c->pawn->path, 5, &c->goal, c->goal_region, 0);
         }
-        if (c->pawn->nav.busy) {
-            Path_SkipReachablePoint(&c->pawn->nav, 0);
-            if (!Path_Follow(&c->pawn->nav, &c->seen, 0.1f)) c->aim(*pos, reg);
+        if (c->pawn->path.busy) {
+            Path_SkipReachablePoint(&c->pawn->path, 0);
+            if (!Path_Follow(&c->pawn->path, &c->seen, 0.1f)) c->aim(*pos, reg);
         }
     }
-    if (c->pawn->push_x > 1.0f || c->pawn->push_z > 1.0f) {
+    if (c->pawn->wall_time > 1.0f || c->pawn->slope_time > 1.0f) {
         c->aim(*pos, reg);
         c->seen.x = 4000.0f;
     }
     if (c->seen.x < 2000.0f)
-        Activities_StartMove10_Run(&c->pawn->react, c->seen, 0.1f);
+        Activities_StartMove10_Run(&c->pawn->activity, c->seen, 0.1f);
     else
-        fn_8001e79c(&c->pawn->react, -1);
+        fn_8001e79c(&c->pawn->activity, -1);
 }
 

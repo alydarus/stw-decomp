@@ -34,3 +34,8 @@ extern "C" void Ent_ACT_KILLZONE_BALLISTA3_Think(O *o) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Unit, AT(Unit, pos, Shared_Character, pos) && AT(Unit, activity_flags, Shared_Character, activity) && AT(Unit, carried_object, Shared_Character, carried_object) &&
+    AT(Unit, x2d4, Shared_Character, text) && AT(Unit, walk, Shared_Character, walk_activity));

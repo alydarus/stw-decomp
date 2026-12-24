@@ -4,14 +4,13 @@
    and Shrine::Trigger (80232e48). flags234 from character_generated.h. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Character { char p0[0x234]; Bits flags234; };
 extern "C" void Character_Freeze(Character *, bool);
 extern "C" void Character_Unfreeze(Character *);
 struct Entity;
 extern "C" void Character_Trigger(Character *c, Entity *) {
-    if (!c->flags234.b1) Character_Freeze(c, true);
+    if (!c->flags234.b6) Character_Freeze(c, true);
     else Character_Unfreeze(c);
 }

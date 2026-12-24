@@ -1,16 +1,10 @@
 /* 80030ecc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_CIVILIAN_PATROL_SetState5 */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef float f32;
-struct Vec4 { f32 x, y, z, w; };
-struct Character {
-    char p0[0x14];
-    Vec4 pos;
-};
 /* vtable 80313b5c */
 struct Order_80313b5c {
     char p0[0x20];

@@ -6,40 +6,33 @@
 /* Callees as the binary shows (issue #14): 800218d0's last argument is the address of +0x54 (Xbox 0x91a7d passes this+0x60); */
 /* fn_800666ac takes the activity (Xbox 0x1157d0 is thiscall on it); 800440ec takes the owner, its order at +0x554 and 1 (Xbox 0x90693). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 /* the object at +0x24c of the owner: flag byte first, virtual call through +0xc and +0x80 read by 800218d0 */
-struct Anim { F8 x0; char p1[0x84 - 1]; };
-struct Act;
-struct Chr {
-    char p0[0x239]; F8 flags239;
-    char p23a[0x24c - 0x23a]; Anim activity;
-    char p2d0[0x53c - 0x2d0]; Act *order_cur;
-    char p540[0x554 - 0x540]; Act *order_default;
-};
-extern "C" void Activities_StartIgnite(Anim *a, int p1, int p2, void *p3);
-extern "C" void Entity_trigger_self(Act *a);
-extern "C" void Character_SetOrder(Chr *c, Act *p, u8 f);
-struct Act {
-    char p0[0x1c]; F8 order_flags;
-    char p1d[0x20 - 0x1d]; Chr *owner;
+struct Order;
+extern "C" void Activities_StartIgnite(ActivitySlot *a, int p1, int p2, void *p3);
+extern "C" void Entity_trigger_self(Order *a);
+extern "C" void Character_SetOrder(Character *c, Order *p, u8 f);
+struct Order {
+    char p0[0x1c]; Bits8 order_flags;
+    char p1d[0x20 - 0x1d]; Character *owner;
     char p24[0x50 - 0x24]; u32 squad_filter;
     char x54[0x64 - 0x54]; int x64; int x68; u8 started;
     /* Xbox 0x90660, GC ent_kill 8002ebcc */
     void kill() {
-        order_flags.a1 = 0;
-        Chr *c = owner;
-        if (squad_filter > 0) c->flags239.a3 = 1;
+        order_flags.b1 = 0;
+        Character *c = owner;
+        if (squad_filter > 0) c->flags239.b3 = 1;
         Entity_trigger_self(this);
-        if (!order_flags.a1 && c->order_cur == this) Character_SetOrder(c, c->order_default, 1);
+        if (!order_flags.b1 && c->order_cur == this) Character_SetOrder(c, c->order_default, 1);
     }
 };
 
-extern "C" void Order_Ignite_Think(Act *self) {
-    if (!self->started && self->owner->activity.x0.a1) {
+extern "C" void Order_Ignite_Think(Order *self) {
+    if (!self->started && self->owner->activity.data.flags.half.f1) {
         Activities_StartIgnite(&self->owner->activity, self->x64, self->x68, self->x54);
         self->started = 1;
         return;
     }
-    if (self->owner->activity.x0.a2 || self->owner->activity.x0.a1) self->kill();
+    if (self->owner->activity.data.flags.half.f2 || self->owner->activity.data.flags.half.f1) self->kill();
 }

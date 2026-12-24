@@ -22,77 +22,63 @@ struct V4 {
     V4 &operator*=(f32 k) { x *= k; y *= k; z *= k; return *this; }
     V4 &operator+=(const V4 &b) { x += b.x; y += b.y; z += b.z; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 struct E {
     f32 m[3][4];
     char p30[0x10];
     V4 pos() const { return V4(m[0][3], m[1][3], m[2][3]); }
 };
 extern "C" E D_8034fec0;
-struct S { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; };
-struct P310 { f32 x0, x4, x8; };
-struct O {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x58 - 0x24];
-    V4 prev_pos;
-    char p68[0xac - 0x68];
-    f32 height;
-    char pb0[0xc4 - 0xb0];
-    int char_type;
-    char pc8[0x188 - 0xc8];
-    S *skeleton;
-    E *bone_matrices;
-    char p190[0x30c - 0x190];
-    u8 b30c_0 : 1, b30c_1 : 1, b30c_2 : 1, b30c_3 : 1, b30c_4 : 1, b30c_5 : 3;
-    char p30d[0x310 - 0x30d];
-    P310 *stats;
-    char p314[0x570 - 0x314];
-    O **neighbours;
+struct Skeleton { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; };
+/* functions of this file on the shared Character */
+struct O : Character {
     E *getm(int v) {
         u8 idx;
         s8 c;
-        if (skeleton == 0) return &D_8034fec0;
+        if (anim.skeleton == 0) return &D_8034fec0;
         c = v;
         idx = c;
-        if (c < 0x23) idx = skeleton->bone_map[c];
-        if (idx >= skeleton->x4) idx = skeleton->bone_map[0];
-        return &bone_matrices[idx];
+        if (c < 0x23) idx = anim.skeleton->bone_map[c];
+        if (idx >= anim.skeleton->x4) idx = anim.skeleton->bone_map[0];
+        return &((E *)anim.bone_matrices)[idx];
     }
 };
 extern "C" f32 sda_m8000;
-extern "C" int Character_ReactToCollision(O *o, f32 dt, V4 *v, u8 flag, O *t);
+extern "C" int Character_ReactToCollision(Character *o, f32 dt, V4 *v, u8 flag, Character *t);
 
-void Character_CollideWithNeighbour(O *o, f32 dt, f32 s) {
+void Character_CollideWithNeighbour(Character *o, f32 dt, f32 s) {
     int kind = o->char_type;
     if (kind == 0x48 || kind == 1 || kind == 0x43 || kind == 0x44 || kind == 0x45 || kind == 0x27 || kind == 0x26 ||
         kind == 0x39 || kind == 0x4c || kind == 0x3f || kind == 0x48)
         return;
-    O *t = *o->neighbours;
-    V4 mp = t->getm(0)->pos();
+    Character *t = *o->nearby.items;
+    V4 mp = ((O *)t)->getm(0)->pos();
     V4 d = mp - o->pos;
     if (d.y > s + o->height) return;
     u8 hit = 0;
     bool go = true;
     V4 v = (t->pos - t->prev_pos) * sda_m8000;
-    if (t->stats->x4 <= o->stats->x4 * 1.4f) {
-        v *= t->stats->x4;
-        if (t->stats->x4 <= o->stats->x4 * 0.5f) {
+    if (t->health.stats->mass <= o->health.stats->mass * 1.4f) {
+        v *= t->health.stats->mass;
+        if (t->health.stats->mass <= o->health.stats->mass * 0.5f) {
             hit = 1;
-            go = !o->b30c_4;
+            go = !o->state30c.b4;
         }
     } else {
-        v *= o->stats->x4 * 1.4f;
+        v *= o->health.stats->mass * 1.4f;
     }
     static f32 s03 = 0.3f;
     static f32 s05 = 0.5f;
     if (go) {
         V4 w = v * s05;
         if (o->char_type) {
-            f32 k = o->stats->x4;
+            f32 k = o->health.stats->mass;
             V4 q = (o->pos - o->prev_pos) * k * sda_m8000;
             w += q * s03;
         }
-        V4 u = w * o->stats->x8;
+        V4 u = w * o->health.stats->inv_mass;
         hit |= Character_ReactToCollision(o, dt, &u, 0, t);
     }
     if (hit) {

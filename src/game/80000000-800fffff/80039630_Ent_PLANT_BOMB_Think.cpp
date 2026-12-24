@@ -15,37 +15,23 @@
    8031212c); the Xbox build names type 212 ET_PLANT_BOMB. Think: slot +0x120, the only activity call of 80043dc8,
    whose text is "CHARACTER::think.  Activity has no owning character". */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Bits { u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1; };
 
-struct CurActivity {
-    Bits flags;
-    char pad1[7];
-    s32 id;
-    bool done() const { return flags.b20 || flags.b40; }
+/* functions of this file on the shared ActivityData */
+struct CurActivity : ActivityData {
+    bool done() const { return flags.half.f2 || flags.half.f1; }
 };
 
-struct Ent_PLANT_BOMB;
-struct Character {
-    char pad0[0xc4];
-    s32 char_type;
-    char spawner[0x239 - 0xc8];
-    Bits flags239;
-    char flags23a[0x24c - 0x23a];
-    CurActivity activity;
-    char pad258[0x53c - 0x258];
-    Ent_PLANT_BOMB *order_cur;
-    char pad540[0x554 - 0x540];
-    void *order_default;
-};
+struct Order;
 
-extern "C" void Activities_StartPlantBomb(CurActivity *a, int p1, int p2, int p3);
-extern "C" void Entity_trigger_self(Ent_PLANT_BOMB *a);
+extern "C" void Activities_StartPlantBomb(ActivityData *a, int p1, int p2, int p3);
+extern "C" void Entity_trigger_self(Order *a);
 extern "C" void Character_SetOrder(Character *c, void *p, u8 k);
 
-struct Ent_PLANT_BOMB {
+struct Order {
     char pad0[0x1c];
-    Bits flags;
+    Bits8 flags;
     char pad1d[3];
     Character *owner;
     char pad24[0x50 - 0x24];
@@ -54,22 +40,22 @@ struct Ent_PLANT_BOMB {
 
     void finish()
     {
-        flags.b40 = 0;
+        flags.b1 = 0;
         Character *c = owner;
         if (x50 != 0)
-            c->flags239.b10 = 1;
+            c->flags239.b3 = 1;
         Entity_trigger_self(this);
-        if (!flags.b40 && c->order_cur == this)
-            Character_SetOrder(c, c->order_default, 1);
+        if (!flags.b1 && c->order_cur == this)
+            Character_SetOrder(c, ((void *)c->order_default), 1);
     }
     void Think();
 };
 
-void Ent_PLANT_BOMB::Think()
+void Order::Think()
 {
     Character *c = owner;
-    if (c->activity.done()) {
-        CurActivity *cur = &c->activity;
+    if (((const CurActivity &)c->activity.data).done()) {
+        ActivityData *cur = &c->activity.data;
         if (cur->id != 0xd2) {
             s32 kind = x5c;
             if (c->char_type != kind) {

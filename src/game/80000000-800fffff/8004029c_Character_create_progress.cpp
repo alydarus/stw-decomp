@@ -3,19 +3,17 @@
    neighbours (8005d27c / 8005d87c: nearest first). */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned int u32;
-struct Progress;
+struct PlayerProgress;
 struct Meter { int x0; int x4; };
-struct O { char p0[0xbc]; Progress *progress; char pc0[0x4b0]; Meter neighbours; Meter neighbour_dist2; char p580[4]; int neighbour_max; Meter enemies; Meter enemy_dist2; char p598[4]; int enemy_max; };
 extern "C" char D_80315fc8[];
 extern "C" void PtrArray_Alloc_character(Meter *, int, const char *);
 extern "C" void PtrArray_Free_character(Meter *);
 extern "C" void PtrArray_Alloc_character_b(Meter *, int, const char *);
 extern "C" void PtrArray_Free_character_b(Meter *);
-extern "C" Progress *PlayerProgress_ctor(Progress *, O *);
+extern "C" PlayerProgress *PlayerProgress_ctor(PlayerProgress *, Character *);
 extern "C" void *fn_80268b30(u32, void *, const char *, int, int);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802ebbf0
    (a pointer table that survived: 0x80325728) */
@@ -28,21 +26,21 @@ static const char *pixelFormatName[18] = {
 };
 /* string of an earlier function of this file, in pool order */
 static const char *keyText = "KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
-static inline Progress *NewProgress(O *o) {
-    Progress *p = (Progress *)fn_80268b30(760, D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
+static inline PlayerProgress *NewProgress(Character *o) {
+    PlayerProgress *p = (PlayerProgress *)fn_80268b30(760, D_80315fc8, "GC_HW2_Release_Prefix.h", 51, 4);
     if (p) p = PlayerProgress_ctor(p, o);
     return p;
 }
-extern "C" void fn_8004029c(O *o) {
-    PtrArray_Free_character_b(&o->enemies);
-    PtrArray_Free_character(&o->enemy_dist2);
-    PtrArray_Free_character_b(&o->neighbours);
-    PtrArray_Free_character(&o->neighbour_dist2);
+extern "C" void fn_8004029c(Character *o) {
+    PtrArray_Free_character_b(&(*(Meter *)&o->enemies));
+    PtrArray_Free_character(&(*(Meter *)&o->enemy_dist2));
+    PtrArray_Free_character_b(&(*(Meter *)&o->nearby));
+    PtrArray_Free_character(&(*(Meter *)&o->nearby_dist2));
     o->enemy_max = 50;
-    o->neighbour_max = 50;
-    PtrArray_Alloc_character_b(&o->enemies, o->enemy_max, 0);
-    PtrArray_Alloc_character(&o->enemy_dist2, o->enemy_max, 0);
-    PtrArray_Alloc_character_b(&o->neighbours, o->neighbour_max, 0);
-    PtrArray_Alloc_character(&o->neighbour_dist2, o->neighbour_max, 0);
+    o->nearby_max = 50;
+    PtrArray_Alloc_character_b(&(*(Meter *)&o->enemies), o->enemy_max, 0);
+    PtrArray_Alloc_character(&(*(Meter *)&o->enemy_dist2), o->enemy_max, 0);
+    PtrArray_Alloc_character_b(&(*(Meter *)&o->nearby), o->nearby_max, 0);
+    PtrArray_Alloc_character(&(*(Meter *)&o->nearby_dist2), o->nearby_max, 0);
     o->progress = NewProgress(o);
 }

@@ -1,6 +1,7 @@
 /* 80031b34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_CIVILIAN_PANIC_SetState2 */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned u32;
 struct H;
@@ -23,20 +24,19 @@ struct H {
         return false;
     }
 };
-struct TT { char p0[0x14]; char pos[0x10]; char p24[0x2d8 - 0x24]; int walk_activity, walk_state; };
-extern "C" void *fn_8015e8dc(TT *, int);
+extern "C" void *fn_8015e8dc(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
-struct O { char p[0x20]; TT *owner; char q[0x6c - 0x24]; int state, prev_state; char r[0x78 - 0x74]; H h; };
+struct O { char p[0x20]; Character *owner; char q[0x6c - 0x24]; int state, prev_state; char r[0x78 - 0x74]; H h; };
 extern "C" void Ent_ACT_CIVILIAN_PANIC_SetState2(O *o) {
     o->prev_state = o->state;
     o->state = 2;
-    { TT *t = o->owner; t->walk_activity = 0xd3; t->walk_state = 0; }
+    { Character *t = o->owner; t->walk_activity = 0xd3; t->walk_state = 0; }
     if (!o->h.valid()) {
         void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
-            FxHandle_play(&o->h, o->owner->pos);
+            FxHandle_play(&o->h, &o->owner->pos);
         }
     }
 }

@@ -1,17 +1,10 @@
 /* 8003af04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_IsFacingPoint */
 /* Field names: character_generated.h. */
 #include "match/ctx.h"
-#include "match/ctx.h"
+#include "include/shared/character.h"
 static inline void s3p_(float *x, float *y, float *z, float a, float b, float c) { *x = a; *y = b; *z = c; }
 typedef float f32;
 typedef unsigned char u8;
-typedef struct { float x, y, z; } V3;
-typedef struct O {
-    char p0[0x14];
-    float pos_x, pos_y, pos_z;
-    char p20[0x50 - 0x20];
-    float yaw;
-} O;
 double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern double cos(double);
@@ -65,12 +58,12 @@ inline static f32 My_sqrtf(f32 x)
   }
   return x;
 }
-u8 Character_IsFacingPoint(O *o, V3 *p, float lim) {
+u8 Character_IsFacingPoint(Character *o, V3 *p, float lim) {
     float dx, dz, a, dy, ty, c, s;
     /* [FD1c] the y difference goes through a named local declared between a and c: its callee-saved colour follows the
        declaration rank (DOL a f28, dy f27, c f26); as a bare inline argument it is coloured before a */
-    ty = p->y - o->pos_y;
-    s3p_(&dx, &dy, &dz, p->x - o->pos_x, ty, p->z - o->pos_z);
+    ty = p->y - o->pos.y;
+    s3p_(&dx, &dy, &dz, p->x - o->pos.x, ty, p->z - o->pos.z);
     a = o->yaw;
     c = cos(a);
     s = sin(a);

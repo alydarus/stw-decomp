@@ -5,28 +5,17 @@
    vm73: slot +0x124 of that vtable. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Activity {
-    Bits x0;
-    Bits x1;
-    char p2[0x8 - 0x2];
-    int id;
-    void *vtable;       /* declared as virtual functions where they are called */
+/* functions of this file on the shared ActivityData */
+struct ActivityDataFns : ActivityData {
     void Restart() {
-        x0.b6 = 1;
-        x0.b3 = 1;
-        x1.b4 = 1;
+        flags.half.f1 = 1;
+        flags.half.f4 = 1;
+        flags.half.f11 = 1;
     }
-};
-struct Character {
-    char p0[0x234 - 0x0];
-    Bits flags234;
-    char p235[0x24c - 0x235];
-    Activity activity;      /* the running one, in a slot of 0x80 bytes */
-    char p25c[0x2cc - 0x25c];
 };
 /* vtable 80312e64 */
 struct Ent_ACT_MURDER {
@@ -35,13 +24,13 @@ struct Ent_ACT_MURDER {
     char p24[0x54 - 0x24];
     u8 death_on_ground;
 };
-extern "C" void fn_80021034(Activity *, int, int);
+extern "C" void fn_80021034(ActivityData *, int, int);
 extern "C" void Ent_ACT_MURDER_vm73(Ent_ACT_MURDER *o) {
     if (o->death_on_ground) {
         Character *c = o->owner;
-        if (!c->flags234.b7) {
-            c->activity.Restart();
-            fn_80021034(&o->owner->activity, 0, o->death_on_ground);
+        if (!c->flags234.b0) {
+            ((ActivityDataFns &)c->activity.data).Restart();
+            fn_80021034(&o->owner->activity.data, 0, o->death_on_ground);
         }
     }
 }

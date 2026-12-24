@@ -7,41 +7,29 @@
    character". */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+#include "include/shared/character.h"
 /* the entity (id at +4, fn_800666ac = Entity_trigger_self) starts the activity embedded at +0x24c of its
    character (fn_800227f0 = Activities_StartZombieRise) on the first call, later calls trigger it */
-typedef struct Activity80034250 {
-    u8 bit7 : 1, bit6 : 1, bit5 : 1, x24c_lo : 5;
-} Activity80034250;
-typedef struct Character80034250 Character80034250;
-typedef struct Entity80034250 {
+typedef struct Character Character;
+typedef struct Order {
     int x0;
     u16 id;
     u8 x6[0x1c - 6];
     u8 bit7 : 1, bit6 : 1, x1c_lo : 6;
     u8 x1d[3];
-    Character80034250 *owner;
+    Character *owner;
     u8 x24[0x50 - 0x24];
     unsigned int squad_filter;
     u8 x54[4];
     u8 started;
-} Entity80034250;
-struct Character80034250 {
-    u8 x0[0x239];
-    u8 x239_hi : 3, x239_bit4 : 1, x239_lo : 4;
-    u8 flags23a[0x24c - 0x23a];
-    Activity80034250 rise;
-    u8 activity_flags2[0x53c - 0x24d];
-    Entity80034250 *order_cur;
-    u8 x540[0x554 - 0x540];
-    int order_default;
-};
-void fn_800227f0(Activity80034250 *, int);
-void Character_SetOrder(Character80034250 *, int, int);
-void Entity_trigger_self(Entity80034250 *, int);
-void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Entity80034250 *ent, int arg) {
-    Character80034250 *chr;
-    Activity80034250 *rise = &ent->owner->rise;
-    if (!rise->bit5) {
+} Order;
+void fn_800227f0(ActivityData *, int);
+void Character_SetOrder(Character *, int, int);
+void Entity_trigger_self(Order *, int);
+void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Order *ent, int arg) {
+    Character *chr;
+    ActivityData *rise = &ent->owner->activity.data;
+    if (!rise->flags.half.f2) {
         return;
     }
     if (ent->started == 0) {
@@ -52,10 +40,10 @@ void Ent_ACTIVITY_SPAWN_ZOMBIE_Think(Entity80034250 *ent, int arg) {
     ent->bit6 = 0;
     chr = ent->owner;
     if (ent->squad_filter != 0) {
-        chr->x239_bit4 = 1;
+        chr->flags239.b3 = 1;
     }
     Entity_trigger_self(ent, arg);
     if (!ent->bit6 && chr->order_cur == ent) {
-        Character_SetOrder(chr, chr->order_default, 1);
+        Character_SetOrder(chr, (int)chr->order_default, 1);
     }
 }

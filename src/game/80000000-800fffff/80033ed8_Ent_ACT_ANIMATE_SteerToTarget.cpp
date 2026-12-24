@@ -33,3 +33,8 @@ extern "C" void Ent_ACT_ANIMATE_SteerToTarget(O *o) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Anim, AT(Anim, x0, Shared_ActivityData, flags) && AT(Anim, x8, Shared_ActivityData, id));
+SAME_LAYOUT(Unit, AT(Unit, activity, Shared_Character, activity));

@@ -1,7 +1,7 @@
 /* Character_TurnBy @ 80043b9c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TurnBy; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra)
    yaw (+0x50): include/include/character_generated.h; the result is wrapped to 2 pi here. */
 #include "match/ctx.h"
-typedef struct Character { char p[0x50]; float yaw; } Character;
+#include "include/shared/character.h"
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);

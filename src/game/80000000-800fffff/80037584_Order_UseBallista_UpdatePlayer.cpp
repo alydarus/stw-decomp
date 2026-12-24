@@ -268,3 +268,8 @@ void Order_UseBallista_UpdatePlayer(GrabState *g)
         g->release();
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Fighter, AT(Fighter, pos, Shared_Character, pos) && AT(Fighter, progress, Shared_Character, progress) && AT(Fighter, f234, Shared_Character, flags234) &&
+    AT(Fighter, f239, Shared_Character, flags239) && AT(Fighter, current_order, Shared_Character, order_cur) && AT(Fighter, order_default, Shared_Character, order_default));

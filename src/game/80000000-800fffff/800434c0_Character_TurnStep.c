@@ -2,24 +2,9 @@
    pos, yaw, steer: include/include/character_generated.h. steer_yaw is the atan2 heading from pos to steer; steer_turn is that
    heading minus yaw, wrapped to one turn (both computed here and in 800436a0). */
 #include "match/ctx.h"
-#include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { float x, y, z, w; } V4;
-typedef struct { float x, y, z; } V3;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 5; } F8;
-typedef struct O {
-    char p0[0x14];
-    V3 pos;
-    char p20[0x50 - 0x20];
-    float yaw;
-    char p54[0x2e4 - 0x54];
-    V3 steer;
-    char p2f0[0x2fc - 0x2f0];
-    float steer_yaw;
-    float steer_turn;
-    char p304[4];
-    F8 flags308;
-} O;
 extern float sda_m7528;
 extern double atan2(double, double);
 static inline int rndi(float q) {
@@ -28,7 +13,7 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 static inline float yaw(V4 d) { return (float)atan2(d.x, d.z); }
-void Character_TurnStep(O *o, u8 flag, float d) {
+void Character_TurnStep(Character *o, u8 flag, float d) {
     float k = 7.0f * sda_m7528;
     o->flags308.b2 = 0;
     switch (flag) { case 0: {

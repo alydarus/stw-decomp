@@ -1,9 +1,7 @@
 /* 80031d20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_CIVILIAN_PANIC_StartWander */
 //CPP
 #include "match/ctx.h"
-
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 /* Starts a wander: picks a wait of 3 to 5, puts the goal at a fixed offset turned by the character's heading,
    sets the walk animation and, if the goal marker is gone, makes a new one at the character.
    The offset is used through a pointer and kept on the stack, as the DOL does (stores at 0x80031d98 to
@@ -30,14 +28,12 @@ struct H {
         return false;
     }
 };
-struct Character { char p[0x14]; float x, y, z; char p20[0x50 - 0x20]; float heading; char p54[0x2d8 - 0x54]; int walk_activity, walk_state; };
 extern "C" void *fn_8015e8dc(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
 extern "C" int Rng_int(void *, int);    /* random number up to n */
-typedef struct { float x, y, z, w; } V4;
 extern "C" double cos(double);    /* cos */
 extern "C" double sin(double);    /* sin */
 extern float sda2_m7c70;
@@ -58,7 +54,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Wander *o) {
     v->y = add;
     v->z = 1.0f;
     o->wait = t;
-    r = o->who->heading;
+    r = o->who->yaw;
     cs = (float)cos(r);
     sn = (float)sin(r);
     {
@@ -66,9 +62,9 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Wander *o) {
         float sx, sy, sz;
         v->x = v->x * cs + v->z * sn;
         v->z = add * -sn + v->z * cs;
-        sx = t->x + v->x;
-        sz = t->z + v->z;
-        sy = t->y + v->y;
+        sx = t->pos.x + v->x;
+        sz = t->pos.z + v->z;
+        sy = t->pos.y + v->y;
         o->goal.x = sx;
         o->goal.y = sy;
         o->goal.z = sz;
@@ -83,7 +79,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Wander *o) {
         void *r = fn_8015e8dc(o->who, 0x34);
         if (r) {
             fn_801806ac(&o->marker, r);
-            FxHandle_play(&o->marker, &o->who->x);
+            FxHandle_play(&o->marker, &o->who->pos.x);
         }
     }
 }

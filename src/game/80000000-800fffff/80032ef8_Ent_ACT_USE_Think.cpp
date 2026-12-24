@@ -50,3 +50,9 @@ void Ent_ACT_USE_Think(O *o) {
     }
     Character_ClearUseObject(o->owner);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, f239, Shared_Character, flags239) && AT(Character, f24c, Shared_Character, activity) && AT(Character, carried_object, Shared_Character, carried_object) &&
+    AT(Character, x2d4, Shared_Character, text) && AT(Character, walk, Shared_Character, walk_activity) && AT(Character, order_cur, Shared_Character, order_cur) &&
+    AT(Character, order_default, Shared_Character, order_default));

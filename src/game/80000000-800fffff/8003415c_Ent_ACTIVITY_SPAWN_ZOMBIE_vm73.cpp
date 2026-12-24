@@ -5,17 +5,15 @@
    slot +0x124 of that vtable. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Anim { Bits x0; char p1[7]; int x8; };
-struct Unit { char p0[0x24c]; Anim activity; };
-struct O { int x0; u16 x4; char p6[0x1a]; Unit *owner; char p24[0x34]; u8 started; };
-extern "C" void fn_800227f0(Anim *, bool);
+struct O { int x0; u16 x4; char p6[0x1a]; Character *owner; char p24[0x34]; u8 started; };
+extern "C" void fn_800227f0(ActivityData *, bool);
 extern "C" void Ent_ACTIVITY_SPAWN_ZOMBIE_vm73(O *o) {
-    Anim *anim = &o->owner->activity;
-    if (anim->x0.b6 || anim->x0.b5) {
+    ActivityData *anim = &o->owner->activity.data;
+    if (anim->flags.half.f1 || anim->flags.half.f2) {
         fn_800227f0(anim, o->x4 != 0);
         o->started = 1;
     }

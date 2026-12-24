@@ -1,12 +1,11 @@
 /* 800438e4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_SpawnTurnDust */
 /* Field names: bone_matrices, progress (character_generated.h); fear_time (80055858 counts the timed power-ups down). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct V4 { float x, y, z, w; } V4;
-typedef struct U { char p[0x10]; float fear_time; } U;
+typedef struct PlayerProgress { char p[0x10]; float fear_time; } PlayerProgress;
 typedef struct M { char p[0xcc]; float a0; char pd0[0xc]; float a1; char pe0[0xc]; float a2; char pf0[0x3cc - 0xf0]; float b0; char p3d0[0xc]; float b1; char p3e0[0xc]; float b2; } M;
-typedef struct O { char p[0xbc]; U *progress; char pc0[0x18c - 0xc0]; M *bone_matrices; } O;
-extern O *sda_m7708;
+extern Character *sda_m7708;
 extern float sda_m8000;
 extern char sda_m6630;
 extern void *sda_m6a54;
@@ -15,7 +14,7 @@ extern int Rng_range(void *, int, int);
 extern void SpriteEffectsManager_StartDust_80197514(void *, V4 *);
 extern void SpriteEffectsManager_StartDust_80197228(void *, V4 *);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
-void Character_SpawnTurnDust(O *o, float f) {
+void Character_SpawnTurnDust(Character *o, float f) {
     V4 a;
     V4 b;
     V4 c;
@@ -34,7 +33,7 @@ void Character_SpawnTurnDust(O *o, float f) {
         flag = 1;
     }
     if (Rng_range(&sda_m6630, 0, n + 1) != 0) return;
-    m = o->bone_matrices;
+    m = ((M *)o->anim.bone_matrices);
     set4(&a, m->b0, m->b1, m->b2, w);
     set4(&b, m->a0, m->a1, m->a2, w);
     p = a.y < b.y ? &a : &b;

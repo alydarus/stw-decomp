@@ -7,68 +7,27 @@
    place before the move); path (Path::SetActive 8008ad54). */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 // Moves a unit to its wanted place for this frame: keeps it between floor and ceiling, tests the way against the map, slides
 // along what it hits or lets the push die down, and keeps it inside the map.
 // Limit() is how far from the middle of the map the unit may go: 320 less twice its radius, multiplied first and then
 // subtracted (800421b8, 800421c0). The w of the push is never set: the original stores f4 (80041fe0) before loading it.
-struct V3 {
-    f32 x, y, z;
-};
-struct V4 {
-    f32 x, y, z, w;
-};
-struct O {
-    char p0[0x14];
-    V4 pos;
-    f32 vel_x, vel_y, vel_z, vel_w;
-    char p34[0x58 - 0x34];
-    V3 prev_pos;
-    char p64[0xa8 - 0x64];
-    f32 radius;
-    char pac[0xc4 - 0xac];
-    int char_type;
-    char pc8[0x1c8 - 0xc8];
-    f32 ground_normal_x, ground_normal_y, ground_normal_z;
-    char p1d4[0x1e8 - 0x1d4];
-    f32 wall_normal_x, wall_normal_y, wall_normal_z;
-    char p1f4[0x218 - 0x1f4];
-    f32 wall_time, slope_time;
-    char p220[4];
-    f32 ground_y, ceiling_y;
-    char p22c[0x235 - 0x22c];
-    u8 b235_0 : 1, b235_1 : 1, b235_2 : 1, b235_3 : 1, b235_4 : 1, b235_5 : 1, b235_6 : 1, b235_7 : 1;
-    u8 b236_0 : 1, b236_1 : 1, b236_2 : 1, b236_3 : 1, b236_4 : 1, b236_5 : 1, b236_6 : 1, b236_7 : 1;
-    char p237[0x254 - 0x237];
-    int activity_id;
-    char p258[0x450 - 0x258];
-    char path[4];
-    char p454[0x60c - 0x454];
-    int prev_cell;
-    char p610[4];
-    int cell;
-    char p618[0xe6c - 0x618];
-    u8 sliding;
-    char pe6d[0xe85 - 0xe6d];
-    u8 xe85;
-};
 extern struct {
     f32 t, dt;
     char pad[0x10];
 } D_80360434;
 extern int sda_m7538;
-extern "C" u8 Grid_ClipMove(int, O *, V3 *, V4 *, V3 *, f32);
-extern "C" u8 GridElement_ClipMove(int, O *, V3 *, V4 *, V3 *, f32);
-extern "C" void Character_OnWallContact(O *, V3 *);
+extern "C" u8 Grid_ClipMove(int, Character *, V3 *, V4 *, V3 *, f32);
+extern "C" u8 GridElement_ClipMove(int, Character *, V3 *, V4 *, V3 *, f32);
+extern "C" void Character_OnWallContact(Character *, V3 *);
 extern "C" void fn_80089a44(void *, f32 *);
-extern "C" void Character_UpdateGround(O *);
+extern "C" void Character_UpdateGround(Character *);
 static inline void clampr(f32 *v, f32 lo, f32 hi) {
 if (*v < lo) *v = lo;
 else if (*v > hi) *v = hi;
 }
-static inline f32 Limit(O *o) { f32 size = 2.0f * o->radius; return 320.0f - size; }
-extern "C" void Character_ResolveWorldCollision(O *o) {
+static inline f32 Limit(Character *o) { f32 size = 2.0f * o->radius; return 320.0f - size; }
+extern "C" void Character_ResolveWorldCollision(Character *o) {
     static f32 ka = 0.2f;
     static f32 kb = 1.0f;
     u8 ok;
@@ -78,7 +37,7 @@ extern "C" void Character_ResolveWorldCollision(O *o) {
     f32 dz, dx, dy;
     f32 w;
     ok = 1;
-    if (o->b236_5 && !o->xe85 && (o->activity_id == 0 || o->activity_id == 2)) {
+    if (o->flags236.b5 && !o->xe85 && (o->activity.data.id == 0 || o->activity.data.id == 2)) {
         ok = 0;
     }
     p.x = o->pos.x;
@@ -95,34 +54,34 @@ extern "C" void Character_ResolveWorldCollision(O *o) {
         }
         if (p.y > o->ceiling_y - kb) {
             p.y = o->prev_pos.y - kb;
-            o->vel_x = 0.0f;
-            o->vel_y = 0.0f;
-            o->vel_z = 0.0f;
-            o->vel_w = w;
+            o->vel.x = 0.0f;
+            o->vel.y = 0.0f;
+            o->vel.z = 0.0f;
+            o->vel.w = w;
         }
     }
     r = 0;
     dz = p.z - o->prev_pos.z;
     dy = p.y - o->prev_pos.y;
     dx = p.x - o->prev_pos.x;
-    if (!o->b236_6 && ok) {
+    if (!o->flags236.b6 && ok) {
         if (dx * dx + dy * dy + dz * dz >= 1.0f) {
-            r = Grid_ClipMove(sda_m7538, o, &o->prev_pos, &p, (V3 *)&n, o->radius);
+            r = Grid_ClipMove(sda_m7538, o, &(*(V3 *)&o->prev_pos), &p, (V3 *)&n, o->radius);
         } else {
-            r = GridElement_ClipMove(o->cell, o, &o->prev_pos, &p, (V3 *)&n, o->radius);
+            r = GridElement_ClipMove((int)o->link.cell, o, &(*(V3 *)&o->prev_pos), &p, (V3 *)&n, o->radius);
         }
     }
     if (r) {
         Character_OnWallContact(o, (V3 *)&n);
-    } else if (o->sliding == 1 && o->ground_normal_x * o->ground_normal_x + o->ground_normal_z * o->ground_normal_z > 0.5f) {
+    } else if (o->xe6c == 1 && o->ground_normal.x * o->ground_normal.x + o->ground_normal.z * o->ground_normal.z > 0.5f) {
         if (o->char_type != 0) {
             o->slope_time += D_80360434.dt;
         }
-        o->wall_normal_x = 0.0f;
-        o->wall_normal_y = 1.0f;
-        o->wall_normal_z = 0.0f;
-        o->b235_2 = 1;
-        fn_80089a44(o->path, &o->ground_normal_x);
+        o->wall_normal.x = 0.0f;
+        o->wall_normal.y = 1.0f;
+        o->wall_normal.z = 0.0f;
+        o->flags235.b2 = 1;
+        fn_80089a44(&o->path, &o->ground_normal.x);
     } else {
         static f32 kc = 0.1f;
         o->wall_time -= kc * D_80360434.dt;
@@ -133,10 +92,10 @@ extern "C" void Character_ResolveWorldCollision(O *o) {
         if (o->slope_time < 0.0f) {
             o->slope_time = 0.0f;
         }
-        o->b235_2 = 0;
-        o->wall_normal_x = 0.0f;
-        o->wall_normal_y = 1.0f;
-        o->wall_normal_z = 0.0f;
+        o->flags235.b2 = 0;
+        o->wall_normal.x = 0.0f;
+        o->wall_normal.y = 1.0f;
+        o->wall_normal.z = 0.0f;
     }
     {
         f32 lim = Limit(o);
@@ -147,6 +106,6 @@ extern "C" void Character_ResolveWorldCollision(O *o) {
     o->pos.y = p.y;
     o->pos.z = p.z;
     o->pos.w = p.w;
-    o->prev_cell = o->cell;
+    o->x60c = (struct Cell *)((int)o->link.cell);
     Character_UpdateGround(o);
 }

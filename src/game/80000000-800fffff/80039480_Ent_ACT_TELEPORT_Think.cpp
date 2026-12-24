@@ -6,29 +6,27 @@
    80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Anim { Bits x0; char p1[7]; int x8; };
-struct O;
-struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x2e4]; O *order_cur; char p540[0x14]; int order_default; };
-struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; char p54[8]; int x5c; int x60; f32 x64; };
-extern "C" void Character_SetOrder(Unit *, int, int);
-extern "C" void Entity_trigger_self(O *);
-extern "C" void Activities_StartTeleport(Anim *, int, int, f32);
-static inline void Finish(O *o) {
-    o->order_flags.b6 = 0;
-    Unit *u = o->owner;
-    if (o->squad_filter) u->flags239.b4 = 1;
+struct Order;
+struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; char p54[8]; int x5c; int x60; f32 x64; };
+extern "C" void Character_SetOrder(Character *, int, int);
+extern "C" void Entity_trigger_self(Order *);
+extern "C" void Activities_StartTeleport(ActivityData *, int, int, f32);
+static inline void Finish(Order *o) {
+    o->order_flags.b1 = 0;
+    Character *u = o->owner;
+    if (o->squad_filter) u->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
+    if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, (int)u->order_default, 1);
 }
-extern "C" void Ent_ACT_TELEPORT_Think(O *o) {
-    Anim *anim = &o->owner->activity;
-    if (anim->x0.b5) {
-        if (anim->x8 != 193) {
+extern "C" void Ent_ACT_TELEPORT_Think(Order *o) {
+    ActivityData *anim = &o->owner->activity.data;
+    if (anim->flags.half.f2) {
+        if (anim->id != 193) {
             Activities_StartTeleport(anim, o->x5c, o->x60, o->x64);
         } else {
             Finish(o);

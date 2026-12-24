@@ -156,3 +156,11 @@ extern "C" u8 Character_UpdateGround(E_80042258 *e) {
     CellLink_MoveTo(e->cell_link, static_cast<char *>(g));
     return 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(E_80042258, AT(E_80042258, pos, Shared_Character, pos) && AT(E_80042258, prev_pos, Shared_Character, prev_pos) && AT(E_80042258, v1c8, Shared_Character, ground_normal) &&
+    AT(E_80042258, x220, Shared_Character, platform) && AT(E_80042258, x222, Shared_Character, area) && AT(E_80042258, ground_y, Shared_Character, ground_y) &&
+    AT(E_80042258, ceiling_y, Shared_Character, ceiling_y) && AT(E_80042258, f234, Shared_Character, flags234) && AT(E_80042258, f235, Shared_Character, flags235) &&
+    AT(E_80042258, surface_type, Shared_Character, ground_surface) && AT(E_80042258, activity_id, Shared_Character, activity.data.id) && AT(E_80042258, path, Shared_Character, path) &&
+    AT(E_80042258, cell_link, Shared_Character, link));

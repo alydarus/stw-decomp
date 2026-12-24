@@ -1,30 +1,22 @@
 /* 80030da4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACT_CIVILIAN_PATROL_WalkToTarget */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 /* 80030da4: steer a mover towards a target; sets the goal one step along the direction when farther than 2 units.
    ORIGINAL READS UNSET VALUE: goal.w is stored from a never-written FPR (DOL stfs f30, 0xac(r31) at 80030e7c; f30 is only
    saved and restored) (fix for PC port: set w). */
-typedef struct { float x, y, z, w; } Vec4;
-typedef struct {
-    char pad[0x14];
-    float x, y, z;
-    char pad20[0x2d8 - 0x20];
-    int anim;
-    int animFrame;
-} Actor;
 typedef struct {
     char pad[0x20];
-    Actor *actor;
+    Character *actor;
     char pad24[0xa0 - 0x24];
-    Vec4 goal;
+    V4 goal;
     float heading;
     int state;
 } Mover;
-typedef struct { char pad[0x14]; float x, y, z; } Target;
 
 extern float sda_m7fa8;
 extern double atan2(double a, double b);
 
-static inline void setVec4(Vec4 *v, float x, float y, float z, float w)
+static inline void setVec4(V4 *v, float x, float y, float z, float w)
 {
     v->x = x;
     v->y = y;
@@ -32,14 +24,14 @@ static inline void setVec4(Vec4 *v, float x, float y, float z, float w)
     v->w = w;
 }
 
-void Ent_ACT_CIVILIAN_PATROL_WalkToTarget(Mover *m, Target *t)
+void Ent_ACT_CIVILIAN_PATROL_WalkToTarget(Mover *m, Character *t)
 {
     float dx, dz, dy, s;
-    Actor *a;
+    Character *a;
 
-    dz = t->z - m->actor->z;
-    dx = t->x - m->actor->x;
-    dy = t->y - m->actor->y;
+    dz = t->pos.z - m->actor->pos.z;
+    dx = t->pos.x - m->actor->pos.x;
+    dy = t->pos.y - m->actor->pos.y;
     m->heading = atan2(dx, dz);
     if (dx * dx + dy * dy + dz * dz > 4.0f) {
         m->state = 3;
@@ -50,11 +42,11 @@ void Ent_ACT_CIVILIAN_PATROL_WalkToTarget(Mover *m, Target *t)
             mx = dx * s;
             my = dy * s;
             mz = dz * s;
-            setVec4(&m->goal, a->x + mx, a->y + my, a->z + mz, w);
+            setVec4(&m->goal, a->pos.x + mx, a->pos.y + my, a->pos.z + mz, w);
         }
         a = m->actor;
-        a->anim = 0xd3;
-        a->animFrame = 0;
+        a->walk_activity = 0xd3;
+        a->walk_state = 0;
     } else {
         m->state = 2;
     }

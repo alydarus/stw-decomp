@@ -157,3 +157,12 @@ extern "C" void Ent_ACT_DETECT_DAMAGE_Think(O *o) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(BattleStats, AT(BattleStats, max_health, Shared_BattleStats, max_health));
+SAME_LAYOUT(Health, AT(Health, stats, Shared_Health, stats) && AT(Health, hp, Shared_Health, hp) && AT(Health, x33, Shared_Health, hit_count));
+SAME_LAYOUT(Activity, AT(Activity, id, Shared_ActivityData, id));
+SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, alliance, Shared_Character, alliance_group) && AT(Character, f233, Shared_Character, flags233) &&
+    AT(Character, f236, Shared_Character, flags236) && AT(Character, activity, Shared_Character, activity) && AT(Character, health, Shared_Character, health) &&
+    AT(Character, last_hitter, Shared_Character, health.last_hitter) && AT(Character, order_cur, Shared_Character, order_cur));

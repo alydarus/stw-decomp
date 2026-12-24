@@ -116,3 +116,9 @@ extern "C" void Ent_SUCK_POWER_Think(Grab *g)
         if (r->state != 0x66 && o->engaged()) Activities_StartSuckPower(r, g->f);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(React, AT(React, b1, Shared_ActivitySlot, data.flags.byte.lo) && AT(React, state, Shared_ActivitySlot, data.id) && sizeof(React) == sizeof(Shared_ActivitySlot));
+SAME_LAYOUT(Fighter, AT(Fighter, stats, Shared_Character, power) && AT(Fighter, f234, Shared_Character, flags234) && AT(Fighter, f239, Shared_Character, flags239) &&
+    AT(Fighter, react, Shared_Character, activity) && AT(Fighter, holder, Shared_Character, order_cur) && AT(Fighter, order_default, Shared_Character, order_default));

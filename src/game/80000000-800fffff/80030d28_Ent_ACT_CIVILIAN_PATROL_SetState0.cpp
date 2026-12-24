@@ -2,15 +2,9 @@
 /* Field names: walk_activity, walk_state (800ed910 / 800edea0: walk to a place, last activity id and step). */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
-struct Character {
-    char p0[0x2d8];
-    int walk_activity;
-    int walk_state;
-};
 /* vtable 80313b5c */
 struct Order_80313b5c {
     char p0[0x20];

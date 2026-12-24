@@ -6,29 +6,26 @@
    80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-struct V3 { f32 x, y, z; };
-struct V4 { f32 x, y, z, w; };
 struct S8 { int a, b; };
-struct Sub { u8 b0; char p1[7]; int x8; };
-struct Ent { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual bool vc0();
-    char p4[0x10]; V3 pos; char p20[0x30]; f32 heading; char p54[0x235 - 0x54]; u8 flags235; char p236[0x24c - 0x236];
-    Sub activity; char p258[0x2d8 - 0x258]; int walk_activity; int walk_state; char p2e0[0x2f4 - 0x2e0]; f32 x2f4; char p2f8[0x570 - 0x2f8];
-    Ent **list; char p574[0xc]; int count;
+/* only the virtual functions of Character; its members are in the shared header */
+struct CharacterCalls {
+    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43(); virtual void v44(); virtual void v45(); virtual bool vc0();
 };
 struct Src { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V3 *v98(); };
 struct Act {
-    char p0[0x20]; Ent *ent; char p24[0x34]; Src *flee_point; V4 tgt; int state; int prev_state; f32 timer; char sound_link[4]; unsigned int sound;
+    char p0[0x20]; Character *ent; char p24[0x34]; Src *flee_point; V4 tgt; int state; int prev_state; f32 timer; char sound_link[4]; unsigned int sound;
 };
 extern "C" {
 extern f32 D_80360434[];
 extern int sda13_m6630;
-extern Ent *sda13_m7708;
+extern Character *sda13_m7708;
 extern const f32 sda2_m7c70;
 extern const f32 sda2_m7c0c;
-void fn_8001ec7c(Sub *, int);
+void fn_8001ec7c(ActivityData *, int);
 void Ent_ACT_CIVILIAN_PANIC_SetState0(Act *);
 void Ent_ACT_CIVILIAN_PANIC_SetState1(Act *);
 void Ent_ACT_CIVILIAN_PANIC_SetState2(Act *);
@@ -36,8 +33,8 @@ void Ent_ACT_CIVILIAN_PANIC_SetState3(Act *);
 void Ent_ACT_CIVILIAN_PANIC_StartWander(Act *);
 void Ent_ACT_CIVILIAN_PANIC_StartStumble(Act *);
 void Ent_ACT_CIVILIAN_PANIC_SetState6(Act *);
-bool attacker_in_front_of(Ent *, Ent *, f32);
-bool Character_IsFacingPoint(Ent *, V3 *, f32);
+bool attacker_in_front_of(Character *, Character *, f32);
+bool Character_IsFacingPoint(Character *, V3 *, f32);
 bool Walk_StepToWaypoint(int *, V3 *, int, f32);
 f32 Rng_float(int *);
 int Rng_int(int *, int);
@@ -68,10 +65,10 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
 {
     u8 f;
     f32 w;   /* ORIGINAL READS UNSET VALUE: never written; set4(&o->tgt, .., w) stores it (DOL stfs f31, 0x68(r31), f31 only saved / restored) (fix for PC port) */
-    if (o->sound) FxHandle_update(o->sound_link, &o->ent->pos);
+    if (o->sound) FxHandle_update(o->sound_link, &(*(V3 *)&o->ent->pos));
     f = 0;
     {
-        u8 b = o->ent->activity.b0;
+        u8 b = WHOLE_BYTE(o->ent->activity.data.flags.byte.hi);
         if ((b >> 5) & 1 || (b >> 6) & 1) f = 1;
     }
     if (!f) return;
@@ -79,8 +76,8 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
     switch (o->state) {
     case 0:
         {
-            Sub *s = &o->ent->activity;
-            if (s->x8 != 0xb) fn_8001ec7c(s, -1);
+            ActivityData *s = &o->ent->activity.data;
+            if (s->id != 0xb) fn_8001ec7c(s, -1);
         }
         break;
     case 1:
@@ -94,7 +91,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         if (Walk_StepToWaypoint(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
             Ent_ACT_CIVILIAN_PANIC_SetState6(o);
         } else {
-            u8 b = o->ent->flags235;
+            u8 b = WHOLE_BYTE(o->ent->flags235);
             if ((b >> 5) & 1) {
                 switch (Rng_int(&sda13_m6630, 1)) {
                 case 0:
@@ -112,21 +109,21 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         break;
     case 3:
         {
-            Ent *e = o->ent;
-            Sub *s = &e->activity;
-            if (s->x8 != 0xb) {
+            Character *e = o->ent;
+            ActivityData *s = &e->activity.data;
+            if (s->id != 0xb) {
                 fn_8001ec7c(s, -1);
                 break;
             }
             if (o->timer <= sda2_m7c70) {
                 f = 0;
-                if ((e->flags235 >> 5) & 1 || (e->flags235 >> 4) & 1) f = 1;
+                if ((WHOLE_BYTE(e->flags235) >> 5) & 1 || (WHOLE_BYTE(e->flags235) >> 4) & 1) f = 1;
                 if (f) {
                     V4 v;
                     V4 *pv = &v;
                     f32 a, h, z0;
                     Ent_ACT_CIVILIAN_PANIC_SetState2(o);
-                    a = RandAng(o->ent->heading);
+                    a = RandAng(o->ent->yaw);
                     z0 = sda2_m7c70;
                     pv->x = z0;
                     pv->y = z0;
@@ -150,8 +147,8 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
             V4 v;
             V4 *pv = &v;
             f32 a, h, z0;
-            Ent *e;
-            h = o->ent->heading;
+            Character *e;
+            h = o->ent->yaw;
             a = RandAng(h);
             z0 = sda2_m7c70;
             pv->x = z0;
@@ -165,7 +162,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         } else {
             u8 b;
             f = 0;
-            b = o->ent->flags235;
+            b = WHOLE_BYTE(o->ent->flags235);
             if ((b >> 5) & 1 || (b >> 4) & 1) f = 1;
             if (f) Ent_ACT_CIVILIAN_PANIC_StartStumble(o);
             else if (o->timer <= sda2_m7c70) Ent_ACT_CIVILIAN_PANIC_SetState6(o);
@@ -175,7 +172,7 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         if (!Walk_StepToWaypoint(&o->ent->walk_activity, (V3 *)&o->tgt, 0x15, 0.3f)) {
             u8 b;
             f = 0;
-            b = o->ent->flags235;
+            b = WHOLE_BYTE(o->ent->flags235);
             if ((b >> 5) & 1 || (b >> 4) & 1) f = 1;
             if (f) break;
         }
@@ -183,20 +180,20 @@ void Ent_ACT_CIVILIAN_PANIC_Think(Act *o)
         break;
     case 6:
         {
-            Ent *t;
+            Character *t;
             s8 i;
             f32 w6;
-            for (i = 0; i < o->ent->count; i++) {
+            for (i = 0; i < o->ent->nearby_count; i++) {
                 int k = i;
-                t = o->ent->list[k];
-                if (t->vc0() || t == sda13_m7708) {
+                t = o->ent->nearby.items[k];
+                if (((CharacterCalls *)t)->vc0() || t == sda13_m7708) {
                     if (!attacker_in_front_of(o->ent, t, 0.5f)) {
-                        Ent *e;
+                        Character *e;
                         V4 d;
                         V4 *pd = &d;
                         Ent_ACT_CIVILIAN_PANIC_SetState2(o);
                         e = o->ent;
-                        { V3 *p = &e->pos; set3(pd, p->x - t->pos.x, p->y - t->pos.y, p->z - t->pos.z); }
+                        { V3 *p = &(*(V3 *)&e->pos); set3(pd, p->x - t->pos.x, p->y - t->pos.y, p->z - t->pos.z); }
                         set4(&o->tgt, pd->x + e->pos.x, pd->y + e->pos.y, pd->z + e->pos.z, w6);
                     } else {
                         Ent_ACT_CIVILIAN_PANIC_StartWander(o);

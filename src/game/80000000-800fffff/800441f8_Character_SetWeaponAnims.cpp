@@ -20,3 +20,8 @@ extern "C" void Character_SetWeaponAnims(Character *c, Anim **anims, int charact
     ActorAnimView_StoreSkeleton(&c->anim, c->weaponAnims[0]);
     c->character = character;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, sizeof(AnimPlayer) == sizeof(Shared_AnimPlayer));
+SAME_LAYOUT(Character, AT(Character, character, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) && AT(Character, weaponAnims, Shared_Character, weapon_anims));

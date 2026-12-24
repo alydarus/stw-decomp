@@ -653,3 +653,31 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
         f233.f80 = 1;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(BattleStats, AT(BattleStats, combat_module_set, Shared_BattleStats, combat_module_set));
+SAME_LAYOUT(Health, AT(Health, stats, Shared_Health, stats) && AT(Health, owner, Shared_Health, owner) && AT(Health, hp, Shared_Health, hp) &&
+    AT(Health, mode, Shared_Health, mode));
+SAME_LAYOUT(Activity, sizeof(Activity) == sizeof(Shared_ActivitySlot));
+SAME_LAYOUT(CellLink, sizeof(CellLink) == sizeof(Shared_CellLink));
+SAME_LAYOUT(ModulePool, AT(ModulePool, data, Shared_ModulePool, data) && AT(ModulePool, used, Shared_ModulePool, used) && sizeof(ModulePool) == sizeof(Shared_ModulePool));
+SAME_LAYOUT(Character, AT(Character, pos, Shared_Character, pos) && AT(Character, gravity, Shared_Character, gravity) && AT(Character, yaw, Shared_Character, yaw) &&
+    AT(Character, xform, Shared_Character, xform) && AT(Character, progress, Shared_Character, progress) && AT(Character, power, Shared_Character, power) &&
+    AT(Character, char_type, Shared_Character, char_type) && AT(Character, spawner, Shared_Character, spawner) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, x1f8, Shared_Character, spawn_pos) && AT(Character, x208, Shared_Character, move_goal) && AT(Character, x224, Shared_Character, ground_y) &&
+    AT(Character, f233, Shared_Character, flags233) && AT(Character, f234, Shared_Character, flags234) && AT(Character, f235, Shared_Character, flags235) &&
+    AT(Character, f236, Shared_Character, flags236) && AT(Character, kill_flag, Shared_Character, kill_flag) && AT(Character, x238, Shared_Character, x238) &&
+    AT(Character, f239, Shared_Character, flags239) && AT(Character, f23a, Shared_Character, flags23a) && AT(Character, f23b, Shared_Character, flags23b) &&
+    AT(Character, x23c, Shared_Character, x23c) && AT(Character, activity, Shared_Character, activity) && AT(Character, carried_object, Shared_Character, carried_object) &&
+    AT(Character, x2d4, Shared_Character, text) && AT(Character, health, Shared_Character, health) && AT(Character, x504, Shared_Character, path.post_set) &&
+    AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) && AT(Character, order_cur, Shared_Character, order_cur) &&
+    AT(Character, x540, Shared_Character, order_idle) && AT(Character, order_next, Shared_Character, order_next) && AT(Character, combat_mgr, Shared_Character, combat_mgr) &&
+    AT(Character, x54c, Shared_Character, input_order) && AT(Character, x554, Shared_Character, order_default) && AT(Character, x558, Shared_Character, x558) &&
+    AT(Character, x55c, Shared_Character, x55c) && AT(Character, reaction_table, Shared_Character, reaction_table) && AT(Character, x5a4, Shared_Character, x5a4) &&
+    AT(Character, x5b4, Shared_Character, attack_target) && AT(Character, x5b8, Shared_Character, drop_types) && AT(Character, x5bc, Shared_Character, drop_count) &&
+    AT(Character, x5c0, Shared_Character, aim_target) && AT(Character, x5cc, Shared_Character, loaded) && AT(Character, f5d0, Shared_Character, flags5d0) &&
+    AT(Character, f5d1, Shared_Character, flags5d1) && AT(Character, last_attacker, Shared_Character, last_attacker) && AT(Character, x5f0, Shared_Character, x5f0) &&
+    AT(Character, x5fc, Shared_Character, missile_hits) && AT(Character, x5fd, Shared_Character, incoming) && AT(Character, x5fe, Shared_Character, failed_count) &&
+    AT(Character, x60c, Shared_Character, x60c) && AT(Character, cell, Shared_Character, link) && AT(Character, modules, Shared_Character, pool) &&
+    sizeof(Character) == sizeof(Shared_Character));

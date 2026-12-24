@@ -2,10 +2,7 @@
 /* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 static inline void s3f_(float *v, float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
 typedef unsigned char u8; typedef unsigned short u16; typedef unsigned u32;
@@ -29,18 +26,16 @@ struct H {
         return false;
     }
 };
-struct TT { char p0[0x14]; float pos_x, pos_y, pos_z; char p20[0x50 - 0x20]; float yaw; char p54[0x24c - 0x54]; char activity[0x2d8 - 0x24c]; int walk_activity, walk_state; };
-extern "C" void *fn_8015e8dc(TT *, int);
+extern "C" void *fn_8015e8dc(Character *, int);
 extern "C" void fn_801806ac(void *, void *);
 extern "C" void FxHandle_play(void *, void *);
 extern float sda2_m7c40;
 extern char sda13_m6630;
 extern "C" int Rng_int(void *, int);
-typedef struct { float x, y, z, w; } V4;
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern float sda2_m7c70;
-struct O2 { char p[0x20]; TT *owner; char q[0x5c - 0x24]; float target_x, target_y, target_z, target_w; int state, prev_state; float x74; H h; };
+struct O2 { char p[0x20]; Character *owner; char q[0x5c - 0x24]; float target_x, target_y, target_z, target_w; int state, prev_state; float x74; H h; };
 extern "C" void fn_80020bdc(void *, V4 *, int);
 extern "C" void fn_80020ed4(void *, V4 *, V4 *, int);
 extern "C" float Rng_float(void *);
@@ -69,9 +64,9 @@ static inline void first0(O2 *o) {
     mk(pv, 0.0f, 0.0f, 1.0f);
     rot(pv, o->owner->yaw);
     {
-        TT *t = o->owner;
-        s3f_(&pos.x, t->pos_x + v.x, t->pos_y + v.y, t->pos_z + v.z);
-        fn_80020bdc(t->activity, &pos, 1);
+        Character *t = o->owner;
+        s3f_(&pos.x, t->pos.x + v.x, t->pos.y + v.y, t->pos.z + v.z);
+        fn_80020bdc(&t->activity, &pos, 1);
     }
 }
 static inline void first1(O2 *o, V4 *u) {
@@ -80,9 +75,9 @@ static inline void first1(O2 *o, V4 *u) {
     mk(pv, 0.0f, 0.0f, 1.0f);
     rotp(pv, o->owner->yaw);
     {
-        TT *t = o->owner;
-        s3f_(&pos.x, t->pos_x + v.x, t->pos_y + v.y, t->pos_z + v.z);
-        fn_80020ed4(t->activity, &pos, u, 1);
+        Character *t = o->owner;
+        s3f_(&pos.x, t->pos.x + v.x, t->pos.y + v.y, t->pos.z + v.z);
+        fn_80020ed4(&t->activity, &pos, u, 1);
     }
 }
 static inline void tail(O2 *o, float a, float z, float w) {
@@ -90,17 +85,17 @@ static inline void tail(O2 *o, float a, float z, float w) {
     mk(pv, 0.0f, 0.0f, z);
     rot(pv, a);
     {
-        TT *t = o->owner;
+        Character *t = o->owner;
         float sx, sz, sy;
-        sx = t->pos_x + v.x;
-        sz = t->pos_z + v.z;
-        sy = t->pos_y + v.y;
+        sx = t->pos.x + v.x;
+        sz = t->pos.z + v.z;
+        sy = t->pos.y + v.y;
         o->target_x = sx;
         o->target_y = sy;
         o->target_z = sz;
         o->target_w = w;
     }
-    { TT *t = o->owner; t->walk_activity = 0xd3; t->walk_state = 0; }
+    { Character *t = o->owner; t->walk_activity = 0xd3; t->walk_state = 0; }
 }
 extern "C" void Ent_ACT_CIVILIAN_PANIC_StartStumble(O2 *o) {
     float w; /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the saved f31 to o->x68 in tail() (fix for PC port) */
@@ -128,7 +123,7 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartStumble(O2 *o) {
         void *r = fn_8015e8dc(o->owner, 0x34);
         if (r) {
             fn_801806ac(&o->h, r);
-            FxHandle_play(&o->h, &o->owner->pos_x);
+            FxHandle_play(&o->h, &o->owner->pos.x);
         }
     }
 }

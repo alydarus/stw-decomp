@@ -160,3 +160,9 @@ extern "C" void Order_UseBallista_Think(GrabState *g)
         break;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(React, AT(React, state, Shared_ActivitySlot, data.id) && AT(React, owner, Shared_ActivitySlot, character) && sizeof(React) == sizeof(Shared_ActivitySlot));
+SAME_LAYOUT(Fighter, AT(Fighter, progress, Shared_Character, progress) && AT(Fighter, f239, Shared_Character, flags239) && AT(Fighter, react, Shared_Character, activity) &&
+    AT(Fighter, current_order, Shared_Character, order_cur) && AT(Fighter, order_default, Shared_Character, order_default));

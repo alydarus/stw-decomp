@@ -35,3 +35,7 @@ void Character::ReleaseOrderQueue() {
         combat_mgr = 0;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, queue_n, Shared_Character, queue_count) && AT(Character, queue, Shared_Character, queue) && AT(Character, combat_mgr, Shared_Character, combat_mgr));

@@ -112,3 +112,13 @@ void Character_AttachToKind(O *o, Tb *t, int st, const V3 *p, f32 s) {
     Path_SetOwner(o->path, o);
     fn_800e8bf0(&D_803a314c[o->anim.xa8->battle_table], &o->anim);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(ActorAnimView, AT(ActorAnimView, m40, Shared_AnimPlayer, matrix) && AT(ActorAnimView, xa4, Shared_AnimPlayer, scale) && AT(ActorAnimView, xa8, Shared_AnimPlayer, skeleton) &&
+    sizeof(ActorAnimView) == sizeof(Shared_AnimPlayer));
+SAME_LAYOUT(O, AT(O, scale, Shared_Character, scale) && AT(O, radius, Shared_Character, radius) && AT(O, height, Shared_Character, height) &&
+    AT(O, xb0, Shared_Character, reach_sq) && AT(O, progress, Shared_Character, progress) && AT(O, char_type, Shared_Character, char_type) &&
+    AT(O, anim, Shared_Character, anim) && AT(O, x1c0, Shared_Character, weapon_anims) && AT(O, f233, Shared_Character, flags233) &&
+    AT(O, f236, Shared_Character, flags236) && AT(O, path, Shared_Character, path) && AT(O, x5a0, Shared_Character, x5a0) &&
+    AT(O, f5d1, Shared_Character, flags5d1) && AT(O, weapon_kind, Shared_Character, weapon_kind));

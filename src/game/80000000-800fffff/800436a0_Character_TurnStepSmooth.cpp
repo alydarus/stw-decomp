@@ -10,7 +10,6 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 extern "C" double atan2(double, double);
-struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct V4 {
     float x, y, z, w;
     V4(float a, float b, float c) : x(a), y(b), z(c) {}
@@ -20,33 +19,31 @@ struct V4 {
     float Yaw() const { V4 d(*this); return atan2(d.x, d.z); }
     float YawTo(const V4 &b) const { return (b - *this).Yaw(); }
 };
-struct Owner {
-    char p0[0x14]; V4 pos; char p24[0x50 - 0x24]; float yaw; char p54[0xc4 - 0x54]; int xc4; char pc8[0x2e4 - 0xc8]; V4 steer_z;
-    char p2f4[0x2fc - 0x2f4]; float state30c, x300, health_owner; B8 f308;
-};
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct G { char p[0x1c]; V4 pos; };
 extern "C" {
 extern float D_80360434[];
 extern u8 D_8038d9e0[];
 extern G D_803849c8;
-void Character_SpawnTurnDust(Owner *, float);
-void Character_TurnStepSmooth(Owner *o, u8 mode, float turn);
+void Character_SpawnTurnDust(Character *, float);
+void Character_TurnStepSmooth(Character *o, u8 mode, float turn);
 }
 inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-void Character_TurnStepSmooth(Owner *o, u8 mode, float turn) {
+void Character_TurnStepSmooth(Character *o, u8 mode, float turn) {
     float k;
-    o->f308.b2 = 0;
-    if (o->xc4 == 0) k = 8.0f;
+    o->flags308.b2 = 0;
+    if (o->char_type == 0) k = 8.0f;
     else k = 4.0f;
     switch (mode) {
     case 0:
-        o->state30c = o->pos.YawTo(o->steer_z);
-        turn = wrap(o->state30c - o->yaw, 6.2831855f);
-        o->x300 = turn;
+        o->steer_yaw = o->pos.YawTo(o->steer);
+        turn = wrap(o->steer_yaw - o->yaw, 6.2831855f);
+        o->steer_turn = turn;
         break;
     }
     float dt = D_80360434[1];

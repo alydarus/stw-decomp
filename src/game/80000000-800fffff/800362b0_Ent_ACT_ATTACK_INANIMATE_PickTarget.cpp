@@ -15,6 +15,8 @@ struct V4 {
     V4(float a, float b, float c) { x = a; y = b; z = c; }
     V4 &operator=(const V4 &o) { x = o.x; y = o.y; z = o.z; w = o.w; return *this; }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 /* ORIGINAL READS UNSET VALUE: the 3-arg ctor leaves .w unset and operator= copies it, so o->x70.w = never-set w (DOL stfs f31 0x7c(r31), f31 saved in the prologue, never written; fix for PC port) */
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
@@ -62,12 +64,11 @@ struct EB {
 };
 struct E : EB { char p4[0x30]; void *x34; char p38[0x14]; u8 x4c; char p4d[0x18c - 0x4d]; E *next; };
 struct D0 { char p0[0x28]; float offset_z; char p2c[8]; float travel; };
-struct M188 { char p0[0xd0]; D0 *attack1_anim; };
-struct T { char p0[0x14]; V4 pos; char p24[0x188 - 0x24]; M188 *skeleton; char p18c[0x2d8 - 0x18c]; int walk_activity; int walk_state; };
-struct O { char p0[0x20]; T *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
+struct Skeleton { char p0[0xd0]; D0 *attack1_anim; };
+struct O { char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; E *object; u8 slot; char p5d[3]; V4 slot_pos; V4 stand_pos; float slot_yaw; };
 
 extern E *sda13_m6450;
-extern "C" u8 fn_8022f000(E *, V4 *, float *, T *);
+extern "C" u8 fn_8022f000(E *, V4 *, float *, Character *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 
@@ -109,7 +110,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
         if (best != o->object) {
             o->object = best;
             o->slot = fn_8022f000(o->object, &o->slot_pos, &o->slot_yaw, o->owner);
-            float h = o->owner->skeleton->attack1_anim->travel + o->owner->skeleton->attack1_anim->offset_z;
+            float h = o->owner->anim.skeleton->attack1_anim->travel + o->owner->anim.skeleton->attack1_anim->offset_z;
             if (o->slot) {
                 float a = wrap(o->slot_yaw);
                 V4 v(0.0f, 0.0f, h); V4 *pv = &v;
@@ -132,7 +133,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
                 roty(v, a);
                 o->stand_pos = o->slot_pos + v;
             }
-            T *t = o->owner;
+            Character *t = o->owner;
             t->walk_activity = 0xd3;
             t->walk_state = 0;
         }
@@ -153,7 +154,7 @@ extern "C" int Ent_ACT_ATTACK_INANIMATE_PickTarget(O *o)
             roty(v, a);
             o->stand_pos = o->slot_pos + v;
         }
-        T *t = o->owner;
+        Character *t = o->owner;
         t->walk_activity = 0xd3;
         t->walk_state = 0;
         } else return 0;

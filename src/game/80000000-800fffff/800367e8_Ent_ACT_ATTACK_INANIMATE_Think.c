@@ -7,47 +7,39 @@
    8031269c); the Xbox build names type 99 ET_ACT_ATTACK_INANIMATE. Think: slot +0x120, the only activity call of
    80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 static inline void s3f_(float *v, float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
 typedef unsigned char u8;
-typedef struct { float x, y, z; } V3;
-typedef struct { float x, y, z, w; } V4;
 typedef struct { char p[0x28]; float offset_z; char p2c[0x34 - 0x2c]; float travel; } F;
-typedef struct { char p[0xd0]; F *attack1_anim; } G;
-typedef struct { u8 r0 : 1; u8 b40 : 1; u8 r1 : 6; char p1[7]; int x8; } S24;
+typedef struct Skeleton { char p[0xd0]; F *attack1_anim; } Skeleton;
 typedef struct { int a; int b; } P2;
-typedef struct {
-    char p0[0x188]; G *skeleton; char p18c[0x239 - 0x18c];
-    u8 r239 : 3; u8 b239_10 : 1; u8 r2391 : 4;
-    char p23a[0x24c - 0x23a]; S24 s24c; char p258[0x2d8 - 0x258]; P2 walk;
-    char p2e0[0x53c - 0x2e0]; void *order_cur; char p540[0x554 - 0x540]; int order_default;
-} E;
 typedef struct { char p[0x34]; void *x34; } Q;
 typedef struct {
-    char p0[0x1c]; u8 r1c : 1; u8 b1c_40 : 1; u8 r1c1 : 6; char p1d[3]; E *owner;
+    char p0[0x1c]; u8 r1c : 1; u8 b1c_40 : 1; u8 r1c1 : 6; char p1d[3]; Character *owner;
     char p24[0x50 - 0x24]; void *squad_filter; void *target; Q *object; u8 b5c; char p5d[3];
     V3 slot_pos; char p6c[4]; V4 stand_pos; float slot_yaw;
 } S;
 extern u8 Ent_ACT_ATTACK_INANIMATE_PickTarget(S *);
 extern void Entity_trigger_self(S *);
-extern void Character_SetOrder(E *, int, int);
+extern void Character_SetOrder(Character *, int, int);
 extern u8 fn_8022f76c(Q *);
-extern void fn_8001e9c0(S24 *, int, int);
+extern void fn_8001e9c0(ActivityData *, int, int);
 extern u8 fn_8022f000(Q *, V3 *, float *, void *);
 extern double cos(double);
 extern double sin(double);
 extern u8 Walk_StepToWaypoint(P2 *, V4 *, int, float);
-extern void Activities_StartAttackPoint(S24 *, V3 *, int, int);
+extern void Activities_StartAttackPoint(ActivityData *, V3 *, int, int);
 static inline int rndi(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 static inline float wrap(float a, float m) { return a - m * (float)rndi(a / m); }
 static inline void fin(S *s) {
-    E *e;
+    Character *e;
     s->b1c_40 = 0;
     e = s->owner;
-    if (s->squad_filter != 0) e->b239_10 = 1;
+    if (s->squad_filter != 0) e->flags239.b3 = 1;
     Entity_trigger_self(s);
     if (s->b1c_40) return;
-    if (e->order_cur != s) return;
-    Character_SetOrder(e, e->order_default, 1);
+    if (((void *)e->order_cur) != s) return;
+    Character_SetOrder(e, (int)e->order_default, 1);
 }
 static inline void mk(v, x, y, z) V3 *v; float x, y, z; { v->x = x; v->y = y; v->z = z; }
 static inline float fs(float a) { return cos(a); }
@@ -71,17 +63,17 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
             if (s->target == 0 && Ent_ACT_ATTACK_INANIMATE_PickTarget(s)) return;
             fin(s);
         } else {
-            S24 *p = &s->owner->s24c;
-            if (p->b40 && p->x8 != 0x6c) fn_8001e9c0(p, 0x1a, 0);
+            ActivityData *p = &s->owner->activity.data;
+            if (p->flags.half.f1 && p->id != 0x6c) fn_8001e9c0(p, 0x1a, 0);
         }
         return;
     }
     {
-        E *e = s->owner;
+        Character *e = s->owner;
         float w;
         float h;
-        if (!e->s24c.b40) return;
-        h = e->skeleton->attack1_anim->travel + e->skeleton->attack1_anim->offset_z;
+        if (!e->activity.data.flags.half.f1) return;
+        h = e->anim.skeleton->attack1_anim->travel + e->anim.skeleton->attack1_anim->offset_z;
         if (s->b5c == 0) {
             s->b5c = fn_8022f000(q, &s->slot_pos, &s->slot_yaw, e);
             if (s->b5c != 0) {
@@ -93,7 +85,7 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
                 s3f_(&s->stand_pos.x, s->slot_pos.x + t.x, s->slot_pos.y + t.y, s->slot_pos.z + t.z);
                 s->stand_pos.w = w;
                 s->slot_yaw += 3.1415927f;
-                { P2 *p = &s->owner->walk; p->a = 0xd3; p->b = 0; }
+                { P2 *p = &(*(P2 *)&s->owner->walk_activity); p->a = 0xd3; p->b = 0; }
             } else if (s->target == 0) {
                 Ent_ACT_ATTACK_INANIMATE_PickTarget(s);
             } else {
@@ -107,12 +99,12 @@ void Ent_ACT_ATTACK_INANIMATE_Think(S *s) {
             }
         }
         if (s->b5c != 0) {
-            if (Walk_StepToWaypoint(&s->owner->walk, &s->stand_pos, 0x10, 1.0f)) {
-                Activities_StartAttackPoint(&s->owner->s24c, &s->slot_pos, 0x31, 0);
+            if (Walk_StepToWaypoint(&(*(P2 *)&s->owner->walk_activity), &s->stand_pos, 0x10, 1.0f)) {
+                Activities_StartAttackPoint(&s->owner->activity.data, &s->slot_pos, 0x31, 0);
             }
-        } else if (Walk_StepToWaypoint(&s->owner->walk, &s->stand_pos, 0x10, h)) {
-            S24 *p = &s->owner->s24c;
-            if (p->x8 != 0x6c) fn_8001e9c0(p, 0x1a, 0);
+        } else if (Walk_StepToWaypoint(&(*(P2 *)&s->owner->walk_activity), &s->stand_pos, 0x10, h)) {
+            ActivityData *p = &s->owner->activity.data;
+            if (p->id != 0x6c) fn_8001e9c0(p, 0x1a, 0);
         }
     }
 }

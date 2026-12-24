@@ -3,12 +3,12 @@
    tested at 800440ec. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+#include "include/shared/character.h"
 struct Order { char p0[0x18]; u32 type; };
-struct Character { char p0[0x530]; s8 queue_n; char p531[3]; struct Order **queue; };
 struct Order *fn_80043ff4(struct Character *c, u32 type)
 {
     int i;
-    int n = c->queue_n;
+    int n = c->queue_count;
     for (i = 0; i < n; i++) {
         struct Order *o = c->queue[i];
         if (type == o->type) return o;
