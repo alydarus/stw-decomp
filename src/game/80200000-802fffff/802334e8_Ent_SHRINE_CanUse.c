@@ -4,7 +4,7 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 /* health at Character+0x310: the kind (maximum at +0x52) and the current value at +0x31a; +0xc0 the same pair for the other shrine */
-typedef struct PowerState { char p0[0x18]; s16 x18, x1a; } PowerState;
+#include "include/power_state.h"
 typedef struct { char p0[0x30]; int kind; char p34[0x54 - 0x34]; u16 uses; } Ent_SHRINE;
 int Ent_SHRINE_CanUse(Ent_SHRINE *self, Character *user) {
     if (self->uses == 0) return 0;
@@ -14,7 +14,7 @@ int Ent_SHRINE_CanUse(Ent_SHRINE *self, Character *user) {
         break;
     case 1:
         if (!user->power) return 0;
-        if (user->power->x1a == user->power->x18) return 0;
+        if (user->power->power == user->power->max_power) return 0;
         break;
     }
     return 1;

@@ -1,31 +1,30 @@
 /* 802336ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_SHRINE_SetUsedUp */
-#include "match/ctx.h"
+#include "match/ent_shrine.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[0x38]; void *x38; void *x3c; void *x40; void *x44; void *x48; char p4c[0x54 - 0x4c]; u16 h54; } O;
 extern int sda_m70d8;
 extern void Flipbook_Restart(void *);
 extern void Flipbook_Pause(void *);
 extern void Flipbook_Advance(void *, int);
-extern u8 Entity_is_parent_enabled(O *);
-extern void Entity_remove_from_update_list(O *);
-extern void CollisionGroups_EnableRange(void *, void *, void *);
-extern void CollisionGroups_DisableRange(void *, void *, void *);
-void Ent_SHRINE_SetUsedUp(O *o) {
-    Flipbook_Restart(o->x48);
-    Flipbook_Pause(o->x48);
-    Flipbook_Advance(o->x48, 1);
+extern u8 Entity_is_parent_enabled(Ent_SHRINE *);
+extern void Entity_remove_from_update_list(Ent_SHRINE *);
+extern void CollisionGroups_EnableRange(void *, int, u32);
+extern void CollisionGroups_DisableRange(void *, int, u32);
+void Ent_SHRINE_SetUsedUp(Ent_SHRINE *o) {
+    Flipbook_Restart(o->model);
+    Flipbook_Pause(o->model);
+    Flipbook_Advance(o->model, 1);
     if (Entity_is_parent_enabled(o)) {
-        if (o->h54 != 0) {
-            CollisionGroups_EnableRange(&sda_m70d8, o->x38, o->x3c);
-            CollisionGroups_DisableRange(&sda_m70d8, o->x40, o->x44);
+        if (o->left != 0) {
+            CollisionGroups_EnableRange(&sda_m70d8, o->full_groups.first, o->full_groups.count);
+            CollisionGroups_DisableRange(&sda_m70d8, o->empty_groups.first, o->empty_groups.count);
         } else {
-            CollisionGroups_DisableRange(&sda_m70d8, o->x38, o->x3c);
-            CollisionGroups_EnableRange(&sda_m70d8, o->x40, o->x44);
+            CollisionGroups_DisableRange(&sda_m70d8, o->full_groups.first, o->full_groups.count);
+            CollisionGroups_EnableRange(&sda_m70d8, o->empty_groups.first, o->empty_groups.count);
         }
     } else {
-        CollisionGroups_DisableRange(&sda_m70d8, o->x38, o->x3c);
-        CollisionGroups_DisableRange(&sda_m70d8, o->x40, o->x44);
+        CollisionGroups_DisableRange(&sda_m70d8, o->full_groups.first, o->full_groups.count);
+        CollisionGroups_DisableRange(&sda_m70d8, o->empty_groups.first, o->empty_groups.count);
     }
     Entity_remove_from_update_list(o);
 }
