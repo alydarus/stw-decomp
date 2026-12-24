@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct S {
-    char p0[8]; char *x8; char pc[4]; char *x10; char *x14; char p18[4];
+    char p0[8]; char *end; char pc[4]; char *limit; char *cur; char p18[4];    /* match/textfile.h */
     virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual u8 fill();
 };
 struct KT { int x0; };
@@ -14,8 +14,8 @@ extern "C" bool sda_m6b88;
 extern "C" KT sda_m6ba8;
 extern "C" u16 NameHashTable_Find(KT *, char *);
 static inline char get(S *s) {
-    if (s->x14 == s->x8 && !s->fill()) return -1;
-    return *s->x14++;
+    if (s->cur == s->end && !s->fill()) return -1;
+    return *s->cur++;
 }
 static inline u8 isid0(char c) {
     u8 r = 0;
@@ -32,7 +32,7 @@ static inline char *word(void *a, S *s, u8 cm, u8 *ok) {
     char c;
     sda_m6b88 = 0;
     *p = get(s);
-    while (s->x14 != s->x10) {
+    while (s->cur != s->limit) {
         if (*p == '#') {
             p = D_803c5b88;
             if (!cm) {
@@ -40,14 +40,14 @@ static inline char *word(void *a, S *s, u8 cm, u8 *ok) {
                 return 0;
             }
             if (!sda_m6b88) {
-                while (s->x14 != s->x10 && get(s) != '\n') {}
+                while (s->cur != s->limit && get(s) != '\n') {}
             }
         }
         if (isid0(*p)) break;
         *p = get(s);
     }
     if (ok) *ok = 1;
-    while (s->x14 != s->x10) {
+    while (s->cur != s->limit) {
         if (!isid(*p)) break;
         p++;
         *p = get(s);
@@ -59,7 +59,7 @@ extern "C" int BattleParser_ReadKeyword(void *a, S *s, u8 cm, u8 *ok) {
     char *w;
     do {
         w = word(a, s, cm, ok);
-    } while (*w == 0 && s->x14 != s->x10);
+    } while (*w == 0 && s->cur != s->limit);
     if (!cm && !*ok) return -1;
     if (*w == 0) return -1;
     return (u16)NameHashTable_Find(&sda_m6ba8, w);

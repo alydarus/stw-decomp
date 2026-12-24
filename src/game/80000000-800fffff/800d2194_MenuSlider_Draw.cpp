@@ -32,7 +32,7 @@ struct G { char p[0x3ee0]; int text_colour; };
 struct H { char p[0xc]; void *font; };
 struct O { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual u32 v8();
     f32 x, y, z; char p10[4]; Hd *slot; u32 index; void *title; int title_handle; u8 *value; u8 most; char p29; u8 shown_value; char p2b; u32 bar_height; u32 bar_width; u32 cap_width; u32 bar_left;
-    Hd *blk(u32 b) { return &x14[b]; }
+    Hd *blk(u32 b) { return &slot[b]; }
 };
 extern "C" G D_8035b330;
 extern "C" H D_80361bf8;

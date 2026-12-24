@@ -8,7 +8,7 @@ extern G D_8038d1b4;
 extern float sda2_m67e8;
 typedef struct {
     char p0[8]; S s8;
-    char p10[0x44 - 0x10]; char x44[0x8c - 0x44]; S s8c;
+    char p10[0x44 - 0x10]; char power_bar[0x8c - 0x44]; S s8c;
     char p94[0x1dc - 0x94]; S s1dc;
     char p1e4[0x32c - 0x1e4]; S s32c;
     char p334[0x47c - 0x334]; S s47c;
@@ -35,7 +35,7 @@ void HealthBars_InitIcons(O *o, T *t, int idx, unsigned int n) {
     c = D_8038d1b4.m;
     c.x -= 100;
     c.y -= 45;
-    PowerBars_InitCells(o->x44, t, idx, n, c, sda2_m67e8);
+    PowerBars_InitCells(o->power_bar, t, idx, n, c, sda2_m67e8);
     n += 6;
     while (n >= 16) { idx++; n -= 16; }
 }

@@ -40,9 +40,9 @@ static inline f32 My_sqrtf(f32 x) {
 }
 struct V4 { float x, y, z, w; };
 struct N { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *pos(); };
-typedef struct O { char p[0x24]; V4 a; V4 b; N *x44; N *x48; float x4c;
-    float x50, x54, x58, x5c; float x60, x64, x68, x6c; } O;
-typedef struct D { char p[0x74]; int x74; int x78; int x7c; N *x80; float x84; } D;
+typedef struct O { char p[0x24]; V4 rail_start; V4 rail_end; N *plane_entity; N *target; float setback;
+    V4 offset; V4 plane; } O;    /* names: 8016b270 */
+typedef struct D { char p[0x74]; int target; int rail_start; int rail_end; unsigned int plane_entity; float setback; } D;    /* the shot of an Ent_CAMERA: numbers of entities */
 extern "C" {
 extern char D_8035b330[];
 extern N *EntityManager_get_entity_mapped(char *, int);
@@ -64,38 +64,38 @@ static inline void mulp(V3 *r, V4 *a, float k) { r->x = a->x * k; r->y = a->y * 
 static inline void cp(V4 *d, V4 *s) { d->x = s->x; d->y = s->y; d->z = s->z; d->w = s->w; }
 extern "C" void RailEye_SetShot(O *o, const D *d) {
     float w;
-    cp(&o->a, EntityManager_get_entity_mapped(D_8035b330, d->x78)->pos());
-    cp(&o->b, EntityManager_get_entity_mapped(D_8035b330, d->x7c)->pos());
-    o->x48 = EntityManager_get_entity_mapped(D_8035b330, d->x74);
-    o->x4c = d->x84;
-    if (d->x80 == 0) o->x44 = 0;
-    else o->x44 = EntityManager_get_entity_mapped(D_8035b330, (int)d->x80);
-    set4(&o->x50, o->b.x - o->a.x, o->b.y - o->a.y, o->b.z - o->a.z, w);
-    setlen(&o->x50, o->x4c);
-    o->a.x -= o->x50;
-    o->a.y -= o->x54;
-    o->a.z -= o->x58;
-    o->b.x -= o->x50;
-    o->b.y -= o->x54;
-    o->b.z -= o->x58;
-    if (o->x44) {
+    cp(&o->rail_start, EntityManager_get_entity_mapped(D_8035b330, d->rail_start)->pos());
+    cp(&o->rail_end, EntityManager_get_entity_mapped(D_8035b330, d->rail_end)->pos());
+    o->target = EntityManager_get_entity_mapped(D_8035b330, d->target);
+    o->setback = d->setback;
+    if (d->plane_entity == 0) o->plane_entity = 0;
+    else o->plane_entity = EntityManager_get_entity_mapped(D_8035b330, d->plane_entity);
+    set4(&o->offset.x, o->rail_end.x - o->rail_start.x, o->rail_end.y - o->rail_start.y, o->rail_end.z - o->rail_start.z, w);
+    setlen(&o->offset.x, o->setback);
+    o->rail_start.x -= o->offset.x;
+    o->rail_start.y -= o->offset.y;
+    o->rail_start.z -= o->offset.z;
+    o->rail_end.x -= o->offset.x;
+    o->rail_end.y -= o->offset.y;
+    o->rail_end.z -= o->offset.z;
+    if (o->plane_entity) {
         float tt[4];
         V3 &t = *(V3 *)tt;
-        D3 sc0(o->b.x * sda_m7dfc, o->b.y * sda_m7dfc, o->b.z * sda_m7dfc);
-        D3 ta(o->a.x * sda_m7e00, o->a.y * sda_m7e00, o->a.z * sda_m7e00);
+        D3 sc0(o->rail_end.x * sda_m7dfc, o->rail_end.y * sda_m7dfc, o->rail_end.z * sda_m7dfc);
+        D3 ta(o->rail_start.x * sda_m7e00, o->rail_start.y * sda_m7e00, o->rail_start.z * sda_m7e00);
         t.x = ta.x; t.y = ta.y; t.z = ta.z;
         D3 m(t.x + sc0.x, t.y + sc0.y, t.z + sc0.z);
         float mx = m.x, my = m.y, mz = m.z;
-        float *v = (float *)o->x44->pos();
+        float *v = (float *)o->plane_entity->pos();
         D3 dd(v[0] - mx, v[1] - my, v[2] - mz);
         float dx = dd.x, dy = dd.y, dz = dd.z;
         float r = 1.0f / My_sqrtf(dx * dx + dy * dy + dz * dz);
         float nx = dx * r, ny = dy * r, nz = dz * r;
         dx = nx; dy = ny; dz = nz;
-        float dot = dx * o->a.x + dy * o->a.y + dz * o->a.z;
-        o->x60 = dx;
-        o->x64 = dy;
-        o->x68 = dz;
-        o->x6c = dot;
+        float dot = dx * o->rail_start.x + dy * o->rail_start.y + dz * o->rail_start.z;
+        o->plane.x = dx;
+        o->plane.y = dy;
+        o->plane.z = dz;
+        o->plane.w = dot;
     }
 }
