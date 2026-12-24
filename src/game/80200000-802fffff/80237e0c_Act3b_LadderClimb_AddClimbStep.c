@@ -7,12 +7,12 @@ extern float D_80360434[];
 extern u8 Act3b_LadderClimb_IsGettingOffTop(Act3b_LadderClimb *);
 void Act3b_LadderClimb_AddClimbStep(Act3b_LadderClimb *o, V3 *out) {
     Character *p = o->base.owner;
-    LadderClip *e = LADDER_CLIP(p, p->anim.clip_id);
-    float h = e->rise * p->anim.scale;
+    AnimClip *e = LADDER_CLIP(p, p->anim.clip_id);
+    float h = e->travel.y * p->anim.scale;
     float w = e->length;
     u8 ok = 1;
-    if (Act3b_LadderClimb_IsGettingOffTop(o) && o->base.owner->anim.time >= e->land_time) {
-        h = o->base.owner->anim.scale * e->offset_to_land;
+    if (Act3b_LadderClimb_IsGettingOffTop(o) && o->base.owner->anim.time >= e->meta.ladder.land_time) {
+        h = o->base.owner->anim.scale * e->meta.ladder.offset_to_land;
         ok = 0;
         out->y = o->off_y - h;
     }

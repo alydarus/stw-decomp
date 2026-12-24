@@ -25,8 +25,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Frame { char p0[0x14]; V4 move; };
-struct Skeleton { char p0[0xc]; Frame *frame[0x100]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x100]; };
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
     f32 Radius() const { return radius; }
@@ -52,7 +52,7 @@ extern "C" u8 GoalTacticalModule_dodge_to(Attack *o, f32 angle)
     } else {
         return 0;
     }
-    V4 move = o->owner->anim.skeleton->frame[frame]->move;
+    V4 move = *(const V4 *)&o->owner->anim.skeleton->anim_data[frame]->travel;    /* w: the next word of the clip */
     move.y = 0.0f;
     move.rotY(angle);
     V4 place = o->owner->pos + move;

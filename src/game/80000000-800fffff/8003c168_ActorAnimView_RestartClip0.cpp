@@ -3,13 +3,12 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/anim_player.h"
+#include "match/anim_clip.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 typedef float f32;
-struct Track { int x0; f32 x4; };
-struct Animation { int x0; Track *track; };
-struct Skeleton { char p0[0xc]; Animation *list[1]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 extern "C" void ActorAnimView_RestartClip0(AnimPlayer *r) {
     r->clip_id = 0;
@@ -17,7 +16,7 @@ extern "C" void ActorAnimView_RestartClip0(AnimPlayer *r) {
     r->speed = 1.0f;
     r->frame = 0;
     r->flags.b0 = 0;
-    r->height = r->skeleton->list[r->clip_id]->track->x4;
+    r->height = r->skeleton->anim_data[r->clip_id]->root->y;
     r->flags.b2 = 1;
     MatrixBlock_StartClip(r, r);
 }

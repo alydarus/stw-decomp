@@ -15,12 +15,12 @@ typedef struct Brain {
     char p120[0x12c - 0x120];
     int order;
 } Brain;
-typedef struct Squad { char p0[0x3c]; Bits8 f3c; } Squad;
+typedef struct TargetModule { char p0[0x3c]; Bits8 order_flags; } TargetModule;
 typedef struct Ai {
     char p0[0x28];
     Brain *brain;
     Character *owner;
-    Squad *squad;
+    TargetModule *navigator;
     char p34[0x3c - 0x34];
     void *goal;
     char p40[4];
@@ -56,7 +56,7 @@ static inline void choose(Ai *ai)
         }
         if (ai->brain->stance != 1) {
             if (ai->prev_state != 1) MeleeModule_set_state(ai, 0);
-        } else if (ai->squad->f3c.b0) {
+        } else if (ai->navigator->order_flags.b0) {
             MeleeModule_set_state(ai, 9);
         } else {
             if (ai->owner->state30c.b0) {

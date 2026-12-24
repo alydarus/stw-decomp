@@ -37,7 +37,7 @@ typedef struct {
     Group a[20][5]; Source b[6][5]; GridCell g[9][9]; C c[6][5]; C fading[6][5]; u32 playing[30];
 } W;
 /* the part of the target module that is read here, names as in match/target_module.h */
-struct TargetModule { char p[0x2c]; Character *target; char p30[0x3c - 0x30]; BF8 order_flags; char p3d[0x98 - 0x3d]; void *wantedId; };
+struct TargetModule { char p[0x2c]; Character *target; char p30[0x3c - 0x30]; BF8 order_flags; char p3d[0x98 - 0x3d]; u32 wantedId; };
 typedef struct { char p[0x100]; Character *head; char p104[0xc]; } WCell;
 typedef struct { WCell c[40][40]; } World;
 struct VObj { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual void *fb0(); };
@@ -48,7 +48,7 @@ extern void *sda_m7708;
 extern char D_8035b330[];
 extern void memset(void *, int, int);
 extern f32 fabsf_ptr(f32 *);
-extern VObj *EntityManager_get_entity_mapped(char *, void *);
+extern VObj *EntityManager_get_entity_mapped(char *, u32);
 extern void *SoundTables_Pick(int, int);
 extern void fn_801806ac(C *, void *);
 extern void FxHandle_update(C *, V4 *);

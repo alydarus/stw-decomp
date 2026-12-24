@@ -2,6 +2,7 @@
 /* Field names: attack_state, char_type, skeleton (character_generated.h). */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* Attack activity, once per frame (windup, strike, recover).
    Type() is the accessor of the character type (Character+0xc4, int as in the exact siblings), used at both places that
@@ -20,8 +21,7 @@ struct OV {
     virtual void v40(); virtual void v41(); virtual void v42(); virtual void v43();
     virtual bool isBusy();
 };
-struct Anim;
-struct Rig { char p0[0xc]; Anim *anims[0x184]; };     /* skeleton_generated.h */
+struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };     /* skeleton_generated.h */
 struct Stats { char p0[0x5b]; u8 reach; char p5c[0x79 - 0x5c]; B8 f79; };
 struct Grab { char p0[0x12c]; int held; };
 struct Owner : OV {
@@ -44,7 +44,6 @@ struct Owner : OV {
     int Type() const { return char_type; }
 };
 struct Target { char p0[6]; u16 id; char p8[0x234 - 8]; B8 f234; char p235[0x340 - 0x235]; s8 muller_count_a; s8 muller_count_b; };
-struct Anim { char p0[0x30]; u8 hi : 1, kind : 7; char p31; u8 start; u8 end; char p34[4]; f32 hitEnd; };
 inline bool tooFar(Target *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->muller_count_a >= r || t->muller_count_b >= r2) return true; return false; }
 struct Attack {
     H16 fl;
@@ -65,8 +64,8 @@ struct Attack {
 extern u8 sda_m7ffc;
 extern "C" {
 void UpdateCharge__11Actb7_ThrowFv(Attack *);
-void fn_80025330(Attack *, Anim *);
-void Act20_Attack_UpdateChainWindow(Attack *, Anim *);
+void fn_80025330(Attack *, AnimClip *);
+void Act20_Attack_UpdateChainWindow(Attack *, AnimClip *);
 void CombatActivity_DropTargetKeepGoal(Attack *);
 void CombatActivity_CheckBlocked(Attack *);
 void CombatActivity_StartWeaponTrail(Attack *);
@@ -84,7 +83,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     if (a->tgt && a->tgtId != a->tgt->id) a->tgt = 0;
     if (a->knock) UpdateCharge__11Actb7_ThrowFv(a);
     int type = a->owner->Type();
-    Anim *w = a->owner->skeleton->anims[a->owner->state];
+    AnimClip *w = a->owner->skeleton->anim_data[a->owner->state];
     if (type == 0) {
         fn_80025330(a, w);
         Act20_Attack_UpdateChainWindow(a, w);
@@ -108,7 +107,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
                 }
             }
         }
-        if (w->kind == 1 && a->owner->t1 >= (f32)w->start * 0.05f) {
+        if (w->meta.impact.type == 1 && a->owner->t1 >= (f32)w->meta.impact.start_pain * 0.05f) {
             a->fl.h6 = 3;
             if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->attack_state = 0;
             else a->owner->attack_state = 3;
@@ -117,10 +116,10 @@ extern "C" void Act20_Attack_Update(Attack *a)
         }
         break;
     case 3:
-        if (w->kind == 1) {
+        if (w->meta.impact.type == 1) {
             if (a->f3a.b0 && a->fl.h6 == 3) CombatActivity_FollowTarget(a);
             a->f70.b0 |= Test__4BlowFUc(a, a->blow_flags);
-            if (a->owner->t1 >= w->hitEnd) {
+            if (a->owner->t1 >= w->meta.impact.impact_time) {
                 a->fl.h6 = 4;
                 if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->attack_state = 0;
                 else a->owner->attack_state = 3;
@@ -129,8 +128,8 @@ extern "C" void Act20_Attack_Update(Attack *a)
         }
         break;
     case 4:
-        if (w->kind == 1) {
-            if (a->owner->t1 >= (f32)w->end * 0.05f) {
+        if (w->meta.impact.type == 1) {
+            if (a->owner->t1 >= (f32)w->meta.impact.end_pain * 0.05f) {
                 a->fl.h6 = 5;
                 a->owner->f235.b4 = 0;
                 Tactics_ClearMullerCounts(&a->owner->stats);

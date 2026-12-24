@@ -5,19 +5,14 @@
    health_flags42: health_generated.h, +0x42 of the block at +0x310. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct {
-    char p[0x30];
-    u8 hi : 1, format : 7;
-    char p31[0x3c - 0x31];
-    s8 volume[2];
-} En;
 typedef struct Skeleton {
     char p[4];
     int bone_count;
     char p8[4];
-    En *anims[0x184];
+    AnimClip *anim_data[0x184];
     char p61c[8];
     u8 bone_map[0x23];
 } Skeleton;
@@ -41,12 +36,12 @@ void Character_SpawnShieldDebris(Character *o, Character *p) {
     C3 c;
     float v[20];
     Skeleton *t;
-    En *e;
+    AnimClip *e;
     int k;
     if (p->char_type != 0) return;
     t = o->anim.skeleton;
-    e = t->anims[o->anim.clip_id];
-    if (e->format == 1) k = e->volume[1];
+    e = t->anim_data[o->anim.clip_id];
+    if (e->meta.impact.type == 1) k = e->meta.impact.shield;
     else k = 8;
     if (k == 8) ShieldVolume_world_points_single(&o->weapon_kind, v, getm(o, t, D_80351c88[o->second_volume_index]));
     else ShieldVolume_world_points(&o->weapon_kind, k, v, getm(o, t, D_80351c88[k]));

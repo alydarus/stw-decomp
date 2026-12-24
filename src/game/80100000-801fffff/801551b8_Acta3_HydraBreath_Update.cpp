@@ -16,18 +16,15 @@
    Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 
-struct Phase {
-    u8 pad0[0x32];
-    u8 lo, hi;
-};
 
 struct Skeleton {
     u8 pad0[4];
     s32 n_bones;
     u8 pad8[4];
-    Phase *phase[(0x624 - 0xc) / 4];
+    AnimClip *anim_data[(0x624 - 0xc) / 4];
     u8 bone_of[0x20];
 };
 
@@ -58,10 +55,10 @@ struct Chr : Character {
     }
 };
 
+
 struct EffectEntry {
     u8 data[16];
 };
-
 struct EffectPool {
     s32 capacity, count;
     EffectEntry *entries;
@@ -138,9 +135,9 @@ extern "C" void Acta3_HydraBreath_Update(Follower *o)
             SetMoveGoal__8ActivityFRC4Vec4(o, &v);
         }
         Character *c = o->base.owner;
-        Phase *ph = c->anim.skeleton->phase[c->anim.clip_id];
-        f32 lo = 0.05f * ph->lo;
-        f32 hi = 0.05f * ph->hi;
+        AnimClip *ph = c->anim.skeleton->anim_data[c->anim.clip_id];
+        f32 lo = 0.05f * ph->meta.impact.start_pain;
+        f32 hi = 0.05f * ph->meta.impact.end_pain;
         f32 t = c->anim.time;
         s32 h = o->handle;
         if (h == -1 && t >= lo) {

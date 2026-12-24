@@ -7,20 +7,15 @@
    written; d->w = t->w copies it and scl() passes it on to nn.w (DOL lfs f4, 0x28(r1) / stfs f4, 0x38(r1)) (fix for PC port: set w). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct {
-    char p[0x30];
-    u8 hi : 1, format : 7;
-    char p31[0x3c - 0x31];
-    s8 volume[2];
-} En;
 typedef struct Skeleton {
     char p[4];
     int bone_count;
     char p8[4];
-    En *anims[0x184];
+    AnimClip *anim_data[0x184];
     char p61c[8];
     u8 bone_map[0x23];
 } Skeleton;
@@ -118,7 +113,7 @@ void Character_SpawnShieldSparks(Character *a, Character *b, int x)    /* x: 800
     V4 *d = &dd;
     Character *s;
     Skeleton *tb;
-    En *e;
+    AnimClip *e;
     int k;
     f32 inv;
     s = 0;
@@ -138,8 +133,8 @@ void Character_SpawnShieldSparks(Character *a, Character *b, int x)    /* x: 800
     }
     d->x = n->x; d->y = n->y; d->z = n->z;
     tb = b->anim.skeleton;
-    e = tb->anims[b->anim.clip_id];
-    if (e->format == 1) k = e->volume[1];
+    e = tb->anim_data[b->anim.clip_id];
+    if (e->meta.impact.type == 1) k = e->meta.impact.shield;
     else k = 8;
     if (k == 8) ShieldVolume_world_points_single(&b->weapon_kind, v, getm(b, tb, D_80351c88[b->second_volume_index]));
     else ShieldVolume_world_points(&b->weapon_kind, k, v, getm(b, tb, D_80351c88[k]));

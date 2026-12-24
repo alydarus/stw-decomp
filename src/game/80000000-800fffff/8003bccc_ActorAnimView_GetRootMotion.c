@@ -10,10 +10,10 @@
    - .sdata2 (checked by hand): 0.05f r2-0x7b44, 1e-05f r2-0x7b40, 0x4330000080000000 r2-0x7b38.
    8003c284 stores the skeleton at +0xa8. Its constructor 8003b870..8a4 clears 0x184 clip pointers from +0x0c. */
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-typedef struct { char p0[4]; V3 *delta; char p8[4]; u16 frames; } Clip;
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 
@@ -25,7 +25,7 @@ void ActorAnimView_GetRootMotion(AnimPlayer *m, V3 *out, f32 t)
     struct Skeleton *set;
     int stride;
     int at;
-    Clip *c;
+    AnimClip *c;
     V3 *d;
     f32 from;
     f32 to;
@@ -37,8 +37,8 @@ void ActorAnimView_GetRootMotion(AnimPlayer *m, V3 *out, f32 t)
     at = stride * (frame + 1);
     to = FRAME_STEP + (from = FRAME_STEP * (f32)frame);
     c = set->anim_data[m->clip_id];
-    d = c->delta;
-    last = stride * c->frames;
+    d = c->root;
+    last = stride * c->frame_count;
     if (at >= last) {
         at = last - 1;
     }

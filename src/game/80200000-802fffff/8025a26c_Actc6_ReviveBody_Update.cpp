@@ -23,9 +23,8 @@
 struct V3 { f32 x, y, z; V3(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 #define SHARED_OWN_V3
-struct Hdr { char p0[4]; f32 at004; };
-struct Anim { char p0[4]; Hdr *at004; char p8[0x30 - 8]; u8 b7 : 1, fmt : 7; u8 at031; };
 struct O { ActivityData activity; char p10[0x14 - 0x10]; u8 at014; u8 at015; };
 extern "C" M44 D_804494e8;
 static inline M44 *bone_mtx(Character *c, int n) {
@@ -43,10 +42,10 @@ extern "C" void Actc6_ReviveBody_Update(O *o) {
         if (b1_of(o->activity.owner)) {
             Skeleton *sk = o->activity.owner->anim.skeleton;
             void *const *ad = sk->anim_data;
-            if (static_cast<const Anim *>(ad[o->activity.owner->anim.clip_id])->fmt == 2) {
-                if (o->activity.owner->anim.time > 0.05f * static_cast<const Anim *>(ad[o->activity.owner->anim.clip_id])->at031) o->activity.owner->flags234.b1 = 0;
+            if (static_cast<const AnimClip *>(ad[o->activity.owner->anim.clip_id])->meta.getup.type == 2) {
+                if (o->activity.owner->anim.time > 0.05f * static_cast<const AnimClip *>(ad[o->activity.owner->anim.clip_id])->meta.getup.frame_not_laying) o->activity.owner->flags234.b1 = 0;
             } else {
-                f32 len = static_cast<const Anim *>(ad[0])->at004->at004;
+                f32 len = static_cast<const AnimClip *>(ad[0])->root->y;
                 if (bone_mtx(o->activity.owner, 0)->m[1][3] - o->activity.owner->ground_y > len / 2.0f) {
                     const V3 &up = col2(o->activity.owner->anim.bone_matrices);
                     bool u = y_dominant(up);

@@ -4,20 +4,15 @@
    volume: two ids in the animation entry that replace weapon_kind and second_volume_index when the low bits of +0x30 are 1; 0x3c and 8 are none. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 static inline void s3f_(float *v, float a, float b, float c) { v[0] = a; v[1] = b; v[2] = c; }
 typedef unsigned char u8;
 typedef signed char s8;
-typedef struct A {
-char p0[0x30];
-u8 hi : 1, lo : 7;
-char p31[0x3c - 0x31];
-s8 volume[2];
-} A;
 typedef struct Skeleton {
 int x0;
 int bone_count;
 int x8;
-A *anims[0x184];
+AnimClip *anim_data[0x184];
     char p61c[8];
 u8 bone_map[0x23];
 } Skeleton;
@@ -48,8 +43,8 @@ void Character_SpawnBlockSparks(Character *a, Character *b) {
     V4 aa[5];
     if (a->char_type != 0 && b->char_type != 0) return;
     {
-        A *e = b->anim.skeleton->anims[b->anim.clip_id];
-        int n = e->lo == 1 ? e->volume[0] : 0x3c;
+        AnimClip *e = b->anim.skeleton->anim_data[b->anim.clip_id];
+        int n = e->meta.impact.type == 1 ? e->meta.impact.weapon : 0x3c;
         if (n == 0x3c) {
             WeaponVolume_world_points_single(&b->weapon_kind, bb, bone(b, D_80351b98[b->weapon_kind]));
         } else {
@@ -57,8 +52,8 @@ void Character_SpawnBlockSparks(Character *a, Character *b) {
         }
     }
     {
-        A *e = a->anim.skeleton->anims[a->anim.clip_id];
-        int n = e->lo == 1 ? e->volume[1] : 8;
+        AnimClip *e = a->anim.skeleton->anim_data[a->anim.clip_id];
+        int n = e->meta.impact.type == 1 ? e->meta.impact.shield : 8;
         if (n == 8) {
             ShieldVolume_world_points_single(&a->weapon_kind, aa, bone(a, D_80351c88[a->second_volume_index]));
         } else {

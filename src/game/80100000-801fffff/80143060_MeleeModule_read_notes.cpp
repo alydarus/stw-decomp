@@ -124,7 +124,7 @@ struct Soldier {
     char p120[0x134 - 0x120];
     int battle_mode_a;
 };
-struct Legs { char p0[0xac]; int attack; };
+struct TargetModule { char p0[0xac]; int attack; };
 struct ComboTable { char p0[0x48]; float range[10]; float impact_time[10]; };
 /* decides when a computer fighter strikes */
 struct Attacker {
@@ -133,7 +133,7 @@ struct Attacker {
     char p20[0x28 - 0x20];
     Soldier *soldier;
     Fighter *fighter;
-    Legs *legs;
+    TargetModule *navigator;
     char p34[0x3c - 0x34];
     Fighter *target;
     char p40[4];
@@ -162,9 +162,9 @@ struct Attacker {
     char p8c[4];
     int launched_attack;
 };
-struct FogState { u8 active; u8 forced; };
+struct DebugPause { u8 paused; u8 x1; };    /* 800e80c8 */
 extern "C" {
-extern FogState sda_m7068;
+extern DebugPause sda_m7068;
 extern s8 sda_m6f19;
 extern u8 sda_m6f1a;
 extern char sda_m6630;
@@ -177,9 +177,9 @@ void SteeringHelper_look_at(void *, Fighter *, float);
 void TargetModule_suspend(void *);
 void MeleeModule_read_notes(Attacker *a);
 }
-static inline u8 FogIsOn() {
+static inline u8 IsPaused() {
     u8 on = 0;
-    if (sda_m7068.forced != 0 || sda_m7068.active != 0) on = 1;
+    if (sda_m7068.x1 != 0 || sda_m7068.paused != 0) on = 1;
     return on;
 }
 static inline void StopCombo(Attacker *a) {
@@ -308,7 +308,7 @@ void MeleeModule_read_notes(Attacker *a) {
                     a->wait = 0.0f;
                 }
             } else {
-                a->legs->attack = 0x184;
+                a->navigator->attack = 0x184;
                 StopCombo(a);
                 a->launched_attack = 0;
                 a->wait = 0.0f;
@@ -379,7 +379,7 @@ void MeleeModule_read_notes(Attacker *a) {
                     Soldier *w = a->soldier;
                     Fighter *id = m->about.who;
                     if (w->active && w->squad->power == 0) {
-                        if (!FogIsOn()) {
+                        if (!IsPaused()) {
                             SteeringHelper_look_at(w->steering, id, 1.0f);
                             TargetModule_suspend(w->navigator);
                         }

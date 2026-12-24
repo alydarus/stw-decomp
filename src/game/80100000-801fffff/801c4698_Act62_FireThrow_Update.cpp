@@ -7,6 +7,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -17,11 +18,9 @@ static inline int rndi(float q) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
 struct M4 { f32 m[16]; };
-struct TT;
-struct Skeleton { char p0[4]; int bone_count; char p8[4]; TT *anim_data[(0x624 - 0xc) / 4]; u8 bone_map; char p625[8]; u8 bone_map9; };
+struct Skeleton { char p0[4]; int bone_count; char p8[4]; AnimClip *anim_data[(0x624 - 0xc) / 4]; u8 bone_map; char p625[8]; u8 bone_map9; };
 struct PlayerProgress { char p0[8]; f32 flaming_arrows_time; };    /* 80055720 */
-struct TT { char p0[0x31]; u8 event_frame; };
-struct TE { char p0[0xc]; TT *xc; };
+struct TE { char p0[0xc]; AnimClip *xc; };
 struct Obj;
 struct VO {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
@@ -90,7 +89,7 @@ extern "C" void Act62_FireThrow_Update(S *s)
             q->yaw = r;
         }
     }
-    if (s->base.owner->anim.time >= sda2_m4e28 * (f32)s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id]->event_frame) {
+    if (s->base.owner->anim.time >= sda2_m4e28 * (f32)s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id]->meta.impact.frames_to_impact) {
         f32 w;
         V4 d;
         V4 ps;

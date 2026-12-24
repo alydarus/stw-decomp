@@ -45,19 +45,18 @@ struct OwnV3 { f32 x, y, z, q; OwnV3() {} OwnV3(f32 a, f32 b, f32 c) : x(a), y(b
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef f32 Mtx[3][4];
 struct M64 { Mtx m; f32 pad[4]; };
-struct E;
 struct Skeleton {
     u8 pad0[4];
     int bone_count;
     int file_count;
-    E *anim_data[0x184];
+    AnimClip *anim_data[0x184];
     int battle_table;
     int field_620;
     u8 bone_map[0x23];
 };
-struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[7]; f32 v38; s8 b3c; };
 struct PlayerProgress { char p[0x60]; f32 k[6][3]; char p2[8]; int w[6]; };
 struct T { ActivityData base; u8 b10; u8 b11; };
 extern Mtx D_80454bc0;
@@ -99,8 +98,8 @@ static inline Mtx *getm(Character *o, int j) {
     return m;
 }
 static inline void bone(Character *o, f32 *mm) {
-    E *e = o->anim.skeleton->anim_data[o->anim.clip_id];
-    int k = e->lo == 1 ? e->b3c : 0x3c;
+    AnimClip *e = o->anim.skeleton->anim_data[o->anim.clip_id];
+    int k = e->meta.impact.type == 1 ? e->meta.impact.weapon : 0x3c;
     if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
     else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
@@ -117,12 +116,12 @@ static inline void alpha(u8 v) {
 extern "C" void Actd0_PowerAttackRadialAxe_Update(T *t) {
     Character *o = t->base.owner;
     Skeleton *bones = o->anim.skeleton;
-    E *e = bones->anim_data[o->anim.clip_id];
+    AnimClip *e = bones->anim_data[o->anim.clip_id];
     switch (t->base.flags.half.f6) {
     case 2:
         break;
     case 0:
-        if (t->base.owner->anim.time >= e->v38) {
+        if (t->base.owner->anim.time >= e->meta.impact.impact_time) {
             Character *list[50];
             f32 mm[16];
             V4 pos;
