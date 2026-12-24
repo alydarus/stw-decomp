@@ -3,6 +3,7 @@
 /* Smoke sprite of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c).
    full_size: size the sprite moves towards. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];
@@ -44,12 +45,12 @@ struct V4 { V3 p; int w; };
 struct Col { u8 r, g, b, a; };
 struct Buf { V4 pos[16]; int x100[16]; Col col[16]; };
 struct Em { Buf *buf; char p4[2]; u16 idx; V4 &Pos() { return buf->pos[idx]; } };
-struct Pt { V3 v; unsigned int xc; V3 d; f32 full_size;
-    Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); } };
+struct Pt { V3 v; SpriteRef sprite; V3 d; f32 full_size;
+    Em *em() { return SPRITE_REF_GET_LIVE(Em, sprite); } };
 static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.5f); }
 extern "C" void PageTable_RemoveUse(char *, Em *);
 extern "C" u8 BangSmoke_Update(Pt *p, int n, u8 flag, u8 upd, char *out, f32 damp, f32 dt) {
-    if (p->xc & 0x80000000) {
+    if (SPRITE_REF_IS_LIVE(p->sprite)) {
         Em *e = p->em();
         V4 *q = &e->Pos();
         q->p += (p->v + p->d) * dt;
@@ -60,27 +61,27 @@ extern "C" u8 BangSmoke_Update(Pt *p, int n, u8 flag, u8 upd, char *out, f32 dam
                 p->v.x *= damp;
                 p->v.y *= damp;
                 p->v.z *= damp;
-                if (p->xc & 0x40000000) {
+                if (SPRITE_REF_IS_USED(p->sprite)) {
                     if (flag) {
                         cb[0x143]--;
                     }
                 } else if (++cb[0x143] == 0x40) {
-                    p->xc |= 0x40000000;
+                    SPRITE_REF_SET_USED(p->sprite);
                 }
                 if (n > 0) {
                     p->full_size = 1.5f * (f32)(u16)n;
                 }
                 f32 m = (f32)cb[0x143];
-                m += (f32)(int)((p->xc & 0x40000000) >> 24);
+                m += (f32)(int)(SPRITE_REF_USED_AS_64(p->sprite));
                 u16 lo = q->w;
                 f32 step = 0.0078125f * (p->full_size - (f32)lo);
                 int s = rnd(step * m) + lo;
                 s |= s << 16;
                 q->w = s;
             } else {
-                if (p->xc & 0x80000000) {
+                if (SPRITE_REF_IS_LIVE(p->sprite)) {
                     p->em()->Pos().w = -1;
-                    p->xc &= 0x7fffffff;
+                    SPRITE_REF_CLEAR_LIVE(p->sprite);
                 }
                 PageTable_RemoveUse(out + 0xc, p->em());
                 return 0;

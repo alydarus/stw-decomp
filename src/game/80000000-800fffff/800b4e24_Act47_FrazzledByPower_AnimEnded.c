@@ -5,11 +5,11 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct X { void *x0; char p4[0x78 - 4]; void *link; char p7c[0x82 - 0x7c]; u16 active; int id; } X;
-typedef struct T { ActivityData base; char p10[0x24 - 0x10]; int sample; void *def; Bits8 sound_flags; char p2d[3]; X **channel; } T;
+#include "include/sound.h"
+typedef struct T { ActivityData base; char p10[0x24 - 0x10]; FxHandle sound; } T;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip();
-extern u8 fn_80264810(X *);
+extern u8 fn_80264810(SoundVoice *);
 extern void FxHandle_stop(void *);
 static inline void setState(Character *a, int s) {
     if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
@@ -28,15 +28,15 @@ static inline void setState(Character *a, int s) {
 }
 static inline u8 valid(T *t) {
     u8 r;
-    if (!t->sound_flags.b0) {
+    if (!t->sound.active) {
         r = 0;
-    } else if (t->channel) {
-        X *x = *t->channel;
-        void *p = &t->sample;
-        unsigned v = t->sample;
+    } else if (t->sound.channel) {
+        SoundVoice *x = t->sound.channel->voice;
+        void *p = &t->sound;
+        void *v = t->sound.sample;
         r = 0;
-        if (p == x->link && v == x->id) {
-            if (x->active != 0 || (x->x0 && fn_80264810(x))) r = 1;
+        if (p == x->owner && v == x->sample) {
+            if (x->delay != 0 || (x->ax && fn_80264810(x))) r = 1;
         }
     } else {
         r = 0;
@@ -57,8 +57,8 @@ void Act47_FrazzledByPower_AnimEnded(T *t) {
     case 0xc8:
         if (a->char_type != 0x19) setState(a, 0x1a);
         else setState(a, 0xe6);
-        if (t->def) {
-            if (valid(t)) FxHandle_stop(&t->sample);
+        if (t->sound.def) {
+            if (valid(t)) FxHandle_stop(&t->sound);
         }
         t->base.flags.byte.hi.b2 = 1;
         t->base.flags.byte.hi.b1 = 1;

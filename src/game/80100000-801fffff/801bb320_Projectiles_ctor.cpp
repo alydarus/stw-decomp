@@ -48,31 +48,25 @@ struct M44 {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
     }
 };
-struct Range { char p0[0xc]; f32 radius; };
-struct Sound;
-struct Voice {
-    void *stream; char p4[0x78 - 4]; Sound *owner; char p7c[6]; u16 busy; u32 handle;
-    u8 plays(Sound *e, u32 h);
-};
-extern "C" int fn_80264810(Voice *);
-struct Sound {
-    u32 id; Range *range; u8 on : 1; u8 r8 : 7; char p9[3]; Voice **voice;
-    Sound() { id = 0; range = 0; on = 0; voice = 0; }
+#include "include/sound.h"
+extern "C" int fn_80264810(SoundVoice *);
+static inline u8 Plays(SoundVoice *v, FxHandle *h, void *sample) {
+    u8 r = 0;
+    if (h == v->owner && sample == v->sample) {
+        if (v->delay || (v->ax && (u8)fn_80264810(v))) r = 1;
+    }
+    return r;
+}
+struct Sound : FxHandle {
+    Sound() { sample = 0; def = 0; active = 0; channel = 0; }
     u8 playing() {
         u8 r;
-        if (!on) r = 0;
-        else if (voice) r = (*voice)->plays(this, id);
+        if (!active) r = 0;
+        else if (channel) r = Plays(channel->voice, this, sample);
         else r = 0;
         return r;
     }
 };
-inline u8 Voice::plays(Sound *e, u32 h) {
-    u8 r = 0;
-    if (e == owner && h == handle) {
-        if (busy || (stream && (u8)fn_80264810(this))) r = 1;
-    }
-    return r;
-}
 struct GX { char p0[0x1a]; s16 power; char p1c[4]; int owner; char p24[0x80 - 0x24]; char swarm[4]; };
 struct Anim { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24]; };
 struct Character {
@@ -290,7 +284,7 @@ void Emitter_801aff4c::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
+        if (p->sound.def) FxHandle_update(&p->sound, &p->pos);
     }
     ProjectileEmitter_UpdateCollisions(this, 1);
 }
@@ -325,7 +319,7 @@ void Emitter_801b017c::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
+        if (p->sound.def) FxHandle_update(&p->sound, &p->pos);
     }
     ProjectileEmitter_UpdateCollisions(this, 1);
 }
@@ -384,7 +378,7 @@ void Emitter_801b03ac::Update() {
         }
         sprites[used].m = m;
         used++;
-        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
+        if (p->sound.def) FxHandle_update(&p->sound, &p->pos);
     }
     ProjectileEmitter_UpdateCollisions(this, 1);
 }
@@ -411,7 +405,7 @@ void Emitter_801b075c::Update()
         sprites[used].m = m;
         used++;
         if (!s->landed) {
-            if (!s->sound.range)
+            if (!s->sound.def)
                 continue;
             V4 cameraPosition;
             V4 *cam = &cameraPosition;
@@ -419,11 +413,11 @@ void Emitter_801b075c::Update()
             V4 displacement;
             V4 *to = &displacement;
             to->set(cam->x - s->pos.x, cam->y - s->pos.y, cam->z - s->pos.z);
-            if (!(to->mag2() < s->sound.range->radius))
+            if (!(to->mag2() < s->sound.def->range_squared))
                 continue;
-            if (s->sound.range && s->sound.playing())
+            if (s->sound.def && s->sound.playing())
                 FxHandle_stop(&s->sound);
-            if (s->sound2 && s->sound2->range && s->sound2->playing())
+            if (s->sound2 && s->sound2->def && s->sound2->playing())
                 FxHandle_stop(s->sound2);
             s->landed = 0;
             s->landed = 1;
@@ -437,9 +431,9 @@ void Emitter_801b075c::Update()
             if (s->sound2)
                 FxHandle_play(s->sound2, &s->pos);
         } else {
-            if (s->sound.range)
+            if (s->sound.def)
                 FxHandle_update(&s->sound, &s->pos);
-            if (s->sound2 && s->sound2->range)
+            if (s->sound2 && s->sound2->def)
                 FxHandle_update(s->sound2, &s->pos);
         }
     }
@@ -506,7 +500,7 @@ void Emitter_801b0b8c::Update() {
         }
         sprites[used].m = m;
         used++;
-        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
+        if (p->sound.def) FxHandle_update(&p->sound, &p->pos);
     }
     ProjectileEmitter_UpdateCollisions(this, 1);
 }
@@ -589,7 +583,7 @@ void Emitter_801b0f8c::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
+        if (p->sound.def) FxHandle_update(&p->sound, &p->pos);
     }
     ProjectileEmitter_UpdateCollisions(this, 1);
 }
@@ -665,7 +659,7 @@ void Emitter_801b1718::Update() {
         m.m[2][3] += p->pos.z;
         sprites[used].m = m;
         used++;
-        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
+        if (p->sound.def) FxHandle_update(&p->sound, &p->pos);
     }
     ProjectileEmitter_UpdateCollisions(this, 0);
 }
@@ -719,8 +713,8 @@ static inline u8 Get(Arr *a, int i) {
     return r;
 }
 static inline void Drop(Projectile *o) {
-    if (o->sound.range && o->sound.playing()) FxHandle_stop(&o->sound);
-    if (o->sound2 && o->sound2->range && o->sound2->playing()) FxHandle_stop(o->sound2);
+    if (o->sound.def && o->sound.playing()) FxHandle_stop(&o->sound);
+    if (o->sound2 && o->sound2->def && o->sound2->playing()) FxHandle_stop(o->sound2);
     o->landed = 0;
 }
 extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {

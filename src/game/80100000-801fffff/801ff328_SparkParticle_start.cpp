@@ -9,6 +9,7 @@
      add buf,idx*4 (801ff3e0..f0); a native C4[16] adds 0x140 first (57 words, 5 OP).
    - The tag is a word in .sdata2 (lwz r0,-0x4468(r2), checked by hand: 0x40000000), not a literal. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 template <class T, int N> struct Arr {
     T e[N];
@@ -23,7 +24,7 @@ struct Emitter {
     u16 kind, cur;
     u32 &tag() { return data->cells[cur].tag; }
 };
-struct O { V3 pos; u32 handle; };
+struct O { V3 pos; SpriteRef handle; };
 
 extern "C" const u32 sda2_m4468;
 extern "C" void PageTable_AddUse(char *list, Emitter *e);
@@ -31,8 +32,8 @@ extern "C" void PageTable_AddUse(char *list, Emitter *e);
 extern "C" void SparkParticle_start(O *o, const V3 *a, const V3 *b, const C4 *c, int w, char *x)
 {
     Emitter *e;
-    o->handle |= sda2_m4468;
-    e = (Emitter *)(o->handle & ~0x40000000);
+    SPRITE_REF_SET_USED_FROM(o->handle, sda2_m4468);
+    e = SPRITE_REF_GET(Emitter, o->handle);
     PageTable_AddUse(x + 0xc, e);
     o->pos = *b;
     e->data->cells[e->cur].at = *a;

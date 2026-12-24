@@ -11,7 +11,7 @@ typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
 typedef struct { int p; char *q; } M;
 typedef struct { float x, y, z, w; } V3;
-typedef struct { char p0[4]; int x4; int x8; int xc; int x10; char *x14; char *x18; void **x1c; void **x20; char x24[0x1c]; Rec rec; } O;
+typedef struct { char p0[4]; int glow_capacity; int trail_capacity; int glows_used; int trails_used; char *glow; char *trail; void **glow_order; void **trail_order; char store[0x1c]; Rec rec; } O;
 extern const K sda2_m51b8;
 extern char D_8032e9c0[];
 extern char D_80300b98[];
@@ -69,50 +69,50 @@ void PickupPool_Init(O *o, u16 key, const Cfg *cfg) {
     l.a = o->rec.a14;
     l.b = kk * sda2_m51b8.x4 + 0x140;
     Add__8NeedListFRC1E(&m, &l);
-    Fill__11SpriteStoreFRC8NeedList(o->x24, &m);
-    o->x10 = 0;
-    o->xc = 0;
-    o->x4 = kk;
-    o->x8 = 5;
-    n = o->x4;
-    if (o->x14) {
-        __destroy_new_array(o->x14, PickupGlow_dtor);
-        o->x14 = 0;
+    Fill__11SpriteStoreFRC8NeedList(o->store, &m);
+    o->trails_used = 0;
+    o->glows_used = 0;
+    o->glow_capacity = kk;
+    o->trail_capacity = 5;
+    n = o->glow_capacity;
+    if (o->glow) {
+        __destroy_new_array(o->glow, PickupGlow_dtor);
+        o->glow = 0;
     }
     if (n) {
-        o->x14 = __construct_new_array(Memory_Alloc(n * 0x5c + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupGlow_ctor, PickupGlow_dtor, 0x5c, n);
+        o->glow = __construct_new_array(Memory_Alloc(n * 0x5c + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupGlow_ctor, PickupGlow_dtor, 0x5c, n);
     }
-    n2 = o->x4;
-    if (o->x1c) {
-        Memory_Free(o->x1c);
-        o->x1c = 0;
+    n2 = o->glow_capacity;
+    if (o->glow_order) {
+        Memory_Free(o->glow_order);
+        o->glow_order = 0;
     }
     if (n2) {
-        o->x1c = Memory_Alloc(n2 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
+        o->glow_order = Memory_Alloc(n2 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
     }
-    n3 = o->x8;
-    if (o->x18) {
-        __destroy_new_array(o->x18, PickupTrail_dtor);
-        o->x18 = 0;
+    n3 = o->trail_capacity;
+    if (o->trail) {
+        __destroy_new_array(o->trail, PickupTrail_dtor);
+        o->trail = 0;
     }
     if (n3) {
-        o->x18 = __construct_new_array(Memory_Alloc(n3 * 0x1e0 + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupTrail_ctor, PickupTrail_dtor, 0x1e0, n3);
+        o->trail = __construct_new_array(Memory_Alloc(n3 * 0x1e0 + 0x10, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4), PickupTrail_ctor, PickupTrail_dtor, 0x1e0, n3);
     }
-    n4 = o->x8;
-    if (o->x20) {
-        Memory_Free(o->x20);
-        o->x20 = 0;
+    n4 = o->trail_capacity;
+    if (o->trail_order) {
+        Memory_Free(o->trail_order);
+        o->trail_order = 0;
     }
     if (n4) {
-        o->x20 = Memory_Alloc(n4 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
+        o->trail_order = Memory_Alloc(n4 * 4, D_8032e9c0, D_80300b98 + 0x180, 0x38, 4);
     }
-    for (j = 0; j < o->x8; j++) {
-        PickupTrail_Init(o->x18 + j * 0x1e0, j, o->x24, &o->rec.a0);
-        o->x20[j] = o->x18 + j * 0x1e0;
+    for (j = 0; j < o->trail_capacity; j++) {
+        PickupTrail_Init(o->trail + j * 0x1e0, j, o->store, &o->rec.a0);
+        o->trail_order[j] = o->trail + j * 0x1e0;
     }
-    for (j2 = 0; j2 < o->x4; j2++) {
-        PickupGlow_Init(o->x14 + j2 * 0x5c, j2, o->x24, &o->rec.a0);
-        o->x1c[j2] = o->x14 + j2 * 0x5c;
+    for (j2 = 0; j2 < o->glow_capacity; j2++) {
+        PickupGlow_Init(o->glow + j2 * 0x5c, j2, o->store, &o->rec.a0);
+        o->glow_order[j2] = o->glow + j2 * 0x5c;
     }
     if (m.q) {
         del(m.q);

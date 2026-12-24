@@ -1,5 +1,5 @@
 /* Ent_SHRINE_GivePower @ 802332a4  EXACT GC/2.7 - AI-generated (Claude Opus 5.5)
- * Ent_SHRINE update: plays the idle sound for its kind, counts the timer down and, when it reaches zero, runs the collect
+ * Shrine update: plays the idle sound for its kind, counts the timer down and, when it reaches zero, runs the collect
  * sequence; then refreshes the marker 2.5/3.0 above the pickup and dims its light by timer/duration.
  * Evidence:
  * - pos + V4(0, 1, 0): the DOL keeps the 0.0 adds (x + 0.0, z + 0.0) and stores only x/y/z of each temporary, so the
@@ -22,13 +22,7 @@ struct V4 {
 
 struct Fighter;
 
-struct Effect {
-    u32 x00;
-    u32 x04;
-    u8 flags;
-    u8 pad09[3];
-    void *x0c;
-};
+#include "include/sound.h"
 
 struct Light {
     char p0[0x24];
@@ -61,7 +55,7 @@ struct Ent_SHRINE {
     int light;
     u16 timer;
     u16 duration;
-    Effect effect;
+    FxHandle effect;
 };
 
 extern "C" {
@@ -72,7 +66,7 @@ void SoundSystem_PlayAt(int, V4 *, int);
 void Entity_trigger_target(Ent_SHRINE *, Fighter *);
 void SpriteEffectsManager_StartDustShrinePower(void *, V4 *);
 void SpriteEffectsManager_StartImpactShrinePower(void *, const V4 &);
-void FxHandle_stop(Effect *);
+void FxHandle_stop(FxHandle *);
 void Ent_SHRINE_SetUsedUp(Ent_SHRINE *);
 int EntityManager_spawn_pickup(char *, Ent_SHRINE *, const V4 &, int, int, Fighter *, u8, int, const V4 *);
 void ShrineEffect_SetStrength(Light *, int);
@@ -84,7 +78,7 @@ static inline void collect(Ent_SHRINE *pk, Fighter *who) {
     V4 up(0.0f, 1.0f, 0.0f);
     SpriteEffectsManager_StartImpactShrinePower(sda_m6a54, pk->pos + up);
     SoundSystem_PlayAt(0x3f, &pk->pos, 0);
-    if (pk->effect.x04) FxHandle_stop(&pk->effect);
+    if (pk->effect.def) FxHandle_stop(&pk->effect);
     Ent_SHRINE_SetUsedUp(pk);
 }
 

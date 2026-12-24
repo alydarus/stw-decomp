@@ -6,7 +6,7 @@
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 
-/* Actbf_ExplosiveDeath_run_path_to_target: one step of the boss's approach to its focus: keep the trail effect on him, finish when within 3 units,
+/* Actbf_ExplosiveDeath_run_path_to_target: one step of the boss's approach to its focus: keep the trail sound on him, finish when within 3 units,
    otherwise set the move goal, pick the next state and turn towards the focus by at most 4 * turn rate per frame.
    Xbox partner: 0x6a2e0..0x6a4e8, same statement order.
    TurnStep(): the limit is written out at each use, not kept in a variable. Evidence: Xbox 0006a46a..0006a48f multiplies the
@@ -23,13 +23,13 @@ extern "C" float D_80360434[];
 struct Stats : BattleStats {
     float TurnStep() const { return 4.0f * (target_angular_velocity * D_80360434[1]); }
 };
-typedef struct Q { unsigned int stream; char p4[0x78 - 4]; unsigned int *owner; char p7c[0x82 - 0x7c]; u16 busy; unsigned int handle; } Q;
+#include "include/sound.h"
 struct Y { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V4 *pos(); };
 typedef struct S { ActivityData base; char p10[0x28 - 0x10]; u8 x28; char p29[3]; Y *target; int state;
-    unsigned int trail_id; unsigned int trail_range; Bits8 f3c; char p3d[3]; Q **trail_voice; } S;
+    FxHandle trail; } S;
 extern "C" char D_8038f4f4[];
-extern "C" u8 fn_80264810(Q *);
-extern "C" void FxHandle_update(unsigned int *, float *);
+extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" void FxHandle_update(FxHandle *, float *);
 extern "C" void PathSlots_Release(char *, char *);
 extern "C" void SetActive__4PathFb(char *, int);
 extern "C" u8 Path_Update(char *, V4 *, float);
@@ -45,25 +45,25 @@ static inline void set_yaw(Character *e, float v) {
     if (old != v) e->yaw_changed = 1;
     e->yaw = v;
 }
-static inline u8 qplay(Q *q, unsigned int *id) {
-    unsigned int v = *id;
+static inline u8 qplay(SoundVoice *q, FxHandle *id) {
+    void *v = id->sample;
     u8 r = 0;
-    if (id == q->owner && v == q->handle) {
-        if (q->busy != 0 || (q->stream != 0 && fn_80264810(q))) r = 1;
+    if (id == q->owner && v == q->sample) {
+        if (q->delay != 0 || (q->ax != 0 && fn_80264810(q))) r = 1;
     }
     return r;
 }
 static inline u8 playing(S *s) {
     u8 r;
-    if (!s->f3c.b0) r = 0;
-    else if (s->trail_voice) r = qplay(*s->trail_voice, &s->trail_id);
+    if (!s->trail.active) r = 0;
+    else if (s->trail.channel) r = qplay(s->trail.channel->voice, &s->trail);
     else r = 0;
     return r;
 }
 extern "C" void Actbf_ExplosiveDeath_run_path_to_target(S *s) {
     float dx, dz;
-    if (s->trail_range != 0 && playing(s)) {
-        FxHandle_update(&s->trail_id, (&s->base.owner->pos.x));
+    if (s->trail.def != 0 && playing(s)) {
+        FxHandle_update(&s->trail, (&s->base.owner->pos.x));
     }
     {
         Character *e = s->base.owner;

@@ -6,41 +6,28 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct Effect;
-struct Emitter {
-    u32 playing;
-    char p4[0x78 - 4];
-    Effect *user;
-    char p7c[0x82 - 0x7c];
-    u16 particles;
-    u32 id;
-};
+#include "include/sound.h"
 extern "C" {
 extern float D_80360434[];
-u8 fn_80264810(Emitter *);
-void FxHandle_stop(Effect *);
-void FxHandle_play(Effect *, V3 *);
-void FxHandle_update(Effect *, V3 *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_stop(FxHandle *);
+void FxHandle_play(FxHandle *, V3 *);
+void FxHandle_update(FxHandle *, V3 *);
 }
-struct Effect {
-    u32 id;
-    void *kind;
-    Bits8 flags;
-    char p9[3];
-    Emitter **emitter;
-    /* does the emitter still work for this effect? */
-    u8 IsAlive(Emitter *e) const {
-        u32 mine = id;
+struct Effect : FxHandle {
+    /* does the voice still play this sound? */
+    u8 IsAlive(SoundVoice *e) const {
+        void *mine = sample;
         u8 alive = 0;
-        if (this == e->user && mine == e->id) {
-            if (e->particles != 0 || (e->playing != 0 && fn_80264810(e))) alive = 1;
+        if (this == e->owner && mine == e->sample) {
+            if (e->delay != 0 || (e->ax != 0 && fn_80264810(e))) alive = 1;
         }
         return alive;
     }
     u8 IsPlaying() const {
         u8 playing;
-        if (!flags.b0) playing = 0;
-        else if (emitter) playing = IsAlive(*emitter);
+        if (!active) playing = 0;
+        else if (channel) playing = IsAlive(channel->voice);
         else playing = 0;
         return playing;
     }
@@ -78,13 +65,13 @@ extern "C" void Actbf_ExplosiveDeath_run_wild(Actbf_ExplosiveDeath *w) {
         w->state = 3;
         return;
     }
-    if (w->trail.kind != 0) {
+    if (w->trail.def != 0) {
         if (!w->trail.IsPlaying()) {
             FxHandle_stop(&w->trail);
             FxHandle_play(&w->trail, &(*(V3 *)&w->base.owner->pos));
         }
     }
-    if (w->trail.kind != 0) {
+    if (w->trail.def != 0) {
         if (w->trail.IsPlaying()) FxHandle_update(&w->trail, &(*(V3 *)&w->base.owner->pos));
     }
     Character *f = w->base.owner;

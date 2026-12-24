@@ -4,11 +4,10 @@
    as in 801ede30; the entity uid as in character_generated.h. yaw_changed is set with every new yaw (8001001c). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "include/sound.h"
 #include "match/anim_clip.h"
-typedef struct { u32 stream; char p4[0x78 - 4]; void *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } Q;
-typedef struct { u32 id; u32 range; Bits8 flags; char p9[3]; Q **voice; } H;
 typedef struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; } Skeleton;
-typedef struct { ActivityData base; Character *target; u32 target_uid; int flamethrower; int steam; int sparks; float time; char reach[4]; int step; H sound; } O;
+typedef struct { ActivityData base; Character *target; u32 target_uid; int flamethrower; int steam; int sparks; float time; char reach[4]; int step; FxHandle sound; } O;
 typedef struct { float x0, x4, x8, xc, x10; } DT;
 extern DT D_80360434;
 extern char D_803af484[];
@@ -20,10 +19,10 @@ u8 is_fire_lane_clear(Character *, float, float, Character *, void *);
 void Actc0_FlameAttack_warn_in_aim(O *);
 u8 Actc0_FlameAttack_burn_in_front(O *);
 void *SoundEvents_PickSound(void *, int);
-void fn_801806ac(H *, void *);
-void FxHandle_play(H *, V3 *);
-void FxHandle_stop(H *);
-u8 fn_80264810(Q *);
+void fn_801806ac(FxHandle *, void *);
+void FxHandle_play(FxHandle *, V3 *);
+void FxHandle_stop(FxHandle *);
+u8 fn_80264810(SoundVoice *);
 int Flamethrowers_Start(void *, Character *);
 int Steams_Start(void *, V3 *, int, Character *, V3 *, float);
 void Flamethrowers_Stop(void *, int *);
@@ -40,15 +39,15 @@ static inline void setang(Character *p, float a) {
     if (p->yaw != a) p->yaw_changed = 1;
     p->yaw = a;
 }
-static inline u8 valid(H *h) {
-    if (!h->flags.b0) return 0;
-    if (h->voice) {
-        Q *q = *h->voice;
+static inline u8 valid(FxHandle *h) {
+    if (!h->active) return 0;
+    if (h->channel) {
+        SoundVoice *q = h->channel->voice;
         void *me = h;
-        u32 id = h->id;
+        void *id = h->sample;
         u8 ok = 0;
-        if (me == q->owner && id == q->handle) {
-            if (q->busy || (q->stream && fn_80264810(q))) ok = 1;
+        if (me == q->owner && id == q->sample) {
+            if (q->delay || (q->ax && fn_80264810(q))) ok = 1;
         }
         return ok;
     }
@@ -88,11 +87,11 @@ void Actc0_FlameAttack_Update(O *o) {
         }
         o->time += D_80360434.x4;
         if (o->time > 0.333f && fabsf_ptr(&t) < 0.7853982f && is_fire_lane_clear(o->base.owner, 0.925f, tgt, o->target, o->reach)) {
-            if (o->sound.range == 0) {
+            if (o->sound.def == 0) {
                 void *s = SoundEvents_PickSound(D_803af484, 0x11);
                 if (s) fn_801806ac(&o->sound, s);
             }
-            if (o->sound.range && !valid(&o->sound)) FxHandle_play(&o->sound, &(*(V3 *)&o->base.owner->pos));
+            if (o->sound.def && !valid(&o->sound)) FxHandle_play(&o->sound, &(*(V3 *)&o->base.owner->pos));
             o->flamethrower = Flamethrowers_Start(sda_m69c0 + 0x148, o->base.owner);
             {
                 V3 v;
@@ -131,7 +130,7 @@ void Actc0_FlameAttack_Update(O *o) {
         if (o->sparks != -1) WorldSparks_StopSoftly(sda_m69c0 + 0x1f8, &o->sparks);
     case 4:
         setang(o->base.owner, k);
-        if (o->sound.range && valid(&o->sound)) FxHandle_stop(&o->sound);
+        if (o->sound.def && valid(&o->sound)) FxHandle_stop(&o->sound);
         break;
     }
 }

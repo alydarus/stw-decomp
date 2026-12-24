@@ -42,6 +42,8 @@ static inline f32 My_sqrtf(f32 x) {
     }
 }
 struct Vector { float x, y, z, w; };
+#define SOUND_VEC Vector
+#include "include/sound.h"
 struct Point {
     float x, y, z;
     void Difference(const Vector &b, Vector &r) const {
@@ -55,39 +57,15 @@ struct Point {
 };
 struct Matrix { float m[4][4]; };
 /* a voice of the sound system */
-struct Voice {
-    char p0[0x48];
-    Vector at;
-    int flags;
-    float volume;
-    char p60[4];
-    float pitch;
-    char p68[8];
-    float min_distance;
-    float range;
-    char p78[0x82 - 0x78];
-    u16 delay;    /* frames until the start */
-    char p84[4];
-    void *sample;
-};
 extern "C" {
-void SoundVoice_ApplyLevel(Voice *);
-void SlideVolumeTo__5VoiceFff(Voice *, float, float);
-void SoundStream_Play(Voice *, void *sample, int);
+void SoundVoice_ApplyLevel(SoundStream *);
+void SlideVolumeTo__5VoiceFff(SoundStream *, float, float);
+void SoundStream_Play(SoundStream *, void *sample, int);
 }
-struct Channel {
-    Voice *voice;
-    float priority;
-};
 /* a channel may be missing */
-static inline void Adjust(Channel *c, float a, float b) {
+static inline void Adjust(SoundStreamChannel *c, float a, float b) {
     if (c) SlideVolumeTo__5VoiceFff(c->voice, a, b);
 }
-struct Sample {
-    void *id;
-    int x4;
-    Sample *next;
-};
 struct Random { int state; };
 extern "C" {
 int Rng_percent(Random *);           /* 0 to 99 */
@@ -97,7 +75,7 @@ static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x 
 extern "C" {
 extern u8 sda_m6cbd;          /* sound is on */
 extern u8 sda_m6dba;          /* sound is paused */
-extern Channel **sda_m6db0;
+extern SoundStreamChannel **sda_m6db0;
 extern Random sda_m6630;
 extern Matrix D_8044ac18;     /* the camera */
 }
@@ -123,37 +101,14 @@ static inline float CameraDistance(const Vector &at) {
     float zz = to->z * to->z;
     return My_sqrtf(zz + (xx + yy));
 }
-struct SoundTrigger {
-    Channel *channel;
-    u8 chance;    /* percent; 100 always */
-    u8 x5a : 1, played : 1, x5c : 6;
-    u8 samples;
-    char p7;
-    Sample *sample;
-    char pc[4];
-    void *chosen;
-    int type;
-    float priority;
-    char p1c[4];
-    float range_sq;
-    float min_distance;
-    float delay;
-    float falloff;    /* of the priority */
-    int flags;
-    float volume;
-    char p38[8];
-    float fade_in;    /* frames */
-    void *Pick(int n) {
-        Sample *s = sample;
-        int i = 0;
-        for (; s; s = s->next) {
-            if (i == n) return s->id;
-            i++;
-        }
-        return 0;
+static inline void *Pick(SampleNode *s, int n) {
+    int i = 0;
+    for (; s; s = s->next) {
+        if (i == n) return s->sample;
+        i++;
     }
-    void Play(const Vector &at, int type);
-};
+    return 0;
+}
 void SoundTrigger::Play(const Vector &at, int kind) {
     if (sda_m6cbd && samples) {
         if (!sda_m6dba) {
@@ -163,21 +118,21 @@ void SoundTrigger::Play(const Vector &at, int kind) {
             else if (c >= Rng_percent(&sda_m6630)) go = 1;
             else go = 0;
             if (go) {
-                Voice *voice = 0;
+                SoundStream *voice = 0;
                 float rank;
-                chosen = Pick(Rng_int(&sda_m6630, samples - 1));
+                sample = Pick(first, Rng_int(&sda_m6630, samples - 1));
                 if (0.0f != falloff) rank = priority - falloff * CameraDistance(at);
                 else rank = priority;
                 if (channel) {
                     /* the DOL has this block twice, for a held channel and for none (0x8017f82c and 0x8017f878) */
-                    type = kind;
+                    group = kind;
                     switch (kind) {
                     case 4: channel = sda_m6db0[0]; break;
                     case 3: channel = sda_m6db0[1]; break;
                     }
                     if (channel) voice = channel->voice;
                 } else {
-                    type = kind;
+                    group = kind;
                     switch (kind) {
                     case 4: channel = sda_m6db0[0]; break;
                     case 3: channel = sda_m6db0[1]; break;
@@ -187,7 +142,7 @@ void SoundTrigger::Play(const Vector &at, int kind) {
                 if (voice) {
                     channel->priority = rank;
                     voice->min_distance = min_distance;
-                    voice->range = My_sqrtf(range_sq);
+                    voice->range = My_sqrtf(range_squared);
                     voice->pitch = 0.0f;
                     voice->volume = volume;
                     SoundVoice_ApplyLevel(voice);
@@ -195,13 +150,13 @@ void SoundTrigger::Play(const Vector &at, int kind) {
                     SoundVoice_ApplyLevel(voice);
                     voice->delay = Round(delay);
                     Adjust(channel, fade_in, volume);
-                    voice->at = at;
-                    void *id = chosen;
-                    voice->sample = id;
+                    voice->place = at;
+                    void *id = sample;
+                    voice->stream = id;
                     if (voice->delay == 0) SoundStream_Play(voice, id, 0);
                 }
             }
         }
-        played = 1;
+        started = 1;
     }
 }

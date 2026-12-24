@@ -18,25 +18,7 @@ struct Mtx44_80264100 {
 struct Vec3_80264100 {
     f32 x, y, z;
 };
-
-struct Voice3D_80264100 {
-    u8 p0[0x20];
-    f32 bearing;
-    f32 elevation;
-    f32 gain;
-    f32 doppler;
-    s32 updated;
-    u8 p34[0x44 - 0x34];
-    f32 last_dist;
-    Vec3_80264100 where;
-    u8 p54[4];
-    u32 mode;
-    u8 p5c[4];
-    f32 range;
-    f32 velocity;
-    u8 p68[8];
-    f32 ref_dist;
-};
+#include "include/sound.h"
 
 extern "C" u8 D_8044ac18[];
 extern "C" f32 sda_m7b58;
@@ -44,14 +26,14 @@ extern "C" void fn_80264fc4(Mtx44_80264100 *dst, void *src);
 extern "C" void PSMTXMultVec(Mtx44_80264100 *m, Vec3_80264100 *src, Vec3_80264100 *dst);
 extern "C" double atan(double x);
 
-extern "C" void SoundVoice_UpdatePosition(Voice3D_80264100 *vc)
+extern "C" void SoundVoice_UpdatePosition(SoundVoice *vc)
 {
     Mtx44_80264100 view;
     Vec3_80264100 rel;
     f32 bear, elev;
 
     fn_80264fc4(&view, D_8044ac18);
-    PSMTXMultVec(&view, &vc->where, &rel);
+    PSMTXMultVec(&view, (Vec3_80264100 *)&vc->place, &rel);
     if (rel.z > 0.0f) {
         if (rel.x > 0.0f) {
             bear = (f32)atan(rel.x / rel.z);
@@ -69,24 +51,24 @@ extern "C" void SoundVoice_UpdatePosition(Voice3D_80264100 *vc)
     }
     f32 zz = rel.z * rel.z;
     f32 dist = My_sqrtf(zz + (rel.x * rel.x + rel.y * rel.y));
-    f32 vel = vc->velocity;
+    f32 vel = vc->pitch;
     if (vel > 0.0f)
         vel = 2.0f * vel;
     f32 shift = sda_m7b58 * vel;
-    if (vc->mode & 0x1000)
-        shift += vc->last_dist - dist;
-    vc->last_dist = dist;
-    f32 g = vc->ref_dist;
+    if (vc->flags & 0x1000)
+        shift += vc->last_distance - dist;
+    vc->last_distance = dist;
+    f32 g = vc->min_distance;
     g = dist / g;
     if (g < 1.0f)
         g = 1.0f;
-    if (vc->range > 0.0f)
-        g /= vc->range;
+    if (vc->level > 0.0f)
+        g /= vc->level;
     else
         g = 1000.0f;
     vc->bearing = -bear;
     vc->elevation = elev;
-    vc->gain = g;
-    vc->doppler = shift;
+    vc->attenuation = g;
+    vc->pitch_shift = shift;
     vc->updated = 1;
 }

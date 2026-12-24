@@ -2,6 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "include/sound.h"
 
 /* SoundGrid_Update: battlefield cell / crowd-cluster update.
  * - C++ with a real virtual call: the DOL loads the vtable into r12 (lwz r12,0xb0(r12) at 0x801820bc).
@@ -26,10 +27,8 @@ typedef struct {
 typedef struct {
     u8 has[5]; u8 group[5]; char pa[2]; f32 cnt[5]; V4 sum[5]; V2 g[5]; u8 humans[5], skeletons[5], undead[5], barbarians[5];
 } GridCell;
-typedef struct { char p[0x34]; f32 volume; } SoundDef3D;
 struct C;
-typedef struct { void *ax; char p4[0x58]; f32 volume; char p60[0x18]; struct C *owner; char p7c[6]; u16 delay; void *sample; } Voice;
-typedef struct C { void *sample; SoundDef3D *def; BF8 f8; char p9[3]; Voice **channel; } C;    /* a sound handle */
+typedef struct C { void *sample; SoundDef3D *def; BF8 f8; char p9[3]; SoundChannel3D *channel; } C;    /* an FxHandle; its flag byte is copied as a whole below */
 typedef struct {
     int enabled, width, height, nodes, half_width, half_height, x18; f32 small_threshold, medium_threshold; int x24; u32 cells_per_update; u32 max_characters;
     f32 merge_distance_sq; V2 neighbour[4];
@@ -55,8 +54,8 @@ extern void FxHandle_update(C *, V4 *);
 extern void FxHandle_play(C *, V4 *);
 extern void FxHandle_stop(C *);
 extern void SoundGrid_MergeArea(GridCell *, u32, GridCell *, W *);
-extern void SoundVoice_ApplyLevel(Voice *);
-extern u8 fn_80264810(Voice *);
+extern void SoundVoice_ApplyLevel(SoundVoice *);
+extern u8 fn_80264810(SoundVoice *);
 extern int __cvt_fp2unsigned(f32);
 }
 static inline u8 Valid(const C *c) {
@@ -64,7 +63,7 @@ static inline u8 Valid(const C *c) {
     if (!c->f8.b7) {
         r = 0;
     } else if (c->channel) {
-        Voice *o = *c->channel;
+        SoundVoice *o = c->channel->voice;
         void *sample;
         r = 0;
         sample = c->sample;
@@ -98,7 +97,7 @@ static inline void Attach(C *c, Source *b, V4 *v, u32 *pe) {
     fn_801806ac(c, SoundTables_Pick(b->event, 0));
     FxHandle_play(c, v);
     if (c->channel) {
-        Voice *o = *c->channel;
+        SoundVoice *o = c->channel->voice;
         o->volume = 0.0f;
         SoundVoice_ApplyLevel(o);
     }
@@ -508,13 +507,13 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                                 d->def = c->def;
                                 d->f8 = c->f8;
                                 d->channel = c->channel;
-                                if (d->channel) (*d->channel)->owner = d;
+                                if (d->channel) d->channel->voice->owner = d;
                                 Attach(c, b, &v, pe);
                             }
                         }
                     }
                     if (c->channel) {
-                        Voice *o = *c->channel;
+                        SoundVoice *o = c->channel->voice;
                         f32 cur = o->volume;
                         f32 mx = c->def->volume;
                         f32 nv = cur;
@@ -530,7 +529,7 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                         FxHandle_update(c, &v);
                     }
                     if (d->channel) {
-                        Voice *o = *d->channel;
+                        SoundVoice *o = d->channel->voice;
                         f32 t = o->volume - d->def->volume / w->fade_out;
                         if (t > 0.0f) {
                             o->volume = t;
@@ -544,7 +543,7 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                     }
                 } else {
                     if (c->channel) {
-                        Voice *o = *c->channel;
+                        SoundVoice *o = c->channel->voice;
                         f32 t = o->volume - c->def->volume / w->fade_out;
                         if (t <= 0.0f) {
                             o->volume = 0.0f;
@@ -560,7 +559,7 @@ extern "C" void SoundGrid_Update(W *w, f32 *pos) {
                         }
                     }
                     if (d->channel) {
-                        Voice *o = *d->channel;
+                        SoundVoice *o = d->channel->voice;
                         f32 t = o->volume - d->def->volume / w->fade_out;
                         if (t <= 0.0f) {
                             o->volume = 0.0f;

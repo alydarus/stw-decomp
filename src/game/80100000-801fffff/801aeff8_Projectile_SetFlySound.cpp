@@ -6,12 +6,12 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct Handle { int x0, sound; u8 x8 : 1, x8b : 7; int xc; };
-extern "C" void FxHandle_attach_by_id(Handle *, int sound, int);    /* plays a sound */
+#include "include/sound.h"
+extern "C" void FxHandle_attach_by_id(FxHandle *, int sound, int);    /* plays a sound */
 struct Projectile {
     char p0[0x4c];
-    Handle sound;
-    Handle *second;
+    FxHandle sound;
+    FxHandle *second;
     int kind;
     u8 flaming : 1, x64b : 7;
 };

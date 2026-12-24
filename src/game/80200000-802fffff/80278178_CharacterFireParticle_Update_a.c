@@ -29,7 +29,7 @@ int CharacterFireParticle_Update_a(Spark *s, V3 *push, const void *table, u8 ful
         if (s->phase > 0xf00)
             s->phase -= 0xf00;
         h = s->h;
-        SpriteSheet_GetFrameRect(table, s->phase >> 8, rect_at(&h->buf->x100, h->idx));
+        SpriteSheet_GetFrameRect(table, s->phase >> 8, rect_at(&h->buf->uv, h->idx));
     }
     return 1;
 }

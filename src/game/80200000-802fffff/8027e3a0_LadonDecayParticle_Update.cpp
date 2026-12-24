@@ -12,6 +12,7 @@
 /* GC 8027e3a0 wraps the particle angle by 255, rounds it and stores the result in the
    indexed byte at buffer +0x180. 8027b080 confirms the array follows the 16 colours. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 struct V3 {
     f32 x, y, z;
@@ -51,7 +52,7 @@ struct Particle {
     f32 spin;
     f32 ang;
     V3 vel;
-    u32 handle;
+    SpriteRef handle;
 };
 
 struct System {
@@ -64,11 +65,11 @@ extern f32 sda_m7524;
 void PageTable_RemoveUse(char *bank, Entry *e);
 }
 
-static inline Entry *entry_of(u32 h) { return (Entry *)(h & ~0x40000000); }
+static inline Entry *entry_of(SpriteRef h) { return SPRITE_REF_GET(Entry, h); }
 
 extern "C" int LadonDecayParticle_Update(Particle *p, u8 spin, System *s, f32 dt)
 {
-    if (p->handle & 0x40000000) {
+    if (SPRITE_REF_IS_USED(p->handle)) {
         Entry *e = entry_of(p->handle);
         e->buf->slot[e->idx].p += p->vel * dt;
         if (spin) {
@@ -82,14 +83,14 @@ extern "C" int LadonDecayParticle_Update(Particle *p, u8 spin, System *s, f32 dt
             v.x *= 0.9f;
             v.z *= 0.9f;
             p->vel = v - V3(0.0f, 9.82f * sda_m7524, 0.0f);
-            if (--p->life <= 0 && (p->handle & 0x40000000)) {
+            if (--p->life <= 0 && (SPRITE_REF_IS_USED(p->handle))) {
                 Entry *f = entry_of(p->handle);
                 Slot *q = &f->buf->slot[f->idx];
                 if (q->w != 0xffffffff) {
                     q->w = 0xffffffff;
                     PageTable_RemoveUse(s->bank, f);
                 }
-                p->handle &= ~0x40000000;
+                SPRITE_REF_CLEAR_USED(p->handle);
             }
         }
     }

@@ -7,7 +7,7 @@ void SkeletalGibPiece_Init(O *o, const V4 *a, const V3 *b, const C4 *c, f32 k, f
 {
     M44 m;
     store_transform_inputs(o, a, b, k, s);
-    o->x70 = u;
+    o->spin = u;
     Matrix_from_euler(&m, s, s, s);
     scale_rows(&m, k);
     store_matrix_and_colour(o, &m, a, c);

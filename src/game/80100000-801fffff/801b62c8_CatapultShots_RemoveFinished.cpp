@@ -1,5 +1,5 @@
 /* 801b62c8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CatapultShots_RemoveFinished; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* Projectile (O), emitter (M), sound (H) and voice (R) named as in the constructor 801bb320 of the same file. incoming (+0x5fd) is
+/* Projectile (O), emitter (M), sound (FxHandle) and voice (SoundVoice) named as in the constructor 801bb320 of the same file. incoming (+0x5fd) is
    raised by 80040aac for the target of a new projectile. */
 //CPP
 #include "match/ctx.h"
@@ -9,9 +9,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct H H;
-typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
-struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
+#include "include/sound.h"
 struct O;
 struct P40 {
     virtual void d0();
@@ -88,7 +86,7 @@ struct P40 {
 typedef struct O O;
 struct O {
     char p0[0x30]; O *next; O *previous; char p38[0x40 - 0x38]; P40 *owner; Character *unit; char p48[0x4c - 0x48];
-    H sound; H *sound2; char p60[0x64 - 0x60];
+    FxHandle sound; FxHandle *sound2; char p60[0x64 - 0x60];
     u8 r64 : 5; u8 landed : 1; u8 r64b : 2;
     char p65[0x68 - 0x65]; int state; char p6c[0x70 - 0x6c]; int effect; s8 slot;
 };
@@ -101,21 +99,21 @@ extern "C" {
 u8 SpriteEffectsManager_IsValidHandle(void *, int);
 void SpriteEffectsManager_StopEffect(void *, int *, int);
 void Lights_TurnOff(void *, s8);
-u8 fn_80264810(R *);
-void FxHandle_stop(H *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_stop(FxHandle *);
 void SoundSystem_PlayAt(int, O *, int);
 void Grid_Blast(void *, O *, float, int, V3 *, int, void *, int);
 }
-static inline u8 Valid(H *h) {
+static inline u8 Valid(FxHandle *h) {
     u8 ok;
-    if (!h->on) {
+    if (!h->active) {
         ok = 0;
-    } else if (h->voice) {
-        R *r = *h->voice;
-        u32 id = h->id;
+    } else if (h->channel) {
+        SoundVoice *r = h->channel->voice;
+        void *id = h->sample;
         ok = 0;
-        if (h == r->owner && id == r->handle) {
-            if (r->busy != 0 || (r->stream != 0 && fn_80264810(r))) ok = 1;
+        if (h == r->owner && id == r->sample) {
+            if (r->delay != 0 || (r->ax != 0 && fn_80264810(r))) ok = 1;
         }
     } else {
         ok = 0;
@@ -147,8 +145,8 @@ static inline void Rel(M *m, O *o, void *pool) {
         o->previous->next = o->next;
         if (o->next) o->next->previous = o->previous;
     }
-    if (o->sound.range && Valid(&o->sound)) FxHandle_stop(&o->sound);
-    if (o->sound2 && o->sound2->range && Valid(o->sound2)) FxHandle_stop(o->sound2);
+    if (o->sound.def && Valid(&o->sound)) FxHandle_stop(&o->sound);
+    if (o->sound2 && o->sound2->def && Valid(o->sound2)) FxHandle_stop(o->sound2);
     o->landed = 0;
     sda13_m6948--;
     o->next = m->free;

@@ -76,21 +76,7 @@ struct Class_v8032e4c4 : EntityInterface {
     u8 p1b4[4];
     int muzzle_index;
 };
-struct Stream {
-    u32 x0;
-    u8 gap4[0x74];
-    void *link;
-    u8 gap7c[6];
-    u16 active;
-    u32 id;
-};
-struct Sound {
-    u32 sample;    /* 801806ac */
-    void *def;
-    Flags8 flags;
-    u8 gap9[3];
-    Stream **channel;
-};
+#include "include/sound.h"
 struct SceneLighting;
 
 extern "C" {
@@ -106,13 +92,13 @@ void Ent_BALLISTA3_StartReload(Class_v8032e4c4 *v);
 void Ent_BALLISTA3_SetFireHeld(Class_v8032e4c4 *v, bool on);
 u8 Ent_BALLISTA3_CanFire(Class_v8032e4c4 *v);
 void Ent_BALLISTA3_Fire(Class_v8032e4c4 *v);
-void FxHandle_update(Sound *s, const V4 *at);
+void FxHandle_update(FxHandle *s, const V4 *at);
 void SoundSystem_PlayAt(int kind, const V4 *at, int variant);
 void *SoundTables_Pick(int kind, int col);
-void fn_801806ac(Sound *s, void *id);
-u8 fn_80264810(Stream *s);
-void FxHandle_stop(Sound *s);
-void FxHandle_play(Sound *s, const V4 *at);
+void fn_801806ac(FxHandle *s, void *id);
+u8 fn_80264810(SoundVoice *s);
+void FxHandle_stop(FxHandle *s);
+void FxHandle_play(FxHandle *s, const V4 *at);
 int Grid_StepRay(void *o, const V4 *start, const V4 *dir, V4 *out);
 void Order_UseBallista_Fire(GrabState *g, const V4 *d);
 void EffectSet_update_beam(char *o, Character *f, const V4 *start, const V4 *from, const V4 *to);
@@ -126,16 +112,16 @@ void Character_SetOrder(Character *f, void *target, u8 flag);
 void Order_UseBallista_UpdatePlayer(GrabState *g);
 }
 
-static inline u8 playing(Sound *h)
+static inline u8 playing(FxHandle *h)
 {
-    if (h->flags.f80 == 0)
+    if (h->active == 0)
         return 0;
     if (h->channel != 0) {
-        Stream *s = *h->channel;
-        u32 serial = h->sample;
+        SoundVoice *s = h->channel->voice;
+        void *serial = h->sample;
         u8 yes = 0;
-        if (h == s->link && serial == s->id) {
-            if (s->active != 0 || (s->x0 != 0 && fn_80264810(s)))
+        if (h == s->owner && serial == s->sample) {
+            if (s->delay != 0 || (s->ax != 0 && fn_80264810(s)))
                 yes = 1;
         }
         return yes;
@@ -192,7 +178,7 @@ struct GrabState {
     u8 pulling_back;
     f32 pull_back;
     u8 p88[0xd0 - 0x88];
-    Sound fire_sound, blocked_sound, turn_sound;
+    FxHandle fire_sound, blocked_sound, turn_sound;
     f32 fire_sound_time;    /* from then on the fire sound may start */
 
     void release() {

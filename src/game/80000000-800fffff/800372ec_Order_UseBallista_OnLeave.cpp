@@ -14,8 +14,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 #define V8 virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
 struct VB { V8 };
-struct Q { u32 x0; char p4[0x78 - 4]; void *link; char p7c[0x82 - 0x7c]; u16 active; u32 id; };
-struct H { u32 sample; void *def; Bits8 flags; char p9[3]; Q **channel; };    /* 801806ac */
+#include "include/sound.h"
 struct Ct { virtual void w0(); virtual void w1(); virtual void w2(); virtual void w3(); virtual void w4(); virtual void w5(); virtual void w6(); virtual void w7();
     virtual void w8(); virtual void w9(); virtual void w10(); virtual void w11(); virtual void w12(); virtual void w13(); virtual void w14(); virtual void w15();
     virtual void w16(); virtual void w17(); virtual void w18(); virtual void w19(); virtual void w20(); virtual void w21(); virtual void w22(); virtual void w23();
@@ -28,7 +27,7 @@ struct Order_UseBallista { virtual void w0(); virtual void w1(); virtual void w2
     virtual void w24(); virtual void w25(); virtual void w26(); virtual void w27(); virtual void w28(); virtual void w29(); virtual void w30(); virtual void w31();
     virtual void w32(); virtual void w33(); virtual void w34(); virtual void w35();
     char p4[0x20 - 4]; Character *owner; char p24[0x5c - 0x24]; Ct *ballista; u8 by_player; char p61[3]; u32 killzone_id; char p68[0x70 - 0x68]; void *killzone;
-    char p74[0xd0 - 0x74]; H fire_sound; char pe0[0xf0 - 0xe0]; H turn_sound;
+    char p74[0xd0 - 0x74]; FxHandle fire_sound; char pe0[0xf0 - 0xe0]; FxHandle turn_sound;
     void OnLeave(void *);
 };
 extern "C" {
@@ -46,19 +45,19 @@ void Activities_StartBallistaGetOff(Bits8 *, Ct *);
 void CameraState_LeaveSpecialMode(void *);
 int Ent_BALLISTA3_GetDismountText(Ct *);
 void Remove__8MessagesFiUii(void *, int, int, int);
-u8 fn_80264810(Q *);
-void FxHandle_stop(H *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_stop(FxHandle *);
 void Ent_BALLISTA3_Dismount(Ct *, void *);
 }
-static inline u8 valid(H *h) {
-    if (!h->flags.b0) return 0;
+static inline u8 valid(FxHandle *h) {
+    if (!h->active) return 0;
     if (h->channel) {
-        Q *q = *h->channel;
+        SoundVoice *q = h->channel->voice;
         void *me = h;
-        u32 id = h->sample;
+        void *id = h->sample;
         u8 ok = 0;
-        if (me == q->link && id == q->id) {
-            if (q->active || (q->x0 && fn_80264810(q))) ok = 1;
+        if (me == q->owner && id == q->sample) {
+            if (q->delay || (q->ax && fn_80264810(q))) ok = 1;
         }
         return ok;
     }

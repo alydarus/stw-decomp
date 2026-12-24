@@ -10,59 +10,40 @@
 /* Names: the script parser 801841fc and the callback 80186b84 (the DOL's own argument order), FxHandle_play 80180b20, which
    uses each of them, and SoundVoices_Claim3D 8015f37c, which gives up the voice of the least priority. */
 #include "match/ctx.h"
+#define SOUND_BIT bool    /* the DOL stores the comparison without a mask */
+#include "include/sound.h"
 
-struct SampleRecord;
 extern "C" {
 extern u8 sda_m6cbd;
 extern const char D_8032e2b0[];
 extern const char D_802feb78[];
 void *Memory_Alloc(u32 size, const char *file, const char *name, int line, u32 align);
-SampleRecord *SoundSample_Load(const char *name, int mode);
+void *SoundSample_Load(const char *name, int mode);
 }
 
-struct Node {
-    SampleRecord *value;
-    Node *prev;
-    Node *next;
-    Node(SampleRecord *v, Node *after) : value(v), prev(after), next(0) {}
+/* a node from the heap of this file */
+struct NewNode : SampleNode {
+    NewNode(void *s, SampleNode *p) : SampleNode(s, p) {}
     void *operator new(unsigned long n) { return Memory_Alloc(n, D_8032e2b0, D_802feb78 + 0x172, 0x33, 4); }
 };
-
-struct Chain {
-    Node *first;
-    Node *last;
-    u8 size;
-    bool enabled : 1, b40 : 1, b20 : 1;
-    u8 b1f : 5;
-    u8 chance;
-    char pb;
-    f32 range_sq;
-    f32 min_distance;
-    f32 delay;          /* frames before the start: goes to +0x82 of the voice, which 802643a0 counts down */
-    f32 doppler;
-    int flags;
-    f32 priority, falloff, pitch_low, pitch_high, volume_low, volume;
-
-    void append(SampleRecord *v) {
-        if (last) {
-            Node *n = new Node(v, last);
-            last->next = n;
-            last = n;
-        } else {
-            Node *n = new Node(v, 0);
-            first = n;
-            last = n;
-        }
-        size++;
+static inline void Append(SoundDef3D *to, void *sample) {
+    if (to->last) {
+        SampleNode *n = new NewNode(sample, to->last);
+        to->last->next = n;
+        to->last = n;
+    } else {
+        SampleNode *n = new NewNode(sample, 0);
+        to->first = n;
+        to->last = n;
     }
-};
-
-extern "C" void SoundDef3D_Init(f32 min_distance, f32 max_distance, f32 doppler, f32 priority, f32 falloff, f32 pitch_low, f32 pitch_high, f32 volume_low, Chain *c, const char *name,
-                            u8 chance, int enabled, u8, int, int flags, f32 volume, f32 delay) {
+    to->samples++;
+}
+extern "C" void SoundDef3D_Init(f32 min_distance, f32 max_distance, f32 doppler, f32 priority, f32 falloff, f32 pitch_low, f32 pitch_high, f32 volume_low, SoundDef3D *c, const char *name,
+                            u8 chance, int x2a0, u8, int, int flags, f32 volume, f32 delay) {
     if (sda_m6cbd) {
-        c->size = 0;
-        c->append(SoundSample_Load(name, 1));
-        c->range_sq = max_distance * max_distance;
+        c->samples = 0;
+        Append(c, SoundSample_Load(name, 1));
+        c->range_squared = max_distance * max_distance;
         c->min_distance = min_distance;
         c->doppler = doppler;
         c->falloff = falloff;
@@ -74,6 +55,6 @@ extern "C" void SoundDef3D_Init(f32 min_distance, f32 max_distance, f32 doppler,
         c->volume_low = volume_low;
         c->volume = volume;
         c->delay = delay;
-        c->enabled = enabled != 0;
+        c->b0 = x2a0 != 0;
     }
 }

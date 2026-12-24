@@ -3,8 +3,8 @@
  * GC 8015ea68 calls __cvt_fp2unsigned. The guard at 8015ea6c..8015ea84 matches the local static in 8015a5d4.
  * GC 8015ea90..8015eaac tests the two flags in order, as does Xbox 0x222ef..0x222f5.
  * GC 8015eb04 and 8015eb68 test only the low byte of 80147320 and 80264810 respectively.
- * Link::playing appears twice (Xbox 0x2243d and 0x2245e call 0x16430). Link::active also tests on, as in 8015a5d4.
- * Unset read at GC 8015ec50: clearing the Link bit preserves seven bits of an unset stack byte, as at Xbox 0x22493..0x224aa.
+ * Playing appears twice (Xbox 0x2243d and 0x2245e call 0x16430). Active also tests on, as in 8015a5d4.
+ * Unset read at GC 8015ec50: clearing the active bit preserves seven bits of an unset stack byte, as at Xbox 0x22493..0x224aa.
  * GC 8017fd84 stores the item at +4 and 8017fee8..8017fef4 dereferences it. Table::pick follows 801596c4 and 8015e8dc.
  * GC 802060ec and 8020612c forward the seed and, for the latter, a bound to 8007c150 and 8007c1dc.
  * GC 8015ecd8..8015ed04 copies a 64-byte result from a temporary. GC 8016071c saves the destination in r31.
@@ -13,7 +13,7 @@
  * GC 8015ee9c forms the link before the tests. Matched 8015a5d4 also uses a local for tests and the member for both calls.
  * GC reuses r27 at 8015ef28 and 8015ef68. Xbox recomputes at 0x2260d and reuses at 0x2273b. The reference spelling is inferred.
  * GC 8015f004..8015f1bc expands 80159da8 for 0x7e. Xbox 0x2236b calls 0x21610, which calls 0x15700 as does 0x224b2.
- * Stream4::active is false on both paths at GC 8015f074..8015f088 and 8015b544..8015b554. Stream8 tests +0x84 at 8015f108.
+ * IsStarting of a SoundTrigger is false on both paths at GC 8015f074..8015f088 and 8015b544..8015b554. that of a SoundTrigger2D tests +0x84 at 8015f108.
  * The two playing tests follow 8015b128. The four-component owner copy is at 8015ef48..8015ef64. */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -38,93 +38,60 @@ struct V3 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 
-struct Voice {
-    void *ax;            /* its AX voice, 0: silent */
-    char p4[0x58];
-    f32 volume;
-    char p60[0x18];
-    void *owner;
-    char p7c[6];
-    u16 delay;
-    union {
-        u32 owner_id;    /* one of a handle: the id of the handle */
-        u32 state;       /* a stream: 1 = still being prepared (8015b440) */
-    };
-    u32 stream_sample;
-};
-struct Ref { Voice *voice; };
-
-extern "C" u8 fn_80264810(Voice *);
-
-struct Link {
-    u32 id;
-    void *sound;
-    u8 on : 1;
-    Ref *ref;
-
-    Link() { id = 0; sound = 0; on = 0; ref = 0; }
-    u8 playing() {
-        if (ref) {
-            Voice *v = ref->voice;
-            u32 id = this->id;
-            u8 r = 0;
-            if (this == v->owner && id == v->owner_id &&
-                (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
-            return r;
-        }
-        return 0;
-    }
-    u8 active() {
-        u8 r;
-        if (!on) {
-            r = 0;
-        } else if (ref) {
-            Voice *v = ref->voice;
-            u32 id = this->id;
-            r = 0;
-            if (this == v->owner && id == v->owner_id &&
-                (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
-        } else {
-            r = 0;
-        }
-        return r;
-    }
-};
-struct Mark { V4 pos; Link link; Character *owner; };
-
-struct Stream4 {
-    Ref *ref;
-    char p4[0xc];
-    u32 sample;
-    u8 active() { return ref ? false : false; }
-    u8 playing() {
+#include "include/sound.h"
+extern "C" u8 fn_80264810(SoundVoice *);
+/* whether the voice still plays the sound of the handle */
+template <class H> static inline u8 Playing(H *h) {
+    if (h->channel) {
+        SoundVoice *v = h->channel->voice;
+        void *sample = h->sample;
         u8 r = 0;
-        if (ref) {
-            Voice *v = ref->voice;
-            if (sample == v->stream_sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
-        }
+        if (h == v->owner && sample == v->sample &&
+            (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
         return r;
     }
-};
-struct Stream8 {
-    Ref *ref;
-    char p4[8];
-    u32 sample;
-    char p10[4];
-    f32 priority;
-    u8 active() { return ref ? ref->voice->state == 1 : false; }
-    u8 playing() {
-        u8 r;
-        if (ref) {
-            Voice *v = ref->voice;
-            r = 0;
-            if (sample == v->stream_sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
-        } else {
-            r = 0;
-        }
-        return r;
+    return 0;
+}
+static inline u8 Active(FxHandle *h) {
+    u8 r;
+    if (!h->active) {
+        r = 0;
+    } else if (h->channel) {
+        SoundVoice *v = h->channel->voice;
+        void *sample = h->sample;
+        r = 0;
+        if (h == v->owner && sample == v->sample &&
+            (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+    } else {
+        r = 0;
     }
+    return r;
+}
+struct NewHandle2D : FxHandle2D {
+    NewHandle2D() { sample = 0; def = 0; active = 0; channel = 0; }
 };
+struct Mark { V4 pos; FxHandle link; Character *owner; };
+static inline u8 IsStarting(SoundTrigger *s) { return s->channel ? false : false; }
+static inline u8 IsPlaying(SoundTrigger *s) {
+    u8 r = 0;
+    if (s->channel) {
+        SoundStream *v = s->channel->voice;
+        if (s->sample == v->stream && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+    }
+    return r;
+}
+static inline u8 IsStarting(SoundTrigger2D *s) { return s->channel ? s->channel->voice->sample == (void *)1 : false; }
+static inline u8 IsPlaying(SoundTrigger2D *s) {
+    u8 r;
+    if (s->channel) {
+        SoundStream *v = s->channel->voice;
+        r = 0;
+        if (s->sample == v->stream && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)))) r = 1;
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
 struct Flags7068 {
     u8 x0;
@@ -169,13 +136,13 @@ extern Flags7068 sda_m7068;
 extern u8 sda_m6cc0;
 extern u8 sda_m6cbf;
 extern u32 sda_m6c9c;
-extern Link *sda_m6c94;
+extern FxHandle2D *sda_m6c94;
 extern u8 sda_m6c88;
 extern u8 sda_m7e10;
 extern f32 sda_m6ce4;
 extern u32 sda_m6040;
-extern Stream4 *sda_m6d94;
-extern Stream8 *sda_m6d98;
+extern SoundTrigger *sda_m6d94;
+extern SoundTrigger2D *sda_m6d98;
 extern Slot **sda_m6db4;
 extern Slot **sda_m6dac;
 extern f32 sda_m8000;
@@ -197,36 +164,36 @@ void LgSnd_Update(void);
 void LgSnd_Resume(void);
 void LgSnd_Pause(void);
 u8 CameraShake_IsActive(void *);
-void FxHandle2D_play(Link *);
-void FxHandle2D_update(Link *);
-void FxHandle2D_stop(Link *);
-void SoundVoice_ApplyLevel(Voice *);
-void FxHandle2D_attach(Link *, void *);
+void FxHandle2D_play(FxHandle2D *);
+void FxHandle2D_update(FxHandle2D *);
+void FxHandle2D_stop(FxHandle2D *);
+void SoundVoice_ApplyLevel(SoundVoice *);
+void FxHandle2D_attach(FxHandle2D *, SoundDef2D *);
 M44 fn_80160700(void *);
 void SoundGrid_Update(void *, const V4 *);
 void Speech_tick_cooldown(void);
 void SoundStreams_Update(void);
 void AnimSounds_Update(Obj1c *);
-void FxHandle_stop(Link *);
-void FxHandle_update(Link *, const V4 *);
+void FxHandle_stop(FxHandle *);
+void FxHandle_update(FxHandle *, const V4 *);
 int Rng_percent(int *);
 void SoundVoice_Stop(void *);
-void SoundTrigger_Stop(Stream4 *);
-void SoundTrigger2D_Stop(Stream8 *);
-void SoundTrigger2D_Play(Stream8 *);
+void SoundTrigger_Stop(SoundTrigger *);
+void SoundTrigger2D_Stop(SoundTrigger2D *);
+void SoundTrigger2D_Play(SoundTrigger2D *);
 }
 
 static inline void play_80159da8(int k) {
-    Stream8 *s = 0;
+    SoundTrigger2D *s = 0;
     if (sda_m6cbd && k >= 0x7e && k < 0x80) {
-        s = (Stream8 *)sda_m6e40.pick(k - 0x7e, 0);
+        s = (SoundTrigger2D *)sda_m6e40.pick(k - 0x7e, 0);
     }
     if (s) {
-        if (sda_m6d94 && (sda_m6d94->active() || sda_m6d94->playing())) {
+        if (sda_m6d94 && (IsStarting(sda_m6d94) || IsPlaying(sda_m6d94))) {
             SoundTrigger_Stop(sda_m6d94);
             sda_m6d94 = 0;
         }
-        if (sda_m6d98 && (sda_m6d98->active() || sda_m6d98->playing())) {
+        if (sda_m6d98 && (IsStarting(sda_m6d98) || IsPlaying(sda_m6d98))) {
             SoundTrigger2D_Stop(sda_m6d98);
         }
         sda_m6d98 = s;
@@ -252,12 +219,12 @@ extern "C" void SoundSystem_Update(void) {
             if (sda_m6c9c) sda_m6c9c--;
             if (sda_m6c94) {
                 if (CameraShake_IsActive(D_803a871c)) {
-                    if (sda_m6c94->sound) {
-                        if (!sda_m6c94->playing()) FxHandle2D_play(sda_m6c94);
+                    if (sda_m6c94->def) {
+                        if (!Playing(sda_m6c94)) FxHandle2D_play(sda_m6c94);
                         FxHandle2D_update(sda_m6c94);
                     }
-                } else if (sda_m6c94->playing()) {
-                    Voice *v = sda_m6c94->ref->voice;
+                } else if (Playing(sda_m6c94)) {
+                    SoundVoice *v = sda_m6c94->channel->voice;
                     f32 vol = v->volume;
                     vol -= 0.01f;
                     if (vol <= 0.0f) {
@@ -266,10 +233,10 @@ extern "C" void SoundSystem_Update(void) {
                         v->volume = vol;
                         SoundVoice_ApplyLevel(v);
                     }
-                    Link link;
+                    NewHandle2D link;
                     void *item = sda_m6e50.pick(0x1a, 0);
                     if (item) {
-                        FxHandle2D_attach(&link, item);
+                        FxHandle2D_attach(&link, (SoundDef2D *)item);
                         FxHandle2D_play(&link);
                     }
                 }
@@ -308,9 +275,9 @@ extern "C" void SoundSystem_Update(void) {
             AnimSounds_Update(&D_803a912c[3]);
             LgSnd_Update();
             for (u32 i = 0; i < 24; i++) {
-                Link &link = D_803a8c10[i].link;
-                if (link.ref && link.on) {
-                    if (!link.active()) {
+                FxHandle &link = D_803a8c10[i].link;
+                if (link.channel && link.active) {
+                    if (!Active(&link)) {
                         FxHandle_stop(&D_803a8c10[i].link);
                         D_803a8c10[i].owner = 0;
                     } else {

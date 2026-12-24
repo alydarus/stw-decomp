@@ -12,13 +12,13 @@ typedef struct E { char p0[0xc]; int id; char p10[0x5c - 0x10]; } E;
 typedef struct B { char p0[4]; int id; char p8[0x1e0 - 8]; } B;
 typedef struct O {
     char p0[8];
-    int x8;
-    int xc;
-    int x10;
-    E *x14;
-    B *x18;
-    E **x1c;
-    B **x20;
+    int trail_capacity;
+    int glows_used;
+    int trails_used;
+    E *glow;
+    B *trail;
+    E **glow_order;
+    B **trail_order;
 } O;
 
 static inline int *id_of(E *e) { return &e->id; }
@@ -26,9 +26,9 @@ extern "C" s32 PickupTrail_AttachToGlow(B *b, E *e);
 
 extern "C" void PickupPool_AttachTrail(O *o, int k)
 {
-    if (o->x10 < o->x8 && *id_of(&o->x14[k]) == -1) {
-        PickupTrail_AttachToGlow(o->x20[o->x10], &o->x14[k]);
-        *id_of(&o->x14[k]) = o->x20[o->x10]->id;
-        o->x10++;
+    if (o->trails_used < o->trail_capacity && *id_of(&o->glow[k]) == -1) {
+        PickupTrail_AttachToGlow(o->trail_order[o->trails_used], &o->glow[k]);
+        *id_of(&o->glow[k]) = o->trail_order[o->trails_used]->id;
+        o->trails_used++;
     }
 }

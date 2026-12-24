@@ -77,13 +77,7 @@ inline void *operator new(unsigned long size, Heap *heap, const char *file, int 
     return Memory_Alloc(size, heap, file, line, align);
 }
 
-/* helper created on demand, 0x10 bytes */
-struct Helper {
-    int x0, x4;
-    u8 on : 1;
-    int xc;
-    Helper() { x0 = 0; x4 = 0; on = 0; xc = 0; }
-};
+#include "include/sound.h"
 
 struct Slot {
     char p0[0x68];
@@ -101,7 +95,11 @@ extern "C" SlotTables D_80359ce0;
 extern "C" char D_8035b330[];
 extern "C" char D_8038d280[];
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
-extern "C" void FxHandle_attach_by_id(Helper *, int, int);
+/* helper created on demand */
+struct Helper : FxHandle {
+    Helper() { sample = 0; def = 0; active = 0; channel = 0; }
+};
+extern "C" void FxHandle_attach_by_id(FxHandle *, int, int);
 
 struct B0 {
     char p0[0x40];

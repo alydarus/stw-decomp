@@ -112,7 +112,7 @@ struct PackedFile {
 };
 typedef struct Str { char *p; } Str;
 struct BF { u8 b7 : 1; u8 r : 7; };
-typedef struct A10 { int x0, x4; BF b8; int xc; } A10;
+#include "include/sound.h"
 typedef struct A8 { int x0, x4; } A8;
 
 extern char D_803af43c[];
@@ -124,7 +124,7 @@ extern int D_803a92b8[4];
 extern float sda_m6ccc, sda_m6cc8, sda_m8000, sda_m6cd4, sda_m6cd0;
 extern int sda_m6ff8;
 extern u8 sda_m6cbc, sda_m6cbd;
-extern A10 *sda_m6c94;
+extern FxHandle2D *sda_m6c94;
 extern A8 *sda_m6d88;
 extern void *sda_m6d84;
 extern "C" {
@@ -146,7 +146,7 @@ void Load__8QueueSetFv(char *);
 void fn_801885f4(void);
 void SoundScript_LoadCharacter(u32);
 void fn_801887ec(void);
-void FxHandle2D_attach_by_id(A10 *, int, int);
+void FxHandle2D_attach_by_id(FxHandle2D *, int, int);
 void Load__9RageMusicFv(void *);
 void *WeaponReverbs_ctor(void *);
 void Load__13WeaponReverbsFv(void *);
@@ -232,12 +232,12 @@ extern "C" void Sound_LoadLevel(void) {
         }
         fn_801887ec();
         {
-            A10 *a = (A10 *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+            FxHandle2D *a = (FxHandle2D *)Memory_Alloc(0x10, D_8032e2c8, "GC_HW2_Release_Prefix.h", 0x33, 4);
             if (a) {
-                a->x0 = 0;
-                a->x4 = 0;
-                a->b8.b7 = 0;
-                a->xc = 0;
+                a->sample = 0;
+                a->def = 0;
+                a->active = 0;
+                a->channel = 0;
             }
             sda_m6c94 = a;
             FxHandle2D_attach_by_id(a, 0x63, 0);

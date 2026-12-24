@@ -19,6 +19,7 @@
    time: stops at 0.2. alpha_scale: 8024d4c4 multiplies the speed by it for the alpha. end_size: size 8024d4c4 gives a
    sprite as it slows down. sprites: the two Sprite records of the pool (8024c8f8). */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 template <class T, int N> struct Arr { T m[N]; T &operator[](int i) { return m[i]; } };
 struct V3 { f32 x, y, z; };
@@ -26,10 +27,10 @@ struct V4 { V3 p; u32 w; };
 struct C4 { u8 r, g, b, a; };
 struct Buf { V4 pos[16]; int x100[16]; C4 col[16]; };
 struct Em { Buf *buf; u16 x4; u16 idx; };
-struct Pt { V3 v; u32 xc;
-    Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); } };
-struct O { V3 p; u32 xc; V3 q; f32 x1c;
-    Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); } };
+struct Pt { V3 v; SpriteRef sprite;
+    Em *em() { return SPRITE_REF_GET_LIVE(Em, sprite); } };
+struct O { V3 p; SpriteRef sprite; V3 q; f32 x1c;
+    Em *em() { return SPRITE_REF_GET_LIVE(Em, sprite); } };
 struct T0 { f32 x0; f32 x4; f32 x8; };
 struct Sprite { char p[0x1c]; };
 struct S {
@@ -67,11 +68,11 @@ extern "C" u8 BangEffect_Update(S *s, u8 flag, f32 dt) {
         if (BangParticle_Update(&s->pts[i], t, s->end_size, s->alpha_scale, dt, flag, s->x8)) r = 1;
     }
     if (s->x0) {
-        if (!(s->pts[0].xc & 0x40000000) && s->pts[0].em()->buf->col[s->pts[0].em()->idx].a < 0x3c) {
-            s->pts[0].xc |= 0x40000000;
+        if (!SPRITE_REF_IS_USED(s->pts[0].sprite) && s->pts[0].em()->buf->col[s->pts[0].em()->idx].a < 0x3c) {
+            SPRITE_REF_SET_USED(s->pts[0].sprite);
             for (j = 0; j < 2; j++) {
                 Pt *p = &s->pts[j * 8];
-                if (p->xc & 0x80000000) {
+                if (SPRITE_REF_IS_LIVE(p->sprite)) {
                     u8 v = Rng_range(&sda_m6630, 0x37, 0x4b);
                     C4 c = { v, v, v, 1 };
                     Em *ke = s->pts[j].em();

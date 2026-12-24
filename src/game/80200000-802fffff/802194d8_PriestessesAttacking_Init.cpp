@@ -58,20 +58,20 @@ inline void PriestessAttack::setup(int i) {
     targetSpeed[2] = 0.0f;
     targetSpeed[1] = 0.0f;
     targetSpeed[0] = 0.0f;
-    for (j = 0; j < 10; j++) ((J *)((char *)beam + j * sizeof(J)))->life = 0;
+    for (j = 0; j < 10; j++) ((J *)beam)[j].life = 0;
     setp(&core.p, D_80359ce0 + 0x18, 0x38);
     core.flag = 1;
     setp(&shell.p, D_80359ce0 + 0x18, 0x37);
     shell.flag = 1;
     for (j = 0; j < 4; j++) {
-        ((*(I *)((char *)charm + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x39));
-        (*(I *)((char *)charm + (j) * (int)sizeof(I))).flag = 1;
+        (((I *)charm)[j].p = *Table_get_word(D_80359ce0 + 0x18, 0x39));
+        ((I *)charm)[j].flag = 1;
     }
     for (j = 0; j < 10; j++) {
-        ((*(J *)((char *)beam + (j) * (int)sizeof(J))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
-        (*(J *)((char *)beam + (j) * (int)sizeof(J))).flag = 1;
-        ((*(I *)((char *)glow + (j) * (int)sizeof(I))).p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
-        (*(I *)((char *)glow + (j) * (int)sizeof(I))).flag = 1;
+        (((J *)beam)[j].p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
+        ((J *)beam)[j].flag = 1;
+        (((I *)glow)[j].p = *Table_get_word(D_80359ce0 + 0x18, 0x3a));
+        ((I *)glow)[j].flag = 1;
     }
 }
 void PriestessesAttacking::Init(int n) {

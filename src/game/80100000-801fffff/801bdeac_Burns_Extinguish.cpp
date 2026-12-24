@@ -9,7 +9,7 @@
 #include "match/G3/hnd.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
-extern "C" void FxHandle_play(H *, void *);
+extern "C" void FxHandle_play(FxHandle *, void *);
 struct VoicePool { char p0[0x14]; };
 struct EffectManager { char p0[0x134]; VoicePool voices; };
 extern "C" void Character_TakeBurnDamage(Character *, short, void *, unsigned char);
@@ -24,7 +24,7 @@ struct Burn {
     u16 screamIn;
     u8 x1a;
     int over;
-    H flame;
+    FxHandle flame;
 };
 struct Burns {
     Burn burn[170];
@@ -46,21 +46,21 @@ extern "C" void Burns_Extinguish(Burns *t, Character *key) {
                 CharacterFires_Stop(&g->voices, &r);
             }
             e->who->flags239.b6 = 0;
-            if (e->flame.obj) FxHandle_stop(&e->flame);
-            if (e->flame.obj) FxHandle_stop(&e->flame);
+            if (e->flame.def) FxHandle_stop(&e->flame);
+            if (e->flame.def) FxHandle_stop(&e->flame);
             {
                 int k;
                 int j;
                 for (j = i; j < (k = t->count - 1); j++) {
                     Burn *n = &t->burn[j + 1];
                     Burn *d;
-                    if (n->flame.obj) FxHandle_stop(&n->flame);
+                    if (n->flame.def) FxHandle_stop(&n->flame);
                     d = &t->burn[j];
                     *d = *n;
-                    if (d->flame.obj && d->over == 0) FxHandle_play(&d->flame, (&d->who->pos.x));
+                    if (d->flame.def && d->over == 0) FxHandle_play(&d->flame, (&d->who->pos.x));
                 }
-                void **lastObject = &t->burn[k].flame.obj;
-                if (*lastObject) FxHandle_stop(&e->flame);
+                SoundDef3D **last = &t->burn[k].flame.def;
+                if (*last) FxHandle_stop(&e->flame);
             }
             t->count--;
             return;

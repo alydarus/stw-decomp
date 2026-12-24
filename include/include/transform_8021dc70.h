@@ -17,11 +17,11 @@ typedef struct O {
     C4 col;
     char p10[4];
     M44 mtx;
-    V4 v54;
-    V3 v64;
-    f32 x70;
-    f32 x74;
-    f32 x78;
+    V4 pos;
+    V3 velocity;
+    f32 spin;
+    f32 scale;
+    f32 angle;
 } O;
 M44 *Matrix_from_euler(M44 *m, f32 x, f32 y, f32 z);
 static inline void set_colour(O *o, C4 v)
@@ -47,15 +47,15 @@ static inline void scale_rows(M44 *m, f32 k)
 
 static inline void store_transform_inputs(O *o, const V4 *a, const V3 *b, f32 k, f32 s)
 {
-    o->v54.x = a->x;
-    o->v54.y = a->y;
-    o->v54.z = a->z;
-    o->v54.w = a->w;
-    o->x74 = k;
-    o->x78 = s;
-    o->v64.x = b->x;
-    o->v64.y = b->y;
-    o->v64.z = b->z;
+    o->pos.x = a->x;
+    o->pos.y = a->y;
+    o->pos.z = a->z;
+    o->pos.w = a->w;
+    o->scale = k;
+    o->angle = s;
+    o->velocity.x = b->x;
+    o->velocity.y = b->y;
+    o->velocity.z = b->z;
 }
 
 static inline void store_matrix_and_colour(O *o, M44 *m, const V4 *a, const C4 *c)

@@ -45,7 +45,7 @@ extern "C" void Burns_ExtinguishSoon(Burns *burns, Character *who, f32 unused)
             burn->end = s + D_80360434.now;
             burn->screamIn = 0;
             H *flame = &burn->flame;
-            if (flame->obj)
+            if (flame->def)
                 FxHandle_stop(flame);
             SoundSystem_PlayCharacterSound(burn->who, 0x1f, -1);
             return;

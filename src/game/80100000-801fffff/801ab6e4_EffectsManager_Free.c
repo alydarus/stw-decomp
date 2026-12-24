@@ -1,9 +1,14 @@
 /* EffectsManager_Free @ 801ab6e4  EXACT GC/2.7 -O4,s (hand) - worker B */
-#include "match/ctx.h"
-extern char D_80323258[];
-extern char D_802FA6D1[];
-void *Memory_Alloc(s32, char *, char *, s32, s32);
-//@ 801ab6e4 EffectsManager_Free
-void CharacterEffects_Free(char *);
-void WorldEffects_Free(char *);
-void EffectsManager_Free(char *p) { *(f32 *)p = 0.0f; CharacterEffects_Free(p + 4); WorldEffects_Free(p + 0x188); }
+#include "include/shared/types.h"
+typedef struct EffectsManager {
+    f32 x0;
+    char character_effects[0x184];
+    char world_effects[1];      /* 0x188 */
+} EffectsManager;
+void CharacterEffects_Free(void *);
+void WorldEffects_Free(void *);
+void EffectsManager_Free(EffectsManager *effects) {
+    effects->x0 = 0.0f;
+    CharacterEffects_Free(effects->character_effects);
+    WorldEffects_Free(effects->world_effects);
+}

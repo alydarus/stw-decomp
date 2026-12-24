@@ -19,9 +19,9 @@ struct Burn {
     u16 screamIn;
     u8 flags;
     int over;
-    H flame;
+    FxHandle flame;
 };
-extern "C" void FxHandle_play(H *, void *);
+extern "C" void FxHandle_play(FxHandle *, void *);
 
 struct Burns {
     Burn burn[170];
@@ -32,21 +32,21 @@ struct Burns {
     void removeAt(int index)
     {
         Burn *removed = &burn[index];
-        if (removed->flame.obj)
+        if (removed->flame.def)
             FxHandle_stop(&removed->flame);
 
         int last;
         for (int j = index; j < (last = count - 1); j++) {
             Burn *next = &burn[j + 1];
-            if (next->flame.obj)
+            if (next->flame.def)
                 FxHandle_stop(&next->flame);
             Burn *dest = &burn[j];
             *dest = *next;
-            if (dest->flame.obj && dest->over == 0)
+            if (dest->flame.def && dest->over == 0)
                 FxHandle_play(&dest->flame, &dest->who->pos);
         }
-        H *tail = &burn[last].flame;
-        if (tail->obj)
+        FxHandle *tail = &burn[last].flame;
+        if (tail->def)
             FxHandle_stop(&burn[index].flame);
         count--;
     }
@@ -78,7 +78,7 @@ extern "C" void Spread__5BurnsFP9Character(Burns *burns, Character *who)
             else
                 CharacterEffects_StopGassed(&sda13_m69c0->x4, burn->who);
             burn->who->flags239.b7 = 0;
-            if (burn->flame.obj)
+            if (burn->flame.def)
                 FxHandle_stop(&burn->flame);
             burns->removeAt(i);
             return;

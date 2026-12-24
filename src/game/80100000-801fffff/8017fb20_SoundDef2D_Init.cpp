@@ -2,6 +2,8 @@
 //CPP
 /* Names: as in SoundDef3D_Init 8018027c; the values come from the script parser 801841fc by way of 80185384. */
 #include "match/ctx.h"
+#define SOUND_BIT bool    /* the DOL stores the comparison without a mask */
+#include "include/sound.h"
 
 typedef unsigned long size_t;
 extern "C" char D_8032e2b0[];
@@ -16,39 +18,24 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_8032e2b0, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-struct SampleNode {
-    void *sample; SampleNode *prev; SampleNode *next;
-    SampleNode(void *s, SampleNode *p) : sample(s), prev(p), next(0) {}
-    SampleNode(void *s) : sample(s), prev(0), next(0) {}
-};
-struct SoundDef2D {
-    SampleNode *head; SampleNode *tail;
-    u8 count;
-    bool b9 : 1;    /* value of script operation 42 */
-    u8 chance;
-    char pb;
-    float doppler;
-    int flags;
-    float priority, pitch_low, pitch_high, volume_low, volume, delay;
-};
 extern "C" u8 sda_m6cbd;
 extern "C" void *SoundSample_Load(const char *, int);
 extern "C" void SoundDef2D_Init(float doppler, float priority, float pitch_low, float pitch_high, float volume_low, float volume, float delay,
-                                SoundDef2D *def, const char *name, u8 chance, int op42, int unused1, int unused2, int flags) {
+                                SoundDef2D *def, const char *name, u8 chance, int x2a0, int unused1, int unused2, int flags) {
     if (sda_m6cbd) {
         void *sample;
-        def->count = 0;
+        def->samples = 0;
         sample = SoundSample_Load(name, 0);
-        if (def->tail) {
-            SampleNode *n = new SampleNode(sample, def->tail);
-            def->tail->next = n;
-            def->tail = n;
+        if (def->last) {
+            SampleNode *n = new SampleNode(sample, def->last);
+            def->last->next = n;
+            def->last = n;
         } else {
-            SampleNode *n = new SampleNode(sample);
-            def->head = n;
-            def->tail = n;
+            SampleNode *n = new SampleNode(sample, 0);
+            def->first = n;
+            def->last = n;
         }
-        def->count++;
+        def->samples++;
         def->doppler = doppler;
         def->priority = priority;
         def->chance = chance;
@@ -58,6 +45,6 @@ extern "C" void SoundDef2D_Init(float doppler, float priority, float pitch_low, 
         def->volume_low = volume_low;
         def->volume = volume;
         def->delay = delay;
-        def->b9 = op42 != 0;
+        def->b0 = x2a0 != 0;
     }
 }

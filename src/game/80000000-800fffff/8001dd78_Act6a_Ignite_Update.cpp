@@ -12,7 +12,7 @@ typedef float f32;
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; };
 struct Character;
 struct Impact { virtual void v0(); };
-struct FxHandle { int x0; void *effect; };
+#include "include/sound.h"
 extern "C" char D_803AF484[];
 extern "C" Character *sda13_m7708;    /* the player's character */
 extern "C" void *SoundEvents_PickSound(void *, int);

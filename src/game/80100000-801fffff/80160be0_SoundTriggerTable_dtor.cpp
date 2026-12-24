@@ -8,33 +8,25 @@ extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 extern "C" void __destroy_new_array(void *array, void (*destroy)(void *, int));      /* __destroy_new_array */
 extern "C" void __dt__16SoundTriggerCellFv(void *list, int);                                /* destructor of List */
-struct Node { void *x0; void *x4; Node *next; };
-struct List {
-    Node *head;
-    Node *next;
-    u8 x8;
+#include "include/sound.h"
+struct List : SoundTableCell {
     void Clear() {
-        while (head) {
-            next = head->next;
-            Memory_Free(head);
-            head = next;
+        while (first) {
+            last = first->next;
+            Memory_Free(first);
+            first = last;
         }
-        head = 0;
-        next = 0;
-        x8 = 0;
+        first = 0;
+        last = 0;
+        count = 0;
     }
 };
-struct Table {
-    u16 width;
-    u16 height;
-    List *lists;
-};
-extern "C" Table *SoundTriggerTable_dtor(Table *table, short del) {
+extern "C" SoundTable *SoundTriggerTable_dtor(SoundTable *table, short del) {
     if (table) {
-        for (u16 i = 0; i < table->width; i++) {
-            for (u16 j = 0; j < table->height; j++) table->lists[j + i * table->height].Clear();
+        for (u16 i = 0; i < table->rows; i++) {
+            for (u16 j = 0; j < table->columns; j++) ((List *)table->cells)[j + i * table->columns].Clear();
         }
-        __destroy_new_array(table->lists, __dt__16SoundTriggerCellFv);
+        __destroy_new_array(table->cells, __dt__16SoundTriggerCellFv);
         if (del > 0) Memory_Free(table);
     }
     return table;

@@ -10,9 +10,8 @@ typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; };
-struct FxHandle;
+#include "include/sound.h"
 extern "C" void FxHandle_stop(FxHandle *);
-struct FxHandle { int x0; void *effect; };
 struct Act6a_Ignite : Activity {    /* vtable 0x8031191C */
     char p10[0x2c];
     FxHandle fx;
@@ -21,6 +20,6 @@ struct Act6a_Ignite : Activity {    /* vtable 0x8031191C */
     virtual ~Act6a_Ignite();
 };
 Act6a_Ignite::~Act6a_Ignite() {
-    if (fx.effect) FxHandle_stop(&fx);
+    if (fx.def) FxHandle_stop(&fx);
     owner->flags236.b5 = 0;
 }

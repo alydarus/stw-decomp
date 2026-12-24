@@ -7,12 +7,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
-
-typedef struct H {
-    u32 id;
-    void *obj;
-    char p8[8];
-} H;
+#include "include/sound.h"
 
 typedef struct Burn {
     Character *who;
@@ -24,7 +19,7 @@ typedef struct Burn {
     short screamIn;
     char p1a[2];
     int over;
-    H flame;
+    FxHandle flame;
 } Burn;
 
 typedef struct Burns {
@@ -49,7 +44,7 @@ struct World {
 
 extern struct World *sda13_m69c0;
 extern void CharacterEffects_StopGassed(struct S_801abeac *, Character *);
-extern void FxHandle_stop(H *);
+extern void FxHandle_stop(FxHandle *);
 
 void Burns_StopGassedEffects(Burns *burns, Burn *burn)
 {
@@ -59,6 +54,6 @@ void Burns_StopGassedEffects(Burns *burns, Burn *burn)
         CharacterEffects_StopGassed(&sda13_m69c0->x4, burn->who);
 
     burn->who->flags239.b7 = 0;
-    if (burn->flame.obj)
+    if (burn->flame.def)
         FxHandle_stop(&burn->flame);
 }

@@ -1,6 +1,7 @@
 /* 801ff408 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SparkParticle_update */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 // Moves one particle of a trail: position += velocity * dt, then a downward pull (weight) and drag on the velocity; the alpha follows the
 // ground speed. Gives the particle back and returns 0 when the alpha has reached zero. Types as in 801ff21c (which
@@ -25,13 +26,13 @@ extern "C" f32 sda_m7528;    // time of one frame: 1 / frames per second (Video_
 
 struct Trail {
     f32 vx, vy, vz;
-    u32 handle;
-    Block *Get() const { return (Block *)(handle & ~0x40000000); }
-    int Held() const { return handle & 0x40000000; }
+    SpriteRef handle;
+    Block *Get() const { return SPRITE_REF_GET(Block, handle); }
+    bool Held() const { return SPRITE_REF_IS_USED(handle) != 0; }
     void Release(Pool *pool) {
         if (Held()) {
             Get()->Free();
-            handle &= ~0x40000000;
+            SPRITE_REF_CLEAR_USED(handle);
             PageTable_RemoveUse(pool->xc, Get());
         }
     }

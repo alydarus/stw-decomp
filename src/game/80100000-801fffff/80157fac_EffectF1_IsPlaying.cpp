@@ -7,6 +7,7 @@
  * Virtual layout and its evidence: see the header of 801572ec. */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -24,15 +25,6 @@ struct Effect {    /* vtable 0x803250D4 */
     virtual u8 IsPlaying();
     Effect *next;
 };
-/* script entry of the effect (ListF of 0x8018383c); field names as in 0x80157420 */
-struct Entry {
-    u32 index;    /* row of the stream table, used at 0x801577fc */
-    u8 b0 : 1, always : 1;
-    char p5[0x10 - 5];
-    u32 group;
-    char p14[0x1c - 0x14];
-    f32 volume, fade, rangeSq;
-};
 extern "C" {
 extern u32 D_803a9240[];    /* for each sound group: the index of the stream it plays */
 u8 SoundStreams_IsPlaying(u32 group);
@@ -40,7 +32,7 @@ u8 SoundStreams_IsStarting(u32 group);
 }
 static inline u32 PlayingIndex(u32 group) { return D_803a9240[group]; }
 struct EffectF1 : Effect {    /* vtable 0x80324F6C */
-    Entry *entry;
+    SoundRecord *entry;
 };
 extern "C" u8 EffectF1_IsPlaying(EffectF1 *o) {
     if (o->entry) {

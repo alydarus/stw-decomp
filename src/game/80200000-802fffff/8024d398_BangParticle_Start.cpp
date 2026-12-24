@@ -14,6 +14,7 @@
 /* Item of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c).
    uv: the rectangles 8019a8f8 writes (80249b30). random_byte: a random byte for each sprite. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 template <class T, int N> struct Arr {
     T m[N];
@@ -29,16 +30,15 @@ struct Em {
     u16 idx;
     u32 &w() { return buf->pos[idx].w; }
 };
-struct O { V3 p; u32 xc; };
+struct O { V3 p; SpriteRef sprite; };
 
 extern "C" int sda_m6630;
 extern "C" int Rng_range(int *seed, int lo, int hi);
 extern "C" void SpriteSheet_GetFrameRect(void *t, int n, int *out);
 
 extern "C" void BangParticle_Start(O *o, const V3 *v, const V3 *p, const C4 *c, void *q) {
-    o->xc &= 0x3fffffff;
-    o->xc |= 0x80000000;
-    Em *e = (Em *)((o->xc & 0x3fffffff) | 0x80000000);
+    SPRITE_REF_RESET_LIVE(o->sprite);
+    Em *e = SPRITE_REF_GET_LIVE(Em, o->sprite);
     o->p = *p;
     SpriteSheet_GetFrameRect(q, Rng_range(&sda_m6630, 0, 3), &e->buf->uv[e->idx]);
     e->buf->pos[e->idx].p = *v;

@@ -7,30 +7,19 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Link;
-struct Stream {
-    u32 references;
-    char p4[0x74];
-    Link *link;
-    char p7c[6];
-    u16 active;
-    u32 id;
-};
-extern "C" u8 fn_80264810(Stream *);
-struct Link {
-    u32 id;
-    u32 kind;    /* 0: none */
-    u8 started : 1;
-    Stream **stream;
+#include "include/sound.h"
+extern "C" u8 fn_80264810(SoundVoice *);
+struct Link : FxHandle {
     /* same body as in 8002a824 */
     u8 IsAlive() {
         u8 alive;
-        if (!started) {
+        if (!active) {
             alive = 0;
-        } else if (stream) {
-            Stream *s = *stream;
-            u32 i = id;
+        } else if (channel) {
+            SoundVoice *v = channel->voice;
+            void *mine = sample;
             alive = 0;
-            if (this == s->link && i == s->id && (s->active || (s->references && fn_80264810(s)))) alive = 1;
+            if (this == v->owner && mine == v->sample && (v->delay || (v->ax && fn_80264810(v)))) alive = 1;
         } else {
             alive = 0;
         }
@@ -66,7 +55,7 @@ struct Plasma {
     Link sound;
     int x74c;
     void StopSound() {
-        if (sound.kind && sound.IsAlive()) FxHandle_stop(&sound);
+        if (sound.def && sound.IsAlive()) FxHandle_stop(&sound);
         x74c = 0;
     }
 };

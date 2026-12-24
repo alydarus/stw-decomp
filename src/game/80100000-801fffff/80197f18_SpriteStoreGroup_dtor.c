@@ -1,14 +1,23 @@
 /* SpriteStoreGroup_dtor @ 80197f18  EXACT GC/2.7 -O4,s (hand) - worker B */
-#include "match/ctx.h"
+#include "match/sprite_store.h"
 extern void __dt__10SpritePageFv();
 void Memory_Free(void *);
 void __destroy_new_array(void *, void *);
-char *__dt__16SpriteStoreGroupFv(char *p, s16 f) {
-    if (p != NULL) {
-        if (*(void **)(p + 0x18) != 0) { __destroy_new_array(*(void **)(p + 0x18), __dt__10SpritePageFv); *(void **)(p + 0x18) = 0; }
-        if (*(void **)(p + 0x1C) != 0) { Memory_Free(*(void **)(p + 0x1C)); *(void **)(p + 0x1C) = 0; }
-        if (*(void **)(p + 0x14) != 0) { Memory_Free(*(void **)(p + 0x14)); *(void **)(p + 0x14) = 0; }
-        if (f > 0) Memory_Free(p);
+SpriteStoreGroup *__dt__16SpriteStoreGroupFv(SpriteStoreGroup *group, s16 free_it) {
+    if (group != NULL) {
+        if (group->slots != 0) {
+            __destroy_new_array(group->slots, __dt__10SpritePageFv);
+            group->slots = 0;
+        }
+        if (group->used_bits != 0) {
+            Memory_Free(group->used_bits);
+            group->used_bits = 0;
+        }
+        if (group->page_numbers != 0) {
+            Memory_Free(group->page_numbers);
+            group->page_numbers = 0;
+        }
+        if (free_it > 0) Memory_Free(group);
     }
-    return p;
+    return group;
 }

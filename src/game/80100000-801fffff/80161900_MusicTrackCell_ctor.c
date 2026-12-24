@@ -2,14 +2,10 @@
    Its address is taken at 0x8015fff0, in __sinit_b_8015f7dc_cpp. */
 #include "match/ctx.h"
 
-typedef struct {
-    int x0;
-    int x4;
-    u8 x8;
-} Object_80161900;
+#include "include/sound.h"
 
-void MusicTrackCell_ctor(Object_80161900 *p) {
-    p->x0 = 0;
-    p->x4 = 0;
-    p->x8 = 0;
+void MusicTrackCell_ctor(SoundTableCell *p) {
+    p->first = 0;
+    p->last = 0;
+    p->count = 0;
 }

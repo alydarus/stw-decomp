@@ -23,15 +23,15 @@ struct BankEntry { int refs; Handle *h; };
 struct Bank { u8 *live; BankEntry *entries; int count; int capacity; };
 struct Host { char p0[0xc]; Bank bank; };
 struct Ent {
-    void *x0;
-    u16 x4, x6, x8, xa, xc, xe;
+    void *source;
+    u16 smoke_count, flame_count, next_smoke, next_flame, frames, start_frames;
     V3 pos;
     char p1c[4];
     Arr<Chan, 5> ch;
     char pc0[8];
     Host *host;
     char pcc[4];
-    int xd0;
+    int styles;
 };
 
 extern "C" void PageTable_RemoveUse(Bank *, Handle *);
@@ -52,8 +52,8 @@ static inline void stop(Ent *e, int first)
         release(e, &e->ch[i], first, -1);
     for (i = 4; i < 5; i++)
         release(e, &e->ch[i], 0, -1);
-    e->x6 = 0;
-    e->x4 = 0;
+    e->flame_count = 0;
+    e->smoke_count = 0;
 }
 
 #endif

@@ -16,43 +16,31 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 #define NO_MESSAGE "+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++Failed to find a message??????\n"
-struct Stream {
-    u32 open;
-    char p4[0x78 - 4];
-    u32 *user;
-    char p7c[0x82 - 0x7c];
-    u16 playing;
-    u32 id;
-};
+#include "include/sound.h"
 extern "C" {
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
-u8 fn_80264810(Stream *);
-void FxHandle_stop(u32 *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_stop(FxHandle *);
 }
-/* whether the stream still plays the sound that this owner started on it */
-static inline u8 Playing(Stream *s, u32 *owner) {
-    u32 id = *owner;
+/* whether the voice still plays the sound that this owner started on it */
+static inline u8 Playing(SoundVoice *s, FxHandle *owner) {
+    void *id = owner->sample;
     u8 playing = 0;
-    if (owner == s->user && id == s->id) {
-        if (s->playing != 0 || (s->open != 0 && fn_80264810(s))) playing = 1;
+    if (owner == s->owner && id == s->sample) {
+        if (s->delay != 0 || (s->ax != 0 && fn_80264810(s))) playing = 1;
     }
     return playing;
 }
 /* one sound this activity has started */
-struct Sound {
-    u32 id;
-    u32 started;
-    Bits8 x8;
-    char p9[3];
-    Stream **stream;
+struct Sound : FxHandle {
     u8 Playing() {
-        if (!x8.b0) return 0;
-        if (stream) return ::Playing(*stream, &id);
+        if (!active) return 0;
+        if (channel) return ::Playing(channel->voice, this);
         return 0;
     }
     void Stop() {
-        if (started && Playing()) FxHandle_stop(&id);
+        if (def && Playing()) FxHandle_stop(this);
     }
 };
 struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };

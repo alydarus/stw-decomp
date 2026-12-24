@@ -6,7 +6,7 @@ typedef struct El { char p[0x1c]; float x1c; char pad[0x20]; } El;
 typedef struct Skeleton { char p[4]; int x4; char p8[0x61c]; u8 b624s[16]; } Skeleton;
 typedef struct O { char p[0x20]; Character *owner; char p24[0x39]; u8 b5d; } O;
 extern char D_803d8450[];
-extern void Activities_StartGetUp(void *);
+extern void Activities_StartGetUp(ActivityData *);
 extern float sda2_m42a8;
 static inline El *getm(Character *q, int c) {
     u8 idx;
@@ -25,7 +25,7 @@ void Order_DeathZombie_GetUp(O *o) {
             e->activity.data.flags.half.f1 = 1;
             e->activity.data.flags.half.f4 = 1;
             e->activity.data.flags.half.f11 = 1;
-            Activities_StartGetUp((char *)o->owner + 0x24c);
+            Activities_StartGetUp(&o->owner->activity.data);
         }
         o->b5d = 6;
     }

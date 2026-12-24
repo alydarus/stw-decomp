@@ -30,10 +30,7 @@ struct Character {
     char burn_slot[4];
 };
 struct Flags8 { u8 b[8]; };
-struct Link {    /* 0x801806ac links, 0x80180b20 places */
-    int x0;
-    void *x4;
-};
+#include "include/sound.h"
 struct Clock { float now; float step; float x8; };
 struct Random { int state; };
 extern "C" {
@@ -44,8 +41,8 @@ u8 Rage_is_active(void *);
 int CharacterFires_Start(char *, int, float, Character *, Flags8 *);    /* starts a sound */
 int Rng_int(Random *, int top);
 void *SoundTables_PickCharacterSound(Character *, int);
-void fn_801806ac(Link *, void *);
-void FxHandle_play(Link *, const void *);
+void fn_801806ac(FxHandle *, void *);
+void FxHandle_play(FxHandle *, const void *);
 void Highlight_StartDarken(void *);
 }
 struct Burn {
@@ -59,13 +56,12 @@ struct Burn {
     u8 x1a : 4, scream : 1, spread : 1, x1ae : 2;
     char p1b;
     int over;
-    Link flame;
-    char p28[8];
+    FxHandle flame;
     int Sound() { return sound; }
     void PickTone() { x1a = Rng_int(&sda_m6630, 8); }
     void Light(Character *c) { fn_801806ac(&flame, SoundTables_PickCharacterSound(c, 0x1d)); }
     void Place(const void *at) {
-        if (flame.x4) FxHandle_play(&flame, at);
+        if (flame.def) FxHandle_play(&flame, at);
     }
     void SetSound(int s) { sound = s; }
     void SetWho(Character *c) { who = c; }

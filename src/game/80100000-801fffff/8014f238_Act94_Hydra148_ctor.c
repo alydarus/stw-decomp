@@ -7,6 +7,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef float f32;
+#include "include/sound.h"
 typedef struct { char p[0x54]; struct Bits8 flags54; char p55[0x3d4 - 0x55]; void *look_target; } Q;
 typedef struct { char p[0x30c]; Q *q; } RQ;
 typedef struct { char p[0x2ec]; Character *head; char p2f0[0x30c - 0x2f0]; Q *head_entity; } RE;
@@ -30,10 +31,7 @@ typedef struct {
     int strike_count;
     s8 head_index;
     char p39[3];
-    int sound, sound_def;
-    struct Bits8 f44;
-    char p45[3];
-    int sound_channel;
+    FxHandle sound;
 } O;
 typedef struct { struct Bits8 b; } OB;
 extern char D_80311958[], D_80323a74[], D_803af484[];
@@ -43,7 +41,7 @@ R *HydraHeads_Get(void);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 void *SoundEvents_PickSound(char *, int);
-void fn_801806ac(int *, void *);
+void fn_801806ac(FxHandle *, void *);
 static inline void init(O *o, Character *a, int z, int one) {
     o->base.vtbl = D_80311958;
     o->base.flags.all = __rlwimi(o->base.flags.all, z, 13, 18, 18);
@@ -55,10 +53,10 @@ static inline void init(O *o, Character *a, int z, int one) {
     o->base.id = 0x94;
     o->base.vtbl = D_80323a74;
     o->target = 0;
-    o->sound = 0;
-    o->sound_def = 0;
-    o->f44.b0 = z;
-    o->sound_channel = 0;
+    o->sound.sample = 0;
+    o->sound.def = 0;
+    o->sound.active = z;
+    o->sound.channel = 0;
     a->state30c.b1 = one;
     ((OB *)o)->b.b2 = z;
     ((OB *)o)->b.b1 = z;
