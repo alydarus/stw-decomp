@@ -2,31 +2,29 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { char p[0x118]; float frame_time; } A;
-typedef struct { char p[0x3c]; Bits8 flags3c; } C;
-typedef struct O { char p[0x28]; A *manager; Character *host; C *targets; char p34[0x44 - 0x34]; int state; char p48[8]; float attack_timer; } O;
-extern void MeleeModule_roll_attack(O *, int);
-extern void MeleeModule_choose_state(O *);
-extern void MeleeModule_state_init(O *);
-extern u8 MeleeModule_state_counterstrike(O *);
-extern void fn_80142bbc(O *);
-extern u8 fn_80142c18(O *);
-extern void fn_80142d04(O *);
-extern u8 fn_80142d60(O *);
-extern u8 MeleeModule_check_bash(O *);
-extern void MeleeModule_state_attack(O *);
-extern void MeleeModule_state_post_bash(O *);
-extern u8 MeleeModule_state_wait_bash(O *);
-extern void MeleeModule_state_post_second_bash(O *);
-extern void MeleeModule_state_wait_bash_end(O *);
-extern u8 MeleeModule_state_target_down(O *);
-extern u8 MeleeModule_state_wait_on_ground(O *);
-extern void MeleeModule_set_state(O *, int);
-void MeleeModule_run_state(O *o) {
+#include "match/melee_module.h"
+extern void MeleeModule_roll_attack(MeleeModule *, int);
+extern void MeleeModule_choose_state(MeleeModule *);
+extern void MeleeModule_state_init(MeleeModule *);
+extern u8 MeleeModule_state_counterstrike(MeleeModule *);
+extern void fn_80142bbc(MeleeModule *);
+extern u8 fn_80142c18(MeleeModule *);
+extern void fn_80142d04(MeleeModule *);
+extern u8 fn_80142d60(MeleeModule *);
+extern u8 MeleeModule_check_bash(MeleeModule *);
+extern void MeleeModule_state_attack(MeleeModule *);
+extern void MeleeModule_state_post_bash(MeleeModule *);
+extern u8 MeleeModule_state_wait_bash(MeleeModule *);
+extern void MeleeModule_state_post_second_bash(MeleeModule *);
+extern void MeleeModule_state_wait_bash_end(MeleeModule *);
+extern u8 MeleeModule_state_target_down(MeleeModule *);
+extern u8 MeleeModule_state_wait_on_ground(MeleeModule *);
+extern void MeleeModule_set_state(MeleeModule *, int);
+void MeleeModule_run_state(MeleeModule *o) {
     u8 r;
-    o->attack_timer = o->attack_timer - o->manager->frame_time;
+    o->replan_timer = o->replan_timer - o->base.manager->frame_time;
     if (o->state == 9) {
-        if (!o->targets->flags3c.b0) {
+        if (!o->base.navigator->order_flags.b0) {
             MeleeModule_roll_attack(o, 0);
             MeleeModule_choose_state(o);
         } else {
@@ -79,7 +77,7 @@ void MeleeModule_run_state(O *o) {
             r = MeleeModule_state_wait_on_ground(o);
             break;
         case 18:
-            if (o->host->health.dist_sq > 25.0f) {
+            if (o->base.host->health.dist_sq > 25.0f) {
                 MeleeModule_set_state(o, 7);
                 r = 1;
             } else {

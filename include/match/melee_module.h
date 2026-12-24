@@ -31,8 +31,8 @@ typedef struct MeleeModule {
     s32 fixed_walk_dir;         /* 0x74 0: choose by the distance (80144b90); only ever 0 (80141be4) */
     u8 select_state;
     AIBits flags79;
-    s8 walk_pos;
-    s8 chosen_attack;
+    u8 walk_pos;
+    u8 chosen_attack;
     s32 walk_dir;
     f32 best_score;
     f32 attack_range;
