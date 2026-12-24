@@ -1,4 +1,4 @@
-/* 800e92ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800e92ec */
+/* 800e92ec EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DebugMenu_Open */
 //CPP
 #include "match/ctx.h"
 

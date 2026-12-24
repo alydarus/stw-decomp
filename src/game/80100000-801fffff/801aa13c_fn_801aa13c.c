@@ -1,5 +1,5 @@
 /* fn_801aa13c @ 801aa13c  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
-   Its address is taken at 0x801a9fdc, in fn_801a9f4c__4ClipFUsUsRC5Space. */
+   Its address is taken at 0x801a9fdc, in SampledClip_AddBox. */
 #include "match/ctx.h"
 
 typedef struct {

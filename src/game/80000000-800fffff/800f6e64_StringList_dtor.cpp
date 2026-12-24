@@ -1,4 +1,4 @@
-/* FUN_800f6e64 @ 800f6e64  EXACT with GC/2.7 -O4,s -str pool (clone of template t2.cpp @ 800f6e64) */
+/* StringList_dtor @ 800f6e64  EXACT with GC/2.7 -O4,s -str pool (clone of template t2.cpp @ 800f6e64) */
 #include "match/ctx.h"
 struct V { void *data; struct V *p; };
 extern "C" void clear__10StringListFv(V *);

@@ -1,4 +1,4 @@
-/* 800ce994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800ce994 */
+/* 800ce994 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Messages_ShowAllLines */
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;

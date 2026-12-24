@@ -1,4 +1,4 @@
-/* FUN_800fff8c @ 800fff8c  EXACT with GC/2.7 -O4,s -str pool (clone of template t2.cpp @ 800f6e64) */
+/* ActionPtrList_dtor @ 800fff8c  EXACT with GC/2.7 -O4,s -str pool (clone of template t2.cpp @ 800f6e64) */
 #include "match/ctx.h"
 struct V { void *data; struct V *p; };
 extern "C" void fn_80100018(V *);

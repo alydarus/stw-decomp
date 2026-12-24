@@ -1,4 +1,4 @@
-/* 801be3dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func fn_801be3dc; polished by gama20000 (AI-generated: GPT-6.3 Astra)
+/* 801be3dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G3 func Burns_StopGassed; polished by gama20000 (AI-generated: GPT-6.3 Astra)
  * GC 801bda40 supplies the Character and Burn layout. 801be180 sets b7 for over == 1.
  * 801be474 and 801be488 both call 8018109c. The subsequent shift matches 801bd728.
  * 801abeac takes the member at +4 and passes its list at +0xc0 to 8024a528 and 8024a6f4.

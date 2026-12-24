@@ -1,4 +1,4 @@
-/* FUN_800d2008 @ 800d2008 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
+/* MenuCaption_ctor @ 800d2008 EXACT GC/2.7 -O4,s -str pool (lin.py lifter) */
 /* Constructor of a line of text (8025316c). scale, text and handle: 800d2064. */
 #include "match/ctx.h"
 

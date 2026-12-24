@@ -1,4 +1,4 @@
-/* 801fd084 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_801fd084 */
+/* 801fd084 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func FireEffects_alloc_items */
 //CPP
 #include "match/ctx.h"
 

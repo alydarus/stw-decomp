@@ -1,4 +1,4 @@
-/* FUN_800746f4 @ 800746f4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
+/* Slot_dtor @ 800746f4  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by gama20000 (AI-generated: Gemini Neon, GPT-6.3 Astra) */
 /* Destructor for 0x68-byte Slot_800d874c (paired with 800c65b4 and 8007475c): restores embedded subobject vtable at +0x1c
    (derived D_80316CD0 then base D_80316CC4) before delete. */
 #include "match/ctx.h"

@@ -16,7 +16,7 @@
  * a third argument 0 that its body overwrites before any read (at 8009f07c; all three GC calls pass 0).
  * The allocation helper takes D_8031baa8 and the pooled name at D_802f48f0 + 0x172 with line 0x38, the same values
  * 8009f058 passes, written as pool offsets as the published 8027d904 does. Parser_ReadTextureInfo keeps its catalogue symbol
- * fn_8009bae8__FPvPcP1S, hence the record type name S. */
+ * Parser_ReadTextureInfo, hence the record type name S. */
 /* Review (GPT-6.2 Astra): Unset reads: 8009c8bc/f4 copy entry+0/+0x14 even for the new entry. On parser failure (8009bb90), 8019a9c4/c8/d0/d4 read four unset halfwords from the stack record. */
 #include "match/ctx.h"
 

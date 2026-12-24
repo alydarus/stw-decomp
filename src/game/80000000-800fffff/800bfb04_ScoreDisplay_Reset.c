@@ -1,4 +1,4 @@
-/* 800bfb04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800bfb04 */
+/* 800bfb04 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ScoreDisplay_Reset */
 /* Clears the score display (score_display.h) and gives its texts back. */
 #include "match/score_display.h"
 typedef struct { char p[0x109]; u8 x109; } S;

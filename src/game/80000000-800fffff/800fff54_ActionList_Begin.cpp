@@ -1,4 +1,4 @@
-/* FUN_800fff54 @ 800fff54  EXACT with GC/2.7 -O4,s -str pool (clone of template u1.cpp @ 800f60cc) */
+/* ActionList_Begin @ 800fff54  EXACT with GC/2.7 -O4,s -str pool (clone of template u1.cpp @ 800f60cc) */
 #include "match/ctx.h"
 struct S { void *data; int a; int b; int c; unsigned n; };
 extern "C" void ActionIterator_ctor(void *, S *, void *);

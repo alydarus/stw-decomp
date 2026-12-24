@@ -1,4 +1,4 @@
-/* FUN_800f626c @ 800f626c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* SpriteBatchIterator_Copy @ 800f626c  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 M2C_UNK SpriteBatchIterator_Assign(s32, const void *);
 

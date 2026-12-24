@@ -1,4 +1,4 @@
-/* 8000841c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_8000841c; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
+/* 8000841c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WString_AppendChar; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
 

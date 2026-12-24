@@ -1,4 +1,4 @@
-/* fn_800ce244 @ 800ce244  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; names reset: Claude Sonnet 5.5; fixes: Claude Opus 5.5)
+/* Messages_ShowFirstTwoLines @ 800ce244  EXACT GC/2.7 - gama20000 (AI-assisted: Gemini 4 Neon; names reset: Claude Sonnet 5.5; fixes: Claude Opus 5.5)
  * Rewritten from its structural twin 800cf0ec (src/game/80000000-800fffff/800cf0ec_Messages_ShowLastTwoLines.c), in the earlier public revision e42a817 (same body, different flags per entry). */
 #include "match/ctx.h"
 

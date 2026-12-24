@@ -1,4 +1,4 @@
-/* fn800f683c @ 800f683c  EXACT GC/2.7 -O4,s -str pool (worker H3); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* StringList_DestroyItems @ 800f683c  EXACT GC/2.7 -O4,s -str pool (worker H3); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* StringIterator at 800f6b84 traverses this layout. Each element is destroyed by 80007fb4. */
 #include "match/ctx.h"
 

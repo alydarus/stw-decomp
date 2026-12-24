@@ -1,4 +1,4 @@
-/* 800bd888 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800bd888 */
+/* 800bd888 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Display_LayoutParts */
 /* Gives every part of the screen its first sprites, 16 to a block. Character fields from character_generated.h. */
 #include "match/user_interface.h"
 typedef unsigned char u8;

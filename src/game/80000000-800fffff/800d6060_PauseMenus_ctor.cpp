@@ -1,4 +1,4 @@
-/* 800d6060 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800d6060 */
+/* 800d6060 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PauseMenus_ctor */
 //CPP
 #include "match/in_game_menu.h"
 #include "include/text_ids.h"

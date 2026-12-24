@@ -1,4 +1,4 @@
-/* 800caf18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_800caf18 */
+/* 800caf18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HealthBars_HideHitBar */
 /* The queued gauge (the last of six) and its queue, as in 800cb5f0. */
 #include "match/ctx.h"
 typedef unsigned char u8;

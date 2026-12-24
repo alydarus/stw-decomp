@@ -1,4 +1,4 @@
-/* fn800ff59c @ 800ff59c  EXACT GC/2.7 -O4,s -str pool (worker H2) */
+/* PadReader_StickX @ 800ff59c  EXACT GC/2.7 -O4,s -str pool (worker H2) */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern char D_80385970[];

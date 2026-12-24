@@ -8,7 +8,7 @@
  * levels the compiler calls the out-of-line copies of the small helpers; their targets confirm the types:
  * E::operator= (implicit) 8008e24c, E copy constructor 8008e230, Key copy constructor 8008e260, swap 8008e1e4.
  * The element is 8 bytes: a 4-byte key of two halfwords (copied as halfwords, assigned as one word) and a float.
- * S and E keep the type names of the catalogue symbols (fn_8008d9cc__FP1SP1E..., fn_8008e33c__FP1SP1E...);
+ * S and E keep the type names of the catalogue symbols (QuickSortItems..., MedianOfThree...);
  * S keeps the swap temporary at +0x18 (8008e1e4 stores it there). */
 #include "match/ctx.h"
 

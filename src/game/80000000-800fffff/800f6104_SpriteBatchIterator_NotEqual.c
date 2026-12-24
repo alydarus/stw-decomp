@@ -1,4 +1,4 @@
-/* FUN_800f6104 @ 800f6104  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* SpriteBatchIterator_NotEqual @ 800f6104  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 u8 SpriteBatchIterator_Equal(s32, s32);
 

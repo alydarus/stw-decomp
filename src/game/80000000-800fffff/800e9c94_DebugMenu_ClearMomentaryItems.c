@@ -1,4 +1,4 @@
-/* FUN_800e9c94 @ 800e9c94 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* DebugMenu_ClearMomentaryItems @ 800e9c94 EXACT GC/2.7 -O4,s -str pool (lin.py lifter); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* DebugMenu::Update (800e9d48) indexes changed at +0x28. Item names come from 64-byte records at 8031d160. GC 800e9d24 and 800e9d28 both clear Shadow A. */
 #include "match/ctx.h"
 

@@ -1,4 +1,4 @@
-/* FUN_800b60c8 @ 800b60c8  EXACT GC/2.7 without -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5, reviewed by Codex GPT-6.3 Astra)
+/* Activity_8031C08C_IsBodyAboveGround @ 800b60c8  EXACT GC/2.7 without -relax_pointers - gama20000 (AI-generated: Claude Opus 5.5, reviewed by Codex GPT-6.3 Astra)
    Bone 15 fails at or below the limit, bones 3, 0, 12, 9 and 9 fail strictly below it. Ground at +0x224 follows 800b3a04.
    GC 800b60d0/e4/ec loads 0.3f and +0x54, then scales f1 in place, constant first. Xbox 0x89c98/9d scales xmm1.
    The single local is inferred. GC 800b610c substitutes 0.45f before the ground addition at 800b6118.
