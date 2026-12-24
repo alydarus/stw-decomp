@@ -19,7 +19,7 @@ struct Game { char p0[0x750]; u16 hits; char p752; u8 hit : 1; };
 extern "C" {
 extern Game D_80448bc0;
 extern Character *sda13_m7708;        /* the player */
-void CombatManager_PostShieldBashed(Character *, Character *);
+void CombatManager_PostShieldBashed(CombatManager *, Character *);
 void ScoreCounters_AddEvent(char *, int);
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void fn_800a0bc4(BattleStats **);
@@ -77,12 +77,12 @@ Act21_ShieldBash::Act21_ShieldBash(Character *o, Hit *h, const V4 *v, int animat
     if (animation == 0x62 || animation == 0x64) isHard = 1;
     else isHard = 0;
     if (victim) {
-        if (((Character *)victim->combat_mgr)) CombatManager_PostShieldBashed(((Character *)victim->combat_mgr), o);
+        if (victim->combat_mgr) CombatManager_PostShieldBashed(victim->combat_mgr, o);
     } else if (isHard == 1) {
         fn_800a0bc4(&o->health.stats);
     }
     loop(o, animation, o->health.stats->attack_speed);
-    if (((void *)o->power)) fn_8015a14c(0x18, (char *)&o->pos, 0);
+    if (o->power) fn_8015a14c(0x18, (char *)&o->pos, 0);
     Begin();
     o->state30c.b1 = 1;
     if (flag) o->flags5d0.b1 = 1;
