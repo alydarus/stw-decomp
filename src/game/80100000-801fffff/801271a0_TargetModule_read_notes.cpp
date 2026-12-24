@@ -39,18 +39,17 @@ public:
     virtual void d40(); virtual void d41();
     virtual Character *owner();
 };
-struct TargetModule { char p0[0x2c]; Character *target; char p30[0x3c - 0x30]; Bits8 f3c; char p3d[0x98 - 0x3d]; void *wantedId; };    /* the navigator */
-typedef struct Brain {
-    char p0[0x1c]; int module_index; char p20[4]; Character *owner; CombatManager *manager; Character *target; Character *prev_target; int announced_target; float scan_timer; Bits8 b3c; char p3d[3]; int target_change;
-    char p44[0x74 - 0x44]; Bits8 flags74; char p75[0x7c - 0x75]; float oldTargetTime; char p80[0x88 - 0x80]; u32 oldTarget; char p8c[0xa0 - 0x8c];
+typedef struct TargetModule {
+    char p0[0x1c]; int module_index; char p20[4]; Character *owner; CombatManager *manager; Character *target; Character *prev_target; int announced_target; float scan_timer; Bits8 order_flags; char p3d[3]; int target_change;
+    char p44[0x74 - 0x44]; Bits8 flags74; char p75[0x7c - 0x75]; float oldTargetTime; char p80[0x88 - 0x80]; u32 oldTarget; char p8c[0x98 - 0x8c]; void *wantedId; char p9c[4];
     Crowd *target_crowd; int mode; char pa8[0xc8 - 0xa8]; u8 aim_mode; u8 default_aim_mode;
-} Brain;
+} TargetModule;
 extern "C" char D_8035b330[];
 extern "C" void Tactics_LeaveGroup(Health *, Character *);
-extern "C" u8 TargetModule_can_attack(Brain *, Character *, int, int, float);
-extern "C" void TargetModule_set_target(Brain *, Character *, int, float);
+extern "C" u8 TargetModule_can_attack(TargetModule *, Character *, int, int, float);
+extern "C" void TargetModule_set_target(TargetModule *, Character *, int, float);
 extern "C" u8 Tactics_IsCrowded(Health *);
-extern "C" void TargetModule_request_free_target(Brain *);
+extern "C" void TargetModule_request_free_target(TargetModule *);
 extern "C" Thing *EntityManager_get_entity_mapped(char *, void *);
 #define RING_POSTN(MGR, TYPE, MSG, SLOT) \
     r_->pending |= (TYPE); i_ = r_->write; st_ = i_; \
@@ -105,7 +104,7 @@ static inline MsgSlot *Next(MsgRing *q) {
     return Find(q);
 }
 
-static inline void DropTarget(Brain *o) {
+static inline void DropTarget(TargetModule *o) {
     Character *t;
     if (o->target && o->target->crowd) {
         if (o->owner->crowd) o->target->crowd->h12--;
@@ -131,7 +130,7 @@ static inline void DropTarget(Brain *o) {
     o->target_change = 1;
     o->target = 0;
 }
-static inline u8 TargetInCrowd(Brain *o) {
+static inline u8 TargetInCrowd(TargetModule *o) {
     Character *a;
     if (o->owner->crowd) o->target_crowd = o->owner->crowd->target_crowd;
     if (o->target_crowd && o->target_crowd->count == 0) o->target_crowd = 0;
@@ -142,14 +141,14 @@ static inline u8 TargetInCrowd(Brain *o) {
     }
     return 0;
 }
-static inline u8 KeepTarget(Brain *o) {
+static inline u8 KeepTarget(TargetModule *o) {
     if (!o->target) return 0;
     if (!TargetModule_can_attack(o, o->target, 0, 0, -1.0f)) return 0;
     if (o->mode == 4 || o->mode == 5) return TargetInCrowd(o);
     return 1;
 }
 static inline Character *owner(TargetModule *x) {
-    if (x->f3c.b4) {
+    if (x->order_flags.b4) {
         if (x->wantedId) return EntityManager_get_entity_mapped(D_8035b330, x->wantedId)->owner();
         return 0;
     }
@@ -157,7 +156,7 @@ static inline Character *owner(TargetModule *x) {
 }
 
 /* reads the messages for this soldier: targets that die, get near or leave, and its orders to wait or go on */
-extern "C" void TargetModule_read_notes(Brain *o) {
+extern "C" void TargetModule_read_notes(TargetModule *o) {
     MsgSlot *e;
     for (e = First(&o->manager->ring, 1 << o->module_index); e != 0; e = Next(&o->manager->ring)) {
         switch (e->type) {
@@ -173,7 +172,7 @@ extern "C" void TargetModule_read_notes(Brain *o) {
             Character *t = e->arg.sender;
             if (o->mode == 1 && o->manager->melee_flag != 1) {
                 if (o->target && o->target->combat_mgr && owner(o->target->combat_mgr->navigator) == o->owner) break;
-                if (!o->b3c.b4) {
+                if (!o->order_flags.b4) {
                     Character *s = o->owner;
                     f32 dz = t->pos.z - s->pos.z;
                     f32 dx = t->pos.x - s->pos.x;
@@ -204,9 +203,9 @@ extern "C" void TargetModule_read_notes(Brain *o) {
                     s32 k_;
                     CombatManager *m;
                     k_ = 0;
-                    o->b3c.b3 = k_;
-                    o->b3c.b0 = k_;
-                    o->b3c.b1 = k_;
+                    o->order_flags.b3 = k_;
+                    o->order_flags.b0 = k_;
+                    o->order_flags.b1 = k_;
                     o->aim_mode = k_;
                     m = o->manager;
                     if (m->script_override) {
