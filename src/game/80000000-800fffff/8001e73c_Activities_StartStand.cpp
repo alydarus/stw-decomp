@@ -8,6 +8,7 @@ typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
+struct Owner;
 struct Act02_Stand : Activity { Act02_Stand(Character *); virtual ~Act02_Stand(); };    /* constructor 0x80013834 */
 extern "C" void fn_8001e73c(ActivitySlot *slot) {
     delete (Activity *)slot->storage;

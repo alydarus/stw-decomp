@@ -23,7 +23,7 @@ static inline void setA(Character *a, int id, float len, float sp, u8 loop) {
     }
     MatrixBlock_StartClip((char *)&a->anim, (char *)&a->anim);
 }
-void fn_800b3298(ActivityData *o, u8 flag) {
+void f1__19Activity_ZombieRiseFUc(ActivityData *o, u8 flag) {
     Character *a;
     o->owner->state30c.b5 = 1;
     if (flag) {

@@ -8,17 +8,17 @@ typedef struct Sub_800746f4 {
     void *vtbl;
 } Sub_800746f4;
 
-typedef struct Slot_800d874c {
+typedef struct Object_800d874c {
     char p0[0x14];
     Sub_800746f4 sub;
     char p20[0x68 - 0x20];
-} Slot_800d874c;
+} Object_800d874c;
 
 extern char D_80316CD0[];
 extern char D_80316CC4[];
-M2C_UNK fn_80268d78(Slot_800d874c *);
+M2C_UNK fn_80268d78(Object_800d874c *);
 
-Slot_800d874c *__dt__13Slot_800d874cFv(Slot_800d874c *arg0, s16 arg1) {
+Object_800d874c *__dt__15Object_800d874cFv(Object_800d874c *arg0, s16 arg1) {
     if (arg0 != NULL) {
         if (&arg0->sub != NULL) {
             arg0->sub.vtbl = D_80316CD0;

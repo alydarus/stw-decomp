@@ -291,7 +291,7 @@ u8 CharacterType_SpawnsAtOwnPosition(Character *c, int type);
 void CellLink_Remove(CellLink *link);
 void CellLink_Insert(CellLink *link, Cell *cell);
 void Character_SnapToGround(Character *c, V4 *p, bool f);
-void ActorAnimView_ResetClip(void *anim);
+void ResetClip__13ActorAnimViewFv(void *anim);
 void Tactics_Reset(Health *h);
 void Character_SetInvincible(Character *c, int on);
 void PowerState_set_owner(PowerState *p, Character *c);
@@ -408,7 +408,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     CellLink_Insert(&cell, where);
     Character_SnapToGround(this, &at, CharacterType_SpawnsAtOwnPosition(this, char_type) == 0);
     pos = at;
-    ActorAnimView_ResetClip(anim);
+    ResetClip__13ActorAnimViewFv(anim);
     x60c = 0;
     modules.reset();
     gravity.set(0.0f, -30.0f, 0.0f);

@@ -22,7 +22,7 @@ typedef struct {
     int x1a4;
 } O8020c7f8;
 
-void idx_8020c7f8(O8020c7f8 *o) {
+void __ct__7TextureFv(O8020c7f8 *o) {
     int i;
 
     o->x0 = 0;

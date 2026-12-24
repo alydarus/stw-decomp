@@ -30,10 +30,11 @@ static inline OwnM44 *bone(Character *o, int id) {
 }
 struct Actb8_Thrown : Activity {
     char p10[0x10]; Character *x20; unsigned int x24; float x28; int x2c; signed char x30;
-    void set(V4 *);
     void Update();
     bool valid() { if (x20 == 0) return false; if (x24 != ((Character *)x20)->uid) { x20 = 0; return false; } return true; }
 };
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Actb8_Thrown *, const V4 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(Actb8_Thrown *, const V4 *);
 void Actb8_Thrown::Update() {
     if (!valid() || ((Character *)x20)->activity.data.id != 0xb7) {
         byte().hi.b2 = 1;
@@ -76,7 +77,7 @@ void Actb8_Thrown::Update() {
     d.y = v.m[1] - dy;
     d.z = v.m[2] - dz;
         }
-        set(&d);
+        SetMoveGoal__8ActivityFRC4Vec4(this, &d);
         {
             float a = wrap(x28 + x20->yaw, 6.2831855f);
             Character *q = owner;

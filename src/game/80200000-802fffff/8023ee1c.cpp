@@ -49,9 +49,9 @@ static const char *const pool[] = {
     "\nReplay system: starting replay\n\n",
     "\nReplay system: finished replay\n\n"
 };
-struct Str {    // path wrapper: ctor 80007d68, dtor 80007fb4, c_str 80008ab0
-    Str(const char *);
-    ~Str();
+struct UNI_STRING {    // path wrapper: ctor 80007d68, dtor 80007fb4, c_str 80008ab0
+    UNI_STRING(const char *);
+    ~UNI_STRING();
     char *c_str();
     char *p;
 };
@@ -70,7 +70,7 @@ struct PackedFile : FileBuf {    // vtable 803115f0, dtor 8000ba74
     virtual void read(void *, u32);
     virtual u8 fill();
     virtual void refill();
-    u8 Open(const char *name) { return open(Str(name).c_str(), 0); }
+    u8 Open(const char *name) { return open(UNI_STRING(name).c_str(), 0); }
     u8 IsOpen() { return isOpen(); }
     void Read(void *d, u32 n) {
         if (cur + n >= end) {

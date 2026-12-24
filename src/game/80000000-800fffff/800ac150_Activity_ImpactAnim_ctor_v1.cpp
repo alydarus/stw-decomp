@@ -1,4 +1,4 @@
-/* 800ac150 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19Activity_ImpactAnimFP9CharacterP9Characteriii */
+/* 800ac150 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__19Activity_ImpactAnimFP9CharacterP9CharacterUsii */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -13,18 +13,18 @@ struct Mid : Activity {
 };
 struct Activity_ImpactAnim : Mid {
     char p10[0x20]; int x30;
-    Activity_ImpactAnim(Character *a, Character *b, int c, int d, int e);
+    Activity_ImpactAnim(Character *a, Character *b, unsigned short c, int d, int e);
     virtual ~Activity_ImpactAnim(); virtual void Update();
-    void init(V4 *, Character *, int, float *, int, int);
+    void Start(V4 *, Character *, unsigned short, float *, int, int);
 };
-Activity_ImpactAnim::Activity_ImpactAnim(Character *a, Character *b, int c, int d, int e) : Mid(a, 0x3d) {
+Activity_ImpactAnim::Activity_ImpactAnim(Character *a, Character *b, unsigned short c, int d, int e) : Mid(a, 0x3d) {
     x30 = 0;
     if (b) {
         V4 v;
         if (b->flags5d1.b3) v = b->x5d4;
         else v = b->pos;
-        init(&v, b, c, 0, d, e);
+        Start(&v, b, c, 0, d, e);
     } else {
-        init(0, 0, c, 0, d, e);
+        Start(0, 0, c, 0, d, e);
     }
 }

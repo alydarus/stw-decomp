@@ -1,21 +1,21 @@
 /* cont_dtor @ 80100f7c  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
-char *fn_80101044(char *, u32);
+char *at__11HT_80101044FUi(char *, u32);
 u8 fn_8010112c(char *, char *);
-void WString_dtor(char *, int);
+void __dt__10UNI_STRINGFv(char *, int);
 void OwnedBuffer_dtor(char *);
 void fn_800f43c4(char *);
-char *fn_80100f7c(char *p, short flag) {
+char *__dt__13List_80100f7cFv(char *p, short flag) {
     if (p) {
         u32 i;
         for (i = 0; i < *(u32 *)p; i++) {
-            if (fn_8010112c(p + 0xc, fn_80101044(p, i))) fn_8010112c(p + 0x10, fn_80101044(p, i));
-            WString_dtor(fn_80101044(p, i), -1);
+            if (fn_8010112c(p + 0xc, at__11HT_80101044FUi(p, i))) fn_8010112c(p + 0x10, at__11HT_80101044FUi(p, i));
+            __dt__10UNI_STRINGFv(at__11HT_80101044FUi(p, i), -1);
         }
         OwnedBuffer_dtor(p + 4);
-        WString_dtor(p + 0x10, -1);
-        WString_dtor(p + 0xc, -1);
+        __dt__10UNI_STRINGFv(p + 0x10, -1);
+        __dt__10UNI_STRINGFv(p + 0xc, -1);
         if (flag > 0) fn_800f43c4(p);
     }
     return p;

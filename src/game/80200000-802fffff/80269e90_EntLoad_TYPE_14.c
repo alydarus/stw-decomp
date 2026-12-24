@@ -25,4 +25,5 @@ char *fn_80269e90(void *loader, void *context) {
         ((BF8 *)((char *)(temp_r3) + 0x12))->b1 = 1;
         M2C_FIELD(temp_r3, s32 *, 0) = ((s32)D_8033F500);
     }
+    return temp_r3;
 }

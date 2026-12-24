@@ -6,7 +6,7 @@ extern float D_80360434[];
 extern float sda_m7528;
 extern void CharacterEffects_Update(void *, int, float);
 extern void WorldEffects_Update(void *, int, float);
-void EffectsManager_Update(O *o, u8 flag) {
+void Update__14EffectsManagerFUc(O *o, u8 flag) {
     if (!flag) {
         float dt = D_80360434[1];
         int done = 0;

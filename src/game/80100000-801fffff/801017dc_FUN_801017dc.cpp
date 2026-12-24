@@ -3,14 +3,14 @@
 #include "match/ctx.h"
 
 extern "C" void fn_80268d78(void *);
-struct String {
+struct UNI_STRING {
     char *text;
-    ~String();    /* 0x80007fb4 */
+    ~UNI_STRING();    /* 0x80007fb4 */
 };
 /* a drawn item of the menu, vtable 0x803230cc */
 struct Widget {
     int x0[0x20];
-    String name;
+    UNI_STRING name;
     int x84[0x1a];
     virtual ~Widget() {}
     void operator delete(void *p) { fn_80268d78(p); }

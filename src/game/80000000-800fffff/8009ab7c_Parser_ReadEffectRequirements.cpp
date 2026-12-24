@@ -104,10 +104,10 @@ struct Stream {
 extern "C" {
 int sscanf(const char *, const char *, ...);       /* sscanf */
 int stricmp(const char *, const char *);            /* strcmp */
-void Parser_ReadEffectRequirements(void *self, Stream *s, EffectCounts *total);
+void ReadEffectRequirements__6ParserFP10PackedFilePv(void *self, Stream *s, EffectCounts *total);
 }
 /* Reads lines of a name and a number and adds them to the counts. */
-void Parser_ReadEffectRequirements(void *self, Stream *s, EffectCounts *total) {
+void ReadEffectRequirements__6ParserFP10PackedFilePv(void *self, Stream *s, EffectCounts *total) {
     while (s->next != s->end) {
         char line[4096];
         char name[4096];

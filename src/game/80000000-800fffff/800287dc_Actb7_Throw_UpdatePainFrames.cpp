@@ -29,7 +29,7 @@ void fn_80204340(void *queue, int msg, Character *a);
 void Actb7_Throw_HurtVictim(Watch *w);
 
 }
-extern "C" void Actb7_Throw_UpdatePainFrames(Watch *w)
+extern "C" void UpdatePainFrames__11Actb7_ThrowFv(Watch *w)
 {
     const PainFrames *st;
     s8 i;

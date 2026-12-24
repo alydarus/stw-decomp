@@ -10,9 +10,9 @@ typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Activity_80011cf4 : Activity { Activity_80011cf4(Character *, Character *, f32); virtual ~Activity_80011cf4(); };    /* constructor 0x80011cf4 */
+struct Leap2 : Activity { Leap2(Character *, Character *, f32); virtual ~Leap2(); };    /* constructor 0x80011cf4 */
 extern "C" void fn_8001ef88(ActivitySlot *slot, Character *target, f32 x) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_80011cf4(slot->character, target, x);
+    new (slot->storage) Leap2(slot->character, target, x);
     fn_80022bb8(slot->storage, 0);
 }

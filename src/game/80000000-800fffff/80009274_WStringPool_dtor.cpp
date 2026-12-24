@@ -44,7 +44,7 @@ static inline O *dO(O *o, short f) {
     }
     return o;
 }
-extern "C" void *WStringPool_dtor(void *o, short f) {
+extern "C" void *__dt__11WStringPoolFv(void *o, short f) {
     if (o) {
         dO(sda_m7860, 1);
         LetterHeap_Free(&sda_m786c);

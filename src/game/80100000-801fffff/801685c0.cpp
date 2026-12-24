@@ -120,10 +120,10 @@ public:
 };
 
 /* derived from C80325220; its constructor 801f11b0 is in another unit */
-class C801f11b0 {
+class LeashEye {
 public:
     char p0[0x188];
-    C801f11b0();
+    LeashEye();
 };
 
 struct State {
@@ -258,7 +258,7 @@ class C80325140 : public C8032530c {
 H16 sda_m6c10(0x7fff);
 H16 sda_m6c0c(0x4000);
 FollowCamera D_803c2410;
-C801f11b0 D_803c24d8;
+LeashEye D_803c24d8;
 C80325118 D_803c2660;
 Camera803252d8 D_803c2718;
 C80325168 D_803c2754;

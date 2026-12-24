@@ -4,12 +4,12 @@
 int fn_80112240(void *, u32);
 void __ct__10UNI_STRINGFRC10UNI_STRING(char *, int);
 int fn_80106488(char *);
-void WString_dtor(char *, int);
+void __dt__10UNI_STRINGFv(char *, int);
 int fn_8010691c(void *blk, u32 index) {
     char buf[12];
     int r;
     __ct__10UNI_STRINGFRC10UNI_STRING(buf, fn_80112240(blk, index));
     r = fn_80106488(buf);
-    WString_dtor(buf, -1);
+    __dt__10UNI_STRINGFv(buf, -1);
     return !(r == -1);
 }

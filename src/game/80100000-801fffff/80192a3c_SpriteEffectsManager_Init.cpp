@@ -97,7 +97,7 @@ struct E25 : Fx { int x4; MA m; char p2c[0x20]; E25() { } virtual void Update();
 struct E26 : Fx { int x4; MC m; char p2c[0x1c]; E26() { } virtual void Update(); };
 struct E27 : Fx { int x4; MC m; char p2c[0x1c]; E27() { } virtual void Update(); };
 struct E28 : Fx { int x4; MA m; char p2c[0x3c]; E28() { } virtual void Update(); };
-struct E29 { E29(); char p[0x6c]; };  // ctor fn_80260a38
+struct Elem_80260a38 { Elem_80260a38(); char p[0x6c]; };  // ctor fn_80260a38
 struct E30 : Fx { int x4; int x8; MA m; char p30[0x5c]; E30() { } virtual void Update(); };
 struct E31 : Fx { int x4; MC m; char p2c[0x1c]; E31() { } virtual void Update(); };
 struct E32 : Fx { int x4; MA m; char p2c[0x20]; int x4c; E32() { x4c = 0;} virtual void Update(); };
@@ -127,7 +127,7 @@ void fn_80225420(E25 *o, u16 key, const Cfg *cfg);
 void fn_80245448(E26 *o, int key, const Cfg *cfg);
 void fn_80242578(E27 *o, int key, const Cfg *cfg);
 void fn_8024c3e8(E28 *o, u16 key, const Cfg *cfg);
-void fn_80260b20(E29 *o, u16 key, const Cfg *cfg);
+void fn_80260b20(Elem_80260a38 *o, u16 key, const Cfg *cfg);
 void fn_80276e3c(E30 *o, u16 key, const Cfg *cfg);
 void fn_8027a6f8(E31 *o, int key, const Cfg *cfg);
 void fn_8027d904(E32 *o, u16 key, const Cfg *cfg);
@@ -146,7 +146,7 @@ struct EffectTable {
     E01 *dust; E02 *powerdust; E03 *magicDust; E04 *deathfog; E05 *pickup; E06 *torch; E07 *impact;
     E10 *gassed; E11 *vaporised; E12 *fire; E14 *fireball; E16 *priestessBall; E17 *priestessSteam; E19 *flamethrower; E20 *ladon;
     E22 *bloodgush; E24 *dirtPlume; E08 *sparks; E09 *flash; E25 *shrine; E26 *characterBreath; E27 *minataurSnort; E28 *bang;
-    E29 *aresFire; E30 *characterFire; E31 *hydrafire; E32 *ladonDecay;
+    Elem_80260a38 *aresFire; E30 *characterFire; E31 *hydrafire; E32 *ladonDecay;
     int memoryForSamples, sampleMemory, dustMemory, powerdustMemory, magicDustMemory, deathfogMemory, pickupMemory, torchMemory, impactMemory, sparksMemory, flashMemory, shrineMemory, gassedMemory;
     int vaporisedMemory, fireMemory, fireballMemory, priestessBallMemory, priestessSteamMemory, flamethrowerMemory, ladonMemory, bloodgushMemory, dirtPlumeMemory, characterBreathMemory, minataurSnortMemory, bangMemory, aresFireMemory;
     int hydrafireMemory, ladonDecayMemory, characterFireMemory;
@@ -247,7 +247,7 @@ extern "C" void SpriteEffectsManager_Init(EffectTable *o, const S18 *p) {
             init__11FireEffectsFUsPC4List(o->fire, key, cfg);
             break;
         case 29:
-            o->aresFire = new E29;
+            o->aresFire = new Elem_80260a38;
             fn_80260b20(o->aresFire, key, cfg);
             break;
         case 14:

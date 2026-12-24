@@ -46,9 +46,9 @@ struct DebugMenu {
     void Load();
 };
 extern "C" {
-void fn_80007d68(String *, char *);
-char *fn_80008ab0(String *);
-void WString_dtor(String *, int);
+void __ct__10UNI_STRINGFPCc(String *, char *);
+char *c_str__10UNI_STRINGFv(String *);
+void __dt__10UNI_STRINGFv(String *, int);
 int sprintf(char *, const char *, ...);
 void *memcpy(void *, const void *, unsigned long);    /* 0x800054f4 */
 int atoi(char *);    /* 0x802ce480 */
@@ -120,9 +120,9 @@ void DebugMenu::Load() {
     int i;
     unsigned u;
     sprintf(path, "debug_menu.sav");
-    fn_80007d68(&s, path);
-    file.OpenRead(fn_80008ab0(&s));
-    WString_dtor(&s, -1);
+    __ct__10UNI_STRINGFPCc(&s, path);
+    file.OpenRead(c_str__10UNI_STRINGFv(&s));
+    __dt__10UNI_STRINGFv(&s, -1);
     memcpy(before, changed, 0x122);
     ReadNumber(&file, count);
     if ((unsigned)atoi(count) != 0x122) return;

@@ -17,10 +17,10 @@ struct Obj801f3450 {
     unsigned char x26;
 };
 extern "C" void *turn_to_heading__8LeashEyeFfPvUc(Obj801f3450 *, float, int, int);
-extern "C" unsigned char LeashEye_apply_stick(Obj801f3450 *, int, Vec801f3450 *);
+extern "C" unsigned char near__13Elem_801f38d4FP1Pi(Obj801f3450 *, int, Vec801f3450 *);
 extern "C" void LeashEye_update_turn(Obj801f3450 *obj, int arg, Vec801f3450 *v) {
     int turns;
-    if (LeashEye_apply_stick(obj, arg, v) != 0) {
+    if (near__13Elem_801f38d4FP1Pi(obj, arg, v) != 0) {
         obj->x26 = 1;
         obj->pos.x = v->x;
         obj->pos.y = v->y;

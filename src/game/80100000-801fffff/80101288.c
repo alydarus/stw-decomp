@@ -3,7 +3,7 @@
 typedef float f32;
 typedef struct M M;
 extern f32 *fn_80101530(M *, int, int);
-M *fn_80101288(M *m, f32 a00, f32 a01, f32 a02, f32 a03, f32 a10, f32 a11, f32 a12, f32 a13,
+M *__ct__3MtxFffffffffffffffff(M *m, f32 a00, f32 a01, f32 a02, f32 a03, f32 a10, f32 a11, f32 a12, f32 a13,
                f32 a20, f32 a21, f32 a22, f32 a23, f32 a30, f32 a31, f32 a32, f32 a33) {
     *fn_80101530(m, 0, 0) = a00;
     *fn_80101530(m, 0, 1) = a01;

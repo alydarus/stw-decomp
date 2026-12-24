@@ -56,7 +56,7 @@ extern "C" G *fn_80155e18(void);
 extern "C" void Activities_Destroy(void *);
 extern "C" void *Activities_placement_new(unsigned long, void *);
 inline void *operator new(unsigned long n, void *place) { return Activities_placement_new(n, place); }
-struct NS { char p[0x28]; NS(void *, Character *); };
+struct D_80323a60 { char p[0x28]; D_80323a60(Character *, Character *); };
 extern char D_8035b330[];
 extern "C" Entity *EntityManager_find_by_name(void *, const char *, int);
 extern "C" void EntityManager_trigger(void *, u16, G *);
@@ -85,7 +85,7 @@ extern "C" void fn_80150134(A1 *a) {
         Character *ow = a->owner;
         ActivitySlot *s = (ActivitySlot *)&a->x20->activity.data.flags.byte.hi;
         Activities_Destroy(s);
-        new (s) NS(((void *)s->character), ow);
+        new (s) D_80323a60(s->character, ow);
     }
     {
         Character *ow = a->owner;

@@ -47,16 +47,16 @@ void *fn_80268b30(unsigned long, char *, const char *, int, int);
 }
 inline void *operator new[](unsigned long size) { return fn_80268b30(size, D_8031cb88, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* constructor 800d1ad0, destructor 800dc428 */
-struct Queue {
+struct Image {
     char p0[0x28];
-    Queue();
-    ~Queue();
+    Image();
+    ~Image();
 };
 struct ObjectiveStore {
     int x0;
     int *handle;
     int handles;
-    Queue *item;
+    Image *item;
     int items;
     ObjectiveStore() : handle(0), handles(0), item(0), items(0) {}
     virtual void Read();
@@ -64,7 +64,7 @@ struct ObjectiveStore {
 enum { OBJECTIVES = 99 };
 struct Panel : ObjectiveStore {
     char p18[0x10];
-    Queue x28, x50;
+    Image x28, x50;
     char p78[4];
     int x7c;
     char p80[8];
@@ -87,7 +87,7 @@ struct Panel : ObjectiveStore {
         xa8 = 0;
         handle = new int[OBJECTIVES];
         handles = OBJECTIVES;
-        item = new Queue[OBJECTIVES];
+        item = new Image[OBJECTIVES];
         items = OBJECTIVES;
     }
     ~Panel();   /* 800dad70 */

@@ -28,7 +28,7 @@
 struct Anim;
 struct ActorAnimView {
     char p0[0xe0];
-    void SetSkeleton(Anim *a);
+    void SetSkeleton(Skeleton *a);
 };
 struct Character;
 struct S450 {

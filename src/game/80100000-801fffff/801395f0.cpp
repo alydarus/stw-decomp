@@ -4,7 +4,7 @@ struct Stats { char pad[0x79]; unsigned char c79; };
 struct Host { char pad[0x310]; Stats *st; };
 struct T { char pad[0x28]; Own *own; Host *h; char pad30[0x60]; float m90; Bits f94, f95; unsigned char m96; };
 struct T2 { char pad[0x8c]; float m8c; };
-extern "C" void fn_801395f0(T *t) {
+extern "C" void g__22AssassinTacticalModuleFv(T *t) {
     t->m96 = 3;
     t->f94.b0 = 0;
     if (t->own->type == 55) {

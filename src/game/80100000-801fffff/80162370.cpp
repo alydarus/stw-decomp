@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-struct Str { Str(const char *); ~Str(); char *get(); };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 struct PackedFile {
     char p0[4]; char *beg; char *end; char *base; char *fend; char *cur; char p18[4];
     PackedFile(); ~PackedFile(); void Close();
@@ -30,14 +30,14 @@ typedef unsigned long size_t;
 static const char *const pre_[] = {"PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ", "PIXEL_FORMAT_8888", "PIXEL_FORMAT_X888", "PIXEL_FORMAT_GREY", "PIXEL_FORMAT_DXT1", "PIXEL_FORMAT_DXT2", "PIXEL_FORMAT_DXT3", "PIXEL_FORMAT_DXT4", "PIXEL_FORMAT_DXT5", "PIXEL_FORMAT_COUNT", "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5", "COMPRESSED_PIXEL_FORMAT_COUNT", "%s %s", "Enemy"};
 inline void *operator new(size_t s) { return fn_80268b30(s, D_80325100, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80325100, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-static inline char get(PackedFile *f) {
+static inline char c_str(PackedFile *f) {
     if (f->cur == f->end && !f->fill()) return -1;
     return *f->cur++;
 }
 static inline void getline(PackedFile *f, char *&q) {
     char c;
     do {
-        c = get(f);
+        c = c_str(f);
         *q++ = c;
     } while (c != '\n');
 }
@@ -74,8 +74,8 @@ extern "C" void fn_80162370(void *self) {
             sprintf(path1, "DATA\\text\\%s\\names.txt", D_8031bc8c[D_80361bf8[0]]);
             u8 r;
             {
-                Str s(path1);
-                r = op(&f, s.get());
+                UNI_STRING s(path1);
+                r = op(&f, s.c_str());
             }
             if (r) f.Close();
         }
@@ -83,8 +83,8 @@ extern "C" void fn_80162370(void *self) {
     D_80361bf8[0] = cur;
     sprintf(path2, "DATA\\text\\%s\\names.txt", D_8031bc8c[D_80361bf8[0]]);
     {
-        Str s(path2);
-        op(&f, s.get());
+        UNI_STRING s(path2);
+        op(&f, s.c_str());
     }
     for (u8 j = 0; j < 0x55; j++) {
         ((S *)((char *)self + 4 * j))->b = 0;
@@ -126,7 +126,7 @@ extern "C" void fn_80162370(void *self) {
                     char *q = line;
                     char c;
                     do {
-                        c = get(&f);
+                        c = c_str(&f);
                         *q++ = c;
                     } while (c != '\n');
                     if (line[0] == '}') break;
@@ -175,7 +175,7 @@ extern "C" void fn_80162370(void *self) {
                     q = line;
                     char c;
                     do {
-                        c = get(&f);
+                        c = c_str(&f);
                         *q++ = c;
                     } while (c != '\n');
                     if (line[0] == '}') break;

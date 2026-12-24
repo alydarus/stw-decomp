@@ -2,10 +2,10 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern const f32 sda2_m58d4;
-void Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(char *a, char *b, f32 *c, f32 *d, f32 e);
+void Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(char *spring, f32 max_step, char *params, f32 *target, f32 *out);
 void fn_8016b914(char *p, f32 *out) {
     f32 tmp[4];
-    Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(p + 0x70, p + 0x10, out, tmp, sda2_m58d4);
+    Step__6SpringFfPC12SpringParamsRC4Vec4P4Vec4(p + 0x70, sda2_m58d4, p + 0x10, out, tmp);
     out[0] = tmp[0];
     out[1] = tmp[1];
     out[2] = tmp[2];

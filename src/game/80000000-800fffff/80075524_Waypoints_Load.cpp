@@ -53,9 +53,9 @@ struct PackedFile : FileBase {
 /* wide string: 80007d68 = construct from char string, 80008ab0 = data, 80007fb4 = destroy */
 struct WStr { char *p; };
 extern "C" {
-void fn_80007d68(WStr *, const char *);
-char *fn_80008ab0(WStr *);
-void WString_dtor(WStr *, int);
+void __ct__10UNI_STRINGFPCc(WStr *, const char *);
+char *c_str__10UNI_STRINGFv(WStr *);
+void __dt__10UNI_STRINGFv(WStr *, int);
 }
 struct Level { char p0[0x24]; char name[1]; };
 struct Link { int to; f32 cost; int c; };
@@ -123,9 +123,9 @@ static inline void scpy(char *d, const char *s) {
 }
 static inline void OpenFile(PackedFile *f, const char *path) {
     WStr s;
-    fn_80007d68(&s, path);
-    f->Open(fn_80008ab0(&s), 0);
-    WString_dtor(&s, -1);
+    __ct__10UNI_STRINGFPCc(&s, path);
+    f->Open(c_str__10UNI_STRINGFv(&s), 0);
+    __dt__10UNI_STRINGFv(&s, -1);
 }
 static inline Waypoint *GetWaypoint(int i) { return &sda_m733c.data[i]; }
 static inline u32 Sw(u32 x) { return ((x & 0xff) << 24) | ((x & 0xff00) << 8) | ((x & 0xff0000) >> 8) | ((x & 0xff000000) >> 24); }

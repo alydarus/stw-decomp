@@ -7,10 +7,10 @@ struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
 struct Activity_BlockImpact : Activity {
-    Activity_BlockImpact(Character *, void *, int);
+    Activity_BlockImpact(Character *, const V4 *, int);
     virtual ~Activity_BlockImpact();
 };
-extern "C" void fn_80021120(ActivitySlot *slot, void *a, int b) {
+extern "C" void fn_80021120(ActivitySlot *slot, const V4 *a, int b) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Activity_BlockImpact(slot->character, a, b);
     fn_80022bb8(slot->storage, 0);

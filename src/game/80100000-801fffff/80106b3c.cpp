@@ -1,4 +1,4 @@
-/* 80106b3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__6ScriptFiPv */
+/* 80106b3c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__6ScriptFPvPv */
 //CPP
 #include "match/ctx.h"
 
@@ -83,14 +83,14 @@ u8 MenuScreen_PreloadMedia(Script *);
 struct Script {
     int x0;    /* 0: could not be read */
     int x4;
-    int x8;
+    void *x8;
     char pc[8];
     NameTable name0, name1, name2, name3, name4, name5, name6, name7, name8, name9;
     TokenPool pool;
     int xf0, xf4, xf8, xfc;
-    Script(int a, void *file);
+    Script(void *a, void *file);
 };
-Script::Script(int a, void *file)
+Script::Script(void *a, void *file)
     : x0(0), x4(0), x8(a),
       name0(31, UNI_STRING(), UNI_STRING(" ")), name1(7, UNI_STRING(), UNI_STRING(" ")), name2(7, UNI_STRING(), UNI_STRING(" ")),
       name3(7, UNI_STRING(), UNI_STRING(" ")), name4(7, UNI_STRING(), UNI_STRING(" ")), name5(7, UNI_STRING(), UNI_STRING(" ")),

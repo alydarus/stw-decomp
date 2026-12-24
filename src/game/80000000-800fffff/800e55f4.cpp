@@ -51,94 +51,96 @@ struct Character {
     Pool pool;
 };
 struct CombatManager;
+struct TargetModule;
+struct SteeringHelper;
 struct Module {};
 struct TacticalModule : Module {
     char p0[0x84];
-    TacticalModule(CombatManager *, Character *, int, int);    /* 0x800e7f14 */
+    TacticalModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x800e7f14 */
 };
 struct RangedModule : Module {
     char p0[0x4c];
-    RangedModule(CombatManager *, Character *, int, int);    /* 0x8012c4a4 */
+    RangedModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8012c4a4 */
 };
 struct BlockModule : Module {
     char p0[0x78];
-    BlockModule(CombatManager *, Character *, int, int);    /* 0x8012d2e4 */
+    BlockModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8012d2e4 */
 };
 struct DodgeModule : Module {
     char p0[0x50];
-    DodgeModule(CombatManager *, Character *, int, int);    /* 0x801304e8 */
+    DodgeModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801304e8 */
 };
 struct IdleModule : Module {
     char p0[0x5c];
-    IdleModule(CombatManager *, Character *, int, int);    /* 0x801319f0 */
+    IdleModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801319f0 */
 };
 struct ArchiIdleModule : Module {
     char p0[0x44];
-    ArchiIdleModule(CombatManager *, Character *, int, int);    /* 0x80133c7c */
+    ArchiIdleModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x80133c7c */
 };
 struct AssassinTacticalModule : Module {
     char p0[0x98];
-    AssassinTacticalModule(CombatManager *, Character *, int, int);    /* 0x801391b4 */
+    AssassinTacticalModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801391b4 */
 };
 struct BeowulfTacticalModule : Module {
     char p0[0xc0];
-    BeowulfTacticalModule(CombatManager *, Character *, int, int);    /* 0x8013a114 */
+    BeowulfTacticalModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8013a114 */
 };
 struct ZombieTacticalModule : Module {
     char p0[0xa4];
-    ZombieTacticalModule(CombatManager *, Character *, int, int);    /* 0x8013be08 */
+    ZombieTacticalModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8013be08 */
 };
 struct PositionalModule : Module {
     char p0[0x68];
-    PositionalModule(CombatManager *, Character *, int, int);    /* 0x8013ec84 */
+    PositionalModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8013ec84 */
 };
 struct MeleeModule : Module {
     char p0[0x94];
-    MeleeModule(CombatManager *, Character *, int, int);    /* 0x80141be4 */
+    MeleeModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x80141be4 */
 };
-struct GigantesSpecialModule : Module {
+struct GrabModule : Module {
     char p0[0x120];
-    GigantesSpecialModule(CombatManager *, Character *, int, int);    /* 0x8018c4e8 */
+    GrabModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8018c4e8 */
 };
 struct CrassusTacticalModule : Module {
     char p0[0xe0];
-    CrassusTacticalModule(CombatManager *, Character *, int, int);    /* 0x801e0018 */
+    CrassusTacticalModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801e0018 */
 };
 struct InfernusMeleeModule : Module {
     char p0[0x4c];
-    InfernusMeleeModule(CombatManager *, Character *, int, int);    /* 0x801e1b48 */
+    InfernusMeleeModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801e1b48 */
 };
 struct SapperSpecialModule : Module {
     char p0[0x5c];
-    SapperSpecialModule(CombatManager *, Character *, int, int);    /* 0x801e2698 */
+    SapperSpecialModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801e2698 */
 };
 struct PowerBlockModule : Module {
     char p0[0x7c];
-    PowerBlockModule(CombatManager *, Character *, int, int);    /* 0x801e3868 */
+    PowerBlockModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801e3868 */
 };
 struct PowerTacticalModule : Module {
     char p0[0xc4];
-    PowerTacticalModule(CombatManager *, Character *, int, int);    /* 0x801e3cec */
+    PowerTacticalModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801e3cec */
 };
-struct PowerSpecialModule : Module {
+struct PowerSpecialModule_80331780 : Module {
     char p0[0x54];
-    PowerSpecialModule(CombatManager *, Character *, int, int);    /* 0x801e4590 */
+    PowerSpecialModule_80331780(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801e4590 */
 };
-struct PriestessIdleModule : Module {
+struct PriestessModule : Module {
     char p0[0xc8];
-    PriestessIdleModule(CombatManager *, Character *, int, int);    /* 0x801e6138 */
+    PriestessModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x801e6138 */
 };
 struct MinotaurSpecialModule : Module {
     char p0[0x130];
-    MinotaurSpecialModule(CombatManager *, Character *, int, int);    /* 0x8023f624 */
+    MinotaurSpecialModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8023f624 */
 };
 struct SejanusSpecialModule : Module {
     char p0[0xb0];
-    SejanusSpecialModule(CombatManager *, Character *, int, int);    /* 0x8024a940 */
+    SejanusSpecialModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8024a940 */
 };
 struct AresSpecialModule : Module {
     char p0[0x84];
-    AresSpecialModule(CombatManager *, Character *, int, int);    /* 0x8025d2e4 */
+    AresSpecialModule(CombatManager *, Character *, TargetModule *, SteeringHelper *);    /* 0x8025d2e4 */
 };
 struct CombatManager {
     char p0[0xe0];
@@ -151,8 +153,8 @@ struct CombatManager {
     Module *mod_special;
     Character *character;
     int range;
-    int navigator;
-    int steering;
+    TargetModule *navigator;
+    SteeringHelper *steering;
     void Build();
 };
 struct World { char p0[0xc8]; Character *player; };
@@ -238,7 +240,7 @@ void CombatManager::Build() {
             mod_special = new (character->pool) MinotaurSpecialModule(this, character, navigator, steering);
         } else {
             range = 0x2e;
-            mod_special = new (character->pool) GigantesSpecialModule(this, character, navigator, steering);
+            mod_special = new (character->pool) GrabModule(this, character, navigator, steering);
             mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         }
         mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
@@ -274,7 +276,7 @@ void CombatManager::Build() {
         mod_melee = new (character->pool) InfernusMeleeModule(this, character, navigator, steering);
         break;
     case PRIESTESS:
-        mod_idle = new (character->pool) PriestessIdleModule(this, character, navigator, steering);
+        mod_idle = new (character->pool) PriestessModule(this, character, navigator, steering);
         break;
     case POWER:
         mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
@@ -283,7 +285,7 @@ void CombatManager::Build() {
         mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
         mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
         mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
-        mod_special = new (character->pool) PowerSpecialModule(this, character, navigator, steering);
+        mod_special = new (character->pool) PowerSpecialModule_80331780(this, character, navigator, steering);
         break;
     case SEJANUS:
         mod_special = new (character->pool) SejanusSpecialModule(this, character, navigator, steering);
@@ -412,7 +414,7 @@ void CombatManager::Build() {
             break;
         case PRIESTESS:
             name = "PRIESTESS";
-            sum = PoolSize(sizeof(PriestessIdleModule));
+            sum = PoolSize(sizeof(PriestessModule));
             break;
         case POWER:
             name = "POWER";
@@ -422,7 +424,7 @@ void CombatManager::Build() {
             sum += PoolSize(sizeof(DodgeModule));
             sum += PoolSize(sizeof(PositionalModule));
             sum += PoolSize(sizeof(MeleeModule));
-            sum += PoolSize(sizeof(PowerSpecialModule));
+            sum += PoolSize(sizeof(PowerSpecialModule_80331780));
             break;
         case CRASSUS:
             name = "CRASSUS";

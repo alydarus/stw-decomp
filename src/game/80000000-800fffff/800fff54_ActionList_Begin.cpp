@@ -2,4 +2,4 @@
 #include "match/ctx.h"
 struct S { void *data; int a; int b; int c; unsigned n; };
 extern "C" void ActionIterator_ctor(void *, S *, void *);
-extern "C" void begin__4ListCFv(void *d, S *s) { ActionIterator_ctor(d, s, s->n ? s->data : 0); }
+extern "C" void begin__10ActionListCFv(void *d, S *s) { ActionIterator_ctor(d, s, s->n ? s->data : 0); }

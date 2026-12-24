@@ -57,9 +57,9 @@ static const char *const pre_[] = {
 };
 extern "C" {
 void __dt__10PackedFileFv(F *, int);
-void fn_80007d68(Str *, const char *);
-char *fn_80008ab0(Str *);
-void WString_dtor(Str *, int);
+void __ct__10UNI_STRINGFPCc(Str *, const char *);
+char *c_str__10UNI_STRINGFv(Str *);
+void __dt__10UNI_STRINGFv(Str *, int);
 char *fn_80268b30(u32, char *, const char *, int, int);
 }
 extern char D_803115f0[];
@@ -72,9 +72,9 @@ extern "C" void GcMemoryCard_AllocateBuffers(void) {
     sda_m6974 = fn_80268b30(0xa000, D_8032ead8, "gc_memory_card.cpp", 0x57, 0x20);
     sda_m6988 = fn_80268b30(0x20000, D_8032ead8, "gc_memory_card.cpp", 0x58, 0x20);
     init(fb);
-    fn_80007d68(&tmp, "save_game.tpl");
-    ((F *)fb)->open(fn_80008ab0(&tmp), 0);
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, "save_game.tpl");
+    ((F *)fb)->open(c_str__10UNI_STRINGFv(&tmp), 0);
+    __dt__10UNI_STRINGFv(&tmp, -1);
     ((F *)fb)->Skip(0x40);
     ((F *)fb)->Read(sda_m6988, 0x800);
     __dt__10PackedFileFv((F *)fb, -1);

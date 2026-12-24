@@ -22,7 +22,7 @@ typedef struct {
     u8 x30;
 } Object_801607d8;
 
-void fn_801607d8(Object_801607d8 *p) {
+void __ct__13Elem_801607d8Fv(Object_801607d8 *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x8 = 0;

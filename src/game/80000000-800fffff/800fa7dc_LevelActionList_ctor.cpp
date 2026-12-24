@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 struct V { void *data; int n; int m; int cap; int d; };
 extern "C" void *LevelActionList_Alloc(V *, unsigned);
-extern "C" V *LevelActionList_ctor(V *t, unsigned c) {
+extern "C" V *__ct__15LevelActionListFi(V *t, unsigned c) {
     t->n = 0; t->m = 0;
     t->cap = c ? c : 8;
     t->d = 0;

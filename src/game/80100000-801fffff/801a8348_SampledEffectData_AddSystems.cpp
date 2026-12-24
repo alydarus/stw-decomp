@@ -109,7 +109,7 @@ static inline void AddKind(O *o, const K *k, u16 *total, u8 flag) {
     u16 n = k->samples;
     if (n != 0) CountQuads(o, k, total, flag, n);
 }
-extern "C" u16 SampledEffectData_AddSystems(O *o, K **list, u8 flag) {
+extern "C" u16 AddSystems__17SampledEffectDataFPP3EntUc(O *o, K **list, u8 flag) {
     u16 other = 0;
     u16 *total = flag ? &other : &o->x2;
     K *k;

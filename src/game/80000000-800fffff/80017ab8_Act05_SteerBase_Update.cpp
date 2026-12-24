@@ -23,7 +23,7 @@ struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
 struct Act05_SteerBase : Activity {
     virtual ~Act05_SteerBase();
     float x10; float x14; int x18; u8 x1c, x1d, x1e;
-    void f();               /* 800173d8 */
+    void StartTurn();               /* 800173d8 */
     void Update();
 };
 extern "C" double atan2(double, double);
@@ -42,7 +42,7 @@ void Act05_SteerBase::Update() {
     if (!x1d) {
         x14 -= D_80360434[1];
         if (x14 > 0.0f) return;
-        f();
+        StartTurn();
     }
     float tt[4]; V4 &t = *(V4 *)tt;
     float dd[4]; V4 &d = *(V4 *)dd;

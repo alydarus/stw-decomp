@@ -9,7 +9,7 @@ extern unsigned char D_8034b668[];
 #define isupper(c) (D_8034b668[(unsigned char)(c)] & 0x80)
 extern void __num2dec(const decform *, double, decimal *);
 extern char *strcpy(char *, const char *);
-extern void fn_802cb140(decimal *, int);
+extern void round_decimal(decimal *, int);
 void dummy_pool(char *p) { strcpy(p, ""); }
 char *float2str(double num, char *buff, print_format format) {
     decimal dec;
@@ -60,7 +60,7 @@ char *float2str(double num, char *buff, print_format format) {
     switch (format.conversion_char) {
     case 'g':
     case 'G':
-        if (dec.sig.length > format.precision) fn_802cb140(&dec, format.precision);
+        if (dec.sig.length > format.precision) round_decimal(&dec, format.precision);
         if (dec.exp < -4 || dec.exp >= format.precision) {
             if (format.alternate_form) --format.precision;
             else format.precision = dec.sig.length - 1;
@@ -74,7 +74,7 @@ char *float2str(double num, char *buff, print_format format) {
     case 'e':
     case 'E':
     e_format:
-        if (dec.sig.length > format.precision + 1) fn_802cb140(&dec, format.precision + 1);
+        if (dec.sig.length > format.precision + 1) round_decimal(&dec, format.precision + 1);
         n = dec.exp;
         sign = '+';
         if (n < 0) {
@@ -102,7 +102,7 @@ char *float2str(double num, char *buff, print_format format) {
     f_format:
         if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0) frac_digits = 0;
         if (frac_digits > format.precision) {
-            fn_802cb140(&dec, dec.sig.length - (frac_digits - format.precision));
+            round_decimal(&dec, dec.sig.length - (frac_digits - format.precision));
             if ((frac_digits = -dec.exp + dec.sig.length - 1) < 0) frac_digits = 0;
         }
         if ((int_digits = dec.exp + 1) < 0) int_digits = 0;

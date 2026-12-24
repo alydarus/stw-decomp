@@ -8,15 +8,15 @@ typedef struct HashLookup {
     HashTable8 *table;
     HashStr key;
 } HashLookup;
-u16 *fn_80008ab0(HashStr *);
-int WString_Length(HashStr *);
+u16 *c_str__10UNI_STRINGFv(HashStr *);
+int len__10UNI_STRINGCFv(HashStr *);
 u8 WString_Equals(HashStr *, HashEntry8 *);
 int fn_801236b8(HashLookup *p) {
     HashTable8 *t = p->table;
     u16 h[2]; u16 *data; s32 i; u32 j; u32 start; int *r;
     *(u32 *)h = 0;
-    data = fn_80008ab0(&p->key);
-    for (i = (WString_Length(&p->key) & 0xffff) - 1; i >= 0; i--) {
+    data = c_str__10UNI_STRINGFv(&p->key);
+    for (i = (len__10UNI_STRINGCFv(&p->key) & 0xffff) - 1; i >= 0; i--) {
         { u16 *q = &h[i & 1]; *q = *q + data[i]; }
     }
     start = *(u32 *)h % t->size;

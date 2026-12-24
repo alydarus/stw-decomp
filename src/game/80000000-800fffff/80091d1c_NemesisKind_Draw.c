@@ -84,7 +84,7 @@ void fn_8020a9b8(SkinMesh *, Mtx44 *, int, int);
 void fn_8020b398(SkinMesh *, Mtx44 *, int, int, int);
 u8 PlayerProgress_HasWeapon(PlayerProgress *, int);
 
-void NemesisKind_Draw(NemesisKind *kind) {
+void Draw__11NemesisKindFv(NemesisKind *kind) {
     u8 rage;
     u8 guard;
     TextureRef *texture;

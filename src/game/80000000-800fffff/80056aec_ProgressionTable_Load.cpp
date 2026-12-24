@@ -90,9 +90,9 @@ void pad_data(const void **p) { p[0] = D_802ec138; p[1] = D_802ec174; p[2] = D_8
 extern "C" char *strcat(char *, const char *);
 extern "C" int stricmp(const char *, const char *);
 extern "C" int sscanf(const char *, const char *, ...);
-extern "C" void fn_80007d68(T *, char *);
-extern "C" void *fn_80008ab0(T *);
-extern "C" void WString_dtor(T *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
+extern "C" void *c_str__10UNI_STRINGFv(T *);
+extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" C *Sections_GetCurrent(char *);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 static inline void scpy(char *d, const char *s) {
@@ -119,9 +119,9 @@ extern "C" void ProgressionTable_Load(O *o) {
     else scpy(path, "");
     strcat(path, "ENTITIES\\character_progression.txt");
     PackedFile f;
-    fn_80007d68(&tmp, path);
-    f.Open(fn_80008ab0(&tmp));
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, path);
+    f.Open(c_str__10UNI_STRINGFv(&tmp));
+    __dt__10UNI_STRINGFv(&tmp, -1);
     while (f.next != f.eof) {
         char line[128] = "";
         char *p = line;

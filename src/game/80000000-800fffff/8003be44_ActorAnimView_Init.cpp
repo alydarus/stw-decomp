@@ -1,4 +1,4 @@
-/* 8003be44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func Init__13ActorAnimViewFv */
+/* 8003be44 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__13ActorAnimViewFv */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/anim_player.h"
@@ -14,13 +14,10 @@ struct OwnM44 {
 };
 inline const OwnM44 &ident() { static OwnM44 id(1); return id; }
 /* functions of this file on the shared AnimPlayer */
-struct ActorAnimView : AnimPlayer {
-    void base();
-    AnimPlayer *Init();
-};
+struct MatrixBlock : AnimPlayer { MatrixBlock(); };    /* 0x800ab9a0 */
+struct ActorAnimView : MatrixBlock { ActorAnimView(); };
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-AnimPlayer *ActorAnimView::Init() {
-    base();
+ActorAnimView::ActorAnimView() {
     skeleton = 0;
     bone_matrices = 0;
     pose = 0;
@@ -40,5 +37,4 @@ AnimPlayer *ActorAnimView::Init() {
     flags.b1 = 0;
     xd4 = 0.0f;
     xd8 = 0;
-    return this;
 }

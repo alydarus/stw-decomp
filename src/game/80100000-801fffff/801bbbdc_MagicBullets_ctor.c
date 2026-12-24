@@ -13,7 +13,7 @@ extern char D_8032f9c0[];
 extern float sda2_m4fb8;
 extern float sda2_m5050;
 extern void __ct__13Tint_800da704Fv(void);
-extern void fn_801bb8b4(void);
+extern void __ct__10ProjectileFv(void);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803019b8
@@ -44,7 +44,7 @@ O *__ct__12MagicBulletsFv(O *o) {
     o->size = 0x28;
     o->life = 40.0f;
     o->gravity = 0.0f;
-    o->items = __construct_new_array(fn_80268b30(0x28 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
+    o->items = __construct_new_array(fn_80268b30(0x28 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, 0x78, 0x28);
     for (i = 0; i < 0x28; i++) {
         o->items[i].kind = 0;
         o->items[i].effect = -1;

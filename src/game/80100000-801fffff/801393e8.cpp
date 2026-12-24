@@ -1,4 +1,4 @@
-extern "C" { void fn_801395f0(void *); }
+extern "C" { void g__22AssassinTacticalModuleFv(void *); }
 typedef void (*FP)();
 struct Bits { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Ent { char pad[0x18]; float x; char pad2[0x98 - 0x1c]; };
@@ -31,5 +31,5 @@ D_803236b8::D_803236b8(Own1 *a, Own2 *b, int c, int d, int nn, FP p18, FP p10, F
     *(float *)&pad84[0] = -1.0f;
     *(float *)&pad84[4] = -1.0f;
     f94.b1 = 0; f94.b2 = 1; f94.b3 = 1; f94.b4 = 0; f94.b5 = 1; f94.b6 = 1; f94.b7 = 1;
-    fn_801395f0(this);
+    g__22AssassinTacticalModuleFv(this);
 }

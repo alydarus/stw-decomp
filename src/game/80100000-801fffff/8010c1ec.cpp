@@ -220,16 +220,16 @@ typedef struct Script {
 extern const char *D_8032327c[4];    /* operatorName */
 
 String *chunkidx(const StringList *words, unsigned int index);
-unsigned int StringList_Count(const StringList *words);    /* number of words */
+unsigned int cnt__10StringListCFv(const StringList *words);    /* number of words */
 unsigned char fn_801067fc(const StringList *words, unsigned int count);    /* has at least count words */
 unsigned char fn_80124890(const String *word, const char *text);    /* equal */
 unsigned char fn_80124820(const String *word, const char *text);    /* different */
 int fn_80124758(const String *word, int *number);
 void fn_80124734(char *dst, const unsigned short *src);
-const unsigned short *fn_80008ab0(const String *word);
-void fn_800088c0(unsigned short *out, const String *word, int index);    /* one character */
+const unsigned short *c_str__10UNI_STRINGFv(const String *word);
+void at__10UNI_STRINGCFUs(unsigned short *out, const String *word, int index);    /* one character */
 void *__ct__10UNI_STRINGFRC10UNI_STRING(void *copy, const String *word);
-void WString_dtor(void *string, int freeIt);
+void __dt__10UNI_STRINGFv(void *string, int freeIt);
 int fn_80112164(const void *string);    /* number of the comparison sign */
 
 Widget **fn_8011fab4(NameTable *table, const String *name);
@@ -283,7 +283,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
                 condition->left = *left;
                 __ct__10UNI_STRINGFRC10UNI_STRING(sign, chunkidx(words, pos + 2));
                 condition->comparison = fn_80112164(sign);
-                WString_dtor(sign, -1);
+                __dt__10UNI_STRINGFv(sign, -1);
                 if (condition->left == 0) {
                     return 0;
                 }
@@ -313,7 +313,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
                 SetIntAction *action = (SetIntAction *)((Pool<Elem_80322dd8> *)&script->pools->setInt)->alloc();
                 *link = &action->base;
                 dst = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
-                if (dst == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
+                if (dst == 0 || (at__10UNI_STRINGCFUs(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
                     return 0;
                 }
                 left = fn_80122ef8(&script->ints, chunkidx(words, pos + 2));
@@ -323,7 +323,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
                 pos = pos + 3;
                 action->dst = *dst;
                 action->left = *left;
-                if (StringList_Count(words) - pos >= 2) {
+                if (cnt__10StringListCFv(words) - pos >= 2) {
                     if (fn_80124890(chunkidx(words, pos), D_8032327c[0])) {
                         right = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
                         if (right == 0) {
@@ -370,7 +370,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             IntAction *action = (IntAction *)((Pool<Elem_80322de8> *)&script->pools->inc)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
-            if (value == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
+            if (value == 0 || (at__10UNI_STRINGCFUs(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
                 return 0;
             }
             link = &action->base.next;
@@ -386,7 +386,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             IntAction *action = (IntAction *)((Pool<Elem_80322df8> *)&script->pools->dec)->alloc();
             *link = &action->base;
             value = fn_80122ef8(&script->ints, chunkidx(words, pos + 1));
-            if (value == 0 || (fn_800088c0(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
+            if (value == 0 || (at__10UNI_STRINGCFUs(first, chunkidx(words, pos + 1), 0), !islow(first[0]))) {
                 return 0;
             }
             link = &action->base.next;
@@ -928,7 +928,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             SoundAction *action = (SoundAction *)((Pool<Elem_80322ee4> *)&script->pools->play)->alloc();
             *link = &action->base;
             action->base.widget = 0;
-            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            fn_80124734(action->name, c_str__10UNI_STRINGFv(chunkidx(words, pos + 1)));
             pos = pos + 2;
             link = &action->base.next;
         } else {
@@ -939,7 +939,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             SoundAction *action = (SoundAction *)((Pool<Elem_80322ef4> *)&script->pools->speak)->alloc();
             *link = &action->base;
             action->base.widget = 0;
-            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            fn_80124734(action->name, c_str__10UNI_STRINGFv(chunkidx(words, pos + 1)));
             pos = pos + 2;
             link = &action->base.next;
         } else {
@@ -950,7 +950,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             SoundAction *action = (SoundAction *)((Pool<Elem_80322f04> *)&script->pools->stream)->alloc();
             *link = &action->base;
             action->base.widget = 0;
-            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            fn_80124734(action->name, c_str__10UNI_STRINGFv(chunkidx(words, pos + 1)));
             pos = pos + 2;
             link = &action->base.next;
         } else {
@@ -961,7 +961,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             MovieAction *action = (MovieAction *)((Pool<Elem_80322f14> *)&script->pools->movie)->alloc();
             *link = &action->base;
             action->base.widget = 0;
-            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            fn_80124734(action->name, c_str__10UNI_STRINGFv(chunkidx(words, pos + 1)));
             link = &action->base.next;
             action->stay = 0;
             pos = pos + 2;
@@ -975,7 +975,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             MovieAction *action = (MovieAction *)((Pool<Elem_80322f14> *)&script->pools->movie)->alloc();
             *link = &action->base;
             action->base.widget = 0;
-            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            fn_80124734(action->name, c_str__10UNI_STRINGFv(chunkidx(words, pos + 1)));
             action->stay = 1;
             link = &action->base.next;
             pos = pos + 2;
@@ -989,7 +989,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             MovieAction *action = (MovieAction *)((Pool<Elem_80322f14> *)&script->pools->movie)->alloc();
             *link = &action->base;
             action->base.widget = 0;
-            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            fn_80124734(action->name, c_str__10UNI_STRINGFv(chunkidx(words, pos + 1)));
             action->stay = 0;
             link = &action->base.next;
             pos = pos + 2;
@@ -1032,7 +1032,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
         if (fn_801067fc(words, pos + 2)) {
             LevelAction *action = (LevelAction *)((Pool<Elem_80323024> *)&script->pools->level)->alloc();
             *link = &action->base;
-            fn_80124734(action->name, fn_80008ab0(chunkidx(words, pos + 1)));
+            fn_80124734(action->name, c_str__10UNI_STRINGFv(chunkidx(words, pos + 1)));
             pos = pos + 2;
             link = &action->base.next;
         } else {
@@ -1056,7 +1056,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             RunAction *action = (RunAction *)((Pool<Elem_80323380> *)&script->pools->run)->alloc();
             *link = &action->base;
             action->actions = *actions;
-            if (StringList_Count(words) > pos + 1) {
+            if (cnt__10StringListCFv(words) > pos + 1) {
                 items = fn_8011f94c(&script->items, chunkidx(words, pos + 1));
                 if (items) {
                     pos = pos + 1;
@@ -1077,7 +1077,7 @@ unsigned char FUN_8010c1ec(Script *script, Action **link, const StringList *word
             return 0;
         }
     }
-    if (pos < StringList_Count(words)) {
+    if (pos < cnt__10StringListCFv(words)) {
         return FUN_8010c1ec(script, link, words, pos);
     }
     return 1;

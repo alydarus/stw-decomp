@@ -31,9 +31,9 @@ extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void __ct__13Tint_800da704Fv(void);
 inline void *Alloc(u32 s) { return fn_80268b30(s, D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 enum { ARRAY_HEADER = 0x10 };    /* room new[] takes in front of an array with constructors */
-struct E48 { char p[0x48]; E48(); };
-struct E54 { char p[0x54]; E54(); };
-struct E10 { char p[0x10]; E10(); };
+struct Tint_800da704 { char p[0x48]; Tint_800da704(); };
+struct Elem_802041a8 { char p[0x54]; Elem_802041a8(); };
+struct Vec4 { char p[0x10]; Vec4(); };
 struct VB { virtual void f(); VB() {} };
 struct D1_8033774c : VB { char p[8]; virtual void f(); D1_8033774c() {} };
 struct D2_8033773c : VB { char p[12]; virtual void f(); D2_8033773c() {} };
@@ -44,9 +44,9 @@ struct D6 : VB { char p[8]; virtual void f(); D6() {} };
 struct D7 : VB { virtual void f(); D7() {} };
 struct D8 : VB { char p[40]; virtual void f(); D8() {} };
 struct D9 : VB { char p[4]; virtual void f(); D9() {} };
-static inline E48 *newarr(u32 c) { return (E48 *)__construct_new_array(Alloc(c * sizeof(E48) + ARRAY_HEADER), (void *)__ct__13Tint_800da704Fv, 0, 0x48, c); }
+static inline Tint_800da704 *newarr(u32 c) { return (Tint_800da704 *)__construct_new_array(Alloc(c * sizeof(Tint_800da704) + ARRAY_HEADER), (void *)__ct__13Tint_800da704Fv, 0, 0x48, c); }
 struct P {
-    u32 n; u32 m; int x8; E48 *p;
+    u32 n; u32 m; int x8; Tint_800da704 *p;
     P() : n(0xa0), m(0x3e), x8(0), p(0) {
         p = newarr(n);
         for (u32 i = 0; i < n; i++) {}
@@ -57,14 +57,14 @@ struct BF { u8 b7 : 1; u8 r : 7; };
 struct Plasma {
     P x0;
     int x10;
-    E54 a[8];
+    Elem_802041a8 a[8];
     B1 x2b4;
     D1_8033774c d1; D2_8033773c d2; D3 d3; D4 d4; D5 d5; D6 d6; D7 d7; D8 d8; D9 d9;
-    E10 b[8];
-    E10 c[8];
-    E10 d[8];
+    Vec4 b[8];
+    Vec4 c[8];
+    Vec4 d[8];
     int x4f0, x4f4;
-    E48 e[8];
+    Tint_800da704 e[8];
     int x738;
     int x73c, x740;
     BF x744;

@@ -17,15 +17,15 @@ struct Mtx {
         m[12] = 0.0f; m[13] = -2000.0f; m[14] = 0.0f; m[15] = 1.0f;
     }
 };
-struct Pool {
+struct Blk_80266040 {
     void *x0; int x4; int x8; int xc; int x10;
-    Pool(int n) {
+    Blk_80266040(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
         x0 = fn_80268b30(al4w(xc * 0x50), D_8033e268, D_8030d168 + 0x19b, 0x38, 4);
     }
-    ~Pool();
+    ~Blk_80266040();
 };
 static H g1(0x7fff);
 static H g2(0x4000);
 static Mtx gm;
-Pool gp(8);
+Blk_80266040 gp(8);

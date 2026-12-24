@@ -9,7 +9,7 @@ typedef struct {
     f32 scale[4];
 } Config;
 
-Config *ImpactConfig_ctor(Config *cfg, const u8 *rgb, const u8 *counts, u8 bounce, const f32 *scale,
+Config *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(Config *cfg, const u8 *rgb, const u8 *counts, u8 bounce, const f32 *scale,
                  f32 speed, f32 size, f32 life) {
     cfg->speed = speed;
     cfg->size = size;

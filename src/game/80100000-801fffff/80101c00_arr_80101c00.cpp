@@ -51,7 +51,7 @@ struct Menu_80101c00 {
     Pane_80101c00 *pane;
 };
 
-extern "C" void arr_80101c00(Menu_80101c00 *m, int k)
+extern "C" void Tell__4MenuFi(Menu_80101c00 *m, int k)
 {
     Widget_803230cc *w = m->pane->widget;
     if (w != 0 && w->handlers[k] != 0) {

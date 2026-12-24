@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 #pragma exceptions off
-struct WString { char p[4]; WString(); };
+struct UNI_STRING { char p[4]; UNI_STRING(); };
 extern "C" void *fn_80268b30(int, char *, char *, int, int);
 extern "C" char D_80323258[], D_802fa548[];
 struct Base {
@@ -13,7 +13,7 @@ struct Base {
     Base() { x0 = 0; x4 = 0; x8 = 0; }
 };
 struct D_803232b0 : Base {
-    WString m;
+    UNI_STRING m;
     int *x14;
     int x18, x1c, x20, x24;
     D_803232b0();

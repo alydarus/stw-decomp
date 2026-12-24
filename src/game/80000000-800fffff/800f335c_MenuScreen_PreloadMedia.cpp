@@ -15,25 +15,61 @@ template <> struct Entry<4> {
     unsigned char stay, wait, stop;
 };
 
-template <int N> struct It {
+struct LevelEntry1Iterator {
     char p[0x14];
-    It(const It &);
-    Entry<N> *operator*();
+    LevelEntry1Iterator(const LevelEntry1Iterator &);
+    Entry<1> *operator*();
     void operator++();
-    bool operator!=(const It &);
+    bool operator!=(const LevelEntry1Iterator &);
 };
-template <int N> struct C {
+struct LevelEntry1List {
     char p[0x14];
-    It<N> begin();
-    It<N> end();
+    LevelEntry1Iterator begin();
+    LevelEntry1Iterator end();
+};
+struct LevelEntry2Iterator {
+    char p[0x14];
+    LevelEntry2Iterator(const LevelEntry2Iterator &);
+    Entry<2> *operator*();
+    void operator++();
+    bool operator!=(const LevelEntry2Iterator &);
+};
+struct LevelEntry2List {
+    char p[0x14];
+    LevelEntry2Iterator begin();
+    LevelEntry2Iterator end();
+};
+struct LevelEntry3Iterator {
+    char p[0x14];
+    LevelEntry3Iterator(const LevelEntry3Iterator &);
+    Entry<3> *operator*();
+    void operator++();
+    bool operator!=(const LevelEntry3Iterator &);
+};
+struct LevelEntry3List {
+    char p[0x14];
+    LevelEntry3Iterator begin();
+    LevelEntry3Iterator end();
+};
+struct LevelEntry4Iterator {
+    char p[0x14];
+    LevelEntry4Iterator(const LevelEntry4Iterator &);
+    Entry<4> *operator*();
+    void operator++();
+    bool operator!=(const LevelEntry4Iterator &);
+};
+struct LevelEntry4List {
+    char p[0x14];
+    LevelEntry4Iterator begin();
+    LevelEntry4Iterator end();
 };
 
 struct MenuScreen {
     char p0[0x520];
-    C<3> play;
-    C<2> speak;
-    C<1> stream;
-    C<4> movies;
+    LevelEntry3List play;
+    LevelEntry2List speak;
+    LevelEntry1List stream;
+    LevelEntry4List movies;
 };
 struct Script {
     char p0[8];
@@ -45,19 +81,19 @@ extern "C" int fn_801aecac(char *);
 extern "C" void fn_8015abc0();
 
 extern "C" int MenuScreen_PreloadMedia(Script *script) {
-    for (It<1> it = script->screen->stream.begin(); it != script->screen->stream.end(); ++it) {
+    for (LevelEntry1Iterator it = script->screen->stream.begin(); it != script->screen->stream.end(); ++it) {
         Entry<1> *action = *it;
         Sound_BuildEffectList(action->name, &action->effects, 0);
     }
-    for (It<2> it = script->screen->speak.begin(); it != script->screen->speak.end(); ++it) {
+    for (LevelEntry2Iterator it = script->screen->speak.begin(); it != script->screen->speak.end(); ++it) {
         Entry<2> *action = *it;
         Sound_BuildEffectList(action->name, &action->effects, 0);
     }
-    for (It<3> it = script->screen->play.begin(); it != script->screen->play.end(); ++it) {
+    for (LevelEntry3Iterator it = script->screen->play.begin(); it != script->screen->play.end(); ++it) {
         Entry<3> *action = *it;
         Sound_BuildEffectList(action->name, &action->effects, 0);
     }
-    for (It<4> it = script->screen->movies.begin(); it != script->screen->movies.end(); ++it) {
+    for (LevelEntry4Iterator it = script->screen->movies.begin(); it != script->screen->movies.end(); ++it) {
         if (!(*it)->stop) {
             fn_801aecac((*it)->name);
         }

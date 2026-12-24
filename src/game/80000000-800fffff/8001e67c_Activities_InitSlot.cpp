@@ -7,6 +7,7 @@
 struct Character;    /* the character, under the name the constructor 80013834 uses */
 extern "C" void *Activities_placement_new(unsigned long, void *);    /* placement operator new */
 inline void *operator new(unsigned long size, void *place) { return Activities_placement_new(size, place); }
+struct Owner;
 struct Act02_Stand : Activity { float v[4]; Act02_Stand(Character *); virtual ~Act02_Stand(); };    /* 0x20 bytes: li r3,32 at the call */
 extern "C" void Activities_InitSlot(ActivitySlot *slot, Character *owner) {
     slot->character = owner;

@@ -139,9 +139,9 @@ char *strcat(char *, const char *);
 void memset(void *, int, int);
 char *LevelPak_GetName(void);
 int fn_802c9f14(char *, const char *, ...);
-void fn_80007d68(Str *, char *);
-char *fn_80008ab0(Str *);
-void WString_dtor(Str *, int);
+void __ct__10UNI_STRINGFPCc(Str *, char *);
+char *c_str__10UNI_STRINGFv(Str *);
+void __dt__10UNI_STRINGFv(Str *, int);
 void *fn_80268b30(int, char *, const char *, int, int);
 int fn_80268d78(void *);
 void SoundScript_Parse(u8 *, void *, int);
@@ -164,9 +164,9 @@ static inline u8 loadbin(char *path, u8 *&out) {
     Str s;
     u8 r;
     out = 0;
-    fn_80007d68(&s, path);
-    r = f.Open(fn_80008ab0(&s));
-    WString_dtor(&s, -1);
+    __ct__10UNI_STRINGFPCc(&s, path);
+    r = f.Open(c_str__10UNI_STRINGFv(&s));
+    __dt__10UNI_STRINGFv(&s, -1);
     if (r) {
         int n = f.eof - f.base;
         out = (u8 *)fn_80268b30(n, D_8032e2c8, "game_sound_loading.cpp", 0x9c8, 4);

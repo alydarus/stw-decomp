@@ -37,10 +37,10 @@ struct Emitter_801a5b70 {
     Emitter_801a5b70();
     ~Emitter_801a5b70();
 };
-struct Knot {
+struct Item_80064450 {
     Vec4 place;
     Vec4 speed;
-    Knot();
+    Item_80064450();
     void Rest() {
         place = Vec4(0.0f, 0.0f, 0.0f);
         speed.Set(0.0f, 0.0f, 0.0f);
@@ -52,7 +52,7 @@ struct Rope {
     int used;
     char pc[4];
     Emitter_801a5b70 *emitter;
-    Knot *knot;
+    Item_80064450 *knot;
     Emitter_801a5b70 **order;
     NameList names;
     int library;
@@ -77,7 +77,7 @@ struct Rope {
             delete[] knot;
             knot = 0;
         }
-        if (n) knot = new Knot[n];
+        if (n) knot = new Item_80064450[n];
     }
 };
 extern "C" {

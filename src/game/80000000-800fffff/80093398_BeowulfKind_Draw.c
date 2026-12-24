@@ -82,7 +82,7 @@ static inline u8 HasPower(PowerState *power) {
 }
 static inline void SetColour(Colour *to, Colour c) { to->r = c.r; to->g = c.g; to->b = c.b; to->a = c.a; }
 
-void BeowulfKind_Draw(BeowulfKind *kind) {
+void Draw__11BeowulfKindFv(BeowulfKind *kind) {
     if (!kind->single.character) return;
     Draw__13Kind_8031B168Fv(kind);
     if (!kind->single.character->flags233.b5) return;

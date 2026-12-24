@@ -68,7 +68,7 @@ void fn_802733ec(FaceSet *, M44 *, f32 *, int);
 
 static inline M44 *Bones(Character *c) { return c->anim.bone_matrices; }
 
-void TheSpartanKind_Draw(TheSpartanKind *kind) {
+void Draw__14TheSpartanKindFv(TheSpartanKind *kind) {
     TextureRef *texture;
     int weapon;
     u8 has_face;

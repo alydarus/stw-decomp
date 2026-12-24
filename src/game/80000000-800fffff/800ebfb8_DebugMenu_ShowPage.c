@@ -16,7 +16,7 @@ typedef struct DebugMenu {
 void DebugMenu_ReleaseText(DebugMenu *menu);
 void DebugMenu_DrawPage(DebugMenu *menu);
 
-void DebugMenu_ShowPage(DebugMenu *menu, int page) {
+void Draw__9DebugMenuFi(DebugMenu *menu, int page) {
     DebugMenu_ReleaseText(menu);
     menu->page = page;
     DebugMenu_DrawPage(menu);

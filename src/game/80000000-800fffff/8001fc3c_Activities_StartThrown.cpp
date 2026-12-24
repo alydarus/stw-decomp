@@ -7,8 +7,8 @@ typedef unsigned char u8;
 typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
-struct Activity_8002985c : Activity { Activity_8002985c(Character *, Character *, u8, int); virtual ~Activity_8002985c(); };    /* constructor 0x8002985c */
+struct Actb8_Thrown : Activity { Actb8_Thrown(Character *, Character *, u8, int); virtual ~Actb8_Thrown(); };    /* constructor 0x8002985c */
 extern "C" void Activities_StartThrown(ActivitySlot *slot, Character *p1, u8 p2, int p3) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_8002985c(slot->character, p1, p2, p3);
+    new (slot->storage) Actb8_Thrown(slot->character, p1, p2, p3);
 }

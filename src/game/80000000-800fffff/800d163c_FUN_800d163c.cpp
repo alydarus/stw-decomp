@@ -5,22 +5,22 @@
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
 /* Free = 0x800746a8 */
-struct ListA {
+struct PageArray {
     void *data;
     int count;
     void Free();
-    ~ListA() { Free(); }
+    ~PageArray() { Free(); }
 };
 /* Free = 0x8005dd68 */
-struct ListB {
+struct EffectArray {
     void *data;
     int count;
     void Free();
-    ~ListB() { Free(); }
+    ~EffectArray() { Free(); }
 };
 struct Lists {
-    ListA a;
-    ListB b;
+    PageArray a;
+    EffectArray b;
     ~Lists();
 };
 Lists::~Lists() {}

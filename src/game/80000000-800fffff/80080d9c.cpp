@@ -40,7 +40,7 @@ void GXSetTevAlphaOp(int, int, int, int, int, int);
 void GXSetBlendMode(int, int, int, int);
 }
 struct Batch { char x0[0x2c]; Batch(); };   /* fn_80081040 */
-struct Vec3 { float x, y, z; Vec3(); };     /* fn_8008102c */
+struct Elem_8008102c { float x, y, z; Elem_8008102c(); };     /* fn_8008102c */
 static char gflag;
 /* fixed graphics state, set once while the batch tables are built */
 struct GxSetup {
@@ -68,4 +68,4 @@ static Palette gc;
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Batch gbatch[0x14];
 static GxSetup gsetup;
-static Vec3 gverts[0x2710];
+static Elem_8008102c gverts[0x2710];

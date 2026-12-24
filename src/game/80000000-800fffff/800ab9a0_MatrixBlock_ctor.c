@@ -3,7 +3,7 @@
 /* The request is the eight words of ARQRequest (dolphin/ar.h) in include/shared/anim_player.h: request[6] is its length. */
 #include "include/shared/anim_player.h"
 
-void MatrixBlock_ctor(AnimPlayer *block)
+void __ct__11MatrixBlockFv(AnimPlayer *block)
 {
     block->frames = 0;
     block->count = 0;

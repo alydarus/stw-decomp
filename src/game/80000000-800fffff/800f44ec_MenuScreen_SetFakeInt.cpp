@@ -22,18 +22,18 @@ static const char *earlierText[4] = {
     "WORLD",
     "text\\",
 };
-struct WString { int p; WString(const char *); ~WString(); WString &operator=(const WString &); };
-struct Node { WString name; unsigned char v; int key; };
-struct FakeIntIterator { int p[5]; FakeIntIterator(); FakeIntIterator(const FakeIntIterator &); Node *get(); void next(); bool ne(const FakeIntIterator &); };
+struct UNI_STRING { int p; UNI_STRING(const char *); ~UNI_STRING(); UNI_STRING &operator=(const UNI_STRING &); };
+struct Node { UNI_STRING name; unsigned char v; int key; };
+struct FakeIntIterator { int p[5]; FakeIntIterator(); FakeIntIterator(const FakeIntIterator &); Node *get(); void __pp(); bool ne(const FakeIntIterator &); };
 struct FakeIntList { FakeIntIterator begin() const; FakeIntIterator end() const; Node *NewItem(); };
 struct O { char pad[0x2c8]; FakeIntList list; };
 extern "C" void MenuScreen_SetFakeInt(O *o, int key, unsigned char val) {
     FakeIntIterator c = o->list.begin();
-    for (; c.ne(o->list.end()); c.next()) {
+    for (; c.ne(o->list.end()); c.__pp()) {
         if (c.get()->key == key) { c.get()->v = val; return; }
     }
     Node *n = o->list.NewItem();
-    n->name = WString("fake_int");
+    n->name = UNI_STRING("fake_int");
     n->v = val;
     n->key = key;
 }

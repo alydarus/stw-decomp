@@ -18,7 +18,7 @@ typedef struct S8020da30 {
 } S8020da30;
 void fn_80268d78(void *);    /* heap free */
 /* frees every block this object holds */
-void fn_8020da30(S8020da30 *t) {
+void f__13Grid_8020d9e8Fv(S8020da30 *t) {
     int i;
     if (t->x164) { fn_80268d78(t->x164); t->x164 = 0; }
     if (t->x168) { fn_80268d78(t->x168); t->x168 = 0; }

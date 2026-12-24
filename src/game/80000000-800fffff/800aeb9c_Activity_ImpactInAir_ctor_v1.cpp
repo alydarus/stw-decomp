@@ -1,4 +1,4 @@
-/* 800aeb9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_ImpactInAirFP9CharacterP9Characteriiii; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+/* 800aeb9c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_ImpactInAirFP9CharacterP9CharacterPC2V4iii; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* character_generated.h gives uid at +6 and position at +0x14. GC 800aec94..98 passes the position and attacker to 800aedc0. Activity fields follow gc_types.h. */
 //CPP
 #include "match/ctx.h"
@@ -14,11 +14,11 @@ struct Mid : Activity {
 };
 struct Activity_ImpactInAir : Mid {
     char p10[8]; Character *attacker; int attacker_uid; char p20[0x29 - 0x20]; u8 c0:1, c1:1; char p2a[2]; int x2c, x30; u8 d0:1, d1:1; int x38;
-    Activity_ImpactInAir(Character *a, Character *b, int c, int d, int e, int f);
+    Activity_ImpactInAir(Character *a, Character *b, const V4 *c, int d, int e, int f);
     virtual ~Activity_ImpactInAir(); virtual void Update();
-    void init(void *, Character *, int, int, int, int);
+    void Start(const V4 *, Character *, const V4 *, int, int, int);
 };
-Activity_ImpactInAir::Activity_ImpactInAir(Character *a, Character *b, int c, int d, int e, int f) : Mid(a) {
+Activity_ImpactInAir::Activity_ImpactInAir(Character *a, Character *b, const V4 *c, int d, int e, int f) : Mid(a) {
     attacker = 0;
     x2c = 0;
     x30 = 0;
@@ -27,5 +27,5 @@ Activity_ImpactInAir::Activity_ImpactInAir(Character *a, Character *b, int c, in
     attacker = b;
     if (b) attacker_uid = b->uid;
     c0 = 0;
-    if (attacker) init((&attacker->pos.x), b, c, d, e, f); else init(0, b, c, d, e, f);
+    if (attacker) Start(&attacker->pos, b, c, d, e, f); else Start(0, b, c, d, e, f);
 }

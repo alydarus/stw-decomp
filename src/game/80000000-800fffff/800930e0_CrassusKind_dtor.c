@@ -69,7 +69,7 @@ static inline void SetVtable(CharacterKind *kind, char *vtable) {
 
 extern char D_8031b648[];                  /* class table of CrassusKind */
 extern char D_80316cd0[], D_80316cc4[];    /* class tables of the item and of its base class */
-extern void fn_8020da30(SkinMesh *);       /* frees a mesh */
+extern void f__13Grid_8020d9e8Fv(SkinMesh *);       /* frees a mesh */
 extern void __dt__13Grid_8020d9e8Fv(SkinMesh *, int);  /* its destructor */
 extern void fn_80268d78(void *);           /* operator delete */
 extern void __dt__11Dd_8031b168Fv(Kind_8031B168 *, int);    /* ~Kind_8031B168 */
@@ -78,16 +78,16 @@ CrassusKind *CrassusKind_dtor(CrassusKind *kind, short release) {
     SkinMesh *sword_shadow, *sword_second, *shield_shadow, *shield_second;
     if (kind != 0) {
         SetVtable(&kind->single.base, D_8031b648);
-        fn_8020da30(&kind->shield.standard);
-        fn_8020da30(&kind->shield.shiney);
-        fn_8020da30(&kind->shield.metallic);
-        fn_8020da30(shield_shadow = &kind->shield.shadow);
-        fn_8020da30(shield_second = &kind->shield.second);
-        fn_8020da30(&kind->sword.standard);
-        fn_8020da30(&kind->sword.shiney);
-        fn_8020da30(&kind->sword.metallic);
-        fn_8020da30(sword_shadow = &kind->sword.shadow);
-        fn_8020da30(sword_second = &kind->sword.second);
+        f__13Grid_8020d9e8Fv(&kind->shield.standard);
+        f__13Grid_8020d9e8Fv(&kind->shield.shiney);
+        f__13Grid_8020d9e8Fv(&kind->shield.metallic);
+        f__13Grid_8020d9e8Fv(shield_shadow = &kind->shield.shadow);
+        f__13Grid_8020d9e8Fv(shield_second = &kind->shield.second);
+        f__13Grid_8020d9e8Fv(&kind->sword.standard);
+        f__13Grid_8020d9e8Fv(&kind->sword.shiney);
+        f__13Grid_8020d9e8Fv(&kind->sword.metallic);
+        f__13Grid_8020d9e8Fv(sword_shadow = &kind->sword.shadow);
+        f__13Grid_8020d9e8Fv(sword_second = &kind->sword.second);
         if (&kind->item != 0) {
             kind->item.vtable = D_80316cd0;
             if (&kind->item != 0) kind->item.vtable = D_80316cc4;

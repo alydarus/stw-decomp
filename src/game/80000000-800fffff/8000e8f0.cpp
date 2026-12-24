@@ -28,7 +28,7 @@ inline void *Alloc(u32 s) { return fn_80268b30(s, D_803115d0, "GC_HW2_Release_Pr
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct M12 { int w[12]; };
 struct V3 { int x, y, z; V3() : x(0), y(0), z(0) {} };
-struct S58 { M12 m; int x30, x34, x38, x3c; void *x40; int x44, x48; V3 v; S58() : x40(0) { x34 = 0; } ~S58() { if (x40) fn_80268d78(x40); } };
+struct Entry { M12 m; int x30, x34, x38, x3c; void *x40; int x44, x48; V3 v; Entry() : x40(0) { x34 = 0; } ~Entry() { if (x40) fn_80268d78(x40); } };
 struct T;
 template <class E> struct Pool {
     E *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
@@ -37,7 +37,6 @@ template <class E> struct Pool {
         base = (E *)Alloc(al4w(cap * sizeof(E)));
         while (cnt < cap) base[cnt++] = v;
     }
-    ~Pool();
     T *operator[](u32 i);
 };
 template <class E> struct Vec {
@@ -49,7 +48,6 @@ template <class E> struct Vec {
         arr = (E *)Alloc(al4w(cap * sizeof(E)));
         while (n < cap) push(v);
     }
-    ~Vec();
     void grow() {
         E *old = arr;
         u32 on = n;
@@ -72,5 +70,7 @@ static H g2(0x4000);
 static B gb;
 u32 gticks = *(u32 *)0x800000f8 / 4 / 1000;
 PakList gl;
-static Pool<S58> gpool(1, S58());
-static Vec<T *> gvec(1, gpool[0]);
+struct Block_8000e660 : Pool<Entry> { Block_8000e660(int n, const Entry &v) : Pool<Entry>(n, v) {} ~Block_8000e660(); };    /* 0x8000e5fc */
+struct Vec_8000ebc8 : Vec<T *> { Vec_8000ebc8(int c, T *const &v) : Vec<T *>(c, v) {} ~Vec_8000ebc8(); };    /* 0x8000ebc8 */
+static Block_8000e660 gpool(1, Entry());
+static Vec_8000ebc8 gvec(1, gpool[0]);

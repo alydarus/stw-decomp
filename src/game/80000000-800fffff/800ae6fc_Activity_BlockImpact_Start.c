@@ -31,7 +31,7 @@ static inline void setang(Character *e, float v) {
     if (e->yaw != v) e->yaw_changed = 1;
     e->yaw = v;
 }
-void Activity_BlockImpact_Start(S *s, V3 *pos, Character *t, u8 c, u16 k, int m) {
+void Start__20Activity_BlockImpactFPC2V4P9Characteriii(S *s, V3 *pos, Character *t, u8 c, u16 k, int m) {
     Character *e;
     int id;
     s->owner->state30c.b3 = 1;

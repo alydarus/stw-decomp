@@ -16,15 +16,15 @@ struct Tg {
     virtual Character *owner();
 };
 /* CombatActivity (80022df4) */
-struct Base : Activity {
-    virtual ~Base();
+struct CombatActivity : Activity {
+    virtual ~CombatActivity();
     float x10; float x14; Character *x18; int x1c; char p20[0x34 - 0x20]; unsigned char x34; char p35[3]; unsigned char x38, x39; Bits8 x3a; unsigned char x3b;
     char p3c[0x44 - 0x3c]; int x44; Bits8 x48;
     Tg *x4c; char p50[0x58 - 0x50]; u8 x58; char p59[0x60 - 0x59]; Bits8 x60;
-    Base(Character *o, int n, Character *h, const V4 *z);
+    CombatActivity(Character *o, int n, Character *h, const V4 *z);
 };
-struct CombatActivity2 : Base {
-    CombatActivity2(Character *o, Character *h) : Base(o, 0xb7, h, 0) { x48.b0 = 0; o->flags235.b5 = 0; }
+struct CombatActivity2 : CombatActivity {
+    CombatActivity2(Character *o, Character *h) : CombatActivity(o, 0xb7, h, 0) { x48.b0 = 0; o->flags235.b5 = 0; }
     virtual ~CombatActivity2();
 };
 struct Actb7_Throw : CombatActivity2 { Actb7_Throw(Character *o, Character *h, Tg *t); virtual ~Actb7_Throw(); };

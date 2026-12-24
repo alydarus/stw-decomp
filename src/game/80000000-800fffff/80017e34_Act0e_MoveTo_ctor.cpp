@@ -1,4 +1,4 @@
-/* 80017e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12Act0e_MoveToFP5OwneriiUcUcff */
+/* 80017e34 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__12Act0e_MoveToFP9CharacteriiUcUcff */
 /* Field names: walk_start_delay (battlestats_generated.h); skeleton, stats (character_generated.h); steer_radius_sq
    (80017e34: squared arrival distance). */
 //CPP
@@ -15,15 +15,15 @@ struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; }
 struct V4 { float x, y, z, w; };
 struct AT { char p[0xc]; void *e[1]; };
 struct Sp { char p0[0x24]; float walk_start_delay; };
-struct Owner {
+struct Character {
     char p0[0x14]; V4 v; char p24[0x188 - 0x24]; AT *skeleton; char p18c[0x1ac - 0x18c]; int state; char p1b0[0x2e4 - 0x1b0]; V4 v2e4;
     char p2f4[0x304 - 0x2f4]; float steer_radius_sq; char p308[0x30c - 0x308]; B8 f30c; char p30d[3]; Sp *stats;
 };
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 5, f11 : 1, f12 : 4;
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0();
-    Activity(Owner *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
     char p10[4]; float x14; char p18[4]; int x1c; u8 x20, x21; char p22[2]; int x24;
 };
 extern "C" int sda_m6630;
@@ -32,10 +32,10 @@ extern "C" float Rng_float(void *);
 extern "C" void Arrive__12Act0e_MoveToFv(Activity *);
 struct Act0e_MoveTo : Activity {
     float x28; char p2c[8]; float x34, x38;
-    Act0e_MoveTo(Owner *o, int id, int st, u8 a, u8 b, float r, float r2);
+    Act0e_MoveTo(Character *o, int id, int st, u8 a, u8 b, float r, float r2);
     virtual void d0();
 };
-Act0e_MoveTo::Act0e_MoveTo(Owner *o, int id, int st, unsigned char a, unsigned char b, float r, float r2) : Activity(o, id) {
+Act0e_MoveTo::Act0e_MoveTo(Character *o, int id, int st, unsigned char a, unsigned char b, float r, float r2) : Activity(o, id) {
     int alt, cur, s;
     o->f30c.b4 = 1;
     f1 = 1;
@@ -75,7 +75,7 @@ Act0e_MoveTo::Act0e_MoveTo(Owner *o, int id, int st, unsigned char a, unsigned c
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Sp, AT(Sp, walk_start_delay, Shared_BattleStats, walk_start_delay));
-SAME_LAYOUT(Owner, AT(Owner, v, Shared_Character, pos) && AT(Owner, skeleton, Shared_Character, anim.skeleton) && AT(Owner, state, Shared_Character, anim.clip_id) &&
-    AT(Owner, v2e4, Shared_Character, steer) && AT(Owner, steer_radius_sq, Shared_Character, steer_radius_sq) && AT(Owner, f30c, Shared_Character, state30c) &&
-    AT(Owner, stats, Shared_Character, health.stats));
+SAME_LAYOUT(Character, AT(Character, v, Shared_Character, pos) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, state, Shared_Character, anim.clip_id) &&
+    AT(Character, v2e4, Shared_Character, steer) && AT(Character, steer_radius_sq, Shared_Character, steer_radius_sq) && AT(Character, f30c, Shared_Character, state30c) &&
+    AT(Character, stats, Shared_Character, health.stats));
 SAME_LAYOUT(Activity, AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

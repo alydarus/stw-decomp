@@ -53,9 +53,9 @@ char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
 extern "C" int stricmp(const char *, const char *);
 extern "C" int sscanf(const char *, const char *, ...);
-extern "C" void fn_80007d68(T *, char *);
-extern "C" void *fn_80008ab0(T *);
-extern "C" void WString_dtor(T *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
+extern "C" void *c_str__10UNI_STRINGFv(T *);
+extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" void DisplayAttributes_Load(void *self, DisplayAttributes *files) {
     int v;
     int n;
@@ -67,9 +67,9 @@ extern "C" void DisplayAttributes_Load(void *self, DisplayAttributes *files) {
     strcpy(path, files->path);
     strcat(path, D_8031af40);
     TextFile f;
-    fn_80007d68(&tmp, path);
-    f.Open(fn_80008ab0(&tmp));
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, path);
+    f.Open(c_str__10UNI_STRINGFv(&tmp));
+    __dt__10UNI_STRINGFv(&tmp, -1);
     f.F5();
     while (f.x14 != f.x10) {
         char *p = line;

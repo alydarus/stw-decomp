@@ -8,7 +8,7 @@ typedef struct S8027339c {
 s32 fn_80268d78(s32);
 M2C_UNK Release__6HandleFv(char *);
 
-void fn_8027339c(S8027339c *arg0) {
+void g__15Buffer_80273660Fv(S8027339c *arg0) {
     u32 temp_r3;
 
     arg0->x8 = 0;

@@ -22,7 +22,7 @@ typedef struct {
     f32 x34;
 } Object_801609ac;
 
-void fn_801609ac(Object_801609ac *p) {
+void __ct__13Elem_801609acFv(Object_801609ac *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x8 = 0;

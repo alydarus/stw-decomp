@@ -3,13 +3,13 @@
 #include "match/ctx.h"
 extern "C" void fn_800f43c4(void *);
 
-struct String {
+struct UNI_STRING {
     char *text;
-    ~String();    /* 0x80007fb4 */
+    ~UNI_STRING();    /* 0x80007fb4 */
 };
 /* an element of the list that 800fd90c clears: 8 bytes */
 struct NamedItem {
-    String name;
+    UNI_STRING name;
     void *item;
     ~NamedItem();
     void operator delete(void *p) { fn_800f43c4(p); }

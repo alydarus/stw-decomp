@@ -11,7 +11,7 @@ typedef struct PoolElem80323390 {
 extern char D_80323390[];
 
 PoolElem80323390 *fn_80101798(PoolElem80323390 *e) {
-    fn_80101548(&e->base);
+    __ct__6WidgetFv(&e->base);
     e->base.vtbl = D_80323390;
     e->life = 0;
     return e;

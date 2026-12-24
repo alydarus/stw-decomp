@@ -14,7 +14,7 @@ typedef struct {
     f32 xc;
 } V800bc4e4;
 
-void FUN_800bc4e4(V800bc4e4 *ret, V800bc4e4 *o, const V800bc4e4 *v) {
+void __as__4Vec4FRC4Vec4(V800bc4e4 *ret, V800bc4e4 *o, const V800bc4e4 *v) {
     o->x0 = v->x0;
     o->x4 = v->x4;
     o->x8 = v->x8;

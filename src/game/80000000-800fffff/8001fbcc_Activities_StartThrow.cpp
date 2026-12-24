@@ -9,9 +9,11 @@ struct Character;
 struct Tg;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Activity_80027518 : Activity { Activity_80027518(Character *, Character *, Tg *); virtual ~Activity_80027518(); };    /* constructor 0x80027518 */
+struct Owner;
+struct Owner;
+struct Actb7_Throw : Activity { Actb7_Throw(Character *, Character *, Tg *); virtual ~Actb7_Throw(); };    /* constructor 0x80027518 */
 extern "C" void Activities_StartThrow(ActivitySlot *slot, Character *a, Tg *b) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_80027518(slot->character, a, b);
+    new (slot->storage) Actb7_Throw(slot->character, a, b);
     fn_80022bb8(slot->storage, 0);
 }

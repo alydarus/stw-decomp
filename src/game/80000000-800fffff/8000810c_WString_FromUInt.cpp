@@ -20,14 +20,14 @@ static const char *pixelFormatName[18] = {
 };
 /* text of the functions that come before this one in the file */
 static const char *earlierText[1] = { "GC_HW2_Release_Prefix.h" };
-extern "C" void fn_80007d68(WStr *, const char *);
+extern "C" void __ct__10UNI_STRINGFPCc(WStr *, const char *);
 extern "C" void __ct__10UNI_STRINGFPCUsUs(WStr *, const WChar *, u16 count);
 
 extern "C" void WString_FromUInt(WStr *out, u32 n)
 {
     WChar digit[32];
     if (n == 0) {
-        fn_80007d68(out, "0");
+        __ct__10UNI_STRINGFPCc(out, "0");
         return;
     }
     u16 i = 31;

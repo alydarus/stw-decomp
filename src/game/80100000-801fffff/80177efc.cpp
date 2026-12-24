@@ -21,9 +21,9 @@ struct O {
     D d; char pb0[4]; char xb4[0x30]; char xe4[0x120 - 0xe4]; int x120[3]; int x12c; int x130; F8 f134; char p135[3]; int x138;
 };
 extern "C" char D_80314708[], D_80316cf0[], D_8032e05c[], D_80316cc4[], D_80316cd0[];
-extern "C" void fn_8005aec0(void *);
+extern "C" void __ct__4Vec4Fv(void *);
 extern "C" void __construct_array(void *, void (*)(void *), int, int, int);
-extern "C" O *fn_80177efc(O *o) {
+extern "C" O *__ct__6PickupFv(O *o) {
     int i;
     o->vt = D_80314708;
     o->vt = D_80316cf0;
@@ -47,8 +47,8 @@ extern "C" O *fn_80177efc(O *o) {
     o->d.c[1] = 0xff;
     o->d.c[2] = 0xff;
     o->d.c[3] = 0xff;
-    __construct_array(o->xb4, fn_8005aec0, 0, 0x10, 3);
-    __construct_array(o->xe4, fn_8005aec0, 0, 0x10, 3);
+    __construct_array(o->xb4, __ct__4Vec4Fv, 0, 0x10, 3);
+    __construct_array(o->xe4, __ct__4Vec4Fv, 0, 0x10, 3);
     o->x12c = 0;
     o->x130 = 0;
     o->f134.a0 = 0;

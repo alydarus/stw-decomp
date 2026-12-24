@@ -12,15 +12,15 @@ extern "C" void PowerState_leave_rage_mode(void *);
 struct B0 { int a; O *o; int b; };
 struct CombatActivity : B0 { virtual ~CombatActivity(); };
 struct Mid_8033fad4 : CombatActivity { ~Mid_8033fad4() {} };
-struct Der : Mid_8033fad4 {
+struct Elem_80283f64 : Mid_8033fad4 {
     int x10, x14;
     H h;
     void f();
-    ~Der() {
+    ~Elem_80283f64() {
         PowerState_leave_rage_mode(o->c0);
         o->f5d0.a3 = 0;
         f();
         if (h.ok()) h.p->f5d0.a3 = 0;
     }
 };
-extern "C" Der *fn_80283e90(Der *p) { p->Der::~Der(); return p; }
+extern "C" Elem_80283f64 *fn_80283e90(Elem_80283f64 *p) { p->Elem_80283f64::~Elem_80283f64(); return p; }

@@ -2,9 +2,9 @@
 //CPP
 extern "C" void fn_80268d78(void *);
 inline void operator delete(void *p) { fn_80268d78(p); }
-extern char SpriteStoreGroup_dtor[];
+extern char __dt__16SpriteStoreGroupFv[];
 extern "C" void __destroy_new_array(int, void *);
-struct Inner { int a, b; unsigned h; ~Inner() { if (h != 0) { __destroy_new_array(h, SpriteStoreGroup_dtor); h = 0; } } };
+struct Inner { int a, b; unsigned h; ~Inner() { if (h != 0) { __destroy_new_array(h, __dt__16SpriteStoreGroupFv); h = 0; } } };
 struct Sub { Inner i; ~Sub() {} };
 struct V { virtual void f(); };
 struct T_8033e1e8 : V { int pad[4]; Sub m; ~T_8033e1e8() {} virtual void f(); /* 0x80261c5c */ };

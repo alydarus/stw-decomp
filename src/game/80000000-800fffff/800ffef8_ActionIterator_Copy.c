@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 M2C_UNK ActionIterator_Assign(s32, const void *);
 
-s32 ActionIterator_Copy(s32 arg0, const void *s) {
+s32 __ct__14ActionIteratorFRC14ActionIterator(s32 arg0, const void *s) {
     ActionIterator_Assign(arg0, s);
     return arg0;
 }

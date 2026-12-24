@@ -22,7 +22,7 @@ struct FS : PackedFile {
     ~FS() {}
     virtual void v0();
 };
-struct Str { char *p; Str(char *); ~Str(); char *c_str(); };
+struct UNI_STRING { char *p; UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 extern "C" char D_803c5b88[];
 extern "C" bool sda_m6b88;
 struct KT { char *p; u8 x4; char pad[3]; };
@@ -97,7 +97,7 @@ static inline char *tokid(PackedFile *s, u8 cm, u8 *ok) {
     return D_803c5b88;
 }
 static inline void openPath(PackedFile *st, char *path) {
-    Str s(path);
+    UNI_STRING s(path);
     st->open(s.c_str(), 0);
 }
 extern "C" void fn_8016c8c0(void *self, char *name) {

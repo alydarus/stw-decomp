@@ -12,8 +12,8 @@ struct D0 { void *q; char d[0x28]; };
 struct P : D0, S1, S2, S3, S4, S5 { char e[0x10]; virtual ~P() {} };
 struct Ref { int n; };
 struct A { Ref *ref; ~A() { if (ref) ref->n--; } };
-struct B { void fin(); ~B() { fin(); } };
-extern unsigned char gf; extern A *D_804789ac; extern B *D_804789a8;
+struct X_8020e424 { void Release(); ~X_8020e424() { Release(); } char d[0x14]; };    /* Release 8020e424 */
+extern unsigned char gf; extern A *D_804789ac; extern X_8020e424 *D_804789a8;
 struct T {
     ~T() {
         if (gf) {
@@ -24,7 +24,6 @@ struct T {
     }
 };
 struct LodMeshes { void f(); ~LodMeshes(); char d[0xee4]; };
-struct X_8020e424 { void Release(); void c3(); ~X_8020e424() { c3(); } char d[0x14]; };    /* Release 8020e424 */
 struct Buffer_80273660 { void g(); ~Buffer_80273660(); char d[0x10]; };
 extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b168 : P, T { LodMeshes m; X_8020e424 x; Buffer_80273660 z; virtual void a(); virtual ~Dd_8031b168(); };

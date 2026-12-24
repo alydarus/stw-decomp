@@ -7,7 +7,7 @@ typedef struct S80227924 {
     s32 x18;
     s32 x1c;
 } S80227924;
-void fn_80227924(S80227924 *arg0, s8 arg1, s32 arg2) {
+void init__11L1_8033a1d8FUcUc(S80227924 *arg0, s8 arg1, s32 arg2) {
     arg0->x14 = arg1;
     arg0->x1c = arg2;
     arg0->x18 = arg2;

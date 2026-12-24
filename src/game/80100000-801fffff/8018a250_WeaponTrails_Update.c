@@ -11,7 +11,7 @@ typedef struct {
 
 void WeaponTrail_Update(WeaponTrail *, u8);
 
-void WeaponTrails_Update(WeaponTrails *trails, u8 on) {
+void Update__12WeaponTrailsFUc(WeaponTrails *trails, u8 on) {
     s8 i;
 
     for (i = 0; i < 5; i++) {

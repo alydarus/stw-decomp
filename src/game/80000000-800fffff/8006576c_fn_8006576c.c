@@ -9,7 +9,7 @@ typedef struct {
     int x28;
 } Object_8006576c;
 
-void fn_8006576c(Object_8006576c *p) {
+void __ct__10PointLightFv(Object_8006576c *p) {
     p->x24 = 0;
     p->x28 = -1;
 }

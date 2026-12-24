@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern u16 sda13_m78b8;
-u16 *fn_80008ab0(int);
-int fn_80124890(int a, signed char *s) { u16 *w = fn_80008ab0(a); u16 c; while ((c = *w) != sda13_m78b8 && (u16)*s == c) { w++; s++; } return (c - *s) == 0; }
+u16 *c_str__10UNI_STRINGFv(int);
+int fn_80124890(int a, signed char *s) { u16 *w = c_str__10UNI_STRINGFv(a); u16 c; while ((c = *w) != sda13_m78b8 && (u16)*s == c) { w++; s++; } return (c - *s) == 0; }

@@ -3,5 +3,5 @@
 #include "match/A/ctx_A.h"
 extern char D_8035B330[];
 extern s32 sda13_m68a8;
-int StringList_Count(int);
+int cnt__10StringListCFv(int);
 int Swarm_next_index(int a, u8 x) { return x == 7 ? 0 : (u8)(x + 1); }

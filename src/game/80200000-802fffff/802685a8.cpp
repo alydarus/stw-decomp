@@ -31,13 +31,14 @@ template <class T> struct Pool {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
         x0 = (T *)fn_80268b30(al4w(xc * sizeof(T)), D_8033e2e8, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    ~Pool();
 };
 struct A { int x; };
 struct B { int x, y; };
-struct Q { int a, b, c; Q(); };
+struct Elem_80267e88 { int a, b, c; Elem_80267e88(); };
 static H g1(0x7fff);
 static H g2(0x4000);
-Pool<A> pa(8);
-Q qa[4];
-Pool<B> pb(8);
+struct Blk_802683bc : Pool<A> { Blk_802683bc(int n) : Pool<A>(n) {} ~Blk_802683bc(); };
+struct Blk_802686d4 : Pool<B> { Blk_802686d4(int n) : Pool<B>(n) {} ~Blk_802686d4(); };
+Blk_802683bc pa(8);
+Elem_80267e88 qa[4];
+Blk_802686d4 pb(8);

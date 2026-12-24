@@ -8,6 +8,7 @@ typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
+struct Owner;
 struct Act6d_StandWait : Activity { Act6d_StandWait(Character *, int, int, int); virtual ~Act6d_StandWait(); };    /* constructor 0x800134e0 */
 extern "C" void fn_8001ea34(ActivitySlot *slot) {
     delete (Activity *)slot->storage;

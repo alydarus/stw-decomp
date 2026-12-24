@@ -40,11 +40,11 @@ struct Bs : A {
     Bs() : x4(0), x6(0), x8(0), xc(0), x10(0), x14(0.0f), x18(0.0f), x1c(0.0f), x44(1) { x24 = 0.0f; x28 = 0.0f; x2c = 0.0f; x34.x = 0.0f; x34.y = -30.0f; x34.z = 0.0f; }
 };
 struct Q48 { f32 a, b, c, d; Q48() : c(0.0f) {} };
-struct M0e0 { char p0[0xe8]; V3 xe8; char pf4[0x144 - 0xf4]; f32 x144, x148; char p14c[4]; M0e0(); };
+struct ActorAnimView { char p0[0xe8]; V3 xe8; char pf4[0x144 - 0xf4]; f32 x144, x148; char p14c[4]; ActorAnimView(); };
 struct F233 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; F233() : a6(1), a7(0) {} };
 struct S2d8b { int a; S2d8b() : a(0xd3) {} };
 struct S2d8 : S2d8b { int b; void *c; S2d8() { a = 0xd3; b = 0; c = 0; } };
-struct M310 { char p[0x140]; M310(); };
+struct Elem_8009f1dc { char p[0x140]; Elem_8009f1dc(); };
 struct H76 { u16 h0 : 1, h1 : 1, h2 : 1, h3 : 1, h4 : 1, h5 : 1, h6 : 1, h7 : 1, h8 : 1, h9 : 1, r : 6; H76() : h0(1) {} };
 struct S450b {
     int x0, x4, x8; char p0c[0x50 - 0xc]; f32 x50, x54, x58; char p5c[0x70 - 0x5c]; S450b *x70;
@@ -73,7 +73,7 @@ struct Character : Bs {
     int xc4;
     int xc8;
     char pcc[0xe0 - 0xcc];
-    M0e0 m0e0;
+    ActorAnimView m0e0;
     char p230[0x232 - 0x230];
     u8 x232;
     F233 f233;
@@ -95,7 +95,7 @@ struct Character : Bs {
     char p309[0x30c - 0x309];
     u8 x30c;
     char p30d[0x310 - 0x30d];
-    M310 m310;
+    Elem_8009f1dc m310;
     S450 m450;
     int x51c;
     int x520;
@@ -338,7 +338,7 @@ Character::Character() : xc4(0x55) {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(M310, sizeof(M310) == sizeof(Shared_Health));
+SAME_LAYOUT(Elem_8009f1dc, sizeof(Elem_8009f1dc) == sizeof(Shared_Health));
 SAME_LAYOUT(S450b, AT(S450b, x0, Shared_PathBody, x0) && AT(S450b, x4, Shared_PathBody, x4) && AT(S450b, x8, Shared_PathBody, x8) &&
     AT(S450b, x50, Shared_PathBody, goal.x) && AT(S450b, x54, Shared_PathBody, goal.y) && AT(S450b, x58, Shared_PathBody, goal.z) &&
     AT(S450b, x70, Shared_PathBody, x70));

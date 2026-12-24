@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 #include "match/hashtable8.h"
 /* HashTable::at(i); see hashtable8.h */
-HashEntry8 *fn_80100a5c(HashTable8 *table, u32 i) {
+HashEntry8 *at__11HT_80100a5cFUi(HashTable8 *table, u32 i) {
     return table->ents + i;
 }

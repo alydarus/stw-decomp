@@ -10,7 +10,7 @@ typedef struct FakeInt {
 extern char D_80322E8C[];
 void __ct__7FakeIntFv(FakeInt *);
 
-FakeInt *IntProgressive_ctor(FakeInt *self) {
+FakeInt *__ct__14IntProgressiveFv(FakeInt *self) {
     __ct__7FakeIntFv(self);
     self->vtbl = D_80322E8C;
     return self;

@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-struct Str { Str(const char *); ~Str(); char *get(); };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 struct PackedFile { char p[0x1c]; PackedFile(); ~PackedFile(); void Close(); virtual void s0(); virtual u8 open(char *, int); };
 extern "C" char *strcpy(char *, const char *);
 extern "C" char *strcat(char *, const char *);
@@ -23,29 +23,29 @@ static const char *earlierText[1] = {
 };
 
 static inline u8 op(PackedFile *f, char *n) { return f->open(n, 0); }
-struct Parser { void load(PackedFile *, void *); void LoadEffectRequirements(void *a, const char *name); };
+struct Parser { void ReadEffectRequirements(PackedFile *, void *); void LoadEffectRequirements(void *a, const char *name); };
 void Parser::LoadEffectRequirements(void *a, const char *name) {
     PackedFile f;
     char buf[0x100];
     strcpy(buf, "data\\particles\\");
     strcat(buf, "base_effects.txt");
     {
-        Str s(buf);
-        op(&f, s.get());
+        UNI_STRING s(buf);
+        op(&f, s.c_str());
     }
-    load(&f, a);
+    ReadEffectRequirements(&f, a);
     f.Close();
     strcpy(buf, name);
     strcat(buf, "effect_requirements.txt");
     u8 ok;
     {
-        Str s(buf);
-        ok = op(&f, s.get());
+        UNI_STRING s(buf);
+        ok = op(&f, s.c_str());
     }
     if (!ok) {
         Debug_Printf(0, "Unable to open effect_requirements file! No effects will be available! - Should be located in your level particles dir\n");
         return;
     }
-    load(&f, a);
+    ReadEffectRequirements(&f, a);
     f.Close();
 }

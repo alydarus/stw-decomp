@@ -12,7 +12,7 @@ extern "C" {
 void ActiveCharacters_Free(ActiveCharacters *);
 void PtrArray_Free_character_b(Buf_80049c74 *);
 void CharacterArray_Free(Buf_8005de24 *);
-void PtrArray_Free_active_characters(Buf_8005dd68 *);
+void Free__11EffectArrayFv(Buf_8005dd68 *);
 }
 struct Buf_80049c74 {
     void *p;
@@ -27,7 +27,7 @@ struct Buf_8005de24 {
 struct Buf_8005dd68 {
     void *p;
     int n;
-    ~Buf_8005dd68() { PtrArray_Free_active_characters(this); }
+    ~Buf_8005dd68() { Free__11EffectArrayFv(this); }
 };
 struct ActiveCharacters {
     Buf_80049c74 x0;

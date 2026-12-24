@@ -10,7 +10,7 @@ typedef struct FakeInt {
 extern char D_80322EA4[];
 void __ct__7FakeIntFv(FakeInt *);
 
-FakeInt *IntCutsceneVolume_ctor(FakeInt *self) {
+FakeInt *__ct__17IntCutsceneVolumeFv(FakeInt *self) {
     __ct__7FakeIntFv(self);
     self->vtbl = D_80322EA4;
     return self;

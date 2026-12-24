@@ -17,7 +17,7 @@ typedef struct {
     u8 x64_5 : 1;
 } Object_801bb8b4;
 
-void fn_801bb8b4(Object_801bb8b4 *p) {
+void __ct__10ProjectileFv(Object_801bb8b4 *p) {
     p->x30 = 0;
     p->x4c = 0;
     p->x50 = 0;

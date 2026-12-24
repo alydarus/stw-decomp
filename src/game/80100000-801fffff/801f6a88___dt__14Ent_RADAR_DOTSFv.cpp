@@ -39,16 +39,16 @@ struct FloatArray {
     void Free();    /* 0x80049bd8 */
     ~FloatArray() { Free(); }
 };
-struct EntityArray {
+struct IndexArray {
     Entity **data;
     int size;
     void Free();    /* 0x8006b834 */
-    ~EntityArray() { Free(); }
+    ~IndexArray() { Free(); }
 };
 struct Ent_RADAR_DOTS : Entity_8031B858 {    /* vtable 0x80331F98 */
     int x20, x24;
-    EntityArray targets;
-    EntityArray hpCounters;
+    IndexArray targets;
+    IndexArray hpCounters;
     FloatArray pulseTimers;
     virtual void f10();    /* 0x801f62bc */
     virtual void f14();    /* 0x801f62c8 */

@@ -3,11 +3,11 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct Act46_WallImpact : Activity {
+struct Act39_FallLoop : Activity { virtual ~Act39_FallLoop(); void AnimEnded(); };    /* 80082e6c */
+struct Act46_WallImpact : Act39_FallLoop {
     virtual ~Act46_WallImpact();
     char p10[0x18]; int x28;
     void AnimEnded();
-    void g();
 };
 void Act46_WallImpact::AnimEnded() {
     Character *o = owner;
@@ -19,7 +19,7 @@ void Act46_WallImpact::AnimEnded() {
         x28 = 1;
         break;
     default:
-        g();
+        Act39_FallLoop::AnimEnded();
         break;
     }
 }

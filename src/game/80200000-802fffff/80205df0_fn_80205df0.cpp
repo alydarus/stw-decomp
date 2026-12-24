@@ -47,7 +47,7 @@ inline void T80205df0::xf8030(u32 i) {
     sprintf(buf, D_80305e70 + 0x172, x8[i].x4, x8[i].x8, x8[i].x0);
 }
 
-extern "C" void fn_80205df0(T80205df0 *o, char *name) {
+extern "C" void Mark__7LoadLogFPCc(T80205df0 *o, char *name) {
     if (o->x1) {
         return;
     }

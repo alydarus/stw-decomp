@@ -6,7 +6,7 @@
 typedef signed char s8;
 typedef unsigned short u16;
 extern u16 sda_m78b8;
-extern "C" u16 *fn_80008ab0(void *);
+extern "C" u16 *c_str__10UNI_STRINGFv(void *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fa548
    (pointer tables that survived: 0x80325728 and 0x80323264) */
 static const char *pixelFormatName[18] = {
@@ -26,7 +26,7 @@ static const char *earlierText[6] = {
     "!=",
 };
 static inline bool eq(void *o, const s8 *s) {
-    u16 *p = fn_80008ab0(o);
+    u16 *p = c_str__10UNI_STRINGFv(o);
     u16 end = sda_m78b8;
     while (end != *p && (u16)*s == *p) {
         p++;

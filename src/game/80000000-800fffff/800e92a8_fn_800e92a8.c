@@ -4,7 +4,7 @@
 
 typedef struct { u8 x0, x1, x2; char p3[0x20 - 3]; u8 x20[10]; u16 x2a[10]; } Object;
 
-void fn_800e92a8(Object *o) {
+void __ct__13Elem_800e92a8Fv(Object *o) {
     s8 i;
     o->x0 = 0;
     o->x1 = 0;

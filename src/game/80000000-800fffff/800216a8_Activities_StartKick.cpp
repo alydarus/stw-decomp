@@ -11,12 +11,13 @@ struct Character;
 /* the running activity is built in the slot itself, its owner stands behind it */
 extern "C" void fn_80022bb8(ActivitySlot *, int);
 /* constructor: 8001d064 */
-struct Activity_8001d064 : Activity {
-    Activity_8001d064(Character *owner, int a, int b, int c, f32 t);
-    virtual ~Activity_8001d064();
+struct S;
+struct Act69_Kick : Activity {
+    Act69_Kick(Character *owner, int a, S *b, const V4 &c, float t);
+    virtual ~Act69_Kick();
 };
-extern "C" void Activities_StartKick(ActivitySlot *slot, int a, int b, int c, f32 t) {
+extern "C" void Activities_StartKick(ActivitySlot *slot, int a, S *b, const V4 *c, f32 t) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_8001d064(slot->character, a, b, c, t);
+    new (slot->storage) Act69_Kick(slot->character, a, b, *c, t);
     fn_80022bb8(slot, 0);
 }

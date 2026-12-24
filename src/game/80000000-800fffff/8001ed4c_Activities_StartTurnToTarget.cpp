@@ -9,8 +9,8 @@ struct Character;
 struct X;    /* the target; declared in 80015220 */
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Act36_TurnToTarget : Activity { Act36_TurnToTarget(Character *, X *, int, u8); virtual ~Act36_TurnToTarget(); };    /* constructor 0x80015220 */
-extern "C" void fn_8001ed4c(ActivitySlot *slot, X *p1, int p2, u8 p3) {
+struct Act36_TurnToTarget : Activity { Act36_TurnToTarget(Character *, Character *, int, unsigned char); virtual ~Act36_TurnToTarget(); };    /* constructor 0x80015220 */
+extern "C" void fn_8001ed4c(ActivitySlot *slot, Character *p1, int p2, u8 p3) {
     delete (Activity *)slot->storage;
     new (slot->storage) Act36_TurnToTarget(slot->character, p1, p2, p3);
     fn_80022bb8(slot->storage, 0);

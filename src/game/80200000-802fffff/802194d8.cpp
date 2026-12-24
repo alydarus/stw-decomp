@@ -11,7 +11,7 @@ struct P8 { int a, b; };
 struct I { P8 p; char p8[8]; u8 flag; char p11[0x98 - 0x11]; };
 struct J { P8 p; char p8[8]; u8 flag; char p11[0x94 - 0x11]; int x94; };
 struct B { P8 p; char p8[8]; u8 flag; char p11[0x54 - 0x11]; };
-struct O_80219d00 {
+struct Effect_80219ba0 {
     int x0;
     f32 x4, x8, xc, x10, x14, x18, x1c, x20, x24;
     B x28;
@@ -21,11 +21,11 @@ struct O_80219d00 {
     I xcb0[4];
     int xf10;
     int xf14;
-    O_80219d00();
-    ~O_80219d00();
+    Effect_80219ba0();
+    ~Effect_80219ba0();
     void setup(int i);
 };
-struct S_802194d8 { int x0; int x4; O_80219d00 *x8; O_80219d00 **xc; void init(int n); };
+struct S_802194d8 { int x0; int x4; Effect_80219ba0 *x8; Effect_80219ba0 **xc; void init(int n); };
 extern "C" void *fn_80268b30(unsigned long, const char *, const char *, int, int);
 inline void *operator new[](unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, pool, file, line, align); }
 extern char D_80359ce0[];
@@ -45,7 +45,7 @@ template <class T> static inline void rs(T *&p, u32 n) {
     }
     if (n) p = new (D_80339930, D_80307400 + 0x172, 0x38, 4) T[n];
 }
-inline void O_80219d00::setup(int i) {
+inline void Effect_80219ba0::setup(int i) {
     int j;
     xf10 = i;
     xc = 0.0f;

@@ -7,7 +7,7 @@ typedef struct { char p[0x10]; int kind; Row r[8]; char q[0x738 - 0x14 - 8 * 0x5
 extern int sda_m6630;
 extern void StopSound__6PlasmaFv(O *);
 extern u8 fn_802060c0(void *);
-void fn_802001dc(O *o) {
+void f2__6PlasmaFv(O *o) {
     int i;
     unsigned j;
     StopSound__6PlasmaFv(o);

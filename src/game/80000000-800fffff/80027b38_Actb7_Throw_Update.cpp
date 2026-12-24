@@ -22,18 +22,18 @@ static const float kS = 0.01f;
 struct Actb7_Throw : Activity {
     virtual ~Actb7_Throw();
     char p10[8]; Character *x18; unsigned int x1c; char p20[0x48 - 0x20]; Bits8 x48; char p49[3]; X *x4c; float x50, x54;
-    void g0();
-    void g1();
-    void h(V4 *, int);
-    void g2(V4 *);
-    void g3(V4 *);
-    void g4();
+    void UpdateCharge();
+    void TryGrab();
+    void GetVelocity(V4 *, int);
+    void Release(V4 *);
+    void AimAtTarget(V4 *);
+    void UpdatePainFrames();
     void Update();
 };
 void Actb7_Throw::Update() {
     if (x18 && x1c != x18->uid) x18 = 0;
     if (x4c && x4c->alive() && x4c->get() == 0) x4c = 0;
-    g0();
+    UpdateCharge();
     {
         Character *o = owner;
         AE **anims = ((Rig *)((char *)o->anim.skeleton))->anims;
@@ -49,7 +49,7 @@ void Actb7_Throw::Update() {
                     ((H16 *)this)->h6 = 4;
                     loop(owner, 0x1a);
                 }
-                if (x18) g1();
+                if (x18) TryGrab();
                 else ((H16 *)this)->h6 = 4;
                 if (owner->anim.time >= 0.05f * (float)e->x33) ((H16 *)this)->h6 = 4;
                 break;
@@ -63,19 +63,19 @@ void Actb7_Throw::Update() {
                     ((H16 *)this)->h6 = 4;
                     break;
                 }
-                if (XC4(owner) == 0x2e) h(&v, 1);
+                if (XC4(owner) == 0x2e) GetVelocity(&v, 1);
                 else if (XC4(owner) == 0x30) {
-                    if (x4c && x4c->get()) h(&v, 4);
-                    else h(&v, 1);
-                } else if (XC4(owner) == 0x2f) h(&v, 2);
-                else if (XC4(owner) == 9) h(&v, 3);
-                else h(&v, 1);
+                    if (x4c && x4c->get()) GetVelocity(&v, 4);
+                    else GetVelocity(&v, 1);
+                } else if (XC4(owner) == 0x2f) GetVelocity(&v, 2);
+                else if (XC4(owner) == 9) GetVelocity(&v, 3);
+                else GetVelocity(&v, 1);
                 if (owner->anim.time >= 0.05f * (float)e->x31 + s) {
-                    g2(&v);
+                    Release(&v);
                     ((H16 *)this)->h6 = 3;
                 }
-                if (x4c) g3(&v);
-                g4();
+                if (x4c) AimAtTarget(&v);
+                UpdatePainFrames();
                 break;
             }
             case 3:

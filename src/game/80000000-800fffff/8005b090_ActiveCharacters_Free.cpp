@@ -21,7 +21,7 @@ extern "C" {
 void ActiveCharacters_FreeCorpses(O *);
 void EntityManager_Free(char *);
 void CharacterArray_Free(char *);
-void PtrArray_Free_active_characters(char *);
+void Free__11EffectArrayFv(char *);
 void PtrArray_Free_character_b(O *);
 void Array8_Free_active_characters(char *);
 void PoseCache_Free(char *);
@@ -37,7 +37,7 @@ void ActiveCharacters_Free(O *o) {
     EntityManager_Free(D_8035b330);
     if (o->xc != 0) {
         CharacterArray_Free(o->x8);
-        PtrArray_Free_active_characters(o->order);
+        Free__11EffectArrayFv(o->order);
     }
     o->clear();
     for (int k = 0; k < 0x55; k++) {

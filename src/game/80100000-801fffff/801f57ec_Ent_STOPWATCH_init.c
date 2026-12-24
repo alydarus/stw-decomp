@@ -29,7 +29,7 @@ extern void PtrArray_Alloc_character(float **, int, char *);
 extern void fn_8006b7dc(void ***, int, char *);
 extern void Sound_BuildEffectList(char *, Effect **, u32 *);
 
-void Ent_STOPWATCH_init(Ent_STOPWATCH *watch, float *times, void **targets, u8 countDown, float length, float flashThreshold) {
+void set__13Ent_STOPWATCHFPvPvbff(Ent_STOPWATCH *watch, float *times, void **targets, u8 countDown, float length, float flashThreshold) {
     int count = 0;
     int i, j;
     watch->countDown = countDown;

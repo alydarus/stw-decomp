@@ -10,7 +10,7 @@ static inline int rndi(float q) {
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-void Activity_BurningRun_PickTurn(O *o) {
+void PickTurn__19Activity_BurningRunFv(O *o) {
     Character *t;
     o->x18 = 6.0f * Rng_float(&sda_m6630);
     if (o->x18 < 0.01f) o->x18 += 0.01f;

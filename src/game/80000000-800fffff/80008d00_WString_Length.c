@@ -5,6 +5,6 @@
 struct Text { u16 refs, len, cap, chars[1]; };
 struct Handle { struct Text *text; };
 struct UNI_STRING { struct Handle *handle; }; /* UNI_STRING of 80007dfc */
-u16 WString_Length(struct UNI_STRING *s) {
+u16 len__10UNI_STRINGCFv(struct UNI_STRING *s) {
     return s->handle->text->len;
 }

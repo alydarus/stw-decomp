@@ -6,6 +6,6 @@ typedef struct {
     int x0;
 } Object_8006125c;
 
-void fn_8006125c(Object_8006125c *p) {
+void __ct__14Owner_80061268Fv(Object_8006125c *p) {
     p->x0 = 0;
 }

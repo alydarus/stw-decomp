@@ -48,7 +48,7 @@ extern "C" {
 extern Clock D_80360434;
 void fn_8012ef50(BlockModule *b, f32 least);
 void Stop__11BlockModuleFv(BlockModule *b);
-void fn_8012f01c(BlockModule *b, Character *foe);
+void Face__11BlockModuleFP9Character(BlockModule *b, Character *foe);
 }
 
 extern "C" void fn_8012e348(BlockModule *b, Character *foe)
@@ -83,6 +83,6 @@ extern "C" void fn_8012e348(BlockModule *b, Character *foe)
     }
     Stop__11BlockModuleFv(b);
     if (b->owner->health.stats->flags79.b5 && !b->owner->flags235.b4) {
-        fn_8012f01c(b, foe);
+        Face__11BlockModuleFP9Character(b, foe);
     }
 }

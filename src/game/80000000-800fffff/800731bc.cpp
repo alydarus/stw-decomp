@@ -6,7 +6,7 @@
 
 #include "match/ctx.h"
 
-/* SlotTable::Reset written out in Load gives the same code with r3, r4 and r5 assigned the other way
+/* SlotList::Reset written out in Load gives the same code with r3, r4 and r5 assigned the other way
    (0x800734cc to 0x800734f4). */
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -61,9 +61,9 @@ struct Environment {
     Environment();                  /* 0x80070cd8 */
 };
 /* a part of the screen that shows something; built by 0x8005aec0 */
-struct Gauge {
+struct Vec4 {
     char p0[0x10];
-    Gauge();
+    Vec4();
 };
 struct Hud {                        /* 0x800bdf20 */
     char p0[0xd0];
@@ -72,7 +72,7 @@ struct Hud {                        /* 0x800bdf20 */
 struct RingTimer { char p0[0x44]; RingTimer(); };       /* 0x800c4ce8 */
 struct PowerBars { char p0[0x3c]; PowerBars(); };       /* 0x800c248c */
 struct Part1c4 { char p0[0x34]; Part1c4(); };       /* 0x800c3190 */
-struct Part1f8 { char p0[0xab8]; Part1f8(); };      /* 0x800c65b4 */
+struct SlotTable { char p0[0xab8]; SlotTable(); };      /* 0x800c65b4 */
 struct OverlaySprites { char p0[0x18]; OverlaySprites(); };       /* 0x800d1624 */
 struct Partcd4 { char p0[0xdf4]; Partcd4(); };      /* 0x800caca8 */
 struct Messages { char p0[0x158]; Messages(); };    /* 0x800cd2f8 */
@@ -82,11 +82,11 @@ struct RoundTimer { char p0[0x10]; RoundTimer(); };     /* 0x800c6084 */
 /* the screen shown over the game */
 struct UserInterface : Hud {
     RingTimer x0d0;
-    Gauge gauge[4];
+    Vec4 gauge[4];
     char p154[0x188 - 0x154];
     PowerBars x188;
     Part1c4 x1c4;
-    Part1f8 x1f8;
+    SlotTable x1f8;
     u8 xcb0;
     char pcb1[7];
     int xcb8;
@@ -108,7 +108,7 @@ struct InGameMenu {
     InGameMenu(Page *);             /* 0x800d6060 */
 };
 struct Slot { u8 a, b; char p2[0x96]; };
-struct SlotTable {
+struct SlotList {
     Slot slot[0x55];
     void Reset() {
         for (int i = 0; i < 0x55; i++) slot[i].b = slot[i].a = 0;
@@ -125,7 +125,7 @@ extern Game D_80365d8c;
 extern TextManager D_80361bf8;
 void TextManager_Init(TextManager *, int language);
 int TextManager_AddDatabase(TextManager *, TextDatabase *);
-extern SlotTable D_803a314c;
+extern SlotList D_803a314c;
 extern LoadLog D_803d843c;
 extern char D_80447ecc[], D_8038b774[], D_803a8210[], D_803c2e54[], D_803c6124[], D_803c1b50[], D_8038d280[], D_80358f58[],
     D_80448bc0[], D_803c8678[], D_803c76ec[], D_803d5988[], D_803a871c[], D_8038d9e0[], D_8035b330[], D_803a64dc[];

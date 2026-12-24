@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 u8 ActionIterator_Equal(s32, s32);
 
-s32 ActionIterator_NotEqual(s32 arg0, s32 arg1) {
+s32 ne__14ActionIteratorFRC14ActionIterator(s32 arg0, s32 arg1) {
     return ActionIterator_Equal(arg1, arg0) == 0;
 }

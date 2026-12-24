@@ -26,7 +26,7 @@ struct Widget {
 };
 
 extern char D_803230cc[];
-extern void __ct__7WStringFv(void *);
+extern void __ct__10UNI_STRINGFv(void *);
 
 static inline void tail(struct Widget *o, int z) {
     int i;
@@ -46,7 +46,7 @@ static inline void tail(struct Widget *o, int z) {
     }
 }
 
-struct Widget *fn_80101548(struct Widget *o) {
+struct Widget *__ct__6WidgetFv(struct Widget *o) {
     o->vtable = D_803230cc;
     o->x[2] = 0;
     o->x[3] = 0;
@@ -78,7 +78,7 @@ struct Widget *fn_80101548(struct Widget *o) {
     o->targetColour[1] = 0x800000;
     o->targetColour[2] = 0x800000;
     o->targetColour[3] = 0x800000;
-    __ct__7WStringFv(&o->name);
+    __ct__10UNI_STRINGFv(&o->name);
     tail(o, 0);
     return o;
 }

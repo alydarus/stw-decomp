@@ -7,10 +7,10 @@ struct Character;
 struct Vec4;
 inline void *operator new(unsigned long, void *place) { return place; }
 struct Actca_StandAirborne : Activity {
-    Actca_StandAirborne(Character *, const Vec4 *);
+    Actca_StandAirborne(Character *, const V4 *);
     virtual ~Actca_StandAirborne();
 };
-extern "C" void Activities_StartStandAirborne(ActivitySlot *slot, const Vec4 *a) {
+extern "C" void Activities_StartStandAirborne(ActivitySlot *slot, const V4 *a) {
     delete reinterpret_cast<Activity *>(slot->storage);
     new (slot->storage) Actca_StandAirborne(slot->character, a);
 }

@@ -7,7 +7,7 @@ typedef struct {
     float xc;
 } S800ff494;
 
-void fn_800ff494(S800ff494 *dst, const S800ff494 *src) {
+void __ct__2V4FRC2V4(S800ff494 *dst, const S800ff494 *src) {
     dst->x0 = src->x0;
     dst->x4 = src->x4;
     dst->x8 = src->x8;

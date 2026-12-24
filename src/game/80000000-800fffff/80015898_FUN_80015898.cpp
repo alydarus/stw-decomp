@@ -1,4 +1,4 @@
-/* 80015898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4JumpFP5Actor2V4 */
+/* 80015898 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__4JumpFP9CharacterRC2V4 */
 /* Field names: character_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -29,7 +29,7 @@ void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 }
 static inline f32 FrameTime(int n) { return 0.05f * (f32)n; }
-struct Actor {
+struct Character {
     char p0[0x24];
     V4 vel;
     char p34[0xbc - 0x34];
@@ -73,10 +73,10 @@ struct Actor {
 };
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Actor *owner;
+    Character *owner;
     int id;
     virtual void v0();
-    Activity(Actor *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
+    Activity(Character *o, int i) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(o), id(i) {}
 };
 struct Jump : Activity {
     int x10;
@@ -84,14 +84,14 @@ struct Jump : Activity {
     int x18;
     Flags x1c;
     int x20;
-    Jump(Actor *a, V4 p);
+    Jump(Character *a, const V4 &p);
     virtual void v0();
 };
 extern "C" {
-void fn_8015e46c(Actor *, int, int);
+void fn_8015e46c(Character *, int, int);
 void Tactics_PostNote40000(void *, int, int);
 }
-Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
+Jump::Jump(Character *a, const V4 &p) : Activity(a, 0x37)
 {
     x14 = 0;
     x18 = 0;
@@ -116,14 +116,14 @@ Jump::Jump(Actor *a, V4 p) : Activity(a, 0x37)
     if (a->target->anim_time) Tactics_PostNote40000(a->health, 1, 1);
     a->target->x0.b3 = 1;
 }
-void use_d(Actor *a, V4 p) { new Jump(a, p); }
+void use_d(Character *a, const V4 &p) { new Jump(a, p); }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Actor, AT(Actor, vel, Shared_Character, vel) && AT(Actor, target, Shared_Character, progress) && AT(Actor, stream, Shared_Character, anim) &&
-    AT(Actor, skeleton, Shared_Character, anim.skeleton) && AT(Actor, anim_frame, Shared_Character, anim.frame) && AT(Actor, anim_time, Shared_Character, anim.time) &&
-    AT(Actor, anim_rate, Shared_Character, anim.speed) && AT(Actor, anim_time_prev, Shared_Character, anim.loop_start) && AT(Actor, anim_frame_err, Shared_Character, anim.loop_length) &&
-    AT(Actor, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Actor, anim, Shared_Character, anim.clip_id) && AT(Actor, anim_flags, Shared_Character, anim.flags) &&
-    AT(Actor, flags233, Shared_Character, flags233) && AT(Actor, flags234, Shared_Character, flags234) && AT(Actor, hang_time, Shared_Character, hang_time) &&
-    AT(Actor, state30c, Shared_Character, state30c) && AT(Actor, health, Shared_Character, health));
+SAME_LAYOUT(Character, AT(Character, vel, Shared_Character, vel) && AT(Character, target, Shared_Character, progress) && AT(Character, stream, Shared_Character, anim) &&
+    AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) &&
+    AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) && AT(Character, anim_frame_err, Shared_Character, anim.loop_length) &&
+    AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Character, anim, Shared_Character, anim.clip_id) && AT(Character, anim_flags, Shared_Character, anim.flags) &&
+    AT(Character, flags233, Shared_Character, flags233) && AT(Character, flags234, Shared_Character, flags234) && AT(Character, hang_time, Shared_Character, hang_time) &&
+    AT(Character, state30c, Shared_Character, state30c) && AT(Character, health, Shared_Character, health));
 SAME_LAYOUT(Activity, AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

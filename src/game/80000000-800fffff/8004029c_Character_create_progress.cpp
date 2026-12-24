@@ -10,7 +10,7 @@ struct PlayerProgress;
 struct Meter { int x0; int x4; };
 extern "C" char D_80315fc8[];
 extern "C" void PtrArray_Alloc_character(Meter *, int, const char *);
-extern "C" void PtrArray_Free_character(Meter *);
+extern "C" void Free__10FloatArrayFv(Meter *);
 extern "C" void PtrArray_Alloc_character_b(Meter *, int, const char *);
 extern "C" void PtrArray_Free_character_b(Meter *);
 extern "C" PlayerProgress *PlayerProgress_ctor(PlayerProgress *, Character *);
@@ -33,9 +33,9 @@ static inline PlayerProgress *NewProgress(Character *o) {
 }
 extern "C" void fn_8004029c(Character *o) {
     PtrArray_Free_character_b(&(*(Meter *)&o->enemies));
-    PtrArray_Free_character(&(*(Meter *)&o->enemy_dist2));
+    Free__10FloatArrayFv(&(*(Meter *)&o->enemy_dist2));
     PtrArray_Free_character_b(&(*(Meter *)&o->nearby));
-    PtrArray_Free_character(&(*(Meter *)&o->nearby_dist2));
+    Free__10FloatArrayFv(&(*(Meter *)&o->nearby_dist2));
     o->enemy_max = 50;
     o->nearby_max = 50;
     PtrArray_Alloc_character_b(&(*(Meter *)&o->enemies), o->enemy_max, 0);

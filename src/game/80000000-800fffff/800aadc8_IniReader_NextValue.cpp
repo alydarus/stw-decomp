@@ -25,7 +25,7 @@ static inline u8 isBlank(char *s) {
     }
     return r;
 }
-extern "C" u8 IniReader_NextValue(O *o) {
+extern "C" u8 NextValue__9IniReaderFv(O *o) {
     int off;
     int i;
     char buf[0x400];

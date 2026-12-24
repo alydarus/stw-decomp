@@ -10,7 +10,7 @@ extern char D_803039a0[];
 extern int sda_m6a94;
 extern void *fn_80268b30(int, char *, char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, int);
-extern void fn_8003f838(void);
+extern void __ct__3PosFv(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x803039a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -27,12 +27,12 @@ static const char *earlierText[3] = {
     "app_smoke",
 };
 static inline void set2(V3 *d, float y, float z) { d->y = y; d->z = z; }
-O *FireShape_ctor(O *o, u16 n, const V4 *src, u8 f) {
+O *__ct__9FireShapeFUsPC2V4Uc(O *o, u16 n, const V4 *src, u8 f) {
     u16 i;
     int k;
     o->h0 = n;
     k = o->h0;
-    o->x4 = __construct_new_array(fn_80268b30(k * 12 + 0x10, D_80337530, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_8003f838, 0, 0xc, k);
+    o->x4 = __construct_new_array(fn_80268b30(k * 12 + 0x10, D_80337530, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__3PosFv, 0, 0xc, k);
     o->x8 = fn_80268b30(o->h0 * 2, D_80337530, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < o->h0; i++) {
         V3 *d = &o->x4[i];

@@ -36,13 +36,13 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
 };
 extern "C" void CharacterKind_GetScale(ModelTable *, int type, f32 *scale);
 extern "C" void Character_AttachToKind(Character *, ModelTable *, int type, const f32 *size, f32 scale);
-struct Kind_8031B4A8 : CharacterKind {
+struct HydraKind : CharacterKind {
     OwnCharacterList list;
     char p60[0x218];
     int type;
     void Add(Character *c);    /* vtable slot +0x48 */
 };
-void Kind_8031B4A8::Add(Character *c) {
+void HydraKind::Add(Character *c) {
     f32 scale;
     list.Add(c);
     CharacterKind_GetScale(this, type, &scale);

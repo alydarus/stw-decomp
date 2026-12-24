@@ -9,7 +9,7 @@ typedef struct {
     int x40;
 } Object_801aae94;
 
-void fn_801aae94(Object_801aae94 *p) {
+void __ct__7SamplesFv(Object_801aae94 *p) {
     p->x40 = 0;
     p->x3c = 0;
     p->x38 = 0;

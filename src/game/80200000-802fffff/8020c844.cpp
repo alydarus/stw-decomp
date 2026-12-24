@@ -24,7 +24,7 @@ struct PackedFile {
     u8 *lim;
     u8 *cur;
     int x18;
-    PackedFile(char *, int);
+    PackedFile(const char *, int);
     ~PackedFile();
     virtual void v0(); virtual void v1(); virtual void v2();
     virtual bool isOpen();

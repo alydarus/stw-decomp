@@ -15,9 +15,9 @@ struct Activity_ArrowDeath : Mid {
     int x10;
     Activity_ArrowDeath(Character *a, void *b, int c);
     virtual ~Activity_ArrowDeath(); virtual void Update();
-    void init(void *, int);
+    void Start(void *, int);
 };
 Activity_ArrowDeath::Activity_ArrowDeath(Character *a, void *b, int c) : Mid(a, 0x43), x10(0) {
     x10 = 0;
-    init(b, c);
+    Start(b, c);
 }

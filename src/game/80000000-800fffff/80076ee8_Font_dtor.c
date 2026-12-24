@@ -13,15 +13,15 @@ typedef struct Font {
 } Font;
 extern char FontTable_dtor[];
 extern char fn_800789c8[];
-void PageArray_Free(void **);
+void Free__9PageArrayFv(void **);
 void fn_80268d78(Font *);
 void __destroy_arr(void *, char *, s32, s32);
 
 Font *__dt__4FontFv(Font *font, s16 del) {
     if (font != 0) {
-        PageArray_Free(&font->pages);
+        Free__9PageArrayFv(&font->pages);
         if (&font->pages != 0) {
-            PageArray_Free(&font->pages);
+            Free__9PageArrayFv(&font->pages);
         }
         if (font->records != 0) {
             __destroy_arr(font->records, FontTable_dtor, 0x194, 0x48);

@@ -35,7 +35,7 @@ extern "C" void __destroy_new_array(void *, void *);
 extern "C" void __construct_array(void *, void *, void *, u32, u32);
 extern "C" void fn_802152c0(void);
 extern "C" void fn_802152fc(void);
-extern "C" void fn_8005aec0(void);
+extern "C" void __ct__4Vec4Fv(void);
 extern "C" void fn_80215054(P *, int);
 extern "C" void PointCloud_Init(void *, int, V4 *);
 extern "C" double cos(double);
@@ -74,7 +74,7 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
         V4 *t = &tv;
         V4 r[16];
         float a;
-        __construct_array(r, (void *)fn_8005aec0, 0, 16, 16);
+        __construct_array(r, (void *)__ct__4Vec4Fv, 0, 16, 16);
         for (j = 0; j < 16; j++) {
             a = 0.3926991f * (float)j;
             a = a - 6.2831855f * (float)Rnd(a / 6.2831855f);
@@ -97,7 +97,7 @@ extern "C" void fn_80214aa4(Dust *d, int n) {
         V4 *t = &tv;
         V4 r[16];
         float a;
-        __construct_array(r, (void *)fn_8005aec0, 0, 16, 16);
+        __construct_array(r, (void *)__ct__4Vec4Fv, 0, 16, 16);
         for (m = 0; m < 16; m++) {
             a = 0.3926991f * (float)m;
             a = a - 6.2831855f * (float)Rnd(a / 6.2831855f);

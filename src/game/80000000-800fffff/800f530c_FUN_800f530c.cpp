@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 extern "C" void fn_800f43c4(void *);
 
-struct String {
+struct UNI_STRING {
     char *text;
-    ~String();    /* 0x80007fb4 */
+    ~UNI_STRING();    /* 0x80007fb4 */
 };
 struct MenuItemList {
     int x0[5];
@@ -17,7 +17,7 @@ struct ActionList {
 };
 /* vtable 0x80322dbc */
 struct MenuPage {
-    String name;
+    UNI_STRING name;
     MenuItemList items;
     ActionList x18;
     ActionList x2c;

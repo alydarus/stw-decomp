@@ -2,5 +2,5 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 extern f32 D_80360434[];
-int StringList_Count(int);
-int fn_801067fc(int a, u32 b) { return !((u32)StringList_Count(a) < b); }
+int cnt__10StringListCFv(int);
+int fn_801067fc(int a, u32 b) { return !((u32)cnt__10StringListCFv(a) < b); }

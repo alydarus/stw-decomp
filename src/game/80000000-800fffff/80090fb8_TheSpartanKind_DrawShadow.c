@@ -27,7 +27,7 @@ typedef struct {
 extern int Character_GetShadowMatrix(Character *, f32 *plane, u8 *near);
 extern void fn_8020b12c(SkinMesh *, M44 *, f32 *plane);
 
-void TheSpartanKind_DrawShadow(TheSpartanKind *kind) {
+void DrawShadow__14TheSpartanKindFv(TheSpartanKind *kind) {
     u8 near;
     f32 plane[19];
     Character *c = kind->character;

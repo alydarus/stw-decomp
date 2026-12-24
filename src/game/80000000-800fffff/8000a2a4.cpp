@@ -9,7 +9,7 @@ typedef unsigned short u16;
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void *__construct_new_array(void *, void (*)(), int, int, int);
-extern "C" void fn_8000a144();
+extern "C" void __ct__6LetterFv();
 extern "C" char D_80311570[];
 /* header table, in this file's data dropped by the linker; its strings open this file's pool at 0x802df2c0 */
 static const char *pixelFormatName[18] = {
@@ -30,19 +30,17 @@ template <class E> struct Pool {
         base = (E *)Alloc(al4w(cap * sizeof(E)));
         while (cnt < cap) base[cnt++] = v;
     }
-    ~Pool();
 };
 template <class E> struct Vec {
     E *arr; u32 cap; u32 n;
     Vec(int c) { cap = c; n = 0; arr = (E *)Alloc(al4w(cap * sizeof(E))); }
-    ~Vec();
 };
 struct C;
-struct A { C *b; A(const char *s); };
-struct G { ~G(); };
+struct UNI_STRING { C *b; UNI_STRING(const char *s); };
+struct WStringPool { ~WStringPool(); };
 struct WStr;
 extern H gz, gc0;
-extern "C" WStr *fn_80007d68(WStr *, const char *);
+extern "C" WStr *__ct__10UNI_STRINGFPCc(WStr *, const char *);
 extern "C" void __ct__10UNI_STRINGFPCUsUs(WStr *, u16 *, u16);
 extern "C" u32 sda_m7fe8;
 extern "C" u16 *sda_m786c;
@@ -61,7 +59,7 @@ void AppendDecimal(WStr *out, u32 n) {
     u16 digit[32];
     u16 i = 31;
     if (n == 0) {
-        fn_80007d68(out, "0");
+        __ct__10UNI_STRINGFPCc(out, "0");
         return;
     }
     digit[0] = gz.v;
@@ -94,10 +92,12 @@ H gca(0x61);
 H gcz(0x7a);
 H ghexU[16] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x41, 0x42, 0x43, 0x44, 0x45, 0x46 };
 H ghexL[16] = { 0x30, 0x31, 0x32, 0x33, 0x34, 0x35, 0x36, 0x37, 0x38, 0x39, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66 };
-void *gheap = __construct_new_array(Alloc(0x4010), fn_8000a144, 0, 2, 0x2000);
+void *gheap = __construct_new_array(Alloc(0x4010), __ct__6LetterFv, 0, 2, 0x2000);
 void *gh2 = gheap;
 void *gh3 = gheap;
-static Pool<void *> gpool(0x40, 0);
-static Vec<A *> gvec(0x40);
-A *gempty = new A("");
-G gg;
+struct Block_80009fbc : Pool<void *> { Block_80009fbc(int n, void *const &v) : Pool<void *>(n, v) {} ~Block_80009fbc(); };    /* 0x80009f58 */
+struct Vec_800093e8 : Vec<UNI_STRING *> { Vec_800093e8(int c) : Vec<UNI_STRING *>(c) {} ~Vec_800093e8(); };    /* 0x800093e8 */
+static Block_80009fbc gpool(0x40, 0);
+static Vec_800093e8 gvec(0x40);
+UNI_STRING *gempty = new UNI_STRING("");
+WStringPool gg;

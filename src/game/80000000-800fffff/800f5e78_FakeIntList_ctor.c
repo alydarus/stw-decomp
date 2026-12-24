@@ -14,7 +14,7 @@ typedef struct FakeIntList {
 
 extern FakeInt *FakeIntList_Alloc(FakeIntList *, u32);
 
-FakeIntList *FakeIntList_ctor(FakeIntList *list, u32 room) {
+FakeIntList *__ct__11FakeIntListFi(FakeIntList *list, u32 room) {
     list->next = 0;
     list->prev = 0;
     list->room = room ? room : 8;

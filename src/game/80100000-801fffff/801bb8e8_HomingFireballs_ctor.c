@@ -9,11 +9,11 @@ typedef struct { char p[0x60]; int kind; char p64[0x70 - 0x64]; int effect; sign
 typedef struct { El *items; int free; int list; int live; int size; float life; float gravity; void *vtbl; } Q;
 typedef struct { P pool; P emitter; Q projectiles; P trail_pool; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f998[], D_8032f9b0[];
-extern void fn_801bb8b4(void);
+extern void __ct__10ProjectileFv(void);
 extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void __ct__13Tint_800da704Fv(void);
-extern void fn_801bcf08(void);
+extern void __ct__13Elem_801bcf08Fv(void);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
 extern void __construct_array(void *, void *, void *, int, int);
@@ -53,7 +53,7 @@ O *__ct__15HomingFireballsFv(O *o) {
     o->projectiles.size = 0x28;
     o->projectiles.life = 10.0f;
     o->projectiles.gravity = -9.812f;
-    o->projectiles.items = __construct_new_array(fn_80268b30(0x28 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), fn_801bb8b4, 0, 0x78, 0x28);
+    o->projectiles.items = __construct_new_array(fn_80268b30(0x28 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, 0x78, 0x28);
     for (i = 0; i < 0x28; i++) {
         o->projectiles.items[i].kind = 0;
         o->projectiles.items[i].effect = -1;
@@ -72,7 +72,7 @@ O *__ct__15HomingFireballsFv(O *o) {
     for (i = 0; i < o->trail_pool.count; i++) {
     }
     o->trail_next = 0;
-    __construct_array(o->trail_mtx, fn_801bcf08, 0, 0x40, 10);
+    __construct_array(o->trail_mtx, __ct__13Elem_801bcf08Fv, 0, 0x40, 10);
     D_803c8514[15] = 1.0f;
     D_803c8514[10] = 1.0f;
     D_803c8514[5] = 1.0f;

@@ -14,7 +14,7 @@ typedef struct {
     int x1c;
 } Object_8006caf0;
 
-void fn_8006caf0(Object_8006caf0 *p) {
+void __ct__14CollisionModelFv(Object_8006caf0 *p) {
     p->x0 = 0;
     p->x4 = 0;
     p->x8 = 0;

@@ -35,9 +35,9 @@ extern char D_8031bcc0[];
 extern char *D_8031bc8c[];    /* the language names */
 extern char D_80361984[];
 extern char D_802f59a0[];
-extern "C" void fn_80007d68(String *, char *);
-extern "C" char *fn_80008ab0(String *);
-extern "C" void WString_dtor(String *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(String *, char *);
+extern "C" char *c_str__10UNI_STRINGFv(String *);
+extern "C" void __dt__10UNI_STRINGFv(String *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" Disc *Sections_GetCurrent(char *);
 extern "C" char *strcat(char *, const char *);
@@ -103,9 +103,9 @@ extern "C" Text *__ct__12TextDatabaseFPvPci(Text *o, int sel, char *ext, u8 flag
             o->language = i;
             MakeName(full, path, D_8031bc8c[o->language], ext, sfx);
             PackedFile f;
-            fn_80007d68(&tmp, full);
-            ok = f.OpenRead(fn_80008ab0(&tmp));
-            WString_dtor(&tmp, -1);
+            __ct__10UNI_STRINGFPCc(&tmp, full);
+            ok = f.OpenRead(c_str__10UNI_STRINGFv(&tmp));
+            __dt__10UNI_STRINGFv(&tmp, -1);
             if (ok) Close__10PackedFileFv(&f);    /* close */
         }
     }

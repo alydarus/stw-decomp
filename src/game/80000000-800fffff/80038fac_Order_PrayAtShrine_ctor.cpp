@@ -21,8 +21,8 @@ struct C3 : C2 {
     }
 };
 struct Order_PrayAtShrine : C3 {
-    int x54; char p58[4]; int x5c; int x60; unsigned char b64_7 : 1; unsigned char :7; char p65[3]; int x68;
+    void *x54; char p58[4]; int x5c; int x60; unsigned char b64_7 : 1; unsigned char :7; char p65[3]; int x68;
     virtual void f4();
-    Order_PrayAtShrine(int a);
+    Order_PrayAtShrine(void *a);
 };
-Order_PrayAtShrine::Order_PrayAtShrine(int a) { x5c = 0; x60 = 0; b64_7 = 0; x68 = 0; x54 = a; }
+Order_PrayAtShrine::Order_PrayAtShrine(void *a) { x5c = 0; x60 = 0; b64_7 = 0; x68 = 0; x54 = a; }

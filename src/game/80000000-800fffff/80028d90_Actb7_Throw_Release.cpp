@@ -53,7 +53,7 @@ static inline u8 valid(A *a) {
     }
     return 1;
 }
-extern "C" void Actb7_Throw_Release(A *a, B *b) {
+extern "C" void Release__11Actb7_ThrowFP2V4(A *a, B *b) {
     if (!valid(a)) return;
     a->p->health.mode = a->x5c;
     if (a->p->activity.data.id != 0xb8) return;

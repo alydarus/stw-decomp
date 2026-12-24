@@ -4,13 +4,13 @@
    from actor+0x58 and +0x14. The Xbox copy at 000dd590 includes four floats.
    The original trigger exports check_crossing__15Entity_803301E8FP9CharacterUc; the word from 801cf734 is tested as a byte. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
-struct B;
-struct Entity_803301E8 { void check_crossing(B *, u8); };
+struct Character;
+struct Entity_803301E8 { void check_crossing(Character *, u8); };
 struct TriggerPosition {
     f32 x, y, z, w;
     TriggerPosition(const TriggerPosition &p) : x(p.x), y(p.y), z(p.z), w(p.w) {}
 };
-struct B {
+struct Character {
     char p0[0x14];
     TriggerPosition now;
     char p24[0x58 - 0x24];

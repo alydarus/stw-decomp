@@ -1,4 +1,4 @@
-/* 80013b14 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__13Act70_AnimateFP9CharacteriiiUc */
+/* 80013b14 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__13Act70_AnimateFP9CharacteriiiUci */
 //CPP
 #include "match/ctx.h"
 
@@ -6,9 +6,9 @@
 struct Act70_Animate : Activity {
     int x10; int x14;
     virtual void d0();
-    Act70_Animate(Character *o, int id, int a, int b, unsigned char f);
+    Act70_Animate(Character *o, int id, int a, int b, unsigned char f, int);    /* 8001eb00 also passes r9, which is not read here */
 };
-Act70_Animate::Act70_Animate(Character *o, int id, int a, int b, unsigned char f) : Activity(o, id) {
+Act70_Animate::Act70_Animate(Character *o, int id, int a, int b, unsigned char f, int) : Activity(o, id) {
     o->state30c.b5 = 1;
     byte().hi.b2 = 0;
     byte().hi.b1 = 1;

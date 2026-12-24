@@ -27,18 +27,18 @@ static const char *earlierText[9] = {
     "Loading level %s\n",
     "EXIT",
 };
-struct WString { int p; WString(const char *); ~WString(); WString &operator=(const WString &); };
-struct Node { WString name; unsigned char v; int key; };
-struct FakeBoolIterator { int p[5]; FakeBoolIterator(); FakeBoolIterator(const FakeBoolIterator &); Node *get(); void next(); bool ne(const FakeBoolIterator &); };
+struct UNI_STRING { int p; UNI_STRING(const char *); ~UNI_STRING(); UNI_STRING &operator=(const UNI_STRING &); };
+struct Node { UNI_STRING name; unsigned char v; int key; };
+struct FakeBoolIterator { int p[5]; FakeBoolIterator(); FakeBoolIterator(const FakeBoolIterator &); Node *get(); void __pp(); bool ne(const FakeBoolIterator &); };
 struct FakeBoolList { FakeBoolIterator begin() const; FakeBoolIterator end() const; Node *NewItem(); };
 struct O { char pad[0x2b4]; FakeBoolList list; };
 extern "C" void MenuScreen_SetFakeBool(O *o, int key, unsigned char val) {
     FakeBoolIterator c = o->list.begin();
-    for (; c.ne(o->list.end()); c.next()) {
+    for (; c.ne(o->list.end()); c.__pp()) {
         if (c.get()->key == key) { c.get()->v = val; return; }
     }
     Node *n = o->list.NewItem();
-    n->name = WString("fake_bool");
+    n->name = UNI_STRING("fake_bool");
     n->v = val;
     n->key = key;
 }

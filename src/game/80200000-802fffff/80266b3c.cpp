@@ -23,25 +23,25 @@ extern "C" char *strcat(char *, const char *);
 char *StreamFileName(char *out, const char *name) { return strcat(strcat(out, name), ".adp"); }
 extern "C" void *fn_80268b30(unsigned, void *, char *, int, int);
 struct H { u16 v; H(u16 x) : v(x) {} };
-struct PoolA {
+struct Blk_80267a6c {
     void *x0; int x4; int x8; int xc; int x10;
-    PoolA(int n) {
+    Blk_80267a6c(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
         x0 = fn_80268b30(al4w(xc * 0x84), D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    ~PoolA();
+    ~Blk_80267a6c();
 };
-struct PoolB {
+struct Blk_80267948 {
     void *x0; int x4; int x8; int xc; int x10;
-    PoolB(int n) {
+    Blk_80267948(int n) {
         x4 = 0; x8 = 0; xc = n; x10 = 0;
         x0 = fn_80268b30(al4w(xc * 4), D_8033e280, "GC_HW2_Release_Prefix.h", 0x38, 4);
     }
-    ~PoolB();
+    ~Blk_80267948();
 };
 struct Q { int a; float f; int b; Q() : a(0), f(0.0f), b(0) {} };
 static H g1(0x7fff);
 static H g2(0x4000);
-PoolA gpa(8);
-PoolB gpb(8);
+Blk_80267a6c gpa(8);
+Blk_80267948 gpb(8);
 Q gq;

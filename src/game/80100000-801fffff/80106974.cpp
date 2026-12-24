@@ -5,22 +5,22 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct WC { u16 c; WC(const WC &o); };
-struct Str {
+struct UNI_STRING {
     void *p;
-    Str(const Str &s, int a, u16 n);
-    ~Str();
+    UNI_STRING(const UNI_STRING &s, int a, u16 n);
+    ~UNI_STRING();
     WC at(u16 i) const;
     int len() const;
     bool toInt(int *v) const;
 };
-extern "C" Str *chunkidx(void *, u32);
-static inline u8 parse(Str *s, int *v) {
+extern "C" UNI_STRING *chunkidx(void *, u32);
+static inline u8 parse(UNI_STRING *s, int *v) {
     int t;
     int t2;
     if (s->at(0).c == 0x2d) {
         bool r;
         {
-            Str sub(*s, 1, s->len() - 1);
+            UNI_STRING sub(*s, 1, s->len() - 1);
             r = sub.toInt(&t);
         }
         if (r) {

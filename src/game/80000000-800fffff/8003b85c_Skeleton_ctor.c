@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef struct { int x0, x4, x8; int xc[0x184]; int battle_table; int x620; u8 bone_map[0x23]; char p647; int x648, x64c, x650, x654; float hitbox_cfg[8]; u8 x678; } O;
 extern void Skeleton_Load(O *, int, int);
-O *Skeleton_ctor(O *o, int k, int z) {
+O *__ct__8SkeletonFiPc(O *o, int k, int z) {
     int i;
     u8 j;
     o->x0 = 0;

@@ -3,7 +3,7 @@
 typedef unsigned char u8; typedef short s16;
 extern char D_80314708[], D_80316CF0[], D_8033CEE0[];
 typedef struct { char *vt; s16 x4, x6; int x8, xc; s16 x10; u8 b0 : 1, b1 : 1, b2 : 6; char pad; u8 arr[18]; u8 x26; } O;
-O *fn_80236178(O *o, int a) {
+O *__ct__13Elem_80236178FUc(O *o, int a) {
     u8 i;
     o->vt = D_80314708;
     o->vt = D_80316CF0;

@@ -1,4 +1,4 @@
-/* 801c7ef0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Actbf_ExplosiveDeathFP1AP1GUcUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801c7ef0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Actbf_ExplosiveDeathFP9CharacterP1GUcUc; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; the entity uid as in
    character_generated.h; owner, id and target of the activity as in gc_types.h and 801c9b90. */
 //CPP
@@ -33,7 +33,7 @@ typedef struct {
     char p31c[0x450 - 0x31c];
     char path[0x544 - 0x450];
     Q544 *order_next;
-} A;
+} Character;
 typedef struct { char p0[6]; u16 uid; } G;
 struct VO {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual void s3(); virtual void s4(); virtual void s5(); virtual void s6(); virtual void s7(); virtual void s8(); virtual void s9();
@@ -44,10 +44,10 @@ struct VO {
 /* what an actor is doing; vtable 0x80311958 */
 struct Activity {
     u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, state : 4, f10 : 1, f11 : 1;
-    A *actor;
+    Character *actor;
     int kind;
     virtual ~Activity();
-    Activity(A *a, int kind) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), kind(kind) {}
+    Activity(Character *a, int kind) : f2(0), f3(0), f4(1), f5(0), f11(0), actor(a), kind(kind) {}
 };
 /* vtable 0x8032ff00 */
 struct Actbf_ExplosiveDeath : Activity {
@@ -64,7 +64,7 @@ struct Actbf_ExplosiveDeath : Activity {
     struct F8 f3c;
     char p3d[3];
     int x40;
-    Actbf_ExplosiveDeath(A *a, G *g, u8 f, u8 s);
+    Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s);
     virtual ~Actbf_ExplosiveDeath();
 };
 typedef Actbf_ExplosiveDeath O;
@@ -72,11 +72,11 @@ extern "C" {
 extern char D_803c8678[];
 extern int sda_m6630;
 void Actbf_ExplosiveDeath_find_target(O *);
-void Character_ApplyDamage(A *, int, int, int);
+void Character_ApplyDamage(Character *, int, int, int);
 void fn_801c8784(O *);
-void Light__5BurnsFP9Charactersfi(void *, A *, int, f32, G *);
+void Light__5BurnsFP9Charactersfi(void *, Character *, int, f32, G *);
 f32 Rng_float(void *);
-void *fn_8015e8dc(A *, int);
+void *fn_8015e8dc(Character *, int);
 void fn_801806ac(int *, void *);
 void FxHandle_play(int *, void *);
 void ActorAnimView_CaptureBlendPose(void *);
@@ -84,7 +84,7 @@ void MatrixBlock_StartClip(void *, void *);
 void Path_SetGoal(void *, int, int);
 void Actbf_ExplosiveDeath_pick_turn(O *);
 }
-static inline void setState(A *p, int s) {
+static inline void setState(Character *p, int s) {
     if (p->f1b0.a0) ActorAnimView_CaptureBlendPose(p->anim);
     p->anim_id = s;
     p->anim_time = 0.0f;
@@ -96,7 +96,7 @@ static inline void setState(A *p, int s) {
     { f32 e = 0.05f * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
     MatrixBlock_StartClip(p->anim, p->anim);
 }
-Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(A *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0), x34(0), x38(0) {
+Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0), x34(0), x38(0) {
     f3c.a0 = 0;
     x40 = 0;
     a->f30c.a0 = 1;
@@ -161,12 +161,12 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(A *a, G *g, u8 f, u8 s) : Activity(a,
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Q310b, AFTER(Q310b, p, Shared_BattleStats, flags77));
-SAME_LAYOUT(A, AT(A, x14, Shared_Character, pos) && AT(A, anim, Shared_Character, anim) && AT(A, anim_frame, Shared_Character, anim.frame) &&
-    AT(A, anim_time, Shared_Character, anim.time) && AT(A, anim_rate, Shared_Character, anim.speed) && AT(A, anim_time_prev, Shared_Character, anim.loop_start) &&
-    AT(A, anim_frame_err, Shared_Character, anim.loop_length) && AT(A, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(A, anim_id, Shared_Character, anim.clip_id) &&
-    AT(A, f1b0, Shared_Character, anim.flags) && AT(A, x22c, Shared_Character, corpse_time) && AT(A, f233, Shared_Character, flags233) &&
-    AT(A, f234, Shared_Character, flags234) && AT(A, f308, Shared_Character, flags308) && AT(A, f30c, Shared_Character, state30c) &&
-    AT(A, stats, Shared_Character, health.stats) && AT(A, hp, Shared_Character, health.hp) && AT(A, path, Shared_Character, path) &&
-    AT(A, order_next, Shared_Character, order_next));
+SAME_LAYOUT(Character, AT(Character, x14, Shared_Character, pos) && AT(Character, anim, Shared_Character, anim) && AT(Character, anim_frame, Shared_Character, anim.frame) &&
+    AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(Character, anim_frame_err, Shared_Character, anim.loop_length) && AT(Character, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Character, anim_id, Shared_Character, anim.clip_id) &&
+    AT(Character, f1b0, Shared_Character, anim.flags) && AT(Character, x22c, Shared_Character, corpse_time) && AT(Character, f233, Shared_Character, flags233) &&
+    AT(Character, f234, Shared_Character, flags234) && AT(Character, f308, Shared_Character, flags308) && AT(Character, f30c, Shared_Character, state30c) &&
+    AT(Character, stats, Shared_Character, health.stats) && AT(Character, hp, Shared_Character, health.hp) && AT(Character, path, Shared_Character, path) &&
+    AT(Character, order_next, Shared_Character, order_next));
 SAME_LAYOUT(G, AT(G, uid, Shared_Character, uid));
 SAME_LAYOUT(Activity, AT(Activity, actor, Shared_ActivityData, owner) && AT(Activity, kind, Shared_ActivityData, id));

@@ -10,7 +10,7 @@ typedef struct {
     s16 xc;
 } Object_80161c44;
 
-void fn_80161c44(Object_80161c44 *p) {
+void __ct__13Elem_80161c44Fv(Object_80161c44 *p) {
     p->x0 = 0;
     p->x4 = 8;
     p->x8 = 0;

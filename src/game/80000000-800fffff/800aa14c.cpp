@@ -50,19 +50,19 @@ extern char D_8031bcc0[];
 struct M0 { char x4[4]; M0() { strcpy(x4, " "); } };
 struct B0_8031bcc0 : A0, M0 { virtual ~B0_8031bcc0(); int xc, x10, x14; char *x18; int x1c, x20;
     B0_8031bcc0() { x10 = 0; x14 = 0; x1c = 0; x20 = 0; x18 = 0; xc = 0; } };
-struct fn_800aa14c : B0_8031bcc0 { char p24[4]; int x28; fn_800aa14c(int a, int sel, char *ext); char *Convert(u16 *text, u32 n, int len, int language); virtual ~fn_800aa14c(); };
+struct TextDatabase : B0_8031bcc0 { char p24[4]; int *x28; TextDatabase(int *a, int sel, const char *ext); char *Convert(u16 *text, u32 n, int len, int language); virtual ~TextDatabase(); };
 extern char D_8031bc78[];
 extern char *D_8031bc8c[];
-extern "C" void fn_80007d68(T *, char *);
-extern "C" char *fn_80008ab0(T *);
-extern "C" void WString_dtor(T *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
+extern "C" char *c_str__10UNI_STRINGFv(T *);
+extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" char *strcpy(char *, const char *);
 extern "C" void Debug_Printf(const void *, ...);
 extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void fn_80268d78(void *);
 extern "C" void *memcpy(void *, const void *, u32);
-extern "C" void TextDatabase_LoadKeyedFile(fn_800aa14c *, char *);
+extern "C" void TextDatabase_LoadKeyedFile(TextDatabase *, char *);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f59a0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -99,7 +99,7 @@ static inline void mk(char *d, const char *path, const char *name, const char *e
 }
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return fn_80268b30(n, (char *)pool, file, line, align); }
 inline void *operator new[](unsigned long s) { return operator new(s, D_8031bc78, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-inline char *fn_800aa14c::Convert(u16 *text, u32 n, int len, int language) {
+inline char *TextDatabase::Convert(u16 *text, u32 n, int len, int language) {
     char *out;
     switch (language) {
     case 5: {
@@ -132,7 +132,7 @@ inline char *fn_800aa14c::Convert(u16 *text, u32 n, int len, int language) {
     }
     return out;
 }
-fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
+TextDatabase::TextDatabase(int *a, int sel, const char *ext) {
     char full[0x100];
     char *buf;
     Debug_Printf("Loading text database %s\n", ext);
@@ -154,9 +154,9 @@ fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
                 this->x0 = i;
                 mk(full, path, D_8031bc8c[this->x0], ext, sfx);
                 PackedFile f;
-                fn_80007d68(&tmp, full);
-                ok = f.Open(fn_80008ab0(&tmp));
-                WString_dtor(&tmp, -1);
+                __ct__10UNI_STRINGFPCc(&tmp, full);
+                ok = f.Open(c_str__10UNI_STRINGFv(&tmp));
+                __dt__10UNI_STRINGFv(&tmp, -1);
                 if (ok) {
                     Close__10PackedFileFv(&f);
                 }
@@ -168,9 +168,9 @@ fn_800aa14c::fn_800aa14c(int a, int sel, char *ext) {
             T tmp;
             int n2;
             PackedFile f;
-            fn_80007d68(&tmp, full);
-            f.Open(fn_80008ab0(&tmp));
-            WString_dtor(&tmp, -1);
+            __ct__10UNI_STRINGFPCc(&tmp, full);
+            f.Open(c_str__10UNI_STRINGFv(&tmp));
+            __dt__10UNI_STRINGFv(&tmp, -1);
             u32 n = f.x10 - f.xc;
             n2 = 2 + n;
             buf = new char[n2];

@@ -35,7 +35,7 @@ struct Where { u32 offset, size; Where() {} Where(u32 o, u32 s) : offset(o), siz
 struct Entry { Key key; Where where; };
 extern "C" void OwnedBuffer_dtor(Entry **table);    /* frees the table */
 /* hash map; the destructor has the same shape as the one at 0x801008bc */
-struct Map {
+struct PakMap {
     u32 size;
     Entry *table;
     u32 x8;
@@ -44,7 +44,7 @@ struct Map {
     Entry *at(u32 i) const { return &table[i]; }    /* out of line copy: 0x8000d214 */
     void resize(u32 n);
     void insert(const Key &key, const Where &where);
-    ~Map() {
+    ~PakMap() {
         for (u32 i = 0; i < size; i++) {
             if (empty != at(i)->key && deleted != at(i)->key) at(i)->where.~Where();
             at(i)->key.~Key();
@@ -93,7 +93,7 @@ struct PackedFile {
 extern "C" void Clear__5NamesFv(char **names);    /* frees the names */
 struct Pak {
     PackedFile st;
-    Map map;
+    PakMap map;
     char *names;
     ~Pak() { Clear__5NamesFv(&names); }
 };
@@ -105,7 +105,7 @@ struct PakList {
 };
 extern "C" PakList sda_m7844;
 extern "C" Pak *PakList_PushBack(PakList *);
-struct WideChar { u16 c; WideChar(); };
+struct Letter { u16 c; Letter(); };
 static inline u32 Swap(u32 x) { return (x << 24) | ((x & 0xff00) << 8) | ((x >> 8) & 0xff00) | (x >> 24); }
 inline void PakList::pop_back() {
     if (last->prev) {
@@ -145,7 +145,7 @@ extern "C" Pak *Pak_Open(const char *name, u16 key) {
             sda_m61a0 = 0x20;
             s->names = new char[n];
             sda_m61a0 = 0x20;
-            WideChar *tmp = new WideChar[n];
+            Letter *tmp = new Letter[n];
             sda_m61a0 = old;
             s->st.Read(tmp, n * 2);
             u16 t;

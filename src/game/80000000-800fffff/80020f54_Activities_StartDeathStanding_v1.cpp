@@ -6,12 +6,12 @@
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);    /* Activity_post_start */
-struct Activity_800ad814 : Activity {
-    Activity_800ad814(Character *, void *, int);
-    virtual ~Activity_800ad814();
+struct Activity_DeathStanding : Activity {
+    Activity_DeathStanding(Character *, Character *, const int *);
+    virtual ~Activity_DeathStanding();
 };
-extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *slot, void *a, int b) {
+extern "C" void Activities_StartDeathStanding_v1(ActivitySlot *slot, Character *a, const int *b) {
     delete reinterpret_cast<Activity *>(slot->storage);
-    new (slot->storage) Activity_800ad814(slot->character, a, b);
+    new (slot->storage) Activity_DeathStanding(slot->character, a, b);
     fn_80022bb8(slot->storage, 1);
 }

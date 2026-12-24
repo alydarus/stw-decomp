@@ -19,7 +19,7 @@ struct O { char p[0x2c]; int x2c; char p30[0x10]; D *x40; B *x44; char p48[0xc];
 extern "C" u32 SpriteStore_AllocSprite(B *, u16);
 static inline Item *find(B *b, u32 ref) { return &b->x8[ref >> 16].x18[ref & 0xffff]; }
 static inline void invalidate(Item *t) { t->x0[t->x6].xc = -1; }
-extern "C" void Fire_init_sprites(O *o, int a, B *b, D *d) {
+extern "C" void Init__4CellFiP11SpriteStoreP13Elem_800bc6a8(O *o, int a, B *b, D *d) {
     u16 id;
     int i;
     o->x2c = a;

@@ -8,7 +8,7 @@ typedef struct { P pool; P pool2; char x20[0x58 - 0x20]; P pool3; int next3; u32
 extern char D_8032f950[];
 extern float D_803c8514[16];
 extern void __ct__13Tint_800da704Fv(void);
-extern void fn_801bcf08(void);
+extern void __ct__13Elem_801bcf08Fv(void);
 extern void __ct__12ArrowEmitterFiUi(void *, int, int);
 extern void *fn_80268b30(u32, char *, const char *, int, int);
 extern void *__construct_new_array(void *, void *, void *, int, u32);
@@ -60,7 +60,7 @@ O *__ct__6ArrowsFv(O *o) {
     for (i = 0; i < o->trail_count; i++) {
     }
     o->trail_next = 0;
-    __construct_array(o->trail_mtx, fn_801bcf08, 0, 0x40, 10);
+    __construct_array(o->trail_mtx, __ct__13Elem_801bcf08Fv, 0, 0x40, 10);
     D_803c8514[15] = 1.0f;
     D_803c8514[10] = 1.0f;
     D_803c8514[5] = 1.0f;

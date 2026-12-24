@@ -28,7 +28,7 @@ struct PackedFile {
     }
     int rd4(void *d) { return read(d, 4); }
 };
-struct Str { Str(char *); ~Str(); char *c_str(); char *p; };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); char *p; };
 struct H { int x0; int x4; int x8; int xc; int x10; int x14; };
 struct L { void *a; H *h; };
 struct O { char p0[8]; u8 x8; u8 x9; char pa[2]; int *xc; u32 count; char p14[4]; int *types; u32 type_count; char p20[0x30 - 0x20]; int loaded_count; int first_free; u32 *data; void *names;
@@ -52,7 +52,7 @@ void fn_80268d78(void *);
 void EntityArray_alloc(void *, int, const char *);
 void EntityTypes_alloc(void *, int, const char *);
 void EntityManager_LoadPassOne(O *, L *);
-void fn_80205df0(char *, const char *);
+void Mark__7LoadLogFPCc(char *, const char *);
 void fn_80162370(char *);
 void EntityManager_LoadPassTwo(O *);
 void fn_800dae90(char *);
@@ -122,7 +122,7 @@ extern "C" void EntityManager_Load(O *o) {
     else scpy(name, "");
     strcat(name, "ENTITIES\\TEST.ENT");
     {
-        Str s(name);
+        UNI_STRING s(name);
         vopen(&f, s.c_str());
     }
     int b, a;
@@ -160,11 +160,11 @@ extern "C" void EntityManager_Load(O *o) {
     l.a = p1;
     l.h = h;
     EntityManager_LoadPassOne(o, &l);
-    fn_80205df0(D_803d843c, "after entity loading pass one complete");
+    Mark__7LoadLogFPCc(D_803d843c, "after entity loading pass one complete");
     fn_80162370(D_803c1e58);
-    fn_80205df0(D_803d843c, "After initialising random character names");
+    Mark__7LoadLogFPCc(D_803d843c, "After initialising random character names");
     EntityManager_LoadPassTwo(o);
-    fn_80205df0(D_803d843c, "after entity loading pass two complete");
+    Mark__7LoadLogFPCc(D_803d843c, "after entity loading pass two complete");
     fn_80268d78(h);
     o->x9 = 1;
     fn_800dae90(D_8038d3c8);

@@ -39,7 +39,7 @@ template <class T> struct Pool {
 };
 struct M16 { int w[16]; };
 struct V3 { int x, y, z; V3(const V3 &o) : x(o.x), y(o.y), z(o.z) {} };
-struct S58 { M16 m; int x40, x44, x48; V3 v; };
+struct Entry { M16 m; int x40, x44, x48; V3 v; };
 
 /* one caller, so that the compiler writes the member function out */
-S58 *Use(Pool<S58> *p, const S58 &v) { return p->alloc(v); }
+Entry *Use(Pool<Entry> *p, const Entry &v) { return p->alloc(v); }

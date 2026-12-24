@@ -10,7 +10,7 @@ extern unsigned char NamedItemIterator_NotEqual(It *a, It *b);
 extern void WString_FromUInt(Str *s, void *k);
 extern void *fn_800f67a0(It *a);
 extern unsigned char WString_Equals(Str *s, void *k);
-extern void WString_dtor(Str *s, int f);
+extern void __dt__10UNI_STRINGFv(Str *s, int f);
 extern void __pp__17NamedItemIteratorFv(It *a);
 extern void *NamedItemIterator_Get(It *a);
 void *MenuScreen_FindNamedItem(O *o, void *key) {
@@ -24,7 +24,7 @@ void *MenuScreen_FindNamedItem(O *o, void *key) {
     while (NamedItemList_End(&e, o->list), NamedItemIterator_NotEqual(&it, &e)) {
         WString_FromUInt(&s, key);
         r = WString_Equals(&s, fn_800f67a0(&it));
-        WString_dtor(&s, -1);
+        __dt__10UNI_STRINGFv(&s, -1);
         if (r) return NamedItemIterator_Get(&it);
         __pp__17NamedItemIteratorFv(&it);
     }

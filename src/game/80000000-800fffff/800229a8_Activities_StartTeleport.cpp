@@ -10,11 +10,11 @@ inline void *operator new(size_t, void *place) { return place; }
 struct Character;
 /* the running activity is built in the slot itself, its owner stands behind it */
 /* constructor: 801cb7d8 */
-struct Activity_801cb7d8 : Activity {
-    Activity_801cb7d8(Character *owner, int a, int b, f32 t);
-    virtual ~Activity_801cb7d8();
+struct Actc1_Teleport : Activity {
+    Actc1_Teleport(Character *owner, int a, int b, f32 t);
+    virtual ~Actc1_Teleport();
 };
 extern "C" void Activities_StartTeleport(ActivitySlot *slot, int a, int b, f32 t) {
     delete (Activity *)slot->storage;
-    new (slot->storage) Activity_801cb7d8(slot->character, a, b, t);
+    new (slot->storage) Actc1_Teleport(slot->character, a, b, t);
 }

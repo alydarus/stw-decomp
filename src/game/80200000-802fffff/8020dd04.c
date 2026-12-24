@@ -41,7 +41,7 @@ static inline void rel(M *m) {
     }
     m->x16c = 0;
 }
-void fn_8020dd04(O *o) {
+void f__9LodMeshesFv(O *o) {
     unsigned int i;
     for (i = 0; i < o->xca9; i++) rel(&o->e[i].m);
     rel(&o->f.m);

@@ -38,9 +38,9 @@ struct PackedFile {
 typedef struct T { int a; } T;
 struct O { int x0; int x4; char *x8; char *xc; int x10, x14, x18; int x1c, x20; };
 extern char D_8031bc78[];
-extern "C" void fn_80007d68(T *, char *);
-extern "C" char *fn_80008ab0(T *);
-extern "C" void WString_dtor(T *, int);
+extern "C" void __ct__10UNI_STRINGFPCc(T *, char *);
+extern "C" char *c_str__10UNI_STRINGFv(T *);
+extern "C" void __dt__10UNI_STRINGFv(T *, int);
 extern "C" void Close__10PackedFileFv(PackedFile *);
 extern "C" u32 strlen(const char *);
 extern "C" char *strcpy(char *, const char *);
@@ -82,9 +82,9 @@ extern "C" void TextDatabase_LoadFile(O *o, char *name) {
     o->xc = Alloc(strlen(name) + 1);
     strcpy(o->xc, name);
     PackedFile f;
-    fn_80007d68(&tmp, name);
-    ok = f.Open(fn_80008ab0(&tmp));
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, name);
+    ok = f.Open(c_str__10UNI_STRINGFv(&tmp));
+    __dt__10UNI_STRINGFv(&tmp, -1);
     n = f.x10 - f.xc;
     buf = Alloc(n + 2);
     if (ok) {

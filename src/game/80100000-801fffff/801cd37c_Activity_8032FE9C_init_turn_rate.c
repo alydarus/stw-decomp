@@ -64,7 +64,7 @@ static inline f32 mag2(const V4 *v) {
     f32 zz = v->z * v->z;
     return xx + yy + zz;
 }
-void Activity_8032FE9C_init_turn_rate(O *o) {
+void go__17Activity_8032FE9CFv(O *o) {
     T *t = o->base.owner->anim.skeleton->xfc;
     V4 v;
     V4 *pv = &v;

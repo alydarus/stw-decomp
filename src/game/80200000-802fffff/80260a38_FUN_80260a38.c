@@ -16,7 +16,7 @@ typedef struct S80260a38 {
 } S80260a38;
 extern char D_8032E8BC[];
 extern char D_8033E1E8[];
-S80260a38 *fn_80260a38(S80260a38 *arg0) {
+S80260a38 *__ct__13Elem_80260a38Fv(S80260a38 *arg0) {
     arg0->x0 = ((s32)D_8032E8BC);
     arg0->x0 = ((s32)D_8033E1E8);
     arg0->xc = 0;

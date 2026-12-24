@@ -8,8 +8,8 @@ typedef float f32;
 struct Character;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct D_8033fac0 : Activity { D_8033fac0(Character *, void *); virtual ~D_8033fac0(); };    /* constructor 0x802825ec */
-extern "C" void Activities_StartPowerAttackCentered(ActivitySlot *slot, void *a) {
+struct D_8033fac0 : Activity { D_8033fac0(Character *, Character *); virtual ~D_8033fac0(); };    /* constructor 0x802825ec */
+extern "C" void Activities_StartPowerAttackCentered(ActivitySlot *slot, Character *a) {
     delete (Activity *)slot->storage;
     new (slot->storage) D_8033fac0(slot->character, a);
     fn_80022bb8(slot->storage, 0);

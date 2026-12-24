@@ -12,10 +12,10 @@ typedef struct Number {
 } Number;
 
 extern char D_80323088[];
-extern void *fn_80101548(void *);
+extern void *__ct__6WidgetFv(void *);
 
 Number *__ct__12NumberWidgetFv(Number *number) {
-    fn_80101548(number);
+    __ct__6WidgetFv(number);
     number->vtbl = D_80323088;
     number->value = 0;
     number->printed = -1;

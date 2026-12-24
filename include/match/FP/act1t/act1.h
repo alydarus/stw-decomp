@@ -1,5 +1,5 @@
 /* G2: C++ activity model v3 (byte bit-field structs B8: b0 = 0x80 ... b7 = 0x01; rlwimi mb 0x18+k = bk).
-   Owner animation timer at 0xe0..0x1b0; start() takes TWO args (r5 holds the b7 constant, not an argument). */
+   Character animation timer at 0xe0..0x1b0; start() takes TWO args (r5 holds the b7 constant, not an argument). */
 #include "match/ctx.h"
 struct B8 { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Tm { char d[0x10]; };
@@ -8,7 +8,7 @@ struct V4 { float x, y, z, w; };
    (heading to v2e4, wrapped turn, squared arrival radius); path_* 800ecdbc; prev_pos 80045e44; attack_target 80022df4.
    The xNN spelling stays for the files that still use it. */
 struct Sp { char p[0x10]; union { float x10, target_angular_velocity; }; char p14[0x28 - 0x14]; float speed; char p2c[0x78 - 0x2c]; B8 x78; };
-struct Owner {
+struct Character {
     char p0[0x14]; V4 v; V4 v24; char pad[0x44 - 0x34]; union { unsigned char x44, phys_enabled; }; char pad45[0x50 - 0x45]; union { float x50, yaw; }; char pad54[0x58 - 0x54]; union { float x58, prev_pos_x; }; union { float x5c, prev_pos_y; }; union { float x60, prev_pos_z; }; char pad64[0xbc - 0x64];
     union { B8 *xbc, *progress; }; struct C0 { char p[0x1d]; unsigned char b1d; } *xc0; union { int xc4, char_type; }; char padc8[0xe0 - 0xc8];
     Tm tm; char pad2[0x188 - 0xf0]; union { char *x188, *skeleton; }; union { char *x18c, *bone_matrices; }; char pad2b[0x194 - 0x190];
@@ -32,18 +32,18 @@ struct Activity {
 #else
     unsigned short flags;
 #endif
-    Owner *owner; int id;
+    Character *owner; int id;
     virtual void d0();
 #ifdef ACT_VD
     virtual ~Activity();
 #endif
 #if defined(ACT_DM)
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         f2 = 0; f3 = 0; f4 = 1; f5 = 0; f11 = 0;
         owner = o; id = i;
     }
 #elif defined(ACT_BF) && defined(ACT_CP)
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         { AF t = af; t.f2 = 0; af = t; }
         { AF t = af; t.f3 = 0; af = t; }
         { AF t = af; t.f4 = 1; af = t; }
@@ -52,7 +52,7 @@ struct Activity {
         owner = o; id = i;
     }
 #elif defined(ACT_VOL)
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         *(volatile unsigned short *)&flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -61,7 +61,7 @@ struct Activity {
         owner = o; id = i;
     }
 #elif defined(ACT_VOL2)
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         flags = __rlwimi(*(volatile unsigned short *)&flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -70,12 +70,12 @@ struct Activity {
         owner = o; id = i;
     }
 #elif defined(ACT_BF)
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         af.f2 = 0; af.f3 = 0; af.f4 = 1; af.f5 = 0; af.f11 = 0;
         owner = o; id = i;
     }
 #else
-    Activity(Owner *o, int i) {
+    Activity(Character *o, int i) {
         flags = __rlwimi(flags, 0, 13, 18, 18);
         flags = __rlwimi(flags, 0, 12, 19, 19);
         flags = __rlwimi(flags, 1, 11, 20, 20);
@@ -86,7 +86,7 @@ struct Activity {
 #endif
     B8 &bf() { return *(B8 *)this; }
 };
-static inline void play(Owner *o, int st) {
+static inline void play(Character *o, int st) {
     if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
@@ -95,12 +95,12 @@ static inline void play(Owner *o, int st) {
     o->f1b0.b0 = 0;
     MatrixBlock_StartClip(&o->tm, &o->tm);
 }
-static inline void rewind(Owner *o) {
+static inline void rewind(Character *o) {
     o->t1 = 0.0f;
     o->n = 0;
     MatrixBlock_StartClip(&o->tm, &o->tm);
 }
-static inline void loopS(Owner *o, int st, float sp) {
+static inline void loopS(Character *o, int st, float sp) {
     if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;
@@ -120,7 +120,7 @@ extern "C" int Rng_int(Rnd *, int);
 extern "C" float Rng_float(Rnd *);
 /* anim table entry present */
 #define HASANIM(o, st) (*(void **)((o)->x188 + (st) * 4 + 0xc))
-static inline void loop(Owner *o, int st) {
+static inline void loop(Character *o, int st) {
     if (o->f1b0.b0) ActorAnimView_CaptureBlendPose(&o->tm);
     o->state = st;
     o->t1 = 0.0f;

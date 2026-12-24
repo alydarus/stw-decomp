@@ -13,9 +13,9 @@ struct Entity_8033AA88 {    /* Entity, vtable 0x80316CF0: 29 functions (+8..+78)
     virtual ~Entity_8033AA88();
     char data[0x4c];
 };
-struct M_8006b834 { int x, y; void Rel(); ~M_8006b834() { Rel(); } };
+struct IndexArray { int x, y; void Free(); ~IndexArray() { Free(); } };
 struct Obj { virtual ~Obj() {} };
-struct D_8022e834 : Entity_8033AA88 { M_8006b834 m50; M_8006b834 m58; char pad[0x188 - 0x60]; Obj *m188; D_8022e834 *next;
+struct D_8022e834 : Entity_8033AA88 { IndexArray m50; IndexArray m58; char pad[0x188 - 0x60]; Obj *m188; D_8022e834 *next;
     virtual ~D_8022e834(); virtual void f10(); /* 0x8022f794 */ virtual void f18(); /* 0x8022f99c */ };
 extern D_8022e834 *sda13_head;
 D_8022e834::~D_8022e834() {

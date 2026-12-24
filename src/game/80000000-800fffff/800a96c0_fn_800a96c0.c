@@ -6,6 +6,6 @@ typedef struct {
     u8 x0;
 } Object_800a96c0;
 
-void fn_800a96c0(Object_800a96c0 *p) {
+void __ct__4FlagFv(Object_800a96c0 *p) {
     p->x0 = 0;
 }

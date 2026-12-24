@@ -13,6 +13,6 @@ typedef struct VertexBlock {
     u16 first;
 } VertexBlock;
 
-Vertex *SpriteBlock_GetVertices(VertexBlock *block) {
+Vertex *First__11SpriteBlockFv(VertexBlock *block) {
     return &block->vertex[block->first];
 }

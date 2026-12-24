@@ -83,9 +83,9 @@ f32 x34;
 f32 x38;
 char x3c;
 unsigned char x3d;
-    void CheckArrived(float dt);
+    void TurnOrMove(float dt);
     void CheckArrived(float dt, unsigned char *out);
-    void g(float dt);
+    void TurnStep(float dt);
     void Update();
 };
 /* target(): first entry of the owner target list x570 (DOL loads owner->x570[0] before g_player, 800183d4+0x71c) */
@@ -141,7 +141,7 @@ void Act0e_MoveTo::Update() {
             break;
         }
         case 1:
-            CheckArrived(dt);
+            TurnOrMove(dt);
             again = 1;
             break;
         case 2: {
@@ -216,5 +216,5 @@ void Act0e_MoveTo::Update() {
         }
         }
     } while (again);
-    if (out) g(dt);
+    if (out) TurnStep(dt);
 }

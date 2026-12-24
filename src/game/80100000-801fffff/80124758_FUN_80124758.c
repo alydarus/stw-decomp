@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 /* parses a signed number: a leading '-' (0x2d, read by fn_800088c0) makes WString_ToInt read the rest
    (WString_Substring takes the substring from 1, WString_dtor frees it) and negates the result */
-M2C_UNK WString_dtor(M2C_UNK *, M2C_UNK);
-u8 WString_ToInt(M2C_UNK *, s32 *);
-M2C_UNK fn_800088c0(u16 *, M2C_UNK *, M2C_UNK);
-M2C_UNK WString_Substring(M2C_UNK *, M2C_UNK *, M2C_UNK, u16);
-s32 WString_Length(M2C_UNK *);
+M2C_UNK __dt__10UNI_STRINGFv(M2C_UNK *, M2C_UNK);
+u8 toInt__10UNI_STRINGCFPi(M2C_UNK *, s32 *);
+M2C_UNK at__10UNI_STRINGCFUs(u16 *, M2C_UNK *, M2C_UNK);
+M2C_UNK __ct__10UNI_STRINGFRC10UNI_STRINGiUs(M2C_UNK *, M2C_UNK *, M2C_UNK, u16);
+s32 len__10UNI_STRINGCFv(M2C_UNK *);
 
 s32 fn_80124758(M2C_UNK *str, s32 *out) {
     s32 negValue;
@@ -15,16 +15,16 @@ s32 fn_80124758(M2C_UNK *str, s32 *out) {
     u16 first;
     u8 ok;
 
-    fn_800088c0(&first, str, 0);
+    at__10UNI_STRINGCFUs(&first, str, 0);
     if (first == 0x2D) {
-        WString_Substring(&rest, str, 1, (u16)(WString_Length(str) - 1));
-        ok = WString_ToInt(&rest, &negValue);
-        WString_dtor(&rest, -1);
+        __ct__10UNI_STRINGFRC10UNI_STRINGiUs(&rest, str, 1, (u16)(len__10UNI_STRINGCFv(str) - 1));
+        ok = toInt__10UNI_STRINGCFPi(&rest, &negValue);
+        __dt__10UNI_STRINGFv(&rest, -1);
         if (ok != 0) {
             *out = -negValue;
             return 1;
         }
-    } else if (WString_ToInt(str, &value) != 0) {
+    } else if (toInt__10UNI_STRINGCFPi(str, &value) != 0) {
         *out = value;
         return 1;
     }

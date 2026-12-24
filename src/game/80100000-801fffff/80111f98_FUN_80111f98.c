@@ -5,7 +5,7 @@
 extern char D_803231DC[];
 
 PoolElemBase *fn_80111f98(PoolElemBase *e) {
-    fn_80101548(e);
+    __ct__6WidgetFv(e);
     e->vtbl = D_803231DC;
     return e;
 }

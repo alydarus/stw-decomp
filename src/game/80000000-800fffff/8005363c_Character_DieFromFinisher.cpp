@@ -55,7 +55,7 @@ struct CharacterFns : Character {
 
 extern void *D_804792c0;
 extern "C" void Character_SpawnBloodCloud(void *, Character *);
-extern "C" void Activities_StartDeathStanding_v1(ActivityData *, Character *, int);
+extern "C" void Activities_StartDeathStanding_v1(ActivityData *, Character *, const int *);
 extern "C" void fn_80021034(ActivityData *, Character *, int);
 extern "C" void fn_80020ed4(ActivityData *, V4 *, V4 *, int);
 extern "C" void fn_80222b20(void *, V4 *, V4 *);

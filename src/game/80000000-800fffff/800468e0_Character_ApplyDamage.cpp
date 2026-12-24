@@ -21,6 +21,7 @@ extern Ch *sda_m7708;
 extern "C" {
 s16 Health_ApplyDamage(Health *self, s16 damage, Ch *by, bool force);
 void Speech_say_line9_if_near(Ch *c);
+void Kill__9CharacterFP9Character(Ch *c, Ch *killer);
 void ScoreCounters_AddEvent(StatCounters *o, u32 e);
 }
 
@@ -34,7 +35,7 @@ extern "C" int Character_ApplyDamage(Ch *c, int amount, Ch *from, bool force) {
     else if (c->char_type == 0)
         ScoreCounters_AddEvent(&c->progress->counters, 4);
     if (before > 0 && hp == 0) {
-        c->kill(from);
+        Kill__9CharacterFP9Character(c, from);
         if (c->order_cur != c->order_next) {
             if (c->order_cur)
                 c->order_cur->vf134();

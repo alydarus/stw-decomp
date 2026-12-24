@@ -68,7 +68,7 @@ static inline void ct(O *o, int a, int z) {
     o->x90 = 0.0f;
     o->x94 = 0.0f;
 }
-O *Order_UseBallista_ctor(O *o, int a) {
+O *__ct__17Order_UseBallistaFP13Ent_BALLISTA3(O *o, int a) {
     ct(o, a, 0);
     return o;
 }

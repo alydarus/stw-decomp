@@ -108,7 +108,7 @@ static inline void Tick(T *t) {
         t->resume_flags.a0 = 0;
     }
 }
-extern "C" void CombatActivity_UpdateCharge(T *t) {
+extern "C" void UpdateCharge__11Actb7_ThrowFv(T *t) {
     Own *o;
     Own *me;
     int st;

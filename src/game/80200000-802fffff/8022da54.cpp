@@ -15,7 +15,7 @@ extern "C" void Character_RumbleShort(R *);
 extern "C" void Character_Gib(Character *, Character *);
 extern "C" void fn_8015e46c(Character *, int, int);
 extern "C" void Activities_StartFallLoop(Bits8 *);
-extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, int);
+extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
 extern "C" void fn_8022dba8(O *, int);
 extern "C" void fn_8022da54(O *o, int i);
 static inline void kill(Character *e) {

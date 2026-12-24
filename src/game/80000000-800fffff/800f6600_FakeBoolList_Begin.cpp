@@ -2,4 +2,4 @@
 #include "match/ctx.h"
 struct S { void *data; int a; int b; int c; unsigned n; };
 extern "C" void FakeBoolIterator_ctor(void *, S *, void *);
-extern "C" void FakeBoolList_Begin(void *d, S *s) { FakeBoolIterator_ctor(d, s, s->n ? s->data : 0); }
+extern "C" void begin__12FakeBoolListCFv(void *d, S *s) { FakeBoolIterator_ctor(d, s, s->n ? s->data : 0); }

@@ -10,7 +10,7 @@ extern struct {
 } D_802fa548;
 extern u16 sda_m78b8;
 extern const u32 *fn_80112240(const struct WordBlock *, u32);
-extern const u16 *fn_80008ab0(const void *);
+extern const u16 *c_str__10UNI_STRINGFv(const void *);
 
 int fn_80106834(const struct WordBlock *words, u32 index) {
     const s8 *text;
@@ -19,7 +19,7 @@ int fn_80106834(const struct WordBlock *words, u32 index) {
 
     word = fn_80112240(words, index);
     text = D_802fa548.trueText;
-    p = fn_80008ab0(word);
+    p = c_str__10UNI_STRINGFv(word);
     while (sda_m78b8 != *p && (u16)*text == *p) {
         p++;
         text++;
@@ -28,7 +28,7 @@ int fn_80106834(const struct WordBlock *words, u32 index) {
 
     word = fn_80112240(words, index);
     text = D_802fa548.falseText;
-    p = fn_80008ab0(word);
+    p = c_str__10UNI_STRINGFv(word);
     while (sda_m78b8 != *p && (u16)*text == *p) {
         p++;
         text++;

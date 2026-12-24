@@ -38,13 +38,13 @@ extern "C" void *fn_80268b30(u32, char *, const char *, int, int);
 extern "C" void *fn_802c3214(void *, void *, void *, int, u32);
 inline void *operator new[](unsigned long s) { return fn_80268b30(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 inline void *operator new(unsigned long s) { return fn_80268b30(s, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4); }
-struct Cell { char p[0x48]; Cell(); };
-struct E_801bb8b4 { char p[0x60]; int x60; char p64[0xc]; int x70; signed char x74; char p75[3]; E_801bb8b4(); };
+struct Tint_800da704 { char p[0x48]; Tint_800da704(); };
+struct Projectile { char p[0x60]; int x60; char p64[0xc]; int x70; signed char x74; char p75[3]; Projectile(); };
 struct Pos_801bc09c { float x, y, z, w; Pos_801bc09c(); };
 struct A {
-    u32 x0; int x4; int x8; Cell *xc;
+    u32 x0; int x4; int x8; Tint_800da704 *xc;
     A(u32 n, int k) : x0(n), x4(k), x8(0), xc(0) {
-        xc = new Cell[x0];
+        xc = new Tint_800da704[x0];
         for (u32 i = 0; i < x0; i++) { }
     }
 };
@@ -53,10 +53,10 @@ struct H {
     H(u32 n) { x0 = new Pos_801bc09c[n * 10]; }
 };
 struct B_8032f998 : A {
-    E_801bb8b4 *x10; int x14; int x18; int x1c; u32 x20; float x24; float x28;
+    Projectile *x10; int x14; int x18; int x1c; u32 x20; float x24; float x28;
     virtual void f();
     B_8032f998(u32 n, int k) : A(n, k), x10(0), x14(0), x18(0), x1c(0), x20(n), x24(30.0f), x28(-7.0f) {
-        x10 = new E_801bb8b4[n];
+        x10 = new Projectile[n];
         for (u32 i = 0; i < n; i++) { x10[i].x60 = 0; x10[i].x70 = -1; x10[i].x74 = -1; }
     }
 };

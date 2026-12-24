@@ -11,7 +11,7 @@ typedef struct {
     u8 x30;
 } Object_800da9ec;
 
-void fn_800da9ec(Object_800da9ec *p) {
+void __ct__8AnimDataFv(Object_800da9ec *p) {
     p->x30 = 0;
     p->x20 = 0.0f;
     p->x24 = 0.0f;

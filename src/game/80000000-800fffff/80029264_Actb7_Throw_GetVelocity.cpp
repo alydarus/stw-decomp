@@ -9,7 +9,7 @@ typedef float f32;
 struct Activity;
 struct Window { f32 x0, x4, x8; };
 /* the missing break after case 0 is in the DOL: its three values are stored and then overwritten by those of case 2 */
-extern "C" void Actb7_Throw_GetVelocity(Activity *, Window *w, int kind) {
+extern "C" void GetVelocity__11Actb7_ThrowFP2V4i(Activity *, Window *w, int kind) {
     switch (kind) {
     case 0:
         w->x0 = 0.0f;

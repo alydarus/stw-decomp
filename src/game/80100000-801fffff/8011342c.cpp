@@ -48,8 +48,8 @@ struct WidgetList {
     Widget **AllocArray(u32 n) { return (Widget **)Alloc(al4w(n * sizeof(Widget *))); }
     WidgetList() : next(0), prev(0) { room = 8; count = 0; data = AllocArray(room); }
 };
-struct WString { int x; WString(); ~WString(); };
+struct UNI_STRING { int x; UNI_STRING(); ~UNI_STRING(); };
 
-struct E_80322dbc { WString m; ActionList a; WidgetList b, c; int arr[10]; int x68; virtual void f(); E_80322dbc() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
+struct E_80322dbc { UNI_STRING m; ActionList a; WidgetList b, c; int arr[10]; int x68; virtual void f(); E_80322dbc() { x68 = 0; for (int i = 0; i < 10; i++) arr[i] = 0; } };
 /* one caller, so that the compiler writes the member function out */
 E_80322dbc *Use(Pool_8011342c<E_80322dbc> *p) { return p->alloc(); }

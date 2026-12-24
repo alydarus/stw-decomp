@@ -55,9 +55,9 @@ static const char *const pre_[] = {
 };
 extern "C" {
 void __dt__10PackedFileFv(F *, int);
-void fn_80007d68(Str *, const char *);
-char *fn_80008ab0(Str *);
-void WString_dtor(Str *, int);
+void __ct__10UNI_STRINGFPCc(Str *, const char *);
+char *c_str__10UNI_STRINGFv(Str *);
+void __dt__10UNI_STRINGFv(Str *, int);
 char *fn_80268b30(u32, char *, const char *, int, int);
 }
 extern char D_803115f0[];
@@ -76,9 +76,9 @@ extern "C" void fn_802731e8(O *o, const char *name) {
     H *h;
     cpy(cpy(path, name), ".gmm");
     init(fb);
-    fn_80007d68(&tmp, path);
-    ((F *)fb)->open(fn_80008ab0(&tmp), 0);
-    WString_dtor(&tmp, -1);
+    __ct__10UNI_STRINGFPCc(&tmp, path);
+    ((F *)fb)->open(c_str__10UNI_STRINGFv(&tmp), 0);
+    __dt__10UNI_STRINGFv(&tmp, -1);
     h = (H *)fn_80268b30(((F *)fb)->x10 - (int)((F *)fb)->xc, D_8033f620, "gc_morph_targets.cpp", 0x57, 0x20);
     ((F *)fb)->Read(h, ((F *)fb)->x10 - (int)((F *)fb)->xc);
     h->x0 += (u32)h;

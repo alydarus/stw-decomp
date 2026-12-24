@@ -18,11 +18,11 @@ struct CharacterKind : ModelTable, Interface1, Interface2, Interface3, Interface
     virtual ~CharacterKind();
 };
 extern "C" void Character_UpdatePoseVariant2(Character *);
-struct Kind_8031B6B0 : CharacterKind {
+struct NemesisKind : CharacterKind {
     char p54[0x654];
     Character *character;    /* only one at a time */
     void UpdateAll();    /* vtable slot +0x60 */
 };
-void Kind_8031B6B0::UpdateAll() {
+void NemesisKind::UpdateAll() {
     if (character) Character_UpdatePoseVariant2(character);
 }

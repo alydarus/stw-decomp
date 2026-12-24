@@ -30,7 +30,7 @@ static inline void push(Vec *v, A *const &x) {
     new (&D_8034c1ac.data[v->n++]) A *(x);
 }
 struct O { A *x0; };
-extern "C" O *WString_dtor(O *o, short f) {
+extern "C" O *__dt__10UNI_STRINGFv(O *o, short f) {
     if (o) {
         if (o->x0->b->cnt-- == 0) {
             if (o->x0->b < sda_m7864) sda_m7864 = o->x0->b;

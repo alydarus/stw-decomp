@@ -171,11 +171,11 @@ struct Projectile {
     int effect; s8 slot;
     Projectile();                                                            /* 801bb8b4 */
 };
-struct Sprite { char p0[8]; M44 m; Sprite(); };                               /* 800da704 */
+struct Tint_800da704 { char p0[8]; M44 m; Tint_800da704(); };                               /* 800da704 */
 struct SpritePool {
-    u32 count; int kind; int used; Sprite *sprites;
+    u32 count; int kind; int used; Tint_800da704 *sprites;
     SpritePool(u32 n, int k) : count(n), kind(k), used(0), sprites(0) {
-        sprites = new Sprite[count];
+        sprites = new Tint_800da704[count];
         for (u32 i = 0; i < count; i++) { }
     }
 };

@@ -1,4 +1,4 @@
-/* 801db370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_80331724FP9CharacterP3HitPC5Placeiii; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801db370 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__17Activity_80331724FP9CharacterP9CharacterPC2V4iii; polished by alydarus (AI-generated: Claude Opus 5.6) */
 /* Names: the character fields are named as in character_generated.h and health_generated.h. */
 //CPP
 #include "match/ctx.h"
@@ -11,8 +11,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Hit;
-struct Place;
+struct V4;
 struct Character;
 struct Activity;
 struct Anim;
@@ -85,15 +84,15 @@ struct AttackBase : Activity {
     char p10[8];
     Character *target;
     char p1c[0x70 - 0x1c];
-    AttackBase(Character *o, int id, Hit *hit, const Place *place);
+    AttackBase(Character *o, int id, Character *hit, const V4 *place);
 };
 struct Activity_80331724 : AttackBase {
     float x70;
     virtual ~Activity_80331724();
     int Pick(int motion, u8 *turned);
-    Activity_80331724(Character *o, Hit *hit, const Place *place, int motion, int, int);
+    Activity_80331724(Character *o, Character *hit, const V4 *place, int motion, int, int);
 };
-Activity_80331724::Activity_80331724(Character *o, Hit *hit, const Place *place, int motion, int, int) : AttackBase(o, 0x2b, hit, place) {
+Activity_80331724::Activity_80331724(Character *o, Character *hit, const V4 *place, int motion, int, int) : AttackBase(o, 0x2b, hit, place) {
     o->state30c.b1 = 1;
     u8 turned = 0;
     o->flags235.b5 = 0;

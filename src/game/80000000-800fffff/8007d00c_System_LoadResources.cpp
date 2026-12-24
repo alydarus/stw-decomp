@@ -11,7 +11,7 @@ extern "C" char D_802f3608[];
 extern "C" u16 OSGetFontEncode();
 extern "C" u8 OSGetLanguage();
 extern "C" void Open_sections_txt();
-struct Str { Str(const char *); ~Str(); char *get(); };
+struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); };
 extern "C" int Pak_Open(char *, int);
 extern "C" void PadInputs_Init(void *);
 extern "C" void Profiler_InstallDrawSyncCallback();
@@ -32,8 +32,8 @@ extern "C" void System_LoadResources(O *o, int unused1, int unused2) {
     }
     Open_sections_txt();
     {
-        Str s(&D_802f3608[0x1d4]);    /* "gendata.pak" */
-        sda_m7464 = Pak_Open(s.get(), 0);
+        UNI_STRING s(&D_802f3608[0x1d4]);    /* "gendata.pak" */
+        sda_m7464 = Pak_Open(s.c_str(), 0);
     }
     PadInputs_Init(&o->x8);
     Profiler_InstallDrawSyncCallback();

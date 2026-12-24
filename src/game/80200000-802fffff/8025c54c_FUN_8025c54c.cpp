@@ -9,9 +9,10 @@ struct Band {    /* see 0x80258354 */
     Trail *trail;
 };
 extern Band *sda_m62a8;
+struct Entity;
+extern "C" void Entity_remove_from_update_list(Entity *);
 struct Entity {
     char p0[0x14];
-    void StopUpdates();    /* 0x800668a0 */
 };
 /* vtable 0x8033DF40; the places a fighter has passed, filled at 0x8025cd3c */
 struct Trail : Entity {
@@ -21,6 +22,6 @@ struct Trail : Entity {
 };
 void Trail::Enable() {
     sda_m62a8->trail = this;
-    StopUpdates();
+    Entity_remove_from_update_list(this);
     started = 0;
 }

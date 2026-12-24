@@ -24,7 +24,7 @@ static inline int rnd(f32 t) { return t >= 0.0f ? (int)(t + 0.5f) : (int)(t - 0.
 static inline f32 wrap(f32 a) { return a - 6.2831855f * rnd(a / 6.2831855f); }
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline V4 sub(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
-extern "C" int Act05_SteerBase_PickTurnAnim(O *o) {
+extern "C" int PickTurnAnim__15Act05_SteerBaseFv(O *o) {
     Character *y;
     int st;
     int r;

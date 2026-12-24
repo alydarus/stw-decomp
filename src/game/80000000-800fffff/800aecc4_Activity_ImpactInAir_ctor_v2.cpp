@@ -1,4 +1,4 @@
-/* 800aecc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_ImpactInAirFP9CharacterPviiii */
+/* 800aecc4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__20Activity_ImpactInAirFP9CharacterPC2V4PC2V4iii */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -13,11 +13,11 @@ struct Mid : Activity {
 };
 struct Activity_ImpactInAir : Mid {
     char p10[8]; int x18; char p1c[0x29 - 0x1c]; u8 c0:1, c1:1; char p2a[2]; int x2c, x30; u8 d0:1, d1:1; int x38;
-    Activity_ImpactInAir(Character *a, void *b, int c, int d, int e, int f);
+    Activity_ImpactInAir(Character *a, const V4 *b, const V4 *c, int d, int e, int f);
     virtual ~Activity_ImpactInAir(); virtual void Update();
-    void init(void *, int, int, int, int, int);
+    void Start(const V4 *, Character *, const V4 *, int, int, int);
 };
-Activity_ImpactInAir::Activity_ImpactInAir(Character *a, void *b, int c, int d, int e, int f) : Mid(a) {
+Activity_ImpactInAir::Activity_ImpactInAir(Character *a, const V4 *b, const V4 *c, int d, int e, int f) : Mid(a) {
     x18 = 0;
     x2c = 0;
     x30 = 0;
@@ -25,5 +25,5 @@ Activity_ImpactInAir::Activity_ImpactInAir(Character *a, void *b, int c, int d, 
     x38 = 0;
     x18 = 0;
     c0 = 0;
-    init(b, 0, c, d, e, f);
+    Start(b, 0, c, d, e, f);
 }

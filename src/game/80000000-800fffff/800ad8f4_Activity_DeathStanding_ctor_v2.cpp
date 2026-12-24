@@ -1,4 +1,4 @@
-/* 800ad8f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__22Activity_DeathStandingFP9CharacterPvi */
+/* 800ad8f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__22Activity_DeathStandingFP9CharacterPC2V4PCi */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -12,10 +12,10 @@ struct Mid : Activity {
      virtual void Update();
 };
 struct Activity_DeathStanding : Mid {
-    Activity_DeathStanding(Character *a, void *b, int c);
+    Activity_DeathStanding(Character *a, const V4 *b, const int *c);
      virtual void Update();
-    void init(void *, int, int);
+    void Start(const V4 *, Character *, const int *);
 };
-Activity_DeathStanding::Activity_DeathStanding(Character *a, void *b, int c) : Mid(a) {
-    init(b, 0, c);
+Activity_DeathStanding::Activity_DeathStanding(Character *a, const V4 *b, const int *c) : Mid(a) {
+    Start(b, 0, c);
 }

@@ -16,14 +16,14 @@ struct W { Grid_8020d9e8 m; ~W() {} };
 struct X_8020e424 { void Release(); char d[12]; };
 extern X_8020e424 *gArr;
 extern char __dt__10N_800988c0Fv[];
-void operator delete(void *, char *);
+extern "C" void __destroy_new_array(void *, char *);
 extern "C" void __dt__8SkeletonFv(void *, int);
 struct Dd_8031b4a8 : P, SharedTextures { W w; virtual void a(); virtual ~Dd_8031b4a8(); };
 Dd_8031b4a8::~Dd_8031b4a8() {
     w.m.f();
     if (gArr) {
         for (int i = 0; i < 5; i++) gArr[i].Release();
-        operator delete(gArr, __dt__10N_800988c0Fv);
+        __destroy_new_array(gArr, __dt__10N_800988c0Fv);
         gArr = 0;
     }
     __dt__8SkeletonFv(q, 1);

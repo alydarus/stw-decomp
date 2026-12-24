@@ -62,7 +62,6 @@ struct TimedTask : Task {
     TimedTask() { x1c = 0; x18 = 0; x14 = 0; }
     virtual ~TimedTask();
 };
-struct Slot { char p[0x10]; Slot(); };
 struct Vec4 { float x, y, z, w; Vec4(); };
 struct Timer {
     u8 running : 1, f1 : 1;
@@ -78,7 +77,7 @@ struct HydraHeads : TimedTask {
     Timer timer;
     u8 x3c;
     char x3d[0x5c - 0x3d];
-    Slot slotA[HEADS], slotB[8], slotC[8];
+    Vec4 slotA[HEADS], slotB[8], slotC[8];
     char x1cc[0x20c - 0x1cc];
     Modes modes;
     signed char selected;

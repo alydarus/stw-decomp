@@ -17,7 +17,7 @@ extern char D_8033E328[];
 extern char D_80323BE8[];
 s32 __ct__14Order_803145bcFii(s32, s32, s32);
 s32 __ct__10D_8014904cFv(s32);
-s32 fn_80149234(s32);
+s32 init__10D_8014904cFv(s32);
 s32 fn_8014c6bc(s32);
 s32 __ct__11D2_80323a9cFv(s32);
 s32 EntityZone_add_entity(s32, s32);
@@ -36,7 +36,7 @@ s32 fn_8026d004(S8026d004 *arg0, S8026d004b **arg1) {
      var_r0 = __ct__10D_8014904cFv(var_r0);
         }
      sda13_m6ee8 = (u32) var_r0;
-     fn_80149234(var_r0);
+     init__10D_8014904cFv(var_r0);
     }
     if ((u32) temp_r31->x3c != 0U) {
      var_r0_2 = fn_80268b30(0x3EC, ((s32)D_8033E328), ((s32)"GC_HW2_Release_Prefix.h"), 0x33, 4);
