@@ -15,10 +15,10 @@ struct O {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void init();
-    short x4; char p6[0x14 - 6]; u8 x14; char p15[3];
-    int type; float f[8]; int x3c; u8 x40; char p41[3]; int x44; int x48; u8 x4c; u8 x4d; char p4e[2];
-    int x50; void *x54; int x58; int x5c; int x60; char p64[0xb0 - 0x64]; u8 xb0; u8 xb1; u8 xb2; char pb3[1]; V4 c[3];
-    V4 e[3]; float x114[3];
+    short target_id; char p6[0x14 - 6]; u8 parts; char p15[3];
+    int type; float f[8]; int life_time; u8 x40; char p41[3]; int trigger_id; void *source; u8 keep_height; u8 attract; char p4e[2];
+    int age; void *taker; void *dropped_by; int draw_list; int draw_size; char p64[0xb0 - 0x64]; u8 is_orb; u8 launched; u8 attracted; char pb3[1]; V4 part_pos[3];
+    V4 part_vel[3]; float attract_time[3];
 };
 extern "C" float sda_m7528;
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
@@ -30,17 +30,17 @@ extern "C" void Pickup_stop_effects(O *);
 extern "C" void Pickup_ResetState(O *o) {
     float w;
     u32 i;
-    o->xb2 = 0;
-    o->x14 = 0;
-    o->x50 = 0;
+    o->attracted = 0;
+    o->parts = 0;
+    o->age = 0;
     Pickup_stop_effects(o);
     for (i = 0; i < 3; i ++) {
-        o->x114[i] = sda2_m5814;
-        o->c[i] = *(V4 *)o->f;
+        o->attract_time[i] = sda2_m5814;
+        o->part_pos[i] = *(V4 *)o->f;
         float z = rnd();
         float y = rnd();
         float x = rnd();
         V3 p = V3(x, y, z).m();
-        set4((V4 *)((char *)o->e + i * 16), p.x, p.y, p.z, w); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written saved f28 to e[i].w (fix for PC port) */
+        set4((V4 *)((char *)o->part_vel + i * 16), p.x, p.y, p.z, w); /* ORIGINAL READS UNSET VALUE: w is never set; the DOL stores the never-written saved f28 to e[i].w (fix for PC port) */
     }
 }

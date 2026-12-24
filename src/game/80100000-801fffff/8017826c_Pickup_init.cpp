@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 struct V4 { float x, y, z, w; };
-struct Def { int type; float f[8]; int x24; u8 x28; int x2c; int x30; u8 x34; u8 x35; };
+struct Def { int type; float f[8]; int life_time; u8 starts_enabled; int trigger_id; void *source; u8 keep_height; u8 attract; };    /* made by 8006a8f0 */
 struct O {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03(); virtual void v04(); virtual void v05();
     virtual void v06(); virtual void v07(); virtual void v08(); virtual void v09(); virtual void v10(); virtual void v11();
@@ -17,9 +17,10 @@ struct O {
     virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29();
     virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34();
     virtual void init();
-    short x4; char p6[0x14 - 6]; u8 x14; char p15[3];
-    int type; float f[8]; int x3c; u8 x40; char p41[3]; int x44; int x48; u8 x4c; u8 x4d; char p4e[2];
-    int x50; void *x54; int x58; int x5c; int x60; char p64[0xb0 - 0x64]; u8 xb0; u8 xb1; char pb2[0xe4 - 0xb2];
+    short target_id; char p6[0x14 - 6]; u8 parts; char p15[3];
+    int type; float f[8]; int life_time; u8 starts_enabled;    /* 8026a050: word 7 of the level record */
+    char p41[3]; int trigger_id; void *source; u8 keep_height; u8 attract; char p4e[2];
+    int age; void *taker; void *dropped_by; int draw_list; int draw_size; char p64[0xb0 - 0x64]; u8 is_orb; u8 launched; char pb2[0xe4 - 0xb2];
     V4 e[3];
 };
 extern "C" void *sda_m7708;
@@ -40,20 +41,20 @@ extern "C" void init__6PickupFP4Desc(O *o, const Def &d) {
     o->f[5] = d.f[5];
     o->f[6] = d.f[6];
     o->f[7] = d.f[7];
-    o->x3c = d.x24;
-    o->x40 = d.x28;
-    o->x44 = d.x2c;
-    o->x48 = d.x30;
-    o->x4c = d.x34;
-    o->x4d = d.x35;
-    o->x14 = 0;
-    o->x58 = o->x48;
+    o->life_time = d.life_time;
+    o->starts_enabled = d.starts_enabled;
+    o->trigger_id = d.trigger_id;
+    o->source = d.source;
+    o->keep_height = d.keep_height;
+    o->attract = d.attract;
+    o->parts = 0;
+    o->dropped_by = o->source;
     {
         int ty = d.type;
-        o->xb0 = ty <= 9 || ty == 0x21 || ty == 0x22;
+        o->is_orb = ty <= 9 || ty == 0x21 || ty == 0x22;
     }
-    o->xb1 = 0;
-    if (!o->xb0) {
+    o->launched = 0;
+    if (!o->is_orb) {
         int k;
         int *r;
         switch (o->type) {
@@ -81,8 +82,8 @@ extern "C" void init__6PickupFP4Desc(O *o, const Def &d) {
         default: k = 4; break;
         }
         r = Table_get_word(D_80359ce0 + 0x18, k);
-        o->x5c = r[0];
-        o->x60 = r[1];
+        o->draw_list = r[0];
+        o->draw_size = r[1];
     }
     o->init();
 }

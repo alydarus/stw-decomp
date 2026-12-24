@@ -12,18 +12,18 @@ typedef unsigned short u16;
 typedef signed char s8;
 typedef short s16;
 typedef float f32;
-typedef struct { u8 hi : 1, lo : 7; char p31[0x3c - 0x31]; s8 x3c; } StB;
-typedef struct { char p[0x30]; u8 hi : 1, lo : 7; char p31[0x3c - 0x31]; s8 x3c; } St;
-typedef struct Skeleton { char p[4]; int x4; char p8[4]; St *xc[(0x624 - 0xc) / 4]; u8 x624[6]; u8 x62a; } Skeleton;
+typedef struct { u8 hi : 1, lo : 7; char p31[0x3c - 0x31]; s8 weapon; } StB;
+typedef struct { char p[0x30]; u8 hi : 1, lo : 7; char p31[0x3c - 0x31]; s8 weapon; } St;    /* clip, AnimMeta_parse 8003def8 */
+typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; St *xc[(0x624 - 0xc) / 4]; u8 bone_map[0x23]; } Skeleton;
 typedef struct { char p[0x54]; struct Bits8 f54; } Q;
 typedef struct { char p[0x30c]; Q *q; } RQ;
 typedef struct { Q *p; } NP;
 typedef struct {
     char p[0xcc];
-    V4 xcc[8];
+    V4 goal[8];
     char p14c[0x1cc - 0x14c];
-    f32 x1cc[8];
-    f32 x1ec[8];
+    f32 goal_radius[8];
+    f32 goal_limit[8];
     char p20c[0x30c - 0x20c];
     Q *x30c[8];
 } R;
@@ -38,7 +38,7 @@ struct Act97_Hydra151 : Activity {
 typedef struct { char p[0xc2]; u8 xc2; } D64;
 typedef struct { char p[0x2d1c]; u16 x2d1c; } D2E;
 typedef struct { char p[0x3ee8]; u16 x3ee8; } DB3;
-typedef struct { char p[0x44]; char x44[4]; } W;
+typedef struct { char p[0x44]; char gibs[4]; } W;
 extern "C" {
 extern char D_803af484[], D_80448bc0[];
 extern D64 D_803a64dc;
@@ -106,8 +106,8 @@ static inline float sprayYaw(float b) { return 1.57f * Rng_float(&sda_m6630) + b
 static inline M44 *getm(const Character *q) {
     u8 idx;
     if (q->anim.skeleton == 0) return &D_803a89d0;
-    idx = q->anim.skeleton->x62a;
-    if (idx >= q->anim.skeleton->x4) idx = q->anim.skeleton->x624[0];
+    idx = q->anim.skeleton->bone_map[6];
+    if (idx >= q->anim.skeleton->bone_count) idx = q->anim.skeleton->bone_map[0];
     return &q->anim.bone_matrices[idx];
 }
 static inline M44 *getbm(const Character *q, int bb) {
@@ -117,8 +117,8 @@ static inline M44 *getbm(const Character *q, int bb) {
     if (t == 0) return &D_803a89d0;
     b = bb;
     idx = b;
-    if (b < 0x23) idx = t->x624[b];
-    if (idx >= t->x4) idx = t->x624[0];
+    if (b < 0x23) idx = t->bone_map[b];
+    if (idx >= t->bone_count) idx = t->bone_map[0];
     return &q->anim.bone_matrices[idx];
 }
 static inline M44 *ident(void) {
@@ -180,7 +180,7 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
         M44 buf;
         St *st = g->anim.skeleton->xc[g->anim.clip_id];
         int id;
-        if (st->lo == 1) id = st->x3c; else id = 0x3c;
+        if (st->lo == 1) id = st->weapon; else id = 0x3c;
         if (id == 0x3c) {
             WeaponVolume_world_points_single(&g->weapon_kind, &buf, getbm(g, D_80351b98[g->weapon_kind]));
         } else {
@@ -273,12 +273,12 @@ tail:
         ww = a->pos.w;
         c = x18;
         r = HydraHeads_Get();
-        r->xcc[c].x = x;
-        r->xcc[c].y = y;
-        r->xcc[c].z = z;
-        r->xcc[c].w = ww;
-        r->x1cc[c] = 10.0f;
-        r->x1ec[c] = 1000.0f;
+        r->goal[c].x = x;
+        r->goal[c].y = y;
+        r->goal[c].z = z;
+        r->goal[c].w = ww;
+        r->goal_radius[c] = 10.0f;
+        r->goal_limit[c] = 1000.0f;
     }
     x10 = -1.0f;
     t = a->anim.skeleton;
@@ -286,10 +286,10 @@ tail:
         u8 idx;
         if (t == 0) idx = 0;
         else {
-            idx = t->x62a;
-            if (idx >= t->x4) idx = t->x624[0];
+            idx = t->bone_map[6];
+            if (idx >= t->bone_count) idx = t->bone_map[0];
         }
-        HydraGibs_Start(sda_m69c0->x44, a, (s8)idx, 1.0f);
+        HydraGibs_Start(sda_m69c0->gibs, a, (s8)idx, 1.0f);
     }
 }
 void use_d(Character *a, u8 p3, u8 p4, s8 p5, int p6) { new Act97_Hydra151(a, p3, p4, p5, p6); }

@@ -16,17 +16,17 @@ struct V4 {
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
 struct Entity;
-struct O { char p[0x14]; u8 x14; char p15[3]; int x18; char p1c[0x54 - 0x1c]; Entity *x54; char p58[0xb4 - 0x58]; V4 e[3]; };
+struct O { char p[0x14]; u8 parts; char p15[3]; int type; char p1c[0x54 - 0x1c]; Entity *taker; char p58[0xb4 - 0x58]; V4 e[3]; };
 extern "C" f32 fabsf_ptr(f32 *);
 extern "C" void Pickup_attract_part(O *, int, u8);
 extern "C" void Pickup_attract_if_near(O *o, Entity *a, const V4 *p, int lo, int hi, f32 r);
 void Pickup_attract_if_near(O *o, Entity *a, const V4 *p, int lo, int hi, f32 r)
 {
-    if (o->x18 < lo || o->x18 > hi) return;
+    if (o->type < lo || o->type > hi) return;
     u8 any = 0;
     u32 i;
     for (i = 0; i < 3; i++) {
-        if (o->x14 & (1 << i)) {
+        if (o->parts & (1 << i)) {
             V4 d;
             V4 off(0.0f, 1.0f, 0.0f);
             d = V4(p->x + off.x - o->e[i].x, p->y + off.y - o->e[i].y, p->z + off.z - o->e[i].z);
@@ -35,9 +35,9 @@ void Pickup_attract_if_near(O *o, Entity *a, const V4 *p, int lo, int hi, f32 r)
     }
     if (any) {
         u32 k;
-        o->x54 = a;
+        o->taker = a;
         for (k = 0; k < 3; ++k)
-            if (o->x14 & (1 << k))
+            if (o->parts & (1 << k))
                 Pickup_attract_part(o, k, 1);
     }
 }

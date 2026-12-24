@@ -23,28 +23,28 @@ struct V {
 
 struct Ent_8017b2dc : EntityInterface {
     char pad14[0x1c - 0x14];
-    V x1c;
+    V pos;
     char pad2c[0xb4 - 0x2c];
-    V xb4[3];
+    V part_pos[3];
     void place_at(const V *p)
     {
-        x1c = *p;
+        pos = *p;
         for (int i = 0; i < 3; i++) {
-            xb4[i].x = p->x;
-            xb4[i].y = p->y;
-            xb4[i].z = p->z;
-            xb4[i].w = p->w;
+            part_pos[i].x = p->x;
+            part_pos[i].y = p->y;
+            part_pos[i].z = p->z;
+            part_pos[i].w = p->w;
         }
     }
 };
 
 struct Ent_8032de10 : EntityInterface {
-    u32 x14;
-    int x18;
-    int x1c;
-    u8 x20;
+    u32 chance;      /* percent */
+    int life_time;
+    int type;
+    u8 by_player;    /* a dead character drops it only when the player killed it */
     char pad21[0x28 - 0x21];
-    Ent_8017b2dc *x28;
+    Ent_8017b2dc *pickup;
 };
 
 extern int sda_m6630;
@@ -61,24 +61,24 @@ extern "C" void Ent_DROP_PICKUP_Trigger(Ent_8032de10 *t, EntityInterface *e)
 {
     if (e != 0 && e->GetCharacter() != 0) {
     Character *c = (Character *)e->GetCharacter();
-    if (Rng_int(&sda_m6630, 100) <= t->x14) {
-        if (t->x28 != 0 && !t->x28->IsNull()) {
-            t->x28->place_at(e->GetPosition());
-            Entity_set_enabled(t->x28, 1);
-        } else if (t->x1c != 0) {
+    if (Rng_int(&sda_m6630, 100) <= t->chance) {
+        if (t->pickup != 0 && !t->pickup->IsNull()) {
+            t->pickup->place_at(e->GetPosition());
+            Entity_set_enabled(t->pickup, 1);
+        } else if (t->type != 0) {
             u8 go = 1;
             V at;
             if (c != 0) {
                 at = (*(V *)&c->pos);
-                if (c->flags233.b1 && (t->x20 == 0 || c->kill_flag != 0)) {
-                    Character_AddDeathDrop(c, t->x1c, t->x18);
+                if (c->flags233.b1 && (t->by_player == 0 || c->kill_flag != 0)) {
+                    Character_AddDeathDrop(c, t->type, t->life_time);
                     go = 0;
                 }
             } else {
                 at = *e->GetPosition();
             }
             if (go) {
-                EntityManager_spawn_pickup(D_8035b330, e, &at, t->x1c, t->x18, 0, 0, 0, 0);
+                EntityManager_spawn_pickup(D_8035b330, e, &at, t->type, t->life_time, 0, 0, 0, 0);
             }
         }
     }

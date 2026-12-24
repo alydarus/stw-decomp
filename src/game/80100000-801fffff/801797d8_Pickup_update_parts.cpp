@@ -55,8 +55,8 @@ struct V4 {
 #include "include/shared/character.h"
 static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline V4 operator*(const V4 &a, f32 s) { return V4(a.x * s, a.y * s, a.z * s); }
-struct Skeleton { char p[4]; int x4; char p8[0x624 - 8]; u8 x624[0x24];
-    u8 Map() const { int n = x624[6]; if (n >= x4) n = x624[0]; return n; }
+struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x24];
+    u8 Map() const { int n = bone_map[6]; if (n >= bone_count) n = bone_map[0]; return n; }
 };
 /* only the virtual functions of Character; its members are in the shared header */
 struct CharacterCalls {
@@ -65,8 +65,10 @@ struct CharacterCalls {
 struct O {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
     virtual void hit(Character *e);
-    char p4[0x14 - 4]; u8 x14; char p15[0x1c - 0x15]; V4 x1c; char p2c[0x3c - 0x2c]; u32 x3c; char p40[0x50 - 0x40];
-    u32 x50; Character *x54; char p58[0xb1 - 0x58]; u8 xb1; u8 xb2; char pb3; V4 pos[3]; V4 vel[3]; f32 x114[3]; int x120[3];
+    char p4[0x14 - 4]; u8 parts; char p15[0x1c - 0x15]; V4 origin; char p2c[0x3c - 0x2c]; u32 life_time;    /* seconds, 0 = for ever */
+    char p40[0x50 - 0x40];
+    u32 age;        /* frames */
+    Character *taker; char p58[0xb1 - 0x58]; u8 launched; u8 attracted; char pb3; V4 pos[3]; V4 vel[3]; f32 attract_time[3]; int effect[3];
     V4 &Pos(int i) { return pos[i]; }
 };
 extern "C" {
@@ -90,47 +92,47 @@ static inline M44 *getm(Character *q) {
 static inline f32 Abs(f32 &a) { return fabsf_ptr(&a); }
 static inline u32 Bit(int n) { return 1 << n; }
 static inline void mark(O *o, int i, u32 b) {
-    Character *t = o->x54;
+    Character *t = o->taker;
     if (t) t->flags23b.b6 = 1;
-    if (!(o->xb2 & b))
-        SpriteEffectsManager_StartPickupTrail(sda_m6a54, o->x120[i]);
-    o->xb2 |= b;
+    if (!(o->attracted & b))
+        SpriteEffectsManager_StartPickupTrail(sda_m6a54, o->effect[i]);
+    o->attracted |= b;
 }
-static inline void Stop(O *o, u32 i) { int *w = o->x120; SpriteEffectsManager_RemoveEffect(sda_m6a54, w + i); o->x14 &= ~(1 << i); }
+static inline void Stop(O *o, u32 i) { int *w = o->effect; SpriteEffectsManager_RemoveEffect(sda_m6a54, w + i); o->parts &= ~(1 << i); }
 static inline bool StopAll(O *o, bool keep) {
     for (u32 i = 0; i < 3; i++) {
         u32 b = 1 << i;
-        if ((o->x14 & b) && (!keep || !(o->xb2 & b))) Stop(o, i);
+        if ((o->parts & b) && (!keep || !(o->attracted & b))) Stop(o, i);
     }
-    if (!o->x14) Entity_set_enabled(o, 0);
-    return o->x14 == 0;
+    if (!o->parts) Entity_set_enabled(o, 0);
+    return o->parts == 0;
 }
 extern "C" void Pickup_update_parts(O *o) {
     u32 i;
     V4 d, tgt, c, dir, n;
-    if (!o->x14) Pickup_start_effects(o);
-    if (o->x3c && (float)o->x50 > (float)o->x3c * sda_m8000) {
+    if (!o->parts) Pickup_start_effects(o);
+    if (o->life_time && (float)o->age > (float)o->life_time * sda_m8000) {
         if (StopAll(o, true)) return;
     }
     for (i = 0; i < 3; i++) {
-        if (o->x14 & (1 << i)) {
-            M44 *m = getm(o->x54);
+        if (o->parts & (1 << i)) {
+            M44 *m = getm(o->taker);
             V4 diff(m->m[0][3] - o->Pos(i).x, m->m[1][3] - o->Pos(i).y, m->m[2][3] - o->Pos(i).z);
             d = diff;
             d.x = Abs(d.x);
             d.y = Abs(d.y);
             d.z = Abs(d.z);
             u32 b = Bit(i);
-            if (o->xb2 & b) {
-                o->x114[i] += D_80360434[1];
-                f32 spd = o->x114[i];
+            if (o->attracted & b) {
+                o->attract_time[i] += D_80360434[1];
+                f32 spd = o->attract_time[i];
                 n = diff;
                 V4 *pdir = &dir;
                 *pdir = n.Normalise();
                 tgt = *pdir * spd;
                 c = o->vel[i];
                 f32 t, a, step;
-                step = sda_m8000 * (0.0002f * o->x114[i]);
+                step = sda_m8000 * (0.0002f * o->attract_time[i]);
                 int k;
                 for (k = 0; k < 3; k++) {
                     f32 *pc = &c[k];
@@ -146,18 +148,18 @@ extern "C" void Pickup_update_parts(O *o) {
                     }
                 }
                 o->vel[i] = c;
-                if (!o->xb1 && d.x < 1.0f && d.y < 1.0f && d.z < 1.0f) {
-                    o->hit(o->x54);
+                if (!o->launched && d.x < 1.0f && d.y < 1.0f && d.z < 1.0f) {
+                    o->hit(o->taker);
                     Stop(o, i);
-                    if (!o->x14) {
+                    if (!o->parts) {
                         Entity_set_enabled(o, 0);
                         break;
                     }
                 }
-            } else if (!o->xb1) {
+            } else if (!o->launched) {
                 if (d.x < 3.0f && d.y < 3.0f && d.z < 3.0f) mark(o, i, b);
-                else if (!((CharacterCalls *)o->x54)->busy()) mark(o, i, b);
-                V4 at = o->x1c;
+                else if (!((CharacterCalls *)o->taker)->busy()) mark(o, i, b);
+                V4 at = o->origin;
                 V4 me = o->Pos(i);
                 V4 kick;
                 if (me.x > at.x) kick.x = -0.0002f;
@@ -171,7 +173,7 @@ extern "C" void Pickup_update_parts(O *o) {
         }
         o->pos[i] += o->vel[i];
     }
-    if (o->xb1) {
+    if (o->launched) {
         u8 any = 0;
         int j;
         for (j = 0; j < 3; j++) {
@@ -180,11 +182,11 @@ extern "C" void Pickup_update_parts(O *o) {
             if (o->vel[j].Len() >= k) any = 1;
         }
         if (!any) {
-            o->xb1 = 0;
-            o->x1c = o->pos[0];
+            o->launched = 0;
+            o->origin = o->pos[0];
             u32 n;
             for (n = 0; n < 3; n++) {
-                if (o->x120[n] != -1) SpriteEffectsManager_StopPickupTrail(sda_m6a54, o->x120[n]);
+                if (o->effect[n] != -1) SpriteEffectsManager_StopPickupTrail(sda_m6a54, o->effect[n]);
             }
         }
     }
