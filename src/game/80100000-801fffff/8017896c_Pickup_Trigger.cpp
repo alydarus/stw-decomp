@@ -6,8 +6,8 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 
-/* 8017896c item pickup (CL178). D_803a7ed0 rows are x69[25] (kinds 35..59) and x82[] (kinds 60..62, three per level):
- * exact siblings read the same bases (8006b3f4 D_803a7ed0[i + 0x69], 800f21b8 / 800f1e80 members x69 / x82). */
+/* 8017896c item pickup (CL178). D_803a7ed0: master_options (+0x69, kinds 35..59) and gallery_pages (+0x82, kinds 60..62, three per level):
+ * exact siblings read the same bases (8006b3f4 D_803a7ed0[i + 0x69], 800f21b8 / 800f1e80). */
 static inline void set3__(float *v, float x, float y, float z) { v[0] = x; v[1] = y; v[2] = z; }
 typedef unsigned char u8;
 typedef unsigned short u16;

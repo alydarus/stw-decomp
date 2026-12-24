@@ -59,8 +59,8 @@ struct Span {
     Span(float a, float b, float c, float d) : top(a), bottom(b), top2(c), bottom2(d) {}
 };
 struct Beam {
-    char p0[4]; Man *man; char p8[0x14 - 8]; int state; float part; u8 split; char p1d[0x40 - 0x1d]; Vec4 pos; char p50[0x64 - 0x50];
-    Matrix lower; char pa4[0xb8 - 0xa4]; Matrix upper; char pf8[0x168 - 0xf8]; Matrix ring; u8 ringOn;
+    char p0[4]; Man *man; char p8[0x14 - 8]; int state; float level; u8 split; char p1d[0x40 - 0x1d]; Vec4 pos; char p50[0x64 - 0x50];
+    Matrix lower; char pa4[0xb8 - 0xa4]; Matrix upper; char pf8[0x168 - 0xf8]; Matrix ring; u8 beam_ring_on;
     bool Held() const { return man && man->state == 0xcc; }
 };
 static inline void Around(float middle, const float &radius, float &from, float &to) {
@@ -72,7 +72,7 @@ static inline void Place(Matrix &m, float x, float y, float z, float angle, floa
     m.RotateY(angle);
     m.Move(x, y, z);
 }
-/* works out how much of the beam is lit, cuts out the part covered by the man inside it and places the pieces */
+/* works out how much of the beam is lit, cuts out the level covered by the man inside it and places the pieces */
 extern "C" Span MedusaBeamEffect_PlaceBeam(Beam *o) {
     Man *man = o->man;
     bool held = o->Held();
@@ -87,21 +87,21 @@ extern "C" Span MedusaBeamEffect_PlaceBeam(Beam *o) {
     switch (o->state) {
     case 1:
         low = y;
-        size = 200.0f * o->part / 100.0f;
+        size = 200.0f * o->level / 100.0f;
         break;
     case 2:
-        low = y + 200.0f * (100.0f - o->part) / 100.0f;
-        size = 200.0f * o->part / 100.0f;
+        low = y + 200.0f * (100.0f - o->level) / 100.0f;
+        size = 200.0f * o->level / 100.0f;
         break;
     case 3:
-        float length = 200.0f * o->part / 100.0f;
+        float length = 200.0f * o->level / 100.0f;
         low = 200.0f + y - length;
         size = length;
         break;
     case 4:
     case 5:
         low = y;
-        size = 200.0f * o->part / 100.0f;
+        size = 200.0f * o->level / 100.0f;
         break;
     }
     float top = low + size;
@@ -150,9 +150,9 @@ extern "C" Span MedusaBeamEffect_PlaceBeam(Beam *o) {
         m = Identity();
         Place(m, at.x, at.y, at.z, angle, 3.0f, 3.0f, 3.0f);
         o->ring = m;
-        o->ringOn = 1;
+        o->beam_ring_on = 1;
     } else {
-        o->ringOn = 0;
+        o->beam_ring_on = 0;
         o->split = 0;
     }
     return Span(top, bottom, top2, bottom2);

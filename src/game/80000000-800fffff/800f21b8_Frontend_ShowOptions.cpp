@@ -46,8 +46,8 @@ int *HighScoreValues_At(void *, int);
 u8 *HighScoreNames_At(void *, int);
 u8 *HighScoreLevels_At(void *, int);
 u8 *MasterOptions_At(void *, u8);
+u8 *GalleryPages_At(void *, u8);
 u8 *LevelSecrets_At(void *, u8);
-u8 *fn_800f6f60(void *, u8);
 int sprintf(char *, const char *, ...);
 }
 static const char *pixelFormatName[18] = {
@@ -101,6 +101,6 @@ extern "C" void Frontend_ShowOptions(Frontend *o) {
     Frontend_SetFakeInt(o, 0x4f, sda_m7008);
     Frontend_SetFakeBool(o, 5, sda_m6ff3);
     for (u8 j = 0; j < 0x19; j++) Frontend_SetFakeInt(o, j + 0x1a, *MasterOptions_At(D_803a7ed0.master_options, (u8)j));
-    for (u8 j = 0; j < 0x2a; j++) Frontend_SetFakeInt(o, j + 0x58, *LevelSecrets_At(D_803a7ed0.gallery_pages, (u8)j));
-    for (u8 j = 0; j < 0xe; j++) Frontend_SetFakeInt(o, j + 0x82, *fn_800f6f60(D_803a7ed0.level_secrets, (u8)j));
+    for (u8 j = 0; j < 0x2a; j++) Frontend_SetFakeInt(o, j + 0x58, *GalleryPages_At(D_803a7ed0.gallery_pages, (u8)j));
+    for (u8 j = 0; j < 0xe; j++) Frontend_SetFakeInt(o, j + 0x82, *LevelSecrets_At(D_803a7ed0.level_secrets, (u8)j));
 }

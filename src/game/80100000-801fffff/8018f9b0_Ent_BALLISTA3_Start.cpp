@@ -8,7 +8,7 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b),
 struct Lis { virtual void l0(); virtual void l1(); virtual void l2(); virtual void notify(V4 *, int); };
 struct M { char p[0xc]; f32 tx; char p10[0xc]; f32 ty; char p20[0xc]; f32 tz; };
 struct Q {
-    char p0[8]; Lis *x8; u8 xc; char pd[0x14 - 0xd]; M *matrices; char p18[0x54 - 0x18]; u8 visible, moving; char p56[0x64 - 0x56];
+    char p0[8]; Lis *sound; u8 sound_wanted; char pd[0x14 - 0xd]; M *matrices; char p18[0x54 - 0x18]; u8 visible, playing; char p56[0x64 - 0x56];
     f32 matrix_tx; char p68[0xc]; f32 matrix_ty; char p78[0xc]; f32 matrix_tz; char p88[0x98 - 0x88]; u8 has_matrix; char p99[0xa4 - 0x99];
 };
 struct Q2 { char p[0x65]; u8 active; char p66[2]; };
@@ -31,10 +31,10 @@ static inline void B(unsigned int i) {
     Q *q = &(*(Q **)D_8038d280)[i];
     RigidBody_Reset(q);
     q->visible = 1;
-    q->moving = 1;
-    fn_8015f5b0(&q->x8);
-    q->xc = 1;
-    if (q->x8) {
+    q->playing = 1;
+    fn_8015f5b0(&q->sound);
+    q->sound_wanted = 1;
+    if (q->sound) {
         V4 v;
         f32 w;
         if (!q->has_matrix) {
@@ -42,7 +42,7 @@ static inline void B(unsigned int i) {
         } else {
             v = V4(q->matrix_tx, q->matrix_ty, q->matrix_tz, w);
         }
-        q->x8->notify(&v, 0);
+        q->sound->notify(&v, 0);
     }
 }
 static inline V4 rotY(V4 v, f32 a) {

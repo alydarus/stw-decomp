@@ -15,7 +15,7 @@ struct M44 {
 };
 struct V4 { float x, y, z, w; };
 struct C4 { u8 r, g, b, a; };
-struct T { char p0[0x40]; V4 pos; char p50[0x104 - 0x50]; C4 ring_colour; char x108[4]; M44 ring_matrix; u8 ring_on; char p14d[3]; float ring_time; };
+struct T { char p0[0x40]; V4 pos; char p50[0x104 - 0x50]; C4 ring_colour; char x108[4]; M44 ring_matrix; u8 blast_ring_on; char p14d[3]; float ring_time; };
 extern "C" void *sda_m7538;
 extern "C" void Grid_PutPointOnGround(void *, V4 *, V4 *);
 static inline int rnd(float v) {
@@ -23,11 +23,11 @@ static inline int rnd(float v) {
     return (int)(v - 0.5f);
 }
 extern "C" u8 MedusaBeamEffect_UpdateBlastRing(T *t, float dt) {
-    if (t->ring_on) {
+    if (t->blast_ring_on) {
         t->ring_time -= dt;
         if (t->ring_time <= 0.0f) {
             t->ring_time = 0.0f;
-            t->ring_on = 0;
+            t->blast_ring_on = 0;
         } else {
             float a = t->ring_time / 0.2f;
             float s = 10.0f * (1.0f - a);
@@ -71,5 +71,5 @@ extern "C" u8 MedusaBeamEffect_UpdateBlastRing(T *t, float dt) {
             t->ring_matrix = m;
         }
     }
-    return t->ring_on;
+    return t->blast_ring_on;
 }

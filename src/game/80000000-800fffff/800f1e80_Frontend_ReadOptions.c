@@ -50,13 +50,13 @@ u8 Frontend_GetFakeBool(O *o, int k);
 u8 *HighScoreNames_At(u8 *a, int i);
 u8 *HighScoreLevels_At(u8 *a, int i);
 u8 *MasterOptions_At(u8 *a, int i);
+u8 *GalleryPages_At(u8 *a, int i);
 u8 *LevelSecrets_At(u8 *a, int i);
-u8 *fn_800f6f60(u8 *a, int i);
 static inline void setName(unsigned int row, int n, u8 v) { HighScoreNames_At(D_803a7ed0.high_score_names, row)[n] = v; }
 static inline void setLevel(unsigned int row, u8 v) { HighScoreLevels_At(D_803a7ed0.high_score_levels, row)[0] = v; }
 static inline void setA(unsigned int i, u8 v) { *MasterOptions_At(D_803a7ed0.master_options, i) = v; }
-static inline void setB(unsigned int i, u8 v) { *LevelSecrets_At(D_803a7ed0.gallery_pages, i) = v; }
-static inline void setC(unsigned int i, u8 v) { *fn_800f6f60(D_803a7ed0.level_secrets, i) = v; }
+static inline void setB(unsigned int i, u8 v) { *GalleryPages_At(D_803a7ed0.gallery_pages, i) = v; }
+static inline void setC(unsigned int i, u8 v) { *LevelSecrets_At(D_803a7ed0.level_secrets, i) = v; }
 void Frontend_ReadOptions(O *o) {
     u8 i;
     u8 j;
