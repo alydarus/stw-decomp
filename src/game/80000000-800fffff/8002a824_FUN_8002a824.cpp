@@ -9,36 +9,23 @@ typedef unsigned int u32;
 struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
 struct Character;
 /* the body that a link points to */
-struct Body {
-    u32 references;
-    char p4[0x78 - 4];
-    struct Link *link;
-    char p7c[0x82 - 0x7c];
-    u16 active;
-    u32 id;
-};
-extern "C" u8 fn_80264810(Body *);
-struct Link {
-    u32 id;
-    u32 kind;       /* 0: none */
-    u8 started : 1;
-    Body **body;
-    u8 IsAlive() {
-        u8 alive;
-        if (!started) {
-            alive = 0;
-        } else if (body) {
-            Body *b = *body;
-            u32 i = id;
-            alive = 0;
-            if (this == b->link && i == b->id && (b->active || (b->references && fn_80264810(b)))) alive = 1;
-        } else {
-            alive = 0;
-        }
-        return alive;
+#include "include/sound.h"
+extern "C" u8 fn_80264810(SoundVoice *);
+static inline u8 IsAlive(FxHandle *h) {
+    u8 alive;
+    if (!h->active) {
+        alive = 0;
+    } else if (h->channel) {
+        SoundVoice *v = h->channel->voice;
+        void *sample = h->sample;
+        alive = 0;
+        if (h == v->owner && sample == v->sample && (v->delay || (v->ax && fn_80264810(v)))) alive = 1;
+    } else {
+        alive = 0;
     }
-};
-extern "C" void FxHandle_stop(Link *);     /* stops it */
+    return alive;
+}
+extern "C" void FxHandle_stop(FxHandle *);     /* stops it */
 /* vtable 80316cf0 */
 struct EntityInterface {
     virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
@@ -73,17 +60,17 @@ struct PlayerInput : CharacterOrder {
     char p10[0x20 - 0x10];
     Character *owner;
     char p24[0x78 - 0x24];
-    Link x78, x88;
+    FxHandle x78, x88;
     char p98[0xa8 - 0x98];
-    Link aura;
+    FxHandle aura;
     Bits xb8;
     virtual ~PlayerInput();
     static void operator delete(void *) {}      /* no delete test in the DOL (0x8002aa48), unlike EntityInterface (8003ae8c) and Order (8002e3e8) */
 };
 PlayerInput::~PlayerInput() {
-    if (x78.IsAlive()) FxHandle_stop(&x78);
-    if (x88.IsAlive()) FxHandle_stop(&x88);
-    if (aura.IsAlive()) FxHandle_stop(&aura);
+    if (IsAlive(&x78)) FxHandle_stop(&x78);
+    if (IsAlive(&x88)) FxHandle_stop(&x88);
+    if (IsAlive(&aura)) FxHandle_stop(&aura);
     xb8.b6 = 0;
     if (Character_GetAimTarget(owner)) Character_ClearAimTarget(owner);
 }

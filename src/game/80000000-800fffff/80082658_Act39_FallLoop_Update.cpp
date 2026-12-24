@@ -16,22 +16,8 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
-struct Stream {
-    u32 open;
-    char p4[0x78 - 4];
-    u32 *user;
-    char p7c[0x82 - 0x7c];
-    u16 playing;
-    u32 id;
-};
+#include "include/sound.h"
 /* one sound this activity has started */
-struct Sound {
-    u32 id;
-    u32 started;
-    Bits8 x8;
-    char p9[3];
-    Stream **stream;
-};
 /* a joint of the figure as it stands now: three rows of four */
 struct Joint { float m[3][4]; float x30[4]; };
 /* an actor that was thrown through the air */
@@ -39,7 +25,7 @@ struct Thrown {
     ActivityData base;
     int landed;
     float shieldTime;
-    Sound sound;
+    FxHandle sound;
 };
 struct Camera { char p0[0x1c]; V3 pos; };
 struct Clock { float now, step, x8; };
@@ -52,10 +38,10 @@ extern "C" {
 void SpriteEffectsManager_StartDustThud(void *, V4 *);
 void Character_TakeFallDamage(Character *, float);
 void SoundSystem_PlayCharacterSound(Character *, int, int);
-void FxHandle_stop(Sound *);
-void FxHandle_update(Sound *, V3 *);
-void FxHandle_play(Sound *, V3 *);
-u8 fn_80264810(Stream *);
+void FxHandle_stop(FxHandle *);
+void FxHandle_update(FxHandle *, V3 *);
+void FxHandle_play(FxHandle *, V3 *);
+u8 fn_80264810(SoundVoice *);
 void Character_ApplyDamage(Character *, int, void *, int);
 void Order_Death_RequestGibs(void *);
 void ActorAnimView_CaptureBlendPose(void *);
@@ -85,17 +71,17 @@ static inline void Play(Character *a, int motion, int loop) {
     MatrixBlock_StartClip(&a->anim, &a->anim);
 }
 /* whether the stream still plays the sound that this owner started on it */
-static inline u8 PlayingOn(Stream *s, u32 *owner, u32 id) {
+static inline u8 PlayingOn(SoundVoice *s, FxHandle *owner, void *id) {
     u8 playing = 0;
-    if (owner == s->user && id == s->id && (s->playing != 0 || (s->open != 0 && fn_80264810(s)))) playing = 1;
+    if (owner == s->owner && id == s->sample && (s->delay != 0 || (s->ax != 0 && fn_80264810(s)))) playing = 1;
     return playing;
 }
-static inline u8 OnStream(Sound *sound) {
-    if (sound->stream) return PlayingOn(*sound->stream, &sound->id, sound->id);
+static inline u8 OnStream(FxHandle *sound) {
+    if (sound->channel) return PlayingOn(sound->channel->voice, sound, sound->sample);
     return 0;
 }
-static inline u8 Playing(Sound *sound) {
-    if (!sound->x8.b0) return 0;
+static inline u8 Playing(FxHandle *sound) {
+    if (!sound->active) return 0;
     return OnStream(sound);
 }
 static inline float SidewaysSpeed(const Character *a) { return a->vel.x * a->vel.x + a->vel.z * a->vel.z; }
@@ -151,7 +137,7 @@ void Act39_FallLoop_Update(Thrown *t) {
             }
         }
         SoundSystem_PlayCharacterSound(t->base.owner, scream, -1);
-        if (t->sound.started) FxHandle_stop(&t->sound);
+        if (t->sound.def) FxHandle_stop(&t->sound);
         a = t->base.owner;
         r = 0;
         if (a->flags23a.b1 && !a->flags233.b3) r = 1;
@@ -179,8 +165,8 @@ void Act39_FallLoop_Update(Thrown *t) {
         t->base.owner->flags234.b0 = 0;
     } else if (a->vel.y < sda_m6dec) {
         if (!Playing(&t->sound)) {
-            if (t->sound.started) FxHandle_play(&t->sound, &(*(V3 *)&t->base.owner->pos));
-        } else if (t->sound.started && Playing(&t->sound)) {
+            if (t->sound.def) FxHandle_play(&t->sound, &(*(V3 *)&t->base.owner->pos));
+        } else if (t->sound.def && Playing(&t->sound)) {
             FxHandle_update(&t->sound, &(*(V3 *)&t->base.owner->pos));
         }
         if (t->base.owner->vel.y < 2.0f * sda_m7778) {

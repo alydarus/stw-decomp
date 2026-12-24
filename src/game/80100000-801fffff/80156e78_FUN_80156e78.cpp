@@ -28,7 +28,7 @@ extern "C" void FxHandle_stop(FxHandle *);    /* stops the sound and frees the h
 inline bool IsUsedBy(SoundVoice *v, FxHandle *h, void *sample) {
     return h == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)));
 }
-inline bool IsPlaying(FxHandle *h) {
+inline bool HandlePlays(FxHandle *h) {
     if (!h->active) return false;
     return h->channel ? IsUsedBy(h->channel->voice, h, h->sample) : false;
 }
@@ -39,6 +39,6 @@ struct EffectE7 : Effect {    /* vtable 0x80324FBC */
     virtual void Stop();
 };
 void EffectE7::Stop() {
-    if (IsPlaying(&handle)) FxHandle_stop(&handle);
+    if (HandlePlays(&handle)) FxHandle_stop(&handle);
     if (next) next->Stop();
 }

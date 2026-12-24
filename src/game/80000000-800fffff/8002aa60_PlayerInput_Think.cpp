@@ -8,21 +8,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed char s8;
 /* the body that a handle points to */
-struct Body {
-    u32 references;
-    char p4[0x78 - 4];
-    void *handle;
-    char p7c[0x82 - 0x7c];
-    u16 active;
-    u32 id;
-};
-struct Effect {
-    u32 id;
-    u32 kind;               /* 0: none */
-    u8 started : 1;
-    Body **body;
-    u8 IsAlive();
-};
+#include "include/sound.h"
 struct Pad { int *map; int port; /* -1: nobody plays with it */ };
 struct PlayerProgress {
     u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, running : 1, f01 : 1;
@@ -38,7 +24,7 @@ struct PlayerInput {
     char p5c[0x76 - 0x5c];
     s8 combo;
     char p77[0xa8 - 0x77];
-    Effect aura;
+    FxHandle aura;
     char pb8[0xc0 - 0xb8];
     u8 locked;              /* a scene has control of the player */
 };
@@ -62,24 +48,24 @@ u8 PlayerInput_TryShieldBash(PlayerInput *);
 u8 PlayerInput_UpdateDefence(PlayerInput *);
 u8 PlayerInput_TryJump(PlayerInput *);
 void SoundSystem_PlayStreamAt(int sound, float *position);
-void FxHandle_update(Effect *, float *position);    /* moves it */
-void FxHandle_play(Effect *, float *position);    /* starts it */
-void FxHandle_stop(Effect *);                     /* stops it */
+void FxHandle_update(FxHandle *, float *position);    /* moves it */
+void FxHandle_play(FxHandle *, float *position);    /* starts it */
+void FxHandle_stop(FxHandle *);                     /* stops it */
 u8 PowerState_is_guard_active(void *combat);
 u8 Rage_is_active(void *combat);
-u8 fn_80264810(Body *);
+u8 fn_80264810(SoundVoice *);
 void PlayerInput_Think(PlayerInput *in);
 }
 enum { STATE_NO_PAD = 4, ACTION_BLOCK = 10, SOUND_AURA_END = 123 };
-inline u8 Effect::IsAlive() {
+static inline u8 IsAlive(FxHandle *h) {
     u8 alive;
-    if (!started) {
+    if (!h->active) {
         alive = 0;
-    } else if (body) {
-        Body *b = *body;
-        u32 i = id;
+    } else if (h->channel) {
+        SoundVoice *v = h->channel->voice;
+        void *sample = h->sample;
         alive = 0;
-        if (this == b->handle && i == b->id && (b->active || (b->references && fn_80264810(b)))) alive = 1;
+        if (h == v->owner && sample == v->sample && (v->delay || (v->ax && fn_80264810(v)))) alive = 1;
     } else {
         alive = 0;
     }
@@ -127,8 +113,8 @@ void PlayerInput_Think(PlayerInput *in) {
     if (PlayerInput_UpdateDefence(in)) return;
     if (PlayerInput_TryJump(in)) return;
     if (Rage_is_active(in->player->power)) {
-        if (in->aura.kind && !in->aura.IsAlive()) FxHandle_play(&in->aura, (&in->player->pos.x));
-    } else if (in->aura.kind && in->aura.IsAlive()) {
+        if (in->aura.def && !IsAlive(&in->aura)) FxHandle_play(&in->aura, (&in->player->pos.x));
+    } else if (in->aura.def && IsAlive(&in->aura)) {
         FxHandle_stop(&in->aura);
         SoundSystem_PlayStreamAt(SOUND_AURA_END, (&in->player->pos.x));
     }

@@ -1,5 +1,5 @@
 /* 801b1e84 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Projectile_HitCharacter; polished by alydarus (AI-generated: Claude Opus 5.6) */
-/* Projectile (O), sound (H) and voice (R) named as in the constructor 801bb320 of the same file, body / bone as in 801b75b4, the
+/* Projectile (O), sound (FxHandle) and voice (SoundVoice) named as in the constructor 801bb320 of the same file, body / bone as in 801b75b4, the
    unit's count of projectiles under way (+0x5fd) from 80040aac, which raises it for the target of a new one. */
 //CPP
 #include "match/ctx.h"
@@ -9,9 +9,7 @@
    nearer to o than to the old target at +0x44. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-typedef struct H H;
-typedef struct { void *stream; char p4[0x78 - 4]; H *owner; char p7c[0x82 - 0x7c]; u16 busy; u32 handle; } R;
-struct H { u32 id; void *range; u8 on : 1; u8 r8 : 7; R **voice; };
+#include "include/sound.h"
 struct O;
 struct P40 {
     virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5();
@@ -26,15 +24,15 @@ struct P40 {
 typedef struct O O;
 struct O {
     float x; float y; float z; char p0[0x30-0xc]; O *next; O *previous; float yaw; float pitch; P40 *owner; Character *unit; P40 *body;
-    H sound; H *sound2; int kind;
+    FxHandle sound; FxHandle *sound2; int kind;
     u8 alt : 1; u8 s0 : 1; u8 s1 : 1; u8 s2 : 1; u8 s3 : 1; u8 landed : 1; u8 r64b : 2;
     char p65[0x68 - 0x65]; int state; int bone; int effect; s8 slot;
 };
 typedef struct { V4 p0; V4 p1; } Sg;
 extern P40 *sda_m7708;
 extern "C" {
-u8 fn_80264810(R *);
-void FxHandle_stop(H *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_stop(FxHandle *);
 void SoundSystem_PlayAt(int, O *, int);
 u8 Character_IsPointInSphere(P40 *, V4 *);
 u8 fn_801b24c0(O *, P40 *);
@@ -43,19 +41,19 @@ u8 Character_HitTestPoints(P40 *, Sg *, int, int *, u8, float);
 void SoundSystem_PlayWeaponSound(int, P40 *);
 int Character_TakeMissileHitFrom(P40 *, Character *, int, u8, bool, float, Bits8 *);
 int Character_TakeMissileHitObject(P40 *, float, P40 *, int, u8, bool);
-void FxHandle_attach_by_id(H *, int, int);
-void FxHandle_play(H *, O *);
+void FxHandle_attach_by_id(FxHandle *, int, int);
+void FxHandle_play(FxHandle *, O *);
 }
-static inline u8 Valid(H *h) {
+static inline u8 Valid(FxHandle *h) {
     u8 ok;
-    if (!h->on) {
+    if (!h->active) {
         ok = 0;
-    } else if (h->voice) {
-        R *r = *h->voice;
-        u32 id = h->id;
+    } else if (h->channel) {
+        SoundVoice *r = h->channel->voice;
+        void *id = h->sample;
         ok = 0;
-        if (h == r->owner && id == r->handle) {
-            if (r->busy != 0 || (r->stream != 0 && fn_80264810(r))) ok = 1;
+        if (h == r->owner && id == r->sample) {
+            if (r->delay != 0 || (r->ax != 0 && fn_80264810(r))) ok = 1;
         }
     } else {
         ok = 0;
@@ -63,8 +61,8 @@ static inline u8 Valid(H *h) {
     return ok;
 }
 static inline void StopAll(O *o) {
-        if (o->sound.range && Valid(&o->sound)) FxHandle_stop(&o->sound);
-        if (o->sound2 && o->sound2->range && Valid(o->sound2)) FxHandle_stop(o->sound2);
+        if (o->sound.def && Valid(&o->sound)) FxHandle_stop(&o->sound);
+        if (o->sound2 && o->sound2->def && Valid(o->sound2)) FxHandle_stop(o->sound2);
 }
 static inline void rival(O *o, P40 *e) {
     if (o->unit && o->unit != (Character *)e && o->owner->g()) {
@@ -143,12 +141,12 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
             if (res == 5) {
                 o->state = 2;
                 FxHandle_attach_by_id(&o->sound, 0x2a, 0);
-                if (o->sound.range) FxHandle_play(&o->sound, o);
+                if (o->sound.def) FxHandle_play(&o->sound, o);
                 SoundSystem_PlayAt(0x48, o, 0);
             } else {
                 o->state = 1;
                 FxHandle_attach_by_id(&o->sound, 0x26, 0);
-                if (o->sound.range) FxHandle_play(&o->sound, o);
+                if (o->sound.def) FxHandle_play(&o->sound, o);
             }
             break;
         }
@@ -163,5 +161,4 @@ extern "C" u8 Projectile_HitCharacter(O *o, P40 *e, Sg *s, u8 first, u8 c) {
     }
     return ret;
 }
-
 
