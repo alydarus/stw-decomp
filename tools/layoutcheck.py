@@ -192,6 +192,12 @@ def guarded(t, name):
     return re.search(r'\bSAME_(?:SIZE|OFFSET|LAYOUT)\s*\(\s*%s\s*,' % re.escape(name), t)
 
 
+def on_shared(t, line):
+    """the struct starts with a member of a shared class (struct Act { ActivityData base; ... }): converted"""
+    body = '\n'.join(t.split('\n')[line - 1:line + 3]); i = body.find('{')
+    return re.match(r'\{\s*(?:struct\s+)?(?:ActivityData|%s)\s+\w+\s*;' % '|'.join(sorted(SHARED)), body[i:]) is not None
+
+
 def check(path, listed):
     """[(struct, class, reason, line)] of one file"""
     raw = open(os.path.join(REPO, path), encoding='utf-8', errors='replace').read(); t, L = structs(raw); out = []
@@ -200,7 +206,7 @@ def check(path, listed):
     for s in L:
         if not s.data or not s.name and not s.mem: continue
         c = why = None
-        if (file_key(path), s.name) in listed and not s.base: c, why = listed[(file_key(path), s.name)], 'listed'
+        if (file_key(path), s.name) in listed and not s.base and not on_shared(t, s.line): c, why = listed[(file_key(path), s.name)], 'listed'
         if s.name in SHARED and s.data and not s.base and not (s.name == 'Entity' and not any(4 <= o < 0x14 for o in s.mem)): c, why = s.name, 'name'
         elif not s.base and activity_shape(s): c, why = 'Activity', 'shape'
         else:
