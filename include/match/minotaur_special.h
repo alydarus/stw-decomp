@@ -38,7 +38,7 @@ typedef struct MinotaurSpecial {
     f32 next_charge;                /* 0x120 no new charge near the victim before this time (80241658, 80240d68) */
     f32 reach;                      /* 0x124 how far the victim may be, in cells of the grid (80240d68) */
     int step;                       /* 0x128 */
-    u8 charges;                     /* 0x12c charges near the victim so far; after two of them step 1 may follow */
+    u8 charges;                     /* 0x12c charges near the victim so far; after more than two step 1 may follow (8023f830) */
     u8 side;                        /* 0x12d which way he runs: 1 or 2 along z, 4 or 8 along x (8023fa7c) */
     u8 next_side;                   /* 0x12e */
     Bits8 flags;                    /* 0x12f b0 the next run is planned (8023ffd0) */

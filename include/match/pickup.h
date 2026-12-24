@@ -15,7 +15,7 @@ typedef struct PickupDesc {     /* written by 8006a8f0, kept in the queue by 801
     s32 life_time;              /* 0x24 frames, 0: stays */
     u8 starts_enabled;          /* 0x28 */
     s32 trigger_id;             /* 0x2c */
-    void *source;               /* 0x30 the character that drops it */
+    void *source;               /* 0x30 the entity that drops it: character, crate, shrine (8022b198, 802332a4) */
     u8 keep_height;             /* 0x34 */
     u8 attract;                 /* 0x35 */
 } PickupDesc;                   /* 0x38 bytes */
