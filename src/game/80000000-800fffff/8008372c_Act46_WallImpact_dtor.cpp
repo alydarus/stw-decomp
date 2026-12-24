@@ -41,3 +41,9 @@ Act46_WallImpact::~Act46_WallImpact() {
     owner->flags236.b5 = 1;
     owner->flags236.b2 = 1;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, flags233, Shared_Character, flags233) && AT(Character, flags234, Shared_Character, flags234) && AT(Character, flags235, Shared_Character, flags235) &&
+    AT(Character, flags236, Shared_Character, flags236));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

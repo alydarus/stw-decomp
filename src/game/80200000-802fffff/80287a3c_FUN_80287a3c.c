@@ -4,11 +4,10 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
-typedef struct Act { ActivityData base; } Act;
 void MatrixBlock_StartClip(AnimPlayer *a, AnimPlayer *b);
 
-void fn_80287a3c(Act *p) {
-    Character *o = p->base.owner;
+void fn_80287a3c(ActivityData *p) {
+    Character *o = p->owner;
     o->anim.time = 0.0f;
     o->anim.frame = 0;
     MatrixBlock_StartClip(&o->anim, &o->anim);

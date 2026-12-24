@@ -46,3 +46,7 @@ Act80286254::Act80286254(Character *a) : Activity(a, 0xd0) {
     fn_80159b1c(0x7a, (&a->pos.x));
     fn_8020468c(D_803af484, 0x1d, (&a->pos.x));
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Animation, sizeof(Animation) == sizeof(Shared_AnimPlayer));

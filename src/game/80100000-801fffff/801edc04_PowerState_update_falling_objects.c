@@ -26,7 +26,7 @@ extern u32 D_8038ca98[];
 extern char sda_m6630;
 extern u8 fn_802850a4(Fallers *);
 extern float Rng_float(char *);
-extern void Drop__7FallersFP5Actor(Fallers *, Character *);
+extern void Drop__7FallersFP9Character(Fallers *, Character *);
 extern u8 Update__7FallersFv(Fallers *);
 void PowerState_update_falling_objects(PowerState *o) {
     o->delay = o->delay - D_80360434.step;
@@ -48,7 +48,7 @@ void PowerState_update_falling_objects(PowerState *o) {
             found = 1;
             o->delay = 0.15f * Rng_float(&sda_m6630);
             o->dropCount++;
-            Drop__7FallersFP5Actor(&D_80455130, e);
+            Drop__7FallersFP9Character(&D_80455130, e);
             break;
         }
         if (!found) o->f7c.b0 = 1;

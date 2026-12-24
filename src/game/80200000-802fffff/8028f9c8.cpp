@@ -206,3 +206,7 @@ extern "C" void fn_8028f9c8(O *o, const Q *q, int idx, float a) {
         cnt++;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Q, AT(Q, x14, Shared_Character, pos) && AT(Q, x188, Shared_Character, anim.skeleton) && AT(Q, x18c, Shared_Character, anim.bone_matrices));

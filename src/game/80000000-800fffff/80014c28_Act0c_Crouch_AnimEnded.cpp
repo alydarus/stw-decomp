@@ -4,16 +4,15 @@
 #include "match/ctx.h"
 
 #include "match/G2/act3.h"
-struct Act { ActivityData base; };
-extern "C" void Act0c_Crouch_AnimEnded(Act *a) {
-    int st = a->base.owner->anim.clip_id;
+extern "C" void Act0c_Crouch_AnimEnded(ActivityData *a) {
+    int st = a->owner->anim.clip_id;
     if (!Rng_int(&gRnd, 3)) {
         unsigned char ok = 0;
         while (!ok) {
             st = Rng_int(&gRnd, 1) + 0x77;
-            if (HASANIM(a->base.owner, st)) ok = 1;
+            if (HASANIM(a->owner, st)) ok = 1;
         }
     }
-    loop(a->base.owner, st);
-    rewind(a->base.owner);
+    loop(a->owner, st);
+    rewind(a->owner);
 }

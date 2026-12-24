@@ -39,9 +39,11 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct V3 { f32 x, y, z, q; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} V3 operator*(f32 k) const { return V3(x * k, y * k, z * k); } };
-inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
-struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} V4(const V3 &v, f32 d) : x(v.x), y(v.y), z(v.z), w(d) {} };
+struct OwnV3 { f32 x, y, z, q; OwnV3() {} OwnV3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} OwnV3 operator*(f32 k) const { return OwnV3(x * k, y * k, z * k); } };
+inline OwnV3 operator+(const OwnV3 &a, const OwnV3 &b) { return OwnV3(a.x + b.x, a.y + b.y, a.z + b.z); }
+struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c, f32 d) : x(a), y(b), z(c), w(d) {} V4(const OwnV3 &v, f32 d) : x(v.x), y(v.y), z(v.z), w(d) {} };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct RGBA { u8 r, g, b, a; };
 struct LC {
     RGBA c0, c1;
@@ -54,7 +56,7 @@ struct LC {
 typedef f32 Mtx[3][4];
 struct M64 { Mtx m; f32 pad[4]; };
 struct E;
-struct Q {
+struct Skeleton {
     u8 pad0[4];
     int bone_count;
     int file_count;
@@ -64,22 +66,9 @@ struct Q {
     u8 bone_map[0x23];
 };
 struct E { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 pad2[0xb]; s8 b3c; };
-struct O {
-    char pad[0x14];
-    V3 pos;
-    char pad2[0x188 - 0x24];
-    Q *skeleton;
-    M64 *bone_matrices;
-    char pad3[0x1ac - 0x190];
-    int anim_id;
-    char pad4[0x5f4 - 0x1b0];
-    int weapon_kind;
-};
 struct T {
-    int a;
-    O *o;
-    char pad[8];
-    O *target;
+    ActivityData base;
+    Character *target;
     char pad2[8];
     f32 f1c;
     char pad3[8];
@@ -99,16 +88,16 @@ extern BIG D_8035a138;
 extern "C" {
 void fn_8028bbe0(void *, V4 *, f32);
 void FlashLight_Start(void *, V4 *, V4 *, int, f32, f32);
-int fn_80275374(void *, int, f32, O *, LC *);
+int fn_80275374(void *, int, f32, Character *, LC *);
 void WeaponVolume_world_points_single(int *, f32 *, Mtx *);
 void WeaponVolume_world_points(int *, int, f32 *, Mtx *);
 void fn_800dff4c(void *, f32 *, f32);
 void fn_8021d4f4(void *, V4 *, int, int, int, V4 *);
-void fn_80200ee4(void *, O *);
+void fn_80200ee4(void *, Character *);
 }
-static inline Mtx *getm(O *o, int j) {
+static inline Mtx *getm(Character *o, int j) {
     Mtx *m;
-    Q *q = o->skeleton;
+    Skeleton *q = o->anim.skeleton;
     if (q == 0) {
         m = &D_80454bc0;
     } else {
@@ -116,22 +105,22 @@ static inline Mtx *getm(O *o, int j) {
         u8 idx = sj;
         if (sj < 0x23) idx = q->bone_map[sj];
         if (idx >= q->bone_count) idx = q->bone_map[0];
-        m = &o->bone_matrices[idx].m;
+        m = &((M64 *)o->anim.bone_matrices)[idx].m;
     }
     return m;
 }
-static inline void bone(O *o, f32 *mm) {
-    E *e = o->skeleton->anim_data[o->anim_id];
+static inline void bone(Character *o, f32 *mm) {
+    E *e = o->anim.skeleton->anim_data[o->anim.clip_id];
     int k = e->lo == 1 ? e->b3c : 0x3c;
     if (k == 0x3c) WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
     else WeaponVolume_world_points(&o->weapon_kind, k, mm, getm(o, D_80351b98[k]));
 }
 extern "C" void fn_80287b88(T *t) {
-    switch (t->o->weapon_kind) {
+    switch (t->base.owner->weapon_kind) {
     case 0:
     case 0x19: {
         f32 w; /* unset, see header */
-        V4 a((t->o->pos + t->target->pos) * sda13_m7b08, w);
+        V4 a(((*(OwnV3 *)&t->base.owner->pos) + (*(OwnV3 *)&t->target->pos)) * sda13_m7b08, w);
         a.y += 1.0f;
         fn_8028bbe0(D_80455eec, &a, t->f1c);
         {
@@ -146,12 +135,12 @@ extern "C" void fn_80287b88(T *t) {
         static LC lc(ka, kb);
         f32 mm[16];
         t->targetSlot = fn_80275374(g_world + 0x134, 5, -1.0f, t->target, &lc);
-        bone(t->o, mm);
+        bone(t->base.owner, mm);
         fn_800dff4c(D_8038d9e0, mm, 1.0f);
         {
             f32 w; /* unset, see header */
             V4 p0(mm[0], mm[1], mm[2], mm[3]);
-            V3 dir(mm[8] - mm[0], mm[9] - mm[1], mm[10] - mm[2]);
+            OwnV3 dir(mm[8] - mm[0], mm[9] - mm[1], mm[10] - mm[2]);
             V4 d(dir, w);
             f32 inv = 1.0f / My_sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
             d.x *= inv;
@@ -165,7 +154,7 @@ extern "C" void fn_80287b88(T *t) {
         t->b31 = 0x10;
         break;
     case 3:
-        fn_80200ee4(&D_803d6c24[1], t->o);
+        fn_80200ee4(&D_803d6c24[1], t->base.owner);
         break;
     }
 }

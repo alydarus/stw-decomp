@@ -2,11 +2,10 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 extern char D_8031BB80[];
-typedef struct Act { ActivityData base; } Act;
-void __dt__8ActivityFv(Act *, int);
-Act *Act60_GiveOrderToFire_dtor(Act *a) {
+void __dt__8ActivityFv(ActivityData *, int);
+ActivityData *Act60_GiveOrderToFire_dtor(ActivityData *a) {
     if (a != NULL) {
-        a->base.vtbl = D_8031BB80;
+        a->vtbl = D_8031BB80;
         __dt__8ActivityFv(a, 0);
     }
     return a;

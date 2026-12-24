@@ -6,11 +6,10 @@
 //CPP
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
-struct F8 { u8 a0:1, a1:1, a2:1, a3:1, a4:1, a5:1, a6:1, a7:1; };
-struct Character { char pad[0x24c]; F8 f24c; F8 f24d; };
 struct Effect { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); };
-struct Ent_MOCAP_ENTITY { char pad[0x20]; u32 trigger_target; u32 arr[4]; char pad2[0x10]; Effect *effect; F8 b48; };
+struct Ent_MOCAP_ENTITY { char pad[0x20]; u32 trigger_target; u32 arr[4]; char pad2[0x10]; Effect *effect; Bits8 b48; };
 extern char D_8035b330[];
 extern Ent_MOCAP_ENTITY *sda13_m6040;
 extern "C" {
@@ -28,8 +27,8 @@ extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
         if (t->trigger_target) EntityManager_trigger(D_8035b330, t->trigger_target, t);
         fn_8015aa6c();
         sda13_m6040 = t;
-        t->b48.a0 = 1;
-        t->b48.a1 = 1;
+        t->b48.b0 = 1;
+        t->b48.b1 = 1;
         fn_80066840(t);
     } else {
         u32 i;
@@ -37,9 +36,9 @@ extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
             if (t->arr[i]) {
                 Character *p = (Character *)EntityManager_get_entity_mapped(D_8035b330, t->arr[i])->vf0b0();
                 if (p) {
-                    p->f24c.a1 = 1;
-                    p->f24c.a4 = 1;
-                    p->f24d.a3 = 1;
+                    p->activity.data.flags.half.f1 = 1;
+                    p->activity.data.flags.half.f4 = 1;
+                    p->activity.data.flags.half.f11 = 1;
                 }
             }
         }
@@ -47,8 +46,8 @@ extern "C" void fn_8028e684(Ent_MOCAP_ENTITY *t) {
         FileStream_CloseAll();
         if (t->effect) t->effect->v5();
         if (sda13_m6040 == t) sda13_m6040 = 0;
-        t->b48.a0 = 0;
-        t->b48.a1 = 0;
+        t->b48.b0 = 0;
+        t->b48.b1 = 0;
         Entity_remove_from_update_list(t);
     }
 }

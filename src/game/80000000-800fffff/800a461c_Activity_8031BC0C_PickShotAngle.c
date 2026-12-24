@@ -2,7 +2,8 @@
 /* Shots of the bow activities (constructor 800a3e3c): one arrow per target first (800a4300), then the rest at a random yaw
  * within 30 degrees of base_yaw (800a461c, 800a4498). */
 #include "match/ctx.h"
-typedef struct O { char p[0x18]; unsigned shots_done; char p1c[8]; float base_yaw; float shot_yaw; } O;
+#include "include/shared/character.h"
+typedef struct O { ActivityData base; char p10[0x18 - 0x10]; unsigned shots_done; char p1c[8]; float base_yaw; float shot_yaw; } O;
 extern char sda13_m6630;
 extern float Rng_float(char *);
 static inline int rndi(float q) {

@@ -6,11 +6,12 @@
 //CPP
 #include "match/ctx.h"
 
-struct V3 { f32 x, y, z, q; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} V3 operator*(f32 k) const { return V3(x * k, y * k, z * k); } };
-inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
-struct V4 { f32 x, y, z, w; V4() {} V4(const V3 &v, f32 d) : x(v.x), y(v.y), z(v.z), w(d) {} };
-struct O { char pad[0x14]; V3 pos; char pad2[0x5f4 - 0x24]; int s5f4; };
-struct T { int a; O *o; char pad[8]; O *p10; char pad2[0x14]; s32 voice_slot; s32 pad2c; s8 b30; };
+struct OwnV3 { f32 x, y, z, q; OwnV3() {} OwnV3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} OwnV3 operator*(f32 k) const { return OwnV3(x * k, y * k, z * k); } };
+inline OwnV3 operator+(const OwnV3 &a, const OwnV3 &b) { return OwnV3(a.x + b.x, a.y + b.y, a.z + b.z); }
+struct V4 { f32 x, y, z, w; V4() {} V4(const OwnV3 &v, f32 d) : x(v.x), y(v.y), z(v.z), w(d) {} };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
+struct T { ActivityData base; Character *p10; char pad2[0x14]; s32 voice_slot; s32 pad2c; s8 b30; };
 typedef struct { char d[0x750]; } E750;
 extern E750 D_803d6c24[3];
 struct SE { char pad[0x14]; char x14[4]; };
@@ -25,12 +26,12 @@ void Lights_TurnOff(void *, int);
 void fn_802755d0(void *, s32 *);
 void fn_80222f54(void *, V4 *, int, int, f32);
 void SceneLighting_RestoreColour(void *);
-void SpriteEffectsManager_StartDust_8019740c(void *, V3 *);
-void SpriteEffectsManager_StartImpact_80197bb0(void *, V3 *);
+void SpriteEffectsManager_StartDust_8019740c(void *, OwnV3 *);
+void SpriteEffectsManager_StartImpact_80197bb0(void *, OwnV3 *);
 void fn_80200fe8(void *);
 }
 extern "C" void fn_80288158(T *t) {
-    switch (t->o->s5f4) {
+    switch (t->base.owner->weapon_kind) {
     case 0:
     case 0x19:
         Stop__9ParticlesFv(D_80455eec);
@@ -43,15 +44,15 @@ extern "C" void fn_80288158(T *t) {
         fn_802755d0(g_world + 0x134, &t->voice_slot);
         if (t->p10) {
             f32 w;
-            V4 v((t->o->pos + t->p10->pos) * sda13_m7b04, w);
+            V4 v(((*(OwnV3 *)&t->base.owner->pos) + (*(OwnV3 *)&t->p10->pos)) * sda13_m7b04, w);
             fn_80222f54(g_world + 0x188, &v, 7, 0, 1.0f);
         }
         break;
     case 2: {
         int i;
-        V3 *q;
+        OwnV3 *q;
         SceneLighting_RestoreColour(&D_8038d9e0);
-        q = &t->p10->pos;
+        q = &(*(OwnV3 *)&t->p10->pos);
         SpriteEffectsManager_StartDust_8019740c(sda13_m6a54, q);
         for (i = 0; i < 2; i++) SpriteEffectsManager_StartImpact_80197bb0(sda13_m6a54, q);
         break;

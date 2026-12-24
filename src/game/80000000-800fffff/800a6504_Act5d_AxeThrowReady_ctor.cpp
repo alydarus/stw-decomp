@@ -1,4 +1,4 @@
-/* 800a6504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__19Act5d_AxeThrowReadyFP9Character */
+/* 800a6504 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G2 func __ct__19Act5d_AxeThrowReadyFP5Owner */
 //CPP
 #include "include/shared/character.h"
 extern "C" void ActorAnimView_CaptureBlendPose(AnimPlayer *);

@@ -11,25 +11,24 @@
 /* destructor: slot +0x8 of the activity vtable 0x803239d4. The constructor 0x801542ac installs that vtable and stores the activity id 0x9e at +8;
    Hydra: hydra2.cpp (text at 0x80323858) holds the head table 0x80155e18 these activities use. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-struct Quad { f32 x, y, z, w; };
 
 struct Arena_801545f4 {
     char pad0[0xcc];
-    Quad xcc[16];
+    V4 xcc[16];
     f32 x1cc[8];
     f32 x1ec[8];
 };
 
 struct Act_801545f4 {
-    char pad0[0xc];
-    void *vtbl;
+    ActivityData base;
     s8 head;
 };
 
 extern "C" {
 extern char D_803239d4[];
-extern Quad D_803a8a1c;
+extern V4 D_803a8a1c;
 extern f32 sda_m7e24;
 extern f32 sda_m7e28;
 Act_801545f4 *__dt__8ActivityFv(Act_801545f4 *a, int del);
@@ -52,7 +51,7 @@ static inline void restore_slot(Arena_801545f4 *ar, s8 k)
 extern "C" Act_801545f4 *Act9e_Hydra158_dtor(Act_801545f4 *a)
 {
     if (a != 0) {
-        a->vtbl = D_803239d4;
+        a->base.vtbl = D_803239d4;
         s8 k = a->head;
         restore_slot(fn_80155e18(), k);
         __dt__8ActivityFv(a, 0);

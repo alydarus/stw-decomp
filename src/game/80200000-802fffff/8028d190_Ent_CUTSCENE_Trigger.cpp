@@ -7,9 +7,8 @@
 //CPP
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 #include "include/entity_iface_803145bc.h"
+#include "include/shared/character.h"
 
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
-struct Character { char p0[0x233]; Bits flags233; };
 struct World {
     char p0[8];
     Character *player;

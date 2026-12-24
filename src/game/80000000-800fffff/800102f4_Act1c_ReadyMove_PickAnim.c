@@ -1,6 +1,7 @@
 /* 800102f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act1c_ReadyMove_PickAnim */
 #include "match/ctx.h"
-typedef struct { char p0[0x14]; int x14; } O;
+#include "include/shared/character.h"
+typedef struct { ActivityData base; char p10[0x14 - 0x10]; int x14; } O;
 extern float fabsf_ptr(float *);
 int Act1c_ReadyMove_PickAnim(O *o, float a) {
     if (o->x14 == 1) {

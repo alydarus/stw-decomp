@@ -29,3 +29,10 @@ struct Activity_8031C08C : Activity {
     }
 };
 extern "C" Activity_8031C08C *Activity_8031C08C_dtor(Activity_8031C08C *p) { p->Activity_8031C08C::~Activity_8031C08C(); return p; }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Tm, AT(Tm, d, Shared_AnimPlayer, rows));
+SAME_LAYOUT(E, AT(E, tm, Shared_Character, anim) && AT(E, anim_frame, Shared_Character, anim.frame) && AT(E, anim_time, Shared_Character, anim.time) &&
+    AT(E, anim_rate, Shared_Character, anim.speed) && AT(E, anim_id, Shared_Character, anim.clip_id) && AFTER(E, anim_id, Shared_Character, anim.flags) &&
+    AFTER(E, pad4, Shared_Character, flags23a));

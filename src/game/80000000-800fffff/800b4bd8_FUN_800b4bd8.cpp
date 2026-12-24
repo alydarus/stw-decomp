@@ -125,3 +125,11 @@ void Activity_8031C0B4::Update() {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, set, Shared_AnimPlayer, skeleton) && AT(AnimPlayer, frame, Shared_AnimPlayer, frame) && AT(AnimPlayer, time, Shared_AnimPlayer, time) &&
+    AT(AnimPlayer, speed, Shared_AnimPlayer, speed) && AT(AnimPlayer, loopStart, Shared_AnimPlayer, loop_start) && AT(AnimPlayer, loopEnd, Shared_AnimPlayer, loop_length) &&
+    AT(AnimPlayer, loopEndFrame, Shared_AnimPlayer, loop_end_frame) && AT(AnimPlayer, id, Shared_AnimPlayer, clip_id) && AT(AnimPlayer, flags, Shared_AnimPlayer, flags));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, x2, Shared_ActivityData, x2) && AT(Activity, owner, Shared_ActivityData, owner) &&
+    AT(Activity, id, Shared_ActivityData, id));

@@ -33,3 +33,9 @@ Actb8_Thrown::~Actb8_Thrown() {
     owner->flags5d0.b4 = 0;
     owner->flags234.b7 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, flags233, Shared_Character, flags233) && AT(Character, flags234, Shared_Character, flags234) && AT(Character, flags236, Shared_Character, flags236) &&
+    AT(Character, flags5d0, Shared_Character, flags5d0));
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));

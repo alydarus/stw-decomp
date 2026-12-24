@@ -154,3 +154,7 @@ extern "C" void fn_8028d224(Cutscene *t)
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, activity_flags, Shared_Character, activity));

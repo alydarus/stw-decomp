@@ -33,3 +33,8 @@ Activity_80318234 *Act39_FallLoop_dtor(Activity_80318234 *self) {
     }
     return self;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Activity_80318234, AT(Activity_80318234, flags, Shared_ActivityData, flags.all) && AT(Activity_80318234, pad2, Shared_ActivityData, x2) && AT(Activity_80318234, owner, Shared_ActivityData, owner) &&
+    AT(Activity_80318234, id, Shared_ActivityData, id) && AT(Activity_80318234, vtbl, Shared_ActivityData, vtbl));

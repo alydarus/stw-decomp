@@ -36,3 +36,8 @@ void Entity_8033FC90::Trigger() {
         Forward(this);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Entity, sizeof(Entity) == sizeof(Shared_Entity));
+SAME_LAYOUT(Character, AT(Character, player, Shared_Character, progress));

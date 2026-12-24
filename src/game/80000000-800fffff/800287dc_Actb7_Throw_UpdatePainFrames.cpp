@@ -46,3 +46,7 @@ extern "C" void Actb7_Throw_UpdatePainFrames(Watch *w)
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Watch, AT(Watch, actor, Shared_ActivityData, owner));

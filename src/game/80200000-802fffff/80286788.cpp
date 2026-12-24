@@ -373,3 +373,20 @@ extern "C" void fn_80286788(T *t) {
         break;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Msgs, AT(Msgs, slot, Shared_MsgRing, slot) && AT(Msgs, pending, Shared_MsgRing, posted_types) && AT(Msgs, live, Shared_MsgRing, live) &&
+    AT(Msgs, write, Shared_MsgRing, write) && sizeof(Msgs) == sizeof(Shared_MsgRing));
+SAME_LAYOUT(Mgr, AT(Mgr, on, Shared_CombatManager, active) && AT(Mgr, m, Shared_CombatManager, ring));
+SAME_LAYOUT(Tm, AT(Tm, d, Shared_AnimPlayer, rows));
+SAME_LAYOUT(Act, AT(Act, f0, Shared_ActivityData, flags) && AT(Act, f1, Shared_ActivityData, flags.byte.lo));
+SAME_LAYOUT(O, AT(O, h4, Shared_Character, x4) && AT(O, uid, Shared_Character, uid) && AT(O, pos, Shared_Character, pos) &&
+    AT(O, progress, Shared_Character, progress) && AT(O, power, Shared_Character, power) && AT(O, char_type, Shared_Character, char_type) &&
+    AT(O, tm, Shared_Character, anim) && AT(O, skeleton, Shared_Character, anim.skeleton) && AT(O, bone_matrices, Shared_Character, anim.bone_matrices) &&
+    AT(O, n, Shared_Character, anim.frame) && AT(O, anim_time, Shared_Character, anim.time) && AT(O, animSpeed, Shared_Character, anim.speed) &&
+    AT(O, v1a0, Shared_Character, anim.loop_start) && AT(O, v1a4, Shared_Character, anim.loop_length) && AT(O, n2, Shared_Character, anim.loop_end_frame) &&
+    AT(O, anim_id, Shared_Character, anim.clip_id) && AT(O, f1b0, Shared_Character, anim.flags) && AT(O, f23b, Shared_Character, flags23b) &&
+    AT(O, act, Shared_Character, activity) && AT(O, f30c, Shared_Character, state30c) && AT(O, combat_mgr, Shared_Character, combat_mgr) &&
+    AT(O, weapon_kind, Shared_Character, weapon_kind));
+SAME_LAYOUT(T, AT(T, pad, Shared_ActivityData, x2) && AT(T, o, Shared_ActivityData, owner));

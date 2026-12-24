@@ -1,6 +1,6 @@
 /* 80025044 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatActivity_PlaySwingSound */
 #include "match/ctx.h"
-typedef struct { char p[4]; void *x4; } O;
+#include "include/shared/character.h"
 extern void *sda_m7708;
 extern char D_803af484[];
 extern unsigned fn_8015b00c(void *);
@@ -18,9 +18,9 @@ static inline int snd1(unsigned k) {
     }
     return v;
 }
-void CombatActivity_PlaySwingSound(O *o) {
-    unsigned k = fn_8015b00c(o->x4);
-    void *p = o->x4;
+void CombatActivity_PlaySwingSound(ActivityData *o) {
+    unsigned k = fn_8015b00c(((void *)o->owner));
+    void *p = ((void *)o->owner);
     if (p != sda_m7708) {
         fn_80159fc0(snd1(k), p);
     } else {

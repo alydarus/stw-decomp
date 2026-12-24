@@ -80,3 +80,12 @@ extern "C" void fn_80287854(S *s) {
     }
     fn_8028801c(s);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Body, AT(Body, power, Shared_Character, power));
+SAME_LAYOUT(CombatManager, AT(CombatManager, x0, Shared_CombatManager, active) && AT(CombatManager, owner, Shared_CombatManager, owner) && AT(CombatManager, navigator, Shared_CombatManager, navigator) &&
+    AT(CombatManager, steering, Shared_CombatManager, steering));
+SAME_LAYOUT(Unit, AT(Unit, x4, Shared_Character, x4) && AT(Unit, uid, Shared_Character, uid) && AT(Unit, combat_mgr, Shared_Character, combat_mgr) &&
+    AT(Unit, group, Shared_Character, nearby.items) && AT(Unit, count, Shared_Character, nearby_count));
+SAME_LAYOUT(S, AT(S, x0, Shared_ActivityData, flags) && AT(S, owner, Shared_ActivityData, owner));

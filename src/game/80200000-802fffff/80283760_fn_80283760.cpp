@@ -36,7 +36,7 @@ extern char D_80455130[];
 void ActorAnimView_CaptureBlendPose(AnimPlayer *p);
 void MatrixBlock_StartClip(AnimPlayer *p, AnimPlayer *q);
 void fn_8028509c(char *arg0, s32 arg1);
-void DropGently__7FallersFP5Actor(int r3, int r4);
+void DropGently__7FallersFP9Character(int r3, int r4);
 int Update__7FallersFv(int r3);
 }
 
@@ -67,7 +67,7 @@ extern "C" void fn_80283760(T *t) {
             D_8038d9e0[t->x48].xe0 = 6.0f * t->x4c;
         if (t->x3c < 1.05f && !t->x50 && !t->x51) {
             fn_8028509c(D_80455130, (s32)t->activity.owner);
-            DropGently__7FallersFP5Actor((int)D_80455130, t->x18);
+            DropGently__7FallersFP9Character((int)D_80455130, t->x18);
             t->x50 = 1;
         }
         if (t->x50)

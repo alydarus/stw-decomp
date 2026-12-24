@@ -21,3 +21,8 @@ struct Act3a_Teeter : Activity {    /* vtable 0x8031820c */
     virtual ~Act3a_Teeter();
 };
 Act3a_Teeter::~Act3a_Teeter() { owner->hang_time = 2; }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, hang_time, Shared_Character, hang_time));
+SAME_LAYOUT(Activity, AT(Activity, flags, Shared_ActivityData, flags) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, id, Shared_ActivityData, id));

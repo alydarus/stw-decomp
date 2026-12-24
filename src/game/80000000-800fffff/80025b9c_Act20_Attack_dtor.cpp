@@ -32,3 +32,8 @@ Act20_Attack::~Act20_Attack() {
     owner->flags5d0.b4 = 0;
     owner->flags5d0.b3 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, attack_state, Shared_Character, health.attack_state) && AT(Character, flags5d0, Shared_Character, flags5d0));
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));

@@ -17,3 +17,7 @@ struct Mid_8031bc48 : Activity {
     }
 };
 extern "C" Mid_8031bc48 *__dt__17Activity_8031BC48Fv(Mid_8031bc48 *p, short unused) { p->Mid_8031bc48::~Mid_8031bc48(); return p; }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(O, AT(O, x, Shared_Character, progress) && AT(O, busy, Shared_Character, char_type) && AT(O, mode, Shared_Character, loaded));
