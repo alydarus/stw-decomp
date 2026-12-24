@@ -15,7 +15,7 @@ typedef struct { Col c; u8 x4; char p5[3]; M44 m; } Obj;
 typedef struct { int x0; int x4; } Pr;
 typedef struct Node { struct Node *x0; Obj *x4; Pr *x8; } Node;
 typedef struct { Node *x0; char p4[8]; } NL;
-typedef struct { void *x0; char p4[0xc]; void *x10; char p14[4]; u8 x18; char p19; u8 x1a; char p1b; } TE;
+typedef struct { void *positions; char p4[0xc]; void *uv; char p14[4]; u8 has_positions; char p19; u8 has_uv; char p1b; } TE;
 typedef struct { u8 f80 : 1; u8 f40 : 1; u8 f20 : 1; u8 rest : 5; } BF;
 typedef struct { char p0[0x84]; int text_id; float size; u8 r, g, b, a; float x; float y; float z; char p9c[4]; int width; int time; BF flags; } Pan;
 typedef struct { char p0[0x116]; u8 x116; u8 x117; u8 x118; u8 x119; } Fl;
@@ -164,9 +164,9 @@ void Renderer_DrawSortedMaterials(void) {
         }
         if (*pv == 0) e = &sda_m7428[sda_m7424 - 1];
         else e = &sda_m7428[(((char *)*pv - D_803669c4) / 32) - 4];
-        if (e->x1a) t1 = e->x10;
+        if (e->has_uv) t1 = e->uv;
         else t1 = 0;
-        if (e->x18) t0 = e->x0;
+        if (e->has_positions) t0 = e->positions;
         else t0 = 0;
         GXClearVtxDesc();
         GXSetVtxAttrFmt(0, 9, 1, 3, 0);

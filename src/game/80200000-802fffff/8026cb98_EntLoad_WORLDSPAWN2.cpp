@@ -50,7 +50,7 @@ struct Rec {
     int fog_r, fog_g, fog_b;
     int base_r, base_g, base_b, base_a;
     int xa8;
-    f32 xac, xb0, xb4, xb8;
+    f32 cloud_height, cloud_scale, cloud_speed, cloud_angle;    /* 800ee1ec */
     int show_radar;
 };
 
@@ -97,8 +97,8 @@ extern "C" void *fn_8026cb98(Self *self, Ctx *ctx)
     ctx->fog_colour.set(rec->fog_r, rec->fog_g, rec->fog_b, 0x80);
     ctx->fog = MinIntRef((s32)rec->fog, 1000);
     ctx->base.set(rec->base_r, rec->base_g, rec->base_b, rec->base_a);
-    rec->xb0 *= 1600.0f;
-    EntLoad_TYPE_85_helper2(rec->xac, rec->xb0, rec->xb4, rec->xb8);
+    rec->cloud_scale *= 1600.0f;
+    EntLoad_TYPE_85_helper2(rec->cloud_height, rec->cloud_scale, rec->cloud_speed, rec->cloud_angle);
     Rgba c = { rec->text_r, rec->text_g, rec->text_b, 0x80 };
     self->text_colour = c;
     EntLoad_TYPE_85_helper3(sda_m7504->radar, rec->show_radar != 0);
