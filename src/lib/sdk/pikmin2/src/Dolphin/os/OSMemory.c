@@ -24,7 +24,7 @@ static u32 OSGetPhysicalMemSize()
  * @note Address: N/A
  * @note Size: 0xC
  */
-static u32 OSGetConsoleSimulatedMemSize()
+u32 OSGetConsoleSimulatedMemSize()
 {
 	return *(u32*)(OSPhysicalToCached(0xF0));
 }
