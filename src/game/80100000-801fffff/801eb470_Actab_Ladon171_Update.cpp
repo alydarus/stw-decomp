@@ -66,7 +66,7 @@ struct O : Character {
 struct S {
     ActivityData base; T *target; f32 time; char p18[4]; f32 pitch; f32 roll; f32 yaw; Bits8 f28;
 };
-struct D { char p[0x28]; f32 length; };    /* flight path; time runs up to length */
+struct D { char p[0x28]; f32 end_time; };    /* the curve of HermiteSegment_Evaluate 8018af80 */
 extern "C" {
 extern f32 D_80360434[];
 extern D D_803cc81c;
@@ -122,7 +122,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
         return;
     }
     s->time = s->time + D_80360434[1];
-    near = s->time >= D_803cc81c.length;
+    near = s->time >= D_803cc81c.end_time;
     HermiteSegment_Evaluate(&D_803cc81c, &a, &s->time);
     FlightCurve_get_point(&D_803cc81c, &b, &s->time);
     pitch = 0.0f;

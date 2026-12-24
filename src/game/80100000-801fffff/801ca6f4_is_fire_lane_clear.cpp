@@ -27,7 +27,7 @@ struct V4 {
 };
 struct S_80071c04 {
     u8 pad0[0x100];
-    void *x100;
+    void *head;      /* characters in the cell, CellLink */
 };
 struct V4_801ca6f4 : V4 {
     V4_801ca6f4() {}
@@ -57,12 +57,12 @@ int bone_count;
 char p8[0x624 - 8];
 s8 bone_map;
 char p625[8];
-u8 x62d;
+u8 bone_map9;
 };
 struct Character;
 struct Hit_801ca6f4 {
 char p0[0x14];
-f32 x14;
+f32 fraction;    /* of the ray */
 char p18[0x20 - 0x18];
 };
 
@@ -95,7 +95,7 @@ static inline int curIdx(Skeleton *p) {
     u8 i;
     if (!p) i = 0;
     else {
-        i = p->x62d;
+        i = p->bone_map9;
         if (i >= p->bone_count) i = p->bone_map;
     }
     return (s8)i;
@@ -171,7 +171,7 @@ extern "C" u8 is_fire_lane_clear(Character *self, f32 th, f32 ang, Character *ta
         d *= range;
         if (Grid_RayNearestHit(D_80478748, &p, &d, 0.5f, &hit, 1, 0)) {
             f32 hd;
-            hd = hit.x14 * range;
+            hd = hit.fraction * range;
             if (hd * hd < dv.x * dv.x + dv.y * dv.y + dv.z * dv.z) {
                 *out = hd;
                 return 0;
@@ -184,7 +184,7 @@ extern "C" u8 is_fire_lane_clear(Character *self, f32 th, f32 ang, Character *ta
     q.z = p.z + fwd.z;
     Grid_GetCellsInRadius(D_80478748, &q, 5.5f, list, 9, &cnt);
     for (i = 0; i < cnt; i++) {
-        for (e = static_cast<Character *>(list[i]->x100); e; e = e->link.next) {
+        for (e = static_cast<Character *>(list[i]->head); e; e = e->link.next) {
             if (e == self) {
                 continue;
             }

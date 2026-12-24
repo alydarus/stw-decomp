@@ -20,10 +20,10 @@ struct Box { V4 a, b; };
 struct Ent { Box box; u16 t0, dur; };
 struct Def { char p0[8]; f32 lo[4]; f32 hi[3]; char p24[4]; int mode; char p2c[0x34 - 0x2c]; int loops; char p38[4]; int nent; Ent *ent; };
 template <class T, int N> struct Arr { T s[N]; T &operator[](int i) { return s[i]; } };
-struct Pd { Arr<V4, 16> pos; Arr<Col, 16> c0; Arr<Col, 16> c1; Arr<u8, 16> x180; };
+struct Pd { Arr<V4, 16> pos; Arr<Col, 16> c0; Arr<Col, 16> c1; Arr<u8, 16> angle; };
 struct Buf { Pd *d; char p4[2]; u16 idx; };
 struct Slot { u16 t, end; void set(u16 a, u16 b) { t = a; end = a + b; } };
-struct Frm { V3 p; Col c0; Col c1; u8 x18; char p19[7]; };
+struct Frm { V3 p; Col c0; Col c1; u8 angle; char p19[7]; };
 struct Src { char p0[0xc]; Def *defs; u16 *map; Frm *frm; Def *GetDef(u16 i) { return &defs[i]; } };
 struct Ctx { f32 a, b, c, d, e, f, g; int h;
     Ctx() {}
@@ -36,10 +36,12 @@ struct Rng { int a; };
 static inline u32 KeyTime(Slot *s, u16 &t) { t = s->t; return (u32)t << 16 | s->end; }
 static inline u32 Key(Slot *s) { return ((u32)s->t << 16 | s->end); }
 static inline int Round(f32 x) { return x >= 0.0f ? (int)(0.5f + x) : (int)(x - 0.5f); }
+/* Names: ParticleEmitter_IsEmissionDue 801a75e8 counts next_emission and the pause between two bursts down; ParticleEmitter_Start
+   801a6be0 sets the points and the chain; angle as in 801a89a8 */
 struct P {
-    int cnt; char p4; u8 x5; char p6[2]; s16 free; s16 cur; char pc[4]; int idx; V3 pos; s16 nslot; s16 live; f32 alpha;
-    char p2c[0x34 - 0x2c]; f32 x34, x38, x3c; char p40[4]; s16 x44; char p46[0x52 - 0x46];
-    Arr<Slot, 16> slot; char p92[2]; Arr<Buf *, 16> buf; char pd4[4]; int x0d8; int x0dc; void *obj; char pe4[4]; void *xe8;
+    int cnt; char p4; u8 stopped; char p6[2]; s16 free; s16 cur; char pc[4]; int idx; V3 pos; s16 nslot; s16 live; f32 alpha;
+    char p2c[0x34 - 0x2c]; f32 next_emission, pause, pause_left; char p40[4]; s16 emitted; char p46[0x52 - 0x46];
+    Arr<Slot, 16> slot; char p92[2]; Arr<Buf *, 16> buf; char pd4[4]; int first_point; int points; void *obj; char pe4[4]; void *prev;
 };
 extern "C" f32 sda13_m7528;
 extern "C" Rng sda13_m6630;
@@ -60,13 +62,13 @@ u8 ParticleEmitter_Update(P *p, Src *s, int *cnt, Ctx *ctx, u8 full, f32 dt)
 {
     Def *def = s->GetDef(p->idx);
     u8 ret;
-    bool go = p->x5 == 0 && ParticleEmitter_IsEmissionDue(p, dt * sda13_m7528);
+    bool go = p->stopped == 0 && ParticleEmitter_IsEmissionDue(p, dt * sda13_m7528);
     (*cnt)++;
-    if (p->x5 == 0 && go) {
+    if (p->stopped == 0 && go) {
         int n;
         bool ok;
         int j;
-        if (def->mode != 2) n = 1; else n = p->x0dc;
+        if (def->mode != 2) n = 1; else n = p->points;
         ok = p->live < p->nslot;
         for (j = 0; j < n && ok; j++) {
             int k = 0;
@@ -105,15 +107,15 @@ u8 ParticleEmitter_Update(P *p, Src *s, int *cnt, Ctx *ctx, u8 full, f32 dt)
                     Extent_AddBox(ctx, &bx);
                 }
                 if (j == 0 || def->mode == 2) {
-                    if (++p->cur >= p->x0d8 + p->x0dc) p->cur = p->x0d8;
+                    if (++p->cur >= p->first_point + p->points) p->cur = p->first_point;
                 }
                 p->live++;
             }
         }
         if (def->mode == 2) {
-            p->x34 = sda2_m5110;
-            p->x44 = 0;
-            p->x3c = p->x38;
+            p->next_emission = sda2_m5110;
+            p->emitted = 0;
+            p->pause_left = p->pause;
         }
     }
     {
@@ -137,7 +139,7 @@ u8 ParticleEmitter_Update(P *p, Src *s, int *cnt, Ctx *ctx, u8 full, f32 dt)
                 }
                 if (full) {
                     b->d->pos[b->idx].w = f->p.w;
-                    b->d->x180[b->idx] = f->x18;
+                    b->d->angle[b->idx] = f->angle;
                     { Col &c = b->d->c0[b->idx]; c.r = f->c0.r; c.g = f->c0.g; c.b = f->c0.b; c.a = f->c0.a; }
                     { Col c = f->c1; c.a = Round(c.a * p->alpha); b->d->c1[b->idx] = c; }
 
@@ -155,8 +157,8 @@ u8 ParticleEmitter_Update(P *p, Src *s, int *cnt, Ctx *ctx, u8 full, f32 dt)
         }
     }
     ret = 1;
-    if (p->x5 != 0 && p->live == 0) ret = 0;
-    else if (def->mode == 1 && p->xe8 == 0) {
+    if (p->stopped != 0 && p->live == 0) ret = 0;
+    else if (def->mode == 1 && p->prev == 0) {
         if (p->obj) IndexArray_SwapRandomPair(p->obj);
     }
     return ret;

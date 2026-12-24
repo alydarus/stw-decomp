@@ -62,7 +62,7 @@ struct W {
     virtual void s0(); virtual void s1(); virtual void s2(); virtual u8 v3(); virtual void v4(); virtual void v5(); virtual void v6();
     virtual u8 Trace(const V4 *from, const V4 *to, V4 *hit, V4 *plane);
 };
-struct C { char p[0x60]; W *x60; };
+struct C { char p[0x60]; W *probe; };
 struct Arm {
     V4 dir; f32 len, up;
     void At(const V4 &p, V4 &r) const { r = dir * len + p; r.y = up + p.y; }
@@ -86,14 +86,14 @@ extern "C" f32 LeashEye_limit_turn_by_collision(const O *o, const V4 *p, const V
     V4 pb;
     o->pos_arm.At(*p, pb);
     f32 dist = (pb - pa).Mag();
-    if (o->camera->x60->Trace(p, q, &hit, &plane)) {
+    if (o->camera->probe->Trace(p, q, &hit, &plane)) {
         f32 khit = dist / (o->pos - hit).Mag();
         angle *= Clamp(khit, 0.001f, 20.0f);
         Arm b = o->arm;
         b.dir.RotY(angle);
         V4 pc, hit2;
         b.At(*p, pc);   /* ORIGINAL READS UNSET VALUE: pc.w, copied from the V4(x,y,z) result (0x801f45dc stfs f29,0x90(r1); f29 never written) */
-        if (CameraProbe_HitPlane(o->camera->x60, p, &pc, &plane, &hit2)) {
+        if (CameraProbe_HitPlane(o->camera->probe, p, &pc, &plane, &hit2)) {
             f32 khit2 = dist / (o->pos - hit2).Mag();
             angle *= Clamp(khit2, 0.001f, 20.0f);
         }
