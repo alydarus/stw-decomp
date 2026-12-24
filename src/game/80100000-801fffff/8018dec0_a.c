@@ -2,12 +2,7 @@
 /* GC 8018dda4 builds Rider with a sound handle. 8018def4/defc call 8018109c/8018ed10. Tables 8032e478 and 8032369c bracket removal from the FrameTask list. */
 #include "match/ctx.h"
 
-typedef struct {
-    int sample;
-    void *sound;
-    u8 flags;
-    void *channel;
-} Handle;
+#include "include/sound.h"
 
 typedef struct Rider {
     struct Rider *next;
@@ -15,13 +10,13 @@ typedef struct Rider {
     void (*call)(struct Rider *);
     void *vtable;
     u8 pad10[0x10];
-    Handle handle;
+    FxHandle handle;
     u8 pad30[0xb4 - 0x30];
 } Rider;
 
 extern Rider *gHead_80478c08;
 extern char D_8032E478[], D_8032369C[];
-void FxHandle_stop(Handle *);
+void FxHandle_stop(FxHandle *);
 void f1__1TFv(Rider *);
 
 Rider *__dt__5RiderFv(Rider *rider, short unused) {
@@ -29,7 +24,7 @@ Rider *__dt__5RiderFv(Rider *rider, short unused) {
         Rider **link;
 
         rider->vtable = D_8032E478;
-        if (rider->handle.sound) {
+        if (rider->handle.def) {
             FxHandle_stop(&rider->handle);
         }
         f1__1TFv(rider);

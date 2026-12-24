@@ -44,7 +44,7 @@ typedef struct SampleNode {
     u8 sound[0x14];             /* 0x04 AXARTSound */                                                       \
     u8 art3d[8];                /* 0x18 AXART3D, up to 0x40; the update writes the next five (802643a0) */  \
     f32 bearing, elevation;     /* 0x20 */                                                                  \
-    f32 attenuation;            /* 0x28 distance / min_distance / level */                                  \
+    f32 attenuation;            /* 0x28 min_distance / level */                                             \
     f32 pitch_shift;            /* 0x2c */                                                                  \
     int updated;                /* 0x30 */                                                                  \
     u8 x34[0x10];                                                                                           \
