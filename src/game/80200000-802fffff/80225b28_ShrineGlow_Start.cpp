@@ -24,15 +24,15 @@ struct BoxCorner {
     BoxCorner &operator=(const BoxCorner &v) { point = v.point; w = v.w; return *this; }
 };
 struct C4 { u8 r, g, b, a; };
-struct Buf { Vec4 pos[16]; Arr<u32, 16> x100; Arr<C4, 16> col; Arr<u8, 16> x180; };
+struct Buf { Vec4 pos[16]; Arr<u32, 16> uv; Arr<C4, 16> col; Arr<u8, 16> angle; };
 struct Handle {
     Buf *buf; u16 x4; u16 idx;
     void set_col(const C4 &c) { C4 &d = buf->col[idx]; d.r = c.r; d.g = c.g; d.b = c.b; d.a = c.a; }
     void set_pos(const Vec3 *p) { Vec4 &d = buf->pos[idx]; d.x = p->x; d.y = p->y; d.z = p->z; }
 };
 struct Emitter {
-    u8 x0; char p1[3]; int kind; int x8; int xc; int x10; u16 x14; char p16[2]; f32 x18; f32 x1c; Vec3 at; int x2c;
-    char p30[4]; f32 spin[2]; Handle *h[2]; char *x44; BoxCorner box; Vec3 size; char p64[4]; char x68[0xc]; const void *x74;
+    u8 ending; char p1[3]; int kind; int strength; int next_strength; int state; u16 start_size; char p16[2]; f32 duration; f32 time_left; Vec3 at; int index;
+    char p30[4]; f32 spin[2]; Handle *h[2]; char *store; BoxCorner box; Vec3 size; char p64[4]; char fade[0xc]; const void *sheet;
 };
 extern "C" {
 extern char D_803849c8[];
@@ -48,32 +48,32 @@ int ShrineGlow_Start(Emitter *o, const Vec3 *p, int kind, int a)
 {
     Handle *e;
     o->at = *p;
-    o->x0 = 0;
+    o->ending = 0;
     o->kind = kind;
-    o->xc = a;
-    o->x8 = a;
-    o->x14 = 0;
-    o->x10 = 1;
-    o->x18 = o->x1c = D_80339b84[o->x10];
-    DistanceFade_Update(o->x68, &o->at, D_803849c8 + 0x1c);
+    o->next_strength = a;
+    o->strength = a;
+    o->start_size = 0;
+    o->state = 1;
+    o->duration = o->time_left = D_80339b84[o->state];
+    DistanceFade_Update(o->fade, &o->at, D_803849c8 + 0x1c);
     o->box = BoxCorner(o->at.x - 4.0f, o->at.y - 4.0f, o->at.z - 4.0f);
     o->size.x = 8.0f;
     o->size.y = 8.0f;
     o->size.z = 8.0f;
     C4 cols[2] = { { 0x64, 0xc8, 0x64, 0x64 }, { 0x64, 0x64, 0xff, 0x64 } };
     const C4 &c = cols[kind];
-    const void *l = o->x74;
+    const void *l = o->sheet;
     u32 i;
     for (i = 0; i < 2; i++) {
         o->spin[i] = (u8)Rng_range(&sda_m6630, 0, 0xff);
         e = o->h[i];
-        PageTable_AddUse(o->x44 + 0xc, e);
+        PageTable_AddUse(o->store + 0xc, e);
         e->set_col(c);
         e->set_pos(&o->at);
         e->buf->pos[e->idx].w = 0.0f;
         u8 r = Rng_range(&sda_m6630, 0, 0xff);
-        e->buf->x180[e->idx] = r;
-        SpriteSheet_GetFrameRect(l, 3, &e->buf->x100[e->idx]);
+        e->buf->angle[e->idx] = r;
+        SpriteSheet_GetFrameRect(l, 3, &e->buf->uv[e->idx]);
     }
-    return o->x2c;
+    return o->index;
 }
