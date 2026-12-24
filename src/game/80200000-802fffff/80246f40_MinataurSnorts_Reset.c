@@ -1,19 +1,28 @@
 /* MinataurSnorts_Reset @ 80246f40  EXACT GC/2.7 -O4,s -relax_pointers -str pool (fam-q) - worker B */
 #include "match/ctx.h"
-typedef struct S80246f40 {
-    char p0[0x4];
-    int x4;
-    char p8[0x4];
-    void *xc;
-} S80246f40;
-extern void *sda13_m6a54;
-void SpriteEffectsManager_RemoveEffect(void *, void *);
-void MinataurSnorts_Reset(S80246f40 *p) {
-    char *e; int z = 0; int i;
-    for (i = z; i < p->x4; i++) {
-        e = ((char **)p->xc)[i];
-        SpriteEffectsManager_RemoveEffect(sda13_m6a54, (e + 0xc));
-        *(int *)(e + 0x10) = z;
+/* the list the level object keeps (m_minataur_snorts); an entry as in MinataurSnorts_Free 80246e9c */
+typedef struct Entry {
+    u8 x0;
+    float x4;
+    int index;
+    int effect;                 /* handle of its sprite effect */
+    void *character;
+} Entry;
+typedef struct List {
+    int capacity;
+    int count;
+    Entry *items;
+    Entry **active;
+} List;
+extern void *sda13_m6a54;    /* sprite effects */
+void SpriteEffectsManager_RemoveEffect(void *, int *);
+void MinataurSnorts_Reset(List *list) {
+    Entry *e;
+    int i;
+    for (i = 0; i < list->count; i++) {
+        e = list->active[i];
+        SpriteEffectsManager_RemoveEffect(sda13_m6a54, &e->effect);
+        e->character = 0;
     }
-    p->x4 = 0;
+    list->count = 0;
 }
