@@ -37,7 +37,7 @@ struct AnimData {
     u8 bit30_80 : 1;
     u8 format : 7;
     u8 pad31[0x3c - 0x31];
-    s8 weapon_bone;
+    s8 weapon;
 };
 
 struct Skeleton {
@@ -94,7 +94,7 @@ extern "C" void Act99_Hydra153_Update(T_801530ec *t) {
     AnimData *ah = c->anim.skeleton->anim_data[c->anim.clip_id];
     s32 key;
     if (ah->format == 1)
-        key = ah->weapon_bone;
+        key = ah->weapon;
     else
         key = 0x3c;
     V4 pts[4];

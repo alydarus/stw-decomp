@@ -31,7 +31,7 @@ extern "C" void PageTable_RemoveUse(char *p, M *m);
 
 
 struct T {
-    u8 stopping; char p1[3]; f32 time_left; char p8[4]; f32 speed; V3 centre; char p1c[4]; char *sprites;
+    u8 stopping; char p1[3]; f32 time_left; char p8[4]; f32 strength; V3 centre; char p1c[4]; char *sprites;
     char p24[0x204 - 0x24]; Q inner[120]; M *inner_sprite[120]; char p12e4[0x1304 - 0x12e4]; f32 *sine_table;
     f32 sin(f32 a) {
         u8 n = (int)(255.0f * (0.5f * (0.31830987f * a)));
@@ -62,7 +62,7 @@ extern "C" void DeathfogField_UpdateInnerParticle(T *t, unsigned int i, f32 dt)
         d = 6.0f * (0.5f * (1.0f - a) + 1.0f);
     }
     k = 1.0f - radius / d;
-    s = t->speed * (9.8f * k) + 0.2f;
+    s = t->strength * (9.8f * k) + 0.2f;
     if (t->stopping) s = -s;
     v = radius - s * dt;
     if (v < 0.125f) {

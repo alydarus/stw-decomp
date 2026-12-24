@@ -28,7 +28,7 @@ struct Ent_LEVER : Entity_part, Part_8033bd08, Part_8033bd20 {
     u8 busy;
     int uses;
     char p84[4];
-    u8 on;
+    u8 locked;
     virtual void Start();
     virtual void OnActionImpact();
     virtual f32 GetActionReach();
@@ -41,5 +41,5 @@ void Ent_LEVER::Start() {
     order->owner = 0;
     uses = 0;
     busy = 0;
-    on = x68;
+    locked = x68;
 }

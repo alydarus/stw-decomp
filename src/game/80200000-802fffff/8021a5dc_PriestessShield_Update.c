@@ -33,10 +33,10 @@ typedef struct S
   float pos_y;
   float pos_z;
   float pos_w;
-  float time;
-  float step;
+  float until_next;       /* names as in 8021a9b0 */
+  float between_rings;
   char p400[4];
-  int count;
+  int rings;
   unsigned int st;
 } S;
 typedef struct T
@@ -119,9 +119,9 @@ u8 PriestessShield_Update(S *s, u8 en, f32 unused)
       case 4:
         if (PriestessShield_UpdateBuildUp(s))
         {
-          s->time = sda2_m3e84;
-          s->step = sda2_m3e80;
-          s->count = 0;
+          s->until_next = sda2_m3e84;
+          s->between_rings = sda2_m3e80;
+          s->rings = 0;
           s->st = 0;
         }
         break;

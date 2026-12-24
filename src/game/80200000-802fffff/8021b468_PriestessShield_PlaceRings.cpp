@@ -13,7 +13,7 @@ struct MI : M {
     }
 };
 struct E { char p0[0xc]; Col c; int x10; M m; f32 x54, x58, x5c, x60; int x64, st; };
-struct O { E e[9]; f32 rise; char p3d0[0x3e8 - 0x3d0]; f32 pos_x, pos_y, pos_z, pos_w, t, dt; int x400, n; };
+struct O { E e[9]; f32 rise; char p3d0[0x3e8 - 0x3d0]; f32 pos_x, pos_y, pos_z, pos_w, until_next, between_rings; int x400, rings; };
 struct Kt { f32 v0, v4, v8, vc, v10; int x14, x18; u8 b1c, b1d; char p1e[2]; f32 v20, v24, v28, v2c, v30, v34, v38, v3c, v40, v44, v48, x4c, x50, x54, x58, x5c; };
 extern "C" Kt D_803dff94;
 extern "C" double sin(double);
