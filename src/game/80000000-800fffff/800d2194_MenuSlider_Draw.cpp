@@ -48,11 +48,11 @@ void MenuSlider_Draw(O *o, V3 *p)
     int u;
     V4 v;
     o->shown_value = *o->value;
-    set(&o->x4, p->x, p->y, p->z);
-    o->x8 += 8.0f;
-    v.x = o->x4;
-    v.y = o->x8;
-    v.z = o->xc;
+    set(&o->x, p->x, p->y, p->z);
+    o->y += 8.0f;
+    v.x = o->x;
+    v.y = o->y;
+    v.z = o->z;
     v.x += (f32)sda_m7118;
     T t = { 0, 100 };
     t.a = o->v8() >> 1;
@@ -66,7 +66,7 @@ void MenuSlider_Draw(O *o, V3 *p)
     o->cap_width = ((C4 *)D_802f60a8)[29].b - ((C4 *)D_802f60a8)[29].r + 1;
     u32 ht = D_802f60a8[29].a - D_802f60a8[29].g + 1;
     h->uv(k, D_802f60a8[29]);
-    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    { f32 y = o->y, z = o->z, x = o->x; v.set(x, y, z, ww); }
     v.x += (f32)(o->v8() >> 1);
     v.x += (f32)(o->cap_width >> 1);
     { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
@@ -79,7 +79,7 @@ void MenuSlider_Draw(O *o, V3 *p)
     k -= q * 16;
     h = o->blk(q);
     h->uv(k, D_802f60a8[29]);
-    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    { f32 y = o->y, z = o->z, x = o->x; v.set(x, y, z, ww); }
     v.x += (f32)(o->v8() - (o->cap_width >> 1));
     { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
     h->at(k)->size = (o->cap_width << 16) | ht;
@@ -92,7 +92,7 @@ void MenuSlider_Draw(O *o, V3 *p)
     k -= q * 16;
     h = o->blk(q);
     h->uv(k, D_802f60a8[21]);
-    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    { f32 y = o->y, z = o->z, x = o->x; v.set(x, y, z, ww); }
     v.x += (f32)(o->cap_width + ((w21 + o->v8()) >> 1) + 8);
     { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
     h->at(k)->size = (w21 << 16) | ht;
@@ -104,7 +104,7 @@ void MenuSlider_Draw(O *o, V3 *p)
     k -= q * 16;
     h = o->blk(q);
     h->uvflip(k, D_802f60a8[21]);
-    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    { f32 y = o->y, z = o->z, x = o->x; v.set(x, y, z, ww); }
     v.x += (f32)(o->v8() - (w21 >> 1) - o->cap_width - 8);
     { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
     h->at(k)->size = (w21 << 16) | ht;
@@ -118,7 +118,7 @@ void MenuSlider_Draw(O *o, V3 *p)
     o->bar_width = ((o->v8() >> 1) - (o->cap_width << 1) - 16 - (w21 << 1)) | 1;
     ht = c->a - c->g + 1;
     h->uv(k, *c);
-    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    { f32 y = o->y, z = o->z, x = o->x; v.set(x, y, z, ww); }
     v.x += (f32)((o->v8() * 3) >> 2);
     { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
     h->at(k)->size = (o->bar_width << 16) | ht;
@@ -132,7 +132,7 @@ void MenuSlider_Draw(O *o, V3 *p)
     u32 n = *o->value * o->bar_width / o->most;
     o->bar_height = h19;
     h->uv(k, D_802f60a8[19]);
-    { f32 y = o->x8, z = o->xc, x = o->x4; v.set(x, y, z, ww); }
+    { f32 y = o->y, z = o->z, x = o->x; v.set(x, y, z, ww); }
     o->bar_left = w21 + (o->v8() >> 1) + o->cap_width + 8;
     v.x += (f32)(n / 2 + o->bar_left);
     { Ent *e = h->at(k); e->x = v.x; e->y = v.y; e->z = v.z; }
