@@ -60,7 +60,7 @@ struct Attack {
     B8 f70;
     char p71[3];
     int knock;
-    u16 x78;
+    u16 blow_flags;
 };
 extern u8 sda_m7ffc;
 extern "C" {
@@ -95,7 +95,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     case 2:
         CombatActivity_StartWeaponTrail(a);
         if (a->f3a.b0) CombatActivity_FollowTarget(a);
-        if (!(a->x78 & 0x100) && a->f3a.b0 && a->tgt) {
+        if (!(a->blow_flags & 0x100) && a->f3a.b0 && a->tgt) {
             Owner *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
                 if (a->x3b > (sda_m7ffc >> 1) && !a->tgt->f234.b0 && o->grab && o->grab->held == 0) {
@@ -119,7 +119,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     case 3:
         if (w->kind == 1) {
             if (a->f3a.b0 && a->fl.h6 == 3) CombatActivity_FollowTarget(a);
-            a->f70.b0 |= Test__4BlowFUc(a, a->x78);
+            a->f70.b0 |= Test__4BlowFUc(a, a->blow_flags);
             if (a->owner->t1 >= w->hitEnd) {
                 a->fl.h6 = 4;
                 if (a->owner->state == 0x40 || a->owner->state == 0x4b) a->owner->attack_state = 0;
@@ -136,7 +136,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
                 Tactics_ClearMullerCounts(&a->owner->stats);
                 a->owner->attack_state = 0;
             }
-            a->f70.b0 |= Test__4BlowFUc(a, a->x78);
+            a->f70.b0 |= Test__4BlowFUc(a, a->blow_flags);
         }
         break;
     case 8:
