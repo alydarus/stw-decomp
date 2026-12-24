@@ -53,7 +53,7 @@ struct Mtx {
         m[3][0] = n; m[3][1] = o; m[3][2] = p; m[3][3] = q;
     }
 };
-struct Out { V4 p; Col c; f32 x14; char p18[0x30 - 0x18]; Mtx m; int x70; };
+struct Out { V4 p; Col c; f32 time; char p18[0x30 - 0x18]; Mtx m; int state;    /* 8021fab0 */ };
 extern "C" f32 sda_m7c78;
 static inline V3 cross(const V3 &a, const V3 &b) {
     return V3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
@@ -81,9 +81,9 @@ extern "C" void BloodPool_Start(Out *o, const V4 *pos, const V3 *dir, const Col 
     o->m = m;
     o->p = *pos;
     Col c = *col;
-    o->x14 = 1.0f;
+    o->time = 1.0f;
     if (c.a < 0x40) c.a = 0x40;
     o->c = c;
-    o->x70 = 1;
+    o->state = 1;
 }
 

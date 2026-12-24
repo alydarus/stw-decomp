@@ -11,9 +11,9 @@ struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} }
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
 struct C3 { u8 r, g, b; };
-struct Skeleton { int x0; int x4; char p8[0x624 - 8]; u8 x624; char p625[5]; u8 x62a; };
+struct Skeleton { int x0; int x4; char p8[0x624 - 8]; u8 bone_map[0x23]; };
 struct V { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual void d36(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual Character *get(); };
-struct T { char p0[0x14]; void *x14; int x18; };
+struct T { char p0[0x14]; void *character_id; int effect; };
 extern "C" char D_8035b330[];
 extern "C" char D_803c6124[];
 extern "C" char *sda_m69c0;
@@ -42,16 +42,16 @@ static inline u8 bone(Character *o) {
     Skeleton *q = o->anim.skeleton;
     u8 i;
     if (q == 0) return 0;
-    i = q->x62a;
-    if (i >= q->x4) i = q->x624;
+    i = q->bone_map[6];
+    if (i >= q->x4) i = q->bone_map[0];
     return i;
 }
 static inline C3 col(Character *o) { return (*(C3 *)&o->health.stats->gore_colour_r); }
 static inline void emit(Character *o, int b, V3 *v, C3 c) { if (Effects_IsNearCamera(sda_m69c0, &o->pos)) SpriteEffectsManager_StartBloodgushColliding(sda_m6a54, o, b, v, 8, c, 1, 0); }
 extern "C" void Ent_APPLY_EFFECT_TO_CHARACTER_Trigger(T *t) {
-    Character *o = EntityManager_get_entity_mapped(D_8035b330, t->x14)->get();
+    Character *o = EntityManager_get_entity_mapped(D_8035b330, t->character_id)->get();
     if (o) {
-        switch (t->x18) {
+        switch (t->effect) {
         default:
             break;
         case 0: case 1: case 2:
@@ -70,7 +70,7 @@ extern "C" void Ent_APPLY_EFFECT_TO_CHARACTER_Trigger(T *t) {
                 case 0x3: break;
             case 0x4: break;
     }
-        switch (t->x18) {
+        switch (t->effect) {
         case 0:
             Character_SpawnGibs(o);
             break;

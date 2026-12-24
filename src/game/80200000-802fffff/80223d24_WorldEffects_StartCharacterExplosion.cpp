@@ -30,7 +30,7 @@ extern "C" char *sda_m69c0;
 extern "C" void LightList_StartExplosionFlash(char *, OwnV4 *, float);
 typedef unsigned char u8;
 typedef struct { char p[4]; f32 x4; } Th;
-typedef struct Skeleton { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map0;    /* Skeleton.bone_map[0] in include/include/w6_types.h */ char p625[4]; u8 x629; } Skeleton;
+typedef struct Skeleton { char p0[4]; int x4; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
 extern "C" Th *D_80339b10[3];
 
 extern "C" int ExplosionRings_Start(char *, OwnV4 *, float);
@@ -97,8 +97,8 @@ extern "C" void WorldEffects_StartCharacterExplosion(void *unused, const Charact
         if (k == 0) {
             bone = 0;
         } else {
-            bone = k->x629;
-            if (bone >= k->x4) bone = k->bone_map0;
+            bone = k->bone_map[5];
+            if (bone >= k->x4) bone = k->bone_map[0];
         }
         InfernusGibs_Start(sda_m69c0 + 0x64, p, (signed char)bone);
     }

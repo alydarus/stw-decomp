@@ -19,15 +19,15 @@ extern "C" void fn_8006b7dc(void *, void *, void *);
 static inline void clr(P *p) { u32 i; p->c = 0; for (i = 0; i < p->an; i++) p->a[i] = 0; for (i = 0; i < p->bn; i++) p->b[i] = sda_m7b48; }
 static inline void pinit(P *p) { p->a = 0; p->an = 0; p->b = 0; p->bn = 0; clr(p); }
 struct D_80330458 : TriggerArea {
-    int *x44; u32 x48; int x4c; char p50[8]; u8 b58; char p59[3];
+    int *items; u32 capacity; int count; char p50[8]; u8 b58; char p59[3];
     P p5c; P p70; u8 x84; u8 x85; char p86[2]; int x88; int x8c; u8 x90; char p91[3]; int x94;
     D_80330458(void *k, u8 a, u8 b, int c, int d, int e);
     virtual ~D_80330458();
 };
-static inline void ar(D_80330458 *o, int z) { u32 i; o->b58 = 1; o->x4c = z; for (i = z; i < o->x48; i++) o->x44[i] = z; }
+static inline void ar(D_80330458 *o, int z) { u32 i; o->b58 = 1; o->count = z; for (i = z; i < o->capacity; i++) o->items[i] = z; }
 D_80330458::D_80330458(void *k, u8 a, u8 b, int c, int d, int e) {
-    x44 = 0;
-    x48 = 0;
+    items = 0;
+    capacity = 0;
     ar(this, 0);
     pinit(&p5c);
     pinit(&p70);
