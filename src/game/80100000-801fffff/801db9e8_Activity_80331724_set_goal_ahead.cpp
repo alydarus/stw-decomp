@@ -13,21 +13,15 @@
 #include "match/ctx.h"
 
 #include "include/aim_pose.h"
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct E : AimOwner {
-    char pc0[0x2e4 - 0xc0];
-    V4 target;
-    char p2f4[0x308 - 0x2f4];
-    Bits state;
-    char p309[0x5f4 - 0x309];
-    int stance;
-};
-struct O { char p0[4]; E *owner; char p8[0x18 - 8]; int timer; char p1c[0x3a - 0x1c]; Bits mode; };
+struct O { ActivityData base; char p10[0x18 - 0x10]; int timer; char p1c[0x3a - 0x1c]; Bits mode; };
 
 extern "C" void Activity_80331724_set_goal_ahead(O *o)
 {
     f32 dist = 6.0f;
-    switch (o->owner->stance) {
+    switch (o->base.owner->weapon_kind) {
     case 0:
         dist = 5.0f;
         break;
@@ -42,17 +36,17 @@ extern "C" void Activity_80331724_set_goal_ahead(O *o)
         break;
     }
     V4 v(0.0f, 0.0f, dist);
-    E *e = o->owner;
+    Character *e = o->base.owner;
     f32 ang;
-    if (e->aim->on.b0)
-        ang = e->aim->yaw;
+    if (((Aim *)e->progress)->on.b0)
+        ang = ((Aim *)e->progress)->yaw;
     else
-        ang = e->heading;
+        ang = e->yaw;
     v.rot_y(ang);
-    e = o->owner;
+    e = o->base.owner;
     v += e->pos;
-    e->target = v;
-    e->state.b2 = 1;
+    (*(V4 *)&e->steer) = v;
+    e->flags308.b2 = 1;
     o->mode.b1 = 1;
     o->timer = 0;
     o->mode.b4 = 0;
@@ -60,8 +54,3 @@ extern "C" void Activity_80331724_set_goal_ahead(O *o)
     o->mode.b3 = 0;
     o->mode.b2 = 1;
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(E, AT(E, target, Shared_Character, steer) && AT(E, state, Shared_Character, flags308) && AT(E, stance, Shared_Character, weapon_kind));
-SAME_LAYOUT(O, AT(O, owner, Shared_ActivityData, owner));

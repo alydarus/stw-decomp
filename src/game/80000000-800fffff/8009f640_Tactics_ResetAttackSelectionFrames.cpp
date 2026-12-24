@@ -3,12 +3,11 @@
    The stats fields are named after the keywords that fill them (include/include/battlestats_generated.h; the texts are in
    the keyword table of the DOL). */
 #include "match/ctx.h"
+#include "include/shared/health.h"
 #include "include/shared/battle_stats.h"
 
-struct Tactics {
-    BattleStats *stats;
-    char p4[0x41 - 0x4];
-    u8 attack_selection_frames;
+/* functions of this file on the shared Health */
+struct Tactics : Health {
     void ResetAttackSelectionFrames();
 };
 void Tactics::ResetAttackSelectionFrames() { attack_selection_frames = stats->attack_selection_num_frames; }

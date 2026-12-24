@@ -8,59 +8,19 @@
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct K { char p[8]; float duration; } K;
-typedef struct T { char p[0xc]; K *k[1]; } T;
+typedef struct Skeleton { char p[0xc]; K *k[1]; } Skeleton;
 typedef struct Mx { char p[8]; float zx; char pc[0xc]; float zy; char p1c[0xc]; float zz; } Mx;
-struct Bm { char p[0x77]; u8 h : 2, f : 2, l : 4; };
-typedef struct Character {
-    char p[0x14];
-    float pos_x;
-    char p18[4];
-    float pos_z;
-    char p20[0xc4 - 0x20];
-    int char_type;
-    char pc8[0xe0 - 0xc8];
-    char anim[0x188 - 0xe0];
-    T *skeleton;
-    struct Mx *bone_matrices;
-    char p190[0x194 - 0x190];
-    int anim_frame;
-    float anim_time;
-    float anim_rate;
-    float anim_loop_start;
-    float anim_loop_duration;
-    int anim_loop_end_frame;
-    int anim_id;
-    struct F8 anim_flags;
-    char p1b1[0x224 - 0x1b1];
-    float ground;
-    char p228[0x234 - 0x228];
-    struct F8 flags234;
-    char p235;
-    struct F8 flags236;
-    char p237[0x308 - 0x237];
-    struct F8 flags308;
-    char p309[0x30c - 0x309];
-    struct F8 state30c;
-    char p30d[3];
-    struct Bm *stats;
-} Character;
-typedef struct O { u16 h; char p2[2]; Character *owner; int id; void *xc; } O;
-typedef struct OB { struct F8 b; } OB;
-typedef struct V3 { float x, y, z; } V3;
-struct V3c { float x, y, z; V3c(float a, float b, float c) : x(a), y(b), z(c) {} };
+struct V3 { float x, y, z; V3(float a, float b, float c) : x(a), y(b), z(c) {} };
+#define SHARED_OWN_V3
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
+typedef struct OB { struct Bits8 b; } OB;
 extern char D_80311958[], D_8031c1b8[], D_8031c17c[];
-struct Root {
-    u16 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 4, f10 : 1, f11 : 1, f12 : 4;
-    Character *owner; int id;
-    virtual ~Root();
-    Root(Character *a, int id) : f2(0), f3(0), f4(1), f5(0), f11(0), owner(a), id(id) {}
-};
-struct Base_8031c1b8 : Root {
-    Base_8031c1b8(Character *a) : Root(a, 0x40) {
-        a->state30c.a0 = 1;
-        a->flags308.a2 = 0;
+struct Base_8031c1b8 : Activity {
+    Base_8031c1b8(Character *a) : Activity(a, 0x40) {
+        a->state30c.b0 = 1;
+        a->flags308.b2 = 0;
     }
     virtual ~Base_8031c1b8();
 };
@@ -68,35 +28,35 @@ struct Activity_DeathOnGround : Base_8031c1b8 { Activity_DeathOnGround(Character
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline void play(Character *a, int s, float t, float r, u8 loop) {
-    if (a->anim_flags.a0) ActorAnimView_CaptureBlendPose(a->anim);
-    a->anim_id = s;
-    a->anim_time = t;
-    a->anim_rate = r;
-    a->anim_frame = (int)(a->anim_time / 0.05f);
-    a->anim_flags.a0 = loop;
+    if (a->anim.flags.b0) ActorAnimView_CaptureBlendPose(&a->anim);
+    a->anim.clip_id = s;
+    a->anim.time = t;
+    a->anim.speed = r;
+    a->anim.frame = (int)(a->anim.time / 0.05f);
+    a->anim.flags.b0 = loop;
     if (loop) {
-        a->anim_loop_start = a->anim_time;
-        a->anim_loop_end_frame = a->anim_frame + 2;
+        a->anim.loop_start = a->anim.time;
+        a->anim.loop_end_frame = a->anim.frame + 2;
         {
-            float d = 0.05f * (float)a->anim_loop_end_frame;
-            a->anim_loop_duration = d - a->anim_loop_start;
+            float d = 0.05f * (float)a->anim.loop_end_frame;
+            a->anim.loop_length = d - a->anim.loop_start;
         }
     }
-    MatrixBlock_StartClip(a->anim, a->anim);
+    MatrixBlock_StartClip(&a->anim, &a->anim);
 }
 extern "C" void Character_Gib(Character *, Character *);
-extern "C" void SetMoveGoal__8ActivityFRC4Vec4(O *, V3 *);
+extern "C" void SetMoveGoal__8ActivityFRC4Vec4(ActivityData *, V3 *);
 extern "C" void Character_RumbleShort(Character *);
 extern "C" float Rng_float(void *);
 extern int sda_m6630;
 extern float sda_m7528;
 /* the original reads the byte again for the clear (second lbz 0x234 at 0x800ae1c0): const-pointer accessor */
-static inline u8 flag234(const Character *a) { return a->flags234.a0; }
+static inline u8 flag234(const Character *a) { return a->flags234.b0; }
 static inline u8 up(Mx *m) {
     u8 c;
     float dd[4];
-    V3c *v = (V3c *)dd;
-    *v = V3c(m->zx, m->zy, m->zz);
+    V3 *v = (V3 *)dd;
+    *v = V3(m->zx, m->zy, m->zz);
     if (v->y > 0.0f) c = 1;
     else c = 0;
     return c;
@@ -107,40 +67,26 @@ Activity_DeathOnGround::Activity_DeathOnGround(Character *a, Character *other, u
     if (a->char_type == 0x15) Character_Gib(a, other);
     f1 = 0;
     if (flag) {
-        if (a->stats->f) c = 0;
+        if ((WHOLE_BYTE(a->health.stats->flags77) >> 4 & 0x3)) c = 0;
         else c = Rng_float(&sda_m6630) < 0.5f;
     } else {
-        c = up(a->bone_matrices);
+        c = up(((struct Mx *)a->anim.bone_matrices));
     }
     s = 0xb5;
     if (c) s = 0xb4;
     if (flag) {
         if (flag234(a)) {
-            a->flags234.a0 = 0;
+            a->flags234.b0 = 0;
             {
-                V3c p(a->pos_x, a->ground, a->pos_z);
-                SetMoveGoal__8ActivityFRC4Vec4((O *)this, (V3 *)&p);
+                V3 p(a->pos.x, a->ground_y, a->pos.z);
+                SetMoveGoal__8ActivityFRC4Vec4((ActivityData *)this, (V3 *)&p);
             }
         }
-        play(a, s, a->skeleton->k[s]->duration - sda_m7528 - 0.001f, 1.0f, 0);
+        play(a, s, a->anim.skeleton->k[s]->duration - sda_m7528 - 0.001f, 1.0f, 0);
     } else {
         play(a, s, 0.0f, 1.0f, 1);
     }
     if (other && other->char_type == 0) Character_RumbleShort(other);
-    a->flags236.a2 = 0;
-    a->flags236.a0 = 1;
+    a->flags236.b2 = 0;
+    a->flags236.b0 = 1;
 }
-
-/* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
-SAME_LAYOUT(Bm, AFTER(Bm, p, Shared_BattleStats, flags77));
-SAME_LAYOUT(Character, AT(Character, pos_x, Shared_Character, pos.x) && AT(Character, pos_z, Shared_Character, pos.z) && AT(Character, char_type, Shared_Character, char_type) &&
-    AT(Character, anim, Shared_Character, anim) && AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) &&
-    AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) && AT(Character, anim_rate, Shared_Character, anim.speed) &&
-    AT(Character, anim_loop_start, Shared_Character, anim.loop_start) && AT(Character, anim_loop_duration, Shared_Character, anim.loop_length) && AT(Character, anim_loop_end_frame, Shared_Character, anim.loop_end_frame) &&
-    AT(Character, anim_id, Shared_Character, anim.clip_id) && AT(Character, anim_flags, Shared_Character, anim.flags) && AT(Character, ground, Shared_Character, ground_y) &&
-    AT(Character, flags234, Shared_Character, flags234) && AT(Character, p235, Shared_Character, flags235) && AT(Character, flags236, Shared_Character, flags236) &&
-    AT(Character, flags308, Shared_Character, flags308) && AT(Character, state30c, Shared_Character, state30c) && AT(Character, stats, Shared_Character, health.stats));
-SAME_LAYOUT(O, AT(O, h, Shared_ActivityData, flags.all) && AT(O, owner, Shared_ActivityData, owner) && AT(O, id, Shared_ActivityData, id) &&
-    AT(O, xc, Shared_ActivityData, vtbl) && sizeof(O) == sizeof(Shared_ActivityData));
-SAME_LAYOUT(Root, AT(Root, owner, Shared_ActivityData, owner) && AT(Root, id, Shared_ActivityData, id));
