@@ -3,11 +3,11 @@
 #include "match/ent_load.h"
 typedef struct Record {
     LevelRecord head;
-    int x38;
+    int mode;
 } Record;
 typedef struct Ent_PF_LINKER {
     char p0[0x14];
-    int x14;
+    int mode;
 } Ent_PF_LINKER;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
 extern char D_8033E328[];
@@ -23,7 +23,7 @@ Ent_PF_LINKER *fn_8026fc34(EntLoader *manager, LoadContext *context) {
     if (linker != 0) {
         linker = __ct__13Ent_PF_LINKERFv(linker);
     }
-    linker->x14 = record->x38;
+    linker->mode = record->mode;
     context->linkers = context->linkers + 1;
     return linker;
 }

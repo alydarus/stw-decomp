@@ -18,7 +18,7 @@ struct CharacterFns : Character {
 
 struct Squad {
     u8 x0[0xfc];
-    Character *xfc;
+    Character *owner;
 };
 
 struct Cue {
@@ -31,24 +31,24 @@ struct Cue {
 
 struct Ctl {
     u8 x0[0x28];
-    Squad *x28;
-    Character *x2c;
+    Squad *manager;
+    Character *host;
     u8 x30[8];
-    s16 x38;
+    s16 priority;
     u8 x3a[0x44 - 0x3a];
-    Cue x44;
-    Character *xf8;
+    Cue rider;
+    Character *victim;
     u8 xfc[4];
-    Character *x100;
+    Character *lastVictim;
     u8 x104[0x115 - 0x104];
-    s8 x115;
+    s8 grabLimit;
     u8 x116;
-    s8 x117;
-    u8 x118;
-    u8 x119;
-    u8 x11a;
+    s8 grabCount;
+    u8 edgeCount;
+    u8 qualifyingPlayerNotes;
+    u8 type4Count;
     u8 x11b;
-    int x11c;
+    int mode;
 };
 
 extern "C" {
@@ -86,9 +86,9 @@ static inline u8 ready(Character *c)
 
 static inline void arm(Ctl *c)
 {
-    if (busy(c->x28->xfc))
+    if (busy(c->manager->owner))
         return;
-    Character *me = c->x2c;
+    Character *me = c->host;
     if (me->char_type == 9 && ready(me) && me->state30c.b0 && !me->flags234.b0) {
         me->activity.data.flags.half.f1 = 1;
         me->activity.data.flags.half.f4 = 1;
@@ -99,27 +99,27 @@ static inline void arm(Ctl *c)
 extern "C" void GrabModule_StartGrab(Ctl *c)
 {
     arm(c);
-    if (busy(c->x28->xfc)) {
+    if (busy(c->manager->owner)) {
         Character *pl = sda_m7708;
-        if (allied(c->x2c->alliance_group, pl->alliance_group) || Rng_float(&sda_m6630) < 0.15f)
-            Activities_StartThrow(&c->x2c->activity, c->xf8, sda_m7708->spawner);
+        if (allied(c->host->alliance_group, pl->alliance_group) || Rng_float(&sda_m6630) < 0.15f)
+            Activities_StartThrow(&c->host->activity, c->victim, sda_m7708->spawner);
         else if (sda_m7708->enemy_count)
-            Activities_StartThrow(&c->x2c->activity, c->xf8, ((CharacterFns *)sda_m7708)->member(sda_m7708->enemy_count - 1)->spawner);
+            Activities_StartThrow(&c->host->activity, c->victim, ((CharacterFns *)sda_m7708)->member(sda_m7708->enemy_count - 1)->spawner);
         else
-            Activities_StartThrow(&c->x2c->activity, c->xf8, 0);
-        c->x119 = 0;
-        c->x11a = 0;
-        if (c->x2c->char_type == 9 && c->xf8 == sda_m7708)
-            Rider_RequestThrowCamera(&c->x44);
-        c->x100 = c->xf8;
-        c->x44.x18 = c->xf8;
-        c->x117++;
-        if (c->x117 >= c->x115) {
-            c->x117 = 0;
-            c->x118 = 0;
+            Activities_StartThrow(&c->host->activity, c->victim, 0);
+        c->qualifyingPlayerNotes = 0;
+        c->type4Count = 0;
+        if (c->host->char_type == 9 && c->victim == sda_m7708)
+            Rider_RequestThrowCamera(&c->rider);
+        c->lastVictim = c->victim;
+        c->rider.x18 = c->victim;
+        c->grabCount++;
+        if (c->grabCount >= c->grabLimit) {
+            c->grabCount = 0;
+            c->edgeCount = 0;
         }
-        c->x11c = 3;
-        c->xf8 = 0;
-        c->x38 = 100;
+        c->mode = 3;
+        c->victim = 0;
+        c->priority = 100;
     }
 }

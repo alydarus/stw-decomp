@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 
 #include "match/G3/act.h"
-struct A1 : Activity { char p10[0x44 - 0x10]; u8 x44, x45, x46; A1(); };
+struct A1 : Activity { char p10[0x44 - 0x10]; u8 x44, missed, blocked; A1(); };
 extern "C" void Act2e_SSCenteredAttack_AnimEnded(A1 *a) {
-    if (a->x44 || a->x45 || a->x46) {
+    if (a->x44 || a->missed || a->blocked) {
         ((BF *)a)->f5 = 1;
         ((BF *)a)->f6 = 1;
         loop(a->owner, 0x1a);

@@ -46,7 +46,7 @@ inline void V4::RotateY(f32 ang)
 
 struct O {
     ActivityData base;
-    char x10[0x10];
+    char goal_pos[0x10];
     u8 x20_80 : 1, x20_40 : 1, x20_20 : 1, : 5;
     char p21[3];
     f32 push_speed;
@@ -87,6 +87,6 @@ void Activity_ImpactAnim_Update(O *o)
         v.RotateY(o->base.owner->yaw);
         o->base.owner->vel = v;
     } else if (o->x20_20) {
-        Tactics_NotifyRoll((char *)&o->base.owner->health, o->x10);
+        Tactics_NotifyRoll((char *)&o->base.owner->health, o->goal_pos);
     }
 }

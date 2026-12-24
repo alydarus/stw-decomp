@@ -37,7 +37,7 @@ typedef struct Act3b_LadderClimb {
     Bits8 flags;                    /* 0x3c b0 arrived */
     char p3d[3];
     int on_side;                    /* 0x40 0 in the middle, 1 and -1 at the two sides: other clips (80237ef8, 80238db0) */
-    int x44;
+    int dir;                    /* 0x44 1 up, -1 down, 0 none yet (80236d90) */
     Bits8 flags48;
 } Act3b_LadderClimb;                /* 0x4c bytes */
 

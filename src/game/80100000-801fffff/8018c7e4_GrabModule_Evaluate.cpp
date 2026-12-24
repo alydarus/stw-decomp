@@ -61,7 +61,7 @@ struct CombatManager {
 
 struct Ctl {
     char p0[0x2c];
-    void *x2c;
+    void *target;
     char p30[0xc];
     Bits f3c;
 };
@@ -73,23 +73,23 @@ struct Ref {
 
 struct AI {
     char p0[0x28];
-    CombatManager *x28;
-    Foe *x2c;
-    Ctl *x30;
+    CombatManager *manager;
+    Foe *host;
+    Ctl *navigator;
     char p34[0xf8 - 0x34];
-    Ref *xf8;
-    u32 xfc;
-    int x100;
+    Ref *victim;
+    u32 victimId;
+    int lastVictim;
     char p104[4];
-    f32 x108;
+    f32 cooldown;
     char p10c[8];
     Bits f114;
     char p115;
-    s8 x116;
+    s8 edgeLimit;
     char p117;
-    s8 x118;
+    s8 edgeCount;
     char p119[3];
-    int x11c;
+    int mode;
 };
 
 extern "C" int sda_m6630;
@@ -102,10 +102,10 @@ extern "C" void GrabModule_ReadNotes(AI *);
 
 static inline u8 ref_ok(AI *a)
 {
-    if (a->xf8 == 0)
+    if (a->victim == 0)
         return 0;
-    if (a->xfc != a->xf8->uid) {
-        a->xf8 = 0;
+    if (a->victimId != a->victim->uid) {
+        a->victim = 0;
         return 0;
     }
     return 1;
@@ -149,44 +149,44 @@ extern "C" void GrabModule_Evaluate(AI *a)
     u8 i;
     CombatManager *o;
 
-    if (!ref_ok(a) && (a->x11c == 1 || a->x11c == 2))
+    if (!ref_ok(a) && (a->mode == 1 || a->mode == 2))
         GrabModule_SetState(a, 0);
-    o = a->x28;
+    o = a->manager;
     o->pump_mask = 4;
     if (pending(o))
         GrabModule_ReadNotes(a);
     for (i = 0; (int)i < 8; i++) {
-        if (slot_t(&a->x2c->st, i) <= 0.0f)
-            set_slot_t(&a->x2c->st, i, 3.0f);
+        if (slot_t(&a->host->st, i) <= 0.0f)
+            set_slot_t(&a->host->st, i, 3.0f);
     }
-    if (a->x30->f3c.b0) {
+    if (a->navigator->f3c.b0) {
         if (!a->f114.b1) {
-            a->x118++;
+            a->edgeCount++;
             a->f114.b1 = 1;
         }
     } else if (a->f114.b1) {
         a->f114.b1 = 0;
     }
-    a->x108 -= a->x28->frame_time;
-    if (a->x11c != 1) {
-        if (a->x2c->char_type == 9 && full(&a->x2c->st) && a->x2c->f30c.b0 && !a->x2c->f234.b0)
-            a->x11c = 0;
+    a->cooldown -= a->manager->frame_time;
+    if (a->mode != 1) {
+        if (a->host->char_type == 9 && full(&a->host->st) && a->host->f30c.b0 && !a->host->f234.b0)
+            a->mode = 0;
     }
-    if (a->x11c != 0)
+    if (a->mode != 0)
         return;
-    if (busy(a->x28->owner)) {
-        if (a->x118 >= a->x116) {
-            a->x100 = 0;
+    if (busy(a->manager->owner)) {
+        if (a->edgeCount >= a->edgeLimit) {
+            a->lastVictim = 0;
             GrabModule_ChooseVictim(a, true);
-        } else if (a->x2c->char_type == 9 && a->x2c->st.dist < 25.0f) {
-            GrabModule_ChooseVictim(a, full(&a->x2c->st) || Rng_float(&sda_m6630) < 0.25f);
+        } else if (a->host->char_type == 9 && a->host->st.dist < 25.0f) {
+            GrabModule_ChooseVictim(a, full(&a->host->st) || Rng_float(&sda_m6630) < 0.25f);
         }
-        if (a->xf8 == 0 && a->f114.b3 && a->x30->x2c != 0)
+        if (a->victim == 0 && a->f114.b3 && a->navigator->target != 0)
             fn_8018d3fc(a);
-        if (a->xf8 == 0 && a->f114.b2 && a->x108 <= 0.0f && a->x30->x2c != 0)
+        if (a->victim == 0 && a->f114.b2 && a->cooldown <= 0.0f && a->navigator->target != 0)
             GrabModule_TryFarTarget(a);
-    } else if (a->x2c->char_type == 9 && full(&a->x2c->st) && a->x2c->f30c.b0 && !a->x2c->f234.b0 &&
-               a->x2c->st.dist < 25.0f) {
+    } else if (a->host->char_type == 9 && full(&a->host->st) && a->host->f30c.b0 && !a->host->f234.b0 &&
+               a->host->st.dist < 25.0f) {
         GrabModule_ChooseVictim(a, true);
     }
 }

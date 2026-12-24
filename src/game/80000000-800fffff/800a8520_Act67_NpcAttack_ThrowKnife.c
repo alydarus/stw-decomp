@@ -42,7 +42,7 @@ static inline f32 My_sqrtf(f32 x) {
 }
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
-typedef struct { ActivityData base; void *place; Character *enemy; char p18[4]; int x1c; } O;
+typedef struct { ActivityData base; void *place; Character *enemy; char p18[4]; int phase; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
 extern const float sda2_m6b80;
@@ -77,7 +77,7 @@ void Act67_NpcAttack_ThrowKnife(O *o) {
         sda_m729d = 0;
         sda_m729c = 1;
     }
-    o->x1c = 3;
+    o->phase = 3;
     o->base.owner->loaded = 0;
     {
         M *m = getm(o->base.owner);

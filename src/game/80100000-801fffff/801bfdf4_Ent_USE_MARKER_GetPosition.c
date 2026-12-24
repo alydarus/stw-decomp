@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x98];
-    int x98;
+    int position;
 } Object_801bfdf4;
 
 void *Ent_USE_MARKER_GetPosition(Object_801bfdf4 *p) {
-    return &p->x98;
+    return &p->position;
 }

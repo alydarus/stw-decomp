@@ -4,7 +4,7 @@
 typedef struct Record {
     LevelRecord head;
     int flipbook;                   /* 0x38 */
-    int x3c;
+    int loop;
     int play_mode;
 } Record;
 static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIXEL_FORMAT_1555\000PIXEL_FORMAT_4444\000PIXEL_FORMAT_888 \000PIXEL_FORMAT_8888\000PIXEL_FORMAT_X888\000PIXEL_FORMAT_GREY\000PIXEL_FORMAT_DXT1\000PIXEL_FORMAT_DXT2\000PIXEL_FORMAT_DXT3\000PIXEL_FORMAT_DXT4\000PIXEL_FORMAT_DXT5\000PIXEL_FORMAT_COUNT\000COMPRESSED_PIXEL_FORMAT_DXT1\000COMPRESSED_PIXEL_FORMAT_DXT3\000COMPRESSED_PIXEL_FORMAT_DXT5\000COMPRESSED_PIXEL_FORMAT_COUNT\000<\000>\000=\000<=\000>=\000!=\000+\000-\000*\000/\000KinouNoKizuONokoshiteIteMoShinjitaiKokoroHodoIteYukereTo";
@@ -24,6 +24,6 @@ void *EntLoad_FLIPBOOK(EntLoader *manager, LoadContext *context) {
     if (entity != 0) {
         entity = __ct__12Ent_FLIPBOOKFv(entity);
     }
-    Ent_FLIPBOOK_init(entity, D_80359CE0.flipbooks[record->flipbook], record->play_mode, record->x3c == 1);
+    Ent_FLIPBOOK_init(entity, D_80359CE0.flipbooks[record->flipbook], record->play_mode, record->loop == 1);
     return entity;
 }

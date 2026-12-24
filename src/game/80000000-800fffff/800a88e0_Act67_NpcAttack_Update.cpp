@@ -23,7 +23,7 @@ typedef unsigned char uchar;
 #include "include/shared/battle_stats.h"
 #include "match/anim_clip.h"
 
-struct Ac { ActivityData base; VO *at010; Character *at014; u32 at018; int at01c; };
+struct Ac { ActivityData base; VO *place; Character *enemy; u32 enemy_uid; int phase; };
 struct T0 { f32 x0; f32 x4; u8 x8; f32 xc, dt; };
 extern T0 D_80360434;
 extern "C" {
@@ -52,16 +52,16 @@ extern "C" void Act67_NpcAttack_Update(Ac *a) {
     Character *o;
     bool ok;
     f32 dx, dz;
-    if (a->at014 != 0 && a->at018 != a->at014->uid) a->at014 = 0;
-    if (a->at01c == 4) return;
+    if (a->enemy != 0 && a->enemy_uid != a->enemy->uid) a->enemy = 0;
+    if (a->phase == 4) return;
     ok = true;
-    if (a->at010 != 0) {
+    if (a->place != 0) {
         const V3 *p;
         o = a->base.owner;
-        p = (const V3 *)a->at010->s36();
+        p = (const V3 *)a->place->s36();
         dx = p->x - o->pos.x; dz = p->z - o->pos.z;
-    } else if (a->at014 != 0) {
-        delta(a->base.owner, a->at014, &dx, &dz);
+    } else if (a->enemy != 0) {
+        delta(a->base.owner, a->enemy, &dx, &dz);
     } else {
         ok = false;
     }
@@ -79,9 +79,9 @@ extern "C" void Act67_NpcAttack_Update(Ac *a) {
         }
         set_angle(a->base.owner, wrap(n));
     }
-    if (a->at01c == 0) {
-        if (clip_done(a->base.owner)) { Character_SetHeldMissile(a->base.owner, 0x40); a->at01c = 1; }
-    } else if (a->at01c == 2) {
+    if (a->phase == 0) {
+        if (clip_done(a->base.owner)) { Character_SetHeldMissile(a->base.owner, 0x40); a->phase = 1; }
+    } else if (a->phase == 2) {
         if (clip_done(a->base.owner)) Act67_NpcAttack_ThrowKnife(a);
     }
 }

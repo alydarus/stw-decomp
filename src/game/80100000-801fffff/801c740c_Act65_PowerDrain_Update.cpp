@@ -1,11 +1,11 @@
 /* Act65_PowerDrain_Update @ 801c740c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra) */
-/* Ledge climb update: drop the climb when the ledge handle went stale, start the pull-up animation when
+/* Victim climb update: drop the climb when the victim handle went stale, start the pull-up animation when
  * the climb clip has run out (or give up), then land the actor once it is back within 0.25 of its floor height.
  * Evidence for the shapes:
  * - landing test `y < 0.25f + floor_height()`: the DOL loads the constant first and adds it as the first operand, with
  *   the floor height in f2 and y in f1; reading the floor through the small const getter gives exactly that (a plain
  *   `ground + 0.25f` or `0.25f + ground` field read swaps f1/f2 and the compare operands).
- * - ledge_ok(): the DOL compares the stored id with the ledge's id and clears the pointer when they differ (stale handle).
+ * - victim_ok(): the DOL compares the stored id with the victim's id and clears the pointer when they differ (stale handle).
  */
 /* 8003b890..a0 clears 0x184 clip pointers. PR #49 defines MatrixBlock_StartClip on the
    player at actor+0xe0. 801c4c60 reads all four components and returns a float.
@@ -27,32 +27,32 @@ struct Actor : Character {
     f32 floor_height() const { return ground_y; }
 };
 
-struct Cfg {
+struct PowerState {
     char p0[0x1a];
-    short x1a;
+    short power;
 };
 
-struct Ledge {
+struct Victim {
     char p0[6];
     u16 id;
     char p8[0xc0 - 8];
-    Cfg *cfg;
+    PowerState *power_state;
 };
 
 struct Act65_PowerDrain {
     ActivityData base;
-    Ledge *ledge;
-    u32 ledge_id;
+    Victim *victim;
+    u32 victim_uid;
     char p18[0x28 - 0x18];
     u8 active;
     u8 done;
 
-    u8 ledge_ok() {
+    u8 victim_ok() {
         u8 ok;
-        if (!ledge)
+        if (!victim)
             ok = 0;
-        else if (ledge_id != ledge->id) {
-            ledge = 0;
+        else if (victim_uid != victim->id) {
+            victim = 0;
             ok = 0;
         } else
             ok = 1;
@@ -72,13 +72,13 @@ extern "C" f32 hover_height__9HoverBaseFiPvii(Act65_PowerDrain *, u8, const V4 *
 
 extern "C" void Act65_PowerDrain_Update(Act65_PowerDrain *c)
 {
-    if (!c->ledge_ok())
+    if (!c->victim_ok())
         c->active = 0;
     if (c->active) {
         Character *e = c->base.owner;
         AnimClip *k = e->anim.skeleton->anim_data[e->anim.clip_id];
         if (e->anim.time >= 0.05f * (f32)k->meta.impact.end_pain) {
-            if (c->ledge->cfg->x1a != 0 || EntityManager_has_pickup_from(D_8035b330, e, 0)) {
+            if (c->victim->power_state->power != 0 || EntityManager_has_pickup_from(D_8035b330, e, 0)) {
                 SoundSystem_PlayAt(0x37, &c->base.owner->pos, 0);
                 SoundSystem_Play2D(0x4b);
                 play(c->base.owner, 0x3d, 0.05f * (f32)k->meta.impact.start_pain, 1.0f, 1);

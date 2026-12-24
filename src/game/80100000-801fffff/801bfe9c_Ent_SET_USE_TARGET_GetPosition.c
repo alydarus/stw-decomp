@@ -4,9 +4,9 @@
 
 typedef struct {
     char p0[0x44];
-    int x44;
+    int pos;
 } Object_801bfe9c;
 
 void *Ent_SET_USE_TARGET_GetPosition(Object_801bfe9c *p) {
-    return &p->x44;
+    return &p->pos;
 }

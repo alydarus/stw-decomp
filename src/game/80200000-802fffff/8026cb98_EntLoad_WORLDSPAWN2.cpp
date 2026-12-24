@@ -44,14 +44,14 @@ struct Rec {
     int sun_r, sun_g, sun_b;
     int ambient_r, ambient_g, ambient_b;
     int shadow_r, shadow_g, shadow_b, shadow_a;
-    int x78, x7c, x80;
+    int text_r, text_g, text_b;    /* 800db568 */
     int x84;
     int fog;
     int fog_r, fog_g, fog_b;
     int base_r, base_g, base_b, base_a;
     int xa8;
     f32 xac, xb0, xb4, xb8;
-    int xbc;
+    int show_radar;
 };
 
 struct Ctx {
@@ -70,12 +70,12 @@ struct Ctx {
 
 struct Self {
     char x0[0x3ee0];
-    Rgba x3ee0;
+    Rgba text_colour;
 };
 
 struct G7504 {
     char x0[0x1f8];
-    char x1f8[0xaa4];
+    char radar[0xaa4];
 };
 
 extern "C" {
@@ -99,8 +99,8 @@ extern "C" void *fn_8026cb98(Self *self, Ctx *ctx)
     ctx->base.set(rec->base_r, rec->base_g, rec->base_b, rec->base_a);
     rec->xb0 *= 1600.0f;
     EntLoad_TYPE_85_helper2(rec->xac, rec->xb0, rec->xb4, rec->xb8);
-    Rgba c = { rec->x78, rec->x7c, rec->x80, 0x80 };
-    self->x3ee0 = c;
-    EntLoad_TYPE_85_helper3(sda_m7504->x1f8, rec->xbc != 0);
+    Rgba c = { rec->text_r, rec->text_g, rec->text_b, 0x80 };
+    self->text_colour = c;
+    EntLoad_TYPE_85_helper3(sda_m7504->radar, rec->show_radar != 0);
     return 0;
 }

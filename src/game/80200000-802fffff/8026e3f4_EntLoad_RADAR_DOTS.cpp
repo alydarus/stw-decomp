@@ -7,7 +7,7 @@
 
 typedef unsigned char u8;
 typedef unsigned long size_t;
-struct Q { char p[0x38]; int x38; char x3c[0xa4 - 0x3c]; int xa4; void *xa8; int xac; };
+struct Q { char p[0x38]; int count; char ids[0xa4 - 0x3c]; int xa4; void *xa8; int xac; };
 extern char D_8033e328[];
 extern char D_8030daf8[];
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
@@ -15,5 +15,5 @@ inline void *operator new(unsigned long n, void *pool, const char *file, int lin
 struct Ent_RADAR_DOTS { Ent_RADAR_DOTS(int *, unsigned char, unsigned char, bool, void *); char d[0x44]; };
 extern "C" Ent_RADAR_DOTS *fn_8026e3f4(void *unused, Q **pp) {
     Q *q = *pp;
-    return new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_RADAR_DOTS((int *)q->x3c, q->xa4, q->x38, q->xac, q->xa8);
+    return new (D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4) Ent_RADAR_DOTS((int *)q->ids, q->xa4, q->count, q->xac, q->xa8);
 }

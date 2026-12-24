@@ -6,7 +6,7 @@ typedef float f32;
 typedef unsigned char u8;
 typedef signed char s8;
 typedef struct { char p[0x2c]; Character *target; } B;
-typedef struct { char p[0x2c]; Character *owner; B *navigator; char p34[0xf8 - 0x34]; void *victim; char pfc[0x11a - 0xfc]; s8 x11a; } A;
+typedef struct { char p[0x2c]; Character *owner; B *navigator; char p34[0xf8 - 0x34]; void *victim; char pfc[0x11a - 0xfc]; s8 type4Count; } A;
 extern void *sda_m7538;
 extern u8 Grid_RayBlocked(void *, V4 *, V4 *, int, f32, void *);
 extern void GrabModule_TryVictim(A *, Character *);
@@ -25,7 +25,7 @@ void GrabModule_ChooseVictim(A *a, u8 flag) {
     u8 res = 0;
     Character *e = a->owner;
     if (e->char_type == 9 && e->enemy_count != 0) {
-        if (a->x11a > 4 || chk(e)) {
+        if (a->type4Count > 4 || chk(e)) {
             if (e->health.dist_sq <= 25.0f) {
                 res = 1;
             } else {

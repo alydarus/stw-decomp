@@ -34,7 +34,7 @@ struct V4 {
     V4 operator+(const V4 &rhs) const { return V4(x + rhs.x, y + rhs.y, z + rhs.z); }
 };
 
-struct Flipbook { char p0[0x58]; u32 play_mode; char p5c[0xa]; u8 x66; };
+struct Flipbook { char p0[0x58]; u32 play_mode; char p5c[0xa]; u8 loop; };
 
 /* DestructableSetup and Ent_DESTRUCTABLE of match/ent_destructable.h with the vector class of this file */
 struct S {
@@ -87,7 +87,7 @@ extern "C" void Ent_DESTRUCTABLE_Setup(T *t, const S *s) {
     t->model = t->setup.model;
     Flipbook_Restart(t->model);
     Flipbook_Pause(t->model);
-    t->model->x66 = 0;
+    t->model->loop = 0;
     t->model->play_mode = 1;
     t->sparks = -1;
     switch (t->setup.kind) {

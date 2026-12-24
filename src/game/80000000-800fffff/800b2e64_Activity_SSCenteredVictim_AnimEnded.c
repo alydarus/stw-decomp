@@ -2,7 +2,7 @@
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
-typedef struct A { ActivityData base; u8 x10, x11; char p12[2]; Character *attacker; } A;
+typedef struct A { ActivityData base; u8 attacker_done, free_yaw; char p12[2]; Character *attacker; } A;
 extern void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 extern void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 extern float D_80360434[];
@@ -36,8 +36,8 @@ static inline void rewind(Character *o) {
 
 void Activity_SSCenteredVictim_AnimEnded(A *s) {
     Character *t = s->attacker;
-    if (t->activity.data.id != 0x26 || t->anim.clip_id == 0x1a) s->x10 = 1;
-    if (!s->x10) {
+    if (t->activity.data.id != 0x26 || t->anim.clip_id == 0x1a) s->attacker_done = 1;
+    if (!s->attacker_done) {
         Character *o = s->base.owner;
         play3(o, o->anim.clip_id, o->anim.time - D_80360434[1], o->anim.speed);
         return;

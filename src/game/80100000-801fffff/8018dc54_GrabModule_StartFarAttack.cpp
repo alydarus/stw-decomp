@@ -15,14 +15,14 @@ struct Unit : Character {
         return moving;
     }
 };
-struct Brain { char p0[0xfc]; Character *xfc; };
-struct O { char p0[0x28]; Brain *x28; Character *x2c; char p30[8]; s16 x38; char p3a[0xbe]; void *xf8; char pfc[0x20]; int x11c; };
+struct Brain { char p0[0xfc]; Character *owner; };
+struct O { char p0[0x28]; Brain *manager; Character *host; char p30[8]; s16 priority; char p3a[0xbe]; void *victim; char pfc[0x20]; int mode; };
 extern "C" void Activities_StartCharge_v1(Bits8 *, void *);
 extern "C" void GrabModule_StartFarAttack(O *o) {
-    if (((Unit *)o->x28->xfc)->Moving()) {
-        Activities_StartCharge_v1(&o->x2c->activity.data.flags.byte.hi, o->xf8);
-        o->x11c = 3;
-        o->xf8 = 0;
-        o->x38 = 100;
+    if (((Unit *)o->manager->owner)->Moving()) {
+        Activities_StartCharge_v1(&o->host->activity.data.flags.byte.hi, o->victim);
+        o->mode = 3;
+        o->victim = 0;
+        o->priority = 100;
     }
 }

@@ -27,7 +27,7 @@ struct Act2d_SSSweepSequence {
     int serial;
     char hit[0x3a - 0x20];
     Bits8 f3a;
-    u8 x3b;
+    u8 ticks;
 };
 static inline f32 seconds(int frames) { return 0.05f * (f32)frames; }
 static inline void setAnim(Character *o, int id, f32 from, u8 loop) {
@@ -83,7 +83,7 @@ extern "C" void Act2d_SSSweepSequence_choose_target(Act2d_SSSweepSequence *a) {
         a->f3a.b4 = 1;
         a->f3a.b2 = 1;
         CombatActivity_SetState2(a);
-        a->x3b = 0;
+        a->ticks = 0;
         a->f3a.b3 = 0;
     } else {
         CombatActivity_SetState5(a);
