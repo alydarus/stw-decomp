@@ -1,35 +1,36 @@
 /* 80219914 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PriestessAttack_Draw */
 #include "match/ctx.h"
+/* Names: as in PriestessAttack_Update 80218444 */
 typedef struct {
     char p[0xc];
-    char xc[0x94 - 0xc];
-    int x94;
-} E;
+    char look[0x94 - 0xc];    /* colour and matrix */
+    int life;
+} AttackModel;
 typedef struct {
     char p[0x28];
-    char x28[0xc];
-    char x34[0x7c - 0x34];
-    char x7c[0xc];
-    char x88[0xd0 - 0x88];
-    E b[10];
-    E a[10];
-    E c[4];
-} O;
+    char core[0xc];
+    char coreLook[0x7c - 0x34];
+    char shell[0xc];
+    char shellLook[0xd0 - 0x88];
+    AttackModel glow[10];
+    AttackModel beam[10];
+    AttackModel charm[4];
+} PriestessAttack;
 extern void DrawList_AddTransformed(void *, void *);
-void PriestessAttack_Draw(O *o) {
+void PriestessAttack_Draw(PriestessAttack *o) {
     int i;
-    DrawList_AddTransformed(o->x28, o->x34);
-    DrawList_AddTransformed(o->x7c, o->x88);
+    DrawList_AddTransformed(o->core, o->coreLook);
+    DrawList_AddTransformed(o->shell, o->shellLook);
     for (i = 0; i < 4; i++) {
-        E *e = (E *)((char *)o->c + i * sizeof(E));
-        DrawList_AddTransformed(e, e->xc);
+        AttackModel *e = (AttackModel *)((char *)o->charm + i * sizeof(AttackModel));
+        DrawList_AddTransformed(e, e->look);
     }
     for (i = 0; i < 10; i++) {
-        E *e = (E *)((char *)o->a + i * sizeof(E));
-        if (e->x94) {
-            DrawList_AddTransformed(e, e->xc);
-            e = (E *)((char *)o->b + i * sizeof(E));
-            DrawList_AddTransformed(e, e->xc);
+        AttackModel *e = (AttackModel *)((char *)o->beam + i * sizeof(AttackModel));
+        if (e->life) {
+            DrawList_AddTransformed(e, e->look);
+            e = (AttackModel *)((char *)o->glow + i * sizeof(AttackModel));
+            DrawList_AddTransformed(e, e->look);
         }
     }
 }

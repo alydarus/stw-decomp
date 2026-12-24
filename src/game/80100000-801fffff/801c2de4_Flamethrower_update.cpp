@@ -42,10 +42,10 @@ typedef struct
 typedef struct 
 {
   Vtx v[16];
-  u32 x100[16];
+  u32 frame[16];     /* rectangle on the sheet */
   u8 col[16][4];
-  u8 x180[16];
-  u8 *flags() { return x180; }
+  u8 spin[16];
+  u8 *flags() { return spin; }
 } Buf;
 typedef struct 
 {
@@ -58,21 +58,21 @@ typedef struct
   f32 vx;
   f32 vy;
   f32 vz;
-  f32 xc;
-  u16 x10;
-  u16 x12;
-  s16 x14;
-  s16 x16;
-  f32 x18;
-  f32 x1c;
+  f32 drag;
+  u16 size;          /* it grows from size to end_size */
+  u16 end_size;
+  s16 life;
+  s16 left;          /* of its life, in frames */
+  f32 fade;
+  f32 remainder;     /* of the fade, 801c3b10 */
 } P;
 typedef struct 
 {
   char p[0x30];
   u8 x30h : 1;
-  u8 x30l : 7;
+  u8 volumes : 7;
   char p31[0xb];
-  s8 x3c;
+  s8 volume;
 } Ent;
 typedef struct Skeleton 
 {
@@ -88,22 +88,22 @@ typedef struct
 } Mtx;
 typedef struct 
 {
-  int x0;
+  int last;          /* particle made last, -1 none */
   Character *owner;
-  u16 x8;
-  u16 xa;
-  f32 xc;
-  int x10;
-  f32 x14;
-  u8 x18;
+  u16 size;
+  u16 end_size;
+  f32 speed;
+  int life;
+  f32 drag;
+  u8 stopped;
   char p19[0x2c - 0x19];
   Mesh *particles[0x50];
   P p[0x50];
   char pb6c[0xba0 - 0xb6c];
-  int xba0;
-  u32 xba4;
+  int alive;
+  u32 next;
   char pba8[4];
-  void *xbac;
+  void *sheet;
 } Obj;
 extern "C" {
 extern int D_80351b98[];
@@ -231,7 +231,7 @@ static inline void setFlag(Mesh *m, u8 f) { m->b->flags()[m->idx] = f; }
 static inline u32 *uvs(Mesh *m) { u8 *b = (u8 *) m->b; b += m->idx << 2; return (u32 *) (b + 0x100); }
 static inline Vtx *at(Buf *b, int i) { Vtx *v = b->v; v += i; return v; }
 static inline void age(Mesh *m, P *p, u32 i, u32 *uv) {
-  f32 t = (f32) p->x16 / (f32) p->x14;    /* life left, 1 -> 0 */
+  f32 t = (f32) p->left / (f32) p->life;    /* life left, 1 -> 0 */
   FlamethrowerParticle_apply_lift(p);
   Fade(m, p, t);
   *uv = FlamethrowerParticle_size(p, i, t);
@@ -239,12 +239,12 @@ static inline void age(Mesh *m, P *p, u32 i, u32 *uv) {
 /* one tick of a living particle: fade, then kill it once its packed size is past the limit */
 static inline void live(Obj *o, Mesh *m, P *p, u32 i, u32 *uv) {
   age(m, p, i, uv);
-  if ((i & 1) && (*uv & 0xffff) > p->x12) {
+  if ((i & 1) && (*uv & 0xffff) > p->end_size) {
     m->b->v[m->idx].c = -1;
-    o->xba0--;
-  } else if ((i & 2) && (*uv & 0xffff) > p->x10 + ((p->x12 - p->x10) >> 1)) {
+    o->alive--;
+  } else if ((i & 2) && (*uv & 0xffff) > p->size + ((p->end_size - p->size) >> 1)) {
     m->b->v[m->idx].c = -1;
-    o->xba0--;
+    o->alive--;
   } else {
     *(f32 *) &m->b->v[m->idx].c = *(f32 *) uv;
   }
@@ -260,7 +260,7 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
   Mesh *m;
   Vtx *v;
   P *p;
-  int left = o->xba0;
+  int left = o->alive;
   u32 i;
   Character *own;
   for (i = 0; i < 0x50 && left != 0; i++)
@@ -275,10 +275,10 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
       moveBy(v, p->vx * dt, p->vy * dt, p->vz * dt);
       if (flag)
       {
-        if (--p->x16 <= 0)
+        if (--p->left <= 0)
         {
           m->b->v[m->idx].c = -1;
-          o->xba0--;
+          o->alive--;
         }
         else
         {
@@ -287,7 +287,7 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
       }
     }
   }
-  if (o->x18 == 0)
+  if (o->stopped == 0)
   {
     own = o->owner;
     Ent *e = own->anim.skeleton->anim_data[own->anim.clip_id];
@@ -297,10 +297,10 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
     int cnt;
     Mesh *m;
     int j;
-    if (!(e->x30l == 1))
+    if (!(e->volumes == 1))
       bone = 0x3c;
     else
-      bone = e->x3c;
+      bone = e->volume;
     if (bone == 0x3c)
       WeaponVolume_world_points_single(&own->weapon_kind, &pos[0], GetBone(own, own->weapon_kind));
     else
@@ -311,14 +311,14 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
     start.y = pos[0].y;
     start.z = pos[0].z;
     cur = start;
-    if (o->x0 != -1)
+    if (o->last != -1)
     {
       /* fill the gap since the last spawn with particles every k units */
-      Mesh *m = o->particles[o->x0];
+      Mesh *m = o->particles[o->last];
       Vtx *v = at(m->b, m->idx);
       V4 *dp = &d, *np = &n;
       V4 dl(cur.x - v->x, cur.y - v->y, cur.z - v->z);
-      f32 k = 0.0075f * (f32) o->x8;
+      f32 k = 0.0075f * (f32) o->size;
       *dp = dl;    /* ORIGINAL READS UNSET VALUE: dl.w (stfs f22 at 0x801c3348, f22 never written) (fix for PC port) */
       unit(dp);
       *np = *dp;
@@ -331,7 +331,7 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
     for (j = 0; j < cnt; j++)
     {
       u32 r = Rng_range(&sda13_m6630, 0, 0xff);    /* bit 1: larger flash */
-      m = o->particles[o->xba4];
+      m = o->particles[o->next];
       u32 flg;
       f32 fade;
       f32 ang;
@@ -340,54 +340,54 @@ u8 Flamethrower_update(Obj *o, u8 flag, f32 dt)
       s16 life;
       P *q;
       if (m->b->v[m->idx].c == -1)
-        o->xba0++;
+        o->alive++;
       flg = r & 2;
       u8 c[4] = {0x80, 0x64, 0x64, 0x64};
       u32 res2;
-      if (o->xba4 & 1)
+      if (o->next & 1)
       {
         c[0] >>= 1;
         c[1] >>= 1;
         c[2] >>= 1;
         c[3] >>= 1;
       }
-      else if (o->xba4 & 2)
+      else if (o->next & 2)
       {
         c[3] >>= 1;
         c[2] >>= 1;
       }
-      life = (int)(Scaled(o->x10, 1.0f) * Range(0.75f, 0.25f));
-      if (o->xba4 & 3)
+      life = (int)(Scaled(o->life, 1.0f) * Range(0.75f, 0.25f));
+      if (o->next & 3)
         life >>= 1;
       fade = -(f32) c[3] / (f32) (life >> 1);
-      q0 = parts(o) + o->xba4;
-      V4 dir(0.0f, Rng_float(&sda13_m6630), o->xc);
+      q0 = parts(o) + o->next;
+      V4 dir(0.0f, Rng_float(&sda13_m6630), o->speed);
       base = own->yaw;
       ang = Wrap(base + (0.18849556f * Rng_float(&sda13_m6630) + -0.09424778f));
       V3 vel = rotY(dir, ang);
-      q = parts(o) + o->xba4;
+      q = parts(o) + o->next;
       q0->vx = vel.x;
       q0->vy = vel.y;
       q0->vz = vel.z;
-      q0->x14 = life;
-      q0->x16 = life;
-      q0->x18 = fade;
-      q0->x1c = 0.0f;
-      q0->xc = o->x14;
-      { u16 ds = o->xa; q0->x10 = o->x8; q0->x12 = ds; }
-      res2 = FlamethrowerParticle_size(q, o->xba4, 1.0f);
+      q0->life = life;
+      q0->left = life;
+      q0->fade = fade;
+      q0->remainder = 0.0f;
+      q0->drag = o->drag;
+      { u16 ds = o->end_size; q0->size = o->size; q0->end_size = ds; }
+      res2 = FlamethrowerParticle_size(q, o->next, 1.0f);
       setCol(m, c);
       setPos(m, cur.x, cur.y, cur.z);
       setUV(m, &res2);
       setFlag(m, 0);
-      SpriteSheet_GetFrameRect(o->xbac, flg, uvs(m));
-      o->x0 = o->xba4;
-      if (++o->xba4 >= 0x50)
-        o->xba4 = 0;
+      SpriteSheet_GetFrameRect(o->sheet, flg, uvs(m));
+      o->last = o->next;
+      if (++o->next >= 0x50)
+        o->next = 0;
       cur.x += step.x;
       cur.y = cur.y + step.y;
       cur.z += step.z;
     }
   }
-  return o->xba0 != 0;
+  return o->alive != 0;
 }

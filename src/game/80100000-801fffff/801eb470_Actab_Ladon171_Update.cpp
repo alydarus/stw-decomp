@@ -64,9 +64,9 @@ struct O : Character {
     }
 };
 struct S {
-    ActivityData base; T *target; f32 time; char p18[4]; f32 x1c; f32 x20; f32 x24; Bits8 f28;
+    ActivityData base; T *target; f32 time; char p18[4]; f32 pitch; f32 roll; f32 yaw; Bits8 f28;
 };
-struct D { char p[0x28]; f32 x28; };
+struct D { char p[0x28]; f32 length; };    /* flight path; time runs up to length */
 extern "C" {
 extern f32 D_80360434[];
 extern D D_803cc81c;
@@ -122,7 +122,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
         return;
     }
     s->time = s->time + D_80360434[1];
-    near = s->time >= D_803cc81c.x28;
+    near = s->time >= D_803cc81c.length;
     HermiteSegment_Evaluate(&D_803cc81c, &a, &s->time);
     FlightCurve_get_point(&D_803cc81c, &b, &s->time);
     pitch = 0.0f;
@@ -145,26 +145,26 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     }
     {
         static f32 maxyaw = 0.03f;
-        d = wrap(yaw - s->x24, 6.2831855f);
+        d = wrap(yaw - s->yaw, 6.2831855f);
         if (d < 0.0f && d < -maxyaw) {
             d = -maxyaw;
         }
         if (d > 0.0f && d > maxyaw) {
             d = maxyaw;
         }
-        s->x24 = wrap(s->x24 + d, 6.2831855f);
+        s->yaw = wrap(s->yaw + d, 6.2831855f);
     }
     {
         static f32 maxp = 0.01f;
         f32 dp;
-        dp = wrap(pitch - s->x1c, 6.2831855f);
+        dp = wrap(pitch - s->pitch, 6.2831855f);
         if (dp < 0.0f && dp < -maxp) {
             dp = -maxp;
         }
         if (dp > 0.0f && dp > maxp) {
             dp = maxp;
         }
-        s->x1c = wrap(s->x1c + dp, 6.2831855f);
+        s->pitch = wrap(s->pitch + dp, 6.2831855f);
     }
     if (!near) {
         FlightCurve_get_direction(&D_803cc81c, &c, &s->time);
@@ -172,20 +172,20 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     {
         static f32 up = 30.0f;
         c.y += up;
-        unrotY(&c, s->x24);
+        unrotY(&c, s->yaw);
     }
     r = (f32)asin(-c.x / len2s(c.x, c.y, c.z));
     {
         f32 dr;
         static f32 maxr = 0.01f;
-        dr = wrap(r - s->x20, 6.2831855f);
+        dr = wrap(r - s->roll, 6.2831855f);
         if (dr < 0.0f && dr < -maxr) {
             dr = -maxr;
         }
         if (dr > 0.0f && dr > maxr) {
             dr = maxr;
         }
-        s->x20 = wrap(s->x20 + dr, 6.2831855f);
+        s->roll = wrap(s->roll + dr, 6.2831855f);
     }
     if (!sda_m7939) {
         D_8034c0fc.m[0][0] = 1.0f;
@@ -210,7 +210,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     {
         f32 sn, cs;
         f32 ang;
-        ang = s->x20;
+        ang = s->roll;
         cs = cos(ang);
         sn = sin(ang);
         p1 = m.m[1];
@@ -218,7 +218,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     }
     {
         f32 cs, sn, ang;
-        ang = s->x1c;
+        ang = s->pitch;
         cs = cos(ang);
         sn = sin(ang);
         p2 = m.m[2];
@@ -226,7 +226,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     }
     {
         f32 cs, ang, sn;
-        ang = s->x24;
+        ang = s->yaw;
         cs = cos(ang);
         sn = sin(ang);
         rotB(m.m[0], p2, cs, sn);
@@ -236,7 +236,7 @@ extern "C" void Actab_Ladon171_Update(S *s) {
     SetMoveGoal__8ActivityFRC4Vec4(s, &a);
     s->base.owner->xform = m;
     s->base.owner->vel = b;
-    ((O *)s->base.owner)->setyaw(s->x24);
+    ((O *)s->base.owner)->setyaw(s->yaw);
     Actab_Ladon171_update_anim(s, near);
     if (near && s->f28.b1) {
         if (0.0f == d) {

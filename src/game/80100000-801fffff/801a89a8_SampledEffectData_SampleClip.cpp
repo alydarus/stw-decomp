@@ -3,8 +3,10 @@
 #include "match/ctx.h"
 
 /* Fills the samples of one clip of a sampled particle effect: one run of samples per particle, with its motion, size,
-   colour, picture and the box that holds it all. Names are guesses.
-   Xbox twin 0x55350: p.x148 read once per particle (0x55513); Take adds n to +4, reads it back and subtracts n
+   colour, picture and the box that holds it all. Names are ours: each member of Recipe is named after what this
+   function makes of it (From/To at the start and end of a life, Low/High the range, Start/End the part of the life it takes);
+   key is the one SpriteStore_AllocSprite 8019a390 looks for (801fe60c passes +0x14 of a sheet).
+   Xbox twin 0x55350: p.anchor read once per particle (0x55513); Take adds n to +4, reads it back and subtracts n
    (0x554d0..0x554de); move = speed * (1/60), loss = move * drag, speed -= loss, pos += move - loss (0x55ee5..0x55f46);
    position stored as pos - old, then old = pos (0x56239); the box is widened axis by axis (0x56c22 on).
    The table's set(n) is that of the matched caller 801aa1e0. operator* with a const reference as in matched 801f4210.
@@ -13,7 +15,7 @@
 typedef unsigned short u16;
 /* one row of random numbers for a particle, made by SampledEffectData_MakePicks */
 struct Picks {
-    int x0, x4, x8, xc, x10, x14, x18, x1c, x20, x24, x28, x2c, x30, x34, x38, x3c;
+    int dragFrom, dragTo, weightFrom, weightTo, colourFrom, colourTo, alphaFrom, alphaTo, widthFrom, widthTo, heightFrom, heightTo, spinFrom, spinTo, angle, speed;
 };
 extern "C" void Memory_Free(void *);
 inline void operator delete[](void *p) { Memory_Free(p); }
@@ -47,16 +49,16 @@ struct Colour { u8 r, g, b, a; };
 struct Sample {
     float x, y, z;
     u32 size;
-    u32 x10;
+    u32 frame;        /* the picture: its rectangle on the sheet */
     Colour colour;
     u8 angle;
-    u8 x19;
+    u8 drag;
     char p1a[6];
 };
-struct Texture { char p0[0x14]; u16 x14; char p16[6]; };
+struct Texture { char p0[0x14]; u16 key; char p16[6]; };
 struct SampledClip {
     char p0[0x32];
-    u16 x32;
+    u16 textureKey;
     char p34[0x10];
 };
 struct SampledEffect {
@@ -81,23 +83,23 @@ struct Recipe {
     float lifeLow, lifeHigh;
     u8 angleLow, angleHigh;
     char paa[2];
-    float xac, xb0, xb4, xb8, xbc, xc0;
-    u8 xc4;
+    float spinFromLow, spinFromHigh, spinToLow, spinToHigh, spinStart, spinEnd;
+    u8 alternateSpin;
     char pc5[3];
     Vec4 speedLow, speedHigh;
-    float xe8, xec, xf0, xf4, xf8, xfc;
-    u8 x100, x101, x102, x103, x104, x105, x106, x107, x108, x109, x10a, x10b;
-    float x10c, x110;
-    u8 x114, x115, x116, x117;
-    float x118, x11c, x120;
-    u16 x124, x126, x128, x12a;
-    float x12c, x130;
+    float weightFromLow, weightFromHigh, weightToLow, weightToHigh, weightStart, weightEnd;
+    u8 redFromLow, greenFromLow, blueFromLow, redFromHigh, greenFromHigh, blueFromHigh, redToLow, greenToLow, blueToLow, redToHigh, greenToHigh, blueToHigh;
+    float colourStart, colourEnd;
+    u8 alphaFromLow, alphaFromHigh, alphaToLow, alphaToHigh;
+    float alphaStart, alphaEnd, fadeIn;
+    u16 widthFromLow, widthFromHigh, widthToLow, widthToHigh;
+    float widthStart, widthEnd;
     char p134[4];
-    u16 x138, x13a, x13c, x13e;
-    float x140, x144;
-    int x148;
-    u8 x14c, x14d, x14e, x14f;
-    float x150, x154;
+    u16 heightFromLow, heightFromHigh, heightToLow, heightToHigh;
+    float heightStart, heightEnd;
+    int anchor;    /* 0 grows from the middle, 1 upwards, 2 downwards */
+    u8 dragFromLow, dragFromHigh, dragToLow, dragToHigh;
+    float dragStart, dragEnd;
 };
 extern "C" {
 extern int sda_m6630;
@@ -138,7 +140,7 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
     float lifeLow = p.lifeLow;
     float lifeHigh = p.lifeHigh;
     Texture *texture = &e->texture[p.texture];
-    float fadeIn = p.x120;
+    float fadeIn = p.fadeIn;
     float minX = 3.4028235e38f, minY = 3.4028235e38f, minZ = 3.4028235e38f;
     float maxX = -3.4028235e38f, maxY = -3.4028235e38f, maxZ = -3.4028235e38f;
     float maxWidth = -3.4028235e38f, maxHeight = -3.4028235e38f;
@@ -152,21 +154,21 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
         float t = 0.0f;
         Vec4 pos(0.0f, 0.0f, 0.0f);
         Vec4 old(0.0f, 0.0f, 0.0f);
-        int kind = p.x148;
-        Vec4 gain = (p.speedHigh - p.speedLow) * (1.0f / (float)count) * (float)table.item[i].x3c;
+        int kind = p.anchor;
+        Vec4 gain = (p.speedHigh - p.speedLow) * (1.0f / (float)count) * (float)table.item[i].speed;
         Vec4 speed = p.speedLow + gain;
-        float angle = ((float)p.angleHigh - (float)p.angleLow) / (float)count * (float)table.item[i].x38 + (float)p.angleLow;
+        float angle = ((float)p.angleHigh - (float)p.angleLow) / (float)count * (float)table.item[i].angle + (float)p.angleLow;
         u16 oldHeight = 0;
         Colour from = { 0 };
-        from.r = Pick(p.x100, p.x103, table.item[i].x10, count);
-        from.g = Pick(p.x101, p.x104, table.item[i].x10, count);
-        from.b = Pick(p.x102, p.x105, table.item[i].x10, count);
-        from.a = Pick(p.x114, p.x115, table.item[i].x18, count);
+        from.r = Pick(p.redFromLow, p.redFromHigh, table.item[i].colourFrom, count);
+        from.g = Pick(p.greenFromLow, p.greenFromHigh, table.item[i].colourFrom, count);
+        from.b = Pick(p.blueFromLow, p.blueFromHigh, table.item[i].colourFrom, count);
+        from.a = Pick(p.alphaFromLow, p.alphaFromHigh, table.item[i].alphaFrom, count);
         Colour to = { 0 };
-        to.r = Pick(p.x106, p.x109, table.item[i].x14, count);
-        to.g = Pick(p.x107, p.x10a, table.item[i].x14, count);
-        to.b = Pick(p.x108, p.x10b, table.item[i].x14, count);
-        to.a = Pick(p.x116, p.x117, table.item[i].x1c, count);
+        to.r = Pick(p.redToLow, p.redToHigh, table.item[i].colourTo, count);
+        to.g = Pick(p.greenToLow, p.greenToHigh, table.item[i].colourTo, count);
+        to.b = Pick(p.blueToLow, p.blueToHigh, table.item[i].colourTo, count);
+        to.a = Pick(p.alphaToLow, p.alphaToHigh, table.item[i].alphaTo, count);
         float time = 0.0f;
         int frame = 0;
         bool playing = p.play != 0;
@@ -174,35 +176,35 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
         if (p.play == 2) frame = Rng_range(&sda_m6630, p.firstFrame, p.lastFrame);
         int still = p.frameLow;
         if (p.frameLow != p.frameHigh) still = Rng_range(&sda_m6630, p.frameLow, p.frameHigh);
-        float dragFrom = (float)(p.x14d - p.x14c) / (float)count * (float)table.item[i].x0 + (float)p.x14c;
-        float dragTo = (float)(p.x14f - p.x14e) / (float)count * (float)table.item[i].x4 + (float)p.x14e;
-        float weightFrom = (p.xec - p.xe8) / (float)count * (float)table.item[i].x8 + p.xe8;
-        float weightTo = (p.xf4 - p.xf0) / (float)count * (float)table.item[i].xc + p.xf0;
-        float turnFrom = (p.xb0 - p.xac) / (float)count * (float)table.item[i].x30 + p.xac;
-        float turnTo = (p.xb8 - p.xb4) / (float)count * (float)table.item[i].x34 + p.xb4;
-        if (p.xc4 && (i & 1)) {
+        float dragFrom = (float)(p.dragFromHigh - p.dragFromLow) / (float)count * (float)table.item[i].dragFrom + (float)p.dragFromLow;
+        float dragTo = (float)(p.dragToHigh - p.dragToLow) / (float)count * (float)table.item[i].dragTo + (float)p.dragToLow;
+        float weightFrom = (p.weightFromHigh - p.weightFromLow) / (float)count * (float)table.item[i].weightFrom + p.weightFromLow;
+        float weightTo = (p.weightToHigh - p.weightToLow) / (float)count * (float)table.item[i].weightTo + p.weightToLow;
+        float turnFrom = (p.spinFromHigh - p.spinFromLow) / (float)count * (float)table.item[i].spinFrom + p.spinFromLow;
+        float turnTo = (p.spinToHigh - p.spinToLow) / (float)count * (float)table.item[i].spinTo + p.spinToLow;
+        if (p.alternateSpin && (i & 1)) {
             turnFrom = -turnFrom;
             turnTo = -turnTo;
         }
-        u16 widthFrom = PickShort(p.x124, p.x126, table.item[i].x20, count);
-        u16 widthTo = PickShort(p.x128, p.x12a, table.item[i].x24, count);
-        u16 heightFrom = PickShort(p.x138, p.x13a, table.item[i].x28, count);
-        u16 heightTo = PickShort(p.x13c, p.x13e, table.item[i].x2c, count);
+        u16 widthFrom = PickShort(p.widthFromLow, p.widthFromHigh, table.item[i].widthFrom, count);
+        u16 widthTo = PickShort(p.widthToLow, p.widthToHigh, table.item[i].widthTo, count);
+        u16 heightFrom = PickShort(p.heightFromLow, p.heightFromHigh, table.item[i].heightFrom, count);
+        u16 heightTo = PickShort(p.heightToLow, p.heightToHigh, table.item[i].heightTo, count);
         for (int j = 0; j < frames; j++) {
             Sample *s = sample++;
             float dt = 0.016666668f;
-            float ramp = Lerp_clamped_float(dragFrom, dragTo, t, p.x150, p.x154);
-            float weight = Lerp_clamped_float(weightFrom, weightTo, t, p.xf8, p.xfc);
+            float ramp = Lerp_clamped_float(dragFrom, dragTo, t, p.dragStart, p.dragEnd);
+            float weight = Lerp_clamped_float(weightFrom, weightTo, t, p.weightStart, p.weightEnd);
             fall += dt * (0.16366667f * (0.0001f * (10000.0f - weight)));
             speed.y += fall;
             Vec4 move = speed * dt;
             Vec4 loss = move * (0.003921569f * (255.0f - ramp));
             speed -= loss;
             pos += move - loss;
-            angle += Lerp_clamped_float(turnFrom, turnTo, t, p.xbc, p.xc0);
+            angle += Lerp_clamped_float(turnFrom, turnTo, t, p.spinStart, p.spinEnd);
             s->angle = To<u8>(angle);
-            u16 width = SizeAt(widthFrom, widthTo, t, p.x12c, p.x130);
-            u16 height = SizeAt(heightFrom, heightTo, t, p.x140, p.x144);
+            u16 width = SizeAt(widthFrom, widthTo, t, p.widthStart, p.widthEnd);
+            u16 height = SizeAt(heightFrom, heightTo, t, p.heightStart, p.heightEnd);
             float shift = 0.0f;
             if (kind == 1) shift = 0.005f * ((float)height - (float)oldHeight);
             else if (kind == 2) shift = -(0.005f * ((float)height - (float)oldHeight));
@@ -218,7 +220,7 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
             s->size &= 0xffff0000;
             s->size |= height;
             if (!playing) {
-                SpriteSheet_GetFrameRect(texture, still, &s->x10);
+                SpriteSheet_GetFrameRect(texture, still, &s->frame);
             } else {
                 switch (p.play) {
                 case 1: {  /* round and round */
@@ -229,14 +231,14 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
                         time += (float)p.firstFrame - (float)now;
                         now = To<int>(time);
                     }
-                    SpriteSheet_GetFrameRect(texture, now, &s->x10);
+                    SpriteSheet_GetFrameRect(texture, now, &s->frame);
                     break;
                 }
                 case 2: {  /* any frame */
                     int now = To<int>(time);
                     time += dt * p.rate;
                     if (now != To<int>(time)) frame = Rng_range(&sda_m6630, p.firstFrame, p.lastFrame);
-                    SpriteSheet_GetFrameRect(texture, frame, &s->x10);
+                    SpriteSheet_GetFrameRect(texture, frame, &s->frame);
                     break;
                 }
                 case 3: {  /* there and back */
@@ -259,16 +261,16 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
                             back = !back;
                         }
                     }
-                    SpriteSheet_GetFrameRect(texture, now, &s->x10);
+                    SpriteSheet_GetFrameRect(texture, now, &s->frame);
                     break;
                 }
                 }
             }
-            s->colour.r = To<u8>(Lerp_clamped_u8(from.r, to.r, t, p.x10c, p.x110));
-            s->colour.g = To<u8>(Lerp_clamped_u8(from.g, to.g, t, p.x10c, p.x110));
-            s->colour.b = To<u8>(Lerp_clamped_u8(from.b, to.b, t, p.x10c, p.x110));
-            s->x19 = To<u8>(Lerp_clamped_float(dragFrom, dragTo, t, p.x150, p.x154));
-            if (t > fadeIn) s->colour.a = To<u8>(Lerp_clamped_u8(from.a, to.a, t, p.x118, p.x11c));
+            s->colour.r = To<u8>(Lerp_clamped_u8(from.r, to.r, t, p.colourStart, p.colourEnd));
+            s->colour.g = To<u8>(Lerp_clamped_u8(from.g, to.g, t, p.colourStart, p.colourEnd));
+            s->colour.b = To<u8>(Lerp_clamped_u8(from.b, to.b, t, p.colourStart, p.colourEnd));
+            s->drag = To<u8>(Lerp_clamped_float(dragFrom, dragTo, t, p.dragStart, p.dragEnd));
+            if (t > fadeIn) s->colour.a = To<u8>(Lerp_clamped_u8(from.a, to.a, t, p.alphaStart, p.alphaEnd));
             else s->colour.a = s->colour.a = To<u8>(Lerp_clamped_u8(0, from.a, t, 0.0f, fadeIn)); /* the DOL stores it twice: stb at words 1224, 1225 */
             if ((float)width > maxWidth) maxWidth = (float)width;
             if ((float)height > maxHeight) maxHeight = (float)height;
@@ -292,6 +294,6 @@ void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Rec
         e->clips++;
     }
     SampledClip &clip = e->clip[n];
-    clip.x32 = texture->x14;
+    clip.textureKey = texture->key;
     table.set(0);
 }
