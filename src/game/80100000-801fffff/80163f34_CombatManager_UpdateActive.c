@@ -46,7 +46,7 @@ int CombatManager_UpdateActive(CombatManager *t) {
         return 0;
     }
     upd(t);
-    *(u32 *)((char *)t + 0xd4) = 0x2000;
+    t->ring.pump_mask = 0x2000;
     n = (t->ring.posted_types & 0x2000) ? t->ring.live : 0;
     if (n) CombatManager_ReadNotes(t);
     if (t->last_melee_flag != t->melee_flag) {

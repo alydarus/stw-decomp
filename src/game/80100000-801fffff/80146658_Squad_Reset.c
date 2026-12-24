@@ -4,10 +4,10 @@
 /* clears a 0x20-byte character slot (see 801465ec), releasing its character first */
 typedef struct CharSlot {
     Character *c;
-    u8 x4[4];
-    s32 x8;
-    s16 xc;
-    s16 xe;
+    u8 key[4];
+    s32 index;
+    s16 count;
+    s16 max_count;
     s8 x10;
     s8 x11;
     s16 x12;
@@ -26,9 +26,9 @@ void Squad_Reset(CharSlot *s) {
         UnlinkAll__9GroupLinkFv(&c->chain_self);
         s->c = 0U;
     }
-    s->xc = 0;
-    s->xe = 0;
-    s->x8 = -1;
+    s->count = 0;
+    s->max_count = 0;
+    s->index = -1;
     s->x11 = 0;
     s->x12 = 0;
     s->x14 = 0;

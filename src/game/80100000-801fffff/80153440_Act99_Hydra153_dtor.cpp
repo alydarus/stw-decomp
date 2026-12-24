@@ -21,20 +21,20 @@ template <class T, int N> struct Arr {
     T m[N];
     T &operator[](int i) { return m[i]; }
 };
-struct Q { char p0[0x54]; Bits8 x54; };
+struct Q { char p0[0x54]; Bits8 flags54; };
 struct Arena {
     char p0[0x24];
-    Character *x24;
+    Character *strained_head;
     char p28[0xcc - 0x28];
-    V4 pos[16];
-    f32 a[8];
-    f32 b[8];
+    V4 goal[16];    /* [8]: head_pos of 801493e8 */
+    f32 goal_radius[8];
+    f32 goal_limit[8];
     char p20c[0x2cc - 0x20c];
-    u8 x2cc[8];
-    u8 x2d4[8];
+    u8 push_on[8];
+    u8 pull_on[8];
     char p2dc[0x30c - 0x2dc];
-    Arr<Q *, 8> q;
-    Q *slot(int i) { return q[i]; }
+    Arr<Q *, 8> head_entity;
+    Q *entity(int i) { return head_entity[i]; }
 };
 extern "C" V4 D_803a8a1c;
 extern "C" f32 sda_m7e24;
@@ -47,7 +47,7 @@ extern "C" char D_80323a24[];
 extern "C" ActivityData *__dt__8ActivityFv(ActivityData *, int);
 struct O : ActivityData {
     char p10[0x18 - 0x10];
-    s8 x18;
+    s8 slot;
     void finish() {
         s8 i;
         Q *q;
@@ -60,35 +60,35 @@ struct O : ActivityData {
         owner->health.mode = 0;
         owner->flags233.b2 = 0;
         Character_SetAllianceGroup(owner, 9);
-        i = x18;
-        q = HydraHeads_Get()->slot(i);
-        q->x54.b2 = 1;
-        q->x54.b3 = 1;
-        q->x54.b4 = 0;
-        q->x54.b5 = 0;
-        i = x18;
+        i = slot;
+        q = HydraHeads_Get()->entity(i);
+        q->flags54.b2 = 1;
+        q->flags54.b3 = 1;
+        q->flags54.b4 = 0;
+        q->flags54.b5 = 0;
+        i = slot;
         p = HydraHeads_Get();
-        p->x2cc[i] = 1;
-        p->x2d4[i] = 1;
-        i = x18;
+        p->push_on[i] = 1;
+        p->pull_on[i] = 1;
+        i = slot;
         p = HydraHeads_Get();
         if (i < 7) {
-            p->pos[i].x = D_803a8a1c.x;
-            p->pos[i].y = D_803a8a1c.y;
-            p->pos[i].z = D_803a8a1c.z;
-            p->pos[i].w = D_803a8a1c.w;
-            p->a[i] = sda_m7e24;
-            p->b[i] = sda_m7e28;
+            p->goal[i].x = D_803a8a1c.x;
+            p->goal[i].y = D_803a8a1c.y;
+            p->goal[i].z = D_803a8a1c.z;
+            p->goal[i].w = D_803a8a1c.w;
+            p->goal_radius[i] = sda_m7e24;
+            p->goal_limit[i] = sda_m7e28;
         } else {
-            p->pos[i].x = p->pos[15].x;
-            p->pos[i].y = p->pos[15].y;
-            p->pos[i].z = p->pos[15].z;
-            p->pos[i].w = p->pos[15].w;
-            p->a[i] = 2.0f;
-            p->b[i] = 100.0f;
+            p->goal[i].x = p->goal[15].x;
+            p->goal[i].y = p->goal[15].y;
+            p->goal[i].z = p->goal[15].z;
+            p->goal[i].w = p->goal[15].w;
+            p->goal_radius[i] = 2.0f;
+            p->goal_limit[i] = 100.0f;
         }
         p = HydraHeads_Get();
-        if (owner == p->x24)
+        if (owner == p->strained_head)
             HydraHeads_EndStrain(HydraHeads_Get());
     }
 };

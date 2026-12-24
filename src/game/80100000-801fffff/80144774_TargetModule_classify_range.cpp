@@ -39,15 +39,15 @@ struct Bits74 {
 
 struct T_80144774 {
     u8 pad0[0x24];
-    Character *x24;
+    Character *owner;
     u8 pad28[0x2c - 0x28];
-    void *x2c;
+    void *target;
     u8 pad30[0x54 - 0x30];
-    V4 x54;
-    V4 x64;
-    Bits74 x74;
+    V4 target_pos;
+    V4 goal_pos;
+    Bits74 flags74;
     u8 pad75[0xb4 - 0x75];
-    f32 xb4;
+    f32 attack_range_sq;
 };
 
 extern "C" f32 fabsf_ptr(f32 *arg0);
@@ -57,32 +57,32 @@ extern "C" int TargetModule_classify_range(T_80144774 *o)
     f32 near_k;
     f32 far_k;
 
-    if (o->x2c == 0) {
+    if (o->target == 0) {
         return 2;
     }
-    if (o->xb4 < 4.0f) {
+    if (o->attack_range_sq < 4.0f) {
         near_k = 0.36f;
         far_k = 1.4f * 1.4f;
     } else {
         near_k = 0.5625f;
         far_k = 1.5625f;
     }
-    V4 d = o->x64 - o->x24->pos;
+    V4 d = o->goal_pos - o->owner->pos;
     f32 dist2 = d.magXZ2();
-    if (dist2 < o->xb4 * near_k) {
+    if (dist2 < o->attack_range_sq * near_k) {
         return 1;
     }
     if (d.y * d.y > 0.33333f * dist2) {
         return 2;
     }
-    if (!o->x74.b2) {
-        V4 e = o->x54 - o->x24->pos;
+    if (!o->flags74.b2) {
+        V4 e = o->target_pos - o->owner->pos;
         if (e.x * d.x + e.z * d.z < 0.0f) {
             return 2;
         }
     }
-    if (dist2 > o->xb4 * far_k) {
-        return o->x74.b0 ? 4 : 2;
+    if (dist2 > o->attack_range_sq * far_k) {
+        return o->flags74.b0 ? 4 : 2;
     }
     return fabsf_ptr(&d.y) < 1.5f ? 4 : 8;
 }

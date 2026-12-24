@@ -8,7 +8,7 @@
 #include "match/ctx.h"
 
 typedef struct V { void **data; int n; } V;
-typedef struct O { V *x0[85]; V *x154[85]; } O;
+typedef struct O { V *patterns[85]; V *words[85];    /* 8016226c */ } O;
 
 void NameArray_Free(V *t);
 void Memory_Free(void *);
@@ -24,30 +24,30 @@ void CharacterNames_Free(O *o) {
     u8 i, j;
     u32 k;
     for (i = 0; i < 85; i++) {
-        V *b = o->x154[i];
+        V *b = o->words[i];
         V *a;
         if (b) {
             u32 k;
             for (k = 0; k < b->n; k++) {
                 Memory_Free(b->data[k]);
             }
-            o->x154[i] = 0;
+            o->words[i] = 0;
             for (j = i + 1; j < 85; j++) {
-                if (o->x154[j] == b) {
-                    o->x154[j] = 0;
+                if (o->words[j] == b) {
+                    o->words[j] = 0;
                 }
             }
             destroy(b);
         }
-        a = o->x0[i];
+        a = o->patterns[i];
         if (a) {
             for (k = 0; k < a->n; k++) {
                 Memory_Free(a->data[k]);
             }
-            o->x0[i] = 0;
+            o->patterns[i] = 0;
             for (j = i + 1; j < 85; j++) {
-                if (o->x0[j] == a) {
-                    o->x0[j] = 0;
+                if (o->patterns[j] == a) {
+                    o->patterns[j] = 0;
                 }
             }
             destroy(a);
