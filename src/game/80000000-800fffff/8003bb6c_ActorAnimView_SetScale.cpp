@@ -14,14 +14,14 @@ struct OwnM44 {
 };
 inline const OwnM44 &ident() { static OwnM44 id(1); return id; }
 /* functions of this file on the shared AnimPlayer */
-struct MatrixBlock : AnimPlayer {
-    void Allocate(AnimPlayer *);
+struct ActorAnimView : AnimPlayer {
     void upd();
     void SetScale(float f);
 };
+extern "C" void Allocate__11MatrixBlockFP10AnimPlayer(AnimPlayer *, AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-void MatrixBlock::SetScale(float f) {
-    Allocate(this);
+void ActorAnimView::SetScale(float f) {
+    Allocate__11MatrixBlockFP10AnimPlayer(this, this);
     scale = f;
     (*(OwnM44 *)&matrix) = ident();
     matrix.m[1][1] = scale;

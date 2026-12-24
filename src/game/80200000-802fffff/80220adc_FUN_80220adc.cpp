@@ -8,12 +8,12 @@ typedef float f32;
 /* constructor 0x800a96e8 */
 struct KeyPoint { f32 x, y, z; int id; KeyPoint(); };
 /* constructor 0x800a96cc, destructor 0x80078a4c */
-struct Elem_800a96cc { u8 r, g, b, a; Elem_800a96cc(); ~Elem_800a96cc(); };
+struct Color { u8 r, g, b, a; Color(); ~Color(); };
 /* constructor 0x800a96c0, destructor 0x800a9684 */
 struct Flag { u8 on; Flag(); ~Flag(); };
 struct KeySet {
     KeyPoint key[16];
-    Elem_800a96cc color[16];
+    Color color[16];
     char p140[0x180 - 0x140];
     Flag flag[16];
     int kind;

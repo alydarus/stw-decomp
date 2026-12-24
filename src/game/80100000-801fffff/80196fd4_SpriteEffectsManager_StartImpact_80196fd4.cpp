@@ -8,8 +8,8 @@ struct C3 { unsigned char r, g, b; };
 struct V { float x, y, z, w; };
 struct S;
 struct O { char pad[0x1f6c]; S *s; };
-extern "C" R *Init__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(R *, C3 *, const void *, int, V *, float, float, float);
-extern "C" void Add__10ImpactPoolFiRC5Light(S *, int, R *);
+extern "C" R *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(R *, C3 *, const void *, int, V *, float, float, float);
+extern "C" void Add__10ImpactPoolFiRC12ImpactConfig(S *, int, R *);
 static const C3 kc = { 0x40, 0x40, 0x20 };
 static const char KK[8] = { 0x00,0x00,0x00,0x00,0x00,0x00,0x00,0x00 };
-extern "C" void SpriteEffectsManager_StartImpact_80196fd4(O *o, int a, float x, float y) { S *s = o->s; if (s) { R r; V v; v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; C3 c = kc; Add__10ImpactPoolFiRC5Light(s, a, Init__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(&r, &c, KK, 0, &v, y, x, 1.0f)); } }
+extern "C" void SpriteEffectsManager_StartImpact_80196fd4(O *o, int a, float x, float y) { S *s = o->s; if (s) { R r; V v; v.x = 1.0f; v.y = 1.0f; v.z = 1.0f; C3 c = kc; Add__10ImpactPoolFiRC12ImpactConfig(s, a, __ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(&r, &c, KK, 0, &v, y, x, 1.0f)); } }

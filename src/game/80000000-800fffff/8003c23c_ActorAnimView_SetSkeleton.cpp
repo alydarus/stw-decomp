@@ -22,12 +22,12 @@ extern "C" int PoseCache_TakeSlot(Res *, int);
 extern "C" void *PoseCache_GetMatrices(Res *, int);
 extern "C" void *PoseCache_GetVectors(Res *, int);
 /* functions of this file on the shared AnimPlayer */
-struct MatrixBlock : AnimPlayer {
-    void Allocate(AnimPlayer *);
+struct ActorAnimView : AnimPlayer {
     void SetSkeleton(Skeleton *a);
 };
+extern "C" void Allocate__11MatrixBlockFP10AnimPlayer(AnimPlayer *, AnimPlayer *);
 extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-void MatrixBlock::SetSkeleton(Skeleton *a) {
+void ActorAnimView::SetSkeleton(Skeleton *a) {
     if (skeleton == a) return;
     PoseCache_ReleaseSlot(&gRes, resource);
     resource = -1;
@@ -38,7 +38,7 @@ void MatrixBlock::SetSkeleton(Skeleton *a) {
         resource = PoseCache_TakeSlot(&gRes, a->battle_table);
         bone_matrices = (M44 *)((char *)PoseCache_GetMatrices(&gRes, resource));
         pose = (V4 *)(PoseCache_GetVectors(&gRes, resource));
-        Allocate(this);
+        Allocate__11MatrixBlockFP10AnimPlayer(this, this);
         if (skeleton->anim_data[clip_id] == 0) clip_id = 0;
         {
             int i;

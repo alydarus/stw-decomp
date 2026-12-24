@@ -6,11 +6,9 @@
 typedef unsigned char u8;
 typedef float f32;
 struct Character;
-struct Place;
-struct Hit;
 inline void *operator new(unsigned long, void *place) { return place; }
 extern "C" void fn_80022bb8(void *, int);
-struct Activity_80331724 : Activity { Activity_80331724(Character *, Hit *, const Place *, int, int, int); virtual ~Activity_80331724(); };    /* constructor 0x801db370 */
+struct Activity_80331724 : Activity { Activity_80331724(Character *, Character *, const V4 *, int, int, int); virtual ~Activity_80331724(); };    /* constructor 0x801db370 */
 extern "C" void Activities_StartSweepAttackNoTarget(ActivitySlot *slot, int p1) {
     delete (Activity *)slot->storage;
     new (slot->storage) Activity_80331724(slot->character, 0, 0, p1, 0, 0);

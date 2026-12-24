@@ -81,7 +81,7 @@ static inline void xa4940(O *o) {
     if (o->anim.flags.b0 && o->anim.time > o->anim.loop_start + o->anim.loop_length) o->anim.flags.b0 = 0;
     MatrixBlock_UpdateStream(&o->anim, &o->anim);
 }
-void Character_UpdateCollisions(O *, float);
+extern "C" void Character_UpdateCollisions__FP9Characterf(O *, float);
 extern "C" void Character_UpdatePhysics(O *o) {
     V4 tot;
     V4 d;
@@ -148,6 +148,6 @@ extern "C" void Character_UpdatePhysics(O *o) {
             o->ph.integrate(dt);
         }
         Character_UpdatePush(o);
-        Character_UpdateCollisions(o, D_80360434.x4);
+        Character_UpdateCollisions__FP9Characterf(o, D_80360434.x4);
     }
 }

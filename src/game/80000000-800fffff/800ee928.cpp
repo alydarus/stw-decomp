@@ -60,12 +60,13 @@ struct SpriteBatchList {
     char p0[4];
 };
 struct Message;
-struct ItemList {
+struct Renderer;
+extern "C" void Handle__8ItemListFPC7Message(Renderer *, const Message *);    /* 0x800a94a8 */
+struct Renderer {
     char p0[0xc];
     void *list[1];                               /* one for each texture, number not known */
     void Reset();                                /* 0x80220b98 */
     void Begin();                                /* 0x800a9484 */
-    void Handle(const Message *);                     /* 0x800a94a8 */
     void End();                                  /* 0x800a949c */
 };
 struct Menu {
@@ -97,7 +98,7 @@ struct Answer {
 };
 extern "C" {
 extern Game D_80365d8c;
-extern ItemList D_8038b774;
+extern Renderer D_8038b774;
 extern char D_80361bf8[];    /* the texts */
 extern struct Frontend *sda_m74e0;
 void Profiler_MarkRgb(int red, int green, int blue);    /* colour of the time bar */
@@ -211,7 +212,7 @@ bool Frontend::Update() {
             for (u32 i = 0; i < it->BlockCount(); i++) {
                 for (u32 k = 0; k < 16; k++) {
                     if (it->block[i].First()[k].IsShown()) {
-                        D_8038b774.Handle((const Message *)&it->block[i]);
+                        Handle__8ItemListFPC7Message(&D_8038b774, (const Message *)&it->block[i]);
                         break;
                     }
                 }

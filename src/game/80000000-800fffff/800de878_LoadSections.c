@@ -71,7 +71,7 @@ float fn_80159650(int);
 void MemoryCard_Init(const char *);
 void AnimStream_init(void);
 void fn_8018c234(void);
-void __dt__10T_800aac94Fv(Parser *, int);
+void __dt__9IniReaderFv(Parser *, int);
 static inline void CopyName(char *to, u32 size, const char *from) {
     while (size-- != 0 && (*to++ = *from++) != 0) ;
 }
@@ -159,5 +159,5 @@ void LoadSections(void) {
     MemoryCard_Init("DATA\\GENERIC_GRAPHICS\\MemCard\\");
     AnimStream_init();
     fn_8018c234();
-    __dt__10T_800aac94Fv(&p, -1);
+    __dt__9IniReaderFv(&p, -1);
 }

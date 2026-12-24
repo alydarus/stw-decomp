@@ -47,14 +47,14 @@ struct Glow : Node_80316cc4 {
     }
     virtual ~Glow();   /* fn_80288768 */
 };
-struct Elem_80288698 {
+struct Spark {
     char x0[0x70];
-    Elem_80288698();    /* fn_80288698 */
-    ~Elem_80288698();   /* fn_80288628 */
+    Spark();    /* fn_80288698 */
+    ~Spark();   /* fn_80288628 */
 };
 struct SparkSet {
     char x0[8];
-    Elem_80288698 spark[10];
+    Spark spark[10];
     SparkSet() {}
     ~SparkSet();   /* fn_802885cc */
 };

@@ -13,8 +13,8 @@ extern char sda_m6630;
 extern const C3 sda2_m54d0;
 extern const float sda2_m5330;
 extern float Rng_float(void *);
-extern X *Init__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);
-extern void Add__10ImpactPoolFiRC5Light(void *, int, X *);
+extern X *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);
+extern void Add__10ImpactPoolFiRC12ImpactConfig(void *, int, X *);
 void SpriteEffectsManager_StartImpact_80196c1c(EffectTable *o, int a, float f1, float f2) {
     if (o->impact != 0) {
         C3 c = sda2_m54d0;
@@ -31,7 +31,7 @@ void SpriteEffectsManager_StartImpact_80196c1c(EffectTable *o, int a, float f1, 
         d = c;
         {
             void *q = o->impact;
-            Add__10ImpactPoolFiRC5Light(q, a, Init__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(&b, &d, &sda2_m5330, 0, &v, f2, f1, 1.0f));
+            Add__10ImpactPoolFiRC12ImpactConfig(q, a, __ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(&b, &d, &sda2_m5330, 0, &v, f2, f1, 1.0f));
         }
     }
 }

@@ -215,13 +215,16 @@ def selftest():
              ('lo', 'consensus', 0x80400000, False), ('lo', 'consensus', None, False),       # data
              ('call', 'defined by a source', 0x80007fb4, False), ('call', 'this object', 0x80007fb4, False), ('sda21', 'linker', 0x80400000, False)]
     bad = [c for c in cases if undefined_ref(c[0], c[1], c[2], text) != c[3]]
-    print('selftest %s: undefined code names, %d cases' % ('FAIL %s' % bad if bad else 'PASS', len(cases)))
+    if undefined_ref('call', 'consensus', 0x80007fb4, text, own=True): bad.append('own weak copy')
+    print('selftest %s: undefined code names, %d cases' % ('FAIL %s' % bad if bad else 'PASS', len(cases) + 1))
     return 0 if got == want and not bad else 1
 
 
-def undefined_ref(kind, how, d, text):
+def undefined_ref(kind, how, d, text, own=False):
     """True for a reference to code whose name no compiled source defines as a global, however the name got its address
-    (functions.csv, an address in the name, or only the agreement of all references: 'consensus')"""
+    (functions.csv, an address in the name, or only the agreement of all references: 'consensus'). own: the object that
+    makes the reference has its own (weak) copy of the function, for example an inline member; a link finds that one"""
+    if own and how == 'consensus': return False
     return how in ('functions.csv', 'name', 'consensus') and (kind == 'call' or (d is not None and any(x <= d < y for x, y in text)))
 
 
@@ -286,6 +289,7 @@ def main():
         if addr_in(name) is not None: return 'name', addr_in(name)
         return 'consensus', None
 
+    owned = {(x[0], x[4]) for x in refs if x[6] == 'func'}
     recs = []
     for src, ra, off, kind, name, ad, local, d, fld, fn in refs:
         if local in ('def', 'failed', 'data', 'gdata'): recs.append((src, ra, off, kind, name, ad, local, None, d, fld, fn)); continue
@@ -317,7 +321,7 @@ def main():
                 continue
             S = agreed[name]
         cands = S if isinstance(S, set) else {S}
-        if a.undef and undefined_ref(kind, how, d, TEXT):
+        if a.undef and undefined_ref(kind, how, d, TEXT, (src, name) in owned):
             tgt = (d - ad) & 0xFFFFFFFF if d is not None else (min(cands) if len(cands) == 1 else None)
             g = sorted(n for n, v in gdef.items() if tgt in v) if tgt is not None else []
             if g: why = ('C++ ' if any('__' in n.lstrip('_') for n in g) else 'C ') + '/'.join(g)

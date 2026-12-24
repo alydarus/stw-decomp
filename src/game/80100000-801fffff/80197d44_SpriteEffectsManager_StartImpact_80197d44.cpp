@@ -9,10 +9,11 @@ struct Shape { u8 byte[8]; };
 class ImpactConfig {
 public:
     ImpactConfig() {}
-    ImpactConfig *Init(const Color &color, const Shape &shape, int kind, const Vec4 &place, float a, float b, float c);
 private:
     float a, b, c; u8 shape[8]; Color color; u8 kind; Vec4 place; int x28;
 };
+/* the constructor, 0x8019d1c0, called on the object made in place */
+extern "C" ImpactConfig *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(ImpactConfig *, const Color &color, const Shape &shape, int kind, const Vec4 &place, float a, float b, float c);
 class ImpactPool { public: void Add(int slot, const ImpactConfig &light); };
 struct Actor { char p0[0x1f6c]; ImpactPool *lights; };
 static const Color lightColor = { 0x5c, 0x57, 0x4d };
@@ -26,6 +27,6 @@ extern "C" void SpriteEffectsManager_StartImpact_80197d44(Actor *actor, int slot
         Vec4 v;
         v.x = 2.0f; v.y = 0.5f; v.z = 2.0f;
         Color c = lightColor;
-        lights->Add(slot, *(new (&l) ImpactConfig)->Init(c, lightShape, 0, v, 0.7f, 0.3f, 1.0f));
+        lights->Add(slot, *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(new (&l) ImpactConfig, c, lightShape, 0, v, 0.7f, 0.3f, 1.0f));
     }
 }

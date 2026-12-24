@@ -74,9 +74,9 @@ struct Entry_800640a4 {
     u8 x0[4];
     ~Entry_800640a4();
 };
-struct Item_80061038 {
+struct Flipbook {
     u8 x0[4];
-    ~Item_80061038();
+    ~Flipbook();
 };
 struct Owner_80061268 {
     u8 x0[4];
@@ -108,7 +108,7 @@ struct Pool : Array<Item_800641cc> {
 };
 
 struct PairA {
-    Array<Item_80061038> x0;
+    Array<Flipbook> x0;
     Array<int> x8;
 };
 

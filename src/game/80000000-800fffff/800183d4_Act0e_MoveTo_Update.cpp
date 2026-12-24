@@ -84,7 +84,7 @@ f32 x38;
 char x3c;
 unsigned char x3d;
     void TurnOrMove(float dt);
-    void TurnOrMove(float dt, unsigned char *out);
+    void CheckArrived(float dt, unsigned char *out);
     void g(float dt);
     void Update();
 };
@@ -203,7 +203,7 @@ void Act0e_MoveTo::Update() {
                     x24 = 5;
                 }
             }
-            if (x28 < x14) TurnOrMove(dt, &out);
+            if (x28 < x14) CheckArrived(dt, &out);
             break;
         case 5: {
             Character *o = owner;
@@ -211,7 +211,7 @@ void Act0e_MoveTo::Update() {
                 o->flags236.b2 = 1;
                 x24 = 4;
             }
-            if (x28 < x14) TurnOrMove(dt, &out);
+            if (x28 < x14) CheckArrived(dt, &out);
             break;
         }
         }

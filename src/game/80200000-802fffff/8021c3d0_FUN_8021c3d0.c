@@ -4,7 +4,7 @@
 void fn_8021c774(void *);
 void __destroy_new_array(void *, void *);   /* __destroy_new_array */
 void fn_80268d78(void *);           /* heap free */
-void __dt__10E_8021ce84Fv(void);
+void __dt__13Elem_8021ce84Fv(void);
 void fn_8021c3d0(PtrPool *p) {
     int i;
     for (i = 0; i < p->count; i++) {
@@ -12,7 +12,7 @@ void fn_8021c3d0(PtrPool *p) {
     }
     p->count = 0;
     if (p->blocks != NULL) {
-        __destroy_new_array(p->blocks, __dt__10E_8021ce84Fv);
+        __destroy_new_array(p->blocks, __dt__13Elem_8021ce84Fv);
         p->blocks = NULL;
     }
     if (p->items != NULL) {

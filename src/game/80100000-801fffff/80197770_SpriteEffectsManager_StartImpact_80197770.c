@@ -9,8 +9,8 @@ typedef struct { char p[0x28]; } X;
 typedef struct { char p[0x1f6c]; void *impact; } EffectTable;
 extern const C3 sda2_m2100;
 extern const float sda2_m52f8;
-extern X *Init__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);
-extern void Add__10ImpactPoolFiRC5Light(void *, int, X *);
+extern X *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(X *, C3 *, const float *, int, V4 *, float, float, float);
+extern void Add__10ImpactPoolFiRC12ImpactConfig(void *, int, X *);
 void SpriteEffectsManager_StartImpact_80197770(EffectTable *o, int a, const C3 *col) {
     void *q = o->impact;
     if (q != 0) {
@@ -28,6 +28,6 @@ void SpriteEffectsManager_StartImpact_80197770(EffectTable *o, int a, const C3 *
         v.x = 1.0f;
         v.y = 1.0f;
         v.z = 1.0f;
-        Add__10ImpactPoolFiRC5Light(q, a, Init__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(&b, &d, &sda2_m52f8, 0, &v, 0.1f, 0.85f, 1.0f));
+        Add__10ImpactPoolFiRC12ImpactConfig(q, a, __ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(&b, &d, &sda2_m52f8, 0, &v, 0.1f, 0.85f, 1.0f));
     }
 }

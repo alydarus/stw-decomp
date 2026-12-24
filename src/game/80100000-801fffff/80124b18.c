@@ -36,7 +36,7 @@ extern void SpriteEffectsManager_QueueSprites(void *);
 extern void DrawSprites__7DisplayFv(void *);
 extern void PauseMenus_DrawSprites(void *);
 extern void TextManager_Draw(void *);
-extern void End__8ItemListFv(void *);
+extern void End__8RendererFv(void *);
 extern void ModelDatabase_Draw(void *);
 void fn_80124b18(void *o) {
     Profiler_Mark(&sda2_m62ac, 0);
@@ -62,7 +62,7 @@ void fn_80124b18(void *o) {
     DrawSprites__7DisplayFv(sda_m7504);
     PauseMenus_DrawSprites(sda_m7500);
     TextManager_Draw(D_80361bf8);
-    End__8ItemListFv(D_8038b774);
+    End__8RendererFv(D_8038b774);
     if (!D_803a64dc.x8b) ModelDatabase_Draw(D_80359ce0);
     Profiler_Mark(&sda2_m62b0, 0);
 }

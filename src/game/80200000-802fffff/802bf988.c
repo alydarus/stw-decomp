@@ -1,4 +1,4 @@
-/* 802bf988 EXACT GC/2.7 -proc gekko -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH2 func fn_802bf988 */
+/* 802bf988 EXACT GC/2.7 -proc gekko -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH2 func TRKTargetStepOutOfRange */
 #include "match/ctx.h"
 typedef struct { int w0; int w4; int w8; int wc; int w10; } D;
 extern D D_8034b344;
@@ -6,7 +6,7 @@ extern char s_fmt[];
 extern struct { u8 pad[0x1f8]; unsigned w1f8; } D_804761f0;
 extern struct { u8 pad[0x98]; int w98; } D_8047614c;
 void MWTRACE(int, char *, ...);
-int fn_802bf988(int a, int b, int c) {
+int TRKTargetStepOutOfRange(int a, int b, int c) {
     if (c != 0) return 0x703;
     D_8034b344.wc = a;
     D_8034b344.w10 = b;

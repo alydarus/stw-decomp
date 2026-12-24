@@ -9,7 +9,7 @@ typedef struct O_80212138 {
     Item_800641cc entry;
 } O_80212138;
 
-O_80212138 *__dt__10E_802121a0Fv(O_80212138 *self, s16 flags) {
+O_80212138 *__dt__13Elem_802121a0Fv(O_80212138 *self, s16 flags) {
     if (self != NULL) {
         Entry_800640a4_dtor(&self->entry);
         if (flags > 0) {

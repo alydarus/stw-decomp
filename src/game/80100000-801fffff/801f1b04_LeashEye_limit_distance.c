@@ -12,10 +12,10 @@ typedef struct {
     u8 moved;
 } Leash;
 
-u8 Attack__1OFP1Pi(Leash *, Character *, Vec4 *);
+u8 Attack__13Elem_801f38d4FP1Pi(Leash *, Character *, Vec4 *);
 
 void fn_801f1b04(Leash *leash, Character *who, Vec4 *to) {
-    if (Attack__1OFP1Pi(leash, who, to)) {
+    if (Attack__13Elem_801f38d4FP1Pi(leash, who, to)) {
         leash->end.x = to->x;
         leash->end.y = to->y;
         leash->end.z = to->z;

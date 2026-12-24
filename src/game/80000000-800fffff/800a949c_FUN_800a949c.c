@@ -4,6 +4,6 @@
 
 typedef struct Batch { u8 x0, open; } Batch;
 
-void End__8ItemListFv(Batch *batch) {
+void End__8RendererFv(Batch *batch) {
     batch->open = 0;
 }

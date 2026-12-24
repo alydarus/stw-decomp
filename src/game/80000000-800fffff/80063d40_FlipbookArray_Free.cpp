@@ -2,10 +2,10 @@
 /* Name (gama20000, PR 183): 800632a0 passes database +0x170, the array allocated by 80063cc8; both use 80061038. */
 #include "match/ctx.h"
 struct V { void *data; int n; };
-extern "C" void __dt__13Item_80061038Fv(void);
+extern "C" void __dt__8FlipbookFv(void);
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void FlipbookArray_Free(V *t) {
-    if (t->data) __destroy_new_array(t->data, (void *)__dt__13Item_80061038Fv);
+    if (t->data) __destroy_new_array(t->data, (void *)__dt__8FlipbookFv);
     t->data = 0;
     t->n = 0;
 }

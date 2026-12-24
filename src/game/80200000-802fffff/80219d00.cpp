@@ -1,4 +1,4 @@
-/* 80219d00 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__10O_80219d00Fv */
+/* 80219d00 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__15Effect_80219ba0Fv */
 //CPP
 #include "match/ctx.h"
 
@@ -40,13 +40,13 @@ struct Model_80339948 {
     Model_80339948();
     ~Model_80339948();
 };
-struct O_80219d00 {
+struct Effect_80219ba0 {
     char p[0x28];
     D_80316cd0 a;
     D_80316cd0 b;
     Model_80339948 x1[10];
     Model_80339948 x2[10];
     Model_80339948 x3[4];
-    O_80219d00();
+    Effect_80219ba0();
 };
-O_80219d00::O_80219d00() {}
+Effect_80219ba0::Effect_80219ba0() {}

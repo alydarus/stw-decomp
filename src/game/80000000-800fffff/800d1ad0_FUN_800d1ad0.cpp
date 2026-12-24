@@ -1,4 +1,4 @@
-/* 800d1ad0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5QueueFv */
+/* 800d1ad0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__5ImageFv */
 //CPP
 #include "match/ctx.h"
 
@@ -8,18 +8,18 @@ struct Base_8031c3d0 {
     Base_8031c3d0() {}
 };
 
-struct Queue : Base_8031c3d0 {
+struct Image : Base_8031c3d0 {
     char pad[0x10];
     int capacity;
     int headId;
     int headSlot;
     int tailId;
     int tailSlot;
-    Queue();
+    Image();
     virtual void update();
 };
 
-Queue::Queue()
+Image::Image()
 {
     capacity = 16;
     tailId = 0;

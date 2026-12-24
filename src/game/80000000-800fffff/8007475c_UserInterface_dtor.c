@@ -16,7 +16,7 @@ typedef struct UserInterface {
     char x1c44[0x1c54 - 0x1c44];
     char x1c54[4];
 } UserInterface;
-extern char __dt__13Slot_800d874cFv[];
+extern char __dt__15Object_800d874cFv[];
 void Free__9PageArrayFv(char *);
 void __dt__5ScoreFv(char *, s32);
 void __dt__4PageFv(char *, s32);
@@ -43,7 +43,7 @@ UserInterface *UserInterface_dtor(UserInterface *ui, s16 del) {
         if (ui->x1f8 != 0) {
             lines = ui->x200[0];
             if (lines != 0) {
-                __destroy_arr(lines, __dt__13Slot_800d874cFv, 0x68, 0x1a);
+                __destroy_arr(lines, __dt__15Object_800d874cFv, 0x68, 0x1a);
             }
         }
         fn_800c3194(ui->x1c4, -1);

@@ -1,4 +1,4 @@
-/* 800f3ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__7SectionFv */
+/* 800f3ed8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__6ScriptFv */
 //CPP
 #include "match/ctx.h"
 extern "C" void fn_800f43c4(void *);
@@ -16,7 +16,7 @@ struct List_80100f7c { int x0[5]; ~List_80100f7c(); };
 struct List_80101054 { int x0[5]; ~List_80101054(); };
 struct List_800f7768 { int x0[5]; ~List_800f7768(); };
 /* the lists of a section, as in 800f335c */
-struct Section {
+struct Script {
     int x0[5];
     List_801008bc x14;
     List_80100994 x28;
@@ -29,7 +29,7 @@ struct Section {
     List_80100f7c xb4;
     List_80101054 xc8;
     List_800f7768 xdc;
-    ~Section();
+    ~Script();
     void operator delete(void *p) { fn_800f43c4(p); }
 };
-Section::~Section() {}
+Script::~Script() {}

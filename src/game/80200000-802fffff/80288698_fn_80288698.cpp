@@ -2,10 +2,10 @@
 /* Element constructor or destructor passed to __construct_array in __sinit_b_80288378_cpp. */
 #include "match/effect_model.h"
 
-struct Elem_80288698 {
+struct Spark {
     int x0, x4;
     char p8[0xc];
     Base_80316cd0 x14;
-    Elem_80288698();
+    Spark();
 };
-Elem_80288698::Elem_80288698() : x4(0) {}
+Spark::Spark() : x4(0) {}

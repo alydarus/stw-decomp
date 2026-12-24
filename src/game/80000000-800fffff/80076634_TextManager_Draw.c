@@ -38,7 +38,7 @@ extern B_8038b774 D_8038b774;
 
 void Begin__8RendererFv(B_8038b774 *b);
 void Handle__8ItemListFPC7Message(B_8038b774 *b, E_80076634 *e);
-void End__8ItemListFv(B_8038b774 *b);
+void End__8RendererFv(B_8038b774 *b);
 
 static inline void P_80076634_x7620(P_80076634 *p) {
     u32 j;
@@ -59,5 +59,5 @@ void TextManager_Draw(O_80076634 *o) {
             P_80076634_x7620(p);
         }
     }
-    End__8ItemListFv(&D_8038b774);
+    End__8RendererFv(&D_8038b774);
 }

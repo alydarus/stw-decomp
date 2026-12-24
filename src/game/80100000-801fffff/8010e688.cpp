@@ -272,7 +272,7 @@ extern "C" void fn_80115240(LineIterator *, LineList *);
 extern "C" void fn_80123060(LineIterator *, const LineIterator *);
 extern "C" void fn_801123e8(LineIterator *, LineList *);
 extern "C" void fn_80112424(LineIterator *);
-extern "C" void begin__4ListCFv(WidgetIterator *, WidgetList *);
+extern "C" void begin__10ActionListCFv(WidgetIterator *, WidgetList *);
 extern "C" void __ct__14ActionIteratorFRC14ActionIterator(WidgetIterator *, const WidgetIterator *);
 extern "C" void end__10ActionListCFv(WidgetIterator *, WidgetList *);
 extern "C" void __pp__14ActionIteratorFv(WidgetIterator *);
@@ -296,28 +296,28 @@ extern "C" Page **fn_80123c08(NameTable *, const String *);
 extern "C" Texture **fn_801238ac(NameTable *, const String *);
 extern "C" void *fn_8012335c(NameTable *, const String *);
 /* table[name]: make the pair, look it up, give the name back; one set for each table */
-extern "C" void mk_801246fc__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_801246fc__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" FakeBool *fn_80124540(Found *);
 extern "C" void fn_801246ac(Found *, int);
-extern "C" void mk_80124508__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_80124508__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" FakeInt *fn_8012434c(Found *);
 extern "C" void fn_801244b8(Found *, int);
-extern "C" void mk_80124314__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_80124314__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" Menu *fn_80124158(Found *);
 extern "C" void fn_801242c4(Found *, int);
-extern "C" void mk_80124120__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_80124120__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" Page *fn_80123f64(Found *);
 extern "C" void fn_801240d0(Found *, int);
-extern "C" void mk_80123f2c__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_80123f2c__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" Texture *fn_80123d70(Found *);
 extern "C" void fn_80123edc(Found *, int);
-extern "C" void mk_80123bd0__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_80123bd0__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" Widget *fn_80123a14(Found *);
 extern "C" void fn_80123b80(Found *, int);
-extern "C" void mk_80123874__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_80123874__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" Label *fn_801236b8(Found *);
 extern "C" void fn_80123824(Found *, int);
-extern "C" void mk_80123680__FiRC3Str(Found *, NameTable *, const String *);
+extern "C" void mk_80123680__FiRC10UNI_STRING(Found *, NameTable *, const String *);
 extern "C" Actions *fn_801234c4(Found *);
 extern "C" void fn_80123630(Found *, int);
 
@@ -397,7 +397,7 @@ extern "C" int FUN_8010e688(Script *script)
             if (fn_80124890(chunkidx(words, 0), "/" "/") == 0) {
                 if (fn_80124890(chunkidx(words, 0), "ITEMS") == 0) {
                     if (fn_80124890(chunkidx(words, 0), "BOOL")) {
-                        mk_801246fc__FiRC3Str(&boolKey, &script->bools, chunkidx(words, 1));
+                        mk_801246fc__FiRC10UNI_STRING(&boolKey, &script->bools, chunkidx(words, 1));
                         flag = fn_80124540(&boolKey);
                         fn_801246ac(&boolKey, -1);
                         if (fn_801067fc(words, 3) && fn_80106834(words, 2)) {
@@ -413,7 +413,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "INT")) {
-                        mk_80124508__FiRC3Str(&intKey, &script->ints, chunkidx(words, 1));
+                        mk_80124508__FiRC10UNI_STRING(&intKey, &script->ints, chunkidx(words, 1));
                         number = fn_8012434c(&intKey);
                         fn_801244b8(&intKey, -1);
                         if (fn_801067fc(words, 3) && fn_8010691c(words, 2)) {
@@ -431,7 +431,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "MENU")) {
-                        mk_80124314__FiRC3Str(&menuKey, &script->menus, chunkidx(words, 1));
+                        mk_80124314__FiRC10UNI_STRING(&menuKey, &script->menus, chunkidx(words, 1));
                         menu = fn_80124158(&menuKey);
                         fn_801242c4(&menuKey, -1);
                         menu->pools = script->pools;
@@ -443,7 +443,7 @@ extern "C" int FUN_8010e688(Script *script)
                                 unsigned short k = word;
                                 Items **items = fn_8011f94c(&script->items, chunkidx(words, k));
                                 if (items) {
-                                    begin__4ListCFv(&firstMember, &(*items)->widgets);
+                                    begin__10ActionListCFv(&firstMember, &(*items)->widgets);
                                     __ct__14ActionIteratorFRC14ActionIterator(&member, &firstMember);
                                     while (end__10ActionListCFv(&endMember, &(*items)->widgets), member.widget != endMember.widget) {
                                         fn_80112214(menu, *member.widget);
@@ -469,7 +469,7 @@ extern "C" int FUN_8010e688(Script *script)
                         script->fonts = font + 1;
                         D_80361bf8.LoadFont(fontName, font, true);
                     } else if (fn_80124890(chunkidx(words, 0), "TPAGE")) {
-                        mk_80124120__FiRC3Str(&tpageKey, &script->pages, chunkidx(words, 1));
+                        mk_80124120__FiRC10UNI_STRING(&tpageKey, &script->pages, chunkidx(words, 1));
                         page = fn_80123f64(&tpageKey);
                         fn_801240d0(&tpageKey, -1);
                         if (fn_801067fc(words, 3)) {
@@ -482,7 +482,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "TEXTURE")) {
-                        mk_80123f2c__FiRC3Str(&textureKey, &script->textures, chunkidx(words, 1));
+                        mk_80123f2c__FiRC10UNI_STRING(&textureKey, &script->textures, chunkidx(words, 1));
                         texture = fn_80123d70(&textureKey);
                         fn_80123edc(&textureKey, -1);
                         if (fn_801067fc(words, 7) && fn_80106974(words, 3) && fn_80106974(words, 4) && fn_80106974(words, 5) && fn_80106974(words, 6)) {
@@ -510,7 +510,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "SPRITE")) {
-                        mk_80123bd0__FiRC3Str(&spriteKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&spriteKey, &script->widgets, chunkidx(words, 1));
                         script->widget = fn_80123a14(&spriteKey);
                         fn_80123b80(&spriteKey, -1);
                         script->buttons = &script->widget->actions;
@@ -559,7 +559,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "FLIPBOOK")) {
-                        mk_80123bd0__FiRC3Str(&flipbookKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&flipbookKey, &script->widgets, chunkidx(words, 1));
                         script->widget = fn_80123a14(&flipbookKey);
                         fn_80123b80(&flipbookKey, -1);
                         script->buttons = &script->widget->actions;
@@ -614,7 +614,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "BUTTON")) {
-                        mk_80123bd0__FiRC3Str(&buttonKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&buttonKey, &script->widgets, chunkidx(words, 1));
                         script->widget = fn_80123a14(&buttonKey);
                         fn_80123b80(&buttonKey, -1);
                         script->buttons = &script->widget->actions;
@@ -682,7 +682,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "SLIDER")) {
-                        mk_80123bd0__FiRC3Str(&sliderKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&sliderKey, &script->widgets, chunkidx(words, 1));
                         slider = (Slider *)fn_80123a14(&sliderKey);
                         script->widget = slider;
                         fn_80123b80(&sliderKey, -1);
@@ -726,7 +726,7 @@ extern "C" int FUN_8010e688(Script *script)
                             script->widget->width = script->widget->width << 0x10;
                             fn_80124758(chunkidx(words, 9), &script->widget->height);
                             script->widget->height = script->widget->height << 0x10;
-                            mk_80124508__FiRC3Str(&sliderValueKey, &script->ints, chunkidx(words, 10));
+                            mk_80124508__FiRC10UNI_STRING(&sliderValueKey, &script->ints, chunkidx(words, 10));
                             slider->value = fn_8012434c(&sliderValueKey);
                             fn_801244b8(&sliderValueKey, -1);
                             fn_80124758(chunkidx(words, 11), &slider->stepX);
@@ -759,7 +759,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "LABEL")) {
-                        mk_80123874__FiRC3Str(&labelKey, &script->labels, chunkidx(words, 1));
+                        mk_80123874__FiRC10UNI_STRING(&labelKey, &script->labels, chunkidx(words, 1));
                         label = fn_801236b8(&labelKey);
                         fn_80123824(&labelKey, -1);
                         if (fn_801067fc(words, 3)) {
@@ -771,7 +771,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "NUM")) {
-                        mk_80123bd0__FiRC3Str(&numKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&numKey, &script->widgets, chunkidx(words, 1));
                         num = (Number *)fn_80123a14(&numKey);
                         script->widget = num;
                         fn_80123b80(&numKey, -1);
@@ -816,7 +816,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "TEXT")) {
-                        mk_80123bd0__FiRC3Str(&textKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&textKey, &script->widgets, chunkidx(words, 1));
                         textWidget = (TextWidget *)fn_80123a14(&textKey);
                         script->widget = textWidget;
                         fn_80123b80(&textKey, -1);
@@ -890,7 +890,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "LINE")) {
-                        mk_80123bd0__FiRC3Str(&lineKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&lineKey, &script->widgets, chunkidx(words, 1));
                         lineWidget = fn_80123a14(&lineKey);
                         script->widget = lineWidget;
                         fn_80123b80(&lineKey, -1);
@@ -920,7 +920,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "EMITTER")) {
-                        mk_80123bd0__FiRC3Str(&emitterKey, &script->widgets, chunkidx(words, 1));
+                        mk_80123bd0__FiRC10UNI_STRING(&emitterKey, &script->widgets, chunkidx(words, 1));
                         emitter = (Emitter *)fn_80123a14(&emitterKey);
                         script->widget = emitter;
                         fn_80123b80(&emitterKey, -1);
@@ -1058,7 +1058,7 @@ extern "C" int FUN_8010e688(Script *script)
                             return 0;
                         }
                     } else if (fn_80124890(chunkidx(words, 0), "ACTIONS")) {
-                        mk_80123680__FiRC3Str(&actionsKey, &script->actions, chunkidx(words, 1));
+                        mk_80123680__FiRC10UNI_STRING(&actionsKey, &script->actions, chunkidx(words, 1));
                         actions = fn_801234c4(&actionsKey);
                         fn_80123630(&actionsKey, -1);
                         script->actionList = &actions->list;
