@@ -15,13 +15,13 @@
    Both weapon selectors also write one word at Character+0x5f8 (80056208 and 800562d0). */
 /* Field names: activity, power, weapon_kind (character_generated.h); pad (8002add4). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* pad bits b0 = 0x80 ... b7 = 0x01, written like B8 in include/match/G2/act3.h */
-typedef struct S_bf1_80385940 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } S_bf1_80385940;
 
 typedef struct S_80385940 {
     u8 x0;
-    S_bf1_80385940 x1;
+    Bits8 x1;
     u8 pad2[0xa];
 } S_80385940;
 
@@ -36,57 +36,33 @@ typedef struct In_8002b7f4 {
     int x4;
 } In_8002b7f4;
 
-typedef struct Flags_8002b7f4 {
-    u8 b0 : 1;
-    u8 b1 : 1;
-    u8 b2_7 : 6;
-} Flags_8002b7f4;
 
-typedef struct Ch_8002b7f4 Ch_8002b7f4;
+typedef struct Character Character;
 
 /* the 0x84-byte activity slot at Character+0x24c: Activities_StartDefenceReady reads its vtable pointer at +0xc (8001ee40) and the
    owner at +0x80 (8001ee5c); the owner is Character+0x2cc, the next Character field is at +0x2d0 */
-typedef struct Act_8002b7f4 {
-    Flags_8002b7f4 x0;
-    char p1[7];
-    int x8;
-    void *xc;
-    char p10[0x80 - 0x10];
-    Ch_8002b7f4 *x80;
-} Act_8002b7f4;
 
-typedef struct C0_8002b7f4 {
+typedef struct PowerState {
     char p0[0x1c];
     u8 rage_mode;
-} C0_8002b7f4;
+} PowerState;
 
 /* pos_x..pos_w as in include/include/character_generated.h: fn_80204340 reads +0x14..+0x20 of its third argument
    (80204474..802044a0) and passes +0x14 on (802043f0) */
-struct Ch_8002b7f4 {
-    char p0[0x14];
-    f32 pos_x, pos_y, pos_z, pos_w;
-    char p24[0xc0 - 0x24];
-    C0_8002b7f4 *power;
-    char pc4[0x24c - 0xc4];
-    Act_8002b7f4 activity;
-    char p2d0[0x5f4 - 0x2d0];
-    int weapon_kind;
-    int x5f8;
-};
 
 typedef struct O_8002b7f4 {
     char p0[0x20];
-    Ch_8002b7f4 *owner;
+    Character *owner;
     char p24[0x58 - 0x24];
     In_8002b7f4 **pad;
 } O_8002b7f4;
 
 extern "C" {
-void fn_80022afc(Act_8002b7f4 *a);
-void Activities_StartDefenceReady(Act_8002b7f4 *a);
-void Character_NextWeapon(Ch_8002b7f4 *c);
-void Character_PrevWeapon(Ch_8002b7f4 *c);
-void fn_80204340(Tab *t, int id, Ch_8002b7f4 *c);
+void fn_80022afc(ActivitySlot *a);
+void Activities_StartDefenceReady(ActivitySlot *a);
+void Character_NextWeapon(Character *c);
+void Character_PrevWeapon(Character *c);
+void fn_80204340(Tab *t, int id, Character *c);
 }
 
 static inline u8 fn_b7_80385970(In_8002b7f4 *in) {
@@ -118,16 +94,16 @@ static inline u8 fn_b6_80385970(In_8002b7f4 *in) {
 }
 
 extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
-    Act_8002b7f4 *a = &o->owner->activity;
+    ActivitySlot *a = &o->owner->activity;
 
-    if (a->x0.b1 && (a->x8 == 10 || a->x8 == 0 || a->x8 == 0x1b || a->x8 == 3) && !o->owner->power->rage_mode) {
+    if (a->data.flags.half.f1 && (a->data.id == 10 || a->data.id == 0 || a->data.id == 0x1b || a->data.id == 3) && !o->owner->power->rage_mode) {
         u8 changed = 0;
         int old = o->owner->weapon_kind;
 
         if (fn_b7_80385970(*o->pad)) {
             fn_80022afc(&o->owner->activity);
             a = &o->owner->activity;
-            if (a->x8 == 0x1b) {
+            if (a->data.id == 0x1b) {
                 Activities_StartDefenceReady(a);
             }
             Character_NextWeapon(o->owner);
@@ -136,7 +112,7 @@ extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
         if (fn_b6_80385970(*o->pad)) {
             fn_80022afc(&o->owner->activity);
             a = &o->owner->activity;
-            if (a->x8 == 0x1b) {
+            if (a->data.id == 0x1b) {
                 Activities_StartDefenceReady(a);
             }
             Character_PrevWeapon(o->owner);

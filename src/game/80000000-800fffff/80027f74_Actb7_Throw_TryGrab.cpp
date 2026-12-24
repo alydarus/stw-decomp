@@ -212,3 +212,16 @@ extern "C" void Actb7_Throw_TryGrab(A *s)
     }
     s->x0_6 = 4;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(N, AT(N, skeleton, Shared_AnimPlayer, skeleton) && AT(N, bone_matrices, Shared_AnimPlayer, bone_matrices) && AT(N, frame, Shared_AnimPlayer, frame) &&
+    AT(N, time, Shared_AnimPlayer, time) && AT(N, speed, Shared_AnimPlayer, speed) && AT(N, loop_start, Shared_AnimPlayer, loop_start) &&
+    AT(N, loop_duration, Shared_AnimPlayer, loop_length) && AT(N, loop_end_frame, Shared_AnimPlayer, loop_end_frame) && AT(N, clip_id, Shared_AnimPlayer, clip_id) &&
+    AT(N, flags, Shared_AnimPlayer, flags));
+SAME_LAYOUT(S24c, AT(S24c, x1, Shared_ActivitySlot, data.flags.byte.lo) && sizeof(S24c) == sizeof(Shared_ActivitySlot));
+SAME_LAYOUT(O, AT(O, pos, Shared_Character, pos) && AT(O, yaw, Shared_Character, yaw) && AT(O, power, Shared_Character, power) &&
+    AT(O, char_type, Shared_Character, char_type) && AT(O, anim, Shared_Character, anim) && AT(O, yawChanged, Shared_Character, yaw_changed) &&
+    AT(O, flags233, Shared_Character, flags233) && AT(O, activity, Shared_Character, activity) && AT(O, state30c, Shared_Character, state30c) &&
+    AT(O, health_mode, Shared_Character, health.mode) && AT(O, flags5d0, Shared_Character, flags5d0) && AT(O, weapon_kind, Shared_Character, weapon_kind));
+SAME_LAYOUT(A, AT(A, x4, Shared_ActivityData, owner));

@@ -2,17 +2,12 @@
 /* Field names: score (800585ec). */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
-struct Progress {
+struct PlayerProgress {
     char p0[0xd0];
     char score[4];
-};
-struct Character {
-    char p0[0xbc];
-    Progress *progress;
 };
 /* vtable 80311bd8 */
 struct Order_80311bd8 {

@@ -1,8 +1,8 @@
 /* PlayerInput_OnLeave @ 8002e2dc  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 /* Field names: progress (character_generated.h); score (800585ec). */
 #include "match/ctx.h"
-typedef struct Progress { char p0[0xd0]; char score[4]; } Progress;     /* score +0xd0: 800585ec */
-typedef struct Character { char p0[0xbc]; Progress *progress; } Character;
+#include "include/shared/character.h"
+typedef struct PlayerProgress { char p0[0xd0]; char score[4]; } PlayerProgress;     /* score +0xd0: 800585ec */
 typedef struct Order { char p0[0x20]; Character *owner; } Order;
 typedef struct S_804575a0 { void *cur; char p4[8]; } S_804575a0;
 extern S_804575a0 D_804575A0;

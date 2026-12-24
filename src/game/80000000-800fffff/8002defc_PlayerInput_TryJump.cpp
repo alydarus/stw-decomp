@@ -115,3 +115,8 @@ extern "C" u8 PlayerInput_TryJump(PlayerInput *o)
     }
     return 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, angle, Shared_Character, yaw) && AT(Character, flags234, Shared_Character, flags234) && AT(Character, flags, Shared_Character, activity) &&
+    AT(Character, activity, Shared_Character, activity.data.id) && AT(Character, can_jump, Shared_Character, can_jump));

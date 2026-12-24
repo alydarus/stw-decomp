@@ -328,3 +328,11 @@ void Ent_ACT_CIVILIAN_PATROL_Think(T *t)
       break;
   }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(S, AT(S, f0, Shared_ActivityData, flags) && AT(S, x8, Shared_ActivityData, id));
+SAME_LAYOUT(A, AT(A, pos, Shared_Character, pos) && AT(A, flags234, Shared_Character, flags234) && AT(A, p235, Shared_Character, flags235) &&
+    AT(A, flags236, Shared_Character, flags236) && AT(A, s, Shared_Character, activity) && AT(A, walk, Shared_Character, walk_activity) &&
+    AT(A, state30c, Shared_Character, state30c) && AT(A, order_cur, Shared_Character, order_cur) && AT(A, neighbours, Shared_Character, nearby.items) &&
+    AT(A, neighbour_count, Shared_Character, nearby_count));

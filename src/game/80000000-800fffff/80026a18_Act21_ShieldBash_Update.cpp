@@ -189,3 +189,15 @@ void Act21_ShieldBash::Update()
         break;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(AnimPlayer, AT(AnimPlayer, skeleton, Shared_AnimPlayer, skeleton) && AT(AnimPlayer, bone_matrices, Shared_AnimPlayer, bone_matrices) && AT(AnimPlayer, anim_frame, Shared_AnimPlayer, frame) &&
+    AT(AnimPlayer, anim_time, Shared_AnimPlayer, time) && AT(AnimPlayer, anim_rate, Shared_AnimPlayer, speed) && AT(AnimPlayer, anim_time_prev, Shared_AnimPlayer, loop_start) &&
+    AT(AnimPlayer, anim_frame_err, Shared_AnimPlayer, loop_length) && AT(AnimPlayer, anim_frame_end, Shared_AnimPlayer, loop_end_frame) && AT(AnimPlayer, anim_id, Shared_AnimPlayer, clip_id) &&
+    AT(AnimPlayer, anim_flags, Shared_AnimPlayer, flags));
+SAME_LAYOUT(Health, AT(Health, attack_state, Shared_Health, attack_state));
+SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
+    AT(Character, flags235, Shared_Character, flags235) && AT(Character, flags239, Shared_Character, flags239) && AT(Character, health, Shared_Character, health) &&
+    AT(Character, flags5d1, Shared_Character, flags5d1));
+SAME_LAYOUT(Act21_ShieldBash, AT(Act21_ShieldBash, owner, Shared_ActivityData, owner));

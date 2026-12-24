@@ -4,27 +4,25 @@
    Xbox switch 138791, case 137d89, names type 196 ET_ACT_WAIT_FOR_INTERACTION.
    Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct F8 { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; } F8;
-typedef struct P { char p[0x14]; float x, y, z; } P;
-typedef struct E { char p[0x14]; float x, y, z; char p20[0xc8 - 0x20]; int spawner; char pcc[0x24c - 0xcc]; F8 f24c; } E;
-typedef struct O { char p[0x20]; E *owner; char p24[0x54 - 0x24]; int x54; int x58; u8 shown; u8 offered; } O;
-extern P *sda_m7708;
+typedef struct O { char p[0x20]; Character *owner; char p24[0x54 - 0x24]; int x54; int x58; u8 shown; u8 offered; } O;
+extern Character *sda_m7708;
 extern char *sda_m7504;
 extern void *sda_m6888;
-extern void Character_StartIdleIfNeeded(E *, int);
-extern void Character_ClearUseObject(P *);
-extern void Character_SetUseObject(P *, O *, int);
+extern void Character_StartIdleIfNeeded(Character *, int);
+extern void Character_ClearUseObject(Character *);
+extern void Character_SetUseObject(Character *, O *, int);
 extern void Radar_MarkInteraction(char *, int);
 extern void Radar_UnmarkInteraction(char *, int);
 void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
-    E *e;
+    Character *e;
     float dx, dy, dz, d;
-    if (o->owner->f24c.c || o->owner->f24c.b) Character_StartIdleIfNeeded(o->owner, o->x54);
+    if (o->owner->activity.data.flags.half.f2 || o->owner->activity.data.flags.half.f1) Character_StartIdleIfNeeded(o->owner, o->x54);
     e = o->owner;
-    dz = sda_m7708->z - e->z;
-    dy = sda_m7708->y - e->y;
-    dx = sda_m7708->x - e->x;
+    dz = sda_m7708->pos.z - e->pos.z;
+    dy = sda_m7708->pos.y - e->pos.y;
+    dx = sda_m7708->pos.x - e->pos.x;
     d = dx * dx + dz * dz;
     if (dy * dy < 9.0f && d < 255.0f && sda_m6888 == 0) {
         if (o->offered) {
@@ -34,7 +32,7 @@ void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
             }
         } else {
             if (!o->shown) {
-                Radar_MarkInteraction(sda_m7504 + 0x1f8, e->spawner);
+                Radar_MarkInteraction(sda_m7504 + 0x1f8, (int)e->spawner);
                 o->shown = 1;
             }
             if (d < 9.0f) {
@@ -43,7 +41,7 @@ void Ent_ACT_WAIT_FOR_INTERACTION_Think(O *o) {
             }
         }
     } else if (o->shown) {
-        Radar_UnmarkInteraction(sda_m7504 + 0x1f8, e->spawner);
+        Radar_UnmarkInteraction(sda_m7504 + 0x1f8, (int)e->spawner);
         o->shown = 0;
         if (o->offered) {
             Character_ClearUseObject(sda_m7708);

@@ -10,12 +10,11 @@
    - Literals -0.1f and 0.1f at r2-0x7d6c and r2-0x7d68. */
 /* Field names: anim (character_generated.h); flags3e, impact_time (AnimMeta_parse 8003def8). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct V4 { f32 x, y, z, w; } V4;
-typedef struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } B8;
 typedef struct O { char p0[0xe0]; char anim[0xd0]; } O;
-typedef struct A { char p0[4]; O *x4; char p8[0x3a - 8]; B8 flags3a; } A;
-typedef struct K { char p0[0x38]; f32 impact_time; char p3c[2]; B8 flags3e; } K;
+typedef struct A { ActivityData base; char p10[0x3a - 0x10]; Bits8 flags3a; } A;
+typedef struct K { char p0[0x38]; f32 impact_time; char p3c[2]; Bits8 flags3e; } K;
 
 extern "C" void ActorAnimView_GetRootMotion(void *, V4 *, float);
 
@@ -24,7 +23,7 @@ extern "C" void CombatActivity_CheckRootMotionLeft(A *a, const K *k)
     V4 v;
     f32 z;
 
-    ActorAnimView_GetRootMotion(a->x4->anim, &v, k->impact_time);
+    ActorAnimView_GetRootMotion(((O *)a->base.owner)->anim, &v, k->impact_time);
     z = v.z;
     if (k->flags3e.b0) {
         if (z > -0.1f) {

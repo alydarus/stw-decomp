@@ -6,31 +6,29 @@
    Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Anim { Bits x0; char p1[7]; int x8; };
-struct O;
-struct Unit { char p0[0x239]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x2e4]; O *order_cur; char p540[0x14]; int order_default; };
-struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int limit; int counted; u8 started; };
-extern "C" void Character_SetOrder(Unit *, int, int);
-extern "C" void Entity_trigger_self(O *);
-extern "C" void fn_8001e950(Anim *, int, int);
-static inline void Finish(O *o) {
-    o->order_flags.b6 = 0;
-    Unit *u = o->owner;
-    if (o->squad_filter) u->flags239.b4 = 1;
+struct Order;
+struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; int limit; int counted; u8 started; };
+extern "C" void Character_SetOrder(Character *, int, int);
+extern "C" void Entity_trigger_self(Order *);
+extern "C" void fn_8001e950(ActivityData *, int, int);
+static inline void Finish(Order *o) {
+    o->order_flags.b1 = 0;
+    Character *u = o->owner;
+    if (o->squad_filter) u->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
+    if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, (int)u->order_default, 1);
 }
-extern "C" void Ent_ACT_CELEBRATE_Think(O *o) {
-    Anim *anim = &o->owner->activity;
-    if (anim->x0.b5 || anim->x0.b6) {
+extern "C" void Ent_ACT_CELEBRATE_Think(Order *o) {
+    ActivityData *anim = &o->owner->activity.data;
+    if (anim->flags.half.f2 || anim->flags.half.f1) {
         if (!o->started) {
             fn_8001e950(anim, o->limit, o->counted);
             o->started = 1;
-        } else if (o->owner->activity.x0.b5) {
+        } else if (o->owner->activity.data.flags.half.f2) {
             Finish(o);
         }
     }

@@ -189,3 +189,16 @@ extern "C" void CombatActivity_UpdateCharge(T *t) {
     }
     if (t->resume_flags.a0) Tick(t);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(S310, AT(S310, attack_speed, Shared_BattleStats, attack_speed));
+SAME_LAYOUT(Own, AT(Own, x6, Shared_Character, uid) && AT(Own, x, Shared_Character, pos.x) && AT(Own, y, Shared_Character, pos.y) &&
+    AT(Own, z, Shared_Character, pos.z) && AT(Own, vel, Shared_Character, vel) && AT(Own, char_type, Shared_Character, char_type) &&
+    AT(Own, anim, Shared_Character, anim) && AT(Own, skeleton, Shared_Character, anim.skeleton) && AT(Own, anim_frame, Shared_Character, anim.frame) &&
+    AT(Own, anim_time, Shared_Character, anim.time) && AT(Own, anim_rate, Shared_Character, anim.speed) && AT(Own, anim_time_prev, Shared_Character, anim.loop_start) &&
+    AT(Own, anim_frame_err, Shared_Character, anim.loop_length) && AT(Own, anim_frame_end, Shared_Character, anim.loop_end_frame) && AT(Own, anim_id, Shared_Character, anim.clip_id) &&
+    AT(Own, k, Shared_Character, anim.flags) && AT(Own, flags233, Shared_Character, flags233) && AT(Own, p234, Shared_Character, flags234) &&
+    AT(Own, flags235, Shared_Character, flags235) && AT(Own, stats, Shared_Character, health.stats) && AT(Own, last_attacker, Shared_Character, last_attacker) &&
+    AT(Own, last_attacker_uid, Shared_Character, last_attacker_uid));
+SAME_LAYOUT(T, AT(T, f0, Shared_ActivityData, flags) && AT(T, x4, Shared_ActivityData, owner));

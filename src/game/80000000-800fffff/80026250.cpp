@@ -179,3 +179,12 @@ u8 Blow::Test(u8 flags) {
     }
     return touched;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags) && AT(Activity, x1, Shared_ActivityData, flags.byte.lo));
+SAME_LAYOUT(Fighter, AT(Fighter, type, Shared_Character, char_type) && AT(Fighter, model, Shared_Character, anim.skeleton) && AT(Fighter, bone, Shared_Character, anim.bone_matrices) &&
+    AT(Fighter, move, Shared_Character, anim.clip_id) && AT(Fighter, flags234, Shared_Character, flags234) && AT(Fighter, activity, Shared_Character, activity) &&
+    AT(Fighter, around, Shared_Character, nearby.items) && AT(Fighter, aroundCount, Shared_Character, nearby_count) && AT(Fighter, near, Shared_Character, enemies.items) &&
+    AT(Fighter, nearCount, Shared_Character, enemy_count) && AT(Fighter, weapon, Shared_Character, weapon_kind));
+SAME_LAYOUT(Blow, AT(Blow, fighter, Shared_ActivityData, owner));

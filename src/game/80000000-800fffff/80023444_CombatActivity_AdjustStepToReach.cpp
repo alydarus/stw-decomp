@@ -1,6 +1,7 @@
 /* 80023444 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CombatActivity_AdjustStepToReach */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 
 /* Xbox twin: 0x71040, same statement order.
@@ -39,16 +40,10 @@ static inline float Sqrt(float x) {
         return x;
     }
 }
-struct Vec3 { float x, y, z; };
-struct Vec4 { float x, y, z, w; };
 struct Clock { float now, step, rate; };
-struct Animation { char p0[0xb8]; float time, speed; };
-struct Actor {
-    char p0[0x54];
-    float scale;
-    char p58[0xe0 - 0x58];
-    Animation animation;
-    float Speed() const { return animation.speed; }
+/* functions of this file on the shared Character */
+struct Actor : Character {
+    float Speed() const { return anim.speed; }
 };
 struct Move {
     char p0[0x28];
@@ -59,9 +54,7 @@ struct Move {
     u8 backwards : 1;
 };
 struct Attack {
-    char p0[4];
-    Actor *actor;
-    char p8[8];
+    ActivityData base;
     float stretch;
     float extra;
     void *target;
@@ -75,13 +68,13 @@ extern "C" {
 float fabsf_ptr(const float *);
 void fn_800238e8(Attack *, float);
 void CombatActivity_LeanToTarget(Attack *, const Move *);
-void ActorAnimView_GetRootMotion(Animation *, Vec4 *, float);
+void ActorAnimView_GetRootMotion(AnimPlayer *, V4 *, float);
 double cos(double);
 double sin(double);
-void CombatActivity_AdjustStepToReach(Attack *t, const Vec3 *to, const Move *m, Vec3 *step, float angle);
+void CombatActivity_AdjustStepToReach(Attack *t, const V3 *to, const Move *m, V3 *step, float angle);
 }
 /* turns a step about the up axis */
-static inline void RotateY(Vec3 *v, float angle) {
+static inline void RotateY(V3 *v, float angle) {
     float c, s;
     float x = v->x;
     c = cos(angle);
@@ -90,21 +83,21 @@ static inline void RotateY(Vec3 *v, float angle) {
     v->z = x * -s + v->z * c;
 }
 /* fits the step of an attack to the distance of its target: the move's own travel is scaled so that it ends at the target */
-void CombatActivity_AdjustStepToReach(Attack *t, const Vec3 *to, const Move *m, Vec3 *step, float angle) {
-    Vec4 whole;
-    Vec4 sofar;
+void CombatActivity_AdjustStepToReach(Attack *t, const V3 *to, const Move *m, V3 *step, float angle) {
+    V4 whole;
+    V4 sofar;
     float off;
     float distance, travel, range;
     distance = Sqrt(to->x * to->x + to->z * to->z);
-    ActorAnimView_GetRootMotion(&t->actor->animation, &whole, m->hitTime);
+    ActorAnimView_GetRootMotion(&t->base.owner->anim, &whole, m->hitTime);
     travel = whole.z;
     if (m->backwards) travel = -travel;
-    range = t->extra + (m->reach * t->actor->scale + travel);
+    range = t->extra + (m->reach * t->base.owner->scale + travel);
     off = distance - range;
     if (t->stretch < 1.0f) fn_800238e8(t, range);
     if (t->stretches) {
         float length = travel + m->reach;
-        float most = length * t->actor->scale + t->extra;
+        float most = length * t->base.owner->scale + t->extra;
         float stretch = t->stretch;
         if (distance > most * stretch) {
             if (distance > most * (0.05f + stretch)) t->tooShort++;
@@ -115,9 +108,9 @@ void CombatActivity_AdjustStepToReach(Attack *t, const Vec3 *to, const Move *m, 
         }
     }
     if (fabsf_ptr(&off) > 0.001f) {
-        float next = t->actor->animation.time + clock_80360434.step * t->actor->Speed();
+        float next = t->base.owner->anim.time + clock_80360434.step * ((const Actor *)t->base.owner)->Speed();
         if (next > m->hitTime) next = m->hitTime;
-        ActorAnimView_GetRootMotion(&t->actor->animation, &sofar, next);
+        ActorAnimView_GetRootMotion(&t->base.owner->anim, &sofar, next);
         float part = sofar.z / whole.z;
         if (part > 0.0f) {
             step->z = off * part;

@@ -42,10 +42,10 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-struct V3 { f32 x, y, z; };
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V4 operator-(const V4 &o) const { return V4(x - o.x, y - o.y, z - o.z); } };
-struct Bt { u8 a : 1, b : 1, c : 1, d : 1, e : 1, f : 1, g : 1, h : 1; };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Cam {
     virtual void v0();
     virtual void v1();
@@ -89,30 +89,12 @@ struct Cam {
     virtual void w2();
     virtual f32 fa8();
 };
-struct S;
-struct A {
-    char p0[0x14];
-    V4 pos;
-    char p24[0x50 - 0x24];
-    f32 yaw;
-    char p54[0x1c4 - 0x54];
-    u8 yawChanged;
-    char p1c5[0x239 - 0x1c5];
-    Bt flags239;
-    char p23a[0x24c - 0x23a];
-    Bt activity_flags;
-    char p24d[0x254 - 0x24d];
-    int activity_id;
-    char p258[0x53c - 0x258];
-    S *order_cur;
-    char p540[0x554 - 0x540];
-    int order_default;
-};
-struct S {
+struct Order;
+struct Order {
     char p0[0x1c];
-    Bt order_flags;
+    Bits8 order_flags;
     char p1d[0x20 - 0x1d];
-    A *owner;
+    Character *owner;
     char p24[0x50 - 0x24];
     void *squad_filter;
     u8 jumped;
@@ -123,30 +105,30 @@ struct S {
 };
 extern "C" int sda_m7030;
 extern "C" const f32 sda2_m7c68, sda2_m7c6c, sda2_m7c64, sda2_m7c48, sda2_m7c44;
-extern "C" u8 fn_800ed2d4(int *, A *);
-extern "C" void Turn__4WalkFP5Actorif(int *, A *, int, f32);
-extern "C" void Character_StartIdle(A *, int);
-extern "C" void Entity_trigger_self(S *);
-extern "C" void Character_SetOrder(A *, int, int);
+extern "C" u8 fn_800ed2d4(int *, Character *);
+extern "C" void Turn__4WalkFP5Actorif(int *, Character *, int, f32);
+extern "C" void Character_StartIdle(Character *, int);
+extern "C" void Entity_trigger_self(Order *);
+extern "C" void Character_SetOrder(Character *, int, int);
 extern "C" double atan2(double, double);
-extern "C" void fn_80021bfc(Bt *, V3 *);
-extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
-    A *a = s->owner;
+extern "C" void fn_80021bfc(Bits8 *, V3 *);
+extern "C" void Ent_ACT_JUMP_TO_Think(Order *s) {
+    Character *a = s->owner;
     u8 ok = 0;
-    if (a->activity_flags.c || a->activity_flags.b) ok = 1;
+    if (a->activity.data.flags.half.f2 || a->activity.data.flags.half.f1) ok = 1;
     if (!ok) return;
     if (s->jumped) {
-        if (a->activity_id == 5) {
+        if (a->activity.data.id == 5) {
             s->entity->fa8();
             if (!fn_800ed2d4(&sda_m7030, s->owner)) return;
             Character_StartIdle(s->owner, s->end_activity);
-            s->order_flags.b = 0;
+            s->order_flags.b1 = 0;
             a = s->owner;
-            if (s->squad_filter) a->flags239.d = 1;
+            if (s->squad_filter) a->flags239.b3 = 1;
             Entity_trigger_self(s);
-            if (s->order_flags.b) return;
+            if (s->order_flags.b1) return;
             if (a->order_cur != s) return;
-            Character_SetOrder(a, a->order_default, 1);
+            Character_SetOrder(a, (int)a->order_default, 1);
         } else {
             Turn__4WalkFP5Actorif(&sda_m7030, s->owner, 0, s->entity->fa8());
         }
@@ -159,14 +141,14 @@ extern "C" void Ent_ACT_JUMP_TO_Think(S *s) {
         f32 ang = atan2(dx, dz);
         f32 k;
         V4 v;
-        A *b = s->owner;
-        if (b->yaw != ang) b->yawChanged = 1;
+        Character *b = s->owner;
+        if (b->yaw != ang) b->yaw_changed = 1;
         b->yaw = ang;
         k = sda2_m7c6c * (sda2_m7c48 + My_sqrtf(sda2_m7c6c * (sda2_m7c68 - dy) / sda2_m7c64));
         v.y = sda2_m7c44;
         v.x = dx / k;
         v.z = dz / k;
-        fn_80021bfc(&s->owner->activity_flags, (V3 *)&v);
+        fn_80021bfc(&s->owner->activity.data.flags.byte.hi, (V3 *)&v);
         s->jumped = 1;
     }
 }

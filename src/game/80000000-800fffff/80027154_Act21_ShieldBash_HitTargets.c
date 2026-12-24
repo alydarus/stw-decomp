@@ -16,7 +16,7 @@
 typedef struct AnimData { char p0[0x30]; u8 b80 : 1, format : 7; char p31[0x3d - 0x31]; s8 weapon2_bone; } AnimData;
 typedef struct WeaponAnim { int x0; int current; } WeaponAnim;
 typedef struct Sweep {
-    ActivityData base; char p10[0x18 - 0x10];
+    ActivityData activity; char p10[0x18 - 0x10];
     Character *focus;
     char p1c[4];
     Character *hit[5];
@@ -63,8 +63,8 @@ void Act21_ShieldBash_HitTargets(Sweep *s)
     int k;
     Character *t;
     int i;
-    if (s->base.owner->char_type == 0) {
-        switch (s->base.owner->anim.clip_id) {
+    if (s->activity.owner->char_type == 0) {
+        switch (s->activity.owner->anim.clip_id) {
         case 0x62:
             target_limit = 5;
             break;
@@ -72,14 +72,14 @@ void Act21_ShieldBash_HitTargets(Sweep *s)
             break;
         }
     }
-    ad = s->base.owner->anim.skeleton->anim_data[s->base.owner->anim.clip_id];
+    ad = s->activity.owner->anim.skeleton->anim_data[s->activity.owner->anim.clip_id];
     if (ad->format == 1) k = ad->weapon2_bone;
     else k = 8;
-    if (k == 8) ShieldVolume_world_points_single(&(*(WeaponAnim *)&s->base.owner->weapon_kind), pts, bone_mtx(s->base.owner, D_80351c88[s->base.owner->second_volume_index]));
-    else ShieldVolume_world_points(&(*(WeaponAnim *)&s->base.owner->weapon_kind), k, pts, bone_mtx(s->base.owner, D_80351c88[k]));
+    if (k == 8) ShieldVolume_world_points_single(&(*(WeaponAnim *)&s->activity.owner->weapon_kind), pts, bone_mtx(s->activity.owner, D_80351c88[s->activity.owner->second_volume_index]));
+    else ShieldVolume_world_points(&(*(WeaponAnim *)&s->activity.owner->weapon_kind), k, pts, bone_mtx(s->activity.owner, D_80351c88[k]));
     for (i = 0; i < target_limit; i++) {
         if (target_limit == 1 && s->focus && s->f3a.b4) t = s->focus;
-        else if (i < s->base.owner->enemy_count) t = s->base.owner->enemies.items[i];
+        else if (i < s->activity.owner->enemy_count) t = s->activity.owner->enemies.items[i];
         else t = 0;
         if (!t) break;
         if (t->health.mode == 2) continue;
@@ -89,6 +89,6 @@ void Act21_ShieldBash_HitTargets(Sweep *s)
         if (!Character_HitTestShield(t, pts, &tmp)) continue;
         s->hit[s->hit_count] = t;
         s->hit_count++;
-        Character_TakeHit2(t, s->base.owner, 0, &s->base.owner->pos, 1, 1);
+        Character_TakeHit2(t, s->activity.owner, 0, &s->activity.owner->pos, 1, 1);
     }
 }

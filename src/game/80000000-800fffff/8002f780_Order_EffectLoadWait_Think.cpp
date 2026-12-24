@@ -11,48 +11,26 @@
  * and the owner local is taken inside the guard (a local taken first gives one more mr and keeps the byte). */
 /* Field names: flags23a, pos_w (character_generated.h); order_default (80044474). */
 #include "match/ctx.h"
-struct Bits_8002f780 {
-    u8 b80 : 1, b40 : 1, b20 : 1, b10 : 1, b08 : 1, b04 : 1, b02 : 1, b01 : 1;
-};
-struct V3_8002f780 {
-    f32 x, y, z;
-};
-struct Character_8002f780;
+#include "include/shared/character.h"
+struct Character;
 struct Listener_8002f780 {
     virtual void vf08();
     virtual void vf0c();
     virtual void vf10();
-    virtual void vf14(V3_8002f780 *pos, Character_8002f780 *c);
+    virtual void vf14(V3 *pos, Character *c);
     virtual void vf18();
     virtual void vf1c();
 };
-struct CurActivity_8002f780 {
-    Bits_8002f780 flags;
-    u8 pad1[7];
-    s32 id;
-};
-struct Character_8002f780 {
-    u8 pad0[0x14];
-    V3_8002f780 pos;
-    u8 pos_w[0x239 - 0x20];
-    Bits_8002f780 flags239;
-    u8 flags23a[0x24c - 0x23a];
-    CurActivity_8002f780 activity;
-    u8 pad258[0x53c - 0x258];
-    void *order_cur;
-    u8 pad540[0x554 - 0x540];
-    void *order_default;
-};
 struct Act_8002f780;
-extern "C" void Activities_StartStreamedAnim(CurActivity_8002f780 *a, void *p, s32 k);
-extern "C" void fn_8001e79c(CurActivity_8002f780 *a, s32 k);
+extern "C" void Activities_StartStreamedAnim(ActivityData *a, void *p, s32 k);
+extern "C" void fn_8001e79c(ActivityData *a, s32 k);
 extern "C" void Entity_trigger_self(Act_8002f780 *a);
-extern "C" void Character_SetOrder(Character_8002f780 *c, void *p, u8 k);
+extern "C" void Character_SetOrder(Character *c, void *p, u8 k);
 struct Act_8002f780 {
     u8 pad0[0x1c];
-    Bits_8002f780 flags;
+    Bits8 flags;
     u8 pad1d[3];
-    Character_8002f780 *owner;
+    Character *owner;
     u8 pad24[0x50 - 0x24];
     u32 x50;
     void *x54;
@@ -60,28 +38,28 @@ struct Act_8002f780 {
 
     void finish()
     {
-        flags.b40 = 0;
-        Character_8002f780 *c = owner;
+        flags.b1 = 0;
+        Character *c = owner;
         if (x50 != 0)
-            c->flags239.b10 = 1;
+            c->flags239.b3 = 1;
         Entity_trigger_self(this);
-        if (!flags.b40 && c->order_cur == this)
-            Character_SetOrder(c, c->order_default, 1);
+        if (!flags.b1 && ((void *)c->order_cur) == this)
+            Character_SetOrder(c, ((void *)c->order_default), 1);
     }
 };
 
 extern "C" void Order_EffectLoadWait_Think(Act_8002f780 *a)
 {
-    if (a->owner->activity.flags.b20 || a->owner->activity.flags.b40) {
-        Character_8002f780 *c = a->owner;
-        if (c->activity.id != 0xbc) {
+    if (a->owner->activity.data.flags.half.f2 || a->owner->activity.data.flags.half.f1) {
+        Character *c = a->owner;
+        if (c->activity.data.id != 0xbc) {
             if (a->listener != NULL)
-                a->listener->vf14(&c->pos, c);
-            Activities_StartStreamedAnim(&a->owner->activity, a->x54, 0);
-        } else if (c->activity.flags.b20) {
+                a->listener->vf14(&(*(V3 *)&c->pos), c);
+            Activities_StartStreamedAnim(&a->owner->activity.data, a->x54, 0);
+        } else if (c->activity.data.flags.half.f2) {
             if (a->listener != NULL)
                 a->listener->vf1c();
-            fn_8001e79c(&a->owner->activity, -1);
+            fn_8001e79c(&a->owner->activity.data, -1);
             a->finish();
         }
     }

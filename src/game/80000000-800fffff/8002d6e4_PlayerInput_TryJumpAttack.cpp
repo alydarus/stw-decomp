@@ -13,11 +13,10 @@
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 #undef MSL_INLINE
 
-struct Bits { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct Vec4 {
+struct V4 {
     f32 x, y, z, w;
-    Vec4() {}
-    Vec4(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
+    V4() {}
+    V4(f32 ax, f32 ay, f32 az) : x(ax), y(ay), z(az) {}
     void spin_y(f32 yaw) {
         f32 c, x0, s;
         x0 = x;
@@ -27,33 +26,15 @@ struct Vec4 {
         z = x0 * -s + z * c;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Rec { u8 flags; char p1[0xb]; };
 struct IdList { int *ids; int last; };
 struct Brain { IdList *list; };
-struct Fighter;
-struct Movement {
-    Bits move0, move1;
-    char p2[6];
-    int state;
-    void *dispatch;
-    char p10[0x70];
-    Fighter *owner;
-};
-struct Fighter {
-    char p0[0x14];
-    Vec4 pos;
-    char p24[0x50 - 0x24];
-    f32 yaw;
-    char p54[0xc4 - 0x54];
-    int kind;
-    char pc8[0x224 - 0xc8];
-    f32 ground;
-    char p228[0x24c - 0x228];
-    Movement moves;
-};
+struct Character;
 struct Ctl {
     char p0[0x20];
-    Fighter *f;
+    Character *f;
     char p24[0x58 - 0x24];
     Brain *brain;
 };
@@ -62,21 +43,21 @@ extern "C" {
 extern Rec D_80385940[];
 extern Rec D_80385970[];
 u8 fn_80040be4(void *);
-Fighter *Character_FindEnemyInDirection(Fighter *f, Vec4 *dir, u8 skip, Fighter **exclude, u8 count, f32 range);
-void Activities_StartJumpAttackTarget(Movement *m, Fighter *t, int k);
-void Activities_StartJumpAttackPoint(Movement *m, Vec4 *at, int k);
+Character *Character_FindEnemyInDirection(Character *f, V4 *dir, u8 skip, Character **exclude, u8 count, f32 range);
+void Activities_StartJumpAttackTarget(ActivitySlot *m, Character *t, int k);
+void Activities_StartJumpAttackPoint(ActivitySlot *m, V4 *at, int k);
 u8 PlayerInput_TryJumpAttack(Ctl *o);
 }
 
-static inline f32 height_of(const Fighter *f) { return f->pos.y; }
+static inline f32 height_of(const Character *f) { return f->pos.y; }
 
 u8 PlayerInput_TryJumpAttack(Ctl *o)
 {
 
     u8 ok;
-    Fighter *t;
+    Character *t;
     IdList *l;
-    if (o->f->moves.state == 0x37 && !fn_80040be4(o->f)) {
+    if (o->f->activity.data.id == 0x37 && !fn_80040be4(o->f)) {
         l = o->brain->list;
         if (l->last >= 0) {
             int k = *l->ids;
@@ -87,29 +68,29 @@ u8 PlayerInput_TryJumpAttack(Ctl *o)
             ok = 0;
         }
         if (ok) {
-            Vec4 ahead(0.0f, 0.0f, 1.0f);
+            V4 ahead(0.0f, 0.0f, 1.0f);
             ahead.spin_y(o->f->yaw);
             t = Character_FindEnemyInDirection(o->f, &ahead, 1, 0, 0, 10.0f);
             if (t && t->pos.y >= o->f->pos.y) {
-                if (t->kind == 0x3f || t->kind == 0x48) {
+                if (t->char_type == 0x3f || t->char_type == 0x48) {
                     if (t->pos.y >= 2.0f + height_of(o->f))
                         t = 0;
                 } else {
                     t = 0;
                 }
             }
-            Fighter *f = o->f;
-            f->moves.move0.a1 = 1;
-            f->moves.move0.a4 = 1;
-            f->moves.move1.a3 = 1;
+            Character *f = o->f;
+            f->activity.data.flags.half.f1 = 1;
+            f->activity.data.flags.half.f4 = 1;
+            f->activity.data.flags.half.f11 = 1;
             if (t) {
-                Activities_StartJumpAttackTarget(&o->f->moves, t, 0x41);
+                Activities_StartJumpAttackTarget(&o->f->activity, t, 0x41);
             } else {
-                Fighter *g = o->f;
-                Vec4 at;
+                Character *g = o->f;
+                V4 at;
                 at = g->pos;
-                at.y = g->ground;
-                Activities_StartJumpAttackPoint(&g->moves, &at, 0x41);
+                at.y = g->ground_y;
+                Activities_StartJumpAttackPoint(&g->activity, &at, 0x41);
             }
             return 1;
         }

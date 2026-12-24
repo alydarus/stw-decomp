@@ -2,36 +2,35 @@
 /* Field names: attack_speed (battlestats_generated.h); character_generated.h; blocked, hit_count, landed (80026250). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
+#include "include/shared/battle_stats.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Stats { char p0[0x2c]; f32 attack_speed; };
-struct Unit { char p0[0xc4]; int char_type; char pc8[0x18]; char anim[0xb4]; int anim_frame; f32 anim_time; f32 anim_rate; f32 anim_time_prev; f32 anim_frame_err; int anim_frame_end; int anim_id; Bits anim_flags; char p1b1[0x82]; Bits flags233; char p234[0xdc]; Stats *stats; };
-struct O { u16 x0_10 : 6, x0_6 : 4, x0_0 : 6; char p2[2]; Unit *x4; char p8[0x10]; Unit *target; char p1c[0x18]; u8 hit_count; char p35[3]; u8 landed; u8 blocked; char p3a[0x32]; u8 x6c; char p6d[3]; Bits flags70; };
+struct O { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x18]; u8 hit_count; char p35[3]; u8 landed; u8 blocked; char p3a[0x32]; u8 x6c; char p6d[3]; Bits8 flags70; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
-static inline void Play(Unit *u, int anim, f32 speed, bool loop) {
-    if (u->anim_flags.b7) ActorAnimView_CaptureBlendPose(u->anim);
-    u->anim_id = anim;
-    u->anim_time = 0.0f;
-    u->anim_rate = speed;
-    u->anim_frame = (int)(u->anim_time / 0.05f);
-    u->anim_flags.b7 = loop;
+static inline void Play(Character *u, int anim, f32 speed, bool loop) {
+    if (u->anim.flags.b0) ActorAnimView_CaptureBlendPose(&u->anim);
+    u->anim.clip_id = anim;
+    u->anim.time = 0.0f;
+    u->anim.speed = speed;
+    u->anim.frame = (int)(u->anim.time / 0.05f);
+    u->anim.flags.b0 = loop;
     if (loop) {
-        u->anim_time_prev = u->anim_time;
-        u->anim_frame_end = u->anim_frame + 2;
-        u->anim_frame_err = FrameTime(u->anim_frame_end) - u->anim_time_prev;
+        u->anim.loop_start = u->anim.time;
+        u->anim.loop_end_frame = u->anim.frame + 2;
+        u->anim.loop_length = FrameTime(u->anim.loop_end_frame) - u->anim.loop_start;
     }
-    MatrixBlock_StartClip(u->anim, u->anim);
+    MatrixBlock_StartClip(&u->anim, &u->anim);
 }
 extern "C" void Act20_Attack_StartLinkedAnim(O *o) {
-    if (o->target && o->target->flags233.b6) return;
-    Unit *u = o->x4;
+    if (o->target && o->target->flags233.b1) return;
+    Character *u = o->base.owner;
     int character = u->char_type;
-    int anim = u->anim_id;
+    int anim = u->anim.clip_id;
     /* the animation that follows this one for characters with linked attacks, 388 = none */
     int next = 388;
     if (character == 7) {
@@ -58,9 +57,9 @@ extern "C" void Act20_Attack_StartLinkedAnim(O *o) {
         if (anim == 91) next = 96;
     }
     if (next != 388) {
-        Play(u, next, u->stats->attack_speed, false);
-        o->x0_6 = 2;
-        o->flags70.b7 = 0;
+        Play(u, next, u->health.stats->attack_speed, false);
+        o->base.flags.half.f6 = 2;
+        o->flags70.b0 = 0;
         o->x6c = 0;
         o->hit_count = 0;
         o->landed = 0;

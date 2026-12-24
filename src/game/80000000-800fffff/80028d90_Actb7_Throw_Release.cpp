@@ -30,9 +30,10 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#define SHARED_OWN_V4
 #include "include/entity_iface_803145bc.h"
 struct A {
-    ActivityData base; char p10[0x18 - 0x10];
+    ActivityData activity; char p10[0x18 - 0x10];
     Character *p;
     unsigned int x1c;
     char p20[0x4c - 0x20];

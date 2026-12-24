@@ -2,13 +2,10 @@
 /* field names from include/include/character_generated.h and health_generated.h: Health.attack_state (+0x310 +0x38) */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned short u16;
-struct Character {
-    char p0[0x348 - 0x0];
-    int attack_state;
-};
 struct Reaction {
     u16 x0_10 : 6, state : 4, x0_0 : 6;
     char p2[0x4 - 0x2];
@@ -16,5 +13,5 @@ struct Reaction {
 };
 extern "C" void CombatActivity_SetState0(Reaction *r) {
     r->state = 0;
-    r->owner->attack_state = 1;
+    r->owner->health.attack_state = 1;
 }

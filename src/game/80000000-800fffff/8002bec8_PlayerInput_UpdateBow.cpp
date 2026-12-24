@@ -5,38 +5,21 @@
    Evidence: lwz +0x2c then extsh before both tests = the int arrow count read as s16 (cast kept from the DOL).
    Evidence: the activity id test reads +8 from the activity byte (+0x254) = Activity::id. */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct E8 { F8 b; char p[11]; } E8;
-typedef struct V4 { f32 x, y, z, w; } V4;
-typedef struct Progress { char p0[0x2c]; int arrows; } Progress;
-struct Ch;
-struct Activity {
-    F8 f0, f1;
-    char p2[6];
-    int id;
-    char slot[0x80 - 12];
-    Ch *owner;
-};
+typedef struct E8 { Bits8 b; char p[11]; } E8;
+typedef struct PlayerProgress { char p0[0x2c]; int arrows; } PlayerProgress;
+struct Character;
 struct PowerState;
 struct Target;
-typedef struct Ch {
-    char p0[0x14];
-    V4 pos;
-    char p24[0xbc - 0x24];
-    Progress *progress;
-    PowerState *power;
-    char pc4[0x24c - 0xc4];
-    Activity activity;
-} Ch;
 typedef struct Pad { int *x0; int x4; } Pad;
 typedef struct Input { Pad *pad; u8 held; } Input;
 typedef struct Ctl {
     char p0[0x20];
-    Ch *owner;
+    Character *owner;
     char p24[0x58 - 0x24];
     Input *input;
-    F8 f5c;
+    Bits8 f5c;
     char p5d[0x60 - 0x5d];
     f32 aim_time;
     char p64[0x77 - 0x64];
@@ -53,21 +36,21 @@ u8 Rage_is_active(PowerState *power);
 u8 Pad_BowButtonHeld(int button);
 u8 Pad_BowTriggerHeld(int button);
 u8 PowerState_is_meter_over_threshold(PowerState *power);
-void fn_80021cc4(Activity *a);
-void Activities_StartBowPutAway(Activity *a);
-Target *Character_GetAimTarget(Ch *c);
-void Activities_StartBowFire55(Activity *a, Target **targets, u8 n, int b);
-void Activities_StartBowFire57(Activity *a, Target **targets, u8 n, int b);
-void Activities_StartBowFire53(Activity *a, Target **targets, u8 n, int b);
-void Activities_StartBowFire56(Activity *a, Target **targets, u8 n, int b);
-void Activities_StartBowFire58(Activity *a, Target **targets, u8 n, int b);
-void Activities_StartBowFire54(Activity *a, Target **targets, u8 n, int b);
+void fn_80021cc4(ActivitySlot *a);
+void Activities_StartBowPutAway(ActivitySlot *a);
+Target *Character_GetAimTarget(Character *c);
+void Activities_StartBowFire55(ActivitySlot *a, Target **targets, u8 n, int b);
+void Activities_StartBowFire57(ActivitySlot *a, Target **targets, u8 n, int b);
+void Activities_StartBowFire53(ActivitySlot *a, Target **targets, u8 n, int b);
+void Activities_StartBowFire56(ActivitySlot *a, Target **targets, u8 n, int b);
+void Activities_StartBowFire58(ActivitySlot *a, Target **targets, u8 n, int b);
+void Activities_StartBowFire54(ActivitySlot *a, Target **targets, u8 n, int b);
 void PowerMeter_lock_and_clear(PowerState *power);
 void PowerMeter_unlock(PowerState *power);
-void Grid_FindEnemiesInCone(void *sys, V4 *at, Target **targets, u8 *out, u8 n, Ch *c, f32 r);
-void PlayerProgress_FlagArrowEffect(Progress *p);
-void Activities_StartBowMove(Activity *a, int b, f32 t);
-void Activities_StartBowStand(Activity *a);
+void Grid_FindEnemiesInCone(void *sys, V4 *at, Target **targets, u8 *out, u8 n, Character *c, f32 r);
+void PlayerProgress_FlagArrowEffect(PlayerProgress *p);
+void Activities_StartBowMove(ActivitySlot *a, int b, f32 t);
+void Activities_StartBowStand(ActivitySlot *a);
 }
 
 static inline u8 pressed_a(Pad **p)
@@ -76,7 +59,7 @@ static inline u8 pressed_a(Pad **p)
     if ((*p)->x4 >= 0) {
         int i = *(*p)->x0;
         r = 0;
-        if (D_80385970[i].b.a7 && !D_80385940[i].b.a7) r = 1;
+        if (D_80385970[i].b.b7 && !D_80385940[i].b.b7) r = 1;
     } else {
         r = 0;
     }
@@ -88,7 +71,7 @@ static inline u8 pressed_c(Pad **p)
     if ((*p)->x4 >= 0) {
         int i = *(*p)->x0;
         r = 0;
-        if (D_80385970[i].b.a6 && !D_80385940[i].b.a6) r = 1;
+        if (D_80385970[i].b.b6 && !D_80385940[i].b.b6) r = 1;
     } else {
         r = 0;
     }
@@ -99,15 +82,15 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
 {
     if (Rage_is_active(s->owner->power)) return 0;
     if (Pad_BowButtonHeld(*s->input->pad->x0) && (s16)s->owner->progress->arrows) {
-        Ch *e = s->owner;
+        Character *e = s->owner;
         u8 rage;
         u8 found;
         u8 n;
-        Activity *act = &e->activity;
-        if (act->f0.a1) {
-            if (!s->f5c.a0) {
+        ActivitySlot *act = &e->activity;
+        if (act->data.flags.half.f1) {
+            if (!s->f5c.b0) {
                 fn_80021cc4(act);
-                s->f5c.a0 = 1;
+                s->f5c.b0 = 1;
             } else {
                 rage = 0;
                 if (Pad_BowTriggerHeld(*s->input->pad->x0) && PowerState_is_meter_over_threshold(s->owner->power)) rage = 1;
@@ -163,17 +146,17 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                     Activities_StartBowMove(&s->owner->activity, 0, s->aim_time);
                     return 1;
                 } else {
-                    Activity *a = &s->owner->activity;
-                    if (a->id != 0x1c) Activities_StartBowStand(a);
+                    ActivitySlot *a = &s->owner->activity;
+                    if (a->data.id != 0x1c) Activities_StartBowStand(a);
                 }
             }
         }
         return 1;
     }
-    if (s->f5c.a0) {
-        if (s->owner->activity.f0.a1) {
+    if (s->f5c.b0) {
+        if (s->owner->activity.data.flags.half.f1) {
             Activities_StartBowPutAway(&s->owner->activity);
-            s->f5c.a0 = 0;
+            s->f5c.b0 = 0;
         }
         return 1;
     }

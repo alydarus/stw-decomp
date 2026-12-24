@@ -6,10 +6,10 @@
    800edea0: walk to a place, last activity id and step). */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef float f32;
-typedef struct V4 { f32 x, y, z, w; } V4;
 struct O {
     virtual void v0();
     virtual void v1();
@@ -70,51 +70,39 @@ struct O {
     virtual O *fe8();
 };
 
-typedef struct BF { u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1; } BF;
-struct S;
-typedef struct G {
-    char p0[0x239]; BF b239;
-    char p23a[0x24c - 0x23a]; BF b24c;
-    char p24d[0x2d8 - 0x24d]; int walk_activity; int walk_state;
-    char p2e0[0x308 - 0x2e0]; BF b308;
-    char p309[0x53c - 0x309]; struct S *order_cur;
-    char p540[0x554 - 0x540]; int order_default;
-    char p558[0x588 - 0x558]; int *enemies;
-    char p58c[4]; f32 *enemy_dist2;
-    char p594[4]; int enemy_count;
-} G;
-typedef struct S {
-    char p0[0x1c]; BF b1c;
-    char p1d[0x20 - 0x1d]; G *owner;
+struct Order;
+typedef struct Order {
+    char p0[0x1c]; Bits8 b1c;
+    char p1d[0x20 - 0x1d]; Character *owner;
     char p24[0x50 - 0x24]; void *squad_filter; f32 wait_time; f32 waited; int state; int waypoint_id; O *waypoint; O *next_waypoint; int move_style; int end_activity;
     u8 b74; char p75[3];
     V4 waypoint_pos; f32 waypoint_heading;
-} S;
+} Order;
 extern char D_8035b330[];
 extern f32 D_80360434[];
 extern int sda_m7030;
 extern const f32 sda2_m7c70, sda2_m7c78;
 extern "C" O *EntityManager_get_entity_mapped(char *, int);
-extern "C" void Ent_ACT_PATROL_StartWait(S *);
+extern "C" void Ent_ACT_PATROL_StartWait(Order *);
 extern "C" u8 StepToPoint__4WalkFP2V3fbii(int *, V4 *, f32, int, int, int);
-extern "C" void fn_800ed2ec(int *, G *, O *, O *);
-extern "C" void Character_StartIdle(G *, int);
-extern "C" void Entity_trigger_self(S *);
-extern "C" void Character_SetOrder(G *, int, int);
-extern "C" u8 attacker_in_front_of(G *, int, f32);
-extern "C" void Character_notify_ai_of_hit(G *, int, int);
-static inline u8 chk(G *g)
+extern "C" void fn_800ed2ec(int *, Character *, O *, O *);
+extern "C" void Character_StartIdle(Character *, int);
+extern "C" void Entity_trigger_self(Order *);
+extern "C" void Character_SetOrder(Character *, int, int);
+extern "C" u8 attacker_in_front_of(Character *, int, f32);
+extern "C" void Character_notify_ai_of_hit(Character *, int, int);
+static inline u8 chk(Character *g)
 {
     if (g->enemy_count == 0) return 0;
-    if (*g->enemy_dist2 < sda2_m7c78) return 1;
-    return attacker_in_front_of(g, *g->enemies, sda2_m7c70);
+    if (*g->enemy_dist2.items < sda2_m7c78) return 1;
+    return attacker_in_front_of(g, *((int *)g->enemies.items), sda2_m7c70);
 }
-extern "C" void Ent_ACT_PATROL_Think(S *s)
+extern "C" void Ent_ACT_PATROL_Think(Order *s)
 {
     u8 act = 0;
-    G *g = s->owner;
+    Character *g = s->owner;
     u8 r;
-    if (g->b24c.f2 || g->b24c.f1) act = 1;
+    if (g->activity.data.flags.half.f2 || g->activity.data.flags.half.f1) act = 1;
     if (!act) return;
     if (s->state == 0) {
         g->walk_activity = 0xd3;
@@ -136,11 +124,11 @@ extern "C" void Ent_ACT_PATROL_Think(S *s)
             s->state = 1;
             if (s->next_waypoint) r = s->next_waypoint->fd8(); else r = 1;
             if (!r) {
-                s->owner->b308.f4 = 1;
-                s->owner->b308.f5 = 0;
+                s->owner->flags308.b4 = 1;
+                s->owner->flags308.b5 = 0;
             } else {
-                s->owner->b308.f4 = 0;
-                s->owner->b308.f5 = 1;
+                s->owner->flags308.b4 = 0;
+                s->owner->flags308.b5 = 1;
             }
         } else {
             s->state = 5;
@@ -180,17 +168,17 @@ extern "C" void Ent_ACT_PATROL_Think(S *s)
         }
     }
     if (s->state == 5) {
-        G *h;
-        s->b1c.f1 = 0;
+        Character *h;
+        s->b1c.b1 = 0;
         h = s->owner;
-        if (s->squad_filter != 0) h->b239.f3 = 1;
+        if (s->squad_filter != 0) h->flags239.b3 = 1;
         Entity_trigger_self(s);
-        if (!s->b1c.f1 && h->order_cur == s) Character_SetOrder(h, h->order_default, 1);
+        if (!s->b1c.b1 && h->order_cur == s) Character_SetOrder(h, (int)h->order_default, 1);
     } else if (s->b74) {
         g = s->owner;
         if (g->enemy_count != 0) {
-            if (*g->enemy_dist2 < sda2_m7c78 || attacker_in_front_of(g, *g->enemies, sda2_m7c70))
-                Character_notify_ai_of_hit(s->owner, *s->owner->enemies, 0);
+            if (*g->enemy_dist2.items < sda2_m7c78 || attacker_in_front_of(g, *((int *)g->enemies.items), sda2_m7c70))
+                Character_notify_ai_of_hit(s->owner, *((int *)s->owner->enemies.items), 0);
         }
     }
 }

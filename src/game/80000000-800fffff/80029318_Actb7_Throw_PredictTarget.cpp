@@ -44,6 +44,9 @@ struct V3 { f32 x, y, z; V3() {} V3(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {}
     V3 operator+(const V3 &o) const { return V3(x + o.x, y + o.y, z + o.z); }
     V3 operator*(const f32 &k) const { return V3(x * k, y * k, z * k); } };
 struct V4 { f32 x, y, z, w; V4() {} V4(const V3 &v) : x(v.x), y(v.y), z(v.z) {} };
+#define SHARED_OWN_V3
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 struct Mt { f32 m[3][4]; char pad[0x10]; };
 struct Bn { int x0; int x4; char p8[0x624 - 8]; u8 bone_map[0x24]; };
 struct Sk { char p[0x188]; Bn *skeleton; Mt *bone_matrices; };
@@ -92,9 +95,7 @@ struct Cam {
     virtual void w41();
     virtual Sk *skel();
 };
-struct E { char p[0x14]; V3 x14; };
-struct T { char p[0x18]; E *x18; char p1c[0x4c - 0x1c]; Cam *x4c; };
-struct P { f32 x, y, z; };
+struct T { ActivityData base; char p10[0x18 - 0x10]; Character *x18; char p1c[0x4c - 0x1c]; Cam *x4c; };
 extern "C" Mt D_8034de30;
 extern "C" f32 sda_m8000;
 static inline Mt *getm(Sk *q, Bn *t, int c) {
@@ -105,7 +106,7 @@ static inline Mt *getm(Sk *q, Bn *t, int c) {
     if (idx >= t->x4) idx = t->bone_map[0];
     return &q->bone_matrices[idx];
 }
-extern "C" void Actb7_Throw_PredictTarget(T *t, V4 *out, P *p) {
+extern "C" void Actb7_Throw_PredictTarget(T *t, V4 *out, V3 *p) {
     V3 pos;
     if (t->x4c->skel()) {
         Sk *k = t->x4c->skel();
@@ -116,7 +117,7 @@ extern "C" void Actb7_Throw_PredictTarget(T *t, V4 *out, P *p) {
         pos = V3(q->x, q->y, q->z);
     }
     V3 dir = (*t->x4c->pos() - *t->x4c->tgt()) * sda_m8000;
-    V3 e = t->x18->x14 - *t->x4c->pos();
+    V3 e = (*(V3 *)&t->x18->pos) - *t->x4c->pos();
     f32 s = My_sqrtf(e.x * e.x + e.y * e.y + e.z * e.z) / p->z;
     dir.x *= s;
     dir.y *= s;

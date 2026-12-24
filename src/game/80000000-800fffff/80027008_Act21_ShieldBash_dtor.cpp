@@ -67,3 +67,10 @@ Act21_ShieldBash::~Act21_ShieldBash() {
     owner->flags5d0.b6 = 0;
     owner->flags5d0.b4 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, flags, Shared_Character, progress) && AT(Character, character, Shared_Character, char_type) && AT(Character, anim_flags, Shared_Character, anim.flags) &&
+    AT(Character, flags235, Shared_Character, flags235) && AT(Character, flags236, Shared_Character, flags236) && AT(Character, attack_state, Shared_Character, health.attack_state) &&
+    AT(Character, attack_target, Shared_Character, attack_target) && AT(Character, flags5d0, Shared_Character, flags5d0) && AT(Character, flags5d1, Shared_Character, flags5d1));
+SAME_LAYOUT(Activity, AT(Activity, x0, Shared_ActivityData, flags.all) && AT(Activity, owner, Shared_ActivityData, owner) && AT(Activity, x8, Shared_ActivityData, id));

@@ -52,3 +52,7 @@ CombatActivity::CombatActivity(Owner *o, int id, H *h, const V4 *v) : Activity(o
     x3a.b5 = 0;
 }
 void use_d(Owner *o, int id, H *h, const V4 *v) { new CombatActivity(o, id, h, v); }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(H, AT(H, x6, Shared_Character, uid) && AT(H, skeleton, Shared_Character, anim.skeleton));

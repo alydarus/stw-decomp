@@ -6,32 +6,30 @@
    Think: slot +0x120, the only activity call of 80043dc8, whose text is "CHARACTER::think.  Activity has no owning character". */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Anim { Bits x0; char p1[7]; int x8; };
-struct O;
-struct Unit { char p0[0x1b0]; Bits anim_flags; char p1b1[0x88]; Bits flags239; char p23a[0x12]; Anim activity; char p258[0x2e4]; O *order_cur; char p540[0x14]; int order_default; };
-struct O { char p0[0x1c]; Bits order_flags; char p1d[3]; Unit *owner; char p24[0x2c]; u32 squad_filter; int new_char_type; };
-extern "C" void Character_SetOrder(Unit *, int, int);
-extern "C" void Entity_trigger_self(O *);
-extern "C" void fn_8001e73c(Anim *);
-extern "C" void Character_ChangeType(Unit *, int, int);
-static inline void Finish(O *o) {
-    o->order_flags.b6 = 0;
-    Unit *u = o->owner;
-    if (o->squad_filter) u->flags239.b4 = 1;
+struct Order;
+struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; int new_char_type; };
+extern "C" void Character_SetOrder(Character *, int, int);
+extern "C" void Entity_trigger_self(Order *);
+extern "C" void fn_8001e73c(ActivityData *);
+extern "C" void Character_ChangeType(Character *, int, int);
+static inline void Finish(Order *o) {
+    o->order_flags.b1 = 0;
+    Character *u = o->owner;
+    if (o->squad_filter) u->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && u->order_cur == o) Character_SetOrder(u, u->order_default, 1);
+    if (!o->order_flags.b1 && u->order_cur == o) Character_SetOrder(u, (int)u->order_default, 1);
 }
-extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(O *o) {
-    Unit *u = o->owner;
-    Anim *anim = &u->activity;
-    if (u->activity.x0.b5) {
-        if (anim->x8 != 2) {
+extern "C" void Ent_ACT_CHANGE_CHARACTER_Think(Order *o) {
+    Character *u = o->owner;
+    ActivityData *anim = &u->activity.data;
+    if (u->activity.data.flags.half.f2) {
+        if (anim->id != 2) {
             fn_8001e73c(anim);
-        } else if (!u->anim_flags.b7) {
+        } else if (!u->anim.flags.b0) {
             Character_ChangeType(u, o->new_char_type, 1);
             Finish(o);
         }

@@ -11,13 +11,13 @@
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cmath"
 #undef MSL_INLINE
 
-struct Vec4 {
+struct V4 {
     f32 x, y, z, w;
-    Vec4() {}
-    Vec4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
-    Vec4 &operator=(const Vec4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
-    Vec4 operator*(f32 k) const { return Vec4(x * k, y * k, z * k); }
-    Vec4 &operator-=(const Vec4 &v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
+    V4() {}
+    V4(f32 vx, f32 vy, f32 vz) : x(vx), y(vy), z(vz) {}
+    V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
+    V4 operator*(f32 k) const { return V4(x * k, y * k, z * k); }
+    V4 &operator-=(const V4 &v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
     void turn_y(f32 ang) {
         f32 cv, keep, sv;
         keep = x;
@@ -27,39 +27,31 @@ struct Vec4 {
         z = keep * -sv + z * cv;
     }
 };
+#define SHARED_OWN_V4
+#include "include/shared/character.h"
 
-struct Owner {
-    char p0[0x14];
-    Vec4 pos;
-    char p24[0x50 - 0x24];
-    f32 yaw;
-    char p54[0x1ac - 0x54];
-    int state;
-};
 
 struct Ctl {
-    char p0[4];
-    Owner *own;
-    char p8[0x3a - 8];
+    ActivityData base; char p10[0x3a - 0x10];
     u8 f0 : 1, f1 : 1, f2 : 1, f3 : 1, f4 : 1, f5 : 1, f6 : 1, f7 : 1;
 };
 
 extern "C" {
 extern f32 sda_m7fb8;
 extern char D_8038d6b8[];
-void AreaAttack_Start(void *, const Vec4 *, Owner *, int, Vec4 *, u16);
+void AreaAttack_Start(void *, const V4 *, Character *, int, V4 *, u16);
 void Act21_ShieldBash_SpawnEffect(Ctl *c);
 }
 
 void Act21_ShieldBash_SpawnEffect(Ctl *c)
 {
     c->f5 = 1;
-    if (c->own->state == 0x64)
+    if (c->base.owner->anim.clip_id == 0x64)
         return;
-    Vec4 dir(0.0f, 0.0f, 1.0f);
-    dir.turn_y(c->own->yaw);
-    Vec4 at;
-    at = c->own->pos;
+    V4 dir(0.0f, 0.0f, 1.0f);
+    dir.turn_y(c->base.owner->yaw);
+    V4 at;
+    at = c->base.owner->pos;
     at -= dir * sda_m7fb8;
-    AreaAttack_Start(D_8038d6b8, &at, c->own, 1, &dir, 0);
+    AreaAttack_Start(D_8038d6b8, &at, c->base.owner, 1, &dir, 0);
 }

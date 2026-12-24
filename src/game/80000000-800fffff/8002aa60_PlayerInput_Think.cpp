@@ -1,6 +1,7 @@
 /* 8002aa60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func PlayerInput_Think */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -23,30 +24,14 @@ struct Effect {
     u8 IsAlive();
 };
 struct Pad { int *map; int port; /* -1: nobody plays with it */ };
-struct Mover {
+struct PlayerProgress {
     u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, running : 1, f01 : 1;
     char p1[0x2ec - 1];
     Pad **pad;
 };
-struct Action {
-    u8 f80 : 1, canChange : 1, playing : 1;
-    char p1[8 - 1];
-    int current;
-};
-struct Player {
-    char p0[0x14];
-    float position[4];
-    char p24[0xbc - 0x24];
-    Mover *mover;
-    void *combat;
-    char pc4[0x233 - 0xc4];
-    u8 d80 : 1, dead : 1;
-    char p234[0x24c - 0x234];
-    Action action;
-};
 struct PlayerInput {
     char p0[0x20];
-    Player *player;
+    Character *player;
     char p24[0x54 - 0x24];
     int state;
     Pad **pad;
@@ -58,8 +43,8 @@ struct PlayerInput {
     u8 locked;              /* a scene has control of the player */
 };
 extern "C" {
-void fn_8001e79c(Action *, int);
-void fn_8001fd78(Action *);
+void fn_8001e79c(ActivityData *, int);
+void fn_8001fd78(ActivityData *);
 void PlayerInput_UpdateMovement(PlayerInput *);
 void PlayerInput_UpdateComboState(PlayerInput *);
 void PlayerInput_UpdateTargets(PlayerInput *);
@@ -102,16 +87,16 @@ inline u8 Effect::IsAlive() {
 }
 /* Reads the pad of a player and lets the actions take it in their order of importance. */
 void PlayerInput_Think(PlayerInput *in) {
-    in->pad = in->player->mover->pad;
+    in->pad = in->player->progress->pad;
     if ((*in->pad)->port < 0) {
         in->state = STATE_NO_PAD;
-        in->player->mover->running = 0;
+        in->player->progress->running = 0;
     }
     if (in->locked) {
-        in->player->mover->running = 0;
-        Action *action = &in->player->action;
-        if (action->playing) {
-            int current = action->current;
+        in->player->progress->running = 0;
+        ActivityData *action = &in->player->activity.data;
+        if (action->flags.half.f2) {
+            int current = action->id;
             if (current == ACTION_BLOCK) {
                 fn_8001e79c(action, -1);
             } else if (current) {
@@ -120,12 +105,12 @@ void PlayerInput_Think(PlayerInput *in) {
         }
     }
     if ((*in->pad)->port < 0 || in->locked) return;
-    if (in->player->dead) return;
+    if (in->player->flags233.b1) return;
     PlayerInput_UpdateMovement(in);
     if (PlayerInput_TryUse(in)) return;
     PlayerInput_UpdateComboState(in);
     PlayerInput_UpdateTargets(in);
-    if (PowerState_is_guard_active(in->player->combat)) {
+    if (PowerState_is_guard_active(((void *)in->player->power))) {
         PlayerInput_UpdateDefence(in);
         return;
     }
@@ -138,15 +123,15 @@ void PlayerInput_Think(PlayerInput *in) {
     u8 used = PlayerInput_TryJumpAttack(in);
     if (!used) used |= PlayerInput_TryAttack(in);
     if (used) return;
-    if (in->player->action.canChange) in->combo = 0;
+    if (in->player->activity.data.flags.half.f1) in->combo = 0;
     if (PlayerInput_UpdateDefence(in)) return;
     if (PlayerInput_TryJump(in)) return;
-    if (Rage_is_active(in->player->combat)) {
-        if (in->aura.kind && !in->aura.IsAlive()) FxHandle_play(&in->aura, in->player->position);
+    if (Rage_is_active(((void *)in->player->power))) {
+        if (in->aura.kind && !in->aura.IsAlive()) FxHandle_play(&in->aura, (&in->player->pos.x));
     } else if (in->aura.kind && in->aura.IsAlive()) {
         FxHandle_stop(&in->aura);
-        fn_80159b1c(SOUND_AURA_END, in->player->position);
+        fn_80159b1c(SOUND_AURA_END, (&in->player->pos.x));
     }
-    FxHandle_update(&in->aura, in->player->position);
+    FxHandle_update(&in->aura, (&in->player->pos.x));
     PlayerInput_UpdateRunWalk(in);
 }

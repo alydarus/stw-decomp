@@ -2,13 +2,11 @@
 /* Field names: power, weapon_kind (character_generated.h); direction, pad (8002add4); activity_id (8003fa74
    +0x24c..0x2cc). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef unsigned char u8;
-typedef struct { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; } F8;
-typedef struct { F8 f; char p[11]; } T;
-typedef struct E { char p[0xc0]; int power; char pc4[0x24c - 0xc4]; F8 f24c; F8 f24d; char p24e[0x254 - 0x24e]; int activity_id;
-    char p258[0x5f4 - 0x258]; int weapon_kind; } E;
+typedef struct { Bits8 f; char p[11]; } T;
 typedef struct Q { int *x0; int x4; } Q;
-typedef struct S { char p[0x20]; E *owner; char p24[0x58 - 0x24]; Q **pad; F8 f5c; char p5d[0x64 - 0x5d]; char direction[4]; } S;
+typedef struct S { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; Q **pad; Bits8 f5c; char p5d[0x64 - 0x5d]; char direction[4]; } S;
 extern T D_80385940[];
 extern T D_80385970[];
 extern char D_803af484[];
@@ -17,21 +15,21 @@ extern float sda2_m7cc0;
 extern float sda2_m7cf8;
 extern u8 Pad_BowTriggerHeld(int);
 extern u8 PowerState_is_meter_over_threshold(int);
-extern void *Character_FindEnemyInDirection(E *, void *, int, int, int, float);
-extern void Activities_StartSSCenteredAttack(F8 *, void *);
-extern int fn_8015b00c(E *);
+extern void *Character_FindEnemyInDirection(Character *, void *, int, int, int, float);
+extern void Activities_StartSSCenteredAttack(Bits8 *, void *);
+extern int fn_8015b00c(Character *);
 extern void StartCentre__13WeaponReverbsFi(void *, int);
 extern void StartRadius__13WeaponReverbsFi(void *, int);
-extern void fn_80204340(char *, int, E *);
-extern void Activities_StartSSSweepSequence(F8 *, float);
-extern void Activities_StartSSSweepAttack(F8 *, float);
+extern void fn_80204340(char *, int, Character *);
+extern void Activities_StartSSSweepSequence(Bits8 *, float);
+extern void Activities_StartSSSweepAttack(Bits8 *, float);
 static inline u8 chkA(Q **p) {
     u8 r;
 
     if ((*p)->x4 >= 0) {
         int i = *(*p)->x0;
         r = 0;
-        if (D_80385970[i].f.a7 && !D_80385940[i].f.a7) r = 1;
+        if (D_80385970[i].f.b7 && !D_80385940[i].f.b7) r = 1;
     } else {
         r = 0;
     }
@@ -43,7 +41,7 @@ static inline u8 chkB(Q **p) {
     if ((*p)->x4 >= 0) {
         int i = *(*p)->x0;
         r = 0;
-        if (D_80385970[i].f.a6 && D_80385940[i].f.a6) r = 1;
+        if (D_80385970[i].f.b6 && D_80385940[i].f.b6) r = 1;
     } else {
         r = 0;
     }
@@ -51,23 +49,23 @@ static inline u8 chkB(Q **p) {
 }
 u8 PlayerInput_TrySSAttack(S *s) {
     u8 f = 0;
-    E *e = s->owner;
+    Character *e = s->owner;
     void *h;
-    if (e->activity_id == 0x20 || e->activity_id == 0x2b) f = 1;
-    if (e->f24c.a1 || f) {
-        if (s->f5c.a0) return 0;
-        if (Pad_BowTriggerHeld(*(*s->pad)->x0) && PowerState_is_meter_over_threshold(s->owner->power)) {
+    if (e->activity.data.id == 0x20 || e->activity.data.id == 0x2b) f = 1;
+    if (e->activity.data.flags.half.f1 || f) {
+        if (s->f5c.b0) return 0;
+        if (Pad_BowTriggerHeld(*(*s->pad)->x0) && PowerState_is_meter_over_threshold((int)s->owner->power)) {
             if (chkA(s->pad)) {
                 h = Character_FindEnemyInDirection(s->owner, s->direction, 1, 0, 0, sda2_m7cc0);
                 if (h) {
                     void *m;
                     if (f) {
-                        E *t = s->owner;
-                        t->f24c.a1 = 1;
-                        t->f24c.a4 = 1;
-                        t->f24d.a3 = 1;
+                        Character *t = s->owner;
+                        t->activity.data.flags.half.f1 = 1;
+                        t->activity.data.flags.half.f4 = 1;
+                        t->activity.data.flags.half.f11 = 1;
                     }
-                    Activities_StartSSCenteredAttack(&s->owner->f24c, h);
+                    Activities_StartSSCenteredAttack(&s->owner->activity.data.flags.byte.hi, h);
                                         if ((m = sda_m6d84) != 0) StartCentre__13WeaponReverbsFi(m, fn_8015b00c(s->owner));
                     switch (fn_8015b00c(s->owner)) {
                     case 1:
@@ -117,14 +115,14 @@ u8 PlayerInput_TrySSAttack(S *s) {
                 break;
             }
             if (f) {
-                E *t = s->owner;
-                t->f24c.a1 = 1;
-                t->f24c.a4 = 1;
-                t->f24d.a3 = 1;
+                Character *t = s->owner;
+                t->activity.data.flags.half.f1 = 1;
+                t->activity.data.flags.half.f4 = 1;
+                t->activity.data.flags.half.f11 = 1;
             }
             e = s->owner;
-            if (e->weapon_kind == 3) Activities_StartSSSweepSequence(&e->f24c, sda2_m7cf8);
-            else Activities_StartSSSweepAttack(&e->f24c, sda2_m7cf8);
+            if (e->weapon_kind == 3) Activities_StartSSSweepSequence(&e->activity.data.flags.byte.hi, sda2_m7cf8);
+            else Activities_StartSSSweepAttack(&e->activity.data.flags.byte.hi, sda2_m7cf8);
             return 1;
             }
         }

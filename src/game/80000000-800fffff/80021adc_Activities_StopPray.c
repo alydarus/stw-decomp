@@ -2,12 +2,13 @@
 /* owner and id: Activity in include/include/w6_types.h; 0x6b is the id the constructor 8001df64 sets;
    8001e0f4 is Stop */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 typedef struct Character Character;
-typedef struct Activity { u16 flags; u16 pad2; Character *owner; int id; } Activity;
-void Stop__10Act6b_PrayFv(Activity *);
+typedef struct OwnActivity { ActivityData base; } OwnActivity;
+void Stop__10Act6b_PrayFv(OwnActivity *);
 
-void Activities_StopPray(Activity *activity) {
-    if (activity->id == 0x6B) {
+void Activities_StopPray(OwnActivity *activity) {
+    if (activity->base.id == 0x6B) {
         Stop__10Act6b_PrayFv(activity);
     }
 }

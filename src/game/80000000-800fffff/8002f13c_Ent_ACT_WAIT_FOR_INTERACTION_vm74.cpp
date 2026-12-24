@@ -5,15 +5,10 @@
    vm74: slot +0x128 of that table. */
 //CPP
 #include "match/ctx.h"
-
-#include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* other class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
-struct Character {
-    char p0[0xc8];
-    int spawner;
-};
 struct Display {
     char p0[0x1f8];
     char x1f8[4];
@@ -33,7 +28,7 @@ extern "C" void Character_ClearUseObject(Character *);
 /* undoes what the order put on the display and on the player */
 extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm74(Ent_ACT_WAIT_FOR_INTERACTION *o) {
     if (o->shown) {
-        Radar_UnmarkInteraction(sda_m7504->x1f8, o->owner->spawner);
+        Radar_UnmarkInteraction(sda_m7504->x1f8, (int)o->owner->spawner);
         o->shown = 0;
         if (o->offered) {
             Character_ClearUseObject(sda_m7708);

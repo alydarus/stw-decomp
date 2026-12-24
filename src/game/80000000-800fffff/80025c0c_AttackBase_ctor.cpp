@@ -43,3 +43,7 @@ AttackBase::AttackBase(Character *c, int id, Hit *hit, const Place *place)
     : CombatActivity2(c, id, hit, place), x6c(0) {
     c->flags239.b3 = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Character, AT(Character, flags235, Shared_Character, flags235) && AT(Character, flags239, Shared_Character, flags239));

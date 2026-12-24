@@ -7,38 +7,30 @@
  */
 /* Field names: arrows (8017896c adds the ammunition of a pickup); aim_target (801d9f38). */
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
-typedef struct Progress { char p0[0x2c]; int arrows; } Progress;
-typedef struct Ent {
-    char p0[0xbc];
-    Progress *progress;
-    char pc0[0x5c0 - 0xc0];
-    void *aim_target;
-    char p5c4[0x5d0 - 0x5c4];
-    u8 busy : 1;
-    char p5d1[0xea0 - 0x5d1];
-} Ent;
+typedef struct PlayerProgress { char p0[0x2c]; int arrows; } PlayerProgress;
 struct ModeEntry { int id; };
 struct ModeList { ModeEntry *first; int x4; };
 struct ModeState { ModeList *list; char p4[0x28 - 4]; };
-typedef struct Ctl { char p0[0x20]; Ent *ent; char p24[0x58 - 0x24]; ModeState *mode; char p5c[0xc0 - 0x5c]; } Ctl;
+typedef struct Ctl { char p0[0x20]; Character *ent; char p24[0x58 - 0x24]; ModeState *mode; char p5c[0xc0 - 0x5c]; } Ctl;
 
 extern "C" {
-u8 fn_80040be4(Ent *e);
+u8 fn_80040be4(Character *e);
 u8 Pad_ShieldTriggerHeld(int m);
 u8 Pad_BowButtonHeld(int m);
 int PlayerInput_UpdateLockTarget(Ctl *c);
 void PlayerInput_UpdateAimTarget(Ctl *c);
-void *Character_GetAimTarget(Ent *e);
-void Character_ClearAimTarget(Ent *e);
+void *Character_GetAimTarget(Character *e);
+void Character_ClearAimTarget(Character *e);
 
 }
 
-static inline u32 busy_of(const Ent *e) { return e->busy; }
+static inline u32 busy_of(const Character *e) { return e->flags5d0.b0; }
 
 extern "C" void PlayerInput_UpdateTargets(Ctl *c)
 {
-    Ent *e;
+    Character *e;
 
     if (fn_80040be4(c->ent)) {
         return;
@@ -48,7 +40,7 @@ extern "C" void PlayerInput_UpdateTargets(Ctl *c)
     } else {
         e = c->ent;
         if (busy_of(e)) {
-            e->busy = 0;
+            e->flags5d0.b0 = 0;
             e->aim_target = 0;
         }
     }

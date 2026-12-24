@@ -6,24 +6,16 @@
    vm65: slot +0x104 of that table. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/character.h"
 
 /* other class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; };
-struct Ent_ACT_WAIT_FOR_INTERACTION;
-struct Character {
-    char p0[0x239 - 0x0];
-    Bits flags239;
-    char p23a[0x53c - 0x23a];
-    Ent_ACT_WAIT_FOR_INTERACTION *order;
-    char p540[0x554 - 0x540];
-    int order_default;
-};
+struct Order;
 /* vtable 80314324 */
-struct Ent_ACT_WAIT_FOR_INTERACTION {
+struct Order {
     char p0[0x1c - 0x0];
-    Bits order_flags;
+    Bits8 order_flags;
     char p1d[0x20 - 0x1d];
     Character *owner;
     char p24[0x50 - 0x24];
@@ -31,13 +23,13 @@ struct Ent_ACT_WAIT_FOR_INTERACTION {
 };
 extern "C" {
 void Character_SetOrder(Character *, int, int);
-void Entity_trigger_self(Ent_ACT_WAIT_FOR_INTERACTION *);
+void Entity_trigger_self(Order *);
 }
 /* the order ends: its owner goes on to the next one. Finish() in exact 8002f450 is the same code inlined */
-extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm65(Ent_ACT_WAIT_FOR_INTERACTION *o) {
-    o->order_flags.b6 = 0;
+extern "C" void Ent_ACT_WAIT_FOR_INTERACTION_vm65(Order *o) {
+    o->order_flags.b1 = 0;
     Character *c = o->owner;
-    if (o->squad_filter) c->flags239.b4 = 1;
+    if (o->squad_filter) c->flags239.b3 = 1;
     Entity_trigger_self(o);
-    if (!o->order_flags.b6 && c->order == o) Character_SetOrder(c, c->order_default, 1);
+    if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, (int)c->order_default, 1);
 }
