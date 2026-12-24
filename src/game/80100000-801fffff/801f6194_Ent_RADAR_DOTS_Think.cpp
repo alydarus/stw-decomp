@@ -1,5 +1,5 @@
 /* Ent_RADAR_DOTS_Think @ 801f6194  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5, rewritten from the Xbox pair); polished by alydarus (AI-generated: Claude Opus 5.6)
- * Xbox pair 0x131440: when the byte +0x40 is set, walk the x21 handles at +0x28 (u8 index: the DOL masks it at
+ * Xbox pair 0x131440: when the byte +0x40 is set, walk the count handles at +0x28 (u8 index: the DOL masks it at
  * 801f61c8/801f629c, Xbox keeps it in a byte at [esp+0x13]); for each entity that fn_8006a218
  * finds and fn_80066434 (all_flag) accepts, compare its slot 61 value (+0xfc, VO::s61 from include/match/N1/vt.h;
  * Xbox +0xf4) with the word kept at +0x30: when it is lower, call fn_800c8edc on the r13-0x7504 object's +0x1f8 member
@@ -27,15 +27,15 @@ struct Hud { char p0[0x1f8]; Score score; };
 
 struct T801f6194 {
     char p0[0x21];
-    u8 x21;
+    u8 count;
     char p22[0x28 - 0x22];
-    u32 *x28;
+    u32 *ids;
     char p2c[4];
-    u32 *x30;
+    u32 *values;
     char p34[4];
-    f32 *x38;
+    f32 *timers;
     char p3c[4];
-    u8 x40;
+    u8 pulse_when_hit;
 };
 
 extern EntityManager D_8035b330;
@@ -47,18 +47,18 @@ extern "C" void fn_800c8edc(Score *p, VO *e);
 extern "C" void fn_800c8f38(Score *p, VO *e);
 
 extern "C" void Ent_RADAR_DOTS_Think(T801f6194 *t) {
-    if (t->x40) {
-        for (u8 i = 0; i < t->x21; i++) {
-            Entity *e = EntityManager_get_entity_mapped(&D_8035b330, t->x28[i]);
+    if (t->pulse_when_hit) {
+        for (u8 i = 0; i < t->count; i++) {
+            Entity *e = EntityManager_get_entity_mapped(&D_8035b330, t->ids[i]);
             if (fn_80066434(e)) {
-                if ((u32)e->s61() < t->x30[i]) {
+                if ((u32)e->s61() < t->values[i]) {
                     fn_800c8edc(&sda_m7504->score, e);
-                    u32 &value = t->x30[i];
+                    u32 &value = t->values[i];
                     value = (u32)e->s61();
-                    t->x38[i] = 3.0f + D_80360434.now;
-                } else if (t->x38[i] != 0.0f && t->x38[i] < D_80360434.now) {
+                    t->timers[i] = 3.0f + D_80360434.now;
+                } else if (t->timers[i] != 0.0f && t->timers[i] < D_80360434.now) {
                     fn_800c8f38(&sda_m7504->score, e);
-                    t->x38[i] = 0.0f;
+                    t->timers[i] = 0.0f;
                 }
             }
         }

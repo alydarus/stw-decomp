@@ -4,30 +4,30 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef struct O {
     char p0[0x20];
-    u8 x20, x21, x22, x23;
-    u16 x24, x26;
-    u8 x28, x29, x2a, x2b, x2c;
+    u8 sfxVolume, musicVolume, speechVolume, cutsceneVolume;
+    u16 xOffset, yOffset;
+    u8 subtitles, tutorial, camera_axes, aim_inverted, vibration;
     char p2d[3];
     int lim[7];
     u8 n[7];
     u8 c[7][3];
-    u8 x68;
-    u8 x69[0x19];
-    u8 x82[0x2a];
-    u8 xac[0xe];
+    u8 max_arena;
+    u8 master_options[0x19];
+    u8 gallery_pages[0x2a];
+    u8 level_secrets[0xe];
     char pba[2];
-    int xbc;
+    int end_magic;
 } O;
 typedef struct D { char p[0x7ad]; u8 x7ad; } D;
 extern D D_803a64dc;
 extern void SaveHeader_Init(O *);
 O *SaveConfig_InitDefaults(O *o) {
     SaveHeader_Init(o);
-    o->x20 = 0xff;
-    o->x21 = 0xff;
-    o->x22 = 0xff;
-    o->x23 = 0xff;
-    o->xbc = 0;
+    o->sfxVolume = 0xff;
+    o->musicVolume = 0xff;
+    o->speechVolume = 0xff;
+    o->cutsceneVolume = 0xff;
+    o->end_magic = 0;
     o->lim[0] = 400000;
     o->lim[1] = 300000;
     o->lim[2] = 250000;
@@ -65,23 +65,23 @@ O *SaveConfig_InitDefaults(O *o) {
     o->n[6] = 0xf;
     {
         u8 i;
-        for (i = 0; i < 0x19; i++) o->x69[i] = 0;
+        for (i = 0; i < 0x19; i++) o->master_options[i] = 0;
     }
     {
         u8 i;
-        for (i = 0; i < 0x2a; i++) o->x82[i] = 0;
+        for (i = 0; i < 0x2a; i++) o->gallery_pages[i] = 0;
     }
     {
         u8 i;
-        for (i = 0; i < 0xe; i++) o->xac[i] = 0;
+        for (i = 0; i < 0xe; i++) o->level_secrets[i] = 0;
     }
-    o->x24 = 0;
-    o->x26 = 0;
-    o->x28 = 1;
-    o->x29 = D_803a64dc.x7ad == 0;
-    o->x2a = 0;
-    o->x2b = 0;
-    o->x2c = 1;
-    o->x68 = 0;
+    o->xOffset = 0;
+    o->yOffset = 0;
+    o->subtitles = 1;
+    o->tutorial = D_803a64dc.x7ad == 0;
+    o->camera_axes = 0;
+    o->aim_inverted = 0;
+    o->vibration = 1;
+    o->max_arena = 0;
     return o;
 }

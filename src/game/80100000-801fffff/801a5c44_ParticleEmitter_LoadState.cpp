@@ -25,7 +25,7 @@ struct Def {
     char p6[2];
     f32 f[7];
     int mode;
-    f32 x28;
+    f32 pause;
     V4 *pos;
     Pair *pairs;
 };
@@ -55,7 +55,7 @@ extern "C" void ParticleEmitter_LoadState(Emitter *em, int which, Table *tab, Pa
     Def *def = &tab->defs[which];
     em->count = def->count;
     em->xa = def->x2;
-    em->pause_left = def->x28;
+    em->pause_left = def->pause;
     em->emitted = def->x4;
     par->f[0] = def->f[0];
     par->f[1] = def->f[1];

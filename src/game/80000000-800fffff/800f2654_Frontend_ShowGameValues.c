@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
-typedef struct { char p[0x18]; u8 x18; char p19[7]; u8 x20, x21, x22; char p23; int x24; u8 x28; } ST;
+typedef struct { char p[0x18]; u8 current_level; char p19[7]; u8 health_points, power_points, damage_points; char p23; int start_total; u8 difficulty; } ST;
 typedef struct {
     char p0[0x248];
     char totalTime[0x20];
@@ -48,18 +48,18 @@ static const char *earlierText[14] = {
 };
 void Frontend_ShowGameValues(Frontend *o) {
     u32 m;
-    Frontend_SetFakeInt(o, 0, D_803a7b14.x20);
-    Frontend_SetFakeInt(o, 2, D_803a7b14.x21);
-    Frontend_SetFakeInt(o, 1, D_803a7b14.x22);
+    Frontend_SetFakeInt(o, 0, D_803a7b14.health_points);
+    Frontend_SetFakeInt(o, 2, D_803a7b14.power_points);
+    Frontend_SetFakeInt(o, 1, D_803a7b14.damage_points);
     {
-        int v = (u8)(D_803a7b14.x24 / 1000) - D_803a7b14.x20;
-        v -= D_803a7b14.x22;
-        v -= D_803a7b14.x21;
+        int v = (u8)(D_803a7b14.start_total / 1000) - D_803a7b14.health_points;
+        v -= D_803a7b14.damage_points;
+        v -= D_803a7b14.power_points;
         Frontend_SetFakeInt(o, 3, v);
     }
-    Frontend_SetFakeInt(o, 0x14, D_803a7b14.x18);
+    Frontend_SetFakeInt(o, 0x14, D_803a7b14.current_level);
     Frontend_SetFakeInt(o, 0x17, (u8)sda_m7010);
-    Frontend_SetFakeInt(o, 0x57, D_803a7b14.x28);
+    Frontend_SetFakeInt(o, 0x57, D_803a7b14.difficulty);
     m = sda_m7000 / 60.0f;
     {
         u32 s = sda_m7000 - (float)(m * 60);

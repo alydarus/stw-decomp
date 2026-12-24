@@ -12,7 +12,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef float f32;
 struct Order;
-struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; char p54[8]; void *x5c; int x60; f32 x64; };
+struct Order { char p0[0x1c]; Bits8 order_flags; char p1d[3]; Character *owner; char p24[0x2c]; u32 squad_filter; char p54[8]; void *destination; int other; f32 wait; };
 extern "C" void Character_SetOrder(Character *, void *, int);
 extern "C" void Entity_trigger_self(Order *);
 extern "C" void Activities_StartTeleport(ActivityData *, void *, int, f32);
@@ -27,7 +27,7 @@ extern "C" void Ent_ACT_TELEPORT_Think(Order *o) {
     ActivityData *anim = &o->owner->activity.data;
     if (anim->flags.half.f2) {
         if (anim->id != 193) {
-            Activities_StartTeleport(anim, o->x5c, o->x60, o->x64);
+            Activities_StartTeleport(anim, o->destination, o->other, o->wait);
         } else {
             Finish(o);
         }

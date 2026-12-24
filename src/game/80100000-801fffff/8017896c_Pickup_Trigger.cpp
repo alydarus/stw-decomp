@@ -70,7 +70,7 @@ struct Ent {
 };
 typedef struct { char p[4]; u16 target_id; char q[0x18 - 6]; unsigned int type; char r[0xb0 - 0x1c]; u8 is_orb; char s[3]; float part_x, part_y, part_z; } S;    /* Pickup */
 typedef struct { char p[0x2cdc]; u8 a[1]; } T1;
-typedef struct { char p[0x69]; u8 master_options[0x19]; u8 level_secrets[0x2a]; } T2;
+typedef struct { char p[0x69]; u8 master_options[0x19]; u8 gallery_pages[0x2a]; } T2;
 extern T1 D_803c2e54;
 #define T(i) ((u8 *)&D_803c2e54)[(i) + 0x2cdc]
 extern T2 D_803a7ed0;
@@ -224,8 +224,8 @@ extern "C" void Pickup_Trigger(S *s, Ent *e) {
             SoundSystem_PlayStreamAt(0x71, &pos);
             PlayerProgress_AddSecret(sda_m7708->progress);
             k = (sda_m7508 - 1) * 3 + s->type - 60;
-            if (D_803a7ed0.level_secrets[k] == 0) {
-                D_803a7ed0.level_secrets[k] = 3;
+            if (D_803a7ed0.gallery_pages[k] == 0) {
+                D_803a7ed0.gallery_pages[k] = 3;
                 Score_AddXp(sda_m7708->progress->score, 3, 0x1f4, 0x57, 0, 0, 0);
             } else {
                 Score_AddXp(sda_m7708->progress->score, 3, 0x64, 0x57, 0, 0, 0);

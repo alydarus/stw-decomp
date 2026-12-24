@@ -5,7 +5,7 @@
 struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {} };
 #define SHARED_OWN_V4
 #include "match/ent_chest.h"
-struct Flipbook { char p0[0x65]; u8 hidden; };    /* MasterFlipbook, the matrix ends before */
+struct Flipbook { char p0[0x65]; u8 active; };    /* MasterFlipbook, the matrix ends before */
 struct Obj {
     virtual void v0();
     virtual void v1();
@@ -41,14 +41,14 @@ extern "C" void Ent_CHEST_ApplyState(Ent_CHEST *a) {
     case 0:
     case 1:
     case 5:
-        a->closed_model->hidden = 1;
+        a->closed_model->active = 1;
         Flipbook_Restart(a->closed_model);
         Flipbook_Pause(a->closed_model);
         Entity_set_enabled(a->opening_entity, 0);
         if (a->setup.kind == 8) Entity_set_enabled(a->closing_entity, 0);
         break;
     case 2:
-        a->closed_model->hidden = 0;
+        a->closed_model->active = 0;
         Entity_set_enabled(a->opening_entity, 1);
         kick(&D_8038d280.bodies[a->opening_body]);
         if (a->setup.kind == 8) Entity_set_enabled(a->closing_entity, 0);
@@ -56,19 +56,19 @@ extern "C" void Ent_CHEST_ApplyState(Ent_CHEST *a) {
     case 3:
         Entity_set_enabled(a->opening_entity, 0);
         if (a->setup.kind == 8) Entity_set_enabled(a->closing_entity, 0);
-        a->closed_model->hidden = 1;
+        a->closed_model->active = 1;
         Flipbook_Restart(a->closed_model);
         Flipbook_Pause(a->closed_model);
         Flipbook_Advance(a->closed_model, 1);
         break;
     case 4:
-        a->closed_model->hidden = 0;
+        a->closed_model->active = 0;
         Entity_set_enabled(a->opening_entity, 0);
         Entity_set_enabled(a->closing_entity, 1);
         kick(&D_8038d280.bodies[a->closing_body]);
         break;
     case 6:
-        a->closed_model->hidden = 0;
+        a->closed_model->active = 0;
         Entity_set_enabled(a->opening_entity, 0);
         if (a->setup.kind == 8) Entity_set_enabled(a->closing_entity, 0);
         break;

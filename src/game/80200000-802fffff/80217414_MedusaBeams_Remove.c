@@ -4,8 +4,8 @@ typedef unsigned char u8;
 typedef struct { u8 a; u8 b; char p2[2]; float f; char p8[0x5c - 8]; } S;
 typedef struct { u8 a; char p1[0x5b]; } S2;
 typedef struct { char p[8]; } H;
-typedef struct { char p[8]; float x8; float xc; char p10[4]; int state; float time; u8 x1c; char p1d[0x34 - 0x1d]; int next_glow; char p38[4]; int glows; char p40[0x14c - 0x40]; u8 ring_on; char p14d[0x1a8 - 0x14d]; u8 x1a8; char p1a9[0x1b0 - 0x1a9]; H lights[4]; char p1d0[0x224 - 0x1d0]; S s[10]; S2 t[10]; } E;
-typedef struct { char p[0x14]; int used; char *x18; E **item; } O;
+typedef struct { char p[8]; float x8; float xc; char p10[4]; int state; float time; u8 split; char p1d[0x34 - 0x1d]; int next_glow; char p38[4]; int glows; char p40[0x14c - 0x40]; u8 ring_on; char p14d[0x1a8 - 0x14d]; u8 ringOn; char p1a9[0x1b0 - 0x1a9]; H lights[4]; char p1d0[0x224 - 0x1d0]; S s[10]; S2 t[10]; } E;
+typedef struct { char p[0x14]; int used; char *beams; E **item; } O;
 extern void MedusaBeamLight_Clear(H *);
 static inline void clr(E *e) { int k; for (k = 0; k < 10; k++) ((S2 *)((char *)e->t + k * sizeof(S2)))->a = 0; }
 static inline void rem(O *o, E *e) {
@@ -27,10 +27,10 @@ void MedusaBeams_Remove(O *o, int idx) {
     E *e;
     int k;
     float z;
-    e = (E *)(o->x18 + idx * 0x900);
+    e = (E *)(o->beams + idx * 0x900);
     z = 0.0f;
     e->time = z;
-    e->x1c = 0;
+    e->split = 0;
     e->xc = z;
     e->x8 = z;
     e->state = 0;
@@ -43,7 +43,7 @@ void MedusaBeams_Remove(O *o, int idx) {
     for (i = 0; i < 4; i++) MedusaBeamLight_Clear((H *)((char *)e->lights + i * sizeof(H)));
     clr(e);
     e->ring_on = 0;
-    e->x1a8 = 0;
+    e->ringOn = 0;
     e->glows = 0;
     e->next_glow = 0;
     {

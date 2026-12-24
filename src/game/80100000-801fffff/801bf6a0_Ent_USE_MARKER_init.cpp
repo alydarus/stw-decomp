@@ -21,16 +21,16 @@ extern "C" Pair *Table_get_word(Tab *t, int i);
 
 struct T {
     char x0[0x28];
-    int x28;
-    int x2c;
-    int x30;
+    int direction;
+    int once;
+    int condition;
     char x34[0x10];
     Pair x44;
     char x4c[8];
     u8 x54;
     char x55[0x43];
-    V4 x98;
-    u8 xa8;
+    V4 position;
+    u8 alpha;
     char xa9[3];
     float xac;
     int xb0;
@@ -38,18 +38,18 @@ struct T {
 
 extern "C" void Ent_USE_MARKER_init(T *t, const V4 *v, float w)
 {
-    t->x28 = 2;
-    t->x2c = 2;
-    t->x30 = 0;
-    t->x98.x = v->x;
-    t->x98.y = v->y;
-    t->x98.z = v->z;
-    t->x98.w = v->w;
+    t->direction = 2;
+    t->once = 2;
+    t->condition = 0;
+    t->position.x = v->x;
+    t->position.y = v->y;
+    t->position.z = v->z;
+    t->position.w = v->w;
     t->xac = w;
-    t->x98.y += 0.5f;
-    Grid_DropPointToFloor(sda_m7538, &t->x98);
-    t->x98.y += 0.1f;
+    t->position.y += 0.5f;
+    Grid_DropPointToFloor(sda_m7538, &t->position);
+    t->position.y += 0.1f;
     t->x44 = *Table_get_word(&D_80359ce0.tab, 0x14);
     t->x54 = 1;
-    t->xa8 = 0;
+    t->alpha = 0;
 }

@@ -20,7 +20,7 @@ struct Ch : EntityInterface {
 struct Gush {
     char p0[0x30];
     V4 pos;
-    f32 x40, duration, remaining;
+    f32 yaw, duration, remaining;
     u8 use_animation, duration_set;
 };
 struct Clip { char p0[6]; u16 id; char p8[0x38 - 8]; u8 playing; };
@@ -33,9 +33,9 @@ struct BloodGush : EntityInterface {
     char p14[0x44 - 0x14];
     V4 pos;
     char p54[0x10];
-    u8 x64;
+    u8 turned;
     char p65[3];
-    f32 x68;
+    f32 heading;
     int mode;
     f32 delay;
     f32 hold;
@@ -45,7 +45,7 @@ struct BloodGush : EntityInterface {
     int state;
     f32 start;
     Gush *gush;
-    u8 xac;
+    u8 without_shot;
 };
 
 extern "C" {
@@ -82,15 +82,15 @@ extern "C" void Ent_SET_USE_TARGET_Think(BloodGush *o)
         switch (o->state) {
         case 1:
             if (g->time >= o->start + o->delay) {
-                if (!o->victim->IsPlayer() || !o->gush || o->xac) {
-                    if (o->x64) Activities_StartMoveIntoPlace(&o->victim->activity, &o->pos, o->x68);
+                if (!o->victim->IsPlayer() || !o->gush || o->without_shot) {
+                    if (o->turned) Activities_StartMoveIntoPlace(&o->victim->activity, &o->pos, o->heading);
                     Entity_trigger_target(o, o->victim);
                     o->state = 5;
                     again = 1;
                 } else {
                     SceneLighting_FadeOut(D_8038d9e0, 0.0f);
                     Tactics_StopAttackers(&o->victim->combat);
-                    Activities_StartMoveIntoPlace(&o->victim->activity, &o->gush->pos, o->gush->x40);
+                    Activities_StartMoveIntoPlace(&o->victim->activity, &o->gush->pos, o->gush->yaw);
                     Ent_USE_PACKAGE_PrepareCamera(o->gush);
                     Ent_CUTSCENE_SetPlayerWeapon(g->clip, o->clip_id);
                     EntityManager_trigger(&D_8035b330, g->clip->id, 0);

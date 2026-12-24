@@ -17,7 +17,7 @@ struct Order {
     char p0[0x1c]; Bits8 order_flags;
     char p1d[0x20 - 0x1d]; Character *owner;
     char p24[0x50 - 0x24]; u32 squad_filter;
-    char position[0x64 - 0x54]; int x64; int x68; u8 started;
+    char position[0x64 - 0x54]; int clip; int impact; u8 started;
     /* Xbox 0x90660, GC ent_kill 8002ebcc */
     void kill() {
         order_flags.b1 = 0;
@@ -30,7 +30,7 @@ struct Order {
 
 extern "C" void Order_Ignite_Think(Order *self) {
     if (!self->started && self->owner->activity.data.flags.half.f1) {
-        Activities_StartIgnite(&self->owner->activity, self->x64, self->x68, self->position);
+        Activities_StartIgnite(&self->owner->activity, self->clip, self->impact, self->position);
         self->started = 1;
         return;
     }

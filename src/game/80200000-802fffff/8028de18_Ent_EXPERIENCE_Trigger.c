@@ -11,10 +11,10 @@ typedef struct PlayerProgress {
 } PlayerProgress;
 typedef struct Entity_803402A0 {
     u8 p0[0x14];
-    int x14;
-    int x18;
+    int xp;
+    int text_id;
     u8 secret;
-    u8 x1d;
+    u8 announce;
 } Entity_803402A0;
 extern Character *sda13_m7708;
 void PlayerProgress_AddSecret(PlayerProgress *);
@@ -25,8 +25,8 @@ void Ent_EXPERIENCE_Trigger(Entity_803402A0 *e) {
     if (e->secret != 0) {
         PlayerProgress_AddSecret(sda13_m7708->progress);
         Announcer_play_line(0x16);
-    } else if (e->x1d != 0) {
+    } else if (e->announce != 0) {
         Announcer_play_line(0x15);
     }
-    Score_AddXp(sda13_m7708->progress->score, 0, e->x14, e->x18, 0, 0, 0);
+    Score_AddXp(sda13_m7708->progress->score, 0, e->xp, e->text_id, 0, 0, 0);
 }

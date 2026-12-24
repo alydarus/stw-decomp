@@ -33,7 +33,7 @@ struct O {
     OwnV4 stand_point;
     f32 stand_heading;
     char p38[4];
-    S *x3c;
+    S *target;
     Bits8 f40;
 };
 extern "C" {
@@ -112,7 +112,7 @@ extern "C" void Act69_Kick_Update(O *o)
         ((A *)o->base.owner)->setAngle(c + o->base.owner->yaw);
     }
     if (!o->f40.b0 && o->base.owner->anim.time > lim) {
-        o->x3c->s0();
+        o->target->s0();
         o->f40.b0 = 1;
         o->base.owner->flags23a.b5 = 1;
         if (o->base.owner->char_type == 0) Character_RumbleShort(o->base.owner);

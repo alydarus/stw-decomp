@@ -50,7 +50,7 @@ typedef struct { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; 
 typedef struct { char p[0x112c]; SlowDown slow_down; } Mission;
 typedef struct { char p[0xc]; void *font; } Texts;
 typedef struct { char p[0x3ee0]; Colour text_colour; } EntityManager;
-typedef struct { char p[0x18]; u8 last_level; } GameOptions;
+typedef struct { char p[0x18]; u8 max_level; } GameOptions;
 typedef struct { char p[0x1c]; int checkpoint; } SaveGame;    /* 999: none (800d5fc0) */
 typedef struct { char p[0x109]; u8 x109; } DebugMenu;
 typedef struct { char p[0x10]; f32 real; } Clock;             /* seconds since the last frame */
@@ -204,7 +204,7 @@ extern "C" void GameState_Update(GameState *game) {
                         else sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_RETRY_NGC, 0));
                     } else {
                         u8 level;
-                        u8 *last = &D_803a7ed0.last_level;
+                        u8 *last = &D_803a7ed0.max_level;
                         level = sda_m7508;
                         *last = MaxByteRef(&level, last);
                         sprintf(button, TextManager_GetText(&D_80361bf8, MISSION_CONTINUE_NGC, 0));
