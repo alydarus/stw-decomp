@@ -17,13 +17,13 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-struct Entry { u8 p0[0xc]; u16 count; };
-struct Skeleton { u8 p0[0xc]; Entry *anim_data[0x184]; };
+struct Skeleton { u8 p0[0xc]; AnimClip *anim_data[0x184]; };
 struct Probe { ActivityData base; int slot; };
 
 extern "C" {
-void AnimClip_SumRootMotion(const Entry *, V3 *, int, int);
+void AnimClip_SumRootMotion(const AnimClip *, V3 *, int, int);
 u8 Path_IsWalkBlocked(const PathBody *, const V4 *, const V4 *, s16, int, f32);
 int Activity_ImpactInAir_HasRollSpace(Probe *o);
 }
@@ -34,8 +34,8 @@ int Activity_ImpactInAir_HasRollSpace(Probe *o)
     V4 at;
     int i = 6;
     i += o->slot;
-    Entry *e = o->base.owner->anim.skeleton->anim_data[i];
-    AnimClip_SumRootMotion(e, &off, 0, e->count - 1);
+    AnimClip *e = o->base.owner->anim.skeleton->anim_data[i];
+    AnimClip_SumRootMotion(e, &off, 0, e->frame_count - 1);
     rot_y(off, o->base.owner->yaw);
     Character *c = o->base.owner;
     // ORIGINAL READS UNSET VALUE at 800b0aac (w).

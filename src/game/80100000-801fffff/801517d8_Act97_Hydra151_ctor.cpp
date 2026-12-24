@@ -4,6 +4,7 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 /* activity ctor (id 0x97): start the owner's pose, then spray up to n effects at a random yaw around it.
    The flag bits are set in Activity's initialiser list: that is what gives lhz/rlwimi/sth (a store in the body gives lbz/stb). */
@@ -13,8 +14,7 @@ typedef signed char s8;
 typedef short s16;
 typedef float f32;
 typedef struct { u8 hi : 1, lo : 7; char p31[0x3c - 0x31]; s8 weapon; } StB;
-typedef struct { char p[0x30]; u8 hi : 1, lo : 7; char p31[0x3c - 0x31]; s8 weapon; } St;    /* clip, AnimMeta_parse 8003def8 */
-typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; St *xc[(0x624 - 0xc) / 4]; u8 bone_map[0x23]; } Skeleton;
+typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; AnimClip *anim_data[(0x624 - 0xc) / 4]; u8 bone_map[0x23]; } Skeleton;
 typedef struct { char p[0x54]; struct Bits8 f54; } Q;
 typedef struct { char p[0x30c]; Q *q; } RQ;
 typedef struct { Q *p; } NP;
@@ -178,9 +178,9 @@ Act97_Hydra151::Act97_Hydra151(Character *a, u8 p3, u8 p4, s8 p5, int p6) : Acti
     if (!f) {
         Character *g = sda_m7708;
         M44 buf;
-        St *st = g->anim.skeleton->xc[g->anim.clip_id];
+        AnimClip *st = g->anim.skeleton->anim_data[g->anim.clip_id];
         int id;
-        if (st->lo == 1) id = st->weapon; else id = 0x3c;
+        if (st->meta.impact.type == 1) id = st->meta.impact.weapon; else id = 0x3c;
         if (id == 0x3c) {
             WeaponVolume_world_points_single(&g->weapon_kind, &buf, getbm(g, D_80351b98[g->weapon_kind]));
         } else {

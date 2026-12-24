@@ -59,7 +59,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "match/character_fire.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 
 static inline V4 operator+(const V4 &a, const V4 &b) { return V4(a.x + b.x, a.y + b.y, a.z + b.z); }
 
@@ -176,8 +176,8 @@ static inline M44 *boneMtx(Character *e, const SL *p) {
 static inline void weaponPoints(Character *e, V4 *pts) {
     AnimClip *t = PLAYING_CLIP(e);
     int v;
-    if (t->type == 1)
-        v = t->weapon;
+    if (t->meta.impact.type == 1)
+        v = t->meta.impact.weapon;
     else
         v = 0x3c;
     if (v == 0x3c)

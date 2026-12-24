@@ -2,8 +2,8 @@
 #include "match/ctx.h"
 #include "include/shared/battle_stats.h"
 #include "include/shared/anim_player.h"
-typedef struct { char p[8]; float length; char pc[0x28 - 0xc]; float offset_z; char p2c[0x30 - 0x2c]; u8 b30h : 1; u8 b30 : 7; char p31[0x34 - 0x31]; float travel_length; float impact_time; } X;    /* clip, AnimMeta_parse 8003def8 */
-typedef struct Skeleton { char p[0xc]; X *anim_data[0x184]; int battle_table; } Skeleton;
+#include "match/anim_clip.h"
+typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[0x184]; int battle_table; } Skeleton;
 typedef struct {
     u8 b0;
     u8 b1;
@@ -45,17 +45,17 @@ void AttackTable_FillFromSkeleton(S *s, AnimPlayer *t) {
     for (i = 0x31; i <= 0x3a; i++) {
         short j = i - 0x31;
         int id;
-        X *x;
+        AnimClip *x;
         s->order[j] = 0xff;
         id = j + 0x31;
         x = t->skeleton->anim_data[id];
         if (x) {
             if (s->flags[j] != 1) {
-                if (x->b30 == 1) {
+                if (x->meta.impact.type == 1) {
                     s->flags[j] |= 4;
                     s->b1++;
                     if (s->flags[j] & 0x20) {
-                        X *p = 0;
+                        AnimClip *p = 0;
                         s->impact_time[j] = x->length;
                         switch (id) {
                         case 0x38:
@@ -64,11 +64,11 @@ void AttackTable_FillFromSkeleton(S *s, AnimPlayer *t) {
                             *(float *)((char *)tmp + j * sizeof(float)) = 9.0f;
                             p = t->skeleton->anim_data[0x54];
                         }
-                        s->impact_time[j] += p->impact_time;
-                    } else if (x->b30 == 1) {
-                        *(float *)((char *)tmp + j * sizeof(float)) = x->travel_length + x->offset_z;
+                        s->impact_time[j] += p->meta.impact.impact_time;
+                    } else if (x->meta.impact.type == 1) {
+                        *(float *)((char *)tmp + j * sizeof(float)) = x->meta.impact.travel_to_impact + x->offset.z;
                         *(float *)((char *)tmp + j * sizeof(float)) *= *pa;
-                        s->impact_time[j] = x->impact_time / *pb;
+                        s->impact_time[j] = x->meta.impact.impact_time / *pb;
                     }
                     cnt += 1.0f;
                     s->average_impact_time += s->impact_time[j];

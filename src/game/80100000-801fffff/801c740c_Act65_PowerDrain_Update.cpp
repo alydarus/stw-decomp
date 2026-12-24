@@ -12,17 +12,13 @@
    Xbox 69a5c..62 calls play on the embedded player; Xbox 69a93..aa7 compares this floor plus the margin with the actor height. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 
-struct Clip {
-    char p0[0x32];
-    u8 loop_start;
-    u8 length;
-};
 
 struct Skeleton {
     char p0[0xc];
-    Clip *clip[0x184];
+    AnimClip *anim_data[0x184];
 };
 
 
@@ -80,12 +76,12 @@ extern "C" void Act65_PowerDrain_Update(Climb *c)
         c->active = 0;
     if (c->active) {
         Character *e = c->base.owner;
-        Clip *k = e->anim.skeleton->clip[e->anim.clip_id];
-        if (e->anim.time >= 0.05f * (f32)k->length) {
+        AnimClip *k = e->anim.skeleton->anim_data[e->anim.clip_id];
+        if (e->anim.time >= 0.05f * (f32)k->meta.impact.end_pain) {
             if (c->ledge->cfg->x1a != 0 || EntityManager_has_pickup_from(D_8035b330, e, 0)) {
                 SoundSystem_PlayAt(0x37, &c->base.owner->pos, 0);
                 SoundSystem_Play2D(0x4b);
-                play(c->base.owner, 0x3d, 0.05f * (f32)k->loop_start, 1.0f, 1);
+                play(c->base.owner, 0x3d, 0.05f * (f32)k->meta.impact.start_pain, 1.0f, 1);
             } else {
                 c->active = 0;
             }

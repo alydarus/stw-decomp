@@ -50,18 +50,13 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 struct Matrix { V4 row[4]; };
-struct Motion {
-    char p0[0x30];
-    u8 hi : 1, kind : 7;
-    char p31[0xb];
-    s8 weapon;
-};
 struct Skeleton {
     char p0[4];
     int joints;
     char p8[4];
-    Motion *motion[0x40];
+    AnimClip *anim_data[0x40];
     char p10c[0x624 - 0x10c];
     u8 slot[0x24];
 };
@@ -133,8 +128,8 @@ int Act2c_SSSweepAttack_test_hits(Swing *s, int unused) {
     {
         int weapon;
         Skeleton *k = me->anim.skeleton;
-        Motion *m = k->motion[me->anim.clip_id];
-        if (m->kind == 1) weapon = m->weapon;
+        AnimClip *m = k->anim_data[me->anim.clip_id];
+        if (m->meta.impact.type == 1) weapon = m->meta.impact.weapon;
         else weapon = 60;
         if (weapon == 60) WeaponVolume_world_points_single(&me->weapon_kind, &tip, JointOf(me, k, D_80351b98[me->weapon_kind]));
         else WeaponVolume_world_points(&me->weapon_kind, weapon, &tip, JointOf(me, k, D_80351b98[weapon]));

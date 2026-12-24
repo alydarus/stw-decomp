@@ -13,8 +13,8 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-struct Clip { char p0[0x38]; f32 impact_time; };
 struct T {
     ActivityData activity; char p10[0x18 - 0x10];
     void *victim;
@@ -76,7 +76,7 @@ extern "C" void Act27_PowerAttackCentered_UpdateHoldEffects(T *t) {
     case 2: {
         t->activity.owner->flags233.b6 = 0;
         Character *e = t->activity.owner;
-        if (e->anim.time >= static_cast<const Clip *>(e->anim.skeleton->anim_data[e->anim.clip_id])->impact_time)
+        if (e->anim.time >= static_cast<const AnimClip *>(e->anim.skeleton->anim_data[e->anim.clip_id])->meta.impact.impact_time)
             restart(e, state_of(e), e->anim.time - 0.1f, 1.0f, 1);
         break;
     }

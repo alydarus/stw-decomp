@@ -4,13 +4,13 @@
 /* Constructor of the activity that 80021408 builds in the slot of a character; the class name keeps the address. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 typedef struct OwnM44 { float m[16]; } OwnM44;
 typedef struct Sk { int x0; int n; char p[0x624 - 8]; unsigned char map[0x23]; } Sk;
-typedef struct Ent { char p[0x30]; u8 h30 : 1; u8 x30 : 7; char p31[0x3c - 0x31]; signed char x3c; } Ent;
-typedef struct TB { char p[0xc]; Ent *a[1]; } TB;
+typedef struct TB { char p[0xc]; AnimClip *anim_data[1]; } TB;
 typedef struct Ani { int cur; } Ani;
 typedef struct A {
     unsigned short a : 6;
@@ -123,11 +123,11 @@ A *__ct__25Activity_SSCenteredVictimFP9CharacterP9Character(A *s, Character *o, 
         OwnM44 v;
         Character *o2 = s->attacker;
         TB *tb = (TB *)((char *)s->attacker->anim.skeleton);
-        Ent *e = tb->a[s->attacker->anim.clip_id];
+        AnimClip *e = tb->anim_data[s->attacker->anim.clip_id];
         Character *q;
         int k;
-        if (e->x30 == 1)
-            k = e->x3c;
+        if (e->meta.impact.type == 1)
+            k = e->meta.impact.weapon;
         else
             k = 0x3c;
         q = s->attacker;

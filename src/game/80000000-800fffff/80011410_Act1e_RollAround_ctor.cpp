@@ -56,15 +56,10 @@ struct V4 { f32 x, y, z, w; V4() {} V4(f32 a, f32 b, f32 c) : x(a), y(b), z(c) {
     void set(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-typedef struct Anim {
-    char p0[8];
-    f32 len;
-    char pc[0x14 - 0xc];
-    f32 ox, oy, oz;
-} Anim;
+#include "match/anim_clip.h"
 typedef struct Skeleton {
     char p0[0xc];
-    Anim *a[1];
+    AnimClip *anim_data[1];
 } Skeleton;
 struct Act1e_RollAround : Activity {
     V4 tgt;
@@ -91,7 +86,7 @@ static inline void rot(f32 *ox, f32 *oz, f32 x, f32 z, f32 s, f32 c) {
     *oz = x * -c + z * s;
 }
 static inline void rot(f32 *x, f32 *z, f32 a) { f32 t = *x; f32 s = cos(a); f32 c = sin(a); *x = *x * s + *z * c; *z = t * -c + *z * s; }
-static inline Anim *anim(Character *c) { return c->anim.skeleton->a[c->anim.clip_id]; }
+static inline AnimClip *anim(Character *c) { return c->anim.skeleton->anim_data[c->anim.clip_id]; }
 static inline f32 f2t(int f) { return 0.05f * (f32)f; }
 static inline void setanim(Character *c, int id, int loop) {
     if (c->anim.flags.b0) ActorAnimView_CaptureBlendPose(&c->anim);
@@ -133,7 +128,7 @@ Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)
         f32 sn, cs, rx, rz;
         dx = c->pos.x - tgt.x;
         dz = c->pos.z - tgt.z;
-        dur = anim(c)->len - sda_m7528;
+        dur = anim(c)->length - sda_m7528;
         dy = c->pos.y - tgt.y;
         d2 = My_sqrtf(dx * dx + dz * dz);
         x34 = ((f32)(ang * d2) - 2.5f) / dur;
@@ -151,15 +146,15 @@ Act1e_RollAround::Act1e_RollAround(Character *c, Character *t, u8 dir_, f32 ang)
         dst = tgt + V4(rx, dy, rz, ww);
     } else {
         f32 a = c->yaw;
-        Anim *an = anim(c);
+        AnimClip *an = anim(c);
         f32 x, y, z, w;
-        x = an->ox;
-        y = an->oy;
-        z = an->oz;
+        x = an->travel.x;
+        y = an->travel.y;
+        z = an->travel.z;
         rot(&x, &z, a);
         V4 o(x, y, z, w);
         dst = c->pos + o * sda_m7fd8;
-        f32 inv = 1.0f / anim(c)->len;
+        f32 inv = 1.0f / anim(c)->length;
         c->vel = o * inv;
     }
     Tactics_NotifyRoll(&c->health, &dst);

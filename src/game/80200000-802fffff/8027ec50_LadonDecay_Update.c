@@ -1,6 +1,6 @@
 /* 8027ec50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LadonDecay_Update */
 #include "match/ladon_decay.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 typedef struct { int bone; V3 p; int x10; } Seg;
 typedef struct { char p0[8]; Seg **segs; } Tab;
 extern Tab *sda_m7b20[2];

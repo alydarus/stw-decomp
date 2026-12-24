@@ -1,26 +1,19 @@
 /* 8021d28c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WorldSpark_Update */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef f32 Mtx[3][4];
 typedef struct 
 {
   Mtx m;
   f32 pad[4];
 } M64;
-typedef struct E
-{
-  u8 pad[0x30];
-  u8 hi : 1;
-  u8 lo : 7;
-  u8 pad2[0xb];
-  s8 b3c;
-} E;
 typedef struct Skeleton 
 {
   u8 pad0[4];
   int w4;
   int w8;
-  E *a[(0x624 - 0xc) / 4];
+  AnimClip *anim_data[(0x624 - 0xc) / 4];
   u8 map[0x23];
 } Skeleton;
 typedef struct 
@@ -68,8 +61,8 @@ inline static Mtx *getm(Character *o, int j)
 
 inline static void bone(Character *o, f32 *mm)
 {
-  E *e = o->anim.skeleton->a[o->anim.clip_id];
-  int k = (e->lo == 1) ? (e->b3c) : (0x3c);
+  AnimClip *e = o->anim.skeleton->anim_data[o->anim.clip_id];
+  int k = (e->meta.impact.type == 1) ? (e->meta.impact.weapon) : (0x3c);
   if (k == 0x3c)
     WeaponVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351b98[o->weapon_kind]));
   else

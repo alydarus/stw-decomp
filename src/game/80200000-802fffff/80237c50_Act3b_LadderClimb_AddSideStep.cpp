@@ -22,16 +22,12 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-struct Entry {
-    u8 pad0[0x34];
-    f32 start;
-    f32 end;
-};
 
 struct Skeleton {
     u8 pad0[0xc];
-    Entry *clips[0x184];
+    AnimClip *anim_data[0x184];
 };
 
 
@@ -63,9 +59,9 @@ static inline bool near_zero(f32 x)
 extern "C" void Act3b_LadderClimb_AddSideStep(Ctl *c, V4 *out)
 {
     Character *ow = c->base.owner;
-    Entry *e = ow->anim.skeleton->clips[ow->anim.clip_id];
-    f32 start = e->start;
-    f32 end = e->end;
+    AnimClip *e = ow->anim.skeleton->anim_data[ow->anim.clip_id];
+    f32 start = e->meta.ladder.clear_ladder_time;
+    f32 end = e->meta.ladder.land_time;
     if (ow->anim.time < start || ow->anim.time > end)
         return;
     Strafe *s = c->strafe;

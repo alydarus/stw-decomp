@@ -7,14 +7,9 @@
 
 #include "include/shared/character.h"
 #include "include/game_enums.h"
+#include "match/anim_clip.h"
 
 struct Skeleton { char p0[0xc]; const void *anim_data[0x184]; };    /* skeleton_generated.h */
-struct PainFrames {
-    char p0[0x32];
-    u8 count;
-    u8 frame[4];
-    u8 x37;
-};
 typedef struct Watch {
     ActivityData base;
     char p10[0x18 - 0x10]; Character *target; char p1c[0x58 - 0x1c];
@@ -31,16 +26,16 @@ void Actb7_Throw_HurtVictim(Watch *w);
 }
 extern "C" void UpdatePainFrames__11Actb7_ThrowFv(Watch *w)
 {
-    const PainFrames *st;
+    const AnimClip *st;
     s8 i;
     if (w->base.owner->char_type == CT_GIGANTES_BOSS && !w->announced) {
         SoundEvents_PlayOnCharacter(D_803af484, 0x82, w->base.owner);
         w->announced = 1;
     }
-    st = static_cast<const PainFrames *>(w->base.owner->anim.skeleton->anim_data[w->base.owner->anim.clip_id]);
-    for (i = 0; i < st->count; i++) {
+    st = static_cast<const AnimClip *>(w->base.owner->anim.skeleton->anim_data[w->base.owner->anim.clip_id]);
+    for (i = 0; i < st->meta.release.pain_count; i++) {
         u8 bit = 1u << i;
-        if ((w->reached & bit) == 0 && w->base.owner->anim.time >= 0.05f * st->frame[(u8)i]) {
+        if ((w->reached & bit) == 0 && w->base.owner->anim.time >= 0.05f * st->meta.release.pain_frame[(u8)i]) {
             w->reached |= bit;
             Actb7_Throw_HurtVictim(w);
         }

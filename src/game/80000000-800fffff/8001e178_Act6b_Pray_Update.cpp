@@ -15,9 +15,9 @@
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
 #include "include/entity_iface_803145bc.h"
+#include "match/anim_clip.h"
 
 struct V { f32 x, y, z; };
-struct AnimData { char p0[0x31]; u8 hit_start; u8 hit_end; };
 struct FrameTime { f32 a, dt; char p8[8]; };
 extern "C" {
 void ActorAnimView_CaptureBlendPose(AnimPlayer *a);
@@ -51,12 +51,12 @@ struct Act6b_Pray { ActivityData base; EntityInterface *target; f32 time; u8 don
 
 extern "C" void Act6b_Pray_Update(Act6b_Pray *t)
 {
-    AnimData *ad = (AnimData *)t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
+    AnimClip *ad = (AnimClip *)t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
     t->time += D_80360434.dt;
     if (t->done) return;
     {
         Ch *c = (Ch *)t->base.owner;
-        if (c->anim.time >= 0.05f * (f32)ad->hit_end) c->play(0x7d, 0.05f * (f32)ad->hit_start);
+        if (c->anim.time >= 0.05f * (f32)ad->meta.loop.loop_end) c->play(0x7d, 0.05f * (f32)ad->meta.loop.loop_start);
     }
     {
         Character *o;

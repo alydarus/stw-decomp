@@ -4,11 +4,11 @@
 #include "match/ctx.h"
 #include "include/game_enums.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef float f32;
-typedef struct { u8 pad[0x30]; u8 hi : 1, lo : 7; u8 frames_to_impact; u8 start_pain, end_pain; } E;    /* clip, AnimMeta_parse 8003def8 */
-typedef struct Skeleton { u8 pad0[4]; int w4; int w8; E *a[(0x624 - 0xc) / 4]; } Skeleton;
+typedef struct Skeleton { u8 pad0[4]; int w4; int w8; AnimClip *anim_data[(0x624 - 0xc) / 4]; } Skeleton;
 typedef struct { char p[0x20]; Character *host; } A;
 extern double atan2(double, double);
 extern f32 fabsf_ptr(f32 *);
@@ -25,7 +25,7 @@ static inline u8 skip(Character *y) {
 }
 void Ent_ACT_HYDRA_HEAD_UpdateDetector(A *a, Character *b, u8 ev) {
     Character *x;
-    E *e;
+    AnimClip *e;
     f32 r, lo, hi;
     int n;
     Character *y;
@@ -33,10 +33,10 @@ void Ent_ACT_HYDRA_HEAD_UpdateDetector(A *a, Character *b, u8 ev) {
     if (ev != 6) return;
     x = a->host;
     if (!x->state30c.b1) return;
-    e = x->anim.skeleton->a[x->anim.clip_id];
-    if (e->lo != 1) return;
-    lo = 0.05f * e->start_pain;
-    hi = 0.05f * e->end_pain;
+    e = x->anim.skeleton->anim_data[x->anim.clip_id];
+    if (e->meta.impact.type != 1) return;
+    lo = 0.05f * e->meta.impact.start_pain;
+    hi = 0.05f * e->meta.impact.end_pain;
     if (x->anim.time < lo || x->anim.time > hi) return;
     {
     r = b->hit_radius;

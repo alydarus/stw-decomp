@@ -2,9 +2,9 @@
 /* Character fields from character_generated.h, anim_loop_* from anim_player.h, skeleton_generated.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
-typedef struct E { char p[8]; float duration; } E;
-typedef struct Skeleton { char p[0xc]; E *anim_data[1]; } Skeleton;
+typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct O { ActivityData base; char p10[0x18 - 0x10]; Bits8 flags18; } O;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
@@ -32,10 +32,10 @@ void Activity_ArrowOnGround_AnimEnded(O *o) {
     if (ok) {
         switch (a->anim.clip_id) {
         case 0xb5:
-            setState(a, 0xb5, a->anim.skeleton->anim_data[a->anim.clip_id]->duration - 0.001f, 0.0f, 0);
+            setState(a, 0xb5, a->anim.skeleton->anim_data[a->anim.clip_id]->length - 0.001f, 0.0f, 0);
             break;
         case 0xb4:
-            setState(a, 0xb4, a->anim.skeleton->anim_data[a->anim.clip_id]->duration - 0.001f, 0.0f, 0);
+            setState(a, 0xb4, a->anim.skeleton->anim_data[a->anim.clip_id]->length - 0.001f, 0.0f, 0);
             break;
         }
         fn_80046ad0(o->base.owner);

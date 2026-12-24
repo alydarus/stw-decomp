@@ -2,6 +2,7 @@
 //CPP
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
@@ -11,8 +12,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
-struct Clip { char p[8]; f32 length; };
-struct S188 { char p[0xc]; Clip *anim_data[0x184]; };
+struct S188 { char p[0xc]; AnimClip *anim_data[0x184]; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" float Rng_float(void *);

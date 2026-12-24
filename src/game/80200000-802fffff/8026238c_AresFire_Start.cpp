@@ -72,7 +72,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "match/ares.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 /* a row of the matrix as a vector */
 struct Rows : M44 {
     const V4 &Row(int i) const { return *(const V4 *)m[i]; }
@@ -113,7 +113,7 @@ static inline M44 *getm(Character *q, int v) {
 static inline void anim(Character *e, M44 *m) {
     int v;
     AnimClip *t = PLAYING_CLIP(e);
-    if (t->type == 1) v = t->weapon; else v = 0x3c;
+    if (t->meta.impact.type == 1) v = t->meta.impact.weapon; else v = 0x3c;
     if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, m, getm(e, D_80351b98[e->weapon_kind]));
     else WeaponVolume_world_points(&e->weapon_kind, v, m, getm(e, D_80351b98[v]));
 }

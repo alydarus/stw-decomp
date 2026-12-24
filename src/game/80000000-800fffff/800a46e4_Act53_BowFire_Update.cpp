@@ -7,6 +7,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef signed char s8;
@@ -15,8 +16,7 @@ typedef unsigned int u32;
 struct IT;
 typedef struct { float x, y, z, pad; } OwnV3;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
-typedef struct { char p[8]; float duration; } AN;
-typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; AN *anim[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Skeleton;
+typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; AnimClip *anim_data[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Skeleton;
 typedef struct PlayerProgress { Bits8 f0; char p1[7]; float flaming_arrows; char pc[0x2c - 0xc]; u32 arrows; } PlayerProgress;
 typedef struct { u16 hi : 6, st : 4, lo : 6; } ST;
 typedef struct {
@@ -291,9 +291,9 @@ void Act53_BowFire_Update(O *o)
     }
     e = o->base.owner;
     if (e->anim.clip_id == 0x6d) {
-        AN *a = e->anim.skeleton->anim[e->anim.clip_id];
+        AnimClip *a = e->anim.skeleton->anim_data[e->anim.clip_id];
         if (e->anim.time > 0.02f) Character_SetHeldMissile(e, 8);
-        if (o->base.owner->anim.time > a->duration - 0.15f) o->base.owner->progress->f0.b1 = 1;
+        if (o->base.owner->anim.time > a->length - 0.15f) o->base.owner->progress->f0.b1 = 1;
     }
     D_803a871c.xa9 = 1;
     if (o->base.owner && o->base.owner->char_type == 0) {

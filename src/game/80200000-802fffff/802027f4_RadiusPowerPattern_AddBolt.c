@@ -1,23 +1,16 @@
 /* 802027f4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func RadiusPowerPattern_AddBolt */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 typedef struct 
 {
   float m[4][4];
 } M44;
 typedef struct 
 {
-  char p[0x30];
-  u8 hi : 1;
-  u8 format : 7;
-  char p31[0xb];
-  s8 volume;
-} T;
-typedef struct 
-{
   char p[4];
   int bone_count;
   char p8[4];
-  T *anim_data[0x40];
+  AnimClip *anim_data[0x40];
   char p10c[0x624 - 0x10c];
   u8 bone_map[0x24];
 } X;
@@ -82,9 +75,9 @@ inline static M44 *getm(E *q, int v)
 inline static void body(E *e, M44 *m)
 {
   int v;
-  T *t = e->skeleton->anim_data[e->anim_id];
-  if (t->format == 1)
-    v = t->volume;
+  AnimClip *t = e->skeleton->anim_data[e->anim_id];
+  if (t->meta.impact.type == 1)
+    v = t->meta.impact.weapon;
   else
     v = 0x3c;
   if (v == 0x3c)

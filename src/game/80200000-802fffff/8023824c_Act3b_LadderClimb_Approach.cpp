@@ -36,15 +36,9 @@ struct V4 {
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
-struct Motion {
-    char p0[8];
-    float duration;
-    char pc[4];
-    float length;
-    float x, y, z;    /* how far it carries the fighter */
-    float PerSecond() const { return 1.0f / duration; }
-};
-struct Skeleton { char p0[0xc]; Motion *motion[0x40]; };
+#include "match/anim_clip.h"
+static inline float PerSecond(const AnimClip *clip) { return 1.0f / clip->length; }
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x40]; };
 static inline float FrameTime(int frame) { return 0.05f * (float)frame; }
 /* functions of this file on the shared Character */
 struct Fighter : Character {
@@ -179,18 +173,18 @@ extern "C" u8 Act3b_LadderClimb_Approach(Approach *a) {
     float rate;
     if (speed > 0.0f) {
         float heading, perSecond, c2, x, z, y, s2;
-        Motion *m = a->base.owner->anim.skeleton->motion[motion];
-        rate = speed / (m->length / m->duration);
+        AnimClip *m = a->base.owner->anim.skeleton->anim_data[motion];
+        rate = speed / (m->distance / m->length);
         if (rate > 1.2f) rate = 1.2f;
         float c1 = Cos(way);
         float s1 = Sin(way);
-        x = m->x;
+        x = m->travel.x;
         heading = a->base.owner->yaw;
-        y = m->y;
-        z = m->z;
+        y = m->travel.y;
+        z = m->travel.z;
         c2 = (float)cos(heading);
         s2 = (float)sin(heading);
-        perSecond = m->PerSecond();
+        perSecond = PerSecond(m);
         a->base.owner->flags233.b7 = 1;
         a->base.owner->phys_enabled = 0;
         {

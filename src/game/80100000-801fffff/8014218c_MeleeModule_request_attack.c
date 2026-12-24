@@ -1,12 +1,12 @@
 /* 8014218c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_request_attack */
 /* character field names from include/include/character_generated.h (hp: health +0x310 plus 0xa, ai_character.h) */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
 /* a clip: offset and way of its root up to the hit (AnimMeta_parse 8003def8) */
-typedef struct Clip { char p[8]; f32 length; char pc[0x28 - 0xc]; f32 offset_z; char p2c[8]; f32 travel_length; } Clip;
-typedef struct Tb { char p[0xc]; Clip *anim_data[0x60]; } Tb;
+typedef struct Tb { char p[0xc]; AnimClip *anim_data[0x60]; } Tb;
 #include "include/shared/combat_manager.h"
 typedef struct Ch { char p[0x188]; Tb *skeleton; } Ch;
 typedef struct Hb { u16 pad : 10; u16 b5 : 1; u16 r : 5; } Hb;
@@ -51,7 +51,7 @@ void MeleeModule_request_attack(T *t) {
         TargetModule_mark_attack_started(t->navigator, 1);
         if (!t->b0 || attacker_in_front_of(t->host, t->target, 0.0f)) id = 0x3a;
         else id = 0x49;
-        play(t, id, t->host->skeleton->anim_data[id]->travel_length + t->host->skeleton->anim_data[id]->offset_z);
+        play(t, id, t->host->skeleton->anim_data[id]->meta.impact.travel_to_impact + t->host->skeleton->anim_data[id]->offset.z);
         t->blocked = 0;
         break;
     case 0x11:

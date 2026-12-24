@@ -54,7 +54,7 @@ struct V4 {
 #define SHARED_OWN_V3
 #define SHARED_OWN_V4
 #include "match/character_fire.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 static inline f32 mag2(const V4 *v) { return sq(v->x) + sq(v->y) + sq(v->z); }
 static inline f32 mag(const V4 *v) { return My_sqrtf(mag2(v)); }
 static inline V3 operator*(const M44 &m, const V3 &v) {
@@ -140,7 +140,7 @@ extern "C" int CharacterFire_Update(Fire *s, int unused, f32 dt) {
         V4 o;
         f32 step, old, k, dx, dy, dz;
         V4 *pd = &dir, *pe = &d;
-        if (t->type == 1) v = t->weapon; else v = 0x3c;
+        if (t->meta.impact.type == 1) v = t->meta.impact.weapon; else v = 0x3c;
         if (v == 0x3c) WeaponVolume_world_points_single(&e->weapon_kind, &m, bonem(x, e, D_80351b98[e->weapon_kind]));
         else WeaponVolume_world_points(&e->weapon_kind, v, &m, bonem(x, e, D_80351b98[v]));
         o.x = m.m[2][0];

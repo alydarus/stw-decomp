@@ -2,6 +2,7 @@
 /* field names from include/include/character_generated.h and health_generated.h: Character.flags234 */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 typedef signed char s8;
 typedef unsigned char u8;
@@ -11,20 +12,13 @@ struct Matrix { float m[4][4]; };
 /* the matrix of a fighter without a model */
 extern Matrix D_8034de30;
 /* one of the moves of a model */
-struct Move {
-    char p0[0x30];
-    u8 x30 : 1;
-    u8 kind : 7;
-    char p31[0x3c - 0x31];
-    s8 hitVolume;
-    int HitVolume() const { return kind == 1 ? hitVolume : OWN_WEAPON; }
-    enum { OWN_WEAPON = 0x3c };
-};
+enum { OWN_WEAPON = 0x3c };
+static inline int HitVolume(const AnimClip *clip) { return clip->meta.impact.type == 1 ? clip->meta.impact.weapon : OWN_WEAPON; }
 struct Model {
     char p0[4];
     int boneCount;
     char p8[4];
-    Move *move[0x40];
+    AnimClip *anim_data[0x40];
     char p10c[0x624 - 0x10c];
     u8 boneOf[0x24];    /* for each place of a body */
 };
@@ -144,8 +138,8 @@ u8 Blow::Test(u8 flags) {
         if (f->nearCount < MOST) count = f->nearCount;
     }
     HitPoints points;
-    int volume = f->model->move[f->move]->HitVolume();
-    if (volume == Move::OWN_WEAPON) WeaponVolume_world_points_single(&f->weapon, &points, f->Bone(D_80351b98[f->weapon.kind]));
+    int volume = HitVolume(f->model->anim_data[f->move]);
+    if (volume == OWN_WEAPON) WeaponVolume_world_points_single(&f->weapon, &points, f->Bone(D_80351b98[f->weapon.kind]));
     else WeaponVolume_world_points(&f->weapon, volume, &points, f->Bone(D_80351b98[volume]));
     if (fighter->type == 0 || !target) touched = CombatActivity_HitObjects(trail, fighter, &points);
     Fighter *other;

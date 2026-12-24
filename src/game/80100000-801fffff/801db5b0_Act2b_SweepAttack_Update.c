@@ -8,19 +8,12 @@
  * GC 801db5f0..600 indexes anim_data directly with anim_id, without a bounds check. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-typedef struct Move {
-    char p0[0x30];
-    u8 : 1, format : 7;
-    char p31;
-    u8 wind, hold;
-    char p34[4];
-    f32 length;
-} Move;
 
 typedef struct Skeleton {
     char p0[0xc];
-    Move *anim_data[0x184];
+    AnimClip *anim_data[0x184];
 } Skeleton;
 
 
@@ -46,7 +39,7 @@ void CombatActivity_SetState5(Attack *);
 
 void Act2b_SweepAttack_Update(Attack *attack)
 {
-    Move *move;
+    AnimClip *move;
 
     if (attack->target && attack->target_id != attack->target->uid) {
         attack->target = NULL;
@@ -65,7 +58,7 @@ void Act2b_SweepAttack_Update(Attack *attack)
         if (attack->swing) {
             CombatActivity_FollowTarget(attack);
         }
-        if (attack->base.owner->anim.time >= 0.05f * (f32)move->wind) {
+        if (attack->base.owner->anim.time >= 0.05f * (f32)move->meta.impact.start_pain) {
             CombatActivity_SetState3(attack);
             CombatActivity_PlaySwingSound(attack);
         }
@@ -75,20 +68,20 @@ void Act2b_SweepAttack_Update(Attack *attack)
             CombatActivity_FollowTarget(attack);
         }
         Act2b_SweepAttack_test_hits(attack, 0);
-        if (attack->base.owner->anim.time >= move->length) {
+        if (attack->base.owner->anim.time >= move->meta.impact.impact_time) {
             CombatActivity_SetState4(attack);
         }
         break;
     case 4:
-        if (attack->base.owner->anim.time >= 0.05f * (f32)move->hold) {
+        if (attack->base.owner->anim.time >= 0.05f * (f32)move->meta.impact.end_pain) {
             Character *owner = attack->base.owner;
             owner->flags5d0.b7 = owner->flags5d0.b5 = owner->flags5d0.b6 = 0;
             CombatActivity_SetState5(attack);
         }
         break;
     case 5:
-        if (move->format == 1 && attack->base.owner->weapon_kind != 2 &&
-            attack->base.owner->anim.time >= 0.05f * (f32)move->hold + 0.6f) {
+        if (move->meta.impact.type == 1 && attack->base.owner->weapon_kind != 2 &&
+            attack->base.owner->anim.time >= 0.05f * (f32)move->meta.impact.end_pain + 0.6f) {
             attack->base.flags.half.f1 = 1;
         }
         break;

@@ -4,14 +4,14 @@
 #include "match/ctx.h"
 
 #include "match/FP/bitf1t/act1a.h"
-struct RA { char p[0x3c]; unsigned char weapon; };
-struct AT { char p[0xc]; RA *e[1]; };
+#include "match/anim_clip.h"
+struct AT { char p[0xc]; AnimClip *anim_data[1]; };
 static inline int rndi(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
 }
 static inline float wrap(float v, float p) { return v - p * (float)rndi(v / p); }
-struct Rig { char p0[0xc]; RA *anims[0x184]; };     /* skeleton_generated.h */
+struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };     /* skeleton_generated.h */
 struct Actb8_Thrown : Activity {
     char p10[0x10]; Character *x20; int x24; float x28; int x2c; unsigned char x30, x31;
     Actb8_Thrown(Character *o, Character *t, unsigned char f, int st);
@@ -31,8 +31,8 @@ Actb8_Thrown::Actb8_Thrown(Character *o, Character *t, unsigned char f, int st) 
     if (t->char_type == 0x34) x28 = 3.1415927f;
     else x28 = 0.0f;
     if (f) {
-        RA **anims = ((Rig *)((char *)x20->anim.skeleton))->anims;
-        x30 = anims[x20->anim.clip_id]->weapon;
+        AnimClip **anims = ((Rig *)((char *)x20->anim.skeleton))->anim_data;
+        x30 = anims[x20->anim.clip_id]->meta.impact.weapon;
         owner->flags233.b6 = 0;
         owner->flags233.b7 = 0;
         f4 = 0;

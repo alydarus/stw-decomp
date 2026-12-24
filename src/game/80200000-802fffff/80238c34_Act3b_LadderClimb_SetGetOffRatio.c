@@ -11,9 +11,9 @@
    - .sdata2 (checked by hand): 6.0f at r2-0x3818.
    At body+0x188 the skeleton has 0x184 animation pointers starting at +0xc (8003b870..8a4). */
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
-typedef struct { char p0[0x14]; V3 pos; } Node;
-typedef struct Skeleton { char p0[0xc]; Node *nodes[0x184]; } Skeleton;
+typedef struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; } Skeleton;
 typedef struct { char p0[0x58]; float level; } Ref;
 typedef struct {
     ActivityData base;
@@ -27,16 +27,16 @@ extern double cos(double);
 extern double sin(double);
 extern void Grid_DropPointToFloor(void *grid, V3 *at);
 
-static inline float ground_offset(Probe *o, Character *b, const Node *n, float base)
+static inline float ground_offset(Probe *o, Character *b, const AnimClip *n, float base)
 {
     float pz, px, cs, yaw, x, sn;
     V3 at;
     px = b->pos.x;
     pz = b->pos.z;
-    x = n->pos.x;
+    x = n->travel.x;
     at.x = x;
-    at.y = n->pos.y;
-    at.z = n->pos.z;
+    at.y = n->travel.y;
+    at.z = n->travel.z;
     yaw = b->yaw;
     cs = (float)cos(yaw);
     sn = (float)sin(yaw);
@@ -54,8 +54,8 @@ void Act3b_LadderClimb_SetGetOffRatio(Probe *o, u8 grounded, int idx, float base
 {
     float d;
     Character *b = o->base.owner;
-    Node *n = b->anim.skeleton->nodes[idx];
-    float scale = b->anim.scale * n->pos.y;
+    AnimClip *n = b->anim.skeleton->anim_data[idx];
+    float scale = b->anim.scale * n->travel.y;
     if (grounded) {
         d = ground_offset(o, b, n, base);
     } else {

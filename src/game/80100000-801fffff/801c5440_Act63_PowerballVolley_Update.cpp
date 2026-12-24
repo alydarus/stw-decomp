@@ -1,6 +1,7 @@
 /* 801c5440 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__21Act63_PowerballVolleyFv */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* A character that fires a volley of shots from its bone 9, one update.
    The w of the shot position is never set: the DOL stores f31 without loading it (0x801c5574 and 0x801c56fc). */
@@ -19,16 +20,11 @@ struct Vector {
     }
 };
 /* one animation: the frames where its parts start */
-struct Animation {
-    char p0[0x32];
-    u8 fire;
-    u8 loopFrom;
-};
 struct Skeleton {
     char p0[4];
     int bones;
     char p8[4];
-    Animation *animation[(0x624 - 0xc) / 4];
+    AnimClip *anim_data[(0x624 - 0xc) / 4];
     u8 bone[0x10];    /* bone number by place; 0 is the root */
 };
 extern "C" {
@@ -57,7 +53,7 @@ struct Model {
         if (number >= skeleton->bones) number = skeleton->bone[0];
         return &bones[number];
     }
-    Animation *Playing() { return skeleton->animation[animation]; }
+    AnimClip *Playing() { return skeleton->anim_data[animation]; }
     void Play(int which, float from, float rate, int loop) {
         if (looping) ActorAnimView_CaptureBlendPose(player);
         animation = which;
@@ -112,7 +108,7 @@ void Act63_PowerballVolley::Update() {
     switch (state) {
     case AIM: {
         Model *m = model;
-        if (m->time >= 0.05f * (float)m->Playing()->fire) {
+        if (m->time >= 0.05f * (float)m->Playing()->meta.impact.start_pain) {
             SoundEvents_PlayOnCharacter(D_803af484, 2, model);
             const Matrix *bone = model->Bone(9);
             Vector at;
@@ -125,13 +121,13 @@ void Act63_PowerballVolley::Update() {
     case WAIT: {
         update_shot_points(shot, k);
         Model *m = model;
-        if (!(m->time >= 0.05f * (float)m->Playing()->fire)) break;
+        if (!(m->time >= 0.05f * (float)m->Playing()->meta.impact.start_pain)) break;
         state = VOLLEY;
         wait = 0.0f;
     }
     case VOLLEY: {
         Model *m = model;
-        Animation *a = m->Playing();
+        AnimClip *a = m->Playing();
         wait -= D_80360434.step;
         if (wait <= 0.0f) {
             SoundEvents_PlayOnCharacter(D_803af484, 3, model);
@@ -151,7 +147,7 @@ void Act63_PowerballVolley::Update() {
             }
         } else {
             m = model;
-            if (m->time >= 0.05f * (float)a->loopFrom) m->Play(m->animation, 0.05f * (float)a->fire, 1.0f, 1);
+            if (m->time >= 0.05f * (float)a->meta.impact.end_pain) m->Play(m->animation, 0.05f * (float)a->meta.impact.start_pain, 1.0f, 1);
         }
         break;
     }

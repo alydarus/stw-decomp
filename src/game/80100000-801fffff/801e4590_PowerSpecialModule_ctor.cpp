@@ -9,6 +9,7 @@
 #include "match/ctx.h"
 #include "match/boss_modules.h"
 #include "include/game_enums.h"
+#include "match/anim_clip.h"
 
 typedef void (*Handler)();
 extern "C" void PowerSpecialModule_reset_handler(), PowerSpecialModule_stop_handler(), PowerSpecialModule_act_handler(), PowerSpecialModule_update_handler();    /* the four handlers stored below */
@@ -22,7 +23,6 @@ static inline void PickGuardLimit(PowerTask *task) {
 struct Flags { char p[0x753]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
 extern Flags D_80448bc0;
 /* the frame marks of an animation, 0.05 s each (801cc26c) */
-struct AnimData { char p0[0x31]; u8 hold; u8 full; };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { Handler update_cb; int late_update_cb; Handler run_cb, release_cb, reset_cb; int module_index; M() { update_cb = PowerSpecialModule_update_handler; late_update_cb = 0; run_cb = PowerSpecialModule_act_handler; release_cb = PowerSpecialModule_stop_handler; reset_cb = PowerSpecialModule_reset_handler; module_index = 0x13; } };
 struct B_8031ccf0 : A_8031cd00, M {
@@ -62,7 +62,7 @@ PowerSpecialModule_80331780::PowerSpecialModule_80331780(CombatManager *a, Chara
     uses_left = 1;
     last_use_time = -10.0f;
     last_hp = host->health.stats->max_health;
-    D_803cc540.guard_max = 0.15f + (D_803cc540.guard_min = 0.05f * ((AnimData *)host->anim.skeleton->anim_data[ANIM_POWER_ATTACK_CENTERED_GENERIC])->full);
+    D_803cc540.guard_max = 0.15f + (D_803cc540.guard_min = 0.05f * ((AnimClip *)host->anim.skeleton->anim_data[ANIM_POWER_ATTACK_CENTERED_GENERIC])->meta.impact.start_pain);
     PickGuardLimit(&D_803cc540);
     D_803cc540.chance = 0.75f;
     D_80448bc0.c1 = 1;

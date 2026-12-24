@@ -16,10 +16,10 @@ struct V3 {
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 struct OwnV4 : V3 { f32 w; };
 inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
-struct C { char p[0x31]; u8 frames_to_impact; };
-struct Skeleton { char p[0xc]; C *arr[0x100]; };
+struct Skeleton { char p[0xc]; AnimClip *anim_data[0x100]; };
 struct K { char p[4]; f32 x4; char p8[8]; };
 /* functions of this file on the shared Character */
 struct A : Character {
@@ -86,7 +86,7 @@ extern "C" void Act69_Kick_Update(O *o)
 {
     if (o->base.flags.byte.hi.b2) return;
     Character *a = o->base.owner;
-    f32 lim = 0.05f * (f32)a->anim.skeleton->arr[a->anim.clip_id]->frames_to_impact;
+    f32 lim = 0.05f * (f32)a->anim.skeleton->anim_data[a->anim.clip_id]->meta.impact.frames_to_impact;
     if (!o->f40.b1) {
         V3 d(o->stand_point.x - a->pos.x, o->stand_point.y - a->pos.y, o->stand_point.z - a->pos.z);
         if (lenXZ(&d) > 0.1f * 0.1f) {

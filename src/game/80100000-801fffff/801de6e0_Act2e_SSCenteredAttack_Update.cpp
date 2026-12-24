@@ -52,6 +52,7 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 static inline f32 dist2(const V4 &a, const V4 &b)
 {
@@ -67,22 +68,12 @@ struct OwnM44 {
 };
 
 /* one clip: two frame marks, the time of the last frame and the weapon bone */
-struct Clip {
-    char p0[0x30];
-    u8 b0 : 1, format : 7;
-    u8 p31;
-    u8 full;
-    u8 end;
-    char p34[4];
-    f32 last;
-    s8 weapon;
-};
 
 struct Skeleton {
     void *joints;
     int bone_count;
     int file_count;
-    Clip *anim_data[0x184];
+    AnimClip *anim_data[0x184];
     char p61c[0x624 - 0x61c];
     u8 bone_map[0x23];
 
@@ -127,10 +118,10 @@ struct CharacterFns : Character {
     }
     void clip_weapon_points(V4 *out) const
     {
-        const Clip *c = anim.skeleton->anim_data[anim.clip_id];
+        const AnimClip *c = anim.skeleton->anim_data[anim.clip_id];
         int bone;
-        if (c->format == 1)
-            bone = c->weapon;
+        if (c->meta.impact.type == 1)
+            bone = c->meta.impact.weapon;
         else
             bone = 0x3c;
         weapon_points(out, bone);
@@ -195,7 +186,7 @@ static inline void loop_anim(Character *c, int id, f32 rate)
 
 extern "C" void Act2e_SSCenteredAttack_Update(Grab *t)
 {
-    Clip *clip;
+    AnimClip *clip;
     if (!t->check_target())
         t->track.b0 = 0;
     if (t->track.b0) {
@@ -211,14 +202,14 @@ extern "C" void Act2e_SSCenteredAttack_Update(Grab *t)
     case 2:
         if (t->track.b0)
             CombatActivity_FollowTarget(t);
-        if (t->owner->anim.time >= 0.05f * (f32)clip->full)
+        if (t->owner->anim.time >= 0.05f * (f32)clip->meta.impact.start_pain)
             CombatActivity_SetState3(t);
         break;
     case 3: {
         if (t->track.b0)
             CombatActivity_FollowTarget(t);
         f32 time = t->owner->anim.time;
-        f32 last = clip->last;
+        f32 last = clip->meta.impact.impact_time;
         if (time >= last) {
             SlowMotion_end_with_fade(&t->slow_motion);
             if (t->target) {
@@ -240,11 +231,11 @@ extern "C" void Act2e_SSCenteredAttack_Update(Grab *t)
         break;
     }
     case 4:
-        if (t->owner->anim.time >= 0.05f * (f32)clip->end)
+        if (t->owner->anim.time >= 0.05f * (f32)clip->meta.impact.end_pain)
             CombatActivity_SetState5(t);
         break;
     case 1:
-        if (t->owner->anim.time >= clip->last) {
+        if (t->owner->anim.time >= clip->meta.impact.impact_time) {
             Act2e_SSCenteredAttack_apply_hit(t);
             t->flags.half.f6 = 8;
         }
@@ -262,7 +253,7 @@ extern "C" void Act2e_SSCenteredAttack_Update(Grab *t)
             t->flags.half.f2 = 1;
             t->flags.half.f1 = 1;
             loop_anim(t->owner, 0x1a, 1.0f);
-        } else if (t->owner->anim.time >= clip->last) {
+        } else if (t->owner->anim.time >= clip->meta.impact.impact_time) {
             Character_DieFromFinisher(t->target, t->owner);
             t->flags.half.f6 = 8;
             t->owner->flags5d0.b3 = 0;

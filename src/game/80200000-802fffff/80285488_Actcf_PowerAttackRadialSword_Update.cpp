@@ -5,9 +5,9 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-struct E { char pad[0x33]; u8 b33; char pad2[4]; f32 v38; };
-struct Skeleton { char pad[0xc]; E *anim_data[0x184]; };
+struct Skeleton { char pad[0xc]; AnimClip *anim_data[0x184]; };
 struct T {
     ActivityData base;
     f32 v10;
@@ -41,11 +41,11 @@ void PowerState_start_falling_objects(void *);
 }
 extern "C" void Actcf_PowerAttackRadialSword_Update(T *t) {
     C3 c = {0x80, 0x80, 0x80};
-    E *e = t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
+    AnimClip *e = t->base.owner->anim.skeleton->anim_data[t->base.owner->anim.clip_id];
     switch ((int)t->base.flags.half.f6) {
     case 2: case 3: break;
     case 0:
-        if (t->base.owner->anim.time >= e->v38) {
+        if (t->base.owner->anim.time >= e->meta.impact.impact_time) {
             V4 v;
             SoundSystem_PlayStreamAt(0x78, (&t->base.owner->pos.x));
             SoundEvents_PlayAt(D_803af484, 0x1d, (&t->base.owner->pos.x));
@@ -68,7 +68,7 @@ extern "C" void Actcf_PowerAttackRadialSword_Update(T *t) {
         w.w = v.w;
         w.y = 80.0f * t->v10 + w.y;
         SwordBeam_GrowTo(&D_804550c8, &v, &w);
-        if (t->base.owner->anim.time >= 0.05f * e->b33) {
+        if (t->base.owner->anim.time >= 0.05f * e->meta.impact.end_pain) {
             t->base.flags.half.f6 = 3;
             if (t->slot != -1) {
                 Lights_TurnOff(D_8038d9e0.entries.m, (u8)t->slot);

@@ -2,6 +2,7 @@
 /* ORIGINAL READS UNSET VALUE: f31 at 802024e0: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 /* notes on members, from the copy that stood here:
  * Character +0x1ac animation id, indexes the clip table at +0x188 (CONTRIBUTING.md, animation id ruling; cf. 80237c50)
  */
@@ -11,20 +12,12 @@ typedef struct
   Mtx m;
   f32 pad[4];
 } M64;
-typedef struct E0
-{
-  u8 pad[0x30];
-  u8 hi : 1;
-  u8 lo : 7;
-  u8 pad2[0xc];
-  s8 b3d;
-} E0;
 typedef struct Skeleton 
 {
   u8 pad0[4];
   int w4;
   int w8;
-  E0 *a[(0x624 - 0xc) / 4];
+  AnimClip *anim_data[(0x624 - 0xc) / 4];
   u8 map[0x23];
 } Skeleton;
 typedef struct 
@@ -70,10 +63,10 @@ inline static Mtx *getm(Character *o, int j)
 
 inline static void bone(Character *o, f32 *mm)
 {
-  E0 *e;
+  AnimClip *e;
   int k;
-  e = o->anim.skeleton->a[o->anim.clip_id];
-  k = (e->lo == 1) ? (e->b3d) : (8);
+  e = o->anim.skeleton->anim_data[o->anim.clip_id];
+  k = (e->meta.impact.type == 1) ? (e->meta.impact.shield) : (8);
   if (k == 8)
     ShieldVolume_world_points_single(&o->weapon_kind, mm, getm(o, D_80351c88[o->second_volume_index]));
   else

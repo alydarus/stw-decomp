@@ -8,6 +8,7 @@
    movement already played (turned by +0x34, scaled by the time passed over its length), turns toward +0x34 by at most
    one step a frame, restarts the animation when both are reached, and starts the action object at its start time. */
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 struct B8 { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct V3 {
     f32 x, y, z;
@@ -17,8 +18,7 @@ struct V3 {
 inline V3 operator+(const V3 &a, const V3 &b) { return V3(a.x + b.x, a.y + b.y, a.z + b.z); }
 struct V4 : V3 { f32 w; V4() {} void set(f32 a, f32 b, f32 c, f32 d) { x = a; y = b; z = c; w = d; } V4(f32 a, f32 b, f32 c) { x = a; y = b; z = c; } };
 struct Tm { char d[0x10]; };
-struct Anim { char p[0x28]; f32 offset_z; char p2c[0x31 - 0x2c]; u8 frames_to_impact; char p32[0x38 - 0x32]; f32 impact_time; };
-struct ATab { char p[0xc]; Anim *anim[0x40]; };
+struct ATab { char p[0xc]; AnimClip *anim_data[0x40]; };
 struct Lim { char p[0x10]; f32 target_angular_velocity; };
 struct VB {
     virtual void v0();
@@ -38,7 +38,7 @@ struct Obj {
 extern "C" {
 void ActorAnimView_CaptureBlendPose(Tm *);
 void MatrixBlock_StartClip(Tm *, Tm *);
-void AnimClip_SumRootMotion(Anim *, V3 *, int, int);
+void AnimClip_SumRootMotion(AnimClip *, V3 *, int, int);
 void SetMoveGoal__8ActivityFRC4Vec4(void *, V3 *);
 void SoundSystem_PlayCharacterSound(Owner *, int, int);
 double cos(double);
@@ -129,7 +129,7 @@ void Act68_PullLever::Update() {
     if (!x40 || !x41) {
         V4 t;
         f32 w;   /* ORIGINAL READS UNSET VALUE: p.w = never-set w (DOL stfs x31 0x28(r1) at 8001ca48, x31 never written) (fix for PC port) */
-        Anim *an = owner->skeleton->anim[owner->state];
+        AnimClip *an = owner->skeleton->anim_data[owner->state];
         if (owner->n > 0) {
             AnimClip_SumRootMotion(an, &t, 0, owner->n);
             rotY(&t, x34);
@@ -170,7 +170,7 @@ void Act68_PullLever::Update() {
         owner->setAngle(c + owner->yaw);
     }
     if (!x42 && x43) {
-        if (owner->anim_time > 0.05f * (f32)owner->skeleton->anim[owner->state]->frames_to_impact) {
+        if (owner->anim_time > 0.05f * (f32)owner->skeleton->anim_data[owner->state]->meta.impact.frames_to_impact) {
             x3c->o0();
             x42 = 1;
             owner->flags23a.b5 = 1;

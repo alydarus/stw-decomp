@@ -3,6 +3,7 @@
    +0x24c..0x2cc); spawner (80044474 stores the class 8032c0f4 object that made the character). */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 /* Hit handling: block / parry, damage, hit points, scoring, reaction. Helpers follow the original's blocks:
    Clamp(): the stat index is kept and tested although it is the constant 4 (li r4,4 ; cmpwi r4,6 at 0x8004c7ac).
@@ -25,9 +26,8 @@ typedef struct Cfg {
     u8 missile_damage; u8 missile_defence; char p6a[0x76 - 0x6a]; u8 experience; Bits2 b77; Bits b78; char p79; Bits b7a; Bits b7b;
 } Cfg;
 typedef struct Sk { char p0[0x60]; f32 x60[6][3]; char pa8[8]; int xb0[6]; } Sk;
-typedef struct Ent { char p0[0x32]; u8 x32; } Ent;
 struct Obj;
-typedef struct Tbl { char p0[4]; int x4; char p8[4]; Ent *xc[0x100]; char p[0x624 - 0x40c]; u8 bone_map[0x40]; } Tbl;
+typedef struct Tbl { char p0[4]; int x4; char p8[4]; AnimClip *anim_data[0x100]; char p[0x624 - 0x40c]; u8 bone_map[0x40]; } Tbl;
 typedef struct Mtx { f32 m[16]; } Mtx;
 typedef struct Cnt { char p0[0x1a]; s16 power; char p1c[4]; void *x20; char p24[0x80 - 0x24]; char x80[4]; } Cnt;
 struct Obj {
@@ -312,7 +312,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
         CountHit__7TacticsFP9Character(&o->stats, att);
         return 0;
     }
-    if (o->char_type == 0x15 && o->anim_id == 0xc9 && o->anim_time < 0.05f * (f32)o->skeleton->xc[o->anim_id]->x32) {
+    if (o->char_type == 0x15 && o->anim_id == 0xc9 && o->anim_time < 0.05f * (f32)o->skeleton->anim_data[o->anim_id]->meta.impact.start_pain) {
         fn_80022860(Mark(o), att);
         return 1;
     }

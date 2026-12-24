@@ -22,10 +22,10 @@
    health_generated.h and skeleton_generated.h. Act21_ShieldBash is the catalogue name. */
 #include "match/ctx.h"
 #include "include/game_enums.h"
+#include "match/anim_clip.h"
 
 struct Flags8 { u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, f02 : 1, f01 : 1; };
-struct AnimData { char p0[0x30]; u8 x30_80 : 1, format : 7; u8 x31; u8 frame_threshold; u8 x33; char p34[4]; f32 time_threshold; };
-struct Skeleton { char p0[0xc]; AnimData *anim_data[0x184]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[0x184]; };
 struct AnimPlayer {
     char p0[0xa8];
     Skeleton *skeleton;
@@ -143,9 +143,9 @@ void Act21_ShieldBash::Update()
     if (x18 && x1c != x18->uid) x18 = 0;
     CharacterType type;
     Character *o = owner;
-    AnimData *e = o->anim.skeleton->anim_data[o->anim.anim_id];
+    AnimClip *e = o->anim.skeleton->anim_data[o->anim.anim_id];
     type = o->char_type;
-    if (type == CT_THE_SPARTAN && x3c == 0 && e->format == 1 && o->anim.anim_time > 0.2f + e->time_threshold) f40 = 1;
+    if (type == CT_THE_SPARTAN && x3c == 0 && e->meta.impact.type == 1 && o->anim.anim_time > 0.2f + e->meta.impact.impact_time) f40 = 1;
     if (state < 5 && owner->flags239.f08) {
         set_state_5();
         f3a.f80 = 0;
@@ -169,14 +169,14 @@ void Act21_ShieldBash::Update()
     switch (state) {
     case 2:
         if (f3a.f80) CombatActivity_FollowTarget(this);
-        if (owner->anim.anim_time >= 0.05f * e->frame_threshold) {
+        if (owner->anim.anim_time >= 0.05f * e->meta.impact.start_pain) {
             if (x3c == 1) Act21_ShieldBash_SpawnEffect(this);
             set_state_3();
         }
         break;
     case 3:
         if (x3c == 0) Act21_ShieldBash_HitTargets(this);
-        if (owner->anim.anim_time >= e->time_threshold)
+        if (owner->anim.anim_time >= e->meta.impact.impact_time)
             set_state_4();
         else if (f3a.f80)
             CombatActivity_FollowTarget(this);

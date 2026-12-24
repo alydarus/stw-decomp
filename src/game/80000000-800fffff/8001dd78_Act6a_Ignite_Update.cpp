@@ -2,14 +2,14 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef short s16;
 typedef unsigned int u32;
 typedef float f32;
-struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
-struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[388]; };
 struct Character;
 struct Impact { virtual void v0(); };
 struct FxHandle { int x0; void *effect; };
@@ -28,7 +28,7 @@ struct Act6a_Ignite : Activity {
     void Update();
 };
 void Act6a_Ignite::Update() {
-    if (!impactDone && owner->anim.time > 0.05f * owner->anim.skeleton->entries[owner->anim.clip_id]->impactFrame) {
+    if (!impactDone && owner->anim.time > 0.05f * owner->anim.skeleton->anim_data[owner->anim.clip_id]->meta.impact.frames_to_impact) {
         impact->v0();
         impactDone = 1;
         owner->flags23a.b5 = 1;

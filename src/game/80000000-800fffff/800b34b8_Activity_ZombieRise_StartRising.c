@@ -6,10 +6,10 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[0x31]; u8 frame_not_laying; } AN;
-typedef struct Skeleton { char p[0xc]; AN *a[1]; } Skeleton;
+typedef struct Skeleton { char p[0xc]; AnimClip *anim_data[1]; } Skeleton;
 typedef struct Q { unsigned int x0; char p4[0x78 - 4]; unsigned int *link; char p7c[0x82 - 0x7c]; u16 active; unsigned int id; } Q;
 typedef struct S { ActivityData base; int rising; unsigned int sample; unsigned int def; Bits8 sound_flags; char p1d[3];
     Q **channel; } S;
@@ -89,7 +89,7 @@ void StartRising__19Activity_ZombieRiseFP9CharacterUc(S *s, Character *t, u8 fla
         e->health.hp = e->health.stats->max_health;
         setanim(s->base.owner, 0xc9, v, 1.0f, 1);
         e = s->base.owner;
-        if (v < f2t(e->anim.skeleton->a[e->anim.clip_id]->frame_not_laying + 0x14)) e->flags234.b1 = 1;
+        if (v < f2t(e->anim.skeleton->anim_data[e->anim.clip_id]->meta.getup.frame_not_laying + 0x14)) e->flags234.b1 = 1;
         return;
     }
     s->rising = ZombiesRising_Start(sda_m69c0->rising_zombies, &s->base.owner->pos.x);

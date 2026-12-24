@@ -15,14 +15,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Motion {
-    char p0[0x32];
-    u8 strikeFrame;
-    u8 endFrame;
-    char p34[4];
-    float length;
-};
-struct Skeleton { char p0[0xc]; Motion *motion[1]; };
+#include "match/anim_clip.h"
+struct Skeleton { char p0[0xc]; AnimClip *anim_data[1]; };
 struct PowerState { char p0[0x1d]; u8 guard; };
 /* the one that strikes */
 /* functions of this file on the shared Character */
@@ -36,8 +30,8 @@ struct Fighter : Character {
         anim.flags.b0 = loop;
         MatrixBlock_StartClip(&anim, &anim);
     }
-    Motion *Current() {
-        Motion *m = anim.skeleton->motion[anim.clip_id];
+    AnimClip *Current() {
+        AnimClip *m = anim.skeleton->anim_data[anim.clip_id];
         return m;
     }
 };
@@ -123,7 +117,7 @@ static inline void EndActivity(Character *v) {
 }
 /* one step of the strike */
 void Act27_PowerAttackCentered_Update(Strike *s) {
-    Motion *motion;
+    AnimClip *motion;
     Character *f;
     if (!HasVictim(s)) s->follow_flags.b0 = 0;
     if (s->follow_flags.b0) {
@@ -154,11 +148,11 @@ void Act27_PowerAttackCentered_Update(Strike *s) {
     switch (s->base.flags.half.f6) {
     case 2:
         if (s->follow_flags.b0) CombatActivity_FollowTarget(s);
-        if (s->base.owner->anim.time >= (float)motion->strikeFrame * 0.05f) CombatActivity_SetState3(s);
+        if (s->base.owner->anim.time >= (float)motion->meta.impact.start_pain * 0.05f) CombatActivity_SetState3(s);
         break;
     case 3:
         if (s->follow_flags.b0 && s->base.flags.half.f6 == 3) CombatActivity_FollowTarget(s);
-        if (s->base.owner->anim.time >= motion->length) {
+        if (s->base.owner->anim.time >= motion->meta.impact.impact_time) {
             if (Act27_PowerAttackCentered_HitsVictim(s)) {
                 CombatActivity_SetState4(s);
                 if (s->victim) {
@@ -190,7 +184,7 @@ void Act27_PowerAttackCentered_Update(Strike *s) {
         }
         break;
     case 4:
-        if (f->anim.time >= 0.05f * (float)motion->endFrame) {
+        if (f->anim.time >= 0.05f * (float)motion->meta.impact.end_pain) {
             f->flags5d0.b7 = f->flags5d0.b5 = f->flags5d0.b6 = 0;
             CombatActivity_SetState5(s);
         }

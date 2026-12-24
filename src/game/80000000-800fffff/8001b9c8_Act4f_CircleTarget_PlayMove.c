@@ -3,9 +3,9 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
-typedef struct K { char p0[8]; f32 x8; char pc[4]; f32 target_angular_velocity; } K;
+#include "match/anim_clip.h"
 typedef struct FrameTime { f32 x0, dt; char p8[8]; } FrameTime;
-typedef struct Skeleton { char p0[0xc]; K *xc[100]; } Skeleton;
+typedef struct Skeleton { char p0[0xc]; AnimClip *anim_data[100]; } Skeleton;
 extern FrameTime D_80360434;
 extern void ActorAnimView_CaptureBlendPose(void *);
 extern void MatrixBlock_StartClip(void *, void *);
@@ -30,17 +30,17 @@ void Act4f_CircleTarget_PlayMove(ActivityData *o, f32 t, int st, int s, u8 c)   
 {
     Character *a = o->owner;
     f32 r = 1.0f;
-    K *k = o->owner->anim.skeleton->xc[s];
+    AnimClip *k = o->owner->anim.skeleton->anim_data[s];
     f32 l = o->owner->health.stats->z_target_speed;
     if (l > 0.0f) {
-        r = l / (k->target_angular_velocity / k->x8);
+        r = l / (k->distance / k->length);
         if (r > 1.2f) r = 1.2f;
     }
     if (c) {
         u8 t = 0;
         if (st >= 0x1c && st <= 0x1f) t = 1;
-        if (t && o->owner->anim.skeleton->xc[s]->x8 == a->anim.skeleton->xc[a->anim.clip_id]->x8) {
-            if (a->anim.time < k->x8 - D_80360434.dt) {
+        if (t && o->owner->anim.skeleton->anim_data[s]->length == a->anim.skeleton->anim_data[a->anim.clip_id]->length) {
+            if (a->anim.time < k->length - D_80360434.dt) {
                 play(a, s, a->anim.time, r, 0);
                 return;
             }

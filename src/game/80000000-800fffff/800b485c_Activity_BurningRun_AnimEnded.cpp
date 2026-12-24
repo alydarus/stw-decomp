@@ -2,6 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -11,8 +12,7 @@ extern "C" {
 void ActorAnimView_CaptureBlendPose(struct AnimPlayer *);
 void MatrixBlock_StartClip(struct AnimPlayer *, struct AnimPlayer *);
 }
-struct Frames { char p0[8]; float length; };
-struct Skeleton { char p0[12]; Frames *frames[1]; };
+struct Skeleton { char p0[12]; AnimClip *anim_data[1]; };
 /* functions of this file on the shared AnimPlayer */
 struct Animation : AnimPlayer {
     void Play(int animation, float start) {
@@ -40,7 +40,7 @@ void Character_ApplyDamage(Character *, int, Character *, int);
 void fn_80046ad0(Character *);
 void Activity_BurningRun_AnimEnded(OwnActivity *a);
 }
-static inline float ClipLength(const Character *a) { return a->anim.skeleton->frames[a->anim.clip_id]->length; }
+static inline float ClipLength(const Character *a) { return a->anim.skeleton->anim_data[a->anim.clip_id]->length; }
 /* kind 0x15 stays at the last moment of its animation and is hurt; the others start over */
 void Activity_BurningRun_AnimEnded(OwnActivity *a) {
     Character *actor = a->actor;

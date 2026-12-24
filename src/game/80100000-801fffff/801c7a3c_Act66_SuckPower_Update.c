@@ -10,8 +10,8 @@
 #include "include/shared/battle_stats.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-typedef struct AnimInfo { char p0[0x32]; u8 start_frame; u8 end_frame; } AnimInfo;
 typedef struct PowerState { char p0[0x1a]; s16 power; } PowerState;
 typedef struct Task {
     ActivityData activity;
@@ -74,13 +74,13 @@ void Act66_SuckPower_Update(Task *o)
     Character *a;
     if (!target_valid(o)) return;
     if (o->draining) {
-        AnimInfo *info;
+        AnimClip *info;
         f32 k = 0.05f;
         a = o->activity.owner;
         info = a->anim.skeleton->anim_data[a->anim.clip_id];
-        if (a->anim.time >= k * info->end_frame) {
+        if (a->anim.time >= k * info->meta.impact.end_pain) {
             int n;
-            play_at(a, 0x7e, k * info->start_frame);
+            play_at(a, 0x7e, k * info->meta.impact.start_pain);
             n = o->activity.owner->power->power;
             if (n > 0) {
                 if (o->activity.owner->char_type == 0) Character_RumbleLong(o->activity.owner);

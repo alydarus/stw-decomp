@@ -1,6 +1,7 @@
 /* 800b25d4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Activity_GetUp_Update */
 //CPP
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -15,20 +16,11 @@ struct Vec3 {
         return yy > xx + zz;
     }
 };
-struct BoneInfo { char p0[4]; float size; };
-struct Bone {
-    char p0[4];
-    BoneInfo *info;
-    char p8[0x30 - 8];
-    u8 p30 : 1;
-    u8 kind : 7;
-    u8 delay;
-};
 struct Body {
     char p0[4];
     int bones;
     char p8[4];
-    Bone *bone[(0x624 - 0xc) / 4];
+    AnimClip *anim_data[(0x624 - 0xc) / 4];
     u8 hips;
 };
 extern Matrix noMatrix_8038cc50;
@@ -67,14 +59,14 @@ extern "C" void Activity_GetUp_Update(Faller *f);
 void Activity_GetUp_Update(Faller *f) {
     Figure *figure = f->figure;
     if (!figure->Falling()) return;
-    Bone *bone;
-    Bone **bones = figure->body->bone;
+    AnimClip *bone;
+    AnimClip **bones = figure->body->anim_data;
     bone = bones[figure->root];
-    if (bone->kind == 2) {
-        if (f->figure->time > bone->delay * 0.05f) figure->falling = 0;
+    if (bone->meta.getup.type == 2) {
+        if (f->figure->time > bone->meta.getup.frame_not_laying * 0.05f) figure->falling = 0;
         return;
     }
-    float size = bones[0]->info->size;
+    float size = bones[0]->root->y;
     if (figure->Hips().m[1][3] - f->figure->ground > size / 2.0f) {
         if (figure->Up().Upright() == 0) figure->falling = 0;
     }

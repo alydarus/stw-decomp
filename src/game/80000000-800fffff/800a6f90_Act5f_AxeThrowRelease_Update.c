@@ -2,17 +2,17 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "include/shared/battle_stats.h"
+#include "match/anim_clip.h"
 typedef signed char s8;
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct Animation { char p0[0x31]; u8 hitFrame; } Animation;
 /* bones and animations of a model; the first 0x23 bone numbers are standard ones, looked up in slot[] */
 typedef struct Skeleton {
     char p0[4];
     int bones;
     char p8[4];
-    Animation *animation[0x40];
+    AnimClip *anim_data[0x40];
     char p10c[0x624 - 0x10c];
     u8 slot[0x24];
 } Skeleton;
@@ -96,7 +96,7 @@ void Act5f_AxeThrowRelease_Update(Shot *s) {
     }
     {
         Character *a = s->base.owner;
-        if (a->anim.clip_id == 0xdd && a->loaded != 0 && a->anim.time >= (float)a->anim.skeleton->animation[a->anim.clip_id]->hitFrame * 0.05f) {
+        if (a->anim.clip_id == 0xdd && a->loaded != 0 && a->anim.time >= (float)a->anim.skeleton->anim_data[a->anim.clip_id]->meta.impact.frames_to_impact * 0.05f) {
             V4 way;
             V4 from;
             M44 *hand;

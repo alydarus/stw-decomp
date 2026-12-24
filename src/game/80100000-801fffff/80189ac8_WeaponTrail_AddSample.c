@@ -1,26 +1,21 @@
 /* 80189ac8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WeaponTrail_AddSample */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 typedef unsigned char u8;
 typedef signed char s8;
 typedef unsigned int u32;
 typedef struct {
-    char p[0x30];
-    u8 hi : 1, x30 : 7;
-    char p31[0x3c - 0x31];
-    s8 x3c;
-} En;
-typedef struct {
     char p[4];
     int x4;
     char p8[4];
-    En *tab[1];
+    AnimClip *anim_data[1];
 } TA;
 typedef struct Skeleton {
     char p[4];
     int x4;
     char p8[4];
-    En *arr[0x40];
+    AnimClip *anim_data[0x40];
     char p10c[0x624 - 0x10c];
     u8 x624[0x24];
 } Skeleton;
@@ -69,12 +64,12 @@ void WeaponTrail_AddSample(O *o) {
     }
     if (o->x50c.b4) {
         Skeleton *t;
-        En *e;
+        AnimClip *e;
         int k;
         f = sda2_m56d0 * (float)o->x510;
         t = a->anim.skeleton;
-        e = t->arr[a->anim.clip_id];
-        if (e->x30 == 1) k = e->x3c;
+        e = t->anim_data[a->anim.clip_id];
+        if (e->meta.impact.type == 1) k = e->meta.impact.weapon;
         else k = 0x3c;
         if (k == 0x3c) WeaponVolume_world_points_single(&a->weapon_kind, v, getm(a, t, D_80351b98[a->weapon_kind]));
         else WeaponVolume_world_points(&a->weapon_kind, k, v, getm(a, t, D_80351b98[k]));

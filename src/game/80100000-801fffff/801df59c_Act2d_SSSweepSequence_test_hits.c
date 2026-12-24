@@ -14,8 +14,8 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-typedef struct { char p0[0x30]; u8 hi : 1, kind : 7; char p31[0x3c - 0x31]; s8 bone; } En;
 
 typedef struct { ActivityData activity; char p10[0x18 - 0x10]; Character *target; char p1c[4]; struct { void *targets[5]; u8 hits; } fx; u8 n_ok, n_block; } O;
 extern int D_80351b98[];
@@ -44,7 +44,7 @@ u8 Act2d_SSSweepSequence_test_hits(O *o)
 {
     u8 hit = 0;
     Character *own;
-    En *ent;
+    AnimClip *ent;
     struct Skeleton *tab;
     int bone;
     V4 points[4];
@@ -54,8 +54,8 @@ u8 Act2d_SSSweepSequence_test_hits(O *o)
     own = o->activity.owner;
     tab = own->anim.skeleton;
     ent = tab->anim_data[own->anim.clip_id];
-    if (ent->kind == 1)
-        bone = ent->bone;
+    if (ent->meta.impact.type == 1)
+        bone = ent->meta.impact.weapon;
     else
         bone = 0x3c;
     if (bone == 0x3c)

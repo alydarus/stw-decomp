@@ -16,13 +16,8 @@
 #include "include/shared/character.h"
 #include "include/gc_types.h"
 #include "include/skeleton_generated.h"
+#include "match/anim_clip.h"
 
-struct AnimData {
-    char gap0[0x30];
-    u8 hi : 1, format : 7;
-    char gap31[0x3c - 0x31];
-    s8 weapon;
-};
 
 extern "C" {
 extern M44 D_8038cc50;
@@ -48,8 +43,8 @@ static inline M44 *bone_mtx(Character *u, int v)
 
 static inline void weapon_points(Character *u, V4 *out)
 {
-    AnimData *ad = static_cast<AnimData *>(u->anim.skeleton->anim_data[u->anim.clip_id]);
-    int anim = ad->format == 1 ? ad->weapon : 0x3c;
+    AnimClip *ad = static_cast<AnimClip *>(u->anim.skeleton->anim_data[u->anim.clip_id]);
+    int anim = ad->meta.impact.type == 1 ? ad->meta.impact.weapon : 0x3c;
     if (anim == 0x3c)
         WeaponVolume_world_points_single(&u->weapon_kind, out, bone_mtx(u, D_80351b98[u->weapon_kind]));
     else

@@ -7,6 +7,7 @@
 #include "include/game_enums.h"
 #include "match/G1/pool_8030f148.h"
 #include "match/G1/ringm_b.h"
+#include "match/anim_clip.h"
 struct Msgs {
     struct Slot slot[10];
     u32 pending;
@@ -68,13 +69,9 @@ struct C0 {
     char p[0x1d];
     u8 b1d;
 };
-struct E {
-    u8 pad[0x38];
-    f32 v38;
-};
 struct TB {
     char pad[0xc];
-    E *anim_data[0x184];
+    AnimClip *anim_data[0x184];
 };
 struct VV {
     virtual void v0();
@@ -211,8 +208,8 @@ extern "C" {
     void SoundEvents_PlayOnCharacter(void *, int, O *);
     void Ares_FlareEffect0(void *, int);
 }
-static inline E *curAnim(O *o) {
-    E *clip = o->skeleton->anim_data[o->anim_id];
+static inline AnimClip *curAnim(O *o) {
+    AnimClip *clip = o->skeleton->anim_data[o->anim_id];
     return clip;
 }
 static inline V3 *getPos(O *o) {
@@ -281,7 +278,7 @@ static inline void msg(T *t) {
 }
 extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
     O *o;
-    E *e;
+    AnimClip *e;
     o = t->o;
     e = curAnim(o);
     o->f30c.a0 = 1;
@@ -294,7 +291,7 @@ extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
         if (t->victim) {
             if (grab(t)) lim = sda13_m7528;
         }
-        if (t->o->anim_time >= e->v38 - lim) {
+        if (t->o->anim_time >= e->meta.impact.impact_time - lim) {
             t->f = 1;
             PowerState_spend_rage(t->o->power, 100);
             if (t->victim) {

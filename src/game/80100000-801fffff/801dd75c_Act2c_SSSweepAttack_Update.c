@@ -9,17 +9,9 @@
    The indexed table starts at +0xc. Xbox 7512d uses the same stride. GC 801dfbbc reads the effect float; 801dfc78 updates level at +4. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/anim_clip.h"
 
-typedef struct Move {
-    char p0[0x30];
-    u8 b80 : 1, b7f : 7;
-    char p31;
-    u8 wind;
-    u8 hold;
-    char p34[4];
-    f32 length;
-} Move;
-typedef struct Skeleton { char p0[0xc]; Move *move[]; } Skeleton;
+typedef struct Skeleton { char p0[0xc]; AnimClip *anim_data[]; } Skeleton;
 typedef struct SlowMotion { f32 peak; u8 level; } SlowMotion;
 typedef struct Attack {
     ActivityData base; char p10[0x18 - 0x10];
@@ -44,14 +36,14 @@ int Act2c_SSSweepAttack_test_hits(Attack *a, int k);
 void CombatActivity_SetState4(Attack *a);
 void CombatActivity_SetState5(Attack *a);
 
-static inline Move *cur_move(Attack *a)
+static inline AnimClip *cur_move(Attack *a)
 {
-    return a->base.owner->anim.skeleton->move[a->base.owner->anim.clip_id];
+    return a->base.owner->anim.skeleton->anim_data[a->base.owner->anim.clip_id];
 }
 
 void Act2c_SSSweepAttack_Update(Attack *a)
 {
-    Move *m = cur_move(a);
+    AnimClip *m = cur_move(a);
     if (a->target && a->target_id != a->target->uid) a->target = 0;
     if (a->base.flags.half.f6 >= 4) SlowMotion_update_fade(&a->slow_motion);
     switch (a->base.flags.half.f6) {
@@ -61,7 +53,7 @@ void Act2c_SSSweepAttack_Update(Attack *a)
     case 2:
         CombatActivity_StartWeaponTrail(a);
         if (a->swing) CombatActivity_FollowTarget(a);
-        if (a->base.owner->anim.time >= 0.05f * (f32)m->wind) {
+        if (a->base.owner->anim.time >= 0.05f * (f32)m->meta.impact.start_pain) {
             CombatActivity_SetState3(a);
             CombatActivity_PlaySwingSound(a);
         }
@@ -70,7 +62,7 @@ void Act2c_SSSweepAttack_Update(Attack *a)
         f32 len, t;
         if (a->swing && a->base.flags.half.f6 == 3) CombatActivity_FollowTarget(a);
         Act2c_SSSweepAttack_test_hits(a, 0);
-        len = m->length;
+        len = m->meta.impact.impact_time;
         t = a->base.owner->anim.time;
         if (a->base.owner->anim.time >= len) {
             CombatActivity_SetState4(a);
@@ -82,14 +74,14 @@ void Act2c_SSSweepAttack_Update(Attack *a)
     }
     case 4:
         Act2c_SSSweepAttack_test_hits(a, 0);
-        if (a->base.owner->anim.time >= 0.05f * (f32)m->hold) {
+        if (a->base.owner->anim.time >= 0.05f * (f32)m->meta.impact.end_pain) {
             Character *b = a->base.owner;
             b->flags5d0.b7 = b->flags5d0.b5 = b->flags5d0.b6 = 0;
             CombatActivity_SetState5(a);
         }
         break;
     case 5:
-        if (a->base.owner->anim.time >= 0.05f * (f32)m->hold + 0.6f) a->base.flags.half.f1 = 1;
+        if (a->base.owner->anim.time >= 0.05f * (f32)m->meta.impact.end_pain + 0.6f) a->base.flags.half.f1 = 1;
         break;
     case 6:
         if (++a->ticks > 3) {

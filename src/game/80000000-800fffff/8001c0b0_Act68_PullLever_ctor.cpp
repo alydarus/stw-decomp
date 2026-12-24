@@ -4,6 +4,7 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
+#include "match/anim_clip.h"
 /* Mv constructor (base vtable 80311958, same Base_80311958 as 8000ec30, 8001d064 and 8001d9ac): starts the owner's animation
    st, turns the offset point by ang, raises it and hands it on; written like the clean sibling 8001d064.
    ORIGINAL READS UNSET VALUE: x24.w is stored from w, which is never set in this function (stfs f29, 0x30 at
@@ -20,11 +21,10 @@ struct V4 {
     void add(const V4 &v) { x += v.x; y += v.y; z += v.z; }
     void scale(f32 s) { x *= s; y *= s; z *= s; }
 };
-struct P { char p[0x28]; f32 offset_z; char p2c[0x38 - 0x2c]; f32 impact_time; };
-struct PT { char p[0xc]; P *xc[3]; void *clip3; void *x1c; };
+struct PT { char p[0xc]; AnimClip *anim_data[3]; void *clip3; void *x1c; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
-extern "C" void AnimClip_SumRootMotion(P *, V4 *, int, int);
+extern "C" void AnimClip_SumRootMotion(AnimClip *, V4 *, int, int);
 extern "C" double cos(double);
 extern "C" double sin(double);
 extern "C" void Grid_DropPointToFloor(void *, V4 *);
@@ -162,9 +162,9 @@ Act68_PullLever::Act68_PullLever(Character *o, int st, const V4 &pos, Obj *cb, f
     o->m5 = 0;
     {
         V4 t;
-        P *p = o->skeleton->xc[st];
-        AnimClip_SumRootMotion(p, &t, 0, (int)(p->impact_time / 0.05f));
-        x24.set(0.0f, 0.0f, -(t.z + p->offset_z), w);
+        AnimClip *p = o->skeleton->anim_data[st];
+        AnimClip_SumRootMotion(p, &t, 0, (int)(p->meta.impact.impact_time / 0.05f));
+        x24.set(0.0f, 0.0f, -(t.z + p->offset.z), w);
     }
     x24.scale(o->scale);
     if (st == 0x145) x24.sub(0.0f, 0.0f, 0.5f);

@@ -1,6 +1,6 @@
 /* 8025bcc8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Actc8_FireTrail_Update */
 #include "match/ares.h"
-#include "match/anim_clip.h"
+#include "match/playing_clip.h"
 typedef struct World { char p0[0x124]; AresFires fires; } World;    /* the effects of the level; Ares has the pool at +0x124 */
 extern Ares *sda_m62a8;
 extern World *sda_m69c0;
@@ -38,7 +38,7 @@ void Actc8_FireTrail_Update(Actc8_FireTrail *o) {
     if (!o->launched) {
         Character *e = o->base.owner;
         AnimClip *t = PLAYING_CLIP(e);
-        if (!o->flared && e->anim.frame >= t->start_pain) {
+        if (!o->flared && e->anim.frame >= t->meta.impact.start_pain) {
             Ares *g = sda_m62a8;
             if (g->effect2.fire == -1) {
                 g->effect2.fire = AresFires_Start(&sda_m69c0->fires, 2, -1.0f, g->leader);
@@ -52,7 +52,7 @@ void Actc8_FireTrail_Update(Actc8_FireTrail *o) {
             sda_m62a8->effect1.on = 0;
             o->flared = 1;
         }
-        if (o->base.owner->anim.frame >= t->frames_to_impact) {
+        if (o->base.owner->anim.frame >= t->meta.impact.frames_to_impact) {
             Ent_ARES_FIREBALL_Launch(sda_m62a8->fireball, o->target);
             o->launched = 1;
         }
