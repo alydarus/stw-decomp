@@ -6,7 +6,7 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 
 /* a sprite sheet: SpriteSheet_GetFrameRect 8019a8f8 divides by columns, SpriteStore_AllocSprite 8019a390 looks for the key */
-typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 x16; u16 x18; char p1a[2]; } Rec;
+typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 cell_width; u16 cell_height; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char *name; int x4; } K;
 typedef struct { int a; int b; } L;
@@ -62,8 +62,8 @@ void ImpactPool_Init(O *o, u16 key, const Cfg *cfg) {
             o->sheet.cell_u = r->cell_u;
             o->sheet.cell_v = r->cell_v;
             o->sheet.key = r->key;
-            o->sheet.x16 = r->x16;
-            o->sheet.x18 = r->x18;
+            o->sheet.cell_width = r->cell_width;
+            o->sheet.cell_height = r->cell_height;
             break;
         }
     }

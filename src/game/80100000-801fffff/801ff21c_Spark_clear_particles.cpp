@@ -11,6 +11,7 @@
    - PageTable_RemoveUse takes a second argument as in 8019d890 and 802093b4. GC 801ff280/2fc supplies the entity in r4,
      8019a77c forwards it and 8019a7d0 reads its key at +4. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 template <class T, int N> struct Arr {
     T m[N];
@@ -29,14 +30,14 @@ extern "C" void PageTable_RemoveUse(char *list, Ent *e);
 
 struct Row {
     char p0[0xc];
-    u32 link;
-    Ent *ent() { return (Ent *)(link & ~0x40000000); }
-    bool live() { return (link & 0x40000000) != 0; }
+    SpriteRef link;
+    Ent *ent() { return SPRITE_REF_GET(Ent, link); }
+    bool live() { return SPRITE_REF_IS_USED(link) != 0; }
     void release(char *pool)
     {
         if (live()) {
             ent()->point().handle = 0xffffffff;
-            link &= ~0x40000000;
+            SPRITE_REF_CLEAR_USED(link);
             PageTable_RemoveUse(pool + 0xc, ent());
         }
     }

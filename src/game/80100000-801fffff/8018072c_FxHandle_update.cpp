@@ -58,79 +58,48 @@ struct Matrix {
     float m[4][4];
     Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
 };
-struct Sound;
-struct Sample;    /* sound table entry and rate, see 8026488c */
-struct Voice {
-    void *ax;
-    char p4[0x44];
-    Vec4 position;
-    char p58[0x78 - 0x58];
-    Sound *owner;
-    char p7c[0x82 - 0x7c];
-    u16 delay;
-    Sample *sample;
-};
-struct Channel {
-    Voice *voice;
-    float x4;
-    float priority;    /* 8015f37c gives up the one of least priority */
-};
-struct F8 { u8 active : 1, rest : 7; };
-struct SoundDef {
-    char p0[0xc];
-    float rangeSquared;
-    char p10[0x1c - 0x10];
-    int flags;         /* script parser 801841fc: 0x100 loops, 0x2000 moves along */
-    float priority;
-    float falloff;
-};
-struct Sound {
-    Sample *sample;
-    SoundDef *def;
-    F8 flags;
-    char p9[3];
-    Channel *channel;
-};
+#define SOUND_VEC Vec4
+#include "include/sound.h"
 extern "C" {
 extern u8 sda_m6cbd;
 extern Matrix camera_8044ac18;
-u8 fn_80264810(Voice *);
-void FxHandle_play(Sound *, const Vec4 *);
-void FxHandle_stop(Sound *);
-void FxHandle_update(Sound *o, const Vec4 *pos);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_play(FxHandle *, const Vec4 *);
+void FxHandle_stop(FxHandle *);
+void FxHandle_update(FxHandle *o, const Vec4 *pos);
 }
 static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac18.Position() - v).LengthSq(); }
 static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Position() - v).Length(); }
-static inline u8 playing(Sound *o, Voice *e, const Sample *id) {
+static inline u8 playing(FxHandle *o, SoundVoice *e, const void *id) {
     u8 r = 0;
     if (o == e->owner && id == e->sample) {
         if (e->delay != 0 || (e->ax && fn_80264810(e))) r = 1;
     }
     return r;
 }
-static inline u8 busy(Sound *o, u8 on) {
+static inline u8 busy(FxHandle *o, u8 on) {
     u8 r;
     if (!on) r = 0;
     else if (o->channel) r = playing(o, o->channel->voice, o->sample);
     else r = 0;
     return r;
 }
-static inline void stop(Sound *o) {
-    u8 a = o->flags.active;
+static inline void stop(FxHandle *o) {
+    u8 a = o->active;
     FxHandle_stop(o);
-    o->flags.active = a;
+    o->active = a;
 }
-void FxHandle_update(Sound *o, const Vec4 *pos) {
+void FxHandle_update(FxHandle *o, const Vec4 *pos) {
     if (sda_m6cbd && o->def) {
-        u8 on = o->flags.active;
-        if (on && EarDistanceSq(*pos) < o->def->rangeSquared) {
+        u8 on = o->active;
+        if (on && EarDistanceSq(*pos) < o->def->range_squared) {
             if (!busy(o, on) && (o->def->flags & 0x100)) {
                 FxHandle_play(o, pos);
             } else if (o->channel && (o->def->flags & 0x2000)) {
-                Voice *e = o->channel->voice;
+                SoundVoice *e = o->channel->voice;
                 if (playing(o, e, o->sample) && (o->def->flags & 0x2000)) {
                     if (0.0f != o->def->falloff) o->channel->priority = o->def->priority - o->def->falloff * EarDistance(*pos);
-                    e->position = *pos;
+                    e->place = *pos;
                 } else {
                     stop(o);
                 }

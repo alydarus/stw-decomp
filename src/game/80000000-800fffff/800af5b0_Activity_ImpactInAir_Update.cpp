@@ -15,22 +15,8 @@ struct V4 {
 };
 #define SHARED_OWN_V4
 #include "include/shared/character.h"
-struct Stream {
-    u32 open;
-    char p4[0x78 - 4];
-    u32 *user;
-    char p7c[0x82 - 0x7c];
-    u16 playing;
-    u32 id;
-};
+#include "include/sound.h"
 /* one sound this activity has started */
-struct Sound {
-    u32 id;
-    u32 started;
-    Bits8 x8;
-    char p9[3];
-    Stream **stream;
-};
 /* a joint of the figure as it stands now: three rows of four */
 struct Joint { float m[3][4]; float x30[4]; };
 struct Bounds { char p0[4]; float height; };
@@ -62,7 +48,7 @@ struct Knockdown {
     char p28;
     Bits8 flags29;
     char p2a[2];
-    Sound sound;
+    FxHandle sound;
 };
 extern Joint noJoint_8038cc50[];
 extern void *sda_m6a54;
@@ -70,11 +56,11 @@ extern float sda_m6dec;
 extern float sda_m7778;
 extern const float sda2_m6ab4;
 extern "C" {
-void FxHandle_update(Sound *, V3 *);
+void FxHandle_update(FxHandle *, V3 *);
 void Character_TakeImpact(Character *, u16, Character *, int, int);
 void Character_SetAllianceGroupIfAlive(Character *, int);
-u8 fn_80264810(Stream *);
-void FxHandle_stop(Sound *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_stop(FxHandle *);
 void Character_TakeKnockdownDamage(Character *, Character *);
 void Character_TakeFallDamage(Character *, float);
 u8 Activity_ImpactInAir_CanGetUp(Knockdown *);
@@ -83,8 +69,8 @@ void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 void fn_8004ab74(Character *, Character *);
 void *SoundTables_PickCharacterSound(Character *, int);
-void fn_801806ac(Sound *, void *);
-void FxHandle_play(Sound *, V3 *);
+void fn_801806ac(FxHandle *, void *);
+void FxHandle_play(FxHandle *, V3 *);
 void Character_ApplyDamage(Character *, int, void *, int);
 void Order_Death_RequestGibs(void *);
 void SpriteEffectsManager_StartDustImpactInAir(void *, V4 *);
@@ -115,15 +101,15 @@ static inline const Joint *RootJoint(Character *a) {
     return &joint[(s8)JointNumber(a->anim.skeleton, 0)];
 }
 /* whether the sound this activity started is still the one its stream plays */
-static inline u8 Playing(Sound *sound) {
-    if (!sound->x8.b0) return 0;
-    if (sound->stream) {
-        Stream *s = *sound->stream;
-        u32 *owner = &sound->id;
-        u32 id = sound->id;
+static inline u8 Playing(FxHandle *sound) {
+    if (!sound->active) return 0;
+    if (sound->channel) {
+        SoundVoice *s = sound->channel->voice;
+        FxHandle *owner = sound;
+        void *id = sound->sample;
         u8 playing = 0;
-        if (owner == s->user && id == s->id) {
-            if (s->playing || (s->open && fn_80264810(s))) playing = 1;
+        if (owner == s->owner && id == s->sample) {
+            if (s->delay || (s->ax && fn_80264810(s))) playing = 1;
         }
         return playing;
     }
@@ -179,7 +165,7 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
     V4 standing;
     V4 up;
     if (k->striker && k->strikerId != k->striker->uid) k->striker = 0;
-    if (k->sound.started) FxHandle_update(&k->sound, &(*(V3 *)&k->base.owner->pos));
+    if (k->sound.def) FxHandle_update(&k->sound, &(*(V3 *)&k->base.owner->pos));
     if (k->striker && k->blow != 0xf) {
         Character_TakeImpact(k->striker, k->blow, k->base.owner, k->blowArg, 1);
         k->blow = 0xf;
@@ -191,7 +177,7 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
     }
     if (k->stage == 1) {
         if (k->base.owner->pos.y - k->base.owner->ground_y < 0.0f) {
-            if (k->sound.started && Playing(&k->sound)) FxHandle_stop(&k->sound);
+            if (k->sound.def && Playing(&k->sound)) FxHandle_stop(&k->sound);
             Land(k, 0);
             if (Activity_ImpactInAir_CanGetUp(k)) {
                 Activity_ImpactInAir_GetUp(k, 1);
@@ -203,9 +189,9 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
             }
             fn_8004ab74(k->base.owner, k->base.owner);
         } else if (k->base.owner->vel.y < sda_m6dec) {
-            if (!k->base.owner->flags233.b1 && !Playing(&k->sound) && !k->sound.started) {
+            if (!k->base.owner->flags233.b1 && !Playing(&k->sound) && !k->sound.def) {
                 fn_801806ac(&k->sound, SoundTables_PickCharacterSound(k->base.owner, 0x12));
-                if (k->sound.started) FxHandle_play(&k->sound, &(*(V3 *)&k->base.owner->pos));
+                if (k->sound.def) FxHandle_play(&k->sound, &(*(V3 *)&k->base.owner->pos));
             }
             if (k->base.owner->vel.y < 2.0f * sda_m7778) {
                 Character *a = k->base.owner;
@@ -267,5 +253,5 @@ void Activity_ImpactInAir_Update(Knockdown *k) {
             }
         }
     }
-    if (!k->base.owner->flags234.b0 && k->sound.started && Playing(&k->sound)) FxHandle_stop(&k->sound);
+    if (!k->base.owner->flags234.b0 && k->sound.def && Playing(&k->sound)) FxHandle_stop(&k->sound);
 }

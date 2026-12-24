@@ -22,11 +22,11 @@ PriestessModule::PriestessModule(CombatManager *a, Character *b, TargetModule *c
     charge.vtbl = D_803317D8; charge.owner = b; charge.sounded = 0;
     charge.flags.b1 = 0; charge.flags.b2 = 1; charge.flags.b6 = 0;
     charge.next_hit_time = -100.0f;
-    sound.id = 0; sound.obj = 0;
-    sound.f0 = 0;
-    sound.p = 0; charge_sound.id = 0; charge_sound.obj = 0;
-    charge_sound.f0 = 0;
-    charge_sound.p = 0;
+    sound.sample = 0; sound.def = 0;
+    sound.active = 0;
+    sound.channel = 0; charge_sound.sample = 0; charge_sound.def = 0;
+    charge_sound.active = 0;
+    charge_sound.channel = 0;
     void *p = SoundEvents_PickSound(D_803AF484, 8);
     if (p) fn_801806ac(&sound, p);
     p = SoundEvents_PickSound(D_803AF484, 0);

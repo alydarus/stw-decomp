@@ -1,6 +1,7 @@
 /* 80157420 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EffectF3_Start */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 typedef unsigned char u8;
 typedef unsigned int u32;
@@ -57,14 +58,6 @@ struct Matrix {
     Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
 };
 struct Actor { char p0[0x14]; Vec4 pos; };
-struct Sound {
-    char p0[4];
-    u8 b0 : 1, always : 1;
-    char p5[0x10 - 5];
-    u32 group;
-    char p14[0x1c - 0x14];
-    float volume, fade, rangeSq;
-};
 struct Listener {
     virtual void v0();
     virtual void v1();
@@ -81,14 +74,14 @@ struct SoundPlayer {
     virtual void v6();
     virtual u8 IsBusy();
     Listener *listener;
-    Sound *sound;
+    SoundRecord *sound;
     u8 asked;
 };
 extern "C" {
 extern Matrix camera_8044ac18;
-/* for each sound group: the least volume, the loudest sound so far, its player and its place */
-extern float groupVolume_803a9268[10];
-extern float groupLoudest_803a9290[10];
+/* for each sound group: the least priority, the highest one so far, its player and its place */
+extern float groupPriority_803a9268[10];
+extern float groupHighest_803a9290[10];
 extern SoundPlayer *groupPlayer_803a910c[10];
 extern Vec4 groupPlace_803a90bc[5];
 extern Actor *sda_m6ca0;
@@ -99,25 +92,25 @@ void EffectF3_Start(SoundPlayer *p, const Vec4 *where, Actor *a);
 }
 static inline float EarDistanceSq(const Vec4 &v) { return (camera_8044ac18.Position() - v).LengthSq(); }
 static inline float EarDistance(const Vec4 &v) { return (camera_8044ac18.Position() - v).Length(); }
-/* asks to play a sound at a place or on an actor; the loudest one of a group wins */
+/* asks to play a sound at a place or on an actor; the one with the highest priority in a group wins */
 void EffectF3_Start(SoundPlayer *p, const Vec4 *where, Actor *a) {
     p->asked = 1;
     if (p->sound && !p->IsBusy()) {
         Vec4 pos;
         if (a) pos = a->pos;
         else pos = *where;
-        if (EarDistanceSq(pos) < p->sound->rangeSq) {
+        if (EarDistanceSq(pos) < p->sound->range_squared) {
             float away = EarDistance(pos);
-            float least = groupVolume_803a9268[p->sound->group];
-            float volume = p->sound->volume - p->sound->fade * away;
-            if ((!SoundStreams_IsPlaying(p->sound->group) && !SoundStreams_IsStarting(p->sound->group)) || volume >= least || p->sound->always) {
-                if (groupLoudest_803a9290[p->sound->group] <= volume) {
+            float least = groupPriority_803a9268[p->sound->group];
+            float priority = p->sound->priority - p->sound->falloff * away;
+            if ((!SoundStreams_IsPlaying(p->sound->group) && !SoundStreams_IsStarting(p->sound->group)) || priority >= least || p->sound->force) {
+                if (groupHighest_803a9290[p->sound->group] <= priority) {
                     groupPlayer_803a910c[p->sound->group] = p;
                     if (p->sound->group == 3 || p->sound->group == 4) {
                         sda_m6ca0 = a ? a : 0;
                         u32 group = p->sound->group;
                         groupPlace_803a90bc[group] = pos;
-                        groupLoudest_803a9290[p->sound->group] = volume;
+                        groupHighest_803a9290[p->sound->group] = priority;
                         sda_m6cf8[p->sound->group] = 0;
                     }
                 }

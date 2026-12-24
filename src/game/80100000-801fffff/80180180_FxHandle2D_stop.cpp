@@ -9,32 +9,14 @@
  */
 /* Names: the voice as in 802643a0 and 8026488c; owner and sample are written by FxHandle2D_play 8017fec0. */
 #include "match/ctx.h"
+#include "include/sound.h"
 
 extern "C" {
 
-typedef struct O80180180 O80180180;
-typedef struct {
-    void *ax;
-    char p4[0x78 - 4];
-    O80180180 *owner;
-    char p7c[6];
-    u16 delay;
-    void *sample;
-} Q80180180;
-typedef struct { Q80180180 *voice; f32 priority; f32 x8; } P80180180;
-typedef struct { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1; } F8;
-struct O80180180 {
-    void *sample;
-    char p4[4];
-    F8 flags;
-    char p9[3];
-    P80180180 *channel;
-};
+extern u8 fn_80264810(SoundVoice *);
+extern void SoundVoice_Stop(SoundVoice *);
 
-extern u8 fn_80264810(Q80180180 *);
-extern void SoundVoice_Stop(Q80180180 *);
-
-static inline u8 owns(Q80180180 *q, O80180180 *o, void *sample) {
+static inline u8 owns(SoundVoice *q, FxHandle2D *o, void *sample) {
     u8 r = 0;
 
     if (o == q->owner && sample == q->sample) {
@@ -43,7 +25,7 @@ static inline u8 owns(Q80180180 *q, O80180180 *o, void *sample) {
     return r;
 }
 
-static inline u8 voice_playing(Q80180180 *q, O80180180 *o, void *sample) {
+static inline u8 voice_playing(SoundVoice *q, FxHandle2D *o, void *sample) {
     u8 r = 0;
 
     if (o == q->owner && sample == q->sample && (q->delay != 0 || (q->ax != 0 && fn_80264810(q)))) {
@@ -52,7 +34,7 @@ static inline u8 voice_playing(Q80180180 *q, O80180180 *o, void *sample) {
     return r;
 }
 
-static inline u8 playing(O80180180 *o) {
+static inline u8 playing(FxHandle2D *o) {
     u8 r;
 
     if (o->channel) {
@@ -63,13 +45,13 @@ static inline u8 playing(O80180180 *o) {
     return r;
 }
 
-void FxHandle2D_stop(O80180180 *o) {
+void FxHandle2D_stop(FxHandle2D *o) {
     if (o->channel) {
-        if (owns(o->channel->voice, o, o->sample) && o->flags.b7) {
+        if (owns(o->channel->voice, o, o->sample) && o->active) {
             if (playing(o)) {
                 SoundVoice_Stop(o->channel->voice);
                 o->channel->priority = 0.0f;
-                o->flags.b7 = 0;
+                o->active = 0;
             }
         }
         o->channel = 0;

@@ -3,6 +3,7 @@
 /* Smoke sprite of the effect 80193aec calls "bang" (type 0x1c, set up by 80192a3c).
    full_size: size 8024d964 moves the sprite towards. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 struct V3 {
     float x, y, z;
@@ -17,7 +18,7 @@ typedef struct { u8 r, g, b, a; } C4;
 typedef struct { V3 p; u32 k; } E;
 typedef struct { E v[16]; int w[16]; C4 c[16]; u8 b[16]; } X;
 typedef struct { X *x0; char p4[2]; u16 h6; } H;
-typedef struct { V3 p; u32 xc; V3 q; float full_size; } O;
+typedef struct { V3 p; SpriteRef sprite; V3 q; float full_size; } O;
 typedef struct { V3 a; float pad; } GA;
 extern "C" GA D_80448868;
 extern "C" V3 D_80448878;
@@ -29,12 +30,11 @@ static inline void lerp(V3 *out, const V3 *a, const V3 *b, float t) { const V3 &
 void BangSmoke_Start(O *o, const V3 *v, const V3 *p, u32 k, const C4 *c, void *q) {
     H *h;
     float r;
-    o->xc &= 0x3fffffff;
-    o->xc |= 0x80000000;
-    h = (H *)((o->xc & 0x3fffffff) | 0x80000000);
+    SPRITE_REF_RESET_LIVE(o->sprite);
+    h = SPRITE_REF_GET_LIVE(H, o->sprite);
     r = Rng_float(&sda_m6630);
     lerp(&o->q, &D_80448868.a, &D_80448878, r);
-    o->xc &= ~0x40000000;
+    SPRITE_REF_CLEAR_USED(o->sprite);
     o->p.x = p->x;
     o->p.y = p->y;
     o->p.z = p->z;

@@ -11,7 +11,7 @@ struct UserList { LadderUser *data; u32 size; u32 count; };
 struct Ladder {
     char p0[0xa4];
     UserList users;
-    int xb0;
+    char *text;
     Bits flagsb4;
 };
 extern "C" u8 Ent_LADDER_move_user(Ladder *, Character *);    /* did it leave the list */

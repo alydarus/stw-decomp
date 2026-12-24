@@ -21,8 +21,8 @@ struct CharacterOrder : C2 {
     }
 };
 struct D_80314324 : CharacterOrder {
-    int x54, x58;
+    int x54; char *use_text;
     virtual void f4();
-    D_80314324(int a, int b);
+    D_80314324(int a, char *text);
 };
-D_80314324::D_80314324(int a, int b) { x54 = a; x58 = b; }
+D_80314324::D_80314324(int a, char *text) { x54 = a; use_text = text; }

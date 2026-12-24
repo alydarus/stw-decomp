@@ -6,7 +6,7 @@
 /* class, field and helper names are guesses from use; names and comments with an address come from the DOL */
 typedef float f32;
 struct Target;
-struct FxHandle { int x0; void *effect; };
+#include "include/sound.h"
 /* vtable 803123c4 */
 struct Order_803123c4 {
     char p0[0x20];

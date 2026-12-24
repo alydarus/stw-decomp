@@ -22,13 +22,7 @@ struct V4 {
 
 struct Fighter;
 
-struct Effect {
-    u32 x00;
-    u32 x04;
-    u8 flags;
-    u8 pad09[3];
-    void *x0c;
-};
+#include "include/sound.h"
 
 struct Light {
     char p0[0x24];
@@ -61,7 +55,7 @@ struct Pickup {
     int light;
     u16 timer;
     u16 duration;
-    Effect effect;
+    FxHandle effect;
 };
 
 extern "C" {
@@ -72,7 +66,7 @@ void SoundSystem_PlayAt(int, V4 *, int);
 void Entity_trigger_target(Pickup *, Fighter *);
 void SpriteEffectsManager_StartDustShrinePower(void *, V4 *);
 void SpriteEffectsManager_StartImpactShrinePower(void *, const V4 &);
-void FxHandle_stop(Effect *);
+void FxHandle_stop(FxHandle *);
 void Ent_SHRINE_SetUsedUp(Pickup *);
 int EntityManager_spawn_pickup(char *, Pickup *, const V4 &, int, int, Fighter *, u8, int, const V4 *);
 void ShrineEffect_SetStrength(Light *, int);
@@ -84,7 +78,7 @@ static inline void collect(Pickup *pk, Fighter *who) {
     V4 up(0.0f, 1.0f, 0.0f);
     SpriteEffectsManager_StartImpactShrinePower(sda_m6a54, pk->pos + up);
     SoundSystem_PlayAt(0x3f, &pk->pos, 0);
-    if (pk->effect.x04) FxHandle_stop(&pk->effect);
+    if (pk->effect.def) FxHandle_stop(&pk->effect);
     Ent_SHRINE_SetUsedUp(pk);
 }
 

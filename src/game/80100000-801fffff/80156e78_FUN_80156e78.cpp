@@ -1,6 +1,7 @@
 /* 80156e78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Stop__8EffectE7Fv */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -21,42 +22,23 @@ struct Effect {    /* vtable 0x803250D4 */
     virtual u8 IsPlaying();
     Effect *next;
 };
-struct Handle;
 /* one of the voices at 0x80449aa0 .. 0x80449e64, see 0x80263f98 */
-struct Voice {
-    void *x0;       /* parameter block, 0: silent */
-    char p4[0x74];
-    Handle *user;
-    f32 volumeStep;
-    u16 steps;      /* left of the fade */
-    u16 x82;
-    u32 key;
-    bool IsUsedBy(Handle *h, u32 k);
-};
-struct Channel { Voice *voice; };
-struct Handle {
-    u32 key;
-    int x4;
-    u8 active : 1;
-    Channel *channel;
-    bool IsPlaying();
-};
-extern "C" u8 fn_80264810(Voice *);
-extern "C" void FxHandle_stop(Handle *);    /* stops the sound and frees the handle */
-inline bool Voice::IsUsedBy(Handle *h, u32 k) {
-    return h == user && k == key && (x82 != 0 || (x0 != 0 && fn_80264810(this)));
+extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" void FxHandle_stop(FxHandle *);    /* stops the sound and frees the handle */
+inline bool IsUsedBy(SoundVoice *v, FxHandle *h, void *sample) {
+    return h == v->owner && sample == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v)));
 }
-inline bool Handle::IsPlaying() {
-    if (!active) return false;
-    return channel ? channel->voice->IsUsedBy(this, key) : false;
+inline bool HandlePlays(FxHandle *h) {
+    if (!h->active) return false;
+    return h->channel ? IsUsedBy(h->channel->voice, h, h->sample) : false;
 }
 struct EffectE7 : Effect {    /* vtable 0x80324FBC */
-    Handle handle;
+    FxHandle handle;
     int value;
     virtual ~EffectE7();
     virtual void Stop();
 };
 void EffectE7::Stop() {
-    if (handle.IsPlaying()) FxHandle_stop(&handle);
+    if (HandlePlays(&handle)) FxHandle_stop(&handle);
     if (next) next->Stop();
 }

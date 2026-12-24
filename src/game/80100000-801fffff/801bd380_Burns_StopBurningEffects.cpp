@@ -42,7 +42,7 @@ struct Burns {
             e->sound = -1;
         }
         e->who->flags239.b6 = 0;
-        if (e->flame.obj) FxHandle_stop(&e->flame);
+        if (e->flame.def) FxHandle_stop(&e->flame);
     }
 };
 extern "C" void Burns_StopBurningEffects(Burns *t, Burn *e) { t->stopE(e, 1); }

@@ -31,23 +31,7 @@ struct T_803a7ed0 {
     u8 x2b;
 };
 
-struct T_f0_c {
-    u32 x0;
-    u8 gap4[0x74];
-    void *link;
-    u8 gap7c[6];
-    u16 active;
-    u32 id;
-};
-
-struct S_f0 {
-    u32 sample;    /* 801806ac */
-    void *def;
-    u8 active : 1;
-    u8 x8_rest : 7;
-    u8 gap9[3];
-    T_f0_c **channel;
-};
+#include "include/sound.h"
 
 struct T_20 {
     u8 gap0[0x14];
@@ -78,7 +62,7 @@ struct O_80037ec8 {
     f32 x94;
     u8 gap98[0x24];
     u8 push_counter[0x34];
-    S_f0 turn_sound;
+    FxHandle turn_sound;
 };
 
 extern "C" {
@@ -90,10 +74,10 @@ f32 CameraStick_FifthPowerCurve(f32 v, f32 power);
 f32 fabsf_ptr(f32 *v);
 void Update__11PushCounterFf(void *rumble, f32 amount);
 void *SoundTables_Pick(int id, int flags);
-void fn_801806ac(S_f0 *h, void *sound);
-u8 fn_80264810(T_f0_c *s);
-void FxHandle_stop(S_f0 *h);
-void FxHandle_play(S_f0 *h, Point4 *at);
+void fn_801806ac(FxHandle *h, void *sound);
+u8 fn_80264810(SoundVoice *s);
+void FxHandle_stop(FxHandle *h);
+void FxHandle_play(FxHandle *h, Point4 *at);
 void Ent_BALLISTA3_GetAimPoint(T_5c *cam, Point4 *out, f32 pitch, f32 yaw);
 void Ent_BALLISTA3_GetAngles(T_5c *cam, Point4 *at, f32 *pitch, f32 *yaw);
 }
@@ -114,16 +98,16 @@ static inline void keep_near(f32 *out, f32 off, f32 base)
     }
 }
 
-static inline u8 playing(S_f0 *h)
+static inline u8 playing(FxHandle *h)
 {
     if (h->active == 0)
         return 0;
     if (h->channel != 0) {
-        T_f0_c *s = *h->channel;
-        u32 serial = h->sample;
+        SoundVoice *s = h->channel->voice;
+        void *serial = h->sample;
         u8 yes = 0;
-        if (h == s->link && serial == s->id) {
-            if (s->active != 0 || (s->x0 != 0 && fn_80264810(s)))
+        if (h == s->owner && serial == s->sample) {
+            if (s->delay != 0 || (s->ax != 0 && fn_80264810(s)))
                 yes = 1;
         }
         return yes;

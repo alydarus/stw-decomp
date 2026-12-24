@@ -15,6 +15,7 @@
    time: 8024d0d8 adds the step to it. alpha_scale: 8024d4c4 multiplies the speed by it for the alpha. end_size: size
    8024d4c4 gives a sprite as it slows down. corner and extent: the box 8024ca60 makes. */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 
 extern "C" double cos(double x);
 extern "C" double sin(double x);
@@ -41,8 +42,8 @@ struct C4 { u8 r, g, b, a; };
 struct Em;
 struct Pt {
     V3 v;
-    u32 xc;
-    Em *em() { return (Em *)((xc & 0x3fffffff) | 0x80000000); }
+    SpriteRef sprite;
+    Em *em() { return SPRITE_REF_GET_LIVE(Em, sprite); }
 };
 struct P { V4 corner; V3 extent; };
 struct S {

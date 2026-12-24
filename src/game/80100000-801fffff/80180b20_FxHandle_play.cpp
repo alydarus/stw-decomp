@@ -36,7 +36,6 @@ static inline float Sqrt(float x) {
         return x;
     }
 }
-struct Bits { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; };
 struct Vec4 {
     float x, y, z, w;
     Vec4() {}
@@ -56,80 +55,30 @@ struct Matrix {
     float m[4][4];
     Vec4 Position() const { return Vec4(m[0][3], m[1][3], m[2][3]); }
 };
-struct Sound;
-struct Sample;    /* sound table entry and rate, see 8026488c */
-struct Voice {
-    char p0[0x48];
-    Vec4 position;
-    int flags;
-    float volume;
-    char p60[4];
-    float pitch;
-    float doppler;
-    char p6c[4];
-    float min_distance;
-    float range;
-    Sound *owner;
-    char p7c[0x82 - 0x7c];
-    short delay;    /* frames until the start */
-    Sample *sample;
-};
-struct Channel { Voice *voice; float x4; float priority; };    /* 8015f37c gives up the one of least priority */
-template <class T> struct List {
-    struct Node { T value; Node *prev; Node *next; };
-    Node *head;
-    T At(int k) const {
-        Node *n = head;
-        int i = 0;
-        for (; n; n = n->next) {
-            if (i == k) return n->value;
-            i++;
-        }
-        return 0;
-    }
-};
+#define SOUND_VEC Vec4
+#include "include/sound.h"
 extern char sda_m6630;
 extern "C" int Rng_int(void *, int);
-struct Range {
-    float low, high;
-};
-/* names: SoundDef3D_Init 8018027c with the values of the script parser 801841fc */
-/* what a sound is made from; the ranges are picked from at random */
-struct SoundDef {
-    List<Sample *> samples;
-    char p4[4];
-    u8 sampleCount;
-    char p9;
-    u8 chance;
-    char pb;
-    float rangeSquared;
-    float minDistance;
-    float delay;
-    float doppler;
-    int flags;
-    float priority;
-    float falloff;
-    Range pitch;
-    Range volume;
-    Sample *Pick() const { return samples.At(Rng_int(&sda_m6630, sampleCount - 1)); }
-};
-struct Sound {
-    Sample *sample;
-    SoundDef *def;
-    Bits x8;
-    char p9[3];
-    Channel *channel;
-};
 extern u8 sda_m6cbd;
 extern Matrix D_8044ac18;
 extern "C" {
 int Rng_percent(void *);
 float Rng_float(void *);
-void SoundVoice_ApplyLevel(Voice *);
-Channel *SoundVoices_Claim3D(float);
-void SoundVoice_Play(Voice *, Sample *);
-void FxHandle_play(Sound *s, const Vec4 *position);
+void SoundVoice_ApplyLevel(SoundVoice *);
+SoundChannel3D *SoundVoices_Claim3D(float);
+void SoundVoice_Play(SoundVoice *, void *);
+void FxHandle_play(FxHandle *s, const Vec4 *position);
 }
+/* one of the samples of a definition */
+static inline void *Nth(SampleNode *s, int n) {
+    int i = 0;
+    for (; s; s = s->next) {
+        if (i == n) return s->sample;
+        i++;
+    }
+    return 0;
+}
+static inline void *Pick(const SoundDef3D *def) { return Nth(def->first, Rng_int(&sda_m6630, def->samples - 1)); }
 static inline int RoundToInt(float q) { return q >= 0.0f ? (int)(q + 0.5f) : (int)(q - 0.5f); }
 /* from the camera to a place */
 static inline float Distance(const Vec4 *to) { return D_8044ac18.Position().DistanceTo(*to); }
@@ -140,21 +89,21 @@ static inline u8 Chance(u8 percent) {
     else yes = 0;
     return yes;
 }
-static inline u8 StillPlays(Sound *s, const Sample *sample) {
-    Voice *voice = s->channel->voice;
+static inline u8 StillPlays(FxHandle *s, const void *sample) {
+    SoundVoice *voice = s->channel->voice;
     u8 is = 0;
     if (s == voice->owner && sample == voice->sample) is = 1;
     return is;
 }
 /* starts the sound at a place, or moves it there when it still plays */
-void FxHandle_play(Sound *s, const Vec4 *position) {
+void FxHandle_play(FxHandle *s, const Vec4 *position) {
     if (sda_m6cbd && s->def) {
-        if (D_8044ac18.Position().DistanceSqTo(*position) < s->def->rangeSquared) {
+        if (D_8044ac18.Position().DistanceSqTo(*position) < s->def->range_squared) {
             if (Chance(s->def->chance)) {
                 u8 fresh;
-                Voice *voice = 0;
+                SoundVoice *voice = 0;
                 float priority;
-                s->sample = s->def->Pick();
+                s->sample = Pick(s->def);
                 if (0.0f != s->def->falloff) priority = s->def->priority - s->def->falloff * Distance(position);
                 else priority = s->def->priority;
                 if (s->channel) {
@@ -175,37 +124,37 @@ void FxHandle_play(Sound *s, const Vec4 *position) {
                     if (fresh) {
                         float none = 0.0f;
                         voice->doppler = s->def->doppler;
-                        voice->min_distance = s->def->minDistance;
-                        voice->range = Sqrt(s->def->rangeSquared);
+                        voice->min_distance = s->def->min_distance;
+                        voice->range = Sqrt(s->def->range_squared);
                         voice->flags = s->def->flags;
                         SoundVoice_ApplyLevel(voice);
                         voice->delay = RoundToInt(s->def->delay);
-                        if (s->def->pitch.low == none && s->def->pitch.high == none) voice->pitch = none;
+                        if (s->def->pitch_low == none && s->def->pitch_high == none) voice->pitch = none;
                         else {
-                            float span = s->def->pitch.high - s->def->pitch.low;
+                            float span = s->def->pitch_high - s->def->pitch_low;
                             span *= Rng_float(&sda_m6630);
-                            voice->pitch = s->def->pitch.low + span;
+                            voice->pitch = s->def->pitch_low + span;
                         }
-                        if (s->def->volume.low == none) {
-                            voice->volume = s->def->volume.high;
+                        if (s->def->volume_low == none) {
+                            voice->volume = s->def->volume;
                             SoundVoice_ApplyLevel(voice);
                         } else {
                             {
-                                float span = s->def->volume.high - s->def->volume.low;
+                                float span = s->def->volume - s->def->volume_low;
                                 span *= Rng_float(&sda_m6630);
-                                voice->volume = s->def->volume.low + span;
+                                voice->volume = s->def->volume_low + span;
                             }
                             SoundVoice_ApplyLevel(voice);
                         }
                     }
-                    voice->position = *position;
+                    voice->place = *position;
                     voice->sample = s->sample;
                     voice->owner = s;
                     SoundVoice_Play(voice, voice->sample);
-                    s->x8.b0 = 1;
+                    s->active = 1;
                 }
             }
         }
-        s->x8.b0 = 1;
+        s->active = 1;
     }
 }

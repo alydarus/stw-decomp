@@ -2,7 +2,7 @@
 /* Fields as in 8017ba2c, 8017c1a8 and 8017cd40. hit_time: the shot cannot hit while it is below 0. */
 #include "match/ctx.h"
 typedef struct Vec4 { f32 x, y, z, w; } Vec4;
-typedef struct Sound { u32 id; void *def; u8 flags; void *stream; } Sound;    /* 8018072c */
+#include "include/sound.h"
 typedef struct Shot {
     Vec4 pos;
     Vec4 vel;
@@ -13,12 +13,12 @@ typedef struct Shot {
     u8 ready : 1, flying : 1, b2 : 1, b3 : 1, deflected : 1, b5 : 3;
     char p31[0x38 - 0x31];
     s32 effect;
-    Sound sound;
+    FxHandle sound;
 } Shot;
 extern char *sda13_m69c0;
 extern char D_803AF484[];
-void fn_801806ac(Sound *, void *);
-void FxHandle_play(Sound *, const Vec4 *);
+void fn_801806ac(FxHandle *, void *);
+void FxHandle_play(FxHandle *, const Vec4 *);
 void *SoundEvents_PickSound(char *, int);
 s32 PriestessesAttacking_Start(void *, Shot *);
 

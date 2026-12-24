@@ -1,6 +1,7 @@
 /* 8015c424 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundStreams_Update */
 //CPP
 #include "match/ctx.h"
+#include "include/sound.h"
 
 extern "C" {
 /* SoundStreams_Update: once per frame, for the five sound streams (0/1 = music slots m6d9c/m6d8c,
@@ -24,18 +25,7 @@ struct V4 {
 };
 typedef V4 Pos;
 
-
-typedef struct Snd {            /* low-level voice */
-    u32 ax;                     /* its AX voice, 0: silent */
-    char p4[0x58];
-    f32 volume;
-    char p60[0x22];
-    u16 delay;
-    int state;
-    void *sample;
-} Snd;
-
-typedef struct H { Snd *voice; } H;
+typedef struct H { SoundStream *voice; } H;
 
 typedef struct S {              /* stream slot */
     H *q;
@@ -43,7 +33,7 @@ typedef struct S {              /* stream slot */
     void *sample2D;             /* the variant that plays: SoundTrigger2D (8017ec84), */
     void *sample;               /* MusicTrack and SoundTrigger */
     f32 priority;
-    f32 volume3D;               /* at the place itself */
+    f32 trigger_priority;               /* at the place itself */
     f32 track_volume;           /* current volume */
     f32 track_full_volume;      /* start volume */
     f32 track_fade_out;         /* fade time to the stop; +0x28 is the one at the start (8017ec84) */
@@ -55,23 +45,9 @@ typedef struct S {              /* stream slot */
     f32 stream_fade_out;
 } S;
 
-typedef struct Cue {            /* returned by the request object */
-    u32 x0;                     /* cue id */
-    u8 isnew : 1;               /* cue changed */
-    u8 force : 1;               /* retrigger */
-    u8 loop : 1;
-    u8 nofade : 1;
-    u8 f4 : 4;
-    char p5[7];
-    u32 sound;                  /* 8015e46c */
-    char p10[0xc];
-    f32 volume;                 /* volume */
-    f32 falloff;                /* roll-off */
-} Cue;
-
 struct Req {
     virtual void v8();
-    virtual Cue *info();
+    virtual SoundRecord *info();
 };
 
 typedef struct Fade { u8 on; int ch; u32 steps; f32 target; } Fade;
@@ -103,27 +79,27 @@ extern V4 D_803a90bc[5];
 extern Req *D_803a910c[5];
 extern f32 D_803a9268[5];       /* volume now */
 extern u32 D_803a9240[5];       /* last cue id */
-extern u32 D_803a9254[5];       /* last cue xc */
-extern Cue *D_803a9218[5];
+extern void *D_803a9254[5];     /* sound of the last cue */
+extern SoundRecord *D_803a9218[5];
 extern Req *D_803a922c[5];
 extern f32 D_803a9290[5];
 extern f32 D_804782E0[16];      /* sqrt fallback */
 
-extern bool fn_80264810(Snd *s);
+extern bool fn_80264810(SoundStream *s);
 extern void SoundTrigger_Update(S *s, Pos *p);
 extern u32 __cvt_fp2unsigned(f32 x);
 extern void SoundLevel_Apply(Mix *m);
-extern bool MusicStream_IsPreparing(Snd *s);
-extern bool MusicStream_IsPlaying(Snd *s, void *id);
-extern f32 MusicStream_GetVolume(Snd *s);
-extern void MusicStream_FadeTo(Snd *s, f32 v, f32 t);
-extern void FadeTo__5VoiceFff(Snd *s, f32 v, f32 t);
-extern void SlideVolumeTo__5VoiceFff(Snd *s, f32 v, f32 t);
+extern bool MusicStream_IsPreparing(SoundStream *s);
+extern bool MusicStream_IsPlaying(SoundStream *s, void *id);
+extern f32 MusicStream_GetVolume(SoundStream *s);
+extern void MusicStream_FadeTo(SoundStream *s, f32 v, f32 t);
+extern void FadeTo__5VoiceFff(SoundStream *s, f32 v, f32 t);
+extern void SlideVolumeTo__5VoiceFff(SoundStream *s, f32 v, f32 t);
 extern void MusicTrack_Stop(S *s);
 extern void SoundTrigger_Stop(S *s);
 extern void SoundTrigger2D_Stop(S *s);
 extern int Rng_int(R *r, int n);
-extern void MusicStream_SetVolume(Snd *s, f32 v);
+extern void MusicStream_SetVolume(SoundStream *s, f32 v);
 extern void MusicTrack_Prepare(S *s, f32 t);
 extern void SoundStreams_Play(u32 id, int slot, V4 *pos);
 
@@ -167,11 +143,11 @@ static inline bool qplay(S *s, int cue)
 {
     bool r;
     if (s->q) {
-        Snd *v = s->q->voice;
+        SoundStream *v = s->q->voice;
         void *id;
         r = false;
         id = cue ? s->sample2D : s->sample;
-        if (id == v->sample && (v->delay != 0 || (v->ax != 0 && fn_80264810(v))))
+        if (id == v->stream && (v->delay != 0 || (v->ax != 0 && fn_80264810(v))))
             r = true;
         return r;
     }
@@ -193,7 +169,7 @@ static inline bool active(int k)
             if (sda_m6d90) return sda_m6d90->q ? false : false;
             break;
         case 2:
-            if (sda_m6d98) return sda_m6d98->q ? sda_m6d98->q->voice->state == 1 : false;
+            if (sda_m6d98) return sda_m6d98->q ? sda_m6d98->q->voice->sample == (void *)1 : false;
             break;
         case 3:
             if (sda_m6d94) return sda_m6d94->q ? false : false;
@@ -417,7 +393,7 @@ void SoundStreams_Update(void)
         }
         SoundTrigger_Update(sda_m6d94, &D_803af458);
     } else if (sda_m6d98 && (qplay(sda_m6d98, 1) ||
-                             (sda_m6d98->q ? sda_m6d98->q->voice->state == 1 : false))) {
+                             (sda_m6d98->q ? sda_m6d98->q->voice->sample == (void *)1 : false))) {
         listen = 0;
     }
     if (listen && sda_m6cc0 == 0) {
@@ -440,7 +416,7 @@ void SoundStreams_Update(void)
 
     for (i = 0; i < 5; i++) {
         Req *rq;
-        Cue *c;
+        SoundRecord *c;
         f32 vol;
         u32 change;
         u8 retrig;
@@ -448,7 +424,7 @@ void SoundStreams_Update(void)
         if (i == 3) {
             if (sda_m6d94 && qplay(sda_m6d94, 0) && sda_m6ca4)
             {
-                f32 full = sda_m6d94->volume3D;
+                f32 full = sda_m6d94->trigger_priority;
                 f32 d = camdist(&D_803af458);
                 D_803a9268[i] = full - d * sda_m6d94->falloff;
             }
@@ -458,7 +434,7 @@ void SoundStreams_Update(void)
         if (i == 4) {
             if (sda_m6d90 && (qplay(sda_m6d90, 0) || (sda_m6d90->q ? false : false)))
             {
-                f32 full = sda_m6d90->volume3D;
+                f32 full = sda_m6d90->trigger_priority;
                 f32 d = camdist(&D_803af468);
                 D_803a9268[i] = full - d * sda_m6d90->falloff;
             }
@@ -472,21 +448,21 @@ void SoundStreams_Update(void)
         c = rq->info();
         change = 0;
         if (i == 3 || i == 4)
-            vol = c->volume - camdist(&D_803a90bc[i]) * c->falloff;
+            vol = c->priority - camdist(&D_803a90bc[i]) * c->falloff;
         else
-            vol = c->volume;
+            vol = c->priority;
         if (c->force)
             change = 1;
-        if (c->isnew) {
-            if (c->x0 == D_803a9240[i]) {
-                if ((c->loop && !active(i)) || !playing(i))
+        if (c->starts) {
+            if (c->index == D_803a9240[i]) {
+                if ((c->b2 && !active(i)) || !playing(i))
                     change = 1;
             }
             if (c->sound == D_803a9254[i]) {
-                if ((c->loop && !active(i)) || !playing(i))
+                if ((c->b2 && !active(i)) || !playing(i))
                     change = 1;
             }
-            if (c->x0 != D_803a9240[i] && c->sound != D_803a9254[i])
+            if (c->index != D_803a9240[i] && c->sound != D_803a9254[i])
                 change = 1;
         }
         retrig = 0;
@@ -516,7 +492,7 @@ void SoundStreams_Update(void)
                     k = i;
                     if (i == 3 && (playing(2) || active(2)))
                         k = 2;
-                    if (curvol(k) > 0.0f && !c->nofade)
+                    if (curvol(k) > 0.0f && !c->no_fade)
                         fadeto(k, fadetime(k));
                     else
                         stopped = 1;
@@ -532,7 +508,7 @@ void SoundStreams_Update(void)
         if (stopped) {
             if (retrig)
                 stop(i);
-            if (c->isnew) {
+            if (c->starts) {
                 if (i == 3) {
                     sda_m6ca4 = sda_m6ca0;
                     D_803af458.x = D_803a90bc[i].x;
@@ -547,11 +523,11 @@ void SoundStreams_Update(void)
                     D_803af468.w = D_803a90bc[i].w;
                 }
                 if (sda_m6cf8[i] != 0)
-                    playvariant(i, c->x0);
+                    playvariant(i, c->index);
                 else
-                    SoundStreams_Play(c->x0, i, &D_803a90bc[i]);
+                    SoundStreams_Play(c->index, i, &D_803a90bc[i]);
             }
-            D_803a9240[i] = c->x0;
+            D_803a9240[i] = c->index;
             D_803a9254[i] = c->sound;
             D_803a9218[i] = c;
             D_803a9268[i] = D_803a9290[i];

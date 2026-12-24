@@ -1,5 +1,6 @@
 /* 801fe60c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Spark_init_sprites */
 #include "match/ctx.h"
+#include "include/shared/sprite_ref.h"
 /* [UNSET2] 801fe60c: pool-handle init ([UR1a] family): 32 handles (SpriteStore_AllocSprite + SpriteSheet_GetFrameRect per element), released, 32 more from c->x30,
    then x18..x30 = 0 except x24. ORIGINAL READS UNSET VALUE: x24 is stored from a never-written saved FPR (DOL stfs f31) (fix for PC port: set it). */
 typedef unsigned short u16;
@@ -9,7 +10,7 @@ typedef struct { char p[8]; T *x8; } B;
 typedef struct { char p[0xc]; u32 xc; } Q;
 typedef struct { char *x0; char p4[2]; u16 x6; } E;
 typedef struct { char p[0x14]; u16 x14; char p16[0x1c - 0x16]; char x1c[0x14]; u16 x30; } C;
-typedef struct { char p[0x44]; u32 x44; } S;
+typedef struct { char p[0x44]; SpriteRef sprite; } S;
 typedef struct { char p[0x438]; E *x438; } S2;
 typedef struct { char p[0x100]; u32 arr[1]; } Big;
 typedef struct {
@@ -33,11 +34,11 @@ void Spark_init_sprites(O *o, int a, B *b, const C *c)
     SpriteSheet_GetFrameRect(c, i & 3, dat(ent(b, hs[i])));
   }
   for (i = 0; i < 32; i++) {
-    u32 v = (u32)ent(b, hs[i]);
+    SpriteRef v = SPRITE_REF_FROM(ent(b, hs[i]));
     S *r = (S *)((char *)o + i * 16);
-    r->x44 = v;
-    ((Q *)((E *)(r->x44 & ~0x40000000))->x0)[((E *)(r->x44 & ~0x40000000))->x6].xc = 0xffffffff;
-    r->x44 &= ~0x40000000;
+    r->sprite = v;
+    ((Q *)SPRITE_REF_GET(E, r->sprite)->x0)[SPRITE_REF_GET(E, r->sprite)->x6].xc = 0xffffffff;
+    SPRITE_REF_CLEAR_USED(r->sprite);
   }
   h = c->x30;
   for (i = 0; i < 32; i++) {

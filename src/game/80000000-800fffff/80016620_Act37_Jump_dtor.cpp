@@ -10,9 +10,9 @@ typedef unsigned int u32;
 typedef float f32;
 struct AnimEntry { char p0[8]; f32 length; char pc[0x25]; u8 impactFrame; };
 struct Skeleton { char p0[0xc]; AnimEntry *entries[388]; };
-struct FxHandle;
+#include "include/sound.h"
 extern "C" void FxHandle_stop(FxHandle *);
-struct FxHandle { int x0; void *effect; void Stop() { if (effect) FxHandle_stop(this); } };
+static inline void Stop(FxHandle *h) { if (h->def) FxHandle_stop(h); }
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
     void SetProgressB3(bool on) {
@@ -31,7 +31,7 @@ struct Act37_Jump : Activity {    /* vtable 0x803117E0 */
     virtual ~Act37_Jump();
 };
 Act37_Jump::~Act37_Jump() {
-    fx.Stop();
+    Stop(&fx);
     ((CharacterFns *)owner)->EndLock();
     owner->flags234.b0 = 0;
     ((CharacterFns *)owner)->SetProgressB3(false);

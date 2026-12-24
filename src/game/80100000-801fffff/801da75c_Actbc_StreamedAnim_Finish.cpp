@@ -6,7 +6,7 @@ extern void *D_803cc944[];
 extern "C" void SetMoveGoal__8ActivityFRC4Vec4(void *, V4 *);
 struct Skel { char p0[0x620]; int streamed; };    /* 801da984 keeps the cutscene track table there */
 struct Actbc_StreamedAnim : Activity {
-    u32 slot; char p14[0x23 - 0x14]; u8 x23, x24, x25, x26, x27; float x28;
+    u32 slot; char p14[0x23 - 0x14]; u8 finished, had_flags234_b0, had_flags236_b6, had_flags236_b5, had_flags5d0_b3; float start_yaw;
     virtual void d0();
     void Finish();
 };
@@ -14,9 +14,9 @@ void Actbc_StreamedAnim::Finish() {
     if (slot != 0xffffffff) {
         D_803cc944[slot] = 0;
         slot = 0xffffffff;
-        if (x27 == 0) owner->flags5d0.b3 = 0;
+        if (had_flags5d0_b3 == 0) owner->flags5d0.b3 = 0;
     }
-    x23 = 1;
+    finished = 1;
     ((BF *)this)->f6 = 1;
     ((Skel *)((char *)owner->anim.skeleton))->streamed = 0;
     {
@@ -36,18 +36,18 @@ void Actbc_StreamedAnim::Finish() {
         v.y += 0.1f;
         SetMoveGoal__8ActivityFRC4Vec4(this, &v);
     }
-    if (x24 == 0) {
+    if (had_flags234_b0 == 0) {
         owner->flags234.b0 = 0;
     } else {
         Character *p = owner;
         p->flags234.b0 = 1;
         p->hang_time = 0;
     }
-    if (x25 == 0) owner->flags236.b6 = 0; else owner->flags236.b6 = 1;
-    if (x26 == 0) owner->flags236.b5 = 0; else owner->flags236.b5 = 1;
+    if (had_flags236_b6 == 0) owner->flags236.b6 = 0; else owner->flags236.b6 = 1;
+    if (had_flags236_b5 == 0) owner->flags236.b5 = 0; else owner->flags236.b5 = 1;
     {
         Character *p = owner;
-        float s = x28;
+        float s = start_yaw;
         if (p->yaw != s) {
             p->yaw_changed = 1;
         }

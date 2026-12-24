@@ -6,25 +6,10 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
-
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct X {
-void *stream;
-char p4[0x78 - 4];
-void *owner;
-char p7c[0x82 - 0x7c];
-u16 busy;
-unsigned int handle;
-};
-struct Hd {
-unsigned int id;
-void *p;
-Bits8 f;
-char pad[3];
-X **x;
-};
+#include "include/sound.h"
 struct Ctl {
 virtual void c0();
 virtual void c1();
@@ -90,25 +75,25 @@ f32 step;
 char p8[8];
 };
 extern "C" {
-u8 fn_80264810(X *);
-void FxHandle_update(Hd *, void *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_update(FxHandle *, void *);
 double atan2(double, double);
 void Path_SetGoal(void *, V3 *, int);
 extern K D_80360434;
 }
-static inline u8 valid(Hd *t) {
+static inline u8 valid(FxHandle *t) {
     u8 r;
-    if (!t->f.b0) {
+    if (!t->active) {
         r = 0;
-    } else if (t->x) {
-        X *x;
+    } else if (t->channel) {
+        SoundVoice *x;
         void *p;
-        x = *t->x;
-        p = &t->id;
-        unsigned v = t->id;
+        x = t->channel->voice;
+        p = t;
+        void *v = t->sample;
         r = 0;
-        if (p == x->owner && v == x->handle) {
-            if (x->busy != 0 || (x->stream && fn_80264810(x))) r = 1;
+        if (p == x->owner && v == x->sample) {
+            if (x->delay != 0 || (x->ax && fn_80264810(x))) r = 1;
         }
     } else {
         r = 0;
@@ -129,14 +114,14 @@ struct Actbf_ExplosiveDeath {
     char p20[0x2c - 0x20];
     Ctl *target;
     int state;
-    Hd trail;
+    FxHandle trail;
     void run_to_target();
 };
 void Actbf_ExplosiveDeath::run_to_target() {
     Character *y;
     V3 *t;
     f32 dx, dz, d;
-    if (trail.p) {
+    if (trail.def) {
         if (valid(&trail)) FxHandle_update(&trail, (char *)&base.owner->pos.x);
     }
     y = base.owner;

@@ -6,52 +6,52 @@ inline void operator delete(void *p) { Memory_Free(p); }
 
 typedef unsigned char u8;
 typedef unsigned short u16;
-struct Node { char p[8]; Node *x8; };
-struct SoundTriggerCell { Node *x0; Node *x4; u8 x8; ~SoundTriggerCell(); };
-struct SoundDef3DCell { Node *x0; Node *x4; u8 x8; ~SoundDef3DCell(); };    /* same cell layout; SubB's array is destroyed with 80161b78 */
+#include "include/sound.h"
+struct SoundTriggerCell : SoundTableCell { ~SoundTriggerCell(); };
+struct SoundDef3DCell : SoundTableCell { ~SoundDef3DCell(); };    /* same cell layout; SubB's array is destroyed with 80161b78 */
 struct Sub {
-    u16 w, h;
-    SoundTriggerCell *c;
+    u16 rows, columns;
+    SoundTriggerCell *cells;
     ~Sub() {
         SoundTriggerCell *e;
         u16 i, j;
-        for (i = 0; i < w; i++) {
-            for (j = 0; j < h; j++) {
-                e = &c[j + i * h];
-                while (e->x0) {
-                    e->x4 = e->x0->x8;
-                    delete e->x0;
-                    e->x0 = e->x4;
+        for (i = 0; i < rows; i++) {
+            for (j = 0; j < columns; j++) {
+                e = &cells[j + i * columns];
+                while (e->first) {
+                    e->last = e->first->next;
+                    delete e->first;
+                    e->first = e->last;
                 }
-                e->x0 = 0;
-                e->x4 = 0;
-                e->x8 = 0;
+                e->first = 0;
+                e->last = 0;
+                e->count = 0;
             }
         }
-        delete[] c;
+        delete[] cells;
     }
 };
 struct SubB {
-    u16 w, h;
-    SoundDef3DCell *c;
+    u16 rows, columns;
+    SoundDef3DCell *cells;
     ~SubB() {
         u16 i;
         u16 j;
         SoundDef3DCell *e;
-        for (i = 0; i < w; i++) {
-            for (j = 0; j < h; j++) {
-                e = &c[j + i * h];
-                while (e->x0) {
-                    e->x4 = e->x0->x8;
-                    delete e->x0;
-                    e->x0 = e->x4;
+        for (i = 0; i < rows; i++) {
+            for (j = 0; j < columns; j++) {
+                e = &cells[j + i * columns];
+                while (e->first) {
+                    e->last = e->first->next;
+                    delete e->first;
+                    e->first = e->last;
                 }
-                e->x0 = 0;
-                e->x4 = 0;
-                e->x8 = 0;
+                e->first = 0;
+                e->last = 0;
+                e->count = 0;
             }
         }
-        delete[] c;
+        delete[] cells;
     }
 };
 struct Grid { SubB a; Sub b; ~Grid(); };

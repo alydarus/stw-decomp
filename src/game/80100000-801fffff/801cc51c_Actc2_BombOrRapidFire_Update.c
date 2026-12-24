@@ -6,9 +6,9 @@
 #include "include/shared/character.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct { char p[8]; float x8; char pc[0x31 - 0xc]; u8 release_frame, x32; } P;
+typedef struct { char p[8]; float x8; char pc[0x31 - 0xc]; u8 frames_to_impact, start_pain; } P;
 typedef struct Skeleton { char p[0xc]; P *arr[1]; } Skeleton;
-typedef struct { ActivityData base; Character *target; unsigned int target_uid; int x18; char p1c[4]; float x20; char p24; Bits8 f25; } O;
+typedef struct { ActivityData base; Character *target; unsigned int target_uid; int phase; char p1c[4]; float held_time; char p24; Bits8 f25; } O;
 typedef struct { float now, step; char p8[8]; } DT;
 extern DT D_80360434;
 extern char D_803d5988[];
@@ -29,7 +29,7 @@ static inline void setA(Character *a, int id, u32 n, float sp, u8 loop) {
 }
 void Actc2_BombOrRapidFire_Update(O *o) {
     if (o->target && o->target_uid != o->target->uid) o->target = 0;
-    switch (o->x18) {
+    switch (o->phase) {
     case 0:
         break;
     case 2:
@@ -49,10 +49,10 @@ void Actc2_BombOrRapidFire_Update(O *o) {
         P *p = o->base.owner->anim.skeleton->arr[o->base.owner->anim.clip_id];
         Character *a;
         u8 n;
-        o->x20 = o->x20 + D_80360434.step;
+        o->held_time = o->held_time + D_80360434.step;
         a = o->base.owner;
-        n = p->release_frame;
-        if (a->anim.time >= 0.05f * (float)n && a->anim.time >= 0.05f * (float)p->x32 && o->x20 < 2.0f) {
+        n = p->frames_to_impact;
+        if (a->anim.time >= 0.05f * (float)n && a->anim.time >= 0.05f * (float)p->start_pain && o->held_time < 2.0f) {
             int id = a->anim.clip_id;
             setA(a, id, n, 1.0f, 0);
         }

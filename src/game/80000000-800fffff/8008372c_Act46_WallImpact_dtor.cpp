@@ -17,13 +17,13 @@ struct Activity {
     virtual ~Activity();                 /* 0x80022bbc */
     void operator delete(void *) {}    /* activities live in a slot of the character, nothing is freed */
 };
-struct Sound { u32 id, started; };
-extern "C" void FxHandle_stop(Sound *);    /* stops the sound */
+#include "include/sound.h"
+extern "C" void FxHandle_stop(FxHandle *);    /* stops the sound */
 struct Act39_FallLoop : Activity {    /* vtable 0x80318234, destructor 0x8008317c */
     int x10, x14;
-    Sound sound;
+    FxHandle sound;
     virtual ~Act39_FallLoop() {
-        if (sound.started) FxHandle_stop(&sound);
+        if (sound.def) FxHandle_stop(&sound);
     }
 };
 struct Act46_WallImpact : Act39_FallLoop {    /* vtable 0x80318220 */

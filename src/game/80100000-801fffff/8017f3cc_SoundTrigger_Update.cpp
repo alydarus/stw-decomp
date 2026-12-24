@@ -26,6 +26,8 @@ struct V4 {
     V4 &operator=(const V4 &v) { x = v.x; y = v.y; z = v.z; w = v.w; return *this; }
 };
 struct Cam { char p0[0xc]; f32 x; char p10[0xc]; f32 y; char p20[0xc]; f32 z; };
+#define SOUND_VEC V4
+#include "include/sound.h"
 static inline void cam_pos(V3 *o, const Cam *c) { o->x = c->x; o->y = c->y; o->z = c->z; }
 static inline void sub(V4 *o, const V3 *a, const V4 *b)
 {
@@ -43,46 +45,39 @@ static inline f32 len2(const V4 *v)
     f32 zz = v->z * v->z;
     return xx + yy + zz;
 }
-struct Ent { void *data; char p4[0x48 - 4]; V4 at; char p58[0x82 - 0x58]; u16 delay; char p84[4]; u32 id; };
-struct Link { Ent *ent; f32 dist; };
-struct Track {
-    Link *link; char p4; u8 b0 : 1, b1 : 1, b2 : 6; u8 on; char p7[0x10 - 7]; u32 id; int type; f32 range;
-    char p1c[0x2c - 0x1c]; f32 scale; int flags;
-    char p34[0xc]; f32 x40;
-};
 extern "C" {
 extern Cam D_8044ac18;
 extern u8 sda_m6cbd;
-u8 fn_80264810(Ent *e);
-void Play__12SoundTriggerFRC6Vectori(Track *, const V4 *, int);
-void SoundTrigger_Update(Track *t, const V4 *p);
+u8 fn_80264810(SoundStream *e);
+void Play__12SoundTriggerFRC6Vectori(SoundTrigger *, const V4 *, int);
+void SoundTrigger_Update(SoundTrigger *t, const V4 *p);
 }
-void SoundTrigger_Update(Track *t, const V4 *p)
+void SoundTrigger_Update(SoundTrigger *t, const V4 *p)
 {
     if (!sda_m6cbd)
         return;
-    if (!t->on)
+    if (!t->samples)
         return;
-    if (t->link) {
-        Ent *e = t->link->ent;
+    if (t->channel) {
+        SoundStream *e = t->channel->voice;
         bool ok = false;
-        if (t->id == e->id && (e->delay != 0 || (e->data && fn_80264810(e))))
+        if (t->sample == e->stream && (e->delay != 0 || (e->ax && fn_80264810(e))))
             ok = true;
         if (ok) {
-            if (t->scale != 0.0f) {
+            if (t->falloff != 0.0f) {
                 V3 cv;
                 V4 dv;
                 V3 *c = &cv;
                 V4 *d = &dv;
                 cam_pos(c, &D_8044ac18);
                 sub(d, c, p);
-                t->link->dist = t->range - t->scale * sqrtf(len2(d));
+                t->channel->priority = t->priority - t->falloff * sqrtf(len2(d));
             }
-            e->at = *p;
+            e->place = *p;
         } else {
-            t->link = 0;
+            t->channel = 0;
         }
-    } else if (t->b1 && (t->flags & 0x10000) && (t->flags & 0x100)) {
-        Play__12SoundTriggerFRC6Vectori(t, p, t->type);
+    } else if (t->started && (t->flags & 0x10000) && (t->flags & 0x100)) {
+        Play__12SoundTriggerFRC6Vectori(t, p, t->group);
     }
 }

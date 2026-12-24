@@ -6,42 +6,40 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct Snd Snd;
-typedef struct V { void *x0; char p4[0x78 - 4]; Snd *link; char p7c[0x82 - 0x7c]; u16 active; u32 id; } V;
-struct Snd { u32 x0; u32 x4; Bits8 x8; char p9[3]; V **xc; };
+#include "include/sound.h"
 typedef struct Pad { Bits8 x0; char p1[11]; } Pad;
 extern Pad D_80385970[4];
 extern Pad D_80385940[4];
 typedef struct Q { int *x0; int x4; } Q;
 typedef struct PowerState { char p[0x1d]; u8 guard; } PowerState;
 typedef struct O {
-    char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; Q **pad; char p5c[0x77 - 0x5c]; u8 power_armed; Snd s78, s88, s98;
+    char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; Q **pad; char p5c[0x77 - 0x5c]; u8 power_armed; FxHandle s78, s88, s98;
     char pa8[0xb8 - 0xa8]; Bits8 flags_b8;
 } O;
 extern u8 PowerState_is_rage_full(PowerState *);
 extern void PowerState_start_guard(PowerState *);
 extern u8 Pad_PowerButtonHeld(int);
 extern u8 PlayerProgress_IsWeaponEnabled(void *, int);
-extern u8 fn_80264810(V *);
+extern u8 fn_80264810(SoundVoice *);
 extern void SoundSystem_PlayAt(int, void *, int);
-extern void FxHandle_play(Snd *, void *);
-extern void FxHandle_stop(Snd *);
-extern void FxHandle2D_play(Snd *);
-extern void FxHandle_update(Snd *, void *);
-static inline u8 vok(Snd *s) {
-    if (s->xc) {
-        V *v = *s->xc;
-        u32 id = s->x0;
+extern void FxHandle_play(FxHandle *, void *);
+extern void FxHandle_stop(FxHandle *);
+extern void FxHandle2D_play(FxHandle *);
+extern void FxHandle_update(FxHandle *, void *);
+static inline u8 vok(FxHandle *s) {
+    if (s->channel) {
+        SoundVoice *v = s->channel->voice;
+        void *id = s->sample;
         u8 r = 0;
-        if (s == v->link && id == v->id) {
-            if (v->active || (v->x0 && fn_80264810(v))) r = 1;
+        if (s == v->owner && id == v->sample) {
+            if (v->delay || (v->ax && fn_80264810(v))) r = 1;
         }
         return r;
     }
     return 0;
 }
-static inline u8 playing(Snd *s) {
-    if (!s->x8.b0) return 0;
+static inline u8 playing(FxHandle *s) {
+    if (!s->active) return 0;
     return vok(s);
 }
 static inline u8 released(Q *p) {
@@ -87,7 +85,7 @@ void PlayerInput_UpdatePowerCharge(O *o) {
     }
     st = playing(&o->s78);
     if (st) FxHandle_update(&o->s78, &o->owner->pos);
-    if (o->s88.x4) FxHandle_update(&o->s88, &o->owner->pos);
+    if (o->s88.def) FxHandle_update(&o->s88, &o->owner->pos);
     {
         if (released(*o->pad)) o->flags_b8.b2 = 1;
     }

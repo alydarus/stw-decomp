@@ -7,28 +7,14 @@
 #include "match/ctx.h"
 
 struct EffectTable;
-struct Sound;
-struct Voice {
-    void *stream;
-    char p4[0x78 - 4];
-    Sound *owner;
-    char p7c[6];
-    u16 busy;
-    u32 handle;
-};
-struct Sound {
-    u32 id;
-    void *range;
-    u8 on : 1, rest : 7;
-    Voice **voice;
-};
+#include "include/sound.h"
 struct V4 { float x, y, z, w; };
 struct Projectile {
     V4 pos, vel, prev;
     Projectile *next;
     char p34[0x4c - 0x34];
-    Sound sound;
-    Sound *sound2;
+    FxHandle sound;
+    FxHandle *sound2;
     int kind;
     u8 alt : 1, b40 : 1, r64 : 3, landed : 1, r64b : 2;
     char p65[3];
@@ -46,24 +32,24 @@ extern char *sda13_m7538;
 extern "C" {
 int SpriteEffectsManager_IsValidHandle(EffectTable *, int);
 void SpriteEffectsManager_StopEffect(EffectTable *, int *, int);
-u8 fn_80264810(Voice *);
-void FxHandle_stop(Sound *);
+u8 fn_80264810(SoundVoice *);
+void FxHandle_stop(FxHandle *);
 u8 Projectile_CheckCharacters(Projectile *, void *, int);
 void Projectile_CheckWorld(Projectile *, void *);
 void GridElement_missile_triggers(void *, Projectile *);
 }
 
-static inline u8 Valid(Sound *sound)
+static inline u8 Valid(FxHandle *sound)
 {
     u8 ok;
-    if (!sound->on) {
+    if (!sound->active) {
         ok = 0;
-    } else if (sound->voice) {
-        Voice *voice = *sound->voice;
-        u32 id = sound->id;
+    } else if (sound->channel) {
+        SoundVoice *voice = sound->channel->voice;
+        void *id = sound->sample;
         ok = 0;
-        if (sound == voice->owner && id == voice->handle) {
-            if (voice->busy || (voice->stream && fn_80264810(voice)))
+        if (sound == voice->owner && id == voice->sample) {
+            if (voice->delay || (voice->ax && fn_80264810(voice)))
                 ok = 1;
         }
     } else {
@@ -74,9 +60,9 @@ static inline u8 Valid(Sound *sound)
 
 static inline void Drop(Projectile *shot)
 {
-    if (shot->sound.range && Valid(&shot->sound))
+    if (shot->sound.def && Valid(&shot->sound))
         FxHandle_stop(&shot->sound);
-    if (shot->sound2 && shot->sound2->range && Valid(shot->sound2))
+    if (shot->sound2 && shot->sound2->def && Valid(shot->sound2))
         FxHandle_stop(shot->sound2);
     shot->landed = 0;
 }

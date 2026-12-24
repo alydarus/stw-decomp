@@ -6,6 +6,7 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef signed char s8;
 typedef float f32;
+#include "include/sound.h"
 typedef struct {
     ActivityData base;
     V4 v;
@@ -16,7 +17,7 @@ typedef struct {
     int strike_count;
     s8 head_index;
     char p39[3];
-    int sound; void *sound_def;    /* handle for 8018072c */
+    FxHandle sound;
 } O;
 typedef struct { struct Bits8 b; } OB;
 extern char D_803af484[];
@@ -28,8 +29,8 @@ u8 Act94_Hydra148_try_strike(O *);
 u8 Act94_Hydra148_is_target_in_reach(O *);
 void Act94_Hydra148_end_strike(O *);
 void SoundEvents_PlayAt(char *, int, void *);
-void FxHandle_stop(int *);
-void FxHandle_play(int *, void *);
+void FxHandle_stop(FxHandle *);
+void FxHandle_play(FxHandle *, void *);
 int Rng_int(int *, int);
 static inline void setState(Character *p, int s, int n) {
     if (p->anim.flags.b0) ActorAnimView_CaptureBlendPose(&p->anim);
@@ -49,7 +50,7 @@ static inline void stop(Character *p) {
     MatrixBlock_StartClip(&p->anim, &p->anim);
 }
 static inline void attach(O *o) {
-    if (o->sound_def) {
+    if (o->sound.def) {
         FxHandle_stop(&o->sound);
         FxHandle_play(&o->sound, &o->base.owner->pos);
     }

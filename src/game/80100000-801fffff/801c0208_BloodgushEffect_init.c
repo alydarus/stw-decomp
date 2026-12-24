@@ -5,7 +5,7 @@
 #include "match/ctx.h"
 
 /* a sprite sheet: SpriteSheet_GetFrameRect 8019a8f8 divides by columns, SpriteStore_AllocSprite 8019a390 looks for the key */
-typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 x16; u16 x18; char p1a[2]; } Rec;
+typedef struct { u8 x0; char p1[3]; void *name; u16 columns; u16 rows; float cell_u; float cell_v; u16 key; u16 cell_width; u16 cell_height; char p1a[2]; } Rec;
 typedef struct { Rec *recs; u32 n; } Cfg;
 typedef struct { char p0[4]; u8 capacity; u8 used; char p6[2]; void *pool; void *item; char sprites[0x1c]; Rec sheet; } O;
 extern char *sda13_m7d60;
@@ -43,8 +43,8 @@ void BloodgushEffect_init(O *o, int key, const Cfg *cfg) {
             o->sheet.cell_u = r->cell_u;
             o->sheet.cell_v = r->cell_v;
             o->sheet.key = r->key;
-            o->sheet.x16 = r->x16;
-            o->sheet.x18 = r->x18;
+            o->sheet.cell_width = r->cell_width;
+            o->sheet.cell_height = r->cell_height;
             break;
         }
     }

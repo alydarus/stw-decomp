@@ -3,18 +3,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct Voice { char p[0x5c]; float volume; } Voice;
-typedef struct Channel { Voice *voice; } Channel;
-typedef struct S {
-    Channel *channel;
-    char p4[0x1c - 4];
-    float volume;           /* MusicTrack, SoundTrigger2D */
-    float full_volume;
-    char p24[0x34 - 0x24];
-    float stream_volume;    /* SoundTrigger */
-    float stream_full_volume;
-} S;
-typedef struct Node { S *source; int x4; struct Node *next; } Node;
+#include "include/sound.h"
+typedef struct Node { void *source; int x4; struct Node *next; } Node;
 typedef struct Ent { Node *first; int x4; u8 cnt; } Ent;
 typedef struct Tbl { u16 x0; u16 stride; Ent *e; } Tbl;
 extern u8 sda13_m6cbd;
@@ -27,25 +17,25 @@ extern Tbl sda13_m6e30;
 extern Tbl sda13_m6e18;
 extern Tbl sda13_m6e20;
 extern Tbl sda13_m6e10;
-extern S *sda13_m6d8c;
-extern S *sda13_m6d98;
-extern S *sda13_m6d94;
-extern S *sda13_m6d90;
+extern MusicTrack *sda13_m6d8c;
+extern SoundTrigger2D *sda13_m6d98;
+extern SoundTrigger *sda13_m6d94;
+extern SoundTrigger *sda13_m6d90;
 extern int sda13_m6630;
 extern struct { char p[8]; Tbl t; } D_803af484;
 extern struct { char p[0x14]; float volume2; } D_8044ab24;
 extern struct { char p[4]; float volume1; char p8[4]; float volume3; } D_803a92a4;
 extern char D_803afe30[];
 int Rng_int(int *, int);
-void MusicStream_SetVolume(Voice *, float);
-void MusicTrack_Play(S *);
-void SoundVoice_ApplyLevel(Voice *);
-void SoundTrigger2D_Play(S *);
+void MusicStream_SetVolume(struct MusicStream *, float);
+void MusicTrack_Play(MusicTrack *);
+void SoundVoice_ApplyLevel(SoundStream *);
+void SoundTrigger2D_Play(SoundTrigger2D *);
 int __cvt_fp2unsigned(float);
 void VolumeFade_Start(void *, int, int, float);
-void Play__12SoundTriggerFRC6Vectori(S *, void *, int);
+void Play__12SoundTriggerFRC6Vectori(SoundTrigger *, void *, int);
 
-static inline S *Pick(Tbl *t, int row, int col) {
+static inline void *Pick(Tbl *t, int row, int col) {
     int r = Rng_int(&sda13_m6630, *((u8 *)t->e + (row * t->stride + col) * 12 + 8) - 1);
     Node *n = t->e[row * t->stride + col].first;
     int i = 0;
@@ -66,40 +56,42 @@ static inline void Vol(void) {
 
 void SoundStreams_Play(u32 a, int b, void *c)
 {
-    S *s;
+    MusicTrack *music;
+    SoundTrigger2D *speech;
+    SoundTrigger *s;
     if (!sda13_m6cbd) return;
     switch (b) {
     case 0:
         break;
     case 1:
         if (sda13_m6cdc) {
-            s = Pick(&sda13_m6e08, a, 0);
-            sda13_m6d8c = s;
-            s->volume = s->full_volume;
-            if (s->channel) MusicStream_SetVolume(s->channel->voice, s->volume);
+            music = Pick(&sda13_m6e08, a, 0);
+            sda13_m6d8c = music;
+            music->volume = music->full_volume;
+            if (music->channel) MusicStream_SetVolume(music->channel->stream, music->volume);
             MusicTrack_Play(sda13_m6d8c);
         }
         break;
     case 2:
         if (a & 0x80000000) {
             a &= 0x7fffffff;
-            s = Pick(&sda13_m6e30, a, 0);
-            sda13_m6d98 = s;
-            s->volume = s->full_volume;
-            if (s->channel) {
-                Voice *p = s->channel->voice;
-                p->volume = s->volume;
+            speech = Pick(&sda13_m6e30, a, 0);
+            sda13_m6d98 = speech;
+            speech->volume = speech->full_volume;
+            if (speech->channel) {
+                SoundStream *p = speech->channel->voice;
+                p->volume = speech->volume;
                 SoundVoice_ApplyLevel(p);
             }
             SoundTrigger2D_Play(sda13_m6d98);
         } else {
             Vol();
-            s = Pick(&sda13_m6e18, a, 0);
-            sda13_m6d98 = s;
-            s->volume = s->full_volume;
-            if (s->channel) {
-                Voice *p = s->channel->voice;
-                p->volume = s->volume;
+            speech = Pick(&sda13_m6e18, a, 0);
+            sda13_m6d98 = speech;
+            speech->volume = speech->full_volume;
+            if (speech->channel) {
+                SoundStream *p = speech->channel->voice;
+                p->volume = speech->volume;
                 SoundVoice_ApplyLevel(p);
             }
             SoundTrigger2D_Play(sda13_m6d98);
@@ -115,10 +107,10 @@ void SoundStreams_Play(u32 a, int b, void *c)
             Vol();
         }
         s = sda13_m6d94;
-        s->stream_volume = s->stream_full_volume;
+        s->volume = s->full_volume;
         if (s->channel) {
-            Voice *p = s->channel->voice;
-            p->volume = s->stream_volume;
+            SoundStream *p = s->channel->voice;
+            p->volume = s->volume;
             SoundVoice_ApplyLevel(p);
         }
         Play__12SoundTriggerFRC6Vectori(sda13_m6d94, c, b);
@@ -126,10 +118,10 @@ void SoundStreams_Play(u32 a, int b, void *c)
     case 4:
         s = Pick(&sda13_m6e10, a, 0);
         sda13_m6d90 = s;
-        s->stream_volume = s->stream_full_volume;
+        s->volume = s->full_volume;
         if (s->channel) {
-            Voice *p = s->channel->voice;
-            p->volume = s->stream_volume;
+            SoundStream *p = s->channel->voice;
+            p->volume = s->volume;
             SoundVoice_ApplyLevel(p);
         }
         Play__12SoundTriggerFRC6Vectori(sda13_m6d90, c, b);

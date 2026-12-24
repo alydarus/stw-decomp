@@ -16,19 +16,14 @@ struct M44 {
 };
 
 struct V4 { float x, y, z, w; };
-struct Range;
-struct Sound {
-    u32 id;
-    Range *range;
-    char p8[8];
-};
+#include "include/sound.h"
 struct Projectile {
     V4 pos, vel, prev;
     Projectile *next;
     char p34[4];
     float yaw, pitch;
     char p40[0x4c - 0x40];
-    Sound sound;
+    FxHandle sound;
 };
 struct Sprite {
     char p0[8];
@@ -46,7 +41,7 @@ struct Emitter {
 };
 struct DT { float x0, x4; char p8[8]; };
 extern DT D_80360434;
-extern "C" void FxHandle_update(Sound *, const V4 *);
+extern "C" void FxHandle_update(FxHandle *, const V4 *);
 extern "C" void ProjectileEmitter_UpdateCollisions(Emitter *, int);
 extern "C" void SejanusFireballs_Move(Emitter *o) {
     float dt = D_80360434.x4;
@@ -75,7 +70,7 @@ extern "C" void SejanusFireballs_Move(Emitter *o) {
         m.m[2][3] += p->pos.z;
         o->sprites[o->used].m = m;
         o->used++;
-        if (p->sound.range) FxHandle_update(&p->sound, &p->pos);
+        if (p->sound.def) FxHandle_update(&p->sound, &p->pos);
     }
     ProjectileEmitter_UpdateCollisions(o, 1);
 }

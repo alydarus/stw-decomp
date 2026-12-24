@@ -4,7 +4,7 @@
 //CPP
 #include "match/ctx.h"
 
-
+#include "include/sound.h"
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
 typedef struct { char p[0x54]; struct F8 f54; } Q544;
 typedef struct { char p[0x77]; struct F8 f77; } Q310;
@@ -59,11 +59,7 @@ struct Actbf_ExplosiveDeath : Activity {
     char p29[3];
     VO *x2c;
     int x30;
-    int x34;
-    void *x38;
-    struct F8 f3c;
-    char p3d[3];
-    int x40;
+    FxHandle trail;
     Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s);
     virtual ~Actbf_ExplosiveDeath();
 };
@@ -77,8 +73,8 @@ void Actbf_ExplosiveDeath_join_group_21(O *);
 void Light__5BurnsFP9CharactersfPv(void *, Character *, int, f32, G *);
 f32 Rng_float(void *);
 void *SoundTables_PickCharacterSound(Character *, int);
-void fn_801806ac(int *, void *);
-void FxHandle_play(int *, void *);
+void fn_801806ac(FxHandle *, void *);
+void FxHandle_play(FxHandle *, void *);
 void ActorAnimView_CaptureBlendPose(void *);
 void MatrixBlock_StartClip(void *, void *);
 void Path_SetGoal(void *, void *, int);
@@ -96,9 +92,11 @@ static inline void setState(Character *p, int s) {
     { f32 e = 0.05f * (f32)p->anim_frame_end; p->anim_frame_err = e - p->anim_time_prev; }
     MatrixBlock_StartClip(p->anim, p->anim);
 }
-Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0), x34(0), x38(0) {
-    f3c.a0 = 0;
-    x40 = 0;
+Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Activity(a, 0xbf), target(0) {
+    trail.sample = 0;
+    trail.def = 0;
+    trail.active = 0;
+    trail.channel = 0;
     a->f30c.a0 = 1;
     a->f308.a2 = 0;
     x28 = 0;
@@ -130,8 +128,8 @@ Actbf_ExplosiveDeath::Actbf_ExplosiveDeath(Character *a, G *g, u8 f, u8 s) : Act
                 else x18 = 0.25f * Rng_float(&sda_m6630) + 0.2f;
                 x30 = 4;
             } else {
-                fn_801806ac(&x34, SoundTables_PickCharacterSound(a, 0x1e));
-                if (x38) FxHandle_play(&x34, a->pos);
+                fn_801806ac(&trail, SoundTables_PickCharacterSound(a, 0x1e));
+                if (trail.def) FxHandle_play(&trail, a->pos);
                 if (f || a->stats->m == 2) {
                     x18 = 0.5f + Rng_float(&sda_m6630);
                 } else {

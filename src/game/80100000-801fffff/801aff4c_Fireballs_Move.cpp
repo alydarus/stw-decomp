@@ -14,12 +14,13 @@ struct M {
     }
 };
 /* Names: Projectile and Emitter of 801bb320 */
-struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[0x4c - 0x34]; char sound[4]; unsigned int sound_def; };
+#include "include/sound.h"
+struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[0x4c - 0x34]; FxHandle sound; };
 struct E { char p[8]; M m; };
 struct O { char p[8]; int used; E *sprites; char p10[8]; P *list; char p1c[0xc]; float gravity; };
 struct DT { float now, step; char p8[8]; };
 extern DT D_80360434;
-extern "C" void FxHandle_update(char *, P *);
+extern "C" void FxHandle_update(FxHandle *, P *);
 extern "C" void ProjectileEmitter_UpdateCollisions(O *, int);
 extern "C" void Fireballs_Move(O *o) {
     float dt = D_80360434.step;
@@ -51,7 +52,7 @@ extern "C" void Fireballs_Move(O *o) {
         m.m[2][3] += p->z;
         o->sprites[o->used].m = m;
         o->used++;
-        if (p->sound_def) FxHandle_update(p->sound, p);
+        if (p->sound.def) FxHandle_update(&p->sound, p);
     }
     ProjectileEmitter_UpdateCollisions(o, 1);
 }

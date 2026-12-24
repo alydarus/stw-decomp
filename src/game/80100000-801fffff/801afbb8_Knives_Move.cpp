@@ -17,7 +17,8 @@ struct M {
     }
 };
 /* Names: Projectile and Emitter of 801bb320 */
-struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; char p40[0x4c - 0x40]; char sound[4]; unsigned int sound_def; };
+#include "include/sound.h"
+struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; char p40[0x4c - 0x40]; FxHandle sound; };
 struct E { char p[8]; M m; };
 struct O { char p[8]; int used; E *sprites; char p10[8]; P *list; char p1c[0xc]; float gravity; };
 struct DT { float now, step; char p8[8]; };
@@ -25,7 +26,7 @@ extern DT D_80360434;
 extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
-void FxHandle_update(char *, P *);
+void FxHandle_update(FxHandle *, P *);
 void ProjectileEmitter_UpdateCollisions(O *, int);
 double fn_802d1e80(double);
 double cos(double);
@@ -121,7 +122,7 @@ extern "C" void Knives_Move(O *o) {
         }
         o->sprites[o->used].m = m;
         o->used++;
-        if (p->sound_def) FxHandle_update(p->sound, p);
+        if (p->sound.def) FxHandle_update(&p->sound, p);
     }
     ProjectileEmitter_UpdateCollisions(o, 1);
 }

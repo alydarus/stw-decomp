@@ -24,7 +24,7 @@ typedef struct Burn {
     u16 screamIn;
     u8 flags;
     int over;
-    H flame;
+    FxHandle flame;
 } Burn;
 
 typedef struct Burns {
@@ -34,26 +34,26 @@ typedef struct Burns {
     int silent;
 } Burns;
 
-extern "C" void FxHandle_play(H *, void *);
+extern "C" void FxHandle_play(FxHandle *, void *);
 
 extern "C" void Burns_RemoveAt(Burns *burns, int *index)
 {
     Burn *burn = &burns->burn[*index];
-    if (burn->flame.obj)
+    if (burn->flame.def)
         FxHandle_stop(&burn->flame);
 
     int last;
     for (int i = *index; i < (last = burns->count - 1); i++) {
         Burn *next = &burns->burn[i + 1];
-        if (next->flame.obj)
+        if (next->flame.def)
             FxHandle_stop(&next->flame);
         Burn *dest = &burns->burn[i];
         *dest = *next;
-        if (dest->flame.obj && dest->over == 0)
+        if (dest->flame.def && dest->over == 0)
             FxHandle_play(&dest->flame, dest->who->at);
     }
-    H *tail = &burns->burn[last].flame;
-    if (tail->obj)
+    FxHandle *tail = &burns->burn[last].flame;
+    if (tail->def)
         FxHandle_stop(&burns->burn[*index].flame);
     burns->count--;
     (*index)--;

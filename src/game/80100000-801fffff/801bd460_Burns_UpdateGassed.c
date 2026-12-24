@@ -2,6 +2,7 @@
 /* T is the Burn and O the Burns of 801bda40 / 801bde3c (170 entries, then count). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "include/sound.h"
 typedef struct 
 {
   Character *who;
@@ -13,8 +14,7 @@ typedef struct
   u16 screamIn;
   struct Bits8 flags;
   char p1b[5];
-  char flame[4];
-  int flame_range;
+  FxHandle flame;
 } T;
 typedef struct 
 {
@@ -28,7 +28,7 @@ extern void Burns_RemoveAt(O *, int *);
 extern int CharactersGassed_Start(char *, Character *);
 extern void Character_TakeBurnDamage(Character *, int, void *, int);
 extern void Activities_StartGassedCower(struct Bits8 *);
-extern void FxHandle_update(char *, char *);
+extern void FxHandle_update(FxHandle *, char *);
 inline static int busy(Character *p)
 {
   int r = 0;
@@ -84,8 +84,8 @@ int Burns_UpdateGassed(O *o, T *t, int a)
       }
     }
   }
-  if (t->flame_range != 0U)
-    FxHandle_update(t->flame, 0x14 + ((char *) t->who));
+  if (t->flame.def)
+    FxHandle_update(&t->flame, 0x14 + ((char *) t->who));
   return 1;
 }
 

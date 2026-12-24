@@ -28,15 +28,7 @@ typedef struct PlayerProgress
   char p[0x2ec];
   Pl **input;
 } PlayerProgress;
-typedef struct H
-{
-  void *x0;
-  char p4[0x78 - 4];
-  void *link;
-  char p7c[6];
-  unsigned short active;
-  unsigned int id;
-} H;
+#include "include/sound.h"
 struct Order
 {
   char p[0x1c];
@@ -49,17 +41,12 @@ struct Order
   unsigned int squad_filter;
   K *shrine;
   float power_delay;
-  unsigned int sample;
-  unsigned int def;
-  u8 b64_0 : 1;
-  u8 b64_1 : 7;
-  char p65[3];
-  H **channel;
+  FxHandle sound;
 };
 extern "C" void Entity_trigger_self(Order *);
 extern "C" void Character_SetOrder(Character *, void *, int);
-extern "C" u8 fn_80264810(H *);
-extern "C" void FxHandle_play(unsigned int *, char *);
+extern "C" u8 fn_80264810(SoundVoice *);
+extern "C" void FxHandle_play(FxHandle *, char *);
 extern "C" u8 Ent_SHRINE_HasPower(K *);
 extern "C" void Ent_SHRINE_GivePower(K *, Character *);
 extern "C" void Activities_StopPray(ActivityData *);
@@ -76,12 +63,12 @@ inline static void inl(Order *a)
     Character_SetOrder(o, o->order_default, 1);
 }
 
-static inline u8 hmatch(H *h, unsigned int *k)
+static inline u8 hmatch(SoundVoice *h, FxHandle *k)
 {
   u8 r = 0;
-  if (h->link == k && h->id == *k) {
-    if (h->active) r = 1;
-    else if (h->x0 && fn_80264810(h)) r = 1;
+  if (h->owner == k && h->sample == k->sample) {
+    if (h->delay) r = 1;
+    else if (h->ax && fn_80264810(h)) r = 1;
     else r = 0;
   }
   return r;
@@ -89,19 +76,19 @@ static inline u8 hmatch(H *h, unsigned int *k)
 
 extern "C" void Order_PrayAtShrine_Think(Order *a)
 {
-  if (a->def) {
+  if (a->sound.def) {
     u8 ok;
-    if (!a->b64_0) ok = 0;
-    else if (a->channel) {
-      H *h = *a->channel;
-      unsigned int *k = &a->sample;
-      unsigned int kv = a->sample;
+    if (!a->sound.active) ok = 0;
+    else if (a->sound.channel) {
+      SoundVoice *h = a->sound.channel->voice;
+      FxHandle *k = &a->sound;
+      void *kv = a->sound.sample;
       ok = 0;
-      if (k == h->link && kv == h->id) {
-        if (h->active || (h->x0 && fn_80264810(h))) ok = 1;
+      if (k == h->owner && kv == h->sample) {
+        if (h->delay || (h->ax && fn_80264810(h))) ok = 1;
       }
     } else ok = 0;
-    if (!ok) FxHandle_play(&a->sample, (char *)&a->owner->pos);
+    if (!ok) FxHandle_play(&a->sound, (char *)&a->owner->pos);
   }
   a->power_delay -= D_80360434[1];
   {

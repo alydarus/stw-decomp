@@ -34,8 +34,8 @@ static inline f32 My_sqrtf(f32 x) {
         return x;
     }
 }
-typedef struct X { char p[0x24]; float x24, x28, x2c, x30; } X;
-typedef struct Camera { char p[0x58]; X *x58; } Camera;
+typedef struct X { char p[0x24]; float offset_x, offset_y, offset_z, offset_w; } X;    /* CameraFocus: target_offset */
+typedef struct Camera { char p[0x58]; X *focus; } Camera;
 #include "match/camera_orbit.h"
 typedef struct G { char p[0x69]; u8 x69; char p6a[6]; } G;
 extern G D_803a64dc;
@@ -67,10 +67,10 @@ void LeashEye_toggle_debug_edit(CameraOrbit *o) {
         Ramp_set_angle(&o->pivot_x, 0.7853982f);
         Ramp_set_by_x(&o->pivot_x, 6.05f, sda_m7ce0, 14.0f);
         LeashEye_place_on_ramp(o, 7.0f);
-        x = o->camera->x58;
-        x->x24 = 0.0f;
-        x->x28 = 2.25f;
-        x->x2c = 0.0f;
-        x->x30 = len;
+        x = o->camera->focus;
+        x->offset_x = 0.0f;
+        x->offset_y = 2.25f;
+        x->offset_z = 0.0f;
+        x->offset_w = len;
     }
 }

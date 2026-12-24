@@ -15,7 +15,7 @@ struct W {
     virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41();
     virtual u8 go(f32 *, f32);
 };
-struct G { char p[0x3d]; u8 x3d; char p3e[0x58 - 0x3e]; void *x58; W *x5c; };
+struct G { char p[0x3d]; u8 hold_eye; char p3e[0x58 - 0x3e]; void *focus; W *eye; };
 struct O { char p0[4]; Character *x4; char p8[0xb0 - 8]; u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1; };
 extern "C" char D_803a871c[];
 extern "C" Character *sda_m7708;
@@ -32,38 +32,38 @@ extern "C" void Rider_UpdateThrowCamera(O *o) {
             o->f10 = 1;
             o->f20 = 0;
             o->f04 = 1;
-            CameraFocus_SetTarget(((G *)D_803a871c)->x58, o->x4);
+            CameraFocus_SetTarget(((G *)D_803a871c)->focus, o->x4);
             y = o->x4;
-            o->f08 = ((G *)D_803a871c)->x5c->go((&y->pos.x), wrap(y->yaw));
-            if (!o->f08) ((G *)D_803a871c)->x3d = 1;
+            o->f08 = ((G *)D_803a871c)->eye->go((&y->pos.x), wrap(y->yaw));
+            if (!o->f08) ((G *)D_803a871c)->hold_eye = 1;
         }
     }
     if (o->f10) {
         if (o->f08) {
-            if (!((G *)D_803a871c)->x5c->busy()) {
+            if (!((G *)D_803a871c)->eye->busy()) {
                 o->f08 = 0;
-                ((G *)D_803a871c)->x3d = 1;
+                ((G *)D_803a871c)->hold_eye = 1;
             }
         } else {
             G *g = (G *)D_803a871c;
-            if (g->x3d == 0) {
+            if (g->hold_eye == 0) {
                 o->f10 = 0;
                 if (o->f04) {
-                    CameraFocus_SetTarget(g->x58, sda_m7708);
+                    CameraFocus_SetTarget(g->focus, sda_m7708);
                     o->f04 = 0;
                 }
             } else {
                 bool c = sda_m7708->activity.data.id == 0xb8;
                 if (!c) {
                     if (o->f04) {
-                        CameraFocus_SetTarget(g->x58, sda_m7708);
+                        CameraFocus_SetTarget(g->focus, sda_m7708);
                         o->f04 = 0;
                     }
                     c = isx(sda_m7708);
                 }
                 if (!c) {
                     o->f10 = 0;
-                    g->x3d = 0;
+                    g->hold_eye = 0;
                 }
             }
         }
