@@ -16,18 +16,23 @@ static inline void Copy(Vec4 *to, float x, float y, float z, float w) {
 static inline void Raised(Vec4 *to, float x, float y, float z, float w, float dx, float dy, float dz) { Copy(to, x + dx, y + dy, z + dz, w); }
 struct Box { Vec4 min, max; };
 struct MinotaurSpecial { char p0[0x124]; float reach; };
-/* this file's data from 0x804481e8 on, in DOL order */
+/* this file's data from 0x804481e8 on, in DOL order: the room's lowest and highest corner and its middle, then the wall */
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80242060 */
 static char earlier[0x6c];
-static Vec4 roomMin, roomMax, roomMid;
-static Box wall;
+static Vec4 D_80448254, D_80448264, D_80448274;
+static Box D_80448284;
 /* the functions before this one reach the data in this order */
 void ListData(void **list) {
     list[0] = earlier;
-    list[1] = &roomMin;
-    list[2] = &roomMax;
-    list[3] = &roomMid;
-    list[4] = &wall;
+    list[1] = &D_80448254;
+    list[2] = &D_80448264;
+    list[3] = &D_80448274;
+    list[4] = &D_80448284;
 }
+#else
+extern Vec4 D_80448254, D_80448264, D_80448274;
+extern Box D_80448284;
+#endif
 extern float sda_m7c28;
 extern "C" {
 void MinotaurSpecial_GetArenaBox(Box *);
@@ -53,7 +58,7 @@ static inline u8 Side(float angle) {
 /* the part of the room's wall that the camera looks at, seen from a position */
 void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *c, Box *box, const Vec4 *pos) {
     MinotaurSpecial_GetArenaBox(box);
-    float angle = atan2(roomMid.x - pos->x, roomMid.z - pos->z);
+    float angle = atan2(D_80448274.x - pos->x, D_80448274.z - pos->z);
     u8 side = Side(Wrap(angle, 6.2831855f));
     float reach = sda_m7c28 * c->reach;
     float x0, z0;
@@ -64,31 +69,31 @@ void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *c, Box *box, const Vec4 *
     float y = pos->y;
     if (side & EAST) {
         if (x0 < box->min.x) x0 = box->min.x;
-        if (x1 > roomMax.x) x1 = roomMax.x;
-        z0 = roomMin.z;
-        z1 = roomMax.z;
+        if (x1 > D_80448264.x) x1 = D_80448264.x;
+        z0 = D_80448254.z;
+        z1 = D_80448264.z;
     }
     if (side & WEST) {
-        if (x0 < roomMin.x) x0 = roomMin.x;
+        if (x0 < D_80448254.x) x0 = D_80448254.x;
         if (x1 > box->max.x) x1 = box->max.x;
-        z0 = roomMin.z;
-        z1 = roomMax.z;
+        z0 = D_80448254.z;
+        z1 = D_80448264.z;
     }
     if (side & NORTH) {
         if (z0 < box->min.z) z0 = box->min.z;
-        if (z1 > roomMax.z) z1 = roomMax.z;
-        x0 = roomMin.x;
-        x1 = roomMax.x;
+        if (z1 > D_80448264.z) z1 = D_80448264.z;
+        x0 = D_80448254.x;
+        x1 = D_80448264.x;
     }
     if (side & SOUTH) {
-        if (z0 < roomMin.z) z0 = roomMin.z;
+        if (z0 < D_80448254.z) z0 = D_80448254.z;
         if (z1 > box->max.z) z1 = box->max.z;
-        x0 = roomMin.x;
-        x1 = roomMax.x;
+        x0 = D_80448254.x;
+        x1 = D_80448264.x;
     }
     /* the fourth part is never set in the game either: f31 is stored as it came in, 0x80241608 */
     float w;
-    Vec4 *corner = &wall.min;
+    Vec4 *corner = &D_80448284.min;
     Copy(&corner[0], x0, y, z0, w);
     Raised(&corner[1], x1, y, z1, w, 0.0f, 5.0f, 0.0f);
     Copy(&box->min, x0, y, z0, w);

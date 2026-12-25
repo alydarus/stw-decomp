@@ -71,11 +71,17 @@ struct Fire : CharacterFire {
 };
 struct R { int x; };
 /* TU .bss objects, addressed from one base (DOL 0x804535d8): identity matrix +0xc, ring sizes +0x4c, step count +0x4cc */
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80275820, which constructs them */
 static char s_pad[0xc];
-static M44 s_id;
-static f32 s_dd[4];
+static M44 D_804535e4;
+static f32 D_80453624[4];
 static char s_mid[0x4cc - 0x5c];
-static int s_n[4];
+static int D_80453aa4[4];
+#else
+extern M44 D_804535e4;
+extern f32 D_80453624[4];
+extern int D_80453aa4[4];
+#endif
 extern "C" {
 extern int D_80351b98[];
 extern TB *D_8033f6dc[];
@@ -104,7 +110,7 @@ static inline u8 bone(Skeleton *x, int v) {
 static inline M44 *bonem(Skeleton *x, Character *e, int v) {
     u8 idx;
     s8 c;
-    if (x == 0) return &s_id;
+    if (x == 0) return &D_804535e4;
     c = v;
     idx = c;
     if (c < 0x23) idx = x->bone_map[c];
@@ -202,10 +208,10 @@ extern "C" int CharacterFire_Update(Fire *s, int unused, f32 dt) {
         if (s->angle > 3.1415927f) s->angle -= 6.2831855f;
         for (u = 0; u < 0x10; u++) {
             V4 p;
-            p.x = -s_dd[0];
+            p.x = -D_80453624[0];
             f32 ang = 0.39269909f * (f32)(int)u + s->angle;
             if (ang > 6.2831855f) ang -= 6.2831855f;
-            p.y = s_dd[1] * (f32)cos(ang);
+            p.y = D_80453624[1] * (f32)cos(ang);
             p.z = 0.0f;
             s->point[u] = s->u.owner->anim.bone_matrices[12] * rotY(p, ang);
             s->point[u].w = p.w;   /* ORIGINAL READS UNSET VALUE: w never set (fix for PC port) */
@@ -220,7 +226,7 @@ extern "C" int CharacterFire_Update(Fire *s, int unused, f32 dt) {
         int n;
         int j;
         BP4 *l;
-        nn = s_n[0];
+        nn = D_80453aa4[0];
         for (j = 0; sda_m7b38[j] != 0; j++) {
             l = sda_m7b38[j];
             for (n = 0; (bn = (nb = &l[n + 1])->bone) != -1; n++) {

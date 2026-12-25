@@ -81,10 +81,16 @@ typedef struct TT
   u8 has_colours;
   char p1b;
 } TT;
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 8007f4f4 */
 static char D_80365f28[0x3bc] = {0};
-static ME D_mats[80] = {0};
-static u16 D_idx[80] = {0};
-static S32 D_arr[4] = {0};
+static ME D_803662e4[80] = {0};
+static u16 D_80366924[80] = {0};
+static S32 D_803669c4[4] = {0};
+#else
+extern ME D_803662e4[80];
+extern u16 D_80366924[80];
+extern S32 D_803669c4[];
+#endif
 extern H D_80367224[];
 extern char D_803848a8[];
 extern char D_803180a4[];
@@ -146,7 +152,7 @@ void Renderer_DrawBlendedMaterials(void)
     u16 id;
     TT *t;
     void *colours;
-    id = D_idx[i];
+    id = D_80366924[i];
     l = D_80367224[id].x0;
     if (0 == l)
     {
@@ -160,7 +166,7 @@ void Renderer_DrawBlendedMaterials(void)
     {
       continue;
     }
-    me = &D_mats[id];
+    me = &D_803662e4[id];
     pt = &me->x4;
     if (*pt == 0)
     {
@@ -193,7 +199,7 @@ void Renderer_DrawBlendedMaterials(void)
     }
     else
     {
-      t = &sda_m7428[((*pt) - D_arr) - 4];
+      t = &sda_m7428[((*pt) - D_803669c4) - 4];
     }
     colours = (t->has_colours) ? (t->colours) : (0);
     positions = (t->has_positions) ? (t->positions) : (0);

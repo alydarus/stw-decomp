@@ -1,7 +1,9 @@
 /* TriggerArea_set_x3c_x40 @ 801cfc58  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* Members: every loader of an area (8026ad58 and eleven more) passes the number of boxes in its level record and their place in the data block: in all the levels' ENTITIES files
+ * there are that many boxes of 0x24 bytes there (a point, then the lowest and highest corner from it). */
 #include "match/ctx.h"
-typedef struct Ent_SQUAD_ACT_ATTACK_INANIMATE { char p0[0x3c]; s32 x3c; void *x40; } Ent_SQUAD_ACT_ATTACK_INANIMATE;
-void TriggerArea_set_x3c_x40(Ent_SQUAD_ACT_ATTACK_INANIMATE *e, s32 a, void *b) {
-    e->x3c = a;
-    e->x40 = b;
+typedef struct TriggerArea { char p0[0x3c]; s32 box_count; void *boxes; } TriggerArea;
+void TriggerArea_set_x3c_x40(TriggerArea *e, s32 box_count, void *boxes) {
+    e->box_count = box_count;
+    e->boxes = boxes;
 }

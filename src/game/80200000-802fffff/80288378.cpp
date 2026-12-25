@@ -62,8 +62,8 @@ struct Stop { u8 x0, x1; float x4; u8 x8; };   /* 12-byte entries, see 0x802847b
 /* shared header statics */
 static Half g1(0x7fff);
 static Half g2(0x4000);
-static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
+Mtx D_80454bc0(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
-static Stop gstop[100];   /* 0x80454c0c, used by the functions at 0x80284618 and 0x802847b0 */
-static Glow gobj;
-static Fallers gset;
+Stop D_80454c0c[100];   /* 0x80454c0c, used by the functions at 0x80284618 and 0x802847b0 */
+Glow D_804550c8;
+Fallers D_80455130;

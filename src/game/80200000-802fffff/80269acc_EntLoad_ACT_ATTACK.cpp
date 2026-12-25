@@ -1,4 +1,5 @@
 /* EntLoad_ACT_ATTACK @ 80269acc  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* move_style: 800344bc switches on it (+0x5c of the order) with the numbers a PATROL record has as move_style (0, 1, 2, 4 .. 10) and sets the move_mode of the steering helper for 0 and 1; battle_mode_a / _b: it passes +0x68 / +0x6c to SetBattleMode. */
 //CPP
 #include "match/ctx.h"
 typedef struct S80269acc {
@@ -50,20 +51,20 @@ typedef struct S80269accb {
     int  squad_filter;
     char reaction_codes[0x18];
     char reaction_params[0x18];
-    int  x70;
+    int  move_style;
     int  kind;
     int  target_id;
-    int  x7c;
-    int  x80;
+    int  battle_mode_a;
+    int  battle_mode_b;
 } S80269accb;
 extern "C" Ent_ACT_ATTACK *EntLoad_ACT_ATTACK(S80269acc *self, S80269accb **argp) {
     S80269accb *s = *argp;
     Ent_ACT_ATTACK *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_ACT_ATTACK;
     Ent_ACT_ATTACK_init(o, s->kind, s->target_id);
     o->squad_filter = s->squad_filter;
-    o->m5c = s->x70;
-    int b = s->x80;
-    int a = s->x7c;
+    o->m5c = s->move_style;
+    int b = s->battle_mode_b;
+    int a = s->battle_mode_a;
     o->m68 = a;
     o->m6c = b;
     void *d = self->entities[s->zone];

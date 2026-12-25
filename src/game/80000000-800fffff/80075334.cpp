@@ -72,5 +72,5 @@ static H16 sda_m74e8(0x7fff);
 static H16 sda_m74e4(0x4000);
 static M44 D_80361938(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_80361978[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Obj D_80361984;
-static Counter sda_m74e0;
+Obj D_80361984;
+Counter sda_m74e0;

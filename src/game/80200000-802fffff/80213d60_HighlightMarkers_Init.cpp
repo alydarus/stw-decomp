@@ -1,6 +1,7 @@
 /* 80213d60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__16HighlightMarkersFi */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 typedef unsigned int u32;
 static const char *const pre_[] = {
@@ -40,7 +41,7 @@ struct M4 { float m[16]; M4() {
     m[12] = 0.0f; m[13] = 0.0f; m[14] = 0.0f; m[15] = 1.0f; } };
 extern M4 D_803dfa6c;
 extern float sda_m65c0;
-struct A1 { HighlightMarker *p; void set(u32 n) { if (p) { __destroy_new_array(p, (void *)HighlightMarker_dtor); p = 0; } if (n) p = (HighlightMarker *)__construct_new_array(Alloc(n * 0x1cc + 0x10), (void *)HighlightMarker_ctor, (void *)HighlightMarker_dtor, 0x1cc, n); } };
+struct A1 { HighlightMarker *p; void set(u32 n) { if (p) { __destroy_new_array(p, (void *)HighlightMarker_dtor); p = 0; } if (n) p = (HighlightMarker *)__construct_new_array(Alloc(n * 0x1cc + ARRAY_HEADER), (void *)HighlightMarker_ctor, (void *)HighlightMarker_dtor, 0x1cc, n); } };
 struct A2 { HighlightMarker **p; void set(u32 n) { if (p) { Memory_Free(p); p = 0; } if (n) p = (HighlightMarker **)Alloc(n * 4); } };
 struct HighlightMarkers { int x0; int x4; A1 x8; A2 xc; void Init(int n); };
 void HighlightMarkers::Init(int n) {

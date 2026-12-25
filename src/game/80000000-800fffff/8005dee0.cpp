@@ -67,7 +67,7 @@ struct G {
 };
 
 extern "C" char D_80361d40[];
-static G sda_m6c50;
+extern G sda_m6c50;    /* built by 80164700 */
 
 struct ActiveCharacters {
     Array<int> x0;
@@ -132,5 +132,5 @@ static H16 sda_m7608(0x7fff);
 static H16 sda_m7604(0x4000);
 static M44 D_80358f00(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_80358f40[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static ActiveCharacters D_80358f58;
+ActiveCharacters D_80358f58;
 static Ptr sda_m7600;

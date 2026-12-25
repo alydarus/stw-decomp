@@ -45,5 +45,5 @@ static Half g1(0x7fff);
 static Half g2(0x4000);
 static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
 static Palette gc;
-static PowerTask gobj;
+PowerTask D_803cc540;
 static Vec4 gv(0.0f, 1.5f, 0.0f);

@@ -48,4 +48,4 @@ static H16 sda_m74c0(0x7fff);
 static H16 sda_m74bc(0x4000);
 static M44 D_80361ba0(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_80361be0[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static TextManager D_80361bf8;
+TextManager D_80361bf8;

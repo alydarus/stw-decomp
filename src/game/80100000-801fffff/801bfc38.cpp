@@ -87,4 +87,4 @@ static H16 sda_m6910(0x7fff);
 static H16 sda_m690c(0x4000);
 static RGB5A1 D_803ca728[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
 static M44 D_803ca734(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
-static Request8c D_803ca774;
+Request8c D_803ca774;

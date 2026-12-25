@@ -2,8 +2,8 @@
 struct Mat { float m[16]; };
 struct E { char b[0xc]; };
 static Mat gm;
-static E ga[4];
-static E gb[4];
+E D_80385940[4];
+E D_80385970[4];
 extern short g1_804788f0;
 extern short g2_804788f4;
 extern "C" void __construct_array(void *, void *, void *, int, int);
@@ -15,6 +15,6 @@ extern "C" void fn_80089950(void) {
     gm.m[4] = 0.0f; gm.m[5] = 1.0f; gm.m[6] = 0.0f; gm.m[7] = 0.0f;
     gm.m[8] = 0.0f; gm.m[9] = 0.0f; gm.m[10] = 1.0f; gm.m[11] = 0.0f;
     gm.m[12] = 0.0f; gm.m[13] = -2000.0f; gm.m[14] = 0.0f; gm.m[15] = 1.0f;
-    __construct_array(ga, (void *)PADStatus_ctor, 0, 0xc, 4);
-    __construct_array(gb, (void *)PADStatus_ctor, 0, 0xc, 4);
+    __construct_array(D_80385940, (void *)PADStatus_ctor, 0, 0xc, 4);
+    __construct_array(D_80385970, (void *)PADStatus_ctor, 0, 0xc, 4);
 }

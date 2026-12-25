@@ -1,6 +1,7 @@
 /* GridElement_ctor @ 8006cb18  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
    Its address is taken at 0x80070cec, in __ct__11EnvironmentFv. */
-/* Field names: the arrays at +0 to +0x3c from 8006cba4 and 8006cbc4, the lists of things and triggers from 8006cc64 */
+/* Field names: the arrays at +0 to +0x3c from 8006cba4 and 8006cbc4, the lists of things and triggers from 8006cc64;
+   first_character: 80181718 walks the list of the cell; light_count: 8006fc74; +0x40 is only cleared, no reader found */
 #include "match/ctx.h"
 
 typedef struct {
@@ -33,9 +34,9 @@ typedef struct {
     int kind15_boxes;
     int kind15_box_count;
     char p98[0x68];
-    int x100;
+    int first_character;
     char p104[0x8];
-    u8 x10c;
+    u8 light_count;
 } Object_8006cb18;
 
 void __ct__11GridElementFv(Object_8006cb18 *p) {
@@ -64,6 +65,6 @@ void __ct__11GridElementFv(Object_8006cb18 *p) {
     p->kind8_box_count = 0;
     p->kind15_boxes = 0;
     p->kind15_box_count = 0;
-    p->x100 = 0;
-    p->x10c = 0;
+    p->first_character = 0;
+    p->light_count = 0;
 }

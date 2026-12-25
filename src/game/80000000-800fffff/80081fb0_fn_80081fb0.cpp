@@ -1,9 +1,9 @@
 /* fn_80081fb0 @ 80081fb0  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
 struct Mat { float m[16]; };
-static Mat gA;
-Mat gB;
-static char go1[0xe0 - 0x0 ];
-static char go2[0x40];
+Mat D_80384868;
+Mat D_803848a8;
+char D_803848e8[0xe0 - 0x0 ];
+char D_803849c8[0x40];
 extern short g1_80478890;
 extern short g2_80478894;
 extern Mat sA;
@@ -22,7 +22,7 @@ extern "C" void fn_80081fb0(void) {
         sA.m[12] = 0.0f; sA.m[13] = 0.0f; sA.m[14] = 0.0f; sA.m[15] = 1.0f;
         sda13_m7939 = 1;
     }
-    gA = sA;
+    D_80384868 = sA;
     if (sda13_m793a == 0) {
         sB.m[0] = 1.0f; sB.m[1] = 0.0f; sB.m[2] = 0.0f; sB.m[3] = 0.0f;
         sB.m[4] = 0.0f; sB.m[5] = 1.0f; sB.m[6] = 0.0f; sB.m[7] = 0.0f;
@@ -30,7 +30,7 @@ extern "C" void fn_80081fb0(void) {
         sB.m[14] = 0.0f; sB.m[13] = 0.0f; sB.m[12] = 0.0f; sB.m[15] = 1.0f;
         sda13_m793a = 1;
     }
-    gB = sB;
-    Frustum_ctor(go1 + 0);
-    Camera_SetDefaults(go2);
+    D_803848a8 = sB;
+    Frustum_ctor(D_803848e8 + 0);
+    Camera_SetDefaults(D_803849c8);
 }

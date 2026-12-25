@@ -46,4 +46,4 @@ static H16 sda_m6f80(0x7fff);
 static H16 sda_m6f7c(0x4000);
 static M44 D_803a8098(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_803a80d8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static IndexArray sda_m6f78;
+IndexArray sda_m6f78;

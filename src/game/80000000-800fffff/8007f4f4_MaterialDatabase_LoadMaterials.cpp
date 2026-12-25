@@ -5,8 +5,8 @@
 /* Reads the material list of a level (gc_material_database.cpp, string at 0x802f395a): name, layer index, texture index
  * and priority per entry, 16-bit numbers stored little-endian and swapped in place. Entries from 16 on whose layer has
  * x4 == 1 are also put into a list sorted by priority (high first). Names are guesses.
- * The unit's .bss starts at 0x80365f28 with the header statics every unit of this kind has (matrix 0x40, five colours;
- * see 801f6d84), then these four arrays; all are addressed from that start (addi r29, 8007f518). The initialiser of the
+ * The unit's .bss starts at 0x80365f28 with the header statics every unit of this kind has (five colours, then the matrix;
+ * see 80080d9c), then these four arrays; all are addressed from that start (addi r29, 8007f518). The initialiser of the
  * matrix and the colours is a function of its own, so they are plain data here.
  */
 struct RGB5A1 {
@@ -42,9 +42,15 @@ struct MaterialIndices { u16 layer, texture, priority; };
 void MaterialDatabase_LoadMaterials(u8 **pp);
 }
 
-M44 D_80365f28;
-RGB5A1 D_80365f68[5];
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 80080d9c, which constructs them */
+RGB5A1 D_80365f28[5];
+M44 D_80365f34;
 Layer D_80365f74[20];
+#else
+extern RGB5A1 D_80365f28[5];
+extern M44 D_80365f34;
+extern Layer D_80365f74[20];
+#endif
 Material D_803662e4[80];
 u16 D_80366924[80];
 Texture D_803669c4[64];

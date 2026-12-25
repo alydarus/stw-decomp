@@ -64,8 +64,8 @@ struct GxSetup {
 /* shared header statics */
 static Half g1(0x7fff);
 static Half g2(0x4000);
-static Palette gc;
-static Mtx gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
-static MaterialLayer gbatch[0x14];
+Palette D_80365f28;
+Mtx D_80365f34(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
+MaterialLayer D_80365f74[0x14];
 static GxSetup gsetup;
-static Vec3Zero gverts[0x2710];
+Vec3Zero D_80367224[0x2710];

@@ -44,12 +44,12 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
 static char thisFile[] = "se_character_fire.cpp";
-/* shared header statics */
+/* shared header statics; the matrix, the vector after it and the last set are read by 802738f0 and 802746f4 */
 static Half g1(0x7fff);
 static Half g2(0x4000);
 static Palette gc;
-static M44 gm(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
-static Vec4 gv = Vec4(-0.687731f, 0.330746f, 0.0f);
+M44 D_804535e4(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, -2000.0f, 0, 1);
+Vec4 D_80453624 = Vec4(-0.687731f, 0.330746f, 0.0f);
 static Slot a0[] = {
     Slot(8, Vec4(0.0f, 0.0f, 0.0f)),
     Slot(7, Vec4(0.0f, 0.0f, 0.0f)),
@@ -155,5 +155,5 @@ static Slot a13[] = {
     Slot(12, Vec4(-0.4f, 0.0f, 0.1f)),
     Slot(-1, Vec4(0.0f, 0.0f, 0.0f)),
 };
-static Slot *list6[] = { a13, 0 };
-static SlotSet set6(8, list6);
+Slot *sda_m7b38[] = { a13, 0 };
+SlotSet D_80453aa4(8, sda_m7b38);

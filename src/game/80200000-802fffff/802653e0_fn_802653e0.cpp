@@ -19,4 +19,4 @@ struct Matrix {
 };
 static Half sda_m6220(0x7fff);
 static Half sda_m621c(0x4000);
-static Matrix D_8044ac18 = Matrix::Identity();
+Matrix D_8044ac18 = Matrix::Identity();

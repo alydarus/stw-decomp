@@ -4,8 +4,8 @@ struct E { char b[0xc]; };
 static Mat gm;
 static unsigned short gc[5];
 static char gpad[0x4c - 0x40 - 10];
-static char go1[0x408 - 0x4c];
-static char go2[0x40];
+char D_803a7b14[0x408 - 0x4c];
+char D_803a7ed0[0x40];
 extern short g1_80478c68;
 extern short g2_80478c6c;
 extern "C" void fn_8010056c(short *, int);
@@ -26,6 +26,6 @@ extern "C" void fn_80100764(void) {
     RGB5A1_FromBGRA(&gc[2], ColourBGRA_ctor(c2, 0, 0, 255));
     RGB5A1_FromBGRA(&gc[3], ColourBGRA_ctor(c3, 255, 255, 0));
     RGB5A1_FromBGR(&gc[4], ColourBGR_ctor(c4, 255, 255, 255));
-    SaveGame_InitDefaults(go1);
-    SaveConfig_InitDefaults(go2);
+    SaveGame_InitDefaults(D_803a7b14);
+    SaveConfig_InitDefaults(D_803a7ed0);
 }

@@ -1,6 +1,7 @@
 /* 801a7980 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Push__11MidFlowListFRC1E */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 typedef unsigned int u32;
 static const char *const pre_[] = {
@@ -32,7 +33,7 @@ extern "C" void ParticleEmitterStateList_ctor(void);
 extern "C" void ParticleEmitterStateList_dtor(void);
 inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8032ea68, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E { int a, b; };
-static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)ParticleEmitterStateList_ctor, (void *)ParticleEmitterStateList_dtor, 8, c); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * sizeof(E) + ARRAY_HEADER), (void *)ParticleEmitterStateList_ctor, (void *)ParticleEmitterStateList_dtor, sizeof(E), c); }
 struct MidFlowList { int n; E *d; int Push(const E &v); };
 /* returns the index of the new entry: 801a7b00 loads n into r3, the callers 801a54cc and 801a6758 return it, Ent_SAMPLED_EFFECT keeps it as mid_flow */
 int MidFlowList::Push(const E &v) {

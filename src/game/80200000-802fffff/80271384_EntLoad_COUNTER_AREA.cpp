@@ -1,4 +1,5 @@
 /* EntLoad_COUNTER_AREA @ 80271384  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it). */
 //CPP
 #include "match/ctx.h"
 typedef struct S80271384 {
@@ -50,9 +51,9 @@ extern "C" void TriggerArea_set_x3c_x40(void *, int, void *);
 extern "C" void Ent_COUNTER_AREA_init(void *, int *);
 typedef struct S80271384b {
     char p0[0x38];
-    int  x38;
+    int  box_count;
     char p3c[0x4];
-    int  x40;
+    int  boxes;
     int  counted;
     int  low;
     int  high;
@@ -72,7 +73,7 @@ extern "C" L3_8033d3f8 *EntLoad_COUNTER_AREA(S80271384 *self, S80271384b **argp)
     loc[4] = s->high_target;
     loc[5] = s->below_target;
     Ent_COUNTER_AREA_init(o, loc);
-    TriggerArea_set_x3c_x40(o, s->x38, self->data + s->x40);
+    TriggerArea_set_x3c_x40(o, s->box_count, self->data + s->boxes);
     return o;
 }
 

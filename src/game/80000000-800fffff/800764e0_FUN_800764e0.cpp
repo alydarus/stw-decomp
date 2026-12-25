@@ -35,4 +35,4 @@ struct Index {
 static H16 sda_m74d0(0x7fff);
 static H16 sda_m74cc(0x4000);
 static ArrayTable D_80361b84;
-static Index sda_m74c8;
+Index sda_m74c8;

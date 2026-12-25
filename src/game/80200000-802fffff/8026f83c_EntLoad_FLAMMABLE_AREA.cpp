@@ -1,12 +1,13 @@
 /* 8026f83c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_FLAMMABLE_AREA */
+/* box_count, boxes: in all the levels' ENTITIES files the word at +0x40 is the place of +0x38 boxes of 0x24 bytes in the data block (a point, then the lowest and highest corner from it). */
 #include "match/ctx.h"
 #include "match/as_ent_classes.h"
 typedef struct V4 { float x, y, z, w; } V4;
 
 extern "C" {
 typedef struct { V4 pos; int t; int a, b, c, d, e; } S;
-typedef struct { char p[0xc]; float px, py, pz; char p18[0x20]; int x38; char p3c[4]; int x40; float f44; char p48[4]; int clip; int model; int flame_part_a; int flame_part_c; int flame_part_b; } P;
-typedef struct { char p[0x38]; char *x38; int x3c; } O;
+typedef struct { char p[0xc]; float px, py, pz; char p18[0x20]; int box_count; char p3c[4]; int boxes; float f44; char p48[4]; int clip; int model; int flame_part_a; int flame_part_c; int flame_part_b; } P;
+typedef struct { char p[0x38]; char *data; int names; } O;
 extern char D_8033e328[], D_8030daf8[];
 extern void *Memory_Alloc(int, char *, char *, int, int);
 extern "C++" inline void *operator new(unsigned long size, char * heap, char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
@@ -32,9 +33,9 @@ void *EntLoad_FLAMMABLE_AREA(O *o, const P **pp) {
     s.b = p->flame_part_b;
     s.c = p->flame_part_c;
     s.d = p->model;
-    s.e = o->x3c + p->clip;
+    s.e = o->names + p->clip;
     Ent_FLAMMABLE_AREA_Setup(x, &s);
-    TriggerArea_set_x3c_x40(x, p->x38, o->x38 + p->x40);
+    TriggerArea_set_x3c_x40(x, p->box_count, o->data + p->boxes);
     return x;
 }
 }

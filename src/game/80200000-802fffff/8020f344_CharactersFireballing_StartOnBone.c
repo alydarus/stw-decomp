@@ -1,12 +1,13 @@
 /* CharactersFireballing_StartOnBone @ 8020f344  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* bone, character, follow: 8020f254 takes the place from the bone of the character, or from follow if that is set. */
 #include "match/ctx.h"
 #include "match/ptrpool.h"
 typedef struct Item_8020f344 {
     s32 id;    /* returned to the caller */
-    s32 x4;
-    s32 x8;
-    void *xc;
-    s32 x10;
+    s32 handle;
+    s32 bone;
+    void *character;
+    s32 follow;
 } Item_8020f344;
 extern void *sda13_m6a54;
 s32 SpriteEffectsManager_StartFireballOnBone(void *, void *, s32, s32);
@@ -19,12 +20,12 @@ s32 CharactersFireballing_StartOnBone(PtrPool *pool, void *arg1, s32 arg2) {
     n = pool->count;
     if (n < pool->cap) {
         item = pool->items[n];
-        item->x10 = 0;
-        item->x4 = SpriteEffectsManager_StartFireballOnBone(sda13_m6a54, arg1, arg2, 3);
-        ok = SpriteEffectsManager_IsValidHandle(sda13_m6a54, item->x4);
+        item->follow = 0;
+        item->handle = SpriteEffectsManager_StartFireballOnBone(sda13_m6a54, arg1, arg2, 3);
+        ok = SpriteEffectsManager_IsValidHandle(sda13_m6a54, item->handle);
         if (ok != 0) {
-            item->xc = arg1;
-            item->x8 = arg2;
+            item->character = arg1;
+            item->bone = arg2;
         }
         if (ok != 0) {
             n = pool->count;

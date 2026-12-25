@@ -1,4 +1,5 @@
 /* 801d1434 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__13Ent_VOICEOVERFP3OwnPC1S */
+/* text_database, text_name, sound_name: how they are looked up here and in 801d1640; speaker_id, seconds: 801d1640; show_speaker, priority, radius: 801d1bf0. */
 //CPP
 #include "match/ctx.h"
 
@@ -34,21 +35,21 @@ m14 = 0;
 };
 struct Own {
 char p[0x3c];
-char *x3c;
+char *names;
 };
 struct S {
 char p[0x3c];
-int x3c;
+int text_database;
 int x40;
-int x44;
+int text_name;
 int x48;
-int x4c;
-int x50;
-int x54;
+int sound_name;
+int speaker_id;
+int show_speaker;
 int x58;
-float x5c;
-int x60, x64;
-float x68;
+float seconds;
+int x60, priority;
+float radius;
 };
 extern char D_80361bf8[];
 extern "C" int EntityManager_find_text_database(Own *, int);
@@ -73,20 +74,20 @@ Ent_VOICEOVER::Ent_VOICEOVER(Own *a, const S *s) {
     o24 = 0;
     o28 = 0;
     o2c = 0;
-    int t = EntityManager_find_text_database(a, s->x3c);
-    o24 = s->x50;
-    o28 = TextManager_FindText(D_80361bf8, a->x3c + s->x44, t);
-    o30 = s->x54 != 0;
-    o2c = a->x3c + s->x4c;
+    int t = EntityManager_find_text_database(a, s->text_database);
+    o24 = s->speaker_id;
+    o28 = TextManager_FindText(D_80361bf8, a->names + s->text_name, t);
+    o30 = s->show_speaker != 0;
+    o2c = a->names + s->sound_name;
     o34 = s->x58;
     o40 = -1.0f;
     o38 = 0;
     o3c = 0;
     o44 = -1.0f;
-    o40 = s->x5c;
+    o40 = s->seconds;
     o38 = s->x60;
-    o3c = s->x64;
-    o44 = s->x68;
+    o3c = s->priority;
+    o44 = s->radius;
     sda_m6888 = 0;
 }
 

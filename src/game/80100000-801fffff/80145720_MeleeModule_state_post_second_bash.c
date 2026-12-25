@@ -23,7 +23,8 @@ typedef struct {
     char p66[2];
     int return_state;
 } MeleeModule;
-extern char D_802fbac8[];
+/* the texts of this source file: those of the shared headers come first; "+++ .. Failed to find a message??????" */
+extern struct Texts { char headers[0x172]; char no_message[0x5c]; } D_802fbac8;
 extern void MeleeModule_set_state(MeleeModule *, int);
 extern float sda2_m5f34;
 extern float sda2_m5f38;
@@ -118,7 +119,7 @@ static inline MsgSlot *take(MsgRing *q)
         j++;
         if (j == 10) j = 0;
     } while (j != st);
-    Debug_Printf(D_802fbac8 + 0x172);
+    Debug_Printf(D_802fbac8.no_message);
     fn_8007bb7c();
     return 0;
 }
@@ -136,7 +137,7 @@ void MeleeModule_state_post_second_bash(MeleeModule *s)
         if (s->replan_timer <= 0.0f) pick(s);
         m = (char *)s->manager;
         r_ = (struct Ring *)(m + 8);
-        RING_POST(m, 0x4000, D_802fbac8 + 0x172, t)
+        RING_POST(m, 0x4000, D_802fbac8.no_message, t)
         *(Character **)t = s->target;
         t->sender = 1;
         t->flag = 1;

@@ -33,6 +33,7 @@ struct Line {
 };
 static H g1(0x7fff);
 static H g2(0x4000);
-Line g_p0(400.0f);
-Line g_p1(370.0f);
-Line g_p2(340.0f);
+/* the panels "clip", "A" and "D" of 801f279c */
+Line D_803cc9b4(400.0f);
+Line D_803cca6c(370.0f);
+Line D_803ccb24(340.0f);

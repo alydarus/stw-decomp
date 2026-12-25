@@ -89,4 +89,4 @@ static H16 sda_m62c0(0x7fff);
 static H16 sda_m62bc(0x4000);
 static M44 D_80448b68(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_80448ba8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static Hints D_80448bc0;
+Hints D_80448bc0;

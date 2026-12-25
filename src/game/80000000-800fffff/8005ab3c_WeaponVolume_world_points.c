@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 typedef struct P { f32 x, y, z, w; } P;
 typedef struct WV { P p[4]; } WV;
-extern WV D_80350A18[16];
+extern WV D_80350a18[16];
 void WeaponVolume_world_points(void *a0, int kind, P *out, const f32 *m) {
     f32 saved_reg_f30;
     int i;
     for (i = 0; i < 3; i++) {
-        const P *p = &D_80350A18[kind].p[i];
+        const P *p = &D_80350a18[kind].p[i];
         P *o = &out[i];
         f32 x = p->x, y = p->y, z = p->z;
         f32 a, b, c;

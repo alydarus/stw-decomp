@@ -34,13 +34,13 @@ extern "C" char D_8033fc30[];
 static const char *pre = "PIXEL_FORMAT_555 \0PIXEL_FORMAT_565 \0PIXEL_FORMAT_1555\0PIXEL_FORMAT_4444\0PIXEL_FORMAT_888 \0PIXEL_FORMAT_8888\0PIXEL_FORMAT_X888\0PIXEL_FORMAT_GREY\0PIXEL_FORMAT_DXT1\0PIXEL_FORMAT_DXT2\0PIXEL_FORMAT_DXT3\0PIXEL_FORMAT_DXT4\0PIXEL_FORMAT_DXT5\0PIXEL_FORMAT_COUNT\0COMPRESSED_PIXEL_FORMAT_DXT1\0COMPRESSED_PIXEL_FORMAT_DXT3\0COMPRESSED_PIXEL_FORMAT_DXT5\0COMPRESSED_PIXEL_FORMAT_COUNT";   /* TU string pool head */
 struct BF { u8 f:1; };
 struct PL { unsigned int n; int x4, x8; void *xc; char p10[0x14]; BF b24; char p25[3]; char a28[0x64][0x10]; char a668[0x64][0x10]; };
-static PL gpool;
+PL D_80455eec;
 struct Reg { Reg() {
-    gpool.n = 0x64; gpool.x4 = 0x3f; gpool.x8 = 0; gpool.xc = 0;
-    gpool.xc = __construct_new_array(Memory_Alloc(gpool.n * 0x48 + 0x10, D_8033fc30, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__9ModelTintFv, 0, 0x48, 0x64);
-    for (unsigned int i = 0; i < gpool.n; i++) {}
-    __construct_array(gpool.a28, (void *)__ct__4Vec4Fv, 0, 0x10, 0x64);
-    __construct_array(gpool.a668, (void *)__ct__4Vec4Fv, 0, 0x10, 0x64);
-    gpool.b24.f = 0;
+    D_80455eec.n = 0x64; D_80455eec.x4 = 0x3f; D_80455eec.x8 = 0; D_80455eec.xc = 0;
+    D_80455eec.xc = __construct_new_array(Memory_Alloc(D_80455eec.n * 0x48 + 0x10, D_8033fc30, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__9ModelTintFv, 0, 0x48, 0x64);
+    for (unsigned int i = 0; i < D_80455eec.n; i++) {}
+    __construct_array(D_80455eec.a28, (void *)__ct__4Vec4Fv, 0, 0x10, 0x64);
+    __construct_array(D_80455eec.a668, (void *)__ct__4Vec4Fv, 0, 0x10, 0x64);
+    D_80455eec.b24.f = 0;
 } };
 static Reg greg;

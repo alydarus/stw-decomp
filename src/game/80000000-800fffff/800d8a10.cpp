@@ -47,6 +47,6 @@ extern "C" Table D_802f60a8;
 
 static H16 sda_m7190(0x7fff);
 static H16 sda_m718c(0x4000);
-static M44 D_8038d168(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
+M44 D_8038d168(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 static RGB5A1 D_8038d1a8[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
-static int sda_m7118 = D_802f60a8.x1a0.last - D_802f60a8.x1a0.first + 1;
+int sda_m7118 = D_802f60a8.x1a0.last - D_802f60a8.x1a0.first + 1;
