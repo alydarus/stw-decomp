@@ -61,7 +61,7 @@ the chain and runs it when it is done.
 | `LABEL name key` | text from the text file; a number as name makes a table of texts |
 | `TEXT name label x y w h align font` | text on the screen; if the label is a variable, its value picks the numbered label |
 | `NUM name int x y w h . .` | number on the screen |
-| `INT name start [number]` | variable, 0 to 255; with a number the program can use it too |
+| `INT name start [number]` | variable, 0 to 255; with a number the program can use it too and may replace the start value at once |
 | `BOOL name true/false [number]` | the same for yes/no |
 | `ITEMS name a b c` | group of widgets, usable where a widget is |
 | `ACTIONS name` | list of actions; the lines below belong to it, and its name can be used as an action |
@@ -107,7 +107,8 @@ Nine variables work without a number, by their name: `int_sfx_volume`, `int_spee
 
 ## 5. Texts
 
-A text file has entries `[KEY]` and `{text}`. `//` starts a comment up to the end of the line. Keys are compared without regard to capitals. One character is one byte; only Japanese text is converted from two bytes (800a9d00).
+A text file has entries `[KEY]` and `{text}`. `//` starts a comment up to the end of the line. In level files keys are compared without regard to capitals (800aa060).
+In `GLOBALS.TXT` capitals count, and a key also fits a longer name that begins with it (800aa648 compares only the length of the key in the file). One character is one byte; only Japanese text is converted from two bytes (800a9d00).
 
 | File | Used through | Look-up |
 |---|---|---|
@@ -216,14 +217,15 @@ When a block is loaded, only the check value is compared (`MemoryCard_IsCorrupt`
 
 ## 9. To change X, look at Y
 
-1. **All levels open**: in the script `INT maxlevel 0 21` -> start value 14; but options from a card overwrite it. Safer: put the name `all_unlocked` in the actions of a page.
+1. **All levels open**: put the name `all_unlocked` in the actions of a page. The start value in `INT maxlevel 0 21` has **no** effect: right after reading the script, 800ee640 writes the program's values into all numbered variables it knows (800f21b8, 800f2654).
+   Options loaded from a card overwrite it again (800f31b4).
 2. **Arena opens earlier**: the numbers in `maxlevel_2_maxarena`.
 3. **Add a level to the menus**: an `IF clevel = N LEVEL name` line in the lists that start levels (lines 5327 and 8211), and the steps behind (`clevel_plus`, texts, map).
 4. **Other order of the levels**: the same `LEVEL` lines. Note that level 9 without a checkpoint starts the film level `level07d`.
 5. **More points to spend**: `hand_out_fog_tokens`, `hand_out_mcomplete_tokens`.
 6. **New arena option**: a scripted master in the arena's entity file; a name in the table 802edbc8; a byte in the options block; a variable, a button and a text in the script. All 25 places are taken, so the block must grow (section 10).
 7. **Change a text**: the text file in every pack that contains it. `GLOBALS.TXT` is in **every** level pack.
-8. **New global text**: a new number in the table 803175f0 and an entry in all language files.
+8. **New global text**: a new number in the table 803175f0 and an entry in all language files. Extend the table **first**: a key that is in the file but not in the table is written behind the list of texts (800aa648).
 9. **Another language**: files with the name of an existing one, or a longer table 8031bc8c; the script language number is variable 80.
 10. **Difficulty**: table above, 8016e634; the use in a hit is `ScaleDamageForDifficulty` 8004c0d0.
 11. **Save anywhere (PC version)**: `EntityManager_save_state` 8006a64c + `Character_SaveSnapshot` 80045b0c save only what a checkpoint needs. Living enemies, positions and running delays are **not** saved.

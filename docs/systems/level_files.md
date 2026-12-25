@@ -5,7 +5,7 @@ All layouts below were compared with the files of the 23 levels and arenas of th
 
 ## 1. What the system does
 
-A level is one pack file, `data/level01.pak` for example. Inside are between a few hundred and two thousand files: scenery, textures, collision, the waypoint network,
+A level is one pack file, `data/level01.pak` for example. Inside are between about 850 and 2,300 files: scenery, textures, collision, the waypoint network,
 the list of entities, character models, animations, sounds, texts and particle effects. Everything the level needs is in its pack, also files that other levels contain too;
 nothing is shared between packs. After loading, the pack is closed.
 
@@ -75,11 +75,11 @@ In the shipped packs it is the order of loading, which avoids searching on the d
 | `SOUND\SCRIPTS\...` | | 80187d0c | sound scripts: global, level, "FOTG", characters |
 | `<L>ENTITIES\CHAR_TYPES.BIN` | 4 per type | 80187d0c | list of character types, only for the sounds |
 | `<L>WORLD\*.BIG` | | 800d9728 | animation of one body |
-| `TEXT\<language>\GLOBALS.TXT` | 27 K | 800aa14c | texts of the program |
+| `TEXT\<language>\GLOBALS.TXT` | 26 K (English) | 800aa14c | texts of the program |
 | `<L>OLFS\WAYPT_INDICES.IND` | up to 200 K | 8006bd90 | which waypoints lie in which cell |
 | `<L>OLFS\WAYPTS3D.PT2` | up to 346 K | 80075524 | waypoints and connections |
 | `<L>ENTITIES\TEST.ENT` | 16 K to 3.1 M | 80067368 | all entities, see section 5 |
-| `<L>TEXT\<language>\LEVEL01.TXT` | 67 K | 800a9760 | texts of the level |
+| `<L>TEXT\<language>\LEVEL01.TXT` | 4 K to 176 K | 800a9760 | texts of the level |
 | `<L>ENTITIES\CHARACTER_PROGRESSION.TXT` | 600 | 80056aec | the player's weapons in this level |
 | `CHR_MDLS\...`, `ANIMS\...` | | 8005b5ac and character kinds | models (.SAM), skeletons (.BNS), textures, faces (.GMM), animations (.ANM) |
 | `PARTICLES\...`, `<L>PARTICLES\...` | | 80066cd0 | particle effects as text, and `SAMPLES.DAT` |
@@ -104,7 +104,8 @@ texture points, indices, flags: arrays that may be freed after loading), then po
 colour indices, texture points (2 x 2 bytes), indices. Then the layers: a 2-byte count, 5 bytes each (flags for transparency and depth). Then a 2-byte count and one byte each. Then the materials: a 2-byte count;
 each has a name closed by zero (only the last 7 letters are kept), layer, texture (0xffff = none) and priority, 2 bytes each.
 
-**MODELS.LAN**: one word, then 64 x 64 patches of 10 x 10 m, each 5 x 5 points of 8 bytes: height (float; the value 0xff7fffff means hole), and 4 bytes, probably a colour (inferred).
+**MODELS.LAN**: one word, then 64 x 64 patches of 16 x 16 m (a point every 4 m, 8023dedc), each 5 x 5 points of 8 bytes: height (float; the value 0xff7fffff means hole), and 4 bytes, probably a colour (inferred).
+The patches cover 1024 x 1024 m around the origin, more than the 640 x 640 m on which one can walk.
 
 **MODELS.FLP**: +0 size, +4 count; from +0x10 records of 80 bytes: matrix 4 x 4 floats, one word, first frame (a model number), number of frames, 1 = plays by itself.
 
@@ -129,8 +130,9 @@ values that are not identified, number of a ladder or -1. Then per waypoint: cou
 Ladder list: count, 12 bytes each: waypoint, waypoint, number of the ladder. Then a count of *words* and 12 bytes per path linker: number of the linker, connection there, connection back (counted through the whole file).
 A size of 0 or 12 means: no waypoints (level08 has none).
 
-**CHARACTER_PROGRESSION.TXT**: one line per weapon (`SWORD`, `SPEAR`, `AXE`, `TWIN_SWORDS`, `BOW` ...): tier 0 to 3, 0 = not in this level, and the word `OFF` if the player gets it only during the level; one line `CHARACTER_PROG` with five numbers
-(80056aec).
+**CHARACTER_PROGRESSION.TXT** (80056aec): one line per weapon (`SWORD`, `SPEAR`, `AXE`, `TWIN_SWORDS`, `BOW`): 0 = not in this level, 1 = without power attack, 2 or 3 = with it (inferred from the comment in the file and the flag at +0x26), and the word `OFF`
+if the player gets it only during the level. One line `CHARACTER_PROG` with one number v, 1 to 3: the tier of **all** weapons becomes v - 1 (the numbers in the weapon lines do not set it), greatest health 133 x v, greatest power 100 x v.
+This loader does not use the lines `SHIELD` and `SPARTAN_DISPLAY`.
 
 ## 5. TEST.ENT
 
@@ -172,28 +174,28 @@ The number of an entity is its place in the file, starting with 0. Record 0 is a
 
 ```
 zone (6)   +0x38 number of groups
-  group (1)   +0x38 character type, +0x3c alive at once, +0x40 number of spawn points
+  group (1)   +0x38 character type, +0x3c how many of its points have a fixed body (+0x50 of the point is not -1), +0x40 number of spawn points
     spawn point (2)  x as many as +0x40 says
   group ...
 zone ...
 ```
-The loader connects them only by their order (`ent_load.h`: zone and group being filled). The first zone is counted apart from the others: for each character type the program provides the number of the first zone plus the largest number of any
-other zone.
+The loader connects them only by their order (`ent_load.h`: zone and group being filled). The first zone is counted apart from the others: for each character type the program adds the numbers +0x3c of the first zone and the largest of any
+other zone. The sum over all types is the number of bodies at the start of the pool that are kept for fixed points (80067ad0, 8005af3c). It is no limit for living soldiers; that is header +0x1c. (In all 1,273 groups +0x3c equals the count of fixed points.)
 
 ### 5.4 Records of the most useful types (fields behind +0x38)
 
 | Type | Fields |
 |---|---|
-| 2 spawn point | +0x38 character type, +0x3c number of orders, +0x40 side (0 = the usual one of the type), +0x4c 1 = does not appear with its group, +0x54 entity to trigger when he appears |
+| 2 spawn point | +0x38 character type, +0x3c number of orders, +0x40 side (0 = the usual one of the type), +0x4c 1 = does not appear with its group, +0x50 fixed body number or -1, +0x54 entity to trigger when he appears |
 | orders 9, 10, 12, 13, 22, 38, 42, 55, 71, 83, 84, 99, 103 ... | +0x38 number of the **spawn point** they belong to, +0x3c squad or 0, +0x40 six reactions, +0x58 six values for them, +0x70 own fields |
-| 13 patrol | +0x70 first marker, +0x74 way of moving, +0x78 activity at the end, +0x7c 1 = fights on the way, +0x80 1 = starts from the beginning after a break |
+| 13 patrol | +0x70 first marker (type 5, 78, or a multi-trigger 148 that picks one), +0x74 way of moving, +0x78 activity at the end, +0x7c 1 = fights on the way, +0x80 1 = starts from the beginning after a break |
 | 5 marker | +0x38 waiting time, +0x3c number for the path search, +0x40 next marker |
 | 7 spawner | +0x38 alive at once, +0x3c total, +0x40 batch, +0x44 size of the first batch (0: all, 1: one batch), +0x48 entity to trigger, +0x50 list of spawn points, +0x54 kind, +0x58 delay in seconds (float) |
 | 8 multi-manager | +0x38 count, +0x3c 26 floats, +0xa4 26 targets |
 | 15 relay, 35 master, 40 set control | +0x3c list, +0x40 count (+0x44: 35 scripted, 40 mode) |
 | 28 / 29 command | +0x38 command; 29: +0x40 list, +0x44 count |
 | 26 cylinders | +0x38 cell x, +0x3c cell z, +0x44 list, +0x48 count |
-| 30 boxes | +0x38 cell x, +0x3c cell z, +0x44 list, +0x48 count, +0x4c for: 0 all characters, 1 player, 8 projectiles, 15 explosions; +0x50 1 = trigger area, 0 = hittable box; +0x54 1 = only a height band |
+| 30 boxes | +0x38 cell x, +0x3c cell z, +0x44 list, +0x48 count, +0x4c for: 0 the player only, 1 all characters, 8 projectiles, 15 explosions; +0x50 1 = trigger area, 0 = hittable box; +0x54 1 = only a height band |
 | 59 spatial trigger | see `entities.md`, 4.4 |
 | 85 world | +0x38 sun position, +0x44 point the sun looks at, +0x50 sun colour, +0x5c ambient, +0x68 shadow (4 values), +0x78 text colour, +0x88 fog distance (at most 1000), +0x8c fog colour, +0x98 base colour (4), +0xac clouds: height, scale, speed, angle; +0xbc 1 = radar |
 | 136 checkpoint | +0x38 number, +0x3c bodies, +0x40 kept free, +0x44, +0x48, +0x4c path budgets |
@@ -234,7 +236,7 @@ entities; waypoints before entities, their ladder links after them.
 7. **Move a trigger area**: change all its box entries in type 30 records, in all cells; add entries where it reaches a new cell.
 8. **Light, fog, clouds, HUD text colour**: record type 85; blending in the level: type 194.
 9. **Another character type in a level**: a group and spawn points with the new type, and in the pack its models, skeleton, texture and animations, and its sound script; add it to `CHAR_TYPES.BIN`.
-10. **Give the player a weapon from the start**: `CHARACTER_PROGRESSION.TXT`.
+10. **Give the player a weapon from the start**: a number above 0 without `OFF` in `CHARACTER_PROGRESSION.TXT`. Its strength follows from `CHARACTER_PROG`, together with health and power.
 11. **Walkable ground**: three files must agree: `MODELS.LAN` or models (seen), `LAND.HMP` (walked on), `PLANES.COL` (walls, bridges, platforms).
 12. **PC version with 64 bits**: 80063398 writes pointers over 4-byte numbers of the loaded file. This tree needs its own structure with room for 8 bytes. The lists of an entity keep 4-byte numbers and are harmless.
 

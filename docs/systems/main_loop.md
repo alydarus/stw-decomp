@@ -36,7 +36,8 @@ static constructors  -> System_Init 80007014 (listed in the constructor table at
      OSInit, Video_Init 80005e04, sound memory, AX/MIX/AXART sound libraries
 main 800df0c8
      System_LoadResources 8007d00c   language from the console, pads
-     ParseCommandLine     800dee44   -level NAME, -checkpoint N, -lang N, -howard, -ian; a normal console start gives no arguments
+     ParseCommandLine     800dee44   -level NAME, -checkpoint N, -lang N, -qa, -entlog, -savereplay NAME, -loadreplay NAME, -makemovie NAME,
+                                     -howard, -ian; a normal console start gives no arguments
      LoadSections         800de878   reads data\sections.txt
      loop: Sections_Step  80074d50   until it returns 0
      System_ClosePaks     8007d21c
@@ -47,7 +48,8 @@ main 800df0c8
 Holding button 0x200 (B) on pad 1 while starting asks for progressive scan on a console set to NTSC, or for 60 Hz on a PAL console.
 
 `LoadSections` keeps these keys of `sections.txt`: `start_section`, and per section `TYPE` (`STD_LEVEL` or `FNT_END`), `PATH`, `SPARTAN`, `CHECKPOINT`.
-`CHECKPOINT` is not per level: the last one read wins, because it is stored in the one save block (803a7b14 + 0x1c).
+`TYPE` must be the first key of a section: `PATH`, `SPARTAN` and `CHECKPOINT` before it are ignored.
+`CHECKPOINT` is read in `[init]` and in level sections, not in menu sections. It is not per level: the last one read wins, because it is stored in the one save block (803a7b14 + 0x1c).
 Then the section named by `start_section` is queued.
 
 Do not rely on `-level`: `ParseCommandLine` runs before `LoadSections`, so the list it searches is still empty, and `Sections_Get` 80075044 hangs for an unknown name.
@@ -146,7 +148,7 @@ when you look for a leak.
 | 18 | `ActiveCharacters_UpdateActivities` 8005c960 | the current activity of every character | P |
 | 19 | `ActiveCharacters_Update` 8005c9d0 | corpses; movement 8005cc1c; walls 8005cd48; triggers, tactics, player 8005ce28 | P |
 | 20 | `DebugPause::Update` 800e80e8 | Start button, pad pulled out, debug menu, pause menu | |
-| 21 | `GameState_Update` 800db568 | won, killed, quit; pause after 120 s without a button | |
+| 21 | `GameState_Update` 800db568 | won, killed, quit; pause after 120 s without A, B, X or Y | |
 | 22 | `Level_CheckDebugWarps`, `Level_CheckLevelChange` | restart or leave (returns 0) | |
 | 23 | `SoundSystem_Update` 8015ea40 | | |
 | 24 | `CameraState_Update` 8016598c, `Camera_update_view_matrix` 8007d114 | the camera for the **next** picture | |
@@ -188,7 +190,7 @@ The entity manager has its own clock (+0x40) and frame counter (+0x44), advanced
 |---|---|---|
 | Frame rate | 50 or 60 | argument of `Video_SetFrameRate` 80072fc8; called from 80005e04 and from the TV setting 800f3950 |
 | Slow motion: power bow / super attacks | 0.05 / 0.16 | 80055d18 / 801dfb10 |
-| Pause without input | 120 s | 800db568 |
+| Pause without input (A, B, X, Y and one more input flag are looked at) | 120 s | 800db568 |
 | Pause after loading if the pad is missing | after 10 frames | 800e80c8 |
 | Graphics command buffer | 0x80000 bytes | 80005e04 |
 | Memory left for the system library | 0x203a0 bytes | 80268ac0 |
@@ -199,7 +201,7 @@ The entity manager has its own clock (+0x40) and frame counter (+0x44), advanced
 ## 5. To change X, look at Y
 
 1. **Add a level**: a new `[NAME]` block with `TYPE=STD_LEVEL` and `PATH` in `data/sections.txt`, and `data/NAME.pak`. The menus must also name it (`menus_text_save.md`).
-2. **Start directly in a level**: set `start_section` to the level's name, and `CHECKPOINT=` in any section for the checkpoint. In the PC version swap the calls of `ParseCommandLine` and `LoadSections` in `main` 800df0c8 and let
+2. **Start directly in a level**: set `start_section` to the level's name, and `CHECKPOINT=` in `[init]` for the checkpoint. In the PC version swap the calls of `ParseCommandLine` and `LoadSections` in `main` 800df0c8 and let
    `-level` replace `start_section`; then `-level NAME -checkpoint N` works.
 3. **Skip the loading picture**: remove the `fe_load` entry in `EntityManager_change_level` 8006b350.
 4. **Higher frame rate in the PC version**: do not simply raise the rate; many counters count frames, not seconds (spawner delays, tutorial, menus). Safer: keep 60 steps per second and
@@ -231,5 +233,5 @@ The entity manager has its own clock (+0x40) and frame counter (+0x44), advanced
 - `sections.txt` is opened twelve times and closed again at the start (8007cab4). Purpose unknown; probably a test left in, or a way to fill the pool of file records (inferred).
 - The key `SPARTAN` is stored in the level (+0x231). No line of the shipped file uses it, and I did not find a reader.
 - `sections_D.txt` lists a demo version (`fe_demsp`, `ArenaD`, `level50`). `arenaD.pak` is on the disc, but no section in `sections.txt` uses it.
-- The replay code (8023e904 to 8023f36c) records pads, but the pad reader ignores the recorded data in this build (8007d1e4 passes 0). Whether replays ever work here is not tested.
+- The replay code (8023e904 to 8023f36c; switched on by `-savereplay` and `-loadreplay`) records pads, but the pad reader ignores the recorded data in this build (8007d1e4 passes 0). Whether replays ever work here is not tested.
 - `CharacterKinds_SetTable3` 80060d34 fills a table that no loop here calls.

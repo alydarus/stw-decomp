@@ -122,9 +122,12 @@ The conditions are tested in `TriggerArea_check_crossing` 801cf764. Record field
 | +0x44, +0x48 | delay before the trigger, time until it can fire again; whole seconds |
 | +0x4c | 0 when entering, 1 when leaving, 2 both |
 | +0x50 | 1 once, 2 again and again, 0 fires by itself at the start of the level |
-| +0x54 | condition: 0 all, 1 player, 2 enemies of the player, 3 friends (player too), 4 character with the name at +0x5c, 7, 8, 9 and 13 projectiles, 10 player has a key (and loses it), 11 player has no key, 12 no test in the code, so like 0, 14 side at +0x60, 15 explosions, 16 friends without the player, 17 members of the squad named at +0x5c |
+| +0x54 | condition: 0 the player, 1 any character, 2 enemies of the player, 3 friends (player too), 4 character with the name at +0x5c, 7 projectiles of the player, 8 all projectiles, 9 and 13 projectiles with a certain flag (8. bit of their +0x64; burning ones, inferred), 10 player has a key (and loses it), 11 player has no key, 12 no box, only starts by itself (see +0x50), 14 side at +0x60, 15 explosions, 16 friends without the player, 17 members of the squad named at +0x5c |
 
-The boxes are not in this record but in type 30 records, one per grid cell. An area without a box never fires.
+**The condition alone does not decide who can fire the area.** The boxes are not in this record but in type 30 records, one per grid cell, and their field +0x4c chooses the list: 0 = tested for the player only, 1 = for every character,
+8 = projectiles, 15 = explosions. `check_crossing` has no test for the conditions 0 and 1; the list makes the difference (cell +0x68 player 8006d39c, +0x78 all 8006de18). In all shipped levels condition 0 has boxes of kind 0,
+the conditions 1 to 4, 14, 16 and 17 have kind 1, 7 and 8 have kind 8, 15 has kind 15. Set both together.
+An area without a box never fires, except once at the start with +0x50 = 0.
 A listed area remembers its count, so "once" survives a checkpoint.
 
 ## 5. The class table: what each slot is for
@@ -194,13 +197,13 @@ There are **no numbers or names in this data**; it is read back in the same orde
 2. **Other enemies**: `char_type` at +0x38 of the character group (type 1) and of its spawn points (type 2). The model must be in the level's pack.
 3. **Let a group fight for the player**: side at +0x40 of the spawn points, or an entity of type 46.
 4. **Endless waves**: total 0 at +0x3c of a type 7, kind 0 at +0x54, and enough free spawn points in its list (+0x50).
-5. **A new switch**: spatial trigger (59) + a box (30) + target number. Take a free condition from section 4.4.
-6. **Something after N deaths**: man counter (129) or capacitor (24) as the target of the spawn points' own trigger.
+5. **A new switch**: spatial trigger (59) + a box (30) + target number. Choose the condition and the matching kind of box from section 4.4.
+6. **Something after N deaths**: capacitor (24) as the target (+0x28) of the spawn points; a dying soldier triggers it. Or a man counter (129): it watches by itself while it is enabled and must **not** be the target, because a trigger switches it on and off (801735e8).
 7. **A new entity type**: a loader `EntLoad_X`, a case in the switch of 80067ad0, if necessary a case in 8006901c. Derive from the listed entity and add yourself to the list with 80066840.
 8. **A new order for soldiers**: derive from `CharacterOrder`, write Think, OnEnter and ResetState, call the "finish" pattern (set bit, trigger the target, go back to the default order), see `Ent_ACT_TELEPORT_Think` 80039480 as a short example.
 9. **Open all gates**: send command 20 to doors, or trigger the animated bodies (56, 81).
 10. **Watch the logic**: `Entity_LogEvent` 80066a28 is empty in this program. Every command arrives there with the entity and its text. Fill it, and add a line in `EntityManager_trigger` 80066f40 with number, name and sender.
-11. **Two players**: the areas ask for character type 0 (`check_crossing` 801cf764, conditions 1, 10, 11, 16; 800430e8); the cutscenes and use points use the one player pointer 80478578.
+11. **Two players**: `Character_PostUpdate` 800430e8 tests the "player only" boxes for character type 0 alone, and in `check_crossing` 801cf764 the conditions 10, 11 and 16 mean the player; the cutscenes and use points use the one player pointer 80478578.
 12. **Repair command 16**: slot +0x64 instead of +0x60 in 80176080.
 
 ## 8. All entity types
@@ -211,7 +214,7 @@ A loader that makes nothing leaves the number empty. Do not trigger such a numbe
 | No. | Name | Group | Record | In the game | What it is |
 |---|---|---|---|---|---|
 | 0 | UNKNOWN | - | - | never | unknown; the loader makes nothing (80269470) |
-| 1 | CHARACTER_GROUP | char | 0x50 | 1273 in 23 | character group: one character type, how many alive at once, how many spawn points follow it in the file (80269478) |
+| 1 | CHARACTER_GROUP | char | 0x50 | 1273 in 23 | character group: one character type, how many of its points have a body of their own, how many spawn points follow it in the file (80269478) |
 | 2 | CHARACTER | char | 0xa0 | 24951 in 23 | spawn point of one character; owns the list of its orders. Trigger: passed on to the living character (802695ac) |
 | 3 | CAMERA | cine | 0x90 | 1275 in 23 | one camera shot. Trigger: starts it; can trigger others at its end, at a set time and at the fade (80269714) |
 | 5 | POSITION_MARKER | place | 0x50 | 15095 in 22 | position marker with direction, waiting time and number of the next marker (patrol paths) (80269780) |
