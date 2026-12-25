@@ -209,12 +209,14 @@ If the hero attacks, the row of the table is not type 0 but the one of his weapo
 ## 5. To change X, look at Y
 
 1. **Faster or slower attacks of one type:** `ATTACK_SPEED`. Impact time and steps follow, because they come from the clip.
+   *Tried in the game: careful. With ATTACK_SPEED 2 the soldiers hit the hero **less** often (21 blows instead of 30 in 73 s). The reason was not searched. Use ATTACK_INTERVAL_TIME, MIN_IMPACT_TIME_DIFF and MAX_MULLER_COUNT for more pressure (`ai.md`).*
 2. **A blow that hurts for longer:** `START_PAIN` / `END_PAIN` in the clip.
 3. **More people per sweep:** the constant 5 in 80026250 (`MOST`) and in 801dbb80. The hit list in the activity has five places and the activity slot is full; read section 6 first.
 4. **Longer combo of the hero:** 8002d69c counts 0 to 3, so clips 0x31 to 0x34. Clip 0x35 (attack 5) exists for the four weapons but is never chosen here. Raise the limit from 4 to 5 to use it. Not tested.
 5. **Combos that flow faster:** the two times in 80025588.
 6. **Give a soldier a second and third blow:** add his type to 80025334 or 80025e28 and give him clips for "part B", "part C" (0x4C and up).
 7. **Make an attack throw people:** `WEAPON_DAMAGE x = n IMPACT_IN_AIR DENY_REMAP`.
+   *Tried in the game: works. The hero flies (activity 0x3E) at every blow of the weak grunts instead of only flinching (0x3D).*
 8. **Make one type immune to being thrown:** `IMPACT_LEVEL IMPACT_IN_AIR IMPACT_LEVEL_2` and, against `DENY_REMAP`, `FORCE_IMPACT_REMAP YES`.
 9. **Vulnerable rolls:** clear or do not set +0x30C bit 0x20 in 80011cf4 (roll) and 800105d0 (dodge). The AI reads the same bit to see whether somebody is dodging.
 10. **Parry at the right moment:** 8004a71c is the one place for blocked blows; time since the guard began is available as `block_held_time` in Health (counted by 8009fc08).

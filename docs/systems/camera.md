@@ -214,7 +214,9 @@ Frame end: Camera_SetupView 800817c0            view volume, fog; used from the 
 ## 5. To change X, look at Y
 
 1. **Camera farther away or closer.** `Ramp_set_by_x` in 801f11b0 (6.05, -0.25, 14). Change the same limits in 801f4078, and 6.05 / 6.04 in 801f1ee0.
+   *Tried in the game: works. 9 and 25 instead of 6.05 and 14: nearest 9.0 m, farthest 25.0 m, 15.75 m high. Changing the two numbers of 801f11b0 was enough for the stick; the limits in 801f4078 only set how fast the camera turns there.*
 2. **Higher view for big battles.** Raise the angle in 801f11b0 (0.785 = 45 degrees) or the height -0.25. The debug editor 801f23f8 changes the angle with the pad.
+   *Tried in the game: both work. 60 degrees: 6.6 m above the focus instead of 3.7 at the normal distance, 13.5 instead of 7.7 at the farthest. Height 3 instead of -0.25: 3.0 m at the nearest, 10.95 at the farthest.*
 3. **Wider view.** 45 in 801685c0 and in `CameraState_ShowPlayer` 80147e50, and +0x70 of the ET_CAMERA that starts play in each level. The interface is not affected (it is drawn flat).
 4. **Camera that turns with the hero.** Set `turn_behind_requested` (+0x25 of the eye) while he walks, or call `LeashEye_TurnToHeading` 801f3204.
 5. **Lock on to an enemy.** Use what the bow does: `CameraState_SetAimHeading(803a871c, heading to the enemy)` in every frame. This also turns off stick turning.
@@ -223,6 +225,7 @@ Frame end: Camera_SetupView 800817c0            view volume, fog; used from the 
    search off. The 0.175 s there is not a delay: a higher value lets each swing run longer.
 8. **No close-view offsets.** Byte 803a64dc+0x69 sets them to zero. It also turns off the smallest distance and the smoothing of the eye (80166504).
 9. **New fixed camera.** An entity of type 3 with mode 1, a place, an entity to look at, +0x54 = 1 for a blend and +0x58 for the length. Trigger it by any entity.
+   *Tried in the game: works. Blend from the play camera in about one second, then exactly the place and the 60 degrees of the record.*
 10. **Return to normal play.** A type 3 with mode 5 and the player as target, or let the shot end by its time; the old mode comes back by itself.
 11. **Less shake.** Scale the result of 80147a98 where 80147338 uses it. Scaling inside 80147a98 before its end also weakens the rumble of the pad.
 12. **Shake at a place of your own.** 801472cc with a preset that has a reach (0, 2, 3 or 5).

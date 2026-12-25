@@ -171,11 +171,13 @@ Leaving a level puts score plus the points still open into +0x24 (80073fb8).
 1. **More health or stronger from the start:** `CHARACTER_PROG` in that level's file, or the 133 and 100 in 80056aec.
 2. **All weapons in every level:** the weapon lines there: number 2, without `OFF`.
 3. **Power points that count one by one:** the test for exactly 10 in 800565a8.
+   *Tried in the game: the original rule is really so: 9 points gave no power, 10 gave 100 (300 instead of 200). 5 health points gave 66 health, 9 damage points 0.36.*
 4. **More arrows:** 30 stands in 80056908 (start), 8017896c (pickups), 80045c2c (after loading a checkpoint) and in the debug menu.
 5. **Charged attack more often:** 7000, 8 and 45 in 801eddd4 and 801edf44.
 6. **Power for killing:** the drop line of `THE_SPARTAN` in battle.txt decides what nearly every killed enemy leaves (not those with `PICKUP_TYPE_NOTHING` 100 %, see characters.md); `PICKUP_VALUE` lines decide how much it gives (one byte, at most 255).
 7. **Make the "rage" pickups do something:** cases 4 to 6 in 8017896c; for example call 801edf44 with the object's value.
 8. **Rage without slow motion:** 800df784 sets the clock; the time itself is in 80055cd4.
+   *Tried in the game: the pickup sets the timer to 30 s and the step of the world to 0.3 of normal, and it ends as described.*
 9. **Other buttons:** the four small functions at 80079474 to 8007971c, or a new mode in them. The remaining buttons are tested inside each action.
 10. **Another priority** (say, roll before attack): the sequence in 8002aa60.
 11. **A second hero:** he needs his own progress record (made only for character 0 in 8005af3c), his own power state (fixed address in 80044474), pad number (8005686c takes the first pad) and a drawing object. Every place that means "the player" goes through one pointer (80478578) or tests type 0.

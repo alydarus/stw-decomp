@@ -68,13 +68,13 @@ A man spawned by a spawner takes part in physics in the same frame. He enters th
 
 ### Refill spawner, step by step (801729d8)
 
-1. First time only: word 17 = 0 creates all places at once, 1 creates one batch, anything else none (80172c74).
+1. First time only: word 17 = 0 creates all places at once, 1 creates one batch, anything else none (80172c74). *Tried in the game: right for 0, 1 and 2.*
 2. When `alive <= places - batch`, the total is not used up, the side has room for a whole batch, and `living + batch <= live limit - kept free`: start the timer.
 3. After `delay` seconds create `batch` men. Each one is checked again (80172cc0).
 
 ### Burst spawner (8017315c)
 
-It tries `batch` times, with `delay` between the tries, then triggers its linked name and stops. With delay 0 all tries happen in one frame.
+It tries `batch` times, with `delay` between the tries, then triggers its linked name and stops. With delay 0 all tries happen in one frame. *Tried in the game: right (four tries, one second apart).*
 It does **not** look at the live limit of the checkpoint, only at free bodies and corpses. It is the easy way to fill the pool to the brim.
 
 ## 4. Numbers and where they come from
@@ -134,12 +134,16 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 2. **Larger pool:** header word 7. Up to 170 without any code change.
 3. **More than 170:** first move the neighbour table, see the next section.
 4. **Faster reinforcements:** word 22, and a smaller word 16 so a batch fits earlier.
+   *Tried in the game: works exactly: delay 2.0 gave one man every 120 steps, delay 1.0 with batch 2 two men after 60 steps.*
 5. **Endless battle:** word 15 = 0 with a refill spawner. **A fixed number of enemies:** word 15 = that number.
+   *Tried in the game: total 3 stops after three men, total 0 goes on.*
 6. **More places for one spawner:** word 14, plus as many new spawn points. The list must name real points; the spawner reads their side and orders. The simpler way is a second spawner.
 7. **Another troop type at a point:** word 14 of its group and word 14 of the point. The type of the **group** picks the body and model (8005bf10), the type of the point only picks the default side. Types must be loaded: see the limit of 32.
 8. **A stronger elite soldier:** change the type in `battle.txt`, not the spawner. A level load reads the copy inside its own pak, not the loose file (see `ai.md`, section 4).
 9. **Corpses stay longer:** 15.0 in 8005c9d0, and a larger pool; corpses use bodies.
+   *Tried in the game: the number of bodies is what counts; 3, 15 or 30 s gave the same battle in an arena with 160 bodies, because more than 10 places were free all the time.*
 10. **Spawner does nothing:** check in this order: zone or parent switched on, spawner active, places free, total, LIMITER (counts living men of the side, also those of other spawners), live limit.
+   *Tried in the game: LIMITER 2 on their side held a spawner with four places at two men. A live limit of 16 with 10 kept free stopped all refill spawners once more than six men lived; the first batch and the burst spawner ignored it.*
 11. **Spawn at a chosen position from code:** `Ent_CHARACTER_RespawnAt` 80172270 moves the point, drops it to the floor and spawns. `Ent_CHARACTER_spawn` 80172160 uses the stored place.
 12. **Second player:** body 0 is assumed to be the player in many places (for example 8005cc1c, 800344bc). Give the second one a reserved fixed body, and look for tests of index 0.
 13. **Watch it live** (GameCube memory): live limit u16 80359402, kept free 80359404, living 80359406, corpses 803593fc.
