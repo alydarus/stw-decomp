@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Entity_remove_from_update_list(void *);
 
-void Ent_REMOVER_Start(void *e) {
+void Start__11Ent_REMOVERFv(void *e) {
     Entity_remove_from_update_list(e);
 }

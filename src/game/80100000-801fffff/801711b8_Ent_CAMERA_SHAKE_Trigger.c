@@ -4,7 +4,7 @@ extern char D_803A871C[];
 typedef struct Ent75 { u8 x0[0x14]; f32 seconds; f32 strength; } Ent75;
 u8 Entity_is_enabled(Ent75 *);
 void CameraState_ShakeCustom(void *, f32, f32, f32);
-void Ent_CAMERA_SHAKE_Trigger(Ent75 *e) {
+void Trigger__16Ent_CAMERA_SHAKEFP15EntityInterface(Ent75 *e) {
     if (Entity_is_enabled(e) != 0) {
         CameraState_ShakeCustom(D_803A871C, e->seconds, e->strength, -1.0f);
     }

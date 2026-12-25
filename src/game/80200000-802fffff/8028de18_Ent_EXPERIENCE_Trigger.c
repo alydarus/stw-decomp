@@ -18,7 +18,7 @@ void PlayerProgress_AddSecret(PlayerProgress *);
 void Score_AddXp(void *, int, int, int, int, int, int);
 void Announcer_play_line(int);
 
-void Ent_EXPERIENCE_Trigger(Entity_803402A0 *e) {
+void Trigger__14Ent_EXPERIENCEFP15EntityInterface(Entity_803402A0 *e) {
     if (e->secret != 0) {
         PlayerProgress_AddSecret(sda13_m7708->progress);
         Announcer_play_line(0x16);

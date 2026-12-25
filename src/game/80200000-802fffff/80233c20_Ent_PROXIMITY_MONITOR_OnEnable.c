@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_PROXIMITY_MONITOR_EnabledChanged(char *);
 
-void Ent_PROXIMITY_MONITOR_OnEnable(char *arg0) {
+void OnEnable__21Ent_PROXIMITY_MONITORFi(char *arg0) {
     Ent_PROXIMITY_MONITOR_EnabledChanged(arg0);
 }

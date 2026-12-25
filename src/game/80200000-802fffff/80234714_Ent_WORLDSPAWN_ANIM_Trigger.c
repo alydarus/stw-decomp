@@ -13,7 +13,7 @@ struct Obj {
     f32 v48;
 };
 
-void Ent_WORLDSPAWN_ANIM_Trigger(struct Obj *obj)
+void Trigger__19Ent_WORLDSPAWN_ANIMFP15EntityInterface(struct Obj *obj)
 {
     if ((u8)Entity_is_enabled(obj) != 0)
         SceneLightingState_StartBlend(D_803D837C, obj->v14, obj->v48, obj->v4);

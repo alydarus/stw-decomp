@@ -22,7 +22,11 @@ struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
     u8 enabled : 1, x12 : 7;
 };
 struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858; can be switched on and off */
+#ifdef ENTITY_DTOR_IN_PLACE
+    virtual ~UpdateListEntity() {}
+#else
     virtual ~UpdateListEntity();                /* 0x8009a544 */
+#endif
     virtual void Think();                       /* +120 */
     virtual void OnAdded();                     /* +124 80066a40 */
     virtual void OnRemoved();                   /* +128 80066a44 */

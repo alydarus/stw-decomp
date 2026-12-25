@@ -4,7 +4,7 @@
 
 typedef struct { char p0[0x18]; u8 given; } Object;
 
-u8 *Ent_ACQUIRE_WEAPON_Save(Object *o, u8 *out, int *left) {
+u8 *Save__18Ent_ACQUIRE_WEAPONFPUcPi(Object *o, u8 *out, int *left) {
     (*left)--;
     *out = o->given;
     return out + 1;

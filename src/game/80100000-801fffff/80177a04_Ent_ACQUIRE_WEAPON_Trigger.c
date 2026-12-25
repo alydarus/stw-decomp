@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Ent_ACQUIRE_WEAPON_give(void *);
 
-void Ent_ACQUIRE_WEAPON_Trigger(void *o) {
+void Trigger__18Ent_ACQUIRE_WEAPONFP15EntityInterface(void *o) {
     Ent_ACQUIRE_WEAPON_give(o);
 }

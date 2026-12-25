@@ -7,6 +7,6 @@ typedef struct S80231860 {
 extern char D_8035A138[];
 M2C_UNK Lighting_turn_off_light(void *, u16);
 
-void fn_80231860(S80231860 *arg0) {
+void Stop__15Ent_LIGHTSOURCEFv(S80231860 *arg0) {
     Lighting_turn_off_light((D_8035A138), arg0->light);
 }

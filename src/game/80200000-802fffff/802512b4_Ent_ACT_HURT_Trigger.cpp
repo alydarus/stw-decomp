@@ -18,7 +18,7 @@ extern "C" void Character_Gib(Character *, Character *);
 extern "C" void Activities_StartFallLoop(Bits8 *);
 extern "C" void Activities_StartDeathStanding_v1(Bits8 *, Character *, const int *);
 extern "C" void Entity_trigger_target(O *, void *);
-extern "C" void Ent_ACT_HURT_Trigger(O *o, void *a);
+extern "C" void Trigger__12Ent_ACT_HURTFP15EntityInterface(O *o, void *a);
 static inline void kill(Character *e) {
     if (e->health.hp > 0) return;
     if (e->char_type == 0x15) {
@@ -34,7 +34,7 @@ static inline void kill(Character *e) {
         else Activities_StartDeathStanding_v1(f, e, 0);
     }
 }
-void Ent_ACT_HURT_Trigger(O *o, void *a) {
+void Trigger__12Ent_ACT_HURTFP15EntityInterface(O *o, void *a) {
     Character *e = EntityManager_get_entity_mapped(&D_8035b330, o->character_id)->v42();
     if (e) {
         switch (o->kind) {

@@ -81,7 +81,7 @@ extern World D_8035B330;
 /* stamps the start time (+0x24), activates, then its virtual 70 */
 struct Timed : O { char x4[0x24 - 4]; f32 start; };
 extern "C" void fn_80066840(Timed *);
-extern "C" void Ent_REMOVER_Trigger(Timed *p) {
+extern "C" void Trigger__11Ent_REMOVERFP15EntityInterface(Timed *p) {
     p->start = D_8035B330.clock;
     fn_80066840(p);
     p->v70();

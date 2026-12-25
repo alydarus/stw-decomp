@@ -12,7 +12,7 @@ extern "C" char D_8035b330[];
 extern "C" A *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Squad_RemoveCharacter(void *, Character *);
 extern "C" void Entity_trigger_self(O *);
-extern "C" void Ent_ACT_LEAVE_SQUAD_Trigger(O *o) {
+extern "C" void Trigger__19Ent_ACT_LEAVE_SQUADFP15EntityInterface(O *o) {
     Character *a = EntityManager_get_entity_mapped(D_8035b330, o->character_id)->f();
     if (a != 0 && (u32)a->crowd != 0) {
         B *b = (B *)EntityManager_get_entity_mapped(D_8035b330, o->squad_id);

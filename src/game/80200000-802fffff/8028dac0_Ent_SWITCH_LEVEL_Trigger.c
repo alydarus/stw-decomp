@@ -10,6 +10,6 @@ typedef struct Entity_8033FF08 {
 extern char D_8038D3C8[];
 void GameState_SwitchLevel(void *, const char *);
 
-void Ent_SWITCH_LEVEL_Trigger(Entity_8033FF08 *e) {
+void Trigger__16Ent_SWITCH_LEVELFP15EntityInterface(Entity_8033FF08 *e) {
     GameState_SwitchLevel(D_8038D3C8, e->level);
 }
