@@ -7,8 +7,8 @@ typedef struct G_8038d9e0 {
     u8 x114c[1];
 } G_8038d9e0;
 extern G_8038d9e0 D_8038d9e0;
-void Zoom_Start(u8 *p);
+void ScreenFlash_Start(u8 *p);
 
 void Ent_FLASH_Trigger(void) {
-    Zoom_Start(D_8038d9e0.x114c);
+    ScreenFlash_Start(D_8038d9e0.x114c);
 }

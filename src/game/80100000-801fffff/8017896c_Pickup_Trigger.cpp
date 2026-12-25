@@ -88,7 +88,7 @@ extern "C" void fn_800e2b00(void *);
 extern "C" void Highlight_StartBlueFlash(void *);
 extern "C" void SoundSystem_PlayStreamAt(int, V4 *);
 extern "C" void SoundEvents_PlayOnCharacter(char *, int, O *);
-extern "C" void PowerState_add_rage(XC *, int);
+extern "C" void PowerState_add_power(XC *, int);
 extern "C" void Ares_ReviveBody(O *);
 extern "C" void Character_FlamingArrows(O *);
 extern "C" void Character_RagePickup(O *);
@@ -128,7 +128,7 @@ extern "C" void Pickup_Trigger(S *s, Ent *e) {
                 }
             }
             break;
-        case 4: case 5: case 6:
+        case 4: case 5: case 6:    /* ORIGINAL FAULT: the rage pickups only play a sound. */
             SoundSystem_PlayStreamAt(0x6a, &o->pos);
             break;
         case 7: case 8: case 9:
@@ -138,7 +138,7 @@ extern "C" void Pickup_Trigger(S *s, Ent *e) {
                 if (o == sda_m7708 && o->power->power + T(s->type) >= o->power->max_power) SoundSystem_Play2D(0x4c);
             }
             {
-                PowerState_add_rage(o->power, T(s->type));
+                PowerState_add_power(o->power, T(s->type));
                 fn_80021b08(o->activity);
                 Highlight_StartBlueFlash(o->highlight);
             }

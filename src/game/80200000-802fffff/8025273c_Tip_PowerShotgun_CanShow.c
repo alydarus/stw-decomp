@@ -2,8 +2,8 @@
 #include "match/hints.h"
 extern Character *sda13_m7708;    /* the player */
 extern f32 sda13_m8000;    /* frames per second */
-u8 PlayerProgress_IsWeaponEnabled(struct PlayerProgress *, int);
-u8 PowerState_is_rage_full(struct PowerState *);
+u8 PlayerProgress_HasPowerAttack(struct PlayerProgress *, int);
+u8 PowerState_is_power_ready(struct PowerState *);
 extern Hints D_80448BC0;
 extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
 void Tip_RaiseUseCount(Tip *tip, u32 count);
@@ -30,10 +30,10 @@ s32 Tip_PowerShotgun_CanShow(Tip *tip) {
     if (D_80449338[18] < 3) {
         return 0;
     }
-    if (PlayerProgress_IsWeaponEnabled(sda13_m7708->progress, 4) == 0) {
+    if (PlayerProgress_HasPowerAttack(sda13_m7708->progress, 4) == 0) {
         return 0;
     }
-    if (PowerState_is_rage_full(sda13_m7708->power) == 0) {
+    if (PowerState_is_power_ready(sda13_m7708->power) == 0) {
         tip->frames = 0;
         return 0;
     }

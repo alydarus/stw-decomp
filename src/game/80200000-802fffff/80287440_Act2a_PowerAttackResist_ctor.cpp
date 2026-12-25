@@ -24,8 +24,8 @@ void PowerState_spend_rage(void *, int);
 void CameraState_Shake(void *, int);
 void Character_RumbleShort(void *);
 double atan2(double, double);
-u8 Rage_is_active(void *);
-void PowerState_end_rage(void *);
+u8 PowerState_is_lightning_active(void *);
+void PowerState_end_lightning(void *);
 }
 struct Act2a_PowerAttackResist;
 extern "C" void Act2a_PowerAttackResist_InitWeaponEffects(Act2a_PowerAttackResist *);
@@ -68,7 +68,7 @@ Act2a_PowerAttackResist::Act2a_PowerAttackResist(Character *o, float f, Characte
     CameraState_Shake(D_803a871c, 7);
     if (((CharacterCalls *)t)->v44() || ((CharacterCalls *)o)->v44()) Character_RumbleShort(sda13_m7708);
     Face(o, target);
-    if (Rage_is_active(o->power)) PowerState_end_rage(o->power);
+    if (PowerState_is_lightning_active(o->power)) PowerState_end_lightning(o->power);
     Act2a_PowerAttackResist_InitWeaponEffects(this);
     Act2a_PowerAttackResist_StartEffects(this);
 }

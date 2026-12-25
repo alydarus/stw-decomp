@@ -1,4 +1,4 @@
-/* shared/battle_stats.h - fight values of one character type, table 803c2e54: 0x84 bytes for each of the 85 types (mulli 8009f578), parsed from a text file:
+/* shared/battle_stats.h - fight values of one character type, table 803c2e54: 0x84 bytes for each of the 87 types (8016d204 loops to 0x57; the attack tables have 85 rows), parsed from a text file:
  * the capitals are the keywords (their numbers in the parser in brackets). Not the 0x98-byte attack table 803a314c, which is indexed by Skeleton::battle_table (8004423c).
  * Bits of the last bytes: battle_stats_bits.h. */
 #ifndef SHARED_BATTLE_STATS_H
@@ -47,18 +47,18 @@ typedef struct BattleStats {
     u8 missile_skill;                   /* 0x67 MISSILE_SKILL (0x75) */
     u8 missile_damage;                  /* 0x68 MISSILE_DAMAGE (0x76) */
     u8 missile_defence;                 /* 0x69 MISSILE_DEFENCE (0x77) */
-    s8 missile_rof;                     /* 0x6a MISSILE_ROF (0x7e) */
+    s8 missile_rof;                     /* 0x6a MISSILE_ROF (0x7e) longest wait between two shots in tenths of a second (8012cc24) */
     u8 armour_value;                    /* 0x6b ARMOUR_VALUE (0x78) */
     u8 flanking_type;                   /* 0x6c FLANKING_TYPE (0x79) */
     u8 secondary_flanking_type;         /* 0x6d SECONDARY_FLANKING_TYPE (0x7a) */
     u8 battle_priority;                 /* 0x6e BATTLE_PRIORITY (0x7b) */
     u8 commander_level;                 /* 0x6f COMMANDER_LEVEL (0x7c) */
-    s8 surrounding_skill;               /* 0x70 SURROUNDING_SKILL (0x7d) */
+    s8 surrounding_skill;               /* 0x70 SURROUNDING_SKILL (0x7d) 50 minus the value in the file (8016e894) */
     u8 preferred_pos_ref;               /* 0x71 PREFERRED_POS_REF (0x7f) */
     u8 prefered_time_in_melee;          /* 0x72 PREFERED_TIME_IN_MELEE (0x80) */
     u8 ideal_min_attackers;             /* 0x73 IDEAL_MIN_ATTACKERS (0x81) */
     s8 effective_attacker_num;          /* 0x74 EFFECTIVE_ATTACKER_NUM (0x82) */
-    u8 attack_selection_num_frames;     /* 0x75 ATTACK_SELECTION_NUM_FRAMES (0x83) */
+    u8 attack_selection_num_frames;     /* 0x75 ATTACK_SELECTION_NUM_FRAMES (0x83) 9 minus the value in the file (8016e894): the number of attacks looked at in one frame (8014411c) */
     u8 experience;                      /* 0x76 EXPERIENCE (0x84) */
     Bits8 flags77;                      /* 0x77 bit-field byte */
     Bits8 flags78;                      /* 0x78 bit-field byte */
@@ -67,7 +67,7 @@ typedef struct BattleStats {
     Bits8 flags7b;                      /* 0x7b bit-field byte */
     f32 character_scale;                /* 0x7c CHARACTER_SCALE (0xac) */
     u16 keyword_count;                  /* 0x80 number of keywords parsed */
-    Bits8 flags82;                      /* 0x82 0x40 SHIELD_REMOVED, 0x80 CHARACTER_SCALE-given */
+    Bits8 flags82;                      /* 0x82 0x40 SHIELD_REMOVED, 0x80 second word of CHARACTER_SCALE: random size, 0.95 to 1.05 times (8008e874) */
     u8 x83;
 } BattleStats;                      /* 0x84 bytes */
 #endif

@@ -83,7 +83,7 @@ extern "C" { extern const float sda2_m5b6c; }
 extern "C" { extern const float sda2_m5b68; }
 extern "C" { extern const float sda2_m5b64; }
 extern "C" void CameraState_UpdateBlend(O *, V4 *, V4 *);
-extern "C" void fn_80166504(O *);
+extern "C" void Camera_update_common(O *);
 extern "C" V4 *CameraFocus_GetPosition(S *);
 extern "C" void CameraState_ApplyOffsets(O *, V4 *, V4 *);
 extern "C" void CameraShake_Apply(O *, V4 *, V4 *);
@@ -105,7 +105,7 @@ extern "C" void CameraState_Update(O *o)
     if (D_803a87cc[0]) {
         CameraState_UpdateBlend(o, &a, &b);
     } else {
-        fn_80166504(o);
+        Camera_update_common(o);
         set4(&a, &o->eye->v);
         set4(&b, CameraFocus_GetPosition(o->focus));
     }

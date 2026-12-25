@@ -6,7 +6,8 @@
  * (text at 8031dca0, handled in 800eace0) calls 801eda30(power, 1000), item 0xae is "Refill NPC Power Bar" (8031fce0), and the
  * pickup 8017896c calls it for the kinds 7, 8 and 9, PICKUP_TYPE_POWER_SMALL .. LARGE. Older sources called the two fields
  * max_rage / rage; the rage pickup ("Rage pickup", 80055cd4) is a timer in PlayerProgress +0xc and does not touch them.
- * left is the running time of the zap mode started by 801edfe8 and counted down by 801ee32c. */
+ * power_active: a power attack (8002d300, 802825ec, 802865e8) or the lightning runs; no other power attack can start then.
+ * left is the running time of the lightning, 15 s: the radial power attack of the spear (80286400) starts it with 801edfe8, 801ee32c counts it down. */
 #ifndef STW_POWER_STATE_H
 #define STW_POWER_STATE_H
 
@@ -20,7 +21,7 @@ typedef struct PowerState {
     char p15[3];
     short max_power;
     short power;
-    unsigned char rage_mode;
+    unsigned char power_active;
     unsigned char guard;
     char p1e[2];
     struct Character *owner;

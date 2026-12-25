@@ -4,7 +4,7 @@
    Vtable slot +0x54, the slot of the matched Draw of 0x8031b100 (80098864).
    CrassusKind: 8005b5ac builds this class for character type 0x10 (CT_CRASSUS) only, and its constructor 80092bc4 loads
    from "DATA\CHR_MDLS\CRASSUS\".
-   rage_mode, guard: names from character_hit_800468e0.h. visible: 800477d0 sets the bit from the frustum test of the
+   power_active, guard: names from character_hit_800468e0.h. visible: 800477d0 sets the bit from the frustum test of the
    bounding box. standard, shiney, metallic: the constructor loads these meshes from the files of those names. */
 //CPP
 #include "match/ctx.h"
@@ -18,10 +18,10 @@ struct Colour {
 };
 struct PowerState {
     char p0[0x1c];
-    u8 rage_mode, guard;
+    u8 power_active, guard;
 };
 static inline u8 HasPower(PowerState *power) {
-    u8 rage = power->rage_mode, guard = power->guard;
+    u8 rage = power->power_active, guard = power->guard;
     u8 result = 0;
     if (rage || guard) result = 1;
     return result;

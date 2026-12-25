@@ -10,8 +10,8 @@ typedef signed char s8;
 extern "C" {
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
-u8 Rage_is_active(void *);
-void PowerState_end_rage(void *);
+u8 PowerState_is_lightning_active(void *);
+void PowerState_end_lightning(void *);
 }
 /* animation player of an actor */
 /* functions of this file on the shared AnimPlayer */
@@ -43,5 +43,5 @@ Act29_PowerAttackVictimHeld::Act29_PowerAttackVictimHeld(Character *a) : Activit
     f1 = 0;
     f2 = 0;
     ((Animation &)a->anim).Loop(0);
-    if (((void *)a->power) && Rage_is_active(((void *)a->power))) PowerState_end_rage(((void *)a->power));
+    if (((void *)a->power) && PowerState_is_lightning_active(((void *)a->power))) PowerState_end_lightning(((void *)a->power));
 }

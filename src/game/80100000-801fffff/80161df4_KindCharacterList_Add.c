@@ -9,6 +9,7 @@
 typedef struct Entry { Character *ch; u8 x4; } Entry;
 typedef struct Registry { Entry entries[60]; u8 count; } Registry;
 
+/* ORIGINAL FAULT: the 61st character of a kind is written behind the list. */
 void KindCharacterList_Add(Registry *r, Character *c)
 {
     int i;

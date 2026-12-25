@@ -58,7 +58,7 @@ struct HitList { Character *hit[5]; u8 count; };
 struct Act2b_SweepAttack {
     ActivityData base; char p10[0x20 - 0x10];
     HitList struck;
-    u8 hits;
+    u8 blocked;
     u8 kills;
     char p3a[0x4c - 0x3a];
     char sweep[4];
@@ -149,7 +149,7 @@ u8 Act2b_SweepAttack_test_hits(Act2b_SweepAttack *s, int unused) {
         HitList_Add(&s->struck, other);
         if (s->base.owner->char_type == 0) SoundEvents_PlayOnCharacter(D_803af484, 0x67, s->base.owner);
         result = Character_TakeMeleeHit(other, s->base.owner, 0);
-        if (result == 0) s->hits++;
+        if (result == 0) s->blocked++;
         else if (result == 2) s->kills++;
         any = 1;
     }

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "include/power_state.h"
 s32 PowerState_is_guard_active(PowerState *power) {
-    if (0.0f != power->x34 && power->rage_mode != 0) {
+    if (0.0f != power->x34 && power->power_active != 0) {
         return 1;
     }
     return 0;

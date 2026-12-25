@@ -20,7 +20,7 @@ struct ProjectileTrailPoint;
 extern "C" {
 typedef unsigned int u32;
 typedef struct { u32 count; int kind; int used; void *sprites; } P;
-typedef struct { Projectile *items; int free; int list; int live; int size; float life; float gravity; void *vtbl; } Q;
+typedef struct { Projectile *items; int free; int list; int live; int size; float speed; float gravity; void *vtbl; } Q;
 typedef struct { void *x0; } R;
 typedef struct { P pool; P emitter; Q projectiles; R *vectors; P pool3; int next3; P trail_pool; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f998[], D_8032fa08[];
@@ -68,7 +68,7 @@ O *__ct__4AxesFv(O *o) {
     o->projectiles.list = 0;
     o->projectiles.live = 0;
     o->projectiles.size = 0x28;
-    o->projectiles.life = 30.0f;
+    o->projectiles.speed = 30.0f;
     o->projectiles.gravity = -7.0f;
     o->projectiles.items = new (D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4) Projectile[0x28];
     for (i = 0; i < 0x28; i++) {

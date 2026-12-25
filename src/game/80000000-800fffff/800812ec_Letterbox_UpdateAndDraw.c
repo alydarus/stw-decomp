@@ -50,7 +50,7 @@ static inline void mode(int c, int m) {
         sda_m744c = m;
     }
 }
-/* 800812ec */
+/* 800812ec: first sets up the camera of the next frame, in every frame; the bars are drawn only while they are open */
 void Letterbox_UpdateAndDraw(void) {
     GXColor c;
     int c0, c1;

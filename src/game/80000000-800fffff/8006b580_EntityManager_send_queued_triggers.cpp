@@ -51,7 +51,7 @@ struct Dispatch {
 extern "C" {
 extern Character *sda_m7708;
 extern Cutscene D_8038d3c8;
-u8 fn_800dc374(Cutscene *);
+u8 GameState_IsOver(Cutscene *);
 void Ent_CHECKPOINT_Restore(UpdateObject *);
 }
 
@@ -61,7 +61,7 @@ static inline void step(u32 &i) {
 }
 
 static inline void deliver(Dispatch *d, u32 id, u32 value) {
-    if (id && !sda_m7708->flags233.b1 && !fn_800dc374(&D_8038d3c8) && d->ready && d->enabled) {
+    if (id && !sda_m7708->flags233.b1 && !GameState_IsOver(&D_8038d3c8) && d->ready && d->enabled) {
         if (d->deferring) {
             d->ids[d->tail] = id;
             d->values[d->tail] = value;

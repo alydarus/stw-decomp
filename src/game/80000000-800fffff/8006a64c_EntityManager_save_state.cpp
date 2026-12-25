@@ -19,6 +19,7 @@ struct EntityManager {
 };
 extern "C" u8 D_803a7b14[];
 
+/* ORIGINAL FAULT: neither the 0x640 bytes of state nor the room in the save block are tested; the entities can write past both. */
 extern "C" void EntityManager_save_state(EntityManager *w, u8 raw)
 {
     int left;

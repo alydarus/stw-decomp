@@ -56,6 +56,7 @@ static const char *earlierText[25] = {
     "SPARTAN",
     "DATA\\GENERIC_GRAPHICS\\MemCard\\",
 };
+/* ORIGINAL FAULT: main calls this before LoadSections (800de878), so "-level" searches an empty list and never ends. */
 void ParseCommandLine(int argc, char **argv) {
     int i;
     if (argc <= 1) return;

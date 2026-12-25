@@ -25,8 +25,8 @@ static const char *pixelFormatName[18] = {
 };
 extern int sda_m6630;
 void Health_Add(Health *, int);
-u8 Rage_is_active(PowerState *);
-u8 PowerState_is_rage_full(PowerState *);
+u8 PowerState_is_lightning_active(PowerState *);
+u8 PowerState_is_power_ready(PowerState *);
 void Hints_SetBossSituation(G *, int);
 void PowerSpecialModule_read_notes(PowerSpecialModule *);
 int Rng_int(int *, int);
@@ -34,7 +34,7 @@ int Rng_int(int *, int);
 static inline bool IsInState(Character *c) { bool b = c->state30c.b0; return b; }
 static inline bool IsPowerUp(PowerState *p) {
     bool r = 0;
-    if (p->guard || p->rage_mode) r = 1;
+    if (p->guard || p->power_active) r = 1;
     return r;
 }
 static inline bool CanAct(PowerSpecialModule *m) {
@@ -50,8 +50,8 @@ extern "C" void PowerSpecialModule_update(PowerSpecialModule *m) {
     Character *host = m->base.host;
     if (last < host->health.hp) Health_Add(&host->health, (s16)((host->health.hp - last) * 2));
     m->last_hp = m->base.host->health.hp;
-    if (D_80448bc0.x753.b2 && m->base.host->power->rage_mode == 0 && !Rage_is_active(m->base.host->power)) Hints_SetBossSituation(&D_80448bc0, 0);
-    if (Rage_is_active(m->base.host->power)) m->uses_left = 4;
+    if (D_80448bc0.x753.b2 && m->base.host->power->power_active == 0 && !PowerState_is_lightning_active(m->base.host->power)) Hints_SetBossSituation(&D_80448bc0, 0);
+    if (PowerState_is_lightning_active(m->base.host->power)) m->uses_left = 4;
     if (MsgRing_Pump(m->base.manager, 2)) PowerSpecialModule_read_notes(m);
     if (m->base.target == 0) {
         m->base.priority = 0;
@@ -61,7 +61,7 @@ extern "C" void PowerSpecialModule_update(PowerSpecialModule *m) {
     u8 near = 0;
     PowerState *power = m->base.target->power;
     if (power != 0) {
-        m->flags.b6 = PowerState_is_rage_full(power);
+        m->flags.b6 = PowerState_is_power_ready(power);
         if (m->flags.b6) {
             if (!m->flags.b0) {
                 m->flags.b0 = 1;
@@ -79,13 +79,13 @@ extern "C" void PowerSpecialModule_update(PowerSpecialModule *m) {
     }
     if (near) D_803cc540.flags.b3 = 1;
     u8 ready = 0;
-    if (PowerState_is_rage_full(m->base.host->power)) {
+    if (PowerState_is_power_ready(m->base.host->power)) {
         if (D_80360434[0] - m->last_use_time > 8.0f) ready = 1;
     }
     if (!ready) m->flags.b3 = 0;
     else m->flags.b3 = 1;
     if (m->flags.b3 && m->base.host->health.dist_sq < 25.0f && !m->base.host->state30c.b0) {
-        if (PowerState_is_rage_full(m->base.host->power)) D_803cc540.flags.b3 = 1;
+        if (PowerState_is_power_ready(m->base.host->power)) D_803cc540.flags.b3 = 1;
     } else if (!near) D_803cc540.flags.b3 = 0;
     if (D_803cc540.flags.b3 && m->flags.b3) {
         MsgSlot *msg = CombatManager_Post(m->base.manager, 0x40);
@@ -93,7 +93,7 @@ extern "C" void PowerSpecialModule_update(PowerSpecialModule *m) {
         msg->flag = 1;
     }
     host = m->base.host;
-    if (host->char_type == CT_NEMESIS && Rage_is_active(host->power)) {
+    if (host->char_type == CT_NEMESIS && PowerState_is_lightning_active(host->power)) {
         m->base.priority = 0;
         CombatManager *manager = m->base.manager;
         if (manager->active != 0) {
@@ -104,7 +104,7 @@ extern "C" void PowerSpecialModule_update(PowerSpecialModule *m) {
         }
         return;
     }
-    if (m->base.host->power->rage_mode) {
+    if (m->base.host->power->power_active) {
         m->base.priority = 0x5a;
         return;
     }

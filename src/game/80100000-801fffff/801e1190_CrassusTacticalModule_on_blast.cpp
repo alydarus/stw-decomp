@@ -15,7 +15,7 @@ struct V { float x, y, z, w; };
 extern "C" {
 struct Plasma { char data[0x750]; };
 extern Plasma D_803d6c24[];
-int PowerState_add_rage(PowerState *, int);
+int PowerState_add_power(PowerState *, int);
 void Plasma_StartElectrocuted(Plasma *, Character *, int);
 void Activities_StartPowerRecharge(ActivityData *, Character *, int);
 int Character_ApplyDamage(Character *, int, void *, int);
@@ -74,7 +74,7 @@ void CrassusTacticalModule_on_blast(CrassusTacticalModule *m, BlastEntity *blast
         pb->w = pa->w; /* ORIGINAL READS UNSET VALUE: a.w is never set, copied in the stack stores 801e1268-801e129c / 801e1304-801e1334 (DOL 801e1268; fix for PC port) */
         d = lenSq(pb);
         if (d < 4.0f) {
-            if (host->power) PowerState_add_rage(host->power, 0x32);
+            if (host->power) PowerState_add_power(host->power, 0x32);
             host = m->base.tactical.base.host;
             host->activity.data.flags.half.f1 = 1;
             host->activity.data.flags.half.f4 = 1;

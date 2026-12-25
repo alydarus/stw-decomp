@@ -28,13 +28,13 @@ struct Busy_80124c84 {
 extern struct Busy_80124c84 D_804575A0;
 void PowerState_update_falling_objects(struct PowerState *);
 void PowerState_decay_meter(struct PowerState *);
-void PowerState_update_rage_timer(struct PowerState *);
+void PowerState_update_lightning(struct PowerState *);
 void Swarm_update(struct Swarm *);
 
 void PowerState_update(struct PowerState *power) {
     PowerState_decay_meter(power);
     if (power->left != 0.0f && D_804575A0.owner == 0) {
-        PowerState_update_rage_timer(power);
+        PowerState_update_lightning(power);
     }
     if (power->dropping) {
         PowerState_update_falling_objects(power);

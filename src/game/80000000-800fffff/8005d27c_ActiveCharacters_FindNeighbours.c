@@ -59,6 +59,7 @@ inline static void sortNode(Node *n)
 static inline void **links(Character *o) { return ((void **)o->nearby.items); }
 static inline float *dists(Character *o) { return o->nearby_dist2.items; }
 static inline Node *node(ActiveCharacters *m, u16 i) { return &m->nodes[i]; }
+/* ORIGINAL FAULT: the indices are u8: with 256 or more active characters the loops never end. */
 void ActiveCharacters_FindNeighbours(ActiveCharacters *m)
 {
     Node *n;

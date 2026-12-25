@@ -21,7 +21,7 @@ void MemoryCard_SaveConfig(O *o, CardDone a) {
     sda_m69a0 = a;
     sda_m6998 = 3;
     o->x4 = 0x0d0e0a0d;
-    o->x8 = 0x3bc;
+    o->x8 = 0x3bc;    /* ORIGINAL FAULT: size of the save game record; this one has 0xc0 bytes. Only the number is wrong. */
     o->xc = 1;
     o->b10 = 1;
     o->b11 = 0;

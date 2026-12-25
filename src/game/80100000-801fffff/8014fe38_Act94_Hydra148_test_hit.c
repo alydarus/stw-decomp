@@ -11,7 +11,7 @@ typedef struct { char p0[0xc0]; void *power; char pc4[0x30c - 0xc4]; BA state30c
 typedef struct { char p0[4]; P *owner; char p8[0x18]; A *target; char p24[0x14]; u8 head_index; } T;
 extern int D_80351b98[];
 extern M44 D_803a89d0;
-extern u8 Rage_is_active(void *);
+extern u8 PowerState_is_lightning_active(void *);
 extern void WeaponVolume_world_points(void *, int, M44 *, M44 *);
 extern u8 Character_HitTestWeapon(A *, M44 *, void *, P *);
 extern void *HydraHeads_Get(void);
@@ -48,7 +48,7 @@ void Act94_Hydra148_test_hit(T *t) {
     s8 i;
     int *d;
     ok = head(o, 0);
-    if (o->power && Rage_is_active(o->power)) ok = 1;
+    if (o->power && PowerState_is_lightning_active(o->power)) ok = 1;
     s = t->owner->basis_zz;
     if (t->target->state30c.b1) s *= 0.75f;
     if (!ok) return;
@@ -60,7 +60,7 @@ void Act94_Hydra148_test_hit(T *t) {
         { int j = i; WeaponVolume_world_points(t->owner->weapon_kind, j, &m, bone(t->owner, d[j])); }
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
         if (Character_HitTestWeapon(t->target, &m, tmp, t->owner)) {
-            if (t->target->power && Rage_is_active(t->target->power)) {
+            if (t->target->power && PowerState_is_lightning_active(t->target->power)) {
                 HydraHeads_RequestHeadHit(HydraHeads_Get(), t->head_index, 200);
                 return;
             }
@@ -77,7 +77,7 @@ void Act94_Hydra148_test_hit(T *t) {
         { int j = i; WeaponVolume_world_points(t->owner->weapon_kind, j, &m, bone(t->owner, d[j])); }
         for (k = 0; k < 3; k++) m.m[k][3] = s * m.m[k][3];
         if (Character_HitTestWeapon(t->target, &m, tmp, t->owner)) {
-            if (t->target->power && Rage_is_active(t->target->power)) {
+            if (t->target->power && PowerState_is_lightning_active(t->target->power)) {
                 HydraHeads_RequestHeadHit(HydraHeads_Get(), t->head_index, 200);
                 return;
             }

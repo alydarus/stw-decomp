@@ -90,8 +90,8 @@ struct Blow {
     Character *hit[MOST];
     u8 hitCount;
     char p35[3];
-    u8 landed;
     u8 blocked;
+    u8 kills;
     Bits x3a;
     char p3b[0x4c - 0x3b];
     char trail[4];
@@ -129,6 +129,7 @@ u8 Blow::Test(u8 flags) {
         }
     } else if (flags & 0x10) {
         count = MOST;
+        /* ORIGINAL FAULT: with 5 or more people around, allAround stays 0 and the list of enemies is used in place of everybody. */
         if (fighter->aroundCount < MOST) {
             count = f->aroundCount;
             allAround = 1;
@@ -157,7 +158,7 @@ u8 Blow::Test(u8 flags) {
             hit[hitCount] = other;
             hitCount++;
             if (Character_IsWeaponClash(other, fighter)) {
-                landed++;
+                blocked++;
                 Character_PlayWeaponClashSound(fighter, other);
                 Activity *activity = &other->activity;
                 activity->End();
@@ -166,8 +167,8 @@ u8 Blow::Test(u8 flags) {
                 if (fighter->type == 0 || other->type == 0) Character_SpawnWeaponClashFlash(other, fighter);
             } else {
                 int result = Character_TakeMeleeHit(other, fighter, 0);
-                if (result == 0) landed++;
-                else if (result == 2) blocked++;
+                if (result == 0) blocked++;
+                else if (result == 2) kills++;
             }
         }
     }

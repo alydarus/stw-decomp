@@ -188,8 +188,8 @@ extern void *sda13_m62a8;
 extern char D_803af484[], D_803a871c[], D_8038d9e0[];
 extern "C" {
     void CombatActivity_FollowTarget(T *);
-    u8 PowerState_is_rage_full(C0 *);
-    u8 PlayerProgress_IsWeaponEnabled(void *, int);
+    u8 PowerState_is_power_ready(C0 *);
+    u8 PlayerProgress_HasPowerAttack(void *, int);
     u8 PowerAttackCentered_CheckVictimResists(T *, f32 *, u8 *);
     void Activities_StartPowerAttackResist(Act *, O *, f32);
     void Activities_StartPowerAttackVictimHeld(Act *);
@@ -233,10 +233,10 @@ static inline u8 canA(T *t) {
     c = 0;
     if (p->flags5d0.a1 && p->power) c = 1;
     if (c) {
-        if (PowerState_is_rage_full(p->power)) b = 1;
+        if (PowerState_is_power_ready(p->power)) b = 1;
     }
     if (b) {
-        if (PlayerProgress_IsWeaponEnabled(t->victim->progress, t->victim->weapon_kind)) a = 1;
+        if (PlayerProgress_HasPowerAttack(t->victim->progress, t->victim->weapon_kind)) a = 1;
     }
     return a;
 }

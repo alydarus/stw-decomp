@@ -68,7 +68,7 @@ struct Attack {
 };
 extern u8 sda_m7ffc;
 extern "C" {
-void UpdateCharge__11Actb7_ThrowFv(Attack *);
+void UpdateHitFreeze__11Actb7_ThrowFv(Attack *);
 void fn_80025330(Attack *, AnimClip *);
 void Act20_Attack_UpdateChainWindow(Attack *, AnimClip *);
 void CombatActivity_DropTargetKeepGoal(Attack *);
@@ -86,7 +86,7 @@ void Tactics_ClearMullerCounts(Stats **);
 extern "C" void Act20_Attack_Update(Attack *a)
 {
     if (a->tgt && a->tgtId != a->tgt->uid) a->tgt = 0;
-    if (a->knock) UpdateCharge__11Actb7_ThrowFv(a);
+    if (a->knock) UpdateHitFreeze__11Actb7_ThrowFv(a);
     int type = a->owner->Type();
     AnimClip *w = a->owner->skeleton->anim_data[a->owner->state];
     if (type == 0) {

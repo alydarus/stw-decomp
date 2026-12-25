@@ -24,7 +24,7 @@ struct Activity {
    (DOL: bonus r0, id r3 at 0x80053404). */
 static inline bool IsRageStrike(ActivityId id) { return id == ACT_RAGE_STRIKE; }
 struct PlayerProgress { char p0[0x60]; float weapon_scale[6][3]; char pa8[8]; int weapon_tier[6]; };
-struct PowerState { char p0[0x1c]; u8 rage_mode; };
+struct PowerState { char p0[0x1c]; u8 power_active; };
 struct BattleStats { char p0[0x40]; u16 remap[9]; short max_health; char p54[0x77 - 0x54]; u8 flags_77; char p78; Bits flags_79; };
 struct CombatManager { char p0[0x138]; int battle_mode; };
 struct Skeleton { char p0[0x61c]; int damage_table; };
@@ -75,7 +75,7 @@ inline u32 Character::GetAttackDamage(u16 *impact, u8 *deny_remap, Character *vi
             if (tier >= 3) tier = 0;
             float scale = pr->weapon_scale[weapon][tier];
             short bonus = 0;
-            if (power->rage_mode && IsRageStrike(activity.id)) {
+            if (power->power_active && IsRageStrike(activity.id)) {
                 *deny_remap = 1;
                 dmg = 0;
                 *impact = 4;

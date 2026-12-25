@@ -1,5 +1,5 @@
 /* Actb7_Throw_TryGrab @ 80027f74  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
- * fn_801ee234: all 24 direct GC calls to 0x801ee234 test bits 0..7 of the result; Xbox 0x724c7 tests AL.
+ * PowerState_is_lightning_active: all 24 direct GC calls to 0x801ee234 test bits 0..7 of the result; Xbox 0x724c7 tests AL.
  * fn_80206120: GC 0x8020612c forwards the seed and bound to 0x8007c1dc, which updates *r3 and returns the signed quotient in r3.
  * fn_8005ab3c: GC 0x80028060 passes owner+0x5f4; 0x8005ab20 loads the word from the same receiver before forwarding it at 0x8005ab28.
  * Activities_StartThrown: GC 0x8001fc50 saves incoming r4, 0x8001fc84 restores it into r5, and 0x80029944 reads +6 from that object.
@@ -64,7 +64,7 @@ f32 fabsf_ptr(f32 *p);
 void Actb7_Throw_TurnSideways(A *s, u8 rev);
 void CombatActivity_FollowTarget(A *s);
 void WeaponVolume_world_points(void *a0, int kind, V3 *out, const f32 *m);
-u8 Rage_is_active(char *p);
+u8 PowerState_is_lightning_active(char *p);
 double atan2(double, double);
 s32 Rng_int(u32 *seed, s32 n);
 void ActorAnimView_CaptureBlendPose(N *p);
@@ -115,7 +115,7 @@ extern "C" void TryGrab__11Actb7_ThrowFv(A *s)
         int k = e->meta.impact.weapon;
         WeaponVolume_world_points(&s->owner->weapon_kind, k, v, fn_x22cf0(s->owner, D_80351b98[k])->m);
     }
-    if (s->victim->power && Rage_is_active(s->victim->power)) {
+    if (s->victim->power && PowerState_is_lightning_active(s->victim->power)) {
         f32 a;
         s->owner->state30c.b0 = 1;
         s->owner->state30c.b1 = 0;

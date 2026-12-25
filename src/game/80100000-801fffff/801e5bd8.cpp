@@ -61,7 +61,7 @@ extern char D_803af484[];    /* the sounds of this character */
 void SoundEvents_PlayOnCharacter(void *sounds, int which, Character *);
 int SejanusShields_Start(void *squads, Character *);    /* joins a squad */
 int PriestessesDefending_Start(void *flocks, Character *);    /* joins a flock */
-void PowerState_set_rage(PowerState *, int step);
+void PowerState_set_power(PowerState *, int step);
 }
 static inline int Round(float x) { return x >= 0.0f ? (int)(x + 0.5f) : (int)(x - 0.5f); }
 struct Charge {
@@ -186,7 +186,7 @@ u8 Charge::Update(void *how) {
         float at = (gauge * (float)steps) / gaugeTime;
         if (at < 0.0f) at = 0.0f;
         short step = Round(at);
-        PowerState_set_rage(who->power, step > steps ? steps : step);
+        PowerState_set_power(who->power, step > steps ? steps : step);
     }
     return inRange;
 }

@@ -8,12 +8,12 @@ typedef unsigned int u32;
 typedef float f32;
 struct Color { u8 r, g, b, a; };
 struct SlowDown { f32 speed, end, low, pos; u8 active; int done; f32 rate, back; };
-struct Zoom { f32 speed, end, pos; u8 active; int done; };
+struct ScreenFlash { f32 speed, end, pos; u8 active; int done; };
 struct Glow { f32 pos; int done; u8 active; };
 struct SceneLighting {
     char p0[0x112c];
     SlowDown slowDown;
-    Zoom zoom;
+    ScreenFlash screen_flash;
     Glow glow;
     Color base;       /* what the light goes back to */
     Color current;
@@ -29,7 +29,7 @@ struct SceneLighting {
 };
 extern "C" void LightList_Init(SceneLighting *);
 extern "C" void SlowDown_Reset(SlowDown *);
-extern "C" void Zoom_Reset(Zoom *);
+extern "C" void ScreenFlash_Reset(ScreenFlash *);
 extern "C" void SceneLighting_Init(SceneLighting *l) {
     l->base.r = 128;
     l->base.g = 128;
@@ -43,6 +43,6 @@ extern "C" void SceneLighting_Init(SceneLighting *l) {
     l->fadingOut = 0;
     LightList_Init(l);
     SlowDown_Reset(&l->slowDown);
-    Zoom_Reset(&l->zoom);
+    ScreenFlash_Reset(&l->screen_flash);
     l->glow.active = 0;
 }

@@ -1605,6 +1605,7 @@ static inline void pain(AnimClip *o, char *s) {
     char *t = s;
     i = 0;
     while (get(&t, "PAIN_FRAME", &w)) {
+        /* ORIGINAL FAULT: no test: a fifth PAIN_FRAME is written behind the array, over the weapon number. */
         o->meta.release.pain_frame[(u8)i] = --w;
         i++;
     }

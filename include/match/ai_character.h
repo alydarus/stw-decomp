@@ -46,7 +46,7 @@ typedef struct AIAttackTable {
     s32 battle_table;                   /* 0x1c */
     u8 chance[10];                      /* 0x20 per cent (80143e74) */
     u16 flags[10];                      /* 0x2a by animation id - ANIM_ATTACK1 (8012a564) */
-    u8 order[10];                       /* 0x3e from the shortest range to the longest (80144c2c, 80144d90) */
+    u8 order[10];                       /* 0x3e from the longest range to the shortest (800e8bf0 takes order[0] as the greatest) */
     f32 range[10];                      /* 0x48 */
     f32 impact_time[10];                /* 0x70 seconds from the start to the hit */
 } AIAttackTable;

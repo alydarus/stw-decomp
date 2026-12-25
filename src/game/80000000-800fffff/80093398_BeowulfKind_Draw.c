@@ -3,14 +3,14 @@
    the axe. Vtable slot +0x54, the slot of the matched Draw of 0x8031b100 (80098864).
    BeowulfKind: 8005b5ac builds this class for character type 0x35 (CT_BEOWULF) only, and its constructor 80093604 loads
    from "DATA\CHR_MDLS\BEOWULF\".
-   rage_mode, guard: names from character_hit_800468e0.h. visible: 800477d0 sets the bit from the frustum test of the
+   power_active, guard: names from character_hit_800468e0.h. visible: 800477d0 sets the bit from the frustum test of the
    bounding box. standard, shiney, metallic: the constructor loads these meshes from the files of those names. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 
 
 typedef struct PlayerProgress PlayerProgress;
-typedef struct { char p0[0x1c]; u8 rage_mode, guard; } PowerState;
+typedef struct { char p0[0x1c]; u8 power_active, guard; } PowerState;
 
 /* base class of all kinds, constructor 8008e79c; stone: set by 8008e85c when 8005c4a4 turns the kind to stone */
 typedef struct {
@@ -74,7 +74,7 @@ void CharacterMesh_DrawEnvMap(SkinMesh *, M44 *, int, int, int);
 
 static inline void Bind(TextureRef *texture) { if (texture) TextureSet_Bind(texture->set, texture->index); }
 static inline u8 HasPower(PowerState *power) {
-    u8 rage = power->rage_mode;
+    u8 rage = power->power_active;
     u8 guard = power->guard;
     u8 result = 0;
     if (rage || guard) result = 1;

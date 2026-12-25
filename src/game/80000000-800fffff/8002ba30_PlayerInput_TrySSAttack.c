@@ -13,7 +13,7 @@ extern char D_803af484[];
 extern void *sda_m6d84;
 extern float sda2_m7cc0;
 extern float sda2_m7cf8;
-extern u8 Pad_BowTriggerHeld(int);
+extern u8 Pad_MeterAttackTriggerHeld(int);
 extern u8 PowerState_is_meter_over_threshold(void *);
 extern void *Character_FindEnemyInDirection(Character *, void *, int, void *, int, float);
 extern void Activities_StartSSCenteredAttack(Bits8 *, void *);
@@ -54,7 +54,7 @@ u8 PlayerInput_TrySSAttack(S *s) {
     if (e->activity.data.id == 0x20 || e->activity.data.id == 0x2b) f = 1;
     if (e->activity.data.flags.half.f1 || f) {
         if (s->f5c.b0) return 0;
-        if (Pad_BowTriggerHeld(*(*s->pad)->x0) && PowerState_is_meter_over_threshold(s->owner->power)) {
+        if (Pad_MeterAttackTriggerHeld(*(*s->pad)->x0) && PowerState_is_meter_over_threshold(s->owner->power)) {
             if (chkA(s->pad)) {
                 h = Character_FindEnemyInDirection(s->owner, s->direction, 1, 0, 0, sda2_m7cc0);
                 if (h) {

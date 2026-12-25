@@ -16,10 +16,10 @@ typedef struct O {
     char p0[0x20]; Character *owner; char p24[0x58 - 0x24]; Q **pad; char p5c[0x77 - 0x5c]; u8 power_armed; FxHandle s78, s88, s98;
     char pa8[0xb8 - 0xa8]; Bits8 flags_b8;
 } O;
-extern u8 PowerState_is_rage_full(PowerState *);
+extern u8 PowerState_is_power_ready(PowerState *);
 extern void PowerState_start_guard(PowerState *);
 extern u8 Pad_PowerButtonHeld(int);
-extern u8 PlayerProgress_IsWeaponEnabled(void *, int);
+extern u8 PlayerProgress_HasPowerAttack(void *, int);
 extern u8 fn_80264810(SoundVoice *);
 extern void SoundSystem_PlayAt(int, void *, int);
 extern void FxHandle_play(FxHandle *, void *);
@@ -55,10 +55,10 @@ void PlayerInput_UpdatePowerCharge(O *o) {
     u8 st;
     u8 k;
     o->power_armed = 0;
-    st = PowerState_is_rage_full(o->owner->power);
+    st = PowerState_is_power_ready(o->owner->power);
     k = 0;
     if (o->owner->activity.data.id == 0x20 || o->owner->activity.data.id == 0x2b) k = 1;
-    if ((o->owner->activity.data.flags.half.f1 || k) && Pad_PowerButtonHeld(*(*o->pad)->x0) && PlayerProgress_IsWeaponEnabled(o->owner->progress, o->owner->weapon_kind)) {
+    if ((o->owner->activity.data.flags.half.f1 || k) && Pad_PowerButtonHeld(*(*o->pad)->x0) && PlayerProgress_HasPowerAttack(o->owner->progress, o->owner->weapon_kind)) {
         if (st) {
             PowerState_start_guard(o->owner->power);
             o->power_armed = 1;

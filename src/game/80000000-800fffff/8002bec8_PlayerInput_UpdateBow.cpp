@@ -32,9 +32,9 @@ extern "C" {
 extern E8 D_80385940[];
 extern E8 D_80385970[];
 extern void *sda_m7538;
-u8 Rage_is_active(PowerState *power);
+u8 PowerState_is_lightning_active(PowerState *power);
 u8 Pad_BowButtonHeld(int button);
-u8 Pad_BowTriggerHeld(int button);
+u8 Pad_MeterAttackTriggerHeld(int button);
 u8 PowerState_is_meter_over_threshold(PowerState *power);
 void fn_80021cc4(ActivitySlot *a);
 void Activities_StartBowPutAway(ActivitySlot *a);
@@ -80,7 +80,7 @@ static inline u8 pressed_c(Pad **p)
 
 extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
 {
-    if (Rage_is_active(s->owner->power)) return 0;
+    if (PowerState_is_lightning_active(s->owner->power)) return 0;
     if (Pad_BowButtonHeld(*s->input->pad->x0) && (s16)s->owner->progress->arrows) {
         Character *e = s->owner;
         u8 rage;
@@ -93,7 +93,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                 s->f5c.b0 = 1;
             } else {
                 rage = 0;
-                if (Pad_BowTriggerHeld(*s->input->pad->x0) && PowerState_is_meter_over_threshold(s->owner->power)) rage = 1;
+                if (Pad_MeterAttackTriggerHeld(*s->input->pad->x0) && PowerState_is_meter_over_threshold(s->owner->power)) rage = 1;
                 if (pressed_a(&s->input->pad)) {
                     Target *t = Character_GetAimTarget(s->owner);
                     found = 0;

@@ -7,8 +7,8 @@ typedef struct { char p[0x2a]; u8 f; } G;
 extern char D_80358f58[];
 extern G D_803a7ed0;
 extern R *ActiveCharacters_GetPlayerStick(void *);
-extern u8 LeashEye_apply_stick_x(void *, void *, void *, float, float);
-extern u8 LeashEye_apply_stick_y(void *, void *, void *, float, float);
+extern u8 LeashEye_apply_distance_input(void *, void *, void *, float, float);
+extern u8 LeashEye_apply_turn_input(void *, void *, void *, float, float);
 static inline u8 ok(Cnt *c) { return ((unsigned)c->x4 >> 31) ^ 1; }
 int near__8LeashEyeFP1PPv(void *a, void *b, void *c) {
     R *r = ActiveCharacters_GetPlayerStick(D_80358f58);
@@ -21,7 +21,7 @@ int near__8LeashEyeFP1PPv(void *a, void *b, void *c) {
     y = b0;
     if (D_803a7ed0.f & 1) y = -b0;
     if (D_803a7ed0.f & 2) x = -a0;
-    r1 = LeashEye_apply_stick_x(a, b, c, x, 0.001f);
-    r2 = LeashEye_apply_stick_y(a, b, c, y, 0.001f);
+    r1 = LeashEye_apply_distance_input(a, b, c, x, 0.001f);
+    r2 = LeashEye_apply_turn_input(a, b, c, y, 0.001f);
     return r1 || r2;
 }

@@ -10,7 +10,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { u8 c[4]; u8 x4; char p5[0x48 - 5]; } A;
 typedef struct { char p0[0x60]; int kind; char p64[0xc]; int effect; signed char slot; char p75[3]; } B;
-typedef struct { u32 count; int kind; int used; A *sprites; B *items; int free; int list; int live; int size; float life; float gravity; void *vtbl; u32 count2; int kind2; int used2; A *sprites2; int next2; } O;
+typedef struct { u32 count; int kind; int used; A *sprites; B *items; int free; int list; int live; int size; float speed; float gravity; void *vtbl; u32 count2; int kind2; int used2; A *sprites2; int next2; } O;
 extern char D_8032f950[];
 extern char D_8032f998[];
 extern char D_8032f9c0[];
@@ -47,7 +47,7 @@ O *__ct__12MagicBulletsFv(O *o) {
     o->list = 0;
     o->live = 0;
     o->size = 0x28;
-    o->life = 40.0f;
+    o->speed = 40.0f;
     o->gravity = 0.0f;
     o->items = (B *)new (D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4) Projectile[0x28];
     for (i = 0; i < 0x28; i++) {

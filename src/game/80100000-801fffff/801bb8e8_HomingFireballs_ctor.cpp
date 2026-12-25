@@ -10,7 +10,7 @@ extern "C" {
 typedef unsigned int u32;
 typedef struct { u32 count; int kind; int used; void *sprites; } P;
 typedef struct { char p[0x60]; int kind; char p64[0x70 - 0x64]; int effect; signed char slot; char p75[3]; } El;
-typedef struct { El *items; int free; int list; int live; int size; float life; float gravity; void *vtbl; } Q;
+typedef struct { El *items; int free; int list; int live; int size; float speed; float gravity; void *vtbl; } Q;
 typedef struct { P pool; P emitter; Q projectiles; P trail_pool; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f998[], D_8032f9b0[];
 extern char D_8032f950[];
@@ -56,7 +56,7 @@ O *__ct__15HomingFireballsFv(O *o) {
     o->projectiles.list = 0;
     o->projectiles.live = 0;
     o->projectiles.size = 0x28;
-    o->projectiles.life = 10.0f;
+    o->projectiles.speed = 10.0f;
     o->projectiles.gravity = -9.812f;
     o->projectiles.items = (El *)new (D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4) Projectile[0x28];
     for (i = 0; i < 0x28; i++) {

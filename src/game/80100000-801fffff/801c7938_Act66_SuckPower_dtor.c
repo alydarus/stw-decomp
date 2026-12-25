@@ -13,7 +13,7 @@ extern char D_8032ff14[];
 extern M D_803ca968;
 extern char D_8035b330[];
 extern void EntityManager_spawn_pickup(char *, struct Character *, V4 *, int, int, void *, int, int, void *);
-extern void PowerState_set_rage(struct PowerState *, int);
+extern void PowerState_set_power(struct PowerState *, int);
 extern void __dt__8ActivityFv(struct O *, int);
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }
 static inline M *getM(struct Character *e) {
@@ -35,7 +35,7 @@ struct O *Act66_SuckPower_dtor(struct O *p) {
             M *m = getM(e);
             set4(&t, m->x, m->y, m->z, w);
             EntityManager_spawn_pickup(D_8035b330, p->base.owner, &t, 7, 10, p->anim_slot, 1, 0, 0);
-            PowerState_set_rage(p->base.owner->power, 0);
+            PowerState_set_power(p->base.owner->power, 0);
         }
         p->base.owner->health.flags42.b1 = 1;
         __dt__8ActivityFv(p, 0);

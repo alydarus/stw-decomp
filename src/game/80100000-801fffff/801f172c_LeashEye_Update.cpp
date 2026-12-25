@@ -72,9 +72,9 @@ struct D { char p[0x69]; u8 b69; };
 extern "C" D D_803a64dc;
 extern "C" double sin(double);
 extern "C" double cos(double);
-extern "C" void fn_801f1b04(S *, In *, V4 *);
+extern "C" void LeashEye_follow_player_input(S *, In *, V4 *);
 extern "C" void LeashEye_update_turn(S *, In *, V4 *);
-extern "C" void fn_801f1b64(S *, In *, V4 *);
+extern "C" void LeashEye_follow_input_and_turn(S *, In *, V4 *);
 extern "C" void LeashEye_hold_offset(S *, In *, V4 *);
 extern "C" void Probe_Update(char *, In *, V4 *);
 extern "C" void LeashEye_update_debug_edit(S *);
@@ -119,9 +119,9 @@ extern "C" void LeashEye_Update(S *s, const In *in, V4 *out) {
         s->arm_height = s->pos.y - in->y;
     }
     s->b8 = s->b9 = s->ba = s->bb = 0;
-    if (!s->f34() && !s->camera->ba8) fn_801f1b04(s, (In *)in, out);
+    if (!s->f34() && !s->camera->ba8) LeashEye_follow_player_input(s, (In *)in, out);
     if (s->camera->ba8) LeashEye_update_turn(s, (In *)in, out);
-    if (s->f34()) fn_801f1b64(s, (In *)in, out);
+    if (s->f34()) LeashEye_follow_input_and_turn(s, (In *)in, out);
     Probe_Update(s->probe, (In *)in, out);
     if (!s->disturbed && s->camera->wall_probe->f14()) s->hold_offset = 0;
     else if (s->disturbed) s->hold_offset = 1;

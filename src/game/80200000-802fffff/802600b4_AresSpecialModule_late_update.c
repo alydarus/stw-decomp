@@ -27,7 +27,7 @@ void AresSpecialModule_late_update(AresSpecialModule *t) {
     PowerState *m;
     m = t->host->power;
     if (m) {
-        if (m->rage_mode || m->guard) {
+        if (m->power_active || m->guard) {
             sda_m62a8->extra_shine = 0x1fd;
             Ares_EnableEffect0(sda_m62a8);
         } else {

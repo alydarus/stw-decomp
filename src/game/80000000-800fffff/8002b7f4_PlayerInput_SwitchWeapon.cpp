@@ -44,7 +44,7 @@ typedef struct Character Character;
 
 typedef struct PowerState {
     char p0[0x1c];
-    u8 rage_mode;
+    u8 power_active;
 } PowerState;
 
 /* pos_x..pos_w as in include/include/character_generated.h: SoundEvents_PlayOnCharacter reads +0x14..+0x20 of its third argument
@@ -96,7 +96,7 @@ static inline u8 fn_b6_80385970(In_8002b7f4 *in) {
 extern "C" void PlayerInput_SwitchWeapon(O_8002b7f4 *o) {
     ActivitySlot *a = &o->owner->activity;
 
-    if (a->data.flags.half.f1 && (a->data.id == 10 || a->data.id == 0 || a->data.id == 0x1b || a->data.id == 3) && !o->owner->power->rage_mode) {
+    if (a->data.flags.half.f1 && (a->data.id == 10 || a->data.id == 0 || a->data.id == 0x1b || a->data.id == 3) && !o->owner->power->power_active) {
         u8 changed = 0;
         int old = o->owner->weapon_kind;
 

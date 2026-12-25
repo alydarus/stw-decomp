@@ -61,8 +61,8 @@ void CombatActivity_FollowTarget(Act27_PowerAttackCentered *);
 void CombatActivity_SetState3(Act27_PowerAttackCentered *);
 void CombatActivity_SetState4(Act27_PowerAttackCentered *);
 u8 Act27_PowerAttackCentered_HitsVictim(Act27_PowerAttackCentered *);
-u8 PowerState_is_rage_full(PowerState *);
-u8 PlayerProgress_IsWeaponEnabled(void *, int);
+u8 PowerState_is_power_ready(PowerState *);
+u8 PlayerProgress_HasPowerAttack(void *, int);
 u8 PowerAttackCentered_CheckVictimResists(Act27_PowerAttackCentered *, float *, u8 *);
 void Activities_StartFrazzledByPower(Bits8 *, Character *, float);
 void Activities_StartPowerAttackResist(Bits8 *, Character *, float);
@@ -86,7 +86,7 @@ static inline u8 HasVictim(Act27_PowerAttackCentered *s) {
 /* works out whether the strike reaches its victim */
 struct HitTest {
     u8 hits;
-    /* with its power running the victim is only hit when PlayerProgress_IsWeaponEnabled allows it */
+    /* with its power running the victim is only hit when PlayerProgress_HasPowerAttack allows it */
     void WithPower(Act27_PowerAttackCentered *s) {
         u8 guards;
         Character *v;
@@ -96,8 +96,8 @@ struct HitTest {
         v = s->victim;
         guards = hits;
         if (v->flags5d0.b1 && v->power) guards = 1;
-        if (guards && PowerState_is_rage_full(v->power)) open = 1;
-        if (open && PlayerProgress_IsWeaponEnabled(((void *)s->victim->progress), s->victim->weapon_kind)) hits = 1;
+        if (guards && PowerState_is_power_ready(v->power)) open = 1;
+        if (open && PlayerProgress_HasPowerAttack(((void *)s->victim->progress), s->victim->weapon_kind)) hits = 1;
     }
     void Plain(Act27_PowerAttackCentered *s) {
         hits = 1;

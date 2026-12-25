@@ -2,7 +2,7 @@
    battle_table (+0x61c): include/include/skeleton_generated.h. */
 #include "match/N1/critical/ctx_crit.h"
 struct PlayerProgress { uchar pad0[0x60]; float weapon_scale[6][3]; /* +0x60 */ uchar pad1[0xb0 - 0x60 - 72]; unsigned weapon_tier[6]; /* +0xb0 */ };
-struct PowerState { uchar pad[0x1c]; uchar rage_mode; };
+struct PowerState { uchar pad[0x1c]; uchar power_active; };
 struct SkeletonB { uchar pad[0x61c]; int battle_table; };
 struct CombatManagerB { uchar pad[0x138]; int battle_mode_b; };
 extern "C" int battle_damage_table_damage(int table, int id);   // 8000f6xx
@@ -28,7 +28,7 @@ extern "C" unsigned Character_GetAttackDamage(Character *self, unsigned short *i
             unsigned char tier = pr->weapon_tier[w]; if (tier >= 3) tier = 0;
             float scale = pr->weapon_scale[w][tier];
             short add = 0;
-            if (((PowerState *)self->power)->rage_mode && self->activity.data.id == 0xce) {
+            if (((PowerState *)self->power)->power_active && self->activity.data.id == 0xce) {
                 *deny_remap_out = 1; h = 0; add = 100; *impact_out = 4;
             }
             h = (int)(scale * (float)(int)(h + add));

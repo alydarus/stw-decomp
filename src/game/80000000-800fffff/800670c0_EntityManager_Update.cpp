@@ -62,7 +62,7 @@ extern Character *sda_m7708;
 extern char D_8038d3c8[], D_80358f58[], D_803d837c[];
 extern Task *D_8035f280[];
 extern "C" {
-u8 fn_800dc374(char *);
+u8 GameState_IsOver(char *);
 void think__16ActiveCharactersFv(char *);
 void SceneLightingState_Update(char *);
 void EntityManager_Update(Scheduler *o);
@@ -77,7 +77,7 @@ void EntityManager_Update(Scheduler *o)
     while (o->tail != o->head) {
         u32 c = o->cmd[o->tail];
         u32 v = o->arg[o->tail];
-        if (c && !sda_m7708->flags233.b1 && !fn_800dc374(D_8038d3c8) && o->accept && o->enabled) {
+        if (c && !sda_m7708->flags233.b1 && !GameState_IsOver(D_8038d3c8) && o->accept && o->enabled) {
             if (o->running) {
                 o->cmd[o->head] = c;
                 o->arg[o->head] = v;

@@ -1,5 +1,5 @@
 /* 80025334 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act20_Attack_StartLinkedAnim */
-/* Field names: attack_speed (battlestats_generated.h); character_generated.h; blocked, hit_count, landed (80026250). */
+/* Field names: attack_speed (battlestats_generated.h); character_generated.h; kills, hit_count, blocked (80026250). */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -8,7 +8,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef float f32;
-struct O { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x18]; u8 hit_count; char p35[3]; u8 landed; u8 blocked; char p3a[0x32]; u8 x6c; char p6d[3]; Bits8 flags70; };
+struct O { ActivityData base; char p10[0x18 - 0x10]; Character *target; char p1c[0x18]; u8 hit_count; char p35[3]; u8 blocked; u8 kills; char p3a[0x32]; u8 x6c; char p6d[3]; Bits8 flags70; };
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 static inline f32 FrameTime(int frame) { return 0.05f * frame; }
@@ -62,7 +62,7 @@ extern "C" void Act20_Attack_StartLinkedAnim(O *o) {
         o->flags70.b0 = 0;
         o->x6c = 0;
         o->hit_count = 0;
-        o->landed = 0;
         o->blocked = 0;
+        o->kills = 0;
     }
 }

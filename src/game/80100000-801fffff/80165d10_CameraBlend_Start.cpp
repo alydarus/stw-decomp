@@ -72,6 +72,7 @@ extern "C" void CameraBlend_Start(S *o, const V4 *a, const V4 *b, const V3 *c, c
         o->end_share = 0.01f / o->distance;
         {
             static float s = kS;
+            /* ORIGINAL FAULT: this overwrites the factor worked out from the speed above, so the speed of a shot has no effect. */
             o->share_factor = 1.0f - s / o->distance;
             if (o->share_factor > 0.95f) o->share_factor = 0.95f;
         }

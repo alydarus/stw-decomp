@@ -15,7 +15,7 @@ extern char D_8035b330[];
 extern PowerTask D_803cc540;
 void EntityManager_give_pickups_near(void *, Character *, const f32 *, int, int, f32);
 void AresSpecialModule_read_notes(AresSpecialModule *);
-void PowerState_set_rage(PowerState *, int);
+void PowerState_set_power(PowerState *, int);
 void Tactics_NotifyAttackAllowed(void *, int, int);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030cb48 */
@@ -85,7 +85,7 @@ extern "C" int AresSpecialModule_check_interrupts(AresSpecialModule *s) {
     EntityManager_give_pickups_near(D_8035b330, s->host, s->navigator->target_pos, 0x22, 0x22, 10.0f);
     if (MsgRing_Pump(s->manager, 0x10000e)) AresSpecialModule_read_notes(s);
     PowerState *a = s->host->power;
-    if (a && a->power < a->max_power) PowerState_set_rage(a, a->max_power);
+    if (a && a->power < a->max_power) PowerState_set_power(a, a->max_power);
     if (s->target == 0) {
         s->priority = 0;
         return 1;

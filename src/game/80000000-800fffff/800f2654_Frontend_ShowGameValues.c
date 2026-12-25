@@ -52,6 +52,7 @@ void Frontend_ShowGameValues(Frontend *o) {
     Frontend_SetFakeInt(o, 2, D_803a7b14.power_points);
     Frontend_SetFakeInt(o, 1, D_803a7b14.damage_points);
     {
+        /* ORIGINAL FAULT: the points are cut to a byte: from a score of 256000 they start again at 0. */
         int v = (u8)(D_803a7b14.start_total / 1000) - D_803a7b14.health_points;
         v -= D_803a7b14.damage_points;
         v -= D_803a7b14.power_points;

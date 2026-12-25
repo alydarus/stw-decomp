@@ -85,7 +85,7 @@ struct BattleStats {
 struct PowerState {
     char p0[0x1a];
     s16 power;                /* 8004c908: lha, spent in steps of 100; "refill power bar" fills it (power_state.h) */
-    u8 rage_mode;
+    u8 power_active;
     u8 guard;
     char p1e[0x20 - 0x1e];
     int x20;

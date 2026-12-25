@@ -14,8 +14,8 @@ extern unsigned g_arr[];
 extern Character *g_Z;
 extern float g_f;
 extern "C" void Tip_RaiseUseCount(S *, int);
-extern "C" u8 PlayerProgress_IsWeaponEnabled(void *, int);
-extern "C" u8 PowerState_is_rage_full(void *);
+extern "C" u8 PlayerProgress_HasPowerAttack(void *, int);
+extern "C" u8 PowerState_is_power_ready(void *);
 int Tip_PowerBoth_CanShow(S *s) {
     Tip_RaiseUseCount(s, g_G.h75e);
     Tip_RaiseUseCount(s, g_G.h760);
@@ -23,8 +23,8 @@ int Tip_PowerBoth_CanShow(S *s) {
     if (g_arr[s->m10] >= 3) return 0;
     if (!g_G.b4) return 0;
     if (g_G.h740 < 0xf) return 0;
-    if (!PlayerProgress_IsWeaponEnabled(g_Z->progress, g_Z->weapon_kind)) return 0;
-    if (!PowerState_is_rage_full(g_Z->power)) { s->m14 = 0; return 0; }
+    if (!PlayerProgress_HasPowerAttack(g_Z->progress, g_Z->weapon_kind)) return 0;
+    if (!PowerState_is_power_ready(g_Z->power)) { s->m14 = 0; return 0; }
     s->m14++;
     if ((float)s->m14 < 60.0f * g_f) return 0;
     return g_G.a2;

@@ -59,7 +59,7 @@ extern "C" void Ent_PROPERTY_CHANGE_apply(A *a, int u, B *b) {
     case 13: b->v20(); break;
     case 14: b->v21(); break;
     case 15: b->v22(); break;
-    case 16: b->v22(); break;
+    case 16: b->v22(); break;    /* ORIGINAL FAULT: the same slot as change 15 (+0x60); slot +0x64 (v23) is never called. No shipped level uses 16. */
     case 17: b->v24(); break;
     case 18: b->v25(); break;
     case 19: b->v26(); break;

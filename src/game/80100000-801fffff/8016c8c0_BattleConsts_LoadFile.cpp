@@ -125,6 +125,7 @@ extern "C" void BattleConsts_LoadFile(void *self, char *name) {
             t = tokid(&f, 1, 0);
             k = NameHashTable_Find(&sda_m6b98, t);
             if (!f.eof()) {
+                /* ORIGINAL FAULT: an unknown name gives k = 0xffff, a row far behind the table; no test. */
                 e = (char *)self + k * 0x84;
                 BattleConsts_ReadCharacter(e, k, &f);
                 fn_8016e88c(e, k);
