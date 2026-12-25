@@ -1,19 +1,17 @@
 /* Ent_ACT_GUARD_walk_to_post @ 801d8994  EXACT GC/2.7 -O4,s -str pool (sm) - worker B; polished by alydarus (AI-generated: Claude Opus 5.6) */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/ent_classes.h"
 typedef struct Walker { int x0; int state; } Walker;
-typedef struct FormationArea { char p[0x20]; char formation[4]; } FormationArea;
-typedef struct TargetAcquireArea { char p[0x8c]; FormationArea *formation_area; } TargetAcquireArea;
 /* ACT_GUARD order: owner (+0x20) and target acquire area (+0x74, its formation area at +0x8c), see 801d8bb8 */
-typedef struct Ent_ACT_GUARD { char p[0x20]; Character *owner; char q[0x40]; float walk_near, walk_far; char r[0x8]; TargetAcquireArea *area; int state; } Ent_ACT_GUARD;
 void Formation_update(void *);
 void Ent_ACT_GUARD_at_post(Ent_ACT_GUARD *);
 void Step__6WalkToFP2V3ifff(void *, void *, int, float, float, float);  /* WalkTo::Step (800ed4c0) on the walker at o+0x2d8 */
 void Ent_ACT_GUARD_walk_to_post(Ent_ACT_GUARD *t) {
     Character *o;
     Walker *walker;
-    Formation_update(t->area->formation_area->formation);
-    o = t->owner;
+    Formation_update(&((Ent_FORMATION_AREA *)((Ent_TARGET_ACQUIRE_AREA *)t->area)->formation_area)->members);
+    o = t->order.owner;
     if (o->path.post_set) {
         walker = (Walker *)&o->walk_activity;
         if (walker->state == 4) {

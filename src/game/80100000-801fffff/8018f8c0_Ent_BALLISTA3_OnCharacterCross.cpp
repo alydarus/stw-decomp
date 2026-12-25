@@ -1,7 +1,6 @@
 /* Ent_BALLISTA3_OnCharacterCross @ 8018f8c0  EXACT GC/2.7 -O4,s -str pool (hand) - worker B */
 //CPP
-#include "match/ctx.h"
-#include "match/A/ctx_A.h"
+#include "match/ent_classes.h"
 struct O {
     virtual int v0();
     virtual int v1();
@@ -49,12 +48,6 @@ struct O {
     virtual int v43();
     virtual int v44();
 };
-struct Ent_BALLISTA3 {
-    char p0[0x198];
-    O *player;          /* 0x198 who stands at it */
-    char p19c[0x1b1 - 0x19c];
-    u8 hidden;
-};
 extern char D_80361BF8[];
 extern "C" {
 u8 Entity_is_enabled(Ent_BALLISTA3 *);
@@ -73,7 +66,7 @@ extern "C" void Ent_BALLISTA3_OnCharacterCross(Ent_BALLISTA3 *p, O *o, u8 on) {
                     int r;
                     if (Ent_BALLISTA3_IsEmpty(p) != 0) r = Ent_BALLISTA3_GetEmptyText(p); else r = Ent_BALLISTA3_GetMountText(p);
                     Character_SetUseObject(o, p, TextManager_GetText(D_80361BF8, r, 0));
-                    if ((u8)o->v44() != 0) p->player = o;
+                    if ((u8)o->v44() != 0) p->player = (Character *)o;
                 }
             } else {
                 Character_ClearUseObject(o);

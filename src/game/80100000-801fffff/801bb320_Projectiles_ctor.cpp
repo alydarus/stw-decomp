@@ -865,3 +865,15 @@ Projectiles D_803c76ec;
 SAME_LAYOUT(Character, AT(Character, pos_x, Shared_Character, pos.x) && AT(Character, pos_z, Shared_Character, pos.z) && AT(Character, power, Shared_Character, power) &&
     AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, bone_matrices, Shared_Character, anim.bone_matrices) && AT(Character, incoming, Shared_Character, incoming) &&
     AT(Character, failed_count, Shared_Character, failed_count));
+
+#include "match/as_projectile.h"
+SAME_LAYOUT(Projectile, AT(Projectile, pos, Shared_Projectile, pos) && AT(Projectile, vel, Shared_Projectile, vel) &&
+    AT(Projectile, prev, Shared_Projectile, prev) && AT(Projectile, next, Shared_Projectile, next) && AT(Projectile, yaw, Shared_Projectile, yaw) &&
+    AT(Projectile, pitch, Shared_Projectile, pitch) && AT(Projectile, owner, Shared_Projectile, owner) &&
+    AT(Projectile, unit, Shared_Projectile, unit) && AT(Projectile, sound, Shared_Projectile, sound) &&
+    AT(Projectile, sound2, Shared_Projectile, sound2) && AT(Projectile, kind, Shared_Projectile, kind) &&
+    AT(Projectile, p65, Shared_Projectile, p65) && AT(Projectile, state, Shared_Projectile, state) &&
+    AT(Projectile, effect, Shared_Projectile, effect) && AT(Projectile, slot, Shared_Projectile, slot));
+SAME_LAYOUT(ModelTint, AT(ModelTint, m, Shared_ModelTint, matrix));
+SAME_SIZE(Projectile, Shared_Projectile);
+SAME_SIZE(ModelTint, Shared_ModelTint);

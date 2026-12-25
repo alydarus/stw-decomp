@@ -18,3 +18,12 @@ struct Order_Kick : CharacterOrder {
 Order_Kick::Order_Kick(const V4 &p, float f, int a, void *b) : x54(p), x64(f), x68(a), x6c(b) {
     v94();
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_character_orders.h"
+SAME_LAYOUT(Order_Kick, AT(Order_Kick, x14, Shared_Order_Kick, maker) && AT(Order_Kick, x18, Shared_Order_Kick, type) &&
+    AT(Order_Kick, x20, Shared_Order_Kick, owner) && AT(Order_Kick, x24, Shared_Order_Kick, x24) && AT(Order_Kick, x28, Shared_Order_Kick, x28) &&
+    AT(Order_Kick, x2c, Shared_Order_Kick, x2c) && AT(Order_Kick, h44, Shared_Order_Kick, x44) &&
+    AT(Order_Kick, x50, Shared_Order_Kick, squad_filter) && AT(Order_Kick, x54, Shared_Order_Kick, position) &&
+    AT(Order_Kick, x64, Shared_Order_Kick, heading) && AT(Order_Kick, x68, Shared_Order_Kick, clip) &&
+    AT(Order_Kick, x6c, Shared_Order_Kick, target));

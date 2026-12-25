@@ -39,3 +39,10 @@ void Ent_SOUND_INSTANCE::minus(Entity *who) {
     Entity_set_enabled(this, 0);
     x24c = 0;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_SOUND_INSTANCE, AT(Ent_SOUND_INSTANCE, prev, Shared_Ent_SOUND_INSTANCE, base.prev) &&
+    AT(Ent_SOUND_INSTANCE, next, Shared_Ent_SOUND_INSTANCE, base.next) && AT(Ent_SOUND_INSTANCE, active, Shared_Ent_SOUND_INSTANCE, base.active) &&
+    AT(Ent_SOUND_INSTANCE, model, Shared_Ent_SOUND_INSTANCE, controller) && AFTER(Ent_SOUND_INSTANCE, model, Shared_Ent_SOUND_INSTANCE, flags24));

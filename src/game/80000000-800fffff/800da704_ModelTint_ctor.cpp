@@ -12,3 +12,9 @@ ModelTint::ModelTint() : matrix(identity_matrix()) {
     b = 0xff;
     a = 0xff;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_projectile.h"
+SAME_LAYOUT(ModelTint, AT(ModelTint, r, Shared_ModelTint, r) && AT(ModelTint, g, Shared_ModelTint, g) && AT(ModelTint, b, Shared_ModelTint, b) &&
+    AT(ModelTint, a, Shared_ModelTint, a) && AT(ModelTint, x4, Shared_ModelTint, x4) && AT(ModelTint, matrix, Shared_ModelTint, matrix));
+SAME_SIZE(ModelTint, Shared_ModelTint);

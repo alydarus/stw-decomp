@@ -46,6 +46,10 @@ Ent_SOUND_INSTANCE::~Ent_SOUND_INSTANCE() {
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
 #include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_SOUND_INSTANCE, AT(Ent_SOUND_INSTANCE, prev, Shared_Ent_SOUND_INSTANCE, base.prev) && AT(Ent_SOUND_INSTANCE, next, Shared_Ent_SOUND_INSTANCE, base.next) &&
+    AT(Ent_SOUND_INSTANCE, active, Shared_Ent_SOUND_INSTANCE, base.active) && AT(Ent_SOUND_INSTANCE, model, Shared_Ent_SOUND_INSTANCE, controller) &&
+    AFTER(Ent_SOUND_INSTANCE, model, Shared_Ent_SOUND_INSTANCE, flags24));
 SAME_LAYOUT(EntityInterface, AT(EntityInterface, target_id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
     AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AFTER(EntityInterface, set_control_id, Shared_Entity, ent_flags));

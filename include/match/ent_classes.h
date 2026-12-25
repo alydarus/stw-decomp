@@ -822,7 +822,8 @@ typedef struct Ent_VOICEOVER {
 
 typedef struct Ent_GENERIC_CHAT_MANAGER {
     ListedEntity base;
-    u8 x20[8];
+    u8 x20[4];
+    int state;                      /* 0x24 0 = nothing playing (801d2944) */
     char *x28[8];                   /* arrays of 0x14 and 0x28 bytes (801d21dc) */
     int x48, x4c, x50, x54, x58, x5c;
     int x60, x64, x68;
@@ -954,7 +955,7 @@ typedef struct LadonManager {
     u8 xb88[0xb98 - 0xb88];
     int xb98;
     f32 xb9c, xba0;
-    int xba4;
+    f32 xba4;                       /* 801e8390, 801e8408 store a float */
     int message_arg;                /* 0xba8 */
 } LadonManager;                     /* 0xbac bytes */
 
