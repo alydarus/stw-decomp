@@ -1,6 +1,7 @@
 /* 8028b790 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Particles_Draw */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef struct BF
 {
@@ -127,8 +128,7 @@ extern "C" void Particles_Draw(O *o)
     V3 pos, dir, side;
     f32 s, k;
     if (o->live[i] == 0) continue;
-    static M44 ident(1.0f);
-    m = ident;
+    m = ((const M44 &)IdentityMatrix());
     s = o->life[i] / o->duration[i];
     dir.x = o->dir[i].x;
     dir.y = o->dir[i].y;

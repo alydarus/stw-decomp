@@ -1,6 +1,7 @@
 /* 80284c68 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func fn_80284c68 */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 // variant 1: m.m[0] = 0.4f; m.m[5] = t->f54
 struct M44 {
@@ -26,8 +27,7 @@ struct M44 {
 struct T { char pad[0x14]; M44 m14; f32 f54; u8 b58; };
 extern "C" void fn_80284c68(T *t, const f32 *p) {
     t->b58 = 1;
-    static M44 id(1);
-    M44 m = id;
+    M44 m = ((const M44 &)IdentityMatrix());
     m.m[0] = 0.4f; m.m[5] = t->f54; m.m[10] = 0.4f; m.m[15] = 1.0f;
     m.m[11] = m.m[7] = m.m[3] = 0.0f;
     m.m[4] = m.m[8] = m.m[12] = 0.0f;

@@ -1,6 +1,7 @@
 /* 8021f68c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func BloodPool_Start */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 // Fills a draw record: a matrix looking along dir (unit matrix when dir is vertical), placed at pos pushed sda_m7c78 along dir,
 // and a colour whose alpha is at least 0x40.
@@ -62,8 +63,7 @@ extern "C" void BloodPool_Start(Out *o, const V4 *pos, const V3 *dir, const Col 
     Mtx m;
     V3 p = *pos + *dir * sda_m7c78;
     if (0.0f == dir->x && 0.0f == dir->z) {
-        static Mtx id(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-        m = id;
+        m = ((const Mtx &)IdentityMatrix());
     } else {
         V3 s = cross(*dir, V3(0.0f, 1.0f, 0.0f));
         f32 len = s.x * s.x + s.y * s.y + s.z * s.z;

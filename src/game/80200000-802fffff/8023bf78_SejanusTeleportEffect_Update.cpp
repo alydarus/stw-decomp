@@ -6,6 +6,7 @@
    Caller 8023c414..420 passes dt in f1, the object in r3 and the second integer argument in r4; 8023c424 tests the low byte. */
 //CPP
 typedef unsigned char u8;
+#include "include/shared/identity_matrix.h"
 struct GXColor { u8 r, g, b, a; };
 struct M44 {
     float m[4][4];
@@ -30,8 +31,7 @@ static inline void SetCol(P *p, GXColor c) { p->colour = c; }
 /* 8023bf78: C++ matrix builder (scale, two rotations, translate) */
 extern "C" u8 SejanusTeleportEffect_Update(P *p, int, float dt) {
     GXColor c = { 0x80, 0x80, 0x80, 0x80 };
-    static M44 I(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f);
-    M44 m = I;
+    M44 m = (const M44 &)IdentityMatrix();
     float s, w, c1, r0, a, s1, c2, s2;
     int i;
     float *b;

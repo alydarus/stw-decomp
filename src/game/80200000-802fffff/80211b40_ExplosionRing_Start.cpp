@@ -1,6 +1,7 @@
 /* 80211b40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ExplosionRing_Start */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 extern "C" double cos(double);
 extern "C" double sin(double);
@@ -29,8 +30,7 @@ extern "C" void ExplosionRing_Start(O *o, const V4 &q, float f) {
     o->v = q;
     o->size = 1.0f;
     o->time_left = 0.33f;
-    static M ident(1.0f);
-    M m = ident;
+    M m = ((const M &)IdentityMatrix());
     float sc = o->size;
     m.m[0][0] = sc;
     m.m[1][1] = sc;

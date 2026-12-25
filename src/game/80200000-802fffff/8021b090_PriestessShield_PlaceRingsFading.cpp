@@ -3,6 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 struct Col { u8 r, g, b, a; };
 struct M { f32 m[4][4]; };
@@ -51,8 +52,7 @@ void PriestessShield_PlaceRingsFading(O *o, Col cin, f32 f)
         }
         c.g = c.a;
         {
-            static MI id;
-            m = id;
+            m = ((const MI &)IdentityMatrix());
         }
         f32 w = f * (f32)sin(a) - D_803dff94.v20;
         f32 b = (f32)sin(1.5707964f * (f32)(i & 1) + 1.5707964f * (o->v3cc / D_803dff94.x54));

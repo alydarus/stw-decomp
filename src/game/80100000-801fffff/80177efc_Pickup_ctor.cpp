@@ -1,6 +1,7 @@
 /* 80177efc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Pickup_ctor */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -39,8 +40,7 @@ extern "C" O *__ct__6PickupFv(O *o) {
     o->d.x0 = 0;
     o->d.vt = D_80316cd0;
     {
-        static M id;
-        o->d.m = id;
+        o->d.m = ((const M &)IdentityMatrix());
     }
     o->d.x10 = 0;
     o->d.c[0] = 0xff;

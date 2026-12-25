@@ -3,6 +3,7 @@
  * 801b782c sets yaw at +0x38 from atan2(x,z). The next index wraps at ten as in 801b75b4. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 struct M44 { float m[4][4]; };
 struct MI {
@@ -30,9 +31,8 @@ struct Projectile {
 
 extern "C" M44 *Matrix_from_euler(M44 *, float, float, float);
 extern "C" void SpritePool_AddStuckProjectile(SpritePool *pool, const Projectile *shot) {
-    static MI I;
     M44 m;
-    m = I.v;
+    m = ((const MI &)IdentityMatrix()).v;
     Matrix_from_euler(&m, shot->pitch, shot->yaw, 0.0f);
     {
         float x, y, z;

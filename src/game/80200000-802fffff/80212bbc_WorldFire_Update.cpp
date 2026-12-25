@@ -1,6 +1,7 @@
 /* 80212bbc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WorldFire_Update */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 
 // Updates a ring effect: every pending position takes a free sprite of its row of 16, then all live sprites fade and age.
@@ -114,8 +115,7 @@ extern "C" bool WorldFire_Update(O *o, int unused, f32 dt)
                         M m;
                         V4 out;
                         o->Life(j) = 0.5f;
-                        static MI ident;
-                        m = ident;
+                        m = ((const MI &)IdentityMatrix());
                         pos->y += 1.0f;
                         Grid_PutPointOnGround(sda13_m7538, pos, &out);
                         pos->y += 0.1f;

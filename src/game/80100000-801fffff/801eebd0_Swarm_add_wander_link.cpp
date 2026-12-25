@@ -19,6 +19,7 @@
 #define INL_NO_RND
 #include "include/game/inl_shared.h"
 #include "include/shared/character.h"
+#include "include/shared/identity_matrix.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -123,8 +124,7 @@ extern "C" void Swarm_add_wander_link(Swarm *o)
         /* written out here: this square root uses stack slot 0xc (0x801eeecc), the one inside Normalize() slot 8 (0x801eece8) */
         Scale(r, 1.0f / Length(r));
     }
-    static M ident(1.0f);
-    m = ident;
+    m = ((const M &)IdentityMatrix());
     m.m[0][2] = dir.x;
     m.m[1][2] = dir.y;
     m.m[2][2] = dir.z;

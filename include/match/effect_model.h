@@ -5,6 +5,7 @@ Two base classes (tables 80316cc4 and 80316cd0) that many effects start with: a 
 #define MATCH_EFFECT_MODEL_H
 
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 struct Colour { u8 r, g, b, a; };
 struct Matrix {
@@ -27,8 +28,7 @@ struct StaticModelInstance : StaticModel {
     u8 x10;
     Matrix matrix;
     StaticModelInstance() {
-        static Matrix identity(1.0f);
-        matrix = identity;
+        matrix = ((const Matrix &)IdentityMatrix());
         x10 = 0;
         colour.r = 0xff;
         colour.g = 0xff;

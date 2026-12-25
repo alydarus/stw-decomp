@@ -1,6 +1,7 @@
 /* 80213d60 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__16HighlightMarkersFi */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned int u32;
 static const char *const pre_[] = {
@@ -53,7 +54,6 @@ void HighlightMarkers::Init(int n) {
         x8.p[i].Init(i);
         xc.p[i] = &x8.p[i];
     }
-    static M4 I;
-    D_803dfa6c = I;
+    D_803dfa6c = ((const M4 &)IdentityMatrix());
     sda_m65c0 = 0.0f;
 }

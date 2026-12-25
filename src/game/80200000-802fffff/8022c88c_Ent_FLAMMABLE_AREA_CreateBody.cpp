@@ -3,6 +3,7 @@
 #include "match/ctx.h"
 
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 /* Loads the model named at +0x68, if it has a name, at the position at +0x44. Matrix and Translate() as in the exact
    sibling 8022fc78. */
@@ -58,8 +59,7 @@ extern "C" int strcmp(const char *, const char *);
 extern "C" int RigidBodies_Create(char *, u8, char *, int, void *, void *, Matrix *);
 extern "C" void Ent_FLAMMABLE_AREA_CreateBody(O *o) {
     if (strcmp(o->clip, "") != 0) {
-        static Matrix identity(1.0f);
-        o->matrix = identity;
+        o->matrix = ((const Matrix &)IdentityMatrix());
         o->matrix.Translate(&o->pos);
         o->body = RigidBodies_Create(D_8038d280, o->model, o->clip, 4, 0, 0, &o->matrix);
         o->has_body = 1;

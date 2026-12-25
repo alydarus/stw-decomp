@@ -1,6 +1,7 @@
 /* 800de6d8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AreaAttack_ctor */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned char u8;
 struct F8 { u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1; };
@@ -13,7 +14,7 @@ struct M {
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = 1.0f;
     }
 };
-static inline const M &ident() { static M id; return id; }
+static inline const M &ident() { return (const M &)IdentityMatrix(); }
 struct S { int x0; int x4; char *vt; u8 c[4]; u8 x10; char p11[3]; M m; };
 struct O { char p[0x2c]; int owner; char p30[0x3c - 0x30]; F8 f3c; char p3d[3]; S model1; S model2; };
 extern "C" char D_80316cc4[];

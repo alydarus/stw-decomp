@@ -20,6 +20,7 @@ struct V4 { float x, y, z, w; };
 struct Ob { virtual void d0(); virtual void d1(); virtual void d2(); virtual void d3(); virtual void d4(); virtual void d5(); virtual void d6(); virtual void d7(); virtual void d8(); virtual void d9(); virtual void d10(); virtual void d11(); virtual void d12(); virtual void d13(); virtual void d14(); virtual void d15(); virtual void d16(); virtual void d17(); virtual void d18(); virtual void d19(); virtual void d20(); virtual void d21(); virtual void d22(); virtual void d23(); virtual void d24(); virtual void d25(); virtual void d26(); virtual void d27(); virtual void d28(); virtual void d29(); virtual void d30(); virtual void d31(); virtual void d32(); virtual void d33(); virtual void d34(); virtual void d35(); virtual V3 *pos(); virtual void d37(); virtual void d38(); virtual void d39(); virtual void d40(); virtual void d41(); virtual struct Character *vb0(); };
 /* Names: Projectile and Emitter of 801bb320 */
 #include "include/sound.h"
+#include "include/shared/identity_matrix.h"
 struct P { float x, y, z, w, vx, vy, vz, vw; float prev_x, prev_y, prev_z, prev_w; P *next; char p34[4]; float yaw, pitch; Ob *owner; Ob *unit; char p48[4]; FxHandle sound;
     char p5c[0x64 - 0x5c]; struct { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } flags; char p65[3]; int state; char p6c[4]; int effect; };
 struct E { char p[8]; M m; };
@@ -51,8 +52,7 @@ extern "C" void Axes_Move(O *o) {
     P *p;
     dy = dt * (g * dt);
     dv = o->gravity * dt;
-    static M ident(1.0f);
-    M m = ident;
+    M m = ((const M &)IdentityMatrix());
     spin = 25.132742f * dt;
     zero = 0.0f;
     p = o->list;

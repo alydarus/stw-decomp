@@ -1,6 +1,7 @@
 /* 801bf43c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__14Ent_USE_MARKERFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/identity_matrix.h"
 
 typedef unsigned char u8;
 struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
@@ -10,7 +11,6 @@ struct TriggerArea : UpdateListEntity { int m20, m24, m28, m2c, m30, m34, m38, m
 struct StaticModel { int x0; int x4; StaticModel() { x0 = 0; } virtual ~StaticModel(); };
 struct StaticModelInstance : StaticModel { StaticModelInstance() {} virtual ~StaticModelInstance(); };
 struct MP { float m[16]; };
-inline void ident(MP &t) { t.m[0] = 1.0f; t.m[1] = 0.0f; t.m[2] = 0.0f; t.m[3] = 0.0f; t.m[4] = 0.0f; t.m[5] = 1.0f; t.m[6] = 0.0f; t.m[7] = 0.0f; t.m[8] = 0.0f; t.m[9] = 0.0f; t.m[10] = 1.0f; t.m[11] = 0.0f; t.m[12] = 0.0f; t.m[13] = 0.0f; t.m[14] = 0.0f; t.m[15] = 1.0f; }
 struct Ent_USE_MARKER;
 extern Ent_USE_MARKER *sda_m6908;
 struct Ent_USE_MARKER : TriggerArea {
@@ -18,13 +18,7 @@ struct Ent_USE_MARKER : TriggerArea {
     Ent_USE_MARKER(); virtual ~Ent_USE_MARKER();
 };
 Ent_USE_MARKER::Ent_USE_MARKER() {
-    static signed char inited;
-    static MP id;
-    if (!inited) {
-        ident(id);
-        inited = 1;
-    }
-    x58 = id;
+    x58 = ((const MP &)IdentityMatrix());
     b54 = 0;
     b50 = 0xff;
     b51 = 0xff;

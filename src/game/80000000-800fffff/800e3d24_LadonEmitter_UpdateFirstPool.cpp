@@ -2,6 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "match/ring_emitter.h"
+#include "include/shared/identity_matrix.h"
 
 /* Particle ring emitter, first pool (slots 0..0x4f): move and spin every live particle, then spawn one new particle at
    the owner's bone 0x10. Sibling of 800e4390 (second pool, slots 0x50..0x12f).
@@ -89,7 +90,6 @@ inline void V3c::Transform(const M44 &m) {
 }
 extern "C" u8 LadonEmitter_UpdateFirstPool(Emitter *emitter, u8 step_frame, float dt);
 u8 LadonEmitter_UpdateFirstPool(Emitter *emitter, u8 step_frame, float dt) {
-    static MI ident;
     M44 m;
     C4 col;
     UF size;
@@ -99,7 +99,7 @@ u8 LadonEmitter_UpdateFirstPool(Emitter *emitter, u8 step_frame, float dt) {
     H2 *slot;
     int left;
     u32 i;
-    m = ident.m;
+    m = ((const MI &)IdentityMatrix()).m;
     left = emitter->live0;
     for (i = 0; i < 0x50 && left != 0; i++) {
         slot = emitter->slots[i];
