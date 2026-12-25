@@ -1,3 +1,5 @@
+/* matched in files of their own before, listed in this unit since:
+   802bd964 TRKInitializeDispatcher: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "refs/pikmin2/include/PowerPC_EABI_Support/MetroTRK/trk.h"
 
 /**

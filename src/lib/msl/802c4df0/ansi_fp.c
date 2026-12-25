@@ -1,3 +1,8 @@
+/* matched in files of their own before, listed in this unit since:
+   802c68c4 __equals_dec: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c63c8 __minus_dec: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c5e70 __num2dec: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c8154 __timesdec: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* 802c4df0 EXACT GC/2.7 -O4,p -inline auto -use_lmw_stmw on -str reuse -common off - worker CH (s) func __dec2num from ansi_fp.c */
 #include "match/CH/sdk/msl/ansi_fp_hdr.h"
 

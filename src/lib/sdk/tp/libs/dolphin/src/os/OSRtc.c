@@ -1,3 +1,5 @@
+/* matched in files of their own before, listed in this unit since:
+   80299a58 __OSSyncSram: gama20000 (AI-generated, GLM-5.3-Flash, Claude Opus 5.5) */
 /* reference copy (read-only upstream source); compiled with mwcc GC/1.2.5n -O4,p -inline auto -use_lmw_stmw on -str reuse,readonly -common off ; verified byte-exact per function in match_db_CH.json */ #include "refs/tp/libs/dolphin/include/dolphin/exi.h"
 #include "refs/tp/libs/dolphin/include/dolphin/os.h"
 

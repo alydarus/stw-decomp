@@ -1,3 +1,5 @@
+/* matched in files of their own before, listed in this unit since:
+   802bd768 usr_put_initialize: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "refs/pikmin2/include/types.h"
 
 // can't include OS headers bc report needs to not generate crclr

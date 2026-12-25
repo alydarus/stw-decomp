@@ -1,3 +1,6 @@
+/* matched in files of their own before, listed in this unit since:
+   802be77c TRKDoSupportMask: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802be784 TRKDoVersions: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* 802bd96c EXACT GC/2.7 -O4,p -inline auto -use_lmw_stmw on -str reuse,readonly -common off -sdata 0 -sdata2 0 - worker CH (s) func TRKDoSetOption from msghndlr_sp.c */
 #include "refs/pikmin2/include/PowerPC_EABI_Support/MetroTRK/trk.h"
 
