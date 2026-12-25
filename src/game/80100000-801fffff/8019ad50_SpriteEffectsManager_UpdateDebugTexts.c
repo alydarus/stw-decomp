@@ -1,5 +1,5 @@
 /* 8019ad50 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_UpdateDebugTexts */
-#include "match/ctx.h"
+#include "match/effects_managers.h"
 /* debug overlay: one line per particle system; k is the loop counter first and the used count in every block after */
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -15,7 +15,6 @@ typedef struct Sz { int w, h; } Sz;
 typedef struct V3 { float x, y, z, w; } V3;
 typedef struct F { char p[0xc]; void *xc; } F;
 typedef struct G { char p[0x795]; u8 x795; u8 x796; } G;
-typedef struct SpriteEffectsManager { char p0[8]; int count; char pc[0x1f50 - 0xc]; P0 *sample; P1 *dust; P1 *powerdust; P2 *magicDust; P2 *deathfog; P3 *pickup; P2 *torch; P2 *impact; P4 *gassed; P1 *vaporised; P4 *fire; P4 *fireball; P4 *priestessBall; P1 *priestessSteam; P2 *flamethrower; P2 *ladon; P2 *bloodgush; P5 *dirtPlume; P1 *sparks; P2 *flash; P2 *shrine; P2 *characterBreath; P2 *minataurSnort; P1 *bang; P4 *aresFire; P4 *characterFire; P2 *hydrafire; P1 *ladonDecay; int memoryForSamples, sampleMemory, dustMemory, powerdustMemory, magicDustMemory, deathfogMemory, pickupMemory, torchMemory, impactMemory, sparksMemory, flashMemory, shrineMemory, gassedMemory, vaporisedMemory, fireMemory, fireballMemory, priestessBallMemory, priestessSteamMemory, flamethrowerMemory, ladonMemory, bloodgushMemory, dirtPlumeMemory, characterBreathMemory, minataurSnortMemory, bangMemory, aresFireMemory, hydrafireMemory, ladonDecayMemory, characterFireMemory; u8 show_texts; char p2035[3]; int text[0x22]; } SpriteEffectsManager;
 extern F D_80361bf8;
 extern G D_803a64dc;
 extern void TextManager_RemoveText(void *, int, int);
@@ -49,12 +48,12 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
     Sz sz;
     Col c14, c10, c0c, c08;
     for (k = 0; k < 0x22; k++) {
-        if (o->text[k] != -1) {
-            TextManager_RemoveText(&D_80361bf8, o->text[k], 0);
-            o->text[k] = -1;
+        if (o->debug_text[k] != -1) {
+            TextManager_RemoveText(&D_80361bf8, o->debug_text[k], 0);
+            o->debug_text[k] = -1;
         }
     }
-    if (o->show_texts && !D_803a64dc.x796 && !D_803a64dc.x795) {
+    if (o->x2034 && !D_803a64dc.x796 && !D_803a64dc.x795) {
         n = 0;
         c14 = kYellow;
         c0c = kGrey;
@@ -70,7 +69,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
             int updating = p->updating;
             k = p->used;
             sprintf(buf, "Samples : %d of %d, %d updating\n Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, updating, k, o->sampleMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 42.0f);
         }
@@ -80,7 +79,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Dust : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->dustMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -90,7 +89,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "powerdust : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->powerdustMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -100,7 +99,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Magic dust : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->magicDustMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             pos.y += 28.0f;
         }
@@ -110,7 +109,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Sejanus deathfog : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->deathfogMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -120,7 +119,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Pickups : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->pickupMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -130,7 +129,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Torches : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->torchMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -140,7 +139,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Impacts : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->impactMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -150,7 +149,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Sparks : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->sparksMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -160,7 +159,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Flashes : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->flashMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -170,7 +169,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Gassings : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->gassedMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -180,7 +179,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Gassings : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->vaporisedMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -190,7 +189,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->fireMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -200,7 +199,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Fireballs : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->fireballMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -210,7 +209,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Fireballs : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->priestessBallMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -220,7 +219,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Priestess steam : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->priestessSteamMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -230,7 +229,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Flamethrowers : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->flamethrowerMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -240,7 +239,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Flamethrowers : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->hydrafireMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -250,7 +249,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Ladon_breaths : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->ladonMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -260,7 +259,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Bloodgushes : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->bloodgushMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -270,7 +269,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Dirt plumes : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->dirtPlumeMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -280,7 +279,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Shrines : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->shrineMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -290,7 +289,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Character breaths : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->characterBreathMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -300,7 +299,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Minataur snorts : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->minataurSnortMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -310,7 +309,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Bangs : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->bangMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -320,7 +319,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "Ares fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->aresFireMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -330,7 +329,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "character fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->characterFireMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -340,7 +339,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         if (p) {
             k = p->used;
             sprintf(buf, "character fire : %d of %d. Handles in use %d\nMem allocated: %dk\n", p == 0 ? 0 : p->used, p == 0 ? 0 : p->capacity, k, o->ladonDecayMemory >> 10);
-            o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
+            o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c0c, 1, 2, 12.0f, 0.0f);
             n++;
             nl(&pos, 28.0f);
         }
@@ -350,6 +349,6 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
         c0c.b = c10.b;
         c0c.a = c10.a;
         { int t = (o->sampleMemory + o->dustMemory + o->powerdustMemory + o->magicDustMemory + o->deathfogMemory + o->pickupMemory + o->torchMemory + o->impactMemory + o->sparksMemory + o->flashMemory + o->gassedMemory + o->vaporisedMemory + o->fireMemory + o->fireballMemory + o->priestessBallMemory + o->priestessSteamMemory + o->flamethrowerMemory + o->hydrafireMemory + o->ladonMemory + o->bloodgushMemory + o->dirtPlumeMemory + o->shrineMemory + o->characterBreathMemory + o->minataurSnortMemory + o->bangMemory + o->aresFireMemory + o->characterFireMemory + o->ladonDecayMemory) >> 10; sprintf(buf, "Total handles in use : %d of %d\nMemory for all systems : %dk\nMemory for samples : %dk\nTotal memory usage : %dk\n", o->count, 500, t, o->memoryForSamples >> 10, t + (o->memoryForSamples >> 10)); }
-        o->text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c14, 1, 2, 12.0f, 0.0f);
+        o->debug_text[n] = Font_PrintText(D_80361bf8.xc, buf, &pos, &sz, &c14, 1, 2, 12.0f, 0.0f);
     }
 }
