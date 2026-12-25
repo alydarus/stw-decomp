@@ -5,7 +5,7 @@
 
 
 
-char* __THPVersion = "<< Dolphin SDK - THP\trelease build: Jan  9 2004 13:06:55 (0x2301) >>";
+char* __THPVersion = "<< Dolphin SDK - THP\trelease build: Sep 27 2003 03:46:20 (0x2301) >>";
 
 static THPHuffmanTab* Ydchuff ATTRIBUTE_ALIGN(32);
 static THPHuffmanTab* Udchuff ATTRIBUTE_ALIGN(32);

@@ -589,7 +589,19 @@ void strtod(void)
  * @note Address: N/A
  * @note Size: 0x8C
  */
-void atof(void)
-{
-	// UNUSED FUNCTION
+typedef struct { char *NextChar; int NullCharDetected; } ISC;
+extern int sda_m5b08;
+extern double D_804782e8[], D_804782f0[];
+extern int __StringRead(void *, int, int);
+double atof(const char *str) {
+    long double value, abs_value;
+    int overflow, count;
+    ISC isc;
+    isc.NextChar = (char *)str;
+    isc.NullCharDetected = 0;
+    value = __strtold(0x7fffffff, __StringRead, &isc, &count, &overflow);
+    abs_value = __fabs(value);
+    if (overflow || (value != 0.0 && (abs_value < D_804782e8[0] || abs_value > D_804782f0[0])))
+        sda_m5b08 = 0x22;
+    return value;
 }

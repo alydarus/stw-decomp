@@ -8,21 +8,7 @@ static void LoadTexPalette(TEXPalettePtr* pal, char* name);
 static void UnpackTexPalette(TEXPalettePtr pal);
 static void TexFreeFunc(TEXPalettePtr* pal);
 
-void TEXGetPalette(TEXPalettePtr* pal, char* name) {
-    void* p = TexFreeFunc;
-
-    if (DOCacheInitialized) {
-        *pal = (TEXPalettePtr)DSGetCacheObj(&DODisplayCache, name);
-    }
-
-    if (!*pal) {
-        LoadTexPalette(pal, name);
-        if (DOCacheInitialized) {
-            DSAddCacheNode(&DODisplayCache, name, (Ptr)*pal, p);
-            DSGetCacheObj(&DODisplayCache, name);
-        }
-    }
-}
+/* TEXGetPalette: the game brings its own (800848c4) */
 
 static void LoadTexPalette(TEXPalettePtr* pal, char* name) {
     DVDFileInfo dfi;
