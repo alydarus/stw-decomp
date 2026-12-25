@@ -1,4 +1,4 @@
-/* 800390a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_PrayAtShrine_Think */
+/* 800390a8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Think__18Order_PrayAtShrineFv */
 /* Field names: squad_filter (8002eb34); power_delay: the shrine gives power each time it runs out; the sound: sample, def, channel (801806ac) */
 /* Field names: activity, order_cur, progress (character_generated.h); order_default (80044474); input (8005686c);
    active (8005bf10 / 8005c168); id (80065bf4). */
@@ -70,7 +70,7 @@ static inline u8 hmatch(SoundVoice *h, FxHandle *k)
   return r;
 }
 
-extern "C" void Order_PrayAtShrine_Think(Order *a)
+extern "C" void Think__18Order_PrayAtShrineFv(Order *a)
 {
   if (a->sound.def) {
     u8 ok;

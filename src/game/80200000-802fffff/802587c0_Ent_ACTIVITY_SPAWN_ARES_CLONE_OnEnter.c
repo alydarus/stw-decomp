@@ -1,4 +1,4 @@
-/* 802587c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_ACTIVITY_SPAWN_ARES_CLONE_OnEnter */
+/* 802587c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnEnter__29Ent_ACTIVITY_SPAWN_ARES_CLONEFP15EntityInterface */
 #include "match/ares.h"
 extern Ares *sda13_m62a8;
 extern float sda13_m62a4;
@@ -18,7 +18,7 @@ static inline void rot(V4 *d, float ox, float oy, float oz, float s, float c) {
 }
 static inline void addslot(Ares *m, Character *u) { int i; for (i = 0; i < 50; i++) { if (m->fighter[i] == 0) { m->fighter[i] = u; return; } } }
 static inline float wrap(float x) { return x - 6.2831855f * (float)rnd(x / 6.2831855f); }
-void Ent_ACTIVITY_SPAWN_ARES_CLONE_OnEnter(AresCloneActivity *s) {
+void OnEnter__29Ent_ACTIVITY_SPAWN_ARES_CLONEFP15EntityInterface(AresCloneActivity *s) {
     if (s->left == 0) {
         float sn;
         const float a = sda13_m62a4;

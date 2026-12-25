@@ -1,4 +1,4 @@
-/* Order_PrayAtShrine_OnLeave @ 80039388  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* OnLeave__18Order_PrayAtShrineFP15EntityInterfaceP14CharacterOrder @ 80039388  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 /* Field names: activity (character_generated.h); id (80065bf4); sound, sound_link (8018109c stops the sound of the
    link). */
 #include "match/ctx.h"
@@ -13,7 +13,7 @@ typedef struct Order {
 } Order;
 void Activities_StopPray(ActivityData *);
 void FxHandle_stop(char *);
-void Order_PrayAtShrine_OnLeave(Order *o) {
+void OnLeave__18Order_PrayAtShrineFP15EntityInterfaceP14CharacterOrder(Order *o) {
     ActivityData *a = &o->owner->activity.data;
     if (a->id == 0x6b) Activities_StopPray(a);
     if (o->sound != 0) FxHandle_stop(o->sound_link);

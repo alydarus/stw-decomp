@@ -4,7 +4,7 @@
 
 typedef unsigned char u8;
 typedef unsigned int u32;
-struct X { virtual void *get(); };
+struct EntityInterface { virtual void *get(); };
 extern char D_8035b330[];
 struct Ent_KEY_SEQUENCE;
 extern "C" void EntityManager_trigger(void *, int, Ent_KEY_SEQUENCE *);
@@ -20,9 +20,9 @@ struct Ent_KEY_SEQUENCE {
     char p25[3];
     u32 x28;
     u8 b2c;
-    void Trigger(X *x);
+    void Trigger(EntityInterface *x);
 };
-void Ent_KEY_SEQUENCE::Trigger(X *x) {
+void Ent_KEY_SEQUENCE::Trigger(EntityInterface *x) {
     void *e = x14[x28];
     b2c = b2c & (x->get() == e);
     x28++;

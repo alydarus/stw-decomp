@@ -81,7 +81,7 @@ struct Nq : VT { char x4[0x34 - 4]; int triggered_count; void *who; float start_
 extern "C" unsigned char Entity_is_enabled(void *);
 extern "C" void fn_80066840(void *);
 extern "C" void Ent_MULTIMANAGER_clear_triggered(void *);
-void Ent_MULTIMANAGER_Trigger(Nq *p, struct Entity *a) {
+extern "C" void Trigger__16Ent_MULTIMANAGERFP15EntityInterface(Nq *p, struct Entity *a) {
     if ((unsigned char)Entity_is_enabled(p) != 0) {
         p->who = a;
         p->running = 1;

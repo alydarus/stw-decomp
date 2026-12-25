@@ -1,6 +1,7 @@
 /* 8028c3ac EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Trigger__13Ent_OBJECTIVEFv */
 //CPP
 #include "match/ctx.h"
+struct EntityInterface;
 
 typedef unsigned char u8;
 struct Entity;
@@ -24,10 +25,10 @@ struct Ent_OBJECTIVE : Entity {    /* vtable 0x8033FC90, entity type 66 */
     u8 triggersNeeded;    /* 0: the first one is enough */
     u8 triggers;
     u8 x34;
-    void Trigger();
+    void Trigger(EntityInterface *);
     void Deactivate();    /* 0x8028cc0c */
 };
-void Ent_OBJECTIVE::Trigger() {
+void Ent_OBJECTIVE::Trigger(EntityInterface *) {
     if (!Entity_is_enabled_with_parents(this)) {
         Entity_set_enabled(this, 1);
     } else if (state == 0) {

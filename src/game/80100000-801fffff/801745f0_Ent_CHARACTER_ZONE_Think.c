@@ -1,3 +1,3 @@
-/* Ent_CHARACTER_ZONE_Think @ 801745f0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
+/* Think__18Ent_CHARACTER_ZONEFv @ 801745f0  EXACT GC/2.7 -O4,s -relax_pointers -str pool - alydarus (AI-generated: Claude Opus 5.6)
    In the class table at 0x8032c454. */
-void Ent_CHARACTER_ZONE_Think(void) {}
+void Think__18Ent_CHARACTER_ZONEFv(void) {}

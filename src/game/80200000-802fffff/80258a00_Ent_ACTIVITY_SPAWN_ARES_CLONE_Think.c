@@ -1,8 +1,8 @@
-/* Ent_ACTIVITY_SPAWN_ARES_CLONE_Think @ 80258a00  EXACT with GC/2.7 -O4,s (variant bf) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* Think__29Ent_ACTIVITY_SPAWN_ARES_CLONEFv @ 80258a00  EXACT with GC/2.7 -O4,s (variant bf) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ares.h"
 extern Ares *sda13_m62a8;
 s32 fn_8002ebcc(AresCloneActivity *);
-void Ent_ACTIVITY_SPAWN_ARES_CLONE_Think(AresCloneActivity *self) {
+void Think__29Ent_ACTIVITY_SPAWN_ARES_CLONEFv(AresCloneActivity *self) {
     f32 dx;
     f32 dz;
     Character *clone = self->character;

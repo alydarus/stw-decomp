@@ -1,4 +1,4 @@
-/* 80033ab4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_Kick_Think */
+/* 80033ab4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Think__10Order_KickFv */
 /* Field names: heading, target: 8001d064 keeps them as the direction of the kick and the object that is kicked */
 /* Field names: flags239 (character_generated.h); squad_filter (8002eb34 compares both); order_default (80044474);
    order_flags (character_hit_800468e0.h: type +0x18, flags +0x1c, owner +0x20). */
@@ -38,7 +38,7 @@ static inline void Finish(Order *o) {
     if (!o->order_flags.b1 && c->order_cur == o) Character_SetOrder(c, c->order_default, 1);
 }
 extern "C" void Activities_StartKick(ActivityData *, int, void *, void *, f32);
-extern "C" void Order_Kick_Think(Order *o) {
+extern "C" void Think__10Order_KickFv(Order *o) {
     if (!o->started) {
         Activities_StartKick(&o->owner->activity.data, o->clip, o->target, o->position, o->heading);
         o->started = 1;

@@ -3,7 +3,7 @@
 u8 Entity_is_enabled_with_parents(void *);
 M2C_UNK fn_80066840(void *);
 
-void fn_802356b0(void *arg0) {
+void OnEnable__9Ent_TORCHFi(void *arg0) {
     if (Entity_is_enabled_with_parents(arg0) != 0) {
         fn_80066840(arg0);
     }

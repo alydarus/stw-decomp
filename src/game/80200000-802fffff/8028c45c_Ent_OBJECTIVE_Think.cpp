@@ -1,4 +1,4 @@
-/* 8028c45c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func Ent_OBJECTIVE_Think */
+/* 8028c45c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func Think__13Ent_OBJECTIVEFv */
 //CPP
 #include "match/ent_objective.h"
 
@@ -24,7 +24,7 @@ void Entity_remove_from_update_list(Ent_OBJECTIVE *);
 static inline void snd(u32 h) {
     if (h) Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, h), 1);
 }
-extern "C" void Ent_OBJECTIVE_Think(Ent_OBJECTIVE *t) {
+extern "C" void Think__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *t) {
     switch (t->step) {
     case 0:
         if (t->message) {

@@ -1,4 +1,4 @@
-/* 8023548c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_TORCH_OnAdded */
+/* 8023548c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnAdded__9Ent_TORCHFv */
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef struct { float x, y, z, w; } V4;
@@ -22,6 +22,6 @@ static inline void body(O *o, unsigned z) {
         if (o->sounds[j].x4) FxHandle_play(&o->sounds[j], &o->points[j]);
     }
 }
-void Ent_TORCH_OnAdded(O *o) {
+void OnAdded__9Ent_TORCHFv(O *o) {
     body(o, 0);
 }

@@ -1,7 +1,7 @@
-/* Ent_CHARACTER_ZONE_OnDisable @ 80171ab8  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
+/* OnDisable__18Ent_CHARACTER_ZONEFi @ 80171ab8  EXACT GC/2.7 -O4,s -str pool (sm) - worker B */
 #include "match/ent_classes.h"
 /* each member of the table (+0x20, count +0x24) gets 80171cd0, then the entity 800668a0 */
 void Ent_CHARACTER_GROUP_RemoveAll(Ent_CHARACTER_GROUP *);
 void Entity_remove_from_update_list(Ent_CHARACTER_ZONE *);
 static inline void each(Ent_CHARACTER_ZONE *p, int z) { int i; for (i = z; i < p->count; i++) Ent_CHARACTER_GROUP_RemoveAll(p->members[i]); }
-void Ent_CHARACTER_ZONE_OnDisable(Ent_CHARACTER_ZONE *p) { each(p, 0); Entity_remove_from_update_list(p); }
+void OnDisable__18Ent_CHARACTER_ZONEFi(Ent_CHARACTER_ZONE *p) { each(p, 0); Entity_remove_from_update_list(p); }

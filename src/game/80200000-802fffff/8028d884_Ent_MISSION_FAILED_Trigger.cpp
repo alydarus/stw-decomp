@@ -15,7 +15,7 @@ extern char D_8038d3c8[];
 extern f32 sda2_m2a08;
 extern "C" void GameState_MissionFailed(void *a, const char *text);
 extern "C" void fn_8015f5b8(Effect **e);
-void Ent_MISSION_FAILED_Trigger(Ent_MISSION_FAILED *o) {
+extern "C" void Trigger__18Ent_MISSION_FAILEDFP15EntityInterface(Ent_MISSION_FAILED *o) {
     f32 v[3];
     Effect *effect;
     GameState_MissionFailed(D_8038d3c8, o->text);

@@ -1,4 +1,4 @@
-/* Order_Kick_OnLeave @ 80033a88  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
+/* OnLeave__10Order_KickFP15EntityInterfaceP14CharacterOrder @ 80033a88  EXACT with GC/2.7 -O4,s (variant cppv) - auto: m2c draft, rebuild/tools/match_batch.py */
 //CPP
 #include "match/ctx.h"
 struct VT {
@@ -40,7 +40,7 @@ struct VT {
     virtual int v35();
 };
 extern "C" {
-void Order_Kick_OnLeave(char **arg0) {
+void OnLeave__10Order_KickFP15EntityInterfaceP14CharacterOrder(char **arg0) {
     ((VT *)arg0)->v35();
 }
 

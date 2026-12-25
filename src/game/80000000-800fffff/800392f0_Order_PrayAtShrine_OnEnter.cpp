@@ -1,4 +1,4 @@
-/* 800392f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Order_PrayAtShrine_OnEnter */
+/* 800392f0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnEnter__18Order_PrayAtShrineFP15EntityInterface */
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
@@ -23,7 +23,7 @@ void *SoundEvents_PickSound(void *, int);
 void fn_801806ac(FxHandle *, void *);
 void FxHandle_play(FxHandle *, const V4 *);
 }
-extern "C" void Order_PrayAtShrine_OnEnter(Order_803123c4 *o) {
+extern "C" void OnEnter__18Order_PrayAtShrineFP15EntityInterface(Order_803123c4 *o) {
     fn_80021a80(&o->owner->activity.data, o->target);
     static f32 scale = 2.0f;
     o->power_delay = 0.15f * scale;

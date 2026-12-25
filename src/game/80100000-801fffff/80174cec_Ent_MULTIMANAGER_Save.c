@@ -1,9 +1,9 @@
-/* Ent_MULTIMANAGER_Save @ 80174cec  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
+/* Save__16Ent_MULTIMANAGERFPUcPi @ 80174cec  EXACT GC/2.7 -O4,s (passthru [(1, 0)]) - worker B */
 #include "match/ctx.h"
 extern s32 sda13_m7010;
 s8 Entity_is_self_enabled(char *);
 
-s8 *Ent_MULTIMANAGER_Save(char *arg0, s8 *arg1, s32 *arg2) {
+s8 *Save__16Ent_MULTIMANAGERFPUcPi(char *arg0, s8 *arg1, s32 *arg2) {
     s32 temp_r4;
     s8 *var_r31;
 
