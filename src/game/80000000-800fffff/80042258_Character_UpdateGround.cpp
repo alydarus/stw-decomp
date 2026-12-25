@@ -7,7 +7,7 @@
    Hit is the 0x20-byte output of HullSet_SweepVertical (float read at +4, V4 * at +0x10, s16 at +0x18/+0x1a, int at +0x1c; same size as the
    H output struct in the 8004279c context). The function-local static float at 0x80478540 (guard byte 0x80478544) is initialised
    to 0.8f and not read here; it is written as a plain local static (TECHNIQUES CL24b) and named after its address.
-   CellLink_MoveTo reads 16 bytes of e+0x610 and fn_80089a94 reads up to +0x77 of e+0x450. pos (+0x14) as in include/include;
+   CellLink_MoveTo reads 16 bytes of e+0x610 and Path_OnWalkBlocked reads up to +0x77 of e+0x450. pos (+0x14) as in include/include;
    other names are offsets. D_80478748 = r13 - 0x7538 (40 by 40 grid of 0x110-byte cells; Grid_GetHeightAndNormal in the merged sources), sda_m7708 = r13 - 0x7708. */
 /* Field names: activity_id (8003fa74 +0x24c..0x2cc); ceiling_y, ground_y, surface_type (80042258: ground under the
    feet, its normal and surface, roof above); cell_link (80044474, 80049390: cell of the 40 x 40 grid); prev_pos
@@ -77,7 +77,7 @@ Cell *Grid_GetHeightAndNormal(Grid *, const V3 *, void *, f32 *);
 u8 HullSet_SweepVertical(void *, V4_80042258 *, V4_80042258 *, Hit_80042258 *, int, f32);
 void CellLink_MoveTo(char *, char *);
 u8 Character_CanFallTo(E_80042258 *, V4_80042258 *, int *, f32);
-void fn_80089a94(void *);
+void Path_OnWalkBlocked(void *);
 }
 
 static inline void x19080(f32 x, f32 z, u32 *ix, u32 *iz) {
@@ -123,7 +123,7 @@ extern "C" u8 Character_UpdateGround(E_80042258 *e) {
     }
     if (Character_CanFallTo(e, n, &t, y)) {
         e->f235.a3 = 1;
-        fn_80089a94(e->path);
+        Path_OnWalkBlocked(e->path);
         V4_80042258 q = e->prev_pos;
         q.y = e->pos.y;
         e->pos = q;

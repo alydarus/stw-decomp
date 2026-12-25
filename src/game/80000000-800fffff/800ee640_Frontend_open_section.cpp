@@ -36,7 +36,7 @@ extern void FileStream_Reset(void), SoundSystem_Free(void), SoundSystem_BeginLoa
 extern void SoundSystem_StopAll(void), SoundSystem_DisableCameraScale(void), InternalMovie_Init(void), MemoryCard_AllocateBuffers(void);
 extern void SpriteManager_Init(void *);
 extern signed char MaterialDatabase_GetMaterialCount(void *);
-extern void fn_800ff334(int);
+extern void SetFirstSpriteMaterial(int);
 extern void GetCurrentLevelPath(void *, char *);
 extern char *strcat(char *, const void *);
 extern void TextManager_Init(void *, int);
@@ -101,7 +101,7 @@ void Frontend_open_section(Fe *fe) {
     InternalMovie_Init();
     MemoryCard_AllocateBuffers();
     SpriteManager_Init(D_8038b774);
-    fn_800ff334(MaterialDatabase_GetMaterialCount(D_80365d8c.materials));
+    SetFirstSpriteMaterial(MaterialDatabase_GetMaterialCount(D_80365d8c.materials));
     GetCurrentLevelPath(D_80361984, b1);
     strcat(b1, "WORLD\\fe.mtl");
     GetCurrentLevelPath(D_80361984, b2);

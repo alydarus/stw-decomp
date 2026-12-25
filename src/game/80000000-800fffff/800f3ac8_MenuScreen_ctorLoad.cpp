@@ -25,7 +25,7 @@ struct SpriteWidgetList { char d[0x14]; SpriteWidgetList(int); };
 struct NamedItemList { char d[0x14]; NamedItemList(int); };
 struct TextWidgetList { char d[0x14]; TextWidgetList(int); };
 struct NumberWidgetList { char d[0x14]; NumberWidgetList(int); };
-struct Elem_800fd418 { char d[0x14]; Elem_800fd418(int); };
+struct UnusedMenuList { char d[0x14]; UnusedMenuList(int); };
 struct IfActionList { char d[0x14]; IfActionList(int); };
 struct BoolConditionList { char d[0x14]; BoolConditionList(int); };
 struct CompareConditionList { char d[0x14]; CompareConditionList(int); };
@@ -104,7 +104,7 @@ struct MenuScreen {
     NamedItemList m354;
     TextWidgetList m368;
     NumberWidgetList m37c;
-    Elem_800fd418 m390;
+    UnusedMenuList m390;
     IfActionList m3a4;
     BoolConditionList m3b8;
     CompareConditionList m3cc;

@@ -53,7 +53,7 @@ extern void EmitterWidgetList_dtor(MenuPool *, int);
 extern void CompareConditionList_dtor(MenuPool *, int);
 extern void BoolConditionList_dtor(MenuPool *, int);
 extern void IfActionList_dtor(MenuPool *, int);
-extern void fn_800fd314(MenuPool *, int);
+extern void UnusedMenuList_dtor(MenuPool *, int);
 extern void NumberWidgetList_dtor(MenuPool *, int);
 extern void TextWidgetList_dtor(MenuPool *, int);
 extern void NamedItemList_dtor(MenuPool *, int);
@@ -129,7 +129,7 @@ extern "C" MenuScreen *MenuScreen_dtor(MenuScreen *screen, short free_it) {
         CompareConditionList_dtor(&screen->int_conditions, -1);
         BoolConditionList_dtor(&screen->bool_conditions, -1);
         IfActionList_dtor(&screen->if_actions, -1);
-        fn_800fd314(&screen->x390, -1);
+        UnusedMenuList_dtor(&screen->x390, -1);
         NumberWidgetList_dtor(&screen->numbers, -1);
         TextWidgetList_dtor(&screen->texts, -1);
         NamedItemList_dtor(&screen->labels, -1);
