@@ -7,10 +7,10 @@ and options the game used, produces machine code identical to the function in th
 
 The project is **AI-generated**: most matches were made by the maintainer working with AI tools.
 
-**Status (2026-12-23): matching is complete.** All 11,052 functions are byte-exact, 11,048 of them clean, and the full
+**Status (2026-12-24): matching is complete.** All 11,052 functions are byte-exact, 11,050 of them clean, and the full
 check (`tools/verify_all.py`) passes. Correction: until 2026-12-23 the list had only 9,879 functions. It missed 1,173 mostly
 tiny ones (about 1.5% of the code) that are reached only through tables; they are listed and matched now. All matched sources are public in [`src/`](src/README.md)
-(MIT, credited per function). The work now is **polish** - real names, readable code, the last 4 non-clean functions,
+(MIT, credited per function). The work now is **polish** - real names, readable code, the last 2 non-clean functions,
 correct links - done by several people and their AI agents in parallel. A **PC port** is being planned; no port code
 here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 
@@ -19,8 +19,8 @@ here until the plan is posted. **What to work on: [`TASKS.md`](TASKS.md).**
 | | functions | share of functions | share of code |
 |---|---|---|---|
 | **Matched (byte-identical)** | 11,052 of 11,052 | 100.0% | 100.0% |
-| **Clean matches** (no tricks, see below) | 11,048 | 100.0% | 100.0% |
-| Matched, but using tricks | 4 | 0.0% | 0.0% |
+| **Clean matches** (no tricks, see below) | 11,050 | 100.0% | 100.0% |
+| Matched, but using tricks | 2 | 0.0% | 0.0% |
 | Not matched yet | 0 | 0.0% | 0.0% |
 
 ![Every function in main.dol, coloured clean / uses tricks / not matched](docs/map.svg)
@@ -56,19 +56,19 @@ Shares below are of the 11,052 matched functions and of their code. A function c
 | `volatile` | `volatile` on ordinary data (hardware register addresses excluded) | 0 | 0.0% | 0.0% |
 | `steer_inline` | do-nothing inline helper (returns its argument / a plain cast) that is used, or the same inline copied under two names | 1 | 0.0% | 0.0% |
 | `game_asm` | assembly in game code | 0 | 0.0% | 0.0% |
-| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 2 | 0.0% | 0.0% |
-| `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 153 | 1.4% | 1.2% |
+| `flags_outlier` | fewer than 15% of its 40 nearest matched neighbours use the same compiler version and code-affecting options | 0 | 0.0% | 0.0% |
+| `sdk_asm` | assembly in SDK / runtime / MSL / debugger code - authentic, not counted as a trick | 152 | 1.4% | 1.2% |
 
 Readability is reported separately and does not affect clean / uses tricks:
 
 | readability flag | meaning | functions | % of matched functions | % of matched code |
 |---|---|---:|---:|---:|
-| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 473 | 4.3% | 5.0% |
-| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 48 | 0.4% | 1.3% |
-| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 518 | 4.7% | 7.5% |
+| `unnamed` | name is still an address or placeholder (`FUN_8001...`, `fn_...`, one-letter classes) | 472 | 4.3% | 5.0% |
+| `raw_fields` | reads memory by pointer + offset arithmetic (`*(int *)(p + 0x10)`) | 52 | 0.5% | 1.3% |
+| `neutral_fields` | struct fields that only have a position as their name (`->x1c`) | 240 | 2.2% | 3.8% |
 | `pseudo_c` | register-style locals (`r3`, `t1`) and `goto` labels from the lifter | 0 | 0.0% | 0.0% |
 | `unset_read` | reproduces the original reading a variable that is never set | 385 | 3.5% | 11.8% |
-| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 10,017 | 90.6% | 86.4% |
+| fully readable | named, no raw offsets, no position-only field names, no pseudo-C | 10,289 | 93.1% | 90.0% |
 
 The remaining functions are mostly large ones, so the share of code is lower than the share of functions.
 

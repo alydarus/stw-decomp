@@ -121,7 +121,7 @@ call site tests only the low byte, an extra parameter that is really read), with
 evidence. The callee's own source does not have to be fixed first. Keep address or type names where the names
 are only guesses. (Issue #14.)
 
-**Signatures of matched functions.** `data/signatures_800.csv`, `_801.csv` and `_802.csv` (by address range) list the declaration line of every matched function
+**Signatures of matched functions.** `data/signatures_800.csv`, `_801.csv`, `_802.csv` and `_8028.csv` (by address range; the last starts at 80280000) list the declaration line of every matched function
 (no bodies). Type names in it are often local to that file (`O`, `Q`, `Tb`); what matters is the shape - pointer,
 integer or float, `const`, number of parameters. If your call site proves a different shape, say so in the pull
 request.

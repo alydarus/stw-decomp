@@ -103,7 +103,7 @@ addr,name,signature,cls
 80111584,WidgetList_Alloc,"void *WidgetList_Alloc(void *self, unsigned int n)",clean
 801116bc,ActionList_Alloc,"void *ActionList_Alloc(void *self, unsigned int n)",clean
 80111a94,ActionList_ctorWithRoom,"X *ActionList_ctorWithRoom(X *self, unsigned n)",clean
-80111e20,MenuItems_AddWidget,"void MenuItems_AddWidget(char *arg0, s32 arg1)",clean
+80111e20,MenuItems_AddWidget,"void MenuItems_AddWidget(char *arg0, Widget *arg1)",clean
 80111e4c,LineWidget_ctor,PoolElemBase *LineWidget_ctor(PoolElemBase *e),clean
 80111e88,NamedItem_ctor,NamedWord *NamedItem_ctor(NamedWord *e),clean
 80111ec0,SliderWidget_ctor,PoolElem80323154 *SliderWidget_ctor(PoolElem80323154 *e),clean
@@ -114,7 +114,7 @@ addr,name,signature,cls
 80112058,Action_ctor,void Action_ctor(PoolSmall *e),clean
 80112164,ScriptWord_GetComparison,int ScriptWord_GetComparison(void *o),clean
 80112204,FlipbookFrame_ctor,"Rec8 *FlipbookFrame_ctor(Rec8 *r, void *a, s16 b, s16 c)",clean
-80112214,MenuPage_AddWidget,"void MenuPage_AddWidget(char *arg0, s32 arg1)",clean
+80112214,MenuPage_AddWidget,"void MenuPage_AddWidget(char *arg0, Widget *arg1)",clean
 80112240,StringList_At_const,"u32 *StringList_At_const(WordBlock *blk, u32 index)",clean
 80112284,StringList_At,"u32 *StringList_At(WordBlock *blk, u32 index)",clean
 801123e8,ScriptLineList_End,"void ScriptLineList_End(BlockIter18 *it, BlockList18 *list)",clean
@@ -130,6 +130,7 @@ addr,name,signature,cls
 8011f94c,hashfind,"int *fn_8011f94c(HT *t, Str *key)",clean
 8011fab4,hashfind,"int *fn_8011fab4(HT *t, Str *key)",clean
 8011fc1c,MenuItemsLookup_Get,void *MenuItemsLookup_Get(HashLookup *p),clean
+8011fd88,MenuItemsLookup_ctor,"Found MenuItemsLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 8011fdc0,hashfind,"int *fn_8011fdc0(HT *t, Str *key)",clean
 80120450,hashfind,"int *fn_80120450(HT *t, Str *key)",clean
 80122ef8,hashfind,"int *fn_80122ef8(HT *t, Str *key)",clean
@@ -139,22 +140,30 @@ addr,name,signature,cls
 8012335c,hashfind,"int *fn_8012335c(HT *t, Str *key)",clean
 801234c4,MenuActionsLookup_Get,void *MenuActionsLookup_Get(HashLookup *p),clean
 80123630,MenuActionsLookup_dtor,"void *MenuActionsLookup_dtor(char *arg0, s16 arg1)",clean
+80123680,MenuActionsLookup_ctor,"Found MenuActionsLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 801236b8,LabelLookup_Get,void *LabelLookup_Get(HashLookup *p),clean
 80123824,LabelLookup_dtor,"void *LabelLookup_dtor(char *arg0, s16 arg1)",clean
+80123874,LabelLookup_ctor,"Found LabelLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 801238ac,hashfind,"int *fn_801238ac(HT *t, Str *key)",clean
 80123a14,WidgetLookup_Get,void *WidgetLookup_Get(HashLookup *p),clean
 80123b80,WidgetLookup_dtor,"void *WidgetLookup_dtor(char *arg0, s16 arg1)",clean
+80123bd0,WidgetLookup_ctor,"Found WidgetLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 80123c08,hashfind,"int *fn_80123c08(HT *t, Str *key)",clean
 80123d70,TextureLookup_Get,void *TextureLookup_Get(HashLookup *p),clean
 80123edc,TextureLookup_dtor,"void *TextureLookup_dtor(char *arg0, s16 arg1)",clean
+80123f2c,TextureLookup_ctor,"Found TextureLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 80123f64,TexturePageLookup_Get,void *TexturePageLookup_Get(HashLookup *p),clean
 801240d0,TexturePageLookup_dtor,"void *TexturePageLookup_dtor(char *arg0, s16 arg1)",clean
+80124120,TexturePageLookup_ctor,"Found TexturePageLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 80124158,MenuPageLookup_Get,void *MenuPageLookup_Get(HashLookup *p),clean
 801242c4,MenuPageLookup_dtor,"void *MenuPageLookup_dtor(char *arg0, s16 arg1)",clean
+80124314,MenuPageLookup_ctor,"Found MenuPageLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 8012434c,FakeIntLookup_Get,void *FakeIntLookup_Get(HashLookup *p),clean
 801244b8,FakeIntLookup_dtor,"void *FakeIntLookup_dtor(char *arg0, s16 arg1)",clean
+80124508,FakeIntLookup_ctor,"Found FakeIntLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 80124540,FakeBoolLookup_Get,void *FakeBoolLookup_Get(HashLookup *p),clean
 801246ac,FakeBoolLookup_dtor,"void *FakeBoolLookup_dtor(char *arg0, s16 arg1)",clean
+801246fc,FakeBoolLookup_ctor,"Found FakeBoolLookup_ctor(NameTable *table, const UNI_STRING &name)",clean
 80124734,WideText_ToChars,"void WideText_ToChars(char *dst, const u16 *src)",clean
 80124758,WString_ToSignedInt,"s32 WString_ToSignedInt(M2C_UNK *str, s32 *out)",clean
 80124820,wcmp_ne,"int fn_80124820(void *a, signed char *s)",clean
@@ -211,14 +220,14 @@ addr,name,signature,cls
 8012bea0,Release__9TargetRefFv,void Release__9TargetRefFv(Shooting *s),clean
 8012bebc,Shooting_set_target_with_timer,"void Shooting_set_target_with_timer(Shooting *s, Character *target, f32 *timer, f32 param)",clean
 8012bf18,Shooting_set_target,"void Shooting_set_target(Shooting *s, Character *target)",clean
-8012bf78,Shooting_update_axe_thrower,"u8 Shooting_update_axe_thrower(T *t, u8 flag)",clean
-8012c1e8,Shooting_update_archer,"u8 Shooting_update_archer(T_8012c1e8 *t, u8 flag)",clean
+8012bf78,Shooting_update_axe_thrower,"int Shooting_update_axe_thrower(T *t, u8 flag)",clean
+8012c1e8,Shooting_update_archer,"int Shooting_update_archer(T_8012c1e8 *t, u8 flag)",clean
 8012c6f4,RangedModule_update,void fn_8012c6f4(RangedModule *m),clean
 8012c770,RangedModule_read_notes,void RangedModule_read_notes(RangedModule *o),clean
 8012cac8,RangedModule_fire_check,void fn_8012cac8(RangedModule *m),clean
 8012cc24,RangedModule_act,void RangedModule_act(Q *q),clean
-8012d07c,RangedModule_reset_handler,void RangedModule_reset_handler(int arg0),clean
-8012d09c,RangedModule_stop_handler,void RangedModule_stop_handler(int arg0),clean
+8012d07c,RangedModule_reset_handler,void RangedModule_reset_handler(void *arg0),clean
+8012d09c,RangedModule_stop_handler,void RangedModule_stop_handler(void *arg0),clean
 8012d0bc,RangedModule_act_handler,void RangedModule_act_handler(void *q),clean
 8012d0dc,RangedModule_update_handler,void RangedModule_update_handler(void *m),clean
 8012d3b4,BlockModule_init,void BlockModule_init(O_8012d3b4 *o),clean
@@ -358,7 +367,7 @@ addr,name,signature,cls
 8013c130,ZombieTacticalModule_reset,void ZombieTacticalModule_reset(TacticalModule *m),clean
 8013c19c,ZombieTacticalModule_act,void ZombieTacticalModule_act(T *t),clean
 8013c778,ZombieTacticalModule_can_attack,bool ZombieTacticalModule_can_attack(Module_8013c19c *m),clean
-8013c7f8,GoalTacticalModule_ctor,"void *GoalTacticalModule_ctor(void *t, void *a, void *b, int c, int d, int e, FP p6, FP p7, FP p8, FP p9, FP p10)",clean
+8013c7f8,GoalTacticalModule_ctor,"void *GoalTacticalModule_ctor(void *t, void *a, void *b, void *c, void *d, int e, FP p6, FP p7, FP p8, FP p9, FP p10)",clean
 8013c854,GoalTacticalModule_init,void GoalTacticalModule_init(GoalTacticalModule *m),clean
 8013c884,GoalTacticalModule_stop,void GoalTacticalModule_stop(TacticalModule *m),clean
 8013caa8,GoalTacticalModule_read_notes,void GoalTacticalModule_read_notes(GoalTacticalModule *o),clean
@@ -410,7 +419,7 @@ addr,name,signature,cls
 80141ecc,MeleeModule_stop,void MeleeModule_stop(MeleeModule *m),clean
 80141f68,MeleeModule_act,void MeleeModule_act(Melee *m),clean
 8014218c,MeleeModule_request_attack,void MeleeModule_request_attack(T *t),clean
-80142460,MeleeModule_on_mode_changed,void MeleeModule_on_mode_changed(MeleeModule *t),clean
+80142460,MeleeModule_on_mode_changed,void OnBattleModeChanged__11MeleeModuleFv(MeleeModule *t),clean
 80142698,MeleeModule_update,void fn_80142698(MeleeModule *m),clean
 80142738,MeleeModule_set_state,"void MeleeModule_set_state(MeleeModule *m, int x)",clean
 80142804,MeleeModule_run_state,void MeleeModule_run_state(MeleeModule *o),clean
@@ -675,35 +684,35 @@ addr,name,signature,cls
 80156358,TriggerArea_OnProjectile,void TriggerArea_OnProjectile(void),clean
 8015635c,TriggerArea_OnExplosion,void TriggerArea_OnExplosion(void),clean
 80156360,TriggerArea_Think,void TriggerArea_Think(void),clean
-801564b8,Effect_Start,void Effect_Start(Effect *arg0),clean
-801564f0,Effect_Update,void Effect_Update(Effect *arg0),clean
-80156528,Effect_Stop,void Effect_Stop(Effect *arg0),clean
-80156560,Effect_GetEntry,int Effect_GetEntry(void),clean
-80156568,Effect_IsLooped,int Effect_IsLooped(void),clean
-801565b0,Effect_StartVariant,void Effect_StartVariant(Effect *arg0),clean
+801564b8,Effect_Start,void Start__6EffectFRC4Vec4Pv(Effect *arg0),clean
+801564f0,Effect_Update,void Update__6EffectFRC4Vec4(Effect *arg0),clean
+80156528,Effect_Stop,void Stop__6EffectFv(Effect *arg0),clean
+80156560,Effect_GetEntry,int GetEntry__6EffectFv(void),clean
+80156568,Effect_IsLooped,int IsLooped__6EffectFv(void),clean
+801565b0,Effect_StartVariant,void StartVariant__6EffectFv(Effect *arg0),clean
 8015665c,EffectA_Start,"void EffectA_Start(T *t, int a, int b)",clean
-8015678c,EffectD_Start,"void EffectD_Start(O *o, int a, int b)",clean
-801567f0,EffectC_Start,"void EffectC_Start(O *o, int a, int b)",clean
+8015678c,EffectD_Start,"void Start__7EffectDFRC4Vec4Pv(O *o, int a, int b)",clean
+801567f0,EffectC_Start,"void Start__7EffectCFRC4Vec4Pv(O *o, int a, int b)",clean
 801568d8,EffectE6_Start,"void EffectE6_Start(C_80324fe4 *o, const Vec4 &pos, void *owner)",clean
 801569b0,EffectE6_Update,"void EffectE6_Update(C_80324fe4 *o, const Vec4 &pos)",clean
 80156a70,EffectE6_Stop,void EffectE6_Stop(C_80324fe4 *o),clean
 80156b28,EffectE6_IsLooped,u8 EffectE6_IsLooped(Object *o),clean
 80156b48,EffectE6_IsPlaying,u8 EffectE6_IsPlaying(C_80324fe4 *o),clean
-80156d30,EffectE7_Start,"void EffectE7_Start(C_80324fbc *o, const Vec4 &pos, Actor *owner)",clean
+80156d30,EffectE7_Start,"void Start__8EffectE7FRC4Vec4Pv(C_80324fbc *o, const Vec4 &pos, Actor *owner)",clean
 80156e24,EffectE7_Update,"void EffectE7_Update(S *p, const Vec4 *a)",clean
-80156f44,EffectE7_IsLooped,u8 EffectE7_IsLooped(Object *o),clean
-80156f64,EffectE7_IsPlaying,u8 EffectE7_IsPlaying(C_80324fbc *o),clean
+80156f44,EffectE7_IsLooped,u8 IsLooped__8EffectE7Fv(Object *o),clean
+80156f64,EffectE7_IsPlaying,u8 IsPlaying__8EffectE7Fv(C_80324fbc *o),clean
 80157174,EffectF2_Start,"void EffectF2_Start(EffectF2 *o, const Vec4 &pos, void *owner)",clean
 8015725c,EffectF2_Update,void EffectF2_Update(EffectF2 *arg0),clean
 80157294,EffectF2_Stop,void EffectF2_Stop(EffectF2 *arg0),clean
 801572cc,EffectF2_IsLooped,u8 EffectF2_IsLooped(Object *o),clean
 801572ec,EffectF2_IsPlaying,u8 EffectF2_IsPlaying(EffectF2 *o),clean
 80157394,EffectF2_GetEntry,int EffectF2_GetEntry(Object_80157394 *p),clean
-80157420,EffectF3_Start,"void EffectF3_Start(SoundPlayer *p, const Vec4 *where, Actor *a)",clean
-8015778c,EffectF3_Update,"void EffectF3_Update(T *t, V4 *__restrict pos)",clean
-80157bf8,EffectF3_IsLooped,u8 EffectF3_IsLooped(Object *o),clean
+80157420,EffectF3_Start,"void Start__8EffectF3FRC4Vec4Pv(SoundPlayer *p, const Vec4 *where, Actor *a)",clean
+8015778c,EffectF3_Update,"void Update__8EffectF3FRC4Vec4(T *t, V4 *__restrict pos)",clean
+80157bf8,EffectF3_IsLooped,u8 IsLooped__8EffectF3Fv(Object *o),clean
 80157c18,EffectF3_IsPlaying,u8 EffectF3_IsPlaying(EffectF3 *o),clean
-80157cc0,EffectF3_GetEntry,int EffectF3_GetEntry(Object_80157cc0 *p),clean
+80157cc0,EffectF3_GetEntry,int GetEntry__8EffectF3Fv(Object_80157cc0 *p),clean
 80157cc8,EffectF1_Start,"void EffectF1_Start(EffectF1 *o, const Vec4 &pos, void *owner)",clean
 80157e44,EffectF1_StartVariant,void EffectF1_StartVariant(EffectF1 *o),clean
 80157f1c,EffectF1_Update,void EffectF1_Update(EffectF1 *arg0),clean
@@ -748,7 +757,7 @@ addr,name,signature,cls
 8015bd38,QueueSet_RemoveCharacter,"void QueueSet_RemoveCharacter(BossParts *b, Character *c)",clean
 8015bdfc,RageMusic_Start,void RageMusic_Start(Ctl8 *arg0),clean
 8015be48,RageMusic_Stop,void RageMusic_Stop(O *o),clean
-8015bf18,WeaponReverbs_ctor,Words8 *WeaponReverbs_ctor(Words8 *p),clean
+8015bf18,WeaponReverbs_ctor,WeaponReverbs *WeaponReverbs_ctor(WeaponReverbs *p),clean
 8015c400,VolumeFade_Start,"void VolumeFade_Start(Request10 *r, s32 a, s32 b, f32 v)",clean
 8015c424,SoundStreams_Update,void SoundStreams_Update(void),clean
 8015e46c,SoundSystem_PlayCharacterSound,"void SoundSystem_PlayCharacterSound(const Character *c, u32 snd0, int type)",clean
@@ -946,8 +955,8 @@ addr,name,signature,cls
 8016ac94,FreeFocus_Start,"void FreeFocus_Start(X *p, float t)",clean
 8016ae84,RailEye_ClosestPointOnRail,"void RailEye_ClosestPointOnRail(const V4 *a, const V4 *b, const V4 *p, V4 *out)",clean
 8016b15c,RailEye_Update,"void RailEye_Update(Obj50 *o, void *a, f32 *out)",clean
-8016b1d0,RailEye_CalcPoint,"void RailEye_CalcPoint(O *o, int b, void *c)",clean
-8016b270,RailEye_CalcPointOnPlane,"void RailEye_CalcPointOnPlane(O *o, int b, V4 *out)",clean
+8016b1d0,RailEye_CalcPoint,"void RailEye_CalcPoint(O *o, void *b, void *c)",clean
+8016b270,RailEye_CalcPointOnPlane,"void RailEye_CalcPointOnPlane(O *o, void *b, V4 *out)",clean
 8016b3f0,RailEye_SetShot,"void RailEye_SetShot(O *o, const D *d)",clean
 8016b914,RailEye_Smooth,"void RailEye_Smooth(char *p, f32 *out)",clean
 8016b978,RailEye_StartSpring,"void RailEye_StartSpring(Obj70 *p, const f32 *s)",clean
@@ -967,7 +976,7 @@ addr,name,signature,cls
 8016e894,BattleConsts_ReadCharacter,"void BattleConsts_ReadCharacter(Character *c, short kind, File *file)",clean
 80170074,battle_stats_copy_from,"BattleStats *fn_80170074(BattleStats *d, const BattleStats *s)",clean
 80170508,BattleStats_ctor,void BattleStats_ctor(Object_80170508 *p),clean
-80170514,SquadAct_Trigger,void SquadAct_Trigger(Ent112 *e),clean
+80170514,SquadAct_Trigger,void Trigger__8SquadActFP15EntityInterface(Ent112 *e),clean
 8017053c,Ent_SQUAD_FORMATION_init,"void Ent_SQUAD_FORMATION_init(O_8017053c *o, int *a, int *b)",clean
 801705dc,Ent_SQUAD_ACT_ATTACK_ctor,"SquadAct *fn_801705dc(SquadAct *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)",clean
 801706a0,Ent_SQUAD_ACT_ATTACK_OnEnter,void Ent_SQUAD_ACT_ATTACK_OnEnter(void),clean
@@ -992,9 +1001,9 @@ addr,name,signature,cls
 80171618,Ent_CAMERA_MARKER_GetPosition,void *Ent_CAMERA_MARKER_GetPosition(Object_80171618 *p),clean
 80171620,Ent_CAMERA_GetPosition,void *Ent_CAMERA_GetPosition(Object_80171620 *p),clean
 80171628,Ent_CAMERA_IsCamera,int Ent_CAMERA_IsCamera(void),clean
-80171630,CameraKeySpan_Set,"void CameraKeySpan_Set(Pair *p, s32 a, s32 b, const char *name)",clean
+80171630,CameraKeySpan_Set,"void CameraKeySpan_Set(Pair *p, void *a, s32 b, const char *name)",clean
 8017163c,CameraKeySpan_Clear,void Clear__13CameraKeySpanFv(Pair *p),clean
-80171890,Ent_CHARACTER_ZONE_init,"void Ent_CHARACTER_ZONE_init(Obj28 *p, void *q, s8 v)",clean
+80171890,Ent_CHARACTER_ZONE_init,"void Ent_CHARACTER_ZONE_init(Obj28 *p, s32 q, s8 v)",clean
 801718cc,Ent_CHARACTER_ZONE_set_member,"void Ent_CHARACTER_ZONE_set_member(WordArr20 *p, s32 i, void *v)",clean
 801718dc,Ent_CHARACTER_ZONE_Start,void Ent_CHARACTER_ZONE_Start(Ent_CHARACTER_ZONE *p),clean
 80171950,Ent_CHARACTER_ZONE_Stop,void Ent_CHARACTER_ZONE_Stop(Ent *e),clean
@@ -1045,10 +1054,10 @@ addr,name,signature,cls
 80173e24,Ent_BOSS_MONITOR_Trigger,void Ent_BOSS_MONITOR_Trigger(void *arg0),clean
 80173e64,Ent_BOSS_MONITOR_minus,void Ent_BOSS_MONITOR_minus(Ent *e),clean
 80173e88,Ent_BOSS_MONITOR_Think,void Ent_BOSS_MONITOR_Think(O *o),clean
-80174078,Ent_BOSS_MONITOR_OnMasterEnable,void Ent_BOSS_MONITOR_OnMasterEnable(int arg0),clean
-80174098,Ent_BOSS_MONITOR_OnMasterDisable,void Ent_BOSS_MONITOR_OnMasterDisable(int arg0),clean
-801740b8,Ent_BOSS_MONITOR_OnEnable,void Ent_BOSS_MONITOR_OnEnable(int arg0),clean
-801740d8,Ent_BOSS_MONITOR_OnDisable,void Ent_BOSS_MONITOR_OnDisable(int arg0),clean
+80174078,Ent_BOSS_MONITOR_OnMasterEnable,void Ent_BOSS_MONITOR_OnMasterEnable(void *arg0),clean
+80174098,Ent_BOSS_MONITOR_OnMasterDisable,void Ent_BOSS_MONITOR_OnMasterDisable(void *arg0),clean
+801740b8,Ent_BOSS_MONITOR_OnEnable,void Ent_BOSS_MONITOR_OnEnable(void *arg0),clean
+801740d8,Ent_BOSS_MONITOR_OnDisable,void Ent_BOSS_MONITOR_OnDisable(void *arg0),clean
 801740f8,Ent_BOSS_MONITOR_is_new_clip,s32 Ent_BOSS_MONITOR_is_new_clip(AnimWatch *w),clean
 80174294,Ent_SPAWN_AT_POSITION_init,"void init__21Ent_SPAWN_AT_POSITIONFRC5Setup(Ent206 *e, const Ent206Setup *s)",clean
 801743d0,Ent_REMOVE_ALL_CORPSES_Trigger,void Ent_REMOVE_ALL_CORPSES_Trigger(void),clean
@@ -1075,34 +1084,34 @@ addr,name,signature,cls
 80174c9c,Ent_MULTIMANAGER_Load,"u8 *Ent_MULTIMANAGER_Load(void *a, u8 *p)",clean
 80174cec,Ent_MULTIMANAGER_Save,"s8 *Ent_MULTIMANAGER_Save(char *arg0, s8 *arg1, s32 *arg2)",clean
 80174dc4,Ent_RELAY_resolve_targets,void Ent_RELAY_resolve_targets(Ent_RELAY *w),clean
-80174e54,Ent_RELAY_Start,void Ent_RELAY_Start(char **arg0),clean
-80174e80,Ent_RELAY_Stop,void Ent_RELAY_Stop(void *e),clean
+80174e54,Ent_RELAY_Start,void Start__9Ent_RELAYFv(char **arg0),clean
+80174e80,Ent_RELAY_Stop,void Stop__9Ent_RELAYFv(void *e),clean
 80174f1c,Ent_RELAY_Think,void Ent_RELAY_Think(Relay *self),clean
 80174fc0,Ent_RELAY_OnRemoved,void Ent_RELAY_OnRemoved(Object *o),clean
-80174ff4,Ent_RELAY_OnMasterEnable,void Ent_RELAY_OnMasterEnable(Ent_RELAY *p),clean
-8017506c,Ent_RELAY_OnMasterDisable,void Ent_RELAY_OnMasterDisable(Ent_RELAY *p),clean
-801750e4,Ent_RELAY_OnEnable,"void Ent_RELAY_OnEnable(Ent_RELAY *p, int arg1)",clean
-80175164,Ent_RELAY_OnDisable,"void Ent_RELAY_OnDisable(Ent_RELAY *p, int arg1)",clean
-801751e4,Ent_RELAY_toggle,"void Ent_RELAY_toggle(Ent_RELAY *p, int arg1)",clean
-80175264,Ent_RELAY_reset,"void Ent_RELAY_reset(Ent_RELAY *p, int arg1)",clean
-801752e4,Ent_RELAY_minus,"void Ent_RELAY_minus(Ent_RELAY *p, int arg1)",clean
-80175364,Ent_RELAY_pf_on,"void Ent_RELAY_pf_on(Ent_RELAY *p, int arg1)",clean
-801753e4,Ent_RELAY_pf_off,"void Ent_RELAY_pf_off(Ent_RELAY *p, int arg1)",clean
-80175464,Ent_RELAY_pf_ab,"void Ent_RELAY_pf_ab(Ent_RELAY *p, int arg1)",clean
-801754e4,Ent_RELAY_pf_ba,"void Ent_RELAY_pf_ba(Ent_RELAY *p, int arg1)",clean
-80175564,Ent_RELAY_ladder_on,"void Ent_RELAY_ladder_on(Ent_RELAY *p, int arg1)",clean
-801755e4,Ent_RELAY_ladder_off,"void Ent_RELAY_ladder_off(Ent_RELAY *p, int arg1)",clean
-80175664,Ent_RELAY_ladder_up,"void Ent_RELAY_ladder_up(Ent_RELAY *p, int arg1)",clean
-801756e4,Ent_RELAY_ladder_down,"void Ent_RELAY_ladder_down(Ent_RELAY *p, int arg1)",clean
-80175764,Ent_RELAY_limit_up,"void Ent_RELAY_limit_up(Ent_RELAY *p, int arg1)",clean
-801757e4,Ent_RELAY_limit_down,"void Ent_RELAY_limit_down(Ent_RELAY *p, int arg1)",clean
-80175864,Ent_RELAY_limiter_limit_up,"void Ent_RELAY_limiter_limit_up(Ent_RELAY *p, int arg1)",clean
-801758e4,Ent_RELAY_limiter_limit_down,"void Ent_RELAY_limiter_limit_down(Ent_RELAY *p, int arg1)",clean
-80175964,Ent_RELAY_remove,"void Ent_RELAY_remove(Ent_RELAY *p, int arg1)",clean
-801759e4,Ent_RELAY_unreachable_on,"void Ent_RELAY_unreachable_on(Ent_RELAY *p, int arg1)",clean
-80175a64,Ent_RELAY_unreachable_off,"void Ent_RELAY_unreachable_off(Ent_RELAY *p, int arg1)",clean
-80175ae4,Ent_RELAY_open,"void Ent_RELAY_open(Ent_RELAY *p, int arg1)",clean
-80175b64,Ent_RELAY_close,"void Ent_RELAY_close(Ent_RELAY *p, int arg1)",clean
+80174ff4,Ent_RELAY_OnMasterEnable,void OnMasterEnable__9Ent_RELAYFv(Ent_RELAY *p),clean
+8017506c,Ent_RELAY_OnMasterDisable,void OnMasterDisable__9Ent_RELAYFv(Ent_RELAY *p),clean
+801750e4,Ent_RELAY_OnEnable,"void OnEnable__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175164,Ent_RELAY_OnDisable,"void OnDisable__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801751e4,Ent_RELAY_toggle,"void toggle__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175264,Ent_RELAY_reset,"void reset__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801752e4,Ent_RELAY_minus,"void minus__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175364,Ent_RELAY_pf_on,"void pf_on__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801753e4,Ent_RELAY_pf_off,"void pf_off__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175464,Ent_RELAY_pf_ab,"void pf_ab__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801754e4,Ent_RELAY_pf_ba,"void pf_ba__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175564,Ent_RELAY_ladder_on,"void ladder_on__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801755e4,Ent_RELAY_ladder_off,"void ladder_off__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175664,Ent_RELAY_ladder_up,"void ladder_up__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801756e4,Ent_RELAY_ladder_down,"void ladder_down__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175764,Ent_RELAY_limit_up,"void limit_up__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801757e4,Ent_RELAY_limit_down,"void limit_down__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175864,Ent_RELAY_limiter_limit_up,"void limiter_limit_up__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801758e4,Ent_RELAY_limiter_limit_down,"void limiter_limit_down__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175964,Ent_RELAY_remove,"void remove__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+801759e4,Ent_RELAY_unreachable_on,"void unreachable_on__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175a64,Ent_RELAY_unreachable_off,"void unreachable_off__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175ae4,Ent_RELAY_open,"void open__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
+80175b64,Ent_RELAY_close,"void close__9Ent_RELAYFi(Ent_RELAY *p, int arg1)",clean
 80175be4,Ent_RELAY_roll_delays,void Ent_RELAY_roll_delays(Spawner_80175be4 *s),clean
 80175c84,Ent_RELAY_flush_pending,void Ent_RELAY_flush_pending(IdReport *p),clean
 80175cf8,Ent_CAPACITOR_init,"void Ent_CAPACITOR_init(FormationArea *e, s32 a, s32 b, s32 c)",clean
@@ -1115,7 +1124,7 @@ addr,name,signature,cls
 80176028,Ent_PROPERTY_CHANGE_init,"void Ent_PROPERTY_CHANGE_init(AnimCompound *e, s32 a)",clean
 80176030,Ent_PROPERTY_CHANGE_Trigger,"void Ent_PROPERTY_CHANGE_Trigger(void *arg0, s32 arg1)",clean
 80176080,Ent_PROPERTY_CHANGE_apply,"void Ent_PROPERTY_CHANGE_apply(A *a, int u, B *b)",clean
-801763c8,Ent_PROPERTY_CHANGE_RELAY_init,"void Ent_PROPERTY_CHANGE_RELAY_init(HydraTarget *e, s32 a, s32 b, s32 c)",clean
+801763c8,Ent_PROPERTY_CHANGE_RELAY_init,"void Ent_PROPERTY_CHANGE_RELAY_init(HydraTarget *e, s32 a, void *b, s32 c)",clean
 801763d8,Ent_PROPERTY_CHANGE_RELAY_Trigger,"void Ent_PROPERTY_CHANGE_RELAY_Trigger(O *o, int a)",clean
 80176544,Ent_TIMER_init,"void Ent_TIMER_init(Ent34 *e, const Ent34Setup *s)",clean
 80176560,Ent_TIMER_Start,void Ent_TIMER_Start(void *arg0),clean
@@ -1124,14 +1133,14 @@ addr,name,signature,cls
 80176690,Ent_TIMER_vm3,void Ent_TIMER_vm3(void *arg0),clean
 801766c4,Ent_TIMER_roll_time,void Ent_TIMER_roll_time(O801766c4 *o),clean
 80176788,Ent_MASTER_dtor,"JoinSquad *Ent_MASTER_dtor(JoinSquad *e, s16 del)",clean
-80176808,Ent_MASTER_init,"void Ent_MASTER_init(JoinSquad *e, s32 a, s32 b, s32 c, s8 d)",clean
+80176808,Ent_MASTER_init,"void Ent_MASTER_init(JoinSquad *e, s32 a, void *b, s32 c, s8 d)",clean
 80176854,Ent_MASTER_resolve,void Ent_MASTER_resolve(void *unused),clean
 80176858,Ent_MASTER_OnMasterEnable,void Ent_MASTER_OnMasterEnable(S80176858 *t),clean
 801768e4,Ent_MASTER_OnMasterDisable,void Ent_MASTER_OnMasterDisable(Ent_MASTER *self),clean
 801769b8,Ent_MASTER_OnDisable,void fn_801769b8(char **arg0),clean
 80176aa8,Ent_MASTER_MANAGER_init,"void Ent_MASTER_MANAGER_init(LeaveSquad *e, s32 a)",clean
 80176ab0,Ent_MASTER_MANAGER_Trigger,void Ent_MASTER_MANAGER_Trigger(T *t),clean
-80176b38,Ent_SET_CONTROL_init,"void Ent_SET_CONTROL_init(SquadAttack *e, s32 a, s32 b, s32 c)",clean
+80176b38,Ent_SET_CONTROL_init,"void Ent_SET_CONTROL_init(SquadAttack *e, s32 a, void *b, s32 c)",clean
 80176b80,Ent_SET_CONTROL_OnMemberEnabled,"void Ent_SET_CONTROL_OnMemberEnabled(O *o, void *x, u8 flag)",clean
 80176c6c,Ent_REMOVER_init,"void Ent_REMOVER_init(Voiceover *e, s32 a)",clean
 80176c74,Ent_REMOVER_Start,void Ent_REMOVER_Start(void *e),clean
@@ -1169,7 +1178,7 @@ addr,name,signature,cls
 80177a24,Ent_ACQUIRE_WEAPON_give,void Ent_ACQUIRE_WEAPON_give(O *o),clean
 80177ac4,Ent_ACQUIRE_WEAPON_Load,"u8 *Ent_ACQUIRE_WEAPON_Load(O *o, u8 *p)",clean
 80177b90,Ent_ACQUIRE_WEAPON_Save,"u8 *Ent_ACQUIRE_WEAPON_Save(Object *o, u8 *out, int *left)",clean
-80177bac,EntityIdSpan_Set,"void EntityIdSpan_Set(Pair8 *p, s32 a, s32 b, const char *name)",clean
+80177bac,EntityIdSpan_Set,"void EntityIdSpan_Set(Pair8 *p, void *a, s32 b, const char *name)",clean
 80177bb8,EntityIdSpan_Clear,void EntityIdSpan_Clear(Pair8 *p),clean
 80177d78,Ent_TIMER_GetSecondsLeft,s32 Ent_TIMER_GetSecondsLeft(const Ent34 *e),clean
 80177e1c,Ent_CAPACITOR_GetCount,int Ent_CAPACITOR_GetCount(Object_80177e1c *p),clean
@@ -1195,8 +1204,8 @@ addr,name,signature,cls
 801797d8,Pickup_update_parts,void Pickup_update_parts(O *o),clean
 8017a068,Pickup_Load,"u8 *Pickup_Load(void *a, u8 *s)",clean
 8017a244,PickupManager_init,void PickupManager_init(void *unused),clean
-8017a248,PickupManager_Start,void *PickupManager_Start(PickupManager *manager),clean
-8017a404,PickupManager_Trigger,void PickupManager_Trigger(void),clean
+8017a248,PickupManager_Start,void Start__13PickupManagerFv(PickupManager *manager),clean
+8017a404,PickupManager_Trigger,void Trigger__13PickupManagerFP15EntityInterface(void),clean
 8017a408,PickupManager_Think,void PickupManager_Think(O *o),clean
 8017a7d8,PickupManager_Reset,void PickupManager_Reset(PickupManager *m),clean
 8017a848,PickupManager_AllocPlaced,"void PickupManager_AllocPlaced(PickupManager *m, int count)",clean
@@ -1217,13 +1226,13 @@ addr,name,signature,cls
 8017b2a0,Ent_DROP_PICKUP_resolve,void Ent_DROP_PICKUP_resolve(Obj28 *o),clean
 8017b2dc,Ent_DROP_PICKUP_Trigger,"void Ent_DROP_PICKUP_Trigger(Ent_8032de10 *t, EntityInterface *e)",clean
 8017b4ec,NegPickupShot_ctor,void __ct__13NegPickupShotFv(Object_8017b4ec *p),clean
-8017b684,Ent_NEG_PICKUP_Start,void Ent_NEG_PICKUP_Start(void *arg0),clean
-8017b6bc,Ent_NEG_PICKUP_Trigger,"void Ent_NEG_PICKUP_Trigger(EntBase *e, void *v)",clean
+8017b684,Ent_NEG_PICKUP_Start,void Start__14Ent_NEG_PICKUPFv(void *arg0),clean
+8017b6bc,Ent_NEG_PICKUP_Trigger,"void Trigger__14Ent_NEG_PICKUPFP15EntityInterface(EntBase *e, void *v)",clean
 8017b6f8,Ent_NEG_PICKUP_Think,void Ent_NEG_PICKUP_Think(char *s),clean
-8017b750,Ent_NEG_PICKUP_OnMasterEnable,void Ent_NEG_PICKUP_OnMasterEnable(void *arg0),clean
-8017b78c,Ent_NEG_PICKUP_OnMasterDisable,void Ent_NEG_PICKUP_OnMasterDisable(O *o),clean
-8017b840,Ent_NEG_PICKUP_OnEnable,void Ent_NEG_PICKUP_OnEnable(void *arg0),clean
-8017b87c,Ent_NEG_PICKUP_OnDisable,void Ent_NEG_PICKUP_OnDisable(char **arg0),clean
+8017b750,Ent_NEG_PICKUP_OnMasterEnable,void OnMasterEnable__14Ent_NEG_PICKUPFv(void *arg0),clean
+8017b78c,Ent_NEG_PICKUP_OnMasterDisable,void OnMasterDisable__14Ent_NEG_PICKUPFv(O *o),clean
+8017b840,Ent_NEG_PICKUP_OnEnable,void OnEnable__14Ent_NEG_PICKUPFi(void *arg0),clean
+8017b87c,Ent_NEG_PICKUP_OnDisable,void OnDisable__14Ent_NEG_PICKUPFi(char **arg0),clean
 8017b954,Ent_NEG_PICKUP_launch_shot,"void Ent_NEG_PICKUP_launch_shot(char *table, int index, int arg)",clean
 8017b990,Ent_NEG_PICKUP_new_shot,"int Ent_NEG_PICKUP_new_shot(struct Ent_NEG_PICKUP *p, void *a, void *b, void *c)",clean
 8017ba2c,NegPickupShot_Update,void NegPickupShot_Update(O *o),clean
@@ -1240,11 +1249,11 @@ addr,name,signature,cls
 8017ca08,NegPickupShot_Launch,"void NegPickupShot_Launch(O *o, unsigned int fl)",clean
 8017cd40,NegPickupShot_Stop,void NegPickupShot_Stop(Sound *s),clean
 8017cf14,Ent_AUTO_PICKUP_DROP_MARKER_Trigger,void Ent_AUTO_PICKUP_DROP_MARKER_Trigger(Spawn14 *p),clean
-8017d168,Ent_AUTO_PICKUP_GENERATOR_Trigger,void Ent_AUTO_PICKUP_GENERATOR_Trigger(Ent171 *e),clean
-8017d2a8,Ent_AUTO_PICKUP_GENERATOR_OnMasterEnable,void Ent_AUTO_PICKUP_GENERATOR_OnMasterEnable(void *arg0),clean
-8017d2e4,Ent_AUTO_PICKUP_GENERATOR_OnMasterDisable,void Ent_AUTO_PICKUP_GENERATOR_OnMasterDisable(void *e),clean
-8017d304,Ent_AUTO_PICKUP_GENERATOR_OnEnable,void Ent_AUTO_PICKUP_GENERATOR_OnEnable(void *arg0),clean
-8017d340,Ent_AUTO_PICKUP_GENERATOR_OnDisable,void Ent_AUTO_PICKUP_GENERATOR_OnDisable(void *e),clean
+8017d168,Ent_AUTO_PICKUP_GENERATOR_Trigger,void Trigger__25Ent_AUTO_PICKUP_GENERATORFP15EntityInterface(Ent171 *e),clean
+8017d2a8,Ent_AUTO_PICKUP_GENERATOR_OnMasterEnable,void OnMasterEnable__25Ent_AUTO_PICKUP_GENERATORFv(void *arg0),clean
+8017d2e4,Ent_AUTO_PICKUP_GENERATOR_OnMasterDisable,void OnMasterDisable__25Ent_AUTO_PICKUP_GENERATORFv(void *e),clean
+8017d304,Ent_AUTO_PICKUP_GENERATOR_OnEnable,void OnEnable__25Ent_AUTO_PICKUP_GENERATORFi(void *arg0),clean
+8017d340,Ent_AUTO_PICKUP_GENERATOR_OnDisable,void OnDisable__25Ent_AUTO_PICKUP_GENERATORFi(void *e),clean
 8017d360,Ent_AUTO_PICKUP_GENERATOR_add_marker,"void Ent_AUTO_PICKUP_GENERATOR_add_marker(WordList8 *p, void *v)",clean
 8017d380,Ent_AUTO_PICKUP_GENERATOR_vm34,void Ent_AUTO_PICKUP_GENERATOR_vm34(void),clean
 8017d448,Ent_PICKUP_RANDOMISER_init,"void Ent_PICKUP_RANDOMISER_init(Ent213 *e, const s32 *s)",clean
@@ -1266,14 +1275,14 @@ addr,name,signature,cls
 8017da90,QueuedPickup_ctor,void __ct__12QueuedPickupFv(void),clean
 8017dc94,Ent_SOUND_INSTANCE_init,"void Ent_SOUND_INSTANCE_init(Ent_SOUND_INSTANCE *entity, const V4 *v, char *name, u32 spread)",clean
 8017dd10,Ent_SOUND_INSTANCE_ResetState,void Ent_SOUND_INSTANCE_ResetState(Flammable *e),clean
-8017dd68,Ent_SOUND_INSTANCE_Start,void Ent_SOUND_INSTANCE_Start(Flammable *e),clean
-8017dd90,Ent_SOUND_INSTANCE_Trigger,void Ent_SOUND_INSTANCE_Trigger(void *arg0),clean
+8017dd68,Ent_SOUND_INSTANCE_Start,void Start__18Ent_SOUND_INSTANCEFv(Flammable *e),clean
+8017dd90,Ent_SOUND_INSTANCE_Trigger,void Trigger__18Ent_SOUND_INSTANCEFP15EntityInterface(void *arg0),clean
 8017ddb4,Ent_SOUND_INSTANCE_GetPosition,void *Ent_SOUND_INSTANCE_GetPosition(Object_8017ddb4 *p),clean
 8017ddbc,Ent_SOUND_INSTANCE_Think,void Ent_SOUND_INSTANCE_Think(T8017ddbc *t),clean
-8017df9c,Ent_SOUND_INSTANCE_OnMasterEnable,void Ent_SOUND_INSTANCE_OnMasterEnable(Toggled *p),clean
-8017e04c,Ent_SOUND_INSTANCE_OnMasterDisable,void Ent_SOUND_INSTANCE_OnMasterDisable(Toggled *p),clean
-8017e0fc,Ent_SOUND_INSTANCE_OnEnable,void Ent_SOUND_INSTANCE_OnEnable(Toggled *p),clean
-8017e1ac,Ent_SOUND_INSTANCE_OnDisable,void Ent_SOUND_INSTANCE_OnDisable(Toggled *p),clean
+8017df9c,Ent_SOUND_INSTANCE_OnMasterEnable,void OnMasterEnable__18Ent_SOUND_INSTANCEFv(Toggled *p),clean
+8017e04c,Ent_SOUND_INSTANCE_OnMasterDisable,void OnMasterDisable__18Ent_SOUND_INSTANCEFv(Toggled *p),clean
+8017e0fc,Ent_SOUND_INSTANCE_OnEnable,void OnEnable__18Ent_SOUND_INSTANCEFi(Toggled *p),clean
+8017e1ac,Ent_SOUND_INSTANCE_OnDisable,void OnDisable__18Ent_SOUND_INSTANCEFi(Toggled *p),clean
 8017e3d4,MusicTrack_Init,"void MusicTrack_Init(float priority, float volume, float fadeIn, float fadeOut, float delay, MusicTrack *l, void *key, u8 chance, int x2a0, int flags)",clean
 8017e52c,MusicTrack_PickFile,void *MusicTrack_PickFile(MusicTrack *p),clean
 8017e594,MusicTrack_AddFile,"void MusicTrack_AddFile(MusicTrack *s, const char *file)",clean
@@ -1402,14 +1411,14 @@ addr,name,signature,cls
 8018f6e8,Ent_BALLISTA3_CopyRecord,"void Ent_BALLISTA3_CopyRecord(BallistaDesc *to, const BallistaDesc *from)",clean
 8018f864,Ent_BALLISTA3_CreateRigidBody,void Ent_BALLISTA3_CreateRigidBody(Ballista3 *ballista),clean
 8018f8c0,Ent_BALLISTA3_OnCharacterCross,"void Ent_BALLISTA3_OnCharacterCross(Ent_BALLISTA3 *p, O *o, u8 on)",clean
-8018fc90,Ent_BALLISTA3_Stop,void Ent_BALLISTA3_Stop(Ballista3 *ballista),clean
+8018fc90,Ent_BALLISTA3_Stop,void Stop__13Ent_BALLISTA3Fv(Ballista3 *ballista),clean
 8018fe34,Ent_BALLISTA3_Think,void Ent_BALLISTA3_Think(void *arg0),clean
 8018fe78,Ent_BALLISTA3_UpdateLinkedEntity,void Ent_BALLISTA3_UpdateLinkedEntity(Ballista3 *ballista),clean
 8018fed4,Ent_BALLISTA3_PlayFireAnimation,void Ent_BALLISTA3_PlayFireAnimation(O *o),clean
 80190010,Ent_BALLISTA3_OnAdded,void Ent_BALLISTA3_OnAdded(void),clean
 80190014,Ent_BALLISTA3_OnRemoved,void Ent_BALLISTA3_OnRemoved(void *o),clean
-80190034,Ent_BALLISTA3_OnMasterEnable,void Ent_BALLISTA3_OnMasterEnable(void *arg0),clean
-80190068,Ent_BALLISTA3_OnMasterDisable,void Ent_BALLISTA3_OnMasterDisable(void *ballista),clean
+80190034,Ent_BALLISTA3_OnMasterEnable,void OnMasterEnable__13Ent_BALLISTA3Fv(void *arg0),clean
+80190068,Ent_BALLISTA3_OnMasterDisable,void OnMasterDisable__13Ent_BALLISTA3Fv(void *ballista),clean
 80190088,Ent_BALLISTA3_OnEnable,void fn_80190088(void *arg0),clean
 801900bc,Ent_BALLISTA3_OnDisable,void fn_801900bc(void *ballista),clean
 801900dc,Ent_BALLISTA3_TurnToInput,void Ent_BALLISTA3_TurnToInput(Obj801900dc *obj),clean
@@ -1453,7 +1462,7 @@ addr,name,signature,cls
 80191fac,BallistaEye_SetEye,"void BallistaEye_SetEye(Object *o, const Vec4 *v)",clean
 80191fe4,IndexArray_SwapRandomPair,void IndexArray_SwapRandomPair(T *t),clean
 80192058,PointCloud_CentreAndGetOrigin,"void PointCloud_CentreAndGetOrigin(V4 *out, MS *m, int ax, int ay)",clean
-801921fc,PointCloud_GetPoint,"void PointCloud_GetPoint(V3 *dst, const O801921fc *src, s32 i)",clean
+801921fc,PointCloud_GetPoint,"void PointCloud_GetPoint(V3 *dst, const O801921fc *src, unsigned short i)",clean
 80192230,PointCloud_GetBounds,"void PointCloud_GetBounds(const u16 *p, void *a, s32 b)",clean
 80192254,PointCloud_GetRangeBounds,"void PointCloud_GetRangeBounds(const O *o, V4 *out, int s, int e)",clean
 80192334,PointCloud_Init,"void PointCloud_Init(O *o, int n, const V4 *src)",clean
@@ -1481,7 +1490,7 @@ addr,name,signature,cls
 80194d78,SpriteEffectsManager_StartTorch,"int SpriteEffectsManager_StartTorch(SpriteEffectsManager *o, const Vec4 *at, float size)",clean
 80194e68,SpriteEffectsManager_StartFireball,"int SpriteEffectsManager_StartFireball(SpriteEffectsManager *o, const void *owner, int kind)",clean
 80194f60,SpriteEffectsManager_StartFireballOnBone,"int SpriteEffectsManager_StartFireballOnBone(SpriteEffectsManager *o, const void *owner, int a, int b)",clean
-80195060,SpriteEffectsManager_StartSampledEffect,"int SpriteEffectsManager_StartSampledEffect(SpriteEffectsManager *em, const V4 *at, u16 id, void *a, EmitterParams *params, u8 cull)",clean
+80195060,SpriteEffectsManager_StartSampledEffect,"int SpriteEffectsManager_StartSampledEffect(SpriteEffectsManager *em, const V4 *at, u16 id, int a, EmitterParams *params, u8 cull)",clean
 801952e8,SpriteEffectsManager_StartMinataurSnort,"int SpriteEffectsManager_StartMinataurSnort(SpriteEffectsManager *o, int owner)",clean
 80195414,SpriteEffectsManager_StartCharacterBreath,"int SpriteEffectsManager_StartCharacterBreath(SpriteEffectsManager *o, int owner, unsigned char big)",clean
 80195584,SpriteEffectsManager_StartFlamethrower,"int SpriteEffectsManager_StartFlamethrower(SpriteEffectsManager *o, void *owner)",clean
@@ -1697,7 +1706,7 @@ addr,name,signature,cls
 801a3668,PriestessBallPool_Free,void PriestessBallPool_Free(O *o),clean
 801a375c,PriestessBallPool_StopAll,void PriestessBallPool_StopAll(O *o),clean
 801a3838,PriestessBallPool_StopElement,"void PriestessBallPool_StopElement(L *l, int idx)",clean
-801a38e0,PriestessBallPool_Update,"void PriestessBallPool_Update(O *o, void *p)",clean
+801a38e0,PriestessBallPool_Update,"void PriestessBallPool_Update(O *o, u8 p)",clean
 801a39dc,PriestessBallPool_QueueSprites,void PriestessBallPool_QueueSprites(O_801a39dc *o),clean
 801a3a64,PriestessBall_Init,"void PriestessBall_Init(O *o, int a, void *b, void *c)",clean
 801a3ad0,PriestessBall_Reset,void PriestessBall_Reset(void *o),clean
@@ -1705,7 +1714,7 @@ addr,name,signature,cls
 801a3b58,PriestessBall_Release,void PriestessBall_Release(O *o),clean
 801a3bec,PriestessBall_Update,"int PriestessBall_Update(O *o, u8 add)",clean
 801a3ce0,PriestessBall_UpdateParticles,bool PriestessBall_UpdateParticles(O *o),clean
-801a4580,PriestessSprite_StepSize,s16 PriestessSprite_StepSize(SpriteState *s),clean
+801a4580,PriestessSprite_StepSize,int PriestessSprite_StepSize(SpriteState *s),clean
 801a45d0,PriestessSprite_StepAngle,s8 PriestessSprite_StepAngle(SpriteState *s),clean
 801a4620,PriestessSprite_StepAlpha,u8 PriestessSprite_StepAlpha(SpriteState *s),clean
 801a467c,PriestessSprite_FadeAlpha,u8 PriestessSprite_FadeAlpha(SpriteState *s),clean
@@ -1728,7 +1737,7 @@ addr,name,signature,cls
 801a5c44,ParticleEmitter_LoadState,"void ParticleEmitter_LoadState(Emitter *em, int which, Table *tab, Params *par)",clean
 801a5d50,ParticleEmitter_StepAndRecord,"void ParticleEmitter_StepAndRecord(P *p, Src *s, void *out, Ctx *ctx)",clean
 801a639c,SampledEffectPool_StartAllPoints,"Ret SampledEffectPool_StartAllPoints(O *o, void *p2, u16 p3, int k, Cnt *c, u8 flag)",clean
-801a6758,SampledEffectPool_PrepareMidFlowAllPoints,"void SampledEffectPool_PrepareMidFlowAllPoints(O *o, void *p2, u16 p3, Cnt *c)",clean
+801a6758,SampledEffectPool_PrepareMidFlowAllPoints,"int SampledEffectPool_PrepareMidFlowAllPoints(O *o, void *p2, u16 p3, Cnt *c)",clean
 801a6a88,ParticleEmitter_Init,"void ParticleEmitter_Init(Emitter *e, s16 index, void *pool)",clean
 801a6aa8,ParticleEmitter_Clear,void ParticleEmitter_Clear(Emitter *e),clean
 801a6b08,ParticleEmitter_IsChainVisible,s32 ParticleEmitter_IsChainVisible(Emitter *e),clean
@@ -1751,7 +1760,7 @@ addr,name,signature,cls
 801a820c,SampledEffectPool_vm3,void SampledEffectPool_vm3(void),clean
 801a8348,SampledEffectData_AddSystems,"u16 AddSystems__17SampledEffectDataFPP3EntUc(O *o, K **list, u8 flag)",clean
 801a8524,EffectSample_ctor,void __ct__12EffectSampleFv(Object_801a8524 *p),clean
-801a855c,SampledEffectData_MakePicks,"void SampledEffectData_MakePicks(E **out, int unused, X *x, u16 n)",clean
+801a855c,SampledEffectData_MakePicks,"void SampledEffectData_MakePicks(E **out, const void *unused, X *x, u16 n)",clean
 801a89a8,SampledEffectData_SampleClip,"void SampleClip__17SampledEffectDataFiP3EntUs(SampledEffect *e, int n, const Recipe &p, u16 count)",clean
 801aa13c,SampledClipBox_ctor,void SampledClipBox_ctor(Object_801aa13c *p),clean
 801aa160,SampledEffectData_Free,void SampledEffectData_Free(S801aa160 *o),clean
@@ -1781,12 +1790,12 @@ addr,name,signature,cls
 801abeac,CharacterEffects_StopGassed,"void CharacterEffects_StopGassed(char *arg0, void *arg1)",clean
 801abf00,CharacterEffects_RemoveForCharacter,"void CharacterEffects_RemoveForCharacter(char *arg0, void *arg1)",clean
 801ad3a8,MemoryCard_Init,void MemoryCard_Init(const char *path),clean
-801ad3c8,MemoryCard_ReadHeaders,void MemoryCard_ReadHeaders(int v),clean
-801ad45c,MemoryCard_Format,void MemoryCard_Format(s32 arg0),clean
+801ad3c8,MemoryCard_ReadHeaders,void MemoryCard_ReadHeaders(CardDone v),clean
+801ad45c,MemoryCard_Format,void MemoryCard_Format(CardDone arg0),clean
 801ad488,MemoryCard_LoadGame,"void MemoryCard_LoadGame(int slot, SaveGame *to, CardDone done)",clean
-801ad4c0,MemoryCard_SaveGame,"void MemoryCard_SaveGame(int i, O *p, int x)",clean
-801ad5dc,MemoryCard_LoadConfig,"void MemoryCard_LoadConfig(char *arg0, s32 arg1)",clean
-801ad608,MemoryCard_SaveConfig,"void MemoryCard_SaveConfig(O *o, int a)",clean
+801ad4c0,MemoryCard_SaveGame,"void MemoryCard_SaveGame(int i, O *p, CardDone x)",clean
+801ad5dc,MemoryCard_LoadConfig,"void MemoryCard_LoadConfig(char *arg0, CardDone arg1)",clean
+801ad608,MemoryCard_SaveConfig,"void MemoryCard_SaveConfig(O *o, CardDone a)",clean
 801ad710,SaveHeader_SetTime,void SaveHeader_SetTime(Progress *p),clean
 801ad748,CountSetBits,"int CountSetBits(unsigned char *p, unsigned n)",clean
 801ad79c,MemoryCard_IsCorrupt,"u8 MemoryCard_IsCorrupt(const u32 *p, u32 size)",clean
@@ -1813,7 +1822,7 @@ addr,name,signature,cls
 801aecac,FileStream_Preload,s32 FileStream_Preload(const char *path),clean
 801aecb4,FileStream_Reset,void FileStream_Reset(void),clean
 801aecb8,FileStream_ReadDone,"void FileStream_ReadDone(s32 result, Stream *s)",clean
-801aed28,FileStream_ReadNext,"int FileStream_ReadNext(const char *path, void *a, int b, int c, void *d, int unused, int unused2)",clean
+801aed28,FileStream_ReadNext,"int FileStream_ReadNext(const char *path, void *a, int b, void (*c)(), void *d, int unused, int unused2)",clean
 801aeeac,FileStream_RetryFailed,void FileStream_RetryFailed(void),clean
 801aef80,FileStream_CloseAll,void FileStream_CloseAll(void),clean
 801aefdc,FileStream_OnLevelLoaded,void FileStream_OnLevelLoaded(void),clean
@@ -1849,14 +1858,14 @@ addr,name,signature,cls
 801b744c,SpritePool_AddStuckProjectile,"void SpritePool_AddStuckProjectile(SpritePool *pool, const Projectile *shot)",clean
 801b75b4,AttachedProjectiles_Add,"void AttachedProjectiles_Add(AttachedProjectiles *t, const Shot *s, u8 still)",clean
 801b77f0,AttachedProjectiles_DetachOwner,"void AttachedProjectiles_DetachOwner(AttachedProjectiles *trail, Body *owner)",clean
-801b782c,ProjectileEmitter_LaunchAtBone,"X *ProjectileEmitter_LaunchAtBone(void *a, const V4 &p, G *obj, void *tgt, void *e, u8 bit, F8 *fl, float f)",clean
+801b782c,ProjectileEmitter_LaunchAtBone,"X *ProjectileEmitter_LaunchAtBone(void *a, const V4 &p, G *obj, void *tgt, s8 e, u8 bit, F8 *fl, float f)",clean
 801b7a48,ProjectileEmitter_LaunchAtEntity,"X *ProjectileEmitter_LaunchAtEntity(void *a, const V4 &p, G *obj, G *sg, u8 bit, F8 *fl, float f)",clean
 801b7c90,ProjectileEmitter_LaunchWithVelocity,"Projectile *ProjectileEmitter_LaunchWithVelocity(void *a, const V4 &pos, void *obj, const V4 &dir, u8 bit, const F8 *fl)",clean
 801b7ddc,Projectile_StartSounds,void Projectile_StartSounds(Obj *o),clean
 801b8050,ProjectileEmitter_Allocate,Projectile *ProjectileEmitter_Allocate(Emitter *emitter),clean
 801b80b8,ProjectileEmitter_AimAtBone,"void ProjectileEmitter_AimAtBone(f32 sp, Thrower *a, Character *b, s8 bone, V3 *tg, V3 *out)",clean
 801b84e0,ProjectileEmitter_AimAtPoint,"void ProjectileEmitter_AimAtPoint(Thrower *th, const V3 *target, const V3 *origin, V3 *vel, f32 r)",clean
-801b86f8,Arrows_LaunchAtBone,"void Arrows_LaunchAtBone(EmitterGroup *o, const void *pos, void *obj, void *target, void *t, u8 bit, const void *flags, float f)",clean
+801b86f8,Arrows_LaunchAtBone,"void Arrows_LaunchAtBone(EmitterGroup *o, const void *pos, void *obj, void *target, int t, u8 bit, const void *flags, float f)",clean
 801b87d4,Arrows_LaunchAtEntity,"void Arrows_LaunchAtEntity(EmitterGroup *o, const void *pos, void *obj, void *target, u8 bit, const void *flags, float f)",clean
 801b88b0,Arrows_FarthestDistanceSq,"f32 Arrows_FarthestDistanceSq(Arrows *part, void *key, T *t, u8 *out)",clean
 801b89a0,Arrows_GetNext,"Projectile *Arrows_GetNext(Arrows *part, int *index, float *yaw, u8 *b1, u8 *b2)",clean
@@ -2016,7 +2025,7 @@ addr,name,signature,cls
 801c44cc,Act61_FireThrowTwoPart_dtor,Activity801c44cc *Act61_FireThrowTwoPart_dtor(Activity801c44cc *act),clean
 801c4698,Act62_FireThrow_Update,void Act62_FireThrow_Update(S *s),clean
 801c4abc,Act62_FireThrow_AnimEnded,void Act62_FireThrow_AnimEnded(ActivityData *p),clean
-801c4bfc,HoverBase_dtor,OwnActivity *HoverBase_dtor(OwnActivity *activity),clean
+801c4bfc,HoverBase_dtor,OwnActivity *__dt__9HoverBaseFv(OwnActivity *activity),clean
 801c4c60,HoverBase_hover_height,"f32 hover_height__9HoverBaseFiPvii(Cam *s, u8 follow, const V4 *v, u8 fast, u8 low)",clean
 801c5274,Act63_PowerballVolley_dtor,O *Act63_PowerballVolley_dtor(O *o),clean
 801c5334,Act63_PowerballVolley_update_shot_points,"void update_shot_points__21Act63_PowerballVolleyFScPv(ActivityData *o, s8 k, E *arr)",clean
@@ -2089,10 +2098,10 @@ addr,name,signature,cls
 801cf754,TriggerArea_ResetState,void TriggerArea_ResetState(Trigger *trigger),clean
 801cfa70,TriggerArea_check_projectile,"void TriggerArea_check_projectile(TriggerArea *e, Hit *hit, Character *c)",clean
 801cfb40,TriggerArea_check_explosion,"void TriggerArea_check_explosion(TriggerArea *e, Character *c)",clean
-801cfbc4,TriggerArea_OnMasterEnable,void TriggerArea_OnMasterEnable(Trigger *trigger),clean
-801cfc08,TriggerArea_OnEnable,void TriggerArea_OnEnable(Trigger *trigger),clean
-801cfc4c,TriggerArea_reset,void TriggerArea_reset(Trigger *trigger),clean
-801cfc58,TriggerArea_set_x3c_x40,"void TriggerArea_set_x3c_x40(Ent_SQUAD_ACT_ATTACK_INANIMATE *e, s32 a, s32 b)",clean
+801cfbc4,TriggerArea_OnMasterEnable,void OnMasterEnable__11TriggerAreaFv(Trigger *trigger),clean
+801cfc08,TriggerArea_OnEnable,void OnEnable__11TriggerAreaFi(Trigger *trigger),clean
+801cfc4c,TriggerArea_reset,void reset__11TriggerAreaFi(Trigger *trigger),clean
+801cfc58,TriggerArea_set_x3c_x40,"void TriggerArea_set_x3c_x40(Ent_SQUAD_ACT_ATTACK_INANIMATE *e, s32 a, void *b)",clean
 801cfc64,TriggerArea_vm34,void TriggerArea_vm34(void),clean
 801cfc68,EntLoad_SPATIAL_TRIGGER_helper1,"void EntLoad_SPATIAL_TRIGGER_helper1(Trigger *trigger, const TriggerRecord *record, int unused)",clean
 801cfcd4,Ent_SPATIAL_TRIGGER_Start,void Ent_SPATIAL_TRIGGER_Start(Trigger *trigger),clean
@@ -2162,8 +2171,8 @@ addr,name,signature,cls
 801d21d0,Ent_CONVERSATION_ResetState,void Ent_CONVERSATION_ResetState(Object_801d21d0 *p),clean
 801d2664,Ent_GENERIC_CHAT_MANAGER_load_sounds,void Ent_GENERIC_CHAT_MANAGER_load_sounds(Ent_GENERIC_CHAT_MANAGER *chat),clean
 801d2910,Ent_GENERIC_CHAT_MANAGER_resolve,void Ent_GENERIC_CHAT_MANAGER_resolve(void *entity),clean
-801d2914,Ent_GENERIC_CHAT_MANAGER_Start,void Ent_GENERIC_CHAT_MANAGER_Start(Ent_GENERIC_CHAT_MANAGER *chat),clean
-801d2940,Ent_GENERIC_CHAT_MANAGER_Stop,void Ent_GENERIC_CHAT_MANAGER_Stop(void),clean
+801d2914,Ent_GENERIC_CHAT_MANAGER_Start,void Start__24Ent_GENERIC_CHAT_MANAGERFv(Ent_GENERIC_CHAT_MANAGER *chat),clean
+801d2940,Ent_GENERIC_CHAT_MANAGER_Stop,void Stop__24Ent_GENERIC_CHAT_MANAGERFv(void),clean
 801d2944,Ent_GENERIC_CHAT_MANAGER_Think,void Ent_GENERIC_CHAT_MANAGER_Think(Ent_GENERIC_CHAT_MANAGER *chat),clean
 801d29f4,Ent_GENERIC_CHAT_MANAGER_play_one_liner,"u8 Ent_GENERIC_CHAT_MANAGER_play_one_liner(Ent_GENERIC_CHAT_MANAGER *chat, Character *e)",clean
 801d2b98,Ent_GENERIC_CHAT_MANAGER_begin_conversation,"int Ent_GENERIC_CHAT_MANAGER_begin_conversation(Ent_GENERIC_CHAT_MANAGER *chat, Character *a, Character *b)",clean
@@ -2266,7 +2275,7 @@ addr,name,signature,cls
 801d7d18,Ent_LADDER_ladder_up,void Ent_LADDER_ladder_up(void *arg0),clean
 801d7d3c,Ent_LADDER_ladder_down,void Ent_LADDER_ladder_down(void *arg0),clean
 801d7d60,Ent_LADDER_set_open,"void Ent_LADDER_set_open(Ladder *ladder, int mode)",clean
-801d7df0,Ent_LADDER_is_open_from,"u8 Ent_LADDER_is_open_from(Ladder *ladder, int node)",clean
+801d7df0,Ent_LADDER_is_open_from,"int Ent_LADDER_is_open_from(Ladder *ladder, int node)",clean
 801d7e2c,Ent_LADDER_get_there_node,s32 Ent_LADDER_get_there_node(Ladder *ladder),clean
 801d7e64,Ent_LADDER_get_back_node,s32 Ent_LADDER_get_back_node(Ladder *ladder),clean
 801d7e9c,Ent_LADDER_may_move_user,"s32 Ent_LADDER_may_move_user(void *unused, Character *character)",clean
@@ -2281,12 +2290,12 @@ addr,name,signature,cls
 801d80d4,LadderUser_ctor,void __ct__10LadderUserFv(UserSlot *slot),clean
 801d80e4,Ent_POSITION_MARKER_GetWaitTime,int Ent_POSITION_MARKER_GetWaitTime(Ent_LADDER_POSITION_MARKER *self),clean
 801d80ec,Ent_POSITION_MARKER_IsMarker,int Ent_POSITION_MARKER_IsMarker(void),clean
-801d80f4,Ent_POSITION_MARKER_Start,void Ent_POSITION_MARKER_Start(void),clean
-801d80f8,Ent_POSITION_MARKER_Stop,void Ent_POSITION_MARKER_Stop(void),clean
-801d80fc,Ent_POSITION_MARKER_Trigger,void Ent_POSITION_MARKER_Trigger(void),clean
+801d80f4,Ent_POSITION_MARKER_Start,void Start__19Ent_POSITION_MARKERFv(void),clean
+801d80f8,Ent_POSITION_MARKER_Stop,void Stop__19Ent_POSITION_MARKERFv(void),clean
+801d80fc,Ent_POSITION_MARKER_Trigger,void Trigger__19Ent_POSITION_MARKERFP15EntityInterface(void),clean
 801d8100,Ent_POSITION_MARKER_Think,void Ent_POSITION_MARKER_Think(void),clean
-801d8104,Ent_POSITION_MARKER_OnMasterEnable,void Ent_POSITION_MARKER_OnMasterEnable(void),clean
-801d8108,Ent_POSITION_MARKER_OnMasterDisable,void Ent_POSITION_MARKER_OnMasterDisable(void),clean
+801d8104,Ent_POSITION_MARKER_OnMasterEnable,void OnMasterEnable__19Ent_POSITION_MARKERFv(void),clean
+801d8108,Ent_POSITION_MARKER_OnMasterDisable,void OnMasterDisable__19Ent_POSITION_MARKERFv(void),clean
 801d810c,LadderUserArray_Remove,"u8 LadderUserArray_Remove(Table *t, void *key)",clean
 801d81c8,LadderUserArray_IndexOf,"s32 LadderUserArray_IndexOf(Table *table, void *key)",clean
 801d820c,LadderUserArray_Add,"bool LadderUserArray_Add(Table *t, Character *key)",clean
@@ -2318,15 +2327,15 @@ addr,name,signature,cls
 801d9ac4,Ent_ACT_KILLZONE_ctor,"O *Ent_ACT_KILLZONE_ctor(O *o, int a, int b, int c, int d)",clean
 801d9b54,Ent_ACT_KILLZONE_init_reactions,void Ent_ACT_KILLZONE_init_reactions(Order *order),clean
 801d9b6c,Ent_ACT_KILLZONE_notify,"void notify__16Ent_ACT_KILLZONEFP9CharacterPff(Ent_ACT_KILLZONE *order, Character *target, f32 *time, f32 weight)",clean
-801d9bc8,Ent_ACT_KILLZONE_Think,void Ent_ACT_KILLZONE_Think(Ent_ACT_KILLZONE *order),clean
-801d9d20,Ent_ACT_KILLZONE_OnEnter,void Ent_ACT_KILLZONE_OnEnter(Ent_ACT_KILLZONE *order),clean
-801d9e4c,Ent_ACT_KILLZONE_OnLeave,void Ent_ACT_KILLZONE_OnLeave(Ent_ACT_KILLZONE *o),clean
+801d9bc8,Ent_ACT_KILLZONE_Think,void Think__16Ent_ACT_KILLZONEFv(Ent_ACT_KILLZONE *order),clean
+801d9d20,Ent_ACT_KILLZONE_OnEnter,void OnEnter__16Ent_ACT_KILLZONEFP15EntityInterface(Ent_ACT_KILLZONE *order),clean
+801d9e4c,Ent_ACT_KILLZONE_OnLeave,void OnLeave__16Ent_ACT_KILLZONEFP15EntityInterfaceP14CharacterOrder(Ent_ACT_KILLZONE *o),clean
 801d9eb0,EntLoad_ACT_FIRE_ONE_ARROW_helper1,"void EntLoad_ACT_FIRE_ONE_ARROW_helper1(Ent_ACT_FIRE_ONE_ARROW *order, int target_id)",clean
 801d9eb8,Ent_ACT_FIRE_ONE_ARROW_resolve,void Ent_ACT_FIRE_ONE_ARROW_resolve(Ent_ACT_FIRE_ONE_ARROW *order),clean
 801d9ef4,Ent_ACT_FIRE_ONE_ARROW_Think,void Ent_ACT_FIRE_ONE_ARROW_Think(Ent_ACT_FIRE_ONE_ARROW *order),clean
 801d9f38,Ent_ACT_FIRE_ONE_ARROW_think_axe,void Ent_ACT_FIRE_ONE_ARROW_think_axe(Ent_ACT_FIRE_ONE_ARROW *order),clean
 801da028,Ent_ACT_FIRE_ONE_ARROW_think_archer,void Ent_ACT_FIRE_ONE_ARROW_think_archer(Ent_ACT_FIRE_ONE_ARROW *order),clean
-801da38c,Ent_ACT_KILLZONE_ResetState,void Ent_ACT_KILLZONE_ResetState(void),clean
+801da38c,Ent_ACT_KILLZONE_ResetState,void ResetState__16Ent_ACT_KILLZONEFv(void),clean
 801da390,Ent_ACT_KILLZONE_target_uid,int target_uid__16Ent_ACT_KILLZONEFv(Ent_ACT_KILLZONE *self),clean
 801da398,Ent_ACT_KILLZONE_target_mode,int target_mode__16Ent_ACT_KILLZONEFv(Ent_ACT_KILLZONE *self),clean
 801da3a0,Actbc_StreamedAnim_ctor,"O *__ct__18Actbc_StreamedAnimFP9CharacterPvi(O *o, A *a, void *c, int d)",clean
@@ -2389,7 +2398,7 @@ addr,name,signature,cls
 801e1a60,CrassusTacticalModule_pick_order,EntityInterface *CrassusTacticalModule_pick_order(CrassusTacticalModule *m),clean
 801e1bf0,InfernusMeleeModule_reset,void InfernusMeleeModule_reset(void),clean
 801e1bf4,InfernusMeleeModule_stop,void InfernusMeleeModule_stop(void),clean
-801e1bf8,InfernusMeleeModule_on_mode_changed,void InfernusMeleeModule_on_mode_changed(InfernusMeleeModule *m),clean
+801e1bf8,InfernusMeleeModule_on_mode_changed,void OnBattleModeChanged__19InfernusMeleeModuleFv(InfernusMeleeModule *m),clean
 801e1c5c,InfernusMeleeModule_update,void InfernusMeleeModule_update(InfernusMeleeModule *m),clean
 801e2098,InfernusMeleeModule_act,void InfernusMeleeModule_act(InfernusMeleeModule *m),clean
 801e2230,InfernusMeleeModule_set_state,"void InfernusMeleeModule_set_state(InfernusMeleeModule *m, int state)",clean
@@ -2612,7 +2621,7 @@ addr,name,signature,cls
 801f0ad8,Formation_update_grid,s32 Formation_update_grid(Formation *formation),clean
 801f0b34,Formation_place_grid_a,int Formation_place_grid_a(O *o),clean
 801f0d20,Formation_place_grid_b,int Formation_place_grid_b(O *o),clean
-801f0f0c,Formation_update_scattered,u8 Formation_update_scattered(O *o),clean
+801f0f0c,Formation_update_scattered,int Formation_update_scattered(O *o),clean
 801f1050,Formation_is_settled,u8 Formation_is_settled(Formation *formation),clean
 801f11b0,LeashEye_ctor,CameraOrbit *__ct__8LeashEyeFv(CameraOrbit *o),clean
 801f12e0,LeashEye_Reset,"void LeashEye_Reset(CameraOrbit *o, void *a, const P *p, f32 t)",clean
@@ -2777,8 +2786,8 @@ addr,name,signature,cls
 801fac28,FireEffects_boost,"void FireEffects_boost(ItemKind *self, int index, int frames, f32 value)",clean
 801fac44,Fire_start_v2,"void Fire_start_v2(O *o, const V4 *v, void *shape, int look, V4 *follow)",clean
 801fad70,Fire_start_at,"void Fire_start_at(O *o, const V4 *v, void *shape, int look, V4 *newest)",clean
-801fae70,FireEffects_update,"void FireEffects_update(List *l, void *arg, f32 dt)",clean
-801fafcc,Fire_update,"u8 Fire_update(O *o, void *arg, f32 f)",clean
+801fae70,FireEffects_update,"void FireEffects_update(List *l, u8 arg, f32 dt)",clean
+801fafcc,Fire_update,"u8 Fire_update(O *o, u8 arg, f32 f)",clean
 801fb6a0,FireParticle_move,"int FireParticle_move(P *p, V3 *v, short n, Buf *b, u8 flag, float dt, float sc)",clean
 801fb98c,FireParticle_update_animated,"u8 FireParticle_update_animated(G2c *o, const Vec3 *p, Tex *tex, u8 active, f32 a, f32 b)",clean
 801fceb0,Vec4Array_Free,void Free__9Vec4ArrayFv(Buffer *b),clean
@@ -2814,7 +2823,7 @@ addr,name,signature,cls
 801fe60c,Spark_init_sprites,"void Spark_init_sprites(O *o, int a, B *b, const C *c)",clean
 801fe7d4,SparkEffects_spawn,"Effect SparkEffects_spawn(SparkEffects *self, const void *pos, int kind, const void *dir)",clean
 801fe890,Spark_start,"void Spark_start(Emitter *e, const Vec4 *pos, const Desc *desc, const Vec4 *dir)",clean
-801fe8c4,Spark_update,"u8 Spark_update(Pack *p, int *cnt, int unused, f32 dt)",clean
+801fe8c4,Spark_update,"int Spark_update(Pack *p, int *cnt, int unused, f32 dt)",clean
 801fea90,Spark_emit,"void Spark_emit(Emitter *o, int k)",clean
 801ff21c,Spark_clear_particles,void Spark_clear_particles(Pack *p),clean
 801ff328,SparkParticle_start,"void SparkParticle_start(O *o, const V3 *a, const V3 *b, const C4 *c, int w, char *x)",clean
