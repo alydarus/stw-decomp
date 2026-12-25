@@ -50,7 +50,7 @@ struct Character {
     float walkStartDelay;
     float locomotionSpeed;
     float attackSpeed;
-    float blockDangerRange;
+    float blockDangerRangeSq;
     float goreCloud;
     float goreSpurt;
     u8 goreRed;
@@ -80,7 +80,7 @@ struct Character {
     u8 missileSkill;
     u8 missileDamage;
     u8 missileDefence;
-    u8 missileRof;
+    u8 missileIntervalTenths;
     u8 armourValue;
     u8 flankingType;
     u8 secondaryFlankingType;
@@ -91,7 +91,7 @@ struct Character {
     u8 preferedTimeInMelee;
     u8 idealMinAttackers;
     u8 effectiveAttackerNum;
-    u8 attackSelectionNumFrames;
+    u8 attackChecksPerFrame;
     u8 experience;
     u8 unblockableAttacks : 2;
     u8 explosive : 2;
@@ -403,8 +403,8 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
             break;
         }
         case BLOCK_DANGER_RANGE: {
-            c->blockDangerRange = ReadFloat(file);
-            c->blockDangerRange = c->blockDangerRange * c->blockDangerRange;
+            c->blockDangerRangeSq = ReadFloat(file);
+            c->blockDangerRangeSq = c->blockDangerRangeSq * c->blockDangerRangeSq;
             c->valuesRead++;
             break;
         }
@@ -465,7 +465,7 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
             break;
         }
         case MISSILE_ROF: {
-            c->missileRof = (char)(int)(10.0f * ReadFloat(file));
+            c->missileIntervalTenths = (char)(int)(10.0f * ReadFloat(file));
             c->valuesRead++;
             break;
         }
@@ -491,9 +491,9 @@ void BattleConsts_ReadCharacter(Character *c, short kind, File *file) {
         }
         case ATTACK_SELECTION_NUM_FRAMES: {
             c->valuesRead++;
-            c->attackSelectionNumFrames = 9 - ReadInt(file);
-            if (c->attackSelectionNumFrames < 1) c->attackSelectionNumFrames = 1;
-            else if (c->attackSelectionNumFrames > 8) c->attackSelectionNumFrames = 8;
+            c->attackChecksPerFrame = 9 - ReadInt(file);
+            if (c->attackChecksPerFrame < 1) c->attackChecksPerFrame = 1;
+            else if (c->attackChecksPerFrame > 8) c->attackChecksPerFrame = 8;
             break;
         }
         case EXPERIENCE: {
@@ -739,7 +739,7 @@ SAME_LAYOUT(Character, AT(Character, outerMeleeDist, Shared_BattleStats, outer_m
     AT(Character, zTargetSpeed, Shared_BattleStats, z_target_speed) && AT(Character, targetAngularVelocity, Shared_BattleStats, target_angular_velocity) && AT(Character, rumpVulnerability, Shared_BattleStats, rump_vulnerability) &&
     AT(Character, minImpactTimeDiff, Shared_BattleStats, min_impact_time_diff) && AT(Character, minAgressionDist, Shared_BattleStats, min_agression_dist) && AT(Character, agressionDistRange, Shared_BattleStats, agression_dist_range) &&
     AT(Character, walkStartDelay, Shared_BattleStats, walk_start_delay) && AT(Character, locomotionSpeed, Shared_BattleStats, locomotion_speed) && AT(Character, attackSpeed, Shared_BattleStats, attack_speed) &&
-    AT(Character, blockDangerRange, Shared_BattleStats, block_danger_range) && AT(Character, goreCloud, Shared_BattleStats, gore_cloud) && AT(Character, goreSpurt, Shared_BattleStats, gore_spurt) &&
+    AT(Character, blockDangerRangeSq, Shared_BattleStats, block_danger_range_sq) && AT(Character, goreCloud, Shared_BattleStats, gore_cloud) && AT(Character, goreSpurt, Shared_BattleStats, gore_spurt) &&
     AT(Character, goreRed, Shared_BattleStats, gore_colour_r) && AT(Character, goreGreen, Shared_BattleStats, gore_colour_g) && AT(Character, goreBlue, Shared_BattleStats, gore_colour_b) &&
     AT(Character, impactLevel, Shared_BattleStats, impact_level_remap) && AT(Character, maxHealth, Shared_BattleStats, max_health) && AT(Character, maxShieldStrength, Shared_BattleStats, max_shield_strength) &&
     AT(Character, deathDropPickup, Shared_BattleStats, death_drop_pickup_type) && AT(Character, deathDropChance, Shared_BattleStats, death_drop_pickup_chance) && AT(Character, deathDropCount, Shared_BattleStats, death_drop_pickup_count) &&
@@ -748,10 +748,10 @@ SAME_LAYOUT(Character, AT(Character, outerMeleeDist, Shared_BattleStats, outer_m
     AT(Character, tauntInterval, Shared_BattleStats, taunt_interval) && AT(Character, blockSkill, Shared_BattleStats, block_skill) && AT(Character, totallyMulleredBlockCount, Shared_BattleStats, totally_mullered_block_count) &&
     AT(Character, blockUpTime, Shared_BattleStats, block_up_time) && AT(Character, arrowBlockSkill, Shared_BattleStats, arrow_block_skill) && AT(Character, arrowDodgeSkill, Shared_BattleStats, arrow_dodge_skill) &&
     AT(Character, defaultBattleMode, Shared_BattleStats, default_battle_mode) && AT(Character, dodgeSkill, Shared_BattleStats, dodge_skill) && AT(Character, missileSkill, Shared_BattleStats, missile_skill) &&
-    AT(Character, missileDamage, Shared_BattleStats, missile_damage) && AT(Character, missileDefence, Shared_BattleStats, missile_defence) && AT(Character, missileRof, Shared_BattleStats, missile_rof) &&
+    AT(Character, missileDamage, Shared_BattleStats, missile_damage) && AT(Character, missileDefence, Shared_BattleStats, missile_defence) && AT(Character, missileIntervalTenths, Shared_BattleStats, missile_interval_tenths) &&
     AT(Character, armourValue, Shared_BattleStats, armour_value) && AT(Character, flankingType, Shared_BattleStats, flanking_type) && AT(Character, secondaryFlankingType, Shared_BattleStats, secondary_flanking_type) &&
     AT(Character, battlePriority, Shared_BattleStats, battle_priority) && AT(Character, commanderLevel, Shared_BattleStats, commander_level) && AT(Character, surroundingSkill, Shared_BattleStats, surrounding_skill) &&
     AT(Character, preferredPosRef, Shared_BattleStats, preferred_pos_ref) && AT(Character, preferedTimeInMelee, Shared_BattleStats, prefered_time_in_melee) && AT(Character, idealMinAttackers, Shared_BattleStats, ideal_min_attackers) &&
-    AT(Character, effectiveAttackerNum, Shared_BattleStats, effective_attacker_num) && AT(Character, attackSelectionNumFrames, Shared_BattleStats, attack_selection_num_frames) && AT(Character, experience, Shared_BattleStats, experience) &&
+    AT(Character, effectiveAttackerNum, Shared_BattleStats, effective_attacker_num) && AT(Character, attackChecksPerFrame, Shared_BattleStats, attack_checks_per_frame) && AT(Character, experience, Shared_BattleStats, experience) &&
     AFTER(Character, experience, Shared_BattleStats, flags77) && AT(Character, characterScale, Shared_BattleStats, character_scale) && AT(Character, valuesRead, Shared_BattleStats, keyword_count) &&
     AFTER(Character, valuesRead, Shared_BattleStats, flags82) && sizeof(Character) == sizeof(Shared_BattleStats));

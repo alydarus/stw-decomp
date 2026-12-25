@@ -1,5 +1,5 @@
 /* 8004f874 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Character_TakeWallImpactDamage */
-/* Field names: flags_77 (battlestats_generated.h); character_generated.h; spawner (80044474 stores the class 8032c0f4
+/* Field names: flags_77 (battlestats_generated.h); character_generated.h; spawn_point (80044474 stores the class 8032c0f4
    object that made the character). */
 //CPP
 #include "match/ctx.h"
@@ -159,7 +159,7 @@ int Character_TakeWallImpactDamage(Character *c, V3 *speed) {
                 CharacterNames_MakeName(D_803c1e58, buffer, c->char_type, c->uid);
                 name = buffer;
             }
-            HealthBars_QueueHit(sda_m7504->target, c->spawner, name, fn_80049518(c), c->health.stats->max_health, before, after);
+            HealthBars_QueueHit(sda_m7504->target, c->spawn_point, name, fn_80049518(c), c->health.stats->max_health, before, after);
         }
         Character_SpawnWallHitDust(c, speed);
     }

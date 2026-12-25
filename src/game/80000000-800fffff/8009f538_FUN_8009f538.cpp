@@ -24,7 +24,7 @@ inline void Tactics::SetType(u16 newType) {
     agression_dist = stats->min_agression_dist;
     if (stats->agression_dist_range) agression_dist += stats->agression_dist_range * Rng_float(&sda13_m6630);
     retaliate_level = stats->attack_interval_time;
-    attack_selection_frames = stats->attack_selection_num_frames;
+    attack_selection_frames = stats->attack_checks_per_frame;
 }
 void Tactics::SetTypeFromOwner() {
     int t = owner->char_type;

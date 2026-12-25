@@ -5,7 +5,7 @@
 /* Builds the combat modules of one character from its kind, in the character's own memory pool, and the first time
    prints how much pool each kind needs. The slots are named after the kind names: ITPM builds
    idle, tactical, positional and melee in this order; _B, _D and _R add block, dodge and ranged. A class built for one
-   kind only carries that name (fields in match/boss_modules.h); GIGANTES gives the Minotaur (model 9) its own. The loop counter is compared with plain numbers: compared with the
+   kind only carries that name (fields in match/boss_modules.h); GIGANTES gives the Minotaur (type 9) its own. The loop counter is compared with plain numbers: compared with the
    Kind constants the s8 counter is kept another way (the DOL extends it at the switch, 0x800e6898). */
 typedef unsigned char u8;
 typedef signed char s8;
@@ -25,9 +25,9 @@ enum Kind {
     NONE, ITPM, ITPM_R, ITPM_BD, ITPM_B, ITPM_BR, ASSASSIN, BERSERKER, GIGANTES, ZOMBIE, BEOWULF,
     CYCLOPS, POWER, PRIESTESS, CRASSUS, INFERNUS, SEJANUS, ARES, SAPPER, ARCHI, KIND_COUNT
 };
-struct CharacterType {
+struct BattleStats {
     char p0[0x59];
-    u8 kind;
+    u8 combat_module_set;
     char p5a[0x77 - 0x5a];
     u8 x77 : 2, big : 2, x77c : 4;
 };
@@ -44,9 +44,9 @@ inline void *operator new(size_t size, Pool &pool) { return fn_800e7eac(size, &p
 static inline u32 PoolSize(u32 size) { return AlignUp16(size); }
 struct Character {
     char p0[0xc4];
-    int model;
+    int char_type;
     char pc8[0x310 - 0xc8];
-    CharacterType *type;
+    BattleStats *stats;
     char p314[0x620 - 0x314];
     Pool pool;
 };
@@ -152,7 +152,7 @@ struct CombatManager {
     Module *mod_melee;
     Module *mod_special;
     Character *character;
-    int range;
+    int char_class;
     TargetModule *navigator;
     SteeringHelper *steering;
     void Build();
@@ -170,7 +170,7 @@ void CombatManager::Build() {
     u32 max;
     s8 i;
     const char *name;
-    switch (character->type->kind) {
+    switch (character->stats->combat_module_set) {
     case ITPM_BD:
         mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
         mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
@@ -218,7 +218,7 @@ void CombatManager::Build() {
         mod_special = new (character->pool) RangedModule(this, character, navigator, steering);
         break;
     case BERSERKER:
-        range = 0x24;
+        char_class = 0x24;
         mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
         mod_tactical = new (character->pool) TacticalModule(this, character, navigator, steering);
         mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
@@ -227,7 +227,7 @@ void CombatManager::Build() {
         mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
         break;
     case BEOWULF:
-        range = 0x24;
+        char_class = 0x24;
         mod_idle = new (character->pool) IdleModule(this, character, navigator, steering);
         mod_tactical = new (character->pool) BeowulfTacticalModule(this, character, navigator, steering);
         mod_positional = new (character->pool) PositionalModule(this, character, navigator, steering);
@@ -236,10 +236,10 @@ void CombatManager::Build() {
         mod_dodge = new (character->pool) DodgeModule(this, character, navigator, steering);
         break;
     case GIGANTES:
-        if (character->model == 9) {
+        if (character->char_type == 9) {
             mod_special = new (character->pool) MinotaurSpecialModule(this, character, navigator, steering);
         } else {
-            range = 0x2e;
+            char_class = 0x2e;
             mod_special = new (character->pool) GrabModule(this, character, navigator, steering);
             mod_melee = new (character->pool) MeleeModule(this, character, navigator, steering);
         }
@@ -465,7 +465,7 @@ void CombatManager::Build() {
         }
             if (i == 9) {    /* ZOMBIE */
                 sum += PoolSize(0x68);
-            } else if (character->type->big) {
+            } else if (character->stats->big) {
                 sum += PoolSize(0x88);
             } else {
                 sum += PoolSize(0x58);
@@ -499,7 +499,7 @@ void CombatManager::Build() {
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(CharacterType, AT(CharacterType, kind, Shared_BattleStats, combat_module_set) && AFTER(CharacterType, p5a, Shared_BattleStats, flags77));
-SAME_LAYOUT(Character, AT(Character, model, Shared_Character, char_type) && AT(Character, type, Shared_Character, health.stats) && AT(Character, pool, Shared_Character, pool));
-SAME_LAYOUT(CombatManager, AT(CombatManager, mod_positional, Shared_CombatManager, modules) && AT(CombatManager, character, Shared_CombatManager, owner) && AT(CombatManager, range, Shared_CombatManager, char_class) &&
+SAME_LAYOUT(BattleStats, AT(BattleStats, combat_module_set, Shared_BattleStats, combat_module_set) && AFTER(BattleStats, p5a, Shared_BattleStats, flags77));
+SAME_LAYOUT(Character, AT(Character, char_type, Shared_Character, char_type) && AT(Character, stats, Shared_Character, health.stats) && AT(Character, pool, Shared_Character, pool));
+SAME_LAYOUT(CombatManager, AT(CombatManager, mod_positional, Shared_CombatManager, modules) && AT(CombatManager, character, Shared_CombatManager, owner) && AT(CombatManager, char_class, Shared_CombatManager, char_class) &&
     AT(CombatManager, navigator, Shared_CombatManager, navigator) && AT(CombatManager, steering, Shared_CombatManager, steering));

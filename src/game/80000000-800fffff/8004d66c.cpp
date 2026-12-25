@@ -63,7 +63,7 @@ static inline void ShowHit(Character *hit, Character *by) {
 }
 static inline StatCounters *StatsOf(Character *c) { return &c->progress->score.counters; }
 /* a raging fighter cannot be hurt; the hit falls back on the other one */
-static inline bool RageTurnsHit(Character *self, Character *a) {
+static inline bool LightningTurnsHit(Character *self, Character *a) {
     if (self->power && PowerState_is_lightning_active(self->power)) {
         bool shielded = FB(a->flags5d0)->b20 || PowerModeRuns(a);
         if (!shielded) {
@@ -99,7 +99,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
     if (a) self->last_attacker_uid = a->uid;
     bool immune = FB(self->flags5d0)->b10 || self->health.mode == 2 || self->health.mode == 4 || FB(self->flags233)->b80;
     if (immune || FB(self->state30c)->b20) return;
-    if (RageTurnsHit(self, a)) {
+    if (LightningTurnsHit(self, a)) {
         FB(a->flags239)->b08 = 1;
         return;
     }

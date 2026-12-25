@@ -1,6 +1,6 @@
 /* 80067368 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntityManager_Load */
-/* Field names: deferring, in_tick, trigger_head, trigger_tail (80066f40 / 80066ff4: ring of waiting triggers);
-   first_free, loaded_count, type_count (80067368 (texts "entities", "entity types")); globals_name (8006af5c). */
+/* Field names: deferring, in_character_think, trigger_head, trigger_tail (80066f40 / 80066ff4: ring of waiting triggers);
+   first_free, loaded_count, record_type_count (80067368 (texts "entities", "entity types")); globals_name (8006af5c). */
 //CPP
 #include "match/ctx.h"
 
@@ -31,8 +31,8 @@ struct PackedFile {
 struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); char *p; };
 struct H { int x0; int end_offset; int records_offset; int data_offset; int names_offset; int entity_count; int x18, x1c; };    /* head of TEST.ENT, 0x20 bytes: where its three parts start */
 struct L { void *a; H *h; };
-struct O { char p0[8]; u8 x8; u8 x9; char pa[2]; int *xc; u32 count; char p14[4]; int *types; u32 type_count; char p20[0x30 - 0x20]; int loaded_count; int first_free; u32 *data; void *names;
-    char p40[0x3ec8 - 0x40]; int trigger_head; int trigger_tail; u8 deferring; u8 in_tick; char p3ed2[0x3eec - 0x3ed2]; int globals_name; char p3ef0[0x3f38 - 0x3ef0]; void *state; char p3f3c[0x3f4c - 0x3f3c]; int first_zone; };
+struct O { char p0[8]; u8 x8; u8 x9; char pa[2]; int *xc; u32 count; char p14[4]; int *types; u32 record_type_count; char p20[0x30 - 0x20]; int loaded_count; int first_free; u32 *data; void *names;
+    char p40[0x3ec8 - 0x40]; int trigger_head; int trigger_tail; u8 deferring; u8 in_character_think; char p3ed2[0x3eec - 0x3ed2]; int globals_name; char p3ef0[0x3f38 - 0x3ef0]; void *state; char p3f3c[0x3f4c - 0x3f3c]; int first_zone; };
 extern "C" {
 extern char D_802edc2c[];
 extern char D_80316e10[];
@@ -112,7 +112,7 @@ extern "C" void EntityManager_Load(O *o) {
     o->trigger_tail = 0;
     o->trigger_head = 0;
     o->deferring = 0;
-    o->in_tick = 0;
+    o->in_character_think = 0;
     o->x8 = 0;
     o->first_zone = 0;
     o->globals_name = 0;
@@ -156,7 +156,7 @@ extern "C" void EntityManager_Load(O *o) {
     sda_m6030 = 0;
     sda_m6ffc = 0;
     EntityTypes_alloc(&o->types, h->entity_count, "entity types");
-    for (i = 0; i < o->type_count; i++) o->types[i] = sda_m7f1c;
+    for (i = 0; i < o->record_type_count; i++) o->types[i] = sda_m7f1c;
     l.a = p1;
     l.h = h;
     EntityManager_LoadPassOne(o, &l);

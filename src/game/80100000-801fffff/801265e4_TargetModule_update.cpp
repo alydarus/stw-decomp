@@ -121,7 +121,7 @@ void TargetModule_update(TargetModule *o);
 }
 
 /* as in 8012ab24 */
-static inline Character *getTarget(Character *p) { return p->health.rival; }
+static inline Character *getTarget(Character *p) { return p->health.farthest_attacker; }
 static inline int Round(float q) {
     if (q >= 0.0f) return (int)(0.5f + q);
     return (int)(q - 0.5f);
@@ -163,7 +163,7 @@ static inline void DropTarget(TargetModule *o) {
         t->health.flags120.b1 = t->health.attacker_num_sum >= t->health.stats->ideal_min_attackers * 2;
         o->flags74.b6 = 1;
         o->scan_timer = 0.0f;
-        if (getTarget(o->target) == o->owner) o->target->health.rival = 0;
+        if (getTarget(o->target) == o->owner) o->target->health.farthest_attacker = 0;
     }
     o->flags74.b0 = 1;
     o->prev_target = o->target;

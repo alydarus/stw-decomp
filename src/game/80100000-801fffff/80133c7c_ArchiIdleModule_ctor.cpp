@@ -1,4 +1,4 @@
-/* PositionalModule_or_unknown_ctor @ 80133c7c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
+/* ArchiIdleModule_ctor @ 80133c7c EXACT GC/2.7 -O4,s -str pool -relax_pointers (N2 hand)  */
 struct TargetModule;
 struct SteeringHelper;
 struct CombatManager;

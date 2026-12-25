@@ -10,7 +10,7 @@ typedef unsigned int u32;
 struct Order { virtual char *name(); };
 /* Ent_CHARACTER, names as in 80172270 */
 struct P { char p0[4]; u16 x4; char p6[0x14 - 6]; char pos[0x70 - 0x14]; u8 alliance_group; char p71[7]; unsigned int spawn_trigger; void *spawner; struct { char p[0x1c]; int type; } *info; Character *actor; Order **orders; char p8c[4]; s8 order_count; };
-struct A { char p0[0x1c]; u8 active; char p1d[3]; u32 max_alive; u32 total_limit; u32 max_tries; u32 delay; char p30[0x38 - 0x30]; unsigned int trigger; char p3c[0x44 - 0x3c]; P **entities; char p48[4]; u8 *states; u32 state_count; u32 alive_count; u32 spawned_total; u32 tries; u32 timer; };
+struct A { char p0[0x1c]; u8 active; char p1d[3]; u32 max_alive; u32 total_limit; u32 max_tries; u32 delay_ticks; char p30[0x38 - 0x30]; unsigned int trigger; char p3c[0x44 - 0x3c]; P **entities; char p48[4]; u8 *states; u32 state_count; u32 alive_count; u32 spawned_total; u32 tries; u32 timer; };
 extern "C" {
 extern char D_80358f58[];
 extern char D_8035b330[];
@@ -89,7 +89,7 @@ extern "C" void Ent_SPAWNER_Think(A *a) {
     if (!Entity_is_enabled_with_parents(a)) return;
     if (a->timer) a->timer--;
     while (a->timer == 0) {
-        a->timer = a->delay;
+        a->timer = a->delay_ticks;
         spawn(a);
         a->tries++;
         if (a->tries == a->max_tries) {

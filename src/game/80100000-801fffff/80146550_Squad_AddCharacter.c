@@ -11,7 +11,7 @@ typedef struct Crowd {
     u32 key;
     int index;
     u16 count;
-    u16 maxCount;
+    u16 peak_member_count;
 } Crowd;
 
 typedef struct GroupLink {
@@ -41,6 +41,6 @@ void Squad_AddCharacter(Crowd *group, Character *item, int unused)
         GroupLink_LinkAfter(&(*(GroupLink *)&item->chain_self), group->first);
 
     group->count++;
-    if (group->maxCount < group->count)
-        group->maxCount = group->count;
+    if (group->peak_member_count < group->count)
+        group->peak_member_count = group->count;
 }

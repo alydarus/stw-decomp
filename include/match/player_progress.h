@@ -66,7 +66,7 @@ typedef struct PlayerProgress {
     char p2[2];
     f32 heading;            /* 0x4 of the stick (8002add4) */
     f32 timers[7];
-    u8 counting;            /* 80055858 */
+    u8 vip_expiry_running;  /* timers[6] runs down (80055858), started by 80047100 */
     char p25[3];
     int x28;
     unsigned int arrows;    /* 0x2c */

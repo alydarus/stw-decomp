@@ -58,7 +58,7 @@ void TargetModule_update_goal(TargetModule *g) {
         }
         g->goalDistance = goalDistance;
         g->actor->health.dist_sq = distance;
-        if (g->actor->health.flags42.b4 && distance > Tactics_GetFarthestDistSq(&g->target->health)) g->target->health.rival = g->actor;
+        if (g->actor->health.flags42.b4 && distance > Tactics_GetFarthestDistSq(&g->target->health)) g->target->health.farthest_attacker = g->actor;
     }
     if (g->alarmed) {
         g->alarmTime += g->clock->frame_time;

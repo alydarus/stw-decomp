@@ -122,7 +122,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     char txt[0x100];
     char *p;
     u32 n;
-    int lang;
+    int materialBase;
     u8 ok;
     if (Sections_GetCurrent(D_80361984)) scpy(name, Sections_GetCurrent(D_80361984) + 0x24);
     else scpy(name, &D_802ec9e0[0x1ab]);    /* "" */
@@ -157,9 +157,9 @@ extern "C" void ModelDatabase_Load(M *m) {
         strcat(path, e2);
     }
     sprintf(txt, &D_802ec9e0[0x2c6], D_8031bc8c[D_80361bf8[0]]);    /* "DATA\TEXT\%s" */
-    lang = Renderer_LoadMaterials(D_80365d8c, path, name, txt, 0);
+    materialBase = Renderer_LoadMaterials(D_80365d8c, path, name, txt, 0);
     Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x2d3]);    /* "after loading MODELS.MTL" */
-    ModelDatabase_LoadStaticModels(m->staticModels, lang);
+    ModelDatabase_LoadStaticModels(m->staticModels, materialBase);
     Mark__7LoadLogFPCc(D_803d843c, &D_802ec9e0[0x2ec]);    /* "after loading MODELS.BIN" */
     {
         char e3[12] = "\\MODELS.STL";

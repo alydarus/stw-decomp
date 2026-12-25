@@ -1,4 +1,4 @@
-/* ActiveCharacters_UpdateSpawnedThisFrame @ 8005cf8c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build)
+/* ActiveCharacters_UpdatePostUpdateSpawns @ 8005cf8c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; from the DOL and the Xbox build)
    Clean rewrite of a machine-tuned match. Xbox partner 0x8e7e0 (method of the pool): three passes over the
      ordered index list (+0x14, count +0x1c) into the 0xea0-byte entities (+8); the first clears bit 0 of +0x233
      and both reload the entity base (+8) before each call, as the GC does (8005cfd0).
@@ -22,20 +22,20 @@ template <class T> struct Vec {
 struct Pool {
     char p0[8];
     Vec<Character> ents;
-    Vec<int> order;
+    Vec<int> spawned_in_post_update;
 };
 
 extern "C" void Character_UpdatePhysics(Character *o);
 extern "C" void Character_ResolveWorldCollision(Character *o);
 extern "C" void PostUpdate__9CharacterFv(Character *o);
 
-extern "C" void ActiveCharacters_UpdateSpawnedThisFrame(Pool *p) {
+extern "C" void ActiveCharacters_UpdatePostUpdateSpawns(Pool *p) {
     int i, j, n;
-    for (i = 0; i < p->order.count; i++) {
-        int k = p->order[i];
+    for (i = 0; i < p->spawned_in_post_update.count; i++) {
+        int k = p->spawned_in_post_update[i];
         ((O &)p->ents[k]).clear_b0();
         Character_UpdatePhysics(&p->ents[k]);
     }
-    for (j = 0; j < p->order.count; j++) Character_ResolveWorldCollision(&p->ents[p->order[j]]);
-    for (n = 0; n < p->order.count; n++) PostUpdate__9CharacterFv(&p->ents[p->order[n]]);
+    for (j = 0; j < p->spawned_in_post_update.count; j++) Character_ResolveWorldCollision(&p->ents[p->spawned_in_post_update[j]]);
+    for (n = 0; n < p->spawned_in_post_update.count; n++) PostUpdate__9CharacterFv(&p->ents[p->spawned_in_post_update[n]]);
 }

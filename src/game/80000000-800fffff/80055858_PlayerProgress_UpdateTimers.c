@@ -2,10 +2,10 @@
    timers: 80055720 restores and 80055820 saves the first six floats at progress +0x08, this function counts them down.
    [0] flaming arrows, [1] rage pickup, [2] invisible: debug menu texts at 8031d160 (80055d08, 80055cd4, 80055c1c).
    now, step: 8005cc1c. bar: Hud +0xd0, as in 800501d0.
-   counting: timers[6] only runs down while this byte is set. */
+   vip_expiry_running: timers[6] only runs down while this byte is set. */
 #include "match/ctx.h"
 typedef unsigned char u8;
-typedef struct PlayerProgress { char p0[8]; float timers[7]; u8 counting; } PlayerProgress;
+typedef struct PlayerProgress { char p0[8]; float timers[7]; u8 vip_expiry_running; } PlayerProgress;
 typedef struct Clock { float now, step, x8; } Clock;
 typedef struct Hud { char p0[0xd0]; char bar[0x214]; } Hud;
 extern void *D_804575a0[];
@@ -59,5 +59,5 @@ void PlayerProgress_UpdateTimers(PlayerProgress *o) {
         else Character_KillNearbyEnemies(sda_m7708);
         RingTimer_Set(sda_m7504->bar, 5, o->timers[5], 15.0f);
     }
-    if (o->counting && o->timers[6] >= 0.0f) o->timers[6] -= D_80360434.step;
+    if (o->vip_expiry_running && o->timers[6] >= 0.0f) o->timers[6] -= D_80360434.step;
 }

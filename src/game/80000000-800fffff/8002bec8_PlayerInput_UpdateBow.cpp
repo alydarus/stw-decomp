@@ -21,9 +21,9 @@ typedef struct Ctl {
     Input *input;
     Bits8 f5c;
     char p5d[0x60 - 0x5d];
-    f32 aim_time;
+    f32 heading;
     char p64[0x77 - 0x64];
-    u8 locked;
+    u8 power_armed;
     char p78[0xc8 - 0x78];
     Target *targets[5];
 } Ctl;
@@ -65,7 +65,7 @@ static inline u8 pressed_a(Pad **p)
     }
     return r;
 }
-static inline u8 pressed_c(Pad **p)
+static inline u8 pressed_b(Pad **p)
 {
     u8 r;
     if ((*p)->x4 >= 0) {
@@ -83,7 +83,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
     if (PowerState_is_lightning_active(s->owner->power)) return 0;
     if (Pad_BowButtonHeld(*s->input->pad->x0) && (s16)s->owner->progress->arrows) {
         Character *e = s->owner;
-        u8 rage;
+        u8 meter_shot_ready;
         u8 found;
         u8 n;
         ActivitySlot *act = &e->activity;
@@ -92,8 +92,8 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                 fn_80021cc4(act);
                 s->f5c.b0 = 1;
             } else {
-                rage = 0;
-                if (Pad_MeterAttackTriggerHeld(*s->input->pad->x0) && PowerState_is_meter_over_threshold(s->owner->power)) rage = 1;
+                meter_shot_ready = 0;
+                if (Pad_MeterAttackTriggerHeld(*s->input->pad->x0) && PowerState_is_meter_over_threshold(s->owner->power)) meter_shot_ready = 1;
                 if (pressed_a(&s->input->pad)) {
                     Target *t = Character_GetAimTarget(s->owner);
                     found = 0;
@@ -101,9 +101,9 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                         found = 1;
                         s->targets[0] = t;
                     }
-                    if (s->locked) {
+                    if (s->power_armed) {
                         Activities_StartBowFire55(&s->owner->activity, s->targets, found, 1);
-                    } else if (rage) {
+                    } else if (meter_shot_ready) {
                         PowerMeter_lock_and_clear(s->owner->power);
                         Activities_StartBowFire57(&s->owner->activity, s->targets, found, 5);
                         PowerMeter_unlock(s->owner->power);
@@ -111,7 +111,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                         Activities_StartBowFire53(&s->owner->activity, s->targets, found, 1);
                     }
                     return 1;
-                } else if (pressed_c(&s->input->pad)) {
+                } else if (pressed_b(&s->input->pad)) {
                     int i;
                     int v;
                     n = 5;
@@ -119,7 +119,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                     e = s->owner;
                     v = (s16)e->progress->arrows;
                     if ((u32)v < 5) n = v;
-                    if (s->locked) {
+                    if (s->power_armed) {
                         Target *t = Character_GetAimTarget(e);
                         found = 0;
                         if (t) {
@@ -132,7 +132,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                         u8 out;
                         at = e->pos;
                         Grid_FindEnemiesInCone(sda_m7538, &at, s->targets, &out, n, s->owner, 25.0f);
-                        if (rage) {
+                        if (meter_shot_ready) {
                             PowerMeter_lock_and_clear(s->owner->power);
                             Activities_StartBowFire58(&s->owner->activity, s->targets, out, n);
                             PowerMeter_unlock(s->owner->power);
@@ -143,7 +143,7 @@ extern "C" u8 PlayerInput_UpdateBow(Ctl *s)
                     return 1;
                 } else if (s->input->held) {
                     PlayerProgress_FlagArrowEffect(s->owner->progress);
-                    Activities_StartBowMove(&s->owner->activity, 0, s->aim_time);
+                    Activities_StartBowMove(&s->owner->activity, 0, s->heading);
                     return 1;
                 } else {
                     ActivitySlot *a = &s->owner->activity;

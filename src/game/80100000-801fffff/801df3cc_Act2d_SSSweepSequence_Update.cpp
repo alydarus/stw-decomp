@@ -31,7 +31,7 @@ typedef struct Act2d_SSSweepSequence {
 
 extern "C" {
 void CombatActivity_SetState5(Act2d_SSSweepSequence *);
-void CombatActivity_FollowTarget(Act2d_SSSweepSequence *);
+void CombatActivity_AimAndStepToTarget(Act2d_SSSweepSequence *);
 void CombatActivity_SetState3(Act2d_SSSweepSequence *);
 void CombatActivity_SetState4(Act2d_SSSweepSequence *);
 void CombatActivity_PlaySwingSound(Act2d_SSSweepSequence *);
@@ -59,7 +59,7 @@ extern "C" void Act2d_SSSweepSequence_Update(Act2d_SSSweepSequence *attack)
     case 2:
         CombatActivity_StartWeaponTrail(attack);
         if (attack->swing) {
-            CombatActivity_FollowTarget(attack);
+            CombatActivity_AimAndStepToTarget(attack);
         }
         if (move->meta.impact.type == 1 && attack->base.owner->anim.time >= 0.05f * (f32)move->meta.impact.start_pain) {
             CombatActivity_SetState3(attack);
@@ -69,7 +69,7 @@ extern "C" void Act2d_SSSweepSequence_Update(Act2d_SSSweepSequence *attack)
     case 3:
         if (move->meta.impact.type == 1) {
             if (attack->swing && attack->base.flags.half.f6 == 3) {
-                CombatActivity_FollowTarget(attack);
+                CombatActivity_AimAndStepToTarget(attack);
             }
             Act2d_SSSweepSequence_test_hits(attack);
             if (attack->base.owner->anim.time >= move->meta.impact.impact_time) {

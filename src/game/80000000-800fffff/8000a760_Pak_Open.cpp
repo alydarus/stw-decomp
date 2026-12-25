@@ -31,7 +31,7 @@ inline void operator delete(void *p) { Memory_Free(p); }
 inline void operator delete[](void *p) { Memory_Free(p); }
 /* the name a file is looked up by; converts to the text it points to (out of line copy: 0x8000d750) */
 struct Key { const char *text; Key() {} Key(const char *t) : text(t) {} operator const char *() const { return text; } };
-struct Where { u32 offset, size; Where() {} Where(u32 o, u32 s) : offset(o), size(s) {} };
+struct Where { u32 offset, end; Where() {} Where(u32 o, u32 e) : offset(o), end(e) {} };
 struct Entry { Key key; Where where; };
 extern "C" void OwnedBuffer_dtor(Entry **table);    /* frees the table */
 /* hash map; the destructor has the same shape as the one at 0x801008bc */

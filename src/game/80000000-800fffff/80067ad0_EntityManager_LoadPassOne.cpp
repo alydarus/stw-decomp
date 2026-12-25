@@ -255,7 +255,7 @@ struct Cell { char p[0x110]; };
 extern Cell (*sda13_m7538)[40];
 struct BF { u8 a : 1, b : 1, c : 6; };
 struct Ent { char p0[4]; u16 x4; u16 x6; char p8[4]; u32 xc; u16 set_control_id; BF f12; };
-struct Hdr { char p[0x14]; u32 n; char p18[4]; int reserved_count; };
+struct Hdr { char p[0x14]; u32 n; char p18[4]; int body_pool_size; };
 struct Src { int *data; Hdr *hdr; };
 struct O { char p0[8]; u8 x8; char p9[3]; Ent **xc; char p10[8]; int *types; char p1c[4]; char ladder_handles[8]; char pf_linkers[8]; char p30[0x3ee4 - 0x30]; void *pickup_manager; char p3ee8[0x3f3c - 0x3ee8]; char scripted_masters[8]; char masters[8]; };
 struct Vec {
@@ -298,7 +298,7 @@ extern "C" void EntityManager_LoadPassOne(O *p, Src *s)
     ctx.m1 = -1;
     ctx.ladders = 0; ctx.linkers = 0; ctx.x250 = 0; ctx.checkpoints = 0; ctx.x258 = 0;
     ctx.squads = 0; ctx.smasters = 0; ctx.masters = 0; ctx.x268 = 0; ctx.x26c = 0;
-    ctx.x2a8 = s->hdr->reserved_count;
+    ctx.x2a8 = s->hdr->body_pool_size;
     ctx.box.init(w);
     ctx.c[0] = 0xff; ctx.c[1] = 0; ctx.c[2] = 0xff; ctx.c[3] = 0xff; ctx.c[4] = 0;
     ctx.c[5] = 0xff; ctx.c[6] = 0; ctx.c[7] = 0; ctx.c[8] = 0; ctx.c[9] = 0;
@@ -534,7 +534,7 @@ extern "C" void EntityManager_LoadPassOne(O *p, Src *s)
             if (d0[i] + d1[i] != 0) cnt++;
         }
         k = 0;
-        x = s->hdr->reserved_count;
+        x = s->hdr->body_pool_size;
         for (u32 i = 0; i < 0x55; i++) {
             int n = ctx.v0.data[i] + ctx.v1.data[i];
             if (n != 0) {

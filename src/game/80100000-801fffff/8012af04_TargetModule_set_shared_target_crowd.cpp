@@ -3,7 +3,7 @@
 /* battle stats fields named from include/include/battlestats_generated.h (record pointed to by character +0x310, health_generated.h) */
 #include "match/ctx.h"
 
-/* Changes the target number v of o->time_since_clash, letting go of the current opponent (o->x2c) first: release() is 80126404. Rival() and its use are those of the exact siblings 801271a0 and 80128000. */
+/* Changes the target number v of o->time_since_clash, letting go of the current opponent (o->x2c) first: release() is 80126404. FarthestAttacker() and its use are those of the exact siblings 801271a0 and 80128000. */
 typedef struct 
 {
   u8 b0 : 1;
@@ -38,10 +38,10 @@ typedef struct Ch
   F8 f430;
   char p431[3];
   u32 attacker_num_sum;
-  struct Pa *rival;
+  struct Pa *farthest_attacker;
   char p43c[0x520 - 0x43c];
   Cnt *crowd;
-  struct Pa *Rival() const { return rival; }
+  struct Pa *FarthestAttacker() const { return farthest_attacker; }
 } Ch;
 typedef struct Pa
 {
@@ -87,7 +87,7 @@ static inline void release(O *o)
         h->f430.b1 = h->attacker_num_sum >= h->stats->ideal_min_attackers * 2;
         o->f74.b6 = 1;
         o->scan_timer = 0.0f;
-        if (o->target->Rival() == o->owner) o->target->rival = 0;
+        if (o->target->FarthestAttacker() == o->owner) o->target->farthest_attacker = 0;
     }
     o->f74.b0 = 1;
     o->prev_target = o->target;
@@ -105,5 +105,5 @@ extern "C" void TargetModule_set_shared_target_crowd(O *o, u32 v, s32 unused) {
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(St, AT(St, ideal_min_attackers, Shared_BattleStats, ideal_min_attackers) && AT(St, effective_attacker_num, Shared_BattleStats, effective_attacker_num));
 SAME_LAYOUT(Ch, AT(Ch, stats, Shared_Character, health.stats) && AT(Ch, f430, Shared_Character, health.flags120) && AT(Ch, attacker_num_sum, Shared_Character, health.attacker_num_sum) &&
-    AT(Ch, rival, Shared_Character, health.rival) && AT(Ch, crowd, Shared_Character, crowd));
+    AT(Ch, farthest_attacker, Shared_Character, health.farthest_attacker) && AT(Ch, crowd, Shared_Character, crowd));
 SAME_LAYOUT(Pa, AT(Pa, stats, Shared_Character, health.stats) && AT(Pa, crowd, Shared_Character, crowd));

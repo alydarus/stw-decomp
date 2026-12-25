@@ -26,13 +26,13 @@ extern float sda_m8000;
 struct Pool { char buf[0x81c]; int used;
     void *Alloc(int n) { int o = used; used += n; if (used >= 0x81c) { Debug_Printf("Fatal Error - out of character memory pool data: this character type needs at least %d\n", used); return 0; } return buf + o; } };
 inline void *operator new(size_t n, Pool *p) { return p->Alloc(n); }
-struct T6 { char p[0x6a]; signed char missile_rof; };
+struct T6 { char p[0x6a]; signed char missile_interval_tenths; };
 struct Character { char p[0x310]; T6 *stats; char q[0x620 - 0x314]; Pool pool; };
 struct Q;
 struct CombatManager { char p[0x10c]; Q *shooting; char q[0x128 - 0x110]; u8 c0:1, c1:1, c2:1, c3:1, c4:1, c5:1, c6:1, c7:1; };
 struct Q { int target; Character *owner; int shotCountdown; char pc[8]; u8 x14, useShotParam, x16;
     virtual ~Q(); int x1c;
-    Q(Character *w) { owner = w; target = 0; float f = 0.1f * (float)owner->stats->missile_rof; if (f > 0.0f) shotCountdown = Rng_int(&sda_m6630, (int)(sda_m8000 * f)) + 1; else shotCountdown = 0; useShotParam = 0; x14 = 0; x16 = 0; } };
+    Q(Character *w) { owner = w; target = 0; float f = 0.1f * (float)owner->stats->missile_interval_tenths; if (f > 0.0f) shotCountdown = Rng_int(&sda_m6630, (int)(sda_m8000 * f)) + 1; else shotCountdown = 0; useShotParam = 0; x14 = 0; x16 = 0; } };
 struct A_8031cd00 { virtual ~A_8031cd00(); int x4; A_8031cd00() {} };
 struct M { F update_cb; int late_update_cb; F run_cb, release_cb, reset_cb; int module_index; M() { update_cb = RangedModule_update_handler; late_update_cb = 0; run_cb = RangedModule_act_handler; release_cb = RangedModule_stop_handler; reset_cb = RangedModule_reset_handler; module_index = 0x16; } };
 struct B_8031ccf0 : A_8031cd00, M {
@@ -50,6 +50,6 @@ RangedModule::RangedModule(CombatManager *a, Character *b, TargetModule *c, Stee
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(Pool, AT(Pool, buf, Shared_ModulePool, data) && AT(Pool, used, Shared_ModulePool, used) && sizeof(Pool) == sizeof(Shared_ModulePool));
-SAME_LAYOUT(T6, AT(T6, missile_rof, Shared_BattleStats, missile_rof));
+SAME_LAYOUT(T6, AT(T6, missile_interval_tenths, Shared_BattleStats, missile_interval_tenths));
 SAME_LAYOUT(Character, AT(Character, stats, Shared_Character, health.stats) && AT(Character, pool, Shared_Character, pool));
 SAME_LAYOUT(CombatManager, AT(CombatManager, shooting, Shared_CombatManager, ranged_helper) && AFTER(CombatManager, q, Shared_CombatManager, flags128));

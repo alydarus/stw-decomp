@@ -56,7 +56,7 @@ int Shooting_update_axe_thrower(T *t, u8 flag) {
                                 }
                             }
                             Activities_StartAxeThrowRelease(&t->owner->activity.data, t->target, t->shotParam);
-                            q = 0.1f * (float)t->owner->health.stats->missile_rof;
+                            q = 0.1f * (float)t->owner->health.stats->missile_interval_tenths;
                             if (q > 0.0f) {
                                 t->shotCountdown = Rng_int(&sda_m6630, (int)(sda_m8000 * q)) + 1;
                             } else {

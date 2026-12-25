@@ -14,7 +14,7 @@ void MatrixBlock_StartClip(void *, void *);
 }
 /* functions of this file on the shared Character */
 struct CharacterFns : Character {
-    void Loop(int m, float r) {
+    void PlayClipBlended(int m, float r) {
         if (anim.flags.b0) ActorAnimView_CaptureBlendPose(&anim);
         anim.clip_id = m;
         anim.time = 0.0f;
@@ -85,7 +85,7 @@ Act20_Attack::Act20_Attack(Character *o, Character *a, const V4 *b, int motion, 
         if (motion == 0x39) o->flags5d0.b4 = 1;
         x3a.b2 = 0;
     }
-    ((CharacterFns *)o)->Loop(motion, o->health.stats->attack_speed);
+    ((CharacterFns *)o)->PlayClipBlended(motion, o->health.stats->attack_speed);
     f6 = 2;
     if (owner->anim.clip_id == 0x40 || owner->anim.clip_id == 0x4b) owner->health.attack_state = 0;
     else owner->health.attack_state = 2;

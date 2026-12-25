@@ -6,8 +6,8 @@
 
 
 /* Xbox twin: 0x71040, same statement order.
-   Speed(): a plain const getter of the actor, the same kind as IsDead() of the actor in the exact 80206594 and
-   get_yaw() in the exact 801c8d60. Grey: that this field has such a getter is our reading (3 of 192 words need it). The DOL shows the effect of Speed(): the animation speed is loaded ahead of the frame time
+   AnimSpeed(): a plain const getter of the actor, the same kind as IsDead() of the actor in the exact 80206594 and
+   get_yaw() in the exact 801c8d60. Grey: that this field has such a getter is our reading (3 of 192 words need it). The DOL shows the effect of AnimSpeed(): the animation speed is loaded ahead of the frame time
    (0x80023668) but is the second factor (0x80023674); read in place the two factors swap, in either order of the product. */
 extern "C" double __frsqrte(double);
 extern "C" float nanTable_804782e0[16];
@@ -44,7 +44,7 @@ static inline float Sqrt(float x) {
 struct Clock { float now, step, rate; };
 /* functions of this file on the shared Character */
 struct Actor : Character {
-    float Speed() const { return anim.speed; }
+    float AnimSpeed() const { return anim.speed; }
 };
 struct Attack {
     ActivityData base;
@@ -101,7 +101,7 @@ void CombatActivity_AdjustStepToReach(Attack *t, const V3 *to, const AnimClip *m
         }
     }
     if (fabsf_ptr(&off) > 0.001f) {
-        float next = t->base.owner->anim.time + clock_80360434.step * ((const Actor *)t->base.owner)->Speed();
+        float next = t->base.owner->anim.time + clock_80360434.step * ((const Actor *)t->base.owner)->AnimSpeed();
         if (next > m->meta.impact.impact_time) next = m->meta.impact.impact_time;
         ActorAnimView_GetRootMotion(&t->base.owner->anim, &sofar, next);
         float part = sofar.z / whole.z;

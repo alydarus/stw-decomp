@@ -2,7 +2,7 @@
 /* Field names: character_generated.h; activity_id (8003fa74 +0x24c..0x2cc); dir_x, dir_y, dir_z (800798b0);
    aim_target (801d9f38). */
 #include "match/ctx.h"
-/* clean rewrite: a queued attack press (A or C) starts the matching move */
+/* clean rewrite: a queued attack press (A or B) starts the matching move */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 #include "match/anim_clip.h"
@@ -23,7 +23,7 @@ extern void *Character_FindEnemyInDirection(Character *, void *, int, void *, in
 extern void Activities_StartShieldBashPoint(Bits8 *, V4 *, int, int);
 extern void Activities_StartShieldBashTarget(Bits8 *, void *, int, int);
 extern void Activities_StartShieldBashNoTarget(Bits8 *, int, int);
-/* pad tables: D_80385970 = buttons held this frame, D_80385940 = last frame (bit a7 = attack A, a6 = attack C) */
+/* pad tables: D_80385970 = buttons held this frame, D_80385940 = last frame (bit a7 = attack A, a6 = attack B) */
 static inline u8 PressedA(Q **pad) {
     u8 r;
     if ((*pad)->x4 >= 0) {
@@ -35,7 +35,7 @@ static inline u8 PressedA(Q **pad) {
     }
     return r;
 }
-static inline u8 PressedC(Q **pad) {
+static inline u8 PressedB(Q **pad) {
     u8 r;
     if ((*pad)->x4 >= 0) {
         int i = *(*pad)->x0;
@@ -74,7 +74,7 @@ u8 PlayerInput_TryShieldBash(S *s) {
         } else if (e->activity.data.id == 0x1e) {
             if ((e->anim.skeleton->anim_data[e->anim.clip_id]->length - e->anim.time) / e->anim.speed < 0.2f) {
                 if (PressedA(&s->pad->q)) sda_m77d0 = 0;
-                if (PressedC(&s->pad->q)) sda_m77d0 = 1;
+                if (PressedB(&s->pad->q)) sda_m77d0 = 1;
             }
         } else {
             sda_m77d0 = 4;
@@ -83,7 +83,7 @@ u8 PlayerInput_TryShieldBash(S *s) {
     if (busy) {
     which = 4;
     if (PressedA(&s->pad->q)) which = 0;
-    if (PressedC(&s->pad->q)) which = 1;
+    if (PressedB(&s->pad->q)) which = 1;
     if (sda_m77d0 != 4) {
         which = sda_m77d0;
         sda_m77d0 = 4;

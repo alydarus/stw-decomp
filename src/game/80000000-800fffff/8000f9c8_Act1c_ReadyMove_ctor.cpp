@@ -32,7 +32,7 @@ struct Character {
     char p0[0x24];
     V4 vel;
     char p34[0x44 - 0x34];
-    u8 phys_enabled;
+    u8 gravity_enabled;
     char p45[0x50 - 0x45];
     f32 yaw;
     char p54[0xbc - 0x54];
@@ -135,7 +135,7 @@ Act1c_ReadyMove::Act1c_ReadyMove(Character *a, int type, u8 c, f32 ang) : M_8031
         o *= k;
         o /= p->length;
         a->f233.a7 = 1;
-        a->phys_enabled = 0;
+        a->gravity_enabled = 0;
         a->vel = d - o;
     }
     if (st != a->anim_id) setState(a, st, k);
@@ -144,7 +144,7 @@ Act1c_ReadyMove::Act1c_ReadyMove(Character *a, int type, u8 c, f32 ang) : M_8031
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
 SAME_LAYOUT(S, AT(S, z_target_speed, Shared_BattleStats, z_target_speed));
-SAME_LAYOUT(Character, AT(Character, vel, Shared_Character, vel) && AT(Character, phys_enabled, Shared_Character, phys_enabled) && AT(Character, yaw, Shared_Character, yaw) &&
+SAME_LAYOUT(Character, AT(Character, vel, Shared_Character, vel) && AT(Character, gravity_enabled, Shared_Character, gravity_enabled) && AT(Character, yaw, Shared_Character, yaw) &&
     AT(Character, progress, Shared_Character, progress) && AT(Character, char_type, Shared_Character, char_type) && AT(Character, anim, Shared_Character, anim) &&
     AT(Character, skeleton, Shared_Character, anim.skeleton) && AT(Character, anim_frame, Shared_Character, anim.frame) && AT(Character, anim_time, Shared_Character, anim.time) &&
     AT(Character, anim_rate, Shared_Character, anim.speed) && AT(Character, anim_time_prev, Shared_Character, anim.loop_start) && AT(Character, anim_frame_err, Shared_Character, anim.loop_length) &&

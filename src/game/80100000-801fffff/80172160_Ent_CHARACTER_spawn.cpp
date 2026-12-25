@@ -4,10 +4,10 @@
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
 struct Order { virtual void *v0(); };
-/* spawner: makes its character (8005bf10 from the definition at +0x80, placed by +0x14), hands it the attached
+/* a spawn point: makes its character (8005bf10 from the definition at +0x80, placed by +0x14), hands it the attached
  * objects (+0x88, count +0x90) and the one named by the empty text (+0x558), copies id +4 */
 struct SpawnDef { char x0[0x1c]; int type; };
-struct Spawner {
+struct Ent_CHARACTER {
     const void *vtbl;
     u16 x4;
     char x6[0x14 - 6];
@@ -26,13 +26,13 @@ extern struct Texts { char headers[0x172]; char empty[1]; } D_802FE2B0;
 extern char D_80358F58[];
 extern char D_8035B330[];
 void Character_SetOrderQueue(Character *, int, Order **);
-void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, Spawner *, char *, void *);
+void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, Ent_CHARACTER *, char *, void *);
 Character *ActiveCharacters_Activate(char *, int, char *);
-void Entity_set_enabled(Spawner *, int);
-void EntityManager_trigger(char *, u32, Spawner *);
+void Entity_set_enabled(Ent_CHARACTER *, int);
+void EntityManager_trigger(char *, u32, Ent_CHARACTER *);
 int strcmp(void *, char *);
 }
-extern "C" void Ent_CHARACTER_spawn(Spawner *p, int a, void *b) {
+extern "C" void Ent_CHARACTER_spawn(Ent_CHARACTER *p, int a, void *b) {
 Texts *texts; Order *found; u32 i; Order *obj;
     Entity_set_enabled(p, 1);
     p->spawner = a;

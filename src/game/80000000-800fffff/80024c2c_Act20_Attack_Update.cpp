@@ -22,7 +22,7 @@ struct OV {
     virtual bool isBusy();
 };
 struct Rig { char p0[0xc]; AnimClip *anim_data[0x184]; };     /* skeleton_generated.h */
-struct Stats { char p0[0x5b]; u8 reach; char p5c[0x79 - 0x5c]; B8 f79; };
+struct Stats { char p0[0x5b]; u8 max_muller_count; char p5c[0x79 - 0x5c]; B8 f79; };
 struct CombatManager { char p0[0x12c]; int held; };
 struct Character : OV {
     char p4[2];
@@ -49,7 +49,7 @@ struct Character : OV {
     CombatManager *grab;
     int Type() const { return char_type; }
 };
-inline bool tooFar(Character *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->muller_count_a >= r || t->muller_count_b >= r2) return true; return false; }
+inline bool HasReachedMullerLimit(Character *t, u8 r) { u8 r2 = (r * 5) >> 1; if (t->muller_count_a >= r || t->muller_count_b >= r2) return true; return false; }
 struct Attack {
     H16 fl;
     char p2[2];
@@ -74,7 +74,7 @@ void Act20_Attack_UpdateChainWindow(Attack *, AnimClip *);
 void CombatActivity_DropTargetKeepGoal(Attack *);
 void CombatActivity_CheckBlocked(Attack *);
 void CombatActivity_StartWeaponTrail(Attack *);
-void CombatActivity_FollowTarget(Attack *);
+void CombatActivity_AimAndStepToTarget(Attack *);
 void SetState6_Recoil__14CombatActivityFv(Attack *);
 void CombatActivity_PlaySwingSound(Attack *);
 void Act20_Attack_HitGroundSlamArea(Attack *);
@@ -98,7 +98,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
     switch (a->fl.h6) {
     case 2:
         CombatActivity_StartWeaponTrail(a);
-        if (a->f3a.b0) CombatActivity_FollowTarget(a);
+        if (a->f3a.b0) CombatActivity_AimAndStepToTarget(a);
         if (!(a->blow_flags & 0x100) && a->f3a.b0 && a->tgt) {
             Character *o = a->owner;
             if (o->Type() && !o->stats->f79.b6) {
@@ -106,7 +106,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
                     SetState6_Recoil__14CombatActivityFv(a);
                     return;
                 }
-                if (!o->isBusy() && tooFar(a->tgt, a->owner->stats->reach)) {
+                if (!o->isBusy() && HasReachedMullerLimit(a->tgt, a->owner->stats->max_muller_count)) {
                     SetState6_Recoil__14CombatActivityFv(a);
                     return;
                 }
@@ -122,7 +122,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
         break;
     case 3:
         if (w->meta.impact.type == 1) {
-            if (a->f3a.b0 && a->fl.h6 == 3) CombatActivity_FollowTarget(a);
+            if (a->f3a.b0 && a->fl.h6 == 3) CombatActivity_AimAndStepToTarget(a);
             a->f70.b0 |= Test__4BlowFUc(a, a->blow_flags);
             if (a->owner->t1 >= w->meta.impact.impact_time) {
                 a->fl.h6 = 4;
@@ -156,7 +156,7 @@ extern "C" void Act20_Attack_Update(Attack *a)
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Stats, AT(Stats, reach, Shared_BattleStats, max_muller_count) && AT(Stats, f79, Shared_BattleStats, flags79));
+SAME_LAYOUT(Stats, AT(Stats, max_muller_count, Shared_BattleStats, max_muller_count) && AT(Stats, f79, Shared_BattleStats, flags79));
 SAME_LAYOUT(CombatManager, AT(CombatManager, held, Shared_CombatManager, script_override));
 SAME_LAYOUT(Character, AT(Character, uid, Shared_Character, uid) && AT(Character, f234, Shared_Character, flags234) &&
     AT(Character, muller_count_a, Shared_Character, health.muller_count_a) && AT(Character, muller_count_b, Shared_Character, health.muller_count_b) &&

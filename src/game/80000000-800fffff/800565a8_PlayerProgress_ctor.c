@@ -32,7 +32,7 @@ PlayerProgress *PlayerProgress_ctor(PlayerProgress *p, struct Character *owner)
     p->timers[4] = 0.0f;
     p->timers[5] = 0.0f;
     p->timers[6] = 0.0f;
-    p->counting = 0;
+    p->vip_expiry_running = 0;
     fn_8005697c(p, character);
     p->arrow_effect = -1;
     p->x1.b2 = 0;
