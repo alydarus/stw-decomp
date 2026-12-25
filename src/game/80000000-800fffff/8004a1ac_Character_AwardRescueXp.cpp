@@ -4,6 +4,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 
 typedef unsigned char u8;
@@ -12,7 +13,6 @@ typedef unsigned int u32;
 typedef struct Character Character;
 struct Ob { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual void v36(); virtual void v37(); virtual void v38(); virtual void v39(); virtual void v40(); virtual void v41(); virtual Character *get(); };
 typedef struct TargetModule { char p[0x2c]; Character *target; char p30[0x3c - 0x30]; Bits8 flags3c; char p3d[0x88 - 0x3d]; Character *old_target; char p8c[0x98 - 0x8c]; unsigned int target_uid; } TargetModule;
-typedef struct PlayerProgress { char p0[0xd0]; char score[4]; } PlayerProgress;     /* 800585ec */
 extern Character *sda_m7708;
 extern u32 D_8038ca98[];
 extern char D_8035b330[];
@@ -57,8 +57,8 @@ static inline Character *slot(Character *e, Character *self) {
     return 0;
 }
 static inline void play(int x) {
-    if (x) Score_AddXp(sda_m7708->progress->score, 0, 0x96, 0x17, 0, 0, -1);
-    else Score_AddXp(sda_m7708->progress->score, 0, 0xfa, 0x18, 0, 0, -1);
+    if (x) Score_AddXp(&sda_m7708->progress->score, 0, 0x96, 0x17, 0, 0, -1);
+    else Score_AddXp(&sda_m7708->progress->score, 0, 0xfa, 0x18, 0, 0, -1);
 }
 extern "C" void Character_AwardRescueXp(Character *self, u8 flag) {
     Character *t;

@@ -2,8 +2,8 @@
 /* Field names: bone_matrices, progress (character_generated.h); fear_time (80055858 counts the timed power-ups down). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 typedef unsigned char u8;
-typedef struct PlayerProgress { char p[0x10]; float fear_time; } PlayerProgress;
 typedef struct M { char p[0xcc]; float a0; char pd0[0xc]; float a1; char pe0[0xc]; float a2; char pf0[0x3cc - 0xf0]; float b0; char p3d0[0xc]; float b1; char p3e0[0xc]; float b2; } M;
 extern Character *sda_m7708;
 extern float sda_m8000;
@@ -28,7 +28,7 @@ void Character_SpawnTurnDust(Character *o, float f) {
     if (t > 3.1415927f) t = 3.1415927f;
     flag = 0;
     n = (int)((0.5f * sda_m8000) * (0.31830987f * (3.1415927f - t)));
-    if (o == sda_m7708 && o->progress->fear_time > 0.0f) {
+    if (o == sda_m7708 && o->progress->timers[TIMER_INVISIBLE] > 0.0f) {
         n >>= 2;
         flag = 1;
     }
