@@ -27,7 +27,7 @@ struct S8 { int a; unsigned short b, c; S8(const S8 &o) : a(o.a), b(o.b), c(o.c)
 struct FlipbookFrameList {
     S8 *base; FlipbookFrameList *next; FlipbookFrameList *owner; u32 cap; u32 cnt;
     S8 *Alloc(u32 n) { return (S8 *)operator new[]((n * sizeof(S8) + 3) & ~3); }
-    FlipbookFrameList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    FlipbookFrameList(u32 n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
     FlipbookFrameList() : next(0), owner(0) { cap = 8; cnt = 0; base = Alloc(cap); }
     S8 *Append(const S8 &v) {
         if (cnt < cap) return new (&base[cnt++]) S8(v);
