@@ -187,7 +187,7 @@ Traps in this file:
 | 3 hard | x 1 | x 1.15 | x 0.75 | x 0.75 |
 | 4 | x 0.9 | x 1.33 | x 0.5 | 0 |
 
-The names of 0 to 3 are those of the debug menu (800eace0). The limit is `MAX_HEALTH_FOR_PICKUPS`: below it, a kill can drop extra health (80046b34), except from a victim whose own line is `PICKUP_TYPE_NOTHING` with 100 %. Level 0 lets one fewer attacker fight
+The names of 0 to 3 are those of the debug menu (800eace0). The game's own menu writes 1 easy, 2 medium, 3 hard, 4 very hard when a game is started (see [menus_text_save.md](menus_text_save.md)). The limit is `MAX_HEALTH_FOR_PICKUPS`: below it, a kill can drop extra health (80046b34), except from a victim whose own line is `PICKUP_TYPE_NOTHING` with 100 %. Level 0 lets one fewer attacker fight
 hand to hand at the same time, level 3 up to two more (800a1650).
 
 ### 4.3 Constants in code
@@ -244,7 +244,6 @@ Making the Character object itself bigger: its size is written as a number in ma
 ## 7. Open questions
 
 - What battle mode 1 (sparring partner) was for.
-- Which front-end text belongs to difficulty 4.
 - Meaning of the type flags (+0xB4) and type class (+0xB8): the values per type are known (8004639c, 8004632c), the use of each bit was not followed.
 - Several bits in +0x239 to +0x23B and +0x5D1 have no name yet.
 - How the game reacts when a named type without animations is placed.

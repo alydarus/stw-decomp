@@ -189,7 +189,7 @@ Every recipe below that names a keyword of `battle.txt` means the copy in the pa
 | own men in the line of fire | shot refused, 1 m to each side | 8012bb0c |
 | bosses with MS_POWER: time between power attacks | 8 s | 801e4a54 |
 | Crassus: time between calls for the Medusa blast | 5 to 20 s, shorter with less health | 801e0480 |
-| Ares: time between special attacks | 25, 30, 0, 20, 15 s by phase | 8025f3dc |
+| Ares: time between special attacks | 25, 30, 0, 20, 15 s by phase; after copies or the dead 20, 20, 0, 15, 10 s | 8025f3dc, 8025f37c |
 
 ### Difficulty
 
@@ -209,26 +209,27 @@ From 8016e634, 800a1650 and 8004c0d0. The test for extra seats is "equal to 3", 
 
 Update 8025e158, act 8025d640, choice 8025f860. Control priority 75; otherwise his normal melee module fights. His power bar is refilled every frame (8025f43c).
 
-A new special attack is due when the time of the phase is over, or at once after he has lost 600 health since the last one. Then:
+A new special attack is due when the waiting time is over, or at once after he has lost 600 health since the last one. The waiting time is the first number of the table below at the start and after a fire trail (8025f3dc),
+and the second number after copies or after waking the dead (8025f37c). If fewer than two woken helpers live, it is 5 s and then the first number. The player coming nearer than 8 m ends the pause for helpers early. Then:
 
 | Situation | What he does |
 |---|---|
 | player more than 10 m away | chooses a special attack, table below |
-| player nearer than 5 m and Ares at 75 % health or less | breaks free: throws the player toward the farthest jump place if he stands in front within 3 m and does not roll, else a power jump |
-| in between | normal melee, looks again every frame |
+| player nearer than 5 m and Ares at 75 % health or less | breaks free, if the condition below still holds when he acts: throws the player toward the farthest jump place if he stands in front within 3 m and does not roll, else a power jump |
+| otherwise | normal melee, looks again every frame |
 
-| Phase | Time between attacks | Attack | Ends |
+| Phase | Waiting time, first / second | Attack | Ends (tested only when he chooses an attack) |
 |---|---|---|---|
-| 0 | 25 s | wakes the dead | after the next choice: copies of himself, then phase 1. With two or more helpers alive he waits until he has lost 600 health |
-| 1 | 30 s | wakes the dead about 30 %, copies about 70 %; always the dead if the last attack was copies or a copy still lives | at 66.6 % health: fire trail, then phase 2 |
-| 2 | 0 s | fire trail again and again | when a mark is set |
-| 3 | 20 s | copies 20 %, the dead 43 %, fire trail 37 % | below 20 % health |
-| 4 | 15 s | copies 10 %, the dead 40 %, fire trail 50 % | |
+| 0 | 25 / 20 s | wakes the dead | with the next choice: a copy of himself, and phase 1 begins. With two or more helpers alive he waits until he has lost 600 health of his full health |
+| 1 | 30 / 20 s | wakes the dead about 30 %, copies about 70 %; always the dead if the last attack was copies or a copy still lives | at 66.6 % health: fire trail, then phase 2 |
+| 2 | 0 s | **one** fire trail; its start kills all helpers that still live (8025d7ec) | with the next choice, at once: that start also sets the mark that opens phase 3 |
+| 3 | 20 / 15 s | copies 20 %, the dead 43 %, fire trail 37 % | below 20 % health |
+| 4 | 15 / 10 s | copies 10 %, the dead 40 %, fire trail 50 % | |
 
 In phases 3 and 4 the dice are thrown a second time if the attack is the same as the last one (8025fad0, 8025fb80; a fire trail with more than 80 is kept).
 After copies or the dead another table counts: 20, 20, 0, 15, 10 s by phase (8025f37c).
-At any time he also breaks free when the player is within 4 m and Ares is hit too often in a row or has lost 600 health; and he jumps when the player rolls within 4 m (8025f43c). This needs the jump places `<name>_m1` and so on in the level (8025d2e4).
-Awakened helpers at one time: 3, 6, 9 or 12, with more than 70 %, 40 %, 10 % or less health (8025fc38). While they fight, he keeps 8 m away. Dead helpers may drop health for the player (802600b4).
+At any time he also breaks free when the player is within 4 m and Ares is hit too often in a row or has lost 600 health; and he jumps when the player rolls within 4 m (8025f43c). This needs the jump places `<name>_m1` to `_m5` in the level (8025d2e4); a jump goes only to a place more than 20 m away (8025d898).
+Awakened helpers at one time: 3, 6, 9 or 12, with more than 70 %, 40 %, 10 % or less health (8025fc38). While they fight, and after a jump that brought him away, he keeps 8 m away until the player comes nearer than that. Dead helpers may drop health for the player: 20 to 100 % by type, 20 % more if he has less than half his health; some types never. Dead archers drop arrows (802600b4).
 
 ### Decision table: Sejanus (special module)
 
@@ -240,8 +241,10 @@ Update 8024b6c0, act 8024b3bc, shot 8024b1b0. He has no idle module. The level s
 | any other a | magic at all times (priority 100), no sword |
 | b = 8 | special module off |
 | b = 5 | stops shooting, bombs and volley are ended |
-| b = 2 | one shot only |
-| b = 3 / 4 | wait between shots halved / doubled |
+| b = 2 | one shot only, at once |
+| b = 3 / 4 | wait between shots halved / doubled; with 3 the first shot comes at once (8024c010) |
+
+The wait is random, 0 to 3 s, for the undead Sejanus 0 to 4 s (8024aa4c). It runs only while his charge is full.
 
 Which shot (8024b1b0):
 
@@ -252,23 +255,23 @@ Which shot (8024b1b0):
 | 8 | sweeping volley |
 | others | nearer than 7 m volley, farther than 40 m bomb, between them one or the other at random; volley if a bomb is still flying |
 
-He **teleports** when he stands more than 4 m below his starting height, or when he has lost more health since the last teleport than 2.5 blows with the player's present weapon (8024b3bc).
-The goal is a random place `<name>_m1` to `_m20`: more than 5 m from himself and 4 m from the player (8024ad28). Without such places he never moves this way.
+He **teleports** at once when he stands more than 4 m below the floor of the start or of his last teleport. He also does it, as soon as his charge is ready, when he has lost more health since the last teleport than 2.5 first blows of the **sword**, times the damage factor of the player's present weapon (8024b3bc).
+The goal is a random place `<name>_m1` to `_m20`: more than 5 m from himself and 4 m from the player; a second draw asks only for the distance to the player (8024ad28). Without such places he never moves this way.
 
 ### Decision table: Minotaur (special module on top of the grab module)
 
-Choice 80241af4, steps 8023f830. Its priority is always 100 at the end of the choice, so no other module ever acts.
+Choice 80241af4, steps 8023f830. Its priority is always 100 at the end of the choice, so the melee module and the others do not get their turn.
 
 | Step | What he does | Next |
 |---|---|---|
-| 0 | inside the arena box: go on; outside: only the grab attacks of 8018c4e8 (step 10) | 5 or 10 |
-| 5 | after more than 2 charges near the player: 25 % a long run through the arena | 1, else 6 |
-| 6 | lines up with the player along a wall direction and starts a charge if he is nearer than 15 m or farther than the reach, or if the pause is over. Within 7 m of him the grab module may strike instead | 7 (9) |
+| 0 | inside the arena box: go on; outside: only the grab attacks (8018c7e4, step 10). He stays in step 10 until the module is stopped (8023f7fc) | 5 or 10 |
+| 5 | from the third charge on (all charges count, the counter never goes back): 25 % a long run through the arena | 1, else 6 |
+| 6 | lines up with the player along a wall direction (within 1.5 m). From 7 to 15 m, or farther than the reach, he charges even during the pause; from 15 m to the reach only when it is over; below 7 m only if the player holds a power attack ready. Otherwise the grab module may strike | 7 |
 | 7, 8, 9 | the charge; may turn once more along another line | 5 |
-| 1 to 4 | the same for a run from wall to wall | 5 |
+| 1 to 4 | the same for a run from wall to wall; it starts only when the pause is over (8023fbc0) | 5 |
 
-After a charge near the player: pause 5 s, and a new reach of 2 to 8 steps of 8 m (80241658). After a long run the pause is 10 s (8023fa14). A hit on the Minotaur ends the pause at once (80241cd8).
-If he cannot line up for 10 s after the pause, he walks with the other movement mode (80240d68).
+After a charge near the player (steps 7 to 9): pause 5 s, and a new reach of 2 to 8 steps of 8 m (80241658). After a long run the pause is 10 s (8023fa14). A blow against the Minotaur ends the pause at once, an arrow does not (80241cd8, 800e6fec, 800e7404).
+If he cannot line up for 10 s after the pause, or the player is farther than the reach, he may use the waypoints when he gets stuck (80240d68, 800ecdbc).
 Charges run only along the two axes of the world. A new arena must be built square to them.
 
 ## 5. To change X, look at Y
@@ -308,4 +311,4 @@ Charges run only along the two axes of the world. A new arena must be built squa
   b 5 stops attacks, b 6 stops blocking, b 7 and 8 remove the wait, and nobody blocks an attacker with b 8 (80142460, 8012ec84, 8012e6ac). a 1: stand still, a 2: attack from the nearest side (80137688, 80137a28); a 3, 4, 6 and 8 belong to Sejanus, see section 4.
   Whether b uses the BattleMode names of `battle.txt` is not proven.
 - What COMMANDER_LEVEL does beyond the taunts (80131ab4) was not found.
-- Where the mark is set that ends phase 2 of Ares was not found. Some timers of Sejanus' charge were not followed.
+- Some timers of Sejanus' charge were not followed.
