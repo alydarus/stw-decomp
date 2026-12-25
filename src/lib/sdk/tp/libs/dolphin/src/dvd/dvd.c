@@ -1682,7 +1682,7 @@ int DVDCancelAsync(DVDCommandBlock* block, DVDCBCallback callback) {
 	return TRUE;
 }
 
-s32 DVDCancel(volatile DVDCommandBlock* block) {
+s32 DVDCancel(volatile DVDCommandBlock* block) { // VOLATILE-OK: the DVD interrupt callback cbForStateBusy 0x802a01cc writes block->state while the function reads it
     int result;
     s32 state;
     u32 command;
