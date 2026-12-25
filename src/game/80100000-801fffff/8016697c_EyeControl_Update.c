@@ -16,7 +16,7 @@ typedef struct {
     f32 w;
 } Arg2_8016697c;
 
-void EyeControl_Update(Object_8016697c *p, int a, Arg2_8016697c *b) {
+void Update__10EyeControlFRC10FocusPointP4Vec4(Object_8016697c *p, int a, Arg2_8016697c *b) {
     b->x = p->x;
     b->y = p->y;
     b->z = p->z;

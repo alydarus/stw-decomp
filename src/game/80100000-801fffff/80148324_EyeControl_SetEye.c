@@ -5,7 +5,7 @@
 typedef struct { f32 x, y, z, w; } Vec4;
 typedef struct { char p0[0x10]; Vec4 eye; } Object;
 
-void EyeControl_SetEye(Object *o, const Vec4 *v) {
+void SetEye__10EyeControlFRC4Vec4RC10FocusPointf(Object *o, const Vec4 *v) {
     o->eye.x = v->x;
     o->eye.y = v->y;
     o->eye.z = v->z;

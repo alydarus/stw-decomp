@@ -2,6 +2,6 @@
    In the class table at 0x803251b0 and 6 other tables. */
 #include "match/ctx.h"
 
-f32 EyeControl_GetTurnAngle(void) {
+f32 GetTurnAngle__10EyeControlFv(void) {
     return 0.0f;
 }

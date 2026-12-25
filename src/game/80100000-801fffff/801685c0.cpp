@@ -1,6 +1,7 @@
 /* 801685c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_801685c0_cpp */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/eye_control.h"
 
 
 /* Static initialiser of the unit that owns the cameras at 803c2410 .. 803c2b28: two halfwords in small data, then the
@@ -87,28 +88,6 @@ public:
     }
 };
 
-class C80325220 {   /* base of the second family, also of 801f11b0 */
-public:
-    virtual void v0(), v1(), v2(), v3(), v4(), v5(), v6(), v7(), v8(), v9(), v10(), v11(), v12(), v13(), v14();
-    virtual void v15(), v16(), v17(), v18(), v19(), v20(), v21(), v22(), v23(), v24(), v25(), v26(), v27(), v28();
-    virtual void v29(), v30(), v31(), v32(), v33(), v34(), v35(), v36(), v37(), v38(), v39(), v40(), v41(), v42();
-    virtual void v43();
-    int x4;
-    u8 x8, x9, xa, xb, xc, xd, xe, xf;
-    f32 x10, x14, x18;
-    C80325220()
-    {
-        x10 = x14 = x18 = 0.0f;
-        x8 = x9 = xa = xb = xc = xd = xe = xf = 0;
-    }
-};
-
-class C8032530c {
-public:
-    virtual void v0(), v1(), v2(), v3(), v4(), v5(), v6(), v7();
-    char p4[0x1c];
-};
-
 class FollowCamera : public Camera {   /* 80323820 */
 public:
     virtual void v0(), v1(), v4(), v5(), v6(), v7(), v8(), v9();
@@ -119,7 +98,7 @@ public:
     FollowCamera() { track.Follow(this); }
 };
 
-/* derived from C80325220; its constructor 801f11b0 is in another unit */
+/* derived from EyeControl; its constructor 801f11b0 is in another unit */
 class LeashEye {
 public:
     char p0[0x188];
@@ -142,9 +121,11 @@ struct State {
     State() { Reset(); }
 };
 
-class C80325118 : public C8032530c {
+class FollowProbe : public CameraProbe {
 public:
-    virtual void v0(), v1(), v2(), v3(), v4(), v5(), v6(), v7();
+    virtual void Update(Vec4 *); virtual void Reset(); virtual void RequestTrace(int); virtual int WasBlocked(); virtual int IsStuck();
+    virtual int HasClearView(); virtual int IsWayClear(const Vec4 &, const FocusPoint &, float);
+    virtual int TraceToPoint(const Vec4 &, const FocusPoint &, Vec4 *, Vec4 *);
     State state;
     f32 x68;
     u8 x6c, x6d, x6e, x6f;
@@ -152,7 +133,7 @@ public:
     char p7c[0x34];
     f32 xb0;
     short xb4;
-    C80325118()
+    FollowProbe()
     {
         state.Reset();
         x68 = 0.0f;
@@ -173,7 +154,7 @@ public:
     virtual void v0(), v1();
 };
 
-class C80325168 : public C80325220 {
+class C80325168 : public EyeControl {
 public:
     char p1c[8];
 };
@@ -190,9 +171,9 @@ public:
     }
 };
 
-class C80325368 : public C80325220 {
+class OrbitEye : public EyeControl {
 public:
-    virtual void v0(), v22();
+    virtual void Update(const FocusPoint &, Vec4 *); virtual void SetEye(const Vec4 &, const FocusPoint &, float);
     char p1c[0x18];
 };
 
@@ -202,9 +183,9 @@ public:
     int x3c;
 };
 
-class C8032e638 : public C80325220 {
+class BallistaEye : public EyeControl {
 public:
-    virtual void v0(), v22();
+    virtual void Update(const FocusPoint &, Vec4 *); virtual void SetEye(const Vec4 &, const FocusPoint &, float);
     char p1c[0x1c];
 };
 
@@ -217,15 +198,16 @@ public:
     Camera803256f0() { track.Follow(this); }
 };
 
-class C80325638 : public C80325220 {
+class RailEye : public EyeControl {
 public:
-    virtual void v0(), v1(), v22(), v31(), v40();
+    virtual void Update(const FocusPoint &, Vec4 *); virtual void Smooth(Vec4 *); virtual void SetEye(const Vec4 &, const FocusPoint &, float);
+    virtual void SetShot(const CameraShot *); virtual void StartSpring(const Vec4 &);
     char p1c[0x28];
     int x44;
     char p48[0x28];
     Timer x70;
     int x90;
-    C80325638() : x44(0) {}
+    RailEye() : x44(0) {}
 };
 
 class Camera80325600 : public Camera {
@@ -234,9 +216,9 @@ public:
     char p3c[0x10];
 };
 
-class C80325548 : public C80325220 {
+class FreeEye : public EyeControl {
 public:
-    virtual void v0();
+    virtual void Update(const FocusPoint &, Vec4 *);
     char p1c[8];
 };
 
@@ -246,13 +228,13 @@ public:
     int x3c;
 };
 
-class C80325458 : public C80325220 {
+class AnimatedEye : public EyeControl {
 public:
-    virtual void v0();
+    virtual void Update(const FocusPoint &, Vec4 *);
     char p1c[0xc];
 };
 
-class C80325140 : public C8032530c {
+class C80325140 : public CameraProbe {
 public:
     void *camera_data;    /* 0x20 written by 8017122c */
 };
@@ -261,22 +243,22 @@ H16 sda_m6c10(0x7fff);
 H16 sda_m6c0c(0x4000);
 FollowCamera D_803c2410;
 LeashEye D_803c24d8;
-C80325118 D_803c2660;
+FollowProbe D_803c2660;
 Camera803252d8 D_803c2718;
 C80325168 D_803c2754;
-C8032530c D_803c2778;
+CameraProbe D_803c2778;
 OrbitCamera D_803c2798;
-C80325368 D_803c27fc;
-C8032530c D_803c2830;
+OrbitEye D_803c27fc;
+CameraProbe D_803c2830;
 Camera8032e600 D_803c2850;
-C8032e638 D_803c2890;
-C8032530c D_803c28c8;
+BallistaEye D_803c2890;
+CameraProbe D_803c28c8;
 Camera803256f0 D_803c28e8;
-C80325638 D_803c297c;
-C8032530c D_803c2a10;
+RailEye D_803c297c;
+CameraProbe D_803c2a10;
 Camera80325600 D_803c2a30;
-C80325548 D_803c2a7c;
-C8032530c D_803c2aa0;
+FreeEye D_803c2a7c;
+CameraProbe D_803c2aa0;
 Camera80325420 D_803c2ac0;
-C80325458 D_803c2b00;
+AnimatedEye D_803c2b00;
 C80325140 D_803c2b28;

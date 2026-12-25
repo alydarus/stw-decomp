@@ -9,7 +9,7 @@ typedef struct {
     f32 xc;
 } Object_80148310;
 
-void CameraProbe_Reset(Object_80148310 *p) {
+void Reset__11CameraProbeFv(Object_80148310 *p) {
     p->x4 = 0.0f;
     p->x8 = 0.0f;
     p->xc = 0.0f;
