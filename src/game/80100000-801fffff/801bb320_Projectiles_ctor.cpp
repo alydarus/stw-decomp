@@ -1,4 +1,7 @@
 /* 801bb320 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__11ProjectilesFv; polished by alydarus (AI-generated: Claude Opus 5.6) */
+/* 801bb1cc EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra): the initialiser, joined here because the
+   manager and the matrix are defined once. The update functions 801b017c 801b075c 801b0f8c 801b153c 801b1718 were matched and polished by
+   gama20000 (AI-generated); they belong to this file, whose constructor needs their class tables. */
 /* Names: the character fields are named as in character_generated.h and health_generated.h; the power state as in
    power_state.h. incoming is raised by 80040aac. */
 //CPP
@@ -41,11 +44,19 @@ struct V4 {
 struct M44 {
     f32 m[4][4];
     M44() {}
+    static const M44 &Identity() { static M44 ident(1.0f); return ident; }    /* one object for the whole program, 8034c0fc */
     M44(f32 d) {
         m[0][0] = d; m[0][1] = 0.0f; m[0][2] = 0.0f; m[0][3] = 0.0f;
         m[1][0] = 0.0f; m[1][1] = d; m[1][2] = 0.0f; m[1][3] = 0.0f;
         m[2][0] = 0.0f; m[2][1] = 0.0f; m[2][2] = d; m[2][3] = 0.0f;
         m[3][0] = 0.0f; m[3][1] = 0.0f; m[3][2] = 0.0f; m[3][3] = d;
+    }
+    M44(f32 m00, f32 m01, f32 m02, f32 m03, f32 m10, f32 m11, f32 m12, f32 m13, f32 m20, f32 m21, f32 m22, f32 m23,
+        f32 m30, f32 m31, f32 m32, f32 m33) {
+        m[0][0] = m00; m[0][1] = m01; m[0][2] = m02; m[0][3] = m03;
+        m[1][0] = m10; m[1][1] = m11; m[1][2] = m12; m[1][3] = m13;
+        m[2][0] = m20; m[2][1] = m21; m[2][2] = m22; m[2][3] = m23;
+        m[3][0] = m30; m[3][1] = m31; m[3][2] = m32; m[3][3] = m33;
     }
 };
 #include "include/sound.h"
@@ -205,7 +216,19 @@ struct Clock { f32 x0, x4; char p8[8]; };
 struct World { char p0[0x188]; char effects[4]; };
 extern Clock D_80360434;
 extern M44 D_8044ac18;
-extern M44 D_803c76ac;
+/* the statics of the headers every file shares; 801bb1cc, the initialiser of this file, fills them */
+struct StartupHalf {
+    u16 value;
+    StartupHalf(u16 n) : value(n) {}
+};
+struct StartupColour {
+    u16 red : 5, green : 5, blue : 5, alpha : 1;
+    StartupColour(u32 rgb) : red((rgb >> 19) & 31), green((rgb >> 11) & 31), blue((rgb >> 3) & 31) {}
+};
+static StartupHalf sda_m6950(0x7fff);
+static StartupHalf sda_m694c(0x4000);
+static StartupColour D_803c76a0[5] = { 0x00ff00, 0x0000ff, 0xff0000, 0x00ffff, 0xffffff };
+M44 D_803c76ac(1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, -2000.0f, 0.0f, 1.0f);
 extern World *sda13_m69c0;
 extern "C" {
 double __frsqrte(double);
@@ -277,8 +300,7 @@ void Emitter_801aff4c::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -312,8 +334,7 @@ void Emitter_801b017c::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -327,8 +348,7 @@ void Emitter_801b017c::Update() {
 void Emitter_801b03ac::Update() {
     float dt = D_80360434.x4;
     Projectile *p;
-    static M44 ident(1.0f);
-    M44 m = ident;
+    M44 m = M44::Identity();
     p = list;
     used = 0;
     for (; p; p = p->next) {
@@ -447,8 +467,7 @@ void Emitter_801b0b8c::Update() {
     Projectile *p;
     dy = dt * (g * dt);
     dv = gravity * dt;
-    static M44 ident(1.0f);
-    M44 m = ident;
+    M44 m = M44::Identity();
     p = list;
     used = 0;
     for (; p; p = p->next) {
@@ -576,8 +595,7 @@ void Emitter_801b0f8c::Update() {
                 p->pos.z += dz;
             }
         }
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
@@ -652,8 +670,7 @@ void Emitter_801b1718::Update() {
         }
         p->pos.y += dy;
         p->vel.y += dv;
-        static M44 ident(1.0f);
-        M44 m = ident;
+        M44 m = M44::Identity();
         m.m[0][3] += p->pos.x;
         m.m[1][3] += p->pos.y;
         m.m[2][3] += p->pos.z;
