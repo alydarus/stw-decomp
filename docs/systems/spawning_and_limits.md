@@ -13,7 +13,7 @@ A **spawner** owns a list of spawn points and keeps them filled: it counts its l
 
 The dead lie around for a while. A corpse keeps its body until the game needs it or until it is cleaned up.
 
-Before a spawner creates a man it asks four questions: Is one of my points free? Have I made enough? Is this side allowed one more? Are there bodies left? If any answer is no, nothing appears and nothing is reported.
+Before a spawner creates a man it asks four questions: Is one of my points free? Have I made enough? Is this side allowed one more? Are there bodies left? If any answer is no, nothing appears and the game does not tell you.
 That is why "just more soldiers" often seems to do nothing.
 
 ## 2. Main objects and their life
@@ -26,7 +26,7 @@ That is why "just more soldiers" often seems to do nothing.
 | Spawn point (CHARACTER) | 2 | 802695ac; spawns with 80172160 |
 | Refill spawner | 7, word 21 = 0 | 801729d8; keeps a number alive. 1,403 of them on the disc |
 | Burst spawner | 7, word 21 = 1 | 8017315c; tries a fixed number of times. 630 on the disc |
-| LIMITER | 53 | 80227948; largest number of living men of one side. A switch: the second trigger removes the limit again |
+| LIMITER | 53 | 80227948; largest number of living men of one side. It only stops new men, nobody is removed. A switch: the second trigger removes the limit again |
 | CHECKPOINT | 136 | 8028eaf8; sets the live limit and the path budget for the next part |
 
 ### Life of one soldier
@@ -34,23 +34,29 @@ That is why "just more soldiers" often seems to do nothing.
 ```
 spawner says yes
   8005bf10  take a body: a fixed one if the point has a number, else the first free one,
-            else the OLDEST CORPSE. Also a corpse if living + corpses reach the live limit
-  80044034  give him the orders of the point
+            else the OLDEST CORPSE. At the live limit (living + corpses) the corpse comes first;
+            if there is none, a free body is taken all the same
+  80044034  give him the orders of the point. The first one he follows is the last order in the
+            list that has an empty name
   80044474  Character_Spawn: grid cell, height, brain, default orders, side, squad, first order
   80066ff4  start what is linked to "spawned"
 ... he lives; three passes per frame, see section 3 ...
 death order (8020xxxx) plays, squad and side counts go down
-  801724d8  the spawn point lets go of him, the spawner frees the place (80172764)
+  801724d8  the spawn point is switched off. Only if he came from a SPAWNER: it lets go of him,
+            the spawner frees the place (80172764) and the next two steps follow
   8005c25c  he becomes a corpse at the end of the corpse list
   8005c9d0  corpse removed after at least 15 s, and only if (live limit - kept free - living) is below 10
 ```
 
-The first bodies of the pool can be reserved (word 15 of the groups says how many). Body 0 is always the player. Points with a fixed number (word 20) use the reserved ones and never enter the free list (8005b1c8).
+The first bodies of the pool can be reserved (word 15 of the groups says how many). Body 0 is always the player. Points with a fixed number (word 20) use the reserved ones and never enter the free list (8005b1c8). The number is not tested: one outside the pool, one of a free body or one in use damages the pool (8005bf10).
+
+**Men who came with their group or zone, without a spawner, never become corpses.** Their bodies stay in use and count as living for the live limit until the group is removed or the level ends (80172138, 801724d8, 80172440; read, not tried).
 
 ## 3. Order of calls in a frame
 
 ```
-Level_Update 80073830
+Level_Update 80073830                                          (parts of it)
+  80060d64  poses, then draw all characters: one list per type, no limit on the number
   8005d074  sort all bodies by x, note neighbours and enemies        <- table of 170
   8005d9f4  push bodies apart
   800e30bc  new path budget
@@ -61,7 +67,7 @@ Level_Update 80073830
   8005c960  activities (attack, walk, die)
   8005c9d0  clean corpses, then physics, walls, end-of-frame work
             men spawned during its last part, after physics, get their own extra pass (8005cf8c)
-  draw      one list per type, no limit on the number
+  80124b18  put scenery, arrows, HUD ... on lists; they are drawn in the next frame
 ```
 
 A man spawned by a spawner takes part in physics in the same frame. He enters the neighbour table one frame later.
@@ -69,13 +75,16 @@ A man spawned by a spawner takes part in physics in the same frame. He enters th
 ### Refill spawner, step by step (801729d8)
 
 1. First time only: word 17 = 0 creates all places at once, 1 creates one batch, anything else none (80172c74). *Tried in the game: right for 0, 1 and 2.*
-2. When `alive <= places - batch`, the total is not used up, the side has room for a whole batch, and `living + batch <= live limit - kept free`: start the timer.
-3. After `delay` seconds create `batch` men. Each one is checked again (80172cc0).
+2. When `alive <= places - batch`, the total is not used up, the side **of the first point in the list** has room for a whole batch, and `living + batch <= live limit - kept free`: start the timer.
+3. After `delay` seconds try to create `batch` men. The sums of step 2 are not looked at again. For each man only this is tested: spawner active, places, total, a free point, a body or corpse, and the side of the **first free point** (80172cc0). So part of a batch may appear.
+
+If the first free point belongs to a side that is full, the attempt fails, also when another point would have room. 25 of the 2,033 spawners on the disc mix sides.
+The sums use numbers without a sign: a batch larger than the places, or "kept free" above the live limit, switches the test off instead of blocking.
 
 ### Burst spawner (8017315c)
 
-It tries `batch` times, with `delay` between the tries, then triggers its linked name and stops. With delay 0 all tries happen in one frame. *Tried in the game: right (four tries, one second apart).*
-It does **not** look at the live limit of the checkpoint, only at free bodies and corpses. It is the easy way to fill the pool to the brim.
+It tries `batch` times, with `delay` between the tries, then triggers its linked name and stops. A try that creates nobody counts too, and the trigger comes even if nobody appeared. With `batch` 0 it never ends; with delay 0 as well the game hangs (8017315c). With delay 0 all tries happen in one frame. *Tried in the game: right (four tries, one second apart).*
+It does **not** wait at the live limit of the checkpoint, it only needs a free body or a corpse (8005c600). It is the easy way to fill the pool to the brim.
 
 ## 4. Numbers and where they come from
 
@@ -87,7 +96,7 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 | Entities | header word 5 | up to 21,121 (level 12) |
 | Live limit, kept free | CHECKPOINT words 15, 16; 0 = whole pool | 100 to 170; 10, once 15, 20 and 59 |
 | Path budgets | CHECKPOINT words 17 to 19 | see `pathfinding_and_collision.md` |
-| Side limit | LIMITER word 14 side, word 15 number | 8 to 255; 1000 is read as **232** |
+| Side limit | LIMITER word 14 side, word 15 number | 8 to 255; 1000 is read as **232**; 256 would be read as 0 = no limit |
 | Squads | type 37 record | |
 
 ### Spawner record (type 7, 80269904)
@@ -98,17 +107,17 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 | 15 | total, 0 = endless | men |
 | 16 | batch (refill) or number of tries (burst) | men |
 | 17 | start mode of the refill spawner | 0, 1, other |
-| 18 | what to start after spawning | entity number |
+| 18 | what to start: refill: each time at least one man was created; burst: once, after the last try | entity number |
 | 20 | offset of the list of entity numbers in the data block | bytes |
 | 21 | 0 refill, 1 burst | |
-| 22 | delay | seconds, float |
+| 22 | delay; the loader turns it into frames | seconds, float |
 
 ### Spawn point record (type 2, 802695ac)
 
 | Word | Meaning |
 |---|---|
 | 3 to 6 | x, y, z, direction |
-| 14 | character type |
+| 14 | character type; only used to find the side when word 16 is 0 |
 | 15 | number of orders |
 | 16 | side, 0 = default of the type |
 | 19 | 1 = does not appear with its group (a spawner uses it) |
@@ -125,7 +134,7 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 |---|---|---|
 | Clean-up starts when fewer men than this may still come | 10, counted from the live limit minus "kept free", not from the pool | 8005c9d0 |
 | Shortest life of a corpse | 15 s | 8005c9d0. A spawn can take the body earlier |
-| Corpses removed per frame | about 6 | 8005c9d0 |
+| Corpses removed per frame | one while places are still short, else up to 6. Visible ones stay. A switch of the corpse (+0x23A, 0x08) sets all of this aside | 8005c9d0 |
 | Health, brain and size of the man | `battle.txt`, the copy inside the level's pak | see `ai.md` |
 
 ## 5. To change X, look at Y
@@ -145,8 +154,8 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 9. **Corpses stay longer:** 15.0 in 8005c9d0, and a larger pool; corpses use bodies.
    *Tried in the game: the number of bodies is what counts; 3, 15 or 30 s gave the same battle in an arena with 160 bodies, because more than 10 places were free all the time.*
 10. **Spawner does nothing:** check in this order: zone or parent switched on, spawner active, places free, total, LIMITER (counts living men of the side, also those of other spawners), live limit.
-   *Tried in the game: LIMITER 2 on their side held a spawner with four places at two men. A live limit of 16 with 10 kept free stopped all refill spawners once more than six men lived; the first batch and the burst spawner ignored it.*
-11. **Spawn at a chosen position from code:** `Ent_CHARACTER_RespawnAt` 80172270 moves the point, drops it to the floor and spawns. `Ent_CHARACTER_spawn` 80172160 uses the stored place.
+   *Tried in the game: LIMITER 2 on their side held a spawner with four places at two men. A live limit of 16 with 10 kept free stopped all refill spawners at six living men (the hero counts); the first batch and the burst spawner ignored it.*
+11. **Spawn at a chosen position from code:** `Ent_CHARACTER_RespawnAt` 80172270 moves the point, drops it to the floor and spawns. A man who already lives there is replaced and his state carried over; the point forgets its spawner, so the new man is no longer counted or replaced by it. `Ent_CHARACTER_spawn` 80172160 uses the stored place.
 12. **Second player:** body 0 is assumed to be the player in many places (for example 8005cc1c, 800344bc). Give the second one a reserved fixed body, and look for tests of index 0.
 13. **Watch it live** (GameCube memory): live limit u16 80359402, kept free 80359404, living 80359406, corpses 803593fc.
 
@@ -162,21 +171,21 @@ Each step is a possible wall. The lowest one decides.
 | Side limit | one byte, 255 | 1000 becomes 232 | data; code for more than 255 (800ab4d8, 800ab4e8, 800ab500, 800ab524) |
 | Live limit | checkpoint | refill spawners wait, burst spawners do not | data |
 | Pool size | header word 7 | oldest corpse is reused, else no spawn | data |
-| **Neighbour table** | **170 men** (0x60 bytes each in a static 0x4000 buffer, 80361d40) | memory behind it is **overwritten** | one pointer, 80358f58+0x4CC, set in 8005dee0 |
-| **Neighbour numbers** | **255** (8-bit, 8005d27c) | with 256 the loop never ends: the game hangs | several functions: table entry, 8005d27c, 8005d87c, 8005d9f4 |
+| **Neighbour table** | **170 bodies in the pool**, used or not (0x60 bytes each in a static 0x4000 buffer, 80361d40) | memory behind it is **overwritten** | one pointer, 80358f58+0x4CC, set in 8005dee0 |
+| **Neighbour numbers** | pool of **255** (8-bit, 8005d27c) | with 256 the loop never ends, however few men live: the game hangs | several functions: table entry, 8005d27c, 8005d87c, 8005d9f4 |
 | Neighbours per man | 15 within 5 m | the rest is not pushed apart; packed crowds overlap | table entry and 8003fa74 |
-| Enemies per man | 5 within 5 m | he does not see the others | 8003fa74 |
+| Enemies per man | 5 within 5 m | the others are missing in his list; also anybody more than 3 m higher or lower (8005d87c) | 8003fa74 |
 | Character types per level | 32 pointers, no check (8005b5ac) | overwrites the pool object. The largest shipped level uses 28 (arena X) | struct change |
 | Wide men (over 0.6 m) | 60, no check (80161df4) | overwrites memory | static array 803c1b50 |
-| Burning or gassed men | 170 records, but the counter is a **signed byte**: 127 (801bda40) | negative index | type of the counter, then the array 803c8678 |
-| Kill-zone links | 170 for all zones together (801d3c24) | write through a null pointer | static array 803cac8c |
-| Men examined by one radius query | 170 (8007252c) | read through a null pointer | arrays on the stack of three callers |
+| Burning or gassed men | 170 records, but the counter is a **signed byte**: 128 (801bda40) | the 129th gets a negative index | type of the counter, then the array 803c8678 |
+| Kill-zone links | 170 for all zones together (801d3c24) | write through a null pointer (a single zone with 170 of its own just refuses) | static array 803cac8c |
+| Men a radius query tries to put on its list, kept or not | 170 (8007252c) | read through a null pointer | arrays on the stack of three callers |
 | Path searches at once | 10 (800e3000); each waypoint has room for the marks of ten searches only, so this number cannot simply grow | men wait | see `pathfinding_and_collision.md` |
 | Path tests per frame | budget | men react later | data |
-| World | 40 x 40 cells of 16 m; positions are clamped to +/-320 m (80041ecc) | | redesign |
+| World | 40 x 40 cells of 16 m; positions are kept within 320 m minus twice the man's radius (80041ecc) | | redesign |
 | Trigger queue | 1,999, no check | with the 2000th all waiting triggers are lost | static array |
 | Drawing | no limit, no list; five meshes by distance | only time | - |
-| Sound | 24 channels in 3D, 4 in 2D, 2 streams (801580e0) | sounds compete by priority minus distance (8015e46c); the weaker ones are not heard (inferred) | 801580e0 |
+| Sound | 24 channels in 3D, 4 in 2D, 2 + 1 streams, 1 music (801580e0) | sounds compete by priority minus distance times a fall-off value of the sound (8015e46c); the weaker ones are not heard (inferred) | 801580e0 |
 
 ### Memory
 
@@ -184,7 +193,7 @@ One more man needs 0xEA0 = 3,744 bytes for the body, about 180 bytes of lists, a
 
 ### Speed
 
-There is no time budget for soldiers. Every living man thinks, moves and collides every frame. If a frame takes too long, the game runs in slow motion, because the time step is fixed at 1/50 or 1/60 s (80073830).
+There is no time budget for soldiers. Every man in use thinks, moves and collides every frame that is not paused. If a frame takes too long, the game runs in slow motion, because the time step is fixed at 1/50 or 1/60 s (80073830).
 The sort by x and the neighbour search are cheap in open fields and slow when all men stand at the same x.
 
 ### Shortest way to a bigger battle
@@ -203,7 +212,7 @@ For a PC version without these walls: replace the 8-bit neighbour numbers by int
 
 ## 7. Open questions
 
-- The larger pool has not been tested here; the steps come from reading.
+- A pool above 170 has not been tested here; the steps come from reading.
 - What the scripts of a level do when more men live than planned. Many of them count kills.
 - Which sounds are dropped first in a very large crowd was not followed through the sound code.
 - Word 17 of the spawn point sets a flag of the soldier (Character +0x234, bit 0x04, 80044474); who reads it was not found. Word 23 is handed to the squad when he joins and ignored there (80146550).

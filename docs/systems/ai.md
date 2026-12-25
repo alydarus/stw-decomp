@@ -29,16 +29,17 @@ The walking part runs separately, after that. Bosses are ordinary soldiers in wh
 | Target module | manager +0x104 | keeps the opponent; update 801265e4 |
 | Steering helper | manager +0x108 | walking; update 80134924 |
 | Message ring, ten messages | manager +0x08 | how the parts and other soldiers talk; one bit per message type |
-| Fight record (`Health`) | Character +0x310 | health, hit counters, and the eight slices **around this character**; cleared by 8009f258 |
+| Fight record (`Health`) | Character +0x310 | health, hit counters, and the eight slices **around this character**; its fight part (slices, seats, counters, timers; not health) is cleared by 8009f258 |
 | Type values (`BattleStats`) | table 803c2e54, 0x84 bytes per character type | read from `battle.txt` by 8016e894 |
 | Attack table | 803a314c, 0x98 bytes per weapon table | filled from the animations by 800e8bf0 |
 
-The modules live in a fixed block of memory inside the soldier. If a set does not fit, the allocation returns null (80044474).
+The modules live in a fixed block of memory inside the soldier. If a set does not fit, the allocation returns null (80044474). Nobody handles that: `Character_Spawn` calls `CombatManager_Init` also with an empty pointer.
 When the first brain is built, 800e55f4 also adds up the size of every set once. If the largest reaches 0x81c bytes, the game stops with a panic on purpose.
+This sum is a second, hand-written list in 800e55f4 and does not match the first everywhere (Sejanus is counted with a block module he does not get, Crassus with the plain one, the Minotaur with a melee module). Change both lists.
 
 **The brain sleeps unless an order keeps it awake.** Each frame the soldier's order puts the manager on a list and sets `active = 1`. Three orders do this:
 ACT_ATTACK (80034850), ACT_GUARD (801d87f4) and the reaction order (801d9610). At the end of the frame `active` becomes 2.
-If nobody sets it to 1 again, the next frame resets the brain and drops it from the list (80163f34). A soldier with only an idle order therefore never fights by himself; a reaction has to wake him.
+If nobody sets it to 1 again, the next frame resets the brain and drops it from the list (80163f34); so does death. A soldier with only an idle order therefore never fights by himself; a reaction has to wake him.
 
 ### The modules
 
@@ -46,13 +47,13 @@ If nobody sets it to 1 again, the next frame resets the brain and drops it from 
 |---|---|---|
 | Idle (801319f0) | waits, taunts, celebrates a kill, reacts to an invisible player | 1; taunts 20; invisible player 98 (80131fc8) |
 | Tactical (800e7f14) | chooses a slice and a distance, gives the goal to the steering | always runs, see below |
-| Positional (8013ec84) | asks for and gives back the melee turn, chooses the flanking style | 0, works in its update only |
+| Positional (8013ec84) | asks for and gives back the melee turn, chooses the flanking style | 0, works in its update only (its act 801419d0 and late update 80141728 are empty) |
 | Melee (80141be4) | waits, chooses and starts the attack | 50 while striking (80142738) |
 | Block (8012d2e4) | shield, counterstrike, bash | 30, held 65, badly beaten 80 (8012db84) |
 | Dodge (801304e8) | rolls and steps | 31, 66 or 85 (8013123c, 80130bd8) |
 | Ranged (8012c4a4, in the special slot) | bow and throwing axe | 60 (8012cac8) |
 
-The largest number wins; on a tie the earlier slot wins (80164588). Zero never acts.
+The largest number wins; on a tie the earlier slot wins (80164588). Zero never acts. When the steering has just made him face a thing (8013622c), the modules are only updated and none acts for one frame.
 
 ### Module sets (COMBAT_MODULE_SET, built in 800e55f4)
 
@@ -67,10 +68,10 @@ I = idle, T = tactical, P = positional, M = melee.
 | MS_ASSASSIN | as _BD, own tactical module (leaps and rolls, 80139788) |
 | MS_BEOWULF | as _BD, own tactical module (8013ad08) |
 | MS_ROMAN_ZOMBIE | I T P M, own tactical module: wanders on a drifting heading (8013c19c) |
-| MS_GIGANTES | I T P M plus grab module (8018c4e8). For model 9, the Minotaur: a special module (8023f624) and **no** melee module |
+| MS_GIGANTES | I T P M plus grab module (8018c4e8). For character type 9, the Minotaur: a special module (8023f624) and **no** melee module |
 | MS_CRASSUS | own tactical (801e0018) and block, I P M, dodge |
 | MS_INFERNUS | own melee: the flame thrower (801e1b48) |
-| MS_POWER | own tactical (runs to pickups, 801e441c), own block, dodge, own special (801e4590) |
+| MS_POWER | all seven: I P M, own tactical (runs to pickups, 801e441c), own block, dodge, own special (801e4590) |
 | MS_SEJANUS | special (8024a940), T P M, **no** idle |
 | MS_ARES | I T P M, special (8025d2e4); an extra block module if he is the main Ares and not a clone |
 | MS_PRIESTESS, MS_ARCHI | one idle module that does everything (801e6138, 80133c7c) |
@@ -108,14 +109,14 @@ The start index of the think loop moves on by one each frame, so nobody is alway
 ### Choosing an enemy
 
 - A soldier knows at most **five** enemies within 5 m, nearest first (8005d87c, `enemy_max` in 8003fa74). He searches this list about once a second (80128ea0).
-- If it is empty he waits for the "may search" mark. **Only one brain per frame** has it. It lets him look through the whole level for the nearest enemy (8005d634).
+- If nobody in it suits him he waits for the "may search" mark (in mode 6 the mark lets him search the men in the guard area instead). **Only one brain per frame** has it. It lets him look through the whole level for the nearest enemy (8005d634).
   Height counts heavily: above 4 m difference, height is multiplied by 30.
 - An enemy is refused when he is not hostile, on a ladder, not attackable, or crowded: the sum of EFFECTIVE_ATTACKER_NUM of his attackers would reach **twice** his IDEAL_MIN_ATTACKERS.
-  A nearer man may still push in; the farthest attacker is then thrown out (8012b0ac, 8012b22c, 80125968).
-- Attackers reconsider at a random interval of 5 to 10 s and prefer enemies with too few attackers (80127bf0).
+  A man who is nearer than the farthest attacker may still push in; the one noted as farthest then loses his target (8012b0ac, 8012b22c, 80125968, 800e7694).
+- Attackers reconsider at a random interval of 5 to 10 s and prefer enemies with too few attackers (80127bf0). Sooner, from 1 s after choosing, they change to their nearest enemy if he is in front and not more than 1.25 times as far away as the present one.
 
 The attack order sets the mode (`TargetModule.mode`): 1 any enemy, 2 protect the named character, 3 attack the named character, 4 attack a squad, 5 the nearest squad, 6 only enemies inside a guard area.
-Kind 0 in the level data becomes 3 with the player as the victim (800344bc). Castor, Pollux and Elektra turn "any enemy" into "protect the player" in the same function.
+Kind 0 in the level data becomes 3 with the player as the victim (800344bc). Castor, Pollux (also as a zombie) and Elektra turn "any enemy" into "protect the player" in the same function, and protect him instead of anybody else named, as long as field +0x24 of the order is 0.
 
 ### Who may attack when
 
@@ -125,10 +126,11 @@ Kind 0 in the level data becomes 3 with the player as the victim (800344bc). Cas
    |---|---|---|---|---|
    | melee seats | 1 | 2 | 3 | 4 |
 
-   Difficulty 0: one fewer, but at least 1. Difficulty 3: two more, but not above the number of attackers.
+   Difficulty 0: one fewer, but at least 1. Difficulty 3: two more, but not above the number of attackers. A newly reset fighter has 3 until the first count (8009f258).
    *Tried in the game with 23 attackers: 3 seats at difficulty 0, 4 at 2, 6 at 3, 4 at 4, and all of them were taken. More seats alone did not bring more blows (30, 30, 31, 30 in 73 s): MIN_IMPACT_TIME_DIFF, 1.7 s for these soldiers, sets the pace.*
-2. **Asking** (801413c0, at most once a second). The soldier must be front man of his slice, or under the script order "attack now". If all seats are taken he may replace the attacker who has been at it longest, unless that one has a higher BATTLE_PRIORITY.
-3. **Giving back** (8013f270). After PREFERED_TIME_IN_MELEE times a random 0.5 to 1.0, and only if the victim has at least as many attackers as seats and another front man of the same or higher BATTLE_PRIORITY can take over (80140e48). Men who stand behind the victim are preferred ten to one.
+2. **Asking** (801413c0, at most once a second). The soldier must be front man of his slice, or under the script order "attack now". If all seats are taken he waits. Only a type with QUICK_RETALIATE that has just been attacked by this enemy may push somebody out, and then asks at once: he takes the place of the marked front man who has been in his role longest, unless that one has a higher BATTLE_PRIORITY (8013f990).
+3. **Giving back** (8013f270). After PREFERED_TIME_IN_MELEE times a random 0.5 to 1.0, and only if the victim has at least as many attackers as seats and another front man of the same or higher BATTLE_PRIORITY can take over (80140e48). The longest waiting time multiplied by BATTLE_PRIORITY wins; men who stand behind the victim count ten times. A priority of 0 is never chosen.
+   Without a successor a seat is given up only if there are more attackers than seats, or if PREFERRED_POS_REF is above 10.
 4. **Waiting** (80141f68). Between two attacks: ATTACK_INTERVAL_TIME times a random 0.5 to 1.0. If the victim has had no fight for longer than his own interval, the wait shrinks to 0.5 to 1.0 s. A crowd does not leave an idle victim alone.
 5. **Choosing** (8014411c, 80143e74). A die roll with ATTACK_PROBABILITY sets the distance he walks to. Then all attacks are scored by distance; a good one is taken at once.
 6. **Last check** (801448c0). The blow must land at least MIN_IMPACT_TIME_DIFF away from the latest announced blow on the same victim (a quarter of that if the victim is idle). The victim must not have taken MAX_MULLER_COUNT hits in a row.
@@ -151,7 +153,8 @@ Distance in a slice = own MIN_AGRESSION_DIST (or a value set by the melee module
 
 ### `data/battle.txt`
 
-A text file on the disc with its own explanation at the top. It is read at level start (8016c8c0, 8016e894). Later lines overwrite earlier ones; DUPLICATE_FROM_CHARACTER copies another type first.
+A text file on the disc with its own explanation at the top. It is read at level start (8016c8c0, 8016e894). Later lines overwrite earlier ones; DUPLICATE_FROM_CHARACTER copies another type at the place where it stands, so write it first.
+Two keywords only add: ATTACK_INFO switches flags on and never off, and ATTACK_PROBABILITY 0 also sets the flag "not to be chosen" (2), which a later number does not remove (8016e894).
 
 **There are 24 copies on the disc:** the loose file `data/battle.txt` and one inside each of the 23 level and arena paks. All are identical as shipped.
 A file is looked up in the open paks first and on the disc only if no pak has it (8000b0e8). A level load opens the pak of the level, reads `battle.txt`, and closes the pak when it is done (800731bc). So:
@@ -166,7 +169,7 @@ Every recipe below that names a keyword of `battle.txt` means the copy in the pa
 |---|---|---|
 | ATTACK_INTERVAL_TIME | seconds, kept in tenths, max 25.5 | wait between attacks |
 | MIN_IMPACT_TIME_DIFF | seconds; 0 or less = no check | spacing of blows on one victim |
-| IDEAL_MIN_ATTACKERS | count | half of how many may target this type |
+| IDEAL_MIN_ATTACKERS | sum of EFFECTIVE_ATTACKER_NUM | half of how much attacker weight may target this type |
 | EFFECTIVE_ATTACKER_NUM | count; 0 = does not count | how much this type fills that quota |
 | PREFERED_TIME_IN_MELEE | whole seconds, max 255 | length of a melee turn |
 | PREFERRED_POS_REF | place number; above 10 = stay out of melee | archers use 12 |
@@ -177,8 +180,8 @@ Every recipe below that names a keyword of `battle.txt` means the copy in the pa
 | MIN_AGRESSION_DIST, AGRESSION_DIST_RANGE | metres | distance of the first ring, random extra |
 | BLOCK_SKILL, DODGE_SKILL, ARROW_... | percent | see above |
 | BLOCK_UP_TIME | seconds | shield stays up 0.5 to 1.0 times this (8012ef50) |
-| MISSILE_ROF | seconds between shots, despite its name | the wait is random between 0 and this (8012cc24, axe throwers) |
-| ATTACK_SELECTION_NUM_FRAMES | frames, 1 to 8 | **low = decides faster**. Stored as 9 minus the value (8016e894): that many attacks are checked per frame (8014411c). 8 = one per frame, 1 = eight per frame |
+| MISSILE_ROF | seconds between shots, despite its name; at most 12.7 | the wait is random between 0 and this (8012cc24, axe throwers). Kept in tenths and read as a signed byte: 12.8 to 25.5 count as negative = no wait at all |
+| ATTACK_SELECTION_NUM_FRAMES | frames, 1 to 8 | **low = decides faster**. Stored as 9 minus the value (8016e894): that many attacks are checked per frame (8014411c). 8 = one per frame, 1 = eight per frame. 9 also gives one, but 10 and more wrap and give eight |
 
 ### Constants in the code
 
@@ -186,7 +189,7 @@ Every recipe below that names a keyword of `battle.txt` means the copy in the pa
 |---|---|---|
 | melee seats | table above | 800a1650 |
 | seats in memory | 6 | Health +0x48 |
-| archer stops shooting / starts again | 2.5 m / 5 m | 8012cac8 |
+| archer stops shooting / starts again | 2.5 m / 5 m; while he is stopped, a wait after a refused shot does not run down | 8012cac8 |
 | own men in the line of fire | shot refused, 1 m to each side | 8012bb0c |
 | bosses with MS_POWER: time between power attacks | 8 s | 801e4a54 |
 | Crassus: time between calls for the Medusa blast | 5 to 20 s, shorter with less health | 801e0480 |
@@ -260,7 +263,7 @@ The goal is a random place `<name>_m1` to `_m20`: more than 5 m from himself and
 
 ### Decision table: Minotaur (special module on top of the grab module)
 
-Choice 80241af4, steps 8023f830. Its priority is always 100 at the end of the choice, so the melee module and the others do not get their turn.
+Choice 80241af4, steps 8023f830. Its priority is always 100 at the end of the choice, so his idle, tactical and positional modules never act (a melee module he does not have).
 
 | Step | What he does | Next |
 |---|---|---|
@@ -279,7 +282,7 @@ Charges run only along the two axes of the world. A new arena must be built squa
 1. **More men hit at once:** the table in 800a1650. Up to 6 without other changes; above 6 enlarge `melee[6]` in `include/include/shared/health.h` and the loops in 801413c0, 80140e48, 8014172c and 8013f990.
 2. **Faster attacks for one enemy type:** lower ATTACK_INTERVAL_TIME. Lower MIN_IMPACT_TIME_DIFF too, or neighbours still wait for each other.
    *Tried in the game: works, but only with **three** values together. 23 weak grunts round a hero who stands still, blows that hit in 73 s: 30 in the original, 33 with ATTACK_INTERVAL_TIME 1 instead of 5, 31 with MIN_IMPACT_TIME_DIFF 0.2 alone, 48 with both, 81 when MAX_MULLER_COUNT is raised to 50 as well (and MIN_IMPACT_TIME_DIFF 0).*
-3. **Bigger crowd around the player:** raise IDEAL_MIN_ATTACKERS of THE_SPARTAN. The shipped 20 allows 40 attackers. Values of the weapon forms (THE_SPARTAN_USING_...) are not used for this: the record is chosen by character type (8009f538).
+3. **Bigger crowd around the player:** raise IDEAL_MIN_ATTACKERS of THE_SPARTAN. The shipped 20 allows attackers with a sum of 40 in EFFECTIVE_ATTACKER_NUM: 40 common soldiers (1 each), fewer heavy ones. Values of the weapon forms (THE_SPARTAN_USING_...) are not used for this: the record is chosen by character type (8009f538).
    *Tried in the game: works. With 20 all 23 enemies of the arena crowded round the hero, with 3 only 7 (twice the value plus one). 40 changes nothing if there are no more enemies. The number of blows stayed the same.*
 4. **An elite that never waits for a turn:** MELEE_CONSTANTLY YES.
    *Tried in the game: works, they fight without a seat (0 or 1 of 4 seats taken). But the hero is not hit more often (32 blows instead of 30), because MIN_IMPACT_TIME_DIFF still spaces the blows. Lower that value too.*
@@ -302,11 +305,11 @@ Charges run only along the two axes of the world. A new arena must be built squa
 | Melee seats | 6 | extra attackers are not entered in the list |
 | Slices, places per slice | 8, 15 | later men get "no place" (16) and stand far out (800a13dc) |
 | Module memory | 0x81c bytes per soldier with everything else in it | allocation returns null; a set that is too large stops the game at the first brain (800e55f4) |
-| Whole-level enemy search | one brain per frame | with 240 active fighters a lonely man can wait 240 frames, 4 to 5 s |
-| Users of the power bar | 5 besides the player | 80044474 |
-| Power task | **one** global object, 803cc540 | two bosses with MS_POWER or MS_CRASSUS at the same time share it (inferred: they disturb each other) |
+| Whole-level enemy search | one brain per frame | the mark goes round the list; with 240 active fighters a lonely man can wait about 240 frames, 4 to 5 s |
+| Users of the power bar | 5 besides the player | the sixth writes through a null pointer (80044474) |
+| Power task | **one** global object, 803cc540 | two bosses with MS_POWER, MS_CRASSUS or MS_ARES at the same time share it (inferred: they disturb each other). Each copy of Ares writes to it when it is made (8025d2e4) |
 | Character types in `battle.txt` | 85 | table size |
-| Attack kinds per weapon | 10 | attack table |
+| Attack kinds per weapon | 10 (clips 0x31 to 0x3A) | attack table. An attack without an impact text in its clip is never chosen (800e8bf0). Damage values exist for 57 attacks |
 
 ## 7. Open questions
 

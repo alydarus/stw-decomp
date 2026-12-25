@@ -64,7 +64,7 @@ level loading                                    once
   +---- 800456fc Deactivate <---- 8005c9d0 clean-up <---- 8005c25c corpse list
 ```
 
-- **Activate** (8005bf10) takes an object from the free list. If living plus corpses already reach the limit, it takes the first corpse instead.
+- **Activate** (8005bf10) takes an object from the free list. If living plus corpses already reach the limit, it takes the first corpse instead, if there is one.
 - **AttachToKind** (8004423c) sets the type number, bones, size factor, radius, height and weapon volume.
 - **Spawn** (80044474) sets position and heading, clears the switches, loads health (8009f224 -> 8009f404), creates the orders, the combat manager (only if the type
   has a module set) and, for the hero and some bosses, the power bar. It also applies what the spawn point in the level says: alliance group, "invincible", battle mode.
@@ -130,8 +130,8 @@ Other sources of damage have their own functions: missiles 8004c5d8, blasts 8004
 1. 800468e0 sees health 0 and calls Kill (8004669c): dead flag, score for the hero if he did it, body moves to alliance group 0x13, living count of the type goes down.
 2. The current order is replaced by the death order. The class was chosen at spawn (800405b0): zombie, explosive, Gigantes, Sejanus, priest or normal.
 3. The death order stops the AI and frees path and squad place (80206690), then every frame (80206254) waits until the body no longer moves and drops the items (80046b34).
-4. Once the body lies on the ground and 2.0 s have passed, the spawn point is told (802064a0). It puts the body on the corpse list (8005c25c).
-5. A corpse is removed after 15 s at the earliest, only if fewer than 10 places are free, and **not while it is visible** (+0x233, 0x04); at most 6 go in one frame.
+4. Once the body lies on the ground and 2.0 s have passed, the spawn point is told (802064a0). If the man came from a spawner, it puts the body on the corpse list (8005c25c). Men who came with their group keep their body in use (801724d8, see spawning_and_limits.md).
+5. A corpse is removed after 15 s at the earliest, only if fewer than 10 places are free, and **not while it is visible** (+0x233, 0x04); one goes per frame while places are still short, otherwise up to 6.
    A switch (+0x23A, 0x08) removes it at once, whatever its age. A new spawn may take it earlier (8005c9d0, 8005bf10).
 
 ## 4. Numbers you can change
@@ -164,8 +164,8 @@ A restart that keeps the level in memory does not read it again (800731bc). Rows
 | `COMBAT_MODULE_SET` | name | which AI modules he gets (800e55f4) |
 | `WEAPON_DAMAGE attack = n [impact] [remap]` | points | damage table 80351CA8, see activities.md |
 
-Stored in a changed form: `ATTACK_INTERVAL_TIME` and `MISSILE_ROF` in tenths of a second, one byte; `BLOCK_DANGER_RANGE` squared; `SURROUNDING_SKILL` as 50 minus the value;
-`ATTACK_SELECTION_NUM_FRAMES` as 9 minus the value, kept between 1 and 8.
+Stored in a changed form: `ATTACK_INTERVAL_TIME` and `MISSILE_ROF` in tenths of a second, one byte (MISSILE_ROF is read with a sign, so above 12.7 s the wait disappears); `BLOCK_DANGER_RANGE` squared; `SURROUNDING_SKILL` as 50 minus the value;
+`ATTACK_SELECTION_NUM_FRAMES` as 9 minus the value, kept between 1 and 8 (10 and more wrap to 8).
 
 Traps in this file:
 
@@ -234,7 +234,7 @@ hand to hand at the same time, level 3 up to two more (800a1650).
 
 | Limit | Value | What happens beyond it |
 |---|---|---|
-| Characters in a level | level file, at most 170 (inferred: arrays with 170 places, one per character, in 801bcf2c) | written behind the array (inferred). Next wall is 255 (8-bit numbers in 8005d27c) |
+| Characters in a level | level file, at most 170 | the neighbour table (0x4000 bytes at 80361D40, 0x60 for each body) is written over its end (8005d27c). Next wall is 255 (8-bit numbers in 8005d27c) |
 | Types in one level | 32 | array in the character manager, not checked (8005b5ac) |
 | Rows of fight values | 87 (0x57) | the global values follow directly at +0x2CDC |
 | Rows of the damage and attack tables | 85 (0x55) | the parser skips attack lines for higher numbers |
