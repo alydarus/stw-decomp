@@ -1,5 +1,6 @@
 /* EntLoad_BOSS_MONITOR @ 8027188c  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef struct S8027188cb {
     char p0[0x38];
     s32 actor_id;
@@ -22,7 +23,7 @@ void *EntLoad_BOSS_MONITOR(S8027188c *arg0, S8027188cb **arg1) {
     S8027188cb *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = Memory_Alloc(0x40, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(sizeof(Ent_BOSS_MONITOR), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__16Ent_BOSS_MONITORFv(var_r31);
     }

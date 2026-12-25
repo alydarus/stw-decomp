@@ -43,6 +43,13 @@ typedef struct HydraHead {
     void *detector;             /* 0x3d8 8014e0f4 */
 } HydraHead;
 
+/* the mother head: HydraHead and 0x10 bytes more (allocated at 8026d004). Its constructor 8014e704, destructor 801560fc and the functions
+ * 8014e7d4 .. 8014e954 do not touch them. */
+typedef struct HydraHeadEntity {
+    HydraHead head;
+    u8 x3dc[0x10];
+} HydraHeadEntity;                  /* 0x3ec bytes */
+
 typedef struct HydraSeveredHead {
     u8 x0[0x20];
     AIChar *host;               /* 0x20 */

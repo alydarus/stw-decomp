@@ -13,7 +13,11 @@ inline UpdateListEntity::UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
 struct Ent_CHARACTER_ZONE : UpdateListEntity {
     int m20;
     int m24;
+    signed char m28;
     Ent_CHARACTER_ZONE();
     virtual ~Ent_CHARACTER_ZONE();
 };
 Ent_CHARACTER_ZONE::Ent_CHARACTER_ZONE() { m20 = 0; m24 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_CHARACTER_ZONE, Shared_Ent_CHARACTER_ZONE);

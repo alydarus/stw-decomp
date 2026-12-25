@@ -36,3 +36,6 @@ struct Ent_ACT_RESURRECT : CharacterOrder {    /* vtable 0x803380B8 */
 };
 Ent_ACT_RESURRECT::Ent_ACT_RESURRECT() : CharacterOrder(20, 0) {
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ACT_RESURRECT, Shared_Ent_ACT_RESURRECT);

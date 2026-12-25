@@ -23,7 +23,7 @@ void CharacterTexture_Load(CharacterTexture *texture, void *set) {
     count = texture->count;
     users = *count;
     *count = users + 1;
-    ref = Memory_Alloc(8, D_80339688, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    ref = Memory_Alloc(sizeof(CountedRef), D_80339688, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (ref != NULL) {
         if (texture != NULL) {
             held = texture->count;

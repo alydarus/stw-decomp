@@ -1,5 +1,6 @@
 /* EntLoad_LADON_MARKER @ 8027059c  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef struct S8027059ca {
     void *record;
     char p4[0x4];
@@ -30,7 +31,7 @@ void *EntLoad_LADON_MARKER(char *arg0, S8027059ca *arg1) {
         LadonManager_add_marker(temp_r3, arg1->index, record->target, record->target_id, record->trigger_id);
         return 0;
     }
-    var_r31 = Memory_Alloc(0xBAC, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(sizeof(LadonManager), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
         var_r31 = __ct__12LadonManagerFv(var_r31);
     }

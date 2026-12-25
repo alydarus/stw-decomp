@@ -196,7 +196,7 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
         switch (state) {
         case 2:
             if (sscanf(q, "%d", &cnt) == 1) {
-                C *nc = (C *)Memory_Alloc(0xc, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                C *nc = (C *)Memory_Alloc(sizeof(C), D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                 if (nc) {
                     nc->p = 0;
                     nc->q = 0;
@@ -212,7 +212,7 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
         case 4:
             if (sscanf(q, "%s", key) == 1) {
                 if (stricmp(key, "EMITTER") == 0) {
-                    P *np = (P *)Memory_Alloc(0x78, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                    P *np = (P *)Memory_Alloc(sizeof(P), D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                     if (np) {
                         np->view = 0;
                         np->v54 = 0.0f;
@@ -240,7 +240,7 @@ extern "C" void *Parser_ParseEffectFile(O *o, char *name, void *arg) {
                     smp = np;
                     state = 5;
                 } else if (stricmp(key, "PARTICLE") == 0) {
-                    Q *nq = (Q *)Memory_Alloc(0xe4, D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                    Q *nq = (Q *)Memory_Alloc(sizeof(Q), D_8031baa8, "GC_HW2_Release_Prefix.h", 0x33, 4);
                     if (nq) {
                         nq->anim_speed = 0.0f;
                         nq->anim_last = 0;

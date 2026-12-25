@@ -13,7 +13,11 @@ inline UpdateListEntity::UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
 struct Ent_INFOTEXT_LABELLED : UpdateListEntity {
     char pad20[16];
     int m30;
+    signed char start_sound;
     Ent_INFOTEXT_LABELLED();
     virtual ~Ent_INFOTEXT_LABELLED();
 };
 Ent_INFOTEXT_LABELLED::Ent_INFOTEXT_LABELLED() { m30 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_INFOTEXT_LABELLED, Shared_Ent_INFOTEXT_LABELLED);

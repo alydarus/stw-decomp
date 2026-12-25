@@ -22,3 +22,6 @@ struct SquadManager : UpdateListEntity {
     virtual ~SquadManager();
 };
 SquadManager::SquadManager() { m34 = 0; m38 = 0; m3c = 0; m24 = 0; m20 = 0; m30 = 0; m28 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(SquadManager, Shared_SquadManager);

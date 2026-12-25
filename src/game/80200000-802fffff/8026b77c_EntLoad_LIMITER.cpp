@@ -40,7 +40,9 @@ struct EntityBase { virtual ~EntityBase(); EntityBase() {} };
 struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned char f0:1, f1:1, f2:1, f3:1, f4:1, f5:1, f6:1, f7:1; EntityInterface() { a = 0; b = 0; c = 0; d = 0; e = 0; f0 = 1; f1 = 1; } virtual ~EntityInterface(); };
 struct Ent_LIMITER : EntityInterface {
     Ent_LIMITER() { }
-    char padz[16];
+    unsigned char group;
+    int start_limit, limit;
+    unsigned char active;
     virtual ~Ent_LIMITER();
     void init(unsigned char, unsigned char);
 };
@@ -52,8 +54,11 @@ void init__11Ent_LIMITERFUcUc(void *, unsigned char, unsigned char);
 struct S { char p[0x38]; int a, b; };
 extern "C" Ent_LIMITER *fn_8026b77c(char *self, S **argp) {
     S *s = *argp;
-    void *p = operator new(36, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_LIMITER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_LIMITER *o = new (p) Ent_LIMITER;
     o->init(s->a, s->b & 0xff);
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_LIMITER, Shared_Ent_LIMITER);

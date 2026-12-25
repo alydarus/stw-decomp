@@ -74,7 +74,7 @@ struct EntityManager {
 };
 extern "C" Ent_RELAY *fn_80269f30(EntityManager *self, Record **argp) {
 
-    void *p = operator new(76, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_RELAY), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_RELAY *o = new (p) Ent_RELAY;
     Record *s = *argp;
     Init__5RelayFPii(o, self->data + s->targets, s->target_count);

@@ -44,3 +44,6 @@ Ent_EXPERIENCE::Ent_EXPERIENCE(unsigned type, signed char n) {
     default: x18 = 0x3c; break;
     }
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_EXPERIENCE, Shared_Ent_EXPERIENCE);

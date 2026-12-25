@@ -7,3 +7,6 @@ struct Ent_FADE_IN : EntityInterface {
     virtual ~Ent_FADE_IN();
 };
 Ent_FADE_IN::Ent_FADE_IN(float p) { m14 = p; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_FADE_IN, Shared_Ent_FADE_IN);

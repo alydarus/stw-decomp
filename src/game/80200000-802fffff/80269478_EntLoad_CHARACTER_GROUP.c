@@ -1,6 +1,7 @@
 /* EntLoad_CHARACTER_GROUP @ 80269478  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool+postinc) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 /* the characters of one type that appear together */
 typedef struct Record {
     LevelRecord head;
@@ -22,7 +23,7 @@ void *EntLoad_CHARACTER_GROUP(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = context->record;
-    group = Memory_Alloc(0x34, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    group = Memory_Alloc(sizeof(Ent_CHARACTER_GROUP), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (group != 0) {
         group = __ct__19Ent_CHARACTER_GROUPFv(group);
     }

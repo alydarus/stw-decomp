@@ -10,7 +10,11 @@ struct UpdateListEntity : EntityInterface {
 };
 inline UpdateListEntity::UpdateListEntity() { m1c = 0; m18 = 0; m14 = 0; }
 struct Ent_HEALTH_MONITOR : UpdateListEntity {
+    int threshold, previous_hp; unsigned char below; int entity_id; unsigned char remove_on_trigger;
     Ent_HEALTH_MONITOR();
     virtual ~Ent_HEALTH_MONITOR();
 };
 Ent_HEALTH_MONITOR::Ent_HEALTH_MONITOR() { }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_HEALTH_MONITOR, Shared_Ent_HEALTH_MONITOR);

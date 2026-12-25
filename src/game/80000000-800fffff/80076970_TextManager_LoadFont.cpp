@@ -1,12 +1,12 @@
 /* TextManager_LoadFont @ 80076970  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func fn_80076970__8FontListFPCcUib; polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 //CPP
 #include "match/ctx.h"
+#include "match/font.h"
 
 /* Loads one font (DATA\\generic_graphics\\Fonts or the text folder of the current language) into a slot: idx = 0xffffffff
  * takes the next free slot, any other idx replaces what is there. Evidence: the file name passed to the allocator is
  * "text_manager.cpp" (0x80317560), the paths and file types in the code, and 800731bc, which calls this with "APP_ps2font"
  * right before the log text "After installing font". The text folder is named by the table at 0x8031bc8c: "English", "French", ... */
-struct Font;
 extern "C" {
 extern char D_80361984[];
 extern int D_80361bf8[];
@@ -79,7 +79,7 @@ int TextManager::LoadFont(const char *name, u32 idx, bool localised)
         slot = fontCount;
     }
     k = Find__7PageSetFPCc(D_80365d8c + 0xcc, name);
-    p = (Font *)Memory_Alloc(0x7630, D_80317560, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = (Font *)Memory_Alloc(sizeof(Font), D_80317560, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = Font_ctor(p, sizeFile, k, language, 0x10, 0x10, 0x100);
     fonts[slot] = (Font *)p;
     if (replace) return idx;

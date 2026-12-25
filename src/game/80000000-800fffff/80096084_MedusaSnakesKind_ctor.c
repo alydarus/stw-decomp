@@ -1,5 +1,6 @@
 /* 80096084 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MedusaSnakesKind_ctor */
 #include "match/character_kind.h"
+#include "match/skeleton.h"
 #include "include/game_enums.h"
 extern char D_8031b308[];
 extern char D_80318280[][64];
@@ -59,7 +60,7 @@ MedusaSnakesKind *MedusaSnakesKind_ctor(MedusaSnakesKind *o, int a) {
     strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);
     strcat(buf, D_803197c0[CT_MEDUSA_SNAKES]);
     strcat(buf, "2.CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, CT_MEDUSA_SNAKES, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[CT_MEDUSA_SNAKES]);

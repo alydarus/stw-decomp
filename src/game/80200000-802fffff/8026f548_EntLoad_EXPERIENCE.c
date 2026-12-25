@@ -1,6 +1,7 @@
 /* EntLoad_EXPERIENCE @ 8026f548  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     LevelRecord head;
     u32 kind;                         /* 0x38 */
@@ -16,7 +17,7 @@ void *EntLoad_EXPERIENCE(EntLoader *manager, LoadContext *context) {
     Record *record;
 
     record = context->record;
-    entity = Memory_Alloc(0x20, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_EXPERIENCE), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = __ct__14Ent_EXPERIENCEFUiSc(entity, record->kind, (s8) record->amount);
     }

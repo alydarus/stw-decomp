@@ -1,6 +1,7 @@
 /* EntLoad_ACT_GUARD @ 8026c3f4  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     ActivityRecord base;
     int area_id;                    /* 0x70 */
@@ -22,7 +23,7 @@ void *fn_8026c3f4(EntLoader *manager, LoadContext *context) {
     char *entity;
     Record *record;
 
-    entity = Memory_Alloc(0x80, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_ACT_GUARD), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = Ent_ACT_GUARD_ctor(entity);
     }

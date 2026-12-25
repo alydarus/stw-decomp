@@ -61,7 +61,7 @@ struct Record {
 extern "C" Ent_CAPACITOR *fn_8026a6b0(char *self, Record **argp) {
 
     Record *s = *argp;
-    void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_CAPACITOR), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_CAPACITOR *o = new (p) Ent_CAPACITOR;
     Ent_CAPACITOR_init(o, s->needed, s->when_full, s->start_count);
     return o;

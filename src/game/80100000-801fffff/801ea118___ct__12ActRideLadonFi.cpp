@@ -48,3 +48,6 @@ ActRideLadon::ActRideLadon(int x) : CharacterOrder(61, 0), x54(x) {
     x2c[4] = 2;
     x2c[5] = 2;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(ActRideLadon, Shared_ActRideLadon);

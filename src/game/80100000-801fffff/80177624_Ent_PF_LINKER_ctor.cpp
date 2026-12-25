@@ -10,3 +10,6 @@ struct Ent_PF_LINKER : EntityInterface {
     virtual ~Ent_PF_LINKER();
 };
 Ent_PF_LINKER::Ent_PF_LINKER() { m1c = 0; m18 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_PF_LINKER, Shared_Ent_PF_LINKER);

@@ -23,3 +23,6 @@ struct Ent_TORCH : UpdateListEntity {
     virtual ~Ent_TORCH();
 };
 Ent_TORCH::Ent_TORCH() { m24 = 0; m28 = 0; m2c = 0; m30 = 0; m34 = 0; m38 = 0; m3c = 0; m40 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_TORCH, Shared_Ent_TORCH);

@@ -1,6 +1,7 @@
 /* EntLoad_ACT_ANIMATE @ 80269c4c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntLoad_ACT_ANIMATE - alydarus (AI-generated); polished by gama20000 (AI-generated: Claude Opus 5.5, GPT-6.3 Astra) */
 /* GC 80269c4c calls 80033b88 (__ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii). See the type switch at 80067ad0. */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct Y { char p[0x1c]; int char_type; } Y;
@@ -32,7 +33,7 @@ N *EntLoad_ACT_ANIMATE(M *m, D **pd) {
     t = 0x8e;
     if (k) t = BattleTable_AddAnimFile(y, k) - 0xdd;
     a88 = d->facing_entity_id;
-    n = (N *)Memory_Alloc(0x78, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
+    n = (N *)Memory_Alloc(sizeof(Ent_ACT_ANIMATE), D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4);
     if (n) n = __ct__15Ent_ACT_ANIMATEFiUciUcUcUcfii(n, t, (u8)(d->counted != 0), d->limit, (u8)(d->x7c != 0), (u8)(d->x80 != 0), (u8)(d->turn_first != 0), d->yaw, d->stop_on_leave, a88);
     n->squad_filter = d->squad_filter;
     EntityZone_add_entity(x, n);

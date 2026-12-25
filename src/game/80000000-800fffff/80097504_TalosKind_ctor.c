@@ -1,6 +1,7 @@
 /* __ct__9TalosKindFii @ 80097504  EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __ct__9TalosKindFii */
 /* Name (gama20000, PR 180): 8005b990 selects this constructor for CT_TALOS (76); it installs the class table 8031b1d0. */
 #include "match/character_kind.h"
+#include "match/skeleton.h"
 extern char D_8031b1d0[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
@@ -79,7 +80,7 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
     strcat(buf, "1.CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280[k]);
@@ -99,8 +100,8 @@ TalosKind *__ct__9TalosKindFii(TalosKind *o, int k, int a) {
     strcat(buf, "2");
     CharacterTexture_Load(&o->textures[1], buf);
     __ct__8FileNameFiPCc(buf2, k, D_80318280[k]);
-    strcpy(o->path, D_80318280[k]);
-    DisplayAttributes_Load(buf2, o->display_attributes);
+    strcpy(o->display_attributes.path, D_80318280[k]);
+    DisplayAttributes_Load(buf2, &o->display_attributes);
     o->group = a;
     return o;
 }

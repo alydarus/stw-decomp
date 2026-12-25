@@ -27,3 +27,6 @@ struct Ent_HYDRA_TRIPWIRE : TriggerArea {
     virtual ~Ent_HYDRA_TRIPWIRE();
 };
 Ent_HYDRA_TRIPWIRE::Ent_HYDRA_TRIPWIRE(int n) { m2c = 2; m28 = 2; m30 = 0; number = n; inside = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_HYDRA_TRIPWIRE, Shared_Ent_HYDRA_TRIPWIRE);

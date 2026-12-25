@@ -8,3 +8,5 @@ struct EntityInterface : EntityBase { short a, b; int c, d; short e; unsigned ch
 struct Ent_KILL_O_METER : EntityInterface { int m14; char m18, m19; Ent_KILL_O_METER(char,int,char); virtual ~Ent_KILL_O_METER(); };
 Ent_KILL_O_METER::Ent_KILL_O_METER(char a, int c, char b) { m14 = c; m18 = a; m19 = b; }
 
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_KILL_O_METER, Shared_Ent_KILL_O_METER);

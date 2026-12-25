@@ -8,3 +8,6 @@ struct Ent_CHECKPOINT : EntityInterface {
     virtual ~Ent_CHECKPOINT();
 };
 Ent_CHECKPOINT::Ent_CHECKPOINT() { m30 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_CHECKPOINT, Shared_Ent_CHECKPOINT);

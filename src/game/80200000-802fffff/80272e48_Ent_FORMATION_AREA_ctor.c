@@ -63,3 +63,6 @@ D *Ent_FORMATION_AREA_ctor(D *o, const V4 *p, float k1, float k2, int a, int b, 
     o->v18 = f;
     return o;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D, Shared_Ent_FORMATION_AREA);

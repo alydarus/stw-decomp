@@ -31,3 +31,6 @@ Ent_ACT_CIVILIAN_PATROL::Ent_ACT_CIVILIAN_PATROL() {
     x5c = 0;
     xc0 = 0;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_ACT_CIVILIAN_PATROL, Shared_Ent_ACT_CIVILIAN_PATROL);

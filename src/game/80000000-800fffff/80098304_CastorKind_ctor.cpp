@@ -2,11 +2,12 @@
 /* Name (gama20000, PR 180): 8005bb20 selects this constructor for CT_CASTOR (14) and passes r4 to r6; it installs 8031b168, then 8031b100. The body does not read r6. */
 //CPP
 #include "match/ctx.h"
+#include "match/skeleton.h"
 
 
 typedef unsigned char u8;
 struct H { int *x0; int x4; };
-struct Z { int x0, x4; };
+struct Z { int x0, x4; void *x8; };
 extern "C" {
 extern char D_8031b168[];
 extern char D_8031b100[];
@@ -96,14 +97,14 @@ inline M::M() {
         h = 0;
         TextureSet_Load(path, &h);
         (*h)++;
-        p = Memory_Alloc(8, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(sizeof(H), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             ((H *)p)->x0 = h;
             ((H *)p)->x4 = 0;
         }
         sda_m72d4 = (H *)p;
         strcpy(path, "DATA\\CHR_MDLS\\STONE\\STONE");
-        p = Memory_Alloc(0xc, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(sizeof(Z), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             ((Z *)p)->x0 = 0;
             ((Z *)p)->x4 = 0;
@@ -133,7 +134,7 @@ inline O::O(int k, int a) {
         strcpy(buf, D_80318280[k]);
     strcat(buf, D_803197c0[k]);
     strcat(buf, ".CAS");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     x0 = p;
     strcpy(buf, D_80318280[k]);

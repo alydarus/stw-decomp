@@ -1,5 +1,6 @@
 /* 801efa70 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func AnimStream_init */
 #include "match/ctx.h"
+#include "match/new_array.h"
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { void *x0; int x4; } E;
@@ -34,14 +35,14 @@ void AnimStream_init(void) {
         D_803cc944[k] = 0;
         D_803cc924[k] = Memory_Alloc(0x8000, D_80331d90, "anim_stream_resource.cpp", 0x22, 0x40);
         memset(D_803cc924[k], 0, 0x8000);
-        arr = __construct_new_array(Memory_Alloc(0x70, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), AnimStreamBuffer_ctor, __dt__5OwnerFv, 8, 0xc);
+        arr = __construct_new_array(Memory_Alloc(0xc * sizeof(E) + ARRAY_HEADER, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4), AnimStreamBuffer_ctor, __dt__5OwnerFv, sizeof(E), 0xc);
         b = Memory_Alloc(0x30, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
         for (j = 0; j < 0xc; j++) {
             e = &arr[j];
             e->x4 = 0x78;
             e->x0 = Memory_Alloc(0x78, D_80331d90, "GC_HW2_Release_Prefix.h", 0x38, 4);
         }
-        p = Memory_Alloc(0xc, D_80331d90, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        p = Memory_Alloc(sizeof(P), D_80331d90, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (p) {
             p->n = 0xc;
             p->a = arr;

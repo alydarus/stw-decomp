@@ -1,5 +1,6 @@
 /* EntLoad_ACQUIRE_WEAPON @ 80271bd8  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
+#include "match/ent_classes.h"
 typedef struct S80271bd8 {
     char p0[0x38];
     s32 weapon;
@@ -17,7 +18,7 @@ void *EntLoad_ACQUIRE_WEAPON(char *arg0, S80271bd8 **arg1) {
     S80271bd8 *temp_r30;
 
     temp_r30 = *arg1;
-    var_r31 = Memory_Alloc(0x1C, (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
+    var_r31 = Memory_Alloc(sizeof(Ent_ACQUIRE_WEAPON), (D_8033E328), ("GC_HW2_Release_Prefix.h"), 0x33, 4);
     if (var_r31 != 0) {
      var_r31 = __ct__18Ent_ACQUIRE_WEAPONFv(var_r31);
     }

@@ -28,3 +28,6 @@ Ent_BOSS_MONITOR::Ent_BOSS_MONITOR() {
     x3c = sda_m7df4;
     sda_m7df4 = sda_m7df4 > 0 ? sda_m7df4 - 1 : 3;
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_BOSS_MONITOR, Shared_Ent_BOSS_MONITOR);

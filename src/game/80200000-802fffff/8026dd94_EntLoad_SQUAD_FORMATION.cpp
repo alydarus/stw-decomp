@@ -58,7 +58,7 @@ struct Record {
 };
 extern "C" L3_8033ef34 *fn_8026dd94(char *self, Record **argp) {
     Record *s = *argp;
-    void *p = operator new(124, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(L3_8033ef34), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     L3_8033ef34 *o = new (p) L3_8033ef34(s->x38, s->x3c, s->x40, s->x44, s->x48, s->x4c, s->x50, s->x54, s->x58);
     Ent_SQUAD_FORMATION_init(o, s->reaction_codes, s->reaction_params);
     return o;

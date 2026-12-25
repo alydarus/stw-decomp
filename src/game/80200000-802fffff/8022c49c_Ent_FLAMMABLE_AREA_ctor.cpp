@@ -37,3 +37,6 @@ struct Ent_FLAMMABLE_AREA : TriggerArea {
     virtual ~Ent_FLAMMABLE_AREA();
 };
 Ent_FLAMMABLE_AREA::Ent_FLAMMABLE_AREA() { mc8 = 0; mcc = 0; gd0_0 = 0; md4 = 0; m28 = 2; m2c = 2; m30 = 9; m6c = 0; m84 = 0; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_FLAMMABLE_AREA, Shared_Ent_FLAMMABLE_AREA);

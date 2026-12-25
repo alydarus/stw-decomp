@@ -23,6 +23,10 @@ struct CharacterOrder : C2 {
 struct D_80312bcc : CharacterOrder {
     
     virtual void f4();
+    int target; void *entity; int move_style, end_activity;
     D_80312bcc();
 };
 D_80312bcc::D_80312bcc() {  }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(D_80312bcc, Shared_Ent_ACT_PATHFIND_TO_POINT);

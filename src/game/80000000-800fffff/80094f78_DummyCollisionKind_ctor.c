@@ -1,5 +1,6 @@
 /* 80094f78 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func DummyCollisionKind_ctor */
 #include "match/character_kind.h"
+#include "match/skeleton.h"
 extern char D_8031b440[];
 extern char D_80318280[];
 extern char D_803197c0[];
@@ -50,7 +51,7 @@ DummyCollisionKind *DummyCollisionKind_ctor(DummyCollisionKind *o, int k, int a)
     strcpy(buf, D_80318280 + k * 64);
     strcat(buf, D_803197c0 + k * 64);
     strcat(buf, ".cas");
-    p = Memory_Alloc(0x67c, D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(struct Skeleton), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = __ct__8SkeletonFiPc(p, k, buf);
     o->base.skeletons[0] = p;
     strcpy(buf, D_80318280 + k * 64);

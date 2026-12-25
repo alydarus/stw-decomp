@@ -21,3 +21,6 @@ Ent_NEG_PICKUP::Ent_NEG_PICKUP() {
     sda_m6b50 = this;
     v94();
 }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_NEG_PICKUP, Shared_Ent_NEG_PICKUP);

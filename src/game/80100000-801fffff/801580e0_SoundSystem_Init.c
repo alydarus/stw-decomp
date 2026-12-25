@@ -1,31 +1,11 @@
 /* 801580e0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SoundSystem_Init */
 #include "match/ctx.h"
+#include "include/sound.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct A10 { void *vt; int x4; int x8; u8 xc; } A10;
 typedef struct AC { void *vt; int x4; int x8; } AC;
-typedef struct B28 {
-    int x0;
-    u8 b80 : 1;
-    u8 b40 : 1;
-    u8 b20 : 1;
-    u8 b10 : 1;
-    u8 r : 4;
-    u16 x6;
-    int x8;
-    int xc;
-    int group;
-    float volume;
-    float fade_out;
-    float priority;
-    float falloff;
-    float range_squared;
-} B28;
-typedef struct E88 { char p[0x88]; } E88;
-typedef struct E8C { char p[0x8c]; } E8C;
-typedef struct C0C { E88 *x0; u8 x4; float x8; } C0C;
-typedef struct C08 { void *x0; float x4; } C08;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fc290
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -292,22 +272,22 @@ extern char D_80324220[];
 extern char D_803250d4[];
 extern char D_8032500c[];
 extern char D_80324f94[];
-extern E88 D_80449e64[];
-extern E88 D_80449c44[];
-extern E8C D_80449b2c[];
-extern E88 D_80449aa0[];
-extern E88 D_8044e3c8[];
+extern SoundVoice D_80449e64[];
+extern SoundVoice D_80449c44[];
+extern SoundStream D_80449b2c[];
+extern SoundStream D_80449aa0[];
+extern struct MusicStream D_8044e3c8;
 extern float D_803a92a4[];
 extern char D_803af484[];
 extern A10 *sda13_m6d78;
-extern B28 *sda13_m6d7c;
+extern SoundRequest *sda13_m6d7c;
 extern AC *sda13_m6d70;
-extern B28 *sda13_m6d74;
-extern C0C **sda13_m6db4;
-extern C08 **sda13_m6dac;
-extern C08 **sda13_m6db0;
-extern C08 **sda13_m6da8;
-extern C08 **sda13_m6da0;
+extern SoundRequest *sda13_m6d74;
+extern SoundChannel3D **sda13_m6db4;
+extern SoundChannel **sda13_m6dac;
+extern SoundStreamChannel **sda13_m6db0;
+extern SoundStreamChannel **sda13_m6da8;
+extern MusicChannel **sda13_m6da0;
 extern u8 sda13_m6cbd;
 extern void *sda13_m6d80;
 extern int sda13_m6c94;
@@ -320,17 +300,19 @@ void SoundEvents_Init(void *);
 void SoundSystem_LoadMiscSettings(void);
 void Debug_Printf(const char *, ...);
 
-static inline void *nw8(void) { C08 *e = Memory_Alloc(8, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4); if (e) { e->x0 = 0; e->x4 = 0.0f; } return e; }
+static inline void *nw8(void) { SoundStreamChannel *e = Memory_Alloc(sizeof(SoundStreamChannel), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4); if (e) { e->voice = 0; e->priority = 0.0f; } return e; }
 void SoundSystem_Init(void)
 {
     u32 i;
     A10 *a;
-    B28 *b;
+    SoundRequest *b;
     AC *c;
-    C0C *d;
-    C08 *e;
+    SoundChannel3D *d;
+    SoundChannel *e;
+    SoundStreamChannel *s;
+    MusicChannel *m;
     LgSnd_Init();
-    a = Memory_Alloc(0x10, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    a = Memory_Alloc(sizeof(A10), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (a) {
         a->vt = D_803250d4;
         a->x4 = 0;
@@ -339,16 +321,16 @@ void SoundSystem_Init(void)
         a->xc = 0;
     }
     sda13_m6d78 = a;
-    b = Memory_Alloc(0x28, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    b = Memory_Alloc(sizeof(SoundRequest), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (b) {
-        b->x0 = 0;
-        b->b80 = 0;
-        b->b40 = 0;
-        b->b20 = 0;
-        b->b10 = 0;
-        b->x6 = 0;
-        b->x8 = 0;
-        b->xc = 0;
+        b->index = 0;
+        b->starts = 0;
+        b->force = 0;
+        b->b2 = 0;
+        b->no_fade = 0;
+        b->name = 0;
+        b->flags = 0;
+        b->sound = 0;
         b->group = 0;
         b->volume = 0.0f;
         b->fade_out = 0.0f;
@@ -357,7 +339,7 @@ void SoundSystem_Init(void)
         b->range_squared = 0.0f;
     }
     sda13_m6d7c = b;
-    c = Memory_Alloc(0xc, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    c = Memory_Alloc(sizeof(AC), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (c) {
         c->vt = D_803250d4;
         c->x4 = 0;
@@ -365,16 +347,16 @@ void SoundSystem_Init(void)
         c->x8 = 0;
     }
     sda13_m6d70 = c;
-    b = Memory_Alloc(0x28, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    b = Memory_Alloc(sizeof(SoundRequest), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (b) {
-        b->x0 = 0;
-        b->b80 = 0;
-        b->b40 = 0;
-        b->b20 = 0;
-        b->b10 = 0;
-        b->x6 = 0;
-        b->x8 = 0;
-        b->xc = 0;
+        b->index = 0;
+        b->starts = 0;
+        b->force = 0;
+        b->b2 = 0;
+        b->no_fade = 0;
+        b->name = 0;
+        b->flags = 0;
+        b->sound = 0;
         b->group = 0;
         b->volume = 0.0f;
         b->fade_out = 0.0f;
@@ -383,63 +365,63 @@ void SoundSystem_Init(void)
         b->range_squared = 0.0f;
     }
     sda13_m6d74 = b;
-    sda13_m6db4 = Memory_Alloc(0x60, D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    sda13_m6db4 = Memory_Alloc(0x18 * sizeof(SoundChannel3D *), D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < 0x18; i++) {
-        d = Memory_Alloc(0xc, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        d = Memory_Alloc(sizeof(SoundChannel3D), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (d) {
-            d->x0 = 0;
+            d->voice = 0;
             d->x4 = 0;
-            d->x8 = 0.0f;
+            d->priority = 0.0f;
         }
         sda13_m6db4[i] = d;
         d = sda13_m6db4[i];
-        d->x0 = &D_80449e64[i];
-        d->x8 = 0.0f;
+        d->voice = &D_80449e64[i];
+        d->priority = 0.0f;
         d->x4 = i;
     }
-    sda13_m6dac = Memory_Alloc(0x10, D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    sda13_m6dac = Memory_Alloc(4 * sizeof(SoundChannel *), D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < 4; i++) {
-        e = Memory_Alloc(8, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        e = Memory_Alloc(sizeof(SoundChannel), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (e) {
-            e->x0 = 0;
-            e->x4 = 0.0f;
+            e->voice = 0;
+            e->priority = 0.0f;
         }
         sda13_m6dac[i] = e;
         e = sda13_m6dac[i];
-        e->x0 = &D_80449c44[i];
-        e->x4 = 0.0f;
+        e->voice = &D_80449c44[i];
+        e->priority = 0.0f;
     }
-    sda13_m6db0 = Memory_Alloc(8, D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    sda13_m6db0 = Memory_Alloc(2 * sizeof(SoundStreamChannel *), D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < 2; i++) {
-        e = Memory_Alloc(8, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        if (e) {
-            e->x0 = 0;
-            e->x4 = 0.0f;
+        s = Memory_Alloc(sizeof(SoundStreamChannel), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        if (s) {
+            s->voice = 0;
+            s->priority = 0.0f;
         }
-        sda13_m6db0[i] = e;
-        e = sda13_m6db0[i];
-        e->x0 = &D_80449b2c[i];
-        e->x4 = 0.0f;
+        sda13_m6db0[i] = s;
+        s = sda13_m6db0[i];
+        s->voice = &D_80449b2c[i];
+        s->priority = 0.0f;
     }
-    sda13_m6da8 = Memory_Alloc(4, D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    sda13_m6da8 = Memory_Alloc(1 * sizeof(SoundStreamChannel *), D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < 1; i++) {
-        e = nw8();
-        sda13_m6da8[i] = e;
-        e = sda13_m6da8[i];
-        e->x0 = &D_80449aa0[i];
-        e->x4 = 0.0f;
+        s = nw8();
+        sda13_m6da8[i] = s;
+        s = sda13_m6da8[i];
+        s->voice = &D_80449aa0[i];
+        s->priority = 0.0f;
     }
-    sda13_m6da0 = Memory_Alloc(4, D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
+    sda13_m6da0 = Memory_Alloc(1 * sizeof(MusicChannel *), D_80324220, "GC_HW2_Release_Prefix.h", 0x38, 4);
     for (i = 0; i < 1; i++) {
-        e = Memory_Alloc(8, D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        if (e) {
-            e->x0 = 0;
-            e->x4 = 0.0f;
+        m = Memory_Alloc(sizeof(MusicChannel), D_80324220, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        if (m) {
+            m->stream = 0;
+            m->priority = 0.0f;
         }
-        sda13_m6da0[i] = e;
-        e = sda13_m6da0[i];
-        e->x0 = &D_8044e3c8[i];
-        e->x4 = 0.0f;
+        sda13_m6da0[i] = m;
+        m = sda13_m6da0[i];
+        m->stream = &D_8044e3c8;
+        m->priority = 0.0f;
     }
     for (i = 0; i < 5; i++) {
         D_803a92a4[i] = 1.0f;

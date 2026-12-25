@@ -4,6 +4,7 @@
  * Keep the fn_8027039c linkage used by 80067ad0. */
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
+#include "match/ent_classes.h"
 static const char *const pre_8030daf8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -48,7 +49,7 @@ void *fn_8027039c(void *unused, struct Src **srcp)
 {
     struct { f32 x, y, z; } v;
     struct Src *src = *srcp;
-    void *obj = Memory_Alloc(44, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *obj = Memory_Alloc(sizeof(Ent_AUTO_PICKUP_DROP_MARKER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     if (obj != 0) {
         v.x = src->v3c;
         v.y = src->v40;

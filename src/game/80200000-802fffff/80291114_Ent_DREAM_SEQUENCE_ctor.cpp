@@ -6,3 +6,6 @@ struct Ent_DREAM_SEQUENCE : EntityInterface {
     virtual ~Ent_DREAM_SEQUENCE();
 };
 Ent_DREAM_SEQUENCE::Ent_DREAM_SEQUENCE() { }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_DREAM_SEQUENCE, Shared_Ent_DREAM_SEQUENCE);

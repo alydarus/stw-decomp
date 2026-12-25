@@ -70,6 +70,7 @@ LadonManager::LadonManager() {
 }
 
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
-#include "include/shared/as_shared.h"
+#include "match/as_ent_classes.h"
 SAME_LAYOUT(EntityInterface, AT(EntityInterface, id, Shared_Entity, target_id) && AT(EntityInterface, uid, Shared_Entity, uid) && AT(EntityInterface, x8, Shared_Entity, x8) &&
     AT(EntityInterface, parent, Shared_Entity, parent) && AT(EntityInterface, set_control_id, Shared_Entity, set_control_id) && AFTER(EntityInterface, set_control_id, Shared_Entity, ent_flags));
+SAME_SIZE(LadonManager, Shared_LadonManager);

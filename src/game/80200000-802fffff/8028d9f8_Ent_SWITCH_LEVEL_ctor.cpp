@@ -7,3 +7,6 @@ struct Ent_SWITCH_LEVEL : EntityInterface {
     virtual ~Ent_SWITCH_LEVEL();
 };
 Ent_SWITCH_LEVEL::Ent_SWITCH_LEVEL(const char *p) { m14 = p; }
+
+#include "match/as_ent_classes.h"
+SAME_SIZE(Ent_SWITCH_LEVEL, Shared_Ent_SWITCH_LEVEL);

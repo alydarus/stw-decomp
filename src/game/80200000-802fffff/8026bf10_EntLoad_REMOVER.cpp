@@ -62,7 +62,7 @@ struct Record {
 extern "C" Ent_REMOVER *fn_8026bf10(char *self, Record **argp) {
 
     Record *s = *argp;
-    void *p = operator new(40, D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
+    void *p = operator new(sizeof(Ent_REMOVER), D_8033E328, "GC_HW2_Release_Prefix.h", 51, 4);
     Ent_REMOVER *o = new (p) Ent_REMOVER;
     Ent_REMOVER_init(o, s->delay);
     return o;

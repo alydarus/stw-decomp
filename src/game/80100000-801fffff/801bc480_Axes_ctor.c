@@ -2,13 +2,14 @@
 /* Group of projectiles.cpp: sprite pools (P), then the projectiles (El) and list (Q) of its emitter, named as in 801bb320;
    the trail is the one of 801badd0. */
 #include "match/ctx.h"
+#include "match/projectile.h"
+#include "match/new_array.h"
 #include "match/ctx.h"
 /* from 801bb8e8 GC/2.7 -O4,s -relax_pointers -str pool - worker FP func HomingFireballs_ctor */
 #include "match/ctx.h"
 typedef unsigned int u32;
 typedef struct { u32 count; int kind; int used; void *sprites; } P;
-typedef struct { char p[0x60]; int kind; char p64[0x70 - 0x64]; int effect; signed char slot; char p75[3]; } El;
-typedef struct { El *items; int free; int list; int live; int size; float life; float gravity; void *vtbl; } Q;
+typedef struct { Projectile *items; int free; int list; int live; int size; float life; float gravity; void *vtbl; } Q;
 typedef struct { void *x0; } R;
 typedef struct { P pool; P emitter; Q projectiles; R *vectors; P pool3; int next3; P trail_pool; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f998[], D_8032fa08[];
@@ -38,7 +39,7 @@ O *__ct__4AxesFv(O *o) {
     o->pool.used = 0;
     o->pool.sprites = 0;
     n = o->pool.count;
-    o->pool.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->pool.sprites = __construct_new_array(Memory_Alloc(n * sizeof(ModelTint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, sizeof(ModelTint), n);
     for (i = 0; i < o->pool.count; i++) {
     }
     o->emitter.count = 0x28;
@@ -46,7 +47,7 @@ O *__ct__4AxesFv(O *o) {
     o->emitter.used = 0;
     o->emitter.sprites = 0;
     n = o->emitter.count;
-    o->emitter.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->emitter.sprites = __construct_new_array(Memory_Alloc(n * sizeof(ModelTint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, sizeof(ModelTint), n);
     for (i = 0; i < o->emitter.count; i++) {
     }
     o->projectiles.vtbl = D_8032f998;
@@ -57,7 +58,7 @@ O *__ct__4AxesFv(O *o) {
     o->projectiles.size = 0x28;
     o->projectiles.life = 30.0f;
     o->projectiles.gravity = -7.0f;
-    o->projectiles.items = __construct_new_array(Memory_Alloc(0x28 * 0x78 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, 0x78, 0x28);
+    o->projectiles.items = __construct_new_array(Memory_Alloc(0x28 * sizeof(Projectile) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__10ProjectileFv, 0, sizeof(Projectile), 0x28);
     for (i = 0; i < 0x28; i++) {
         o->projectiles.items[i].kind = 0;
         o->projectiles.items[i].effect = -1;
@@ -65,9 +66,9 @@ O *__ct__4AxesFv(O *o) {
     }
     o->projectiles.vtbl = D_8032fa08;
     {
-        R *r = (R *)Memory_Alloc(4, D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
+        R *r = (R *)Memory_Alloc(sizeof(R), D_8032f950, "GC_HW2_Release_Prefix.h", 0x33, 4);
         if (r) {
-            r->x0 = __construct_new_array(Memory_Alloc(0x190 * 0x10 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__20ProjectileTrailPointFv, 0, 0x10, 0x190);
+            r->x0 = __construct_new_array(Memory_Alloc(0x190 * sizeof(ProjectileTrailPoint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__20ProjectileTrailPointFv, 0, sizeof(ProjectileTrailPoint), 0x190);
         }
         o->vectors = r;
     }
@@ -79,7 +80,7 @@ O *__ct__4AxesFv(O *o) {
     o->pool3.used = 0;
     o->pool3.sprites = 0;
     n = o->pool3.count;
-    o->pool3.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->pool3.sprites = __construct_new_array(Memory_Alloc(n * sizeof(ModelTint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, sizeof(ModelTint), n);
     for (i = 0; i < o->pool3.count; i++) {
     }
     o->next3 = 0;
@@ -88,7 +89,7 @@ O *__ct__4AxesFv(O *o) {
     o->trail_pool.used = 0;
     o->trail_pool.sprites = 0;
     n = o->trail_pool.count;
-    o->trail_pool.sprites = __construct_new_array(Memory_Alloc(n * 0x48 + 0x10, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, 0x48, n);
+    o->trail_pool.sprites = __construct_new_array(Memory_Alloc(n * sizeof(ModelTint) + ARRAY_HEADER, D_8032f950, "GC_HW2_Release_Prefix.h", 0x38, 4), __ct__9ModelTintFv, 0, sizeof(ModelTint), n);
     for (i = 0; i < o->trail_pool.count; i++) {
     }
     o->trail_next = 0;

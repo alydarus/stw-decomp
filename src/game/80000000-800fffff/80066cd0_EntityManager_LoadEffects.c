@@ -1,5 +1,6 @@
 /* 80066cd0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntityManager_LoadEffects */
 #include "match/ctx.h"
+#include "match/effects_managers.h"
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
@@ -106,11 +107,11 @@ void EntityManager_LoadEffects(T *t) {
     sc.arr = arr;
     sc.x = t->particle_parser;
     EffectRequirements_ToPoolSizes(&s18, &sc);
-    p = Memory_Alloc(0x228, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(EffectsManager), D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = EffectsManager_ctor(p);
     sda_m69c0 = p;
     EffectsManager_Init(p, &sc);
-    p = Memory_Alloc(0x20c0, D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    p = Memory_Alloc(sizeof(SpriteEffectsManager), D_80316e10, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (p) p = SpriteEffectsManager_ctor(p);
     sda_m6a54 = p;
     SpriteEffectsManager_Init(p, &s18);

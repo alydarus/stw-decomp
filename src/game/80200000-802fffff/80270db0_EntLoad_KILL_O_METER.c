@@ -1,6 +1,7 @@
 /* EntLoad_KILL_O_METER @ 80270db0  EXACT with GC/2.7 -O4,s -str reuse,pool (variant pool) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
 #include "match/ent_load.h"
+#include "match/ent_classes.h"
 typedef struct Record {
     LevelRecord head;
     int x38;                        /* 0x38 */
@@ -19,7 +20,7 @@ void *EntLoad_KILL_O_METER(EntLoader *manager, LoadContext *context) {
 
     record = context->record;
     temp_r31 = record->x40 != 0;
-    entity = Memory_Alloc(0x1C, D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
+    entity = Memory_Alloc(sizeof(Ent_KILL_O_METER), D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4);
     if (entity != 0) {
         entity = __ct__16Ent_KILL_O_METERFcic(entity, (u8) record->x3c, record->x38, temp_r31 == 0);
     }

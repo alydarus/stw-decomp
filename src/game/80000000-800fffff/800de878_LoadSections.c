@@ -1,5 +1,6 @@
 /* 800de878 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func LoadSections */
 #include "match/ctx.h"
+#include "match/level.h"
 typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct Parser {
@@ -7,13 +8,6 @@ typedef struct Parser {
     u8 open;
     char p18d[0x1b0 - 0x18d];
 } Parser;
-typedef struct Level {
-    char p0[4];
-    char name[0x20];
-    char path[0x80];
-    char pa4[0x231 - 0xa4];
-    u8 spartan;
-} Level;
 typedef struct Game { char p0[0x1c]; int checkpoint; } Game;
 typedef struct LevelList { char p0[0x44]; int current; } LevelList;
 typedef struct Options { char p0[0x20]; u8 r, g, b, a; } Options;
@@ -117,7 +111,7 @@ void LoadSections(void) {
                     if (strcmp(GetKey__9IniReaderFv(&p), "TYPE") == 0) {
                         current = 0;
                         if (strcmp(GetValue__9IniReaderFv(&p), "STD_LEVEL") == 0) {
-                            level = Memory_Alloc(0x244, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                            level = Memory_Alloc(sizeof(Level), heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                             if (level) level = Level_ctor(level);
                             current = level;
                             SetName(level, key__9IniReaderFv(&p));
@@ -126,7 +120,7 @@ void LoadSections(void) {
                             const char *type = GetValue__9IniReaderFv(&p);
                             const char *end = "FNT_END";
                             if (strcmp(type, end) == 0) {
-                                level = Memory_Alloc(0xd8, heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
+                                level = Memory_Alloc(sizeof(Frontend), heap_8031cbf0, "GC_HW2_Release_Prefix.h", 0x33, 4);
                                 if (level) level = Frontend_ctor(level);
                                 SetName(level, key__9IniReaderFv(&p));
                                 Sections_Add(&levels_80361984, level);

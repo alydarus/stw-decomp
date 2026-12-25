@@ -3,6 +3,7 @@
 /* Name (gama20000, PR 189): called at 80076b50 on the 0x7630 bytes that 80076970 (text_manager.cpp) allocates for a font. */
 //CPP
 #include "match/ctx.h"
+#include "match/font.h"
 
 
 #include "match/ctx.h"
@@ -44,28 +45,6 @@ struct PackedFile {
     }
 };
 typedef struct T { int a; } T;
-typedef struct S { int a; int b; } S;
-typedef struct R { char p0[8]; int x8; char pc[0x194 - 0xc]; } R;
-struct RTable { R s[0x48]; R &at(int i) { return s[i]; } };
-typedef struct O {
-    f32 scaleX, scaleY;
-    int id;
-    u32 cellWidth, cellHeight, size, columns, rows;
-    int type;
-    char ext[0xc];
-    short flags;
-    char widths[0x200];
-    char p232[2];
-    int textureId;
-    int next_record;
-    int text_count;
-    S slots[0x48];
-    RTable records;
-    char *pages;
-    int x7624;
-    int sprite;
-    int page;
-} O;
 extern char D_802efb18[];
 extern char D_8038b774[];
 extern "C" char FontSlot_ctor[];
@@ -81,8 +60,8 @@ extern "C" void __construct_array(void *, char *, char *, int, int);
 extern "C" void PageArray_Alloc(void *, int, void *);
 extern "C" void SpriteManager_NewKeySetOfKind(char *, char *, int);
 /* loads the pages of the font */
-static inline void LoadPages(O *p) { u32 i; for (i = 0; i < 0x39; i++) SpriteManager_NewKeySetOfKind(D_8038b774, p->pages + i * 8, p->textureId); }
-extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) {
+static inline void LoadPages(Font *p) { u32 i; for (i = 0; i < 0x39; i++) SpriteManager_NewKeySetOfKind(D_8038b774, p->pages + i * 8, p->textureId); }
+extern "C" Font *Font_ctor(Font *o, char *name, int a, int type, u32 w, u32 h, u32 n) {
     u32 i;
     o->id = a;
     o->cellWidth = w;
@@ -104,8 +83,8 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     o->textureId = a;
     char buf[0x100];
     PackedFile f;
-    S empty;
-    S *pt = &empty;    /* an empty slot */
+    FontSlot empty;
+    FontSlot *pt = &empty;    /* an empty slot */
     T tmp;
     strcpy(buf, name);
     __ct__10UNI_STRINGFPCc(&tmp, name);
@@ -117,7 +96,7 @@ extern "C" O *Font_ctor(O *o, char *name, int a, int type, u32 w, u32 h, u32 n) 
     LoadPages(o);
     o->flags = 0;
     for (i = 0; i < 0x48; i++) {
-        R &e = o->records.at(i);
+        FontRecord &e = o->records.at(i);
         e.x8 = 0;
     }
     o->next_record = 0;
