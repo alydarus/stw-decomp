@@ -27,7 +27,7 @@ struct GoalTacticalModule {
     virtual void s0(); virtual void s1(); virtual u8 ready(); virtual void *pick(); virtual u8 alive();
     char p4[0x28 - 4]; Body *manager; Character *host; Place *navigator; Mover *steering; char p38[4]; Character *target; char p40[0x74 - 0x40]; float move_timer; char p78[4];
     u8 r7c : 2; u8 b20 : 1; u8 r7cb : 5; char p7d[0x8c - 0x7d]; float delay; float max_delay; u8 r94 : 7; u8 b01 : 1; char p95[3];
-    V4 goal_pos; int state; float timer; Order *goal; float xb4; float goal_radius; char pbc[2]; u8 c80 : 1; u8 c40 : 1;
+    V4 goal_pos; int state; float timer; Order *goal; float roll_timer; float goal_radius; char pbc[2]; u8 c80 : 1; u8 c40 : 1;
     void Update();
 };
 extern "C" {
@@ -124,7 +124,7 @@ extern "C" void GoalTacticalModule_act(GoalTacticalModule *o) {
                 float d = WrapAngle((float)atan2(a->pos.x - o->navigator->target_pos_x, a->pos.z - o->navigator->target_pos_z) - o->target->yaw, 6.2831855f);
                 if (d < 0.0f) AssassinTacticalModule_roll_around_any_side(o, 0, 3.1415927f + d);
                 else AssassinTacticalModule_roll_around_any_side(o, 1, 3.1415927f - d);
-                o->xb4 = 1.5f;
+                o->roll_timer = 1.5f;
                 o->delay = o->max_delay * Rng_float(&sda_m6630);
                 GoalTacticalModule_set_state(o, 4);
             } else {

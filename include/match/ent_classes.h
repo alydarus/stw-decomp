@@ -50,7 +50,7 @@ typedef struct SquadOrderEntity {
     int kind;                       /* 0x18 */
     Bits8 order_flags;              /* 0x1c */
     u8 x1d[3];
-    int x20;
+    int squad_id;                   /* 0x20 number of the SQUAD_MANAGER (8026dacc, 8026dc30) */
     struct SquadManager *manager;   /* 0x24 (80233e14) */
     u8 x28;
     u8 x29[0x5c - 0x29];
@@ -167,7 +167,7 @@ typedef struct SquadManager {
     ListedEntity base;
     int x20;
     void *activity;                 /* 0x24 the present one (80233f8c) */
-    int x28;
+    int members_changed;            /* 0x28 set when a character joins or leaves (80234014, 80234098, 8023415c) */
     int squad_id;                   /* 0x2c (80233e38) */
     void *squad;
     struct SquadOrderEntity **activities;   /* 0x34 (80233e14) */
@@ -394,18 +394,18 @@ typedef struct ActRideLadon {
     OrderEntity order;
     int ladon_id;                   /* 0x54 (801ea1d0) */
     void *ladon;
-    Bits8 x5c;
+    Bits8 flags5c;                  /* b0 from 801ea294 to 801ea2b0 */
 } ActRideLadon;                     /* 0x60 bytes */
 
 typedef struct Ent_SQUAD_ACT_ATTACK {
     SquadOrderEntity order;
-    int x5c, x60, x64;
-    int x68, x6c, x70;
+    int target_id, attack_kind, x64;    /* 0x5c (8026dacc) */
+    int x68, x6c, move_style;
 } Ent_SQUAD_ACT_ATTACK;             /* 0x74 bytes */
 
 typedef struct Ent_SQUAD_ACT_PATROL {
     SquadOrderEntity order;
-    int x5c, x60, x64;
+    int waypoint_id, move_style, end_activity;    /* 0x5c (8026dc30) */
 } Ent_SQUAD_ACT_PATROL;             /* 0x68 bytes */
 
 /* ---- areas ---- */

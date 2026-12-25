@@ -32,6 +32,6 @@ static inline void NotifyOfHit(Character *c, Character *from, int kind) {
 }
 extern "C" void Character_NotifyIncomingMissile(Character *c, Character *from, f32 x) {
     c->incoming++;
-    c->x600 = x;
+    c->missile_yaw = x;
     if (from) NotifyOfHit(c, from, 5);
 }

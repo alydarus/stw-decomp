@@ -4,5 +4,5 @@
 extern LadonManager *sda_m6800;
 void ActRideLadon_OnEnter(ActRideLadon *self) {
     sda_m6800->ride_ladon = self;
-    self->x5c.b0 = 1;
+    self->flags5c.b0 = 1;
 }

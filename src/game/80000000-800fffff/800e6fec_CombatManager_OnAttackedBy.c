@@ -26,7 +26,7 @@ void CombatManager_OnAttackedBy(CombatManager *o, Character *p) {
         return;
     }
     if (!((1 << p->alliance_group) & D_8038ca98[(unsigned char)o->owner->alliance_group])) {
-        o->x130++;
+        o->friendly_attacks++;
     } else if (p == o->navigator->target || TargetModule_can_attack(o->navigator, p, 0, 1, -1.0f)) {
         DECL(s2)
         r_ = (struct Ring *)(m + 8);

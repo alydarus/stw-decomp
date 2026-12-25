@@ -160,7 +160,7 @@ typedef struct Character {
     u8 incoming;                    /* 0x5fd projectiles under way to it (80040aac) */
     u8 failed_count;                /* 0x5fe (801d9bc8) */
     u8 x5ff;
-    f32 x600;                       /* 0x600 (80040aac) */
+    f32 missile_yaw;                /* 0x600 heading of the last projectile sent at it (80040aac, 801af14c, 801b782c) */
     struct Character *prev_free;    /* 0x604 lists of 8005bf10, 8005c168, 80093f24 */
     struct Character *next_free;    /* 0x608 */
     struct Cell *prev_cell;         /* 0x60c cell before the move (80045e44) */
@@ -170,7 +170,7 @@ typedef struct Character {
     u8 sliding;                     /* 0xe6c on ground that is too steep (80041050) */
     u8 xe6d[3];
     V4 slide_velocity;              /* 0xe70 (80041050) */
-    f32 xe80;
+    f32 slide_time;                 /* 0xe80 seconds of sliding so far (80041050) */
     u8 can_jump;                    /* 0xe84 */
     u8 pushed_by_slope;             /* 0xe85 in this step (80041050) */
     u8 xe86[0xea0 - 0xe86];

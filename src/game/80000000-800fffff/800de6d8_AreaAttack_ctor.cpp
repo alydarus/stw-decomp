@@ -14,7 +14,7 @@ struct M {
     }
 };
 static inline const M &ident() { static M id; return id; }
-struct S { int x0; int x4; char *vt; u8 c[4]; u8 x10; char p11[3]; M m; };
+struct S { int x0; int x4; char *vt; u8 c[4]; u8 use_colour; char p11[3]; M m; };
 struct O { char p[0x2c]; int owner; char p30[0x3c - 0x30]; F8 f3c; char p3d[3]; S model1; S model2; };
 extern "C" char D_80316cc4[];
 extern "C" char D_80316cd0[];
@@ -23,7 +23,7 @@ static inline void sct(S *s) {
     bct(s);
     s->vt = D_80316cd0;
     s->m = ident();
-    s->x10 = 0;
+    s->use_colour = 0;
     s->c[0] = 0xff; s->c[1] = 0xff; s->c[2] = 0xff; s->c[3] = 0xff;
 }
 extern "C" void AreaAttack_ctor(O *o);

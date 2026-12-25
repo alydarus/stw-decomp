@@ -5,7 +5,7 @@ typedef struct GrabModule {
     char p0[0x38];
     s16 priority;               /* 0x38 */
     char p3a[0x5c - 0x3a];
-    int x5c;
+    int thrown;                 /* 0x5c the character it throws (8018da04) */
     char p60[0xf8 - 0x60];
     void *victim;               /* 0xf8 */
     char pfc[0x11c - 0xfc];
@@ -17,7 +17,7 @@ void GrabModule_SetState(GrabModule *grab, u32 mode) {
     case 0:
         grab->victim = 0;
         grab->priority = 0;
-        grab->x5c = 0;
+        grab->thrown = 0;
         break;
     case 1:
         grab->priority = 100;

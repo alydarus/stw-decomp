@@ -24,12 +24,12 @@ struct StaticModel {
 };
 struct StaticModelInstance : StaticModel {
     Colour colour;
-    u8 x10;
+    u8 use_colour;                  /* 0x10 drawn in the constant colour above when set (80080474) */
     Matrix matrix;
     StaticModelInstance() {
         static Matrix identity(1.0f);
         matrix = identity;
-        x10 = 0;
+        use_colour = 0;
         colour.r = 0xff;
         colour.g = 0xff;
         colour.b = 0xff;

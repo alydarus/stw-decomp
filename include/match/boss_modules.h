@@ -49,7 +49,7 @@ typedef struct GoalTacticalModule {
     s32 state;                  /* 0xa8 set by 8013d894 */
     f32 timer;                  /* 0xac counted down with the frame time (8013c8f0) */
     EntityInterface *goal;      /* 0xb0 the entity to walk to: picked by a virtual of the module (8013c8f0) */
-    f32 xb4;
+    f32 roll_timer;             /* 0xb4 seconds, 1.5 from a roll to the side (8013ce10), counted down by 8013c8f0 */
     f32 goal_radius;            /* 0xb8 times 0.75 the radius given to the steering (8013ce10) */
     s16 state_priority;         /* 0xbc the priority that goes with state (8013d894), used while there is a target */
     AIBits xbe;

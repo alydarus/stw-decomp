@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 /* same family as 80234014; field names are address names, `next` links the list at +0x52c */
-struct E { char pad0[0x28]; int v28; char pad2c[4]; int *v30; };
+struct E { char pad0[0x28]; int members_changed; char pad2c[4]; int *v30; };
 struct T { char pad0[0x14]; int v14; int v18; };
 extern char D_8035b330[];
 extern "C" E *EntityManager_get_entity_mapped(char *, int);
@@ -16,6 +16,6 @@ void Ent_SQUAD_JOIN_SQUAD_Trigger(T *t) {
     Character *n;
     for (n = *(Character **)a->v30; n != 0; n = n->next_in_crowd)
         Squad_AddCharacter(target, n, 0);
-    b->v28 = 1;
+    b->members_changed = 1;
     Entity_trigger_self(t);
 }

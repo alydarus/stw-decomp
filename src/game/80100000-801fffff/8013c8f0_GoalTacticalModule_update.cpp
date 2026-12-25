@@ -20,7 +20,7 @@ struct GoalTacticalModule {
     int state;
     float xac;
     void *xb0;
-    float xb4;
+    float roll_timer;
     char pb8[4];
     short xbc;
     void update();
@@ -34,7 +34,7 @@ static inline signed char key(CombatManager *p, u32 mask) {
 }
 void GoalTacticalModule::update() {
     if (key(manager, 4)) GoalTacticalModule_read_notes(this);
-    if (xb4 > 0.0f) xb4 = xb4 - manager->frame_time;
+    if (roll_timer > 0.0f) roll_timer = roll_timer - manager->frame_time;
     if (xb0 && !alive()) xb0 = 0;
     if (key(manager, 0x040ba23a)) TacticalModule_read_notes(this);
     if (state <= 2) {

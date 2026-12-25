@@ -22,7 +22,7 @@ struct Operator {
     char p2c[0xc];
     s16 priority;
     char p3a[0x22];
-    int x5c;
+    int thrown;    /* 0x5c the character it throws (8018da04) */
     char p60[0x98];
     int victim;
     char pfc[0x20];
@@ -49,7 +49,7 @@ extern "C" void GrabModule_RunState(Operator *o) {
             o->state = 0;
             o->victim = 0;
             o->priority = 0;
-            o->x5c = 0;
+            o->thrown = 0;
         }
         break;
     case 4:

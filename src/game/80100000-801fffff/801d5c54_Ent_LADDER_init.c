@@ -1,28 +1,30 @@
 /* 801d5c54 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Ent_LADDER_init */
+/* direction, once, condition: 801cf764; bottom, top and the two yaws: match/ladder_climb.h, 8023803c; side_dir, side_step: 80237c50; lock_state: 801d5e4c;
+ * number: the loader 8026b290 counts the ladders. x90 (0 or 1) and xe4 are read nowhere. */
 #include "match/ctx.h"
 typedef struct V4 { float x, y, z, w; } V4;
 typedef struct O {
     char p[0x28];
-    int x28;
-    int x2c;
-    int x30;
+    int direction;
+    int once;
+    int condition;
     char p34[0x44 - 0x34];
-    V4 x44;
-    V4 x54;
-    V4 x64;
-    V4 x74;
-    float x84;
-    float x88;
-    float x8c;
+    V4 pos;
+    V4 bottom;
+    V4 top;
+    V4 side;
+    float yaw;
+    float top_yaw;
+    float bottom_yaw;
     int x90;
-    int x94;
-    int x98;
+    int number;
+    int lock_state;
     char p9c[0xb0 - 0x9c];
     char *text;
     char pb4[4];
-    V4 xb8;
+    V4 side_dir;
     char pc8[0xe0 - 0xc8];
-    float xe0;
+    float side_step;
     float xe4;
 } O;
 extern float fabsf_ptr(float *);
@@ -34,50 +36,50 @@ static inline int rnd(float x) {
 }
 static inline float wrap(float v, float p) { return v - p * (float)rnd(v / p); }
 #define WRAPX(x) ((x) - 6.2831855f * (float)rnd((x) / 6.2831855f))
-void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, float ang, float xe0Value, float xe4Value, int m, int x94Value, int x98Value, char *text) {
+void Ent_LADDER_init(O *o, const V4 *a, const V4 *b, const V4 *c, const V4 *d, float ang, float sideStep, float xe4Value, int m, int numberValue, int lockState, char *text) {
     float w;
-    o->x2c = 2;
-    o->x28 = 2;
-    o->x30 = 0;
-    o->x44.x = a->x;
-    o->x44.y = a->y;
-    o->x44.z = a->z;
-    o->x44.w = a->w;
-    o->x74.x = b->x;
-    o->x74.y = b->y;
-    o->x74.z = b->z;
-    o->x74.w = b->w;
-    o->x84 = ang;
-    o->x64.x = c->x;
-    o->x64.y = c->y;
-    o->x64.z = c->z;
-    o->x64.w = c->w;
-    o->x54.x = d->x;
-    o->x54.y = d->y;
-    o->x54.z = d->z;
-    o->x54.w = d->w;
+    o->once = 2;
+    o->direction = 2;
+    o->condition = 0;
+    o->pos.x = a->x;
+    o->pos.y = a->y;
+    o->pos.z = a->z;
+    o->pos.w = a->w;
+    o->side.x = b->x;
+    o->side.y = b->y;
+    o->side.z = b->z;
+    o->side.w = b->w;
+    o->yaw = ang;
+    o->top.x = c->x;
+    o->top.y = c->y;
+    o->top.z = c->z;
+    o->top.w = c->w;
+    o->bottom.x = d->x;
+    o->bottom.y = d->y;
+    o->bottom.z = d->z;
+    o->bottom.w = d->w;
     o->x90 = m;
-    o->xe0 = xe0Value;
+    o->side_step = sideStep;
     o->xe4 = xe4Value;{
-    o->x8c = o->x84;
-    o->x88 = wrap(3.1415927f + o->x84, 6.2831855f);
+    o->bottom_yaw = o->yaw;
+    o->top_yaw = wrap(3.1415927f + o->yaw, 6.2831855f);
     if (o->x90 != 0 && o->x90 != 1) o->x90 = 1;
-    o->x94 = x94Value;
-    o->x98 = x98Value;
+    o->number = numberValue;
+    o->lock_state = lockState;
     o->text = text;
     {
-        float l1 = fabsf_ptr(&o->x74.z);
-        if (fabsf_ptr(&o->x74.x) > l1) {
-            o->xb8.x = o->x74.x;
-            o->xb8.y = 0.0f;
-            o->xb8.z = 0.0f;
-            o->xb8.w = w;
+        float l1 = fabsf_ptr(&o->side.z);
+        if (fabsf_ptr(&o->side.x) > l1) {
+            o->side_dir.x = o->side.x;
+            o->side_dir.y = 0.0f;
+            o->side_dir.z = 0.0f;
+            o->side_dir.w = w;
         } else {
-            float z = o->x74.z;
-            o->xb8.x = 0.0f;
-            o->xb8.y = 0.0f;
-            o->xb8.z = z;
-            o->xb8.w = w;
+            float z = o->side.z;
+            o->side_dir.x = 0.0f;
+            o->side_dir.y = 0.0f;
+            o->side_dir.z = z;
+            o->side_dir.w = w;
         }
     }
     Ent_LADDER_calc_entry_side(o);

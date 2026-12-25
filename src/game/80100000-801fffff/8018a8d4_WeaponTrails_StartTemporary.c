@@ -4,7 +4,7 @@ typedef unsigned char u8;
 typedef signed char s8;
 typedef struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; } B8;
 typedef struct C4 { u8 a, b, c, d; } C4;
-typedef struct S { char p[0x508]; int x508; B8 f; char p50d[7]; C4 c; void *x518; } S;
+typedef struct S { char p[0x508]; int frames; B8 f; char p50d[7]; C4 c; void *owner; } S;
 typedef struct O { S *slots[5]; u8 used[8]; } O;
 typedef struct A { char p[0x5ec]; C4 c; } A;
 void WeaponTrails_StartTemporary(O *o, A *a, int v) {
@@ -20,13 +20,13 @@ void WeaponTrails_StartTemporary(O *o, A *a, int v) {
             s->c.b = c.b;
             s->c.c = c.c;
             s->c.d = c.d;
-            s->x518 = a;
+            s->owner = a;
             s->f.b2 = 1;
             s->f.b5 = 0;
             s = o->slots[i];
             s->f.b4 = 1;
             s->f.b3 = 1;
-            s->x508 = v;
+            s->frames = v;
             s = o->slots[i];
             s->f.b5 = 0;
             break;

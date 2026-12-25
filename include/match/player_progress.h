@@ -14,7 +14,7 @@ struct Sticks;
 typedef struct StatCounters {
     int state;
     char p4[0x16c - 4];
-    f32 x16c;
+    f32 level_sum;          /* 0x16c all that was added to level0 (800574e4) */
     char p170[4];
     f32 level0;             /* 0x174 */
     char p178[0x188 - 0x178];
