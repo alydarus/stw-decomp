@@ -108,5 +108,5 @@ Details stand at each entry of [original_faults.md](original_faults.md).
 ### If you repeat this
 
 - The game reads `battle.txt` from the copy **inside the level's pack** (from the source; the tests changed it in all packs).
-- Add `IMPACT_IN_AIR` and similar words with one space between them. An early version of the mod kit wrote them without a space.
+- Add `IMPACT_IN_AIR` and similar words with one space between them. The mod kit of that day wrote them without a space when the line had fewer words before.
 - One run is one sample. Compare against the original with the same start.
