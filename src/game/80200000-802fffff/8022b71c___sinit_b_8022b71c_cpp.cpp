@@ -55,6 +55,8 @@ struct E_8033ac10;
 extern E_8033ac10 D_8033ac10[];
 
 #include "include/game/table_804792e0.h"
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 static H16 sda_m64a8(0x7fff);
 static H16 sda_m64a4(0x4000);

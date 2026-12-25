@@ -1,6 +1,8 @@
 /* 8015f7dc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __sinit_b_8015f7dc_cpp */
 //CPP
 #include "match/ctx.h"
+extern "C" void Memory_Free(void *);
+inline void operator delete(void *p) { Memory_Free(p); }
 
 /* Static initialiser of game_sound_system.cpp (the file name is the string at 80324220, passed to every allocation).
  * Start as in every unit with the shared maths / colour headers (801620cc, 80074950): two halfwords in small data, a

@@ -1,4 +1,4 @@
-/* 801111f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func alloc__23WidgetPtrList<P6Widget>FRCP6Widget */
+/* 801111f8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func alloc__23WidgetList<P6Widget>FRCP6Widget */
 //CPP
 #include "match/ctx.h"
 
@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Widget;
 typedef Widget *Elem;
-template <class T> struct WidgetPtrList {
-    T *base; WidgetPtrList *next; WidgetPtrList *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    WidgetPtrList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc(const T &v) {
-        if (cnt < cap) return new (&base[cnt++]) T(v);
-        if (next == 0) { next = new WidgetPtrList(cap * 2); next->owner = this; }
-        return next->alloc(v);
+struct WidgetList {
+    Elem *base; WidgetList *next; WidgetList *owner; u32 cap; u32 cnt;
+    Elem *Alloc(u32 n) { return (Elem *)operator new[]((n * sizeof(Elem) + 3) & ~3); }
+    WidgetList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    Elem *Append(const Elem &v) {
+        if (cnt < cap) return new (&base[cnt++]) Elem(v);
+        if (next == 0) { next = new WidgetList(cap * 2); next->owner = this; }
+        return next->Append(v);
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-Elem *Use(WidgetPtrList<Elem> *p, const Elem &v) { return p->alloc(v); }
+Elem *Use(WidgetList *p, const Elem &v) { return p->Append(v); }
