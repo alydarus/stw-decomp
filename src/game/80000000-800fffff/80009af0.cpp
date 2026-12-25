@@ -17,7 +17,7 @@ static const char *pixelFormatName[18] = {
 };
 inline void *operator new(size_t size) { return Memory_Alloc(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *place) { return place; }
-inline void *Allocate(u32 size) { return Memory_Alloc(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t size) { return Memory_Alloc(size, D_80311570, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 /* a chain of blocks; when one is full the next, twice as large, takes over */
 template <class T> struct Pool {
     T *base;
@@ -28,9 +28,9 @@ template <class T> struct Pool {
     Pool(int size) : next(0), owner(0) {
         room = size ? size : 8;
         count = 0;
-        base = AllocateItems(room);
+        base = AllocBlock(room);
     }
-    T *AllocateItems(u32 n) { return (T *)Allocate((n * sizeof(T) + 3) & ~3); }
+    T *AllocBlock(u32 n) { return (T *)operator new[]((n * sizeof(T) + 3) & ~3); }
     T *Add(const T &item) {
         if (count < room) return new (&base[count++]) T(item);
         if (next == 0) {

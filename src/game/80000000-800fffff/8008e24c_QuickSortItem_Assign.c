@@ -7,7 +7,7 @@ typedef struct {
     f32 weight;
 } E;
 
-void QuickSortItem_Assign(E *dst, const E *src)
+void __as__13QuickSortItemFRC13QuickSortItem(E *dst, const E *src)
 {
     dst->key = src->key;
     dst->weight = src->weight;

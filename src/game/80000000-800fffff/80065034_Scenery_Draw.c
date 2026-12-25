@@ -3,4 +3,4 @@
 #include "match/A/ctx_A.h"
 extern char D_80365D8C[];
 void DrawList_Add(char *, int, int);
-void Scenery_Draw(int *p) { DrawList_Add(D_80365D8C + 0xcc, p[1], p[0]); }
+void Draw__7SceneryFv(int *p) { DrawList_Add(D_80365D8C + 0xcc, p[1], p[0]); }
