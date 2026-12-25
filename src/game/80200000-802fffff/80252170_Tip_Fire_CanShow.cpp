@@ -1,4 +1,4 @@
-/* 80252170 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Tip_Fire_CanShow */
+/* 80252170 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func CanShow__8Tip_FireFv */
 //CPP
 #include "match/hints.h"
 
@@ -15,7 +15,7 @@ struct G {
 };
 extern "C" G *sda_m7708;
 extern "C" float sda_m8000;
-extern "C" bool Tip_Fire_CanShow(Tip *o) {
+extern "C" bool CanShow__8Tip_FireFv(Tip *o) {
     if (o->shown) return false;
     {
         bool b = ((Character *)sda_m7708)->flags239.b6;

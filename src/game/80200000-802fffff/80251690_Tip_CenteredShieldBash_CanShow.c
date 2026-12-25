@@ -3,7 +3,7 @@
 extern Hints D_80448BC0;
 extern u32 D_80449338[];    /* times each tip has been used; 3 are enough */
 void Tip_RaiseUseCount(Tip *tip, u32 count);
-s32 Tip_CenteredShieldBash_CanShow(Tip *tip) {
+s32 CanShow__22Tip_CenteredShieldBashFv(Tip *tip) {
     Tip_RaiseUseCount(tip, D_80448BC0.centered_bashes);
     if (tip->shown != 0) {
         return 0;

@@ -18,7 +18,7 @@ typedef struct {
 typedef struct { char p0[0x10]; int slot; u32 frames; int x18; u8 shown; } Tip;
 extern GameState D_80448bc0;
 extern u32 D_80449338[];
-u8 Tip_HydraExplode_CanShow(Tip *hint) {
+u8 CanShow__16Tip_HydraExplodeFv(Tip *hint) {
     if (hint->shown) return 0;
     if (!D_80448bc0.x753_1) return 0;
     if (D_80449338[hint->slot] >= 3) return 0;
