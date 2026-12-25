@@ -122,6 +122,8 @@ struct Radar {
     Hd *slot(u32 &k) { k += x4; u32 q = k >> 4; k -= q * 16; return &x0[q]; }
     void Update();
 };
+/* the sprite matrices turn in 256 steps to the full circle */
+enum { QUARTER_TURN = 0x40 };
 void Radar::Update()
 {
     f32 s, c, px, pz;
@@ -136,11 +138,11 @@ void Radar::Update()
     h = &x0[q];
     h->pos(k, (f32)(xa9c - p), (f32)(xa9e - r)); h->mtx(k, m); h->alpha(k, 0x80);
     NEXT
-    h->pos(k, (f32)(xa9c + r), (f32)(xa9e - p)); h->mtx(k, m + 0x40); h->alpha(k, 0x80);
+    h->pos(k, (f32)(xa9c + r), (f32)(xa9e - p)); h->mtx(k, m + QUARTER_TURN); h->alpha(k, 0x80);
     NEXT
-    h->pos(k, (f32)(xa9c + p), (f32)(xa9e + r)); h->mtx(k, m + 0x80); h->alpha(k, 0x80);
+    h->pos(k, (f32)(xa9c + p), (f32)(xa9e + r)); h->mtx(k, m + 2 * QUARTER_TURN); h->alpha(k, 0x80);
     NEXT
-    h->pos(k, (f32)(xa9c - r), (f32)(xa9e + p)); h->mtx(k, m + 0xc0); h->alpha(k, 0x80);
+    h->pos(k, (f32)(xa9c - r), (f32)(xa9e + p)); h->mtx(k, m + 3 * QUARTER_TURN); h->alpha(k, 0x80);
     f32 d = sda13_m7708->yaw - a;
     while (d < 0.0f) d += 6.2831855f;
     while (d >= 6.2831855f) d -= 6.2831855f;
