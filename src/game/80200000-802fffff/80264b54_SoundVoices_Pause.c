@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "include/sound.h"
 typedef struct { int x0; float x4; } P;
-#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 802643a0 */
+#ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of the sound unit (802643a0; constructed by 80264eb0) */
 static SoundStream D_80449aa0[1];
 static SoundStream D_80449b2c[2];
 static SoundVoice D_80449c44[4];
