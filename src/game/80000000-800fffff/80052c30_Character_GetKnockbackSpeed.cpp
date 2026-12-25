@@ -2,7 +2,6 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
-#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 
 /* Damage factor by attack kind (low six bits of *flags); bits 0x40 / 0x80 of *flags are set from the victim's scaled strength.
@@ -18,19 +17,22 @@
    - +0x310 is the BattleStats pointer, +4 its mass (same header), so the last step compares masses. */
 typedef signed long SdkS32;    /* s32 of dolphin/types.h; the local ctx.h has s32 as int */
 
-/* functions of this file on the shared PlayerProgress */
-struct ProgressFns : PlayerProgress {
+struct PlayerProgress {
+    char p0[0x60];
+    f32 damage[6][3];
+    char pa8[8];
+    int level[6];
     f32 hit_damage(SdkS32 slot) const {
         u8 lv;
         if (slot >= 6) slot = 0;
-        lv = weapon_tier[slot];
+        lv = level[slot];
         if (lv >= 3) lv = 0;
-        return weapon_scale[slot][lv];
+        return damage[slot][lv];
     }
 };
 struct Skeleton { char p0[0x61c]; int battle_table; };
 static inline int scale_damage(const PlayerProgress *progress, int amount, SdkS32 slot) {
-    return (int)(amount * ((const ProgressFns *)progress)->hit_damage(slot));
+    return (int)(amount * progress->hit_damage(slot));
 }
 extern "C" u16 battle_damage_table_damage(int table, int id);
 
