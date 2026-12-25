@@ -1,6 +1,6 @@
 /* 8022822c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func minus__13Ent_ANIMATIONFv */
 //CPP
-#include "match/ctx.h"
+#include "match/as_ent_classes.h"
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 typedef unsigned char u8;
@@ -42,10 +42,8 @@ struct RigidBodies {
 };
 extern "C" RigidBodies D_8038d280;
 /* vtable 0x8033a2f8 */
-struct Ent_ANIMATION {
-    char p0[0x38];
-    int target;
-    int body;
+/* the shared class with the member function of this file */
+struct Ent_ANIMATION : Shared_Ent_ANIMATION {
     void minus();      /* +0x34 */
 };
 void Ent_ANIMATION::minus() { D_8038d280.body[body].Finish(); }
