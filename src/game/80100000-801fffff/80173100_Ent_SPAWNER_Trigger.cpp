@@ -26,3 +26,10 @@ void Ent_SPAWNER::Trigger() {
         Update();
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_SPAWNER, AT(Ent_SPAWNER, id, Shared_Ent_SPAWNER, base.entity.target_id) &&
+    AT(Ent_SPAWNER, x6, Shared_Ent_SPAWNER, base.entity.uid) && AT(Ent_SPAWNER, active, Shared_Ent_SPAWNER, base.active) &&
+    AT(Ent_SPAWNER, x5c, Shared_Ent_SPAWNER, tries) && AT(Ent_SPAWNER, x60, Shared_Ent_SPAWNER, timer));

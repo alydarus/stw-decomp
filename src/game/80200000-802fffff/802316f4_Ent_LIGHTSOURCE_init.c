@@ -27,3 +27,12 @@ void Ent_LIGHTSOURCE_init(Ent_LIGHTSOURCE *self, const LightSourceSetup *setup) 
     self->setup.range = setup->range;
     self->setup.enabled = setup->enabled;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_LIGHTSOURCE, AT(Ent_LIGHTSOURCE, setup.pos, Shared_Ent_LIGHTSOURCE, pos) &&
+    AT(Ent_LIGHTSOURCE, setup.x10, Shared_Ent_LIGHTSOURCE, x24) && AT(Ent_LIGHTSOURCE, setup.yaw, Shared_Ent_LIGHTSOURCE, yaw) &&
+    AT(Ent_LIGHTSOURCE, setup.kind, Shared_Ent_LIGHTSOURCE, kind) && AT(Ent_LIGHTSOURCE, setup.colour, Shared_Ent_LIGHTSOURCE, colour) &&
+    AT(Ent_LIGHTSOURCE, setup.range, Shared_Ent_LIGHTSOURCE, range) && AT(Ent_LIGHTSOURCE, setup.enabled, Shared_Ent_LIGHTSOURCE, enabled) &&
+    AT(Ent_LIGHTSOURCE, light, Shared_Ent_LIGHTSOURCE, light));

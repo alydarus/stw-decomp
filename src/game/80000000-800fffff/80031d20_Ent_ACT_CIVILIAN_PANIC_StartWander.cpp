@@ -78,3 +78,13 @@ extern "C" void Ent_ACT_CIVILIAN_PANIC_StartWander(Ent_ACT_CIVILIAN_PANIC *o) {
         }
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_ACT_CIVILIAN_PANIC, AT(Ent_ACT_CIVILIAN_PANIC, who, Shared_Ent_ACT_CIVILIAN_PANIC, order.owner) &&
+    AT(Ent_ACT_CIVILIAN_PANIC, goal, Shared_Ent_ACT_CIVILIAN_PANIC, goal) &&
+    AT(Ent_ACT_CIVILIAN_PANIC, state, Shared_Ent_ACT_CIVILIAN_PANIC, state) &&
+    AT(Ent_ACT_CIVILIAN_PANIC, lastState, Shared_Ent_ACT_CIVILIAN_PANIC, prev_state) &&
+    AT(Ent_ACT_CIVILIAN_PANIC, wait, Shared_Ent_ACT_CIVILIAN_PANIC, timer) &&
+    AT(Ent_ACT_CIVILIAN_PANIC, marker, Shared_Ent_ACT_CIVILIAN_PANIC, sound_link));
