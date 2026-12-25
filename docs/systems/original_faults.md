@@ -19,7 +19,7 @@ Good defaults for a PC version: always fix everything in section 4 and entries 2
 | 2 | A spoken line breaks off when a soldier shouts | 8015c424, 80157174 | code | possible at each such line | no |
 | 3 | The damage pickup stops working when the rage pickup runs out, while its ring still turns | 80055ac8 | code | when both overlap | yes, easier |
 | 4 | 1 to 9 points put into power do nothing | 800565a8 | code | every player who does not fill it | yes, easier |
-| 5 | A character close to the camera disappears as a whole | 800477d0, 80090140 | code, intention open | often in a crowd | no |
+| 5 | A character close to the camera disappears as a whole | 800477d0, 80090140 | code, intention open | when the camera is pulled near in a crowd | no |
 | 6 | Combos pay more than their hits: broken combos are added to the next good one | 80058a28, 800588c8 | code, intention inferred | all the time | yes, slightly harder |
 | 7 | In 50 Hz mode the strike meter lasts longer and camera blends are slower | 801ede30, 801660fc | code | always at 50 Hz | yes |
 | 8 | Elektra and the ranged gladiators use their short throw from 9 m instead of 5.5 m | 800e8bf0 | code | each fight with them | yes |
@@ -50,6 +50,7 @@ is kept unstretched.
 **2. Lines are cut off.** Group 2 (speech without a place) keeps the priority of the running line in 803a9268[2]. `SoundStreams_Update` 8015c424 copies it from 803a9290[2] when the line starts,
 but `EffectF2_Start` 80157174 never writes it there. A search over the whole program found no other writer. The line therefore counts as 0, and a battle cry (group 3) or
 another line wins. Fix: in 80157174 store the priority in 803a9290[group], as 80157cc8 does for music. Lines with a place (group 3) are not affected.
+*Seen in the game: half. While such a line played (level 3), its stored priority was 0, although its script says 2500; the music in the same table had its 2000. That a shout cuts it off did not happen in the 21 s that were watched.*
 
 **3. Rage ends, damage ends.** `PlayerProgress_EndRageTimer` 80055ac8 calls `PlayerProgress_InitScaleTables` 800567d0, which puts all damage factors back to normal. These are the factors that the damage
 pickup (timer 3) had raised to 2, 3 and 4 (80056778). The rage pickup never changed them. Fix: remove the call, or call it only when timer 3 is 0.
@@ -62,6 +63,7 @@ With 10 points nothing changes. If you prefer the original rule, tell the player
 **5. Vanishing characters.** `Frustum_ClassifyBox` 80090140 returns 1 when a box crosses the near plane, 2 for the far plane, 3 for a side plane, 4 for fully inside. `Character_TestVisible` 800477d0 draws only for 3 and 4.
 The near plane lies 1 m in front of the camera. The box is the whole body plus 0.2 m, so a man is dropped before his nearest part reaches the plane. The far plane does the same, but there the fog hides it. It may have been a decision,
 to avoid seeing the inside of a body. Fix: accept 1 and 2 as well; the chip clips correctly.
+*Seen in the game: yes, but only with the camera pulled near and low in a crowd: a soldier with a part in the picture, whose box crossed the near plane, was not drawn in 13 of 14 memory pictures. At the normal distance it did not happen once in about 80 pictures of battles.*
 
 **6. Combo score.** Each hit adds to `combo_score` (8005875c). When the time is up, a combo of 5 or more is paid and the score is cleared. A shorter one only clears the *number* of hits (80058a28; the same in 800588c8). Its points stay
 and are paid with the next real combo. Fix: clear both.
@@ -69,15 +71,19 @@ and are paid with the next real combo. Fix: clear both.
 
 **7. Frames instead of seconds.** At 50 Hz one second has 50 steps. These count steps: the strike meter, 8 per step (801ede30); camera blends (801660fc); the filling of life and power bars.
 Shots of soldiers (8012cc24) and the delay of spawners (80269904, at load) are converted correctly. A PC version that keeps 60 steps per second has no problem. Fix: scale by step x 60.
+*Seen in the game: not tried, all runs were at 60 Hz.*
 
 **8. Range of a thrown attack.** In 800e8bf0 the case for ATTACK8 sets 5.5 and then runs on into the case for ATTACK9, which sets 9. A remark in battle.txt says that 5.5 was meant. Fix: end the first case there. Both cases also need the time of clip 0x54,
 so keep that part for both. Only the two types ELEKTRA and GLADIATOR_RANGED use it.
+*Seen in the game: yes. In the gladiator arena the table of GLADIATOR_RANGED holds 9.0 m for both throws. Elektra was not looked at.*
 
 **9. A word spelled in two ways.** The effect files say `syncronised_emissions`, the program looks for `synchronised_emissions` (8009d200). No file on the disc has the second form. The setting stays at its start value, random (8009cc7c), and the whole
 function for the other mode, 801a639c, is never used for these effects. Fix: accept both. It needs more places in the `samples` pool, because all points start at once; test for missing effects.
+*Seen in the game: yes. In level 2 all 19 emitters run in mode 1 (random). With the word corrected in the four files that have it, four emitters run in mode 2, and fewer effects fit into the pool (69 running instead of 77).*
 
 **10. Interrupted throw.** 80029264 gives the speed of a throw by kind. Kind 0, "let go early", sets 5 up and 15 forward and then runs on into kind 2: 6 up and 28 forward. The normal throw is 5 and 20.
 Kind 0 is asked for in the destructor 80027898, when the activity ends while somebody is held. Fix: end the first case.
+*Seen in the game: not tried: no throw was interrupted in the test runs.*
 
 **11. Leader of a group.** 80127f40 looks for the most attacked leader around a soldier. The "highest so far" starts as -1 in a number without a sign, that is the greatest number there is; nothing is higher, so the answer is always "nobody".
 801296a8 contains the same lines. Behind it stands a second mistake that never matters: after taking the second candidate the value of the first one is noted (this one was already marked in the sources).
@@ -87,6 +93,7 @@ The soldiers then use the next rule (the enemy with the most free attack places)
 
 **13. Zero per cent.** The dice give 0 to 100, and the test is "not above" (80046b34, 8007c1dc). So 0 % is about 1 in 101, and the other chances are up to 1 % too high. SKELETON_WARRIOR has large health at 0 %, and a remark in battle.txt says that 0 must
 switch off *all* health drops of the type. The code has no such rule: the extra health for a weak hero can still fall. The same dice test stands in 8017b2dc and in the sound functions. Fix: use "below", and skip the extra health when the chance is 0.
+*Seen in the game: not shown. With 0 % none of 87 victims dropped the item; one in a hundred would be too few to see in so short a test.*
 
 **14. Throw at an object.** 800a6f90 can have an enemy or a place as target. In the branch for a place it still reads the position of the enemy, which is empty (800a703c). The console reads low memory and gets some direction; a PC program crashes. Fix: read the place.
 The axe itself flies to the right place.

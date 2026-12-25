@@ -132,6 +132,7 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
 
 1. **More men in one fight, inside the old pool:** raise the LIMITER of the side, then the live limit of the checkpoint (not above the pool size).
 2. **Larger pool:** header word 7. Up to 170 without any code change.
+   *Tried in the game: 170 in level 1 (160 in the original) loads and plays.*
 3. **More than 170:** first move the neighbour table, see the next section.
 4. **Faster reinforcements:** word 22, and a smaller word 16 so a batch fits earlier.
    *Tried in the game: works exactly: delay 2.0 gave one man every 120 steps, delay 1.0 with batch 2 two men after 60 steps.*
@@ -139,6 +140,7 @@ It does **not** look at the live limit of the checkpoint, only at free bodies an
    *Tried in the game: total 3 stops after three men, total 0 goes on.*
 6. **More places for one spawner:** word 14, plus as many new spawn points. The list must name real points; the spawner reads their side and orders. The simpler way is a second spawner.
 7. **Another troop type at a point:** word 14 of its group and word 14 of the point. The type of the **group** picks the body and model (8005bf10), the type of the point only picks the default side. Types must be loaded: see the limit of 32.
+   *Tried in the game: right. Points of type 5 in a group of type 3 made soldiers of type 3.*
 8. **A stronger elite soldier:** change the type in `battle.txt`, not the spawner. A level load reads the copy inside its own pak, not the loose file (see `ai.md`, section 4).
 9. **Corpses stay longer:** 15.0 in 8005c9d0, and a larger pool; corpses use bodies.
    *Tried in the game: the number of bodies is what counts; 3, 15 or 30 s gave the same battle in an arena with 160 bodies, because more than 10 places were free all the time.*

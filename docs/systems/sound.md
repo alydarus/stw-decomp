@@ -212,6 +212,7 @@ Keys that begin with PS2_ or XBOX_ are for the other versions. `LARGE_THRESHOLD`
 1. **Replace a sample.** A sample is two files, `<number>.SPT` (78 bytes: table entry) and `<number>.SPD` (sound data) in `SOUND\EW\`. Keep the names. Two samples whose names have the same first 8 characters count as one. FW, GW and JW are the
    French, German and Japanese folders. Loader: 8026549c.
 2. **Louder or quieter for all.** MISC.TXT. The options menu sets the same four mixer groups (800f375c to 800f3870).
+   *Tried in the game: the values of MISC.TXT arrive: effects 0.5, ear at 0.75, 6 nodes.*
 3. **A battle cry too often.** Operation 32 (chance) in the script of the character type.
 4. **An important line is cut off.** For a line at a place (kind 40): raise operation 3 (priority). For a line without a place (kind 24) this does not help, because it counts
    as 0 while it runs (2.6): use kind 40, or store its priority in 803a9290[2] where 80157174 writes the request. Groups 2 and 3 compete with each other, also with battle cries.
@@ -223,6 +224,7 @@ Keys that begin with PS2_ or XBOX_ are for the other versions. `LARGE_THRESHOLD`
 10. **Sounds for a new character type.** Row in 80337920 (type and script name), a script, and rows in the two character tables, which have 85.
 11. **More voices.** The number 24 stands in 801580e0, 8015f37c, 802643a0, 802649f4, 80264b54, 80263f98, 8015ea40 and in the ring 8015a5d4. The AX library has 64 voices.
 12. **Bigger battle, denser noise.** NUMBER_OF_NODES up to 6 (the arrays 6 x 5 in 80181718 end there), thresholds down, or WIDTH and HEIGHT up to 9 (the cell array is 9 x 9).
+   *Tried in the game: 6 nodes load and run; the sound was not listened to.*
 13. **Footsteps.** 8015a31c picks by the ground surface of the character. Soldiers use character sounds 0x23 to 0x26, the hero events 0x63 to 0x66.
 14. **Split screen.** One ear exists (8044ac18). For two players put it between them, or start each sound for the nearer one.
 15. **PC version.** Keep the voice level: play (8026488c), stop (8026498c), position (80264100), and the music functions 802669e8 to 80266ae0.

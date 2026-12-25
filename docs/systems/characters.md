@@ -213,8 +213,10 @@ hand to hand at the same time, level 3 up to two more (800a1650).
 5. **Bigger or smaller body:** `CHARACTER_SCALE`. Attack reach and hit spheres grow with it.
    *Tried in the game: 1.5 with FALSE loads and plays; the soldiers still reach and hit the hero as often as before.*
 6. **Ally who cannot die:** `DEFAULT_BATTLE_MODE INVINCIBLE` for the whole type, or the battle mode of the single spawn point (80044474: 1 = VIP, 2 = invincible).
+   *Tried in the game: the values arrive: 2 at the spawn point became battle mode 3, 1 became mode 8.*
 7. **Change sides:** alliance group of the spawn point. If it is 0, the type decides (800ab310). Later in the level: 80048ac4.
 8. **Other drops:** `DEATH_DROP_PICKUP`. The hero's own line is dropped in addition by everybody he kills, except by victims whose line is `PICKUP_TYPE_NOTHING` with 100 % (80046b34).
+   *Tried in the game: works. 20 % of a chosen item gave a few of them; with `PICKUP_TYPE_NOTHING` 100 % the power pickups of the hero's line stopped as well.*
 9. **Another difficulty curve:** 8016e634.
 10. **Other AI for an existing soldier:** `COMBAT_MODULE_SET`. His animations must fit; the module pool must be big enough (section 6).
 11. **A new enemy without new art:** a type number needs a section in `battle.txt`, an animation list (table 80336FC8, read by 8003b2c8), a model folder (table 80318280, 64 bytes per type, plus the
