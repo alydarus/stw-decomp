@@ -55,7 +55,7 @@ static inline u8 Side(float angle) {
     if (angle > -2.3561945f) return WEST;
     return SOUTH;
 }
-/* the part of the room's D_80448284 that the camera looks at, seen from a position */
+/* the part of the room's wall that the camera looks at, seen from a position */
 void MinotaurSpecial_GetBoxNearVictim(MinotaurSpecial *c, Box *box, const Vec4 *pos) {
     MinotaurSpecial_GetArenaBox(box);
     float angle = atan2(D_80448274.x - pos->x, D_80448274.z - pos->z);
