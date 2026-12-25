@@ -57,3 +57,10 @@ void Ent_NEG_PICKUP::ResetState() {
         if (shot[i].effect != -1) PriestessesAttacking_Stop(sda13_m69c0->shotEffects, &shot[i].effect);
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_NEG_PICKUP, AT(Ent_NEG_PICKUP, prev, Shared_Ent_NEG_PICKUP, base.prev) &&
+    AT(Ent_NEG_PICKUP, next, Shared_Ent_NEG_PICKUP, base.next) && AT(Ent_NEG_PICKUP, active, Shared_Ent_NEG_PICKUP, base.active) &&
+    AT(Ent_NEG_PICKUP, shot, Shared_Ent_NEG_PICKUP, shots));

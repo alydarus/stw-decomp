@@ -3,6 +3,7 @@
 #include "match/ctx.h"
 #include "match/gib.h"
 #include "match/new_array.h"
+struct HydraGibPiece;
 
 struct Obj { char hdr[4]; int a4;  BodyGibPiece *arr; };
 extern char D_8033d6a8[];
@@ -11,9 +12,11 @@ extern G g_x;
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *__construct_new_array(void *, void *, void *, int, int);
 extern "C" void *Memory_Alloc(int, const char *, const char *, int, int);
+struct HydraGibPiece { char data[sizeof(BodyGibPiece)]; HydraGibPiece(); ~HydraGibPiece(); };
+extern "C++" inline void *operator new[](unsigned long size, const char * heap, const char *file, int line, int align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 extern "C" GibModel *Table_get_word(void *, int);
 extern "C" void __ct__13HydraGibPieceFv(void);
-extern "C" void HydraGibPiece_dtor(void);
+extern "C" void __dt__13HydraGibPieceFv(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030bd50
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -27,10 +30,10 @@ extern "C" void HydraGib_Init(Obj *o, int a) {
     int i;
     o->a4 = a;
     if (o->arr) {
-        __destroy_new_array(o->arr, (void *)HydraGibPiece_dtor);
+        __destroy_new_array(o->arr, (void *)__dt__13HydraGibPieceFv);
         o->arr = 0;
     }
-    o->arr = (BodyGibPiece *)__construct_new_array(Memory_Alloc(0x19 * sizeof(BodyGibPiece) + ARRAY_HEADER, D_8033d6a8, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__13HydraGibPieceFv, (void *)HydraGibPiece_dtor, sizeof(BodyGibPiece), 0x19);
+    o->arr = (BodyGibPiece *)new (D_8033d6a8, "GC_HW2_Release_Prefix.h", 0x38, 4) HydraGibPiece[0x19];
     for (i = 0; i < 0x19; i++) {
         GibModel *v = Table_get_word(g_x.f18, 0x41);
         o->arr[i].model = *v;

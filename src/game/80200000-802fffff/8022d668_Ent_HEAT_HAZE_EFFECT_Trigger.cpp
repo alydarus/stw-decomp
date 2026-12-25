@@ -3,3 +3,8 @@
 #include "match/ctx.h"
 struct Ent_HEAT_HAZE_EFFECT { char p0[0x14]; bool on; };
 extern "C" void Ent_HEAT_HAZE_EFFECT_Trigger(Ent_HEAT_HAZE_EFFECT *self) { self->on = !self->on; }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_HEAT_HAZE_EFFECT, AT(Ent_HEAT_HAZE_EFFECT, on, Shared_Ent_HEAT_HAZE_EFFECT, on));

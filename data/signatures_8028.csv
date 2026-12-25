@@ -1,0 +1,1355 @@
+addr,name,signature,cls
+802808fc,VaporisedBone_copy,"void VaporisedBone_copy(SL *self, const SL *src)",clean
+80280928,CharacterVaporised_dtor,"void *__dt__18CharacterVaporisedFv(void *arg0, s16 arg1)",clean
+80280964,CharacterVaporised_ctor,E *__ct__18CharacterVaporisedFv(E *e),clean
+802809b0,VaporisedBone_ctor,"SL *VaporisedBone_ctor(SL *self, int id, const V4 *v)",clean
+802809d8,Steams_Free,void Steams_Free(S *p),clean
+80280a8c,Steams_Reset,void Steams_Reset(S *p),clean
+80280b08,Steams_Init,"void Steams_Init(S *p, int cap)",clean
+80280c48,Steams_Update,"void Steams_Update(struct S *p, int unused, f32 x)",clean
+80280d0c,Steam_Update,"u8 Steam_Update(T *t, f32 dt)",clean
+80280efc,Steams_Start,"int Steams_Start(S *p, void *a1, int a2, void *a3, void *a4, f32 f)",clean
+80280f9c,Steam_Start,"void Steam_Start(E *e, const V4 *a, int kind, void *owner, const V4 *b, f32 f)",clean
+80280ff4,Steams_Stop,"void Steams_Stop(Pool *l, int *index)",clean
+80281200,Steam_dtor,"void *Steam_dtor(void *arg0, s16 arg1)",clean
+8028123c,Steam_ctor,void Steam_ctor(void),clean
+80281240,PowerDust_Update,"u8 PowerDust_Update(PowerDust *p, int id, f32 dt)",clean
+80281778,PowerDusts_Free,void PowerDusts_Free(S *p),clean
+8028180c,PowerDusts_Reset,void PowerDusts_Reset(S *p),clean
+80281868,PowerDust_Reset,void PowerDust_Reset(E *e),clean
+80281874,PowerDusts_Init,"void PowerDusts_Init(S *p, int cap)",clean
+802819b0,PowerDusts_Update,"void PowerDusts_Update(struct S *p, int a, f32 x)",clean
+80281a38,PowerDusts_Start,"int PowerDusts_Start(Pool *s, const V4 *v, int type, u8 flag)",clean
+80281af8,PowerDust_Init,"void PowerDust_Init(E *e, int index)",clean
+80281b08,PowerDusts_Remove,"void PowerDusts_Remove(Pool *s, int h)",clean
+80281b8c,PowerDusts_Draw,void PowerDusts_Draw(void *unused),clean
+80281d5c,PowerDust_dtor,"void *PowerDust_dtor(void *arg0, s16 arg1)",clean
+80281d98,PowerDust_ctor,void PowerDust_ctor(void),clean
+802822d8,RingPoint_ctor,void __ct__9RingPointFv(void),clean
+80282320,PowerAttackCentered_CheckVictimResists,"u8 PowerAttackCentered_CheckVictimResists(T *t, f32 *out, u8 *flag)",clean
+802823d8,PowerAttackCentered_VictimBreaksFree,void PowerAttackCentered_VictimBreaksFree(T *t),clean
+802827e0,Act27_PowerAttackCentered_StartWeaponEffects,void Act27_PowerAttackCentered_StartWeaponEffects(T *t),clean
+80282988,Act27_PowerAttackCentered_Update,void Act27_PowerAttackCentered_Update(Act27_PowerAttackCentered *s),clean
+80282f1c,Act27_PowerAttackCentered_HitsVictim,u8 Act27_PowerAttackCentered_HitsVictim(O *o),clean
+802830ec,Act27_PowerAttackCentered_StartHoldEffects,void Act27_PowerAttackCentered_StartHoldEffects(T *t),clean
+80283760,Act27_PowerAttackCentered_UpdateHoldEffects,void Act27_PowerAttackCentered_UpdateHoldEffects(T *t),clean
+8028396c,Act27_PowerAttackCentered_EndHold,void Act27_PowerAttackCentered_EndHold(O *o),clean
+80283d80,Act27_PowerAttackCentered_AnimEnded,void Act27_PowerAttackCentered_AnimEnded(ActivityData *activity),clean
+80283f64,Act27_PowerAttackCentered_StopEffects,void StopEffects__25Act27_PowerAttackCenteredFv(O *o),clean
+802841f4,Actce_PowerAttackRadialTwin_Update,void Actce_PowerAttackRadialTwin_Update(T *t),clean
+80284404,Actce_PowerAttackRadialTwin_CollectTargets,void Actce_PowerAttackRadialTwin_CollectTargets(O80284404 *o),clean
+802847b0,rec_find,"void *fn_802847b0(O *o, f32 f)",clean
+80284828,Actce_PowerAttackRadialTwin_AnimEnded,void Actce_PowerAttackRadialTwin_AnimEnded(ActivityData *activity),clean
+80284928,Actce_PowerAttackRadialTwin_dtor,Act *Actce_PowerAttackRadialTwin_dtor(Act *p),clean
+80284990,SwordBeam_LoadModel,void SwordBeam_LoadModel(SwordBeam *t),clean
+802849ec,SwordBeam_GrowTo,"u8 SwordBeam_GrowTo(T *t, V3 *a, V3 *b)",clean
+80284c68,mtx,"void fn_80284c68(T *t, const f32 *p)",clean
+80284d90,Faller_Update,"void Faller_Update(Faller *f, Character *harm)",clean
+80284f88,Fallers_LoadModel,void Fallers_LoadModel(char *p),clean
+8028509c,Fallers_SetOwner,"void Fallers_SetOwner(Fallers *p, void *owner)",clean
+802850a4,Fallers_HasFreeSlot,s32 Fallers_HasFreeSlot(Fallers *p),clean
+8028527c,Fallers_Draw,void Fallers_Draw(Fallers *p),clean
+80285488,Actcf_PowerAttackRadialSword_Update,void Actcf_PowerAttackRadialSword_Update(T *t),clean
+802856d4,Actcf_PowerAttackRadialSword_GetBeamStart,"void Actcf_PowerAttackRadialSword_GetBeamStart(ActivityData *activity, Vec4 *out)",clean
+80285790,Actcf_PowerAttackRadialSword_AnimEnded,void Actcf_PowerAttackRadialSword_AnimEnded(ActivityData *activity),clean
+80285890,Actcf_PowerAttackRadialSword_dtor,Actcf_PowerAttackRadialSword *Actcf_PowerAttackRadialSword_dtor(Actcf_PowerAttackRadialSword *p),clean
+80285af4,Actd0_PowerAttackRadialAxe_Update,void Actd0_PowerAttackRadialAxe_Update(T *t),clean
+802860cc,Actd0_PowerAttackRadialAxe_AnimEnded,void Actd0_PowerAttackRadialAxe_AnimEnded(ActivityData *activity),clean
+802861cc,Actd0_PowerAttackRadialAxe_dtor,Act *Actd0_PowerAttackRadialAxe_dtor(Act *p),clean
+80286400,Actd0_PowerAttackRadialSpear_Update,void Actd0_PowerAttackRadialSpear_Update(T *t),clean
+80286480,Actd0_PowerAttackRadialSpear_AnimEnded,void Actd0_PowerAttackRadialSpear_AnimEnded(ActivityData *activity),clean
+80286580,Actd0_PowerAttackRadialSpear_dtor,struct ActivityData *Actd0_PowerAttackRadialSpear_dtor(struct ActivityData *obj),clean
+80286788,Act28_PowerAttackCenteredAxe_Update,void Act28_PowerAttackCenteredAxe_Update(T *t),clean
+80287038,Act28_PowerAttackCenteredAxe_AnimEnded,void Act28_PowerAttackCenteredAxe_AnimEnded(ActivityData *activity),clean
+80287138,Act28_PowerAttackCenteredAxe_dtor,Act *Act28_PowerAttackCenteredAxe_dtor(Act *p),clean
+80287388,Act29_PowerAttackVictimHeld_Update,void Act29_PowerAttackVictimHeld_Update(void),clean
+8028738c,Act29_PowerAttackVictimHeld_AnimEnded,void Act29_PowerAttackVictimHeld_AnimEnded(Act *p),clean
+802873d8,Act29_PowerAttackVictimHeld_dtor,struct ActivityData *Act29_PowerAttackVictimHeld_dtor(struct ActivityData *obj),clean
+8028770c,Act2a_PowerAttackResist_dtor,O *Act2a_PowerAttackResist_dtor(O *p),clean
+80287854,Act2a_PowerAttackResist_Update,void Act2a_PowerAttackResist_Update(S *s),clean
+80287a3c,Act2a_PowerAttackResist_AnimEnded,void Act2a_PowerAttackResist_AnimEnded(ActivityData *p),clean
+80287a78,Act2a_PowerAttackResist_InitWeaponEffects,void Act2a_PowerAttackResist_InitWeaponEffects(T *t),clean
+80287b88,Act2a_PowerAttackResist_StartEffects,void Act2a_PowerAttackResist_StartEffects(T *t),clean
+8028801c,Act2a_PowerAttackResist_UpdateEffects,void Act2a_PowerAttackResist_UpdateEffects(T *t),clean
+80288158,Act2a_PowerAttackResist_EndWithBang,void Act2a_PowerAttackResist_EndWithBang(T *t),clean
+802882e0,Act2a_PowerAttackResist_StopEffects,void Act2a_PowerAttackResist_StopEffects(T *t),clean
+802885cc,Fallers_dtor,"void *__dt__7FallersFv(char *arg0, s16 arg1)",clean
+80288628,Faller_dtor,"Faller *__dt__6FallerFv(Faller *self, s16 dealloc)",clean
+80288768,__dt__4GlowFv,"Node *__dt__4GlowFv(Node *self, s16 dealloc)",clean
+802887c8,PowerdustPool_Init,"void PowerdustPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg)",clean
+80288a80,PowerdustPool_Free,void PowerdustPool_Free(S *s),clean
+80288b84,PowerdustPool_StopAll,void PowerdustPool_StopAll(Sys *s),clean
+80288c1c,PowerdustPool_Update,"void PowerdustPool_Update(struct S *p, int a, f32 x)",clean
+80288cd8,PowerdustPool_QueueSprites,void PowerdustPool_QueueSprites(Sys *s),clean
+80288cfc,PowerdustPool_Stop,"void PowerdustPool_Stop(List *p, int idx)",clean
+80288dac,PowerdustParticle_Init,"void PowerdustParticle_Init(S *s, C *c, const M *m)",clean
+80288e24,PowerdustParticle_Reset,"void PowerdustParticle_Reset(void *arg0, void *list)",clean
+80288e9c,PowerdustPool_Start_a,"void PowerdustPool_Start_a(List *list, void *a4, void *a5)",clean
+80288f58,PowerdustPool_Start_b,"void PowerdustPool_Start_b(List *list, void *a4, void *a5)",clean
+80289014,PowerdustPool_Start_c,"void PowerdustPool_Start_c(List *list, void *a4, void *a5)",clean
+802890d0,PowerdustParticle_Start,"void PowerdustParticle_Start(Part *p, const V3 *a, const V3 *b, const Prm *prm, char *sys)",clean
+802892f8,PowerdustParticle_Update,"u8 PowerdustParticle_Update(P *p, u8 flag, char *o, f32 dt)",clean
+80289690,PowerdustParticle_ctor,void PowerdustParticle_ctor(void),clean
+80289694,PowerdustParticle_dtor,"void *PowerdustParticle_dtor(void *arg0, s16 arg1)",clean
+802896d0,PowerdustSettings_dtor,"void *PowerdustSettings_dtor(void *arg0, s16 arg1)",clean
+802899e8,THPSimpleInit,int THPSimpleInit(int a),clean
+80289afc,THPSimpleQuit,void THPSimpleQuit(void),clean
+80289b50,THPSimpleOpen,int THPSimpleOpen(void *file),clean
+80289e60,THPSimpleClose,s32 THPSimpleClose(void),clean
+80289ef0,THPSimpleCalcNeedMemory,u32 THPSimpleCalcNeedMemory(void),clean
+80289f74,THPSimpleSetBuffer,int THPSimpleSetBuffer(u8 *buf),clean
+8028a0d4,__THPSimpleDVDCallback,"void __THPSimpleDVDCallback(long result, void *file)",clean
+8028a250,THPSimplePreLoad,BOOL THPSimplePreLoad(BOOL loop),clean
+8028a3d0,THPSimpleAudioStart,void THPSimpleAudioStart(void),clean
+8028a3e4,THPSimpleAudioStop,void THPSimpleAudioStop(void),clean
+8028a3f8,THPSimpleLoadStop,int THPSimpleLoadStop(void),clean
+8028a504,THPSimpleDecode,int THPSimpleDecode(int idx),clean
+8028a7f4,THPSimple_VideoDecode,s32 THPSimple_VideoDecode(void *frame),clean
+8028a85c,THPSimpleDrawCurrentFrame,"int THPSimpleDrawCurrentFrame(void *x, int a, int b, int c, int d)",clean
+8028a8f4,MixAudio,"void MixAudio(s16 *destination, s16 *source, u32 sample)",clean
+8028ac48,THPSimpleGetVideoInfo,s32 THPSimpleGetVideoInfo(void *out),clean
+8028ac90,THPSimpleGetAudioInfo,s32 THPSimpleGetAudioInfo(void *out),clean
+8028acd8,THPSimpleGetTotalFrame,s32 THPSimpleGetTotalFrame(void),clean
+8028acfc,THPAudioMixCallback,void THPAudioMixCallback(void),clean
+8028ae88,THPGXRestore,void THPGXRestore(void),clean
+8028afa0,THPGXYuv2RgbSetup,void THPGXYuv2RgbSetup(RM *rm),clean
+8028b458,THPGXYuv2RgbDraw,"void THPGXYuv2RgbDraw(void *yImage, void *uImage, void *vImage, s16 x, s16 y, s16 w, s16 h, s16 dw, s16 dh)",clean
+8028b648,Particles_Update,void Particles_Update(T_8028b648 *o),clean
+8028b790,Particles_Draw,void Particles_Draw(O *o),clean
+8028bbe0,Particles_Start,"void Particles_Start(Particles *p, const V4 *v, f32 f)",clean
+8028bc64,Particles_InitParticle,"void Particles_InitParticle(P *p, int i)",clean
+8028c208,Ent_OBJECTIVE_init,"void Ent_OBJECTIVE_init(Ent_OBJECTIVE *e, int a1, const char *text, const char *name, const char *message, u8 kind, u8 needed, u32 target0, u32 target1, u32 target2, u32 target3, u32 target4, u32 target5, u32 target6, u32 target7, u32 target8, u32 target9)",clean
+8028c328,Ent_OBJECTIVE_Start,void Ent_OBJECTIVE_Start(Ent_OBJECTIVE *e),clean
+8028c374,Ent_OBJECTIVE_Stop,void Ent_OBJECTIVE_Stop(Ent_OBJECTIVE *e),clean
+8028c45c,Ent_OBJECTIVE_Think,void Ent_OBJECTIVE_Think(Ent_OBJECTIVE *t),clean
+8028ca80,Ent_OBJECTIVE_OnMasterEnable,void Ent_OBJECTIVE_OnMasterEnable(void *obj),clean
+8028caa0,Ent_OBJECTIVE_OnMasterDisable,void Ent_OBJECTIVE_OnMasterDisable(void *obj),clean
+8028cac0,Ent_OBJECTIVE_OnEnable,void Ent_OBJECTIVE_OnEnable(void *obj),clean
+8028cae0,Ent_OBJECTIVE_OnDisable,void Ent_OBJECTIVE_OnDisable(void *obj),clean
+8028cb00,Ent_OBJECTIVE_minus,void Ent_OBJECTIVE_minus(Ent_OBJECTIVE *e),clean
+8028cb34,Ent_OBJECTIVE_reset,void Ent_OBJECTIVE_reset(char **arg0),clean
+8028cb60,Ent_OBJECTIVE_EnabledChanged,void Ent_OBJECTIVE_EnabledChanged(struct Obj *obj),clean
+8028cc0c,Ent_OBJECTIVE_Deactivate,void Deactivate__13Ent_OBJECTIVEFv(Ent_OBJECTIVE *e),clean
+8028cd94,Ent_OBJECTIVE_Load,"u8 *Ent_OBJECTIVE_Load(Ent_OBJECTIVE *e, u8 *from)",clean
+8028d0e0,Ent_CUTSCENE_init,"void Ent_CUTSCENE_init(Cutscene *o, const CutsceneRecord *src, const char *start, const char *end)",clean
+8028d178,Ent_CUTSCENE_SetPlayerWeapon,"void Ent_CUTSCENE_SetPlayerWeapon(Cutscene *o, u32 v)",clean
+8028d180,Ent_CUTSCENE_Start,void Ent_CUTSCENE_Start(Ent_CUTSCENE *self),clean
+8028d190,Ent_CUTSCENE_Trigger,void Ent_CUTSCENE_Trigger(Cutscene *self),clean
+8028d224,Ent_CUTSCENE_Think,void Ent_CUTSCENE_Think(Cutscene *t),clean
+8028d47c,Ent_CUTSCENE_Begin,void Ent_CUTSCENE_Begin(Cutscene *o),clean
+8028d50c,Ent_CUTSCENE_End,void Ent_CUTSCENE_End(Cutscene *o),clean
+8028d568,WeaponKind_FromSetting,s32 WeaponKind_FromSetting(u32 x),clean
+8028d7f4,Ent_MISSION_FAILED_init,"void Ent_MISSION_FAILED_init(Ent_MISSION_FAILED *e, const char *text, void *unused)",clean
+8028d84c,Ent_MISSION_FAILED_Stop,void Ent_MISSION_FAILED_Stop(Ent_MISSION_FAILED *e),clean
+8028d884,Ent_MISSION_FAILED_Trigger,void Ent_MISSION_FAILED_Trigger(Ent_MISSION_FAILED *o),clean
+8028d954,Ent_MISSION_SUCCESS_dtor,"Entity *Ent_MISSION_SUCCESS_dtor(Entity *e, s16 del)",clean
+8028d9bc,Ent_MISSION_SUCCESS_init,"void Ent_MISSION_SUCCESS_init(Entity_80340028 *e, const char *text, void *unused)",clean
+8028d9c4,Ent_MISSION_SUCCESS_Stop,void Ent_MISSION_SUCCESS_Stop(void),clean
+8028d9c8,Ent_MISSION_SUCCESS_Trigger,void Ent_MISSION_SUCCESS_Trigger(Entity_80340028 *e),clean
+8028da58,Ent_SWITCH_LEVEL_dtor,"Entity *Ent_SWITCH_LEVEL_dtor(Entity *e, s16 del)",clean
+8028dac0,Ent_SWITCH_LEVEL_Trigger,void Ent_SWITCH_LEVEL_Trigger(Entity_8033FF08 *e),clean
+8028ddb0,Ent_EXPERIENCE_dtor,"Entity *Ent_EXPERIENCE_dtor(Entity *e, s16 del)",clean
+8028de18,Ent_EXPERIENCE_Trigger,void Ent_EXPERIENCE_Trigger(Entity_803402A0 *e),clean
+8028e338,Ent_MOCAP_ENTITY_Stop,void Ent_MOCAP_ENTITY_Stop(Ent *e),clean
+8028e35c,Ent_MOCAP_ENTITY_Trigger,void Ent_MOCAP_ENTITY_Trigger(void *arg0),clean
+8028e39c,Ent_MOCAP_ENTITY_ResetState,void Ent_MOCAP_ENTITY_ResetState(Ent *e),clean
+8028e3c0,Ent_MOCAP_ENTITY_Think,void Ent_MOCAP_ENTITY_Think(T *t),clean
+8028e604,Ent_MOCAP_ENTITY_OnMasterEnable,void Ent_MOCAP_ENTITY_OnMasterEnable(void *t),clean
+8028e624,Ent_MOCAP_ENTITY_OnMasterDisable,void Ent_MOCAP_ENTITY_OnMasterDisable(void *t),clean
+8028e644,Ent_MOCAP_ENTITY_OnEnable,void Ent_MOCAP_ENTITY_OnEnable(void *t),clean
+8028e664,Ent_MOCAP_ENTITY_OnDisable,void Ent_MOCAP_ENTITY_OnDisable(void *t),clean
+8028e684,Ent_MOCAP_ENTITY_EnabledChanged,void Ent_MOCAP_ENTITY_EnabledChanged(Ent_MOCAP_ENTITY *t),clean
+8028e7d4,Ent_MOCAP_ENTITY_StreamReadCallback,int Ent_MOCAP_ENTITY_StreamReadCallback(void),clean
+8028eaf8,Ent_CHECKPOINT_Trigger,void Ent_CHECKPOINT_Trigger(Ent_CHECKPOINT *t),clean
+8028ec88,Checkpoint_SaveForSceneChange,void Checkpoint_SaveForSceneChange(void),clean
+8028ecd4,Checkpoint_ClearSceneSave,void Checkpoint_ClearSceneSave(void),clean
+8028ece4,Checkpoint_ClearAll,void Checkpoint_ClearAll(void),clean
+8028ed08,Ent_CHECKPOINT_Restore,void Ent_CHECKPOINT_Restore(T *t),clean
+8028f010,Ent_CHECKPOINT_IsCheckpoint,int Ent_CHECKPOINT_IsCheckpoint(void),clean
+8028f018,Cutscene_dtor,"void *Cutscene_dtor(void *arg0, s16 arg1)",clean
+8028f0a0,Cutscene_ClearCurrent,void Cutscene_ClearCurrent(s32 *arg0),clean
+8028f0ac,Cutscene_Start,"void Cutscene_Start(S *s, P *p)",clean
+8028f1e0,Cutscene_EndCurrent,"void Cutscene_EndCurrent(CurrentCutscene *c, Cutscene *t)",clean
+8028f268,Cutscene_ChangesPlayerWeapon,"s32 Cutscene_ChangesPlayerWeapon(void *a, struct S8f *p)",clean
+8028f2d4,Cutscene_SetPlayerWeapon,"void Cutscene_SetPlayerWeapon(T *t, int flag)",clean
+8028f3f0,Cutscene_RestorePlayerWeapon,void Cutscene_RestorePlayerWeapon(T8028f3f0 *t),clean
+8028f4f8,Cutscene_ApplyPlayerWeapon,"void Cutscene_ApplyPlayerWeapon(void *c, int mode)",clean
+8028f6a0,EntLoad_TYPE_211_helper1,"void fn_8028f6a0(Ent_PLAYER_BLOCK *e, const Record211 *src)",clean
+8028f6dc,Ent_PLAYER_BLOCK_IsPassable,"bool Ent_PLAYER_BLOCK_IsPassable(Ent_PLAYER_BLOCK *arg0, VX *arg1)",clean
+8028f750,Ent_PLAYER_BLOCK_vm34,void Ent_PLAYER_BLOCK_vm34(void),clean
+8028f7ac,Ent_PLAYER_BLOCK_TakeDamage,void Ent_PLAYER_BLOCK_TakeDamage(void),clean
+8028f7b0,Ent_PLAYER_BLOCK_GetPosition,Vec4 *Ent_PLAYER_BLOCK_GetPosition(Obj_80340628 *self),clean
+8028f7b8,Ent_PLAYER_BLOCK_GetAimPoint,Vec4 *Ent_PLAYER_BLOCK_GetAimPoint(Obj_80340628 *self),clean
+8028f7c0,Ent_PLAYER_BLOCK_GetYaw,f32 Ent_PLAYER_BLOCK_GetYaw(void),clean
+8028f7c8,Ent_PLAYER_BLOCK_GetUseRadius,f32 Ent_PLAYER_BLOCK_GetUseRadius(Obj_80340628 *self),clean
+8028f7d0,Ent_PLAYER_BLOCK_GetTriggerKind,int Ent_PLAYER_BLOCK_GetTriggerKind(Obj_80340628 *self),clean
+8028f7e8,Ent_PLAYER_BLOCK_CanBeHitByMelee,int Ent_PLAYER_BLOCK_CanBeHitByMelee(void),clean
+8028f7f0,Ent_PLAYER_BLOCK_CanBeHitByMissile,int Ent_PLAYER_BLOCK_CanBeHitByMissile(void),clean
+8028f7f8,Ent_PLAYER_BLOCK_CanBeHitByFire,int Ent_PLAYER_BLOCK_CanBeHitByFire(void),clean
+8028f800,Ent_PLAYER_BLOCK_IsAttackTarget,int Ent_PLAYER_BLOCK_IsAttackTarget(void),clean
+8028f808,Ent_PLAYER_BLOCK_TakeHit,int Ent_PLAYER_BLOCK_TakeHit(void),clean
+8028f810,Ent_PLAYER_BLOCK_GetMaxHealth,int Ent_PLAYER_BLOCK_GetMaxHealth(void),clean
+8028f818,Ent_PLAYER_BLOCK_GetHealth,int Ent_PLAYER_BLOCK_GetHealth(void),clean
+8028f958,GigantesGibs_Start,"int GigantesGibs_Start(Pool *pool, void *a, int b)",clean
+8028f9c8,GigantesGib_Start,"void GigantesGib_Start(BodyGib *o, const Character *q, int idx, float a)",clean
+80290134,GigantesGib_Update,"int GigantesGib_Update(Obj *o, int unused, float dt)",clean
+80290728,GigantesGibs_Free,void GigantesGibs_Free(struct S *p),clean
+802907dc,GigantesGibs_Reset,void GigantesGibs_Reset(Pool *p),clean
+802907fc,GigantesGibs_Draw,void GigantesGibs_Draw(Pool *p),clean
+80290850,GigantesGib_Draw,void GigantesGib_Draw(Effect *e),clean
+802908c0,GigantesGibs_Init,"void GigantesGibs_Init(S *p, int cap)",clean
+802909fc,GigantesGibs_Update,"void GigantesGibs_Update(struct S *p, int a, f32 x)",clean
+80290a9c,GigantesGib_Init,"void GigantesGib_Init(BodyGib *o, int a)",clean
+80290e40,GigantesGib_dtor,"void *GigantesGib_dtor(void *arg0, s16 arg1)",clean
+80290e7c,GigantesGibPiece_dtor,"Obj *GigantesGibPiece_dtor(Obj *o, s16 del)",clean
+80290ee8,GigantesGib_ctor,void GigantesGib_ctor(Elem_80290ee8 *self),clean
+80290f08,DebugFont_DrawString,"void DebugFont_DrawString(short *x, short *y, char *s)",clean
+80290fe4,DebugFont_SetScreenSize,"void DebugFont_SetScreenSize(s32 arg0, s32 arg1)",clean
+80290ff0,DebugFont_SetFrameBuffer,void DebugFont_SetFrameBuffer(void *arg0),clean
+80290ff8,dbg_printf,"void fn_80290ff8(short x, short y, const char *fmt, ...)",clean
+802910a4,Video_FillFrameBuffer,void Video_FillFrameBuffer(int i),clean
+80291170,Ent_DREAM_SEQUENCE_dtor,"Entity *Ent_DREAM_SEQUENCE_dtor(Entity *e, s16 del)",clean
+802911d8,Ent_DREAM_SEQUENCE_Start,void Ent_DREAM_SEQUENCE_Start(void),clean
+802911dc,Ent_DREAM_SEQUENCE_Stop,void Ent_DREAM_SEQUENCE_Stop(Ent *e),clean
+80291200,Ent_DREAM_SEQUENCE_OnEnable,void Ent_DREAM_SEQUENCE_OnEnable(void),clean
+80291204,Ent_DREAM_SEQUENCE_OnDisable,void Ent_DREAM_SEQUENCE_OnDisable(void),clean
+80291278,Ent_FLASH_dtor,"Entity *Ent_FLASH_dtor(Entity *e, s16 del)",clean
+802912e0,Ent_FLASH_Trigger,void Ent_FLASH_Trigger(void),clean
+802913f4,PriestessSteams_Free,void PriestessSteams_Free(struct S *p),clean
+802914a8,PriestessSteams_Reset,void PriestessSteams_Reset(Pool *s),clean
+80291524,PriestessSteams_Init,"void PriestessSteams_Init(S *p, int cap)",clean
+80291664,PriestessSteams_Update,"void PriestessSteams_Update(struct S *p, int unused, f32 x)",clean
+80291728,PriestessSteam_Update,"u8 PriestessSteam_Update(Spawner *t, f32 dt)",clean
+80291920,PriestessSteams_Start,"int PriestessSteams_Start(Pool *pool, const V4 *a, int c, void *d, const V4 *b, f32 f)",clean
+802919c0,PriestessSteam_Start,"void PriestessSteam_Start(Item *it, const V4 *a, int c, void *d, const V4 *b, f32 f)",clean
+80291a18,PriestessSteams_Stop,"void PriestessSteams_Stop(S80291a18 *l, int *ip)",clean
+80291c24,PriestessSteam_dtor,"void *PriestessSteam_dtor(void *arg0, s16 arg1)",clean
+80291c60,PriestessSteam_ctor,void PriestessSteam_ctor(void),clean
+80291c64,InfernusGibs_Start,"int InfernusGibs_Start(Pool *pool, void *a, int b)",clean
+80291cd4,InfernusGib_Start,"void InfernusGib_Start(BodyGib *o, const Character *q, int idx, float a)",clean
+80292440,InfernusGib_Update,"int InfernusGib_Update(Obj *o, int unused, float dt)",clean
+802929a4,InfernusGibs_Free,void InfernusGibs_Free(struct S *p),clean
+80292a58,empty_loop_clear2,void fn_80292a58(Pool *p),clean
+80292a78,InfernusGibs_Draw,void InfernusGibs_Draw(Pool *p),clean
+80292acc,InfernusGib_Draw,void InfernusGib_Draw(Effect *e),clean
+80292b3c,InfernusGibs_Init,"void InfernusGibs_Init(S *p, int cap)",clean
+80292c78,InfernusGibs_Update,"void InfernusGibs_Update(struct S *p, int a, f32 x)",clean
+80292d18,InfernusGib_Init,"void InfernusGib_Init(BodyGib *o, int a)",clean
+802930bc,InfernusGib_dtor,"void *InfernusGib_dtor(void *arg0, s16 arg1)",clean
+802930f8,InfernusGibPiece_dtor,"Obj *InfernusGibPiece_dtor(Obj *o, s16 del)",clean
+80293164,InfernusGib_ctor,void InfernusGib_ctor(Elem_80293164 *self),clean
+80293170,PriestessSteamPool_Init,"void PriestessSteamPool_Init(EffectPool16 *o, u16 key, const SpriteSheetList *cfg)",clean
+802933bc,PriestessSteamPool_Free,void PriestessSteamPool_Free(Sys *s),clean
+80293424,PriestessSteamPool_StopAll,void PriestessSteamPool_StopAll(Sys *s),clean
+802934bc,PriestessSteamPool_Update,"void PriestessSteamPool_Update(S802934bc *p, u8 a, f32 b)",clean
+802935a4,PriestessSteamPool_QueueSprites,void PriestessSteamPool_QueueSprites(Sys *s),clean
+802935c8,PriestessSteamPool_Stop,"void PriestessSteamPool_Stop(S *p, int idx)",clean
+802936a8,PriestessSteamParticle_Init,"void PriestessSteamParticle_Init(S *s, C *c, const M *m)",clean
+80293720,PriestessSteamParticle_ReleaseSprite,"void PriestessSteamParticle_ReleaseSprite(Particle *particle, Pool *pool)",clean
+80293778,PriestessSteamPool_Start,"void PriestessSteamPool_Start(struct C *c, void *a, void *b)",clean
+802938e0,PriestessSteamParticle_Start,"void PriestessSteamParticle_Start(Particle *o, const Target *t, const Vector3 *pos, Params p, Pool *pool)",clean
+80293a18,PriestessSteamParticle_Update,"int PriestessSteamParticle_Update(P *p, u8 doLife, float dt)",clean
+80293d34,PriestessSteamParticle_ctor,void PriestessSteamParticle_ctor(void),clean
+80293d38,PriestessSteamParticle_dtor,"void *PriestessSteamParticle_dtor(void *arg0, s16 arg1)",clean
+80293eac,PPCMfmsr,ASM u32 PPCMfmsr(void),clean
+80293eb4,PPCMtmsr,ASM void PPCMtmsr(register u32 newMSR),clean
+80293ebc,PPCMfhid0,ASM u32 PPCMfhid0(void),clean
+80293ec4,PPCMthid0,ASM void PPCMthid0(register u32 newHID0),clean
+80293ecc,PPCMfl2cr,ASM u32 PPCMfl2cr(void),clean
+80293ed4,PPCMtl2cr,ASM void PPCMtl2cr(register u32 newL2cr),clean
+80293edc,PPCMtdec,WEAKFUNC ASM void PPCMtdec(register u32 newDec),clean
+80293ee4,PPCSync,ASM void PPCSync(void),clean
+80293eec,PPCHalt,WEAKFUNC ASM void PPCHalt(void),clean
+80293f00,PPCMtmmcr0,ASM void PPCMtmmcr0(register u32 newMmcr0),clean
+80293f08,PPCMtmmcr1,ASM void PPCMtmmcr1(register u32 newMmcr1),clean
+80293f10,PPCMtpmc1,ASM void PPCMtpmc1(register u32 newPmc1),clean
+80293f18,PPCMtpmc2,ASM void PPCMtpmc2(register u32 newPmc2),clean
+80293f20,PPCMtpmc3,ASM void PPCMtpmc3(register u32 newPmc3),clean
+80293f28,PPCMtpmc4,ASM void PPCMtpmc4(register u32 newPmc4),clean
+80293f30,PPCMffpscr,u32 PPCMffpscr(void),clean
+80293f50,PPCMtfpscr,void PPCMtfpscr(register u32 newFPSCR),clean
+80293f78,PPCMfhid2,ASM u32 PPCMfhid2(void),clean
+80293f80,PPCMthid2,ASM void PPCMthid2(register u32 newhid2),clean
+80293f88,PPCMfwpar,ASM u32 PPCMfwpar(void),clean
+80293f94,PPCMtwpar,ASM void PPCMtwpar(register u32 newwpar),clean
+80293f9c,PPCDisableSpeculation,void PPCDisableSpeculation(void),clean
+80293fc4,PPCSetFpNonIEEEMode,ASM void PPCSetFpNonIEEEMode(void),clean
+80293fcc,DBInit,void DBInit(void),clean
+80293ff4,__DBExceptionDestinationAux,void __DBExceptionDestinationAux(void),clean
+8029403c,__DBExceptionDestination,ASM static void __DBExceptionDestination(void),clean
+8029404c,__DBIsExceptionMarked,int __DBIsExceptionMarked(u8 a),clean
+80294068,DBPrintf,"void DBPrintf(const char*, ...)",clean
+802941e0,OSGetConsoleType,u32 OSGetConsoleType(void),clean
+80294208,InquiryCallback,"void InquiryCallback(s32, DVDCommandBlock* block)",clean
+80294244,OSInit,void OSInit(void),clean
+80294724,OSExceptionInit,void OSExceptionInit(void),clean
+802949cc,__OSSetExceptionHandler,"__OSExceptionHandler __OSSetExceptionHandler(__OSException exception, __OSExceptionHandler handler)",clean
+802949e8,__OSGetExceptionHandler,__OSExceptionHandler __OSGetExceptionHandler(__OSException exception),clean
+80294af0,__OSPSInit,void __OSPSInit(void),clean
+80294b44,__OSGetDIConfig,u32 __OSGetDIConfig(void),clean
+80294b58,OSRegisterVersion,void OSRegisterVersion(const char* id),clean
+80294b84,OSInitAlarm,void OSInitAlarm(),clean
+80294bdc,OSCreateAlarm,void OSCreateAlarm(OSAlarm* alarm),clean
+80294bec,InsertAlarm,"void InsertAlarm(OSAlarm* alarm, OSTime fire, OSAlarmHandler handler)",clean
+80294e3c,OSSetAlarm,"void OSSetAlarm(OSAlarm* alarm, OSTime tick, OSAlarmHandler handler)",clean
+80294ea4,OSCancelAlarm,void OSCancelAlarm(OSAlarm* alarm),clean
+80294fc0,DecrementerExceptionCallback,"void DecrementerExceptionCallback(__OSException exception, OSContext* context)",clean
+802951f0,DecrementerExceptionHandler,"ASM static void DecrementerExceptionHandler(register __OSException exception, register OSContext* context)",clean
+80295240,OnReset,BOOL OnReset(BOOL final),clean
+802952e0,DLInsert,"Cell* DLInsert(Cell* list, Cell* cell)",clean
+8029538c,OSAllocFromHeap,"void* OSAllocFromHeap(int heap, u32 size)",clean
+80295488,OSFreeToHeap,"void OSFreeToHeap(int heap, void* ptr)",clean
+80295504,OSSetCurrentHeap,int OSSetCurrentHeap(int heap),clean
+80295514,OSInitAlloc,"void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps)",clean
+80295584,OSCreateHeap,"int OSCreateHeap(void* start, void* end)",clean
+802955f0,OSCheckHeap,s32 OSCheckHeap(int heap),clean
+80295950,OSGetArenaHi,void* OSGetArenaHi(void),clean
+80295958,OSGetArenaLo,void* OSGetArenaLo(void),clean
+80295960,OSSetArenaHi,void OSSetArenaHi(void* newHi),clean
+80295968,OSSetArenaLo,void OSSetArenaLo(void* newLo),clean
+80295970,OSAllocFromArenaLo,"void* OSAllocFromArenaLo(u32 size, u32 align)",clean
+8029599c,__OSInitAudioSystem,void __OSInitAudioSystem(void),clean
+80295b58,__OSStopAudioSystem,void __OSStopAudioSystem(void),clean
+80295c30,DCEnable,ASM void DCEnable(void),clean
+80295c44,DCInvalidateRange,"ASM void DCInvalidateRange(register void* addr, register u32 nBytes)",clean
+80295c70,DCFlushRange,"ASM void DCFlushRange(register void* addr, register u32 nBytes)",clean
+80295ca0,DCStoreRange,"ASM void DCStoreRange(register void* addr, register u32 nBytes)",clean
+80295cd0,DCFlushRangeNoSync,"ASM void DCFlushRangeNoSync(register void* addr, register u32 nBytes)",clean
+80295cfc,DCZeroRange,"ASM void DCZeroRange(register void* addr, register u32 nBytes)",clean
+80295d28,ICInvalidateRange,"ASM void ICInvalidateRange(register void* addr, register u32 nBytes)",clean
+80295d5c,ICFlashInvalidate,ASM void ICFlashInvalidate(void),clean
+80295d6c,ICEnable,ASM void ICEnable(void),clean
+80295d80,__LCEnable,ASM static void __LCEnable(void),clean
+80295e4c,LCEnable,void LCEnable(void),clean
+80295e84,LCDisable,ASM void LCDisable(void),clean
+80295eac,LCStoreBlocks,"ASM void LCStoreBlocks(register void* destAddr, register void* srcTag, register u32 numBlocks)",clean
+80295ed0,LCStoreData,"u32 LCStoreData(void* destAddr, void* srcAddr, u32 nBytes)",clean
+80295f7c,LCQueueWait,ASM void LCQueueWait(register u32 len),clean
+80295f90,L2GlobalInvalidate,void L2GlobalInvalidate(void),clean
+80296028,DMAErrorHandler,"void DMAErrorHandler(OSError error, OSContext* context, ...)",clean
+80296188,__OSCacheInit,void __OSCacheInit(void),clean
+8029627c,__OSLoadFPUContext,"ASM static void __OSLoadFPUContext(register u32, register OSContext* fpuContext)",clean
+802963a0,__OSSaveFPUContext,"ASM static void __OSSaveFPUContext(register u32, register u32, register OSContext* fpuContext)",clean
+802964c8,OSSaveFPUContext,ASM void OSSaveFPUContext(register OSContext* fpuContext),clean
+802964d0,OSSetCurrentContext,ASM void OSSetCurrentContext(register OSContext* context),clean
+8029652c,OSGetCurrentContext,OSContext* OSGetCurrentContext(),clean
+80296538,OSSaveContext,ASM u32 OSSaveContext(register OSContext* context),clean
+802965b8,OSLoadContext,ASM void OSLoadContext(register OSContext* context),clean
+80296690,OSGetStackPointer,ASM u32 OSGetStackPointer(),clean
+80296698,OSClearContext,void OSClearContext(OSContext* context),clean
+802966bc,OSDumpContext,void OSDumpContext(OSContext* context),clean
+80296964,OSSwitchFPUContext,"ASM static void OSSwitchFPUContext(register __OSException exception, register OSContext* context)",clean
+802969e8,__OSContextInit,void __OSContextInit(),clean
+80296a30,OSReport,"void OSReport(const char* msg, ...)",clean
+80296ab0,OSPanic,"void OSPanic(const char* file, int line, const char* msg, ...)",clean
+80296bdc,OSSetErrorHandler,"OSErrorHandler OSSetErrorHandler(OSError error, OSErrorHandler handler)",clean
+80296df4,__OSUnhandledException,"void __OSUnhandledException(__OSException exception, OSContext* context, u32 dsisr, u32 dar)",clean
+802970dc,PackArgs,"int PackArgs(void* addr, s32 argc, char** argv)",clean
+802972a0,ReadDisc,"void ReadDisc(void* addr, s32 length, s32 offset)",clean
+8029730c,Callback,"void Callback(s32, DVDCommandBlock*)",clean
+80297318,__OSGetExecParams,void __OSGetExecParams(OSExecParams* params),clean
+80297358,GetApploaderPosition,int GetApploaderPosition(void),clean
+8029741c,__OSBootDolSimple,"void __OSBootDolSimple(u32 doloffset, u32 restartCode, void* regionStart, void* regionEnd, BOOL argsUseDefault, s32 argc, char** argv)",clean
+802978a0,__OSBootDol,"void __OSBootDol(u32 doloffset, u32 restartCode, const char** argv)",clean
+80297a3c,GetFontCode,"int GetFontCode(u16 encode, u16 code)",clean
+80297bb0,OSGetFontEncode,u16 OSGetFontEncode(void),clean
+80297c14,ParseStringS,"char* ParseStringS(u16 encode, const unsigned char* string, OSFontHeader** pfont, int* pfontCode)",clean
+80297d50,OSDisableInterrupts,ASM BOOL OSDisableInterrupts(),clean
+80297d64,OSEnableInterrupts,ASM BOOL OSEnableInterrupts(),clean
+80297d78,OSRestoreInterrupts,ASM BOOL OSRestoreInterrupts(register BOOL level),clean
+80297d9c,__OSSetInterruptHandler,"__OSInterruptHandler __OSSetInterruptHandler(__OSInterrupt interrupt, __OSInterruptHandler handler)",clean
+80297db8,__OSGetInterruptHandler,__OSInterruptHandler __OSGetInterruptHandler(__OSInterrupt interrupt),clean
+80297dcc,__OSInterruptInit,void __OSInterruptInit(),clean
+80297e40,SetInterruptMask,"u32 SetInterruptMask(OSInterruptMask mask, OSInterruptMask current)",clean
+80298118,__OSMaskInterrupts,OSInterruptMask __OSMaskInterrupts(OSInterruptMask global),clean
+802981a0,__OSUnmaskInterrupts,OSInterruptMask __OSUnmaskInterrupts(OSInterruptMask global),clean
+80298228,__OSDispatchInterrupt,"void __OSDispatchInterrupt(__OSException exception, OSContext* context)",clean
+8029856c,ExternalInterruptHandler,"ASM static void ExternalInterruptHandler(register __OSException exception, register OSContext* context)",clean
+802985bc,__OSModuleInit,void __OSModuleInit(void),clean
+802985d4,OSGetConsoleSimulatedMemSize,u32 OSGetConsoleSimulatedMemSize(),clean
+802985e0,OnReset,BOOL OnReset(BOOL final),clean
+8029861c,MEMIntrruptHandler,"void MEMIntrruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+80298688,Config24MB,ASM static void Config24MB(),clean
+80298708,Config48MB,ASM static void Config48MB(),clean
+80298788,RealMode,ASM static void RealMode(register u32 addr),clean
+802987a0,__OSInitMemoryProtection,void __OSInitMemoryProtection(),clean
+802988b8,__OSUnlockAllMutex,void __OSUnlockAllMutex(OSThread* thread),clean
+80298928,__OSCheckMutex,int __OSCheckMutex(OSMutex* mutex),clean
+80298a28,__OSCheckDeadLock,int __OSCheckDeadLock(OSThread* thread),clean
+80298a60,__OSCheckMutexes,int __OSCheckMutexes(OSThread* thread),clean
+80298ad4,__OSReboot,"void __OSReboot(u32 resetCode, u32 bootDol)",clean
+80298b44,OSGetSaveRegion,"void OSGetSaveRegion(void **start, void **end)",clean
+80298b58,OSRegisterResetFunction,void OSRegisterResetFunction(OSResetFunctionInfo* info),clean
+80298bdc,__OSCallResetFunctions,int __OSCallResetFunctions(BOOL final),clean
+80298cf4,KillThreads,void KillThreads(void),clean
+80298d5c,__OSDoHotReset,void __OSDoHotReset(u32 resetCode),clean
+80298da4,OSResetSystem,"void OSResetSystem(BOOL reset, u32 resetCode, BOOL forceMenu)",clean
+80298fa4,OSGetResetCode,u32 OSGetResetCode(),clean
+80298fdc,__OSResetSWInterruptHandler,"void __OSResetSWInterruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802990d0,OSGetResetButtonState,BOOL OSGetResetButtonState(),clean
+80299368,WriteSramCallback,"void WriteSramCallback(s32, OSContext*)",clean
+802993c8,WriteSram,"int WriteSram(void* buffer, u32 offset, u32 size)",clean
+802994e0,__OSInitSram,void __OSInitSram(void),clean
+8029961c,__OSLockSram,OSSram* __OSLockSram(void),clean
+80299678,__OSLockSramEx,OSSramEx* __OSLockSramEx(void),clean
+802996d4,UnlockSram,"int UnlockSram(int commit, u32 offset)",clean
+80299a10,__OSUnlockSram,int __OSUnlockSram(int commit),clean
+80299a34,__OSUnlockSramEx,int __OSUnlockSramEx(int commit),clean
+80299a58,__OSSyncSram,BOOL __OSSyncSram(void),clean
+80299a68,OSGetSoundMode,u32 OSGetSoundMode(void),clean
+80299ae8,OSGetProgressiveMode,u32 OSGetProgressiveMode(void),clean
+80299b58,OSSetProgressiveMode,void OSSetProgressiveMode(u32 on),clean
+80299bfc,OSGetLanguage,u8 OSGetLanguage(void),clean
+80299c68,OSGetEuRgb60Mode,u32 OSGetEuRgb60Mode(void),clean
+80299cd8,OSSetEuRgb60Mode,void OSSetEuRgb60Mode(u32 on),clean
+80299d7c,OSGetWirelessID,u16 OSGetWirelessID(s32 chan),clean
+80299e00,OSSetWirelessID,"void OSSetWirelessID(s32 chan, u16 id)",clean
+80299eac,OSGetGbsMode,u16 OSGetGbsMode(void),clean
+80299f1c,OSSetGbsMode,void OSSetGbsMode(u16 mode),clean
+80299fd4,SystemCallVector,ASM static void SystemCallVector(),clean
+80299ff4,__OSInitSystemCall,void __OSInitSystemCall(),clean
+8029a058,DefaultSwitchThreadCallback,"void DefaultSwitchThreadCallback(OSThread* from, OSThread* to)",clean
+8029a05c,__OSThreadInit,void __OSThreadInit(),clean
+8029a1b4,OSInitThreadQueue,void OSInitThreadQueue(OSThreadQueue* queue),clean
+8029a1c4,OSGetCurrentThread,OSThread* OSGetCurrentThread(),clean
+8029a1d0,OSDisableScheduler,s32 OSDisableScheduler(void),clean
+8029a210,OSEnableScheduler,s32 OSEnableScheduler(void),clean
+8029a250,UnsetRun,void UnsetRun(OSThread *c),clean
+8029a2b8,__OSGetEffectivePriority,s32 __OSGetEffectivePriority(OSThread* thread),clean
+8029a2f4,SetEffectivePriority,"OSThread* SetEffectivePriority(OSThread* thread, s32 priority)",clean
+8029a4b4,SelectThread,OSThread* SelectThread(int yield),clean
+8029a6dc,__OSReschedule,void __OSReschedule(void),clean
+8029a70c,OSCancelThread,void OSCancelThread(OSThread* thread),clean
+8029a8c8,OSResumeThread,s32 OSResumeThread(OSThread* thread),clean
+8029ab50,OSSuspendThread,s32 OSSuspendThread(OSThread* thread),clean
+8029acc0,OSSleepThread,void OSSleepThread(OSThreadQueue* queue),clean
+8029adac,OSWakeupThread,void OSWakeupThread(OSThreadQueue* queue),clean
+8029aeb0,CheckThreadQueue,int CheckThreadQueue(OSThreadQueue* queue),clean
+8029af4c,OSCheckActiveThreads,s32 OSCheckActiveThreads(void),clean
+8029b69c,OSClearStack,void OSClearStack(u8 val),clean
+8029b768,__OSGetSystemTime,OSTime __OSGetSystemTime(),clean
+8029b7cc,GetDates,"void GetDates(int days, OSCalendarTime* td)",clean
+8029b968,OSTicksToCalendarTime,"void OSTicksToCalendarTime(OSTime ticks, OSCalendarTime* td)",clean
+8029bb6c,__init_user,void __init_user(),clean
+8029bb8c,__init_cpp,void __init_cpp(),clean
+8029bbe0,_ExitProcess,void _ExitProcess(),clean
+8029bc00,SPInitSoundTable,"void SPInitSoundTable(SPSoundTable* table, u32 aramBase, u32 zeroBase)",clean
+8029bda0,SPPrepareSound,"void SPPrepareSound(SPSoundEntry* sound, AXVPB* axvpb, u32 sampleRate)",clean
+8029c3e4,AXARTInit,void AXARTInit(void),clean
+8029c418,AXARTServiceSounds,void AXARTServiceSounds(void),clean
+8029c458,AXARTInitSound,"void AXARTInitSound(AXART_SOUND* sound, AXVPB* voice, u32 sampleRate)",clean
+8029c48c,AXARTAddSound,void AXARTAddSound(AXART_SOUND* sound),clean
+8029c75c,AXARTRemoveSound,void AXARTRemoveSound(AXART_SOUND* sound),clean
+8029c7d8,AXARTInitArt3D,void AXARTInitArt3D(AXART_3D* articulator),clean
+8029c848,AXARTServiceSound,void AXARTServiceSound(AXART_SOUND* sound),clean
+8029cb30,AXARTAddArticulator,"void AXARTAddArticulator(AXART_SOUND* sound, AXART_ART* articulator)",clean
+8029cb40,AXARTCents,f32 AXARTCents(s32 cents),clean
+8029cc3c,AXARTPitchEnv,void AXARTPitchEnv(AXART_PITCH_ENV* articulator),clean
+8029cc98,AXARTVolumeEnv,void AXARTVolumeEnv(AXART_VOLUME_ENV* articulator),clean
+8029ccf4,AXARTLfo,void AXARTLfo(AXART_LFO* lfo),clean
+8029cda8,AXARTSet3DDopplerScale,void AXARTSet3DDopplerScale(f32 scale),clean
+8029cdb0,AXARTSet3DDistanceScale,void AXARTSet3DDistanceScale(f32 scale),clean
+8029cdb8,AXART3DSound,void AXART3DSound(AXART_3D *articulator),clean
+8029cf3c,AXARTLpf,"void AXARTLpf(AXART_LPF* articulator, AXVPB* voice)",clean
+8029cfc4,PSMTXIdentity,void PSMTXIdentity(__REGISTER Mtx m),clean
+8029d0bc,PSMTXTrans,"void PSMTXTrans(__REGISTER Mtx m, __REGISTER f32 xT, __REGISTER f32 yT, __REGISTER f32 zT)",clean
+8029d0f0,PSMTXScale,"void PSMTXScale(__REGISTER Mtx m, __REGISTER f32 xS, __REGISTER f32 yS, __REGISTER f32 zS)",clean
+8029d118,C_MTXLookAt,"void C_MTXLookAt(Mtx m, const Point3d* camPos, const Vec* camUp, const Point3d* target)",clean
+8029d2f8,C_MTXFrustum,"void C_MTXFrustum(Mtx44 m, f32 arg1, f32 arg2, f32 arg3, f32 arg4, f32 arg5, f32 arg6)",clean
+8029d394,C_MTXOrtho,"void C_MTXOrtho(Mtx44 m, f32 t, f32 b, f32 l, f32 r, f32 n, f32 f)",clean
+8029d42c,PSVECNormalize,"void PSVECNormalize(const register Vec* vec1, register Vec* ret)",clean
+8029d470,PSVECCrossProduct,"ASM void PSVECCrossProduct(const register Vec* vec1, const register Vec* vec2, register Vec* ret)",clean
+8029d4ac,__DVDInitWA,WEAKFUNC void __DVDInitWA(),clean
+8029d4ec,__DVDInterruptHandler,"WEAKFUNC void __DVDInterruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+8029d7cc,AlarmHandler,"void AlarmHandler(OSAlarm* alarm, OSContext* context)",clean
+8029d850,AlarmHandlerForTimeout,"void AlarmHandlerForTimeout(OSAlarm* alarm, OSContext* context)",clean
+8029d8c0,Read,"void Read(void* addr, u32 length, u32 offset, DVDLowCallback callback)",clean
+8029d9d0,SeekTwiceBeforeRead,"void SeekTwiceBeforeRead(void* addr, u32 length, u32 offset, DVDLowCallback callback)",clean
+8029da50,DVDLowRead,"WEAKFUNC BOOL DVDLowRead(void* addr, u32 length, u32 offset, DVDLowCallback callback)",clean
+8029dce8,DVDLowSeek,"WEAKFUNC BOOL DVDLowSeek(u32 offset, DVDLowCallback callback)",clean
+8029dd7c,DVDLowWaitCoverClose,WEAKFUNC BOOL DVDLowWaitCoverClose(DVDLowCallback callback),clean
+8029dda8,DVDLowReadDiskID,"WEAKFUNC BOOL DVDLowReadDiskID(DVDDiskID* diskID, DVDLowCallback callback)",clean
+8029de4c,DVDLowStopMotor,WEAKFUNC BOOL DVDLowStopMotor(DVDLowCallback callback),clean
+8029ded8,DVDLowRequestError,WEAKFUNC BOOL DVDLowRequestError(DVDLowCallback callback),clean
+8029df64,DVDLowInquiry,"WEAKFUNC BOOL DVDLowInquiry(DVDDriveInfo* info, DVDLowCallback callback)",clean
+8029e000,DVDLowAudioStream,"WEAKFUNC BOOL DVDLowAudioStream(u32 subcmd, u32 length, u32 offset, DVDLowCallback callback)",clean
+8029e098,DVDLowRequestAudioStatus,"WEAKFUNC BOOL DVDLowRequestAudioStatus(u32 subcmd, DVDLowCallback callback)",clean
+8029e124,DVDLowAudioBufferConfig,"WEAKFUNC BOOL DVDLowAudioBufferConfig(BOOL enable, u32 size, DVDLowCallback callback)",clean
+8029e1c0,DVDLowReset,WEAKFUNC void DVDLowReset(),clean
+8029e27c,DVDLowBreak,WEAKFUNC BOOL DVDLowBreak(),clean
+8029e290,DVDLowClearCallback,WEAKFUNC DVDLowCallback DVDLowClearCallback(),clean
+8029e2ac,__DVDLowSetWAType,"WEAKFUNC void __DVDLowSetWAType(u32 type, u32 location)",clean
+8029e2f0,__DVDLowTestAlarm,BOOL __DVDLowTestAlarm(OSAlarm* alarm),clean
+8029e328,__DVDFSInit,void __DVDFSInit(void),clean
+8029e360,DVDConvertPathToEntrynum,s32 DVDConvertPathToEntrynum(const char* pathPtr),clean
+8029e654,DVDFastOpen,"BOOL DVDFastOpen(s32 entrynum, DVDFileInfo* fileInfo)",clean
+8029e6c8,DVDOpen,"BOOL DVDOpen(const char* fileName, DVDFileInfo* fileInfo)",clean
+8029e790,DVDClose,BOOL DVDClose(DVDFileInfo* fileInfo),clean
+8029e7b4,entryToPath,"u32 entryToPath(u32 entry, char* path, u32 maxlen)",clean
+8029e914,DVDGetCurrentDir,"BOOL DVDGetCurrentDir(char* path, u32 maxlen)",clean
+8029e9d8,DVDReadAsyncPrio,"BOOL DVDReadAsyncPrio(DVDFileInfo* fileInfo, void* addr, s32 length, s32 offset, DVDCallback callback, s32 prio)",clean
+8029ea98,cbForReadAsync,"void cbForReadAsync(s32 result, DVDCommandBlock* block)",clean
+8029eac8,DVDPrepareStreamAsync,"BOOL DVDPrepareStreamAsync(DVDFileInfo* fileInfo, u32 length, u32 offset, DVDCallback callback)",clean
+8029ebb4,cbForPrepareStreamAsync,"void cbForPrepareStreamAsync(s32 result, DVDCommandBlock* block)",clean
+8029ebe4,defaultOptionalCommandChecker,"void defaultOptionalCommandChecker(DVDCommandBlock*, DVDCommandCheckerCallback)",clean
+8029ebe8,DVDInit,void DVDInit(void),clean
+8029ecc0,stateReadingFST,void stateReadingFST(),clean
+8029ed54,cbForStateReadingFST,void cbForStateReadingFST(u32 intType),clean
+8029edd4,cbForStateError,void cbForStateError(u32 intType),clean
+8029ee80,stateTimeout,void stateTimeout(),clean
+8029eeb4,stateGettingError,void stateGettingError(),clean
+8029eedc,CategorizeError,u32 CategorizeError(u32 error),clean
+8029ef90,cbForStateGettingError,void cbForStateGettingError(u32 intType),clean
+8029f1f4,cbForUnrecoveredError,void cbForUnrecoveredError(u32 intType),clean
+8029f250,cbForUnrecoveredErrorRetry,void cbForUnrecoveredErrorRetry(u32 intType),clean
+8029f2d0,stateGoToRetry,void stateGoToRetry(),clean
+8029f2f8,cbForStateGoToRetry,void cbForStateGoToRetry(u32 intType),clean
+8029f438,stateCheckID,void stateCheckID(),clean
+8029f518,stateCheckID3,void stateCheckID3(),clean
+8029f54c,stateCheckID2a,void stateCheckID2a(),clean
+8029f580,cbForStateCheckID2a,void cbForStateCheckID2a(u32 intType),clean
+8029f5e8,stateCheckID2,void stateCheckID2(),clean
+8029f620,cbForStateCheckID1,void cbForStateCheckID1(u32 intType),clean
+8029f71c,cbForStateCheckID2,void cbForStateCheckID2(u32 intType),clean
+8029f7f4,cbForStateCheckID3,void cbForStateCheckID3(u32 intType),clean
+8029f8e4,AlarmHandler,"void AlarmHandler(OSAlarm* alarm, OSContext* context)",clean
+8029f928,stateCoverClosed,void stateCoverClosed(),clean
+8029f9fc,stateCoverClosed_CMD,void stateCoverClosed_CMD(DVDCommandBlock* command),clean
+8029fa2c,cbForStateCoverClosed,void cbForStateCoverClosed(u32 intType),clean
+8029fa90,stateMotorStopped,void stateMotorStopped(),clean
+8029fab8,cbForStateMotorStopped,void cbForStateMotorStopped(u32 intType),clean
+8029fba4,stateReady,void stateReady(),clean
+8029fe8c,stateBusy,void stateBusy(DVDCommandBlock* block),clean
+802a01cc,cbForStateBusy,void cbForStateBusy(u32 intType),clean
+802a0824,DVDReadAbsAsyncPrio,"int DVDReadAbsAsyncPrio(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback, s32 prio)",clean
+802a0900,DVDReadAbsAsyncForBS,"int DVDReadAbsAsyncForBS(DVDCommandBlock* block, void* addr, s32 length, s32 offset, DVDCBCallback callback)",clean
+802a09d0,DVDReadDiskID,"int DVDReadDiskID(DVDCommandBlock* block, DVDDiskID* diskID, DVDCBCallback callback)",clean
+802a0aa4,DVDPrepareStreamAbsAsync,"int DVDPrepareStreamAbsAsync(DVDCommandBlock* block, u32 length, u32 offset, DVDCBCallback callback)",clean
+802a0b68,DVDCancelStreamAsync,"int DVDCancelStreamAsync(DVDCommandBlock* block, DVDCBCallback callback)",clean
+802a0c24,DVDStopStreamAtEndAsync,"int DVDStopStreamAtEndAsync(DVDCommandBlock* block, DVDCBCallback callback)",clean
+802a0ce0,DVDGetStreamErrorStatusAsync,"int DVDGetStreamErrorStatusAsync(DVDCommandBlock* block, DVDCBCallback callback)",clean
+802a0d9c,DVDGetStreamPlayAddrAsync,"int DVDGetStreamPlayAddrAsync(DVDCommandBlock* block, DVDCBCallback callback)",clean
+802a0e58,DVDInquiryAsync,"int DVDInquiryAsync(DVDCommandBlock* block, DVDDriveInfo* info, DVDCBCallback callback)",clean
+802a0f28,DVDReset,void DVDReset(void),clean
+802a0f6c,DVDGetCommandBlockStatus,s32 DVDGetCommandBlockStatus(const DVDCommandBlock* block),clean
+802a0fb8,DVDGetDriveStatus,s32 DVDGetDriveStatus(void),clean
+802a1064,DVDSetAutoInvalidation,int DVDSetAutoInvalidation(int next),clean
+802a1074,DVDResume,void DVDResume(void),clean
+802a10c4,DVDCancelAsync,"int DVDCancelAsync(DVDCommandBlock* block, DVDCBCallback callback)",clean
+802a13ec,cbForCancelSync,"void cbForCancelSync(s32 result, DVDCommandBlock* block)",clean
+802a1410,DVDGetCurrentDiskID,DVDDiskID* DVDGetCurrentDiskID(void),clean
+802a1418,DVDCheckDisk,BOOL DVDCheckDisk(void),clean
+802a1510,__DVDPrepareResetAsync,void __DVDPrepareResetAsync(DVDCBCallback callback),clean
+802a162c,__DVDTestAlarm,int __DVDTestAlarm(const OSAlarm* alarm),clean
+802a1664,__DVDClearWaitingQueue,void __DVDClearWaitingQueue(),clean
+802a169c,__DVDPushWaitingQueue,"BOOL __DVDPushWaitingQueue(int idx, struct DVDQueue* newTail)",clean
+802a1704,__DVDPopWaitingQueue,struct DVDQueue* __DVDPopWaitingQueue(),clean
+802a17a4,__DVDCheckWaitingQueue,BOOL __DVDCheckWaitingQueue(),clean
+802a17fc,__DVDDequeueWaitingQueue,BOOL __DVDDequeueWaitingQueue(struct DVDQueue* queue),clean
+802a185c,ErrorCode2Num,u8 ErrorCode2Num(u32 errorCode),clean
+802a1978,__DVDStoreErrorCode,void __DVDStoreErrorCode(u32 error),clean
+802a19f4,DVDCompareDiskID,"int DVDCompareDiskID(const DVDDiskID* id1, const DVDDiskID* id2)",clean
+802a1aec,__DVDPrintFatalMessage,void __DVDPrintFatalMessage(void),clean
+802a1b1c,cb,"void cb(s32 type, DVDCommandBlock* cmdBlock)",clean
+802a1bf4,__fstLoad,void __fstLoad(void),clean
+802a1d5c,__VIRetraceHandler,"void __VIRetraceHandler(__OSInterrupt unused, OSContext* context)",clean
+802a1fd0,VISetPreRetraceCallback,VIRetraceCallback VISetPreRetraceCallback(VIRetraceCallback cb),clean
+802a2014,getTiming,VITimingInfo *getTiming(VITVMode mode),clean
+802a20bc,__VIInit,void __VIInit(VITVMode mode),clean
+802a22c0,VIInit,void VIInit(void),clean
+802a2770,VIWaitForRetrace,void VIWaitForRetrace(void),clean
+802a27c4,setFbbRegs,"void setFbbRegs(SomeVIStruct* HorVer, u32* tfbb, u32* bfbb, u32* rtfbb, u32* rbfbb)",clean
+802a2a98,setVerticalRegs,"void setVerticalRegs(u16 dispPosY, u16 dispSizeY, u8 equ, u16 acv, u16 prbOdd, u16 prbEven, u16 psbOdd, u16 psbEven, BOOL black)",clean
+802a2c38,VIConfigure,void VIConfigure(const GXRenderModeObj* rm),clean
+802a3440,VIFlush,void VIFlush(void),clean
+802a3570,VISetNextFrameBuffer,void VISetNextFrameBuffer(void* fb),clean
+802a35dc,VISetBlack,void VISetBlack(BOOL black),clean
+802a3658,VIGetRetraceCount,u32 VIGetRetraceCount(void),clean
+802a3660,GetCurrentDisplayPosition,"void GetCurrentDisplayPosition(u32* hct, u32* vct)",clean
+802a369c,getCurrentFieldEvenOdd,u32 getCurrentFieldEvenOdd(void),clean
+802a3704,VIGetNextField,u32 VIGetNextField(void),clean
+802a37a0,VIGetCurrentLine,u32 VIGetCurrentLine(void),clean
+802a3838,VIGetTvFormat,u32 VIGetTvFormat(void),clean
+802a38a0,VIGetDTVStatus,u32 VIGetDTVStatus(void),clean
+802a38dc,__VIDisplayPositionToXY,"void __VIDisplayPositionToXY(u32 hct, u32 vct, s16* x, s16* y)",clean
+802a3af8,__VIGetCurrentPosition,"void __VIGetCurrentPosition(s16* x, s16* y)",clean
+802a3b58,ClampCircle,"void ClampCircle(s8* px, s8* py, s8 radius, s8 min)",clean
+802a3d00,PADClampCircle,void PADClampCircle(PADStatus* status),clean
+802a3e0c,UpdateOrigin,void UpdateOrigin(s32 chan),clean
+802a3fb0,PADOriginCallback,"void PADOriginCallback(s32 chan, u32 error, OSContext* context)",clean
+802a4074,PADOriginUpdateCallback,"void PADOriginUpdateCallback(s32 chan, u32 error, OSContext* context)",clean
+802a4140,PADProbeCallback,"void PADProbeCallback(s32 chan, u32 error, OSContext* context)",clean
+802a4218,PADTypeAndStatusCallback,"void PADTypeAndStatusCallback(s32 chan, u32 type)",clean
+802a4544,PADReceiveCheckCallback,"void PADReceiveCheckCallback(s32 chan, u32 type)",clean
+802a4684,PADReset,BOOL PADReset(u32 mask),clean
+802a4794,PADRecalibrate,BOOL PADRecalibrate(u32 mask),clean
+802a48a8,PADInit,BOOL PADInit(void),clean
+802a49f8,PADRead,u32 PADRead(PADStatus* status),clean
+802a4cf8,PADControlMotor,"void PADControlMotor(s32 chan, u32 command)",clean
+802a4db0,PADSetSpec,void PADSetSpec(u32 spec),clean
+802a4e10,SPEC0_MakeStatus,"void SPEC0_MakeStatus(s32 chan, PADStatus* status, u32 data[2])",clean
+802a4f84,SPEC1_MakeStatus,"void SPEC1_MakeStatus(s32 chan, PADStatus* status, u32 data[2])",clean
+802a50f8,SPEC2_MakeStatus,"void SPEC2_MakeStatus(s32 chan, PADStatus* status, u32 data[2])",clean
+802a5568,OnReset,BOOL OnReset(BOOL f),clean
+802a5624,SamplingHandler,"void SamplingHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802a5684,PADSetSamplingCallback,PADSamplingCallback PADSetSamplingCallback(PADSamplingCallback callback),clean
+802a56d8,__PADDisableRecalibration,BOOL __PADDisableRecalibration(BOOL disable),clean
+802a5754,AIRegisterDMACallback,AIDCallback AIRegisterDMACallback(AIDCallback callback),clean
+802a5798,AIInitDMA,"void AIInitDMA(u32 address, u32 length)",clean
+802a5820,AIStartDMA,void AIStartDMA(void),clean
+802a5838,AIStopDMA,void AIStopDMA(void),clean
+802a5850,AIGetDMAStartAddr,u32 AIGetDMAStartAddr(void),clean
+802a586c,AIRegisterStreamCallback,AISCallback AIRegisterStreamCallback(AISCallback callback),clean
+802a58b0,AIResetStreamSampleCount,void AIResetStreamSampleCount(void),clean
+802a58c8,AISetStreamTrigger,void AISetStreamTrigger(u32 trigger),clean
+802a58d4,AISetStreamPlayState,void AISetStreamPlayState(u32 playState),clean
+802a59ac,AIGetStreamPlayState,u32 AIGetStreamPlayState(void),clean
+802a59bc,AISetDSPSampleRate,void AISetDSPSampleRate(u32 rate),clean
+802a5a9c,AIGetDSPSampleRate,u32 AIGetDSPSampleRate(void),clean
+802a5ab0,__AI_set_stream_sample_rate,void __AI_set_stream_sample_rate(u32 rate),clean
+802a5b84,AIGetStreamSampleRate,u32 AIGetStreamSampleRate(void),clean
+802a5b94,AISetStreamVolLeft,void AISetStreamVolLeft(u8 volume),clean
+802a5bb0,AIGetStreamVolLeft,u8 AIGetStreamVolLeft(void),clean
+802a5bc0,AISetStreamVolRight,void AISetStreamVolRight(u8 volume),clean
+802a5bdc,AIGetStreamVolRight,u8 AIGetStreamVolRight(void),clean
+802a5bec,AIInit,void AIInit(u8* stack),clean
+802a5d58,__AISHandler,"void __AISHandler(s16 interrupt, OSContext* context)",clean
+802a5dd4,__AIDHandler,"void __AIDHandler(s16 interrupt, OSContext* context)",clean
+802a5e80,__AICallbackStackSwitch,ASM static void __AICallbackStackSwitch(register AIDCallback cb),clean
+802a5ed8,__AI_SRC_INIT,void __AI_SRC_INIT(void),clean
+802a60bc,ARRegisterDMACallback,ARCallback ARRegisterDMACallback(ARCallback callback),clean
+802a6100,ARGetDMAStatus,u32 ARGetDMAStatus(),clean
+802a613c,ARStartDMA,"void ARStartDMA(u32 type, u32 mainmem_addr, u32 aram_addr, u32 length)",clean
+802a622c,ARAlloc,u32 ARAlloc(u32 length),clean
+802a6294,ARInit,"u32 ARInit(u32* stack_index_addr, u32 num_entries)",clean
+802a6358,ARGetBaseAddress,u32 ARGetBaseAddress(),clean
+802a6360,ARGetSize,u32 ARGetSize(),clean
+802a6368,__ARHandler,"void __ARHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802a63e0,__ARClearInterrupt,void __ARClearInterrupt(),clean
+802a6400,__ARGetInterruptStatus,u16 __ARGetInterruptStatus(),clean
+802a6410,__ARChecksize,void __ARChecksize(),clean
+802a7c04,__ARQServiceQueueLo,void __ARQServiceQueueLo(),clean
+802a7d04,__ARQCallbackHack,void __ARQCallbackHack(),clean
+802a7d08,__ARQInterruptServiceRoutine,void __ARQInterruptServiceRoutine(),clean
+802a7dd4,ARQInit,void ARQInit(),clean
+802a7e44,ARQPostRequest,"void ARQPostRequest(ARQRequest* task, u32 owner, u32 type, u32 priority, u32 source, u32 dest, u32 length, ARQCallback callback)",clean
+802a7fa0,ARQSetChunkSize,void ARQSetChunkSize(u32 size),clean
+802a7fc0,AXInit,void AXInit(void),clean
+802a7fe4,AXInitEx,void AXInitEx(u32 outputBufferMode),clean
+802a8030,AXQuit,void AXQuit(void),clean
+802a8064,__AXGetStackHead,AXVPB* __AXGetStackHead(u32 priority),clean
+802a807c,__AXServiceCallbackStack,void __AXServiceCallbackStack(void),clean
+802a80f0,__AXAllocInit,void __AXAllocInit(void),clean
+802a81a4,__AXAllocQuit,void __AXAllocQuit(void),clean
+802a8258,__AXPushFreeStack,void __AXPushFreeStack(AXVPB* p),clean
+802a8278,__AXPushCallbackStack,void __AXPushCallbackStack(AXVPB* p),clean
+802a8288,__AXPopCallbackStack,AXVPB* __AXPopCallbackStack(void),clean
+802a82a4,__AXRemoveFromStack,void __AXRemoveFromStack(AXVPB* p),clean
+802a8338,AXFreeVoice,void AXFreeVoice(AXVPB* p),clean
+802a83b8,AXAcquireVoice,"AXVPB* AXAcquireVoice(u32 priority, void (*callback)(void*), u32 userContext)",clean
+802a852c,__AXAuxInit,void __AXAuxInit(void),clean
+802a8610,__AXAuxQuit,void __AXAuxQuit(void),clean
+802a8620,__AXGetAuxAInput,void __AXGetAuxAInput(u32* p),clean
+802a8654,__AXGetAuxAInputDpl2,void __AXGetAuxAInputDpl2(u32* p),clean
+802a8674,__AXGetAuxAOutput,void __AXGetAuxAOutput(u32* p),clean
+802a8690,__AXGetAuxAOutputDpl2R,void __AXGetAuxAOutputDpl2R(u32* p),clean
+802a86b0,__AXGetAuxAOutputDpl2Ls,void __AXGetAuxAOutputDpl2Ls(u32* p),clean
+802a86d0,__AXGetAuxAOutputDpl2Rs,void __AXGetAuxAOutputDpl2Rs(u32* p),clean
+802a86f0,__AXGetAuxBInput,void __AXGetAuxBInput(u32* p),clean
+802a8724,__AXGetAuxBOutput,void __AXGetAuxBOutput(u32* p),clean
+802a8740,__AXGetAuxBForDPL2,void __AXGetAuxBForDPL2(u32* p),clean
+802a875c,__AXGetAuxBOutputDPL2,void __AXGetAuxBOutputDPL2(u32* p),clean
+802a8778,__AXProcessAux,void __AXProcessAux(void),clean
+802a89b4,__AXGetCommandListCycles,u32 __AXGetCommandListCycles(void),clean
+802a89bc,__AXGetCommandListAddress,u32 __AXGetCommandListAddress(void),clean
+802a89f8,__AXNextFrame,"void __AXNextFrame(void* sbuffer, void* buffer)",clean
+802a90a8,__AXClInit,void __AXClInit(void),clean
+802a90cc,__AXClQuit,void __AXClQuit(void),clean
+802a90d0,AXSetMode,void AXSetMode(u32 mode),clean
+802a90e4,AXSetCompressor,void AXSetCompressor(u32 i),clean
+802a90ec,__AXOutNewFrame,void __AXOutNewFrame(u32 lessDspCycles),clean
+802a92a4,__AXOutAiCallback,void __AXOutAiCallback(void),clean
+802a9360,__AXDSPInitCallback,void __AXDSPInitCallback(void* task),clean
+802a936c,__AXDSPResumeCallback,void __AXDSPResumeCallback(void* task),clean
+802a93c4,__AXDSPDoneCallback,void __AXDSPDoneCallback(void* task),clean
+802a93f0,__AXOutInitDSP,void __AXOutInitDSP(void),clean
+802a94bc,__AXOutInit,void __AXOutInit(u32 outputBufferMode),clean
+802a985c,__AXOutQuit,void __AXOutQuit(void),clean
+802a98b4,AXRegisterCallback,AXCallback AXRegisterCallback(AXCallback callback),clean
+802a98f8,__AXGetStudio,u32 __AXGetStudio(void),clean
+802a9904,__AXPrintStudio,void __AXPrintStudio(void),clean
+802a9cfc,__AXSPBInit,void __AXSPBInit(void),clean
+802a9d28,__AXSPBQuit,void __AXSPBQuit(void),clean
+802a9d2c,__AXDepopVoice,void __AXDepopVoice(AXPB* p),clean
+802a9dc0,__AXGetNumVoices,u32 __AXGetNumVoices(void),clean
+802a9dc8,__AXServiceVPB,void __AXServiceVPB(AXVPB* pvpb),clean
+802aa514,__AXSyncPBs,void __AXSyncPBs(u32 lessDlpfycles),clean
+802aa78c,__AXGetPBs,AXPB* __AXGetPBs(void),clean
+802aa798,__AXSetPBDefault,void __AXSetPBDefault(AXVPB* p),clean
+802aa7dc,__AXVPBInit,void __AXVPBInit(void),clean
+802aa9e0,__AXVPBQuit,void __AXVPBQuit(void),clean
+802aa9e4,AXSetVoiceSrcType,"void AXSetVoiceSrcType(AXVPB* p, u32 type)",clean
+802aaaa8,AXSetVoiceState,"void AXSetVoiceState(AXVPB* p, u16 state)",clean
+802aab04,AXSetVoiceItdOn,void AXSetVoiceItdOn(AXVPB* p),clean
+802aab68,AXSetVoiceItdTarget,"void AXSetVoiceItdTarget(AXVPB* p, u16 lShift, u16 rShift)",clean
+802aabc4,AXSetVoiceSrcRatio,"void AXSetVoiceSrcRatio(AXVPB* p, float ratio)",clean
+802aac5c,__AXGetCurrentProfile,AXPROFILE* __AXGetCurrentProfile(void),clean
+802aaca4,__MIXSetPan,void __MIXSetPan(MIXChannel* channel),clean
+802aad60,MIXInit,void MIXInit(void),clean
+802aae28,MIXSetSoundMode,void MIXSetSoundMode(u32 mode),clean
+802aae30,MIXGetSoundMode,u32 MIXGetSoundMode(void),clean
+802aae38,MIXInitChannel,"void MIXInitChannel(AXVPB* axvpb, u32 mode, int input, int auxA, int auxB, int pan, int span, int fader)",clean
+802abcb4,MIXReleaseChannel,void MIXReleaseChannel(AXVPB* axvpb),clean
+802abcd4,MIXSetInput,"void MIXSetInput(AXVPB* p, int dB)",clean
+802abcfc,MIXSetAuxA,"void MIXSetAuxA(AXVPB* p, int dB)",clean
+802abd24,MIXSetAuxB,"void MIXSetAuxB(AXVPB* p, int dB)",clean
+802abd58,MIXSetPan,"void MIXSetPan(AXVPB* p, int pan)",clean
+802abdc4,MIXSetSPan,"void MIXSetSPan(AXVPB* p, int span)",clean
+802abe30,MIXUpdateSettings,void MIXUpdateSettings(void),clean
+802aceac,DSPCheckMailToDSP,u32 DSPCheckMailToDSP(void),clean
+802acebc,DSPCheckMailFromDSP,u32 DSPCheckMailFromDSP(void),clean
+802acecc,DSPReadMailFromDSP,u32 DSPReadMailFromDSP(void),clean
+802acee4,DSPSendMailToDSP,void DSPSendMailToDSP(u32 mail),clean
+802acef8,DSPInit,void DSPInit(void),clean
+802acfbc,DSPCheckInit,BOOL DSPCheckInit(void),clean
+802acfc4,DSPAddTask,DSPTaskInfo* DSPAddTask(DSPTaskInfo* task),clean
+802ad034,DSPCancelTask,DSPTaskInfo* DSPCancelTask(DSPTaskInfo* task),clean
+802ad074,DSPAssertTask,DSPTaskInfo* DSPAssertTask(DSPTaskInfo* task),clean
+802ad13c,__DSP_debug_printf,"void __DSP_debug_printf(const char* fmt, ...)",clean
+802ad18c,__DSPHandler,"void __DSPHandler(__OSInterrupt intr, OSContext* context)",clean
+802ad5b0,__DSP_exec_task,"void __DSP_exec_task(DSPTaskInfo* curr, DSPTaskInfo* next)",clean
+802ad750,__DSP_boot_task,void __DSP_boot_task(DSPTaskInfo* task),clean
+802ad8dc,__DSP_insert_task,void __DSP_insert_task(DSPTaskInfo* task),clean
+802ad97c,__DSP_remove_task,void __DSP_remove_task(DSPTaskInfo* task),clean
+802ada10,__DTKCallbackForStreamStatus,"void __DTKCallbackForStreamStatus(s32 result, DVDCommandBlock* block)",clean
+802ada2c,__DTKCallbackForRun,"void __DTKCallbackForRun(s32 result, DVDFileInfo* fileInfo)",clean
+802adab0,__DTKCallbackForPreparePaused,"void __DTKCallbackForPreparePaused(s32 result, DVDFileInfo* fileInfo)",clean
+802adb28,__DTKCallbackForPlaylist,"void __DTKCallbackForPlaylist(s32 result, DVDCommandBlock* block)",clean
+802add28,__DTKCallbackForAIInterrupt,void __DTKCallbackForAIInterrupt(u32 count),clean
+802add84,__DTKCallbackForStop,"void __DTKCallbackForStop(s32 result, DVDCommandBlock* block)",clean
+802addd4,DTKInit,void DTKInit(void),clean
+802ade4c,DTKQueueTrack,"u32 DTKQueueTrack(char* fileName, DTKTrack* track, u32 eventMask, DTKCallback callback)",clean
+802adf68,DTKSetRepeatMode,void DTKSetRepeatMode(u32 repeat),clean
+802adf70,DTKSetState,int DTKSetState(u32 state),clean
+802ae160,DTKGetState,unsigned int DTKGetState(void),clean
+802ae168,DTKSetVolume,"void DTKSetVolume(u8 left, u8 right)",clean
+802ae1b0,__CARDDefaultApiCallback,"void __CARDDefaultApiCallback(s32 chan, s32 result)",clean
+802ae1b4,__CARDSyncCallback,"void __CARDSyncCallback(s32 chan, s32 result)",clean
+802ae1e8,__CARDExtHandler,"void __CARDExtHandler(s32 chan, OSContext* context)",clean
+802ae2c0,__CARDExiHandler,"void __CARDExiHandler(s32 chan, OSContext* context)",clean
+802ae3d8,__CARDTxHandler,"void __CARDTxHandler(s32 chan, OSContext* context)",clean
+802ae480,__CARDUnlockedHandler,"void __CARDUnlockedHandler(s32 chan, OSContext* context)",clean
+802ae504,__CARDEnableInterrupt,"s32 __CARDEnableInterrupt(s32 chan, BOOL enable)",clean
+802ae5c4,__CARDReadStatus,"s32 __CARDReadStatus(s32 chan, u8* status)",clean
+802ae6b4,__CARDReadVendorID,"int __CARDReadVendorID(s32 chan, u16* id)",clean
+802ae7a4,__CARDClearStatus,s32 __CARDClearStatus(s32 chan),clean
+802ae850,TimeoutHandler,"void TimeoutHandler(OSAlarm* alarm, OSContext* context)",clean
+802ae8f4,Retry,s32 Retry(s32 chan),clean
+802aeb94,UnlockedCallback,"void UnlockedCallback(s32 chan, s32 result)",clean
+802aeca4,__CARDStart,"s32 __CARDStart(s32 chan, CARDCallback txCallback, CARDCallback exiCallback)",clean
+802aeec8,__CARDReadSegment,"s32 __CARDReadSegment(s32 chan, CARDCallback callback)",clean
+802aeffc,__CARDWritePage,"s32 __CARDWritePage(s32 chan, CARDCallback callback)",clean
+802af138,__CARDEraseSector,"s32 __CARDEraseSector(s32 chan, u32 addr, CARDCallback callback)",clean
+802af248,CARDInit,void CARDInit(void),clean
+802af2f4,__CARDGetFontEncode,u16 __CARDGetFontEncode(void),clean
+802af2fc,__CARDSetDiskID,void __CARDSetDiskID(const DVDDiskID* id),clean
+802af334,__CARDGetControlBlock,"s32 __CARDGetControlBlock(s32 chan, CARDControl** pcard)",clean
+802af3ec,__CARDPutControlBlock,"s32 __CARDPutControlBlock(CARDControl* card, s32 result)",clean
+802af450,CARDGetResultCode,s32 CARDGetResultCode(s32 idx),clean
+802af480,CARDFreeBlocks,"s32 CARDFreeBlocks(s32 chan, s32* byteNotUsed, s32* filesNotUsed)",clean
+802af5d0,__CARDSync,s32 __CARDSync(s32 chan),clean
+802af668,OnReset,BOOL OnReset(BOOL final),clean
+802af6b8,CARDGetFastMode,BOOL CARDGetFastMode(void),clean
+802af6d4,bitrev,u32 bitrev(u32 data),clean
+802af840,ReadArrayUnlock,"s32 ReadArrayUnlock(s32 channel, u32 data, void* buffer, s32 rlen, s32 mode)",clean
+802af984,DummyLen,s32 DummyLen(),clean
+802afa48,__CARDUnlock,"s32 __CARDUnlock(s32 channel, u8 flashID[12])",clean
+802b05a0,InitCallback,void InitCallback(void* dspTask),clean
+802b0610,DoneCallback,void DoneCallback(void* dspTask),clean
+802b0934,BlockReadCallback,"void BlockReadCallback(s32 chan, s32 result)",clean
+802b0a10,__CARDRead,"s32 __CARDRead(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback)",clean
+802b0a74,BlockWriteCallback,"void BlockWriteCallback(s32 chan, s32 result)",clean
+802b0b5c,__CARDWrite,"s32 __CARDWrite(s32 chan, u32 addr, s32 length, void* dst, CARDCallback callback)",clean
+802b0bc4,__CARDGetFatBlock,void* __CARDGetFatBlock(CARDControl* card),clean
+802b0bcc,WriteCallback,"void WriteCallback(s32 chan, s32 result)",clean
+802b0ca0,EraseCallback,"void EraseCallback(s32 chan, s32 result)",clean
+802b0d68,__CARDAllocBlock,"s32 __CARDAllocBlock(s32 chan, u32 cBlock, CARDCallback callback)",clean
+802b0e80,__CARDFreeBlock,"s32 __CARDFreeBlock(s32 chan, u16 nBlock, CARDCallback callback)",clean
+802b0f1c,__CARDUpdateFatBlock,"s32 __CARDUpdateFatBlock(s32 chan, u16* fat, CARDCallback callback)",clean
+802b0fc8,__CARDGetDirBlock,CARDDirectoryBlock* __CARDGetDirBlock(CARDControl* card),clean
+802b0fd0,WriteCallback,"void WriteCallback(s32 channel, s32 result)",clean
+802b10a0,EraseCallback,"void EraseCallback(s32 channel, s32 result)",clean
+802b1168,__CARDUpdateDir,"s32 __CARDUpdateDir(s32 channel, CARDCallback callback)",clean
+802b122c,__CARDCheckSum,"void __CARDCheckSum(void* ptr, int length, u16* checksum, u16* checksumInv)",clean
+802b13dc,VerifyID,s32 VerifyID(CARDControl* card),clean
+802b1660,VerifyDir,"s32 VerifyDir(CARDControl* card, int* pcurrent)",clean
+802b18a0,VerifyFAT,"s32 VerifyFAT(CARDControl* card, int* pcurrent)",clean
+802b1b24,__CARDVerify,s32 __CARDVerify(CARDControl* card),clean
+802b1bb0,CARDCheckExAsync,"s32 CARDCheckExAsync(s32 chan, s32* xferBytes, CARDCallback callback)",clean
+802b2140,CARDCheckAsync,"s32 CARDCheckAsync(s32 chan, CARDCallback callback)",clean
+802b2168,CARDCheck,s32 CARDCheck(s32 chan),clean
+802b21bc,IsCard,BOOL IsCard(u32 id),clean
+802b2288,CARDProbeEx,"s32 CARDProbeEx(s32 chan, s32* memSize, s32* sectorSize)",clean
+802b2404,DoMount,s32 DoMount(s32 chan),clean
+802b2858,__CARDMountCallback,"void __CARDMountCallback(s32 chan, s32 result)",clean
+802b2990,CARDMountAsync,"s32 CARDMountAsync(s32 chan, void* workArea, CARDCallback detachCallback, CARDCallback attachCallback)",clean
+802b2b30,CARDMount,"s32 CARDMount(s32 chan, void* workArea, CARDCallback detachCallback)",clean
+802b2b78,DoUnmount,"void DoUnmount(s32 chan, s32 result)",clean
+802b2c14,CARDUnmount,s32 CARDUnmount(s32 chan),clean
+802b2cc0,FormatCallback,"void FormatCallback(s32 chan, s32 result)",clean
+802b2e04,__CARDFormatRegionAsync,"s32 __CARDFormatRegionAsync(s32 chan, u16 encode, CARDCallback callback)",clean
+802b345c,CARDFormatAsync,"s32 CARDFormatAsync(s32 chan, CARDCallback callback)",clean
+802b34a4,__CARDCompareFileName,"BOOL __CARDCompareFileName(CARDDir* entry, const char* fileName)",clean
+802b350c,__CARDAccess,"s32 __CARDAccess(CARDControl* card, CARDDir* entry)",clean
+802b35a0,__CARDIsWritable,"s32 __CARDIsWritable(CARDControl* card, CARDDir* entry)",clean
+802b36d4,__CARDIsReadable,"s32 __CARDIsReadable(CARDControl* card, CARDDir* entry)",clean
+802b37c8,__CARDGetFileNo,"s32 __CARDGetFileNo(CARDControl* card, char* fileName, s32* outFileNo)",clean
+802b3918,CARDOpen,"s32 CARDOpen(s32 chan, char* fileName, CARDFileInfo* fileInfo)",clean
+802b3a34,CARDClose,s32 CARDClose(CARDFileInfo* fileInfo),clean
+802b3a88,__CARDIsOpened,"BOOL __CARDIsOpened(CARDControl* card, s32 fileNo)",clean
+802b3a90,CreateCallbackFat,"void CreateCallbackFat(s32 channel, s32 result)",clean
+802b3bc0,CARDCreateAsync,"s32 CARDCreateAsync(s32 channel, char* fileName, u32 size, CARDFileInfo* fileInfo, CARDCallback callback)",clean
+802b3de0,__CARDSeek,"s32 __CARDSeek(CARDFileInfo* fileInfo, s32 length, s32 offset, CARDControl** outCard)",clean
+802b3f98,ReadCallback,"void ReadCallback(s32 channel, s32 result)",clean
+802b40c8,CARDReadAsync,"s32 CARDReadAsync(CARDFileInfo* fileInfo, void* buffer, s32 length, s32 offset, CARDCallback callback)",clean
+802b420c,WriteCallback,"void WriteCallback(s32 channel, s32 result)",clean
+802b437c,EraseCallback,"void EraseCallback(s32 channel, s32 result)",clean
+802b442c,CARDWriteAsync,"s32 CARDWriteAsync(CARDFileInfo* fileInfo, void* buffer, s32 length, s32 offset, CARDCallback callback)",clean
+802b4540,DeleteCallback,"void DeleteCallback(s32 chan, s32 result)",clean
+802b45e4,CARDDeleteAsync,"s32 CARDDeleteAsync(s32 chan, const char* fileName, CARDCallback callback)",clean
+802b46f4,CARDDelete,"s32 CARDDelete(s32 chan, const char* fileName)",clean
+802b473c,UpdateIconOffsets,"void UpdateIconOffsets(CARDDir* entry, CARDStat* state)",clean
+802b4934,CARDGetStatus,"s32 CARDGetStatus(s32 channel, s32 fileNo, CARDStat* state)",clean
+802b4a48,CARDSetStatusAsync,"s32 CARDSetStatusAsync(s32 channel, s32 fileNo, CARDStat* state, CARDCallback callback)",clean
+802b4bbc,__GXDefaultTexRegionCallback,"GXTexRegion*__GXDefaultTexRegionCallback(const GXTexObj* t_obj, GXTexMapID id)",clean
+802b4cb8,__GXDefaultTlutRegionCallback,GXTlutRegion* __GXDefaultTlutRegionCallback(u32 idx),clean
+802b4cdc,__GXShutdown,int __GXShutdown(BOOL final),clean
+802b4e6c,__GXInitRevisionBits,void __GXInitRevisionBits(void),clean
+802b5010,GXInit,"GXFifoObj* GXInit(void* base, u32 size)",clean
+802b5610,__GXInitGX,void __GXInitGX(void),clean
+802b5f48,GXCPInterruptHandler,"void GXCPInterruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802b607c,GXInitFifoBase,"void GXInitFifoBase(GXFifoObj* fifo, void* base, u32 size)",clean
+802b60e8,GXInitFifoPtrs,"void GXInitFifoPtrs(GXFifoObj* fifo, void* readPtr, void* writePtr)",clean
+802b6158,GXInitFifoLimits,"void GXInitFifoLimits(GXFifoObj *fifo, u32 hiWatermark, u32 loWatermark)",clean
+802b6164,GXSetCPUFifo,void GXSetCPUFifo(GXFifoObj* fifo),clean
+802b628c,GXSetGPFifo,void GXSetGPFifo(GXFifoObj* fifo),clean
+802b642c,GXSaveCPUFifo,void GXSaveCPUFifo(GXFifoObj* fifo),clean
+802b6460,__GXSaveCPUFifoAux,void __GXSaveCPUFifoAux(__GXFifoObj* realFifo),clean
+802b6528,GXGetGPStatus,"void GXGetGPStatus(GXBool* overhi, GXBool* underlow, GXBool* readIdle, GXBool* cmdIdle, GXBool* brkpt)",clean
+802b6578,GXSetBreakPtCallback,GXBreakPtCallback GXSetBreakPtCallback(GXBreakPtCallback cb),clean
+802b65bc,__GXFifoInit,void __GXFifoInit(void),clean
+802b6608,__GXFifoReadEnable,void __GXFifoReadEnable(void),clean
+802b662c,__GXFifoReadDisable,void __GXFifoReadDisable(void),clean
+802b6650,__GXFifoLink,void __GXFifoLink(u8 en),clean
+802b6684,__GXWriteFifoIntEnable,"void __GXWriteFifoIntEnable(u8 hiWatermarkEn, u8 loWatermarkEn)",clean
+802b66b4,__GXWriteFifoIntReset,"void __GXWriteFifoIntReset(u8 hiWatermarkClr, u8 loWatermarkClr)",clean
+802b66e4,__GXCleanGPFifo,void __GXCleanGPFifo(void),clean
+802b67e4,GXGetCPUFifo,GXFifoObj* GXGetCPUFifo(void),clean
+802b67ec,GXGetGPFifo,GXFifoObj *GXGetGPFifo(void),clean
+802b67f4,GXGetOverflowCount,u32 GXGetOverflowCount(void),clean
+802b67fc,GXSetVtxDesc,"void GXSetVtxDesc(GXAttr attr, GXAttrType type)",clean
+802b6a68,__GXSetVCD,void __GXSetVCD(void),clean
+802b6b24,__GXCalculateVLim,void __GXCalculateVLim(void),clean
+802b6c48,GXClearVtxDesc,void GXClearVtxDesc(void),clean
+802b6c80,GXSetVtxAttrFmt,"void GXSetVtxAttrFmt(GXVtxFmt vtxfmt, GXAttr attr, GXCompCnt cnt, GXCompType type, u8 frac)",clean
+802b6edc,GXSetVtxAttrFmtv,"void GXSetVtxAttrFmtv(GXVtxFmt vtxfmt, const GXVtxAttrFmtList* list)",clean
+802b715c,__GXSetVAT,void __GXSetVAT(void),clean
+802b71e4,GXSetArray,"void GXSetArray(GXAttr attr, void* base_ptr, u8 stride)",clean
+802b7228,GXInvalidateVtxCache,void GXInvalidateVtxCache(void),clean
+802b7238,GXSetTexCoordGen2,"void GXSetTexCoordGen2(GXTexCoordID dst_coord, GXTexGenType func, GXTexGenSrc src_param, u32 mtx, GXBool normalize, u32 pt_texmtx)",clean
+802b74b8,GXSetNumTexGens,void GXSetNumTexGens(u8 nTexGens),clean
+802b74f4,GXSetMisc,"void GXSetMisc(GXMiscToken token, u32 val)",clean
+802b7588,GXFlush,void GXFlush(void),clean
+802b75e4,GXResetWriteGatherPipe,void GXResetWriteGatherPipe(void),clean
+802b7618,__GXAbort,void __GXAbort(void),clean
+802b7784,GXAbortFrame,void GXAbortFrame(void),clean
+802b794c,GXSetDrawSync,void GXSetDrawSync(u16 token),clean
+802b7a00,GXDrawDone,void GXDrawDone(void),clean
+802b7a80,GXPixModeSync,void GXPixModeSync(void),clean
+802b7aa4,GXPokeAlphaMode,"void GXPokeAlphaMode(GXCompare func, u8 threshold)",clean
+802b7ab8,GXPokeAlphaRead,void GXPokeAlphaRead(GXAlphaReadMode mode),clean
+802b7ad8,GXPokeAlphaUpdate,void GXPokeAlphaUpdate(GXBool update_enable),clean
+802b7af0,GXPokeBlendMode,"void GXPokeBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op)",clean
+802b7b54,GXPokeColorUpdate,void GXPokeColorUpdate(GXBool update_enable),clean
+802b7b6c,GXPokeDstAlpha,"void GXPokeDstAlpha(GXBool enable, u8 alpha)",clean
+802b7b90,GXPokeDither,void GXPokeDither(GXBool dither),clean
+802b7ba8,GXPokeZMode,"void GXPokeZMode(GXBool compare_enable, GXCompare func, GXBool update_enable)",clean
+802b7bc8,GXSetDrawSyncCallback,GXDrawSyncCallback GXSetDrawSyncCallback(GXDrawSyncCallback cb),clean
+802b7c0c,GXTokenInterruptHandler,"void GXTokenInterruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802b7c94,GXSetDrawDoneCallback,GXDrawDoneCallback GXSetDrawDoneCallback(GXDrawDoneCallback cb),clean
+802b7cd8,GXFinishInterruptHandler,"void GXFinishInterruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802b7d58,__GXPEInit,void __GXPEInit(void),clean
+802b7dcc,__GXSetDirtyState,void __GXSetDirtyState(void),clean
+802b7e4c,GXBegin,"void GXBegin(GXPrimitive type, GXVtxFmt vtxfmt, u16 nverts)",clean
+802b7f1c,__GXSendFlushPrim,void __GXSendFlushPrim(void),clean
+802b7fa4,GXSetLineWidth,"void GXSetLineWidth(u8 width, GXTexOffset texOffsets)",clean
+802b7fe4,GXSetPointSize,"void GXSetPointSize(u8 pointSize, GXTexOffset texOffsets)",clean
+802b8024,GXEnableTexOffsets,"void GXEnableTexOffsets(GXTexCoordID coord, u8 line_enable, u8 point_enable)",clean
+802b806c,GXSetCullMode,void GXSetCullMode(GXCullMode mode),clean
+802b8094,GXSetCoPlanar,void GXSetCoPlanar(GXBool enable),clean
+802b80c8,__GXSetGenMode,void __GXSetGenMode(void),clean
+802b80ec,GXAdjustForOverscan,"void GXAdjustForOverscan(const GXRenderModeObj* rmin, GXRenderModeObj* rmout, u16 hor, u16 ver)",clean
+802b8230,GXSetDispCopySrc,"void GXSetDispCopySrc(u16 left, u16 top, u16 wd, u16 ht)",clean
+802b82ac,GXSetTexCopySrc,"void GXSetTexCopySrc(u16 left, u16 top, u16 wd, u16 ht)",clean
+802b8328,GXSetDispCopyDst,"void GXSetDispCopyDst(u16 wd, u16 ht)",clean
+802b835c,GXSetTexCopyDst,"void GXSetTexCopyDst(u16 wd, u16 ht, GXTexFmt fmt, GXBool mipmap)",clean
+802b848c,GXSetDispCopyFrame2Field,void GXSetDispCopyFrame2Field(GXCopyMode mode),clean
+802b84b0,GXSetCopyClamp,void GXSetCopyClamp(GXFBClamp clamp),clean
+802b8508,GXGetYScaleFactor,"f32 GXGetYScaleFactor(u16 efbHeight, u16 xfbHeight)",clean
+802b8740,GXSetDispCopyYScale,u32 GXSetDispCopyYScale(f32 vscale),clean
+802b880c,GXSetCopyClear,"void GXSetCopyClear(GXColor clear_clr, u32 clear_z)",clean
+802b8884,GXSetCopyFilter,"void GXSetCopyFilter(GXBool aa, const u8 sample_pattern[12][2], GXBool vf, const u8 vfilter[7])",clean
+802b8a8c,GXSetDispCopyGamma,void GXSetDispCopyGamma(GXGamma gamma),clean
+802b8aa0,GXCopyDisp,"void GXCopyDisp(void* dest, GXBool clear)",clean
+802b8c08,GXCopyTex,"void GXCopyTex(void* dest, GXBool clear)",clean
+802b8d94,GXClearBoundingBox,void GXClearBoundingBox(void),clean
+802b8dcc,GXInitLightAttn,"void GXInitLightAttn(GXLightObj *lt_obj, f32 a0, f32 a1, f32 a2, f32 k0, f32 k1, f32 k2)",clean
+802b8de8,GXInitLightSpot,"void GXInitLightSpot(GXLightObj* lt_obj, f32 cutoff, GXSpotFn spot_func)",clean
+802b8f78,GXInitLightDistAttn,"void GXInitLightDistAttn(GXLightObj* lt_obj, f32 ref_dist, f32 ref_br, GXDistAttnFn dist_func)",clean
+802b9048,GXInitLightPos,"void GXInitLightPos(GXLightObj* lt_obj, f32 x, f32 y, f32 z)",clean
+802b9058,GXInitLightDir,"void GXInitLightDir(GXLightObj* lt_obj, f32 nx, f32 ny, f32 nz)",clean
+802b9074,GXInitLightColor,"void GXInitLightColor(GXLightObj* lt_obj, GXColor color)",clean
+802b9080,GXLoadLightObjImm,"void GXLoadLightObjImm(const GXLightObj* lt_obj, GXLightID light)",clean
+802b90fc,GXSetChanAmbColor,"void GXSetChanAmbColor(GXChannelID chan, GXColor amb_color)",clean
+802b91e4,GXSetChanMatColor,"void GXSetChanMatColor(GXChannelID chan, GXColor mat_color)",clean
+802b92cc,GXSetNumChans,void GXSetNumChans(u8 nChans),clean
+802b9308,GXSetChanCtrl,"void GXSetChanCtrl(GXChannelID chan, GXBool enable, GXColorSrc amb_src, GXColorSrc mat_src, u32 light_mask, GXDiffuseFn diff_fn, GXAttnFn attn_fn)",clean
+802b93b8,GXGetTexBufferSize,"u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, GXBool mipmap, u8 max_lod)",clean
+802b9514,__GetImageTileCount,"void __GetImageTileCount(GXTexFmt fmt, u16 wd, u16 ht, u32* rowTiles, u32* colTiles, u32* cmpTiles)",clean
+802b95dc,GXInitTexObj,"void GXInitTexObj(GXTexObj* obj, void* image_ptr, u16 width, u16 height, GXTexFmt format, GXTexWrapMode wrap_s, GXTexWrapMode wrap_t, GXBool mipmap)",clean
+802b9828,GXInitTexObjLOD,"void GXInitTexObjLOD(GXTexObj* obj, GXTexFilter min_filt, GXTexFilter mag_filt, f32 min_lod, f32 max_lod, f32 lod_bias, u8 bias_clamp, u8 do_edge_lod, GXAnisotropy max_aniso)",clean
+802b998c,GXInitTexObjWrapMode,"void GXInitTexObjWrapMode(GXTexObj *obj, GXTexWrapMode sm, GXTexWrapMode tm)",clean
+802b99a8,GXGetTexObjFmt,GXTexFmt GXGetTexObjFmt(const GXTexObj* to),clean
+802b99b0,GXGetTexObjMipMap,GXBool GXGetTexObjMipMap(const GXTexObj* to),clean
+802b99c8,GXLoadTexObjPreLoaded,"void GXLoadTexObjPreLoaded(GXTexObj* obj, GXTexRegion* region, GXTexMapID id)",clean
+802b9b44,GXLoadTexObj,"void GXLoadTexObj(GXTexObj* obj, GXTexMapID id)",clean
+802b9b98,GXInitTexCacheRegion,"void GXInitTexCacheRegion(GXTexRegion* region, u8 is_32b_mipmap, u32 tmem_even, GXTexCacheSize size_even, u32 tmem_odd, GXTexCacheSize size_odd)",clean
+802b9c8c,GXInitTlutRegion,"void GXInitTlutRegion(GXTlutRegion* region, u32 tmem_addr, GXTlutSize tlut_size)",clean
+802b9cc4,GXInvalidateTexAll,void GXInvalidateTexAll(void),clean
+802b9d0c,GXSetTexRegionCallback,GXTexRegionCallback GXSetTexRegionCallback(GXTexRegionCallback f),clean
+802b9d20,GXSetTlutRegionCallback,GXTlutRegionCallback GXSetTlutRegionCallback(GXTlutRegionCallback f),clean
+802b9d34,__SetSURegs,"void __SetSURegs(u32 tmap, u32 tcoord)",clean
+802b9dd4,__GXSetSUTexRegs,void __GXSetSUTexRegs(void),clean
+802b9f50,__GXSetTmemConfig,void __GXSetTmemConfig(u32 config),clean
+802ba2a4,GXSetTevIndirect,"void GXSetTevIndirect(GXTevStageID tevStage, GXIndTexStageID texStage, GXIndTexFormat texFmt, GXIndTexBiasSel biasSel, GXIndTexMtxID mtxId, GXIndTexWrap wrapS, GXIndTexWrap wrapT, u8 addPrev, u8 utcLod, GXIndTexAlphaSel alphaSel)",clean
+802ba310,GXSetIndTexCoordScale,"void GXSetIndTexCoordScale(GXIndTexStageID stage, GXIndTexScale scaleS, GXIndTexScale scaleT)",clean
+802ba454,GXSetNumIndStages,void GXSetNumIndStages(u8 num),clean
+802ba478,GXSetTevDirect,void GXSetTevDirect(GXTevStageID stage),clean
+802ba4c0,__GXUpdateBPMask,void __GXUpdateBPMask(),clean
+802ba4c4,__GXSetIndirectMask,void __GXSetIndirectMask(u32 mask),clean
+802ba4f4,__GXFlushTextureState,void __GXFlushTextureState(),clean
+802ba518,GXSetTevOp,"void GXSetTevOp(GXTevStageID id, GXTevMode mode)",clean
+802ba5a4,GXSetTevColorIn,"void GXSetTevColorIn(GXTevStageID stage, GXTevColorArg a, GXTevColorArg b, GXTevColorArg c, GXTevColorArg d)",clean
+802ba5e8,GXSetTevAlphaIn,"void GXSetTevAlphaIn(GXTevStageID stage, GXTevAlphaArg a, GXTevAlphaArg b, GXTevAlphaArg c, GXTevAlphaArg d)",clean
+802ba62c,GXSetTevColorOp,"void GXSetTevColorOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool clamp, GXTevRegID out_reg)",clean
+802ba694,GXSetTevAlphaOp,"void GXSetTevAlphaOp(GXTevStageID stage, GXTevOp op, GXTevBias bias, GXTevScale scale, GXBool clamp, GXTevRegID out_reg)",clean
+802ba6fc,GXSetTevColor,"void GXSetTevColor(GXTevRegID id, GXColor color)",clean
+802ba75c,GXSetTevColorS10,"void GXSetTevColorS10(GXTevRegID id, GXColorS10 color)",clean
+802ba7c0,GXSetTevKColor,"void GXSetTevKColor(GXTevKColorID id, GXColor color)",clean
+802ba824,GXSetTevKColorSel,"void GXSetTevKColorSel(GXTevStageID stage, GXTevKColorSel sel)",clean
+802ba880,GXSetTevKAlphaSel,"void GXSetTevKAlphaSel(GXTevStageID stage, GXTevKAlphaSel sel)",clean
+802ba8dc,GXSetTevSwapMode,"void GXSetTevSwapMode(GXTevStageID stage, GXTevSwapSel ras_sel, GXTevSwapSel tex_sel)",clean
+802ba924,GXSetTevSwapModeTable,"void GXSetTevSwapModeTable(GXTevSwapSel table, GXTevColorChan red, GXTevColorChan green, GXTevColorChan blue, GXTevColorChan alpha)",clean
+802ba9a4,GXSetAlphaCompare,"void GXSetAlphaCompare(GXCompare comp0, u8 ref0, GXAlphaOp op, GXCompare comp1, u8 ref1)",clean
+802ba9e8,GXSetZTexture,"void GXSetZTexture(GXZTexOp op, GXTexFmt fmt, u32 bias)",clean
+802baa74,GXSetTevOrder,"void GXSetTevOrder(GXTevStageID stage, GXTexCoordID coord, GXTexMapID map, GXChannelID color)",clean
+802bac10,GXSetNumTevStages,void GXSetNumTevStages(u8 count),clean
+802bac38,GXSetFog,"void GXSetFog(GXFogType type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor color)",clean
+802bae4c,GXSetFogRangeAdj,"void GXSetFogRangeAdj(GXBool enable, u16 center, const GXFogAdjTable *table)",clean
+802baf70,GXSetBlendMode,"void GXSetBlendMode(GXBlendMode type, GXBlendFactor src_factor, GXBlendFactor dst_factor, GXLogicOp op)",clean
+802bafc4,GXSetColorUpdate,void GXSetColorUpdate(GXBool update_enable),clean
+802baff0,GXSetAlphaUpdate,void GXSetAlphaUpdate(GXBool update_enable),clean
+802bb01c,GXSetZMode,"void GXSetZMode(GXBool compare_enable, GXCompare func, GXBool update_enable)",clean
+802bb050,GXSetZCompLoc,void GXSetZCompLoc(GXBool before_tex),clean
+802bb084,GXSetPixelFmt,"void GXSetPixelFmt(GXPixelFmt pix_fmt, GXZFmt16 z_fmt)",clean
+802bb158,GXSetDither,void GXSetDither(GXBool dither),clean
+802bb184,GXSetDstAlpha,"void GXSetDstAlpha(GXBool enable, u8 alpha)",clean
+802bb1c0,GXSetFieldMask,"void GXSetFieldMask(GXBool odd_mask, GXBool even_mask)",clean
+802bb1f8,GXSetFieldMode,"void GXSetFieldMode(GXBool field_mode, GXBool half_aspect_ratio)",clean
+802bb270,GXBeginDisplayList,"void GXBeginDisplayList(void* list, u32 size)",clean
+802bb33c,GXEndDisplayList,u32 GXEndDisplayList(void),clean
+802bb400,GXCallDisplayList,"void GXCallDisplayList(void* list, u32 nbytes)",clean
+802bb470,GXSetProjection,"void GXSetProjection(const Mtx44 mtx, GXProjectionType type)",clean
+802bb514,GXSetProjectionv,void GXSetProjectionv(const f32* ptr),clean
+802bb5a0,GXLoadPosMtxImm,"void GXLoadPosMtxImm(const Mtx mtx, u32 id)",clean
+802bb5f0,GXLoadNrmMtxImm,"void GXLoadNrmMtxImm(const Mtx mtx, u32 id)",clean
+802bb640,GXSetCurrentMtx,void GXSetCurrentMtx(u32 id),clean
+802bb674,GXLoadTexMtxImm,"void GXLoadTexMtxImm(const f32 mtx[][4], u32 id, GXTexMtxType type)",clean
+802bb728,__GXSetViewport,void __GXSetViewport(void),clean
+802bb7b8,GXSetViewportJitter,"void GXSetViewportJitter(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz, u32 field)",clean
+802bb810,GXSetViewport,"void GXSetViewport(f32 left, f32 top, f32 wd, f32 ht, f32 nearz, f32 farz)",clean
+802bb858,GXSetZScaleOffset,"void GXSetZScaleOffset(f32 scale, f32 offset)",clean
+802bb8c4,GXSetScissor,"void GXSetScissor(u32 left, u32 top, u32 wd, u32 ht)",clean
+802bb93c,GXSetScissorBoxOffset,"void GXSetScissorBoxOffset(s32 x_off, s32 y_off)",clean
+802bb97c,GXSetClipMode,void GXSetClipMode(GXClipMode mode),clean
+802bb9a4,__GXSetMatrixIndex,void __GXSetMatrixIndex(GXAttr matIdxAttr),clean
+802bba28,GXSetGPMetric,"void GXSetGPMetric(GXPerf0 perf0, GXPerf1 perf1)",clean
+802bc270,GXClearGPMetric,void GXClearGPMetric(void),clean
+802bc280,GXReadXfRasMetric,"void GXReadXfRasMetric(u32* xfWaitIn, u32* xfWaitOut, u32* rasBusy, u32* clocks)",hacked
+802bc344,TEXGetGXTexObjFromPalette,"void TEXGetGXTexObjFromPalette(TEXPalettePtr pal, GXTexObj* to, u32 id)",clean
+802bc418,DSAddCacheNode,"DSCacheNodePtr DSAddCacheNode(DSCachePtr cache, char* name, Ptr data, Ptr OSFreeFunc)",clean
+802bc4a8,AllocCacheNode,"u8 AllocCacheNode(DSCacheNodePtr* cacheNode, char* name)",clean
+802bc550,DSGetCacheObj,"Ptr DSGetCacheObj(DSCachePtr cache, char* name)",clean
+802bc5d4,FreeCacheNode,void FreeCacheNode(DSCacheNodePtr* cacheNode),clean
+802bc644,DSInsertListObject,"void DSInsertListObject(DSListPtr list, Ptr cursor, Ptr obj)",clean
+802bc6d8,Strcpy,"void Strcpy(char* dst, char* src)",clean
+802bc6f4,Strcmp,"s8 Strcmp(char* str1, char* str2)",clean
+802bc744,TRK_strlen,int TRK_strlen(const char *str),clean
+802bc778,TRKNubMainLoop,void TRKNubMainLoop(void),clean
+802bc870,TRKDestructEvent,void TRKDestructEvent(TRKEvent* event),clean
+802bc894,TRKConstructEvent,"void TRKConstructEvent(TRKEvent* event, int eventType)",clean
+802bc8ac,TRKPostEvent,DSError TRKPostEvent(TRKEvent* event),clean
+802bc98c,TRKGetNextEvent,BOOL TRKGetNextEvent(TRKEvent* ev),clean
+802bca40,TRKInitializeEventQueue,DSError TRKInitializeEventQueue(),clean
+802bca98,TRKNubWelcome,void TRKNubWelcome(void),clean
+802bcac0,TRKTerminateNub,int TRKTerminateNub(void),clean
+802bcae4,TRKInitializeNub,DSError TRKInitializeNub(void),clean
+802bcc30,TRKMessageSend,DSError TRKMessageSend(MessageBuffer* msg),clean
+802bcc74,TRKReadBuffer_ui32,"DSError TRKReadBuffer_ui32(MessageBuffer* buffer, u32* data, int count)",clean
+802bcd64,TRKReadBuffer_ui8,"DSError TRKReadBuffer_ui8(MessageBuffer* buffer, u8* data, int count)",clean
+802bcdfc,TRKReadBuffer1_ui64,"DSError TRKReadBuffer1_ui64(MessageBuffer* buffer, u64* data)",clean
+802bcee4,TRKAppendBuffer_ui32,"DSError TRKAppendBuffer_ui32(MessageBuffer* buffer, const u32* data, int count)",clean
+802bcfe0,TRKAppendBuffer_ui8,"DSError TRKAppendBuffer_ui8(MessageBuffer* buffer, const u8* data, int count)",clean
+802bd048,TRKAppendBuffer1_ui64,"DSError TRKAppendBuffer1_ui64(MessageBuffer* buffer, const u64 data)",clean
+802bd144,TRKReadBuffer,"DSError TRKReadBuffer(MessageBuffer* msg, void* data, size_t length)",clean
+802bd1d0,TRKAppendBuffer,"DSError TRKAppendBuffer(MessageBuffer* msg, const void* data, size_t length)",clean
+802bd274,TRKSetBufferPosition,"DSError TRKSetBufferPosition(MessageBuffer* msg, u32 pos)",clean
+802bd2a4,TRKResetBuffer,"void TRKResetBuffer(MessageBuffer* msg, BOOL keepData)",clean
+802bd2e4,TRKReleaseBuffer,void TRKReleaseBuffer(int idx),clean
+802bd348,TRKGetBuffer,void* TRKGetBuffer(int idx),clean
+802bd374,TRKGetFreeBuffer,"DSError TRKGetFreeBuffer(int* msgID, MessageBuffer** outMsg)",clean
+802bd43c,TRKInitializeMessageBuffers,DSError TRKInitializeMessageBuffers(void),clean
+802bd4b0,TRKTerminateSerialHandler,DSError TRKTerminateSerialHandler(void),clean
+802bd4b8,TRKInitializeSerialHandler,DSError TRKInitializeSerialHandler(),clean
+802bd57c,TRKProcessInput,void TRKProcessInput(int bufferIdx),clean
+802bd5cc,TRKGetInput,void TRKGetInput(void),clean
+802bd62c,TRKTestForPacket,MessageBufferID TRKTestForPacket(),clean
+802bd768,usr_put_initialize,void usr_put_initialize(void),clean
+802bd76c,usr_puts_serial,BOOL usr_puts_serial(const char* msg),clean
+802bd7f4,TRKDispatchMessage,DSError TRKDispatchMessage(MessageBuffer* msg),clean
+802bd964,TRKInitializeDispatcher,int TRKInitializeDispatcher(void),clean
+802bd96c,TRKDoSetOption,DSError TRKDoSetOption(MessageBuffer* message),clean
+802bda14,TRKDoStop,DSError TRKDoStop(MessageBuffer* b),clean
+802bdabc,TRKDoStep,DSError TRKDoStep(MessageBuffer* b),clean
+802bdcdc,TRKDoContinue,DSError TRKDoContinue(MessageBuffer*),clean
+802bdd8c,TRKDoWriteRegisters,DSError TRKDoWriteRegisters(MessageBuffer* b),clean
+802be01c,TRKDoReadRegisters,DSError TRKDoReadRegisters(MessageBuffer* b),clean
+802be2fc,TRKDoWriteMemory,DSError TRKDoWriteMemory(MessageBuffer* b),clean
+802be538,TRKDoReadMemory,DSError TRKDoReadMemory(MessageBuffer* buffer),clean
+802be77c,TRKDoSupportMask,int TRKDoSupportMask(MessageBuffer* buffer),clean
+802be784,TRKDoVersions,int TRKDoVersions(MessageBuffer* buffer),clean
+802be78c,TRKDoOverride,DSError TRKDoOverride(MessageBuffer* buffer),clean
+802be7e4,TRKDoReset,DSError TRKDoReset(MessageBuffer* buffer),clean
+802be83c,TRKDoDisconnect,DSError TRKDoDisconnect(MessageBuffer* buffer),clean
+802be8b4,TRKDoConnect,DSError TRKDoConnect(MessageBuffer* buffer),clean
+802be918,SetTRKConnected,void SetTRKConnected(int isConnected),clean
+802be924,GetTRKConnected,int GetTRKConnected(void),clean
+802be934,OutputData,"void OutputData(void* data, int length)",clean
+802be9dc,HandlePositionFileSupportRequest,"DSError HandlePositionFileSupportRequest(DSReplyError replyErr, u32* param_2, u8 param_3, DSIOResult* ioResult)",clean
+802beaec,HandleCloseFileSupportRequest,"DSError HandleCloseFileSupportRequest(int replyError, DSIOResult* ioResult)",clean
+802bebd4,HandleOpenFileSupportRequest,"DSError HandleOpenFileSupportRequest(const char* path, u8 replyError, u32* param_3, DSIOResult* ioResult)",clean
+802becf0,TRKRequestSend,"DSError TRKRequestSend(MessageBuffer* msgBuf, int* bufferId, u32 p1, u32 p2, int p3)",clean
+802beed0,TRKSuppAccessFile,"DSError TRKSuppAccessFile(u32 file_handle, u8* data, size_t* count, DSIOResult* io_result, BOOL need_reply, BOOL read)",clean
+802bf0f0,TRKReleaseMutex,int TRKReleaseMutex(void* mutex),clean
+802bf0f8,TRKAcquireMutex,int TRKAcquireMutex(void* mutex),clean
+802bf100,TRKInitializeMutex,int TRKInitializeMutex(void* mutex),clean
+802bf108,TRKDoNotifyStopped,DSError TRKDoNotifyStopped(MessageCommandID cmd),clean
+802bf1a0,TRK_flush_cache,"ASM void TRK_flush_cache(u32 param_1, int param_2)",clean
+802bf1d8,TRK_fill_mem,"void TRK_fill_mem(void *dst, int val, size_t n)",clean
+802bf66c,TRKTargetAccessARAM,"DSError TRKTargetAccessARAM(u32 p1, u32 p2, u32* p3, BOOL read)",clean
+802bf730,TRKTargetSetInputPendingPtr,void TRKTargetSetInputPendingPtr(void* ptr),clean
+802bf740,TRKTargetStop,BOOL TRKTargetStop(),clean
+802bf758,TRKTargetSetStopped,void TRKTargetSetStopped(uint stopped),clean
+802bf768,TRKTargetStopped,BOOL TRKTargetStopped(void),clean
+802bf778,TRKTargetSupportRequest,DSError TRKTargetSupportRequest(),clean
+802bf978,TRKTargetGetPC,u32 TRKTargetGetPC(void),clean
+802bfaec,TRKTargetAddExceptionInfo,void TRKTargetAddExceptionInfo(MessageBuffer* b),clean
+802bfb70,TRKTargetAddStopInfo,DSError TRKTargetAddStopInfo(MessageBuffer* b),clean
+802bfbfc,TRKTargetInterrupt,int TRKTargetInterrupt(Ev *ev),clean
+802bfd8c,TRKPostInterruptEvent,void TRKPostInterruptEvent(void),clean
+802bfe38,TRKTargetAccessExtended2,"DSError TRKTargetAccessExtended2(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registerStorageSize, BOOL read)",clean
+802c0270,TRKTargetAccessExtended1,"DSError TRKTargetAccessExtended1(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registersLengthPtr, BOOL read)",clean
+802c03e0,TRKTargetAccessFP,"DSError TRKTargetAccessFP(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registersLengthPtr, BOOL read)",clean
+802c08ec,TRKTargetAccessDefault,"DSError TRKTargetAccessDefault(u32 firstRegister, u32 lastRegister, MessageBuffer* b, size_t* registersLengthPtr, BOOL read)",clean
+802c09e0,TRKTargetReadInstruction,"DSError TRKTargetReadInstruction(void* data, u32 start)",clean
+802c0a2c,TRKTargetAccessMemory,"DSError TRKTargetAccessMemory(void* data, u32 start, size_t* length, MemoryAccessOptions accessOptions, BOOL read)",clean
+802c0b78,TRKValidMemory32,"DSError TRKValidMemory32(const void* addr, size_t length, ValidMemoryOptions readWriteable)",clean
+802c0e40,TRKSaveExtended1Block,ASM void TRKSaveExtended1Block(void),clean
+802c0ff8,TRKRestoreExtended1Block,ASM void TRKRestoreExtended1Block(),clean
+802c11b0,InitMetroTRK,ASM void InitMetroTRK(void),clean
+802c1248,InitMetroTRK_BBA,ASM void InitMetroTRK_BBA(void),clean
+802c12dc,TRK__write_aram,"void TRK__write_aram(register int c, register u32 p2, void* p3)",clean
+802c14c8,TRK__read_aram,"void TRK__read_aram(register int c, register u32 p2, void* p3)",clean
+802c15fc,TRKInitializeTarget,DSError TRKInitializeTarget(),clean
+802c1648,__TRK_copy_vectors,void __TRK_copy_vectors(void),clean
+802c1774,TRKTargetTranslate,u32 TRKTargetTranslate(u32 val),clean
+802c17cc,EnableMetroTRKInterrupts,void EnableMetroTRKInterrupts(void),clean
+802c17ec,TRK_main,DSError TRK_main(void),clean
+802c1844,TRKLoadContext,"ASM void TRKLoadContext(OSContext* ctx, u32 r4)",clean
+802c18cc,TRKUARTInterruptHandler,void TRKUARTInterruptHandler(void),clean
+802c18d0,InitializeProgramEndTrap,DSError InitializeProgramEndTrap(void),clean
+802c1928,TRK_board_display,void TRK_board_display(char* str),clean
+802c1958,UnreserveEXI2Port,void UnreserveEXI2Port(void),clean
+802c1988,ReserveEXI2Port,void ReserveEXI2Port(void),clean
+802c19b8,TRKWriteUARTN,"UARTError TRKWriteUARTN(const void* bytes, u32 length)",clean
+802c19f4,TRKReadUARTN,"UARTError TRKReadUARTN(void* bytes, u32 length)",clean
+802c1a30,TRKPollUART,int TRKPollUART(void),clean
+802c1a60,EnableEXI2Interrupts,void EnableEXI2Interrupts(void),clean
+802c1aa8,TRKInitializeIntDrivenUART,"DSError TRKInitializeIntDrivenUART(u32, u32, u32, void* r5)",clean
+802c1af8,InitMetroTRKCommTable,int InitMetroTRKCommTable(int hwId),clean
+802c1d64,TRKEXICallBack,"void TRKEXICallBack(s16 r3, OSContext* ctx)",clean
+802c1d9c,TRKTargetContinue,int TRKTargetContinue(void),clean
+802c1dd0,GetUseSerialIO,u8 GetUseSerialIO(void),clean
+802c1de0,SetUseSerialIO,void SetUseSerialIO(u8 sio),clean
+802c1dec,w,"int fn_802c1dec(int a, int b, int c)",clean
+802c1ec8,__close_file,"DSIOResult __close_file(u32 handle, u8* buffer, size_t* count, void* ref_con)",clean
+802c1f4c,__open_file,"int __open_file(const char *name, file_modes mode, int *handle)",clean
+802c20c8,w,"int fn_802c20c8(int a, int b, int *p)",clean
+802c217c,w,"int fn_802c217c(int a, int b, int *p)",clean
+802c2230,__close_console,"DSIOResult __close_console(u32 handle, u8* buffer, size_t* count, void* ref_con)",clean
+802c22b4,__TRK_write_console,"int __TRK_write_console(int a, int b, int *p, void *idle)",clean
+802c2370,w,"int fn_802c2370(int a, int b, int *p)",clean
+802c242c,udp_cc_post_stop,int udp_cc_post_stop(void),clean
+802c2434,udp_cc_pre_continue,int udp_cc_pre_continue(void),clean
+802c243c,udp_cc_peek,int udp_cc_peek(void),clean
+802c2444,udp_cc_write,"int udp_cc_write(const unsigned char* bytes, int length)",clean
+802c244c,udp_cc_read,"int udp_cc_read(unsigned char* data, int size)",clean
+802c2454,udp_cc_close,int udp_cc_close(void),clean
+802c245c,udp_cc_open,int udp_cc_open(void),clean
+802c2464,udp_cc_shutdown,int udp_cc_shutdown(void),clean
+802c246c,udp_cc_initialize,"int udp_cc_initialize(void* inputPendingPtrRef, void* monitorCallback)",clean
+802c2474,ddh_cc_initinterrupts,int ddh_cc_initinterrupts(void),clean
+802c2498,ddh_cc_peek,int ddh_cc_peek(),clean
+802c2508,ddh_cc_post_stop,int ddh_cc_post_stop(void),clean
+802c252c,ddh_cc_pre_continue,int ddh_cc_pre_continue(void),clean
+802c2550,ddh_cc_write,"int ddh_cc_write(const u8* bytes, int length)",clean
+802c2610,ddh_cc_read,"int ddh_cc_read(u8* data, int size)",clean
+802c26fc,ddh_cc_close,int ddh_cc_close(),clean
+802c2704,ddh_cc_open,int ddh_cc_open(),clean
+802c2728,ddh_cc_shutdown,int ddh_cc_shutdown(),clean
+802c2730,ddh_cc_initialize,"int ddh_cc_initialize(void* inputPendingPtrRef, AmcEXICallback monitorCallback)",clean
+802c27b8,CircleBufferReadBytes,"int CircleBufferReadBytes(CircleBuffer* cb, u8* buf, u32 size)",clean
+802c28c0,CircleBufferWriteBytes,"int CircleBufferWriteBytes(CircleBuffer* cb, u8* buf, u32 size)",clean
+802c29c8,CircleBufferInitialize,"void CircleBufferInitialize(CircleBuffer* cb, u8* buf, u32 size)",clean
+802c2a18,CBGetBytesAvailableForRead,u32 CBGetBytesAvailableForRead(CircleBuffer* cb),clean
+802c2a20,gdev_cc_initinterrupts,int gdev_cc_initinterrupts(void),clean
+802c2a44,gdev_cc_peek,int gdev_cc_peek(),clean
+802c2ab4,gdev_cc_post_stop,int gdev_cc_post_stop(void),clean
+802c2ad8,gdev_cc_pre_continue,int gdev_cc_pre_continue(void),clean
+802c2afc,gdev_cc_write,"int gdev_cc_write(const u8* bytes, int length)",clean
+802c2bbc,gdev_cc_read,"int gdev_cc_read(u8* data, int size)",clean
+802c2cb0,gdev_cc_close,int gdev_cc_close(),clean
+802c2cb8,gdev_cc_open,int gdev_cc_open(),clean
+802c2cdc,gdev_cc_shutdown,int gdev_cc_shutdown(),clean
+802c2ce4,gdev_cc_initialize,"int gdev_cc_initialize(void* inputPendingPtrRef, AmcEXICallback monitorCallback)",clean
+802c2d6c,MWTRACE,"void MWTRACE(unsigned char level, char *fmt, ...)",clean
+802c2dbc,MWExitCriticalSection,void MWExitCriticalSection(s32 *section),clean
+802c2de0,MWEnterCriticalSection,void MWEnterCriticalSection(s32 *section),clean
+802c2e10,MWInitializeCriticalSection,void MWInitializeCriticalSection(s32 *section),clean
+802c2e14,__va_arg,"void* __va_arg(_va_list_struct* list, int type)",clean
+802c2edc,__destroy_global_chain,void __destroy_global_chain(void),clean
+802c2f24,__register_global_object,"void* __register_global_object(void* object, void* destructor, void* regmem)",clean
+802c2f3c,__copy,"void* __copy(char* dest, char* src, size_t size)",clean
+802c2f6c,__destroy_new_array,"extern void __destroy_new_array(void* block, ConstructorDestructor dtor)",clean
+802c2fe8,__destroy_arr,"extern void __destroy_arr(void* block, ConstructorDestructor* dtor, size_t size, size_t n)",clean
+802c3060,__construct_array,"extern void __construct_array(void* ptr, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n)",clean
+802c3214,__construct_new_array,"extern void* __construct_new_array(void* block, ConstructorDestructor ctor, ConstructorDestructor dtor, size_t size, size_t n)",clean
+802c395c,__fini_cpp_exceptions,void __fini_cpp_exceptions(void),clean
+802c3990,__init_cpp_exceptions,void __init_cpp_exceptions(void),clean
+802c39cc,__unregister_fragment,void __unregister_fragment(int fragmentID),clean
+802c3a00,__register_fragment,"int __register_fragment(struct __eti_init_info* info, char* TOC)",clean
+802c3a34,__sys_free,void __sys_free(void* p),clean
+802c3aec,__sys_alloc,void* __sys_alloc(u32 size),clean
+802c3ba4,exit,void exit(int status),clean
+802c3c94,free,void free(void* ptr),clean
+802c3d04,w,void *fn_802c3d04(int a),clean
+802c3d80,__pool_free,"void __pool_free(__mem_pool* pool, void* ptr)",clean
+802c3dd8,alloc,"void *fn_802c3dd8(void *p, unsigned size)",clean
+802c3e2c,deallocate_from_fixed_pools,"void deallocate_from_fixed_pools(__mem_pool_obj* pool_obj, void* ptr, u32 size)",clean
+802c3f84,allocate_from_fixed_pools,"void *allocate_from_fixed_pools(__mem_pool_obj *pool_obj, unsigned long size)",clean
+802c4254,deallocate_from_var_pools,"void deallocate_from_var_pools(__mem_pool_obj* pool_obj, void* ptr)",clean
+802c44e8,soft_allocate_from_var_pools,"void *soft_allocate_from_var_pools(__mem_pool_obj *pool_obj, mem_size size, mem_size *max_size)",clean
+802c45c0,allocate_from_var_pools,"void *allocate_from_var_pools(__mem_pool_obj *pool_obj, mem_size size)",clean
+802c469c,w,"N *fn_802c469c(N **head, unsigned size)",clean
+802c4750,Block_subBlock,"SubBlock *Block_subBlock(Block *ths, mem_size size)",clean
+802c4934,Block_construct,"void Block_construct(Block *ths, mem_size size)",clean
+802c4b6c,__flush_all,u32 __flush_all(),clean
+802c4bdc,__close_all,void __close_all(),clean
+802c4c84,__init_file,"void __init_file(F *file, Modes mode, char *buff, unsigned size)",clean
+802c4d60,w,E *fn_802c4d60(void),clean
+802c4df0,__dec2num,f64 __dec2num(const decimal* d),clean
+802c5e70,__num2dec,"void __num2dec(const decform *f, double x, decimal *d)",clean
+802c6014,__num2dec_internal,"void __num2dec_internal(decimal *d, double x)",clean
+802c63c8,__minus_dec,"void __minus_dec(decimal *z, const decimal *x, const decimal *y)",clean
+802c68c4,__equals_dec,"int __equals_dec(const decimal *x, const decimal *y)",clean
+802c69d0,__two_exp,"void __two_exp(decimal *result, long exp)",clean
+802c8154,__timesdec,"void __timesdec(decimal *result, const decimal *x, const decimal *y)",clean
+802c83cc,setvbuf,"int setvbuf(F *file, char *buff, int mode, unsigned size)",clean
+802c8530,__flush_buffer,"int __flush_buffer(FILE* file, size_t* bytes_flushed)",clean
+802c85f4,__prep_buffer,void __prep_buffer(FILE *o),clean
+802c8628,fputs,"int fputs(const char *s, F *f)",clean
+802c86fc,__put_char,"int __put_char(int c, FILE* stream)",clean
+802c88b4,__end_critical_region,void __end_critical_region(int region),clean
+802c88b8,__begin_critical_region,void __begin_critical_region(int region),clean
+802c88bc,__kill_critical_regions,void __kill_critical_regions(void),clean
+802c88c0,tolower,int tolower(int c),clean
+802c88e4,__fwrite,"size_t __fwrite(const void *ptr, size_t memb_size, size_t num_memb, F *file)",clean
+802c8bf0,fwrite,"s32 fwrite(void *a, s32 b, s32 c, void *d)",clean
+802c8c6c,__strnicmp,"int __strnicmp(char* str1, char* str2, int n)",clean
+802c8d10,__get_file_modes,"int __get_file_modes(const char *mode, __file_modes *modes)",clean
+802c8e8c,fopen,"F *fopen(const char *name, const char *mode)",clean
+802c90dc,fflush,int fflush(FILE* file),clean
+802c9214,fclose,int fclose(F *file),clean
+802c93d0,fseek,"int fseek(FILE* stream, u32 offset, int whence)",clean
+802c943c,_fseek,"int _fseek(FILE* file, u32 offset, int whence)",clean
+802c96ac,ftell,int ftell(FILE* stream),clean
+802c9790,wcstombs,"size_t wcstombs(char* s, const wchar_t* pwcs, size_t n)",clean
+802c98a8,mbtowc,"int mbtowc(wchar_t* pwc, const char* s, size_t n)",clean
+802c99c8,is_utf8_complete,"int is_utf8_complete(const char* s, size_t n)",clean
+802c9ab4,memcmp,"int memcmp(const void* lhs, const void* rhs, size_t count)",clean
+802c9b00,__memrchr,"void* __memrchr(const void* ptr, int ch, size_t count)",clean
+802c9b2c,memchr,"void* memchr(const void* ptr, int ch, size_t count)",clean
+802c9b58,memmove,"void* memmove(void* dst, const void* src, size_t n)",clean
+802c9c24,__copy_longs_rev_unaligned,"void __copy_longs_rev_unaligned(void* pDest, const void* pSrc, u32 len)",clean
+802c9cd0,__copy_longs_unaligned,"void __copy_longs_unaligned(void* pDest, const void* pSrc, u32 len)",clean
+802c9d90,__copy_longs_rev_aligned,"void __copy_longs_rev_aligned(void* pDest, const void* pSrc, u32 len)",clean
+802c9e38,__copy_longs_aligned,"void __copy_longs_aligned(void* pDest, const void* pSrc, u32 len)",clean
+802c9ef4,__stdio_atexit,void __stdio_atexit(void),clean
+802c9f04,clearerr,void clearerr(FILE *file),clean
+802c9f14,sprintf,"int sprintf(char* s, const char* format, ...)",clean
+802c9ff4,vsprintf,"int vsprintf(char* s, const char* format, va_list arg)",clean
+802ca06c,vprintf,"int vprintf(const char* pFormat, va_list arg)",clean
+802ca104,printf,"int printf(const char* format, ...)",clean
+802ca1ec,__StringWrite,"void *__StringWrite(void *pCtrl, const char *pBuffer, size_t char_num)",clean
+802ca258,__FileWrite,"void* __FileWrite(void* pFile, const char* pBuffer, size_t char_num)",clean
+802ca2b0,__pformatter,"int __pformatter(void *(*WriteProc)(void *, const char *, size_t), void *WriteProcArg, const char *format_str, void *arg)",clean
+802caa24,float2str,"char *float2str(double num, char *buff, print_format format)",clean
+802cb140,round_decimal,"void round_decimal(decimal* dec, int new_length)",clean
+802cb26c,double2hex,"char *double2hex(double num, char *buff, print_format format)",clean
+802cb5a4,longlong2str,"char *longlong2str(long long num, char *buff, print_format format)",clean
+802cb8b8,long2str,"char *long2str(long num, char *buff, print_format format)",clean
+802cbb10,parse_format,"const char *parse_format(const char *format_string, void *arg, print_format *format)",clean
+802cc014,sscanf,"int sscanf(const char* buffer, const char* format, ...)",clean
+802cc0d8,__StringRead,"int __StringRead(void *str, int ch, int behavior)",clean
+802cc168,__sformatter,"int __sformatter(int (*ReadProc)(void *, int, int), void *ReadProcArg, const char *format_str, void *arg)",clean
+802ccb14,scanf_parse_format,"const char *scanf_parse_format(const char *format_string, scan_format *format)",clean
+802cd05c,strstr,"char *fn_802cd05c(const char *str, const char *pat)",clean
+802cd0c4,strrchr,"char* strrchr(const char* str, int chr)",clean
+802cd10c,strchr,"char* strchr(const char* str, int chr)",clean
+802cd13c,strncmp,"int strncmp(const char* str1, const char* str2, size_t n)",clean
+802cd17c,strcmp,"int strcmp(const char* str1, const char* str2)",clean
+802cd2a4,strcat,"char* strcat(char* dst, const char* src)",clean
+802cd2d0,strncpy,"char* strncpy(char* dst, const char* src, size_t n)",clean
+802cd3e8,atof,double atof(const char *str),clean
+802cd474,__strtold,"f128 __strtold(int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg, int* chars_scanned, int* overflow)",clean
+802ce480,atoi,int atoi(const char* str),clean
+802ce540,__strtoull,"unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *negative, int *overflow)",clean
+802ce94c,__strtoul,"unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *negative, int *overflow)",clean
+802cecc4,fwide,"int fwide(FILE* stream, int mode)",clean
+802ced4c,__write_console,"int __write_console(__file_handle handle, unsigned char* buffer, size_t* count, __idle_proc idle_fn)",clean
+802d1354,__kernel_tan,"double __kernel_tan(double x, double y, int iy)",clean
+802d1a50,ldexp,"double ldexp(double x, int n)",clean
+802d1e60,acos,double acos(double x),clean
+802d1e80,asin,double asin(double x),clean
+802d1ea0,atan2,"f64 atan2(f64 y, f64 x)",clean
+802d1ec0,log,double log(double x),clean
+802d1ee0,pow,"double pow(double x, double y)",clean
+802d2124,cosf,float cosf(float x),clean
+802d2148,sqrt,double sqrt(double x),clean
+802d2168,strnicmp,"int strnicmp(char*str1, char*str2, int n)",clean
+802d2188,stricmp,"int stricmp(char* str1, char* str2)",clean
+802d2214,DBClose,void DBClose(void),clean
+802d2218,DBOpen,void DBOpen(void),clean
+802d221c,DBWrite,"BOOL DBWrite(void* src, u32 size)",clean
+802d247c,DBRead,"BOOL DBRead(u32* buffer, s32 count)",clean
+802d2508,DBQueryData,u32 DBQueryData(void),clean
+802d25a4,DBInitInterrupts,void DBInitInterrupts(void),clean
+802d25f8,DBInitComm,"void DBInitComm(u8** a, MTRCallbackType b)",clean
+802d2670,DBGHandler,"void DBGHandler(s16 a, OSContext* b)",clean
+802d26b0,MWCallback,"void MWCallback(u32 a, OSContext* b)",clean
+802d26ec,DBGReadStatus,BOOL DBGReadStatus(u32* p1),clean
+802d2798,DBGWrite,"BOOL DBGWrite(u32 count, void* buffer, s32 param3)",clean
+802d2874,DBGRead,"BOOL DBGRead(u32 count, u32* buffer, s32 param3)",clean
+802d2950,DBGReadMailbox,BOOL DBGReadMailbox(u32* p1),clean
+802d29fc,DBGEXIImm,"BOOL DBGEXIImm(void* buffer, s32 bytecounter, u32 write)",clean
+802d2c94,SetExiInterruptMask,"void SetExiInterruptMask(s32 chan, EXIControl* exi)",clean
+802d2d88,EXIImm,"BOOL EXIImm(s32 chan, void* buf, s32 len, u32 type, EXICallback callback)",clean
+802d2fe4,EXIImmEx,"BOOL EXIImmEx(s32 chan, void* buf, s32 len, u32 mode)",clean
+802d3084,EXIDma,"BOOL EXIDma(s32 chan, void* buf, s32 len, u32 type, EXICallback callback)",clean
+802d3170,EXISync,BOOL EXISync(s32 chan),clean
+802d33bc,EXIClearInterrupts,"int EXIClearInterrupts(s32 chan, BOOL exi, BOOL tc, BOOL ext)",clean
+802d3404,EXISetExiCallback,"EXICallback EXISetExiCallback(s32 chan, EXICallback exiCallback)",clean
+802d3480,__EXIProbe,BOOL __EXIProbe(s32 chan),clean
+802d35f4,EXIProbe,BOOL EXIProbe(s32 chan),clean
+802d3674,EXIProbeEx,s32 EXIProbeEx(s32 chan),clean
+802d3728,EXIAttach,"BOOL EXIAttach(s32 chan, EXICallback extCallback)",clean
+802d3834,EXIDetach,BOOL EXIDetach(s32 chan),clean
+802d38f0,EXISelect,"BOOL EXISelect(s32 chan, u32 dev, u32 freq)",clean
+802d3a1c,EXIDeselect,BOOL EXIDeselect(s32 chan),clean
+802d3b2c,EXIIntrruptHandler,"void EXIIntrruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802d3bf4,TCIntrruptHandler,"void TCIntrruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802d3e0c,EXTIntrruptHandler,"void EXTIntrruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802d3edc,EXIInit,void EXIInit(void),clean
+802d40b0,EXILock,"BOOL EXILock(s32 chan, u32 dev, EXICallback unlockedCallback)",clean
+802d41a4,EXIUnlock,BOOL EXIUnlock(s32 chan),clean
+802d4280,EXIGetState,u32 EXIGetState(s32 chan),clean
+802d4298,UnlockedHandler,"void UnlockedHandler(s32 chan, OSContext* context)",clean
+802d42c0,EXIGetID,"s32 EXIGetID(s32 chan, u32 dev, u32* id)",clean
+802d4670,ProbeBarnacle,"BOOL ProbeBarnacle(s32 chan, u32 dev, u32* revision)",clean
+802d47fc,__OSEnableBarnacle,"void __OSEnableBarnacle(s32 chan, u32 dev)",clean
+802d49b8,InitializeUART,int InitializeUART(void),clean
+802d4a28,WriteUARTN,"int WriteUARTN(void *buf, u32 len)",clean
+802d4c28,SIBusy,BOOL SIBusy(),clean
+802d4c48,SIIsChanBusy,BOOL SIIsChanBusy(s32 chan),clean
+802d4c84,CompleteTransfer,u32 CompleteTransfer(void),clean
+802d4f80,SIInterruptHandler,"void SIInterruptHandler(__OSInterrupt interrupt, OSContext* context)",clean
+802d52c4,SIEnablePollingInterrupt,BOOL SIEnablePollingInterrupt(BOOL doEnable),clean
+802d535c,SIRegisterPollingHandler,BOOL SIRegisterPollingHandler(__OSInterruptHandler handler),clean
+802d5428,SIUnregisterPollingHandler,BOOL SIUnregisterPollingHandler(__OSInterruptHandler handler),clean
+802d551c,SIInit,void SIInit(void),clean
+802d55d0,__SITransfer,"BOOL __SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes, SICallback callback)",clean
+802d57dc,SIGetStatus,u32 SIGetStatus(s32 chan),clean
+802d5858,SISetCommand,"void SISetCommand(s32 chan, u32 command)",clean
+802d586c,SITransferCommands,void SITransferCommands(void),clean
+802d587c,SISetXY,"u32 SISetXY(u32 x, u32 y)",clean
+802d58e8,SIEnablePolling,u32 SIEnablePolling(u32 poll),clean
+802d5984,SIDisablePolling,u32 SIDisablePolling(u32 poll),clean
+802d59f0,SIGetResponseRaw,BOOL SIGetResponseRaw(s32 chan),clean
+802d5ac4,SIGetResponse,"BOOL SIGetResponse(s32 chan, void* data)",clean
+802d5b88,AlarmHandler,"void AlarmHandler(OSAlarm* alarm, OSContext* context)",clean
+802d5c14,SITransfer,"BOOL SITransfer(s32 chan, void* output, u32 outputBytes, void* input, u32 inputBytes, SICallback callback, OSTime delay)",clean
+802d5d80,GetTypeCallback,"void GetTypeCallback(s32 chan, u32 error, OSContext* context)",clean
+802d6018,SIGetType,u32 SIGetType(s32 chan),clean
+802d61dc,SIGetTypeAsync,"u32 SIGetTypeAsync(s32 chan, SITypeAndStatusCallback callback)",clean
+802d6318,SISetSamplingRate,void SISetSamplingRate(u32 msec),clean
+802d63fc,SIRefreshSamplingRate,void SIRefreshSamplingRate(void),clean
+802d6420,Hu_IsStub,int Hu_IsStub(void),clean
+802d6428,EXI2_Init,"void EXI2_Init(void* inputPendingPtrRef, AmcEXICallback monitorCallback)",clean
+802d642c,EXI2_EnableInterrupts,void EXI2_EnableInterrupts(void),clean
+802d6430,EXI2_Poll,int EXI2_Poll(void),clean
+802d6438,EXI2_ReadN,"AmcExiError EXI2_ReadN(void* bytes, u32 length)",clean
+802d6440,EXI2_WriteN,"AmcExiError EXI2_WriteN(const void* bytes, u32 length)",clean
+802d6448,EXI2_Reserve,void EXI2_Reserve(void),clean
+802d644c,EXI2_Unreserve,void EXI2_Unreserve(void),clean
+802d6450,AMC_IsStub,int AMC_IsStub(void),clean
+802d6458,THPVideoDecode,"s32 THPVideoDecode(void *file, void *tileY, void *tileU, void *tileV, void *work)",clean
+802d669c,__THPSetupBuffers,void __THPSetupBuffers(void),clean
+802d66e0,jpg,int fn_802d66e0(void),clean
+802d681c,__THPReadScaneHeader,u8 __THPReadScaneHeader(void),clean
+802d6938,__THPReadQuantizationTable,u8 __THPReadQuantizationTable(void),clean
+802d6cf4,__THPReadHuffmanTableSpecification,u8 __THPReadHuffmanTableSpecification(void),clean
+802d6ed4,__THPHuffGenerateSizeTable,void __THPHuffGenerateSizeTable(void),clean
+802d6fc4,__THPHuffGenerateCodeTable,void __THPHuffGenerateCodeTable(void),clean
+802d702c,__THPHuffGenerateDecoderTables,void __THPHuffGenerateDecoderTables(u8 tabIndex),clean
+802d71e8,rd16,void fn_802d71e8(void),clean
+802d723c,__THPPrepBitStream,void __THPPrepBitStream(void),clean
+802d7488,__THPDecompressYUV,"void __THPDecompressYUV(void* tileY, void* tileU, void* tileV)",clean
+802d7594,__THPDecompressiMCURow512x448,void __THPDecompressiMCURow512x448(void),clean
+802d901c,__THPDecompressiMCURow640x480,void __THPDecompressiMCURow640x480(void),clean
+802daaa8,__THPDecompressiMCURowNxN,void __THPDecompressiMCURowNxN(void),clean
+802dc554,__THPHuffDecodeDCTCompY,"void __THPHuffDecodeDCTCompY(register THPFileInfo* info, THPCoeff* block)",clean
+802dcbd0,__THPHuffDecodeDCTCompU,"void __THPHuffDecodeDCTCompU(register THPFileInfo* info, THPCoeff* block)",clean
+802dd278,__THPHuffDecodeDCTCompV,"void __THPHuffDecodeDCTCompV(register THPFileInfo* info, THPCoeff* block)",clean
+802dd9c0,THPAudioDecode,"u32 THPAudioDecode(s16* audioBuffer, u8* audioFrame, s32 flag)",clean
+802dde24,__THPAudioGetNewSample,s32 __THPAudioGetNewSample(THPAudioDecodeInfo *info),clean
+802ddeb4,__THPAudioInitialize,"void __THPAudioInitialize(THPAudioDecodeInfo *info, u8 *ptr)",clean

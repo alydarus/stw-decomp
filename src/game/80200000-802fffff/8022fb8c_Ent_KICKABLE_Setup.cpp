@@ -1,15 +1,20 @@
 /* 8022fb8c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func setup__12Ent_KICKABLEFRC5Setup */
 //CPP
 #include "match/ctx.h"
+#define Order_Kick Shared_Order_Kick    /* its class, with the constructor, is below */
 #include "match/character_orders.h"
+#undef Order_Kick
 
+struct V4;
+struct Order_Kick;
 struct P { float a, b, c, d, e; int i[8]; };
 struct A { char p[0x20]; };
 struct B { char p[0x1c]; };
 struct O : A, B { P prm; Order_Kick *order; void f(const P *p); };
 extern "C" char D_8033ba40[], D_803097b8[];
 extern "C" void *Memory_Alloc(int, char *, char *, int, int);
-extern "C" Order_Kick *__ct__10Order_KickFRC2V4fiPv(void *, P *, float, int, B *);
+extern "C++" inline void *operator new(unsigned long size, char * heap, const char *file, int line, int align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
+struct Order_Kick : Shared_Order_Kick { Order_Kick(const V4 &, float, int, void *); };
 extern "C" void setup__12Ent_KICKABLEFRC5Setup(O *o, const P *p) {
     void *x;
     o->prm.a = p->a;
@@ -25,8 +30,7 @@ extern "C" void setup__12Ent_KICKABLEFRC5Setup(O *o, const P *p) {
     o->prm.i[5] = p->i[5];
     o->prm.i[6] = p->i[6];
     o->prm.i[7] = p->i[7];
-    x = Memory_Alloc(sizeof(Order_Kick), D_8033ba40, D_803097b8 + 0x172, 0x33, 4);
-    if (x) x = __ct__10Order_KickFRC2V4fiPv(x, &o->prm, o->prm.e, 0x11a, o);
+    x = new (D_8033ba40, D_803097b8 + 0x172, 0x33, 4) Order_Kick(*(const V4 *)&o->prm, o->prm.e, 0x11a, (B *)o);
     o->order = (Order_Kick *)x;
     o->order->maker = o;
 }

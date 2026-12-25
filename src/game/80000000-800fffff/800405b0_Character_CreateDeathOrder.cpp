@@ -51,12 +51,6 @@ struct Order {
 extern "C" {
 extern char D_802ebbf0[];
 void Debug_Printf(char *, ...);
-Order *__ct__17Order_DeathZombieFv(void *);
-Order *__ct__20Order_DeathExplosiveFv(void *);
-Order *__ct__19Order_DeathGigantesFv(void *);
-Order *__ct__18Order_DeathSejanusFv(void *);
-Order *__ct__17Order_DeathPriestFv(void *);
-Order *__ct__11Order_DeathFv(void *);
 }
 static inline void *palloc(ModulePool *pl, int sz) {
     int old = pl->used;
@@ -67,33 +61,27 @@ static inline void *palloc(ModulePool *pl, int sz) {
     }
     return pl->data + old;
 }
+inline void *operator new(unsigned long size, ModulePool *pool) { return palloc(pool, size); }
+struct Order_DeathZombie { char data[0x70]; Order_DeathZombie(); };
+struct Order_DeathExplosive { char data[0x90]; Order_DeathExplosive(); };
+struct Order_DeathGigantes { char data[0x60]; Order_DeathGigantes(); };
+struct Order_DeathSejanus { char data[0x60]; Order_DeathSejanus(); };
+struct Order_DeathPriest { char data[0x60]; Order_DeathPriest(); };
+struct Order_Death { char data[0x60]; Order_Death(); };
 extern "C" void Character_CreateDeathOrder(Character *t) {
     if (t->order_next == 0) {
-        void *p;
         if (t->char_type == CT_ROMAN_ZOMBIE_WARRIOR) {
-            p = palloc(&t->pool, 0x70);
-            if (p) p = __ct__17Order_DeathZombieFv(p);
-            t->order_next = (Order *)p;
+            t->order_next = (Order *)new (&t->pool) Order_DeathZombie;
         } else if ((WHOLE_BYTE(t->health.stats->flags77) >> 4) & 3) {
-            p = palloc(&t->pool, 0x90);
-            if (p) p = __ct__20Order_DeathExplosiveFv(p);
-            t->order_next = (Order *)p;
+            t->order_next = (Order *)new (&t->pool) Order_DeathExplosive;
         } else if (t->char_type == CT_GIGANTES_WARRIOR || t->char_type == CT_GIGANTES_BOSS || t->char_type == CT_GIGANTES_PET) {
-            p = palloc(&t->pool, 0x60);
-            if (p) p = __ct__19Order_DeathGigantesFv(p);
-            t->order_next = (Order *)p;
+            t->order_next = (Order *)new (&t->pool) Order_DeathGigantes;
         } else if (t->char_type == CT_SEJANUS || t->char_type == CT_UNDEAD_SEJANUS) {
-            p = palloc(&t->pool, 0x60);
-            if (p) p = __ct__18Order_DeathSejanusFv(p);
-            t->order_next = (Order *)p;
+            t->order_next = (Order *)new (&t->pool) Order_DeathSejanus;
         } else if (t->char_type == CT_ROMAN_PRIEST) {
-            p = palloc(&t->pool, 0x60);
-            if (p) p = __ct__17Order_DeathPriestFv(p);
-            t->order_next = (Order *)p;
+            t->order_next = (Order *)new (&t->pool) Order_DeathPriest;
         } else {
-            p = palloc(&t->pool, 0x60);
-            if (p) p = __ct__11Order_DeathFv(p);
-            t->order_next = (Order *)p;
+            t->order_next = (Order *)new (&t->pool) Order_Death;
         }
     }
     t->order_next->owner = t;

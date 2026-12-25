@@ -15,7 +15,7 @@ struct O {
     u8 alpha;
 };
 extern "C" Character *sda_m7708;
-extern "C" u32 D_804575a0[];
+extern "C" void *D_804575a0[];
 extern "C" u8 fn_80066434(O *);
 extern "C" W *Entity_get_target(O *);
 static inline void set3(V3 *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }

@@ -9,7 +9,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 extern "C" {
 void Entity_remove_from_update_list(EntityInterface *);    /* switches an entity off */
 u8 UseClip_IsCurrentCutscene(EntityInterface *);

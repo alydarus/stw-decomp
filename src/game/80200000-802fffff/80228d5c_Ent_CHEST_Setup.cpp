@@ -1,7 +1,9 @@
 /* Ent_CHEST_Setup @ 80228d5c  EXACT GC/2.7 -O4,s -relax_pointers -str pool (hand-CL) - worker B */
 //CPP
 #include "match/ctx.h"
+#define Order_Kick Shared_Order_Kick    /* its class, with the constructor, is below */
 #include "match/character_orders.h"
+#undef Order_Kick
 static const char *const pre_80306be8[] = {
 "PIXEL_FORMAT_555 ",
 "PIXEL_FORMAT_565 ",
@@ -33,7 +35,8 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033A788[];
 extern "C" double cos(double); extern "C" double sin(double);
-extern "C" void *__ct__10Order_KickFRC2V4fiPv(void *, float *, float, int, S1 *);
+struct V4;
+struct Order_Kick : Shared_Order_Kick { Order_Kick(const V4 &, float, int, void *); };
 extern "C" void setup__9Ent_CHESTFRC5Setup(D *self, const Src *s) {
     self->blk = *s;
     self->v24 = self->blk.a0; self->v28 = self->blk.a1; self->v2c = self->blk.a2; self->v30 = self->blk.a3;
@@ -45,8 +48,7 @@ extern "C" void setup__9Ent_CHESTFRC5Setup(D *self, const Src *s) {
     self->v84 += x * sn + z * cs;
     self->v88 += x;
     self->v8c += x * -cs + z * sn;
-    void *o = operator new(sizeof(Order_Kick), D_8033A788, "GC_HW2_Release_Prefix.h", 0x33, 4);
-    if (o) o = __ct__10Order_KickFRC2V4fiPv(o, &self->blk.a0, self->blk.a4, 0x11a, self);
+    void *o = new (D_8033A788, "GC_HW2_Release_Prefix.h", 0x33, 4) Order_Kick(*(const V4 *)&self->blk.a0, self->blk.a4, 0x11a, (S1 *)self);
     self->order = o;
     ((Order_Kick *)self->order)->maker = self;
 }

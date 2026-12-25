@@ -2,6 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/text_ids.h"
+#include "match/player_progress.h"
 
 
 typedef unsigned char u8;
@@ -16,13 +17,10 @@ typedef struct PadStatus {
 } PadStatus;
 extern PadStatus D_80385970[4];    /* the pads now */
 extern PadStatus D_80385940[4];    /* the pads last frame */
-typedef struct { f32 x, y, z, w; } V4;
 typedef union { struct { int w, h; } s; u32 word[2]; } TextBox;
 typedef union { u32 rgba; struct { u8 r, g, b, a; } c; } Colour;
 typedef struct { int *first; int count; } PadList;
 typedef struct { char p[0x20]; PadList *game_pads; u8 x24; char p25[0x98 - 0x25]; PadList *menu_pads; char p9c[0xc8 - 0x9c]; int xc8; } Game;
-typedef struct { u32 kills; char p4[0x30 - 4]; int total; int pending; } Score;    /* 80057fbc */
-typedef struct { char p[0xd0]; Score score; } PlayerProgress;
 typedef struct { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1, b4 : 1, b5 : 1, b6 : 1, b7 : 1; } Bits;
 typedef struct { char p[0xbc]; PlayerProgress *progress; char pc0[0x233 - 0xc0]; Bits flags233; } Player;
 struct Effect { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Play(V4 *, int); };
@@ -63,7 +61,7 @@ extern u32 sda_m7508;      /* number of the level */
 extern void *sda_m7504;
 extern u8 sda_m7068[2];
 extern u16 sda_m7ff4;
-extern u32 sda_m74e0;      /* the front end, 0: none */
+extern void *sda_m74e0;      /* the front end, 0: none */
 extern int sda_m7010;      /* 3: arena */
 extern u8 sda_m70e3;       /* the score went into the arena's high score table (800f1cf8) */
 extern Checkpoint *sda_m6030;    /* the last one reached */
@@ -81,7 +79,7 @@ extern GameOptions D_803a7ed0;
 extern SaveGame D_803a7b14;
 extern DebugMenu D_803a64dc;
 extern Clock D_80360434;
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 void SceneLighting_HideLetterbox(void *);
 void SceneLighting_Reset(Mission *);
 void SceneLighting_StartSlowDown(Mission *);

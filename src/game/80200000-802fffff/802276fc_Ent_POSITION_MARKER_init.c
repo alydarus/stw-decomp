@@ -18,3 +18,10 @@ void init__19Ent_POSITION_MARKERFiiP2V3fi(Ent_POSITION_MARKER *self, s32 node_id
     self->next_id = next_id;
     self->node_id = node_id;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_POSITION_MARKER, AT(Ent_POSITION_MARKER, pos, Shared_Ent_POSITION_MARKER, pos) &&
+    AT(Ent_POSITION_MARKER, next_id, Shared_Ent_POSITION_MARKER, next_id) && AT(Ent_POSITION_MARKER, node_id, Shared_Ent_POSITION_MARKER, node_id) &&
+    AT(Ent_POSITION_MARKER, wait_time, Shared_Ent_POSITION_MARKER, wait_time) && AT(Ent_POSITION_MARKER, yaw, Shared_Ent_POSITION_MARKER, yaw));

@@ -6,7 +6,9 @@
    bone_matrices, flags233: character_generated.h. fade: 800e21d8 works on this object. */
 //CPP
 #include "match/ctx.h"
+#define HydraHeads Shared_HydraHeads    /* its class, with the constructor, is below */
 #include "match/hydra_heads.h"
+#undef HydraHeads
 #include "include/shared/character.h"
 /* notes on members, from the copy that stood here:
  * Character +0xe40 800e21d8
@@ -40,7 +42,8 @@ void TextureSet_Bind(TextureSet *, int index);
 void CharacterLighting_Apply(Fade *, int);
 void CharacterMesh_Draw(SkinnedMesh *, Matrix44 *bones, u8, u8);
 void *Memory_Alloc(int size, const char *file, const char *prefix, int line, int);
-void *__ct__10HydraHeadsFv(void *);
+extern "C++" inline void *operator new(unsigned long size, const char * heap, const char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
+struct HydraHeads : Shared_HydraHeads { HydraHeads(); };
 void Reset__10HydraHeadsFv(void *);
 u8 fn_8014af84(void *, Character *);    /* 80094918 passes c, 8009491c sign-extends the result */
 extern TextureFile *sda_m72d8;
@@ -87,8 +90,7 @@ void HydraKind::Draw() {
                 if (c->flags233.b5) {
                     if (!c->flags23a.b6) {
                         if (!sda_m6ee8) {
-                            void *p = Memory_Alloc(sizeof(HydraHeads), D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4);
-                            if (p) p = __ct__10HydraHeadsFv(p);
+                            void *p = new (D_8031af98, "GC_HW2_Release_Prefix.h", 0x33, 4) HydraHeads;
                             sda_m6ee8 = p;
                             Reset__10HydraHeadsFv(p);
                         }

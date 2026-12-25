@@ -26,9 +26,9 @@ struct M44 {
 struct Light { V3 world; V3 view; int space; char p1c[4]; };
 struct LightObj { char p[0x40]; };
 /* one pooled base in the DOL: lights at +0, hardware light objects at +0x2000, matrix at +0x6000 (as in 8020bd9c) */
-static Light D_803d8a28[0x100];
-static LightObj D_803daa28[0x100];
-static M44 D_803dea28;
+Light D_803d8a28[0x100];
+LightObj D_803daa28[0x100];
+M44 D_803dea28;
 extern "C" {
 extern float D_803848a8[3][4];
 extern int sda_m6608;

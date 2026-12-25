@@ -22,3 +22,9 @@ void Ent_SPAWNER::remove() {
     body(0);
     tgt();
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_SPAWNER, AT(Ent_SPAWNER, x20, Shared_Ent_SPAWNER, max_alive) && AT(Ent_SPAWNER, x44, Shared_Ent_SPAWNER, entities) &&
+    AT(Ent_SPAWNER, x4c, Shared_Ent_SPAWNER, states));

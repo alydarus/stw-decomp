@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 struct E { int a; int b; int c; int d; void *p; };
 struct S { int n; int w4; struct E *e; void *q; };
-extern char StandardGibPiece_dtor[];
+extern char __dt__16StandardGibPieceFv[];
 extern char __dt__11StandardGibFv[];
 void __destroy_new_array(void *, char *);
 void Memory_Free(void *);
@@ -10,7 +10,7 @@ void StandardGibs_Free(struct S *p) {
     struct E *e; int i;
     for (i = 0; i < p->n; i++) {
         e = (struct E *)((char *)p->e + i * 20);
-        if (e->p) { __destroy_new_array(e->p, StandardGibPiece_dtor); e->p = 0; }
+        if (e->p) { __destroy_new_array(e->p, __dt__16StandardGibPieceFv); e->p = 0; }
     }
     p->w4 = 0;
     if (p->e) { __destroy_new_array(p->e, __dt__11StandardGibFv); p->e = 0; }

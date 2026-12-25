@@ -2,6 +2,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
@@ -10,11 +11,6 @@ typedef signed char s8;
 /* the body that a handle points to */
 #include "include/sound.h"
 struct Pad { int *map; int port; /* -1: nobody plays with it */ };
-struct PlayerProgress {
-    u8 f80 : 1, f40 : 1, f20 : 1, f10 : 1, f08 : 1, f04 : 1, running : 1, f01 : 1;
-    char p1[0x2ec - 1];
-    Pad **pad;
-};
 struct PlayerInput {
     char p0[0x20];
     Character *player;
@@ -73,13 +69,13 @@ static inline u8 IsAlive(FxHandle *h) {
 }
 /* Reads the pad of a player and lets the actions take it in their order of importance. */
 void PlayerInput_Think(PlayerInput *in) {
-    in->pad = in->player->progress->pad;
+    in->pad = (Pad **)in->player->progress->input;
     if ((*in->pad)->port < 0) {
         in->state = STATE_NO_PAD;
-        in->player->progress->running = 0;
+        in->player->progress->x0.b6 = 0;
     }
     if (in->locked) {
-        in->player->progress->running = 0;
+        in->player->progress->x0.b6 = 0;
         ActivityData *action = &in->player->activity.data;
         if (action->flags.half.f2) {
             int current = action->id;

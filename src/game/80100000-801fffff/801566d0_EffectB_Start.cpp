@@ -10,7 +10,7 @@ struct Y { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 extern N *sda_m6d34;
 extern char D_8035b330[];
 extern "C" void EntityManager_trigger(char *, int, void *);
-extern "C" void EntityManager_send_f34(char *, int, int);
+extern "C" void EntityManager_send_f34(char *, int, void *);
 struct EffectB {
     int p0; Y *x4; unsigned x8; F xc;
     void Start(int a, int b);

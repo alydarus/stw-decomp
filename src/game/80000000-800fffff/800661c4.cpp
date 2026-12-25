@@ -74,7 +74,13 @@ struct Slot {
     }
 };
 
-struct SlotOwner : Slot {};
+/* the light of the power flash: the cells it reaches (80065f54) */
+struct SlotOwner : Slot {
+    int cells[9];
+    int cell_count;
+    float time_left;
+    u8 priority;
+};
 
 struct Lists {
     Array<Item> x0;

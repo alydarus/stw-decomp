@@ -4,6 +4,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
@@ -46,7 +47,6 @@ static inline f32 My_sqrtf(f32 x) {
 }
 typedef unsigned char u8;
 typedef unsigned short u16;
-typedef struct PlayerProgress { Bits8 b; char p1[3]; f32 x4; } PlayerProgress;
 struct Act39_FallLoop;
 typedef Act39_FallLoop O;
 struct Act39_FallLoop : Activity { int x10; f32 shieldTime; int sound_sample; int sound_def; Bits8 f20; char p21[3]; int sound_channel;
@@ -79,11 +79,11 @@ Act39_FallLoop::Act39_FallLoop(Character *a) : Activity(a, 0x39) {
         dz = a->pos.z - a->prev_pos.z;
         dy = a->pos.y - a->prev_pos.y;
         dx = a->pos.x - a->prev_pos.x;
-        if (b->b.b0) {
+        if (b->x0.b0) {
             f32 s, c;
             f32 d;
             f32 zero;
-            ang = b->x4;
+            ang = b->heading;
             d = sda_m8000 * My_sqrtf(dx * dx + dy * dy + dz * dz);
             if (d > 6.0f) d = 6.0f;
             s = cos(ang);

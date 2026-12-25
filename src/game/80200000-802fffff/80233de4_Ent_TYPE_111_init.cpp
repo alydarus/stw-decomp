@@ -1,6 +1,6 @@
 /* 80233de4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Init__12SquadManagerFi */
 //CPP
-#include "match/ctx.h"
+#include "match/as_ent_classes.h"
 
 /* class, field and method names are guesses from use; names and comments with an address come from the DOL */
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030a168 */
@@ -17,9 +17,8 @@ struct ActivityArray {
 };
 extern "C" void ActivityArray_Alloc(ActivityArray *, int count, const char *name);
 /* vtable 0x8033c7c4 */
-struct SquadManager {
-    char p0[0x34];
-    ActivityArray activities;
+/* the shared class with the member function of this file */
+struct SquadManager : Shared_SquadManager {
     void Init(int count);
 };
-void SquadManager::Init(int count) { ActivityArray_Alloc(&activities, count, "squad activities"); }
+void SquadManager::Init(int count) { ActivityArray_Alloc((ActivityArray *)&activities, count, "squad activities"); }

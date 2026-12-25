@@ -7,7 +7,7 @@
 
 extern const char D_8033D6BC[];
 
-StaticModel *HydraGibPiece_dtor(StaticModel *self, s16 flags) {
+StaticModel *__dt__13HydraGibPieceFv(StaticModel *self, s16 flags) {
     if (self != NULL) {
         self->vtbl = D_8033D6BC;
         Entry_800640a4_dtor(self);

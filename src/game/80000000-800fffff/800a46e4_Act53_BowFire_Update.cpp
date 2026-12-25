@@ -7,6 +7,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "match/anim_clip.h"
 
 typedef unsigned char u8;
@@ -17,7 +18,6 @@ struct IT;
 typedef struct { float x, y, z, pad; } OwnV3;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[4]; AnimClip *anim_data[0x6e]; char p1c4[0x624 - 0x1c4]; u8 bone_map[0x23]; } Skeleton;
-typedef struct PlayerProgress { Bits8 f0; char p1[7]; float flaming_arrows; char pc[0x2c - 0xc]; u32 arrows; } PlayerProgress;
 typedef struct { u16 hi : 6, st : 4, lo : 6; } ST;
 typedef struct {
     ActivityData base;
@@ -113,7 +113,7 @@ static inline M * getm__w1(Character *e) { return getm(e); }
 static inline float yaw(V4 *d) { return (float)atan2(d->x, d->z); }
 static inline u8 moving(Character *e) {
     u8 r = 0;
-    if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
+    if (e->progress && e->progress->timers[TIMER_FLAMING_ARROWS] != sda2_m6b80) r = 1;
     return r;
 }
 static inline u8 run8(Character *e) {
@@ -125,7 +125,7 @@ static inline u8 run8(Character *e) {
 }
 static inline u8 moving2(Character *e, float k) {
     u8 r = 0;
-    if (e->progress && e->progress->flaming_arrows != k) r = 1;
+    if (e->progress && e->progress->timers[TIMER_FLAMING_ARROWS] != k) r = 1;
     return r;
 }
 static inline void tick(void) {
@@ -277,7 +277,7 @@ void Act53_BowFire_Update(O *o)
             e->anim.loop_length = t - e->anim.loop_start;
         }
         MatrixBlock_StartClip(&e->anim, &e->anim);
-        o->base.owner->progress->f0.b1 = 0;
+        o->base.owner->progress->x0.b1 = 0;
         {
             PlayerProgress *b = o->base.owner->progress;
             u32 n = 1;
@@ -293,7 +293,7 @@ void Act53_BowFire_Update(O *o)
     if (e->anim.clip_id == 0x6d) {
         AnimClip *a = e->anim.skeleton->anim_data[e->anim.clip_id];
         if (e->anim.time > 0.02f) Character_SetHeldMissile(e, 8);
-        if (o->base.owner->anim.time > a->length - 0.15f) o->base.owner->progress->f0.b1 = 1;
+        if (o->base.owner->anim.time > a->length - 0.15f) o->base.owner->progress->x0.b1 = 1;
     }
     D_803a871c.xa9 = 1;
     if (o->base.owner && o->base.owner->char_type == 0) {

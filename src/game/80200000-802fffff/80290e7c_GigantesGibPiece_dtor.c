@@ -25,7 +25,7 @@ static inline void Base1_destroy(Obj *o) {
     }
 }
 
-Obj *GigantesGibPiece_dtor(Obj *o, s16 del) {
+Obj *__dt__16GigantesGibPieceFv(Obj *o, s16 del) {
     if (o != NULL) {
         o->vtbl = D_803407A8;
         Base1_destroy(o);

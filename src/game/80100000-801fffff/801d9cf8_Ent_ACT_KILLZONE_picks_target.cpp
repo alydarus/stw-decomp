@@ -46,3 +46,10 @@ struct Ent_ACT_KILLZONE : CharacterOrder, Listener {
     virtual void OnLeave(EntityInterface *, CharacterOrder *);    /* +128 801d9e4c */
 };
 bool Ent_ACT_KILLZONE::picks_target() { return owner->combat_mgr && ((RangedHelper *)owner->combat_mgr->ranged_helper); }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_ACT_KILLZONE, AT(Ent_ACT_KILLZONE, owner, Shared_Ent_ACT_KILLZONE, order.owner) &&
+    AT(Ent_ACT_KILLZONE, x58, Shared_Ent_ACT_KILLZONE, killzone_id) && AT(Ent_ACT_KILLZONE, x5c, Shared_Ent_ACT_KILLZONE, target_mode) &&
+    AT(Ent_ACT_KILLZONE, x60, Shared_Ent_ACT_KILLZONE, target_uid));

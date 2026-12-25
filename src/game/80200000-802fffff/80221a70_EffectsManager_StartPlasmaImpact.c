@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { float x, y, z; } V3;
 typedef struct { float x, y, z, w; } V4;
-extern unsigned D_804575a0[];
+extern void *D_804575a0[];
 #include "match/camera.h"
 extern void *sda_m6a54;
 extern void WorldSparks_Start(void *, const V3 *, int, int, void *, void *);

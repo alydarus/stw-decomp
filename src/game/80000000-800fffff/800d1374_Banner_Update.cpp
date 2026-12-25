@@ -29,7 +29,7 @@ extern "C" {
 extern Font D_80361bf8;
 extern Palette D_8035b330;
 extern Mode D_8038d3c8;
-extern unsigned int D_804575a0[];
+extern void *D_804575a0[];
 struct FrameTime { f32 x0, dt; char p8[8]; };
 extern FrameTime D_80360434;
 extern Pause sda_m7068;

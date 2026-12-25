@@ -66,6 +66,8 @@ void __ct__10UNI_STRINGFPCc(Str *, const char *);
 char *c_str__10UNI_STRINGFv(Str *);
 void __dt__10UNI_STRINGFv(Str *, int);
 char *Memory_Alloc(u32, char *, char *, int, int);
+struct DirtPlumeEffect { char data[0x2c0]; DirtPlumeEffect(); ~DirtPlumeEffect(); };
+extern "C++" inline void *operator new[](unsigned long size, char * heap, const char *file, int line, int align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 void Memory_Free(void *);
 void __destroy_new_array(void *, void *);
 void *__construct_new_array(void *, void *, void *, int, u32);
@@ -116,7 +118,7 @@ extern "C" void DirtPlumePool_Init(O *o, int cnt, L *l) {
     {
         u32 c = o->capacity;
         if (o->items) { __destroy_new_array(o->items, __dt__15DirtPlumeEffectFv); o->items = 0; }
-        if (c) o->items = (E *)__construct_new_array(Memory_Alloc(c * 0x2c0 + 0x10, D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4), __ct__15DirtPlumeEffectFv, __dt__15DirtPlumeEffectFv, 0x2c0, c);
+        if (c) o->items = (E *)new (D_8033d618, D_8030b4f8 + 0x35f, 0x38, 4) DirtPlumeEffect[c];
     }
     {
         u32 c = o->capacity;

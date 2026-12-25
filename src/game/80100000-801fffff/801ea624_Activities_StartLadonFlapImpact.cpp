@@ -3,17 +3,14 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+extern "C" void *Activities_placement_new(int size, ActivitySlot *);    /* returns the slot */
+inline void *operator new(unsigned long size, ActivitySlot *slot) { return Activities_placement_new(size, slot); }
+struct Actaf_LadonFlapImpact { char data[0x10]; Actaf_LadonFlapImpact(Character *); };
 
-struct Character;
 
 extern "C" void Activities_Destroy(ActivitySlot *);
-extern "C" void *Activities_placement_new(int size, ActivitySlot *);
-extern "C" void *__ct__21Actaf_LadonFlapImpactFP9Character(void *, Character *);
 
 extern "C" void Activities_StartLadonFlapImpact(ActivitySlot *slot) {
     Activities_Destroy(slot);
-    void *state = Activities_placement_new(16, slot);
-    if (state) {
-        __ct__21Actaf_LadonFlapImpactFP9Character(state, slot->character);
-    }
+    new (slot) Actaf_LadonFlapImpact(slot->character);
 }

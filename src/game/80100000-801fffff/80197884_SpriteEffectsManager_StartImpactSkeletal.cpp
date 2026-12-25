@@ -1,6 +1,6 @@
 /* 80197884 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func SpriteEffectsManager_StartImpactSkeletal */
 //CPP
-#include "match/ctx.h"
+#include "match/effects_managers.h"
 
 typedef unsigned char u8;
 struct Color { u8 r, g, b; };
@@ -15,12 +15,11 @@ private:
 /* the constructor, 0x8019d1c0, called on the object made in place */
 extern "C" ImpactConfig *__ct__12ImpactConfigFRC5ColorRC5ShapeiRC4Vec4fff(ImpactConfig *, const Color &color, const Shape &shape, int kind, const Vec4 &place, float a, float b, float c);
 class ImpactPool { public: void Add(void *slot, const ImpactConfig &light); };
-struct SpriteEffectsManager { char p0[0x1f6c]; ImpactPool *lights; };
 static const Shape lightShape = { { 0, 0, 0, 4, 8, 0, 0, 0 } };
 /* standard placement new. Building the Light over the existing local is allowed by the ruling of 2026-12-19; without it the closest source is 88 to 94 % */
 inline void *operator new(unsigned long, void *p) { return p; }
 extern "C" void SpriteEffectsManager_StartImpactSkeletal(SpriteEffectsManager *actor, void *slot, const Color *color) {
-    ImpactPool *lights = actor->lights;
+    ImpactPool *lights = (ImpactPool *)actor->impact;
     if (lights) {
         ImpactConfig l;
         Color c = *color;

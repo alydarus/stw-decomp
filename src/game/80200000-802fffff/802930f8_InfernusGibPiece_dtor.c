@@ -25,7 +25,7 @@ static inline void Base1_destroy(Obj *o) {
     }
 }
 
-Obj *InfernusGibPiece_dtor(Obj *o, s16 del) {
+Obj *__dt__16InfernusGibPieceFv(Obj *o, s16 del) {
     if (o != NULL) {
         o->vtbl = D_8034256C;
         Base1_destroy(o);

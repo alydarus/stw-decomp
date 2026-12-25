@@ -8,9 +8,9 @@ struct V3 { float x, y, z; void Set(float a, float b, float c) { x = a; y = b; z
 struct Obj { char p0[0xc]; V3 pos; int x18; char p1c[4]; };
 struct M4 { float m[4][4]; };
 /* one pooled base in the DOL: objects at +0, matrices at +0x2000, row table at +0x6000 */
-static Obj D_803d8a28[0x100];
-static M4 D_803daa28[0x100];
-static float D_803dea28[3][4];
+Obj D_803d8a28[0x100];
+M4 D_803daa28[0x100];
+float D_803dea28[4][4];
 extern "C" {
 extern int D_80339670[3];
 void GXInitLightPos(M4 *, float, float, float);

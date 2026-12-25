@@ -3,8 +3,8 @@
  * hand (cleared after the shot). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 typedef unsigned char u8;
-typedef struct PlayerProgress { char p[8]; float flaming_arrows; } PlayerProgress;
 typedef struct { ActivityData base; } T;
 typedef struct { char p[0xa9]; u8 xa9; } G871c;
 extern G871c D_803a871c;
@@ -16,7 +16,7 @@ static inline void body(T *p, u8 f) {
     if (p->base.owner->loaded == 8) {
         u8 t = f;
         if (p->base.owner->progress != 0) {
-            { float z = 0.0f; if (p->base.owner->progress->flaming_arrows != z) t = 1; }
+            { float z = 0.0f; if (p->base.owner->progress->timers[TIMER_FLAMING_ARROWS] != z) t = 1; }
         }
         if (t) f = 1;
     }

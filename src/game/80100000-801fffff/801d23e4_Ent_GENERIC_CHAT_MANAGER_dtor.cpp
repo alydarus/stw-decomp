@@ -61,3 +61,23 @@ Ent_GENERIC_CHAT_MANAGER::~Ent_GENERIC_CHAT_MANAGER() {
     delete[] maleStart;
     delete[] maleEnd;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_GENERIC_CHAT_MANAGER, AT(Ent_GENERIC_CHAT_MANAGER, x14, Shared_Ent_GENERIC_CHAT_MANAGER, base.prev) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, x18, Shared_Ent_GENERIC_CHAT_MANAGER, base.next) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, x1c, Shared_Ent_GENERIC_CHAT_MANAGER, base.active) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, maleStart, Shared_Ent_GENERIC_CHAT_MANAGER, x28[0]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, maleEnd, Shared_Ent_GENERIC_CHAT_MANAGER, x28[1]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, femaleStart, Shared_Ent_GENERIC_CHAT_MANAGER, x28[2]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, femaleEnd, Shared_Ent_GENERIC_CHAT_MANAGER, x28[3]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, mixedStart, Shared_Ent_GENERIC_CHAT_MANAGER, x28[4]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, mixedEnd, Shared_Ent_GENERIC_CHAT_MANAGER, x28[5]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, maleLine, Shared_Ent_GENERIC_CHAT_MANAGER, x28[6]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, femaleLine, Shared_Ent_GENERIC_CHAT_MANAGER, x28[7]) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, maleCount, Shared_Ent_GENERIC_CHAT_MANAGER, x48) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, femaleCount, Shared_Ent_GENERIC_CHAT_MANAGER, x4c) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, mixedCount, Shared_Ent_GENERIC_CHAT_MANAGER, x50) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, maleLineCount, Shared_Ent_GENERIC_CHAT_MANAGER, x54) &&
+    AT(Ent_GENERIC_CHAT_MANAGER, femaleLineCount, Shared_Ent_GENERIC_CHAT_MANAGER, x58));

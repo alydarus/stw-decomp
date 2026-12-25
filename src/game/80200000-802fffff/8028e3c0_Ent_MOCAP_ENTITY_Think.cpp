@@ -95,7 +95,7 @@ struct B {
     char p4[0x10]; void *paths[4];
 };
 struct S { char p[0x14]; float priority; };
-struct G { float x0; float x4; float pad[30]; };
+struct G { float x0; float x4; float x8[3]; };
 struct T {
     char p[0x24]; unsigned actor_ids[4]; void *paths[4]; C *sound;
     unsigned char f7 : 1; unsigned char f6 : 1; unsigned char f5 : 1; unsigned char f4 : 1; unsigned char f3 : 1; unsigned char f2 : 1; unsigned char f1 : 1; unsigned char f0 : 1;

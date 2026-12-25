@@ -111,3 +111,19 @@ void Ent_BALLISTA3::Start() {
     Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, xe4), 0);
     Ent_BALLISTA3_UpdateLinkedEntity(this);
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_BALLISTA3, AT(Ent_BALLISTA3, x48, Shared_Ent_BALLISTA3, pos) && AT(Ent_BALLISTA3, x58, Shared_Ent_BALLISTA3, x58) &&
+    AT(Ent_BALLISTA3, x68, Shared_Ent_BALLISTA3, use_offset) && AT(Ent_BALLISTA3, xc4, Shared_Ent_BALLISTA3, shots_per_load) &&
+    AT(Ent_BALLISTA3, xd4, Shared_Ent_BALLISTA3, load_count) && AT(Ent_BALLISTA3, xe4, Shared_Ent_BALLISTA3, xe4) &&
+    AT(Ent_BALLISTA3, xe8, Shared_Ent_BALLISTA3, xe8) && AT(Ent_BALLISTA3, xf4, Shared_Ent_BALLISTA3, xf4) &&
+    AT(Ent_BALLISTA3, xf8, Shared_Ent_BALLISTA3, xf8) && AT(Ent_BALLISTA3, x10c, Shared_Ent_BALLISTA3, pitch) &&
+    AT(Ent_BALLISTA3, x110, Shared_Ent_BALLISTA3, yaw) && AT(Ent_BALLISTA3, x114, Shared_Ent_BALLISTA3, x114) &&
+    AT(Ent_BALLISTA3, x118, Shared_Ent_BALLISTA3, x118) && AT(Ent_BALLISTA3, x11c, Shared_Ent_BALLISTA3, x11c) &&
+    AT(Ent_BALLISTA3, x120, Shared_Ent_BALLISTA3, x120) && AT(Ent_BALLISTA3, x124, Shared_Ent_BALLISTA3, x124) &&
+    AT(Ent_BALLISTA3, x125, Shared_Ent_BALLISTA3, x125) && AT(Ent_BALLISTA3, x164, Shared_Ent_BALLISTA3, use_point) &&
+    AT(Ent_BALLISTA3, x1a0, Shared_Ent_BALLISTA3, shots_left) && AT(Ent_BALLISTA3, x1a4, Shared_Ent_BALLISTA3, loads_left) &&
+    AT(Ent_BALLISTA3, x1b0, Shared_Ent_BALLISTA3, on_display) && AT(Ent_BALLISTA3, x1b1, Shared_Ent_BALLISTA3, hidden) &&
+    AT(Ent_BALLISTA3, x1b4, Shared_Ent_BALLISTA3, body) && AT(Ent_BALLISTA3, x1b8, Shared_Ent_BALLISTA3, muzzle_index));

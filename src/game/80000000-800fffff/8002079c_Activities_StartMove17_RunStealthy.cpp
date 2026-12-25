@@ -4,13 +4,14 @@
 struct OwnV4 { float a, b, c, d; };
 struct B { int a, b, c; };
 struct T : B { virtual void d0(int); char pad[0x80 - 0x10]; Character *o; };
-extern "C" void __ct__12Act0e_MoveToFP9CharacteriiUcUcff(T *, Character *, int, int, int, int, float, float);
+inline void *operator new(unsigned long, void *place) { return place; }
+struct Act0e_MoveTo : Activity { Act0e_MoveTo(Character *, int, int, u8, u8, float, float); virtual ~Act0e_MoveTo(); };    /* constructor 0x80017e34 */
 extern "C" void fn_80022bb8(T *, int);
 extern "C" void Activities_StartMove17_RunStealthy(T *t, const OwnV4 &v, float x) {
     if (t) t->d0(1);
     Character *o = t->o;
     (*(OwnV4 *)&o->steer) = v;
     o->flags308.b2 = 1;
-    if (t) __ct__12Act0e_MoveToFP9CharacteriiUcUcff(t, t->o, 23, 24, 0, 1, x, 0.300000012f);
+    new (t) Act0e_MoveTo(t->o, 23, 24, 0, 1, x, 0.300000012f);
     fn_80022bb8(t, 0);
 }

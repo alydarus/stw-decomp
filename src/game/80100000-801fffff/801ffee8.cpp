@@ -27,6 +27,7 @@ static const char *const pre_[] = {
 };
 extern "C" char D_80337680[];
 extern "C" void *Memory_Alloc(u32, char *, const char *, int, int);
+extern "C++" inline void *operator new[](unsigned long size, char * heap, const char *file, int line, int align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void __ct__9ModelTintFv(void);
 inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4); }
@@ -44,7 +45,7 @@ struct D6 : VB { char p[8]; virtual void f(); D6() {} };
 struct D7 : VB { virtual void f(); D7() {} };
 struct D8 : VB { char p[40]; virtual void f(); D8() {} };
 struct D9 : VB { char p[4]; virtual void f(); D9() {} };
-static inline ModelTint *newarr(u32 c) { return (ModelTint *)__construct_new_array(Alloc(c * sizeof(ModelTint) + ARRAY_HEADER), (void *)__ct__9ModelTintFv, 0, 0x48, c); }
+static inline ModelTint *newarr(u32 c) { return (ModelTint *)new (D_80337680, "GC_HW2_Release_Prefix.h", 0x38, 4) ModelTint[c]; }
 struct P {
     u32 n; u32 m; int x8; ModelTint *p;
     P() : n(0xa0), m(0x3e), x8(0), p(0) {

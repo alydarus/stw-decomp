@@ -253,6 +253,8 @@ public:
 };
 
 class C80325140 : public C8032530c {
+public:
+    void *camera_data;    /* 0x20 written by 8017122c */
 };
 
 H16 sda_m6c10(0x7fff);

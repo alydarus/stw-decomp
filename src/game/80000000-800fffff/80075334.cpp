@@ -48,6 +48,10 @@ struct Obj {
     Child *x40;
     int x44, x48;
     int state;
+    void *names[0x20];    /* 0x50 the sections (80075044) */
+    int name_count;
+    int xd4;
+    int memory_at_startup;    /* 8007515c */
     void Reset()
     {
         if (state == 3 || state == 4 || state == 2) x40->v4();

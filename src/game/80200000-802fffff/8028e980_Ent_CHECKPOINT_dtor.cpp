@@ -36,3 +36,8 @@ Ent_CHECKPOINT::~Ent_CHECKPOINT() {
         effect = 0;
     }
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_CHECKPOINT, AT(Ent_CHECKPOINT, effect, Shared_Ent_CHECKPOINT, x30));

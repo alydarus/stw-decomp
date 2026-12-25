@@ -43,6 +43,7 @@ struct V4 {
 
 struct EntityManager {
     u8 x0[0x3f4c];
+    void *first_zone;    /* written by 80269868 */
     EntityManager();
     ~EntityManager();
 };

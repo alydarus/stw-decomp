@@ -5,6 +5,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 typedef struct 
 {
@@ -23,11 +24,6 @@ typedef struct Pl
   int *x0;
   int x4;
 } Pl;
-typedef struct PlayerProgress
-{
-  char p[0x2ec];
-  Pl **input;
-} PlayerProgress;
 #include "include/sound.h"
 struct Order
 {
@@ -92,7 +88,7 @@ extern "C" void Order_PrayAtShrine_Think(Order *a)
   }
   a->power_delay -= D_80360434[1];
   {
-    Pl *p = *a->owner->progress->input;
+    Pl *p = *(Pl **)a->owner->progress->input;
     u8 r;
     if (p->x4 >= 0) {
       int i = *p->x0;

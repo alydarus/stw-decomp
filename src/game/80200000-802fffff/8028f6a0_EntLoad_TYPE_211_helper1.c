@@ -22,3 +22,10 @@ void fn_8028f6a0(Ent_PLAYER_BLOCK *e, const Record211 *src) {
     e->f[5] = src->f[5];
     e->blocks_all = src->blocks_all;
 }
+
+/* this file keeps its own struct; these lines stop the build when the shared class changes */
+#include "match/as_ent_classes.h"
+#include "include/shared/as_shared.h"
+SAME_LAYOUT(Ent_PLAYER_BLOCK, AT(Ent_PLAYER_BLOCK, f[0], Shared_Ent_PLAYER_BLOCK, pos) &&
+    AT(Ent_PLAYER_BLOCK, f[4], Shared_Ent_PLAYER_BLOCK, use_radius) && AT(Ent_PLAYER_BLOCK, f[5], Shared_Ent_PLAYER_BLOCK, x50) &&
+    AT(Ent_PLAYER_BLOCK, blocks_all, Shared_Ent_PLAYER_BLOCK, blocks_all));

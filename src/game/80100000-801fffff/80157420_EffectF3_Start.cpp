@@ -80,9 +80,9 @@ struct SoundPlayer {
 extern "C" {
 extern Matrix camera_8044ac18;
 /* for each sound group: the least priority, the highest one so far, its player and its place */
-extern float groupPriority_803a9268[10];
-extern float groupHighest_803a9290[10];
-extern SoundPlayer *groupPlayer_803a910c[10];
+extern float groupPriority_803a9268[5];
+extern float groupHighest_803a9290[5];
+extern SoundPlayer *groupPlayer_803a910c[5];
 extern Vec4 groupPlace_803a90bc[5];
 extern Actor *sda_m6ca0;
 extern u8 sda_m6cf8[8];
