@@ -71,7 +71,9 @@ typedef struct Ent_CHARACTER_GROUP {
 typedef struct Ent_CHARACTER {      /* a spawn point */
     Entity entity;
     f32 pos[4];                     /* 0x14 */
-    u8 x24[0x40 - 0x24];
+    f32 start_pos[3], start_yaw;    /* 0x24 (80171e4c) */
+    int squad_id;                   /* 0x34 number of its SQUAD_MANAGER (802695ac) */
+    int x38, x3c;
     int reaction_codes[6];          /* 0x40 (80171e4c) */
     int reaction_params[6];
     u8 alliance_group;              /* 0x70 (8017315c) */
@@ -184,7 +186,9 @@ typedef struct Ent_ACT_ANIMATE {
     int limit;                      /* 0x5c times when counted, else seconds */
     u8 x60, x61, stop_on_leave, turn_first;    /* 0x62 (80033ff4), 0x63 (80033cf0) */
     f32 yaw;                        /* 0x64 (80269c4c) */
-    u8 x68[0x74 - 0x68];
+    int state;                      /* 0x68 (80033cf0) */
+    u32 count;
+    f32 time;
     int facing_entity_id;           /* 0x74 (80033ed8) */
 } Ent_ACT_ANIMATE;                  /* 0x78 bytes */
 
@@ -479,8 +483,8 @@ typedef struct Ent_FORMATION_AREA {
     u8 x34;
     f32 pos[4];                     /* 0x38 */
     f32 reach_a, reach_b, heading;  /* 0x48 (801efe60) */
-    int x54;
-    u8 x58;
+    int focus;                      /* 0x54 the entity it stands round (801efe60, 801efdb8) */
+    u8 formation_armed;
     u8 x59[0x9c - 0x59];
     f32 radius;                     /* 0x9c (801efe60) */
     int aim_mode, mode;
@@ -816,8 +820,8 @@ typedef struct Ent_VOICEOVER {
     int x34, x38, priority;
     f32 seconds, radius;            /* 0x40 (801d1640, 801d1834) */
     int sound, speaker;             /* 0x48 (801d1640) */
-    u8 x50[9];
-    u8 x59;
+    u32 frame, frames;              /* 0x50 (801d1834, 801d1bf0) */
+    u8 start_sound, in_range;       /* 0x58 */
 } Ent_VOICEOVER;                    /* 0x5c bytes */
 
 typedef struct Ent_GENERIC_CHAT_MANAGER {
