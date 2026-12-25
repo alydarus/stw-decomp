@@ -2,16 +2,13 @@
 /* FakeInt constructor 800f45c8 sets the base vtable at +0xc. Table 80322e8c overrides Set with 800f38e8. */
 #include "match/ctx.h"
 
-typedef struct FakeInt {
+struct FakeInt {
     char x0[0xc];
-    void *vtbl;
-} FakeInt;
-
-extern char D_80322E8C[];
-void __ct__7FakeIntFv(FakeInt *);
-
-FakeInt *__ct__14IntProgressiveFv(FakeInt *self) {
-    __ct__7FakeIntFv(self);
-    self->vtbl = D_80322E8C;
-    return self;
-}
+    FakeInt();
+    virtual void d0();
+};
+struct IntProgressive : FakeInt {    /* table 80322e8c */
+    IntProgressive();
+    virtual void d0();
+};
+IntProgressive::IntProgressive() {}

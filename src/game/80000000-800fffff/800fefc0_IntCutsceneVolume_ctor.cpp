@@ -2,16 +2,13 @@
 /* FakeInt constructor 800f45c8 sets the base vtable at +0xc. Table 80322ea4 overrides Set with 800f3870. */
 #include "match/ctx.h"
 
-typedef struct FakeInt {
+struct FakeInt {
     char x0[0xc];
-    void *vtbl;
-} FakeInt;
-
-extern char D_80322EA4[];
-void __ct__7FakeIntFv(FakeInt *);
-
-FakeInt *__ct__17IntCutsceneVolumeFv(FakeInt *self) {
-    __ct__7FakeIntFv(self);
-    self->vtbl = D_80322EA4;
-    return self;
-}
+    FakeInt();
+    virtual void d0();
+};
+struct IntCutsceneVolume : FakeInt {    /* table 80322ea4 */
+    IntCutsceneVolume();
+    virtual void d0();
+};
+IntCutsceneVolume::IntCutsceneVolume() {}
