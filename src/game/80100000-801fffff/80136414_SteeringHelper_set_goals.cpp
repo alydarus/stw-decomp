@@ -36,10 +36,12 @@ struct Chr {
     char p0[0x450];
     Mover mover;
 };
+} // namespace
 extern "C" {
 void TargetModule_request_no_target(void *cam);
 void Path_MoveTo(Mover *mover, const V4 *to, Character *f);
 }
+namespace {
 struct SteeringHelper {
     char p0[0x24];
     Chr *chr;

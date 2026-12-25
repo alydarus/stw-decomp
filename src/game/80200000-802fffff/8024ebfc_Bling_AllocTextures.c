@@ -29,7 +29,7 @@ extern char D_8033D7C0[];
 extern void *m62f0, *m62ec, *m62e8, *m62e4, *m62e0;
 extern u16 hh;
 typedef struct { char p[6]; u16 efbHeight; } RMode;
-extern RMode *gp;
+extern RMode *sda_m7ff8;
 u32 GXGetTexBufferSize(u16 w, u16 h, int fmt, int mip, u8 maxlod);
 void *Memory_Alloc(u32 size, char *heap, char *file, int line, int align);
 void GXInitTexObj(Tex *obj, void *img, u16 w, u16 h, int fmt, int s, int t, int mip);
@@ -40,7 +40,7 @@ void Bling_AllocTextures(void)
 {
     Gx *p = (Gx *)gx;
     u32 sz;
-    hh = gp->efbHeight;
+    hh = sda_m7ff8->efbHeight;
     sz = GXGetTexBufferSize(0x100, hh / 2, 4, 0, 0);
     m62f0 = Memory_Alloc(sz, D_8033D7C0, "gc_bling.cpp", 0x53, 0x20);
     GXInitTexObj(&p->t[0], m62f0, 0x100, hh / 2, 4, 0, 0, 0);

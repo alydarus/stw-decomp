@@ -96,8 +96,11 @@ struct Act_800aedc0 {
     H fx;
 };
 
+} // namespace
 extern "C" M44 D_8038cc50;
+namespace {
 
+} // namespace
 extern "C" {
 double atan2(double, double);
 f32 fabsf_ptr(f32 *);
@@ -111,6 +114,7 @@ void FxHandle_play(H *h, const V4 *pos);
 void Character_RumbleLong(Character *c);
 void Character_RumbleShort(Character *c);
 }
+namespace {
 
 #define TWO_PI 6.2831855f
 #define PI 3.1415927f

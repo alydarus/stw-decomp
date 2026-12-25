@@ -44,11 +44,13 @@ struct MsgSlot {
     int listeners;
 };
 
+} // namespace
 extern "C" {
 extern char D_802fab8c[];
 void Debug_Printf(const char *, ...);
 s32 fn_8007bb7c(void);
 }
+namespace {
 
 struct MsgRing {
     MsgSlot slot[10];
@@ -160,12 +162,14 @@ struct AttackTable {
     }
 };
 
+} // namespace
 extern "C" {
 AttackTable *AttackTable_get(Character *c);
 void Activities_StartNpcAttack(void *activity, Character *target, AnimId attack);
 void Activities_StartAttackFull(void *activity, const f32 *point, Character *target, AnimId attack, u16 flags, int uninterruptible);
 void TargetModule_mark_attack_started(TargetModule *n, u8 flag);
 }
+namespace {
 
 } // namespace
 
