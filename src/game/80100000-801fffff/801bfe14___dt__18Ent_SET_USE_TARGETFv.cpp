@@ -1,5 +1,5 @@
 /* __dt__18Ent_SET_USE_TARGETFv @ 801bfe14  EXACT GC/2.7 -O4,s (dtor-fam) - worker B; polished by gama20000 (AI-generated: GPT-6.3 Astra) */
-/* GC 801bf0b4 forwards the EntityInterface pointer in r4 to 80067038. Slot +0x34 takes EntityInterface *. */
+/* GC 801bf0b4 forwards the EntityInterface pointer in r4 to 80067038. Slot +0x34 passes one word on, here an entity. */
 /* GC 8006901c names type 21 ET_SET_USE_TARGET. 80067ad0 case 21 uses 8026a3e8, which installs
    8032fc7c (OnDisable 801beff0, f34 801bf0a8, destructor 801bfe14). */
 //CPP
@@ -21,7 +21,7 @@ struct Ent_SET_USE_TARGET : TriggerArea {
     virtual void OnEnable(int); /* 0x801befd0 */
     virtual void OnDisable(int); /* 0x801beff0 */
     virtual void reset(int); /* 0x801bf068 */
-    virtual void minus(EntityInterface *who); /* 0x801bf0a8 */
+    virtual void minus(int); /* 0x801bf0a8 */
     virtual ~Ent_SET_USE_TARGET();
 };
 Ent_SET_USE_TARGET::~Ent_SET_USE_TARGET() {}

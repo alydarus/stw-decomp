@@ -49,10 +49,10 @@ struct Ballista3 {
     void *attachedPlayer;
 };
 
-extern "C" void TriggerArea_ResetState(Ballista3 *);
+extern "C" void ResetState__11TriggerAreaFv(Ballista3 *);
 
 extern "C" void Stop__13Ent_BALLISTA3Fv(Ballista3 *ballista) {
-    TriggerArea_ResetState(ballista);
+    ResetState__11TriggerAreaFv(ballista);
     ballista->child->v35();
     ballista->child->occupant = 0;
     ballista->attachedPlayer = 0;

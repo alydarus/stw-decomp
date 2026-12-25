@@ -13,7 +13,7 @@ typedef struct Ent_SET_USE_TARGET {
 void Entity_remove_from_update_list(Ent_SET_USE_TARGET *);
 void reset__11TriggerAreaFi(Ent_SET_USE_TARGET *);
 
-void fn_801bf068(Ent_SET_USE_TARGET *target) {
+void reset__18Ent_SET_USE_TARGETFi(Ent_SET_USE_TARGET *target) {
     reset__11TriggerAreaFi(target);
     target->state = 0;
     target->victim = 0;

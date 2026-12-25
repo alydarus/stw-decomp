@@ -73,7 +73,7 @@ void Entity_remove_from_update_list(BloodGush *o);
 u8 fn_80066434(BloodGush *o);
 }
 
-extern "C" void Ent_SET_USE_TARGET_Think(BloodGush *o)
+extern "C" void Think__18Ent_SET_USE_TARGETFv(BloodGush *o)
 {
     Game *g = &D_8035b330;
     u8 again;

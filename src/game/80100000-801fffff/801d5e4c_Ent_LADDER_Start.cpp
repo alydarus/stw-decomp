@@ -39,13 +39,13 @@ struct Squad {
     char pb5[0xcc - 0xb5]; int side;
 };
 
-extern "C" void TriggerArea_ResetState(Squad *s);
+extern "C" void ResetState__11TriggerAreaFv(Squad *s);
 extern "C" void Ent_LADDER_set_open(Squad *s, s32 arg1);
 
 extern "C" void Ent_LADDER_Start(Squad *s)
 {
     Entry e;
-    TriggerArea_ResetState(s);
+    ResetState__11TriggerAreaFv(s);
     Ent_LADDER_set_open(s, s->lock_state);
     s->flagsb4.m80 = 0;
     s->side = 0;

@@ -13,7 +13,7 @@ struct Ent_SET_USE_TARGET {
 extern char D_8035B330[];
 extern "C" u8 fn_80066434(Ent_SET_USE_TARGET *);
 extern "C" EntityInterface *EntityManager_get_entity_mapped(char *, int);
-u8 Ent_SET_USE_TARGET_CanUse(Ent_SET_USE_TARGET *p, void *a) {
+extern "C" u8 CanUse__18Ent_SET_USE_TARGETFPv(Ent_SET_USE_TARGET *p, void *a) {
     u8 r = 0;
     if (fn_80066434(p) != 0) {
         if (EntityManager_get_entity_mapped(D_8035B330, p->x4)->CanUse(a) != 0) {

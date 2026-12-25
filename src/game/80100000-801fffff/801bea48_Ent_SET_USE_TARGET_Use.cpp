@@ -62,7 +62,7 @@ extern "C" void fn_80066840(void *);
 struct O {
     char p[0x78]; int key_rule; char q[4]; int refused_target; char r[0x9c - 0x84]; TT *user; unsigned state; float start; char s[4]; u8 without_shot; 
 };
-extern "C" void Ent_SET_USE_TARGET_Use(O *o, VO *a, u8 b) {
+extern "C" void Use__18Ent_SET_USE_TARGETFP15EntityInterfaceUc(O *o, VO *a, u8 b) {
     TT *t;
     if (o->state != 0 || !fn_80066434(o)) return;
     t = a->g();

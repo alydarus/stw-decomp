@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK OnEnable__11TriggerAreaFi(void *);
 
-void fn_801befd0(void *trigger) {
+void OnEnable__18Ent_SET_USE_TARGETFi(void *trigger) {
     OnEnable__11TriggerAreaFi(trigger);
 }

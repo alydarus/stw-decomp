@@ -70,7 +70,7 @@ extern "C" void Entity_set_enabled(void *, int);
 /* counter: counts activations (+0x1c) up to the count of the object +0x24 (its virtual 58) or +0x18; at the end
  * fires and then by mode +0x20 switches off (0), restarts (1) or stays (2) */
 struct Ent_CAPACITOR { char x0[0x18]; unsigned limit; unsigned count; int mode; unsigned limit_entity; };
-void Ent_CAPACITOR_Trigger(Ent_CAPACITOR *p, Entity *who) {
+extern "C" void Trigger__13Ent_CAPACITORFP15EntityInterface(Ent_CAPACITOR *p, Entity *who) {
     if ((unsigned char)Entity_is_enabled(p) != 0) {
         unsigned n;
         unsigned cur;

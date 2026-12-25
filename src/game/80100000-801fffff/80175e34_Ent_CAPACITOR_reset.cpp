@@ -10,7 +10,7 @@ extern "C" {
 M2C_UNK Entity_set_enabled(char **, s32);
 s32 Entity_is_start_enabled(char **);
 
-void Ent_CAPACITOR_reset(char **arg0) {
+void reset__13Ent_CAPACITORFi(char **arg0) {
     ((VT *)arg0)->v2();
     Entity_set_enabled(arg0, Entity_is_start_enabled(arg0));
 }

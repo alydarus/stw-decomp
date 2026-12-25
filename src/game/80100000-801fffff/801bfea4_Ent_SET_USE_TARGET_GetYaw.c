@@ -7,6 +7,6 @@ typedef struct {
     f32 heading;
 } Object_801bfea4;
 
-f32 Ent_SET_USE_TARGET_GetYaw(Object_801bfea4 *p) {
+f32 GetYaw__18Ent_SET_USE_TARGETFv(Object_801bfea4 *p) {
     return p->heading;
 }

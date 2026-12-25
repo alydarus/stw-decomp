@@ -6,7 +6,7 @@ typedef struct { char p0[0x84]; void *text; char p88[0x9c - 0x88]; struct Charac
 void Character_SetUseObject(struct Character *, Ent_SET_USE_TARGET *, void *);
 void Character_ClearUseObject(struct Character *);
 
-void Ent_SET_USE_TARGET_OnCharacterCross(Ent_SET_USE_TARGET *e, struct Character *c, u8 enabled) {
+void OnCharacterCross__18Ent_SET_USE_TARGETFP9CharacterUc(Ent_SET_USE_TARGET *e, struct Character *c, u8 enabled) {
     if (c != NULL) {
         if (enabled != 0) {
             Character_SetUseObject(c, e, e->text);

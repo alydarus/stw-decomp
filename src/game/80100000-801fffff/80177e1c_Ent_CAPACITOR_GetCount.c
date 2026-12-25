@@ -7,6 +7,6 @@ typedef struct {
     int count;
 } Object_80177e1c;
 
-int Ent_CAPACITOR_GetCount(Object_80177e1c *p) {
+int GetCounterValue__13Ent_CAPACITORFv(Object_80177e1c *p) {
     return p->count;
 }

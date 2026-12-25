@@ -2,6 +2,6 @@
    In the class table at 0x8032d2e0. */
 typedef struct { char p0[0x18]; int limit; } Object;
 
-void Ent_CAPACITOR_limit_up(Object *o) {
+void limit_up__13Ent_CAPACITORFi(Object *o) {
     o->limit++;
 }

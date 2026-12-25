@@ -2,6 +2,6 @@
    In the class table at 0x8032fd28. */
 #include "match/ctx.h"
 
-f32 Ent_SET_USE_TARGET_GetUseRadius(void) {
+f32 GetUseRadius__18Ent_SET_USE_TARGETFv(void) {
     return 0.1f;
 }

@@ -7,6 +7,6 @@ typedef struct {
     int pos;
 } Object_801bfe9c;
 
-void *Ent_SET_USE_TARGET_GetPosition(Object_801bfe9c *p) {
+void *GetPosition__18Ent_SET_USE_TARGETFv(Object_801bfe9c *p) {
     return &p->pos;
 }

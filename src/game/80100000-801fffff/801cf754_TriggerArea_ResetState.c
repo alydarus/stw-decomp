@@ -8,7 +8,7 @@ typedef struct {
     s32 enabledFrame;
 } Trigger;
 
-void TriggerArea_ResetState(Trigger *trigger) {
+void ResetState__11TriggerAreaFv(Trigger *trigger) {
     trigger->count = 0;
     trigger->enabledFrame = 0;
 }
