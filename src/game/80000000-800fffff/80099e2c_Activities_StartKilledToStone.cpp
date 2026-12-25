@@ -5,15 +5,13 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
-
-struct Character;
-extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void *Activities_placement_new(int size, ActivitySlot *);    /* returns the slot */
+inline void *operator new(unsigned long size, ActivitySlot *slot) { return Activities_placement_new(size, slot); }
+struct Act90_KilledToStone { char data[0x24]; Act90_KilledToStone(Character *); };
+
+extern "C" void Activities_Destroy(ActivitySlot *);
 extern "C" void fn_80022bb8(ActivitySlot *, int);
-extern "C" void *__ct__19Act90_KilledToStoneFP9Character(void *, Character *);
 extern "C" void Activities_StartKilledToStone(ActivitySlot *slot) {
     Activities_Destroy(slot);
-    void *state = Activities_placement_new(36, slot);
-    if (state) __ct__19Act90_KilledToStoneFP9Character(state, slot->character);
-    fn_80022bb8(slot, 1);
+    new (slot) Act90_KilledToStone(slot->character);fn_80022bb8(slot, 1);
 }

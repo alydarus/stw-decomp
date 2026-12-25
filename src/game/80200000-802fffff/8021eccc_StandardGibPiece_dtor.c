@@ -7,7 +7,7 @@
 
 extern const char D_803399E4[];
 
-StaticModel *StandardGibPiece_dtor(StaticModel *self, s16 flags) {
+StaticModel *__dt__16StandardGibPieceFv(StaticModel *self, s16 flags) {
     if (self != NULL) {
         self->vtbl = D_803399E4;
         Entry_800640a4_dtor(self);

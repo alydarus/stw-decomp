@@ -2,6 +2,7 @@
 //CPP
 #include "match/gib.h"
 #include "match/new_array.h"
+struct GigantesGibPiece;
 
 enum { PIECES = 13 };
 extern char D_80340790[];
@@ -10,9 +11,11 @@ extern G g_x;
 extern "C" void __destroy_new_array(void *, void *);
 extern "C" void *__construct_new_array(void *, void *, void *, int, int);
 extern "C" void *Memory_Alloc(int, const char *, const char *, int, int);
+struct GigantesGibPiece { char data[sizeof(BodyGibPiece)]; GigantesGibPiece(); ~GigantesGibPiece(); };
+extern "C++" inline void *operator new[](unsigned long size, const char * heap, const char *file, int line, int align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 extern "C" GibModel *Table_get_word(void *, int);
 extern "C" void __ct__16GigantesGibPieceFv(void);
-extern "C" void GigantesGibPiece_dtor(void);
+extern "C" void __dt__16GigantesGibPieceFv(void);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030ffc0
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {
@@ -26,10 +29,10 @@ extern "C" void GigantesGib_Init(BodyGib *o, int a) {
     int i;
     o->x4 = a;
     if (o->pieces) {
-        __destroy_new_array(o->pieces, (void *)GigantesGibPiece_dtor);
+        __destroy_new_array(o->pieces, (void *)__dt__16GigantesGibPieceFv);
         o->pieces = 0;
     }
-    o->pieces = (BodyGibPiece *)__construct_new_array(Memory_Alloc(PIECES * sizeof(BodyGibPiece) + ARRAY_HEADER, D_80340790, "GC_HW2_Release_Prefix.h", 0x38, 4), (void *)__ct__16GigantesGibPieceFv, (void *)GigantesGibPiece_dtor, sizeof(BodyGibPiece), PIECES);
+    o->pieces = (BodyGibPiece *)new (D_80340790, "GC_HW2_Release_Prefix.h", 0x38, 4) GigantesGibPiece[PIECES];
     for (i = 0; i < PIECES; i++) {
         GibModel *model = Table_get_word(g_x.f18, 0x41);
         o->pieces[i].model = *model;

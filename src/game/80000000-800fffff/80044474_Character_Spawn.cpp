@@ -298,11 +298,8 @@ void PowerState_set_owner(PowerState *p, Character *c);
 void reset__10PowerStateFv(PowerState *p);
 void PowerState_clear_rage(PowerState *p);
 void Plasma_InitMedusaHair(void *o, Character *c);
-CharacterOrderState *__ct__13Order_DefaultFv(void *p);
 CombatManager *CombatManager_ctor(void *p);
 void CombatManager_Init(CombatManager *m, Character *c);
-Order_8002a6b0 *__ct__11PlayerInputFv(void *p);
-CharacterOrderState *__ct__14Order_ReactionFPv(void *p, Character *c);
 void Character_CreateDeathOrder(Character *c);
 void fn_8001e79c(Activity *a, int frames);
 void ActorAnimView_RestartClip0(void *anim);
@@ -361,6 +358,10 @@ inline void *ModulePool::alloc(int size)
     }
     return p;
 }
+inline void *operator new(unsigned long size, ModulePool &pool) { return pool.alloc(size); }
+struct Order_Default { char data[0x60]; Order_Default(); };
+struct PlayerInput { char data[0xe0]; PlayerInput(); };
+struct Order_Reaction { char data[0x70]; Order_Reaction(void *character); };
 
 inline void Character::start_queue()
 {
@@ -522,8 +523,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     if (char_type == CT_MEDUSA) Plasma_InitMedusaHair(D_803d6c24 + 0xea0, this);
     f23a.f80 = char_type == CT_ROMAN_ZOMBIE_WARRIOR;
     if (!order_idle) {
-        CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x60);
-        if (o) o = __ct__13Order_DefaultFv(o);
+        CharacterOrderState *o = (CharacterOrderState *)new (modules) Order_Default;
         order_idle = o;
     }
     order_idle->owner = this;
@@ -537,8 +537,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     }
     if (char_type == CT_THE_SPARTAN) {
         if (!input_order) {
-            Order_8002a6b0 *o = (Order_8002a6b0 *)modules.alloc(0xe0);
-            if (o) o = __ct__11PlayerInputFv(o);
+            Order_8002a6b0 *o = (Order_8002a6b0 *)new (modules) PlayerInput;
             input_order = o;
         }
         input_order->owner = this;
@@ -546,8 +545,7 @@ void Character::Spawn(Class_v8032c0f4 *from, const Init *data, const void *saved
     }
     if (health.stats->combat_module_set) {
         if (!reaction_table) {
-            CharacterOrderState *o = (CharacterOrderState *)modules.alloc(0x70);
-            if (o) o = __ct__14Order_ReactionFPv(o, this);
+            CharacterOrderState *o = (CharacterOrderState *)new (modules) Order_Reaction(this);
             reaction_table = o;
         }
         reaction_table->ResetState();

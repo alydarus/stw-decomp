@@ -4,19 +4,15 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+extern "C" void *Activities_placement_new(int size, ActivitySlot *);    /* returns the slot */
+inline void *operator new(unsigned long size, ActivitySlot *slot) { return Activities_placement_new(size, slot); }
+struct Acta3_HydraBreath { char data[0x30]; Acta3_HydraBreath(Character *); };
 
-struct Character;
 
 extern "C" void Activities_Destroy(ActivitySlot *);
-extern "C" void *Activities_placement_new(int size, ActivitySlot *);
-extern "C" void __ct__17Acta3_HydraBreathFP9Character(void *, struct Character *);
 
 extern "C" void Activities_StartHydraBreath(ActivitySlot *slot)
 {
-    void *state;
 
     Activities_Destroy(slot);
-    state = Activities_placement_new(48, slot);
-    if (state)
-        __ct__17Acta3_HydraBreathFP9Character(state, slot->character);
-}
+    new (slot) Acta3_HydraBreath(slot->character);}

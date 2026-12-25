@@ -3,7 +3,7 @@
  * "ET_SPAWNER". */
 //CPP
 #include "match/ctx.h"
-#include "match/ent_classes.h"
+#include "match/as_ent_classes.h"
 
 struct S { int a, b, c, d, e, f, g; };
 struct Q {
@@ -89,8 +89,9 @@ extern float sda_m8000;
 extern char D_8033e328[];
 int __cvt_fp2unsigned(float);
 void *Memory_Alloc(int, char *, const char *, int, int);
-Q *__ct__13RefillSpawnerFv(void *);
-Q *__ct__11Ent_SPAWNERFv(void *);
+extern "C++" inline void *operator new(unsigned long size, char * heap, const char * file, int line, int align) { return Memory_Alloc(size, heap, file, line, align); }
+struct RefillSpawner : Shared_RefillSpawner { RefillSpawner(); };
+struct Ent_SPAWNER : Shared_Ent_SPAWNER { Ent_SPAWNER(); };
 extern "C" Q *fn_80269904(O *o, P **pp);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x8030daf8
@@ -120,14 +121,12 @@ extern "C" Q *fn_80269904(O *o, P **pp) {
     q = 0;
     switch (t) {
     case 0: {
-        void *m = Memory_Alloc(sizeof(RefillSpawner), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        if (m) m = __ct__13RefillSpawnerFv(m);
+        void *m = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) RefillSpawner;
         q = (Q *)m;
         break;
     }
     case 1: {
-        void *m = Memory_Alloc(sizeof(Ent_SPAWNER), D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4);
-        if (m) m = __ct__11Ent_SPAWNERFv(m);
+        void *m = new (D_8033e328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_SPAWNER;
         q = (Q *)m;
         break;
     }

@@ -1,10 +1,9 @@
 /* GrabModule_ctor @ 8018c4e8  EXACT GC/2.7 -O4,s -str pool - alydarus (AI-generated); polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 /* GC 8018dda4 constructs Rider at +0x44. Ballista::~Ballista passes the same member to 8018dec0 at 8018c498-4a8. */
 struct CombatManager; struct Character; struct TargetModule; struct SteeringHelper;
-struct Rider { char data[0xb4]; };
+struct Rider { char data[0xb4]; Rider(Character *); };    /* constructor 8018dda4 */
 
 extern "C" { void GrabModule_ClearVictim_a_callback(); void GrabModule_ClearVictim_b_callback(); void GrabModule_RunState_callback(); void GrabModule_Evaluate_callback();
-void __ct__5RiderFP9Character(Rider *, Character *);
 void GrabModule_InitLimits(void *);
 extern char D_8031CCF0[]; }
 typedef void (*FP)();
@@ -16,8 +15,7 @@ struct GrabModule : B_8031ccf0 {
     Rider rider;
     int mf8;
     GrabModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d); virtual ~GrabModule(); };
-GrabModule::GrabModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d) {
-    __ct__5RiderFP9Character(&rider, b);
+GrabModule::GrabModule(CombatManager *a, Character *b, TargetModule *c, SteeringHelper *d) : B_8031ccf0(a, b, c, d), rider(b) {
     mf8 = 0;
     GrabModule_InitLimits(this);
 }
