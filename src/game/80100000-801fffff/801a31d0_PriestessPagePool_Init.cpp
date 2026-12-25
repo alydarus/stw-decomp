@@ -6,6 +6,7 @@
 // The catalogue also uses init__1OFUs at 80243918. This entry uses its address for external linkage.
 // GC 801a3238/4c supplies the allocation label at D_80300d30 + 0x180, as in 801a3474.
 #include "match/ctx.h"
+#include "match/new_array.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/Runtime/Inc/MWCPlusLib.h"
 
 extern "C" const char D_8032ea10[];
@@ -29,7 +30,7 @@ struct EntryArray {
     Entry *p;
     void set(u32 n) {
         if (p) { __destroy_new_array(p, (void *)__dt__10SpritePageFv); p = 0; }
-        if (n) p = (Entry *)__construct_new_array(Alloc(n * 8 + 0x10), (void *)__ct__10SpritePageFv, (void *)__dt__10SpritePageFv, 8, n);
+        if (n) p = (Entry *)__construct_new_array(Alloc(n * sizeof(Entry) + ARRAY_HEADER), (void *)__ct__10SpritePageFv, (void *)__dt__10SpritePageFv, sizeof(Entry), n);
     }
 };
 struct ByteArray {

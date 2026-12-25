@@ -2,8 +2,9 @@
  * Rewritten from its structural twins 801fe014 (src/game/80100000-801fffff/801fe014_SparkEffects_init.c) and 802887c8
  * (src/game/80200000-802fffff/802887c8_PowerdustPool_Init.c), in the earlier public revision e42a817.
  * Evidence: every Memory_Alloc call here passes the prefix-header name at D_8030e940 + 0x17a and line 0x38, i.e. one
- * allocation helper expanded at each site (alloc_8027d904); the release-and-clear sequence for x4c and xc is the same
+ * allocation helper expanded at each site (alloc_8027d904); the release-and-clear sequence for pages (+0x4c) and active (+0xc) is the same
  * expression twice, and recurs in the ~30 sibling initialisers that call NeedList_Add. */
+/* page_count, pages: as in the pool of the sparks (801fe014). */
 #include "match/sprite_store.h"
 
 typedef struct { char p0[0x54]; } LadonDecayEffect;
@@ -15,8 +16,8 @@ typedef struct {
     LadonDecayEffect **active;
     SpriteStore store;
     SpriteSheet sheet;
-    u32 pages;
-    void **x4c;
+    u32 page_count;
+    void **pages;
 } LadonDecayPool;
 
 extern const SheetUse D_8047f668;
@@ -85,11 +86,11 @@ void LadonDecayPool_Init(LadonDecayPool *o, u16 key, const SpriteSheetList *cfg)
     Fill__11SpriteStoreFRC8NeedList(&o->store, &m);
     o->count = 0;
     o->capacity = key;
-    o->pages = o->capacity;
-    n3 = o->pages;
-    FREE_80268D78(o->x4c);
+    o->page_count = o->capacity;
+    n3 = o->page_count;
+    FREE_80268D78(o->pages);
     if (n3)
-        o->x4c = alloc_8027d904(n3 * sizeof(void *));
+        o->pages = alloc_8027d904(n3 * sizeof(void *));
     n = o->capacity;
     if (o->items) {
         __destroy_new_array(o->items, LadonDecayEffect_dtor);

@@ -1,6 +1,7 @@
 /* 801a802c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ParticleEmitter_SaveState */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 
 /* Packs the live slots of a particle emitter (the P of 801a6fe8, its caller) into two new arrays, times and positions,
@@ -80,9 +81,9 @@ S34 ParticleEmitter_SaveState(P *p)
     b = p->cur;
     h = p->pause_left;
     c = p->emitted;
-    time = (Slot *)__construct_new_array(Alloc(n * 4 + 0x10), (void *)ParticleTime_ctor, (void *)ParticleTime_dtor, 4, n);
+    time = (Slot *)__construct_new_array(Alloc(n * sizeof(Slot) + ARRAY_HEADER), (void *)ParticleTime_ctor, (void *)ParticleTime_dtor, sizeof(Slot), n);
     m = p->live;
-    pos = (V4 *)__construct_new_array(Alloc(m * 16 + 0x10), (void *)__ct__4Vec4Fv, 0, 0x10, m);
+    pos = (V4 *)__construct_new_array(Alloc(m * sizeof(V4) + ARRAY_HEADER), (void *)__ct__4Vec4Fv, 0, sizeof(V4), m);
 
     cnt = p->live;
     k = 0;

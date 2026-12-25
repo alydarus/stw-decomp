@@ -1,6 +1,7 @@
 /* 80214aa4 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MagicDusts_Init */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 typedef unsigned int u32;
 static const char *const pre_[] = {
@@ -58,7 +59,7 @@ extern "C" void MagicDusts_Init(Dust *d, int n) {
         __destroy_new_array(d->x8, (void *)MagicDust_dtor);
         d->x8 = 0;
     }
-    if (k) d->x8 = (P *)__construct_new_array(Alloc(k * 0x34 + 0x10), (void *)MagicDust_ctor, (void *)MagicDust_dtor, 0x34, k);
+    if (k) d->x8 = (P *)__construct_new_array(Alloc(k * sizeof(P) + ARRAY_HEADER), (void *)MagicDust_ctor, (void *)MagicDust_dtor, sizeof(P), k);
     k = d->n;
     if (d->xc) {
         Memory_Free(d->xc);

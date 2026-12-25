@@ -1,6 +1,7 @@
 /* 80199d18 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Add__8NeedListFRC1E */
 //CPP
 #include "match/ctx.h"
+#include "match/new_array.h"
 
 typedef unsigned int u32;
 static const char *const pre_[] = {
@@ -31,7 +32,7 @@ extern "C" void *__construct_new_array(void *, void *, void *, u32, u32);
 extern "C" void SpriteNeed_ctor(void);
 inline void *Alloc(u32 s) { return Memory_Alloc(s, D_8032e8f8, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct E { u32 key; int val; };
-static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * 8 + 0x10), (void *)SpriteNeed_ctor, 0, 8, c); }
+static inline E *newarr(u32 c) { return (E *)__construct_new_array(Alloc(c * sizeof(E) + ARRAY_HEADER), (void *)SpriteNeed_ctor, 0, sizeof(E), c); }
 static inline void delarr(E *p) { if (p) Memory_Free((char *)p - 0x10); }
 static inline E *mk(u32 c) { E *p = 0; if (c) p = newarr(c); return p; }
 struct NeedList { int n; E *d;

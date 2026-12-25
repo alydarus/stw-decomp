@@ -1,15 +1,17 @@
 /* 8019d778 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ImpactEffect_Init */
+/* count .. texture as in 8019d990; first_page, last_page: the page (+4 of a sprite, 801c3bc8) of the first and the last sprite; index: 8019d244 numbers the effects of the pool; fade_*: the three
+ * numbers of DistanceFade_Update (strength, square of the far and of the near distance, as in 801c3d84). */
 /* ORIGINAL READS UNSET VALUE: f31 at 8019d85c: nothing in the function sets it before the read (a fourth component left out). */
 #include "match/ctx.h"
 typedef unsigned short u16;
 typedef unsigned int u32;
 typedef struct { char p[0x18]; char *x18; char q[0x20 - 0x1c]; } T;
 typedef struct { char p[8]; T *x8; } B;
-typedef struct { char p[0x14]; u16 h14; } C;
-typedef struct { char p[4]; u16 h4; } H;
+typedef struct { char p[0x14]; u16 key; } C;
+typedef struct { char p[4]; u16 page; } H;
 typedef struct {
-    char p[0x28]; int x28; int x2c; int x30; char p34[0x44 - 0x34]; int x44; u16 h48[16]; char p68[0x368 - 0x68]; H *x368[16]; B *x3a8;
-    float x3ac, x3b0, x3b4, x3b8, x3bc, x3c0, x3c4, x3c8, x3cc, x3d0, x3d4; C *x3d8;
+    char p[0x28]; int first_page; int last_page; int index; char p34[0x44 - 0x34]; int count; u16 handles[16]; char p68[0x368 - 0x68]; H *sprites[16]; B *pool;
+    float corner_x, corner_y, corner_z, corner_w, size_x, size_y, size_z, x3c8, fade_strength, fade_far_sq, fade_near_sq; C *texture;
 } O;
 typedef struct { float x, y, z; } V3;
 extern u32 SpriteStore_AllocSprite(B *, int);
@@ -19,29 +21,29 @@ void ImpactEffect_Init(O *o, int a, B *b, C *c) {
     float u;
     float dd[4];
     V3 *v = (V3 *)dd;
-    o->x30 = a;
-    o->x3d8 = c;
-    o->x3a8 = b;
-    o->x44 = 0x10;
-    h = o->x3d8->h14;
+    o->index = a;
+    o->texture = c;
+    o->pool = b;
+    o->count = 0x10;
+    h = o->texture->key;
     for (i = 0; i < 16; i++) {
-        u32 r = SpriteStore_AllocSprite(o->x3a8, h);
-        o->h48[i] = r;
-        o->x368[i] = (H *)(o->x3a8->x8[(r & 0xffff) >> 16].x18 + (r & 0xffff) * 8);
+        u32 r = SpriteStore_AllocSprite(o->pool, h);
+        o->handles[i] = r;
+        o->sprites[i] = (H *)(o->pool->x8[(r & 0xffff) >> 16].x18 + (r & 0xffff) * 8);
     }
-    o->x28 = o->x368[0]->h4;
-    o->x2c = o->x368[--i]->h4;
+    o->first_page = o->sprites[0]->page;
+    o->last_page = o->sprites[--i]->page;
     v->z = 40000.0f;
     v->y = 48400.0f;
     v->x = 1.0f;
-    o->x3cc = v->x;
-    o->x3d0 = v->y;
-    o->x3d4 = v->z;
-    o->x3ac = 0.0f;
-    o->x3b0 = 0.0f;
-    o->x3b4 = 0.0f;
-    o->x3b8 = u;
-    o->x3bc = 0.0f;
-    o->x3c0 = 0.0f;
-    o->x3c4 = 0.0f;
+    o->fade_strength = v->x;
+    o->fade_far_sq = v->y;
+    o->fade_near_sq = v->z;
+    o->corner_x = 0.0f;
+    o->corner_y = 0.0f;
+    o->corner_z = 0.0f;
+    o->corner_w = u;
+    o->size_x = 0.0f;
+    o->size_y = 0.0f;
+    o->size_z = 0.0f;
 }
