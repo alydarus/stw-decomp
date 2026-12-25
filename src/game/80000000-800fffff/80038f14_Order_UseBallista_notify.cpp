@@ -26,7 +26,7 @@ struct Order_UseBallista : Order_803145bc_fields, Interface_80312664 {
     virtual int target_uid();                        /* 0x8003a354 */
     virtual int picks_target();                        /* 0x8003a34c */
     virtual ~Order_UseBallista();               /* 0x8003a2ac */
-    virtual int GetWaitTime();                     /* 0x800371f0 */
+    virtual void ResetState();                     /* 0x800371f0 */
     virtual void Think();                    /* 0x80036f3c */
     virtual void OnEnter(EntityInterface *);   /* 0x80037208 */
     virtual void OnLeave(EntityInterface *, CharacterOrder *);    /* 0x800372ec */

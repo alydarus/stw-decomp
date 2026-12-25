@@ -7,7 +7,7 @@
 struct CyclopsKind : CharacterKind {
     Character *character;    /* only one at a time */
     virtual void Remove(Character *);    /* +4c 0x80095ca8 */
-    virtual void vf50(Character *);    /* +50 0x80095cb4 */
+    virtual void AddExisting(Character *);    /* +50 0x80095cb4 */
     virtual void DrawShadow();    /* +58 0x800959ac */
     virtual void vf5c();    /* +5c 0x800959b0 */
     virtual void vf64();    /* +64 0x80098a18 */
@@ -20,7 +20,7 @@ struct CyclopsKind : CharacterKind {
 void CyclopsKind::Remove(Character *c) {
     character = 0;
 }    /* 0x80095ca8 */
-void CyclopsKind::vf50(Character *c) {
+void CyclopsKind::AddExisting(Character *c) {
     if (character == 0) character = c;
 }    /* 0x80095cb4 */
 void CyclopsKind::DrawShadow() {}    /* 0x800959ac */

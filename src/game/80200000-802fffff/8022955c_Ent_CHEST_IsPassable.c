@@ -2,4 +2,4 @@
 /* Virtual function: +0x150 of the class table 8033a7a4. */
 #include "match/ctx.h"
 typedef struct { char p0[0xfc]; int state; } Ent_CHEST;
-int Ent_CHEST_IsPassable(Ent_CHEST *self) { return self->state == 6; }
+int IsPassable__9Ent_CHESTFv(Ent_CHEST *self) { return self->state == 6; }

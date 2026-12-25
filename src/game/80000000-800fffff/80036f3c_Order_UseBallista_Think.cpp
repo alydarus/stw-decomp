@@ -117,7 +117,7 @@ struct GrabState {
 };
 
 
-extern "C" void Order_UseBallista_Think(GrabState *g)
+extern "C" void Think__17Order_UseBallistaFv(GrabState *g)
 {
     switch (g->state) {
     case 1: {

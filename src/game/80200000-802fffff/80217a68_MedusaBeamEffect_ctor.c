@@ -6,7 +6,7 @@ typedef struct M { int x0; int x4; void *vt; u8 c[4]; u8 flag; char p11[3]; Mat 
 typedef struct MX { M m; char px[8]; } MX;
 typedef struct O { char p0[0x50]; M a, b; MX c, d; char lights[0x20]; char glows[0x568 - 0x1d0]; char ground_rings[0x398]; } O;
 extern char D_80316cc4[], D_80316cd0[], D_80339918[], D_80339924[];
-extern char MedusaBeamLight_ctor[], __ct__14MedusaBeamGlowFv[], __dt__14MedusaBeamGlowFv[], __ct__20MedusaBeamGroundRingFv[], MedusaBeamGroundRing_dtor[];
+extern char MedusaBeamLight_ctor[], __ct__14MedusaBeamGlowFv[], __dt__14MedusaBeamGlowFv[], __ct__20MedusaBeamGroundRingFv[], __dt__20MedusaBeamGroundRingFv[];
 extern signed char sda_m7939;
 extern Mat D_8034c0fc;
 extern void __construct_array(void *, void *, void *, int, int);
@@ -37,6 +37,6 @@ O *__ct__16MedusaBeamEffectFv(O *o) {
     o->d.m.vt = D_80339924;
     __construct_array(o->lights, MedusaBeamLight_ctor, 0, 8, 4);
     __construct_array(o->glows, __ct__14MedusaBeamGlowFv, __dt__14MedusaBeamGlowFv, 0x5c, 10);
-    __construct_array(o->ground_rings, __ct__20MedusaBeamGroundRingFv, MedusaBeamGroundRing_dtor, 0x5c, 10);
+    __construct_array(o->ground_rings, __ct__20MedusaBeamGroundRingFv, __dt__20MedusaBeamGroundRingFv, 0x5c, 10);
     return o;
 }

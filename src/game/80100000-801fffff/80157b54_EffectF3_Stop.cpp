@@ -12,12 +12,12 @@ struct Vec4;
 /* one effect of a named sound; the effects of a sound are chained (see 0x8018383c) */
 struct Effect {    /* vtable 0x803250D4 */
     virtual ~Effect();
-    virtual void *vc();
-    virtual void v10();
-    virtual void v14(const Vec4 &pos, void *owner);
-    virtual void v18(const Vec4 &pos);
+    virtual void *GetEntry();
+    virtual void StartVariant();
+    virtual void Start(const Vec4 &pos, void *owner);
+    virtual void Update(const Vec4 &pos);
     virtual void Stop();
-    virtual u8 v20();
+    virtual u8 IsLooped();
     virtual u8 IsPlaying();
     Effect *next;
 };
@@ -31,6 +31,10 @@ static inline u32 PlayingIndex(u32 group) { return D_803a9240[group]; }
 struct EffectF3 : Effect {    /* vtable 0x8032500C */
     SoundRecord *entry;
     u8 requested;    /* set at 0x80157420 */
+    virtual void *GetEntry();                               /* 0x80157cc0 */
+    virtual void Start(const Vec4 &pos, void *owner);       /* EffectF3_Start */
+    virtual void Update(const Vec4 &pos);                   /* EffectF3_Update */
+    virtual u8 IsLooped();                                  /* 0x80157bf8 */
     void Stop();
 };
 void EffectF3::Stop() {

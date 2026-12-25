@@ -9,12 +9,12 @@ struct Vec4;
 /* one effect of a named sound; the effects of a sound are chained and the first one speaks for all (see 0x8018383c) */
 struct Effect {    /* vtable 0x803250D4 */
     virtual ~Effect();
-    virtual void vc();
-    virtual void v10();
+    virtual void GetEntry();
+    virtual void StartVariant();
     virtual void Start(const Vec4 &pos, void *owner);
     virtual void Update(const Vec4 &pos);
     virtual void Stop();
-    virtual u8 v20();
+    virtual u8 IsLooped();
     virtual u8 IsPlaying();
     Effect *next;
 };

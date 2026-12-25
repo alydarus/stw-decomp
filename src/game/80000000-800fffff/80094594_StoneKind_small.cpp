@@ -9,7 +9,7 @@ struct StoneKind : CharacterKind {
     CharacterList list;
     virtual void Add(Character *);    /* +48 0x80094594 */
     virtual void Remove(Character *);    /* +4c 0x80094598 */
-    virtual void vf50(Character *);    /* +50 0x80094604 */
+    virtual void AddExisting(Character *);    /* +50 0x80094604 */
     virtual void vf5c();    /* +5c 0x800947f4 */
     virtual void vf64();    /* +64 0x80098a28 */
     virtual ~StoneKind();    /* +44 0x800943bc */
@@ -22,7 +22,7 @@ void StoneKind::Add(Character *) {}    /* 0x80094594 */
 void StoneKind::Remove(Character *c) {
     list.Unlink(c);
 }    /* 0x80094598 */
-void StoneKind::vf50(Character *c) {
+void StoneKind::AddExisting(Character *c) {
     list.Append(c);
 }    /* 0x80094604 */
 void StoneKind::vf5c() {}    /* 0x800947f4 */

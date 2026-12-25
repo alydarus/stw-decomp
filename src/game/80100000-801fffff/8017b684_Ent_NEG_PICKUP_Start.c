@@ -3,7 +3,7 @@
 void Entity_set_enabled(void *, int);
 void fn_80066840(void *);
 
-void Ent_NEG_PICKUP_Start(void *arg0) {
+void Start__14Ent_NEG_PICKUPFv(void *arg0) {
     Entity_set_enabled(arg0, 1);
     fn_80066840(arg0);
 }

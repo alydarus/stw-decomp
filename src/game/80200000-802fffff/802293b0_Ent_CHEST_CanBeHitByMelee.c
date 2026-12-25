@@ -2,7 +2,7 @@
 #include "match/ent_chest.h"
 u8 HittableObject_IsAlive(Ent_CHEST *);
 
-s32 Ent_CHEST_CanBeHitByMelee(Ent_CHEST *self) {
+s32 CanBeHitByMelee__9Ent_CHESTFv(Ent_CHEST *self) {
     s32 can = 0;
     if (HittableObject_IsAlive(self) != 0 && self->state == 0) {
         can = 1;

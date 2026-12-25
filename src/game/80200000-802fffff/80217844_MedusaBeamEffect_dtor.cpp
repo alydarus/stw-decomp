@@ -20,9 +20,9 @@ struct MedusaBeamGroundRing : StaticModelInstance {
     virtual ~MedusaBeamGroundRing() {}
 };
 /* vtable 0x80339924 */
-struct Model_80339924 : StaticModelInstance {
+struct MedusaBeamCharacterRing : StaticModelInstance {
     char p54[0x5c - 0x54];
-    virtual ~Model_80339924() {}
+    virtual ~MedusaBeamCharacterRing() {}
 };
 /* vtable 0x8033990c, destructor 0x80217990 */
 struct MedusaBeamGlow : StaticModelInstance {
@@ -36,7 +36,7 @@ struct MedusaBeamEffect {
     char p0[0x50];
     StaticModelInstance x50, xa4;
     MedusaBeamGroundRing xf8;
-    Model_80339924 x154;
+    MedusaBeamCharacterRing x154;
     char x1b0[0x1d0 - 0x1b0];
     Slots_8033990C x1d0;
     Slots_80339918 x568;

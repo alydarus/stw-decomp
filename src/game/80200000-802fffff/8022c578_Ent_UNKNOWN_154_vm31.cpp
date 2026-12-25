@@ -1,6 +1,7 @@
 /* 8022c578 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func __dt__18Ent_FLAMMABLE_AREAFv */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_base.h"
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
@@ -8,14 +9,8 @@ inline void operator delete(void *p) { Memory_Free(p); }
 typedef unsigned char u8;
 typedef unsigned short u16;
 /* vtable 0x80316cf0; unnamed virtual functions are called by their table offset */
-struct EntityInterface {
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
+struct EntityInterface : EntityBase {
+    virtual int vm2();    /* +08 800666a4 */
     virtual ~EntityInterface() {
         x8 = 0;
         parent = 0;
@@ -35,9 +30,9 @@ struct UpdateListEntity : EntityInterface {
 /* vtable 0x803301e8 */
 struct TriggerArea : UpdateListEntity {
     char p20[0x6c - 0x20];
-    virtual void f1C();    /* 0x801cfbc4 */
-    virtual void OnEnable();    /* 0x801cfc08 */
-    virtual void f30();    /* 0x801cfc4c */
+    virtual void OnMasterEnable();    /* 0x801cfbc4 */
+    virtual void OnEnable(int);    /* 0x801cfc08 */
+    virtual void reset(int);    /* 0x801cfc4c */
     virtual ~TriggerArea() {}
 };
 extern "C" {
@@ -67,13 +62,13 @@ static inline void Destroy(Path *p) {
 /* vtable 0x8033b2c4 */
 struct Ent_FLAMMABLE_AREA : TriggerArea {
     Path *path;
-    virtual void f10();    /* 0x8022c9f0 */
-    virtual void f14();    /* 0x8022cbcc */
+    virtual void Start();    /* 0x8022c9f0 */
+    virtual void Stop();    /* 0x8022cbcc */
     virtual void Trigger(EntityInterface *who);    /* 0x8022cca8 */
-    virtual void f1C();    /* 0x8022d004 */
-    virtual void f20();    /* 0x8022d054 */
-    virtual void OnEnable();    /* 0x8022d080 */
-    virtual void OnDisable();    /* 0x8022d178 */
+    virtual void OnMasterEnable();    /* 0x8022d004 */
+    virtual void OnMasterDisable();    /* 0x8022d054 */
+    virtual void OnEnable(int);    /* 0x8022d080 */
+    virtual void OnDisable(int);    /* 0x8022d178 */
     virtual ~Ent_FLAMMABLE_AREA();
 };
 Ent_FLAMMABLE_AREA::~Ent_FLAMMABLE_AREA() {

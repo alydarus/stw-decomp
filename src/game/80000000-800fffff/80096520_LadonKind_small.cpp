@@ -8,7 +8,7 @@ struct LadonKind : CharacterKind {
     char p54[0x448];
     Character *character;    /* only one at a time */
     virtual void Remove(Character *);    /* +4c 0x800968e0 */
-    virtual void vf50(Character *);    /* +50 0x800968ec */
+    virtual void AddExisting(Character *);    /* +50 0x800968ec */
     virtual void DrawShadow();    /* +58 0x80096520 */
     virtual void vf5c();    /* +5c 0x80096524 */
     virtual void vf64();    /* +64 0x80098a10 */
@@ -21,7 +21,7 @@ struct LadonKind : CharacterKind {
 void LadonKind::Remove(Character *c) {
     character = 0;
 }    /* 0x800968e0 */
-void LadonKind::vf50(Character *c) {
+void LadonKind::AddExisting(Character *c) {
     if (character == 0) character = c;
 }    /* 0x800968ec */
 void LadonKind::DrawShadow() {}    /* 0x80096520 */

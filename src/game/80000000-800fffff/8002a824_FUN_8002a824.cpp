@@ -10,6 +10,7 @@ struct Bits { u8 b7 : 1, b6 : 1, b5 : 1, b4 : 1, b3 : 1, b2 : 1, b1 : 1, b0 : 1;
 struct Character;
 /* the body that a link points to */
 #include "include/sound.h"
+#include "include/shared/entity_base.h"
 extern "C" u8 fn_80264810(SoundVoice *);
 static inline u8 IsAlive(FxHandle *h) {
     u8 alive;
@@ -27,14 +28,8 @@ static inline u8 IsAlive(FxHandle *h) {
 }
 extern "C" void FxHandle_stop(FxHandle *);     /* stops it */
 /* vtable 80316cf0 */
-struct EntityInterface {
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
+struct EntityInterface : EntityBase {
+    virtual int vm2();    /* +08 800666a4 */
     virtual ~EntityInterface() {
         x8 = 0;
         xc = 0;

@@ -5,7 +5,7 @@
 typedef struct { char p0[0x1c]; u32 flags; } Data;
 typedef struct { char p0[0xc]; Data *data; } Object;
 
-u8 EffectE7_IsLooped(Object *o) {
+u8 IsLooped__8EffectE7Fv(Object *o) {
     Data *d = o->data;
     if (d) return d->flags >> 8 & 1;
     return 0;

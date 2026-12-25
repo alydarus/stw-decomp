@@ -15,7 +15,7 @@ extern "C" void CharacterKind_GetScale(SingleCharacterKind *, int, f32 *);
 extern "C" void WeaponTrails_SetCharacterColour(void *, Character *, int);
 extern "C" char D_803a912c[];
 extern "C" void QueueSet_AddCharacter(void *, Character *);
-extern "C" void SingleCharacterKind_Add(SingleCharacterKind *o, Character *c) {
+extern "C" void Add__19SingleCharacterKindFP9Character(SingleCharacterKind *o, Character *c) {
     f32 scale[3];
     if (o->character && o->character->flags233.b3) {
         ActiveCharacters_ReleaseCorpse(D_80358f58, o->character);

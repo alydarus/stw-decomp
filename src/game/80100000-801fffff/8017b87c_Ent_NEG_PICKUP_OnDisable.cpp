@@ -11,7 +11,7 @@ struct VT {
     virtual int v6();
 };
 extern "C" {
-void Ent_NEG_PICKUP_OnDisable(char **arg0) {
+void OnDisable__14Ent_NEG_PICKUPFi(char **arg0) {
     ((VT *)arg0)->v6();
 }
 

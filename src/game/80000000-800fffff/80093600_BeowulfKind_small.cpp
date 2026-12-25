@@ -9,7 +9,7 @@ struct BeowulfKind : CharacterKind {
     virtual ~BeowulfKind();    /* +44 0x80093974 */
     virtual void Add(Character *);    /* +48 0x80093aa4 */
     virtual void Remove(Character *);    /* +4c 0x80093ac4 */
-    virtual void vf50(Character *);    /* +50 0x80093ae4 */
+    virtual void AddExisting(Character *);    /* +50 0x80093ae4 */
     virtual void Draw();    /* +54 0x80093398 */
     virtual void DrawShadow();    /* +58 0x800935e0 */
     virtual void UpdateAll();    /* +60 0x800932f4 */

@@ -80,7 +80,7 @@ extern "C" void SoundStreams_Stop(u32);
 static inline V4 campos(const M *m) { return V4(m->x, m->y, m->z); }
 
 static inline int get_id(SoundRecord *x) { int r = x->index; return r; }
-extern "C" void EffectF3_Update(T *t, V4 *__restrict pos)
+extern "C" void Update__8EffectF3FRC4Vec4(T *t, V4 *__restrict pos)
 {
     SoundRecord *x = t->x8;
     u32 k = x->group;

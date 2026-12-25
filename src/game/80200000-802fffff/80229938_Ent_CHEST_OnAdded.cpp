@@ -34,7 +34,7 @@ static inline s32 call_8021d4f4(const V4 &p, int n, int b)
     return WorldSparks_Start(sda_m69c0 + 0x1f8, p, n, b, 0, V4(0.0f, 0.0f, 0.0f));
 }
 
-extern "C" void Ent_CHEST_OnAdded(O_80229938 *o)
+extern "C" void OnAdded__9Ent_CHESTFv(O_80229938 *o)
 {
     if (Ent_CHEST_IsTrapped(o)) {
         o->sparks = call_8021d4f4(o->pos + V4(0.0f, 1.0f, 0.0f), 0xc, -1);

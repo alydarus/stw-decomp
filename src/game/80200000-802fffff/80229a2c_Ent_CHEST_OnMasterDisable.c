@@ -3,7 +3,7 @@
 M2C_UNK Entity_remove_from_update_list(void *);
 M2C_UNK Ent_CHEST_ApplyState(void *);
 
-void Ent_CHEST_OnMasterDisable(void *arg0) {
+void OnMasterDisable__9Ent_CHESTFv(void *arg0) {
     Entity_remove_from_update_list(arg0);
     Ent_CHEST_ApplyState(arg0);
 }

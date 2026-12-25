@@ -3,18 +3,13 @@
 /* GC 8018f428 installs 8032e4c4 and uses "entity_classes_ballista.cpp" (8032e4a8). 8006901c names type 0x9c ET_BALLISTA3. 8018f598 reinstalls that table and deletes the child at +0x194. */
 //CPP
 #include "match/ctx.h"
+#include "include/shared/entity_base.h"
 
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-struct EntityInterface {    /* vtable 0x80316CF0; unnamed virtual functions are called by their table offset */
-    virtual void f08(); virtual void f0C(); virtual void f10(); virtual void f14();
-    virtual void Trigger(EntityInterface *who); virtual void f1C(); virtual void f20(); virtual void OnEnable();
-    virtual void OnDisable(); virtual void f2C(); virtual void f30(); virtual void f34(); virtual void f38();
-    virtual void f3C(); virtual void f40(); virtual void f44(); virtual void f48(); virtual void f4C();
-    virtual void f50(); virtual void f54(); virtual void f58(); virtual void f5C(); virtual void f60();
-    virtual void f64(); virtual void f68(); virtual void f6C(); virtual void f70(); virtual void f74();
-    virtual void f78();
+struct EntityInterface : EntityBase {    /* vtable 0x80316CF0 */
+    virtual int vm2();    /* +08 800666a4 */
     virtual ~EntityInterface() { x8 = 0; parent = 0; }    /* 0x8003ae8c */
     u16 target_id, uid;
     int x8;
@@ -36,17 +31,17 @@ struct TriggerArea : UpdateListEntity {    /* vtable 0x803301E8 */
     int condition;
     int x34[4];
     virtual ~TriggerArea() {}
-    virtual void f1C(); /* 0x801cfbc4 */ virtual void OnEnable(); /* 0x801cfc08 */
-    virtual void f30(); /* 0x801cfc4c */
+    virtual void OnMasterEnable(); /* 0x801cfbc4 */ virtual void OnEnable(int); /* 0x801cfc08 */
+    virtual void reset(int); /* 0x801cfc4c */
 };
 struct Ent_BALLISTA3 : TriggerArea {    /* vtable 0x8032E4C4 */
     char p44[0x150];
     EntityInterface *child;
     virtual ~Ent_BALLISTA3();
-    virtual void f10(); /* 0x8018f9b0 */ virtual void f14(); /* 0x8018fc90 */
-    virtual void Trigger(EntityInterface *who); /* 0x8018fce0 */ virtual void f1C(); /* 0x80190034 */
-    virtual void f20(); /* 0x80190068 */ virtual void OnEnable(); /* 0x80190088 */
-    virtual void OnDisable(); /* 0x801900bc */
+    virtual void Start(); /* 0x8018f9b0 */ virtual void Stop(); /* 0x8018fc90 */
+    virtual void Trigger(EntityInterface *who); /* 0x8018fce0 */ virtual void OnMasterEnable(); /* 0x80190034 */
+    virtual void OnMasterDisable(); /* 0x80190068 */ virtual void OnEnable(int); /* 0x80190088 */
+    virtual void OnDisable(int); /* 0x801900bc */
 };
 Ent_BALLISTA3::~Ent_BALLISTA3() {
     delete child;

@@ -45,9 +45,9 @@ struct Entity_80339744 : EntityInterface {
     virtual void f20(); /* 0x80211638 */ virtual void OnEnable(); /* 0x8021163c */ virtual void OnDisable(); /* 0x80211640 */
 };
 /* vtable 0x80339868 */
-struct Model_80339868 : StaticModelInstance {
+struct DeathfogFlashModel : StaticModelInstance {
     char p54[0x60 - 0x54];
-    virtual ~Model_80339868() {}
+    virtual ~DeathfogFlashModel() {}
 };
 /* vtable 0x80339738, destructor 0x80211144 */
 struct DeathfogModel : StaticModelInstance {
@@ -60,7 +60,7 @@ struct Models20 { DeathfogModel model[20]; };
 struct Deathfog {
     char p0[0x14];
     Entity_80339744 entity;
-    Model_80339868 x64, xc4;
+    DeathfogFlashModel x64, xc4;
     Models4 x124;
     Models20 x384, xf64;
     ~Deathfog();

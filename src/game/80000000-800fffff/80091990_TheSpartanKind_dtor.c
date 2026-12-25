@@ -14,7 +14,7 @@ extern void __dt__12MorphTargetsFv(void *, int);
 extern void __destroy_arr(void *, void *, int, int);
 extern void __dt__19StaticModelInstanceFv(void);
 extern void __dt__8ModelSetFv(void);
-TheSpartanKind *TheSpartanKind_dtor(TheSpartanKind *o, short f) {
+TheSpartanKind *__dt__14TheSpartanKindFv(TheSpartanKind *o, short f) {
     if (o != 0) {
         void *p;
         int **q;

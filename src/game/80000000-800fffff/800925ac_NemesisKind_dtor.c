@@ -73,7 +73,7 @@ extern void __dt__8SkeletonFv(void *, int);      /* ~Skeleton */
 extern void Release__11TextureFileFv(TextureFile *);
 extern void __dt__14SharedTexturesFv(TextureFile *, int);
 
-NemesisKind *NemesisKind_dtor(NemesisKind *kind, short release) {
+NemesisKind *__dt__11NemesisKindFv(NemesisKind *kind, short release) {
     SkinMesh *shadow, *second;
     if (kind != 0) {
         SetVtable(&kind->base, D_8031b6b0);

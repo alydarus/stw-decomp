@@ -10,6 +10,6 @@ typedef struct CrassusKind CrassusKind;
 
 void Remove__19SingleCharacterKindFP9Character(CrassusKind *kind, Character *c);
 
-void CrassusKind_Remove(CrassusKind *kind, Character *c) {
+void Remove__11CrassusKindFP9Character(CrassusKind *kind, Character *c) {
     Remove__19SingleCharacterKindFP9Character(kind, c);
 }

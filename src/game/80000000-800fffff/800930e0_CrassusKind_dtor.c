@@ -74,7 +74,7 @@ extern void __dt__13CharacterMeshFv(SkinMesh *, int);  /* its destructor */
 extern void Memory_Free(void *);           /* operator delete */
 extern void __dt__19SingleCharacterKindFv(SingleCharacterKind *, int);    /* ~SingleCharacterKind */
 
-CrassusKind *CrassusKind_dtor(CrassusKind *kind, short release) {
+CrassusKind *__dt__11CrassusKindFv(CrassusKind *kind, short release) {
     SkinMesh *sword_shadow, *sword_second, *shield_shadow, *shield_second;
     if (kind != 0) {
         SetVtable(&kind->single.base, D_8031b648);

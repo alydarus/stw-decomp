@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 /* saves one byte of state: *room is the space left in the buffer */
 typedef struct { char p0[0xfc]; int state; } Ent_CHEST;
-u8 *Ent_CHEST_Save(Ent_CHEST *self, u8 *buf, int *room) {
+u8 *Save__9Ent_CHESTFPUcPi(Ent_CHEST *self, u8 *buf, int *room) {
     *room -= 1;
     *buf = self->state;
     return buf + 1;

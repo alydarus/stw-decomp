@@ -5,7 +5,7 @@ extern void *sda13_m69c0;
 void Ent_CHEST_SetState(Ent_CHEST *, int *state);
 void EffectsManager_StartWoodBreak(void *, V4 *);
 
-void Ent_CHEST_TakeDamage(Ent_CHEST *self) {
+void TakeDamage__9Ent_CHESTFv(Ent_CHEST *self) {
     if (self->health != 0) {
         self->health = 0;
         Ent_CHEST_SetState(self, &sda13_m7c58);

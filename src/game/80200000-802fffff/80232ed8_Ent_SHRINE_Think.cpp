@@ -59,7 +59,7 @@ static inline int rnd(f32 f) {
     if (f >= 0.0f) return (int)(f + 0.5f);
     return (int)(f - 0.5f);
 }
-extern "C" void Ent_SHRINE_Think(O *o) {
+extern "C" void Think__10Ent_SHRINEFv(O *o) {
     bool nr = true;
     bool act = o->effect != -1;
     V4 p;

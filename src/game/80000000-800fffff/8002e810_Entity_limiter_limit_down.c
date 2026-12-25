@@ -52,6 +52,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_limiter_limit_down(void *entity, int arg) {
+void limiter_limit_down__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".limiter_limit_down", arg);
 }

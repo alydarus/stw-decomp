@@ -42,6 +42,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_pf_off(void *entity, int arg) {
+void pf_off__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".pf_off", arg);
 }

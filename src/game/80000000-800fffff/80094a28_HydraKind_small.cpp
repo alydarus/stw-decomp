@@ -7,7 +7,7 @@
 struct HydraKind : CharacterKind {
     CharacterList list;
     virtual void Remove(Character *);    /* +4c 0x80094e64 */
-    virtual void vf50(Character *);    /* +50 0x80094ed0 */
+    virtual void AddExisting(Character *);    /* +50 0x80094ed0 */
     virtual void DrawShadow();    /* +58 0x80094a28 */
     virtual void vf5c();    /* +5c 0x80094a34 */
     virtual void vf64();    /* +64 0x80098a24 */
@@ -20,7 +20,7 @@ struct HydraKind : CharacterKind {
 void HydraKind::Remove(Character *c) {
     list.Unlink(c);
 }    /* 0x80094e64 */
-void HydraKind::vf50(Character *c) {
+void HydraKind::AddExisting(Character *c) {
     list.Append(c);
 }    /* 0x80094ed0 */
 void HydraKind::DrawShadow() {

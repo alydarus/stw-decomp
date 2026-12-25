@@ -16,11 +16,12 @@ struct Act27_PowerAttackCentered : PowerAttackCenteredBase {
     int x10, x14;
     H h;
     void StopEffects();
-    ~Act27_PowerAttackCentered() {
-        PowerState_leave_rage_mode(o->c0);
-        o->f5d0.a3 = 0;
-        StopEffects();
-        if (h.ok()) h.p->f5d0.a3 = 0;
-    }
+    virtual ~Act27_PowerAttackCentered();
+    void operator delete(void *) {}    /* activities lie in a slot of the character, nothing is freed */
 };
-extern "C" Act27_PowerAttackCentered *Act27_PowerAttackCentered_dtor(Act27_PowerAttackCentered *p) { p->Act27_PowerAttackCentered::~Act27_PowerAttackCentered(); return p; }
+Act27_PowerAttackCentered::~Act27_PowerAttackCentered() {
+    PowerState_leave_rage_mode(o->c0);
+    o->f5d0.a3 = 0;
+    StopEffects();
+    if (h.ok()) h.p->f5d0.a3 = 0;
+}

@@ -34,7 +34,7 @@ struct Order {
     f32 pull_back;
     f32 weight;
 };
-extern "C" void Order_UseBallista_OnEnter(Order *o, Order *from) {
+extern "C" void OnEnter__17Order_UseBallistaFP15EntityInterface(Order *o, Order *from) {
     int i;
     int offHalf;
     int offWord;

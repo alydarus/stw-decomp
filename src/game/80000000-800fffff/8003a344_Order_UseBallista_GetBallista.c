@@ -7,6 +7,6 @@ typedef struct {
     struct Ent_BALLISTA3 *ballista;
 } Object_8003a344;
 
-struct Ent_BALLISTA3 *Order_UseBallista_GetBallista(Object_8003a344 *p) {
+struct Ent_BALLISTA3 *GetBallista__17Order_UseBallistaFv(Object_8003a344 *p) {
     return p->ballista;
 }

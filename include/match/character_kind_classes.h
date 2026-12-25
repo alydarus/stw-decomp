@@ -63,7 +63,7 @@ struct CharacterKind : SkeletonTable, KindInterface1, KindInterface2, KindInterf
     virtual ~CharacterKind();
     virtual void Add(Character *) = 0;       /* +48 */
     virtual void Remove(Character *) = 0;    /* +4c */
-    virtual void vf50(Character *) = 0;      /* +50 */
+    virtual void AddExisting(Character *) = 0;      /* +50 */
 };
 
 #endif

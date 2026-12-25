@@ -2,6 +2,6 @@
 #include "match/ctx.h"
 M2C_UNK Entity_remove_from_update_list(void *);
 
-void Ent_AUTO_PICKUP_GENERATOR_OnDisable(void *e) {
+void OnDisable__25Ent_AUTO_PICKUP_GENERATORFi(void *e) {
     Entity_remove_from_update_list(e);
 }

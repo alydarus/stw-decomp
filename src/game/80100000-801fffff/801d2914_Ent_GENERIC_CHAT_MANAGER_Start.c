@@ -16,7 +16,7 @@ typedef struct {
 
 extern void fn_80066840(Ent_GENERIC_CHAT_MANAGER *chat);
 
-void Ent_GENERIC_CHAT_MANAGER_Start(Ent_GENERIC_CHAT_MANAGER *chat) {
+void Start__24Ent_GENERIC_CHAT_MANAGERFv(Ent_GENERIC_CHAT_MANAGER *chat) {
     chat->state = 0;
     chat->start_pending = 0;
     fn_80066840(chat);

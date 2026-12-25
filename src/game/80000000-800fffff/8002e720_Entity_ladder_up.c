@@ -47,6 +47,6 @@ static const char *const pre_802df928[] = {
 };
 
 void Entity_LogEvent(void *, const char *, int);
-void Entity_ladder_up(void *entity, int arg) {
+void ladder_up__10EntityBaseFi(void *entity, int arg) {
     Entity_LogEvent(entity, ".ladder_up", arg);
 }

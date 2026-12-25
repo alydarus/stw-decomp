@@ -3,7 +3,7 @@
 /* class table 0x8031cd00 */
 struct Module {
     virtual ~Module() {}
-    virtual void v1();                 /* 0x800e7e94, empty */
+    virtual void OnBattleModeChanged();                 /* 0x800e7e94, empty */
     void operator delete(void *) {}    /* the DOL has no delete test: the module lies in the character */
 };
 /* class table 0x8031ccf0 */
@@ -14,7 +14,7 @@ struct CombatModule : Module {
 struct TacticalModule : CombatModule {
     char p4[0x90];
     virtual ~TacticalModule() {}
-    virtual void v1();                 /* 0x801369f4 */
+    virtual void OnBattleModeChanged();                 /* 0x801369f4 */
 };
 /* something that is called once a frame; all of them hang on one list (0x80164588 walks the list) */
 struct FrameTask {

@@ -26,7 +26,7 @@ struct Entity_8033A7A4 {
 
 u8 Ent_CHEST_IsTrapped(struct Entity_8033A7A4 *);
 
-void Ent_CHEST_OnRemoved(struct Entity_8033A7A4 *entity) {
+void OnRemoved__9Ent_CHESTFv(struct Entity_8033A7A4 *entity) {
     if (Ent_CHEST_IsTrapped(entity)) {
         WorldSparks_Stop(&sda13_m69c0->effects, &entity->effectIndex);
     }

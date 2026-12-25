@@ -10,9 +10,9 @@ struct R { virtual void d0(); virtual void d1(); virtual void d2(); virtual void
 struct E { char p[8]; R *x8; char pc[0x54 - 0xc]; u8 visible; u8 moving; char p56[0xa4 - 0x56]; };
 struct F { char p[0x65]; u8 x65; char p66[0x68 - 0x66]; };
 struct G { char p[0x170]; F *x170; };
-struct Entity;
+struct EntityInterface;
 struct Ent_BALLISTA3 {
-    void Trigger(Entity *);
+    void Trigger(EntityInterface *);
     char p[0x48];
     V3 pos;
     char p54[0xe4 - 0x54];
@@ -40,7 +40,7 @@ extern "C" void Entity_remove_from_update_list(Ent_BALLISTA3 *);
 extern "C" void *EntityManager_get_entity_mapped(D *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void Ent_BALLISTA3_UpdateLinkedEntity(Ent_BALLISTA3 *);
-void Ent_BALLISTA3::Trigger(Entity *) {
+void Ent_BALLISTA3::Trigger(EntityInterface *) {
     V3 t;
     if (hidden) return;
     SoundSystem_PlayAt(0xb, &pos, 0);

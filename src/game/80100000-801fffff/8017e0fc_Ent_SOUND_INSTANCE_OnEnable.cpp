@@ -16,7 +16,7 @@ u8 fn_80066434(Toggled *);
 void fn_80066840(Toggled *);
 void Entity_remove_from_update_list(Toggled *);
 }
-extern "C" void Ent_SOUND_INSTANCE_OnEnable(Toggled *p) {
+extern "C" void OnEnable__18Ent_SOUND_INSTANCEFi(Toggled *p) {
     if (fn_80066434(p) != 0) {
         if (!p->a1) {
             p->a1 = 1;

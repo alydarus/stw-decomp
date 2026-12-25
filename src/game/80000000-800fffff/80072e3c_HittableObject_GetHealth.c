@@ -7,6 +7,6 @@ typedef struct {
     int health;
 } Object_80072e3c;
 
-int HittableObject_GetHealth(Object_80072e3c *p) {
+int GetHealth__14HittableObjectFv(Object_80072e3c *p) {
     return p->health;
 }
