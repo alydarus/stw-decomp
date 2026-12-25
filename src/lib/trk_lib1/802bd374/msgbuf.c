@@ -16,26 +16,6 @@ void TRKSetBufferUsed(MessageBuffer* msg, BOOL state)
  * @note Address: 0x800BC054
  * @note Size: 0x74
  */
-void* TRKGetBuffer(int idx)
-{
-	MessageBuffer* buf = nullptr;
-	if (idx >= 0 && idx < 3) {
-		buf = &gTRKMsgBufs[idx];
-	}
-
-	return buf;
-}
-
-void TRKResetBuffer(MessageBuffer* msg, BOOL keepData)
-{
-	msg->length   = 0;
-	msg->position = 0;
-
-	if (!keepData) {
-		TRK_memset(msg->data, 0, 0x880);
-	}
-}
-
 DSError TRKInitializeMessageBuffers(void)
 {
 	int i;
@@ -87,6 +67,15 @@ DSError TRKGetFreeBuffer(int* msgID, MessageBuffer** outMsg)
  * @note Address: 0x800BBF60
  * @note Size: 0x2C
  */
+void* TRKGetBuffer(int idx)
+{
+	MessageBuffer* buf = nullptr;
+	if (idx >= 0 && idx < 3) {
+		buf = &gTRKMsgBufs[idx];
+	}
+
+	return buf;
+}
 
 /**
  * @note Address: 0x800BBEFC
@@ -107,6 +96,15 @@ void TRKReleaseBuffer(int idx)
  * @note Address: 0x800BBEBC
  * @note Size: 0x40
  */
+void TRKResetBuffer(MessageBuffer* msg, BOOL keepData)
+{
+	msg->length   = 0;
+	msg->position = 0;
+
+	if (!keepData) {
+		TRK_memset(msg->data, 0, 0x880);
+	}
+}
 
 /**
  * @note Address: 0x800BBE8C

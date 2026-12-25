@@ -25,14 +25,6 @@ inline static void InitDefaultHeap(void) {
 	OSSetArenaLo(arenaLo = arenaHi);
 }
 
-void __sys_free(void* p) {
-    if (__OSCurrHeap == -1) {
-        InitDefaultHeap();
-    }
-
-    OSFreeToHeap(__OSCurrHeap, p);
-}
-
 /* 802c3aec: the DOL calls OSAllocFromHeap here, so this is the allocating twin of __sys_free */
 void* __sys_alloc(u32 size) {
     if (__OSCurrHeap == -1) {
@@ -40,4 +32,12 @@ void* __sys_alloc(u32 size) {
     }
 
     return OSAllocFromHeap(__OSCurrHeap, size);
+}
+
+void __sys_free(void* p) {
+    if (__OSCurrHeap == -1) {
+        InitDefaultHeap();
+    }
+
+    OSFreeToHeap(__OSCurrHeap, p);
 }
