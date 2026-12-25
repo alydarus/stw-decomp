@@ -13,8 +13,8 @@ struct Sys {
 };
 extern "C" Sys *sda_m69c0;
 /* vtable 0x803317d8, fields as in Charge of match/boss_modules.h; destructor 801e5828, End 801e58d0 */
-struct ChargeState {
-    virtual ~ChargeState();
+struct Charge {
+    virtual ~Charge();
     f32 time, x8, saved_hitbox, full, gauge, gauge_time;
     int group;
     f32 delay, next_hit_time;
@@ -45,7 +45,7 @@ struct ChargeState {
     }
     void operator delete(void *) {}
 };
-inline ChargeState::~ChargeState() {
+inline Charge::~Charge() {
     if (group != -1) End();
 }
 /* a part of a character's behaviour, vtable 0x8031cd00 */
@@ -62,7 +62,7 @@ struct CombatModuleBase : Module {
 /* vtable 0x803317c8, constructor 801e6138 */
 struct PriestessModule : CombatModuleBase {
     char p44[0x70 - 0x44];
-    ChargeState charge;
+    Charge charge;
     virtual ~PriestessModule();
 };
 PriestessModule::~PriestessModule() {}

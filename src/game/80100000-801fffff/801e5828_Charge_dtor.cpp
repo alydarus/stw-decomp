@@ -4,12 +4,12 @@
 extern "C" void Memory_Free(void *);
 inline void operator delete(void *p) { Memory_Free(p); }
 
-struct ChargeState {    /* vtable 0x803317D8 */
-    virtual ~ChargeState();
+struct Charge {    /* vtable 0x803317D8 */
+    virtual ~Charge();
     int x4[6];
     int handle;    /* -1 = none */
     void Release();    /* 0x801e58d0 */
 };
-ChargeState::~ChargeState() {
+Charge::~Charge() {
     if (handle != -1) Release();
 }

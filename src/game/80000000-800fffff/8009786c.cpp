@@ -16,5 +16,5 @@ struct TextureFile { void Release(); char d[0xc]; };    /* 8020e424 */
 struct CharacterTexture : TextureFile { ~CharacterTexture(); };    /* 800988c0 */
 struct W { CharacterMesh m; ~W() {} };
 extern "C" void __dt__8SkeletonFv(void *, int);
-struct Dd_8031b1d0 : P, SharedTextures { CharacterMesh m[2]; W w; CharacterTexture b[2]; virtual void a(); virtual ~Dd_8031b1d0(); };
-Dd_8031b1d0::~Dd_8031b1d0() { __dt__8SkeletonFv(q, 1); m[0].Free(); b[0].Release(); m[1].Free(); b[1].Release(); }
+struct TalosKind : P, SharedTextures { CharacterMesh m[2]; W w; CharacterTexture b[2]; virtual void a(); virtual ~TalosKind(); };
+TalosKind::~TalosKind() { __dt__8SkeletonFv(q, 1); m[0].Free(); b[0].Release(); m[1].Free(); b[1].Release(); }
