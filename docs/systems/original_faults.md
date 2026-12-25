@@ -42,7 +42,8 @@ Good defaults for a PC version: always fix everything in section 4 and entries 2
 
 **1. Dead zone counted twice.** `PadInputs_UpdateMoveStick` 800798b0 cuts off 0.35 and stretches the rest to 0..1 (x 1.538). Then it asks whether the *stretched* value is at least 0.35 again.
 So walking starts at 0.35 + 0.35 / 1.538 = about 0.58 of the way. Running (0.8) starts at about 0.87. The sister function for the aim stick, 80079f68, has the same numbers and
-does it once: that is why I think it is a mistake. Smallest fix: compare the stretched value with 0 (above 0), or do not stretch. Also set it to 0 below the dead zone: today a value under 0.35
+does it once: that is why I think it is a mistake. These shares are of the value the controller library hands over; `PADClampCircle`, called in 800894fc, has already cut off the first 15 of about 71 steps, on purpose, against drift. Along one axis walking therefore starts at about two thirds of the whole way (15 + 0.58 x 56 = 47 of 71); without the second check it would be about half (35 of 71).
+It may also have been meant to ask for a firm push; the code cannot tell. A separate step of 0.08 already guards against jitter. Smallest fix: compare the stretched value with 0 (above 0), or do not stretch. Also set it to 0 below the dead zone: today a value under 0.35
 is kept unstretched.
 
 **2. Lines are cut off.** Group 2 (speech without a place) keeps the priority of the running line in 803a9268[2]. `SoundStreams_Update` 8015c424 copies it from 803a9290[2] when the line starts,

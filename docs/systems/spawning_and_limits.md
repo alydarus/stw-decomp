@@ -165,7 +165,7 @@ Each step is a possible wall. The lowest one decides.
 | Burning or gassed men | 170 records, but the counter is a **signed byte**: 127 (801bda40) | negative index | type of the counter, then the array 803c8678 |
 | Kill-zone links | 170 for all zones together (801d3c24) | write through a null pointer | static array 803cac8c |
 | Men examined by one radius query | 170 (8007252c) | read through a null pointer | arrays on the stack of three callers |
-| Path searches at once | 10 (800e3000) | men wait | see `pathfinding_and_collision.md` |
+| Path searches at once | 10 (800e3000); each waypoint has room for the marks of ten searches only, so this number cannot simply grow | men wait | see `pathfinding_and_collision.md` |
 | Path tests per frame | budget | men react later | data |
 | World | 40 x 40 cells of 16 m; positions are clamped to +/-320 m (80041ecc) | | redesign |
 | Trigger queue | 2000, no check | wraps and loses all waiting triggers | static array |
@@ -190,6 +190,8 @@ The sort by x and the neighbour search are cheap in open fields and slow when al
 5. Make the counter in 801bda40 and its readers an int before setting a crowd on fire.
 6. A radius query (explosion) that catches more than 170 men reads through a null pointer: enlarge the list of 800724c8 in its three users.
 7. Raise melee seats if the fight should be harder, not only fuller (`ai.md`).
+
+The PC version's own "Army size" option goes past 170 and 255 already: it keeps its own neighbour table with wider numbers (reported by the port project; an early test noted 428 men alive in level 1, not repeated yet).
 
 For a PC version without these walls: replace the 8-bit neighbour numbers by ints, build the neighbour list from the grid cells, and replace the fixed tables (burning, kill zones, radius queries) by lists that grow.
 
