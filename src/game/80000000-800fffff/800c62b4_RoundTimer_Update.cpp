@@ -2,9 +2,10 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 /* 800c62b4: round timer of the HUD: puts the timer sprite at the first screen anchor, shows its size, and prints the
-   seconds left (yellow for the last ten). Xbox twin: default.xbe 0x1904d0, same statements in the same order.
+   number of arrows left (yellow for the last ten). Xbox twin: default.xbe 0x1904d0, same statements in the same order.
    - setSize: the u16 upper half leaves a masked copy that the shift by 16 absorbs; the instruction itself is gone but it
      decides the order of words 26/27 (conversion of y before the load of x). Used for both sprites.
      Evidence: SetWidth(u16 w) { ... w << 16 } on the same size word in the exact 80077174 and 8007774c.
@@ -30,7 +31,6 @@ struct Timer { SpriteList *list; u32 slot; int width; u32 half; };
 struct Size { int w, h; };
 struct Color { u8 r, g, b, a; };
 struct Point { short x, y; };
-struct PlayerProgress { char p[0x2c]; int timeLeft; };
 struct Hud { char p[0x1c60]; float alpha; };
 /* shared header string tables; the linker kept only the strings, which open the file's pool at 0x802f6288 (as in 800d16a0) */
 static const char *pixelFormatName[18] = {
@@ -75,7 +75,7 @@ void RoundTimer_Update(Timer *t) {
         char buf[8];
         size.w = t->half;
         pos.x -= (float)(t->half >> 1);
-        short left = sda_m7708->progress->timeLeft;
+        short left = sda_m7708->progress->arrows;
         if ((u32)left <= 10) setYellow(col, sda_m7504->alpha);
         else setWhite(col, sda_m7504->alpha);
         sprintf(buf, "%d", left);

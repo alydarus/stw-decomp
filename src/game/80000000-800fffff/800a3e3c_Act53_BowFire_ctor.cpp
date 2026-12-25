@@ -7,6 +7,7 @@
 //CPP
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 
 /* activity ctor. The base flag bits are set in the constructor initialiser list: that is what gives the DOL's
    lhz/rlwimi/sth chain (a store in a ctor body gives lbz/stb). */
@@ -17,7 +18,6 @@ typedef unsigned short u16;
 typedef float f32;
 struct M { char p[0xc]; f32 tx; char p10[0xc]; f32 ty; char p20[0xc]; f32 tz; char p30[0x10]; };
 struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; };
-struct PlayerProgress { Bits8 b0; char p1[0x2c - 1]; unsigned int arrows; };
 extern M D_8038b718;
 extern char D_8038d9e0[];
 extern u8 D_803a64dc[];
@@ -122,7 +122,7 @@ Act53_BowFire::Act53_BowFire(Character *a, void *px14, unsigned int px1c, unsign
     setState(a, 0x6a, 2);
     Character_TakeOutBow(a);
     a->loaded = 0;
-    a->progress->b0.b1 = 0;
+    a->progress->x0.b1 = 0;
     {
         Ob2 *r = Character_GetAimTarget(a);
         if (r) {

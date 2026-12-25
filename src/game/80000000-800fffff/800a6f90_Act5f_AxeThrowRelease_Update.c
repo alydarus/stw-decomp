@@ -1,6 +1,7 @@
 /* 800a6f90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Act5f_AxeThrowRelease_Update */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 #include "include/shared/battle_stats.h"
 #include "match/anim_clip.h"
 typedef signed char s8;
@@ -16,7 +17,6 @@ typedef struct Skeleton {
     char p10c[0x624 - 0x10c];
     u8 slot[0x24];
 } Skeleton;
-typedef struct PlayerProgress { char p0[8]; float time; } PlayerProgress;
 typedef struct Act5f_AxeThrowRelease {
     ActivityData base;
     float power;
@@ -50,7 +50,7 @@ static inline M44 *Bone(Character *a, int bone) {
 }
 static inline int IsPoisoned(const PlayerProgress *p) {
     int poisoned = 0;
-    if (p != 0 && p->time) poisoned = 1;
+    if (p != 0 && p->timers[TIMER_FLAMING_ARROWS]) poisoned = 1;
     return poisoned;
 }
 static inline int Round(float v) {

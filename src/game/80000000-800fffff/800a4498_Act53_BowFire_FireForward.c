@@ -5,10 +5,10 @@
 /* Character fields from character_generated.h. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 typedef unsigned char u8;
 typedef struct { char p[0xc]; float tx; char p10[0xc]; float ty; char p20[0xc]; float tz; char p30[0x10]; } M;
 typedef struct Skeleton { char p[4]; int bone_count; char p8[0x624 - 8]; u8 bone_map[0x23]; } Skeleton;
-typedef struct PlayerProgress { char p[8]; float flaming_arrows; } PlayerProgress;
 typedef struct { ActivityData base; char p10[0x18 - 0x10]; unsigned shots_done; char p1c[0x28 - 0x1c]; float shot_yaw; char x2c; char arrow_flags[3]; } O;
 typedef struct { int a, b; } R;
 extern R sda_m6630;
@@ -33,7 +33,7 @@ static inline V4 *pos(V4 *q, M *m, float w) {
 }
 static inline u8 moving(Character *e) {
     u8 r = 0;
-    if (e->progress && e->progress->flaming_arrows != sda2_m6b80) r = 1;
+    if (e->progress && e->progress->timers[TIMER_FLAMING_ARROWS] != sda2_m6b80) r = 1;
     return r;
 }
 void FireForward__13Act53_BowFireFv(O *o) {

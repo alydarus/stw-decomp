@@ -3,9 +3,8 @@
  * hand (cleared after the shot). */
 #include "match/ctx.h"
 #include "include/shared/character.h"
+#include "match/player_progress.h"
 typedef unsigned char u8;
-typedef struct { u8 a : 1; u8 b : 1; u8 c : 1; u8 d : 5; } B;
-typedef struct PlayerProgress { B b0; B b1; } PlayerProgress;
 typedef struct { ActivityData base; char anim_hold[4]; } O;
 extern char D_8031bc0c[], D_8031bc48[];
 extern void Character_PutAwayBow(Character *);
@@ -15,8 +14,8 @@ extern u8 PlayerProgress_HasArrowEffect(PlayerProgress *);
 extern void PlayerProgress_StopArrowEffect(PlayerProgress *);
 extern void __dt__8ActivityFv(O *, int);
 static inline u8 take(PlayerProgress *q) {
-    u8 r = q->b1.c != 0;
-    q->b1.c = 0;
+    u8 r = q->x1.b2 != 0;
+    q->x1.b2 = 0;
     return r;
 }
 static inline void base(O *o) {
@@ -33,7 +32,7 @@ O *Act53_BowFire_dtor(O *o) {
         o->base.vtbl = D_8031bc0c;
         Character_PutAwayBow(o->base.owner);
         o->base.owner->loaded = 0;
-        o->base.owner->progress->b0.b = 0;
+        o->base.owner->progress->x0.b1 = 0;
         Release__8AnimHoldFP9Character(o->anim_hold, o->base.owner);
         PlayerProgress_EndSlowMotion(o->base.owner->progress);
         base(o);
