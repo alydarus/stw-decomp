@@ -1,0 +1,200 @@
+# How soldiers are created, and how many can live at once
+
+All addresses are GameCube (GPVE01). To open a function, search its address in `data/functions.csv`.
+Level data means the records in `ENV\<LEVEL>\ENTITIES\TEST.ENT` inside a level's `.pak`. Words are 32 bits, counted from 0; word 0 is the record size, word 1 the type. Values in the file are little-endian.
+
+## 1. What the system does
+
+A level never creates a soldier out of nothing. When it loads, it makes a **pool of bodies**, 100 to 170 of them. That number is written in the level file. Every soldier uses one body; when he is gone, the body is used again.
+
+Where a soldier can appear is fixed by **spawn points**. A spawn point knows the type, the side, the squad and all orders of the man who will appear there.
+
+A **spawner** owns a list of spawn points and keeps them filled: it counts its living men and creates new ones after a delay. Simple groups without a spawner appear when their zone is switched on.
+
+The dead lie around for a while. A corpse keeps its body until the game needs it or until it is cleaned up.
+
+Before a spawner creates a man it asks four questions: Is one of my points free? Have I made enough? Is this side allowed one more? Are there bodies left? If any answer is no, nothing appears and nothing is reported.
+That is why "just more soldiers" often seems to do nothing.
+
+## 2. Main objects and their life
+
+| Object | Type number | Function |
+|---|---|---|
+| Body pool `ActiveCharacters`, 80358f58 | - | allocated once per level, 8005af3c; each body 0xEA0 bytes |
+| Zone (CHARACTER_ZONE) | 6 | switching it on spawns all its groups, 801718dc |
+| Group (CHARACTER_GROUP) | 1 | one character type and its points, 80269478 |
+| Spawn point (CHARACTER) | 2 | 802695ac; spawns with 80172160 |
+| Refill spawner | 7, word 21 = 0 | 801729d8; keeps a number alive. 1,403 of them on the disc |
+| Burst spawner | 7, word 21 = 1 | 8017315c; tries a fixed number of times. 630 on the disc |
+| LIMITER | 53 | 80227948; largest number of living men of one side |
+| CHECKPOINT | 136 | 8028eaf8; sets the live limit and the path budget for the next part |
+
+### Life of one soldier
+
+```
+spawner says yes
+  8005bf10  take a body: a fixed one if the point has a number, else the first free one,
+            else the OLDEST CORPSE. Also a corpse if living + corpses reach the live limit
+  80044034  give him the orders of the point
+  80044474  Character_Spawn: grid cell, height, brain, default orders, side, squad, first order
+  80066ff4  start what is linked to "spawned"
+... he lives; three passes per frame, see section 3 ...
+death order (8020xxxx) plays, squad and side counts go down
+  801724d8  the spawn point lets go of him, the spawner frees the place (80172764)
+  8005c25c  he becomes a corpse at the end of the corpse list
+  8005c9d0  corpse removed after at least 15 s, and only if fewer than 10 bodies are to spare
+```
+
+The first bodies of the pool can be reserved. Body 0 is always the player. Points with a fixed number (word 20) use the reserved ones and never enter the free list (8005b1c8).
+
+## 3. Order of calls in a frame
+
+```
+Level_Update 80073830
+  8005d074  sort all bodies by x, note neighbours and enemies        <- table of 170
+  8005d9f4  push bodies apart
+  800e30bc  new path budget
+  800670c0  EntityManager_Update
+              triggers (limits, checkpoints, zones, spawner on/off)
+              orders and brains of all soldiers
+              update list: SPAWNERS think here, squads, areas
+  8005c960  activities (attack, walk, die)
+  8005c9d0  clean corpses, then physics, walls, end-of-frame work
+            men spawned during this pass get their own extra pass (8005cf8c)
+  draw      one list per type, no limit on the number
+```
+
+A man spawned by a spawner takes part in physics in the same frame. He enters the neighbour table one frame later.
+
+### Refill spawner, step by step (801729d8)
+
+1. First time only: word 17 = 0 creates all places at once, 1 creates one batch, anything else none (80172c74).
+2. When `alive <= places - batch`, the total is not used up, the side has room for a whole batch, and `living + batch <= live limit - kept free`: start the timer.
+3. After `delay` seconds create `batch` men. Each one is checked again (80172cc0).
+
+### Burst spawner (8017315c)
+
+It tries `batch` times, with `delay` between the tries, then triggers its linked name and stops. With delay 0 all tries happen in one frame.
+It does **not** look at the live limit of the checkpoint, only at free bodies and corpses. It is the easy way to fill the pool to the brim.
+
+## 4. Numbers and where they come from
+
+### Level file
+
+| Number | Where | Shipped values |
+|---|---|---|
+| Bodies in the pool | header word 7 (byte 0x1C) | 100 to 170; level 1 has 160 |
+| Entities | header word 5 | up to 21,121 (level 12) |
+| Live limit, kept free | CHECKPOINT words 15, 16; 0 = whole pool | 100 to 170; 10, once 15, 20 and 59 |
+| Path budgets | CHECKPOINT words 17 to 19 | see `pathfinding_and_collision.md` |
+| Side limit | LIMITER word 14 side, word 15 number | 8 to 255; 1000 is read as **232** |
+| Squads | type 37 record | |
+
+### Spawner record (type 7, 80269904)
+
+| Word | Meaning | Unit |
+|---|---|---|
+| 14 | places = length of the list of spawn points | men |
+| 15 | total, 0 = endless | men |
+| 16 | batch (refill) or number of tries (burst) | men |
+| 17 | start mode of the refill spawner | 0, 1, other |
+| 18 | what to start after spawning | entity number |
+| 20 | offset of the list of entity numbers in the data block | bytes |
+| 21 | 0 refill, 1 burst | |
+| 22 | delay | seconds, float |
+
+### Spawn point record (type 2, 802695ac)
+
+| Word | Meaning |
+|---|---|
+| 3 to 6 | x, y, z, direction |
+| 14 | character type |
+| 15 | number of orders |
+| 16 | side, 0 = default of the type |
+| 19 | 1 = does not appear with its group (a spawner uses it) |
+| 20 | fixed body number, -1 = any |
+| 21 | what to start when he appears |
+| 22 | squad manager |
+| 24 to 35 | six reactions and their targets |
+| 36 | 1 = invincible |
+| 37 | 1 VIP, 2 invincible fighting mode |
+
+### Code
+
+| What | Value | Where |
+|---|---|---|
+| Bodies the clean-up tries to keep free | 10 | 8005c9d0 |
+| Shortest life of a corpse | 15 s | 8005c9d0. A spawn can take the body earlier |
+| Corpses removed per frame | about 6 | 8005c9d0 |
+| Health, brain and size of the man | `battle.txt` | see `ai.md` |
+
+## 5. To change X, look at Y
+
+1. **More men in one fight, inside the old pool:** raise the LIMITER of the side, then the live limit of the checkpoint (not above the pool size).
+2. **Larger pool:** header word 7. Up to 170 without any code change.
+3. **More than 170:** first move the neighbour table, see the next section.
+4. **Faster reinforcements:** word 22, and a smaller word 16 so a batch fits earlier.
+5. **Endless battle:** word 15 = 0 with a refill spawner. **A fixed number of enemies:** word 15 = that number.
+6. **More places for one spawner:** word 14, plus as many new spawn points. The list must name real points; the spawner reads their side and orders. The simpler way is a second spawner.
+7. **Another troop type at a point:** word 14 of its group and word 14 of the point. The type of the **group** picks the body and model (8005bf10), the type of the point only picks the default side. Types must be loaded: see the limit of 32.
+8. **A stronger elite soldier:** change the type in `battle.txt`, not the spawner.
+9. **Corpses stay longer:** 15.0 in 8005c9d0, and a larger pool; corpses use bodies.
+10. **Spawner does nothing:** check in this order: zone or parent switched on, spawner active, places free, total, LIMITER (counts living men of the side, also those of other spawners), live limit.
+11. **Spawn at a chosen position from code:** `Ent_CHARACTER_RespawnAt` 80172270 moves the point, drops it to the floor and spawns. `Ent_CHARACTER_spawn` 80172160 uses the stored place.
+12. **Second player:** body 0 is assumed to be the player in many places (for example 8005cc1c, 800344bc). Give the second one a reserved fixed body, and look for tests of index 0.
+13. **Watch it live** (GameCube memory): live limit u16 80359402, kept free 80359404, living 80359406, corpses 803593fc.
+
+## 6. Limits, and what a bigger battle needs
+
+### The chain from level file to screen
+
+Each step is a possible wall. The lowest one decides.
+
+| Step | Limit | What happens beyond it | Effort to raise |
+|---|---|---|---|
+| Spawner places | its word 14 | no spawn | data |
+| Side limit | one byte, 255 | 1000 becomes 232 | data; code for more than 255 (800ab4d8, 800ab4e8, 800ab500, 800ab524) |
+| Live limit | checkpoint | refill spawners wait, burst spawners do not | data |
+| Pool size | header word 7 | oldest corpse is reused, else no spawn | data |
+| **Neighbour table** | **170 men** (0x60 bytes each in a static 0x4000 buffer, 80361d40) | memory behind it is **overwritten** | one pointer, 80358f58+0x4CC, set in 8005dee0 |
+| **Neighbour numbers** | **255** (8-bit, 8005d27c) | with 256 the loop never ends: the game hangs | several functions: table entry, 8005d27c, 8005d87c, 8005d9f4 |
+| Neighbours per man | 15 within 5 m | the rest is not pushed apart; packed crowds overlap | table entry and 8003fa74 |
+| Enemies per man | 5 within 5 m | he does not see the others | 8003fa74 |
+| Character types per level | 32 pointers, no check (8005b5ac) | overwrites the pool object. The largest shipped level uses 28 (arena X) | struct change |
+| Wide men (over 0.6 m) | 60, no check (80161df4) | overwrites memory | static array 803c1b50 |
+| Burning or gassed men | 170 records, but the counter is a **signed byte**: 127 (801bda40) | negative index | type of the counter, then the array 803c8678 |
+| Kill-zone links | 170 for all zones together (801d3c24) | write through a null pointer | static array 803cac8c |
+| Men examined by one radius query | 170 (8007252c) | read through a null pointer | arrays on the stack of three callers |
+| Path searches at once | 10 (800e3000) | men wait | see `pathfinding_and_collision.md` |
+| Path tests per frame | budget | men react later | data |
+| World | 40 x 40 cells of 16 m; positions are clamped to +/-320 m (80041ecc) | | redesign |
+| Trigger queue | 2000, no check | wraps and loses all waiting triggers | static array |
+| Drawing | no limit, no list; five meshes by distance | only time | - |
+| Sound | 24 channels in 3D, 4 in 2D, 2 streams (801580e0) | sounds compete by priority minus distance (8015e46c); the weaker ones are not heard (inferred) | 801580e0 |
+
+### Memory
+
+One more man needs 0xEA0 = 3,744 bytes for the body, about 180 bytes of lists, and 80 bytes per bone (8003c450). With 35 bones that is about 6.7 KB. 80 more men need roughly half a megabyte. Memory is not the first problem.
+
+### Speed
+
+There is no time budget for soldiers. Every living man thinks, moves and collides every frame. If a frame takes too long, the game runs in slow motion, because the time step is fixed at 1/50 or 1/60 s (80073830).
+The sort by x and the neighbour search are cheap in open fields and slow when all men stand at the same x.
+
+### Shortest way to a bigger battle
+
+1. In 8005af3c, once: allocate `255 * 0x60` bytes and store the address in the pool object at +0x4CC. On a PC simply give the pool its own array.
+2. Header word 7 to at most **255**.
+3. Checkpoint live limit and LIMITER of the sides, both at most 255.
+4. Raise the path budgets in the checkpoint, or new men stand around longer.
+5. Make the counter in 801bda40 and its readers an int before setting a crowd on fire.
+6. Raise melee seats if the fight should be harder, not only fuller (`ai.md`).
+
+For a PC version without these walls: replace the 8-bit neighbour numbers by ints, build the neighbour list from the grid cells, and replace the fixed tables (burning, kill zones, radius queries) by lists that grow.
+
+## 7. Open questions
+
+- The larger pool has not been tested here; the steps come from reading.
+- What the scripts of a level do when more men live than planned. Many of them count kills.
+- Which sounds are dropped first in a very large crowd was not followed through the sound code.
+- Word 17 and word 23 of the spawn point were not decoded.
