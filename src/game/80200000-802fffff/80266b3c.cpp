@@ -18,9 +18,8 @@ static const char *pixelFormatName[18] = {
     "COMPRESSED_PIXEL_FORMAT_DXT1", "COMPRESSED_PIXEL_FORMAT_DXT3", "COMPRESSED_PIXEL_FORMAT_DXT5",
     "COMPRESSED_PIXEL_FORMAT_COUNT",
 };
-/* earlier function of this file (0x8026622c), shortened to the file name it builds: ".adp" comes first in the string pool */
-extern "C" char *strcat(char *, const char *);
-char *StreamFileName(char *out, const char *name) { return strcat(strcat(out, name), ".adp"); }
+/* the text of an earlier function of this file (0x8026622c): ".adp" comes first in the string pool */
+static const char *earlierText[1] = { ".adp" };
 extern "C" void *Memory_Alloc(unsigned, void *, char *, int, int);
 struct H { u16 v; H(u16 x) : v(x) {} };
 struct MusicTrackList {
