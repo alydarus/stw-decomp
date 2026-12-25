@@ -4,8 +4,8 @@ extern E22 D_80384bc8[];
 extern unsigned sda13_m73d0;
 extern void *sda13_m6550;
 extern void Memory_Free(void *);
-extern void fn_80269024(void);
-extern void fn_80269028(void);
+extern void Memory_BeginTexturePalette(void);
+extern void Memory_EndTexturePalette(void);
 void TextureSets_FreeAll(void) {
     void **pp;
     unsigned i;
@@ -14,10 +14,10 @@ void TextureSets_FreeAll(void) {
     for (i = 0; i < sda13_m73d0; i++) {
         pp = (void **)((char *)D_80384bc8 + i * 16);
         Memory_Free(pp[2]);
-        fn_80269024();
+        Memory_BeginTexturePalette();
         Memory_Free(*++pp);
         *pp = (void *)z;
-        fn_80269028();
+        Memory_EndTexturePalette();
     }
     sda13_m6550 = 0;
     sda13_m73d0 = 0;

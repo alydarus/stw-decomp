@@ -28,8 +28,8 @@ static const char *const pre_[] = {
 extern char D_80318248[];
 extern T D_80384bc8[];
 extern int sda_m73d0;
-extern void fn_80269024(void);
-extern void fn_80269028(void);
+extern void Memory_BeginTexturePalette(void);
+extern void Memory_EndTexturePalette(void);
 extern char *strcpy(char *, const char *);
 extern u32 strlen(const char *);
 extern int stricmp(const char *, const char *);
@@ -47,7 +47,7 @@ u32 TextureSet_Load(char *name, T **out) {
     char buf[0x208];
     u32 i;
     char *p;
-    fn_80269024();
+    Memory_BeginTexturePalette();
     strcpy(buf, name);
     if (strlen(buf) > 4 && stricmp(buf + strlen(buf) - 4, ".tm2") == 0) {
         strcpy(buf + strlen(buf) - 4, ".tpl");
@@ -57,7 +57,7 @@ u32 TextureSet_Load(char *name, T **out) {
     (*out)->x4 = 0;
     LoadingBar_Update();
     TEXGetPalette(&(*out)->x4, buf);
-    fn_80269028();
+    Memory_EndTexturePalette();
     LoadingBar_Update();
     (*out)->x8 = Memory_Alloc((*out)->x4->x4 << 5, D_80318248, "GC_HW2_Release_Prefix.h", 0x38, 4);
     if ((p = strrchr(buf, '\\')) != 0 && strnicmp(p, "\\env", 4) == 0) {
