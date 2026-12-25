@@ -73,7 +73,8 @@ no pad / locked (cutscene) / dead                      -> stop
 | Y | jump | 37 |
 | cross left / right | next / previous owned weapon | |
 
-Four other layouts exist (modes 1 to 4). The stick counts from 0.35 of its way (800798b0); below 0.8 of the remaining range he walks, above he runs (8002e118).
+Four other layouts exist (modes 1 to 4). The first 0.35 of the stick's way is cut off and the rest stretched to 0..1; it counts as pushed only from 0.35 of that rest, so from about 0.58 of the whole way (800798b0).
+Below 0.8 of the rest (0.87 of the whole way) he walks, above he runs (8002e118). Full way = 56 units of the pad.
 
 ### 3.3 After thinking
 
@@ -86,7 +87,7 @@ At the end of the movement step, 80055648 runs only for him: timers (80055858), 
 | Line | Effect |
 |---|---|
 | `CHARACTER_PROG n` | maximum health = 133 x n, maximum power = 100 x n, stage of **all** weapons = n. Shipped levels: 1 in the first ones, 2 from level06, 3 from level12 |
-| `SWORD n`, `BOW n`, `SPEAR n`, `AXE n`, `TWIN_SWORDS n` | 0 = he does not have it; 1 = has it; 2 or more = also power attacks with it. Written with `OFF` behind it: prepared, but only his after the level gives it to him (80177a24) |
+| `SWORD n`, `BOW n`, `SPEAR n`, `AXE n`, `TWIN_SWORDS n` | 0 = he does not have it; 1 = has it; 2 or 3 = also power attacks with it; 4 counts as "does not have it" (the mark 3 of section 6). Written with `OFF` behind it: prepared, but only his after the level gives it to him (80177a24) |
 
 The number behind a weapon does **not** set its damage stage; it is replaced by `CHARACTER_PROG` at the end of the loading.
 
@@ -128,7 +129,7 @@ Because it runs out per frame, it empties faster at 60 pictures per second (480 
 | 4 | 27 | + 30 s | damage taken x 0.1 |
 | 5 | 20 | 15 s | everybody on his enemy list is killed every frame, except Talos, Ladon, Medusa and her snakes (80055b08) |
 
-"+" adds to the time left. Arrows: 30 at the start, 30 at most (80056908, 8017896c). The pickups `RAGE_SMALL` to `RAGE_LARGE` (4 to 6) only play a sound: no value is changed (8017896c). `ATTACK_RAGE_ADDITION` is read from the file and used nowhere.
+"+" adds to the time left. When the rage pickup ends, the damage factors are set back to normal too (80055ac8): a damage pickup that is still running loses its effect, though its timer goes on. Arrows: 30 at the start, 30 at most (80056908, 8017896c). The pickups `RAGE_SMALL` to `RAGE_LARGE` (4 to 6) only play a sound: no value is changed (8017896c). `ATTACK_RAGE_ADDITION` is read from the file and used nowhere.
 
 ### 4.6 Others
 
@@ -137,15 +138,15 @@ Because it runs out per frame, it empties faster at 60 pictures per second (480 
 | search range for a blow: sword and twin swords 2.5 m, spear and axe 4 m | 8002d144 |
 | walking speed factor 1.1 (3 with a debug switch) | 8002e118 |
 | jump: 9.5 m/s up, about 1.5 m high (calculated) | 80015898 |
-| lock: looks again when the target is more than 2 m away or after 0.5 s; lets go beyond 6 m | 8002c558 |
-| spear power attack: lightning for 15 s; whoever he hits, or whoever hits him, burns with 30 x factor | 801edfe8, 801ee32c, 8004b050 |
+| lock: looks for another target when the present one is more than 2 m away, lying or dead, and in every frame for 0.5 s after the bow's aim target was lost; lets go beyond 6 m if nobody else is found | 8002c558, 8002c7e0 |
+| spear power attack: lightning for 15 s; whoever he hits, or whoever hits him, burns with 30 x factor. No other power attack can start in that time (801edb18) | 801edfe8, 801ee32c, 8004b050 |
 | axe power attack around him: 100 x factor, radius 10 m; 35 for anybody but the hero | 80285af4 |
 | power attack at one man: victim held for 2 s, then the blow | 80282320, 80282988 |
 
 ### 4.7 Score (what the program calls XP)
 
-Kill: 50 points at first, up to 1000 after 200 kills, paid out in packs of 20 kills; bow kills in packs of 10, finishing moves in packs of 5 (800582dc, 8005815c, 8005847c). `EXPERIENCE` of the victim: 100 points each. A hit chain pays from 5 hits on; each step adds 2 s to its clock, and it ends when the clock runs out or when he loses health (8005875c, 80058a28).
-Everything is multiplied by the fighting grade: x 0.5, 1, 2, 4 for grade 0 to 3 (80058934). The grade is the highest of four levels above its mark: 30, 40, 50, 70 (80057284). A hit gives 1, a kill 2, losing health costs 5. Blocking gives 5 if it happens within 0.3 s on the move clock, otherwise it costs 2 (800574e4). A change of the kind of move is rated too (80057c50; rules not followed in detail). The levels run out only while enemies are near.
+Kill: 50 points at first, up to 1000 after 200 kills, paid out in packs of 20 kills; bow kills in packs of 10, finishing moves in packs of 5 (800582dc, 8005815c, 8005847c). `EXPERIENCE` of the victim: 100 points each. A hit chain pays from 5 hits on; each step adds 2 s to its clock, and it ends when the clock runs out, when he loses health, or when he changes to another move after an attack without a hit (event 3; 8005875c, 80058a28, 800574e4, 80057c50).
+Everything is multiplied by the fighting grade: x 0.5, 1, 2, 4 for grade 0 to 3 (80058934). The grade is the highest of four levels above its mark: 30, 40, 50, 70 (80057284). A hit gives 1, a kill 2, losing health costs 5. Blocking gives 5 if it happens within 0.3 s on the move clock, otherwise it costs 2 (800574e4). A change of the kind of move is rated too (80057c50; rules not followed in detail). The levels run out only while enemies are near. A better grade counts at once, a worse one only after 5 s in the present grade (80058a28).
 
 ### 4.8 The save record (803A7B14, 0x3BC bytes, `801adb28`)
 
@@ -172,7 +173,7 @@ Leaving a level puts score plus the points still open into +0x24 (80073fb8).
 3. **Power points that count one by one:** the test for exactly 10 in 800565a8.
 4. **More arrows:** 30 stands in 80056908 (start), 8017896c (pickups), 80045c2c (after loading a checkpoint) and in the debug menu.
 5. **Charged attack more often:** 7000, 8 and 45 in 801eddd4 and 801edf44.
-6. **Power for killing:** the drop line of `THE_SPARTAN` in battle.txt decides what every killed enemy leaves; `PICKUP_VALUE` lines decide how much it gives (one byte, at most 255).
+6. **Power for killing:** the drop line of `THE_SPARTAN` in battle.txt decides what nearly every killed enemy leaves (not those with `PICKUP_TYPE_NOTHING` 100 %, see characters.md); `PICKUP_VALUE` lines decide how much it gives (one byte, at most 255).
 7. **Make the "rage" pickups do something:** cases 4 to 6 in 8017896c; for example call 801edf44 with the object's value.
 8. **Rage without slow motion:** 800df784 sets the clock; the time itself is in 80055cd4.
 9. **Other buttons:** the four small functions at 80079474 to 8007971c, or a new mode in them. The remaining buttons are tested inside each action.

@@ -96,7 +96,7 @@ All classes start from a body 0.5 m wide and 1.86 m high (8008e79c); the general
 
 ## 3. Order of calls within a frame
 
-From Level_Update (80073830); all of it is skipped while the game is paused.
+From Level_Update (80073830). Steps 3 to 8 are skipped while the game is paused; pads and poses go on.
 
 1. pads are read (8007d1e4);
 2. poses: bone matrices of every character (drawing class -> 800471f0 -> 8007abfc);
@@ -131,13 +131,17 @@ Other sources of damage have their own functions: missiles 8004c5d8, blasts 8004
 2. The current order is replaced by the death order. The class was chosen at spawn (800405b0): zombie, explosive, Gigantes, Sejanus, priest or normal.
 3. The death order stops the AI and frees path and squad place (80206690), then every frame (80206254) waits until the body no longer moves and drops the items (80046b34).
 4. Once the body lies on the ground and 2.0 s have passed, the spawn point is told (802064a0). It puts the body on the corpse list (8005c25c).
-5. A corpse is removed after 15 s at the earliest, and only if fewer than 10 places are free. A new spawn may take it earlier (8005c9d0, 8005bf10).
+5. A corpse is removed after 15 s at the earliest, only if fewer than 10 places are free, and **not while it is visible** (+0x233, 0x04); at most 6 go in one frame.
+   A switch (+0x23A, 0x08) removes it at once, whatever its age. A new spawn may take it earlier (8005c9d0, 8005bf10).
 
 ## 4. Numbers you can change
 
 ### 4.1 `data/battle.txt`
 
-A plain text file next to the level files on the disc, not inside a pak. Loaded by 8016d204 on every full level load, and by the debug menu entry that reloads battle data (800eace0).
+A plain text file. **It exists many times:** once loose on the disc and once more inside every level and arena pak, as `BATTLE.TXT`. All copies in the shipped game are identical.
+Loaded by 8016d204 on every full level load, and by the debug menu entries that reload battle data or change the difficulty (800eace0).
+The file opener searches the open paks first and the disc only afterwards (8000b0e8), and the level's pak is open during loading (800731bc). So a normal level load reads the copy **in the pak**.
+To change a value, change that copy in each level's pak, or take it out of the paks so that the loose file is found. After loading the level pak is closed; the debug menu then finds the loose file (inferred from the same code).
 A restart that keeps the level in memory does not read it again (800731bc). Rows: 0x84 bytes at 803C2E54. Parser: 8016e894.
 
 | Keyword | Unit | Meaning, and where it is used |
@@ -153,7 +157,7 @@ A restart that keeps the level in memory does not read it again (800731bc). Rows
 | `MISSILE_DEFENCE` | per cent taken off | 8004c5d8 |
 | `HEAD_SHOT_FATAL`, `ARROWS_PASS_THROUGH` | yes/no | 8004c5d8 |
 | `EXPERIENCE` | - | score for the kill, 100 points each before the grade factor (800585ec) |
-| `DEATH_DROP_PICKUP` | item, per cent, count | 80046b34. The dice go from 0 to 100 inclusive, so 0 % still drops about once in 100; use `PICKUP_TYPE_NOTHING` for never |
+| `DEATH_DROP_PICKUP` | item, per cent, count | 80046b34. The dice go from 0 to 100 inclusive, so 0 % still drops about once in 100. `PICKUP_TYPE_NOTHING` with 100 % (also the default when the number is missing) = really nothing; with less than 100 % the hero's line and the extra health below are still tried |
 | `IMPACT_LEVEL a b` | - | this type plays reaction b when hit with a (a = 0 to 8) |
 | `UNINTERRUPTIBLE_ATTACKS`, `UNBLOCKABLE_ATTACKS`, `EXPLOSIVE`, `CAN_BE_GIBBED` | - | attacks, death |
 | `CHARACTER_SCALE x TRUE/FALSE` | factor | TRUE adds a random +-5 % to each one (8008e874) |
@@ -183,7 +187,7 @@ Traps in this file:
 | 3 hard | x 1 | x 1.15 | x 0.75 | x 0.75 |
 | 4 | x 0.9 | x 1.33 | x 0.5 | 0 |
 
-The names of 0 to 3 are those of the debug menu (800eace0). The limit is `MAX_HEALTH_FOR_PICKUPS`: below it, a kill can drop extra health (80046b34). Level 0 lets one fewer attacker fight
+The names of 0 to 3 are those of the debug menu (800eace0). The limit is `MAX_HEALTH_FOR_PICKUPS`: below it, a kill can drop extra health (80046b34), except from a victim whose own line is `PICKUP_TYPE_NOTHING` with 100 %. Level 0 lets one fewer attacker fight
 hand to hand at the same time, level 3 up to two more (800a1650).
 
 ### 4.3 Constants in code
@@ -200,14 +204,14 @@ hand to hand at the same time, level 3 up to two more (800a1650).
 
 ## 5. To change X, look at Y
 
-1. **More health for one enemy:** `MAX_HEALTH` in his section of `battle.txt`. Highest value 32767.
+1. **More health for one enemy:** `MAX_HEALTH` in his section of `battle.txt`, in the copy inside the level's pak (section 4.1). Highest value 32767.
 2. **Enemy hits harder:** `WEAPON_DAMAGE` lines of his section; for archers `MISSILE_DAMAGE`.
 3. **Enemy that cannot be blocked:** `UNBLOCKABLE_ATTACKS`: `WITH_FULL_DAMAGE`, `WITH_PARTIAL_DAMAGE` (half) or `WITH_NO_DAMAGE` (reaction only).
 4. **Enemy that does not flinch:** `UNINTERRUPTIBLE_ATTACKS`, or `DEFAULT_BATTLE_MODE PCP_ADDICT` for never.
 5. **Bigger or smaller body:** `CHARACTER_SCALE`. Attack reach and hit spheres grow with it.
 6. **Ally who cannot die:** `DEFAULT_BATTLE_MODE INVINCIBLE` for the whole type, or the battle mode of the single spawn point (80044474: 1 = VIP, 2 = invincible).
 7. **Change sides:** alliance group of the spawn point. If it is 0, the type decides (800ab310). Later in the level: 80048ac4.
-8. **Other drops:** `DEATH_DROP_PICKUP`. The hero's own line is dropped by *everybody* he kills (80046b34).
+8. **Other drops:** `DEATH_DROP_PICKUP`. The hero's own line is dropped in addition by everybody he kills, except by victims whose line is `PICKUP_TYPE_NOTHING` with 100 % (80046b34).
 9. **Another difficulty curve:** 8016e634.
 10. **Other AI for an existing soldier:** `COMBAT_MODULE_SET`. His animations must fit; the module pool must be big enough (section 6).
 11. **A new enemy without new art:** a type number needs a section in `battle.txt`, an animation list (table 80336FC8, read by 8003b2c8), a model folder (table 80318280, 64 bytes per type, plus the
@@ -215,7 +219,7 @@ hand to hand at the same time, level 3 up to two more (800a1650).
     (checked in the name lists of all paks). Point its folder entry at the normal grunt's, write the section, and place it in a level whose pak contains that folder. Not tested.
 12. **A completely new type number:** 19, 54, 59, 62 and others are empty. Besides the four things above add a name to the table in 8016d204 and entries in 8005a91c (weapon) and 8004639c / 8004632c
     (type flags and class). The drawing class falls back to the general one.
-13. **More corpses, longer:** the 15 s in 8005c9d0 and the 10 in 8005af3c; they use up places in the character array.
+13. **More corpses, longer:** the 15 s in 8005c9d0 and the 10 in 8005af3c; they use up places in the character array. Visible corpses stay anyway.
 14. **No friendly fire by arrows:** `SUSCEPTIBLE_TO_FRIENDLY_PROJECTILES NO`.
 15. **Rules for every melee hit** (critical hits, armour, co-op rules): 8004b050 after step 5, when the damage is final. `ARMOUR_VALUE` is free to use: it is already read into byte +0x6B of the row.
 16. **Immune while rolling, or not:** first test on +0x30C in 8004b050; the same bit is tested for charges (8004dedc) and fire (8004f044).
@@ -224,7 +228,7 @@ hand to hand at the same time, level 3 up to two more (800a1650).
 
 | Limit | Value | What happens beyond it |
 |---|---|---|
-| Characters in a level | level file, at most 170 | a table per frame overflows. Next wall is 255 (8-bit numbers in 8005d27c) |
+| Characters in a level | level file, at most 170 (inferred: arrays with 170 places, one per character, in 801bcf2c) | written behind the array (inferred). Next wall is 255 (8-bit numbers in 8005d27c) |
 | Types in one level | 32 | array in the character manager, not checked (8005b5ac) |
 | Rows of fight values | 87 (0x57) | the global values follow directly at +0x2CDC |
 | Rows of the damage and attack tables | 85 (0x55) | the parser skips attack lines for higher numbers |

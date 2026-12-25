@@ -94,7 +94,7 @@ first list wins). Clips are loaded by 8003cc60. Frames are always 0.05 s apart; 
 
 Details that matter when you edit them:
 
-- Frame numbers in the text start at 1. The program subtracts 1.
+- Frame numbers in the text start at 1. The program subtracts 1. Exception: `FRAME_NOT_LAYING` is taken as written, at least 2 (8003e7bc).
 - Impact time = (frame - 1) x 0.05 s of the clip. `ATTACK_SPEED` plays the clip faster or slower on top of that.
 - If `START_PAIN` is not before the impact frame, it is moved to one frame before it.
 - Without `FRAMES_TO_IMPACT` the impact is the middle between start and end of the pain.
@@ -120,7 +120,7 @@ Two switches at +0x233 decide how a character moves: 0x02 = by the steps stored 
 
 | Phase | Until | What happens |
 |---|---|---|
-| 2 wind-up | `START_PAIN` | turn to the target; step length is stretched or shortened so that the blow ends at the target (80023444). A soldier gives up here if his target is already being hit by too many |
+| 2 wind-up | `START_PAIN` | turn to the target; step length is stretched or shortened so that the blow ends at the target (80023444). A soldier gives up here if his target has already taken too many hits in a row: the attacker's own `MAX_MULLER_COUNT` (+0x5B) is the limit |
 | 3 strike | impact time | weapon points are tested every frame (80026250) |
 | 4 strike goes on | `END_PAIN` | still tested |
 | 5 recovery | end of the clip | no danger any more |
@@ -129,6 +129,7 @@ Two switches at +0x233 decide how a character moves: 0x02 = by the steps stored 
 
 The same person is hit once per swing (list in the activity, cleared when a linked attack starts). A normal attack of the hero is tested against one opponent, the sweeping ones against up to five.
 For soldiers `ATTACK_INFO` decides: `FRIENDLY_FIRE` = everybody around, `SWEEPING` = several enemies, otherwise only the target.
+With five or more people around him a `FRIENDLY_FIRE` attack falls back to the list of enemies, so it then spares friends (80026250; looks like an oversight).
 
 The test itself: three points on the weapon (table built in 800591c0, metres in the space of the hand bone, each with a radius) against spheres on four bones of the victim (80047eac). Lying victims are only hit by finishing moves.
 
@@ -154,7 +155,7 @@ Holding the sweep longer does not add damage in the code read here; it only dela
 A block only works while the guard switch is on and the blow comes from the front half. The hero has `BLOCK_WHEN_ATTACK_FROM_BEHIND YES`, so for him every direction counts as front while he guards and does not attack.
 
 - Broken by force: axe of the hero (not against Ares), rage pickup, power attack, or a hero's blow worth at least half the victim's maximum health. A breakable shield is destroyed at once.
-- `UNBLOCKABLE_ATTACKS` of the attacker: 1 = goes through without damage, 2 = half, 3 = full.
+- `UNBLOCKABLE_ATTACKS` of the attacker: 1 = goes through without damage (the reaction is then always `LEVEL_3`, 8004b050), 2 = half, 3 = full.
 - Otherwise blocked: a breakable shield loses 1/8 of the damage (all of it from a jump attack or a charged attack at one target); the victim plays activity 42; the attacker gets the "blocked" switch and recoils with clip 0x75 (80025f8c). The hero's own first five combo blows recoil, his clips 0x36 to 0x39, 0x3B and 0x41 do not.
 
 Two attacks can also **clash** (80047c3c): the victim is in activity 20 himself, his clip is between 0.1 s before and 0.2 s after his impact, both face each other within 0.25 rad, and neither is unblockable or uninterruptible. No damage, the victim is pushed back.
