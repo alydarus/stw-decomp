@@ -397,18 +397,21 @@ struct SoundC;
 struct SoundD;
 struct SoundE;
 
-struct Slot118 {
-    char p0[0x10];
-    int x10, x14;
-    u8 x18 : 1;
-    int x1c, x20;
-    Slot118()   /* 80161824 */
+/* The 24 slots at 803a8c10; fields as in 8015a5d4, which takes the next free one, and 8015ea40. */
+struct PooledSoundSlot {
+    f32 pos[4];
+    void *sample;           /* 0x10 the FxHandle of include/sound.h */
+    void *def;
+    u8 active : 1;
+    void *channel;
+    void *owner;            /* the actor whose position the sound follows */
+    PooledSoundSlot()   /* 80161824 */
     {
-        x10 = 0;
-        x14 = 0;
-        x18 = 0;
-        x1c = 0;
-        x20 = 0;
+        sample = 0;
+        def = 0;
+        active = 0;
+        channel = 0;
+        owner = 0;
     }
 };
 
@@ -613,7 +616,7 @@ Table<SoundC> sda_m6e10(580, 1);
 Table<SoundE> sda_m6e08(70, 1);
 Table<SoundB> sda_m6e00(50, 1);
 Table<SoundA> sda_m6df8(150, 1);
-Slot118 D_803a8c10[24];
+PooledSoundSlot D_803a8c10[24];
 Buffer D_803a8f7c[40];
 Vec4 D_803a90bc[5];
 Request *D_803a910c[5];
