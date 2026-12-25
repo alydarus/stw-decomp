@@ -31,7 +31,7 @@ extern DebugPause sda_m7068;
 extern G7ed D_803a7ed0;
 extern G3c8 D_8038d3c8;
 extern G330 D_8035b330;
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 extern G8d D_80365d8c;
 extern Pad D_80385940[];
 extern Pad D_80385970[];

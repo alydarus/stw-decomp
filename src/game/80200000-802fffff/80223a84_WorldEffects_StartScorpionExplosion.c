@@ -37,7 +37,7 @@ static inline f32 My_sqrtf(f32 x) {
 typedef struct { f32 x, y, z; } V3;
 typedef struct { f32 x, y, z, w; } V4;
 typedef struct { char p[0x1c]; f32 x1c, x20, x24; } C;
-extern unsigned int D_804575a0[];
+extern void *D_804575a0[];
 extern C D_803849c8;
 extern f32 *D_80339b10[3];
 extern char D_8038d9e0[];

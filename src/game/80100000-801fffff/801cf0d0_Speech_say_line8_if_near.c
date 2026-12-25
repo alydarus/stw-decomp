@@ -2,12 +2,12 @@
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;
-extern void *sda_m68a8;
+extern u32 sda_m68a8;
 extern Character *sda_m7708;
 extern unsigned D_8038ca98[];
 extern float sda_m8000;
 extern float sda2_m4d10;
-extern void *__cvt_fp2unsigned(float);
+extern u32 __cvt_fp2unsigned(float);
 extern u8 SoundStreams_IsPlaying(int);
 extern u8 SoundStreams_IsStarting(int);
 extern void SoundSystem_PlayCharacterSound(Character *, int, int);

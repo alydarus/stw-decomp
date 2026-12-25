@@ -7,7 +7,7 @@ typedef float f32;
 typedef struct { char p[0x30]; u8 hi30 : 1; u8 type : 7; char p31[0xb]; s8 weapon; } Q;
 typedef struct Skeleton { char p0[4]; int x4; char p8[4]; Q *xc[(0x624 - 0xc) / 4]; u8 bone_map[0x23]; } Skeleton;
 typedef struct { char p[0x1c]; f32 x1c, x20, x24; } C;
-extern unsigned D_804575a0[];
+extern void *D_804575a0[];
 extern struct Camera { char p0[0x1c]; V3 eye; } D_803849c8;
 static inline void set3(V4 *d, f32 x, f32 y, f32 z) { d->x = x; d->y = y; d->z = z; }
 static inline V4 *sub(V4 *d, const V3 *a, const V3 *b) { set3(d, a->x - b->x, a->y - b->y, a->z - b->z); return d; }

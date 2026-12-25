@@ -21,7 +21,8 @@ struct Ent {
     V(79) V10(8) V(90) virtual void v164(int, int, float);
 };
 /* the members that the second pass touches, one struct for each kind of entity */
-struct PickupEnt { char p0[0x54]; int taker; };                                  /* match/pickup.h */
+struct Character;
+struct PickupEnt { char p0[0x54]; Character *taker; };                                  /* match/pickup.h */
 struct MasterEnt { char p0[0x18]; u8 scripted; };
 struct SampledEffectEnt { char p0[0x14]; void *name; };
 struct DropMarkerEnt { char p0[0x14]; int pickup_type; char p18[0x28 - 0x18]; u32 generator_id; };    /* 8017cf14 */
@@ -48,7 +49,7 @@ struct Ent_VOICEOVER {
     int x3f40;
     Ent **masters;
 };
-struct G2 { int x0, x4, x8; };
+struct G2 { int x0, x4; Character *x8; };
 extern "C" char D_80316e10[];
 extern "C" char D_802edc2c[];
 extern "C" char D_80359ce0[];

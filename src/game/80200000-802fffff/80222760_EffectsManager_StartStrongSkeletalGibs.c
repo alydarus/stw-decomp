@@ -10,7 +10,7 @@ typedef struct { u8 r, g, b, a; } RGBA;
 typedef struct { Mtx m; f32 pad[4]; } M64;
 typedef struct Skeleton { u8 pad0[4]; int w4; u8 pad8[0x624 - 8]; u8 map[0x23]; } Skeleton;
 extern Mtx D_803e2f14;
-extern unsigned D_804575a0[];
+extern void *D_804575a0[];
 /* D_803849c8: camera, position at +0x1c */
 typedef struct { char pad0[0x1c]; V3 pos; } Camera;
 extern Camera D_803849c8;

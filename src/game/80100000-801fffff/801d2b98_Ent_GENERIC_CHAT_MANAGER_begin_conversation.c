@@ -12,7 +12,7 @@ typedef struct { char p[0x20]; int pair_kind; int state; char p28[0x5c - 0x28]; 
 extern u8 SoundStreams_IsPlaying(int);
 extern u8 SoundStreams_IsStarting(int);
 extern u8 fn_80066434(Character *);
-extern unsigned int D_804575a0[];
+extern void *D_804575a0[];
 static inline u8 busy(void)
 {
   if (SoundStreams_IsPlaying(3) || SoundStreams_IsStarting(3) || SoundStreams_IsPlaying(2) || SoundStreams_IsStarting(2) || D_804575a0[0]) return 1;

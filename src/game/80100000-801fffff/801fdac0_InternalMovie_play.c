@@ -25,7 +25,7 @@ extern Pad D_80385970[];
 extern Pad D_80385940[];
 extern char D_80318074[];
 extern int sda13_m744c;
-extern int sda13_m7458;
+extern void *sda13_m7458;
 extern int sda13_m7454;
 extern Rm *sda13_m7ff8;
 char *strcat(char *, const char *);

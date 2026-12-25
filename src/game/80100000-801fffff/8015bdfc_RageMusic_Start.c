@@ -3,9 +3,9 @@
 typedef struct V4 { f32 x, y, z, w; } V4;
 /* one entry for each sound stream, as in 8015c424 */
 extern s32 D_803A922C[5];
-extern s32 D_803A910C[5];
+extern void *D_803A910C[5];
 extern V4 D_803A90BC[5];
-typedef struct Ctl8 { u32 x0; s32 x4; } Ctl8;
+typedef struct Ctl8 { void *x0; s32 x4; } Ctl8;
 void RageMusic_Start(Ctl8 *arg0) {
     f32 temp_f0;
     f32 w; /* ORIGINAL READS UNSET VALUE: never written, the fourth component of the vector */

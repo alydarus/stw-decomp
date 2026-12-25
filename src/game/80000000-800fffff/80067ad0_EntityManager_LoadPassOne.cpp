@@ -249,7 +249,7 @@ void Checkpoint_ClearAll(void);
 extern char D_8035a138[], D_803d837c[], D_803d843c[], D_80358f58[], D_8038ca98[], D_803a8674[];
 extern char *D_8031ca1c[];
 extern int sda13_m7f18, sda13_m7f14, sda13_m7f10, sda13_m7f0c;
-extern u32 sda13_m6030;
+extern void *sda13_m6030;
 extern int sda13_m6ac8;
 struct Cell { char p[0x110]; };
 extern Cell (*sda13_m7538)[40];

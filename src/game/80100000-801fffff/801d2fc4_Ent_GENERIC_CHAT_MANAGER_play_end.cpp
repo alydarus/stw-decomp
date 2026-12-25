@@ -15,7 +15,7 @@ typedef unsigned int u32;
 struct Character;
 struct Sound { virtual void s0(); virtual void s1(); virtual void s2(); virtual void start(void *, Character *); };
 struct Ent_GENERIC_CHAT_MANAGER { char p[0x20]; int pair_kind; int state; char p28[4]; Sound **male_male_end; char p30[4]; Sound **male_female_end; char p38[4]; Sound **female_female_end; char p40[8]; u32 male_male_count; u32 male_female_count; u32 female_female_count; char p54[0x64 - 0x54]; Character *responder; u32 responder_uid; };
-extern "C" u32 D_804575a0[];
+extern "C" void *D_804575a0[];
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98 */
 static const char *pixelFormatName[18] = {
     "PIXEL_FORMAT_555 ", "PIXEL_FORMAT_565 ", "PIXEL_FORMAT_1555", "PIXEL_FORMAT_4444", "PIXEL_FORMAT_888 ",

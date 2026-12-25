@@ -140,7 +140,7 @@ extern FxHandle2D *sda_m6c94;
 extern u8 sda_m6c88;
 extern u8 sda_m7e10;
 extern f32 sda_m6ce4;
-extern u32 sda_m6040;
+extern void *sda_m6040;
 extern SoundTrigger *sda_m6d94;
 extern SoundTrigger2D *sda_m6d98;
 extern Slot **sda_m6db4;

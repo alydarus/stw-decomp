@@ -146,7 +146,7 @@ struct Ent_INANIMATE_OBJECT {
     unsigned char TakeHit(B *b, unsigned char c, unsigned char d, void *e);
 };
 extern "C" {
-extern unsigned int D_804575a0[];
+extern void *D_804575a0[];
 extern char *sda_m69c0;
 unsigned char fn_80066434(Ent_INANIMATE_OBJECT *);
 unsigned int Character_GetAttackDamage(Character *, short *, short *, void *);

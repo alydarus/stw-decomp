@@ -32,7 +32,7 @@ struct Cam_80224024 {
 };
 
 extern "C" {
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 extern Cam_80224024 D_803849c8;
 extern f32 *D_80339b10[3];
 extern char D_8038d9e0[];

@@ -7,7 +7,7 @@ extern struct G D_c_8044e3c8;
 void Clear__10MusicQueueFv(char *);
 u32 DTKGetState(void);
 void DTKSetState(int);
-void DTKQueueTrack(char *, char *, int, int);
+void DTKQueueTrack(char *, char *, int, void (*callback)(void));
 void MusicStream_Prepare(void *a, char *p) {
     Clear__10MusicQueueFv(D_a_8044e3b4);
     while (DTKGetState() == 3) {}

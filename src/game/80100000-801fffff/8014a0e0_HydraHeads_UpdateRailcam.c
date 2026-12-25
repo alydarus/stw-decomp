@@ -4,7 +4,7 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
-typedef struct { u32 v; char p[0x40]; } GG;
+typedef struct { void *v; char p[0x40]; } GG;
 extern GG D_804575a0;
 extern Character *sda_m7708;
 typedef struct { char p[0x20]; struct Bits8 f20; char p21[0x38 - 0x21]; int state; char p3c[0x354 - 0x3c]; int railcam; } O;

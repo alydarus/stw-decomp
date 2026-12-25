@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef unsigned int u32;
 typedef struct { char p[8]; Character *characters; } G;
 typedef struct { char p[0x61]; u8 debug_free_camera; u8 sparky_untargettable; char p63[0x76 - 0x63]; u8 cam_finder; char p77[0x130 - 0x77]; u8 avoid_assert; char p131[0x788 - 0x131]; int page; u32 item; char p790[0x795 - 0x790]; u8 ready; u8 x796; u8 wanted; char p798[0x7c0 - 0x798]; int x7c0; u8 *assert_flag;    /* "Select To Avoid seeing this assert again" */ } O;
-extern u32 D_804575a0[];
+extern void *D_804575a0[];
 extern G D_80358f58;
 typedef struct { char p0[0x50]; char current_request[4]; } Q50;
 extern Q50 D_803a871c;

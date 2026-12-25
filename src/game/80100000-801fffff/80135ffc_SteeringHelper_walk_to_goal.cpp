@@ -1,7 +1,7 @@
 /* SteeringHelper_walk_to_goal @ 80135ffc  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra).; polished by alydarus (AI-generated: Claude Opus 5.6)
    Xbox 0xbbe9c/0xbbf8b assign 1/0 to the same word; 0xbc036 returns setne al. GC 0x80135c14/18 tests the low byte.
    GC 0x8013620c..18 canonicalises the local to bool. 0x80020aac reads activity+0x80, and 0x8001ad58..80
-   reads all four components of brain+0x54; the same constructor stores the clip ID at activity+0x20.
+   reads all four components of brain+0x54; the same constructor stores this one at activity+0x20 (the character it circles, 8001ae4c).
    The minimum range at 0x8047c24c is 0x3c23d70b, the rounded product of two 0.1f values. */
 typedef float f32;
 typedef unsigned char u8;
@@ -21,7 +21,7 @@ struct SteeringHelper {
     Brain *brain;
     V4 goal;
     char p40[0x50 - 0x40];
-    int clip;
+    struct Character *target;
     char p54[0x65 - 0x54];
     Bits8 b65, b66;
     char p67;
@@ -38,7 +38,7 @@ struct SteeringHelper {
 
 extern "C" {
 extern int sda_m7030;
-void Activities_StartCircleTarget(ActivitySlot *anim, int clip, const V4 *slot, f32 speed, f32 blend);
+void Activities_StartCircleTarget(ActivitySlot *anim, struct Character *clip, const V4 *slot, f32 speed, f32 blend);
 void Face__4WalkFP9CharacterPC2V3if(void *mgr, Character *b, V4 *at, int mode, f32 radius);
 bool SteeringHelper_walk_to_goal(SteeringHelper *o, u8 quiet);
 }
@@ -91,7 +91,7 @@ bool SteeringHelper_walk_to_goal(SteeringHelper *o, u8 quiet)
             fire = 0;
             if (st != 0x4f || o->last != o->speed) {
                 if (o->busy == 0) {
-                    Activities_StartCircleTarget(&o->body->activity, o->clip, &o->brain->target_pos, o->speed, 0.5f * o->radius);
+                    Activities_StartCircleTarget(&o->body->activity, o->target, &o->brain->target_pos, o->speed, 0.5f * o->radius);
                     o->last = o->speed;
                     o->b66.b1 = 1;
                 } else {

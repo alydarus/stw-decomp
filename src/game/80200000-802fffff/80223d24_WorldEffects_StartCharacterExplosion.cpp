@@ -22,7 +22,7 @@
 
 struct OwnV4 : V3 { float w; };
 typedef struct { char p[0x1c]; f32 x1c, x20, x24; } C;
-extern "C" unsigned int D_804575a0[];
+extern "C" void *D_804575a0[];
 extern "C" C D_803849c8;
 extern "C" char D_8038d9e0[];
 extern "C" void *sda_m6a54;
