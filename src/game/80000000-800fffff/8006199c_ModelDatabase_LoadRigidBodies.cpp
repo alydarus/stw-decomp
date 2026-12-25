@@ -1,5 +1,6 @@
 /* 8006199c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func ModelDatabase_LoadRigidBodies */
-/* Field names: name, model_index: the entry of RigidBodyEntry_Init (its strlen / strcpy of the record) */
+/* Field names: name, model_index: the entry of RigidBodyEntry_Init (its strlen / strcpy of the record);
+   R.model_count: in the MODELS.MVR files model_index + this word is the model_index of the next body, in all 313 neighbouring pairs */
 //CPP
 #include "match/ctx.h"
 
@@ -24,7 +25,7 @@ struct UNI_STRING { UNI_STRING(const char *); ~UNI_STRING(); char *c_str(); void
 typedef struct Ext { int a, b, c; } Ext;
 typedef struct P2 { int a, b; } P2;
 typedef struct A54 { P2 p; char pad[0x54 - 8]; } A54;
-typedef struct R { char name[0x100]; u32 model_index, x104; } R;
+typedef struct R { char name[0x100]; u32 model_index, model_count; } R;
 typedef struct T { A54 *models; char p4[4]; u32 model_count; char *bodies; char p10[4]; u32 body_count; } T;
 typedef struct G { char p[0x18]; char *x18; } G;
 extern "C" {
@@ -130,8 +131,8 @@ extern "C" void ModelDatabase_LoadRigidBodies(T *t) {
         R *r = (R *)adv((char *)p, sda_m7f3c, t->model_count * 8);
         for (u32 j = 0; j < t->body_count; j++, r++) {
             r->model_index = Sw(r->model_index);
-            r->x104 = Sw(r->x104);
-            RigidBodyEntry_Init(t->bodies + j * 0x10, r, ent(r->model_index), r->model_index, r->x104);
+            r->model_count = Sw(r->model_count);
+            RigidBodyEntry_Init(t->bodies + j * 0x10, r, ent(r->model_index), r->model_index, r->model_count);
         }
     }
     Memory_Free(mem);

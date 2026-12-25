@@ -43,7 +43,7 @@ typedef struct MenuScreen {
     MenuPool labels;
     MenuPool texts;
     MenuPool numbers;                   /* 0x37c NUM */
-    MenuPool x390;                      /* nothing takes from it */
+    MenuPool unused_menus;              /* 0x390 nothing takes from it (its destructor 800fd314) */
     MenuPool if_actions;                /* 0x3a4 */
     MenuPool bool_conditions;           /* IF with one bool */
     MenuPool int_conditions;            /* IF with two ints */

@@ -8,7 +8,7 @@ struct Tint { u8 r, g, b, a; u8 x4; Matrix44 matrix; Tint(); };
 inline Tint::Tint() : matrix(identity_matrix()) { x4 = 0; r = 0xff; g = 0xff; b = 0xff; a = 0xff; }
 struct Flipbook : Tint {
     void *model;
-    int x4c;
+    int material;          /* 80061074 */
     void *frames;
     u32 frameCount;
     int ticksPerFrame;

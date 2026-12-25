@@ -1,7 +1,8 @@
 /* 80069f20 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func EntityManager_Free */
 /* Field names: first_free, loaded_count (80067368 (texts "entities", "entity types")); ladder_handles, masters,
    pf_linkers, scripted_masters (80067ad0 (texts "ladder handles", "pf linkers", "scripted masters", "masters"));
-   pickup_manager (8006aeb4); text_index_count, text_name_count (8006af5c). */
+   pickup_manager (8006aeb4); text_index_count, text_name_count (8006af5c);
+   cutscene: 8026d3cc stores the CUTSCENE it makes, 801bebd4 and 801bf380 read it. */
 //CPP
 #include "match/ctx.h"
 
@@ -11,7 +12,7 @@ typedef unsigned int u32;
 struct W { V10(a) V10(b) virtual void c0(); virtual void c1(); virtual void c2(); virtual void c3(); virtual void c4(); virtual void c5(); virtual void c6(); virtual void c7(); virtual void c8(); virtual ~W(); };
 struct N { char p[0x18]; N *next; };
 struct O { char p[8]; u8 x8, x9, xa; char pb; W **xc; u32 count; N *update_list; char p18[0x20 - 0x18]; char ladder_handles[8]; char pf_linkers[8]; u32 loaded_count; u32 first_free; void *data; void *names; float clock; int frames;
-    char p48[0x3ed0 - 0x48]; u8 b3ed0; char p3ed1; u8 b3ed2; u8 b3ed3; char p3ed4[0x3ed8 - 0x3ed4]; int x3ed8; int x3edc; u8 b3ee0, b3ee1, b3ee2, b3ee3; int pickup_manager;
+    char p48[0x3ed0 - 0x48]; u8 b3ed0; char p3ed1; u8 b3ed2; u8 b3ed3; char p3ed4[0x3ed8 - 0x3ed4]; int x3ed8; int cutscene; u8 b3ee0, b3ee1, b3ee2, b3ee3; int pickup_manager;
     char p3ee8[0x3ef8 - 0x3ee8]; u32 text_name_count; char p3efc[0x3f04 - 0x3efc]; u32 text_index_count; char particle_parser[0x3f38 - 0x3f08]; void *state; char scripted_masters[8]; char masters[8]; };
 extern "C" char D_802edc2c[];
 extern "C" char D_804575a0[];
@@ -78,7 +79,7 @@ extern "C" void EntityManager_Free(O *o) {
     o->x3ed8 = 0;
     Lighting_Clear(D_8035a138);
     BallistaArray_Free(&sda_m6ac8);
-    o->x3edc = 0;
+    o->cutscene = 0;
     o->xa = 0;
     while (o->text_index_count != 0) o->text_index_count--;
     while (o->text_name_count != 0) o->text_name_count--;
