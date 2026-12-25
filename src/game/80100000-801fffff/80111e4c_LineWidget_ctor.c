@@ -4,7 +4,7 @@
 /* element constructor: base 80101548, then vtable 80323110 */
 extern char D_80323110[];
 
-PoolElemBase *LineWidget_ctor(PoolElemBase *e) {
+PoolElemBase *__ct__10LineWidgetFv(PoolElemBase *e) {
     __ct__6WidgetFv(e);
     e->vtbl = D_80323110;
     return e;

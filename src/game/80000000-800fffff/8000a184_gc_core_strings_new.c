@@ -25,6 +25,6 @@ static const char *const pre_802df2c0[] = {
 
 extern char D_80311570[];
 void *Memory_Alloc(int, void *, void *, int, int);
-void *gc_core_strings_new(int a0) {
+void *__nwa__FUl(int a0) {
     return Memory_Alloc(a0, (D_80311570), ("GC_HW2_Release_Prefix.h"), 56, 4);
 }

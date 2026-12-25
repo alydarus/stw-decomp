@@ -10,7 +10,7 @@ typedef struct PoolElem80323390 {
 } PoolElem80323390;
 extern char D_80323390[];
 
-PoolElem80323390 *EmitterWidget_ctor(PoolElem80323390 *e) {
+PoolElem80323390 *__ct__13EmitterWidgetFv(PoolElem80323390 *e) {
     __ct__6WidgetFv(&e->base);
     e->base.vtbl = D_80323390;
     e->life = 0;

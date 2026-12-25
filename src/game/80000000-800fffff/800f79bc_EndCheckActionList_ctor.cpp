@@ -1,11 +1,11 @@
 /* EndCheckActionList_ctor @ 800f79bc  EXACT with GC/2.7 -O4,s -str pool (clone of template t1.cpp @ 800f5e78) */
 #include "match/ctx.h"
 struct V { void *data; int n; int m; int cap; int d; };
-extern "C" void *EndCheckActionList_Alloc(V *, unsigned);
+extern "C" void *Alloc__18EndCheckActionListFUi(V *, unsigned);
 extern "C" V *__ct__18EndCheckActionListFi(V *t, unsigned c) {
     t->n = 0; t->m = 0;
     t->cap = c ? c : 8;
     t->d = 0;
-    t->data = EndCheckActionList_Alloc(t, t->cap);
+    t->data = Alloc__18EndCheckActionListFUi(t, t->cap);
     return t;
 }

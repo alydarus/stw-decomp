@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base { int a, b, c; virtual void f(); Base() : a(0), b(0), c(0) {} };
-struct SetFakeBoolAction : Base { char x[8]; virtual void f(); SetFakeBoolAction() {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct Action { int a, b, c; virtual void f(); Action() : a(0), b(0), c(0) {} };
+struct SetFakeBoolAction : Action { char x[8]; virtual void f(); SetFakeBoolAction() {} };
+struct SetFakeBoolActionList {
+    SetFakeBoolAction *base; SetFakeBoolActionList *next; SetFakeBoolActionList *owner; u32 cap; u32 cnt;
+    SetFakeBoolAction *Alloc(u32 n) { return (SetFakeBoolAction *)operator new[]((n * sizeof(SetFakeBoolAction) + 3) & ~3); }
+    SetFakeBoolActionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    SetFakeBoolAction *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) SetFakeBoolAction;
+        if (next == 0) { next = new SetFakeBoolActionList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-SetFakeBoolAction *Use(Pool<SetFakeBoolAction> *p) { return p->alloc(); }
+SetFakeBoolAction *Use(SetFakeBoolActionList *p) { return p->NewItem(); }

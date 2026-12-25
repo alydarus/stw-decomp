@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 extern char D_8032328C[];
 extern char D_80323298[];
-void **CompareCondition_ctor(void **arg0) {
+void **__ct__16CompareConditionFv(void **arg0) {
     *arg0 = (D_8032328C);
     *arg0 = (D_80323298);
     return arg0;

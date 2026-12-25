@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base { int a, b, c; virtual void f(); Base() : a(0), b(0), c(0) {} };
-struct ShowAction : Base { virtual void f(); ShowAction() {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct Action { int a, b, c; virtual void f(); Action() : a(0), b(0), c(0) {} };
+struct ShowAction : Action { virtual void f(); ShowAction() {} };
+struct ShowActionList {
+    ShowAction *base; ShowActionList *next; ShowActionList *owner; u32 cap; u32 cnt;
+    ShowAction *Alloc(u32 n) { return (ShowAction *)operator new[]((n * sizeof(ShowAction) + 3) & ~3); }
+    ShowActionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    ShowAction *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) ShowAction;
+        if (next == 0) { next = new ShowActionList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-ShowAction *Use(Pool<ShowAction> *p) { return p->alloc(); }
+ShowAction *Use(ShowActionList *p) { return p->NewItem(); }

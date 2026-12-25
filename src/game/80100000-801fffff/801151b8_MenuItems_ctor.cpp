@@ -18,7 +18,7 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-extern "C" X *MenuItems_ctor(X *self) {
+extern "C" X *__ct__9MenuItemsFv(X *self) {
     self->vt = D_80322db0;
     __ct__10UNI_STRINGFv(self);
     self->a = 0;

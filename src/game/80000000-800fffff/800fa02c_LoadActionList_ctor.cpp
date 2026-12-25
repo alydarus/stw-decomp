@@ -1,11 +1,11 @@
 /* LoadActionList_ctor @ 800fa02c  EXACT with GC/2.7 -O4,s -str pool (clone of template t1.cpp @ 800f5e78) */
 #include "match/ctx.h"
 struct V { void *data; int n; int m; int cap; int d; };
-extern "C" void *LoadActionList_Alloc(V *, unsigned);
+extern "C" void *Alloc__14LoadActionListFUi(V *, unsigned);
 extern "C" V *__ct__14LoadActionListFi(V *t, unsigned c) {
     t->n = 0; t->m = 0;
     t->cap = c ? c : 8;
     t->d = 0;
-    t->data = LoadActionList_Alloc(t, t->cap);
+    t->data = Alloc__14LoadActionListFUi(t, t->cap);
     return t;
 }

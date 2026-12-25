@@ -23,7 +23,7 @@ static const char *pixelFormatName[18] = {
 };
 static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
-extern "C" X *FlipbookWidget_ctor(X *self) {
+extern "C" X *__ct__14FlipbookWidgetFv(X *self) {
     __ct__6WidgetFv(self);
     self->vt = D_80323198;
     self->a = 0;

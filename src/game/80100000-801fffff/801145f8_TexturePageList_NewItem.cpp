@@ -22,20 +22,20 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    Pool() : next(0), owner(0) { cap = 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
-    }
-};
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct UNI_STRING { int x; UNI_STRING(); ~UNI_STRING(); };
 
 struct TexturePage { UNI_STRING s; UNI_STRING t; unsigned short x8; signed char xa; int xc; TexturePage() : x8(0), xa(-1), xc(0) {} };
+struct TexturePageList {
+    TexturePage *base; TexturePageList *next; TexturePageList *owner; u32 cap; u32 cnt;
+    TexturePage *Alloc(u32 n) { return (TexturePage *)operator new[]((n * sizeof(TexturePage) + 3) & ~3); }
+    TexturePageList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    TexturePageList() : next(0), owner(0) { cap = 8; cnt = 0; base = Alloc(cap); }
+    TexturePage *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) TexturePage;
+        if (next == 0) { next = new TexturePageList(cap * 2); next->owner = this; }
+        return next->NewItem();
+    }
+};
 /* one caller, so that the compiler writes the member function out */
-TexturePage *Use(Pool<TexturePage> *p) { return p->alloc(); }
+TexturePage *Use(TexturePageList *p) { return p->NewItem(); }

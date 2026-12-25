@@ -21,20 +21,20 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
 struct Widget { char p[0xec]; Widget(); };
 struct SliderWidget : Widget { virtual void f(); char p2[0xf8 - 0xf0]; int f120; SliderWidget() { f120 = 0; } };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+struct SliderWidgetList {
+    SliderWidget *base; SliderWidgetList *next; SliderWidgetList *owner; u32 cap; u32 cnt;
+    SliderWidget *Alloc(u32 n) { return (SliderWidget *)operator new[]((n * sizeof(SliderWidget) + 3) & ~3); }
+    SliderWidgetList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    SliderWidget *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) SliderWidget;
+        if (next == 0) { next = new SliderWidgetList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-SliderWidget *Use(Pool<SliderWidget> *p) { return p->alloc(); }
+SliderWidget *Use(SliderWidgetList *p) { return p->NewItem(); }
 

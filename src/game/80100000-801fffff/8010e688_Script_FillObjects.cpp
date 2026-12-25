@@ -48,7 +48,7 @@ struct LineList { int x0[5]; };
 struct LineIterator { Line *line; int x4[4]; };    /* 80115240, 801123e8, 80112424 */
 
 struct Action;
-struct ActionList { Action **data; ActionList *next, *prev; unsigned int room, count; };    /* 80111704 */
+struct ActionList { Action **data; ActionList *next, *prev; unsigned int room, count; int *Append(const int &v); };    /* 80111704, 80111b1c */
 /* one action for each pad button, in the order UP, DOWN, LEFT, RIGHT, TRIANGLE, CROSS, SQUARE, CIRCLE, START */
 struct ButtonActions { Action *up, *down, *left, *right, *triangle, *cross, *square, *circle, *start, *x24; };
 
@@ -169,11 +169,10 @@ extern "C" void __pp__14WidgetIteratorFv(WidgetIterator *);
 
 extern "C" unsigned char Script_ParseActions(Script *, Action **, const StringList *, int);
 extern "C" Action **NewItem__10ActionListFv(ActionList *);
-template <class T> struct ActionPtrList { T *alloc(const T &v); };    /* written out at 80111b1c */
+struct S8;    /* the 8 bytes of a Frame */
+struct FlipbookFrameList { S8 *Append(const S8 &v); };    /* written out at 8011f568 */
 extern "C" void MenuPage_AddWidget(Menu *, Widget *);
 extern "C" Frame *FlipbookFrame_ctor(Frame *, Texture *, int, int);
-struct S8;    /* the 8 bytes of a Frame */
-template <class T> struct Pool { T *alloc(const T &v); };    /* written out at 8011f568 */
 extern "C" unsigned int FlipbookFrameList_Count(const FrameList *);
 extern "C" Frame *FlipbookFrameList_At(FrameList *, int);
 extern "C" int Find__7PageSetFPCc(const void *, const char *);
@@ -487,7 +486,7 @@ extern "C" int Script_FillObjects(Script *script)
                                 Texture *texture = *found;
                                 unsigned short ticks = time;
                                 Page *sheet = texture->page;
-                                ((Pool<S8> *)&flipbook->frames)->alloc(*(const S8 *)FlipbookFrame_ctor(&frame, texture, ticks, sheet->slots++));
+                                ((FlipbookFrameList *)&flipbook->frames)->Append(*(const S8 *)FlipbookFrame_ctor(&frame, texture, ticks, sheet->slots++));
                                 next = next + 2;
                             }
                             if (FlipbookFrameList_Count(&flipbook->frames) == 0) {
@@ -960,7 +959,7 @@ extern "C" int Script_FillObjects(Script *script)
                                     __dt__10UNI_STRINGFv(&text, -1);
                                     return 0;
                                 }
-                                ((ActionPtrList<int> *)&actions->list)->alloc(*(const int *)action);
+                                ((ActionList *)&actions->list)->Append(*(const int *)action);
                             }
                         } else {
                             __dt__10UNI_STRINGFv(&text, -1);

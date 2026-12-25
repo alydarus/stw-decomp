@@ -13,7 +13,7 @@ extern "C" u8 WString_Equals(const UNI_STRING *, const void *);
 extern "C" bool WString_NotEquals(const UNI_STRING &, const UNI_STRING &);    /* a != b */
 void *operator new(unsigned long, void *);
 inline void *operator new(size_t, void *p, int) { return p; }
-extern "C" void *gc_core_strings_new(u32);
+extern "C" void *__nwa__FUl(u32);
 struct Ent { UNI_STRING k; int v; };
 extern "C" void OwnedBuffer_dtor(Ent **);
 struct TextureTable {
@@ -26,7 +26,7 @@ struct TextureTable {
     Ent *b = At(0);
     Ent *e = At(size);
     size = n;
-    ents = (Ent *)gc_core_strings_new((size * sizeof(Ent) + 3) & ~3);
+    ents = (Ent *)__nwa__FUl((size * sizeof(Ent) + 3) & ~3);
     for (u32 k = 0; k < size; k++) new (At(k)) UNI_STRING(empty);
     for (; b != e; b++) {
         if (WString_NotEquals(b->k, empty) && WString_NotEquals(b->k, deleted)) insert(b->k, b->v);

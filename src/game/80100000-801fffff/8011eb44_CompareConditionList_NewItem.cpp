@@ -20,19 +20,19 @@ static const char *comparisonName[6] = { "<", ">", "=", "<=", ">=", "!=" };
 static const char *operatorName[4] = { "+", "-", "*", "/" };
 inline void *operator new(size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 inline void *operator new(size_t, void *p) { return p; }
-inline void *Alloc(u32 s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
-struct Base_8032328c { virtual void f(); };
-struct CompareCondition : Base_8032328c { char x[12]; virtual void f(); CompareCondition() {} };
-template <class T> struct Pool {
-    T *base; Pool *next; Pool *owner; u32 cap; u32 cnt;
-    T *AllocArray(u32 n) { return (T *)Alloc((n * sizeof(T) + 3) & ~3); }
-    Pool(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = AllocArray(cap); }
-    T *alloc() {
-        if (cnt < cap) return new (&base[cnt++]) T;
-        if (next == 0) { next = new Pool(cap * 2); next->owner = this; }
-        return next->alloc();
+inline void *operator new[](size_t s) { return Memory_Alloc(s, D_80323258, "GC_HW2_Release_Prefix.h", 0x38, 4); }
+struct Condition { virtual void f(); };
+struct CompareCondition : Condition { char x[12]; virtual void f(); CompareCondition() {} };
+struct CompareConditionList {
+    CompareCondition *base; CompareConditionList *next; CompareConditionList *owner; u32 cap; u32 cnt;
+    CompareCondition *Alloc(u32 n) { return (CompareCondition *)operator new[]((n * sizeof(CompareCondition) + 3) & ~3); }
+    CompareConditionList(int n) : next(0), owner(0) { cap = n ? n : 8; cnt = 0; base = Alloc(cap); }
+    CompareCondition *NewItem() {
+        if (cnt < cap) return new (&base[cnt++]) CompareCondition;
+        if (next == 0) { next = new CompareConditionList(cap * 2); next->owner = this; }
+        return next->NewItem();
     }
 };
 
 /* one caller, so that the compiler writes the member function out */
-CompareCondition *Use(Pool<CompareCondition> *p) { return p->alloc(); }
+CompareCondition *Use(CompareConditionList *p) { return p->NewItem(); }

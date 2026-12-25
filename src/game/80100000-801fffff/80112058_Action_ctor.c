@@ -8,7 +8,7 @@ typedef struct PoolSmall {
     const void *vtbl;
 } PoolSmall;
 extern char D_80322E58[];
-void Action_ctor(PoolSmall *e) {
+void __ct__6ActionFv(PoolSmall *e) {
     e->vtbl = D_80322E58;
     e->x0 = 0;
     e->x4 = 0;
