@@ -34,7 +34,7 @@ typedef struct ReplayController {
     u8 replayRequested;
     char p2[0x202 - 0x2];
     u8 checks;
-    u8 x203;
+    u8 making_movie;     /* 8023f32c, for "-makemovie" (800dee44) and the item "Replay to movie" of the debug menu */
     u8 stopRequested;    /* playback ends when set (8023eae0); 8023f360 sets it, 8023ec04/8023ece8 clear it */
     char p205[3];
     u32 checkpoint;

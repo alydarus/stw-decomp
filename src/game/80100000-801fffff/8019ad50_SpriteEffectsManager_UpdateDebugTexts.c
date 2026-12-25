@@ -14,7 +14,7 @@ typedef struct Col { u8 r, g, b, a; } Col;
 typedef struct Sz { int w, h; } Sz;
 typedef struct V3 { float x, y, z, w; } V3;
 typedef struct F { char p[0xc]; void *xc; } F;
-typedef struct G { char p[0x795]; u8 x795; u8 x796; } G;
+typedef struct G { char p[0x795]; u8 ready; u8 open; } G;
 extern F D_80361bf8;
 extern G D_803a64dc;
 extern void TextManager_RemoveText(void *, int, int);
@@ -53,7 +53,7 @@ void SpriteEffectsManager_UpdateDebugTexts(SpriteEffectsManager *o) {
             o->debug_text[k] = -1;
         }
     }
-    if (o->x2034 && !D_803a64dc.x796 && !D_803a64dc.x795) {
+    if (o->debug_texts_on && !D_803a64dc.open && !D_803a64dc.ready) {
         n = 0;
         c14 = kYellow;
         c0c = kGrey;
