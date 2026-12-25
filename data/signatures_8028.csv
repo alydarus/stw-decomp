@@ -91,7 +91,6 @@ addr,name,signature,cls
 802892f8,PowerdustParticle_Update,"u8 PowerdustParticle_Update(P *p, u8 flag, char *o, f32 dt)",clean
 80289690,PowerdustParticle_ctor,void PowerdustParticle_ctor(void),clean
 80289694,PowerdustParticle_dtor,"void *PowerdustParticle_dtor(void *arg0, s16 arg1)",clean
-802896d0,PowerdustSettings_dtor,"void *PowerdustSettings_dtor(void *arg0, s16 arg1)",clean
 802899e8,THPSimpleInit,int THPSimpleInit(int a),clean
 80289afc,THPSimpleQuit,void THPSimpleQuit(void),clean
 80289b50,THPSimpleOpen,int THPSimpleOpen(void *file),clean
@@ -166,7 +165,6 @@ addr,name,signature,cls
 8028ece4,Checkpoint_ClearAll,void Checkpoint_ClearAll(void),clean
 8028ed08,Ent_CHECKPOINT_Restore,void Ent_CHECKPOINT_Restore(T *t),clean
 8028f010,Ent_CHECKPOINT_IsCheckpoint,int Ent_CHECKPOINT_IsCheckpoint(void),clean
-8028f018,Cutscene_dtor,"void *Cutscene_dtor(void *arg0, s16 arg1)",clean
 8028f0a0,Cutscene_ClearCurrent,void Cutscene_ClearCurrent(s32 *arg0),clean
 8028f0ac,Cutscene_Start,"void Cutscene_Start(S *s, P *p)",clean
 8028f1e0,Cutscene_EndCurrent,"void Cutscene_EndCurrent(CurrentCutscene *c, Cutscene *t)",clean
@@ -1120,10 +1118,10 @@ addr,name,signature,cls
 802c245c,udp_cc_open,int udp_cc_open(void),clean
 802c2464,udp_cc_shutdown,int udp_cc_shutdown(void),clean
 802c246c,udp_cc_initialize,"int udp_cc_initialize(void* inputPendingPtrRef, void* monitorCallback)",clean
-802c2474,ddh_cc_initinterrupts,int ddh_cc_initinterrupts(void),clean
+802c2474,ddh_cc_initinterrupts,int ddh_cc_initinterrupts(),clean
 802c2498,ddh_cc_peek,int ddh_cc_peek(),clean
-802c2508,ddh_cc_post_stop,int ddh_cc_post_stop(void),clean
-802c252c,ddh_cc_pre_continue,int ddh_cc_pre_continue(void),clean
+802c2508,ddh_cc_post_stop,int ddh_cc_post_stop(),clean
+802c252c,ddh_cc_pre_continue,int ddh_cc_pre_continue(),clean
 802c2550,ddh_cc_write,"int ddh_cc_write(const u8* bytes, int length)",clean
 802c2610,ddh_cc_read,"int ddh_cc_read(u8* data, int size)",clean
 802c26fc,ddh_cc_close,int ddh_cc_close(),clean
@@ -1134,10 +1132,10 @@ addr,name,signature,cls
 802c28c0,CircleBufferWriteBytes,"int CircleBufferWriteBytes(CircleBuffer* cb, u8* buf, u32 size)",clean
 802c29c8,CircleBufferInitialize,"void CircleBufferInitialize(CircleBuffer* cb, u8* buf, u32 size)",clean
 802c2a18,CBGetBytesAvailableForRead,u32 CBGetBytesAvailableForRead(CircleBuffer* cb),clean
-802c2a20,gdev_cc_initinterrupts,int gdev_cc_initinterrupts(void),clean
+802c2a20,gdev_cc_initinterrupts,int gdev_cc_initinterrupts(),clean
 802c2a44,gdev_cc_peek,int gdev_cc_peek(),clean
-802c2ab4,gdev_cc_post_stop,int gdev_cc_post_stop(void),clean
-802c2ad8,gdev_cc_pre_continue,int gdev_cc_pre_continue(void),clean
+802c2ab4,gdev_cc_post_stop,int gdev_cc_post_stop(),clean
+802c2ad8,gdev_cc_pre_continue,int gdev_cc_pre_continue(),clean
 802c2afc,gdev_cc_write,"int gdev_cc_write(const u8* bytes, int length)",clean
 802c2bbc,gdev_cc_read,"int gdev_cc_read(u8* data, int size)",clean
 802c2cb0,gdev_cc_close,int gdev_cc_close(),clean
