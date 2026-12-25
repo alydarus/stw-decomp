@@ -219,6 +219,7 @@ Keys that begin with PS2_ or XBOX_ are for the other versions. `LARGE_THRESHOLD`
 5. **Hear a sound farther away.** Operation 1. Range and loudness change together, because the range is 10 times this value.
 6. **A new ambient loop.** In the level script: a name, kind 21, operation 9 = 1, 5 = 1, a file. In the level: an entity of type 57 with that name.
 7. **Other music for a part of the level.** A name with kind 25 and a file, started by any entity that takes a sound name. It replaces the running piece if its priority (operation 3) is not lower.
+   *Tried in the game: right. Pieces of equal or higher priority replaced the running one, a piece of 1100 did not replace one of 2200.*
 8. **Silence the music.** A name with kind 27 (stops group 1).
 9. **A new event in code.** Add a row to the table at 80324238 and a script entry with that name. The table object of the range must have room for the row (sizes in 8015f7dc).
 10. **Sounds for a new character type.** Row in 80337920 (type and script name), a script, and rows in the two character tables, which have 85.

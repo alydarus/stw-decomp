@@ -238,6 +238,7 @@ old SAMPLES.DAT is in the pack. Without the file the game computes the paths its
 ## 5. To change X, look at Y
 
 1. **More of an effect at once.** Raise its word in the level's `effect_requirements.txt`. No code change. The cost is memory at load.
+   *Tried in the game: works. `samples 333` instead of 100 in level 1 made the pool that large.*
 2. **An effect of another level is missing.** Its word is 0 there. Add the word, and check that the models it needs are in the level (gibs, rings and pools are models).
 3. **Change smoke or fire of a level.** Edit `<name>.txt` and remove `SAMPLES.DAT` from the pack. Rates and start boxes work even with the file.
 4. **Add a new emitter.** Write `<name>.txt`, add the name to `effect_list.txt`, remove `SAMPLES.DAT`, place an entity of type 60 (80234774, setup 802348b0).

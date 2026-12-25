@@ -171,7 +171,7 @@ Leaving a level puts score plus the points still open into +0x24 (80073fb8).
 1. **More health or stronger from the start:** `CHARACTER_PROG` in that level's file, or the 133 and 100 in 80056aec.
    *Tried in the game: works. CHARACTER_PROG 3 in level 1 gave 399 health and 300 power instead of 133 and 100.*
 2. **All weapons in every level:** the weapon lines there: number 2, without `OFF`.
-   *Tried in the game: the level **stops while loading** if its pack lacks the models. Number n of a weapon means the folder `CHR_MDLS\SPARTAN\<weapon>\VARIATION_n`; `SPARTAN_DISPLAY n` means `BODY\VARIATION_n`. Level 1 has only sword and shield in 1 and 2 (2 without DISPLAY_ATTRIBUTES.TXT), bow in 1 and body in 1. SPEAR, AXE and TWIN_SWORDS 2 there: stop in 8000bee4. *
+   *Tried in the game: the level **stops while loading** if its pack lacks the models. Number n of a weapon means the folder `CHR_MDLS\SPARTAN\<weapon>\VARIATION_n`; `SPARTAN_DISPLAY n` means `BODY\VARIATION_n`. Level 1 has only sword and shield in 1 and 2 (2 without DISPLAY_ATTRIBUTES.TXT), bow in 1 and body in 1. SPEAR, AXE and TWIN_SWORDS 2 there: stop in 8000bee4. With the AXE, SPEAR and TWIN folders of level 6 added to the pack the level loaded and all weapons counted as owned; they were not used in a fight.*
 3. **Power points that count one by one:** the test for exactly 10 in 800565a8.
    *Tried in the game: the original rule is really so: 9 points gave no power, 10 gave 100 (300 instead of 200). 5 health points gave 66 health, 9 damage points 0.36.*
 4. **More arrows:** 30 stands in 80056908 (start), 8017896c (pickups), 80045c2c (after loading a checkpoint) and in the debug menu.

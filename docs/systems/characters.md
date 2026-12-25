@@ -213,7 +213,7 @@ hand to hand at the same time, level 3 up to two more (800a1650).
 5. **Bigger or smaller body:** `CHARACTER_SCALE`. Attack reach and hit spheres grow with it.
    *Tried in the game: 1.5 with FALSE loads and plays; the soldiers still reach and hit the hero as often as before.*
 6. **Ally who cannot die:** `DEFAULT_BATTLE_MODE INVINCIBLE` for the whole type, or the battle mode of the single spawn point (80044474: 1 = VIP, 2 = invincible).
-   *Tried in the game: the values arrive: 2 at the spawn point became battle mode 3, 1 became mode 8.*
+   *Tried in the game: the values arrive: for the whole type it works, a hero who killed 23 men in the original killed none. For single spawn points the values arrive: 2 became battle mode 3, 1 became mode 8.*
 7. **Change sides:** alliance group of the spawn point. If it is 0, the type decides (800ab310). Later in the level: 80048ac4.
 8. **Other drops:** `DEATH_DROP_PICKUP`. The hero's own line is dropped in addition by everybody he kills, except by victims whose line is `PICKUP_TYPE_NOTHING` with 100 % (80046b34).
    *Tried in the game: works. 20 % of a chosen item gave a few of them; with `PICKUP_TYPE_NOTHING` 100 % the power pickups of the hero's line stopped as well.*

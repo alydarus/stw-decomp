@@ -164,8 +164,11 @@ Sides 12 to 20 have no enemies among sides 1 to 20 until the level sets some. Si
 2. **Soldiers who ignore arrows:** answer 2 for events 3 to 5, or ARROW_BLOCK_SKILL 0 for the type in `battle.txt` (the copy inside the level's pak, see `ai.md`). With 0 he no longer blocks; a missile that hits him still makes him fight.
 3. **An ambush:** first order IDLE with answer 2 for all events; a trigger starts a named ATTACK order.
 4. **Wave after wave:** SquadManager with one step per wave. Link the end of step 1 to the name of step 2. Set word 15 in **every** member's order.
+   *Tried in the game: right. With word 15 in the orders of all three members the step ended when their 2 s order ended.*
 5. **A step that never ends:** look for a member without word 15, or an attack order of kind 1, 2 or 5, which never ends.
+   *Tried in the game: right. With word 15 missing in one of three members the step had not ended after 15 s.*
 6. **Traitors:** ACT_CHANGE_ALLIANCE; or change the relation with SETUP_ALLIANCE_GROUP for a whole side.
+   *Tried in the game: ACT_CHANGE_ALLIANCE works: the soldier went from side 4 to side 2.*
 7. **Everybody against everybody:** give two of the groups sides 6 and 10. For more, use new sides 12 to 18 and SETUP_ALLIANCE_GROUP with relation 3; it reaches sides up to 17.
 8. **Tighter shield wall:** 0.7 in 80272e48 and the factor in 801f002c. Bodies push each other apart below the sum of their radii, so stay above 1 m.
 9. **A new formation shape:** add a case to 801f054c and 801efe60 and write a "place" function like 801f0b34. It only has to fill the post position, the direction and the flag in the soldier.

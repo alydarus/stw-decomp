@@ -68,6 +68,14 @@ The recipes in these guides were written from the source. This page says which o
 | rendering.md 4 | sun, ambient, fog | type 85 record | 130 130 110 | 10 20 30 | the values arrive |
 | sound.md 2, 12 | MISC.TXT | effects 0.5, ear 0.75, 6 nodes | 0.7, 0.25, 4 | 0.5, 0.75, 6 | the values arrive |
 | effects.md | mode of an emitter | word corrected in 4 files | mode 1 | mode 2 | works |
+| characters.md 6 | a whole type that cannot die | DEFAULT_BATTLE_MODE INVINCIBLE | 23 kills in 2,000 steps | 0 kills, all 23 alive with 1 health | works |
+| activities.md 8 | immune to being thrown | IMPACT_LEVEL IMPACT_IN_AIR IMPACT_LEVEL_2 for the hero, against throwing blows | he flies | he only flinches | works |
+| player.md 2, level_files.md 10 | all weapons, with the models of level 6 added to the pack | 12 files | stops while loading | loads and runs, all weapons count as owned | works; not used in a fight |
+| squads_and_orders.md 4, 5 | a squad step ends when all members report | word 15 set in all three orders; missing in one | - | ended with the 2 s order; never ended | right |
+| squads_and_orders.md 6 | traitor | ACT_CHANGE_ALLIANCE | side 4 | side 2 | works |
+| effects.md 1 | more of an effect at once | samples 333 in level 1 | pool of 100 | pool of 333 | works |
+| rendering.md 1 | limits of the five meshes | four constants to 1e6 | 64, 144, 484, 1296 | 1e6 in all loaded types | the values arrive |
+| sound.md 7 | other music | four pieces, priority 1000, 1000, 2200, 1100 | - | each replaced the one before; 1100 did not replace 2200 | right |
 
 ### The faults of the original
 
@@ -91,6 +99,11 @@ Details stand at each entry of [original_faults.md](original_faults.md).
 - Everything that changes program code or a number written inside an instruction (limits such as 5, 10, 24 or 40, new orders, new moves). The port has no way for that without changing the port itself. Only numbers that lie as constants in `main.dol` could be changed.
 - Everything that only the eye or ear can judge: shadows, glow, trails, loudness, music.
 - The recipes for the menus and the memory card.
+
+### Tried without a clear result
+
+- squads_and_orders.md 7 (sides 6 and 10 fight each other) and entities.md 6 (something after N deaths): two groups of added soldiers stood still in the test and did not fight. The likely cause is the test's own orders, so it proves nothing about the recipes.
+- characters.md 8, 0 per cent: none of 87 victims dropped the item, too few to see one in a hundred.
 
 ### If you repeat this
 

@@ -218,6 +218,7 @@ If the hero attacks, the row of the table is not type 0 but the one of his weapo
 7. **Make an attack throw people:** `WEAPON_DAMAGE x = n IMPACT_IN_AIR DENY_REMAP`.
    *Tried in the game: works. The hero flies (activity 0x3E) at every blow of the weak grunts instead of only flinching (0x3D).*
 8. **Make one type immune to being thrown:** `IMPACT_LEVEL IMPACT_IN_AIR IMPACT_LEVEL_2` and, against `DENY_REMAP`, `FORCE_IMPACT_REMAP YES`.
+   *Tried in the game: works. Against blows that throw, the hero with this line only flinched (0x3D) and never flew (0x3E).*
 9. **Vulnerable rolls:** clear or do not set +0x30C bit 0x20 in 80011cf4 (roll) and 800105d0 (dodge). The AI reads the same bit to see whether somebody is dodging.
 10. **Parry at the right moment:** 8004a71c is the one place for blocked blows; time since the guard began is available as `block_held_time` in Health (counted by 8009fc08).
 11. **Wider clash window:** 0.1 s and 0.2 s in 80047c3c.

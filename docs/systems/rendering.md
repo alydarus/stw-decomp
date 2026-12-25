@@ -177,6 +177,7 @@ Flashes (all in 800dfe78 to 800e0354) are given by size, width and fade time in 
 ## 5. To change X, look at Y
 
 1. **Draw better soldiers at a distance.** Raise the four limits in `LodMeshes_Load` 8020daf8. Mind that they are squares. With all four at 1e6 every soldier uses mesh 0.
+   *Tried in the game: the four numbers are the constants 8047e188 to 8047e194 in `main.dol`; 1e6 there reached all loaded types. The picture was not looked at.*
 2. **Use one mesh only.** The third argument of 8020daf8 (`few`) gives one mesh. The byte sda_m74fc forces the last mesh for every level of detail.
 3. **See further.** Raise the fog number of the type 85 record. Above about 555 it has no effect until the far plane (600, 8008104c) is raised too.
    Watch the 10,000 list nodes.
