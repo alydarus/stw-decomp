@@ -16,7 +16,7 @@ struct O {
 };
 extern "C" Character *sda_m7708;
 extern "C" void *D_804575a0[];
-extern "C" u8 fn_80066434(O *);
+extern "C" u8 Entity_is_enabled_with_parents(O *);
 extern "C" W *Entity_get_target(O *);
 static inline void set3(V3 *p, float x, float y, float z) { p->x = x; p->y = y; p->z = z; }
 static inline float sq(float v) { return v * v; }
@@ -25,7 +25,7 @@ static inline void fade(O *o) {
     else o->alpha = 0;
 }
 extern "C" void Ent_USE_MARKER_Think(O *o) {
-    if (fn_80066434(o) && Entity_get_target(o)->vis(sda_m7708) && D_804575a0[0] == 0) {
+    if (Entity_is_enabled_with_parents(o) && Entity_get_target(o)->vis(sda_m7708) && D_804575a0[0] == 0) {
         V3 d;
         V3 *pd = &d;
         float d2;

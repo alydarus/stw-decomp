@@ -47,7 +47,7 @@ typedef struct { char p0[0x40]; } EntityManager;
 extern EntityManager D_8035b330;
 extern KillzoneLink D_803cac8c[170];
 extern Globals D_80358f58;
-extern u8 fn_80066434(Ent_SHOOTER *shooter);
+extern u8 Entity_is_enabled_with_parents(Ent_SHOOTER *shooter);
 extern Ent_KILLZONE *EntityManager_get_entity_mapped(EntityManager *manager, int id);
 extern void Ent_KILLZONE_remove_shooter(Ent_KILLZONE *killzone, Ent_SHOOTER *shooter);
 extern void Ent_SHOOTER_clear_target(Ent_SHOOTER *shooter);
@@ -89,7 +89,7 @@ static inline void add_shooter(Ent_KILLZONE *killzone, Ent_SHOOTER *shooter, int
     }
 }
 void Ent_SHOOTER_EnabledChanged(Ent_SHOOTER *shooter) {
-    if (fn_80066434(shooter)) {
+    if (Entity_is_enabled_with_parents(shooter)) {
         shooter->killzone = EntityManager_get_entity_mapped(&D_8035b330, shooter->killzone_id);
         add_shooter(shooter->killzone, shooter, shooter->target_mode, shooter->target_uid);
         shooter->wait = 0;

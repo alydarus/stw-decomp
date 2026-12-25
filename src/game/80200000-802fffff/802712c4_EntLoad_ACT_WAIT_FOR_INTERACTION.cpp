@@ -8,7 +8,7 @@
    "GC_HW2_Release_Prefix.h" with line 51 (and 548 pass line 56, new[]), which only a function inside that header gives.
    Grey area: the members are still raw offsets; the file string of operator new is an offset into the pool D_8030daf8. */
 typedef unsigned int u32;
-struct Spec { char p0[0x38]; int zone; char p3c[4]; char reaction_codes[0x18]; char reaction_params[0x18]; u32 idle_kind; char p74[4]; int text_database; char p7c[4]; int text_name; };
+struct Spec { char p0[0x38]; int spawn_point; char p3c[4]; char reaction_codes[0x18]; char reaction_params[0x18]; u32 idle_kind; char p74[4]; int text_database; char p7c[4]; int text_name; };
 struct D_80314324 { char p0[0x60]; D_80314324(int, char *); };
 struct Group;
 struct Loader { char p0[0xc]; Group **entities; char p10[0x3c - 0x10]; char *names; };
@@ -17,8 +17,8 @@ extern char D_8033e328[], D_8030daf8[], D_80361bf8[];
 void *Memory_Alloc(u32, char *, const char *, int, int);
 int EntityManager_find_text_database(Loader *, int);
 char *TextManager_FindText(void *, void *, int);
-void EntityZone_add_entity(Group *, D_80314324 *);
-void fn_8002ecd4(D_80314324 *, void *, void *);
+void Ent_CHARACTER_add_order(Group *, D_80314324 *);
+void Order_SetReactions(D_80314324 *, void *, void *);
 D_80314324 *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp);
 }
 inline void *operator new(unsigned long n) { return Memory_Alloc(n, D_8033e328, D_8030daf8 + 0x1c2, 0x33, 4); }
@@ -27,8 +27,8 @@ D_80314324 *EntLoad_ACT_WAIT_FOR_INTERACTION(Loader *o, Spec **pp) {
     int id = EntityManager_find_text_database(o, s->text_database);
     char *text = TextManager_FindText(D_80361bf8, o->names + s->text_name, id);
     D_80314324 *x = new D_80314324(s->idle_kind, text);
-    Group *g = o->entities[s->zone];
-    EntityZone_add_entity(g, x);
-    fn_8002ecd4(x, s->reaction_codes, s->reaction_params);
+    Group *g = o->entities[s->spawn_point];
+    Ent_CHARACTER_add_order(g, x);
+    Order_SetReactions(x, s->reaction_codes, s->reaction_params);
     return x;
 }

@@ -1,4 +1,4 @@
-/* 800e80e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__10DebugPauseFv */
+/* 800e80e8 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Update__9GamePauseFv */
 //CPP
 #include "match/ctx.h"
 
@@ -44,8 +44,8 @@ void Build__9DebugMenuFv(DebugMenu *);    /* Build */
 void Update__9DebugMenuFv(DebugMenu *);    /* Update */
 void PauseMenus_Update(Menus *);
 }
-/* stops the game for the debug menu */
-struct DebugPause {
+/* the pause of the game: Start button, pad pulled out, 120 s without input (800e80e8); the debug menu uses it too */
+struct GamePause {
     u8 paused;
     u8 x1;
     u8 wasPaused;
@@ -54,7 +54,7 @@ struct DebugPause {
     void Toggle();    /* 0x800e83ec */
     void Update();
 };
-void DebugPause::Update() {
+void GamePause::Update() {
     Game *game = &D_80365d8c;    /* the DOL loads the address before the first test (0x800e80f0) */
     if (!paused && D_803a64dc.singleStep) paused = 1;
     if (!Pad_IsConnected(*game->pads->first) && !D_8038d3c8.IsOver()) {

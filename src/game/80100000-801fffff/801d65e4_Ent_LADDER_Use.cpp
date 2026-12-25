@@ -11,14 +11,14 @@ extern "C" int LadderUserArray_IndexOf(void *, Character *);
 extern "C" u8 LadderUserArray_Add(void *, Character *);
 extern "C" void fn_80066840(Ladder *);
 struct Ladder;
-extern "C" u8 fn_80066434(Ladder *);
+extern "C" u8 Entity_is_enabled_with_parents(Ladder *);
 extern "C" void Character_ClearUseObject(Character *);
 struct Ladder {
     char p[0x48]; float split_y; char p4c[0xa4 - 0x4c]; char list[0x10]; Bits8 fb4;
     void Use(Arg *a);
 };
 void Ladder::Use(Arg *a) {
-    if (fn_80066434(this)) {
+    if (Entity_is_enabled_with_parents(this)) {
         Character *o = a->getT();
         u8 ok;
         if (o->char_type == 0) fb4.b0 = 1;

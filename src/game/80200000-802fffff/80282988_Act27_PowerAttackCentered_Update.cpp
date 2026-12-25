@@ -67,7 +67,7 @@ u8 PowerAttackCentered_CheckVictimResists(Act27_PowerAttackCentered *, float *, 
 void Activities_StartFrazzledByPower(Bits8 *, Character *, float);
 void Activities_StartPowerAttackResist(Bits8 *, Character *, float);
 void Act27_PowerAttackCentered_StartHoldEffects(Act27_PowerAttackCentered *);
-void PowerState_spend_rage(PowerState *, int);
+void PowerState_spend_power(PowerState *, int);
 void Character_TakePowerAttackHit(Character *, Character *);
 void Act27_PowerAttackCentered_EndHold(Act27_PowerAttackCentered *);
 void Act27_PowerAttackCentered_UpdateHoldEffects(Act27_PowerAttackCentered *);
@@ -175,7 +175,7 @@ void Act27_PowerAttackCentered_Update(Act27_PowerAttackCentered *s) {
                         }
                         s->holding = 1;
                         Act27_PowerAttackCentered_StartHoldEffects(s);
-                        PowerState_spend_rage(s->base.owner->power, 100);
+                        PowerState_spend_power(s->base.owner->power, 100);
                     }
                 }
             } else {

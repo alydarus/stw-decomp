@@ -22,7 +22,7 @@ typedef struct {
 } Display;
 
 extern Display *sda13_m7504;
-extern u8 fn_80066434(Ent_INFOTEXT_LABELLED *infotext);
+extern u8 Entity_is_enabled_with_parents(Ent_INFOTEXT_LABELLED *infotext);
 extern void fn_80066840(Ent_INFOTEXT_LABELLED *infotext);
 extern void Entity_remove_from_update_list(Ent_INFOTEXT_LABELLED *infotext);
 extern void Show__8MessagesFPCciUif(Messages *messages, void *text, int kind, u32 priority, f32 time);
@@ -31,7 +31,7 @@ extern void TextPair_Show(TextPair *pair, void *text, int);
 extern void Hide__8TextPairFv(TextPair *pair);
 
 void Ent_INFOTEXT_LABELLED_EnabledChanged(Ent_INFOTEXT_LABELLED *infotext) {
-    if (fn_80066434(infotext) != 0 && infotext->active == 0) {
+    if (Entity_is_enabled_with_parents(infotext) != 0 && infotext->active == 0) {
         infotext->frame = 0;
         fn_80066840(infotext);
         if (infotext->as_text_pair != 0) {
@@ -41,7 +41,7 @@ void Ent_INFOTEXT_LABELLED_EnabledChanged(Ent_INFOTEXT_LABELLED *infotext) {
         Show__8MessagesFPCciUif(&sda13_m7504->messages, infotext->text, 0, 0, 0.0f);
         return;
     }
-    if (fn_80066434(infotext) == 0 && infotext->active != 0) {
+    if (Entity_is_enabled_with_parents(infotext) == 0 && infotext->active != 0) {
         Entity_remove_from_update_list(infotext);
         if (infotext->as_text_pair != 0) {
             Hide__8TextPairFv(&sda13_m7504->text_pair);

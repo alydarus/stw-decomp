@@ -50,7 +50,7 @@ extern "C" void Radar_MarkSpeaker(char *list, EntityInterface *e);
 extern "C" void Radar_UnmarkSpeaker(char *list, EntityInterface *e);
 extern "C" void Entity_set_enabled(Cue *c, int a);
 extern "C" void Entity_trigger_self(Cue *c);
-extern "C" u8 fn_80066434(EntityInterface *e);
+extern "C" u8 Entity_is_enabled_with_parents(EntityInterface *e);
 
 static inline f32 dist2(const V *a, const V *b)
 {
@@ -76,13 +76,13 @@ extern "C" void Ent_VOICEOVER_Think(Cue *c)
         return;
     }
     if (c->rebind) {
-        if (fn_80066434(c->source) && c->follower)
+        if (Entity_is_enabled_with_parents(c->source) && c->follower)
             c->follower->set(c->source->GetPosition(), (Character *)c->source->GetCharacter());
         c->rebind = 0;
     }
     if (c->source) {
         who = (Character *)c->source->GetCharacter();
-        if (!fn_80066434(c->source)) Entity_set_enabled(c, 0);
+        if (!Entity_is_enabled_with_parents(c->source)) Entity_set_enabled(c, 0);
         if (who) {
             if (who->flags233.b1 || who->flags23a.b6) {
                 if (c->follower && c->follower->busy()) c->follower->stop();

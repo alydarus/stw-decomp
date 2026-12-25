@@ -11,7 +11,7 @@ typedef unsigned short u16;
 typedef struct { char p[0x20]; int pair_kind; int state; char p28[0x5c - 0x28]; Character *starter; int starter_uid; Character *responder; int responder_uid; } Ent_GENERIC_CHAT_MANAGER;
 extern u8 SoundStreams_IsPlaying(int);
 extern u8 SoundStreams_IsStarting(int);
-extern u8 fn_80066434(Character *);
+extern u8 Entity_is_enabled_with_parents(Character *);
 extern void *D_804575a0[];
 static inline u8 busy(void)
 {
@@ -29,7 +29,7 @@ int Ent_GENERIC_CHAT_MANAGER_begin_conversation(Ent_GENERIC_CHAT_MANAGER *chat, 
 {
   if (chat->state) return 0;
   chat->state = 0;
-  if (!busy() && a && b && fn_80066434(a) && fn_80066434(b)) {
+  if (!busy() && a && b && Entity_is_enabled_with_parents(a) && Entity_is_enabled_with_parents(b)) {
     u8 ka = 0, kb = 0;
     switch (a->char_type) {
     case 0x17: case 0x21: case 0x4a: ka = 1;

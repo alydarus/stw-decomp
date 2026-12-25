@@ -19,7 +19,7 @@ extern "C" void *D_804575a0[];
 extern "C" char sda_m6630;
 extern "C" u8 SoundStreams_IsPlaying(int);
 extern "C" u8 SoundStreams_IsStarting(int);
-extern "C" u8 fn_80066434(Character *);
+extern "C" u8 Entity_is_enabled_with_parents(Character *);
 extern "C" int Rng_int(char *, int);
 extern "C" void Debug_Printf(const char *, ...);
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x80301e98
@@ -53,7 +53,7 @@ static inline u8 busy() {
 extern "C" u8 Ent_GENERIC_CHAT_MANAGER_play_one_liner(Ent_GENERIC_CHAT_MANAGER *chat, Character *e);
 u8 Ent_GENERIC_CHAT_MANAGER_play_one_liner(Ent_GENERIC_CHAT_MANAGER *chat, Character *e) {
     if (chat->state) return 0;
-    if (!busy() && fn_80066434(e)) {
+    if (!busy() && Entity_is_enabled_with_parents(e)) {
         Sound *w = 0;
         switch (e->char_type) {
         case 0x17:

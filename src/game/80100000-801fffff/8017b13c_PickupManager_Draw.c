@@ -7,7 +7,7 @@
 #include "match/pickup.h"
 
 
-u8 fn_80066434(Pickup *);
+u8 Entity_is_enabled_with_parents(Pickup *);
 void Pickup_Draw(Pickup *);
 
 void PickupManager_Draw(PickupManager *manager) {
@@ -16,13 +16,13 @@ void PickupManager_Draw(PickupManager *manager) {
     for (i = 0; i < manager->placed_count; i++) {
         Pickup *pickup = manager->placed[i];
         if (pickup != 0 && pickup->is_orb == 0) {
-            if (fn_80066434(pickup)) {
+            if (Entity_is_enabled_with_parents(pickup)) {
                 Pickup_Draw(manager->placed[i]);
             }
         }
     }
     for (i = 0; i < manager->dynamic_count; i++) {
-        if (fn_80066434(&manager->dynamic[i])) {
+        if (Entity_is_enabled_with_parents(&manager->dynamic[i])) {
             Pickup *pickup = &manager->dynamic[i];
             if (pickup->is_orb == 0) {
                 Pickup_Draw(pickup);

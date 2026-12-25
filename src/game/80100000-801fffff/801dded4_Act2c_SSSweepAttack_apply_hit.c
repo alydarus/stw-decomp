@@ -68,7 +68,7 @@ extern char D_803af484[];
 extern char D_803d6c24[];
 extern void fn_80020b5c(ActivityData *, Character *, int, int, int);
 extern void fn_80020d5c(ActivityData *, Character *, int, int);
-extern void PowerState_spend_rage(void *, int);
+extern void PowerState_spend_power(void *, int);
 extern void SoundEvents_PlayOnCharacter(char *, int, Character *);
 extern void Ares_FlareEffect0(void *, int);
 extern void SoundSystem_PlayAt(int, char *, int);
@@ -82,8 +82,8 @@ void Act2c_SSSweepAttack_apply_hit(ActivityData *o, Character *q) {
     q->activity.data.flags.half.f11 = 1;
     if (!q->flags234.b0) fn_80020b5c(b, o->owner, 3, 4, 0);
     else fn_80020d5c(b, o->owner, 4, 0);
-    PowerState_spend_rage(q->power, 0x19);
-    PowerState_spend_rage(o->owner->power, 100);
+    PowerState_spend_power(q->power, 0x19);
+    PowerState_spend_power(o->owner->power, 100);
     if (q->char_type == 0x34) {
         if (sda_m62a8) {
             SoundEvents_PlayOnCharacter(D_803af484, 0x8e, q);

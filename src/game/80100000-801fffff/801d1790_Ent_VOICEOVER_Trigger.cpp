@@ -28,12 +28,12 @@ struct Ent_TYPE_173 {
 };
 
 extern "C" u8 Entity_parent_allows(Ent_TYPE_173 *e);
-extern "C" u8 fn_80066434(Entity *e); /* all_flag; the catalogue name is shared with 801466ec */
+extern "C" u8 Entity_is_enabled_with_parents(Entity *e); /* all_flag; the catalogue name is shared with 801466ec */
 extern "C" void fn_8015f5b4(Sub *s);
 extern "C" void Entity_set_enabled(Ent_TYPE_173 *e, int en);
 
 extern "C" void Ent_VOICEOVER_Trigger(Ent_TYPE_173 *self) {
-    if (Entity_parent_allows(self) && self->speaker && fn_80066434(self->speaker)) {
+    if (Entity_parent_allows(self) && self->speaker && Entity_is_enabled_with_parents(self->speaker)) {
         Chr *c = (Chr *)self->speaker->s42();
         if ((c && !c->flags233.f40 && !c->flags23a.f02) || c == 0) {
             fn_8015f5b4(&self->sound);

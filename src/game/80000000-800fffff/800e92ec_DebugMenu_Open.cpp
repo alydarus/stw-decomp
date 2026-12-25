@@ -36,7 +36,7 @@ void SceneLighting_DisableBlur(void *);
 u8 EntityManager_get_entity_log(Lst *);
 u32 EntityManager_get_scripted_master_count(Lst *);
 Nm *EntityManager_get_scripted_master(Lst *, u32);
-u8 fn_80066434(Nm *);
+u8 Entity_is_enabled_with_parents(Nm *);
 void SceneLightingState_GetCurrent(Env *, void *);
 u16 battle_damage_table_damage(int, int);
 int sprintf(char *, const char *, ...);
@@ -144,7 +144,7 @@ extern "C" void Build__9DebugMenuFv(O *o) {
             p = EntityManager_get_scripted_master(&D_8035b330, j++);
             strncpy(d = D_8031d160[k], p->name(), 0x28);
             d[0x28] = 0;
-            o->on[k] = fn_80066434(p);
+            o->on[k] = Entity_is_enabled_with_parents(p);
         }
         for (; k < 0x120; k++) {
             strcpy(D_8031d160[k], "");

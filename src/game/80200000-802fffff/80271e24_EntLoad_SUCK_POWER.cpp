@@ -42,11 +42,11 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_SUCK_POWER_init(D_80311fe0 *, int);
-extern "C" void fn_8002ecd4(D_80311fe0 *, char *, char *);
-extern "C" void EntityZone_add_entity(void *, D_80311fe0 *);
+extern "C" void Order_SetReactions(D_80311fe0 *, char *, char *);
+extern "C" void Ent_CHARACTER_add_order(void *, D_80311fe0 *);
 typedef struct S80271e24b {
     char p0[0x38];
-    int  zone;
+    int  spawn_point;
     char p3c[0x4];
     char reaction_codes[0x18];
     char reaction_params[0x18];
@@ -56,8 +56,8 @@ extern "C" D_80311fe0 *EntLoad_SUCK_POWER(S80271e24 *self, S80271e24b **argp) {
     S80271e24b *s = *argp;
     D_80311fe0 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80311fe0;
     Ent_SUCK_POWER_init(o, s->entity_id);
-    void *d = ((void **)self->xc)[s->zone];
-    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
-    EntityZone_add_entity(d, o);
+    void *d = ((void **)self->xc)[s->spawn_point];
+    Order_SetReactions(o, s->reaction_codes, s->reaction_params);
+    Ent_CHARACTER_add_order(d, o);
     return o;
 }

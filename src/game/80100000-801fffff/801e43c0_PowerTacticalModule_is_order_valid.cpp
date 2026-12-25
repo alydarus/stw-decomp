@@ -10,8 +10,8 @@ struct Pickup {
     u8 markedMask;
 };
 
-extern "C" u8 fn_80066434(Pickup *);
+extern "C" u8 Entity_is_enabled_with_parents(Pickup *);
 
 extern "C" bool PowerTacticalModule_is_order_valid(PowerTacticalModule *m) {
-    return m->pickup && fn_80066434(m->pickup) && m->pickup->markedMask == 0;
+    return m->pickup && Entity_is_enabled_with_parents(m->pickup) && m->pickup->markedMask == 0;
 }

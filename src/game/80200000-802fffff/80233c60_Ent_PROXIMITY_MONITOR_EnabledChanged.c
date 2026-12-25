@@ -4,12 +4,12 @@ typedef struct Ent_PROXIMITY_MONITOR {
     char p0[0x38];
     f32 last_sq;                /* 0x38 -1 before the first look */
 } Ent_PROXIMITY_MONITOR;
-u8 fn_80066434(Ent_PROXIMITY_MONITOR *);
+u8 Entity_is_enabled_with_parents(Ent_PROXIMITY_MONITOR *);
 void fn_80066840(Ent_PROXIMITY_MONITOR *);
 void Entity_remove_from_update_list(Ent_PROXIMITY_MONITOR *);
 
 void Ent_PROXIMITY_MONITOR_EnabledChanged(Ent_PROXIMITY_MONITOR *self) {
-    if (fn_80066434(self) == 0) {
+    if (Entity_is_enabled_with_parents(self) == 0) {
         Entity_remove_from_update_list(self);
     } else {
         fn_80066840(self);

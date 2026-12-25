@@ -20,7 +20,7 @@ extern "C" void Flipbook_Advance(Flipbook *, int);
 extern "C" void Entity_set_enabled(void *, int);
 extern "C" void RigidBody_Reset(RigidBody *);
 extern "C" void fn_8015f5b0(Obj **);
-extern "C" u8 fn_80066434(Ent_CHEST *);
+extern "C" u8 Entity_is_enabled_with_parents(Ent_CHEST *);
 extern "C" void CollisionGroups_DisableRange(int *, int, int);
 extern "C" void CollisionGroups_EnableRange(int *, int, int);
 static inline void kick(RigidBody *o) {
@@ -73,6 +73,6 @@ extern "C" void Ent_CHEST_ApplyState(Ent_CHEST *a) {
         if (a->setup.kind == 8) Entity_set_enabled(a->closing_entity, 0);
         break;
     }
-    if (a->state == 6 || !fn_80066434(a)) CollisionGroups_DisableRange(&sda_m70d8, a->setup.first_group, a->setup.group_count);
+    if (a->state == 6 || !Entity_is_enabled_with_parents(a)) CollisionGroups_DisableRange(&sda_m70d8, a->setup.first_group, a->setup.group_count);
     else CollisionGroups_EnableRange(&sda_m70d8, a->setup.first_group, a->setup.group_count);
 }

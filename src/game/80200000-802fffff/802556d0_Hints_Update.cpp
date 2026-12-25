@@ -21,13 +21,13 @@ struct G7ed { char p[0x29]; u8 x29; };
 struct G3c8 { char p[0x7c]; int x7c; };
 struct G330 { char p[0x3ed4]; u32 x3ed4; };
 struct G434 { f32 x0; f32 x4; f32 x8; };
-struct DebugPause { u8 paused; u8 x1; };    /* 800e80c8; x1 stops the game as well: a tip sets it here */
+struct GamePause { u8 paused; u8 x1; };    /* 800e80c8; x1 stops the game as well: a tip sets it here */
 extern "C" {
 extern Sm *sda_m7500;
 extern Character *sda_m7708;
 extern void *sda_m7504;
 extern int sda_m7010;
-extern DebugPause sda_m7068;
+extern GamePause sda_m7068;
 extern G7ed D_803a7ed0;
 extern G3c8 D_8038d3c8;
 extern G330 D_8035b330;

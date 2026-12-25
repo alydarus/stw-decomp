@@ -1,4 +1,4 @@
-/* Level_CheckDebugWarps @ 80074230  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
+/* Level_CheckRestartAndWarps @ 80074230  EXACT GC/2.7 -O4,s -str pool - worker AN (in-TU defined data anchor) */
 struct V { void **p; unsigned n; int pad[4]; };
 struct G { char pad0[0x2e]; unsigned char f2e; char pad1[0x14b - 0x2f]; unsigned char en[64]; };
 struct O { char pad[0x7c]; int s; };
@@ -9,7 +9,8 @@ extern "C" void GameState_GoToScene(O *, void *, int);
 extern "C" void GameState_Restart(O *, int);
 extern "C" void Level_CountReload(void);
 extern "C" void Level_Restart(void *);
-extern "C" void Level_CheckDebugWarps(void *a) {
+/* the warps and the restart of the debug menu, and every restart of the level: state 6 (800dc2c8) after a death or from the pause menu */
+extern "C" void Level_CheckRestartAndWarps(void *a) {
     unsigned i;
     for (i = 0; i < g_vec.n; i++) {
         if (g_game.en[i] != 0)

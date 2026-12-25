@@ -7,13 +7,13 @@
    - Grey, bool return: the DOL returns the flag register directly (mr r3,r30); a u8 return adds clrlwi.
    - Grey, locals declared first and assigned after: the colours are ready r29, res r30, idle r31 while the zero
      is made in res's register and copied to idle then ready (assignment order res, idle, ready).
-   - fn_80066434: catalogue symbol all_flag is shared by two rows, so it is called by address. */
+   - Entity_is_enabled_with_parents: catalogue symbol all_flag is shared by two rows, so it is called by address. */
 #include "match/ctx.h"
 
 struct Slot { char p0[0x20]; void *occupant; };
 struct O;
 extern "C" {
-u8 fn_80066434(O *o);
+u8 Entity_is_enabled_with_parents(O *o);
 u8 Ent_BALLISTA3_IsAtUsePoint(O *o, void *p);
 }
 
@@ -32,7 +32,7 @@ static inline bool can_take(O *o, void *p)
     ready = false;
     ok = true;
     if (o->child->occupant && o->child->occupant != p) ok = false;
-    if (ok && fn_80066434(o)) ready = true;
+    if (ok && Entity_is_enabled_with_parents(o)) ready = true;
     if (ready && !o->hidden) idle = true;
     if (idle) {
         bool acc = false;

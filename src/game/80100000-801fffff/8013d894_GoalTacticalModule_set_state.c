@@ -11,5 +11,5 @@ typedef struct GoalTacticalModule {
     s16 state_priority;
     u8 a0 : 1, a1 : 1, a2 : 1, a3 : 1, a4 : 1, a5 : 1, a6 : 1, a7 : 1;
 } GoalTacticalModule;
-u8 fn_80066434(void *);
-void GoalTacticalModule_set_state(GoalTacticalModule *p, int s) { if (s <= 1) { if (p->goal) { if (fn_80066434(p->goal)) s = 6; } } p->state = s; switch (p->state) { case 0: p->state_priority = 3; break; case 1: p->state_priority = 3; break; case 2: p->state_priority = 3; break; case 3: p->state_priority = 67; break; case 4: p->state_priority = 3; break; case 5: p->state_priority = 67; break; case 6: p->a0 = 0; p->state_priority = 0x43; break; case 7: p->state_priority = 67; break; case 8: p->state_priority = 45; break; case 9: p->state_priority = 45; break; } }
+u8 Entity_is_enabled_with_parents(void *);
+void GoalTacticalModule_set_state(GoalTacticalModule *p, int s) { if (s <= 1) { if (p->goal) { if (Entity_is_enabled_with_parents(p->goal)) s = 6; } } p->state = s; switch (p->state) { case 0: p->state_priority = 3; break; case 1: p->state_priority = 3; break; case 2: p->state_priority = 3; break; case 3: p->state_priority = 67; break; case 4: p->state_priority = 3; break; case 5: p->state_priority = 67; break; case 6: p->a0 = 0; p->state_priority = 0x43; break; case 7: p->state_priority = 67; break; case 8: p->state_priority = 45; break; case 9: p->state_priority = 45; break; } }

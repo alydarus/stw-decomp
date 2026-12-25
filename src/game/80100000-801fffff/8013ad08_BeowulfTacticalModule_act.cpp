@@ -51,7 +51,7 @@ void stop_moving__14SteeringHelperFv(SteeringHelper *);
 void Hints_SetBossSituation(void *, int);
 void Activities_StartFireThrowTwoPart(void *, Entity *);
 void TargetModule_mark_attack_started(TargetModule *, int);
-void PowerState_spend_rage(PowerState *, int);
+void PowerState_spend_power(PowerState *, int);
 void Fireballs_LaunchStationary(void *, V4 *, Character *);
 void Activities_StartFireThrow(void *, Character *);
 }
@@ -296,7 +296,7 @@ extern "C" void BeowulfTacticalModule_act(BeowulfTacticalModule *o) {
             o->step_time += o->manager->frame_time;
             c = o->host->power;
             if (c) {
-                PowerState_spend_rage(c, c->power);
+                PowerState_spend_power(c, c->power);
             }
             e = o->host;
             if (e->state30c.b0) {

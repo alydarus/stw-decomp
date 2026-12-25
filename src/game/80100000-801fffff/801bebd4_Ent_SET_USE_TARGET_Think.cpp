@@ -70,7 +70,7 @@ void Ent_USE_PACKAGE_SetRemainingFromAnimation(Gush *g, Ch *c);
 void CameraState_LeaveSpecialMode(void *a);
 void Entity_set_enabled(BloodGush *o, int a);
 void Entity_remove_from_update_list(BloodGush *o);
-u8 fn_80066434(BloodGush *o);
+u8 Entity_is_enabled_with_parents(BloodGush *o);
 }
 
 extern "C" void Think__18Ent_SET_USE_TARGETFv(BloodGush *o)
@@ -159,7 +159,7 @@ extern "C" void Think__18Ent_SET_USE_TARGETFv(BloodGush *o)
                 o->victim = NULL;
                 Entity_remove_from_update_list(o);
             }
-            if (!fn_80066434(o)) Entity_remove_from_update_list(o);
+            if (!Entity_is_enabled_with_parents(o)) Entity_remove_from_update_list(o);
             break;
         }
     } while (again);

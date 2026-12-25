@@ -44,7 +44,7 @@ struct Ent_CONVERSATION : EntityInterface {
 };
 struct EntityManager;
 extern "C" EntityManager D_8035b330;
-extern "C" u8 fn_80066434(EntityInterface *);              /* is it switched on */
+extern "C" u8 Entity_is_enabled_with_parents(EntityInterface *);              /* is it switched on */
 extern "C" void Entity_set_enabled(EntityInterface *, int on);    /* switches it on or off */
 extern "C" void EntityManager_trigger(EntityManager *, int id, EntityInterface *by);    /* triggers the entity with that id */
 void Ent_CONVERSATION::Trigger(EntityInterface *by) {
@@ -64,7 +64,7 @@ void Ent_CONVERSATION::Trigger(EntityInterface *by) {
         } else {
             current = 0xffffffff;
         }
-    } else if (!fn_80066434(this)) {
+    } else if (!Entity_is_enabled_with_parents(this)) {
         current = first;
         EntityManager_trigger(&D_8035b330, first, this);
         Entity_set_enabled(this, 1);

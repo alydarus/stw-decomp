@@ -12,7 +12,7 @@ struct Ent_SHRINE {
     u8 *Load(u8 *data);     /* +0x8c */
 };
 extern "C" {
-u8 fn_80066434(Ent_SHRINE *);       /* enabled? */
+u8 Entity_is_enabled_with_parents(Ent_SHRINE *);       /* enabled? */
 void fn_80066840(Ent_SHRINE *);     /* adds it to the list of active ones */
 void Ent_SHRINE_SetUsedUp(Ent_SHRINE *);
 }
@@ -20,6 +20,6 @@ u8 *Ent_SHRINE::Load(u8 *data) {
     left = *data++;
     left |= (u16)(*data++ << 8);
     if (left == 0) Ent_SHRINE_SetUsedUp(this);
-    else if (fn_80066434(this)) fn_80066840(this);
+    else if (Entity_is_enabled_with_parents(this)) fn_80066840(this);
     return data;
 }

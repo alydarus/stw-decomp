@@ -132,7 +132,7 @@ struct G { int x0; int x4; int pad[4]; };
 extern G D_8038d1b4;
 extern char D_80361bf8[];
 extern "C" {
-u8 fn_80066434(X *);
+u8 Entity_is_enabled_with_parents(X *);
 void HealthBar_SetHealth(Sl *, unsigned);
 void HealthBars_Remove(T *, X *);
 void HealthBar_Update(Sl *);
@@ -152,7 +152,7 @@ static inline void setp(Sl *s, U2 p) {
 }
 #define upd(t, i) \
     if (t->sl[i].active) { \
-        if (fn_80066434(t->obj[i])) { \
+        if (Entity_is_enabled_with_parents(t->obj[i])) { \
             unsigned r = t->obj[i]->cnt(); \
             HealthBar_SetHealth(&t->sl[i], r); \
             if (r == 0 && t->sl[i].target == t->sl[i].shown) HealthBars_Remove(t, t->obj[i]); \
@@ -165,7 +165,7 @@ static inline void setp(Sl *s, U2 p) {
 static inline RGBA *at(CBlk *b, unsigned j) { return &(&((RGBA *)b->data->colour)[b->base])[j]; }
 static inline RGBA *col(T *t, unsigned k) { return at(&t->slot[k / 16], k - (k / 16) * 16); }
 static inline void bf4o_12(T * t) {
-        if (fn_80066434(t->target_object)) {
+        if (Entity_is_enabled_with_parents(t->target_object)) {
             Character *x;
             x = t->target_object->get();
             if (x != 0) {

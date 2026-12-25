@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 struct Entity;
 extern "C" {
-u8 fn_80066434(Entity *);
+u8 Entity_is_enabled_with_parents(Entity *);
 void Entity_set_enabled(Entity *, int on);
 void Entity_trigger_target(Entity *, Entity *from);
 }
@@ -28,7 +28,7 @@ struct Ent_OBJECTIVE : Entity {    /* vtable 0x8033FC90, entity type 66 */
     void Deactivate();    /* 0x8028cc0c */
 };
 void Ent_OBJECTIVE::Trigger() {
-    if (!fn_80066434(this)) {
+    if (!Entity_is_enabled_with_parents(this)) {
         Entity_set_enabled(this, 1);
     } else if (state == 0) {
         if (x34 == 1) PlayerProgress_AddSecret(sda_m7708->player);

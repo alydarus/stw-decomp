@@ -8,8 +8,8 @@ public:
     virtual void Show();
     virtual void Close();
 };
-struct DebugPause { u8 paused; u8 x1; };    /* 800e80c8; x1 is set while a tip is shown (802556d0) */
-extern DebugPause sda13_m7068;
+struct GamePause { u8 paused; u8 x1; };    /* 800e80c8; x1 is set while a tip is shown (802556d0) */
+extern GamePause sda13_m7068;
 extern Character *sda13_m7708;
 extern void *sda13_m7504;
 extern char D_8038D9E0[];

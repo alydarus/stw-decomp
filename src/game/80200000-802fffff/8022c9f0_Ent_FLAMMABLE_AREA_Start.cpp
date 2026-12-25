@@ -52,7 +52,7 @@ extern "C" Vec D_8038d280;
 extern "C" char D_8035b330[];
 extern "C" void *EntityManager_get_entity_mapped(void *, int);
 extern "C" void Entity_set_enabled(void *, int);
-extern "C" u8 fn_80066434(O *);
+extern "C" u8 Entity_is_enabled_with_parents(O *);
 extern "C" void RigidBody_Reset(E *);
 extern "C" void fn_8015f5b0(H **);
 static inline E *ent(Vec *v, int i) { return &v->arr[i]; }
@@ -72,7 +72,7 @@ void Ent_FLAMMABLE_AREA_Start(O *o) {
     Entity_set_enabled(EntityManager_get_entity_mapped(D_8035b330, o->flame_part_c), 0);
     o->starting = 1;
     if (o->has_body) {
-        if (fn_80066434(o)) {
+        if (Entity_is_enabled_with_parents(o)) {
             E *e = ent(&D_8038d280, o->body);
             RigidBody_Reset(e);
             e->visible = 1;

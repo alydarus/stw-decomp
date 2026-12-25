@@ -99,7 +99,7 @@ typedef struct Character {
     f32 steer_radius_sq;            /* 0x304 squared arrival radius (80017e34) */
     Bits8 flags308;                 /* 0x308 */
     u8 x309[3];
-    Bits8 state30c;                 /* 0x30c b0 incoming attack, b1 attacking, b2 impact, b3 shield / bash, b4 moving */
+    Bits8 state30c;                 /* 0x30c b0 being hit or helpless, b1 attacking, b2 rolling or dodging, b3 shield / bash, b4 moving */
     u8 x30d[3];
     Health health;                  /* 0x310 */
     PathBody path;                  /* 0x450 */

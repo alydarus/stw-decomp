@@ -148,7 +148,7 @@ struct Ent_INANIMATE_OBJECT {
 extern "C" {
 extern void *D_804575a0[];
 extern char *sda_m69c0;
-unsigned char fn_80066434(Ent_INANIMATE_OBJECT *);
+unsigned char Entity_is_enabled_with_parents(Ent_INANIMATE_OBJECT *);
 unsigned int Character_GetAttackDamage(Character *, short *, short *, void *);
 void Character_RumbleShort(Character *);
 void EffectsManager_StartInanimateObjectHit(char *, void *);
@@ -159,7 +159,7 @@ static inline int ok(Ent_INANIMATE_OBJECT *o, Character *t) {
 unsigned char Ent_INANIMATE_OBJECT::TakeHit(B *b, unsigned char c, unsigned char d, void *e) {
     Character *t;
     unsigned int k;
-    if (D_804575a0[0] && fn_80066434(this)) goto out;
+    if (D_804575a0[0] && Entity_is_enabled_with_parents(this)) goto out;
     if (d) {
         if (!v76()) return 0;
     } else if (c) {

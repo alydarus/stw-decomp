@@ -10,11 +10,11 @@ struct Ent_CONVERSATION : EntityInterface {
     u32 current;
 };
 extern char D_8035B330[];
-extern "C" u8 fn_80066434(Ent_CONVERSATION *);
+extern "C" u8 Entity_is_enabled_with_parents(Ent_CONVERSATION *);
 extern "C" void *EntityManager_get_entity_mapped(char *, int);
 extern "C" void Ent_MULTIMANAGER_cancel(void *);
 extern "C" void OnMasterEnable__16Ent_CONVERSATIONFv(Ent_CONVERSATION *p) {
-    if (fn_80066434(p) == 0) {
+    if (Entity_is_enabled_with_parents(p) == 0) {
         u32 current = p->current;
         if (current != 0xffffffff) Ent_MULTIMANAGER_cancel(EntityManager_get_entity_mapped(D_8035B330, current));
         p->ResetState();

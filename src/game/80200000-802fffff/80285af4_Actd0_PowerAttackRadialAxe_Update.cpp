@@ -79,7 +79,7 @@ void Character_notify_ai_of_hit(Character *, Character *, int);
 void Character_TakeBlast(f32, f32, f32, Character *, V4 *, OwnV3 *, int, Character *, int);
 void fn_80020ed4(ActivityData *, V4 *, OwnV3 *, int);
 void SoundSystem_PlayStreamAt(int, V4 *);
-void PowerState_spend_rage(PowerState *, int);
+void PowerState_spend_power(PowerState *, int);
 void SceneLighting_SetAlpha(void *, u8);
 void SceneLighting_RestoreColour(void *);
 }
@@ -205,7 +205,7 @@ extern "C" void Actd0_PowerAttackRadialAxe_Update(T *t) {
             t->b11 = 0x10;
             SoundSystem_PlayStreamAt(0x76, &t->base.owner->pos);
             t->base.flags.half.f6 = 1;
-            PowerState_spend_rage(t->base.owner->power, 100);
+            PowerState_spend_power(t->base.owner->power, 100);
         }
         break;
     case 1:

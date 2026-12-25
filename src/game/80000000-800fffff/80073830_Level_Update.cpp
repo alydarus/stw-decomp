@@ -74,10 +74,10 @@ void EffectSet_update(void *);
 void AreaAttack_Update(void *);
 void ActiveCharacters_UpdateActivities(void *);
 void ActiveCharacters_Update(void *);
-void Update__10DebugPauseFv(PS *);
+void Update__9GamePauseFv(PS *);
 void GameState_Update(void *);
 void fn_80074654(void);
-void Level_CheckDebugWarps(G *);
+void Level_CheckRestartAndWarps(G *);
 u8 Level_CheckLevelChange(G *);
 void SoundSystem_Update(void);
 void ReplayController_SyncRandom(void *);
@@ -179,10 +179,10 @@ extern "C" int Level_Update(G *g) {
         ActiveCharacters_Update(D_80358f58);
     }
     mark(255, 255, 0);
-    Update__10DebugPauseFv(&sda_m7068);
+    Update__9GamePauseFv(&sda_m7068);
     GameState_Update(D_8038d3c8);
     fn_80074654();
-    Level_CheckDebugWarps(g);
+    Level_CheckRestartAndWarps(g);
     if (Level_CheckLevelChange(g)) return 0;
     if (D_8035b330.xa) {
         g->kept = 0;

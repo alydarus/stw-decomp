@@ -43,10 +43,10 @@ inline void *operator new(unsigned long n, const char *pool, const char *file, i
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
 extern "C" void fn_80035c98(void *, int, int, float *);
-extern "C" void EntityZone_add_entity(void *, void *);
+extern "C" void Ent_CHARACTER_add_order(void *, void *);
 struct Record {
     char p0[0x38];
-    int zone;
+    int spawn_point;
     int target_id;
     int x40;
     float x;
@@ -68,7 +68,7 @@ extern "C" C_803127e8 *fn_8026d174(EntityManager *self, Record **argp) {
     x = s->x;
     loc[0] = x; loc[1] = y; loc[2] = z;
     fn_80035c98(o, s->target_id, s->x40, loc);
-    EntityZone_add_entity(self->entities[s->zone], o);
+    Ent_CHARACTER_add_order(self->entities[s->spawn_point], o);
     return o;
 }
 

@@ -5,11 +5,11 @@
 #include "include/shared/entity.h"
 
 
-extern u8 fn_80066434(Entity *);    /* enabled, and all its parents too */
+extern u8 Entity_is_enabled_with_parents(Entity *);    /* enabled, and all its parents too */
 
 int Entity_is_parent_enabled(const Entity *e) {
     Entity *parent = e->parent;
     int enabled = 0;
-    if (parent == 0 || fn_80066434(parent)) enabled = 1;
+    if (parent == 0 || Entity_is_enabled_with_parents(parent)) enabled = 1;
     return enabled;
 }

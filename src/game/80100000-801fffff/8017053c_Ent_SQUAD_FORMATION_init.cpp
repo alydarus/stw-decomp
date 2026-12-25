@@ -1,6 +1,6 @@
 /* Ent_SQUAD_FORMATION_init @ 8017053c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5)
  * Six parameter pairs: the low byte of a[i] goes to +0x2c[i] unless it is 8, b[i] goes to +0x44[i]; then bit 0x20
- * of +0x1c is set (8017058c..80170594). Same loop as load_six_params 8002ecd4, which keeps 16-bit entries at +0x44.
+ * of +0x1c is set (8017058c..80170594). Same loop as Order_SetReactions 8002ecd4, which keeps 16-bit entries at +0x44.
  * The store index is a post-increment: after b[i] is loaded with the shared i*4, the DOL sign-extends i again, scales it
  * and increments i before the stwx (80170564..80170578), so b[i] is read into a local first. */
 #include "match/ctx.h"

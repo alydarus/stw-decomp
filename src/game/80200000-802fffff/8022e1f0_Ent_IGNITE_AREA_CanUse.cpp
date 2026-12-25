@@ -34,12 +34,12 @@ struct Entity {
     virtual u8 s64(int);
 };
 
-extern "C" u8 fn_80066434(char *);
+extern "C" u8 Entity_is_enabled_with_parents(char *);
 extern "C" Entity *Entity_get_target(char *);
 
 extern "C" int CanUse__15Ent_IGNITE_AREAFPv(char *self, int arg) {
     int result = 0;
-    if (fn_80066434(self) && !reinterpret_cast<Entity_8033B798 *>(self)->triggered) {
+    if (Entity_is_enabled_with_parents(self) && !reinterpret_cast<Entity_8033B798 *>(self)->triggered) {
         if (Entity_get_target(self)->s64(arg)) result = 1;
     }
     return result;

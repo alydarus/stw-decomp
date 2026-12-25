@@ -76,7 +76,7 @@ struct RigidBodies {
 };
 extern "C" RigidBodies D_8038d280;
 extern "C" {
-u8 fn_80066434(Entity *);       /* enabled? */
+u8 Entity_is_enabled_with_parents(Entity *);       /* enabled? */
 }
 /* vtable 0x8033ba5c */
 struct Ent_KICKABLE : UpdateListEntity {
@@ -105,7 +105,7 @@ void Ent_KICKABLE::Start() {
     RigidBody_Reset(&D_8038d280.body[body]);
     Ent_KICKABLE_UpdatePosition(this);
     effect = -1;
-    if (fn_80066434(this)) Ent_KICKABLE_StartFire(this);
+    if (Entity_is_enabled_with_parents(this)) Ent_KICKABLE_StartFire(this);
     order->Reset();
     order->owner = 0;
 }

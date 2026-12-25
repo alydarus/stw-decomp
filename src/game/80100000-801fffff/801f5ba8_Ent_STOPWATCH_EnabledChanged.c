@@ -10,7 +10,7 @@ typedef struct {
 } HUD;
 
 extern HUD *sda13_m7504;
-u8 fn_80066434(Ent_STOPWATCH *);
+u8 Entity_is_enabled_with_parents(Ent_STOPWATCH *);
 void fn_80066840(Ent_STOPWATCH *);
 void Entity_remove_from_update_list(Ent_STOPWATCH *);
 void StopwatchDisplay_SetStopwatch(void *, Ent_STOPWATCH *);
@@ -18,7 +18,7 @@ void StopwatchDisplay_ShowZero(void *);
 void StopwatchDisplay_Hide(void *);
 
 void Ent_STOPWATCH_EnabledChanged(Ent_STOPWATCH *watch) {
-    if (fn_80066434(watch)) {
+    if (Entity_is_enabled_with_parents(watch)) {
         StopwatchDisplay_Hide(sda13_m7504->clock);
         StopwatchDisplay_SetStopwatch(sda13_m7504->clock, watch);
         StopwatchDisplay_ShowZero(sda13_m7504->clock);

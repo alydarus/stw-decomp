@@ -33,7 +33,7 @@ void SoundSystem_PlayStreamAt(int, void *);
 void SoundEvents_PlayAt(void *, int, void *);
 void Actcf_PowerAttackRadialSword_GetBeamStart(T *, V4 *);
 s8 LightList_AddTemporary(void *, V4 *, C3 *, int, void *, f32, f32);
-void PowerState_spend_rage(void *, int);
+void PowerState_spend_power(void *, int);
 void SetParameters__5LightFP2V4P2C3ff(void *, V4 *, C3 *, f32, f32);
 void SwordBeam_GrowTo(B *, V4 *, V4 *);
 void Lights_TurnOff(void *, int);
@@ -52,7 +52,7 @@ extern "C" void Actcf_PowerAttackRadialSword_Update(T *t) {
             t->v10 = 0.0f;
             Actcf_PowerAttackRadialSword_GetBeamStart(t, &v);
             t->slot = LightList_AddTemporary(&D_8038d9e0, &v, &c, 0, 0, 2.0f, 8.0f * t->v10);
-            PowerState_spend_rage(((void *)t->base.owner->power), 100);
+            PowerState_spend_power(((void *)t->base.owner->power), 100);
             t->base.flags.half.f6 = 1;
         }
         break;

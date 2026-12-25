@@ -96,7 +96,7 @@ void EntityManager_change_level_by_name(EntityManager *, char *);
 f32 Score_GetTime(Score *);
 u8 PlayerProgress_GetSecrets(PlayerProgress *);
 void GameState_Restart(GameState *, int);
-void Pause__10DebugPauseFv(u8 *);
+void Pause__9GamePauseFv(u8 *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f9060
    (pointer tables that survived: 0x80325728 and 0x80323264) */
@@ -362,7 +362,7 @@ extern "C" void GameState_Update(GameState *game) {
                 sda_m70e8 += D_80360434.real;
                 if (sda_m70e8 > 120.0f) {
                     sda_m70e8 = 0.0f;
-                    Pause__10DebugPauseFv(sda_m7068);
+                    Pause__9GamePauseFv(sda_m7068);
                 }
             }
         }

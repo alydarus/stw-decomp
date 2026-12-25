@@ -1,7 +1,7 @@
 /* Level_Restart @ 8007441c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra)
    80074534..54 copies the eye. 80074558..60 reloads z/y/x, and 80074564..6c adds the float at 8047b270.
    ORIGINAL READS UNSET VALUES: 80074570 stores f31 into target.w with no assignment to f31 in this function.
-   8005c798..a4 sets the list tail to the address of the empty head at +0x4c4. DebugPause_Reset writes four single bytes.
+   8005c798..a4 sets the list tail to the address of the empty head at +0x4c4. GamePause_Reset writes four single bytes.
    Xbox 0010e4f0/50e/51c/527 sets the eye, constructs a three-component offset, adds it and sets the target. */
 /* Field names: sticks (8005686c). */
 #include "match/ctx.h"
@@ -79,7 +79,7 @@ void EffectsManager_Reset(void *);
 void SpriteEffectsManager_StopAll(void *);
 void EntityManager_restore_enabled(Sys *);
 void CameraState_Reset(Sys *);
-void DebugPause_Reset(ModeBytes *);
+void GamePause_Reset(ModeBytes *);
 void PauseMenus_Close(void *);
 void QaText_Reset(Sys *);
 void Font_RemoveAllTexts(void *);
@@ -124,7 +124,7 @@ extern "C" void Level_Restart(void *unused) {
     D_803849c8.target = V4(p->pos.x + one, p->pos.y + one, p->pos.z + one);
     EntityManager_restore_enabled(&D_8035b330);
     CameraState_Reset(&D_803a871c);
-    DebugPause_Reset(&sda_m7068);
+    GamePause_Reset(&sda_m7068);
     PauseMenus_Close(sda_m7500);
     QaText_Reset(&D_803a3028);
     Font_RemoveAllTexts(D_80361bf8.xc);

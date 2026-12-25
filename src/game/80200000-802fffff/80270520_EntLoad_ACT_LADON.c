@@ -3,7 +3,7 @@
 #include "match/ent_classes.h"
 typedef struct S80270520b {
     char p0[0x38];
-    s32 zone;
+    s32 spawn_point;
 } S80270520b;
 typedef struct S80270520 {
     char p0[0xc];
@@ -13,7 +13,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *ActLadon_ctor(void *);
-M2C_UNK EntityZone_add_entity(void *, void *);
+M2C_UNK Ent_CHARACTER_add_order(void *, void *);
 void *Memory_Alloc(M2C_UNK, void *, void *, M2C_UNK, M2C_UNK);
 
 void *EntLoad_ACT_LADON(S80270520 *arg0, S80270520b **arg1) {
@@ -25,6 +25,6 @@ void *EntLoad_ACT_LADON(S80270520 *arg0, S80270520b **arg1) {
     if (var_r31 != 0) {
      var_r31 = ActLadon_ctor(var_r31);
     }
-    EntityZone_add_entity((*(void **)((arg0->entities + (temp_r30->zone * 4)))), var_r31);
+    Ent_CHARACTER_add_order((*(void **)((arg0->entities + (temp_r30->spawn_point * 4)))), var_r31);
     return var_r31;
 }

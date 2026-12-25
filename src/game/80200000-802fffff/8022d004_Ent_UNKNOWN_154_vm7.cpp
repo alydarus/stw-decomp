@@ -8,10 +8,10 @@ struct Entity {
     virtual void v08(); virtual void v0c();
     virtual void Start();       /* +0x10 */
 };
-extern "C" u8 fn_80066434(Entity *);        /* enabled? */
+extern "C" u8 Entity_is_enabled_with_parents(Entity *);        /* enabled? */
 extern "C" void OnMasterEnable__11TriggerAreaFv(Entity *);      /* the same function of the base class, vtable 0x803301e8 */
 /* vtable 0x8033b2c4, +0x1c */
 extern "C" void fn_8022d004(Entity *area) {
     OnMasterEnable__11TriggerAreaFv(area);
-    if (fn_80066434(area)) area->Start();
+    if (Entity_is_enabled_with_parents(area)) area->Start();
 }

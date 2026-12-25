@@ -43,11 +43,11 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 inline void *operator new(unsigned long, void *p) { return p; }
 extern char D_8033E328[];
-extern "C" void fn_8002ecd4(void *, const char *, const char *);
-extern "C" void EntityZone_add_entity(void *, void *);
+extern "C" void Order_SetReactions(void *, const char *, const char *);
+extern "C" void Ent_CHARACTER_add_order(void *, void *);
 typedef struct S80270fccb {
     char p0[0x38];
-    int  zone;
+    int  spawn_point;
     char p3c[0x4];
     char reaction_codes[0x18];
     char reaction_params[0x18];
@@ -65,7 +65,7 @@ extern "C" C_80312278 *EntLoad_ACT_TELEPORT(S80270fcc *self, S80270fccb **argp) 
     o->m54 = a;
     o->m58 = b;
     o->f64 = f;
-    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
-    EntityZone_add_entity(((void **)self->entities)[s->zone], o);
+    Order_SetReactions(o, s->reaction_codes, s->reaction_params);
+    Ent_CHARACTER_add_order(((void **)self->entities)[s->spawn_point], o);
     return o;
 }

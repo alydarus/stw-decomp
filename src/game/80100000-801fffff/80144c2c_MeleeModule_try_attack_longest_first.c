@@ -1,4 +1,4 @@
-/* 80144c2c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_try_attack_ascending */
+/* 80144c2c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_try_attack_longest_first */
 #include "match/ctx.h"
 #include "match/ctx.h"
 struct F8
@@ -22,7 +22,7 @@ inline static u8 chk(u16 h)
   return r;
 }
 
-u8 MeleeModule_try_attack_ascending(MeleeModule *o, AIAttackTable *t)
+u8 MeleeModule_try_attack_longest_first(MeleeModule *o, AIAttackTable *t)
 {
   u8 k;
   float d;

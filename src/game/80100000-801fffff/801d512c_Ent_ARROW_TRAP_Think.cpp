@@ -47,9 +47,9 @@ extern Effects D_803c76ec;
 extern int D_80302234[];    /* the five shot kinds, in turn */
 extern u8 sda_m6873;        /* which one is next */
 extern f32 sda_m8000;       /* frames a second */
-u8 Entity_parent_allows(Ent_ARROW_TRAP *);        /* it hangs on nothing, or fn_80066434 holds for what it hangs on (0xc) */
+u8 Entity_parent_allows(Ent_ARROW_TRAP *);        /* it hangs on nothing, or Entity_is_enabled_with_parents holds for what it hangs on (0xc) */
 Thing *Entity_get_target(Ent_ARROW_TRAP *);    /* what it fires at */
-u8 fn_80066434(void *);     /* bit 0x80 of byte 0x12 is set in the object and in all it hangs on (the chain through 0xc) */
+u8 Entity_is_enabled_with_parents(void *);     /* bit 0x80 of byte 0x12 is set in the object and in all it hangs on (the chain through 0xc) */
 void Entity_set_enabled(Ent_ARROW_TRAP *, int);
 }
 struct Ent_ARROW_TRAP {
@@ -68,7 +68,7 @@ void Ent_ARROW_TRAP::Think() {
     }
     Character *body = Entity_get_target(this)->GetBody();
     if (body) {
-        if (fn_80066434(body)) {
+        if (Entity_is_enabled_with_parents(body)) {
             u8 fire = 0;
             if (body->health.flags42.b1 && body->health.flags42.b2) fire = 1;
             if (fire) {
@@ -95,7 +95,7 @@ void Ent_ARROW_TRAP::Think() {
                 }
             }
         }
-    } else if (fn_80066434(Entity_get_target(this))) {
+    } else if (Entity_is_enabled_with_parents(Entity_get_target(this))) {
         switch (style) {
         case 0:
             D_803c76ec.Shoot(at, this, Entity_get_target(this), 0, 0, 0.0f);

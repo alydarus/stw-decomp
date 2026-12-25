@@ -40,12 +40,12 @@ struct D_80331348 : CharacterOrder { char pad[0x58]; D_80331348() : CharacterOrd
 extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, int);
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
-extern "C" void EntityZone_add_entity(void *, void *);
+extern "C" void Ent_CHARACTER_add_order(void *, void *);
 extern "C" void EntLoad_ACT_FIRE_ONE_ARROW_helper1(void *, int);
-extern "C" void fn_8002ecd4(void *, char *, char *);
+extern "C" void Order_SetReactions(void *, char *, char *);
 struct Record {
     char p0[0x38];
-    int zone;
+    int spawn_point;
     char p3c[0x4];
     char reaction_codes[0x18];
     char reaction_params[0x18];
@@ -59,7 +59,7 @@ extern "C" D_80331348 *fn_8026e5ac(EntityManager *self, Record **argp) {
     Record *s = *argp;
     D_80331348 *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) D_80331348;
     EntLoad_ACT_FIRE_ONE_ARROW_helper1(o, s->target_id);
-    EntityZone_add_entity(self->entities[s->zone], o);
-    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
+    Ent_CHARACTER_add_order(self->entities[s->spawn_point], o);
+    Order_SetReactions(o, s->reaction_codes, s->reaction_params);
     return o;
 }

@@ -1,7 +1,7 @@
 /* Ent_RADAR_DOTS_EnabledChanged @ 801f5f8c  EXACT GC/2.7 - gama20000 (AI-generated: Claude Opus 5.5; reviewed by GPT-6.2 Astra); polished by alydarus (AI-generated: Claude Opus 5.6)
    AI-generated. Clean rewrite of the catalogued source (padding virtuals and copy chains removed).
    Team group switch, the neighbour of 801f6194 (same block: count +0x21, handles +0x28, words +0x30, timers +0x38).
-   When all_flag (fn_80066434, catalogue name shared with 801466ec) accepts the group: if it has a team (+0x24), it
+   When all_flag (Entity_is_enabled_with_parents, catalogue name shared with 801466ec) accepts the group: if it has a team (+0x24), it
    collects the handle (+0x6) of every living character (bits 0x80 and 0x10 of +0x233 clear, +0x31a non-zero) of
    that team from the character list D_80358f58 (stride 0xea0), stopping at the capacity (+0x2c). Then, for each
    handle, an accepted entity whose slot +0xb0 record is absent or alive is passed to Radar_MarkDot with the r13-0x7504
@@ -38,7 +38,7 @@ extern ChrList D_80358f58;
 extern EntityManager D_8035b330;
 extern Hud *sda_m7504;
 extern "C" {
-u8 fn_80066434(void *e);
+u8 Entity_is_enabled_with_parents(void *e);
 EntityInterface *EntityManager_get_entity_mapped(EntityManager *m, u32 id);
 void MarkDot__5RadarFP3KeyUc(Score *score, EntityInterface *e, u8 kind);
 void UnmarkDot__5RadarFP3Key(Score *score, EntityInterface *e);
@@ -48,7 +48,7 @@ void Entity_remove_from_update_list(Group *g);
 
 extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
 {
-    if (fn_80066434(g)) {
+    if (Entity_is_enabled_with_parents(g)) {
         if (g->team) {
             for (u32 k = 0; k < D_80358f58.count; k++) {
                 Character *c = &D_80358f58.chr[k];
@@ -61,12 +61,12 @@ extern "C" void Ent_RADAR_DOTS_EnabledChanged(Group *g)
         }
         for (u8 i = 0; i < g->count; i++) {
             EntityInterface *e = EntityManager_get_entity_mapped(&D_8035b330, g->ids[i]);
-            if (fn_80066434(e)) {
+            if (Entity_is_enabled_with_parents(e)) {
                 Character *c = (Character *)e->GetCharacter();
                 if (!c || c->health.hp != 0) {
                     MarkDot__5RadarFP3KeyUc(&sda_m7504->score, e, g->kind);
                     if (g->track) {
-                        if (fn_80066434(e)) {
+                        if (Entity_is_enabled_with_parents(e)) {
                             int &value = g->values[i];
                             value = e->GetHealth();
                         } else

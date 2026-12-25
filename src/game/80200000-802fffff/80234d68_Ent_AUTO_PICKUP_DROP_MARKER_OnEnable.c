@@ -2,13 +2,13 @@
 #include "match/ctx.h"
 #include "match/ent_classes.h"
 extern void *sda13_m6a54;
-u8 fn_80066434(Ent_SAMPLED_EFFECT *);
+u8 Entity_is_enabled_with_parents(Ent_SAMPLED_EFFECT *);
 u8 Entity_is_start_enabled(Ent_SAMPLED_EFFECT *);
 M2C_UNK SoundSystem_PlayAt(M2C_UNK, f32 *, M2C_UNK);
 M2C_UNK FxHandle_play(void *, f32 *);
 s32 SpriteEffectsManager_StartSampledEffect(void *, f32 *, s32, int, void *, s32);
 void fn_80234d68(Ent_SAMPLED_EFFECT *self) {
-    if ((fn_80066434(self) != 0) && (self->handle == -1)) {
+    if ((Entity_is_enabled_with_parents(self) != 0) && (self->handle == -1)) {
         if (self->sound != 0U) {
             SoundSystem_PlayAt(0x3C, self->pos, 0);
             FxHandle_play(self->sound, self->pos);

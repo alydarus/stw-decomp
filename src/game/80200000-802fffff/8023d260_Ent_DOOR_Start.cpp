@@ -42,7 +42,7 @@ struct Ent_DOOR {
 
 extern "C" {
 extern RigidBodies D_8038D280;
-u8 fn_80066434(Ent_DOOR *);
+u8 Entity_is_enabled_with_parents(Ent_DOOR *);
 void RigidBody_Reset(RigidBody *);
 }
 
@@ -63,7 +63,7 @@ extern "C" void Start__8Ent_DOORFv(Ent_DOOR *door)
         if (close->sound->v20())
             close->sound->v1c();
     }
-    if (fn_80066434(door))
+    if (Entity_is_enabled_with_parents(door))
         door->v1c();
     else
         door->v20();

@@ -39,7 +39,7 @@ struct HealthBars {
 struct Layout { int x0; Place top; };
 extern "C" {
 extern Layout D_8038d1b4[];
-u8 fn_80066434(Actor *);     /* 1 while the actor and all that belongs to it are alive */
+u8 Entity_is_enabled_with_parents(Actor *);     /* 1 while the actor and all that belongs to it are alive */
 void Layout__9HealthBarFv(Bar *);     /* builds the bar again at its place */
 void HealthBar_Show(Bar *, const char *name, int colour, int letter, int high, int low, int value);
 void HealthBars_Add(HealthBars *s, Actor *a, int colour, const char *name, int letter);
@@ -51,7 +51,7 @@ inline void Bar::MoveTo(Place p) {
 }
 /* gives the actor the first free bar and moves the ones below it down */
 void HealthBars_Add(HealthBars *s, Actor *a, int colour, const char *name, int letter) {
-    if (!fn_80066434(a)) return;
+    if (!Entity_is_enabled_with_parents(a)) return;
     if (a == s->actor[0] || a == s->actor[1] || a == s->actor[2] || a == s->actor[3] || a == s->actor[4]) return;
     int health = a->Health();
     if (!health) return;

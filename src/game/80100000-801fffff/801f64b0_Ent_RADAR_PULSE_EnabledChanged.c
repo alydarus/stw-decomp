@@ -20,7 +20,7 @@ typedef struct Hud {
 extern DT D_80360434;
 extern char D_8035b330[];
 extern Hud *sda_m7504;
-extern u8 fn_80066434(O *);
+extern u8 Entity_is_enabled_with_parents(O *);
 extern void *EntityManager_get_entity_mapped(char *, int);
 extern void fn_800c8edc(char *, void *);
 extern void fn_800c8f38(char *, void *);
@@ -30,7 +30,7 @@ void Ent_RADAR_PULSE_EnabledChanged(O *o) {
     unsigned i;
     void *p;
     float v;
-    if (fn_80066434(o)) {
+    if (Entity_is_enabled_with_parents(o)) {
         float k = 0.0f;
         for (i = 0; i < o->count; i++) {
             p = EntityManager_get_entity_mapped(D_8035b330, o->targets[i]);

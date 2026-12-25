@@ -39,7 +39,7 @@ extern "C" f32 Rng_float(int *);
 extern "C" void ActorAnimView_CaptureBlendPose(void *);
 extern "C" void MatrixBlock_StartClip(void *, void *);
 extern "C" void Character_SetBowPitch(f32 *, Character *, V4 *);
-extern "C" u8 fn_80066434(T *);
+extern "C" u8 Entity_is_enabled_with_parents(T *);
 extern "C" void Arrows_LaunchAtBone(char *, V4 *, Character *, Character *, int, int, void *, f32);
 extern "C" void Arrows_LaunchAtEntity(char *, V4 *, Character *, T *, int, void *, f32);
 extern "C" void Arrows_LaunchWithVelocity(char *, V4 *, Character *, V4 *, int, void *);
@@ -198,7 +198,7 @@ Act5c_ArcherFire::Act5c_ArcherFire(Character *o, T *t, f32 f) : Activity(o, 0x5c
             f32 sp = add + x14;
             Arrows_LaunchAtBone(tb, &pos, o, target, *kp, moving(o), 0, sp);
         }
-    } else if (t && fn_80066434(t)) {
+    } else if (t && Entity_is_enabled_with_parents(t)) {
         {
             f32 sp = x14;
             Arrows_LaunchAtEntity(D_803c76ec, &pos, o, t, moving(o), 0, sp);

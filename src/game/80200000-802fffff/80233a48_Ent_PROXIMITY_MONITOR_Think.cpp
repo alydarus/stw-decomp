@@ -10,7 +10,7 @@ struct G { int x; char p[0x40]; };
 extern "C" G D_8035b330;
 extern "C" u8 Entity_is_enabled(O *);
 extern "C" W *EntityManager_get_entity_mapped(G *, int);
-extern "C" u8 fn_80066434(W *);
+extern "C" u8 Entity_is_enabled_with_parents(W *);
 extern "C" void EntityManager_trigger(G *, int, O *);
 extern "C" void Ent_PROXIMITY_MONITOR_Think(O *o);
 void Ent_PROXIMITY_MONITOR_Think(O *o) {
@@ -21,7 +21,7 @@ void Ent_PROXIMITY_MONITOR_Think(O *o) {
     a = EntityManager_get_entity_mapped(&D_8035b330, o->first_id);
     b = EntityManager_get_entity_mapped(&D_8035b330, o->second_id);
     if (a->v52() || b->v52()) return;
-    if (!fn_80066434(a) || !fn_80066434(b)) return;
+    if (!Entity_is_enabled_with_parents(a) || !Entity_is_enabled_with_parents(b)) return;
 
     pb = b->v36();
     pa = a->v36();

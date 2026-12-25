@@ -80,7 +80,7 @@ extern char D_803d843c[];
 extern void System_UnbindGraphics(char *);
 extern void FileStream_OnLevelUnload(void);
 extern void AnimStream_reset(void);
-extern void DebugPause_Reset(int *);
+extern void GamePause_Reset(int *);
 extern void QaText_Reset(char *);
 extern void GameState_Unload(char *);
 extern void Projectiles_Reset(char *);
@@ -137,7 +137,7 @@ void Level_Unload(Level *level)
   D_803a7b14.total = sda_m7708->progress->used + sda_m7708->progress->reserved;
   FileStream_OnLevelUnload();
   AnimStream_reset();
-  DebugPause_Reset(&sda_m7068);
+  GamePause_Reset(&sda_m7068);
   QaText_Reset(D_803a3028);
   GameState_Unload(D_8038d3c8);
   Projectiles_Reset(D_803c76ec);

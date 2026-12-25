@@ -13,7 +13,7 @@ struct PowerState { char p0[0x1d]; u8 guard; };
 extern "C" {
 extern void *sda_m62a8;
 void fn_80021120(ActivitySlot *a, f32 *at, int mode);
-void PowerState_spend_rage(PowerState *p, int cost);
+void PowerState_spend_power(PowerState *p, int cost);
 void Ares_FlareEffect0(void *fx, int id);
 void Health_break_shield(Health *h, int a);
 void SoundSystem_PlayCharacterSound(Character *c, int sound, int a);
@@ -55,7 +55,7 @@ extern "C" int character_missile_block_check(Character *c, f32 *at, Character *s
     if (c->power && c->power->guard && c->char_type == 0x34) {
         set_0812(&c->activity);
         fn_80021120(&c->activity, at, 1);
-        if (shooter && heavy) PowerState_spend_rage(shooter->power, 100);
+        if (shooter && heavy) PowerState_spend_power(shooter->power, 100);
         if (sda_m62a8) Ares_FlareEffect0(sda_m62a8, 0x28);
         return true;
     }

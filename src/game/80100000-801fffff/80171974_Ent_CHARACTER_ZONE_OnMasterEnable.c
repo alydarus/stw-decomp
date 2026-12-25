@@ -2,8 +2,8 @@
 #include "match/ent_classes.h"
 /* entity holding a table of entities (+0x20, count +0x24): when 80066434 agrees and +0x1c is clear, each member gets
  * 80171c70, then the entity itself 80066840 */
-u8 fn_80066434(Ent_CHARACTER_ZONE *);
+u8 Entity_is_enabled_with_parents(Ent_CHARACTER_ZONE *);
 void SpawnAll__19Ent_CHARACTER_GROUPFv(Ent_CHARACTER_GROUP *);
 void fn_80066840(Ent_CHARACTER_ZONE *);
 static inline void each(Ent_CHARACTER_ZONE *p, int z) { int i; for (i = z; i < p->count; i++) SpawnAll__19Ent_CHARACTER_GROUPFv(p->members[i]); }
-void Ent_CHARACTER_ZONE_OnMasterEnable(Ent_CHARACTER_ZONE *p) { if (fn_80066434(p)) { if (p->base.active == 0) { each(p, 0); fn_80066840(p); } } }
+void Ent_CHARACTER_ZONE_OnMasterEnable(Ent_CHARACTER_ZONE *p) { if (Entity_is_enabled_with_parents(p)) { if (p->base.active == 0) { each(p, 0); fn_80066840(p); } } }

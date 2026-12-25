@@ -13,7 +13,7 @@ struct Ent_MOCAP_ENTITY { char pad[0x20]; u32 trigger_target; u32 arr[4]; char p
 extern char D_8035b330[];
 extern Ent_MOCAP_ENTITY *sda13_m6040;
 extern "C" {
-u8 fn_80066434(Ent_MOCAP_ENTITY *);
+u8 Entity_is_enabled_with_parents(Ent_MOCAP_ENTITY *);
 void EntityManager_trigger(void *, u32, Ent_MOCAP_ENTITY *);
 void SoundMixer_StartMocap(void);
 void fn_80066840(Ent_MOCAP_ENTITY *);
@@ -23,7 +23,7 @@ void FileStream_CloseAll(void);
 void Entity_remove_from_update_list(Ent_MOCAP_ENTITY *);
 }
 extern "C" void Ent_MOCAP_ENTITY_EnabledChanged(Ent_MOCAP_ENTITY *t) {
-    if (fn_80066434(t)) {
+    if (Entity_is_enabled_with_parents(t)) {
         if (t->trigger_target) EntityManager_trigger(D_8035b330, t->trigger_target, t);
         SoundMixer_StartMocap();
         sda13_m6040 = t;

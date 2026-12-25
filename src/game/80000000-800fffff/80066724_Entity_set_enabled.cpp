@@ -12,20 +12,20 @@ struct EntityCalls {
 struct EntityManager;
 extern "C" {
 extern EntityManager D_8035b330;
-bool fn_80066434(Entity *);    /* enabled, and all its parents too */
+bool Entity_is_enabled_with_parents(Entity *);    /* enabled, and all its parents too */
 void *EntityManager_get_entity_mapped(EntityManager *, int id);
 void Ent_SET_CONTROL_OnMemberEnabled(void *set_control, Entity *, int enabled);
 void Entity_set_enabled(Entity *e, int enabled);
 }
 
 void Entity_set_enabled(Entity *e, int enabled) {
-    bool was = fn_80066434(e);
+    bool was = Entity_is_enabled_with_parents(e);
     e->ent_flags.b0 = enabled;
     u16 id = e->set_control_id;
     if (id != 0) {
         Ent_SET_CONTROL_OnMemberEnabled(EntityManager_get_entity_mapped(&D_8035b330, id), e, enabled);
     }
-    bool now = fn_80066434(e);
+    bool now = Entity_is_enabled_with_parents(e);
     if (was != now) {
         if (now) ((EntityCalls *)e)->OnEnable(0);
         else ((EntityCalls *)e)->OnDisable(0);

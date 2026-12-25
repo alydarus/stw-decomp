@@ -12,7 +12,7 @@ extern "C" {
 void ActorAnimView_CaptureBlendPose(AnimPlayer *);
 void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 void Actce_PowerAttackRadialTwin_CollectTargets(T *);
-void PowerState_spend_rage(void *, int);
+void PowerState_spend_power(void *, int);
 void *fn_802847b0(T *, f32);
 void Character_TakePowerAttackHit(void *, Character *);
 void Plasma_AddRadiusBolt(void *, void *, f32);
@@ -39,7 +39,7 @@ extern "C" void Actce_PowerAttackRadialTwin_Update(T *t) {
             o = t->base.owner;
             playAt(o, o->anim.clip_id, o->anim.time);
             t->base.flags.half.f6 = 1;
-            PowerState_spend_rage(((void *)t->base.owner->power), 100);
+            PowerState_spend_power(((void *)t->base.owner->power), 100);
         }
         break;
     case 1:

@@ -38,7 +38,7 @@ extern Character *sda_m7708;
 extern char *sda_m7504;
 extern float sda_m7528;
 extern "C" {
-u8 fn_80066434(Ent_VOICEOVER *);
+u8 Entity_is_enabled_with_parents(Ent_VOICEOVER *);
 void Entity_set_enabled(Ent_VOICEOVER *, int);
 void fn_80066840(Ent_VOICEOVER *);
 void Entity_remove_from_update_list(Ent_VOICEOVER *);
@@ -48,7 +48,7 @@ void Remove__8MessagesFPCci(char *, void *, int);
 void Radar_UnmarkSpeaker(char *, OwnEntity *);
 }
 extern "C" void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover) {
-    if (fn_80066434(voiceover) && !voiceover->active) {
+    if (Entity_is_enabled_with_parents(voiceover) && !voiceover->active) {
         if (sda_m6888 == 0) sda_m6888 = voiceover;
         if (sda_m6888 != voiceover && sda_m6888->priority < voiceover->priority) {
             Entity_set_enabled(sda_m6888, 0);
@@ -74,7 +74,7 @@ extern "C" void Ent_VOICEOVER_EnabledChanged(Ent_VOICEOVER *voiceover) {
             if (near) Show__8MessagesFPCciUif(sda_m7504 + 0x1ac8, voiceover->text, 1, voiceover->priority, (float)voiceover->frames * sda_m7528);
             if (voiceover->show_speaker && voiceover->speaker) Radar_MarkSpeaker(sda_m7504 + 0x1f8, voiceover->speaker);
         }
-    } else if (!fn_80066434(voiceover) && voiceover->active) {
+    } else if (!Entity_is_enabled_with_parents(voiceover) && voiceover->active) {
         voiceover->start_sound = 0;
         voiceover->frame = 0;
         voiceover->in_range = 0;

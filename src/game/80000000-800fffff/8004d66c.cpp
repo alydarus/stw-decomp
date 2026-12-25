@@ -33,7 +33,7 @@ extern "C" void Character_SpawnHeadSparks(Character *v, Character *a);
 extern "C" void SoundSystem_PlayWeaponSound(int k, Character *v);
 extern "C" void fn_800210a4(void *act, Character *a, int k, int t);
 extern "C" void Plasma_StartShieldBolt(void *t, Character *a, Character *b);
-extern "C" void PowerState_spend_rage(void *power, int v);
+extern "C" void PowerState_spend_power(void *power, int v);
 extern "C" void Character_SpawnBlockSparks(Character *v, Character *a);
 extern "C" void Tactics_CountHitTaken(Health *h, int k, Character *a);
 extern "C" void CountX34__7TacticsFP9Character(Health *h, Character *a);
@@ -158,7 +158,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     EndActivity(self);
                     fn_800210a4(&self->activity, a, 4, 0x32);
                     Plasma_StartShieldBolt(D_803d6c24, self, a);
-                    PowerState_spend_rage(self->power, 100);
+                    PowerState_spend_power(self->power, 100);
                     return;
                 }
             } else {
@@ -170,7 +170,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     EndActivity(self);
                     fn_800210a4(&self->activity, a, 4, 0);
                     Character_SpawnBlockSparks(self, a);
-                    PowerState_spend_rage(self->power, 100);
+                    PowerState_spend_power(self->power, 100);
                     return;
                 }
                 if (!air && FB(self->flags5d0)->b40 && front) {
@@ -201,7 +201,7 @@ extern "C" void Character_TakeHit2(Character *self, Character *a, unsigned short
                     EndActivity(self);
                     fn_800210a4(&self->activity, a, 4, 0);
                     Character_SpawnBlockSparks(self, a);
-                    PowerState_spend_rage(self->power, 100);
+                    PowerState_spend_power(self->power, 100);
                     return;
                 }
                 imp = 3;

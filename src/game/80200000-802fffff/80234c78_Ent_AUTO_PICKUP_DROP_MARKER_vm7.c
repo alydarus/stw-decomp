@@ -20,7 +20,7 @@ typedef struct {
 } SampledEffect;
 
 extern void *sda13_m6a54;
-extern u8 fn_80066434(SampledEffect *);
+extern u8 Entity_is_enabled_with_parents(SampledEffect *);
 extern u8 Entity_is_start_enabled(SampledEffect *);
 extern void SoundSystem_PlayAt(int, const void *, int);
 extern void FxHandle_play(Sound *, const Vec4 *);
@@ -28,7 +28,7 @@ extern int SpriteEffectsManager_StartSampledEffect(void *, const Vec4 *, int, in
 
 void fn_80234c78(SampledEffect *effect)
 {
-    if (fn_80066434(effect) && effect->handle == -1) {
+    if (Entity_is_enabled_with_parents(effect) && effect->handle == -1) {
         if (effect->sound) {
             SoundSystem_PlayAt(0x3c, &effect->position, 0);
             FxHandle_play(effect->sound, &effect->position);

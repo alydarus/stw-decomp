@@ -187,9 +187,9 @@ struct SpritePool {
 };
 /* sprites and projectiles of one kind; each kind has its own Update. The base class table 0x8032f998 is empty */
 struct Emitter : SpritePool {
-    Projectile *items; int free; Projectile *list; int live; int size; f32 life; f32 gravity;
+    Projectile *items; int free; Projectile *list; int live; int size; f32 speed; f32 gravity;
     Emitter(int n, int k, int size_, f32 life_, f32 gravity_)
-        : SpritePool(n, k), items(0), free(0), list(0), live(0), size(size_), life(life_), gravity(gravity_) {
+        : SpritePool(n, k), items(0), free(0), list(0), live(0), size(size_), speed(life_), gravity(gravity_) {
         items = new Projectile[size_];
         for (u32 i = 0; i < size_; i++) { items[i].kind = 0; items[i].effect = -1; items[i].slot = -1; }
     }
@@ -722,7 +722,7 @@ int SpriteEffectsManager_StartFireball(void *, Projectile *, int);
 void Grid_GetHeight(void *, Projectile *, float *);
 Target *GridElement_find_thing_at(void *, Projectile *, int);
 void Swarm_start_at(void *, V4 *, int, V4 *);
-void PowerState_spend_rage(GX *, int);
+void PowerState_spend_power(GX *, int);
 }
 static inline u8 Get(Arr *a, int i) {
     u8 r;
@@ -851,7 +851,7 @@ extern "C" void Projectile_CheckWorld(Projectile *o, void *w) {
         g = pp->power;
         if (g->power >= 100) {
             Swarm_start_at(g->swarm, &o->prev, g->owner, &t);
-            PowerState_spend_rage(g, 100);
+            PowerState_spend_power(g, 100);
         }
     }
 }

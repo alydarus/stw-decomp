@@ -19,9 +19,9 @@ typedef struct Ent_INTENSE_LIGHTSOURCE {
 } Ent_INTENSE_LIGHTSOURCE;
 extern char D_8038d9e0[];    /* the lights with a glow */
 extern u8 LightList_AddFixed(void *, const V4 *pos, float size, float width_scale, const void *rgb, const V4 *, int kind);
-extern u8 fn_80066434(Ent_INTENSE_LIGHTSOURCE *);
+extern u8 Entity_is_enabled_with_parents(Ent_INTENSE_LIGHTSOURCE *);
 extern void Ent_INTENSE_LIGHTSOURCE_TurnOn(Ent_INTENSE_LIGHTSOURCE *);
 void Ent_INTENSE_LIGHTSOURCE_Start(Ent_INTENSE_LIGHTSOURCE *self) {
     self->light = LightList_AddFixed(D_8038d9e0, &self->setup.pos, self->setup.size, self->setup.width_scale, &self->setup.red_green, self->setup.no_x1c ? 0 : &self->setup.x1c, self->setup.kind);
-    if (fn_80066434(self) & 0xff) Ent_INTENSE_LIGHTSOURCE_TurnOn(self);
+    if (Entity_is_enabled_with_parents(self) & 0xff) Ent_INTENSE_LIGHTSOURCE_TurnOn(self);
 }

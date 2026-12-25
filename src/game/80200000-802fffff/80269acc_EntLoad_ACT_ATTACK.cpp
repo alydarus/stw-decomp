@@ -43,11 +43,11 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_ACT_ATTACK_init(Ent_ACT_ATTACK *, int, int);
-extern "C" void fn_8002ecd4(Ent_ACT_ATTACK *, char *, char *);
-extern "C" void EntityZone_add_entity(void *, Ent_ACT_ATTACK *);
+extern "C" void Order_SetReactions(Ent_ACT_ATTACK *, char *, char *);
+extern "C" void Ent_CHARACTER_add_order(void *, Ent_ACT_ATTACK *);
 typedef struct S80269accb {
     char p0[0x38];
-    int  zone;
+    int  spawn_point;
     int  squad_filter;
     char reaction_codes[0x18];
     char reaction_params[0x18];
@@ -67,8 +67,8 @@ extern "C" Ent_ACT_ATTACK *EntLoad_ACT_ATTACK(S80269acc *self, S80269accb **argp
     int a = s->battle_mode_a;
     o->m68 = a;
     o->m6c = b;
-    void *d = self->entities[s->zone];
-    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
-    EntityZone_add_entity(d, o);
+    void *d = self->entities[s->spawn_point];
+    Order_SetReactions(o, s->reaction_codes, s->reaction_params);
+    Ent_CHARACTER_add_order(d, o);
     return o;
 }

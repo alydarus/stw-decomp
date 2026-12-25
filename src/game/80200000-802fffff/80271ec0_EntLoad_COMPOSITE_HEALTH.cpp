@@ -42,11 +42,11 @@ extern "C" void *Memory_Alloc(unsigned long, const char *, const char *, int, in
 inline void *operator new(unsigned long n, const char *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
 extern char D_8033E328[];
 extern "C" void Ent_COMPOSITE_HEALTH_init(Ent_COMPOSITE_HEALTH *, int, int, int, int, int);
-extern "C" void fn_8002ecd4(Ent_COMPOSITE_HEALTH *, char *, char *);
-extern "C" void EntityZone_add_entity(void *, Ent_COMPOSITE_HEALTH *);
+extern "C" void Order_SetReactions(Ent_COMPOSITE_HEALTH *, char *, char *);
+extern "C" void Ent_CHARACTER_add_order(void *, Ent_COMPOSITE_HEALTH *);
 typedef struct S80271ec0b {
     char p0[0x38];
-    int  zone;
+    int  spawn_point;
     char p3c[0x4];
     char reaction_codes[0x18];
     char reaction_params[0x18];
@@ -60,8 +60,8 @@ extern "C" Ent_COMPOSITE_HEALTH *EntLoad_COMPOSITE_HEALTH(S80271ec0 *self, S8027
     S80271ec0b *s = *argp;
     Ent_COMPOSITE_HEALTH *o = new (D_8033E328, "GC_HW2_Release_Prefix.h", 0x33, 4) Ent_COMPOSITE_HEALTH;
     Ent_COMPOSITE_HEALTH_init(o, s->entity1, s->entity2, s->entity3, s->entity4, s->entity5);
-    void *d = ((void **)self->xc)[s->zone];
-    fn_8002ecd4(o, s->reaction_codes, s->reaction_params);
-    EntityZone_add_entity(d, o);
+    void *d = ((void **)self->xc)[s->spawn_point];
+    Order_SetReactions(o, s->reaction_codes, s->reaction_params);
+    Ent_CHARACTER_add_order(d, o);
     return o;
 }

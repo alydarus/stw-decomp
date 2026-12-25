@@ -15,10 +15,10 @@ typedef struct {
 } EntityManager;
 
 extern EntityManager D_8035B330;
-u8 fn_80066434(Trigger *);
+u8 Entity_is_enabled_with_parents(Trigger *);
 
 void OnEnable__11TriggerAreaFi(Trigger *trigger) {
-    if (fn_80066434(trigger)) {
+    if (Entity_is_enabled_with_parents(trigger)) {
         trigger->enabledFrame = D_8035B330.frames;
     }
 }

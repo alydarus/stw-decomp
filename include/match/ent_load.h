@@ -63,7 +63,7 @@ typedef struct LevelRecord {
 /* start of the record of an order for a character */
 typedef struct ActivityRecord {
     LevelRecord head;
-    int zone;                       /* 0x38 index of the entity it is added to */
+    int spawn_point;                /* 0x38 number of the CHARACTER record (Ent_CHARACTER) that gets the order (80172114) */
     u32 squad_filter;               /* 0x3c */
     u32 reaction_codes[6];          /* 0x40 8 keeps the order's own (8002ecd4) */
     u32 reaction_params[6];         /* 0x58 */

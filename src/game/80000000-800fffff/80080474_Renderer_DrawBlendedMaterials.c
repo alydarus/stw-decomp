@@ -74,11 +74,11 @@ typedef struct TT
 {
   void *positions;    /* 6 bytes each */
   char p4[0xc];
-  void *colours;      /* 4 bytes each */
+  void *uv;      /* 4 bytes each */
   char p14[4];
   u8 has_positions;
   char p19;
-  u8 has_colours;
+  u8 has_uv;
   char p1b;
 } TT;
 #ifdef __MWERKS__    /* one base register needs the definitions in this file too; any other compiler uses the objects of 8007f4f4 */
@@ -151,7 +151,7 @@ void Renderer_DrawBlendedMaterials(void)
     void *positions;
     u16 id;
     TT *t;
-    void *colours;
+    void *uv;
     id = D_80366924[i];
     l = D_80367224[id].x0;
     if (0 == l)
@@ -201,7 +201,7 @@ void Renderer_DrawBlendedMaterials(void)
     {
       t = &sda_m7428[((*pt) - D_803669c4) - 4];
     }
-    colours = (t->has_colours) ? (t->colours) : (0);
+    uv = (t->has_uv) ? (t->uv) : (0);
     positions = (t->has_positions) ? (t->positions) : (0);
     GXClearVtxDesc();
     GXSetVtxAttrFmt(0, 9, 1, 3, 0);
@@ -213,10 +213,10 @@ void Renderer_DrawBlendedMaterials(void)
     GXSetVtxAttrFmt(0, 0xb, 0, 0, 0);
     GXSetVtxDesc(0xb, 1);
     GXSetVtxAttrFmt(0, 0xd, 1, 3, 0);
-    GXSetVtxDesc(0xd, (colours) ? (3) : (1));
-    if (colours)
+    GXSetVtxDesc(0xd, (uv) ? (3) : (1));
+    if (uv)
     {
-      GXSetArray(0xd, colours, 4);
+      GXSetArray(0xd, uv, 4);
     }
     do
     {

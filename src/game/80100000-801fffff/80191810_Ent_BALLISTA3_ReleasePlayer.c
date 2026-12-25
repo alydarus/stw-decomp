@@ -8,11 +8,11 @@ typedef struct {
 } Ballista3;
 
 extern char *sda13_m7504;
-u8 fn_80066434(Ballista3 *);
+u8 Entity_is_enabled_with_parents(Ballista3 *);
 void Clear__8MessagesFi(void *, int);
 
 void Ent_BALLISTA3_ReleasePlayer(Ballista3 *ballista) {
-    if (!fn_80066434(ballista) && ballista->attachedPlayer) {
+    if (!Entity_is_enabled_with_parents(ballista) && ballista->attachedPlayer) {
         ballista->attachedPlayer = 0;
         Clear__8MessagesFi(sda13_m7504 + 0x1ac8, 2);
     }

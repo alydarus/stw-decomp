@@ -2,7 +2,7 @@
    0x801a1d4c calls this update for the three handles. 0x801a2e98/a0 write 8(r1); 0x801a2ea4 reads it with lfs.
    n points to the u32 member of a real C union; packed.f reads the representation on this target.
    0x801a2df4..e20 indexes the byte table at +0x180. 0x801a2e78 indexes the word at slot+0xc.
-   fn_80066434 follows driver+0xc; fn_80206140 uses the shared seed at 0x80479650. */
+   Entity_is_enabled_with_parents follows driver+0xc; fn_80206140 uses the shared seed at 0x80479650. */
 #include "refs/tp/libs/dolphin/include/dolphin/types.h"
 
 typedef struct { f32 x, y, z; } V3;
@@ -14,7 +14,7 @@ typedef struct { PBuf *buf; u16 x4; u16 idx; } Handle;
 typedef struct { char p0[0xc]; int id; char p10[4]; void *drv; V3 *at; char p1c[0x24 - 0x1c]; Handle *h[3]; } Owner;
 
 extern int sda_m6630;
-u8 fn_80066434(void *);
+u8 Entity_is_enabled_with_parents(void *);
 int Rng_range(int *seed, int lo, int hi);
 u8 PickupGlow_Update(Owner *o, u8 f);
 
@@ -31,7 +31,7 @@ u8 PickupGlow_Update(Owner *o, u8 f)
 {
     Handle *c;
     int i;
-    if (o->drv && !fn_80066434(o->drv))
+    if (o->drv && !Entity_is_enabled_with_parents(o->drv))
         return 0;
     for (i = 0; i < sizeof(o->h) / sizeof(o->h[0]); i++) {
         Slot *s;

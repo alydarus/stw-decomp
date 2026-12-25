@@ -19,7 +19,7 @@ struct O { char p0[0x20]; Character *owner; char p24[0x40]; f32 heading; char p6
 extern "C" char D_8035b330[];
 extern "C" void Activities_StartSteerBase_v1(Anim *, const V4 *, int, f32);
 extern "C" void Activities_StartSteerBase_v2(Anim *, f32, int);
-extern "C" u8 fn_80066434(Entity *);
+extern "C" u8 Entity_is_enabled_with_parents(Entity *);
 extern "C" Entity *EntityManager_get_entity_mapped(void *, u32);
 extern "C" void Ent_ACT_ANIMATE_SteerToTarget(O *o) {
     Character *u = o->owner;
@@ -27,7 +27,7 @@ extern "C" void Ent_ACT_ANIMATE_SteerToTarget(O *o) {
     if (anim->id != 5 && u->Moving()) {
         if (o->facing_entity_id) {
             Entity *e = EntityManager_get_entity_mapped(D_8035b330, o->facing_entity_id);
-            if (e && fn_80066434(e)) Activities_StartSteerBase_v1(&o->owner->activity, e->GetPosition(), 388, 0.0f);
+            if (e && Entity_is_enabled_with_parents(e)) Activities_StartSteerBase_v1(&o->owner->activity, e->GetPosition(), 388, 0.0f);
         } else {
             Activities_StartSteerBase_v2(anim, o->heading, 388);
         }

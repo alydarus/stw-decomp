@@ -162,9 +162,9 @@ struct MeleeModule {
     char p8c[4];
     int launched_attack;
 };
-struct DebugPause { u8 paused; u8 x1; };    /* 800e80c8 */
+struct GamePause { u8 paused; u8 x1; };    /* 800e80c8 */
 extern "C" {
-extern DebugPause sda_m7068;
+extern GamePause sda_m7068;
 extern s8 sda_m6f19;
 extern u8 sda_m6f1a;
 extern char sda_m6630;

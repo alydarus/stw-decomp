@@ -1,5 +1,5 @@
 /* 80145e98 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_try_attack */
-/* Name: the case walk_dir 3 of 80144bcc, next to MeleeModule_try_attack_ascending and _descending: it scores the attack at walk_pos as they do. */
+/* Name: the case walk_dir 3 of 80144bcc, next to MeleeModule_try_attack_longest_first and _shortest_first: it scores the attack at walk_pos as they do. */
 #include "match/ctx.h"
 #include "include/shared/character.h"
 typedef unsigned char u8;

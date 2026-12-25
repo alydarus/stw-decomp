@@ -10,16 +10,16 @@ struct MeleeModule {
     u8 try_next_attack(Attacks *);
 };
 extern "C" {
-u8 MeleeModule_try_attack_ascending(MeleeModule *, Attacks *);
-u8 MeleeModule_try_attack_descending(MeleeModule *, Attacks *);
+u8 MeleeModule_try_attack_longest_first(MeleeModule *, Attacks *);
+u8 MeleeModule_try_attack_shortest_first(MeleeModule *, Attacks *);
 u8 MeleeModule_try_attack(MeleeModule *, Attacks *);
 }
 u8 MeleeModule::try_next_attack(Attacks *attacks) {
     switch (choice) {
     case 1:
-        return MeleeModule_try_attack_ascending(this, attacks);
+        return MeleeModule_try_attack_longest_first(this, attacks);
     case 2:
-        return MeleeModule_try_attack_descending(this, attacks);
+        return MeleeModule_try_attack_shortest_first(this, attacks);
     case 3:
         return MeleeModule_try_attack(this, attacks);
     }

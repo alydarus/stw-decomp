@@ -20,7 +20,7 @@ extern "C" void MatrixBlock_StartClip(AnimPlayer *, AnimPlayer *);
 extern char D_803a871c[];
 extern void *sda13_m7708;
 extern "C" {
-void PowerState_spend_rage(void *, int);
+void PowerState_spend_power(void *, int);
 void CameraState_Shake(void *, int);
 void Character_RumbleShort(void *);
 double atan2(double, double);
@@ -60,7 +60,7 @@ Act2a_PowerAttackResist::Act2a_PowerAttackResist(Character *o, float f, Characte
     f1 = 0;
     f4 = 0;
     b30 = -1;
-    PowerState_spend_rage(o->power, 100);
+    PowerState_spend_power(o->power, 100);
     target = t;
     if (t) targetId = t->uid;
     x18 = 0.0f;

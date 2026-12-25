@@ -69,7 +69,7 @@ extern char D_803af484[];
 extern char *sda_m7538;
 extern Random sda_m6630;
 extern f32 sda_m7c88;
-u8 fn_80066434(Thrower *);
+u8 Entity_is_enabled_with_parents(Thrower *);
 void Entity_set_enabled(Thrower *, int);
 void Grid_FindTargetsInRadius(void *, void *, Character **, u8 *, int, f32);
 void SejanusFireballs_LaunchAtBone(void *, void *, Thrower *, Character *, int, int, f32);
@@ -83,7 +83,7 @@ static inline void Turned(V4 &d, f32 length, f32 angle) {
     d.RotY(angle);
 }
 u8 DeathfogBomb_Update(Thrower *p, f32 dt) {
-    if (fn_80066434(p)) {
+    if (Entity_is_enabled_with_parents(p)) {
         if ((p->wait -= dt) <= 0.0f) {
             u8 found;
             Character *target;
@@ -115,5 +115,5 @@ u8 DeathfogBomb_Update(Thrower *p, f32 dt) {
         }
         if ((p->left -= dt) <= 0.0f) Entity_set_enabled(p, 0);
     }
-    return fn_80066434(p);
+    return Entity_is_enabled_with_parents(p);
 }

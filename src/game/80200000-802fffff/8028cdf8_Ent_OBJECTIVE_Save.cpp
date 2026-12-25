@@ -4,7 +4,7 @@
 
 typedef unsigned char u8;
 struct Entity;
-extern "C" u8 fn_80066434(Entity *);
+extern "C" u8 Entity_is_enabled_with_parents(Entity *);
 struct Entity {
     char p0[0x14];
 };
@@ -21,6 +21,6 @@ u8 *Ent_OBJECTIVE::Save(u8 *to, int *left) {
     *left -= 3;
     to[0] = state;
     to[1] = triggers;
-    to[2] = fn_80066434(this);
+    to[2] = Entity_is_enabled_with_parents(this);
     return to + 3;
 }

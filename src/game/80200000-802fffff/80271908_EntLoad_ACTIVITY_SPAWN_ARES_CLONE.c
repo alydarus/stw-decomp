@@ -10,7 +10,7 @@ static const char *const pool_0 = "PIXEL_FORMAT_555 \000PIXEL_FORMAT_565 \000PIX
 extern char D_8033E328[];
 
 void *fn_802586d8(void *);
-int EntityZone_add_entity(void *, void *);
+int Ent_CHARACTER_add_order(void *, void *);
 int fn_802587b8(void *, s32);
 void *Memory_Alloc(int, void *, void *, int, int);
 
@@ -23,7 +23,7 @@ void *EntLoad_ACTIVITY_SPAWN_ARES_CLONE(EntLoader *manager, LoadContext *context
     if (entity != 0) {
         entity = fn_802586d8(entity);
     }
-    EntityZone_add_entity(manager->entities[record->base.zone], entity);
+    Ent_CHARACTER_add_order(manager->entities[record->base.spawn_point], entity);
     fn_802587b8(entity, record->entity_id);
     return entity;
 }

@@ -12,7 +12,7 @@ struct Mg { int a[4]; };
 extern Mg D_8035b330;
 extern char sda_m6630;
 extern "C" W *EntityManager_get_entity_raw(void *, int);
-extern "C" u8 fn_80066434(W *);
+extern "C" u8 Entity_is_enabled_with_parents(W *);
 extern "C" void EntityManager_get_entity_mapped(void *, int);
 extern "C" u32 Rng_int(void *, int);
 extern "C" void Ent_MULTI_TRIGGER_GetMapped(O *o) {
@@ -22,7 +22,7 @@ extern "C" void Ent_MULTI_TRIGGER_GetMapped(O *o) {
     u32 i;
     i = 0;
     for (; i < o->count; i++) {
-        if (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->ids + i * 4)))) EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->ids + i * 4))->f();
+        if (!Entity_is_enabled_with_parents(EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->ids + i * 4)))) EntityManager_get_entity_raw(&D_8035b330, *(int *)((char *)o->ids + i * 4))->f();
     }
     }
 
@@ -35,6 +35,6 @@ extern "C" void Ent_MULTI_TRIGGER_GetMapped(O *o) {
             k = Rng_int(&sda_m6630, o->ids_size - 1);
             break;
         }
-    } while (!fn_80066434(EntityManager_get_entity_raw(&D_8035b330, o->ids[k])) && !EntityManager_get_entity_raw(&D_8035b330, o->ids[k])->f());
+    } while (!Entity_is_enabled_with_parents(EntityManager_get_entity_raw(&D_8035b330, o->ids[k])) && !EntityManager_get_entity_raw(&D_8035b330, o->ids[k])->f());
     EntityManager_get_entity_mapped(&D_8035b330, o->ids[k]);
 }

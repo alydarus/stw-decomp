@@ -18,7 +18,7 @@ struct Ent_MASTER : Entity {    /* vtable 0x8032CDFC */
     virtual void f1C();    /* 0x80176858 */
     virtual void OnEnable();
 };
-extern "C" u8 fn_80066434(Entity *);    /* enabled, with its parents */
+extern "C" u8 Entity_is_enabled_with_parents(Entity *);    /* enabled, with its parents */
 void Ent_MASTER::OnEnable() {
-    if (fn_80066434(this)) f1C();
+    if (Entity_is_enabled_with_parents(this)) f1C();
 }

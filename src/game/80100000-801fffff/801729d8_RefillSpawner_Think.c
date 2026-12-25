@@ -10,7 +10,7 @@ typedef struct { char p[0x1c]; u8 active; char p1d[3]; u32 max_alive; u32 total_
 extern G D_80358f58;
 extern char D_8038ca98[];
 extern u8 Entity_is_enabled(O *);
-extern u8 fn_80066434(O *);
+extern u8 Entity_is_enabled_with_parents(O *);
 extern void RefillSpawner_spawn_first(O *);
 extern u8 AllianceGroups_HasLimit(void *, int);
 extern u32 AllianceGroups_GetLimit(void *, int);
@@ -31,7 +31,7 @@ static inline u8 fits(u32 n, u8 k) {
 void RefillSpawner_Think(O *o) {
     u32 n;
     if (!Entity_is_enabled(o)) return;
-    if (!fn_80066434(o)) return;
+    if (!Entity_is_enabled_with_parents(o)) return;
     if (o->first) {
         RefillSpawner_spawn_first(o);
         o->first = 0;

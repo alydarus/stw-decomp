@@ -33,7 +33,7 @@ extern char D_803d837c[];         /* the scene */
 extern u8 sda_m7068[2];
 extern f32 sda_m7020;
 extern f32 sda_m7e50;
-void DebugPause_CloseMenus(u8 *);
+void GamePause_CloseMenus(u8 *);
 void SceneLightingState_GetCurrent(Scene *, void *);    /* reads the scene settings */
 void SceneLightingState_SetCurrent(void *, Scene *);    /* sets them */
 int sprintf(char *, const char *, ...);    /* 0x802c9f14 */
@@ -279,7 +279,7 @@ void DebugMenu::Update() {
         Draw(sel);
     } else if (changed[0x3c] != 0) {
         changed[item] = 0;
-        DebugPause_CloseMenus(sda_m7068);
+        GamePause_CloseMenus(sda_m7068);
     }
     if (redraw != 0) Draw(sel);
 }

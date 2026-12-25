@@ -9,11 +9,11 @@ typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;
 #include "match/pickup.h"
-extern "C" u8 fn_80066434(Pickup *);
+extern "C" u8 Entity_is_enabled_with_parents(Pickup *);
 extern "C" u8 PickupManager_IsSlotFree(PickupManager *, int);
 extern "C" u32 PickupManager_FirstPickup(PickupManager *o) {
     for (u16 i = 0; i < o->placed_count; i++) {
-        if (o->placed[i] && fn_80066434(o->placed[i]) && !o->placed[i]->attracted) return i | 0x10000;
+        if (o->placed[i] && Entity_is_enabled_with_parents(o->placed[i]) && !o->placed[i]->attracted) return i | 0x10000;
     }
     for (int i = 0; (u16)i < o->dynamic_count; i++) {
         u16 id = i;

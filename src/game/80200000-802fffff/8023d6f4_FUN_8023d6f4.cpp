@@ -18,11 +18,11 @@ struct Ent_DOOR {
     void close(int);       /* +0x78 */
 };
 extern "C" {
-u8 fn_80066434(Ent_DOOR *);         /* enabled? */
+u8 Entity_is_enabled_with_parents(Ent_DOOR *);         /* enabled? */
 void fn_80066840(Ent_DOOR *);       /* adds it to the list of active ones */
 }
 void Ent_DOOR::close(int) {
     inside--;
     timer = 0.0f;
-    if (fn_80066434(this)) fn_80066840(this);
+    if (Entity_is_enabled_with_parents(this)) fn_80066840(this);
 }

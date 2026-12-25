@@ -179,7 +179,7 @@ u32 EntityManager_get_scripted_master_count(char *);
 Spawner *EntityManager_get_scripted_master(char *, u32);
 void strncpy(char *, char *, int);
 char *strcpy(char *, char *);
-u8 fn_80066434(Spawner *);
+u8 Entity_is_enabled_with_parents(Spawner *);
 void Entity_set_enabled(Spawner *, int);
 }
 /* a getter of its own: the DOL reads the flag byte again for it (0x800eb078) */
@@ -193,7 +193,7 @@ inline void ListSpawners(DebugMenu *menu) {
         Spawner *o = EntityManager_get_scripted_master(D_8035b330, i++);
         strncpy(D_8031d160[slot].text, o->Name(), 0x28);
         D_8031d160[slot].text[0x28] = 0;
-        menu->on[slot] = fn_80066434(o);
+        menu->on[slot] = Entity_is_enabled_with_parents(o);
         slot++;
     }
     for (; slot < NextPage; slot++) {
@@ -565,7 +565,7 @@ extern "C" int Choose__9DebugMenuFi(DebugMenu *menu, int id) {
     }
     if (item >= FirstSpawn && item < NextPage) {
         Spawner *o = EntityManager_get_scripted_master(D_8035b330, menu->firstSpawn + item - FirstSpawn);
-        Entity_set_enabled(o, fn_80066434(o) ? 0 : 1);
+        Entity_set_enabled(o, Entity_is_enabled_with_parents(o) ? 0 : 1);
     }
     if (item == Star) menu->on[Star] = 0;
     return 1;

@@ -15,7 +15,7 @@ struct V3 { float x, y, z; V3() {} V3(float ax, float ay, float az) { x = ax; y 
 #define SHARED_OWN_V3
 #include "include/shared/character.h"
 struct W { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17(); virtual void v18(); virtual void v19(); virtual void v20(); virtual void v21(); virtual void v22(); virtual void v23(); virtual void v24(); virtual void v25(); virtual void v26(); virtual void v27(); virtual void v28(); virtual void v29(); virtual void v30(); virtual void v31(); virtual void v32(); virtual void v33(); virtual void v34(); virtual void v35(); virtual V4 *get(); };
-extern "C" u8 fn_80066434(W *);
+extern "C" u8 Entity_is_enabled_with_parents(W *);
 /* AI state ids stored in O::xa8 (switch in setstate covers 0..9). */
 enum AiState { AIS_NONE = -1, AIS_0, AIS_1, AIS_2, AIS_3, AIS_4, AIS_5, AIS_6, AIS_7, AIS_8, AIS_9 };
 typedef struct O {
@@ -24,7 +24,7 @@ typedef struct O {
     float goal_pos_x, goal_pos_y, goal_pos_z, goal_pos_w; u32 state; char pac[4]; W *goal; char pb4[8]; short state_priority; u8 c80 : 1;
     void setstate(AiState s) {
         O *o = this;
-        if (s <= AIS_1 && o->goal && fn_80066434(o->goal)) s = AIS_6;
+        if (s <= AIS_1 && o->goal && Entity_is_enabled_with_parents(o->goal)) s = AIS_6;
         o->state = s;
         switch (o->state) {
         case 0:
@@ -66,7 +66,7 @@ extern f32 D_804782E0[16];
 extern u8 attacker_in_front_of(Character *, void *, float);
 extern u8 Character_IsFacingPoint(Character *, float *, float);
 extern void Path_Update(void *, float *, float);
-extern u8 fn_80066434(W *);
+extern u8 Entity_is_enabled_with_parents(W *);
 extern float fabsf_ptr(float *);
 extern double atan2(double, double);
 extern u8 GoalTacticalModule_dodge_to(O *, float);

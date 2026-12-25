@@ -9,11 +9,11 @@ struct Ent_DESTRUCTABLE {
     u32 counter;
 };
 
-u8 fn_80066434(struct Ent_DESTRUCTABLE *);
+u8 Entity_is_enabled_with_parents(struct Ent_DESTRUCTABLE *);
 void Ent_DESTRUCTABLE_EnableCollision(struct Ent_DESTRUCTABLE *);
 
 void Ent_DESTRUCTABLE_OnMasterEnable(struct Ent_DESTRUCTABLE *entity) {
-    if (fn_80066434(entity) && entity->counter) {
+    if (Entity_is_enabled_with_parents(entity) && entity->counter) {
         Ent_DESTRUCTABLE_EnableCollision(entity);
     }
 }

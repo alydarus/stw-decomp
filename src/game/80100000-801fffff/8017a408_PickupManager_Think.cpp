@@ -88,7 +88,7 @@ extern "C" {
 extern E *sda_m7708;
 extern char *sda_m69c0;
 extern void *sda_m6a54;
-extern u8 fn_80066434(E *);
+extern u8 Entity_is_enabled_with_parents(E *);
 extern f32 fabsf_ptr(f32 *);
 extern void HighlightMarkers_Stop(void *, int *);
 extern void SpriteEffectsManager_RemoveEffect(void *, int *);
@@ -127,7 +127,7 @@ extern "C" void PickupManager_Think(O *o) {
     /* first list: touch the player when within 1.3 on x and z and 3.0 on y */
     for (i = 0; i < o->placed_count; i++) {
         if (o->placed[i]) {
-            if (fn_80066434(o->placed[i])) {
+            if (Entity_is_enabled_with_parents(o->placed[i])) {
                 o->placed[i]->tick();
                 if (!o->placed[i]->is_orb) {
                     V3 *p = o->placed[i]->pos();
@@ -153,10 +153,10 @@ extern "C" void PickupManager_Think(O *o) {
         lim = o->live_count;
         n = 0;
         for (i = 0; i < o->dynamic_count; i++) {
-            if (fn_80066434(&o->dynamic[i])) {
+            if (Entity_is_enabled_with_parents(&o->dynamic[i])) {
                 n++;
                 o->dynamic[i].tick();
-                if (!fn_80066434(&o->dynamic[i])) {
+                if (!Entity_is_enabled_with_parents(&o->dynamic[i])) {
                     PickupManager_FreeSlot(o, i);
                 } else if (!o->dynamic[i].is_orb) {
                     V3 *p = o->dynamic[i].pos();

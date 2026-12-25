@@ -32,7 +32,7 @@ struct Entity_80339BF0 {
 extern "C" Entity_80339BF0 *sda_m6518;
 extern "C" Entity_80339BF0 *sda_m6710;
 extern "C" void *D_803cc924[4];
-extern "C" u8 fn_80066434(Entity_80339BF0 *);
+extern "C" u8 Entity_is_enabled_with_parents(Entity_80339BF0 *);
 extern "C" u32 strlen(const char *);
 typedef int (*Callback_8022643c)(const char *, int, int, Entity_80339BF0 *);
 extern "C" int FileStream_ReadNext(const char *, void *, int, Callback_8022643c, Entity_80339BF0 *, int, int);
@@ -81,7 +81,7 @@ static inline void preload(Entity_80339BF0 *entity, u32 firstBuffer) {
 }
 
 extern "C" void Ent_PRELOAD_ANIM_STREAM_OnMasterDisable(Entity_80339BF0 *entity) {
-    if (fn_80066434(entity)) {
+    if (Entity_is_enabled_with_parents(entity)) {
         if (entity->busy == 0) {
             preload(entity, 0);
         }

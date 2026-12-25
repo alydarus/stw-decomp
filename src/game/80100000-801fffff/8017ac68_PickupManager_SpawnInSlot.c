@@ -2,11 +2,11 @@
 #include "match/ctx.h"
 /* pool of 0x13c-byte entities at +0x28; +0x44 counts the live ones */
 #include "match/pickup.h"
-u8 fn_80066434(Pickup *);
+u8 Entity_is_enabled_with_parents(Pickup *);
 void Pickup_InitDynamic(Pickup *, void *, void *, s32);
 s32 PickupManager_SpawnInSlot(PickupManager *p, s32 i, void *a, void *b, s32 c) {
     Pickup_InitDynamic(&p->dynamic[i], a, b, c);
-    if (fn_80066434(&p->dynamic[i]) != 0) {
+    if (Entity_is_enabled_with_parents(&p->dynamic[i]) != 0) {
         p->live_count = p->live_count + 1;
         return 1;
     }

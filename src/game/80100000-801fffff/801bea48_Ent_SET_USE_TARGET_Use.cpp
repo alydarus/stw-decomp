@@ -55,7 +55,7 @@ struct VO {
     virtual void a41();
     virtual TT *g();
 };
-extern "C" u8 fn_80066434(void *);
+extern "C" u8 Entity_is_enabled_with_parents(void *);
 extern "C" u8 PlayerProgress_GetKeys(void *);
 extern "C" void PlayerProgress_UseKey(void *);
 extern "C" void EntityManager_trigger(void *, int, void *);
@@ -65,7 +65,7 @@ struct O {
 };
 extern "C" void Use__18Ent_SET_USE_TARGETFP15EntityInterfaceUc(O *o, VO *a, u8 b) {
     TT *t;
-    if (o->state != 0 || !fn_80066434(o)) return;
+    if (o->state != 0 || !Entity_is_enabled_with_parents(o)) return;
     t = a->g();
     if (t->char_type == 0) {
         int k = PlayerProgress_GetKeys(t->progress) ? (o->key_rule == 11) : (o->key_rule == 10);

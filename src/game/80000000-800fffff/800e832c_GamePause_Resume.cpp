@@ -1,4 +1,4 @@
-/* 800e832c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Resume__10DebugPauseFv */
+/* 800e832c EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Resume__9GamePauseFv */
 //CPP
 #include "match/ctx.h"
 
@@ -31,15 +31,15 @@ void DebugMenu_Close(DebugMenu *);
 void PauseMenus_Close(Menus *);
 void SceneLighting_DisableBlur(Mission *);
 }
-/* stops the game for the debug menu */
-struct DebugPause {
+/* the pause of the game: Start button, pad pulled out, 120 s without input (800e80e8); the debug menu uses it too */
+struct GamePause {
     u8 paused;
     u8 x1;
     u8 wasPaused;
     u8 delay;
     void Resume();
 };
-void DebugPause::Resume() {
+void GamePause::Resume() {
     if (paused) {
         if (!D_804575a0[0] && !D_8038d3c8.IsOver() && !D_803a64dc.toggleUI) Display_Show(sda_m7504);
         Objectives_OnMenuClosed(&D_8038d3c8);

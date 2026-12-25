@@ -1,4 +1,4 @@
-/* 80144d90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_try_attack_descending */
+/* 80144d90 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func MeleeModule_try_attack_shortest_first */
 #include "match/ctx.h"
 #include "match/melee_module.h"
 extern float TargetModule_score_attack(TargetModule *, u8, AIAttackTable *);
@@ -8,7 +8,7 @@ static inline u8 blocked(u16 h) {
     if ((h & 1) || h == 0 || (h & 4) != 4) r = 1;
     return r;
 }
-u8 MeleeModule_try_attack_descending(MeleeModule *o, AIAttackTable *t) {
+u8 MeleeModule_try_attack_shortest_first(MeleeModule *o, AIAttackTable *t) {
     u8 k;
     u8 neg;
     float d;

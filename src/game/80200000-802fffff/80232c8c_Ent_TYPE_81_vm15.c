@@ -2,7 +2,7 @@
 #include "match/ent_shrine.h"
 void Flipbook_Restart(struct Flipbook *);
 void Flipbook_Pause(struct Flipbook *);
-u8 fn_80066434(Ent_SHRINE *);
+u8 Entity_is_enabled_with_parents(Ent_SHRINE *);
 void fn_80066840(Ent_SHRINE *);
 void FxHandle_stop(void *);
 void Ent_SHRINE_Refill(Ent_SHRINE *);
@@ -21,7 +21,7 @@ void Start__10Ent_SHRINEFv(Shrine *self) {
     }
     Ent_SHRINE_UpdateCollision(&self->shrine);
     Ent_SHRINE_Refill(&self->shrine);
-    if (fn_80066434(&self->shrine) != 0 && self->shrine.left != 0) {
+    if (Entity_is_enabled_with_parents(&self->shrine) != 0 && self->shrine.left != 0) {
         fn_80066840(&self->shrine);
     }
 }

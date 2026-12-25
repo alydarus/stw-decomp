@@ -25,7 +25,7 @@ void Character_SetOrderQueue(Character *, s8, Order **);
 void Spawn__9CharacterFP15Class_v8032c0f4PC4InitPCv(Character *, P *, void *, void *);
 void EntityManager_trigger(void *, int, void *);
 u8 Entity_is_enabled(A *);
-u8 fn_80066434(A *);
+u8 Entity_is_enabled_with_parents(A *);
 void Entity_remove_from_update_list(A *);
 }
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802fe2b0
@@ -86,7 +86,7 @@ static inline u8 spawn(A *a) {
 }
 extern "C" void Ent_SPAWNER_Think(A *a) {
     if (!Entity_is_enabled(a)) return;
-    if (!fn_80066434(a)) return;
+    if (!Entity_is_enabled_with_parents(a)) return;
     if (a->timer) a->timer--;
     while (a->timer == 0) {
         a->timer = a->delay;

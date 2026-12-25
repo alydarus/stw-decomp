@@ -60,7 +60,7 @@ void Character_SpawnMissileBlockEffect(Obj *, f32, Obj *, int);
 u8 attack_comes_from_front(Obj *, void *);
 u32 character_missile_block_check(Obj *, void *, Obj *, u8, Bits *);
 void ScoreCounters_AddEvent(char *, int);
-void PowerState_spend_rage(Cnt *, int);
+void PowerState_spend_power(Cnt *, int);
 void fn_800e0204(char *, f32, V4 *);
 void Swarm_start_on_target(char *, Obj *, void *);
 void Character_AlertNeighboursOfHit(Obj *, Obj *, int);
@@ -273,7 +273,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
     } else if (att) {
         u8 b6 = fl->b6; dmg = Damage(att, b6, fl->b7); if (b6) {
             Mtx *mt;
-            PowerState_spend_rage(att->power, 100);
+            PowerState_spend_power(att->power, 100);
             mt = Bone(o, type);
             Origin(&mv, mt); mv.w = w;
             fn_800e0204(D_8038d9e0, 1.0f, &mv);
@@ -284,7 +284,7 @@ extern "C" u32 Character_TakeMissileHit(Obj *o, void *dir, Obj *att, void *sourc
             c = att->power;
             if (c->power >= 100) {
                 Swarm_start_on_target(c->swarm, o, c->owner);
-                PowerState_spend_rage(c, 100);
+                PowerState_spend_power(c, 100);
             }
             if (p7 && att) {
                 Push(o, att);

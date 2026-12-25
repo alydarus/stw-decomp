@@ -11,7 +11,7 @@ extern "C" {
 #undef HydraHeads
 typedef struct Record {
     LevelRecord head;
-    int zone;                      /* 0x38 */
+    int spawn_point;                      /* 0x38 */
     u32 is_mother;
     u32 is_severed;
 } Record;
@@ -30,7 +30,7 @@ struct HydraHeads : Shared_HydraHeads { HydraHeads(); };
 int Reset__10HydraHeadsFv(void *);
 void *Ent_ACT_HYDRA_HEAD_ctor(void *);
 struct HydraHeadEntity : Shared_HydraHeadEntity { HydraHeadEntity(); };
-int EntityZone_add_entity(void *, void *);
+int Ent_CHARACTER_add_order(void *, void *);
 void *Memory_Alloc(s32, void *, void *, s32, s32);
 extern "C++" inline void *operator new(unsigned long size, void * heap, const char *file, s32 line, s32 align) { return Memory_Alloc(size, heap, (char *)file, line, align); }
 void *EntLoad_ACT_HYDRA_HEAD(EntLoader *manager, LoadContext *context) {
@@ -63,7 +63,7 @@ void *EntLoad_ACT_HYDRA_HEAD(EntLoader *manager, LoadContext *context) {
         }
         entity = (HydraOrder *)head_order;
     }
-    EntityZone_add_entity(manager->entities[record->zone], entity);
+    Ent_CHARACTER_add_order(manager->entities[record->spawn_point], entity);
     return entity;
 }
 }

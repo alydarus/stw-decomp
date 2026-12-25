@@ -194,7 +194,7 @@ extern "C" {
     void Activities_StartPowerAttackResist(Act *, O *, f32);
     void Activities_StartPowerAttackVictimHeld(Act *);
     void Pause__28Act28_PowerAttackCenteredAxeFv(T *);
-    void PowerState_spend_rage(C0 *, int);
+    void PowerState_spend_power(C0 *, int);
     void CameraState_Shake(void *, int);
     void SoundSystem_PlayStreamAt(int, V3 *);
     void PowerDusts_Start(void *, V3 *, int, int);
@@ -293,7 +293,7 @@ extern "C" void Act28_PowerAttackCenteredAxe_Update(T *t) {
         }
         if (t->o->anim_time >= e->meta.impact.impact_time - lim) {
             t->f = 1;
-            PowerState_spend_rage(t->o->power, 100);
+            PowerState_spend_power(t->o->power, 100);
             if (t->victim) {
                 u8 flag;
                 flag = 1;

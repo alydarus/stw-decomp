@@ -15,7 +15,7 @@ extern char D_803849c8[];
 extern void Profiler_Mark(void *, int);
 extern void ModelDatabase_ThinkFlipbooks(O *);
 extern void View_ClassifyBoxes(void *, char *, u32);
-extern u8 fn_80066434(void *);
+extern u8 Entity_is_enabled_with_parents(void *);
 extern void DrawList_AddTransformed(void *, E *);
 extern void StaticGeometry_UpdateMasterSwitches(void);
 extern void StaticGeometryNode_Draw(void *, int);
@@ -29,7 +29,7 @@ static inline void scan(O *o) {
     u32 i = 0;
     for (; i < o->master_count; i++) {
         u8 *d = o->master_settings;
-        d[i] = fn_80066434(o->master_entities[i]);
+        d[i] = Entity_is_enabled_with_parents(o->master_entities[i]);
     }
 }
 void ModelDatabase_Draw(O *o) {

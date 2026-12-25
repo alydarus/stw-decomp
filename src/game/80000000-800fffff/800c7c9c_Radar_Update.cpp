@@ -65,7 +65,7 @@ extern "C" f32 D_80360434[];
 extern "C" const C4 D_802f60a8[];
 extern "C" PL *sda13_m7708;
 extern "C" f32 D_804782E0[16];
-extern "C" u8 fn_80066434(Key *);
+extern "C" u8 Entity_is_enabled_with_parents(Key *);
 extern "C" double cos(double);
 extern "C" double sin(double);
 static inline f32 My_sqrtf(f32 x) {
@@ -152,7 +152,7 @@ void Radar::Update()
     ms = -s;
     for (u32 i = 0; i < 26; i++) {
         if (!e[i].key) continue;
-        if (!fn_80066434(e[i].key)) { clear(i); continue; }
+        if (!Entity_is_enabled_with_parents(e[i].key)) { clear(i); continue; }
         if (e[i].obj) {
             if (e[i].obj->hp == 0) { clear(i); continue; }
             if (e[i].obj->uid != e[i].key->x6) { clear(i); continue; }

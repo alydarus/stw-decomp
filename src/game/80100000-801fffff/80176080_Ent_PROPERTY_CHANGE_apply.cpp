@@ -36,14 +36,14 @@ struct B {
 struct A { char p[0x14]; unsigned int change; };
 extern "C" {
 void Entity_set_enabled(B *, int);
-unsigned char fn_80066434(B *);
+unsigned char Entity_is_enabled_with_parents(B *);
 }
 extern "C" void Ent_PROPERTY_CHANGE_apply(A *a, int u, B *b) {
     switch (a->change) {
     case 0: Entity_set_enabled(b, 1); break;
     case 1: Entity_set_enabled(b, 0); break;
     case 2:
-        if (fn_80066434(b)) Entity_set_enabled(b, 0);
+        if (Entity_is_enabled_with_parents(b)) Entity_set_enabled(b, 0);
         else Entity_set_enabled(b, 1);
         break;
     case 3: b->v10(); break;
