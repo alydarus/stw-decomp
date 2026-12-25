@@ -11,7 +11,7 @@ typedef struct {
     f32 fire_sound_time;
 } Object_800371f0;
 
-void Order_UseBallista_ResetState(Object_800371f0 *p) {
+void ResetState__17Order_UseBallistaFv(Object_800371f0 *p) {
     p->fire_sound_time = 0.0f;
     p->state = 0;
     p->owner = 0;

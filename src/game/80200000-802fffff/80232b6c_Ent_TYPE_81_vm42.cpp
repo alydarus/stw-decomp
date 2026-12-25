@@ -27,10 +27,10 @@ struct EntityInterface : EntityBase {
 /* vtable 0x8031b858 */
 struct UpdateListEntity : EntityInterface {
     virtual ~UpdateListEntity() {}
-    virtual void Update() = 0;              /* +0x120, 0 in the table 0x8031b858 */
+    virtual void Think() = 0;              /* +0x120, 0 in the table 0x8031b858 */
 
-    virtual void Added_80066a40();          /* +0x124, empty */
-    virtual void Removed();                 /* +0x128 */
+    virtual void OnAdded();          /* +0x124, empty */
+    virtual void OnRemoved();                 /* +0x128 */
     UpdateListEntity *prev, *next;
     u8 active;
 };
@@ -50,7 +50,7 @@ struct Ent_SHRINE : UpdateListEntity {
     virtual void OnMasterDisable(); /* 0x80233228 */
     virtual u8 *Load(u8 *); /* 0x80233610 */ virtual u8 *Save(u8 *, int *); /* 0x80233684 */ virtual V *GetPosition(); /* 0x8001e53c */
     virtual f32 GetYaw(); /* 0x802338b4 */ virtual f32 GetUseRadius(); /* 0x802338bc */ virtual u8 CanUse(void *); /* 0x802334e8 */
-    virtual void Update(); /* 0x80232ed8 */ virtual void Removed(); /* 0x8023325c */
+    virtual void Think(); /* 0x80232ed8 */ virtual void OnRemoved(); /* 0x8023325c */
 
 };
 Ent_SHRINE::~Ent_SHRINE() {

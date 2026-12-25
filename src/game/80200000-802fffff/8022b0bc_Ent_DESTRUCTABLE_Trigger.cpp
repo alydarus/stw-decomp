@@ -22,9 +22,9 @@ struct EntityInterface : EntityBase {
 };
 /* vtable 0x8031b858 */
 struct UpdateListEntity : EntityInterface {
-    virtual void Update();                  /* +0x120 */
-    virtual void Added();                   /* +0x124 */
-    virtual void Removed();                 /* +0x128 */
+    virtual void Think();                  /* +0x120 */
+    virtual void OnAdded();                   /* +0x124 */
+    virtual void OnRemoved();                 /* +0x128 */
     UpdateListEntity *prev, *next;
     u8 active;
 };
@@ -61,7 +61,7 @@ inline void Ent_DESTRUCTABLE::Destroy(Character *by) {
     if (delay != 0.0f) EntityManager_trigger(&D_8035b330, x6c, this);
     if (!by) delay = 0.2f;
     fn_80066840(this);
-    Update();
+    Think();
 }
 void Ent_DESTRUCTABLE::Trigger(EntityInterface *by) {
     if (Entity_is_enabled(this) && x34) {

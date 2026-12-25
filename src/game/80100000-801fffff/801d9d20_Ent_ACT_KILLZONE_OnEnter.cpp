@@ -23,7 +23,7 @@ extern void *EntityManager_get_entity_mapped(void *, int);
 extern void Ent_KILLZONE_add_link(void *, Character *, Listener *);
 extern void Shooting_set_target_with_timer(void *, void *, float *, float);
 }
-extern "C" void Ent_ACT_KILLZONE_OnEnter(Ent_ACT_KILLZONE *order) {
+extern "C" void OnEnter__16Ent_ACT_KILLZONEFP15EntityInterface(Ent_ACT_KILLZONE *order) {
     if (order->killzone_id) {
         if (order->killzone == 0) order->killzone = EntityManager_get_entity_mapped(D_8035b330, order->killzone_id);
         Ent_KILLZONE_add_link(order->killzone, order->owner, order);

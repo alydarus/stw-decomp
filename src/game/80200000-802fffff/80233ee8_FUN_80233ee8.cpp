@@ -20,9 +20,9 @@ struct EntityInterface : EntityBase {
 };
 /* vtable 0x8031b858 */
 struct UpdateListEntity : EntityInterface {
-    virtual void Update();                  /* +0x120 */
-    virtual void Added();                   /* +0x124 */
-    virtual void Removed();                 /* +0x128 */
+    virtual void Think();                  /* +0x120 */
+    virtual void OnAdded();                   /* +0x124 */
+    virtual void OnRemoved();                 /* +0x128 */
     UpdateListEntity *prev, *next;
     u8 active;
 };
@@ -38,13 +38,13 @@ struct SquadManager : UpdateListEntity {
     UpdateListEntity *current;
     char p28[0x30 - 0x28];
     Character **squad;
-    virtual void Update();
+    virtual void Think();
 };
-void SquadManager::Update() {
+void SquadManager::Think() {
     if (!Entity_parent_allows(this)) return;
     bool done = false;
     if (current) {
-        current->Update();
+        current->Think();
         if (!current->IsLastingAct()) done = true;
         else if (fn_801466ec(squad)) done = true;
     }

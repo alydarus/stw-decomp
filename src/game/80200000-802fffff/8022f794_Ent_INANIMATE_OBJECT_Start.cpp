@@ -7,7 +7,7 @@ struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 struct O { char p0[0x34]; unsigned health; W *sound; char p3c[0xc]; unsigned max_health; u8 free_points; u8 point_count; char p4e[0xa]; unsigned *breaking; unsigned breaking_count; };
 struct P { char p[0x158]; unsigned arr[1]; };
 extern "C" void Entity_set_enabled(O *, int);
-extern "C" void Ent_INANIMATE_OBJECT_Start(O *o) {
+extern "C" void Start__20Ent_INANIMATE_OBJECTFv(O *o) {
     u8 i;
     unsigned j;
     o->health = o->max_health;

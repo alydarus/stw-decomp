@@ -2,7 +2,7 @@
 /* Virtual function: +0x90 of the class table 8033bfac (Ent_SHRINE). */
 #include "match/ent_shrine.h"
 /* saves two bytes of state, low byte first: *room is the space left in the buffer */
-u8 *Ent_SHRINE_Save(Ent_SHRINE *self, u8 *buf, int *room) {
+u8 *Save__10Ent_SHRINEFPUcPi(Ent_SHRINE *self, u8 *buf, int *room) {
     *room -= 2;
     buf[0] = self->left;
     buf[1] = self->left >> 8;

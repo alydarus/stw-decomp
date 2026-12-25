@@ -9,7 +9,7 @@ struct VT {
     virtual int v4();
 };
 extern "C" {
-void Ent_CHEST_Use(char **arg0) {
+void Use__9Ent_CHESTFP15EntityInterfaceUc(char **arg0) {
     ((VT *)arg0)->v4();
 }
 

@@ -26,6 +26,8 @@ struct UpdateListEntity : EntityInterface {    /* vtable 0x8031B858 */
    Arguments are not declared: most of these bodies read none. */
 struct HittableObject : UpdateListEntity {
     virtual ~HittableObject();
+    virtual int AsHittable();                   /* 0x8022a060 */
+    virtual int GetHealth();                    /* 0x80072e3c */
     virtual int GetTriggerKind();           /* +12c */
     virtual int CanBeHitByMelee();          /* +130 */
     virtual int CanBeHitByMissile();        /* +134 */
@@ -70,8 +72,6 @@ struct Ent_CHEST : HittableObject, Part_8033a908, Part_8033a920 {
     virtual V *GetAimPoint();                   /* 0x8022a040 */
     virtual f32 GetYaw();                       /* 0x8022a028 */
     virtual f32 GetUseRadius();                 /* 0x8022a038 */
-    virtual int AsHittable();                   /* 0x8022a060 */
-    virtual int GetHealth();                    /* 0x80072e3c */
     virtual void Use(EntityInterface *, u8);    /* 0x80229a8c */
     virtual u8 CanUse(void *);                  /* 0x80229ab8 */
     virtual void Think();                       /* 0x80229800 */
