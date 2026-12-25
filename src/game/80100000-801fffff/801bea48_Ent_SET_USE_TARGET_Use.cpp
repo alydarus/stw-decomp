@@ -6,7 +6,8 @@
 #include "match/ctx.h"
 
 typedef unsigned char u8;
-extern struct { char p[0x40]; float x40; } D_8035b330;
+struct EntityManager { char p[0x40]; float x40; };
+extern EntityManager D_8035b330;
 struct T { char p[0xc4]; int char_type; };
 struct TT { char p[0xbc]; void *progress; char q[0xc4 - 0xc0]; int char_type; };
 struct VO {

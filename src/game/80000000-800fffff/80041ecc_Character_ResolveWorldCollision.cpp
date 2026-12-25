@@ -12,10 +12,11 @@
 // along what it hits or lets the push die down, and keeps it inside the map.
 // Limit() is how far from the middle of the map the unit may go: 320 less twice its radius, multiplied first and then
 // subtracted (800421b8, 800421c0). The w of the push is never set: the original stores f4 (80041fe0) before loading it.
-extern struct {
+struct FrameTime {
     f32 t, dt;
     char pad[0x10];
-} D_80360434;
+};
+extern FrameTime D_80360434;
 extern char *sda_m7538;
 extern "C" u8 Grid_ClipMove(void *, Character *, V3 *, V4 *, V3 *, f32);
 extern "C" u8 GridElement_ClipMove(void *, Character *, V3 *, V4 *, V3 *, f32);
