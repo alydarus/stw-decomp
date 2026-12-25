@@ -188,7 +188,7 @@ Level_Update 80073830
 Frame end: Camera_SetupView 800817c0            view volume, fog; used from the next frame on
 ```
 
-`80166504` runs for every mode, although its source calls it the update of mode 5.
+`80166504` (`Camera_update_common`) runs in every mode when no blend is active; only its debug lines are for mode 5.
 
 ## 4. Numbers that can be changed
 
