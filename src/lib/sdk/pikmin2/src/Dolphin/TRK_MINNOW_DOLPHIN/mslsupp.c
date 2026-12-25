@@ -1,6 +1,9 @@
 /* matched in files of their own before, listed in this unit since:
    802c22b4 __TRK_write_console: polished by gama20000 (AI-generated: GPT-6.3 Astra)
-   802c1f4c __open_file: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
+   802c1f4c __open_file: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c20c8 __write_file: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c217c __read_file: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802c2370 __read_console: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "refs/pikmin2/include/PowerPC_EABI_Support/MetroTRK/trk.h"
 /* as in MSL ansi_files.h, whose other declarations do not fit trk.h */
 typedef struct _file_modes {
