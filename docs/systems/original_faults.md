@@ -6,7 +6,8 @@ This list is for the PC version: each fault can become a switch "as original / f
 **How sure**: *code* = the fault is proved from the code (and the shipped data where they are named). *inferred* = the behaviour is proved, but that it was not intended is my conclusion.
 Nothing here was tried in a running game. "What the player sees" follows from the code.
 **Balance** = would a fix make the game easier or harder.
-Entries 1 to 22 were checked twice: once in the source, once in the machine code or the constants of main.dol.
+Entries 1 to 22 were checked twice: in the source and in the machine code, the constants or the texts of main.dol. For 16, 19 and 20 and the spawner and camera part of 7 the second check was
+made in the source only, or by another writer. The entries from 23 on were read once.
 
 Good defaults for a PC version: always fix everything in section 4 and entries 2, 14, 16 and 21; put all entries with "yes" under balance behind one switch "original rules".
 
