@@ -1,3 +1,6 @@
+/* matched in files of their own before, listed in this unit since:
+   802ce94c __strtoul: polished by gama20000 (AI-generated: GPT-6.3 Astra)
+   802ce540 __strtoull: polished by gama20000 (AI-generated: GPT-6.3 Astra) */
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/strtoul.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/cctype"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/errno.h"
@@ -14,270 +17,191 @@ enum scan_states {
     failure = 0x40
 };
 
+/* the character tests read the two tables directly, as the DOL does */
+extern unsigned char D_8034b668[];
+extern unsigned char D_8034b868[];
+#undef isspace
+#undef isdigit
+#undef isalpha
+#undef toupper
+#define isspace(c) (D_8034b668[(unsigned char)(c)] & 6)
+#define isdigit(c) (D_8034b668[(unsigned char)(c)] & 0x10)
+#define isalpha(c) (D_8034b668[(unsigned char)(c)] & 0xc0)
+#define toupper(c) ((c) == -1 ? -1 : (int)D_8034b868[(unsigned char)(c)])
+
 #define final_state(scan_state) (scan_state & (finished | failure))
 #define success(scan_state) (scan_state & (leading_zero | digit_loop | finished))
 #define fetch() (count++, (*ReadProc)(ReadProcArg, 0, __GetAChar))
 #define unfetch(c) (*ReadProc)(ReadProcArg, c, __UngetAChar)
 
-unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void*, int, int),
-                        void* ReadProcArg, int* chars_scanned, int* negative, int* overflow) {
-    int scan_state = start;
+unsigned long __strtoul(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *negative, int *overflow) {
+    int scan_state = 1;
     int count = 0;
     int spaces = 0;
     unsigned long value = 0;
     unsigned long value_max = 0;
     int c;
-
     *negative = *overflow = 0;
-
-    if (base < 0 || base == 1 || base > 36 || max_width < 1) {
-        scan_state = failure;
-    } else {
+    if (base < 0 || base == 1 || base > 36 || max_width < 1)
+        scan_state = 0x40;
+    else
         c = fetch();
-    }
-
-    if (base != 0) {
-        value_max = ULONG_MAX / base;
-    }
-
+    if (base != 0) value_max = 0xffffffff / base;
     while (count <= max_width && c != -1 && !final_state(scan_state)) {
         switch (scan_state) {
-        case start:
+        case 1:
             if (isspace(c)) {
                 c = fetch();
                 count--;
                 spaces++;
                 break;
             }
-
-            if (c == '+') {
+            if (c == '+')
                 c = fetch();
-            } else if (c == '-') {
+            else if (c == '-') {
                 c = fetch();
                 *negative = 1;
             }
-
-            scan_state = check_for_zero;
+            scan_state = 2;
             break;
-
-        case check_for_zero:
+        case 2:
             if (base == 0 || base == 16) {
                 if (c == '0') {
-                    scan_state = leading_zero;
+                    scan_state = 4;
                     c = fetch();
                     break;
                 }
             }
-
-            scan_state = need_digit;
+            scan_state = 8;
             break;
-
-        case leading_zero:
+        case 4:
             if (c == 'X' || c == 'x') {
                 base = 16;
-                scan_state = need_digit;
+                scan_state = 8;
                 c = fetch();
                 break;
             }
-
-            if (base == 0) {
-                base = 8;
-            }
-
-            scan_state = digit_loop;
+            if (base == 0) base = 8;
+            scan_state = 0x10;
             break;
-
-        case need_digit:
-        case digit_loop:
-            if (base == 0) {
-                base = 10;
-            }
-
-            if (!value_max) {
-                value_max = ULONG_MAX / base;
-            }
-
+        case 8:
+        case 0x10:
+            if (base == 0) base = 10;
+            if (!value_max) value_max = 0xffffffff / base;
             if (isdigit(c)) {
                 if ((c -= '0') >= base) {
-                    if (scan_state == digit_loop) {
-                        scan_state = finished;
-                    } else {
-                        scan_state = failure;
-                    }
-
+                    if (scan_state == 0x10) scan_state = 0x20;
+                    else scan_state = 0x40;
                     c += '0';
                     break;
                 }
             } else if (!isalpha(c) || (toupper(c) - 'A' + 10) >= base) {
-                if (scan_state == digit_loop) {
-                    scan_state = finished;
-                } else {
-                    scan_state = failure;
-                }
-
+                if (scan_state == 0x10) scan_state = 0x20;
+                else scan_state = 0x40;
                 break;
-            } else {
+            } else
                 c = toupper(c) - 'A' + 10;
-            }
-
-            if (value > value_max) {
-                *overflow = 1;
-            }
-
+            if (value > value_max) *overflow = 1;
             value *= base;
-
-            if (c > (ULONG_MAX - value)) {
-                *overflow = 1;
-            }
-
+            if (c > (0xffffffff - value)) *overflow = 1;
             value += c;
-            scan_state = digit_loop;
+            scan_state = 0x10;
             c = fetch();
             break;
         }
     }
-
     if (!success(scan_state)) {
-        count = 0;
-        value = 0;
-        *chars_scanned = 0;
+        count = value = *chars_scanned = 0;
     } else {
         count--;
         *chars_scanned = count + spaces;
     }
-
     unfetch(c);
     return value;
 }
 
-unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void*, int, int), void* ReadProcArg,
-                              int* chars_scanned, int* negative, int* overflow) {
-    int scan_state = start;
+unsigned long long __strtoull(int base, int max_width, int (*ReadProc)(void *, int, int), void *ReadProcArg, int *chars_scanned, int *negative, int *overflow) {
+    int scan_state = 1;
     int count = 0;
     int spaces = 0;
     unsigned long long value = 0;
     unsigned long long value_max = 0;
-    unsigned long long ullmax = ULLONG_MAX;
     int c;
-
     *negative = *overflow = 0;
-
-    if (base < 0 || base == 1 || base > 36 || max_width < 1) {
-        scan_state = failure;
-    } else {
+    if (base < 0 || base == 1 || base > 36 || max_width < 1)
+        scan_state = 0x40;
+    else
         c = fetch();
-    }
-
-    if (base != 0) {
-        value_max = ullmax / base;
-    }
-
+    if (base != 0) value_max = 0xffffffffffffffffULL / base;
     while (count <= max_width && c != -1 && !final_state(scan_state)) {
         switch (scan_state) {
-            case start:
-                if (isspace(c)) {
-                    c = fetch();
-                    count--;
-                    spaces++;
-                    break;
-                }
-
-                if (c == '+') {
-                    c = fetch();
-                } else if (c == '-') {
-                    c = fetch();
-                    *negative = 1;
-                }
-
-                scan_state = check_for_zero;
+        case 1:
+            if (isspace(c)) {
+                c = fetch();
+                count--;
+                spaces++;
                 break;
-
-            case check_for_zero:
-                if (base == 0 || base == 16) {
-                    if (c == '0') {
-                        scan_state = leading_zero;
-                        c = fetch();
-                        break;
-                    }
-                }
-
-                scan_state = need_digit;
-                break;
-
-            case leading_zero:
-                if (c == 'X' || c == 'x') {
-                    base = 16;
-                    scan_state = need_digit;
+            }
+            if (c == '+')
+                c = fetch();
+            else if (c == '-') {
+                c = fetch();
+                *negative = 1;
+            }
+            scan_state = 2;
+            break;
+        case 2:
+            if (base == 0 || base == 16) {
+                if (c == '0') {
+                    scan_state = 4;
                     c = fetch();
                     break;
                 }
-
-                if (base == 0) {
-                    base = 8;
-                }
-
-                scan_state = digit_loop;
-                break;
-
-            case need_digit:
-            case digit_loop:
-                if (base == 0) {
-                    base = 10;
-                }
-
-                if (!value_max) {
-                    value_max = ullmax / base;
-                }
-
-                if (isdigit(c)) {
-                    if ((c -= '0') >= base) {
-                        if (scan_state == digit_loop) {
-                            scan_state = finished;
-                        } else {
-                            scan_state = failure;
-                        }
-
-                        c += '0';
-                        break;
-                    }
-                } else if (!isalpha(c) || (toupper(c) - 'A' + 10) >= base) {
-                    if (scan_state == digit_loop) {
-                        scan_state = finished;
-                    } else {
-                        scan_state = failure;
-                    }
-
-                    break;
-                } else {
-                    c = toupper(c) - 'A' + 10;
-                }
-
-                if (value > value_max) {
-                    *overflow = 1;
-                }
-
-                value *= base;
-
-                if (c > (ullmax - value)) {
-                    *overflow = 1;
-                }
-
-                value += c;
-                scan_state = digit_loop;
+            }
+            scan_state = 8;
+            break;
+        case 4:
+            if (c == 'X' || c == 'x') {
+                base = 16;
+                scan_state = 8;
                 c = fetch();
                 break;
+            }
+            if (base == 0) base = 8;
+            scan_state = 0x10;
+            break;
+        case 8:
+        case 0x10:
+            if (base == 0) base = 10;
+            if (!value_max) value_max = 0xffffffffffffffffULL / base;
+            if (isdigit(c)) {
+                if ((c -= '0') >= base) {
+                    if (scan_state == 0x10) scan_state = 0x20;
+                    else scan_state = 0x40;
+                    c += '0';
+                    break;
+                }
+            } else if (!isalpha(c) || (toupper(c) - 'A' + 10) >= base) {
+                if (scan_state == 0x10) scan_state = 0x20;
+                else scan_state = 0x40;
+                break;
+            } else
+                c = toupper(c) - 'A' + 10;
+            if (value > value_max) *overflow = 1;
+            value *= base;
+            if (c > (0xffffffffffffffffULL - value)) *overflow = 1;
+            value += c;
+            scan_state = 0x10;
+            c = fetch();
+            break;
         }
     }
-
     if (!success(scan_state)) {
-        count = 0;
-        value = 0;
-        *chars_scanned = 0;
+        count = value = *chars_scanned = 0;
     } else {
         count--;
         *chars_scanned = count + spaces;
     }
-
     unfetch(c);
     return value;
 }
