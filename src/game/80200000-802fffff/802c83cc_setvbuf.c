@@ -19,7 +19,7 @@ typedef struct F {
 } F;
 extern int fflush(F *);
 extern void free(void *);
-extern void *fn_802c3d04(unsigned);
+extern void *malloc(unsigned);
 extern void __begin_critical_region(int);
 extern void __end_critical_region(int);
 int setvbuf(F *file, char *buff, int mode, unsigned size) {
@@ -41,7 +41,7 @@ int setvbuf(F *file, char *buff, int mode, unsigned size) {
         return 0;
     }
     if (!buff) {
-        if (!(buff = (char *)fn_802c3d04(size))) {
+        if (!(buff = (char *)malloc(size))) {
             __end_critical_region(2);
             return -1;
         }

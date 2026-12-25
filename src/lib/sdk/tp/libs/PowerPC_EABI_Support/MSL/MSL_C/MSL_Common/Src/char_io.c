@@ -1,3 +1,5 @@
+/* GameCube build of the library: critical regions are real functions */
+#define PLATFORM_GCN 1
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/buffer_io.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/char_io.h"
 #include "refs/tp/libs/PowerPC_EABI_Support/MSL/MSL_C/MSL_Common/Include/critical_regions.h"
