@@ -78,10 +78,10 @@ inline static f32 My_sqrtf(f32 x)
 extern int sda_m6630;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
-extern f32 sda_m7f68;
-extern f32 sda_m7f64;
-extern f32 sda_m7f60;
-extern f32 sda_m7f5c;
+f32 sda_m7f68 = 3.0f;
+f32 sda_m7f64 = 2.0f;
+f32 sda_m7f60 = 3.0f;
+f32 sda_m7f5c = 3.0f;
 extern const C3 sda2_m7924;
 extern Mtx D_80350938;
 extern void Highlight_StartSlowFlash(char *);

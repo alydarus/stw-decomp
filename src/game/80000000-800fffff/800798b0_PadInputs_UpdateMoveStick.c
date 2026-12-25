@@ -15,7 +15,7 @@ extern double __frsqrte(double);
 extern f32 D_804782E0[16];
 extern PadE D_80385970[];
 extern f32 D_803849c8[];
-extern u8 sda13_m7ee8;
+u8 sda13_m7ee8 = 1;
 double cos(double);
 double sin(double);
 

@@ -7,7 +7,7 @@ typedef struct E {
     char p0[0x1c]; u8 active; char p1d[0x44 - 0x1d]; char model[0x50 - 0x44]; C8 colour; char p54[4]; M44 matrix;
     f32 x, y, z; char pa4[4]; u8 visible; char pa9[3]; f32 scale; struct E *next;
 } E;
-extern f32 sda_m6904;
+f32 sda_m6904;
 extern f32 sda2_m4f38;
 extern E *sda_m6908;
 extern u8 Entity_is_enabled(E *);

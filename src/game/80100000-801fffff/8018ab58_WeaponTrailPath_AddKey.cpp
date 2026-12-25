@@ -43,9 +43,9 @@ struct Path {
     int count, next;
     int Before(int i) const { i--; if (i < 0) i = count - 1; return i; }
 };
-extern "C" float sda13_m7da8;
-extern "C" float sda13_m7dac;
-extern "C" float sda13_m7db0;
+extern "C" { float sda13_m7da8 = 1.5f; }
+extern "C" { float sda13_m7dac = 1.5f; }
+extern "C" { float sda13_m7db0 = 1.5f; }
 /* adds a key to the path and works out the tangents of the keys before it */
 extern "C" void WeaponTrailPath_AddKey(Path *p, const Vec4 *pos, const float *time, u32 kind) {
     int i = p->next++;

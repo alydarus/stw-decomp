@@ -1,7 +1,7 @@
 /* 802587c0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func OnEnter__29Ent_ACTIVITY_SPAWN_ARES_CLONEFP15EntityInterface */
 #include "match/ares.h"
 extern Ares *sda13_m62a8;
-extern float sda13_m62a4;
+float sda13_m62a4;
 double cos(double);
 double sin(double);
 void Character_Teleport(Character *, V4 *, int);

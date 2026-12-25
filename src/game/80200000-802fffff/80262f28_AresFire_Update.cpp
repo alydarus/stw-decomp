@@ -82,7 +82,7 @@ extern int D_80351b98[];
 extern BP *D_8033e234[];
 extern void *sda_m6a54;
 extern R sda_m6630;
-extern f32 sda_m7b5c;
+f32 sda_m7b5c = 2.0f;
 void SpriteEffectsManager_StopEffect(void *, int *, int);
 void WeaponVolume_world_points_single(int *, M44 *, M44 *);
 void WeaponVolume_world_points(int *, int, M44 *, M44 *);

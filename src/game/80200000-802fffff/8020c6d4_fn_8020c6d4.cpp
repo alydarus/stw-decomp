@@ -12,8 +12,8 @@ extern Mat D_803dea28;
 #endif
 char D_803dea68[0x40];
 char D_803deaa8[0x10];
-extern short g1_80479670;
-extern short g2_80479674;
+short g1_80479670;
+short g2_80479674;
 extern Mat gsm;
 extern char sda13_m793a;
 extern "C" void __construct_array(void *, void *, void *, int, int);

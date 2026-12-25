@@ -5,7 +5,7 @@ typedef struct { char p0[0x8]; float x8; float xc; float x10; float x14; float x
 #include "match/camera_orbit.h"
 extern char D_80325220[];
 extern char D_80331db0[];
-extern float sda_m7ce0;
+float sda_m7ce0 = -0.25f;
 extern void Ramp_ctor(void *);
 extern void Probe_ctor(void *);
 extern void Ramp_set_angle(void *, float);

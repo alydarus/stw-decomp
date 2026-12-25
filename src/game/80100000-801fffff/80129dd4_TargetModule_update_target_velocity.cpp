@@ -58,9 +58,9 @@ struct O {
     char p54[0x74 - 0x54]; Bits8 f74;
 };
 extern "C" f32 fabsf_ptr(f32 *);
-extern "C" f32 sda13_m7e40;
+extern "C" { f32 sda13_m7e40 = 0.75f; }
 extern "C" f32 sda13_m8000;
-extern "C" f32 sda13_m7e3c;
+extern "C" { f32 sda13_m7e3c = 0.25f; }
 extern "C" void TargetModule_update_target_velocity(O *o);
 void TargetModule_update_target_velocity(O *o)
 {

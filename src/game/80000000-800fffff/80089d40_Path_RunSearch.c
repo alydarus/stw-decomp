@@ -1,8 +1,8 @@
 /* 80089d40 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func Path_RunSearch */
 #include "match/ctx.h"
 #include "include/shared/path_body.h"
-extern signed char sda13_m732e;
-extern unsigned char sda13_m732f;
+signed char sda13_m732e;
+unsigned char sda13_m732f;
 extern const float sda2_m6d84;
 int Path_StepSearch(PathBody *, int *);
 void Path_Restart(PathBody *, void *, V3 *);

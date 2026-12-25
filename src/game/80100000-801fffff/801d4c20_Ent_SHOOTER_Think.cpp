@@ -17,7 +17,7 @@ extern void Arrows_LaunchAtEntity(void *, void *, S *, Character *, int, void *,
 extern void *ProjectileEmitter_LaunchAtEntity(void *, void *, S *, Character *, int, void *, float);
 extern char D_803c76ec[];
 extern int D_80302220[];
-extern u8 sda_m6874;
+u8 sda_m6874;
 extern float sda_m8000;
 extern float sda2_m4cb4;
 extern float sda2_m4cb8;

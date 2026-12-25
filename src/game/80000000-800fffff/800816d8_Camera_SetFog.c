@@ -7,7 +7,7 @@ typedef float f32;
 typedef struct { u8 r, g, b, a; } C;
 typedef struct { char p[0x40]; int view_distance; char q[0x88 - 0x44]; float near_z; float far_z; float aspect; u8 fog_r, fog_g, fog_b, fog_a; void *fog_type; } O;
 extern C sda2_m2144;
-extern float sda_m7ed0;
+float sda_m7ed0 = 1.2f;
 extern float min_float(float *, float *);
 extern void GXSetFog(void *, float, float, float, float, C);
 void Camera_SetFog(O *o, u8 flag) {

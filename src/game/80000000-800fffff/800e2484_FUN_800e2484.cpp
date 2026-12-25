@@ -21,7 +21,7 @@ struct Highlights {
     Highlights(void *model);
     ~Highlights();
 };
-extern int sda_m7e68;    /* light set, -1 = none */
+int sda_m7e68 = -1;    /* light set, -1 = none */
 extern "C" int AmbientSlots_Alloc();
 extern "C" void AmbientSlots_Free(int);
 Highlights::Highlights(void *m) : model(m) {

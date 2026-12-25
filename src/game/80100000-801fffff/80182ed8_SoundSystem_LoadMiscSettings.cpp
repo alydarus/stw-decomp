@@ -68,20 +68,20 @@ struct Grid {
     char p30[0xd8 - 0x30]; f32 xd8; f32 xdc; u32 xe0;
 };
 extern "C" {
-extern int sda_m6da4;
-extern f32 sda_m6ce4;
-extern f32 sda_m6df0;
+int sda_m6da4;
+f32 sda_m6ce4;
+f32 sda_m6df0;
 extern f32 sda_m6dec;
 extern u8 sda_m6cbd;
-extern u8 sda_m6cbe;
+u8 sda_m6cbe;
 extern int sda_m6cdc;
-extern int sda_m6ce0;
+int sda_m6ce0;
 extern f32 sda_m6ce8;
 extern f32 sda_m6cf0;
 extern f32 sda_m6cec;
 extern f32 sda_m6cd8;
-extern f32 sda_m6ccc;
-extern f32 sda_m6cc8;
+f32 sda_m6ccc;
+f32 sda_m6cc8;
 extern f32 sda_m8000;
 extern Grid D_803a92b8;
 int strcmp(const char *, const char *);

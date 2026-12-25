@@ -110,8 +110,8 @@ struct E {
     P *Parts() { return part; }
 };
 extern char *sda_m7538;     /* collision grid */
-extern f32 sda_m7b2c;       /* water damping */
-extern f32 sda_m7b28;       /* bounce damping */
+f32 sda_m7b2c = 0.25f;       /* water damping */
+f32 sda_m7b28 = 0.25f;       /* bounce damping */
 extern char sda_m6630[8];   /* random generator (small-data object: r13-relative) */
 extern char *sda_m69c0;     /* world */
 extern "C" {

@@ -19,7 +19,7 @@ extern u8 sda_m6cbf;
 extern u8 sda_m6cc0;
 extern u8 sda_m6dba;
 extern u8 sda_m6dbb;
-extern u8 sda_m6c88;
+u8 sda_m6c88;
 extern u8 sda_m6cb4;
 extern u8 sda_m7e10;
 extern VO *sda_m6cb8;

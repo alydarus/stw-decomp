@@ -19,8 +19,8 @@ struct MovieAction : Action {
     virtual void Run(void *a, void *b);
 };
 extern "C" {
-extern void *sda_m6f84;
-extern MovieAction *sda_m6f88;    /* the one that plays */
+void *sda_m6f84;
+MovieAction *sda_m6f88;    /* the one that plays */
 void SoundStreams_Stop(int);
 void SoundSystem_Update();
 void InternalMovie_Stop();

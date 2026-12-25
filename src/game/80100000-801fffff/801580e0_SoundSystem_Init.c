@@ -289,7 +289,7 @@ extern SoundStreamChannel **sda13_m6db0;
 extern SoundStreamChannel **sda13_m6da8;
 extern MusicChannel **sda13_m6da0;
 extern u8 sda13_m6cbd;
-extern void *sda13_m6d80;
+void *sda13_m6d80;
 extern void *sda13_m6c94;
 extern void *sda13_m6d88;
 extern void *sda13_m6d84;

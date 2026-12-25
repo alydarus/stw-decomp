@@ -161,8 +161,8 @@ struct World { char p0[0xc8]; Character *player; };
 struct Log { char p0[0x50]; char x50[0x10]; };
 extern "C" {
 extern World *sda_m62a8;
-extern s8 sda_m7073;    /* the size check below is set up */
-extern u8 sda_m7074;    /* the size check has run */
+s8 sda_m7073;    /* the size check below is set up */
+u8 sda_m7074;    /* the size check has run */
 extern Log D_8034b3c0;
 }
 void CombatManager::Build() {

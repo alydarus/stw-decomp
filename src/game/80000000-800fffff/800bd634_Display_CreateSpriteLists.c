@@ -16,11 +16,11 @@ extern char D_8038b774[];
 
 extern u16 sda_m7ff4;
 
-extern u32 sda_m7e84;
+u32 sda_m7e84 = 3;
 
-extern u32 sda_m7e88;
+u32 sda_m7e88 = 11;
 
-extern u32 sda_m7e80;
+u32 sda_m7e80 = 3;
 
 void PageArray_Alloc(void *, u32, const char *);
 

@@ -1,7 +1,7 @@
 /* MinotaurSpecial_CheckChargeEnded @ 80241658 EXACT GC/2.7 -O4,s -str pool -relax_pointers (N1 hand) && of two negated tests -> nested ifs */
 #include "match/minotaur_special.h"
 extern char sda13_m6630;
-extern f32 sda13_m7c20;
+f32 sda13_m7c20 = 5.0f;
 extern f32 D_80360434[];    /* the clock */
 s32 Rng_int(void *, s32);
 void MinotaurSpecial_CheckChargeEnded(MinotaurSpecial *module) {

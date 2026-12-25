@@ -57,7 +57,7 @@ struct Effect {
 };
 extern "C" {
 extern struct Camera { char p0[0x1c]; f32 eye[3]; } D_803849c8;
-extern f32 sda_m7d88;
+f32 sda_m7d88 = 0.75f;
 void FireballEffect_ClearFireCount(Effect *);
 void FireballEffect_ClearSmokeCount(Effect *);
 void FireballEffect_GetPosition(V4 *, Effect *);

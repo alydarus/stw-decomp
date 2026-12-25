@@ -43,8 +43,8 @@ extern PadState D_80385940[];
 extern Screen D_80361bf8;
 extern char D_802df928[];
 extern char D_803af484[];
-extern int sda_m7fb0;
-extern float sda_m7fac;
+int sda_m7fb0 = -1;
+float sda_m7fac = 5.0f;
 extern "C" {
 void Font_RemoveText(void *, int);
 int Font_PrintText(void *, char *, V4 *, Size *, Color *, int, int, float, float);

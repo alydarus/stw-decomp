@@ -24,10 +24,10 @@ extern "C" {
 extern char D_8031b098[];
 extern char D_80318280[][64];
 char D_8031af98[] = "character_variations_ps2.cpp";
-extern u8 sda_m7304;
-extern void *sda_m730c;
-extern void *sda_m7308;
-extern TextureFile *sda_m7310;
+u8 sda_m7304;
+void *sda_m730c;
+void *sda_m7308;
+TextureFile *sda_m7310;
 void __ct__13CharacterKindFv(void *);
 void SharedTextures_ctor(void *);
 char *strcpy(char *, const char *);

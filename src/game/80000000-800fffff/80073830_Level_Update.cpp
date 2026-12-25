@@ -27,7 +27,7 @@ extern EffectsManager *sda_m69c0;
 extern SpriteEffectsManager *sda_m6a54;
 extern WeaponTrails D_803c6124x;
 extern "C" {
-extern int sda_m7920;
+int sda_m7920;
 extern float sda_m7528;
 extern GXColor sda2_m7098;
 extern PF D_80365d8c;

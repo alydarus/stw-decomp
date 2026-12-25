@@ -21,7 +21,7 @@ struct AnimSounds {
     int x14, x18;
     AnimSounds();
 };
-extern "C" int sda13_m7cb0;
+extern "C" { int sda13_m7cb0 = 3; }
 AnimSounds::AnimSounds() {
     owner = 0;
     flags.b = 0;

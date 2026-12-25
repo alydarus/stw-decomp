@@ -13,7 +13,7 @@ typedef struct {
     int state;
 } Mover;
 
-extern float sda_m7fa8;
+float sda_m7fa8 = 2.0f;
 extern double atan2(double a, double b);
 
 static inline void setVec4(V4 *v, float x, float y, float z, float w)

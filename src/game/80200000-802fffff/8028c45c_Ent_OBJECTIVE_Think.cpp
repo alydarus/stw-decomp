@@ -6,7 +6,7 @@
 struct VO { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(V3 *, int); };
 struct TM { f32 a, dt, pad[2]; };
 extern TM D_80360434;
-extern f32 sda13_m6070;
+f32 sda13_m6070;
 extern int sda13_m7010;
 extern char *g_stats;
 extern char D_80361bf8[], D_8035b330[];

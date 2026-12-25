@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 #include "match/A/ctx_A.h"
 #include "include/shared/character.h"
-extern u32 sda13_m6cc4;
+u32 sda13_m6cc4;
 extern char D_803AF484[];
 /* picks a sound (8015e46c) or message (80204340) by the kind at +0x244; +0xc4 must be 0 for the message */
 void SoundSystem_PlayCharacterSound(Character *, int, int);

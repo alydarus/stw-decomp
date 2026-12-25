@@ -20,7 +20,7 @@ typedef struct { V4 pos; V4 vel; void *shooter; Character *target; float age; fl
 } O;
 extern GameClock D_80360434;
 extern T_803a7b14 D_803a7b14;
-extern float sda_m7dd4;
+float sda_m7dd4 = 0.25f;
 extern "C" double atan2(double, double);
 extern "C" u8 attack_comes_from_front(Character *, O *);
 extern "C" float fabsf_ptr(float *);

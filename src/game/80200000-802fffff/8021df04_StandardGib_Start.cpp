@@ -57,7 +57,7 @@ int name;
 };
 extern "C" {
 extern int sda_m6630;
-extern float sda_m7c80;
+float sda_m7c80 = 3.0f;
 extern void *sda_m69c0;
 extern void *sda_m6a54;
 extern int *D_803399d4[];

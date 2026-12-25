@@ -2,15 +2,15 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 /* three running colour bytes, each with a pair of ints that the step function keeps */
-extern u8 sda_m62dc;
-extern u8 sda_m62db;
-extern u8 sda_m62da;
+u8 sda_m62dc;
+u8 sda_m62db;
+u8 sda_m62da;
 extern int sda_m7b98;
-extern int sda_m7b94;
+int sda_m7b94 = 255;
 extern int sda_m7b90;
-extern int sda_m7b8c;
+int sda_m7b8c = 255;
 extern int sda_m7b88;
-extern int sda_m7b84;
+int sda_m7b84 = 255;
 extern short sda_m7ba8[4];
 extern u8 Clamp_int(int *value, int *p, int *q);
 /* the same add-and-step is done for each of the three bytes (calls at 0x8024eee0, 0x8024ef04 and 0x8024ef28) */

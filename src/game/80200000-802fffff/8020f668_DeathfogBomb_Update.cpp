@@ -68,7 +68,7 @@ extern char D_803c76ec[];
 extern char D_803af484[];
 extern char *sda_m7538;
 extern Random sda_m6630;
-extern f32 sda_m7c88;
+f32 sda_m7c88 = 1e+01f;
 u8 Entity_is_enabled_with_parents(Thrower *);
 void Entity_set_enabled(Thrower *, int);
 void Grid_FindTargetsInRadius(void *, void *, Character **, u8 *, int, f32);

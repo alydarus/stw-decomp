@@ -1,7 +1,7 @@
 /* 80008ac0 EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker FP func WString_Equals */
 #include "match/ctx.h"
 typedef unsigned short u16;
-extern u16 sda13_m78b8;
+u16 sda13_m78b8;
 typedef struct {
     u16 a;
     u16 b;

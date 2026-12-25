@@ -6,7 +6,7 @@
 typedef unsigned char u8;
 typedef float f32;
 struct Place { char p0[8]; f32 distance, time; int x10; };    /* layout from 0x8009fc08 */
-extern "C" f32 sda13_m7ea8;
+extern "C" { f32 sda13_m7ea8 = 3.0f; }
 struct Tactics {
     char p0[0x4];
     Character *owner;

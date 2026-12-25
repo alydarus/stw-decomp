@@ -1,7 +1,7 @@
 /* MusicStream_Pause @ 802667e0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern s32 sda13_m61ec;
-extern u8 sda13_m61e8;
+s32 sda13_m61ec;
+u8 sda13_m61e8;
 M2C_UNK DTKSetState(M2C_UNK);
 u32 DTKGetState(void);
 

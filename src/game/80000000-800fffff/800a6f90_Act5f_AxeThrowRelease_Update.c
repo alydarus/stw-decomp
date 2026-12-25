@@ -25,8 +25,8 @@ typedef struct Act5f_AxeThrowRelease {
     u32 enemyId;
 } Act5f_AxeThrowRelease;
 typedef struct Clock { float now, step, rate; } Clock;
-extern s8 sda_m729e;
-extern u8 sda_m729f;
+s8 sda_m729e;
+u8 sda_m729f;
 extern M44 identity_8038b718;
 extern Clock clock_80360434;
 extern int arrowKind_802f56e8[5];

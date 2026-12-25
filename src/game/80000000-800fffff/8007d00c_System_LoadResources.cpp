@@ -5,8 +5,8 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 struct O { char p[8]; char x8; };
-extern "C" int sda_m6ff8;
-extern "C" void *sda_m7464;
+extern "C" { int sda_m6ff8; }
+extern "C" { void *sda_m7464; }
 extern "C" char D_802f3608[];
 extern "C" u16 OSGetFontEncode();
 extern "C" u8 OSGetLanguage();

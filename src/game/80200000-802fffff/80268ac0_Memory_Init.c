@@ -1,9 +1,9 @@
 /* Memory_Init @ 80268ac0  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ctx.h"
-extern u8 sda13_m61a4;
-extern s32 sda13_m61a8;
-extern s32 sda13_m7af0;
-extern char *sda13_m61b0;
+u8 sda13_m61a4;
+s32 sda13_m61a8;
+s32 sda13_m7af0 = -1;
+char *sda13_m61b0;
 extern s32 sda13_m61ac;
 extern char D_8044E550[];
 extern char D_80450C60[];

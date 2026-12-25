@@ -84,7 +84,7 @@ extern float groupPriority_803a9268[5];
 extern float groupHighest_803a9290[5];
 extern SoundPlayer *groupPlayer_803a910c[5];
 extern Vec4 groupPlace_803a90bc[5];
-extern Actor *sda_m6ca0;
+Actor *sda_m6ca0;
 extern u8 sda_m6cf8[8];
 u8 SoundStreams_IsPlaying(u32 group);
 u8 SoundStreams_IsStarting(u32 group);

@@ -85,7 +85,7 @@ extern "C" void WString_SwapHandles(void *, void *);
 extern Pool<u16 *> D_8034c18c;
 extern u16 *sda_m7864;
 extern u16 *sda_m7868;
-extern u16 *sda_m786c;
+u16 *sda_m786c;
 extern int sda_m7fe8;
 
 /* heap sort of the live blocks by address, lowest first */

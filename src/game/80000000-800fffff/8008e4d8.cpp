@@ -138,7 +138,7 @@ extern "C" {
 extern Cell (*sda_m7538)[40];
 extern u8 sda_m735a;
 extern short sda_m7358;
-extern f32 sda_m7ec0;
+f32 sda_m7ec0 = 2.0f;
 void Path_CollectCellNodes(u32 cx, u32 cz, short area, u32 *count, Hit **hits, u8 fromPlayer);
 }
 static inline Node *GetNode(int i) { return &((Node *)sda_m733c.p)[i]; }

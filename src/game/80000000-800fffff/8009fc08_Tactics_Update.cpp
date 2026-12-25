@@ -74,7 +74,7 @@ struct O {
 };
 extern "C" {
 extern float D_80360434[3];
-extern float sda_m7ea4;
+float sda_m7ea4 = 2.89f;
 extern void Tactics_NotifyAttackAllowed(O *, int, int);
 extern void Tactics_NotifyLongBlock(O *);
 extern u8 Path_ClipMove(void *, float *, V4 *, float *);

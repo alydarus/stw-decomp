@@ -6,7 +6,7 @@ typedef struct { float x, y, z, w; } V4;
 struct B8 { u8 b0:1, b1:1, b2:1, b3:1, b4:1, b5:1, b6:1, b7:1; };
 typedef struct { char p[0x236]; struct B8 f236; char q[0x5a4 - 0x237]; V4 v; } T;
 typedef struct { char p[0x24c]; V4 e[10]; T *t[10]; } O;
-extern float sda_m7e1c;
+float sda_m7e1c = 0.36f;
 extern const float sda2_m5dc0;
 static inline void cp(T *t, V4 *e) { t->v.x = e->x; t->v.y = e->y; t->v.z = e->z; t->v.w = e->w; }
 static inline void add(V4 *e, V4 *d, float s) {

@@ -19,7 +19,7 @@ struct CharacterFns : Character {
 struct Brain { char p0[0xfc]; Character *owner; };
 struct Clock { f32 now, step, x8; };
 extern "C" Clock D_80360434;
-extern "C" f32 sda13_m7c24;
+extern "C" { f32 sda13_m7c24 = 1e+01f; }
 struct MinotaurSpecial {
     char p0[0x28];
     Brain *brain;

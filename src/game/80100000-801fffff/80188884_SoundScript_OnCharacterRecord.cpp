@@ -207,7 +207,7 @@ extern NE D_80337770[], D_80337be0[];
 struct GE { u8 used; char p1[3]; int type; int id; short arg; char pe[2]; };
 struct G { Tbl t0; Tbl t1; GE e[(0x910 - 0x10) / 0x10]; int c910; int c914; };
 extern G D_803af484;
-extern int sda13_m6b18;
+int sda13_m6b18;
 extern "C" u8 SoundTrigger_Equals(SoundTrigger *, SoundTrigger *);
 extern "C" char *strcpy(char *, char *);
 extern "C" u8 SoundDef3D_Equals(void *, void *);

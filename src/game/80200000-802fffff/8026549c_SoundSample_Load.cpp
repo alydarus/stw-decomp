@@ -99,7 +99,7 @@ char D_8033e268[] = "gc_lg_snd_samples.cpp";
 extern Sample sample_8044acc0[];
 extern char sampleBanks_8044acac[];
 extern int sda_m6208;
-extern int sda_m6210;
+int sda_m6210;
 extern volatile u8 sda_m620c; // VOLATILE-OK: set to 1 by the ARAM queue interrupt callback SoundSample_AramCallback, polled at 0x8026597c; writer 0x80265488
 static inline int LastOf(const char *s, char c) {
     int last = -1;

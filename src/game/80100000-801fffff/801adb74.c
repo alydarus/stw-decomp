@@ -4,8 +4,8 @@ typedef struct { f32 m[4][4]; } Matrix44;
 extern char SaveHeader_Init[];
 extern Matrix44 D_803C7548;
 extern char D_803C7588[];    /* six save headers of 32 bytes */
-extern s16 sda13_m69b4;
-extern s16 sda13_m69b8;
+s16 sda13_m69b4;
+s16 sda13_m69b8;
 void __construct_array(void *, void *, void *, int, int);
 void fn_801adb74(void) {
     sda13_m69b8 = 32767;

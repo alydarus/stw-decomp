@@ -12,7 +12,7 @@ typedef struct { float x, y, z; } V3;
 typedef struct { char p[0x1c]; V3 v; } G;
 typedef struct { char p[0xa8]; V4 position; V3 direction; char pc4[4]; F8 flags; char pc9[0xfc - 0xc9]; int kind; } O;
 extern "C" G D_803849c8;
-extern "C" float sda_m7e74;
+extern "C" { float sda_m7e74 = 1e+01f; }
 extern "C" int View_ClassifyPoint(G *, V4 *);
 struct D3 { float x, y, z, w; D3(float a, float b, float c) : x(a), y(b), z(c) {} };
 static inline void set4(V4 *t, float x, float y, float z, float w) { t->x = x; t->y = y; t->z = z; t->w = w; }

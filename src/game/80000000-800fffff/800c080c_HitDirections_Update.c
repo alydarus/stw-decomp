@@ -92,7 +92,7 @@ typedef struct Camera
   char p4[0x40];
 } Camera;
 extern Player *sda_m7708;
-extern float sda_m7e7c;
+float sda_m7e7c = 1.5e+02f;
 extern ScreenAnchors D_8038d1b4;
 extern Camera D_803849c8;
 extern double cos(double);

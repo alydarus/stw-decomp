@@ -24,8 +24,8 @@ typedef struct T {
     void *owner;
 } T;
 typedef struct O { T *bodies; char p4[0x20 - 4]; u32 body_count; } O;
-extern s8 sda_m70f8;
-extern u32 sda_m70fc;
+s8 sda_m70f8;
+u32 sda_m70fc;
 extern u8 Entity_is_enabled_with_parents(void *);
 extern void DrawList_AddTransformed(V3 *, X48 *);
 static inline u8 upd(T *t) {

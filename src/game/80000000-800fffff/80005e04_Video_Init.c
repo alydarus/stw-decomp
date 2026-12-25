@@ -16,11 +16,11 @@ extern u8 sda_m78f4;
 extern u8 sda_m78f3;
 extern u16 sda_m7ff4;
 extern u16 sda_m7ff2;
-extern char *sda_m7934;    /* the two frame buffers */
-extern char *sda_m7930;
-extern char *sda_m792c;    /* the one that is drawn next */
-extern void *sda_m7928;
-extern void *sda_m7924;
+char *sda_m7934;    /* the two frame buffers */
+char *sda_m7930;
+char *sda_m792c;    /* the one that is drawn next */
+void *sda_m7928;
+void *sda_m7924;
 extern u32 sda_m791c;
 extern u32 sda_m7918;
 extern u32 sda_m7914;

@@ -23,8 +23,8 @@ struct Mtx {
 };
 extern void *sda_m62f0;
 extern void *sda_m62ec, *sda_m62e8, *sda_m62e4, *sda_m62e0;
-extern s8 sda_m62d0;
-extern f32 sda_m62d4;
+s8 sda_m62d0;
+f32 sda_m62d4;
 extern u8 sda_m62d8, sda_m62d9, sda_m62da, sda_m62db, sda_m62dc;
 extern Color sda_m7ff0;
 extern ColorS10 sda_m7ba0, sda_m7ba8;

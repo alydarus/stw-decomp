@@ -34,8 +34,8 @@ struct Geometry {
 };
 extern "C" {
 char D_80318028[] = "gc_material_database.cpp";
-extern int sda_m7424;
-extern Geometry *sda_m7428;
+int sda_m7424;
+Geometry *sda_m7428;
 extern char *sda_m7420, *sda_m741c, *sda_m7418, *sda_m7414, *sda_m7408, *sda_m7410, *sda_m740c;
 void *Memory_Alloc(u32, char *, const char *, int, int);
 void DCFlushRange(void *, u32);

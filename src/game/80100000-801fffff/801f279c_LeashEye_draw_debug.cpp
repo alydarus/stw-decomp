@@ -79,7 +79,7 @@ static char valueChain[0xc]; static Pan valuePanel;
 extern "C" Cfg D_80365d8c;
 extern "C" Pad D_80385970[];
 extern "C" Pad D_80385940[];
-extern "C" s8 sda_m66fa;
+extern "C" { s8 sda_m66fa; }
 extern "C" u8 sda_m7ffc;
 extern "C" u16 sda_m7ff4;
 extern "C" f32 sda_m7ce0;

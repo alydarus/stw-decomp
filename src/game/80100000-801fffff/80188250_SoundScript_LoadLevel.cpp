@@ -178,7 +178,7 @@ static inline u8 loadbin(char *path, u8 *&out) {
 }
 
 extern int sda_m6db8;
-extern u8 sda_m6ca8;
+u8 sda_m6ca8;
 extern "C" void SoundScript_OnLevelRecord(void);
 extern "C" void SoundScript_LoadLevel(void) {
     char a[100];

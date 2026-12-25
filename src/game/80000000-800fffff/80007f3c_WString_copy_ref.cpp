@@ -6,7 +6,7 @@ typedef unsigned short u16;
 struct StringData { u16 refs; };
 struct StringNode { StringData *data; };
 struct UNI_STRING { StringNode *node; UNI_STRING(); };
-extern "C" UNI_STRING *sda13_m7860;    /* the shared empty string */
+extern "C" { UNI_STRING *sda13_m7860; }    /* the shared empty string */
 extern "C" StringNode *WString_AllocHandle();
 extern "C" void WString_MakeUnique(UNI_STRING *);
 UNI_STRING::UNI_STRING() {

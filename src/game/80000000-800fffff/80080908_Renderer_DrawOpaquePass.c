@@ -39,13 +39,13 @@ typedef struct Bk
   int x4;
   int x8;
 } Bk;
-extern s8 sda_m73fe;
-extern s8 sda_m73f8;
-extern u8 sda_m73ff;
-extern void *sda_m73fc;
+s8 sda_m73fe;
+s8 sda_m73f8;
+u8 sda_m73ff;
+void *sda_m73fc;
 extern char *sda_m742c;
 extern int sda_m744c;
-extern Mat *sda_m7444;
+Mat *sda_m7444;
 extern Mat *sda_m7458;
 extern const char sda2_m6f30[4];
 extern const char sda2_m6f2c[4];

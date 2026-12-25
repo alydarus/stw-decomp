@@ -12,7 +12,7 @@ typedef float Mtx[3][4];
 typedef struct { f32 x, y, z; } V3;
 typedef struct { char p[0x20]; V3 n[6]; f32 d[6]; } O;
 static inline f32 Dot(const V3 *a, const V3 *b) { return a->x * b->x + a->y * b->y + a->z * b->z; }
-extern u8 sda_m731a;
+u8 sda_m731a;
 extern Mtx D_803848a8;
 extern void GXClearVtxDesc(void);
 extern void GXSetVtxDesc(int, int);

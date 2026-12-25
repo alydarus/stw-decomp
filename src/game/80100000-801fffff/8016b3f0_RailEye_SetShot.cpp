@@ -46,8 +46,8 @@ typedef struct D { char p[0x74]; int target; int rail_start; int rail_end; unsig
 extern "C" {
 extern char D_8035b330[];
 extern N *EntityManager_get_entity_mapped(char *, int);
-extern float sda_m7dfc;
-extern float sda_m7e00;
+float sda_m7dfc = 0.5f;
+float sda_m7e00 = 0.5f;
 }
 static inline void set4(float *d, float x, float y, float z, float w) { d[0] = x; d[1] = y; d[2] = z; d[3] = w; }
 static inline float mag(float *v) { return My_sqrtf(v[2] * v[2] + (v[0] * v[0] + v[1] * v[1])); }

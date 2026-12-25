@@ -40,7 +40,7 @@ extern "C" {
 double __frsqrte(double);
 extern f32 D_804782E0[];
 extern K D_80360434;
-extern f32 sda_m7fbc;
+f32 sda_m7fbc = 0.1f;
 f32 SetMoveGoal__8ActivityFRC4Vec4(O *, OwnV4 *);
 void Character_RumbleShort(void *);
 }

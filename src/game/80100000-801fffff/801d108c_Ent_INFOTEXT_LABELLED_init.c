@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef unsigned char u8;
 typedef struct { char p[0x20]; void *text; int frame; unsigned frames; u8 b2c; char p2d[3]; char sound[4]; } O;
-extern int sda_m7d28;
+int sda_m7d28 = 3;
 extern float sda_m8000;
 extern float sda2_m4cd8;
 extern void Sound_BuildEffectList(void *, void *, void *);

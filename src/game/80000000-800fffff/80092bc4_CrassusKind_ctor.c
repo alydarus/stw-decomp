@@ -12,7 +12,7 @@ extern Mtx44 D_8034c0fc;
 extern s8 sda_m7939;
 extern u8 *sda_m730c;
 extern u8 *sda_m7308;
-extern u8 sda_m7eb0;
+u8 sda_m7eb0 = 1;
 extern void __ct__19SingleCharacterKindFiii(SingleCharacterKind *, int, int, int);
 extern void __ct__13CharacterMeshFv(SkinMesh *);
 extern void __ct__8FileNameFiPCc(void *, int, char *);

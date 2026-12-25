@@ -72,7 +72,7 @@ struct Act2c_SSSweepAttack {
 };
 extern Matrix D_803cc428;
 extern int D_80351b98[];
-extern float sda_m7d14;
+float sda_m7d14 = 0.5f;
 extern "C" {
 double cos(double);
 double sin(double);

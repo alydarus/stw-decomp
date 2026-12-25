@@ -73,7 +73,7 @@ struct O {
 };
 extern "C" {
 extern f32 sda_m8000;
-extern f32 sda_m7dec;
+f32 sda_m7dec = 0.9f;
 extern f32 sda_m7528;
 extern void *sda_m6a54;
 extern f32 D_80360434[];

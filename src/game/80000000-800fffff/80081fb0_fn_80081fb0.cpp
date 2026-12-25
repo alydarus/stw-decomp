@@ -4,12 +4,12 @@ Mat D_80384868;
 Mat D_803848a8;
 char D_803848e8[0xe0 - 0x0 ];
 char D_803849c8[0x40];
-extern short g1_80478890;
-extern short g2_80478894;
+short g1_80478890;
+short g2_80478894;
 extern Mat sA;
 extern Mat sB;
 extern char sda13_m7939;
-extern char sda13_m793a;
+char sda13_m793a;
 extern "C" void Frustum_ctor(void *);
 extern "C" void Camera_SetDefaults(void *);
 extern "C" void fn_80081fb0(void) {

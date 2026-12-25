@@ -49,8 +49,8 @@ struct G { int x; char p[0x40]; };
 extern "C" {
 extern G D_803c76ec;
 extern int D_802f56c0[5];
-extern s8 sda_m72a9;
-extern u8 sda_m72aa;
+s8 sda_m72a9;
+u8 sda_m72aa;
 void Arrows_LaunchAtBone(G *, V4 *, Character *, void *, int, u8, u8 *, float);
 void Arrows_LaunchAtEntity(G *, V4 *, Character *, W *, u8, u8 *, float);
 void FireAtTarget__13Act53_BowFireFUi(O *o, int i);

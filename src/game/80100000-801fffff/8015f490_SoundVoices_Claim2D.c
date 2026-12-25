@@ -4,8 +4,8 @@
 typedef unsigned char u8;
 typedef signed char s8;
 extern u8 sda_m6cbd;
-extern s8 sda_m6dbc;
-extern unsigned sda_m6dc0;
+s8 sda_m6dbc;
+unsigned sda_m6dc0;
 extern SoundChannel **sda_m6dac;
 extern u8 SoundVoice_IsActive(void *);
 static inline unsigned nx(unsigned k) { k++; return k < 4 ? k : 0; }

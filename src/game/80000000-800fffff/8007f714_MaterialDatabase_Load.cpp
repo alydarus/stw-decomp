@@ -77,7 +77,7 @@ void TextureSets_SetClampWrap(void);
 extern char D_80318028[];
 extern u8 D_803671c4[];
 extern S20 D_803669c4[];
-extern int sda_m7430;
+int sda_m7430;
 /* shared header string tables; the linker kept only their strings, which open this file's pool at 0x802f37e8
    (a pointer table of the same 18 names survived, at 0x80325728) */
 static const char *pixelFormatName[18] = {

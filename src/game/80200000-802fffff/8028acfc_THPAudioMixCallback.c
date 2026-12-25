@@ -1,10 +1,10 @@
 /* 8028acfc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func THPAudioMixCallback */
 #include "match/ctx.h"
 extern u8 D_804559e0[2][0x280];
-extern int sda13_m608c;
-extern int sda13_m609c;
-extern char *sda13_m6094;    /* last buffer the library used */
-extern char *sda13_m6090;    /* library buffer to mix in, or 0 */
+int sda13_m608c;
+int sda13_m609c;
+char *sda13_m6094;    /* last buffer the library used */
+char *sda13_m6090;    /* library buffer to mix in, or 0 */
 extern void (*sda13_m6098)(void);
 void AIInitDMA(void *, u32);
 int OSEnableInterrupts(void);

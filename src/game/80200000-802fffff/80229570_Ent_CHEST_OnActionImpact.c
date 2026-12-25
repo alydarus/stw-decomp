@@ -1,7 +1,7 @@
 /* Ent_CHEST_OnActionImpact @ 80229570  EXACT with GC/2.7 -O4,s (variant base) - auto: m2c draft, rebuild/tools/match_batch.py */
 #include "match/ent_chest.h"
-extern int sda13_m7c54;    /* states */
-extern int sda13_m7c50;
+int sda13_m7c54 = 5;    /* states */
+int sda13_m7c50 = 2;
 extern char D_8035B330[];
 
 void fn_80066840(Ent_CHEST *);

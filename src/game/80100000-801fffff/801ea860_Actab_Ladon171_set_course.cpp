@@ -73,9 +73,9 @@ struct O {
     Bits8 f28;
 };
 extern "C" Path D_803cc81c;
-extern "C" f32 sda_m7cf8;
+extern "C" { f32 sda_m7cf8 = 2.0f; }
 extern "C" f32 sda_m7cf4;
-extern "C" f32 sda_m6794;
+extern "C" { f32 sda_m6794; }
 extern "C" void Actab_Ladon171_set_course(O *o, int kind, const V4 *target, void *look, f32 unused, f32 speed) {
     o->base.flags.byte.hi.b1 = 1;
     o->base.flags.byte.hi.b2 = 0;

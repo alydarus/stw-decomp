@@ -45,7 +45,7 @@ struct Link : FxHandle {
 struct Clock { f32 now, step, x8; };
 extern Clock D_80360434;
 extern int sda_m6630;
-extern u8 sda_m7249;    /* the next of four animations */
+u8 sda_m7249;    /* the next of four animations */
 extern "C" void FxHandle_update(Link *, Vec4 *);
 extern "C" void Highlight_StartFlash(int *);
 extern "C" f32 Rng_float(int *);

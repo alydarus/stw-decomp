@@ -3,7 +3,7 @@
    __ARQChunkSize (sda13_m5cf0). */
 #include "match/ctx.h"
 
-extern u32 sda13_m5cf0;
+u32 sda13_m5cf0;
 
 void ARQSetChunkSize(u32 size) {
     u32 i = size & 0x1F;

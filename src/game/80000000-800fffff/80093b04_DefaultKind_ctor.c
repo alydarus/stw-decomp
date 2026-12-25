@@ -8,7 +8,7 @@ extern char D_8038b178[];
 extern char D_80318280[][64];
 extern char D_803197c0[][64];
 extern char D_8031af98[];
-extern u8 sda_m72f3;
+u8 sda_m72f3;
 extern void __ct__13CharacterKindFv(CharacterKind *);
 extern void SharedTextures_ctor(void *);
 extern char *strcpy(char *, const char *);

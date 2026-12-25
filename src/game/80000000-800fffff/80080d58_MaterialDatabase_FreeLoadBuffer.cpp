@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 
-extern void *sda_m740c;
+void *sda_m740c;
 extern "C" void Memory_Free(void *);
 extern "C" void MaterialDatabase_FreeLoadBuffer(void *unused) {
     if (sda_m740c) Memory_Free(sda_m740c);

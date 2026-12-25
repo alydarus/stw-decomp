@@ -14,7 +14,7 @@ struct W { virtual void s0(); virtual void s1(); virtual void s2(); virtual void
 typedef struct { char p[0x44]; int kind; char p48[0x15c - 0x48]; float eye_yaw; float eye_pitch; char p164[0x174 - 0x164]; char muzzle[0x1b8 - 0x174]; int muzzle_index; } S5c;
 typedef struct { char p[0x20]; W *owner; char p24[0x5c - 0x24]; S5c *ballista; char p60[0x74 - 0x60]; W *target; char p78[0x8c - 0x78]; float *time_left; } O;
 extern "C" {
-extern float sda_m7fa0;
+float sda_m7fa0 = 5e+01f;
 extern double atan2(double, double);
 extern float fabsf_ptr(float *);
 extern void Ent_BALLISTA3_TurnYawDown(S5c *);

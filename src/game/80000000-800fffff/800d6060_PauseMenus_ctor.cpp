@@ -6,7 +6,7 @@
 typedef unsigned long size_t;
 extern "C" void *Memory_Alloc(unsigned long, void *, const char *, int, int);
 inline void *operator new(unsigned long n, void *pool, const char *file, int line, int align) { return Memory_Alloc(n, pool, file, line, align); }
-extern char sda_m7e90;
+char sda_m7e90 = 85;
 inline void *operator new(size_t s) { return operator new(s, &sda_m7e90, "GC_HW2_Release_Prefix.h", 0x33, 4); }
 /* shared header string tables and the texts of the earlier functions of this file; the linker kept only the strings,
    which open the file's pool at 0x802f6288 (same block as in 800d16a0) */

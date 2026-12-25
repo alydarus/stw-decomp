@@ -5,7 +5,7 @@ typedef unsigned char u8;
 typedef struct { char p[0xa]; u8 b0a; } W;
 typedef struct { char c[0x1000]; } BUF;
 extern const BUF D_802f13c8;
-extern W *sda_m7478;
+W *sda_m7478;
 extern int vsprintf(char *, const char *, va_list);
 extern void fputs(char *, W *);
 extern void fflush(W *);

@@ -3,7 +3,7 @@
 #include "match/ctx.h"
 
 typedef struct Options { char p0[0x2c]; u8 vibration; } Options;
-extern int sda13_m7388;    /* frames the motor still runs */
+int sda13_m7388;    /* frames the motor still runs */
 extern f32 sda13_m8000;    /* frames per second */
 extern Options D_803A7ED0;
 void PADControlMotor(int, int);

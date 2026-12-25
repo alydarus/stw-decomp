@@ -15,8 +15,8 @@ typedef struct W { Q *q; u8 x4; char p5[0x18 - 5]; float dir_x, dir_y, dir_z; } 
 typedef struct S { char p[0x20]; Character *owner; char p24[0x58 - 0x24]; W *pad; } S;
 extern T D_80385940[];
 extern T D_80385970[];
-extern s8 sda_m77cc;
-extern int sda_m77d0;
+s8 sda_m77cc;
+int sda_m77d0;
 extern float sda2_m7cc0;
 extern u8 Pad_ShieldTriggerHeld(int);
 extern void *Character_FindEnemyInDirection(Character *, void *, int, void *, int, float);

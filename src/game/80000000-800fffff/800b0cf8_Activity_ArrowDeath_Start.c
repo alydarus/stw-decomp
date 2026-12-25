@@ -24,7 +24,7 @@ static inline void setanim(Character *a, int id, int loop) {
 extern double atan2(double, double);
 extern float fabsf_ptr(float *);
 extern void Character_RumbleLong(void *);
-extern u8 sda_m724a;
+u8 sda_m724a;
 void Start__19Activity_ArrowDeathFPvi(ActivityData *p, V3 *pos, int mode) {
     float ang;
     u8 go;

@@ -61,7 +61,7 @@ extern "C" {
 extern CameraOwner D_803a871c;
 extern float D_80360434[];
 extern Ares *sda_m62a8;
-extern float sda_m7b68;
+float sda_m7b68 = 1e+02f;
 extern u8 sda_m627a;
 extern void *sda_m69c0;
 void EffectsManager_StartSkeletalGibs_b(void *, Character *);

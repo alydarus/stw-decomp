@@ -148,7 +148,7 @@ extern List<BankEntry> sda13_m6d4c;
 extern List<BankEntry> sda13_m6d3c;
 extern List<EnableEntry> sda13_m6d44;
 extern List<SampleEntry> sda13_m6d64;
-extern SN *sda13_m6d6c;
+SN *sda13_m6d6c;
 extern SN *sda13_m6cb0;
 struct Q { int a, b; };
 extern Q sda13_m6d5c;

@@ -30,8 +30,8 @@ extern "C" char D_803c76ec[];
 extern "C" int D_802f56d4[];
 extern "C" OwnM44 D_8038b718;
 extern "C" int sda_m6630;
-extern "C" signed char sda_m72a7;
-extern "C" u8 sda_m72a8;
+extern "C" { signed char sda_m72a7; }
+extern "C" { u8 sda_m72a8; }
 extern "C" f32 sda_m8000;
 extern "C" double __frsqrte(double);
 extern "C" f32 D_804782E0[16];

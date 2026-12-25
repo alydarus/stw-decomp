@@ -127,7 +127,7 @@ extern Character *sda13_m7708;
 extern char *sda13_m69c0; extern char *sda13_m7538; extern char *sda13_m7504;
 extern Checkpoint *sda13_m6030;
 extern float sda13_m7e08;
-extern u8 sda13_m65fa;
+u8 sda13_m65fa;
 extern u8 sda13_m7068;
 extern "C" {
 int DebugMenu_SyncLinkedItems(DebugMenu *, int, int);

@@ -4,8 +4,8 @@ struct E { char b[0xc]; };
 static Mat gm;
 E D_80385940[4];
 E D_80385970[4];
-extern short g1_804788f0;
-extern short g2_804788f4;
+short g1_804788f0;
+short g2_804788f4;
 extern "C" void __construct_array(void *, void *, void *, int, int);
 extern "C" void PADStatus_ctor(void);
 extern "C" void fn_80089950(void) {
