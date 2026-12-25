@@ -26,7 +26,7 @@ extern char D_803849c8[];
 extern char D_803848a8[];
 extern char D_803180a4[];
 extern char D_80318074[];
-extern Pan D_803846f0;
+Pan D_803846f0;
 extern char D_803846e4[];
 extern Fl D_803a64dc;
 u32 sda_m7ed8 = 1000;

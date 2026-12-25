@@ -16,7 +16,7 @@ typedef struct World {
     void *player;
 } World;
 extern void *sda13_m7504;
-extern World D_80358F58;
+World D_80358F58;
 extern char D_8038D9E0[];
 void Character_Unfreeze(void *);
 void ActiveCharacters_ClearVipMode(World *, u32);

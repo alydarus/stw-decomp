@@ -8,7 +8,7 @@ extern f32 sda13_m6ce8;
 typedef struct MixChannel { s32 x0; f32 volume; } MixChannel;
 typedef struct Mixer { u8 x0[8]; MixChannel ch[4]; } Mixer;
 typedef struct MixEcho { u8 x0[4]; f32 x4; } MixEcho;
-extern Mixer D_8044AB24;
+Mixer D_8044AB24;
 extern char D_803A92A4[];
 void SoundLevel_Apply(MixChannel *);
 

@@ -7,7 +7,7 @@ typedef struct {
     int wa0; u8 ba4; u8 ba5; u8 pa6[2]; int wa8; int wac; u32 wb0; int wb4; int wb8; int wbc; int wc0; f32 fc4; f32 fc8; int wcc; int wd0; int wd4; int wd8;
     E12 e1[10]; int w154; int w158; int w15c; int w160; E12 e2[3]; int w188;
 } G;
-extern G D_80455800;
+G D_80455800;
 void DVDCancel(G *);
 int THPSimpleLoadStop(void) {
     if (D_80455800.wa0 != 0 && D_80455800.ba5 == 0) {

@@ -21,7 +21,7 @@ extern void Memory_Free(void *);
 extern void Add__8NeedListFRC1E(M *, L *);
 extern void Fill__11SpriteStoreFRC8NeedList(void *, M *);
 extern void DeathfogField_Init(void *, int, void *, Rec *, float *);
-extern float D_803d84a0[256];
+float D_803d84a0[256];
 extern const float sda2_m4294, sda2_m4290;
 extern double sin(double);
 static const char *const pre_[] = {

@@ -2,7 +2,7 @@
 #include "match/ctx.h"
 typedef struct { f32 m[4][4]; } Matrix44;
 extern char SaveHeader_Init[];
-extern Matrix44 D_803C7548;
+Matrix44 D_803C7548;
 extern char D_803C7588[];    /* six save headers of 32 bytes */
 s16 sda13_m69b4;
 s16 sda13_m69b8;

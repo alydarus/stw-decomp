@@ -34,7 +34,7 @@ static const char *const pre_[] = {
 struct Gb { char pad[0x753]; Bits8 f; };
 extern Gb D_80448BC0;
 struct V { float x, y, z, w; };
-extern V D_8038B5DC;
+V D_8038B5DC;
 extern EntityInterface *D_803CC4C4[8];
 /* the character with its virtuals: the first one gives the name */
 struct Named { virtual const char *name(); char pad4[0x10]; V pos; };

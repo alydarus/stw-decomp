@@ -3,7 +3,7 @@
 #include "match/A/ctx_A.h"
 typedef unsigned char u8;
 struct R { u8 b0; u8 a : 1, f : 1, c : 6; u8 b2, b3, b4, b5, b6, b7; char pad[4]; };
-extern struct R gR[16];
+struct R gR[16];
 extern int gMode;
 int Pad_ShieldTriggerHeld(int i) {
     switch (gMode) {

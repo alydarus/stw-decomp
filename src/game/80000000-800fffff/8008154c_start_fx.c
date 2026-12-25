@@ -5,7 +5,7 @@ typedef unsigned short u16;
 struct T { char d[0x30]; };
 struct U { char d[0x40]; };
 struct O { char pad[0xa0]; unsigned char a0; unsigned char a1; };
-extern char gG_803848a8[0x100];
+char gG_803848a8[0x100];
 extern u16 gw1, gw2;
 extern void GXLoadPosMtxImm(void *, int); extern void GXLoadNrmMtxImm(void *, int);
 extern void PSMTXIdentity(struct T *);

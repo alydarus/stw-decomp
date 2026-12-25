@@ -7,7 +7,7 @@ struct Arr { int n; struct V3 *v; };
 struct Arr2 { int pad; struct V3 *v; };
 struct Settings { u8 a; u16 b; u16 c; float d; u32 e; float f; u8 g; };    /* the record in the static data, constructor in 800bc724 / 8027d650 */
 struct Params { u8 a; u16 b; u16 c; float d; u32 e; float f; u8 g; struct Arr2 *h; struct Arr *i; };
-extern struct Settings gP_8038cfd0;
+struct Settings gP_8038cfd0;
 extern struct Arr gA_80478a88; extern struct Arr2 gB;
 struct Sub { int w[4]; };
 struct Obj { char pad[4]; u16 cap; u16 idx; char pad2[4]; void **objs; struct Sub sub; };

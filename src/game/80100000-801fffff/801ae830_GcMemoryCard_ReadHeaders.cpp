@@ -5,7 +5,7 @@
 typedef unsigned char u8;
 struct CardBuffer { char p0[0x800]; char saves[5][0x3bc]; char settings[0xc0]; char fileName[0x40]; };    /* as in 0x801aded8 */
 extern CardBuffer *sda_m6988;
-extern int D_803c7688[6];
+int D_803c7688[6];
 extern int sda_m6970, sda_m696c;    /* result and step of the card work */
 extern "C" void ZeroBytes(void *, int size);    /* clears memory */
 extern "C" void MemoryCard_Poll();

@@ -86,7 +86,7 @@ static inline V4 operator-(const V4 &a, const V4 &b) { return V4(a.x - b.x, a.y 
 struct Ev { int type; V4 pos; V4 dir; int x34; u8 x38; int x3c; void *x40; u8 x44; u8 x45; };
 struct Mgr { char p0[0x3ee4]; void *pickup_manager; u16 pickup_health; };
 extern "C" {
-extern V4 D_8035b314;
+V4 D_8035b314;
 extern u8 D_803c2e54[];
 extern Character *sda_m7708;
 extern char sda_m6630;

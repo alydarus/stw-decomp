@@ -9,7 +9,7 @@
 struct OwnM44 { float m[16]; };
 /* fields of the owner that act3.h leaves out (character_generated.h) */
 struct Sk { int x0; int n; char p[0x624 - 8]; unsigned char map[0x23]; };
-extern OwnM44 gIdent;
+OwnM44 gIdent;
 extern int gBone[];
 extern "C" void WeaponVolume_world_points(void *, int, OwnM44 *, OwnM44 *);
 static inline int rndi(float q) {

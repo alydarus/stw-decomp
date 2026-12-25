@@ -35,7 +35,7 @@ static const char *earlierText[10] = {
     "/",
 };
 extern Game game_803a7b14;
-extern LevelList levels_80361984;
+LevelList levels_80361984;
 extern Options options_803a7ed0;
 char D_8031cbf0[] = "main.cpp";
 void Debug_Printf(const char *, ...);

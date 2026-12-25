@@ -14,7 +14,7 @@ typedef struct { El *items; int free; int list; int live; int size; float speed;
 typedef struct { P pool; P emitter; Q projectiles; P trail_pool; int trail_next; char trail_mtx[0x40 * 10]; } O;
 extern char D_8032f998[], D_8032f9b0[];
 char D_8032f950[] = "projectiles.cpp";
-extern float D_803c8514[16];
+float D_803c8514[16];
 extern void __ct__8Matrix44Fv(void);
 extern void *Memory_Alloc(u32, char *, const char *, int, int);
 struct ModelTint { char data[0x48]; ModelTint(); };

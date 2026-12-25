@@ -10,7 +10,7 @@ typedef struct { short x, y; } P2;
 
 
 
-extern P2 D_8038d1b4[9];
+P2 D_8038d1b4[9];
 
 extern char D_8038b774[];
 

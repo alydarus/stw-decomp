@@ -1,6 +1,6 @@
 /* 8028acfc EXACT GC/2.7 -O4,s -relax_pointers -str pool - worker G1 func THPAudioMixCallback */
 #include "match/ctx.h"
-extern u8 D_804559e0[2][0x280];
+u8 D_804559e0[2][0x280];
 int sda13_m608c;
 int sda13_m609c;
 char *sda13_m6094;    /* last buffer the library used */

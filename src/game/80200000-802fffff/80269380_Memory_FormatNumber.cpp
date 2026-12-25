@@ -2,7 +2,7 @@
 //CPP
 #include "match/ctx.h"
 
-extern "C" char D_80453370[16][16];
+extern "C" { char D_80453370[16][16]; }
 extern "C" char *strcpy(char *, const char *);
 /* shared header string table; the linker kept only its strings, which open this file's pool at 0x8030d848
    (a pointer table of the same 18 names survived, at 0x80325728) */

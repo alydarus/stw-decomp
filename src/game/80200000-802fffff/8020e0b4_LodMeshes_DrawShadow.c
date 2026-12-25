@@ -9,7 +9,7 @@ typedef struct O {
     char pa7c[0xca9 - 0xa7c];
     u8 count;
 } O;
-extern char D_1428[0x40];
+char D_1428[0x40];
 extern void CharacterMesh_DrawShadow(void *, void *, void *);
 void LodMeshes_DrawShadow(O *o, void *a, void *b, u8 flag) {
     if (flag) CharacterMesh_DrawShadow(&o->level[o->count - 1], a, b);
