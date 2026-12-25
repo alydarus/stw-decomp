@@ -20,7 +20,7 @@ void Ent_CHARACTER::RemoveActor(u8 atOnce) {
         Entity_set_enabled(this, 0);
         if (spawner) SpawnerBase_forget_character(spawner, actor);
         if (atOnce) ActiveCharacters_Deactivate(D_80358f58, actor, actor->char_type, 1);
-        else ActiveCharacters_AddCorpse(D_80358f58, actor, info->x1c);
+        else ActiveCharacters_AddCorpse(D_80358f58, actor, info->char_type);
         actor = 0;
     }
 }

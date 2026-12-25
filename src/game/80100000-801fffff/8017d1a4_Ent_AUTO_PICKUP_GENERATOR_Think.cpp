@@ -15,16 +15,16 @@ struct Ent_AUTO_PICKUP_GENERATOR : Shared_Ent_AUTO_PICKUP_GENERATOR {
     void Think();
 };
 void Ent_AUTO_PICKUP_GENERATOR::Think() {
-    x34 -= D_80360434.x4;
-    if (x34 <= 0.0f) {
+    time_left -= D_80360434.x4;
+    if (time_left <= 0.0f) {
         s8 i;
-        x34 = x30;
-        if (x2b >= x28) x2b = Rng_int(&sda_m6630, x28 - 1);
-        for (i = 0; i < x29; i++) {
-            ((E **)x20)[x2b]->v4(this);
-            x2b++;
-            if (x28 > 2) x2b += Rng_int(&sda_m6630, x28 - 2);
-            if (x2b >= x28) x2b -= x28;
+        time_left = period;
+        if (next_marker >= marker_count) next_marker = Rng_int(&sda_m6630, marker_count - 1);
+        for (i = 0; i < drops; i++) {
+            ((E **)markers)[next_marker]->v4(this);
+            next_marker++;
+            if (marker_count > 2) next_marker += Rng_int(&sda_m6630, marker_count - 2);
+            if (next_marker >= marker_count) next_marker -= marker_count;
         }
     }
 }

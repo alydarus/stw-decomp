@@ -3,6 +3,6 @@
 #include "match/ent_classes.h"
 extern LadonManager *sda_m6800;
 void ActRideLadon_OnLeave(ActRideLadon *self) {
-    self->x5c.b0 = 0;
+    self->flags5c.b0 = 0;
     sda_m6800->ride_ladon = 0;
 }

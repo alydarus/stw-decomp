@@ -39,7 +39,7 @@ typedef struct Lighting {
     char p2c[0x3c - 0x2c];
     s32 x3c;
     s32 x40;
-    s32 x44;
+    s32 filler_light;
     char p48[4];
     PointLights point_lights;
     SlotLight slot_light;
@@ -59,7 +59,7 @@ void Lighting_Init(Lighting *l, void *arg1) {
     l->ambient = AmbientSlots_Alloc();
     l->x40 = AmbientSlots_Alloc();
     l->x3c = HwLights_Alloc();
-    l->x44 = HwLights_Alloc();
+    l->filler_light = HwLights_Alloc();
     Lighting_SetSceneLights(l, arg1);
     PointLights_init(&l->point_lights);
     FlashLight_Init(&l->slot_light);

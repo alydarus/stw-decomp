@@ -48,7 +48,7 @@ typedef struct SpriteEffectsManager {
         flashMemory, shrineMemory, gassedMemory, vaporisedMemory, fireMemory, fireballMemory, priestessBallMemory, priestessSteamMemory, flamethrowerMemory,
         ladonMemory, bloodgushMemory, dirtPlumeMemory, characterBreathMemory, minataurSnortMemory, bangMemory, aresFireMemory, hydrafireMemory,
         ladonDecayMemory, characterFireMemory;
-    u8 x2034;               /* 8019ad28 */
+    u8 debug_texts_on;               /* 8019ad28 */
     char p2035[3];
     int debug_text[34];     /* 0x2038 */
 } SpriteEffectsManager;

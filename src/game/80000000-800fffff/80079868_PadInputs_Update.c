@@ -9,7 +9,7 @@ void Pad_poll_clamped();
 
 void PadInputs_Update(InputDevice *d, int unused) {
     Pad_poll_clamped();
-    fn_800798ac(d->x9c);
+    fn_800798ac(&d->debug_reader);
     PadInputs_UpdateMoveStick(&d->move);
     PadInputs_UpdateAnalog(&d->sticks);
 }

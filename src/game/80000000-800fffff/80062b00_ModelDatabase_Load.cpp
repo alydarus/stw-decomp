@@ -188,7 +188,7 @@ extern "C" void ModelDatabase_Load(M *m) {
     ModelDatabase_LoadRigidBodies(m->rigidBodies);
     ModelDatabase_LoadInstancedGeometry(m->instancedGeometry);
     m->staticGeometry = p + ((u32 *)p)[3];
-    u32 n3 = *(u32 *)(p + roundup(sda_m7f34));
+    u32 n3 = *(u32 *)&p[roundup(sda_m7f34)];
     fn_8003c820(sda_m75a0, n3, &D_802ec9e0[0x336]);    /* "static geometry master settings" */
     NameArray_Alloc(&sda_m7598, n3, &D_802ec9e0[0x356]);    /* "static geometry master names" */
     EntityPointerArray_Alloc(sda_m7590, n3, &D_802ec9e0[0x373]);    /* "static geometry master entities" */

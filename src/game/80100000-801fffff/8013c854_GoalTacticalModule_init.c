@@ -12,5 +12,5 @@ void GoalTacticalModule_init(GoalTacticalModule *m) {
     m->timer = zero;
     m->goal_radius = 1.0f;
     m->state_priority = 3;
-    m->xb4 = zero;
+    m->roll_timer = zero;
 }

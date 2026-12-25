@@ -372,5 +372,5 @@ SAME_LAYOUT(Character, AT(Character, sin_yaw, Shared_Character, sin_yaw) && AT(C
     AT(Character, incoming, Shared_Character, incoming) && AT(Character, failed_count, Shared_Character, failed_count) && AT(Character, prev_free, Shared_Character, prev_free) &&
     AT(Character, next_free, Shared_Character, next_free) && AT(Character, prev_cell, Shared_Character, prev_cell) && AT(Character, m610, Shared_Character, link) &&
     AT(Character, pool, Shared_Character, pool) && AT(Character, used, Shared_Character, pool.used) && AT(Character, me40, Shared_Character, highlights) &&
-    AT(Character, sliding, Shared_Character, sliding) && AT(Character, slide_velocity, Shared_Character, slide_velocity) && AT(Character, xe80, Shared_Character, xe80) &&
+    AT(Character, sliding, Shared_Character, sliding) && AT(Character, slide_velocity, Shared_Character, slide_velocity) && AT(Character, xe80, Shared_Character, slide_time) &&
     AT(Character, can_jump, Shared_Character, can_jump) && AT(Character, pushed_by_slope, Shared_Character, pushed_by_slope));

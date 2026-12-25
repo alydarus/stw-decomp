@@ -11,7 +11,7 @@ struct Group { int id; float level, decay, threshold, maximum; };
 struct Table {
     int count;
     Entry entry[15];
-    float x16c;
+    float level_sum;
     Group group[4];
     float clock;
     int best_grade;
@@ -37,7 +37,7 @@ inline void setGroup(Table *t, int id, float decay, float threshold, float maxim
 }
 extern "C" void ScoreCounters_SetDefaults(Table *t) {
     t->best_grade = 0;
-    t->x16c = 0.0f;
+    t->level_sum = 0.0f;
     t->count = 15;
     t->clock = 0.0f;
     t->hits = 0;

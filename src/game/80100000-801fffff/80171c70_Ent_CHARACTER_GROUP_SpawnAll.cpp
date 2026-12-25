@@ -10,8 +10,8 @@ struct Ent_CHARACTER_GROUP : Shared_Ent_CHARACTER_GROUP {    /* vtable 0x8032C21
 };
 extern "C" void Ent_CHARACTER_spawn_default(Shared_Ent_CHARACTER *);
 void Ent_CHARACTER_GROUP::SpawnAll() {
-    /* x91: the point does not spawn with its group */
+    /* not_with_group: the point does not spawn with its group */
     for (u32 i = 0; i < point_count; i++) {
-        if (!points[i]->x91) Ent_CHARACTER_spawn_default(points[i]);
+        if (!points[i]->not_with_group) Ent_CHARACTER_spawn_default(points[i]);
     }
 }

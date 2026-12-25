@@ -6,7 +6,8 @@
 typedef unsigned char u8;
 typedef unsigned int u32;
 extern "C" void *CopyBytes(void *, const void *, u32);
-struct F { int x0; char *x4; char *end; char *xc; int x10; char *cur; u8 x18; char p19[3];
+/* PackedFile, members as in match/textfile.h */
+struct F { int x0; char *begin; char *end; char *base; int limit; char *cur; u8 failed; char p19[3];
     virtual void v0();
     virtual u8 open(char *, int);
     virtual void v2();
@@ -27,8 +28,8 @@ struct F { int x0; char *x4; char *end; char *xc; int x10; char *cur; u8 x18; ch
         }
     }
     void Rewind() {
-        cur = xc;
-        if (cur < x4 || end <= cur) v7();
+        cur = base;
+        if (cur < begin || end <= cur) v7();
     }
 };
 typedef struct Str { char *p; } Str;
@@ -67,7 +68,7 @@ static inline char *cpy(char *d, const char *s) {
     while ((*d++ = *s++) != 0);
     return d - 1;
 }
-static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->x10 = 0; ((F *)f)->x18 = 0; *(char **)&f[7] = D_803115f0; }
+static inline void init(int *f) { ((F *)f)->x0 = 0; ((F *)f)->limit = 0; ((F *)f)->failed = 0; *(char **)&f[7] = D_803115f0; }
 struct H { char *offsets; char *positions; char *coords; char *list; char p10[3]; u8 target_count; };    /* 802733ec draws it */
 struct O { H *model; int x4; u32 target_count; };
 extern "C" void MorphTargets_Load(O *o, const char *name) {
@@ -80,8 +81,8 @@ extern "C" void MorphTargets_Load(O *o, const char *name) {
     __ct__10UNI_STRINGFPCc(&tmp, path);
     ((F *)fb)->open(c_str__10UNI_STRINGFv(&tmp), 0);
     __dt__10UNI_STRINGFv(&tmp, -1);
-    h = (H *)Memory_Alloc(((F *)fb)->x10 - (int)((F *)fb)->xc, D_8033f620, "gc_morph_targets.cpp", 0x57, 0x20);
-    ((F *)fb)->Read(h, ((F *)fb)->x10 - (int)((F *)fb)->xc);
+    h = (H *)Memory_Alloc(((F *)fb)->limit - (int)((F *)fb)->base, D_8033f620, "gc_morph_targets.cpp", 0x57, 0x20);
+    ((F *)fb)->Read(h, ((F *)fb)->limit - (int)((F *)fb)->base);
     h->offsets += (uintptr)h;
     h->positions += (uintptr)h;
     h->coords += (uintptr)h;

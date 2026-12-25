@@ -22,7 +22,7 @@ static inline void body(Pool *pl, H *h, int z) {
     for (; pl->tab[i] != 0; i++) off += 4;
     o = new (D_8031bc60, D_802f5710 + 0x172, 0x33, 4) KeySet(0x7fffffff);
     pl->tab[i] = o;
-    o->x194 = 0;
+    o->screen = 0;
     h->o = o;
     h->idx = i;
     pl->cnt++;

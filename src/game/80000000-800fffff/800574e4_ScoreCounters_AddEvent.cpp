@@ -10,7 +10,7 @@ struct TI { int n; TI() : n(0) {} };
 extern "C" Character *sda_m7708;
 extern "C" void fn_800588c8(void *);
 static inline void add(StatCounters *o, float v) {
-    o->x16c += v;
+    o->level_sum += v;
     o->level0 += v;
     o->level1 += v;
     o->level2 += v;

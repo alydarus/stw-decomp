@@ -100,7 +100,7 @@ f32 Time_GetFrameLength(void *, int);
 extern "C" void Level_Restart(void *unused) {
     EntityManager_stop(&D_8035b330, 0);
     PadInputs_ResetMoveStick(&D_80365d8c.device.move);
-    fn_80079448(&D_80365d8c.device.sticks.x28);
+    fn_80079448(&D_80365d8c.device.menu_reader);
     FileStream_Reset();
     AnimStream_reset();
     fn_800ab148(D_8038ca98);

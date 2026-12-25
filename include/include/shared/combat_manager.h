@@ -46,7 +46,7 @@ typedef struct CombatManager {
     Bits8 flags128;
     u8 x129[3];
     int script_override;            /* 0x12c 0 none, 1 attack now, 2 hold */
-    u8 x130;
+    u8 friendly_attacks;            /* 0x130 attacks by characters that are no enemies (800e6fec) */
     u8 x131[3];
     int battle_mode_a;              /* 0x134 */
     int battle_mode_b;              /* 0x138 */

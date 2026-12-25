@@ -5,7 +5,7 @@ void ReplayController_SetFileNames(ReplayController *, void *);    /* copies the
 /* asks for a replay of the named file without replay checks */
 void ReplayController_RequestReplay(ReplayController *arg0, void *arg1) {
     arg0->replayRequested = 1;
-    arg0->x203 = 0;
+    arg0->making_movie = 0;
     arg0->checks = 0;
     ReplayController_SetFileNames(arg0, arg1);
 }

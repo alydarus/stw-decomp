@@ -16,12 +16,15 @@ typedef struct Ladder {
     char p0[0x48];
     f32 split_y;                /* height that parts the two ends (801d637c, 801d62c8) */
     char p4c[0x58 - 0x4c];
-    f32 y_in;
+    f32 y_in;                   /* of the lower end, whole at 0x54 */
     char p5c[0x68 - 0x5c];
-    f32 y_out;
+    f32 y_out;                  /* of the upper end, whole at 0x64 */
     char p6c[0x84 - 0x6c];
-    s32 x84;
-    char p88[0xa4 - 0x88];
+    f32 yaw;                    /* 0x84 (801d5f7c) */
+    f32 top_yaw, bottom_yaw;    /* 0x88 (8023803c) */
+    char p90[0x98 - 0x90];
+    s32 lock_state;             /* 0x98 (801d5e4c) */
+    char p9c[0xa4 - 0x9c];
     LadderUsers list;
     char *text;                 /* message 800498c0 shows at the foot of the ladder */
     LadderBits fb4;

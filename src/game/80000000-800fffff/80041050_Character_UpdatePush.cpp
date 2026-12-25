@@ -113,8 +113,8 @@ extern "C" void Character_UpdatePush(Character *o) {
             o->slide_velocity.Set(0.0f, 0.0f, 0.0f);
             o->sliding = 0;
         }
-        o->xe80 += FrameTime();
+        o->slide_time += FrameTime();
     } else {
-        o->xe80 = 0.0f;
+        o->slide_time = 0.0f;
     }
 }

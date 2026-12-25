@@ -11,7 +11,7 @@ void LadonManager_init(LadonManager *manager) {
     manager->flags34.b0 = 0;
     manager->flags34.b3 = 0;
     manager->flags34.b4 = 0;
-    manager->x24 = -1;
+    manager->decay = -1;
     manager->x20 = -1;
     fn_80066840(manager);
 }

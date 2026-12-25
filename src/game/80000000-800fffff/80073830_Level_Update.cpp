@@ -10,9 +10,9 @@ struct GXColor { u8 r, g, b, a; };
 struct PS { u8 x0, x1; };
 struct PF { char p0[0xcc]; char xcc[4]; };
 struct GS { char p0[0xa]; u8 xa; };
-struct OP { char p0[0xf4]; u8 xf4; char pf5[0x796 - 0xf5]; u8 x796, x797; };
+struct OP { char p0[0xf4]; u8 xf4; char pf5[0x796 - 0xf5]; u8 open, wanted; };
 struct CS { char p0[0x34]; GXColor x34; };
-struct AU { char p0[0x203]; u8 x203; };
+struct AU { char p0[0x203]; u8 making_movie; };
 struct DT { float x0, x4; u8 x8; char p9[3]; float xc, x10; };
 struct E750 { char p[0x750]; };
 struct EffectsManager { void Update(u8); };
@@ -121,7 +121,7 @@ extern "C" int Level_Update(G *g) {
         SceneLighting_Update(D_8038d9e0);
         SceneLighting_Apply(D_8038d9e0);
     } else {
-        if (D_803a64dc.x797 || D_803a64dc.x796) {
+        if (D_803a64dc.wanted || D_803a64dc.open) {
             GXColor c = D_803d837c.x34;
             sda_m7ff0.r = c.r;
             sda_m7ff0.g = c.g;
@@ -197,7 +197,7 @@ extern "C" int Level_Update(G *g) {
     Level_DrawObjects(D_803a8210);
     mark(0, 0, 255);
     Frame_DrawOverlays();
-    if ((D_803a64dc.xf4 && !paused(s)) || D_80447ecc.x203) sda_m7920 = 1;
+    if ((D_803a64dc.xf4 && !paused(s)) || D_80447ecc.making_movie) sda_m7920 = 1;
     mark(255, 255, 255);
     g->frame_length = Time_GetFrameLength(&D_80365d8c, 1);
     mark(0, 0, 0);

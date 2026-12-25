@@ -30,6 +30,8 @@ typedef struct G
   char p[0xd9];
   u8 xd9;
 } G;
+/* draw sync code of the first mark; 80088f28 takes the codes 0xdd00 to 0xddff */
+#define PROFILER_SYNC 0xdd00
 u32 D_80385328[3];
 u32 D_80385334[3][64];
 C D_80385634[64];
@@ -68,7 +70,7 @@ static inline void mark(const C *s, int ch) {
         int t = OSGetTick();
         u32 m = D_80385328[ch];
         D_80385334[ch][m] = t - sda13_m73a8;
-        if (ch == 0) GXSetDrawSync((u16)(m + 0xdd00));
+        if (ch == 0) GXSetDrawSync((u16)(m + PROFILER_SYNC));
         D_80385328[ch]++;
     }
 }

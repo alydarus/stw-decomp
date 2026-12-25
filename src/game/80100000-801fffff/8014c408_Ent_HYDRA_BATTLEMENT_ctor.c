@@ -6,7 +6,7 @@ extern char D_80316CF0[];
 extern char D_8031B858[];
 extern char D_803301E8[];
 extern char D_80323E80[];
-/* Fields of the trigger area as in 801cf764 and 801cfa70. */
+/* Fields of the trigger area as in 801cf764 and 801cfa70; box_count, boxes: 801cfc58. */
 typedef struct Ent_HYDRA_BATTLEMENT {
     Entity entity;
     Entity *prev, *next;    /* list of the active ones, 0x80066840 */
@@ -19,8 +19,8 @@ typedef struct Ent_HYDRA_BATTLEMENT {
     s32 condition;
     s32 name;
     s32 alliance_group;
-    s32 x3c;
-    s32 x40;
+    s32 box_count;
+    s32 boxes;
     s32 kind;
     f32 place[4];
     s32 target;
@@ -43,8 +43,8 @@ Ent_HYDRA_BATTLEMENT *__ct__20Ent_HYDRA_BATTLEMENTFiPfi(Ent_HYDRA_BATTLEMENT *e,
     e->entity.vtbl = D_803301E8;
     e->count = 0;
     e->enabled_frame = 0;
-    e->x3c = 0;
-    e->x40 = 0;
+    e->box_count = 0;
+    e->boxes = 0;
     e->name = 0;
     e->alliance_group = 0;
     e->direction = -1;

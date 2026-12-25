@@ -23,10 +23,10 @@ typedef struct ListedEntity {
 /* an area that tells which characters go in and out (constructor in 8014c1c4 and others) */
 typedef struct AreaEntity {
     ListedEntity base;
-    int x20, x24;
-    int x28, x2c, x30;              /* -1 until the class sets them */
-    int x34, x38;
-    int x3c, x40;                   /* 801cfc58 */
+    int times_crossed, x24;         /* 0x20 counted by 801cf764 */
+    int direction, once, condition; /* 0x28 801cf764: 1 only out, 0 only in; 1 the first time only; who may pass. -1 until the class sets them */
+    int name, alliance_group;       /* 0x34 for condition 4, 17 and 14 (801cf764) */
+    int box_count, boxes;           /* 0x3c (801cfc58) the boxes of 0x24 bytes in the level data */
 } AreaEntity;                       /* 0x44 bytes */
 
 /* what a character is told to do (table 803145bc, constructor 8002ea68) */
@@ -50,7 +50,7 @@ typedef struct SquadOrderEntity {
     int kind;                       /* 0x18 */
     Bits8 order_flags;              /* 0x1c */
     u8 x1d[3];
-    int x20;
+    int squad_id;                   /* 0x20 number of the SQUAD_MANAGER (8026dacc, 8026dc30) */
     struct SquadManager *manager;   /* 0x24 (80233e14) */
     u8 x28;
     u8 x29[0x5c - 0x29];
@@ -62,7 +62,7 @@ typedef struct Ent_CHARACTER_GROUP {
     Entity entity;
     struct Ent_CHARACTER **points;  /* 0x14 */
     int points_size;
-    int x1c, x20;
+    int char_type, active;          /* 0x1c (80269478, 80171c1c) */
     u32 point_count;                /* 0x24 */
     int x28, x2c;
     u8 x30;
@@ -71,9 +71,11 @@ typedef struct Ent_CHARACTER_GROUP {
 typedef struct Ent_CHARACTER {      /* a spawn point */
     Entity entity;
     f32 pos[4];                     /* 0x14 */
-    u8 x24[0x40 - 0x24];
-    int x40[6];
-    int x58[6];
+    f32 start_pos[3], start_yaw;    /* 0x24 (80171e4c) */
+    int squad_id;                   /* 0x34 number of its SQUAD_MANAGER (802695ac) */
+    int x38, x3c;
+    int reaction_codes[6];          /* 0x40 (80171e4c) */
+    int reaction_params[6];
     u8 alliance_group;              /* 0x70 (8017315c) */
     u8 x71[7];
     u32 spawn_trigger;              /* 0x78 */
@@ -83,7 +85,7 @@ typedef struct Ent_CHARACTER {      /* a spawn point */
     struct OrderEntity **orders;    /* 0x88 */
     int x8c;
     s8 order_count;                 /* 0x90 */
-    u8 x91;
+    u8 not_with_group;              /* 0x91 (80171c70) */
 } Ent_CHARACTER;                    /* 0x94 bytes */
 
 typedef struct Ent_CHARACTER_ZONE {
@@ -167,7 +169,7 @@ typedef struct SquadManager {
     ListedEntity base;
     int x20;
     void *activity;                 /* 0x24 the present one (80233f8c) */
-    int x28;
+    int members_changed;            /* 0x28 set when a character joins or leaves (80234014, 80234098, 8023415c) */
     int squad_id;                   /* 0x2c (80233e38) */
     void *squad;
     struct SquadOrderEntity **activities;   /* 0x34 (80233e14) */
@@ -179,13 +181,15 @@ typedef struct SquadManager {
 
 typedef struct Ent_ACT_ANIMATE {
     OrderEntity order;
-    int x54;
-    u8 x58;
-    int x5c;
-    u8 x60, x61, x62, x63;
+    int anim;                       /* 0x54 (80033cf0) */
+    u8 counted;
+    int limit;                      /* 0x5c times when counted, else seconds */
+    u8 x60, x61, stop_on_leave, turn_first;    /* 0x62 (80033ff4), 0x63 (80033cf0) */
     f32 yaw;                        /* 0x64 (80269c4c) */
-    u8 x68[0x74 - 0x68];
-    int x74;
+    int state;                      /* 0x68 (80033cf0) */
+    u32 count;
+    f32 time;
+    int facing_entity_id;           /* 0x74 (80033ed8) */
 } Ent_ACT_ANIMATE;                  /* 0x78 bytes */
 
 typedef struct Ent_ACT_PATROL {
@@ -392,20 +396,20 @@ typedef struct ActLadon {
 
 typedef struct ActRideLadon {
     OrderEntity order;
-    int x54;
-    void *x58;
-    Bits8 x5c;
+    int ladon_id;                   /* 0x54 (801ea1d0) */
+    void *ladon;
+    Bits8 flags5c;                  /* b0 from 801ea294 to 801ea2b0 */
 } ActRideLadon;                     /* 0x60 bytes */
 
 typedef struct Ent_SQUAD_ACT_ATTACK {
     SquadOrderEntity order;
-    int x5c, x60, x64;
-    int x68, x6c, x70;
+    int target_id, attack_kind, x64;    /* 0x5c (8026dacc) */
+    int x68, x6c, move_style;
 } Ent_SQUAD_ACT_ATTACK;             /* 0x74 bytes */
 
 typedef struct Ent_SQUAD_ACT_PATROL {
     SquadOrderEntity order;
-    int x5c, x60, x64;
+    int waypoint_id, move_style, end_activity;    /* 0x5c (8026dc30) */
 } Ent_SQUAD_ACT_PATROL;             /* 0x68 bytes */
 
 /* ---- areas ---- */
@@ -452,7 +456,7 @@ typedef struct AreaTargets {
     u32 count;
 } AreaTargets;                      /* 0x14 bytes */
 typedef struct Ent_TARGET_ACQUIRE_AREA {
-    AreaEntity area;                /* area.x38: the group of the characters it looks for (801d0528) */
+    AreaEntity area;                /* area.alliance_group: the group of the characters it looks for (801d0528) */
     struct Character **characters;  /* 0x44 (801d0348) */
     u32 capacity;
     int count;
@@ -478,12 +482,12 @@ typedef struct Ent_FORMATION_AREA {
     int x2c, x30;
     u8 x34;
     f32 pos[4];                     /* 0x38 */
-    f32 x48, x4c, x50;
-    int x54;
-    u8 x58;
+    f32 reach_a, reach_b, heading;  /* 0x48 (801efe60) */
+    int focus;                      /* 0x54 the entity it stands round (801efe60, 801efdb8) */
+    u8 formation_armed;
     u8 x59[0x9c - 0x59];
-    f32 x9c;
-    int xa0, xa4;
+    f32 radius;                     /* 0x9c (801efe60) */
+    int aim_mode, mode;
 } Ent_FORMATION_AREA;               /* 0xa8 bytes */
 
 typedef struct Ent_SET_USE_TARGET {  /* set-up 801be794 */
@@ -492,19 +496,19 @@ typedef struct Ent_SET_USE_TARGET {  /* set-up 801be794 */
     f32 offset[4];
     u8 turned;                      /* 0x64 */
     f32 heading;                    /* 0x68 */
-    int x6c;
-    f32 x70, x74;
+    int mode;                       /* 0x6c (801bebd4) */
+    f32 delay, hold;
     int key_rule;                   /* 0x78 (801bea48) */
     int x7c;
     int refused_target;             /* 0x80 */
     char *text;                     /* 0x84 */
-    int x88;
+    int marker_id;                  /* 0x88 (801be988) */
     int condition, name, alliance_group;    /* 0x8c */
-    int x98;
+    int clip_id;                    /* 0x98 (801bebd4) */
     struct Character *user;         /* 0x9c */
     int state;                      /* 0xa0 */
     f32 start;                      /* 0xa4 (801bea48) */
-    int xa8;
+    int marker;                     /* 0xa8 the entity marker_id names */
     u8 without_shot;                /* 0xac */
 } Ent_SET_USE_TARGET;               /* 0xb0 bytes */
 
@@ -547,7 +551,7 @@ typedef struct Ent_BALLISTA3 {
     AreaEntity area;
     int kind;                       /* 0x44 from here on as in the description (8018f6e8); 2 is the lighting gun (80191bcc) */
     f32 pos[4];                     /* 0x48 */
-    f32 x58;
+    f32 start_yaw;                  /* 0x58 (8018f9b0) */
     int base_index, spin_index, tilt_index;
     f32 use_offset[4];              /* 0x68 (80190204) */
     f32 gunner_offset[4];
@@ -559,16 +563,16 @@ typedef struct Ent_BALLISTA3 {
     u32 shots_per_load;
     f32 reload_time;
     int attach_trigger;             /* 0xcc (801910e0) */
-    int xd0;
+    int detach_trigger;             /* 0xd0 (801911f4) */
     u32 load_count;                 /* 0xd4 */
     int reload_start_trigger;
     int reload_end_trigger;         /* 0xdc */
     f32 post_reload_delay;
-    int xe4;
-    u8 xe8;
-    int xec, xf0;
-    u8 xf4;
-    int xf8;
+    int destroyed_master;           /* 0xe4 the entity switched on when it explodes (8018fce0), a MASTER in the level files */
+    u8 has_rigid_body;
+    int body_name, world_index;     /* 0xec (8018f864) */
+    u8 has_flipbook;                /* 0xf4 (8018f9b0) */
+    int flipbook_index;
     int linked_entity;              /* 0xfc (8018fe78) */
     u8 x100[0x10c - 0x100];
     f32 pitch, yaw;                 /* 0x10c (80190204) */
@@ -758,7 +762,7 @@ typedef struct Ent_RADAR_PULSE {
     u32 timers_size;
     int *targets;                   /* 0x30 */
     u32 targets_size;
-    u8 x38;                         /* 801f67a4 */
+    u8 shown;                       /* 0x38 the dots are on the radar (801f65d8) */
 } Ent_RADAR_PULSE;                  /* 0x3c bytes */
 
 typedef struct Ent_LIGHTSOURCE {
@@ -788,9 +792,9 @@ typedef struct Ent_ARES_FIREBALL {
 
 typedef struct Ent_HEALTH_BAR {
     Entity entity;
-    char x14;
+    char colour;                    /* 0x14 (801f5104) */
     char *text;                     /* 0x18 */
-    char x1c, x1d;
+    char gauge_kind, is_gauge;
 } Ent_HEALTH_BAR;                   /* 0x20 bytes */
 
 typedef struct Ent_KILL_O_METER {
@@ -810,14 +814,14 @@ typedef struct Ent_INFOTEXT_LABELLED {
 
 typedef struct Ent_VOICEOVER {
     ListedEntity base;
-    int x20, x24;
-    char *x28, *x2c;                /* texts (801d1434) */
-    u8 x30;
-    int x34, x38, x3c;
-    f32 x40, x44;
-    int x48, x4c;
-    u8 x50[9];
-    u8 x59;
+    int x20, speaker_id;
+    char *text, *sound_name;        /* 0x28 (801d1434) */
+    u8 show_speaker;                /* 0x30 (801d1bf0) */
+    int x34, x38, priority;
+    f32 seconds, radius;            /* 0x40 (801d1640, 801d1834) */
+    int sound, speaker;             /* 0x48 (801d1640) */
+    u32 frame, frames;              /* 0x50 (801d1834, 801d1bf0) */
+    u8 start_sound, in_range;       /* 0x58 */
 } Ent_VOICEOVER;                    /* 0x5c bytes */
 
 typedef struct Ent_GENERIC_CHAT_MANAGER {
@@ -856,11 +860,11 @@ typedef struct Ent_NEG_PICKUP {
 
 typedef struct Ent_AUTO_PICKUP_GENERATOR {
     ListedEntity base;
-    int *x20;                       /* arrays of x28 elements (8017cf60) */
+    int *markers;                   /* arrays of marker_count elements (8017cf60) */
     u8 *x24;
-    u8 x28, x29, x2a, x2b;
-    int x2c;
-    f32 x30, x34;
+    u8 marker_count, drops, x2a, next_marker;    /* 0x28 (8017d1a4) */
+    int pickup_kind;                /* 0x2c (80270310) */
+    f32 period, time_left;
 } Ent_AUTO_PICKUP_GENERATOR;        /* 0x38 bytes */
 
 typedef struct Ent_AUTO_PICKUP_DROP_MARKER {
@@ -892,7 +896,7 @@ typedef struct Ent_PROPERTY_CHANGE {
 
 typedef struct Ent_PROPERTY_CHANGE_RELAY {
     Ent_PROPERTY_CHANGE base;
-    int x18, x1c;                   /* number and list of those it passes the change to (801763d8) */
+    int target_count, target_ids;   /* number and list of those it passes the change to (801763d8) */
 } Ent_PROPERTY_CHANGE_RELAY;        /* 0x20 bytes */
 
 typedef struct Ent_MASTER_MANAGER {
@@ -942,7 +946,7 @@ typedef struct Ent_REMOVE_ALL_CORPSES { Entity entity; } Ent_REMOVE_ALL_CORPSES;
 
 typedef struct LadonManager {
     ListedEntity base;
-    int x20, x24;
+    int x20, decay;                 /* 0x24 a LadonDecay (801e8e50) */
     struct ActLadon *ladon;         /* 0x28 (801ea058) */
     struct ActRideLadon *ride_ladon;
     int x30;

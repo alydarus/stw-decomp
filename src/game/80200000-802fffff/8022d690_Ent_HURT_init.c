@@ -36,9 +36,9 @@ void Ent_HURT_init(Ent_HURT *self, const HurtSetup *setup, int unused) {
 /* this file keeps its own struct; these lines stop the build when the shared class changes */
 #include "match/as_ent_classes.h"
 #include "include/shared/as_shared.h"
-SAME_LAYOUT(Ent_HURT, AT(Ent_HURT, direction, Shared_Ent_HURT, area.x28) && AT(Ent_HURT, once, Shared_Ent_HURT, area.x2c) &&
-    AT(Ent_HURT, who, Shared_Ent_HURT, area.x30) && AT(Ent_HURT, name, Shared_Ent_HURT, area.x34) &&
-    AT(Ent_HURT, alliance, Shared_Ent_HURT, area.x38) && AT(Ent_HURT, setup.damage, Shared_Ent_HURT, damage) &&
+SAME_LAYOUT(Ent_HURT, AT(Ent_HURT, direction, Shared_Ent_HURT, area.direction) && AT(Ent_HURT, once, Shared_Ent_HURT, area.once) &&
+    AT(Ent_HURT, who, Shared_Ent_HURT, area.condition) && AT(Ent_HURT, name, Shared_Ent_HURT, area.name) &&
+    AT(Ent_HURT, alliance, Shared_Ent_HURT, area.alliance_group) && AT(Ent_HURT, setup.damage, Shared_Ent_HURT, damage) &&
     AT(Ent_HURT, setup.interval, Shared_Ent_HURT, interval) && AT(Ent_HURT, setup.kind, Shared_Ent_HURT, kind) &&
     AT(Ent_HURT, setup.who, Shared_Ent_HURT, who) && AT(Ent_HURT, setup.name, Shared_Ent_HURT, name) &&
     AT(Ent_HURT, setup.alliance, Shared_Ent_HURT, alliance));

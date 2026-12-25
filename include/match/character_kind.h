@@ -79,7 +79,7 @@ typedef struct {    /* CT_THE_SPARTAN, vtable 0x8031b098, constructor 800910f0 *
     SkinMesh standard, shiney;
     u8 gloss, face_animated;
     FaceSet face;
-    char x58a8[8];
+    char item_list[8];    /* the head of the ItemList (constructor 8009171c) that items and the bytes behind it belong to */
     StaticModelInstance items[8];
     char p5b50[0x10];
     void *colour_entry;   /* 80091bb4 */

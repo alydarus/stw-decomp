@@ -18,7 +18,7 @@ struct G7b { char p[0x28]; u8 x28; };
 struct O {
     char p0[0x28]; u8 on[0x7b0 - 0x28]; u32 first_spawn; char p7b4[4]; u32 entity_count; u32 section_count; char p7c0[0x7c8 - 0x7c0]; int bone;    /* on: one byte for each item of 8031d160 */
 };
-struct O2 { char p0[0xf2]; u8 entity_log; char pf3[0x795 - 0xf3]; u8 ready; u8 x796; u8 wanted; u8 redraw;    /* redraw: 800e9d48 */ };
+struct O2 { char p0[0xf2]; u8 entity_log; char pf3[0x795 - 0xf3]; u8 ready; u8 open; u8 wanted; u8 redraw;    /* redraw: 800e9d48 */ };
 extern "C" {
 extern char D_8031d160[][64];
 extern char D_802f9f40[];

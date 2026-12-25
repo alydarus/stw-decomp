@@ -42,6 +42,6 @@ void Debug_Printf(const char *, ...);
 void ReplayController_FinishReplay(ReplayController *r) {
     r->saving = 0;
     r->playing = 0;
-    r->x203 = 0;
+    r->making_movie = 0;
     Debug_Printf("\nReplay system: finished replay\n\n");
 }

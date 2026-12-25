@@ -14,7 +14,7 @@ typedef struct KeySet {
 } KeySet;
 typedef struct SpriteManagerKeySet {
     KeySet keys;
-    u8 x194;                /* 0: 800a92fc, 1: 800a93c0 */
+    u8 screen;              /* 0x194 drawn after the scene, over the screen (80220c58); 0: 800a92fc, 1: 800a93c0 */
 } SpriteManagerKeySet;
 
 #endif
